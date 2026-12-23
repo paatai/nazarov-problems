@@ -14,6 +14,9 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
+Update of 2026-12-22 on `main`: 32 more problems have a yellow disk (`catalog/recheck/LOG.md`, last section). Disks now: 78 yellow, 42 green, 70 half, 47 red.
+All other results after 2026-12-21 11:20 PT are in pull request #3 (https://github.com/paatai/nazarov-problems/pull/3), which is not merged.
+
 Status at 2026-12-21 11:11 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).

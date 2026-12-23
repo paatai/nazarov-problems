@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -7,6 +8,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -24,8 +26,8 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: chemical reaction network theory; global stability of complex-balanced mass-action systems).\\
 \textbf{Source:} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050, DOI 10.1137/100812355 \cite{CNP}. Section~1 (Introduction), p.~2, and Section~7, p.~19 of arXiv v2. The conjecture is due to F.~Horn \cite{Hor}.\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprint): the conjecture is true; it follows from the persistence theorem \cite[Theorem~1.1]{M1} and the classical Lyapunov function \cite[Remark~3.5]{M1} (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} found already solved in the literature \cite{M1}; the proof was checked independently twice by this project.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -55,43 +57,77 @@ For every complex-balanced mass-action system and every such class $\Sigma$, eve
 \noindent Since trajectories of complex-balanced systems converge to the set of equilibria \cite{Son,SM}, the conjecture is equivalent to: no such trajectory has an $\omega$-limit point on $\partial\Sigma$ (persistence of complex-balanced systems).
 
 \section{Previous results}\label{sec:prev}
+\subsection*{Before the solution}
 \begin{itemize}
-\item \textbf{What is claimed, and by whom.}
-\begin{itemize}
-\item G.~Craciun, \emph{Toric differential inclusions and a proof of the global attractor conjecture}, arXiv:1501.02860 \cite{Cra}, v3 of 23 Sep 2026, unrefereed. Its comment reads: ``Version 3 is a major revision that completes and clarifies the extension from the 3D and 4D cases to the general n-dimensional case''. A first installment was published in 2019 \cite{Cra19}.
-\item The unrefereed AI-generated preprints of Sep/Oct 2026 claiming the Persistence Conjecture for weakly reversible networks (see N199) would also imply the conjecture, although they do not state it.
-\item S.~Shah and C.~Guo, \emph{A machine-checked proof of the Global Attractor Conjecture for complex-balanced mass-action systems} (manuscript of Nov 2026 with a Lean~4 development in a public code repository; not on arXiv, no DOI) claim the full conjecture. The claim is formalization-only, AI-written and unrefereed, and it rests on an unrefereed AI-generated persistence proof (found by the literature re-check of December 2026).
-\item Special classes are claimed in AI-assisted 2026 preprints: weakly reversible deficiency-zero systems (Liu--Huang, arXiv:2612.13307, machine-checked; ``We do not claim new mathematics''), detailed-balanced systems (Lv--Ni--Wang--He, arXiv:2610.30808, with a Lean formalization), complex-balanced networks with structural siphon conditions (Wiuf, arXiv:2609.24553), and full-rank bimolecular four-species networks (three Zenodo deposits of M.~Fischetti, Dec 2026).
+\item \emph{Position of the boundary equilibria.} Vertices of $\Sigma$ are never $\omega$-limit points (Anderson \cite{And08}; Craciun--Dickenstein--Shiu--Sturmfels \cite{CDSS}). Anderson and Shiu \cite[Theorem~4.6]{AS}: in every dimension the conjecture holds if all boundary equilibria of the classes $\Sigma$ are vertices or lie in the relative interior of facets. For classes of dimension two this is always the case \cite[Corollary~4.7]{AS}. Johnston and Siegel \cite{JS} exclude the interior points of further faces, those whose siphon is ``weakly dynamically nonemptiable'' (a condition on the network; see \cite[Section~4]{GMS}). Pantea \cite[Theorem~6.2]{Pan}: a trajectory with an $\omega$-limit point on a face of codimension two has one also on the relative boundary of that face.
+\item \emph{Small dimension.} The conjecture was proved for stoichiometric subspaces of dimension two \cite{AS} and three (Pantea \cite[Theorem~6.3]{Pan}), for any number of species; the case of three species is also in \cite[Theorem~7.2]{CNP}. In dimension four, the first case left open by these papers, only the relative interiors of the edges of $\Sigma$ remained to be excluded, by the results of the previous item.
+\item \emph{Conditions on the network, any dimension.} The conjecture was proved for a single linkage class (Anderson \cite{And11}); for strongly endotactic networks, in particular if every linkage class has the same stoichiometric subspace as the whole network (Gopalkrishnan--Miller--Shiu \cite[Theorem~1.2, Corollary~8.9]{GMS}); if every siphon contains the support of a nonnegative conservation law (Angeli--De Leenheer--Sontag \cite[Theorem~2]{ADS1}, \cite[Theorem~2]{ADS2}), in particular for networks that are not catalytic (Gopalkrishnan \cite[Corollary~4.3]{Gop}); and for concordant networks, whose classes have no boundary equilibria (Shinar--Feinberg \cite[Corollary~6.4]{SF}).
+\item \emph{One species at a time} (Gopalkrishnan--Miller--Shiu \cite[Theorem~6.8]{GMS13}): if all weakly reversible systems with at most $n$ species and rates in compact intervals are persistent and are repelled by the origin, then the conjecture holds for networks with at most $n+1$ species.
 \end{itemize}
-\item \textbf{Why it is not counted as solved (borderline).} The proof has not been refereed or validated, and the community says so explicitly. E.~Feliu \cite{Fel} (Oct 2026), which is also the most recent confirmation of openness: ``A proof of this conjecture was recently proposed in version 3 of Craciun's preprint [12], which completes the approach outlined in the 2015 version'', and later ``the recently proposed proof of the GAC by Craciun [12] or the AI-generated proofs of the persistence and permanence conjectures [32, 33], all of which still await validation by the mathematical community.'' Earlier, Feliu--Shiu \cite{FS} (Jan 2025): ``our community eagerly awaits the next one'' (installment of Craciun's proof); C.~Xu \cite{Xu26} (Jan 2026): ``An arguably infamous open question is the so-called Global Attractor Conjecture (GAC)''.
-\item \textbf{Refereed partial results.}
-\begin{itemize}
-\item Vertices of $\Sigma$ are never $\omega$-limit points (Anderson \cite{And08}; Craciun--Dickenstein--Shiu--Sturmfels \cite{CDSS}).
-\item The conjecture holds for two-dimensional stoichiometric subspaces (Anderson--Shiu \cite{AS}) and for three-species networks \cite[Theorem~7.2]{CNP}.
-\item It holds for a single linkage class (Anderson \cite{And11}) and for stoichiometric subspaces of dimension $\le3$ (Pantea \cite{Pan}).
-\item It holds for strongly endotactic networks (Gopalkrishnan--Miller--Shiu \cite{GMS}).
-\end{itemize}
-\item \textbf{What would settle the status.} Refereed publication or independent validation of Craciun's v3 proof (or of the 2026 persistence claims).
-\end{itemize}
+
+\subsection*{The solution}
+\begin{theorem*}[{\cite[Theorem~1.1 and Remark~3.5]{M1}}, 25~September 2026, version~1]
+Let a mass-action system with constant rates be complex balanced, and let $\Sigma=(c^0+\mathrm{span}\{P'-P\})\cap\R^d_{\ge0}$ with $c^0\in\R^d_{>0}$. Then every trajectory with $c(0)\in\Sigma\cap\R^d_{>0}$ exists for all $t\ge0$ and converges to $c_\Sigma$ as $t\to\infty$.
+\end{theorem*}
+\noindent This is the Global Attractor Conjecture, for every number of species and of linkage classes ($\Sigma\cap\R^d_{>0}$ is the relative interior of $\Sigma$). The new part is \cite[Theorem~1.1]{M1}: \emph{every trajectory of a weakly reversible mass-action system with constant rates that starts in $\R^d_{>0}$ exists for all times and stays in a compact subset of $\R^d_{>0}$.} It is the Persistence Conjecture together with boundedness. An outline of its proof is on the sheet of N199, and a complete proof of a more general theorem is on the sheet of N201. The rest of the proof is classical; here it is with all details.
+
+\begin{proof}[Deduction from \textup{\cite[Theorem~1.1]{M1}}]
+Let $c_*\in\R^d_{>0}$ be a complex-balanced equilibrium, $S=\mathrm{span}\{P'-P\}$ and $q_{P\to P'}=\kappa_{P\to P'}c_*^P>0$. Logarithms and quotients of vectors are taken coordinatewise.
+
+(1) \emph{The network is weakly reversible.} Let $P\to P'$ be a reaction and let $A$ be the set of all complexes that can be reached from $P'$ along reactions ($P'\in A$). No reaction leads out of $A$. Sum the balance equations over $Q\in A$. The reactions inside $A$ cancel, so the sum of $q$ over the reactions that lead into $A$ from outside is $0$. As $q>0$, there is no such reaction. Hence $P\in A$, that is, $P\to P'$ has a return path.
+
+(2) \emph{Compactness.} By (1) and \cite[Theorem~1.1]{M1}, $c(t)$ exists for all $t\ge0$ and stays in a compact subset of $\R^d_{>0}$. So its $\omega$-limit set $\Omega$ is nonempty, compact, invariant, and contained in $\Sigma\cap\R^d_{>0}$.
+
+(3) \emph{The Lyapunov function of Horn and Jackson.} Let $V(c)=\sum_i\bigl(c_i\log(c_i/c_{*,i})-c_i+c_{*,i}\bigr)\ge0$ and $u=\log(c/c_*)$, so that $c^P=c_*^Pe^{u\cdot P}$. Since $e^a(b-a)\le e^b-e^a$, with equality only for $a=b$,
+\begin{align*}
+\dot V=\sum_{P\to P'}q_{P\to P'}e^{u\cdot P}\,u\cdot(P'-P)&\le\sum_{P\to P'}q_{P\to P'}\bigl(e^{u\cdot P'}-e^{u\cdot P}\bigr)\\
+&=\sum_Qe^{u\cdot Q}\Bigl(\sum_{P\to Q}q_{P\to Q}-\sum_{Q\to P'}q_{Q\to P'}\Bigr)=0,
+\end{align*}
+with equality if and only if $u\perp S$.
+
+(4) \emph{Convergence.} $V(c(t))$ is nonincreasing and bounded below, so $V$ is constant on $\Omega$. As $\Omega$ is invariant, $\dot V=0$ on $\Omega$, and $\log(c/c_*)\perp S$ for all $c\in\Omega$. If two points $c,\tilde c\in\Sigma\cap\R^d_{>0}$ have this property, then $c-\tilde c\in S$ and $\log c-\log\tilde c\perp S$, so $\sum_i(c_i-\tilde c_i)(\log c_i-\log\tilde c_i)=0$ and $c=\tilde c$. So $\Omega$ is a single point, the same one for all trajectories in $\Sigma\cap\R^d_{>0}$. It is an equilibrium since $\Omega$ is invariant. Hence it is $c_\Sigma$, and $c(t)\to c_\Sigma$.
+\end{proof}
+
+\smallskip
+\noindent\emph{What was checked, and repairs.} Two readers of this project read \cite{M1} completely, line by line and independently of each other, derived its proof again and wrote out the deduction above. They found no gap, and no repair is needed (\texttt{catalog/recheck/deep\_check\_N199\_N202\_A.md} and \texttt{\ldots\_B.md}, 21~December 2026). A machine-checked formalization of \cite[Theorem~1.1]{M1} exists; it was not used.
+
+\smallskip
+\noindent\emph{Why this counts as solved.} The manuscript \cite{M1} is not refereed and has no named human authors; automated assistance is disclosed. E.~Feliu \cite{Fel} wrote in October 2026 that this proof and the one proposed in \cite{Cra} ``still await validation by the mathematical community''; for this reason it was checked here twice. The proof is complete and human-readable, and it passed both checks. The persistence theorem has a second proof, for the larger class of endotactic networks (Correia \cite[Theorem~1]{Cor26}, 13~December 2026; not refereed; automated assistance disclosed by the author). It follows the same strategy, but with an independent proof of the key lemma, and was checked in the same way. No objection was found (December 2026). The status should be revisited if a critique appears. The curator of this collection is not an author of any of these texts.
+
+\smallskip
+\noindent\emph{The approach by toric differential inclusions.} G.~Craciun \cite{Cra} (first version 2015, version~3 of 23~September 2026, not refereed) embeds the systems into differential inclusions that depend only on a polyhedral fan and on a number $\delta>0$; this part is published \cite{Cra19}. He then constructs surfaces that the trajectories cannot cross. Both readers agree that in version~3 the construction for four or more species (Section~8, Step~2) is described but not proved; it is not used here. The statement that is needed is true for every number of species: every solution of such an inclusion stays in a compact convex polytope in $\R^d_{>0}$ \cite[Proposition~6.2]{Cor26} (checked by both readers). With the published embedding theorem this gives a second derivation of the conjecture.
+
+\smallskip
+\noindent\emph{Other manuscripts of 2026} (not refereed, not checked here) treat special cases, for example weakly reversible networks of deficiency zero (Liu--Huang, arXiv:2612.13307), detailed-balanced systems (Lv--Ni--Wang--He, arXiv:2610.30808) and conditions on siphons (Wiuf, arXiv:2609.24553). A manuscript of S.~Shah and C.~Guo (November 2026) describes a formalization of the full conjecture that is based on the persistence theorem of \cite{M1}.
+
+\smallskip
+\noindent\emph{What remains open.} Nothing of the question. Not part of it: the speed of convergence (the proof gives no explicit bound for the time after which $c(t)$ is close to $c_\Sigma$), and systems that are not complex balanced or whose rates depend on time. For the latter, permanence is proved if the network is endotactic (N201), but the theorem above says nothing about their long-time behaviour inside the absorbing set.
 
 \section{Our progress}
-No progress yet.
+No result of our own. The problem was found already solved in the literature \cite{M1}; the contribution of this project is the two independent checks of the proof.
 
-\begin{thebibliography}{99}
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{CNP} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050.
+\bibitem{M1} \emph{Boundedness and persistence of weakly reversible mass-action systems}, manuscript without named human authors, 25~September 2026 (public since 6~October 2026, version~1), DOI 10.83295/uqxj-jw3d (not refereed; automated assistance disclosed).
+\bibitem{Cor26} T.~Correia, \emph{Constructive quantitative permanence, unbounded-pause interrupted subnetworks, global smooth convex Lyapunov functions, and toric confinement for endotactic chemical reaction networks}, preprint, 13~December 2026, version~1.0, DOI 10.5281/zenodo.25154257 (not refereed; automated assistance disclosed by the author).
 \bibitem{Hor} F.~Horn, \emph{The dynamics of open reaction systems}, in: Mathematical Aspects of Chemical and Biochemical Problems and Quantum Chemistry, SIAM-AMS Proceedings, Vol.~VIII (1974), 125--137.
 \bibitem{Son} E.~D.~Sontag, \emph{Structure and stability of certain chemical networks and applications to the kinetic proofreading model of T-cell receptor signal transduction}, IEEE Trans.\ Automat.\ Control \textbf{46} (2001), 1028--1047.
 \bibitem{SM} D.~Siegel, D.~MacLean, \emph{Global stability of complex balanced mechanisms}, J.\ Math.\ Chem.\ \textbf{27} (2000), 89--110.
-\bibitem{Cra} G.~Craciun, \emph{Toric differential inclusions and a proof of the global attractor conjecture}, arXiv:1501.02860 (v3, 23 Sep 2026).
+\bibitem{Cra} G.~Craciun, \emph{Toric differential inclusions and a proof of the global attractor conjecture}, arXiv:1501.02860 (version~3, 23~September 2026; preprint).
 \bibitem{Cra19} G.~Craciun, \emph{Polynomial dynamical systems, reaction networks, and toric differential inclusions}, SIAM J.\ Appl.\ Algebra Geom.\ \textbf{3} (2019), no.~1, 87--106.
-\bibitem{Fel} E.~Feliu, \emph{Persistence of bounded trajectories in positively transverse reaction networks}, arXiv:2610.11679 (Oct 2026).
-\bibitem{FS} E.~Feliu, A.~Shiu, \emph{From chemical reaction networks to algebraic and polyhedral geometry -- and back again}, arXiv:2501.06354 (2025).
-\bibitem{Xu26} C.~Xu, \emph{Exponential ergodicity of first order endotactic stochastic reaction systems}, arXiv:2601.00176 (2026).
+\bibitem{Fel} E.~Feliu, \emph{Persistence of bounded trajectories in positively transverse reaction networks}, arXiv:2610.11679 (October 2026; preprint).
 \bibitem{And08} D.~F.~Anderson, \emph{Global asymptotic stability for a class of nonlinear chemical equations}, SIAM J.\ Appl.\ Math.\ \textbf{68} (2008), no.~5, 1464--1476.
 \bibitem{CDSS} G.~Craciun, A.~Dickenstein, A.~Shiu, B.~Sturmfels, \emph{Toric dynamical systems}, J.\ Symbolic Comput.\ \textbf{44} (2009), no.~11, 1551--1565.
-\bibitem{AS} D.~F.~Anderson, A.~Shiu, \emph{The dynamics of weakly reversible population processes near facets}, SIAM J.\ Appl.\ Math.\ \textbf{70} (2010), no.~6, 1840--1858.
+\bibitem{AS} D.~F.~Anderson, A.~Shiu, \emph{The dynamics of weakly reversible population processes near facets}, SIAM J.\ Appl.\ Math.\ \textbf{70} (2010), no.~6, 1840--1858; arXiv:0903.0901.
+\bibitem{ADS1} D.~Angeli, P.~De~Leenheer, E.~D.~Sontag, \emph{A Petri net approach to the study of persistence in chemical reaction networks}, Math.\ Biosci.\ \textbf{210} (2007), no.~2, 598--618; arXiv:q-bio/0608019.
+\bibitem{ADS2} D.~Angeli, P.~De~Leenheer, E.~D.~Sontag, \emph{Persistence results for chemical reaction networks with time-dependent kinetics and no global conservation laws}, SIAM J.\ Appl.\ Math.\ \textbf{71} (2011), no.~1, 128--146.
+\bibitem{Gop} M.~Gopalkrishnan, \emph{Catalysis in reaction networks}, Bull.\ Math.\ Biol.\ \textbf{73} (2011), no.~12, 2962--2982; arXiv:1006.3627.
+\bibitem{JS} M.~D.~Johnston, D.~Siegel, \emph{Weak dynamical nonemptiability and persistence of chemical kinetics systems}, SIAM J.\ Appl.\ Math.\ \textbf{71} (2011), no.~4, 1263--1279.
+\bibitem{SF} G.~Shinar, M.~Feinberg, \emph{Concordant chemical reaction networks}, Math.\ Biosci.\ \textbf{240} (2012), no.~2, 92--113; arXiv:1109.2923.
+\bibitem{GMS13} M.~Gopalkrishnan, E.~Miller, A.~Shiu, \emph{A projection argument for differential inclusions, with applications to persistence of mass-action kinetics}, SIGMA \textbf{9} (2013), 025; arXiv:1208.0874.
 \bibitem{And11} D.~F.~Anderson, \emph{A proof of the global attractor conjecture in the single linkage class case}, SIAM J.\ Appl.\ Math.\ \textbf{71} (2011), no.~4, 1487--1508.
-\bibitem{Pan} C.~Pantea, \emph{On the persistence and global stability of mass-action systems}, SIAM J.\ Math.\ Anal.\ \textbf{44} (2012), no.~3, 1636--1673.
+\bibitem{Pan} C.~Pantea, \emph{On the persistence and global stability of mass-action systems}, SIAM J.\ Math.\ Anal.\ \textbf{44} (2012), no.~3, 1636--1673; arXiv:1103.0603.
 \bibitem{GMS} M.~Gopalkrishnan, E.~Miller, A.~Shiu, \emph{A geometric approach to the Global Attractor Conjecture}, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{13} (2014), no.~2, 758--797; arXiv:1305.5303.
 \end{thebibliography}
 \end{document}

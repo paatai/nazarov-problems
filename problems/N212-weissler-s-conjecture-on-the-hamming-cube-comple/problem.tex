@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -7,6 +8,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -24,8 +26,8 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: complex hypercontractivity; two-point inequalities).\\
 \textbf{Source:} P.~Ivanisvili, F.~Nazarov, \emph{On Weissler's conjecture on the Hamming cube I}, Int.\ Math.\ Res.\ Not.\ IMRN 2022, no.~9, 6991--7020; arXiv:1907.11359, DOI 10.1093/imrn/rnaa363 \cite{IN}. Section~1.1 ``Complex hypercontractivity'', Conjecture and the paragraph after it, p.~1 of arXiv v3; see also Section~1.2, p.~2.\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprint): the conjecture is true; the last open cases, $2<p<q<3$ and $\frac32<p<q<2$, are proved by Huang and Ivanisvili \cite{HI}, Theorem~1.1 (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} found already solved in the literature \cite{HI}; the proof was checked independently twice by this project. The curator of this collection is a co-author of \cite{HI} and of the source.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -54,27 +56,63 @@ For $f:\{-1,1\}^n\to\C$ write $f=\sum_{S\subset\{1,\dots,n\}}a_Sw_S$ with $w_S(x
 \begin{conjecture*}[Weissler, 1979]
 For $1\le p\le q<\infty$ and $z\in\C$, \textup{(1.3)} holds if and only if \textup{(1.2)} holds.
 \end{conjecture*}
-\noindent Necessity of (1.2) is known (Section~2.2 of \cite{IN}). After \cite{IN} the open cases were the strict off-diagonal ranges $2<p<q<3$ and $3/2<p<q<2$.
+\noindent Necessity of (1.2) is known (Section~2.2 of \cite{IN}): it is the second order condition for (1.3) with $a=1$, $b\to0$. After \cite{IN} the open cases were the strict off-diagonal ranges $2<p<q<3$ and $3/2<p<q<2$; they are now proved.
 
 \section{Previous results}\label{sec:prev}
+\subsection*{Before the solution}
 \begin{itemize}
-\item \textbf{Before the source.} Real hypercontractivity is due to Bonami \cite{Bon} and Beckner \cite{Bec}. Weissler \cite{W79} proved the conjecture except when $2<p\le q<3$ and $3/2<p\le q<2$. The Gaussian counterpart was proved in 1989 by a method that does not yield (1.3) (see \cite[Section~1.2]{IN}). The source says (p.~2): ``Since 1979 no progress has been made on Weissler's conjecture.''
-\item \textbf{In the source.} The diagonal case $p=q$ for every $p>1$ (new for $p\in(3/2,2)\cup(2,3)$); there (1.2) defines a lens domain. A computer-assisted argument for $p<q$ was announced (see the quote above); the 2026 abstract quoted below still lists these cases as open.
-\item \textbf{What is claimed, and by whom.} Yi~C.~Huang and P.~Ivanisvili \cite{HI} (v1 22 Jul 2026, v2 18 Sep 2026; AI tools acknowledged): ``We prove the remaining strict off-diagonal cases through the corresponding two-point inequality. Our argument gives a self-contained proof for every $2<p\le q<\infty$ and, by duality, for every $1<p\le q<2$, including the previously known diagonal cases. The proof is based on a flow argument.'' The authors state: ``All mathematical arguments and proofs in the final manuscript were checked and written by the authors.'' A second, independent proof is claimed by D.~Wu \cite{Wu2} (Theorem~1.2 with Remark~1.3: the two-point operator is a contraction exactly on Weissler's region for every $p\le q$, which gives the cube statement by tensorization); AI tools are acknowledged for parts of the proof, and the paper describes \cite{HI} as claiming ``to settle the remaining strictly off-diagonal indices''.
-\item \textbf{Why it is not counted as solved.} Both preprints are recent, AI-assisted and unrefereed; for \cite{HI}: its arXiv page carries no journal reference (December 2026). No independent verification was found. The flow argument is short, so checking it would settle the status.
-\item \textbf{Most recent confirmation of openness (before the claim).} The abstract of \cite{HI}: the conjecture ``remained open in the ranges $2<p\le q<3$ and $\frac32<p\le q<2$''.
-\item \textbf{Related recent work.} Wu \cite{Wu} treats the reversed range $1<q<p<\infty$ of the two-point operator: for $1<q<p<2$ the second-order necessary condition $|(p-2)-(q-2)\omega^2|\le p-q|\omega|^2$ is also sufficient, and by duality the same holds for $2<q<p<\infty$. Ivanisvili--Kalantzopoulos \cite{IK} characterize $(P,Q)$ complex hypercontractivity in Gauss space.
+\item Real hypercontractivity ($z\in\R$) is due to Bonami \cite{Bon}; Beckner \cite{Bec} proved the case $q=p'$, $z=i\sqrt{p-1}$. Weissler \cite[Theorem~2$'$]{W79} proved the conjecture except when $2<p\le q<3$ and $3/2<p\le q<2$. The Gaussian counterpart was proved around 1990 by methods that do not yield (1.3) (see \cite[Section~1.2]{IN} and the introduction of \cite{HI}).
+\item \emph{In the source.} The diagonal case $p=q$ for every $p>1$ (new for $p\in(3/2,2)\cup(2,3)$); there (1.2) defines a lens domain. A computer-assisted argument for $p<q$ was announced (see the quote above); it has not appeared.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\subsection*{The solution}
+\begin{theorem*}[Huang--Ivanisvili {\cite[Theorem~1.1]{HI}}, version~2 of 18~September 2026]
+Let $2<p\le q<\infty$ and let $z\in\C$ satisfy \textup{(1.2)}. Then \textup{(1.3)} holds for every $a,b\in\C$.
+\end{theorem*}
+\noindent By duality the same holds for $1<p\le q<2$ \cite[Step~5]{HI}. The theorem contains the diagonal case and does not use \cite{IN}. The other cases of the conjecture are $1<p\le2\le q$ (Weissler \cite[Proposition~5]{W79}; a short proof is given below) and $p=1$, where (1.2) means $z=0$ if $q>1$ and $z\in[-1,1]$ if $q=1$, and (1.3) follows from convexity. So for all $1\le p\le q<\infty$ and $z\in\C$ the operators $T_z$ are bounded from $L^p$ to $L^q$ uniformly in $n$ if and only if (1.2) holds, and then they are contractions.
 
-\begin{thebibliography}{99}
+\smallskip
+\noindent\emph{Outline of the proof.} Let $D_s=\operatorname{diag}(s-1,1)$ and let $M_z$ be the real $2\times2$ matrix of multiplication by $z$ on $\C=\R^2$. For $a\ne0$ divide by $|a|$; the claim is $H_q(zw)\le H_p(w)$ for all $w\in\C$, where $H_s(w)=\frac1s\log\frac{|1+w|^s+|1-w|^s}2$.
+\begin{itemize}
+\item[(1)] \emph{The condition.} (1.2) is equivalent to $M_z^{\mathsf T}D_qM_z\preceq D_p$. (Compare trace and traceless part of the difference.)
+\item[(2)] \emph{The derivative along a path.} Let $s(t)>2$ and $\mu(t)\in\C\setminus\{0\}$ be smooth, $s'=\kappa$ and $\mu'/\mu=-\frac c2+i\beta$. Then
+\[
+\frac d{dt}H_{s(t)}(\mu(t)w)=-\operatorname{tr}\bigl(K_{s(t)}(\mu(t)w)\,X(t)\bigr),\qquad
+X=\begin{pmatrix}(s-1)c-\kappa&(s-2)\beta\\(s-2)\beta&c\end{pmatrix},
+\]
+where $K_s(w)$ is a symmetric matrix built from $\partial_sH_s$ and from the radial and angular derivatives of $H_s$ at $w$. The condition $X\succeq0$ is the infinitesimal form of (1.2).
+\item[(3)] \emph{Key lemma: $K_s(w)\succeq0$ for all $s>2$ and $w\in\C$.} Put $w=\tanh(\alpha+i\vartheta)$; then $H_s(w)=\frac1s\log\cosh(s\alpha)-\log|\cosh(\alpha+i\vartheta)|$. Up to a positive factor $\det K_s(w)$ is a quadratic polynomial in $\cos2\vartheta$. It is decreasing on $[-1,1]$ and nonnegative at $1$, because for $\mathcal L(x)=x\tanh x-\log\cosh x$ and all $x\ge0$, $0\le r\le1$,
+\[
+2r^2\mathcal L(x)\cosh(rx)\cosh x\ge\sinh^2(rx),\qquad1-\frac{\cosh(rx)}{\cosh x}\ge(1-r^2)\mathcal L(x)
+\]
+(used with $x=s|\alpha|$, $r=1-\frac2s$). So the quadratic information near $w=0$ controls the norms for all $w$.
+\item[(4)] \emph{The paths.} For $m>0$ let $\cosh\tau(t)=\sqrt{1+m^2}\cosh t$, $s=1+e^{2\tau}$, $c=1+\tau'$, $\beta=\frac{m}{2\sinh^2\tau}$. Then $\det X=0$ and $X\succeq0$. The exponent $s(t)$ decreases for $t<0$ and increases for $t>0$. Follow this path from $s=p$, with $\mu=1$, starting either after or before the minimum of $s$, up to $s=q$, and let $z$ be the final value of $\mu$. For $0<m\le\frac{p-2}{2\sqrt{p-1}}$ these points $z$ fill the boundary of the region (1.2) in the first quadrant, up to its end points $z=\sqrt{(p-1)/(q-1)}$ and $z=i/\sqrt{q-1}$, which are the limits as $m\to0$. By (2) and (3), $H_q(zw)\le H_p(w)$. The symmetries $z\mapsto-z,\bar z$ give the whole boundary, and $T_{rz}=T_rT_z$, $0\le r<1$, with the averaging operator $T_r$ gives the interior.
+\end{itemize}
+
+\smallskip
+\noindent\emph{The case $1<p\le2\le q$} (idea of Beckner). For $\varepsilon=\pm1$ and $w=u+iv$, $|1+\varepsilon w|^2=(1+\varepsilon u)^2+v^2$. Let $\E_\varepsilon$ be the mean over $\varepsilon$. Minkowski's inequality in $L^{q/2}$, its reverse for nonnegative functions in $L^{p/2}$, and Bonami's two-point inequalities for real numbers give
+\[
+\bigl(\E_\varepsilon|1+\varepsilon w'|^q\bigr)^{2/q}\le1+(q-1)(\operatorname{Re}w')^2+(\operatorname{Im}w')^2,\qquad
+\bigl(\E_\varepsilon|1+\varepsilon w|^p\bigr)^{2/p}\ge1+(p-1)u^2+v^2 .
+\]
+With $w'=zw$ and (1), (1.3) follows.
+
+\smallskip
+\noindent\emph{Why this counts as solved.} The paper \cite{HI} is an unrefereed preprint by established researchers (automated assistance disclosed by the authors). Its proof is complete, short and without computer-assisted steps. It was checked independently twice by this project, line by line, by readers other than the curator, who is a co-author of \cite{HI}; no gap was found (\texttt{catalog/recheck/sweep2\_G.md}, block N212, and \texttt{catalog/\allowbreak recheck/\allowbreak second\_check\_N212.md}, with a direct numerical search for counterexamples). No objection was found (December 2026). The status should be revisited if a critique appears.
+
+\smallskip
+\noindent\emph{Related work.} Wu \cite{Wu2} announces a second proof of (1.3) for all $p\le q$ by a different method (not checked here). Wu \cite{Wu} treats the reversed range $1<q<p<\infty$ of the two-point operator: for $1<q<p<2$ the second-order necessary condition $|(p-2)-(q-2)\omega^2|\le p-q|\omega|^2$ is also sufficient, and by duality the same holds for $2<q<p<\infty$. Ivanisvili--Kalantzopoulos \cite{IK} characterize $(P,Q)$ complex hypercontractivity in Gauss space.
+
+\section{Our progress}
+No result of our own. The problem was found already solved in the literature \cite{HI}; the contribution of this project is the two independent checks of the proof.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{IN} P.~Ivanisvili, F.~Nazarov, \emph{On Weissler's conjecture on the Hamming cube I}, Int.\ Math.\ Res.\ Not.\ IMRN 2022, no.~9, 6991--7020; arXiv:1907.11359.
 \bibitem{W79} F.~B.~Weissler, \emph{Two-point inequalities, the Hermite semigroup, and the Gauss--Weierstrass semigroup}, J.\ Funct.\ Anal.\ \textbf{32} (1979), 102--121.
 \bibitem{Bon} A.~Bonami, \emph{\'Etude des coefficients de Fourier des fonctions de $L^p(G)$}, Ann.\ Inst.\ Fourier \textbf{20} (1970), 335--402.
 \bibitem{Bec} W.~Beckner, \emph{Inequalities in Fourier analysis}, Ann.\ of Math.\ \textbf{102} (1975), no.~1, 159--182.
-\bibitem{HI} Yi~C.~Huang, P.~Ivanisvili, \emph{The missing two-point inequality in Weissler's conjecture}, arXiv:2607.19769 (v1 Jul 2026, v2 Sep 2026).
+\bibitem{HI} Yi~C.~Huang, P.~Ivanisvili, \emph{The missing two-point inequality in Weissler's conjecture}, preprint, arXiv:2607.19769 (version~1, 22~July 2026; version~2, 18~September 2026; not refereed; automated assistance disclosed by the authors).
 \bibitem{Wu} D.~Wu, \emph{The two-point inequality for $p>q$}, arXiv:2611.00835 (2026).
 \bibitem{Wu2} D.~Wu, \emph{$(p,q)$ norms and extremals of $2\times2$ circulant matrices}, arXiv:2612.29479 (2026).
 \bibitem{IK} P.~Ivanisvili, P.~Kalantzopoulos, \emph{$(P,Q)$ complex hypercontractivity}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{154} (2026), no.~4, 1557--1575; arXiv:2407.18053.

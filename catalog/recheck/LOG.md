@@ -172,3 +172,14 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
 - Dates: report dates written in UTC (Dec 21) were changed to the Pacific date (Dec 20) in this log, the batch reports and the sheets.
   All 33 sheets rebuilt in this run were rebuilt again in Pacific time so that their "Status as of" line shows December 20; the
   Grok Build sentence was added to the rebuilt sheets with our proofs that lacked it (N031, N032, N047, N230, N234; also N205, N215).
+
+## 32 more problems marked as solved in the literature (22 December 2026, 22:09 PT)
+
+On request of the owner: every problem that others have solved now has a yellow disk on `main` too. The 32 problems were checked on the branch of [pull request #3](https://github.com/paatai/nazarov-problems/pull/3), which is not merged. This change brings over their literature status only.
+
+- **Problems:** N015, N016, N018, N020, N021, N032, N037, N038, N040, N046, N062, N063, N086, N097, N098, N101, N106, N123, N153, N158, N169, N193, N194, N197, N199, N200, N201, N202, N206, N212, N218, N227.
+- **Basis:** N018, N037 and N193 rest on refereed papers. The other 29 rest on unrefereed manuscripts. Each of these proofs was read completely by two readers of this project (rule: `catalog/INSTRUCTIONS_openness.md`, clarification of 21 December 2026); the entries name the places where a reader had to supply or repair a step.
+- **Where:** `problems.yaml`, the 32 problem sheets, the blocks in `catalog/openness/`, and the reports of the readers in this folder (`deep_check_*`, `second_check_*`, `sweep2_*`, `panel_1` to `panel_3` and others).
+- **Disks before:** N018 was green (a counterexample of this project; the answer was in print since 1999), N032, N062, N123 and N218 were half, the other 27 were red.
+- **Disks now:** 78 yellow, 42 green, 70 half, 47 red (before: 46, 43, 74, 74).
+- **Not here:** the later results and papers of this project, which are in pull request #3. So the green, half and red disks on `main` are older than those of the pull request. Some sheets and blocks name records in `targets/` and `paper/` that exist only there.

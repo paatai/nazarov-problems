@@ -8,6 +8,7 @@
   - STILL OPEN 8 (Q2, Q4, Q5, Q6, Q7, Q9, Q10, Q11);
   - UNCLEAR 2 (Q1, Q3).
   - Q1 is claimed solved in an unrefereed, AI-assisted 2026 preprint. Q3 is refuted as literally stated by an elementary construction given here (not in the literature); its natural bounded version is open.
+  - 2026-12-22: Q1 is now SOLVED (preprint); see the last line of its block. Changes before that: Q4 is SOLVED (2026-12-06, later the same day: Bonami–Révész 2009), Q6 is PARTIALLY SOLVED (re-check of 2026-12-20), and Q3 is counted as STILL OPEN in its natural form. The counts above are those of the check of 6 December; now: SOLVED 3 (Q1, Q4, Q8), PARTIALLY SOLVED 1 (Q6), STILL OPEN 7, UNCLEAR 0.
 - Tools:
   - OpenAlex API (full-text search, relevance search, citing works);
   - arXiv API and arXiv web search;
@@ -29,7 +30,7 @@
 
 ### W001-Q1: The positivity set of a harmonic polynomial in R^3 is not polynomially small
 - Statement: For every $d>0$, is there $c_d>0$ with $|\{x\in B:P(x)>0\}|\ge c_dN^{-d}$ for every harmonic polynomial $P$ on $\mathbb R^3$ of degree $N\ge1$ with $P(0)>0$ ($B$ the unit ball)?
-- Status: UNCLEAR (claimed solved by Zhehui Wang, arXiv:2609.11444, an unrefereed 2026 preprint that discloses AI assistance; same status as P034-Q4 in `openness/C2_nodal.md`)
+- Status: SOLVED (preprint), since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (claimed solved by Zhehui Wang, arXiv:2609.11444, an unrefereed 2026 preprint that discloses AI assistance; same status as P034-Q4 in `openness/C2_nodal.md`)
 - Evidence:
   - Zhehui Wang, "Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions", arXiv:2609.11444 (v1 10 Sep 2026, v2 22 Sep 2026; unrefereed; AI assistance disclosed).
     - Claimed theorem (Theorem 1.6 of v2): for $n\ge3$, $B=B(p,1)$, and nonzero harmonic $u$ on $B$ with $u(p)=0$ (the abstract states the hypothesis as harmonic on $4B$), $\mathcal H^n(\{u>0\}\cap\frac12B)\ge c(\log(1+\mathcal N))^{1-n}$, where $\mathcal N=\log_2(\sup_B|u|/\sup_{\frac12B}|u|)$; the order is claimed optimal.
@@ -58,6 +59,7 @@
   - Also the P034-Q4 block of `openness/C2_nodal.md` (55 citing works of P034 scanned there).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low (not to be attacked: claimed solved, UNCLEAR by policy); key difficulty=no argument-principle tools in dimension 3;
   suggested angle=none (policy).
+- 2026-12-22, 02:39 PT: **SOLVED (preprint)**. Z. Wang, arXiv:2609.11444v2 (22 September 2026, unrefereed; automated assistance disclosed by the author), Theorem 1.6 with $n=3$, and the reduction above (a zero $p$ with $|p|<\frac12$; $\mathcal N<2N$) give $|\{P>0\}\cap B|\ge c(\log(1+2N))^{-2}$, so the answer is yes for every $d>0$. The complete proof was read line by line by two readers of this project, independently (`catalog/recheck/deep_check_N227_A.md`, `catalog/recheck/deep_check_N227_B.md`); one quoted estimate is used in a more general form than printed, and both reports repair this completely; no other gap. The priority is Wang's. This project has two later proofs (21 December 2026), one by the same scheme and one by a different method, and the exact order $(\log N)^{-2}$ (sheet N227; `targets/positivity-volume-analytic/AUDIT.md`). Nothing of the question remains open.
 
 ### W001-Q2: Dividing an equilateral triangle into n congruent (possibly disconnected) polygons
 - Statement: Determine the set $S$ of $n$ for which a closed equilateral triangle is the union of $n$ pairwise congruent pieces with disjoint interiors, each piece a finite union of polygons (not necessarily connected).

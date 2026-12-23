@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -15,6 +8,8 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{proposition*}{Proposition}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -31,8 +26,8 @@
 
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} A.~Volberg and F.~Nazarov, \emph{Heating of the Ahlfors--Beurling operator, and estimates of its norm}, Algebra i Analiz \textbf{15} (2003), no.~4, 142--158 (Russian); English transl.\ St.\ Petersburg Math.\ J. \textbf{15} (2004), no.~4, 563--573; DOI 10.1090/S1061-0022-04-00822-2; zbMATH 1061.47042 (no arXiv version). Location: \S4 ``Existence of the Bellman function. Proof of Theorem 3.2'', p.~153 of the Russian original (Russian journal pagination; section numbers agree with the translation).\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprint) as to the aim of the question: Burkholder's function, applied to the pair $(B\varphi,\varphi)$ without subordination and without heat extensions, gives the sharp norm $\|B\|_p=p-1$, $p\ge2$; Agazzi, Astala, Ba\~nuelos and seventeen coauthors \cite{AAB}, Corollary~2 (see Section~\ref{sec:prev}). A composition with heat extensions is not carried out there.\\
+\textbf{Our progress:} found already solved in the literature \cite{AAB}; the proof was checked independently twice by this project. A remark of this project (verified: two independent proofs, both audited): along the heat flow the integral of Burkholder's function of the pair $(B\varphi,\varphi)$ is in general not monotone, see Section~\ref{sec:prog}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -49,21 +44,99 @@ We wish we could use this Bellman function of Burkholder in our problem. But we 
 \subsection*{Precise restatement}
 For $p\ge2$, Burkholder's function (as written in \cite{NV03}) is $b(x,y)=(|x|-(p-1)|y|)(|x|+|y|)^{p-1}$. Its special convexity, combined with the differential subordination of one martingale to another, yields the sharp bound $\sup_\sigma\|T_\sigma\|_p\le p-1$ for martingale transforms with signs $\sigma$ \cite{Bu84,Bu91}. For the heat extensions of a test function $\varphi$ on $\R^2$ and of $R_1^2\varphi$ ($R_j$ the Riesz transforms) there is no subordination; the only link is the second-order identity displayed above.
 \begin{question*}
-Find a way to compose Burkholder's function (or the exact Bellman function of the problem) with heat extensions of second-order Riesz transforms, despite the absence of subordination. The implicit aim is to remove the factor $2$ in $\|B\|_{L^p\to L^p}\le2(p-1)$ for the Beurling--Ahlfors transform $B$, i.e.\ to reach the conjectured $p-1$ (see N015). The question is methodological, not a precise statement.
+Find a way to compose Burkholder's function (or the exact Bellman function of the problem) with heat extensions of second-order Riesz transforms, despite the absence of subordination. The implicit aim is to remove the factor $2$ in $\|B\|_{L^p\to L^p}\le2(p-1)$ for the Beurling--Ahlfors transform $B$, i.e.\ to reach $p-1$, at that time a conjecture (see N015). The question is methodological, not a precise statement.
 \end{question*}
 
 \section{Previous results}\label{sec:prev}
+\subsection*{Before the solution}
 \begin{itemize}
 \item \emph{In the source.} The authors bypass the obstruction by dualizing Burkholder's inequality (Lemma 4.1, Theorem 4.2), which gives the function of Theorem 3.2, following the approach of Petermichl and Volberg \cite{PV}. This yields $\|R_1^2-R_2^2\|_p\le p-1$ and $\|2R_1R_2\|_p\le p-1$ (Theorem 3.1), hence $\|B\|_p\le2(p-1)$ for $p\ge2$.
-\item \emph{Other routes that avoid the question.} Ba\~nuelos and M\'endez-Hern\'andez \cite{BMH} represent the operators through martingale transforms of space-time Brownian motion, where subordination is available, and recover $2(p^*-1)$. Using the conformality of the associated martingale, Ba\~nuelos and Janakiraman \cite{BJ} get $1.575(p^*-1)$, and Borichev, Janakiraman and Volberg \cite{BJV} get $\|B\|_p\le1.4\,p$ for $p\ge1000$.
-\item \emph{Quasiconvexity route.} Guerra \cite{Gu} proved quasiconvexity of the Burkholder function on symmetric matrices. The unrefereed AI-assisted preprint \cite{AAB} claims full quasiconvexity on $2\times2$ matrices and hence the sharp norm $\|B\|_p=p^*-1$; under the project's policy this claim is UNCLEAR (see N015). This route reaches the aim without composing Burkholder's function with heat extensions.
-\item \emph{Why UNCLEAR.} The question is methodological, with no fixed target, and its main aim is claimed achieved by a different route. \emph{Most recent confirmation of openness:} none (the question is not posed in later work).
+\item \emph{Other routes.} Ba\~nuelos and M\'endez-Hern\'andez \cite{BMH} represent the operators through martingale transforms of space-time Brownian motion, where subordination is available, and recover $2(p^*-1)$, $p^*=\max\{p,p/(p-1)\}$. Using the conformality of the associated martingale, Ba\~nuelos and Janakiraman \cite{BJ} get $1.575(p^*-1)$, and Borichev, Janakiraman and Volberg \cite{BJV} get $\|B\|_p\le1.4\,p$ for $p\ge1000$.
+\item \emph{A precise conjecture.} Ba\~nuelos and Wang conjectured that $\int_{\C}b(\partial f,\bar\partial f)\,dA\le0$ for all $f$ (Conjecture~2 in \cite{BMS}); since $\partial f=B\bar\partial f$, this is the use of Burkholder's function without subordination. Baernstein and Montgomery-Smith \cite{BMS} derived it from a conjecture of \v{S}ver\'ak, the quasiconvexity at $0$ of a simpler function~$L$. Guerra \cite{Gu} proved both for gradient fields $f=\nabla u$, $u$ real.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\subsection*{The solution}
+\begin{theorem*}[Agazzi, Astala, Ba\~nuelos et al.\ {\cite[Corollary~2]{AAB}}, version~2 of 8~October 2026]
+Write $Az=a_+z+a_-\bar z$ for a real $2\times2$ matrix $A$, and let $B_p(A)=[(p-1)|a_-|-|a_+|](|a_+|+|a_-|)^{p-1}$ for $2\le p<\infty$. For every $A\in\R^{2\times2}$ and every $\psi\in C^\infty_{\mathrm{per}}(Q;\R^2)$, $Q=\R^2/\Z^2$,
+\[
+\int_Q\bigl[B_p(A+D\psi)-B_p(A)\bigr]\,dx\ge0 .
+\]
+\end{theorem*}
+\noindent (The paper also has the case $1<p<2$ and the conclusion $\|B\|_p=p^*-1$ for all $1<p<\infty$; see N015.) For a map $f$ one has $a_+=\partial f$, $a_-=\bar\partial f$ and $\partial f=B\bar\partial f$, so $B_p(Df)=-b(B\varphi,\varphi)$ with $\varphi=\bar\partial f$, where $b$ is Burkholder's function in the form above. The case $A=0$ gives, by dilation and density,
+\begin{equation*}\tag{1}
+\int_{\C}b(B\varphi,\varphi)\,dA\le0\qquad\text{for all }\varphi\in L^p(\C),\ p\ge2 .
+\end{equation*}
+Burkholder's inequality $|x|^p-(p-1)^p|y|^p\le p(1-\frac1p)^{p-1}\,b(x,y)$ turns (1) into $\|B\varphi\|_p\le(p-1)\|\varphi\|_p$.
 
-\begin{thebibliography}{99}
+\smallskip
+\noindent\emph{What replaces subordination.} By a Mellin transform (1) reduces to $\int_QL(Du)\ge L(A)$ for $u=Ax+\psi$, where $L(A)=\det A$ if $|a_+|+|a_-|\le1$ and $L(A)=2|a_+|-1$ otherwise. The authors write $L(Du)$ as the maximum of $\det(z,\nabla u^2)+z\cdot(\nabla u^1-z)$ over the unit circle and, if $|\nabla u^1|\le1$, the point $z=\nabla u^1$. They choose $z=\nabla w$, where $w$ is the $L^2$-projection of the first component $u^1$ on the functions with gradient of length at most~$1$. So the relation between the two variables that is used is that they come from the gradient of one map; it enters through the null Lagrangian $\det$ and through this scalar projection. No martingale and no heat extension appears. An outline is on the sheet of N015.
+
+\smallskip
+\noindent\emph{What is answered and what is not.}
+\begin{itemize}
+\item Answered: Burkholder's function can be composed with $\varphi$ and its second order Riesz transform $B\varphi$ although there is no subordination, and this removes the factor $2$. This was the aim of the question.
+\item Not answered, and not needed for this aim: a proof in which Burkholder's function, or the exact Bellman function of the problem, is composed with the \emph{heat extensions} of $\varphi$ and of $R_1^2\varphi$ or $B\varphi$. The reason given in the source, that the link between the two extensions is of second order, is not affected. The simplest form of such a proof, monotonicity in time, is impossible for the pair $(B\varphi,\varphi)$; see Section~\ref{sec:prog}.
+\item \emph{The exact Bellman function} was found since then. Domelevo and Petermichl \cite[Theorem~1]{DP} (preprint of 21~December 2026) determine for all $\alpha,\beta\in\C$ and $1<p<\infty$ the supremum of the mean value of $|\beta+B\varphi|^p-(p^*-1)^p|\alpha+\varphi|^p$ over the trigonometric polynomials $\varphi$ of mean zero on the torus. It is the function that Burkholder found for differentially subordinate martingales with the initial values $\alpha$ and $\beta$; for $p>2$ it is $|\beta|^p-(p-1)^p|\alpha|^p$ if $|\beta|\le(p-1)|\alpha|$, and $p(1-\frac1p)^{p-1}\,b(\beta,\alpha)$ otherwise. The proof uses \cite[Theorem~1]{AAB}; heat extensions do not appear.
+\end{itemize}
+
+\smallskip
+\noindent\emph{Why this counts as solved.} The question is methodological and has no fixed formulation; its aim is reached. The paper \cite{AAB} is an unrefereed preprint by established researchers (automated assistance disclosed by the authors). Its proof was checked independently twice by this project, line by line; no gap was found (\texttt{catalog/\allowbreak recheck/\allowbreak sweep2\_A.md} and \texttt{catalog/\allowbreak recheck/\allowbreak second\_check\_\allowbreak N015\_N016.md}). No published objection to the preprint is known (December 2026); an unfounded objection of an online machine review is answered in the second report. The status should be revisited if a critique appears.
+
+\section{Our progress}\label{sec:prog}
+The credit for the solution belongs to the authors of \cite{AAB}. The following remark of this project concerns the heat-extension form of the question.
+
+\begin{proposition*}
+Let $k(s)=\min\{4s,\frac1{16s}\}$ and
+\[
+f(z)=\begin{cases}1/\bar z,&|z|\ge1,\\ \pm\frac12+k(|\zeta|)\,\zeta/|\zeta|,&\zeta=z\mp\frac12,\ |\zeta|<\frac14,\\ z&\text{in the rest of the unit disc.}\end{cases}
+\]
+Let $1<p<\infty$, $p\ne2$, and let $f_t=e^{t\Delta}f$ be the heat extension of $f$. Then $Df\in L^p$, and $I(t)=\int_{\C}B_p(Df_t)\,dA$ satisfies
+\[
+I(0)=0,\qquad I(t)>0\ \text{ for every }t>0,\qquad I(t)\to0\ \text{ as }t\to\infty .
+\]
+So $I$ is not monotone. \textup{(}For $1<p<2$, $B_p(A)=[\frac1{p-1}|a_+|-|a_-|](|a_+|+|a_-|)^{p-1}$.\textup{)}
+\end{proposition*}
+\noindent\emph{Meaning.} For $p>2$ and $\varphi=\bar\partial f$ the function $t\mapsto\int b(B\varphi_t,\varphi_t)\,dA=-I(t)$ starts at $0$, is negative for all $t>0$ and returns to $0$. So (1) cannot be proved by showing that this integral is monotone in $t$. This would be the most direct way to compose $b$ with heat extensions, and for some quartic functions on $\R^{2\times2}$ it does prove quasiconvexity (Bruno and Pasqualotto \cite{BP}). Proofs with additional terms or with another flow are not excluded.
+
+\begin{proof}
+\emph{(i) $I(0)=0$.} The function $f$ is Lipschitz and odd. We have $\partial f=4$, $\bar\partial f=0$ for $|\zeta|<\frac18$; $\partial f=0$, $|\bar\partial f|=\frac1{16}|\zeta|^{-2}$ for $\frac18<|\zeta|<\frac14$; $\partial f=1$, $\bar\partial f=0$ in the rest of the unit disc; $\partial f=0$, $|\bar\partial f|=|z|^{-2}$ for $|z|>1$. Let $p>2$. The integral of $B_p(Df)$ over $\{|z|>1\}$ is $\pi$; over each of the discs $\{|\zeta|<\frac14\}$ it is $-\frac{4^p\pi}{64}+\pi\bigl(\frac{4^p}{64}-\frac1{16}\bigr)=-\frac\pi{16}$; over the rest it is $-\bigl(\pi-\frac\pi8\bigr)$. The sum is $0$. For $p<2$ the integrand is $-\frac1{p-1}$ times the one for $p>2$.
+
+\emph{(ii) A potential.} Fix $t>0$. The function $u_t=\partial f_t=e^{t\Delta}\partial f$ is real and positive. So $\operatorname{curl}f_t=0$ and $f_t=\nabla U_t$ with $U_t$ even and real-analytic, and $Df_t=D^2U_t$ has the eigenvalues $\lambda_1=u_t+|\bar\partial f_t|$ and $\lambda_2=u_t-|\bar\partial f_t|$. At infinity $f_t=O(|z|^{-1})$ and $Df_t=O(|z|^{-2})$. The function $U_t$ is not radial, because $\partial f$ is not radial and $e^{t\Delta}$ is injective on $L^2$ and commutes with rotations.
+
+\emph{(iii) Reduction to $L$.} Let $L$ be the function of Section~\ref{sec:prev} and $\tilde L=L-\det$. By elementary integration, with constants $c_p>0$,
+\[
+B_p(A)=c_p\int_0^\infty s^{p-1}\tilde L(A/s)\,ds\quad(p>2),\qquad B_p(A)=c_p\int_0^\infty s^{p-1}L(A/s)\,ds\quad(1<p<2).
+\]
+The same integrals with absolute values are at most $C_p|A|^p$, and $Df_t\in L^p$. The determinant is a null Lagrangian, so $\int\det Df_t\,dA=0$ by the decay in (ii). Hence Fubini's theorem gives in both cases
+\[
+I(t)=c_p\int_0^\infty s^{p-1}E(s)\,ds,\qquad E(s)=\int_{\C}\tilde L(Df_t/s)\,dA .
+\]
+
+\emph{(iv) A counting formula.} For $s>0$ and $w\in\C$ let $\Psi_{s,w}(z)=\frac s2|z-w|^2-U_t(z)$, and let $N_s(w)$ be the number of critical points of $\Psi_{s,w}$ with positive definite Hessian. Then $N_s(w)\ge1$ for a.e.\ $w$, and
+\[
+E(s)=\int_{\C}(N_s(w)-1)\,dw\ge0 .
+\]
+Indeed, let $T(z)=z-\frac1sf_t(z)$. Then $\nabla\Psi_{s,w}=s(T-w)$ and $D^2\Psi_{s,w}=s\,DT$. We have $\tilde L(Df_t/s)=0$ where $\lambda_1\le s$, and $\tilde L(Df_t/s)=-(1-\frac{\lambda_1}s)(1-\frac{\lambda_2}s)=-\det DT$ where $\lambda_1>s$. Since $T-\mathrm{id}$ is bounded, $T$ is proper and has degree $1$. So for a.e.\ $w$ (Sard's theorem) the set $T^{-1}(w)$ is finite and the signs of $\det DT$ at its points add up to $1$. The points with $\lambda_1<s$ have sign $+1$; they are the points counted by $N_s(w)$. The area formula gives $E(s)=-\int_{\{\lambda_1>s\}}\det DT\,dA=\int(N_s(w)-1)\,dw$. Finally, $\Psi_{s,w}$ has a global minimum, so $N_s(w)\ge1$ for a.e.\ $w$.
+
+\emph{(v) $E(s)>0$ for a.e.\ $s\in(0,s_0)$, where $s_0=\lambda_1(0)>0$.} Let $0<s<s_0$ and let $Z_s$ be the set of minimum points of $\Psi_{s,0}$. It is compact, $Z_s=-Z_s$, and $0\notin Z_s$, because $D^2\Psi_{s,0}(0)$ has the eigenvalue $s-s_0<0$. If $Z_s$ is not connected, then it is the union of two disjoint non-empty compact sets, and for every small $w$ the function $\Psi_{s,w}$ has a local minimum near each of them; so $N_s(w)\ge2$ for a.e.\ small $w$, and $E(s)>0$ by (iv). It remains to show that $Z_s$ is not connected for a.e.\ $s$. On $Z_s$ we have $f_t(z)=sz$, hence
+\[
+W(z):=\partial_\theta U_t(z)=\operatorname{Re}\bigl(\overline{iz}\,f_t(z)\bigr)=0\qquad\text{and}\qquad \Lambda(z):=|z|^{-2}\operatorname{Re}\bigl(\bar z\,f_t(z)\bigr)=s .
+\]
+The function $W$ is real-analytic, and $W\not\equiv0$ because $U_t$ is not radial. So $\{W=0\}$ is a null set, and so is its image under the locally Lipschitz map $z\mapsto(\Lambda(z),z/|z|)$, $z\ne0$. By Fubini's theorem, for a.e.\ $s$ the set $\{z/|z|:z\in Z_s\}$ has length $0$. But this set contains two antipodal points. If $Z_s$ were connected, it would be an arc of length at least $\pi$.
+
+\emph{(vi) Conclusion.} By (iii), (iv) and (v), $I(t)>0$ for every $t>0$. Moreover $|I(t)|\le C_p\|Df_t\|_p^p\to0$ as $t\to\infty$, because $Df\in L^p$ and $1<p<\infty$.
+\end{proof}
+
+\noindent\emph{Credits and verification.} Functions of this type (discs packed in the unit disc) are the non-radial extremal functions of \cite[\S6]{BMS}, an observation of Iwaniec; for the radial ones $I(t)=0$ for all $t$. The counting formula (iv) is in substance \cite[Lemma~4.3]{Gu}. The proof does not use \cite{AAB}. The non-monotonicity has a second, independent proof: with $\pm\frac12+\zeta|2\zeta|^{-2\alpha}$, $0<\alpha<\min\{\frac12,\frac1p\}$, in the discs $|\zeta|<\frac12$, it gives $I(0)=0$ and $I(t)>0$ for large $t$ from \cite[Theorem~1]{AAB} and from the maximum points of $|\partial f_t|+|\bar\partial f_t|$. Both proofs were audited; the statement for every $t>0$ rests on the proof above. As far as we can tell the remark is new; it does not change the status of the problem. Audit records: \texttt{targets/burkholder-heat-flow/AUDIT.md}.
+
+\smallskip
+\noindent\emph{Numerical illustration} ($p=4$): $I(0.003)\approx4.4\cdot10^{-7}$, $I(0.01)\approx1.6\cdot10^{-4}$, $I(0.03)\approx4.7\cdot10^{-4}$, $I(0.1)\approx2.7\cdot10^{-5}$, $I(1)\approx6.5\cdot10^{-11}$.
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{NV03} A.~Volberg and F.~Nazarov, \emph{Heating of the Ahlfors--Beurling operator, and estimates of its norm}, Algebra i Analiz \textbf{15} (2003), no.~4, 142--158 (Russian); English transl.\ St.\ Petersburg Math.\ J. \textbf{15} (2004), no.~4, 563--573; DOI 10.1090/S1061-0022-04-00822-2.
 \bibitem{Bu84} D.~L. Burkholder, \emph{Boundary value problems and sharp inequalities for martingale transforms}, Ann.\ Probab.\ \textbf{12} (1984), 647--702.
 \bibitem{Bu91} D.~L. Burkholder, \emph{Explorations in martingale theory and its applications}, in: \'Ecole d'\'Et\'e de Probabilit\'es de Saint-Flour XIX---1989, Lecture Notes in Math.\ \textbf{1464}, Springer, Berlin, 1991, 1--66.
@@ -71,7 +144,10 @@ No progress yet.
 \bibitem{BMH} R.~Ba\~nuelos and P.~J. M\'endez-Hern\'andez, \emph{Space-time Brownian motion and the Beurling--Ahlfors transform}, Indiana Univ.\ Math.\ J. \textbf{52} (2003), 981--990; DOI 10.1512/iumj.2003.52.2218.
 \bibitem{BJ} R.~Ba\~nuelos and P.~Janakiraman, \emph{$L^p$-bounds for the Beurling--Ahlfors transform}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{360} (2008), no.~7, 3603--3612; DOI 10.1090/S0002-9947-08-04537-6.
 \bibitem{BJV} A.~Borichev, P.~Janakiraman and A.~Volberg, \emph{Subordination by conformal martingales in $L^p$ and zeros of Laguerre polynomials}, Duke Math.\ J. \textbf{162} (2013), no.~5, 889--924.
-\bibitem{Gu} A.~Guerra, \emph{Quasiconvexity of the Burkholder function on symmetric matrices}, arXiv:2608.23388 (2026).
-\bibitem{AAB} A.~Agazzi, K.~Astala, R.~Ba\~nuelos, G.~Bruno, G.~Cassese, D.~Faraco, A.~Guerra, M.~Hormozi, B.~Kirchheim, A.~Koski, V.~Kova\v{c}, J.~Kristensen, F.~Pasqualotto, I.~Prause, E.~Saksman, V.~\v{S}ver\'ak, L.~Sz\'ekelyhidi, R.~Tione, A.~Volberg and H.~Yang, \emph{Sharp Higher Integrability Theory, Part~I: The $L^p$-norm of the Beurling--Ahlfors transform}, arXiv:2609.28311 (v2, 2026), unrefereed.
+\bibitem{BMS} A.~Baernstein~II and S.~J. Montgomery-Smith, \emph{Some conjectures about integral means of $\partial f$ and $\bar\partial f$}, in: Complex Analysis and Differential Equations (Uppsala, 1997), Acta Univ.\ Upsaliensis Skr.\ Uppsala Univ.\ C Organ.\ Hist.\ \textbf{64}, Uppsala Univ., Uppsala, 1999, 92--109; arXiv:math/9709215.
+\bibitem{BP} G.~Bruno and F.~Pasqualotto, \emph{Quasiconvexity for the Dacorogna--Marcellini energy}, preprint, arXiv:2608.06367 (August 2026; not refereed; automated assistance disclosed by the authors).
+\bibitem{DP} K.~Domelevo and S.~Petermichl, \emph{The Bellman function of the Beurling--Ahlfors transform}, preprint, arXiv:2612.35448 (21~December 2026; not refereed; automated assistance disclosed by the authors).
+\bibitem{Gu} A.~Guerra, \emph{Quasiconvexity of the Burkholder function on symmetric matrices}, preprint, arXiv:2608.23388 (August 2026; not refereed; automated assistance disclosed by the author).
+\bibitem{AAB} A.~Agazzi, K.~Astala, R.~Ba\~nuelos, G.~Bruno, G.~Cassese, D.~Faraco, A.~Guerra, M.~Hormozi, B.~Kirchheim, A.~Koski, V.~Kova\v{c}, J.~Kristensen, F.~Pasqualotto, I.~Prause, E.~Saksman, V.~\v{S}ver\'ak, L.~Sz\'ekelyhidi, R.~Tione, A.~Volberg and H.~Yang, \emph{Sharp Higher Integrability Theory, Part~I: The $L^p$-norm of the Beurling--Ahlfors transform}, preprint, arXiv:2609.28311 (version~1, 23~September 2026; version~2, 8~October 2026; not refereed; automated assistance disclosed by the authors).
 \end{thebibliography}
 \end{document}

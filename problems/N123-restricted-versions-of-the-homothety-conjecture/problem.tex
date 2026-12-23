@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Template for one problem of the Nazarov problem collection.
 % Copy to problems/<id>-<slug>/problem.tex and fill in every section.
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
@@ -34,20 +35,17 @@
 \textbf{Source:} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, A.~Stancu, V.~Yaskin, \emph{Two results on the homothety
 conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat. Argentina \textbf{69} (2026), no.~1, 93--108, DOI
 10.33044/revuma.5089; no arXiv version; \S1 (Introduction), p.~94 \cite{ANRSY26}.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result, strengthened in a second and a third pass --- rigidity
-near $D=\frac12$. First pass: if origin-symmetric planar convex bodies $K_n$ satisfy $K_n^{D_n}=\lambda_nK_n$ with $D_n\to\frac12$ and, after linear
-normalisation, their support functions converge in $C^2$, then the limit is an ellipse; hence an origin-symmetric body with a $C^2$ support function
-that satisfies $K^{D_n}=\lambda_nK$ along a sequence $D_n\to\frac12$ is an ellipse, and continuing a smooth non-elliptic Radon body (a solution of the
-limiting problem) to symmetric counterexamples fails in the $C^2$ topology. Second pass: local rigidity near ellipses, uniform as $D\to\frac12$, which
-answers positively Problem~6.3 of version~1 of our paper: there is an absolute $\gamma>0$ such that every origin-symmetric $K$ with $K^D=\lambda K$
-for some $D\in(\frac{23}{50},\frac12)$ and $\|h_{AK}-1\|_{C^9}<\gamma$ for some $A\in GL(2)$ is an ellipse; with \cite[Theorem~1.1]{ANRSY26}, for
-every $D_0\in(0,\frac12)$ some $C^9$-neighbourhood of the ellipses contains no other solutions with $D\in[D_0,\frac12)$. Third pass: the same in $C^4$
-with explicit constants and a wider range: every origin-symmetric $K$ with $K^D=\lambda K$ for some $D\in(\frac7{18},\frac12)$ and
-$\|h_{AK}-1\|_{C^4}<3.8\cdot10^{-7}$ for some $A\in GL(2)$ is an ellipse. The results of all three passes
-are new as far as we can tell. The symmetric case for a single $D$, the same rigidity in $C^m$ for $m<4$ (in particular $m=2$), and solutions with non-smooth Radon limits such as
-the affine-regular hexagon remain open; first pass: paper final; second pass: version~2 of the paper final; third pass: version~3 of the paper
-final --- see the section \emph{Our progress} below.
+\textbf{Literature status:} SOLVED (unrefereed public proof of 14~December 2026, checked independently twice by this project): yes. A.~V\'azquez \cite{Vaz26a} (automated assistance disclosed by the author) proved: if
+$K\subset\R^2$ is an origin-symmetric convex body and $K^D=\lambda K$ for one $D\in(0,\frac12)$ and some $\lambda>0$, then $K$ is an ellipse. No smoothness and no closeness to an ellipse is
+assumed; see Section~\ref{sec:prev}.\\
+\textbf{Our progress:} found already solved in the literature \cite{Vaz26a}; the proof was checked independently twice by this project. The priority is V\'azquez's. This project has later proofs of
+the same theorem (21~December 2026), found independently and by different methods; they are verified (passed hostile audit and blind reconstruction).
+\emph{What is ours, as far as we can tell, and not in his texts:} the results on the body of buoyancy in place of the body of flotation. In the plane every convex body, symmetric or not, that is homothetic to its body of
+buoyancy for one density in $(0,1)$ is an ellipse, for every centre of the homothety and for both signs of $\lambda$; it is enough that the body of buoyancy is an affine image of $K$. In
+$\R^n$, $n\ge3$, the same is proved, for one density and $\lambda>0$, for all linear images of unconditional convex bodies and, more generally, for origin-symmetric bodies with enough hyperplane
+reflections. For the body of flotation and convex bodies in $\R^n$, $n=p+q\ge3$, that are invariant under $O(p)\times O(q)$ our theorem of 21~December is not the first: a text of V\'azquez
+\cite{Vaz26b} of 14~December 2026, which we have checked once, is more general. The earlier partial results on this sheet (rigidity in $C^2$ as $D\to\frac12$, uniform local rigidity near ellipses;
+8--10~December 2026) are special cases of the planar theorem; they were proved before it by different, quantitative methods (paper final, version~5) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -74,10 +72,29 @@ $\delta=D\,\mathrm{vol}_2(K)$, and $K^D=\emptyset$ for $D\in(\frac12,1)$ \cite{A
 Let $K\subset\R^2$ be an origin-symmetric convex body with $K^D=\lambda K$ for some $D\in(0,\frac12)$ and $\lambda>0$, with
 no closeness to the disc assumed. Must $K$ be an ellipse?
 \end{question*}
-Other restricted versions suggested by the same sentence (restrictions on $D$ or $\lambda$ for non-symmetric bodies; the
-analogous questions in $\R^n$, $n\ge3$) are also open.
+The source states no precise question; it says only that one can consider restricted versions of the conjecture. We take the version whose local form is \cite[Theorem~1.1]{ANRSY26},
+and the word ``solved'' on this sheet refers to this Question alone. Other restricted versions suggested by the same sentence (restrictions on $D$ or $\lambda$ for non-symmetric bodies;
+the analogous questions in $\R^n$, $n\ge3$) are different questions; for them see \emph{Still open} in the section \emph{Our progress}.
 
 \section{Previous results}\label{sec:prev}
+\subsection*{The solution}
+\begin{quote}
+\textbf{Theorem} (V\'azquez \cite{Vaz26a}). \emph{Let $K\subset\R^2$ be a centrally symmetric convex body. If $K_\delta$ is homothetic to $K$ for one $\delta\in(0,\frac12\mathrm{vol}_2(K))$, then $K$ is an ellipse.}
+\end{quote}
+With $\delta=D\,\mathrm{vol}_2(K)$ this is the Question. So the answer is \emph{yes}, and no part of the Question remains open.
+
+\smallskip\noindent\emph{Idea of the proof.} In suitable coordinates $K=\{(x,y):|x|\le R,\ |y-m(x)|\le F(x)\}$, where $m$ is odd, $F$ is even, and $m\le0$ on $[0,R]$ with equality at some interior points, the
+\emph{contacts}; the coordinates come from an extremal shear, and they can be chosen such that $FF'=-x$ at all contacts. So on an interval of contacts $\partial K$ is an arc of a circle with centre $0$. At a contact
+$K$ and its mirror image in the $x$-axis have a common support line. Hence the caps that the parallel line at $\lambda$ times the distance from $0$ cuts off from the two bodies have the same area, and a comparison of their vertical slices
+shows that all points between the two ends of the chord of $K$ on this line (folded into the first quadrant) are contacts. In polar angles the intervals that a longest interval of contacts produces in this way fill a strictly longer one, unless
+it is the whole quadrant. So $K$ is a disc in these coordinates.
+
+\smallskip\noindent\emph{Why this counts as solved.} The text is public but not refereed; the author calls it a research draft with a proposed proof that awaits independent review. The proof was read completely, line by line, by two readers of
+this project, independently of each other (22~December 2026); both found it complete and correct. Moreover, the section \emph{Our progress} contains other proofs of the same theorem, which were written without knowledge of this text.
+\emph{Dates:} \cite{Vaz26a} was uploaded on 14~December 2026, 04:03 Pacific time, according to the log of the host (a second version of 04:15 changes only remarks on the literature); our first proof is of 21~December 2026, 17:05 Pacific
+time, and we learned of \cite{Vaz26a} on 22~December.
+
+\subsection*{Related results}
 \begin{itemize}
 \item \textbf{Local symmetric case} \cite[Theorem~1.1]{ANRSY26}: for every compact interval $I\subset(0,\frac12)$ there is
 $\gamma>0$ such that if $K^D=\lambda K$ for some $D\in I$ and $\lambda>0$, $K\subset\R^2$ is origin-symmetric, and
@@ -96,32 +113,243 @@ only for $p=2$.
 with $0\in\mathrm{int}\,K$ and $K_\delta=\lambda(\delta)K$ for every $\delta$ in a non-empty open interval is an ellipse (no
 symmetry assumed); for $n\ge3$, an origin-symmetric infinitely smooth $K$ with $K_\delta$ homothetic to $K$ for every
 $\delta\in(\delta_0,\mathrm{vol}_n(K)/2)$ is an ellipsoid.
+\item \textbf{One $\delta$, bodies of revolution (December 2026).} Stancu \cite[Theorem~1]{Sta26} (preprint, unrefereed; automated
+assistance disclosed by the author): let $K$ be a centrally symmetric convex body of revolution in $\R^n$, $n\ge3$, or a centrally
+symmetric planar convex body with an axis of symmetry. If $K_\delta$ is a positive homothetic copy of $K$ for one
+$\delta\in(0,\frac12\mathrm{vol}_n(K))$, then $K$ is an ellipsoid; no regularity and no closeness to a ball is assumed. These cases are
+also contained in \cite{Vaz26a,Vaz26b} (four days older) and in the theorems of the section \emph{Our progress}. Not contained in \cite{Sta26}: planar symmetric bodies without an axis of symmetry,
+and in $\R^n$ the bodies that are invariant under $O(p)\times O(q)$ with $p,q\ge2$.
+\item \textbf{One $\delta$, block symmetries (December 2026).} V\'azquez \cite{Vaz26b} (14~December 2026; unrefereed; read line by line once by this project, no error found, one quoted lemma replaced): let $n\ge3$, and let $K\subset\R^n$ be a convex body that is invariant, in suitable affine
+coordinates, under $O(d_1)\times\dots\times O(d_q)$, $d_1+\dots+d_q=n$, where at most two of the $d_i$ are less than~$3$. If $K_\delta$ is homothetic to $K$ for one $\delta\in(0,\frac12\mathrm{vol}_n(K))$, then $K$ is an ellipsoid. For two
+blocks this is the statement of part (a) of the second theorem in the section \emph{Our progress}. The text takes from \cite[Lemma~2]{WY11} that $\partial K$ is of class $C^1$; the proof that is printed there
+needs $\delta$ to be small, depending on $K$. For $K=-K$ and every $\delta$ a proof is in our report on the reading (see the audit records).
 \item \textbf{The limit $D\to\frac12$.} Zawalski \cite[\S3.3]{Zaw25}: for origin-symmetric $K$ and
 $\delta=\frac12\mathrm{vol}_n(K)-\varepsilon$, $\varepsilon^{-1}K_\delta\to(IK)^\circ$ in the Hausdorff metric as
 $\varepsilon\to0^+$, where $IK$ is the intersection body. So the limiting equation is $(IK)^\circ=cK$, i.e.\
 $h_K(\theta)\,\mathrm{vol}_{n-1}(K\cap\theta^\perp)=\mathrm{const}$, the condition of the fifth Busemann--Petty problem;
-in the plane it has non-elliptic solutions, bounded by Radon curves \cite{Day47} (see \cite[\S1]{ANRY21}). The openness
-check suggests that these might continue to symmetric counterexamples for $D$ near $\frac12$, which Theorem~1.1 does not
-exclude.
-\item \textbf{Most recent confirmation of openness:} Fish--Ryabogin--Sun--Yaskin \cite[\S1]{FRSY26} (October 2026): ``The
+in the plane it has non-elliptic solutions, bounded by Radon curves \cite{Day47} (see \cite[\S1]{ANRY21}). By the theorem of \cite{Vaz26a} the non-elliptic Radon bodies do not continue to symmetric solutions with $D<\frac12$.
+\item \textbf{One-parameter families and outer billiards.} $K^D=\lambda K$ means that $\partial K$ is an invariant curve of the outer billiard about the table
+$\lambda K$. Known rigidity results assume families: a table whose exterior is foliated by invariant curves is an ellipse (Bialy \cite{Bia24}); a convex curve $\gamma$
+with a parametrisation such that for every small $c$ the chords from $\gamma(x)$ to $\gamma(x+c)$ cut off a constant area is a conic (Arnold--Tabachnikov
+\cite{AT21}); a strictly convex planar body of class $C^1$ all of whose illumination bodies are homothetic to it with a common centre is an ellipse
+\cite{JC15}. A single invariant curve not homothetic to the table is no restriction: for origin-symmetric $K$ with $\partial K$ strictly convex and $C^1$, $\partial K$ is an
+invariant curve of the outer billiard about each $K^D$, $D<\frac12$.
+\item \textbf{The body of buoyancy.} Zawalski \cite[Question~2]{Zaw25} asks the same question for the body of buoyancy $B_\delta(K)$, the convex body bounded
+by the centroids of the parts of volume $\delta$ that hyperplanes cut off from $K$. For $K=-K$ and $\delta=\frac12\mathrm{vol}_n(K)$ it is the centroid body
+of $K$, and the answer is positive in the plane (\cite{Pet55}, \cite[Theorem~6.2]{BMS19}) and, near the ball, for $n\ge3$ \cite{Reu26}; an unrefereed 2026
+preprint treats $3\le n\le25$, all large $n$, and, for bodies with an unconditional linear image, all $n$ \cite{Che26}, and a second one by the same author
+claims the general case. For planar bodies close to the disc and every fixed $\delta$ a positive answer was announced in a lecture \cite{Sha26}.
+A neighbouring question is Ulam's: $B_\delta(K)$ is a ball about the centroid of $K$ if and only if $K$ floats in equilibrium in every orientation, and then $K$ need not be a ball
+(Ryabogin \cite{Rya22}).
+De Groot and Price \cite[Theorem~1]{GP26} (29~October 2026, unrefereed; only the statement was read by us) construct such bodies for every $n\ge3$ and certain
+$\delta\ne\frac12\mathrm{vol}_n(K)$, arbitrarily close to the ball: strictly convex origin-symmetric bodies of revolution with real-analytic boundary.
+\item \textbf{Last confirmation of openness before the solution:} Fish--Ryabogin--Sun--Yaskin \cite[\S1]{FRSY26} (October 2026): ``The
 homothety conjecture, proposed by Sch\"utt and Werner [21], says that if a convex body in $\mathbb R^n$ is homothetic to one
 of its convex bodies of flotation, then it is an ellipsoid. For partial results, the reader is referred to [4], [23],
 [24].'' (There [21], [4], [23], [24] are \cite{SW94}, \cite{ANRSY26}, \cite{Sta06}, \cite{WY11}.) They treat only
-intervals of $\delta$; the openness check (December 2026) found no global result for a single $D$ and symmetric $K$.
+intervals of $\delta$; our search of 6 December 2026 found no global result for a single $D$ and symmetric $K$; the first one that we know is \cite{Vaz26a}, of 14 December 2026.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result (two passes).
+found already solved in the literature \cite{Vaz26a} (see Section~\ref{sec:prev}); the proof was checked independently twice by this project. The priority is V\'azquez's. The proofs of the planar theorem in this section are later
+(21~December 2026); they were found independently and by different methods, and they are verified (passed hostile audit and blind reconstruction). The results on the body of buoyancy are not in his texts.
 
 \begin{quote}
-\textbf{Answer (partial): rigidity as $D\to\frac12$ in the $C^2$ topology (first pass), and local rigidity near ellipses, uniform as $D\to\frac12$,
-in the $C^9$ topology (second pass); the question for a single $D$ remains open.} Let $h_K$ and
+\textbf{Answer: yes.} \emph{Theorem (one density, all origin-symmetric planar bodies; first proved in \cite{Vaz26a}).} Let $K\subset\R^2$ be a convex body with $K=-K$. If $K^D=\lambda K$
+for one $D\in(0,\frac12)$ and some $\lambda>0$, then $K$ is an ellipse.
+
+Both hypotheses are needed. Without symmetry the statement is false \cite[Theorem~1.2]{ANRSY26}. For $D=\frac12$ one has $K^{1/2}=\{0\}$ for every $K=-K$, and the limiting
+equation $h_K(\theta)\rho_K(\theta+\frac\pi2)=\mathrm{const}$ has all Radon bodies as solutions. In terms of outer billiards: if the outer billiard about a strictly convex table
+$L=-L$ has the invariant curve $s\,\partial L$ for one $s>1$, then $L$ is an ellipse.
+
+\emph{Outline of the proof.} Let $e(\varphi)=(\cos\varphi,\sin\varphi)$, $e'(\varphi)=(-\sin\varphi,\cos\varphi)$, let $h$ and $\rho$ be the support and the radial function of $K$, and
+$Q=\rho^2$. They have period $\pi$, and we count on the circle $S=\R/\pi\Z$.
+
+\emph{1. The equation.} By a theorem of Meyer and Reisner \cite[Theorem~3]{MR91} every support line of $K^D$ cuts off the area $D\,\mathrm{vol}_2(K)$, $K^D$ is strictly convex, and each support line
+touches $K^D$ at the midpoint of its chord. (In the plane this is short: by concavity, the reflection of the cut-off cap in the midpoint of its chord is contained in $K$.) So
+$K^D=\lambda K$ says that the chord of $K$ with normal $e(\varphi)$ at the level $\lambda h(\varphi)$ has the ends $E_\pm=\lambda X\pm\ell e'$, where $X=he+h'e'$ is the point of $\partial K$ with
+normal $e(\varphi)$. Hence $|E_+|^2-|E_-|^2=4\lambda\ell h'$. The equation is invariant under $SL(2)$.
+
+\emph{2. Regularity.} $K$ is strictly convex, because $K^D$ is. If $K$ had a corner $p$, all chords for the normals at $p$ would have the midpoint $\lambda p$, and by $K=-K$ the curve
+$\partial K$ would contain an arc $\Gamma$ and its translate $\Gamma-2\lambda p$; this is impossible for a strictly convex body. So $\partial K$ is $C^1$, $E_\pm$ are $C^1$ functions of $\varphi$ by the
+implicit function theorem, and so is $X=(E_++E_-)/(2\lambda)$; thus $h\in C^2$, and strict convexity gives $h+h''>0$. The polar angles $\alpha_\pm(\varphi)$ of $E_\pm(\varphi)$ are strictly
+increasing $C^1$ functions, and $0<\alpha_+-\alpha_-<\pi$ because $\lambda>0$: they are different points of $S$.
+
+\emph{3. Critical points.} The functions $h'$ and $Q'$ have the same zeros on $S$ and the same sign between them. By the first step, $\varphi$ is a zero if and only if
+$F(\varphi):=Q(\alpha_+(\varphi))-Q(\alpha_-(\varphi))=4\lambda\ell h'$ vanishes.
+
+\emph{4. Main step.} Suppose that $h'$ has only two sign changes on $S$ and that $h$ is not constant on any interval. Then $Q$ is strictly increasing on an arc $A$ and strictly decreasing on
+the complementary arc $B$. At a critical point $\varphi$ of $h$ the function $Q$ takes the same value at the two different points $\alpha_\pm(\varphi)$, so one of them is in $A$ and the other in $B$. As $\alpha_+$ and $\alpha_-$
+increase, $F$ is strictly monotone on the interval of all $\varphi$ with $\alpha_-(\varphi)\in A$, $\alpha_+(\varphi)\in B$, and also on the interval of all $\varphi$ with $\alpha_-(\varphi)\in B$, $\alpha_+(\varphi)\in A$. So $h$ has
+exactly two critical points on $S$, and $F'\ne0$ there, i.e.\ both are non-degenerate.
+
+\emph{5. The group.} Let $G$ be the set of $T\in SL(2)$ for which $h_{TK}'$ has at most two sign changes on $S$. It is closed, and it contains every $T$ of large eccentricity. Suppose that $K$ is not an
+ellipse. By the fourth step each $T\in G$ is an interior point of $G$, unless $h_{TK}$ is constant on an interval, that is, unless $\partial K$ contains an arc of an ellipse $\{|Tx|=r\}$; modulo rotations this happens only
+for countably many $T$. Modulo rotations $SL(2)$ is a plane, and a plane without a countable set is connected; so $G=SL(2)$. On the other hand, if $T$ is chosen such that $TK$ has the least perimeter,
+then the second Fourier coefficients of $h_{TK}$ vanish (Green \cite{Gre53}); so $h_{TK}'$ is orthogonal to $1,\cos2\varphi,\sin2\varphi$ and has at least four sign changes on $S$, unless it is $0$. As $T\in G$, it is $0$,
+$TK$ is a disc, and $K$ is an ellipse, a contradiction.
+
+\emph{A second proof} (no regularity of $K$ is needed). Let $Q$ be any quadratic form on $\R^2$ with the bilinear form $Q(\cdot,\cdot)$. As
+$E_\pm=\lambda X\pm\ell e'$, we have $Q(E_+)-Q(E_-)=4\lambda\ell\,Q(X,e')$, and $Q(X,e')$ is, up to a positive factor, the derivative of $Q$ along $\partial K$ at $X$. So $X$ is a
+critical point of $Q$ on $\partial K$ if and only if $Q(E_+)=Q(E_-)$. If $Q$ has only one maximum and one minimum on the closed curve $\partial K/\{\pm1\}$, then for a critical point $X$ the
+points $E_+$ and $E_-$ lie on different monotone arcs, $Q(E_+)-Q(E_-)$ is strictly monotone near $X$, and critical points can neither appear nor merge when $Q$ moves. So the set of these forms $Q$ is
+open, and it is closed outside the countable set of forms that are constant on an arc of $\partial K$. It contains $\langle x,e\rangle^2$. Hence, if $K$ is not an ellipse, every form
+$Q\ne0$ has this property (with weak monotonicity). Then the place of its maximum or, as the maximum may be attained on an arc, the centre of mass (with the density $Q-m$) of the arc on which $Q$ exceeds
+the mean $m$ of its largest and smallest value, defines a continuous map from the sphere of all forms with $\|Q\|=1$ to the circle $\partial K/\{\pm1\}$ that has different values at
+$Q$ and $-Q$. This contradicts the Borsuk--Ulam theorem.
+
+\emph{What was known.} The theorem itself: \cite{Vaz26a}, a week before our proofs, which were found independently and by different methods. Partial results for one density: bodies close to an ellipse, for $D$ in a compact subset of $(0,\frac12)$ \cite[Theorem~1.1]{ANRSY26}; every $K$, if $D$ is small depending on $K$
+\cite{Sta06,Sta09,WY11}; bodies with an axis of symmetry \cite[Theorem~1]{Sta26} (18~December 2026). For all $D$ in an interval: \cite[Theorem~5.2]{FRSY26}. A manuscript of Rodriguez Marcondes and Stancu \cite{RMS26} of February 2026 still calls the conjecture open for centrally symmetric bodies.
+
+\emph{Credit.} The theorem is V\'azquez's \cite{Vaz26a}; his proof starts from the same first step and then goes another way (an extremal shear and a reflection, see Section~\ref{sec:prev}). The first step is Dupin's theorem and the theorem of Meyer and Reisner \cite{MR91} (convexity was also proved by K.~Ball, see the remark there). The minimal position in the fifth step is Green's
+\cite{Gre53}, and the count of sign changes is the classical argument behind the Sturm--Hurwitz theorem. The main step and the connectedness argument, that is, the method and not the result, are new as far as we can tell (searches: arXiv, the works citing
+\cite{MR91,SW94,WY11,JC15}, the literature on outer billiards, and the web).
+\end{quote}
+
+\begin{quote}
+\textbf{One density, bodies with symmetries, every dimension.} \emph{Theorem.} Let $n\ge2$. No smoothness and no closeness to an ellipsoid is assumed.\\
+(a) Let $n=p+q$, $p,q\ge1$, and let $K\subset\R^p\times\R^q$ be a convex body invariant under $O(p)\times O(q)$. If $K_\delta=\lambda K$ for one
+$\delta\in(0,\frac12\mathrm{vol}_n(K))$ and some $\lambda>0$, then $K$ is an ellipsoid.\\
+(b) Let $K\subset\R^n$ be a linear image of an unconditional convex body, that is, of one that is invariant under the reflections in all coordinate hyperplanes.
+Let $B_\delta(K)$ be the body of buoyancy: the convex body whose boundary points are the centroids of the parts of volume $\delta$ that hyperplanes cut
+off from $K$. If $B_\delta(K)=\lambda K$ for one $\delta\in(0,\mathrm{vol}_n(K))$ and some $\lambda>0$, then $K$ is an ellipsoid.\\
+In both parts $K=-K$; so a homothety between $K$ and $K_\delta$ or $B_\delta(K)$ is centred at $0$. The bodies in (a) are unconditional; so (b) applies to them, too.
+For $q=1$, $n\ge3$ they are the origin-symmetric convex bodies of revolution. The statement of (a) is not new: V\'azquez \cite{Vaz26b} (14~December 2026, unrefereed, checked once by us) has it for more general groups, and Stancu \cite[Theorem~1]{Sta26} for the
+bodies of revolution. Part (b) answers Question~2 of \cite{Zaw25} positively for all convex bodies with an
+unconditional linear image.
+For $n=2$, (a) is contained in the theorem above (it concerns the bodies with an axis of symmetry); the proof given here is independent of it.
+For $n=2$, (b) is contained in the theorem on the body of buoyancy of planar bodies, which needs no symmetry. Together: the answer to Question~2 of \cite{Zaw25} is positive for $n=2$, and for $n\ge3$ if $K$ has an unconditional linear image.
+
+\emph{Outline of (a).} For unit vectors $\xi\in\R^p$, $\eta\in\R^q$ put $\theta_\varphi=(\xi\sin\varphi,\eta\cos\varphi)$,
+$\theta_\varphi'=\frac{d}{d\varphi}\theta_\varphi$; by symmetry $h(\varphi)=h_K(\theta_\varphi)$ and $\rho(\varphi)=\rho_K(\theta_\varphi)$ do not depend on
+$\xi,\eta$. By a theorem of Meyer and Reisner \cite[Theorem~3]{MR91}, valid for every convex $K=-K$, the equation in (a) gives
+$\lambda h'(\varphi)=\langle c,\theta_\varphi'\rangle$, where $c$ is the centroid of the section $S_\varphi=K\cap\{\langle x,\theta_\varphi\rangle=\lambda h(\varphi)\}$.
+If $\rho$ is nonincreasing on $[0,\frac\pi2]$, the reflection $x\mapsto x-2\langle x,\theta_\varphi'\rangle\theta_\varphi'$ maps the part of $S_\varphi$ with
+$\langle x,\theta_\varphi'\rangle>0$ into $S_\varphi$; so $h'(\varphi)\le0$, with equality only if $S_\varphi$ is mirror symmetric. The equation is invariant
+under $(y,z)\mapsto(y,\mu z)$. For the smallest $\mu$ for which $h$ is nonincreasing on $[0,\frac\pi2]$ (it exists because the support points satisfy
+two-sided linear bounds near $\varphi=0$ and $\varphi=\frac\pi2$; $\rho$ is then nonincreasing, too) a limit argument gives a zero of $h'$ in the open interval
+$(0,\frac\pi2)$. At every such zero $\varphi$ the section is mirror symmetric; so $\rho$ has the same value at $\varphi-\gamma$ and $\varphi+\gamma$, the
+directions of the ends of a chord, $0<\gamma<\frac\pi2$. Hence $\rho$ is constant between them (angles folded into $[0,\frac\pi2]$), and $h'=0$ there. An
+elementary argument with these intervals shows that $\rho$ is constant; it uses $\gamma<\frac\pi2$, i.e.\ $\lambda>0$, and must do so because of the Radon
+bodies ($\lambda\to0$). For the bodies in (a) the same argument also proves (b): one may assume $\delta\le\frac12\mathrm{vol}_n(K)$, and the reflection is applied to
+the sections at all levels above the cutting hyperplane; \cite{MR91} is not needed.
+
+\emph{Outline of (b)} (by the method of \cite[Theorem~10.1]{Che26}, where $\delta=\frac12\mathrm{vol}_n(K)$). We may assume that $K$ is unconditional and that
+$\delta\le\frac12\mathrm{vol}_n(K)$. For a unit vector $u$ let $x(u)=\nabla h_K(u)$ be the point of $\partial K$ with the outer normal $u$, and $t(u)\ge0$ the level at
+which the hyperplane with the normal $u$ cuts off the volume $\delta$. The equation says that $\delta\lambda\,x(u)$ is the integral of $x$ over
+$K\cap\{\langle x,u\rangle\ge t(u)\}$; differentiation (Dupin) shows that $h_K$ is $C^2$ and that $\partial K$ has positive curvature. For a matrix $A$ with trace $0$ put
+$F_A(u)=\langle u,Ax(u)\rangle$. The divergence theorem for the vector field $(\langle x,u\rangle-t(u))_+Ax$ gives
+\[
+\delta\lambda\,F_A(u)=\int_{S^{n-1}}(\langle x(v),u\rangle-t(u))_+\,F_A(v)\,dS_K(v),
+\]
+where $S_K$ is the surface area measure of $K$. Fix $i\ne j$. The functions $f(u)=u_ix_j(u)$ and $g(u)=u_jx_i(u)$ are of this form; they are odd in $u_i$ and in $u_j$, and
+positive on $\Omega=\{u:u_i>0,\,u_j>0\}$. So on $\Omega$ both satisfy the integral equation with the kernel $\psi(z+a+b)-\psi(z-a+b)-\psi(z+a-b)+\psi(z-a-b)$, where
+$\psi(r)=(r-t(u))_+$, $a=u_ix_i(v)>0$, $b=u_jx_j(v)>0$ and $z=\sum_{l\ne i,j}u_lx_l(v)$. As $\psi$ is convex, the kernel is nonnegative; it is positive exactly for
+$|t(u)-z|<a+b$. The quotient $f/g$ extends to a continuous positive function on the closure of $\Omega$. Let $s$ be its maximum there, and let $Z$ be the set of the points of $\Omega$ with
+$f=sg$. The function $sg-f\ge0$ satisfies the same equation; so if $u\in Z$, then all $v\in\Omega$ with $|t(u)-z|<a+b$ belong to $Z$. The set $Z$ is not empty: if $f/g$ takes
+the value $s$ only at boundary points of $\Omega$, one lets $u\in\Omega$ tend to such a point in this equation. Next, $Z$ meets the plane $P$ of $e_i,e_j$: if $u\in Z$ is not in $P$,
+then either $Z$ contains points of $P$, or it contains a point $v$ for which the projection of $x(v)$ to $P$ is longer than the one of $x(u)$ by a factor bounded away
+from $1$; the second case can occur only finitely often in succession.
+For $u\in P\cap\Omega$ the point $v=u$ is admissible, since $z=0$ and $a+b=h_K(u)>t(u)$; so $Z\cap P$ is open and closed in the arc $P\cap\Omega$, and it is the whole arc. The same
+holds for the minimum of $f/g$; so $f/g$ is constant. As this is true for all pairs $i,j$, there are constants $d_l>0$ such that $\nabla h_K(u)$ is a multiple of
+$(d_1u_1,\dots,d_nu_n)$; hence $h_K^2$ is a quadratic form.
+
+\emph{Fewer reflections.} \emph{Let $K\subset\R^n$, $n\ge2$, be a convex body with $K=-K$ and $B_\delta(K)=\lambda K$ for one $\delta\in(0,\mathrm{vol}_n(K))$ and some $\lambda>0$.
+If the normals of the hyperplane reflections that preserve some linear image of $K$ span $\R^n$, then $K$ is an ellipsoid.} For $n\le3$ this is the class of (b); for every $n\ge4$ it
+is larger and contains, for instance, the difference body of a regular simplex. \emph{Proof.} For a pair $i\ne j$ the proof of (b) uses only $K=-K$ and the reflections $R_i,R_j$ in the
+hyperplanes $x_i=0$, $x_j=0$ (the map $-R_iR_j$ replaces the other reflections), and its result $u_ix_j(u)=s\,u_jx_i(u)$ says that $K$ is invariant under a group that is conjugate to
+$SO(2)$, acts in the plane of $e_i,e_j$ and fixes the other coordinates. Hence, in a linear position in which all linear symmetries of $K$ are orthogonal, the set $N$ of all unit normals
+of its reflections contains with two orthogonal vectors the unit circle of their plane; it contains two orthogonal vectors (if $n=2$, because $-R$ is a reflection when $R$ is one; if
+$n\ge3$ and $N$ is finite, because two of any three simple roots of the root system $N$ are orthogonal; if $N$ is infinite, because two vectors of $N$ with a small angle generate almost
+orthogonal ones, and $N$ is closed), and by induction on the dimension of the subspaces with unit sphere in $N$ it contains all unit vectors: $K$ is a ball there.
+\emph{For $n\ge4$ it is enough that the normals in the hypothesis span a subspace of dimension at least $n-1$}, as they do if $K=-K$ is invariant under all permutations of the coordinates.
+Indeed, the span $V$ of $N$ then has $\dim V\ge n-1\ge3$, and the argument above works in $V$ (if $N$ is finite, it is a root system of rank $\dim V$): $N$ contains all unit vectors of $V$.
+If $\dim V=n-1$, let $R$ be the product of the reflections whose normals form an orthonormal basis of $V$. It is $-1$ on $V$ and $1$ on $V^\perp$; so $-R$, which preserves $K=-K$, is the
+reflection in the hyperplane $V$, and its normal is in $N$ but not in $V$, a contradiction. Hence $V=\R^n$, as before. For $\delta=\frac12\mathrm{vol}_n(K)$ this is contained (unrefereed) for
+$n\le25$ in \cite[Theorem~1.1]{Che26} and for $n\ge26$ in Theorem~9.2 of the second preprint named in \cite{Che26}; for $\delta\ne\frac12\mathrm{vol}_n(K)$ it is new as far as we can tell.
+\emph{Credit.} For
+$\delta=\frac12\mathrm{vol}_n(K)$ the statements on two reflections and on normals that span $\R^n$ are \cite[Theorems~10.1 and~10.4]{Che26} (unrefereed), and our proof follows the one given there; only the first plane of normals is
+obtained there in another way, from \cite[Theorem~9.1]{Che26}, which is proved for this $\delta$ only. The case $\delta\ne\frac12\mathrm{vol}_n(K)$ is new as far as we can tell.
+
+\emph{Credit.} For $\delta=\frac12\mathrm{vol}_n(K)$ part (b) is not new: then $B_\delta(K)$ is the centroid body of $K$, and that only ellipsoids are
+homothetic to their centroid body is known in the plane (Petty \cite{Pet55}; a proof is in \cite[Theorem~6.2]{BMS19}; it is the planar case of Problem~8 of
+Busemann and Petty) and near the ball for $n\ge3$ \cite[Theorem~1]{Reu26}, and it is proved in an unrefereed 2026 preprint for all bodies with an unconditional
+linear image \cite[Corollary~10.3]{Che26}, that is, for the class of part (b). Our proof of (b) uses the method of that preprint: the functions $F_A$ and their integral
+equation, there with $|\langle x,u\rangle|$ in place of $(\langle x,u\rangle-t(u))_+$, the pair $f,g$, and the positivity of the kernel under two reflections are taken from
+\cite[Lemma~9.2, Theorem~10.1]{Che26}. There the kernel of the squared operator is positive, and $f/g$ is constant by the Krein--Rutman theorem. For small $\delta$ this
+positivity fails; the argument with the maximum of $f/g$ and the set $Z$ replaces it. For planar $K$ close to the disc, symmetric or not,
+and every fixed density the statement for $B_\delta(K)$ was announced by Shaw \cite{Sha26} (lecture; stated without proof in the report of the workshop). In the class of part (a),
+the unit balls of $\ell_r^2$ were treated in \cite{WY11} for every density, and the bodies of revolution ($q=1$) and, for $n=2$, all bodies in
+\cite[Theorem~1]{Sta26} (preprint of 18 December 2026; by an integral equation for the centroids of the caps and a maximum principle for a quotient). The whole class of part (a), and more general block symmetries, are in \cite{Vaz26b} (14~December 2026, unrefereed, checked once by us; by a lift to a higher
+dimension and a maximum principle for a quotient). Our proof of (a), of 21 December 2026, is independent of both and different. Part (b) for $\delta\ne\frac12\mathrm{vol}_n(K)$ is
+new as far as we can tell. Alfonseca, Ryabogin, Stancu and Yaskin (Acta Math.\ Sci.\ Ser.\ B \textbf{45} (2025), 280--290) characterize balls and ellipsoids by homothety
+conditions of infinitesimal type; we have seen the abstract only.
+
+\noindent\emph{Still open:} for the body of flotation in $\R^n$, $n\ge3$, a single $\delta$, not small, for origin-symmetric bodies that are not linear images of bodies as in part (a) of the theorem above or as in \cite{Vaz26b}; for
+the body of buoyancy, a single $\delta\ne\frac12\mathrm{vol}_n(K)$ and $n\ge3$, for bodies that are not centrally symmetric and for origin-symmetric bodies no linear image of which is preserved by hyperplane reflections whose normals span $\R^n$ or, if $n\ge4$, a subspace of dimension $n-1$; and, for the body of flotation, restricted versions for bodies that are not origin-symmetric: the
+counterexamples of \cite{ANRSY26} (in the plane) have densities that accumulate at $\frac12$, and no refereed or checked text says whether there are counterexamples with small $D$.
+
+\smallskip\noindent\emph{Further texts of V\'azquez on these questions} (\cite{Vaz26c}, all of 14~December 2026; unrefereed, not checked by us):\\
+(i) for every $n\ge3$ there are infinitely many smooth convex bodies in $\R^n$, pairwise affinely non-equivalent and without a centre of symmetry, that are homothetic to one of their bodies of flotation; their densities tend to $\frac12$;\\
+(ii) for every $n\ge2$ there is $a_n>0$ such that every convex body $K\subset\R^n$, symmetric or not, for which $K_\delta$ is a positive homothetic copy of $K$ for one $\delta\le a_n\mathrm{vol}_n(K)$ is an ellipsoid (so there would be no counterexamples with small density);\\
+(iii) near the ball in the Hausdorff metric, the same if the ratio of the homothety is close to $1$, for every $n\ge2$ and without symmetry;\\
+(iv) for $n\ge3$, origin-symmetric bodies near the ball: $K$ is an ellipsoid if $K_\delta=\lambda K$; the neighbourhood is uniform for all $\delta\in(0,\frac12\mathrm{vol}_n(K))$ in the $C^2$ topology of support functions, and for $\lambda\le c_0<1$ in the Hausdorff metric;\\
+(v) planar origin-symmetric bodies with a density in $[\frac12-\eta,\frac12)$, $\eta>0$ absolute; this is contained in \cite{Vaz26a}.
+\end{quote}
+
+\begin{quote}
+\textbf{The body of buoyancy in the plane, one density} (answers Question~2 of \cite{Zaw25} for $n=2$; verified, 21 December 2026). Let $K\subset\R^2$ be a convex body, $0<\delta<|K|:=\mathrm{vol}_2(K)$, and let $B_\delta(K)$ be the
+convex body whose boundary consists of the centroids of the caps $\{y\in K:\langle y,e(\varphi)\rangle\ge t(\varphi)\}$ of area $\delta$. \emph{If $B_\delta(K)=\lambda K+a$ for one $\delta\in(0,|K|)$, some real $\lambda\ne0$ and some
+$a\in\R^2$, then $K$ is an ellipse.} No symmetry or smoothness is assumed, and the centre of the homothety is arbitrary.
+
+\emph{Proof in brief.} By complementary caps we may assume $\delta\le\frac12|K|$. Let $0$ be the fixed point of $x\mapsto\lambda x+a$; it is an interior point of $K$. Let $h$, $h_B$ be the support functions of $K$, $B_\delta(K)$. By
+Dupin $h_B+h_B''=\ell^3/(12\delta)$, $\ell$ the length of the chord; so $h\in C^2$, $h+h''>0$. Put $M(\varphi,\delta)=\delta h_B(\varphi)/h(\varphi)$, the integral of $\langle y,e(\varphi)\rangle/h(\varphi)$ over the cap. Let $A$,
+$A^\circ$ be the averages with the weights $h(h+h'')$, $h^{-2}$ (cone measures of $K$ and of its polar body $K^\circ$), $E$ the disc with centre $0$ and area $\pi(|K|/|K^\circ|)^{1/2}$, and $M_*(\delta)$ the constant value of
+$M(\cdot,\delta)$ for $E$. For all such $K$ and all $\delta\in(0,|K|)$: (I) $A[M(\cdot,\delta)]\ge M_*(\min\{\delta,|K|-\delta,\frac12|E|\})$; (II) $A^\circ[M(\cdot,\delta)]\le M_*(\min\{\delta,\frac12|E|\})$, with equality only for
+ellipses with centre $0$.
+(I): $m(\delta)=A[M(\cdot,\delta)]$ is concave and tends to $0$ at both ends of $(0,|K|)$, and $m'=A[r]$, $r=t/h$. Each end $q$ of the chord runs once around $\partial K$, so $\oint\det(q,dq)=2|K|$; with Minkowski's inequality in the
+plane (for $r$), H\"older's inequality and the formula for $h_B+h_B''$ this gives $m'^2\ge1-c\,m^{2/3}$, where $c$ depends on $|K^\circ|/|K|=|E^\circ|/|E|$ only, with equality for $E$; integrate from $0$ or from $|K|$. (II):
+$M(\varphi,\delta)\le\delta\rho+\int_K(\langle y,e(\varphi)\rangle/h(\varphi)-\rho)_+dy$ for every $\rho$; take for $\rho$ the level of the cap of $E$ of area $\min\{\delta,\frac12|E|\}$. For the chords at a fixed relative level,
+$\oint\det(q,dq)=2|K|$ says that $A^\circ[\det(X,q)^2]$, $X(\varphi)$ the support point, is the same as for $E$; so by Cauchy--Schwarz the $A^\circ$-average of $\ell h$ is at most that for $E$. If equality holds, then near each of its
+points $\partial K$ is an arc of an ellipse with centre $0$ and area $|E|$; so $K$ is an ellipse.
+If $\lambda>0$, then $M(\cdot,\delta)=\delta\lambda$ is constant, and (I), (II) are equalities. If $\lambda<0$, then $M(\varphi,\delta)=\delta|\lambda|h(\varphi+\pi)/h(\varphi)$ has an $A^\circ$-average $\ge\delta|\lambda|$ (H\"older),
+and $A[M(\cdot,|K|-\delta)]=\delta|\lambda|$; so (II) for $\delta$ and (I) for $|K|-\delta$ are equalities. Another proof (quadratic forms on $\partial K$), for homotheties centred at the centroid, is in the audit record.
+
+\emph{Credit.} For $\delta=\frac12\mathrm{vol}_2(K)$ (then $K=-K$) this is the planar case of the eighth Busemann--Petty problem: announced by Petty (Riv.\ Mat.\ Univ.\
+Parma \textbf{6} (1955), p.~279), proved by Balestro, Martini and Shonoda (Expo.\ Math.\ \textbf{37} (2019), Theorem~6.2). V.~Shaw announced a positive answer for bodies
+close to the disc, depending on $\delta$ (lecture, Banff, 2026, DOI 10.14288/1.0452427). The rest is new as far as we can tell; for smooth $K$ and small $\delta$
+depending on $K$ a related result may be contained in the paper in Acta Math.\ Sci.\ quoted above, of which we have seen the abstract only.
+\end{quote}
+
+\begin{quote}\textbf{The body of buoyancy in the plane: affine images and affine perimeter} (verified, 21 December 2026; notation of the last paragraph). \emph{(D) If $B_\delta(K)=TK+a$ for one $\delta\in(0,|K|)$, some invertible linear map
+$T$ and some $a\in\R^2$, then $K$ is an ellipse.} No symmetry or smoothness is assumed. \emph{(E) Let $h\in C^2$, $h+h''>0$. Then $\Omega(B_\delta(K))^3/|B_\delta(K)|\ge\Omega(K)^3/|K|$ for every $\delta\in(0,|K|)$, with equality only
+if $K$ is an ellipse;} here $\Omega(K)=\int_0^{2\pi}(h+h'')^{2/3}d\varphi$ is the affine perimeter of $K$.
+
+\emph{Proof in brief.} Let $\Phi(s,\varphi)=s\,h_{B_s(K)}(\varphi)$, and let $t$, $\ell$ be the height and the length of the chord of the cap of area $s$. Then $\Phi_s=t$, $\Phi_{ss}=-1/\ell$, $\Phi+\Phi_{\varphi\varphi}=\ell^3/12$. In (D) this
+gives $h\in C^2$, $h+h''>0$; as $\Omega^3/|\cdot|$ is invariant under all affine maps, (E) implies (D). Since $sB_s(K)$ is a translate of $-(|K|-s)B_{|K|-s}(K)$, let $\delta\le\frac12|K|$. Put $V(f,g)=\frac12\int_0^{2\pi}f(g+g'')d\varphi$,
+$v(s)=V(\Phi,\Phi)=s^2|B_s(K)|$, $J(s)=\int_0^{2\pi}\ell^2d\varphi=(12s)^{2/3}\Omega(B_s(K))$, $\Delta=V(\Phi,t)^2-V(\Phi,\Phi)V(t,t)$. Then $\Delta\ge0$ (Minkowski), $V(t,t)=|K|-\frac18J$ \cite[Proposition~3.27]{Zaw25}, $v''=2|K|-\frac13J$.
+Hence $G:=(\frac12v'^2-2|K|v)v^{-4/3}=2\Delta v^{-4/3}-\frac14Jv^{-1/3}$ satisfies $G'=-\frac83v'\Delta v^{-7/3}$. If $v'(s)=0$, then $V(t,t)\le0$, so $J\ge8|K|$ and $v''(s)<0$; as $v(|K|-s)=v(s)$, it follows that $v'>0$ on $(0,\frac12|K|)$. So
+$-\frac14 12^{2/3}\Omega(B_\delta(K))|B_\delta(K)|^{-1/3}\le G(\delta)\le G(0+)=-\frac14 12^{2/3}\Omega(K)|K|^{-1/3}$. If equality holds, then $\Delta=0$ on $(0,\delta)$, hence $\Phi=b(s)\bigl(H(\varphi)+\langle Z(s),e(\varphi)\rangle\bigr)$. For fixed $s$,
+$12(\Phi+\Phi_{\varphi\varphi})(-\Phi_{ss})^3=1$ now says that $f^3(f+f'')$ is a positive constant for some $f=H+\langle w,e(\varphi)\rangle>0$. So $(f^2)''+4f^2$ is constant, and $f$ is the support function of an ellipse. All $B_s(K)$,
+$0<s<\delta$, are homothetic to it, and so is $K=\lim_{s\to0}B_s(K)$.
+
+\emph{Credit.} For homotheties in (D) see the last paragraph. For $K=-K$, $\delta=\frac12|K|$, (E) and (D) also follow from inequalities for the affine perimeter and for curvature images in E.~Lutwak, J.~Differential Geom.\ \textbf{23}
+(1986), 1--13 (Lemma~AB and p.~7). For $\delta\to0$, (E) corresponds to the monotonicity of $\Omega^3/|\cdot|$ under affine curve shortening (G.~Sapiro, A.~Tannenbaum, J.~Funct.\ Anal.\ \textbf{119} (1994), 79--120). The rest is new
+as far as we can tell.\end{quote}
+
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\subsection*{Earlier results}
+The following results were proved between 8 and 10~December 2026, before \cite{Vaz26a} and before the first theorem above, and are now special cases of it. They are kept because their proofs are quantitative and use different methods.
+
+\begin{quote}
+\textbf{Rigidity as $D\to\frac12$ in the $C^2$ topology, and local rigidity near ellipses, uniform as $D\to\frac12$.} Let $h_K$ and
 $\rho_K(\varphi)=\max\{t\ge0:\ te(\varphi)\in K\}$ be the support and radial functions of $K$, regarded as functions on $\mathbb T=\R/2\pi\Z$, and
 $\|f\|_{C^m}=\sum_{j\le m}\sup|f^{(j)}|$. Let $B$ be the unit disc; an ellipse centred at the origin is a set $TB$ with $T\in GL(2)$. An
 origin-symmetric convex body $K$ is a \emph{Radon body} if $h_K(\theta)\rho_K(\theta+\frac\pi2)$ is constant. These are the bodies bounded by Radon
 curves, i.e.\ the unit balls of the planar norms in which Birkhoff orthogonality is symmetric \cite{Day47}; besides the ellipses they include the
 affine-regular hexagon and non-elliptic bodies with $C^\infty$ support functions. Every item below is verified (passed hostile audit and blind
-reconstruction): items (1)--(5) in the first pass, items (6)--(8) in the second.
+reconstruction).
 \begin{itemize}
 \item[(1)] \emph{Limits are Radon bodies} (known in substance \cite[\S3.3]{Zaw25}). For origin-symmetric $K$ every support line of $K_\delta$
 cuts off area exactly $\delta$ \cite{MR91}, and $K^D=\lambda K$ is equivalent to $\Phi_\lambda(K)\equiv\mathrm{const}$ for an explicit cap-area
@@ -137,42 +365,42 @@ $\lambda_n>0$ with $D_n\to\frac12$, then $K$ is an ellipse.
 ellipse, for instance a non-elliptic Radon body with a $C^2$ support function. There are $\eta,\varepsilon>0$ such that no origin-symmetric convex
 body $K$ with $K^D=\lambda K$ for some $D\in(\frac12-\varepsilon,\frac12)$ and $\lambda>0$ satisfies $h_{AK}\in C^2(\mathbb T)$ and
 $\|h_{AK}-h_{K_0}\|_{C^2}<\eta$ for some $A\in GL(2)$. So no sequence of symmetric solutions with $D\to\frac12$ converges to such a $K_0$ in $C^2$
-modulo $GL(2)$, and the route to counterexamples suggested in the openness check fails in this topology; convergence in a weaker topology is not
+modulo $GL(2)$, and one cannot obtain counterexamples from non-elliptic Radon bodies by continuation in this topology; convergence in a weaker topology is not
 excluded.
 \item[(5)] \emph{Compactness form.} Let $m\ge2$, $\alpha\in(0,1]$, $0<r\le R$ and $M>0$, and let $\mathcal C$ be the class of origin-symmetric convex
 bodies $K$ with $rB\subset K\subset RB$ and $\|h_K\|_{C^{m,\alpha}}\le M$. For every $\eta>0$ there is $\varepsilon>0$ such that every $K\in\mathcal C$
 with $K^D=\lambda K$ for some $D\in(\frac12-\varepsilon,\frac12)$ and $\lambda>0$ satisfies $\|h_K-h_E\|_{C^m}<\eta$ for some ellipse $E$ centred at
 the origin.
-\item[(6)] \emph{Uniform local rigidity near ellipses} (second pass). There is an absolute constant $\gamma>0$ such that every origin-symmetric convex
+\item[(6)] \emph{Uniform local rigidity near ellipses.} There is an absolute constant $\gamma>0$ such that every origin-symmetric convex
 body $K$ with $K^D=\lambda K$ for some $D\in(\frac{23}{50},\frac12)$ and $\lambda>0$, and with $\|h_{AK}-1\|_{C^9}<\gamma$ for some $A\in GL(2)$, is an
 ellipse. Normalised form: if $K$ is origin-symmetric, $h_K=1+f$ with $f\in C^9(\mathbb T)$, $\hat f_0=\hat f_{\pm2}=0$ and $\|f\|_{C^9}\le2\cdot10^{-6}$,
 and $K^D=\lambda K$ for some $D\in(0,\frac12)$ and $\lambda\in(0,\frac15]$, then $K=B$. This answers positively, with $m=9$ and $\varepsilon=\frac1{25}$,
-the question of local rigidity near ellipses with a neighbourhood uniform as $D\to\frac12$, which the first pass left open (Problem~6.3 of version~1
+the question of local rigidity near ellipses with a neighbourhood uniform as $D\to\frac12$ (Problem~6.3 of version~1
 of our paper): are there $m\ge2$, $\gamma>0$ and $\varepsilon>0$ such that every origin-symmetric solution with $D\in(\frac12-\varepsilon,\frac12)$ and
 $\|h_{AK}-1\|_{C^m}<\gamma$ for some $A\in GL(2)$ is an ellipse?
-\item[(7)] \emph{Rigidity in $C^{9,\alpha}$-bounded classes} (second pass). Let $\mathcal C$ be a class as in (5) with $m=9$. There is $\varepsilon>0$
+\item[(7)] \emph{Rigidity in $C^{9,\alpha}$-bounded classes.} Let $\mathcal C$ be a class as in (5) with $m=9$. There is $\varepsilon>0$
 such that every $K\in\mathcal C$ with $K^D=\lambda K$ for some $D\in(\frac12-\varepsilon,\frac12)$ and $\lambda>0$ is an ellipse.
-\item[(8)] \emph{A neighbourhood uniform up to $D=\frac12$} (second pass). For every $D_0\in(0,\frac12)$ there is $\gamma(D_0)>0$ such that every
+\item[(8)] \emph{A neighbourhood uniform up to $D=\frac12$.} For every $D_0\in(0,\frac12)$ there is $\gamma(D_0)>0$ such that every
 origin-symmetric convex body $K$ with $K^D=\lambda K$ for some $D\in[D_0,\frac12)$ and $\lambda>0$, and with $\|h_{AK}-1\|_{C^9}<\gamma(D_0)$ for some
 $A\in GL(2)$, is an ellipse. \cite[Theorem~1.1]{ANRSY26} gives this for $D$ in compact subintervals of $(0,\frac12)$ only, and its proof does not give a
 neighbourhood uniform as $D\to\frac12$.
-\item[(9)] \emph{Uniform local rigidity in $C^4$, with explicit constants} (third pass). Every origin-symmetric convex body $K$ with $K^D=\lambda K$
+\item[(9)] \emph{Uniform local rigidity in $C^4$, with explicit constants.} Every origin-symmetric convex body $K$ with $K^D=\lambda K$
 for some $D\in(\frac12-\frac19,\frac12)=(\frac7{18},\frac12)$ and $\lambda>0$, and with $\|h_{AK}-1\|_{C^4}<3.8\cdot10^{-7}$ for some $A\in GL(2)$, is an
 ellipse centred at the origin. Normalised form: if $h_K=1+v$ with $\hat v_0=\hat v_{\pm2}=0$, $\|v\|_{C^4}\le1.37\cdot10^{-4}$ and $K^D=\lambda K$ for some
 $D\in(0,\frac12)$ and $\lambda\in(0,0.4]$, then $K=B$. With $\lambda\le\frac12$ in the normalised form the range becomes $D\in(0.348,\frac12)$, with
 $\gamma=1.95\cdot10^{-7}$. Consequently (6) and (8) hold with $C^4$ in place of $C^9$ (for (8) with \cite[Theorem~1.1]{ANRSY26} as before).
-\item[(10)] \emph{Explicit rigidity in $C^3$ and $C^2$} (fourth pass; incremental). If $K$ is origin-symmetric, $K^D=\lambda K$ with $D\in(\frac7{18},\frac12)$, and
+\item[(10)] \emph{Explicit rigidity in $C^3$ and $C^2$.} If $K$ is origin-symmetric, $K^D=\lambda K$ with $D\in(\frac7{18},\frac12)$, and
 $\|h_{AK}-1\|_{C^3}<3.3\cdot10^{-6}(\frac12-D)$, or $\|h_{AK}-1\|_{C^2}<1.37\cdot10^{-3}(\frac12-D)^2$, for some $A\in GL(2)$, then $K$ is an ellipse. At each fixed $D$ this
 follows qualitatively from the $C^0$ rigidity of \cite{ANRSY26}; new are the explicit sizes. The fourth derivative enters the proof of (9) only through
 two remainder estimates; exact chord identities give them in $C^3$ form with the sharp order $\lambda$ (instead of $\lambda^2$), and an explicit
 second-variation symbol shows that a uniform result below $C^4$ must use the equation at frequencies $\gtrsim1/\lambda$.
-\item[(11)] \emph{Uniform local rigidity in $C^3$} (fifth pass). Every origin-symmetric convex body $K$ with $K^D=\lambda K$ for some $D\in(\frac7{18},\frac12)$
+\item[(11)] \emph{Uniform local rigidity in $C^3$.} Every origin-symmetric convex body $K$ with $K^D=\lambda K$ for some $D\in(\frac7{18},\frac12)$
 and $\|h_{AK}-1\|_{C^3}<1.87\cdot10^{-9}$ for some $A\in GL(2)$ is an ellipse; the neighbourhood does not depend on $D$. The derivative loss of (10) is removed
 by an exact identity for the first variation, $\Phi_\lambda'=\frac12\ell h'+[R(\tau^+)-R(\tau^-)]/(4\lambda)$ with $R=h^2+h'^2$, which gives a tame bound for
 the cubic remainder; the linearisation is inverted on high frequencies with a constant of order $\kappa^{-2}$ (residue classes, Poisson summation, Carlson's inequality).
 \end{itemize}
 
-\emph{Proof in brief.} First pass. For $h_K\in C^2$ with positive radius of curvature, $\Phi_\lambda=\Phi_0+\lambda^2\Psi_2+o(\lambda^2)$, with an explicit
+\emph{Proof in brief.} Items (1)--(5). For $h_K\in C^2$ with positive radius of curvature, $\Phi_\lambda=\Phi_0+\lambda^2\Psi_2+o(\lambda^2)$, with an explicit
 $\Psi_2$ involving the radius of curvature at the endpoint of the chord through the origin. Let $\psi(\theta)$ be the normal angle of $\partial K$ at
 the point $\rho_K(\theta+\frac\pi2)e(\theta+\frac\pi2)$. Two exact facts drive the proof: $\Phi_0(K)\ge\Phi_0(K)\circ\psi$ for every such body; and on
 a Radon body with $C^2$ support function, $\psi\circ\psi=\mathrm{id}+\pi$, the radius of curvature is positive, and $q=(h_K+h_K'')h_K^3$ satisfies
@@ -182,7 +410,7 @@ $\Psi_2(K_0)=-q_0/(6c_0)$, the second fact forces $q_0\equiv c_0^2$, and $K_0$ i
 curvature and $\psi$ encodes the conjugate point $x^*$ of $x\in\partial K$: the order-$\lambda^2$ obstruction is $k(x)-k(x^*)$, while
 $c^4k(x)k(x^*)=1$ on every Radon body with $C^2$ support function. (3)--(5) follow from (2) by compactness.
 
-Second pass. A linear normalisation, which costs a constant factor in the $C^9$ distance to the disc, gives $h_K=1+f$ with
+Items (6)--(8). A linear normalisation, which costs a constant factor in the $C^9$ distance to the disc, gives $h_K=1+f$ with
 $\hat f_0=\hat f_{\pm2}=0$; for $D\in(\frac{23}{50},\frac12)$ a solution this close to the disc has $\lambda<\frac15$. Taylor's formula in the level of the chord gives the exact
 factorisation $\Phi_\lambda-\Phi_0=\lambda^2\mathcal E_\lambda$, where $\mathcal E_\lambda\to\Psi_2$ as $\lambda\to0$ and $\mathcal E_\lambda$ has
 bounds along the segment $h=1+sf$, $0\le s\le1$, that are uniform in $\lambda\in(0,\frac15]$. For a solution $\Phi_0=c-\lambda^2\mathcal E_\lambda$
@@ -194,39 +422,38 @@ and $m_k/\lambda^2\ge16/\pi^2$ for $|k|\ge6$ and $\lambda\le\frac12$; on the mod
 is uniformly non-degenerate, $m_k\ge\frac{\sqrt3}2-\frac13$. Hence $|\hat f_k|\le1416\,\|f\|_{C^3}^2$ for every $k$, uniformly in
 $\lambda\in(0,\frac15]$, and interpolating $\|f\|_{C^3}$ between this bound and $\|f\|_{C^9}$ (which closes because $9>8$) forces $f=0$. Thus the
 multiplier $m_k$, which is only of order $\lambda^2$ on the modes $k\equiv2\pmod 4$, is never inverted against a remainder that lacks the factor
-$\lambda^2$; this degeneracy is what the first pass could not overcome. (7) follows from
+$\lambda^2$; this degeneracy is the difficulty near $D=\frac12$. (7) follows from
 (6), (5) with $m=9$ and a linear map taking the approximating ellipse to $B$; (8) follows from (6) and \cite[Theorem~1.1]{ANRSY26} on the compact
-interval $[\min\{D_0,\frac{23}{50}\},\frac{23}{50}]$. The blind reconstruction proved (6) and (8) by a different route: exact identities for the body
+interval $[\min\{D_0,\frac{23}{50}\},\frac{23}{50}]$. A second proof of (6) and (8) uses a different route: exact identities for the body
 itself first make the normalised body $O(\gamma\lambda^3)$-close to the disc in $C^2$, and only then is the linearisation at the disc inverted. That
-route needs only $C^5$-closeness. Third pass: an expansion step at $C^4$, $\|f\|_{C^2}\le189.3\,\lambda^2\|f\|_{C^4}$ (constants by interval
+route needs only $C^5$-closeness. Item (9): an expansion step at $C^4$, $\|f\|_{C^2}\le189.3\,\lambda^2\|f\|_{C^4}$ (constants by interval
 arithmetic), and a new linear step that closes from $\|f\|_{C^2}\le0.026\,\lambda^2$ alone, by duality on the degenerate Fourier modes
-$k\equiv2\pmod4$, give (9) without interpolation; the normalisation constant for $C^4$ is at most $357.6$. The blind reconstruction of the third pass
-proved (9) independently, with better constants ($\|v\|_{C^4}\le10^{-2}$ in the normalised form and $\gamma=10^{-4}$; these are not part of the
+$k\equiv2\pmod4$, give (9) without interpolation; the normalisation constant for $C^4$ is at most $357.6$. A second, independent proof of (9)
+gives better constants ($\|v\|_{C^4}\le10^{-2}$ in the normalised form and $\gamma=10^{-4}$; these are not part of the
 verified statement). In this scheme $m=3$ fails: the expansion estimates lose a factor $1/\lambda$ at frequencies near $1/\lambda$.
 
 \emph{Credit.} (1) is known in substance: Zawalski \cite[\S3.3]{Zaw25} identified the limit, and only explicit bounds are added; the cut-off
 property of $K_\delta$ is the planar case of a theorem of Meyer and Reisner \cite{MR91}. The conjugate-diameter properties of Radon curves are
 classical, and the identity $c^4k(x)k(x^*)=1$ follows in one line from Theorems~5.4 and~5.5 of Balestro, Martini and Teixeira \cite{BMT19}, where we
-did not find it stated. (2)--(5) are new as far as we can tell, and so are (6)--(9) (searches of the second-pass hostile audit: works citing
+did not find it stated. (2)--(5) were new as far as we can tell when they were found, and so were (6)--(9) (searches: works citing
 \cite{ANRSY26} and works citing those, arXiv and the web; a 2026 survey on flotation by Alfonseca, Ryabogin, Stancu and Yaskin was not accessible to
 us). The multipliers $m_k$ are those of \cite{ANRSY26} in another normalisation; their lower bounds, the affine normalisation and the interpolation are
-elementary. A 2026 manuscript of Rodriguez Marcondes and Stancu on infinitesimal homothety conditions in affine geometry was available to us in
-abstract only. Numerical evidence only: on an explicit smooth non-elliptic Radon body the expansion and the identities above are confirmed, and the
+elementary. A 2026 manuscript of Rodriguez Marcondes and Stancu \cite{RMS26} treats smooth bodies with positive Gauss curvature and small $\delta$: if
+$K_\delta$ is homothetic to the body of buoyancy of $K$, then $K$ is an ellipsoid. Numerical evidence only: on an explicit smooth non-elliptic Radon body the expansion and the identities above are confirmed, and the
 obstruction $\Psi_2-\Psi_2\circ\psi$ is far from zero; near the disc the quadratic remainders of $\Phi_\lambda$, $\mathcal E_\lambda$ and $\mathcal G$
 stay bounded as $\lambda\to0$, whereas the implicit-function route loses a factor $\lambda^{-2}$.
-
-\noindent\emph{Still open:} the Question above, i.e.\ the symmetric case for a single $D\in(0,\frac12)$ without closeness to the disc; the
-uniform local rigidity in $C^2$ (in $C^3$ it is item (11)), which is equivalent to excluding non-elliptic symmetric
-solutions with $D\to\frac12$ that converge to an ellipse in $C^2$ modulo $GL(2)$; and symmetric
-solutions with $D\to\frac12$ whose normalised support functions are not precompact in $C^2$, whose Radon limits may be non-smooth, such as the
-affine-regular hexagon.
 \end{quote}
 
 {\raggedright
-Audit record: \texttt{targets/flotation-homothety/AUDIT.md} (all passes).\\
-Paper: Curated by Paata Ivanisvili, \emph{Symmetric planar bodies homothetic to their convex bodies of flotation: uniform local rigidity in $C^3$ and $C^2$ limits
+Audit record: \texttt{targets/flotation-homothety-revolution/AUDIT.md} (the theorem on bodies of flotation and the theorem on bodies with symmetries; full proofs in \texttt{constructor\_A.md},
+\texttt{blind\_reconstruction\_B.md} and, for part (b) of the second theorem, \texttt{code\_audit\_A/buoyancy\_unconditional.md} and \texttt{blind\_reconstruction\_U.md} there), \texttt{targets/buoyancy-homothety-planar/AUDIT.md} (the body of buoyancy in the plane), \texttt{targets/flotation-homothety/AUDIT.md} (earlier results).
+The two readings of \cite{Vaz26a}: \texttt{catalog/recheck/deep\_check\_N123\_A.md} and \texttt{catalog/recheck/deep\_check\_N123\_B.md}. The reading of \cite{Vaz26b}: \texttt{catalog/recheck/deep\_check\_N123\_BLOCKS.md}.\\
+Papers: Curated by Paata Ivanisvili, \emph{The homothety conjecture for symmetric planar convex bodies and symmetric bodies of revolution}
+(\texttt{paper/flotation-homothety-symmetric/main.pdf}, version~1.4, 16~pp.; paper final, passed two independent paper audits; it contains our proof of the planar theorem, part (a) of the
+theorem on bodies with symmetries, and the theorem on the body of buoyancy in the plane for bodies with centroid $0$ and homotheties with centre $0$; version~1.2 gives the credit to \cite{Vaz26a,Vaz26b}).\\
+Curated by Paata Ivanisvili, \emph{Symmetric planar bodies homothetic to their convex bodies of flotation: uniform local rigidity in $C^3$ and $C^2$ limits
 as the density tends to one half} (\texttt{paper/flotation-homothety/main.pdf}, version~5, 46~pp.; paper final, passed two independent paper audits
-for each of versions~1--5; version~2 contains the second pass, items (6)--(8), version~3 the third pass, item (9), version~4 the fourth pass, item (10), version~5 the fifth pass, item (11)).\par}
+for each of versions~1--5; version~2 contains items (6)--(8), version~3 item (9), version~4 item (10), version~5 item (11)).\par}
 
 \begin{thebibliography}{ANRSY26}
 \bibitem[ANRSY26]{ANRSY26} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, A.~Stancu, V.~Yaskin, \emph{Two results on the
@@ -247,11 +474,39 @@ surfaces}, Geom. Dedicata \textbf{37} (1991), 327--337, DOI 10.1007/BF00181409.
 DOI 10.1112/S0024609306018728.
 \bibitem[Sta09]{Sta09} A.~Stancu, \emph{Two volume product inequalities and their applications}, Canad. Math. Bull.
 \textbf{52} (2009), 464--472, DOI 10.4153/CMB-2009-049-0.
+\bibitem[Sta26]{Sta26} A.~Stancu, \emph{The homothety conjecture for centrally symmetric bodies of revolution}, arXiv:2612.31613v1
+(18~December 2026).
 \bibitem[SW94]{SW94} C.~Sch\"utt, E.~Werner, \emph{Homothetic floating bodies}, Geom. Dedicata \textbf{49} (1994), 335--348,
 DOI 10.1007/BF01264033.
+\bibitem[Vaz26a]{Vaz26a} A.~V\'azquez Velasco, \emph{Every centrally symmetric planar body homothetic to one of its floating bodies is an ellipse}, research draft (not refereed), 14~December 2026, 04:03 Pacific time (\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/af7a17066e2aec48f0e4e1a80a6aaf4683909334/research/floating-homothety-higher/PLANAR-ALL.md}{commit af7a17066}).
+\bibitem[Vaz26b]{Vaz26b} A.~V\'azquez Velasco, \emph{All-scale rigidity for homothetic floating bodies with orthogonal block symmetry}, research draft (not refereed), 14~December 2026, 04:30 Pacific time (\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/179835ddf73201f4ccc3b00444af0aa6141c60c4/research/floating-homothety-higher/BLOCKS.md}{commit 179835ddf}).
+\bibitem[Vaz26c]{Vaz26c} A.~V\'azquez Velasco, five further research drafts (not refereed) in the same public collection, 14~December 2026, 03:33 to 03:54 Pacific time: (i)~\emph{Homothetic convex floating bodies in every dimension $n\ge3$: smooth nonsymmetric counterexamples} (\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/9fb352de9b1e352de7f2db1b2bdfb8ed5af8219f/research/floating-homothety-higher/PROOF.md}{commit 9fb352de9});
+(ii)~\emph{A dimension-only small-density threshold for homothetic floating bodies} (\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/4fb16175f9448864782ec6ab1f7797cd68ca713d/research/floating-homothety-higher/UNIFORM.md}{commit 4fb16175f}); (iii)~\emph{The small-cap endpoint: local Hausdorff rigidity without symmetry} (\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/98b7675069efc51bee176ec6ae8f4cf68875f8fa/research/floating-homothety-higher/SMALL-CAPS.md}{commit 98b767506});
+(iv)~\emph{Local rigidity of symmetric homothetic floating bodies, uniformly at endpoint scales} (\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/256700cf4fc1973106ee8cc606f6493628060cc8/research/floating-homothety-higher/SYMMETRIC.md}{commit 256700cf4}); (v)~\emph{Planar symmetric homothetic floating bodies near half density} (\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/c21b2314ce56992b879e04e2b1eacfc124c7a1c0/research/floating-homothety-higher/PLANAR.md}{commit c21b2314c}).
 \bibitem[WY11]{WY11} E.~M.~Werner, D.~Ye, \emph{On the homothety conjecture}, Indiana Univ. Math. J. \textbf{60} (2011),
 1--20, DOI 10.1512/iumj.2011.60.4299; arXiv:0911.0642.
 \bibitem[Zaw25]{Zaw25} B.~Zawalski, \emph{On the homothety conjecture for the body of flotation and the body of buoyancy
 on a plane}, arXiv:2507.11850 (2025).
+\bibitem[BMS19]{BMS19} V.~Balestro, H.~Martini, E.~Shonoda, \emph{Concepts of curvatures in normed planes}, Expo. Math. \textbf{37} (2019), no.~4,
+347--381, DOI 10.1016/j.exmath.2018.04.002; arXiv:1702.01449 (theorem number of the arXiv version).
+\bibitem[Che26]{Che26} S.~Chen, \emph{Rigidity and iteration of centroid bodies}, preprint (November 2026, unrefereed), DOI 10.5281/zenodo.23903157; see
+also \emph{Classification of fixed points of the centroid body operator}, preprint (November 2026, unrefereed), DOI 10.5281/zenodo.23913896.
+\bibitem[GP26]{GP26} T.~de Groot, L.~Price, \emph{Analytic symmetric floating bodies}, Hexagon preprint 2610.00629v1 (29~October 2026), 11~pp.; unrefereed.
+\bibitem[Pet55]{Pet55} C.~M.~Petty, \emph{On the geometry of the Minkowski plane}, Riv. Mat. Univ. Parma \textbf{6} (1955), 269--292.
+\bibitem[Reu26]{Reu26} C.~Reuter, \emph{Local fixed point results for centroid body operators}, Trans. Amer. Math. Soc. (published electronically
+February 2026), DOI 10.1090/tran/9291; arXiv:2312.10574.
+\bibitem[Rya22]{Rya22} D.~Ryabogin, \emph{A negative answer to Ulam's Problem~19 from the Scottish Book}, Ann. of Math. (2) \textbf{195} (2022), no.~3, 1111--1150,
+DOI 10.4007/annals.2022.195.3.5.
+\bibitem[RMS26]{RMS26} J.~Rodriguez Marcondes, A.~Stancu, \emph{On certain infinitesimal homothetic conditions in affine geometry}, manuscript (2026),
+Concordia University research repository, \url{https://spectrum.library.concordia.ca/id/eprint/997132}.
+\bibitem[AT21]{AT21} M.~Arnold, S.~Tabachnikov, \emph{Remarks on Joachimsthal integral and Poritsky property}, Arnold Math. J. \textbf{7} (2021), 483--491,
+DOI 10.1007/s40598-021-00180-0; arXiv:2009.04988.
+\bibitem[Bia24]{Bia24} M.~Bialy, \emph{Integrable outer billiards and rigidity}, J. Mod. Dyn. \textbf{20} (2024), 51--65, DOI 10.3934/jmd.2024002; arXiv:2306.12494.
+\bibitem[Gre53]{Gre53} J.~W.~Green, \emph{Length and area of a convex curve under affine transformation}, Pacific J. Math. \textbf{3} (1953), 393--402, DOI
+10.2140/pjm.1953.3.393.
+\bibitem[JC15]{JC15} J.~Jer\'onimo-Castro, \emph{A characterization of the ellipse related to illumination bodies}, Elem. Math. \textbf{70} (2015), 95--102, DOI
+10.4171/EM/282.
+\bibitem[Sha26]{Sha26} V.~Shaw, \emph{On the homothety conjecture for the body of buoyancy in the Euclidean plane}, recorded lecture, Banff International Research Station (2026),
+DOI 10.14288/1.0452427 (abstract); statement: Theorem~18 in the final report of the workshop 26w5574, \url{https://www.birs.ca/workshops/2026/26w5574/report26w5574.pdf}.
 \end{thebibliography}
 \end{document}

@@ -275,7 +275,7 @@ WebSearch (5 results per query):
 
 ### P032-Q1: the Iwaniec conjecture ‖B‖_{L^p→L^p} = p* − 1 for the Beurling–Ahlfors transform
 - Statement: For 1 < p < ∞, the Beurling–Ahlfors transform has L^p(ℂ) norm exactly p* − 1, where p* = max(p, p').
-- Status: UNCLEAR (claimed solved by an unrefereed AI-assisted preprint by established authors, arXiv:2609.28311, also supported by a machine-checked formalization).
+- Status: SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (claimed solved by an unrefereed AI-assisted preprint by established authors, arXiv:2609.28311, also supported by a machine-checked formalization).
 - Evidence:
   - The claim: A. Agazzi, K. Astala, R. Bañuelos, G. Bruno, G. Cassese, D. Faraco, A. Guerra, M. Hormozi, B. Kirchheim, A. Koski, V. Kovač, J. Kristensen, F. Pasqualotto, I. Prause, E. Saksman, V. Šverák, L. Székelyhidi, R. Tione, A. Volberg and H. Yang, "Sharp Higher Integrability Theory, Part I: The L^p-norm of the Beurling–Ahlfors transform", arXiv:2609.28311 (v2 2026-10-08, unrefereed). Abstract: "We confirm a conjecture posed by T. Iwaniec in 1982".
   - Its structure: Theorem 1 proves quasiconvexity of an explicit Burkholder–Šverák-type integrand on 2×2 matrices. Corollary 2 gives ‖B‖_p = p* − 1 through the known reduction (Baernstein–Montgomery-Smith 1999; compare A. Guerra, arXiv:2608.23388, which proves quasiconvexity on symmetric matrices only).
@@ -292,15 +292,18 @@ WebSearch (5 results per query):
   - WebSearch on the 2026 status (5 results; exact string not retained, see the shared log);
   - sources of 2609.28311, 2608.23388, 2611.23073, 2610.31888, 2610.32444 and 2610.19410 grepped; repository cloned. 2026-12-06.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not to be attacked (policy); key difficulty=refereeing a long proof, not solving; suggested angle=none.
+- 2026-12-21: **SOLVED (preprint).** Agazzi–Astala–Bañuelos and 17 coauthors, "Sharp Higher Integrability Theory, Part I: The L^p-norm of the Beurling–Ahlfors transform", arXiv:2609.28311v2 (8 Oct 2026; unrefereed; automated assistance disclosed by the authors), Theorem 1 (quasiconvexity of the Burkholder–Šverák integrand on 2×2 matrices) and Corollary 2: ‖B‖_p = p* − 1 for every 1 < p < ∞. Complete proof (two pages) checked line by line, independently, by two readers, no gap (`catalog/recheck/sweep2_A.md`, block N015; `catalog/recheck/second_check_N015_N016.md`); the public formalization was rebuilt in the second check, but the status does not rest on it. No objection found. Nothing of the question stays open.
 
 ### P032-Q2: how to use Burkholder's function without subordination
 - Statement: Find a way to compose Burkholder's function (or an exact Bellman function) with heat extensions of second-order Riesz transforms, where only ∂_t(R_1²φ) = ∂²_{x1}φ holds rather than subordination, in order to remove the factor 2.
-- Status: UNCLEAR (methodological).
+- Status: SOLVED (preprint) as to its aim, since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (methodological).
 - Evidence: the aim (sharp norm) is claimed achieved by arXiv:2609.28311 through quasiconvexity, a route that avoids this question. Space-time Brownian motion approaches (Bañuelos–Méndez-Hernández 2003; Bañuelos–Janakiraman 2008) give 1.575(p−1). Guerra (arXiv:2608.23388) gives quasiconvexity on symmetric matrices.
 - Most recent confirmation of openness: none (the question is not posed in later work).
 - Best known results now: see P032-Q1.
 - Searches done: citing works of P032 (77); as for P032-Q1. 2026-12-06.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=no fixed target now that the main goal is claimed; suggested angle=none.
+- 2026-12-21: **SOLVED (preprint) as to its aim.** Corollary 2 of arXiv:2609.28311v2 (see P032-Q1) composes Burkholder's function b with the pair (Bφ, φ) without subordination and without heat extensions: ∫ b(Bφ, φ) ≤ 0 for p ≥ 2 and every φ ∈ L^p(ℂ); this gives ‖B‖_p = p − 1. Proof checked independently twice (same files as for P032-Q1). Not answered: a composition with heat extensions. Remark of this project (short proof on the sheet N016; one check only): t ↦ ∫ b(Bφ_t, φ_t) is in general not monotone along the heat flow.
+- 2026-12-21, 23:22 PT: status unchanged. The remark on the heat flow is now verified (two independent proofs, both audited; `targets/burkholder-heat-flow/AUDIT.md`), in a stronger form: there is one explicit Lipschitz f such that for every p ≠ 2 the integral ∫B_p(De^(tΔ)f) is 0 at t = 0, positive for every t > 0 and tends to 0. So the method of Bruno–Pasqualotto (arXiv:2608.06367, monotonicity along the heat flow) does not apply to Burkholder's function.
 
 ### P043-Q1, P077-Q1: real-variable two-weight characterization for Calderón–Zygmund operators (background)
 - Statement: Characterize the weights (or measures) for which a CZO T (Riesz transforms, general CZOs, 1 < p < ∞) is bounded L^p(u) → L^p(v) by real-variable conditions; also find a Cotlar–Sadosky-type criterion beyond the Hilbert transform.
@@ -320,7 +323,7 @@ WebSearch (5 results per query):
 
 ### P077-Q2: can one bump only one weight?
 - Statement: Is there a Young function Φ (for example with ∫^∞ dt/Φ < ∞) such that sup_I ⟨w⟩_I ‖v‖_{L^Φ(I)} < ∞ implies that M_{v^{1/2}} T M_{w^{1/2}} is bounded on L² for every CZO T?
-- Status: STILL OPEN in the literature (no paper answers it). Our observation (elementary tail example below, not found in print) gives a negative answer to the literal question; recorded as project progress, audit pending (targets/mini-observations).
+- Status: SOLVED (negative answer), since 2026-12-22; it was in print before the question. D. Cruz-Uribe, C. Pérez, Math. Res. Lett. 6 (1999), 417–427, Section 4, example due to Muckenhoupt: with M_* = M_{L log L} and u(x) = 1/(x log x log log x) on [e^e, ∞), the Hilbert transform is unbounded from L²(M_*u) to L²(u); by duality this is the question with w = u, v = 1/M_*u, for every Φ. Found by `catalog/recheck/forward_audit_13.md`, read and confirmed a second time. Earlier: STILL OPEN. The example below is ours (elementary, simpler; targets/mini-observations).
 - Evidence (my own example; check it):
   - Take w = 1_[0,1] and v = 1 + |x| on ℝ.
     - If I meets [0,1] and |I| ≤ 1, then I ⊂ [−1,2], so ⟨w⟩_I ‖v‖_{L^∞(I)} ≤ 3.
@@ -347,7 +350,7 @@ WebSearch (5 results per query):
 
 ### P087-Q1: the one-sided (separated) bump conjecture
 - Statement: If Φ is a Young function with ∫^∞ dt/Φ(t) < ∞, and for all cubes ‖u‖_{L^Φ(Q)}⟨v⟩_Q ≤ C and ⟨u⟩_Q‖v‖_{L^Φ(Q)} ≤ C, is every CZO bounded in the sense ‖T(fu)‖_{L²(v)} ≤ C‖f‖_{L²(u)}?
-- Status: UNCLEAR (claimed solved by an unrefereed AI-assisted preprint: Y. Zhou, "The Separated Orlicz Bump Theorem in L²", arXiv:2610.35949, v1 2026-10-24, v2 2026-11-08).
+- Status: SOLVED (preprint), since 2026-12-22 (M. Pavlov, preprint of 20 December 2026, Theorem 1.1; proof checked independently twice by this project); see the last lines of this block. Earlier: UNCLEAR (claimed solved by an unrefereed AI-assisted preprint: Y. Zhou, "The Separated Orlicz Bump Theorem in L²", arXiv:2610.35949, v1 2026-10-24, v2 2026-11-08).
 - Evidence:
   - The claim:
     - Theorem 2.5: for positive operators given by Carleson sequences on a filtered probability space (including all sparse operators), with doubling Young functions Φ_1, Φ_2 satisfying ∫^∞ dt/Φ_i < ∞ and Φ_i(t)/(t log t) eventually increasing, the two separated conditions imply the L² two-weight bound.
@@ -372,15 +375,20 @@ WebSearch (5 results per query):
   - WebSearch "separated bump conjecture Calderón-Zygmund operators proof 2026" (5);
   - sources of 2610.35949, 2611.22097 and 1112.0676 read. 2026-12-06.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not to be attacked (policy); key difficulty=refereeing the claim, not solving; suggested angle=none.
+- 2026-12-22: UNCLEAR → **PARTIALLY SOLVED in the literature (preprint); the full conjecture is proved in a second preprint (one check so far) and, independently, by this project** (sheet N020, `targets/separated-bumps/AUDIT.md`; hostile audit and blind reconstruction VALID). Y. Zhou, arXiv:2610.35949v2 (8 Nov 2026; unrefereed; automated assistance disclosed by the author), Theorem 2.5 and Remark 7.2: p = 2, doubling Φ with ∫^∞ dt/Φ < ∞ and Φ(t)/(t log t) increasing for large t; complete proof read line by line by two readers, no gap (`catalog/recheck/sweep2_A.md`, block N020; `targets/separated-bumps/audit_hostile_A.md`, Section 5). For all Φ and all 1 < p < ∞ the preprint states and outlines the result (Section 8). **Correction (22 December, 01:00 PT): the first complete proof is not this project's.** M. Pavlov, *Entropy Packing and the Separated Orlicz Bump Conjecture*, Zenodo, version 1.0 (public since 20 December 2026, unrefereed, DOI 10.5281/zenodo.25449018), Theorem 1.1, proves the conjecture for all Young functions and all 1 < p < ∞, also in the general form of Cruz-Uribe–Reznikov–Volberg, Conjecture 1. First check: complete proof read line by line, no gap (`catalog/recheck/deep_check_N020_N021_A.md`); after a second independent check the status becomes SOLVED (preprint). This project has an independent, shorter proof (21 December) and the weak type (p,p) bound from one of the two conditions. Corrections to this block: the separated entropy theorem of Treil and Volberg is Theorem 2.6 of arXiv:1408.0385; a strengthening proposed by K. Li, Collect. Math. 68 (2017), Conjecture 5.1, is false (Y. Wu, arXiv:2612.24322, 15 Dec 2026, unrefereed).
+- 2026-12-22, later: → **SOLVED (preprint).** The second independent reading of M. Pavlov's complete proof found no gap (`catalog/recheck/deep_check_N020_N021_B.md`; it also proves that ∫^∞ dt/Φ < ∞ gives his hypothesis for A(s) = B(s) = Φ(s²), without doubling). The sentences "one check so far" and "after a second independent check" in the line above are superseded.
+- 2026-12-22 (03:40 PT; status unchanged, SOLVED (preprint)): the related Conjectures 1 and 2 of Cruz-Uribe–Reznikov–Volberg (Adv. Math. 255 (2014); weak type inequality from one condition) hold for all Young functions. Conjecture 1 is Pavlov's Theorem 1.1; Conjecture 2 is not stated by him, but it follows from his Theorem 1.2 and Theorem 1.8 of Lacey–Sawyer–Uriarte-Tuero (arXiv:0911.3437); own proofs, also for arbitrary nondecreasing Φ, on the sheet N020. Lerner's conjecture (6.4) of 2022 on bumps that depend only on the averages is proved there as well (hostile audit and blind reconstruction VALID); it is the case of order zero of Conjecture 2.1 of R. Rahm, Anal. Math. 49 (2023). Separated entropy bumps with a constant penalty on a bounded range, all p: X. Cen, arXiv:2611.22097v1 (unrefereed), Lemma 2.3.
 
 ### P087-Q2: can the ε-integrability restriction in Theorem 3.1 be removed?
 - Statement: Does the conclusion of P087 Theorem 3.1 hold without the condition ∫^∞ ε(t)/t dt < ∞, i.e. for every Φ with ∫^∞ dt/Φ < ∞ (regular bumps), or is the condition needed?
-- Status: UNCLEAR (claimed resolved: the conclusion holds without the restriction, by arXiv:2610.35949 as in P087-Q1; same policy).
+- Status: SOLVED (preprint), since 2026-12-22 (M. Pavlov, preprint of 20 December 2026, Theorem 1.1; proof checked independently twice by this project); see the last lines of this block. Earlier: UNCLEAR (claimed resolved: the conclusion holds without the restriction, by arXiv:2610.35949 as in P087-Q1; same policy).
 - Evidence: see P087-Q1. The claimed proof uses principal sequences and a good-λ argument, not P087's Bellman function. It therefore says nothing about whether P087's own construction can avoid the restriction (that is P087-Q3).
 - Most recent confirmation of openness: as for P087-Q1 (Lerner 2022).
 - Best known results now: as for P087-Q1.
 - Searches done: as for P087-Q1. 2026-12-06.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=not to be attacked (policy); key difficulty=as for P087-Q1; suggested angle=none.
+- 2026-12-22: UNCLEAR → **PARTIALLY SOLVED in the literature (preprint, as for P087-Q1): the restriction can be removed. For the strong type bound the first complete proof is that of M. Pavlov (20 December 2026, see P087-Q1; one check done, second pending); this project has an independent proof and the weak type statement** (sheet N021, `targets/separated-bumps/AUDIT.md`). The conclusions of Theorems 3.1 and 3.2 of P087 hold for every convex increasing Φ with ∫^∞ dt/Φ < ∞; Φ_0, ε and the regularity of Φ are not needed. The condition did exclude cases: for Φ(t) = t log t (log log t)^{1+σ} the hypotheses of Theorem 3.1 can be satisfied only for σ > 1. Nothing in the question remains open.
+- 2026-12-22, later: → **SOLVED (preprint)**, by M. Pavlov's Theorem 1.1 with p = 2; second independent reading without a gap (`catalog/recheck/deep_check_N020_N021_B.md`). "One check done, second pending" in the line above is superseded.
 
 ### P087-Q3: does the Bellman function B with properties (27) exist?
 - Statement: Fix δ, δ1 > 0 small, P > 1 and c > 0. Is there a locally concave B(u,v,L,A) on Ω̂ = {0 ≤ A ≤ 1; u,v,L ≥ 0; uv ≤ δ; L ≤ P√(uv)} with 0 ≤ B ≤ u, B'_A ≥ 0, B'_A ≥ c·uL where uv ≤ L ≤ P√(uv), and uv·B'_L ≥ −δ1·uL?

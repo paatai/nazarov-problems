@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -15,6 +8,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -28,13 +22,14 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv.\ Math.\ \textbf{318} (2017), 279--306; DOI 10.1016/j.aim.2017.08.001; arXiv:1701.01907. Location: \S1 ``Motivations, definitions and results'', p.~3 (arXiv PDF).\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the growth in the vector dimension $n$
-is linear (up to a logarithm for Calder\'on--Zygmund operators) for sparse forms, and between $\sqrt n$ and $n$ pointwise; whether scalar pointwise
-sparse domination implies pointwise convex body domination remains open; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Literature status:} SOLVED (preprint): yes, Laukkarinen and Lorist \cite{LL}, Theorem~A (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} found already solved in the literature \cite{LL}. Verified results of this project (each passed a hostile audit and a blind
+reconstruction) that stay on this sheet: the converse of Lerner's criterion for pointwise sparse domination, and lower bounds for the growth of the constants
+with the vector dimension, for the Hilbert transform and a dyadic shift --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -46,61 +41,96 @@ We were not able to prove the result in such generality, but we have proved it f
 \hfill --- \cite{NPTV}, \S1, p.~3.
 
 \subsection*{Precise restatement}
-Here $d$ is the vector dimension, $\R^N$ the ambient space and $\mathbb F=\R$ or $\C$. For $f\colon\R^N\to\mathbb F^d$ and a cube $Q$, the convex body average is $\langle\!\langle f\rangle\!\rangle_Q=\{\langle\varphi f\rangle_Q:\ \varphi\colon Q\to\mathbb F,\ \|\varphi\|_\infty\le1\}$, and $\mathbf L_{\mathcal S}f(x)=\sum_{Q\in\mathcal S}\langle\!\langle f\rangle\!\rangle_Q\mathbf 1_Q(x)$ (Minkowski sum). A scalar operator $T$ has sparse domination if $|Tf|\le C\sum_{j}\mathcal A_{\mathcal S_j}|f|$, $\mathcal A_{\mathcal S}f=\sum_{Q\in\mathcal S}\langle f\rangle_Q\mathbf 1_Q$, for sparse families $\mathcal S_j$ in finitely many dyadic lattices.
+Here $d$ is the vector dimension, $\R^N$ the ambient space and $\mathbb F=\R$ or $\C$. For $f\colon\R^N\to\mathbb F^d$ and a cube $Q$, the convex body average is $\langle\!\langle f\rangle\!\rangle_Q=\{\langle\varphi f\rangle_Q:\ \varphi\colon Q\to\mathbb F,\ \|\varphi\|_\infty\le1\}$, and $\mathbf L_{\mathcal S}f(x)=\sum_{Q\in\mathcal S}\langle\!\langle f\rangle\!\rangle_Q\mathbf 1_Q(x)$ (Minkowski sum). A scalar operator $T$ has sparse domination if $|Tf|\le C\sum_{j}\mathcal A_{\mathcal S_j}|f|$, $\mathcal A_{\mathcal S}f=\sum_{Q\in\mathcal S}\langle f\rangle_Q\mathbf 1_Q$, for sparse families $\mathcal S_j$ in finitely many dyadic lattices. A family $\mathcal S$ of cubes is $\eta$-sparse if there are pairwise disjoint sets $E_Q\subset Q$, $Q\in\mathcal S$, with $|E_Q|\ge\eta|Q|$.
 \begin{question*}
-Is there an abstract principle by which every such $T$ (or every $T$ with a suitably localized sparse bound, or with a sparse form bound) has convex body domination $(T\otimes\mathbf I_d)f(x)\in C'\sum_j\mathbf L_{\mathcal S'_j}f(x)$, or the corresponding convex-body sparse form bound, with $C'$ depending only on $C$, $d$, $N$? What is the optimal dependence of $C'$ on $d$?
+Is there an abstract principle by which every such $T$ (or every $T$ with a suitably localized sparse bound, or with a sparse form bound) has convex body domination $(T\otimes\mathbf I_d)f(x)\in C'\sum_j\mathbf L_{\mathcal S'_j}f(x)$, or the corresponding convex-body sparse form bound, with $C'$ depending only on $C$, $d$, $N$ and the sparseness of the families? What is the optimal dependence of $C'$ on $d$?
 \end{question*}
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{In the source.} Proved for Dini Calder\'on--Zygmund operators (\cite{NPTV}, Theorem~3.4) and for big Haar shifts and paraproducts (\S3.3, Theorem~3.7), through the abstract reduction Lemma~3.2 (\S3.1).
-\item \emph{Pointwise version under localized hypotheses.} Hyt\"onen \cite{Hy}: an abstract framework in which a localized scalar sparse estimate implies convex body domination, with a $d^{3/2}$-type loss (Proposition~4.6, Corollary~5.4).
-\item \emph{Form version in general.} Laukkarinen and Lorist \cite{LL} (preprint, August 2026, unrefereed), Theorem~A: for $1\le r,s<\infty$ with $1/r+1/s>1$, an $(r,s)$-sparse form bound for $T$ with constant $C_{\mathrm{Sp}}$ (sparseness $\eta$) implies an $(r,s)$-convex-body sparse form bound for the $\C^d$-valued extension, with constant $\lesssim d^{1+1/r+1/s}\eta^{-1}C_{\mathrm{Sp}}$ and a $1/(2\cdot3^N)$-sparse family (in our notation); the dyadic versions are Theorems~2.6 and 2.8; the proof is by randomization. They write: ``It was conjectured in [35] that sparse domination implies convex body domination. A partial result was achieved in [18, Corollary 5.4] \dots\ In this paper we provide a proof of the full general statement.'' Here [35]${}=$\cite{NPTV} and [18]${}=$\cite{Hy}.
-\item \emph{What remains.} (i) The pointwise-to-pointwise statement, known only under Hyt\"onen's localized hypotheses; (ii) the optimal power of $d$: the best constant for forms is $d^{1+1/r+1/s}$, i.e.\ $d^3$ for $(1,1)$ forms; (iii) the general form result rests on an unrefereed preprint.
-\item \emph{Claimed solution (why UNCLEAR).} Version~2 of \cite{LL} (10~December 2026) claims both versions with sharp dependence on $d$.
-Theorem~A(i): the form implication with constant $\lesssim d\,\eta^{-1}C_{\mathrm{Sp}}$. Theorem~A(ii): if $s=1$ and the form is
-$\int Tf\cdot g$, an $(r,1)$-sparse form bound, in particular scalar pointwise sparse domination, implies pointwise convex body domination
-with constant $\lesssim d^{\max\{1/r,1/2\}}\eta^{-1}C_{\mathrm{Sp}}$; Remark~4.6 shows that both dependences are sharp already for a
-cancellative dyadic shift of complexity two on $\R$. The paper discloses that proof strategies were prototyped with an AI tool and that a
-rough version of a key proof was found with it; the authors state that they developed, verified and wrote the final proof. It is
-unrefereed, so under the project's policy for AI-assisted claims it is not counted (literature re-check of 21~December 2026); the
-refereed state of the art is Hyt\"onen's localized result \cite{Hy}. If correct, it answers (i) and (ii) above, and it matches or improves
-the upper bounds of our partial result below (for sparse forms it removes the logarithm); our lower bounds concern other operators than
-Remark~4.6.
-\item \emph{Earlier confirmation of openness:} version~1 of \cite{LL} (August 2026) treats the form version as the conjecture and does not claim a pointwise-to-pointwise statement (openness check, 2026-12-06).
+\item \emph{In the source.} Proved for Dini Calder\'on--Zygmund operators (\cite{NPTV}, Theorem~3.4) and for big Haar shifts and paraproducts (\S3.3, Theorem~3.7), through the abstract reduction Lemma~3.2 (\S3.1), which starts from a scalar induction step.
+\item \emph{Under localized hypotheses.} Hyt\"onen \cite{Hy}: an abstract framework in which a localized scalar sparse estimate implies convex body domination of forms, with a $d^{3/2}$-type loss (Proposition~4.6, Corollary~5.4).
+\item \emph{From bounds for truncations.} Let $\mathcal M_Tf(x)=\sup_{Q\ni x}\operatorname{ess\,sup}_Q|T(f\mathbf 1_{\R^N\setminus3Q})|$ be the grand maximal truncation of $T$ (supremum over all cubes $Q\ni x$). If a sublinear operator $T$ and $\mathcal M_T$ are of weak type $(1,1)$, then $T$ has pointwise sparse domination (Lerner \cite[Theorem~4.2]{Le}; weaker hypotheses in Lerner--Ombrosi \cite[Theorem~1.1]{LO}). For linear $T$ such bounds also imply pointwise convex body domination (Claro, Muller, Nowak, Perini and Rivera-R\'ios \cite[Theorem~1]{CMNPR}; for forms Muller--Rivera-R\'ios \cite[Theorem~11]{MR} and Hyt\"onen \cite[Example~5.11]{Hy}). The hypothesis in these results concerns the truncations, not the scalar sparse bound.
+\item \emph{Openness before the solution.} Hyt\"onen \cite[Section~1]{HyR}: ``It is an outstanding open problem whether sparse domination of a given operator always implies convex body domination.''
+\item \emph{Solution (preprint).} Laukkarinen and Lorist \cite[Theorem~A]{LL}, version~2 of 10~December 2026. Write $\|h\|_{L^r(Q)}=\langle|h|^r\rangle_Q^{1/r}$ (essential supremum if $r=\infty$), $\langle\!\langle f\rangle\!\rangle_{L^r(Q)}=\{\langle\varphi f\rangle_Q:\|\varphi\|_{L^{r'}(Q)}\le1\}$ (so that $\langle\!\langle f\rangle\!\rangle_{L^1(Q)}=\langle\!\langle f\rangle\!\rangle_Q$) and $K\cdot L=\sup\{|v\cdot w|:v\in K,\ w\in L\}$ for $K,L\subset\C^d$. Let $1\le r,s<\infty$, $\frac1r+\frac1s>1$, and let $\Lambda$ be a bilinear form on $L^\infty_c(\R^N)\times L^\infty_c(\R^N)$ such that for all scalar $f,g$ there is an $\eta$-sparse family $\mathcal S$ of cubes with
+\[
+|\Lambda(f,g)|\le C_{\mathrm{Sp}}\sum_{Q\in\mathcal S}|Q|\,\|f\|_{L^r(Q)}\|g\|_{L^s(Q)}.
+\]
+Then the following holds, with $\frac1{2\cdot3^N}$-sparse families $\mathcal S$ of cubes that depend on the functions.
+\begin{itemize}
+\item[(i)] For $f,g\in L^\infty_c(\R^N;\C^d)$: $\ |\Lambda(f,g)|\le c_{N,r,s}\,d\,\eta^{-1}C_{\mathrm{Sp}}\sum_{Q\in\mathcal S}|Q|\,\langle\!\langle f\rangle\!\rangle_{L^r(Q)}\cdot\langle\!\langle g\rangle\!\rangle_{L^s(Q)}$.
+\item[(ii)] If $s=1$ and $\Lambda(f,g)=\int(Tf)\,g$ with a linear operator $T\colon L^\infty_c\to L^1_{\mathrm{loc}}$, then for $f\in L^\infty_c(\R^N;\C^d)$ and almost every $x$
+\[
+(T\otimes\mathbf I_d)f(x)\in c_{N,r}\,d^{\max\{1/r,1/2\}}\,\eta^{-1}C_{\mathrm{Sp}}\sum_{Q\in\mathcal S}\langle\!\langle f\rangle\!\rangle_{L^r(Q)}\mathbf 1_Q(x).
+\]
+\end{itemize}
+If $|Tf|\le C\sum_{j\le J}\mathcal A_{\mathcal S_j}|f|$ with $\eta$-sparse families, then the hypothesis holds with $r=s=1$ and $C_{\mathrm{Sp}}=JC$. So (ii) with $r=1$ is the statement that the source could not prove in this generality, with a constant that is linear in $d$, and (i) is its version for forms. By \cite[Remark~4.6]{LL} the powers of $d$ in (i) and (ii) cannot be lowered for a fixed sparseness constant, already for dyadic shifts on $\R$. This answers both questions above. Two small differences: the source takes compactly supported $f\in L^1$, and for sparse families in one fixed dyadic lattice the preprint states only the version for forms (Theorem~3.1).
+\item \emph{The key idea} (\cite{LL}: Lemmas~2.4 and~3.3 of version~1, 25~August 2026; Lemma~3.4 of version~2) is a randomization. Let $R$ run through finitely many stopping cubes in $Q$ with disjoint triples, let $\varepsilon_R$ be independent random signs, $m_\varepsilon=\mathbf 1_{3Q}+\sum_R\varepsilon_R\mathbf 1_{3R}$ and $n_\varepsilon=\mathbf 1_Q-\sum_R\varepsilon_R\mathbf 1_R$. For $f$ supported in $3Q$ and $g$ supported in $Q$,
+\[
+\E\,\Lambda(m_\varepsilon f,n_\varepsilon g)=\Lambda(f,g)-\sum_R\Lambda(f\mathbf 1_{3R},g\mathbf 1_R),
+\]
+and for every $R$ either $m_\varepsilon=0$ on $3R$ or $n_\varepsilon=0$ on $R$. So the scalar sparse bound for $\Lambda(m_\varepsilon f,n_\varepsilon g)$ does not see the cubes inside a stopping cube. The linear power of $d$ comes from Lewis' lemma, used in place of John's ellipsoid.
+\item \emph{Why this counts as solved.} The preprint \cite{LL} is by established researchers and is not refereed (automated assistance disclosed by the authors). Two readers of this project checked the proofs of Theorem~A and of Remark~4.6 line by line and found no gap (\texttt{catalog/recheck/second\_check\_N032.md} and \texttt{targets/scalar-to-convex-body/preprint\_check.md}). No objection to the preprint was found (December 2026). The status should be revisited if a critique appears.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+The credit for the answer belongs to A.~Laukkarinen and E.~Lorist \cite{LL}. The following results of this project are verified: each passed a hostile audit and a blind reconstruction.
 
-\begin{quote}
-For a linear operator $T$ acting coordinatewise on $\R^n$-valued functions, let $\gamma^{\mathrm{pw}}_n(T)$ and $\gamma^{1,1}_n(T)$ be the smallest
-values of $C/\eta$ for which pointwise convex body domination, respectively the convex body sparse form bound, holds with constant $C$ and an
-$\eta$-sparse family.
+\subsection*{The converse of Lerner's criterion}
+\begin{theorem*}
+Let $\mathcal D_1,\dots,\mathcal D_J$ be dyadic lattices in $\R^N$ and let $T$ be a linear operator from $L^\infty_c(\R^N;\mathbb F)$ to measurable functions. Suppose there are $C,\eta>0$ such that for every $g\in L^\infty_c(\R^N;\mathbb F)$ there are $\eta$-sparse families $\mathcal S_j\subset\mathcal D_j$ with $|Tg|\le C\sum_{j=1}^J\mathcal A_{\mathcal S_j}|g|$ almost everywhere. Then for all $g\in L^\infty_c(\R^N;\mathbb F)$ and $\lambda>0$
+\[
+|\{|Tg|>\lambda\}|+|\{\mathcal M_Tg>\lambda\}|\le c_N\,\frac{J^2C}\eta\,\frac{\|g\|_{L^1}}\lambda .
+\]
+\end{theorem*}
+
+\begin{proof}
+Sparse operators are of weak type $(1,1)$: $|\{\mathcal A_{\mathcal S}h>\mu\}|\le c_N\eta^{-1}\|h\|_{L^1}/\mu$ if $h\ge0$ and $\mathcal S\subset\mathcal D_j$ is $\eta$-sparse. This gives the bound for $T$. Call a cube $W$ \emph{bad} if $\operatorname{ess\,sup}_W|T(g\mathbf 1_{\R^N\setminus3W})|>\lambda$. Up to a null set, $\{\mathcal M_Tg>\lambda\}$ is a countable union of bad cubes. So it is enough to estimate $|B|$ for the union $B$ of finitely many bad cubes. By Vitali's lemma there are $W_1,\dots,W_n$ among them such that the cubes $3W_i$ are disjoint and $|B|\le9^N\sum_i|W_i|$.
+
+Put $U_i=3W_i$ for $1\le i\le n$, $U_0=\R^N\setminus\bigcup_{i\ge1}U_i$, and $g_A=g\mathbf 1_{\bigcup_{k\in A}U_k}$ for $A\subset\{0,\dots,n\}$. Outside a null set the sparse bound holds for each of these finitely many functions, and $|T(g_A+g_{A'})|\le|Tg_A|+|Tg_{A'}|$ if $A\cap A'=\emptyset$. Choose $y_i\in W_i$ outside this null set with $|T(g\mathbf 1_{\R^N\setminus3W_i})(y_i)|>\lambda$. If $i\notin A$ and $A^*=\{0,\dots,n\}\setminus(A\cup\{i\})$, then $g_A+g_{A^*}=g\mathbf 1_{\R^N\setminus3W_i}$; so $|Tg_A(y_i)|>\lambda/2$ or $|Tg_{A^*}(y_i)|>\lambda/2$. Hence, for each $i$, at least a quarter of all $2^{n+1}$ sets $A$ satisfy
+\[
+i\notin A\qquad\text{and}\qquad|Tg_A(y_i)|>\lambda/2 .\tag{$*$}
+\]
+Averaging over $A$ we find one set $A$ such that $\sum_{i\in I}|W_i|\ge\frac14\sum_i|W_i|$, where $I$ consists of the $i$ with $(*)$.
+
+Use the hypothesis for this one function $g_A$, and let $h=|g_A|$, $\mu=\lambda/(2CJ)$. For $i\in I$ there is $j$ with $\mathcal A_{\mathcal S_j}h(y_i)>\mu$. A cube $Q\ni y_i$ that is not larger than $W_i$ lies in $3W_i$, where $h=0$. So only the cubes $Q\in\mathcal S_j$, $Q\ni y_i$, that are larger than $W_i$ contribute to $\mathcal A_{\mathcal S_j}h(y_i)$. The smallest of them, $Q_i$, is contained in the others. Therefore $\mathcal A_{\mathcal S_j}h>\mu$ on $Q_i$, and $|Q_i\cap3W_i|\ge|W_i|$. As the cubes $3W_i$ are disjoint,
+\[
+\frac14\sum_i|W_i|\le\sum_{i\in I}|W_i|\le\sum_{j=1}^J|\{\mathcal A_{\mathcal S_j}h>\mu\}|\le c_N\,\frac J\eta\cdot\frac{2CJ}\lambda\,\|g\|_{L^1}.\qedhere
+\]
+\end{proof}
+
+The proof uses only $|T(u+v)|\le|Tu|+|Tv|$. With Lerner's theorem \cite[Theorem~4.2]{Le} it follows that a linear, or sublinear, operator on $L^\infty_c$ has pointwise sparse domination if and only if $T$ and $\mathcal M_T$ are of weak type $(1,1)$.
+
+\emph{Credit.} Removing a random part of $g$ near the bad cubes is the randomization lemma of \cite{LL} (Lemma~2.4 of version~1, Lemma~3.4 of version~2), which was known in this project since 7~December 2026; here it is read pointwise. The converse of Lerner's criterion is not stated in \cite{LL} and is new as far as we can tell. A weaker estimate for the level sets of $\mathcal M_T$ is implicit in the proof of \cite[Lemma~4.2]{LL}.
+
+\emph{A second proof of the pointwise answer.} The weak type bounds of the theorem imply pointwise convex body domination (for real scalars this is \cite[Theorem~1]{CMNPR}). So one gets: if, in addition, every cube $Q$ lies in a cube of $\bigcup_j\mathcal D_j$ of side at most $6\ell(Q)$, then for every $d$ and $f\in L^\infty_c(\R^N;\mathbb F^d)$ there are $\frac12\,18^{-N}$-sparse families $\mathcal S_j'\subset\mathcal D_j$ with $(T\otimes\mathbf I_d)f(x)\in C'\sum_j\mathbf L_{\mathcal S_j'}f(x)$ almost everywhere, where $C'$ depends only on $C,\eta,N,J,d$. A complete proof is in the audit record. It is a second write-up with a pointwise reading of the randomization, not an independent solution, and \cite{LL} gives a better dependence on $d$.
+
+\subsection*{Dependence on the vector dimension}
+The following was proved before version~2 of \cite{LL} appeared. For a linear operator $T$ acting coordinatewise on $\R^d$-valued functions let $\gamma^{\mathrm{pw}}_d(T)$ and $\gamma^{1,1}_d(T)$ be the smallest values of $C/\eta$ for which pointwise convex body domination, respectively the convex body $(1,1)$ sparse form bound, holds with constant $C$ and $\eta$-sparse families; $\gamma^{r,s}_d(T)$ is defined in the same way for $(r,s)$ forms.
 \begin{itemize}
-\item[(i)] \emph{Lower bounds.} For the dyadic sibling Haar shift $S$ and for the Hilbert transform $H$ on $\R$ (both have scalar sparse bounds with
-absolute constants): $\gamma^{1,1}_n(S)\ge n/8.6$, $\gamma^{1,1}_n(H)\ge0.049\,n$, more generally $\gamma^{r,s}_n\ge c_\sigma n$ for $r,s\in[1,2]$ with
-$\sigma=\frac1r+\frac1s>1$; and $\gamma^{\mathrm{pw}}_n(S)\ge\sqrt n/8.2$, $\gamma^{\mathrm{pw}}_n(H)\ge0.051\sqrt n$. So the factor $n$ in any theorem
-deducing convex body sparse form bounds from scalar ones is necessary (the exponent $1+\frac1r+\frac1s$ of \cite{LL} cannot be lowered below $1$). The
-test functions put the $n$ coordinates at widely separated scales, so that every convex body sparse sum stays bounded while the pairing is of order $n$.
-\item[(ii)] \emph{Upper bounds for Calder\'on--Zygmund operators} (Dini kernels): $\gamma^{\mathrm{pw}}_n(T)\le C_Tn$ (the proof in \cite{NPTV} gives
-$n^2$) and $\gamma^{1,1}_n(T)\le C_Tn\log(n+1)$; hence $n\lesssim\gamma^{1,1}_n(H)\lesssim n\log(n+1)$. The proofs run Lerner's local estimate once on a
-single $\ell^2_n$-valued function, after putting the convex body average in John's position (pointwise) or in the $\ell$-position (forms).
-\item[(iii)] Pointwise convex body domination is equivalent to scalar domination of all the functions $\theta\cdot f$, $\theta\in\R^n$, by one sparse family.
+\item[(i)] \emph{Lower bounds.} Let $H$ be the Hilbert transform on $\R$, and let $S$ be the dyadic shift that maps the Haar function of each dyadic interval to the Haar function of its sibling (the other half of its parent). Both have scalar sparse bounds with absolute constants. Then $\gamma^{1,1}_d(S)\ge d/8.6$, $\gamma^{1,1}_d(H)\ge0.049\,d$, and more generally $\gamma^{r,s}_d\ge c_\sigma d$ for both operators, $r,s\in[1,2]$, $\sigma=\frac1r+\frac1s>1$; moreover $\gamma^{\mathrm{pw}}_d(S)\ge\sqrt d/8.2$ and $\gamma^{\mathrm{pw}}_d(H)\ge0.051\sqrt d$. The test functions put the $d$ coordinates at widely separated scales; then every convex body sparse sum stays bounded, while $\int(T\otimes\mathbf I_d)f\cdot g$ is of order $d$.
+\item[(ii)] The upper bounds of the same work, for Calder\'on--Zygmund operators with Dini kernels, are contained in \cite[Theorem~A]{LL}. So $\gamma^{1,1}_d(H)$ is of order $d$, and $c\sqrt d\le\gamma^{\mathrm{pw}}_d(H)\le Cd$.
+\item[(iii)] Pointwise convex body domination of $(T\otimes\mathbf I_d)f$ by the family $\mathcal S$ is equivalent to the scalar bounds $|T(\theta\cdot f)|\le C\mathcal A_{\mathcal S}|\theta\cdot f|$ for all $\theta\in\R^d$ with the same family $\mathcal S$ (in substance in \cite{NPTV}).
 \end{itemize}
-\noindent\emph{Still open:} whether scalar pointwise sparse domination implies pointwise convex body domination for general operators; the gap between
-$\sqrt n$ and $n$ for Calder\'on--Zygmund operators pointwise; the logarithm for forms.
-\end{quote}
+
+\emph{What remains open.} The question of the source is answered. Not settled is a question of this project: the order of $\gamma^{\mathrm{pw}}_d(H)$, between $\sqrt d$ and $d$. Here the sparseness constant may depend on $d$; for a fixed sparseness constant, linear growth is necessary for suitable dyadic shifts \cite[Remark~4.6]{LL}.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit record: \texttt{targets/convex-body-domination/AUDIT.md}.\\
+{\raggedright
+Audit records: \texttt{targets/scalar-to-convex-body/AUDIT.md} (converse of Lerner's criterion, second proof),\\
+\texttt{targets/convex-body-domination/AUDIT.md} (dependence on the vector dimension).\\
 Paper: Curated by Paata Ivanisvili, \emph{On the dimension dependence of convex body domination}
-(\texttt{paper/convex-body-domination/main.pdf}, 17~pp.; paper final, passed two independent paper audits).
+(\texttt{paper/convex-body-domination/main.pdf}, version~1.1, 17~pp.; paper final, passed two independent paper audits). It was written before version~2 of \cite{LL}; notes in version~1.1 say what that version settles.\par}
 
 \begin{thebibliography}{99}
 \bibitem{NPTV} F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv.\ Math.\ \textbf{318} (2017), 279--306; DOI 10.1016/j.aim.2017.08.001; arXiv:1701.01907.
 \bibitem{Hy} T.~P. Hyt\"onen, \emph{Some remarks on convex body domination}, J. Math.\ Anal.\ Appl.\ \textbf{529} (2024), no.~2, 127565; DOI 10.1016/j.jmaa.2023.127565; arXiv:2301.00617.
-\bibitem{LL} A.~Laukkarinen and E.~Lorist, \emph{Sparse domination implies convex body domination}, preprint (2026), arXiv:2608.24802 (v2, 10 December 2026; AI-assisted, unrefereed).
+\bibitem{HyR} T.~P. Hyt\"onen, \emph{Reduced inequalities for vector-valued functions}, in: Operator Theory, Related Fields, and Applications, Oper.\ Theory Adv.\ Appl., Birkh\"auser, 2025, 335--359; DOI 10.1007/978-3-032-00155-9\_14; arXiv:2402.10630.
+\bibitem{Le} A.~K. Lerner, \emph{On pointwise estimates involving sparse operators}, New York J. Math.\ \textbf{22} (2016), 341--349; arXiv:1512.07247.
+\bibitem{LO} A.~K. Lerner and S.~Ombrosi, \emph{Some remarks on the pointwise sparse domination}, J. Geom.\ Anal.\ \textbf{30} (2020), no.~1, 1011--1027; DOI 10.1007/s12220-019-00172-9; arXiv:1901.00195.
+\bibitem{MR} P.~A. Muller and I.~P. Rivera-R\'ios, \emph{Quantitative matrix weighted estimates for certain singular integral operators}, J. Math.\ Anal.\ Appl.\ \textbf{509} (2022), no.~1, 125939; DOI 10.1016/j.jmaa.2021.125939; arXiv:2103.13345.
+\bibitem{CMNPR} G.~Claro, P.~A. Muller, L.~Nowak, A.~Perini and I.~P. Rivera-R\'ios, \emph{Matrix weighted estimates on spaces of homogeneous type}, Rend.\ Circ.\ Mat.\ Palermo (2) \textbf{75} (2026), no.~4, 107; DOI 10.1007/s12215-026-01422-w; arXiv:2511.07839.
+\bibitem{LL} A.~Laukkarinen and E.~Lorist, \emph{Sparse domination implies convex body domination}, preprint, arXiv:2608.24802 (version~1, 25~August 2026; version~2, 10~December 2026; not refereed; automated assistance disclosed by the authors).
 \end{thebibliography}
 \end{document}

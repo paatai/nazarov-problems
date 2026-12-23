@@ -2,7 +2,9 @@
 
 Input: `catalog/ATTRIBUTED_INDEX.md` and `catalog/attributed/*.md` (26 problems). The ID is `ATT-<slug>`, where `<slug>` is the file name without `.md`. When a problem coincides with an item catalogued from Nazarov's own papers, the heading lists both IDs and the verdict agrees with the existing block in `catalog/openness/*.md`; any difference is explained in the block. Every search below was run on 2026-12-06. The arXiv export API timed out that day, so arXiv searches used the arXiv HTML search interface.
 
-Counts in this file: STILL OPEN 7, PARTIALLY SOLVED 7, UNCLEAR 2, SOLVED 10 (total 26).
+Counts in this file (2026-12-06): STILL OPEN 7, PARTIALLY SOLVED 7, UNCLEAR 2, SOLVED 10 (total 26).
+
+- Changes since then (see the blocks): `gmn-gelfand-jet-extremal-bound` is SOLVED (preprint) since 2026-12-20, `nps-doubling-index-conjecture` and `cnp-extended-permanence-conjecture` are SOLVED (preprint) since 2026-12-21. Counts now (2026-12-22): STILL OPEN 6, PARTIALLY SOLVED 6, UNCLEAR 1, SOLVED 13.
 
 Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claimed):
 - `fnrz-intersection-body-fixed-periodic`: counted solved, now PARTIALLY SOLVED. Period $m\ge3$ and the twisted case are open (as in `D_convex.md`).
@@ -173,8 +175,8 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
 - Statement: On a closed smooth surface, cover $M$ by $\sim\lambda$ discs $B_i$ of radius $C\lambda^{-1/2}$, centred on the nodal set of $\varphi_\lambda$ and with bounded overlap.
   - Strong form: $\frac1{\#B_i}\sum_iN(B_i)\le C$. This is equivalent to $\mathcal H^1(Z_{\varphi_\lambda})\le C\sqrt\lambda$.
   - Weak form: at least half of the $B_i$ have $N(B_i)\le C$. This implies quasi-symmetry, $c<|\{\varphi_\lambda>0\}|/|\{\varphi_\lambda<0\}|<C$.
-- Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN)
-- Claimed solution (why UNCLEAR): the strong form is equivalent to $\mathcal H^1(Z)\le C\sqrt\lambda$ on surfaces, which an AI-generated unrefereed preprint of 2026-10-06 ("Sharp nodal length on smooth surfaces", DOI 10.83295/hjra-nn68, organizational author) claims to prove; the strong form implies the weak form. See the block P034-Q6 / P067-Q13 / P132-Q3 in `C2_nodal.md`. Not counted under the policy for AI-generated claims.
+- Status: SOLVED (preprint), affirmatively, since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (re-check of 2026-12-20), before that STILL OPEN
+- Claimed solution (why UNCLEAR until 2026-12-21): the strong form is equivalent to $\mathcal H^1(Z)\le C\sqrt\lambda$ on surfaces, which an AI-generated unrefereed preprint of 2026-10-06 ("Sharp nodal length on smooth surfaces", DOI 10.83295/hjra-nn68, organizational author) claims to prove; the strong form implies the weak form. See the block P034-Q6 / P067-Q13 / P132-Q3 in `C2_nodal.md`. Not counted under the policy for AI-generated claims.
 - Evidence:
   - Logunov–Malinnikova, Current Developments in Mathematics 2018, arXiv:1908.01639, §3.5, state both forms.
   - Neither form is stated in NPS 2005 itself: its §7.3 (arXiv v2 TeX) contains only the reformulation of Yau's conjecture as "the expectation of the doubling exponent of $f_\lambda$ on a random metric disc of radius $\sim1/\sqrt\lambda$ is bounded". The attribution to Nazarov, Polterovich and Sodin is through Logunov–Malinnikova §3.5.
@@ -191,6 +193,7 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
   - C2's searches for P034 and P067.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=no mechanism controls the distribution of doubling indices at the wavelength scale for smooth metrics (this is Yau's problem in 2D);
   suggested angle=none for a short effort; the nearest concrete target is removing $\sqrt{\log\log\lambda}$ (P034-Q1).
+- 2026-12-21: **SOLVED (preprint): both forms hold on every closed smooth surface, with a constant that depends on the metric.** "Sharp nodal length on smooth surfaces", DOI 10.83295/hjra-nn68 (manuscript without named human authors, public since 6 Oct 2026; unrefereed; automated assistance disclosed by the authors), Theorem 5.5 (bounded mean growth) and Theorem 1.1. Proof read line by line by two independent readers, no gap (`catalog/recheck/deep_check_N086_A.md`, `catalog/recheck/deep_check_N086_B2.md`; the derivation of the covering form is in Section 6 of the latter). A constant that does not depend on the metric is impossible (surfaces of revolution with long thin arms). Quasi-symmetry on closed smooth surfaces follows. See the last line of the block P034-Q6 / P067-Q13 / P132-Q3 in `C2_nodal.md`.
 
 ### ATT-nsv-allocation-basin-neighbours / P037-Q3 / P037-Q5: Mean number of neighbouring basins ($8/3$) and of basins at a maximum ($8$)
 - Statement: For gravitational allocation to the zeros of the planar Gaussian entire function $f$, with $U=\log|f|-|z|^2/2$, prove two identities:
@@ -243,7 +246,7 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
 
 ### ATT-cnp-extended-permanence-conjecture / P066-Q3 (with P066-Q1, P066-Q2, P066-Q4): Extended Permanence Conjecture for endotactic mass-action systems
 - Statement: Is every endotactic $\kappa$-variable mass-action system permanent (Craciun–Nazarov–Pantea 2013)? Here rates satisfy $\kappa(t)\in[\eta,1/\eta]$, and permanent means that each positive stoichiometric class contains a compact subset of its relative interior absorbing every positive trajectory. The companion Persistence Conjecture (P066-Q1) asks whether every weakly reversible mass-action system is persistent.
-- Status: PARTIALLY SOLVED. Refereed results cover subclasses; full claims exist only in unrefereed, machine-assisted 2026 work.
+- Status: SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: PARTIALLY SOLVED. Refereed results cover subclasses; full claims exist only in unrefereed, machine-assisted 2026 work.
 - Evidence:
   - Refereed or peer-level results:
     - Craciun–Nazarov–Pantea, SIAM J. Appl. Math. 73 (2013): two species;
@@ -269,6 +272,7 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
   - G's searches: OpenAlex citing works of CNP 142; arXiv `abs:endotactic` 20; conjecture names 26; zbMATH 5 + 4; WebSearch 5.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low as research, medium as verification; key difficulty=no Lyapunov-type function is known for endotactic but not strongly endotactic networks in $d\ge3$;
   suggested angle=test the deposits' affine-minimum construction on Xu's smallest three-species endotactic, not strongly endotactic examples.
+- 2026-12-21: **SOLVED (preprint)**, together with P066-Q1, P066-Q2 and P066-Q4. M. Mislan, "Endotactic permanence and quantitative recovery with vanishing reverse rates" (17 Oct 2026, version 1.0, DOI 10.5281/zenodo.23442568), Theorem 2.2, and, with a second, self-contained proof, T. Correia, "Constructive quantitative permanence, …" (13 Dec 2026, version 1.0, DOI 10.5281/zenodo.25154257), Theorem 1 and Proposition 6.1; weakly reversible networks with constant rates: *Boundedness and persistence of weakly reversible mass-action systems*, manuscript without named human authors, 25 Sep 2026 (public since 6 Oct 2026, version 1, DOI 10.83295/uqxj-jw3d; unrefereed; automated assistance disclosed by the authors), Theorem 1.1. All unrefereed; automated assistance disclosed by the authors. Read line by line by two independent readers of this project, no gap (`catalog/recheck/deep_check_N199_N202_A.md`, `catalog/recheck/deep_check_N199_N202_B.md`); no formalization was used in the checks. No objection found (December 2026). See the last lines of the blocks P066-Q1 to P066-Q4 in `G_prob_comb.md`. Sheets N199–N202.
 
 ### ATT-lyons-nazarov-factor-iid-perfect-matchings / P061-Q4: Which Cayley graphs have a factor-of-i.i.d. perfect matching?
 - Statement: Is the standard Cayley graph of $\mathbb Z$ the only Cayley graph of an infinite finitely generated group with no factor-of-i.i.d. perfect matching (Lyons–Nazarov, European J. Combin. 32 (2011))?

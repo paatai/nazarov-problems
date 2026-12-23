@@ -21,6 +21,9 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
+% RANGE OF THE EXTENSION (1<m<n-1; the case m=n-1 is known). If it is proved for more pairs (m,n), change these two lines.
+\newcommand{\provedrange}{if $n\le59$, and for $n\ge60$ if $m\le14$ or $n-m\le14$ (and for some further pairs)}
+\newcommand{\openrange}{$n\ge60$, $m\ge15$ and $n-m\ge15$ (some of these pairs are also settled; the first open ones are $n=60$, $m=18,20,\dots,42$)}
 
 \title{N037. Multidimensional curvature-type criterion for $L^2$-boundedness of Riesz transforms}
 \author{Curated by Paata Ivanisvili}
@@ -31,10 +34,10 @@
 
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} F.~Nazarov, A.~Volberg, \emph{On analytic capacity of portions of continuum and a question of T.~Murai}, in: Perspectives in Partial Differential Equations, Harmonic Analysis and Applications, Proc.\ Sympos.\ Pure Math.\ \textbf{79}, Amer.\ Math.\ Soc., Providence, RI, 2008, pp.~279--293, DOI~10.1090/pspum/079/2500497 (no arXiv version), \S1, Remark after Theorem~1.2, p.~281 \cite{NV08}. (The remark is absent from the 1999 preprint version, ESI preprint 718.)\\
-\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED in codimension one ($m=n-1$), the setting of the source: Dabrowski and Tolsa \cite[Theorem~1.2]{DT26}, refereed; sufficiency by Girela-Sarri\'on \cite{GS19} (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} found already solved in the literature for $m=n-1$ \cite{DT26}. Extension of this project, with own proofs, verified (passed hostile audit and blind reconstruction): \textbf{the same criterion (growth and Jones energy) holds for the $m$-dimensional Riesz transform, $1<m<n-1$, \provedrange, and it is open for \openrange}, there only for measures that are not AD-regular. For the settled pairs, and also for $m=n-1$, there is a second criterion, of Menger curvature type. (The only criterion in several dimensions that the source gives is for $m=n-1$; see Section~\ref{sec:stat}.) See Section~\ref{sec:prog}.
 
-\section{Statement}
+\section{Statement}\label{sec:stat}
 \subsection*{Verbatim statement}
 Context: Theorem~1.1 of \cite{NV08} states that for a compact $E\subset\C$ with $0<\mathcal H^1(E)<\infty$ the Cauchy integral operator is bounded on $L^2(E,\mathcal H^1)$ if and only if (1.1) $\mathcal H^1(E\cap Q)\le C\gamma(E\cap Q)$ for every square $Q$ ($\gamma$ = analytic capacity). Theorem~1.2 is the curvature criterion of \cite{NTV97,Tol99}: boundedness on $L^2(\mu)$ is equivalent to $\mu(Q)\le C\ell(Q)$ and $c^2(\mu|Q)\le C\mu(Q)$ for all squares $Q$; for $\mu=\mathcal H^1|E$ the conditions read (1.5) $\mathcal H^1(E\cap Q)\le C\ell(Q)$ and (1.6) $c^2(E\cap Q)\le C\mathcal H^1(E\cap Q)$, where $c^2$ is Menger curvature. Then (wording as in the published text):
 \begin{quote}
@@ -42,31 +45,72 @@ We will show below that Theorem 1.1 implies easily part 2) of Theorem 1.2. On th
 \end{quote}
 \noindent\hfill --- \cite[\S1, p.~281]{NV08}
 
+\subsection*{The setting of the source}
+The remark does not name a dimension. In the same sentence the authors announce multidimensional analogs of (1.1). They are given in \cite[\S6]{NV08}, item~4: ``Let us be in $\R^n$ now. Let $E$ be a compact subset of $\R^n$ such that $0<\mathcal H^{n-1}(E)<\infty$.'' Theorem~6.2 there characterizes the boundedness of the $(n-1)$-dimensional Riesz transform on $L^2(E,\mathcal H^{n-1})$ by the Lipschitz harmonic capacity. The part of \S6 before item~4 concerns sets in the plane. (Its first lines, with Theorem~6.1, were not accessible to us; the text that follows applies this theorem only to sets in the plane.) Kernels of an arbitrary dimension $m$ occur, in the preprint version, only in a general $Tb$ theorem, which is a tool. So the missing analog of (1.6) is a criterion for the Riesz transform of codimension one, and the problem is stated here in this form. The same question for $1<m<n-1$ is an extension.
+
 \subsection*{Precise restatement}
 Let $1\le m<n$ be integers and let $\mu$ be a positive Radon measure on $\R^n$ with $\mu(B(x,r))\le C_0r^m$ for all $x\in\R^n$, $r>0$. The $m$-dimensional Riesz transform is $R^m_\mu f(x)=\int\frac{x-y}{|x-y|^{m+1}}f(y)\,d\mu(y)$; it is \emph{bounded on $L^2(\mu)$} if its truncations $R^m_{\mu,\varepsilon}$ (integration over $|x-y|>\varepsilon$) are bounded on $L^2(\mu)$ uniformly in $\varepsilon>0$. For a ball $B(x,r)$ let
 \[\beta_{\mu,2}(x,r)^2=\inf_{L}\frac1{r^m}\int_{B(x,r)}\Bigl(\frac{\operatorname{dist}(y,L)}{r}\Bigr)^2d\mu(y),\]
 the infimum over affine $m$-planes $L$, and for a cube $Q$ define the Jones energy
 \[\mathcal J_m(\mu,Q)=\int_Q\int_0^\infty\beta_{\mu|_Q,2}(x,r)^2\,\frac{\mu(Q\cap B(x,r))}{r^m}\,\frac{dr}{r}\,d\mu(x).\]
 \begin{problem*}
-Find a geometric (curvature-type) condition on $\mu$ that is necessary and sufficient for $R^m_\mu$ to be bounded on $L^2(\mu)$, for $m=n-1$ and, more generally, for $1<m<n$. In the now-standard formulation (the source does not prescribe the form of the criterion): is it true that $R^m_\mu$ is bounded on $L^2(\mu)$ if and only if $\mathcal J_m(\mu,Q)\le C\mu(Q)$ for every cube $Q\subset\R^n$? The open part is the necessity (``only if'') for $1<m<n-1$.
+Find a geometric (curvature-type) condition on $\mu$ that is necessary and sufficient for $R^{n-1}_\mu$ to be bounded on $L^2(\mu)$. In the now-standard formulation (the source does not prescribe the form of the criterion): is it true that $R^{n-1}_\mu$ is bounded on $L^2(\mu)$ if and only if $\mathcal J_{n-1}(\mu,Q)\le C\mu(Q)$ for every cube $Q\subset\R^n$?
 \end{problem*}
+\noindent\textbf{Extension (not in the source).} The same question for $R^m_\mu$ and the condition $\mathcal J_m(\mu,Q)\le C\mu(Q)$, $1<m<n-1$. In the literature its sufficiency is known and its necessity (``only if'') is open.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
+\item \emph{Codimension one ($m=n-1$), the setting of the source: solved.} Dabrowski and Tolsa \cite[Theorem~1.2]{DT26} (published version of \cite{DT21,Tol21}): if $\mu$ is a Radon measure on $\R^n$ without atoms, then $R^{n-1}_\mu$ is bounded on $L^2(\mu)$ if and only if, for some constant $C$, $\mu(B(x,r))\le Cr^{n-1}$ for all $x\in\operatorname{supp}\mu$, $r>0$, and
+\[\int_B\int_0^{r(B)}\beta_{\mu,2}(x,r)^2\,\frac{\mu(B(x,r))}{r^{n-1}}\,\frac{dr}{r}\,d\mu(x)\le C^2\mu(B)\qquad\text{for every ball }B\subset\R^n\]
+of radius $r(B)$; the optimal $C$ is comparable to the norm of $R^{n-1}_\mu$. The authors call this ``a full geometric description'' and present it as the counterpart of the description by Menger curvature. It follows, with the $T1$ theorem, from the estimate
+\[\|R^{n-1}\mu\|_{L^2(\mu)}^2+\|\mu\|\approx\int\!\!\int_0^\infty\beta_{\mu,2}(x,r)^2\,\frac{\mu(B(x,r))}{r^{n-1}}\,\frac{dr}{r}\,d\mu(x)+\|\mu\|\]
+for measures with $\mu(B(x,r))\le r^{n-1}$, with constants that depend only on $n$; the direction $\lesssim$ is \cite{GS19}. Applied to the restrictions $\mu|_Q$ the estimate gives the condition of the Problem. For $n=2$ the result is due to Azzam and Tolsa \cite{AT15}; there the condition is equivalent to the curvature criterion of Theorem~1.2 above. (Statements read in arXiv:2402.08615v2; the proof was not checked by this project.)
 \item \emph{Capacity criteria (source).} Besides Theorem~1.1, \cite[\S6, Theorem~6.2]{NV08} proves the multidimensional analogue of (1.1): for compact $E\subset\R^n$ with $0<\mathcal H^{n-1}(E)<\infty$, the $(n-1)$-dimensional Riesz transform is bounded on $L^2(E,\mathcal H^{n-1})$ if and only if $\mathcal H^{n-1}(E\cap Q)\le C\gamma(E\cap Q)$ for every cube $Q$, where $\gamma$ is the Lipschitz harmonic capacity. This criterion is not geometric.
 \item \emph{Sufficiency, all $m$.} Girela-Sarri\'on \cite{GS19}: if $\mu(B(x,r))\le C_0r^m$ and $\mathcal J_m(\mu,Q)\le C\mu(Q)$ for all cubes $Q$, then all $m$-dimensional singular integral operators with smooth odd kernels are bounded on $L^2(\mu)$.
-\item \emph{Codimension one ($m=n-1$): solved.} Dabrowski--Tolsa and Tolsa \cite{DT26,DT21,Tol21}: for every Radon measure $\mu$ on $\R^{n}$ with $\mu(B(x,r))\le r^{n-1}$,
-\[\|R^{n-1}\mu\|_{L^2(\mu)}^2+\|\mu\|\approx\int\!\!\int_0^\infty\beta_{\mu,2}(x,r)^2\,\frac{\mu(B(x,r))}{r^{n-1}}\,\frac{dr}{r}\,d\mu(x)+\|\mu\|,\]
-with constants depending only on $n$; the direction $\lesssim$ is \cite{GS19}. Applied to the restrictions $\mu|_Q$ (with the $T1$ theorem for the antisymmetric Riesz kernel), this characterizes $L^2(\mu)$-boundedness of $R^{n-1}_\mu$ by the condition in the Problem.
 \item \emph{$m=1$:} fully characterized by the Menger-curvature method; for $n=2$ (Cauchy transform) this is Theorem~1.2 above \cite{NTV97,Tol99}.
 \item \emph{Larger classes of kernels, all integer $m$.} Jaye--Nazarov--Tolsa \cite{JNT18}: if all singular integral operators of Mattila--Preiss type (kernels $\frac{x}{|x|^{m+1}}\psi(|x|)$ with $|\psi^{(k)}(t)|\le C_kt^{-k}$), or the associated square function, are bounded on $L^2(\mu)$, then $\mathcal J_m(\mu,Q)\le C\mu(Q)$ for all cubes $Q$.
-\item \emph{AD-regular case.} For $m$-AD-regular $\mu$ with $2\le m\le n-2$, necessity would follow from the David--Semmes problem in higher codimension, which is claimed only in an unrefereed 2026 preprint \cite{UR26} (see problem N046; not counted as solved).
-\item \emph{What remains:} the necessity of the $\beta$-number (Jones energy) condition for $L^2(\mu)$-boundedness of $R^m_\mu$ when $1<m<n-1$, for general measures with $m$-growth (and, in the refereed literature, even for AD-regular measures).
-\item \emph{Most recent confirmation of openness:} Mattila's survey \cite{Mat23}: ``The validity of `$\gtrsim$' in Theorem DT21 for $1<m<n-1$ is an open question, as it should be, since the David-Semmes conjecture is then open.'' No result for general measures was found through 2026-12-06.
+\item \emph{AD-regular case: solved.} Let $\mu$ be $m$-AD-regular and let $R^m_\mu$ be bounded on $L^2(\mu)$. Then $\mu$ is uniformly rectifiable. This was known for $m=1$ and $m=n-1$; for $2\le m\le n-2$ it is \cite[Theorem~1.3]{UR26}, a preprint of 2026 (see problem N046). Hence all singular integrals with smooth odd kernels are bounded on $L^2(\mu)$ \cite{DS91}, and by the previous item $\mathcal J_m(\mu,Q)\le C\mu(Q)$ for all cubes $Q$. So for AD-regular measures the criterion of the Problem holds for every $m$.
+\item \emph{What remains in the literature (extension only):} the necessity of the $\beta$-number (Jones energy) condition for $L^2(\mu)$-boundedness of $R^m_\mu$ when $1<m<n-1$, for measures with $m$-growth that are not AD-regular (compare problem N050). For the result of this project see Section~\ref{sec:prog}.
+\item \emph{Most recent confirmation that the extension is open:} Mattila's survey \cite{Mat23}: ``The validity of `$\gtrsim$' in Theorem DT21 for $1<m<n-1$ is an open question, as it should be, since the David-Semmes conjecture is then open.'' (This was written before \cite{UR26}.) No result for general measures was found through 2026-12-06.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:prog}
+\emph{The setting of the source.} For $m=n-1$ the criterion with $\beta$-numbers was found already solved in the literature; the priority is with Dabrowski and Tolsa \cite{DT26}. The proof below covers this case too, as a second and short proof that does not use \cite{DT26} (see also the last section of the paper named below). The other results of this section are an extension with own proofs.
+
+\smallskip\noindent\textbf{Extension: two criteria for the $m$-dimensional Riesz transform in $\R^n$, one with $\beta$-numbers and one of Menger curvature type, for all $1<m<n$ \provedrange.} The criterion with $\beta$-numbers remains open for \openrange.
+
+\smallskip\noindent For three points put $p=|x-y|$, $q=|x-z|$, $r=|y-z|$, $K(u)=u|u|^{-m-1}$,
+\[\begin{aligned}B_x(y,z)={}&p^{-m-1}(r^{1-m}-q^{1-m})+q^{-m-1}(r^{1-m}-p^{1-m})\\&+(m-1)\bigl[K(y-x)\cdot K(y-z)+K(z-x)\cdot K(z-y)\bigr].\end{aligned}\]
+Let $N_x(y,z)$ be a \emph{null form}: a kernel, symmetric in $y,z$, of the same homogeneity, with $N_x(y,z)+N_y(x,z)+N_z(x,y)=0$. If $n\le11$ or $\min(m,n-m)\le3$ take $N_x=0$. For the other pairs above there are explicit $N_x$: for some odd $m$ they are rational functions of $|x-y|^2,|x-z|^2,|y-z|^2$, and the others are obtained from such functions by integration over additional variables and by a Fourier transform in $y-x$ and $z-x$, which exchanges $m$ and $n-m$ (problem N041, section \emph{Our progress}, step 3). For a finite measure $\nu$ and $\delta>0$ let
+\[Q_{x,\delta}(\nu)=\iint_{|x-y|>\delta,\,|x-z|>\delta}\bigl[B_x(y,z)+N_x(y,z)\bigr]\,d\nu(y)\,d\nu(z)\]
+and $R^m_\delta\nu(x)=\int_{|x-y|>\delta}K(x-y)\,d\nu(y)$.
+\begin{quote}
+\textbf{Theorem.} Let $1<m<n$, let $(m,n)$ be one of the pairs above, and let $\mu$ be a non-atomic measure on $\R^n$.\\
+(a) For every finite measure $\nu$ with $\nu(B(x,r))\le\Lambda r^m$ for all balls one has $Q_{x,\delta}(\nu)\ge0$ for every $x\in\R^n$ and $\delta>0$, and
+\[\Bigl|\int Q_{x,\delta}(\nu)\,d\nu(x)-2(m-1)\int|R^m_\delta\nu|^2d\nu\Bigr|\le C(m,n)\,\Lambda^2\nu(\R^n).\]
+(b) $R^m_\mu$ is bounded on $L^2(\mu)$ if and only if, for some constant $C$, $\mu(B(x,r))\le Cr^m$ for all balls and
+\[\sup_{\delta>0}\int_QQ_{x,\delta}(\mu|_Q)\,d\mu(x)\le C\mu(Q)\quad\text{for all cubes }Q.\]
+(c) $R^m_\mu$ is bounded on $L^2(\mu)$ if and only if, for some constant $C$, $\mu(B(x,r))\le Cr^m$ for all balls and $\mathcal J_m(\mu,Q)\le C\mu(Q)$ for all cubes $Q$.
+\end{quote}
+For $m=n-1$ part (c) is the criterion of the Problem, which is known \cite{DT26}; for $1<m<n-1$ it is the extension. For $m=1$, $n=2$ the analogue of (a) is the formula of Melnikov and Verdera, $\int|\mathcal C_\delta\nu|^2d\nu=\frac16c^2_\delta(\nu)+O(\Lambda^2\nu(\C))$, where $\mathcal C_\delta\nu$ is the truncated Cauchy integral and $c^2_\delta(\nu)$ is the integral of the squared Menger curvature over the triples with mutual distances larger than $\delta$; and (b) is Theorem~1.2 above. So $\int Q_{x,\delta}(\nu)\,d\nu(x)$ takes the place of the total Menger curvature. For fixed $x$ it is an explicit sum of squares,
+\[Q_{x,\delta}(\nu)=\sum_{l,k}\int_{\R}b_l(\tau)\Bigl|\int_{|y-x|>\delta}|y-x|^{-m-i\tau}\,Y_{lk}\bigl(\tfrac{y-x}{|y-x|}\bigr)\,d\nu(y)\Bigr|^2d\tau,\qquad b_l\ge0,\]
+$Y_{lk}$ an orthonormal basis of spherical harmonics of degree $l$ on $S^{n-1}$; the multipliers $b_l$ are described in the sheet of problem N041 (there with $s=m$, $d=n$). It is not the integral of a non-negative function of three points; by Farag \cite{Far99} such a function does not exist for $m\ge2$.
+
+\smallskip\noindent\emph{Remark.} The estimate in (a) and the equivalence in (b) hold for all $1<m<n$ and every null form of the right size; the pairs above are those for which we know a null form with $Q_{x,\delta}\ge0$.
+
+\smallskip\noindent\emph{Proof in brief.} (a): the identity of problem N041 and its truncated form. (b): (a) and the non-homogeneous $T1$ theorem of Nazarov, Treil and Volberg. (c): sufficiency is \cite{GS19}. For the necessity, by (a) the square function of \cite{JNT18} applied to $1_Q$ is bounded in $L^2(\mu|_Q)$ by $C\mu(Q)^{1/2}$; then \cite[Theorem~3.2]{JNT18} gives the Jones energy condition.
+
+\smallskip\noindent\emph{Relation to problem N046.} For AD-regular measures the criterion (c) follows for every $m$ from \cite{UR26}, as explained in Section~\ref{sec:prev}. The theorem above concerns general measures, for the pairs above, and does not use \cite{UR26}.
+
+\smallskip\noindent\emph{Novelty and credit.} (b) is new for all pairs in the theorem as far as we can tell. (c) is known for $m=n-1$ \cite{DT26}. For $1<m<n-1$ the necessity in (c) is new as far as we can tell for measures that are not AD-regular. Further credits are given in the sheet of problem N041.
+
+\smallskip\noindent\emph{What remains.} In the setting of the source nothing remains for the criterion with $\beta$-numbers. In the extension: the necessity in (c) for \openrange, and there only for measures that are not AD-regular. The method cannot cover all of these pairs: if $m\ge62$ and $n-m\ge36$, or $m\ge32$ and $n-m\ge60$, then the only positive semi-definite form of this kind is the trivial one, $|R^m_\delta\nu(x)|^2$ up to a factor (problem N041, \emph{What remains}). Two further facts limit arguments with three points of the measure (precise statements in the same place). For every $1<m<n$ it does not help to add a non-negative function of three points to the identity: this function has to vanish. And for the pairs just named there are functions with the symmetry, the positivity and the growth properties of the pair and triple correlation functions of a random measure $\nu$ with $\nu(B(x,r))\le\Lambda r^m$, for which the truncated Riesz transforms have bounded mean square, while the density $\nu(B(x,r))/r^m$ oscillates by a fixed amount at every scale. Other uses of the growth condition, forms that are non-negative only for positive measures, and arguments with four or more points are not excluded. All this limits the method and is no evidence against (c).
+
+{\raggedright\noindent Complete proofs and audit records: \texttt{targets/riesz-square-function/AUDIT.md}, \texttt{targets/\allowbreak riesz-null-forms-integer/AUDIT.md}, \texttt{targets/\allowbreak square-function-sio-direct/AUDIT.md} (Part~3) and \texttt{targets/\allowbreak riesz-forms-higher-degree/AUDIT.md}.\par}
+\noindent Paper with the complete proof of both criteria for all $m$ if $n\le11$, and for $\min(m,n-m)\le3$ in every dimension: Curated by Paata Ivanisvili, \emph{Riesz transforms of measures as sums of square functions} (\texttt{paper/\allowbreak riesz-square-function/\allowbreak main.pdf}, 23~pp.; paper final, passed two independent paper audits).
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{99}
 \bibitem{NV08} F.~Nazarov, A.~Volberg, \emph{On analytic capacity of portions of continuum and a question of T.~Murai}, in: Perspectives in Partial Differential Equations, Harmonic Analysis and Applications, Proc.\ Sympos.\ Pure Math.\ \textbf{79}, Amer.\ Math.\ Soc., Providence, RI, 2008, 279--293. DOI~10.1090/pspum/079/2500497.
@@ -75,9 +119,12 @@ No progress yet.
 \bibitem{GS19} D.~Girela-Sarri\'on, \emph{Geometric conditions for the $L^2$-boundedness of singular integral operators with odd kernels with respect to measures with polynomial growth in $\R^d$}, J.\ Anal.\ Math.\ \textbf{137} (2019), no.~1, 339--372. DOI~10.1007/s11854-018-0075-2; arXiv:1505.07264.
 \bibitem{DT21} D.~Dabrowski, X.~Tolsa, \emph{The measures with $L^2$-bounded Riesz transform satisfying a subcritical Wolff-type energy condition}, arXiv:2106.00303 (2021).
 \bibitem{Tol21} X.~Tolsa, \emph{The measures with $L^2$-bounded Riesz transform and the Painlev\'e problem for Lipschitz harmonic functions}, arXiv:2106.00680 (2021).
-\bibitem{DT26} D.~Dabrowski, X.~Tolsa, \emph{The measures with $L^2$-bounded Riesz transform and the Painlev\'e problem}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{321} (2026), no.~1634. DOI~10.1090/memo/1634 (published version of \cite{DT21,Tol21}).
+\bibitem{DT26} D.~Dabrowski, X.~Tolsa, \emph{The measures with $L^2$-bounded Riesz transform and the Painlev\'e problem}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{321} (2026), no.~1634. DOI~10.1090/memo/1634; arXiv:2402.08615 (published version of \cite{DT21,Tol21}).
 \bibitem{JNT18} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112. DOI~10.1016/j.aim.2018.09.025; arXiv:1612.04754.
+\bibitem{AT15} J.~Azzam, X.~Tolsa, \emph{Characterization of $n$-rectifiability in terms of Jones' square function: Part II}, Geom.\ Funct.\ Anal.\ \textbf{25} (2015), no.~5, 1371--1412. DOI~10.1007/s00039-015-0334-7; arXiv:1501.01572.
+\bibitem{DS91} G.~David, S.~Semmes, \emph{Singular integrals and rectifiable sets in $\R^n$: Au-del\`a des graphes lipschitziens}, Ast\'erisque \textbf{193} (1991).
 \bibitem{UR26} \emph{Riesz transforms and uniform rectifiability in higher codimension}, unrefereed preprint dated 24 September 2026, released 6 October 2026, DOI~10.83295/x64v-efgw.
 \bibitem{Mat23} P.~Mattila, \emph{Rectifiability: a survey}, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{483}, Cambridge Univ.\ Press, 2023; arXiv:2112.00540.
+\bibitem{Far99} H.~M.~Farag, \emph{The Riesz kernels do not give rise to higher dimensional analogues of the Menger--Melnikov curvature}, Publ.\ Mat.\ \textbf{43} (1999), no.~1, 251--260. DOI~10.5565/publmat\_43199\_11.
 \end{thebibliography}
 \end{document}

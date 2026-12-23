@@ -329,7 +329,7 @@ Search results:
 
 ### P114-Q3: does scalar sparse domination imply convex body domination?
 - Statement: if a linear operator \(T\) admits (pointwise or form) sparse domination in the scalar case, does its coordinatewise vector extension admit convex body domination \(Tf(x)\in C\sum_{Q\in\mathcal S}\langle\langle f\rangle\rangle_Q1_Q(x)\), or the corresponding convex-body sparse form?
-- Status: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED): form and pointwise versions, with sharp dependence on the vector dimension, claimed in v2 of an AI-assisted unrefereed preprint; refereed: Hytönen 2024 (localized hypotheses, dimensional loss).
+- Status: SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (re-check of 2026-12-20), PARTIALLY SOLVED (2026-12-06).
 - Claimed solution (why UNCLEAR): Laukkarinen–Lorist, arXiv:2608.24802 v2 (10 Dec 2026). Theorem A(i): form implication with constant ≲ n·η^{-1}C_Sp; Theorem A(ii) (new in v2): for s = 1 and the form ∫Tf·g, (r,1)-sparse form domination, in particular scalar pointwise sparse domination, implies pointwise convex body domination with constant ≲ n^{max(1/r,1/2)}η^{-1}C_Sp; Remark 4.6: both sharp (complexity-two cancellative shift, d = 1). AI-use disclosure (proof strategies prototyped with an AI tool; a rough version of the proof of Theorem 3.5 found with it; final proof by the authors).
 - Evidence:
   - Laukkarinen–Lorist, "Sparse domination implies convex body domination", arXiv:2608.24802 (Aug 2026; an unrefereed 2026 preprint).
@@ -348,6 +348,7 @@ Search results:
   - All on 2026-12-06.
 - Attack assessment: precision=semi (pointwise versus form, and constants); tractability in a 2-day intense effort=medium; key difficulty=pointwise convex-body domination needs one sparse family serving all directions of \(\mathbb C^n\) at once;
   suggested angle=test whether operator-free sparse domination (Lerner–Lorist–Ombrosi: pointwise sparse domination via the grand maximal truncation operator) passes to \(\mathbb C^n\)-valued functions with John-ellipsoid averaging. Also check whether the power of \(n\) in Theorem A can be lowered to \(n^{1/2}\).
+- 2026-12-21: **SOLVED (preprint).** Laukkarinen–Lorist, "Sparse domination implies convex body domination", arXiv:2608.24802v2 (10 Dec 2026; unrefereed; automated assistance disclosed by the authors), Theorem A (i) (forms) and (ii) (pointwise), linear in the vector dimension for (1,1); Remark 4.6 (optimal for fixed sparseness). Proofs of Theorem A and Remark 4.6 checked line by line by two readers, no gap (`catalog/recheck/second_check_N032.md`). Not settled, but not part of the question: the order of the best C/η in the pointwise bound for the Hilbert transform (between √n and n).
 
 ### P135-Q1: the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function)
 - Statement: \(\mathbb B(x)=\sup\{\mu\{f\ge x\}:\int f=0,\ \|Sf\|_\infty\le1\}\) for dyadic Haar sums on \([0,1]\) is the least supersolution of \(B(x)\ge\frac12[B(\frac{x+\tau}{\sqrt{1-\tau^2}})+B(\frac{x-\tau}{\sqrt{1-\tau^2}})]\) with \(B=1\) on \((-\infty,0]\). Find \(c=\mathbb B(\sqrt3)/\Phi(\sqrt3)\), where \(\Phi(x)=\int_x^\infty e^{-y^2/2}dy\).

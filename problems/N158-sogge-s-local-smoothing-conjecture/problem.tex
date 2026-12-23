@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection -- N158
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
@@ -8,6 +9,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -21,11 +23,12 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{Radial Fourier multipliers in high dimensions}, Acta Math.\ \textbf{206} (2011), no.~1, 55--92; arXiv:0902.0943, DOI 10.1007/s11511-011-0059-x \cite{HNS}. Location: \S1 ``Statement of results'', discussion of inequality (1.2) before Theorem~1.2, p.~3 of arXiv v2. The conjecture is due to Sogge \cite{So}.\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprint): yes, in every dimension $d\ge2$, for every $q>\frac{2d}{d-1}$ and every $\alpha>\alpha(q)$; \cite[Theorem~1.1]{LS26} (see Section~\ref{sec:prev}). For $d=3$ an older manuscript \cite{CLS3} has the same statement with a different proof (not checked by this project). The endpoint $\alpha=\alpha(q)$ is not part of the question and is not covered (see N219).\\
+\textbf{Our progress:} found already solved in the literature \cite{LS26}; the complete proof was checked independently twice by this project.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -38,34 +41,92 @@ In [sogge] Sogge raised the question whether the averaged inequality (1.2) could
 \]
 
 \subsection*{Precise restatement}
-Here $L^q_\alpha(\R^d)$ is the Sobolev (potential) space with $\alpha$ derivatives. For fixed $t$, $e^{it\sqrt{-\Delta}}$ maps $L^q_\beta$ to $L^q$ iff $\beta\ge(d-1)|\frac12-\frac1q|$ (Miyachi, Peral).
+Here $L^q_\alpha(\R^d)$ is the Sobolev (potential) space with $\alpha$ derivatives, $\|f\|_{L^q_\alpha}=\|(1-\Delta)^{\alpha/2}f\|_q$. For fixed $t\ne0$ and $1<q<\infty$, $e^{it\sqrt{-\Delta}}$ maps $L^q_\beta$ to $L^q$ if and only if $\beta\ge(d-1)|\frac12-\frac1q|$ (Miyachi \cite{Mi}, Peral \cite{Pe}).
 \begin{conjecture*}[Sogge]
 Let $d\ge2$, $q>\frac{2d}{d-1}$ and $\alpha>\alpha(q)=d\bigl(\frac12-\frac1q\bigr)-\frac12$. Then
 \[
 \Bigl(\int_1^2\|e^{it\sqrt{-\Delta}}f\|_{L^q(\R^d)}^q\,dt\Bigr)^{1/q}\le C_{d,q,\alpha}\|f\|_{L^q_\alpha(\R^d)}.
 \]
 \end{conjecture*}
+\noindent\textbf{Answer:} yes (Section~\ref{sec:prev}). Note that $\alpha(q)=(d-1)(\frac12-\frac1q)-\frac1q$, and that $\alpha(q)>0$ exactly for $q>\frac{2d}{d-1}$.
 
 \section{Previous results}\label{sec:prev}
-\begin{itemize}
-\item \emph{Up to 2011} (as summarized in \cite{HNS}): Wolff \cite{Wo} proved the case $d=2$, $q>74$; extensions to higher dimensions by \L aba--Wolff \cite{LW}; via Wolff's inequality for plate decompositions, $q>20$ for $d=2$ and $q>2+\frac8{d-2}\cdot\frac{2d+1}{2d+2}$ for $d\ge3$ (Garrig\'os--Seeger, Garrig\'os--Schlag--Seeger \cite{GSS}). HNS \cite[Thm.~1.2]{HNS} obtained the \emph{endpoint} $\alpha=\alpha(q)$ for $d\ge4$, $q>2+\frac4{d-3}$.
-\item \emph{Decoupling.} Bourgain--Demeter \cite{BD}: the conjecture holds for $q\ge\frac{2(d+1)}{d-1}$, all $d\ge2$.
-\item \emph{$d=2$ (solved).} Guth--Wang--Zhang \cite{GWZ}: the sharp square function estimate for the cone in $\R^3$ gives the conjecture for all $q>4$ when $d=2$.
-\item \emph{$d\ge3$, refereed or preprint results before the 2026 claim.} Gan--He--Li--Wu \cite{GHLW} (2025): the conjecture for $q\ge p(d)$, where $p(d)=2+\frac8{3d-3}$ for odd $d$ and $p(d)=2+\frac8{3d-2-\omega(d)}$ for even $d$, $\omega(d)=\frac{4(7d-2)}{3d^2+5d+14}$. X.~Wang \cite{Wa1} (2026): refinements for Fourier integral operators in even dimensions.
-\item \emph{Claimed full solution.} An unrefereed, machine-generated preprint \emph{Local smoothing for the Euclidean wave equation} (59 pp., dated 25 October 2026) states, for $n\ge2$, $2\le p<\infty$, $\varepsilon>0$: $\|e^{-iT|D|}f\|_{L^p(\R^n\times[1,2])}\le C\|(1-\Delta)^{(s_+(p)+\varepsilon)/2}f\|_p$ with $s_+(p)=\max\{0,\frac{n-1}2-\frac np\}$, which is exactly the conjecture. The argument rests on a critical annular estimate at $p_c=\frac{2n}{n-1}$ with a loss $[\log(2+N)]^{2/p_c}$, obtained through an auxiliary quaternionic Monge--Amp\`ere equation. Its authors report a computer formalization of six target statements, which has not been independently built; an earlier preprint of the same group (24 September 2026) claimed only $d=3$. An exposition is X.~Wang \cite{Wa2}.
-\item \emph{Why UNCLEAR.} Rigorously the conjecture is known for $d=2$; for $d\ge3$ only for $q\ge\frac{2(d+1)}{d-1}$ (refereed) or $q\ge p(d)$ (preprint). The all-dimensional proof is a very recent unrefereed claim; as of 29 November 2026 public status trackers list no named expert review and no peer review.
-\item \emph{Endpoint.} The endpoint $\alpha=\alpha(q)$ is known only for $d\ge4$, $q>2+\frac4{d-3}$ \cite{HNS}; the 2026 preprint (\S8) states that the endpoint fails for $p\le p_c$.
-\item \emph{Most recent confirmation of openness.} Gan--He--Li--Wu \cite{GHLW}: ``Prior to this work, the decoupling range $p>2+\frac4{n-1}$ is the best-known result \dots\ when $n\ge3$''; and the tracker status of 29 November 2026 quoted above.
+\subsection*{Before the solution}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Up to 2011} (as summarized in \cite{HNS}): Wolff \cite{Wo} proved the case $d=2$, $q>74$; extensions to higher dimensions by \L aba--Wolff \cite{LW}; via Wolff's inequality for plate decompositions, $q>20$ for $d=2$ and $q>2+\frac8{d-2}\cdot\frac{2d+1}{2d+2}$ for $d\ge3$ (Garrig\'os--Seeger, Garrig\'os--Schlag--Seeger \cite{GSS}). HNS \cite[Thm.~1.2]{HNS} obtained even the endpoint $\alpha=\alpha(q)$ for $d\ge4$, $q>2+\frac4{d-3}$.
+\item \emph{Decoupling} (Bourgain--Demeter \cite{BD}): the conjecture holds for $q\ge\frac{2(d+1)}{d-1}$, all $d\ge2$.
+\item \emph{$d=2$, full range:} Guth--Wang--Zhang \cite{GWZ}, by a sharp square function estimate for the cone in $\R^3$.
+\item \emph{$d\ge3$} (preprints): Gan--He--Li--Wu \cite{GHLW}, for $q\ge2+\frac8{3d-3}$ if $d$ is odd and $q\ge2+\frac8{3d-2-\omega(d)}$ with $\omega(d)=\frac{4(7d-2)}{3d^2+5d+14}$ if $d$ is even; X.~Wang \cite{Wa1} replaces $\omega(d)$ by $\frac4{d+1}$.
+\item \emph{$d=3$, full range} (manuscript, public since 6~October 2026, before \cite{LS26}): \cite[Theorem~1.1]{CLS3} has the estimate at the critical exponent $q=3$ for every $\alpha>0$, and by interpolation \cite[Corollary~10.6]{CLS3} for all $2<q<\infty$ and $\alpha>\max\{0,1-\frac3q\}$. For $d=3$ this is the conjecture. The method is different: entropy inequalities control the concentration of wave packets on many scales; the inputs are a theorem of Ren and Wang on Furstenberg sets in the plane and an estimate of \cite{GWZ}. The text is not refereed and was not checked by this project; the status does not rest on it. It does not treat the endpoint $\alpha=1-\frac3q$: ``the lossless estimate $\varepsilon=0$ is not addressed''.
+\end{itemize}
+The results of \cite{Wo,LW,HNS,BD,GWZ} are refereed. Before October 2026 the conjecture was open, for every $d\ge3$, for the exponents $q$ between $\frac{2d}{d-1}$ and the bounds of \cite{GHLW,Wa1}, for example $3<q<\frac{10}3$ for $d=3$.
+
+\subsection*{The solution}
+\begin{theorem*}[{\cite[Theorems~1.1 and~1.2]{LS26}}, manuscript of October 25, 2026]
+Let $d\ge2$ and $q_c=\frac{2d}{d-1}$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[(i)] If $2\le q<\infty$ and $\alpha>\max\{0,\alpha(q)\}$, then
+\[
+\Bigl(\int_1^2\|e^{it\sqrt{-\Delta}}f\|_{L^q(\R^d)}^q\,dt\Bigr)^{1/q}\le C_{d,q,\alpha}\|f\|_{L^q_\alpha(\R^d)} .
+\]
+\item[(ii)] For $\varphi\in C_c^\infty(\R^d\setminus\{0\})$ and $N\ge2$ let $\varphi(D/N)$ be the Fourier multiplier with symbol $\varphi(\xi/N)$. Then
+\[
+\Bigl(\int_1^2\|e^{it\sqrt{-\Delta}}\varphi(D/N)f\|_{L^{q_c}(\R^d)}^{q_c}\,dt\Bigr)^{1/q_c}\le C_{d,\varphi}\,[\log(2+N)]^{2/q_c}\,\|f\|_{L^{q_c}(\R^d)} .
+\]
+\end{itemize}
+\end{theorem*}
+\noindent\emph{Range.} For $q>q_c$ part (i) is the conjecture, in all dimensions and for all $q$ and~$\alpha$. (The manuscript has $e^{-it\sqrt{-\Delta}}$; complex conjugation changes the sign.) The interval $[1,2]$ can be replaced by any compact interval~$I$. For $0<\delta\le1$, (i) applied to $f(\delta\,\cdot)$ gives the same bound on $[\delta,2\delta]$ with the constant $C\delta^{1/q}$, and these can be summed over $\delta=2^{-k}$. Larger times cost a constant that depends on~$I$.
+
+\smallskip
+\noindent\emph{Not covered.} (a)~The endpoint $\alpha=\alpha(q)$, $q>q_c$, which is problem N219; it is known for $d\ge4$, $q>2+\frac4{d-3}$ \cite[Thm.~1.2]{HNS}, and for the present state see that sheet. For $2<q\le q_c$ the estimate with $\alpha=0$ is false \cite[Proposition~8.2]{LS26}. (b)~The sharp power of $\log N$ in (ii); it lies between $1/q_c$ and $2/q_c$ \cite[Proposition~8.1]{LS26}. (c)~Variable coefficients: on some compact Riemannian manifolds of dimension $d\ge3$ the analogue of (i) fails for some $q>q_c$ (Minicozzi--Sogge \cite{MS}).
+
+\medskip
+\noindent\emph{Outline of the proof} (in our words). Let $h=1/N$ and $a=Kh$ with a large constant~$K$. It is enough to treat functions $f$ on the torus $\R^d/100\Z^d$ with frequencies $|\xi|\sim1/h$ in one narrow cone of fixed small aperture about the last coordinate axis. Let $g_T=e^{-iT\sqrt{-\Delta}}f$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[(1)] \emph{A conserved current.} Attach complex variables $\tau\in\C$, $P\in\C^{d-1}$, $Z\in\C$ to the space-time coordinates $T$, $x'\in\R^{d-1}$, $x_d$, and put
+\[
+Y=\tfrac{\tau+Z}{\sqrt2},\qquad W=\tfrac PY,\qquad \Phi=\tfrac{Z-\tau}{\sqrt2}+\tfrac{P\cdot P}{2Y}\qquad(\text{bilinear product}).
+\]
+A plane wave with frequency $\xi$, continued to complex space-time, carries (up to elementary factors) the weight $\exp(-\frac12\kappa|Y||W-v|^2)$, where $\kappa=(\xi_d+|\xi|)/\sqrt2$ and $v=\xi'/\kappa$. The weighted waves are \emph{first} added to one column $\chi$ of quaternions, and then $A=\chi\chi^*$ is formed. This nonnegative matrix of size $d+1$ has divergence-free real columns in all $3(d+1)$ real variables, and it annihilates the gradient of $|\Phi|^2$. Its entry $\mu=A_{TT}$ is a sum of two squares of the wave $g_T$, localized to directions $v$ with $|v-W|\lesssim(h/|\tau|)^{1/2}$. (One also smooths in $x$, cuts off in $\Phi$, and adds a tiny positive conserved term.)
+\item[(2)] \emph{A Monge--Amp\`ere equation on fibres.} For $z=(T,\tau)\in\R\times\C=\R^3$ let $\Omega_z$ be the set of the remaining variables with $100|W|^2+100|\Phi|^2/a^2<1$. There one solves $\det H(\lambda|\Phi|^2+u)=\lambda\mu$, $u=0$ on $\partial\Omega_z$, where $H$ is the quaternionic Hessian of size $d$, $\det$ the Moore determinant and $\lambda$ a huge constant. The background $\lambda|\Phi|^2$ has a Hessian of rank one and uses up one of the $d$ factors of the determinant. So comparison with a paraboloid on a ball of radius $h$ gives $-u\ge ch^2\mu^{1/(d-1)}$ at the centre, if $\mu$ is comparable to a constant on the ball, and $\int(-u)\mu$ controls $h^2\int\mu^{d/(d-1)}$. Since $\mu$ is quadratic in the wave, this is the power $q_c=\frac{2d}{d-1}$.
+\item[(3)] \emph{An energy that is almost superharmonic.} Let
+\[
+\mathcal F(z)=\int_{\Omega_z}(-u)\mu+\frac1\lambda\int_{\Omega_z}u\int_0^1\det H(\lambda|\Phi|^2+\theta u)\,d\theta .
+\]
+Then $\Delta_{\R^3}\mathcal F$ is at most the flux of $A$ through $\partial\Omega_z$. The proof integrates by parts twice, with the conservation of $A$ and of the cofactor matrix of the Hessian in all variables, including~$z$. The determinant of this full Hessian has no sign, but it cancels, and the cofactor has no flux through the moving boundary. Where $A\ne0$ on $\partial\Omega_z$, the point $W$ is far from all directions $v$ of the wave. Therefore the flux is at most $Cs^{-2}e^{-cs/h}\mathcal F$, $s=|\tau|$. Moreover $\mathcal F(T,\tau)$ is comparable to $a^2\|g_T\|_{q_c}^{q_c}$ for $2a\le|\tau|\le4a$.
+\item[(4)] \emph{Functions in $\R^3$ near a line.} A function $\mathcal F\ge0$ with $\Delta\mathcal F\le Cs^{-2}e^{-cs/h}\mathcal F$ satisfies $\int_1^2\mathcal F(T,2a)\,dT\le C(\log\frac1h)^2\mathcal F(0,4a)$ for its means over the circles $|\tau|=s$. One passes from $|\tau|=2a$ to $|\tau|=1$ and back to $|\tau|=4a$; each passage costs one logarithm, because radial harmonic functions in the plane are affine in $\log s$. With (3) this is (ii) for one cone on the torus. Finitely many cones and the decay of the wave kernel give (ii).
+\item[(5)] \emph{From (ii) to (i).} Interpolation with the bounds $C$ for $q=2$ and $CN^{(d-1)/2}$ for $q=\infty$ gives, for frequencies $|\xi|\sim N$, the constant $N^{\max\{0,\alpha(q)\}}$ times a power of $\log N$. The sum over $N=2^k$ converges for every $\alpha>\max\{0,\alpha(q)\}$.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\medskip
+\noindent\emph{Why this counts as solved.} The manuscript \cite{LS26} has no named human authors and is not refereed; the authors disclose that the text was generated automatically. There is one version. It contains a complete human-readable proof (Sections 2--7 and Appendix~A, pages 6--26 and 38--41). Two readers of this project read all of it independently, line by line, re-derived the statements and found no gap; a third reader re-derived the proof of (ii) (December 2026; \texttt{catalog/\allowbreak recheck/\allowbreak second\_check\_N158.md}, with a self-contained version of the proof in \texttt{second\_check\_N158\_proof.md}, \texttt{deep\_check\_N158\_B.md}, and \texttt{second\_check\_N157\_annulus\_A.md}, Section~6). The proof uses textbook facts only; one citation is completed in Section~\ref{sec:ours}. The Dirichlet problem in step~(2) has a second, independent proof by Ma and Zhu \cite{MZ}. Lai and Liu \cite{LL} carry out the method for $d=2$, also for operator-valued functions, and X.~Wang \cite{Wa2} gives an exposition of the whole proof. X.~Chen \cite[Theorems~1.3 and~1.4]{Ch} extends the method from $|\xi|$ to all smooth phases that are positively homogeneous of degree one and whose Hessian at $\xi$ is positive definite on $\xi^\perp$; the text does not use the theorems of \cite{LS26} (preprint, not refereed, not checked by us). The status does not rest on a computation or on the machine-checked formalization that has been reported. No objection to the manuscript was found (22 December 2026), but no specialist has publicly reported a complete check. A.~Cohen has explained the method, for the Kakeya maximal inequality, in a short note of 3~December 2026. The status should be revisited if a critique appears.
 
-\small
+\smallskip
+\noindent\emph{Consequences.} The manuscript deduces from (i) and (ii) the Bochner--Riesz conjecture, the Fourier restriction conjecture for the sphere inside the conjectured range, and the Kakeya maximal conjecture, in all dimensions \cite[Sections~9--12]{LS26}. These deductions were not checked completely by this project. The cone multiplier conjecture is not among them. For $d=3$ the Bochner--Riesz conjecture (orders above the critical one) is also in two older manuscripts, which we did not check: with a direct proof in \cite[Theorem~1.1, Corollary~12.4]{BR3}, and as a consequence of local smoothing in \cite[Corollary~11.2]{CLS3}.
+
+\smallskip
+\noindent\emph{Other problems of this collection that depend on it.} Four sheets use the local smoothing theorem for $d\ge3$: N157 (radial Fourier multipliers), N159 (cone multipliers), N160 (sums of translates of spherical measures) and N219 (the endpoint $\alpha=\alpha(q)$). Results there that are stated relative to this theorem rest on \cite{LS26}, often together with a square function estimate for the cone that Temur \cite{Te} deduced from the same manuscript. (For $d=3$ both estimates, with an arbitrarily small power loss, are also in \cite{CLS3} and in a paper of Temur \cite{Te3} that is based on it.) The results for $d=2$ on these sheets do not depend on it.
+
+\section{Our progress}\label{sec:ours}
+No result of our own on the question. The problem was found already solved in the literature \cite{LS26}; the contribution of this project is the two independent checks of the complete proof, and the following completion of one citation.
+
+\smallskip
+\noindent\emph{The $C^{2,\beta}$ estimate up to the boundary.} The Dirichlet problem in step~(2) is solved by the continuity method, on a flat manifold $\Omega$ (a torus times a bounded domain, of real dimension $m$) with smooth boundary. When the bounds $|D^2\psi|\le C$ and $H(\psi)\ge c>0$ are known for the smooth solutions $\psi=\lambda|\Phi|^2+u$, a H\"older estimate for $D^2\psi$ up to $\partial\Omega$ is needed. The manuscript quotes \cite[Theorem~17.26$'$]{GT}, which is stated for bounded domains in $\R^m$. What is used is its local form, and this follows from other statements of the same book. The equation is $F(D^2\psi)=g$, where $F$ is the logarithm of the determinant of the quaternionic Hessian, as a function of the real matrix $D^2\psi$. This $F$ is concave, and it is uniformly elliptic on the convex set of matrices described by the known bounds; $g$ is smooth. Let $x_0\in\partial\Omega$. The constants $C$, $c$ and the exponents below depend only on the known bounds.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[(a)] Flatten $\partial\Omega$ near $x_0$. The tangential derivatives of $u$ vanish on the flat part and satisfy linear uniformly elliptic equations with bounded right-hand sides. By \cite[Theorem~9.31]{GT}, a statement on a half ball, their normal derivatives on the flat part are H\"older continuous. The equation then gives the same for the second normal derivative. So $D^2\psi$ restricted to $\partial\Omega$ is H\"older continuous, with some exponent $\beta_0>0$.
+\item[(b)] By concavity, each pure second derivative $\psi_{ee}$ (in the flat coordinates of $\Omega$) satisfies $F_{ij}(D^2\psi)\,\partial_{ij}\psi_{ee}\ge-C$. With (a) and the barrier of an exterior ball this gives $\psi_{ee}(x)-\psi_{ee}(x_0)\le C|x-x_0|^{\beta_1}$, $\beta_1=\frac{\beta_0}{2+\beta_0}$, for $x\in\Omega$ near $x_0$.
+\item[(c)] Concavity also gives $\sum F_{ij}(D^2\psi(x_0))\,(\partial_{ij}\psi(x)-\partial_{ij}\psi(x_0))\ge g(x)-g(x_0)$. By \cite[Lemma~17.13]{GT} the matrix $F_{ij}(D^2\psi(x_0))$ is a combination of finitely many fixed projections $e_l\otimes e_l$ with coefficients between two positive constants, and the $e_l$ can be chosen such that the numbers $\psi_{e_le_l}$ determine $D^2\psi$. With (b) for all $e_l$ this gives $|D^2\psi(x)-D^2\psi(x_0)|\le C|x-x_0|^{\beta_1}$.
+\item[(d)] The interior estimate for the oscillation of $D^2\psi$ \cite[Section~17.4]{GT} on the balls with centre $x$ and radius $\frac12\operatorname{dist}(x,\partial\Omega)$, together with (c), gives a H\"older bound for $D^2\psi$ near $x_0$, up to the boundary. Finitely many such neighbourhoods and interior balls cover~$\Omega$.
+\end{itemize}
+The proofs in this section were generated using Grok Bot using Grok Build.
+
+{\small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{HNS} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{Radial Fourier multipliers in high dimensions}, Acta Math.\ \textbf{206} (2011), 55--92; arXiv:0902.0943.
 \bibitem{So} C.~D.~Sogge, \emph{Propagation of singularities and maximal functions in the plane}, Invent.\ Math.\ \textbf{104} (1991), 349--376.
 \bibitem{Tao99} T.~Tao, \emph{The Bochner--Riesz conjecture implies the restriction conjecture}, Duke Math.\ J.\ \textbf{96} (1999), 363--375.
+\bibitem{Mi} A.~Miyachi, \emph{On some estimates for the wave equation in $L^p$ and $H^p$}, J.\ Fac.\ Sci.\ Univ.\ Tokyo Sect.\ IA Math.\ \textbf{27} (1980), 331--354.
+\bibitem{Pe} J.~C.~Peral, \emph{$L^p$ estimates for the wave equation}, J.\ Funct.\ Anal.\ \textbf{36} (1980), 114--145.
 \bibitem{Wo} T.~Wolff, \emph{Local smoothing type estimates on $L^p$ for large $p$}, Geom.\ Funct.\ Anal.\ \textbf{10} (2000), 1237--1288.
 \bibitem{LW} I.~\L aba, T.~Wolff, \emph{A local smoothing estimate in higher dimensions}, J.\ Anal.\ Math.\ \textbf{88} (2002), 149--171.
 \bibitem{GSS} G.~Garrig\'os, W.~Schlag, A.~Seeger, \emph{Improvements in Wolff's inequality for decompositions of cone multipliers}, preprint (cited in \cite{HNS}).
@@ -73,6 +134,17 @@ No progress yet.
 \bibitem{GWZ} L.~Guth, H.~Wang, R.~Zhang, \emph{A sharp square function estimate for the cone in $\R^3$}, Ann.\ of Math.\ \textbf{192} (2020), 551--581; arXiv:1909.10693.
 \bibitem{GHLW} S.~Gan, D.~He, X.~Li, S.~Wu, \emph{On local smoothing estimates for wave equations}, arXiv:2502.05973 (2025).
 \bibitem{Wa1} X.~Wang, \emph{Wave packet density in local smoothing: refinements and limitations}, arXiv:2609.34675 (2026).
-\bibitem{Wa2} X.~Wang, expository account of the 2026 claimed proof of the local smoothing conjecture, arXiv:2611.30274 (2026).
+\bibitem{MS} W.~P.~Minicozzi II, C.~D.~Sogge, \emph{Negative results for Nikodym maximal functions and related oscillatory integrals in curved space}, Math.\ Res.\ Lett.\ \textbf{4} (1997), 221--237.
+\bibitem{LS26} \emph{Local smoothing for the Euclidean wave equation}, manuscript without named human authors, 59~pp., dated October 25, 2026 (one version; not refereed; automated generation disclosed by the authors); a link is in the bibliography of \cite{Wa2}.
+\bibitem{MZ} X.-N.~Ma, J.~Zhu, \emph{The Dirichlet problem for quaternionic Monge--Amp\`ere equations on flat quaternionic quotients}, arXiv:2611.03214 (2026), preprint.
+\bibitem{LL} X.~Lai, S.~Liu, \emph{Two-dimensional local smoothing in noncommutative spaces and its applications}, arXiv:2611.30520 (2026), preprint.
+\bibitem{Wa2} X.~Wang, exposition of the 2026 proof of the local smoothing conjecture, arXiv:2611.30274v2 (November 24, 2026); automated assistance disclosed by the author.
+\bibitem{Ch} X.~Chen, \emph{Critical local smoothing for convex homogeneous phases, with applications to Fourier restriction and Bochner--Riesz means}, preprint, 63~pp., version of 4~November 2026 (first version 27~October 2026), DOI 10.5281/zenodo.23965051.
+\bibitem{Te} F.~Temur, \emph{The square function estimates for cones in arbitrary dimensions and elliptic quadrics}, arXiv:2611.07085 (2026), preprint; automated assistance disclosed by the author.
+\bibitem{CLS3} \emph{Critical local smoothing for the three-dimensional wave equation}, manuscript without named human authors, 165~pp., dated 24~September 2026, public since 6~October 2026 (one version; not refereed; automated generation disclosed by the authors), DOI 10.83295/ty8r-9mmj.
+\bibitem{BR3} \emph{Bochner--Riesz multipliers in three dimensions}, manuscript without named human authors, 114~pp., dated 24~September 2026, public since 6~October 2026 (one version; not refereed; automated generation disclosed by the authors), DOI 10.83295/gxu2-2ny8.
+\bibitem{Te3} F.~Temur, \emph{The square function estimate for the cone in four dimensions}, arXiv:2610.12681 (8~October 2026), preprint.
+\bibitem{GT} D.~Gilbarg, N.~S.~Trudinger, \emph{Elliptic partial differential equations of second order}, reprint of the 1998 edition, Springer, Berlin, 2001.
 \end{thebibliography}
+}
 \end{document}

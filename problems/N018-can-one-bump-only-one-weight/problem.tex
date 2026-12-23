@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Template for one problem of the Nazarov problem collection.
 % Copy to problems/<id>-<slug>/problem.tex and fill in every section.
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
@@ -31,8 +32,8 @@
 
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406. Location: \S5 ``Concluding remarks and open problems'', \S5.1 ``One sided bumps'', p.~21 (arXiv PDF).\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); the literal question has a negative answer (folklore-level); paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Literature status:} SOLVED: the negative answer is contained in \cite{CUP99}, which is older than the question (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- the question as it is written has a negative answer: a bump on one of the two weights is never sufficient, whatever the Young function $\Phi$ is, already for the Hilbert transform. This was in print before the question was asked \cite{CUP99}; our example is an elementary second one. The version with two one-sided conditions, the separated bump conjecture, is a different question; it is true, see problem N020. Paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -59,7 +60,7 @@ Is there a reasonable Young function $\Phi$ (for instance with $\int^\infty dt/\
 \item \emph{Maximal function.} A one-sided bump on the ``wrong'' side suffices: if $\int^\infty dt/\Phi(t)<\infty$ and $\sup_I\langle v\rangle_I\|w\|_{L^\Phi(I)}<\infty$, then $M_{v^{1/2}}\mathcal{M}M_{w^{1/2}}$ is bounded on $L^2$, $\mathcal{M}$ the Hardy--Littlewood maximal operator (P\'erez \cite{Pe}; noted in \cite{NRTV13}, \S5.1).
 \item \emph{Two-sided bumps.} $\sup_I\|v\|_{L^{\Phi_1}(I)}\|w\|_{L^{\Phi_2}(I)}<\infty$ with $\int^\infty dt/\Phi_i<\infty$ suffices for all CZOs \cite{NRTV13} (for all $1<p<\infty$: Lerner \cite{Le13}).
 \item \emph{Weak type.} Nazarov, Reznikov and Volberg \cite{NRV}, Theorem~3.2: for $\Phi$ satisfying the hypotheses of their Theorem~3.1, the condition $\langle w\rangle_I\|v\|_{L^\Phi(I)}\le C$ implies $\|T(fw)\|_{L^{2,\infty}(v)}\le C\|f\|_{L^2(w)}$ for every CZO $T$ (the strong-type question is untouched there).
-\item \emph{Later work} concerns the separated version, with two one-sided conditions (see problem N020); no paper answers the single-bump question.
+\item \emph{The answer in the literature.} Let $u(x)=(x\log x\log\log x)^{-1}$ on $[e^e,\infty)$ and $u=0$ elsewhere, and let $M_*=M_{L\log L}$. Then $\|u\|_{L\log L(I)}\,(M_*u(x))^{-1}\le1$ for all $x\in I$, but the Hilbert transform is not of weak type $(2,2)$ from $L^2(M_*u)$ to $L^2(u)$ (an example of Muckenhoupt, see Cruz-Uribe and P\'erez \cite[Section~4]{CUP99}). For $w=u$ and $v=1/M_*u$ the condition $\sup_I\langle w\rangle_I\|v\|_{L^\Phi(I)}<\infty$ holds for every $\Phi$, and by duality $M_{v^{1/2}}HM_{w^{1/2}}$ is unbounded. The example is used again in \cite[Theorem~1.2]{CMP07}. So the literal question had a negative answer before it was asked. \emph{Later work} concerns the separated version, with two one-sided conditions (see problem N020).
 \item \emph{Most recent confirmation of openness:} none found after the source. No later paper restates the question; citing works of \cite{NRTV13} and \cite{NRV} were scanned (openness check, 2026-12-06).
 \end{itemize}
 
@@ -69,11 +70,15 @@ verified (passed hostile audit and blind reconstruction) --- answer to the liter
 The literal question has a negative answer: for $w=1_{[0,1]}$ and $v=1+|x|$ on $\mathbb R$ one has $\langle w\rangle_I\,\|v\|_{L^\infty(I)}\le3$ for every interval
 $I$ (so the one-sided bump condition holds for every Young function $\Phi$), while $M_{v^{1/2}}HM_{w^{1/2}}$ is unbounded on $L^2$ ($H$ the Hilbert
 transform): the tail $H(1_{[0,1]})(x)\sim1/(\pi x)$ is not square integrable against $v$. A single locally integrable pair supported in $[0,1]$
-also exists. This is a folklore-level observation; the separated (two-condition) bump conjecture is a different question (open in the
-refereed literature; an unrefereed 2026 preprint claims a proof for a class of $\Phi$).
+also exists. The negative answer was known \cite{CUP99}; this example is only simpler. The separated (two-condition) bump conjecture is a different question. It is true for every
+convex increasing $\Phi$ with $\int^\infty dt/\Phi(t)<\infty$, in every dimension (problem N020). The first complete proof for all Young functions and all $1<p<\infty$ is due to M.~Pavlov \cite{Pa} (public since 20 December 2026). Before, Y.~Zhou \cite{Zh} (October and November 2026) proved the conjecture for a class of doubling $\Phi$ and outlined the general case. Both are unrefereed preprints. An independent and shorter proof of 21 December 2026 is on the sheet N020.
+
+The answer is different if the average $\langle v\rangle_I$ is not replaced by an Orlicz norm of $v$, but multiplied by a function of this average. Let $\psi\colon(0,\infty)\to[1,\infty)$ be nonincreasing on $(0,1]$ and nondecreasing on $[1,\infty)$, with $\sum_{k\in\mathbb Z}1/\psi(2^k)<\infty$. Then the single condition $\sup_I\langle w\rangle_I\langle v\rangle_I\,\psi(\langle v\rangle_I)<\infty$ implies the boundedness of $M_{v^{1/2}}TM_{w^{1/2}}$ for all Calder\'on--Zygmund operators $T$, and a similar statement holds for measures (problem N019, supplement).
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 Audit record: \texttt{targets/mini-observations/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{Four remarks on questions of F.~Nazarov and
-coauthors} (\texttt{paper/mini-observations/main.pdf}, 9~pp.; paper final, passed two independent paper audits).
+coauthors} (\texttt{paper/mini-observations/main.pdf}, version~2.2, 10~pp.; paper final, passed two independent paper audits; the later versions change sentences on the status of related questions).
 
 \begin{thebibliography}{99}
 \bibitem{NRTV13} F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406.
@@ -81,6 +86,10 @@ coauthors} (\texttt{paper/mini-observations/main.pdf}, 9~pp.; paper final, passe
 \bibitem{RdF} J.~L. Rubio de Francia, \emph{Boundedness of maximal functions and singular integrals in weighted $L^p$ spaces}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{83} (1981), no.~4, 673--679.
 \bibitem{Pe} C.~P\'erez, \emph{On sufficient conditions for the boundedness of the Hardy--Littlewood maximal operator between weighted $L^p$-spaces with different weights}, Proc.\ London Math.\ Soc.\ \textbf{71} (1995), no.~3, 135--157.
 \bibitem{Le13} A.~K. Lerner, \emph{On an estimate of Calder\'on--Zygmund operators by dyadic positive operators}, J. Anal.\ Math.\ \textbf{121} (2013), 141--161.
+\bibitem{CUP99} D.~Cruz-Uribe and C.~P\'erez, \emph{Sharp two-weight, weak-type norm inequalities for singular integral operators}, Math.\ Res.\ Lett.\ \textbf{6} (1999), no.~4, 417--427; DOI 10.4310/MRL.1999.v6.n4.a4.
+\bibitem{CMP07} D.~Cruz-Uribe, J.~M. Martell and C.~P\'erez, \emph{Sharp two-weight inequalities for singular integrals, with applications to the Hilbert transform and the Sarason conjecture}, Adv.\ Math.\ \textbf{216} (2007), no.~2, 647--676; DOI 10.1016/j.aim.2007.05.022.
 \bibitem{NRV} F.~Nazarov, A.~Reznikov and A.~Volberg, \emph{Bellman approach to the one-sided bumping for weighted estimates of Calder\'on--Zygmund operators}, preprint (2013), arXiv:1306.2653.
+\bibitem{Zh} Y.~Zhou, \emph{The Separated Orlicz Bump Theorem in $L^2$}, unrefereed preprint (24 October 2026; version~2 of 8 November 2026), arXiv:2610.35949.
+\bibitem{Pa} M.~Pavlov, \emph{Entropy packing and the separated Orlicz bump conjecture}, unrefereed preprint, version~1.0 (public since 20 December 2026), Zenodo, DOI 10.5281/zenodo.25449018.
 \end{thebibliography}
 \end{document}

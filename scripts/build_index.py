@@ -187,7 +187,7 @@ def counts_section(probs):
     pending = sorted(p["id"] for p in by["open"] if str(p.get("our_status", "")).startswith("claimed"))
     rows = [
         ("SOLVED IN THE LITERATURE", len(by["known"]), "known",
-         "solved before this project; citation only (section *Solved problems*)"),
+         "solved by others; citation, and a sheet (PDF) where our check needed one (section *Solved problems*)"),
         ("SOLVED IN THIS REPO", len(by["solved"]), "solved",
          f"answered by this project ({n_solved} solved, {n_disproved} disproved); verified: the hostile audit and the blind "
          "reconstruction both passed"),
@@ -296,12 +296,17 @@ def main():
                                    disk_img(disk(p))))
         lines.append("")
     lines += [f"## Solved problems ({len(solved)})", "",
-              "Problems stated in Nazarov's papers that have since been solved (no PDF; details in OPEN_STATUS.md). "
+              "Problems stated in Nazarov's papers that others have solved (details in OPEN_STATUS.md; where there is a PDF, it "
+              "describes the solution, its status and our checks). "
+              "Some of these PDFs name records in `targets/` and `paper/` that are not on this branch yet; they are in "
+              "[pull request #3](https://github.com/paatai/nazarov-problems/pull/3). "
               "Paper names link to the journal page (DOI) or, failing that, to arXiv.", "",
               f"| ID | Problem | Source (year) | Solution | {STATUS_TH} |", "|---|---|---|---|:-:|"]
     for p in sorted(solved, key=lambda q: q["id"]):
         sol = render_refs(p.get("solution_refs")) or esc(p.get("solution_citation"))
-        lines.append(table_row(p["id"], esc(p["title"]), f"{esc(p['source_short'])} ({p['year']})", sol, disk_img(disk(p))))
+        pdf = f"problems/{p['id']}-{p['slug']}/problem.pdf"
+        pid = f"{p['id']}<br>[PDF]({pdf})" if os.path.exists(os.path.join(ROOT, pdf)) else p["id"]
+        lines.append(table_row(pid, esc(p["title"]), f"{esc(p['source_short'])} ({p['year']})", sol, disk_img(disk(p))))
     lines.append("")
     lines.append("## How to contribute")
     lines.append("")

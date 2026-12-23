@@ -8,6 +8,7 @@
   - PARTIALLY SOLVED: 4 (P062-Q1, P065-Q1, P129-Q1, P138-Q1).
   - STILL OPEN: 6 (P038-Q2, P045-Q1, P057-Q1, P057-Q2, P065-Q2, P113-Q1).
   - UNCLEAR: 4 (P028-Q1 and P038-Q1 because they are vague; P048-Q1 and P062-Q2 because full solutions are claimed in unrefereed 2026 work).
+- 2026-12-22: P048-Q1 and P062-Q2 are now SOLVED (preprint), each after two complete independent readings of the proof; see the last lines of each block. The counts above are those of the check of 2026-12-06; now: SOLVED 3, PARTIALLY SOLVED 4, STILL OPEN 6, UNCLEAR 2.
 
 ---
 
@@ -106,22 +107,22 @@
 
 ### P048-Q1: Erdős–Herzog–Piranian lemniscate conjecture
 - Statement: For every n ≥ 1 and every monic polynomial p of degree n, is length{|p| = 1} ≤ length{|zⁿ − 1| = 1} = 2^{1/n}B(1/2, 1/(2n)) = 2n + 4 log 2 + O(1/n)?
-- Status: UNCLEAR. A solution in every degree is claimed in unrefereed 2026 work. Rigorously, the conjecture is settled for all sufficiently large n (Tao) and for n ≤ 2; n = 3 is covered by a preprint.
+- Status: SOLVED (preprint), positive answer in every degree, since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (a solution in every degree was claimed in unrefereed 2026 work; rigorously, the conjecture was settled for all sufficiently large n (Tao) and for n ≤ 2; n = 3 was covered by a preprint).
 - Evidence:
   - T. Tao, "The maximal length of the Erdős–Herzog–Piranian lemniscate in high degree", arXiv:2512.12455 (v1 13 Dec 2025, v2 22 Dec 2025; cited as "J. Anal. Math. (to appear)" in arXiv:2611.12830, ref. [Tao25]; no journal version found on Crossref/zbMATH, 2026-12-07). Theorem 1.1(iv): for all sufficiently large n, ℓ(∂E₁(p)) ≤ ℓ(∂E₁(p₀)), with equality iff p = (z−z₀)ⁿ − e^{iθ}.
   - Tao's remark: "All implied constants in our arguments are effectively computable… reduces to checking the conjecture for an explicitly bounded number of n, although we have made no attempt to optimize this bound."
-  - n = 2: Eremenko–Hayman, Michigan Math. J. 46 (1999).
+  - n = 2: C. Wang, Acta Math. Sci. Ser. A (Chin. Ed.) 18 (1998), 297–301; Eremenko–Hayman, Michigan Math. J. 46 (1999).
   - n = 3: B. E. Dahlke, "The cubic Erdős–Herzog–Piranian lemniscate inequality", Zenodo 2026, doi:10.5281/zenodo.20318611 (preprint).
   - All n: Teng Zhang, "A proof of the Erdős–Herzog–Piranian lemniscate conjecture", arXiv:2611.12830 (9 Nov 2026, 63 pp., unrefereed). Theorem 1.3: the conjecture holds in every degree, with equality iff p = (z−z₀)ⁿ − e^{iθ}.
     - Method: Möbius variations of critical values plus inverse-branch estimates.
     - Uniform estimates for n ≥ 256; rigorous rational/interval computer arithmetic for 4 ≤ n ≤ 255 (code: a public code repository zhangteng2000/ehp-lemniscate-verification-20261108); n = 3 via Dahlke.
-- Most recent confirmation of openness: the claim is not yet accepted.
+- Most recent confirmation of openness (check of 2026-12-06, superseded by the last line of this block): the claim is not yet accepted.
   - erdosproblems.com/114 (fetched 2026-12-06) still credits only Tao's large-n theorem and lists "Proof claims (1)".
   - isitsolved.com audit iis:2612.00763 (an unreviewed audit by an AI agent with S. Keerthan) reports a Lean 4 formalization at commit f40d41fa with 0 `sorry`. The curator PR teorth/erdosproblems#562 is still open.
   - postcutoff.com (15 Nov 2026) records no expert reaction.
 - Best known results now:
   - Rigorous: n ≥ n₀ (Tao; n₀ is effective but not computed), and n ≤ 2. In all degrees, ℓ ≤ 2n + 4 log 2 + o(1) (Tao).
-  - Claimed: every n (Zhang + Dahlke).
+  - Every n (Zhang + Dahlke): claimed at the check of 2026-12-06; the proof was checked twice since, see the last line of this block.
 - Searches done:
   - arXiv `all:lemniscate AND all:Piranian`: 8.
   - OpenAlex title search "Erdős–Herzog–Piranian lemniscate": 34.
@@ -129,6 +130,8 @@
   - WebSearch ×1 (paraphrased: "Erdős Herzog Piranian lemniscate conjecture proof all degrees 2026").
   - WebFetch of erdosproblems.com/114, isitsolved.com and postcutoff.com.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium (as a verification task); key difficulty=the middle range of degrees rests on computer-assisted verification and on an unrefereed n = 3 preprint; suggested angle=re-run Zhang's interval-arithmetic code independently and check the hand casework for n = 4–8, or make Tao's n₀ explicit.
+- 2026-12-22: **SOLVED (preprint).** T. Zhang, "A proof of the Erdős–Herzog–Piranian lemniscate conjecture", arXiv:2611.12830v1 (9 November 2026, 63 pp., the only version; unrefereed; automated assistance disclosed by the author), Theorem 1.3: for every n ≥ 1 and every monic polynomial p of degree n, length{|p| = 1} ≤ length{|zⁿ − 1| = 1}, with equality iff p(z) = (z − z₀)ⁿ − e^{iθ}. Degree 3 rests on a second unrefereed preprint (B. E. Dahlke, Zenodo, 21 May 2026, doi:10.5281/zenodo.20318611, Theorem 1.1). Complete proof, including degree 3, read line by line, independently, by two readers of this project, no gap (`catalog/recheck/second_check_N153.md`, `catalog/recheck/deep_check_N153_B.md`). For 4 ≤ n ≤ 255 it is computer-assisted; both readers redid the finite computations in all these degrees with their own programs. A machine-checked formal proof exists; it was not used. No objection or erratum found (22 December 2026). Before: n = 2 (C. Wang, Acta Math. Sci. Ser. A (Chin. Ed.) 18 (1998), 297–301, credit added, abstract read; Eremenko–Hayman 1999), local maximality of zⁿ − 1 (Fryntov–Nazarov 2009), all sufficiently large n (Tao 2025). Nothing of the question stays open.
+- 2026-12-22 (03:10 PT): credit on sheet N153; status unchanged. A. Ranjan, "How fast does a lemniscate shrink? …", DOI 10.5281/zenodo.24894615 (6 December 2026, unrefereed): stability for cubics near z³ − 1 and, only in outline, a second computer-assisted proof for degree 3.
 
 ### P048-Q2: Error term below n^{1/2} in |L| ≤ 2n + O(n^{7/8})
 - Statement: Prove sup over monic p of degree n of length{|p| = 1} ≤ 2n + O(n^α) with α < 1/2, improving Fryntov–Nazarov's α = 7/8.
@@ -209,7 +212,7 @@
 
 ### P062-Q2: Sogge's local smoothing conjecture
 - Statement: For d ≥ 2, q > 2d/(d−1), α > d(1/2 − 1/q) − 1/2 and a compact interval I, is (∫_I ‖e^{it√−Δ}f‖_q^q dt)^{1/q} ≤ C_I‖f‖_{L^q_α} (inequality (1.2) of HNS; often stated with I = [1, 2])?
-- Status: UNCLEAR. A solution in every dimension is claimed by an unrefereed, AI-generated 2026 preprint that comes with a Lean formalization. Rigorously, the conjecture is known for d = 2.
+- Status: SOLVED (preprint), positive answer in every dimension, since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (a solution in every dimension claimed by an unrefereed, AI-generated 2026 preprint that comes with a Lean formalization; rigorously, the conjecture was known for d = 2).
 - Evidence:
   - d = 2: Guth–Wang–Zhang, Ann. of Math. 192 (2020), arXiv:1909.10693. Their sharp cone square-function estimate gives the conjecture for all p ≥ 4.
   - d ≥ 3, before the 2026 claim:
@@ -237,6 +240,7 @@
   - WebSearch "[lab name] proof local smoothing conjecture wave equation 2026 Sogge all dimensions" (5).
   - WebSearch "[lab name] Kakeya conjecture local smoothing Bochner-Riesz proof October 2026 verification experts reaction Lean formalization" (5).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low for an independent proof, medium for partial verification; key difficulty=the claimed proof uses a new tool (a quaternionic Monge–Ampère PDE) that experts have not yet checked; suggested angle=check the n = 2 case of the Oct 2026 preprint's critical annular estimate against Guth–Wang–Zhang, and check that the Lean statements match the conjecture.
+- 2026-12-22: **SOLVED (preprint).** "Local smoothing for the Euclidean wave equation", manuscript without named human authors, dated 25 October 2026, 59 pp., one version (unrefereed; automated generation disclosed by the authors), Theorem 1.1: for all d ≥ 2, q > 2d/(d−1), α > α(q) = d(1/2 − 1/q) − 1/2, ‖e^{it√−Δ}f‖_{L^q(ℝ^d×[1,2])} ≤ C‖f‖_{L^q_α} (and for 2 ≤ q ≤ 2d/(d−1) with every α > 0). Theorem 1.2: on one frequency annulus |ξ| ~ N, at q = 2d/(d−1), the constant is C(log N)^{2/q}. Complete proof (Sections 2–7, Appendix A) read line by line, independently, by two readers of this project, no gap (`catalog/recheck/second_check_N158.md` with a self-contained proof in `second_check_N158_proof.md`; `catalog/recheck/deep_check_N158_B.md`). The status does not rest on the formalization. Independent proof of the Dirichlet theorem that is used: Ma–Zhu, arXiv:2611.03214; d = 2 by the same method: Lai–Liu, arXiv:2611.30520; exposition: X. Wang, arXiv:2611.30274. No objection found (22 December 2026). Not covered: the endpoint α = α(q) (N219), variable coefficients, the sharp power of log N (between 1/q and 2/q).
 
 ### P065-Q1: Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b)
 - Statement: For ρ_λ(ξ, τ) = (1 − |ξ|²/τ²)₊^λ on ℝ^{d+1}:

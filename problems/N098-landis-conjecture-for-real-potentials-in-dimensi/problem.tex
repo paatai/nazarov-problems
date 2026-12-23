@@ -1,10 +1,4 @@
-% Nazarov problem collection, problem N098 (catalog id P128-Q2).
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -33,8 +27,12 @@
 decay}, Invent.\ Math.\ \textbf{241} (2025), no.~2, 465--508; arXiv:2007.07034, DOI~10.1007/s00222-025-01340-1; \S1,
 p.~2 (paragraph after Theorem~1.1), with the conjecture as stated on p.~1 (arXiv v1 PDF); a higher-dimensional toy
 result is in Appendix~\S6.1 (p.~21).\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprint), in the negative: Frank and Ivanisvili \cite[Theorem~1]{FI26}; the curator of this collection is a co-author (see Section~\ref{sec:prev}). For
+real potentials both forms are \emph{false} in every dimension $n\ge3$: the strong form for every constant $C$, the weak form for every
+$\varepsilon<\frac13$. For $\varepsilon>\frac13$ the weak form is \emph{true}, by a theorem of Meshkov \cite{Mes92}.\\
+\textbf{Our progress:} found already solved in the literature \cite{FI26} (proof checked independently twice by this project, by other readers). A verified remark
+of this project stays on this sheet: for potentials of the form $V_1(x_1)+V_2(x_2,\dots,x_n)$ both forms are true --- see the section \emph{Our
+progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -62,33 +60,131 @@ $\R^n$.
 (Strong form) Is there $C=C(n)$ such that $|u(x)|\le\exp(-C|x|)$ for all large $|x|$ implies $u\equiv0$?
 (Weak form) Does $|u(x)|\le\exp(-|x|^{1+\varepsilon})$ for some $\varepsilon>0$ imply $u\equiv0$?
 \end{question*}
+\noindent The answer to both questions is no, see Section~\ref{sec:prev}.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{Meshkov's theorem} \cite{Mes92} (any dimension, even complex $V$): if $\sup|u(x)|e^{\tau|x|^{4/3}}<\infty$
 for all $\tau>0$, then $u\equiv0$. Hence the weak form holds for $\varepsilon>1/3$. Meshkov's complex planar
-counterexample decays like $\exp(-c|x|^{4/3})$. The two-dimensional tools of \cite{LMNN25} (quasiconformal maps) have
+counterexample decays like $\exp(-c|x|^{4/3})$.
+\item \emph{The plane.} For $n=2$ and real potentials the weak form is true \cite[Theorem~1.1]{LMNN25} and the strong form is false \cite{KX26}; see
+the sheet of problem N097. The planar tools of \cite{LMNN25} (quasiconformal maps) have
 no higher-dimensional analogue; the Carleman-weight argument of \cite[Appendix \S6.1]{LMNN25} works in all dimensions,
 but only for a harmonic toy problem in perforated domains (decay $e^{-CR\log R}$).
-\item \emph{Claimed counterexample} (the reason for the status UNCLEAR): Frank and Ivanisvili \cite{FI26} (arXiv v1 of
-1 Aug 2026), Theorem~1: for $n\ge3$ there exist a nonzero real $u\in C^\infty(\R^n)$ and a real $V\in
-C^\infty\cap L^\infty$ with $-\Delta u+Vu=0$ and $|u(x)|\le C_n\exp(-c_n|x|^{4/3})$. After rescaling to $|V|\le1$, this
-would disprove the strong form and the weak form for $\varepsilon<1/3$; by Meshkov the exponent $4/3$ is optimal. The
-authors write: ``our construction does not work in dimension n=2''.
-\item \emph{Reception}: zbMATH (903121810) lists \cite{FI26} as a preprint; an aggregator quotes its AI disclosure, ``The
-authors acknowledge the use of AI tools''. No independent verification of the 34-page construction was found. Others
-already treat it as settled: Ueberschaer \cite{Ueb26}: ``In dimension $n\ge3$, the conjecture was recently shown to be
-false by Frank and Ivanisvili''; Kukavica--Xu \cite{KX26}: ``For real potentials, Frank and Ivanisvili [FI] recently
-obtained the same rate of decay in all dimensions $n\ge3$''. It is not counted as solved here because it is unrefereed.
-\item \emph{Related results}: Filonov--Krymskii \cite{FK23} (cylinder $\R\times\mathbb T^d$, real potentials: the
-fastest decay is $e^{-c|t|}$ for $d=1,2$ and $e^{-c|t|^{4/3}}$ for $d\ge3$); Feng--Gan--Jiang--Lin \cite{FGJL26}
-(real potentials in dimension 3 with vanishing order $k$ and $\|V_k\|_\infty\lesssim k^{3/2}$).
-\item \emph{Most recent confirmation of openness} (before the claim): Frank--Ivanisvili (Aug.~2026) \cite{FI26}: ``These
-real-valued versions of his questions have remained open so far.''
+\item \emph{A cylinder.} Filonov and Krymskii \cite{FK23}: on $\R\times\mathbb T^d$, real potentials, the
+fastest decay is $e^{-c|t|}$ for $d=1,2$ and $e^{-c|t|^{4/3}}$ for $d\ge3$, where $t$ is the axial variable.
+\item \emph{Negative answer (preprint).} Frank and Ivanisvili \cite[Theorem~1]{FI26}, version~1 of 1~August 2026: for every $n\ge3$ there are a nonzero
+real $u\in C^\infty(\R^n)$, a real $V\in C^\infty(\R^n)\cap L^\infty(\R^n)$ and constants $C_n,c_n>0$ with
+\[
+-\Delta u+Vu=0\ \text{ in }\R^n,\qquad |u(x)|\le C_n\exp\bigl(-c_n|x|^{4/3}\bigr)\ \text{ for all }x\in\R^n .
+\]
+After a dilation $|V|\le1$, with another constant $c_n$. This one function satisfies $|u(x)|\le e^{-C|x|}$ for large $|x|$, for every $C$, and
+$|u(x)|\le\exp(-|x|^{1+\varepsilon})$ for large $|x|$, for every $\varepsilon<\frac13$. So the strong form fails for every $C$, and the weak form fails
+for every $\varepsilon<\frac13$. By Meshkov's theorem the exponent $\frac43$ is optimal; for real potentials in $\R^n$, $n\ge3$, it is the same as for
+complex ones.
+\item \emph{Outline of the construction.} Let $A(x)=(L^6+|x|^2)^{1/6}\approx|x|^{1/3}$ with a large constant $L$, $\Phi=\frac34(A^4-L^4)\approx\frac34|x|^{4/3}$
+and $E=e^{-\Phi}$. Then $|\nabla\Phi|^2=A^2-L^6A^{-4}$ and $\Delta\Phi=O(A^{-2})$. One looks for a solution close to $Eq$, where $q$ is real and
+oscillates with frequency $A$, so that $\Delta q+A^2q$ and $\nabla\Phi\cdot\nabla q$ are bounded. Cover $\R^n$ by balls with centres $x_j$ and
+radii comparable with $A(x_j)$, with bounded overlap, choose unit vectors $t_j\perp x_j$, and put
+\[
+q(x)=\sum_j\chi_j(x)\cos\bigl(A(x_j)\,t_j\cdot(x-x_j)\bigr)
+\]
+with a partition of unity $\chi_j$, $|\nabla\chi_j|\lesssim1/A$. Since $A$ changes only by $O(1/A)$ on each ball, $\Delta q+A^2q=O(1)$. Since $t_j$ is
+tangential at $x_j$, $\nabla\Phi\cdot\nabla q=O(1)$. These two estimates balance exactly at the power $\frac43$. The result is
+$|\Delta(Eq)|\le C_n(1+L^6A^{-4}|q|)E$.
+
+This is a bound by a multiple of $|Eq|$ only where $|q|$ is not small. If $n\ge3$, the directions $\pm t_j$ of overlapping balls can be chosen separated
+from each other by a fixed amount. Then, in every ball $B(x,\rho/A(x))$, $q$ is close to a convex combination of boundedly many cosines with
+separated frequencies, and by compactness the set $\Omega=\{|q|<\tau\}$ fills at most a small fraction $\theta$ of the ball, with
+$\tau=\tau(n,\rho,\theta)$. In such a sparse set the problem $-\Delta w=\Delta(Eq)$, $w=0$ on $\partial\Omega$, has a solution with
+$|w|\le\frac\tau{20}\frac{L^2}{A^2}E$. The function $Eq+w$ (with $w=0$ outside $\Omega$) is harmonic in $\Omega$. Averaging it with a radial kernel of
+radius $\sigma/A(x)$ gives a smooth $u$ that is harmonic where $|q|<\tau/2$, by the mean value property, and satisfies $|u|\ge c\tau E$ and
+$|\Delta u|\le CE$ where $|q|\ge\tau/2$. So $V=\Delta u/u$, with $V=0$ where $|q|<\tau/2$, is real, smooth and bounded. The passage from $Eq$ to $u$
+follows Filonov and Krymskii \cite{FK23}; new are the radial decay in all directions and the choice of the $t_j$. For $n=2$ there is only one
+tangential direction up to sign, neighbouring waves can cancel each other, and the construction breaks down, in accordance with \cite{LMNN25}.
+\item \emph{Local form.} Feng, Gan, Jiang and Lin \cite{FGJL26} (preprint) use the same oscillations for real solutions of $\Delta u=V_ku$ in a ball of
+$\R^3$ that vanish to order $k$ at a point, with $\|V_k\|_\infty\lesssim k^{3/2}$; the power is optimal.
+\item \emph{Why this counts as solved.} \cite{FI26} is a preprint and is not refereed (automated assistance disclosed by the authors). Its proof is
+complete and was checked line by line, independently, by two readers of this project, who found no gap
+(\texttt{catalog/\allowbreak recheck/\allowbreak sweep2\_C2.md} and \texttt{second\_check\_N098.md}). Neither of them is the curator, who is a co-author of the paper. No objection to it is
+known (December 2026), and later papers of other authors use the result. In addition there is a machine-checked proof of the theorem \cite{FILean}, which was
+rebuilt for this check; the status does not rest on it. The status should be revisited if a critique appears.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+The credit for the answer belongs to \cite{FI26}, and for an essential part of the method to \cite{FK23}. The following remark of this project
+concerns a special class of potentials for which both forms of the conjecture are true.
+
+\begin{quote}
+\textbf{Remark (potentials that split off one variable).} Let $n\ge2$ and write $x=(x_1,x')\in\R\times\R^{n-1}$. Let
+$V_1\in L^\infty(\R)$ and $V_2\in L^\infty(\R^{n-1})$; both may be complex-valued.
+\begin{itemize}
+\item[(i)] \emph{Whole space, exponential decay.} Let $|V_1-c|\le p$ a.e.\ for some $c\in\C$, $p\ge0$. If
+$\Delta u+\bigl(V_1(x_1)+V_2(x')\bigr)u=0$ in $\R^n$ and $|u(x)|\le C_0e^{-\kappa|x_1|}$ for some $C_0<\infty$ and some
+$\kappa>\sqrt{2p}$, then $u\equiv0$. Nothing is assumed about the decay in $x'$, and $V_2$ does not enter the constant. The bound on
+$\kappa$ is optimal: for all $n\ge2$, $p>0$ and $0<\kappa<\sqrt{2p}$ there are real bounded $V_1$, $V_2$ with $|V_1|\le p$ and a real solution
+$u\not\equiv0$ with $|u(x)|\le C_0e^{-\kappa|x_1|-|x'|}$.
+\item[(ii)] \emph{Half-space, superexponential decay.} Let $V\in L^\infty(\R^n)$, and suppose that $V(x)=V_1(x_1)+V_2(x')$ for a.e.\ $x$
+with $x_1>R$; for $x_1<R$ the potential is arbitrary. Let $\Delta u+Vu=0$ in $\R^n$. If $V_2$ is real and
+$\sup_x|u(x)|e^{\kappa|x|}<\infty$ for every $\kappa>0$, or if $V_2$ is complex and $|u(x)|\le\exp(-|x|^{1+\varepsilon})$ for some
+$\varepsilon>0$ and all large $|x|$, then $u\equiv0$.
+\end{itemize}
+
+\emph{Consequences for the question.} Let $|V|\le1$. If $V=V_1(x_1)+V_2(x')$ in $\R^n$, then the strong form holds with every $C>\sqrt2$,
+because for almost every $x_0'$ we have $|V_1+V_2(x_0')|\le1$ a.e., so that $p\le1$. If $V=\sum_jV_j(x_j)$ is real, then every $C>\sqrt{2/n}$
+is enough, because the oscillations of the $V_j$ add up to that of $V$, so one of them is at most $2/n$. The weak form holds for every
+potential that has, after a rotation, the form $V_1(x_1)+V_2(x')$ in some half-space $\{x_1>R\}$. In particular, the potentials constructed in
+\cite{FI26} do not have this form in any half-space.
+\end{quote}
+
+\noindent\emph{Proof for real potentials and decay in all directions.} Put $t=x_1$ and $A=-\Delta'-V_2$, a self-adjoint operator in
+$L^2(\R^{n-1})$. The equation is $\partial_t^2u=(A-V_1(t))u$. In a spectral representation of $A$, almost every component $\theta(t)$ of
+$u(t,\cdot)$ satisfies $\theta''=(a-V_1(t))\theta$ with a real number $a$, and inherits the decay of $u$ in the mean. By Gronwall's
+inequality a nonzero $\theta$ cannot decay faster than every exponential; so $u=0$ for $x_1>R$ in (ii), and $u\equiv0$ by unique
+continuation. In (i) we may take $c=0$ and $p>0$. If $\theta\not\equiv0$, multiply the equation by $\bar\theta$ and integrate over $\R$:
+this gives $a\le p$. Let $\nu^2=3p-a\ge2p$ and $S=|\theta'|^2+\nu^2|\theta|^2$. Then
+\[
+|S'|=2\bigl|\mathrm{Re}\,\overline{\theta'}\,(\nu^2+a-V_1)\theta\bigr|\le\frac{4p}{\nu}\,S\le2\sqrt{2p}\,S ,
+\]
+so $S(t)\ge S(0)e^{-2\sqrt{2p}\,|t|}$, which contradicts the decay with $\kappa>\sqrt{2p}$.
+
+\smallskip
+\noindent\emph{Outline of the proof in general.} For complex $V_2$, or if nothing is assumed about the decay in $x'$, we separate the
+variable $x_1$ instead. (i) Let $c=0$. For $E\in\C$ let $\psi$ be a solution of $\psi''+(V_1+E)\psi=0$ with fixed Cauchy data at $0$, and
+let $\hat u(E,x')=\int_\R u(t,x')\psi(t)\,dt$. If $\kappa>\sqrt{2p}$, this integral converges and is analytic in $E$ in a connected
+neighbourhood $\mathcal O$ of the set $\{s+w:\ s\ge0,\ |w|\le p\}$, which contains the numerical range of $H=-\partial_1^2-V_1$. As a
+function of $x'$ it is bounded and solves $(-\Delta'-V_2+E)\hat u=0$. So by the maximum principle it vanishes if $\mathrm{Re}\,E$ is large,
+and then for all $E\in\mathcal O$. It follows that $(H-E)^{-1}u(\cdot,x')$ extends to a bounded entire function of $E$, which tends to $0$ as
+$E\to-\infty$. So $u(\cdot,x')=0$. For the optimality let $V_1=p$ on a long interval and $V_1=-p$ outside, and multiply the ground state of
+$H$ by $\exp(-\sqrt{1+|x'|^2})$.
+
+(ii) Let $V_2$ be complex and $t_0>R$. The same integrals over $(t_0,\infty)$ give two entire functions $F(E)$ with values in
+$L^2(\R^{n-1})$, for which $(-\Delta'-V_2+E)F(E)$ is equal to $u(t_0,\cdot)$ and to $-\partial_1u(t_0,\cdot)$, respectively. The numerical range of
+$-\Delta'-V_2$ shows that they are bounded outside a half-strip $\{\mathrm{Re}\,E<C,\ |\mathrm{Im}\,E|<C\}$, and the
+Phragm\'en--Lindel\"of principle gives a bound inside. So $F=0$, the Cauchy data vanish for every $t_0>R$, and $u\equiv0$ by unique continuation.
+
+\smallskip
+\noindent\emph{Credit and limits.}
+\begin{itemize}
+\item For continuous $V=V_1(x_1)$ with $|V_1|\le\lambda^2$, outside a ball and for decay $e^{-(\lambda+\varepsilon)|x|}$, the result is
+due to Sitnik \cite[Theorem~1]{Sit23}. He also states, without proof, that his results carry over to sums of functions of one variable
+\cite[\S3]{Sit23}. In contrast to his theorem, (i) concerns solutions in the whole space.
+\item For bounded potentials that are periodic in $x'$, real or complex and without any splitting, Elton \cite[Theorem~1.1]{Elt20} excludes
+superexponential decay in a half-space if $n=2$; for $n=3$ he needs a rational lattice and a weight in $x'$ in the decay condition. If $V_2$
+is real and $V_1$ is constant for $x_1>R$, then (ii) follows from the convexity theorem of Agmon and Nirenberg
+\cite[Theorem~1.6]{AN63}.
+\item For real potentials the proof is a direct application of the spectral theorem and of one-dimensional growth estimates as in \cite[Theorem~II.2]{FHHH82}, and we do not claim that the idea is new. We did
+not find the statements for complex potentials, or for decay in the direction $x_1$ only, in the literature.
+\item By Meshkov's example \cite{Mes92} one variable cannot be replaced by two for complex potentials: if $\Delta f+Wf=0$ in $\R^2$ and
+$|f(y)|\le e^{-c|y|^{4/3}}$, then $f(y)f(z)$ has the same decay in $\R^4$ and solves the equation with the potential $W(y)+W(z)$.
+\end{itemize}
+
+\noindent\emph{What remains.} Nothing of the question as stated, apart from the borderline case $\varepsilon=\frac13$ of the weak form, which concerns the
+best constant in Meshkov's theorem. For potentials that split we do not treat exponential decay in half-spaces and in the exterior of a ball.
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build. The remark is verified (passed hostile audit and blind reconstruction); audit record:\\
+\texttt{targets/landis-split-potentials/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{LMNN25} A.~Logunov, E.~Malinnikova, N.~Nadirashvili, F.~Nazarov, \emph{The Landis conjecture on exponential
@@ -100,13 +196,20 @@ equations}, in: Partial Differential Equations~3, Itogi Nauki i Tekhniki \textbf
 \bibitem{Mes92} V.~Z.~Meshkov, \emph{On the possible rate of decay at infinity of solutions of second order partial
 differential equations}, Math.\ USSR Sb.\ \textbf{72} (1992), 343--360.
 \bibitem{FI26} R.~L.~Frank, P.~Ivanisvili, \emph{Counterexamples to the Landis conjecture in dimensions three and
-higher}, arXiv:2608.00802 (2026), unrefereed preprint.
-\bibitem{Ueb26} H.~Ueberschaer, \emph{Unique continuation at infinity for potentials with arbitrary radial growth},
-arXiv:2608.07276 (2026).
+higher}, preprint, arXiv:2608.00802 (version~1, 1~August 2026; not refereed; automated assistance disclosed by the authors).
+\bibitem{FILean} P.~Ivanisvili, \emph{LandisCounterexamples}, machine-checked proof of \cite[Theorem~1]{FI26} in Lean~4, public code repository, December 2026.
 \bibitem{KX26} I.~Kukavica, Q.~Xu, \emph{The sharp logarithmic loss in vanishing order for real planar Schr\"odinger
-equations}, arXiv:2611.33801 (2026).
-\bibitem{FK23} N.~D.~Filonov, S.~T.~Krymskii, \emph{On the Landis conjecture in a cylinder}, arXiv:2311.14491 (2023).
+equations}, preprint, arXiv:2611.33801 (version~1, 25~November 2026; not refereed; automated assistance disclosed by the authors).
+\bibitem{FK23} N.~D.~Filonov, S.~T.~Krymskii, \emph{On the Landis conjecture in a cylinder}, Russ.\ J.\ Math.\ Phys.\ \textbf{31} (2024), no.~4, 645--665; arXiv:2311.14491.
 \bibitem{FGJL26} S.~Feng, Z.~Gan, R.~Jiang, F.~Lin, \emph{Vanishing orders of Dirichlet solutions to the Schr\"odinger
-equation in dimensions three and higher}, arXiv:2610.01615 (2026).
+equation in dimensions three and higher}, preprint, arXiv:2610.01615 (2026).
+\bibitem{Sit23} S.~M.~Sitnik, \emph{On the decay rate of solutions to the stationary Schr\"odinger equation with a potential depending on
+one variable} (Russian), Itogi Nauki i Tekhniki. Sovrem.\ Mat.\ Pril.\ Temat.\ Obz.\ \textbf{225} (2023), 115--122.
+\bibitem{Elt20} D.~M.~Elton, \emph{Decay rates at infinity for solutions to periodic Schr\"odinger equations}, Proc.\ Roy.\ Soc.\ Edinburgh
+Sect.~A \textbf{150} (2020), no.~3, 1113--1126; arXiv:1703.06194.
+\bibitem{AN63} S.~Agmon, L.~Nirenberg, \emph{Properties of solutions of ordinary differential equations in Banach space}, Comm.\ Pure Appl.\
+Math.\ \textbf{16} (1963), 121--239.
+\bibitem{FHHH82} R.~Froese, I.~Herbst, M.~Hoffmann-Ostenhof, T.~Hoffmann-Ostenhof, \emph{$L^2$-exponential lower bounds to solutions of the Schr\"odinger equation}, Comm.\ Math.\ Phys.\
+\textbf{87} (1982), 265--286.
 \end{thebibliography}
 \end{document}

@@ -1,11 +1,4 @@
-% Nazarov problem collection, problem N086
-% (catalog ids P034-Q6, P067-Q13, P132-Q3, ATT-nps-doubling-index-conjecture).
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -28,21 +21,23 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Nodal sets, eigenfunctions and unique continuation.\\
 \textbf{Sources:} (1) F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace
-eigenfunctions}, Amer.\ J.\ Math.\ \textbf{127} (2005), 879--910; arXiv:math/0402412; \S7.3 (pp.~31--32 of arXiv v2)
-[P034-Q6].
+eigenfunctions}, Amer.\ J.\ Math.\ \textbf{127} (2005), 879--910; arXiv:math/0402412; \S7.3 (pp.~31--32 of arXiv v2).
 (2) F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the ICM 2010
 (Hyderabad), Vol.~III, 1450--1484, Hindustan Book Agency; arXiv:1003.4237; \S5.1 ``Length of the nodal set'', after
-Theorem~5.3 (p.~22) [P067-Q13].
+Theorem~5.3 (p.~22).
 (3) A.~Logunov, E.~Malinnikova, N.~Nadirashvili, F.~Nazarov, \emph{The sharp upper bound for the area of the nodal sets of
 Dirichlet Laplace eigenfunctions}, Geom.\ Funct.\ Anal.\ \textbf{31} (2021), no.~5, 1219--1244; arXiv:2104.09012;
-\S1, p.~1 [P132-Q3].
-(4) Attributed entry ATT-nps-doubling-index-conjecture: A.~Logunov, E.~Malinnikova, \emph{Review of Yau's conjecture on
+\S1, p.~1.
+(4) For the covering form, which is attributed there to Nazarov, Polterovich and Sodin: A.~Logunov, E.~Malinnikova, \emph{Review of Yau's conjecture on
 zero sets of Laplace eigenfunctions}, Current Developments in Mathematics 2018; arXiv:1908.01639; \S3.5.\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprints): \emph{true} for $n=2$, \emph{false} for every $n\ge3$. The upper bound holds on every closed
+smooth surface \cite[Theorem~1.1]{AIs}. In every dimension $n\ge3$ there are closed manifolds with $C^\infty$ metrics for which it fails
+\cite[Theorem~1.1]{AI34}, for $n\ge5$ even by a power of~$\lambda$ \cite[Theorem~1.1]{AIpl}. See Section~\ref{sec:prev}.\\
+\textbf{Our progress:} found already solved in the literature \cite{AIs,AI34,AIpl}; all proofs were checked independently twice by this project.
 
 \section{Statement}
 \subsection*{Verbatim statements}
@@ -84,17 +79,20 @@ $\frac{\sum N(B_i)}{\#B_i}\le C$. In view of (4) the latter conjecture is equiva
 \noindent Notation: in the first quote $b(x,\lambda)=\beta(D(x,r/\sqrt\lambda),f_\lambda)$, $r>0$ fixed and small,
 $\beta(D,f)=\log(\max_D|f|/\max_{\frac12D}|f|)$; in the second, $\mathcal H_n$ is the space of spherical harmonics of
 degree $n$ and $L(g)$ the nodal length; in the third, $\Delta_Mu_\lambda+\lambda u_\lambda=0$ on a compact
-$n$-dimensional manifold $M$. The fourth quote is the attributing text of the ATT entry. The covering conjecture and its
+$n$-dimensional manifold $M$. The fourth quote is the text that attributes the covering form to Nazarov, Polterovich and Sodin. The covering conjecture and its
 weak form are not stated in \cite{NPS} itself: \S7.3 there contains only the reformulation (7.1) of Yau's conjecture
 quoted above (checked against the arXiv v2 source); the attribution to Nazarov, Polterovich and Sodin is that of
 \cite[\S3.5]{LM19}.
 
 \subsection*{Precise restatement}
-Let $(M,g)$ be a closed $C^\infty$ Riemannian manifold of dimension $n$ and $\Delta_gu+\lambda u=0$, $u\not\equiv0$,
+Let $(M,g)$ be a closed connected $C^\infty$ Riemannian manifold of dimension $n$ and $\Delta_gu+\lambda u=0$, $u\not\equiv0$,
 $Z(u)=\{u=0\}$.
 \begin{conjecture*}[Yau, upper bound]
 $\mathcal H^{n-1}(Z(u))\le C(M,g)\sqrt\lambda$ for every eigenfunction $u$ with eigenvalue $\lambda\ge1$.
 \end{conjecture*}
+\noindent\textbf{Answer:} true for $n=2$, false for every $n\ge3$ (Section~\ref{sec:prev}).
+
+\smallskip
 For $n=2$ this reads $\operatorname{Length}(Z(u))\le C\sqrt\lambda$. By (7.1) it is equivalent to $B_1(\lambda)=O_g(1)$,
 and (Logunov--Malinnikova) to the strong NPS conjecture: for every cover as above, with
 $N(B)=\log_2(\sup_{2B}|\varphi_\lambda|/\sup_B|\varphi_\lambda|)$, the average $\frac1{\#B_i}\sum_iN(B_i)$ is $O(1)$.
@@ -102,38 +100,105 @@ The weak form (a fixed proportion of the $B_i$ have $N(B_i)=O(1)$) implies quasi
 $c<\operatorname{Area}\{\varphi_\lambda>0\}/\operatorname{Area}\{\varphi_\lambda<0\}<C$ \cite[\S3.5]{LM19}.
 
 \section{Previous results}\label{sec:prev}
-\begin{itemize}\setlength{\itemsep}{1pt}
-\item \emph{Lower bound} $c\sqrt\lambda$: all dimensions (Logunov \cite{Log18b}); surfaces (Br\"uning \cite{Bru78}).
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{Before October 2026} (all refereed). \emph{Lower bound} $c\sqrt\lambda$: all dimensions (Logunov \cite{Log18b}); surfaces (Br\"uning \cite{Bru78}).
 \emph{Upper bounds}: $C\lambda^{\alpha(n)}$ with an unspecified $\alpha(n)>1/2$ in every dimension (Logunov
 \cite{Log18a}); on surfaces $C\lambda^{3/4-\beta}$ with a small $\beta>0$ (Logunov--Malinnikova \cite{LM18}), improving
 the classical $C\lambda^{3/4}$ (Donnelly--Fefferman \cite{DF90}, Dong \cite{Dong92}); the sharp $C\sqrt\lambda$ for
-real-analytic metrics (Donnelly--Fefferman \cite{DF88}). For Gevrey-class $G^s$ and Denjoy--Carleman metrics only
-$C\lambda^{p_s/2}$ with some $p_s\in(1,s)$ is known (Hezari \cite{Hez23}; Linfeng Li \cite{Li26}, Nov.~2026).
-\item \emph{Sharp bounds in flat domains} (Dirichlet eigenfunctions of the Euclidean Laplacian): $C^1$ domains and
+real-analytic metrics in every dimension (Donnelly--Fefferman \cite{DF88}). Roy-Fortin \cite{RF15} proved the two-sided comparison between nodal length and
+the mean growth exponent on surfaces, which justifies the reformulation (7.1) of \cite{NPS}. For smooth metrics the upper bound was open in every
+dimension $n\ge2$ (\cite{KZ26}, April 2026; \cite{Wang26}, September 2026).
+
+\item \emph{Surfaces: the upper bound is true (preprint).} \cite[Theorem~1.1]{AIs}: for every closed connected $C^\infty$ surface $(M,g)$ there is a
+constant $C=C(M,g)$ such that $\mathcal H^1(Z(u))\le C\sqrt\lambda$ for every real eigenfunction $u\not\equiv0$ with eigenvalue $\lambda>0$. The main
+step is a bound for the \emph{mean} growth \cite[Theorem~5.5]{AIs}. Divide a fixed square in an isothermal chart into equal squares of side
+$s\asymp\lambda^{-1/2}$ with centres $x_q$, and let $D_r(x)$ be the disc of radius $r$ about~$x$. Then the mean of
+\[
+\log\frac{\|u\|_{L^2(D_{1000s}(x_q))}}{\|u\|_{L^2(D_s(x_q))}}
+\]
+over these squares is at most $C(M,g)$. It follows that every question of this sheet has a positive answer for $n=2$, with constants that depend on $(M,g)$:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[--] $B_1(\lambda)=O_g(1)$, the bounded mean doubling exponent asked for in \cite[\S7.3]{NPS};
+\item[--] the covering conjecture of \cite[\S3.5]{LM19} and its weak form, with bounds that depend also on the radius constant $C$ and on~$C_1$;
+\item[--] quasi-symmetry, $c<\operatorname{Area}\{u>0\}/\operatorname{Area}\{u<0\}<C$ with $c,C>0$, on every closed smooth surface (it follows from the
+weak form \cite[\S3.5]{LM19}; it had been announced by Logunov and Nazarov \cite{LN});
+\item[--] with the lower bound of \cite{Bru78}, both inequalities of Yau's conjecture.
+\end{itemize}
+
+\item \emph{The constant depends on the metric.} In \cite[\S3.5]{LM19} the constant of the covering conjecture is called numerical. A constant that does not
+depend on the metric is impossible. Let $S_L$ be a surface of revolution that is obtained from the unit sphere by attaching two arms at the poles, that is, two thin closed-off
+cylinders of radius $1/L$ and length~$L$. Its area is about $8\pi$ for every large~$L$. Fix $L$ and let $m\to\infty$. The lowest eigenfunction of the form
+$f(z)\cos m\theta$ has eigenvalue $\lambda\sim m^2$, because the largest circle has radius~$1$. Here $f$ has no zeros except at the poles, so the nodal set consists of $2m$ meridians, each longer than $2L$. Hence
+$\operatorname{Length}(Z)\ge(4-o(1))L\sqrt\lambda$. In the arms, that is on about half of the area, $f$ decays exponentially, at a rate comparable to $L\sqrt\lambda$; so the doubling index of discs of radius $C/\sqrt\lambda$ is
+of order~$L$ there. The formulation of \cite[\S7.3]{NPS}, with a constant ``depending only on the Riemannian metric'', is the right one.
+
+\item \emph{Dimensions $n\ge3$: the upper bound is false (preprints).}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(a)] \cite[Theorem~1.1]{AI34}: every neighbourhood of the round metric on $S^3$ in the $C^\infty$ topology contains a $C^\infty$ metric $g$ with real
+eigenfunctions $u_j$, eigenvalues $\lambda_j\to\infty$, such that $\mathcal H^2(Z(u_j))/\sqrt{\lambda_j}\to\infty$.
+\item[(b)] Let $N$ be a closed manifold of dimension $n-3$, for example a flat torus. On $(S^3,g)\times N$ the functions $u_j(x)$ are eigenfunctions with the same eigenvalues and the
+nodal sets $Z(u_j)\times N$. So the upper bound fails in every dimension $n\ge3$. A second example with $n=4$, on $S^2\times T^2$, is \cite[Theorem~1.2]{AI34}.
+\item[(c)] \cite[Theorem~1.1 and Corollary~5.6]{AIpl}: on $S^4\times S^1$ there are a $C^\infty$ metric, a number $\varepsilon_0>0$ and real eigenfunctions $u_j$,
+$\lambda_j\to\infty$, with $\mathcal H^4(Z(u_j))/\lambda_j^{1/2+\varepsilon_0}\to\infty$; products give the same for every $n\ge5$. The value of $\varepsilon_0$ that the proof gives is tiny (below $2\cdot10^{-7}$).
+\end{itemize}
+There is no contradiction to \cite{DF88}: the metrics constructed for~(a) are round on an open set. If such a metric were real-analytic, it would be round everywhere, and the upper bound would hold.
+
+\item \emph{Ideas of the proofs} (in our words). \emph{Surfaces.} In an isothermal chart $\Delta u+\lambda pu=0$ with a smooth $p>0$. Multiply $u$ by an exponential
+$e^{-\sqrt\lambda\,b\cdot x}$ with an arbitrary slope $b$, and rescale its logarithm by its growth. As the growth tends to infinity, the limits are subharmonic. This follows
+from a Carleman estimate, and here the dimension enters: in the plane the commutator contains the whole trace of the Hessian of the weight. A subharmonic limit is a
+harmonic function plus a logarithmic potential. After subtraction of a suitable affine function on each small square its mean growth decays faster than the side of the
+square. This is iterated down to the scale $\lambda^{-1/2}$. On the way the growth may become large again and again, but by a packing argument the squares at which this happens have bounded total
+area. At the last scale a square of side $s$ contains nodal length at most $Cs(1+\text{growth})$ \cite[Theorem~2.1.1]{RF15}.
+
+\emph{Dimensions $n\ge3$.} Let $\varphi$ be a smooth function, $a=\nabla\varphi$, $H=\nabla^2\varphi$. Near a point there are approximate solutions of size at most
+$e^{\sqrt\lambda\,\varphi}$, with equality at the point, if
+\[
+H(a,a)+H(b,b)>0\quad\text{for \emph{some} vector } b\perp a \text{ with } |b|^2=1+|a|^2 .
+\]
+They oscillate with frequency $\sqrt\lambda\,(1+|a|^2)^{1/2}$, so a random superposition of them has nodal volume of order $\sqrt\lambda\int(1+|\nabla\varphi|^2)^{1/2}$. For $n\ge3$ there is
+a choice of $b$. Therefore one can add to $\varphi$ small waves in directions orthogonal to $\nabla\varphi$, on finer and finer scales, so that the condition stays true, $\varphi$ hardly
+changes, and $\int|\nabla\varphi|$ becomes as large as we like. With high probability the superposition and its gradient do not vanish together, in a quantitative sense. After
+division by a positive function it is then an exact eigenfunction of a metric that is $C^k$-close to the old one. The eigenvalue is made simple without changing the eigenfunction. The
+lower bound for the nodal volume counts sign changes, so it survives small changes of the metric, and a sequence of such steps converges to one $C^\infty$ metric.
+
+\emph{Why the two answers agree.} In the plane $b$ is unique up to its sign. The condition then says that the vector field $(1+|\nabla\varphi|^2)^{1/2}\,\nabla\varphi/|\nabla\varphi|$ has positive
+divergence, and this bounds the mean of $|\nabla\varphi|^2$ by the oscillation of~$\varphi$ (for $\varphi$ without critical points: multiply by $\chi^2(\varphi-\min\varphi)$ and integrate by parts).
+
+\item \emph{Why this counts as solved.} \cite{AIs,AI34,AIpl} are manuscripts without named human authors (automated assistance disclosed by the authors), dated 23~September 2026 and
+public since 6~October 2026; they are not refereed. They contain complete human-readable proofs that rest neither on a computation nor on a formalization. Each proof was read line by line,
+independently, by two readers of this project, who re-derived every statement and found no gap
+(\texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N086\_A.md}, \texttt{\ldots\_B2.md} for $n=2$, \texttt{\ldots\_B3.md} for $n\ge3$). One external result is essential, for $n=2$: the
+refereed Theorem~2.1.1 of \cite{RF15}. One step of its printed proof needs a repair. Lemma~4.2.3 there applies Proposition~4.2.1 to discs of radius $2^{-k}\delta(0)$ that are $\gamma$-separated with
+$\gamma^2=1/\delta(0)$, for all $k\ge0$; but the proposition is proved only for $\gamma^2=2^k/\delta(0)$. The repair, and a short independent proof of the local length bound that makes the case $n=2$
+independent of \cite{RF15}, are in Section~5 of \texttt{\ldots\_B2.md}. No objection, correction or withdrawal is known (December 2026), but no specialist has publicly
+reported a check. Machine-checked formalizations are reported; they were not used here. The status should be revisited if a critique appears.
+
+\item \emph{Between real-analytic and smooth metrics.} For metrics of Gevrey class $G^s$, $s>1$: $C\lambda^{s/2}$ (Hezari \cite[Theorem~1.1]{Hez23}) and $C\lambda^{p_s/2}$ with
+$1<p_s<\min\{s,P_n\}$, where $P_n$ depends only on~$n$ (L.~Li \cite[Theorem~2.1]{Li26}, preprint). For the quasianalytic Denjoy--Carleman classes with the weights $(\log(k+e))^{\beta k}$, $0<\beta\le1$: $C\sqrt\lambda\,(\log\lambda)^{\beta}$
+(\cite[\S1]{Hez23}) and $C\sqrt\lambda\,(\log\lambda)^{\beta\theta_n}$ with $\theta_n<1$ \cite[Theorem~2.2]{Li26}, for $\lambda\ge3$. For $n=2$ all this is superseded by \cite{AIs}.
+
+\item \emph{Sharp bounds in flat domains} (Dirichlet eigenfunctions of the Euclidean Laplacian, all dimensions): $C^1$ domains and
 Lipschitz domains with small local Lipschitz constant (LMNN \cite{LMNN21}), quasiconvex Lipschitz domains (Zhu--Zhuge
-\cite{ZZ26}), polytopes (Cai--Zhuge \cite{CZ24}).
-\item \emph{Reformulation on surfaces}: Roy-Fortin \cite{RF15} proved the two-sided comparison between nodal length and
-the mean growth exponent on surfaces, which justifies the reformulation (7.1) of \cite{NPS}.
-\item \emph{Weak NPS form}: known for real-analytic metrics (Donnelly--Fefferman). For smooth metrics only its consequence,
-quasi-symmetry on closed surfaces, is announced, by Logunov--Nazarov \cite{LN} (cited as ``to appear'' in
-\cite{MW26}); quasi-symmetry alone does not give the weak doubling-index statement.
-\item \emph{Claimed solution (why UNCLEAR).} Three AI-generated preprints, released on 6~October 2026 with an AI developer as the only
-(organizational) author, claim to settle the question: \cite{AIs} (Theorem~1.1: $\mathcal H^1(Z_u)\le C(M,g)\sqrt\lambda$ for every
-eigenfunction on every closed $C^\infty$ surface) and \cite{AI34,AIpl} (counterexamples in every dimension $n\ge3$: $C^\infty$ metrics on
-$S^3$, arbitrarily close to the round metric, and on $S^2\times T^2$, with eigenfunctions $u_k$ such that
-$\mathcal H^{n-1}(Z_{u_k})/\sqrt{\lambda_k}\to\infty$; a metric on $S^4\times S^1$ with $\mathcal H^4(Z_u)\ge\lambda^{1/2+\varepsilon_0}$ along a
-sequence; products give all higher dimensions). If correct, Yau's upper bound holds on surfaces and fails in every dimension $n\ge3$.
-They are unrefereed; proof-assistant formalizations are reported, but as of 20~December 2026 no specialist had publicly reported
-checking the proofs. A further AI-generated preprint (December 2026) claims the surface bound on surfaces with boundary. Under the
-project's policy for such claims the status is UNCLEAR (literature re-check of 21~December 2026).
-\item \emph{Most recent confirmation of openness} (before the claims of October 2026): Z.~Wang, arXiv:2609.11444 v2 (Sep.~2026) \cite{Wang26}: ``The upper
-bound direction of Yau's conjecture remains open''; Kenig--Zhao, La Matematica (Apr.~2026) \cite{KZ26}: ``Lower bound:
-$c_1\sqrt\lambda$, upper bound: $\lambda^c$ (Logunov)''. No proof for smooth metrics was found (searches of
-Dec.~6, 2026).
+\cite{ZZ26}), polytopes (Cai--Zhuge \cite{CZ24}). The solutions are real-analytic inside the domain, so this does not contradict the examples above.
+
+\item \emph{Related preprints} (not needed for the answer). Xie and Zhang \cite[Theorem~1.1]{XZ26}: $\mathcal H^1(Z_u)\le C\sigma$ for the interior nodal set of Steklov eigenfunctions
+($\Delta u=0$, $\partial_\nu u=\sigma u$ on the boundary) on every smooth compact surface with boundary, by an independent proof. Goel \cite{Goel26}: the analogue of
+\cite[Theorem~1.1]{AIs} on smooth surfaces with boundary (not checked here).
+
+\item \emph{What remains open.} For $n=2$ nothing of the questions above. For $C^\infty$ metrics in dimension $n\ge3$ the following is open, as far as we know.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] \emph{The optimal power of $\lambda$.} Let $\alpha^*(n)$ be the infimum of all $\alpha$ such that $\mathcal H^{n-1}(Z(u))\le C(M,g)\lambda^\alpha$ holds, for $\lambda\ge1$, on every closed $C^\infty$ manifold
+of dimension~$n$. Then $\frac12\le\alpha^*(n)<\infty$ (\cite{Log18a}), and $\alpha^*(n)>\frac12$ for $n\ge5$ \cite{AIpl}. Its value is not known. For $n=3,4$ it is not known whether
+$\alpha^*(n)>\frac12$: the examples (a), (b) give no rate.
+\item[(ii)] \emph{Gevrey metrics.} Does the bound $C\sqrt\lambda$ hold for metrics of class $G^s$, $s>1$? The metrics in (a)--(c) are $C^\infty$; no Gevrey regularity is claimed for them.
+\item[(iii)] \emph{Generic metrics and other manifolds.} Does the bound hold for generic $C^\infty$ metrics? Does every closed manifold of dimension $n\ge3$ carry a $C^\infty$ metric for which it fails? The
+manuscripts treat only $S^3$, $S^2\times T^2$, $S^4\times S^1$ and products of these with closed manifolds.
+\end{itemize}
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+No result of our own. The problem was found already solved in the literature \cite{AIs,AI34,AIpl}; the contribution of this project is the independent checks of the proofs. By-products of
+the checks, each confirmed by a second reader, are the remark on the constant and the repair of a step in \cite{RF15} (both above), and a second proof of the local length bound.
 
 {\footnotesize
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
@@ -162,27 +227,31 @@ lower bound in Yau's conjecture}, Ann.\ of Math.\ \textbf{187} (2018), 241--262.
 \bibitem{LM18} A.~Logunov, E.~Malinnikova, \emph{Nodal sets of Laplace eigenfunctions: estimates of the Hausdorff measure
 in dimensions two and three}, Oper.\ Theory Adv.\ Appl.\ \textbf{261} (2018), 333--344.
 \bibitem{Hez23} H.~Hezari, \emph{Upper bounds on the size of nodal sets for Gevrey and quasianalytic Riemannian
-manifolds}, Comm.\ Math.\ Phys.\ (2023); arXiv:2205.00398.
+manifolds}, Comm.\ Math.\ Phys.\ \textbf{404} (2023), 1341--1359; arXiv:2205.00398.
 \bibitem{Li26} L.~Li, \emph{Upper bounds for nodal sets of Laplace eigenfunctions on Denjoy--Carleman manifolds},
-arXiv:2611.37097 (2026).
+arXiv:2611.37097 (version~2, 5~December 2026), preprint; automated assistance disclosed by the author.
 \bibitem{ZZ26} J.~Zhu, J.~Zhuge, \emph{Nodal sets of Dirichlet eigenfunctions in quasiconvex Lipschitz domains}, Adv.\
 Math.\ (2026); arXiv:2303.02046.
 \bibitem{CZ24} Y.~Cai, J.~Zhuge, \emph{The sharp estimate of nodal sets for Dirichlet Laplace eigenfunctions in
 polytopes}, arXiv:2403.00279 (2024).
 \bibitem{RF15} G.~Roy-Fortin, \emph{Nodal sets and growth exponents of Laplace eigenfunctions on surfaces}, Anal.\ PDE
-\textbf{8} (2015), 223--255.
+\textbf{8} (2015), 223--255; arXiv:1408.7101.
 \bibitem{LN} A.~Logunov, F.~Nazarov, quasi-symmetry on smooth closed surfaces, cited as ``to appear'' in \cite{MW26}.
 \bibitem{MW26} S.~Muirhead, I.~Wigman, \emph{Sign-balance of random Laplace eigenfunctions}, arXiv:2604.22567 (2026).
 \bibitem{Wang26} Z.~Wang, \emph{Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions},
 arXiv:2609.11444 (2026).
 \bibitem{KZ26} C.~Kenig, Z.~Zhao, \emph{Interior and boundary unique continuation}, La Matematica (2026), DOI
 10.1007/s44007-026-00218-9.
-\bibitem{AIs} \emph{Sharp nodal length on smooth surfaces}, AI-generated preprint (organizational author), 6 October 2026,
-DOI 10.83295/hjra-nn68; unrefereed.
-\bibitem{AI34} \emph{Smooth counterexamples to Yau's nodal upper bound in dimensions three and four}, AI-generated preprint (same
-source), 6 October 2026, DOI 10.83295/duty-da3s; unrefereed.
-\bibitem{AIpl} \emph{Power-law violations of Yau's nodal upper bound}, AI-generated preprint (same source), 6 October 2026,
-DOI 10.83295/pfjx-26d3; unrefereed.
+\bibitem{AIs} \emph{Sharp nodal length on smooth surfaces}, manuscript without named human authors, 26~pp., dated 23~September 2026, public since 6~October 2026,
+DOI 10.83295/hjra-nn68; not refereed; automated assistance disclosed by the authors.
+\bibitem{AI34} \emph{Smooth counterexamples to Yau's nodal upper bound in dimensions three and four}, manuscript without named human authors, 60~pp., same source and dates,
+DOI 10.83295/duty-da3s; not refereed; automated assistance disclosed by the authors.
+\bibitem{AIpl} \emph{Power-law violations of Yau's nodal upper bound}, manuscript without named human authors, 34~pp., same source and dates,
+DOI 10.83295/pfjx-26d3; not refereed; automated assistance disclosed by the authors.
+\bibitem{Goel26} D.~Goel, \emph{Yau's nodal conjecture holds on smooth surfaces with boundary}, 17 December 2026,
+DOI 10.5281/zenodo.25323553; not refereed; automated assistance disclosed by the author.
+\bibitem{XZ26} G.~Xie, C.~Zhang, \emph{Sharp bounds for nodal sets of Steklov eigenfunctions on smooth surfaces}, arXiv:2610.28391v2
+(1 November 2026), preprint.
 \end{thebibliography}
 }
 \end{document}
