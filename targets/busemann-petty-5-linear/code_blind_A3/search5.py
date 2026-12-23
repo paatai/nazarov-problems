@@ -36,7 +36,7 @@ def lin(n,pw,s,rho,D,c,w,ts,wt,mode):
     L=np.stack([rho**(n-1.)-1,b-1,rho**(n+2.)-(w if mode in ('box','slab','band') else 1.),rho**float(n)-(0 if mode in ('box','slab','band') else 1.)],1); Dk=lambda k:D**k if k else np.ones(len(D))
     T0=np.stack([(n-1)*rho**(a-1.)*Dk(k) for a,k in wt],1); T1=np.stack([rho**(a-1.)*(a*Dk(k)-k*Dk(k-1)*(1-D)) for a,k in wt],1); T2=np.stack([k*rho**(a-1.)*Dk(k-1)*(1-D) for a,k in wt],1)
     return dict(b=b,g=g,dg=dg,G2=two(g),DG=two(dg),L=L,T0=T0,T1=T1,T2=T2,K0=np.stack([(n-1)*np.maximum(x-rho,0)/rho for x in ts],1),K1=np.stack([(rho<x-1e-12)*1. for x in ts],1),iu=iu)
-def sol(n,dom,mode,pw=None,pts=None,W=(.5,.5,.3,1.),NR=24,NH=8,wt=None,ts=None,mm=1e-3,nbx=(.0031,.0011),a0=3e-3,kap=.15,tcap=None,gmin=1e-3,eps=1e-6,smax=1.):
+def sol(n,dom,mode,pw=None,pts=None,W=(.5,.5,.3,1.),NR=24,NH=8,wt=None,ts=None,mm=1e-3,nbx=(.0031,.0011),a0=3e-3,kap=.15,tcap=None,gmin=1e-3,eps=1e-6,smax=1.,th2=False):
     pw=pw or pows(n); wt=wt or pairs(n); m=len(pw); c1,c2,v1,v2,w1,w2=dom; r,R=ranges(n,dom,mode)
     if r>=1 or R<=1: return 'empty',None
     if pts is None: pts=grid0(n,dom,mode,NR,NH)
@@ -49,13 +49,14 @@ def sol(n,dom,mode,pw=None,pts=None,W=(.5,.5,.3,1.),NR=24,NH=8,wt=None,ts=None,m
     F=lin(n,pw,s,rho,D,c,w,ts,wt,mode); K=len(rho); iu=F['iu']; b=F['b']
     A=cp.Variable((m,m),symmetric=True); B=cp.Variable((m,m),symmetric=True); d=cp.Variable(m); e=cp.Variable(m); be=cp.Variable(); ga=cp.Variable(); l=cp.Variable(4); lc=cp.Variable(2); mw=cp.Variable(); mb=cp.Variable(m-1); m0=cp.Variable(); t=cp.Variable(); kj=cp.Variable(len(ts),nonneg=True); wj=cp.Variable(len(wt),nonneg=True); tau=cp.Variable(K,nonneg=True); sg=cp.Variable(K,nonneg=True); s0=cp.Variable(nonneg=True); mv=cp.Variable(); q=1/Wt; Ym=rho**2/r**2-1; Lsc=np.array([1,1,max(1,R**(n+2.)/10),max(1,R**float(n)/10)])
     Av=cp.hstack([A[i,j] for i,j in iu]); Bv=cp.hstack([B[i,j] for i,j in iu]); Q=lambda M:M*q[:,None]
-    U=Q(F['G2'])@Av+Q((b-1)[:,None]*F['g'])@d+be*((b-1)**2*q)+Q(F['L']/Lsc)@l+Q(F['K0'])@kj+Q(F['T0'])@wj-cp.multiply(D*q,sg)+cp.multiply(Ym,tau)
+    B2=np.maximum(R*R*(1-D)**2/rho**2-1,0); t2=cp.Variable(K,nonneg=True)
+    U=Q(F['G2'])@Av+Q((b-1)[:,None]*F['g'])@d+be*((b-1)**2*q)+Q(F['L']/Lsc)@l+Q(F['K0'])@kj+Q(F['T0'])@wj-cp.multiply(D*q,sg)+cp.multiply(Ym,tau)+(cp.multiply(B2*q,t2) if th2 else 0)
     if near: U=U+Q(F['L'][:,:2]*(c-1)[:,None])@lc
     else: U=U+mv+mw
     if slab: U=U+Q(F['L'][:,:2]*(c-1)[:,None])@lc
     if band: U=U+F['g'][:,1:]@mb+m0
     nb=((np.abs(rho-1)<nbx[0])&(D<nbx[1])) if cor else np.zeros(K,bool)
-    Y=F['DG']@Bv-F['K1']@kj+F['T1']@wj; S=(b[:,None]*F['dg'])@e-F['T2']@wj; Zm=-ga*b**2; X=cp.multiply(Wt,tau)-Y-mm*nb
+    Y=F['DG']@Bv-F['K1']@kj+F['T1']@wj; S=(b[:,None]*F['dg'])@e-F['T2']@wj; Zm=-ga*b**2+(t2 if th2 else 0); X=cp.multiply(Wt,tau)-Y-mm*nb
     cons=[U<=-t,X>=0,cp.SOC(X+Zm,cp.vstack([S-sg,X-Zm]),axis=0),ga<=-gmin,sg<=smax]
     if tcap: cons.append(t<=tcap)
     if near: cons+=[l[2]>=0,l[3]>=0]

@@ -2,10 +2,10 @@ Curated by Paata Ivanisvili
 
 # Hostile audit of addition Q to N148 (largest level sets for all Bernstein classes)
 
-22 December 2026. Started 15:59 PT, first version 16:10 PT.
+22 December 2026. Started 15:59 PT, first version 16:10 PT; Sections 1–7 final at 16:11 PT (md5 of that state: 8b7171ef882168b9155dd6e7d868ff44), before any part of the blind reconstruction of Q was read; Section 8 and the final version 16:14 PT.
 *Audited text:* `catalog/recheck/panel_7.md` (md5 86558cdda4821601bc3c382e693ec664), Appendix "addition Q", and the use that its section "N148, second vote" makes of it. Compared with the last section of `catalog/recheck/panel_9.md` (md5 e74c442ee8aae5a90a1cc4e4e900b3ae). Own code: `code_audit_Q/`.
 
-**Disclosures.** (1) I am not a neutral reader of Q3. My own panel report (15:58 PT) contains the case n_{j+1}/n_j → ∞ of Q3 with a proof, found before I saw the other two. (2) For the panel I had read `blind_statements_S.md` and `blind_reconstruction_S.md` (S1–S3). I have not opened `blind_statements_Q.md`.
+**Disclosures.** (1) I am not a neutral reader of Q3. My own panel report (15:58 PT) contains the case n_{j+1}/n_j → ∞ of Q3 with a proof, found before I saw the other two. (2) For the panel I had read `blind_statements_S.md` and `blind_reconstruction_S.md` (S1–S3). I have not opened `blind_statements_Q.md`. (3) On request of the coordinator I read Sections 4.2–4.4 of `blind_reconstruction_Q.md` after Sections 1–7 were final; to find them I saw the headings of its Section 4. Nothing in Sections 1–7 was changed afterwards.
 
 ## 1. Verdicts
 
@@ -96,3 +96,45 @@ Every step was checked.
 *Status sentence.* In the sentence of `panel_7.md` replace "it is two-sided as a recursion, up to a constant in each step (in a narrow range of gaps up to a logarithm)" by "the largest level sets are bounded from both sides by two recursions of the same form, which differ by a constant factor in each step (in a range of gaps by a logarithm); explicitly log(1/M_j) = n_j^{1+o(1)} if n_{j+1} ≤ n_j^K". The words "sharp at each step for all Bernstein classes" without this explanation must not be used.
 
 *Is it enough for the label?* That is for the panel. As an auditor I confirm that with Q the class of Theorem A of the source has bounds from both sides for every sequence of degrees, with an explicit answer for n_{j+1} ≤ n_j^K.
+
+## 8. Check of Sections 4.2–4.4 of the blind reconstruction (read after 16:11 PT)
+
+*Text:* `blind_reconstruction_Q.md`, md5 0ef733e5893ea651f98e82fbb3e920f0, only these three sections. There b_1 = 1, and b_{j+1} = U(b_j) with U(x) = x+3+32βe^x if R_j ≥ 80e^x.
+
+| Item | Verdict |
+|---|---|
+| 4.2, "a_{j+1} ≤ C_βU(a_j) is not proved" | **Agrees** with F1 and F4, found independently. |
+| 4.2, Proposition: if β ≤ 1/30, j₀ = ⌊1/(15β)⌋ and R_j ≥ 80e^{b_j} for all j, then a_j ≤ b_{j−j₀+1} for j ≥ j₀; so b_j/a_j → ∞ | **VALID** |
+| 4.3 (b): if R_j ≥ 80e^{b_j} for all j, then b_{j−s} ≤ a_j ≤ b_j for j > s = s(β) | **VALID** |
+| 4.4, corrected wording | **VALID**; I accept it, with one addition (below) |
+
+**8.1 The step used in the Proposition.** The proof refers to "the steps B of 1.3", which I did not read. I proved the step again, with the same constants.
+*Lemma B.* Let 0 < β ≤ 1, n ≥ 480, 0 < ρ ≤ 1, N ≥ 80n/ρ. There is an even φ of degree ≤ N/2 with 0 ≤ φ ≤ 1, φ ≤ 0.26e^{−βn} for ρ ≤ |x| ≤ π, and 1−φ ≤ e^{−βN} for |x| ≤ ρ·exp(−3−32β/ρ).
+*Proof.* Let m be the largest even integer ≤ 1+12/ρ, so 11/ρ ≤ m ≤ 13/ρ; K(x) = (sin(mx/2)/(m·sin(x/2)))²; d = ⌊Nρ/48⌋; φ = Σ_{k≥d}C(2d−1,k)K^k(1−K)^{2d−1−k}. Then φ ≤ 4^{d−1}K^d and 1−φ ≤ 4^{d−1}(1−K)^d. The degree is at most (2d−1)·12/ρ ≤ N/2. For |x| ≥ ρ we have K ≤ (π/11)², so φ ≤ ¼e^{−1.11d}, and d ≥ 5n/3−1 gives the first bound. For the second one use 1−K ≤ m²x²/12: 1−φ ≤ ¼(7.51|x|/ρ)^{2d}, 7.51e^{−3} < 1 and 64βd/ρ ≥ βN. ∎
+
+**8.2 The Proposition, step by step.**
+* *Use of Theorem 1(2) of the sheet.* It holds for every nondecreasing sequence with values ≥ 5, so also for λ′_n = βn_i+2. As βn_i+2 ≤ 1.4βn_i, S(Λ′) ≤ 1.405βj₀ ≤ 0.094 ≤ 1/10. Correct (random sequences: at most 0.07). β ≤ 1/30 is needed only for j₀ ≥ 2.
+* *The start.* On the arc |x−π| ≤ π/2 the best approximation g satisfies |g| ≤ 2e^{−2}e^{−βn_{j₀}}. The arc contains |x−π| ≤ e^{−1}, so b′_{j₀} = 1 = b_1 is possible.
+* *The steps are allowed.* R_j ≥ 80e^{b_j} ≥ 80e^{b′_j}, because b′_j = b_{j−j₀+1} ≤ b_j. The errors g_jφ are at most 0.271e^{−βn_j} on the arc (by the bound for g_j) and outside (by Lemma B and ‖g_j‖ ≤ ‖g‖ ≤ 1.0001). The degrees add up to at most n_j+n_{j+1}/2 ≤ n_{j+1}.
+* *Membership in 𝓕.* For i ≥ j₀ the sum of the errors is at most 0.28e^{−βn_i}. For i < j₀ one has βn_{j₀} ≥ βn_i+5, and the three terms give at most 0.139e^{−βn_i}. ‖g_j‖ ≥ 0.99. Correct.
+* *Conclusion.* M_j ≥ 2e^{−b′_j}, so a_j ≤ b_{j−j₀+1} ≤ b_{j−1}, and b_j/b_{j−1} ≥ 32βe^{b_{j−1}}/b_{j−1} → ∞. Correct.
+So the upper bounds of Q1 are not of the right order for small β and very large gaps: the example Q1 begins to lose at the first degree, while a function in 𝓕 can stay small on a half circle for about 1/(15β) steps.
+
+**8.3 Item 4.3 (b), step by step.** a_j ≥ 1+D for j ≥ 1+s(β) follows from Theorem 1(1), as in 3.1 above; s does not depend on the sequence. Induction: a_{j+s} ≥ b_j+D ≥ D gives M_{j+s} ≤ e^{−D} ≤ cβ², so S1 may be used; e^{a_{j+s}} ≤ e^{b_{j+s}} ≤ R_{j+s} gives min(R, e^a) = e^a; and (36+D)e^{b} ≥ b+3+32βe^{b}+D for b ≥ 1. Correct. This is sharper and simpler than S3: under this hypothesis the numbers b_j depend on β only.
+*Remark (mine).* The shift is of the exact order 1/β for small β: at least 1/(15β)−2 by the Proposition, and at most C/β by the argument for part (c) of S3 in `blind_reconstruction_S.md`.
+
+**8.4 The wording 4.4.** Every clause is right: b_{j+1} = U_j(b_j), a_{j+1} ≥ V_j(a_j) for M_j ≤ cβ² and R_j ≥ 8, the comparison of U_j and V_j (my 3.2), and the two explicit cases. *Addition:* say that for β ≤ 1/30 and very large gaps b_j/a_j → ∞, so that nobody reads b_j as the order of a_j.
+
+**8.5 Final text for the sheet (replaces the text in Section 7).**
+
+> **Theorem 5 (Bernstein classes).** Let 0 < β ≤ 1, n₁ ≥ 480, βn₁ ≥ 5, n_{j+1} ≥ 8n_j, R_j = n_{j+1}/n_j. Let M_j be the largest measure of {|f| ≤ e^{−βn_j}} over all f ∈ C(𝕋) with ‖f‖ = 1 and E_n(f) ≤ e^{−βn_i} for n ≥ n_i, i ≥ 1; a_j = log(1/M_j). Let b_1 = 1, b_{j+1} = R_jb_j if R_j < 80e^{b_j}, and b_{j+1} = b_j+3+32βe^{b_j} otherwise. There are c > 0 (absolute), j_β and s_β (depending on β only) such that
+> (a) a_j ≤ b_j for all j;
+> (b) a_{j+1} ≥ cβ·min(R_j, M_j^{−1/2})·a_j and a_{j+1} ≥ cβ·min(R_j, 1/M_j) for j ≥ j_β;
+> (c) if n_{j+1} ≤ n_j^K for all large j, then log(1/M_j) = n_j^{1+o(1)};
+> (d) if R_j ≥ 80e^{b_j} for all j, then b_{j−s_β} ≤ log(1/M_j) ≤ b_j for j > s_β.
+> The functions of a_j and b_j on the right-hand sides agree up to a factor that depends on β only, except for R_j between M_j^{−1/2} and C/M_j, where they agree up to C_β·log R_j. In general this does not determine log(1/M_j) up to a factor, because errors are exponentiated in the steps with large gaps; for β ≤ 1/30 and gaps as in (d) even b_j/a_j → ∞.
+
+> For an arbitrary sequence of degrees along which E_n(f) ≤ e^{−βn} is assumed, one passes to a subsequence with n_{j+1} ≥ 8n_j and uses the example for 8β; then (a) holds with constants that depend on β.
+
+*Proof of (a) with these constants (my check; b_1 = 1, 80 and 32 are those of the blind reconstruction).* Take f_1 = sin^{2n₁}(x/2) and f_{j+1} = f_j(1−φ), φ from Lemma B with n = n_j, ρ = e^{−b_j}, N = n_{j+1}, if R_j ≥ 80e^{b_j}, and f_{j+1} = f_j otherwise. Claim: f_j ≤ e^{−βn_j−2} for |x| ≤ e^{−b_j}. After an active step this follows from 1−φ ≤ e^{−βn_{j+1}}. After inactive steps, with the last active index i, b_j = (n_j/n_i)b_i ≥ b_{i−1}+log 7.51+(n_j/n_i)(0.98+32βe^{b_{i−1}}), and the last factor is at most ¼(7.51|x|e^{b_{i−1}})^{2d_i} with 2d_i·32βe^{b_{i−1}} ≥ 1.33βn_i; if no later index is active, sin^{2n₁}(x/2) ≤ e^{−2n_j−n₁} for |x| ≤ e^{−n_j/n₁}. The errors are at most 0.26e^{−βn_j}, their sums at most 0.27e^{−βn_j}, and all factors are 1 at π; so the limit is in 𝓕 and is at most 0.41e^{−βn_j} for |x| ≤ e^{−b_j}. ∎ With the constants of `panel_7.md` the theorem is equally true.
+*Not to be claimed:* "sharp at each step for M_j", "two-sided up to a constant". *Allowed in one line:* "for the Bernstein classes of the source the largest level sets are bounded from both sides by recursions of the same form; explicitly log(1/M_j) = n_j^{1+o(1)} if n_{j+1} ≤ n_j^K, and log(1/M_j) is known up to a bounded shift of the index for very large gaps".

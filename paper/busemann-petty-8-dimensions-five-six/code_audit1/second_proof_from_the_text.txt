@@ -1,0 +1,4 @@
+# Curated by Paata Ivanisvili
+cells 104 smallest F + sum eta H - m_1 y: 0.001217613924502814 ; smallest (7.4) quotient (must be >= 0.5): 1.6654206716345206 ; smallest slack in (7.1): 2.480475325201085e-08 ; smallest slack of the certificates: 1.1290999934938066e-08 []
+intervals of lambda: 44 ; smallest slack of the certificates for N_-, N_+: 3.3005637354310835e-06 ; covering of (lambda, N): True
+largest sum of the relative weights (must be <= 1): 0.9999998981551 ; all weights and multipliers >= 0: True

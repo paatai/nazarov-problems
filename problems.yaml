@@ -7807,8 +7807,9 @@ problems:
     url: https://arxiv.org/abs/1709.03647
     locator: abstract
   papers:
-  - saw-maximal-paths
+  - saw-maximal-paths-all-dimensions
   - saw-maximal-paths-plane
+  - saw-maximal-paths
   target: saw-maximal-paths-4
   progress: full
   result: solved

@@ -1,0 +1,6 @@
+# Curated by Paata Ivanisvili
+n5 (4, 'T')
+n5 region (2, 'far')
+n6 (5, 'Sw0')
+n6 region (1, 'v')
+second (11, 'F')

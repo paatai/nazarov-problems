@@ -2,10 +2,10 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/saw-maximal-paths-all-dimensions
 
-Status: draft, waiting for the checks
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- **Title:** *The number of maximal self-avoiding paths in every dimension*. **Pages:** 30, 22 references, `amsart`. **Draft:** 22 December 2026, 15:45 PT.
-- **Problem:** N210 (the non-directed case of the theorem of Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius, 2020). If all checks are positive, the problem is solved completely: Theorem 1.1 holds for every d ≥ 2 and every law with finite support.
+- **Title:** *The number of maximal self-avoiding paths in every dimension*. **Pages:** 30, 23 references, `amsart`. **Final version:** 22 December 2026, 16:14 PT (draft: 15:45 PT; changes: `REVISIONS.md`).
+- **Problem:** N210 (the non-directed case of the theorem of Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius, 2020). **Solved completely:** Theorem 1.1 holds for every d ≥ 2 and every law with finite support, by this paper together with the companion paper. The introduction says so and names the paper that proves each case.
 - **Companion paper:** `paper/saw-maximal-paths-plane` (cited as [I], final version of 15:10 PT). Used from it: Theorem 1.1 (d = 2, all laws) and Theorem 1.2 (all d, P(max) < p_c). Everything else is proved here or is a named theorem.
 
 ## Theorems
@@ -17,18 +17,36 @@ Status: draft, waiting for the checks
 | Theorem 2.1 | the one-box property has probability close to 1: d ≥ 3 and p_c ≤ p < 1, or d = 2 and p = p_c |
 | Theorem 4.1 | for p ≤ p_c + κ open paths without good edges are exponentially unlikely, every d ≥ 2 |
 
-## State of the checks (15:45 PT)
+## Paper audits
+
+Both audited `main.tex`, md5 2afef38f39a6989bc49d7f5c14811037 (draft of 15:45 PT).
+
+| Audit | Verdict | FATAL / MAJOR / MINOR | md5 of the report | md5 of its `fixes.diff` |
+|---|---|---|---|---|
+| `audit1.md` (final 16:12 PT) | ACCEPT WITH FIXES | 0 / 0 / 13 | b3178cf3acf1efa261bf1c5f005fc184 | 97b2c6a999483f3b59f4d4d60924cef3 |
+| `audit2.md` (final 16:04 PT) | ACCEPT WITH FIXES | 0 / 0 / 8 | 163dd8999ec5c44d9e9bcd99ba69f6d1 | 080424f4c2066b1f772e79e3e932f1de |
+
+All 21 fixes are applied. Three points were found by both audits; there one of the two texts was taken (C1 for F1, F4 for C2, F12 for C3).
+
+**Deviations from the audits**
+- F3 (audit 1): the content is applied, the reason is worded differently. The old reason said that the law of the set U may depend on the position of w. In fact W is always a cube with n^d blocks, and the law of the states of the blocks is invariant under translations of the lattice of the blocks; so the probability that w is L-regular is the same for all m-boxes.
+- O1 and O2 (audit 1, optional clarifications in the proofs of Lemmas 6.11 and 8.1) are not applied.
+- Added at the merge: three sentences in Section 1.1 that say which case is proved in which paper; two sentences that the fixes had made unclear (Section 6.2 and the proof of Lemma 10.2) are worded again.
+
+The author of audit 2 made the merge and read the whole merged text once more. He is also the author of `targets/saw-maximal-paths-4/audit_hostile_A3b.md`. The author of audit 1 wrote `constructor_A2.md`, the source of Sections 2.3, 3, 5 and 11.
+
+## State of the checks of the sources (final)
 
 | Part of the paper | Source | First check | Second check |
 |---|---|---|---|
 | Sections 2.3, 3, 5, 11 (surgery, flat face, assembly) | `saw-maximal-paths-4/constructor_A2.md`; the one-box property in the form (Pl*) of `saw-maximal-paths-2/AUDIT.md` | VALID | VALID; the assembly with (Pl*): two hostile audits and `audit_hostile_A3.md`, `audit_hostile_A3b.md` |
-| Section 4 (near p_c) | `saw-maximal-paths-5/constructor_A.md` | hostile audit (15:18 PT): all VALID | blind reconstruction (final 15:40 PT): all VALID, own proof |
-| Sections 6–10 (above p_c) | `saw-maximal-paths-4/constructor_A3.md` (frozen 15:14 PT) | two hostile audits (15:20 and 15:35 PT): all VALID, no fix required; also a first reader | **two blind reconstructions running** (first version of `blind_reconstruction_A3b.md`, 15:43 PT: complete route found) |
+| Section 4 (near p_c) | `saw-maximal-paths-5/constructor_A.md` | hostile audit (15:18 PT): all VALID | blind reconstruction (final 15:40 PT): all VALID, own proof. VERIFIED, 16:10 PT (`targets/saw-maximal-paths-5/AUDIT.md`) |
+| Sections 6–10 (above p_c) | `saw-maximal-paths-4/constructor_A3.md` (frozen 15:14 PT) | two hostile audits (15:20 and 15:35 PT): all VALID, no fix required; also a first reader | two blind reconstructions (final 15:59 and 16:00 PT). VERIFIED, 16:10 PT (`targets/saw-maximal-paths-4/AUDIT.md`, Part A3) |
 | p < p_c and d = 2 | paper [I] | final | final |
 
 ## Map of the statements
 
-"New form" = statement or proof differs from the source; nobody except the author has read it.
+"New form" = statement or proof differs from the source. Both paper audits checked these places line by line: complete and correct.
 
 | Item | Source | Remark |
 |---|---|---|
@@ -58,7 +76,7 @@ Status: draft, waiting for the checks
 3. Sections 6–10 are for d ≥ 3 only. For d = 2 the paper cites [I]; Remark (3) says which two places would have to be changed.
 4. Theorem 4.1 is needed only for p = p_c, because Sections 5–10 cover all p > p_c. It is stated for p ≤ p_c + κ, as in the source.
 
-## Points that a referee should check first
+## Points that a referee should check first (both audits did)
 
 1. Lemma 8.1, Steps 2–6: the two kinds of crossings, the pieces that cross the plate, the count (8.4); Lemma 8.2.
 2. Section 10.4, Steps 1–5, and Lemma 10.3 (new form).
@@ -76,14 +94,15 @@ If a check demands a change: Sections 4 and 6–10 are independent of each other
 
 ## Citations
 
-Compared with the source or with a second source: [GM, Theorem A] (text), [Ti, Lemma 2] (text), [BL, Theorem 3], [AFP, Proposition 3.38 and Theorem 3.59], [BBR] and [Ha] (abstract, Theorem 1.1), [DKNPS] (text). [Pe, Lemma 3.4] was opened only by the author of `audit_hostile_A3.md`; the paper does not depend on it. Not opened: [AB], [Me], [AV], [BK85], [EL], [ES] (named theorems, standard).
+Compared with the source or with a second source: [GM, Theorem A] (text), [Ti, Lemma 2] (text), [BL, Theorem 3], [AFP, Proposition 3.38 and Theorem 3.59], [BBR] and [Ha] (abstract, Theorem 1.1), [DKNPS] (text). [Pe, Lemma 3.4] was opened only by the author of `audit_hostile_A3.md`; the paper does not depend on it. Opened by the paper audits in addition: [EL], pp. 616–617; [Pe, Lemma 3.4]; [Ti, Lemma 2]; [Ce]; [BL, Theorem 3] is quoted word for word in two later papers. Not opened: [AB], [Me], [AV], [BK85], [ES] (named theorems, standard).
 
 ## Files
 
 | File | md5 |
 |---|---|
-| `main.tex` | 2afef38f39a6989bc49d7f5c14811037 |
-| `main.pdf` | 97d591c7ef354f6ad8e543eac0818ac9 (changes with every build) |
+| `main.tex` | ff562f55db38ce1b11ba957274898936 |
+| `main.pdf` | 12c2df4f3ea9d54d54d77c46f14eb063 |
+| `REVISIONS.md` | list of all changes since the draft |
 | `code/local_check.py` | 7743927ec9623a744545fcd17f6cff6a |
 | `targets/saw-maximal-paths-4/constructor_A2.md` | 715ce314a25120b5c0987390402833e8 |
 | `targets/saw-maximal-paths-4/constructor_A3.md` | 4c52391051dd5d65213fe21b9e245a00 |
@@ -95,6 +114,6 @@ Compared with the source or with a second source: [GM, Theorem A] (text), [Ti, L
 
 Build: three runs of `TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=nonstopmode main.tex`; no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed.
 
-## Places in the companion paper that are outdated if this paper is accepted (not changed here)
+## Places in the companion paper that are outdated now (not changed here)
 
 `paper/saw-maximal-paths-plane`: Section 1.2 ("The question (1.1) is open for d ≥ 3 and p_c ≤ p < 1") and items 1 and 2 of Section 1.6.
