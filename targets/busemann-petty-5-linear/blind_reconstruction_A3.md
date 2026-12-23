@@ -68,6 +68,8 @@ and I₀ = the part without y, z, s (now with (n−1)Σw_jρ^{a_j−1}D^{κ_j}),
 
 The a priori ranges are proved as in Section 4 of the report on part A2 (r ≤ 1 and (2.3) for c; w₀ ≤ R³ ≤ (R/r)³). The covering for n = 5: for a cell [c_a,c_b]×[v_a,v_b] each certificate contains an explicit interval of o (for a band: r_i²/A(c_a,v_a) ≤ o ≤ R_i²/B(c_b,v_b) and o ≥ w_l/v_a³; for a strip or the corner: o ≤ w_m/v_b³), and the union of these intervals contains all o ≥ 1 with r < 1. Files: `n5/` (certificates), `certs_n7.txt`, `near_n7.json`, `strips_n7.txt`, the same for n = 8; outputs `verify_n*.txt`, `cover_n*.txt`. The verification takes about 30 s (n = 5, three cores) and one to two minutes (n = 7, 8, two cores).
 
+*Additional tests* (evidence only). `test_direct.py` writes the integrand down without the elimination of y, z, s and without the other programs, and evaluates it at random admissible numbers: n = 5, 566 certificates, 17 961 triples (c,v₀,w₀), 449 024 points, largest value −2.8·10⁻⁴. The identity for the mean of I was tested for n = 4, …, 8 in part A2.
+
 md5: `n5/slabs_n5.txt` b1f41d85a2c8a6cf34f31b5e039592a4, `n5/bands_n5.txt` 5bc9bc4f1d6af1fd0f379ac21de07904, `n5/corner_n5_1.002_1.02.json` 895e2cca949682bc34b4237bb00a1093, `n5/strips_n5.txt` fd5e1629c6f0010a10c8fbfe2a94df68, `certs_n7.txt` 5d54cfc5b17928f7094a796449847590, `near_n7.json` 996eb3f9d638762bfa0d9e35adfe4085, `strips_n7.txt` b286db83d28bc59062416bcd1010d967, `certs_n8.txt` c3122f66794061410347070084a2585a, `near_n8.json` 95109b3e5c22353b3ef069e460381d69, `strips_n8.txt` cfb6f4756ce64aceb2935bc3185ca916.
 
 ## 5. Proof of Theorem 1′

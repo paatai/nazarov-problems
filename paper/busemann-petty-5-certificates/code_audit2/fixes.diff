@@ -1,5 +1,5 @@
 --- a/main.tex	2026-12-23 00:21:38.008540000 +0000
-+++ b/main.tex	2026-12-23 00:21:38.008540000 +0000
++++ b/main.tex	2026-12-23 00:24:24.180616752 +0000
 @@ -84,7 +84,7 @@
  \[
  \Delta\frac1\rho+\frac{n-1}\rho\ge0
@@ -27,6 +27,21 @@
  \end{proposition}
  
  \begin{proof}
+@@ -365,11 +365,11 @@
+ \]
+ $\mu_1(c)=\frac6{5(n-1)}(c-1)$ and $\mu_2(c)=c-1$. We choose first $\zeta$, then $N$, and then $\delta$.
+ 
+-\emph{Condition} (S). Let $M_l'$ be the matrix $M_l$ for $N=0$, and let $m_l=(n-1)\nu_l$. As $a\tran e=n-1$,
++\emph{Condition} (S). Let $M_l'$ be the matrix $M_l$ for $N=0$, and let $p_l=(n-1)\nu_l$. As $a\tran e=n-1$,
+ \[
+-a\tran M_l'\,a=\Bigl(1+2m_l+\frac9{10}m_l^2\Bigr)+\zeta\lambda_l\Bigl(\frac12+n\,m_l-\zeta m_l^2\Bigr).
++a\tran M_l'\,a=\Bigl(1+2p_l+\frac9{10}p_l^2\Bigr)+\zeta\lambda_l\Bigl(\frac12+n\,p_l-\zeta p_l^2\Bigr).
+ \]
+-For even $l\ge4$ we have $m_l\ge-|m_6|=-\frac{15}{(n+1)(n+3)}\ge-\frac58$. So the first bracket is at least $1-\frac54+\frac9{10}\cdot\frac{25}{64}=\frac{13}{128}$. Since $m_l\to0$ for $l\to\infty$, the second bracket is positive for all $l$ larger than a number that does not depend on $\zeta$. So $a\tran M_l'\,a>0$ for all even $l\ge4$ if $\zeta$ is small, and we fix such a $\zeta$. The matrix $T^1$ is positive definite and $\lambda_l^{-1}M_l'\to T^1$. Hence $M_l'$, and also $M_l=M_l'+NP$, is positive definite for all large $l$. For each of the remaining even $l\ge4$ the quadratic form of $M_l'$ is positive on the kernel $\R a$ of $P$, so $M_l$ is positive definite if $N$ is large. The subspaces of all $x\in\R^4$ with $x_1=0$ or with $x_0=0$ do not contain $a$, so $P$ is positive definite on them. Therefore the conditions for $l=2$ and for $T^0$ are also satisfied if $N$ is large.
++For even $l\ge4$ we have $p_l\ge-|p_6|=-\frac{15}{(n+1)(n+3)}\ge-\frac58$. So the first bracket is at least $1-\frac54+\frac9{10}\cdot\frac{25}{64}=\frac{13}{128}$. Since $p_l\to0$ for $l\to\infty$, the second bracket is positive for all $l$ larger than a number that does not depend on $\zeta$. So $a\tran M_l'\,a>0$ for all even $l\ge4$ if $\zeta$ is small, and we fix such a $\zeta$. The matrix $T^1$ is positive definite and $\lambda_l^{-1}M_l'\to T^1$. Hence $M_l'$, and also $M_l=M_l'+NP$, is positive definite for all large $l$. For each of the remaining even $l\ge4$ the quadratic form of $M_l'$ is positive on the kernel $\R a$ of $P$, so $M_l$ is positive definite if $N$ is large. The subspaces of all $x\in\R^4$ with $x_1=0$ or with $x_0=0$ do not contain $a$, so $P$ is positive definite on them. Therefore the conditions for $l=2$ and for $T^0$ are also satisfied if $N$ is large.
+ 
+ \emph{Condition} (P$'$). At $\rho=c=1$, $D=0$ we have $g=0$, $\dot g=a$, $b=1$ and $Pa=0$. Hence
+ \[
 @@ -435,21 +435,21 @@
  There is no such solution, and the cell is called empty, in each of the following cases:
  \begin{enumerate}

@@ -1,0 +1,3 @@
+n = 10: ranges c < 1.48, w0 < 5.8: (True, 1.7913488736755285)
+q >= 1/2 on all slabs: True
+items {'near': 4, 'slab': 0, 'band': 249} cells 1255 uncovered 0 [] 11 s

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit of addition Q to N148 (largest level sets for all Bernstein classes)
 
-22 December 2026. Started 15:59 PT, first version 16:10 PT; Sections 1–7 final at 16:11 PT (md5 of that state: 8b7171ef882168b9155dd6e7d868ff44), before any part of the blind reconstruction of Q was read; Section 8 and the final version 16:14 PT.
+22 December 2026. Started 15:59 PT, first version 16:10 PT; Sections 1–7 final at 16:11 PT (md5 of that state: 8b7171ef882168b9155dd6e7d868ff44), before any part of the blind reconstruction of Q was read; Section 8 and the final version 16:24 PT.
 *Audited text:* `catalog/recheck/panel_7.md` (md5 86558cdda4821601bc3c382e693ec664), Appendix "addition Q", and the use that its section "N148, second vote" makes of it. Compared with the last section of `catalog/recheck/panel_9.md` (md5 e74c442ee8aae5a90a1cc4e4e900b3ae). Own code: `code_audit_Q/`. **The text to print is in Section 8.5; it replaces the text in Section 7.**
 
 **Disclosures.** (1) I am not a neutral reader of Q3. My own panel report (15:58 PT) contains the case n_{j+1}/n_j → ∞ of Q3 with a proof, found before I saw the other two. (2) For the panel I had read `blind_statements_S.md` and `blind_reconstruction_S.md` (S1–S3). I have not opened `blind_statements_Q.md`. (3) On request of the coordinator I read Sections 4.2–4.4 of `blind_reconstruction_Q.md` after Sections 1–7 were final; to find them I saw the beginnings of the heading lines of its Sections 4 and 5. Nothing in Sections 1–7 was changed afterwards.

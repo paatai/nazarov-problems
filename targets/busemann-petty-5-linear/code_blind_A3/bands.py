@@ -2,7 +2,7 @@
 # Coordinates (c,v,o), v=v0, o=w0/v0^3>=1.  For fixed (c,v): r^2=o*A(c,v), R^2=o*B(c,v); A and B increase in c and in v (Section 3 of the report).
 # Items: near [c1,c2,wm] (all v, w0<=wm), slab [c1,c2,v1,v2,o1,o2], band [c1,c2,r,R] with wl (all v0>=1, w0>=wl, r(c,v0,w0)>=r, R(c,v0,w0)<=R).
 #   python3 bands.py search n dir processes '{"c":[c0,c1],"dc":0.02,"f":1.08,"sets":[[-10,30],[-8,12]]}'    greedy filling of the gaps; every band is stored only after its rigorous verification
-#   python3 bands.py cover n dir cmax wmax                                                                 exact check of the covering
+#   python3 bands.py cover n dir cmax wmax [nochord]                                                       exact check of the covering
 #   python3 bands.py verify n dir processes                                                                rigorous verification of all stored certificates
 import sys, os, json, copy, time, glob
 os.environ.setdefault('OMP_NUM_THREADS','1')
@@ -10,7 +10,7 @@ from multiprocessing import Pool
 from fractions import Fraction as Fr
 from functools import lru_cache
 import verify3 as V3
-V=V3.V; TOL=Fr(1,10**9)
+V=V3.V; TOL=Fr(1,10**9); CHORD=not 'nochord' in sys.argv      # nochord: the covering is checked without the moment inequality for w0
 @lru_cache(maxsize=None)
 def Alo(n,c,v): return v*v/((n+2)*V.Tmax_up(n,V.qstar(n)[0]*c/v))          # lower bound for r^2/o on [c,..)x[v,..)
 @lru_cache(maxsize=None)
@@ -38,7 +38,8 @@ def ointervals(n,It,ca,cb,va,vb):
 def gaps(n,It,ca,cb,va,vb,wmax):
     """uncovered o-intervals over the cell"""
     if va>cb**n or va>=2*V.qstar(n)[1]*cb or vb<V.qstar(n)[0]*ca/V.gmax(n): return []
-    end=min(1/Alo(n,ca,va),Fr(wmax)/va**3,chord(n,ca,cb,va,vb)); x=Fr(1); G=[]
+    end=min(1/Alo(n,ca,va),Fr(wmax)/va**3); x=Fr(1); G=[]
+    if CHORD: end=min(end,chord(n,ca,cb,va,vb))
     if end<=1: return []
     for a,b in ointervals(n,It,ca,cb,va,vb):
         if a>x: G.append((x,min(a,end)))

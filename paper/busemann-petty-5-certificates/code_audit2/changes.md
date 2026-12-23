@@ -219,3 +219,55 @@ new:
 ```
 The results are inequalities for means over the sphere that hold for every convex body with the origin in its interior (Proposition~\ref{prop:conv});
 ```
+
+## m8a
+
+Proof of Proposition 4.3. The letter m is used twice: m_1 = 1 is the exponent in the triple (d_1,m_1,zeta_1), and m_l = (n-1) nu_l. New name p_l for the second one.
+
+old:
+```
+and let $m_l=(n-1)\nu_l$. As $a\tran e=n-1$,
+```
+new:
+```
+and let $p_l=(n-1)\nu_l$. As $a\tran e=n-1$,
+```
+
+## m8b
+
+Same.
+
+old:
+```
+a\tran M_l'\,a=\Bigl(1+2m_l+\frac9{10}m_l^2\Bigr)+\zeta\lambda_l\Bigl(\frac12+n\,m_l-\zeta m_l^2\Bigr).
+```
+new:
+```
+a\tran M_l'\,a=\Bigl(1+2p_l+\frac9{10}p_l^2\Bigr)+\zeta\lambda_l\Bigl(\frac12+n\,p_l-\zeta p_l^2\Bigr).
+```
+
+## m8c
+
+Same.
+
+old:
+```
+For even $l\ge4$ we have $m_l\ge-|m_6|=-\frac{15}{(n+1)(n+3)}\ge-\frac58$.
+```
+new:
+```
+For even $l\ge4$ we have $p_l\ge-|p_6|=-\frac{15}{(n+1)(n+3)}\ge-\frac58$.
+```
+
+## m8d
+
+Same.
+
+old:
+```
+Since $m_l\to0$ for $l\to\infty$, the second bracket
+```
+new:
+```
+Since $p_l\to0$ for $l\to\infty$, the second bracket
+```
