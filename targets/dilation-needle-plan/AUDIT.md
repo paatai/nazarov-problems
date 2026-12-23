@@ -67,3 +67,5 @@ Three further readers gave an opinion on the status word (`catalog/recheck/panel
 
 ## Recorded
 Sheet N105: Theorem 1, the uniqueness, and the new head line; the former item (d) is replaced by Theorem 1. **Not on the sheet:** Theorem 4 (one check only). Outdated in the paper, not changed: `paper/dilation-transport/main.tex`, lines 163, 865, 867 (the restriction to smooth densities with a finite first moment) and 1232 (Problem 11.1: in the literal sense answered; its part (b) stays open).
+
+**Note (22 December 2026, 22:13 PT).** The remark "outdated in the paper, not changed" is settled: `paper/dilation-transport`, version 4 (final, 22 December 2026, 07:55 PT), contains the results of this target as Theorem 1.7, Corollary 1.8 and Proposition 11.5 and asks again for a proof without needles. The problem numbers above belong to version 3.

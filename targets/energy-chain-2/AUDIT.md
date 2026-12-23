@@ -38,3 +38,5 @@ Section 8 of `audit_hostile_A.md` proves more: with B = ½Σ(−½)^k u_k + Σ2^
 The value 100, or any explicit bound of moderate size. The constants of both proofs are astronomically large; simulations never exceeded about 1.45.
 
 Recorded on the sheet N235 (solved) at 05:34 PT. Paper: `paper/energy-chain` (version 1 has the explicit bounds and calls the question open; version 2, final since 22 December 2026, 07:04 PT, contains the proof of the uniform bound).
+
+**Note (22 December 2026, 22:13 PT).** The addition in Section 8 of `audit_hostile_A.md` has been checked since: the second auditor of `paper/energy-chain`, version 2, read the lemma completely and wrote it up as Proposition 4 and Lemma 10.1 of the paper (energy of n sites at most n + Cn^{99/100}). The text of that section has had no further reader, and Theorem 1 does not depend on it.
