@@ -8,6 +8,8 @@ Where things are: log in PROGRESS.md, section "Third run"; second literature swe
 (rules `catalog/recheck/INSTRUCTIONS_second_check.md`); constructors work by `targets/EIGHTEENTH_PASS_BRIEF.md`. Each target folder has `constructor_A.md`, `MAIN_READY.txt`, `blind_statements_A.md`, `blind_reconstruction_A.md`, `audit_hostile_A.md`,
 and `AUDIT.md` once both checks have passed.
 
+After the final report (sent at 18:59 PT on 2026-12-22) only a clean-up was done: missing credits and dated notes in 25 of our own papers and 15 sheets, no change of a status, count, theorem or proof; list in `catalog/recheck/LOG.md`, entry of 19:41 PT. `paper.pdf` now has 4299 pages. The run is over; no work is pending.
+
 Snapshot 2026-12-22 18:42 PT (237 problems: 97 solved here (81 solved, 16 disproved), 62 partial, 78 solved in the literature, 0 open):
 - Solved here in this run: N023, N026, N029, N049, N056, N064, N067, N068, N076, N078, N080, N087, N094, N095, N114, N118, N125, N139, N144, N145, N147, N150, N151, N157, N159, N160, N161, N180, N183, N186, N187, N196, N210, N214, N215, N219, N235.
   Disproved here in this run: N092, N099, N109, N115, N116, N127, N181, N188.
