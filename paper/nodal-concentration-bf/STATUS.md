@@ -1,3 +1,11 @@
+## Version 1.1 (20:49 PT, 22 December 2026): three questions of the paper have been answered since, and one claim of novelty was too broad; the paper stays FINAL
+
+The abstract, Section 1.4, two places of Section 1.5, the text after Problem 1.4, Section 7.3 and the list of open problems now say what has been proved since this paper was written: Lemma U and with it the upper tail for the Bargmann–Fock field, and the second part of the question of Nazarov and Sodin (ensembles on compact manifolds). Problem N095 is solved; see the sheet. **Credit, narrowed:** Theorem 1.1 is new only if the covariance is not compactly supported. For compactly supported covariances it follows from the block argument of Rivera–Vanneuville and Beliaev–Muirhead–Rivera; the lower tail also follows from the lower-deviation half of the argument of Nazarov and Sodin (2009), see sheet N095, item (16). The lines below that call N095 partial, or Lemma U, the upper tail or Problem 1.4 open, are history.
+No theorem, proof or number of a statement changed. The author line is unchanged. The version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+Acknowledgments: standard acknowledgment sentence.
+15 pages. `main.tex` md5 `094ffdf8b0c0621ed9de67e99f02ee57`, `main.pdf` md5 `1278d83da51339a1485bd93719e99622`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here.
+The version before: `main.tex` md5 `87725a17d170ddbcd372f846861b5e12`, `main.pdf` md5 `0cc476fdccb2345778677839826a2078`; its record follows.
+
 # Status — paper/nodal-concentration-bf
 
 - Target: nodal-concentration-bf (catalogue P100-Q3, problem N095): Nazarov–Sodin, exponential concentration of the number of

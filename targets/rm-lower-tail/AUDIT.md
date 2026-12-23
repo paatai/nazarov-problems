@@ -154,5 +154,6 @@ independently, with T7 new as far as we can tell and the same finite-range cavea
 
 **For the final rebuild:** the final paper `paper/nodal-concentration-bf/main.tex` says "As far as we can tell, Theorem 1.1 is
 new" with no finite-range caveat. The sheet now carries the caveat; the paper sentence is flagged.
+(Added on 22 December 2026, 20:50 PT: done in version 1.1 of the paper. The next line is history too: N095 is solved.)
 
 N095 stays half (partial). Target closed.
