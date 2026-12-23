@@ -1,3 +1,11 @@
+## Version 2.2 (20:49 PT, 22 December 2026): what has been proved since about a function φ given before F; the paper stays FINAL
+
+If φ is a positive solution given before F, then no choice of the homeomorphism h gives a bi-Lipschitz bound independent of F (sheet N082, Part A). The double logarithm of Nazarov, Polterovich and Sodin is not necessary: it has been removed without a map h (`paper/local-asymmetry-sharp`). Two dated additions say so: at the end of the discussion of the question in Section 1, and after the first problem of Section 9. The question for φ that may depend on F stays open, as the abstract says. The abstract was shortened, because it was longer than the limit of 1920 characters, and the text block is 0.1 inch longer, so that the paper still has 20 pages.
+No theorem, proof or number of a statement changed. The author line is unchanged. The first page carries no version line. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.2".
+Acknowledgments: standard acknowledgment sentence.
+20 pages. `main.tex` md5 `e5a8cbc7de9bd6b0c4390576bceb5e7f`, `main.pdf` md5 `15bbf5d244c7049abc343c46d8b0b1a0`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here.
+The version before: `main.tex` md5 `87a61de3e0df339dd66791d991835510`, `main.pdf` md5 `3562a43efac7ce67dd0cebe8ba08a6dc`; its record follows.
+
 ## Version 2.1 (2026-12-21 23:08 PT; the name of the theorem of [LMNN])
 
 **Version 2.1 (one phrase).** "The proof of the Landis conjecture in the plane" now reads "the proof of the weak form of Landis' conjecture for real potentials in the plane", because the exponential form is false (sheet N097). No theorem, proof or number changed. Exact old and new text: `REVISIONS.md`, section "Version 2.1".
