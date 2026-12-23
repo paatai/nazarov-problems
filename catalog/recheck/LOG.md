@@ -1502,3 +1502,13 @@ After the end of the run. No new result; no status of a problem and no count of 
 - **N139, paper `coefficient-problem-u`, version 1.1** (18 pages), and the sheet: a dated note. By the later paper `coefficient-problem-banach` the two general questions of Nazarov and the question on spaces with an arbitrary finite cost have positive answers up to a power of the logarithm; the questions themselves stay open. The sheets N141 and N142 name the new version. The new sentences were written by the coordinator and were not read by the paper auditors.
 - **N130, `targets/distributional-uncertainty-2/AUDIT.md`:** the record said that the constant for N134 needs a second check. That check is `paper/distributional-uncertainty-tail` (two paper audits). Dated remark.
 - **README and REPORT:** square brackets in the text of links were printed as round ones, for example "multipliers in (-1,1)" for [-1,1] in the title of the paper on N026. Corrected in `scripts/build_index.py`.
+
+## Citations and credits in four papers, and two corrections of records (22 December 2026, 21:23 PT)
+
+After the end of the run. No new result; no status and no count changed; no theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors; old and new text in the `REVISIONS.md` of each paper.
+
+- **N078, N077:** `gef-deviations` 2.6 and `tsirelson-moderate` 1.3 cite `paper/gef-linear-statistics` (complete proofs) in place of the problem sheet N078. The text had been prepared by the author of that paper; the theorem numbers were compared with its final version. Both sheets name the new versions.
+- **N037, N041, N045, N050, N056:** `riesz-square-function` has three credits that the second paper audit had proposed as optional (Bachoc and Vallentin 2008; Bilyk, Ferizović, Glazyrin, Matzke, Park and Vlasiuk 2022; Tolsa, arXiv:2509.26547).
+- **N116:** `barker-larman-counterexample` names the theorem of Gorkavyy and Kalinin (2015) on convex polygons in the hyperbolic plane.
+- **N052, `targets/reflectionless-square-function/AUDIT.md`:** the blind reader corrected two statements about his own work (when he compared three quoted lemmas with the source, and when he searched the literature). No proof and no verdict changes.
+- **N058, `targets/square-function-sio-direct/AUDIT.md`:** an erratum that says that nothing is proved for s > 1 is outdated since Part 2.
