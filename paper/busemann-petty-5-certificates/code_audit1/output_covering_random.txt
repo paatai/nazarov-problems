@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 n =  5: c <= 1.5062, 400000 random points, 45775 not excluded by the a priori bounds and (E2), 0 of them without a certificate; elements of C_n that occur: 147 of 150
 n =  6: c <= 1.5864, 400000 random points, 42780 not excluded by the a priori bounds and (E2), 0 of them without a certificate; elements of C_n that occur: 121 of 124
 n =  7: c <= 1.6554, 400000 random points, 40504 not excluded by the a priori bounds and (E2), 0 of them without a certificate; elements of C_n that occur: 149 of 152

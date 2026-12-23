@@ -214,3 +214,23 @@ companion paper, version~2.1, 2026
 24. `anc/run_all.sh`, comment in line 4 (audit 1, MINOR 4; audit 2, m11)
    - Old: `Every output file must end with "VERIFIED".`
    - New: `The three lines printed at the end must begin with "VERIFIED".`
+25. Subsection "What remains open", first sentence (credit, added on 22 December 2026, 16:48 PT, after the merge)
+   - Old:
+```
+For $k\ge3$ Rusu's conjecture is known, as far as we know, only for bodies close to the ball \cite[Theorem~1]{CSP}.
+```
+   - New:
+```
+For $k\ge3$ Rusu's conjecture is known, as far as we know, only for bodies close to the ball \cite[Theorem~1]{CSP} and for convex bodies of revolution, the latter by a research draft that is not refereed and that we have not checked \cite{Vaz26}.
+```
+26. Bibliography, new entry [Vaz26] (same time)
+   - Old:
+```
+\bibitem[Yas10]{Yas10}
+```
+   - New:
+```
+\bibitem[Vaz26]{Vaz26} A.~V\'azquez Velasco, \emph{Global recovery of rough convex bodies of revolution from central-section surface areas}, research draft (not refereed; automated assistance disclosed by the author), 19~December 2026, 09:42~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/commit/b0d88d238d}.
+
+\bibitem[Yas10]{Yas10}
+```

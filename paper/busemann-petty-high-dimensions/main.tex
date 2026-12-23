@@ -33,6 +33,10 @@
 \DeclareMathOperator{\SL}{SL}
 \DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\Id}{Id}
+% State of the two problems for general bodies (22 December 2026); used in the abstract and in Sections 1.3 and 1.5.
+\newcommand{\settledfive}{5\le n\le12}
+\newcommand{\openfive}{n=3,4\text{ and }13\le n<n_0}
+\newcommand{\openeight}{7\le n<n_0}
 
 \begin{document}
 
@@ -43,7 +47,7 @@
 \keywords{Busemann--Petty problems, characterization of ellipsoids, central sections, intersection body, surface area measure, volume product, log-concave measures, spherical harmonics}
 
 \begin{abstract}
-Let $K\subset\R^n$ be an origin-symmetric convex body. The fifth problem of Busemann and Petty (1956) asks whether $K$ must be an ellipsoid if $h_K(u)\,|K\cap u^\perp|$ does not depend on the unit vector $u$, where $h_K$ is the support function. The eighth problem asks the same if the Gauss curvature of the boundary at the points with outer normal $u$ is proportional to $|K\cap u^\perp|^{-(n+1)}$. We prove that both answers are positive if $n\ge n_0$, where $n_0$ is an absolute constant, which we do not compute. No smoothness of $K$ is assumed, and no closeness to an ellipsoid. Both results are contained in one inequality: if $n\ge n_0$, then for every origin-symmetric convex body $K\subset\R^n$ with intersection body $IK$ the logarithmic deficit of $IK$ in the Blaschke--Santal\'o inequality is at most $C(\log n)^3/n$ times the logarithmic deficit of $K$ and the polar body $(IK)^\circ$ in Minkowski's first inequality. We also prove that $|IK|\,|(IK)^\circ|\ge(1-C(\log n)^2/n)\,\kappa_n^2$ for every origin-symmetric convex body $K\subset\R^n$, where $\kappa_n$ is the volume of the Euclidean unit ball. So in high dimensions the volume product of the intersection body of a convex body is always almost maximal. The proofs use Klartag's isoperimetric inequality for log-concave measures and a coupling that is given by a transport map. The fifth problem remains open for $3\le n<n_0$, and the eighth problem for $6\le n<n_0$.
+Let $K\subset\R^n$ be an origin-symmetric convex body. The fifth problem of Busemann and Petty (1956) asks whether $K$ must be an ellipsoid if $h_K(u)\,|K\cap u^\perp|$ does not depend on the unit vector $u$, where $h_K$ is the support function. The eighth problem asks the same if the Gauss curvature of the boundary at the points with outer normal $u$ is proportional to $|K\cap u^\perp|^{-(n+1)}$. We prove that both answers are positive if $n\ge n_0$, where $n_0$ is an absolute constant, which we do not compute. No smoothness of $K$ is assumed, and no closeness to an ellipsoid. Both results are contained in one inequality: if $n\ge n_0$, then for every origin-symmetric convex body $K\subset\R^n$ with intersection body $IK$ the logarithmic deficit of $IK$ in the Blaschke--Santal\'o inequality is at most $C(\log n)^3/n$ times the logarithmic deficit of $K$ and the polar body $(IK)^\circ$ in Minkowski's first inequality. We also prove that $|IK|\,|(IK)^\circ|\ge(1-C(\log n)^2/n)\,\kappa_n^2$ for every origin-symmetric convex body $K\subset\R^n$, where $\kappa_n$ is the volume of the Euclidean unit ball. So in high dimensions the volume product of the intersection body of a convex body is always almost maximal. The proofs use Klartag's isoperimetric inequality for log-concave measures and a coupling that is given by a transport map. That both answers are positive for large $n$ was stated before, with proposed proofs, in unrefereed texts of A.~V\'azquez (14~December 2026); our proofs were found independently. The fifth problem remains open for $\openfive$, and the eighth problem for $\openeight$.
 \end{abstract}
 
 \maketitle
@@ -116,8 +120,10 @@ If $K$ satisfies \eqref{P5}, then $K$ is a dilate of $(IK)^\circ$, so the right 
 By Theorem~\ref{thm:vp} this gives new information only if $\log(C_2/C_1)$ is smaller than a constant times $(n\log n)^{-1}$. The factor in Theorem~\ref{thm:ineq} cannot be of smaller order than $n^{-2}$; see Remark~\ref{rem:order}.
 
 \subsection{What was known}\label{ss:known}
-\emph{The two problems.} In the plane the answer to Problem~5 is negative: the bodies that are bounded by Radon curves satisfy \eqref{P5}, and they need not be ellipses \cite{Day47}. The answer to Problem~8 is positive in the plane; this was stated in \cite{BP56,Pet55}, and a proof is in \cite[Theorem~6.2]{BMS19}. For every $n\ge3$, Alfonseca, Nazarov, Ryabogin and Yaskin \cite{ANRY21} proved that a solution of \eqref{P5} or of \eqref{P8} is an ellipsoid if it is sufficiently close to the Euclidean ball in the Banach--Mazur distance; how close it has to be depends on $n$ and is not computed there. An explicit neighbourhood is given for Problem~5 in \cite[item~(xiii)]{N112} and for Problem~8 in \cite[item~(iii)]{N113}. See also the survey \cite{ANRY23}. Solutions of \eqref{P5} or \eqref{P8} that are invariant under $O(p)\times O(q)$ with $p+q=n\ge3$, in particular bodies of revolution, are ellipsoids \cite{Iv2}.
-For $n=3$ and $n=4$ the answer to Problem~8 is positive for all bodies \cite{Iv3}, and for $n=5$ as well \cite{N113}; the proofs for $n=4$ and $n=5$ are computer-assisted. Unrefereed notes \cite{OMN26} contain further partial results on Problem~5: on the regularity of solutions, on solutions that are $\ell_p$-sums, and on solutions for which $A_K$ is a finite sum of spherical harmonics (they are balls, for every $n\ge3$). We found no result on either problem for general bodies in high dimensions.
+\emph{The two problems.} In the plane the answer to Problem~5 is negative: the bodies that are bounded by Radon curves satisfy \eqref{P5}, and they need not be ellipses \cite{Day47}. The answer to Problem~8 is positive in the plane; this was stated in \cite{BP56,Pet55}, and a proof is in \cite[Theorem~6.2]{BMS19}. For every $n\ge3$, Alfonseca, Nazarov, Ryabogin and Yaskin \cite{ANRY21} proved that a solution of \eqref{P5} or of \eqref{P8} is an ellipsoid if it is sufficiently close to the Euclidean ball in the Banach--Mazur distance; how close it has to be depends on $n$ and is not computed there. An explicit neighbourhood is given for Problem~5 in \cite[item~(xiii)]{N112} and for Problem~8 in \cite[item~(iii)]{N113}. See also the survey \cite{ANRY23}. Solutions of \eqref{P5} or \eqref{P8} that are invariant under $O(p)\times O(q)$ with $p+q=n\ge3$, in particular bodies of revolution, are ellipsoids \cite{Vaz2,Vaz4,Iv2}; the texts \cite{Vaz2,Vaz4} also treat products of more than two groups $O(d_i)$ if at most two of the numbers $d_i$ are less than~$3$.
+For all bodies the answer to Problem~8 is positive for $n=3$ and $n=4$ \cite{Iv3} and for $n=5$ and $n=6$ \cite{Iv4}, and the answer to Problem~5 is positive for $\settledfive$ \cite{Iv5}; these proofs are computer-assisted, except the one for $n=3$. Unrefereed notes \cite{OMN26} contain further partial results on Problem~5: on the regularity of solutions, on solutions that are $\ell_p$-sums, and on solutions for which $A_K$ is a finite sum of spherical harmonics (they are balls, for every $n\ge3$).
+
+\emph{Earlier texts on high dimensions.} That both problems have a positive answer for all sufficiently large $n$ was first stated, with proposed proofs, by V\'azquez on 14~December 2026: \cite{Vaz1} for Problem~5 and \cite{Vaz3} for Problem~8. A third text of the same day \cite{Vaz5} states Theorem~\ref{thm:vp} with the larger error term $Cn^{-1/16}\log n$. We learned of these texts after the present paper had been completed; our proofs were found independently, eight days later. The texts of V\'azquez are unrefereed, and we have not checked them.
 
 \emph{Related equations and operators.} Milman, Shabelman and Yehudayoff \cite{MSY25} proved that for $n\ge3$ the equation $I^2K=cK$ is satisfied only by centred ellipsoids; for other operators of this kind see Lin and Xiong \cite{LX25} and Lin and Tang \cite{LT26}. These equations involve only the radial function. About Problem~5 they write: ``We do not see how to extend our results in this direction'' \cite[Section~9.2]{MSY25}. Fish, Nazarov, Ryabogin and Zvavitch \cite{FNRZ11} proved that the bodies $I^mK$ converge to the ball in the Banach--Mazur distance if $K$ is close to the ball. The use of a position in which certain harmonics of degree $2$ vanish is from \cite{FNRZ11} and \cite{ANRY21}. Local theorems of a similar kind are known for projection bodies (Saroglou and Zvavitch \cite{SZ17}) and for centroid bodies (Reuter \cite{Reu26}).
 
@@ -127,7 +133,7 @@ For $n=3$ and $n=4$ the answer to Problem~8 is positive for all bodies \cite{Iv3
 
 \emph{Transport maps.} It is well known that Minkowski's inequality and its stability can be proved with transport maps, see Figalli, Maggi and Pratelli \cite{FMP10}; for a recent sharp stability estimate see Liu, Xiong and Yang \cite{LXY26}. Eldan and Klartag \cite{EK14} combined transport maps with spectral estimates for log-concave measures in high dimensions. Lemma~\ref{lem:coupling} is in the spirit of these papers.
 
-Theorems~\ref{thm:p5}--\ref{thm:ineq} are new as far as we can tell.
+As far as we can tell, Theorem~\ref{thm:ineq} and the error term in Theorem~\ref{thm:vp} are new.
 
 \subsection{Ideas of the proofs}\label{ss:ideas}
 Let $\rho_K$ be the radial function of $K$, let $r$ be the function $\rho_K^{n-1}$ divided by its mean over the sphere, and let $G=\cR r$, where $\cR f(u)$ is the mean of $f$ over the great sphere $\sph\cap u^\perp$. So $A_K$ is a constant times $G$. On the spherical harmonics of even degree $k$ the operator $\cR$ is the multiplication by a number of the order $n^{-k/2}$. All integrals over the sphere are taken with respect to the normalized measure.
@@ -145,7 +151,7 @@ The function $r$ can be very far from a constant. But $\cE$ is a double integral
 \emph{The general inequality.} For an arbitrary body $K$ we compare $r$ with the corresponding function of $M$. The transport proof of Minkowski's inequality and Klartag's theorem give a coupling of the uniform distributions on $K$ and on the dilate of $M$ with the same volume, in which the two random points are close to each other: the mean square of their distance, truncated at $1$, is at most $C\,\cD(K,M)\log n$. We insert this in the double integral for $\cE$. For the difference of the two functions it becomes a mean of second differences for two independent copies of the coupling, and so it is bounded by a small multiple of $\cD(K,M)$.
 
 \subsection{What remains open}\label{ss:open}
-Problem~5 is open for $3\le n<n_0$, and Problem~8 is open for $6\le n<n_0$, except for bodies that are close to an ellipsoid and for bodies with the symmetries mentioned above. It would be interesting to find a proof that gives a reasonable value of $n_0$. In principle all steps of our proofs are effective, but the constants are large. We do not know the right order of the factor in Theorem~\ref{thm:ineq}. The inequality \eqref{eq:S} is open for bodies that are not close to an ellipsoid in the sense of \cite{Iv3}; for large $n$ only those among them are left whose volume product is almost maximal.
+Problem~5 is open for $\openfive$, and Problem~8 is open for $\openeight$, except for bodies that are close to an ellipsoid and for bodies with the symmetries mentioned above. It would be interesting to find a proof that gives a reasonable value of $n_0$. In principle all steps of our proofs are effective, but the constants are large. We do not know the right order of the factor in Theorem~\ref{thm:ineq}. The inequality \eqref{eq:S} is open for bodies that are not close to an ellipsoid in the sense of \cite{Iv3}; for large $n$ only those among them are left whose volume product is almost maximal.
 
 \subsection{Organization}
 Section~\ref{s:prel} contains notation and tools. In Section~\ref{s:pos} we choose the position, and in Section~\ref{s:sec} we prove \eqref{eq:main}. Section~\ref{s:energy} contains the energy inequality and the proof of Theorem~\ref{thm:vp}. Theorem~\ref{thm:p5} is proved in Section~\ref{s:p5}, and Theorems~\ref{thm:ineq} and~\ref{thm:p8} in Section~\ref{s:p8}. Section~\ref{s:nec} contains a necessary condition for the solutions of \eqref{P5} in every dimension $n\ge3$.
@@ -783,6 +789,10 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[Iv3]{Iv3} Curated by Paata Ivanisvili, \emph{The eighth Busemann--Petty problem in dimensions three and four}, companion preprint, 2026.
 
+\bibitem[Iv4]{Iv4} Curated by Paata Ivanisvili, \emph{The eighth Busemann--Petty problem in dimensions five and six}, companion preprint, 2026.
+
+\bibitem[Iv5]{Iv5} Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem in dimensions five to twelve}, companion preprint, 2026.
+
 \bibitem[Kla07]{Kla07} B.~Klartag, \emph{A central limit theorem for convex sets}, Invent. Math. \textbf{168} (2007), no.~1, 91--131, \href{https://doi.org/10.1007/s00222-006-0028-8}{doi:10.1007/s00222-006-0028-8}; arXiv:math/0605014.
 
 \bibitem[Kla23]{Kla23} B.~Klartag, \emph{Logarithmic bounds for isoperimetry and slices of convex sets}, Ars Inveniendi Analytica (2023), Paper No.~4, \href{https://doi.org/10.15781/jsjy-0b06}{doi:10.15781/jsjy-0b06}; arXiv:2303.14938.
@@ -807,7 +817,7 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[N112]{N112} Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem}, problem sheet N112 (with outlines of the proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
 
-\bibitem[N113]{N113} Curated by Paata Ivanisvili, \emph{The eighth Busemann--Petty problem}, problem sheet N113 (with an outline of the proof for $n=5$) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+\bibitem[N113]{N113} Curated by Paata Ivanisvili, \emph{The eighth Busemann--Petty problem}, problem sheet N113 (with outlines of the proofs for $n=5$ and $n=6$) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
 
 \bibitem[OMN26]{OMN26} \emph{Open mathematics notes}, unrefereed notes in a public repository, December 2026, \url{https://github.com/Destopirow/open-math-notes}, folders \texttt{busemann-petty-fifth-*} and \texttt{bp5-complex-polarity-rigidity}.
 
@@ -820,6 +830,16 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem[Sch14]{Sch14} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, second expanded edition, Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014, \href{https://doi.org/10.1017/CBO9781139003858}{doi:10.1017/CBO9781139003858}.
 
 \bibitem[SZ26]{SZ26} Z.~Song and X.~Zhang, \emph{An $O(1)$ bound for the KLS constant}, unrefereed preprint, arXiv:2610.01447 (2026).
+
+\bibitem[Vaz1]{Vaz1} A.~V\'azquez, \emph{The fifth Busemann--Petty problem in sufficiently large dimension}, unrefereed public text, 14~December 2026, repository \url{https://github.com/aadrianvv/kiwi-math-slopdrop}, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/b856d444f63c80e6bfdd53bf218a2c0fa814e78d/research/busemann-petty-fifth/HIGH.md}{commit b856d444f}.
+
+\bibitem[Vaz2]{Vaz2} A.~V\'azquez, \emph{The fifth Busemann--Petty problem for two orthogonal blocks} and \emph{The fifth Busemann--Petty problem with many orthogonal blocks}, unrefereed public texts, 14~December 2026, same repository, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/d39f729cd70b771c36449b9f4e0cc835c5d0fbb6/research/busemann-petty-fifth-two-blocks/PROOF.md}{commit d39f729cd} and \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/d24e990543aa0d107d8629f7b95373f836561aa6/research/busemann-petty-fifth-two-blocks/MANY-BLOCKS.md}{commit d24e99054}.
+
+\bibitem[Vaz3]{Vaz3} A.~V\'azquez, \emph{The eighth Busemann--Petty problem in sufficiently large dimension}, unrefereed public text, 14~December 2026, same repository, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/1c738215a398a22b2143d136022be0b91ca1c473/research/busemann-petty-eighth/HIGH.md}{commit 1c738215a}.
+
+\bibitem[Vaz4]{Vaz4} A.~V\'azquez, \emph{The eighth Busemann--Petty problem with orthogonal block symmetry}, unrefereed public text, 14~December 2026, same repository, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/41c167b863f60c202e6ef7c2ef9843332005bff9/research/busemann-petty-fifth-two-blocks/EIGHTH.md}{commit 41c167b86}.
+
+\bibitem[Vaz5]{Vaz5} A.~V\'azquez, \emph{The full section moment in high dimension}, unrefereed public text, 14~December 2026, same repository, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/294d946f14f4b09f99a4cd665b974b819d4aad85/research/busemann-petty-second/GENERAL.md}{commit 294d946f1}.
 
 \end{thebibliography}
 \endgroup

@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 n = 6, element 0 ((P')), unchanged: ('accepted', 'accepted')
    R replaced by 1.06 R, r by r/1.06: ('rejected', 'rejected')
    c_2 replaced by c_2 + 0.1: ('rejected', 'rejected')

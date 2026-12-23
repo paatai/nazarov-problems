@@ -21,6 +21,10 @@
 \newcommand{\la}{\langle}
 \newcommand{\ra}{\rangle}
 \DeclareMathOperator{\spn}{span}
+% State of the two problems for general bodies (22 December 2026); used in the abstract and in the section on what stays open.
+\newcommand{\settledfive}{5\le n\le12}
+\newcommand{\openfive}{n=3,4\text{ and }13\le n<n_0}
+\newcommand{\openeight}{7\le n<n_0}
 
 \begin{document}
 
@@ -31,7 +35,7 @@
 \keywords{Busemann--Petty problems, intersection body, projection body, curvature function, body of revolution, characterization of ellipsoids}
 
 \begin{abstract}
-In 1956 Busemann and Petty asked whether an origin-symmetric convex body $K\subset\R^n$, $n\ge3$, must be an ellipsoid if the product of its support function $h_K(\theta)$ and the volume of the section $K\cap\theta^\perp$ is constant (Problem~5), or if its curvature function is proportional to the $(n+1)$-st power of this volume (Problem~8). We prove that the answer to both questions is positive for bodies of revolution in every dimension $n\ge3$, and more generally for convex bodies in $\R^p\times\R^q$, $p+q=n\ge3$, that are invariant under $O(p)\times O(q)$. No smoothness is assumed; in Problem~8 the curvature function is the density of the surface area measure. By the same method we show that for $n\ge3$ the convex bodies of revolution with $\Pi^2K=cK$, where $\Pi$ is the projection body operator, are exactly the centred ellipsoids of revolution and the centred circular cylinders. The proofs use the ellipsoids with the symmetries of $K$ that are tangent to $K$ at its boundary points. The equations are invariant under the linear maps that stretch one factor of $\R^p\times\R^q$, so the supremum of the squared axis ratios of these ellipsoids can be normalized to one. Then sections and projections depend monotonically on the direction, and the equation implies that the supremum is attained or approached only if $K$ is a ball. For all solutions of Problem~8, with or without symmetry, we record an inequality between the volume products of $K$ and of its intersection body; it follows from known properties of the curvature image. Without symmetry assumptions both problems have been answered positively since in all sufficiently high dimensions, and the eighth one also for $n=3,4,5$; in the other dimensions they are open.
+In 1956 Busemann and Petty asked whether an origin-symmetric convex body $K\subset\R^n$, $n\ge3$, must be an ellipsoid if the product of its support function $h_K(\theta)$ and the volume of the section $K\cap\theta^\perp$ is constant (Problem~5), or if its curvature function is proportional to the $(n+1)$-st power of this volume (Problem~8). We prove that the answer to both questions is positive for bodies of revolution in every dimension $n\ge3$, and more generally for convex bodies in $\R^p\times\R^q$, $p+q=n\ge3$, that are invariant under $O(p)\times O(q)$. No smoothness is assumed; in Problem~8 the curvature function is the density of the surface area measure. By the same method we show that for $n\ge3$ the convex bodies of revolution with $\Pi^2K=cK$, where $\Pi$ is the projection body operator, are exactly the centred ellipsoids of revolution and the centred circular cylinders. The proofs use the ellipsoids with the symmetries of $K$ that are tangent to $K$ at its boundary points. The equations are invariant under the linear maps that stretch one factor of $\R^p\times\R^q$, so the supremum of the squared axis ratios of these ellipsoids can be normalized to one. Then sections and projections depend monotonically on the direction, and the equation implies that the supremum is attained or approached only if $K$ is a ball. For all solutions of Problem~8, with or without symmetry, we record an inequality between the volume products of $K$ and of its intersection body; it follows from known properties of the curvature image. Our results on the two problems of Busemann and Petty are contained in earlier unrefereed texts of A.~V\'azquez (14~December 2026), which we had not seen; our proofs were found independently. Without symmetry assumptions both problems have been answered positively in all sufficiently high dimensions, the fifth one also for $\settledfive$ and the eighth one also for $3\le n\le6$; in the other dimensions they are open.
 \end{abstract}
 
 \maketitle
@@ -114,14 +118,16 @@ So the normalized body is a ball and $K$ is an ellipsoid. In \eqref{P5} and \eqr
 
 For bodies of revolution in even dimensions $n\ge4$, Theorem~\ref{thm:5} was proved in \cite[Theorem~H]{BP5}. The proof given there counts the crossings of the meridian of $K$ with the ellipse that has the same semi-axes, and it uses that for even $n$ the section function of a body of revolution can be inverted by a differential operator. For odd $n$ that paper settles only the bodies whose meridian is a Radon curve that is twice differentiable at the equator \cite[Theorem~E(d)]{BP5}. The present proof is shorter and does not depend on the parity of $n$; it covers all odd dimensions, including $n=3$. The results of \cite{BP5} on the faces of solutions without symmetry are independent of this paper.
 
+The statements of Theorems~\ref{thm:8} and~\ref{thm:5} were given before, with proposed proofs, in texts of V\'azquez of 14~December 2026, one week before this paper: \cite{Vaz2} for \eqref{P5} and \cite{Vaz4} for \eqref{P8}. They are more general: instead of $O(p)\times O(q)$ they allow every product of groups $O(d_i)$ of which at most two have $d_i<3$. We learned of these texts after this paper had been completed; our proofs were found independently. The texts are unrefereed, and we have not checked them. For bodies of revolution in even dimensions Theorem~\ref{thm:5} is older \cite[Theorem~H]{BP5}.
+
 \emph{Projection bodies.} Weil \cite{Wei71} proved that the polytopes that satisfy \eqref{PP} are the linear images of cartesian products of segments and centrally symmetric polygons (as stated in \cite[\S1]{SZ17}). Near the ball, in suitable norms of the curvature function or of the support function, ellipsoids are the only solutions of \eqref{PP}, by theorems of Saroglou and Zvavitch \cite{SZ17} and of Ivaki \cite{Iva18}; similar local results for other Minkowski valuations, with balls in place of ellipsoids, are due to Ortega-Moreno and Schuster \cite{OMS21}. Sharp inequalities between $K$ and $\Pi^2K$, one of them for bodies of revolution, were proved by Saroglou \cite{Sar15}. For $n=3$ it was proved in \cite[Theorem~C]{PB} that a convex body of revolution that satisfies \eqref{PP} is a circular cylinder or strictly convex. The strictly convex case was settled there only for the equation $\Pi K=TK$ and under additional assumptions on the generating measure \cite[Theorem~F]{PB}; in general it was left open \cite[Lemma~S in \S8]{PB}. Theorem~\ref{thm:Pi} settles it, in all dimensions; our proof for the cylinders is different from that in \cite{PB}. Proofs of Petty's conjectured projection inequality, which says that for $n\ge3$ only ellipsoids minimize $|\Pi K||K|^{1-n}$, are given in unrefereed preprints of 2026: for bodies of revolution in \cite{MS26}, for $n=3$ in \cite{CFLXX26}, and for all $n\ge4$ in a preprint of September 2026 with the title ``Petty's projection-volume conjecture in dimensions at least four''. These results concern the minimizers and do not describe the solutions of \eqref{PP}: the cylinder is a solution and not a minimizer. The equation $\Pi K=cK^\circ$, which is treated in the unrefereed preprints \cite{Che26} and \cite{Zha26}, is a different one.
 
-As far as we know, Theorem~\ref{thm:8}, Theorem~\ref{thm:5} for odd $n$ and for $p,q\ge2$, and Theorem~\ref{thm:Pi} for strictly convex bodies and for $n\ge4$ are new.
+As far as we know, Theorem~\ref{thm:Pi} is new for strictly convex bodies and for $n\ge4$.
 
 \emph{The volume product.} Let $N$ be an origin-symmetric convex body. The curvature image $\Lambda N$, introduced by Petty \cite{Pet85}, is the origin-symmetric convex body with curvature function $(|N|/|N^\circ|)\,h_N^{-n-1}$. Since $h_{(IK)^\circ}(\theta)=1/|K\cap\theta^\perp|$, equation \eqref{P8} says that $K$ is a dilate of $\Lambda N$ for $N=(IK)^\circ$. The inequality $|N||N^\circ|\le|\Lambda N||(\Lambda N)^\circ|$ goes back to Lutwak \cite{Lut86}. It is derived in this form in Ivaki \cite[\S1]{Iva20}, together with the statement that it is strict unless $N$ is a centred ellipsoid. The latter uses that $N$ is an ellipsoid if $N$ itself has the curvature function $c\,h_N^{-n-1}$ with a constant $c>0$; Petty \cite{Pet85} proved this for $n=2$, for $C^2$ bodies and for bodies of revolution, and Marini and De Philippis \cite{MdP14} proved it without assumptions (see the introduction of \cite{MdP14}). For $N=(IK)^\circ$ this is Proposition~\ref{prop:vol}. We include the short proof in Section~\ref{s:vol}, because the inequality is of interest for Problem~8.
 
 \subsection{What stays open}
-For bodies without the symmetries considered here there are now positive answers in many dimensions. There is an absolute constant $n_0$, which is not computed, such that for all $n\ge n_0$ the solutions of \eqref{P5} and of \eqref{P8} are ellipsoids \cite[Theorems~1 and~2]{Iv3}. The solutions of \eqref{P8} are ellipsoids also for $n=3$ and $n=4$ \cite[Theorem~1]{Iv4} and for $n=5$ \cite{N113}. Except near the ellipsoids, Problem~5 is open for $3\le n<n_0$ and Problem~8 for $6\le n<n_0$. The proofs in this paper use that $K$ is described by one function of one variable and that the maps $T_\lambda$ act on it; we have no substitute for this in general. The inequality
+For bodies without the symmetries considered here there are now positive answers in many dimensions. There is an absolute constant $n_0$, which is not computed, such that for all $n\ge n_0$ the solutions of \eqref{P5} and of \eqref{P8} are ellipsoids; this was first stated, with proposed proofs, by V\'azquez \cite{Vaz1,Vaz3}, and an independent proof is in \cite[Theorems~1 and~2]{Iv3}. The solutions of \eqref{P8} are ellipsoids also for $n=3$ and $n=4$ \cite[Theorem~1]{Iv4} and for $n=5$ and $n=6$ \cite{Iv5}, and the solutions of \eqref{P5} for $\settledfive$ \cite{Iv6}. Except near the ellipsoids, Problem~5 is open for $\openfive$ and Problem~8 for $\openeight$. The proofs in this paper use that $K$ is described by one function of one variable and that the maps $T_\lambda$ act on it; we have no substitute for this in general. The inequality
 \begin{equation}\label{eq:S}
 |IK|\,|(IK)^\circ|\ge|K|\,|K^\circ|\qquad\text{for all origin-symmetric convex bodies }K\subset\R^n,\ n\ge3,
 \end{equation}
@@ -609,6 +615,10 @@ By Theorem~\ref{thm:8}, equality holds in Proposition~\ref{prop:vol} for all sol
 
 \bibitem[Iv4]{Iv4} Curated by Paata Ivanisvili, \emph{The eighth Busemann--Petty problem in dimensions three and four}, companion preprint, 2026.
 
+\bibitem[Iv5]{Iv5} Curated by Paata Ivanisvili, \emph{The eighth Busemann--Petty problem in dimensions five and six}, companion preprint, 2026.
+
+\bibitem[Iv6]{Iv6} Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem in dimensions five to twelve}, companion preprint, 2026.
+
 \bibitem[Iva18]{Iva18} M.~N.~Ivaki, \emph{A local uniqueness theorem for minimizers of Petty's conjectured projection inequality}, Mathematika \textbf{64} (2018), no.~1, 1--19.
 
 \bibitem[Iva20]{Iva20} M.~N.~Ivaki, \emph{Iterations of curvature images}, Mathematika \textbf{66} (2020), no.~3, 640--648; arXiv:1911.04534.
@@ -623,8 +633,6 @@ By Theorem~\ref{thm:8}, equality holds in Proposition~\ref{prop:vol} for all sol
 
 \bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman and A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558; arXiv:2408.08171.
 
-\bibitem[N113]{N113} Curated by Paata Ivanisvili, \emph{The eighth Busemann--Petty problem}, problem sheet N113 (with an outline of the proof for $n=5$) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
-
 \bibitem[OMS21]{OMS21} O.~Ortega-Moreno and F.~E.~Schuster, \emph{Fixed points of Minkowski valuations}, Adv. Math. \textbf{392} (2021), Paper No.~108017; arXiv:2104.11552.
 
 \bibitem[Pet55]{Pet55} C.~M.~Petty, \emph{On the geometry of the Minkowski plane}, Riv. Mat. Univ. Parma \textbf{6} (1955), 269--292.
@@ -636,6 +644,14 @@ By Theorem~\ref{thm:8}, equality holds in Proposition~\ref{prop:vol} for all sol
 \bibitem[Sch14]{Sch14} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014.
 
 \bibitem[SZ17]{SZ17} C.~Saroglou and A.~Zvavitch, \emph{Iterations of the projection body operator and a remark on Petty's conjectured projection inequality}, J. Funct. Anal. \textbf{272} (2017), no.~2, 613--630; arXiv:1511.03381.
+
+\bibitem[Vaz1]{Vaz1} A.~V\'azquez, \emph{The fifth Busemann--Petty problem in sufficiently large dimension}, unrefereed public text, 14~December 2026, repository \url{https://github.com/aadrianvv/kiwi-math-slopdrop}, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/b856d444f63c80e6bfdd53bf218a2c0fa814e78d/research/busemann-petty-fifth/HIGH.md}{commit b856d444f}.
+
+\bibitem[Vaz2]{Vaz2} A.~V\'azquez, \emph{The fifth Busemann--Petty problem for two orthogonal blocks} and \emph{The fifth Busemann--Petty problem with many orthogonal blocks}, unrefereed public texts, 14~December 2026, same repository, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/d39f729cd70b771c36449b9f4e0cc835c5d0fbb6/research/busemann-petty-fifth-two-blocks/PROOF.md}{commit d39f729cd} and \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/d24e990543aa0d107d8629f7b95373f836561aa6/research/busemann-petty-fifth-two-blocks/MANY-BLOCKS.md}{commit d24e99054}.
+
+\bibitem[Vaz3]{Vaz3} A.~V\'azquez, \emph{The eighth Busemann--Petty problem in sufficiently large dimension}, unrefereed public text, 14~December 2026, same repository, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/1c738215a398a22b2143d136022be0b91ca1c473/research/busemann-petty-eighth/HIGH.md}{commit 1c738215a}.
+
+\bibitem[Vaz4]{Vaz4} A.~V\'azquez, \emph{The eighth Busemann--Petty problem with orthogonal block symmetry}, unrefereed public text, 14~December 2026, same repository, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/41c167b863f60c202e6ef7c2ef9843332005bff9/research/busemann-petty-fifth-two-blocks/EIGHTH.md}{commit 41c167b86}.
 
 \bibitem[Wei71]{Wei71} W.~Weil, \emph{\"Uber die Projektionenk\"orper konvexer Polytope}, Arch. Math. (Basel) \textbf{22} (1971), 664--672.
 

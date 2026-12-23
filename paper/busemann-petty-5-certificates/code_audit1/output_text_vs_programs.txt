@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 (1) 2220 points, 8 dimensions: largest relative difference of printed formulas and verify.cpp 5.0e-12, second_verify.py 5.9e-11
 (2) Lemma 3.5 for zonal functions, n = 3, 4, 5, 6, 9, 12: largest relative difference of the two sides 2.0e-13
 (3) n = 6, certificate 0: smallest eigenvalue of M_l, 4 <= l < 3000: 5.23e-08; largest value of Psi/((rho-1)^2+(c-1)^2+D) at 300000 points: -6.09e-03 (must be < 0)

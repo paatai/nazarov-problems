@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 n=5 a=[(4, 7, -3, 12)] elements 150 near 2 c2 [1.004] boxes 592724 largest -3.9e-14 | no zeta 87 of 150 (True) near have m=1: True | second: verified 150 boxes 237674 shapes of N [(0.000244140625, 0.000244140625, 0.000244140625), (0.000244140625, 0.000244140625, 0.000244140625)]
      cover: ['n=5: R/r <= 1.507119 for every solution, so c <= 1.507119', 'n=5: 124518 parameter cells, 53843 excluded by the moment inequality: ALL COVERED'] 
      second: ["n=5: c <= 2.64575 a priori; {'boxes': 20979, 'cover': 6371, 'a': 170, 'b': 0, 'c': 1377, 'd': 0, 'e': 2586, 'f': 0}; certificates used: 146 of 150; largest c in a non-empty box: 1.4600; ALL COVERED"]

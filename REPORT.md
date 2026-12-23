@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–22, 2026) for s
 - **Solved in this repository:** 99 (83 answered positively or constructively, 16 disproved). In some entries (N144 and N145, for example) the source asks for results of a certain kind or states an expectation, but gives no precise statement; there the entry says which reading is answered.
 - **Partially solved in this repository:** 62 (the question itself remains open).
 - **Open, with no verified result of this project:** 0 (0 still open in the literature, 0 partially solved by others, 0 of unclear status).
-- **Papers:** 202 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 203 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Where a part of a result has no blind reconstruction, its entry or its sheet says how that part was checked. Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -257,7 +257,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-202 final papers (each passed two independent paper audits), 4276 pages in total.
+203 final papers (each passed two independent paper audits), 4289 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -301,11 +301,11 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [A sharp Hausdorff–Young inequality for homogeneous functions and Busemann's inequality for k-intersection bodies](paper/busemann-k-intersection-full/main.pdf) | N118 | 16 | final |
 | [Volume inequalities for k-intersection bodies near the middle dimension and near ellipsoids](paper/busemann-k-intersection-local/main.pdf) | N118 | 12 | final |
 | [The fifth Busemann–Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions](paper/busemann-petty-5/main.pdf) | N112 | 45 | final |
-| [The fifth Busemann–Petty problem in dimensions five to twelve](paper/busemann-petty-5-certificates/main.pdf) | — | 12 | in preparation |
+| [The fifth Busemann–Petty problem in dimensions five to twelve](paper/busemann-petty-5-certificates/main.pdf) | — | 12 | final |
 | [The eighth Busemann–Petty problem in dimensions three and four](paper/busemann-petty-8/main.pdf) | N113 | 20 | final |
 | [The eighth Busemann–Petty problem in dimensions five and six](paper/busemann-petty-8-dimensions-five-six/main.pdf) | N113 | 19 | final |
 | [The fifth and eighth Busemann–Petty problems in high dimensions](paper/busemann-petty-high-dimensions/main.pdf) | N112, N113 | 17 | final |
-| [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf) | N108, N112, N113 | 14 | final |
+| [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf) | N108, N112, N113 | 15 | final |
 | [Sums and convolutions of two central Cantor sets](paper/cantor-sums/main.pdf) | N189, N190 | 16 | final |
 | [Measures in the plane with vanishing principal-value Cauchy transform](paper/cauchy-pv-zero-density/main.pdf) | N054 | 20 | final |
 | [Lerner's inequality for the centered maximal function](paper/centered-lerner-inequality/main.pdf) | N023 | 13 | final |

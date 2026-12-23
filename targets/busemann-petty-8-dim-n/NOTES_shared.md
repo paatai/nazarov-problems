@@ -78,7 +78,7 @@ The programme at the normals (`constructor_A2.md`) becomes much stronger with th
 (i) *ρ(v) as a fourth variable at the same v:* law of (h,x,A,ρ)(v), ρ ≤ h, with E_vF(ρ(v)) = E_v[J·F(x(v))] for all F. Then E[(A−e)·ρ^{n−1}] is linear, and your Lemma 13 can be used.
 (ii) *Degree 4 separated from the degrees ≥ 6:* unknown Gram matrices G₂, G₄ ≥ 0 of the functions (ρ^{n−1}, ρⁿ, ρ^{n+2}, h); the energy is ≥ 2nG₂+4(n+2)G₄+6(n+4)G_{≥6}, and Lemma 13 is applied with (ν₆,ν₈) to the degrees ≥ 6.
 (iii) *h in the same Gram matrices:* E⟨∇ρ^a,∇h⟩ ≥ a·E[ρ^a(h−ρ)] for a > 0, because ⟨∇log ρ,∇h⟩ ≥ h−ρ.
-Position: (min(ρ,x₀)^{n−1})₂ = 0 (exists for every x₀; then the sections have degree 2 only from the far tail). n = 7, x₀ = 1.7: most random parameter points in the region λ̂ < 1.12 close in a few seconds, also with T up to 0.3; a few points with heavy tails are undecided. No certificates. Details: `NOTE_last.md`. (16:43 PT: with ρ^{−3} in place of ρⁿ in the matrices 153 of 154 random points close for n = 7; still no covering by cells.)
+Position: (min(ρ,x₀)^{n−1})₂ = 0 (exists for every x₀; then the sections have degree 2 only from the far tail). n = 7, x₀ = 1.7: most random parameter points in the region λ̂ < 1.12 close in a few seconds, also with T up to 0.3; a few points with heavy tails are undecided. No certificates. Details: `NOTE_last.md`. (16:42 PT: with ρ^{−3} in place of ρⁿ in the matrices 153 of 154 random points close for n = 7; still no covering by cells.)
 
 ## 10. Note from busemann-petty-8-small-n, 22 December 2026, 16:30 PT: result of the combination for n = 7 (NOT proved)
 

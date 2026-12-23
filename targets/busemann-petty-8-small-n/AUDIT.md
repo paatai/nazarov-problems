@@ -137,11 +137,11 @@ A further proof for n = 3, 4, 5 is in `../busemann-petty-8-dim-n`; it had not be
 | `constructor_A3.md` (frozen 15:20 PT; not changed) | 4ecdb1df347fccd8f0dc783a60d84775 |
 | `blind_statements_A3.md`, `blind_hints_A3.md` | 975f542dce901d0f6e6e12ff398e7fc3, b56d34bacfea083757cff023a1f36e85 |
 | `audit_hostile_A3.md` | 185a90984747dcd70f0f0b5cd5de1fb1 |
-| `blind_reconstruction_A3.md` | version of 15:36 PT: 7c6c2876fa81d5572756a5cfc7361563 |
+| `blind_reconstruction_A3.md` | final version, 15:53 PT: 0ee7aaeefcad4c9f3694bbe0432c1464; read by the recorder in the version of 15:36 PT, 7c6c2876fa81d5572756a5cfc7361563, and compared with the final one: Sections 1–7 and 9 are unchanged; changed or added were wording and names in Section 8, a second program, tests, literature and disclosures |
 | `code_A3/p8_n6.py`, `verify_n6.py`, `p8_n6_certificates.json` | afb255aee076db98eb3b8a30b8ed9d69, 3f9658f1c575480c5c4851eb1596e07f, f639076dedeff55bc6f844c8a628c87b |
 | `code_A3/region_n6.py`, `region_n6.json`, `verify_region_n6.py` | 7980c55dc3316e7e480d048eba3c67bf, 169662395d62000dbf5dc377c0541775, ccc1cc8187d1e047078aa9c0e2e9416d |
 | `code_audit_A3/verify6.cpp`, `region6_check.cpp`, `test_H.py` | 105c48a38628732a0f0d056a3d82fbbf, e83bae189dd7d57068cdc0d52753511c, 199b79b22246b3cfac774fbb61e30adf |
-| `code_blind_A3/` | `verify6.py`, `certificate6.json`: 88d1e0840fd3a78021f7922e0a80eb34, 6eebf6aa32c81805bdb0406741e78b02 |
+| `code_blind_A3/verify6.py`, `verify6.cpp`, `certificate6.json` | 1f14a2d1aebdf194e07149d9ee8b644b, c5b6e7ed5ea167e576bc622e0114237f, 4cb8aa2b9ebcc22396cd3152cde83d12 |
 | `../busemann-petty-8-dim-n/constructor_A.md`, `audit_hostile_A.md` (Section 9.4) | 35125281e27f10d5ffb8474f46b57d11, baa22c1591a9eb14b4cf29d98173cde1 |
 
 ### 9.2. Verdicts
@@ -149,7 +149,7 @@ A further proof for n = 3, 4, 5 is in `../busemann-petty-8-dim-n`; it had not be
 | Check | Time (PT) | Verdict |
 |---|---|---|
 | hostile audit A3 | 14:59–15:34 | Proposition 3, Lemmas 10–12, Sections 5 and 6, the computation and Theorem A₆ VALID; no gap. Six points of wording (below) |
-| blind reconstruction A3, level 1 | 15:20–15:36 (first version) | Proposition 3 and Theorem A₆ PROVED, the theorem by another route with an own certificate |
+| blind reconstruction A3, level 1 | 15:20–15:53 | Proposition 3 and Theorem A₆ PROVED, the theorem by another route with an own certificate |
 
 **The two proofs of Theorem A₆.**
 - *Constructor:* Proposition 3 with M a quadratic polynomial, P and γ step functions; energy with an effective inradius; parts of degree 2 with a bound that is linear for large values; Lévy's inequality. 313 cells and 4 intervals for λ ≥ 1.003; for λ ≤ 1.003 Section 6 of `constructor_A2.md` with the Faber–Krahn inequality.
@@ -163,7 +163,8 @@ A further proof for n = 3, 4, 5 is in `../busemann-petty-8-dim-n`; it had not be
 | constructor | `code_A3/p8_n6.py`, `region_n6.py` | search and first check, double precision with margins (region: ball arithmetic) |
 | | `code_A3/verify_n6.py`, `verify_region_n6.py` | numpy interval arithmetic; 368 of 368 records; run again by the auditor |
 | | `code_audit_A3/verify6.cpp`, `region6_check.cpp` | own programs of the audit; everything in interval arithmetic, no tolerance in the covering; 368 of 368 records, region proved |
-| blind reconstruction | `code_blind_A3/verify6.py` | ball arithmetic, 200 bits; 105 of 105 cells, covering complete; read and run again by the recorder |
+| blind reconstruction | `code_blind_A3/verify6.py` | ball arithmetic, 200 bits; 105 of 105 cells, covering complete; read by the recorder and run again with the final certificate |
+| | `code_blind_A3/verify6.cpp` | second program, own interval arithmetic and other methods; 105 of 105 cells, covering complete; run again by the recorder |
 
 *Points of wording from the audit* (`constructor_A3.md` is frozen; they are listed here, and the sheet text has them): (1) lower bound of the left side = Dirichlet energy plus E ρ⁵g(ρ), g may be negative; normalised mean; (H) for almost all directions. (2) "λ ≥ 2.4305" → 2.4306. (3) 1+E M−E γ > 0 by Proposition 3. (4) For a proof of the inequalities refer to `code_audit_A3/`. (5) Borel functions; inf instead of min in Lemma 10. (6) r₁ is 0.8 or 0.9 times a lower bound of the radius of the ball of the same volume.
 
@@ -184,3 +185,4 @@ Problem 8 for 7 ≤ n < n₀, for bodies without symmetries and outside the expl
 ### 9.6. Record
 
 22 December 2026, 15:40 PT. Sheet N113 (16 pages): Theorem 1 is now stated for n = 3, 4, 5, 6; new subsection "Dimension six" (the proposition with a complete proof, Theorem 5, proof of Theorem 1 for n = 6, outline of the proof of Theorem 5, how it was checked); new subsection "A second proof for dimensions three to six" ((G)); head, credits, "Still open" and audit records brought up to date; one new reference. `catalog/openness/D_convex.md` (one line), `/tmp/coord/log/N113.md`, `/tmp/coord/progress/N113.md`, `/tmp/coord/yaml/N113.yaml`, `/tmp/coord/N113_outdated_lines.md` (sentences in other files that are outdated now; not changed). Progress and result unchanged (partial); literature status unchanged.
+16:46 PT: final version of the blind reconstruction compared and entered above. The statements on the sheet are unchanged.

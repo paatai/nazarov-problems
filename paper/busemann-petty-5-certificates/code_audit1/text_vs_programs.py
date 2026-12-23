@@ -1,6 +1,6 @@
 # Curated by Paata Ivanisvili
 # Paper audit 1: (1) the functions Phi_0, Phi_1, Phi_2 and the two functions of (P) as PRINTED in Section 4.1, evaluated by own code from the certificate files, against the functions inside
-# verify.cpp (compiled with another main) and inside second_verify.py, at random points; (2) M_l as printed in (3.6), by a direct test of Lemma 3.5 with zonal functions;
+# verify.cpp (compiled with another main) and inside second_verify.py, at random points; (2) M_l as printed in (3.4), by a direct test of Lemma 3.5 with zonal functions;
 # (3) the two new certificates for n = 6: floating point search for Psi >= 0 from the printed formulas.   Usage: python3 text_vs_programs.py DIRECTORY_WITH_THE_CODE
 import sys, os, subprocess, math, numpy as np
 from scipy.special import roots_gegenbauer, eval_gegenbauer

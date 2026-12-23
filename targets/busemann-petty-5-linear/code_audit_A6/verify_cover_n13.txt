@@ -1,0 +1,4 @@
+# Curated by Paata Ivanisvili
+# certificates in the file: 237, verified: 237
+n=13: c <= 5.91608 a priori; {'boxes': 75516, 'cover': 20504, 'a': 112, 'b': 0, 'c': 3457, 'd': 0, 'e': 13543, 'f': 159}; boxes divided only because of the linear condition: 2044; certificates used: 228 of 237; largest c in a non-empty box: 1.6500; ALL COVERED
+# 11 s

@@ -1,0 +1,2 @@
+# Curated by Paata Ivanisvili
+n=13: P_l(t) and B(l): 5704 values (l<=1024, comparison of |P_j| with B(l) for all even j from l to 2048), largest width of the enclosures 7.3e-13; (P) with the new terms: 2133 boxes, 6399 exact evaluations with gradients; violations: 0

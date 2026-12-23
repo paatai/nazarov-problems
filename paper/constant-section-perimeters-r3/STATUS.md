@@ -4,16 +4,17 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- **Title:** *Origin-symmetric convex bodies with constant perimeters of central sections are balls*. 15 pages, 12 references, `amsart`. Merged 22 December 2026, 15:12 PT.
+- **Title:** *Origin-symmetric convex bodies with constant perimeters of central sections are balls*. 15 pages, 13 references, `amsart`. Merged 22 December 2026, 15:12 PT.
 - **Problem:** N114 (Gardner's Problem 7.6 in the case in which one of the two bodies is a ball), solved. **Target:** `targets/central-section-perimeters-3`, part 4 (`AUDIT.md`: Theorem 10 and Corollary 11 are verified).
 - **Results:** Theorem 1 = Theorem 10 of the target = Main Theorem of the sheet. Corollary 2 = Corollary 11 (sections by two-dimensional subspaces of ℝⁿ). Nothing else is claimed.
+- **Credit added, 22 December 2026, 16:48 PT:** the subsection "What remains open" names convex bodies of revolution as a second known case (A. Vázquez Velasco, 19 December 2026, not refereed, not checked by us). No theorem, number or proof changed.
 - The text that both auditors read is draft 1, `main.tex` md5 `1be22960086bfe55fde1dfd396fed972`. Every change since then is in `REVISIONS.md` with the old and the new text; applied to draft 1 this list gives the final `main.tex` exactly.
 
 | File | md5 | |
 |---|---|---|
-| `main.tex` | `f39e665ce3bbef0d3476518e8a8dacf1` |  |
-| `main.pdf` | `c6f3bfd8a5844419be7566b74352c99c` | 15 pages |
-| `REVISIONS.md` | `faf5ee22e2a49e4f8f7a3b2c06f886f3` |  |
+| `main.tex` | `bc46790316f45ee406310107c7ff5b7d` |  |
+| `main.pdf` | `09c01a1fc5329e07122ff799f31f9a0e` | 15 pages |
+| `REVISIONS.md` | `4aecadd143a323ab0d1129110786e2fd` |  |
 | `audit1.md` | `b7dd95d87e1b3bfd1d44d3876021b4cc` | ACCEPT WITH FIXES; 0 FATAL, 0 MAJOR, 4 MINOR (state of 15:12 PT; one extra run of the auditor was still going on) |
 | `code_audit1/fixes.diff` | `3b8dc9aa587882aece190458b8fcfe63` |  |
 | `audit2.md` | `8d7b02cdf6fa4b36e2e9b67c4f6e0dba` | ACCEPT WITH FIXES; 0 FATAL, 0 MAJOR, 11 MINOR |

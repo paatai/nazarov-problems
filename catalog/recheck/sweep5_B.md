@@ -2,12 +2,14 @@ Curated by Paata Ivanisvili
 
 # Sweep 5, letter B: N062–N107, N183, N210–N219, N225, N235 (22 December 2026)
 
-First version, 16:24 PT: stage 1. Stage 2 (arXiv listing of 23 December) follows after 17:05 PT. All times Pacific.
+Second version, 16:45 PT: stage 1 and the new source (Section 3). Stage 2 (arXiv listing of 23 December) follows after 17:05 PT. All times are Pacific times.
 
 ## 0. Result so far
 
-- **No serious hit.** No earlier or simultaneous proof of our theorem on N210 (exponentially many maximal self-avoiding paths, every d ≥ 2, every law with finite support), and no proof of Corollary 2 (the number of open self-avoiding paths with n sites is 0 or exponentially large).
-- No new text for the other problems of the list needs a change of a sheet.
+- **One serious hit: N062.** Theorems 1 and 2 of our sheet, and with them the conjecture of Ortel and Smith, were proved in the new source on 18 December 2026, three days before our proof (Section 3.1). Text proposals: Section 3.4.
+- **N210: no hit.** No earlier or simultaneous proof of our theorem (exponentially many maximal self-avoiding paths, every d ≥ 2, every law with finite support), and no proof of Corollary 2 (the number of open self-avoiding paths with n sites is 0 or exponentially large).
+- N107: later texts in the new source sharpen our result on the dynamics; optional credit lines.
+- No text for the other problems of the list needs a change of a sheet.
 
 ## 1. Priority search for N210
 
@@ -51,3 +53,70 @@ H. Lacoin, *Existence of a non-averaging regime for the self-avoiding walk on a 
 | N106 | M. Fradelizi, C. Lin, arXiv:2612.35348 | on the sheet |
 
 The arXiv listing of 22 December was also searched with all its new versions (1,653 texts in 19 categories; the earlier sweeps had read mainly the new submissions): no hit for list B.
+
+aiXiv: list loaded again at 16:29 PT (18,626 texts, 1,051 of them new for us or since 21 December), searched by the patterns of the list, and 26 questions in its semantic search: only texts that the sheets already have (for N213 the text of B. Cortooms, there with the number aiXiv 2612.06668).
+
+## 3. New source: two public collections of proofs (searched 16:33–16:44 PT)
+
+**[V]** and **[M]** as in `sweep5_C.md`, Section 1. Both are unrefereed, and automated assistance is disclosed. Times of [V] are the times of the push log of the code host.
+
+*What was searched.* The full texts, not only the titles. [V]: 6,071 texts (branch `opus-research`, which contains the proof texts of `dot-research`), 3,612 further ones on the main branch, 451 on `work-research`; the catalogue of the main branch (2,235 entries); the file names of all six branches. [M]: all 2,272 texts. Patterns: the authors of all source papers of the list, and two to twelve expressions for each group of problems. All matches were compared with our questions.
+
+### 3.1 Serious hit: N062
+
+| Text in [V] (one version each, unchanged since) | Statement | Time | Ours |
+|---|---|---|---|
+| `research/major-open-problems-2026-12-16/analysis/ortel-smith-bergman-angular-mass.md`, 83 lines, commit 28440f42b0 | For every ε > 0 there is c_ε > 0 with ∫_{f⁻¹(Σ_ε)}\|f\|dA ≥ c_ε∫_𝔻\|f\|dA for all f ∈ A¹ with f(0) = 0. Hence the conjecture of Ortel and Smith, by the equivalence of Marshall and Smith. | 18 December, **05:47:15 PT** (13:47:15 UTC) | Theorem 1: 21 December, 21:23 PT; recorded 22 December, 00:19 PT |
+| same folder, `ortel-smith-bergman-sharp-weighted-angle.md`, 79 lines, commit c87e2f54e3 | For p > 0, α > −1 and the density \|f\|^p(1−\|z\|²)^α the inequality holds if and only if 2p(1−ε/π) < 2+α. It fails, also at equality, for bounded univalent functions. | 18 December, **05:48:09 PT** | Theorem 2: the same dates, the same condition |
+
+Copies on the main branch since 22 December, 07:56 PT (number S0449). No text in [M].
+
+*Reading.* I read both texts twice, the second time line by line: the positive harmonic function Re((−f)^p), the lower bound for harmonic measure, the step with normal families, the sum over dyadic rows of boxes, the examples at equality. **Both proofs are complete, and I found no gap.** This is the check of one reader.
+
+*Comparison.* The idea is the same as ours: if f omits the sector, a power of −f has positive real part, and normal families extend the estimate to functions with little mass in the sector. The execution differs. He uses Harnack's inequality, harmonic measure and a sum over dyadic rows; we use a bound for integral means and an average over the affine maps of the half-plane.
+
+*Not in his texts:* the strong form of our Corollary 3 (the essential range of κ contains the whole circle \|w\| = ‖κ‖_∞; he states only the conjecture), the bound δ(ε) ≤ 24ε², the explicit constants for wide sectors (our first paper), functions of infinite norm, the half-plane.
+
+### 3.2 N107: later and sharper texts, no serious hit
+
+- **Convex bodies.** `…/geometry/fish-nazarov-ryabogin-zvavitch-intersection-body-global-convex-attractor.md`, commit 8151fc83fc, 18 December, 15:06 PT. For every origin-symmetric convex body the normalized iterates converge in fixed coordinates, the even ones to an ellipsoid E and the odd ones to E°, with the exact rate (9/(d+1)²)^j. Our convergence modulo GL(d) is of 7 December, 12:28 PT: older and weaker.
+- **Star bodies, lower order.** `…/geometry/lin-xiong-lower-intersection-bodies-global-star-attractor.md`, commit 8cc00f2ed2, 18 December, 15:07 PT. For the operators 𝓘_i, 1 ≤ i ≤ d−2, the normalized iterates of every star body converge to the ball. The text says that it makes no claim for 𝓘 itself and bodies that are not convex. So our open point (does some star-body orbit of 𝓘 escape?) stays open.
+- **Homothety with translation.** `research/gardner-homothetic-intersection/PROOF.md`, commit 8a5a0a5a30, 13 December, 15:03 PT, and a second text of 18 December, 15:13 PT. Gardner's Problems 8.6 and 8.7 ask for *homothetic* bodies. If translations are allowed, 𝓘K = c(K − v) has a solution near the ball for every small vector v, and for v ≠ 0 it is not an ellipsoid; 𝓘²K = c(K − v) has none near the ball except the ellipsoids centred at 0. No conflict with our theorem, where T is linear. I did not check these proofs.
+
+### 3.3 All other problems: nothing
+
+| Problems | Result | Nearest texts, all on other questions |
+|---|---|---|
+| N063–N069 | nothing | tails for stable allocations of Poisson points (Hoffman, Holroyd, Pemantle, Peres, Schramm); no gravitational allocation, no zeros of the Gaussian entire function |
+| N070–N080 | nothing | critical points of random polynomials and of the Ginibre polynomial; structure function of the circular log-gas (conjecture of Forrester, Jancovici and McAnally) |
+| N081–N100, N225 | nothing | a planar Neumann eigenfunction with infinitely many critical points; nodal surplus on quantum graphs. No text on nodal volume, number of nodal domains, doubling index or Landis' conjecture |
+| N101–N105 | nothing | loss of the subgaussian constant under projections (a question of Paouris); no dilation inequality, no Reinhardt problem |
+| N106 | nothing new on the conjecture | strict local minima of the symmetric volume product that are not global, every d ≥ 5 (S0507; 16 December, 16:54 PT): near the subject of the source paper, optional |
+| N183, N214–N216, N219, N235 | nothing | |
+| N210, N211 | nothing | variance of the longest path in the Barak–Erdős graph; first-passage speeds at high density. No text counts open or maximal paths |
+| N212, N213 | nothing | Euler circuits on the Hamming cube |
+| N217, N218 | nothing | cutoff of the averaging process on regular graphs and on the cube |
+
+*For the coordinator.* The paper of Eldan, Nazarov and Peres (`catalog/papers/P106.md`, no open problem) is extended in two texts of 19 December (unequal and singular ranks). They also remark that the proof of its Theorem 4 in the arXiv version uses a lemma with 2+β moments, while the theorem assumes second moments only, and they give a proof under second moments. Not checked.
+
+### 3.4 Text proposals
+
+**Sheet N062, Section "Previous results", last item.**
+- Old: `The section \emph{Our progress} answers all these questions. In the literature we found no answer (works that cite \cite{MS99} and \cite{OS88}, arXiv, zbMATH and web searches, 6 and 21 December 2026).`
+- New: `A.~V\'azquez answered all these questions on 18~December 2026 \cite{Va1,Va2} (unrefereed). The section \emph{Our progress} contains an independent proof of 21~December 2026.`
+
+**Sheet N062, paragraph "Credits and novelty".**
+- Old: `New, as far as we can tell: Theorem~1, Theorem~2(a) and Corollary~3, except for the special cases listed in Section~\ref{sec:prev} (univalent functions with $p\le1$, $\beta\ge0$ or $p\ge1$, $\beta>2p-1$; wide sectors for $p=1$; functions with $|f'(0)|\ge c\|f\|_1$).`
+- New: `Theorems~1 and~2 and the conjecture of Ortel and Smith were proved before us by A.~V\'azquez \cite{Va1,Va2}: two texts in a public repository, uploaded on 18~December 2026 at 05:47 and 05:48 Pacific Time, unrefereed, with disclosed automated assistance. Our proof is of 21~December 2026; we learned of his texts on 22~December. Both proofs use a power of $-f$ with positive real part and normal families; he sums over dyadic rows of boxes at the circle, we average over all points and scales. Earlier special cases are listed in Section~\ref{sec:prev}. New, as far as we can tell: the strong form of Corollary~3 (the essential range contains the whole circle) and the bound $\delta(\eps)\le24\eps^2$ below.`
+- New entries: `\bibitem{Va1} A.~V\'azquez, \emph{The Ortel--Smith angular mass conjecture for the Bergman space}, 18~December 2026; \url{https://github.com/aadrianvv/kiwi-math-slopdrop}, branch \texttt{dot-research}, commit \texttt{28440f42b0}.` and `\bibitem{Va2} A.~V\'azquez, \emph{The sharp angular threshold in every power-weighted Bergman space}, 18~December 2026; same repository, commit \texttt{c87e2f54e3}.`
+
+**`problems.yaml`, N062, `our_status`.**
+- Old: `New as far as we can tell, except for special cases: univalent f (Marshall and Smith; Ramos Fernández and Pérez-González), wide sectors.`
+- New: `Both theorems and the conjecture were proved three days earlier by A. Vázquez (public repository, 18 December 2026, unrefereed); our proof is independent. Special cases were known: univalent f (Marshall and Smith; Ramos Fernández and Pérez-González), wide sectors. New as far as we can tell: the strong form for extremal dilatations (the whole circle).`
+- Also: a reference to the two texts in `status_refs`; `literature_status` is no longer "STILL OPEN".
+
+**Paper `bergman-angular-mass-sectors`, `main.tex`, line 119** (and one sentence in the abstract, `AUDIT.md`, Section "What is known and what is new", and `STATUS.md`).
+- Old: `As far as we know, Theorem~\ref{t:main}, Theorem~\ref{t:weights}(a) and Corollary~\ref{c:extremal} are new, except for the special cases of Theorem~\ref{t:main} and Theorem~\ref{t:weights}(a) listed above.`
+- New: `After this paper was finished we learned that A.~V\'azquez \cite{Va1,Va2} had proved Theorem~\ref{t:main} and Theorem~\ref{t:weights}, including the failure at equality, three days before us (18 and 21~December 2026), and had derived the conjecture of Ortel and Smith. The two proofs were found independently. As far as we know, the statement of Corollary~\ref{c:extremal} on the whole circle is new.`
+
+**Sheet N107, optional.** After "tends either to $1$ or to $\infty$": `For convex bodies A.~V\'azquez proved more (18~December 2026, unrefereed): the iterates, normalized by volume, converge in fixed coordinates, for even $j$ to an ellipsoid $E$ and for odd $j$ to $E^\circ$, with the exact rate; for the operators $\mathcal I_i$, $1\le i\le d-2$, he proves convergence to the ball for every star body.`

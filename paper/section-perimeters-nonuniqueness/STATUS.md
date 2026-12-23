@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 16:48 PT: note added in Section 1.5 (higher dimensions), two references.** The sentence that called the cases n ≥ 4 open was out of date: two research drafts of A. Vázquez Velasco of 22 December 2026 (not refereed, not checked by us) give a negative answer for i = 1, k = n − 1, n ≥ 4, and a later proof for n = 3. 22 pages as before; no theorem, number or proof changed.
+
 **22 December 2026, 15:15 PT: outdated status sentences corrected.** Section 1.3, paragraph "Comparison" (Eriksson cited besides Tao); reference [Eri26]; the note in Section 1.4 (constant perimeters: answered positively) was added at the same time by another worker; the md5 sums belong to the text with both changes. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 e8127e4ab5c623460f1a755f6c4ac0bc, `main.pdf` md5 374ed940f0bd38f8d66d286ff23ace3c, 22 pages (other md5 sums in this file are older).
 
 # STATUS — `paper/section-perimeters-nonuniqueness/` (N115; relation to N114)
@@ -15,8 +17,8 @@ Target: `targets/central-section-perimeters-2`.
 
 | File | md5 |
 |---|---|
-| `main.tex` | `e8127e4ab5c623460f1a755f6c4ac0bc` |
-| `main.pdf` | `374ed940f0bd38f8d66d286ff23ace3c` |
+| `main.tex` | `b43a1352b1aa00bb9140a553728bb3c3` |
+| `main.pdf` | `8171435ca120ff7c243ab6161ebc7322` |
 | `AUDIT_paper_1.md` | `50879eb700fb4e23b0215ac658afbbc3` |
 | `AUDIT_paper_2.md` (with an addendum) | `aac5ab5b95ad474ab1a008f020a57df2` |
 | `code/check_formulas.out` | `29ea395be98ba18a45d912bdbf81b690` |

@@ -1,7 +1,8 @@
 # Curated by Paata Ivanisvili
-"""Paper audit 2: do the own verifiers reject wrong sets of multipliers?  Every 12th element of the list for n = 12 and n = 7, changed in several ways."""
+"""Paper audit 2: do the own verifiers reject wrong sets of multipliers?  Every 12th element of the list for n = 12 and n = 7, changed in several ways.
+   own_P_small is own_P.cpp compiled with limit=30000 instead of 60000000 (a set that needs more boxes counts as rejected)."""
 import subprocess,sys
-C='/agent/repos/nazarov-problems/paper/busemann-petty-5-certificates/code/'
+C='../code/'
 def blocks(n):
     tok=[x for l in open(C+'certs_n%d.txt'%n) if l[0]!='#' for x in l.split()]; p=0
     while p<len(tok):

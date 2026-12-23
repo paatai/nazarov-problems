@@ -45,7 +45,8 @@ Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}); for $\settled$ and for all sufficiently large $n$ the problem is solved in the section \emph{Our progress}.\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- \emph{the answer is yes for $\settled$ and in all sufficiently high dimensions}: for $\settled$ and for $n\ge n_0$, where $n_0$ is an
 absolute constant that is not computed, every origin-symmetric convex body $K\subset\R^n$ satisfying (1) is an ellipsoid; no smoothness and no
-closeness to an ellipsoid is assumed. (The proof for $\settled$ is computer-assisted.) The problem stays open for $\unsettled$. For $n\ge n_0$ an inequality for \emph{all} origin-symmetric convex bodies, between the deficits in the
+closeness to an ellipsoid is assumed. (The proof for $\settled$ is computer-assisted.) The problem stays open for $\unsettled$. (For $n\ge n_0$, and for the solutions with symmetries named below, there are earlier proposed
+proofs by A.~V\'azquez, of 14~December 2026, unrefereed; see Section~\ref{sec:prev}.) For $n\ge n_0$ an inequality for \emph{all} origin-symmetric convex bodies, between the deficits in the
 inequalities of Blaschke--Santal\'o and Minkowski, contains this result, a stability statement, and the positive answer to Problem~8 (problem N113). In every dimension $n\ge3$ every body of revolution
 solving (1), and every solution that is invariant under $O(p)\times O(q)$, $p+q=n$, is an ellipsoid; faces of arbitrary solutions are points or strictly convex facets.
 An explicit neighbourhood of the ellipsoids contains no other solutions, in every dimension $n\ge3$ (item (xiii)).
@@ -104,7 +105,7 @@ arbitrarily close to the unit disc; their boundaries are Radon curves \cite{Day4
 \item \textbf{Local result} \cite[Theorem~1]{ANRY21}: for $n\ge3$, if an origin-symmetric convex body satisfies (1) and is
 sufficiently close to the Euclidean ball in the Banach--Mazur metric, then it is an ellipsoid. A simplified version of
 the argument is given in \cite[\S5]{ANRY23}.
-\item \textbf{No global result in the literature.} Milman--Shabelman--Yehudayoff \cite{MSY25}, who classified the solutions of
+\item \textbf{No global result in journals or on arXiv, as far as we know.} Milman--Shabelman--Yehudayoff \cite{MSY25}, who classified the solutions of
 $I^2K=cK$, state that their method does not extend to Problem~5 (quotation below). According to the openness check, the
 works citing \cite{ANRY21} contain no global result. A related planar reformulation: by Zawalski \cite{Zaw25}, for
 origin-symmetric planar bodies at density $1/2$, the homothety question for bodies of flotation is equivalent to the
@@ -127,8 +128,19 @@ contain, for $n\ge3$: a solution of (1) with $C^{1,1}$ boundary is smooth with p
 which the boundary is $C^2$ with positive curvatures; if a solution is an $\ell_p$-sum, $1\le p\le\infty$, of origin-symmetric convex bodies in two complementary orthogonal
 subspaces, then $p=2$ and both are ellipsoids; if $u\mapsto\mathrm{vol}_{n-1}(K\cap u^\perp)$ is a finite sum of spherical harmonics for a solution $K$, then $K$ is a ball. Their
 case of strictly convex $C^2$ bodies of revolution in $\R^4$ is contained in item (viii) of \emph{Our progress}.
+\item \textbf{Proposed proofs of 14~December 2026.} The following texts of A.~V\'azquez \cite{Vaz26} are older than our results on the same statements (public repository; unrefereed; automated assistance
+disclosed by the author; not checked by this project; the times are those of the push).
+\begin{itemize}
+\item[(a)] There is an absolute constant $n_0$, not computed, such that for all $n\ge n_0$ only ellipsoids satisfy (1): \texttt{busemann-petty-fifth/HIGH.md}, commit b856d444f, 06:48~PT. Our theorem for
+$n\ge n_0$ is of 22~December.
+\item[(b)] For all origin-symmetric convex bodies $K\subset\R^n$, $\mathrm{vol}(IK)\,\mathrm{vol}((IK)^\circ)\ge(1-Cn^{-1/16}\log n)\,\mathrm{vol}(B)^2$, where $B$ is the unit ball:
+\texttt{busemann-petty-second/GENERAL.md}, commit 294d946f1, 07:00~PT. Our theorem of 22~December has a better error term.
+\item[(c)] For every $n\ge3$, a solution of (1) that is invariant, in suitable linear coordinates, under a product of groups $O(d_i)$, $\sum d_i=n$, of which at most two have $d_i<3$, is an ellipsoid:
+\texttt{busemann-petty-fifth-two-blocks/PROOF.md} (two groups) and \texttt{MANY-BLOCKS.md}, commits d39f729cd and d24e99054, 04:15 and 04:22~PT. This contains item (viii) of \emph{Our progress}, which is of
+21~December. Our results on bodies of revolution in even dimensions (items (vi) and (vii)) are of 10~December.
+\end{itemize}
 \item \textbf{Best known now:} ellipsoids are the only solutions in a Banach--Mazur neighbourhood of the ball
-\cite{ANRY21}; for all solutions in the dimensions named at the beginning of this sheet, and for solutions with symmetries in every dimension, see the section \emph{Our progress}.
+\cite{ANRY21}; for all solutions in the dimensions named at the beginning of this sheet, and for solutions with symmetries in every dimension, see the preceding item and the section \emph{Our progress}.
 \item \textbf{Most recent confirmation of openness:} Milman--Shabelman--Yehudayoff \cite[\S9.2]{MSY25}: ``Problem 5 of
 Busemann and Petty [16], whose equivalent formulation (see [47, Open Problem 12.6]) asks whether the only
 (origin-symmetric) convex bodies satisfying $(IK)^*=cK$ for some $c>0$ are centered ellipsoids; this is known to be false
@@ -275,8 +287,9 @@ alone; from Step~3 on it is different: it estimates the volume of $(IK)^\circ$ b
 six short hints, and follows the outline. Both prove (b) with the exponent $2$ of the logarithm; the audited proof had the exponent $4$ and gives $2$ after a small change, which was checked as well. The orders of magnitude of $\|r_4\|$, $\mathcal S$, $b$ and $\delta$ agree with numerical values for the cube, the cross-polytope
 and bodies invariant under $O(p)\times O(q)$ in dimensions up to $200$.
 
-\smallskip\noindent\emph{Credits.} The theorem is new as far as we can tell. Before, for bodies without symmetries, only solutions near the ball were known to be ellipsoids \cite{ANRY21}, in a neighbourhood that
-is not explicit in $n$. Alfonseca and Kim \cite[Theorem~4.1]{AK15} proved for bodies of revolution that $I(IK)$ is close to an ellipsoid in the Banach--Mazur distance if $n$ is large; for $IK$ itself this is false
+\smallskip\noindent\emph{Credits.} Part (a), and part (b) with the larger error term $Cn^{-1/16}\log n$, were stated earlier, with proposed proofs, by V\'azquez \cite{Vaz26} (14~December 2026; unrefereed; not checked by this
+project; see Section~\ref{sec:prev}). We learned of these texts only after our proof had been recorded. The error term in (b) is new as far as we can tell. In the refereed literature, for bodies without symmetries, only solutions
+near the ball are known to be ellipsoids \cite{ANRY21}, in a neighbourhood that is not explicit in $n$. Alfonseca and Kim \cite[Theorem~4.1]{AK15} proved for bodies of revolution that $I(IK)$ is close to an ellipsoid in the Banach--Mazur distance if $n$ is large; for $IK$ itself this is false
 \cite[Remark~4.2]{AK15}, so in (b) the volume product cannot be replaced by this distance. That $IK$ is within an absolute constant of an ellipsoid is a theorem of Hensley \cite{Hen80}.
 
 \subsection*{One inequality that contains Problems 5 and 8}
@@ -373,8 +386,8 @@ can be replaced by constants.
 \item[(vii)] \emph{Dimension four (fifth pass).} Every origin-symmetric convex body of revolution in $\R^4$ that satisfies (1) is an ellipsoid; no smoothness is assumed. At the pole and the equator the argument of (vi) closes with a single vanishing factor instead of a power of the window size; at the equator this factor is the local Lipschitz constant of the radial function, which tends to $0$ because the equator is not a ridge. Inside the meridian a one-sided version of the argument needs only one derivative of the support function. With (vi): every origin-symmetric convex body of revolution solving (1) in an even dimension $n\ge4$ is an ellipsoid.
 \item[(viii)] \emph{All dimensions, bodies of revolution and two blocks of variables (sixth pass).} Let $p,q\ge1$ and $p+q=n\ge3$. Every convex body
 $K\subset\R^p\times\R^q$ that is invariant under $O(p)\times O(q)$ and satisfies (1) is an ellipsoid; no smoothness is assumed. In particular ($q=1$), for every
-$n\ge3$ every origin-symmetric convex body of revolution in $\R^n$ that satisfies (1) is an ellipsoid. This contains (vi) and (vii), is new for odd $n$
-(including $n=3$), and has a short proof that uses none of the previous items. Let $\phi$ be the angle between a normal and $\R^q$, let $h$ and $A$ be the support
+$n\ge3$ every origin-symmetric convex body of revolution in $\R^n$ that satisfies (1) is an ellipsoid. This contains (vi) and (vii), covers also odd $n$
+(including $n=3$), and has a short proof that uses none of the previous items. (A more general statement is in the earlier proposed proof (c) of V\'azquez, see Section~\ref{sec:prev}.) Let $\phi$ be the angle between a normal and $\R^q$, let $h$ and $A$ be the support
 function and the volume of the central section as functions of $\phi$, let $x$ and $z$ be the lengths of the components in $\R^p$ and $\R^q$ of the boundary point with this
 normal, and put $\lambda=x/\sin\phi$, $\mu=z/\cos\phi$; then $h'=(\lambda-\mu)\sin\phi\cos\phi$. Let $g(v)$ be the value of $\varrho_K^{n-1}$ at the unit vectors whose component
 in $\R^q$ has the squared length $v$. Then $(n-1)A(\phi)=\int_{S^{n-2}}g(|b|^2+c^2\sin^2\phi)\,d\sigma$, where $(a,b,c)\in S^{n-2}\subset\R^{p-1}\times\R^{q-1}\times\R$. As
@@ -576,11 +589,12 @@ close to those of the ball. The critical term is the mean of $a(u(\theta))-a(\th
 from $\theta$ to $u(\theta)$: the intermediate points have a distribution with bounded density except near the end of the arc, and there $a$ is semiconcave. (A second proof, written from the statement alone, uses the outer parallel surfaces
 of $K$ in place of the arc.)
 \end{itemize}
-\noindent\emph{Still open:} the problem itself in the dimensions $\unsettled$, for bodies that are not linear images of bodies invariant under some $O(p)\times O(q)$, $p+q=n$, and that are
+\noindent\emph{Still open:} the problem itself in the dimensions $\unsettled$, for bodies that are not linear images of bodies invariant under some $O(p)\times O(q)$, $p+q=n$ (if the
+proposed proof (c) in Section~\ref{sec:prev} is right, also not under a product of groups $O(d_i)$ of which at most two have $d_i<3$), and that are
 outside the neighbourhood in item (xiii); no value of $n_0$ is known. In $\R^3$ the problem is equivalent to $C\le\frac34|K|$ for all solutions of (1); we know $C<0.8091\,|K|$. Also open: the best factor in (2); the inequality (4) of item (xiv) for all bodies; the inequality of item (iii) for all bodies; for $n\ge n_0$ only bodies that are almost extremal in the Blaschke--Santal\'o
 inequality are left. Also open, as far as we know: Mustafaev's question in (ix) for $d\ge4$, and the largest value of $\min_uh_K(u)|K\cap u^\perp|/|K|$ in $\R^3$, which lies between $0.75019$ and $0.80902$ (items (ix) and (xii)).
 
-\noindent\emph{Credits.} (i) (the face theorem) and the $\R^4$ results in (ii) are new as far as we can tell; strict convexity of bodies of revolution for $n\ge4$ combines (i) with Alfonseca--Kim (for $n\ge5$ also their Theorem~5.4); in (iv) the Radon results, $r_er_p=RZ$ and the jet count are new as far as we can tell, while the equatorial curvature formula for $n\ge5$ is in Alfonseca--Kim (Lemma~5.2) and the even-dimensional inversion formula is classical; (v)--(viii) are new as far as we can tell (the crossing lemmas are elementary and may be folklore; the planar facts about normals used in (vii) are classical); the exclusions of polytopes, double cones and cylinders are known (cited above).
+\noindent\emph{Credits.} (i) (the face theorem) and the $\R^4$ results in (ii) are new as far as we can tell; strict convexity of bodies of revolution for $n\ge4$ combines (i) with Alfonseca--Kim (for $n\ge5$ also their Theorem~5.4); in (iv) the Radon results, $r_er_p=RZ$ and the jet count are new as far as we can tell, while the equatorial curvature formula for $n\ge5$ is in Alfonseca--Kim (Lemma~5.2) and the even-dimensional inversion formula is classical; (v)--(vii) are new as far as we can tell (the crossing lemmas are elementary and may be folklore; the planar facts about normals used in (vii) are classical); the statement of (viii) is contained in the earlier proposed proof (c) of V\'azquez \cite{Vaz26} (Section~\ref{sec:prev}), and our proof was found independently of it; the exclusions of polytopes, double cones and cylinders are known (cited above).
 In (ix) the example is new as far as we can tell; the rhombic dodecahedron, of which $K_0$ is a slightly flattened version, satisfies the inequality with $\ge$ in
 place of $>$ (Thompson 1993; Martini and Mustafaev \cite{MM10}). In (x), that $\psi=0$ characterizes ellipsoids is Martini's theorem; (a), (b) and the constant
 $1.3$ in (c) are new as far as we can tell, with short proofs; (d) rests on Fei's inequality. In (xii), the inequality (3), (b) and (c) are new as far as we can tell; the position
@@ -590,14 +604,16 @@ $\log\varrho_K$ are the potentials of an optimal transport problem on the sphere
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit records: \texttt{targets/busemann-petty-5-linear/AUDIT.md} (the computer-assisted theorem; not contained in the papers);\\
+Audit records: \texttt{targets/busemann-petty-5-linear/AUDIT.md} (the computer-assisted theorem);\\
 \texttt{targets/volume-product-global/AUDIT.md} (the two theorems for $n\ge n_0$; item (xiii), not contained in the papers);\\
 \texttt{targets/busemann-petty-5-8/AUDIT.md} (first to fifth passes);\\
 \texttt{targets/busemann-petty-8-revolution/AUDIT.md} (sixth pass, item (viii));\\
 \texttt{targets/busemann-petty-5-reductions/AUDIT.md} (items (ix) and (x); not contained in the papers);\\
 \texttt{targets/volume-product-intersection-body/AUDIT.md} (item (xi); not contained in the papers);\\
 \texttt{targets/busemann-petty-5-r3/AUDIT.md} (items (xii) and (xiv); not contained in the papers).\\
-Papers: Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems in high dimensions} (\texttt{paper/busemann-petty-high-dimensions/main.pdf}, 17~pp.; paper final, two independent paper
+Papers: Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem in dimensions five to twelve} (\texttt{paper/\allowbreak busemann-petty-5-certificates/\allowbreak main.pdf}, 12~pp.; paper final, passed two independent paper audits). It contains the computer-assisted
+theorem for $\settled$ with complete proofs, the certificates and the programs.\\
+Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems in high dimensions} (\texttt{paper/busemann-petty-high-dimensions/main.pdf}, 17~pp.; paper final, two independent paper
 audits). It contains the two theorems for $n\ge n_0$ with complete proofs, the second one with $(\log n)^3$ in place of $(\log n)^5$ in (2), but not the stronger forms.\\
 Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions} (\texttt{paper/busemann-petty-5/main.pdf}, version~5.1, 45~pp.; paper final, passed two independent paper audits for each of versions~1--5; version~2 contains the second pass, version~3 the third pass, version~4 the fourth pass, item (vi), and version~5 the fifth pass, item (vii); version~5.1 adds a note on item (viii)); Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of
 revolution} (\texttt{paper/busemann-petty-revolution/main.pdf}, 14~pp.; contains item (viii)).
@@ -667,6 +683,8 @@ operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s0022
 \bibitem[Spe26]{Spe26} S.~Spektor, \emph{Quantitative stability of the intersection body operator near the ball, and the dynamical origin of the two-dimensional degeneracy},
 arXiv:2607.09412 (2026).
 \bibitem[SZ26]{SZ26} Z.~Song, X.~Zhang, \emph{An $O(1)$ bound for the KLS constant}, arXiv:2610.01447v3 (2026).
+\bibitem[V\'az26]{Vaz26} {\raggedright A.~V\'azquez, public repository, \url{https://github.com/aadrianvv/kiwi-math-slopdrop}, texts of 14~December 2026 in the folders \texttt{busemann-petty-fifth}, \texttt{busemann-petty-fifth-two-blocks} and
+\texttt{busemann-petty-second}; on the main branch \texttt{projects/busemann-petty-section-rigidity} (\texttt{FIFTH.md}, \texttt{TWO-BLOCKS.md}, \texttt{MANY-BLOCKS.md}, \texttt{SECTION-ESTIMATES.md}).\par}
 \bibitem[Zaw25]{Zaw25} B.~Zawalski, \emph{On the homothety conjecture for the body of flotation and the body of buoyancy
 on a plane}, arXiv:2507.11850 (2025).
 \bibitem[Zha26]{Zha26} Y.~Zhang, \emph{A solution to Petty's polar projection problem}, arXiv:2611.17926 (2026).

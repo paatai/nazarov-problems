@@ -2,6 +2,21 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/bonnesen-counterexample
 
+## Credit added (22 December 2026, 16:48 PT)
+
+Before: `main.tex` md5 14e473a34598260af85bf7d28d8c3361, 25 references. After: `main.tex` md5 b99d7e27b87eba004a108906e74583ee, 26 pages, 26 references.
+
+1. Section 1.5, last sentence
+   - Old:
+```
+As far as we know, Theorem~\ref{t:lower} for even $k$ and Theorems~\ref{t:equator} and~\ref{t:three} are new.
+```
+   - New:
+```
+As far as we know, Theorem~\ref{t:lower} for even $k$ and Theorems~\ref{t:equator} and~\ref{t:three} are new, with one exception: for two bodies of revolution with parallel axes the statement of Theorem~\ref{t:equator} on real-analytic boundaries was proved before us by A.~V\'azquez Velasco \cite{Vaz26} (19~December 2026; not refereed, not checked by us). He needs the equality of the two functions only for directions in a sequence that tends to the axis.
+```
+2. Bibliography: new entry [Vaz26].
+
 ## Independent reading of the complements (22 December 2026, 05:37 PT)
 
 Before: `main.tex` md5 cc2110650223f7510a40534371220230, 26 pages, 24 references. After: `main.tex` md5 14e473a34598260af85bf7d28d8c3361, 26 pages, 25 references.
