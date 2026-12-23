@@ -1429,7 +1429,7 @@ No status word, count, theorem or proof changed. The notes in many entries above
 - *Marks* "Done on 22 December 2026" in the `STATUS.md` and `AUDIT.md` files that had asked for these changes.
 - *N053, 19:48 PT:* the remark on the sheet about supports made of arcs that touch or cross had been read by its author only, and the sheet did not say so. A second reader has now checked the proof line by line: correct. The sheet and `targets/ad-regular-zbar-kernel-2/AUDIT.md` say that it was added after the audit and has no independent reconstruction. `targets/jacobi-higher-order-criterion/NOTE.md` (new): that folder has statements without proofs; nothing from it is used.
 
-## Records brought up to date with the final versions of the reports (22 December 2026, 20:40 PT)
+## Records brought up to date with the final versions of the reports (22 December 2026, 20:14 PT)
 
 The audit records were compared with the last versions of the reports they rest on. Several reports were finished by their authors after the record had been made (literature, numerical tests, wording). No status word, count, theorem, proof or paper changed.
 

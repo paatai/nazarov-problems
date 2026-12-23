@@ -52,4 +52,4 @@ Upper bounds for the tail for the random plane wave; exact exponents for planar 
 ## Recorded
 22 December 2026, 04:36 PT: sheet N093, index entry `/tmp/coord/yaml/N093.yaml`, `/tmp/coord/log/N093.md`, `/tmp/coord/progress/N093.md`, `catalog/openness/C2_nodal.md`.
 
-22 December 2026, 20:15 PT: credit to Dalang–Mountford and Dalang–Walsh added here, on the sheet, in the index entry and in `catalog/openness/C2_nodal.md`. The section on literature of the blind report was finished after the record of 04:36 PT and had been overlooked. No statement and no verdict changes.
+22 December 2026, 20:05 PT: credit to Dalang–Mountford and Dalang–Walsh added here, on the sheet, in the index entry and in `catalog/openness/C2_nodal.md`. The section on literature of the blind report was finished after the record of 04:36 PT and had been overlooked. No statement and no verdict changes.

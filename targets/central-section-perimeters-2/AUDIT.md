@@ -27,7 +27,7 @@ Problem: N115 (Gardner, *Geometric Tomography*, Problem 7.6, two bodies; Alfonse
 ## Fixes
 None required. The points of Section 4 of the audit are appended to `constructor_A.md` as "Errata after the audit" (justifications of one or two lines, two numerical values, wording of credits).
 
-*Points of hostile audit B.* F2–F6 are settled by these errata and by the sheet. F1 (the path of bodies is changed a little before the parity argument) and the first half of F3 (Yaskin's theorem is uniqueness within the class of polytopes) are on the sheet. F7: "uncountably many pairs" is trivial by dilation, and the proof gives more: no two of the pairs are dilates of each other, because Γ_τ(e₃) does not depend on τ. This is Theorem 1(a) of the paper, and the sheet says it for (a) since 22 December 2026, 20:15 PT.
+*Points of hostile audit B.* F2–F6 are settled by these errata and by the sheet. F1 (the path of bodies is changed a little before the parity argument) and the first half of F3 (Yaskin's theorem is uniqueness within the class of polytopes) are on the sheet. F7: "uncountably many pairs" is trivial by dilation, and the proof gives more: no two of the pairs are dilates of each other, because Γ_τ(e₃) does not depend on τ. This is Theorem 1(a) of the paper, and the sheet says it for (a) since 22 December 2026, 20:11 PT.
 
 ## Known and new
 - Known: the question (open according to Gardner's update of 14 September 2026); uniqueness for polytopes (Yaskin 2010), for C¹ star bodies of revolution (Howard–Nazarov–Ryabogin–Zvavitch, unpublished, as reported), infinitesimally at the ball (Rusu 2008), in C² near the ball (this project, `targets/central-section-perimeters`); counterexamples without symmetry (Ryabogin–Yaskin 2013).
