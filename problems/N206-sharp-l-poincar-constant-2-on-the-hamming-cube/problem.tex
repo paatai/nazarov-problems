@@ -27,7 +27,7 @@
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: $L^1$ Poincar\'e inequality on the discrete cube).\\
 \textbf{Source:} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Square functions and the Hamming cube: Duality}, Discrete Analysis 2018, Paper No.~1, 18~pp.; arXiv:1706.01930, DOI 10.19086/da.3113 \cite{INV}. Section~1, after Corollary~1.2, around eq.~(3), p.~2; repeated in Section~3.5.1, p.~12.\\
 \textbf{Literature status:} SOLVED (preprints): yes, $\sqrt{2/\pi}$ is the sharp constant for real-valued functions; first public proof by Tomar \cite{Tom}, independent proof of a stronger inequality by Han and Wang \cite{HW}, Corollary~6.1 (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} found already solved in the literature \cite{Tom,HW}; the proof was checked independently twice by this project.
+\textbf{Our progress:} found already solved in the literature \cite{Tom,HW}; the proof was checked independently twice by automated readers of this project.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -111,13 +111,14 @@ By an identity of Hurwitz \cite{Hu} the last sum is $\sum_{A\not\ni i}|A|!\prod_
 \noindent Optimality: see the remark after the conjecture; with $f=\tanh\bigl(an^{-1/2}\sum_jx_j\bigr)$, $n\to\infty$ and then $a\to\infty$, the ratio of the two sides tends to $1$.
 
 \smallskip
-\noindent\emph{Why this counts as solved.} Both papers are unrefereed preprints (automated assistance disclosed by the authors). The proof is complete and elementary; it was checked independently twice by this project, line by line, and no gap was found (\texttt{catalog/recheck/sweep2\_G.md}, block N206, and \texttt{catalog/\allowbreak recheck/\allowbreak second\_check\_N206.md}, with proofs of the identity of Hurwitz and of the statement on unimodal sequences). A public machine-checked formalization of the theorem, by a slightly different route \cite{Tom}, exists; it was rebuilt in the second check, but the status does not rest on it. No objection was found (December 2026); Fu and Gao \cite{FG} quote the result. The status should be revisited if a critique appears. The curator of this collection is a co-author of the source \cite{INV} and of \cite{ILHV,IS,DIRX,IHV}, and is not an author of \cite{Tom} or \cite{HW}.
+\noindent\emph{Why this counts as solved.} Both papers are unrefereed preprints (automated assistance disclosed by the authors). The proof is complete and elementary; it was checked independently twice by automated readers of this project, line by line, and no gap was found (\texttt{catalog/recheck/sweep2\_G.md}, block N206, and \texttt{catalog/\allowbreak recheck/\allowbreak second\_check\_N206.md}, with proofs of the identity of Hurwitz and of the statement on unimodal sequences). A public machine-checked formalization of the theorem, by a slightly different route \cite{Tom}, exists; it was rebuilt in the second check, but the status does not rest on it. No objection was found (December 2026); Fu and Gao \cite{FG} quote the result. The status should be revisited if a critique appears. The curator of this collection is a co-author of the source \cite{INV} and of \cite{ILHV,IS,DIRX,IHV}, and is not an author of \cite{Tom} or \cite{HW}.
 
 \smallskip
 \noindent\emph{Remarks.} (i) By (4), $|\nabla\Delta^{-1}(g-\E g)|\le\sqrt{\pi/2}\,\|g\|_\infty$ at every point, for real $g$. This is the dual form of the inequality. With $\frac\pi2$ in place of $\sqrt{\pi/2}$ it is due to \cite{BELP}. On the sheet of N207 it is used for the lower bound $(2/\pi)^{(4-3p)/2}$ of the constants $c_p$ and $T_p$, $1<p<\frac43$. (ii) For fixed $n$ the method gives an explicit constant $c_n<\sqrt{\pi/2}$ \cite[Theorem~1.1]{Tom}. (iii) Not part of this problem, and open: the sharp constant for complex-valued $f$. It lies between $\sqrt{\pi/2}$ and $\pi^{3/2}/4$ \cite[Remark~5.1]{Tom}; Step~2 uses real coefficients.
 
 \section{Our progress}
 No result of our own. The problem was found already solved in the literature \cite{Tom,HW}; the contribution of this project is the two independent checks of the proof.
+This sheet and the checks reported on it were generated using Grok Bot using Grok Build; the checks do not replace refereeing.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

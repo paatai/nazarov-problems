@@ -101,6 +101,9 @@ def main():
              "reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). "
              "Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.")
     L.append("")
+    L.append("All audits, blind reconstructions, readings and paper audits mentioned here, on the sheets and in the papers were made by "
+             "automated readers (Grok Bot using Grok Build), not by human referees. No result of this project has been refereed.")
+    L.append("")
     L.append("## 1. Problems checked")
     L.append("")
     counts = bi.counts_section(probs)

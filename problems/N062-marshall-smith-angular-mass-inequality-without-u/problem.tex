@@ -35,7 +35,7 @@ question originates in D.~E.~Marshall and W.~Smith~\cite{MS99}, Section~1.\\
 \textbf{Literature status:} SOLVED (unrefereed public proof of 18~December 2026): yes, for every sector. A.~V\'azquez Velasco \cite{Vaz1} proved that for every $\eps\in(0,\pi)$ there is $\delta(\eps)>0$ such that
 $\int_{f^{-1}(\Sigma_\eps)}|f|\,dA\ge\delta(\eps)\int_\D|f|\,dA$ for every integrable holomorphic function $f$ in the unit disc $\D$ with $f(0)=0$; here $\Sigma_\eps=\{|\arg w|<\eps\}$, and univalence is not needed. With $|f|^p(1-|z|^2)^\beta$ in place of $|f|$, where $p>0$ and $\beta>-1$,
 the inequality holds if and only if $p(2-2\eps/\pi)<2+\beta$ \cite{Vaz2}. Consequence: the conjecture of Ortel and Smith (1988) on the arguments of extremal dilatations is true. See Section~\ref{sec:prev}.\\
-\textbf{Our progress:} found already solved in the literature \cite{Vaz1,Vaz2}; the proofs were checked independently twice by this project. The priority is V\'azquez's, also for the conjecture of Ortel and Smith. This sheet contains another proof of these results. It was found later (21~December 2026, recorded on 22~December) and without knowledge of his texts; it has the same plan and different estimates, and it is verified (passed hostile audit and blind reconstruction).
+\textbf{Our progress:} found already solved in the literature \cite{Vaz1,Vaz2}; the proofs were checked independently twice by automated readers of this project. The priority is V\'azquez's, also for the conjecture of Ortel and Smith. This sheet contains another proof of these results. It was found later (21~December 2026, recorded on 22~December) and without knowledge of his texts; it has the same plan and different estimates, and it is verified (passed hostile audit and blind reconstruction).
 Not in his texts are a stronger statement on extremal dilatations, the bound $\delta(\eps)\le24\eps^2$ for small $\eps$, and explicit constants for wide sectors --- see the section \emph{Our progress} below.
 
 \section{Statement}
@@ -80,7 +80,7 @@ Is it true that for every $\eps\in(0,\pi)$ there is $\delta(\eps)>0$ such that
   \emph{Idea of his proof.} If $f$ has no values in $\Sigma_\eps$, then a power of $-f$ has a positive real part. By Harnack's inequality and a lower bound for harmonic measure, the mass of $f$ in the part of a boundary box at relative height between $1/K$ and $2/K$ is then at most $CK^{-\tau}$ times the mass in the part at relative height between $1$ and $2$, with some $\tau>0$. Normal families extend this to functions with little mass in the sector. A sum over dyadic rows of boxes gives
   $\int_{\rho_0<|z|<1}|f|\,dA\le\frac12\|f\|_1+C\int_{f^{-1}(\Sigma_\eps)}|f|\,dA$ with some $\rho_0<1$, and a second compactness argument finishes the proof.
 
-  \emph{Why this counts as solved.} The texts are not refereed. Two readers of this project read both of them completely, line by line and independently of each other (22~December 2026), and found no gap. Moreover, the section \emph{Our progress} contains a complete proof that does not use them.
+  \emph{Why this counts as solved.} The texts are not refereed. Two automated readers of this project read both of them completely, line by line and independently of each other (22~December 2026), and found no gap. Moreover, the section \emph{Our progress} contains a complete proof that does not use them.
 \item \emph{Univalent case} (Marshall--Smith \cite[Theorem~1.1]{MS99}): for every $\eps>0$ there is $\delta>0$ such
   that $\int_{f^{-1}(\Sigma_\eps)}|f|\,dA>\delta\|f\|_1$ for every univalent $f\in L^1_a$ with $f(0)=0$.
 \item \emph{Weights and powers, univalent case.} Consider the same inequality with $|f|^p(1-|z|^2)^\beta$ in place of $|f|$, where $p>0$ and $\beta>-1$. For univalent $f$ with $f(0)=0$ it holds for every $\eps>0$ if $p=1$, $\beta\ge0$
@@ -222,6 +222,7 @@ Also $\int_{f^{-1}(\Sigma_\eps\cup-\Sigma_\eps)}|f|\,dA\ge\frac{1/C_{00}-\cos\ep
 and the sector $\Sigma_\eps$ carries at most $24\eps$ of it. Other domains were not considered.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 {\raggedright\smallskip\noindent Audit records: \texttt{targets/bergman-angular-mass-2/AUDIT.md} (Theorems~1 and~2, Corollary~3) and \texttt{targets/bergman-angular-mass/AUDIT.md} (earlier results).\\
 Paper, with the complete proof of Theorem~2: Curated by Paata Ivanisvili, \emph{The Marshall--Smith inequality for Bergman functions without univalence} (\texttt{paper/bergman-angular-mass-sectors/main.pdf}, version~1.2, 9~pp.; paper final, passed two independent paper audits; version~1.2 adds the credit to V\'azquez).\\

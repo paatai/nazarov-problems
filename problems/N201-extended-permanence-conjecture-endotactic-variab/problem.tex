@@ -27,7 +27,7 @@
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: chemical reaction network theory; polynomial and power-law dynamical systems with time-dependent rates).\\
 \textbf{Source:} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050, DOI 10.1137/100812355 \cite{CNP}. Section~1 (Introduction), p.~2, and Section~4 ``Endotactic networks'', displayed conjecture with footnote (p.~10 of arXiv v2).\\
 \textbf{Literature status:} SOLVED (preprint): the conjecture is true, also for power-law systems with real exponents; Mislan \cite[Theorem~2.2]{Mis} and, with a second proof, Correia \cite[Theorem~1, Proposition~6.1]{Cor26} (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} found already solved in the literature \cite{Mis,Cor26}; the proofs were checked independently twice by this project.
+\textbf{Our progress:} found already solved in the literature \cite{Mis,Cor26}; the proofs were checked independently twice by automated readers of this project.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -132,7 +132,7 @@ for all small $h$.
 \end{proof}
 
 \smallskip
-\noindent\emph{What was checked, and repairs.} Two readers of this project read \cite{M1}, \cite[Sections~2--5]{Mis} and \cite[Theorem~1, Sections~2--5, Proposition~6.1]{Cor26} line by line, independently of each other, and found no gap (\texttt{catalog/recheck/deep\_check\_N199\_N202\_A.md} and \texttt{\ldots\_B.md}, 21~December 2026). The only repair is the small change for negative exponents in \cite{Mis} described above. In the proof above the explicit choice of $\rho_t$ replaces a compactness argument of \cite{M1}, which is also correct. Machine-checked formalizations of some of these results exist; they were not used.
+\noindent\emph{What was checked, and repairs.} Two automated readers of this project read \cite{M1}, \cite[Sections~2--5]{Mis} and \cite[Theorem~1, Sections~2--5, Proposition~6.1]{Cor26} line by line, independently of each other, and found no gap (\texttt{catalog/recheck/deep\_check\_N199\_N202\_A.md} and \texttt{\ldots\_B.md}, 21~December 2026). The only repair is the small change for negative exponents in \cite{Mis} described above. In the proof above the explicit choice of $\rho_t$ replaces a compactness argument of \cite{M1}, which is also correct. Machine-checked formalizations of some of these results exist; they were not used.
 
 \smallskip
 \noindent\emph{Why this counts as solved.} The manuscripts are not refereed, and \cite{M1} has no named human authors; automated assistance is disclosed by the authors in all cases. But the proofs are complete and human-readable, there are two different constructions of the decisive function $F_h$, and both passed two independent complete checks. A variant of the lemma was proved again by Cappelletti and Cuniberti \cite[Proposition~6.3]{CC}. No objection to these manuscripts was found (December 2026). The status should be revisited if a critique appears. The curator of this collection is not an author of any of them.
@@ -146,6 +146,7 @@ for all small $h$.
 
 \section{Our progress}
 No result of our own. The problem was found already solved in the literature \cite{Mis,Cor26,M1}; the contribution of this project is the two independent checks of the proofs.
+This sheet and the checks reported on it were generated using Grok Bot using Grok Build; the checks do not replace refereeing.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

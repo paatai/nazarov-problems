@@ -28,7 +28,7 @@
 (1) F.~Nazarov, X.~Tolsa, A.~Volberg, \emph{On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension~1}, Acta Math.\ \textbf{213} (2014), no.~2, 237--321, DOI~10.1007/s11511-014-0120-7; arXiv:1212.5229; Introduction, pp.~1--3 (key passage p.~3 of arXiv v2) \cite{NToV14}.
 (2) B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112, DOI~10.1016/j.aim.2018.09.025; arXiv:1612.04754; \S1, p.~3 \cite{JNT18}.\\
 \textbf{Literature status:} SOLVED (preprint): yes \cite[Theorem~1.3]{UR26} (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} found already solved in the literature \cite{UR26}; two readers of this project checked the
+\textbf{Our progress:} found already solved in the literature \cite{UR26}; two automated readers of this project checked the
 proof, independently of each other. In addition an independent proof by a different method, verified (passed hostile audit and blind reconstruction), for all pairs with $d\le59$, and in every dimension for $n\le14$ and for $n\ge d-14$ (Section~\ref{sec:prog}).
 
 \section{Statement}
@@ -66,7 +66,7 @@ So, for $r=1$, testing $R^n_\mu1$ with $u$ (minus a mean value) times a cut-off 
 \item[(4)] \emph{Counting.} By (3), between a flat cell and a non-flat cell inside it there is a cell with large oscillation. With (1) and (2) it follows that the non-flat cells form a Carleson family, for every degree of flatness. This is the bilateral weak geometric lemma, which implies uniform rectifiability \cite[Part~I, Theorem~2.4]{DS93}.
 \end{enumerate}
 The form in (3) is positive for each normal direction separately. So the maximum principle mentioned in the statement above is not needed.
-\item \emph{Why this counts as solved.} The preprint is not refereed, and no human author is named (automated assistance disclosed by the authors). Its proof is a complete text that does not rest on a computation or on a formalization. Two readers of this project checked the complete proof line by line, independently of each other, and found no gap, only one wrong count without consequences (\texttt{catalog/recheck/deep\_check\_N046\_A.md} and \texttt{deep\_check\_N046\_B.md}, 21~December 2026). The only deep result used from outside is the theorem of David and Semmes in (4). The machine-checked formalization of the theorem was not used here. No objection, correction or withdrawal is known (21~December 2026). The status should be revisited if a critique appears.
+\item \emph{Why this counts as solved.} The preprint is not refereed, and no human author is named (automated assistance disclosed by the authors). Its proof is a complete text that does not rest on a computation or on a formalization. Two automated readers of this project checked the complete proof line by line, independently of each other, and found no gap, only one wrong count without consequences (\texttt{catalog/recheck/deep\_check\_N046\_A.md} and \texttt{deep\_check\_N046\_B.md}, 21~December 2026). The only deep result used from outside is the theorem of David and Semmes in (4). The machine-checked formalization of the theorem was not used here. No objection, correction or withdrawal is known (21~December 2026). The status should be revisited if a critique appears.
 \item \emph{Related work.} The blow-up in (3) is close to the cylindrical blow-up of \cite[Section~11]{JNT18}, where the limit heights are harmonic; \cite{UR26} does not cite it, as Hoffman \cite{Hof26} points out. The plan (2)--(4), with a different argument for (3), is that of Tolsa's theorem on uniform measures \cite{Tol15}. Cao \cite{Cao26} extends the method to Heisenberg groups. Hoffman--Jaye \cite{HJ25} and Hoffman--Hyde--Mourgoglou \cite{HHM26} mention the solution as a claim; none of these papers reports a check of the proof.
 \item \emph{Openness before the solution.} Tolsa, ICM 2026 \cite[text before Question~4.4]{Tol26}: ``The David-Semmes problem is still open when $n$ is an integer such that $1<n<d-1$.''
 \item \emph{What is not covered.} Measures without lower regularity: sets of finite $\mathcal H^n$ measure (problem N050) and a criterion for general measures (problem N037). The classification of reflectionless measures, which would give another proof, is open (problems N051 and N052).
@@ -87,6 +87,7 @@ $L$ ranging over affine $n$-planes. For AD-regular $\mu$ this is condition (iii)
 
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

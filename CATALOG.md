@@ -5,6 +5,8 @@ followed by problems attributed to Nazarov in later papers. Compiled by `scripts
 and `catalog/attributed/*.md`. Paper list: `data/master_list.json` (zbMATH author `nazarov.fedor-l`, arXiv, OpenAlex,
 archived MSU publication page). Problem IDs are `<paper id>-Q<k>`; openness verdicts are in [OPEN_STATUS.md](OPEN_STATUS.md).
 
+All assessments, checks and readings of this project were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
 Papers listed: 144. Papers catalogued: 144. Problems extracted from papers: 266. Attributed-problem files: 26.
 
 ## Paper index
@@ -7362,7 +7364,7 @@ with the series converging in the Fréchet topology of \(\mathcal S\)? (Cassese�
 
 ### Which Cayley graphs admit a factor-of-i.i.d. perfect matching? (Lyons–Nazarov)
 
-**Status: LARGELY SOLVED. The non-amenable case and the bipartite case are done. The amenable non-bipartite case (for example one-ended graphs) is OPEN.**
+**Status: LARGELY SOLVED. The non-amenable case, the abelian case (every generating set) and the bipartite case are done. Non-bipartite Cayley graphs of amenable non-abelian groups (for example one-ended ones such as the kagome lattice) are OPEN.**
 
 #### Origin
 R. Lyons, F. Nazarov, *Perfect matchings as IID factors on non-amenable groups*, European J. Combin. 32 (2011). They prove the result for bipartite non-amenable Cayley graphs and ask the general question. The question appears as Question 13.5 in the Kechris–Marks survey on descriptive graph combinatorics.
@@ -7389,8 +7391,9 @@ Question: for which \((\Gamma,S)\) is there a \(\Gamma\)-equivariant measurable 
 #### Known results
 - **Non-amenable \(\Gamma\):** always yes (Csóka–Lippner 2017).
 - **Bipartite \(G\):** yes if and only if \(\Gamma\) is not of the form \(\mathbb Z\ltimes\Delta\) with \(\Delta\) a finite normal subgroup of odd order (Bowen–Kun–Sabok, Theorem 1.4).
-- **Usual Cayley graph of \(\mathbb Z\):** no. **\(\mathbb Z^d\), \(d\ge2\):** yes (Timár).
-- **Open:** amenable non-bipartite Cayley graphs, in particular the one-ended case (Bowen–Kun–Sabok, Question 1.5).
+- **Usual Cayley graph of \(\mathbb Z\):** no. **\(\mathbb Z^d\), \(d\ge2\):** yes (attributed to Timár by Lyons–Nazarov).
+- **Abelian groups, every generating set:** settled by F. Weilacher, *Borel edge colorings for finite-dimensional groups*, Israel J. Math. 263 (2024), arXiv:2104.14646, Theorem 2 and Proposition 1. Free rank \(\ge2\): Borel, hence factor-of-i.i.d., perfect matchings for every generating set (e.g. the triangular lattice as a Cayley graph of \(\mathbb Z^2\)); \(\mathbb Z\times\Delta\): yes iff \(|\Delta|\) is even.
+- **Open:** non-bipartite Cayley graphs of amenable non-abelian groups, in particular the one-ended case (Bowen–Kun–Sabok, Question 1.5); example: the kagome lattice, a Cayley graph of the wallpaper group \(\langle a,b\mid a^3=b^3=(ab)^3=1\rangle\) (Bencs–Hrušková–Tóth, Discrete Math. 347 (2024), give factor-of-i.i.d. Schreier decorations of it but no perfect matching).
 
 #### Assessment
 The remaining case (BKS Question 1.5) is precise. Difficulty: hard, requiring descriptive-combinatorics and measurable-matching technology. Possibly tractable for special classes (for example amenable groups of polynomial growth), but I found no partial progress during this search.
