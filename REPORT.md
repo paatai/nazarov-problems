@@ -260,7 +260,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-203 final papers (each passed two separate paper audits), 4289 pages in total.
+203 final papers (each passed two separate paper audits), 4293 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -276,7 +276,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [On the Bang degree of smooth functions: polynomials, arithmetic operations and changes of variable](paper/bang-degree/main.pdf) | N143, N144, N145 | 18 | final |
 | [Planar convex bodies are not determined by the lengths of their chords tangent to a disc](paper/barker-larman-counterexample/main.pdf) | N116 | 28 | final |
 | [The planar Barker–Larman problem: rigidity near odd discs and rigorous near-counterexamples](paper/barker-larman-planar/main.pdf) | N116 | 15 | final |
-| [Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential](paper/basin-tails/main.pdf) | N066 | 13 | final |
+| [Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential](paper/basin-tails/main.pdf) | N066 | 14 | final |
 | [Improved Beckner inequalities on the Hamming cube for all exponents between 1 and 2](paper/beckner-cube/main.pdf) | N204 | 13 | final |
 | [Nonexistence of a Bellman function for one-sided bumps](paper/bellman-bump/main.pdf) | N022 | 13 | final |
 | [The Bellman equation of a dyadic estimate: necessity and sufficiency in the viscosity sense](paper/bellman-equation-viscosity/main.pdf) | N012 | 17 | final |
@@ -302,7 +302,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [On a question of Kiselev, Nazarov and Shterenberg: continuity in H^r, 0<r<1/2, for the critical fractal Burgers equation](paper/burgers-continuity/main.pdf) | N171 | 14 | final |
 | [Busemann's inequality for k-intersection bodies](paper/busemann-k-intersection/main.pdf) | N118 | 20 | final |
 | [A sharp Hausdorff–Young inequality for homogeneous functions and Busemann's inequality for k-intersection bodies](paper/busemann-k-intersection-full/main.pdf) | N118 | 16 | final |
-| [Volume inequalities for k-intersection bodies near the middle dimension and near ellipsoids](paper/busemann-k-intersection-local/main.pdf) | N118 | 12 | final |
+| [Volume inequalities for k-intersection bodies near the middle dimension and near ellipsoids](paper/busemann-k-intersection-local/main.pdf) | N118 | 13 | final |
 | [The fifth Busemann–Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions](paper/busemann-petty-5/main.pdf) | N112 | 45 | final |
 | [The fifth Busemann–Petty problem in dimensions five to twelve](paper/busemann-petty-5-certificates/main.pdf) | N112 | 12 | final |
 | [The eighth Busemann–Petty problem in dimensions three and four](paper/busemann-petty-8/main.pdf) | N113 | 20 | final |
@@ -426,7 +426,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Weird matrix functions are dense in L^p: on a question of Baratchart, Nazarov and Peller](paper/respectable-interior/main.pdf) | N152 | 16 | final |
 | [A supermartingale proof of the reverse Jensen inequality for the conditional gauge](paper/reverse-jensen-gauge/main.pdf) | N174 | 13 | final |
 | [The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds](paper/riesz-max-principle/main.pdf) | N047 | 17 | final |
-| [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) | N037, N041, N045, N050, N056 | 22 | final |
+| [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) | N037, N041, N045, N050, N056 | 23 | final |
 | [Non-uniqueness of rough-data solutions of the critical fractal Burgers equation](paper/rough-burgers/main.pdf) | N170 | 18 | final |
 | [Strongly asymptotically Toeplitz composition operators](paper/sat-composition/main.pdf) | N167 | 13 | final |
 | [Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count](paper/saw-maximal-paths/main.pdf) | N210 | 20 | final |
@@ -455,7 +455,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Congruent dissections of the equilateral triangle: certified impossibility for grid-aligned pieces](paper/triangle-dissection/main.pdf) | N230 | 10 | final |
 | [Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range t=o(r)](paper/tsirelson-moderate/main.pdf) | N077 | 16 | final |
 | [On the sharp constant in Turán's lemma for exponential sums](paper/turan-constant/main.pdf) | N129 | 16 | final |
-| [Turán's lemma with small exceptional sets: partial results on a question of Nazarov](paper/turan-small-sets/main.pdf) | N234 | 30 | final |
+| [Turán's lemma with small exceptional sets: partial results on a question of Nazarov](paper/turan-small-sets/main.pdf) | N234 | 31 | final |
 | [Turán's lemma with small exceptional sets, II: exceptional sets with small neighbourhoods](paper/turan-small-sets-2/main.pdf) | N234 | 14 | final |
 | [The two-point Bellman condition is not necessary for gradient estimates on the Hamming cube](paper/two-point-bellman/main.pdf) | N209 | 12 | final |
 | [Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary](paper/uncentered-maximal-dimension/main.pdf) | N029 | 43 | final |
