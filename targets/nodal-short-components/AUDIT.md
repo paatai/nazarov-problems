@@ -20,7 +20,7 @@ For η > 0 let χ_η be 1 on [0, 2πj+η/2], 0 on [2πj+η, ∞) and linear in b
 | `constructor_A.md` | c7d085e3a0695a366acfe4201561f8f4 (audited); bae025fcded153c18490d9cfcfe48c39 (now) | since the audit only Section 12, "Errata after the audit", was added |
     20|| `audit_hostile_A.md` | c4eb204b8616f92978a51adf352a9eb0 | hostile audit |
 | `blind_statements_A.md`, `blind_hints_A.md` | 80b337dc31c1cb8df4f7189b2fcbbf72, 5019dd5b36d2367024b8821e390eb1bd | the hints were not opened by the reconstructor |
-| `blind_reconstruction_A.md` | fe514475db2881f99d7c2ae1d5344d9e | blind reconstruction, level 1; version of 04:26 PT, complete proofs (its author was still adding a numerical test) |
+| `blind_reconstruction_A.md` | e3e6fcb5c22514e372a9fd02df3daae6 | blind reconstruction, level 1; final, 05:44 PT. The record was made with the version of 04:26 PT, complete proofs (md5 fe514475db2881f99d7c2ae1d5344d9e); after that only numerical tests and wording changed |
 
 `code_A/`, `code_audit_A/`, `code_blind_A/`: numerical tests; no proof depends on them. Quoted: `targets/nodal-small-components-clt/constructor_A.md` (Theorem 1 there is verified, see its `AUDIT.md`); the reconstruction does not use it.
 

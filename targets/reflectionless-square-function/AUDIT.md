@@ -190,5 +190,10 @@ The list "Open" above is unchanged. Not treated: the critical exponent 2k/(3s+3-
 ## Not part of this record
 `constructor_A3.md` (gaps in the support, 05:23 PT) has not been checked by anybody.
 
+`constructor_A4.md` (md5 956ed415a93798baf34228778c3875a1) and `constructor_A5.md` (md5 a67490f27527c3dee01c391e91d8ebab): limits of the method for s >= 4/3. State of the checks:
+- Hostile audit (`audit_hostile_A4.md`, 12:16 PT, md5 cd557e621c4b1e334ab5c4c9909dde88): all theorems VALID, no error in a proof. The comments on what they mean are too strong; required changes of wording W1–W3 (null planes and positivity are *not* shown to exclude each other; the exclusion concerns kernels with κ_1 < κ_2 and corrections of natural size only; N047 is concerned only as far as it is deduced from N052(a)) and R1–R3 (absolute convergence in Proposition A4.3, an interval in Comment 4, credit to H. Farag and L. Prat). They are not entered in the constructor files; whoever quotes these files has to use the wording of the audit. This also concerns item 1 of `errata_A.md`.
+- Blind reconstruction (`blind_reconstruction_A4.md`, 12:53 PT, md5 4e684bf147b9719d59ddb2ac51370629): complete proof of Theorem A4.1 only. Theorem A4.2, Proposition A4.3 and Corollary A4.4 were not reconstructed. Of Theorem A5.1 the convergence and the sign of Δ are proved, the identity itself was only confirmed numerically; Corollary A5.2 is conditional on it. No statement was found to be false.
+- So only Theorem A4.1 has passed both checks. The others are *not* recorded as results; nothing of this is on a sheet or in the paper. They say nothing about N052(a), N047 or N055.
+
 ## Recorded
 Part 2 recorded at 05:38 PT. Sheets N052 (Theorem III, step (vii) of the outline, credits, 2 new references) and N055 (part (b) of the Theorem now for every g <= 2k/3, outline), one sentence on N047. Status partial on all three; literature status unchanged. One dated line each in `catalog/openness/B_riesz.md` (P092-Q2/P104-Q1; P104-Q3).

@@ -43,7 +43,7 @@ The auditor and the recorder are the same. The audit report was finished (03:22 
 - `constructor_A.md`: audited version `2c344b9200e69bedc8f4c5529153802a` (02:48 PT; the version named in the order, `29e21d12b73678a072a67aa19a655b36`, was compared line by line, no claim changed). With the section "Errata after the audit": `cdf0f05844f390c49dba6694591eed77`; the audited text is unchanged.
 - `audit_hostile_A.md`: `aa96a4eae3a2e734e035917fc692af23` (03:22 PT); code `code_audit_A/`.
 - `blind_statements_A.md`: `374717b6f3651006380fa11ac4c18138` (corrected description of Huovinen's set); version read by the blind reconstruction `b208c6ef8d27370248403f9b9bc85c1d`.
-- `blind_reconstruction_A.md`: `e8d87014510dd0e4b600b7610e279f55` (proofs 03:18 PT, final 03:26 PT with Huovinen's set in the right form and a section on literature); code `code_blind_A/`.
+- `blind_reconstruction_A.md`: `e8d87014510dd0e4b600b7610e279f55` (proofs 03:18 PT, version of 03:26 PT with Huovinen's set in the right form and a section on literature); now `e8c877419cfa1cef353c563c1b75ffc1` (03:54 PT; only the paragraph on the course of the work changed); code `code_blind_A/`.
 - `code_A/`: numerical evidence of the constructor, not used in a proof.
 
 ## Fixes

@@ -102,7 +102,7 @@ F1–F5, F7: applied on the sheet; listed as errata at the end of `constructor_A
 
 ## Fourth result: Theorem D
 
-**Files (md5).** `constructor_A5.md`: audited version `b66845eb98998e79deac63a0a33b1a07` (04:11 PT); with the section "Errata after the audit" `cc4cd7ca7f06f615fc41a7f74291c701`. `blind_statements_A5.md` `bebd46c76996d90dd824d06c31fa1e11`. `audit_hostile_A5.md` `473fd51aa6929218c141589679f7a63d`, code `code_audit_A5/`. `blind_reconstruction_A5.md` `36ac40feed2213b800a9d9e6682c9c32`, code `code_blind_A5/`.
+**Files (md5).** `constructor_A5.md`: audited version `b66845eb98998e79deac63a0a33b1a07` (04:11 PT); with the section "Errata after the audit" `cc4cd7ca7f06f615fc41a7f74291c701`. `blind_statements_A5.md` `bebd46c76996d90dd824d06c31fa1e11`. `audit_hostile_A5.md` `473fd51aa6929218c141589679f7a63d`, code `code_audit_A5/`. `blind_reconstruction_A5.md` `c1019a4c263ff8ab759a965ccbe02bba` (final, 04:58 PT; first recorded with `36ac40feed2213b800a9d9e6682c9c32`, since then notation, numerical checks and the literature section), code `code_blind_A5/`.
 
 **Checks.**
 1. *Hostile audit A5* (04:13–04:23 PT): Theorem 16 (R10) and Corollaries 17, 19 VALID; Theorem 18 (R11) VALID with one corrected citation (F1). Attacked: the bounded partial sums of the matching at block boundaries and in long sparse blocks, the count of free lattice points, the use of the ranks of Λ for the subset Λ_0, the pointwise bound of the lattice part at the points of the other runs, the sum over one run, uniformity, known limits (Ingham), numerics (exact test of the matching on 1320 adversarial sets, direct minimization of the quotient).

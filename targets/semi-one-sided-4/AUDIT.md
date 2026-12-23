@@ -18,7 +18,7 @@ Let θ > 1 and R(θ) = min{r ≥ 1 : (θ−1)θ^{r−1} > 1}.
 | `constructor_A.md` | 9f295a7d9064bc86d0a50e74396211c4 (audited); 8aee92242223fcca4c53184d86100516 (now) | Theorems 1, 2, 4, Corollaries 3, 5, Proposition 6. Since the audit only the last section, "Errata after the audit", was added |
 | `audit_hostile_A.md` | 304b317f9610950fae2b93fc16a0dae4 | hostile audit; Section 5 contains an addition (Theorem U) |
 | `blind_statements_A.md` | 2b1da9137eeef7032f126d6743072f3b | T1–T4 |
-| `blind_reconstruction_A.md` | 97e10d2fa336825c7498b646cfe3ba64 | blind reconstruction, level 1 |
+| `blind_reconstruction_A.md` | 1078f382baa6b68a36eab4acfc541f9d | blind reconstruction, level 1; final, 05:40 PT. The record was made with the version of 05:25 PT (md5 97e10d2fa336825c7498b646cfe3ba64); after that Section 8 was rewritten (statement T4⁺) |
 
 `code_A/`, `code_audit_A/`, `code_blind_A/`: numerical and exact tests; no proof depends on them.
 
@@ -50,8 +50,8 @@ Let θ > 1 and R(θ) = min{r ≥ 1 : (θ−1)θ^{r−1} > 1}.
 *Literature, both checks.* Auditor and blind reconstructor found Jöricke's paper independently. The reconstructor could not read A. B. Aleksandrov, *Gap series and pseudocontinuations. An arithmetic approach* (Algebra i Analiz 9 (1997), no. 1, 3–31), and asked that somebody look at it before the novelty of 3. is stated. The auditor has read it (introduction and all theorems): it treats equality a.e. on the whole circle or on an arc, not sets of positive measure, and leaves open even there whether every Hadamard lacunary set has the property. So the reservation is settled.
 
 ## Additions that are not part of the verified record
-(i) Theorem U (`audit_hostile_A.md`, Section 5, with proof): in 3. every set of positive measure is enough. It was found by the auditor; it needs an independent check. If it is confirmed, item (8)(c) of the sheet should be replaced by it. It has no consequence for the question itself.
-(ii) Blind reconstruction, Section 8, with a short proof by differences: every set of positive measure is enough if infinitely many integers M divide all but finitely many of the q_j (a slight extension of Jöricke's case). Read by the recorder: correct. It is contained in (i).
+(i) Theorem U (`audit_hostile_A.md`, Section 5, with proof): in 3. every set of positive measure is enough. It was found by the auditor. *Confirmed after this record:* Section 8 of the blind reconstruction (T4⁺, 05:26–05:40 PT) states and proves the same theorem independently. It is Corollary H.1 of the final paper `paper/semi-one-sided`, which passed two paper audits, and the sheet N134 names it with the paper. It has no consequence for the question itself.
+(ii) Blind reconstruction, Section 8 in the version of 05:25 PT, with a short proof by differences: every set of positive measure is enough if infinitely many integers M divide all but finitely many of the q_j (a slight extension of Jöricke's case). Read by the recorder: correct. It is contained in (i).
 
 ## What stays open
 The question; the lemma for heads with several terms in each of many scales (far spectral sets with several short intervals per scale, or with intervals much longer than 1/a, at many scales); lacunary heads with small ratio for ½ ≤ |F| ≤ R/(R+1). The obstruction for blocks is described in Section 5 of `constructor_A.md` and in `SKETCH.md`.

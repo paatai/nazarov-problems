@@ -42,7 +42,7 @@ CA, HA, RA = `constructor_A.md`, `audit_hostile_A.md`, `blind_reconstruction_A.m
 | Remark 6.3 | rb, Section 6 | ca, ha, rb, ra (as Theorem 4 there); here derived from Lemma 6.2 |
 | Theorem 8(a) | rb, Section 4 | ca, ha, rb, ra; the finite and the countable case are treated together, other numerical constants |
 | Theorem 8(b), Remark 7.1 | rb, Section 3; Section 9, item 5 | ca, ha, rb, ra |
-| Section 8, (2) and (3) | HA, Section 4 (general remark); sheet N141 | auditor; short. **The last step of (2) is new in the final version** (`REVISIONS.md`): idea of both paper auditors, text of the merge, read by its writer only |
+| Section 8, (2) and (3) | HA, Section 4 (general remark); sheet N141 | auditor; short. **The last step of (2) is new in the final version** (`REVISIONS.md`): idea of both paper auditors, text of the merge, first read by its writer only. *Second reading (coordinator, 22 December 2026, 19:55 PT): correct, no change* |
 | Section 8, (4) | ha, Section 4; ra, Section 6 | with Proposition 3.5 of `paper/large-spaces` |
 
 ## Deviations from the audits

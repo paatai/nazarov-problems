@@ -60,7 +60,8 @@ M_n and U_n are the bodies of Arman, Bondarenko, Nazarov, Prymak, Radchenko (202
 | `constructor_A_symmetric.md`, now, with Section 11 (additions) | 7cd7ed99cd0b3a5d758d3442913024ce |
 | `blind_statements_A_symmetric.md` | 6a0a03b31769a6e64ba6649408f62775 |
 | `audit_hostile_A_symmetric.md` | 8de82b86da4e92534e660e57f293aa71 |
-| `blind_reconstruction_A_symmetric.md`, version of 04:14 PT with all proofs (its literature section comes later) | 9eb5bac2f0bb8b94d89b6122d4247a77 |
+| `blind_reconstruction_A_symmetric.md`, version of 04:14 PT with all proofs | 9eb5bac2f0bb8b94d89b6122d4247a77 |
+| `blind_reconstruction_A_symmetric.md`, final version, 04:19 PT; with numerical checks, remarks and a literature section (Theorem 5 not found in print) | d90a6f00ba95fcbbb0edf64cc91330c3 |
 
 ## Verdict (04:16 PT): VERIFIED
 - **Hostile audit** (04:04–04:15 PT; verdict saved before the blind report was opened): (a), (b), (c) and Lemma 7 **VALID**, no fix in any proof. Points examined: the comparison point Q need not lie in K, only its distance to one point of K matters; ties in the order of the antipodal point; odd blocks; uniformity in K of the error in the passage from gaps to volume; the passage from the hyperplane to R^{n+1}. Numerical tests agree (`code_audit_A/check_sym_*.py`).

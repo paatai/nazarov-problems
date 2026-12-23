@@ -1428,3 +1428,29 @@ No status word, count, theorem or proof changed. The notes in many entries above
 - *Index:* `our_status` of N130 (that C = 4π² also holds was checked by both paper audits, not by a blind reconstruction; the entry says exactly this) and of N215 (credit). `catalog/openness/D_convex.md`, `G_prob_comb.md`: one line each.
 - *Marks* "Done on 22 December 2026" in the `STATUS.md` and `AUDIT.md` files that had asked for these changes.
 - *N053, 19:48 PT:* the remark on the sheet about supports made of arcs that touch or cross had been read by its author only, and the sheet did not say so. A second reader has now checked the proof line by line: correct. The sheet and `targets/ad-regular-zbar-kernel-2/AUDIT.md` say that it was added after the audit and has no independent reconstruction. `targets/jacobi-higher-order-criterion/NOTE.md` (new): that folder has statements without proofs; nothing from it is used.
+
+## Records brought up to date with the final versions of the reports (22 December 2026, 20:40 PT)
+
+The audit records were compared with the last versions of the reports they rest on. Several reports were finished by their authors after the record had been made (literature, numerical tests, wording). No status word, count, theorem, proof or paper changed.
+
+- *N093, one missing credit.* The number η = (5 − √(13+4√5))/2 in the tail exponents for additive planar fields is known from additive Brownian motion: R. C. Dalang and T. Mountford (Dissertationes Math. 570 (2021), arXiv:1702.08183, Theorems 2.1 and 3.1), who analysed an exploration of Dalang and Walsh (1993) by an explicitly solvable chain. Found by the author of the blind reconstruction after the record; overlooked until now. The sheet, the index entry, `catalog/openness/C2_nodal.md` and `targets/nodal-domain-tail/AUDIT.md` say so. For stationary additive fields the exponents (diameter and volume) stay new as far as we can tell.
+- *N115.* The sheet says now that in (a) there are uncountably many pairs of which no two are dilates of each other. This was proved in both target files and is Theorem 1(a) of the paper; without it the sentence is trivial by dilation. Final result of hostile audit B entered in `targets/central-section-perimeters-2/AUDIT.md`.
+- *Second readings of text that had been read once* (coordinator, all correct, nothing changed): the second statement of Theorem C(i) on the sheet N051; the last step of Section 8, (2), in `paper/coefficient-problem-u`; Remark 8.4 and three sentences in `paper/centered-lerner-inequality`; the paragraph on ℤ^d on the sheet N215. The statement for C² paths in `paper/nodal-count-variance-lower` had had its second reading at 03:09 PT; the record says so now.
+- *Final versions entered* in the audit records of `nodal-variance-lower`, `riesz-forms-higher-degree`, `two-weight-tests-2`, `semi-one-sided-4` (Theorem U has an independent proof; it is Corollary H.1 of the paper), `ad-regular-zbar-kernel-2`, `exponential-sum-zeros-2`, `constant-width-minimal`, `nodal-short-components`, `mps-critical-length`, `constant-potential-flat`, `polymer-uniqueness-weak-disorder`, `beurling-sharp` (Theorem 5 on the sheet N148 compared with the final wording of the audit: they agree).
+- *Not recorded as results:* `constructor_A4.md` and `constructor_A5.md` in `targets/reflectionless-square-function` (limits of the method). The hostile audit accepts the theorems with weaker comments; the blind reconstruction proves only Theorem A4.1. The state is described in the audit record there and in the status file of the paper.
+
+*Other reports with a later final version;* the audit records name the version that was read for the record:
+
+| Report | md5 of the final version | Changed after the record |
+|---|---|---|
+| `barker-larman-analytic/blind_reconstruction_A.md` | 63f5e612900f6c574d4ad8335377d404 | wording, more exact numerical tests, literature |
+| `busemann-k-intersection-2/blind_reconstruction_A3.md` | a068ca11b11fdf9e568d12927d9db355 | an alternative for one step, one test, literature (the credits are on the sheet N118 and in the paper) |
+| `cauchy-pv-zero-density/blind_reconstruction_A.md`, `_B.md` | 8ed37cb036b5c8bd60058cfc335adf70, 75a291a8d6d666be2ecc5756c33c8da3 | A: Section 9 on complex measures (audited later, see the record); B: one remark |
+| `central-section-perimeters-2/blind_reconstruction_A.md` | c3412beb69cfc2ac76fd6a97b6faa53a | some error terms written out, one more test, literature |
+| `central-section-perimeters-3/blind_reconstruction_A3.md`, `_A4.md` | bf402ffb9c433343fbd9e5017d7fef44, cfeb70f385f075eaf79ea2d3af677c3f | A3: literature, one more test; A4: time of the final version |
+| `central-section-perimeters-3/PLANAR_UPPER.md`, `Q_CHECK.md` | 20877f12365857ac8223af97923d13a3, d9e093d9016a30bdc7c19ecc6ecbb260 | stray line numbers removed |
+| `fiid-three-colouring/audit_extension_B.md` | 687a818dca8ce8d7a3cec07ae5a7ef44 | two further certificates ((d,k) = (16,7), (20,8)) and Theorem C on the limits of the method: one reader only, not on a sheet |
+| `flat-orthonormal-bases/blind_reconstruction_D.md` | 2b35c29e0d76692b7150669ffe4170d8 | small additions |
+| `mps-critical-length/constructor_A_errata.md` | 4e6f3f599ca3ba7af48db95a1647d16d | agreement with the errata of the recorder |
+| `singular-almost-intertwiners/blind_reconstruction_S.md` | 2ef80522a7d16449c00b181ea4050885 | two numerical tests, one sentence |
+| `volume-product-global/blind_reconstruction_A3.md` | 33714d794a9a21198c4b7d28987535ae | numerical tests |

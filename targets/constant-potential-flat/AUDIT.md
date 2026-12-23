@@ -106,7 +106,7 @@ Flatness is proved for further classes of `n`-AD-regular reflectionless measures
 | `constructor_A2.md` | 8a74776d2369ea1cc04f96e28458adc6 | audited version 500cd5582128afe04ef65a481adc5351; after that only the section "Errata after the audit" was added |
 | `audit_hostile_A2.md` | 329f3cb996a7b3b2cf0a7c4105ca00f0 | final, 22 December 2026, 01:29 PT |
 | `blind_statements_A2.md` | 9510bc931e6b83f429531f38d7dd226b | level 1: definitions and statements only |
-| `blind_reconstruction_A2.md` | a2ece5deac4405a75c95ac0fc44d386a | final version, 03:58 PT |
+| `blind_reconstruction_A2.md` | 407290e9a9331c3a0cd817faa7b60161 | final version, 04:00 PT (recorded at 03:58 PT with md5 a2ece5deac4405a75c95ac0fc44d386a; since then only quotations, one symbol, one citation and one check were changed) |
 | `code_audit_A2/`, `code_blind_A2/` | | numerical checks; no proof depends on them |
 
 ## How the two proofs differ
@@ -134,6 +134,7 @@ Object: `blind_reconstruction_A2.md`, version of the table above, all sections. 
 
 Small additions in the second proof (Sections 7.11, 7.12; read by the recorder, not part of the claims, not on the sheets): in (b) it is enough that `u(y) >= b.y - o(|y|)` as `|y| -> infinity` on `G`, and in (c) that `u(z) >= u(y)+b.(z-y) - o(|z-y|)`; the flux inequality and the bound for the number of closed levels hold for all pairs `2 <= n <= d-2`.
 The second statement of Theorem A (planes only asymptotically) was checked in the audit; it was not among the statements given to the second author. Its proof is a short compactness argument with Theorem 2.
+*Second reading of this statement* (coordinator, 22 December 2026, 19:55 PT): correct. If it were false, there would be ε_j → 0 and non-flat measures μ_j of the class, 0 ∈ G_j, that satisfy the condition with ε_j along a sequence of scales. By Theorem 2 of `constructor_A.md` (Theorem B of the sheet, with the constant ε) the flatness coefficient E_j(0,R) is at least ε/2 for all large R; so one can choose such an R in the sequence of scales and rescale μ_j to ν_j. In the ring ε_j ≤ |y| ≤ 1/ε_j the support of ν_j is close to an (n+1)-plane H_j, and AD-regularity gives points of the support at distance at most Cε_j from 0; so dist(0,H_j) → 0, and a weak limit ν of a subsequence lies in an (n+1)-plane through 0. By the first statement ν is flat. The coefficient at the scale 1 is continuous under this convergence, so it would be 0 and at least ε/2, a contradiction.
 
 ## Fixes required by the audit (its Section 9)
 | No. | Fix | Where it is done |

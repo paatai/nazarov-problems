@@ -7,7 +7,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 - Title: *Lerner's inequality for the centered maximal function*. 13 pages, 21 references.
 - Target: `targets/centered-lerner-inequality/` (problem N023), verdicts in `AUDIT.md` there: Part 1 and Part 2 VERIFIED.
 - Final version: 23:39 PT, Monday 21 December 2026.
-- **Not covered by the paper audits:** Remark 8.4 and three sentences in Sections 1.3 and 1.6. They were added after the audits; see "Added after the paper audits".
+- **Not covered by the paper audits:** Remark 8.4 and three sentences in Sections 1.3 and 1.6. They were added after the audits; see "Added after the paper audits". They have had a second reading (22 December 2026, 19:55 PT): correct, no change.
 
 | file | md5 |
 |---|---|
@@ -35,7 +35,7 @@ Where both audits treat the same point:
 
 ## Added after the paper audits
 
-The paper auditors have not seen this text. The statements passed both target checks. The printed proofs are shorter versions that use the lemmas of the paper, and only the writer has read them.
+The paper auditors have not seen this text. The statements passed both target checks. The printed proofs are shorter versions that use the lemmas of the paper. *Second reading (coordinator, 22 December 2026, 19:55 PT), line by line: the proofs of both parts of Remark 8.4 and the three sentences are correct; nothing was changed.*
 
 - **Remark 8.4**, for n >= 3. (i) If p_0(K) = n/(n-2), then Lerner's inequality fails for K at p = n/(n-2). (ii) If K is isotropic, then p_0(K) = q_0(K) = n/(n-2) if and only if A_r h <= h outside 0 for all r > 0, h(x) = |x|^{2-n}. Source: C2, Theorem 3(c), conditions (1) and (5); H Part II and R2: VALID.
 - Section 1.3, before Proposition 5: "If p_0(K) = n/(n-2), then Lerner's inequality fails for K and p = n/(n-2), as for balls; ... (Remark 8.4)."
@@ -59,7 +59,7 @@ C, C2 = `constructor_A.md`, `constructor_A2.md`; H = `audit_hostile_A.md` (Part 
 | Proposition 6 (cylinder) | C2 Theorem 4 | H, R2 for n >= 20000; the printed variant ("n large") was first checked in the paper audits |
 | Remark 7.1 (the best constant tends to infinity) | R Section 7, item 3 | R, recorder |
 | Remark 7.2 (heat maximal function) | R Section 7, item 8 | n >= 3: R, recorder; n <= 2: first checked in the paper audits |
-| Remark 8.4 | C2 Theorem 3(c), (1) and (5) | H, R2 for the statements; **printed proofs: only the writer** |
+| Remark 8.4 | C2 Theorem 3(c), (1) and (5) | H, R2 for the statements; printed proofs: the writer and a second reader (22 December 2026) |
 
 ## Not in the paper, on purpose
 

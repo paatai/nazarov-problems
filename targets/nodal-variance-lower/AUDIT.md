@@ -55,8 +55,8 @@ No values of c and R₀ are given; they depend on ℓ. Nothing is claimed for si
 ## On the sheets
 N225: Theorem B; the older special cases (3), (4), (8), (15) are shortened. N094: one remark in "Previous results".
 
-## Not checked, not on the sheets
-Section 7 of `audit_hostile_F.md`: Theorem H for fields with C² paths (proposition of the auditor, with proof; nobody else has read it). It would contain items (3) and (8) completely.
+## Fields with C² paths
+Section 7 of `audit_hostile_F.md` proves Theorem H for fields with C² paths (proposition of the auditor). Second reading (`second_reading_C2_extension.md`, 03:07–03:09 PT, after this record): VALID. In this form the theorem contains items (3) and (8) of the sheet N225 completely. It is proved in this form in the paper `nodal-count-variance-lower`, which passed two paper audits; the sheet states it for C³ paths and refers to the paper.
 
 ## What stays open
 The order of the variance when the covariance is not integrable, in general; the asymptotics in balls; fields with a singular spectral measure.
@@ -111,6 +111,7 @@ Before: n^σ with a small unquantified σ (Nazarov–Sodin 2020), and c n/log n 
 | `audit_hostile_E.md` | bf93e94ba85342861dbdc0429ed9d08a | hostile audit |
 | `blind_statements_E.md` | 484be72a334f3aabc6e2bd998b772dba | statements |
 | `blind_reconstruction_G.md`, Section 6, with `blind_reconstruction_F.md`, Section 3 | f6e477ee5c46f783dfee028fd8d916a5, 0edaf4e367c1d6c382db6a4e1129138b | independent proof (see below) |
+| `blind_reconstruction_E.md` | 032ad683482672e763ef406f06e52605 | blind reconstruction, level 1; finished at 03:56 PT, after the verdict (see below) |
 
 `code_A5/`, `code_audit_E/`: numerical tests; no proof depends on them.
 
@@ -118,6 +119,7 @@ Before: n^σ with a small unquantified σ (Nazarov–Sodin 2020), and c n/log n 
 - **Hostile audit E** (22 December, 01:51–02:42 PT; verdict 02:26 PT). All lemmas, all steps and both theorems VALID; no gap. Fixes F1–F7 concern credit and wording; the auditor has checked the errata. Tests: the count along straight paths of random plane waves agrees with the sign rules of Lemma 5.1 at all 435 events of 14 paths; all inequalities of Lemma 6.2 hold for hostile point sets; an end-to-end test on the sphere for n = 30 confirms signs and factors.
 - **Independent proof** (22 December, 02:22 PT): Section 6 of `blind_reconstruction_G.md`, with Proposition 2 of `blind_reconstruction_F.md`. Its author worked on the statements of parts F and G and found the two bounds as a by-product. He states that they are not contained in the statements given to him. (The present version of `blind_statements_G.md`, saved at 02:06 PT, does contain the bound for spherical harmonics, as an example; he had read the file at 02:03 PT, and his text quotes only the case without antipodal symmetry.) In any case he had seen no proof, so the level is 1 (statements only) or better. Same powers. The structure is the same (resampling at about c n saddles with a small loop, comparison with a second law, Kac–Rice count of all other changes). Different: the second law is given by a positive operator that depends on the first field and is controlled by trace inequalities; only saddles with critical values of one sign are used.
 - **Third reading** by the recorder: `constructor_A5.md` read completely; `blind_reconstruction_F.md`, Section 3 (Proposition 2), and `blind_reconstruction_G.md`, Sections 1–4 and 6, read line by line, 02:41 PT: no gap. The constants are chosen in a correct order in both proofs.
+- **Blind reconstruction E** (level 1, from `blind_statements_E.md` alone; all proofs on file 03:19 PT, final 03:56 PT, so after the verdict, which rests on the audit and on the independent proof above). Theorems G and G′ VALID, no correction. It is a third proof, and a different one: no second law is used. Var N ≥ (𝔼[NT])²/𝔼T² with an explicit variable T, the integral over a disc of a function of a finite jet of the field. A Kac–Rice formula writes 𝔼[NT] as a sum over the saddles at level 0; the terms from saddles with a small loop have one sign, and the variance of the contribution of all distant points is only O(εn), ε = δ/n. Its own search (arXiv, web) found no linear lower bound at level 0. Nobody else has read this proof line by line. Numerical checks: `code_blind_E/`.
 
 ## Fixes of the audit
 | Fix | Content | Status |

@@ -61,6 +61,8 @@ Problem N214: almost sure uniqueness of global solutions of the random Hamilton�
 
 *By-product for N215:* (W2) is the factorization formula for every β < β_c, with factors on finite windows of length √T and a polynomial rate, for all end points.
 
+*Second remark for N215 (after the verdict).* `remark_L1_failure.md` (md5 03fd53f126d9137d914575757110327c): for β_{L²} < β < β_c the formula with the two infinite limits is false in L¹. Second reader: `second_check_remark_L1.md` (03:21 PT, md5 a3d31a373458786ee460216ebdb57e97): VALID, no repair. It is on the sheet N215 with its proof, and in `paper/coloured-noise-factorization`. The addition of the second reader on ℤ^d (the hypothesis α_dλ < 1 of the source cannot be replaced by weak disorder), also on the sheet, was read again on 22 December 2026, 20:15 PT: correct (renewal equation for the meetings of two walks, then a_{2n}(0) ≥ Σ_z a_n(z)² ≥ cn^{−d}(Σ_z a_n(z))²). His proof that β_{L²} < β_c in the present model (Section 3.2 there) has one reader only; the sheet does not use it and calls the inequality expected.
+
 ## Open
 
 Forcing that is correlated in time; β = β_c; the parabolic Anderson model outside the L² region and polymers in discrete time with b ≠ 0; other forcing that is not Gaussian (for example β < 0 in the Poisson model, where (W3) is not known); the counterexample (D) outside the L² region and on ℤ^d.

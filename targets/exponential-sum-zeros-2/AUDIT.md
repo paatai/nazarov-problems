@@ -20,7 +20,7 @@ Curated by Paata Ivanisvili
 | `blind_statements_A.md` | 06b049ba13bc8d26ff05424b9a309a00 | 22 Dec, 04:53 |
 | `blind_hints_A.md` (level 2) | 6638aeaa7ae4ce05d6366624ff8eb4a5 | 22 Dec, 04:53 |
 | `audit_hostile_A.md` | 9913d89cc6c431dc3980d0d811a09b7c | 22 Dec, 05:40 |
-| `blind_reconstruction_A.md` | 2ae859306b16f6a8ff7510005af64a81 (version of 06:36 PT with all verdicts; its sections on numerics and literature were still to be written, so the final md5 differs) | 22 Dec, 06:36 |
+| `blind_reconstruction_A.md` | e658d208e037a5934efd1e30ac47eeb4 (final). The record was made with the version of 06:36 PT, which had all verdicts (md5 2ae859306b16f6a8ff7510005af64a81); after that the sections on numerics and literature were written | 22 Dec, 06:44 |
 | sheet `problems/N125-…/problem.tex` | 2a66a5692241322f90ca5dd2dadc99a6 | 22 Dec, 06:39 |
 
 `code_audit_A/`, `code_blind_A/`: numerical evidence only, not used in any proof. `code_audit_A/fixed_point.py` was added after the audit report (06:03 PT): on functions that really have many zeros (sin z; Σω^k e^{ω^k z} for n = 3,…,6) the key identity (2.1) holds with relative error 10^{−59}, and the norm of the contraction is at least 1.065 for every radius tested, as it must be.
@@ -50,7 +50,7 @@ Curated by Paata Ivanisvili
 
 ## 4. Known and new
 - **Known before.** At most (1+ε)(n−1) + C(ε)Δr zeros (Tijdeman 1971); 2(n−1) + (4/π)Δr (Voorhoeve 1976); (n−1) + (2r/π)·ℓ(Λ), ℓ(Λ) the length of the shortest polygonal line through the frequencies, hence (n−1) + C√n·Δr in general and (n−1) + O(r) for frequencies on a curve of bounded length (Khovanskii–Yakovenko 1996); at most n−1 zeros for Δr ≤ 0.025 (Hayman 1973), for Δr < 1/8 and n > 4 (Voorhoeve, reported by van der Poorten 1977), and for Δr < 0.26 (`targets/exp-sum-zeros`).
-- **New as far as we can tell:** claims 1–4. Searches: `audit_hostile_A.md`, Section 5. The literature section of the blind reconstruction was not written yet at 06:39 PT.
+- **New as far as we can tell:** claims 1–4. Searches: `audit_hostile_A.md`, Section 5, and the blind reconstruction (06:40–06:42 PT): no earlier source for claim 1; closest are the results of Tijdeman, Voorhoeve, Hayman and Khovanskii–Yakovenko listed above.
 - The tools are classical. The use of two radii, one for the frequencies and one for the zeros, was not found in the literature.
 
 ## 5. What stays open

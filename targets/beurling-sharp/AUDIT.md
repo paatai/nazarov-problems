@@ -19,7 +19,7 @@ Claim: a quantitative form of Beurling's theorem that is two-sided for every reg
 
 This replaces the last line above ("Not on the sheet: the statements S1, S2").
 
-Reports: `blind_reconstruction_S.md` (md5 8fed129ea3d3e2a3fb899ad8b1b6c436), `audit_hostile_Q.md` (md5 4469f5eb34850d5b645aa4380ec570f3), `blind_reconstruction_Q.md` (md5 a7f7c494aac22265ce71ff4c95cbca35). Both blind reconstructions are of level 1 (statements only): `blind_statements_S.md`, `blind_statements_Q.md`.
+Reports: `blind_reconstruction_S.md` (md5 8fed129ea3d3e2a3fb899ad8b1b6c436), `audit_hostile_Q.md` (md5 c8edfc87032d42d6148aa84d319641c3, final, 16:25 PT; this record was made with the version of 16:14 PT, md5 4469f5eb34850d5b645aa4380ec570f3. The final version has the same verdicts, a longer proof of (a) and a more exact text in its Section 8.5; Theorem 5 on the sheet was compared with that text on 22 December 2026, 20:10 PT, and agrees with it), `blind_reconstruction_Q.md` (md5 a7f7c494aac22265ce71ff4c95cbca35). Both blind reconstructions are of level 1 (statements only): `blind_statements_S.md`, `blind_statements_Q.md`.
 
 | Statement | First proof | Second reading | Blind reconstruction |
 |---|---|---|---|

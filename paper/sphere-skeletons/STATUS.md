@@ -41,7 +41,7 @@ Version 3, 22 December 2026, 04:11 PT.
 
 ## 3. Results of this project that are not in the paper
 - `targets/skeleton-sphere-general/AUDIT.md` (checked twice, on the sheet N069): all skeletons with one vertex; for every N ≥ 4 a Morse–Smale configuration with a vertex of degree two; for all large N Morse–Smale configurations with an isthmus, and every finite plane multigraph as a part of a skeleton. No sentence of the paper contradicts them.
-- Loop saddles for N = 12 (`targets/skeleton-sphere-pendant/second_check_S.md`, Section 5): one proof, one complete check (`SECOND_CHECK_optional.md`, part B). Not on the sheet. A text for the paper is ready; the decision is open.
+- Loop saddles for N = 12 (`targets/skeleton-sphere-pendant/second_check_S.md`, Section 5): one proof, one complete check (`SECOND_CHECK_optional.md`, part B). Not on the sheet and not in the paper: the final version says that the case 4 ≤ N ≤ 12 is not treated.
 
 ## 4. Open questions in the paper
 Section 13: genericity for N ≥ 4; which maps occur for N ≥ 4; for which N loop saddles occur; Morse–Smale configurations with 2N − 4 maxima; the local structure for many points.

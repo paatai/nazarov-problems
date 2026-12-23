@@ -59,16 +59,16 @@ Statements are those of the record. Theorem 10.1 has the second moment term in �
 
 ## Not in the paper
 
-- `constructor_A4.md` and `constructor_A5.md` (limits of the method; their checks were running at the time of the merge) and `constructor_A3.md` (gaps in the support; unchecked).
+- `constructor_A4.md` and `constructor_A5.md` (limits of the method; their checks were running at the time of the merge, see the next section for the result) and `constructor_A3.md` (gaps in the support; unchecked).
 - Statements checked by the hostile audits only: the lower bound of Section 6 fails at κ = 2(k−s); k-planes with s−1 < k < s+1 are reflectionless in the sense of [JN18] although they are not nice; the conditional Proposition 10.1 of `constructor_A.md`.
 - Theorem 5(b) of `constructor_A.md` (estimate with respect to 2-planes for 1 < s < 2): it is contained in Theorem 10.1.
 - Theorem 3(a) at the critical exponent 2k/(3s+3−2k) itself: not treated in the target.
 
 ## Limits of the method
 
-Version 1 has no section on this. If both checks of `constructor_A4.md` and `constructor_A5.md` are positive, at most one remark of two sentences can be added at the end of Section 1.4 or 1.6. The introduction gives only the recorded explanation: at σ = k multiples of ℋ^k on k-planes are not seen by the square functions, so κ < 2(k−s) is needed, and κ > s is possible only for s < 4/3 (Section 1.4).
+Version 1 has no section on this. If both checks of `constructor_A4.md` and `constructor_A5.md` are positive, at most one remark of two sentences can be added at the end of Section 1.4 or 1.6. *Result (22 December 2026, 12:53 PT):* the hostile audit is positive, with changes of wording; the blind reconstruction proves only Theorem A4.1. So the condition is not met, and nothing was added (details: `targets/reflectionless-square-function/AUDIT.md`, "Not part of this record"). The introduction gives only the recorded explanation: at σ = k multiples of ℋ^k on k-planes are not seen by the square functions, so κ < 2(k−s) is needed, and κ > s is possible only for s < 4/3 (Section 1.4).
 
 ## After acceptance
 
 - Links on the sheets N052, N047 and N055: done with this version.
-- Outdated sentences in earlier papers (listed in `AUDIT.md`), not changed here: `paper/riesz-max-principle` (abstract, lines 143, 618, 674: the case 1 ≤ s < d−1 is called open, and the compactness step for s ≥ 1 is called not verified); `paper/reflectionless-growth` (abstract, lines 151, 268, 1091: "Question 10.4 remains open").
+- Outdated sentences in earlier papers (listed in `AUDIT.md`), not changed here, corrected in both papers on 22 December 2026, 15:15 PT: `paper/riesz-max-principle` (abstract, lines 143, 618, 674: the case 1 ≤ s < d−1 is called open, and the compactness step for s ≥ 1 is called not verified); `paper/reflectionless-growth` (abstract, lines 151, 268, 1091: "Question 10.4 remains open").

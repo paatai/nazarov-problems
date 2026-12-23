@@ -18,14 +18,14 @@ Both checks have passed. N093 is **partial**; the literature status stays PARTIA
 | `constructor_A.md` | 1240c689eee06f8043f60b46ef891d68 (audited), 3c48ec8473a1817fa73e933e8c186d62 (compared in the audit), db7a682464d8a1b28f44a234ed1b815b (before recording), 70ef7ee9d95839f7fce35b98870ef3ae (now) | between the first three only sentences on context and status changed; since then only the last section, "Errata after the audit", was added |
 | `audit_hostile_A.md` | ada783659ca9beda3c915b6645c7a719 | hostile audit |
 | `blind_statements_A.md` | 07c5b80a558e3ec68360d636076b8d07 | statements given to the blind reconstruction |
-| `blind_reconstruction_A.md` | 507398c141ab14d4301be89c0c099d52 | blind reconstruction, level 1; version of 04:14 PT with all proofs (Sections 1–9). Its section on literature was not written yet; a later version can have another md5 |
+| `blind_reconstruction_A.md` | 069d9bbd19ee30938bb9b5062bf8a696 (final, 04:52 PT) | blind reconstruction, level 1. This record was made with the version of 04:14 PT (md5 507398c141ab14d4301be89c0c099d52), which has all proofs (Sections 1–9). Added since then: Section 10 (literature), tests and small corrections of wording; no verdict changed |
 | `NOTE_credit_corner_percolation.md` | 2f34c145423a0986faf6a7af52826edb | a credit |
 
 `code_A/`, `code_audit_hostile_A/`, `code_blind_A/`, `code_record/`: numerical tests, not used in any proof.
 
 ## Checks
 - **Hostile audit A** (00:18–00:52 PT). Theorem A, Propositions B and C VALID; no gap. Fixes F1–F7 concern hypotheses to be verified, credit and wording. A simulation of genuine Gaussian additive fields gives local slopes between 0.150 and 0.169, also for a strongly sign-changing covariance.
-- **Blind reconstruction A** (level 1, from the statements only; started 03:23 PT, all proofs on file 04:14 PT). All statements VALID with own proofs; no correction. Its own search of the literature was still outstanding when this was recorded; the statements on novelty below rest on the searches of the constructor, of the hostile audit and of the recorder.
+- **Blind reconstruction A** (level 1, from the statements only; started 03:23 PT, all proofs on file 04:14 PT). All statements VALID with own proofs; no correction. Its own search of the literature (04:39–04:50 PT) came after this record; it found the paper of Dalang and Mountford, see "Known and new".
 - **Third reading** (04:16–04:36 PT) by the recorder, who is the author of the hostile audit and opened the blind report after his own verdict was final. The proofs of the blind report were read line by line; no gap. The two forms of the harmonic function agree up to the factor Γ(6−η), and the martingale identity holds to 27 digits (`code_record/harmonic_function.py`).
 
 | Step | `constructor_A.md` | `blind_reconstruction_A.md` |
@@ -41,7 +41,8 @@ Both checks have passed. N093 is **partial**; the literature status stays PARTIA
 F1–F7 are listed as errata at the end of `constructor_A.md` and are applied on the sheet. On the sheet the results have the numbers (4) and (5), after (1)–(3) of `nodal-domain-bounded`; the two texts were harmonized.
 
 ## Known and new
-- New as far as we can tell: the exponents in Theorem A; the full-plane exponent of the lattice model.
+- New as far as we can tell: the exponents in Theorem A for stationary additive fields, for the diameter and for the volume. The statement on the lattice model in the whole plane (Proposition C) was not found in print, but it follows from a known chain (next item).
+- Known: the number η, with the explicitly solvable chain behind it. R. C. Dalang and T. Mountford (Dissertationes Math. 570 (2021), DOI 10.4064/dm811-9-2021; arXiv:1702.08183, 2017), Theorem 2.1: an additive Brownian motion with the value x ∈ (0,1) at the origin reaches 1 before 0 along some path from the origin with probability Σ α_i x^(λ_i), {λ_i} = {(5 ± √(13 ± 4√5))/2}, λ₁ = η; Theorem 3.1: the exploration started at the origin with the value x₀ leaves [−a,a]² with probability of the order (x₀/√a)^η. The exploration is an algorithm of R. C. Dalang and J. B. Walsh (Probab. Theory Related Fields 96 (1993), 475–501). According to the blind report, Section 10, the transition law of their chain is the one of the lattice model. The proofs in this folder were found without this paper and are different.
 - Known: boundedness of G_0 for these fields (Muirhead 2022), who also conjectured that the exponents differ from those of Bernoulli percolation. For the lattice model in one quadrant: Moseman–Winkler 2008 (critical exponent (3−√5)/2 of the percolation probability). Corner percolation, another class: Pete 2008; Jandhyala 2026 (unrefereed; the record of the preprint was opened, the proof was not checked). Proposition B(i) is standard.
 - Not accessible: E. Moseman's thesis (Dartmouth College, 2007).
 
@@ -50,3 +51,5 @@ Upper bounds for the tail for the random plane wave; exact exponents for planar 
 
 ## Recorded
 22 December 2026, 04:36 PT: sheet N093, index entry `/tmp/coord/yaml/N093.yaml`, `/tmp/coord/log/N093.md`, `/tmp/coord/progress/N093.md`, `catalog/openness/C2_nodal.md`.
+
+22 December 2026, 20:15 PT: credit to Dalang–Mountford and Dalang–Walsh added here, on the sheet, in the index entry and in `catalog/openness/C2_nodal.md`. The section on literature of the blind report was finished after the record of 04:36 PT and had been overlooked. No statement and no verdict changes.
