@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A6 — `targets/busemann-petty-5-linear/constructor_A6.md` (problem N112, dimension 13)
 
-**Status: first version, 16:50 PT, 22 December 2026 (started 16:40 PT).**
+**Status: final, 16:51 PT, 22 December 2026 (started 16:40 PT).**
 **Audited version:** md5 `95985a7c76dc94fd19f52dfe8077a87a`, equal to `MAIN_READY_A6.txt`; the md5 values of all files listed there were checked as well (except the two blind files, which were not opened).
 **Not read:** `blind_statements_A6.md`, `blind_hints_A6.md`, any blind report on A6. (The blind reports on A2–A5 are known to me from the records of n = 5, …, 12.)
 
@@ -41,7 +41,7 @@ Fixes: one line of code and two of text (Section 5).
 
 **The programs.** I read all changes against `verify4.cpp` and `check_cover5.py`. Correct: the new terms in Φ and their derivative (only in ρ), the sign and the factor ½ in M_l, i = 0, the case l = 2, the bound B_L in the test of the high degrees, the structure test (q ≥ 0, a_i > 0, |t| < 1, no new terms if c₁ = 1), denominators (all positive), array ranges (l ≤ 1024), and in the covering the largest value of m₃v₀+m₅E on a cell for every sign of m₃, m₅. `verify6.cpp` reproduces `verify_n13.txt` byte by byte.
 
-**The defect.** `verify6.cpp` prints m₃, m₅, κ₀ while the rounding mode is still "upward". With 17 digits this is not always inverse to reading. For 8 of the 711 numbers `check_cover6.py` reads a neighbour of the number that was verified (one unit in the last place; 4 times m₃, once m₅, 3 times κ₀). So the condition m₃v₀+m₅E ≤ κ₀ is checked with slightly different numbers. The numbers c₁, c₂, r, R are read back exactly, here and in all outputs of A2–A5 (checked for all 1448 certificates). @@EXACT@@ My own covering takes all numbers from the certificate file.
+**The defect.** `verify6.cpp` prints m₃, m₅, κ₀ while the rounding mode is still "upward". With 17 digits this is not always inverse to reading. For 8 of the 711 numbers `check_cover6.py` reads a neighbour of the number that was verified (one unit in the last place; 4 times m₃, once m₅, 3 times κ₀). So the condition m₃v₀+m₅E ≤ κ₀ is checked with slightly different numbers. The numbers c₁, c₂, r, R are read back exactly, here and in all outputs of A2–A5 (checked for all 1448 certificates). I ran `check_cover6.py` again in a copy in which all seven numbers are taken from the certificate file: the output is identical to `cover_n13.txt` (789 609 cells, 402 855 of them empty by the moment inequality, all covered). My own covering takes all numbers from the certificate file.
 
 **Own verifier (`code_audit_A6/verify_certs6.py`)**, no common code with `verify6.cpp`: that of the audit of A4, with the new terms as exact Laurent polynomials. P_l(t) for l ≤ L comes from the three term recurrence with at least 2000 bits. For l > L the condition is tested at the 2·2^m vertices (ν = ±|ν_L|, and the extreme values of the sums of the new terms for each index i); this is enough, because the matrices are concave in ν and affine in these sums.
 
@@ -70,7 +70,7 @@ Fixes: one line of code and two of text (Section 5).
 
 ## 6. Novelty and wording
 
-New as far as I can tell; no new search for n = 13 (the searches of today gave no result for all bodies in a fixed dimension n ≥ 3).
+New as far as I can tell. The searches of today gave no result for all bodies in a fixed dimension n ≥ 3. The public repository of A. Vázquez (texts of 14 December 2026, unrefereed; my earlier searches had missed it) contains proposed proofs of Problem 5 for n ≥ n₀ and for bodies with block symmetries. I read its overview and the statements in its files on Problems 3 and 5–7: nothing on Problem 5 for all bodies in a fixed dimension. So the word "new" in `audit_hostile_A.md`, Section 6, for the theorem with n ≥ n₀ is outdated.
 
 > **Theorem (computer-assisted).** Let 5 ≤ n ≤ 13. Every origin-symmetric convex body K ⊂ ℝⁿ satisfying (1) is an ellipsoid. No smoothness, further symmetry or closeness to an ellipsoid is assumed.
 

@@ -97,6 +97,8 @@ Copies on the main branch since 22 December, 07:56 PT (number S0449). No text in
 | N212, N213 | nothing | Euler circuits on the Hamming cube |
 | N217, N218 | nothing | cutoff of the averaging process on regular graphs and on the cube |
 
+*Other public collections.* I searched the file lists of about 30 further repositories that sweep C had stored, and the entries of the collection *AIM — Open Applied Problems* (S. Brunton, M. Colbrook and others; 1,058 problem pages), with the patterns of my list. N183 (entry 378, listed there as open) and N086 (entry 011) are on our sheets. One text is new for us and concerns the left tail in **N216**: a contribution of 15 October 2026 to entry 193 (8 pages, unrefereed, automated assistance disclosed; https://github.com/MColbrook/AIM/pull/143; the entry is no longer in the present catalogue). For standard Gaussian environments on ℤ³ it proves that β ↦ p*(β) is a continuous strictly decreasing bijection of (0, β_c] onto [5/3, ∞). The sheet says that p*(β) is known only in special cases; one optional line. Not checked.
+
 *For the coordinator.* The paper of Eldan, Nazarov and Peres (`catalog/papers/P106.md`, no open problem) is extended in two texts of 19 December (unequal and singular ranks). They also remark that the proof of its Theorem 4 in the arXiv version uses a lemma with 2+β moments, while the theorem assumes second moments only, and they give a proof under second moments. Not checked.
 
 ### 3.4 Text proposals
