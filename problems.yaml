@@ -4177,7 +4177,7 @@ problems:
   - projection bodies
   - counterexample in dimension three
   recorded: '2026-12-22 00:54 PT'
-  recorded_commit: 'c43b1e03'
+  recorded_commit: '0f60ba88'
 - id: N113
   slug: the-eighth-busemann-petty-problem
   title: the eighth Busemann–Petty problem
@@ -4367,7 +4367,7 @@ problems:
   - rotation number
   - computer-assisted proof
   recorded: '2026-12-22 03:02 PT'
-  recorded_commit: '34033edc'
+  recorded_commit: '0f60ba88'
 - id: N117
   slug: lutwak-s-question-ik-ck
   title: Lutwak's question IK = cK
@@ -6835,7 +6835,7 @@ problems:
   - exponential convergence
   - Conley index
   recorded: '2026-12-22 08:11 PT'
-  recorded_commit: 'c068ccd1'
+  recorded_commit: '0f60ba88'
 - id: N184
   slug: busemann-petty-problem-in-4
   title: Busemann–Petty problem in ℝ^4
