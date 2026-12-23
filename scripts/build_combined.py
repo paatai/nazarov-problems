@@ -64,7 +64,7 @@ def main():
 \begin{document}
 \begin{center}{\LARGE Open problems from the papers of F.\,L. Nazarov}\\[4pt]{\Large Collected papers}\\[10pt]
 Curated by Paata Ivanisvili\\[4pt] December 2026\end{center}
-\noindent This volume collects the %d papers of the project that passed two independent paper audits. Each paper is reproduced
+\noindent This volume collects the %d papers of the project that passed two separate paper audits. Each paper is reproduced
 as it stands in the repository (\texttt{paper/<slug>/main.pdf}); page numbers below refer to this volume.
 \begin{longtable}{p{2.2cm}p{12.3cm}r}
 Problems & Title & Page\\ \hline\endhead

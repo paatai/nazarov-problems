@@ -104,7 +104,7 @@ def main():
     L.append(f"- **Open, with no verified result of this project:** {len(by_disk['open'])} "
              f"({len(open_by_lit['STILL OPEN'])} still open in the literature, {len(open_by_lit['PARTIALLY SOLVED'])} partially "
              f"solved by others, {len(open_by_lit['UNCLEAR'])} of unclear status).")
-    L.append(f"- **Papers:** {len(finals)} papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).")
+    L.append(f"- **Papers:** {len(finals)} papers passed two separate paper audits (combined in [paper.pdf](paper.pdf)).")
     L.append("")
     L.append("A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind "
              "reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). "
@@ -158,7 +158,7 @@ def main():
     L.append("")
     L.append("## 5. Papers")
     L.append("")
-    L.append(f"{len(finals)} final papers (each passed two independent paper audits), {sum(x[2] or 0 for x in finals)} pages in total.")
+    L.append(f"{len(finals)} final papers (each passed two separate paper audits), {sum(x[2] or 0 for x in finals)} pages in total.")
     L.append("")
     L.append("| Paper | Problems | Pages | Status |")
     L.append("|---|---|--:|---|")

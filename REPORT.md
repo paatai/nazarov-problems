@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–22, 2026) for s
 - **Solved in this repository:** 97 (81 answered positively or constructively, 16 disproved). In some entries (N144 and N145, for example) the source asks for results of a certain kind or states an expectation, but gives no precise statement; there the entry says which reading is answered.
 - **Partially solved in this repository:** 62 (the question itself remains open).
 - **Open, with no verified result of this project:** 0 (0 still open in the literature, 0 partially solved by others, 0 of unclear status).
-- **Papers:** 203 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 203 papers passed two separate paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Where a part of a result has no blind reconstruction, its entry or its sheet says how that part was checked. Every paper then passed two paper audits, made separately from each other, and all required fixes were applied. In some papers one of the two auditors had also written a source of some sections; the file `STATUS.md` of the paper says so.
 
@@ -260,7 +260,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-203 final papers (each passed two independent paper audits), 4289 pages in total.
+203 final papers (each passed two separate paper audits), 4289 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
