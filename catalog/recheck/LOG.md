@@ -1531,3 +1531,4 @@ On request of the owner (his answer to a question of 19:00 PT). The papers of th
 - One line changed in each `main.tex`. The 21 PDFs were rebuilt with clean logs and the same numbers of pages; the texts of the old and the new PDFs differ in this sentence only (compared word by word). New checksums are at the end of each `STATUS.md`.
 - No exception from this sentence is recorded for any of these papers, in the repository or in the instructions of the runs.
 - Older versions of papers that are kept for the record, and quotations in audit reports, are unchanged.
+- **Combined volume** (22:00 PT): `paper.pdf` was built again from the 203 papers (4300 pages, 76 MB). It contains the 21 papers above and the current versions of the five papers that were corrected after the previous build. Every page was compared with the page of the paper by the words on it.
