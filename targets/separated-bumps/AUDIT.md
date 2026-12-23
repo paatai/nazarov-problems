@@ -70,7 +70,7 @@ Corrected since (22 December 2026): the sheets N018 and N022, `paper/bellman-bum
 
 The fixes M1–M5 and the credits C1–C6 of the hostile audit are listed in Section 7 of `constructor_A2.md` and are applied on the sheets and in the paper.
 
-Paper: `paper/separated-bumps/main.tex`, version 1.0, FINAL (22 December 2026, 04:43 PT; 15 pages; both paper audits: ACCEPT WITH FIXES, all fixes applied), contains the extension with complete proofs and in its Section 6 the verified proof for Young functions. See its STATUS.md and REVISIONS.md. The credit to Sawano, Sugano and Tanaka was missing in the hostile audit A2, in draft 2 and in this file; both paper auditors found it.
+Paper: `paper/separated-bumps/main.tex`, version 1.0, FINAL (22 December 2026, 04:43 PT; 15 pages; both paper audits: ACCEPT WITH FIXES, all fixes applied; version 1.1 of 20:32 PT only adds a reference to `paper/bumps-for-measures`), contains the extension with complete proofs and in its Section 6 the verified proof for Young functions. See its STATUS.md and REVISIONS.md. The credit to Sawano, Sugano and Tanaka was missing in the hostile audit A2, in draft 2 and in this file; both paper auditors found it.
 
 ## Recorded
 Sheets N020 and N021, 22 December 2026, 00:02 PT; credit and status text corrected at 01:00 PT; status SOLVED (preprint) at 01:38 PT; credit of the weak type bound corrected at 03:05 PT; extension (part A2) recorded at 03:40 PT; link to the final paper, credit for the weights of the fractional example and the year of Lerner's remark corrected at 04:45 PT. Paper: `paper/separated-bumps/`, final.

@@ -4,10 +4,10 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-Version 1.0, 22 December 2026, 04:43 PT. Problems N020 and N021.
+Version 1.1, 22 December 2026, 20:32 PT (version 1.0: 04:43 PT). Problems N020 and N021. Version 1.1 has one new sentence, a reference to the companion paper `paper/bumps-for-measures` after Theorem 1.6 (`REVISIONS.md`, D); nothing else was changed.
 
-- Title: "The separated bump theorem: a short proof and extensions". 15 pages, `amsart`, 29 references.
-- `main.tex` md5 8b5f8ca3766ec71cfd491f7c9cfe2ec7; `main.pdf` md5 a7b0a9e4fbee2921876ba7584ca83435.
+- Title: "The separated bump theorem: a short proof and extensions". 15 pages, `amsart`, 30 references.
+- `main.tex` md5 11c44c0c74fb53c1a029ba106ab05313; `main.pdf` md5 efb1f87ef4846aeea6f1e7be9ba4cd87 (version 1.0: `main.tex` md5 8b5f8ca3766ec71cfd491f7c9cfe2ec7).
 - Paper audits of draft 2 (md5 5aabd6bdb5c04a1f14b0740294e820e6): `AUDIT_paper_1.md` md5 4aa60379856700123494a50e65e221e2 (fatal 0, major 0, minor 9); `AUDIT_paper_2.md` md5 c2062aaa3d41992489e51c7c2ea23c9a (fatal 0, major 1 on credit, minor 16). List of the changes in `REVISIONS.md`.
 - Deviations from the audits: one in wording. Lerner stays among the authors of bounds with an additional factor, because his (5.2) is stated as new there (`REVISIONS.md`, B1).
 - Optional results of the auditors are not included, because they were not part of the order: a stronger Theorem 1.4 with a shorter proof, found independently by both auditors, and the right condition on ψ in Section 7.3 for p = 2 (`REVISIONS.md`, C).

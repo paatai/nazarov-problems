@@ -6,7 +6,8 @@ Curated by Paata Ivanisvili
 |---|---|---|
 | draft 1 (22 December 2026) | b8968efc1a730bcd394b9ee5cbadf7c6 | before the audit of the extensions |
 | draft 2 (03:07 PT, 22 December 2026, 15 pages) | 5aabd6bdb5c04a1f14b0740294e820e6 | read completely by both paper auditors (0 fatal; 0 and 1 major points; 9 and 16 minor points) |
-| **version 1.0, final** (04:43 PT, 22 December 2026, 15 pages) | 8b5f8ca3766ec71cfd491f7c9cfe2ec7 | this version |
+| version 1.0, final (04:43 PT, 22 December 2026, 15 pages) | 8b5f8ca3766ec71cfd491f7c9cfe2ec7 | parts A–C |
+| **version 1.1, final** (20:32 PT, 22 December 2026, 15 pages) | 11c44c0c74fb53c1a029ba106ab05313 | this version: part D |
 
 ## A. Fixes of the two paper audits
 
@@ -51,3 +52,7 @@ They were not part of the order for this merge. All proofs were checked line by 
 - **A necessary condition in Section 7.3:** if ψ(t) = ω(|log₂t|) with ω nondecreasing and doubling and ∫₀^∞ψ^{−1/q}dt/t = ∞, q = min(p,p′), then (7.1) is false. So for p = 2 and such ψ the two conditions agree. Auditor 1; checked at the merge.
 
 A version with these results (16 pages, compiles without warnings) is prepared outside this folder.
+
+## D. Version 1.1 (22 December 2026, 20:32 PT): reference to a companion paper
+
+Section 1.3, after Theorem 1.6, new sentence in brackets: "For measures, with a different proof of the testing inequality, see the companion paper [5, Propositions 7.1 and 7.3]." This is `paper/bumps-for-measures`, which already cites the present paper; its paper auditor 2 asked for the reference in the other direction. New entry [5] in the list of references; the numbers of the entries after it increase by one. No statement and no proof was changed.
