@@ -119,7 +119,7 @@ C(1) > 0 for all 1-separated sets and arbitrary complex coefficients; equivalent
 
 ## Sentences that become outdated (not changed)
 
-- `paper/mps-inequality/main.tex` (md5 `2295cd4fda7e8f4e21ef5a9d6232027d`): **ll. 967–971, Question 9.6: answered, yes to both parts.** l. 939 ("in the Littlewood case … this seems to be the first open case"): settled for a = (1,…,1) and for coefficients in a half-plane. ll. 45, 68 ("remains open", "We do not
+- `paper/mps-inequality/main.tex` (md5 `2295cd4fda7e8f4e21ef5a9d6232027d`): **ll. 967–971, Question 9.6: answered, yes to both parts.** l. 939 ("in the Littlewood case … this seems to be the first open case"): settled for a = (1,…,1) and for coefficients with arguments in an arc of length less than π. ll. 45, 68 ("remains open", "We do not
   answer it in general"): true for general coefficients, incomplete. ll. 851, 919 and the end of the abstract ("compatible both with C(1) > 0 and with C(1) = 0"): the minimizers have coefficients of almost constant argument, so they cannot give C(1) = 0. ll. 184–188, 856–857 (Theorem 1.2(b)): true; the order of L_N(1) is now known to be log N.
 - `catalog/openness/E1_uncertainty.md`: l. 328 ("for T = 1 and real frequencies, nothing"), l. 339; a dated line was added at the end of the block. `catalog/papers/P007.md`: l. 18 (the bracket "In particular …" is not in the source and is answered), l. 20.
 - Sheets N132, N133: nothing.
