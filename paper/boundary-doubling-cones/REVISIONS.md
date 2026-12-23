@@ -700,3 +700,28 @@ Curated by Paata Ivanisvili, \emph{Is the boundary doubling index uniformly boun
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` f00430fd700fb6cca83158fa5b4c5b5f, `main.pdf` 091a52ce1bd85c2f9a300dd7262da36a. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; one underfull page, as in version 3; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 3.2 (20:49 PT, 22 December 2026): the quantitative problem (Problem 4) is answered
+
+1. First page, version line.
+   - Old: `\date{Version 3.1, 22 December 2026}`
+   - New: `\date{Version 3.2, 22 December 2026}`
+2. Section 1.5, sentence on a quantitative bound.
+   - Old: `We do not address the existence of a bound $S(h)\le\Phi_{d,L}(\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap\frac14B,\ R/64\le r<R/16\})$ with $\Phi_{d,L}$ independent of $\Omega$ and $h$, not even for $d=2$ (Problem~\ref{prob:quant}); for $d\ge3$ there is none, by the counterexamples just mentioned.`
+   - New: `We do not address the existence of a bound $S(h)\le\Phi_{d,L}(\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap\frac14B,\ R/64\le r<R/16\})$ with $\Phi_{d,L}$ independent of $\Omega$ and $h$; see Problem~\ref{prob:quant} and the note after it.`
+3. Problem 4 and the text after it.
+   - Old: `We do not know the answer even for $d=2$. (For $d\ge3$ it is no, by the note after Problem~\ref{prob:Q}.)
+\end{problem}`
+   - New: `\end{problem}
+
+When this paper was written, we did not know the answer even for $d=2$. \emph{Note added in version~3.2 (22 December 2026).} For $d\ge3$ the answer is no, by the note after Problem~\ref{prob:Q}. For $d=2$ it is yes if $L\le1$: then $\Phi(t)=C(1+t)$ with an absolute constant $C$ is possible. For $d=2$ and $L\ge1200$ it is no. For $d=2$ and every $L$ the bound holds, with $\Phi(t)=C_L(1+t)$, if the condition $R/64\le r<R/16$ is replaced by $c_LR\le r<R/16$, where $c_L>0$ depends only on $L$ \cite[Proposition~8.1]{BDC}.`
+4. Bibliography, new entry.
+   - Old: `\bibitem[Ke]{Ke}`
+   - New: `\bibitem[Iv]{BDC}
+Curated by Paata Ivanisvili, \emph{The doubling index at the boundary of $C^1$ domains}, companion paper, December 2026.
+
+\bibitem[Ke]{Ke}`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 6a06b3a2979bb4945eb6dcba6319ec85, `main.pdf` d61e77bbbc38e042a92daa1dea46e497. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; one underfull page, as before; only `main.tex` and `main.pdf` were copied here. 36 pages.
