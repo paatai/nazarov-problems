@@ -1,0 +1,9 @@
+# Curated by Paata Ivanisvili
+n = 5: {'boxes': 25771, 'covered': 8223, 'E1': 1799, 'E2': 2878}, elements used: 148 of 150, largest c in a covered box: 1.4600: EVERYTHING COVERED, 1 s
+n = 6: {'boxes': 31436, 'covered': 9859, 'E1': 1928, 'E2': 3943}, elements used: 120 of 124, largest c in a covered box: 1.5000: EVERYTHING COVERED, 1 s
+n = 7: {'boxes': 36932, 'covered': 11323, 'E1': 2051, 'E2': 5105}, elements used: 146 of 152, largest c in a covered box: 1.5500: EVERYTHING COVERED, 1 s
+n = 8: {'boxes': 44720, 'covered': 13377, 'E1': 2941, 'E2': 6058}, elements used: 168 of 204, largest c in a covered box: 1.5750: EVERYTHING COVERED, 1 s
+n = 9: {'boxes': 47476, 'covered': 14371, 'E1': 2574, 'E2': 6809}, elements used: 187 of 226, largest c in a covered box: 1.6000: EVERYTHING COVERED, 2 s
+n = 10: {'boxes': 41448, 'covered': 11397, 'E1': 2318, 'E2': 7023}, elements used: 105 of 113, largest c in a covered box: 1.6250: EVERYTHING COVERED, 1 s
+n = 11: {'boxes': 44402, 'covered': 12281, 'E1': 2332, 'E2': 7602}, elements used: 107 of 114, largest c in a covered box: 1.6375: EVERYTHING COVERED, 1 s
+n = 12: {'boxes': 49992, 'covered': 14171, 'E1': 2468, 'E2': 8371}, elements used: 122 of 128, largest c in a covered box: 1.6500: EVERYTHING COVERED, 1 s

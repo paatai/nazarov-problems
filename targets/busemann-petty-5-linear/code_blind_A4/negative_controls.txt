@@ -1,0 +1,10 @@
+unchanged                                          rejected 0 of 12
+R larger by 10 %, r smaller by 5 %                 rejected 12 of 12
+|gamma| replaced by 2 % (sign kept)                rejected 12 of 12
+B replaced by -B                                   rejected 12 of 12
+m0 larger by 0.05                                  rejected 6 of 12
+d replaced by -d                                   rejected 12 of 12
+removed nothing                          (0 items): uncovered o at c = 1.005, v0 = 1.000: []
+removed the corner and the strip         (2 items): uncovered o at c = 1.005, v0 = 1.000: [(1.0, 1.0482)]
+removed nothing                          (0 items): uncovered o at c = 1.200, v0 = 1.200: []
+removed the bands that contain c = 1.2   (23 items): uncovered o at c = 1.200, v0 = 1.200: [(1.0, 1.2901)]

@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-# Paper audit 1, Proposition 5.2: test at random points, own code from the printed text (Sections 2.3 and 5.5), floating point.  Every point (c,v,w) must be impossible for a normalized solution
+# Paper audit 1, Proposition 5.2: test at random points, own code from the printed text (Sections 2.3 and 5.4), floating point.  Every point (c,v,w) must be impossible for a normalized solution
 # or belong to an element of C_n with c_1 <= c <= c_2, r <= r_0, R >= R_0.  At a single point (E2) is used in its optimal form: max E rho^(n+2) for given E rho^(n-1) = 1, E rho^n = v, 0 <= rho <= R_0
 # is attained for a distribution on {xi, R_0}.   Usage: python3 covering_random.py DIRECTORY_WITH_THE_CERTIFICATES
 import sys, numpy as np

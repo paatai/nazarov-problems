@@ -1,5 +1,14 @@
 --- a/main.tex	2026-12-23 00:21:38.008540000 +0000
-+++ b/main.tex	2026-12-23 00:24:24.180616752 +0000
++++ b/main.tex	2026-12-23 00:27:33.620709842 +0000
+@@ -69,7 +69,7 @@
+ No smoothness of $K$ is assumed, and no closeness to an ellipsoid. The proof is computer-assisted. In Sections~\ref{s:norm}--\ref{s:cert} we show, for every $n\ge3$, that a body with \eqref{P5} is an ellipsoid if certain finite sets of numbers exist, which we call \emph{certificates}. They consist of multipliers that satisfy explicit inequalities. For $\dimcond$ such certificates are contained in the files that accompany this paper, and the inequalities are verified in interval arithmetic (Section~\ref{s:comp}). The verification was done twice, with programs that have no common code and use different arithmetic.
+ 
+ \subsection{What was known}\label{ss:known}
+-In the plane the answer is negative: the bodies that are bounded by Radon curves satisfy \eqref{P5}, and they need not be ellipses \cite{Day47}. For every $n\ge3$, Alfonseca, Nazarov, Ryabogin and Yaskin \cite{ANRY21} proved that a body with \eqref{P5} is an ellipsoid if it is sufficiently close to the Euclidean ball in the Banach--Mazur distance; see also the survey \cite{ANRY23}. An explicit neighbourhood with this property is given in \cite[item~(xiii)]{N112}; its size is of the order $n^{-2}$. The answer is positive for bodies that are invariant under $O(p)\times O(q)$ with $p+q=n\ge3$, in particular for bodies of revolution \cite[Theorem~2]{Iv2}; for bodies of revolution in even dimensions see also \cite[Theorem~H]{Iv1}. For arbitrary $K$ with \eqref{P5} and $n\ge3$, every face of $K$ is a point or a strictly convex set of dimension $n-1$ \cite[Theorem~A]{Iv1}.
++In the plane the answer is negative: the bodies that are bounded by Radon curves satisfy \eqref{P5}, and they need not be ellipses \cite{Day47}. For every $n\ge3$, Alfonseca, Nazarov, Ryabogin and Yaskin \cite{ANRY21} proved that a body with \eqref{P5} is an ellipsoid if it is sufficiently close to the Euclidean ball in the Banach--Mazur distance; see also the survey \cite{ANRY23}. An explicit neighbourhood with this property is given in \cite[item~(xiii)]{N112}; its size is of the order $n^{-2}$. Alfonseca, Ryabogin, Stancu and Yaskin \cite[Section~4]{ARSY25} proved an infinitesimal version of the problem for smooth bodies, in which the central sections are replaced by sections near the boundary. The answer is positive for bodies that are invariant under $O(p)\times O(q)$ with $p+q=n\ge3$, in particular for bodies of revolution \cite[Theorem~2]{Iv2}; for bodies of revolution in even dimensions see also \cite[Theorem~H]{Iv1}. For arbitrary $K$ with \eqref{P5} and $n\ge3$, every face of $K$ is a point or a strictly convex set of dimension $n-1$ \cite[Theorem~A]{Iv1}.
+ 
+ For all bodies the answer is positive in every dimension $n\ge n_0$, where $n_0$ is an absolute constant that is not computed \cite{Iv4}. The proof in \cite{Iv4} gives no information for a specific dimension, and the methods are different from those of the present paper.
+ 
 @@ -84,7 +84,7 @@
  \[
  \Delta\frac1\rho+\frac{n-1}\rho\ge0
@@ -130,3 +139,12 @@
  
  Also for large $n$ the method seems to stop. In the numerical experiments for $n=13$ and $n=14$ the semidefinite problem has solutions for $c\approx1.1$, but not for some parameters with $c$ between $1.15$ and $1.55$. For $n=17$ it has no solutions for $c=1.08$, and for $n=24$ it has no solutions even for $c$ close to $1$. The reason seems to be that the interval $[r,R]$ becomes too long; the number $\bar c_n$ in Table~\ref{tab:one}, which bounds $R/r$ in \eqref{eq:apriori}, increases with $n$. All this is numerical evidence for a failure of the method. It says nothing about bodies with \eqref{P5}.
  \end{remark}
+@@ -527,6 +531,8 @@
+ 
+ \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, \href{https://doi.org/10.1515/9783110775389-011}{doi:10.1515/9783110775389-011}.
+ 
++\bibitem[ARSY25]{ARSY25} M.~A.~Alfonseca, D.~Ryabogin, A.~Stancu and V.~Yaskin, \emph{Characterizations of balls and ellipsoids by infinitesimal homothetic conditions}, Acta Math. Sci. Ser. B (Engl. Ed.) \textbf{45} (2025), no.~1, 280--290, \href{https://doi.org/10.1007/s10473-025-0122-x}{doi:10.1007/s10473-025-0122-x}.
++
+ \bibitem[BP56]{BP56} H.~Busemann and C.~M.~Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94, \href{https://doi.org/10.7146/math.scand.a-10457}{doi:10.7146/math.scand.a-10457}.
+ 
+ \bibitem[Day47]{Day47} M.~M.~Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc. \textbf{62} (1947), 320--337.

@@ -1,10 +1,10 @@
 # Curated by Paata Ivanisvili
 # Paper audit 1: (1) the functions Phi_0, Phi_1, Phi_2 and the two functions of (P) as PRINTED in Section 4.1, evaluated by own code from the certificate files, against the functions inside
 # verify.cpp (compiled with another main) and inside second_verify.py, at random points; (2) M_l as printed in (3.6), by a direct test of Lemma 3.5 with zonal functions;
-# (3) the two new certificates for n = 6: floating point search for Psi >= 0.   Usage: python3 text_vs_programs.py DIRECTORY_WITH_THE_CODE
+# (3) the two new certificates for n = 6: floating point search for Psi >= 0 from the printed formulas.   Usage: python3 text_vs_programs.py DIRECTORY_WITH_THE_CODE
 import sys, os, subprocess, math, numpy as np
 from scipy.special import roots_gegenbauer, eval_gegenbauer
-D = sys.argv[1]; sys.path.insert(0, D); sys.path.insert(0, '/tmp/pa5'); rng = np.random.default_rng(7)
+D = sys.argv[1]; sys.path.insert(0, D); rng = np.random.default_rng(7)
 def certs(fn):
     t = [w for l in open(fn) if not l.startswith('#') for w in l.split()]; p = 0; out = []
     def f(m):
@@ -60,8 +60,8 @@ for n in (3, 4, 5, 6, 9, 12):
     w3 = max(w3, abs(left - right)/abs(left))
 print('(2) Lemma 3.5 for zonal functions, n = 3, 4, 5, 6, 9, 12: largest relative difference of the two sides %.1e' % w3)
 # (3) the two new certificates (n = 6, near the ball)
-for j, c in enumerate(certs(D + '/certs_n6.txt')[:2]):
-    assert c['near'] == 1; mx = -9e9; N = 0; r, R = c['r'], c['R']; ev = min(np.linalg.eigvalsh((lambda v, la: c['T0'] + la*c['T1'] + v*(np.outer(e, c['s']) + np.outer(c['s'], e)) + la*v*(np.outer(e, c['t']) + np.outer(c['t'], e)) + (c['eta'] - c['Z']*la)*v*v*np.outer(e, e))((-1)**(l//2)*3/((l + 1)*(l + 3)), l*(l + 4)))[0] for l in range(4, 3000, 2))
+for j, fac in ((0, 1.), (1, 1.), (0, 1.1)):
+    c = certs(D + '/certs_n6.txt')[j]; c['T0'] = fac*c['T0']; assert c['near'] == 1; mx = -9e9; N = 0; r, R = c['r'], c['R']; ev = min(np.linalg.eigvalsh((lambda v, la: c['T0'] + la*c['T1'] + v*(np.outer(e, c['s']) + np.outer(c['s'], e)) + la*v*(np.outer(e, c['t']) + np.outer(c['t'], e)) + (c['eta'] - c['Z']*la)*v*v*np.outer(e, e))((-1)**(l//2)*3/((l + 1)*(l + 3)), l*(l + 4)))[0] for l in range(4, 3000, 2))
     for _ in range(300000):
         sc = 10**rng.uniform(-4, 0); rho = min(max(1 + sc*rng.normal()*.2, r), R); H = r*r/rho + math.sqrt(max(1 - r*r/rho**2, 0)*(R*R - r*r)); D_ = rng.uniform(0, 1)**3*max(1 - rho/H, 0)*min(1, 3*sc); cc = 1 + (c['c2'] - 1)*rng.uniform(0, 1)*min(1, 2*sc); P0, P1, P2, b, h = phi(c, rho, D_, cc); A = rho**2/r**2 - 1; B = max(R*R/h**2 - 1, 0)
         best = -9e9
@@ -72,4 +72,4 @@ for j, c in enumerate(certs(D + '/certs_n6.txt')[:2]):
             for z in zs: S_ = math.sqrt(y*z) if P2 > 0 else D_; best = max(best, P0 + P1*y + P2*S_ - k*z)
         q = (rho - 1)**2 + (cc - 1)**2 + D_
         if q > 1e-12 and best > -9e8: mx = max(mx, best/q); N += 1
-    print('(3) n = 6, certificate %d: smallest eigenvalue of M_l, 4 <= l < 3000: %.2e; largest value of Psi/((rho-1)^2+(c-1)^2+D) at %d points: %.2e (must be < 0)' % (j, ev, N, mx))
+    print('(3) n = 6, certificate %d%s: smallest eigenvalue of M_l, 4 <= l < 3000: %.2e; largest value of Psi/((rho-1)^2+(c-1)^2+D) at %d points: %.2e (must be < 0)' % (j, '' if fac == 1 else ' with 1.1 T^0 instead of T^0 (accepted by both programs, see negative_controls.py)', ev, N, mx))

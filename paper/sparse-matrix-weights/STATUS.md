@@ -313,3 +313,4 @@ access to the paper (item 23 and References).
 - 2026-12-07 05:54 PT: round-2 checks: paper audit 2 PASS, paper audit 1 PASS (only l. 161 changed; clean rebuild; PDF matches source). Paper
   marked FINAL.
 
+**Text change after the final version (16:31 PT, 22 December 2026).** Remark after Theorem 1: the lower bound holds for dyadic cubes in ℝ^N, too (the weight depends on the first coordinate only). The disclosure sentence has the current wording ("The proofs in this paper were generated using Grok Bot using Grok Build."). No theorem, proof or number changed; the new sentences were not read by the paper auditors. `main.tex` md5 a07c1a15e8b4cdc0c01d15e9ac717a74, `main.pdf` md5 547c2fc2af2e00c81cb72c2bf4a0b334; the md5 values elsewhere in this file belong to earlier versions.

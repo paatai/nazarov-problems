@@ -271,3 +271,31 @@ new:
 ```
 Since $p_l\to0$ for $l\to\infty$, the second bracket
 ```
+
+## m9a
+
+Section 1.3, credit. The companion paper on Problem 8 cites the infinitesimal version of Problem 5 (Acta Math. Sci. Ser. B 45 (2025), Section 4, Proposition 4.1; compared with the source: C-infinity bodies with positive Gauss curvature, d >= 2). A paper on Problem 5 must cite it too.
+
+old:
+```
+its size is of the order $n^{-2}$. The answer is positive for bodies
+```
+new:
+```
+its size is of the order $n^{-2}$. Alfonseca, Ryabogin, Stancu and Yaskin \cite[Section~4]{ARSY25} proved an infinitesimal version of the problem for smooth bodies, in which the central sections are replaced by sections near the boundary. The answer is positive for bodies
+```
+
+## m9b
+
+Same, reference.
+
+old:
+```
+\bibitem[BP56]{BP56} H.~Busemann
+```
+new:
+```
+\bibitem[ARSY25]{ARSY25} M.~A.~Alfonseca, D.~Ryabogin, A.~Stancu and V.~Yaskin, \emph{Characterizations of balls and ellipsoids by infinitesimal homothetic conditions}, Acta Math. Sci. Ser. B (Engl. Ed.) \textbf{45} (2025), no.~1, 280--290, \href{https://doi.org/10.1007/s10473-025-0122-x}{doi:10.1007/s10473-025-0122-x}.
+
+\bibitem[BP56]{BP56} H.~Busemann
+```

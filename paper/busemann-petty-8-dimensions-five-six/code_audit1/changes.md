@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Base: `main.tex` md5 87e212088f2806bc0555cbfaa93e617a. All changes are MINOR; no theorem and no proof is changed. Every old text occurs exactly once in this version. `apply_changes.py` in this folder reads this file, checks this, and writes a changed copy (`python3 apply_changes.py ../main.tex /tmp/new/main.tex`). All changes together were tested on a copy: three runs of `pdflatex`, 19 pages, no warnings, no undefined references, no overfull or underfull boxes.
 
-The numbers are those of the list in `audit1.md`. Changes with the same number belong together; changes with different numbers are independent of each other.
+The numbers are those of the list in `audit1.md`. Changes with the same number belong together; changes with different numbers are independent of each other. Issue 14 concerns the programs for n = 5 and not the text; see the end of this file.
 
 ## 1. Proposition 5.1
 
@@ -131,7 +131,7 @@ write them in the input format of the programs, without any computation (each do
 New:
 
 ```new
-write them in the input format of the programs (each double precision number is reproduced exactly); \texttt{convert6.py} adds the levels $X_j$ given in Section~\ref{ss:param}, which are not stored in the file.
+write them in the input format of the programs (each double precision number is reproduced exactly); \texttt{convert6.py} adds the levels $X_j$ given in Section~\ref{ss:param}, which are not stored in \texttt{p8\_n6\_certificates.json}.
 ```
 
 ## 8. Section 7.3
@@ -263,3 +263,11 @@ New:
 
 \bibitem[Sch14]{Sch14} R.~Schneider,
 ```
+
+---
+
+**Issue 14 (programs, not text).** `strict_covering_n5.diff` changes three lines of `code/verify5.cpp` and one line of `code/verify_n5.py`; the outputs do not change. If it is applied, Section 7.2(8) is exactly right and `main.tex` needs no change (the md5 of the two programs in STATUS.md change). Only if it is not applied, use the following change in Section 7.2(8); it is not read by `apply_changes.py`, and it was tested in the same way.
+
+Old: `and that for each of them the intervals $[N_a,N_b]$ cover $[N_-,N_+]$.`
+
+New: `and that for each of them the intervals $[N_a,N_b]$ cover $[N_-,N_+]$ (for $n=5$ up to $5\cdot10^{-16}$; this is harmless, because the certificates for $N_+$ hold with a margin of more than $10^{-5}$).`

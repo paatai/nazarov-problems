@@ -2,11 +2,11 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2: `busemann-petty-5-certificates`
 
-Audited: `main.tex` md5 7a879324af5a36b1ac83247a089d0d07 (12 pages), 22 December 2026, started 16:03 PT. **First version, 16:25 PT.**
+Audited: `main.tex` md5 7a879324af5a36b1ac83247a089d0d07 (12 pages), 22 December 2026, started 16:03 PT. First version 16:25 PT, **final version 16:31 PT**. The files of the other audit were not opened before the final version.
 
 ## 1. Verdict
 
-**ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 8** (exact text in `code_audit2/changes.md`; the same as a tested patch in `code_audit2/fixes.diff`). Every statement was read line by line, from the end to the beginning, and every step was derived again. No gap in a proof.
+**ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 9** (exact text in `code_audit2/changes.md`; the same as a tested patch in `code_audit2/fixes.diff`). Every statement was read line by line, from the end to the beginning, and every step was derived again. No gap in a proof.
 
 The certificates were verified a third time for **all** dimensions 5 ≤ n ≤ 12, with own programs that were written from the text of the paper and the format in `README.txt` before the programs of the paper were opened. Result: Propositions 5.1 and 5.2 hold for each n (Section 3).
 
@@ -53,7 +53,7 @@ For n = 6 this includes the two new certificates near the ball, which had been c
 
 *Test of the own programs* (`test_mutations.py`): every 12th element of the lists for n = 12 and n = 7, changed in seven ways. A change of the sign of σ or τ, Z·1.3 and T¹/2 are always rejected; R·1.08, r·0.92 and a smaller η are rejected in 68 of 72 cases. (The other four may be true certificates; the unchanged sets are accepted.)
 
-**Programs of the paper.** `verify.cpp` was compiled and run for all n: the eight outputs are identical with the stored ones. (Reruns of the other programs for n = 5 and n = 12: see the final version.)
+**Programs of the paper.** `verify.cpp` was compiled and run for all n: the eight outputs are identical with the stored ones. `second_verify.py` and `second_cover.py` were run for n = 5 and n = 12: identical outputs, except for the running times. `cover.py` was run for n = 12: identical output.
 
 ## 4. The points of attack
 
@@ -81,8 +81,9 @@ For n = 6 this includes the two new certificates near the ball, which had been c
 | m6 | 1.5 | "bodies with symmetries" → invariant under O(p)×O(q) |
 | m7 | 1.4 | "every convex body" → with the origin in its interior |
 | m8 | proof of Proposition 4.3 | the letter m is used for the exponent m₁ and for m_l = (n−1)ν_l; new name p_l |
+| m9 | 1.3 | credit: the infinitesimal version of Problem 5 by Alfonseca, Ryabogin, Stancu and Yaskin (2025, Section 4) is missing; the companion paper on Problem 8 cites it |
 
 ## 6. Literature
 
-Compared with the sources: the quotation of Problem 5 (Math. Scand. 4 (1956), p. 91); the sentence of Milman, Shabelman and Yehudayoff in Section 9.2, with Lutwak's Problem 12.6; the theorem of Alfonseca, Nazarov, Ryabogin and Yaskin; Theorems A and H, Theorem 2, and the theorems for n ≥ n₀ and for n = 3, 4 in the companion papers; items (x) and (xiii) of the sheet N112. All citations are right.
+Compared with the sources: the quotation of Problem 5 (Math. Scand. 4 (1956), p. 91); the sentence of Milman, Shabelman and Yehudayoff in Section 9.2, with Lutwak's Problem 12.6; the theorem of Alfonseca, Nazarov, Ryabogin and Yaskin; Theorems A and H, Theorem 2, and the theorems for n ≥ n₀ and for n = 3, 4 in the companion papers; items (x) and (xiii) of the sheet N112. All citations are right; one is missing (m9). A short search in the arXiv listing of November and December 2026 for "Busemann-Petty" gave two papers, on other questions.
 The paper on Problem 8 for n = 5, 6 is still a draft; so the citation of the sheet N113 is right at present.

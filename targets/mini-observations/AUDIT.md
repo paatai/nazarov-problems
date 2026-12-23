@@ -99,3 +99,14 @@ Proposition 3.3, Theorem 1, with the hostile audit's fixes (τ-measurable condit
 of Theorem A on ℤ; wording). NEW AS FAR AS WE CAN TELL (Corollary 2.2, Lemmas 2.1, 2.3, 2.4, 3.1, 3.2, 7.1 known). With the first pass (the literal
 question is false), **N231 SOLVED** in the repository (literature status STILL OPEN). The mini-observations paper (final) calls the natural version and
 the bounded Weyl/Besicovitch versions open (abstract item (4), "Scope and novelty"); it needs a correction pointing to the new standalone paper.
+
+## Note (16:31 PT, 22 December 2026): what the blind reconstruction of N231 covers; the answer to N018 was in print
+
+**N231.** The verdict of 8 December, 14:52 PT, names both checks for every statement of the second pass. This is too much. Three additions are not in `blind_reconstruction_N231.md`:
+- Proposition 3.3 (analytic families of discrete measures have no moving atoms);
+- Theorem A (a) and (b): almost periodicity of k ↦ f_k* with values in L^p(𝕋), 1 ≤ p < ∞, and of k ↦ f_k uniformly on every disc |z| ≤ r < 1;
+- the last statement of Theorem B: with φ_l(0) = 2^l the sequence at the centre is not even Besicovitch almost periodic.
+
+They have passed the hostile audit (`audit_hostile_N231.md`), and the reader of `catalog/recheck/forward_audit_20.md` derived all three again. The answer to N231 does not depend on them: Theorem 1, Theorem A (c), Theorem A′, the first statement of Theorem B, and Theorem C with Corollary C are in the blind reconstruction with complete proofs, which use none of the three. The sheet says this since 22 December.
+
+**N018 (O1).** The negative answer to the literal question was in print before the question was asked: D. Cruz-Uribe, C. Pérez, Math. Res. Lett. 6 (1999), 417–427, Section 4 (an example of Muckenhoupt). For u(x) = 1/(x log x log log x) on [e^e, ∞) the Hilbert transform is not bounded from L²(M_{L log L}u) to L²(u); by duality this is the question with w = u and v = 1/M_{L log L}u, for every Young function Φ. So O1 is not a new result, only a simpler second example. The two checks above concern its proof and remain valid. N018 is recorded as solved in the literature since 16:25 PT, 22 December 2026. Found in `catalog/recheck/forward_audit_13.md`.

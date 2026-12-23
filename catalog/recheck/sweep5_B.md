@@ -19,16 +19,26 @@ First version, 16:24 PT: stage 1. Stage 2 (arXiv listing of 23 December) follows
 | Stored lists: arXiv since 1 September (39,333), Zenodo (49,853), aiXiv (17,767), HAL since March (12,440), hexagonmath.org (8,047), three smaller collections; together 150,675 records until 21–22 December | 18 patterns | no hit |
 | hexagonmath.org, new works and new versions since sweep 4 | 306 until 16:08 PT | no hit |
 | Zenodo and all other repositories (through DataCite) since January 2026 | 13 | no hit |
-| HAL, Crossref preprints, figshare, OSF, GitHub, MathOverflow, web search | 5, 3, 3, 3, 3, 8, 2 | no hit |
+| HAL, Crossref preprints, figshare, OSF, GitHub, MathOverflow and its sister site, web search | 11, 3, 3, 3, 3, 8, 3 | no hit |
+| Older literature (citation index, by relevance, all years) | 10 | one more neighbour, see 1.1 |
+| Thesis of A. Jacquet (Tours, 21 December 2023; full text searched) | | geodesics only; no paths of fixed length, no last passage percolation |
 
 **Nearest texts** (none of them proves a part of Theorem 1 or of Corollary 2).
 
 - Directed paths only: O. Garet, J.-B. Gouéré, R. Marchand (2017) and R. Fukushima, S. Junk (2022), both on the sheet; F. Comets, S. Popov, M. Vachkovskaia, *The number of open paths in an oriented ρ-percolation model*, arXiv:0707.0818 (2007): exponential growth rate of the number of directed paths with a given density of open sites. Z. He, DOI 10.5281/zenodo.25033069 (10 December 2026): exponentially many geodesics in one directed model with costs 0 and 1; known from sweep 3.
 - Maximal weight of self-avoiding paths, not their number: Y. Chang, A. Zheng, *Greedy lattice paths with general weights*, arXiv:2202.07558; J. Verges, arXiv:2409.14773 and 2410.15771; J. Baslingker, D. Spivak, B. Virág, arXiv:2611.24341.
-- Self-avoiding walks on percolation clusters: H. Lacoin (2014, on the sheet) and papers in physics (exponents, no theorem on the number of paths).
+- Self-avoiding walks on percolation clusters: two papers of H. Lacoin (2014; the planar one is on the sheet, for the other one see 1.1) and papers in physics (exponents, no theorem on the number of paths).
 - Essential enhancements: T. S. Tomar, hexagonmath.org 2611.00465, still version 3, as cited on the sheet; a later copy is on Zenodo (9 December 2026).
 
 **Remark, no action needed.** The proof at p = p_c does not assume that there is no infinite cluster. For bond percolation on ℤ^d, 3 ≤ d ≤ 10, its absence was proved only in 2026; see Y. Feng, arXiv:2612.24674 (polynomial decay of the one-arm probability), W. Wu, S. Yang, arXiv:2612.32129, and for site percolation Y. R. Pei, DOI 10.5281/zenodo.24791513. None of these texts counts paths.
+
+### 1.1 Optional credit line for the sheet N210
+
+H. Lacoin, *Existence of a non-averaging regime for the self-avoiding walk on a high-dimensional infinite percolation cluster*, J. Stat. Phys. 154 (2014), no. 6, 1461–1482; arXiv:1212.4641. It studies the number Z_N of open self-avoiding paths with N steps in the infinite cluster of ℤ^d and proves for large d and p slightly above p_c that limsup Z_N^{1/N} is smaller than lim (E Z_N)^{1/N}. It does not bound the probability that Z_N is small. Our first paper (`paper/saw-maximal-paths`) cites it; the sheet and the two later papers cite only the planar companion. Since the theorem now covers every dimension, the sheet could name both.
+
+- Old: `the quenched connective constant of self-avoiding walks on the supercritical planar cluster \cite{Lac14} and the number of open paths in oriented percolation \cite{GGM17,FJ}`
+- New: `the quenched connective constant of self-avoiding walks on the supercritical cluster, in the plane \cite{Lac14} and in high dimension \cite{Lac14b}, and the number of open paths in oriented percolation \cite{GGM17,FJ}`
+- New entry after `Lac14`: `\bibitem{Lac14b} H.~Lacoin, \emph{Existence of a non-averaging regime for the self-avoiding walk on a high-dimensional infinite percolation cluster}, J.\ Stat.\ Phys.\ \textbf{154} (2014), no.~6, 1461--1482; arXiv:1212.4641.`
 
 ## 2. Other problems: repositories since 21 December (DataCite, 1,666 records; hexagonmath.org, 306 works)
 
@@ -39,3 +49,5 @@ First version, 16:24 PT: stage 1. Stage 2 (arXiv listing of 23 December) follows
 | N212, N213 | D. Turturean, *The optimal exponential base for moment comparison on the discrete cube*, hexagonmath.org 2612.06254 (22 December, 16:08 PT, 27 pp.): √(2q/p − 1) is the least C with ‖f‖_q ≤ C^d ‖f‖_p for all functions of degree at most d | another question (low degree, not tails); no consequence for heat smoothing |
 | N214–N216 | S. Junk, H. Lacoin, arXiv:2612.34815 | on the sheet N214 |
 | N106 | M. Fradelizi, C. Lin, arXiv:2612.35348 | on the sheet |
+
+The arXiv listing of 22 December was also searched with all its new versions (1,653 texts in 19 categories; the earlier sweeps had read mainly the new submissions): no hit for list B.

@@ -14,7 +14,7 @@ for i,c in enumerate(z['cells']):
         e=P.maxE(0*x); ok=e is None; print(i,'empty:',ok); bad+=[] if ok else [i]; continue
     if P.maxE(0*x) is None: mins.append((9.,i)); continue
     C=c['C'] if c['kind']=='ball' else c['g'][2]; de,be=(0,0) if c['kind']=='ball' else c['g'][:2]; v=np.unique(np.r_[np.linspace(D.Y/P.smax,D.M/P.smin,20001),np.linspace(.95,1.05,8001)]); v=v[(v>=D.Y/P.smax)&(v<=D.M/P.smin)]
-    hh=sqrt(la/8)*np.where(P.smin*v*D.phi>=D.phith[0],np.interp(P.smin*v*D.phi,D.phith,D.chith),sqrt(3))/P.sb   # all theta in [0,1]; M=de+be*(v-1)+C*(v-1)**2
+    hh=sqrt(la/8)*np.where(P.smin*v*D.phi>=D.phith[0],np.interp(P.smin*v*D.phi,D.phith,D.chith),sqrt(3))/P.sb; M=de+be*(v-1)+C*(v-1)**2
     # gamma from the file: values gl at levels z; admissible?
     lev=[(0.,0.)]
     for a,b in zip(c['z'],c['gl']):
