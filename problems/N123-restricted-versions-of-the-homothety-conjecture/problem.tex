@@ -35,16 +35,17 @@
 \textbf{Source:} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, A.~Stancu, V.~Yaskin, \emph{Two results on the homothety
 conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat. Argentina \textbf{69} (2026), no.~1, 93--108, DOI
 10.33044/revuma.5089; no arXiv version; \S1 (Introduction), p.~94 \cite{ANRSY26}.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}): for a single $D$ only local results were known (near ellipses, or $D$ small
-depending on $K$) until December 2026; a preprint of 18 December 2026 treats bodies of revolution and planar symmetric bodies with an axis of symmetry \cite{Sta26}.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved for origin-symmetric planar bodies --- yes: if $K\subset\R^2$ is an origin-symmetric convex body
-and $K^D=\lambda K$ for one $D\in(0,\frac12)$ and some $\lambda>0$, then $K$ is an ellipse. No smoothness and no closeness to an ellipse is assumed.
-For the body of buoyancy in place of the body of flotation the same is proved for every planar convex body, symmetric or not, for one density in $(0,1)$,
-for every centre of the homothety and for both signs of $\lambda$; more generally, if for one density the body of buoyancy is an affine image of $K$, then $K$ is an ellipse.
-In $\R^n$, $n=p+q\ge3$, the same is proved for all convex bodies that are invariant under $O(p)\times O(q)$, in particular for origin-symmetric convex bodies
-of revolution. For the body of buoyancy it is also proved, for one density, for all linear images of unconditional convex bodies
-in $\R^n$, $n\ge3$. The earlier partial results on this sheet (rigidity in $C^2$ as $D\to\frac12$, uniform local rigidity near ellipses) are special cases of the planar theorem;
-they were proved before it by different, quantitative methods (paper final, version~5) --- see the section \emph{Our progress} below.
+\textbf{Literature status:} SOLVED (unrefereed public proof of 14~December 2026, checked independently twice by this project): yes. A.~V\'azquez \cite{Vaz26a} (automated assistance disclosed by the author) proved: if
+$K\subset\R^2$ is an origin-symmetric convex body and $K^D=\lambda K$ for one $D\in(0,\frac12)$ and some $\lambda>0$, then $K$ is an ellipse. No smoothness and no closeness to an ellipse is
+assumed; see Section~\ref{sec:prev}.\\
+\textbf{Our progress:} found already solved in the literature \cite{Vaz26a}; the proof was checked independently twice by this project. The priority is V\'azquez's. This project has later proofs of
+the same theorem (21~December 2026), found independently and by different methods; they are verified (passed hostile audit and blind reconstruction).
+\emph{What is ours, as far as we can tell, and not in his texts:} the results on the body of buoyancy in place of the body of flotation. In the plane every convex body, symmetric or not, that is homothetic to its body of
+buoyancy for one density in $(0,1)$ is an ellipse, for every centre of the homothety and for both signs of $\lambda$; it is enough that the body of buoyancy is an affine image of $K$. In
+$\R^n$, $n\ge3$, the same is proved, for one density and $\lambda>0$, for all linear images of unconditional convex bodies and, more generally, for origin-symmetric bodies with enough hyperplane
+reflections. For the body of flotation and convex bodies in $\R^n$, $n=p+q\ge3$, that are invariant under $O(p)\times O(q)$ our theorem of 21~December is not the first: a text of V\'azquez
+\cite{Vaz26b} of 14~December 2026, which we have not checked, is more general. The earlier partial results on this sheet (rigidity in $C^2$ as $D\to\frac12$, uniform local rigidity near ellipses;
+8--10~December 2026) are special cases of the planar theorem; they were proved before it by different, quantitative methods (paper final, version~5) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -73,9 +74,27 @@ no closeness to the disc assumed. Must $K$ be an ellipse?
 \end{question*}
 The source states no precise question; it says only that one can consider restricted versions of the conjecture. We take the version whose local form is \cite[Theorem~1.1]{ANRSY26},
 and the word ``solved'' on this sheet refers to this Question alone. Other restricted versions suggested by the same sentence (restrictions on $D$ or $\lambda$ for non-symmetric bodies;
-the analogous questions in $\R^n$, $n\ge3$) are different questions, and they are open; see \emph{Still open} in the section \emph{Our progress}.
+the analogous questions in $\R^n$, $n\ge3$) are different questions; for them see \emph{Still open} in the section \emph{Our progress}.
 
 \section{Previous results}\label{sec:prev}
+\subsection*{The solution}
+\begin{quote}
+\textbf{Theorem} (V\'azquez \cite{Vaz26a}). \emph{Let $K\subset\R^2$ be a centrally symmetric convex body. If $K_\delta$ is homothetic to $K$ for one $\delta\in(0,\frac12\mathrm{vol}_2(K))$, then $K$ is an ellipse.}
+\end{quote}
+With $\delta=D\,\mathrm{vol}_2(K)$ this is the Question. So the answer is \emph{yes}, and no part of the Question remains open.
+
+\smallskip\noindent\emph{Idea of the proof.} In suitable coordinates $K=\{(x,y):|x|\le R,\ |y-m(x)|\le F(x)\}$, where $m$ is odd, $F$ is even, and $m\le0$ on $[0,R]$ with equality at some interior points, the
+\emph{contacts}; the coordinates come from an extremal shear, and they can be chosen such that $FF'=-x$ at all contacts. So on an interval of contacts $\partial K$ is an arc of a circle with centre $0$. At a contact
+$K$ and its mirror image in the $x$-axis have a common support line. Hence the caps that the parallel line at $\lambda$ times the distance from $0$ cuts off from the two bodies have the same area, and a comparison of their vertical slices
+shows that all points between the two ends of the chord of $K$ on this line (folded into the first quadrant) are contacts. In polar angles the intervals that a longest interval of contacts produces in this way fill a strictly longer one, unless
+it is the whole quadrant. So $K$ is a disc in these coordinates.
+
+\smallskip\noindent\emph{Why this counts as solved.} The text is public but not refereed; the author calls it a research draft with a proposed proof that awaits independent review. The proof was read completely, line by line, by two readers of
+this project, independently of each other (22~December 2026); both found it complete and correct. Moreover, the section \emph{Our progress} contains other proofs of the same theorem, which were written without knowledge of this text.
+\emph{Dates:} \cite{Vaz26a} was uploaded on 14~December 2026, 04:03 Pacific time, according to the log of the host (a second version of 04:15 changes only remarks on the literature); our first proof is of 21~December 2026, 17:05 Pacific
+time, and we learned of \cite{Vaz26a} on 22~December.
+
+\subsection*{Related results}
 \begin{itemize}
 \item \textbf{Local symmetric case} \cite[Theorem~1.1]{ANRSY26}: for every compact interval $I\subset(0,\frac12)$ there is
 $\gamma>0$ such that if $K^D=\lambda K$ for some $D\in I$ and $\lambda>0$, $K\subset\R^2$ is origin-symmetric, and
@@ -98,13 +117,16 @@ $\delta\in(\delta_0,\mathrm{vol}_n(K)/2)$ is an ellipsoid.
 assistance disclosed by the author): let $K$ be a centrally symmetric convex body of revolution in $\R^n$, $n\ge3$, or a centrally
 symmetric planar convex body with an axis of symmetry. If $K_\delta$ is a positive homothetic copy of $K$ for one
 $\delta\in(0,\frac12\mathrm{vol}_n(K))$, then $K$ is an ellipsoid; no regularity and no closeness to a ball is assumed. These cases are
-also contained in the theorems of the section \emph{Our progress}. Not contained in \cite{Sta26}: planar symmetric bodies without an axis of symmetry,
+also contained in \cite{Vaz26a,Vaz26b} (four days older) and in the theorems of the section \emph{Our progress}. Not contained in \cite{Sta26}: planar symmetric bodies without an axis of symmetry,
 and in $\R^n$ the bodies that are invariant under $O(p)\times O(q)$ with $p,q\ge2$.
+\item \textbf{One $\delta$, block symmetries (December 2026).} V\'azquez \cite{Vaz26b} (14~December 2026; unrefereed, not checked by us): let $n\ge3$, and let $K\subset\R^n$ be a convex body that is invariant, in suitable affine
+coordinates, under $O(d_1)\times\dots\times O(d_q)$, $d_1+\dots+d_q=n$, where at most two of the $d_i$ are less than~$3$. If $K_\delta$ is homothetic to $K$ for one $\delta\in(0,\frac12\mathrm{vol}_n(K))$, then $K$ is an ellipsoid. For two
+blocks this is the statement of part (a) of the second theorem in the section \emph{Our progress}.
 \item \textbf{The limit $D\to\frac12$.} Zawalski \cite[\S3.3]{Zaw25}: for origin-symmetric $K$ and
 $\delta=\frac12\mathrm{vol}_n(K)-\varepsilon$, $\varepsilon^{-1}K_\delta\to(IK)^\circ$ in the Hausdorff metric as
 $\varepsilon\to0^+$, where $IK$ is the intersection body. So the limiting equation is $(IK)^\circ=cK$, i.e.\
 $h_K(\theta)\,\mathrm{vol}_{n-1}(K\cap\theta^\perp)=\mathrm{const}$, the condition of the fifth Busemann--Petty problem;
-in the plane it has non-elliptic solutions, bounded by Radon curves \cite{Day47} (see \cite[\S1]{ANRY21}). The theorem in the section \emph{Our progress} shows that the non-elliptic Radon bodies do not continue to symmetric solutions with $D<\frac12$.
+in the plane it has non-elliptic solutions, bounded by Radon curves \cite{Day47} (see \cite[\S1]{ANRY21}). By the theorem of \cite{Vaz26a} the non-elliptic Radon bodies do not continue to symmetric solutions with $D<\frac12$.
 \item \textbf{One-parameter families and outer billiards.} $K^D=\lambda K$ means that $\partial K$ is an invariant curve of the outer billiard about the table
 $\lambda K$. Known rigidity results assume families: a table whose exterior is foliated by invariant curves is an ellipse (Bialy \cite{Bia24}); a convex curve $\gamma$
 with a parametrisation such that for every small $c$ the chords from $\gamma(x)$ to $\gamma(x+c)$ cut off a constant area is a conic (Arnold--Tabachnikov
@@ -120,18 +142,19 @@ A neighbouring question is Ulam's: $B_\delta(K)$ is a ball about the centroid of
 (Ryabogin \cite{Rya22}).
 De Groot and Price \cite[Theorem~1]{GP26} (29~October 2026, unrefereed; only the statement was read by us) construct such bodies for every $n\ge3$ and certain
 $\delta\ne\frac12\mathrm{vol}_n(K)$, arbitrarily close to the ball: strictly convex origin-symmetric bodies of revolution with real-analytic boundary.
-\item \textbf{Most recent confirmation of openness:} Fish--Ryabogin--Sun--Yaskin \cite[\S1]{FRSY26} (October 2026): ``The
+\item \textbf{Last confirmation of openness before the solution:} Fish--Ryabogin--Sun--Yaskin \cite[\S1]{FRSY26} (October 2026): ``The
 homothety conjecture, proposed by Sch\"utt and Werner [21], says that if a convex body in $\mathbb R^n$ is homothetic to one
 of its convex bodies of flotation, then it is an ellipsoid. For partial results, the reader is referred to [4], [23],
 [24].'' (There [21], [4], [23], [24] are \cite{SW94}, \cite{ANRSY26}, \cite{Sta06}, \cite{WY11}.) They treat only
-intervals of $\delta$; our search of 6 December 2026 found no global result for a single $D$ and symmetric $K$; the first one that we know is \cite{Sta26}, of 18 December 2026.
+intervals of $\delta$; our search of 6 December 2026 found no global result for a single $D$ and symmetric $K$; the first one that we know is \cite{Vaz26a}, of 14 December 2026.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- solved: the answer to the Question is yes.
+found already solved in the literature \cite{Vaz26a} (see Section~\ref{sec:prev}); the proof was checked independently twice by this project. The priority is V\'azquez's. The proofs of the planar theorem in this section are later
+(21~December 2026); they were found independently and by different methods, and they are verified (passed hostile audit and blind reconstruction). The results on the body of buoyancy are not in his texts.
 
 \begin{quote}
-\textbf{Answer: yes.} \emph{Theorem (one density, all origin-symmetric planar bodies).} Let $K\subset\R^2$ be a convex body with $K=-K$. If $K^D=\lambda K$
+\textbf{Answer: yes.} \emph{Theorem (one density, all origin-symmetric planar bodies; first proved in \cite{Vaz26a}).} Let $K\subset\R^2$ be a convex body with $K=-K$. If $K^D=\lambda K$
 for one $D\in(0,\frac12)$ and some $\lambda>0$, then $K$ is an ellipse.
 
 Both hypotheses are needed. Without symmetry the statement is false \cite[Theorem~1.2]{ANRSY26}. For $D=\frac12$ one has $K^{1/2}=\{0\}$ for every $K=-K$, and the limiting
@@ -174,11 +197,11 @@ $Q\ne0$ has this property (with weak monotonicity). Then the place of its maximu
 the mean $m$ of its largest and smallest value, defines a continuous map from the sphere of all forms with $\|Q\|=1$ to the circle $\partial K/\{\pm1\}$ that has different values at
 $Q$ and $-Q$. This contradicts the Borsuk--Ulam theorem.
 
-\emph{What was known.} For one density: bodies close to an ellipse, for $D$ in a compact subset of $(0,\frac12)$ \cite[Theorem~1.1]{ANRSY26}; every $K$, if $D$ is small depending on $K$
-\cite{Sta06,Sta09,WY11}; bodies with an axis of symmetry \cite[Theorem~1]{Sta26} (three days before our proof, which was found independently and by a different method). For all $D$ in an interval: \cite[Theorem~5.2]{FRSY26}. A 2026 manuscript of Rodriguez Marcondes and Stancu \cite{RMS26} still calls the conjecture open for centrally symmetric bodies.
+\emph{What was known.} The theorem itself: \cite{Vaz26a}, a week before our proofs, which were found independently and by different methods. Partial results for one density: bodies close to an ellipse, for $D$ in a compact subset of $(0,\frac12)$ \cite[Theorem~1.1]{ANRSY26}; every $K$, if $D$ is small depending on $K$
+\cite{Sta06,Sta09,WY11}; bodies with an axis of symmetry \cite[Theorem~1]{Sta26} (18~December 2026). For all $D$ in an interval: \cite[Theorem~5.2]{FRSY26}. A manuscript of Rodriguez Marcondes and Stancu \cite{RMS26} of February 2026 still calls the conjecture open for centrally symmetric bodies.
 
-\emph{Credit.} The first step is Dupin's theorem and the theorem of Meyer and Reisner \cite{MR91} (convexity was also proved by K.~Ball, see the remark there). The minimal position in the fifth step is Green's
-\cite{Gre53}, and the count of sign changes is the classical argument behind the Sturm--Hurwitz theorem. The main step and the connectedness argument are new as far as we can tell (searches: arXiv, the works citing
+\emph{Credit.} The theorem is V\'azquez's \cite{Vaz26a}; his proof starts from the same first step and then goes another way (an extremal shear and a reflection, see Section~\ref{sec:prev}). The first step is Dupin's theorem and the theorem of Meyer and Reisner \cite{MR91} (convexity was also proved by K.~Ball, see the remark there). The minimal position in the fifth step is Green's
+\cite{Gre53}, and the count of sign changes is the classical argument behind the Sturm--Hurwitz theorem. The main step and the connectedness argument, that is, the method and not the result, are new as far as we can tell (searches: arXiv, the works citing
 \cite{MR91,SW94,WY11,JC15}, the literature on outer billiards, and the web).
 \end{quote}
 
@@ -190,7 +213,8 @@ $\delta\in(0,\frac12\mathrm{vol}_n(K))$ and some $\lambda>0$, then $K$ is an ell
 Let $B_\delta(K)$ be the body of buoyancy: the convex body whose boundary points are the centroids of the parts of volume $\delta$ that hyperplanes cut
 off from $K$. If $B_\delta(K)=\lambda K$ for one $\delta\in(0,\mathrm{vol}_n(K))$ and some $\lambda>0$, then $K$ is an ellipsoid.\\
 In both parts $K=-K$; so a homothety between $K$ and $K_\delta$ or $B_\delta(K)$ is centred at $0$. The bodies in (a) are unconditional; so (b) applies to them, too.
-For $q=1$, $n\ge3$ they are the origin-symmetric convex bodies of revolution. Part (b) answers Question~2 of \cite{Zaw25} positively for all convex bodies with an
+For $q=1$, $n\ge3$ they are the origin-symmetric convex bodies of revolution. The statement of (a) is not new: V\'azquez \cite{Vaz26b} (14~December 2026, not checked by us) has it for more general groups, and Stancu \cite[Theorem~1]{Sta26} for the
+bodies of revolution. Part (b) answers Question~2 of \cite{Zaw25} positively for all convex bodies with an
 unconditional linear image.
 For $n=2$, (a) is contained in the theorem above (it concerns the bodies with an axis of symmetry); the proof given here is independent of it.
 For $n=2$, (b) is contained in the theorem on the body of buoyancy of planar bodies, which needs no symmetry. Together: the answer to Question~2 of \cite{Zaw25} is positive for $n=2$, and for $n\ge3$ if $K$ has an unconditional linear image.
@@ -255,13 +279,21 @@ equation, there with $|\langle x,u\rangle|$ in place of $(\langle x,u\rangle-t(u
 positivity fails; the argument with the maximum of $f/g$ and the set $Z$ replaces it. For planar $K$ close to the disc, symmetric or not,
 and every fixed density the statement for $B_\delta(K)$ was announced by Shaw \cite{Sha26} (lecture; stated without proof in the report of the workshop). In the class of part (a),
 the unit balls of $\ell_r^2$ were treated in \cite{WY11} for every density, and the bodies of revolution ($q=1$) and, for $n=2$, all bodies in
-\cite[Theorem~1]{Sta26} (preprint of 18 December 2026; by an integral equation for the centroids of the caps and a maximum principle for a quotient; our proof, of 21 December 2026, is independent of it). Apart from this, part (a), and part (b) for $\delta\ne\frac12\mathrm{vol}_n(K)$, are
+\cite[Theorem~1]{Sta26} (preprint of 18 December 2026; by an integral equation for the centroids of the caps and a maximum principle for a quotient). The whole class of part (a), and more general block symmetries, are in \cite{Vaz26b} (14~December 2026, not checked by us; by a lift to a higher
+dimension and a maximum principle for a quotient). Our proof of (a), of 21 December 2026, is independent of both and different. Part (b) for $\delta\ne\frac12\mathrm{vol}_n(K)$ is
 new as far as we can tell. Alfonseca, Ryabogin, Stancu and Yaskin (Acta Math.\ Sci.\ Ser.\ B \textbf{45} (2025), 280--290) characterize balls and ellipsoids by homothety
 conditions of infinitesimal type; we have seen the abstract only.
 
-\noindent\emph{Still open:} for the body of flotation in $\R^n$, $n\ge3$, a single $\delta$, not small, for origin-symmetric bodies that are not linear images of bodies as in part (a) of the theorem above; for
-the body of buoyancy, a single $\delta\ne\frac12\mathrm{vol}_n(K)$ and $n\ge3$, for bodies that are not centrally symmetric and for origin-symmetric bodies no linear image of which is preserved by hyperplane reflections whose normals span $\R^n$ or, if $n\ge4$, a subspace of dimension $n-1$; and, for the body of flotation, restricted versions for planar bodies that are not origin-symmetric: the
-counterexamples of \cite{ANRSY26} have densities that accumulate at $\frac12$, and we do not know whether there are counterexamples with small $D$.
+\noindent\emph{Still open:} for the body of flotation in $\R^n$, $n\ge3$, a single $\delta$, not small, for origin-symmetric bodies that are not linear images of bodies as in part (a) of the theorem above or as in \cite{Vaz26b}; for
+the body of buoyancy, a single $\delta\ne\frac12\mathrm{vol}_n(K)$ and $n\ge3$, for bodies that are not centrally symmetric and for origin-symmetric bodies no linear image of which is preserved by hyperplane reflections whose normals span $\R^n$ or, if $n\ge4$, a subspace of dimension $n-1$; and, for the body of flotation, restricted versions for bodies that are not origin-symmetric: the
+counterexamples of \cite{ANRSY26} (in the plane) have densities that accumulate at $\frac12$, and no refereed or checked text says whether there are counterexamples with small $D$.
+
+\smallskip\noindent\emph{Further texts of V\'azquez on these questions} (\cite{Vaz26c}, all of 14~December 2026; unrefereed, not checked by us):\\
+(i) for every $n\ge3$ there are infinitely many smooth convex bodies in $\R^n$, pairwise affinely non-equivalent and without a centre of symmetry, that are homothetic to one of their bodies of flotation; their densities tend to $\frac12$;\\
+(ii) for every $n\ge2$ there is $a_n>0$ such that every convex body $K\subset\R^n$, symmetric or not, for which $K_\delta$ is a positive homothetic copy of $K$ for one $\delta\le a_n\mathrm{vol}_n(K)$ is an ellipsoid (so there would be no counterexamples with small density);\\
+(iii) near the ball in the Hausdorff metric, the same if the ratio of the homothety is close to $1$, for every $n\ge2$ and without symmetry;\\
+(iv) for $n\ge3$, origin-symmetric bodies near the ball: $K$ is an ellipsoid if $K_\delta=\lambda K$; the neighbourhood is uniform for all $\delta\in(0,\frac12\mathrm{vol}_n(K))$ in the $C^2$ topology of support functions, and for $\lambda\le c_0<1$ in the Hausdorff metric;\\
+(v) planar origin-symmetric bodies with a density in $[\frac12-\eta,\frac12)$, $\eta>0$ absolute; this is contained in \cite{Vaz26a}.
 \end{quote}
 
 \begin{quote}
@@ -307,7 +339,7 @@ as far as we can tell.\end{quote}
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 \subsection*{Earlier results}
-The following results were proved before the first theorem above and are now special cases of it. They are kept because their proofs are quantitative and use different methods.
+The following results were proved between 8 and 10~December 2026, before \cite{Vaz26a} and before the first theorem above, and are now special cases of it. They are kept because their proofs are quantitative and use different methods.
 
 \begin{quote}
 \textbf{Rigidity as $D\to\frac12$ in the $C^2$ topology, and local rigidity near ellipses, uniform as $D\to\frac12$.} Let $h_K$ and
@@ -402,7 +434,7 @@ verified statement). In this scheme $m=3$ fails: the expansion estimates lose a 
 \emph{Credit.} (1) is known in substance: Zawalski \cite[\S3.3]{Zaw25} identified the limit, and only explicit bounds are added; the cut-off
 property of $K_\delta$ is the planar case of a theorem of Meyer and Reisner \cite{MR91}. The conjugate-diameter properties of Radon curves are
 classical, and the identity $c^4k(x)k(x^*)=1$ follows in one line from Theorems~5.4 and~5.5 of Balestro, Martini and Teixeira \cite{BMT19}, where we
-did not find it stated. (2)--(5) are new as far as we can tell, and so are (6)--(9) (searches: works citing
+did not find it stated. (2)--(5) were new as far as we can tell when they were found, and so were (6)--(9) (searches: works citing
 \cite{ANRSY26} and works citing those, arXiv and the web; a 2026 survey on flotation by Alfonseca, Ryabogin, Stancu and Yaskin was not accessible to
 us). The multipliers $m_k$ are those of \cite{ANRSY26} in another normalisation; their lower bounds, the affine normalisation and the interpolation are
 elementary. A 2026 manuscript of Rodriguez Marcondes and Stancu \cite{RMS26} treats smooth bodies with positive Gauss curvature and small $\delta$: if
@@ -413,10 +445,11 @@ stay bounded as $\lambda\to0$, whereas the implicit-function route loses a facto
 
 {\raggedright
 Audit record: \texttt{targets/flotation-homothety-revolution/AUDIT.md} (the theorem on bodies of flotation and the theorem on bodies with symmetries; full proofs in \texttt{constructor\_A.md},
-\texttt{blind\_reconstruction\_B.md} and, for part (b) of the second theorem, \texttt{code\_audit\_A/buoyancy\_unconditional.md} and \texttt{blind\_reconstruction\_U.md} there), \texttt{targets/buoyancy-homothety-planar/AUDIT.md} (the body of buoyancy in the plane), \texttt{targets/flotation-homothety/AUDIT.md} (earlier results).\\
+\texttt{blind\_reconstruction\_B.md} and, for part (b) of the second theorem, \texttt{code\_audit\_A/buoyancy\_unconditional.md} and \texttt{blind\_reconstruction\_U.md} there), \texttt{targets/buoyancy-homothety-planar/AUDIT.md} (the body of buoyancy in the plane), \texttt{targets/flotation-homothety/AUDIT.md} (earlier results).
+The two readings of \cite{Vaz26a}: \texttt{catalog/recheck/deep\_check\_N123\_A.md} and \texttt{catalog/recheck/deep\_check\_N123\_B.md}.\\
 Papers: Curated by Paata Ivanisvili, \emph{The homothety conjecture for symmetric planar convex bodies and symmetric bodies of revolution}
-(\texttt{paper/flotation-homothety-symmetric/main.pdf}, version~1.1, 16~pp.; paper final, passed two independent paper audits; it contains the planar theorem, part (a) of the
-theorem on bodies with symmetries, and the theorem on the body of buoyancy in the plane for bodies with centroid $0$ and homotheties with centre $0$).\\
+(\texttt{paper/flotation-homothety-symmetric/main.pdf}, version~1.2, 16~pp.; paper final, passed two independent paper audits; it contains our proof of the planar theorem, part (a) of the
+theorem on bodies with symmetries, and the theorem on the body of buoyancy in the plane for bodies with centroid $0$ and homotheties with centre $0$; version~1.2 gives the credit to \cite{Vaz26a,Vaz26b}).\\
 Curated by Paata Ivanisvili, \emph{Symmetric planar bodies homothetic to their convex bodies of flotation: uniform local rigidity in $C^3$ and $C^2$ limits
 as the density tends to one half} (\texttt{paper/flotation-homothety/main.pdf}, version~5, 46~pp.; paper final, passed two independent paper audits
 for each of versions~1--5; version~2 contains items (6)--(8), version~3 item (9), version~4 item (10), version~5 item (11)).\par}
@@ -444,6 +477,11 @@ DOI 10.1112/S0024609306018728.
 (18~December 2026).
 \bibitem[SW94]{SW94} C.~Sch\"utt, E.~Werner, \emph{Homothetic floating bodies}, Geom. Dedicata \textbf{49} (1994), 335--348,
 DOI 10.1007/BF01264033.
+\bibitem[Vaz26a]{Vaz26a} A.~V\'azquez Velasco, \emph{Every centrally symmetric planar body homothetic to one of its floating bodies is an ellipse}, research draft (not refereed), 14~December 2026, 04:03 Pacific time (\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/af7a17066e2aec48f0e4e1a80a6aaf4683909334/research/floating-homothety-higher/PLANAR-ALL.md}{commit af7a17066}).
+\bibitem[Vaz26b]{Vaz26b} A.~V\'azquez Velasco, \emph{All-scale rigidity for homothetic floating bodies with orthogonal block symmetry}, research draft (not refereed), 14~December 2026, 04:30 Pacific time (\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/179835ddf73201f4ccc3b00444af0aa6141c60c4/research/floating-homothety-higher/BLOCKS.md}{commit 179835ddf}).
+\bibitem[Vaz26c]{Vaz26c} A.~V\'azquez Velasco, five further research drafts (not refereed) in the same public collection, 14~December 2026, 03:33 to 03:54 Pacific time: (i)~\emph{Homothetic convex floating bodies in every dimension $n\ge3$: smooth nonsymmetric counterexamples} (\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/9fb352de9b1e352de7f2db1b2bdfb8ed5af8219f/research/floating-homothety-higher/PROOF.md}{commit 9fb352de9});
+(ii)~\emph{A dimension-only small-density threshold for homothetic floating bodies} (\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/4fb16175f9448864782ec6ab1f7797cd68ca713d/research/floating-homothety-higher/UNIFORM.md}{commit 4fb16175f}); (iii)~\emph{The small-cap endpoint: local Hausdorff rigidity without symmetry} (\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/98b7675069efc51bee176ec6ae8f4cf68875f8fa/research/floating-homothety-higher/SMALL-CAPS.md}{commit 98b767506});
+(iv)~\emph{Local rigidity of symmetric homothetic floating bodies, uniformly at endpoint scales} (\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/256700cf4fc1973106ee8cc606f6493628060cc8/research/floating-homothety-higher/SYMMETRIC.md}{commit 256700cf4}); (v)~\emph{Planar symmetric homothetic floating bodies near half density} (\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/c21b2314ce56992b879e04e2b1eacfc124c7a1c0/research/floating-homothety-higher/PLANAR.md}{commit c21b2314c}).
 \bibitem[WY11]{WY11} E.~M.~Werner, D.~Ye, \emph{On the homothety conjecture}, Indiana Univ. Math. J. \textbf{60} (2011),
 1--20, DOI 10.1512/iumj.2011.60.4299; arXiv:0911.0642.
 \bibitem[Zaw25]{Zaw25} B.~Zawalski, \emph{On the homothety conjecture for the body of flotation and the body of buoyancy

@@ -1,5 +1,13 @@
 Curated by Paata Ivanisvili
 
+## Version 1.2 (16:50 PT, 22 December 2026): the planar theorem is credited to A. Vázquez; the paper stays FINAL
+
+A. Vázquez Velasco, *Every centrally symmetric planar body homothetic to one of its floating bodies is an ellipse*, public draft of 14 December 2026 (commit af7a17066, unrefereed), proves the statement of Theorem 1.1, a week before our proof was found. A second text of the same day (commit 179835ddf, not checked by us) contains the statement of Theorem 1.3 for more general groups. Our proofs are independent and different. The paper no longer calls these two theorems new; Theorems 1.2 and 1.4 and Corollary 2 (body of buoyancy) are not touched.
+Changed: version line, abstract (two sentences), Section 1.1 (one word), Section 1.2 (credit before and in the head of Theorem 1.1; paragraph on novelty), Section 1.3 (what was known), two references. No theorem, proof or number changed. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+Checked: the proof of the first text was read line by line by two readers of this project (`catalog/recheck/deep_check_N123_A.md`, `deep_check_N123_B.md`).
+16 pages. `main.tex` md5 `23902fab46f11d09de438963b220250c`, `main.pdf` md5 `882d92e42976e4643058966e45245e13`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1.1, the text before: `main.tex` md5 `81a71c8d02bb1a9b80316a97c8a54efb`, `main.pdf` md5 `5e5e84f32dc35d1ffaf115aa3f33b7a0`; its record follows.
+
 ## Version 1.1 (01:01 PT, 22 December 2026): a credit to A. Stancu; the novelty statement is restricted; the paper stays FINAL
 
 A. Stancu, *The homothety conjecture for centrally symmetric bodies of revolution*, arXiv:2612.31613v1 (18 December 2026, unrefereed), Theorem 1, proves the statement on bodies of flotation, for one delta and without regularity assumptions, for origin-symmetric convex bodies of revolution in R^n, n >= 3, and for origin-symmetric planar convex bodies with an axis of symmetry. This is the case p = 1 of Theorem 1.3 and a part of Theorem 1.1. Our proof was found on 21 December 2026, independently and by a different method. Not contained there: planar symmetric bodies without an axis of symmetry, the bodies of Theorem 1.3 with p, q >= 2, and the theorems on the body of buoyancy. The sentence on novelty at the end of Section 1.2 and the first paragraph of Section 1.3 say so; one reference added.

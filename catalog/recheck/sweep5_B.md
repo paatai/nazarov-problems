@@ -8,7 +8,7 @@ Second version, 16:45 PT: stage 1 and the new source (Section 3). Stage 2 (arXiv
 
 - **One serious hit: N062.** Theorems 1 and 2 of our sheet, and with them the conjecture of Ortel and Smith, were proved in the new source on 18 December 2026, three days before our proof (Section 3.1). Text proposals: Section 3.4.
 - **N210: no hit.** No earlier or simultaneous proof of our theorem (exponentially many maximal self-avoiding paths, every d ≥ 2, every law with finite support), and no proof of Corollary 2 (the number of open self-avoiding paths with n sites is 0 or exponentially large).
-- N107: later texts in the new source sharpen our result on the dynamics; optional credit lines.
+- N107: later texts in the new source sharpen our result on the dynamics; optional credit lines. New for the sheet: the point that we list as open is a question of the authors of the source (slides of 2010).
 - No text for the other problems of the list needs a change of a sheet.
 
 ## 1. Priority search for N210
@@ -60,7 +60,7 @@ aiXiv: list loaded again at 16:29 PT (18,626 texts, 1,051 of them new for us or 
 
 **[V]** and **[M]** as in `sweep5_C.md`, Section 1. Both are unrefereed, and automated assistance is disclosed. Times of [V] are the times of the push log of the code host.
 
-*What was searched.* The full texts, not only the titles. [V]: 6,071 texts (branch `opus-research`, which contains the proof texts of `dot-research`), 3,612 further ones on the main branch, 451 on `work-research`; the catalogue of the main branch (2,235 entries); the file names of all six branches. [M]: all 2,272 texts. Patterns: the authors of all source papers of the list, and two to twelve expressions for each group of problems. All matches were compared with our questions.
+*What was searched.* The full texts, not only the titles. [V]: 6,071 texts (a further branch, which contains the proof texts of `dot-research`), 3,612 further ones on the main branch, 451 on `work-research`; the catalogue of the main branch (2,235 entries); the file names of all six branches. [M]: all 2,272 texts. Patterns: the authors of all source papers of the list, and two to twelve expressions for each group of problems. All matches were compared with our questions.
 
 ### 3.1 Serious hit: N062
 
@@ -81,6 +81,7 @@ Copies on the main branch since 22 December, 07:56 PT (number S0449). No text in
 
 - **Convex bodies.** `…/geometry/fish-nazarov-ryabogin-zvavitch-intersection-body-global-convex-attractor.md`, commit 8151fc83fc, 18 December, 15:06 PT. For every origin-symmetric convex body the normalized iterates converge in fixed coordinates, the even ones to an ellipsoid E and the odd ones to E°, with the exact rate (9/(d+1)²)^j. Our convergence modulo GL(d) is of 7 December, 12:28 PT: older and weaker.
 - **Star bodies, lower order.** `…/geometry/lin-xiong-lower-intersection-bodies-global-star-attractor.md`, commit 8cc00f2ed2, 18 December, 15:07 PT. For the operators 𝓘_i, 1 ≤ i ≤ d−2, the normalized iterates of every star body converge to the ball. The text says that it makes no claim for 𝓘 itself and bodies that are not convex. So our open point (does some star-body orbit of 𝓘 escape?) stays open.
+- **A source for our open point.** The first text quotes slides of A. Zvavitch, *The iterations of intersection body operator*, workshop "Probability and Geometry in High Dimensions", Marne-la-Vallée, May 2010 (https://djalil.chafai.net/archives/marne2010workshop/talks/Zvavitch.pdf). I read them. Slide 30 states as a question of Fish, Nazarov, Ryabogin and Zvavitch: "Consider a star body K ⊂ ℝⁿ, n ≥ 3, is it true that d_BM(I^m K, B₂ⁿ) → 1, as m → ∞". So the point that our sheet lists as open is a printed question of the authors of the source. For origin-symmetric convex bodies our theorem of 7 December answers it (yes); for star bodies it stays open. The sheet, the paper and `catalog/attributed/fnrz-intersection-body-fixed-periodic.md` do not know this source. Slides 42–44 also ask whether d_BM(IK, B) < d_BM(K, B); "not known" for symmetric convex bodies, false for star bodies (Kim, Yaskin, Zvavitch).
 - **Homothety with translation.** `research/gardner-homothetic-intersection/PROOF.md`, commit 8a5a0a5a30, 13 December, 15:03 PT, and a second text of 18 December, 15:13 PT. Gardner's Problems 8.6 and 8.7 ask for *homothetic* bodies. If translations are allowed, 𝓘K = c(K − v) has a solution near the ball for every small vector v, and for v ≠ 0 it is not an ellipsoid; 𝓘²K = c(K − v) has none near the ball except the ellipsoids centred at 0. No conflict with our theorem, where T is linear. I did not check these proofs.
 
 ### 3.3 All other problems: nothing
@@ -122,3 +123,7 @@ Copies on the main branch since 22 December, 07:56 PT (number S0449). No text in
 - New: `After this paper was finished we learned that A.~V\'azquez \cite{Va1,Va2} had proved Theorem~\ref{t:main} and Theorem~\ref{t:weights}, including the failure at equality, three days before us (18 and 21~December 2026), and had derived the conjecture of Ortel and Smith. The two proofs were found independently. As far as we know, the statement of Corollary~\ref{c:extremal} on the whole circle is new.`
 
 **Sheet N107, optional.** After "tends either to $1$ or to $\infty$": `For convex bodies A.~V\'azquez proved more (18~December 2026, unrefereed): the iterates, normalized by volume, converge in fixed coordinates, for even $j$ to an ellipsoid $E$ and for odd $j$ to $E^\circ$, with the exact rate; for the operators $\mathcal I_i$, $1\le i\le d-2$, he proves convergence to the ball for every star body.`
+
+**Sheet N107, recommended.** The question on slide 30 is due to the authors of the source, and we answer its convex case.
+- Old: `\emph{Still open:} whether some star-body orbit escapes to infinity (numerically,`
+- New: `The question whether $d_{BM}(\mathcal I^jK,B_d)\to1$ for every star body $K$ was asked by Fish, Nazarov, Ryabogin and Zvavitch (slides of A.~Zvavitch, Marne-la-Vall\'ee, May 2010, slide~30, \url{https://djalil.chafai.net/archives/marne2010workshop/talks/Zvavitch.pdf}); the result above answers it for convex bodies. \emph{Still open:} whether some star-body orbit escapes to infinity (numerically,`

@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 109, PARTIALLY SOLVED: 50, UNCLEAR: 13, SOLVED: 84 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -114,7 +114,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 | P137-Q7 | the Koldobsky–Paouris–Zymonopoulou conjecture (Busemann's inequality for k-intersection bodies) | STILL OPEN | N118: answered |
 | P139-Q2 | the sharp constant in NRY's auxiliary inequality (**) (suspected 1/12) | STILL OPEN | N120: answered |
 | P142-Q1 | Monotonicity in p of the ε-consensus time (absolute constant) | STILL OPEN | N217: answered (disproved) |
-| P144-Q1 | restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case) | STILL OPEN | N123: answered |
+| P144-Q1 | restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case) | STILL OPEN | — |
 | P144-Q2 | a continuum of affinely inequivalent non-elliptic solutions | STILL OPEN | N124: answered |
 | W001-Q10 | Joel Shapiro's question: [z^n] f(z)^n → 0 for self-maps of the disc (WAT conjecture, k = 0) | STILL OPEN | N228: answered |
 | W001-Q11 | Does ∫ f ḡ = 0 hold for integrable f, g with disjoint spectra and /f//g/ integrable? | STILL OPEN | N229: answered (disproved) |
@@ -5241,7 +5241,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium-low; key difficulty=a global, non-perturbative statement for a single D;
   suggested angle=for symmetric K, the rescaled K^D tends, as D → 1/2, to a multiple of the polar intersection body (Zawalski's limiting case), so the limit equation is the planar fifth Busemann–Petty problem. Its non-elliptic Radon-curve solutions may continue to symmetric counterexamples for D near 1/2, which ANRSY's local theorem does not exclude.
 - 2026-12-22 (03:10 PT): credit on sheet N123 (a neighbouring question). T. de Groot, L. Price, "Analytic symmetric floating bodies", Hexagon 2610.00629v1 (29 October 2026, 11 pp.; unrefereed, statement read only): in every dimension n ≥ 3 origin-symmetric strictly convex bodies of revolution with real-analytic boundary, near the ball but not balls, that float in equilibrium in every orientation (the body of buoyancy is a ball).
-- Our progress (verified, from `problems.yaml`): N123 — answered; see [sheet](problems/N123-restricted-versions-of-the-homothety-conjecture/problem.pdf), `targets/flotation-homothety-revolution/AUDIT.md`.
+- 2026-12-22 (16:50 PT): **SOLVED (unrefereed public proof).** A. Vázquez Velasco, "Every centrally symmetric planar body homothetic to one of its floating bodies is an ellipse", research draft of 14 December 2026 (commit af7a17066; https://github.com/aadrianvv/kiwi-math-slopdrop/blob/af7a17066e2aec48f0e4e1a80a6aaf4683909334/research/floating-homothety-higher/PLANAR-ALL.md; automated assistance disclosed by the author): K = −K convex in the plane, K_δ homothetic to K for one δ ∈ (0, |K|/2) ⇒ K is an ellipse; no smoothness, no closeness. Complete proof read line by line, independently, by two readers; both found it complete and correct (`catalog/recheck/deep_check_N123_A.md`, `catalog/recheck/deep_check_N123_B.md`). Later independent proofs by other methods: sheet N123 (21 December 2026). Other restricted versions, by the same author, all of 14 December 2026, unrefereed and not checked by us: n ≥ 3 with invariance under a product of orthogonal groups (commit 179835ddf); a threshold a_n such that homothety for one δ ≤ a_n|K| forces an ellipsoid, for all convex bodies (commit 4fb16175f); infinitely many smooth non-symmetric examples for every n ≥ 3 (commit 9fb352de9). See `catalog/recheck/sweep5_C.md`, Section 2.
 
 ### P144-Q2: a continuum of affinely inequivalent non-elliptic solutions
 - Statement: For fixed odd l = 4k+1 ≥ 5, can the bifurcating solutions K_s (ρ_s = 1 + s·cos(lθ) + φ_s, s small) of K^D = λK be chosen to depend continuously on s, giving a continuum of pairwise affinely inequivalent convex bodies?

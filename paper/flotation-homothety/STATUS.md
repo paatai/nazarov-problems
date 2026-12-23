@@ -1,3 +1,7 @@
+## Note of 2026-12-22, 16:50 PT: the first answer to the open questions of this paper is due to A. Vázquez
+
+Every origin-symmetric planar convex body that is homothetic to its body of flotation for one density D in (0, 1/2) is an ellipse: this was proved first by A. Vázquez Velasco (public draft of 14 December 2026, commit af7a17066, unrefereed; read line by line by two readers of this project), and later, independently, in `paper/flotation-homothety-symmetric` (21 December). The results of this paper (versions 1 to 5, 8 to 10 December 2026) are older than both. Five sentences of `main.tex` (abstract and introduction) and one reference were changed; no theorem or proof. They were not read by the paper auditors. `main.tex` md5 `a281cfd8face4747680d06d5810d7238`, `main.pdf` md5 `87f562786e97b564af4880baad47fe00`, 46 pages.
+
 ## Note of 2026-12-21, 17:57 PT: three open questions of this paper have been answered
 
 `paper/flotation-homothety-symmetric` (FINAL, both paper audits) proves that every origin-symmetric planar convex body that is homothetic to its body of flotation for one density D in (0, 1/2) is an ellipse. So the questions that this paper leaves open (one density without closeness to an ellipse,

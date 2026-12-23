@@ -1,3 +1,30 @@
+## Note of 22 December 2026, 16:50 PT: credit to A. Vázquez (abstract, introduction, one reference)
+
+Reason: message of the coordinator of 22 December 2026; `catalog/recheck/sweep5_C.md`, Section 2. Every old text occurred exactly once.
+
+1. Old: "These questions have been answered since: every origin-symmetric solution with $D\in(0,\frac12)$ is an ellipse; see \cite{Iv2}."
+   New: "These questions have been answered since: every origin-symmetric solution with $D\in(0,\frac12)$ is an ellipse. This was first proved by V\'azquez (unrefereed text of 14~December 2026, \cite{Vaz}); a later independent proof is in \cite{Iv2}."
+2. Old: "without these restrictions (Q) was open when this paper was written. It has been answered since: such a body is an ellipse; see \cite[Theorem~1.1]{Iv2}."
+   New: "without these restrictions (Q) was open when this paper was written. It has been answered since: such a body is an ellipse. The first proof is due to V\'azquez \cite{Vaz} (unrefereed text of 14~December 2026); a later independent proof is in \cite[Theorem~1.1]{Iv2}."
+3. Old: "they are excluded by \cite[Theorem~1.1]{Iv2}."
+   New: "they are excluded by the theorem of \cite{Vaz} (see also \cite[Theorem~1.1]{Iv2})."
+4. Old: "(Problem~\ref{prob:m2}); by \cite[Theorem~1.1]{Iv2} it does."
+   New: "(Problem~\ref{prob:m2}); by \cite{Vaz} and \cite[Theorem~1.1]{Iv2} it does."
+5. Old: "without closeness to an ellipse. It has been answered since: such a body is an ellipse; see \cite[Theorem~1.1]{Iv2}. Theorems~\ref{thm:local}"
+   New: "without closeness to an ellipse. It has been answered since: such a body is an ellipse; see \cite{Vaz} and \cite[Theorem~1.1]{Iv2}. Theorems~\ref{thm:local}"
+6. Old: "\bibitem[WY]{WY11} / "
+   New: "\bibitem[Va]{Vaz} / A. V\'azquez Velasco, \emph{Every centrally symmetric planar body homothetic to one of its floating bodies is an ellipse}, unrefereed research draft, 14~December 2026, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/af7a17066e2aec48f0e4e1a80a6aaf4683909334/research/floating-homothety-higher/PLANAR-ALL.md}{commit af7a17066}. /  / \bibitem[WY]{WY11} / "
+7. Old: "This has been answered since: such a body is an ellipse; see \cite[Theorem~1.1]{Iv2}."
+   New: "This has been answered since: such a body is an ellipse; see \cite{Vaz} and \cite[Theorem~1.1]{Iv2}."
+8. Old: "because every origin-symmetric solution is an ellipse; see \cite[Theorem~1.1]{Iv2}."
+   New: "because every origin-symmetric solution is an ellipse; see \cite{Vaz} and \cite[Theorem~1.1]{Iv2}."
+9. Old: "so non-smooth limits do not occur; see \cite[Theorem~1.1]{Iv2}."
+   New: "so non-smooth limits do not occur; see \cite{Vaz} and \cite[Theorem~1.1]{Iv2}."
+
+No theorem, proof or number changed.
+
+md5: `main.tex` a281cfd8face4747680d06d5810d7238, `main.pdf` 87f562786e97b564af4880baad47fe00.
+
 # Revision 1
 
 This revision responds to `AUDIT_paper_1.md` and `AUDIT_paper_2.md`.

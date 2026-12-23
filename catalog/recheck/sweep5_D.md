@@ -28,7 +28,7 @@ Sources: OpenAlex, works since 2024 that cite the 1999 paper (285 citing works i
 
 ## 2. New source: the collections [V] and [M]
 
-Searched by content (`rg`) over all texts of [V] (branches main, opus-research and work-research; 13,000 files; of the about 6,000 texts on `dot-research` only 28 data files are not in the copies, none on our subjects) and of [M] (all 682 entries, 2,274 files), and over the catalogue files: for every problem the names of the authors of the source and one to three key phrases of the question; also a list of all coauthors of Nazarov named in the collections, and 30 further author names (Kiselev, Shterenberg, Peller, Aleksandrov, Verbitsky, Frazier, Zumbrun, Holtz, Nacu, Keane, Mossel, Oberlin, Thiele, Shmerkin, Lyons, Craciun, Pantea, Ivanisvili, Volberg, Bowen, Kun, Sabok, Weilacher, Csóka, Hochman, Beckner, Ingham and others).
+Searched by content (`rg`) over all texts of [V] (the main branch and two further branches, 13,000 files; of the about 6,000 texts on a further branch only 28 data files are not in these copies, none on our subjects) and of [M] (all 682 entries, 2,274 files), and over the catalogue files: for every problem the names of the authors of the source and one to three key phrases of the question; also a list of all coauthors of Nazarov named in the collections, and 30 further author names (Kiselev, Shterenberg, Peller, Aleksandrov, Verbitsky, Frazier, Zumbrun, Holtz, Nacu, Keane, Mossel, Oberlin, Thiele, Shmerkin, Lyons, Craciun, Pantea, Ivanisvili, Volberg, Bowen, Kun, Sabok, Weilacher, Csóka, Hochman, Beckner, Ingham and others).
 
 | Problem | Result |
 |---|---|
