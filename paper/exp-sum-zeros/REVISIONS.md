@@ -286,3 +286,25 @@ Checked, no change: the constant in the bound of Khovanskii and Yakovenko (Theor
 No theorem, proof or number of this paper changed.
 
 md5: `main.tex` 51ba7844b347ba16a990111970821ccf, `main.pdf` 2a2593ffb04cbf0512bb64029f192f34. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; 15 pages; metadata unchanged. Only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.5 (20:58 PT, 22 December 2026): the abstract no longer calls the problem open
+
+1. First page, version line.
+   - Old: `\date{Version 1.4, 22 December 2026}`
+   - New: `\date{Version 1.5, 22 December 2026}`
+2. Abstract, third sentence.
+   - Old: `The problem remains open, and we prove several partial results. (1)`
+   - New: `The problem was open when this paper was written and has been solved since. We prove several partial results. (1)`
+3. Abstract, last sentence.
+   - Old: `We also discuss what is missing; already a bound, uniform in $n$, for the excess of zeros over $n-1$ in discs of radius $1$ is open.`
+   - New: ``
+4. Dated note, second sentence.
+   - Old: `it also supersedes the statements in the abstract, in Section~\ref{sec:known} and in Section~\ref{sec:open} that Problem~1 is open.`
+   - New: `it also supersedes the statements in Section~\ref{sec:known} and in Section~\ref{sec:open} that Problem~1 is open.`
+5. Dated note, last sentence.
+   - Old: `The rest of the text is unchanged, except that the quotation from \cite{vdP} is corrected`
+   - New: `The rest of the text is unchanged, except that the abstract is adapted and the quotation from \cite{vdP} is corrected`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 747e8f0b56b6552195c59e5814a29ca3, `main.pdf` 7cf2849d3d487bdd4889b78cd85671ce. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. 15 pages.

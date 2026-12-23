@@ -1,3 +1,11 @@
+## Version 1.5 (20:58 PT, 22 December 2026): the abstract no longer calls the problem open; the paper stays FINAL
+
+The abstract still said that the problem remains open; only the dated note below it said that it is solved (`paper/exponential-polynomial-zeros`; problem N125). The abstract now says that the problem was open when the paper was written and has been solved since. Its last sentence, on what is missing, is deleted, because that question is answered too. The dated note is adapted.
+No theorem, proof or number of a statement changed. The author line is unchanged. The version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.5".
+Acknowledgments: standard acknowledgment sentence.
+15 pages. `main.tex` md5 `747e8f0b56b6552195c59e5814a29ca3`, `main.pdf` md5 `7cf2849d3d487bdd4889b78cd85671ce`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here.
+The version before: `main.tex` md5 `51ba7844b347ba16a990111970821ccf`, `main.pdf` md5 `2a2593ffb04cbf0512bb64029f192f34`; its record follows.
+
 ## Version 1.4 (06:48 PT, 22 December 2026): a quotation corrected; the paper stays FINAL
 
 Voorhoeve's result on small discs, quoted from the survey of van der Poorten, is on p. 28 (not p. 29) and is stated there for n >= 4 and radius at most 1/(8 Delta) (not n > 4). The page was read in the digital copy of the journal (image of the original page). Changed: abstract, Section 1.2 (item "The case l = 1"), last sentence of the dated note, version line. No theorem, proof or number of this paper changed. The constant 2/pi in the bound of Khovanskii and Yakovenko, (1.10c), was compared with the original (p. 108) and is correct in Section 1.2; no change. The corrections were found in the paper audits of `paper/exponential-polynomial-zeros` and in the record of N125. Exact text: `REVISIONS.md`, section "Version 1.4".
@@ -22,7 +30,7 @@ Version 1.1, the text before: `main.tex` md5 `dda2da7f64b0e5f6027cceb9a2517049`,
   Zygmund*, Zap. Nauchn. Sem. POMI 201 (1992), 117–123, p. 120 (motivating sentence at the bottom of p. 119); quoted verbatim
   in Russian, with translation and location, in §1.1, following `catalog/papers/P004.md` and `targets/exp-sum-zeros/NOTE.md`.
   The same question in Nazarov, Algebra i Analiz 5 (1993), §4.1 (lines 4773–4792 of the archived `paper.tex`) is quoted too.
-  **Problem 1 remains open**; the paper says so in the abstract, in §1.2 and at the start of §8.
+  (History) **Problem 1 remains open**; the paper says so in the abstract, in §1.2 and at the start of §8. (Solved since; see Versions 1.3 and 1.5 above.)
 - Paper: `main.tex` / `main.pdf`, **15 pp.**, "Zeros of exponential sums in discs: partial results on a problem of Nazarov",
   author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`); PDF Author "Curated by Paata Ivanisvili", Creator and
   Producer empty. Three or more pdflatex passes, with no warnings, no undefined references and no over- or underfull boxes;
