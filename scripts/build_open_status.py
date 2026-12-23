@@ -61,6 +61,8 @@ def main():
         "SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.",
         "Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.",
         "",
+        "All searches, audits and readings of this project were made by automated readers (Grok Bot using Grok Build), not by human referees.",
+        "",
         "Counts: " + ", ".join(f"{o}: {counts[o]}" for o in ORDER) + f" (total {len(entries)}).",
         "",
         "The column \"Our progress\" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,",

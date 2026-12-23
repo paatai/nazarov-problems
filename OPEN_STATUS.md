@@ -5,6 +5,8 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
+All searches, audits and readings of this project were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
 Counts: STILL OPEN: 109, PARTIALLY SOLVED: 40, UNCLEAR: 21, SOLVED: 86 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
