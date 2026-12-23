@@ -52,7 +52,8 @@ def worker(a):
     n,c1,c2,f0,sets,base,wmax,out,tl=a; t0=time.time(); todo=[(c1,c2)]; new=[]; ns=0; bad=[]; f=f0; order=list(range(len(sets))); st=Fr(1,100); log=[]
     while todo:
         ca,cb=todo.pop(); Ca,Cb=Fr(ca),Fr(cb); It=[t for t in base+new if t[1]<=Cb and t[2]>=Ca]; fail=False
-        for va,vb in vgrid(n,Ca,Cb,st):
+        vs=V.qstar(n)[0]*Cb/V.gmax(n); gr=vgrid(n,Ca,Cb,st); k0=max([i for i,z in enumerate(gr) if z[0]<=vs]+[0]); gr=gr[k0:]+gr[:k0][::-1]      # start where q=g_n at the right end
+        for va,vb in gr:
             while True:
                 if time.time()-t0>tl: bad.append((ca,cb,float(va))); fail='time'; break
                 G=gaps(n,It,Ca,Cb,va,vb,wmax)
@@ -64,7 +65,7 @@ def worker(a):
                     for i in list(order):
                         x,m=cut(n,d,'band',rounds=3,NR=22,NH=8,want=.3,pw=[n-1,n+2]+list(sets[i]),th2=True); ns+=1
                         if isinstance(x,dict) and x['t']>1e-5 and m is not None and m<0:
-                            q=V3.verify_band(copy.deepcopy(x),depth=2)
+                            q=V3.verify_band(copy.deepcopy(x),depth=2,big=60000)
                             if q[0]: ok=True; order=[i]+[j for j in order if j!=i]; break
                     if ok: break
                     f=1+(ff-1)*.6

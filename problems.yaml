@@ -5911,7 +5911,7 @@ problems:
   - bilinear interpolation
   - density decomposition
   recorded: '2026-12-22 00:51 PT'
-  recorded_commit: 'e8fa5644'
+  recorded_commit: '3c94de70'
 - id: N158
   slug: sogge-s-local-smoothing-conjecture
   title: Sogge's local smoothing conjecture
@@ -6015,7 +6015,7 @@ problems:
   - square function estimate
   - contacts of spheres
   recorded: '2026-12-22 04:13 PT'
-  recorded_commit: 'e8fa5644'
+  recorded_commit: '3c94de70'
 - id: N160
   slug: range-of-validity-of-hypothesis-sph-p-d
   title: Range of validity of Hypothesis Sph(p, d)
@@ -6069,7 +6069,7 @@ problems:
   - contacts of spheres
   - phase space
   recorded: '2026-12-22 04:13 PT'
-  recorded_commit: 'e8fa5644'
+  recorded_commit: '3c94de70'
 - id: N161
   slug: spectrum-of-uniform-density-zero-for-a-function
   title: Spectrum of uniform density zero for a function supported on a set of finite measure
@@ -8169,7 +8169,7 @@ problems:
   - atomic decomposition
   - contacts of spheres
   recorded: '2026-12-22 04:13 PT'
-  recorded_commit: 'e8fa5644'
+  recorded_commit: '3c94de70'
 - id: N220
   slug: measurable-chromatic-number-of-the-free-group-sh
   title: Measurable chromatic number of the free-group shift graph

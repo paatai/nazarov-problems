@@ -133,7 +133,7 @@ def verify_slab(x,depth=3,stat=None):
     return True,'ok'
 def prep_slab(x):
     n,m=x['n'],len(x['pw']); x=dict(x); x['Bx']=[[(Fr(x['B'][i][j])+Fr(x['B'][j][i]))/2 for j in range(m)] for i in range(m)]; assert all(k>=0 for k in x['k']) and all(z>=0 for z in x.get('w',[])) and x['gam']<0; x['ga']=x['gam']; return x
-def verify_band(x,depth=3,stat=None):
+def verify_band(x,depth=3,stat=None,big=400000):
     """band: c1<=c<=c2 and all v0>=1, w0>=wl for which r(c,v0,w0)>=r and R(c,v0,w0)<=R.  g_i=rho^q_i-1; extra terms mb.g+m0 (indices 2..m) with the bordered matrix [A',mb/2;mb/2,m0]>0 for k=0; l3,l4>=0"""
     n,m=x['n'],len(x['pw']); x=prep_slab(x); assert x['pw'][0]==n-1 and x['l'][2]>=0 and x['l'][3]>=0 and x['wl']>=1; ok,msg=matrices(x)
     if not ok: return False,msg
@@ -142,7 +142,7 @@ def verify_band(x,depth=3,stat=None):
     x['ga']=x['gam']; c1,c2,r,R=[Fr(z) for z in x['band']]; c1-=EPS; c2+=EPS; cw=m0+Fr(x['l'][2])*(1-Fr(x['wl'])); todo=[(c1,c2,0)]      # l3(rho^(n+2)-wl)=l3(rho^(n+2)-1)+l3(1-wl); l4(rho^n-1): v1=v2=1
     while todo:
         a,b,k=todo.pop()
-        if cells(x,a,b,Fr(1),Fr(1),Fr(1),Fr(1),stat=stat,maxcells=60000 if k<depth else 400000,slab=(r,R,cw)): continue
+        if cells(x,a,b,Fr(1),Fr(1),Fr(1),Fr(1),stat=stat,maxcells=60000 if k<depth else big,slab=(r,R,cw)): continue
         if k>=depth: return False,'U at c in [%.5f,%.5f]'%(a,b)
         t=(a+b)/2; todo+=[(a,t,k+1),(t,b,k+1)]
     return True,'ok'
