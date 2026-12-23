@@ -507,3 +507,33 @@ Revision 2 makes only the changes above: (a)–(g) in `main.tex`, R2.3 in `code/
 | §1.2, upper bounds | new sentence: Karpushkin's bounds D(g) ≤ n² − 2n + 4 (n even), D(g) ≤ (n − 1)² + 4 (n odd), n ≥ 2, and the resulting bounds for N(g) |
 | Acknowledgments | sentence replaced |
 | References | [Arn89], [Kar89], [Kar02] added |
+
+## Version 1.2 (20:58 PT, 22 December 2026): the question on upper bounds is answered
+
+1. First page, version line.
+   - Old: `\date{Version 1.1, December 21, 2026}`
+   - New: `\date{Version 1.2, 22 December 2026}`
+2. Abstract, end.
+   - Old: `and every numerical constant is reproduced by short scripts.
+\end{abstract}`
+   - New: `and every numerical constant is reproduced by short scripts. (Added in version~1.2: $\cN<0.4159$ is proved in a later companion paper.)
+\end{abstract}`
+3. Section 1.2, after the paragraph on upper bounds.
+   - Old: `thus $\cN\le4/j_{0,1}^2-\delta=0.6916\ldots-\delta$ for some tiny $\delta>0$.`
+   - New: `thus $\cN\le4/j_{0,1}^2-\delta=0.6916\ldots-\delta$ for some tiny $\delta>0$. \emph{Note added in version~1.2 (22 December 2026).} The bound for $\cN$ has been improved since: every spherical harmonic $g\not\equiv0$ of degree $n\ge1$ has at most $n/\sin\theta_n$ nodal components, where $\theta_n$ is the smallest zero of $\theta\mapsto P_n(\cos\theta)$, and $\cN<1/j_{0,1}=0.4158\ldots$ \cite[Theorems~1 and~2]{IvN}.`
+4. Section on open problems, item 1.
+   - Old: `We now know $0.2510820\ldots\le\cN\le0.6916\ldots-\delta$ with a tiny $\delta>0$. Is $\cN>\frac14$ by a substantial amount? Is $\cN$ equal to the corresponding constant for nodal domains, which is at least $\frac12$?`
+   - New: `When this paper was written, we knew $0.2510820\ldots\le\cN\le0.6916\ldots-\delta$ with a tiny $\delta>0$; now $\cN<0.4159$ is known \cite[Theorem~2]{IvN}. Is $\cN>\frac14$ by a substantial amount? Is $\cN$ equal to the corresponding constant for nodal domains, which is at least $\frac12$? (Added in version~1.2: no, since $\cN<\frac12$.)`
+5. Section on open problems, item 3.
+   - Old: `must be separated by nodal domains?`
+   - New: `must be separated by nodal domains? (Added in version~1.2: yes, see item~1. The proof in \cite{IvN} compares the length of the nodal set with the length of one component.)`
+6. Bibliography, new entry.
+   - Old: `\bibitem[Kar89]{Kar89}`
+   - New: `\bibitem[Iv]{IvN}
+Curated by Paata Ivanisvili, \emph{The number of nodal components of spherical harmonics}, companion paper, December 2026.
+
+\bibitem[Kar89]{Kar89}`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` d2df6f73cc79087aed50fab3dda0ff73, `main.pdf` 20915ec9c83c2a06400e52171f261e3a. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. 23 pages.

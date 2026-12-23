@@ -1,8 +1,16 @@
+## Version 1.2 (20:58 PT, 22 December 2026): the question on upper bounds is answered; the paper stays FINAL
+
+The known upper bound for 𝒩 (the limsup of max N(g)/n²) was 4/j₀,₁² − δ = 0.6916… − δ with a tiny δ. The later paper `paper/spherical-harmonics-nodal-count` proves N(g) ≤ n/sin θ_n and 𝒩 < 1/j₀,₁ = 0.4158…, so 𝒩 is also different from the constant for nodal domains. Dated additions say so in the abstract, in Section 1.2 (upper bounds) and in the items 1 and 3 of the open problems. New reference [Iv]. The lower bound of this paper, 𝒩 ≥ 0.25108…, and its other results are not affected.
+No theorem, proof or number of a statement changed. The author line is unchanged. The version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+Acknowledgments: standard acknowledgment sentence.
+23 pages. `main.tex` md5 `d2df6f73cc79087aed50fab3dda0ff73`, `main.pdf` md5 `20915ec9c83c2a06400e52171f261e3a`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here.
+The version before: `main.tex` md5 `333df31b5515f96588efdbf7353b0ab1`, `main.pdf` md5 `b0da10a69d1b33ffef52b15cad4e2cc0`; its record follows.
+
 # STATUS — paper/spherical-harmonic-components (N089, P067-Q14)
 
 - **Title:** Spherical harmonics with more than n²/4 nodal components, and a conjecture of Leydold
 - **Author line:** Curated by Paata Ivanisvili
-- **Current version:** 1.1 (credits to Arnold and Karpushkin added; see the last section). The text down to that section describes version 1.
+- **Current version:** 1.2 (see the section above). Version 1.1 added credits to Arnold and Karpushkin; see the last section. The text down to that section describes version 1.
 - **Revision:** 2. Revision 1 was `main.tex` md5 `ce328ecf0a8d1824abc97c69d980093f`, `main.pdf` md5 `bb2f2701b1716cc2a0f94e0993d9d63c`, commit 836347e1. Revision 0 was `main.tex` md5 `0f062806d0c0de11eaf099c02b1d602a`, `main.pdf` md5 `48c6e199fd0bc269cc271523a44cd054`, commit 634bdbc9. Every change is listed in `REVISIONS.md`.
 - **Pages:** 22
 - **md5(main.tex):** `e76c8c302e3a933465bfd4e5ceb220d0`
