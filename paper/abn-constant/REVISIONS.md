@@ -121,3 +121,21 @@ Reason: message of the coordinator of 22 December 2026, item 4.
 No theorem, proof, number or other sentence changed.
 
 md5: `main.tex` 3d1a3ef06ba27a691d44846d00846462, `main.pdf` a7640c79e4fcde6bf1a4dfe2744b6364. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.2 (20:49 PT, 22 December 2026): the case of two distant intervals
+
+1. First page, version line.
+   - Old: `\date{Version 1.1, 22 December 2026}`
+   - New: `\date{Version 1.2, 22 December 2026}`
+2. Section on two general sets.
+   - Old: `We do not know whether it holds when both sets are unions of two intervals.`
+   - New: `We do not know whether it holds when both sets are unions of two intervals. (Added in version~1.2: for a given $\delta$ the bound holds if one of the sets is a union of two intervals whose distance is large compared with their lengths, and the other set is arbitrary \cite{N131}.)`
+3. Bibliography, new entry.
+   - Old: `\bibitem[Na]{Na} `
+   - New: `\bibitem[N131]{N131} Curated by Paata Ivanisvili, problem sheet N131 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[Na]{Na} `
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 56f6967314415e0801a51b4b38c6c185, `main.pdf` 82d4e2368dc09b1df7b0a095be823ac5. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. 7 pages.
