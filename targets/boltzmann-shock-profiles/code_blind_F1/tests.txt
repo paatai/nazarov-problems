@@ -1,0 +1,26 @@
+1. uniform laws of |v'|^2 and of the first component (Kolmogorov distance; 4e5 samples, noise level about 2e-3)
+   1.3e-03  1.4e-03
+   8.4e-04  7.4e-04
+   7.2e-04  1.3e-03
+   1.8e-03  1.4e-03
+2. (1.4): max of B - (-d_n(r) + r_* 1{r>=n/2}), divided by S + n (must be <= 0 up to rounding)
+   0.00e+00
+3. (4.1), (4.2): max of (left - right)/(1 + |right|), for n = 2, 3, 5, 10, 25 (must be <= 0 up to rounding)
+   n= 2  -8.36e-13  -1.66e-12
+   n= 3  -1.21e-12  -2.78e-08
+   n= 5  -4.59e-13  -2.80e-08
+   n=10  -1.64e-12  -2.80e-08
+   n=25  -1.03e-12  -2.80e-08
+4. E[1/|v'|] max(|v+v_*|/2,|g|/2) (must be 1), and the maximum of |g|^(3/2) E|v'|^(-3/2) (bounded)
+   min 1.000000 max 1.000000 ;  3.9998
+5. |g| E[|xi'|^(-1/2)|v'|^(-1/2)] for |g|=2 and many centres of the sphere (Monte Carlo; bounded)
+   max 4.029
+6. P(|v'|<=s) |g|^2/(4 s^2) (must be <= 1)
+   max 0.9966
+7. Lemma 11: D(f)/(rho log rho) for f = concentrated Gaussian with mass rho, energy of order 1, plus a unit Maxwellian
+   rho=1e+01   2.2677
+   rho=1e+02   3.8545
+   rho=1e+03   4.2987
+   rho=1e+04   4.4163
+   rho=1e+06   4.4902
+   rho=1e+08   4.5215

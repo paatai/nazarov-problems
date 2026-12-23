@@ -1,0 +1,3 @@
+strip 0 (True, 'c-intervals 15, cells 24787')
+corner corner_n13_1.01_1.08.json (True, 'c-intervals 12, cells 24587, r 0.6695 R 1.3282')
+n = 13: checked {'strip': 1, 'band': 192, 'corner': 1}, cells {'strip': 0, 'band': 2144133, 'corner': 0}, not verified: [], 48 s
