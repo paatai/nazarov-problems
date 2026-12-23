@@ -1,5 +1,12 @@
 Curated by Paata Ivanisvili
 
+## Version 1.4 (19:35 PT, 22 December 2026): a second text of A. Vázquez Velasco has been checked once; the paper stays FINAL
+
+Section 1.2: "which we have not checked" is replaced by "we have checked it once" for the text on block symmetries of 14 December 2026. The reading is `catalog/recheck/deep_check_N123_BLOCKS.md` (no error found; one quoted lemma was replaced). Version line changed.
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `d940f065f4e2e4e48f909cf9c099ea52`, `main.pdf` md5 `dd755ca470d2e2763bb8fae04420fa4a`, 16 pages.
+The text before (commit 807d3bcb): `main.tex` md5 `bedde53ae2aa3cb7207300a4798b55df`, `main.pdf` md5 `bdd9b30094330d47d8ed80453d8e29ac`. The record of that text follows.
+
 ## Version 1.3 (16:51 PT, 22 December 2026): one sentence on the question about D_0 in Section 9; the paper stays FINAL
 
 A. Vázquez Velasco, *A dimension-only small-density threshold for homothetic floating bodies*, public draft of 14 December 2026 (`UNIFORM.md`, commit 4fb16175f, unrefereed), states: for every n >= 2 there is a_n > 0 such that every convex body K in R^n for which K_delta is a positive homothetic copy of K, for one delta <= a_n |K|, is an ellipsoid. This is a positive answer to the question on D_0 at the end of Section 9, for homotheties with positive ratio. Our definition of "homothetic" allows negative ratios, too; therefore the sentence names the restriction. **The proof was not checked by us**, and the sentence says so.

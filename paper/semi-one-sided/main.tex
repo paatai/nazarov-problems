@@ -129,7 +129,7 @@ Such a $\Psi$ majorizes $|\hat f|$ in distribution on $\Rm$. So Corollary~A.1 is
 Let $\kappa>0$, $K<\infty$, and let $f\in L^2(\R)$ satisfy $\tau(\kappa b)\le K\beta_f(b)$ for all large $b$. If $\liminf_{a,b\to\infty}e^{Cab}(\alpha_f(a)+\beta_f(b))=0$ for some $C>48\kappa\log2$, then $f\equiv0$.
 \end{corA2}
 
-Proposition~\ref{prop:better32} improves $48\log2$ to $32$. By Proposition~\ref{prop:gauss} the best constant in Theorem~A lies between $\pi$ and $32$.
+Proposition~\ref{prop:better32} improves $48\log2$ to $32$. By Proposition~\ref{prop:gauss} the best constant in Theorem~A lies between $\pi$ and $32$. (Note added on 22 December 2026: it is $\pi^2$, and $C=\pi^2$ is admissible \cite[Corollary~4(ii)]{SOU}.)
 
 \emph{The far part.} In general the large values of $\hat f$ on $\Rm$ lie in a set $\Sigma\subset\Rm$ of measure $b$ that may be far from the origin. We split $\Sigma$ into a near part inside a window $[-\Lambda,0)$ and a far part $\Sigma\cap(-\infty,-\Lambda)$. Nazarov's argument pays the logarithm only for the far part.
 
@@ -478,7 +478,7 @@ Let $c(r)=16\log\frac1r\cdot\frac{1+r}{1-r}$. Then $c(\frac12)=48\log2$ and $c(r
 In the proof of Theorem~A this gives $\log|\hat f_{E_k}(\lambda)|\le O_r(1)+\frac12\log a_k+4\log\frac1r\,a_k(\Lambda_k+|\lambda|)+\frac{1-r}{4(1+r)}\log\delta_k$, and $\log\delta_k\le-Ca_k\Lambda_k+o(1)$. The coefficient of $a_k\Lambda_k$ is $\frac{1-r}{4(1+r)}(c(r)-C)<0$, so $\hat f_{E_k}(\lambda)\to0$ and Lemma~\ref{lem:conclude} applies. The corollaries follow as before.
 \end{proof}
 
-Proposition~\ref{prop:better32} is not used elsewhere in the paper. Together with Proposition~\ref{prop:gauss} it shows that the best constant in Theorem~A lies in $[\pi,32]$. We do not know its value; another method may give a better constant.
+Proposition~\ref{prop:better32} is not used elsewhere in the paper. Together with Proposition~\ref{prop:gauss} it shows that the best constant in Theorem~A lies in $[\pi,32]$. The present method does not give its value. (Note added on 22 December 2026: it is $\pi^2$ \cite[Corollary~4(ii)]{SOU}.)
 
 \section{Nazarov's step and the far part: Theorem B}\label{sec:block}
 
@@ -1226,7 +1226,7 @@ We list the questions that remain.
 \begin{enumerate}
 \item Prove or disprove Statement (L$^*$). For Problem~Q it suffices to prove its inequality for the sets $F$ with $|F|\ge\nu$, for one fixed $\nu<1$ (Proposition~\ref{prop:Lstar}(c)), and only for heads such that every integer $m$ with $2\le m<\frac1{1-\nu}$ divides one of their distances from $N$ (Remark~\ref{rem:residue}). By Theorem~H and Section~\ref{sec:Lstar}, it remains to treat heads that occupy many scales and have several terms in at least one of them, for example heads that consist of blocks of consecutive positions at lacunary distances from $N$; Remark~\ref{rem:missing} describes a possible approach and its limits. By Theorem~E one may assume that $F$ contains neither a comb nor an arc of length bounded below. For (L$^*$) itself, lacunary heads with a small ratio are also open when $|F|$ is not close to $1$, for example the head $\{N-\lfloor(3/2)^j\rfloor:1\le j\le n\}$ and nowhere dense sets $F$ with $\frac12\le|F|\le\frac34$.
 \item Prove (L$^*$), with constants independent of $M$, for sets $F$ that are thick by arcs at one scale: every arc of length $\frac1M$ contains an arc of $F$ of length $\frac cM$, for a fixed $c>0$. Theorem~E(ii) covers combs.
-\item Determine the best constant in Theorem~A and in Theorem~F for $q=1$. They lie in $[\pi,32]$ and $[\pi,512/\pi^2]$, respectively; for the Gaussian of Proposition~\ref{prop:gauss}, the sets that attain $\alpha_f(a)$ are intervals.
+\item Determine the best constant in Theorem~A and in Theorem~F for $q=1$. They lie in $[\pi,32]$ and $[\pi,512/\pi^2]$, respectively; for the Gaussian of Proposition~\ref{prop:gauss}, the sets that attain $\alpha_f(a)$ are intervals. (Note added on 22 December 2026: both constants are equal to $\pi^2$, and in both theorems $C=\pi^2$ itself is admissible \cite[Corollary~4(ii),~(iii)]{SOU}.)
 \item Prove Nazarov's claim that Theorem~2.4 holds with every constant $C>1$.
 \item Remove the factor $\log\log ab$ in Corollary~D.1, for example by a multi-scale version of Lemma~\ref{lem:euler} whose cost does not grow with the number of scales.
 \end{enumerate}
@@ -1317,6 +1317,9 @@ M.~Pourahmadi, A.~Inoue and Y.~Kasahara, \emph{A prediction problem in $L^2(w)$}
 
 \bibitem[PW]{PW}
 R.~E.~A.~C. Paley and N.~Wiener, \emph{Fourier Transforms in the Complex Domain}, Amer. Math. Soc. Colloq. Publ. \textbf{19}, Amer. Math. Soc., New York, 1934, \href{https://doi.org/10.1090/coll/019}{doi:10.1090/coll/019}.
+
+\bibitem[SOU]{SOU}
+Curated by Paata Ivanisvili, \emph{Sharp constants in one-sided uncertainty principles}, companion preprint, 2026.
 
 \bibitem[ST]{ST}
 M.~Saucedo and S.~Tikhonov, \emph{A Logvinenko--Sereda theorem for lacunary spectra}, J. Geom. Anal. \textbf{36} (2026), no.~9, Paper No.~308, \href{https://doi.org/10.1007/s12220-026-02555-1}{doi:10.1007/s12220-026-02555-1}.

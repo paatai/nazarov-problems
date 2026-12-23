@@ -48,7 +48,7 @@
 
 \title[Tur\'an's lemma with small exceptional sets]{Tur\'an's lemma with small exceptional sets:\\ partial results on a question of Nazarov}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 2.1, revision 1, 22 December 2026}
+\date{Version 2.1, revision 2, 22 December 2026}
 
 \subjclass[2020]{Primary 42A05; Secondary 41A17, 30D15}
 \keywords{Tur\'an's lemma, exponential sums, Remez inequality, Nazarov's inequality, exceptional sets of small measure}
@@ -196,6 +196,8 @@ We also prove the following (Sections~\ref{sec:two}--\ref{sec:D} and~\ref{sec:co
 
 \subsection{What remains open}\label{sec:open}
 Problem~Q remains open. By the results above, a family of counterexamples must have $\Lambda(P)|E|\gtrsim n$, and the number of components of $E$ must be unbounded; its frequencies cannot be covered by a bounded number of polynomial-like clusters; they cannot form a progression, with any step, of $m$ clusters of at most $s=o(n)$ frequencies in intervals of length $O(s)$ with $n\ge c\,ms$ (Theorem~F); and they cannot be split, by gaps $\gamma\ge\gamma_1(s,w)$, where $\gamma_1(s,w)$ is a constant multiple of $s+w+1$ (Theorem~\ref{thm:G}), with $\Lambda(P)\le\kappa''(n-1)\gamma$ for a fixed $\kappa''$, into groups of at most $s=o(n)$ frequencies in intervals of length $w$ (Corollary~\ref{cor:G}). In particular, sums of $m\asymp\sqrt n$ clusters of size $s\asymp\sqrt n$ in intervals of length $O(s)$ along a progression with step $D$, where $s\gg\log(1/|E|)$ and $s/|E|\ll D\ll e^{Cs}$, which Theorems~A, C and~D do not cover, satisfy Problem~Q. Neither the $L^2$ concentration inequality~\eqref{eq:missing} for the slow parts nor a complete Tur\'an lemma with loss $e^{o(k)}$ is needed for the classes of Theorem~F and Corollary~\ref{cor:G}. What remains open are frequency sets without separation of scales, such as the quadratic set $\{j(j+1)/2\}$ or Cantor-type sets $\{\sum_i\eps_i3^i:\eps_i\in\{0,1\}\}$; sparse clusters, with $s$ frequencies spread over an interval of length $\Lambda\gg s$, along a progression with step $\Lambda<D<C\Lambda$; and the general problem. Section~\ref{sec:gap} describes the gap and approaches that fail. Numerical experiments with $n\le8$ (Section~\ref{sec:num}) found no ratio above $1.16$ times the polynomial value $T_{n-1}(\frac{1+x}{1-x})$, and the excess came only from isolated far frequencies; Section~\ref{sec:numprog} reports experiments on the tools of Section~\ref{sec:prog}. They are evidence only.
+
+\emph{Note added on 22 December 2026.} The second part \cite{Iv2} of this paper gives more. Problem~Q holds on the class of pairs for which $E$ is a union of at most $\varphi(1/|E|)$ intervals, where $\varphi(t)/t\to0$ as $t\to\infty$ \cite[Corollary~1.4]{Iv2}. It also holds on the class of pairs with $\Lambda(P)|E|^2\le\psi(|E|)\,n+\varphi(n)$, where $\psi(x)\to0$ as $x\to0$ and $\varphi(n)=o(n)$ \cite[Corollary~1.6]{Iv2}. So a family of counterexamples must have $\Lambda(P)|E|^2\gtrsim n$, and the number of components of $E$ must be at least of order $|E|^{-1}$; see also \cite[Theorem~1.7]{Iv2}. In general Problem~Q is still open.
 
 \subsection{Related work}\label{sec:related}
 Tur\'an's lemma goes back to \cite{Tu}. Nazarov \cite{Na93} proved it for measurable sets and arbitrary real frequencies (Lemma~\ref{lem:NT}), and \cite{Na00} proved the complete version~\eqref{eq:star} on the circle. Our proof of Theorem~A refines Case~1 of Nazarov's proof of \cite[Theorem~1.5]{Na93}, which combines Langer's lemma, the Hadamard factorization and a bound for the argument increment along vertical segments. We localize the factorization to a window around the maximum point and keep the Remez rate; the same mechanism gives the sharp constant for intervals in \cite{Iv}. Proposition~E uses Erd\'elyi's Nikolskii inequality on the whole interval \cite[Theorem~2.1.3]{Er}, whose constant comes from Denisov \cite{De}. Remez- and Nikolskii-type inequalities for sums of real exponentials, a different class, were obtained by Borwein and Erd\'elyi \cite{BE00}. A recent preprint of Friedland \cite{Fr} gives a modular proof of the measurable Tur\'an--Nazarov inequality with the exponent $n-1$; it states that no sharpness is claimed for the absolute constant in the base, and it does not give $B(0+)=0$. For intervals $E$ a positive answer to Problem~Q is contained in a theorem of Hal\'asz from 1983 \cite[Theorem~1]{Hal}, an extrapolation bound with exponent $O(n\sqrt\delta)$ at distance $\delta$ from an interval of length~$1$ (Section~\ref{sec:few}). Lorch and Russell \cite[Corollary~2.1]{LR} improved the constant in the exponent for real frequencies, and a recent preprint of Zhang \cite[Theorem~1.1]{Zh} contains another proof of a bound of this kind.
@@ -1155,7 +1157,7 @@ Problem~Q remains open. If it has a negative answer, then by Lemma~\ref{lem:beta
 \[
 \sup_I|P_\nu|>e^{c(n_\nu-1)}\sup_{I\setminus E_\nu}|P_\nu|,\qquad c=\frac b2 .
 \]
-We call such a sequence a \emph{family of counterexamples}. By the results above, for all large $\nu$:
+We call such a sequence a \emph{family of counterexamples}. By the results above, for all large $\nu$ (for stronger forms of (1) and (4) see the note at the end of Section~\ref{sec:open}):
 \begin{enumerate}
 \item[(1)] with $c_1=\min\{\frac18,(c/7.2)^3\}$, we have $\Lambda(P_\nu)|E_\nu|\ge c_1(n_\nu-1)$ (Corollary~\ref{cor:A}), and $E_\nu$ has relative density at least $c_1$ in every window $K\subset I$ that contains a maximum point of $|P_\nu|$ and has $\Lambda(P_\nu)|K|\le n_\nu-1$ (Remark~\ref{rem:window});
 \item[(2)] for fixed $m$ and $\kappa\le1$, the active frequencies of $P_\nu$ are not a union of $m$ $\kappa$-clusters (Theorem~C); more generally, by Lemma~\ref{lem:RF}, they do not split into a bounded number of groups across gaps much larger than $n_\nu$ plus the spreads of the groups, with Problem~Q for each group;
@@ -1235,6 +1237,9 @@ A.~E.~Ingham, \emph{Some trigonometrical inequalities with applications to the t
 
 \bibitem[Iv]{Iv}
 Curated by Paata Ivanisvili, \emph{On the sharp constant in Tur\'an's lemma for exponential sums}, preprint, 2026.
+
+\bibitem[Iv2]{Iv2}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets, II: exceptional sets with small neighbourhoods}, companion preprint, 2026.
 
 \bibitem[Ko]{Ko}
 A.~Kolmogoroff, \emph{Sur les fonctions harmoniques conjugu\'ees et les s\'eries de Fourier}, Fund. Math. \textbf{7} (1925), 24--29.

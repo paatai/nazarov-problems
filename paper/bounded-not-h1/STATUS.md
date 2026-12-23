@@ -96,4 +96,4 @@ F1, F2: Corollary 1.1 (b), Proposition 1.2. F3: text after Corollary 1.3. F4: Se
 
 ## Possible follow-up outside this folder
 
-The note in the last section of `paper/nonsmooth-decay/main.tex` says "The proof will be given elsewhere"; it could now cite this paper.
+The note in the last section of `paper/nonsmooth-decay/main.tex` says "The proof will be given elsewhere"; it could now cite this paper. *(Done on 22 December 2026, 19:35 PT: revision 2.4 of that paper.)*

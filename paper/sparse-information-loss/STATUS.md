@@ -2,11 +2,14 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/sparse-information-loss
 
-Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied), version 1.1: one dated note added on 22 December 2026, 05:59 PT
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied), version 1.2: the dated note of version 1.1 was revised on 22 December 2026, 19:35 PT
 
-**The note of version 1.1 rests on `targets/sparse-information-loss-2/`** and on `paper/sparse-loss-one-weight/` (draft 1). Hostile audit there: all statements valid. The blind reconstruction was not finished when the note was added. If it finds an error, the note can be removed in this folder with `patch -R -p1 < note_v1.1.diff` (tested; it restores `main.tex` eaf16e99c44e3de667e6dea1eacea7c2), and `main.pdf` has to be built again.
+**Version 1.2.** The note in Section 10 now says, in addition: for all real-analytic kernels the best power of [w]_{A_p} is known (`paper/sparse-loss-one-weight`, Corollary 3); the bound sup‖A_𝒮‖ ≤ C‖T‖² for one Riesz transform is proved without the logarithm (Theorem 5 and Remark 9.3 there); item 7 is answered in part for m-linear operators on one weight (Section 14, item 6 there). No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `acaea414c89787b0c3fce3f7ff3e1a79`, `main.pdf` md5 `4f5b8d0a5f3d7ced537bb03440d7582f`, 26 pages. The text before (commit 807d3bcb): `main.tex` md5 `52533a72406977ed888086f9799b76d8`, `main.pdf` md5 `40a7c6fe2b583a08471db3cc27ab6561`.
 
-- **Title:** On the information lost when Calderón–Zygmund operators are replaced by sparse operators. **Pages:** 26, 41 references (40 in the first final version). **Date:** 22 December 2026, 04:34 PT; version 1.1: see above.
+**The note rests on `targets/sparse-information-loss-2/` and `-3/`** and on `paper/sparse-loss-one-weight/` (final). Both checks of both targets are finished: hostile audit and blind reconstruction VALID (`AUDIT.md` in these folders), except that one case of a theorem on kernels in the plane was not covered by the blind reconstruction of part 3 (exceptional families, Theorem 6 of that paper); the note does not use this case. When version 1.1 was written, the blind reconstruction was not finished yet; the reservation made here at that time no longer applies. `note_v1.1.diff` is the change from the first final version to version 1.1; it does not apply to version 1.2.
+
+- **Title:** On the information lost when Calderón–Zygmund operators are replaced by sparse operators. **Pages:** 26, 41 references (40 in the first final version). **Date:** 22 December 2026, 04:34 PT; versions 1.1 and 1.2: see above.
 - **Problem:** N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14), partial: four precise versions of the question are answered.
 - **Target:** `targets/sparse-information-loss/` (see `AUDIT.md` there).
 - **Paper audits:** `AUDIT_paper_1.md` e23e776917c3d041d25334eb51e10d63 (0 fatal, 0 major, 11 minor); `AUDIT_paper_2.md` dcf6654f987cac5d9ad600ef0b6e114c (0 fatal, 1 major, 15 minor; the major point concerns credit and scope). Both read draft 1 (22 pages, `main.tex` md5 62fd607aba36de1232a82e97d5b93fe9), and both found all proofs complete and correct.

@@ -55,4 +55,4 @@ The outputs of the last two commands are in `certificate_7.out` and `second_chec
 The types a_n, b_n, c_n, d_n, L of the report are r_n, b_n, c_n, s_n, e in the paper; the numbers φ_n are ν_n; the polynomials B_n(i) are R_n(i); the thresholds c_n are θ_n. The comments in `certificate.cpp` use φ_n for ν_n.
 
 ## Outdated elsewhere
-`paper/fiid-three-colouring` (final) lists in its open question (2) the values for 7 ≤ d ≤ 12 as unknown. For d = 7 and d = 10 they are now known. No change was made there.
+`paper/fiid-three-colouring` (final) lists in its open question (2) the values for 7 ≤ d ≤ 12 as unknown. For d = 7 and d = 10 they are now known. No change was made there. *(Done on 22 December 2026, 19:35 PT: dated note in question (2).)*

@@ -52,4 +52,4 @@ Three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex
 
 - Sheet N095: the paper is named in the list of papers (item (30)(a)–(c)).
 - `paper/nodal-concentration` and `paper/nodal-concentration-exponent` treat ensembles of eigenfunctions only; no statement there is outdated by this paper, so no note was added.
-- `paper/nodal-upper-tail-plane` (abstract, Sections 1.3 and 10(2)) and `paper/nodal-upper-tail-ensembles` (Section 9(1)) call the natural speed for m ≥ 3 open. This is outdated by the present paper. Dated notes for both are written and tested, but not applied (they were not part of the task).
+- `paper/nodal-upper-tail-plane` (abstract, Sections 1.3 and 10(2)) and `paper/nodal-upper-tail-ensembles` (Section 9(1)) call the natural speed for m ≥ 3 open. This is outdated by the present paper. Dated notes for both are written and tested, but not applied (they were not part of the task). *(Done on 22 December 2026, 19:35 PT: dated notes in both papers.)*

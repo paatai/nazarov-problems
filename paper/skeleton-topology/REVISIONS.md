@@ -670,3 +670,17 @@ Audited: `main.tex` md5 1e87f2c32cccc4dfd86e42ea29f9a6e8, 44 pp. Now: `main.tex`
 | Audit 2, Section 5 (`without_iva3.diff`) | Section 1.4, last sentence; Section 12(4) | the theorem on domains of the sphere is not cited |
 
 Not adopted: the suggestions S1 and S2 of audit 1 (optional, no fix requested). An unused macro was deleted from the preamble.
+
+# Version 3, revision 2 (19:35 PT, 22 December 2026): one credit
+
+1. `main.tex`, line 152 (inserted)
+```
+A statement of the same kind is known for conditioned Brownian motion. If Brownian motion in a simply connected planar domain of finite area is killed at the boundary and conditioned to end at a given boundary point, then its expected lifetime increases when the starting point moves along a hyperbolic geodesic away from this point \cite[Theorem~2.1 and the remark after it]{GMV93}; there, too, the proof is an inequality for the Taylor coefficients of the derivative of the conformal map.
+```
+2. `main.tex`, line 1543 (inserted)
+```
+\bibitem[GMV93]{GMV93}
+P.~S. Griffin, T.~R. McConnell and G. Verchota, \emph{Conditioned Brownian motion in simply connected planar domains}, Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{29} (1993), no.~2, 229--249.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `173bb5a2ae4cf56fee2e2131e7e1ff82`, `main.pdf` md5 `1779adb5bca46643b714a15739a4d858`, 45 pages.

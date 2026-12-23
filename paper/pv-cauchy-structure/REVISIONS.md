@@ -45,3 +45,45 @@ Reason: message of the coordinator of 22 December 2026; `catalog/recheck/sweep5_
 2. Bibliography: new entries [Vaz1], [Vaz2] (commits 0c58188e0 and 768b6b6e4), before [Vo]. The number of Volberg's book changes from [28] to [30].
 
 "Announced" became "given", because the whole text of Koide's preprint has been read now: it contains a complete proof.
+
+## Note of 22 December 2026, 19:37 PT: a missing credit and a note on the open questions
+
+1. `main.tex`, line 138
+   - Old:
+```
+… continuous part \cite[Theorem~1.1]{Li}; by Theorem~\ref{thm:main}, solutions cannot.
+```
+   - New:
+```
+… continuous part \cite[Theorem~1.1]{Li}; by Theorem~\ref{thm:main}, solutions cannot. For bounded sets $E\subset\R$ of positive length the existence of non-zero complex solutions without atoms was known. For $1<p<2$ the functions $g\in L^p(E)$ with $C(g\,dx)=0$ almost everywhere on $E$ form the null space of the finite Hilbert transform on $L^p(E)$. Its dimension is $m$ if $E$ is a union of $m$ disjoint intervals (Widom \cite{Wi}, as quoted in \cite{Cl}), and it is infinite if $E$ is not a finite union of intervals up to a null set (Clancey \cite[Theorem~1]{Cl}).
+```
+2. `main.tex`, line 140
+   - Old:
+```
+… stated, Theorem~\ref{thm:main} and Theorem~\ref{thm:sets}(b), (c) are new.
+```
+   - New:
+```
+… stated, Theorem~\ref{thm:main} and Theorem~\ref{thm:sets}(b), (c) are new; for subsets of a line, (c) was known by the results quoted above.
+```
+3. `main.tex`, line 701 (inserted)
+```
+\emph{Note added on 22 December 2026.} Partial answers are now in \cite{N054}. Let $E$ be a countably $1$-rectifiable Borel set with $\cH(E)<\infty$ and let $g\in L^1(\cH|_E)$. Then $C(g\,\cH|_E)=0$ almost everywhere on $E$ if and only if $g\,\cH|_E$ is a limit, in total variation, of explicit algebraic solutions without atoms on finite unions $\gamma^n$ of $C^1$ arcs with $\cH(E\,\triangle\,\gamma^n)\to0$. This is an approximation theorem and gives no parametrization of the weights; a parametrization is known only on a line and on a Lipschitz graph. In the space of non-empty compact sets with the Hausdorff metric, the sets that carry a non-zero positive solution without atoms form an analytic family that is not a Borel set. So these sets cannot be described by a condition that is built by countably many operations.
+```
+4. `main.tex`, line 711 (inserted)
+```
+\bibitem{Cl}
+K.~F.~Clancey, \emph{On finite Hilbert transforms}, Trans. Amer. Math. Soc. \textbf{212} (1975), 347--354.
+```
+5. `main.tex`, line 762 (inserted)
+```
+\bibitem{N054}
+Curated by Paata Ivanisvili, \emph{Measures in $\C$ whose principal-value Cauchy transform vanishes a.e.\ on the measure}, problem sheet N054 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+```
+6. `main.tex`, line 804 (inserted)
+```
+\bibitem{Wi}
+H.~Widom, \emph{Singular integral equations in $L_p$}, Trans. Amer. Math. Soc. \textbf{97} (1960), no.~1, 131--160.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `8144e7a3c30b6ed319921bf1c224a300`, `main.pdf` md5 `94317f82cade6575f0f411af92821969`, 17 pages.

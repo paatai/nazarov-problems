@@ -8,7 +8,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 - Title: *Tail estimates for the basins of the gradient flow of a Gaussian entire function*. 29 pages, `amsart`, 17 references, two figures drawn in the source.
 - Problems: N066 (stays partial: the order of decay of P{N_z > N} is open) and N067 (b) (the tail of M). The paper claims nothing beyond these two sheets.
-- The folder `paper/basin-tails` is an older paper with weaker bounds for N_z; it stays as it is.
+- The folder `paper/basin-tails` is an older paper with weaker bounds for N_z; it stays as it is. *(Since 22 December 2026, 19:35 PT, version 1.2 of that paper refers to the present one; so does version 1.2 of `paper/gef-basins`.)*
 
 | File | md5 |
 |---|---|

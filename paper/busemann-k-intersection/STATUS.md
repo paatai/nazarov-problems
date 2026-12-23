@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 19:35 PT: outdated status sentences corrected.** Dated notes in the abstract, in Section 1.2 and at the beginning of Section 7.3 say that the inequality is proved for all integers k < n/2, and the reversed one for all integers k > n/2, in `paper/busemann-k-intersection-full` (Corollary 2). That paper also proves (M)_{N,k} for 0 < k ≤ N/2 (Theorem 6(b)); for N/2 < k < N this statement is still open. New reference [Iva26]. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. `main.tex` md5 `b17d7b687f00bf90c60246eb13e19378`, `main.pdf` md5 `9ff5f5d11a4be312a2c61526ab65d87b`, 20 pages. The text before (commit 807d3bcb): `main.tex` md5 `b325bbf7a5dadd9e8de61b869269e0ba`, `main.pdf` md5 `3578c7998309a4099af6d31616b40362`. Other md5 sums and page numbers in this file are older.
+
 # Status — paper/busemann-k-intersection
 
 **Status: FINAL.** Both paper audits passed (ACCEPT WITH FIXES), all fixes applied. Draft 21 December 2026, 14:41–15:23 PT; final version 21 December 2026, 16:26 PT.

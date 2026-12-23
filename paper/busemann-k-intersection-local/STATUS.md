@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 19:35 PT: outdated status sentences corrected.** Dated notes in the abstract and at the end of Section 1.1, and a new last sentence in Section 1.4, say that the conjecture is proved for all k < n/2 in `paper/busemann-k-intersection-full` (Corollary 2). New reference [Iva26]. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `b503394e94c192195825d532418a21f0`, `main.pdf` md5 `589852a0e3713ea3f53eb68924906227`, 13 pages. The text before (commit 807d3bcb): `main.tex` md5 `f13bda29499191f064e7698a262c300b`, `main.pdf` md5 `44937da7aecc98acdf2fcfb03c67f1f9`. Other md5 sums and page numbers in this file are older.
+
 # STATUS: paper/busemann-k-intersection-local
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)

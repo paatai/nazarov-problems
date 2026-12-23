@@ -278,3 +278,81 @@ moreover $\la|\delta^{y,t}_{x,s}|\ra\to0$ uniformly for $|y-x-m(t-s)|=o(t-s)$. I
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` 4b742d05d1cfae74d302b3421038d34f, `main.pdf` 90c2963a7ce110d149b58afdc0d71403. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.4 (19:35 PT, 22 December 2026): two credits and exact references; the paper stays FINAL
+
+1. `main.tex`, line 33
+   - Old:
+```
+\date{Version 1.3, 22 December 2026}
+```
+   - New:
+```
+\date{Version 1.4, 22 December 2026}
+```
+2. `main.tex`, line 122
+   - Old:
+```
+… tends to zero only if $|y-x|=o((t-s)^{3/4})$. Shear invariance of white-in-time …
+```
+   - New:
+```
+… tends to zero only if $|y-x|=o((t-s)^{3/4})$. For noise that is white in time, with a smooth spatial covariance that decays exactly like $|x|^{-\kappa}$, $2<\kappa<d$, Gerolla, Hairer and Li \cite[Theorem~1.5]{GHL26} proved the factorization with the two infinite limits in every $L^p$, $p<\infty$, if $\beta$ is small depending on $p$, with a polynomial rate for $|y-x|\le(t-s)^\sigma$, $\sigma<1-\frac1\kappa$. Shear invariance of white-in-time …
+```
+3. `main.tex`, line 124
+   - Old:
+```
+… the polynomial rates of Theorem~\ref{thm:hkln}(a) for $3/4\le\sigma<1$; a proof of the …
+```
+   - New:
+```
+… the polynomial rates of Theorem~\ref{thm:hkln}(a) for $3/4\le\sigma<1$ (for covariances of exact order $|x|^{-\kappa}$, $4<\kappa<d$, and small $\beta$ the rates of \cite[Theorem~1.5]{GHL26} cover a part of this range); a proof of the …
+```
+4. `main.tex`, line 405
+   - Old:
+```
+\emph{Note added in version 1.3 (December 2026).} For small $\beta$ this has been answered \cite{N215}: the factorization holds, in …
+```
+   - New:
+```
+\emph{Note added in versions 1.3 and 1.4 (December 2026).} For small $\beta$ this has been answered \cite[Theorem~3]{CNF26}: the factorization holds, in …
+```
+5. `main.tex`, line 409
+   - Old:
+```
+… functionals of a space-time noise. The proof, of which \cite{N215} describes the idea, does not use shears; …
+```
+   - New:
+```
+… functionals of a space-time noise. The proof does not use shears; …
+```
+6. `main.tex`, line 421
+   - Old:
+```
+\emph{Note added in versions 1.2 and 1.3 (December 2026).} Below the …
+```
+   - New:
+```
+\emph{Note added in versions 1.2, 1.3 and 1.4 (December 2026).} Below the …
+```
+7. `main.tex`, line 425
+   - Old:
+```
+… $\la|\delta^{y,t}_{x,s}|\ra\to\infty$ as $t-s\to\infty$, already for $y=x$ \cite{N215}. (That $\bL<\beta_c$ is known …
+```
+   - New:
+```
+… $\la|\delta^{y,t}_{x,s}|\ra\to\infty$ as $t-s\to\infty$, already for $y=x$ \cite[Theorem~4]{CNF26}. (That $\bL<\beta_c$ is known …
+```
+8. `main.tex`, line 442 (inserted)
+```
+\bibitem[CNF26]{CNF26}
+Curated by Paata Ivanisvili, \emph{The factorization formula for Brownian polymers in random fields correlated in time}, companion preprint, 2026.
+```
+9. `main.tex`, line 448 (inserted)
+```
+\bibitem[GHL26]{GHL26}
+L.~Gerolla, M.~Hairer and X.-M.~Li, \emph{Scaling limit of the KPZ equation with non-integrable spatial correlations}, Nonlinearity \textbf{39} (2026), no.~11, Paper No.~115016; arXiv:2407.13215.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `5818b74034e7e7122e2d0110cedb529a`, `main.pdf` md5 `cc3a56a56a3e5659ff1576a9c592ef9e`, 12 pages.

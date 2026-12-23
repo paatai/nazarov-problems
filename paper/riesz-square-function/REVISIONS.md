@@ -27,3 +27,20 @@ New entries in the bibliography: [Far00], [RdVT10], [N037], [N041], [N050]. Data
 ### Optional proposals that were not used
 
 Audit 2, `optional_credits.diff` (Bachoc–Vallentin 2008; Bilyk, Ferizović, Glazyrin, Matzke, Park, Vlasiuk 2022; Tolsa, arXiv:2509.26547), the arXiv number of [MPV05], and the words "cone splitting" for Step 3 of Lemma 6.1; audit 1, Section 8 (one sentence on the maximum principle, cf. [JN19, p. 4]). They are correct as far as I could see; the bibliographic data were checked. `optional_range.diff` of audit 2 is superseded by the new Section 1.8.
+
+## Note of 22 December 2026, 19:35 PT: a note on the remaining pairs
+
+1. `main.tex`, line 254 (inserted)
+```
+\emph{Note added on 22 December 2026.} Two companion papers give more. By \cite[Theorem~1.2]{SFR} such kernels $B_x+N_x$ exist for all pairs with $d\le58$ or $\min\{s,d-s\}\le14$, for all integers $s$ if $d=59$, and for all odd integers $s$ if $d=60$; so Theorems~\ref{thm:wolff} and~\ref{thm:integer}, and Theorem~\ref{thm:menger} with these kernels, hold for all these pairs \cite[Theorem~1.8 and the text after it]{SFR}. The intermediate problem of \cite[p.~3]{JN16} is solved for all $d$ and all non-integer $s\in(1,d)$ \cite[Theorem~1.1]{HKW}. As far as we know, the other questions in the last paragraph are still open for the pairs that remain.
+```
+2. `main.tex`, line 1009 (inserted)
+```
+\bibitem{HKW}
+Curated by Paata Ivanisvili, \emph{Homogeneous Calder\'on--Zygmund operators of non-integer dimension and the Wolff energy}, companion preprint, 2026.
+
+\bibitem{SFR}
+Curated by Paata Ivanisvili, \emph{Square functions, Riesz transforms and all odd kernels of dimension greater than one}, companion preprint, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `f6acf2bdb2ab09f36eb0911974dd977c`, `main.pdf` md5 `c70ae52329557955fcf868abf7f4542d`, 23 pages.

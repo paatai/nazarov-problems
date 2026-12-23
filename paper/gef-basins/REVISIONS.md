@@ -218,3 +218,31 @@ Reason: loop saddles occur with positive probability, and almost surely every lo
 No theorem, proof or number changed.
 Build: four pdflatex passes in a scratch directory, `TZ=America/Los_Angeles`; no warnings, no overfull or underfull boxes, no undefined references. 23 pages, metadata unchanged.
 md5: `main.tex` 7690eac9d0654f6b1f5bc9f6790182ca, `main.pdf` 8afa5cfddd284916940b37579f52f8e8.
+
+## Version 1.2 (19:35 PT, 22 December 2026): sharper tail bounds; the paper stays FINAL
+
+1. `main.tex`, line 907
+   - Old:
+```
+… no lower bound. (Note added in version~1.1: it has been proved since that $\exp(-\frac12n^2\log n-4n^2)\le\P(N_0\ge n)\le Ce^{-cn}$ for $n\ge100$; see \cite{Iva2} for the lower bound and \cite{N066} for the upper bound. The order of decay is still open.) For $M$, Nazarov, Sodin …
+```
+   - New:
+```
+… no lower bound. (Note added in version~1.1 and revised in version~1.2: it has been proved since that $e^{-Cn^{7/5}}\le\P(N_0\ge n)\le Ce^{-cn}$ for $n\ge1$ \cite[Theorem~2]{Iva3}. An explicit lower bound, weaker for large $n$, is $\exp(-\frac12n^2\log n-4n^2)$ for $n\ge100$ \cite{Iva2}. The order of decay is still open; see also \cite{N066}.) For $M$, Nazarov, Sodin …
+```
+2. `main.tex`, line 907
+   - Old:
+```
+… that of $N$. (Note added in version~1.1: it has been proved since that $e^{-Cm\log m}\le\P^0_\cM(M\ge m)\le Ce^{-cm}$ for $m\ge2$, where $\P^0_\cM$ is the Palm probability \cite{N067}.)
+```
+   - New:
+```
+… that of $N$. (Note added in version~1.1 and revised in version~1.2: it has been proved since that $e^{-Cm}\le\P^0_\cM(M\ge m)\le Ce^{-cm}$ for $m\ge1$, where $\P^0_\cM$ is the Palm probability \cite[Theorem~1]{Iva3}; see also \cite{N067}.)
+```
+3. `main.tex`, line 965 (inserted)
+```
+\bibitem[Iva3]{Iva3}
+Curated by Paata Ivanisvili, \emph{Tail estimates for the basins of the gradient flow of a Gaussian entire function}, companion paper, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `93dc7ec9f0318aa5f22d61be7c6e0f90`, `main.pdf` md5 `85aa04fcbd2c70879f19fe913d6a4c90`, 23 pages.

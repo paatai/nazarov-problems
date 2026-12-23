@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 19:35 PT: one credit added.** Section 1.4 now mentions a related known statement on conditioned Brownian motion in simply connected planar domains: P. S. Griffin, T. R. McConnell and G. Verchota, Ann. Inst. H. Poincaré Probab. Statist. 29 (1993), 229–249, Theorem 2.1 and the remark after it. New reference [GMV93]. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `173bb5a2ae4cf56fee2e2131e7e1ff82`, `main.pdf` md5 `1779adb5bca46643b714a15739a4d858`, 45 pages. The text before (commit 807d3bcb): `main.tex` md5 `73f2d6017759727cc1a5d3f179ec8906`, `main.pdf` md5 `b4d3cb415c7f3aeabba360c7dc1048e7`. Other md5 sums and page numbers in this file are older.
+
 # STATUS: paper/skeleton-topology
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)

@@ -2,6 +2,43 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/semi-one-sided
 
+## Version 4.1 (19:35 PT, 22 December 2026): the best constants are known; the paper stays FINAL
+
+1. `main.tex`, line 132
+   - Old:
+```
+… in Theorem~A lies between $\pi$ and $32$.
+```
+   - New:
+```
+… in Theorem~A lies between $\pi$ and $32$. (Note added on 22 December 2026: it is $\pi^2$, and $C=\pi^2$ is admissible \cite[Corollary~4(ii)]{SOU}.)
+```
+2. `main.tex`, line 481
+   - Old:
+```
+… constant in Theorem~A lies in $[\pi,32]$. We do not know its value; another method may give a better constant.
+```
+   - New:
+```
+… constant in Theorem~A lies in $[\pi,32]$. The present method does not give its value. (Note added on 22 December 2026: it is $\pi^2$ \cite[Corollary~4(ii)]{SOU}.)
+```
+3. `main.tex`, line 1229
+   - Old:
+```
+… the sets that attain $\alpha_f(a)$ are intervals.
+```
+   - New:
+```
+… the sets that attain $\alpha_f(a)$ are intervals. (Note added on 22 December 2026: both constants are equal to $\pi^2$, and in both theorems $C=\pi^2$ itself is admissible \cite[Corollary~4(ii),~(iii)]{SOU}.)
+```
+4. `main.tex`, line 1321 (inserted)
+```
+\bibitem[SOU]{SOU}
+Curated by Paata Ivanisvili, \emph{Sharp constants in one-sided uncertainty principles}, companion preprint, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `60223a18ead7930fb73902ba67ede120`, `main.pdf` md5 `bee043945e21fc240a2ab73454a451b2`, 32 pages.
+
 ## Version 4, final (22 December 2026, 06:29 PT)
 
 Basis: version 3 (`main.tex` md5 `98609c2c1706de8f09e42bdac34c0dfc`; now in `version_3/`). New `main.tex` md5 `8fa5288ac0c72b190b266bdc13015100`, 32 pages, 29 references.

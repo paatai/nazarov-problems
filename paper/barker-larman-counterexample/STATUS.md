@@ -47,7 +47,7 @@ Numerical evidence, not used in proofs: `code_audit1_v2/` (two pairs of convex b
 
 ## Notes
 
-- Outdated sentences in another paper, not changed here: `paper/barker-larman-planar/main.tex` (version 1.2). Line 535, "Are there two different bodies with real-analytic boundaries and equal tangent chords?": yes, by Theorem 3. Line 540, a stability estimate in some class of analytic bodies near √2B: impossible in every class that contains the bodies K_ε and their quarter turns, for instance in the class of line 161.
+- Outdated sentences in another paper, not changed here: `paper/barker-larman-planar/main.tex` (version 1.2). Line 535, "Are there two different bodies with real-analytic boundaries and equal tangent chords?": yes, by Theorem 3. Line 540, a stability estimate in some class of analytic bodies near √2B: impossible in every class that contains the bodies K_ε and their quarter turns, for instance in the class of line 161. *(Done on 22 December 2026, 19:35 PT: version 1.4 of that paper.)*
 
 ---
 

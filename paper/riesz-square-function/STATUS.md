@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 19:35 PT: a note on the remaining pairs.** A dated note at the end of Section 1.8: the kernels exist for all pairs with d ≤ 58 or min{s, d−s} ≤ 14, for all integers s if d = 59 and for all odd integers s if d = 60 (`paper/square-function-riesz-all-odd-kernels`, Theorems 1.2 and 1.8), and the intermediate problem of Jaye and Nazarov is solved for all d and all non-integer s (`paper/homogeneous-kernels-wolff-energy`, Theorem 1.1). Two new references. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `f6acf2bdb2ab09f36eb0911974dd977c`, `main.pdf` md5 `c70ae52329557955fcf868abf7f4542d`, 23 pages. The text before (commit 807d3bcb): `main.tex` md5 `b8ca2dae8913cc8caa06d9163398a2be`, `main.pdf` md5 `746f7edcedb2580bce7930244a173da0`. Other md5 sums and page numbers in this file are older.
+
 # STATUS: paper/riesz-square-function
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)

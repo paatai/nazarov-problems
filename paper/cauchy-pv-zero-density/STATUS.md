@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 19:35 PT: outdated status sentences corrected.** Sections 1.4 and 11.2 now say, in dated notes, that the structure theorem holds for all complex measures without atoms (`paper/pv-cauchy-structure`, Theorem 1 and Corollary 1.1(a)). New reference [16]; the later references have moved by one. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. `main.tex` md5 `e37e78b21a82ef271b2b0ce6d8f4d45c`, `main.pdf` md5 `8b2404a567f3cd9a1286c8162f35c049`, 20 pages. The text before (commit 807d3bcb): `main.tex` md5 `53e35a025eb21bfa4fbf6594fbcc3894`, `main.pdf` md5 `9218e9526fd998a2cfe0b38429ce876a`. Other md5 sums and page numbers in this file are older.
+
 # STATUS — paper/cauchy-pv-zero-density
 
 **Status: FINAL** (main theorem for all finite complex measures; both paper audits passed, all fixes applied; the second independent check of the extension passed; 21 December 2026, 16:38 PT).

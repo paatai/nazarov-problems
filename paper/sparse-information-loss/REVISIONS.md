@@ -2,6 +2,38 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/sparse-information-loss
 
+## Version 1.2 (22 December 2026, 19:35 PT): the dated note revised
+
+1. `main.tex`, line 1024
+   - Old:
+```
+\emph{Note added in version~1.1 (22 December 2026).} Items~1 …
+```
+   - New:
+```
+\emph{Note added in version~1.1 and revised in version~1.2 (22 December 2026).} Items~1 …
+```
+2. `main.tex`, line 1024
+   - Old:
+```
+… with smooth kernels on $L^p(w)$, $1<p<\infty$. For one Riesz transform …
+```
+   - New:
+```
+… with smooth kernels on $L^p(w)$, $1<p<\infty$. For all real-analytic kernels of this kind the best power of $[w]_{A_p}$ is known \cite[Corollary~3]{SOF}. For one Riesz transform …
+```
+3. `main.tex`, line 1024
+   - Old:
+```
+… this bound needs another argument; for $X=L^p(w)$ and one Riesz transform it is proved in \cite[Theorem~5]{SOF} up to a logarithm. The equivalences in \cite[Theorem~A]{Nie} …
+```
+   - New:
+```
+… this bound needs another argument; for one Riesz transform it is proved in \cite[Theorem~5 and Remark~9.3]{SOF}. Item~7 has been answered in part, too, for $m$-linear operators on one weight; see \cite[Section~14, item~6]{SOF} and the report quoted there. The equivalences in \cite[Theorem~A]{Nie} …
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `acaea414c89787b0c3fce3f7ff3e1a79`, `main.pdf` md5 `4f5b8d0a5f3d7ced537bb03440d7582f`, 26 pages.
+
 ## Version 1.1 (22 December 2026, 05:59 PT): a dated note
 
 Before: `main.tex` md5 eaf16e99c44e3de667e6dea1eacea7c2. After: `main.tex` md5 52533a72406977ed888086f9799b76d8, 26 pages, 41 references. The exact change is `note_v1.1.diff`. No theorem, no proof and no open question was rewritten.

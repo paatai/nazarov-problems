@@ -463,3 +463,35 @@ and that its points alternate between $K_1\setminus K_2$ and $K_2\setminus K_1$.
 ```
 
 No theorem, proof or number changed. md5: `main.tex` d1c136c4618aa0715fd1e4622f1a1cc9, `main.pdf` 80e194fc7f2c6fec6aa5e38faf708b61. 15 pages.
+
+## Version 1.4 (19:35 PT, 22 December 2026): two open problems of Section 8 are answered; the paper stays FINAL
+
+1. `main.tex`, line 51
+   - Old:
+```
+\date{Version 1.3, 22 December 2026}
+```
+   - New:
+```
+\date{Version 1.4, 22 December 2026}
+```
+2. `main.tex`, line 536
+   - Old:
+```
+… real-analytic boundaries and equal tangent chords? Describe all pairs.
+```
+   - New:
+```
+… real-analytic boundaries and equal tangent chords? \emph{Answer:} yes, near every disc $rB$ with $r\ge1$ \cite[Theorem~3 and the text after it]{Iv2}. Describe all pairs.
+```
+3. `main.tex`, line 541
+   - Old:
+```
+… with moderate constants, but not this one.
+```
+   - New:
+```
+… with moderate constants, but not this one. \emph{Answer:} no, if the class contains the centrally symmetric bodies $K_\eps$ of \cite[Theorem~3]{Iv2} for $N=4$ and $p=1$, whose radial functions are holomorphic in a fixed strip and tend to $\sqrt2$ as $\eps\to0$, and their images under the rotation by $\pi/2$: each $K_\eps$ is different from its image and has the same tangent chords. For smaller classes the question is open.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `8ad1e0d37737f441b01a6869fa586c8f`, `main.pdf` md5 `b6359ea2c85320c43063b4e8d565166b`, 15 pages.

@@ -2,6 +2,29 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/flotation-homothety-symmetric
 
+## Version 1.4 (19:35 PT, 22 December 2026): a second text of A. Vázquez Velasco has been checked once; the paper stays FINAL
+
+1. `main.tex`, line 38
+   - Old:
+```
+\date{Version 1.3, 22 December 2026}
+```
+   - New:
+```
+\date{Version 1.4, 22 December 2026}
+```
+2. `main.tex`, line 121
+   - Old:
+```
+… 14~December 2026, which treats more general groups and which we have not checked. For origin-symmetric bodies of …
+```
+   - New:
+```
+… 14~December 2026, which treats more general groups; we have checked it once. For origin-symmetric bodies of …
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `d940f065f4e2e4e48f909cf9c099ea52`, `main.pdf` md5 `dd755ca470d2e2763bb8fae04420fa4a`, 16 pages.
+
 ## Version 1.3 (16:51 PT, 22 December 2026): the question about D_0 in Section 9; the paper stays FINAL
 
 Reason: message of the coordinator of 22 December 2026, 16:50 PT. Every old text occurred exactly once.

@@ -53,4 +53,4 @@ None in substance. (1) `code_audit1/optional2.diff` (exponent μ_p as a lower bo
 ## Consequences for other files
 
 - Sheet N028: the sentence that links this paper was added at the merge.
-- `paper/sparse-information-loss/main.tex`, note of version 1.1 in Section 10: "up to a logarithm" is out of date. The theorem numbers cited there (Theorems 1, 2, 4, 5, Corollary 3, Section 1.5) are still right. A tested patch: `/tmp/coord/N028_companion_note_v1.2.diff` (not applied).
+- `paper/sparse-information-loss/main.tex`, note of version 1.1 in Section 10: "up to a logarithm" is out of date. The theorem numbers cited there (Theorems 1, 2, 4, 5, Corollary 3, Section 1.5) are still right. A tested patch: `/tmp/coord/N028_companion_note_v1.2.diff` (not applied). *(Done on 22 December 2026, 19:35 PT: version 1.2 of that paper.)*

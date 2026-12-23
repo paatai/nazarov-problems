@@ -184,3 +184,41 @@ Draft 1: `main.tex` md5 a7473b997ab2f9a40f497d79e80703d6. Final: `main.tex` md5 
 ### Not applied
 
 Both audits have an optional patch (`optional_theorem5.diff`) with a self-contained proof of Lemma 7.2, which would remove the use of the unrefereed preprint, and with the remainder exp(−c·d(K)²) in Theorem 5 that is on the sheet N118. Optional changes were not ordered. `code_audit2/optional_theorem5_final.diff` is the text of audit 1, adapted to the final version (tested: 13 pages, no warnings); after the merge auditor 2 read this text line by line against the conventions of the paper and found no error (06:38 PT). So statement and proof have two checks.
+
+## Note of 22 December 2026, 19:35 PT: outdated status sentences corrected
+
+1. `main.tex`, line 41
+   - Old:
+```
+… as $K$. This is conjectured for $k<n/2$, and it is known if $k$ divides $n$; the first open case is $(n,k)=(5,2)$. We prove sharp inequalities …
+```
+   - New:
+```
+… as $K$. This is conjectured for $k<n/2$; when this paper was written it was known if $k$ divides $n$, and the first open case was $(n,k)=(5,2)$. (Note added on 22 December 2026: a companion paper proves it for all $k<n/2$.) We prove sharp inequalities …
+```
+2. `main.tex`, line 57
+   - Old:
+```
+… in the Banach--Mazur distance (Yaskin \cite[Theorem~5]{Yas24}). The first open case is $n=5$, $k=2$.
+```
+   - New:
+```
+… in the Banach--Mazur distance (Yaskin \cite[Theorem~5]{Yas24}). When this paper was written, the first open case was $n=5$, $k=2$.
+
+\emph{Note added on 22 December 2026.} The conjecture is now proved for all $k<n/2$, with equality only for centred ellipsoids \cite[Corollary~2]{Iva26}. Section~1.5 of \cite{Iva26} says which results of the present paper follow from this and which of them give more.
+```
+3. `main.tex`, line 186
+   - Old:
+```
+… Beckner. The conjecture for $k\nmid n$ remains open.
+```
+   - New:
+```
+… Beckner. The conjecture for $k\nmid n$ was open when this paper was written; it is proved now for all $k<n/2$ \cite[Corollary~2]{Iva26}.
+```
+4. `main.tex`, line 559 (inserted)
+```
+\bibitem[Iva26]{Iva26} Curated by Paata Ivanisvili, \emph{A sharp Hausdorff--Young inequality for homogeneous functions and Busemann's inequality for $k$-intersection bodies}, companion preprint, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `b503394e94c192195825d532418a21f0`, `main.pdf` md5 `589852a0e3713ea3f53eb68924906227`, 13 pages.

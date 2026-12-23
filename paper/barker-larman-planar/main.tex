@@ -48,7 +48,7 @@
 
 \title[The planar Barker--Larman problem]{The planar Barker--Larman problem: rigidity near odd discs and rigorous near-counterexamples}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.3, 22 December 2026}
+\date{Version 1.4, 22 December 2026}
 \subjclass[2020]{Primary 52A10; Secondary 37E10, 52A40, 65G20}
 \keywords{Convex bodies, non-central sections, Barker--Larman problem, Poncelet map, circle homeomorphisms, rotation number, computer-assisted proof, ball arithmetic}
 
@@ -533,12 +533,12 @@ The following observations are not used anywhere. The defects of Theorem~\ref{th
 \section{Open problems}\label{sec:open}
 
 \begin{enumerate}
-\item The question of Barker and Larman, quoted in Section~\ref{subsec:question}, has a negative answer near every disc \cite{Iv2}. Are there two different bodies with real-analytic boundaries and equal tangent chords? Describe all pairs.
+\item The question of Barker and Larman, quoted in Section~\ref{subsec:question}, has a negative answer near every disc \cite{Iv2}. Are there two different bodies with real-analytic boundaries and equal tangent chords? \emph{Answer:} yes, near every disc $rB$ with $r\ge1$ \cite[Theorem~3 and the text after it]{Iv2}. Describe all pairs.
 \item Is there an exact counterexample $(K,R_{\pi/2}K)$ near one of the bodies $K_{\delta,M}$ of Theorem~\ref{thm:D}? Problems~\ref{prob:L1} and~\ref{prob:L2} describe two routes.
 \item \emph{Odd discs.} Let $\beta/\pi=p/q$ in lowest terms with $q$ odd. Is $K\mapsto\ell_K$ injective on a full $C^k$-neighbourhood of $\sec\beta\,B$ in $\cK$? By Theorem~\ref{thm:B}(b), two distinct bodies with equal tangent chords in a small neighbourhood would have boundaries meeting in many components, and the linearization at the disc is injective (Theorem~\ref{thm:C}(iii)); but discs with even denominators come arbitrarily close (Remark~\ref{rem:evenclose}). \emph{Answer:} no, for every $k$ \cite{Iv2}.
 \item \emph{Irrational angles.} The same question for $\beta/\pi$ irrational. The first variation is injective at every body with $C^1$ boundary whose Poncelet map has irrational rotation number (Theorem~\ref{thm:C}(ii)), but it has no bounded inverse in general. \emph{Answer:} no, for every $k$ \cite{Iv2}.
 \item \emph{Pairs $(K,-K)$.} Near $(2/\sqrt3)B$, where $\beta=\pi/6$, the ansatz $(K,-K)$ with $K$ not centrally symmetric has numerical near-solutions, with defects at most $7\cdot10^{-15}$ at radial differences $0.16$--$0.24$ in $40$-digit arithmetic (adversarial audit only). Certify such bodies, and decide whether exact solutions exist near them; close to this disc they exist \cite{Iv2}.
-\item \emph{Stability.} Is there a stability estimate $\|\rho_{K_1}-\rho_{K_2}\|_\infty\le C/\log(1/\|\ell_{K_1}-\ell_{K_2}\|_\infty)$ in some class of analytic bodies near $\sqrt2B$? Corollary~\ref{cor:E} excludes H\"older moduli with moderate constants, but not this one.
+\item \emph{Stability.} Is there a stability estimate $\|\rho_{K_1}-\rho_{K_2}\|_\infty\le C/\log(1/\|\ell_{K_1}-\ell_{K_2}\|_\infty)$ in some class of analytic bodies near $\sqrt2B$? Corollary~\ref{cor:E} excludes H\"older moduli with moderate constants, but not this one. \emph{Answer:} no, if the class contains the centrally symmetric bodies $K_\eps$ of \cite[Theorem~3]{Iv2} for $N=4$ and $p=1$, whose radial functions are holomorphic in a fixed strip and tend to $\sqrt2$ as $\eps\to0$, and their images under the rotation by $\pi/2$: each $K_\eps$ is different from its image and has the same tangent chords. For smaller classes the question is open.
 \end{enumerate}
 
 \subsection*{Acknowledgment}

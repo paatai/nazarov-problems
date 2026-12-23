@@ -51,3 +51,39 @@ By instruction of the coordinator (03:57 PT), after both paper audits were close
 
 - A1, `optional_all_dimensions.diff`: purely atomic solutions of Π²K = cK in all dimensions are linear images of products of segments and planar bodies. Its author asks for a second check; there is none yet.
 - A2, `optional.diff`: Theorem 3 contains the theorem of de Bruijn and Erdős for the real projective plane. No second check either, and not needed.
+
+## Note of 22 December 2026, 19:39 PT: three status sentences
+
+1. `main.tex`, line 148
+   - Old:
+```
+… $d=3$ a proof of this inequality is given in the unrefereed preprint \cite{CFLXX26}, which we have not checked.
+```
+   - New:
+```
+… $d=3$ a proof of this inequality and of its case of equality is given in the unrefereed preprint \cite{CFLXX26}; two readers of this project have checked this proof and found no gap.
+```
+2. `main.tex`, line 164
+   - Old:
+```
+… bodies close to an ellipsoid (Theorem~\ref{thm:near}). The two inequalities for …
+```
+   - New:
+```
+… bodies close to an ellipsoid (Theorem~\ref{thm:near}). (Note added on 22 December 2026: moreover, every solution close to a prism whose base is not a parallelogram is a prism \cite{N108}.) The two inequalities for …
+```
+3. `main.tex`, line 164
+   - Old:
+```
+… only among polytopes, among bodies of revolution and near the ball; if the proof in …
+```
+   - New:
+```
+… only among polytopes, among bodies of revolution, near the ball and near certain direct sums of solutions \cite{N108}; if the proof in …
+```
+4. `main.tex`, line 746 (inserted)
+```
+\bibitem[N108]{N108} Curated by Paata Ivanisvili, \emph{Fixed points of the projection body operator}, problem sheet N108 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `29528d3e2985adc932196e62f7c1efef`, `main.pdf` md5 `59339a801baa1ca90f7eb4bc73be3eae`, 17 pages.

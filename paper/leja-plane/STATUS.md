@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 19:35 PT: a note on question (c).** Section 1.5, question (c): the bound is proved for sets whose outer boundary is uniformly perfect and whose equilibrium measure is doubling on it, for example the square, all other Jordan polygons and the bent segments in (a) (`paper/leja-doubling`). In general the question is open. New reference [10]; the later references have moved by one. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `79d6bd5cac69361be76268524a0f51fe`, `main.pdf` md5 `e597bcbacd65f3cf875361d03a9afbf6`, 15 pages. The text before (commit 807d3bcb): `main.tex` md5 `5bd2263e3be08b1728266aa3595c13e1`, `main.pdf` md5 `e9f4dbe21f4fa5c25fcd41ed5b4bd428`. Other md5 sums and page numbers in this file are older.
+
 # STATUS — paper/leja-plane
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)

@@ -1,5 +1,12 @@
 Curated by Paata Ivanisvili
 
+## Revision 2 (19:35 PT, 22 December 2026): the credit for the tail also in the abstract; the paper stays FINAL
+
+The abstract and the sentence after the theorem in Section 1.2 now say that the tail Ce^(−cR⁴) was first obtained by Z. He (2026). In Section 1.5, item (3), "a function of 𝒵 alone" is made precise: a translation-equivariant function of 𝒵 alone.
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors.
+`main.tex` md5 `474bf9e1d67bd344625d0704d07e4c4b`, `main.pdf` md5 `534c54bf255edf019ef45ceaf11f408a`, 17 pages.
+The text before (commit 807d3bcb): `main.tex` md5 `79b7248be74196973689e1322882e1d5`, `main.pdf` md5 `0f0a926c61de27fc75bb5dfb75ef814f`. The record of that text follows.
+
 # STATUS: paper/gef-zeros-weakly-correlated-lattice
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied); revision 1 of 22 December 2026 changes credits only

@@ -1,3 +1,10 @@
+## Version 2.1, revision 2 (19:35 PT, 22 December 2026): reference to the second part; the paper stays FINAL
+
+A dated note at the end of Section 1.5 quotes Corollaries 1.4 and 1.6 and Theorem 1.7 of `paper/turan-small-sets-2`, and Section 12 refers to this note. New reference [Iv2].
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `921bae86ee26ea1e8b81941691963b28`, `main.pdf` md5 `893f2b073d03479c2d50cabf6881aaae`, 31 pages.
+The text before (commit 807d3bcb): `main.tex` md5 `0d0c11ace74842da191b2562fb5d3b04`, `main.pdf` md5 `be419d2ae48021ebe49781c8c33c2a95`. The record of that text follows.
+
 ## Version 2.1, revision 1 (01:53 PT, 22 December 2026): corrections after an independent reading of Section 10.2; the paper stays FINAL
 
 **The printed Section 10.2 has been read line by line by an independent reader: correct, no mathematical error** (`READING_10_2.md`). Four small corrections were required and are applied: x > 0 in Proposition 10.3; in its proof, a component with d_i ≤ η|G_i| is not a single point; one phrase in the abstract; the wording of item (4) in Section 12. Eight clarifications suggested by the reader are applied, too. The reader has confirmed the corrected text; the last wording of two of the clarifications follows this confirmation. No theorem, constant or number changed.

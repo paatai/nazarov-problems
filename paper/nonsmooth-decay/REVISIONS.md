@@ -421,3 +421,22 @@ sentences said that it "remains open"; exactly three lines of main.tex differ fr
 - l. 78 (introduction, last sentence of the paragraph after the Question): "was open when this paper was written; it has been answered since, for solutions that are small in L^∞ (see the note in Section 13)".
 - l. 943 (Section 13, "The bilinear model"): "was open when this paper was written", followed by a dated note with the result (no proof; "will be given elsewhere").
 No statement, proof, number or reference of the paper changed. main.tex 1022 lines, md5 fdf7830ba68a5b15a0de5c152cba0ced; main.pdf 25 pages, md5 8c54bcec0fcc895709c6bc59522e6a34; three runs, clean log, auxiliary files removed.
+
+## Revision 2.4 (19:35 PT, 22 December 2026): one reference
+
+1. `main.tex`, line 943
+   - Old:
+```
+… $\sup_t\|x(t)\|<1/(2\|B\|)$ is in $H^1((0,\infty);\HH)$. The proof will be given elsewhere (problem N180 of this collection). Solutions of the bilinear …
+```
+   - New:
+```
+… $\sup_t\|x(t)\|<1/(2\|B\|)$ is in $H^1((0,\infty);\HH)$. The proof is in the companion paper \cite[Theorem~1 and Corollary~1.1(b)]{Iv3}. Solutions of the bilinear …
+```
+2. `main.tex`, line 981 (inserted)
+```
+\bibitem{Iv3}
+Curated by Paata Ivanisvili, \emph{Bounded solutions of a degenerate evolution equation outside the $H^1$ stable manifold}, companion preprint, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `37c978a2081da99a2725cd62a23cbff2`, `main.pdf` md5 `31173d208f8f9c9fad2778a70b1a3556`, 25 pages.

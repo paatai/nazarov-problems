@@ -29,3 +29,21 @@ A1 = `AUDIT_paper_1.md` (findings 1–8, `code_audit1/fixes.diff`), A2 = `AUDIT_
 
 - `paper/leja-complex` (revision 3.5): dated note on the results of this paper; two sentences that called now settled questions open are replaced (Remark 8.9(1), (2)); pointers at Remark 6.1 and at Problems 10.3–10.5. See `REVISIONS.md` there.
 - Sheet N162: link to this paper.
+
+## Note of 22 December 2026, 19:35 PT: a note on question (c)
+
+1. `main.tex`, line 161
+   - Old:
+```
+(c) A bound $\Lambda_n\le\exp(C\log^Cn)$ under (H).
+```
+   - New:
+```
+(c) A bound $\Lambda_n\le\exp(C\log^Cn)$ under (H). (Note added on 22 December 2026: this bound is proved in \cite{PD} for all $\tau$-Leja sequences on the outer boundary of $K$ if this boundary is uniformly perfect and the equilibrium measure of $K$ is doubling on it. This includes the boundary of a square, all other Jordan polygons and the bent segments in (a). In general the question is open.)
+```
+2. `main.tex`, line 692 (inserted)
+```
+\bibitem{PD} Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points on polygons and on sets with doubling equilibrium measure}, companion preprint, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `79d6bd5cac69361be76268524a0f51fe`, `main.pdf` md5 `e597bcbacd65f3cf875361d03a9afbf6`, 15 pages.

@@ -135,9 +135,9 @@ Such solutions were given before by Koide in an unrefereed preprint \cite{Ko} of
 
 \emph{Complex measures.} Two parts of Theorem~\ref{thm:structure} were known. First, let $\nu$ be a complex measure on $\R$ with singular part $\nu_s$. By a theorem of Jones and Poltoratski \cite[Theorem~1.1]{JP}, the restriction of $\nu_s$ to a Borel set $\Sigma$ is discrete if the conjugate Poisson integral of $\nu$ is $o(P_\nu)$ on the vertical line over $\nu_s$-almost every point of $\Sigma$, $P_\nu$ being the Poisson integral. Over a point with $C_*\nu<\infty$ the conjugate Poisson integral is bounded, since it is a mean of the numbers $C_r\nu$, while $|P_\nu|\to\infty$ over $\nu_s$-almost every point. So for measures on a line Theorem~\ref{thm:structure}(a) follows from \cite{JP} on the set $\{C_*\nu<\infty\}$; in particular, a solution without atoms on a line is absolutely continuous with respect to length, see also the remark at the end of \cite{MPV}. There is a similar theorem on the restriction of a positive measure in the plane to a $C^1$ curve \cite[Theorem~1.4]{JP}, and according to \cite[Section~4.1]{JP} the positivity is not crucial. Second, if $C_*\nu<\infty$ and the upper linear density is finite $|\nu|$-almost everywhere, then a theorem of Nazarov, Treil and Volberg \cite[Theorems~2 and~3]{NTV2}, applied near a Lebesgue point of $d\nu/d|\nu|$, bounds the Cauchy operator on $L^2$ of a set of positive $|\nu|$-measure; with the formula of Melnikov and Verdera \cite{MV} and L\'eger's theorem \cite{Le} one obtains the rectifiability of the part of positive density. What is new in Theorem~\ref{thm:structure} concerns the points of infinite density of complex measures that are not carried by countably many $C^1$ curves.
 
-\emph{The solutions on the line.} Functions of the form $\exp(\frac12\int_E\frac{dt}{t-z})$ are the standard reflectionless Herglotz functions of spectral theory; see for instance \cite{PR}. Theorem~\ref{thm:sets}(a) is an elementary consequence. In \cite[Theorem~5.4]{MPV} positive solutions on $E\subset\R$ are obtained from the harmonic measure of $\C\setminus E$ if this measure is absolutely continuous. Without this hypothesis the principal value of the harmonic measure vanishes almost everywhere on $E$ with respect to length \cite[Theorem~1.1]{NVY}. This weaker condition is common in spectral theory. Positive measures that satisfy it can have a singular continuous part \cite[Theorem~1.1]{Li}; by Theorem~\ref{thm:main}, solutions cannot.
+\emph{The solutions on the line.} Functions of the form $\exp(\frac12\int_E\frac{dt}{t-z})$ are the standard reflectionless Herglotz functions of spectral theory; see for instance \cite{PR}. Theorem~\ref{thm:sets}(a) is an elementary consequence. In \cite[Theorem~5.4]{MPV} positive solutions on $E\subset\R$ are obtained from the harmonic measure of $\C\setminus E$ if this measure is absolutely continuous. Without this hypothesis the principal value of the harmonic measure vanishes almost everywhere on $E$ with respect to length \cite[Theorem~1.1]{NVY}. This weaker condition is common in spectral theory. Positive measures that satisfy it can have a singular continuous part \cite[Theorem~1.1]{Li}; by Theorem~\ref{thm:main}, solutions cannot. For bounded sets $E\subset\R$ of positive length the existence of non-zero complex solutions without atoms was known. For $1<p<2$ the functions $g\in L^p(E)$ with $C(g\,dx)=0$ almost everywhere on $E$ form the null space of the finite Hilbert transform on $L^p(E)$. Its dimension is $m$ if $E$ is a union of $m$ disjoint intervals (Widom \cite{Wi}, as quoted in \cite{Cl}), and it is infinite if $E$ is not a finite union of intervals up to a null set (Clancey \cite[Theorem~1]{Cl}).
 
-As far as we know, Theorem~\ref{thm:structure}(a) in the generality stated, Theorem~\ref{thm:main} and Theorem~\ref{thm:sets}(b), (c) are new.
+As far as we know, Theorem~\ref{thm:structure}(a) in the generality stated, Theorem~\ref{thm:main} and Theorem~\ref{thm:sets}(b), (c) are new; for subsets of a line, (c) was known by the results quoted above.
 
 \subsection{The idea of the proof of Theorem~\ref{thm:structure}(a)}
 Suppose that the statement is false. We blow up at a point at which the density is infinite and $f=d\nu/d|\nu|$ is approximately continuous, and normalize. So we may assume that $\mu=|\nu|$ has mass and density of order $1$ in the unit disc, that $f$ is close to $1$ in the mean, and that $|C_r\nu(x)|\le\eps(1+\mu(B(x,r))/r)$ for $r\le20$ and all $x$ in a set $F$ of almost full measure whose points are not atoms and have infinite density. For a large constant $\Lambda$ let $\ell(y)$ be the largest radius at which the density at $y\in F$ is $\Lambda$. We truncate the Cauchy kernel at $\Phi(x)$, where $\Phi$ is a function with small Lipschitz constant $\delta$ and is comparable with $\ell$ at most points. The truncated operator $T$ has three properties.
@@ -698,6 +698,8 @@ Let $E\subset\R$ be a bounded Borel set of positive length, let $\Psi=2\sinh(b/2
 \subsection*{Open questions}
 We do not have a description of the weights $g$ for a given countably $1$-rectifiable set $E$ when $E$ is not contained in a line; Theorem~\ref{thm:criterion} only reformulates the condition. We also do not know which rectifiable sets carry positive solutions. By Theorem~\ref{thm:criterion}, for a positive solution $g\,\cH|_E$ the approximate limit $q$ of $(\cC\nu)^2$ satisfies $q(x)\tau(x)^2<0$ at almost every $x\in E$. If $(\cC\nu)^2$ is a rational function, then $E$ is contained, up to a set of length zero, in trajectories of a quadratic differential \cite{MFR}; for sets like those in Corollary~\ref{cor:critical} the function $(\cC\nu)^2$ is not holomorphic near $E$.
 
+\emph{Note added on 22 December 2026.} Partial answers are now in \cite{N054}. Let $E$ be a countably $1$-rectifiable Borel set with $\cH(E)<\infty$ and let $g\in L^1(\cH|_E)$. Then $C(g\,\cH|_E)=0$ almost everywhere on $E$ if and only if $g\,\cH|_E$ is a limit, in total variation, of explicit algebraic solutions without atoms on finite unions $\gamma^n$ of $C^1$ arcs with $\cH(E\,\triangle\,\gamma^n)\to0$. This is an approximation theorem and gives no parametrization of the weights; a parametrization is known only on a line and on a Lipschitz graph. In the space of non-empty compact sets with the Hausdorff metric, the sets that carry a non-zero positive solution without atoms form an analytic family that is not a Borel set. So these sets cannot be described by a condition that is built by countably many operations.
+
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
@@ -705,6 +707,9 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem{AFP}
 L.~Ambrosio, N.~Fusco and D.~Pallara, \emph{Functions of Bounded Variation and Free Discontinuity Problems}, Oxford Mathematical Monographs, Oxford University Press, Oxford, 2000.
+
+\bibitem{Cl}
+K.~F.~Clancey, \emph{On finite Hilbert transforms}, Trans. Amer. Math. Soc. \textbf{212} (1975), 347--354.
 
 \bibitem{CMM}
 R.~R.~Coifman, A.~McIntosh and Y.~Meyer, \emph{L'int\'egrale de Cauchy d\'efinit un op\'erateur born\'e sur $L^2$ pour les courbes lipschitziennes}, Ann. of Math. (2) \textbf{116} (1982), no.~2, 361--387.
@@ -754,6 +759,9 @@ M.~Melnikov, A.~Poltoratski and A.~Volberg, \emph{Uniqueness theorems for Cauchy
 \bibitem{MV}
 M.~S.~Melnikov and J.~Verdera, \emph{A geometric proof of the $L^2$ boundedness of the Cauchy integral on Lipschitz graphs}, Internat. Math. Res. Notices 1995, no.~7, 325--331.
 
+\bibitem{N054}
+Curated by Paata Ivanisvili, \emph{Measures in $\C$ whose principal-value Cauchy transform vanishes a.e.\ on the measure}, problem sheet N054 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
 \bibitem{NTV1}
 F.~Nazarov, S.~Treil and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math. \textbf{190} (2003), no.~2, 151--239.
 
@@ -792,6 +800,9 @@ A.~V\'azquez Velasco, \emph{A noncritical reflectionless probability whose exact
 
 \bibitem{Vo}
 A.~Volberg, \emph{Calder\'on--Zygmund Capacities and Operators on Nonhomogeneous Spaces}, CBMS Regional Conference Series in Mathematics \textbf{100}, Amer. Math. Soc., Providence, RI, 2003.
+
+\bibitem{Wi}
+H.~Widom, \emph{Singular integral equations in $L_p$}, Trans. Amer. Math. Soc. \textbf{97} (1960), no.~1, 131--160.
 
 \end{thebibliography}
 

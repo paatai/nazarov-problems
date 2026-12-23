@@ -48,7 +48,7 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 ## Changes elsewhere
 **Done at the merge: sheet N130.** Sentence with the link; the words on C = 4π² in "Still open" are removed, because the paper settles this value.
 
-**Not done, for the coordinator** (all old statements stay true, but they are no longer the best known):
+**Done on 22 December 2026, 19:35 PT** (sheet N134 before; all old statements stay true, but they were no longer the best known). The list as it was written at the merge:
 1. `problems.yaml`, N130, last words of `our_status`: "and the value C = 4π² with one tail condition" is no longer open.
 2. **Sheet N134** (md5 220b500331140acfda948ba12517d050): line 243, "the best constant in (1), which lies in [π,32]" is no longer open. The best constant is π², and C = π² is admissible (Corollary 4(ii)). Line 71: every admissible constant is at least π² (Corollary 4(iv)). For one interval, (6) with q = 1, the best constant is π² as well (Corollary 4(iii)).
 3. **`paper/semi-one-sided`**, version 3 (`main.tex`, lines 109, 128, 438, 967) and the draft of version 4 (`main_v4.tex` md5 8851d1101d89e3d1a9410813d02a705a, lines 113, 132, 481, 1225): the best constants in Theorem A and in Theorem F for q = 1 are both π², and they are admissible; the constants for Problem Q are at least π². The version that becomes final should say this and cite the present paper. The numbers that the present paper quotes from there (Propositions 1.1, 4.3, 9.5) are unchanged in the draft of version 4 according to its status file. The sentence "The exact values were posed there as an open problem" stays true for version 3.

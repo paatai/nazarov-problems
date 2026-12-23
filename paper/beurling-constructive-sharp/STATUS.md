@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 19:39 PT: a note on the sharp rate.** Section "What stays open": the sheet N148 has a second lower bound for two degrees (Theorem 4) and bounds from both sides for the largest level sets in the Bernstein classes (Theorem 5); the dated note states them. In general the sharp rate is still not known up to a factor. New reference [N148]; the numbers of the later references have moved by one. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. `main.tex` md5 `3a6ac161f04963ab0a54b37be4647cef`, `main.pdf` md5 `564cad207549c0fddca1442114a454b4`, 15 pages. The text before (commit 807d3bcb): `main.tex` md5 `d080c3450ea786f2d77b48be3553d19c`, `main.pdf` md5 `54842e9c74071fdee2b3285619b1a529`. Other md5 sums and page numbers in this file are older.
+
 # Beurling's quasianalyticity theorem for Bernstein classes: a constructive proof and quantitative forms
 
 - Pages: 15

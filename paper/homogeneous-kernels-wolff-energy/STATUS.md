@@ -84,6 +84,6 @@ No proof of this paper depends on these quotations.
 ## Notes
 
 - The merge was done by the second paper auditor, who is also the author of the blind reconstruction of the target.
-- Outdated sentence in another final paper: `paper/riesz-square-function/main.tex`, Section 1.8, calls "the intermediate problem of [JN16, p. 3]" open for the pairs that are left. It is solved here for all non-integer s.
+- Outdated sentence in another final paper: `paper/riesz-square-function/main.tex`, Section 1.8, calls "the intermediate problem of [JN16, p. 3]" open for the pairs that are left. It is solved here for all non-integer s. *(Done on 22 December 2026, 19:35 PT: dated note in the paper.)*
 - Sources: Theorem 1.1 and the quotation of [JN16], [JNT18, Theorems 1.3, 3.1], [JNRT20, Theorem 1.1], [JN19, Theorem A.1], [CP16, Theorem 1.1], [CMPT12], [CPT16, Theorem 1.1], [DT26, Theorem 1.2], [ENV14, Section 22] were read at the source by at least one auditor or at the merge. Not accessible: [MPV05], [Mat95], [Ste70], [Dav91] (standard statements). Bibliographic data: compared with Crossref by both auditors.
 - Searches of 22 December 2026 (target report, hostile audit, blind reconstruction, both paper audits): no earlier work on the class of all homogeneous kernels for 1 < s < d−1.

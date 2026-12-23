@@ -138,7 +138,7 @@ If these conditions hold, then $V_+(x)=\pi g(x)\nn$ and $V_-(x)=-\pi g(x)\nn$ fo
 At every point $x$ at which $\mu$ has an approximate tangent line with density $g(x)$ and the limits $V_\pm(x)$ exist, one has $V_+(x)-V_-(x)=2\pi g(x)\nn$ (see \eqref{eq:blowup}). Hence $V_+=-V_-$ is the conjunction of two conditions: the tangential components of $V_\pm$ vanish (equilibrium), and the derivatives of $U$ in the two directions that point away from the tangent line are equal. The second condition is the $S$-property of Stahl \cite{St} and of Gonchar and Rakhmanov \cite{GR}. It is not sufficient: for the length measure on $[0,1]$ both outer normal derivatives are $\pi$ at every point of $(0,1)$, but $C(\mu)(x)=\log(x/(1-x))$. Given Theorem~\ref{thm:struct}, the equivalence in Theorem~\ref{thm:grad} is a pointwise reformulation. Its content is that there are no solutions outside the rectifiable measures. For critical measures, which live on finitely many analytic arcs, both conditions are contained in \cite[Lemma~5.14]{MFR}.
 
 \subsection{Complex measures}\label{ss:complex}
-We do not know whether Theorem~\ref{thm:struct} holds for all complex measures without atoms. It holds if the upper linear density is finite.
+When this paper was written, we did not know whether Theorem~\ref{thm:struct} holds for all complex measures without atoms; here we show that it holds if the upper linear density is finite. (\emph{Note added on 22 December 2026:} it holds for all of them \cite[Theorem~1]{PVS}.)
 
 \begin{theorem}\label{thm:structC}
 Let $\nu$ be a finite complex Borel measure on $\C$ such that $C(\nu)(z)$ exists for $|\nu|$-almost every $z$ and $C(\nu)$ takes only countably many values $|\nu|$-almost everywhere. If $\limsup_{r\to0}|\nu|(B(z,r))/r<\infty$ for $|\nu|$-almost every $z$, then there are rectifiable curves $\Gamma_i$ and functions $0\le g_i\in L^1(\cH|_{\Gamma_i})$ such that $|\nu|=\sum_ig_i\,\cH|_{\Gamma_i}$.
@@ -768,7 +768,7 @@ Let $\nu\ge0$ be as in (d). By \cite[Lemma~5.5]{MFR} the support of $\nu$ is a u
 \emph{The quantitative form.} Let $\nu$ be a positive measure with a smooth density, supported in a fixed disc and with a fixed mass. By \eqref{eq:quant}, the Cauchy transform of $\nu$ can be small on a set of fixed $\nu$-measure only if it is very large on some other part of the support of $\nu$.
 
 \subsection{Complex solutions}
-By Corollary~\ref{cor:main}, every complex solution is carried by a set of $\sigma$-finite length. We do not know whether every complex solution without atoms is carried by countably many rectifiable curves. By Theorem~\ref{thm:structC} this is so if its upper linear density is finite almost everywhere. For positive measures the density condition follows from Theorem~\ref{thm:tolsa}, which is a theorem on positive measures.
+By Corollary~\ref{cor:main}, every complex solution is carried by a set of $\sigma$-finite length. By Theorem~\ref{thm:structC} every complex solution without atoms is carried by countably many rectifiable curves if its upper linear density is finite almost everywhere. (\emph{Note added on 22 December 2026:} the condition on the density, which we could not remove in this paper, is not needed \cite[Corollary~1.1(a)]{PVS}.) For positive measures the density condition follows from Theorem~\ref{thm:tolsa}, which is a theorem on positive measures.
 
 \subsection{Positive measures on rectifiable sets}
 Theorem~\ref{thm:grad} reduces the description of the positive measures without atoms that satisfy $C(\mu)=0$ $\mu$-almost everywhere to a question on rectifiable sets: which sets $E$ and weights $g$ satisfy condition (b)? If $C_*\mu$ is locally $\mu$-integrable off a finite set, then Theorem~\ref{thm:finite} and \cite[Section~5]{MFR} describe the possible measures. For positive solutions with finite logarithmic energy see also the conjecture in \cite{MFR} and the preprint \cite{Ko} quoted in the introduction. On the real line there is an elementary description. Let $\mu\ne0$ be a positive measure on $\R$ without atoms, and let $H(z)=\int(t-z)^{-1}\,d\mu(t)$ for $\im z>0$. For almost every $x\in\R$ the boundary value $H(x+i0)$ exists and is equal to $-C(\mu)(x)+i\pi g(x)$, where $g$ is the density of the absolutely continuous part of $\mu$. If $C(\mu)=0$ $\mu$-almost everywhere, then $\mu$ is absolutely continuous, by Theorem~\ref{thm:struct} or by the last remark in \cite[Section~5]{MPV}. So $C(\mu)=0$ $\mu$-almost everywhere if and only if $\mu$ is absolutely continuous and $\arg H(x+i0)\in\{0,\pi/2,\pi\}$ for almost every $x\in\R$. The function $\arg H(x+i0)$ determines $\mu$ up to a constant factor. Many examples are given in \cite[Section~5]{MPV}. We do not have an intrinsic description of the sets and weights in the general case.
@@ -822,6 +822,9 @@ B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund op
 
 \bibitem{JN2}
 B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators~II: Wolff potentials and rectifiability}, J. Eur. Math. Soc. (JEMS) \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329 (numbering as in the arXiv version).
+
+\bibitem{PVS}
+Curated by Paata Ivanisvili, \emph{The structure of complex measures with vanishing principal-value Cauchy transform}, companion preprint, 2026.
 
 \bibitem{JP}
 P.~W.~Jones and A.~G.~Poltoratski, \emph{Asymptotic growth of Cauchy transforms}, Ann. Acad. Sci. Fenn. Math. \textbf{29} (2004), no.~1, 99--120.

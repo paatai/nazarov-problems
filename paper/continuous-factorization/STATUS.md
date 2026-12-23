@@ -1,5 +1,12 @@
 Curated by Paata Ivanisvili
 
+## Version 1.4 (19:35 PT, 22 December 2026): two credits and exact references; the paper stays FINAL
+
+Section 1.3 now names Theorem 1.5 of L. Gerolla, M. Hairer and X.-M. Li, Nonlinearity 39 (2026), no. 11, Paper No. 115016 (arXiv:2407.13215): the factorization with a polynomial rate for σ < 1 − 1/κ, for noise that is white in time with a spatial covariance of exact order |x|^(−κ), 2 < κ < d, and small β. For κ > 4 these rates cover a part of the range 3/4 ≤ σ < 1; the paragraph "What is new" says so. The covariances of the present paper have compact support, so the statements of the paper are not contained in that theorem. The notes in Section 7 now cite `paper/coloured-noise-factorization`, Theorems 3 and 4, in place of the problem sheet. Two new references. The text was prepared by the paper audits of `paper/coloured-noise-factorization` (`patches_elsewhere/` there).
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `5818b74034e7e7122e2d0110cedb529a`, `main.pdf` md5 `cc3a56a56a3e5659ff1576a9c592ef9e`, 12 pages.
+The text before (commit 807d3bcb): `main.tex` md5 `4b742d05d1cfae74d302b3421038d34f`, `main.pdf` md5 `90c2963a7ce110d149b58afdc0d71403`. The record of that text follows.
+
 ## Version 1.3 (04:17 PT, 22 December 2026): fields correlated in time; the paper stays FINAL
 
 The last sentence of the abstract, the last sentence of Section 1.3 and the first paragraph of Section 7 no longer say that the three further cases are untouched. New: a dated note after Problem 7.1 (fields correlated in time: theorem for Gaussian fields and small β, drift m, tilted form, the two non-Gaussian classes, what stays open). The note after Problem 7.3 now says that the L¹ form is false for β between the two thresholds. The bibliography is unchanged ([N215] was already there).

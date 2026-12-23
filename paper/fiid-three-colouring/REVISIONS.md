@@ -2,6 +2,25 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/fiid-three-colouring
 
+## Note of 22 December 2026, 19:35 PT: a note on question (2)
+
+1. `main.tex`, line 137
+   - Old:
+```
+… values is right for $7\le d\le12$? One can let the …
+```
+   - New:
+```
+… values is right for $7\le d\le12$? (\emph{Note added on 22 December 2026:} for $d=7$ and $d=10$ it is the smaller one, that is, $\chif(T_7)=4$ and $\chif(T_{10})=5$, and both chromatic numbers in Corollary~\ref{c:free} are $5$ for $n=5$ \cite[Theorem~1.1 and Corollary~1.2]{TP}. For the other four values of $d$ the question is open.) One can let the …
+```
+2. `main.tex`, line 568 (inserted)
+```
+\bibitem{TP}
+Curated by Paata Ivanisvili, \emph{Factor of i.i.d.\ colourings of the regular trees of degree $7$ and $10$}, companion preprint, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `01922547d2cfa688465cb4c5458adf32`, `main.pdf` md5 `b062852e06ae65caee29590e98e54318`, 13 pages.
+
 ## Final version (00:40 PT, 22 December 2026)
 
 Audited version: `main.tex` 8fd20217b7ea4d0ccdc6e99b76ad5ce5, 12 pages. Final version: `main.tex` 04aaae7dd6634bfa250ea3216bee0326, 13 pages. "A1" is `AUDIT_paper_1.md`, "A2" is `AUDIT_paper_2.md`. The numbering of statements and equations is unchanged. The numbers of the references have changed, because two references were added.

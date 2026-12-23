@@ -1,3 +1,5 @@
+**22 December 2026, 19:35 PT: outdated status sentences corrected.** Notes in Section 1.3 and in Section 9, question (1): the upper tail holds at the natural speed L^m in every dimension m ≥ 2 (`paper/nodal-upper-tail-every-dimension`, Theorem 1.2). New reference [Iva26]. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. `main.tex` md5 `e8ade4b57208d07b1de1c76f5e08a3a4`, `main.pdf` md5 `39e3695fda38cd3a54c37618b966b216`, 23 pages. The text before (commit 807d3bcb): `main.tex` md5 `674249bff5cf9c809d5fb765f5cbcbfc`, `main.pdf` md5 `749760d53916d8c10bea43907d3c8f7e`. Other md5 sums and page numbers in this file are older.
+
 # Status — paper/nodal-upper-tail-ensembles
 
 - **Title:** "Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles".

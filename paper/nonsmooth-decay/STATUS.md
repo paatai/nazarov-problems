@@ -180,7 +180,7 @@
   3. Not adopted, as the brief excludes them as new mathematical claims; neither is claimed in the paper:
      - audit 4 O1, one C^1 G with arbitrarily small non-Lipschitz solutions;
      - audit 4 O2, W^{2,p}_loc in Remark 12.9(a).
-- Status: **FINAL — Revision 2.1 (25 pages)**, confirmed by paper audits 3 and 4 on 2026-12-21
+- Status (the current text is Revision 2.4, see the last entry of the log): **FINAL — Revision 2.1 (25 pages)**, confirmed by paper audits 3 and 4 on 2026-12-21
   (Revision 2 passed both paper audits with fixes, all applied in Revision 2.1; Revision 1, 19 pages, was FINAL on 2026-12-06 13:32 PT
   after both paper audits passed; see the Audits list.)
 
@@ -238,3 +238,5 @@
 - 2026-12-21 21:27 PT: **Revision 2.3 (status of the question of the source only).** The question of [NZ, Section 5] for the bilinear model has been answered since, for solutions that are small in L^∞
   (`targets/bounded-not-h1/AUDIT.md`). The three sentences of the paper that called it open (l. 44, 78, 943) now say so, with a dated note in Section 13; the "Scope" and "Not claimed" entries above describe the paper itself and stay
   correct, except that the question is no longer open. No statement or proof changed. main.tex md5 fdf7830b…, main.pdf 25 pages, md5 8c54bcec…; clean log. The paper stays FINAL.
+- 2026-12-22 19:35 PT: **Revision 2.4 (one reference for a sentence on the status of the question).** In Section 13 the words "The proof will be given elsewhere (problem N180 of this collection)" are replaced by a reference to the companion paper `paper/bounded-not-h1`, Theorem 1 and Corollary 1.1(b). New reference [Iv3]. No statement or proof changed; the new sentence was not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+  `main.tex` md5 `37c978a2081da99a2725cd62a23cbff2`, `main.pdf` md5 `31173d208f8f9c9fad2778a70b1a3556`, 25 pages. The text before (commit 807d3bcb): `main.tex` md5 `fdf7830ba68a5b15a0de5c152cba0ced`, `main.pdf` md5 `8c54bcec0fcc895709c6bc59522e6a34`. The paper stays FINAL.

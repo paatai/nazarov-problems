@@ -1,6 +1,10 @@
 # Status — paper/one-sided-morgan-distribution
 
-**REVISION 1 of version 1, written 2026-12-10, awaiting the confirmation round.** Version 1 passed two independent paper audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`), both PASS WITH FIXES with no theorem changed. Revision 1 applies all required fixes of both audits, merged where they overlap, following the coordinator's rulings. It also applies most of the optional suggestions (R4).
+**Status: FINAL.** Revision 2 (9 December 2026) was confirmed by both paper auditors; see "Revision 2" below.
+
+**22 December 2026, 19:35 PT: a note on the best constant.** Section 9, item "Constants": every constant with the property in (a) is at least 4π², and 4π² is the best constant if one of the two conditions is replaced by a condition on the L² tail (`paper/distributional-uncertainty-tail`, Corollary 4(i), (iv)). The statement of Section 1 that every admissible constant exceeds 2π stays true. The acknowledgment is the current standard sentence. New reference [SOU]. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. `main.tex` md5 `013dfbcbf096ae40d37410e358c513a6`, `main.pdf` md5 `c6ff06c8403c1f4167d198107d8fd0e3`, 20 pages. The text before (commit 807d3bcb): `main.tex` md5 `bfd7969f88fe8d3f71aaca20f9e0b388`, `main.pdf` md5 `0fc7e21a81e114004f6b5b6580180c04`. Other md5 sums in this file are older.
+
+*Record of revision 1:* **revision 1 of version 1, written 2026-12-10; the confirmation round mentioned below is finished.** Version 1 passed two independent paper audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`), both PASS WITH FIXES with no theorem changed. Revision 1 applies all required fixes of both audits, merged where they overlap, following the coordinator's rulings. It also applies most of the optional suggestions (R4).
 
 ## Revision 1
 

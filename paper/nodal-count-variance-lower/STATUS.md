@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 19:35 PT: a note on open questions (3) and (4).** A dated note after question (4) in Section 1.5: the quotient R⁻³ Var N(R; F_a) has a finite limit, and under the hypothesis of Theorem 6(a) the limit is positive and the count is asymptotically normal (`paper/nodal-variance-stationary`, Corollary 6). New reference [13]; the later references have moved by one. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `e8d924bd7191f164062c62b275a4846b`, `main.pdf` md5 `b14433121b1c5faa2e8657da365a8b2d`, 21 pages. The text before (commit 807d3bcb): `main.tex` md5 `44aec3703c3846aab39f7dd8218ed8f2`, `main.pdf` md5 `1f08940d1b95b27e12248f5bf81bc08b`. Other md5 sums and page numbers in this file are older.
+
 # STATUS — paper/nodal-count-variance-lower
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)

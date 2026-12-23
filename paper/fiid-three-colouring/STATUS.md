@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 19:35 PT: a note on question (2).** Section 1.5, question (2): for d = 7 and d = 10 the smaller value is right, χ_FIID(T₇) = 4 and χ_FIID(T₁₀) = 5 (`paper/fiid-two-phase-colourings`, Theorem 1.1 and Corollary 1.2). The other four values of d are open. New reference [13]; the later references have moved by one. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `01922547d2cfa688465cb4c5458adf32`, `main.pdf` md5 `b062852e06ae65caee29590e98e54318`, 13 pages. The text before (commit 807d3bcb): `main.tex` md5 `04aaae7dd6634bfa250ea3216bee0326`, `main.pdf` md5 `8efa1ef9d3da751edddadbb0c78fe617`. Other md5 sums and page numbers in this file are older.
+
 # STATUS: paper/fiid-three-colouring
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)

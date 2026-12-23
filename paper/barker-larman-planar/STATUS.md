@@ -1,3 +1,10 @@
+## Version 1.4 (19:35 PT, 22 December 2026): two open problems of Section 8 are answered; the paper stays FINAL
+
+Items (1) and (6) of Section 8 now have answers that follow from `paper/barker-larman-counterexample`, Theorem 3: there are different bodies with real-analytic boundaries and equal tangent chords near every disc of radius ≥ 1, and there is no stability estimate in classes that contain these bodies near √2·B. Version line changed. No new reference.
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `8ad1e0d37737f441b01a6869fa586c8f`, `main.pdf` md5 `b6359ea2c85320c43063b4e8d565166b`, 15 pages.
+The text before (commit 807d3bcb): `main.tex` md5 `d1c136c4618aa0715fd1e4622f1a1cc9`, `main.pdf` md5 `80e194fc7f2c6fec6aa5e38faf708b61`. The record of that text follows.
+
 ## Version 1.3 (17:15 PT, 22 December 2026): credits added; the paper stays FINAL
 
 Section 1.2 has a new item on inner bodies other than a disc (Conjecture 2 of Barker and Larman fails there, A. Vázquez Velasco), and Section 1.5 says that the equality of the rotation numbers and the parity of their denominator were proved by A. Kravatskiy 16 hours before our proof. Four references added. Sources: A. Vázquez Velasco (17 and 18 December 2026) and A. Kravatskiy (7 December 2026, 21:03 PT); all texts are public drafts, not refereed. Checked by us: only the planar example with two ellipses, by hand and numerically.

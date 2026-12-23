@@ -78,7 +78,7 @@ The first diff applies after `code_audit1/fixes.diff`, the second one after `cod
 - Boldrighini–Minlos–Pellegrinotti 2002: only the abstract is known; the paper says so.
 - [Sh26] (Theorems 1.3 and 1.5) and [Che24] (Theorems 2.4 and 2.5) are unrefereed preprints; their statements were read, their proofs were not checked. The paper only reports what they state.
 
-## Corrections elsewhere (tested on copies, not applied)
+## Corrections elsewhere (tested on copies; both applied on 22 December 2026, 19:35 PT)
 
 Both files are in `patches_elsewhere/`, for `patch -p1` in the folder of the file.
 

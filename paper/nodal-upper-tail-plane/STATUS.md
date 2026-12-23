@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 19:35 PT: outdated status sentences corrected.** The abstract, Section 1.3 and Section 10, question (2), now say that the upper tail at the natural speed R^m is proved in every dimension m ≥ 2 (`paper/nodal-upper-tail-every-dimension`, Theorem 1.1). New reference [Iva26c]. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. `main.tex` md5 `6ac789e66158a05552e653c1ac0b9389`, `main.pdf` md5 `4598cdcc4c26ab1fa439a5023104c760`, 22 pages. The text before (commit 807d3bcb): `main.tex` md5 `3bb00f62af94a71bb508a1cd7267e5a4`, `main.pdf` md5 `b27f15a0342eb37506457ef47e16a4b8`. Other md5 sums and page numbers in this file are older.
+
 # Status — paper/nodal-upper-tail-plane
 
 - **Title:** "Exponential concentration of the number of nodal components of planar Gaussian fields".

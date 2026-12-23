@@ -43,3 +43,17 @@ A1 = `AUDIT_paper_1.md` (F1–F15, `code_audit1/fixes.diff`), A2 = `AUDIT_paper_
 - Section 1.3, upper bounds: the companion paper has the exponent 5/2 in RΩ for every bounded convex open set Ω (draft 1 said "also in discs"); the resulting range cR … CR^{5/2} in discs and squares; one sentence on the components of bounded size (Theorem 1.3 of the companion paper).
 
 No theorem, constant or proof step changed. The numbers of all statements and formulas are those of draft 1; the references are renumbered (three new ones).
+
+## Note of 22 December 2026, 19:35 PT: a note on open questions (3) and (4)
+
+1. `main.tex`, line 208 (inserted)
+```
+\emph{Note added on 22 December 2026.} Questions (3) and (4) are answered in part in \cite{NVS}. For every $a$ as in Theorem~\ref{t:aniso} the quotient $R^{-3}\Var N(R;F_a)$ has a finite limit as $R\to\infty$, in discs and in squares \cite[Corollary~6]{NVS}; so the order is at most $R^3$. Under the hypothesis of Theorem~\ref{t:aniso}(a) the limit is positive, and $N(R;F_a)$ is asymptotically normal. Whether the limit is positive for every $a$ that is not constant is not known. For other spectral measures see \cite[Theorems~1, 4 and~7]{NVS}.
+```
+2. `main.tex`, line 895 (inserted)
+```
+\bibitem{NVS}
+Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of stationary Gaussian fields}, companion paper, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `e8d924bd7191f164062c62b275a4846b`, `main.pdf` md5 `b14433121b1c5faa2e8657da365a8b2d`, 21 pages.

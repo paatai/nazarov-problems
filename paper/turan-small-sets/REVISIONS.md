@@ -546,3 +546,35 @@ For real frequencies and $0<d\le|J|$, the inequality of Lorch and Russell (\cite
 No theorem, constant or number changed. Not adopted: a lower bound of order log(1/|E|) for the number of components in a family of counterexamples (a new statement), and a slightly weaker hypothesis on η in Proposition 10.3.
 
 md5: `main.tex` 0d0c11ace74842da191b2562fb5d3b04, `main.pdf` be419d2ae48021ebe49781c8c33c2a95. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 2.1, revision 2 (19:35 PT, 22 December 2026): reference to the second part; the paper stays FINAL
+
+1. `main.tex`, line 51
+   - Old:
+```
+\date{Version 2.1, revision 1, 22 December 2026}
+```
+   - New:
+```
+\date{Version 2.1, revision 2, 22 December 2026}
+```
+2. `main.tex`, line 200 (inserted)
+```
+\emph{Note added on 22 December 2026.} The second part \cite{Iv2} of this paper gives more. Problem~Q holds on the class of pairs for which $E$ is a union of at most $\varphi(1/|E|)$ intervals, where $\varphi(t)/t\to0$ as $t\to\infty$ \cite[Corollary~1.4]{Iv2}. It also holds on the class of pairs with $\Lambda(P)|E|^2\le\psi(|E|)\,n+\varphi(n)$, where $\psi(x)\to0$ as $x\to0$ and $\varphi(n)=o(n)$ \cite[Corollary~1.6]{Iv2}. So a family of counterexamples must have $\Lambda(P)|E|^2\gtrsim n$, and the number of components of $E$ must be at least of order $|E|^{-1}$; see also \cite[Theorem~1.7]{Iv2}. In general Problem~Q is still open.
+```
+3. `main.tex`, line 1160
+   - Old:
+```
+… the results above, for all large $\nu$:
+```
+   - New:
+```
+… the results above, for all large $\nu$ (for stronger forms of (1) and (4) see the note at the end of Section~\ref{sec:open}):
+```
+4. `main.tex`, line 1241 (inserted)
+```
+\bibitem[Iv2]{Iv2}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets, II: exceptional sets with small neighbourhoods}, companion preprint, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `921bae86ee26ea1e8b81941691963b28`, `main.pdf` md5 `893f2b073d03479c2d50cabf6881aaae`, 31 pages.

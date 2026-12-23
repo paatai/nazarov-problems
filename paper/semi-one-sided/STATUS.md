@@ -1,5 +1,12 @@
 Curated by Paata Ivanisvili
 
+## Version 4.1 (19:35 PT, 22 December 2026): the best constants are known; the paper stays FINAL
+
+Dated notes in Sections 1.2, 4 and 13: the best constants in Theorem A and in Theorem F for q = 1 are both equal to π², and π² itself is admissible (`paper/distributional-uncertainty-tail`, Corollary 4(ii), (iii)). New reference [SOU]. The number 4.1 is used in the records only; the paper has no version line.
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `60223a18ead7930fb73902ba67ede120`, `main.pdf` md5 `bee043945e21fc240a2ab73454a451b2`, 32 pages.
+The text before (commit 807d3bcb): `main.tex` md5 `8fa5288ac0c72b190b266bdc13015100`, `main.pdf` md5 `be77bac7c0ea6652c8f6eeee3a9fc3eb`. The record of that text follows.
+
 # Status — paper/semi-one-sided, version 4
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
