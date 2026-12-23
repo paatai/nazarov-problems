@@ -5,6 +5,8 @@ followed by problems attributed to Nazarov in later papers. Compiled by `scripts
 and `catalog/attributed/*.md`. Paper list: `data/master_list.json` (zbMATH author `nazarov.fedor-l`, arXiv, OpenAlex,
 archived MSU publication page). Problem IDs are `<paper id>-Q<k>`; openness verdicts are in [OPEN_STATUS.md](OPEN_STATUS.md).
 
+The assessments and notes under each problem were mostly written when it was catalogued (December 2026) and are in general not updated when a problem is solved; for the current status see [README.md](README.md) and [OPEN_STATUS.md](OPEN_STATUS.md).
+
 Papers listed: 144. Papers catalogued: 144. Problems extracted from papers: 266. Attributed-problem files: 26.
 
 ## Paper index
@@ -511,9 +513,9 @@ Content: §1 extends the McGehee–Pigno–Smith inequality to real, 1-separated
 - Verbatim:
   > It was conjectured by Littlewood that $\dsize{\int_{-1/2}^{1/2}\biggl|\sum_{j=1}^Ne^{2\pi im_jt}\biggr|\,dt\ge c\,\log N}$, where $m_1<m_2<\dots\in\Bbb Z$ are arbitrary different integers. It was proved independently by Koniagin [1] and Smith, Pinio and McGehee [2]. In [2] essentially more general result was obtained: $$\int_{-1/2}^{1/2}\biggl|\sum_{j=1}^Na_je^{2\pi im_jt}\biggr|\,dt\ge c\sum_{j=1}^N\frac {|a_j|}j\qquad (a_j\in\Bbb C)$$
   > We are going to show that the same inequality is true for arbitrary exponential polynomial $\dsize{p(t)=\sum_{j=1}^Na_je^{2\pi i\la_jt}}$ with real exponents $\la_j\in \Bbb R$ satisfying $\la_{j+1}-\la_j\ge 1$ if we replace the integral over $[-1/2,1/2]$ by that over $I=[-\Delta/2,\Delta/2]$ with any $\Delta>1$, the constant $c$ in the right hand part depending on $\Delta$ only (~unfortunately I don't know whether it is possible to take $\Delta=1$~).
-- Restatement: Is there an absolute c > 0 such that for every N, all real λ_1 < λ_2 < … < λ_N with λ_{j+1} − λ_j ≥ 1, and all a_j ∈ ℂ, ∫_{−1/2}^{1/2}|Σ_{j=1}^N a_j e^{2πiλ_j t}| dt ≥ c Σ_{j=1}^N |a_j|/j? (In particular, ∫_{−1/2}^{1/2}|Σ_{j=1}^N e^{2πiλ_j t}|dt ≥ c log N for 1-separated real λ_j.)
+- Restatement: Is there an absolute c > 0 such that for every N, all real λ_1 < λ_2 < … < λ_N with λ_{j+1} − λ_j ≥ 1, and all a_j ∈ ℂ, ∫_{−1/2}^{1/2}|Σ_{j=1}^N a_j e^{2πiλ_j t}| dt ≥ c Σ_{j=1}^N |a_j|/j? (The special case a_j = 1, that is, ∫_{−1/2}^{1/2}|Σ_{j=1}^N e^{2πiλ_j t}|dt ≥ c log N for 1-separated real λ_j, is not mentioned in the print. It is now known to be true, see sheet N138.)
 - Known in the paper: true on [−Δ/2, Δ/2] for every Δ > 1 with c = c(Δ) → 0 as Δ → 1 (the proof uses a smooth cutoff ψ supported in (−δ/2, δ/2), δ = Δ − 1, and a large initial index J_δ); true for Δ = 1 when λ_j ∈ ℤ (McGehee–Pigno–Smith, Konyagin).
-- Assessment: precision=precise, difficulty=medium/possibly tractable, note=Δ = 1 is the Ingham-critical length for 1-separated frequencies, where L² lower bounds fail (Kadec-type perturbations), so a counterexample built from Kadec-type perturbations of ℤ is plausible; but the L¹/Hardy weights 1/j might survive — worth a short focused attempt.
+- Assessment: precision=precise, difficulty=medium/possibly tractable, note=Δ = 1 is the Ingham-critical length for 1-separated frequencies, where L² lower bounds fail (Kadec-type perturbations), so a counterexample built from Kadec-type perturbations of ℤ is plausible; but the L¹/Hardy weights 1/j might survive — worth a short focused attempt. Since then (22 December 2026, this project, sheet N138): at Δ = 1 the inequality holds for all coefficients whose arguments lie in a fixed arc of length < π, in particular for a_j = 1, and for all complex coefficients for several large classes of 1-separated frequencies; for all 1-separated frequencies and all complex coefficients the question is open.
 
 #### Soft remarks
 - Introduction: the paper's purpose is to show the "flexibility" of the McGehee–Pigno–Smith technique beyond exact orthogonality and one-sided spectra; no further questions are posed. The final line of §3 ("The rest is clear.") leaves routine details to the reader.
@@ -5857,7 +5859,7 @@ Setting (needed to read the quotes):
   and
   > Existence of large Boltzmann shocks- the ``structure problem of Ruggeri et al \cite{BR}- is a major open problem, involving in addition separate, and presumably more problem-dependent, issues of global analysis.
 - Restatement: For the steady Boltzmann equation (hard spheres), prove existence of planar shock profiles connecting Maxwellian end states at arbitrary (large) amplitude. Small amplitude is known: Caflisch–Nicolaenko, Liu–Yu, Métivier–Zumbrun, Pogan–Zumbrun.
-- Known in the paper: the tail of any (small- or large-amplitude) Boltzmann shock or boundary layer is \(C^\infty\) and lies in the [PZ1] \(H^1\) stable manifold (§4, p.18).
+- Known in the paper: the tail of a (small- or large-amplitude) Boltzmann shock or boundary layer is \(C^\infty\) and lies in the [PZ1] \(H^1\) stable manifold, if it is small in the space \(\mathbb H\) of the paper, i.e. in \(L^2(d\xi)\) with the weight \(M^{-1}\) up to a power of \(\langle\xi\rangle\) (§4, p.18; the paper says it of the tail of any shock). Corrected on 2026-12-22: for hard spheres and Mach numbers larger than 1.939 the upstream tails of the profiles in N183 are not in this space (`targets/boltzmann-shock-profiles/AUDIT.md`).
 - Assessment: precision=semi-precise, difficulty=famous-hard, note=Classical problem from kinetic theory (Boillat–Ruggeri, Continuum Mech. Thermodyn. 10 (1998) 285–292). Not a short-effort target.
 
 #### Soft remarks
@@ -6536,7 +6538,7 @@ Cross-references to other catalogue entries:
 - Q5: Bourgain's $\Lambda(p)$ theorem for random sets (Acta Math. 1989); Kovrizhkin, arXiv:math/0212129; P005 Thm 3.6.
 - Q6: P017 (1995 preprint remark (i)); Borwein–Erdélyi Remez-type inequalities for exponential sums; Friedland, arXiv:2606.24823.
 - Q7: Kiselev–Zlatoš, arXiv:math/0507129; Cheskidov–Friedlander–Pavlović (forced inviscid dyadic model, $\lambda>1$); Tao (JAMS 2016).
-- Q8: Körner, LNM 995 (1983) 54–94, Thm 6.2; S. Yu. Lukashenko, Vestnik Moskov. Univ. 1978, no. 2, 65–70; MathOverflow 49395.
+- Q8: Körner, LNM 995 (1983) 56–94, Thm 6.2; S. Yu. Lukashenko, Vestnik Moskov. Univ. 1978, no. 2, 65–70; MathOverflow 49395.
 - Q9: no literature found; look for covering-lemma arguments for sums of averages at fixed scale ratios.
 - Q10: see P044-Q1 and `attributed/nazarov-shapiro-wat-conjecture.md`.
 - Q11: no literature found; the "disjoint spectra" literature is about other questions (e.g. Pai–Rocha–Yu, arXiv:2608.14393, weighted $L^2$).
