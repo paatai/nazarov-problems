@@ -31,6 +31,7 @@ Recorded on the sheet N092 at 05:13 PT: **disproved for individual eigenfunction
 - One step is stronger than in `constructor_A.md`: for almost every t all quasi-eigenvalues of high energy in the family are separated (by cλ^{−5}), not only most of them. The passage to eigenfunctions still gives most eigenfunctions, because of the part of the phase space without tori.
 - Programs: checks of the formulas for Theorem 3 and of the polynomial; no eigenfunctions were computed. Its search of the literature was short; the novelty verdict is that of the hostile audit.
 - An intermediate version of 04:57 PT had the table of verdicts before Sections 8, 9 were written. The version recorded here is complete (05:05 PT).
+- *Reservation of the reader* (in his Section 10; added to this record on 22 December 2026, 21:29 PT). His step 6.1 quotes three facts (F1)–(F3) on Lagrangian distributions from Colin de Verdière (1977) and from Guillemin and Sternberg. That they hold uniformly for his family of tori is not stated in these sources; his reason is that every step uses finitely many derivatives. The other two proofs do not need this point: in `constructor_A.md` (Fact F) and in the paper (Proposition 5.1, with a complete proof) one operator is attached to one symplectic embedding, and all tori of a family lie in the image of this embedding.
 
 ## Fixes
 | Fix | Where applied |

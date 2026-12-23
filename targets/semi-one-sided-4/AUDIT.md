@@ -39,7 +39,7 @@ Let θ > 1 and R(θ) = min{r ≥ 1 : (θ−1)θ^{r−1} > 1}.
 | Fix | Content | Status |
 |---|---|---|
 | F1 | credits for Corollary 5: Douglas–Shapiro–Shields 1970, Jöricke 1983, Anderson–Clunie 1984, Havin–Jöricke 1994, Abakumov 1995, Aleksandrov 1996–1997 | errata E1; on the sheet: Douglas–Shapiro–Shields, Jöricke, Anderson–Clunie |
-| F2 | the rotation argument in item (7) is older than Kozma–Olevskii 2013 | sheet: "Previous results" and credit of (7) corrected. **The paper (version 3) still has the old credit**, line 252 of `main.tex` |
+| F2 | the rotation argument in item (7) is older than Kozma–Olevskii 2013 | sheet: "Previous results" and credit of (7) corrected. **The paper (version 3) still has the old credit**, line 252 of `main.tex`. *Later:* corrected in version 4 (Section 1.5 names Douglas–Shapiro–Shields, H. S. Shapiro and Jöricke) |
 | F3 | exact lacunarity condition for the intervals | errata E2, sheet |
 | F4 | bibliographic data | errata E3 |
 
