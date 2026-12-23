@@ -131,4 +131,4 @@ New as far as we can tell: Theorems 12 and 13 and their consequences for the pai
 
 ## Record of Part 2
 Recorded on 22 December 2026, 09:30 PT, by the auditor: sheets N037, N041, N045, N046, N050, N058; one line in each of the six blocks of `catalog/openness/B_riesz.md`. On N041 the description of the kernels is shorter now: the eight forms (49,65), (s₁,60) replace the 14 pairs of Theorem 1(d), which are contained in the new range.
-Outdated descriptions in papers (no theorem changes): `paper/riesz-square-function/main.tex`, l. 250–252 (final paper); `paper/square-function-riesz-all-odd-kernels/main.tex` and `paper/homogeneous-kernels-wolff-energy/main.tex`, l. 158 (smaller range, correct).
+Outdated descriptions in papers (no theorem changes): `paper/riesz-square-function/main.tex`, l. 250–252 (final paper); `paper/square-function-riesz-all-odd-kernels/main.tex` and `paper/homogeneous-kernels-wolff-energy/main.tex`, l. 158 (smaller range, correct). *(Done on 22 December 2026, 19:35 PT: dated note at the end of Section 1.8 of that paper.)*

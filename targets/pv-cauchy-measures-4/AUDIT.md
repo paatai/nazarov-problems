@@ -88,5 +88,5 @@ The sheet has the new part (E) and, at the end of "Our progress", the section "W
 
 ## Sentences that become outdated (not changed)
 
-- `paper/pv-cauchy-structure/main.tex`, "Open questions": "We also do not know which rectifiable sets carry positive solutions." See Corollary 3.
+- `paper/pv-cauchy-structure/main.tex`, "Open questions": "We also do not know which rectifiable sets carry positive solutions." See Corollary 3. *(Done on 22 December 2026, 19:35 PT: dated note at the end of Section 10.)*
 - `targets/pv-cauchy-measures-3/AUDIT.md`, "Open: (i) which rectifiable sets carry a non-zero positive solution without atoms": see Corollary 3 for the general case.

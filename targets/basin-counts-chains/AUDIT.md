@@ -53,8 +53,8 @@ Recorded on the sheets N066 and N067, 22 December 2026.
 `paper/basin-tails/main.tex`, Section "The remaining gap", lists as unproved the estimate (M2): the closure of the basin of the point 0 contains m points at mutual distances ≥ 1 with probability at most C exp(−cm^α), for some α > ½. It holds with α = 1: almost surely every point of the closure is joined to the zero by at most two gradient arcs (a boundary point lies on an ascending separatrix of a saddle, one of whose descending separatrices ends at the zero), so these arcs form a set K as in claim 3 without the condition on zeros, and K meets at least cm unit cells. (Remark of the recorder; not part of the audited files.)
 
 ## Outdated sentences in earlier papers (not changed)
-- `paper/basin-tails/main.tex`: lines 47–51 (abstract), 101–113 (Theorem 2 and the gap), 122, 513, 522–527 (estimates (M1), (M2): "neither of which we can prove") give or discuss the older upper bound C exp(−c√N(log N)^{3/2}). The statements are true but no longer the best known.
-- `paper/gef-basins/main.tex`: line 907 ("We have no lower bound"; the conditional upper bound; the suggestion for M).
+- `paper/basin-tails/main.tex`: lines 47–51 (abstract), 101–113 (Theorem 2 and the gap), 122, 513, 522–527 (estimates (M1), (M2): "neither of which we can prove") give or discuss the older upper bound C exp(−c√N(log N)^{3/2}). The statements are true but no longer the best known. *(Done on 22 December 2026, 19:35 PT: dated notes in versions 1.1 and 1.2.)*
+- `paper/gef-basins/main.tex`: line 907 ("We have no lower bound"; the conditional upper bound; the suggestion for M). *(Done on 22 December 2026, 19:35 PT: dated notes in versions 1.1 and 1.2.)*
 
 ## Update (22 December 2026)
 N067(b): the factor log m is removed. P⁰{M ≥ m} ≥ e^{−Cm} for all m ≥ 1 (`../maxima-tail-exponential/AUDIT.md`), so −log P⁰{M ≥ m} is of order m, and the sheet N067 is solved. The upper bound of this target is used there unchanged. The heuristics of Section 8 of `constructor_A.md` for the order m log m are refuted.

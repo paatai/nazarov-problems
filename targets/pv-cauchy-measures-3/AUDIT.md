@@ -64,5 +64,5 @@ The sheet: new parts (A) = Theorem 1, Corollary 2, Theorem 6; (B) = Theorem 5; (
 
 ## Sentences that become outdated (not changed)
 
-- `paper/pv-cauchy-structure/main.tex`, l. 699 ("We do not have a description of the weights g …"): answered in the sense above. L. 138–140: for sets on a line the existence of complex solutions is in Clancey 1975 (credit). A short note is enough.
+- `paper/pv-cauchy-structure/main.tex`, l. 699 ("We do not have a description of the weights g …"): answered in the sense above. L. 138–140: for sets on a line the existence of complex solutions is in Clancey 1975 (credit). A short note is enough. *(Done on 22 December 2026: dated note at the end of Section 10; the credit to Widom and Clancey is in Section 1.3.)*
 - `targets/pv-cauchy-measures-2/AUDIT.md`, section "Recorded": "Open: a description of all weights g for a given rectifiable set E".

@@ -44,6 +44,6 @@ The sheet stays **partial**. With the upper bound of `../basin-counts-chains/AUD
 Recorded on the sheet N066, 22 December 2026.
 
 ## Outdated sentences in earlier texts (true, but no longer the best bound; not changed)
-- `paper/basin-tails/main.tex` (version 1.1): lines 47–52 (abstract), 88–113 (introduction), 514–516 and 533 (Section "The remaining gap"): γ(N) ≤ ½N² log N + 4N². Now γ(N) ≤ CN^{7/5}. Line 533 asks whether configurations in which the zeros of the neighbours spread over a large region can be cheaper than the flower: yes, they are, for large N.
-- `paper/gef-basins/main.tex` (version 1.1), line 907, dated note on the tail of N_0: the same bound.
+- `paper/basin-tails/main.tex` (version 1.1): lines 47–52 (abstract), 88–113 (introduction), 514–516 and 533 (Section "The remaining gap"): γ(N) ≤ ½N² log N + 4N². Now γ(N) ≤ CN^{7/5}. Line 533 asks whether configurations in which the zeros of the neighbours spread over a large region can be cheaper than the flower: yes, they are, for large N. *(Done on 22 December 2026, 19:35 PT: version 1.2 of that paper.)*
+- `paper/gef-basins/main.tex` (version 1.1), line 907, dated note on the tail of N_0: the same bound. *(Done on 22 December 2026, 19:35 PT: version 1.2 of that paper.)*
 - `targets/basin-counts-chains/AUDIT.md`, line 47: "Even the power of N is not known." Still true; the power now lies between 1 and 7/5.

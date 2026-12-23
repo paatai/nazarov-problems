@@ -112,7 +112,7 @@ F is a centred stationary Gaussian field on ℝ^m, m ≥ 2, with C³ paths, K an
 ## What stays open; status of N225
 - See the head of this file. In detail, on Question 2: the random plane wave at the nodal level (between cR and CR^(5/2)); unbounded spectral densities at levels with ν′(ℓ) = 0 outside the range of Theorem E (α ≥ 1 in dimension ≥ 3; a singularity at a frequency ≠ 0; ν″(0) = 0); fields whose paths are only C² or whose covariance does not tend to 0.
 - **N225 stays partial.** The volume order that Question 2 expects is settled in both directions; "find the asymptotics" is not, and Question 5 is open.
-- Outdated, not changed: `paper/nodal-count-variance-lower/main.tex`, Section "Open questions", (3) and (4): the order for the waves F_a and for other singular spectral measures (now Theorem D; still open there: whether the order is R³ for every non-constant a).
+- Outdated, not changed: `paper/nodal-count-variance-lower/main.tex`, Section "Open questions", (3) and (4): the order for the waves F_a and for other singular spectral measures (now Theorem D; still open there: whether the order is R³ for every non-constant a). *(Done on 22 December 2026, 19:35 PT: dated note in the paper.)*
 
 Recorded on the sheet N225 as Theorems D and E.
 

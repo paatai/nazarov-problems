@@ -60,8 +60,8 @@ The literature status stays STILL OPEN (for 1 < k < n/2); the status of the proj
 Nothing in the statement of N118.
 
 ## Outdated statements (not changed)
-- `paper/busemann-k-intersection/main.tex`: l. 39 (abstract, "for even n the inequality for the remaining k < n/2 would follow ..."), l. 144 ("remains open ... first open case is n = 5, k = 2"), l. 174 (no earlier proofs), l. 844–866 (Section "What remains open"). Its theorems are not affected. The affine inequality (M)_{N,k} for N/2 < k < N, from which the case of even n would follow, is still open as far as we know, but it is not needed any more.
-- `paper/busemann-k-intersection-local/main.tex`: l. 41 (abstract, "the first open case is (n,k) = (5,2)"), l. 57, l. 94 and l. 116 ("the conjecture"), l. 146, l. 184 ("The conjecture for k ∤ n remains open"), l. 519.
+- `paper/busemann-k-intersection/main.tex`: l. 39 (abstract, "for even n the inequality for the remaining k < n/2 would follow ..."), l. 144 ("remains open ... first open case is n = 5, k = 2"), l. 174 (no earlier proofs), l. 844–866 (Section "What remains open"). Its theorems are not affected. The affine inequality (M)_{N,k} for N/2 < k < N, from which the case of even n would follow, is still open as far as we know, but it is not needed any more. *(Done on 22 December 2026, 19:35 PT: dated notes in the paper.)*
+- `paper/busemann-k-intersection-local/main.tex`: l. 41 (abstract, "the first open case is (n,k) = (5,2)"), l. 57, l. 94 and l. 116 ("the conjecture"), l. 146, l. 184 ("The conjecture for k ∤ n remains open"), l. 519. *(Done on 22 December 2026, 19:35 PT: dated notes in the paper.)*
 - `targets/busemann-k-intersection/AUDIT.md` and `targets/busemann-k-intersection-2/AUDIT.md` (state before this target).
 
 ## Recorded

@@ -51,5 +51,5 @@ The sheet was reorganized: item (2) contains the old items (2), (2′) and (4); 
 
 ## Sentences that become outdated (not changed)
 
-- `paper/cauchy-pv-zero-density/main.tex` (md5 `53e35a025eb21bfa4fbf6594fbcc3894`): l. 141 ("We do not know whether Theorem 3 holds for all complex measures without atoms") and l. 771 (Section 11.2, "We do not know whether every complex solution without atoms is carried by countably many rectifiable curves"): answered, yes. Theorems 5 and 6 there (complex measures of finite upper density; locally holomorphic phase) are contained in Theorem 3 here. The abstract and l. 74 stay true. The paper needs a short note.
+- `paper/cauchy-pv-zero-density/main.tex` (md5 `53e35a025eb21bfa4fbf6594fbcc3894`): l. 141 ("We do not know whether Theorem 3 holds for all complex measures without atoms") and l. 771 (Section 11.2, "We do not know whether every complex solution without atoms is carried by countably many rectifiable curves"): answered, yes. Theorems 5 and 6 there (complex measures of finite upper density; locally holomorphic phase) are contained in Theorem 3 here. The abstract and l. 74 stay true. The paper needs a short note. *(Done on 22 December 2026, 19:35 PT: dated notes in the paper.)*
 - `targets/cauchy-pv-zero-density/AUDIT.md`: "Open: complex solutions without atoms and with infinite upper density" is answered.

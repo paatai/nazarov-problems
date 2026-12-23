@@ -68,7 +68,7 @@ N234 itself (see above). The missing step is the central estimate for exceptiona
 The second proof of Theorem D is shorter than the one in the paper and gives (8.3). If the paper adopts it, (8.3) needs one more check. The optional additions of the two paper audits need one, too.
 
 ## Outdated sentences in the paper `turan-small-sets` (version 2.1, final; not changed)
-`main.tex`, Section 1.5 ("What remains open"): "a family of counterexamples must have Λ(P)|E| ≳ n, and the number of components of E must be unbounded" is still true, but now Λ(P)|E|² ≥ κn and at least c/|E| components are necessary. The same for items (1) and (4) of Section 12 ("The remaining gap") and for the remark after Proposition 10.3.
+`main.tex`, Section 1.5 ("What remains open"): "a family of counterexamples must have Λ(P)|E| ≳ n, and the number of components of E must be unbounded" is still true, but now Λ(P)|E|² ≥ κn and at least c/|E| components are necessary. The same for items (1) and (4) of Section 12 ("The remaining gap") and for the remark after Proposition 10.3. *(Done on 22 December 2026, 19:35 PT: version 2.1, revision 2 of that paper.)*
 
 ## Record
 Sheet N234: item (viii) with proof, head, "Open", previous results (one reference); `problem.tex` md5 2aa917cc4ee35186e233dfc790b3fc16, 06:30 PT, 22 December 2026. **N234 stays PARTIAL**; literature status unchanged (PARTIALLY SOLVED).

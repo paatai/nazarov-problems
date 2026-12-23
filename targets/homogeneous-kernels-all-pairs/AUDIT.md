@@ -63,4 +63,4 @@ Also in the errata of `constructor_A.md` (items 1–5).
 
 ## Record
 Recorded on 22 December 2026, 09:05 PT: sheet N056 (solved); one consistent sentence on the sheets N041, N045 and N058 (their statuses and ranges are unchanged); one line in `catalog/openness/B_riesz.md` (block P108-Q2). N050 is about integers, where the theorem says nothing; its sheet is unchanged. The paper `paper/homogeneous-kernels-wolff-energy` was a draft at this time and is not part of the record.
-Statement in an earlier paper that is out of date: `paper/riesz-square-function/main.tex`, l. 252 (the intermediate problem of [JN16, p. 3] is named there as open for the pairs that are left).
+Statement in an earlier paper that is out of date: `paper/riesz-square-function/main.tex`, l. 252 (the intermediate problem of [JN16, p. 3] is named there as open for the pairs that are left). *(Done on 22 December 2026, 19:35 PT: dated note in the paper.)*
