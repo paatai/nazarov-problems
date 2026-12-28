@@ -279,7 +279,7 @@ def main():
         "",
         "Several sheets, papers and entries of this index cite texts from the public repository of A. Vázquez Velasco",
         "(github.com/aadrianvv/kiwi-math-slopdrop). On 28 December 2026 it could not be opened (error 404), so links to it may not",
-        "work. The cited texts were read in copies of 22 December 2026.",
+        "work. Our citations refer to copies of 22 December 2026.",
         "",
     ]
     nonsolved = [p for p in probs if p.get("literature_status") in NONSOLVED]
