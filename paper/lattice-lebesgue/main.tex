@@ -194,7 +194,7 @@ It remains to show that thin sections are rare. Under a corkscrew condition the 
 
 \emph{Curved boundaries.} If a sufficiently smooth piece of the boundary has nonvanishing principal curvatures, then $L_N(W)\ge cN^{(n-1)/2}$ \cite[Theorem~1.3]{Li}, \cite{LRZ}; this is much more than $\ln^nN$. For bounded domains with a $C^{1,\alpha}$ boundary Lebedev proved that the Fourier transform of the indicator function is not in $L^p(\R^n)$ for $p\le1+\frac{(n-1)\alpha}{n+\alpha}$ \cite[Corollary~1]{Leb}. The integral of its square over $\abs x>R$ is at most $C/R$, since the boundary has finite area. So by H\"older's inequality its $L^1$ norm over the ball $\abs x<R$ exceeds a fixed power of $R$ for arbitrarily large $R$. For planar domains with a $C^1$ boundary the Fourier transform can be in $L^p$ for all $p>1$ \cite[Corollary~4]{Leb}.
 
-\emph{Littlewood's problem in higher dimensions.} Petridis \cite{Pe} and Hanson \cite{Ha} proved lower bounds for $\norm S$ that are much larger than $\ln\abs S$ if $S\subset\Z^n$ has a multidimensional structure. Their hypotheses concern all fibres of $S$ on every level, and they fail for general $W$. The bound $L_N(W)\ge c\ln N$ for all bounded $W$ with interior points follows at once from the one-dimensional theorem. If an inverse theorem that is stated in the unrefereed preprint \cite[Theorem~3.15]{Als} is correct, then $L_N(W)/\ln N\to\infty$ for every bounded $W\subset\R^n$, $n\ge2$, that contains a ball; one applies it to the integers $k_1+Mk_2$, where $k$ runs over the lattice points of a planar section of $NW$ and $M$ is large. For domains Theorem~\ref{t:domains} proves this without an assumption.
+\emph{Littlewood's problem in higher dimensions.} Petridis \cite{Pe} and Hanson \cite{Ha} proved lower bounds for $\norm S$ that are much larger than $\ln\abs S$ if $S\subset\Z^n$ has a multidimensional structure. Their hypotheses concern all fibres of $S$ on every level, and they fail for general $W$. The bound $L_N(W)\ge c\ln N$ for all bounded $W$ with interior points follows at once from the one-dimensional theorem. An inverse theorem of the unrefereed preprint \cite[Theorem~3.15]{Als} implies that $L_N(W)/\ln N\to\infty$ for every bounded $W\subset\R^n$, $n\ge2$, that contains a ball; one applies it to the integers $k_1+Mk_2$, where $k$ runs over the lattice points of a planar section of $NW$ and $M$ is large. (When this paper was written, we had not checked the inverse theorem. There is a formal proof of it in Lean \cite{Ebe}, which we compiled on 28~December 2026; Lean accepts it.) For domains Theorem~\ref{t:domains} proves this without the inverse theorem.
 
 \emph{A statement in the literature.} Ash and De~Carli write that the expected lower bound of order $\ln^nN$ is valid for all bounded sets with interior points \cite[Section~1.3]{AD}. They give no proof and no reference, and we do not know one.
 
@@ -600,6 +600,9 @@ L.~van~den~Dries, \emph{Tame Topology and O-minimal Structures}, London Mathemat
 
 \bibitem{DM}
 L.~van~den~Dries and C.~Miller, \emph{Geometric categories and o-minimal structures}, Duke Math. J. \textbf{84} (1996), no.~2, 497--540.
+
+\bibitem{Ebe}
+S.~Eberhard, \emph{Lean formalization of strong and inverse Littlewood conjectures}, version~1.0 (9~December 2026), DOI~10.5281/\allowbreak zenodo.25019977.
 
 \bibitem{G}
 Curated by Paata Ivanisvili, \emph{Lower bounds for Lebesgue constants of planar sets with irregular boundary}, companion paper, 2026.
