@@ -207,7 +207,7 @@ WebSearch (5 results per query):
 ### P013-Q2: the harmonic (Poisson) embedding instead of the dyadic one
 - Statement: Find the sharp growth in n = dim H of the norm of the harmonic-extension embedding L²(𝕋;H) → L²(H;μ) over operator measures μ with Carleson intensity ≤ 1.
 - Status: SOLVED (≍ log n).
-- Evidence: NPTV 2002 (above). The zbMATH review lists "Carleson measures in the upper half-plane" among its objects and says the paper finds "the sharp dimensional estimates for our objects"; the continuous embedding grows like log n. D. Rydhe, "Two more counterexamples to the infinite dimensional Carleson embedding theorem", Int. Math. Res. Not. IMRN 2018, 7655–7680, DOI 10.1093/imrn/rnx120, arXiv:1608.06728, gives an explicit infinite-dimensional counterexample.
+- Evidence: NPTV 2002 (above). The zbMATH review lists "Carleson measures in the upper half-plane" among its objects and says the paper finds "the sharp dimensional estimates for our objects"; the continuous embedding grows like log n. E. Rydhe, "Two more counterexamples to the infinite dimensional Carleson embedding theorem", Int. Math. Res. Not. IMRN 2018, 7655–7680, DOI 10.1093/imrn/rnx120, arXiv:1608.06728, gives an explicit infinite-dimensional counterexample.
 - Most recent confirmation of openness: not applicable.
 - Best known results now: ≍ log n in dimension n; unbounded in infinite dimensions (explicit example: Rydhe).
 - Searches done: as for P013-Q1, plus the source of arXiv:1608.06728. 2026-12-06.
@@ -216,7 +216,7 @@ WebSearch (5 results per query):
 ### P013-Q3: a measure that embeds analytic but not antianalytic vector functions
 - Statement: Construct a positive operator-valued measure μ on 𝔻 (dim H = ∞) that embeds H²(H) boundedly into L²(μ) but does not embed antianalytic functions.
 - Status: SOLVED.
-- Evidence: D. Rydhe, "Vectorial Hankel operators, Carleson embeddings, and notions of BMOA", Geom. Funct. Anal. 27 (2017) 427–451, DOI 10.1007/s00039-017-0400-4, arXiv:1604.05505. His characterization of fractional-derivative Hankel boundedness by an antianalytic embedding condition yields that the analytic and antianalytic embeddings are not equivalent; the paper says "We answer this question in the negative" (see `catalog/attributed/ntv-analytic-vs-antianalytic-carleson.md`).
+- Evidence: E. Rydhe, "Vectorial Hankel operators, Carleson embeddings, and notions of BMOA", Geom. Funct. Anal. 27 (2017) 427–451, DOI 10.1007/s00039-017-0400-4, arXiv:1604.05505. His characterization of fractional-derivative Hankel boundedness by an antianalytic embedding condition yields that the analytic and antianalytic embeddings are not equivalent; the paper says "We answer this question in the negative" (see `catalog/attributed/ntv-analytic-vs-antianalytic-carleson.md`).
 - Most recent confirmation of openness: not applicable.
 - Best known results now: such measures exist (Rydhe 2017).
 - Searches done: citing works of P013 (44); source of 1604.05505 grepped; the attributed-problem file. 2026-12-06.

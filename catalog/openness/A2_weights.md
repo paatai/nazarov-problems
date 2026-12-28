@@ -306,7 +306,7 @@ Search results:
 - Statement: is \(\|T\|_{L^2(W)\to L^2(W)}\lesssim[W]_{\mathbf A_2}\) for the Hilbert transform (and other CZOs) and \(d\times d\) matrix weights \(W\), \(d\ge2\)?
 - Status: SOLVED (negative; the sharp exponent is \(3/2\)).
 - Evidence:
-  - Domelevo–Petermichl–Treil–Volberg, "The matrix \(A_2\) conjecture fails, i.e. \(3/2>1\)", arXiv:2402.06961; Invent. Math. (online 15 Dec 2026), DOI 10.1007/s00222-026-01466-w (Feb 2024; preprint, no journal reference found).
+  - Domelevo–Petermichl–Treil–Volberg, "The matrix \(A_2\) conjecture fails, i.e. \(3/2>1\)", arXiv:2402.06961; Invent. Math. (online 15 Dec 2026), DOI 10.1007/s00222-026-01466-w (preprint: February 2024).
     - Theorem 1.1: there is \(c>0\) such that for all large \(Q\) there exist a \(2\times2\) real weight \(W\) with \([W]_{\mathbf A_2}\le Q\) and \(g\ne0\) with \(\|Hg\|_{L^2(W)}\ge cQ^{3/2}\|g\|_{L^2(W)}\).
     - Lower bounds are also proved for a sparse paraproduct, the Haar shift and the dyadic Hilbert transform.
     - This matches the upper bound \(Q^{3/2}\) of P114 for all CZOs.

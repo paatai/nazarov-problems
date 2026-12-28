@@ -129,7 +129,7 @@ All texts of both collections were searched by content, not only by title: 12,36
 **Addition by the coordinator:**
 - 22 December 2026, evening (after the listing did not appear at its usual time): the new papers arXiv:2612.36163 to 2612.36497 were opened one by one; all titles in mathematics were read, and all abstracts were searched for the key words of all problems. One hit: arXiv:2612.36345 (S. Heilman, P. Ivanisvili, the counterexamples for 1 < p < 2 in N213); it is recorded there, and the status does not change. The later papers of the listing of 23 December were not read.
 
-**Left to do when the listing is complete:** the new papers after arXiv:2612.36497, and the replacements of 23 December.
+- 28 December 2026, 13:07 PT: **both remaining parts are done.** (a) New papers: the listings of 23, 24 and 25 December are complete, up to arXiv:2612.41451 (1,918 papers in the categories that we follow; titles and abstracts). The papers that touch a problem of the collection are on the sheets; list in `LOG.md`, entries of 28 December. (b) New versions: all 1,195 arXiv numbers cited in the sheets, the papers and `problems.yaml` were looked up. Four cited texts have a version after 22 December, and none of them changes a statement that we use: arXiv:2611.25345v2 (typographical), arXiv:2612.32143v2 (same main results, N028), arXiv:2612.30263v2 (cited without a numbered statement), arXiv:2612.03970v2 (N138, N223; Theorem 3.15 unchanged). No cited text was newly withdrawn.
 
 ## 8. Bibliography entries, ready for use
 
