@@ -169,3 +169,46 @@ Draft 1: *The eighth Busemann–Petty problem in dimension three*, 16 pages, `ma
 5. End of Section 4
    - Old: `then \eqref{eq:cert} with $f=0$ and $m_0=-1$ gives $0\le-1$. If`
    - New: `then \eqref{eq:cert} with $f=0$ and $m_0=-1$ gives $0\le-1$, which is false. If`
+
+## Note of 28 December 2026, 13:43 PT (a second proof for n = 3 by others)
+
+No theorem, proof or number of a statement changed.
+
+1. Section 1.4, Problem 8
+   - Old:
+```
+For $n=5,6$ and for large $n$ see Section~\ref{ss:open}. We do not know of any other result for $n\ge3$.
+```
+   - New:
+```
+For $n=5,6$ and for large $n$ see Section~\ref{ss:open}. For $n=3$ there is a second proof that every solution is an ellipsoid: Ryabogin, Tatarko, Yaskin and Zvavitch \cite[Theorem~3]{RTYZ} found it independently, by a different method, and submitted it on 22~December 2026, the day on which this paper was written (note added on 28~December 2026). We do not know of any other result for $n\ge3$.
+```
+2. Section 1.4, Problem 5
+   - Old:
+```
+in $\R^3$ an inequality of Fei \cite[Theorem~2]{Fei26} implies
+```
+   - New:
+```
+in $\R^3$ an inequality of Fei \cite[Theorem~2]{Fei26} (see also \cite[Theorem~1]{RTYZ}) implies
+```
+3. Section 1.4, novelty
+   - Old:
+```
+As far as we know, the following is new: Theorems~\ref{thm:p8}, \ref{thm:ineq} and~\ref{thm:local},
+```
+   - New:
+```
+As far as we know, the following is new: Theorems~\ref{thm:p8} (for $n=3$ see also \cite{RTYZ}, as explained above), \ref{thm:ineq} and~\ref{thm:local},
+```
+4. New reference [RTYZ]
+   - Old:
+```
+\bibitem[Sch14]{Sch14}
+```
+   - New:
+```
+\bibitem[RTYZ]{RTYZ} D.~Ryabogin, K.~Tatarko, V.~Yaskin and A.~Zvavitch, \emph{Solutions to the sixth and eighth Busemann--Petty problems in $\R^3$}, preprint, 22~December 2026, arXiv:2612.37716v1.
+
+\bibitem[Sch14]{Sch14}
+```

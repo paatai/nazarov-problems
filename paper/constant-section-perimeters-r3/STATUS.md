@@ -4,18 +4,19 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- **Title:** *Origin-symmetric convex bodies with constant perimeters of central sections are balls*. 15 pages, 13 references, `amsart`. Merged 22 December 2026, 15:12 PT.
-- **Problem:** N114 (Gardner's Problem 7.6 in the case in which one of the two bodies is a ball), solved. **Target:** `targets/central-section-perimeters-3`, part 4 (`AUDIT.md`: Theorem 10 and Corollary 11 are verified).
+- **Title:** *Origin-symmetric convex bodies with constant perimeters of central sections are balls*. 15 pages, 15 references, `amsart`. Merged 22 December 2026, 15:12 PT.
+- **Problem:** N114 (Gardner's Problem 7.6 in the case in which one of the two bodies is a ball), solved; since 28 December 2026 recorded as solved in the literature. **Target:** `targets/central-section-perimeters-3`, part 4 (`AUDIT.md`: Theorem 10 and Corollary 11 are verified).
 - **Results:** Theorem 1 = Theorem 10 of the target = Main Theorem of the sheet. Corollary 2 = Corollary 11 (sections by two-dimensional subspaces of ℝⁿ). Nothing else is claimed.
 - **Credit added, 22 December 2026, 16:48 PT:** the subsection "What remains open" names convex bodies of revolution as a second known case (A. Vázquez Velasco, 19 December 2026, not refereed, not checked by us). No theorem, number or proof changed.
 - **Note added, 28 December 2026, 12:15 PT:** the theorem of Howard, Nazarov, Ryabogin and Zvavitch on bodies of revolution, as it is reported in the literature for two bodies, needs a further assumption (see `paper/central-section-perimeters`, version 2.2, remark after Theorem B′). The subsection "What was known" says so. This theorem is not used here. No theorem, number or proof changed. The new sentence was not read by the paper auditors.
+- **Note added, 28 December 2026, 13:43 PT: there is a second proof, by others.** D. Ryabogin, K. Tatarko, V. Yaskin and A. Zvavitch, arXiv:2612.37613v1 (submitted on 22 December 2026, 10:06 PT; unrefereed; proof read by two automated readers of this project, no gap found), prove without a computer that an origin-symmetric convex body in ℝⁿ, n ≥ 3, is a ball if, for one k with 2 ≤ k ≤ n−1, all its sections by k-dimensional subspaces have the same surface area. This contains Theorem 1 and Corollary 2. The proof of this paper was recorded on the same day at 13:57 PT, before that preprint was public; it is different. The abstract and Sections 1.2 and 1.4 say so. Section 1.1 now also says that the symmetry cannot be omitted: the second preprint of these authors on central sections, *Counterexamples to uniqueness from the surface areas of central sections*, Hexagon 2612.06353v1 (23 December 2026; unrefereed), Theorem 1 (proof checked by one automated reader of this project, no gap found). Two new references. No theorem, number or proof changed.
 - The text that both auditors read is draft 1, `main.tex` md5 `1be22960086bfe55fde1dfd396fed972`. Every change since then is in `REVISIONS.md` with the old and the new text; applied to draft 1 this list gives the final `main.tex` exactly.
 
 | File | md5 | |
 |---|---|---|
-| `main.tex` | `9ca62da425c1fce687b3c2bd5cf27d26` |  |
-| `main.pdf` | `29cbbaf06999033e673ce4e1c2a722f1` | 15 pages |
-| `REVISIONS.md` | `8eb6a3487710a1bd44056224f1c128da` |  |
+| `main.tex` | `25541414b869de1a2749025308539a79` |  |
+| `main.pdf` | `5d17f9963f7391f8aedc78e7ee3219af` | 15 pages |
+| `REVISIONS.md` | `29fe0cf88609fa394343cfb613ad714c` |  |
 | `audit1.md` | `b7dd95d87e1b3bfd1d44d3876021b4cc` | ACCEPT WITH FIXES; 0 FATAL, 0 MAJOR, 4 MINOR (state of 15:12 PT; one extra run of the auditor was still going on). *Update (22 December 2026, 23:37 PT):* final version of 15:23 PT, md5 `b63c441cbbcab434aa3d9d8e85928011`; this run is finished, see Proposition 5.3 below |
 | `code_audit1/fixes.diff` | `3b8dc9aa587882aece190458b8fcfe63` |  |
 | `audit2.md` | `8d7b02cdf6fa4b36e2e9b67c4f6e0dba` | ACCEPT WITH FIXES; 0 FATAL, 0 MAJOR, 11 MINOR |
@@ -52,7 +53,7 @@ All fixes of both audits are applied. No theorem number, no equation number, no 
 2. The last lines of the output files (audit 1, MINOR 4 = audit 2, m11): text of audit 2.
 3. Audit 2, m5 (star bodies with C¹ radial functions): the sentence now says "non-convex", because Theorem 1 covers the convex ones, and it cites [CSP, Corollary B.1] for bodies of revolution. Audit 2, m8: other words, same content.
 4. Follows from m7 (A is only measurable): "supremum norm" instead of "maximum norm" at the end of Section 4.2.
-5. [CSP] is cited in version 2.2 (since 28 December 2026; before that in version 2.1). Its theorem numbers are those of version 2.
+5. [CSP] is cited in version 2.3 (since 28 December 2026; before that in versions 2.1 and 2.2). Its theorem numbers are those of version 2.
 
 ## Who has checked what
 
@@ -79,7 +80,7 @@ Changes with respect to `blind_reconstruction_B4.md`: the facts quoted there fro
 
 ## For other texts
 
-- `paper/central-section-perimeters` (version 2.2) and `paper/section-perimeters-nonuniqueness` have dated notes that the question is answered; both cite Theorem 1 of this paper.
+- `paper/central-section-perimeters` (version 2.3) and `paper/section-perimeters-nonuniqueness` have dated notes that the question is answered; both cite Theorem 1 of this paper.
 - The sheet N114 names this paper.
 
 No git command that writes was run.

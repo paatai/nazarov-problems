@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**28 December 2026, 13:43 PT: notes added in Sections 1.2 to 1.5, two references.** D. Ryabogin, K. Tatarko, V. Yaskin and A. Zvavitch gave a later proof, in all dimensions: for every n ≥ 3 there are two non-congruent origin-symmetric convex bodies in ℝⁿ with equal surface areas of all central hyperplane sections (Hexagon 2612.06353v1, 23 December 2026, Theorem 3; unrefereed; read, not checked line by line; announced in arXiv:2612.37613v1, submitted on 22 December 2026 at 10:06 PT). In arXiv:2612.37613v1 they prove, in all dimensions and without a computer, uniqueness if one of the two bodies is a ball (proof read by two automated readers of this project, no gap found). Theorem 1 of this paper (n = 3) was recorded on 22 December at 06:34 PT. No theorem, proof or number changed. Old and new text at the end of this file.
+
 **28 December 2026, 12:15 PT: note added in Section 1.3 (bodies of revolution), one reference.** The theorem of Howard, Nazarov, Ryabogin and Zvavitch, as it is reported in the literature for two star bodies of revolution, needs a further assumption: a draft of A. Vázquez Velasco (13 December 2026, not refereed; proof read by one automated reader, no gap found) gives two different such bodies, with C^∞ radial functions and equal section perimeters; they are not convex. The theorem is not used in this paper: for smooth bodies of revolution with positive curvature Lemma 4.2 is used. 22 pages as before; no theorem, number or proof changed; the new sentences were not read by the paper auditors. Old and new text at the end of this file.
 
 **22 December 2026, 16:48 PT: note added in Section 1.5 (higher dimensions), two references.** The sentence that called the cases n ≥ 4 open was out of date: two research drafts of A. Vázquez Velasco of 22 December 2026 (not refereed, not checked by us) give a negative answer for i = 1, k = n − 1, n ≥ 4, and a later proof for n = 3. 22 pages as before; no theorem, number or proof changed.
@@ -19,8 +21,8 @@ Target: `targets/central-section-perimeters-2`.
 
 | File | md5 |
 |---|---|
-| `main.tex` | `8138b863e592055d54d64dfbf6957822` |
-| `main.pdf` | `bd1554851b936f88b5d64e15e0282977` |
+| `main.tex` | `37cb9d4f78e3dc3c6331b60f4d3fe568` |
+| `main.pdf` | `3661294a3c1f6401558aedca9d6d2cd4` |
 | `AUDIT_paper_1.md` | `50879eb700fb4e23b0215ac658afbbc3` |
 | `AUDIT_paper_2.md` (with an addendum) | `aac5ab5b95ad474ab1a008f020a57df2` |
 | `code/check_formulas.out` | `29ea395be98ba18a45d912bdbf81b690` |
@@ -159,4 +161,58 @@ According to the reports in \cite[\S3]{RYZ13} and \cite[p.~12]{Gar26}, Howard, N
 A.~V\'azquez Velasco, \emph{Symmetric smooth star bodies with identical central-section perimeters}, research draft (not refereed; automated assistance disclosed by the author), 13~December 2026, 14:05~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/4d7bad8686/research/gardner-star-section-perimeters/PROOF.md} (not accessible on 28~December 2026).
 
 \bibitem[Yas10]{Yas10}
+```
+
+## Notes of 28 December 2026, 13:43 PT (preprints of Ryabogin, Tatarko, Yaskin and Zvavitch)
+
+1. Section 1.2, novelty
+   - Old:
+```
+So Gardner's question has a negative answer. As far as we know, the theorem is new.
+```
+   - New:
+```
+So Gardner's question has a negative answer. As far as we know, the theorem is new. (Note added on 28 December 2026: Ryabogin, Tatarko, Yaskin and Zvavitch \cite[Theorem~3]{RTYZb} gave a later proof that covers all dimensions. For every $n\ge3$ they construct two non-congruent origin-symmetric convex bodies in $\R^n$ whose central hyperplane sections have equal surface areas. The proof is public since 23 December 2026; the result was announced in \cite{RTYZ}, which was submitted on the day on which this paper was written.)
+```
+2. Section 1.4, constant perimeters
+   - Old:
+```
+In the meantime it has been answered positively, with a computer-assisted proof \cite[Theorem~1]{P3} (note added on 22 December 2026).
+```
+   - New:
+```
+In the meantime it has been answered positively, with a computer-assisted proof in \cite[Theorem~1]{P3} and without a computer, in all dimensions, in \cite[Theorem~1]{RTYZ} (notes added on 22 and 28 December 2026).
+```
+3. Section 1.5, higher dimensions
+   - Old:
+```
+It would then be sufficient to find a determinant that changes its sign. We have not studied these signs for $n\ge4$.
+```
+   - New:
+```
+It would then be sufficient to find a determinant that changes its sign. We have not studied these signs for $n\ge4$. (Note added on 28 December 2026: for $i=n-2$ and $k=n-1$, that is, for the surface areas of the central hyperplane sections, this has now been done in \cite{RTYZb}; the answer is negative for every $n\ge3$.)
+```
+4. Section 1.3, without symmetry
+   - Old:
+```
+which gives nothing for symmetric bodies.
+```
+   - New:
+```
+which gives nothing for symmetric bodies. The answer is negative even if one of the two bodies is a ball \cite[Theorem~1]{RTYZb} (note added on 28 December 2026).
+```
+5. New references [RTYZ] and [RTYZb]
+   - Old:
+```
+\bibitem[Rus08]{Rus08}
+```
+   - New:
+```
+\bibitem[RTYZ]{RTYZ}
+D.~Ryabogin, K.~Tatarko, V.~Yaskin and A.~Zvavitch, \emph{A characterization of the Euclidean ball by the surface areas of its central sections}, preprint, 22~December 2026, arXiv:2612.37613v1.
+
+\bibitem[RTYZb]{RTYZb}
+D.~Ryabogin, K.~Tatarko, V.~Yaskin and A.~Zvavitch, \emph{Counterexamples to uniqueness from the surface areas of central sections}, unrefereed preprint, Hexagon 2612.06353v1, 23~December 2026, \url{https://hexagonmath.org/2612.06353v1}.
+
+\bibitem[Rus08]{Rus08}
 ```

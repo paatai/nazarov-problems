@@ -252,3 +252,86 @@ companion paper, version~2.1, 2026.
 ```
 companion paper, version~2.2, 2026.
 ```
+
+## Note of 28 December 2026, 13:43 PT (a second proof by others)
+
+No theorem, number, proof or program changed. Not read by the paper auditors.
+
+29. Abstract, last sentence
+   - Old:
+```
+The proof is computer-assisted: the lower bound in the planar problem and the inequalities at single points are verified by interval arithmetic.
+\end{abstract}
+```
+   - New:
+```
+The proof is computer-assisted: the lower bound in the planar problem and the inequalities at single points are verified by interval arithmetic. A different proof, without a computer and for the surface areas of sections of every dimension in $\R^n$, is in a preprint of Ryabogin, Tatarko, Yaskin and Zvavitch that appeared on the day on which this paper was written.
+\end{abstract}
+```
+30. Section 1.2, analytic families
+   - Old:
+```
+as those of the unit ball. Corollary~\ref{cor:n} is the case $k=2$.
+```
+   - New:
+```
+as those of the unit ball. Corollary~\ref{cor:n} is the case $k=2$. The whole conjecture is proved in \cite{RTYZ}, see \emph{Status} below.
+```
+31. Section 1.2, status
+   - Old:
+```
+is still open'' \cite{Gar26}. Theorem~\ref{thm:main} is new as far as we know.
+```
+   - New:
+```
+is still open'' \cite{Gar26}. Theorem~\ref{thm:main} was then proved twice, independently and by different methods: in this paper, and by Ryabogin, Tatarko, Yaskin and Zvavitch \cite[Theorem~1, Corollary~2]{RTYZ}, who prove Conjecture~2 of \cite{Rus08} for all $n$ and $k$ without a computer. Their preprint was submitted on 22~December 2026 at 10:06~PT and became public in the evening of that day; the proof given here was recorded on the same day at 13:57~PT, and this paper was written before we knew of \cite{RTYZ} (note added on 28~December 2026).
+```
+32. Section 1.4, first part
+   - Old:
+```
+For $k\ge3$ Rusu's conjecture is known, as far as we know, only for bodies close to the ball \cite[Theorem~1]{CSP} and for convex bodies of revolution, the latter by a research draft that is not refereed and that we have not checked \cite{Vaz26}. In particular, we do not know whether an origin-symmetric convex body in $\R^4$ is a ball if all its central hyperplane sections have the same surface area. It is also open, as far as we know, whether
+```
+   - New:
+```
+The first version of this paper asked here for a proof of Rusu's conjecture for $k\ge3$ and for a proof of Theorem~\ref{thm:main} without a computer. Both are given in \cite{RTYZ} (note added on 28~December 2026). For $k\ge3$ we had known the conjecture only for bodies close to the ball \cite[Theorem~1]{CSP} and for convex bodies of revolution, the latter by a research draft that is not refereed and that we have not checked \cite{Vaz26}. It is open, as far as we know, whether
+```
+33. Section 1.4, last sentence
+   - Old:
+```
+for bodies of revolution it does \cite[Corollary~B.1]{CSP}. It would be interesting to have a proof of Theorem~\ref{thm:main} without a computer.
+```
+   - New:
+```
+for bodies of revolution it does \cite[Corollary~B.1]{CSP}.
+```
+34. Section 1.1, last paragraph
+   - Old:
+```
+all of whose central sections have the perimeter $2\pi$ \cite[Theorem~C]{CSP}.
+```
+   - New:
+```
+all of whose central sections have the perimeter $2\pi$ \cite[Theorem~C]{CSP}. The symmetry cannot be omitted either: arbitrarily close to the unit ball there are strictly convex bodies of revolution without a centre of symmetry, with the origin in their interiors, all of whose central sections have the perimeter $2\pi$ \cite[Theorem~1]{RTYZb} (note added on 28~December 2026).
+```
+35. Reference [CSP], version number
+   - Old:
+```
+companion paper, version~2.2, 2026.
+```
+   - New:
+```
+companion paper, version~2.3, 2026.
+```
+36. New references [RTYZ] and [RTYZb]
+   - Old:
+```
+\bibitem[Rus08]{Rus08}
+```
+   - New:
+```
+\bibitem[RTYZ]{RTYZ} D.~Ryabogin, K.~Tatarko, V.~Yaskin and A.~Zvavitch, \emph{A characterization of the Euclidean ball by the surface areas of its central sections}, preprint, 22~December 2026, arXiv:2612.37613v1.
+
+\bibitem[RTYZb]{RTYZb} D.~Ryabogin, K.~Tatarko, V.~Yaskin and A.~Zvavitch, \emph{Counterexamples to uniqueness from the surface areas of central sections}, unrefereed preprint, Hexagon 2612.06353v1, 23~December 2026, \url{https://hexagonmath.org/2612.06353v1}.
+
+\bibitem[Rus08]{Rus08}
+```
