@@ -44,7 +44,6 @@
    526| some $m\in \Z$. Each traversing arc lies in the set $E_+$ which we
 -----
   1574| 
-  1575| %77777
   1576| 
   1577| \section{Discussion and questions}\label{sect7}
   1578| 

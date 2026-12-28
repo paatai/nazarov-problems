@@ -20,16 +20,12 @@
 -----
    193| regular graphs (see \ref b.Wormald:survey/), which were first obtained by other
    194| techniques.
-   195| Furthermore, B.~Szegedy (personal communication, 2009) %\ref b.Szegedy:LG/ 
+   195| Furthermore, B.~Szegedy (personal communication, 2009) %
    196| conjectures that the possible values for the
    197| densities of independent sets in random $d$-regular graphs coincides with
    198| the possible densities of independent sets as IID factors in $d$-regular
    199| trees. (This is part of a much more general conjecture.)
-   200| %Some results on IID factors on trees that are independent sets or
 -----
-   201| %matchings with weights on the vertices or edges, with the goal of
-   202| %maximizing the weight, are in \ref b.GNS:maxwt/.
-   203| %\msnote{Do we want "IID" or "i.i.d."?}
 -----
    224| Since matchings are independent sets in line graphs, we also discuss in
    225| \ref s.hoff/ some

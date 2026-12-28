@@ -6,8 +6,6 @@
     30| \newtheorem{conjecture}{Conjecture}
     31| \newtheorem{problem}{Problem}[section]
     32| 
-    33| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    34| %% AUTHOR: Fill in meta-data below:
 -----
    513| \mathbb{E} \widetilde{O}(f, |\nabla f|)\leq \mathbb{E} M(f, |\nabla f|) \leq M(\mathbb{E} f, 0)\,.
    514| \end{align}

@@ -18,7 +18,6 @@
    234| boundedness of operator $T_{\sigma}L^{2}(u) \to L^{2}(v)$ is 
    235| equivalent to the uniform boundedness of the operators 
 -----
-   267| %%
    268| in the sense that $A_{a} \in {\mathcal M}$ for all $a \in \ell^{\infty}$.
    269| 
    270| We are going to investigate the question when \eqref{0.3} holds, that is when

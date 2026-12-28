@@ -21,7 +21,6 @@
    183| 
    184| 
 -----
-   291| %holds for all $f\in L^2(w)$. 
    292| \end{thm}
    293| 
    294| It is well known that the previous theorem will imply the following {\it differential embedding theorem}, which was instrumental in the solution of the bump conjecture in \cite{NRTV1}, \cite{NRTV2}.
@@ -39,7 +38,6 @@
    323| \label{C2}
    324| Let $\{\al_I\}_{I\in \cD}$ be a Carleson sequence as in \eqref{C1}. Let $\Psi$ be as in subsection \ref{orlicz}.  Then for any weight $w$  such that $\bn\ci \Psi(N_I^w)<\infty$ for all $I\in \cL$
 -----
-   338| %holds for all $f\in L^2(w)$. 
    339| \end{thm}
    340| 
    341| It is well known that the previous theorem will imply the following {\it differential embedding theorem}, which was instrumental in the solution of the bump conjecture in \cite{NRTV1}, \cite{NRTV2}.

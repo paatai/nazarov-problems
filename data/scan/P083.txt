@@ -64,9 +64,8 @@
    233| 
    234|  Note that the set $E_{\delta}^q(B_0)$ is open. To see this, let $(x_j)_j$ be a sequence in $\mathbf{R}^d\backslash E_{\delta}^q(B_0)$ that converges to some $x\in \mathbf{R}^d$.  For each $j$, we have $\mu(B(x_j,r_j))\leq \delta r_j^s$ for some $r_j \in [\frac{r_0}{2^{q}}, \frac{r_0}{4}]$. By passi
    235| 
-   236| The quantitative version of Vihtil\"{a}'s theorem should read that, provided the Riesz transform is bounded, the measure of the exceptional set $E_{\delta}^{q}(B_0)$ should decrease with $q$ at a specific rate. %For a fixed $\varepsilon\in(0,1)$, the following proposition holds.
+   236| The quantitative version of Vihtil\"{a}'s theorem should read that, provided the Riesz transform is bounded, the measure of the exceptional set $E_{\delta}^{q}(B_0)$ should decrease with $q$ at a specific rate. %
    237| \begin{prop}\label{qualv}Suppose $||R(\mu)||_{L^{\infty}}\leq 1$.  Then there exist positive constants $C_{16}$ and $\beta$, depending on $s$ and $d$, such that
-   238| %for every
 -----
    323| 
    324| \begin{proof}  The existence of the ball follows from the pigeonhole principle.  Indeed, for a constant $a\in(0,\frac{1}{2}]$ to be chosen momentarily, consider a disjoint packing of balls $D_j$ with radius $a(2^{n(d-s)}\delta)^{1/d} r$ into the ball $\frac{1}{2} B$, such that $\operatorname{dist}(D
@@ -82,11 +81,9 @@
    522| 
    523| Consider two compact sets $\widetilde{E}$ and $\Omega$, both contained in an open ball $B$ of radius $\rho$.  Suppose $\widetilde{E}\subset \Omega$, and $\operatorname{dist}(\widetilde{E}, \partial\Omega)\geq\varepsilon \rho$.  A triple $(\Omega, \widetilde{E}, B)$ satisfying these properties is cal
    524| 
-   525| %Let $m=\mu(\mathbf{R}^d)>0$.
    526| 
    527| (i) \textbf{\textit{The top cover.}}   At each point $x\in \widetilde{E}$, consider the set of all good scales $2^{-k}$ satisfying $2^{-k}\leq \varepsilon \rho/4$, and denote by $r_x$ the largest of those good scales.  We will apply the Vitali construction to the balls $\{B(x,r_x)\}_{x\in\widetilde{
 -----
-   557| %Note that each $x\in \widetilde{E}$ is covered by a ball $B(c_j, 3r_j)$, for $j\in \{1,\dots, J\}$, with $r_j\geq r_x$. Indeed, by inspection of the proof of the Vitali covering lemma, such a ball exists within the (possibly) infinite Vitali cover of $(B(c, r_c))_{c\in \widetilde{E}}$.  Since the f
    558| 
    559| (ii)  \textbf{\textit{From the top cover to the bottom cover.}}  Suppose that $M>1$ and $\delta<\min\bigl(1, \tfrac{\Delta}{2^{s+1}}\bigl)$.  Fix $q\in \mathbf{N}$ such that $q$ is slightly greater than $\varepsilon^{-1}\exp[C_{16}2^{s\beta}M^{s\beta}/\delta^{\beta}].$  For each $j\in \{1, \dots, J\
    560| Then $F$ is an open set, and (\ref{meastj}) implies that $\mu(F) \leq \frac{C_{19}\varepsilon}{\Delta}\mu(\Omega)$.
@@ -96,13 +93,10 @@
    564| \end{equation}
 -----
    626| 
-   627| %To continue the cover, define $M_1 = \sup\{\rho(x): x\in \widetilde{E}\backslash (F \cup \bigcup_{j=1}^{n} B_j)$.  Choose a ball $B_{n+1}=B(x_{n+1}, \rho(x_{n+1}))$ with $x_{n+1}\in \widetilde{E}\backslash (F \cup \bigcup_{j=1}^{n} B_j)$ and $\rho(x_{n+1})\in (M_1/2, M_1]$.  We then follow the pack
    628| 
    629| A ball $B(x, \rho(x))$ would only remain unselected if $x\in B_j$ for a ball $B_j$ with $\rho_j \geq \rho(x)$.  Therefore, the balls $B_j$ form an open cover of the compact set $\widetilde{E}\backslash F$.  It follows from compactness that the selection algorithm terminates with a finite sequence $\
    630| 
    631| The selection rule guarantees that a centre $x_j$ does not lie in any ball $B_k$ for $k\neq j$.  This is immediate for $k<j$. If $k>j$ then $\rho_k\leq \rho_j$, and so $x_j\in B_k$ implies that $x_k\in B_j$, which contradicts the choice of $B_k$. Suppose now that $z$ lies in the intersection of two 
-   632| %$\displaystyle\Bigl|\frac{x_j}{|x_j|} - \frac{x_k}{|x_k|}\Bigl|\geq 1.$
-   633| %By compactness of the unit sphere, it follows that $p\leq C_{20}$.  Hence the Besicovitch balls $(B_j)_j$ have a finite covering number of $C_{20}$, with $C_{20}$ depending only on dimension.
 -----
    667| 
    668| e) \emph{Low density cells.}  For each $j=1,\dots,K$, the cell $\Omega_j \subset B_j$ and \begin{equation}\label{bottomlowdens}\mu(M B_j)\leq 2M^s\delta \rho_j^s.\end{equation}
@@ -110,7 +104,6 @@
    670| f) \emph{Thick cells}.  By their definition, each cell $\Omega_j$ contains an open ball of radius $\varepsilon \rho_j$.
    671| 
    672| g) \emph{Associated top cover balls.}  Each cell $\Omega_j$ can be associated to a top cover ball $T_k = B(z_k, 4r_k)$, for some $k\in \{1,\dots, J\}$, so that $M\rho_j \leq r_k$, $\Omega_j\subset B_j \subset T_k$, and $\operatorname{dist}(B_j, \partial T_k)\geq r_k.$  To see this, note that the bot
-   673| %\begin{rem}[The uniform cost of a layer in good scales]\label{gdscrem}Suppose each $x\in E\cap \widetilde{B}$ has at least $S$ good scales $k$ with $2^{-k}<\varepsilon \rho/12$.  Then each $x\in \widetilde{B}_j\cap E$ has at least $S-\lfloor q+\log_2M + \log_2 \varepsilon +\log_2 12\rfloor$ good sc
    674| 
 -----
    982| 
@@ -124,7 +117,6 @@
 -----
   1493| \begin{equation}\label{czcapdef}\nonumber
   1494| \gamma_s(E) = \sup\{\mu(E):\mu\in \mathcal{M}^+(\mathbf{R}^d),\, \operatorname{supp}(\mu)\subset E,\, ||R(\mu)||_{L^{\infty}}\leq 1\bigl\}.\end{equation}
-  1495|  %where  $\displaystyle \mathcal{E} = \bigl\{\mu\in \mathcal{M}^+(\mathbf{R}^d): \operatorname{supp}(\mu)\subset E,\, ||R(\mu)||_{L^{\infty}}\leq 1\bigl\}.$
   1496| A well-known conjecture is the following (see \cite{ENV10,Tol11}):
   1497| \begin{thmb}Suppose that $d\geq 2$ and $0<s<d$, $s\not\in \mathbf{N}$.  There exist positive constants $A_1$ and $A_2$, depending on $s$ and $d$, such that for every compact set $E\subset\mathbf{R}^d$,
   1498| \begin{equation}\label{capconj}A_1\operatorname{cap}_{\Phi,s}(E)\leq \gamma_s(E) \leq A_2\operatorname{cap}_{\Phi,s}(E),
@@ -132,7 +124,7 @@
   1500| with $\Phi(t)=t^2$.\end{thmb}
 -----
   1501| 
-  1502| In the literature, the capacity $\text{cap}_{\Phi,s}(E)$, with $\Phi(t)=t^2$ is often denoted by $\text{cap}_{\frac{2}{3}(d-s), \frac{3}{2}}(E)$, see for example \cite{AH96}.  %While this notation is very useful is some contexts  (see for example \cite{AH96}), it is not particularly instructive here
+  1502| In the literature, the capacity $\text{cap}_{\Phi,s}(E)$, with $\Phi(t)=t^2$ is often denoted by $\text{cap}_{\frac{2}{3}(d-s), \frac{3}{2}}(E)$, see for example \cite{AH96}.  %
   1503| 
   1504| The conjecture above has been proven for $s\in (0,1)$ by Mateu, Prat and Verdera \cite{MPV05}.  Recently, an analogue has been proven for $s=0$ by Adams and Eiderman \cite{AE12}.  Both of these papers use curvature methods in order to prove their results, a technique which appears absent when $s>1$,
   1505| 

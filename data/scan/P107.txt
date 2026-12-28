@@ -40,7 +40,6 @@
    197| 
    198| Theorem~\ref{mth} does not hold in general for the centered maximal function operator $M_{0}f$. Indeed, let $K$ be the unit ball in $\mathbb{R}^{n}$, $n \geq 3$. Take $f(x) = \min\{|x|^{2-n},1\}$ where $p>\frac{n}{n-2}$. Then $f \in L^{p}(\mathbb{R}^{n})$, and, since $f$ is superharmonic, we have $M
    199| 
-   200| % (Commented) We do not have such examples for the remaining set of exponents $p$ and $n$  because if we had a function  $f \in L^{p}(\mathbb{R}^{n})$ with $\| M_{0} f \|_{p} = \| f\|_{p}$ then we would have $M_{0}f =f$, and thus $f$ would be superharominic.  
 -----
    205| 
    206| In Section~\ref{unc} we provide a simple proof of Theorem~\ref{mth} in the case when $\lambda=1$. In Section~\ref{acen} we adapt the proof to the general case  $\lambda\in (0,1)$.
@@ -61,7 +60,6 @@
    257|  It is not difficult to see that the set of dyadic cubes $\mathcal{Q}$   in $\mathbb{R}^{n}$ is $2^{n}$-dense, and this is the smallest $\lambda$ one can choose. In this case we recover the inequality proved by  Melas, Nikolidakis and Stavropoulos (see~\cite{MNS1}).
 -----
    322| 
-   323| %The first property is consequence of Lemma A. For the second property, notice that if $f(x)>t$ then there is the maximal set  $K' \in \mathcal{K}$ by inclusion with center at $x$ such that  $\av{f}{K'}=t$. Clearly $K$ belongs to $\mathcal{K}(t)$. Since the extracted cover has a set $K_{t,\ell}$ suc
    324| 
    325| Unfortunately it is not true that if $t> M_{\lambda}f(x)$ then $\psi(x,t)=0$, and therefore we cannot repeat the proof as in the previous section.  However, to compensate for the lack  of this property we  will prove the following dichotomy.
    326| \begin{lemma}\label{either}
@@ -85,4 +83,3 @@
    515| \bigskip 
    516| \subsection*{Remark 2}
    517|  We  omit  the explanation of why we consider this special function $B(x,y,z; \lambda)$ because it is not necessary for the formal proof. However, the reason lies in the geometry of the solution of the relevant homogeneous Monge--Amp\`ere equation. The function appeared for the first time in ~\cite{
-   518|  %We consider the following extremal problem 

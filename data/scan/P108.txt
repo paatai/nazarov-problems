@@ -17,9 +17,6 @@
    139| 
    140| Together with Maria Carmen Reguera and Xavier Tolsa \cite{JNRT}, we recently showed that the Mateu-Prat-Verdera characterization for the boundedness of the Riesz transform continues to hold in the case $s\in (d-1,d)$.  It is an open problem whether the boundedness of the $s$-Riesz transform is equiv
    141| 
-   142| %It was recently shown by Chousionis-Prat-Tolsa \cite{CPT} that, for $s\not\in \mathbb{Z}$ and any finite non-atomic measure $\mu$,
-   143| %$$\mathcal{W}_2(\mu, \R^d)\approx \!\int_{\R^d}\!\int_0^{\infty}\!\Bigl(\frac{\mu(B(x,r))}{r^s}-\frac{\mu(B(x,2r))}{(2r)^s}\Bigl)^2\frac{dr}{r}d\mu(x),
-   144| %$$
 -----
    150| 
    151| One can view Theorem \ref{thm1} as a non-integer variant of a theorem of David and Semmes \cite{DS}, which states that if $s\in \mathbb{Z}$ and $\mu$ is an Ahlfors-David regular measure, then all $s$-dimensional CZO's are bounded in $L^2(\mu)$ if and only if $\mu$ is uniformly rectifiable\footnote{I
@@ -58,14 +55,11 @@
    189| The separability of $C_0(\R^d)$ along with the Riesz representation theorem, yields the following weak compactness result: If $\mu_k$ is a sequence of measures such that $\sup_k \mu_k(B(0,R))<\infty$ for every $R>0$, then the sequence has a weakly convergent subsequence.
    190| \end{itemize}
 -----
-   196| %$$
    197| 
    198| 
    199| Let $\mathcal{D}=\mathcal{D}(\mathcal{Q})$ denote the lattice of concentric triples of open dyadic cubes from a dyadic lattice $\mathcal{Q}$.  Cubes in the lattice $\mathcal{D}$ are not disjoint on a given level, but have finite overlap.
    200| 
-   201| Set $Q_0= 3(0,1)^d = (-1,2)^d$.  For a cube $Q\in \dy$, we set $\mathcal{L}_Q$ to be the canonical linear map (a composition of a dilation and a translation) satisfying $\mathcal{L}_Q(Q_0)=Q$.  %We may write
-   202| %$$\mathcal{L}_Q(x) = x_Q=\frac{\ell(Q)}{\ell(Q_0)}x,
-   203| %$$
+   201| Set $Q_0= 3(0,1)^d = (-1,2)^d$.  For a cube $Q\in \dy$, we set $\mathcal{L}_Q$ to be the canonical linear map (a composition of a dilation and a translation) satisfying $\mathcal{L}_Q(Q_0)=Q$.  %
 -----
    519| 
    520| The proposition gives a complete description of smoothly reflectionless measures:  Any measure of the form $\sum_{x\in E}f(x)\mathcal{H}^k|(V+x)$, for a symmetric uniformly discrete set $E$, a  non-negative symmetric function $f$ on $E$, and a linear subspace $V$ of dimension $k$, is smoothly reflec

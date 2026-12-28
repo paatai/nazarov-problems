@@ -33,7 +33,6 @@
   3026| {\sc A. McIntosh}, {\em Counterexample to a question on commutators},
   3027| Proc. Amer. Math. Soc. {\bf29} (1971) 337--340.
   3028| 
-  3029| %\bibitem[NP1]{NP0} {\sc F.L. Nazarov} and {V.V. Peller}, {\em Lipschitz functions of perturbed operators}, C.R. Acad. Sci. Paris, S\'er I {\bf347} (2009), 857--862.
   3030| 
 ===== data/src/P102/classstartscr.tex (176 lines, 1 hits)
 -----

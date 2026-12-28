@@ -1,7 +1,6 @@
 ===== data/src/P121/exponentially-many-paths-finite5.tex (841 lines, 6 hits)
 -----
     23| 
-    24| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% environments %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     25| \newtheorem{theorem}{Theorem}
     26| \newtheorem{conj}{Conjecture}
     27| 
@@ -15,15 +14,13 @@
     35| \newtheorem{conjecture}[conj]{Conjecture}
     36| \newtheorem{question}[conj]{Question}
     37|   
-    38| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Equations et proof %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     39| \newcommand{\be}[1]{\begin{equation}\label{#1}}
 -----
     40| \newcommand{\ee}{\end{equation}}
 -----
    285| 
-   286| %\noindent Let us mention several possible extensions. First, the probability goes to 1 exponentially fast whenever $\Theta$ is bounded (which is the case in a number of applications). Second, the ingredients of the proof extend to other context. 
    287| 
-   288| We use independence only in the first step. We did not attempt to prove this statement in a more general context, but it seems likely that such an extension exists. %The second step does not really rely on independence. In particular, the transformations performed with the help of Lemma~\ref{princip
+   288| We use independence only in the first step. We did not attempt to prove this statement in a more general context, but it seems likely that such an extension exists. %
    289| 
    290| It also seems very likely that the theorem can be generalized to the non-directed case. In this case, the maximization problem is done on self-avoiding paths of length $n$. The techniques applied here should extend, even though one should be careful to modify them accordingly, which would require a 
    291| 

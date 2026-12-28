@@ -1,4 +1,4 @@
-===== data/src/P111/main.tex (2828 lines, 31 hits)
+===== data/src/P111/main.tex (2828 lines, 30 hits)
 -----
     40| \newtheorem{cor}[thm]{Corollary}
     41| \newtheorem{lem}[thm]{Lemma}
@@ -18,7 +18,6 @@
    163|  This statement is by no means intuitive because there is no a priori reason for the boundedness of a Calder\'{o}n-Zygmund operator coming from the cancelation in the kernel to be equivalent to the boundedness of a (non-linear) positive operator.  The `only if' direction of the theorem fails for $s\
    164| 
    165| The `if' direction of Theorem \ref{introthm} holds for any $s\in (0,d)$, integer or not, and is not particularly subtle.  The proof is essentially contained in the paper \cite{MPV}, see also \cite{ENV1}.  A rather similar argument had also previously appeared in Mattila's paper \cite{Mat1}.  For a c
-   166| %It is an open problem whether the Theorem \ref{introthm} continues to hold if $s\in (1,d-1)$, $s\not\in \mathbb{Z}$.    We would be surprised if it didn't.
    167| 
 -----
    179| 
@@ -29,15 +28,6 @@
    184| \begin{thm}\label{remove} Fix $\alpha\in (1,2)$.  A compact set $E$ is $\alpha$-removable in the Lipschitz category if and only if it cannot support a non-zero measure $\mu$ with \begin{equation}\label{Wolffuniform}\sup_{x\in \R^d}\int_0^{\infty}\Bigl(\frac{\mu(B(x,r))}{r^{d-\alpha+1}}\Bigl)^2\frac{
    185| which is to say that $\operatorname{cap}_{\tfrac{2}{3}(\alpha-1), \tfrac{3}{2}}(E)=0$ in the language of non-linear potential theory (see \cite{AH}).
    186| \end{thm}
------
-   187| 
-   188| We refer to the book \cite{AH} for more information on the capacity $\operatorname{cap}_{\tfrac{2}{3}(\alpha-1), \tfrac{3}{2}}(E)$, including its role in approximation theory for Sobolev spaces.  It was previously known that non-removable sets for the $\alpha$-Laplacian with $\alpha\in (1,2)$ necess
-   189| 
-   190| The direct analogue of Theorem \ref{remove} fails for the Laplacian operator ($\alpha=2$), where hyperplanes are non-removable for the Lipschitz harmonic functions\footnote{Notice two things: (1) the function $\max(x_d,0)$ ($x=(x_1,\dots,x_d)\in \R^d$) is a Lipschitz harmonic function outside of the
-   191| 
-   192| 
-   193| \part*{Part 0: Preliminaries}
-   194| 
 -----
    197| Fix $d\geq 2$ and $s\in (d-1,d)$.  We set $K(x) = \tfrac{x}{|x|^{s+1}}$ to be the $s$-Riesz kernel.
    198| 
@@ -62,9 +52,7 @@
    225| 
    226| Let $\mathcal{D}=\mathcal{D}(\mathcal{Q})$ denote the lattice of concentric triples of open dyadic cubes from $\mathcal{Q}$.  Cubes in $\mathcal{D}$ are therefore not disjoint on a given level, but have finite overlap.
    227| 
-   228| Set $Q_0= 3(0,1)^d = (-1,2)^d$.  For a cube $Q\in \dy$, we set $\mathcal{L}_Q$ to be the canonical linear map (a composition of a dilation and a translation) satisfying $\mathcal{L}_Q(Q_0)=Q$.  %We may write
-   229| %$$\mathcal{L}_Q(x) = x_Q=\frac{\ell(Q)}{\ell(Q_0)}x,
-   230| %$$
+   228| Set $Q_0= 3(0,1)^d = (-1,2)^d$.  For a cube $Q\in \dy$, we set $\mathcal{L}_Q$ to be the canonical linear map (a composition of a dilation and a translation) satisfying $\mathcal{L}_Q(Q_0)=Q$.  %
 -----
    259| 
    260| \begin{lem}[Semi-continuity of the weak limit]\label{semicontinuity}  Suppose that $\mu_k$ converge weakly to $\mu$.  Then
@@ -115,7 +103,6 @@
    515| 
    516| In lieu of a complete description of the reflectionless measures for the $s$-Riesz transform, we employ two non-existence results for reflectionless measures.  Firstly, we use Proposition \ref{regularprop} below, which is the main technical result for the Riesz transform from \cite{JN3}.  The second
    517| 
-   518| %Once the rule $\mathcal{F}$ is introduced, there are two distinct components of the proof needed to establish (\ref{Deltgenest}):
 -----
   1263| 
   1264| \subsection{Density properties of $\mu$}\label{limitdensityprops}
@@ -223,14 +210,8 @@
   2671| 
   2672| $\bullet$  $\langle (-\Delta)^{\alpha/2}F, \varphi\rangle=0$ for every $\varphi\in C^{\infty}_0(U)$,
 -----
-  2687| %Let's examine the convolution on the right hand side:
-  2688| %$$\int_{\R^d\backslash B(x_0,\rho)}\frac{c_{d,\alpha}\rho^{\alpha}}{(|x_0-y|^2-\rho^2)^{\alpha/2}}\frac{\nabla F_{\eps}}{|x_0-y|^d}dm_d(y).
-  2689| %$$
   2690| Let us introduce a smooth function $\psi\in C^{\infty}(\R^d)$ such that $\psi\equiv 0$ in $\R^d\backslash U_{\rho}$, and $\psi\equiv 1$ inside $U_{2\rho}$ (an open set that contains $\overline{B(x_0, \rho)}$).  Then we split the convolution $P^{\alpha}_{x_0,\rho}*(\nabla F_{\eps})(x_0)$ into a local
-  2691| %$$I=\int_{\R^d\backslash B(x_0,\rho)}\frac{c_{d,\alpha}\rho^{\alpha}}{(|x_0-y|^2-\rho^2)^{\alpha/2}}\frac{\nabla F_{\eps}(y)\psi(y)}{|x_0-y|^d}dm_d(y),
-  2692| %$$
   2693| a non-local term $II=P^{\alpha}_{x_0,\rho}*([1-\psi]\nabla F_{\eps})(x_0)$.
-  2694| %$$II=\int_{\R^d\backslash B(x_0,\rho)}\frac{c_{d,\alpha}\rho^{\alpha}}{(|x_0-y|^2-\rho^2)^{\alpha/2}}\frac{\nabla F_{\eps}(y)(1-\psi(y))}{|x_0-y|^d}dm_d(y).
 -----
   2711| 
   2712| 
@@ -246,6 +227,5 @@
   2798| 
   2799| \bibitem[NTV2]{NTV2} F. Nazarov, S. Treil, and A. Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces that proves a conjecture of Vitushkin.} Preprint (1999). arXiv:1401.2479.
   2800| 
-  2801| %\bibitem[Pra]{Pra} L. Prat, \emph{Potential theory of signed Riesz kernels: capacity and Hausdorff measure}. Int. Math. Res. Not. 2004, no. \textbf{19}, 937--981.
   2802| 
   2803| \bibitem[Pra]{Pra} L. Prat, \emph{On the semiadditivity of the capacities associated with signed vector valued Riesz kernels.} Trans. Amer. Math. Soc. \textbf{364} (2012), no. 11, 5673--5691.

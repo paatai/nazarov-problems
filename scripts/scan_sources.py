@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Keyword scan of downloaded sources: writes data/scan/<Pid>.txt with numbered context around
-phrases that typically introduce open problems, questions and conjectures."""
+phrases that typically introduce open problems, questions and conjectures. Only printed text is
+scanned: passages that the authors commented out in their TeX files are left out."""
 import glob, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -13,6 +14,26 @@ PAT = re.compile(
     r"challenging|mystery|mysterious|puzzle|\bopen\b)",
     re.I,
 )
+COMMENT = re.compile(r"(?<!\\)((?:\\\\)*)%.*")
+
+
+def printed(lines):
+    """The lines of a TeX file, with None for those that TeX does not print: % lines, comment
+    environments and everything after \\end{document}. A comment at the end of a line is cut off."""
+    out, hidden, ended = [], False, False
+    for l in lines:
+        if ended or hidden:
+            hidden = hidden and r"\end{comment}" not in l
+            out.append(None)
+        elif l.lstrip().startswith(r"\begin{comment}"):
+            hidden = r"\end{comment}" not in l
+            out.append(None)
+        elif l.lstrip().startswith("%"):
+            out.append(None)
+        else:
+            out.append(COMMENT.sub(r"\1%", l))
+            ended = r"\end{document}" in out[-1]
+    return out
 
 
 def main():
@@ -27,7 +48,9 @@ def main():
                 lines = open(f, errors="ignore").read().splitlines()
             except OSError:
                 continue
-            hits = [i for i, l in enumerate(lines) if PAT.search(l) and not l.lstrip().startswith("%")]
+            if not f.endswith(".txt"):
+                lines = printed(lines)
+            hits = [i for i, l in enumerate(lines) if l is not None and PAT.search(l)]
             if not hits:
                 continue
             rel = os.path.relpath(f, ROOT)
@@ -40,7 +63,8 @@ def main():
                 out.append("-----")
                 for j in range(lo, hi):
                     if j not in shown:
-                        out.append(f"{j + 1:6d}| {lines[j][:300]}")
+                        if lines[j] is not None:
+                            out.append(f"{j + 1:6d}| {lines[j][:300]}")
                         shown.add(j)
         open(os.path.join(ROOT, "data", "scan", pid + ".txt"), "w").write("\n".join(out) + "\n")
 

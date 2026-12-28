@@ -1,13 +1,10 @@
 ===== data/src/P099/main.tex (1875 lines, 12 hits)
 -----
-   196| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
    197| \begin{document}
    198| 
    199| \title[$A_1$ conjecture]{A Bellman function counterexample to the $A_1$ conjecture:  the blow-up of the weak norm  estimates of weighted singular operators}
    200| \author{Fedor Nazarov}
-   201| %\address{Universidad de Sevilla}
    202| \author{Alexander Reznikov}
-   203| %\address{Dept. of Mathematics, Brown University}
 -----
    215| 
    216| 

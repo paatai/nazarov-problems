@@ -18,7 +18,6 @@
    454| 
    455| \br\label{Brmk}
 -----
-   508| %hence, by Riesz--Thorin interpolation, for $x$ in $L^p(0,+\infty)$, $p \geq 2$.
    509| \er
    510| 
    511| We believe that Theorem \ref{mainthm} may be of its own interest, but as far as the questions in \cite{PZ1} are

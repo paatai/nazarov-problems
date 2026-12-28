@@ -1,7 +1,5 @@
 ===== data/src/P132/DnodalArxiv.tex (857 lines, 9 hits)
 -----
-    48| %
-    49| %%\theoremstyle{Theorem}
     50| \newtheorem{theorem}{Theorem}
     51| \newtheorem{question}{Problem}
     52| \newtheorem*{theoremA}{Theorem {$\mathbf{1'}$}}
@@ -22,7 +20,6 @@
    106| In this article we consider the case of eigenfunctions of the Euclidean Laplace operator on a bounded domain with sufficiently regular boundary and the Dirichlet boundary condition. One of our results is the following.
    107| \begin{theorem}\label{th:main}
 -----
-   128| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
    129| 
    130| \section{Preliminaries}\label{s:pre}
    131| \subsection{Smoothness of the boundary} Some of the tools used in the current paper should be compared to those in \cite{T}, where the following {\it boundary uniqueness conjecture} is studied.
@@ -48,9 +45,9 @@
 -----
    838| \bibitem{KN} I. Kukavica, K. Nystr\"om, 
    839| {\it Unique continuation on the boundary for Dini domains}, 
-   840| Proc. Amer. Math. Soc. 126 (1998), no. 2, 441--446, %doi:10.1090/S0002-9939-98-04065-9.
+   840| Proc. Amer. Math. Soc. 126 (1998), no. 2, 441--446, %
    841| \bibitem{La} E. M. Landis, {\it Some questions in the qualitative theory of second-order elliptic equations}, Uspehi Mat. Nauk. 18 (1963), no. 1, 3--62.
-   842| \bibitem{L} F. Lin, {\it Nodal sets of solutions of elliptic and parabolic equations}, Comm. Pure Appl. Math.,  44 (1991), no.3, 287--308. %doi:10.1002/cpa.3160440303.
+   842| \bibitem{L} F. Lin, {\it Nodal sets of solutions of elliptic and parabolic equations}, Comm. Pure Appl. Math.,  44 (1991), no.3, 287--308. %
    843| \bibitem{LZ} F. Lin, J. Zhu
    844| {\it Upper bounds of nodal sets for eigenfunctions of eigenvalue problems,} arXiv:2005.04079.
    845| \bibitem{L1} A. Logunov, {\it Nodal sets of Laplace eigenfunctions: polynomial upper estimates of the Hausdorff measure},  Ann. of Math. (2) 187 (2018), no. 1, 221--239, arXiv:1605.02587. 
@@ -60,4 +57,4 @@
    848| \bibitem{LM0} A. Logunov, E. Malinnikova, {\it Nodal sets of Laplace eigenfunctions: estimates of the Hausdorff measure in dimensions two and three,} 50 years with Hardy spaces, 333--344, Oper. Theory Adv. Appl., 261, Birkha\"user/Springer, 2018,  	arXiv:1605.02595.
    849| \bibitem{LM} A. Logunov, E. Malinnikova, {\it Lecture notes on quantitative unique continuation for solutions of second order elliptic equations,} IAS/Park City Math. Series, 
    850| Volume 27, 2020, 1--34, arXiv:1903.10619.
-   851| \bibitem{KM} J. Korevaar, J.L.H. Meyers, {\it Logarithmic convexity for supremum norms of harmonic functions}, Bull. London Math. Soc. 26 (1994), no. 4, 353--362. %doi:10.1112/blms/26.4.353.
+   851| \bibitem{KM} J. Korevaar, J.L.H. Meyers, {\it Logarithmic convexity for supremum norms of harmonic functions}, Bull. London Math. Soc. 26 (1994), no. 4, 353--362. %

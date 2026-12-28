@@ -32,7 +32,7 @@
    143| 
    144| In the third part of the paper, we specialize to the case of the $s$-Riesz transform.   We pose the following question regarding the structure of reflectionless measures for the $s$-Riesz transform:
    145| 
-   146| \begin{ques}\label{reflconj}  Suppose that $\mu$ is a reflectionless measure for the $s$-Riesz transform.  %Is it true that $\mu$ has the following structure?
+   146| \begin{ques}\label{reflconj}  Suppose that $\mu$ is a reflectionless measure for the $s$-Riesz transform.  %
    147| \begin{enumerate}
    148| \item If $s\not\in \mathbb{Z}$, then is $\mu$ necessarily the zero measure?
 -----
@@ -50,7 +50,6 @@
    160| \end{prop}
    161| 
 -----
-   162| %The scheme of the proof in the Eiderman-Nazarov-Volberg theorem was one of the main technical innovations involved in Nazarov, Tolsa, and Volberg's result \cite{NTV12}.  Thus, the new proof of this theorem is of interest in its own right.
    163| 
    164| 
    165| We are a long way from understanding the reflectionless measures for the Riesz transform well enough to answer Question \ref{reflconj} in either the affirmative or negative, but at least we are able to show that their structure is very different from reflectionless measures for general CZOs.
@@ -82,8 +81,6 @@
    242| To see this, first note that by the Cauchy-Schwarz inequality, it suffices to show that $\int_{\mathbb{R}^d} \tfrac{1}{(\delta+|x-y|)^{2s}}d\mu(y)\leq \tfrac{C}{\delta^s}.$
    243| The integral in question is smaller than $\int_{B(x,\delta)}\frac{1}{\delta^{2s}}d\mu(y) + \int_{\mathbb{R}^d\backslash B(z,\delta)}\frac{1}{|x-y|^{2s}}d\mu(y).
    244| $
-   245| %But now $\int_{\mathbb{R}^d}|K_{\delta}(x-y)|^2d\mu(y) \leq \int_{B(x,\delta)}\frac{|x-y|^2}{\delta^{2s+2}}d\mu(y) + \int_{\mathbb{R}^d\backslash B(z,\delta)}\frac{1}{|x-y|^{2s}}d\mu(y).
-   246| %$
    247| The first term here is trivially bounded by $\tfrac{\mu(B(x,\delta))}{\delta^{2s}}\leq \tfrac{\Lambda }{\delta^s}$, while the second term is bounded by $\tfrac{C}{\delta^s}$ due to the following standard estimate:
 -----
    480| \begin{equation}\begin{split}\nonumber\T1_{\mu,\delta}(1)&(x)= T_{\mu,\delta}(\varphi)(x) - \int_{B'}\eta_{B'} T_{\mu}(\varphi)d\mu \\

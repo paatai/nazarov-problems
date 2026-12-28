@@ -1,4 +1,4 @@
-===== data/src/P110/main.tex (2166 lines, 15 hits)
+===== data/src/P110/main.tex (2166 lines, 13 hits)
 -----
     42| \newtheorem{cor}[thm]{Corollary}
     43| \newtheorem{lem}[thm]{Lemma}
@@ -29,7 +29,6 @@
    188| 
    189| 
    190| 
-   191| %  Choose a non-negative non-increasing function $\varphi\in C^{\infty}([0,\infty))$, such that $\supp(\varphi)\subset [0,2)$ and $\varphi\equiv 1$ on $[0, 1)$.  We form the classical square function
 -----
    206| \begin{thmx}[Mateu-Prat-Verdera]\label{suffwolff}  Fix $s\in (0,d)$.  If $\mu$ is a measure that satisfies (\ref{Wolffenergy}), then all $s$-dimensional SIOs with all smooth odd kernels are bounded in $L^2(\mu)$ (that is, statement (i) of Theorem \ref{DSthm} holds).
    207| \end{thmx}
@@ -49,34 +48,14 @@
    294| 
    295| (1)  Suppose that $\psi\in C^{\infty}([0,\infty))$ is a non-negative function that has bounded support and is identically equal to $1$ near $0$.  Then the proofs of Theorems \ref{thm2} and \ref{thm1} can be adapted so that the same conclusions are reached with the $L^2(\mu)$ boundedness of $\S_{\mu}
 -----
-   407| \begin{thmx}\label{suffwolff}  Fix $s\in (0,d)$.  If $\mu$ is a measure that satisfies (\ref{MPVcrit}), then all $s$-dimensional CZOs are bounded in $L^2(\mu)$.
-   408| \end{thmx}
-   409| 
-   410| On the other hand, the proof of the necessity of the Mateu-Prat-Verdera criterion (\ref{MPVcrit}) in Theorem \ref{MPVthm}  relies essentially on the restriction to $s\in (0,1)$, as it used a variant of the Menger curvature formula.  Very recently, with M.-C. Reguera, we showed that Theorem \ref{MPVt
-   411| 
-   412| Notice that the Mateu-Prat-Verdera condition is not a sharp condition in general for $s\in \mathbb{Z}$.  Indeed, all CZOs are bounded in $L^2$ with respect to the $s$-Hausdorff measure restricted to an $s$-plane, but the Wolff energy condition certainly fails for this measure\footnote{We should poin
-   413| \begin{equation}\label{JWenergy}\mathcal{J}_s(\mu, Q) = \int_Q \int_0^{\infty} \Bigl[\wt\beta_{\mu|_Q}(B(x,r))^2 \Bigl(\frac{\mu(Q\cap B(x,r))}{r^s}\Bigl)^2\Bigl]\frac{dr}{r}d\mu(x),
-   414| \end{equation}
------
-   457| 
-   458| %Of course, we only need to prove the necessity of the conditions (\ref{jonesenergy}) and (\ref{wolffenergy}) for the boundedness of CZOs of Mattila-Preiss type.
-   459| 
-   460| We would ideally like to know if it is sufficient to know the boundedness of the $s$-Riesz transform alone is sufficient for the conditions (\ref{jonesenergy}) or (\ref{wolffenergy}) to hold, and we conjecture it to be the case.  As we mentioned above, this is only known at present in the range $s\i
-   461| \end{comment}
-   462| 
-   463| \section{Preliminaries}
-   464| 
------
    467| \item By $C>0$  we denote a constant that may change from line to line.  Any constant may depend on $d$ and $s$ without mention.  If a constant depends on parameters other than $d$ and $s$, then these parameters are indicated in parentheses after the constant.
    468| \item We denote the closure of a set $E$ by $\overline{E}$.
-   469| %\item We set $\langle f,g\rangle_{\mu} = \int_{\R^d}fg\,d\mu$.
    470| \item For $x\in \R^d$ and $r>0$, $B(x,r)$ denotes the open ball centred at $x$ with radius $r$.
    471| \item By a measure, we shall always mean a non-negative locally finite Borel measure.
    472| \item  We denote by $\Lip(\R^d)$ the collection of Lipschitz continuous functions on $\R^d$.  For an open set $U$, we denote by $\Lip_0(U)$ the subset of $\Lip(\R^d)$ consisting of those Lipschitz continuous functions with compact support in $U$.  We define the homogeneous Lipschitz semi-norm
    473|     $$\|f\|_{\Lip} = \sup_{x,y\in \R^d, x\neq y}\frac{|f(x)-f(y)|}{|x-y|}.
    474|     $$
 -----
-   475| %\item  For $A\in (0,+\infty]$, we define by $C^1_0([0,A))$ as the set of functions in $C^1([0,\infty))$ with support contained in $[0, A']$ for some $A'<A$.
    476| \item We denote by $\supp(\mu)$ the closed support of $\mu$, that is, $$\supp(\mu) = \mathbb{R}^d\backslash \bigl\{\cup B : B \text{ is an open ball with }\mu(B)=0\bigl\}.$$
 -----
    477| \item For a closed set $E$, we shall denote by $\mu|_E$ the restriction of the measure $\mu$ to $E$, that is, $\mu|_E(A) = \mu(A\cap E)$ for a Borel set $A$.
@@ -106,15 +85,13 @@
    840| $$\mu = \sum_{x\in E}f(x)\mathcal{H}^k|_{V+x}.
    841| $$
    842| Then $\mu$ is $\varphi$-symmetric.  Provided that $\varphi$ is reasonably `non-degenerate', we expect that every $\varphi$-symmetric measure (with $0\in \supp(\mu)$) takes the above form, but we do not explore this too much here.
-   843| %where $f$ is a non-negative symmetric function on $E$ (symmetry here means that if $x,y\in E$, then $f(x) = f(2y-x)$)
    844| 
    845| 
-   846| \begin{comment}
 -----
   1185| \item there exists $R>0$ such that $\supp(\psi_k(x,\cdot))\subset B(x,R)$ for every $x\in \R^d$ and $k\in \mathbb{N}$, and
   1186| \item $\sup_k\|\psi_k\|_{\Lip}<\infty$.
   1187| \end{itemize}
-  1188| Then, for any bounded open set $U\subset \R^d$, %$j\in \{1,\dots,d\}$, and $M>0$,
+  1188| Then, for any bounded open set $U\subset \R^d$, %
   1189| \begin{equation}\begin{split}\nonumber\liminf_{k\to\infty}&\int_{U}\Bigl|\int_{\R^d}\psi_k(x,y)d\nu_k(y)\Bigl|^2d\nu_k(x)\\&\geq \int_{U}\Bigl|\int_{\R^d}\psi(x,y)d\nu(y)\Bigl|^2d\nu(x)
   1190| \end{split}\end{equation}
   1191| \end{lem}

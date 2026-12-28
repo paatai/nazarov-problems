@@ -29,8 +29,6 @@
    378| 
    379| \bigskip
 -----
-   717| %\bibitem{LSUT}{\sc M. Lacey, E. Sawyer, I. Uriarte-Tuero}, {\em A characterization of the two
-   718| %weight norm inequality for the Hilbert transform}, arXiv. Jan. 2010, pp. 1--42.
    719| 
    720| \bibitem{HPTV} {\sc T. Hyt\"onen, C. P\'erez, S. Treil, A. Volberg}, {A sharp estimated of weighted dyadic shifts that gives the proof of $A_2$ conjecture}, Preprint, pp. 1--36,  Sept. 2010.
    721| 
@@ -106,8 +104,6 @@
    380| 
    381| \bigskip
 -----
-   719| %\bibitem{LSUT}{\sc M. Lacey, E. Sawyer, I. Uriarte-Tuero}, {\em A characterization of the two
-   720| %weight norm inequality for the Hilbert transform}, arXiv. Jan. 2010, pp. 1--42.
    721| 
    722| \bibitem{HPTV} {\sc T. Hyt\"onen, C. P\'erez, S. Treil, A. Volberg}, {A sharp estimated of weighted dyadic shifts that gives the proof of $A_2$ conjecture}, Preprint  Sept. 2010, Preprint arXiv 1010.0755.
    723| 

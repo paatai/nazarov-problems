@@ -9,7 +9,5 @@
     85| \newtheorem*{prop*}{Proposition}
     86| \newtheorem{question}[theorem]{Question}
 -----
-    87| %
-    88| %
     89| \theoremstyle{remark}
     90| \newtheorem{remark}[theorem]{Remark}

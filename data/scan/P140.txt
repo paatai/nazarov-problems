@@ -1,6 +1,6 @@
 ===== data/src/P140/main.tex (562 lines, 6 hits)
 -----
-    94| \newtheorem{theorem}{Theorem}%[section]
+    94| \newtheorem{theorem}{Theorem}%
     95| \newtheorem{lemma}[theorem]{Lemma}
     96| \newtheorem{proposition}[theorem]{Proposition}
     97| \newtheorem{conjecture}[theorem]{Conjecture}
@@ -42,4 +42,3 @@
 -----
    476|    date={1994},
    477|    pages={xvi+198},
-   478| %  isbn={0-387-97506-3},

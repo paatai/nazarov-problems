@@ -125,7 +125,6 @@
   1342| {\em Sharp two-weight, weak-type norm inequalities for singular integral
 -----
   1378| 
-  1379| %\bibitem{HPTV} {\sc T. Hyt\"{o}nen, C. P\'erez, S. Treil, A. Volberg}, {\em  Sharp weighted estimates for dyadic shifts and the $A_2$ conjecture}, arXiv:1010.0755v2;
   1380| 
   1381| \bibitem{L}{\sc M. Lacey} {\it On the Separated Bumps Conjecture for Calderon-Zygmund Operators}, arXiv:1310.3507.
   1382| 
@@ -136,10 +135,8 @@
   1386| 
   1387| \bibitem{Ler} {\sc A. Lerner} {\it On an estimate of Calder\'on--Zygmund operators by dyadic positive operators,} arXiv:1202.1860.
   1388| 
-  1389| %\bibitem{LPR} {\sc M. Lacey, S. Petermichl, M. Reguera}, {\it Sharp
 -----
   1396| 
-  1397| %\bibitem{NRVV} {\sc F. Nazarov, A. Reznikov, V. Vasyunin, A. Volberg}, {\em $A_1$ conjecture: weak norm estimates of weighted singular operators and Bellman functions}, Preprint, 1--10, 2011, sashavolberg.wordpress.com.
   1398| 
   1399| \bibitem{NRTV} {\sc F. Nazarov, A. Reznikov, S. Treil, A. Volberg}, {\em A Bellman function proof of the $L^2$ bump conjecture},  arXiv:1202.2406.
   1400| 

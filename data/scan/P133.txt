@@ -16,7 +16,6 @@
    455| \subsection{Notation}
    456| Given an open set $\Omega\subset \mathbb{R}^d$,  let $H^{1,p}(\Omega)$ denote the   Sobolev space of $L^p(\Omega)$ functions with weak gradient in $L^p(\Omega)$, and let
    457|  $H^{1,p}_0(\Omega)$ denote the closure in $H^{1,p}(\Omega)$ of   $C_0^\infty(\Omega)$.
-   458| %obtained as a completion of the compactly supported smooth functions $C_0^\infty(\Omega)$ with respect to the sum of the $L^p$ norm of a function and its gradient.
    459| Write  $H_{loc}^{1,p}(\Omega)$ for the space of functions on $\Omega$ which, when restricted to every  subdomain $\Omega_1$ compactly contained in $\Omega$, are in  $H^{1,p}(\Omega_1)$.
    460| \begin{definition}\cite[Chapters 6,7]{hkm}
 -----
@@ -27,7 +26,6 @@
    465| \end{definition}
 -----
    467| \begin{lemma}[Comparison principle]\label{l:comp}
-   468| %\noindent{\bf Comparison principle.}
    469| Let $v,w$  be bounded $p$-harmonic
    470|   functions in an open set $\Omega \subset \R^d$.
    471|  If

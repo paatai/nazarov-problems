@@ -6,7 +6,6 @@
     74| \title[]{The Landis conjecture on exponential decay}
     75| \subjclass{Primary 35J15; Secondary 30C62}
     76| \keywords{Landis' conjecture, Schr\"odinger equation, quasiconformal mappings, vanishing order.}
-    77| %\thanks{ ... }
     78| 
 -----
     79| \author{A. Logunov}
@@ -197,14 +196,10 @@
   1573| \bibitem{DKW19} B. Davey, C. Kenig, J.-N. Wang, On Landis' conjecture in the plane when the potential has an exponentially decaying negative part, Algebra i Analiz, 31:2, 2019, 204--226.
   1574| \bibitem{DF} H. Donnelly, C. Fefferman, Nodal sets of eigenfunctions on Riemannian manifolds, Invent. Math. 93, 1988, 161--183.
   1575| \bibitem{EKPV} L. Escauriaza, C. E. Kenig, G. Ponce, L. Vega, Uniqueness properties of solutions to Schrödinger equations. Bull. Amer. Math. Soc. (N.S.) 49, no. 3, 2012, 415--442.
-  1576| %\bibitem{G79} A. L. Gusarov,
-  1577| %Liouville theorems for elliptic equations on a cylinder, (Russian) Uspekhi Mat. Nauk 34, no. 2(206), 1979, 195--196.
 -----
   1581| Trudy Moskov. Mat. Obshch. 42, 1981, 254--266. 
   1582| \bibitem{P} L. C. Evans, Partial differential equations, Grad. Stud. Math., vol. 19, Amer. Math. Soc., Providence, RI, 1998.
   1583| \bibitem{C05} C. E. Kenig, Some recent quantitative unique continuation theorems, Séminaire Équations aux dérivées partielles, 2005--2006, 1--10.
   1584| \bibitem{C15} C. E. Kenig, L. Silvestre, J.-N. Wang, On Landis’ Conjecture in the Plane, Communications in Partial Differential Equations, 40:4, 2015, 766--789.
-  1585| %\bibitem{CW15} C. E. Kenig and J.-N. Wang, Quantitative uniqueness estimates for second order elliptic equations with unbounded drift, Math. Res. Lett., 22(4), 2015, 1159--1175.
   1586| \bibitem{KL88} V. A. Kondratiev, E. M. Landis, Qualitative theory of second order linear partial differential equations, Partial differential equations -- 3, Itogi Nauki i Tekhniki, Ser. Sovrem. Probl. Mat. Fund. Napr., 32, VINITI, Moscow, 1988, 99--215. 
   1587| \bibitem{K98} I. Kukavica, Quantitative uniqueness for second-order elliptic operators, Duke Math. J. 91(2), 1998, 225--240. 
-  1588| %\bibitem{L63} E. M. Landis, Some problems of the qualitative theory of second order elliptic equations (case of several independent variables), Uspekhi Mat. Nauk, 18:1(109), 3--62; Russian Math. Surveys, 18:1, 1963, 1--62.

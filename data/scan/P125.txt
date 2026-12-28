@@ -11,12 +11,10 @@
 -----
    106| 
 -----
-   130| %DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
    131| 
    132| \begin{document}
    133| \title{On Weissler's conjecture on the Hamming cube I}
    134| \author[P.~Ivanisvili and  F.~Nazarov]{P.~Ivanisvili and   F.~Nazarov}
-   135| %\thanks{The first author was partially supported by the NSF grants DMS-1856486 and CAREER-DMS-2052865; the second author was partially supported by the NSF grant DMS-1600239.}
    136| \address{Department of Mathematics, North Carolina State University, Raleigh, NC, USA}
    137| \email{pivanis@ncsu.edu \textrm{(P.\ Ivanisvili)}}
 -----
@@ -55,7 +53,6 @@
 -----
    195| 
    196| 
-   197|  %The theorem solves Weissler's conjecture~\cite{W1979}, an old-standing open problem in complex hypercontractivity theory on the boolean cube, see the next section for the details. The present paper deals with the case $p=q$. The general case when $q>p$ is settled in the upcoming manuscript~\cite{I
    198|  
 -----
    208| 

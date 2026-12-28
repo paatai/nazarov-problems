@@ -63,10 +63,8 @@
 -----
    820| in dimensions $d\ge 5$.
    821| Secondly we
-   822| % to $q>q_d$ where  $q_d=p_d'=2+4d^{-1}+O(d^{-2})$ as $d\to \infty$.
    823| strengthen Sogge's conjecture to obtain an  endpoint
    824| result  in \eqref{lsmsobolev} in dimensions $d\ge 4$.
-   825| %, for $q>q_d$.
    826| 
    827| 
 -----
@@ -79,12 +77,10 @@
    930| bounds. We start with describing
    931|  a simple model case for which we have some limited
 -----
-  1042| %$p\le  \frac{2d}{2d-\beta}$
   1043| $p\le  2d/(2d-\beta)$
   1044| and, by interpolation, one deduces the
   1045| inequality \eqref{lpimpr} in the open range
   1046| $p<  2d/(2d-\beta)$
-  1047| %$p<  \frac{2d}{2d-\beta}$.
   1048| \end{proof}
   1049| 
 -----
@@ -109,7 +105,6 @@
   2556| $
   2557| \lambda_\xi^{-1}R_\xi^{-1}V
   2558| $,
-  2559| %\bigcup_{\xi\in\supp\,\vphi_\circ}
 -----
   3727| in Euclidean spaces,
   3728| Princeton Univ. Press, 1971.
@@ -123,4 +118,3 @@
   3735| 1097--1124.
   3736| 
   3737| \bibitem{tao-lor} \bysame, \emph {Real interpolation of Lorentz spaces}, expository note.
-  3738| %at  http://www.math.ucla.edu/$\sim$tao/preprints/harmonic.html

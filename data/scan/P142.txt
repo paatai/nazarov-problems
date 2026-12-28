@@ -16,7 +16,6 @@
     69| \newtheorem*{que*}{Question}
     70| \newtheorem*{fact*}{Fact}
     71| 
-    72| %\theoremstyle{remark}
 -----
     73| \newtheorem{rem}[thm]{Remark}
 -----
@@ -35,11 +34,9 @@
     90| \newcommand{\Z}{\mathbb{Z}}
     91| \newcommand{\R}{\mathbb{R}}
 -----
-   203|  %(opinions in $V\setminus{v_t}$ are unchanged.)
    204|  The case $p=2$ yields  linear averaging dynamics, but for all $p \ne 2$ the dynamics are nonlinear. In the limiting case $p=\infty$ (known as {\em Lipschitz learning}), $f_t(v)$ is the average of the largest and smallest values of $f_{t-1}(w)$ among the neighbours $w$ of $v$.
    205|   We show that the number of steps needed to reduce the oscillation of $f_t$ below $\epsilon$ is at most $n^{\beta_p}$ (up to logarithmic factors in $n$ and   $\epsilon$), where  $\beta_p:=\max(\frac{2p}{p-1},3)$; we prove that the exponent $\beta_p$ is optimal.
    206|  The phase transition at $p=3$ is a new phenomenon. We also derive matching upper and lower bounds for convergence time as a function of $n$ and the average degree; these are the most challenging to prove. 
-   207|  %and the lower bounds apply to any sequence of update vertices $\{v_t\}$. 
    208| \end{abstract}
    209| \maketitle
    210| \section{Introduction}
@@ -54,7 +51,6 @@
   1544|     It suffices to consider the fragmentation process on $\Z$, with $w=0$. If some fragmentation steps were performed outside of $B(0,r)$, then removing the last of these steps will yield a new update sequence $\{\tilde{v}_s\}_{s\geq 1}$ for which $\tilde{\mu}_{t-1}(B(w,r)^c) \ge \theta$. 
 -----
   2631|   
-  2632|     % By the choice of $\psi_0$ we have $\max_{v\in V_{-m}}\psi_0(v) = \lambda \frac{m^2+2}{2m^2}$. 
   2633|     
   2634| \section{Open problems and concluding remarks}\label{s:open}
   2635|  The upper and lower bounds in our main theorems suggest that the $\epsilon$-consensus time should be monotone decreasing in $p$. 
@@ -72,7 +68,6 @@
 -----
   2652|  
   2653|  
-  2654|  %even though the infinity-harmonic extension is the   $p\rightarrow \infty$ limit of the $p$-harmonic extensions (See, e.g., Egger and Huotari \cite{MR1028891}).
   2655| It is natural to ask how quickly the dynamics converge  towards the unique $p$-harmonic extension $h_p$. To this end, we define the $\epsilon$-approximation time by:
   2656| 
   2657| \begin{equation}

@@ -54,13 +54,9 @@
    343| $$\mu(\{x \in Q : M_\mathcal{B}f(x) > 1\}) \leq \gamma_\mathcal{B}\|f\|_{L_\mu^\Phi(Q)}\;,$$ where $\Phi: [0, \infty) \rightarrow [0,\infty)$ is an everywhere finite Young's function with complementary Young's function $\Psi$ and $\gamma_\mathcal{B}\geq \tfrac{1}{2}$.
    344| 
    345| Assume $\mathcal{S} \subset \mathcal{B}$ is a finite collection that is $\frac{1}{2}$-sparse, i.e., there exist Borel sets $E_R\subset R$, for all $R\in\mathcal{S}$, that are disjoint and satisfy \[\mu(E_R)\geq \frac{1}{2} \mu(R)\,.\]
-   346| %satisfying the disjointness condition $$\mu\big(R  \cap \big(\cup_{S\in\mathcal{S}\setminus\{R\}} S\big)\big) \leq \frac{1}{2}\mu(R)$$ for each $R\in\mathcal{S}$.
 -----
    354| \begin{proof}
    355| 
    356| Let \[T :=  \left\{(x_R)_{R \in \mathcal{S}} \in \mathbb{R}^{\mathcal{S}} : x_R \geq 0 \textup{ and } \sum_{R \in \mathcal{S}}x_R =  1\right\}.\]  For every point $(x_R)_{R \in \mathcal{S}}$  in the set  $T$  we can find a function $h\in L_\mu^\Phi(Q)$ with $\|h\|_{L_\mu^\Phi(Q) }=1$ satisfying the 
    357| For every such $h$, the set of points $(t_R)_{R \in \mathcal{S}}$ in $\mathbb{R}^{\mathcal{S}}$ such that the inequality  \[\frac{1}{2}\left\|\sum_{R \in \mathcal{S}}t_R \chi_{R}  \right\|_{L_\mu^\Psi(Q)} <  \int_Q h \left(\sum_{R \in \mathcal{S}} t_R\chi_{R} \right)\, d\mu \]  holds is an open set.
    358|  \[ \frac{1}{2}\left\|\sum_{R \in \mathcal{S}} x_R\chi_{R}\right\|_{L_\mu^\Psi(Q)} <  \max_{h \in \mathcal{H}} \int_Q h \left(\sum_{R \in \mathcal{S}} x_R \chi_{R} \right)\, d\mu\,. \]  By homogeneity, we have for every $(x_R)_{R \in \mathcal{S}} \in [0,\infty)^{\mathcal{S}}$ that  \[ \frac{1}{2}\le
-   359| %More pleasing notationally, this can be rexpressed as: 
-   360| %if $0 \leq x_R$ for every $R \in \mathcal{S}$, then
-   361|  %\[ \frac{1}{2}\left\|\sum_{R\in\mathcal{S}} x_R \chi_{R}\right\|_{L_\mu^\Psi(Q)} \leq  \max_{h \in \mathcal{H}} \int_Q h \left(\sum_{R\in\mathcal{S}} x_R \chi_{R} \right)\, d\mu\,. \]}

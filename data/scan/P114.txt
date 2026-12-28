@@ -18,7 +18,6 @@
    314| \[
    315| \| f\|\ci{L^2(W)}^2:=\int (W(x)f(x), f(x)) \dd x <\infty\,;
 -----
-   343| %%
    344| However in the scalar case $d=1$ there is just  $c [w]_{A_2} $ in the right hand side of \eqref{log}; such estimate in the scalar case is now proved for a wide class of \cz operators, as well as for their martingale analogues, and the constant $c$ there depends only on the operator $T$, but not the 
    345| 
    346| In the scalar case this was the instance of the famous $A_2$ conjecture proved first in \cite{W},  \cite{PV}, \cite{P}, and then in full generality by \cite{Hy}.
@@ -59,7 +58,6 @@
   2055| 
   2056| Note, that the same example gives the optimal lower bound for a simple sparse operator with the sparse family $[0, 2^{-n})$, $n\in\N$. So, if we want to get a counterexample to the matrix linear $A_2$ conjecture, we need something more complicated than weights with simple singularities and simple sp
   2057| 
-  2058| %\item Finally, we do not know if one can get linear $A_2$ estimate of the maximal function \eqref{maxFn}. It is possible to get the estimate with exponent $3/2$, like the estimate in Lemma \ref{l:L-sc}. 
   2059| \end{enumerate}
   2060| 
 -----

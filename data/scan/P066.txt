@@ -1,8 +1,6 @@
 ===== data/src/P066/persistence1_SIAMv2.tex (1750 lines, 26 hits)
 -----
-   119| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
    120| \begin{abstract}
-   121| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
    122| Persistence and permanence are properties of dynamical systems that describe the long-term behavior of the solutions, and in particular specify whether positive solutions approach the boundary of the positive orthant. Mass-action systems (or more generally power-law systems) are very common in chemi
    123| \end{abstract}
    124| 
@@ -40,7 +38,6 @@
    156| The Persistence Conjecture is also strongly related to the Global Attractor Conjecture, which was first stated over 35 years ago \cite{patru}, and is one of the main open questions in Chemical Reaction Network Theory. It is concerned with the global asymptotic stability of positive equilibria for th
 -----
    157| However, the existence of this Lyapunov function does not guarantee that $c_{\Sigma}$ is a global attractor, which is the object of the following conjecture:
-   158| %
 -----
    159| \smallskip
    160| 
@@ -48,28 +45,22 @@
    161| \noindent
 -----
    162| \textbf{\textsc{Global Attractor Conjecture.}} {\em Given a complex-balanced mass-action system and any of its stoichiometric compatibility classes ${\Sigma}$, the positive equilibrium point $c_{\Sigma}$ is a global attractor on $int({\Sigma}).$}
-   163| %
    164| \smallskip
    165| 
    166| Trajectories of complex-balanced mass-action systems must converge to the set of equilibria  \cite{sase}. This makes the Global Attractor Conjecture equivalent to showing that any complex-balanced system is {\em persistent}, i.e. no trajectory with positive initial condition gets arbitrarily close t
 -----
    167| 
-   168| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
    169| \section{Definitions and notation}  
-   170| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 -----
-   246| %
    247| \indent Note that some authors call a dynamical system that satisfies the condition in Definition \ref{def:pers} {\em strongly persistent} \cite{LV}. In  their work, persistence requires only that  $\limsup_{t\to \infty} x_i(t)>0$ for all $i\in\{1,\ldots, d\}.$ 
    248| 
    249| Going back to Definition \ref{def:pers}, persistence means that no forward trajectory with positive initial condition approaches the coordinate axes arbitrarily close. Note that  a dynamical system with bounded trajectories is persistent if the open positive quadrant is forward invariant and there a
    250| 
    251| \begin{definition}
    252| Let $T(c_0)=\{c(t)\mid t\geq 0\}$ denote a forward trajectory of a dynamical system with initial condition $c_0\in \mathbb R_{>0}^d.$ The {\em $\omega$-limit set of $T(c_0)$} is
-   253| %
 -----
    493| \end{tabular}
    494| \end{center}
-   495| %
    496| \caption{Invariant polygons for the reactions in example (\ref{ex:Illustrative}), taken separately ((a),(b),(c)) and together (d). Outside the shaded regions the direction of the flow component corresponding to each reaction is known, while inside each shaded region at least one such reaction is unk
    497| \end{figure}
    498| 
@@ -89,14 +80,11 @@
    810| 
    811| 
    812| Because of its relation to complex-balancing, weak reversibility is a widespread assumption in much of the work done in Chemical Reaction Network Theory (\cite{cinci}). On the other hand, the results of the present paper naturally lend themselves to the much larger class of endotactic networks. In t
-   813| %
    814| 
    815| \smallskip
    816| \noindent {\bf Extended Persistence Conjecture.} {\em Any endotactic $\kappa$-variable mass-action system is persistent.}\\
 -----
-   817| %
    818| \noindent {\bf Extended Permanence Conjecture.} {\em Any endotactic $\kappa$-variable mass-action\footnote{Same for power-law.} system is permanent.}
-   819| %
    820| \smallskip
 -----
    821| 
@@ -104,9 +92,7 @@
 -----
   1317| for all $c\in\mathbb R _{>0}^2$, then Theorem \ref{thm:perm} together with the Brouwer Fixed Point Theorem guarantees the existence of a positive equilibrium in $conv({\cal P}(\alpha_0)).$ 
   1318| 
-  1319| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   1320| \section{The Global Attractor Conjecture for three-species networks} 
-  1321| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   1322| As mentioned in the Introduction, the Global Attractor Conjecture concerns the asymptotic behavior of complex-balances mass-action systems and is of central importance in Chemical Reaction Network Theory.
   1323| 
   1324| \begin{definition}
@@ -142,7 +128,6 @@
   1601| \subsection{Examples for the three-species Global Attractor Conjecture} 
   1602| We present two examples of reaction networks for which no previously known results 
   1603| can resolve the question of global asymptotic stability, but for which Theorem \ref{gac3sp} applies. 
-  1604| %
   1605| \begin{equation}\label{ex:gac}
 -----
   1606| \begin{tikzpicture}[very thin, scale = 1.1] 

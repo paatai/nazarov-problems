@@ -73,5 +73,4 @@
 -----
   2253| Therefore, for any $t \in \N$ and $z \in \Z^d$ with $\|z\| < \rho_1 t$, there is $\varphi \in U$ such that $F(\varphi) = \tfrac{z}{t}$. Since $F^{-1}$ is differentiable and $F^{-1}
   2254| (0) = 0$, there is $\rho_2 >0$ such that 
-  2255| %
   2256| \begin{equation*}

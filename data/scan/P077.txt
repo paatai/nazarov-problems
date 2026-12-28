@@ -2,10 +2,8 @@
 -----
    149| \begin{document}
    150| 
-   151| \title%[Bumps for Calder\'on--Zygmund operators]
+   151| \title%
    152| {A Bellman function proof of the $L^2$ bump conjecture
-   153| %A solution of the  bump conjecture for all
-   154| %Calder\'on--Zygmund operators: the Bellman function approach
    155| }
    156| \author[F.~Nazarov]{Fedor Nazarov}
 -----
@@ -15,7 +13,6 @@
    201| In this paper we give a simple Bellman function solution of the so-called ``bump conjecture'' for the two weight estimates of the singular integral operators.
    202| 
    203| The original (still open) question about two weight estimates for the singular integral operators is to find a necessary and sufficient condition on the weights $u$ and $v$ such that a \cz operator $T: L^p(u)\to L^p (v)$ is bounded, i.e.~the inequality
-   204| %%
    205| \begin{align}
 -----
    206| \label{two-weight_01}
@@ -23,15 +20,12 @@
 -----
    249| \|f\|\ci{L^\Phi(I)} := \inf\left\{ \lambda>0 : \int_I \Phi\left( \frac{ f(x)}{\lambda } \right) \frac{dx}{|I|} \le 1 \right\}.
    250| \end{align*}
-   251| %%
    252| And it was conjectured (for $p=2$) that  if the Young functions $\Phi_1$ and $\Phi_2$ are integrable near infinity,
-   253| %satisfy the condition
    254| \begin{equation}
    255| \label{inte}
    256| \int^\infty \frac{dx}{\Phi_{i}(x)} <\infty,\,\, i=1,2\,,
 -----
    263| \end{align}
-   264| %%
    265| implies that  for any bounded \cz operator $T$
    266| the operator $M_{v^{1/2}} T M_{w^{1/2}}$ is bounded in $L^2$. Usually in the literature a more complicated (although equivalent) form of this conjecture was presented, but at least in the case $p=2$ condition \eqref{bump_01} seems more transparent.%
    267| \footnote{The bump condition was also  stated for $p\ne 2$, but  in this paper we only deal with the case $p=2$.}
@@ -39,7 +33,6 @@
    269| Condition \eqref{bump_01} was considered in numerous papers in the attempt to prove its universal sufficiency for {\bf all} \cz operators. The reader can find beautiful approaches in  \cite{CU-Ma-Pe}, \cite{CU-Ma-Pe07}, \cite{CU-Pe99},  \cite{CU-Pe00},  \cite{CU-Pe-pisa},  \cite{Le},  \cite{Pe94JL},
    270| 
 -----
-   274| %although its core idea existed and  was circulated as a preprint \cite{NRTV} even before that.
    275| 
    276| \subsection{What is done in the paper}
    277| Formally, in this paper we prove the $L^2$ case of the bump conjecture using Bellman function method. As it is now well-known, a general \cz operator can be represented as an average of dyadic  shift and paraproducts, so it is sufficient to prove the estimates for such operators, and that is exactly
@@ -48,7 +41,6 @@
    280| However we think that the results obtained in the paper that were used to prove the bump conjecture are of significant  interest by themselves; probably they are even more interesting than the solution of the bump conjecture.
    281| 
 -----
-   282| %Notice also that the main result is formally stronger than the bump conjecture because it uses not the Orlicz norm, but another quantity, which is generically %smaller than the Orlicz norm.
    283| 
    284| 
 -----
@@ -98,7 +90,6 @@
   1414| {\em Sharp two-weight, weak-type norm inequalities for singular integral
 -----
   1447| 
-  1448| %\bibitem{HyPer} {\sc T. Hyt\"onen, C. P\'erez,} {\it Sharp weighted bounds involving $A_\infty$}, arXiv:1103.5562.
   1449| 
   1450| \bibitem{HPTV} {\sc T. Hyt\"{o}nen, C. P\'erez, S. Treil, A. Volberg}, {\em  Sharp weighted estimates for dyadic shifts and the $A_2$ conjecture}, arXiv:1010.0755v2.
   1451| 

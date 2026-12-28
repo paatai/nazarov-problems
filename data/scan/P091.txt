@@ -25,7 +25,6 @@
    272| Letting $\eps\rightarrow 0$, we arrive at the desired AD regularity.  The property that $\mu$ is $C_0$-nice is easier and left to the reader (it also follows from standard lower-semicontinuity properties of the weak limit).
    273| 
    274| It remains to show that $\mu$ is $C_0$-good.  Fix $f,g\in \Lip_0(\mathbb{C})$ and define $H$ and $S$ as before.  Note that $K_{\delta}(z-\xi)H(z,\xi)$ is a Lipschitz function in $\mathbb{C}^2$, and has support contained in $S\times S$.  Let $U\supset S$ be an open set with $\mu(U)\leq \mu(S)+1$.  Th
-   275| % Therefore, the function $K_{\delta}(z-\xi)H(z,\xi)$ may be approximated in the uniform norm in $\mathbb{C}^2$  by finite linear combinations of functions of the form $\varphi(z)\psi(\xi)$, where both $\varphi$ and $\psi$ are continuous and have support in $U$.   For any such tensor product,
    276| $$\lim_{k\rightarrow \infty} \iint\limits_{\mathbb{C}\times\mathbb{C}} \varphi_j(z)\psi_j(\xi)d\mu_k(z)d\mu_k(\xi) = \iint\limits_{\mathbb{C}\times\mathbb{C}} \varphi_j(z)\psi_j(\xi)d\mu(z)d\mu(\xi).
    277| $$
    278| It therefore follows that $$\limsup_{k\rightarrow \infty}| I_{\delta, \mu_k}(f,g) - I_{\delta, \mu}(f,g)|\leq \eps (\limsup_{k\rightarrow \infty}\mu_k(U)^2+\mu(U)^2).$$  On the other hand, $\mu_k$ is $C_0$ nice, and so $\mu_k(U)\leq C(f,g)$.  Since $\eps>0$ was arbitrary, we conclude that  $I_{\delt
@@ -37,7 +36,5 @@
    716| 
    717| Finally, we note that the smoothness of the function $\varphi$ is not essential.  If $\psi\in \Lip_0(\mathbb{C})$, let $U$ be a bounded open set containing $\supp(\psi)$.  Then it is readily seen that $\langle\widetilde{\Cau}_{\nu}(1),\psi\rangle_{\nu}$ equals
    718| \begin{equation}\begin{split}\nonumber
-   719| %\langle\widetilde{\Cau}_{\nu}(1),\psi\rangle_{\nu} =&
 -----
    720| \langle\Cau_{\nu}(\chi_U),\psi\rangle_{\nu}- \Cau_{\nu}(\chi_U)(0)\cdot\langle 1,\psi\rangle_{\nu} +\Bigl\langle\int_{\mathbb{C}\backslash U}\!\! [K(\cdot-\xi)+K(\xi)]d\nu(\xi),\psi\Bigl\rangle_{\nu}.
-   721| %\langle\Cau_{\nu}(\chi_U),\psi\rangle_{\nu}- \Cau_{\nu}(\chi_U)(0)\cdot\!\int_{\mathbb{C}}\psi d\nu +\int_{\mathbb{C}}\psi(z)\int_{\mathbb{C}\backslash U} [K(z-\xi)+K(\xi)]d\nu(\xi)d\nu(z).

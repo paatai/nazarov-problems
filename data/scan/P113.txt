@@ -6,7 +6,6 @@
     56|              Answering a question posed by Benedicks, Kargaev 
     57|             and Volberg \cite{KV92} constructed an example of a function
     58|             $F$ such that
-    59|       %
     60|            $$ |S| < +\infty,   |\R \setminus Q| = +\infty $$
 -----
    218|               In the conditions of the Theorem, it can not be bounded.

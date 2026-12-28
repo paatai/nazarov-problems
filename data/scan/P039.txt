@@ -5,7 +5,7 @@
     71| for which the problem of existence of smooth global solutions
     72| remains unsolved. In this paper we will consider the so-called
     73| dissipative quasi-geostrophic equation
-    74| \begin{equation}%\label{qg}
+    74| \begin{equation}%
     75| \left\{
     76| \aligned
 -----
@@ -18,16 +18,12 @@
    116| special family of moduli of continuity that are preserved by the
    117| dissipative evolution, which will allow us to get an a priori
 -----
-   130| %$$
-   131| %\|\nabla\th\|_\infty\le C\|\nabla\th_0\|_\infty\exp\exp \{C\|\th_0\|_\infty\}\,.
-   132| %$$
    133| At this moment we do not know how sharp the upper bound
    134| \eqref{mainest} is. On the other hand, any a-priori bound for
    135| $\|\nabla\th\|_\infty$ is sufficient for the proof of
    136| well-posedness. Indeed, local existence and regularity results
    137| then allow to extend the unique smooth solution indefinitely.
 -----
-   169| %\end{equation}
    170| with some universal constant $A>0$.
    171| \end{lemma}
    172| The proof of this result is elementary but since we could not

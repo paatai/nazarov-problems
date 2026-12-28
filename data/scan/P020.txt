@@ -26,9 +26,6 @@
    238| Brunn-Minkowski theorem, one of several equivalent formulations of which
    239| is that the function $f(x)^{\frac{1}{n-1}}$ is concave, i.e.,
 -----
-   973| %
-   974| %%%%%%%%%%%%%%%%%%%%%%%%%%%
-   975| %
    976| Fix some open domain $G\subset \C$ and consider a family of analytic
    977| functions
    978| $f(\x;\cdot):G\to\C$, where

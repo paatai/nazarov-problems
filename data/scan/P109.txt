@@ -60,8 +60,6 @@
   1742| \frac{x_3^2m^2}{18R^2Q}
   1743| \Big[\Big(1+\frac{Q}4\Big)\log\Big(1+\frac{Q}4\Big)-\frac Q4\Big]\le1\,,
 -----
-  1836| %{\color{red}\bibitem{NNTV}{N. Nadirashvili, V. Tkachev, S Vladut}, {\em Nonlinear Elliptic Equations and 
-  1837| %Nonassociative Algebras}, AMS Math. Surveys and Monographs, Vol.~200, 2014.}
   1838| 
   1839| \bibitem{NRVV0} {\sc F. Nazarov, A. Reznikov, V. Vasyunin, A. Volberg}, {\em A1 conjecture:
   1840| weak norm estimates of weighted singular operators and Bellman function},\phantom{aaaaaaaaaaaaaaaaaa}

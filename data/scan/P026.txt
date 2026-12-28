@@ -38,4 +38,3 @@
    803| \newblock{Proc. of the Steklov Math. Inst., Vol. \rm{XXXVII}, Moscow,
    804| 1951. (in Russian)}
    805| 
-   806| %\bibitem{MMR} {\sc G. V. Milovanovi\'c, D.~S.~Mitrinovi\'c and 

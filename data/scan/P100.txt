@@ -157,7 +157,6 @@
    817| The proof of Theorem~\ref{thm:main_thm}  also shows that the value $\bar\nu (x)$
    818| can be recovered as a double-scaling limit. In
 -----
-   825| %\end{equation}
    826| \]
    827| where $ N\bigl( x, \tfrac{R}{L}; f\ci L \bigr) = N(R, f_{x, L})$ is the number of the connected components of
    828| the zero set $Z(f\ci L)$ contained in the open ball centered at $x$ of radius $R/L$.
