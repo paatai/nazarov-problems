@@ -15,7 +15,7 @@ All searches and checks were run on 2026-12-06. Tools used: arXiv API (abstract 
 
 By ID: 5 SOLVED, 3 PARTIALLY SOLVED, 19 STILL OPEN, 3 UNCLEAR.
 
-- 2026-12-22: P144-Q1 is now SOLVED (unrefereed public proof), after two complete independent readings of the proof; see the last line of its block.
+- 2026-12-22: P144-Q1 is now SOLVED (unrefereed public proof), after two complete independent readings of the proof; see the last two lines of its block.
 - 2026-12-22: P001-Q1 is now SOLVED (preprint), after two complete independent readings of the proof; see the last line of its block.
 - 2026-12-22: P140-Q1 is now PARTIALLY SOLVED (n = 3 solved, preprint, after two complete independent readings of the proof; n ≥ 4 open); see the last line of its block.
 - 2026-12-21: P055-Q1 is now SOLVED (preprint), after two complete independent readings of the proof; see the last line of its block. The counts above and the labelling note below are those of the earlier checks.
@@ -517,7 +517,7 @@ New findings that change catalogue assessments:
 
 ### P144-Q1: restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case)
 - Statement: If an origin-symmetric planar convex body K satisfies K^D = λK for some D ∈ (0, 1/2) and λ > 0, with no closeness to the disc assumed, must K be an ellipse? Other restricted versions are non-symmetric K with D bounded away from 1/2, and higher dimensions.
-- Status: SOLVED (unrefereed public proof), since 2026-12-22; see the last line of this block. Earlier: STILL OPEN (2026-12-06).
+- Status: SOLVED (unrefereed public proof), since 2026-12-22; see the last two lines of this block. Earlier: STILL OPEN (2026-12-06).
 - Evidence:
   - Alfonseca–Nazarov–Ryabogin–Stancu–Yaskin (ANRSY, P144), Rev. Un. Mat. Argentina 69 (2026) 93–108, DOI 10.33044/revuma.5089: yes for symmetric K near the disc, with D in a compact subset of (0, 1/2). There are non-symmetric non-elliptic solutions as D → 1/2.
   - Fish–Ryabogin–Sun–Yaskin (FRSY), arXiv:2610.10229 (Oct 2026):
@@ -540,6 +540,7 @@ New findings that change catalogue assessments:
   suggested angle=for symmetric K, the rescaled K^D tends, as D → 1/2, to a multiple of the polar intersection body (Zawalski's limiting case), so the limit equation is the planar fifth Busemann–Petty problem. Its non-elliptic Radon-curve solutions may continue to symmetric counterexamples for D near 1/2, which ANRSY's local theorem does not exclude.
 - 2026-12-22 (03:10 PT): credit on sheet N123 (a neighbouring question). T. de Groot, L. Price, "Analytic symmetric floating bodies", Hexagon 2610.00629v1 (29 October 2026, 11 pp.; unrefereed, statement read only): in every dimension n ≥ 3 origin-symmetric strictly convex bodies of revolution with real-analytic boundary, near the ball but not balls, that float in equilibrium in every orientation (the body of buoyancy is a ball).
 - 2026-12-22 (16:50 PT): **SOLVED (unrefereed public proof).** A. Vázquez Velasco, "Every centrally symmetric planar body homothetic to one of its floating bodies is an ellipse", research draft of 14 December 2026 (commit af7a17066; https://github.com/aadrianvv/kiwi-math-slopdrop/blob/af7a17066e2aec48f0e4e1a80a6aaf4683909334/research/floating-homothety-higher/PLANAR-ALL.md; automated assistance disclosed by the author): K = −K convex in the plane, K_δ homothetic to K for one δ ∈ (0, |K|/2) ⇒ K is an ellipse; no smoothness, no closeness. Complete proof read line by line, independently, by two readers; both found it complete and correct (`catalog/recheck/deep_check_N123_A.md`, `catalog/recheck/deep_check_N123_B.md`). Later independent proofs by other methods: sheet N123 (21 December 2026). Other restricted versions, by the same author, all of 14 December 2026, unrefereed: n ≥ 3 with invariance under a product of orthogonal groups (commit 179835ddf; read once by this project, no error found, one quoted lemma replaced: `catalog/recheck/deep_check_N123_BLOCKS.md`); not checked by us: a threshold a_n such that homothety for one δ ≤ a_n|K| forces an ellipsoid, for all convex bodies (commit 4fb16175f); infinitely many smooth non-symmetric examples for every n ≥ 3 (commit 9fb352de9). See `catalog/recheck/sweep5_C.md`, Section 2.
+- 2026-12-28 (12:27 PT): the public repository named in the previous line could not be opened (error 404; repository and account). The status is unchanged: the text was public from 14 December on, and the reports of both readings (`catalog/recheck/deep_check_N123_A.md`, `catalog/recheck/deep_check_N123_B.md`), made from copies of 22 December, go through the proof step by step. The sheet N123 has a complete proof of its own.
 
 ### P144-Q2: a continuum of affinely inequivalent non-elliptic solutions
 - Statement: For fixed odd l = 4k+1 ≥ 5, can the bifurcating solutions K_s (ρ_s = 1 + s·cos(lθ) + φ_s, s small) of K^D = λK be chosen to depend continuously on s, giving a continuum of pairwise affinely inequivalent convex bodies?
