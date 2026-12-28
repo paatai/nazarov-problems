@@ -150,6 +150,31 @@ if $K\subset\R^3$ is the body with $\rho_K(\xi)=1+\frac1{100}(1-\xi_3^2)^{100}$,
 proof in \texttt{catalog/recheck/sweep5\_B.md}, Section~5. It was checked by one further automated reader, but it has not had the two audits that ``verified'' means here. We have not found it in the literature.)\end{sloppypar}
 \end{quote}
 
+\noindent\textbf{Two steps near the ball.} (Found on 22~December 2026; the proof was read line by line by one further automated reader on 28~December, but it has not had the two audits that ``verified'' means here.)
+The hope is right near the ball for two steps instead of one. For $d\ge3$ let
+\[
+c_d=\frac{\Gamma(\frac{d-1}2)^2}{\Gamma(\frac{d-2}2)\,\Gamma(\frac d2)},\qquad p_d=(d-1)^2\Bigl(1-c_d\sqrt{\tfrac d{d-1}}\Bigr).
+\]
+Then $0<p_d<1$ (for example $p_3=0.881\ldots$, and $p_d\to\frac34$), and there are $C_d,\delta_d>0$ such that every origin-symmetric star body $K\subset\R^d$ with $\delta=d_{BM}(K,B_d)-1\le\delta_d$ satisfies
+\[
+d_{BM}(\mathcal I^2K,B_d)-1\le p_d\,\delta+C_d\,\delta^2 .
+\]
+So near the ball two steps bring every body closer to the ball, unless it is an ellipsoid, and $d_{BM}(\mathcal I^mK,B_d)\to1$ exponentially fast. The convergence is the theorem of Fish, Nazarov, Ryabogin and Zvavitch \cite{FNRZ11}, who proved it by
+smoothing and $L^2$ estimates; the following proof is short and gives a rate. In one step the distance can increase: for every $\eta>0$ there are convex bodies of revolution $K$, as close to $B_d$ in $C^\infty$ as we like, with
+$\log d_{BM}(\mathcal IK,B_d)\ge(d-1-\eta)\log d_{BM}(K,B_d)>0$, and the factor $d-1$ is best possible (\texttt{catalog/recheck/sweep5\_B.md}, Section~5, with the same reservation).
+
+\noindent\emph{Proof.} Let $\sigma$ be the invariant probability measure on $S=S^{d-1}$, let $Rf(\xi)$ be the mean of $f$ over $S\cap\xi^\perp$, and let $h(x)=(1-x)^{-1/2}$.
+(1)~If $v$ is uniformly distributed on $S\cap\xi^\perp$ and $w$ on $S\cap v^\perp$, then $s=\langle\xi,w\rangle$ is a coordinate of a uniformly distributed point of a sphere of dimension $d-2$, so it has a density proportional to $(1-s^2)^{(d-4)/2}$. Under $\sigma$ the
+density is proportional to $(1-s^2)^{(d-3)/2}$. Hence $R^2f(\xi)=c_d\int_Sh(\langle\xi,w\rangle^2)f(w)\,d\sigma(w)$ with $1/c_d=\int_Sh(\langle\xi,w\rangle^2)\,d\sigma(w)$.
+(2)~The mean of $\langle\xi,w\rangle^2$ under $\sigma$ is $1/d$. Let $\ell$ be the tangent line of the convex function $h$ at the point $1/d$. Then $h-\ell\ge0$ and $(d-1)^2c_d\int_S(h-\ell)(\langle\xi,w\rangle^2)\,d\sigma(w)=(d-1)^2(1-c_dh(1/d))=p_d$; in particular $p_d>0$.
+(3)~Let $|f|\le\eta$. With $h=(h-\ell)+\ell$ we get $(d-1)^2R^2f=u+q$, where $|u|\le p_d\eta$ and $q(\xi)=\langle Q\xi,\xi\rangle$ on $S$ with a symmetric matrix $Q$ of norm at most $C_d\eta$.
+(4)~The distance $d_{BM}(\mathcal I^2K,B_d)$ depends only on the class of $K$ modulo $GL(d)$. So we may assume $\rho_K=1+f$ with $|f|\le\eta=\delta/(2+\delta)\le\delta/2$. Since $\rho_{\mathcal IL}$ is a constant times $R(\rho_L^{d-1})$,
+two applications give $\rho_{\mathcal I^2K}=\mathrm{const}\cdot(1+u+q+O(\eta^2))$. The ellipsoid with the radial function $\langle(1-2Q)\xi,\xi\rangle^{-1/2}=1+q+O(\eta^2)$ shows that $d_{BM}(\mathcal I^2K,B_d)\le\frac{1+p_d\eta+O(\eta^2)}{1-p_d\eta-O(\eta^2)}\le1+p_d\delta+C_d\delta^2$.
+(5)~The inequality $p_d<1$ is equivalent to $g(d)=c_d^2\frac{(d-1)^3}{d(d-2)^2}>1$. Since $c_{d+2}/c_d=\frac{(d-1)^2}{d(d-2)}$, we have $\frac{g(d+2)}{g(d)}=\frac{(d-1)(d+1)^3}{d^3(d+2)}=1-\frac{2d+1}{d^3(d+2)}<1$, and $g(d)\to1$ as $d\to\infty$; so $g(d)>1$ for all $d\ge3$.
+(6)~For small $\delta$ the right side of the estimate is at most $\frac{1+p_d}2\delta$, which gives the exponential rate for even $m$. For odd $m$ use $d_{BM}(\mathcal IK,B_d)\le d_{BM}(K,B_d)^{d-1}$. $\square$
+
+\noindent Far from the ball the estimate should fail for star bodies, so it does not answer the question of 2010. For symmetric convex bodies $d_{BM}(\mathcal I^2K,B_d)<d_{BM}(K,B_d)$ held in all numerical tests, also far from the ball; whether it holds for all of them, except ellipsoids, is open.
+
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
