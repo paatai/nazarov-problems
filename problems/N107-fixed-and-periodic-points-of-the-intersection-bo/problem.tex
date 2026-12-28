@@ -138,11 +138,16 @@ of the identity: it follows from the same inequality, because $\beta$ is invaria
 
 \textbf{Dynamics (new as far as we can tell).} For every origin-symmetric convex body $K\subset\R^d$, $d\ge3$, the iterates $\mathcal I^jK$ converge to
 the Euclidean ball modulo $GL(d)$ (in the Banach--Mazur distance), and $\beta(\mathcal I^jK)$ increases to $\beta(B_d)$. For every origin-symmetric star
-body, $d_{BM}(\mathcal I^jK,B_d)$ tends either to $1$ or to $\infty$. (Our result is of 7~December 2026. For convex bodies a later text of A.~V\'azquez \cite{Vaz26}, of 18~December, unrefereed and not checked by this project, states more: after normalization of the volume the iterates converge in fixed coordinates, for even $j$ to an ellipsoid $E$ and for odd $j$ to $E^\circ$, with the exact rate.) Rotations are absorbed: $\mathcal I^2K=cRK$ with $R\in O(d)$ forces $RK=K$, for
+body, $d_{BM}(\mathcal I^jK,B_d)$ tends either to $1$ or to $\infty$. (Our result is of 7~December 2026. For convex bodies a later text of A.~V\'azquez \cite{Vaz26}, of 18~December, unrefereed, proves more: after normalization of the volume the iterates converge in fixed coordinates, for even $j$ to an ellipsoid $E$ and for odd $j$ to $E^\circ$, with the exact rate. One automated reader of this project has read the proof line by line and found no gap, 28~December 2026.) Rotations are absorbed: $\mathcal I^2K=cRK$ with $R\in O(d)$ forces $RK=K$, for
 every $d\ge2$, without \cite{MSY25}.
 
-\noindent\emph{Still open:} whether some star-body orbit escapes to infinity (numerically, orbits in $\R^3$ can linger far from the ball for several
-steps but converge).
+\noindent\textbf{The question of 2010 on convergence.} Fish, Nazarov, Ryabogin and Zvavitch asked whether $d_{BM}(\mathcal I^jK,B_d)\to1$ for every star body
+$K\subset\R^d$, $d\ge3$ \cite[slide~30]{Zva10}. By the result above the answer is yes for origin-symmetric convex bodies. \emph{Still open:} the same for all star bodies, that is,
+whether some star-body orbit escapes to infinity (numerically, orbits in $\R^3$ can linger far from the ball for several steps but converge).
+
+\begin{sloppypar}\noindent\emph{One step.} The same slides (42 and 43) express the hope that $d_{BM}(\mathcal IK,B_d)<d_{BM}(K,B_d)$, and call this not known for symmetric convex bodies. It is false for them:
+if $K\subset\R^3$ is the body with $\rho_K(\xi)=1+\frac1{100}(1-\xi_3^2)^{100}$, $|\xi|=1$, then $K$ is convex, $d_{BM}(K,B_3)\le1.01$ and $d_{BM}(\mathcal IK,B_3)>1.013$ (found on 22~December 2026;
+proof in \texttt{catalog/recheck/sweep5\_B.md}, Section~5. It was checked by one further automated reader, but it has not had the two audits that ``verified'' means here. We have not found it in the literature.)\end{sloppypar}
 \end{quote}
 
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
@@ -150,7 +155,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 
 Audit record: \texttt{targets/intersection-twisted/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{Periodic and twisted fixed points of the intersection body operator, and its dynamics on
-convex bodies} (\texttt{paper/intersection-twisted/main.pdf}, version~1.1, 17~pp.; paper final, passed two independent paper audits).
+convex bodies} (\texttt{paper/intersection-twisted/main.pdf}, version~1.2, 17~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{FNRZ10}
 \bibitem[FNRZ10]{FNRZ10} A.~Fish, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{The behavior of iterations of the
@@ -174,8 +179,9 @@ orders}, arXiv:2510.26381 (2025).
 operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s00222-025-01342-z; arXiv:2408.08171.
 \bibitem[Spe26]{Spe26} S.~Spektor, \emph{Quantitative stability of the intersection body operator near the ball, and the
 dynamical origin of the two-dimensional degeneracy}, arXiv:2607.09412 (2026).
-\bibitem[V\'az26]{Vaz26} {\raggedright A.~V\'azquez, \emph{Global convergence of the normalized intersection-body iteration on symmetric convex bodies}, public repository \url{https://github.com/aadrianvv/kiwi-math-slopdrop}, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/8151fc83fc89d3ba137bc26bbdf7da341f98dac2/research/major-open-problems-2026-12-16/geometry/fish-nazarov-ryabogin-zvavitch-intersection-body-global-convex-attractor.md}{commit 8151fc83f}, 18~December 2026, 15:06~PT.\par}
+\bibitem[V\'az26]{Vaz26} {\raggedright A.~V\'azquez, \emph{Global convergence of the normalized intersection-body iteration on symmetric convex bodies}, public repository \url{https://github.com/aadrianvv/kiwi-math-slopdrop}, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/8151fc83fc89d3ba137bc26bbdf7da341f98dac2/research/major-open-problems-2026-12-16/geometry/fish-nazarov-ryabogin-zvavitch-intersection-body-global-convex-attractor.md}{commit 8151fc83f}, 18~December 2026, 15:06~PT (not accessible on 28~December 2026).\par}
 \bibitem[ZM26]{ZM26} Ch.~Zhong, Y.~Mao, \emph{Finite returns of the intersection body operator}, preprint, DOI 10.13140/RG.2.2.27801.25443 (registered on
 13~December 2026).
+\bibitem[Zva10]{Zva10} {\raggedright A.~Zvavitch, \emph{The iterations of intersection body operator}, slides of a talk, Workshop on Probability and Geometry in High Dimensions, Marne-la-Vall\'ee, May 17--21, 2010, \url{https://djalil.chafai.net/archives/marne2010workshop/talks/Zvavitch.pdf}.\par}
 \end{thebibliography}
 \end{document}

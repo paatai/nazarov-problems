@@ -1,5 +1,9 @@
 # Status — paper/intersection-twisted
 
+## Version 1.2 (2026-12-28 12:24 PT; source of an open question, and a later result)
+
+**Version 1.2 (one sentence each in §1.2, §1.3 and Problem 9.1, two bibliography entries).** The question whether the iterates of every star body converge to the ball (Problem 9.1) was asked by Fish, Nazarov, Ryabogin and Zvavitch in 2010 (slides of a talk of A. Zvavitch, [Zva10], slide 30); Theorem B answers it for origin-symmetric convex bodies. A later text of A. Vázquez Velasco ([Vaz26], 18 December 2026, not refereed; proof read by one automated reader, no gap found) proves convergence in fixed coordinates, with the exact rate, for these bodies. No theorem, proof or number changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`, section "Version 1.2". `main.tex` md5 `075f226ce4de34e7abb47ea16855ebe5`, `main.pdf` md5 `61ce8737e4b6033bb3d6623d6c94f173`, 17 pages; clean log. The paper stays FINAL.
+
 ## Version 1.1 (2026-12-22 02:13 PT; credit to the second version of a cited preprint)
 
 **Version 1.1 (credit and dates in §1.3, two bibliography entries, standard acknowledgment sentence).** The scalar case T = c·Id of Theorem A is stated and
@@ -129,7 +133,7 @@ Numbering is as in the compiled paper. "Verified" refers to `AUDIT.md`: the host
    P = diag(a, a, c). The admissible set is convex in P and invariant under the rotations about the x_3-axis.
 
 ## References
-Twenty items (nineteen in version 1; [LT26] is new in version 1.1).
+Twenty-two items (nineteen in version 1; [LT26] is new in version 1.1, [Vaz26] and [Zva10] in version 1.2).
 - Checked against sources kept outside the repository (arXiv text in /tmp), or against `data/` in the repository:
   - [FNRZ11] (`data/pdf/P076.txt`, published text):
     - the quote and the abstract;

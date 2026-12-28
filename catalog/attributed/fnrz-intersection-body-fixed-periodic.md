@@ -36,5 +36,13 @@ For a star body \(K\subset\mathbb R^n\), the intersection body \(IK\) has radial
 - **Youjiang Lin**, *Fixed and periodic points of bi-dual intersection operators*, version 1 of the same preprint (18 November 2026). This classifies the periodic points of the different operators \(\mathbb I_m=\mathbb I_{m,m+1}\), \(1\le m\le n-2\), as balls. The method is a strict Lyapunov inequality, \(\mathcal E_m(\mathbb I_mK)\ge\mathcal E_m(K)\), with equality iff \(\mathbb I_mK=cK\), so every periodic point is a fixed point.
 - **Lin–Xiong** (2025): \(I_i^2K=cK\) forces a ball for the lower-order operators \(I_i\), \(1\le i\le n-2\).
 
+## A further question of the four authors (2010)
+A. Zvavitch, *The iterations of intersection body operator*, slides of a talk, Workshop on Probability and Geometry in High Dimensions, Marne-la-Vallée, 17–21 May 2010 (https://djalil.chafai.net/archives/marne2010workshop/talks/Zvavitch.pdf), slide 30:
+> "A. Fish, F. Nazarov, D. Ryabogin, A.Z.: Consider a star body K ⊂ Rⁿ, n ≥ 3, is it true that d_BM(I^m K, B₂ⁿ) → 1, as m → ∞, i.e. iterations of intersection body operator of a star body K will converge to B₂ⁿ in d_BM?"
+
+- Near the ball: yes (their theorem of 2011).
+- Origin-symmetric convex bodies: yes (sheet N107, 7 December 2026; convergence in fixed coordinates with the exact rate: A. Vázquez Velasco, 18 December 2026, unrefereed).
+- Star bodies: open. The distance tends either to 1 or to infinity (sheet N107).
+
 ## Assessment
 Settled: sheet N107 (every \(m\ge1\) and every \(T\in GL(n)\)). The functional that Spektor asks for is \(|IK|/|K|^{n-1}\) (its monotonicity is known in substance from Wei, Wang and Lu 2015): it is invariant under \(GL(n)\), it does not decrease along orbits, and it keeps its value only if \(I^2K=cK\). What stays open concerns the dynamics: whether the orbit of some star body leaves every bounded set in the Banach–Mazur distance.

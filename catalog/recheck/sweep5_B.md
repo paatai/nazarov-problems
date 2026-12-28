@@ -127,7 +127,7 @@ Copies on the main branch since 22 December, 07:56 PT (number S0449). No text in
 
 ## 5. By-product for N107: one step can increase the distance to the ball, two steps decrease it near the ball (17:48 PT)
 
-Own proofs, written while the listing was late. No second reader yet; not on any sheet. K is always an origin-symmetric star body in ℝⁿ, n ≥ 3, and B is the unit ball.
+Own proofs, written while the listing was late. No second reader yet; not on any sheet. (28 December, 12:24 PT: the explicit example in ℝ³ was checked by a second automated reader and is on the sheet N107; the general statements are not.) K is always an origin-symmetric star body in ℝⁿ, n ≥ 3, and B is the unit ball.
 
 **Statement 1 (one step).** Let η > 0. In every C^∞ neighbourhood of B there is a convex body of revolution K, not an ellipsoid, with log d_BM(IK, B) ≥ (n−1−η)·log d_BM(K, B). In particular d_BM(IK, B) > d_BM(K, B). The factor n−1 is best possible, because d_BM(IK, B) ≤ d_BM(K, B)^(n−1) for every star body (paper `intersection-twisted`, Lemma `l:bm`(b), with L = B). So the question of slides 42–43 has a negative answer for convex bodies.
 

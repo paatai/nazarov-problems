@@ -48,3 +48,65 @@ these and [MSY25, Theorem 1.1]. The classification of fixed shapes for the other
 functional (8.1) is a constant multiple of β^{1/n}.
 
 Build: three pdflatex passes, 0 warnings, no over- or underfull boxes; 17 pp. (unchanged). `main.tex` md5 cac2251558806bc37739ba106adf9ba0, `main.pdf` md5 94e48963bca1c252e3a840bc3dfcb2c9.
+
+## Version 1.2 (2026-12-28 12:24 PT): the source of an open question, and a later result
+
+Reason: slide 30 of a talk of A. Zvavitch (Marne-la-Vallée, May 2010) states as a question of Fish, Nazarov, Ryabogin and Zvavitch whether the iterates of every star body converge to the ball in the Banach–Mazur distance. This is our Problem 9.1; Theorem B answers it for origin-symmetric convex bodies. The paper did not know this source. A later text of A. Vázquez Velasco (18 December 2026, not refereed) sharpens Theorem B; its proof was read line by line by one automated reader, no gap found. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors.
+
+1. §1.2, after Theorem D
+   - Old:
+```
+Whether the second alternative in Theorem~D can occur is open (Problem~\ref{pr:noescape}).
+```
+   - New:
+```
+Fish, Nazarov, Ryabogin and Zvavitch asked whether $\dBM(I^jK,B_n)\to1$ for every star body $K\subset\R^n$, $n\ge3$ \cite[slide~30]{Zva10}. By Theorem~B the answer is yes for origin-symmetric convex bodies. For star bodies the question is, by Theorem~D, whether the second alternative can occur; this is open (Problem~\ref{pr:noescape}).
+```
+2. §1.3, last paragraph
+   - Old:
+```
+The proof of Theorem~B is an invariance argument of LaSalle type.
+```
+   - New:
+```
+The proof of Theorem~B is an invariance argument of LaSalle type. (Note added on 28~December 2026: for origin-symmetric convex bodies a later text of V\'azquez Velasco \cite{Vaz26}, of 18~December 2026 and not refereed, proves more: with the volume normalized, the iterates converge in fixed coordinates, for even $j$ to an ellipsoid $E$ and for odd $j$ to its polar body $E^\circ$, with the exact rate. One automated reader of this project has read the proof and found no gap.)
+```
+3. Problem 9.1
+   - Old:
+```
+By Theorem~D this is equivalent to the global convergence $\dBM(I^jK,B_n)\to1$ for every star body $K$.
+```
+   - New:
+```
+By Theorem~D this is equivalent to the global convergence $\dBM(I^jK,B_n)\to1$ for every star body $K$, which is the question in \cite[slide~30]{Zva10}.
+```
+4. Bibliography, [Vaz26]
+   - Old:
+```
+\bibitem[WWL15]{WWL15}
+```
+   - New:
+```
+\bibitem[Vaz26]{Vaz26}
+{\raggedright A.~V\'azquez Velasco, \emph{Global convergence of the normalized intersection-body iteration on symmetric convex bodies}, research draft (not refereed; automated assistance disclosed by the author), 18~December 2026, 15:06~PT, repository \url{https://github.com/aadrianvv/kiwi-math-slopdrop}, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/8151fc83fc89d3ba137bc26bbdf7da341f98dac2/research/major-open-problems-2026-12-16/geometry/fish-nazarov-ryabogin-zvavitch-intersection-body-global-convex-attractor.md}{commit 8151fc83f} (not accessible on 28~December 2026).\par}
+
+\bibitem[WWL15]{WWL15}
+```
+5. Bibliography, [Zva10]
+   - Old:
+```
+Ann. Polon. Math. \textbf{113} (2015), no.~3, 243--253.
+
+\end{thebibliography}
+```
+   - New:
+```
+Ann. Polon. Math. \textbf{113} (2015), no.~3, 243--253.
+
+\bibitem[Zva10]{Zva10}
+{\raggedright A.~Zvavitch, \emph{The iterations of intersection body operator}, slides of a talk, Workshop on Probability and Geometry in High Dimensions, Marne-la-Vall\'ee, May 17--21, 2010, \url{https://djalil.chafai.net/archives/marne2010workshop/talks/Zvavitch.pdf}.\par}
+
+\end{thebibliography}
+```
+
+Build: three pdflatex passes, no over- or underfull boxes; 17 pp. (unchanged). `main.tex` md5 075f226ce4de34e7abb47ea16855ebe5, `main.pdf` md5 61ce8737e4b6033bb3d6623d6c94f173.
