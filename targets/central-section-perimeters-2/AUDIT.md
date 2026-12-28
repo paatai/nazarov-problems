@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Problem: N115 (Gardner, *Geometric Tomography*, Problem 7.6, two bodies; Alfonseca–Nazarov–Ryabogin–Yaskin 2023, §7, Problem 4): do equal perimeters of all central sections force two origin-symmetric convex bodies in ℝ³ to coincide? Related: N114 (constant perimeters), which is not touched.
 
+> **Note of 28 December 2026, 13:43 PT.** D. Ryabogin, K. Tatarko, V. Yaskin and A. Zvavitch, arXiv:2612.37613v1 (submitted on 22 December 2026, 10:06 PT), announced for every n ≥ 3 two non-congruent origin-symmetric convex bodies in ℝⁿ with equal surface areas of all central hyperplane sections. The proof is Theorem 3 of a second preprint, Hexagon 2612.06353v1 (23 December 2026; read, not checked line by line). Like constructor A it uses variations with the factor cos 4φ of a long cylinder with a bent side, a determinant that changes its sign, and a degree argument. The result of this file (n = 3) was recorded on 22 December at 06:34 PT.
+
 ## Claim (constructor A)
 `constructor_A.md`, md5 5dd7358867eaae64d3d3e33e6ea75544 (04:40 PT, frozen); with the section "Errata after the audit" appended: md5 fc09eb04138bbc0236feb6e4db0fd3e3. `code_A/` is evidence only. Note on N114: `NOTE_N114.md` (no theorem).
 - Theorem 1(a): an origin-symmetric convex body K₁ with C^∞ boundary of positive curvature and a rotation U with UK₁ ≠ K₁ such that all central sections of K₁ and UK₁ have equal perimeters.

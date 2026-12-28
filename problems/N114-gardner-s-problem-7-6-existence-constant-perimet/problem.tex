@@ -37,10 +37,11 @@ Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/97831107
 \url{https://www.math.ualberta.ca/~vladyaskin/papers/SurveyANRY.pdf}); \S7, Problem~3, p.~22 of the
 preprint \cite{ANRY23}. The survey attributes it to R.~J.~Gardner,
 \emph{Geometric Tomography}, 2nd ed., Problem~7.6, p.~289 \cite{Gar06}. That problem asks whether two origin-symmetric convex bodies with equal perimeters of central sections coincide (problem N115); here one of the two bodies is a ball.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}): Gardner's update of 14~September 2026 lists the problem as open.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: there is no such body. An origin-symmetric convex body in $\R^3$ whose central sections all have the same perimeter is a ball; neither smoothness nor
-closeness to a ball is assumed. Consequently, an origin-symmetric convex body in $\R^n$, $n\ge3$, whose sections by two-dimensional subspaces all have the same perimeter is a ball. The proof is computer-assisted: it is reduced by hand to a lower bound in an extremal problem for planar convex curves
-and to three inequalities for explicit functions of two variables; these are finite computations with rigorous error bounds, and each of them was confirmed by independent programs. Proofs without computer: bodies close to a ball, in $\R^n$ also for the surface areas of the central hyperplane sections, and bodies in $\R^3$ whose polar body is a zonoid. See Section~\ref{sec:own}.
+\textbf{Literature status:} SOLVED (preprint of 22~December 2026): there is no such body. D.~Ryabogin, K.~Tatarko, V.~Yaskin and A.~Zvavitch \cite[Theorem~1, Corollary~2]{RTYZ26} prove, without computer and in all dimensions: an origin-symmetric convex body $K\subset\R^n$ is a ball if, for one number $k$ with $2\le k\le n-1$, all its sections by
+$k$-dimensional subspaces have the same surface area (for $k=2$: the same perimeter). See Section~\ref{sec:prev}.\\
+\textbf{Our progress:} found solved in the literature \cite{RTYZ26}; the proof was checked independently twice by automated readers of this project. The result for $\R^3$, and for the two-dimensional sections in $\R^n$, was proved by this project on the same day, independently and with a different method. Our proof is computer-assisted; it is
+verified (passed hostile audit and blind reconstruction). Dates (Pacific time): the preprint was submitted on 22~December 2026 at 10:06 and became public in the evening of that day; our proof was recorded at 13:57, and our results for bodies close to a ball at 07:16 and 08:22. Not contained in the preprint is our theorem on
+\emph{two} bodies near a ball, with a stability estimate (Theorem~2). See Section~\ref{sec:own}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -64,7 +65,7 @@ where $\partial_\tau$ is the derivative along the great circle $S^2\cap u^\perp$
 Does there exist an origin-symmetric convex body $K\subset\R^3$ that is not a Euclidean ball but has $\mathrm{per}_K(u)$
 independent of $u\in S^2$? (The source asks this also for bodies in a small neighbourhood of the unit ball.)
 \end{problem*}
-\noindent The answer is no (Main Theorem in Section~\ref{sec:own}); for bodies in a small neighbourhood of the unit ball there is a proof without computer (Theorem~1 there).
+\noindent The answer is no \cite[Theorem~1]{RTYZ26}. Another proof, computer-assisted, is given in Section~\ref{sec:own} (Main Theorem).
 
 
 The uniqueness counterpart (do equal perimeters of central sections force $K_1=K_2$?) is problem N115; its answer is no, already for smooth bodies of positive curvature, one of which is a body of revolution.
@@ -74,18 +75,30 @@ origin-symmetric star bodies are determined by the areas of their central sectio
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
+\item \textbf{Solution, in all dimensions.} Ryabogin, Tatarko, Yaskin and Zvavitch \cite[Theorem~1, Corollary~2]{RTYZ26} (submitted on 22~December 2026, 10:06~PT; preprint, not refereed; automated assistance disclosed by the authors): let $2\le k\le n-1$; if all sections of an origin-symmetric convex body $K\subset\R^n$ by
+$k$-dimensional subspaces have the same surface area (for $k=2$: the same perimeter), then $K$ is a ball. Two automated readers of this project checked the proof line by line, independently of each other, and found no gap (28~December 2026; \texttt{catalog/recheck/deep\_check\_N114\_A.md} and \texttt{deep\_check\_N113\_N114\_B.md}).
+
+\emph{Idea of the proof.} By induction it is enough to consider $k=n-1$, and we may assume that all hyperplane sections have the surface area of the unit sphere $S^{n-2}$. All means are taken with respect to invariant probability measures. For a plane $E$ through $0$ and a unit vector $u\in E$ let $X(E,u)=h_{K\cap E}(u)^{n-2}$, where $h_{K\cap E}$ is the support function of $K\cap E$.
+By Cauchy's surface area formula the mean of $X$ over the pairs with $E\subset H$ is $1$ for every hyperplane $H$. For a planar convex body $A$ and $a\ge1$ the mean of $h_A^a$ is equal to the mean of $\rho_A^a\,b_a(\rho_A'/\rho_A)$, where $b_a(t)=\frac a2\int_\R|t-y|(1+y^2)^{-a/2-1}dy$. So the function
+$F(u,v)=\rho_K(u)^{n-2}\,b_{n-2}\bigl(\langle\nabla\rho_K(u)/\rho_K(u),v\rangle\bigr)$ of orthonormal pairs $(u,v)$ has the mean $1$ over the pairs in almost every hyperplane. Since $b_a(t)-t\,b_a'(t)=(1+t^2)^{-a/2}$, one finds $b_a(t)^2-b_{2a}(t)=t\int_0^tb_a'^2$, and an integration by parts in $v$ gives
+\[
+\operatorname{mean}X^2=J(F),\qquad J(f)=\operatorname{mean}\Bigl(f^2-\frac1{n-2}|\nabla_vf|^2\Bigr).
+\]
+Finally $J(f)\le0$ for every function $f$ with $f(-u,-v)=f(u,v)$ whose mean over the pairs in almost every hyperplane is $0$; this follows from the Poincar\'e inequality in $v$, the density of the image of the spherical Radon transform, and an identity for the cosine transform on the spheres $S^{n-1}\cap u^\perp$.
+For $f=F-1$ this says that the mean of $(X-1)^2$ is at most $0$. So $h_{K\cap E}\equiv1$ for all $E$, and $K$ is the unit ball.
 \item \textbf{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} (unpublished) proved that there is no non-spherical $C^1$ star body of revolution
 with constant perimeters of central sections, as reported in \cite[\S1]{Yas10}. In \cite{RYZ12} and \cite{Gar26} more is reported, namely uniqueness for two $C^1$ star bodies of revolution;
 for two bodies a further assumption is needed, see the draft \cite{Vaz26c} below.
 \item \textbf{Infinitesimal version.} Rusu \cite[Theorem~7]{Rus08}: in $\R^n$, let $K_t$, $|t|<\delta$, be origin-symmetric star bodies
 whose radial functions are given by a power series in $t$ that converges absolutely in $C^1(S^{n-1})$, with $K_0$ the unit ball. If
 for some $k$ all sections of $K_t$ by $k$-dimensional subspaces have the same $(k-1)$-dimensional boundary volume as those of the ball, then
-$K_t$ is the ball for all $t$. Problem~8 of the thesis is the question of this sheet, and Conjecture~2 there says that in all dimensions only the ball has this property among the origin-symmetric convex bodies. (For $k=2$ this is proved in Section~\ref{sec:own}; for $k\ge3$ it is proved there only for bodies close to a ball.)
+$K_t$ is the ball for all $t$. Conjecture~2 of the thesis says that in all dimensions only the ball has this property among the origin-symmetric convex bodies; its case $n=3$ is the question of this sheet. The conjecture is now proved \cite{RTYZ26}. Problem~8 of the thesis is the same question in $\R^3$ without the assumption of symmetry, see the item \emph{Without symmetry}.
 \item \textbf{Polytopes.} Yaskin \cite{Yas10} proved that origin-symmetric convex polytopes in $\R^n$ are determined (among
 such polytopes) by the perimeters of their central sections, for $n\ge4$ by the surface areas of their central
 hyperplane sections.
 \item \textbf{Without symmetry.} Ryabogin and Yaskin \cite{RY13} showed that the uniqueness question has a negative answer
-for general (not necessarily origin-symmetric) convex bodies containing the origin in their interiors.
+for general (not necessarily origin-symmetric) convex bodies containing the origin in their interiors. The answer is negative even if one of the two bodies is a ball: for $2\le k<n$, Ryabogin, Tatarko, Yaskin and Zvavitch \cite[Theorem~1]{RTYZ26b} (23~December 2026) construct strictly convex bodies of revolution in $\R^n$ with real-analytic boundary and without a centre of symmetry,
+arbitrarily close to the unit ball in the $C^2$ sense, all of whose sections by $k$-dimensional subspaces have the surface area of those of the unit ball. For $n=3$ this answers Problem~8 of \cite{Rus08}. One automated reader of this project has read the proof and found no gap (28~December 2026).
 \item \textbf{Largest sections instead of central ones.} Z.~He \cite[Theorem~1]{He26} (7~December 2026, unrefereed, not checked by us): arbitrarily close to
 the unit ball, in the $C^\infty$ sense, there are smooth strictly convex bodies, not balls, for which the largest perimeter among all plane sections parallel to $u^\perp$ is $2\pi$
 for every $u$. This answers a question of Nandakumar \cite{Nan23}, not the question of this sheet: if a convex body is symmetric about a point, then the largest of
@@ -99,24 +112,24 @@ We did not check the proofs; a numerical computation confirms the pair for $n=3$
 coincide if their central $k$-dimensional sections have the same surface areas, or the same $i$-th intrinsic volumes for one $i\le k$ \cite{Vaz26a} (17~December, 10:53~PT). Two origin-symmetric convex bodies of revolution in $\R^n$, without any regularity, coincide if their central $k$-dimensional sections have the same surface areas \cite{Vaz26b} (19~December, 09:42~PT).
 There are Lipschitz star bodies, arbitrarily close to the ball but not balls, whose central $k$-dimensional sections have the same surface areas as those of the ball \cite{Vaz26c} (13~December, 14:05~PT). The same draft gives two different star bodies of revolution with $C^\infty$ radial functions, both not convex, whose central $k$-dimensional sections have equal surface areas (this concerns problem N115);
 one automated reader of this project has read its proofs line by line and found no gap (28~December 2026). For $n=3$ compare the results (i)--(iii) of 9~December at the end of Section~\ref{sec:own}.
-\item \textbf{Local version.} Open in the literature: ``We do not know the answer to any of these questions even in a small neighborhood of
-the unit ball'' \cite[\S7]{ANRY23}. For the question of this sheet it is answered in Section~\ref{sec:own}, Theorem~1. The difficulty is the following: the linearization at the ball is the
+\item \textbf{Local version.} Open in 2023: ``We do not know the answer to any of these questions even in a small neighborhood of
+the unit ball'' \cite[\S7]{ANRY23}. For the question of this sheet it is contained in \cite[Theorem~1]{RTYZ26}; it is also answered in Section~\ref{sec:own}, Theorem~1. The difficulty is the following: the linearization at the ball is the
 spherical Radon transform (injective on even functions), but the perimeter involves derivatives of $\rho_K$, so a body
 close to the ball in the Hausdorff metric is not a small perturbation for the equation.
-\item \textbf{Most recent confirmation of openness:} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition:
+\item \textbf{Last confirmation of openness before \cite{RTYZ26}:} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition:
 Corrections and Update}, Version 3.0 (September 14, 2026), report on Problem~7.6 \cite{Gar26}: ``The problem as stated,
 in all its versions, is still open.'' Also Ryabogin--Yaskin \cite[\S1]{RY13}: ``The problem has attracted a lot of
 attention, but at the moment it is still open''.
 \end{itemize}
 
 \section{Our progress}\label{sec:own}
-verified (passed hostile audit and blind reconstruction) --- solved: the answer is no (computer-assisted proof).
+The question is solved in the literature \cite{RTYZ26}, see Section~\ref{sec:prev}. This section contains what this project had proved before that preprint was public: a computer-assisted proof for $\R^3$, and results near the ball. These results are verified (passed hostile audit and blind reconstruction).
 
 \smallskip\noindent\textbf{Summary.}
 \begin{itemize}
-\item \emph{The question is answered.} An origin-symmetric convex body in $\R^3$ whose central sections all have the same perimeter is a ball (Main Theorem). Two finite computations with rigorous error bounds are part of the proof; everything else is proved by hand.
+\item \emph{Another proof of the answer.} An origin-symmetric convex body in $\R^3$ whose central sections all have the same perimeter is a ball (Main Theorem). Two finite computations with rigorous error bounds are part of the proof; everything else is proved by hand.
 \item \emph{Proved without computer:} the same for bodies close to a ball, in $\R^n$, $n\ge3$, also for the surface areas of the central hyperplane sections (Theorem~1), for bodies in $\R^3$ whose polar body is a zonoid (Theorem~3), and for convex bodies of revolution in $\R^3$ (item (ii) below). For two bodies in $\R^3$ near the ball there is a stability estimate (Theorem~2).
-\item \emph{Convexity is needed}, even near a ball (item (iii) below).
+\item \emph{Convexity is needed}, even near a ball (item (iii) below), and so is the symmetry \cite[Theorem~1]{RTYZ26b}.
 \end{itemize}
 
 \noindent Notation: $B$ is the closed unit ball, $\rho_K$ the radial function of $K$; $\nabla$, $\nabla^2$, $\Delta$ are the gradient, the covariant Hessian and the Laplacian on the sphere; $\operatorname{avg}$ is the mean over the sphere;
@@ -136,11 +149,11 @@ In particular, $\mathrm{per}_{K_1}=\mathrm{per}_{K_2}$ implies $K_1=K_2$.\\[3pt]
 \end{quote}
 
 \noindent No smoothness of $K$ is assumed in the Main Theorem, its corollary and Theorems 1 and~3, nor of $K_2$ in Theorem~2. The Main Theorem answers Problem~3 of the survey. It contains Theorem~3 and the case $n=3$ of Theorem~1, but the proofs of these two theorems need no computer. (In the survey closeness to the ball is measured in the Hausdorff metric \cite[\S2]{ANRY23}.) Without convexity the Main Theorem is false, even near the ball, see~(iii) below.
-The corollary confirms Conjecture~2 of \cite{Rus08} for two-dimensional sections, and Theorem~1 confirms it for sections of all dimensions if the body is close to a ball. So in every dimension a path of origin-symmetric convex bodies that is continuous in the Hausdorff metric, contains a ball and consists of bodies whose central hyperplane sections have constant surface area contains only balls.
+The corollary confirms Conjecture~2 of \cite{Rus08} for two-dimensional sections, and Theorem~1 confirms it for sections of all dimensions if the body is close to a ball; the whole conjecture is proved in \cite{RTYZ26}. So in every dimension a path of origin-symmetric convex bodies that is continuous in the Hausdorff metric, contains a ball and consists of bodies whose central hyperplane sections have constant surface area contains only balls.
 In Theorem~2 the second inequality fails if $K_1$, too, is only close to $B$ in the Hausdorff metric: let $K_1$ be $B$ without two small opposite caps, and $K_2$ the convex hull of $K_1$ and the two points at height $h$ above the centres of the two facets. Then $\|\rho_2-\rho_1\|_{L^2}\ge ch$, but $\|\mathrm{per}_{K_2}-\mathrm{per}_{K_1}\|_{H^{1/2}}\le C'h^2$ as $h\to0$.
 The class in Theorem~3 contains all ellipsoids, the unit balls of $\ell_p^3$ for $1\le p\le2$, and the polars of zonotopes, for example the octahedron and the cuboctahedron.
 
-\smallskip\noindent\textbf{Not claimed.} (a)~Sections by hyperplanes in $\R^n$, $n\ge4$, and more generally by subspaces of a dimension $i\ge3$: for these we have only the result near the ball (Theorem~1). (b)~Bodies that are not symmetric about the origin. (c)~Stability: no estimate is claimed for the distance of $K$ from a ball if the perimeters are only nearly constant (except near the ball, Theorem~2).
+\smallskip\noindent\textbf{Not claimed.} (a)~Sections by hyperplanes in $\R^n$, $n\ge4$, and more generally by subspaces of a dimension $i\ge3$: for these we have only the result near the ball (Theorem~1); the general case is \cite[Theorem~1, Corollary~2]{RTYZ26}. (b)~Bodies that are not symmetric about the origin; for these the statement is false \cite[Theorem~1]{RTYZ26b}. (c)~Stability: no estimate is claimed for the distance of $K$ from a ball if the perimeters are only nearly constant (except near the ball, Theorem~2).
 
 \smallskip\noindent\emph{Proof of the Main Theorem.} Scale $K$ so that $\mathrm{per}_K\equiv2\pi$. Let $\rho=\rho_K=e^y$, $v=\nabla y$, $X=|v|^2$, $C_u=S^2\cap u^\perp$, and let $R$ be the Funk transform (integration over $C_u$).
 
@@ -283,9 +296,10 @@ Indeed the right side minus the left side is $2\mu^2+\mu\,b(v)+a(v)$ with $b(v)=
 
 \emph{(c)} By (a) and (b), $K=B$. The second part of the theorem follows by compactness from Step~1, the first part and Theorem~1, since limits of zonoids are zonoids. \qed
 
-\noindent So an origin-symmetric convex body $K\subset\R^3$ with $\mathrm{per}_K\equiv2\pi$ is the ball $B$ as soon as $\operatorname{avg}\rho_K^{-1}\ge1+\frac12\operatorname{avg}|\nabla\log\rho_K|^2$. For a general convex body with $\mathrm{per}_K\equiv2\pi$ we know this inequality only as a consequence of the Main Theorem.
+\noindent So an origin-symmetric convex body $K\subset\R^3$ with $\mathrm{per}_K\equiv2\pi$ is the ball $B$ as soon as $\operatorname{avg}\rho_K^{-1}\ge1+\frac12\operatorname{avg}|\nabla\log\rho_K|^2$. For a general convex body with $\mathrm{per}_K\equiv2\pi$ we know this inequality only because $K$ is a ball.
 
-\smallskip\noindent\emph{Credits.} The Main Theorem, its corollary and Theorems~1--3 are new as far as we can tell. The tools in the proof of the Main Theorem are standard: inversion of the Funk transform, null Lagrangians, calibrations, linear programming for the choice of the multipliers, interval arithmetic. For Theorem~1: analytic deformations of the ball in all dimensions are due to Rusu \cite[Theorem~7]{Rus08}, and for bodies in $\R^n$ that are $C^2$-close to the ball the statement is contained in the earlier draft \cite{Vaz26a}. In the proof of Theorem~2 the gain of half a derivative is a standard fact (compare (i) below). Step~2 there is of the same kind as an estimate of Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S6]{ANRY21}, who used
+\smallskip\noindent\emph{Credits and dates.} The statements of the Main Theorem, its corollary, Theorem~1 and Theorem~3 are contained in \cite{RTYZ26}. That preprint was submitted on 22~December 2026 at 10:06~PT and became public in the evening of that day (listing of 23~December). Our proofs were found without knowledge of it and were recorded on 22~December
+at 07:16~PT (Theorem~1 for $n=3$, Theorem~2), 08:22~PT (Theorem~1 for all $n$, Theorem~3) and 13:57~PT (Main Theorem); the methods are different. Theorem~2 is new as far as we can tell. The tools in the proof of the Main Theorem are standard: inversion of the Funk transform, null Lagrangians, calibrations, linear programming for the choice of the multipliers, interval arithmetic. For Theorem~1: analytic deformations of the ball in all dimensions are due to Rusu \cite[Theorem~7]{Rus08}, and for bodies in $\R^n$ that are $C^2$-close to the ball the statement is contained in the earlier draft \cite{Vaz26a}. In the proof of Theorem~2 the gain of half a derivative is a standard fact (compare (i) below). Step~2 there is of the same kind as an estimate of Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S6]{ANRY21}, who used
 convexity to bound the difference of the support function and the radial function of a body near the ball by the maximal function, and answered in this way the local form of the fifth and the eighth problem of Busemann and Petty; there the equation gains smoothness on high frequencies, here it does not, and
 the small constant of Step~5 takes the place of this gain. Blow-up together with a Liouville theorem is a standard method for elliptic equations; instead of the last part of Step~5 one can use the theorem of J\"orgens on entire solutions of $\det D^2\Phi=1$. For Theorem~3: integration against the generating measure of the polar body is a standard device for the Busemann--Petty problem and its variants;
 the equivalence of the two descriptions of the class is classical \cite{Bol69,Kol05}, and by a theorem of Minkowski the bodies of Theorem~3 are the polar projection bodies.
@@ -302,10 +316,10 @@ with $C^1$ radial function, whose central sections all have the same perimeter i
 \item[(iii)] \emph{Convexity is needed.} For every $\varepsilon>0$ there is a non-convex origin-symmetric Lipschitz star body of revolution, not a ball,
 with $(1-\varepsilon)B\subset K\subset(1+\varepsilon)B$ and all central sections of perimeter $2\pi$.
 \end{itemize}
-\noindent Statements (i), (iii) and the convex case of (ii) are new as far as we can tell.
+\noindent These results are of 9~December 2026. Statements (i), (iii) and the convex case of (ii) were new as far as we can tell. The convex case of (ii) is now contained in \cite{RTYZ26}. For sections of every dimension $k$, $2\le k<n$, in $\R^n$ examples as in (iii) are in \cite{Vaz26c} (13~December 2026) and \cite[Theorem~2]{RTYZ26b} (23~December 2026).
 
-\smallskip\noindent\emph{What remains open.} (1) The same question for sections by hyperplanes in $\R^n$, $n\ge4$, and more generally by $i$-dimensional subspaces, $3\le i<n$: is an origin-symmetric convex body a ball if all these sections have the same surface area? This is settled only for bodies close to a ball (Theorem~1) and, in an unrefereed text that we have not checked, for convex bodies of revolution \cite{Vaz26b}. (2) Whether two origin-symmetric convex bodies in $\R^3$ with equal section perimeters coincide if both are close to
-$B$ in the Hausdorff metric only; for bodies far from the ball the answer is no (problem N115). (3) Star bodies in $\R^3$ with a $C^1$ radial function that are neither convex nor bodies of revolution nor $C^2$-close to a ball; for Lipschitz radial functions the answer is different, see~(iii). (4) A proof of the Main Theorem without computer, and a quantitative version of it.
+\smallskip\noindent\emph{What remains open.} Nothing of the question, and nothing of Conjecture~2 of \cite{Rus08}. Related questions: (1)~Whether two origin-symmetric convex bodies in $\R^3$ with equal section perimeters coincide if both are close to
+$B$ in the Hausdorff metric only; for bodies far from the ball the answer is no (problem N115). (2)~Star bodies in $\R^3$ with a $C^1$ radial function that are neither convex nor bodies of revolution nor $C^2$-close to a ball; for Lipschitz radial functions the answer is different, see~(iii). (3)~A quantitative version: how far from a ball can $K$ be if the perimeters are only nearly constant?
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
@@ -315,7 +329,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 \noindent Paper with a complete proof of the Main Theorem and its corollary: Curated by Paata Ivanisvili, \emph{Origin-symmetric convex bodies with constant perimeters of central sections are balls}
 (\texttt{paper/constant-section-perimeters-r3/main.pdf}, 15~pp.; paper final, passed two independent paper audits). The proof there is a second one, different from the proof above: the lower planar bound has a shorter reduction, there are other multipliers ($42$ instead of $66$), and both finite computations are done in interval arithmetic.\\
 Paper with complete proofs of Theorems~1--3 and of the earlier results: Curated by Paata Ivanisvili, \emph{Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples}
-(\texttt{paper/central-section-perimeters/main.pdf}, version~2.2, 24~pp.; paper final, passed two independent paper audits). Theorems 1, 2 and~3 have the same numbers there. The proof of Theorem~1 in the paper is a second one, different from the proof above. (Since version~2.1 the paper has notes that the question is answered for all origin-symmetric convex bodies.)
+(\texttt{paper/central-section-perimeters/main.pdf}, version~2.3, 25~pp.; paper final, passed two independent paper audits). Theorems 1, 2 and~3 have the same numbers there. The proof of Theorem~1 in the paper is a second one, different from the proof above. (Since version~2.1 the paper has notes that the question is answered for all origin-symmetric convex bodies.)
 
 \begin{thebibliography}{ANRY23}
 \bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{A solution to the fifth and the eighth Busemann--Petty problems in a small
@@ -339,6 +353,8 @@ of their central sections}, preprint.
 \bibitem[KK19]{KK19} H.~K\"onig, A.~Koldobsky, \emph{On the maximal perimeter of sections of the cube}, Adv. Math. \textbf{346} (2019), 773--804, DOI 10.1016/j.aim.2019.02.017; arXiv:1806.08659.
 \bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer. Math. Soc., Providence, 2005.
 \bibitem[Nan23]{Nan23} R.~Nandakumar, \emph{A claim on planar sections of 3D convex bodies}, MathOverflow question 450310 (6~July 2023).
+\bibitem[RTYZ26]{RTYZ26} D.~Ryabogin, K.~Tatarko, V.~Yaskin, A.~Zvavitch, \emph{A characterization of the Euclidean ball by the surface areas of its central sections}, arXiv:2612.37613v1 (22~December 2026), preprint; automated assistance disclosed by the authors.
+\bibitem[RTYZ26b]{RTYZ26b} D.~Ryabogin, K.~Tatarko, V.~Yaskin, A.~Zvavitch, \emph{Counterexamples to uniqueness from the surface areas of central sections}, Hexagon preprint 2612.06353v1 (23~December 2026), \url{https://hexagonmath.org/2612.06353v1}; not refereed; automated assistance disclosed by the authors.
 \bibitem[Rus08]{Rus08} A.~Rusu, \emph{Determining starlike bodies by their curvature integrals}, Ph.D. thesis, University
 of South Carolina, 2008, \url{https://people.math.sc.edu/howard/Theses/rusu.pdf}.
 \bibitem[RY13]{RY13} D.~Ryabogin, V.~Yaskin, \emph{On counterexamples in questions of unique determination of convex

@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `central-section-perimeters-3` (N114; 22 December 2026, PT)
 
+> **Note of 28 December 2026, 13:43 PT (literature).** N114 is now recorded as solved in the literature: D. Ryabogin, K. Tatarko, V. Yaskin and A. Zvavitch, arXiv:2612.37613v1 (submitted on 22 December 2026, 10:06 PT; public since the evening of that day), prove without a computer that for n ≥ 3 and 2 ≤ k ≤ n−1 an origin-symmetric convex body in ℝⁿ is a ball if all its sections by k-dimensional subspaces have the same surface area. This contains Theorem 10 and Corollary 11 of part 4 (13:57 PT), Theorem 3 (08:22 PT), and Theorem 1 in all dimensions (07:16 and 08:22 PT). Theorem 2 (two bodies near the ball, stability) is not contained in it. The results of this file were found independently and stay verified; "SOLVED" and "new" in the text below are the state of 22 December. Two readings of the preprint: `catalog/recheck/deep_check_N114_A.md`, `catalog/recheck/deep_check_N113_N114_B.md`.
+
 **State (22 December 2026, 13:57 PT): N114 is SOLVED. Part 4 is VERIFIED: an origin-symmetric convex body in ℝ³ whose central sections all have the same perimeter is a ball (computer-assisted proof; hostile audit positive, two blind reconstructions of level 2 positive, each with an own complete proof). Parts 1, 2 and 3 are VERIFIED (hostile audit and blind reconstruction, level 1, both positive for every part).**
 
 | Part | Constructor | Content | On the sheet N114 |

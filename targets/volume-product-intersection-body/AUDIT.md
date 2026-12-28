@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # AUDIT: target `volume-product-intersection-body` (N113 = eighth, N112 = fifth Busemann–Petty problem; 22 December 2026, PT)
 
+> **Note of 28 December 2026, 13:43 PT (literature).** The statement of part A for n = 3 is also Theorem 3 of D. Ryabogin, K. Tatarko, V. Yaskin and A. Zvavitch, *Solutions to the sixth and eighth Busemann-Petty problems in ℝ³*, arXiv:2612.37716v1 (submitted on 22 December 2026, 10:52 PT, twenty minutes before part A was recorded; public since the evening of that day). The proofs are different and were found independently; the inequality for all bodies in isotropic position is not in the preprint. Two readings: `catalog/recheck/deep_check_N113_n3_A.md`, `catalog/recheck/deep_check_N113_N114_B.md`.
+
 **Results on record.**
 - **Part A (N113):** Problem 8 of Busemann and Petty has a positive answer in ℝ³: every origin-symmetric convex body K ⊂ ℝ³ whose surface area measure has the density C·|K∩u^⊥|⁴ is an ellipsoid. No smoothness, no closeness to an ellipsoid. It follows from a new inequality for all bodies in isotropic position.
 - **Part A2 (N112, N113; all n ≥ 3):** near ellipsoids the intersection body operator I multiplies 𝒟(K) = log(κ_n²/(|K||K°|)) by at most c, for every c > (3/(n+1))² and for no smaller c. So the conjecture |IK||(IK)°| ≥ |K||K°| holds near ellipsoids, with a stability estimate for the local theorem on Problems 5 and 8.
