@@ -2083,7 +2083,6 @@ Main results: for Φ ∈ L^p(𝕄_{m,n}), ‖H_Φ: H^q(ℂ^n) → H²_−(ℂ^m)
 - p. 4: "Still, some elements of the blow up construction we present here may turn out to be useful in future attempts to attack the question of blow up or regularity for the dissipative surface quasi-geostrophic equation."
 - Abstract: "Many of the results can be extended to a more general class of equations, including the surface quasi-geostrophic equation."
 - p. 2 (after Theorem 1.1): "We have been unable to find the analyticity claim in the existent literature" (analyticity for $\alpha>1/2$; the paper supplies it).
-- A commented-out line in the TeX (`%Remark. Minimal regularity: $H?$`, after §4) hints at a minimal-regularity question for blow-up, but it is not part of the paper.
 
 #### Problems solved in this paper (posed by others)
 - Finite-time blow-up for the fractal Burgers equation for every $0<\alpha<\frac12$ (periodic setting; Theorem 1.4; independently Alibaud–Droniou–Vovelle on the line for convex-type data; also Dong–Du–Li 2009).
@@ -2354,9 +2353,6 @@ A_δ = { x ∈ A : mes(A ∩ Δ)/mes(Δ) ≥ 1 − δ for any interval Δ ⊂ K 
 #### Soft remarks
 - §1, p. 3: "It is very interesting to see what are quantitative analogs of Besicovitch theorem in general. The reader can find more of that in \cite{T}." The reference is Tao's quantitative Besicovitch projection theorem.
 - §1, Remarks, third bullet (p. 3): \(|\mathrm{Proj}R_\theta\mathcal K|=0\) for all \(\theta\) with \(\tan\theta\) irrational (Kenyon, Lagarias-Wang). "As noted in \cite{PS}, this information does not seem to help obtain an upper bound for \(\Fav(\K_n)\)."
-- Commented-out section "Relations with Kakeya sets" in the TeX source (not part of the paper), lines 385-400: "We still believe that the corresponding \(K\) is one of the optimal \(N\)-Kakeya sets."
-  - This concerns the union of \(1\times\frac1N\) rectangles dual to \(\mathcal K_n\), with \(N=4^n\). The belief is that its area is \(\asymp 1/\log N\).
-  - Not in the published text; recorded only as a hint.
 - §4 corollary: the gauge \(t(\log\frac1t)^c\), \(c<1/6\). The optimal \(c\) is a natural follow-up but is not asked.
 
 #### Problems solved in this paper (posed by others)
@@ -3436,7 +3432,7 @@ Notation (p. 1–2): K ⊂ R^d convex body with 0 in its interior, u ∈ S^{d−
 - Area: \(A_2\) theorem; random dyadic lattices in geometrically doubling metric spaces; Calderón–Zygmund operators; dyadic shifts; Bellman function
 
 #### Open problems stated in the paper
-None found. I checked the whole compiled text: the Introduction (with "Structure of the paper"), §§2–6 (random lattice construction, technical lemmata, main definition and theorem, "Probability to be good is the same for every cube", the Application to the \(A_2\) theorem), §7 "Paraproducts and Bellman function", §8 "Weighted estimates for dyadic shifts via Bellman function", all Remarks, and the bibliography. The TeX source also contains commented-out authors' notes in transliterated Russian. One of them asks how to proceed when \(\mu\) is not doubling: "Esli $\mu$ doubling, to no problem, a esli s $\lambda$???" ("If μ is doubling, no problem, but what if [it is controlled only] by λ???"). It does not appear in the compiled paper and is not counted as a stated problem.
+None found. I checked the whole compiled text: the Introduction (with "Structure of the paper"), §§2–6 (random lattice construction, technical lemmata, main definition and theorem, "Probability to be good is the same for every cube", the Application to the \(A_2\) theorem), §7 "Paraproducts and Bellman function", §8 "Weighted estimates for dyadic shifts via Bellman function", all Remarks, and the bibliography.
 
 #### Soft remarks
 - §8 "Weighted estimates for dyadic shifts via Bellman function", Remark after the theorem on shifts, p. 17: "We notice that the best known $a$ is equal to one. It can be gotten using the technique from \cite{HLM+} or from \cite{Tr}. However, for the application we made in the previous sections, namely, the linear $A_2$ bound for an arbitrary Calder\'on--Zygmund operator on geometrically doubling metric space, the actual value of $a$ is not important." (\(a\) is the power of the complexity in the dyadic-shift bound; compare P072.)
@@ -3446,7 +3442,7 @@ None found. I checked the whole compiled text: the Introduction (with "Structure
 - The \(A_2\) conjecture (now the \(A_2\) theorem: \(\|T\|_{L^2(w)}\lesssim[w]_{A_2}\) for every Calderón–Zygmund operator) in geometrically doubling metric spaces with a doubling measure. Hytönen proved it in \(\mathbb R^d\); the metric-space version was the natural next question. The proof combines a random "dyadic" lattice construction in GDMS, Hytönen's averaging trick and Bellman-function estimates of dyadic shifts (P072).
 
 #### Hints for openness check
-- Nothing to check. The non-doubling-measure question (from the commented-out note) relates to later work on \(A_2\)-type bounds for non-doubling measures (e.g. Orponen, Treil–Volberg, Thiele–Treil–Volberg "Weighted martingale multipliers in non-homogeneous setting"), but the paper itself does not raise it.
+- Nothing to check.
 
 ## P075 — The s-Riesz transform of an s-dimensional measure in R^2 is unbounded for 1<s<2
 - Authors: V. Eiderman, F. Nazarov, A. Volberg
@@ -3579,7 +3575,7 @@ Published version of P068; the open questions are the same (IDs duplicated here 
 - §1.1, footnote 1, p. 2: "The bump condition was also stated for $p\ne 2$, but in this paper we only deal with the case $p=2$." (The \(p\ne2\) bump conjecture was proved by Lerner [Le1] and is mentioned in the text.)
 - §1.2 "What is done in the paper", p. 3: "the operators are \emph{constructively} factorized through $\ell^2$. This essentially means that the bump condition is a rather rough one, since in more delicate two weight situations no such factorization appeared to be possible (at least no factorization was found)".
 - §1.2, p. 3: "However we think that the results obtained in the paper that were used to prove the bump conjecture are of significant interest by themselves; probably they are even more interesting than the solution of the bump conjecture."
-- The TeX source has a commented-out paragraph in §5.1 asking whether the bump on one side for each weight, \eqref{bump_max1} with \(\Phi\) together with the dual condition with \(\Phi_1\), implies boundedness for all CZOs; that is the separated bump conjecture. It is not in the compiled paper but is stated in P087 (P087-Q1).
+- Compare P087-Q1, the separated bump conjecture; it is not stated in this paper.
 
 #### Problems solved in this paper (posed by others)
 - The \(L^2\) bump conjecture: \(\sup_I\|v\|_{L^{\Phi_1}(I)}\|w\|_{L^{\Phi_2}(I)}<\infty\) with \(\int^\infty dt/\Phi_i<\infty\) implies that \(M_{v^{1/2}}TM_{w^{1/2}}\) is bounded on \(L^2\) for all CZOs \(T\). The conjecture goes back to Cruz-Uribe–Pérez and others (Neugebauer for power bumps). It was proved independently and simultaneously by A. Lerner for all \(1<p<\infty\). The proof extends to geometrically doubling metric spaces.
@@ -3765,7 +3761,7 @@ None found. Checked: the whole TeX source (Introduction incl. the motivation par
   - For \(s\in(d-1,d)\) (Prop. `maxp`): if \(\omega\) has smooth compactly supported density and \(g\) is a smooth vector field, then \(\max_{\mathbb R^d}[V(R\omega)+R^*(g\omega)]=\max_{\operatorname{supp}\omega}[V(R\omega)+R^*(g\omega)]\) whenever the left-hand side is positive. This rests on \(\max_{\mathbb R^d}R^*\nu=\max_{\operatorname{supp}\nu}R^*\nu\).
   - Question: is there an analogue for \(0<s<d-1\), even a weak version \(\sup_{\mathbb R^d}\le C\sup_{\operatorname{supp}}\)?
 - Known in the paper: only \(s\ge d-1\), where \(R^*\nu\) is an \((s-1)\)-dimensional Riesz potential of a function supported in \(\operatorname{supp}\nu\) and positivity of the fractional Laplacian argument works.
-- Assessment: precision=semi-precise; difficulty=medium/hard; note: closely related to Eiderman-Nazarov P118 ("On the maximum principle for the Riesz transform"), which treats \(\sup|R^s\mu|\le C\sup_{\operatorname{supp}\mu}|R^s\mu|\) for positive \(\mu\). P118 proves it for \(0<s<1\) and for radial \(\mu\). It shows the componentwise version fails for \(0<s<d-1\) and the signed version fails (\(d=5\), \(s=2\)). The positive case for \(1\le s<d-1\) remains open (P118-Q1). A commented-out line in the TeX links it to Agmon-Miranda maximum principles for higher-order PDE.
+- Assessment: precision=semi-precise; difficulty=medium/hard; note: closely related to Eiderman-Nazarov P118 ("On the maximum principle for the Riesz transform"), which treats \(\sup|R^s\mu|\le C\sup_{\operatorname{supp}\mu}|R^s\mu|\) for positive \(\mu\). P118 proves it for \(0<s<1\) and for radial \(\mu\). It shows the componentwise version fails for \(0<s<d-1\) and the signed version fails (\(d=5\), \(s=2\)). The positive case for \(1\le s<d-1\) remains open (P118-Q1).
 
 #### Soft remarks
 - p. 3: "Since tangent measures have found several applications in the field of geometric measure theory ..., this may be of interest to specialists." This refers to the quantitative Vihtilä argument.
@@ -4076,7 +4072,6 @@ Notation: $Q=\Omega\times\mathbb T$ with $\mu=\mathcal P\times m$; $L^2_{RF}\sub
 - Verbatim:
   > Subsequently, Mattila's theorem was generalized to the case of singular integrals in higher dimensions by Mattila and Preiss in \cite{MP95}. To find the analogous generalization of the proof we carry out here would answer a longstanding problem of David and Semmes \cite{DS}. Very recently, Nazarov, Tolsa, and Volberg \cite{NTV12} completed the solution of the problem of David and Semmes in the case of singular integral operators of co-dimension 1.
 
-  A commented-out line in the TeX source, not printed, reads: "Since the use of Menger curvature is avoided, there is a hope that this scheme could be generalized to give a solution to the David-Semmes conjecture, but it might be tough."
 - Restatement: the proof reduces MMV to Proposition 9.1 (`reflectioncharac`): a nontrivial reflectionless good AD-regular measure in \(\mathbb C\) is \(c\mathcal H^1_L\) for a line \(L\). The higher-dimensional analogue of this classification would, by the same scheme, solve the David-Semmes problem. The analogue: every nontrivial "good" \(d\)-dimensional AD-regular measure in \(\mathbb R^n\) that is reflectionless for the \(d\)-Riesz transform (\(\widetilde R_\mu(1)\) constant on \(\operatorname{supp}\mu\) in the weak sense) is \(c\mathcal H^d|_L\) for a \(d\)-plane \(L\). Here \(\mu(B(x,r))\le C r^d\), and "good" means the Riesz transform is \(L^2\)-bounded in the weak-limit sense.
 - Known in the paper: the planar Cauchy case (\(d=1\), \(n=2\)) via the resolvent identity and the constancy of \(\mathcal C\mu\) in components of \(\mathbb C\setminus\operatorname{supp}\mu\) (§10).
 - Assessment: precision=semi-precise (made precise in P092/P097/P104); difficulty=famous-hard; note: the same problem as P082-Q1 / P086-Q1 in the reflectionless formulation.
@@ -4141,8 +4136,6 @@ Notation: $Q=\Omega\times\mathbb T$ with $\mu=\mathcal P\times m$; $L^2_{RF}\sub
 
 #### Soft remarks
 - Introduction, p. 2: "if a CZO \(T\) exhibits a non-trivial compactly supported reflectionless measure with zero lower s-density, then property (\(\dagger\)) fails. A thorough development of this idea will be taken up elsewhere."
-- Commented-out (unprinted) TeX line before §6: "We conjecture that property (*) holds for any \(s\in(0,d)\), \(s\not\in\mathbb Z\), but we cannot prove this". Here property (*) is the "dense cube implies large wavelet coefficient \(\Theta\)" property of Prop. 4.3.
-- Commented-out (unprinted) remark in §8: (*) for the \(s\)-Riesz transform would imply that sets of finite \(\mathcal H^s\) measure are removable for Lipschitz \(\frac{d+1-s}2\)-harmonic functions.
 
 #### Problems solved in this paper (posed by others)
 - New proof of the Eiderman-Nazarov-Volberg theorem (P075) for \(s\in(d-1,d)\) via the reflectionless approach.
@@ -4203,7 +4196,7 @@ Abstract (verbatim, Springer chapter page):
 - Assessment: precision=precise; difficulty=medium/hard; note: an AD-regular example would need a "flat-like" Cantor structure, since the disc trick produces zero lower density. A positive answer requires a new construction. A negative answer is a David-Semmes-type statement for \(\bar z/z^2\) (cf. P104's AD-rigidity criterion: one needs every AD-regular reflectionless measure for \(\bar z/z^2\) to be flat). Possibly tractable either way with focused effort; check the literature first.
 
 #### Soft remarks
-- Introduction, p. 1 (commented-out sentence, not printed): "Characterizing the Calderón-Zygmund kernels which have this property is a well known question, see for instance [DS, CMPT]". Property (*): bounded \(T_\mu\) on 1-dimensional measures implies rectifiability. The printed text says: "This paper concerns the question of characterizing those functions \(K\) with the following property: (*) Let \(\mu\) be a 1-dimensional measure. Then \(\|T_{\mu}(1)\|_{L^{\infty}(\mathbb{C}\setminus \supp(\mu))}<\infty\) implies that \(\mu\) is rectifiable." This is a broad (vague) open program: characterize kernels with property (*).
+- Introduction, p. 1: "This paper concerns the question of characterizing those functions \(K\) with the following property: (*) Let \(\mu\) be a 1-dimensional measure. Then \(\|T_{\mu}(1)\|_{L^{\infty}(\mathbb{C}\setminus \supp(\mu))}<\infty\) implies that \(\mu\) is rectifiable." This is a broad (vague) open program: characterize kernels with property (*).
 - p. 2: "the two properties of \(L^2(\mu)\) boundedness of the operator \(T_\mu\), and the existence of \(T_\mu(1)\) in the sense of principal value, are quite distinct for this singular integral operator."
 
 #### Problems solved in this paper (posed by others)
@@ -4584,9 +4577,6 @@ None found. Checked: abstract, the whole introduction (§1.1 role of log-integra
 - §1.3, p. 3: "The cases \(s=2, \dots, d-2\) remain open." This is the David-Semmes problem in higher codimension; see P082-Q1 (solved since, sheet N046).
 - §1.3, p. 4: "In the latter case, one can make use of a strong maximum principle for the operator \((-\Delta)^{\alpha}\) when \(\alpha\leq 1\)." This implicitly identifies the missing tool for \(s\in(1,d-1)\); see P075/P083/P118.
 - §4, p. 12 (Overview): "We therefore arrive at the following question: When does the sum over regular \(\varepsilon\)-cubes bound the entire sum?" Answered in the paper (Lemma 4.5, `pdomination`).
-- Unprinted commented-out remarks in the TeX:
-  - "There is an approach using reflectionless measures which could yet yield the sharp power, but this will be discussed elsewhere".
-  - "It is possible that one could still solve the David-Semmes problem affirmatively by invoking the reflectionless measure machinery even if there is a counterexample to part (b)".
 
 #### Problems solved in this paper (posed by others)
 - Partial progress on the MPV conjecture: for \(s\in(d-1,d)\), a power-type Wolff bound with some \(p<\infty\) (Theorem 1.3).
@@ -4672,7 +4662,6 @@ None found. Checked: abstract, Introduction (pp. 1–3), the full proof of Theor
 
 #### Soft remarks
 - Abstract, p. 1: "in case of parallelepipeds we will show that $A(n,p)=\left(\frac{p}{p-1}\right)^{1/p}$". This should be read as "one can take \(A(n,p)=(p/(p-1))^{1/p}\)", since sharpness is asked as an open question in §1.2 (Q2).
-- §1.1, p. 2 (commented out in the TeX source, so not in the printed paper): "However, we do not know if there exists $A>1$ for which $\| M_{0} f\|_{p} \geq A \|f\|_{p}$ for all $f \in L^{p}(\mathbb{R}^{n})$ in this case." The printed version omits this question (compare P089-Q1).
 - §4.1, Remark 2, p. 9: the function \(B\) "can be derived by using the methods recently developed in works of N. Osipov, D. Stolyarov, V. Vasyunin, P. Zatitskiy and P. Ivanisvili".
 
 #### Problems solved in this paper (posed by others)
@@ -4721,7 +4710,6 @@ None found. Checked: abstract, Introduction (pp. 1–3), the full proof of Theor
 
 #### Soft remarks
 - p. 4: "It turns out that smoothly reflectionless measures are rather easy to describe. This comes in sharp contrast with reflectionless measures for the \(s\)-Riesz transform, where there are countless open problems." See P104-Q1.
-- Unprinted, commented-out in the TeX: "It would be interesting to see if, by modifying what is done here, one could prove that if \(s\not\in\mathbb{Z}\) and \(\mathcal{S}_{\mu}:L^2(\mu)\rightarrow L^2(\mu)\), then (wolffenergy) holds." This is for the Mayboroda-Volberg square function. It is essentially answered in P110 (Jaye-Nazarov-Tolsa).
 - Footnote 1, p. 3: the proof can be adapted to the weaker David-Semmes notion of boundedness, where the constant may depend on \(K\). Stated as doable, not open.
 
 #### Problems solved in this paper (posed by others)
@@ -4836,14 +4824,11 @@ None found. Checked: abstract, Introduction (pp. 1–3), the full proof of Theor
 - Assessment: precision=semi-precise ("reasonably non-degenerate" left unspecified, though the paper's fixed class of \(\varphi\) gives a precise version); difficulty=medium/hard; note: a classification problem for a single family of radial test functions. Its relation to Mattila's classification of symmetric measures in the plane suggests the planar case may be tractable. Check whether the symmetric-measure classification in \(\mathbb R^d\) is known.
 
 #### Soft remarks
-- Commented-out (unprinted) text in the TeX:
-  - "We would ideally like to know if it is sufficient to know the boundedness of the \(s\)-Riesz transform alone is sufficient for the conditions (jonesenergy) or (wolffenergy) to hold, and we conjecture it to be the case." This is the integer analogue: the Riesz transform alone implies the Jones energy condition for non-AD-regular \(\mu\). It extends Q1 to general measures; the printed version contains only Q1/Q2.
-  - "One may ask whether one can restrict to an even smaller class of singular integral operators. For the \(s\)-Riesz transform, this is a harder problem than the aforementioned problem of David-Semmes..."
 - §1.5, p. 6: "It is natural to wonder the extent to which the mapping properties of \(\mathcal S_\mu\) depend on the particular choice of the bump function \(\varphi\)." Answered in the paper by remarks (1)-(3).
 
 #### Problems solved in this paper (posed by others)
 - David-Semmes, *Astérisque* 193, Section 21: the "glaring omission" in their theorem, namely an analogue of the David-Semmes square-function/SIO characterisation for general non-atomic measures without AD-regularity. Solved by Theorems 1.1, 1.2 and 1.3, even for the smaller Mattila-Preiss class of kernels.
-- Also answers the question left (commented out) in P108: boundedness of the Mayboroda-Volberg-type square function with \(s\notin\mathbb Z\) implies the Wolff energy condition. Gives a new proof of the Mayboroda-Volberg theorem (finite square function implies integer dimension and rectifiability).
+- Also proved: boundedness of the Mayboroda-Volberg-type square function with \(s\notin\mathbb Z\) implies the Wolff energy condition. Gives a new proof of the Mayboroda-Volberg theorem (finite square function implies integer dimension and rectifiability).
 
 #### Hints for openness check
 - Q4: search "phi-symmetric measures", "symmetric measures classification" (Mattila 1995 Adv. Math.; Mattila-Preiss 1995 JLMS), and citations of arXiv:1612.04754.
@@ -4865,7 +4850,7 @@ None found. Checked: abstract, Introduction (pp. 1–3), the full proof of Theor
 - Verbatim:
   > Over the subsequent years, it had been conjectured that it should be possible to extend the Mateu-Prat-Verdera characterization to cover all \(s\in (0,d)\), \(s\not\in\mathbb{Z}\), see for instance \cite{Tol3, ENV1}. Here we settle the case of \(s\in (d-1,d)\). The case of \(s\in (1,d-1)\backslash \mathbb{Z}\) remains open.
 - Restatement: for \(s\in(1,d-1)\setminus\mathbb Z\) (so \(d\ge3\)) and non-atomic \(\mu\): if \(R^s_\mu\) is bounded on \(L^2(\mu)\), does \(\int_Q\int_0^\infty[\mu(B(x,r)\cap Q)/r^s]^2\frac{dr}r\,d\mu(x)\le C\mu(Q)\) hold for every cube \(Q\)?
-- Assessment: precision=precise; difficulty=famous-hard; note: canonical duplicate of P053-Q1/P083-Q1/P097-Q1/P104-Q2/P108-Q1/P110-Q2. Even the qualitative ENV-type statement is open in this range (P075-Q1). An unprinted commented line in the TeX adds: "We would be surprised if it didn't [continue to hold]."
+- Assessment: precision=precise; difficulty=famous-hard; note: canonical duplicate of P053-Q1/P083-Q1/P097-Q1/P104-Q2/P108-Q1/P110-Q2. Even the qualitative ENV-type statement is open in this range (P075-Q1).
 
 ##### P111-Q2: Full description of reflectionless measures for the \(s\)-Riesz transform, \(s\in(d-1,d)\)
 - Type: open problem ("remains an interesting open problem").
@@ -4889,10 +4874,7 @@ None found. Checked: abstract, Introduction (pp. 1–3), the full proof of Theor
 - §1, p. 4: "In spite of all the work that has taken place since, Vihtil\"{a}'s theorem remains the only result that tells us anything non-trivial about the structure of general measures with bounded \(s\)-Riesz transform that covers all non-integer \(s\)..." This frames the gap for \(s\in(1,d-1)\).
 - §5, p. 16: "The blow-up techniques presented in this paper ... can be trivially adapted to any \(s\)-dimensional Calder\'{o}n-Zygmund operator with smooth (away from the diagonal) homogeneous kernel with \(s\in (0,d)\). It is the non-existence results that require the restriction to the \(s\)-Riesz transform with \(s\in (d-1,d)\)." This implicitly suggests extending the non-existence results to other kernels; compare P108-Q2.
 - §5, p. 17: "Currently, all non-existence results (at least for \(s>1\)) rely heavily on the theory of the differential operator associated to the Riesz transform (i.e., the fractional Laplacian). While there is a degree to which this is natural, we suspect that our techniques are currently overreliant on this relationship."
-- §1, p. 5: the analogue of Theorem 1.2 fails for \(\alpha=2\), since hyperplanes are non-removable for Lipschitz harmonic functions; see NToV2 (= P086) for the finite-\(\mathcal H^{d-1}\) case. An unprinted commented line adds: "A complete geometric characterization of the removable sets of Lipschitz harmonic functions remains open if \(d\geq 3\)."
-- Other unprinted commented remarks in the TeX:
-  - "It is likely that any progress toward extending Theorem [1.1], or the result from [ENV], to the case when \(s\in (1,d-1)\) would shed light on how to resolve the David-Semmes problem in higher co-dimension."
-  - "If the reader wishes to simplify the proof here, they should starting with proving stronger non-existence results (which should certainly exist)..."
+- §1, p. 5: the analogue of Theorem 1.2 fails for \(\alpha=2\), since hyperplanes are non-removable for Lipschitz harmonic functions; see NToV2 (= P086) for the finite-\(\mathcal H^{d-1}\) case.
 
 #### Problems solved in this paper (posed by others)
 - Mateu-Prat-Verdera conjecture for \(s\in(d-1,d)\): \(R^s_\mu\) bounded implies the Wolff energy condition (Theorem 1.1). Conjectured by MPV (Crelle 2005), Tolsa, and Eiderman-Nazarov-Volberg (P053). Also posed in P083-Q1 and P097-Q1, and partially solved in P104.
@@ -4965,7 +4947,7 @@ Main result: there is F = 1_S ∈ L²(ℝ) with |S| < ∞ whose spectrum Q satis
 - Authors: Fedor Nazarov, Stefanie Petermichl, Sergei Treil, Alexander Volberg
 - Year, venue: 2017; Advances in Mathematics 318 (2017), 279–306
 - Links: arXiv:1701.01907, DOI:10.1016/j.aim.2017.08.001, zbMATH:1382.42010
-- Text used: arXiv v3 TeX source (`data/src/P114/main.tex`, up to `\end{document}`; the appendix "The wrong proof for martingale transform" after `\end{document}` is not part of the paper) and the arXiv PDF. Page numbers are those of the arXiv PDF.
+- Text used: arXiv v3 TeX source (`data/src/P114/main.tex`, up to `\end{document}`) and the arXiv PDF. Page numbers are those of the arXiv PDF.
 - Area: matrix weights; convex body (sparse) domination; matrix \(\mathbf A_2\) and scalar \(A_\infty\) characteristics; two-weight estimates
 
 #### Open problems stated in the paper
@@ -5002,7 +4984,6 @@ Main result: there is F = 1_S ∈ L²(ℝ) with |S| < ∞ whose spectrum Q satis
 - §1, p. 2: "This paper started as an (unsuccessful) attempt to prove the so-called $A_2$-conjecture for the weighted estimates with matrix weights."
 - §1, p. 3: "Thus it is a natural problem to consider the two-weight problem of finding the condition on matrix weights $V$, $W$ such that the operator $M\ci W^{1/2} T M\ci{V}^{1/2}$ is bounded (in the non-weighted $L^2$)." (Framing for Theorem 1.1, not posed as open.)
 - §6, item (ii), p. 22: "So, if we want to get a counterexample to the matrix linear $A_2$ conjecture, we need something more complicated than weights with simple singularities and simple sparse operators."
-- Commented out in the TeX source (not printed): "Finally, we do not know if one can get linear $A_2$ estimate of the maximal function \eqref{maxFn}. It is possible to get the estimate with exponent $3/2$". Compare P136, where a related convex body maximal function is shown to be unbounded.
 
 #### Problems solved in this paper (posed by others)
 - Removes the logarithmic factor in the Bickel–Petermichl–Wick estimate: \(\|T\|_{L^2(W)}\lesssim[W]^{3/2}_{\mathbf A_2}\) for all Dini Calderón–Zygmund operators. Also gives two-weight \(\mathbf A_2\)–\(A_\infty\) bounds (Theorem 1.1).
@@ -5282,12 +5263,12 @@ Main results: for i.i.d. weights (ω_x)_{x∈ℤ^d}, d ≥ 2, taking values in a
 - Verbatim:
   > Similarly, the argument may extend to countable sets $\Theta$, and even to unbounded random variables under some mild moment assumptions. In order to highlight as much as possible the ideas in this paper, we chose not to produce too long a proof, and in particular not to discuss these types of problems here.
 - Restatement: Extend Theorems 1–2 (exponentially many maximal directed paths with probability 1 − e^{−δn}) to i.i.d. weights taking countably many values, and to unbounded atomic weights under moment conditions. (Some atom structure is needed: for continuous distributions the maximal path is a.s. unique.)
-- Known in the paper: the finite-Θ case. Commented-out passages of the source mention that bounded Θ would give the main estimate and sketch transformations for weights unbounded above or below, but these are not in the paper.
+- Known in the paper: the finite-Θ case.
 - Assessment: precision=semi-precise, difficulty=medium, note=Natural statement would be: if ω_0 is purely atomic with suitable moments, |Π_max| is exponentially large w.h.p.; exact hypotheses not specified by the authors.
 
 #### Soft remarks
 - Section 1, p. 2: "We use independence only in the first step. We did not attempt to prove this statement in a more general context, but it seems likely that such an extension exists." — extension to dependent (e.g. finite-energy) environments, unspecified.
-- Section 1, after Theorem 1, p. 1: "Note that the constant $\delta>0$ depends on the distribution of $\omega_0$: we do not claim any uniformity with respect to this distribution." (A commented-out corollary in the source claimed uniform constants for Bernoulli(p) weights over all p, with rate e^{−c√p n} in d = 2; not part of the paper.)
+- Section 1, after Theorem 1, p. 1: "Note that the constant $\delta>0$ depends on the distribution of $\omega_0$: we do not claim any uniformity with respect to this distribution."
 - Remark 14 (after Lemma 12), p. 12: point-to-point paths were needed for the proof (reason for working with them).
 
 #### Problems solved in this paper (posed by others)
@@ -5462,7 +5443,6 @@ Here \(\rho_2(\cdot,0)=\theta\eta\) with \(\eta\approx\chi_{B_1}\) radial, and \
   - Theorem 3.1 gives \(\|\rho(t)\|_\infty\le C\gamma\|\rho_0\|_1\) for \(t\ge1\). It applies because \(\Delta H\ge-\gamma\): \(\Delta H=-\gamma\) on the annulus \(1/\sqrt2<r<1\) and \(0\) elsewhere.
   - With this bound the convergence to equilibrium (Theorems 6.2, 6.4, 6.7) incurs the delay \(C(1+\log\sigma^{-1}+\log\gamma)\).
   - §7 (Theorem 7.1, Corollary 7.2, Theorem 7.3, pp.38–41) gives a transport estimate without the delay, but without equilibrium information.
-  - A commented-out line in the TeX source right after the Remark (not printed) reads: "It would be nice to prove it -- or show that $\gamma$ is indeed needed even in this case."
 - Assessment: precision=precise (part (a)); part (b) semi-precise. difficulty=possibly tractable. note=Cataloguer's heuristic (unverified) suggests that (a) is FALSE as literally stated; see the caution below. The tractable precise question is then the optimal exponent \(\beta\) in \(\sup_{t\ge1}\|\rho(t)\|_\infty\le C\gamma^{\beta}\|\rho_0\|_1\). The heuristic suggests \(\beta=1/4\) for radial data and \(\beta=1/2\) (up to logs) for general data, versus \(\beta=1\) proved. Whether \(\log\gamma\) can be removed from \(t_1\) by another route stays open.
 - Caution (cataloguer's heuristic):
   - Outside \(B_1\) the drift \(\nabla H=-(\gamma/4)x/|x|^2\) is divergence-free. Under it, \(d|X|^2=-(\gamma/2-4)dt+2\sqrt2|X|dB\).
@@ -5948,7 +5928,7 @@ None found. I read the Abstract, §0 "Notation", §1 "Introduction", §2 "Discus
 
 #### Hints for openness check
 - Related question posed elsewhere, not in this paper. Treil–Volberg, "Matrix weights and a maximal function with exponent 3/2", Adv. Nonlinear Stud. 25 (2025), DOI 10.1515/ans-2023-0170, write that it is "an interesting question whether [the convex body maximal function] is bounded in \(L^2(W)\) for the dyadic \(\mathbf A_2\) weights and what is the sharp dependence on the \(\mathbf A_2\) characteristic". They also prove a \([W]^{3/2}_{\mathbf A_2}\) lower bound for a modified weighted maximal function and call its upper bound open. Possibly worth cataloguing under those authors.
-- Compare P114 (convex body domination; a commented-out question in its TeX about linear \(\mathbf A_2\) bounds for a maximal function).
+- Compare P114 (convex body domination).
 
 ## P137 — Analysis and geometry near the unit ball: proofs, counterexamples, and open questions
 - Authors: M. Angeles Alfonseca, Fedor Nazarov, Dmitry Ryabogin, Vladyslav Yaskin
@@ -6251,7 +6231,6 @@ Setting: G = (V,E) finite connected, |V| = n, f_0 : V → [0,1]; at each step a 
 
 #### Hints for openness check
 - Very recent preprint (Aug 2025); Q1 and Q2 were presumed open when this file was written. Update of 22 December 2026: both are answered. Q1: the answer is no (this project, 6 December 2026, sheet N217). Q2: the conjecture is true; first proof by Z. He, "Pinned p-mean relaxation on finite graphs", version 1.0 (21 December 2026, preprint WRS-P011775, unrefereed; proof checked twice by this project), with the worst-case order for every 1 < p < ∞; independent proof by a different method, about one day later, on the sheet N218 and in `paper/p-harmonic-relaxation-times`. Search citing works of arXiv:2508.19411 and literature on "p-harmonic extension iterative method convergence rate graphs" (Flores–Calder–Lerman; Elmoataz–Desquesnes–Toutain; Adil–Kyng–Peng–Sachdeva ℓ^p-regression).
-- The TeX source contains further commented-out draft questions (random vs. optimal update orders, synchronous updates, boxes in ℤ^d with boundary, bounded-degree graphs as p → 1, weighted/reversible chains, Eulerian digraphs, i.i.d. initial data on infinite graphs, tug-of-war absorption times); they do not appear in the arXiv PDF and are not catalogued as problems.
 
 ## P143 — Covering lemmas associated to maximal operators of weak type
 - Authors: Paul Hagelstein, Fedor Nazarov, Blanca Radillo-Murguia

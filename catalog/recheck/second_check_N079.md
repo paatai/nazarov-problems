@@ -67,7 +67,7 @@ I read Sections 1 and 3–6 of the TeX source: statements, hypotheses and the ma
   - In Section 4, "|t_k| ≤ 2^{L(k−1)}" should be 2^{−L(k−1)}.
   - In Proposition 6.2(1), "ν_j ≲ 2^{2^{−j−1}}" should be 2^{−2^{j−1}}, as ε_j = c·2^{−2^{j−1}} in the proof shows.
   - The window 𝒲_k(θ,α) is defined by |e(θ) − e(ψ)| ≤ α·2^{−Lk}, where e(θ) = e^{2πiθ}. The covering step, however, samples θ from an arc of half-width 2^{−Lk}. Matching the two needs α ≥ 2π rather than the α = 1 used in Section 6. Proposition 4.2 allows any α ≥ 1, so this only changes a constant.
-- **Source hygiene.** The v2 TeX source has no live `\todo` notes. The commented-out ones are drafting remarks, for example "Why not start at 0?" and "Keep the remark below?".
+- **Source hygiene.** The v2 TeX source has no live `\todo` notes.
 - **Limits of this check.** This is a careful reading, not a referee report. I did not redo every constant, in particular:
   - the decoupling estimates in Lemma 4.4;
   - the optional-stopping computations in Lemma 4.7;

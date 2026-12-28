@@ -190,7 +190,6 @@ Theorem 1.1 also removes hypothesis (1.12)–(1.13) from the second conclusion o
 - Proposition 4.1: the order of quantifiers (δ, then α, then v₀) and the monotonicity of ū + v on [0, z₀] are implicit (§2.7).
 - Proposition 5.1: the typos listed in §2.8.
 - End of the proof of Theorem 1.2: the regularity of the radial solution at the origin is not written out (routine, §2.9).
-- The TeX source contains a commented-out earlier version of Proposition 5.1 and two lines of drafting conversation after `\end{document}`; neither appears in the PDF.
 
 ### 2.15 Assessment of the proof
 Both proofs are complete and correct. No step needs an idea that is missing from the paper. The omissions are one-line fixes:
@@ -256,11 +255,7 @@ I would sign off on both proofs.
   There is no thread on the main research-mathematics Q&A site, no critique or dispute, and no erratum.
 
 ### 3.6 AI-assistance
-There is no AI-assistance statement. I checked the PDF, the complete TeX source including comments, the arXiv comments field ("13 pages") and the acknowledgements. The source shows ordinary signs of human drafting:
-- a comment line "all functions rescaled? we have bars.";
-- a commented-out earlier version of Proposition 5.1 under "% Revised version:";
-- after `\end{document}`: "hello / should i write out derivation for linearization?, you just say by taylor theorem or smth we have:";
-- the inconsistent cross-references of §2.14.
+There is no AI-assistance statement. I checked the PDF, the complete TeX source including comments, the arXiv comments field ("13 pages") and the acknowledgements. The source shows ordinary signs of human drafting, among them the inconsistent cross-references of §2.14.
 
 Undisclosed assistance cannot be ruled out from a text alone, but there is no evidence for it. Under the catalog policy this is a human-authored preprint.
 
