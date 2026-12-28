@@ -239,3 +239,38 @@ Curated by Paata Ivanisvili, \emph{Lebesgue constants $\gtrsim\ln^nN$ for dilate
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` d1c20e21d30a21b896d3733713d6f835, `main.pdf` 2933de5d92fc94ca5a2d5a0b219cf31b. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Note of 28 December 2026, 13:18 PT (version 4)
+
+No theorem, proof or number of a statement changed.
+
+1. Section 1.4, Littlewood's problem in higher dimensions
+   - Old:
+```
+If an inverse theorem that is stated in the unrefereed preprint \cite[Theorem~3.15]{Als} is correct, then $L_N(W)/\ln N\to\infty$ for every bounded $W\subset\R^n$, $n\ge2$, that contains a ball; one applies it to the integers
+```
+   - New:
+```
+An inverse theorem of the unrefereed preprint \cite[Theorem~3.15]{Als} implies that $L_N(W)/\ln N\to\infty$ for every bounded $W\subset\R^n$, $n\ge2$, that contains a ball; one applies it to the integers
+```
+2. Section 1.4, the formal proof
+   - Old:
+```
+and $M$ is large. For domains Theorem~\ref{t:domains} proves this without an assumption.
+```
+   - New:
+```
+and $M$ is large. (When this paper was written, we had not checked the inverse theorem. There is a formal proof of it in Lean \cite{Ebe}, which we compiled on 28~December 2026; Lean accepts it.) For domains Theorem~\ref{t:domains} proves this without the inverse theorem.
+```
+3. New reference [Ebe]
+   - Old:
+```
+\bibitem{G}
+```
+   - New:
+```
+\bibitem{Ebe}
+S.~Eberhard, \emph{Lean formalization of strong and inverse Littlewood conjectures}, version~1.0 (9~December 2026), DOI~10.5281/\allowbreak zenodo.25019977.
+
+\bibitem{G}
+```

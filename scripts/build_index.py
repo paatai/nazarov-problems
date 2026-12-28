@@ -203,8 +203,8 @@ def counts_section(probs):
          f"answered by this project ({n_solved} solved, {n_disproved} disproved); verified: the hostile audit and the blind "
          "reconstruction both passed (where a part of a result has no blind reconstruction, the entry or the sheet says how it was checked)"),
         ("PARTIALLY SOLVED IN THIS REPO", len(by["partial"]), "partial",
-         "verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself "
-         "is still open"),
+         "verified partial result of this project (hostile audit and blind reconstruction both passed); a part of the problem, "
+         "named on the sheet, is still open"),
         ("OPEN — literature status STILL OPEN", len(red["STILL OPEN"]), "open", "no verified result of this project"),
         ("OPEN — literature status PARTIALLY SOLVED", len(red["PARTIALLY SOLVED"]), "open",
          "partly answered by others; no verified result of this project"),

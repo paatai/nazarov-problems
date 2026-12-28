@@ -1,21 +1,22 @@
 Curated by Paata Ivanisvili
 
-# STATUS — paper/central-section-perimeters, version 2.2
+# STATUS — paper/central-section-perimeters, version 2.3
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+- **Note of 28 December 2026, 13:43 PT (version 2.3):** D. Ryabogin, K. Tatarko, V. Yaskin and A. Zvavitch, arXiv:2612.37613v1 (submitted on 22 December 2026, 10:06 PT; unrefereed; proof read by two automated readers of this project, no gap found), prove without a computer, in all dimensions, that an origin-symmetric convex body is a ball if all its central sections of one dimension k ≥ 2 have the same surface area. This contains the statements of Theorems 1 and 3 and of the first sentence of Corollary B.1(a), which were found independently, with other proofs (Corollary B.1 on 9 December, Theorems 1 and 3 on 22 December, 08:22 PT). It does not contain Theorems 2, A, B, B′. The abstract, Sections 1.1, 1.2 and 1.6 (new dated note) and Section 10 say so. Sections 1.2 and 1.6 also cite the second preprint of these authors on central sections, *Counterexamples to uniqueness from the surface areas of central sections*, Hexagon 2612.06353v1 (23 December 2026; unrefereed): Theorem 1 there shows that the symmetry cannot be dropped, and Theorem 2 contains nonconvex star bodies like those of Theorem C for all n and k (Theorem C is of 9 December). Two new entries, [RTYZ] and [RTYZb]. Old and new text: `REVISIONS.md`, section "Version 2.3". No theorem, number or proof changed.
 - **Note of 28 December 2026, 12:15 PT (version 2.2):** the theorem of Howard, Nazarov, Ryabogin and Zvavitch, as it is reported in the literature for two star bodies of revolution, needs a further assumption: a draft of A. Vázquez Velasco (13 December 2026, not refereed; proof read by one automated reader, no gap found) gives two different such bodies with C^∞ radial functions and equal section perimeters. Sections 1.2, 1.4 (new paragraph after Theorem B′) and 1.6 say so; one new entry [Vaz26] in the bibliography. Old and new text: `REVISIONS.md`, section "Version 2.2". No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Still 24 pages. Version 2.1 had `main.tex` md5 `6b01c185bbd71f54414900400a31b563`, `main.pdf` md5 `459b2dc80e61a7651faa41061a90c4af`.
 - **Note of 22 December 2026, 15:09 PT (version 2.1):** the existence question (E) is answered for all origin-symmetric convex bodies in `paper/constant-section-perimeters-r3` (Theorem 1; computer-assisted). The sentences of this paper that called it open are replaced: abstract, Sections 1.1, 1.3 and 10 (question 1); one new entry [CP] in the bibliography. Old and new text: `REVISIONS.md`, section "Version 2.1". No theorem, proof or number changed, still 24 pages. Version 2 had `main.tex` md5 `f8b471729738f9af24b3485da1401ea4`, `main.pdf` md5 `e3c387512af880bb3478dd7252ac97b8`.
-- **Title** (unchanged, because other texts cite the paper by its title): *Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples*. 24 pages, 25 references, `amsart`. Merged 22 December 2026, 10:03 PT.
-- **Problems:** N114 (existence form of Gardner's Problem 7.6; solved by `paper/constant-section-perimeters-r3`) and N115 (uniqueness form; answered negatively in `paper/section-perimeters-nonuniqueness`).
+- **Title** (unchanged, because other texts cite the paper by its title): *Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples*. 25 pages, 27 references, `amsart`. Merged 22 December 2026, 10:03 PT.
+- **Problems:** N114 (existence form of Gardner's Problem 7.6; solved by arXiv:2612.37613 and by `paper/constant-section-perimeters-r3`) and N115 (uniqueness form; answered negatively in `paper/section-perimeters-nonuniqueness`).
 - **Targets:** `targets/central-section-perimeters-3` (Theorems 1–3, Proposition 8.13), `targets/central-section-perimeters` (Theorems A, B, B′, C).
 - **Version 2 replaces version 1.1** (18 pages; version 1 was final since 9 December 2026, version 1.1 added a dated note on 22 December). Version 1.1 calls questions open that are answered here. It is kept in `version_1_1/` (`main.tex`, `main.pdf`, `STATUS.md`, `REVISIONS.md`, `code/`). `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `code/`, `code_audit1/` and `code_audit2/` in this folder belong to version 1.
 - The draft that both auditors read is `main_v2.tex`, `main_v2.pdf`, with `STATUS_v2.md` (sources with md5, numbering, what is new in the text). All changes since then, with the exact old and new text, are in `REVISIONS.md`, section "Version 2".
 
 | File | md5 |
 |---|---|
-| `main.tex` | `ce47af2dfe346840261ca7463223c7c9` |
-| `main.pdf` (24 pages) | `51971c8d9813a51bd6bcb1cc0ef5da66` |
+| `main.tex` | `4258e8d87e1b86674a9692bd98c5ec87` |
+| `main.pdf` (25 pages) | `ece76d438f18a9dc7f6392e360b0a18f` |
 | `AUDIT_paper_3_1.md` (ACCEPT WITH FIXES; 0 FATAL, 0 MAJOR, 5 MINOR) | `57ce4b4e1e9c4afe79ce716ee94c46fd` |
 | `AUDIT_paper_3_2.md` (ACCEPT WITH FIXES; 0 FATAL, 0 MAJOR, 6 MINOR) | `eb0400afa4b61a40a3a4926f7213bea0` |
 | `code_audit3_1/fixes.diff`, `code_audit3_1/optional.diff` | `45299db95b4460a8256406dad3e6344d`, `eddbb44c3fe0f3cfc7cd102ba484b8b4` |

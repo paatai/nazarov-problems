@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**28 December 2026, 13:18 PT: note on a formal proof, one reference.** Section 1.4 called the inverse theorem of Alsalem (arXiv:2612.03970, Theorem 3.15) a statement that is not checked. There is a formal proof in Lean (S. Eberhard, 9 December 2026, DOI 10.5281/zenodo.25019977), which was compiled on 28 December 2026; the sentence says so now. No theorem, proof or number of a statement changed; not read by the paper auditors. Old and new text: `REVISIONS.md`, last section. `main.tex` md5 d1c525d4a7f8123fd0a451d06b4d30b6, `main.pdf` md5 c8ef0e936339d03a1b058dd48bcd2a92 (before: aef668ea44178bb08130169a552b0d4e, d8394b61ccb71d93150d673d66b7ba8d), 15 pages.
+
 **22 December 2026, 15:15 PT: outdated status sentences corrected.** Section 1.5, item 1 (exponentially thin cusps); one reference. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 aef668ea44178bb08130169a552b0d4e, `main.pdf` md5 d8394b61ccb71d93150d673d66b7ba8d, 15 pages (other md5 sums in this file are older).
 
 # STATUS — paper/lattice-lebesgue, version 4

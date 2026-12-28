@@ -5,7 +5,8 @@ Curated by Paata Ivanisvili
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 - **Date:** 03:53 PT, 22 December 2026. **Pages:** 22. **Target:** `targets/flat-orthonormal-bases` (problem N187; F. Nazarov, R. Oberlin, C. Thiele, Math. Res. Lett. 17 (2010), p. 530, and arXiv:0912.3010v1, p. 2). Verdict of the target: `AUDIT.md` there.
-- **md5:** `main.tex` 8b3fcbe43be03ba27dd7cc27c5977110, `main.pdf` e26f48e0661a563aa72045587479b914. The md5 of the PDF changes with every build.
+- **Note of 28 December 2026, 13:01 PT:** a short paragraph at the end of Section 1.5 cites J. Sun, *Uniformly bounded orthonormal bases of holomorphic sections*, arXiv:2612.40884v1 (24 December 2026, unrefereed), a second proof of Proposition 5.8 for positive line bundles, by a different method (only its introduction was read). One new reference; no theorem, proof or number of a statement changed; still 22 pages. The new sentences were not read by the paper auditors.
+- **md5:** `main.tex` 4f9895c5fbbec4c399c446ae475b6386, `main.pdf` 312e282e7b05b6fb168be34525fbe4aa (before the note: 8b3fcbe43be03ba27dd7cc27c5977110, e26f48e0661a563aa72045587479b914). The md5 of the PDF changes with every build.
 - **Paper audits:** `AUDIT_paper_1.md` b566bbdec47f169f416a7d8cdc2c5d71 (last part: revision 2, ACCEPT WITH FIXES, 0 fatal, 0 major, 7 minor); `AUDIT_paper_2.md` 2fb89ffacbe01939a5738c0fa16e92a9 (Section 10: revision 2, ACCEPT WITH FIXES, 0 fatal, 0 major, 8 minor). Second check of the optional additions: `SECOND_CHECK_D_E.md` 02db1456b616e4a2477639458491cfed.
 - **Changes against the audited revision 2:** `REVISIONS.md` (all 15 points of the two lists, with the text that was used).
 - **Compilation:** `TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=nonstopmode main.tex`, three runs; no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed.

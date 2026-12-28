@@ -344,3 +344,95 @@ as reported in \cite[\S3]{RYZ12} and \cite{Gar26}; on the statement for two bodi
 
 \bibitem[Yas10]{Yas10}
 ```
+
+## Version 2.3 (28 December 2026, 13:43 PT)
+
+Notes on two preprints of others: D. Ryabogin, K. Tatarko, V. Yaskin and A. Zvavitch, arXiv:2612.37613v1 (submitted on 22 December 2026, 10:06 PT; unrefereed; proof read by two automated readers of this project, no gap found), and the second preprint of these authors on central sections, *Counterexamples to uniqueness from the surface areas of central sections*, Hexagon 2612.06353v1 (23 December 2026; unrefereed). No theorem, number or proof changed. Not read by the paper auditors.
+
+1. Date and version number
+   - Old:
+```
+\date{Version 2.2, 28 December 2026}
+```
+   - New:
+```
+\date{Version 2.3, 28 December 2026}
+```
+2. Abstract
+   - Old:
+```
+For general convex bodies the question was answered later, also positively, in a companion paper with a computer-assisted proof.
+```
+   - New:
+```
+For general convex bodies the question was answered later, also positively: in a companion paper with a computer-assisted proof, and without a computer, in all dimensions, in a preprint of Ryabogin, Tatarko, Yaskin and Zvavitch.
+```
+3. Section 1.1
+   - Old:
+```
+there is no such body \cite[Theorem~1]{CP}; that proof is computer-assisted (note added on 22 December 2026).
+```
+   - New:
+```
+there is no such body \cite[Theorem~1]{CP}, \cite[Theorem~1]{RTYZ}. The first of these two proofs is computer-assisted; the second is not, and it holds for the surface areas of the hyperplane sections in all dimensions (notes added on 22 and 28 December 2026).
+```
+4. Section 1.2, Rusu
+   - Old:
+```
+and, for some $k$, all $k$-dimensional central sections of $K_t$ have the same boundary measure as those of $B$, then $\rho_t\equiv1$.
+```
+   - New:
+```
+and, for some $k$, all $k$-dimensional central sections of $K_t$ have the same boundary measure as those of $B$, then $\rho_t\equiv1$. Her conjecture is now proved \cite[Theorem~1, Corollary~2]{RTYZ}.
+```
+5. Section 1.6 (credits), new paragraph
+   - Old:
+```
+Theorem~\ref{thm1} complements Rusu's theorem on analytic families \cite[Theorem~7]{Rus08}.
+```
+   - New:
+```
+Theorem~\ref{thm1} complements Rusu's theorem on analytic families \cite[Theorem~7]{Rus08}.
+
+\emph{Note added on 28 December 2026.} The statements of Theorems~\ref{thm1} and~\ref{thm3} and of the first sentence of Corollary~\ref{corB1}(a) are contained in the theorem of Ryabogin, Tatarko, Yaskin and Zvavitch \cite[Theorem~1, Corollary~2]{RTYZ}: an origin-symmetric convex body in $\R^n$ is a ball if, for some $k$ with $2\le k\le n-1$, all its $k$-dimensional central sections have the same surface area. Their preprint was submitted on 22 December 2026 at 10:06~PT and became public in the evening of that day. Our proofs are different and were found independently; Corollary~\ref{corB1} is of 9 December, and Theorems~\ref{thm1} and~\ref{thm3} were recorded on 22 December at 08:22~PT. Theorems~\ref{thm2}, \ref{thmA}, \ref{thmB} and~\ref{thmBp} are not contained in it. In a second preprint \cite[Theorem~2]{RTYZb} (23 December 2026) the same authors construct, for all $n$ and $k$ with $2\le k\le n-1$, non-convex star bodies of revolution with Lipschitz radial functions whose $k$-dimensional central sections have the same surface areas as those of the ball; for $n=3$ compare Theorem~\ref{thmC}, which is of 9 December.
+```
+6. Section 1.2, without symmetry
+   - Old:
+```
+So origin symmetry cannot be dropped from (U).
+```
+   - New:
+```
+So origin symmetry cannot be dropped from (U). It cannot be dropped from (E) either \cite[Theorem~1]{RTYZb} (note added on 28 December 2026).
+```
+7. Section 10, question (1)
+   - Old:
+```
+The answer is positive \cite[Theorem~1]{CP}, but the proof is computer-assisted. For a proof without a computer it would, by Remark~\ref{rem:room}, be sufficient to prove
+```
+   - New:
+```
+The answer is positive \cite[Theorem~1]{CP}, \cite[Theorem~1]{RTYZ}; the second proof uses no computer and is different from what follows. By Remark~\ref{rem:room} it would also be sufficient to prove
+```
+8. Section 10, question (3)
+   - Old:
+```
+For $n\ge4$ we have no result on the surface areas of the central hyperplane sections of bodies that are not close to a ball, and no analogue of Theorem~\ref{thm2} for these areas.
+```
+   - New:
+```
+For $n\ge4$ we have no analogue of Theorem~\ref{thm2} for the surface areas of the central hyperplane sections. If one of the two bodies is a ball, closeness is not needed \cite[Theorem~1]{RTYZ}.
+```
+9. New references [RTYZ] and [RTYZb]
+   - Old:
+```
+\bibitem[Rus08]{Rus08}
+```
+   - New:
+```
+\bibitem[RTYZ]{RTYZ} D.~Ryabogin, K.~Tatarko, V.~Yaskin and A.~Zvavitch, \emph{A characterization of the Euclidean ball by the surface areas of its central sections}, preprint, 22~December 2026, arXiv:2612.37613v1.
+
+\bibitem[RTYZb]{RTYZb} D.~Ryabogin, K.~Tatarko, V.~Yaskin and A.~Zvavitch, \emph{Counterexamples to uniqueness from the surface areas of central sections}, unrefereed preprint, Hexagon 2612.06353v1, 23~December 2026, \url{https://hexagonmath.org/2612.06353v1}.
+
+\bibitem[Rus08]{Rus08}
+```

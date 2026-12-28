@@ -119,7 +119,7 @@ def main():
     L.append(f"- **Solved in this repository:** {len(by_disk['solved'])} ({n_solved} answered positively or constructively, "
              f"{n_disproved} disproved). In some entries (N144 and N145, for example) the source asks for results of a certain kind or "
              f"states an expectation, but gives no precise statement; there the entry says which reading is answered.")
-    L.append(f"- **Partially solved in this repository:** {len(by_disk['partial'])} (the question itself remains open).")
+    L.append(f"- **Partially solved in this repository:** {len(by_disk['partial'])} (a part of the problem, named on the sheet, is still open).")
     L.append(f"- **Open, with no verified result of this project:** {len(by_disk['open'])} "
              f"({len(open_by_lit['STILL OPEN'])} still open in the literature, {len(open_by_lit['PARTIALLY SOLVED'])} partially "
              f"solved by others, {len(open_by_lit['UNCLEAR'])} of unclear status).")

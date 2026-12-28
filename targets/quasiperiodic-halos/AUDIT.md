@@ -69,7 +69,7 @@ Both checks have passed, with two complete and different proofs. N223 stays **pa
 | **Theorems A–F, Corollary G**, examples, dependence of the constants | VALID (audit C) | VALID, own proofs (blind C) | (ii)–(vii), with proofs |
 | Lattice form of A(i); single-scale form; Section 10 of `constructor_B.md` (what a counterexample has to avoid) | VALID (audit C) | not covered | no (one sentence under "Still open") |
 | Lebedev's theorem implies power growth in the continuous setting for C^{1,α} domains | remark in audit C, Section 5 | not covered | "Previous results" |
-| Conditional superlogarithmic growth for all W (arXiv:2612.03970, Theorem 3.15) | derivation VALID, theorem quoted correctly; its proof was not checked | not covered | was already in "Previous results" |
+| Conditional superlogarithmic growth for all W (arXiv:2612.03970, Theorem 3.15) | derivation VALID, theorem quoted correctly; its proof was not checked (28 December 2026: there is a formal proof in Lean, DOI 10.5281/zenodo.25019977, compiled by this project; see `catalog/recheck/LOG.md`) | not covered | was already in "Previous results" |
 
 **One check only, not on the sheet:** the bound c (log N)² for the analogous sets in ℤ^n, n ≠ 2 (constructor, Section 8, item 5; audit); lower bound c (log N)² for *all* Beatty sequences of finite type and all large N (audit, 8.2; found by the auditor).
 
