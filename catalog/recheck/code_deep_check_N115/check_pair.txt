@@ -1,0 +1,17 @@
+N=500: f(0)=1.020183 g(0)=0.979710  u in [1.0000, 1.0117]
+   largest relative difference: g 3.59e-07, plain mirror image 1.01e-02
+N=1000: f(0)=1.020183 g(0)=0.979710  u in [1.0000, 1.0117]
+   largest relative difference: g 9.14e-08, plain mirror image 1.01e-02
+N=2000: f(0)=1.020183 g(0)=0.979710  u in [1.0000, 1.0117]
+   largest relative difference: g 2.31e-08, plain mirror image 1.01e-02
+N=4000: f(0)=1.020183 g(0)=0.979710  u in [1.0000, 1.0118]
+   s/R=0.00  excess of f over the flat cap  1.792e-03   (L_g-L_f)/excess -5.55e-09   mirror image -1.01e-02
+   s/R=0.05  excess of f over the flat cap  1.436e-03   (L_g-L_f)/excess -5.62e-09   mirror image -8.72e-03
+   s/R=0.10  excess of f over the flat cap  1.129e-03   (L_g-L_f)/excess -5.69e-09   mirror image -7.41e-03
+   s/R=0.20  excess of f over the flat cap  6.509e-04   (L_g-L_f)/excess -5.80e-09   mirror image -5.11e-03
+   s/R=0.30  excess of f over the flat cap  3.323e-04   (L_g-L_f)/excess -5.83e-09   mirror image -3.26e-03
+   s/R=0.40  excess of f over the flat cap  1.424e-04   (L_g-L_f)/excess -5.72e-09   mirror image -1.87e-03
+   s/R=0.50  excess of f over the flat cap  4.666e-05   (L_g-L_f)/excess -5.35e-09   mirror image -9.05e-04
+   s/R=0.60  excess of f over the flat cap  9.777e-06   (L_g-L_f)/excess -4.55e-09   mirror image -3.35e-04
+   s/R=0.70  excess of f over the flat cap  8.758e-07   (L_g-L_f)/excess -3.11e-09   mirror image -7.51e-05
+   largest relative difference: g 5.83e-09, plain mirror image 1.01e-02

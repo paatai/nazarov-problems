@@ -49,7 +49,7 @@
 \title[Perimeters of central sections near the ball]{Perimeters of central sections near the ball:\\ local uniqueness, bodies of revolution, and non-convex examples}
 
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 2.1, 22 December 2026}
+\date{Version 2.2, 28 December 2026}
 
 \subjclass[2020]{Primary 52A20; Secondary 44A12, 52A38, 35J96}
 \keywords{Geometric tomography, central sections, perimeter, Gardner's problem, local rigidity, stability, zonoid, Funk transform, cosine transform, Monge--Amp\`ere equation, bodies of revolution}
@@ -76,7 +76,7 @@ The uniqueness question has a negative answer: there are two different origin-sy
 \subsection{What is known}\label{sec:known}
 \begin{itemize}
 \item \emph{Areas.} Origin-symmetric star bodies are determined by the areas of their central sections (Funk's section theorem, \cite[Corollary~7.2.7]{Gar06}). The area of $K\cap u^\perp$ is half of the integral of $\rho_K^2$ over $\Sp\cap u^\perp$, where $\rho_K$ is the radial function of $K$; it is linear in $\rho_K^2$, while $\per_K$ involves the derivative of $\rho_K$ along great circles.
-\item \emph{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} answered (U) positively in the class of star bodies of revolution with $C^1$ radial functions, as reported in \cite[\S3]{RYZ12} and \cite{Gar26}; Yaskin \cite[\S1]{Yas10} describes the special case in which one body is a ball. The preprint \cite{HNRZ} is unpublished and we have not seen it.
+\item \emph{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} answered (U) positively in the class of star bodies of revolution with $C^1$ radial functions, as reported in \cite[\S3]{RYZ12} and \cite{Gar26}; Yaskin \cite[\S1]{Yas10} describes the special case in which one body is a ball. The preprint \cite{HNRZ} is unpublished and we have not seen it. For two star bodies the statement needs a further assumption, see the remark after Theorem~\ref{thmBp}.
 \item \emph{All dimensions; analytic families.} Rusu conjectured \cite[Conjecture~2]{Rus08} that an origin-symmetric convex body $K\subset\R^n$ is the ball $B$ if, for some $k$ with $2\le k\le n-1$, the boundaries of all $k$-dimensional central sections of $K$ have the same $(k-1)$-dimensional measure as those of $B$. She proved an infinitesimal version \cite[Theorem~7]{Rus08}: if $\rho_t=1+\sum_{m\ge1}\rho_mt^m$ converges absolutely in $C^1(S^{n-1})$, the star bodies $K_t\subset\R^n$ with these radial functions are origin-symmetric, and, for some $k$, all $k$-dimensional central sections of $K_t$ have the same boundary measure as those of $B$, then $\rho_t\equiv1$.
 \item \emph{Polytopes.} Yaskin \cite{Yas10}: two origin-symmetric convex polytopes in $\R^n$ whose $k$-dimensional central sections have equal boundary measures, $2\le k\le n-1$, coincide. He notes \cite[\S1]{Yas10} that ``it is not known whether the uniqueness holds if one of the bodies is the Euclidean ball.''
 \item \emph{Without symmetry.} Ryabogin and Yaskin \cite[Theorem~2.4]{RY13} constructed non-congruent convex bodies in $\R^n$ that contain the origin in their interiors and whose $k$-dimensional central sections have the same intrinsic volumes. So origin symmetry cannot be dropped from (U).
@@ -157,13 +157,17 @@ If all central sections of $K$ by planes making an angle less than $\arcsin s_1$
 \end{enumerate}
 \end{corL}
 
-Part (b) with $\rho_K\in C^1(\Sp)$ is the existence form of the theorem of Howard, Nazarov, Ryabogin and Zvavitch (\S\ref{sec:known}). Part (a) needs no smoothness. For uniqueness we prove a zone-local form of the $C^1$ case.
+Part (b) with $\rho_K\in C^1(\Sp)$ is the existence form of the theorem of Howard, Nazarov, Ryabogin and Zvavitch (\S\ref{sec:known}). Part (a) needs no smoothness. For two bodies with $C^1$ radial functions we have a zone-local uniqueness theorem with a condition on one of them.
 
 \begin{thmL}{B$'$}\label{thmBp}
 Let $K_1,K_2$ be origin-symmetric star bodies of revolution about the $x_3$-axis, $\rho_{K_i}(\theta)=R_i(\theta_3)$, let $0<s_1\le1$, and assume $R_1,R_2\in C^1(-s_1,s_1)$ and $(zR_1(z))'\ne0$ for $0\le z<s_1$. If $\per_{K_1}(u)=\per_{K_2}(u)$ whenever $s(u)<s_1$, then $R_1=R_2$ on $(-s_1,s_1)$.
 \end{thmL}
 
-The condition $(zR_1)'\ne0$ says that the boundary of $K_1$ has no horizontal tangent plane over the zone; it holds with $s_1=1$ when $K_1$ is strictly convex and $\rho_{K_1}$ is $C^1$ away from the poles. The next theorem shows that the hypotheses (i) and (ii) of Theorem~\ref{thmB} cannot simply be dropped, and that Theorems~\ref{thm1} and~\ref{thm2} are false without convexity.
+The condition $(zR_1)'\ne0$ says that the boundary of $K_1$ has no horizontal tangent plane over the zone; it holds with $s_1=1$ when $K_1$ is strictly convex and $\rho_{K_1}$ is $C^1$ away from the poles.
+
+Without this condition the theorem is false, even for $C^\infty$ radial functions: a research draft of V\'azquez Velasco \cite{Vaz26} (13~December 2026, not refereed) gives two different origin-symmetric star bodies of revolution about the same axis with $C^\infty$ radial functions and equal section perimeters. They coincide outside two opposite caps and have horizontal tangent planes along the rims of the caps (there the two roots of the quadratic equation for $R'$, compare \S\ref{sec:method}, coincide), and neither of them is convex. So the result of \cite{HNRZ}, as it is reported for two bodies, needs a further assumption; if one of the bodies is a ball, it is true by Theorem~\ref{thmB}. (Note added on 28 December 2026; one automated reader of this project has checked the proof in \cite{Vaz26} and found no gap.)
+
+The next theorem shows that the hypotheses (i) and (ii) of Theorem~\ref{thmB} cannot simply be dropped, and that Theorems~\ref{thm1} and~\ref{thm2} are false without convexity.
 
 \begin{thmL}{C}[non-convex examples]\label{thmC}
 Let $0<a<1$, $P=1+2/a$ and $D_a=8P^2(1+3P^2)$. There is $\eta_0=\eta_0(a)>0$ such that for every $\eta\in(0,\eta_0)$ there is an even Lipschitz function $R\colon[-1,1]\to(0,1]$ with the following properties.
@@ -189,7 +193,7 @@ So the existence question has the answer ``yes'' for star bodies with Lipschitz 
 \emph{Theorems~\ref{thmB}, \ref{thmBp} and~\ref{thmC}.} For bodies of revolution the equation $\per_K\equiv\mathrm{const}$ is a nonlinear Volterra equation of Abel type for the profile $R$. Inverting the Abel transform gives the exact identity $R(y)=R(0)-\frac y\pi\int_0^yR'(z)^2\Theta(y,z)\dd z$ with $\Theta>0$ (Proposition~\ref{prop:key}). Differentiating it gives, at almost every $y$, a quadratic equation for $R'(y)$ with a small root and a steep root of size about $-2R/y$. Regularity or convexity selects the small root everywhere, and then $R$ is constant; the bodies of Theorem~\ref{thmC} use the steep root on a short interval.
 
 \subsection{Credits}\label{sec:credits}
-Theorems~\ref{thm1}, \ref{thm2}, \ref{thm3}, \ref{thmA} and~\ref{thmC} and the non-smooth and zone-local parts of Theorems~\ref{thmB} and~\ref{thmBp} are new as far as we know. Case (i) of Theorem~\ref{thmB} with $s_1=1$ and $\rho_K\in C^1(\Sp)$, and Theorem~\ref{thmBp} with $s_1=1$ for strictly convex bodies with $C^1$ radial functions, are contained in the theorem of Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ}, as reported in \cite[\S3]{RYZ12} and \cite{Gar26}. Theorem~\ref{thm1} complements Rusu's theorem on analytic families \cite[Theorem~7]{Rus08}.
+Theorems~\ref{thm1}, \ref{thm2}, \ref{thm3}, \ref{thmA} and~\ref{thmC} and the non-smooth and zone-local parts of Theorems~\ref{thmB} and~\ref{thmBp} are new as far as we know. Case (i) of Theorem~\ref{thmB} with $s_1=1$ and $\rho_K\in C^1(\Sp)$, and Theorem~\ref{thmBp} with $s_1=1$ for strictly convex bodies with $C^1$ radial functions, are contained in the theorem of Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ}, as reported in \cite[\S3]{RYZ12} and \cite{Gar26}; on the statement for two bodies see the remark after Theorem~\ref{thmBp}. Theorem~\ref{thm1} complements Rusu's theorem on analytic families \cite[Theorem~7]{Rus08}.
 
 The combination of convexity with a maximal function near the ball is due to Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S6]{ANRY21}, who used it for the local form of the fifth and the eighth problem of Busemann and Petty. There the equation gains smoothness on high frequencies. In Theorem~\ref{thm2} it does not, and the small factor of Proposition~\ref{prop:grad}(b) takes the place of this gain. Blow-up together with a Liouville theorem is a standard method for elliptic equations. In place of Lemma~\ref{lem:liouville} one can use the theorem of J\"orgens \cite{Jor54} on entire solutions of $\det D^2V=1$ in its form for generalized solutions, see \cite[Theorem~1.1]{JX14} with $\alpha=0$. Integration against the generating measure of the polar body is a standard device for the Busemann--Petty problem and its variants \cite{Kol05}; by a theorem of Minkowski the bodies in Theorem~\ref{thm3} are the polar projection bodies. Lemma~X uses standard tools, the Peter--Weyl theorem on $SO(3)$ and the gain of half a derivative by the Funk transform \cite{Str81}.
 
@@ -1120,6 +1124,8 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem[Ste93]{Ste93} E.~M.~Stein, \emph{Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals}, Princeton Math. Ser. \textbf{43}, Princeton Univ. Press, Princeton, NJ, 1993.
 
 \bibitem[Str81]{Str81} R.~S.~Strichartz, \emph{$L^p$ estimates for Radon transforms in Euclidean and non-Euclidean spaces}, Duke Math. J. \textbf{48} (1981), 699--727.
+
+\bibitem[Vaz26]{Vaz26} A.~V\'azquez Velasco, \emph{Symmetric smooth star bodies with identical central-section perimeters}, research draft (not refereed; automated assistance disclosed by the author), 13~December 2026, 14:05~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/4d7bad8686/research/gardner-star-section-perimeters/PROOF.md} (not accessible on 28~December 2026).
 
 \bibitem[Yas10]{Yas10} V.~Yaskin, \emph{On perimeters of sections of convex polytopes}, J. Math. Anal. Appl. \textbf{371} (2010), 447--453.
 

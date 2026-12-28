@@ -8,13 +8,14 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 - **Problem:** N114 (Gardner's Problem 7.6 in the case in which one of the two bodies is a ball), solved. **Target:** `targets/central-section-perimeters-3`, part 4 (`AUDIT.md`: Theorem 10 and Corollary 11 are verified).
 - **Results:** Theorem 1 = Theorem 10 of the target = Main Theorem of the sheet. Corollary 2 = Corollary 11 (sections by two-dimensional subspaces of ℝⁿ). Nothing else is claimed.
 - **Credit added, 22 December 2026, 16:48 PT:** the subsection "What remains open" names convex bodies of revolution as a second known case (A. Vázquez Velasco, 19 December 2026, not refereed, not checked by us). No theorem, number or proof changed.
+- **Note added, 28 December 2026, 12:15 PT:** the theorem of Howard, Nazarov, Ryabogin and Zvavitch on bodies of revolution, as it is reported in the literature for two bodies, needs a further assumption (see `paper/central-section-perimeters`, version 2.2, remark after Theorem B′). The subsection "What was known" says so. This theorem is not used here. No theorem, number or proof changed. The new sentence was not read by the paper auditors.
 - The text that both auditors read is draft 1, `main.tex` md5 `1be22960086bfe55fde1dfd396fed972`. Every change since then is in `REVISIONS.md` with the old and the new text; applied to draft 1 this list gives the final `main.tex` exactly.
 
 | File | md5 | |
 |---|---|---|
-| `main.tex` | `bc46790316f45ee406310107c7ff5b7d` |  |
-| `main.pdf` | `09c01a1fc5329e07122ff799f31f9a0e` | 15 pages |
-| `REVISIONS.md` | `4aecadd143a323ab0d1129110786e2fd` |  |
+| `main.tex` | `9ca62da425c1fce687b3c2bd5cf27d26` |  |
+| `main.pdf` | `29cbbaf06999033e673ce4e1c2a722f1` | 15 pages |
+| `REVISIONS.md` | `8eb6a3487710a1bd44056224f1c128da` |  |
 | `audit1.md` | `b7dd95d87e1b3bfd1d44d3876021b4cc` | ACCEPT WITH FIXES; 0 FATAL, 0 MAJOR, 4 MINOR (state of 15:12 PT; one extra run of the auditor was still going on). *Update (22 December 2026, 23:37 PT):* final version of 15:23 PT, md5 `b63c441cbbcab434aa3d9d8e85928011`; this run is finished, see Proposition 5.3 below |
 | `code_audit1/fixes.diff` | `3b8dc9aa587882aece190458b8fcfe63` |  |
 | `audit2.md` | `8d7b02cdf6fa4b36e2e9b67c4f6e0dba` | ACCEPT WITH FIXES; 0 FATAL, 0 MAJOR, 11 MINOR |
@@ -51,7 +52,7 @@ All fixes of both audits are applied. No theorem number, no equation number, no 
 2. The last lines of the output files (audit 1, MINOR 4 = audit 2, m11): text of audit 2.
 3. Audit 2, m5 (star bodies with C¹ radial functions): the sentence now says "non-convex", because Theorem 1 covers the convex ones, and it cites [CSP, Corollary B.1] for bodies of revolution. Audit 2, m8: other words, same content.
 4. Follows from m7 (A is only measurable): "supremum norm" instead of "maximum norm" at the end of Section 4.2.
-5. [CSP] is cited in version 2.1. Its theorem numbers are those of version 2.
+5. [CSP] is cited in version 2.2 (since 28 December 2026; before that in version 2.1). Its theorem numbers are those of version 2.
 
 ## Who has checked what
 
@@ -78,7 +79,7 @@ Changes with respect to `blind_reconstruction_B4.md`: the facts quoted there fro
 
 ## For other texts
 
-- `paper/central-section-perimeters` (version 2.1) and `paper/section-perimeters-nonuniqueness` have dated notes that the question is answered; both cite Theorem 1 of this paper.
+- `paper/central-section-perimeters` (version 2.2) and `paper/section-perimeters-nonuniqueness` have dated notes that the question is answered; both cite Theorem 1 of this paper.
 - The sheet N114 names this paper.
 
 No git command that writes was run.

@@ -234,3 +234,21 @@ For $k\ge3$ Rusu's conjecture is known, as far as we know, only for bodies close
 
 \bibitem[Yas10]{Yas10}
 ```
+27. Subsection "What was known", bodies of revolution (note added on 28 December 2026, 12:15 PT)
+   - Old:
+```
+the preprint \cite{HNRZ} is unpublished and we have not seen it.
+```
+   - New:
+```
+the preprint \cite{HNRZ} is unpublished and we have not seen it. If one of the two bodies is a ball, this is true \cite[Corollary~B.1]{CSP}; for two arbitrary bodies of this class a further assumption is needed, see the remark after Theorem~B$'$ in \cite{CSP} (note added on 28 December 2026).
+```
+28. Bibliography, [CSP] (same time)
+   - Old:
+```
+companion paper, version~2.1, 2026.
+```
+   - New:
+```
+companion paper, version~2.2, 2026.
+```

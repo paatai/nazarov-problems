@@ -279,3 +279,68 @@ The question is open for star bodies with $C^1$ radial functions that are neithe
 
 \bibitem[DLMF]{DLMF}
 ```
+
+## Version 2.2 (28 December 2026, 12:15 PT)
+
+Reason: the unpublished theorem of Howard, Nazarov, Ryabogin and Zvavitch is reported in the literature for two star bodies of revolution with C¹ radial functions. A research draft of A. Vázquez Velasco of 13 December 2026 (not refereed) gives two such bodies, even with C^∞ radial functions, that are different and have equal section perimeters. Its proof was read line by line by one automated reader; no gap found; a numerical test for n = 3 agrees. So the theorem, as reported for two bodies, needs a further assumption. If one of the bodies is a ball, it is right (Theorem B, Corollary B.1). Theorem B′ is consistent with the draft: its condition (zR₁)′ ≠ 0 fails for these bodies. No theorem, proof or number changed; no proof of the paper uses the reported theorem. The new sentences were not read by the paper auditors.
+
+1. Date line
+   - Old:
+```
+\date{Version 2.1, 22 December 2026}
+```
+   - New:
+```
+\date{Version 2.2, 28 December 2026}
+```
+2. Section 1.2, bodies of revolution
+   - Old:
+```
+The preprint \cite{HNRZ} is unpublished and we have not seen it.
+```
+   - New:
+```
+The preprint \cite{HNRZ} is unpublished and we have not seen it. For two star bodies the statement needs a further assumption, see the remark after Theorem~\ref{thmBp}.
+```
+3. Section 1.4, before Theorem B′
+   - Old:
+```
+For uniqueness we prove a zone-local form of the $C^1$ case.
+```
+   - New:
+```
+For two bodies with $C^1$ radial functions we have a zone-local uniqueness theorem with a condition on one of them.
+```
+4. Section 1.4, after Theorem B′
+   - Old:
+```
+it holds with $s_1=1$ when $K_1$ is strictly convex and $\rho_{K_1}$ is $C^1$ away from the poles. The next theorem shows
+```
+   - New:
+```
+it holds with $s_1=1$ when $K_1$ is strictly convex and $\rho_{K_1}$ is $C^1$ away from the poles.
+
+Without this condition the theorem is false, even for $C^\infty$ radial functions: a research draft of V\'azquez Velasco \cite{Vaz26} (13~December 2026, not refereed) gives two different origin-symmetric star bodies of revolution about the same axis with $C^\infty$ radial functions and equal section perimeters. They coincide outside two opposite caps and have horizontal tangent planes along the rims of the caps (there the two roots of the quadratic equation for $R'$, compare \S\ref{sec:method}, coincide), and neither of them is convex. So the result of \cite{HNRZ}, as it is reported for two bodies, needs a further assumption; if one of the bodies is a ball, it is true by Theorem~\ref{thmB}. (Note added on 28 December 2026; one automated reader of this project has checked the proof in \cite{Vaz26} and found no gap.)
+
+The next theorem shows
+```
+5. Section 1.6, credits
+   - Old:
+```
+as reported in \cite[\S3]{RYZ12} and \cite{Gar26}. Theorem~\ref{thm1} complements
+```
+   - New:
+```
+as reported in \cite[\S3]{RYZ12} and \cite{Gar26}; on the statement for two bodies see the remark after Theorem~\ref{thmBp}. Theorem~\ref{thm1} complements
+```
+6. Bibliography, new entry
+   - Old:
+```
+\bibitem[Yas10]{Yas10}
+```
+   - New:
+```
+\bibitem[Vaz26]{Vaz26} A.~V\'azquez Velasco, \emph{Symmetric smooth star bodies with identical central-section perimeters}, research draft (not refereed; automated assistance disclosed by the author), 13~December 2026, 14:05~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/4d7bad8686/research/gardner-star-section-perimeters/PROOF.md} (not accessible on 28~December 2026).
+
+\bibitem[Yas10]{Yas10}
+```

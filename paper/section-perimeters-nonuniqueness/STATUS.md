@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**28 December 2026, 12:15 PT: note added in Section 1.3 (bodies of revolution), one reference.** The theorem of Howard, Nazarov, Ryabogin and Zvavitch, as it is reported in the literature for two star bodies of revolution, needs a further assumption: a draft of A. Vázquez Velasco (13 December 2026, not refereed; proof read by one automated reader, no gap found) gives two different such bodies, with C^∞ radial functions and equal section perimeters; they are not convex. The theorem is not used in this paper: for smooth bodies of revolution with positive curvature Lemma 4.2 is used. 22 pages as before; no theorem, number or proof changed; the new sentences were not read by the paper auditors. Old and new text at the end of this file.
+
 **22 December 2026, 16:48 PT: note added in Section 1.5 (higher dimensions), two references.** The sentence that called the cases n ≥ 4 open was out of date: two research drafts of A. Vázquez Velasco of 22 December 2026 (not refereed, not checked by us) give a negative answer for i = 1, k = n − 1, n ≥ 4, and a later proof for n = 3. 22 pages as before; no theorem, number or proof changed.
 
 **22 December 2026, 15:15 PT: outdated status sentences corrected.** Section 1.3, paragraph "Comparison" (Eriksson cited besides Tao); reference [Eri26]; the note in Section 1.4 (constant perimeters: answered positively) was added at the same time by another worker; the md5 sums belong to the text with both changes. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 e8127e4ab5c623460f1a755f6c4ac0bc, `main.pdf` md5 374ed940f0bd38f8d66d286ff23ace3c, 22 pages (other md5 sums in this file are older).
@@ -17,8 +19,8 @@ Target: `targets/central-section-perimeters-2`.
 
 | File | md5 |
 |---|---|
-| `main.tex` | `b43a1352b1aa00bb9140a553728bb3c3` |
-| `main.pdf` | `8171435ca120ff7c243ab6161ebc7322` |
+| `main.tex` | `8138b863e592055d54d64dfbf6957822` |
+| `main.pdf` | `bd1554851b936f88b5d64e15e0282977` |
 | `AUDIT_paper_1.md` | `50879eb700fb4e23b0215ac658afbbc3` |
 | `AUDIT_paper_2.md` (with an addendum) | `aac5ab5b95ad474ab1a008f020a57df2` |
 | `code/check_formulas.out` | `29ea395be98ba18a45d912bdbf81b690` |
@@ -133,4 +135,28 @@ This agrees with the positive answer to the question in Section~\ref{ss:constant
 Curated by Paata Ivanisvili, \emph{Origin-symmetric convex bodies with constant perimeters of central sections are balls}, companion paper, 2026.
 
 \bibitem[Qui80]{Qui80}
+```
+
+## Note of 28 December 2026, 12:15 PT: old and new text
+
+1. Section 1.3, bodies of revolution
+   - Old:
+```
+Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} proved uniqueness in the class of origin-symmetric star bodies of revolution with $C^1$ radial functions; the preprint is unpublished, and we rely on the reports in \cite[\S3]{RYZ13} and \cite[p.~12]{Gar26} (\cite[\S1]{Yas10} mentions only the case in which one of the bodies is a ball).
+```
+   - New:
+```
+According to the reports in \cite[\S3]{RYZ13} and \cite[p.~12]{Gar26}, Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} proved uniqueness in the class of origin-symmetric star bodies of revolution with $C^1$ radial functions; the preprint is unpublished and we have not seen it (\cite[\S1]{Yas10} mentions only the case in which one of the bodies is a ball). If one of the bodies is a ball, this is true \cite[Corollary~B.1]{P1}. For two arbitrary bodies of this class a further assumption is needed: a research draft of V\'azquez Velasco \cite{Vaz26c} (13~December 2026, not refereed) gives two different origin-symmetric star bodies of revolution about the same axis with $C^\infty$ radial functions and equal perimeters of all central sections; neither of them is convex. (Note added on 28 December 2026; one automated reader of this project has checked the proof in \cite{Vaz26c} and found no gap.)
+```
+2. Bibliography, new entry
+   - Old:
+```
+\bibitem[Yas10]{Yas10}
+```
+   - New:
+```
+\bibitem[Vaz26c]{Vaz26c}
+A.~V\'azquez Velasco, \emph{Symmetric smooth star bodies with identical central-section perimeters}, research draft (not refereed; automated assistance disclosed by the author), 13~December 2026, 14:05~PT, \url{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/4d7bad8686/research/gardner-star-section-perimeters/PROOF.md} (not accessible on 28~December 2026).
+
+\bibitem[Yas10]{Yas10}
 ```
