@@ -96,3 +96,5 @@ only. N2, N3 open; constructor B running.
 **Changed in this record.** Sheet N005 (head, published version in Section 1, paragraph on arbitrary coefficients), sheet N004 (remark), `paper/five-conditions` (title, abstract and Section 1.1 restricted to coefficients ±1; new Section 8 with Proposition 8.1 and Remark 8.2, complete proofs; not yet read by a paper auditor), index texts.
 
 **Open as before:** does (T0-1) follow from the other four conditions for a_J = 1? The example for (T0-1) has inf a_J = 0, so a positive answer has to use that the coefficients are bounded below.
+
+**Note, 28 December 2026, 11:40 PT.** Section 8 of `paper/five-conditions` contains the complete proof of the example that is on the sheet N005. Until now only its author had read this text. The coordinator of the run, who had not written it, has now read Proposition 8.1 and Remark 8.2 line by line and derived every constant again: correct, no change. Numerical check (evidence only): `paper/five-conditions/code/check_section8.py`. The verdict above is unchanged.

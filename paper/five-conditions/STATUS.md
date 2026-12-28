@@ -8,12 +8,13 @@
     remarks", p. 926).
 
   All theorem, section and equation locators refer to the preprint.
-  **Answer: no.** (1.1) and (T1) imply (1.2), and (1.1) and (T2) imply (1.3) (Theorem A).
-- **Paper:** `main.tex` (758 lines) / `main.pdf`, **15 pp.**, "The five conditions of Nazarov, Treil and Volberg for two-weight Haar
-  multipliers are not independent". The author line is exactly "Curated by Paata Ivanisvili", with no affiliation, address or e-mail.
+  **Answer for coefficients ±1: no.** (1.1) and (T1) imply (1.2), and (1.1) and (T2) imply (1.3) (Theorem A). For the arbitrary fixed
+  coefficients of the journal version the answer depends on the sequence (Section 8).
+- **Paper:** `main.tex` (816 lines) / `main.pdf`, **17 pp.**, "The five conditions of Nazarov, Treil and Volberg for two-weight Haar
+  multipliers with coefficients ±1 are not independent". The author line is exactly "Curated by Paata Ivanisvili", with no affiliation, address or e-mail.
   `pdfinfo` reports Author "Curated by Paata Ivanisvili" and an empty Creator and Producer.
 - **Build:** three pdflatex passes. The log has no warnings, no overfull or underfull boxes and no undefined references. Auxiliary
-  files and `__pycache__` were removed. Every file in this folder is < 1 MB (largest: `main.pdf`, 418 KB).
+  files and `__pycache__` were removed. Every file in this folder is < 1 MB (largest: `main.pdf`, 424 KB).
 - (History; confirmed later, see the end of this file) **Status:** **revisions applied, awaiting confirmation by both auditors.** Both paper audits returned PASS WITH MINOR REVISIONS. All
   required changes and most optional ones are applied. `REVISIONS.md` records, item by item, what each auditor asked and what was done.
 
@@ -46,6 +47,7 @@ Sources are files in `targets/five-conditions/`. "Hostile" and "blind" refer to 
 | Prop. 7.7 | Cauchy–Schwarz bounds (i)–(iii) for τ₁; wording after it per fix F5 | verified (hostile B; blind C3c and C §4.2; paper audits) |
 | Cor. 7.8 | an (N3) witness has sup 𝔐 = sup 𝔎 = sup Γ = ∞ and V = ∞ | verified (constructor_B Cor. 3.4; hostile B; paper audits); immediate from Props. 7.5 and 7.7 |
 | Remark 7.9 | the (N3′) reduction, phrased with block sequences | hostile B (§5, stated informally); blind C confirms the "{T1} ⇒ all 12" part; checked by both paper audits |
+| Prop. 8.1, Remark 8.2 | arbitrary coefficients: not independent if 0 < inf λ ≤ sup λ < ∞, independent for a suitable bounded sequence | statements verified (hostile E, blind E, the latter with other examples); written after the paper audits; the printed proofs were read line by line by a second reader (last entry of this file) |
 
 ### Section 7: change of status during writing
 
@@ -122,6 +124,7 @@ cross-references:
 | `check_theorem1.py` | `check_theorem1.txt` | 4446 random trees (depth 3–9, six families; 3300 compared with brute force); 513102 identities and 3471030 inequalities (Lemma 2.1, Lemma 3.1 with ρ ≥ 0, Theorem 3.2 and mirror, Corollary 3.3 and mirror); no failure; largest ratio 0.74677. Remark 3.4 spine family on [0,1): 0.744485 / 0.781710 / 0.791016 / 0.793342 = (27/34)(1 − 2^{−n}), attained at [0,1); 4(1 − 2^{−n}) for c = 0. Remark 3.4 on windows [0, 2^m), ε = 2^{−30}: exact formula for P/b at all J_k, exact Q and T; for c = 1/9, n = 6 the ratio is 0.781710 / 0.792567 / 0.793924 / 0.794069 (m = 0, 3, 6, 8), and 0.794066 for n = 2, m = 12; all < 27/34 |
 | `check_examples.py` | `check_examples.txt` | Example 4.4 (closed forms at every J_n for L = 6, 10, 14; limits), Example 4.5 (eight blocks), Remark 4.6, Lemma 4.2 |
 | `check_section7.py` | `check_section7.txt` | Example 7.1 (floating point: 0.49988 at 24 levels, exact value 1/2); Lemma 7.4, Props. 7.5 and 7.7, Cor. 7.8 on 1608 random trees (682800 exact checks); Remark 7.6(i) for four values of ε (with brute force), including an exact test of whether the ratio 1/ε exceeds 1 + √(2V) + 4V (it does for ε = 1/10, 1/1000, 10⁻⁶, and not for ε = 1/2) |
+| `check_section8.py` | `check_section8.txt` | Prop. 8.1(b) and Remark 8.2 in floating point (40 digits): formula (8.1), the constants of the conditions that hold, the growth of (T1), the elementary inequalities |
 
 Run each script with `python3 <script>.py > <script>.txt` from `code/`. `check_theorem1.py` takes about 40 s; the others take under 10 s.
 
@@ -172,3 +175,4 @@ Run each script with `python3 <script>.py > <script>.txt` from `code/`. `check_t
 - 2026-12-06 14:15 PT: audit 1 re-review: **PASS** (R1–R4 correct; sharpened Remark 3.4 correct — 27/34 approached, never attained; [CHMPW], [VV]
   accurate; [NV] cited only through [VV]). **FINAL**: both paper audits PASS on the current version (15 pp.).
 - 2026-12-22 16:09 PT: **published version of the source taken into account** (it has arbitrary fixed coefficients a_J > 0): title, abstract and Section 1.1 now say "coefficients ±1"; new Section 8 (Proposition 8.1, Remark 8.2, with complete proofs: the answer depends on the sequence); all other sections unchanged. 17 pp., clean build, `main.tex` md5 ea41d11c71456b37eb115ec38425e89a. The statement of Section 8 is verified (`targets/five-conditions/AUDIT.md`, last section); its text has not been read by a paper auditor.
+- 2026-12-28 11:40 PT: **Section 8 read by a second reader** (the coordinator of the run, who had not written it; automated, like all readers of this project). Proposition 8.1 and Remark 8.2 were checked line by line and every constant was derived again: correct, no change. New: `code/check_section8.py` (evidence only). The two auditors of the paper have not read this section. Present md5: `main.tex` c8b30b02346b6afd658377cdf4e960f4, `main.pdf` c37e2079cb261da08db2c8f99930e82a; the text differs from the version of 22 December, 16:09 PT, only by the standard acknowledgment sentence.
