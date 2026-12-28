@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**28 December 2026, 12:25 PT: version 1.1.** Section 1.3 ("A reduction in every dimension") and Section 1.5 (d ≥ 4): the proof in the text of A. Vázquez of 18 December 2026 was read line by line by two automated readers of this project, no gap found; "which we have not checked" and "if the proof is right" are removed. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `0e1c2564e176a0de6c8ad55341d039da`, `main.pdf` md5 `93e4db0acba5f5cb623aefae0d7193d8`, 17 pages.
+
 **22 December 2026, 19:39 PT: three status sentences.** "The constant": the proof of Petty’s inequality in ℝ³ in the preprint of Chen, Feng, Li, Xi and Xu, with the case of equality, has been read completely by two readers of this project, no gap found (log entry of N108, 09:04 PT); its other results are not covered by this. "What stays open": every solution in ℝ³ close to a prism whose base is not a parallelogram is a prism, and for d ≥ 4 the solutions near certain direct sums are known (sheet N108). New reference [N108]. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `29528d3e2985adc932196e62f7c1efef`, `main.pdf` md5 `59339a801baa1ca90f7eb4bc73be3eae`, 17 pages. The text before (commit 807d3bcb): `main.tex` md5 `e6d57037b820269708c3a4aefef4551a`, `main.pdf` md5 `a9945de69a91008c3c2dbe9758634af4`. Other md5 sums and page numbers in this file are older.
 
 **22 December 2026, 16:53 PT: credit to an earlier text.** Abstract (one sentence in brackets); Section "Known results" (new paragraph "A reduction in every dimension", sentence on what is new); Section "What stays open" (d ≥ 4). An unrefereed text of A. Vázquez of 18 December 2026 (not checked by this project) contains the part of Theorem 1 that says: a solution that is not a prism is smooth and has a generating measure of full support; it also has a reduction for every d. "New" stays for the strict convexity in Theorem 1 and for the other results. New reference [Vaz26]. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 e6d57037b820269708c3a4aefef4551a, `main.pdf` md5 a9945de69a91008c3c2dbe9758634af4, 17 pages (other md5 sums in this file belong to earlier versions).
@@ -8,7 +10,7 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-Version 1.0, 22 December 2026, 04:08 PT. Problem N108.
+Version 1.0, 22 December 2026, 04:08 PT; version 1.1, 28 December 2026. Problem N108.
 
 - Title: "Fixed points of the projection body operator in dimension three that are not strictly convex". 17 pages, `amsart`, 27 references.
 - `main.tex` md5 735987715a01ad5b02cf05317bdf0503; `main.pdf` md5 81c95a2814c1d66ed4d3c101f9bba46f.

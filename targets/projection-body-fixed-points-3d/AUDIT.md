@@ -113,3 +113,5 @@ F1 (minimiser among symmetric matrices), F2 and F3 (credits): applied in "Errata
 Recorded on the sheet N108 on 22 December 2026, 04:01 PT. Status word unchanged: **partial**.
 
 **Note (22 December 2026, 16:54 PT), credit.** A text of A. Vázquez (public repository https://github.com/aadrianvv/kiwi-math-slopdrop, `weil-second-projection-body-smooth-factor-reduction.md`, commit 116bc1458, 18 December 2026, 09:37 PT; unrefereed; not checked by this project) contains the part of the theorem of the eighth pass that says: a solution in ℝ³ that is not a prism is smooth and has a generating measure of full support. The strict convexity of these solutions is not in it. For every d it reduces the problem to smooth solutions whose generating measure has full support. Known here only since 22 December.
+
+**Note (28 December 2026, 12:25 PT).** The proof in the text of A. Vázquez of 18 December (note of 22 December, 16:54 PT) was read line by line by two automated readers of this project; no gap found. "Not checked by this project" in that note is out of date.

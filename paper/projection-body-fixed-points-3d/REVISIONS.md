@@ -88,3 +88,46 @@ By instruction of the coordinator (03:57 PT), after both paper audits were close
 ```
 
 No theorem, proof or number of a statement changed. `main.tex` md5 `29528d3e2985adc932196e62f7c1efef`, `main.pdf` md5 `59339a801baa1ca90f7eb4bc73be3eae`, 17 pages.
+
+## Version 1.1 (28 December 2026, 12:25 PT): the text of 18 December has been read
+
+Reason: Sections 1.3 and 1.5 said that we had not checked the text of A. Vázquez of 18 December 2026. Its proof of the reduction for every d (Sections 1 and 2 of that text) was read line by line by two automated readers of this project (first reader: `catalog/recheck/sweep5_A.md`, Section 5; second reader: 28 December 2026); both found no gap. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors.
+
+1. Date line
+   - Old:
+```
+\date{Version 1.0, 22 December 2026}
+```
+   - New:
+```
+\date{Version 1.1, 28 December 2026}
+```
+2. Section 1.3, A reduction in every dimension
+   - Old:
+```
+An unrefereed text of V\'azquez \cite{Vaz26} of 18~December 2026, which we have not checked, gives a proof of the following statement: for every $d$, each solution
+```
+   - New:
+```
+An unrefereed text of V\'azquez \cite{Vaz26} of 18~December 2026 proves the following statement (two automated readers of this project have read the proof and found no gap; note of 28~December 2026): for every $d$, each solution
+```
+3. Section 1.5, What stays open
+   - Old:
+```
+if the proof in \cite{Vaz26} is right, it remains to describe the smooth solutions whose generating measure has full support.
+```
+   - New:
+```
+by \cite{Vaz26} it remains to describe the smooth solutions whose generating measure has full support.
+```
+4. Bibliography, [Vaz26]
+   - Old:
+```
+weil-second-projection-body-smooth-factor-reduction.md}{commit 116bc1458}.
+```
+   - New:
+```
+weil-second-projection-body-smooth-factor-reduction.md}{commit 116bc1458} (not accessible on 28~December 2026).
+```
+
+Build: three pdflatex passes, no over- or underfull boxes; 17 pages (unchanged). `main.tex` md5 `0e1c2564e176a0de6c8ad55341d039da`, `main.pdf` md5 `93e4db0acba5f5cb623aefae0d7193d8`.
