@@ -7,7 +7,8 @@ Curated by Paata Ivanisvili
 | draft 1 | bac6b093a9312d2828c2e441cb6aaf4f | audited by both paper auditors |
 | revision 1 | 549b102c60c9370409dd01cd7f608efa | fixes of the first audits; confirmed word by word by both |
 | revision 2 | e8ea304fa45f861cb6cee5b5e5b67633 | new main theorem; audited by both (0 fatal, 0 major) |
-| **final** | 8b3fcbe43be03ba27dd7cc27c5977110 | this version (03:53 PT, 22 December 2026) |
+| **final** | 8b3fcbe43be03ba27dd7cc27c5977110 | final version (03:53 PT, 22 December 2026) |
+| with a note | 4f9895c5fbbec4c399c446ae475b6386 | 13:01 PT, 28 December 2026: one paragraph at the end of Section 1.5 and one reference (J. Sun, arXiv:2612.40884v1); nothing else changed |
 
 ## Final version against revision 2
 
