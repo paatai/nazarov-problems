@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+Claims (N013): Theorem 1 (criterion for the existence of an operator with a given commutator, every rank and spectral type; for finite rank by the Fourier coefficients of the matrix spectral measures), Corollary 2 (rank one).
+constructor_A.md ready: Tue Dec 29 09:29:30 AM PST 2026; md5 a792eb0be2f5668c94dbb4fd6fa118a6
