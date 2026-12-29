@@ -7,10 +7,10 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
 All searches, audits and readings of this project were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-Counts: STILL OPEN: 105, PARTIALLY SOLVED: 51, UNCLEAR: 13, SOLVED: 87 (total 256).
+Counts: STILL OPEN: 103, PARTIALLY SOLVED: 52, UNCLEAR: 13, SOLVED: 88 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 168 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 167 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -106,8 +106,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 168 catalogu
 | P134-Q2 | Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2) | STILL OPEN | N181: answered (disproved) |
 | P134-Q3 | Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant? | STILL OPEN | N182: answered |
 | P134-Q4 | Existence of large-amplitude Boltzmann shock profiles (the "structure problem") | STILL OPEN | N183: answered |
-| P135-Q1 | the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function) | STILL OPEN | N033: partial |
-| P135-Q2 | what is \(\mathbb B\) on \((1,\sqrt3)\)? | STILL OPEN | N034: partial |
 | P137-Q4 | Gardner's Problem 7.6 (uniqueness) | STILL OPEN | N115: answered (disproved) |
 | P137-Q5 | the planar Barker–Larman problem | STILL OPEN | N116: answered (disproved) |
 | P137-Q7 | the Koldobsky–Paouris–Zymonopoulou conjecture (Busemann's inequality for k-intersection bodies) | STILL OPEN | N118: answered |
@@ -168,6 +166,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 168 catalogu
 | P131-Q2 | Factorization formula in the fully continuous setting | PARTIALLY SOLVED | N215: answered |
 | P131-Q3 | Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞ | PARTIALLY SOLVED | N216: answered |
 | P132-Q2 | Boundary uniqueness conjecture (Lin) for harmonic functions in Lipschitz domains | PARTIALLY SOLVED | N100: partial |
+| P135-Q2 | what is \(\mathbb B\) on \((1,\sqrt3)\)? | PARTIALLY SOLVED | N034: partial |
 | P138-Q1 | Schwartz-convergent interpolation formula for supercritical pairs | PARTIALLY SOLVED | N163: answered |
 | P139-Q3 | other size functionals and other pairs of centers (A25 in general) | PARTIALLY SOLVED | N121: partial |
 | P140-Q1 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | PARTIALLY SOLVED | N122: partial |
@@ -264,6 +263,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 168 catalogu
 | P125-Q1 | Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q) | SOLVED | — |
 | P128-Q1 | Landis' conjecture (sharp exponential form) for real potentials in the plane | SOLVED | — |
 | P128-Q2 | Landis' conjecture for real potentials in dimensions $n\ge3$ | SOLVED | — |
+| P135-Q1 | the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function) | SOLVED | — |
 | P137-Q3 | Gardner's Problem 7.6 (existence): constant perimeters of central sections | SOLVED | — |
 | P137-Q6 | Lutwak's question IK = cK | SOLVED | — |
 | P139-Q1 | the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions | SOLVED | — |
@@ -4928,7 +4928,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 168 catalogu
 
 ### P135-Q1: the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function)
 - Statement: \(\mathbb B(x)=\sup\{\mu\{f\ge x\}:\int f=0,\ \|Sf\|_\infty\le1\}\) for dyadic Haar sums on \([0,1]\) is the least supersolution of \(B(x)\ge\frac12[B(\frac{x+\tau}{\sqrt{1-\tau^2}})+B(\frac{x-\tau}{\sqrt{1-\tau^2}})]\) with \(B=1\) on \((-\infty,0]\). Find \(c=\mathbb B(\sqrt3)/\Phi(\sqrt3)\), where \(\Phi(x)=\int_x^\infty e^{-y^2/2}dy\).
-- Status: STILL OPEN.
+- Status: SOLVED (working paper), since 2026-12-29; see the last line of this block. Earlier: STILL OPEN (2026-12-06).
 - Evidence:
   - No work cites P135 (OpenAlex 0).
   - Nearby results solve different problems:
@@ -4951,11 +4951,11 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 168 catalogu
   suggested angle=computer-assisted two-sided bounds.
   - Lower bound: monotone step-function iteration rounded downward, which corresponds to explicit Haar sums.
   - Upper bound: a numerical supersolution glued to \(c'\Phi\) beyond \(\sqrt3\), checked with interval arithmetic. The target is something like \(1.28\le c\le1.29\).
-- Our progress (verified, from `problems.yaml`): N033 — partial; see [sheet](problems/N033-the-exact-constant-c-in-b-c-on-3-chang-wilson-wo/problem.pdf), `targets/cww-constant/AUDIT.md`.
+- 2026-12-29 (09:20 PT): **SOLVED (working paper, not refereed).** L. Eriksson, "The sharp Gaussian comparison constant for dyadic martingales with bounded square function", ARR-2026-2M2WDV9TGY8A4SVH, version 1 (26 December 2026; automated assistance disclosed by the author), Theorem 1: \(c=1/(2\sqrt{2\pi}F(1))=1.286112477438938997772\ldots\), where \(F\) is the limit of \(F_0=Q\) (normal tail), \(F_{n+1}(a)=\min_{b\ge\sqrt3}\{2F_n((a+b)/\sqrt{4+(b-a)^2})-Q(b)\}\) for \(1\le a<\sqrt3\), with error at most \(16^{-n}(\sqrt3-1)^5\); 45 proved decimals of \(\sqrt{2\pi}c\). An exact characterization, not a closed form; this is what the restatement of the question asks for. Proof read completely by two readers, finite computations redone, no gap found (`catalog/recheck/sweep_2026_12_29/check_N033.md`, `catalog/recheck/deep_check_N033_B.md`). The bounds of this project (6 December 2026, `targets/cww-constant/AUDIT.md`) agree with the value.
 
 ### P135-Q2: what is \(\mathbb B\) on \((1,\sqrt3)\)?
 - Statement: with \(\mathbb B\) as in P135-Q1, describe \(\mathbb B\) on \((1,\sqrt3)\): give a formula, or say which splittings \(\tau\) are extremal. It is known exactly on \((-\infty,1]\) (\(\mathbb B=1-\mathfrak A^{-1}\) on \([0,1]\)) and up to the factor \(c\) on \([\sqrt3,\infty)\).
-- Status: STILL OPEN.
+- Status: PARTIALLY SOLVED (working paper), since 2026-12-29; see the last line of this block. Earlier: STILL OPEN (2026-12-06).
 - Evidence:
   - No work cites P135.
   - Coarse numerics in this check (grid step \(\sqrt3/1200\), tentative):
@@ -4968,6 +4968,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 168 catalogu
 - Searches done: as for P135-Q1; 2026-12-06.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium for a numerical or conjectural description, low for a proof; key difficulty=the fractal regime on \([0,1]\) (derivative jumps on a dense set) meets the smooth Gaussian regime beyond \(\sqrt3\);
   suggested angle=solve the fixed-point problem on a fine non-uniform grid. Record the active set of \(\tau\) at each \(x\), then fit piecewise \(\alpha_i\Phi+\beta_i\) on the local-regime intervals, with matching conditions at the long-jump points.
+- 2026-12-29 (09:20 PT): **PARTIALLY SOLVED (working paper, not refereed).** The text of L. Eriksson quoted in the last line of P135-Q1, Theorems 1 and 6: \(\mathbb B\le\sqrt{2\pi}\,c\,F\) on \([1,\sqrt3]\), with equality at \(a_0=1\) and at the points \(a_{i+1}=(a_i+b_i)/\sqrt{4+(b_i-a_i)^2}\) (\(b_i\) a minimizer for \(a_i\)), which increase to \(\sqrt3\) (\(a_1\approx1.4075\), \(a_2\approx1.6334\)); \(c\Phi-\mathbb B\) has the exact order \((\sqrt3-x)^5\) at \(\sqrt3\). The author leaves \(\mathbb B\) between these points open.
 - Our progress (verified, from `problems.yaml`): N034 — partial; see [sheet](problems/N034-what-is-b-on-1-3/problem.pdf), `targets/cww-constant/AUDIT.md`.
 
 ### P137-Q3: Gardner's Problem 7.6 (existence): constant perimeters of central sections
