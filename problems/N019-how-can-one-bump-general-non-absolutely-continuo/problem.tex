@@ -32,8 +32,7 @@
 arbitrary measures $\mu$, $\nu$, all operators $T_\mu\colon L^2(\mu)\to L^2(\nu)$ are bounded if, for some $\varepsilon>0$,
 $\sup_Q\langle\mu\rangle_Q\langle\nu\rangle_Q\bigl(1+|\log\langle\mu\rangle_Q|+|\log\langle\nu\rangle_Q|\bigr)^{1+\varepsilon}<\infty$; for $\varepsilon=0$ this is false.
 A second condition of this kind contains the Orlicz bump condition of the source.
-Among the nondecreasing functions $\theta\ge1$ of the larger one of the two averages, exactly those with $\int_1^\infty\frac{dt}{t\,\theta(t)}<\infty$ can be used as a bump (this statement was checked line by line
-by independent readers; it has no formal blind reconstruction).
+Among the nondecreasing functions $\theta\ge1$ of the larger one of the two averages, exactly those with $\int_1^\infty\frac{dt}{t\,\theta(t)}<\infty$ can be used as a bump.
 \emph{Limits:} no condition with one bump for each measure, computed cube by cube, and no family of such conditions, all of them required, is
 sufficient and also necessary for the boundedness of all $T_\mu$; this is so already for weights. If all $T_\mu$ are bounded, then
 $\langle\mu\rangle_Q\langle\nu\rangle_Q$ tends to $0$ at almost every point of the singular parts of $\mu$ and $\nu$, so every sufficient condition forces this.
@@ -173,8 +172,8 @@ $\eta_{k+1}\ge\eta_k/4$, all $T_\mu$ are bounded if and only if $\sum\eta_k<\inf
 $(\psi(t)\psi(u))^{-1/2}\le1/\psi(t)+1/\psi(u)$). So for $\eta_k=k^{-2}$ condition \eqref{eq:bump} fails for all $\psi$, while \eqref{eq:onelog} holds with $\varepsilon=1$. On the other hand, for densities
 \eqref{eq:onelog} and the Orlicz bumps are not comparable, and only \eqref{eq:bump} contains the latter.
 
-\smallskip\noindent\emph{Supplement: the exact condition for functions of the averages, and all exponents} (Section~7 of the paper named below; the proofs were checked line by line by
-independent readers). Let $1<p<\infty$, $p'=p/(p-1)$ and $q=\max\{1,p-1\}$, and let $\theta\colon(0,\infty)\to[1,\infty)$ be nondecreasing. The operators $T_\mu\colon L^p(\mu)\to L^p(\nu)$ are bounded for
+\smallskip\noindent\emph{Supplement: the exact condition for functions of the averages, and all exponents} (Section~7 of the paper named below; hostile audit
+and blind reconstruction). Let $1<p<\infty$, $p'=p/(p-1)$ and $q=\max\{1,p-1\}$, and let $\theta\colon(0,\infty)\to[1,\infty)$ be nondecreasing. The operators $T_\mu\colon L^p(\mu)\to L^p(\nu)$ are bounded for
 all Calder\'on--Zygmund operators $T$ and all pairs $\mu$, $\nu$ with
 \[
 \sup_Q\,\langle\mu\rangle_Q^{p-1}\langle\nu\rangle_Q\,\theta\bigl(\max\{\langle\mu\rangle_Q,\langle\nu\rangle_Q\}\bigr)<\infty
@@ -283,7 +282,7 @@ kernel: if the point masses are moved inside the gaps in a suitable way, the ave
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-\smallskip\noindent Audit records: \texttt{targets/bumps-for-measures/AUDIT.md}; for (e)--(g) and the remarks after them \texttt{targets/bumps-no-exact/AUDIT.md}.
+\smallskip\noindent Audit records: \texttt{targets/bumps-for-measures/AUDIT.md}; for the supplement \texttt{targets/bumps-theta-exact/AUDIT.md}; for (e)--(g) and the remarks after them \texttt{targets/bumps-no-exact/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NRTV13} F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406.
