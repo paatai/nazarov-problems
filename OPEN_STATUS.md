@@ -7,10 +7,10 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
 All searches, audits and readings of this project were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-Counts: STILL OPEN: 103, PARTIALLY SOLVED: 52, UNCLEAR: 13, SOLVED: 88 (total 256).
+Counts: STILL OPEN: 103, PARTIALLY SOLVED: 51, UNCLEAR: 13, SOLVED: 89 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 167 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 166 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -161,7 +161,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 167 catalogu
 | P120-Q2 | Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2 | PARTIALLY SOLVED | N207: partial |
 | P125-Q2 | Heat smoothing conjecture (Mendel–Naor), real-valued case | PARTIALLY SOLVED | N213: partial |
 | P129-Q1 | Lebesgue constants of Leja points in the complex plane | PARTIALLY SOLVED | N162: partial |
-| P130-Q2 | the eighth Busemann–Petty problem | PARTIALLY SOLVED | N113: partial |
 | P131-Q1 | Uniqueness of global solutions (one force, one solution) in weak disorder | PARTIALLY SOLVED | N214: answered |
 | P131-Q2 | Factorization formula in the fully continuous setting | PARTIALLY SOLVED | N215: answered |
 | P131-Q3 | Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞ | PARTIALLY SOLVED | N216: answered |
@@ -263,6 +262,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 167 catalogu
 | P125-Q1 | Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q) | SOLVED | — |
 | P128-Q1 | Landis' conjecture (sharp exponential form) for real potentials in the plane | SOLVED | — |
 | P128-Q2 | Landis' conjecture for real potentials in dimensions $n\ge3$ | SOLVED | — |
+| P130-Q2 | the eighth Busemann–Petty problem | SOLVED | — |
 | P135-Q1 | the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function) | SOLVED | — |
 | P137-Q3 | Gardner's Problem 7.6 (existence): constant perimeters of central sections | SOLVED | — |
 | P137-Q6 | Lutwak's question IK = cK | SOLVED | — |
@@ -4731,7 +4731,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 167 catalogu
 
 ### P130-Q2: the eighth Busemann–Petty problem
 - Statement: For n ≥ 3, if an origin-symmetric convex body K ⊂ R^n has curvature function f_K(θ) = C·vol_{n−1}(K ∩ θ^⊥)^{n+1} on S^{n−1}, must K be an ellipsoid?
-- Status: PARTIALLY SOLVED (preprint): n = 3 solved, n ≥ 4 open, since 2026-12-28; see the last line of this block. Earlier: STILL OPEN (2026-12-06).
+- Status: SOLVED (preprint), since 2026-12-29; see the last line of this block. Earlier: PARTIALLY SOLVED (preprint, n = 3; 2026-12-28), STILL OPEN (2026-12-06).
 - Evidence:
   - Yes near the ball (ANRY 2021, Banach–Mazur neighborhood). For n = 2 the answer is yes: ANRY (P130) write "the only convex bodies satisfying (as11) in dimension 2 are the ellipses [P, Theorem 5.6]", with [P] = C. M. Petty, "On the geometry of the Minkowski plane", Riv. Mat. Univ. Parma 6 (1955), 269–292. Zawalski (arXiv:2507.11850, §1) writes that the planar affirmative answer claimed by Busemann–Petty "has never been published" to his knowledge and points to Balestro–Martini–Shonoda, Expo. Math. 37 (2019), 347–381, Theorem 6.2, for an independent proof.
   - Zawalski (arXiv:2507.11850) observes that for symmetric planar K at density 1/2, the question "is K an ellipse if its body of buoyancy B_δ(K) is homothetic to K?" is equivalent to Problem 8. The buoyancy question near the disc was studied by V. Shaw (BIRS 26w5574 talk and UBC thesis, 2026). All of this is planar only.
@@ -4756,7 +4756,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 167 catalogu
 - 2026-12-22 (N113, seventh entry): still open in the literature. Solved by this project also for n = 6: every origin-symmetric convex body in ℝ⁶ whose surface area measure has the density C·vol_5(K ∩ θ^⊥)^7 is an ellipsoid (computer-assisted; hostile audit and blind reconstruction VALID, two different proofs; `targets/busemann-petty-8-small-n/AUDIT.md`, Section 9). So Problem 8 is answered for n = 3, 4, 5, 6 and n ≥ n₀; open for 7 ≤ n < n₀, for bodies without symmetries.
 - 2026-12-22, 16:54 PT, credit (N113): the literature status is unchanged (open). Texts of 14 December 2026 by A. Vázquez, public repository https://github.com/aadrianvv/kiwi-math-slopdrop (unrefereed; automated assistance disclosed by the author; not checked by this project; see `catalog/recheck/sweep5_C.md`) are older than our results on the same statements: Problem 8 has a positive answer for all n ≥ n₀ (`busemann-petty-eighth/HIGH.md`, commit 1c738215a, 07:02 PT; ours 22 December); solutions that are invariant under a product of groups O(d_i) of which at most two have d_i < 3 are ellipsoids, n ≥ 3 (`busemann-petty-fifth-two-blocks/EIGHTH.md`, commit 41c167b86, 04:25 PT; ours, for O(p) × O(q), 21 December).
 - 2026-12-28 (13:43 PT): **PARTIALLY SOLVED (preprint): yes for n = 3.** D. Ryabogin, K. Tatarko, V. Yaskin and A. Zvavitch, "Solutions to the sixth and eighth Busemann-Petty problems in ℝ³", arXiv:2612.37716v1 (submitted on 22 December 2026, 10:52 PT; unrefereed; automated assistance disclosed by the authors), Theorem 3: every origin-symmetric convex body in ℝ³ with curvature function C·vol_2(K ∩ θ^⊥)^4 is an ellipsoid. Complete proof read, independently, by two readers, no gap found (`catalog/recheck/deep_check_N113_n3_A.md`, `catalog/recheck/deep_check_N113_N114_B.md`). Our proof for n = 3 (first line of 2026-12-22 above; recorded at 11:12 PT) is different and was found independently. Nothing is claimed there for n ≥ 4. With the results of this project the problem is open for 7 ≤ n < n₀, for bodies without symmetries, as before.
-- Our progress (verified, from `problems.yaml`): N113 — partial; see [sheet](problems/N113-the-eighth-busemann-petty-problem/problem.pdf), `targets/busemann-petty-8-small-n/AUDIT.md`.
+- 2026-12-29 (11:36 PT): **SOLVED (preprint, not refereed): yes for every n ≥ 3.** S. Shao, "Affine entropy and the eighth problem of Busemann and Petty", arXiv:2612.41857v1 (submitted on 24 December 2026, 23:01 PT; computer-assisted for n ≤ 474; automated assistance disclosed by the author), Theorem 1.1: every origin-symmetric convex body in ℝⁿ, n ≥ 3, whose surface area measure has the density C·vol_{n−1}(K ∩ θ^⊥)^{n+1} is an ellipsoid (weak sense, no smoothness, no closeness). Complete proof read, independently, by two readers, together with the statements used from arXiv:2611.41211, 2607.24164 and 2610.07728; all finite computations redone in rigorous arithmetic with own programs and own witnesses (the author's archive is not public); no gap (`catalog/recheck/deep_check_N113_all_n_A.md`, `catalog/recheck/deep_check_N113_all_n_B.md`). It contains the results of this project for n = 3–6 and n ≥ n₀ (22 December) and settles 7 ≤ n < n₀.
 
 ### P131-Q1: Uniqueness of global solutions (one force, one solution) in weak disorder
 - Statement: For ∂_tΦ + ½|∇Φ|² = ½ΔΦ − ξ^ω(x,t) (Z = e^{−Φ} solving the stochastic heat equation) with stationary forcing in weak disorder: is there, for each slope b, almost surely a unique (up to constants) global solution with ⟨∇Φ⟩ = b, attracting all solutions started from b·x + Ψ(x) with Ψ of sublinear growth?
