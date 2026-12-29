@@ -41,4 +41,4 @@ The pair for n = 1 is, up to the base 4 in place of 3, the pair of Lacey, Sawyer
 
 ## Status of N019
 
-Decided by a status panel (`catalog/recheck/panel_10.md`, `panel_11.md`), not by this record.
+Decided by a status panel and not by this record: three fresh readers (`catalog/recheck/panel_10.md`, `panel_11.md`, `panel_12.md`, 29 December 2026, 12:00–12:06 PT) voted 3 of 3 for the green disk, "solved in the sense of the source (an open-ended question)". Their conditions, carried out on 29 December 2026, 12:20 PT: the sheet says that the question is open-ended, that the bumps by averages were known for sparse operators, and that the sufficiency is a corollary of known results; the status rests on the theorems and not on the restatement of this project; the exact condition on θ (Section 7 of `paper/bumps-for-measures`) is marked as checked line by line without a formal blind reconstruction (one was started: `targets/bumps-theta-exact/`); a weaker "natural" condition and a criterion for one operator are not claimed.

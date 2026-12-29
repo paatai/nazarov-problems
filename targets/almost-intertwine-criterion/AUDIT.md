@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT: targets/almost-intertwine-criterion (problem N013)
 
-Status: VERIFIED (29 December 2026, 12:08 PT), as an elementary reformulation of known facts. The status of N013 (partial) does not change.
+Status: VERIFIED (29 December 2026, 12:06 PT), as an elementary reformulation of known facts. The status of N013 (partial) does not change.
 
 | Item | File | md5 | Result |
 |---|---|---|---|
