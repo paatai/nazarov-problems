@@ -35,3 +35,8 @@ reconstruction (targets/cww-constant/AUDIT.md).
 - Build: three runs of pdflatex, no warnings, no undefined references, no overfull or underfull boxes.
 - Status: **FINAL** (version 1 passed two independent paper audits; the new sentences were not read by the auditors). Old and new sentences:
   `REVISIONS.md` and `catalog/recheck/paper_credit_updates_A.md`.
+
+## Version 1.2 (2026-12-29 09:20 PT): note on the solution
+- Current version: **1.2**, 18 pp., `main.tex` md5 b97f7b86744fec0be872114cbff38e83, `main.pdf` md5 5313725b8e79d76b949e5fa8b64cc92e.
+- Added: Section "Note added on 29 December 2026: the value of the constant" (L. Eriksson, working paper of 26 December 2026, determines c; reference [Er26]), the last sentences of the abstract, one sentence in the subsection on open problems, and two remarks in the list of questions (the first is answered by a characterization, the first part of the second is answered yes: c is the supremum of the chain values).
+- Results, proofs, computations and `code/` are those of version 1. The new sentences were not read by the auditors.

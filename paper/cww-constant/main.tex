@@ -37,7 +37,7 @@
 
 \title{On the Gaussian constant of a Bellman function\\ associated with the Chang--Wilson--Wolff theorem}
 \author{Curated by Paata Ivanisvili}
-\date{Version 1.1, December 21, 2026}
+\date{Version 1.2, December 29, 2026}
 
 \begin{document}
 \maketitle
@@ -56,7 +56,7 @@ of $(0,\sqrt3)$; hence $\BB/\Phi$ is strictly increasing on $(-\infty,\sqrt3]$ a
 beyond which $\BB=c\Phi$. \emph{Conditionally} on their computer-assisted identity $\BB=1-\mathcal A^{-1}$ on $[0,1]$,
 we prove $c\le 1.286114748407$, together with $W(x)\le\BB(x)\le W((1-2^{-21})x)$ for all $x$ (with $W=\BB$ on
 $(-\infty,1]$), so that $\BB$ is determined on the whole line to within $3.72\cdot10^{-7}$. The exact value of $c$
-remains open. Numerical lower bounds for $c$ saturate at $1.2861124774$, and we believe that this is $c$ to ten digits.
+is not found here; after this paper was written it was determined by L.~Eriksson~\cite{Er26} (see Section~\ref{sec:note}). Numerical lower bounds for $c$ saturate at $1.2861124774$, and this is $c$ to ten digits.
 The lower bound $W$ suggests that on $(1,\sqrt3)$ the function $\BB$ is assembled from intervals with long-jump
 extremal splittings, joined by cascades of suspension-bridge type.
 \end{abstract}
@@ -126,6 +126,13 @@ bound $c\ge1.26810$ is implicit in~\cite{BD15}, as just explained. Theorems~\ref
 statements about $\BB$, that is, about coefficients that may depend on the past, and they are not contained in these papers.
 (These credits were added in version~1.1; the results and proofs are those of version~1.)
 
+\subsection{Note added on 29 December 2026: the value of the constant}\label{sec:note}
+A working paper of L.~Eriksson~\cite{Er26}, dated 26~December 2026 (not refereed; automated assistance disclosed by the author), determines $c$. Let $Q=\Phi/\sqrt{2\pi}$ and $M(a,b)=(a+b)/\sqrt{4+(b-a)^2}$; put $F_0=Q$ on $[1,\infty)$, $F_{n+1}(a)=\min_{b\ge\sqrt3}\{2F_n(M(a,b))-Q(b)\}$ for $1\le a<\sqrt3$ and
+$F_{n+1}=Q$ on $[\sqrt3,\infty)$. By~\cite[Theorem~1]{Er26}, $0\le F_n-F\le16^{-n}(\sqrt3-a)^5$ for the limit $F$, and $c=1/(2\sqrt{2\pi}\,F(1))=1.286112477438938997772\ldots$; moreover $\BB\le\sqrt{2\pi}\,c\,F$ on $[1,\sqrt3]$, with equality at infinitely many explicit points, and~\cite[Theorem~6]{Er26} gives the exact order
+$(\sqrt3-x)^5$ of $c\,\Phi(x)-\BB(x)$ as $x\uparrow\sqrt3$. The identity $\BB=1-\cA^{-1}$ on $[0,1]$ is not used, so the upper bound for $c$ is unconditional. The proof was checked by two automated readers of this project, independently of each other, and no gap was found. The value agrees with Theorems~\ref{thmA} and~\ref{thmC} and with Section~\ref{sec:numerics}.
+In the notation of Lemma~\ref{lem:chain}, $2^{m-1}D_m$ is the value of $\sqrt{2\pi}\,F_{m-1}$ at $1$ if $y_2,\dots,y_m$ are minimizers; so $c$ is the supremum of the chain values, $c=c_{\mathrm{ch}}$, which answers the first part of the second question in Section~\ref{sec:questions}.
+Open remain a closed form of $c$ and a complete description of $\BB$ on $(1,\sqrt3)$. (This note was added in version~1.2; the results and proofs of this paper are those of version~1.)
+
 \subsection{Results}
 Let $\Psi=\Phi^{-1}\colon(0,\sqrt{2\pi})\to\R$. For a function $B$ on $\R$ we write $V_B=B\circ\Psi$, that is, $B$ in
 the variable $t=\Phi(x)$; by~\cite[\S2.4]{NVV}, $V_\BB$ is concave. Theorem~\ref{thmA} and Proposition~\ref{propB}
@@ -192,7 +199,7 @@ The proof (Section~\ref{sec:upper}) uses the hypothesis only through the $2^{13}
 $\BB(\cA(j2^{-14}))\le1-j2^{-14}$, $0\le j\le2^{13}$. Section~\ref{sec:upper} is not used elsewhere in the paper.
 
 \subsection{Numerical picture and open problems}
-The exact value of $c$, and a description of $\BB$ on $(1,\sqrt3)$, remain open. In Section~\ref{sec:numerics} we
+A closed form of $c$, and a description of $\BB$ on $(1,\sqrt3)$, remain open (see the note in Section~\ref{sec:note}). In Section~\ref{sec:numerics} we
 report, as numerical evidence only, what the lower bound $W_*$ of Theorem~\ref{thmA} suggests. Its extremal splittings
 exhibit a few intervals on which the best splitting $(x_-,x_+)$ of $x$ jumps far (the largest: on $[1.4053,1.4077]$
 one has $x_-=1$ and $x_+\in[2.595,2.648]$), connected by cascades of kinks located, to the accuracy of the
@@ -987,12 +994,12 @@ separate run); an earlier replay took up to $1.5$ times longer.}\label{tab:repla
 
 \section{Open questions}\label{sec:questions}
 \begin{question}
-What is the exact value (a closed form) of $c$? Numerical lower bounds saturate at $1.2861124774$
-(Section~\ref{sec:numerics}), and we believe that this is $c$ to ten digits.
+Is there a closed form of $c$? (An exact characterization is in~\cite{Er26}, see Section~\ref{sec:note}.) Numerical lower bounds saturate at $1.2861124774$
+(Section~\ref{sec:numerics}), and this is $c$ to ten digits.
 \end{question}
 \begin{question}
 Let $c_{\mathrm{ch}}$ be the supremum of the chain values $2^{-m}/D_m$ of Lemma~\ref{lem:chain} over all $m$ and all
-$y_2,\dots,y_m\ge\sqrt3$. Is $c=c_{\mathrm{ch}}$? More generally, is $\BB(\sqrt3)$ attained by finite trees of
+$y_2,\dots,y_m\ge\sqrt3$. Is $c=c_{\mathrm{ch}}$? (Yes, by~\cite[Theorem~1]{Er26}, see Section~\ref{sec:note}.) More generally, is $\BB(\sqrt3)$ attained by finite trees of
 splittings whose leaves lie in $\{1\}\cup[\sqrt3,\infty)$?
 \end{question}
 \begin{question}
@@ -1019,6 +1026,9 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem{CWW} S.-Y. A. Chang, J. M. Wilson, T. H. Wolff, Some weighted norm inequalities concerning the Schr\"odinger
 operators, \emph{Comment.\ Math.\ Helv.} \textbf{60} (1985), no.~2, 217--246.
+
+\bibitem{Er26} L. Eriksson, The sharp Gaussian comparison constant for dyadic martingales with bounded square function, working paper
+ARR-2026-2M2WDV9TGY8A4SVH, version~1, 26~December 2026, 15~pp.\ (not refereed), \url{https://airr.science/papers/ARR-2026-2M2WDV9TGY8A4SVH/}.
 
 \bibitem{Iv} P. Ivanisvili, Short, computer-free proofs of three nonlinear-mean inequalities of Nazarov, Vasyunin and
 Volberg, note dated October~15, 2026, available on the author's web page.
