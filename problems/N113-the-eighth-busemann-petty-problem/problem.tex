@@ -41,12 +41,12 @@
 Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), 107920, DOI
 10.1016/j.aim.2021.107920; arXiv:2101.08384; \S1, Problem~8, p.~1, and the discussion of smoothness on p.~3 of the
 arXiv version \cite{ANRY21}.\\
-\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}): the answer is yes for $n=3$, by a preprint of D.~Ryabogin, K.~Tatarko, V.~Yaskin and A.~Zvavitch \cite{RTYZ26} of 22~December 2026, and for bodies near the ball in every dimension \cite{ANRY21}. For $n=3,4,5,6$ and for all sufficiently large $n$ the problem is solved in the section \emph{Our progress}.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: Problem~8 has a positive answer for $n=3,4,5,6$ and in all sufficiently high
+\textbf{Literature status:} SOLVED (see Section~\ref{sec:prev}): the answer is yes in every dimension $n\ge3$, by a preprint of S.~Shao \cite{Sha26} (submitted on 24~December 2026, 23:01~PT; not refereed; computer-assisted for $n\le474$; automated assistance disclosed by the author). Two automated readers of this project checked the whole proof independently of each other and found no gap. For $n=3$ see also the preprint \cite{RTYZ26} of 22~December 2026, for bodies near the ball \cite{ANRY21}.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- earlier partial results, with other proofs (21 and 22~December 2026): Problem~8 has a positive answer for $n=3,4,5,6$ and in all sufficiently high
 dimensions. There is an absolute constant $n_0$, which is not computed, such that for $n\in\{3,4,5,6\}$ and for every $n\ge n_0$ every origin-symmetric convex body $K\subset\R^n$ that satisfies (2)
 is an ellipsoid; no smoothness and no closeness to an ellipsoid is assumed. (The proofs for $n=4,5,6$ are computer-assisted. For $n=3$ the same result is in the preprint \cite{RTYZ26}, with a different proof; it was submitted twenty minutes before our proof was recorded (22~December 2026, 11:12~PT), and it became public in the evening of that day. For $n\ge n_0$, and for the bodies with symmetries named next, there are earlier proposed proofs by A.~V\'azquez, of 14~December 2026, unrefereed;
 see Section~\ref{sec:prev}.) In every dimension $n\ge3$ every body of revolution satisfying (2) is an
-ellipsoid, and so is every body invariant under $O(p)\times O(q)$, $p+q=n$. An explicit neighbourhood of the ellipsoids contains no other solutions. Open: $7\le n<n_0$, for bodies without such symmetries (see the section \emph{Our progress} below).
+ellipsoid, and so is every body invariant under $O(p)\times O(q)$, $p+q=n$. An explicit neighbourhood of the ellipsoids contains no other solutions. The remaining dimensions $7\le n<n_0$ are settled in \cite{Sha26}, not by us.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -95,10 +95,12 @@ weak sense above) that is sufficiently close to the Euclidean ball in the Banach
 $1/2$, the question whether $K$ must be an ellipse when its body of buoyancy is homothetic to $K$ is equivalent to the
 planar case of Problem~8. He also reports (personal communication from V.~Shaw) that the buoyancy question for every fixed density
 has a positive answer for bodies close to the disc; for all planar convex bodies and every density it is answered in problem N123. All of this concerns $n=2$ only.
+\item \textbf{Every dimension $n\ge3$ is solved.} S.~Shao \cite[Theorem~1.1]{Sha26} (submitted on 24~December 2026, 23:01~PT; preprint, not refereed; automated assistance disclosed by the author): for every $n\ge3$ an origin-symmetric convex body in $\R^n$ that satisfies (2), in the weak sense above, is an ellipsoid. No smoothness and no closeness to an ellipsoid is assumed. Two automated readers of this project read the whole proof independently of each other, repeated all finite computations in rigorous arithmetic with their own programs, and found no gap (29~December 2026; \texttt{catalog/recheck/deep\_check\_N113\_all\_n\_A.md} and \texttt{deep\_check\_N113\_all\_n\_B.md}). For $23\le n\le57$ the text needs numerical witnesses that are in an archive of the author which was not public on that day; both readers found their own witnesses. The proof uses statements from three other preprints of 2026 (C.~Kipp and E.~Milman, arXiv:2611.41211; B.~Letwin, arXiv:2607.24164; K.~Balasubramanian and S.~Kasiviswanathan, arXiv:2610.07728); the readers checked the proofs of these statements, too.\\
+Idea: let $\mathfrak a(D)=\frac12\log\det C_D-\log(|D|/\kappa_n)$, where $C_D$ is $n+2$ times the covariance matrix of the uniform distribution on $D$. This number is invariant under linear maps, and $\mathfrak a(D)\ge0$, with equality only for ellipsoids. By (2), Minkowski's inequality for mixed volumes with the test body $(IK)^\circ$ and an inclusion in a centroid body, $\mathfrak a(IK)$ is at least a multiple of $\mathfrak a(K)$. On the other hand $\mathfrak a(IK)$ is small for all bodies: for $n\ge475$ every origin-symmetric convex body satisfies $\mathfrak a(IK)\le0.70\,\frac{475}n\,\mathfrak a(K)$ \cite[Theorem~1.2]{Sha26} (proof by Gaussian transport and estimates for the odd harmonic components of a vector field), and for $n\le474$ inequalities for the distribution of the sections replace or supplement this bound. The two estimates contradict each other unless $\mathfrak a(K)=0$.
 \item \textbf{Dimension $3$ is solved.} Ryabogin, Tatarko, Yaskin and Zvavitch \cite[Theorem~3]{RTYZ26} (submitted on 22~December 2026, 10:52~PT; preprint, not refereed; automated assistance disclosed by the authors): every origin-symmetric convex body in $\R^3$ that satisfies (2) is an ellipsoid. No computer is used. Two automated readers of this project checked the proof independently of each other and found no gap (28~December 2026; \texttt{catalog/recheck/deep\_check\_N113\_n3\_A.md} and \texttt{deep\_check\_N113\_N114\_B.md}).
 Idea: let $K$ be in isotropic position, $\rho=\rho_K$, $H=3|K|/S(K)$, where $S(K)$ is the surface area. Since $\int(h_K-H)\,dS_K=0$ and $\rho\le h_K$, equation (2) gives $\int_{S^2}(\rho-H)\,\mathcal R[\rho^2]^4d\sigma\le0$. The isotropic position gives $\sqrt{3/5}\le\rho/c\le\sqrt2$ with a constant $c$, and $\rho^5$ has no harmonic component of degree~$2$.
 With these bounds, the gradient term in the surface area and the multipliers of $\mathcal R$, the integral is shown to be positive unless $\rho$ is constant. Our proof for $n=3$ is different and was found independently, see \emph{Our progress}.
-\item \textbf{No global result for $n\ge4$ in journals or on arXiv, as far as we know.} According to the openness check, none of the six works of 2023--2026 found
+\item \textbf{Before 24~December 2026: no global result for $n\ge4$ in journals or on arXiv, as far as we know.} According to the openness check, none of the six works of 2023--2026 found
 by a full-text search (among them Yaskin \cite{Yas24}, Reuter \cite{Reu24} and Milman--Shabelman--Yehudayoff
 \cite{MSY25}) claims global progress. New searches on 22 and 28~December 2026 found none either, apart from \cite{RTYZ26} and the texts named next.
 \item \textbf{Proposed proofs of 14~December 2026.} The following texts of A.~V\'azquez \cite{Vaz26} are older than our results on the same statements (public repository; unrefereed; automated assistance
@@ -109,8 +111,8 @@ disclosed by the author; not checked by this project; the times are those of the
 \item[(b)] For every $n\ge3$, a body that satisfies (2) and is invariant, in suitable linear coordinates, under a product of groups $O(d_i)$, $\sum d_i=n$, of which at most two have $d_i<3$, is an ellipsoid:
 \texttt{busemann-petty-fifth-two-blocks/EIGHTH.md}, commit \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/41c167b863f60c202e6ef7c2ef9843332005bff9/research/busemann-petty-fifth-two-blocks/EIGHTH.md}{41c167b86}, 04:25~PT. This contains item (i) of \emph{Our progress}, which is of 21~December.
 \end{itemize}
-\item \textbf{Best known in the literature:} ellipsoids are the only solutions near the ball \cite{ANRY21}; the cases $n=2$ and $n=3$ are solved.
-\item \textbf{Most recent confirmation of openness:} C.~Reuter \cite[\S1]{Reu24}: ``In the class of convex bodies, proving
+\item \textbf{Best known in the literature:} the problem is solved in every dimension $n\ge2$ (\cite{Sha26} for $n\ge3$).
+\item \textbf{Last confirmation of openness before these preprints:} C.~Reuter \cite[\S1]{Reu24}: ``In the class of convex bodies, proving
 properties for operators globally is challenging. The local study of such operators on convex bodies appears to be a more
 approachable initial step. [\ldots] In [1], a local affirmative answer was obtained for the Busemann-Petty problems 5 and
 8, by studying the local fixed points of the polar-intersection body operator.'' ([1] $=$ \cite{ANRY21}.) Martini, Mustafaev and
@@ -118,7 +120,7 @@ Zarbaliev \cite[\S1]{MMZ25} (2025) write that of the ten problems of \cite{BP56}
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction); partial result. Equation (2) is understood in the weak sense of the precise restatement. We write
+verified (passed hostile audit and blind reconstruction); partial results, all of 21 and 22~December 2026, before the preprint \cite{Sha26}, which contains the answer for every $n\ge3$ with a different proof. Equation (2) is understood in the weak sense of the precise restatement. We write
 $A_K(\theta)=\mathrm{vol}_{n-1}(K\cap\theta^\perp)$ and $|\cdot|$ for the volume in $\R^n$. $K^\circ$ is the polar body of $K$, and $IK$ is the intersection body, i.e.\ $\rho_{IK}=A_K$.
 
 \subsection*{Dimensions three to six: a complete answer}
@@ -637,9 +639,9 @@ $dS_K=c\,h_K^{-n-1}d\sigma$ the case of bodies of revolution is due to Petty \ci
 see problems N112 and N108.
 
 \smallskip
-\noindent\emph{Still open:} the problem for $7\le n<n_0$, for bodies without the symmetries in (i) (if the proposed proof (b) in Section~\ref{sec:prev} is right, also without those named there) and outside the neighbourhood in (iii); no value of $n_0$ is known. As (4), (B), (E) and (G) hold in every dimension,
-it is enough to prove, for a given $n$ and for all origin-symmetric convex bodies in isotropic position that are not balls, a strict inequality in the opposite direction: that of (3), (A), (F) or the one opposite to (G). For
-$7\le n<n_0$ we do not know whether this is true; numerical tests (for the analogue of (A) with $n=7$, for (G) with $n=7,8$) agree with it. The proofs of Theorems~2, 4 and~5 use that in isotropic position
+\noindent\emph{What these results leave open:} the problem for $7\le n<n_0$, for bodies without the symmetries in (i) (if the proposed proof (b) in Section~\ref{sec:prev} is right, also without those named there) and outside the neighbourhood in (iii). This range is settled in \cite{Sha26}.
+As (4), (B), (E) and (G) hold in every dimension, one can ask whether for all origin-symmetric convex bodies in isotropic position that are not balls a strict inequality in the opposite direction holds (that of (3), (A), (F) or the one opposite to (G)). For
+$n\ge7$ we do not know whether this is true; numerical tests (for the analogue of (A) with $n=7$, for (G) with $n=7,8$) agree with it. The proofs of Theorems~2, 4 and~5 use that in isotropic position
 $\max\rho_K/\min\rho_K\le\sqrt{(n+1)(n+2)/6}$. This number is $\sqrt{10/3}$, $\sqrt5$, $\sqrt7$ and $\sqrt{28/3}$ for $n=3,4,5,6$, and it grows with $n$; in numerical experiments the argument for $n=6$, as it stands, was not
 sufficient for $n=7$.
 
@@ -682,6 +684,7 @@ operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s0022
 \bibitem[RTYZ26]{RTYZ26} D.~Ryabogin, K.~Tatarko, V.~Yaskin, A.~Zvavitch, \emph{Solutions to the sixth and eighth Busemann--Petty problems in $\mathbb R^3$}, arXiv:2612.37716v1 (22~December 2026), preprint; automated assistance disclosed by the authors.
 \bibitem[Sch14]{Sch14} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd ed., Encyclopedia Math. Appl.
 \textbf{151}, Cambridge Univ. Press, Cambridge, 2014.
+\bibitem[Sha26]{Sha26} S.~Shao, \emph{Affine entropy and the eighth problem of Busemann and Petty}, arXiv:2612.41857v1 (submitted on 24~December 2026, 23:01~PT; dated 25~December), Theorems~1.1 and~1.2, \url{https://arxiv.org/abs/2612.41857}. Not refereed.
 \bibitem[V\'az26]{Vaz26} {\raggedright A.~V\'azquez, public repository, \url{https://github.com/aadrianvv/kiwi-math-slopdrop}, texts of 14~December 2026 in the folders \texttt{busemann-petty-eighth} and
 \texttt{busemann-petty-fifth-two-blocks}; on the main branch \texttt{projects/busemann-petty-section-rigidity} (\texttt{EIGHTH.md}, \texttt{EIGHTH-BLOCKS.md}).\par}
 \bibitem[Yas24]{Yas24} V.~Yaskin, \emph{On a generalization of Busemann's intersection inequality}, J. Funct. Anal.
