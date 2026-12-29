@@ -1,0 +1,11 @@
+# Curated by Paata Ivanisvili
+K=2  ||R u_K||^2_{L^2(v_K)} =   1.8661   largest P_Q P_Q found = 0.1683
+K=3  ||R u_K||^2_{L^2(v_K)} =   4.0486   largest P_Q P_Q found = 0.2388
+K=4  ||R u_K||^2_{L^2(v_K)} =   6.9180   largest P_Q P_Q found = 0.3026
+K=5  ||R u_K||^2_{L^2(v_K)} =  10.2509   largest P_Q P_Q found = 0.3590
+K=6  ||R u_K||^2_{L^2(v_K)} =  13.8710   largest P_Q P_Q found = 0.4349
+K=7  ||R u_K||^2_{L^2(v_K)} =  17.6613   largest P_Q P_Q found = 0.4949
+
+real	0m42.779s
+user	0m15.672s
+sys	0m0.094s

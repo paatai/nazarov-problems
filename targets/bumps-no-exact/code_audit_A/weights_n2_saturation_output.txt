@@ -1,0 +1,10 @@
+# Curated by Paata Ivanisvili
+K= 4  largest value 0.2946 at generation k=2, side 2^-4
+K= 6  largest value 0.3690 at generation k=6, side 2^-4
+K= 8  largest value 0.4983 at generation k=8, side 2^-5
+K=10  largest value 0.5374 at generation k=8, side 2^-5
+K=12  largest value 0.5470 at generation k=8, side 2^-5
+
+real	0m34.810s
+user	0m10.928s
+sys	0m0.119s

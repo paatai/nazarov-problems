@@ -33,8 +33,10 @@ arbitrary measures $\mu$, $\nu$, all operators $T_\mu\colon L^2(\mu)\to L^2(\nu)
 $\sup_Q\langle\mu\rangle_Q\langle\nu\rangle_Q\bigl(1+|\log\langle\mu\rangle_Q|+|\log\langle\nu\rangle_Q|\bigr)^{1+\varepsilon}<\infty$, where
 $\langle\mu\rangle_Q=\mu(Q)/|Q|$; this fails for $\varepsilon=0$. A second condition of this kind contains the Orlicz bump condition of the source.
 Among the nondecreasing functions $\theta\ge1$ of the larger one of the two averages, exactly those with $\int_1^\infty\frac{dt}{t\,\theta(t)}<\infty$ can be used as a bump.
-\emph{Missing:} we do not know whether there is a bump, computed from one measure on one cube, for which the resulting condition is not only sufficient but also necessary for the boundedness of all
-$T_\mu$; see \emph{What is missing} at the end of Section~\ref{sec:our}.
+\emph{Limits:} no condition of the form $\sup_Q\beta_Q(\mu)\gamma_Q(\nu)<\infty$, where $\beta_Q(\mu)\ge\langle\mu\rangle_Q$ is computed from $\mu$ alone and $\gamma_Q(\nu)\ge\langle\nu\rangle_Q$ from $\nu$ alone, is
+necessary and sufficient for the boundedness of all $T_\mu$; this is so already for weights, and one pair of measures defeats all these conditions at once. If all $T_\mu$ are bounded, then
+$\langle\mu\rangle_Q\langle\nu\rangle_Q$ tends to $0$ at almost every point of the singular parts of $\mu$ and $\nu$.
+\emph{Missing:} a definition of the bump for singular measures that the source has in mind; see \emph{What is missing} at the end of Section~\ref{sec:our}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -71,7 +73,7 @@ $\alpha_I\,\mu(I)\nu(I)=\mu_I^{1/p}\nu_I^{1/p'}$ for all $I$. (The sufficiency i
 \end{itemize}
 
 \section{Our progress}\label{sec:our}
-verified (passed hostile audit and blind reconstruction) --- partial: sufficient conditions for arbitrary measures, and the exact condition for functions of the larger average. The question of the source is open-ended.
+verified (passed hostile audit and blind reconstruction) --- partial: sufficient conditions for arbitrary measures, the exact condition for functions of the larger average, and the limits of all conditions of this kind. The question of the source is open-ended.
 
 \smallskip\noindent\textbf{What is settled.} The two conditions below have the properties asked for in the
 restatement: they are defined for arbitrary measures, they are stronger than the $A_2$ condition and sufficient for all Calder\'on--Zygmund
@@ -185,29 +187,95 @@ densities, contained in Lerner's refinement \cite[Theorem~4.1]{Le22} of that the
 the two numbers, in \cite[\S\S3, 5]{Le22}. In Step~3 we use the theorem of Liaw and Treil to which the source refers in the paragraph before the question. New as far as we can tell are only the statements for $T_\mu$ and measures with a singular part, the minimum of
 the two numbers, and part~(c); by the standards of the subject this is a corollary of the papers quoted. The statements of the supplement are new as far as we can tell.
 
+\smallskip\noindent\textbf{The limits of one-cube conditions.} The conditions above are sufficient, but not necessary. The next theorem answers three questions about them. Can a condition of this form be
+necessary and sufficient? No, already for weights. Must it exclude the pairs for which $\langle\mu\rangle_Q\langle\nu\rangle_Q$ does not tend to $0$ at the singular parts? Yes, all of them. Can a bump for
+singular measures be as good as the Orlicz norms are for bounded densities, that is, comparable to the average, or finite and invariant under dilations? No.
+
+Let $\mathcal B$ be the set of all pairs $(\mu,\nu)$ of locally finite measures without common atoms for which $T_\mu$ is bounded for every Calder\'on--Zygmund operator $T$. A \emph{bump} is now any rule $\beta$
+that assigns to every cube $Q$ and every $\sigma$ with $\sigma(Q)>0$ a number $\beta_Q(\sigma)\in[\langle\sigma\rangle_Q,\infty]$; nothing else is assumed. For two bumps let $[\mu,\nu]_{\beta,\gamma}$ be the supremum of
+$\beta_Q(\mu)\gamma_Q(\nu)$ over the cubes with $\mu(Q)\nu(Q)>0$. The pair $(\beta,\gamma)$ is \emph{necessary} if $[\mu,\nu]_{\beta,\gamma}<\infty$ for all $(\mu,\nu)\in\mathcal B$, and \emph{sufficient} if
+$[\mu,\nu]_{\beta,\gamma}<\infty$ implies $(\mu,\nu)\in\mathcal B$. Let $M\sigma(x)=\sup_{Q\ni x}\langle\sigma\rangle_Q$. For $\lambda>0$, $b\in\R^n$ let $\sigma^{\lambda,b}$ be the image of $\sigma$ under $x\mapsto\lambda x+b$.
+
+\begin{theorem*}
+\emph{(e)} There is one pair $(\mu^\circ,\nu^\circ)$ of finite measures without common atoms such that the Riesz transform with the kernel $(x_n-y_n)|x-y|^{-n-1}$ \textup{(}for $n=1$ the Hilbert transform\textup{)} is
+unbounded from $L^2(\mu^\circ)$ to $L^2(\nu^\circ)$, but $[\mu^\circ,\nu^\circ]_{\beta,\gamma}<\infty$ for every necessary pair $(\beta,\gamma)$. So no pair of bumps is both necessary and sufficient, and no family of such
+conditions, all of them required, characterizes $\mathcal B$. The same is true for weights: there are integrable functions $w,v\ge0$ with bounded support such that this Riesz transform is unbounded from $L^2(w\,dx)$ to
+$L^2(v\,dx)$, but $[w\,dx,v\,dx]_{\beta,\gamma}<\infty$ for every pair of bumps, defined for absolutely continuous measures, that is finite on all pairs of absolutely continuous measures in $\mathcal B$.
+
+\emph{(f)} If $(\mu,\nu)\in\mathcal B$, then $\langle\mu\rangle_Q\langle\nu\rangle_Q\to0$ as $\ell(Q)\to0$, $Q\ni x$, for $\mu_{\rm sing}$-almost every $x$ and for $\nu_{\rm sing}$-almost every $x$.
+
+\emph{(g)} Let $(\beta,\gamma)$ be sufficient, and suppose that $\gamma_Q(u\,dx)\le C\sup_Qu$ for all $Q$ and all locally bounded $u\ge0$ with $\int_Qu\,dx>0$ \textup{(}up to constant factors, the Orlicz norms and the numbers
+$\langle\sigma\rangle_Q\Lambda_Q(\sigma)$ are bumps with this property\textup{)}. If $\mu_{\rm sing}\ne0$ and $M\mu\not\equiv\infty$, then $\beta_Q(\mu)/\langle\mu\rangle_Q$ is unbounded. If, moreover,
+$\beta_{\lambda Q+b}(\sigma^{\lambda,b})=\lambda^{-n}\beta_Q(\sigma)$ for all $\lambda$, $b$, and $\beta_Q(\sigma)\le C\beta_{Q'}(\sigma)$ whenever $Q\subset Q'$ and $\ell(Q')\le2\ell(Q)$, then $\beta_Q(\delta_a)=\infty$ for every
+cube $Q$ and every interior point $a$ of $Q$.
+\end{theorem*}
+
+\noindent\emph{Proof.} Let $c_Q$ be the center of $Q$ and $P_Q(\sigma)=|Q|\int(\ell(Q)+|x-c_Q|)^{-2n}\,d\sigma(x)$.
+
+\emph{Step 1 (a bound for all necessary bumps).} \emph{Let $\sigma\ne0$ have the support $F$, and suppose that, for some $\kappa>0$, every cube $Q$ with $\sigma(Q)>0$ contains a point $a$ with
+$\operatorname{dist}(a,F)\ge\kappa\ell(Q)$. Then for every necessary pair $(\beta,\gamma)$ there is $C_1$ with $\beta_Q(\sigma)\le C_1P_Q(\sigma)$ and $\gamma_Q(\sigma)\le C_1P_Q(\sigma)$ for all these cubes.} Otherwise
+(for $\beta$) there are cubes $Q_j$ with $\sigma(Q_j)>0$ and $\beta_{Q_j}(\sigma)>j^3P_{Q_j}(\sigma)$, $j\ge1$. Let $a_j\in Q_j$ be as in the hypothesis, $t_j=|Q_j|/(j^2P_{Q_j}(\sigma))$ and $\tau=\sum_jt_j\delta_{a_j}$. If $|a_j|\le R$, then
+$\ell(Q_j)$ is bounded, because $\kappa\ell(Q_j)\le\operatorname{dist}(a_j,F)$; so $P_{Q_j}(\sigma)/|Q_j|\ge c(R)>0$ and $t_j\le j^{-2}/c(R)$, and $\tau$ is locally finite. For $y\in F$ we have $|a_j-y|\ge c\kappa(\ell(Q_j)+|y-c_{Q_j}|)$. Hence
+$\iint|x-y|^{-2n}d\sigma(y)d\tau(x)\le C\sum_jt_jP_{Q_j}(\sigma)/|Q_j|=C\sum_jj^{-2}$. So all $T_\sigma\colon L^2(\sigma)\to L^2(\tau)$ and all $T_\tau\colon L^2(\tau)\to L^2(\sigma)$ are of Hilbert--Schmidt type, and
+$(\sigma,\tau)$ and $(\tau,\sigma)$ are in $\mathcal B$. But $\gamma_{Q_j}(\tau)\ge t_j/|Q_j|$, so $\beta_{Q_j}(\sigma)\gamma_{Q_j}(\tau)\ge j$ for all $j$. This is a contradiction. For $\gamma$ use $(\tau,\sigma)$.
+
+\emph{Step 2 (the pair in} (e)\emph{).} Let $n\ge2$, $E=[0,1]^{n-1}\times\{0\}$, let $\mu^\circ$ be the $(n-1)$-dimensional Lebesgue measure on $E$, and $\nu^\circ=\sum_{k\ge1}\sum_I2^{-k(n+1)}\delta_{z_I}$, $z_I=(c_I,2^{-k})$, where $I$ runs through the
+dyadic cubes of side $2^{-k}$ in $[0,1)^{n-1}$ and $c_I$ is the center of $I$. The hypothesis of Step~1 holds for both measures, because it holds with $F=E\cup\{z_I\}$: for a cube $Q=Q'\times[h,h+\ell)$ with $h<-\ell/4$ take $a=(c_{Q'},h)$;
+otherwise the upper half of $Q$ has distance at least $\ell/4$ from $E$ and contains at most $2\cdot5^{n-1}$ of the points $z_I$. We have $\mu^\circ(B(x,\rho))\le C\rho^{n-1}$, and $\nu^\circ(B(x,\rho))\le C\rho^{n+1}$ if
+$\rho\ge\frac12\operatorname{dist}(x,E)$. With $d=\max\{\ell(Q),\operatorname{dist}(c_Q,E)\}$ a summation over dyadic annuli gives $P_Q(\mu^\circ)\le C\ell(Q)^nd^{-n-1}$ and $P_Q(\nu^\circ)\le C\ell(Q)^{-n}d^{n+1}$. By Step~1,
+$[\mu^\circ,\nu^\circ]_{\beta,\gamma}\le C_1^2\sup_QP_Q(\mu^\circ)P_Q(\nu^\circ)<\infty$ for every necessary pair. On the other hand, $\int(x_n-y_n)|x-y|^{-n-1}d\mu^\circ(y)\ge c2^k$ for $x=z_I$, $\ell(I)=2^{-k}$, and
+$\sum_{\ell(I)=2^{-k}}2^{-k(n+1)}4^k=1$ for every $k$; so the truncations are not uniformly bounded on the function $1$. For $n=1$ let $\mu^\circ$ be the natural measure of the Cantor set of the numbers in $[0,1]$ with base-$4$
+digits $0$ and $3$, and $\nu^\circ=\sum_{k\ge0}\sum_I8^{-k}\delta_{z_I}$, where $I=[a,a+4^{-k}]$ runs through the $2^k$ intervals of the $k$-th step and $z_I$ is one of the two points $a+(2\pm\frac12)4^{-k-1}$ in the gap of $I$, chosen
+such that $|\int(z_I-t)^{-1}d\mu^\circ(t)|\ge2^k/8$; the proof is the same, with the exponents $\frac12$ and $\frac32$ in place of $n-1$ and $n+1$. If a family of conditions characterized $\mathcal B$, then each of them would be necessary,
+so $(\mu^\circ,\nu^\circ)$ would satisfy all of them and would belong to $\mathcal B$. For weights one takes, on the $x_n$-axis and in the gap of every interval of the $k$-th step of this Cantor set, two atoms of the first measure with the mass
+$2^{-k}/((k+1)(k+2))$ and two atoms of the second one with the mass $(k+1)2^k4^{-2nk}$, and spreads every atom over a small cube; the first potential is then at least $c4^{nk}2^{-k}/(k+1)$ on one of the two cubes of the second measure. The complete proof
+is in Section~7 of \texttt{targets/bumps-no-exact/blind\_reconstruction\_A.md}.
+
+\emph{Step 3} (f). By symmetry it is enough to treat $\mu_{\rm sing}$, and every cube lies in a cube of comparable size of one of finitely many dyadic lattices. If $\mu$ and $\nu$ have no common atoms and all $T_\mu$ are bounded, then
+\begin{equation}\label{eq:nec}
+\sum_{Q\in S,\,Q\subset R}\langle\mu\rangle_Q\langle\nu\rangle_Q\,\mu(Q)\le C\mu(R),\qquad\sum_{Q\in S,\,Q\subset R}\langle\mu\rangle_Q\langle\nu\rangle_Q\,\nu(Q)\le C\nu(R)
+\end{equation}
+for all sparse families $S$ and all $R\in S$ (paper, Section~8). If (f) is false, there are a lattice, $\eta>0$ and a bounded set $Y$ with $|Y|=0$, $\mu(Y)>0$, such that every $x\in Y$ lies in
+arbitrarily small cubes $P$ of the lattice with $\langle\mu\rangle_P\langle\nu\rangle_P\ge\eta$, and $\langle\mu\rangle_P\to\infty$ as $P$ shrinks to $x$. Take a cube $R$ with $\mu(Y\cap R)>0$, then the maximal cubes $P\subsetneq R$ of this kind with
+$\langle\mu\rangle_P\ge2\langle\mu\rangle_R$, and continue in the same way inside each of them. Each generation covers $Y\cap R$, and the cubes of one generation inside a cube $Q$ of the preceding one cover at most half of $Q$; so the cubes form a sparse family, and
+after $K$ generations the first sum in \eqref{eq:nec} is at least $K\eta\mu(Y\cap R)$. For large $K$ this contradicts \eqref{eq:nec}.
+
+\emph{Step 4} (g). Let $v=1/M\mu$. This function is locally bounded, positive almost everywhere, and $\sup_Qv\le1/\langle\mu\rangle_Q$. For $\mu_{\rm sing}$-almost every $x$ there are cubes $Q\ni x$ that shrink to $x$ with
+$M\mu\le C\langle\mu\rangle_Q$ on at least one half of $Q$: take cubes $Q$ with center $x$ whose average is at least half of the supremum of the averages over all larger cubes with this center, and use the weak type inequality for $M$. So
+$\langle\mu\rangle_Q\langle v\,dx\rangle_Q\ge c>0$ for these cubes, and $(\mu,v\,dx)\notin\mathcal B$ by (f). If $\beta_Q(\mu)\le B\inf_QM\mu$ for all $Q$, then $\beta_Q(\mu)\gamma_Q(v\,dx)\le BC$, because $\sup_Qv=1/\inf_QM\mu$; so
+$(\mu,v\,dx)\in\mathcal B$ by sufficiency, a contradiction. So $\beta_Q(\mu)/\inf_QM\mu$ is unbounded, which is more than the first assertion. If $\beta_Q(\delta_a)<\infty$ for some $Q$ and some interior point $a$ of $Q$, then invariance and
+monotonicity give $\beta_P(\delta_a)\le C'\langle\delta_a\rangle_P$ for all cubes $P\ni a$, against the first assertion for $\mu=\delta_a$. \hfill$\square$
+
+\smallskip\noindent\emph{Remarks.} (1) By the statement on families in (e), also conditions with nondecreasing functions $\Phi(\beta_Q(\mu),\gamma_Q(\nu))\ge\beta_Q(\mu)\gamma_Q(\nu)$ of two bumps, and suprema of such conditions, are not exact. Nothing is said about
+conditions in which the number for a cube depends on $\mu$ and $\nu$ jointly, or which allow alternatives in each cube. In (e) the set $\mathcal B$ can be replaced by the set of the pairs for which $T_\mu$ is bounded for all $T$ in a given set of operators that contains the
+Riesz transform in (e). (2) If $(\mu,\nu)\in\mathcal B$ and $\mu,\nu\ne0$, then $\sup_QP_Q(\mu)P_Q(\nu)<\infty$. So Step~1 is sharp: on measures as in Step~1 the Poisson average $P_Q$ is the largest necessary bump, up to constants. (3) The Orlicz norms are homogeneous, that is,
+$\beta_Q(t\sigma)=t\beta_Q(\sigma)$, and invariant under dilations as in (g). The bump $\langle\sigma\rangle_Q\psi(\langle\sigma\rangle_Q)$ has neither of these properties. The first one can be restored: with $\psi_0(\ell(Q))$ in place of
+$\psi(\langle\sigma\rangle_Q)$ in $\Lambda_Q$, where $\psi_0\ge1$ and $\sum_{k\in\Z}1/\psi_0(2^k)<\infty$, statements (a) and (b) above remain true, and the bump is homogeneous and finite for all measures; but it is not invariant under dilations. By (g) the second property cannot
+be restored, under the hypotheses made there, for a bump that is finite for point masses.
+
+\smallskip\noindent\emph{Credits for} (e)--(g). For $n=1$ the pair in (e) is, with base $4$ in place of $3$ and another choice of the points, a pair of Lacey, Sawyer and Uriarte-Tuero \cite[\S10]{LSU} (see also \cite[\S9]{Lprimer}): for it the $A_2$ condition with two Poisson averages holds, but the
+Hilbert transform is unbounded. That the condition with two Poisson averages is not sufficient for the Hilbert transform is due to Nazarov (1997; see \cite[Theorem~2.1]{NiT}). New as far as we can tell is that one pair defeats every condition of this form, together with (f) and (g). Related facts for
+weights: the inequality $\|Tf\|_{L^2(w)}\le C\|f\|_{L^2(Mw)}$ fails (P\'erez \cite{Pe94}); there is a pair of weights with the two-weight inequality for the maximal operator for which no Banach function space, even chosen after the pair, gives a bump condition of the known sufficient
+type (Slav\'ikov\'a \cite[Theorem~1.2]{Sla}).
+
 \smallskip\noindent\textbf{What is missing.} \emph{(1) A definition.} The source does not say which properties a bump for singular measures should have. Our restatement has an answer, but it is not demanding. If
 $\psi(\langle\sigma\rangle_Q)$ in $\Lambda_Q$ is replaced by $\psi_0(\ell(Q))$, where $\ell(Q)$ is the side length of $Q$ and $\sum_k1/\psi_0(2^k)<\infty$, then \eqref{eq:bump} still has all the properties asked for, and for singular measures this is trivial (sum over the
 scales). So the answer to the restatement does not settle the question of the source.
 
-\emph{(2) The exact missing statement.} The conditions above are sufficient, but not necessary. If $\mu$ and $\nu$ have no common atoms and all $T_\mu$ are bounded, then
-\begin{equation}\label{eq:nec}
-\sum_{Q\in S,\,Q\subset R}\langle\mu\rangle_Q\langle\nu\rangle_Q\,\mu(Q)\le C\mu(R),\qquad\sum_{Q\in S,\,Q\subset R}\langle\mu\rangle_Q\langle\nu\rangle_Q\,\nu(Q)\le C\nu(R)
-\end{equation}
-for all sparse families $S$ and all $R\in S$ (paper, Section~8). Between \eqref{eq:nec} and the condition of the supplement there is a gap. \emph{Is there a bump $\beta_Q(\sigma)\ge\langle\sigma\rangle_Q$, computed from one measure $\sigma$ on one cube $Q$, such that
-$\sup_Q\beta_Q(\mu)\beta_Q(\nu)<\infty$ is sufficient and necessary for the boundedness of all $T_\mu$?} We know neither such a bump nor a proof that there is none. We also do not know whether there is a natural condition that involves one cube at a time and is weaker
-than those above. (Treil and Volberg \cite[\S1]{TV} write that it would be extremely interesting to find a sufficient condition that is also necessary.) Testing conditions are necessary and sufficient: for all $T_\mu$ at once see the paper, Section~8 (measures without common atoms), for the vector of the
-Riesz transforms see problem N017.
+\emph{(2) Between the conditions.} By (e) an exact condition with two numbers, each computed from one measure on one cube, does not exist, so a sufficient condition of this form can be optimal only in a smaller class; for functions of the averages see the supplement above. We
+do not know whether there is a natural condition that involves one cube at a time and is weaker than those above. Testing conditions are necessary and sufficient: for all $T_\mu$ at once see the paper, Section~8 (measures without common atoms), for the vector of the
+Riesz transforms see problem N017. (Treil and Volberg \cite[\S1]{TV} write that it would be extremely interesting to find a sufficient condition that is also necessary.)
 
-\emph{(3) Critical pairs.} Both conditions of the theorem, and the condition of the supplement for $p=2$, fail for every pair for which $\langle\mu\rangle_Q\langle\nu\rangle_Q$ does not tend to $0$ along the cubes that shrink to the points of a singular part. An example is the
-pair of the Cantor measure and point masses in its gaps in \cite[\S10]{LSU}, for which the Hilbert transform is bounded if the points are chosen in a suitable way. This pair does not show that the conditions are too strong, because not all Calder\'on--Zygmund operators are bounded for it (paper,
-Section~8). A sufficient condition that covers it must be a condition for one operator and must use the cancellation of its kernel: if the point masses are moved inside the gaps in a suitable way, the averages stay comparable, but the Hilbert transform is unbounded \cite[\S10]{LSU}.
+\emph{(3) One operator.} By (f) every condition that is sufficient for all $T_\mu$ excludes the pairs for which $\langle\mu\rangle_Q\langle\nu\rangle_Q$ does not tend to $0$ along the cubes that shrink to the points of a singular part. An example is the
+pair of the Cantor measure and point masses in its gaps in \cite[\S10]{LSU}, for which the Hilbert transform is bounded if the points are chosen in a suitable way. A sufficient condition that covers this pair must be a condition for one operator and must use the cancellation of its
+kernel: if the point masses are moved inside the gaps in a suitable way, the averages stay comparable, but the Hilbert transform is unbounded \cite[\S10]{LSU}.
 
 \smallskip\noindent Paper: Curated by Paata Ivanisvili, \emph{Bump conditions for arbitrary measures in the two-weight problem} (\texttt{paper/bumps-for-measures/main.pdf}, 18~pp.; paper final, passed two independent paper audits).
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-\smallskip\noindent Audit records: \texttt{targets/bumps-for-measures/AUDIT.md}.
+\smallskip\noindent Audit records: \texttt{targets/bumps-for-measures/AUDIT.md}; for (e)--(g) and the remarks after them \texttt{targets/bumps-no-exact/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NRTV13} F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406.
@@ -227,6 +295,10 @@ All checks of this project mentioned on this sheet were made by automated reader
 \bibitem{Pe} C.~P\'erez, \emph{On sufficient conditions for the boundedness of the Hardy--Littlewood maximal operator between weighted $L^p$-spaces with different weights}, Proc.\ London Math.\ Soc.\ (3) \textbf{71} (1995), 135--157; DOI 10.1112/plms/s3-71.1.135.
 \bibitem{HHL} T.~S. H\"anninen, T.~P. Hyt\"onen and K.~Li, \emph{Two-weight $L^p$-$L^q$ bounds for positive dyadic operators: unified approach to $p\le q$ and $p>q$}, Potential Anal.\ \textbf{45} (2016), 579--608; DOI 10.1007/s11118-016-9559-9; arXiv:1412.2593.
 \bibitem{LSU} M.~T. Lacey, E.~T. Sawyer and I.~Uriarte-Tuero, \emph{A two weight inequality for the Hilbert transform assuming an energy hypothesis}, J. Funct.\ Anal.\ \textbf{263} (2012), 305--363; DOI 10.1016/j.jfa.2012.04.019; arXiv:1001.4043.
+\bibitem{Lprimer} M.~T. Lacey, \emph{The two weight inequality for the Hilbert transform: a primer}, arXiv:1304.5004 (2013).
+\bibitem{NiT} N.~Nikolski and S.~Treil, \emph{Linear resolvent growth of rank one perturbation of a unitary operator does not imply its similarity to a normal operator}, J. Anal.\ Math.\ \textbf{87} (2002), 415--431; DOI 10.1007/BF02868483.
+\bibitem{Pe94} C.~P\'erez, \emph{Weighted norm inequalities for singular integral operators}, J. London Math.\ Soc.\ (2) \textbf{49} (1994), 296--308; DOI 10.1112/jlms/49.2.296.
+\bibitem{Sla} L.~Slav\'ikov\'a, \emph{On the necessity of bump conditions for the two-weighted maximal inequality}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{145} (2017), 109--118; DOI 10.1090/proc/13355; arXiv:1509.08958.
 \bibitem{Tk} A.~Tkachman, \emph{Necessary and sufficient condition for boundness of positive dyadic operator}, question 496561 on \url{https://mathoverflow.net/q/496561}, June 2025.
 \end{thebibliography}
 \end{document}

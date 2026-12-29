@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+Claims (N019): Theorem 1 (no family of one-cube bump conditions characterizes the pairs of measures for which all T_mu are bounded; one universal pair), Theorem 2 (A_2 products vanish at singular points), Theorem 3 (every sufficient bump that extends the Orlicz bumps exceeds the averages by an unbounded factor on every singular measure; homogeneous invariant bumps are infinite on point masses and Cantor measures), Proposition 4 (functions of the larger average are not necessary).
+constructor_A.md ready: Tue Dec 29 09:27:31 AM PST 2026; md5 a89bec3d3ec9a8067f39759af63f693c

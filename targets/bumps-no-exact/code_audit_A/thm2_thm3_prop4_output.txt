@@ -1,0 +1,48 @@
+# Curated by Paata Ivanisvili
+(1) K, norm of H (atoms at the zeros of H mu), norm of H (atoms of the target), norm^2 of the sparse form / (K+1), A_2 product at I
+  K=1  3.0466  4.7995  1.6250  1.250
+  K=2  3.1216  5.3345  2.1042  1.312
+  K=3  3.1661  5.7776  2.4570  1.328
+  K=4  3.1902  6.1588  2.7164  1.332
+  K=5  3.2027  6.4984  2.9097  1.333
+  K=6  3.2090  6.8077  3.0565  1.333
+  K=7  3.2124  7.0938  3.1706  1.333
+  K=8  3.2127  7.3451  3.2610  1.333
+(2) products <mu>_Q <1/M mu>_Q for Q centred at points of the Cantor set, side 4^-k (min and max over 60 random centres)
+  k=0  min 0.2823  max 0.3570
+  k=1  min 0.2762  max 0.3590
+  k=2  min 0.2808  max 0.3561
+  k=3  min 0.2805  max 0.3563
+  k=4  min 0.2823  max 0.3582
+  k=5  min 0.2860  max 0.3589
+    norm of H from L^2(mu) to L^2(1_[-1,2] v dx), v restricted to dist(x,C) > 4^-K / 4
+    K=1  norm 3.5171   norm^2/K 12.3700
+    K=2  norm 4.0000   norm^2/K 8.0002
+    K=3  norm 4.3003   norm^2/K 6.1643
+    K=4  norm 4.4949   norm^2/K 5.0510
+    K=5  norm 4.7140   norm^2/K 4.4443
+    K=6  norm 4.9587   norm^2/K 4.0981
+(3) int_{R<|x|<2R} |H1|^2 / M mu dx, R = 2^j: Cantor measure and dx on [0,1]
+  j=1  1.8075  1.7652
+  j=2  1.5432  1.5358
+  j=3  1.4559  1.4542
+  j=4  1.4192  1.4188
+  j=5  1.4023  1.4022
+  j=6  1.3942  1.3942
+  j=7  1.3902  1.3902
+  j=8  1.3883  1.3883
+  (limit 2 log 2 = 1.3863 for both)
+(4) norm of |x-y|^{-1} from L^2(mu) to L^2(nu) for J pairs of atoms (Proposition 4), and for random averages a_j b_j <= 1
+  J=5  2.019625   random: 1.9991
+  J=10  2.019625   random: 1.9997
+  J=20  2.019625   random: 1.9999
+(5) largest P_Q(mu)P_Q(nu)/||chain form||^2 for random atomic pairs, Q = [-1/2,1/2)
+  3.696
+(6) geometry of Theorem 3(d), exact integers, n = 1, 2
+  violations: 0
+  M m_inf(-1) for n = 1, cubes up to length 4^6: 0.5000
+(7) sup over sigma and R of sum_{Q in R} sigma(Q)/psi0(l(Q)) / sigma(R) over all dyadic Q = sum_k 1/psi0(2^k) = 1.6449
+
+real	1m36.285s
+user	0m34.660s
+sys	0m0.981s

@@ -1,0 +1,37 @@
+# Curated by Paata Ivanisvili
+(1),(2) generation k, min |h(z_I)|/2^k, contribution of generation k to ||H1||^2, partial sum, (K+1)/64
+  k= 0  1.3311  1.7719  1.7719  0.0156
+  k= 1  1.6854  2.8407  4.6126  0.0312
+  k= 2  1.4931  2.8019  7.4146  0.0469
+  k= 3  1.4160  2.7968  10.2114  0.0625
+  k= 4  1.3793  2.7962  13.0076  0.0781
+  k= 5  1.3611  2.7961  15.8037  0.0938
+  k= 6  1.3521  2.7961  18.5999  0.1094
+  k= 7  1.3493  2.7962  21.3960  0.1250
+  k= 8  1.3508  2.7962  24.1923  0.1406
+  k= 9  1.3493  2.7962  26.9885  0.1562
+  k=10  1.3487  2.7962  29.7847  0.1719
+  nu(R) = 1.3333330154418945  (4/3 in the limit)
+(2) norm of the matrix of H from L^2(mu) to L^2(nu), atoms of the generations 0..K, and norm^2/(K+1)
+  K=1  4.7995  11.5175
+  K=2  5.3345  9.4858
+  K=3  5.7776  8.3452
+  K=4  6.1588  7.5861
+  K=5  6.4984  7.0381
+  K=6  6.8077  6.6208
+  K=7  7.0938  6.2903
+  K=8  7.3613  6.0210
+  K=9  7.5985  5.7737
+(3) largest P_Q(mu)P_Q(nu) found, by range of the length (4^-u)
+  u in [-6,-3]: random 0.0003, after local search 0.0064 at c=0.412728, l=1.391e+01; median 0.0000
+  u in [-3,0]: random 0.6448, after local search 4.8527 at c=0.374819, l=1.640e-01; median 0.0053
+  u in [0,2]: random 8.2650, after local search 11.5605 at c=0.374994, l=2.844e-02; median 0.6913
+  u in [2,4]: random 13.9198, after local search 14.7153 at c=0.375000, l=4.135e-03; median 1.7977
+  u in [4,6]: random 14.8707, after local search 15.3142 at c=0.375000, l=5.083e-04; median 2.0140
+  u in [6,8]: random 14.9235, after local search 15.5059 at c=0.960937, l=1.284e-05; median 2.1297
+  largest value 15.505882394957146
+(4) growth conditions of Lemma 2 (s = 1/2): sup mu(B)/rho^(1/2), sup nu(B)/rho^(3/2) for rho >= dist(x,C)/2
+  1.4108  105.9950   (all balls, without the restriction on rho: 7.090e+06)
+(5) porosity: min over Q of max_{a in Q} dist(a,F)/l(Q); the proof gives 1/256 = 0.00391
+  smallest value found 0.12500 at c=0.762695, l=7.812e-03
+(6) largest |Q| int |a-y|^-2 dsigma / P_Q(sigma): sigma = mu 24.6, sigma = nu 73.9 (bound in the proof: (3/kappa)^2 = 589824)
