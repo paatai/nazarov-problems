@@ -50,3 +50,7 @@ c ≤ 1.286114748407, conditional on the paper's computer-assisted identity 𝔹
 (1), (2) (conditional on the paper's computer-assisted identity 𝔹 = 1 − 𝒜^{−1} on [0,1]), (3), (4): hostile + blind VALID ⇒ **verified
 (passed hostile audit and blind reconstruction)**: 1.286112477243 ≤ c ≤ 1.286114748407 (upper bound conditional), W ≤ 𝔹 ≤ W((1−2^{−21})·),
 no αΦ+β piece on (0, √3). (5) is the credited Chang–Wilson–Wolff bound. The exact value of c remains open.
+
+## Dated note, 2026-12-29 09:20 PT
+The exact value of c is determined in the literature: L. Eriksson, working paper ARR-2026-2M2WDV9TGY8A4SVH (26 December 2026, unrefereed), Theorem 1: c = 1/(2√(2π)F(1)) = 1.2861124774389389977…, F the limit of an explicit iteration.
+Two readers checked the proof (`catalog/recheck/sweep_2026_12_29/check_N033.md`, `catalog/recheck/deep_check_N033_B.md`): no gap. The value lies in the interval of this audit, and the upper bound no longer depends on the identity on [0,1]. N033 is now listed as solved in the literature; N034 stays partial.

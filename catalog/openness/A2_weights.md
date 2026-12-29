@@ -13,6 +13,7 @@ All searches and checks were run on 2026-12-06. Twins are grouped in one block, 
 | STILL OPEN | 8 | P089-Q2 and P107-Q2 (twins; the \(n=1\) argument found in this check is not in the literature), P107-Q1, P099-Q3 and P109-Q2 (twins), P114-Q2, P135-Q1, P135-Q2 |
 | UNCLEAR | 2 | P103-Q1 (methodological question), P114-Q3 (form and pointwise versions claimed in an AI-assisted unrefereed preprint, v2 of Dec 2026; moved from PARTIALLY SOLVED in the re-check of 2026-12-20) |
 
+- 2026-12-29: P135-Q1 is now SOLVED (working paper) and P135-Q2 PARTIALLY SOLVED (same text), after two complete independent readings of the proof; see the last lines of their blocks.
 - 2026-12-21: P114-Q3 is now SOLVED (preprint); see the last line of its block. The table gives the counts before this change.
 
 Labelling note.
@@ -374,7 +375,7 @@ Search results:
 
 ### P135-Q1: the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function)
 - Statement: \(\mathbb B(x)=\sup\{\mu\{f\ge x\}:\int f=0,\ \|Sf\|_\infty\le1\}\) for dyadic Haar sums on \([0,1]\) is the least supersolution of \(B(x)\ge\frac12[B(\frac{x+\tau}{\sqrt{1-\tau^2}})+B(\frac{x-\tau}{\sqrt{1-\tau^2}})]\) with \(B=1\) on \((-\infty,0]\). Find \(c=\mathbb B(\sqrt3)/\Phi(\sqrt3)\), where \(\Phi(x)=\int_x^\infty e^{-y^2/2}dy\).
-- Status: STILL OPEN.
+- Status: SOLVED (working paper), since 2026-12-29; see the last line of this block. Earlier: STILL OPEN (2026-12-06).
 - Evidence:
   - No work cites P135 (OpenAlex 0).
   - Nearby results solve different problems:
@@ -397,10 +398,11 @@ Search results:
   suggested angle=computer-assisted two-sided bounds.
   - Lower bound: monotone step-function iteration rounded downward, which corresponds to explicit Haar sums.
   - Upper bound: a numerical supersolution glued to \(c'\Phi\) beyond \(\sqrt3\), checked with interval arithmetic. The target is something like \(1.28\le c\le1.29\).
+- 2026-12-29 (09:20 PT): **SOLVED (working paper, not refereed).** L. Eriksson, "The sharp Gaussian comparison constant for dyadic martingales with bounded square function", ARR-2026-2M2WDV9TGY8A4SVH, version 1 (26 December 2026; automated assistance disclosed by the author), Theorem 1: \(c=1/(2\sqrt{2\pi}F(1))=1.286112477438938997772\ldots\), where \(F\) is the limit of \(F_0=Q\) (normal tail), \(F_{n+1}(a)=\min_{b\ge\sqrt3}\{2F_n((a+b)/\sqrt{4+(b-a)^2})-Q(b)\}\) for \(1\le a<\sqrt3\), with error at most \(16^{-n}(\sqrt3-1)^5\); 45 proved decimals of \(\sqrt{2\pi}c\). An exact characterization, not a closed form; this is what the restatement of the question asks for. Proof read completely by two readers, finite computations redone, no gap found (`catalog/recheck/sweep_2026_12_29/check_N033.md`, `catalog/recheck/deep_check_N033_B.md`). The bounds of this project (6 December 2026, `targets/cww-constant/AUDIT.md`) agree with the value.
 
 ### P135-Q2: what is \(\mathbb B\) on \((1,\sqrt3)\)?
 - Statement: with \(\mathbb B\) as in P135-Q1, describe \(\mathbb B\) on \((1,\sqrt3)\): give a formula, or say which splittings \(\tau\) are extremal. It is known exactly on \((-\infty,1]\) (\(\mathbb B=1-\mathfrak A^{-1}\) on \([0,1]\)) and up to the factor \(c\) on \([\sqrt3,\infty)\).
-- Status: STILL OPEN.
+- Status: PARTIALLY SOLVED (working paper), since 2026-12-29; see the last line of this block. Earlier: STILL OPEN (2026-12-06).
 - Evidence:
   - No work cites P135.
   - Coarse numerics in this check (grid step \(\sqrt3/1200\), tentative):
@@ -413,3 +415,4 @@ Search results:
 - Searches done: as for P135-Q1; 2026-12-06.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium for a numerical or conjectural description, low for a proof; key difficulty=the fractal regime on \([0,1]\) (derivative jumps on a dense set) meets the smooth Gaussian regime beyond \(\sqrt3\);
   suggested angle=solve the fixed-point problem on a fine non-uniform grid. Record the active set of \(\tau\) at each \(x\), then fit piecewise \(\alpha_i\Phi+\beta_i\) on the local-regime intervals, with matching conditions at the long-jump points.
+- 2026-12-29 (09:20 PT): **PARTIALLY SOLVED (working paper, not refereed).** The text of L. Eriksson quoted in the last line of P135-Q1, Theorems 1 and 6: \(\mathbb B\le\sqrt{2\pi}\,c\,F\) on \([1,\sqrt3]\), with equality at \(a_0=1\) and at the points \(a_{i+1}=(a_i+b_i)/\sqrt{4+(b_i-a_i)^2}\) (\(b_i\) a minimizer for \(a_i\)), which increase to \(\sqrt3\) (\(a_1\approx1.4075\), \(a_2\approx1.6334\)); \(c\Phi-\mathbb B\) has the exact order \((\sqrt3-x)^5\) at \(\sqrt3\). The author leaves \(\mathbb B\) between these points open.

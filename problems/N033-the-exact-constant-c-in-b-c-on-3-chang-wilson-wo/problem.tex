@@ -31,8 +31,8 @@
 
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, V.~Vasyunin and A.~Volberg, \emph{On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study}, St.\ Petersburg Math.\ J. \textbf{33} (2022), no.~4, 633--659; DOI 10.1090/spmj/1719; arXiv:2204.01336. Location: ``Level 1: Setup and main results'' (\S1), last item of the summary of results, p.~4 (arXiv PDF).\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial answer: $1.286112\le c\le1.286115$, upper bound conditional; paper final (passed two independent paper audits). See the section \emph{Our progress} below.
+\textbf{Literature status:} SOLVED (preprint of 26~December 2026). L.~Eriksson \cite[Theorem~1]{Er26} determines $c$ by an explicit iteration: $c=1/(2\sqrt{2\pi}\,F(1))=1.28611247743893899777215\ldots$, where $F$ is the limit of a sequence of explicit minima that converges like $16^{-n}$. This is an exact characterization, not a closed form. See Section~\ref{sec:prev}.\\
+\textbf{Our progress:} found solved in the literature \cite{Er26}; the proof was checked independently twice by automated readers of this project. Earlier results of this project (6~December 2026), verified (passed hostile audit and blind reconstruction): $1.286112477243\le c\le1.286114748407$, the upper bound conditional, and the threshold $\sqrt3$ is sharp. See Section~\ref{sec:own}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -54,9 +54,24 @@ By \cite{NVV}, \S2.6, $\mathbb B=c\,\Phi$ on $[\sqrt3,\infty)$ with $c=\mathbb B
 \begin{question*}
 Determine $c$: a closed form, or a characterization from which it can be computed exactly.
 \end{question*}
+\noindent The question is answered by a characterization \cite[Theorem~1]{Er26}, see the first item of Section~\ref{sec:prev}.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
+\item \textbf{Solution.} Eriksson \cite[Theorem~1]{Er26} (26~December 2026; not refereed; automated assistance disclosed by the author). Let $Q=\Phi/\sqrt{2\pi}$ be the normal tail and $M(a,b)=(a+b)/\sqrt{4+(b-a)^2}$, so that $2\mathbb B(M(a,b))\ge\mathbb B(a)+\mathbb B(b)$ is the Bellman inequality. Put $F_0=Q$ on $[1,\infty)$ and
+\[
+F_{n+1}(a)=\min_{b\ge\sqrt3}\bigl\{2F_n(M(a,b))-Q(b)\bigr\}\quad(1\le a<\sqrt3),\qquad F_{n+1}=Q\ \text{ on }[\sqrt3,\infty).
+\]
+Then $F_n$ decreases to a limit $F$ with $0\le F_n(a)-F(a)\le16^{-n}(\sqrt3-a)^5$, and $\mathbb B=C\,Q$ on $[\sqrt3,\infty)$ with $C=1/(2F(1))$. So
+\[
+c=\frac{1}{2\sqrt{2\pi}\,F(1)}=1.286112477438938997772157\ldots.
+\]
+(The text gives $45$ decimals of $C=3.2238059003041692198\ldots$) Moreover $\mathbb B\le C\,F$ on $[1,\infty)$, with equality at $a_0=1$ and at the points $a_{i+1}=M(a_i,b_i)$, where $b_i$ is a minimizer for $a_i$; these points increase to $\sqrt3$. The computer-assisted identity $\mathbb B=1-\mathfrak A^{-1}$ on $[0,1]$ is not used.
+Two automated readers of this project checked the proof independently of each other and found no gap (29~December 2026; files \texttt{sweep\_2026\_12\_29/check\_N033.md} and \texttt{deep\_check\_N033\_B.md} in \texttt{catalog/recheck/}). The finite computations of the proof (polynomials with rational coefficients, interval arithmetic) were redone with own programs; the value of $c$ agrees with the bounds in Section~\ref{sec:own}.
+
+\emph{Idea of the proof.} The supremum of $\mathbb B/Q$ is attained on $[\sqrt3,\infty)$, since $\mathbb B/Q$ is non-decreasing. If $\mathbb B\le C F_n$ on $[1,\infty)$, then for $b\ge\sqrt3$ the Bellman inequality gives $\mathbb B(a)\le2\mathbb B(M(a,b))-C\,Q(b)\le C\bigl(2F_n(M(a,b))-Q(b)\bigr)$, hence $\mathbb B\le C F_{n+1}$. In the limit $\frac12=\mathbb B(1)\le C\,F(1)$.
+For the opposite inequality one shows that the function equal to $1/(1+\max(x,0)^2)$ for $x\le1$ and to $F(x)/(2F(1))$ for $x\ge1$ satisfies the Bellman inequality; so it dominates $\mathbb B$, and at $\sqrt3$ this says $C\le1/(2F(1))$. The main work is a bound for the slope: the function $L_n=\log(F_n'/Q')$ satisfies
+$\frac{17}{25}(\sqrt3-a)^3\le L_n'(a)\le\frac52(\sqrt3-a)^3$ for $n\ge1$. It implies that the minimum is attained at one point, that the distance to $\sqrt3$ is at least halved in each step, which gives the factor $2\cdot2^{-5}=\frac1{16}$, and that splittings with both ends below $\sqrt3$ are not better.
 \item \emph{In the source} \cite{NVV}: $\Phi$ satisfies the Bellman inequality for $x\ge\sqrt3$ and fails it for small $\tau$ when $0\le x<\sqrt3$ (\S2.6); $\mathbb B/\Phi$ is non-decreasing (\S2.4); $\mathbb B\le1/(1+x^2)$ (\S2.5, Level~3); $\mathbb B=1-\mathfrak A^{-1}$ on $[0,1]$, with $\mathfrak A$ the ``dyadic suspension bridge'' function (\S2.7). The tail bound $\mu\{f\ge x\}\le c\,\Phi(x)$ for $x\ge\sqrt3$ sharpens the Chang--Wilson--Wolff estimate \cite{CWW}.
 \item \emph{The inequality for $\Phi$ was known.} Bobkov, G\"otze and Houdr\'e \cite[proof of Theorem~4.2]{BGH} proved in 2001 that $\Phi$ satisfies the Bellman inequality for $x\ge\sqrt3$. They use it for the same purpose with constant weights, namely for a proof by induction of $\P\{\sum_ia_i\varepsilon_i\ge x\}\le K\,\P\{\eta\ge x\}$, where the $\varepsilon_i$ are independent random signs, $\sum_ia_i^2=1$, and $\eta$ is a standard normal variable. Their computation, in which the sign of $\tau^2(1+x^2)+x^2-3$ decides, also shows the failure for small $\tau$ when $x<\sqrt3$.
 \item \emph{Constant weights: the best constant is known, and it is not $c$.} In terms of probability, $\mathbb B(x)$ is the supremum of $\P\{\sum_iv_i\varepsilon_i\ge x\}$ over all $v_i=v_i(\varepsilon_1,\dots,\varepsilon_{i-1})$ with $\sum_iv_i^2\le1$. For constant $v_i$, Bentkus and Dzindzalieta \cite[Theorem~1.1]{BD15} proved that $\P\{\sum_iv_i\varepsilon_i\ge x\}\le c_*\,\P\{\eta\ge x\}$ for all $x$ with the best constant $c_*=\bigl(4\,\P\{\eta\ge\sqrt2\}\bigr)^{-1}$, attained at $x=\sqrt2$ by $(\varepsilon_1+\varepsilon_2)/\sqrt2$; earlier constants are due to Pinelis and to \cite{BGH} (see \cite{BD15}). In the normalization of $\Phi$ this constant is $c_*/\sqrt{2\pi}\approx1.2681$. The lower bound for $c$ in the section \emph{Our progress} is larger. So weights that depend on the past do better than constant weights, already at $x=\sqrt3$, and the theorem of \cite{BD15} does not determine $c$.
@@ -67,24 +82,24 @@ Determine $c$: a closed form, or a characterization from which it can be compute
 A better lower bound comes from the example $(\varepsilon_1+\varepsilon_2)/\sqrt2$: it gives $\mathbb B(\sqrt2)\ge\frac14$, hence $c\ge1/(4\Phi(\sqrt2))\approx1.2681$. By the theorem of \cite{BD15} constant weights give no better one.
 \item \emph{Numerics (non-rigorous, from the project's openness check, not a literature result):} value iteration gives $c\approx1.286$ ($1.2839$, then $1.2859$, as the grid step went from $\sqrt3/1200$ to $\sqrt3/4800$) and $\mathbb B(\sqrt3)\approx0.1342$.
 \item \emph{Nearby results on different problems:} sharp moment and exponential estimates for martingales with bounded square function in general filtrations \cite{SVZZ}; best constants in martingale Khintchine-type inequalities \cite{Ka}; a unified approach to Chang--Wilson--Wolff-type tails \cite{Wu}; multi-parameter and flag square functions with non-sharp constants \cite{LPW,HLWW}. None determines $c$.
-\item \emph{Most recent confirmation of openness:} the source itself, quoted above; no work citing \cite{NVV} was found (openness check, 2026-12-06).
+\item \emph{Last confirmation of openness before \cite{Er26}:} the source itself, quoted above; no work citing \cite{NVV} was found (openness check, 2026-12-06).
 \end{itemize}
 
-\section{Our progress}
-verified (passed hostile audit and blind reconstruction)
+\section{Our progress}\label{sec:own}
+The question is solved in the literature \cite{Er26}, see Section~\ref{sec:prev}. This section contains what this project had proved before (6~December 2026); it is verified (passed hostile audit and blind reconstruction).
 
 \begin{quote}
-\textbf{Answer: partial.} Two-sided bounds for $c$; the exact value is not determined. Below, $\mathfrak A$ is the dyadic suspension bridge of \cite[\S2.7]{NVV}, and a \emph{supersolution} is a function $B$ with the properties listed in the restatement, so that $\mathbb B\le B$.
+\textbf{Two-sided bounds for $c$.} Below, $\mathfrak A$ is the dyadic suspension bridge of \cite[\S2.7]{NVV}, and a \emph{supersolution} is a function $B$ with the properties listed in the restatement, so that $\mathbb B\le B$.
 \begin{itemize}
 \item[(A)] \emph{Lower bound} (unconditional; computer-assisted, in ball arithmetic with directed rounding; it uses only results of \cite{NVV} that are proved there without a computer): $c\ge1.286112477243$. More precisely, there is an explicit function $W_*$ on $[1,\infty)$, with $3035$ nodes $1=x_0<x_1<\dots<x_{3034}=1.7310625$, affine in the variable $t=\Phi(x)$ between consecutive nodes and equal to $c_W\Phi$ on $[1.7310625,\infty)$, where $c_W=1.2861124772433\ldots$, such that $W_*\le\mathbb B$ on $[1,\infty)$. Since $\sqrt3>1.7310625$, in particular $c=\mathbb B(\sqrt3)/\Phi(\sqrt3)\ge c_W$.
 \item[(B)] \emph{Upper bound} (conditional on the identity $\mathbb B=1-\mathfrak A^{-1}$ on $[0,1]$, whose proof in \cite{NVV} is computer-assisted; computer-assisted): let $W=\mathbb B$ on $(-\infty,1]$ and $W=W_*$ on $[1,\infty)$. Then $x\mapsto W((1-2^{-21})x)$ is a supersolution. Hence $W\le\mathbb B\le W((1-2^{-21})\,\cdot\,)$ on $\R$, $0\le\mathbb B-W<3.72\cdot10^{-7}$ on $\R$, and $c\le1.286114748407$.
 \item[(C)] \emph{The threshold $\sqrt3$ is sharp} (computer-free): $\mathbb B$ coincides with a function $\alpha\Phi+\beta$ on no subinterval of $(0,\sqrt3)$. Hence $\mathbb B/\Phi$ is strictly increasing on $(-\infty,\sqrt3]$, $\mathbb B<c\,\Phi$ on $(-\infty,\sqrt3)$, and $\sqrt3$ is the least $x_0$ with $\mathbb B=c\,\Phi$ on $[x_0,\infty)$.
 \end{itemize}
-Thus $1.286112477243\le c\le1.286114748407$, the upper bound being conditional as in (B). \emph{Open:} the exact value of $c$ (a closed form, or a characterization from which it can be computed exactly), and an upper bound of this precision that does not use the computer-assisted identity on $[0,1]$.
+Thus $1.286112477243\le c\le1.286114748407$, the upper bound being conditional as in (B). Both open points that this sheet had named here, an exact characterization of $c$ and an upper bound that does not use the computer-assisted identity on $[0,1]$, are settled in \cite{Er26}. (C) is also in \cite[Theorem~6]{Er26} in part: there $\mathbb B<c\,\Phi$ on $[0,\sqrt3)$ is proved with the exact order $(\sqrt3-x)^5$ of the difference at $\sqrt3$. A closed form of $c$ is not known.
 \end{quote}
 Mechanism: each application of the Bellman inequality to known lower values of $\mathbb B$ gives new lower values, and the concavity of $\mathbb B\circ\Phi^{-1}$ \cite[\S2.4]{NVV} interpolates between finitely many nodes with no discretization error. For the upper bound, the dilation of the lower solution creates a margin of order $2^{-21}\tau^2$ for splittings with small parameter $\tau$, which overcomes the failure of the Bellman inequality for $\alpha\Phi+\beta$ at small $\tau$ on $(0,\sqrt3)$ (the mechanism behind (C)); small $\tau$ is handled by an explicit lemma, and the remaining compact region by an interval-arithmetic subdivision. For comparison, before this work the range $1/(4\Phi(\sqrt2))\le c\le e^{-3/2}/\Phi(\sqrt3)$, roughly $1.2681\le c\le2.1382$, followed at once from the literature; the lower end is implicit in \cite{BD15} (Section~\ref{sec:prev}), and the upper end comes from the tail bound $\mathbb B(x)\le e^{-x^2/2}$, $x\ge0$, of \cite[Theorem~3.1]{CWW}, which improves the value $2.3956$ quoted in Section~\ref{sec:prev}.
 
-\emph{Numerical evidence only:} lower bounds for $c$ given by finite chains of splittings with leaves in $\{1\}\cup[\sqrt3,\infty)$, evaluated in $50$-digit floating point but not certified, saturate at $1.28611247743893$, which suggests $c\approx1.2861124774$.
+\emph{Numerical evidence only:} lower bounds for $c$ given by finite chains of splittings with leaves in $\{1\}\cup[\sqrt3,\infty)$, evaluated in $50$-digit floating point but not certified, saturate at $1.28611247743893$, which suggested $c\approx1.2861124774$; this agrees with \cite{Er26}.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
@@ -102,5 +117,6 @@ Paper: Curated by Paata Ivanisvili, \emph{On the Gaussian constant of a Bellman 
 \bibitem{Wu} L.~Wu, \emph{From Hoeffding's inequality to Chang--Wilson--Wolff theorem---a unified approach}, J. Geom.\ Anal.\ \textbf{35} (2025), no.~9, 261; DOI 10.1007/s12220-025-02097-y.
 \bibitem{LPW} J.~Li, J.~Pipher and L.~Wu, \emph{Chernoff--Hoeffding inequalities, almost orthogonality and bounded multi-parameter square functions}, preprint (2026), arXiv:2611.39239.
 \bibitem{HLWW} Y.~Han, J.~Li, B.~D. Wick and L.~Wu, \emph{Chang--Wilson--Wolff and Hoeffding inequalities for flag square functions}, preprint (2026), arXiv:2611.39778.
+\bibitem{Er26} L.~Eriksson, \emph{The sharp Gaussian comparison constant for dyadic martingales with bounded square function}, working paper ARR-2026-2M2WDV9TGY8A4SVH, version~1, 26~December 2026, 15~pp.\ (not refereed; automated assistance disclosed by the author), \url{https://airr.science/papers/ARR-2026-2M2WDV9TGY8A4SVH/}.
 \end{thebibliography}
 \end{document}

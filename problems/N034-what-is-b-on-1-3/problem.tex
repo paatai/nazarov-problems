@@ -31,7 +31,7 @@
 
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, V.~Vasyunin and A.~Volberg, \emph{On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study}, St.\ Petersburg Math.\ J. \textbf{33} (2022), no.~4, 633--659; DOI 10.1090/spmj/1719; arXiv:2204.01336. Location: ``Level 1: Setup and main results'' (\S1), paragraph after the summary of results, p.~4 (arXiv PDF).\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} PARTIALLY SOLVED (preprint of 26~December 2026): the values of $\mathbb B$ at infinitely many explicit points of $(1,\sqrt3)$ and a majorant that is attained there \cite{Er26}; between these points $\mathbb B$ is open. See Section~\ref{sec:prev}.\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial answer: no formula, but $\mathbb B$ has no piece $\alpha\Phi+\beta$ on $(0,\sqrt3)$; paper final (passed two independent paper audits). See the section \emph{Our progress} below.
 
 \section{Statement}
@@ -58,7 +58,10 @@ Determine $\mathbb B(x)$ for $1<x<\sqrt3$: give a formula, or describe the extre
 \item \emph{The same problem with constant weights.} In terms of probability, $\mathbb B(x)$ is the supremum of $\P\{\sum_iv_i\varepsilon_i\ge x\}$, where the $\varepsilon_i$ are independent random signs, the weight $v_i$ is a function of $\varepsilon_1,\dots,\varepsilon_{i-1}$, and $\sum_iv_i^2\le1$. For constant weights the sharp comparison with the Gaussian tail is a theorem of Bentkus and Dzindzalieta \cite[Theorem~1.1]{BD15}; its constant is smaller than $c$ (problem N033), so it does not describe $\mathbb B$.
 \item \emph{Global constraints} \cite{NVV}: $\mathbb B\circ\Phi^{-1}$ is concave and $\mathbb B/\Phi$ is non-decreasing on $\R$ (\S2.4; for smooth supersolutions this is the differential inequality $B''+xB'\le0$); $\mathbb B\le1/(1+x^2)$ (\S2.5). This tail problem sharpens the Chang--Wilson--Wolff estimate \cite{CWW}; for general filtrations, sharp moment and exponential estimates (not the dyadic tail) are in \cite{SVZZ}.
 \item \emph{Numerics (coarse and tentative, from the project's openness check, not a literature result):} at most points of $(1,\sqrt3)$ the Bellman inequality is nearly active only for small $\tau$ (the local regime $B''+xB'=0$, solved by $\alpha\Phi+\beta$); a long jump is also nearly active at some points, e.g.\ $x\approx1.4$ with $\tau\approx0.60$; at $x=1$ the extremal move is $\tau\to1$.
-\item \emph{Most recent confirmation of openness:} the source itself, quoted above; no work citing \cite{NVV} was found (openness check, 2026-12-06).
+\item \emph{Values at infinitely many points.} Eriksson \cite[Theorems~1 and~6]{Er26} (26~December 2026; not refereed; automated assistance disclosed by the author; proof checked independently twice by automated readers of this project) determines the constant $c$ (problem N033), a majorant of $\mathbb B$ on $[1,\sqrt3]$ and infinitely many points where it is attained. Let $Q=\Phi/\sqrt{2\pi}$, $C=\sqrt{2\pi}\,c$, $M(a,b)=(a+b)/\sqrt{4+(b-a)^2}$,
+and let $F$ be the limit of $F_0=Q$, $F_{n+1}(a)=\min_{b\ge\sqrt3}\{2F_n(M(a,b))-Q(b)\}$ for $1\le a<\sqrt3$, $F_{n+1}=Q$ on $[\sqrt3,\infty)$. Then $\mathbb B\le C\,F$ on $[1,\sqrt3]$, with equality at $a_0=1$ and at $a_{i+1}=M(a_i,b_i)$, where $b_i$ is a minimizer for $a_i$; the $a_i$ increase to $\sqrt3$. So at $a_{i+1}$ the splitting into $a_i$ and $b_i>\sqrt3$ is extremal: $2\mathbb B(a_{i+1})=\mathbb B(a_i)+\mathbb B(b_i)$; for $i=0$ this is the long jump from $a_1\approx1.4075$ to $1$ and $b_0\approx2.6438$, in agreement with the numerics at the end of the next section.
+The difference $c\,\Phi(x)-\mathbb B(x)$ has the exact order $(\sqrt3-x)^5$ as $x\uparrow\sqrt3$. The author leaves $\mathbb B$ between the points $a_i$ open.
+\item \emph{Most recent confirmation of openness:} \cite{Er26}, after Theorem~1 (``We leave the full pointwise identification of $B$ between the contact levels open''), and the source itself, quoted above.
 \end{itemize}
 
 \section{Our progress}
@@ -89,5 +92,6 @@ Paper: Curated by Paata Ivanisvili, \emph{On the Gaussian constant of a Bellman 
 \bibitem{BGH} S.~G. Bobkov, F.~G\"otze and C.~Houdr\'e, \emph{On Gaussian and Bernoulli covariance representations}, Bernoulli \textbf{7} (2001), no.~3, 439--451; DOI 10.2307/3318495.
 \bibitem{BD15} V.~K. Bentkus and D.~Dzindzalieta, \emph{A tight Gaussian bound for weighted sums of Rademacher random variables}, Bernoulli \textbf{21} (2015), no.~2, 1231--1237; DOI 10.3150/14-BEJ603; arXiv:1307.3451.
 \bibitem{SVZZ} D.~Stolyarov, V.~Vasyunin, P.~Zatitskiy and I.~Zlotnikov, \emph{Sharp moment estimates for martingales with uniformly bounded square functions}, Math.\ Z. \textbf{302} (2022), no.~1, 181--217; DOI 10.1007/s00209-022-03064-x; arXiv:2102.11568.
+\bibitem{Er26} L.~Eriksson, \emph{The sharp Gaussian comparison constant for dyadic martingales with bounded square function}, working paper ARR-2026-2M2WDV9TGY8A4SVH, version~1, 26~December 2026, 15~pp.\ (not refereed; automated assistance disclosed by the author), \url{https://airr.science/papers/ARR-2026-2M2WDV9TGY8A4SVH/}.
 \end{thebibliography}
 \end{document}
