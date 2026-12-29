@@ -1,0 +1,575 @@
+Curated by Paata Ivanisvili
+
+Outputs of the programs in this folder, 29 December 2026 (Python 3.12, python-flint 0.9.0). Rigorous: the first six. Floating point: tests_special_bodies.py.
+
+== check_appendix_A.py
+PASS (iii) t in [-1,0]: 972-3977t-3750t^2 > 0 (concave, end points) 
+PASS (iii) t in [0,1]: Bernstein coefficients > 0 
+PASS (iii) t >= 1: coefficients in powers of t-1 > 0 
+PASS (ii) weight continuous at .45 
+PASS (ii) N = 3198570379/120000000 
+PASS (ii) D > 0 on [1e-5,.45] 51 intervals
+PASS (ii) D > 0 on [.45,.90] 102 intervals
+PASS (ii) x D' < 0 on (0,1e-5] 
+PASS (ii) x >= .90: derivative polynomial has positive coefficients in powers of x-.90 degree 11
+PASS (ii) D(1)=D'(1)=0 (exact: V(1)=N, F(1)=0) 
+PASS (i) weight nondecreasing, all intercepts > 0 (H concave) 
+PASS (i) J < .1815 on [1e-6,100] 403 intervals
+PASS (i) x J' > 0 on (0,1e-6] 
+PASS (i) J' < 0 for x >= 100 
+PASS (i) log(m^2+v/3)/2 <= C(m^2+v-1)+d0(m-1)+.00783 0.0078208 0.0078209 0.0075634
+PASS (i) .1815+.00783 = .18933 
+PASS (i) log(2 pi e)/2-.18933 > 1.2296 and log(2 pi e)-2(1.2296) < .37868 
+numerical sup J = (0.18145847229460293, 2.0137242498623893)
+ALL PASS
+
+== check_sections_3_5_6.py
+PASS (a) g_n < 4 for 3<=n<=474; largest value 2.7875964385535403
+PASS (a) (3.9): g(q) <= 3.1+.58 log(n/475) at the end point: 2.9772315479036555 0.5759859362147081
+   n=22: 0.0496358167282 < 0.0499293984807
+PASS (b) (5.7) for 3<=n<=52; largest quotient F/A0: (0.9941200622990914, 22)
+PASS (c) n B_n > 2 (n<=474), B_n < 2.15 for 23<=n<=57; B_57 = 2.0604643815554295
+PASS (d) (6.2) for 23<=n<=474, 2432 Bernstein pieces; smallest value of the last expression - 1e-7 (grid): (0.00020218097928796603, 98)
+
+== check_section_7.py
+n=20 extra: 1 intervals for 1-gamma, 1 for q: PASS
+n=21 extra: 1 intervals for 1-gamma, 1 for q: PASS
+n=22 extra: 1 intervals for 1-gamma, 1 for q: PASS
+n=23 main: 1 intervals for 1-gamma, 2 for q: PASS
+n=24 main: 1 intervals for 1-gamma, 2 for q: PASS
+n=25 main: 2 intervals for 1-gamma, 2 for q: PASS
+n=26 main: 2 intervals for 1-gamma, 2 for q: PASS
+n=27 main: 2 intervals for 1-gamma, 2 for q: PASS
+n=28 main: 2 intervals for 1-gamma, 2 for q: PASS
+n=29 main: 2 intervals for 1-gamma, 3 for q: PASS
+n=30 main: 2 intervals for 1-gamma, 3 for q: PASS
+n=31 main: 2 intervals for 1-gamma, 4 for q: PASS
+n=32 main: 2 intervals for 1-gamma, 4 for q: PASS
+n=33 main: 2 intervals for 1-gamma, 6 for q: PASS
+n=34 main: 2 intervals for 1-gamma, 10 for q: PASS
+n=35 main: 3 intervals for 1-gamma, 6 for q: PASS
+n=36 main: 3 intervals for 1-gamma, 12 for q: PASS
+n=37 main: 3 intervals for 1-gamma, 8 for q: PASS
+n=38 main: 3 intervals for 1-gamma, 8 for q: PASS
+n=39 main: 3 intervals for 1-gamma, 13 for q: PASS
+n=40 main: 3 intervals for 1-gamma, 19 for q: PASS
+n=41 main: 4 intervals for 1-gamma, 20 for q: PASS
+n=42 main: 5 intervals for 1-gamma, 27 for q: PASS
+n=43 main: 6 intervals for 1-gamma, 29 for q: PASS
+n=44 main: 7 intervals for 1-gamma, 42 for q: PASS
+n=45 main: 9 intervals for 1-gamma, 71 for q: PASS
+n=46 main: 16 intervals for 1-gamma, 128 for q: PASS
+n=47 main: 11 intervals for 1-gamma, 101 for q: PASS
+n=47 near: 1 intervals for 1-gamma, 1 for q: PASS
+n=48 main: 5 intervals for 1-gamma, 29 for q: PASS
+n=48 near: 1 intervals for 1-gamma, 1 for q: PASS
+n=49 main: 5 intervals for 1-gamma, 37 for q: PASS
+n=49 near: 1 intervals for 1-gamma, 1 for q: PASS
+n=50 main: 8 intervals for 1-gamma, 63 for q: PASS
+n=50 near: 1 intervals for 1-gamma, 1 for q: PASS
+n=51 main: 3 intervals for 1-gamma, 18 for q: PASS
+n=51 near: 1 intervals for 1-gamma, 1 for q: PASS
+n=52 main: 2 intervals for 1-gamma, 8 for q: PASS
+n=52 near: 1 intervals for 1-gamma, 1 for q: PASS
+n=53 main: 2 intervals for 1-gamma, 13 for q: PASS
+n=54 main: 2 intervals for 1-gamma, 9 for q: PASS
+n=55 main: 1 intervals for 1-gamma, 2 for q: PASS
+n=56 main: 1 intervals for 1-gamma, 3 for q: PASS
+n=57 main: 1 intervals for 1-gamma, 3 for q: PASS
+ALL PASS n=20..57: 137 intervals for 1-gamma, 720 for q (353 with (7.8)), 41315 x-intervals, 6278 pieces in (6.3); largest value of the bound for (7.3): -0.00062
+
+== check_harmonic.py
+(arguments 47 474)
+PASS one-variable inequalities for the two tilts
+n=47 r*=2.49 200lambda=30 C/lambda=4.44633 L_ent=2.28910 b<=3.1453 margin=0.0547 PASS
+n=48 r*=2.58 200lambda=35 C/lambda=3.64715 L_ent=2.28297 b<=3.1010 margin=0.0990 PASS
+n=49 r*=2.53 200lambda=42 C/lambda=3.05137 L_ent=2.27696 b<=2.6608 margin=0.5392 PASS
+n=50 r*=2.48 200lambda=48 C/lambda=2.64700 L_ent=2.27107 b<=2.3661 margin=0.8339 PASS
+n=51 r*=2.58 200lambda=51 C/lambda=2.37048 L_ent=2.26529 b<=2.5432 margin=0.6568 PASS
+n=52 r*=2.73 200lambda=52 C/lambda=2.34769 L_ent=2.25962 b<=2.9554 margin=0.2446 PASS
+n=53 r*=2.67 200lambda=54 C/lambda=2.09916 L_ent=2.25405 b<=2.7051 margin=0.0349 PASS
+n=54 r*=2.63 200lambda=56 C/lambda=1.93356 L_ent=2.24859 b<=2.5496 margin=0.1950 PASS
+n=55 r*=2.87 200lambda=56 C/lambda=1.91110 L_ent=2.24322 b<=3.1478 margin=0.2121 PASS
+n=56 r*=2.82 200lambda=57 C/lambda=1.77695 L_ent=2.23795 b<=2.9924 margin=0.3410 PASS
+n=57 r*=2.78 200lambda=58 C/lambda=1.66044 L_ent=2.23277 b<=2.8578 margin=0.4523 PASS
+n=58 r*=3.37 200lambda=57 C/lambda=1.74840 L_ent=2.22767 b<=4.1755 margin=0.3593 PASS
+n=59 r*=3.31 200lambda=58 C/lambda=1.64151 L_ent=2.22267 b<=4.0036 margin=0.4612 PASS
+n=60 r*=3.25 200lambda=59 C/lambda=1.54682 L_ent=2.21774 b<=3.8516 margin=0.5509 PASS
+n=61 r*=3.2 200lambda=60 C/lambda=1.46294 L_ent=2.21290 b<=3.7177 margin=0.6300 PASS
+n=62 r*=3.16 200lambda=60 C/lambda=1.38733 L_ent=2.20813 b<=3.5971 margin=0.7008 PASS
+n=63 r*=3.12 200lambda=61 C/lambda=1.31877 L_ent=2.20345 b<=3.4875 margin=0.7647 PASS
+n=64 r*=3.07 200lambda=61 C/lambda=1.25344 L_ent=2.19883 b<=3.3799 margin=0.8254 PASS
+n=65 r*=3.02 200lambda=62 C/lambda=1.17851 L_ent=2.19428 b<=3.2394 margin=0.8958 PASS
+n=66 r*=2.98 200lambda=62 C/lambda=1.12489 L_ent=2.18981 b<=3.1510 margin=0.9449 PASS
+n=67 r*=2.95 200lambda=63 C/lambda=1.07523 L_ent=2.18540 b<=3.0685 margin=0.9902 PASS
+n=68 r*=2.92 200lambda=63 C/lambda=1.02937 L_ent=2.18106 b<=2.9920 margin=1.0317 PASS
+n=69 r*=2.89 200lambda=63 C/lambda=0.98696 L_ent=2.17678 b<=2.9212 margin=1.0698 PASS
+n=70 r*=2.86 200lambda=64 C/lambda=0.94755 L_ent=2.17256 b<=2.8550 margin=1.1050 PASS
+n=71 r*=2.84 200lambda=64 C/lambda=0.91081 L_ent=2.16841 b<=2.7931 margin=1.1376 PASS
+n=72 r*=2.81 200lambda=64 C/lambda=0.87654 L_ent=2.16431 b<=2.7351 margin=1.1678 PASS
+n=73 r*=2.79 200lambda=64 C/lambda=0.84446 L_ent=2.16027 b<=2.6806 margin=1.1958 PASS
+n=74 r*=2.77 200lambda=64 C/lambda=0.81434 L_ent=2.15628 b<=2.6291 margin=1.2219 PASS
+n=75 r*=2.75 200lambda=65 C/lambda=0.78602 L_ent=2.15235 b<=2.5804 margin=1.2463 PASS
+n=76 r*=2.73 200lambda=65 C/lambda=0.75937 L_ent=2.14847 b<=2.5344 margin=1.2691 PASS
+n=77 r*=2.71 200lambda=65 C/lambda=0.73427 L_ent=2.14465 b<=2.4909 margin=1.2904 PASS
+n=78 r*=2.7 200lambda=65 C/lambda=0.71059 L_ent=2.14087 b<=2.4497 margin=1.3103 PASS
+n=79 r*=2.67 200lambda=65 C/lambda=0.68265 L_ent=2.13714 b<=2.3911 margin=1.3345 PASS
+n=80 r*=2.66 200lambda=65 C/lambda=0.66176 L_ent=2.13346 b<=2.3546 margin=1.3517 PASS
+n=81 r*=2.64 200lambda=65 C/lambda=0.64195 L_ent=2.12983 b<=2.3199 margin=1.3679 PASS
+n=82 r*=2.63 200lambda=66 C/lambda=0.62314 L_ent=2.12624 b<=2.2867 margin=1.3831 PASS
+n=83 r*=2.62 200lambda=66 C/lambda=0.60524 L_ent=2.12270 b<=2.2549 margin=1.3975 PASS
+n=84 r*=2.6 200lambda=66 C/lambda=0.58822 L_ent=2.11920 b<=2.2246 margin=1.4110 PASS
+n=85 r*=2.59 200lambda=66 C/lambda=0.57201 L_ent=2.11574 b<=2.1956 margin=1.4237 PASS
+n=86 r*=2.58 200lambda=66 C/lambda=0.55655 L_ent=2.11232 b<=2.1678 margin=1.4358 PASS
+n=87 r*=2.57 200lambda=66 C/lambda=0.54180 L_ent=2.10895 b<=2.1411 margin=1.4472 PASS
+n=88 r*=2.56 200lambda=66 C/lambda=0.52770 L_ent=2.10561 b<=2.1155 margin=1.4579 PASS
+n=89 r*=2.55 200lambda=66 C/lambda=0.51421 L_ent=2.10232 b<=2.0908 margin=1.4681 PASS
+n=90 r*=2.54 200lambda=66 C/lambda=0.50130 L_ent=2.09906 b<=2.0671 margin=1.4778 PASS
+n=91 r*=2.53 200lambda=66 C/lambda=0.48893 L_ent=2.09584 b<=2.0443 margin=1.4869 PASS
+n=92 r*=2.52 200lambda=66 C/lambda=0.47708 L_ent=2.09265 b<=2.0223 margin=1.4956 PASS
+n=93 r*=2.51 200lambda=66 C/lambda=0.46572 L_ent=2.08950 b<=2.0012 margin=1.5038 PASS
+n=94 r*=2.5 200lambda=66 C/lambda=0.45480 L_ent=2.08639 b<=1.9808 margin=1.5116 PASS
+n=95 r*=2.5 200lambda=66 C/lambda=0.44430 L_ent=2.08331 b<=1.9610 margin=1.5190 PASS
+n=96 r*=2.49 200lambda=66 C/lambda=0.43420 L_ent=2.08026 b<=1.9418 margin=1.5261 PASS
+n=97 r*=2.48 200lambda=67 C/lambda=0.42447 L_ent=2.07725 b<=1.9233 margin=1.5328 PASS
+n=98 r*=2.47 200lambda=67 C/lambda=0.41511 L_ent=2.07426 b<=1.9053 margin=1.5392 PASS
+n=99 r*=2.5 200lambda=67 C/lambda=0.40930 L_ent=2.07131 b<=1.9736 margin=1.5420 PASS
+n=100 r*=2.49 200lambda=67 C/lambda=0.40055 L_ent=2.06839 b<=1.9560 margin=1.5478 PASS
+n=101 r*=2.49 200lambda=67 C/lambda=0.39210 L_ent=2.06550 b<=1.9389 margin=1.5534 PASS
+n=102 r*=2.48 200lambda=67 C/lambda=0.38395 L_ent=2.06264 b<=1.9224 margin=1.5587 PASS
+n=103 r*=2.47 200lambda=67 C/lambda=0.37609 L_ent=2.05981 b<=1.9063 margin=1.5637 PASS
+n=104 r*=2.47 200lambda=67 C/lambda=0.36850 L_ent=2.05701 b<=1.8908 margin=1.5685 PASS
+n=105 r*=2.46 200lambda=67 C/lambda=0.36116 L_ent=2.05423 b<=1.8757 margin=1.5731 PASS
+n=106 r*=2.45 200lambda=67 C/lambda=0.35407 L_ent=2.05149 b<=1.8611 margin=1.5774 PASS
+n=107 r*=2.45 200lambda=67 C/lambda=0.34722 L_ent=2.04877 b<=1.8468 margin=1.5815 PASS
+n=108 r*=2.44 200lambda=67 C/lambda=0.34059 L_ent=2.04607 b<=1.8330 margin=1.5855 PASS
+n=109 r*=2.44 200lambda=67 C/lambda=0.33417 L_ent=2.04340 b<=1.8196 margin=1.5892 PASS
+n=110 r*=2.43 200lambda=67 C/lambda=0.32795 L_ent=2.04076 b<=1.8065 margin=1.5928 PASS
+n=111 r*=2.43 200lambda=67 C/lambda=0.32193 L_ent=2.03814 b<=1.7938 margin=1.5962 PASS
+n=112 r*=2.42 200lambda=67 C/lambda=0.31610 L_ent=2.03555 b<=1.7814 margin=1.5995 PASS
+n=113 r*=2.42 200lambda=67 C/lambda=0.31044 L_ent=2.03298 b<=1.7694 margin=1.6025 PASS
+n=114 r*=2.41 200lambda=67 C/lambda=0.30494 L_ent=2.03044 b<=1.7576 margin=1.6055 PASS
+n=115 r*=2.41 200lambda=67 C/lambda=0.29959 L_ent=2.02792 b<=1.7460 margin=1.6083 PASS
+n=116 r*=2.4 200lambda=67 C/lambda=0.29440 L_ent=2.02542 b<=1.7347 margin=1.6110 PASS
+n=117 r*=2.4 200lambda=67 C/lambda=0.28936 L_ent=2.02294 b<=1.7237 margin=1.6136 PASS
+n=118 r*=2.39 200lambda=67 C/lambda=0.28446 L_ent=2.02049 b<=1.7129 margin=1.6160 PASS
+n=119 r*=2.39 200lambda=67 C/lambda=0.27970 L_ent=2.01806 b<=1.7024 margin=1.6184 PASS
+n=120 r*=2.38 200lambda=67 C/lambda=0.27506 L_ent=2.01565 b<=1.6921 margin=1.6206 PASS
+n=121 r*=2.38 200lambda=67 C/lambda=0.27056 L_ent=2.01326 b<=1.6821 margin=1.6227 PASS
+n=122 r*=2.38 200lambda=67 C/lambda=0.26618 L_ent=2.01089 b<=1.6723 margin=1.6247 PASS
+n=123 r*=2.37 200lambda=67 C/lambda=0.26192 L_ent=2.00854 b<=1.6627 margin=1.6266 PASS
+n=124 r*=2.37 200lambda=67 C/lambda=0.25777 L_ent=2.00621 b<=1.6533 margin=1.6284 PASS
+n=125 r*=2.37 200lambda=67 C/lambda=0.25374 L_ent=2.00390 b<=1.6442 margin=1.6302 PASS
+n=126 r*=2.36 200lambda=67 C/lambda=0.24981 L_ent=2.00161 b<=1.6353 margin=1.6318 PASS
+n=127 r*=2.36 200lambda=67 C/lambda=0.24598 L_ent=1.99934 b<=1.6265 margin=1.6334 PASS
+n=128 r*=2.35 200lambda=67 C/lambda=0.24225 L_ent=1.99709 b<=1.6180 margin=1.6348 PASS
+n=129 r*=2.35 200lambda=67 C/lambda=0.23862 L_ent=1.99486 b<=1.6096 margin=1.6362 PASS
+n=130 r*=2.35 200lambda=67 C/lambda=0.23507 L_ent=1.99264 b<=1.6014 margin=1.6376 PASS
+n=131 r*=2.34 200lambda=67 C/lambda=0.23162 L_ent=1.99045 b<=1.5934 margin=1.6388 PASS
+n=132 r*=2.34 200lambda=67 C/lambda=0.22825 L_ent=1.98827 b<=1.5855 margin=1.6400 PASS
+n=133 r*=2.34 200lambda=67 C/lambda=0.22496 L_ent=1.98611 b<=1.5779 margin=1.6411 PASS
+n=134 r*=2.33 200lambda=67 C/lambda=0.22176 L_ent=1.98396 b<=1.5703 margin=1.6422 PASS
+n=135 r*=2.33 200lambda=67 C/lambda=0.21863 L_ent=1.98184 b<=1.5630 margin=1.6432 PASS
+n=136 r*=2.33 200lambda=67 C/lambda=0.21558 L_ent=1.97973 b<=1.5558 margin=1.6441 PASS
+n=137 r*=2.33 200lambda=67 C/lambda=0.21259 L_ent=1.97763 b<=1.5487 margin=1.6450 PASS
+n=138 r*=2.32 200lambda=67 C/lambda=0.20968 L_ent=1.97555 b<=1.5418 margin=1.6459 PASS
+n=139 r*=2.32 200lambda=67 C/lambda=0.20684 L_ent=1.97349 b<=1.5350 margin=1.6467 PASS
+n=140 r*=2.32 200lambda=67 C/lambda=0.20406 L_ent=1.97144 b<=1.5283 margin=1.6474 PASS
+n=141 r*=2.32 200lambda=67 C/lambda=0.20134 L_ent=1.96941 b<=1.5218 margin=1.6481 PASS
+n=142 r*=2.31 200lambda=67 C/lambda=0.19868 L_ent=1.96740 b<=1.5154 margin=1.6487 PASS
+n=143 r*=2.31 200lambda=67 C/lambda=0.19609 L_ent=1.96540 b<=1.5091 margin=1.6493 PASS
+n=144 r*=2.31 200lambda=67 C/lambda=0.19355 L_ent=1.96341 b<=1.5029 margin=1.6499 PASS
+n=145 r*=2.3 200lambda=67 C/lambda=0.19107 L_ent=1.96144 b<=1.4969 margin=1.6504 PASS
+n=146 r*=2.3 200lambda=67 C/lambda=0.18864 L_ent=1.95948 b<=1.4909 margin=1.6508 PASS
+n=147 r*=2.3 200lambda=67 C/lambda=0.18626 L_ent=1.95754 b<=1.4851 margin=1.6513 PASS
+n=148 r*=2.3 200lambda=67 C/lambda=0.18393 L_ent=1.95561 b<=1.4794 margin=1.6517 PASS
+n=149 r*=2.3 200lambda=67 C/lambda=0.18165 L_ent=1.95370 b<=1.4737 margin=1.6520 PASS
+n=150 r*=2.29 200lambda=67 C/lambda=0.17942 L_ent=1.95180 b<=1.4682 margin=1.6524 PASS
+n=151 r*=2.29 200lambda=67 C/lambda=0.17724 L_ent=1.94991 b<=1.4628 margin=1.6527 PASS
+n=152 r*=2.29 200lambda=67 C/lambda=0.17510 L_ent=1.94804 b<=1.4574 margin=1.6529 PASS
+n=153 r*=2.29 200lambda=67 C/lambda=0.17300 L_ent=1.94617 b<=1.4521 margin=1.6532 PASS
+n=154 r*=2.28 200lambda=67 C/lambda=0.17094 L_ent=1.94433 b<=1.4470 margin=1.6534 PASS
+n=155 r*=2.28 200lambda=67 C/lambda=0.16893 L_ent=1.94249 b<=1.4419 margin=1.6536 PASS
+n=156 r*=2.28 200lambda=67 C/lambda=0.16695 L_ent=1.94067 b<=1.4369 margin=1.6537 PASS
+n=157 r*=2.28 200lambda=67 C/lambda=0.16502 L_ent=1.93886 b<=1.4320 margin=1.6538 PASS
+n=158 r*=2.28 200lambda=67 C/lambda=0.16312 L_ent=1.93706 b<=1.4271 margin=1.6539 PASS
+n=159 r*=2.27 200lambda=67 C/lambda=0.16126 L_ent=1.93527 b<=1.4224 margin=1.6540 PASS
+n=160 r*=2.27 200lambda=67 C/lambda=0.15944 L_ent=1.93350 b<=1.4177 margin=1.6541 PASS
+n=161 r*=2.27 200lambda=67 C/lambda=0.15765 L_ent=1.93174 b<=1.4131 margin=1.6541 PASS
+n=162 r*=2.27 200lambda=67 C/lambda=0.15589 L_ent=1.92999 b<=1.4086 margin=1.6541 PASS
+n=163 r*=2.27 200lambda=67 C/lambda=0.15417 L_ent=1.92825 b<=1.4041 margin=1.6541 PASS
+n=164 r*=2.27 200lambda=67 C/lambda=0.15248 L_ent=1.92652 b<=1.3998 margin=1.6540 PASS
+n=165 r*=2.26 200lambda=67 C/lambda=0.15082 L_ent=1.92480 b<=1.3955 margin=1.6540 PASS
+n=166 r*=2.26 200lambda=67 C/lambda=0.14920 L_ent=1.92310 b<=1.3912 margin=1.6539 PASS
+n=167 r*=2.26 200lambda=67 C/lambda=0.14760 L_ent=1.92141 b<=1.3871 margin=1.6538 PASS
+n=168 r*=2.26 200lambda=67 C/lambda=0.14603 L_ent=1.91972 b<=1.3830 margin=1.6537 PASS
+n=169 r*=2.26 200lambda=67 C/lambda=0.14450 L_ent=1.91805 b<=1.3789 margin=1.6536 PASS
+n=170 r*=2.26 200lambda=67 C/lambda=0.14298 L_ent=1.91639 b<=1.3750 margin=1.6534 PASS
+n=171 r*=2.25 200lambda=67 C/lambda=0.14150 L_ent=1.91474 b<=1.3711 margin=1.6532 PASS
+n=172 r*=2.25 200lambda=67 C/lambda=0.14004 L_ent=1.91310 b<=1.3672 margin=1.6531 PASS
+n=173 r*=2.25 200lambda=67 C/lambda=0.13861 L_ent=1.91146 b<=1.3634 margin=1.6529 PASS
+n=174 r*=2.25 200lambda=67 C/lambda=0.13720 L_ent=1.90984 b<=1.3597 margin=1.6526 PASS
+n=175 r*=2.25 200lambda=67 C/lambda=0.13582 L_ent=1.90823 b<=1.3560 margin=1.6524 PASS
+n=176 r*=2.25 200lambda=67 C/lambda=0.13446 L_ent=1.90663 b<=1.3524 margin=1.6522 PASS
+n=177 r*=2.25 200lambda=67 C/lambda=0.13313 L_ent=1.90504 b<=1.3488 margin=1.6519 PASS
+n=178 r*=2.24 200lambda=67 C/lambda=0.13181 L_ent=1.90346 b<=1.3453 margin=1.6516 PASS
+n=179 r*=2.24 200lambda=67 C/lambda=0.13052 L_ent=1.90189 b<=1.3419 margin=1.6514 PASS
+n=180 r*=2.24 200lambda=67 C/lambda=0.12925 L_ent=1.90032 b<=1.3384 margin=1.6511 PASS
+n=181 r*=2.24 200lambda=67 C/lambda=0.12801 L_ent=1.89877 b<=1.3351 margin=1.6508 PASS
+n=182 r*=2.24 200lambda=67 C/lambda=0.12678 L_ent=1.89723 b<=1.3318 margin=1.6504 PASS
+n=183 r*=2.24 200lambda=67 C/lambda=0.12557 L_ent=1.89569 b<=1.3285 margin=1.6501 PASS
+n=184 r*=2.24 200lambda=67 C/lambda=0.12438 L_ent=1.89417 b<=1.3253 margin=1.6498 PASS
+n=185 r*=2.23 200lambda=67 C/lambda=0.12322 L_ent=1.89265 b<=1.3221 margin=1.6494 PASS
+n=186 r*=2.23 200lambda=67 C/lambda=0.12207 L_ent=1.89114 b<=1.3190 margin=1.6491 PASS
+n=187 r*=2.23 200lambda=67 C/lambda=0.12094 L_ent=1.88964 b<=1.3159 margin=1.6487 PASS
+n=188 r*=2.23 200lambda=67 C/lambda=0.11982 L_ent=1.88815 b<=1.3129 margin=1.6483 PASS
+n=189 r*=2.23 200lambda=67 C/lambda=0.11873 L_ent=1.88667 b<=1.3099 margin=1.6479 PASS
+n=190 r*=2.23 200lambda=67 C/lambda=0.11765 L_ent=1.88519 b<=1.3069 margin=1.6475 PASS
+n=191 r*=2.23 200lambda=67 C/lambda=0.11659 L_ent=1.88373 b<=1.3040 margin=1.6471 PASS
+n=192 r*=2.23 200lambda=67 C/lambda=0.11554 L_ent=1.88227 b<=1.3011 margin=1.6467 PASS
+n=193 r*=2.22 200lambda=67 C/lambda=0.11452 L_ent=1.88082 b<=1.2983 margin=1.6463 PASS
+n=194 r*=2.22 200lambda=67 C/lambda=0.11350 L_ent=1.87938 b<=1.2955 margin=1.6459 PASS
+n=195 r*=2.22 200lambda=67 C/lambda=0.11251 L_ent=1.87795 b<=1.2928 margin=1.6454 PASS
+n=196 r*=2.22 200lambda=67 C/lambda=0.11152 L_ent=1.87652 b<=1.2900 margin=1.6450 PASS
+n=197 r*=2.22 200lambda=67 C/lambda=0.11055 L_ent=1.87510 b<=1.2873 margin=1.6446 PASS
+n=198 r*=2.22 200lambda=67 C/lambda=0.10960 L_ent=1.87370 b<=1.2847 margin=1.6441 PASS
+n=199 r*=2.22 200lambda=67 C/lambda=0.10866 L_ent=1.87229 b<=1.2820 margin=1.6436 PASS
+n=200 r*=2.22 200lambda=67 C/lambda=0.10773 L_ent=1.87090 b<=1.2794 margin=1.6432 PASS
+n=201 r*=2.22 200lambda=67 C/lambda=0.10682 L_ent=1.86951 b<=1.2769 margin=1.6427 PASS
+n=202 r*=2.22 200lambda=67 C/lambda=0.10592 L_ent=1.86813 b<=1.2744 margin=1.6422 PASS
+n=203 r*=2.21 200lambda=67 C/lambda=0.10504 L_ent=1.86676 b<=1.2719 margin=1.6417 PASS
+n=204 r*=2.21 200lambda=67 C/lambda=0.10416 L_ent=1.86540 b<=1.2694 margin=1.6412 PASS
+n=205 r*=2.21 200lambda=67 C/lambda=0.10330 L_ent=1.86404 b<=1.2670 margin=1.6407 PASS
+n=206 r*=2.21 200lambda=67 C/lambda=0.10245 L_ent=1.86269 b<=1.2646 margin=1.6402 PASS
+n=207 r*=2.21 200lambda=67 C/lambda=0.10162 L_ent=1.86135 b<=1.2622 margin=1.6397 PASS
+n=208 r*=2.21 200lambda=67 C/lambda=0.10079 L_ent=1.86001 b<=1.2599 margin=1.6392 PASS
+n=209 r*=2.21 200lambda=67 C/lambda=0.09998 L_ent=1.85868 b<=1.2576 margin=1.6387 PASS
+n=210 r*=2.21 200lambda=67 C/lambda=0.09918 L_ent=1.85736 b<=1.2553 margin=1.6382 PASS
+n=211 r*=2.21 200lambda=67 C/lambda=0.09839 L_ent=1.85604 b<=1.2531 margin=1.6377 PASS
+n=212 r*=2.21 200lambda=67 C/lambda=0.09761 L_ent=1.85473 b<=1.2509 margin=1.6371 PASS
+n=213 r*=2.2 200lambda=67 C/lambda=0.09684 L_ent=1.85343 b<=1.2487 margin=1.6366 PASS
+n=214 r*=2.2 200lambda=67 C/lambda=0.09608 L_ent=1.85213 b<=1.2465 margin=1.6361 PASS
+n=215 r*=2.2 200lambda=67 C/lambda=0.09534 L_ent=1.85085 b<=1.2444 margin=1.6355 PASS
+n=216 r*=2.2 200lambda=67 C/lambda=0.09460 L_ent=1.84956 b<=1.2423 margin=1.6350 PASS
+n=217 r*=2.2 200lambda=67 C/lambda=0.09387 L_ent=1.84829 b<=1.2402 margin=1.6344 PASS
+n=218 r*=2.2 200lambda=67 C/lambda=0.09315 L_ent=1.84702 b<=1.2382 margin=1.6339 PASS
+n=219 r*=2.2 200lambda=67 C/lambda=0.09244 L_ent=1.84575 b<=1.2361 margin=1.6333 PASS
+n=220 r*=2.2 200lambda=67 C/lambda=0.09174 L_ent=1.84450 b<=1.2341 margin=1.6328 PASS
+n=221 r*=2.2 200lambda=67 C/lambda=0.09105 L_ent=1.84325 b<=1.2322 margin=1.6322 PASS
+n=222 r*=2.2 200lambda=67 C/lambda=0.09037 L_ent=1.84200 b<=1.2302 margin=1.6316 PASS
+n=223 r*=2.2 200lambda=67 C/lambda=0.08970 L_ent=1.84076 b<=1.2283 margin=1.6311 PASS
+n=224 r*=2.2 200lambda=67 C/lambda=0.08904 L_ent=1.83953 b<=1.2264 margin=1.6305 PASS
+n=225 r*=2.2 200lambda=67 C/lambda=0.08838 L_ent=1.83830 b<=1.2245 margin=1.6299 PASS
+n=226 r*=2.19 200lambda=67 C/lambda=0.08774 L_ent=1.83708 b<=1.2227 margin=1.6293 PASS
+n=227 r*=2.19 200lambda=67 C/lambda=0.08710 L_ent=1.83587 b<=1.2208 margin=1.6288 PASS
+n=228 r*=2.19 200lambda=67 C/lambda=0.08647 L_ent=1.83466 b<=1.2190 margin=1.6282 PASS
+n=229 r*=2.19 200lambda=67 C/lambda=0.08585 L_ent=1.83345 b<=1.2172 margin=1.6276 PASS
+n=230 r*=2.19 200lambda=67 C/lambda=0.08523 L_ent=1.83226 b<=1.2154 margin=1.6270 PASS
+n=231 r*=2.19 200lambda=67 C/lambda=0.08463 L_ent=1.83106 b<=1.2137 margin=1.6264 PASS
+n=232 r*=2.19 200lambda=67 C/lambda=0.08403 L_ent=1.82988 b<=1.2120 margin=1.6258 PASS
+n=233 r*=2.19 200lambda=67 C/lambda=0.08344 L_ent=1.82870 b<=1.2102 margin=1.6253 PASS
+n=234 r*=2.19 200lambda=67 C/lambda=0.08285 L_ent=1.82752 b<=1.2086 margin=1.6247 PASS
+n=235 r*=2.19 200lambda=67 C/lambda=0.08227 L_ent=1.82635 b<=1.2069 margin=1.6241 PASS
+n=236 r*=2.19 200lambda=67 C/lambda=0.08170 L_ent=1.82519 b<=1.2052 margin=1.6235 PASS
+n=237 r*=2.19 200lambda=67 C/lambda=0.08114 L_ent=1.82403 b<=1.2036 margin=1.6229 PASS
+n=238 r*=2.19 200lambda=67 C/lambda=0.08058 L_ent=1.82287 b<=1.2020 margin=1.6223 PASS
+n=239 r*=2.19 200lambda=67 C/lambda=0.08004 L_ent=1.82172 b<=1.2004 margin=1.6217 PASS
+n=240 r*=2.18 200lambda=67 C/lambda=0.07949 L_ent=1.82058 b<=1.1988 margin=1.6211 PASS
+n=241 r*=2.18 200lambda=67 C/lambda=0.07895 L_ent=1.81944 b<=1.1972 margin=1.6205 PASS
+n=242 r*=2.18 200lambda=67 C/lambda=0.07842 L_ent=1.81831 b<=1.1957 margin=1.6199 PASS
+n=243 r*=2.18 200lambda=67 C/lambda=0.07789 L_ent=1.81718 b<=1.1941 margin=1.6193 PASS
+n=244 r*=2.18 200lambda=67 C/lambda=0.07738 L_ent=1.81606 b<=1.1926 margin=1.6187 PASS
+n=245 r*=2.18 200lambda=67 C/lambda=0.07686 L_ent=1.81494 b<=1.1911 margin=1.6181 PASS
+n=246 r*=2.18 200lambda=67 C/lambda=0.07635 L_ent=1.81383 b<=1.1896 margin=1.6175 PASS
+n=247 r*=2.18 200lambda=67 C/lambda=0.07585 L_ent=1.81272 b<=1.1881 margin=1.6169 PASS
+n=248 r*=2.18 200lambda=67 C/lambda=0.07536 L_ent=1.81161 b<=1.1867 margin=1.6163 PASS
+n=249 r*=2.18 200lambda=67 C/lambda=0.07487 L_ent=1.81052 b<=1.1852 margin=1.6156 PASS
+n=250 r*=2.18 200lambda=67 C/lambda=0.07438 L_ent=1.80942 b<=1.1838 margin=1.6150 PASS
+n=251 r*=2.18 200lambda=67 C/lambda=0.07390 L_ent=1.80833 b<=1.1824 margin=1.6144 PASS
+n=252 r*=2.18 200lambda=67 C/lambda=0.07343 L_ent=1.80725 b<=1.1810 margin=1.6138 PASS
+n=253 r*=2.18 200lambda=67 C/lambda=0.07296 L_ent=1.80617 b<=1.1796 margin=1.6132 PASS
+n=254 r*=2.18 200lambda=67 C/lambda=0.07250 L_ent=1.80509 b<=1.1783 margin=1.6126 PASS
+n=255 r*=2.18 200lambda=67 C/lambda=0.07204 L_ent=1.80402 b<=1.1769 margin=1.6120 PASS
+n=256 r*=2.18 200lambda=67 C/lambda=0.07159 L_ent=1.80296 b<=1.1756 margin=1.6114 PASS
+n=257 r*=2.17 200lambda=67 C/lambda=0.07114 L_ent=1.80190 b<=1.1743 margin=1.6108 PASS
+n=258 r*=2.17 200lambda=67 C/lambda=0.07070 L_ent=1.80084 b<=1.1730 margin=1.6101 PASS
+n=259 r*=2.17 200lambda=67 C/lambda=0.07026 L_ent=1.79979 b<=1.1717 margin=1.6095 PASS
+n=260 r*=2.17 200lambda=67 C/lambda=0.06983 L_ent=1.79874 b<=1.1704 margin=1.6089 PASS
+n=261 r*=2.17 200lambda=67 C/lambda=0.06940 L_ent=1.79770 b<=1.1691 margin=1.6083 PASS
+n=262 r*=2.17 200lambda=67 C/lambda=0.06897 L_ent=1.79666 b<=1.1679 margin=1.6077 PASS
+n=263 r*=2.17 200lambda=67 C/lambda=0.06855 L_ent=1.79562 b<=1.1666 margin=1.6071 PASS
+n=264 r*=2.17 200lambda=67 C/lambda=0.06814 L_ent=1.79459 b<=1.1654 margin=1.6065 PASS
+n=265 r*=2.17 200lambda=67 C/lambda=0.06773 L_ent=1.79357 b<=1.1642 margin=1.6058 PASS
+n=266 r*=2.17 200lambda=67 C/lambda=0.06732 L_ent=1.79254 b<=1.1630 margin=1.6052 PASS
+n=267 r*=2.17 200lambda=67 C/lambda=0.06692 L_ent=1.79153 b<=1.1618 margin=1.6046 PASS
+n=268 r*=2.17 200lambda=67 C/lambda=0.06652 L_ent=1.79051 b<=1.1607 margin=1.6040 PASS
+n=269 r*=2.17 200lambda=67 C/lambda=0.06613 L_ent=1.78950 b<=1.1595 margin=1.6034 PASS
+n=270 r*=2.17 200lambda=67 C/lambda=0.06574 L_ent=1.78850 b<=1.1584 margin=1.6028 PASS
+n=271 r*=2.17 200lambda=67 C/lambda=0.06536 L_ent=1.78750 b<=1.1573 margin=1.6021 PASS
+n=272 r*=2.17 200lambda=67 C/lambda=0.06497 L_ent=1.78650 b<=1.1561 margin=1.6015 PASS
+n=273 r*=2.17 200lambda=67 C/lambda=0.06460 L_ent=1.78551 b<=1.1550 margin=1.6009 PASS
+n=274 r*=2.17 200lambda=67 C/lambda=0.06422 L_ent=1.78452 b<=1.1540 margin=1.6003 PASS
+n=275 r*=2.17 200lambda=67 C/lambda=0.06385 L_ent=1.78353 b<=1.1529 margin=1.5997 PASS
+n=276 r*=2.17 200lambda=67 C/lambda=0.06349 L_ent=1.78255 b<=1.1518 margin=1.5991 PASS
+n=277 r*=2.17 200lambda=67 C/lambda=0.06313 L_ent=1.78157 b<=1.1508 margin=1.5984 PASS
+n=278 r*=2.17 200lambda=67 C/lambda=0.06299 L_ent=1.78060 b<=1.1538 margin=1.5976 PASS
+n=279 r*=2.17 200lambda=67 C/lambda=0.06263 L_ent=1.77963 b<=1.1527 margin=1.5970 PASS
+n=280 r*=2.17 200lambda=67 C/lambda=0.06228 L_ent=1.77866 b<=1.1517 margin=1.5964 PASS
+n=281 r*=2.17 200lambda=67 C/lambda=0.06193 L_ent=1.77770 b<=1.1507 margin=1.5958 PASS
+n=282 r*=2.16 200lambda=67 C/lambda=0.06159 L_ent=1.77674 b<=1.1497 margin=1.5952 PASS
+n=283 r*=2.16 200lambda=67 C/lambda=0.06125 L_ent=1.77579 b<=1.1487 margin=1.5945 PASS
+n=284 r*=2.16 200lambda=67 C/lambda=0.06091 L_ent=1.77484 b<=1.1477 margin=1.5939 PASS
+n=285 r*=2.16 200lambda=67 C/lambda=0.06057 L_ent=1.77389 b<=1.1467 margin=1.5933 PASS
+n=286 r*=2.16 200lambda=67 C/lambda=0.06024 L_ent=1.77294 b<=1.1458 margin=1.5927 PASS
+n=287 r*=2.16 200lambda=67 C/lambda=0.05991 L_ent=1.77200 b<=1.1448 margin=1.5921 PASS
+n=288 r*=2.16 200lambda=67 C/lambda=0.05959 L_ent=1.77107 b<=1.1439 margin=1.5915 PASS
+n=289 r*=2.16 200lambda=67 C/lambda=0.05926 L_ent=1.77013 b<=1.1430 margin=1.5909 PASS
+n=290 r*=2.16 200lambda=67 C/lambda=0.05894 L_ent=1.76920 b<=1.1421 margin=1.5903 PASS
+n=291 r*=2.16 200lambda=67 C/lambda=0.05863 L_ent=1.76828 b<=1.1412 margin=1.5896 PASS
+n=292 r*=2.16 200lambda=67 C/lambda=0.05832 L_ent=1.76736 b<=1.1403 margin=1.5890 PASS
+n=293 r*=2.16 200lambda=67 C/lambda=0.05801 L_ent=1.76644 b<=1.1394 margin=1.5884 PASS
+n=294 r*=2.16 200lambda=67 C/lambda=0.05770 L_ent=1.76552 b<=1.1385 margin=1.5878 PASS
+n=295 r*=2.16 200lambda=67 C/lambda=0.05739 L_ent=1.76461 b<=1.1376 margin=1.5872 PASS
+n=296 r*=2.16 200lambda=67 C/lambda=0.05709 L_ent=1.76370 b<=1.1368 margin=1.5866 PASS
+n=297 r*=2.16 200lambda=67 C/lambda=0.05679 L_ent=1.76279 b<=1.1359 margin=1.5860 PASS
+n=298 r*=2.16 200lambda=67 C/lambda=0.05650 L_ent=1.76189 b<=1.1351 margin=1.5854 PASS
+n=299 r*=2.16 200lambda=67 C/lambda=0.05621 L_ent=1.76099 b<=1.1343 margin=1.5848 PASS
+n=300 r*=2.16 200lambda=67 C/lambda=0.05592 L_ent=1.76010 b<=1.1334 margin=1.5842 PASS
+n=301 r*=2.16 200lambda=67 C/lambda=0.05563 L_ent=1.75920 b<=1.1326 margin=1.5836 PASS
+n=302 r*=2.16 200lambda=67 C/lambda=0.05534 L_ent=1.75832 b<=1.1318 margin=1.5830 PASS
+n=303 r*=2.16 200lambda=67 C/lambda=0.05506 L_ent=1.75743 b<=1.1310 margin=1.5824 PASS
+n=304 r*=2.16 200lambda=67 C/lambda=0.05478 L_ent=1.75655 b<=1.1303 margin=1.5818 PASS
+n=305 r*=2.16 200lambda=67 C/lambda=0.05451 L_ent=1.75567 b<=1.1295 margin=1.5812 PASS
+n=306 r*=2.16 200lambda=67 C/lambda=0.05423 L_ent=1.75479 b<=1.1287 margin=1.5806 PASS
+n=307 r*=2.16 200lambda=67 C/lambda=0.05396 L_ent=1.75392 b<=1.1280 margin=1.5800 PASS
+n=308 r*=2.16 200lambda=67 C/lambda=0.05369 L_ent=1.75305 b<=1.1272 margin=1.5794 PASS
+n=309 r*=2.16 200lambda=67 C/lambda=0.05342 L_ent=1.75218 b<=1.1265 margin=1.5788 PASS
+n=310 r*=2.16 200lambda=67 C/lambda=0.05316 L_ent=1.75132 b<=1.1257 margin=1.5782 PASS
+n=311 r*=2.15 200lambda=67 C/lambda=0.05289 L_ent=1.75046 b<=1.1250 margin=1.5776 PASS
+n=312 r*=2.15 200lambda=67 C/lambda=0.05263 L_ent=1.74960 b<=1.1243 margin=1.5770 PASS
+n=313 r*=2.15 200lambda=67 C/lambda=0.05238 L_ent=1.74874 b<=1.1236 margin=1.5764 PASS
+n=314 r*=2.15 200lambda=67 C/lambda=0.05212 L_ent=1.74789 b<=1.1229 margin=1.5758 PASS
+n=315 r*=2.15 200lambda=67 C/lambda=0.05187 L_ent=1.74704 b<=1.1222 margin=1.5752 PASS
+n=316 r*=2.15 200lambda=67 C/lambda=0.05162 L_ent=1.74620 b<=1.1215 margin=1.5746 PASS
+n=317 r*=2.15 200lambda=67 C/lambda=0.05137 L_ent=1.74535 b<=1.1208 margin=1.5740 PASS
+n=318 r*=2.15 200lambda=67 C/lambda=0.05112 L_ent=1.74451 b<=1.1202 margin=1.5734 PASS
+n=319 r*=2.15 200lambda=67 C/lambda=0.05088 L_ent=1.74368 b<=1.1195 margin=1.5728 PASS
+n=320 r*=2.15 200lambda=67 C/lambda=0.05064 L_ent=1.74284 b<=1.1189 margin=1.5722 PASS
+n=321 r*=2.15 200lambda=67 C/lambda=0.05040 L_ent=1.74201 b<=1.1182 margin=1.5716 PASS
+n=322 r*=2.15 200lambda=67 C/lambda=0.05016 L_ent=1.74118 b<=1.1176 margin=1.5710 PASS
+n=323 r*=2.15 200lambda=67 C/lambda=0.04992 L_ent=1.74035 b<=1.1170 margin=1.5704 PASS
+n=324 r*=2.15 200lambda=67 C/lambda=0.04969 L_ent=1.73953 b<=1.1163 margin=1.5698 PASS
+n=325 r*=2.15 200lambda=67 C/lambda=0.04946 L_ent=1.73871 b<=1.1157 margin=1.5693 PASS
+n=326 r*=2.15 200lambda=67 C/lambda=0.04923 L_ent=1.73789 b<=1.1151 margin=1.5687 PASS
+n=327 r*=2.15 200lambda=67 C/lambda=0.04900 L_ent=1.73708 b<=1.1145 margin=1.5681 PASS
+n=328 r*=2.15 200lambda=67 C/lambda=0.04877 L_ent=1.73627 b<=1.1139 margin=1.5675 PASS
+n=329 r*=2.15 200lambda=67 C/lambda=0.04855 L_ent=1.73546 b<=1.1133 margin=1.5669 PASS
+n=330 r*=2.15 200lambda=67 C/lambda=0.04832 L_ent=1.73465 b<=1.1127 margin=1.5663 PASS
+n=331 r*=2.15 200lambda=67 C/lambda=0.04810 L_ent=1.73385 b<=1.1122 margin=1.5657 PASS
+n=332 r*=2.15 200lambda=67 C/lambda=0.04788 L_ent=1.73305 b<=1.1116 margin=1.5652 PASS
+n=333 r*=2.15 200lambda=67 C/lambda=0.04767 L_ent=1.73225 b<=1.1110 margin=1.5646 PASS
+n=334 r*=2.15 200lambda=67 C/lambda=0.04745 L_ent=1.73145 b<=1.1105 margin=1.5640 PASS
+n=335 r*=2.15 200lambda=67 C/lambda=0.04724 L_ent=1.73066 b<=1.1099 margin=1.5634 PASS
+n=336 r*=2.15 200lambda=67 C/lambda=0.04703 L_ent=1.72987 b<=1.1094 margin=1.5628 PASS
+n=337 r*=2.15 200lambda=67 C/lambda=0.04682 L_ent=1.72908 b<=1.1089 margin=1.5623 PASS
+n=338 r*=2.15 200lambda=67 C/lambda=0.04661 L_ent=1.72829 b<=1.1083 margin=1.5617 PASS
+n=339 r*=2.15 200lambda=67 C/lambda=0.04640 L_ent=1.72751 b<=1.1078 margin=1.5611 PASS
+n=340 r*=2.15 200lambda=67 C/lambda=0.04620 L_ent=1.72673 b<=1.1073 margin=1.5605 PASS
+n=341 r*=2.15 200lambda=67 C/lambda=0.04599 L_ent=1.72595 b<=1.1068 margin=1.5600 PASS
+n=342 r*=2.15 200lambda=67 C/lambda=0.04579 L_ent=1.72518 b<=1.1063 margin=1.5594 PASS
+n=343 r*=2.15 200lambda=67 C/lambda=0.04559 L_ent=1.72440 b<=1.1058 margin=1.5588 PASS
+n=344 r*=2.15 200lambda=67 C/lambda=0.04539 L_ent=1.72363 b<=1.1053 margin=1.5582 PASS
+n=345 r*=2.15 200lambda=67 C/lambda=0.04520 L_ent=1.72287 b<=1.1048 margin=1.5577 PASS
+n=346 r*=2.15 200lambda=67 C/lambda=0.04500 L_ent=1.72210 b<=1.1043 margin=1.5571 PASS
+n=347 r*=2.15 200lambda=67 C/lambda=0.04481 L_ent=1.72134 b<=1.1038 margin=1.5565 PASS
+n=348 r*=2.15 200lambda=67 C/lambda=0.04462 L_ent=1.72058 b<=1.1034 margin=1.5560 PASS
+n=349 r*=2.15 200lambda=67 C/lambda=0.04443 L_ent=1.71982 b<=1.1029 margin=1.5554 PASS
+n=350 r*=2.15 200lambda=67 C/lambda=0.04424 L_ent=1.71906 b<=1.1024 margin=1.5548 PASS
+n=351 r*=2.15 200lambda=67 C/lambda=0.04405 L_ent=1.71831 b<=1.1020 margin=1.5543 PASS
+n=352 r*=2.15 200lambda=67 C/lambda=0.04386 L_ent=1.71756 b<=1.1015 margin=1.5537 PASS
+n=353 r*=2.14 200lambda=67 C/lambda=0.04368 L_ent=1.71681 b<=1.1011 margin=1.5531 PASS
+n=354 r*=2.14 200lambda=67 C/lambda=0.04349 L_ent=1.71606 b<=1.1006 margin=1.5526 PASS
+n=355 r*=2.14 200lambda=67 C/lambda=0.04331 L_ent=1.71532 b<=1.1002 margin=1.5520 PASS
+n=356 r*=2.14 200lambda=67 C/lambda=0.04313 L_ent=1.71458 b<=1.0998 margin=1.5514 PASS
+n=357 r*=2.14 200lambda=67 C/lambda=0.04295 L_ent=1.71384 b<=1.0994 margin=1.5509 PASS
+n=358 r*=2.14 200lambda=67 C/lambda=0.04277 L_ent=1.71310 b<=1.0989 margin=1.5503 PASS
+n=359 r*=2.14 200lambda=67 C/lambda=0.04260 L_ent=1.71236 b<=1.0985 margin=1.5498 PASS
+n=360 r*=2.14 200lambda=67 C/lambda=0.04242 L_ent=1.71163 b<=1.0981 margin=1.5492 PASS
+n=361 r*=2.14 200lambda=67 C/lambda=0.04225 L_ent=1.71090 b<=1.0977 margin=1.5487 PASS
+n=362 r*=2.14 200lambda=67 C/lambda=0.04208 L_ent=1.71017 b<=1.0973 margin=1.5481 PASS
+n=363 r*=2.14 200lambda=67 C/lambda=0.04190 L_ent=1.70945 b<=1.0969 margin=1.5475 PASS
+n=364 r*=2.14 200lambda=67 C/lambda=0.04173 L_ent=1.70872 b<=1.0966 margin=1.5470 PASS
+n=365 r*=2.14 200lambda=67 C/lambda=0.04157 L_ent=1.70800 b<=1.0962 margin=1.5464 PASS
+n=366 r*=2.14 200lambda=67 C/lambda=0.04140 L_ent=1.70728 b<=1.0958 margin=1.5459 PASS
+n=367 r*=2.14 200lambda=67 C/lambda=0.04123 L_ent=1.70656 b<=1.0954 margin=1.5453 PASS
+n=368 r*=2.14 200lambda=67 C/lambda=0.04107 L_ent=1.70585 b<=1.0951 margin=1.5448 PASS
+n=369 r*=2.14 200lambda=67 C/lambda=0.04090 L_ent=1.70513 b<=1.0947 margin=1.5442 PASS
+n=370 r*=2.14 200lambda=67 C/lambda=0.04074 L_ent=1.70442 b<=1.0943 margin=1.5437 PASS
+n=371 r*=2.14 200lambda=67 C/lambda=0.04058 L_ent=1.70372 b<=1.0940 margin=1.5431 PASS
+n=372 r*=2.14 200lambda=67 C/lambda=0.04042 L_ent=1.70301 b<=1.0937 margin=1.5426 PASS
+n=373 r*=2.14 200lambda=67 C/lambda=0.04026 L_ent=1.70230 b<=1.0933 margin=1.5420 PASS
+n=374 r*=2.14 200lambda=67 C/lambda=0.04010 L_ent=1.70160 b<=1.0930 margin=1.5415 PASS
+n=375 r*=2.14 200lambda=67 C/lambda=0.03995 L_ent=1.70090 b<=1.0926 margin=1.5410 PASS
+n=376 r*=2.14 200lambda=67 C/lambda=0.03979 L_ent=1.70020 b<=1.0923 margin=1.5404 PASS
+n=377 r*=2.14 200lambda=67 C/lambda=0.03964 L_ent=1.69951 b<=1.0920 margin=1.5399 PASS
+n=378 r*=2.14 200lambda=67 C/lambda=0.03948 L_ent=1.69881 b<=1.0917 margin=1.5393 PASS
+n=379 r*=2.14 200lambda=67 C/lambda=0.03933 L_ent=1.69812 b<=1.0914 margin=1.5388 PASS
+n=380 r*=2.14 200lambda=67 C/lambda=0.03918 L_ent=1.69743 b<=1.0911 margin=1.5382 PASS
+n=381 r*=2.14 200lambda=67 C/lambda=0.03903 L_ent=1.69674 b<=1.0907 margin=1.5377 PASS
+n=382 r*=2.14 200lambda=67 C/lambda=0.03888 L_ent=1.69605 b<=1.0904 margin=1.5372 PASS
+n=383 r*=2.14 200lambda=67 C/lambda=0.03873 L_ent=1.69537 b<=1.0901 margin=1.5366 PASS
+n=384 r*=2.14 200lambda=67 C/lambda=0.03859 L_ent=1.69469 b<=1.0899 margin=1.5361 PASS
+n=385 r*=2.14 200lambda=67 C/lambda=0.03844 L_ent=1.69401 b<=1.0896 margin=1.5356 PASS
+n=386 r*=2.14 200lambda=67 C/lambda=0.03829 L_ent=1.69333 b<=1.0893 margin=1.5350 PASS
+n=387 r*=2.14 200lambda=67 C/lambda=0.03815 L_ent=1.69265 b<=1.0890 margin=1.5345 PASS
+n=388 r*=2.14 200lambda=67 C/lambda=0.03801 L_ent=1.69198 b<=1.0887 margin=1.5340 PASS
+n=389 r*=2.14 200lambda=67 C/lambda=0.03787 L_ent=1.69130 b<=1.0885 margin=1.5334 PASS
+n=390 r*=2.14 200lambda=67 C/lambda=0.03773 L_ent=1.69063 b<=1.0882 margin=1.5329 PASS
+n=391 r*=2.14 200lambda=67 C/lambda=0.03759 L_ent=1.68996 b<=1.0879 margin=1.5324 PASS
+n=392 r*=2.14 200lambda=67 C/lambda=0.03745 L_ent=1.68930 b<=1.0877 margin=1.5319 PASS
+n=393 r*=2.14 200lambda=67 C/lambda=0.03731 L_ent=1.68863 b<=1.0874 margin=1.5313 PASS
+n=394 r*=2.14 200lambda=67 C/lambda=0.03717 L_ent=1.68797 b<=1.0872 margin=1.5308 PASS
+n=395 r*=2.14 200lambda=67 C/lambda=0.03704 L_ent=1.68731 b<=1.0869 margin=1.5303 PASS
+n=396 r*=2.14 200lambda=67 C/lambda=0.03690 L_ent=1.68665 b<=1.0867 margin=1.5297 PASS
+n=397 r*=2.14 200lambda=67 C/lambda=0.03677 L_ent=1.68599 b<=1.0864 margin=1.5292 PASS
+n=398 r*=2.14 200lambda=67 C/lambda=0.03663 L_ent=1.68533 b<=1.0862 margin=1.5287 PASS
+n=399 r*=2.14 200lambda=67 C/lambda=0.03650 L_ent=1.68468 b<=1.0860 margin=1.5282 PASS
+n=400 r*=2.14 200lambda=67 C/lambda=0.03637 L_ent=1.68403 b<=1.0858 margin=1.5277 PASS
+n=401 r*=2.14 200lambda=67 C/lambda=0.03624 L_ent=1.68338 b<=1.0855 margin=1.5271 PASS
+n=402 r*=2.14 200lambda=67 C/lambda=0.03611 L_ent=1.68273 b<=1.0853 margin=1.5266 PASS
+n=403 r*=2.14 200lambda=67 C/lambda=0.03598 L_ent=1.68208 b<=1.0851 margin=1.5261 PASS
+n=404 r*=2.14 200lambda=67 C/lambda=0.03585 L_ent=1.68144 b<=1.0849 margin=1.5256 PASS
+n=405 r*=2.14 200lambda=67 C/lambda=0.03573 L_ent=1.68079 b<=1.0847 margin=1.5251 PASS
+n=406 r*=2.14 200lambda=67 C/lambda=0.03560 L_ent=1.68015 b<=1.0845 margin=1.5246 PASS
+n=407 r*=2.14 200lambda=67 C/lambda=0.03547 L_ent=1.67951 b<=1.0843 margin=1.5240 PASS
+n=408 r*=2.14 200lambda=67 C/lambda=0.03535 L_ent=1.67887 b<=1.0841 margin=1.5235 PASS
+n=409 r*=2.14 200lambda=67 C/lambda=0.03523 L_ent=1.67824 b<=1.0839 margin=1.5230 PASS
+n=410 r*=2.14 200lambda=67 C/lambda=0.03510 L_ent=1.67760 b<=1.0837 margin=1.5225 PASS
+n=411 r*=2.14 200lambda=67 C/lambda=0.03498 L_ent=1.67697 b<=1.0835 margin=1.5220 PASS
+n=412 r*=2.14 200lambda=67 C/lambda=0.03486 L_ent=1.67634 b<=1.0833 margin=1.5215 PASS
+n=413 r*=2.14 200lambda=67 C/lambda=0.03474 L_ent=1.67571 b<=1.0831 margin=1.5210 PASS
+n=414 r*=2.14 200lambda=67 C/lambda=0.03462 L_ent=1.67508 b<=1.0830 margin=1.5205 PASS
+n=415 r*=2.14 200lambda=67 C/lambda=0.03450 L_ent=1.67445 b<=1.0828 margin=1.5200 PASS
+n=416 r*=2.14 200lambda=67 C/lambda=0.03438 L_ent=1.67383 b<=1.0826 margin=1.5194 PASS
+n=417 r*=2.14 200lambda=67 C/lambda=0.03426 L_ent=1.67321 b<=1.0824 margin=1.5189 PASS
+n=418 r*=2.14 200lambda=67 C/lambda=0.03415 L_ent=1.67259 b<=1.0823 margin=1.5184 PASS
+n=419 r*=2.14 200lambda=67 C/lambda=0.03403 L_ent=1.67197 b<=1.0821 margin=1.5179 PASS
+n=420 r*=2.14 200lambda=67 C/lambda=0.03391 L_ent=1.67135 b<=1.0820 margin=1.5174 PASS
+n=421 r*=2.14 200lambda=67 C/lambda=0.03380 L_ent=1.67073 b<=1.0818 margin=1.5169 PASS
+n=422 r*=2.14 200lambda=67 C/lambda=0.03369 L_ent=1.67012 b<=1.0816 margin=1.5164 PASS
+n=423 r*=2.14 200lambda=67 C/lambda=0.03357 L_ent=1.66950 b<=1.0815 margin=1.5159 PASS
+n=424 r*=2.14 200lambda=67 C/lambda=0.03346 L_ent=1.66889 b<=1.0813 margin=1.5154 PASS
+n=425 r*=2.14 200lambda=67 C/lambda=0.03335 L_ent=1.66828 b<=1.0812 margin=1.5149 PASS
+n=426 r*=2.14 200lambda=67 C/lambda=0.03324 L_ent=1.66767 b<=1.0811 margin=1.5144 PASS
+n=427 r*=2.14 200lambda=67 C/lambda=0.03313 L_ent=1.66707 b<=1.0809 margin=1.5139 PASS
+n=428 r*=2.14 200lambda=67 C/lambda=0.03302 L_ent=1.66646 b<=1.0808 margin=1.5134 PASS
+n=429 r*=2.14 200lambda=67 C/lambda=0.03291 L_ent=1.66586 b<=1.0807 margin=1.5129 PASS
+n=430 r*=2.14 200lambda=67 C/lambda=0.03280 L_ent=1.66526 b<=1.0805 margin=1.5125 PASS
+n=431 r*=2.14 200lambda=67 C/lambda=0.03269 L_ent=1.66466 b<=1.0804 margin=1.5120 PASS
+n=432 r*=2.14 200lambda=67 C/lambda=0.03259 L_ent=1.66406 b<=1.0803 margin=1.5115 PASS
+n=433 r*=2.14 200lambda=67 C/lambda=0.03248 L_ent=1.66346 b<=1.0802 margin=1.5110 PASS
+n=434 r*=2.14 200lambda=67 C/lambda=0.03237 L_ent=1.66286 b<=1.0800 margin=1.5105 PASS
+n=435 r*=2.14 200lambda=67 C/lambda=0.03227 L_ent=1.66227 b<=1.0799 margin=1.5100 PASS
+n=436 r*=2.14 200lambda=67 C/lambda=0.03216 L_ent=1.66168 b<=1.0798 margin=1.5095 PASS
+n=437 r*=2.14 200lambda=67 C/lambda=0.03206 L_ent=1.66108 b<=1.0797 margin=1.5090 PASS
+n=438 r*=2.14 200lambda=67 C/lambda=0.03196 L_ent=1.66049 b<=1.0796 margin=1.5085 PASS
+n=439 r*=2.14 200lambda=67 C/lambda=0.03186 L_ent=1.65991 b<=1.0795 margin=1.5081 PASS
+n=440 r*=2.14 200lambda=67 C/lambda=0.03175 L_ent=1.65932 b<=1.0794 margin=1.5076 PASS
+n=441 r*=2.14 200lambda=67 C/lambda=0.03165 L_ent=1.65873 b<=1.0793 margin=1.5071 PASS
+n=442 r*=2.13 200lambda=67 C/lambda=0.03155 L_ent=1.65815 b<=1.0792 margin=1.5066 PASS
+n=443 r*=2.13 200lambda=67 C/lambda=0.03145 L_ent=1.65757 b<=1.0791 margin=1.5061 PASS
+n=444 r*=2.13 200lambda=67 C/lambda=0.03135 L_ent=1.65699 b<=1.0790 margin=1.5056 PASS
+n=445 r*=2.13 200lambda=67 C/lambda=0.03125 L_ent=1.65641 b<=1.0789 margin=1.5052 PASS
+n=446 r*=2.13 200lambda=67 C/lambda=0.03115 L_ent=1.65583 b<=1.0789 margin=1.5047 PASS
+n=447 r*=2.13 200lambda=67 C/lambda=0.03106 L_ent=1.65525 b<=1.0788 margin=1.5042 PASS
+n=448 r*=2.13 200lambda=67 C/lambda=0.03096 L_ent=1.65468 b<=1.0787 margin=1.5037 PASS
+n=449 r*=2.13 200lambda=67 C/lambda=0.03086 L_ent=1.65410 b<=1.0786 margin=1.5032 PASS
+n=450 r*=2.13 200lambda=67 C/lambda=0.03077 L_ent=1.65353 b<=1.0786 margin=1.5028 PASS
+n=451 r*=2.13 200lambda=67 C/lambda=0.03067 L_ent=1.65296 b<=1.0785 margin=1.5023 PASS
+n=452 r*=2.13 200lambda=67 C/lambda=0.03058 L_ent=1.65239 b<=1.0784 margin=1.5018 PASS
+n=453 r*=2.13 200lambda=67 C/lambda=0.03048 L_ent=1.65182 b<=1.0784 margin=1.5013 PASS
+n=454 r*=2.13 200lambda=67 C/lambda=0.03039 L_ent=1.65125 b<=1.0783 margin=1.5009 PASS
+n=455 r*=2.13 200lambda=67 C/lambda=0.03030 L_ent=1.65069 b<=1.0782 margin=1.5004 PASS
+n=456 r*=2.13 200lambda=67 C/lambda=0.03020 L_ent=1.65012 b<=1.0782 margin=1.4999 PASS
+n=457 r*=2.13 200lambda=67 C/lambda=0.03011 L_ent=1.64956 b<=1.0781 margin=1.4994 PASS
+n=458 r*=2.13 200lambda=67 C/lambda=0.03002 L_ent=1.64900 b<=1.0781 margin=1.4990 PASS
+n=459 r*=2.13 200lambda=67 C/lambda=0.02993 L_ent=1.64844 b<=1.0780 margin=1.4985 PASS
+n=460 r*=2.13 200lambda=67 C/lambda=0.02984 L_ent=1.64788 b<=1.0780 margin=1.4980 PASS
+n=461 r*=2.13 200lambda=67 C/lambda=0.02975 L_ent=1.64732 b<=1.0779 margin=1.4976 PASS
+n=462 r*=2.13 200lambda=67 C/lambda=0.02966 L_ent=1.64677 b<=1.0779 margin=1.4971 PASS
+n=463 r*=2.13 200lambda=67 C/lambda=0.02957 L_ent=1.64621 b<=1.0779 margin=1.4966 PASS
+n=464 r*=2.13 200lambda=67 C/lambda=0.02948 L_ent=1.64566 b<=1.0778 margin=1.4962 PASS
+n=465 r*=2.13 200lambda=67 C/lambda=0.02939 L_ent=1.64511 b<=1.0778 margin=1.4957 PASS
+n=466 r*=2.13 200lambda=67 C/lambda=0.02931 L_ent=1.64456 b<=1.0778 margin=1.4952 PASS
+n=467 r*=2.13 200lambda=67 C/lambda=0.02922 L_ent=1.64401 b<=1.0777 margin=1.4948 PASS
+n=468 r*=2.13 200lambda=67 C/lambda=0.02913 L_ent=1.64346 b<=1.0777 margin=1.4943 PASS
+n=469 r*=2.13 200lambda=67 C/lambda=0.02905 L_ent=1.64291 b<=1.0777 margin=1.4939 PASS
+n=470 r*=2.13 200lambda=67 C/lambda=0.02896 L_ent=1.64237 b<=1.0776 margin=1.4934 PASS
+n=471 r*=2.13 200lambda=67 C/lambda=0.02888 L_ent=1.64182 b<=1.0776 margin=1.4929 PASS
+n=472 r*=2.13 200lambda=67 C/lambda=0.02879 L_ent=1.64128 b<=1.0776 margin=1.4925 PASS
+n=473 r*=2.13 200lambda=67 C/lambda=0.02871 L_ent=1.64074 b<=1.0776 margin=1.4920 PASS
+n=474 r*=2.13 200lambda=67 C/lambda=0.02863 L_ent=1.64020 b<=1.0776 margin=1.4916 PASS
+ALL PASS n=47..474, smallest margin (0.034888028847931296, 53)
+
+== check_section_12.py
+PASS chord bound Delta/n < .060 0.0519405
+PASS n v <= C-4 <= 5.46  ((n+1) xi = 4+2/(n+2) > 4) 5.4464
+PASS n(b_*-1) <= 3.66 3.6436
+PASS   the exponential error times n decreases
+PASS L=.821 admissible 0.821153
+PASS (8.4) alpha < 1.40 1.391
+PASS (8.4) .548 < L^(3n/(n-1)) 0.552697
+PASS z_+ <= 2.37 2.36098
+PASS tilted covariance error < 1e-6
+PASS small balls error < 1e-6
+PASS   and it decreases
+PASS A_2 <= 13 12.6998
+PASS K_e=5.6 s^(1/3), K_o <= 6.61 s^(1/3) 1.0346700942219376
+PASS A_3 <= 1500 s^(1/3) 1284.2
+PASS (12.2) u_4, d_3 = 0.0902555955716577 0.010141273794374702
+PASS cylinder constant <= 3n (sharp: about .3 n) 0.294297
+PASS (12.3) d_5 <= .0455 s^(-3/2) 0.0444595
+PASS (12.3) R_{>=6} <= .49/s 0.451791
+PASS   powers: 5+475 log(x/L) < 0 -28.5575
+PASS s_1 <= 30 sqrt(s) 29.8846
+PASS d_* <= .025: 0.01713939988553675
+PASS F(30 sqrt s) <= 1.08 1.05466 -123.952
+PASS   30 <= x <= 30 sqrt s
+PASS Theorem 1.2: b/a <= (.70)(475/n); value at 475: 0.6376272242389271
+PASS .70(4.1+.58 log s) < 5 s for s>=1
+
+== check_external_appell.py
+PASS degree 3: c_3^2 <= 121/4 * 223/10^0; 3358 intervals, smallest certified margin 0.0000; L_3 = 33.0000
+PASS degree 4: c_4^2 <= 121/4 * 223/10^1; 19 intervals, smallest certified margin 0.7112; L_4 = 623.3420
+PASS degree 5: c_5^2 <= 121/4 * 223/10^2; 20 intervals, smallest certified margin 0.5110; L_5 = 14718.0000
+PASS L_j = 33 (j!/6) 22.3^((j-3)/2) agrees with j! sqrt(B K^(j-3))
+
+== tests_special_bodies.py
+1a line: smallest J/A found by minimisation 5.2893 (claim >= 5)
+1b |x|^p potentials: A <= 0.1311 (claim .18933), J/A >= 13.83 (5), E(tau-1)^2/E l(tau) <= 2.198 (3.2)
+1c l_p balls, d=2..30: J/a >= 18.14 (5), a/d <= 0.0849 (.18934)
+2  identity (A.1), radial targets: largest relative difference of the two sides 7.1e-05
+3  n=3..57: s/u_n <= 0.99999, h_K s/M <= 0.99999, h_(Gamma T)/R_n <= 1.00000, Z >= 1.000230, log Z/a <= 0.835, V e^-a <= 0.983181, (5.3) trace excess -4.7e-04 <= 0, b/((nB/2-1)log Z) <= 0.164, (5.6) -3.7e-03 <= 0
+4  1080 groups: left/right of (7.4) <= 0.448, (7.6) <= 0.396, (7.8) <= 0.527; Lemma 6.1: fourth moment/bound <= 1.018 (sampling error 1%)
+5  n=47: largest actual/bound {'d3': 0.0214, 'd5': 0.000572, 'd7': 2.53e-05, 'e3': 0.0854, 'e5': 0.00945, 'e7': 0.000169, 'U0': 0.0233, 'ratio': 0.00173, 'z': 0.931, 'S': 0.513, 'b_star': 0.96, 'entropy': 0.97}
+5  n=52: largest actual/bound {'d3': 0.0213, 'd5': 0.000605, 'd7': 2.42e-05, 'e3': 0.0846, 'e5': 0.00997, 'e7': 0.000166, 'U0': 0.0248, 'ratio': 0.00274, 'z': 0.922, 'S': 0.522, 'b_star': 0.961, 'entropy': 0.975}
+5  n=53: largest actual/bound {'d3': 0.0216, 'd5': 0.000627, 'd7': 2.46e-05, 'e3': 0.0854, 'e5': 0.0103, 'e7': 0.000169, 'U0': 0.0256, 'ratio': 0.00296, 'z': 0.923, 'S': 0.529, 'b_star': 0.962, 'entropy': 0.976}
+5  n=57: largest actual/bound {'d3': 0.0213, 'd5': 0.000627, 'd7': 2.32e-05, 'e3': 0.0841, 'e5': 0.0104, 'e7': 0.000161, 'U0': 0.0262, 'ratio': 0.00329, 'z': 0.917, 'S': 0.535, 'b_star': 0.962, 'entropy': 0.979}
+5  n=98: largest actual/bound {'d3': 0.0223, 'd5': 0.000586, 'd7': 1.18e-05, 'e3': 0.0864, 'e5': 0.0117, 'e7': 7.96e-05, 'U0': 0.0321, 'ratio': 0.00489, 'z': 0.909, 'S': 0.617, 'b_star': 0.977, 'entropy': 0.994}
+5  n=99: largest actual/bound {'d3': 0.0222, 'd5': 0.000575, 'd7': 1.15e-05, 'e3': 0.086, 'e5': 0.0115, 'e7': 7.74e-05, 'U0': 0.0319, 'ratio': 0.00487, 'z': 0.907, 'S': 0.618, 'b_star': 0.977, 'entropy': 0.994}
+5  n=200: largest actual/bound {'d3': 0.0193, 'd5': 0.000293, 'd7': 2.67e-06, 'e3': 0.0785, 'e5': 0.00919, 'e7': 1.58e-05, 'U0': 0.032, 'ratio': 0.00491, 'z': 0.903, 'S': 0.709, 'b_star': 0.989, 'entropy': 0.998}
+5  n=474: largest actual/bound {'d3': 0.0116, 'd5': 5.79e-05, 'd7': 2.47e-07, 'e3': 0.0532, 'e5': 0.00387, 'e7': 1.4e-06, 'U0': 0.0228, 'ratio': 0.00347, 'z': 0.883, 'S': 0.796, 'b_star': 0.995, 'entropy': 0.998}
+5  111 bodies, 0 violations; (preview)/(10.3): total field energy, two ways, relative difference <= 3.9e-07
+7a revolution, n=475: b/a <= 9.89e-05 (bound 0.7000); z <= 1.767 (2.37); d_3 <= 5.4e-05 (1.0e-02); d_5+ <= 5.5e-08 (4.5e-02)
+7a revolution, n=1000: b/a <= 2.28e-05 (bound 0.3325); z <= 1.769 (2.37); d_3 <= 1.3e-05 (3.0e-03); d_5+ <= 3.3e-09 (1.5e-02)
+7a revolution, n=4000: b/a <= 1.45e-06 (bound 0.0831); z <= 1.771 (2.37); d_3 <= 8.3e-07 (3.0e-04); d_5+ <= 1.4e-11 (1.9e-03)
+7b cube, n=47: a=6.77, b/a=8.4e-04
+7b cross-polytope, n=47: a=3.25, b/a=7.8e-03
+7b cube, n=98: a=15.42, b/a=1.8e-04
+7b cross-polytope, n=98: a=6.94, b/a=1.7e-03
+7b cube, n=475: a=81.17, b/a=8.7e-06 (bound 0.700)
+7b cross-polytope, n=475: a=34.22, b/a=1.3e-04 (bound 0.700)
+7b cube, n=1000: a=173.46, b/a=1.5e-06 (bound 0.333)
+7b cross-polytope, n=1000: a=72.21, b/a=2.3e-05 (bound 0.333)
+6a Proposition 9.2 at t=1, actual energies, 952 tests: left/right <= 0.474
+6b Lemma 10.1 with actual moments, 72 tests: W_j/(Ent R_j) <= 0.680;  6c Lemma 10.2 with actual row integrals: left/right <= 0.600

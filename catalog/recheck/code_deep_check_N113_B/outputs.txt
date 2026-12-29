@@ -1,0 +1,219 @@
+Curated by Paata Ivanisvili
+
+Output of run_all.sh, 29 December 2026 (python-flint 0.9.0, Python 3.12.3)
+== prop22.py
+(a) proved; coefficients (increasing order), scaled: [97200, 377980, -59432, -483078, 178482, 458223, 138750]
+(b) proved: J >= 5 A; subintervals used on [1e-5,.9]: 197 ; polynomial degree 11
+(c) proved: A(xi) <= (.1815+.00783) d; subintervals 442 ; max of J at sampled midpoints 0.18145851 ; log-variance maxima ['0.0078207800', '0.0078209288']
+entropy per coordinate of isotropic projections > 1.229608533 >= 1.2296; log(2 pi e)-2(1.2296) < .37868
+== first_exclusion.py
+g_n<4 for n=3..474; g_3=1.67852 g_22=1.85544 g_47=2.04035 g_474=2.78760
+n B_n>2, u_n>1 for 3..474; B_n<2.15 for 23..474; B_23=1.94610 B_57=2.06046
+3 1 A0= 0.8540434337  F_n= 0.1076154186  (n+2)zeta= 0.40440  OK
+4 1 A0= 0.7699440749  F_n= 0.09431242908  (n+2)zeta= 0.36458  OK
+5 1 A0= 0.6854814651  F_n= 0.08486577114  (n+2)zeta= 0.31537  OK
+6 1 A0= 0.6046148628  F_n= 0.07782404480  (n+2)zeta= 0.26963  OK
+7 1 A0= 0.5294511803  F_n= 0.07239455556  (n+2)zeta= 0.23051  OK
+8 1 A0= 0.4609720719  F_n= 0.06810120459  (n+2)zeta= 0.19812  OK
+9 1 A0= 0.3994716630  F_n= 0.06463996811  (n+2)zeta= 0.17165  OK
+10 1 A0= 0.3448293564  F_n= 0.06180808008  (n+2)zeta= 0.15008  OK
+11 1 A0= 0.2966833374  F_n= 0.05946566034  (n+2)zeta= 0.13248  OK
+12 1 A0= 0.2545419350  F_n= 0.05751344702  (n+2)zeta= 0.11803  OK
+13 1 A0= 0.2178550389  F_n= 0.05587923920  (n+2)zeta= 0.10607  OK
+14 1 A0= 0.1860593759  F_n= 0.05450934663  (n+2)zeta= 0.096097  OK
+15 1 A0= 0.1586065029  F_n= 0.05336304650  (n+2)zeta= 0.087699  OK
+16 1 A0= 0.1349793175  F_n= 0.05240890513  (n+2)zeta= 0.080562  OK
+17 1 A0= 0.1147009620  F_n= 0.05162228563  (n+2)zeta= 0.074443  OK
+18 1 A0= 0.09733872658  F_n= 0.05098362571  (n+2)zeta= 0.069150  OK
+19 1 A0= 0.08250472425  F_n= 0.05047722503  (n+2)zeta= 0.064535  OK
+20 1 A0= 0.06985454308  F_n= 0.05009037560  (n+2)zeta= 0.060480  OK
+21 1 A0= 0.05908469270  F_n= 0.04981272724  (n+2)zeta= 0.056894  OK
+22 1 A0= 0.04992939848  F_n= 0.04963581673  (n+2)zeta= 0.053700  OK
+23 2 A0= 0.08126823924  F_n= 0.04827955467  (n+2)zeta= 0.088723  OK
+24 2 A0= 0.08126823924  F_n= 0.04851454570  (n+2)zeta= 0.083952  OK
+25 2 A0= 0.08126823924  F_n= 0.04881614889  (n+2)zeta= 0.079645  OK
+26 2 A0= 0.08126823924  F_n= 0.04918362453  (n+2)zeta= 0.075736  OK
+27 2 A0= 0.08126823924  F_n= 0.04961650303  (n+2)zeta= 0.072176  OK
+28 2 A0= 0.08126823924  F_n= 0.05011458250  (n+2)zeta= 0.068920  OK
+29 2 A0= 0.08126823924  F_n= 0.05067792426  (n+2)zeta= 0.065931  OK
+30 2 A0= 0.08126823924  F_n= 0.05130684752  (n+2)zeta= 0.063179  OK
+31 2 A0= 0.08126823924  F_n= 0.05200192404  (n+2)zeta= 0.060637  OK
+32 2 A0= 0.08126823924  F_n= 0.05276397319  (n+2)zeta= 0.058282  OK
+33 2 A0= 0.08126823924  F_n= 0.05359405787  (n+2)zeta= 0.056095  OK
+34 2 A0= 0.08126823924  F_n= 0.05449348144  (n+2)zeta= 0.054059  OK
+35 2 A0= 0.08126823924  F_n= 0.05546378584  (n+2)zeta= 0.052159  OK
+36 2 A0= 0.08126823924  F_n= 0.05650675089  (n+2)zeta= 0.050382  OK
+37 2 A0= 0.08126823924  F_n= 0.05762439487  (n+2)zeta= 0.048716  OK
+38 2 A0= 0.08126823924  F_n= 0.05881897636  (n+2)zeta= 0.047152  OK
+39 2 A0= 0.08126823924  F_n= 0.06009299733  (n+2)zeta= 0.045681  OK
+40 2 A0= 0.08126823924  F_n= 0.06144920746  (n+2)zeta= 0.044294  OK
+41 2 A0= 0.08126823924  F_n= 0.06289060973  (n+2)zeta= 0.042986  OK
+42 2 A0= 0.08126823924  F_n= 0.06442046719  (n+2)zeta= 0.041749  OK
+43 2 A0= 0.08126823924  F_n= 0.06604231101  (n+2)zeta= 0.040578  OK
+44 2 A0= 0.08126823924  F_n= 0.06775994967  (n+2)zeta= 0.039468  OK
+45 2 A0= 0.08126823924  F_n= 0.06957747949  (n+2)zeta= 0.038415  OK
+46 2 A0= 0.08126823924  F_n= 0.07149929628  (n+2)zeta= 0.037413  OK
+47 2 A0= 0.1002588437  F_n= 0.07384793573  (n+2)zeta= 0.036460  OK
+48 2 A0= 0.1002588437  F_n= 0.07599687881  (n+2)zeta= 0.035553  OK
+49 2 A0= 0.1002588437  F_n= 0.07826564426  (n+2)zeta= 0.034687  OK
+50 2 A0= 0.1002588437  F_n= 0.08065997283  (n+2)zeta= 0.033861  OK
+51 2 A0= 0.1002588437  F_n= 0.08318598458  (n+2)zeta= 0.033071  OK
+52 2 A0= 0.1002588437  F_n= 0.08585019874  (n+2)zeta= 0.032316  OK
+n=23 with the first choice and A_min: False 0.049552713 0.042157111
+== floor_all.py
+(6.2) proved for n = 23..474; Bernstein pieces in total: 4240
+n=23: (6.2) holds up to k=0.977
+n=57: (6.2) holds up to k=0.9747
+n=58: (6.2) holds up to k=0.9747
+n=98: (6.2) holds up to k=0.974
+n=99: (6.2) holds up to k=0.974
+n=200: (6.2) holds up to k=0.9735
+n=474: (6.2) holds up to k=0.9732
+== matrix_verify.py matrix_witnesses.txt
+n=23: eps=0.05052, 1 intervals of 1-gamma, 2 of q, largest value of the bound for (7.3) -0.001525  PROVED
+n=24: eps=0.04453, 1 intervals of 1-gamma, 2 of q, largest value of the bound for (7.3) -0.000395  PROVED
+n=25: eps=0.03927, 2 intervals of 1-gamma, 2 of q, largest value of the bound for (7.3) -0.031686  PROVED
+n=26: eps=0.03466, 2 intervals of 1-gamma, 2 of q, largest value of the bound for (7.3) -0.014726  PROVED
+n=27: eps=0.03059, 2 intervals of 1-gamma, 3 of q, largest value of the bound for (7.3) -0.000779  PROVED
+n=28: eps=0.02701, 2 intervals of 1-gamma, 3 of q, largest value of the bound for (7.3) -0.000530  PROVED
+n=29: eps=0.02385, 2 intervals of 1-gamma, 3 of q, largest value of the bound for (7.3) -0.000746  PROVED
+n=30: eps=0.02107, 2 intervals of 1-gamma, 5 of q, largest value of the bound for (7.3) -0.000246  PROVED
+n=31: eps=0.01861, 2 intervals of 1-gamma, 4 of q, largest value of the bound for (7.3) -0.001053  PROVED
+n=32: eps=0.01643, 2 intervals of 1-gamma, 4 of q, largest value of the bound for (7.3) -0.000324  PROVED
+n=33: eps=0.01451, 2 intervals of 1-gamma, 4 of q, largest value of the bound for (7.3) -0.000675  PROVED
+n=34: eps=0.01281, 2 intervals of 1-gamma, 4 of q, largest value of the bound for (7.3) -0.000399  PROVED
+n=35: eps=0.01131, 2 intervals of 1-gamma, 6 of q, largest value of the bound for (7.3) -0.000269  PROVED
+n=36: eps=0.00999, 3 intervals of 1-gamma, 5 of q, largest value of the bound for (7.3) -0.000269  PROVED
+n=37: eps=0.00881, 3 intervals of 1-gamma, 8 of q, largest value of the bound for (7.3) -0.000173  PROVED
+n=38: eps=0.00778, 3 intervals of 1-gamma, 6 of q, largest value of the bound for (7.3) -0.000887  PROVED
+n=39: eps=0.00686, 3 intervals of 1-gamma, 8 of q, largest value of the bound for (7.3) -0.000238  PROVED
+n=40: eps=0.00605, 4 intervals of 1-gamma, 9 of q, largest value of the bound for (7.3) -0.000255  PROVED
+n=41: eps=0.00534, 4 intervals of 1-gamma, 14 of q, largest value of the bound for (7.3) -0.000184  PROVED
+n=42: eps=0.0047, 4 intervals of 1-gamma, 18 of q, largest value of the bound for (7.3) -0.000191  PROVED
+n=43: eps=0.00415, 5 intervals of 1-gamma, 18 of q, largest value of the bound for (7.3) -0.000199  PROVED
+n=44: eps=0.00365, 6 intervals of 1-gamma, 28 of q, largest value of the bound for (7.3) -0.000207  PROVED
+n=45: eps=0.00322, 8 intervals of 1-gamma, 36 of q, largest value of the bound for (7.3) -0.000182  PROVED
+n=46: eps=0.00283, 12 intervals of 1-gamma, 72 of q, largest value of the bound for (7.3) -0.000190  PROVED
+n=47: eps=0.0025, 11 intervals of 1-gamma, 62 of q, largest value of the bound for (7.3) -0.000172  PROVED
+n=47 near: eps=0.0025, 1 intervals of 1-gamma, 1 of q, largest value of the bound for (7.3) -0.048931  PROVED
+n=48: eps=0.0022, 4 intervals of 1-gamma, 18 of q, largest value of the bound for (7.3) -0.000184  PROVED
+n=48 near: eps=0.0022, 1 intervals of 1-gamma, 1 of q, largest value of the bound for (7.3) -0.045547  PROVED
+n=49: eps=0.00194, 5 intervals of 1-gamma, 20 of q, largest value of the bound for (7.3) -0.000181  PROVED
+n=49 near: eps=0.00194, 1 intervals of 1-gamma, 1 of q, largest value of the bound for (7.3) -0.042230  PROVED
+n=50: eps=0.0017, 6 intervals of 1-gamma, 29 of q, largest value of the bound for (7.3) -0.000192  PROVED
+n=50 near: eps=0.0017, 1 intervals of 1-gamma, 1 of q, largest value of the bound for (7.3) -0.038975  PROVED
+n=51: eps=0.0015, 3 intervals of 1-gamma, 8 of q, largest value of the bound for (7.3) -0.000299  PROVED
+n=51 near: eps=0.0015, 1 intervals of 1-gamma, 1 of q, largest value of the bound for (7.3) -0.035777  PROVED
+n=52: eps=0.00132, 2 intervals of 1-gamma, 5 of q, largest value of the bound for (7.3) -0.001443  PROVED
+n=52 near: eps=0.00132, 1 intervals of 1-gamma, 1 of q, largest value of the bound for (7.3) -0.032633  PROVED
+n=53: eps=0.00116, 2 intervals of 1-gamma, 5 of q, largest value of the bound for (7.3) -0.000657  PROVED
+n=54: eps=0.00102, 2 intervals of 1-gamma, 6 of q, largest value of the bound for (7.3) -0.000358  PROVED
+n=55: eps=0.0009, 1 intervals of 1-gamma, 2 of q, largest value of the bound for (7.3) -0.000691  PROVED
+n=56: eps=0.00079, 1 intervals of 1-gamma, 2 of q, largest value of the bound for (7.3) -0.001742  PROVED
+n=57: eps=0.0007, 1 intervals of 1-gamma, 2 of q, largest value of the bound for (7.3) -0.000358  PROVED
+all rows proved: 123 intervals of 1-gamma, 431 intervals of q, worst value -0.000172 < 0
+n=47: gamma<=.996 gives A < 0.032578 < exp(-3.37), so b > 3.37  PROVED
+n=48: gamma<=.996 gives A < 0.032828 < exp(-3.37), so b > 3.37  PROVED
+n=49: gamma<=.996 gives A < 0.033105 < exp(-3.37), so b > 3.37  PROVED
+n=50: gamma<=.996 gives A < 0.033406 < exp(-3.37), so b > 3.37  PROVED
+n=51: gamma<=.996 gives A < 0.033732 < exp(-3.37), so b > 3.37  PROVED
+n=52: gamma<=.996 gives A < 0.034085 < exp(-3.37), so b > 3.37  PROVED
+== tilt_facts.py
+(i)   e^{1.5(1-R^2)} >= 1/R+1-R^2 on [.61,oo): PROVED, pieces 181
+(ii)  W-1-1.5(1-R^2) <= 2.4(1-R^2)^2 on [.8,8]: PROVED, pieces 190
+(iii) (W-R^-3)^2/(W+.002) <= .1(1-R^2)^2 on [.8,8]: PROVED, pieces 54
+(iv)  R^-5 <= W+.002 on [1,oo): PROVED, pieces 35
+(v)   joint density constant .31: PROVED for n = 47..474
+== harmonic.py 47 474 harmonic_results.csv
+47 OK r*= 2.49 200la= 30 C/la= 4.40320 Lent= 2.28910 a*C/la= 3.11477
+48 OK r*= 2.58 200la= 35 C/la= 3.63532 Lent= 2.28297 a*C/la= 3.09098
+49 OK r*= 2.53 200la= 42 C/la= 3.04053 Lent= 2.27696 a*C/la= 2.65136
+50 OK r*= 2.48 200la= 49 C/la= 2.63722 Lent= 2.27107 a*C/la= 2.35732
+51 OK r*= 2.58 200la= 52 C/la= 2.36827 Lent= 2.26529 a*C/la= 2.54084
+52 OK r*= 2.73 200la= 52 C/la= 2.34053 Lent= 2.25962 a*C/la= 2.94642
+53 OK r*= 2.67 200la= 54 C/la= 2.09487 Lent= 2.25405 a*C/la= 2.69958
+54 OK r*= 2.63 200la= 56 C/la= 1.92939 Lent= 2.24859 a*C/la= 2.54412
+55 OK r*= 2.87 200la= 56 C/la= 1.90730 Lent= 2.24322 a*C/la= 3.14152
+56 OK r*= 2.82 200la= 57 C/la= 1.77320 Lent= 2.23795 a*C/la= 2.98611
+57 OK r*= 2.78 200la= 58 C/la= 1.65676 Lent= 2.23277 a*C/la= 2.85148
+58 OK r*= 3.37 200la= 57 C/la= 1.74629 Lent= 2.22767 a*C/la= 4.17045
+59 OK r*= 3.31 200la= 58 C/la= 1.63922 Lent= 2.22267 a*C/la= 3.99801
+60 OK r*= 3.25 200la= 59 C/la= 1.54439 Lent= 2.21774 a*C/la= 3.84554
+100 OK r*= 2.49 200la= 67 C/la= 0.398865 Lent= 2.06839 a*C/la= 1.94775
+150 OK r*= 2.29 200la= 67 C/la= 0.178154 Lent= 1.95180 a*C/la= 1.45783
+200 OK r*= 2.21 200la= 67 C/la= 0.106817 Lent= 1.87090 a*C/la= 1.26856
+250 OK r*= 2.17 200la= 67 C/la= 0.0735574 Lent= 1.80942 a*C/la= 1.17067
+300 OK r*= 2.15 200la= 67 C/la= 0.0550677 Lent= 1.76010 a*C/la= 1.11625
+350 OK r*= 2.14 200la= 67 C/la= 0.0434725 Lent= 1.71906 a*C/la= 1.08340
+400 OK r*= 2.13 200la= 67 C/la= 0.0356433 Lent= 1.68403 a*C/la= 1.06407
+450 OK r*= 2.13 200la= 67 C/la= 0.0300759 Lent= 1.65353 a*C/la= 1.05430
+failures: []
+== large_n.py
+Lower bound (3.9): g(q) <= 3.1 + .58 log s, q = .78/sqrt(pi n/2)
+  ok: y >= e^{-.18934}/M >= .78/sqrt(pi n/2)   (M <= sqrt(pi n/2))
+  ok: (1+1/n) l(q)/m(q) = 2.97723 <= 3.1, slope 0.575986 <= .58  [m(q) up in n, l(q) <= l(q_475)+.5 log s]
+  ok: .70(4.1+.58 log s) < 5 s for s >= 1 [value 2.87 < 5 at 1, slope .406/s < 5]
+Position
+  ok: Delta_+/n = 0.0519405 < .060
+  ok: n v <= C-4 = 5.44640 <= 5.46  [ (n+1) xi = 4+2/(n+2) > 4 ]
+  ok: L >= e^{-.25}
+  ok: b_* <= 1 + 3.66/n: 3.64360  [n/(n-1) x^n decreases]
+  ok: L = .821 admissible
+  ok: alpha = 1.39100 < 1.40 [decreases]
+  ok: s_- = .548 < L^{3n/(n-1)} = 0.552697 [increases]
+  ok: z_+ = 2.36098 <= 2.37 [decreases]
+Moments
+  ok: omitted part below R = .61 < 1e-6 [decreases]
+  ok: A_2 = 12.699767 <= 13 [e_0, Z_+ decrease]
+  ok: K_e = 5.6 s^{1/3}: 1.0346701 > b_1^2 [numerator constant, denominator decreases]
+  ok: K_o <= K_e + b_1 <= 6.61 s^{1/3}
+  ok: A_3 = 1284.1972 <= 1500 s^{1/3} [numerator/s^{1/3} decreases, denominator increases]
+  ok: 20 n^5/(3^{n-3}L^n) < 1e-6 and decreasing
+Energies
+  ok: u_4 = 0.0898772 <= .092 s^{-5/3}
+  ok: d_3 = 0.0101413 <= .0103 s^{-5/3}
+  ok: R^2 <= n from the support bound
+  ok: d_5 = 0.0444595 <= .0455 s^{-3/2}
+  ok: cylinder errors times s^{3/2}, s decrease: 5 + 475 log(x/L) < 0
+  ok: R_{>=6} = 0.451791 <= .49 s^{-1}
+Completion
+  ok: s_1 <= 2.37 sqrt((n+2)/3) <= 30 sqrt s
+  ok: d_* <= 0.0171394 s^{-3/2} <= .025 s^{-3/2}
+  ok: F_lambda(30) = max(1.05466, -123.952) <= 1.08
+  ok: for 30<=x<=30 sqrt s: l(x)/x >= .85 > .75 >= d_* x, so the function is negative
+  ok: b/a <= 0.637627/s < .70/s
+all comparisons certified
+== without_P.py
+n >= 475 without (P): A_3 <= 2290.37 s^{1/3}, u_4 <= 0.133166 s^{-5/3}, d_3 <= 0.0154849 s^{-5/3}, d_* <= 0.0196998 s^{-3/2}, b/a <= 0.711291/s
+b/a <= 0.7113/s contradicts b/a >= 5/(4.1+.58 log s) for all s >= 1: Theorem 1.1 for n >= 475 does not need (P).
+== appell_check.py
+step k=2 -> h_3 = 1089.0 : criterion PROVED (1516 pieces, least certified margin 3.422e-05)
+step k=3 -> h_4 = 388555.2 : criterion PROVED (11 pieces, least certified margin 0.2383)
+step k=4 -> h_5 = 216619524.0 : criterion PROVED (13 pieces, least certified margin 0.489)
+L_3 = 33.000000
+L_4 = 623.34196
+L_5 = 14718.000
+== identities.py
+ok: expansion in the proof of Lemma 5.2, n = 3..8 (and for all n by hand)
+ok: T_n(s)(s^2-1)-2(s-1) = (s-1)^2(1+n(1+s))
+ok: equal coefficients for output degree 3
+ok: equal coefficients for output degree 5
+ok: equal coefficients for output degree 7
+ok: equal coefficients for output degree 9
+ok: upper + lower energy = 1+lambda_i (p_i)
+ok: cosine multipliers c_j; c_4 = -1/((n+1)(n+3)), c_6 = 3/((n + 1)*(n + 3)*(n + 5))
+ok: k - Delta k = (n-4) t^2 (1-t^2)^{-3/2} for k = (1-t^2)^{-1/2}
+ok: t(1-t^2)^{-3/2} = sum j C(j,j/2) 2^{-j} t^{j-1}
+ok: sign of F_t'': (m-1)t-3(1-t)x^2
+ok: remainder coefficient (R+2)/(2R(1+R)^2)
+ok: L_0
+ok: D_0
+ok: (n+1) xi = 4+2/(n+2)
+ok: C_4
+ok: exponent in (10.5)
+ok: convolution formula in Lemma 10.1
+ok: moments p_j(z) of the plateau density, n = 3..6
+ok: parity lemma, left side
+ok: parity lemma, maximization
+ok: critical point of F_{j,p}
+all identities verified
