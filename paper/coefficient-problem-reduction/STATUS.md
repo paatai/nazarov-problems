@@ -1,47 +1,71 @@
 Curated by Paata Ivanisvili
 
-# STATUS: "The duality conjecture for the coefficient problem is a finite-dimensional question", version 1.0
+# STATUS: "The duality conjecture for the coefficient problem is a finite-dimensional question", version 1.1
 
-**Status: DRAFT, paper audit pending**
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-Version 1.0, 30 December 2026, 00:25 PT. Problems N141 and N142; both stay open, and the paper says so.
+Version 1.1, 30 December 2026, 01:28 PT. Problems N141 and N142; both stay open, and the paper says so.
 
 | | |
 |---|---|
-| Pages | 13, 11 references; abstract 1624 characters |
-| `main.tex` | md5 `e85806c71d56366b2e11f03e7ef97c93` |
-| Build | three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no undefined references, no overfull boxes |
+| Pages | 13, 11 references; abstract 1751 characters |
+| `main.tex` | md5 `187f786906352df7428fe0d7c86c5afc` |
+| `main.pdf` | md5 `3296bd5fc1c5a064e9fc5791d18cc4e3` (contains a time stamp) |
+| `main.tex` of version 1.0, the object of both audits | md5 `e85806c71d56366b2e11f03e7ef97c93` |
+| `AUDIT_paper_1.md` | md5 `13c21019dc61bede966627dc2e5fd1c4`; no fatal or major issue, 9 minor changes (7 in the paper, 2 on the sheets); programs in `code_audit1/` |
+| `AUDIT_paper_2.md` | md5 `aa1ffce1aad15ab6616bf8abccdd199f`; no fatal or major issue, 8 minor and 2 cosmetic changes |
+| Build | three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no warnings, no undefined references, no overfull boxes |
 
-The numbered theorems, corollaries and propositions have passed a hostile audit and a blind reconstruction in the working texts named below. For Theorem 8 the proof in the paper is new text by the blind reader; it was read line by line by the integrator (`targets/duality-coefficient-problem-8/second_reading_E.md`). **Read by nobody but its author so far:** Remark 6.1(a) (lower bound for corrections with b_j = 0 or b_j ≥ |w_j|; text F of `audit_hostile_A.md`), the remark on completeness after Theorem 2 (Baire's theorem), and Section 4.1 in its present form (compact groups; the audit checked the example in short form).
+Both auditors derived every step of every proof again. No statement of a theorem, corollary, proposition or lemma has changed, and no number of a statement or equation.
 
-## Sources
+## Fixes of the paper audits (version 1.0 to version 1.1)
+A1 = audit 1, A2 = audit 2, with the number of the change. Exact old and new texts: `REVISIONS.md`.
 
-| Text | md5 | Used for |
+| no. | source | class | place (page of version 1.1) | change |
+|---|---|---|---|---|
+| 1 | A1.1 | minor | abstract (p. 1) | the functionals are x_j/τ_j with weights τ_j; not "slightly changed" |
+| 2 | A1 optional 5, A2 optional 7 | optional | abstract (p. 1) | "adjoints of uniformly bounded … operators on X" |
+| 3 | A2.7 | minor | Section 1.1, before (1.2) (p. 1) | large implies C-large for some C [Na, p. 272] |
+| 4 | A2 optional 6 | optional | Section 1.2, after Theorem 2 (p. 3) | number of the statement in [MM] |
+| 5 | A2.8 | minor (credit) | Section 1.2, completeness (p. 3) | the incomplete example is [LS, Proposition 3.7] |
+| 6 | A1.5 | minor | Section 1.3, after Corollary 4 (p. 3) | a list of bounded length, not "a finite list" |
+| 7 | A1.7 | minor | Section 1.3, after Theorem 5 (p. 4) | what condition (1.8) says about a wrong sign |
+| 8 | A1 optional 6 | optional | Section 1.3, Example (1) (p. 4) | wording (expansions in spherical harmonics) |
+| 9 | A2 optional 8 | optional | Section 1.3, Example (2) (p. 4) | "left translations", as in Section 4.1 |
+| 10 | A1.4, A2.5 | minor (credit) | Section 1.3, last paragraph (p. 4) | the hypothesis inf‖x_j‖ > 0; real functions [Na], complex functions [CPB, Remark 4.1] |
+| 11 | A2 optional 2 | optional | Section 1.4, after Proposition 9 (p. 4) | reference to Remark 6.1(a), the statement on the corrections w ± v themselves |
+| 12 | A1.6, A2.6 | minor (credit) | Section 1.5 (p. 5) | in Bang's method the signs are not random; references |
+| 13 | A2.9, A1 optional 7 | cosmetic | Section 2.2, proof of (c) (p. 6) | (1.1) is used, too; c₀ ≥ c/2 may be assumed |
+| 14 | A2 optional 3 | optional | Section 3, before Proposition 3.2 (p. 8) | why S(u) is not empty (zero entries, normalization) |
+| 15 | A2.10, A1 optional 1 | cosmetic | Section 3, after Proposition 3.2 (p. 8) | the norm of u₀ has to be less than 1 |
+| 16 | A1 optional 4, A2 optional 1 | optional (both audits) | Remark 3.3(a) (p. 8) | 1-large instead of C-large for every C > 1 |
+| 17 | A2 optional 3 | optional | Section 4, proof of Corollary 6 (p. 9) | normalization of the finite target |
+| 18 | A1 optional 3 | optional | Section 4.1 (p. 9) | the products are divided by their integrals |
+| 19 | A1 optional 2 | optional | Section 5, proof of (1.9) (p. 9) | the bars had two meanings in one line |
+| 20 | A1.2, A2.1 | minor | Section 6, proof of Proposition 9 (p. 11) | strategies with a total cost below 1 |
+| 21 | A2.4 | minor | Section 6, the answer to one move (p. 12) | the supplies for different k are disjoint |
+| 22 | A1.3, A2.2 for (a); A2.3 for (b) | minor | Remark 6.1 (p. 12) | (a) complete argument with the numbers z_j; only the inequality in (1.9) is used; (b) the word "exactly" was wrong |
+| 23 | A2 optional 6 | optional | References, [LS] (p. 12) | version of [LS] |
+| 24 | merge | version | date (p. 1) | version and date |
+
+Where the two reports propose different texts for one place (10, 12, 20, 22) the choice is explained in `REVISIONS.md`. Changes 8 and 9 of audit 1 concern the sheets; they are in `CHANGES.md` of the merge.
+
+**Not applied** (optional items of audit 2 only): no. 4, the better bound φ(c) for finite families (it can be read in the proof of Theorem 2(a)); no. 5, a remark on the second proof with L(V) ≤ (1+Cε^(1/4))(ln(em))^(Cε) (its additional statements have no blind reconstruction, see item (xix) of the sheet N141); of no. 6 the version number of [MM], because that paper is being revised at the same time (the number of the quoted statement is given).
+
+**Read again in the PDF after the changes:** the whole paper, pages 1 to 13.
+
+## Checks
+The numbered theorems, corollaries and propositions passed a hostile audit and a blind reconstruction in the working texts named below, and two paper audits. Three texts that only their author had read in version 1.0 (Remark 6.1(a), the remark on completeness after Theorem 2, Section 4.1) were derived again by both paper auditors; Remark 6.1(a) is printed in the corrected form. Not opened by either auditor: the papers of de Leeuw, Katznelson and Kahane and of Bang, and the Russian original of [Na] (its page numbers were compared in the audit of the paper `coefficient-problem-u`).
+
+## Sources (record of version 1.0)
+
+| Text (`targets/duality-coefficient-problem-8/`) | md5 | Used for |
 |---|---|---|
-| `targets/duality-coefficient-problem-8/constructor_A.md` | 44068e8b112fd12c7483a00052645b8f | Theorems 1, 2, 3, 5, Corollaries 4, 6, 7, Proposition 9, proofs |
-| `audit_hostile_main.md` | 9ab6c847a67933670703598a63bbd59f | Theorem 2(d), wording in Sections 1.2 and 2 (Issues 1 to 6) |
-| `audit_hostile_A.md` | 042b0470735b576ba5428422efd953a4 | sentence after Theorem 3 (A1), complex scalars (B1), examples (B2), text F for Section 6, credits (G) |
+| `constructor_A.md` | 44068e8b112fd12c7483a00052645b8f | Theorems 1, 2, 3, 5, Corollaries 4, 6, 7, Proposition 9, proofs |
+| `audit_hostile_main.md` | 9ab6c847a67933670703598a63bbd59f | Theorem 2(d), wording in Sections 1.2 and 2 |
+| `audit_hostile_A.md` | 042b0470735b576ba5428422efd953a4 | sentence after Theorem 3, complex scalars, examples, Section 6, credits |
 | `blind_reconstruction_A.md` | 300876dd8c3696b0ba8d25bb44f3626b | proofs of Lemma 3.1, Corollary 4, Theorem 5 (all δ in (0,1)), Corollary 6 |
-| `blind_reconstruction_E.md` | 1ed4a43b618116506ade5e5fe7475f43 | Theorem 8 with its proof (Section 5) |
-| `audit_hostile_E.md` | 733b32366db4bd8b9310b2ae8b71776e | b with zero entries in (1.9), comparison with the paper `coefficient-problem-banach`; its Theorem E⁺ (factor 1+Cε^0.25, all Banach spaces) is not used |
+| `blind_reconstruction_E.md` | 1ed4a43b618116506ade5e5fe7475f43 | Theorem 8 with its proof (Section 5); second reading: `second_reading_E.md` |
+| `audit_hostile_E.md` | 733b32366db4bd8b9310b2ae8b71776e | b with zero entries in (1.9), comparison with `coefficient-problem-banach`; its Theorem E⁺ is not used |
 
-## What is new in comparison with the audited texts
-
-- Theorem 1 for K = R and C in one statement; the remark that the completeness of X is needed has a new short proof (Baire's theorem).
-- Theorem 2(a) for finite families; the preliminary remark in Section 2.2 replaces "max" by an argument with compactness.
-- Proposition 3.2 states what the constructor's Remark 2.1 says; Remark 3.3(a) is Remark 2.2 with explicit constants.
-- Section 4.1 (compact groups) is written out with the operators; it was a sentence in the example.
-- Everything else follows the audited texts.
-
-## Points that a paper auditor should attack
-
-1. Section 2.1: the order of the choices n_1, W_1, n_2, W_2, …; the estimate of E N², where (2.4) is used with the index l−1; the lower bound for E A; total boundedness of the set C.
-2. Theorem 2(a) for c_0 in [c/2, c), for finite families and for Σa_j² = 1; (c) uses only (2.1).
-3. Theorem 2(d): the passage to real parts.
-4. Lemma 3.1, Step 2, and the use of Baire's theorem in the proof of Theorem 3 (relative interior in E, u_0 inside).
-5. Proposition 3.2: the classes modulo finite changes; Fort's theorem.
-6. Theorem 5: the inequality with (1−θ)^{k−1}; Corollary 6: the order of the subsequences.
-7. Section 4.1: existence of the central polynomials k_n; finite rank.
-8. Section 5: Lemma 5.1(b) (the majorant (5.1) for y < 0 and for y > T); one step for the indices with x_j ≥ p; the ten starting stages and the constant 2^{−60}; the number of stages k.
-9. Section 6: the definition of the game says exactly what is charged; the remark on corrections with b_j = 0 or b_j ≥ |w_j|.
-10. The comparison with the literature: Lust-Piquard (last section), Heiman, Lifshits, Jameson.
+New in version 1.0 in comparison with these texts: Theorem 1 for real and complex scalars in one statement; the remark on completeness (Baire's theorem); Theorem 2(a) for finite families; Proposition 3.2 as a statement; Section 4.1 with the operators written out.
