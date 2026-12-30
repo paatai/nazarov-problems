@@ -1,0 +1,6 @@
+1. w nondecreasing in eta: smallest relative step -7.7e-08 (>= -grid error)
+2. equality case of Lemma 3: largest deviation 2.2e-16
+3. end gap            180 programs, smallest (bound - maximum)/mass of the gap = -1.7e-15
+3. interior gap       165 programs, smallest (bound - maximum)/mass of the gap = -1.6e-15
+3. affine, heavy end  109 programs, smallest (bound - maximum)/mass of the gap = -4.9e-09
+4. (E) for A_delta: 5527 cases, 0 failures

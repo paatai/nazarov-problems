@@ -34,12 +34,13 @@
 
 \title[From the dimension-free dilation inequality to the sharp one]{From the dimension-free dilation inequality\\ to the sharp one:\\ an obstruction and a sufficient property}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 29 December 2026}
 
 \subjclass[2020]{Primary 52A40; Secondary 26D15, 52A20, 60E15}
 \keywords{Dilation inequality, convex body, log-concave measure, localization, Brunn--Minkowski inequality, beta distribution}
 
 \begin{abstract}
-Let $A$ be a Borel subset of a convex body $K\subset\R^n$, and let $A_\delta$ be the set of all $x\in A$ such that $A$ has density at least $1-\delta$ on every segment in $K$ that contains $x$. Nazarov, Sodin and Volberg proved the dimension-free inequality $|A|\ge|A_\delta|^\delta|K|^{1-\delta}$, and Bobkov and Nazarov proved the sharp inequality $|A|^{1/n}\ge\delta|A_\delta|^{1/n}+(1-\delta)|K|^{1/n}$. They wrote that it is not clear whether the second one can be derived from the first one, and that the difference between them seems to be very similar to that between the Brunn--Minkowski inequality and its log-concave variant. We give two partial results. First, monotonicity and compatibility with affine maps, restrictions and liftings to higher dimensions are not enough for such a derivation. There is a larger operation $A\mapsto A^\sharp$ with these properties that satisfies the dimension-free inequality for all log-concave measures in all dimensions, but for which no better volume bound holds in any dimension. Second, the dimension-free inequality together with an extension property (E) gives the sharp inequality. This property concerns subsets of an interval: if everything on one side of a point $x\in A_\delta$ belongs to $A$, and if the interval is prolonged on this side and the new part is added to $A$, then $x$ and all points on this side have the density property for the new set. So adding (E) is sufficient. For $n=1$, where the sharp inequality is elementary, this leads to a derivation by a change of scale. For $n\ge2$ the last step is the known sharp inequality itself, so we do not obtain a new derivation. By the first result (E) cannot be dropped without a substitute. For $n\ge2$ it remains open whether (E) can be removed by using the definition of $A_\delta$ in another way, and whether there is a direct derivation.
+Let $A$ be a Borel subset of a convex body $K\subset\R^n$, and let $A_\delta$ be the set of all $x\in A$ such that $A$ has density at least $1-\delta$ on every segment in $K$ that contains $x$. Nazarov, Sodin and Volberg proved the dimension-free inequality $|A|\ge|A_\delta|^\delta|K|^{1-\delta}$, and Bobkov and Nazarov proved the sharp inequality $|A|^{1/n}\ge\delta|A_\delta|^{1/n}+(1-\delta)|K|^{1/n}$. They wrote that it is not clear whether the second one can be derived from the first one, and that the difference between them seems to be very similar to that between the Brunn--Minkowski inequality and its log-concave variant. We give two partial results. First, monotonicity and compatibility with affine maps, restrictions and liftings to higher dimensions are not enough for such a derivation. There is a larger operation $A\mapsto A^\sharp$ with these properties that satisfies the dimension-free inequality for all log-concave measures in all dimensions, but for which no better volume bound holds in any dimension. Second, the dimension-free inequality together with an extension property (E) gives the sharp inequality. This property concerns subsets of an interval: if everything on one side of a point $x\in A_\delta$ belongs to $A$, and if the interval is prolonged on this side and the new part is added to $A$, then $x$ and all points on this side have the density property for the new set. So adding (E) is sufficient. For $n=1$, where the sharp inequality is elementary, this leads to a derivation by a change of scale. For $n\ge2$ the last step is the known sharp inequality; we quote it and also give a proof by localization, following Fradelizi. So this is not a new derivation. By the first result (E) cannot be dropped without a substitute. For $n\ge2$ it remains open whether (E) can be removed by using the definition of $A_\delta$ in another way, and whether there is a direct derivation.
 \end{abstract}
 
 \maketitle
@@ -126,7 +127,7 @@ The operation $A\mapsto A_\delta$ itself has the property \pE\ and satisfies \eq
 
 \emph{The sufficient property.} The dimension-free inequality \eqref{eq:df}, together with the extension property \pE, gives the sharp inequality \eqref{eq:sharp}. So adding \pE\ to the list is sufficient. The proof is a change of scale. Let $x$ belong to the core of $A$ in an interval, and let $y$ be a point to the left of $x$. We add all points to the right of $x$ to $A$, prolong the interval to the right up to a large length $R$, and apply \eqref{eq:df}. As $R\to\infty$, only the linear term of \eqref{eq:df} remains, and it says that the complement of $A$ has density at most $\delta$ on $[y,x]$.
 
-For $n=1$ there is also a derivation of \eqref{eq:sharp} from a single application of \eqref{eq:df}, after a similar change of scale (Section~\ref{ss:dimone}). It should be said, however, that for $n=1$ the inequality \eqref{eq:sharp} follows directly from the definition of $A_\delta$. For $n\ge2$ Theorem~\ref{thm:E} is not a new derivation of \eqref{eq:sharp}. If $\flat$ is the operation $A\mapsto A_\delta$, then its first statement is trivial, and its second statement is the theorem of Bobkov and Nazarov, which we quote. All proofs of \eqref{eq:sharp} for $n\ge2$ that we know use localization or a decomposition into needles; compare \cite{BM} and \cite{DT}. Remark~\ref{rem:higher} explains why the argument for $n=1$ does not carry over.
+For $n=1$ there is also a derivation of \eqref{eq:sharp} from a single application of \eqref{eq:df}, after a similar change of scale (Section~\ref{ss:dimone}). It should be said, however, that for $n=1$ the inequality \eqref{eq:sharp} follows directly from the definition of $A_\delta$. For $n\ge2$ Theorem~\ref{thm:E} is not a new derivation of \eqref{eq:sharp}. If $\flat$ is the operation $A\mapsto A_\delta$, then its first statement is trivial, and its second statement is the theorem of Bobkov and Nazarov, which we quote. In Section~\ref{sec:direct} we give a proof of the second statement that does not quote it. This makes the implication from \eqref{eq:df} to \eqref{eq:sharp} for core operations with the property \pE\ self-contained up to the localization theorem, but it is not a new derivation either: for $A\mapsto A_\delta$ it is Fradelizi's proof in a slightly different form, and it does not use \eqref{eq:df}. We also show there that none of the assumptions of Theorem~\ref{thm:E} can be dropped (Proposition~\ref{prop:needed}). All proofs of \eqref{eq:sharp} for $n\ge2$ that we know use localization or a decomposition into needles; compare \cite{BM} and \cite{DT}. Remark~\ref{rem:higher} explains why the argument for $n=1$ does not carry over.
 
 \emph{What remains open.} By Theorem~\ref{thm:sharpop} the property \pE\ cannot be dropped without a substitute. (It is not the only property of $A\mapsto A_\delta$ that $\sharp$ does not have; see Remark~\ref{rem:glue}.) For $n\ge2$ it remains open whether \pE\ can be removed by using the definition of the core in another way. More generally, it is open for $n\ge2$ whether there is a direct derivation of \eqref{eq:sharp}, with or without \pE, that is, a derivation that applies \eqref{eq:df} or \eqref{eq:lc} to other bodies and sets and does not repeat a known proof of \eqref{eq:sharp}. Finally, the cores for different values of $\delta$ are related, for instance by $A_{\delta_1}\cap A'_{\delta_2}\subset(A\cap A')_{\delta_1+\delta_2}$. Our results say nothing about arguments that use such relations.
 
@@ -399,6 +400,77 @@ and therefore $|(x,d)\setminus A_1|\le\delta(d-x)$, if we let $R$ and $R'$ tend 
 Let $\flat$ be a core operation such that $|K\setminus A|\le\delta|K\setminus A^\flat|$ for all bounded open intervals $K$ and all Borel sets $A\subset K$ with $A^\flat\ne\varnothing$. Then $A^\flat\subset A_\delta$ for all $K$ and $A$ in all dimensions. To prove this, let $x\in A^\flat$, computed in $K\subset\R^n$, and let $\Delta\subset K$ be a segment of positive length that contains $x$. Let $P:\R\to\R^n$ be an affine map with $P([0,1])=\Delta$, and let $x=P(\xi)$. For small $\eps>0$ the interval $I_\eps=(-\eps,1+\eps)$ satisfies $P(I_\eps)\subset K$. By \pP, $\xi$ belongs to the $\flat$-core of $I_\eps\cap P^{-1}(A)$ in $I_\eps$. So this core is not empty, and the assumption gives $|I_\eps\setminus P^{-1}(A)|\le\delta|I_\eps|$. As $\eps\to0$ we get $|\Delta\setminus A|\le\delta|\Delta|$. Hence $x\in A_\delta$. So every list of properties of a core operation that implies \eqref{eq:dimone} must imply that the operation is contained in $A\mapsto A_\delta$.
 \end{remark}
 
+\section{The sharp inequality by localization}\label{sec:direct}
+
+This section was added in version~1.1. In Section~\ref{ss:proofE} the second statement of Theorem~\ref{thm:E} was obtained from the inclusion $A^\flat\subset A_\delta$ and the theorem of Bobkov and Nazarov. The inclusion was proved there without this theorem. So a proof of the implication
+\[
+\text{\eqref{eq:df} for }n=1,\ \text{\pM, \pP\ and \pE}\quad\Longrightarrow\quad\text{\eqref{eq:sharp} in all dimensions}
+\]
+that does not quote \eqref{eq:sharp} is complete as soon as \eqref{eq:sharp} is proved for the operation $A\mapsto A_\delta$ itself. We include such a proof. It is not new: it uses localization, as the known proofs do, and it is Fradelizi's proof \cite[Section~4]{Fra} for the volume, with a different computation in dimension one. It does not use \eqref{eq:df}. In the implication \eqref{eq:df} is used only for the change of scale in Section~\ref{ss:proofE}, which gives $A^\flat\subset A_\delta$ and is trivial if $\flat$ is the operation $A\mapsto A_\delta$. The exponent $\frac1n$ comes from the Brunn--Minkowski inequality, which enters through the localization theorem. Therefore this section does not change what is said in Section~\ref{ss:open} about the question for $n\ge2$.
+
+\subsection{Weights on an interval}\label{ss:weights}
+For real numbers $x,y$ we write $[x,y]$ for the segment between them, also if $x>y$.
+
+\begin{lemma}\label{lem:weights}
+Let $n\ge1$ be an integer, let $J=(\alpha,\beta)$ be a bounded interval, let $\ell:J\to(0,\infty)$ be an affine function, and let $V$ be the probability measure on $J$ whose density is proportional to $\ell^{n-1}$. Let $D\subset A\subset J$ be Borel sets with $V(D)>0$ such that
+\begin{equation}\label{eq:segJ}
+|[x,y]\setminus A|\ \le\ \delta\,|x-y|\qquad\text{for all }x\in D,\ y\in J .
+\end{equation}
+Then $V(A)^{1/n}\ge\delta\,V(D)^{1/n}+1-\delta$.
+\end{lemma}
+
+\begin{proof}
+After a reflection we may assume that $\ell$ is nonincreasing. Then the density $\psi$ of $V$ is continuous and nonincreasing. Let $N(t)=V((t,\beta))$ for $\alpha\le t\le\beta$. The function $N^{1/n}$ is concave. This is clear if $\ell$ is constant. Otherwise $N$ is a multiple of $\ell^n-c^n$, where $c\ge0$ is the limit of $\ell$ at $\beta$. The function $r\mapsto(r^n-c^n)^{1/n}$ is concave for $r\ge c$, because its derivative $(1-(c/r)^n)^{-(n-1)/n}$ is nonincreasing, and $\ell$ is affine.
+
+Let $F$ be the closure of $D$ in $J$. By continuity \eqref{eq:segJ} holds for all $x\in F$. So no point of $F$ is a density point of $J\setminus A$, and $|F\setminus A|=0$. Let $(a,b)$ be a component of $J\setminus F$.
+
+\emph{Case 1: $a\in F$.} Then $|(a,t)\setminus A|\le\delta(t-a)$ for $a<t\le b$. On $(a,b)$ the nonincreasing function $\psi$ is an integral of indicator functions of the intervals $(a,t)$, $a<t\le b$, with respect to a positive measure. Hence $V((a,b)\setminus A)\le\delta\,V((a,b))$.
+
+\emph{Case 2: $a\notin F$.} Then $a=\alpha$ and $b=\min F$, so there is at most one component of this kind. By \eqref{eq:segJ} with $x=b$ we have $|(\alpha,b)\setminus A|\le\delta(b-\alpha)$. Since $\psi$ is nonincreasing, no subset of $(\alpha,b)$ of this length has more mass than $(\alpha,\alpha+\delta(b-\alpha))$. Hence $V((\alpha,b)\setminus A)\le1-N(\delta b+(1-\delta)\alpha)$. If there is no such component, we put $b=\alpha$, and the right side is $0$.
+
+Let $Y=N(b)^{1/n}$, with the number $b$ of Case~2, and $Z=V(D)^{1/n}$. Then $Z\le Y\le1$, because $D\subset F\subset[b,\beta)$. The components of Case~1 have together the mass $N(b)-V(F)\le Y^n-Z^n$. We add the bounds and use that $N^{1/n}$ is concave and $N(\alpha)=1$:
+\[
+1-V(A)\ \le\ 1-N(\delta b+(1-\delta)\alpha)+\delta(Y^n-Z^n)\ \le\ 1-(\delta Y+1-\delta)^n+\delta Y^n-\delta Z^n .
+\]
+The function $r\mapsto(\delta r+1-\delta)^n-\delta r^n$ is nondecreasing on $[0,1]$, because its derivative is $n\delta\bigl((\delta r+1-\delta)^{n-1}-r^{n-1}\bigr)\ge0$. So we may replace $Y$ by $Z$ and obtain $V(A)\ge(\delta Z+1-\delta)^n$.
+\end{proof}
+
+\subsection{Reduction to dimension one}\label{ss:reduction}
+Let $-\infty\le s\le\frac12$. If in Theorem~\ref{thm:FG} the set $\cP_f$ consists of the $s$-concave probability measures $\lambda$ on $K_0$ with $\int f\dd\lambda\ge0$, then the supremum of $\Phi$ over $\cP_f$ is attained at a point mass at a point $x$ with $f(x)\ge0$, or at a probability measure $\lambda$ with $\int f\dd\lambda=0$ on a segment $[a,b]$, $a\ne b$, that has there a density $\psi$ for which $\psi^{s/(1-s)}$ is affine \cite[Theorem~2]{FG}. For $s=\frac1n$, $n\ge2$, this means $\psi=\ell^{n-1}$ with an affine function $\ell\ge0$.
+
+\begin{theorem}[Bobkov and Nazarov; Fradelizi]\label{thm:direct}
+Let $K\subset\R^n$ be a nonempty bounded open convex set, and let $A\subset K$ be a Borel set with $|A_\delta|>0$. Then \eqref{eq:sharp} holds.
+\end{theorem}
+
+\begin{proof}
+The definition of the core says that $|[x,y]\setminus A|\le\delta|x-y|$ for all $x\in A_\delta$ and $y\in K$. For $n=1$ we apply Lemma~\ref{lem:weights} with $\ell=1$ and with a Borel set $D\subset A_\delta$ such that $|D|=|A_\delta|$.
+
+Let $n\ge2$, let $\mu$ be the normalized volume on $K$, let $\varphi(v)=(\delta v^{1/n}+1-\delta)^n$ for $0\le v\le1$, and suppose that $\mu(A)<\varphi(\mu(A_\delta))$. By regularity and the continuity of $\varphi$ there are a compact set $D\subset A_\delta$ and an open set $G$ with $A\subset G\subset K$ such that $w=\mu(D)>0$ and $\mu(G)<\varphi(w)$. Let $K_0$ be the closure of $K$. By the Brunn--Minkowski inequality $\mu$ is $\frac1n$-concave. We apply the localization theorem with $s=\frac1n$, $f=\one_D-w$ and $\Phi(\lambda)=-\lambda(G)$. These functions are upper semicontinuous, because $D$ is compact and $G$ is open, and $\mu\in\cP_f$. We obtain a measure $\lambda$ with $\lambda(G)\le\mu(G)<\varphi(w)\le1$. It is not a point mass at a point $x$ with $f(x)\ge0$, because then $x\in D\subset G$ and $\lambda(G)=1$. So $\lambda$ has a density $\ell^{n-1}$ on a segment $[a,b]\subset K_0$, and $\lambda(D)=w$. The affine function $\ell\ge0$ is not identically $0$, hence it is positive on the open segment $I$ between $a$ and $b$. Since $w>0$, the segment $[a,b]$ contains a point of $D\subset K$. As $K$ is the interior of $K_0$, it follows that $I\subset K$. The measure $\lambda$ has no atoms, so $\lambda(D\cap I)=w$. By the definition of the core, applied in $K$, the sets $D\cap I$ and $A\cap I$ satisfy \eqref{eq:segJ} on $I$. So Lemma~\ref{lem:weights} gives $\lambda(G)\ge\lambda(A\cap I)\ge\varphi(w)$, a contradiction.
+\end{proof}
+
+The localization method goes back to Lov\'asz and Simonovits \cite{LS} and to Kannan, Lov\'asz and Simonovits \cite{KLS}. Their lemma for two integrals can be used in the place of \cite{FG}, if $A$ is first replaced by an open set.
+
+\subsection{The assumptions of Theorem~\ref{thm:E}}\label{ss:needed}
+\begin{proposition}\label{prop:needed}
+None of the four assumptions \pM, \pP, \pE\ and \eqref{eq:df} for $n=1$ can be dropped in the second statement of Theorem~\ref{thm:E}: for each of them there is an assignment $A\mapsto A^\flat\subset A$ with universally measurable values that satisfies the other three, and for which \eqref{eq:sharp} is false for every $n\ge2$. If \pM, \pE\ or \eqref{eq:df} is dropped, then \eqref{eq:sharp} is false for $n=1$ as well.
+\end{proposition}
+
+\begin{proof}
+\emph{Without \eqref{eq:df}:} $A^\flat=A$; here \eqref{eq:sharp} is false if $0<|A|<|K|$. \emph{Without \pP:} $A^\flat=A_\delta$ for $n=1$ and $A^\flat=A$ for $n\ge2$. \emph{Without \pE:} the operation $\sharp$ of Theorem~\ref{thm:sharpop}.
+
+\emph{Without \pM.} We write $T(A,K)$ if for every line $L$ that meets $K$ either $L\cap K\subset A$ or $L\cap A$ has empty interior in $L$. Let $A^\flat=A^\sharp$ if $T(A,K)$ holds, and $A^\flat=A_\delta$ otherwise. Since $A_\delta\subset A^\flat\subset A^\sharp$, the inequality \eqref{eq:lc} holds for $\flat$, and so does \eqref{eq:df}.
+
+For \pP\ let $P$ and $\tK$ be as in Definition~\ref{def:op}, let $A'=\tK\cap P^{-1}(A)$, $x\in\tK$ and $P(x)\in A^\flat$. If $T(A,K)$ does not hold, then $P(x)\in A_\delta$, and $x$ belongs to the core of $A'$ in $\tK$, which is contained in the $\flat$-core. If $T(A,K)$ holds, then $T(A',\tK)$ holds as well: if $P$ is constant on a line $L$, then $A'$ contains all points of $L\cap\tK$ or none, and on all other lines $P$ is injective. So in this case \pP\ for $\sharp$ shows that $x$ belongs to the $\flat$-core of $A'$.
+
+For \pE\ let $K=(y,z)$, $x\in A^\flat$, $[x,z)\subset A$ and $z'>z$. If $T(A,K)$ holds, then $A=K$, because $A$ contains an interval, and the interval $(y,z')$ is its own $\flat$-core. If $T(A,K)$ does not hold, then $x\in A_\delta$, and \pE\ for the core shows that $[x,z')$ is contained in the core of $A\cup[z,z')$ in $(y,z')$, hence in the $\flat$-core.
+
+Now let $n\ge1$, let $A\subset K=(0,1)^n$ be a set as in Theorem~\ref{thm:sharpop}(ii), with $|A^\sharp|\ge u$ and $|A|<(\delta u^{1/n}+1-\delta)^n$, and let $Q$ be the set of all points of $K$ that have a rational coordinate. This is a null set. Let $A'=A\setminus Q$. On every line some coordinate is not constant. So $Q$ is dense in $L\cap K$ for every line $L$ that meets $K$, and $T(A',K)$ holds. Let $x\in A^\sharp\setminus Q$. A line through $x$ is not contained in a hyperplane $\{x_i=q\}$ with $q$ rational, so it meets $Q$ in a countable set. Therefore the condition \eqref{eq:sharpdef} at the point $x$, for measures $\nu$ that are not point masses, is the same for $A$ and for $A'$. Hence $x\in(A')^\sharp=(A')^\flat$. So $|(A')^\flat|\ge u$ and $|A'|=|A|$, and \eqref{eq:sharp} is false for $\flat$.
+\end{proof}
+
+\begin{remark}[how much of \eqref{eq:df} is used]\label{rem:linear}
+In Theorem~\ref{thm:E} the inequality \eqref{eq:df} for $n=1$ can be replaced by a much weaker one. Suppose that there is a number $C\ge0$ with $|A|\ge|K|(1-\delta t-Ct^2)$, where $t=1-|A^\flat|/|K|$, for all bounded open intervals $K$ and all Borel sets $A\subset K$. The inequality \eqref{eq:df} implies this for a suitable $C$. In Step~1 of Section~\ref{ss:proofE} the set $A_1\cup[z_0,z')$ has $t\le|x-y|/R$. So we get $|(y,x)\setminus A|\le\delta|x-y|+C|x-y|^2/R$, and \eqref{eq:dens1} follows as before. Only the behaviour of \eqref{eq:df} for $|A_\delta|$ close to $|K|$ is used.
+\end{remark}
+
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
@@ -425,6 +497,10 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem[Kec]{Kec} A.~S.~Kechris, \emph{Classical descriptive set theory}, Graduate Texts in Mathematics \textbf{156}, Springer-Verlag, New York, 1995.
 
 \bibitem[Kla]{Kla} B.~Klartag, \emph{On convex perturbations with a bounded isotropic constant}, Geom. Funct. Anal. \textbf{16} (2006), no.~6, 1274--1290.
+
+\bibitem[KLS]{KLS} R.~Kannan, L.~Lov\'asz and M.~Simonovits, \emph{Isoperimetric problems for convex bodies and a localization lemma}, Discrete Comput. Geom. \textbf{13} (1995), no.~3--4, 541--559.
+
+\bibitem[LS]{LS} L.~Lov\'asz and M.~Simonovits, \emph{Random walks in a convex body and an improved volume algorithm}, Random Structures Algorithms \textbf{4} (1993), no.~4, 359--412.
 
 \bibitem[NSV]{NSV} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The geometric Kannan--Lov\'asz--Simonovits lemma, dimension-free estimates for volumes of sublevel sets of polynomials, and distribution of zeroes of random analytic functions}, Algebra i Analiz \textbf{14} (2002), no.~2, 214--234; English transl. in St.~Petersburg Math. J. \textbf{14} (2003), no.~2, 351--366; arXiv:math/0108212.
 

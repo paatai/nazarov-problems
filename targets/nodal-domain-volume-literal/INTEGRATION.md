@@ -52,6 +52,6 @@ With the version "disproved" use also `header_solved.tex` for the sheet (its fir
 - The integrator is the hostile auditor of this target; there was no third independent reader.
 - No new search for literature was made during the integration; the bibliographic data of the new references were checked.
 
-## Decision (29 December 2026, 9:50 PM PT)
+## Decision (29 December 2026, 9:46 PM PT)
 
 The version "partial" is used (panel: 1 to 2). `n093_yaml_entry_disproved.yaml` is not used. Version 1.1 of `paper/nodal-domains-bounded` waits for the paper auditors.

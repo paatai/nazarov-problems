@@ -60,6 +60,6 @@ Theorem 2.2 of K. S. Alexander (Ann. Probab. 24 (1996), p. 1656) is false as pri
 
 The integrator (sheet, paper, this record) was the hostile auditor of the target. Constructor, hostile auditor and blind reader were three different readers. All checks were made by automated readers. The paper has had no paper audit. The status of N093 is decided by a status panel and not by this record.
 
-## Decision on the status (29 December 2026, 9:50 PM PT)
+## Decision on the status (29 December 2026, 9:46 PM PT)
 
 A panel of three readers voted: A "disproved as printed" (60 to 40), B "stays partial" (65 to 35), C "stays partial" (70 to 30); `catalog/recheck/panel_N093_A.md`, `_B.md`, `_C.md`. A change needs three votes, so the label stays "partial". What would change it: the random plane wave, or a planar field with k(x) → 0 for which the probability is smaller than 1. The published sheet has one more quotation (Sodin, Lectures on random nodal portraits, Question 5); md5 of `problem.tex`: c978954d07d66f9c9aff8843e75d2ee9.

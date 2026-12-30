@@ -25,3 +25,15 @@ A1 = `AUDIT_paper_1.md` (MINOR 1, MINOR 2, `code_audit1/fixes.diff`), A2 = `AUDI
 The two texts of A1 were checked again at the merge. For Section 2.1: if a log-concave measure on K is not a point mass, then it is carried by the relative interior of the convex set where its density is positive, and this set lies in K, because K is open and convex and has full measure. So K' may be taken relatively open. For Remark 6.2: with |K^R \ A^R| = |K \ A| and |K^R \ A^R_delta| <= |K \ A_delta| the inequality (1.1) gives the linear inequality in the limit |K^R| -> infinity.
 
 No theorem, proof or constant changed. There are no optional additions.
+
+# Version 1.1 (draft, 21:36 PT, 29 December 2026): changes against version 1.0 (`main.tex` f161e92aab79110cdac5b593064abed9)
+
+`main.tex` of version 1.1: d40664d063a7a4eba59505930c5a2699. No statement, proof or number of version 1.0 was changed. These are all changes.
+
+| Place | Change |
+|---|---|
+| Title page | `\date{Version 1.1, 29 December 2026}` |
+| Abstract | "the last step is the known sharp inequality itself, so we do not obtain a new derivation" becomes "the last step is the known sharp inequality; we quote it and also give a proof by localization, following Fradelizi. So this is not a new derivation." |
+| Section 1.4, second paragraph of "The sufficient property" | three new sentences on Section 7 after "which we quote." |
+| Section 7 | new: Lemma 7.1, Theorem 7.2, Proposition 7.3, Remark 7.4, equation (7.1) |
+| References | two new entries, [KLS] and [LS]; volume, issue and pages compared with the Crossref records |

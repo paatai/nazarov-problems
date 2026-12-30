@@ -36,10 +36,11 @@ Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. J. Math. Sci
 826--839, DOI 10.1007/s10958-008-9100-9; no arXiv version. Location: \S1 (Introduction), pp.~54--55 of the Zapiski
 version, the sentence after (1.3) \cite{BN07}.\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: in every dimension, (1.3) cannot be obtained from the
-dimension-free inequality by arguments that use only the formal properties of $A\mapsto A_\delta$ (affine invariance, monotonicity, restrictions, liftings);
-adding one further property, on the prolongation of intervals, is sufficient, but it leads to (1.3) only through the known theorem; for $n=1$ there is a
-derivation. The question remains open for $n\ge2$; see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial. For every operation $A\mapsto A^\flat$ that has the formal properties of $A\mapsto A_\delta$
+(monotonicity, compatibility with affine maps) and one further property of $A\mapsto A_\delta$, on the prolongation of intervals, the dimension-free inequality implies the sharp one, with the exponent $1/n$ in
+every dimension $n$ (Theorem~\ref{t:impl}). The dimension-free inequality is needed only for intervals, none of the assumptions can be dropped, and the proof does not quote (1.3); it uses localization.
+For $A\mapsto A_\delta$ itself both inequalities are theorems, and for $n\ge2$ our proof is then the known proof of (1.3) by localization, in which (1.1) plays no role. For this operation a passage from (1.1)
+to (1.3) by a change of scale, as for the Brunn--Minkowski inequality, is known only for $n=1$. For $n\ge2$ it remains open; see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -108,15 +109,16 @@ measures, also by localization.
 Riemannian manifolds with non-negative weighted Ricci curvature; Tsuji \cite{Tsu21} extends the sharp dilation
 inequalities to lower curvature bounds $\mathrm{Ric}_N\ge K$, and Tsuji \cite{Tsu24} studies analytic aspects of the
 dilation inequality for symmetric convex sets. None of these papers discusses deriving (1.3) from (1.1).
-\item \textbf{Why UNCLEAR.} The question is methodological and has no definite yes/no content: both inequalities are
-proved. No later paper that we found discusses such a derivation: the titles of the works citing
+\item \textbf{Why UNCLEAR.} The question is methodological. For the one operation $A\mapsto A_\delta$ it has no definite yes/no content, because both inequalities are
+proved; Theorem~\ref{t:impl} is one precise version of it. No later paper that we found discusses such a derivation: the titles of the works citing
 \cite{BN07} and \cite{Fra09} (about 20 and 34, last search in December 2026) were scanned, and \cite{Tsu21,Tsu24} were read.
 \item \textbf{Most recent confirmation of openness:} none found; nobody has restated the question.
 \end{itemize}
 
 \section{Our progress}\label{sec:prog}
-verified (passed hostile audit and blind reconstruction) --- partial result. Theorems~\ref{t:pairs} and \ref{t:sharp} are an obstruction in every dimension, Theorem~\ref{t:ext}
-gives a sufficient property, and for $n=1$ there is a derivation. Results on special classes of derivations follow at the end. The question remains open for $n\ge2$.
+verified (passed hostile audit and blind reconstruction) --- partial result. Theorems~\ref{t:pairs} and \ref{t:sharp} are an obstruction in every dimension. Theorem~\ref{t:ext}
+gives a sufficient property, and Theorem~\ref{t:impl} is the implication from (1.1) to (1.3) for all operations with this property. For $A\mapsto A_\delta$ and $n=1$ there is a derivation by a change of scale;
+for $n\ge2$ such a derivation remains open. Results on special classes of derivations follow at the end.
 
 \medskip
 Fix $\delta\in(0,1)$. We call $A_\delta$ the \emph{core} of $A$ in $K$, and we write (LC) for the inequality $\nu(A)\ge\nu(A_\delta)^\delta$ for all log-concave probability measures
@@ -157,13 +159,64 @@ Let $A\mapsto A^\flat\subset A$ be an operation, defined for open convex sets in
 Theorem~\ref{t:sharp}\,\textup{(b)}. Suppose that on bounded intervals $K$ it has the property \textup{(E)}, with $\flat$ in the place of $\delta$, and satisfies $|A|\ge|A^\flat|^\delta|K|^{1-\delta}$. Then $A^\flat\subset A_\delta$ always.
 \end{theorem}
 So $A\mapsto A_\delta$ is the largest operation with these properties. In this sense adding (E) to the properties in Theorem~\ref{t:sharp} is sufficient: every such operation satisfies (LC), and (1.3) if
-$|A^\flat|>0$, because $A_\delta$ does. But (1.3) for $A_\delta$ is quoted here from \cite{BN07}; so Theorem~\ref{t:ext} is not a derivation of (1.3) from (1.1).
+$|A^\flat|>0$, because $A_\delta$ does. If (1.3) for $A_\delta$ is quoted here from \cite{BN07}, this is not a derivation of (1.3) from (1.1). Theorem~\ref{t:impl} below is the same implication with a proof that does not quote (1.3).
 
 The operation $A\mapsto A^\sharp$ does not have (E). More precisely, if $x\in A^\sharp$ and $[x,z)\subset A$, then $[x,z)\subset A^\sharp$; what fails is that $x$ stays in the set when the interval is
 prolonged by points of $A$.
 
+\subsection*{The implication from (1.1) to (1.3)}
+\begin{theorem}\label{t:impl}
+Let $A\mapsto A^\flat$ be an operation as in Theorem~\ref{t:ext}: monotone, compatible with restrictions and liftings, with the property \textup{(E)} on bounded intervals, and with
+$|A|\ge|A^\flat|^\delta|K|^{1-\delta}$ for all bounded open intervals $K$ and Borel sets $A\subset K$. Then in every dimension $n\ge1$
+\[
+|A|^{1/n}\ge\delta\,|A^\flat|^{1/n}+(1-\delta)\,|K|^{1/n}
+\]
+for all bounded open convex sets $K\subset\R^n$ and all Borel sets $A\subset K$ with $|A^\flat|>0$. None of the four assumptions can be dropped.
+\end{theorem}
+The operation $A\mapsto A_\delta$ satisfies the four assumptions.
+
+\smallskip\noindent\emph{What this says, and what it does not say.} For $A\mapsto A_\delta$ alone both (1.1) and (1.3) are theorems, so for this operation the implication has no content of its own. The point of
+Theorem~\ref{t:impl} is the implication for a class of operations; $A\mapsto A_\delta$ is its largest member (Theorem~\ref{t:ext}). As a statement Theorem~\ref{t:impl} is not stronger than (1.3) for $A_\delta$: together with
+Theorem~\ref{t:ext} the result of \cite{BN07,Fra09} gives it at once. New are only the proof, which starts from (1.1) for intervals and does not quote (1.3), and the example at the end for monotonicity; that (E) cannot be dropped is Theorem~\ref{t:sharp}. For
+$A^\flat=A_\delta$ Step~1 below gives back the definition of $A_\delta$. Steps~2 and~3 do not use (1.1); in a slightly different form they are Fradelizi's proof of (1.3) by localization \cite[Section~4]{Fra09}. The exponent
+$1/n$ comes from the Brunn--Minkowski inequality in Step~3, and not from the change of scale in Step~1. So for $A\mapsto A_\delta$ and $n\ge2$ this is not a passage from (1.1) to (1.3) like the one between the two forms of the
+Brunn--Minkowski inequality.
+
+\smallskip\noindent\emph{Proof.} Let $\Phi(v)=(\delta v^{1/n}+1-\delta)^n$ for $0\le v\le1$. The claim is $|A|/|K|\ge\Phi(|A^\flat|/|K|)$.
+
+\emph{Step 1: a change of scale.} We show that for all $x\in A^\flat$ and $y\in K$
+\begin{equation}\label{e:seg}
+|[x,y]\setminus A|\le\delta\,|x-y| .
+\end{equation}
+Let $h=|x-y|>0$ and $P(t)=y+t(x-y)/h$. For small $\varepsilon>0$ the map $P$ sends $(0,h+\varepsilon)$ into $K$. So $h$ belongs to the $\flat$-set of $(0,h+\varepsilon)\cap P^{-1}(A)$ and, by monotonicity, to that of the
+union $A_1$ of this set and $[h,h+\varepsilon)$. By (E), for every $R>h+\varepsilon$ all points of $[h,R)$ belong to the $\flat$-set of $A_1\cup[h+\varepsilon,R)$ in $(0,R)$. The complement of this set in $(0,R)$ has the length
+$|[x,y]\setminus A|$. Hence (1.1) gives $|[x,y]\setminus A|\le R-(R-h)^\delta R^{1-\delta}=R\bigl(1-(1-\frac hR)^\delta\bigr)$, and this tends to $\delta h$ as $R\to\infty$.
+
+\emph{Step 2: weights on an interval.} Let $J=(\alpha,\beta)$ be a bounded interval, $\ell>0$ an affine function on $J$, and $V$ the measure with the density $\ell^{n-1}$, normalized so that $V(J)=1$. Let $D\subset A\subset J$ be
+Borel sets with $V(D)>0$ that satisfy \eqref{e:seg} for all $x\in D$ and $y\in J$. We claim that $V(A)\ge\Phi(V(D))$. After a reflection $\ell$ is nonincreasing. The function $N(t)=V((t,\beta))$ has a concave $n$-th root,
+because $N$ is a multiple of $\ell^n-\ell(\beta)^n$ and $\lambda\mapsto(\lambda^n-c^n)^{1/n}$ is concave and increasing for $\lambda\ge c\ge0$ (if $\ell$ is constant, $N$ is a multiple of $\beta-t$). By continuity \eqref{e:seg} holds for all $x$ in the closure $F$ of
+$D$ in $J$, so $|F\setminus A|=0$ by Lebesgue's density theorem. Let $(a,b)$ be a component of $J\setminus F$ with $a\in F$. Then $|(a,t)\setminus A|\le\delta(t-a)$ for $a<t<b$. The density of $V$ is nonincreasing, so on $(a,b)$
+it is a mixture of indicator functions of intervals $(a,t)$, and we get $V((a,b)\setminus A)\le\delta V((a,b))$. There is at most one other component, $(\alpha,b)$ with $b=\min F$. For it
+$|(\alpha,b)\setminus A|\le\delta(b-\alpha)$, and since the density is nonincreasing, $V((\alpha,b)\setminus A)\le V((\alpha,\alpha+\delta(b-\alpha)))=1-N(\delta b+(1-\delta)\alpha)$. If this component does not exist, put $b=\alpha$. Let
+$Y=N(b)^{1/n}$ and $Z=V(D)^{1/n}$; then $Z\le Y\le1$. The components with $a\in F$ have together the mass $N(b)-V(F)\le Y^n-Z^n$. We add the bounds and use the concavity of $N^{1/n}$:
+\[
+1-V(A)\le1-N(\delta b+(1-\delta)\alpha)+\delta(Y^n-Z^n)\le1-(\delta Y+1-\delta)^n+\delta Y^n-\delta Z^n .
+\]
+The function $r\mapsto(\delta r+1-\delta)^n-\delta r^n$ is nondecreasing on $[0,1]$. So we may replace $Y$ by $Z$, and $V(A)\ge(\delta Z+1-\delta)^n=\Phi(V(D))$.
+
+\emph{Step 3: localization.} For $n=1$ the claim follows from Steps~1 and~2 with $\ell=1$, if $D\subset A^\flat$ is a Borel set of full measure in $A^\flat$. Let $n\ge2$, let $\mu$ be the normalized volume on $K$, and suppose that $\mu(A)<\Phi(\mu(A^\flat))$. By regularity there are a compact set $D\subset A^\flat$ and an
+open set $U$ with $A\subset U\subset K$ such that $w=\mu(D)>0$ and $\mu(U)<\Phi(w)$. The measure $\mu$ is $\frac1n$-concave by the Brunn--Minkowski inequality. We use the localization theorem of Fradelizi and Gu\'edon \cite[Theorem~2]{FG04} for
+$\frac1n$-concave probability measures $\nu$ on the closure of $K$ with the constraint $\int(\mathbf 1_D-w)\,d\nu\ge0$ and the functional $\nu\mapsto-\nu(U)$; both are upper semicontinuous, because $D$ is compact and $U$ is open. It gives a measure $\nu$ with
+$\nu(U)\le\mu(U)<\Phi(w)\le1$ that is either a point mass at a point of $D$, or lives on a segment $[a,b]$, has there a density $\ell^{n-1}$ with an affine function $\ell>0$ on $(a,b)$, and satisfies $\nu(D)=w$. The first case is impossible, because $D\subset U$. In the
+second case $[a,b]$ contains a point of the open convex set $K$, and $a,b$ lie in its closure; so $(a,b)\subset K$. By \eqref{e:seg}, applied in $K$, the sets $D\cap(a,b)$ and $A\cap(a,b)$ satisfy the assumptions of Step~2, and $\nu$ has no atoms. Hence
+$\nu(U)\ge\nu(A)\ge\Phi(w)$, a contradiction.
+
+\emph{The assumptions are needed.} Without the inequality on intervals: $A^\flat=A$. Without the compatibility with affine maps: $A^\flat=A_\delta$ for $n=1$ and $A^\flat=A$ for $n\ge2$. Without (E): the operation $\sharp$ of Theorem~\ref{t:sharp}. Without
+monotonicity: let $A^\flat=A^\sharp$ if every line $L$ that meets $K$ satisfies $L\cap K\subset A$ or $L\cap A$ has empty interior in $L$, and let $A^\flat=A_\delta$ otherwise. If $A\subset(0,1)^n$ violates (1.3) for $\sharp$, then the set of all points of $A$
+without a rational coordinate violates (1.3) for $\flat$.\hfill$\square$
+
 \subsection*{The case $n=1$}
-Here (1.3) says that $|K\setminus A|\le\delta|K\setminus A_\delta|$ if $A_\delta\ne\emptyset$. It can be derived from (1.1) by a change of scale. Cut the interval $K$ at a point $x_0\in A_\delta$ and insert an
+Here (1.3) for $A_\delta$ says that $|K\setminus A|\le\delta|K\setminus A_\delta|$ if $A_\delta\ne\emptyset$. It can be derived from (1.1) by a change of scale. Cut the interval $K$ at a point $x_0\in A_\delta$ and insert an
 interval of length $R$ that belongs to the new set. Then the inserted points and the (shifted) points of $A_\delta$ belong to the new core: if a segment $\Delta$ contains such a point, then the part of $\Delta$ outside
 the new set is the part outside $A$ of a segment of $K$ that is not longer than $\Delta$ and contains a point of $A_\delta$. So (1.1) for the new set gives
 \[
@@ -184,11 +237,11 @@ line gives the sets in $\R^n$. For (c) in dimension one we consider the relative
 $\nu(J\setminus A)\le1-(1-\nu(J))^\delta$: apply the condition at the end points of $J$, after a cut of $J$ in the ratio of the masses on its two sides. The function $v\mapsto1-(1-v)^\delta$ is
 superadditive, so we can sum over $J$. The localization theorem \cite{FG04} gives $n\ge2$.
 
-\emph{Theorem~\ref{t:ext}.} Let $n=1$, $K=(y_0,z_0)$, $x\in A^\flat$ and $y_0<y<x$. Restrict to $(y,z_0)$, add $[x,z_0)$ to $A$, and prolong the interval to $(y,z')$. By monotonicity and (E) all points of
-$[x,z')$ belong to the new set. With $\ell=z'-y$ the assumed inequality gives $|(y,x)\setminus A|\le\ell\bigl(1-(1-\frac{x-y}\ell)^\delta\bigr)$, and this tends to $\delta(x-y)$ as $z'\to\infty$. The other side of $x$ is
-treated in the same way, so $x\in A_\delta$. Liftings of segments give all dimensions.
+\emph{Theorem~\ref{t:ext}.} By Step~1 of the proof of Theorem~\ref{t:impl}, a point $x\in A^\flat$ satisfies \eqref{e:seg} for all $y\in K$. A segment that contains $x$ is the union of two segments with the end point $x$. So $x\in A_\delta$.
 
-As far as we can tell, Theorems~\ref{t:pairs}--\ref{t:ext} are new.
+As far as we can tell, Theorems~\ref{t:pairs}--\ref{t:ext} are new. For Theorem~\ref{t:impl} see the paragraph after it. The reduction to dimension one by localization goes back to Lov\'asz and Simonovits \cite{LS93} and Kannan, Lov\'asz and Simonovits
+\cite{KLS95}; for (1.3) it was carried out in \cite{BN07} and, with the theorem of \cite{FG04}, in \cite{Fra09}. The summation over the gaps is in \cite{NSV02}, \cite[Section~4]{BN07} and \cite[Section~4]{Fra09}. A second proof of Theorem~\ref{t:impl}, found
+independently in the blind reconstruction, uses the lemma of \cite{LS93,KLS95} for two integrals instead of \cite{FG04}.
 
 \subsection*{Earlier results on special classes of derivations}
 Write $(K_\kappa)$ for $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$ ($\kappa$-concave $\mu$); (1.3) is $(K_{1/n})$ for normalized volume on a convex body in $\R^n$.
@@ -214,14 +267,15 @@ line, and a reduction from intervals to half-lines, which settles the counterexa
 \subsection*{What remains open}
 \begin{itemize}
 \item For $n\ge2$: a derivation of (1.3) from (1.1) or (LC) that applies these inequalities to other bodies and sets and uses the definition of the core, without repeating the known proof by localization. By
-Theorem~\ref{t:sharp} it must use more about the core than its formal properties.
+Theorem~\ref{t:sharp} it must use more about the core than its formal properties. Theorem~\ref{t:impl} does not do this: for $A_\delta$ its proof uses (1.1) only to recover the definition of the core.
 \item For $\kappa<0$: the conjecture in (v), which would give a derivation of $(K_\kappa)$ from (LC) for $n=1$. Theorems~\ref{t:pairs} and \ref{t:sharp} say nothing about $\kappa<0$.
 \end{itemize}
 
-Audit records: \texttt{targets/dilation-from-dimension-free-2/AUDIT.md} (Theorems~\ref{t:pairs}--\ref{t:ext}),\\
+Audit records: \texttt{targets/dilation-self-improvement/AUDIT.md} (Theorem~\ref{t:impl}),\\
+\texttt{targets/dilation-from-dimension-free-2/AUDIT.md} (Theorems~\ref{t:pairs}--\ref{t:ext}),\\
 \texttt{targets/dilation-lifting/AUDIT.md} (earlier results).\\
 Paper with complete proofs of Theorems~\ref{t:pairs}--\ref{t:ext} and of the case $n=1$: Curated by Paata Ivanisvili, \emph{From the dimension-free dilation inequality to the sharp one: an
-obstruction and a sufficient property}, 10~pp.\ (paper final, passed two independent paper audits);\\
+obstruction and a sufficient property} (version~1.0 is final and passed two independent paper audits; version~1.1 contains Theorem~\ref{t:impl} as well, and the paper audit of this addition is pending);\\
 \texttt{paper/dilation-from-dimension-free/main.pdf}.\\
 Paper on the earlier results: Curated by Paata Ivanisvili, \emph{Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and
 gap certificates}, 21~pp.\ (paper final, passed two independent paper audits); \\
@@ -241,6 +295,7 @@ convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. 
 Comput.\ Geom.\ \textbf{31} (2004), no.~2, 327--335.
 \bibitem[Fra09]{Fra09} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets
 and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090, DOI 10.1214/EJP.v14-695.
+\bibitem[KLS95]{KLS95} R.~Kannan, L.~Lov\'asz, M.~Simonovits, \emph{Isoperimetric problems for convex bodies and a localization lemma}, Discrete Comput.\ Geom.\ \textbf{13} (1995), no.~3--4, 541--559.
 \bibitem[Kla06]{Kla06} B.~Klartag, \emph{On convex perturbations with a bounded isotropic constant}, Geom.\ Funct.\ Anal.\ \textbf{16} (2006), 1274--1290 (functions that are not even).
 \bibitem[Kla17]{Kla17} B.~Klartag, \emph{Needle decompositions in Riemannian geometry}, Mem. Amer. Math. Soc.
 \textbf{249} (2017), no.~1180, DOI 10.1090/memo/1180; arXiv:1408.6322.
