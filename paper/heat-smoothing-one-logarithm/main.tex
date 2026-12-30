@@ -1,0 +1,405 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Heat smoothing on the Hamming cube for exponents between two and four},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cube}{\{-1,1\}^n}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\sgn}{sgn}
+
+% ---------------------------------------------------------------------
+% PLACES FOR A STRONGER THEOREM (rate c_p d for 2 < p < 4, work in progress):
+% the title and the running title fit both versions; change the abstract,
+% Theorem 1.1, the places marked "PLACE" in Sections 1.4 and 8, STATUS.md.
+% ---------------------------------------------------------------------
+
+\begin{document}
+
+\title[Heat smoothing for exponents between two and four]{Heat smoothing on the Hamming cube\\ for exponents between two and four}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 47D07, 42C10; Secondary 46E30, 60E15, 60J60}
+\keywords{heat smoothing conjecture, tail spaces, Hamming cube, heat semigroup, parabolic frequency function, Ornstein--Uhlenbeck semigroup}
+
+\begin{abstract}
+Let $f$ be a function on the Hamming cube $\{-1,1\}^n$ without Fourier terms of degree less than $d$. For $p>2$ the heat smoothing conjecture of Mendel and Naor asks whether $\|e^{-t\Delta}f\|_p\le e^{-c_pdt}\|f\|_p$ for all $t\ge0$. For $2\le p\le4$ we prove, with an absolute constant $c>0$, that $\|e^{-t\Delta}f\|_p\le\exp(-cdt/\log(ed))\|f\|_p$ for all $t\ge0$, and $\|e^{-t\Delta}f\|_p\le\exp(-cdt/\log(e/t))\|f\|_p$ for $0<t\le1$. This removes one of the two logarithms in the best known rate $d/(\log d)^2$, which is due to Cortooms. The bounds also hold for functions with values in a Hilbert space and in Gauss space. The proof uses neither hypercontractivity nor random restrictions. It studies the function $B(t,T)=\E\bigl(e^{-T\Delta}\bigl((e^{-t\Delta}f)^2\bigr)\bigr)^{p/2}$ of two times. On lines with a positive slope in the $(t,T)$-plane, $\log B$ is convex up to an error that comes only from the kernel of $e^{-T\Delta}$. For $p\le4$ this follows from an elementary inequality for the values of a positive function at the four vertices of a square.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+We equip $\cube$ with the uniform probability measure; $\E$ is its expectation and $\|f\|_p=(\E|f|^p)^{1/p}$. Every function $f\colon\cube\to\R$ is a linear combination $f=\sum_S\hat f(S)w_S$ of the Walsh functions $w_S(x)=\prod_{i\in S}x_i$, $S\subset\{1,\dots,n\}$. Let $\Delta w_S=|S|w_S$, and let $P_t=e^{-t\Delta}$, so $P_tw_S=e^{-t|S|}w_S$. For $d\ge1$ we call $f$ a \emph{$d$-tail} if $\hat f(S)=0$ whenever $|S|<d$. Let $p\ge2$. Mendel and Naor \cite[Remark~5.5]{MN14} asked whether there is a constant $c_p>0$ such that for all $n\ge d\ge1$ and all $d$-tails $f$ on $\cube$
+\begin{equation}\label{eq:HS}
+\|P_tf\|_p\le e^{-c_pdt}\|f\|_p\qquad(t\ge0)
+\end{equation}
+and, as a weaker statement, $\|\Delta f\|_p\ge c_pd\|f\|_p$. They call this heat smoothing; the first statement implies the second by integration in $t$. For $p=2$ both are trivial, with $c_2=1$. For $1<p<2$ both are false: Heilman and Ivanisvili \cite{HI26} found counterexamples. For $p>2$ the question is open.
+
+For $p\ge2$, Mendel and Naor included a proof, due to Meyer \cite{Mey84}, of the bound \eqref{eq:HS} with $\min\{t,t^2\}$ in place of $t$ \cite[Lemma~5.4]{MN14}. Heilman, Mossel and Oleszkiewicz \cite{HMO17} proved \eqref{eq:HS} for $d=1$, and for every $d$ for functions with values in $\{-1,0,1\}$. Bounds with other powers of $t$ and $d$ were proved by Eskenazis and Ivanisvili \cite{EI20} and by Ivanisvili and Nazarov \cite{IN22}. Recently Cortooms \cite[Theorem~1]{Cort26} proved for all $p\ge2$, all $n\ge d\ge1$ and all $d$-tails $f$, also with values in a Hilbert space, that
+\begin{equation}\label{eq:Cort}
+\E|f|^{p-2}f\,\Delta f\ge\lambda\,\E|f|^p,\qquad\text{hence}\qquad\|P_tf\|_p\le e^{-\lambda t}\|f\|_p\ (t\ge0),\quad\|\Delta f\|_p\ge\lambda\|f\|_p ,
+\end{equation}
+with $\lambda=\frac{p-1}{256\,p^2}\,\frac d{(1+\lfloor\log_2d\rfloor)^2}$. He also showed that for fixed $p$ no rate larger than $(\frac2p+o(1))d$ is possible as $d\to\infty$ \cite[Theorem~5]{Cort26}.
+
+\subsection{Results}
+We write $\log$ for the natural logarithm.
+
+\begin{theorem}\label{thm:main}
+Let $2\le p\le4$, let $n\ge d\ge1$, and let $f$ be a $d$-tail on $\cube$. Then:
+\begin{itemize}
+\item[(a)] $\|P_tf\|_p\le\exp\bigl(-\frac{dt}{27\log(e/t)}\bigr)\|f\|_p$ for $0<t\le1$, and $\|P_tf\|_p\le e^{-dt/27}\|f\|_p$ for $t\ge1$.
+\item[(b)] $\|\Delta f\|_p\ge\frac1{28}\,\frac d{\log(ed)}\,\|f\|_p$.
+\item[(c)] $\E|f|^{p-2}f\,\Delta f\ge\frac1{75}\,\frac d{\log(ed)}\,\E|f|^p$. Hence $\|P_tf\|_p\le\exp\bigl(-\frac{dt}{75\log(ed)}\bigr)\|f\|_p$ for all $t\ge0$.
+\end{itemize}
+\end{theorem}
+% PLACE: a stronger theorem for 2 < p < 4 (rate c_p d) would replace Theorem 1.1 or follow it here.
+
+The constants are absolute; we made no attempt to find good ones. For $2<p\le4$ this improves the rate of \eqref{eq:Cort} by one factor $\log d$. For $t\ge d^{-\eps}$ the rate in (a) is at least $\frac d{27(1+\eps\log d)}$. For $p>4$ our method gives nothing new; the best rate is still that of \eqref{eq:Cort}.
+
+The proof is based on a function of two times. Let $1<q\le2$, let $f\colon\cube\to\R$, $f\ne0$, and put
+\begin{equation}\label{eq:B}
+B(t,T)=\E\bigl(P_T\bigl((P_tf)^2\bigr)\bigr)^q\qquad(t,T\ge0).
+\end{equation}
+So $B(t,0)=\|P_tf\|_{2q}^{2q}$.
+
+\begin{theorem}\label{thm:C}
+Let $1<q\le2$, let $f\ne0$ be a real function on $\cube$, and let $B$ be as in \eqref{eq:B}. Let $L>0$, $T_1>0$, $t_1\ge0$, $T(t)=T_1+L(t-t_1)$, and
+\begin{equation}\label{eq:Q}
+\cQ(t)=-\frac1{2q}\,\frac d{dt}\log B\bigl(t,T(t)\bigr)\qquad(t\ge t_1).
+\end{equation}
+Then $\cQ\ge0$ and
+\[
+\cQ(t)\le\Bigl(\frac{1-e^{-2T(t)}}{1-e^{-2T_1}}\Bigr)^{1/L}\cQ(t_1)\le\bigl(1-e^{-2T_1}\bigr)^{-1/L}\cQ(t_1)\qquad(t\ge t_1).
+\]
+\end{theorem}
+
+If $f$ is a $d$-tail, then $\log B(t,T(t))$ decays at least like $-2qdt$ as $t\to\infty$. So Theorem~\ref{thm:C} gives $\cQ(t_1)\ge d\,(1-e^{-2T_1})^{1/L}$ at every point of every such line. This is where the level $d$ enters.
+
+\begin{theorem}\label{thm:ext}
+Theorems~\ref{thm:main} and~\ref{thm:C} hold with the same constants
+\begin{itemize}
+\item[(i)] for functions on $\cube$ with values in a real or complex Hilbert space $H$, if $(P_tf)^2$ is replaced by $|P_tf|^2$ and $|f|^{p-2}f\,\Delta f$ by $\re\langle|f|^{p-2}f,\Delta f\rangle$;
+\item[(ii)] for polynomials $f\colon\R^m\to H$ in Gauss space, if $\Delta$ is replaced by the number operator $N=-\Delta_{\R^m}+x\cdot\nabla$ and $P_t$ by the Ornstein--Uhlenbeck semigroup $e^{-tN}$. Here a $d$-tail is a polynomial whose Hermite expansion has no terms of degree less than $d$.
+\end{itemize}
+In Gauss space, the bounds for $\|e^{-tN}f\|_p$ in (a) and (c) of Theorem~\ref{thm:main} hold for all $f\in L^p(\gamma_m;H)$ whose Hermite components of degree less than $d$ vanish.
+\end{theorem}
+
+In Gauss space, for $2<p\le4$, Theorem~\ref{thm:ext} gives the Gaussian form of the conjecture with the additional factor $\log(ed)$ in all dimensions. For $p=4$ and Hermite degrees in certain finite windows, explicit rates close to $d$ are known in all dimensions \cite{HSL4}.
+
+\subsection{The method}
+Let $p=2q$. For $q=1$ the function $B(t,0)=\|P_tf\|_2^2$ is log-convex in $t$. So its logarithmic derivative increases to its limit, which is at most $-2d$ for a $d$-tail; this gives the rate $d$. This is the simplest case of the monotonicity of the parabolic frequency function of Poon \cite{Poon96}. For $q>1$, $\log\|P_tf\|_{2q}^{2q}$ is not convex in $t$ in general: otherwise \eqref{eq:HS} would hold with $c_p=1$, in contradiction to \cite[Theorem~5]{Cort26}. We average the square $(P_tf)^2$ with $P_T$ before we take the power $q$. Then Lemma~\ref{lem:taylor} and Lemma~\ref{lem:four} show that on the line $T=T_1+Lt$
+\[
+\frac{d^2}{dt^2}\log B\ \ge\ \frac2{e^{2T}-1}\,\frac d{dt}\log B .
+\]
+The factor $2/(e^{2T}-1)$ comes from the kernel of $P_T$, and its integral along the line is at most $\frac1L\log\frac1{1-e^{-2T_1}}$. So the loss is bounded if $L\ge\log\frac1{T_1}$. But on a line with a large slope $T$ grows $L$ times faster than $t$, and the decay in $t$ which we obtain in the end is $d/L$. With $L\approx\log(1/T)$ one logarithm is lost.
+
+The proof of \eqref{eq:Cort} by Cortooms is different. It tests $P_tf$ with powers of polynomials of low degree and uses random restrictions, hypercontractivity and an inequality for repeated random deletion of coordinates.
+
+\subsection{What remains open}
+The question \eqref{eq:HS} is open for every $p>2$. For $2<p\le4$ the factor $\log(ed)$ in Theorem~\ref{thm:main}(c) remains to be removed. We do not know whether it is necessary, and we have no example in which it occurs. For $p>4$ our method fails at one point: the inequality of Lemma~\ref{lem:four} is false for $\beta>1$, see Remark~\ref{rem:p4}.
+% PLACE: if the rate c_p d is proved for 2 < p < 4, state it here and in Theorem 1.1, and say what is left (p = 4, p > 4).
+
+\subsection{Notation}
+For $x\in\cube$ let $x^j$ be the point $x$ with the $j$-th sign changed. For a function $u$ on $\cube$ we write $u_j(x)=u(x^j)$ and
+\[
+\partial_ju(x)=\tfrac12x_j\bigl(u(x)-u_j(x)\bigr),\qquad\Gamma_1(u)=\sum_j(\partial_ju)^2,\qquad\Gamma_2(u)=\sum_{i\ne j}(\partial_i\partial_ju)^2 .
+\]
+In $\Gamma_2$ the sum is over ordered pairs. $\partial_jw_S=w_{S\setminus\{j\}}$ if $j\in S$, and $\partial_jw_S=0$ otherwise. So $\partial_ju$ does not depend on $x_j$, and $\partial_j\partial_ju=0$. We have $\Delta u=\frac12\sum_j(u-u_j)$. The operator $P_t$ is the product over $j$ of $\frac{1+e^{-t}}2$ times the identity plus $\frac{1-e^{-t}}2$ times the flip of $x_j$. So $P_t$ is symmetric, it preserves positivity, $P_t1=1$, and $P_tu>0$ everywhere if $t>0$, $u\ge0$, $u\ne0$. By Jensen's inequality it is a contraction in $L^p$ for $p\ge1$.
+
+\section{Calculus on the cube}\label{sec:calc}
+
+For real functions $u$ on $\cube$ and a nondecreasing function $\psi$ on $\R$ we have
+\begin{align}
+2u\Delta u&=\Delta(u^2)+2\Gamma_1(u),\label{eq:G1}\\
+2\sum_j\partial_ju\,\partial_j\Delta u&=\Delta\Gamma_1(u)+2\Gamma_1(u)+2\Gamma_2(u),\label{eq:G2}\\
+\E\psi(u)\Delta u&=\frac14\sum_j\E\bigl(\psi(u)-\psi(u_j)\bigr)(u-u_j)\ \ge0.\label{eq:Dir}
+\end{align}
+\eqref{eq:G1} holds because $2u\Delta u-\Delta(u^2)=\frac12\sum_j\bigl[2u(u-u_j)-(u^2-u_j^2)\bigr]=\frac12\sum_j(u-u_j)^2=2\Gamma_1(u)$; note that $(u-u_j)^2=4(\partial_ju)^2$. For \eqref{eq:G2} note that $\partial_j\Delta=(\Delta+1)\partial_j$, which one checks on the functions $w_S$. So by \eqref{eq:G1}, applied to $\partial_ju$,
+\[
+2\,\partial_ju\,\partial_j\Delta u=2\,\partial_ju\,\Delta\partial_ju+2(\partial_ju)^2=\Delta\bigl((\partial_ju)^2\bigr)+2\sum_i(\partial_i\partial_ju)^2+2(\partial_ju)^2 .
+\]
+Sum over $j$ and use $\partial_j\partial_ju=0$. \eqref{eq:Dir} follows from $\Delta u=\frac12\sum_j(u-u_j)$ and the invariance of the mean under $x\mapsto x^j$.
+
+\section{Two inequalities}\label{sec:two}
+
+The first inequality concerns positive functions. It is the only place where $p\le4$ is used.
+
+\begin{lemma}\label{lem:four}
+Let $0<\beta\le1$ and let $u>0$ be a function on $\cube$. Then
+\begin{equation}\label{eq:K}
+\cK(u):=\beta\,\E u^{\beta-1}(\Delta u)^2+(1-\beta)\,\E\Delta u\,\Delta(u^\beta)-\E u^{1-\beta}\bigl(\Delta(u^\beta)\bigr)^2\ \ge0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $a=u^{(\beta-1)/2}\Delta u$ and $b=u^{(1-\beta)/2}\Delta(u^\beta)$. Then $\cK(u)=\E(a-b)(\beta a+b)$. We have
+\[
+a-b=\tfrac12u^{(1-\beta)/2}\sum_j\bigl(u_j^\beta-u^{\beta-1}u_j\bigr),\qquad \beta a+b=\tfrac12u^{(\beta-1)/2}\sum_k\bigl((1+\beta)u-\beta u_k-u^{1-\beta}u_k^\beta\bigr),
+\]
+so $\cK(u)=\frac14\sum_{j,k}\E R_{jk}$ with $R_{jk}=\bigl(u_j^\beta-u^{\beta-1}u_j\bigr)\bigl((1+\beta)u-\beta u_k-u^{1-\beta}u_k^\beta\bigr)$.
+
+\emph{Terms with $j=k$.} With $r=u_j/u$ we get $R_{jj}=u^{1+\beta}(r^\beta-r)(1+\beta-\beta r-r^\beta)$. Since $0<\beta\le1$, both factors are nonnegative if $r\le1$ and nonpositive if $r\ge1$. So $R_{jj}\ge0$.
+
+\emph{Terms with $j\ne k$.} We expand
+\[
+R_{jk}=(1+\beta)\bigl(uu_j^\beta-u^\beta u_j\bigr)-\beta u_j^\beta u_k+u_ju_k^\beta+\beta u^{\beta-1}u_ju_k-u^{1-\beta}(u_ju_k)^\beta .
+\]
+The first term changes its sign if $x$ is replaced by $x^j$, so its mean is $0$. Hence $\E(R_{jk}+R_{kj})=\E S$ with
+\[
+S=(1-\beta)\bigl(u_ju_k^\beta+u_j^\beta u_k\bigr)+2\beta u^{\beta-1}u_ju_k-2u^{1-\beta}(u_ju_k)^\beta .
+\]
+We compute the sum of $S$ over the four points $x$, $x^j$, $x^k$ and $(x^j)^k$, at which $u$ has the values $a$, $b$, $c$ and $d$ (new meaning of $a$, $b$). At the points with the values $a$ and $d$ the two neighbours have the values $b$ and $c$, and at the points with the values $b$ and $c$ they have the values $a$ and $d$. Let $\lambda=bc/(ad)$. Then $bc\,a^{\beta-1}=\lambda a^\beta d$ and $(bc)^\beta a^{1-\beta}=\lambda^\beta ad^\beta$, and similarly for the other points. So the sum of $S$ over the four points is
+\[
+2\bigl(ad^\beta+a^\beta d\bigr)\bigl(1-\beta+\beta\lambda-\lambda^\beta\bigr)+2\bigl(bc^\beta+b^\beta c\bigr)\bigl(1-\beta+\beta\lambda^{-1}-\lambda^{-\beta}\bigr).
+\]
+It is nonnegative, because $\lambda^\beta\le1-\beta+\beta\lambda$ for all $\lambda>0$ by the weighted inequality of arithmetic and geometric means. The four points are the vertices of a two-dimensional face of the cube, and the faces in the directions $j$ and $k$ form a partition of $\cube$. So $\E(R_{jk}+R_{kj})\ge0$.
+\end{proof}
+
+For $\beta=1$ we have $\cK(u)=0$. The second inequality is a Taylor expansion with respect to the noise of $P_T$.
+
+\begin{lemma}\label{lem:taylor}
+Let $h$ be a real function on $\cube$, let $T>0$ and $\sigma=1-e^{-2T}$, and let $u=P_T(h^2)$, $g=P_T\Gamma_1(h)$ and $k=P_T\Gamma_2(h)$. Then at every point
+\begin{equation}\label{eq:taylor}
+g^2\le u\,\Bigl(k+\frac g\sigma\Bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $x\in\cube$. We have $P_TG(x)=\E\,G(y)$, where the signs $y_j$ are independent with the means $m_j=e^{-T}x_j$. The variables $\xi_j=(y_j-m_j)/\sqrt\sigma$ are independent with mean $0$ and variance $1$, because $\E y_j^2=1$. So the products $\xi_S=\prod_{j\in S}\xi_j$ are orthonormal. We regard a function $G$ on the cube as a multilinear polynomial. Then $\partial_jG$ is its partial derivative, and the value of the polynomial $G$ at the point $m=e^{-T}x$ is $P_TG(x)$. Taylor's formula at $m$, applied to $y=m+\sqrt\sigma\,\xi$, gives $G(y)=\sum_S\sigma^{|S|/2}(P_T\partial_SG)(x)\,\xi_S$, where $\partial_S=\prod_{j\in S}\partial_j$. Hence
+\begin{equation}\label{eq:pars}
+P_T(G^2)(x)=\sum_S\sigma^{|S|}\bigl((P_T\partial_SG)(x)\bigr)^2 .
+\end{equation}
+Let $\pi_S=\sigma^{|S|}\bigl((P_T\partial_Sh)(x)\bigr)^2\ge0$. We apply \eqref{eq:pars} to $G=h$, to $G=\partial_jh$ and to $G=\partial_i\partial_jh$, $i\ne j$, and sum over $j$ and over $i\ne j$. As $\partial_j\partial_jh=0$, we obtain at the point $x$
+\[
+u=\sum_S\pi_S,\qquad\sigma g=\sum_S|S|\,\pi_S,\qquad\sigma^2k=\sum_S|S|\,(|S|-1)\,\pi_S .
+\]
+By the Cauchy--Schwarz inequality $(\sigma g)^2\le u\sum_S|S|^2\pi_S=u\,(\sigma^2k+\sigma g)$. Divide by $\sigma^2$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:C}}\label{sec:C}
+
+Let $\beta=q-1\in(0,1]$. For $t\ge0$ and $T>0$ let $h=P_tf$, and let $u,g,k$ be as in Lemma~\ref{lem:taylor}. As $P_t$ is injective, $h\ne0$; so $u>0$ on $\cube$, and $g,k\ge0$. We have $B(t,T)=\E u^q$. Since $\partial_th=-\Delta h$, and since $P_T$ commutes with $\Delta$, \eqref{eq:G1} and \eqref{eq:G2} give
+\begin{equation}\label{eq:der}
+\partial_Tu=-\Delta u,\qquad\partial_Tg=-\Delta g,\qquad\partial_tu=-\Delta u-2g,\qquad\partial_tg=-\Delta g-2g-2k .
+\end{equation}
+Let $D=\partial_t+L\partial_T$ be the derivative along the line, and $\alpha=1+L$. From \eqref{eq:der},
+\begin{equation}\label{eq:D}
+Du=-\alpha\Delta u-2g,\qquad Dg=-\alpha\Delta g-2g-2k,\qquad D^2u=\alpha^2\Delta^2u+4\alpha\Delta g+4g+4k .
+\end{equation}
+Let $F(t)=B(t,T(t))$, which is a smooth function because $u>0$. Then
+\begin{align}
+F'&=-q\,\E u^\beta(\alpha\Delta u+2g),\label{eq:F1}\\
+F''&=q\beta\,\E u^{\beta-1}(\alpha\Delta u+2g)^2+q\,\E u^\beta\bigl(\alpha^2\Delta^2u+4\alpha\Delta g+4g+4k\bigr).\label{eq:F2}
+\end{align}
+By \eqref{eq:Dir}, $\E u^\beta\Delta u\ge0$. So $F'\le0$, that is $\cQ\ge0$, and
+\begin{equation}\label{eq:ug}
+\E u^\beta g\le-\frac{F'}{2q}.
+\end{equation}
+
+\emph{The Cauchy--Schwarz step.} Let
+\[
+Y=\frac\alpha2\Bigl(\beta u^{q/2-1}\Delta u+u^{1-q/2}\Delta(u^\beta)\Bigr)+q\,u^{q/2-1}g .
+\]
+Since $\Delta$ is symmetric, $\E u\,\Delta(u^\beta)=\E u^\beta\Delta u$, and since $\beta+1=q$, we get $\E u^{q/2}Y=\frac q2\,\E u^\beta(\alpha\Delta u+2g)=-\frac12F'$. So $(F')^2=4\bigl(\E u^{q/2}Y\bigr)^2\le4F\,\E Y^2$. We now compute $F''-4\,\E Y^2$, with $u^{q-2}=u^{\beta-1}$, $\E u^\beta\Delta^2u=\E\Delta u\,\Delta(u^\beta)$ and $\E u^\beta\Delta g=\E g\,\Delta(u^\beta)$.
+\begin{itemize}
+\item The terms with $\alpha^2$ have the coefficients $q\beta-\beta^2=\beta$ for $\E u^{\beta-1}(\Delta u)^2$, $q-2\beta=1-\beta$ for $\E\Delta u\,\Delta(u^\beta)$ and $-1$ for $\E u^{1-\beta}(\Delta(u^\beta))^2$. Their sum is $\alpha^2\cK(u)$.
+\item The terms with $\alpha$ are $4q\beta\,\E u^{\beta-1}g\,\Delta u+4q\,\E g\,\Delta(u^\beta)$ both in $F''$ and in $4\E Y^2$. They cancel.
+\item The remaining terms are $4q\beta\,\E u^{\beta-1}g^2+4q\,\E u^\beta(g+k)-4q^2\,\E u^{\beta-1}g^2=4q\,\E u^\beta\bigl(g+k-\frac{g^2}u\bigr)$.
+\end{itemize}
+Hence, by Lemma~\ref{lem:four} and Lemma~\ref{lem:taylor},
+\begin{equation}\label{eq:main}
+F''-\frac{(F')^2}F\ \ge\ F''-4\,\E Y^2\ =\ \alpha^2\cK(u)+4q\,\E u^\beta\Bigl(g+k-\frac{g^2}u\Bigr)\ \ge\ -4q\Bigl(\frac1\sigma-1\Bigr)\E u^\beta g ,
+\end{equation}
+where $\sigma=1-e^{-2T}$, $T=T(t)$. As $\frac1\sigma-1=\frac1{e^{2T}-1}$, \eqref{eq:ug} gives
+\[
+(\log F)''=\frac{F''}F-\Bigl(\frac{F'}F\Bigr)^2\ \ge\ \chi(T(t))\,(\log F)',\qquad\chi(\tau)=\frac2{e^{2\tau}-1}=\frac d{d\tau}\log\bigl(1-e^{-2\tau}\bigr).
+\]
+So $\cQ'\le\chi(T(t))\,\cQ$, and since $\cQ\ge0$, $\cQ(t)\le\cQ(t_1)\exp\int_{t_1}^t\chi(T(s))\,ds$. Finally
+\[
+\int_{t_1}^t\chi(T(s))\,ds=\frac1L\int_{T_1}^{T(t)}\chi(\tau)\,d\tau=\frac1L\log\frac{1-e^{-2T(t)}}{1-e^{-2T_1}} .\qedhere
+\]
+
+\section{Proof of Theorem \ref{thm:main}, parts (a) and (b)}\label{sec:ab}
+
+For $p=2$ the claims follow from $\|P_tf\|_2\le e^{-dt}\|f\|_2$ and $\|\Delta f\|_2\ge d\|f\|_2$. Let $2<p\le4$, $q=p/2\in(1,2]$, and let $f\ne0$ be a $d$-tail.
+
+\begin{lemma}\label{lem:low}
+For $t\ge0$, $T>0$ and $L>0$,
+\begin{equation}\label{eq:low}
+-(\partial_t+L\partial_T)\log B(t,T)\ \ge\ 2qd\,(1-e^{-2T})^{1/L} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply Theorem~\ref{thm:C} with $t_1=t$ and $T_1=T$, and let $K=(1-e^{-2T})^{-1/L}$. For $r\ge t$ we have $\cQ(r)\le K\cQ(t)$, so
+\[
+\log B(t,T)-\log B\bigl(r,T+L(r-t)\bigr)=2q\int_t^r\cQ(s)\,ds\le2qK(r-t)\cQ(t).
+\]
+On the other hand $|P_rf|\le e^{-dr}\sum_S|\hat f(S)|$, so $\log B(r,T+L(r-t))\le-2qdr+C$ with a number $C$ that does not depend on $r$. Divide by $r$ and let $r\to\infty$: $d\le K\cQ(t)$. This is \eqref{eq:low}.
+\end{proof}
+
+We choose the slope as a function of $T$. Let $L(T)=\log(e/T)$ for $0<T\le1$ and $L(T)=1$ for $T\ge1$. This is a continuous nonincreasing function with $L\ge1$. By concavity $1-e^{-2T}\ge(1-e^{-2})T\ge\frac67T$ for $0<T\le1$, and $1-e^{-2T}\ge\frac67$ for $T\ge1$. So $-\log(1-e^{-2T})\le L(T)$ in both cases, and Lemma~\ref{lem:low} gives
+\begin{equation}\label{eq:slope}
+-(\partial_t+L(T)\partial_T)\log B(t,T)\ \ge\ \frac{2qd}e\qquad(t\ge0,\ T>0).
+\end{equation}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}\textup{(a)}]
+Let $0<T_0<T$ and $\tau=\int_{T_0}^T\frac{dr}{L(r)}$. The solution $T(\cdot)$ of the equation $T'=L(T)$ with $T(0)=T_0$ reaches the value $T$ at the time $\tau$. By \eqref{eq:slope}, $B(\tau,T)\le e^{-2qd\tau/e}B(0,T_0)$. By Jensen's inequality,
+\[
+B(0,T_0)=\E\bigl(P_{T_0}(f^2)\bigr)^q\le\E P_{T_0}(|f|^{2q})=\|f\|_p^p,\qquad B(\tau,T)\ge\E|P_TP_\tau f|^{2q}=\|P_{\tau+T}f\|_p^p .
+\]
+Hence
+\begin{equation}\label{eq:curve}
+\|P_{\tau+T}f\|_p\le e^{-d\tau/e}\|f\|_p .
+\end{equation}
+Now let $s>0$, $T=s/2$ and $0<T_0<s/4$. As $L\ge1$, we have $\tau\le T=s/2$ and $\tau+T\le s$, so $\|P_sf\|_p\le\|P_{\tau+T}f\|_p$. As $L$ is nonincreasing, $\tau\ge\int_{s/4}^{s/2}\frac{dr}{L(r)}\ge\frac s{4L(s/4)}$. If $s\le1$, then $L(s/4)=\log(e/s)+\log4\le(1+\log4)\log(e/s)$; if $s\ge1$, then $L(s/4)\le\log(4e)=1+\log4$. Since $4e(1+\log4)<27$, \eqref{eq:curve} gives (a).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}\textup{(b)}]
+Let $s=\log(ed)/d$. As $1+\log d\le d$, we have $0<s\le1$, and $1/s\le d$ gives $\log(e/s)\le\log(ed)$. So $\frac{ds}{\log(e/s)}\ge1$, and by (a)
+\begin{equation}\label{eq:s}
+\|P_sf\|_p\le e^{-1/27}\|f\|_p .
+\end{equation}
+Since $f-P_sf=\int_0^sP_r\Delta f\,dr$ and $P_r$ is a contraction, $\|f-P_sf\|_p\le s\,\|\Delta f\|_p$. Hence
+\[
+\|\Delta f\|_p\ge\bigl(1-e^{-1/27}\bigr)\frac{\|f\|_p}s\ge\frac1{28}\,\frac d{\log(ed)}\,\|f\|_p .\qedhere
+\]
+\end{proof}
+
+The number $s$ is the time at which the decay in (a) becomes a fixed factor less than one.
+
+\section{Proof of Theorem \ref{thm:main}, part (c)}\label{sec:c}
+
+For $p\ge2$ and real $a$ let $\varphi(a)=|a|^{p-2}a$ and $\psi(a)=|a|^{p/2-1}a$. So $\varphi(a)a=\psi(a)^2=|a|^p$. We compare the two Dirichlet forms $\E\varphi(f)\Delta f$ and $\E\psi(f)\Delta\psi(f)$.
+
+\begin{lemma}\label{lem:two}
+Let $2\le p\le4$. For all real $a$, $b$
+\begin{equation}\label{eq:two}
+\tfrac34\bigl(\psi(a)-\psi(b)\bigr)^2\le(a-b)\bigl(\varphi(a)-\varphi(b)\bigr)\le2\bigl(\psi(a)-\psi(b)\bigr)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $a>b$. By the Cauchy--Schwarz inequality
+\[
+\bigl(\psi(a)-\psi(b)\bigr)^2=\Bigl(\frac p2\int_b^a|r|^{p/2-1}dr\Bigr)^2\le\frac{p^2}4\,(a-b)\int_b^a|r|^{p-2}dr=\frac{p^2}{4(p-1)}\,(a-b)\bigl(\varphi(a)-\varphi(b)\bigr),
+\]
+and $\frac{p^2}{4(p-1)}\le\frac43$, because $(p-4)(3p-4)\le0$. For the right inequality we may assume, by homogeneity and because both sides do not change under $(a,b)\mapsto(b,a)$ and $(a,b)\mapsto(-a,-b)$, that $a=1$ and $b=\pm v$ with $0\le v\le1$. For $b=v$ the middle term is $1+v^p-v-v^{p-1}\le1+v^p-2v^{p/2}=(1-v^{p/2})^2$. For $b=-v$ it is $1+v^p+v+v^{p-1}$, and $(1-v)(1-v^{p-1})\ge0$ gives $v+v^{p-1}\le1+v^p$. So it is at most $2(1+v^p)\le2(1+v^{p/2})^2$.
+\end{proof}
+
+The left inequality in \eqref{eq:two} is well known and is often called the Stroock--Varopoulos inequality; the proof gives it with the constant $4(p-1)/p^2$ in place of $\frac34$, which is best possible because of the points $a$ near $b\ne0$.
+
+\begin{proof}[Proof of Theorem \ref{thm:main}\textup{(c)}]
+Let $f$ be a $d$-tail, $A=\E\varphi(f)\Delta f$, and $s>0$. The kernel $K_s(x,y)$ of $P_s$ is symmetric, $K_s\ge0$ and $\sum_yK_s(x,y)=1$. By the right inequality in \eqref{eq:two},
+\begin{align*}
+\E\varphi(f)(f-P_sf)&=\frac12\,\E_x\sum_yK_s(x,y)\bigl(f(x)-f(y)\bigr)\bigl(\varphi(f(x))-\varphi(f(y))\bigr)\\
+&\le2\,\E\psi(f)\bigl(\psi(f)-P_s\psi(f)\bigr)\le2s\,\E\psi(f)\Delta\psi(f),
+\end{align*}
+because $1-e^{-s|S|}\le s|S|$. By \eqref{eq:Dir} and the left inequality in \eqref{eq:two},
+\[
+\E\psi(f)\Delta\psi(f)=\frac14\sum_j\E\bigl(\psi(f)-\psi(f_j)\bigr)^2\le\frac43\cdot\frac14\sum_j\E(f-f_j)\bigl(\varphi(f)-\varphi(f_j)\bigr)=\frac43A .
+\]
+By H\"older's inequality $\E\varphi(f)P_sf\le\|f\|_p^{p-1}\|P_sf\|_p$. Together we get
+\begin{equation}\label{eq:short}
+\|f\|_p^p-\|f\|_p^{p-1}\|P_sf\|_p\le\frac83\,s\,A .
+\end{equation}
+For $s=\log(ed)/d$, \eqref{eq:s} (which holds for $p=2$ as well) gives $\frac83sA\ge(1-e^{-1/27})\|f\|_p^p\ge\frac1{28}\|f\|_p^p$, so $A\ge\frac3{224}\,\frac d{\log(ed)}\|f\|_p^p\ge\frac1{75}\,\frac d{\log(ed)}\|f\|_p^p$. If $f$ is a $d$-tail, then so is $P_tf$, and $\frac d{dt}\E|P_tf|^p=-p\,\E\varphi(P_tf)\Delta P_tf\le-\frac p{75}\,\frac d{\log(ed)}\,\E|P_tf|^p$. The second statement of (c) follows by integration.
+\end{proof}
+
+\section{Hilbert space values and Gauss space}\label{sec:ext}
+
+\subsection{Hilbert space values}\label{ss:hilbert}
+Let $f\colon\cube\to H$. The values of $f$ span a finite-dimensional real subspace of $H$, and a complex Hilbert space is a real Hilbert space with the scalar product $\re\langle\cdot,\cdot\rangle$ and the same norm. The operators $P_t$, $\Delta$ and $\partial_j$ act on each coordinate in an orthonormal basis. So we may assume that $H=\R^\nu$ with some $\nu$, and write $|\cdot|$ for its norm.
+
+\emph{Theorem~\ref{thm:C}.} Let $\Gamma_1(h)=\sum_j|\partial_jh|^2$, $\Gamma_2(h)=\sum_{i\ne j}|\partial_i\partial_jh|^2$, and let $u=P_T|h|^2$, $g=P_T\Gamma_1(h)$, $k=P_T\Gamma_2(h)$. These are sums over the coordinates of the corresponding functions of Section~\ref{sec:C}. The formulas \eqref{eq:der} are linear in $(u,g,k)$ and hold for each coordinate, so they hold for the sums. Lemma~\ref{lem:four} concerns only the positive function $u$. In the proof of Lemma~\ref{lem:taylor} one takes $\pi_S=\sigma^{|S|}|(P_T\partial_Sh)(x)|^2$, because \eqref{eq:pars} holds for each coordinate. The rest of Section~\ref{sec:C} does not change.
+
+\emph{Theorem~\ref{thm:main}, (a) and (b).} We use $|P_Th|^2\le P_T(|h|^2)$, which follows from the triangle inequality and Jensen's inequality, and that $P_t$ is a contraction in $L^p(\cube;H)$ for the same reason. Otherwise Section~\ref{sec:ab} does not change.
+
+\emph{Theorem~\ref{thm:main}, (c).} For $a\in H$ let $\varphi(a)=|a|^{p-2}a$ and $\psi(a)=|a|^{p/2-1}a$. We claim that \eqref{eq:two} holds for all $a,b\in H$ in the form
+\[
+\tfrac34|\psi(a)-\psi(b)|^2\le\langle a-b,\varphi(a)-\varphi(b)\rangle\le2|\psi(a)-\psi(b)|^2 .
+\]
+If $a=0$ or $b=0$, the middle term is equal to $|\psi(a)-\psi(b)|^2$. Otherwise we may assume, by homogeneity and symmetry, that $|a|=1$ and $0<|b|=v\le1$; let $\langle a,b\rangle=cv$ with $-1\le c\le1$. Then
+\[
+\langle a-b,\varphi(a)-\varphi(b)\rangle=1+v^p-c\,(v+v^{p-1}),\qquad|\psi(a)-\psi(b)|^2=1+v^p-2c\,v^{p/2}.
+\]
+Both numbers are affine functions of $c$. So it is enough to check the inequalities for $c=\pm1$, and these are the cases $b=\pm v$ of Lemma~\ref{lem:two}. In the proof of (c) the products become scalar products, and $\langle\varphi(f),P_sf\rangle\le|f|^{p-1}|P_sf|$.
+
+\subsection{Gauss space}\label{ss:gauss}
+Let $\gamma_m$ be the standard Gaussian measure on $\R^m$ and $Z$ a random vector with this law. For $\rho\in[0,1]$, $e^{-tN}f(x)=\E f(\rho x+\sqrt{1-\rho^2}\,Z)$ with $\rho=e^{-t}$. Let $H_a$ be the Hermite polynomials with $\sum_{a\ge0}H_a(x)r^a/a!=e^{rx-r^2/2}$ and $H_\alpha(x)=\prod_iH_{\alpha_i}(x_i)$. Then $NH_\alpha=|\alpha|H_\alpha$. We approximate Gauss space by cubes; compare \cite[Section~1.1]{EI23}.
+
+Let $f=\sum_\alpha c_\alpha H_\alpha$ be a finite sum with $c_\alpha\in H=\R^\nu$. For $M\ge1$ consider the cube $\{-1,1\}^{mM}$ with the coordinates $\eps_{i,l}$, $1\le i\le m$, $1\le l\le M$, and let $S_i=M^{-1/2}\sum_l\eps_{i,l}$. Let $h_a^{(i)}$ be $a!\,M^{-a/2}$ times the elementary symmetric polynomial of degree $a$ in $\eps_{i,1},\dots,\eps_{i,M}$. This is a linear combination of Walsh functions $w_S$ with $|S|=a$. The identity
+\[
+\sum_{a\ge0}h_a^{(i)}\frac{r^a}{a!}=\prod_l\Bigl(1+\frac{r\eps_{i,l}}{\sqrt{M}}\Bigr)=\Bigl(1-\frac{r^2}{M}\Bigr)^{M/2}\Bigl(\frac{1+r/\sqrt{M}}{1-r/\sqrt{M}}\Bigr)^{\sqrt{M}S_i/2}
+\]
+shows that $h_a^{(i)}$ is a polynomial in $S_i$ of degree at most $a$, whose coefficients converge to those of $H_a$ as $M\to\infty$. Let $f_{M}=\sum_\alpha c_\alpha\prod_ih^{(i)}_{\alpha_i}$. So $f_{M}=F_{M}(S_1,\dots,S_m)$, where the polynomials $F_{M}$ have bounded degree and converge to $f$. The function $\prod_ih_{\alpha_i}^{(i)}$ has the level $|\alpha|$. Hence $P_tf_{M}=(e^{-tN}f)_{M}$ and $\Delta f_{M}=(Nf)_{M}$, and $f_{M}$ is a $d$-tail if $f$ is one.
+
+By the central limit theorem $(S_1,\dots,S_m)\to Z$ in law, and all moments of $S_i$ are bounded uniformly in $M$. So
+\begin{equation}\label{eq:clt}
+\E G_{M}(S)\to\E G(Z)\qquad(M\to\infty),
+\end{equation}
+if $G$ is continuous, the functions $G_M$ are defined on the set of the possible values of $S=(S_1,\dots,S_m)$ and converge to $G$ uniformly on bounded sets, and $|G_M(s)|+|G(s)|\le C(1+|s|)^r$ with constants $C$, $r$ that do not depend on $M$.
+
+\emph{Theorem~\ref{thm:main}.} By \eqref{eq:clt}, $\|f_{M}\|_p\to\|f\|_p$, $\|P_tf_{M}\|_p\to\|e^{-tN}f\|_p$, $\|\Delta f_{M}\|_p\to\|Nf\|_p$ and $\E\langle\varphi(f_{M}),\Delta f_{M}\rangle\to\E\langle\varphi(f),Nf\rangle$. So the statements for the $d$-tails $f_{M}$ pass to the limit. Let now $f\in L^p(\gamma_m;H)$, and suppose that its Hermite components of degree less than $d$ vanish. Polynomials are dense in $L^p(\gamma_m;H)$, and for each $k$ the projection $\pi_kh=\sum_{|\alpha|=k}\frac1{\alpha!}\,\E[hH_\alpha]\,H_\alpha$ to the degree $k$ is bounded on $L^p$, because $|\E[hH_\alpha]|\le\|h\|_p\|H_\alpha\|_{p'}$. So $f$ is the limit in $L^p$ of polynomials without terms of degree less than $d$. Since $e^{-tN}$ is a contraction in $L^p$, the bounds for $\|e^{-tN}f\|_p$ in (a) and (c) hold for $f$.
+
+\emph{Theorem~\ref{thm:C}.} Let $f\ne0$ be a polynomial, let $B$ be the function \eqref{eq:B} for $f$ in Gauss space, that is $B(t,T)=\E\bigl(e^{-TN}(|e^{-tN}f|^2)\bigr)^q$, and let $B_M$ be the function \eqref{eq:B} for $f_M$ on $\{-1,1\}^{mM}$. We claim that $B_M(t,T)\to B(t,T)$ for all $t\ge0$ and $T>0$. Let $v=e^{-tN}f$, and write $P_tf_M=V_M(S)$, where the polynomials $V_M$ converge to $v$ by the last paragraph. The value of $P_T(|P_tf_M|^2)$ at the point $\eps$ is the conditional expectation of $|V_M(S')|^2$ given $\eps$, where $S'$ is formed with the signs $\eps_{i,l}\zeta_{i,l}$ and the $\zeta_{i,l}$ are independent of $\eps$ and of each other, with $\mathbb P(\zeta_{i,l}=1)=\frac{1+\rho}2$, $\rho=e^{-T}$. Given $\eps$, the law of $S'$ depends only on $S$. If $S=s$, then $S'$ has the mean $\rho s$, and its coordinates are independent sums of $M$ independent terms bounded by $M^{-1/2}$ with total variance $1-\rho^2$. So by the central limit theorem $S'$ converges in law to $\rho s+\sqrt{1-\rho^2}\,Z$, uniformly for $s$ in bounded sets, and the moments of $S'$ given $S=s$ are bounded by $C(1+|s|)^r$. Hence $P_T(|P_tf_M|^2)=W_M(S)$, where $W_M$ converges to $W(s)=\E|v(\rho s+\sqrt{1-\rho^2}\,Z)|^2=e^{-TN}(|v|^2)(s)$ uniformly on bounded sets and is bounded by $C(1+|s|)^r$. By \eqref{eq:clt}, $B_M(t,T)=\E W_M(S)^q\to\E W(Z)^q=B(t,T)$.
+
+Let now $L$, $T_1$, $t_1$ and $T(t)$ be as in Theorem~\ref{thm:C}, and let
+\[
+X(t)=\frac1L\log\frac{1-e^{-2T(t)}}{1-e^{-2T_1}},\qquad z(t)=\int_{t_1}^te^{X(s)}\,ds .
+\]
+The function $z$ is increasing, continuously differentiable and maps $[t_1,\infty)$ onto $[0,\infty)$. For large $M$ we have $f_M\ne0$, and by Theorem~\ref{thm:C}, applied on the part of the line that starts at any given point, $e^{-X}(\log F_M)'$ is nondecreasing and nonpositive, where $F_M(t)=B_M(t,T(t))$. So $\log F_M$ is a convex nonincreasing function of $z$. By the claim, $\log F$ with $F(t)=B(t,T(t))>0$ is the pointwise limit of these functions, and so it is also convex and nonincreasing in $z$. The function $F$ is continuously differentiable, because $W$ is a polynomial in $s$ whose coefficients are smooth functions of $(t,T)$, and $q>1$. Hence $e^{-X}(\log F)'$ is nondecreasing and nonpositive. This is Theorem~\ref{thm:C} for $f$.\qed
+
+\section{Remarks}\label{sec:rem}
+
+\begin{remark}\label{rem:p4}
+For $q>2$, that is $p>4$, we have $\beta>1$, and Lemma~\ref{lem:four} is false: if $n=1$ and $u$ is not constant, then $r^\beta-r$ and $1+\beta-\beta r-r^\beta$ have opposite signs for $r\ne1$, so $\cK(u)<0$. For $q=2$, $\cK(u)=0$ for all $u$, and only Lemma~\ref{lem:taylor} is used.
+\end{remark}
+
+\begin{remark}
+The factor $\log(e/t)$ in Theorem~\ref{thm:main}(a) comes only from the term $g/\sigma$ in Lemma~\ref{lem:taylor}, that is, from the kernel of $P_T$ for small $T$. If $f=w_S$ with $|S|=d$, then $u$, $g$ and $k$ are constant and $\cQ(t)=d$ for all $t$; so Theorem~\ref{thm:C} is sharp up to the factor $(1-e^{-2T_1})^{-1/L}$.
+\end{remark}
+% PLACE: remarks on a stronger theorem (rate c_p d for 2 < p < 4), if it is proved.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{HMO17}
+
+\bibitem[Cort26]{Cort26} B.~Cortooms, \emph{Almost linear heat smoothing on the Hamming cube for exponents at least two}, unrefereed preprint, version~2, 17~December 2026, \url{https://hexagonmath.org/2612.03357v2}.
+
+\bibitem[EI20]{EI20} A.~Eskenazis, P.~Ivanisvili, \emph{Polynomial inequalities on the Hamming cube}, Probab.\ Theory Related Fields \textbf{178} (2020), no.~1--2, 235--287; arXiv:1902.02406.
+
+\bibitem[EI23]{EI23} A.~Eskenazis, P.~Ivanisvili, \emph{Sharp growth of the Ornstein--Uhlenbeck operator on Gaussian tail spaces}, Israel J.\ Math.\ \textbf{253} (2023), no.~1, 469--485; arXiv:2011.01359 (section number of the arXiv version).
+
+\bibitem[HI26]{HI26} S.~Heilman, P.~Ivanisvili, \emph{A counterexample to Mendel--Naor heat smoothing for $1<p<2$}, unrefereed preprint, 22~December 2026, arXiv:2612.36345. See also S.~Heilman, P.~Ivanisvili, \emph{Markov--Bernstein inequalities and heat smoothing below $L^2$}, unrefereed preprint, 18~November 2026, available on the web page of the second author.
+
+\bibitem[HMO17]{HMO17} S.~Heilman, E.~Mossel, K.~Oleszkiewicz, \emph{Strong contraction and influences in tail spaces}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{369} (2017), no.~7, 4843--4863; arXiv:1406.7855.
+
+\bibitem[HSL4]{HSL4} Curated by Paata Ivanisvili, \emph{Heat smoothing in Gauss space: a criterion in $L^4$ and a comparison with one variable}, companion preprint, 2026.
+
+\bibitem[IN22]{IN22} P.~Ivanisvili, F.~Nazarov, \emph{On Weissler's conjecture on the Hamming cube I}, Int.\ Math.\ Res.\ Not.\ IMRN 2022, no.~9, 6991--7020; arXiv:1907.11359.
+
+\bibitem[Mey84]{Mey84} P.-A.~Meyer, \emph{Transformations de Riesz pour les lois gaussiennes}, in: S\'eminaire de Probabilit\'es XVIII, Lecture Notes in Math.\ \textbf{1059}, Springer, Berlin, 1984, 179--193.
+
+\bibitem[MN14]{MN14} M.~Mendel, A.~Naor, \emph{Nonlinear spectral calculus and super-expanders}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{119} (2014), 1--95; arXiv:1207.4705 (numbers of the arXiv version).
+
+\bibitem[Poo96]{Poon96} C.-C.~Poon, \emph{Unique continuation for parabolic equations}, Comm.\ Partial Differential Equations \textbf{21} (1996), no.~3--4, 521--539.
+
+\end{thebibliography}
+
+\end{document}
