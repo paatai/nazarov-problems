@@ -1,0 +1,23 @@
+# Curated by Paata Ivanisvili
+# output of line_tests.py (argument 1)
+check of the representation for m=2: max. relative difference to the closed formula 2.3947240190835828e-08
+m=2 delta=0.50: smallest delta-quantile found 0.6886 (its 1/m-th power 0.83)
+m=2 delta=0.20: smallest delta-quantile found 0.2421 (its 1/m-th power 0.492)
+m=2 delta=0.05: smallest delta-quantile found 0.001134 (its 1/m-th power 0.0337)
+m=2 Theorem 1, support inside I: True: largest ratio found 0.889
+m=2 Theorem 1, support inside I: False: largest ratio found 0.721
+m=3 delta=0.50: smallest delta-quantile found 1.321 (its 1/m-th power 1.1)
+m=3 delta=0.20: smallest delta-quantile found 0.2559 (its 1/m-th power 0.635)
+m=3 delta=0.05: smallest delta-quantile found 1.945e-05 (its 1/m-th power 0.0269)
+m=3 Theorem 1, support inside I: True: largest ratio found 0.855
+m=3 Theorem 1, support inside I: False: largest ratio found 0.943
+m=5 delta=0.50: smallest delta-quantile found 0.4379 (its 1/m-th power 0.848)
+m=5 delta=0.20: smallest delta-quantile found 0.0209 (its 1/m-th power 0.461)
+m=5 delta=0.05: smallest delta-quantile found 8.314e-05 (its 1/m-th power 0.153)
+m=5 Theorem 1, support inside I: True: largest ratio found 0.998
+m=5 Theorem 1, support inside I: False: largest ratio found 0.931
+# output of algebra_and_gap.py
+Lemma 2.2: Laplacian of the kernel = -(d+1) rho^(-d-3) sum_{i!=k}(x-y_i).(x-y_k): checked for (n,m)=(1,2),(1,3),(2,2),(2,3),(3,2)
+exponents of Lemma 4.1(iii), of the proof of Theorem 4 and of (5.2): correct
+n=2, m=2: smallest value of int_{E'} |V_g| / U found: 0.0244  (400 functions g, half of them symmetric)
+n=2, m=3: smallest value of int_{E'} |V_g| / U found: 0.0246  (400 functions g, half of them symmetric)

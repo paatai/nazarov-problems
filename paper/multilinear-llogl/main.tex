@@ -16,38 +16,16 @@
 \emergencystretch=1.5em
 
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\Z}{\mathbb{Z}}
-\newcommand{\E}{\mathbb{E}}
-\newcommand{\bA}{\mathbb{A}}
 \newcommand{\cA}{\mathcal{A}}
-\newcommand{\cB}{\mathcal{B}}
-\newcommand{\cC}{\mathcal{C}}
 \newcommand{\cD}{\mathcal{D}}
-\newcommand{\cF}{\mathcal{F}}
-\newcommand{\cG}{\mathcal{G}}
-\newcommand{\cH}{\mathcal{H}}
-\newcommand{\cI}{\mathcal{I}}
-\newcommand{\cJ}{\mathcal{J}}
-\newcommand{\cK}{\mathcal{K}}
-\newcommand{\cM}{\mathcal{M}}
-\newcommand{\cP}{\mathcal{P}}
-\newcommand{\cR}{\mathcal{R}}
 \newcommand{\cS}{\mathcal{S}}
 \newcommand{\cT}{\mathcal{T}}
-\newcommand{\cU}{\mathcal{U}}
-\newcommand{\cV}{\mathcal{V}}
-\newcommand{\cZ}{\mathcal{Z}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\vro}{\varrho}
-\newcommand{\vs}{\varsigma}
 \newcommand{\vt}{\vartheta}
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\av}[2]{\langle #1\rangle_{#2}}
-\newcommand{\avs}[3]{\langle #1\rangle_{#2}^{#3}}
 \newcommand{\AS}{\cA_{\cS,m}}
-\newcommand{\dbar}{\bar\partial}
-\newcommand{\cen}[1]{#1^{\circ}}
-\newcommand{\ccen}[1]{#1^{\circ\circ}}
 \newcommand{\Ri}{\mathcal R}
 \DeclareMathOperator{\dist}{dist}
 \DeclareMathOperator{\ch}{ch}
@@ -62,7 +40,7 @@
 \keywords{Multilinear Riesz transforms, $L\log L$, maximal function, sparse operators, Muckenhoupt weights, sharp exponents}
 
 \begin{abstract}
-Let $m\ge2$, and let $\Ri f=R^{(1)}(f,\dots,f)$, where $R^{(1)}$ is the first component of the $m$-linear Riesz transform on the line. For $f\ge0$ we prove that $\int_If\log(e+f/\av fI)\,dx\le C(m)\bigl(\int_I|\Ri f|^{1/m}dx+\int_If\,dx\bigr)$ if $f$ vanishes outside the interval $I$. For $m=1$ this is a classical theorem on the Hilbert transform. The proof rests on a local lower bound: $f+|\Ri f|^{1/m}\ge c\,\av fJ$ on $99$ percent of every interval $J$. As an application we find, on the line and for $1<p<2$, the exact power of the characteristic $[w]_{A_{mp}}$ by which the norm of an $m$-linear sparse operator from $L^{mp}(w)\times\dots\times L^{mp}(w)$ to $L^p(w)$ can exceed the norms of all components of the $m$-linear Riesz transform. For $p\ge2$ this power was known. In dimension $n\ge2$ we prove the same for sparse families whose cubes have gaps.
+Let $m\ge2$, and let $\Ri f=R^{(1)}(f,\dots,f)$, where $R^{(1)}$ is the first component of the $m$-linear Riesz transform on the line. For bounded $f\ge0$ with bounded support we prove that $\int_If\log(e+f/\av fI)\,dx\le C(m)\bigl(\int_I|\Ri f|^{1/m}dx+\int_If\,dx\bigr)$ for every interval $I$ with $\int_If\,dx>0$. For $m=1$ this is a classical theorem on the Hilbert transform. The proof rests on a local lower bound: $f+|\Ri f|^{1/m}\ge c\,\av fJ$ on $99$ percent of every interval $J$. As an application we find, on the line and for $1<p<2$, the exact power of the characteristic $[w]_{A_{mp}}$ by which the norm of an $m$-linear sparse operator from $L^{mp}(w)\times\dots\times L^{mp}(w)$ to $L^p(w)$ can exceed the largest norm of the components of the $m$-linear Riesz transform. For $p\ge2$ this power was known. In dimension $n\ge2$ we prove the same for sparse families whose cubes have gaps.
 \end{abstract}
 
 \maketitle
@@ -81,17 +59,17 @@ These are the \emph{components} of the $m$-linear Riesz transforms; $(\,\cdot\,)
 For $n=1$ this is a function on $\R$. We have $\Ri(\lambda f)=\lambda^m\,\Ri f$ for $\lambda>0$; so $|\Ri f|^{1/m}$ scales like $f$. Let $\av fQ=|Q|^{-1}\int_Qf$, and let $Mf$ be the Hardy--Littlewood maximal function.
 
 \begin{theorem}\label{t:llogl}
-Let $n=1$ and $m\ge2$. There is a constant $C=C(m)$ such that for every bounded interval $I$ and every bounded function $f\ge0$ that vanishes outside $I$ and is not identically zero
+Let $n=1$ and $m\ge2$. There is a constant $C=C(m)$ such that for every bounded interval $I$ and every bounded function $f\ge0$ on $\R$ with bounded support and $\int_If\,dx>0$
 \begin{equation}\label{e:llogl}
 \int_If\log\Bigl(e+\frac f{\av fI}\Bigr)dx\le C\Bigl(\int_I|\Ri f|^{1/m}\,dx+\int_If\,dx\Bigr).
 \end{equation}
 \end{theorem}
 
 \begin{corollary}\label{c:max}
-Under the same assumptions $\displaystyle\int_IMf\,dx\le C\Bigl(\int_I|\Ri f|^{1/m}\,dx+\int_If\,dx\Bigr)$.
+If in addition to the assumptions of Theorem~\ref{t:llogl} the function $f$ vanishes outside $I$, then $\displaystyle\int_IMf\,dx\le C\Bigl(\int_I|\Ri f|^{1/m}\,dx+\int_If\,dx\Bigr)$.
 \end{corollary}
 
-For $m=1$ the function $\Ri f$ is a multiple of the Hilbert transform of $f$, and results of this kind are classical; see Stein \cite{Ste} and Section~\ref{ss:known}. For $m\ge2$ the exponent $\frac1m$ is smaller than $1$, and $\Ri f$ is not linear in $f$. So duality with $BMO$ is not available. We use the following stronger fact.
+In Theorem~\ref{t:llogl} the support of $f$ need not lie in $I$. For $m=1$ the function $\Ri f$ is a multiple of the Hilbert transform of $f$, and results of this kind are classical; see Stein \cite{Ste} and Section~\ref{ss:known}. For $m\ge2$ the exponent $\frac1m$ is smaller than $1$, and $\Ri f$ is not linear in $f$. So duality with $BMO$ is not available. We use the following stronger fact.
 
 \begin{theorem}[local lower bound]\label{t:local}
 Let $m\ge2$, $0<\vt\le1$, and let $f\ge0$ be a bounded function with bounded support in $\R^n$.
@@ -111,7 +89,7 @@ Let $\cD$ be a dyadic lattice of cubes in $\R^n$. A family $\cS\subset\cD$ is \e
 \[
 \AS(f_1,\dots,f_m)=\sum_{Q\in\cS}\Bigl(\prod_{i=1}^m\av{|f_i|}Q\Bigr)\one_Q .
 \]
-Every $m$-linear Calder\'on--Zygmund operator is dominated pointwise by operators of this kind \cite[Theorem~13.2]{LN}, \cite{CAR}. Lerner and Nazarov \cite[Section~14]{LN} ask how much information is lost if one replaces the singular integrals by the operators $\AS$. We consider one weight. Let $1<p<\infty$, $w\in A_{mp}$ and
+Every $m$-linear Calder\'on--Zygmund operator with a sufficiently regular kernel is dominated pointwise, up to a constant factor, by a sum of $3^n$ operators of this kind \cite[Theorem~13.2]{LN}; see also \cite[Corollary~A.1 and Section~2]{CAR}. Lerner and Nazarov \cite[Section~14]{LN} ask how much information is lost if one replaces the singular integrals by the operators $\AS$. We consider one weight. Let $1<p<\infty$, $w\in A_{mp}$ and
 \[
 r=mp,\qquad p'=\frac p{p-1},\qquad\sigma=w^{-1/(r-1)},\qquad[w]=[w]_{A_{mp}}=\sup_Q\av wQ\av\sigma Q^{r-1}.
 \]
@@ -135,7 +113,7 @@ Let $m\ge2$, $1<p<2$ and $w\in A_{mp}$.
 \end{equation}
 where $C$ depends only on $m$, $p$ and $\Lambda$.
 \item[(b)] Let $n\ge1$. The inequalities \eqref{e:weights} hold for every $\vt$-porous $\Lambda$-Carleson family $\cS$, with a constant that depends only on $n$, $m$, $p$, $\Lambda$ and $\vt$.
-\item[(c)] For every $n\ge1$ and $\Lambda>1$ there is $\vt>0$ such that neither $\gamma$ nor $\beta$ can be replaced by a smaller number in \textup{(b)}.
+\item[(c)] Let $n\ge1$, $\Lambda>1$ and $0<\vt\le\frac18$. Then neither $\gamma$ nor $\beta$ can be replaced by a smaller number in \textup{(b)}.
 \end{enumerate}
 \end{theorem}
 
@@ -158,7 +136,7 @@ $p<2$ & $\max\bigl(\frac1{mp+p'},\frac1{2mp+p-2}\bigr)$ & $1+\max\bigl(\frac1{m-
 We have $\frac1{mp+p'}\ge\frac1{2mp+p-2}$ if and only if $mp+p-2\ge p'$, and $\frac1{m-1+p'}\ge\frac1{2m}$ if and only if $p'\le m+1$. For $p\to1$ the exponent of $[w]$ tends to $\frac1{2m-1}$. For $m=1$ the formula for $p<2$ would give $\frac1{3p-2}$, which is the best exponent for the Hilbert transform \cite[Corollary~3]{OW}.
 
 \subsection{Comparison with the literature}\label{ss:known}
-\emph{The case $m=1$.} If a periodic function $f\ge0$ and its Hilbert transform are integrable, then $f\in L\log L$. Stein \cite{Ste} notes that this was known before, and he proves the corresponding statement for all Riesz transforms in $\R^n$. He also shows that $Mf$ is integrable over a ball that contains the support of $f$ if and only if $f\in L\log L$. Local versions, also with the same ball on both sides for functions $f\ge0$, are due to Stein and to Jodeit, Kenig and Shaw \cite{JKS}. One proof uses the theorem of Fefferman and Stein \cite{FS} that the Riesz transforms characterize $H^1$. The arguments that we know use that the operator is linear, or that a power $|F|^q$ of a gradient $F$ of a harmonic function is subharmonic for some $q\le1$. By Stein and Weiss \cite{SW} the latter holds for $q\ge\frac{n-1}n$. In our problem $q=\frac1m$ would be needed, and for $m\ge2$ the function that corresponds to $F$ is not a gradient of a harmonic function.
+\emph{The case $m=1$.} Let $f\ge0$ be an integrable periodic function of $n$ variables. If all Riesz transforms of $f$ are integrable, then $f\in L\log L$ \cite[Theorem~2]{Ste}; Stein notes that for $n=1$, the case of the Hilbert transform, this was known before. He also shows that $Mf$ is integrable over a ball that contains the support of $f$ if and only if $f\in L\log L$ \cite[Theorem~1]{Ste}. There are local versions. If $f\in L^1(\R^n)$ is nonnegative on a ball $B$, and if all Riesz transforms of $f$ are integrable over $B$, then $f\in L\log L$ on every ball whose closure lies in $B$ \cite[Theorem~3]{Ste}. If $f\ge0$ on $\R^n$, then even $f\in L\log L$ on $B$; this is due to Jodeit, Kenig and Shaw \cite[Section~2]{JKS}. One proof uses the theorem of Fefferman and Stein \cite{FS} that the Riesz transforms characterize $H^1$. The arguments that we know use that the operator is linear, or that a power $|F|^q$ of a gradient $F$ of a harmonic function is subharmonic for some $q\le1$. By Stein and Weiss \cite{SW} the latter holds for $q\ge\frac{n-1}n$. In our problem $q=\frac1m$ would be needed, and for $m\ge2$ the function that corresponds to $F$ is not a gradient of a harmonic function.
 
 \emph{The case $m\ge2$.} We do not know a source for Theorems~\ref{t:llogl} and~\ref{t:local}. A theorem of a similar type is due to M\"uller \cite{Mul}: if the Jacobian of a map in $W^{1,n}$ is nonnegative, then it belongs locally to $L\log L$. There, too, a nonlinear expression is more regular because a function has a sign, but the expression and the method are different. In \cite[Section~9]{MSR} it was asked whether the inequality of Corollary~\ref{c:max} holds, in $\R^n$ and with $2I$ in place of $I$ on the right side. For $n=1$ the answer is yes.
 
@@ -175,7 +153,7 @@ In Section~\ref{s:weights} we use Theorem~\ref{t:local} for $f=\sigma\one_Q$ and
 
 \section{A superharmonic potential}\label{s:pot}
 
-Let $n\ge1$, $m\ge2$ and $d=mn\ge2$. In this section $f\ge0$ is a bounded function on $\R^n$ with bounded support, and $f$ is not identically zero. For $y=(y_1,\dots,y_m)\in(\R^n)^m$ we write $F(y)=\prod_{i=1}^mf(y_i)$ and $x-y=(x-y_1,\dots,x-y_m)$. For $x\in\R^n$ and $t>0$ let
+Let $n\ge1$, $m\ge2$ and $d=mn\ge2$. In this section $f\ge0$ is a bounded function on $\R^n$ with bounded support and $\int f\,dy>0$. For $y=(y_1,\dots,y_m)\in(\R^n)^m$ we write $F(y)=\prod_{i=1}^mf(y_i)$ and $x-y=(x-y_1,\dots,x-y_m)$. For $x\in\R^n$ and $t>0$ let
 \begin{equation}\label{e:phi}
 \varphi(x,t)=-\frac1{d-1}\int F(y)\bigl(|x-y|^2+t^2\bigr)^{-(d-1)/2}dy .
 \end{equation}
@@ -290,7 +268,7 @@ By dilation and translation let $E=[-\frac12,\frac12]^n$; so $P=\int F(y)(1+|y|^
 \[
 U=\int G(y)(1+|y|^2)^{-(d+1)/2}dy\le P,\qquad a_j=2^{-j(d+1)},\qquad g_j=\int_{|z|<2^j}g(z)\,dz\qquad(j\ge0).
 \]
-Then $U$ is comparable to $\sum_ja_jg_j^m$, because $(1+|y|^2)^{-(d+1)/2}$ is comparable to the sum of the $a_j$ with $2^j>\max(1,|y_1|,\dots,|y_m|)$.
+Then $U$ is comparable to $\sum_ja_jg_j^m$, because $(1+|y|^2)^{-(d+1)/2}$ is comparable to the sum of the $a_j$ over all $j\ge0$ with $2^j>\max_i|y_i|$.
 
 (i) \emph{$P\le CU$ if $\tau$ is small.} We expand $F(y)=\prod_i(b+g)(y_i)$. A term with $k$ factors $b$ contributes to $P$ at most $C\beta^k\sum_ja_jg_j^{m-k}\le C\beta^kU^{(m-k)/m}$, by H\"older's inequality and $\sum a_j<\infty$. So $P\le C(\beta+U^{1/m})^m\le C'(\beta^m+U)\le C'\tau P+C'U$. Let $C'\tau\le\frac12$; then $P\le2C'U$.
 
@@ -312,7 +290,7 @@ The function $V$ is the sum of $V_g$, of $m\,\Ri b$ and of boundedly many mixed 
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t:local}$($b$)$]
-We may assume that $f$ is not identically zero. Let $P=u(x_E,\ell(E))$. For $y_1,\dots,y_m\in J$ we have $|x_E-y|^2+\ell(E)^2\le C\ell(J)^2$. So $P\ge c\,\ell(E)\,\ell(J)^{-d-1}(\int_Jf)^m\ge c\vt\av fJ^m$. If $\av fE^m\le\tau P$, then Lemma~\ref{l:gap} gives
+We may assume that $\int f\,dx>0$. Let $P=u(x_E,\ell(E))$. For $y_1,\dots,y_m\in J$ we have $|x_E-y|^2+\ell(E)^2\le C\ell(J)^2$. So $P\ge c\,\ell(E)\,\ell(J)^{-d-1}(\int_Jf)^m\ge c\vt\av fJ^m$. If $\av fE^m\le\tau P$, then Lemma~\ref{l:gap} gives
 \[
 \int_E|V|^{1/m}dx\ge c\,P^{1/m}|E|\ge c(\vt)\int_Jf\,dx,\qquad|V|=m|\Ri f| .
 \]
@@ -321,7 +299,7 @@ Otherwise $\av fE\ge(\tau P)^{1/m}\ge c(\vt)\av fJ$, and $\int_Ef\ge c(\vt)\int_
 
 \section{Sparse operators: proof of Theorem \ref{t:weights}}\label{s:weights}
 
-Let $m\ge2$, $1<p<\infty$, $r=mp$, $r'=\frac r{r-1}$, $w\in A_{mp}$ and $N=N_2(w)$. Then $N<\infty$, and $N\ge c$ by \cite[Lemma~2.3]{MSR}. We use that $\sigma^rw=\sigma$.
+Let $m\ge2$, $1<p<\infty$, $r=mp$, $r'=\frac r{r-1}$, $w\in A_{mp}$ and $N=N_2(w)$. Then $N<\infty$ \cite[Section~1.2]{MSR}, and $N\ge c$ by \cite[Lemma~2.3]{MSR}. We use that $\sigma^rw=\sigma$.
 
 \begin{proposition}[packing]\label{p:pack}
 Let $\cS$ be a finite set of dyadic cubes, and for every $R\in\cS$ let $S_R\subset R$ be a measurable set, such that the sets $S_R$ are pairwise disjoint. Let $0<\vt\le1$, and suppose that $n=1$ and $|S_R|\ge\vt|R|$ for all $R\in\cS$, or that $n\ge1$ and every $S_R$ is a cube with $\ell(S_R)\ge\vt\ell(R)$. Then for every cube $Q$
@@ -378,7 +356,7 @@ By \cite[Theorem~2(c)]{MSR}, for every $n\ge1$ and $p<2$ there are weights $w_J\
 \]
 with $\gamma'=\frac1{mp+p'}$, $\beta'=1+\frac1{m-1+p'}$, and there are others with $\gamma'=\frac1{2mp+p-2}$, $\beta'=1+\frac1{2m}$. We have $N_J\to\infty$, because $[w]\le CN_2(w)^p$ \cite[Lemma~5.1]{MSR}.
 
-These families are porous. They consist of cubes $Q_I$ of comparable size with the balls $D_I$ of a tree \cite[Sections~8.1, 8.3, 8.4]{MSR}. The cubes of the family that are strictly contained in $Q_I$ lie in two balls whose radius is at most $C(n)\lambda\,\ell(Q_I)$, where $\lambda\to0$ as $J\to\infty$. For large $J$ each of these balls meets at most $2^n$ of the $8^n$ dyadic subcubes of $Q_I$ of side $\frac18\ell(Q_I)$. So one of these subcubes is disjoint from both balls, and the families are $\frac18$-porous.
+These families are porous. They consist of cubes $Q_I$ of comparable size with the balls $D_I$ of a tree \cite[Sections~8.1--8.4]{MSR}; the index $I$ is a word in two letters, and the cubes $Q_I$ are defined at the end of Section~8.2 there. The cubes of the family that are strictly contained in $Q_I$ belong to longer words that begin with $I$. So they lie in two balls whose radius is at most $C(n)\lambda\,\ell(Q_I)$, where $\lambda\to0$ as $J\to\infty$. For large $J$ each of these balls meets at most $2^n$ of the $8^n$ dyadic subcubes of $Q_I$ of side $\frac18\ell(Q_I)$. So one of these subcubes is disjoint from both balls, and the families are $\frac18$-porous.
 
 This proves (c) for $\Lambda\ge2$. For $1<\Lambda<2$ a $2$-Carleson family is a union of at most $C(\Lambda)$ families that are $\Lambda$-Carleson \cite[Lemma~6.6]{LN}. Subfamilies of porous families are porous, and for one of them the norm of the sparse operator is at least $c(\Lambda)\|\cA_{\cS_J,m}\|_{w_J}$.
 \end{proof}
@@ -393,8 +371,8 @@ In Theorem~\ref{t:weights}(b) it is enough that there is a gap of comparable siz
 
 \section{What is not treated here}\label{s:open}
 \begin{enumerate}
-\item[1.] \emph{Dimension $n\ge2$.} Is Theorem~\ref{t:local}(a) true for $n\ge2$, that is, does \eqref{e:local} hold for every cube $J$ and every measurable set $E\subset J$ with $|E|\ge\frac12|J|$? By the proofs in Sections~\ref{s:line} and~\ref{s:weights} this would give Theorem~\ref{t:llogl} for cubes in $\R^n$, and Theorem~\ref{t:weights}(a) for all $n$. Theorem~\ref{t:local}(b) is the case in which $E$ is a cube. We do not know a counterexample. The proof for $n=1$ uses a one-sided inequality for integrals of $\log|\zeta|$. For harmonic functions $h$ in $\R^{n+1}$ and $n\ge2$ the function $|\nabla h|^q$ is subharmonic for $q\ge\frac{n-1}n$ \cite{SW}, but in general not for smaller $q$, and $\log|\nabla h|$ is in general not subharmonic.
-\item[2.] \emph{Different functions.} We assumed that $f\ge0$ and that all $m$ functions are equal. A local lower bound for different functions $f_1,\dots,f_m\ge0$ is not treated here. For $n=1$ and $m=2$ a result of this kind, with several of the operators, is contained in \cite[Section~6]{DW}.
+\item[1.] \emph{Dimension $n\ge2$.} Is Theorem~\ref{t:local}(a) true for $n\ge2$, that is, does \eqref{e:local} hold for every cube $J$ and every measurable set $E\subset J$ with $|E|\ge\frac12|J|$? By the proofs in Sections~\ref{s:line} and~\ref{s:weights} this would give Theorem~\ref{t:llogl} for cubes in $\R^n$, and Theorem~\ref{t:weights}(a) for all $n$. Theorem~\ref{t:local}(b) is the case in which $E$ is a cube. We do not know a counterexample. The proof for $n=1$ uses a one-sided inequality for integrals of $\log|\zeta|$. For harmonic functions $h$ in $\R^{n+1}$ and $n\ge2$ the function $|\nabla h|^q$ is subharmonic for $q\ge\frac{n-1}n$ \cite{SW}, but in general not for smaller $q$, and $\log|\nabla h|$ is in general not subharmonic. Bourgain and Wolff \cite{BW} constructed for $n\ge2$ a harmonic function $h\not\equiv0$ in the half-space, of class $C^1$ up to the boundary, whose gradient vanishes on a boundary set of positive measure. So already for $m=1$ the sign of $f$ has to be used.
+\item[2.] \emph{Different functions.} We assumed that $f\ge0$ and that all $m$ functions are equal. A local lower bound for different functions $f_1,\dots,f_m\ge0$ is not treated here. For $n=1$ and $m=2$ a result of this kind, with several of the operators and for functions whose relative masses on the intervals of a suitable partition are almost equal, is contained in \cite[Section~6.3]{DW}.
 \item[3.] \emph{Logarithms.} The upper bounds in \eqref{e:weights} contain no logarithm. The examples in \cite{MSR} attain them up to powers of logarithms. We do not know whether these logarithms can be removed.
 \item[4.] \emph{Target exponents $p\le1$} are not treated.
 \end{enumerate}
@@ -403,6 +381,8 @@ In Theorem~\ref{t:weights}(b) it is enough that there is a gap of comparable siz
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{99}
+
+\bibitem{BW} J.~Bourgain and T.~Wolff, \emph{A remark on gradients of harmonic functions in dimension $\ge3$}, Colloq.\ Math.\ \textbf{60/61} (1990), no.~1, 253--260.
 
 \bibitem{CAR} J.~M. Conde-Alonso and G.~Rey, \emph{A pointwise estimate for positive dyadic shifts and some applications}, Math.\ Ann.\ \textbf{365} (2016), no.~3--4, 1111--1135; numbering of arXiv:1409.4351.
 

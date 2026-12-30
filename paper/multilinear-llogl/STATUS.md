@@ -2,44 +2,50 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/multilinear-llogl
 
-**Status: DRAFT, paper audit pending** (version 0.1, 29 December 2026, 21:28 PT).
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 1.0, 29 December 2026, 22:57 PT).
 
-"An m-linear L log L theorem and sparse operators on a weighted space". 8 pages, 13 references. Problem N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14), part A2: one weight, all components, p < 2. Record: `targets/sparse-information-loss-5/AUDIT.md`, section "Part A2".
+"An m-linear L log L theorem and sparse operators on a weighted space". 8 pages (draft: 8), 14 references (draft: 13), `amsart`. Problem N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14), part A2: one weight, all components, p < 2. Record: `targets/sparse-information-loss-5/AUDIT.md`, section "Part A2".
 
 | | |
 |---|---|
-| `main.tex` | md5 facd9390dd9eb59922006f3e10b264f1 |
-| constructor | `constructor_A2.md`, md5 af538a486fa1a83abbbf6b4660fe3648 |
-| hostile audit | `EX/n028_A2_audit_hostile.md`: all claims VALID (of the constructor's proofs) |
-| blind reconstruction | `EX/n028_A2_blind_reconstruction.md`, md5 ddfa40f2710b4dd64f379d40c74f1f8a: Claims 1-5 PROVED, level 1 |
-| used without proof | `paper/sparse-information-loss-multilinear`, version 1.0, md5 a7fe03fe42e3dea4f53a186463b12eaf: Lemma 2.3, (5.6), proof of Theorem 2(b), Proposition 5.3, (5.2), Theorem 2(c), Corollary 4(b), Lemma 5.1 |
+| `main.tex` | md5 1c1f5a4eba7c189ed98355dfca486355 (audited draft: facd9390dd9eb59922006f3e10b264f1) |
+| `main.pdf` | md5 94e9c9ae48a10f227a083ae9b6570b26 (changes with every build) |
+| Audit 1 | `AUDIT_paper_1.md`, md5 689ea0d28ea22bad70d2686481a67be0: ACCEPT WITH FIXES (0 fatal, 0 major, 2 minor, 3 cosmetic, 5 optional) |
+| Audit 2 | `AUDIT_paper_2.md`, md5 003216805afb25dc2a61b1952566e749: ACCEPT WITH FIXES (0 fatal, 0 major, 3 minor, 4 cosmetic, 3 optional); programs in `code_audit2/` (in the report: `n028_llogl_audit_2_code/`; evidence only) |
 
-Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no undefined references, no overfull boxes.
+Build: pdfTeX, four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no warnings, no undefined references, no overfull or underfull boxes. The numbers of all theorems, lemmas, equations and sections are those of the draft (35 labels compared); the numbers in the bibliography have changed ([BW] is new). No estimate, exponent or constant was changed. No proof uses a computation.
 
-## Which proofs are in the paper
+## Fixes of the two audits (merged by paper auditor 2)
 
-The proofs of Theorems 1 and 3 and of Proposition 5.1 are those of the **blind reconstruction**, because they are shorter and give more. The constructor proves Theorem 1 with three area integrals and has a larger interval on the right side. **So the hostile audit does not cover the proofs in Sections 2 to 4.** They were read line by line by the integrator only. The statements are confirmed twice (constructor and blind reader, with different proofs). Corollary 2 is confirmed a third time, with the same interval on both sides: the blind reader of part B proved it by another argument (Claim 8 there, `EX/n028_B_blind_reconstruction.md`, Section 15). The integrator derived all proofs in Sections 2 to 5 a second time after writing them (21:56 PT) and found no error.
+| Item | Place | What was done |
+|---|---|---|
+| A2 1 (minor) = A1 O1; A1 1 (minor) | Theorem 1, abstract | the hypothesis that f vanishes outside I was never used and is dropped; ∫_I f > 0 in place of "not identically zero"; text of audit 1. No word of the proof changed |
+| the same | Corollary 2; first sentence after it | here f = 0 outside I is needed, and it is stated now |
+| A1 1 (minor) | first lines of Section 2; proof of Theorem 3(b) | ∫ f > 0 in place of "not identically zero" |
+| A1 3 (minor, credit) | Section 1.3, "The case m = 1" | what Stein proves (Theorems 1, 2, 3), and what Jodeit, Kenig and Shaw prove; text of audit 1 |
+| A2 2 (minor) | proof of Theorem 4(c) | reference to Section 8.2 of the one-weight paper, where the cubes Q_I are defined, and the reason why the smaller cubes lie in two balls |
+| A2 3 (minor) | Section 6, item 2 | the additional hypothesis in the result of the paper on different weights |
+| A1 4, A2 6 (cosmetic) | Section 1.2 | pointwise domination: regular kernels, a sum of 3^n operators, number in [CAR]. In the merge "up to a constant factor" was added, and "Section 2" in [CAR], where the multilinear version is proved |
+| A1 2 = A2 4 (cosmetic) | proof of Lemma 4.1 | the index set of the sum; text of audit 1 |
+| A1 5 = A2 5 (cosmetic) | first lines of Section 5 | reference for N < ∞ |
+| A2 7 (cosmetic) | preamble | 22 unused macros removed |
+| A1 O2 (optional) | Theorem 4(c) | applied: the statement holds for every ϑ ≤ 1/8. The proof was complete in the draft (the examples are ⅛-porous); both auditors checked it |
+| A1 O3 (optional) | Section 6, item 1; bibliography | applied: the theorem of Bourgain and Wolff. Auditor 2 opened the source in the merge |
+| A1 O4 (optional) | abstract | applied: "the largest norm of the components" |
 
-From the constructor and the audited text: Theorem 4 (upper bounds), Corollary 5. From the hostile auditor: Remark 5.2.
+**Not applied:** A1 O5 and the remarks of audit 2 on the sheet (the sheet was not changed in this merge; texts in `CHANGES.md` of the merge). Optional items of audit 2 that only one reader has checked: A (Theorem 1 for f ∈ L¹(ℝ), and the converse inequality), B (for n ≥ 2 the inequality (1.3) is needed only for |E| ≥ (1−δ)|J|), C (the paper of Jodeit and Shaw, 1982; for this place the text of audit 1 was taken). The exact texts are in `AUDIT_paper_2.md`, Section 4.
 
-## Points that a paper auditor should attack
+## Sources and earlier checks (records of the draft, shortened)
 
-1. Lemma 2.1: the difference of the two kernels is odd; the bound of v(.,t) in L^2, uniformly in t.
-2. Lemma 2.2: the algebra, and the sign of the sum over i, k with i different from k.
-3. Proposition 3.1, Step 1: the power t^(m+2), and the path from (x,t) to (0,1).
-4. Step 2: the part of f far away. Only |V(x)-v(0,1)| is small; v(0,1) itself is part of Z.
-5. Step 3: the sign of the divergence, the outward normal vector on the graph, the limit s to 0.
-6. Step 4: the order of the constants: C_2, C_3 depend only on m; then eps(m,delta); then c(m,delta).
-7. Proof of Theorem 1: the sets E_J cover I and are disjoint; the same interval I on both sides.
-8. Lemma 4.1: (i) needs beta^m <= tau P; the exponent e in (iii) is positive also for n = 1; the order eta, then tau.
-9. Theorem 3(b): E is any cube in J of comparable size, not only a gap of f. This is stronger than the constructor's gap lemma.
-10. Section 5: (5.2) and (5.3) are quoted from the one-weight paper. Check that they hold for p < 2 in the form in which they are used, and that nothing there needs p >= 2.
-11. Theorem 4(c): the families in the examples of the one-weight paper are 1/8-porous.
-12. Remark 5.2: the condition passes to subfamilies (needed for the splitting into thin families).
-13. Section 1.3: the attribution for m = 1. Stein's note (1969) was read at the source; the paper of Jodeit, Kenig and Shaw was read in the introduction and Section 2 only.
+| | |
+|---|---|
+| constructor | `targets/sparse-information-loss-5/constructor_A2.md`, md5 af538a486fa1a83abbbf6b4660fe3648 |
+| hostile audit | `targets/sparse-information-loss-5/audit_hostile_A2.md`, md5 441548aa4b42f0d594a6b3874b86f4b6: all claims VALID (of the constructor's proofs) |
+| blind reconstruction | `targets/sparse-information-loss-5/blind_reconstruction_A2.md`, md5 ddfa40f2710b4dd64f379d40c74f1f8a: Claims 1–5 PROVED, level 1 |
+| used without proof | `paper/sparse-information-loss-multilinear`, version 1.0, md5 a7fe03fe42e3dea4f53a186463b12eaf: Section 2.1, Lemma 2.3, Lemma 5.1, (5.2), Proposition 5.3, (5.6), proof of Theorem 2(b), Theorem 2(c), Corollary 4, Sections 8.1–8.4. Both auditors compared the numbers and the statements |
 
-## Changes against the audited statements
+**Which proofs are in the paper.** The proofs of Theorems 1 and 3 and of Proposition 5.1 are those of the blind reconstruction, because they are shorter and give more. The constructor proves Theorem 1 with three area integrals and has the double interval on the right side. So the hostile audit does not cover the proofs in Sections 2 to 4. In the draft they had been read by the integrator only; now both paper auditors have derived them line by line and found no gap. From the constructor and the audited text: Theorem 4 (upper bounds), Corollary 5. From the hostile auditor: Remark 5.2. Corollary 2 was also proved by the blind reader of part B with another argument (Claim 8 there).
 
-* Theorem 1: the same interval on both sides (constructor: the double interval on the right side).
-* New: Theorem 3 (local lower bound), stated for its own sake; Corollary 2 (maximal function).
-* The remarks C1 to C5 of the hostile audit are taken into account: f not identically zero (C1), credits for m = 1 (C2), no thinness in the packing (C3), "on the line" and p > 1 (C4), the exact range of the older result (C5).
+**How often the statements were checked.** Theorem 1 with the same interval on both sides, for f that vanishes outside I: blind reconstruction, integrator, two paper audits. Theorem 1 for arbitrary bounded support: two paper audits (the proof is the same). Theorems 3 and 4, Corollaries 2 and 5: blind reconstruction, integrator, two paper audits; the statements on sparse operators also: constructor and hostile audit. The thirteen points that the draft listed for the auditors were answered in both reports (`AUDIT_paper_2.md`, Section 2, one by one).
+
+**Changes against the statements of the constructor.** Theorem 1: the same interval on both sides, and no condition on the support. Theorem 3 (local lower bound) is stated for its own sake; Corollary 2 (maximal function) is new. Theorem 4(c): every ϑ ≤ 1/8.
