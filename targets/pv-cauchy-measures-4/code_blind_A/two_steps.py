@@ -8,7 +8,7 @@ class Local:                                       # Lemma 2 on J of half-length
     def __init__(s,l,g,N,margin=1.02):
         s.l,s.a=l,np.tan(l/2); a=s.a; t=(np.arange(N)+.5)*np.pi/N; p=np.cos(t); s.t,s.p=t,p; s.phi=2*np.arctan(a*p); G=g(s.phi); n=np.arange(1,N)
         v=-G.imag; keep=min(N-1,60 if N>5000 else 200); n=n[:keep]; an=(2/N)*np.array([(np.sin(j*t)*v*np.sin(t)).sum() for j in n])
-        s.cR=np.r_[0,an]/np.pi; J=2*a/(1+a*a*p*p); R1=np.cos(np.outer(t,np.arange(len(s.cR))))@s.cR
+        s.cR=np.r_[0,an]/np.pi; J=2*a/(1+a*a*p*p); R1=np.cos(np.outer(t,np.arange(len(s.cR)))) @ s.cR
         c1=np.pi/N*(a*a*p*R1/(1+a*a*p*p)).sum(); gam=np.pi/N*(a*a*p*p/np.pi/(1+a*a*p*p)).sum(); s.beta=c1/(1-gam)/np.pi
         R=R1+s.beta*p; E=np.sqrt(1+a*a)/(2*np.pi*a); m=np.pi/N*(R*J).sum(); st=np.sin(t); K=0.
         for _ in range(200): K=max(0,((abs(G.real+(m+K)/2)/np.pi*st-R)/E).max())
@@ -42,19 +42,19 @@ if __name__=="__main__":
     # fields on the new arcs (centres): own p/2, equilibrium measure of K_0, other new arcs
     q=(np.arange(4000)+.5)*np.pi/4000; a0=np.tan(al/2); phE=2*np.arctan(a0*np.cos(q)); wE=np.sqrt(1+a0*a0)/(2*np.pi*a0)*2*a0/(1+(a0*np.cos(q))**2)*np.pi/4000
     n=2*M1; dr=R1[None]-R1[:,None]; dt=T1[None]-T1[:,None]; W=dr+1j*dt; np.fill_diagonal(W,1); Kn=k(W); np.fill_diagonal(Kn,0)
-    fI=m1/2+field(R1,T1,np.zeros(4000),phE,wE)+Kn@m1
+    fI=m1/2+field(R1,T1,np.zeros(4000),phE,wE)+Kn @ m1
     print(f"        max|V| on the new arcs (half-length tau={tau:g}): {abs(fI).max():.2f}  (does not depend on tau)")
     # step 2: coupled ideal problem, fields on the tiny arcs are constants up to O(tau)
     g0=f0; gI=fI.copy(); 
     for it in range(6):
         S0=Local(1.05*al,g0,4000); SI=[Local(1.1*tau,lambda ph,z=z:0*ph+z,16) for z in gI]; mI=np.array([s.mass for s in SI])
         g0=lambda ph,mI=mI:f0(ph)+field(np.zeros(len(ph)),ph,R1,T1,mI)
-        new=fI+field(R1,T1,np.zeros(4000),S0.phi,S0.wp+S0.wm)+Kn@mI; ch=abs(new-gI).max(); gI=new
+        new=fI+field(R1,T1,np.zeros(4000),S0.phi,S0.wp+S0.wm)+Kn @ mI; ch=abs(new-gI).max(); gI=new
     print(f"Step 2: coupled system solved (last change {ch:.1e}); added mass near K_0 {S0.mass:.2e}, near the {n} new arcs {mI.sum():.2e}; min weights {S0.minimum:.1e}, {min(s.minimum for s in SI):.1e}")
     for de2,M2 in ((2e-4,4000),(5e-5,16000)):
         c0,p0,q0=S0.cells(M2); x0=np.zeros(201)
         r0=f0(th)+field(x0,th,R1,T1,mI)+field(x0,th,np.full(M2,de2),c0,p0)+field(x0,th,np.full(M2,-de2),c0,q0)
-        rat=de2/2e-4*.02; worst=0; loc=np.linspace(-tau,tau,21); z=np.zeros(21); base=fI+field(R1,T1,np.r_[np.full(M2,de2),np.full(M2,-de2)],np.r_[c0,c0],np.r_[p0,q0])+Kn@mI
+        rat=de2/2e-4*.02; worst=0; loc=np.linspace(-tau,tau,21); z=np.zeros(21); base=fI+field(R1,T1,np.r_[np.full(M2,de2),np.full(M2,-de2)],np.r_[c0,c0],np.r_[p0,q0])+Kn @ mI
         for i,s in enumerate(SI):
             cc,pp,qq=s.cells(int(3*2.2/rat)); V=base[i]+field(z,loc,np.full(len(cc),rat*tau),cc,pp)+field(z,loc,np.full(len(cc),-rat*tau),cc,qq); worst=max(worst,abs(V).max())
         tot=1+m1.sum()+S0.mass+mI.sum(); Vt=0
