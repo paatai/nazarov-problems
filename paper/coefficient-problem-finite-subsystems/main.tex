@@ -1,0 +1,645 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite subsystems and large Banach spaces in the coefficient problem},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{maincor}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\re}{Re}
+
+\begin{document}
+
+\title[Finite subsystems and large Banach spaces]{Finite subsystems and large Banach spaces\\ in the coefficient problem}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Draft 1, 30 December 2026}
+
+\subjclass[2020]{Primary 46B20; Secondary 42C15, 46B07, 46B50, 52A21}
+\keywords{coefficient problem, large spaces, infinite systems of inequalities, compactness, choice of signs, twisted sums, plank problem}
+
+\begin{abstract}
+Let $x_1,x_2,\dots$ be functionals on a Banach space $X$ with $\sum_j|x_j(f)|^2\le\|f\|^2$ for all $f\in X$. The space is called large if there is a constant $C$ such that for all $a_j\ge0$ with $\sum_ja_j^2\le1$ the inequalities $|x_j(f)|\ge a_j$ have a common solution with $\|f\|\le C$. Nazarov asked in 1997 whether $X$ is large if all finite subsystems have this property with one constant. The question is open, and we do not answer it. We show that such a system always splits into two subsystems, which do not depend on $(a_j)$, and $X$ is large for each of them. We deduce that a positive answer would follow from a statement on convex bodies in $\R^m$ with constants that do not depend on $m$: a body that is large on two sets of coordinates is large on their union. It would also follow from the stability of largeness under small perturbations of the functionals. Both statements are formally weaker than the finite-dimensional question that was known to be sufficient. We prove a positive answer if the closed coefficient body has uniformly large one-sided sections for infinitely many cuts, in particular if $X$ has the finite property with every constant $C>1$, and if the spill of approximants to later coordinates stays bounded. For one sequence $(a_j)$ the solvability of all finite subsystems with one bound is not sufficient: for every square-summable $(a_j)$ that is not summable there is a counterexample with $\|x_j\|=1$ for all $j$. Finally we show that Bang's choice of signs tolerates small errors of the underlying bilinear form, and we deduce the statement on unions for bodies that come from twisted sums of two Hilbert spaces with one scale.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{ssec:question}
+Let $\K$ be $\R$ or $\C$, let $X$ be a Banach space over $\K$, and let $x_1,x_2,\ldots\in X^*$ satisfy the Bessel inequality
+\begin{equation}\label{eq:B}
+\sum_{j=1}^\infty|x_j(f)|^2\le\|f\|^2\qquad(f\in X).
+\end{equation}
+In the main example $X$ is a space of functions in $L^2$ of a probability space with $\|f\|_{L^2}\le\|f\|$, and $x_j(f)=(f,\psi_j)$ for an orthonormal system $\{\psi_j\}$. We write $x(f)=(x_j(f))_j\in\ell^2$, $|\cdot|$ for the norm of $\ell^2$ and of $\K^m$, and $\ell^2_+$ for the set of all $b\in\ell^2$ with $b_j\ge0$ for all $j$. For $A\subset\N$ we say that $f\in X$ \emph{solves $b$ on $A$} if $|x_j(f)|\ge b_j$ for all $j\in A$. The space $X$ is \emph{$C$-large for $A$} if every $b\in\ell^2_+$ is solved on $A$ by some $f\in X$ with $\|f\|\le C|b\one_A|$, where $b\one_A$ is the restriction of $b$ to $A$, extended by $0$. It is \emph{$C$-large} if this holds for $A=\N$, and \emph{large} if it is $C$-large for some $C<\infty$. (By \cite[p.~272]{Na} $X$ is large as soon as every $b\in\ell^2_+$ has a solution on $\N$, without a bound.) It is \emph{finitely $C$-large} if it is $C$-large for all finite $A\subset\N$. By \eqref{eq:B} this is possible only for $C\ge1$.
+
+The coefficient problem goes back to de~Leeuw, Katznelson and Kahane \cite{dLKK}, who proved that the space of continuous functions on the circle is large for the system of characters. Nazarov \cite{Na} solved it for many other spaces and systems with a method that is based on Bang's solution of the plank problem \cite{Bang}. He asked \cite[p.~282]{Na} whether the finite subsystems decide:
+\begin{quote}
+\textbf{Question.} Let $X$ be finitely $C$-large for some $C<\infty$. Must $X$ be large?
+\end{quote}
+He writes that ``nobody can prove or disprove the result that general''. The question is open, and we do not answer it. The difficulty is a lack of compactness. The solutions $f_n$ of the first $n$ inequalities are bounded, and a weak$^*$ limit point in $X^{**}$ solves all inequalities; but it need not belong to $X$. If $X$ is reflexive, or if its unit ball is closed in the $L^2$ of the main example, there is no difficulty. The answer is also known to be yes for many other spaces and systems, see \cite{Na,LS,CPU,CPB,CPR,MM} and Section~\ref{ssec:known}.
+
+\subsection{Every finitely large system splits into two large ones}\label{ssec:split}
+For $p<q$ in $\N\cup\{0\}$ let $(p,q]=\{j\in\N:p<j\le q\}$, and $(p,\infty)=\{j\in\N:j>p\}$.
+
+\begin{theorem}\label{t:split}
+Let $X$ be finitely $C$-large. There is a function $h\colon\N\to\N$ with $h(q)>q$, which depends only on $X$ and on the sequence $(x_j)$, with the following properties.
+\begin{enumerate}
+\item[(a)] If $A\subset\N$ and $A\cap(q,h(q)]=\emptyset$ for infinitely many $q$, then $X$ is $C'$-large for $A$, for every $C'>C$. In particular there are disjoint sets $A$, $B$ with $A\cup B=\N$, both of them unions of finite intervals, such that for every $C'>C$ the space $X$ is $C'$-large for $A$ and for $B$.
+\item[(b)] Let $a\in\ell^2_+$ and $\liminf_{q\to\infty}\sum_{q<j\le h(q)}a_j^{2/3}=0$. Then for every $C'>C$ some $F\in X$ with $\|F\|\le C'|a|$ solves $a$ on $\N$.
+\end{enumerate}
+\end{theorem}
+
+The function $h$ may be replaced by any larger one. So a finitely large system becomes large after the deletion of suitable finite intervals of indices, and these may begin as late and be as sparse as one likes. The sets $A$ and $B$ do not depend on the right side. It was known before \cite[Proposition~8.1]{CPB} that for every right side $a$ there are $F,F'\in X$ with $\max(|x_j(F)|,|x_j(F')|)\ge a_j$ for all $j$, $\|F\|\le(1+\eps)C|a|+\eps$ and $\|F'\|\le\eps$; there the sets on which $F$ and $F'$ solve $a$ depend on $a$. By Theorem~\ref{t:split}(b) a right side $a$ without a solution satisfies $\sum_{q<j\le h(q)}a_j^{2/3}\ge c(a)>0$ for all large $q$.
+
+So it would be enough to answer the following question on the union of two large systems: \emph{let $X$ be $C$-large for $A$ and for $B$, $A\cup B=\N$; is $X$ large?}
+
+\subsection{Two finite-dimensional statements}\label{ssec:fd}
+A \emph{body} is a compact absolutely convex set $K\subset B^m$, where $B^m$ is the closed Euclidean unit ball of $\K^m$. It is \emph{$C$-large on} $S\subset\{1,\dots,m\}$ if for every $b\in\R^m$ with $b\ge0$ that vanishes outside of $S$ some $v\in C|b|K$ has $|v_j|\ge b_j$ for $j\in S$. We consider three statements; $m$ is arbitrary in all of them.
+\begin{itemize}
+\item[(Q)] \emph{For every $c>0$ there is $\Lambda(c)<\infty$ such that every body $K\subset B^m$ with the property}
+\begin{equation}\label{eq:D}
+\text{\emph{for every }}b\ge0\text{ \emph{some} }v\in K\text{ \emph{has} }\sum_jb_j|v_j|\ge c|b|
+\end{equation}
+\emph{is $\Lambda(c)$-large on $\{1,\dots,m\}$.}
+\item[(U)] \emph{For every $C\ge1$ there is $\psi(C)<\infty$ such that every body $K\subset B^m$ that is $C$-large on $A$ and on $B$, $A\cup B=\{1,\dots,m\}$, is $\psi(C)$-large on $\{1,\dots,m\}$.}
+\item[(S)] \emph{For every $C\ge1$ there are $\eps(C)>0$ and $C'(C)<\infty$ with the following property. Let $Z$ be a normed space, $x_j,x_j'\in Z^*$ for $j\le m$, and $|x(f)|\le\|f\|$, $|x'(f)-x(f)|\le\eps(C)\|f\|$ for all $f\in Z$, where $x(f)=(x_j(f))_{j\le m}$ and $x'(f)=(x_j'(f))_{j\le m}$. If $Z$ is $C$-large for $x_1,\dots,x_m$, then it is $C'(C)$-large for $x_1',\dots,x_m'$.}
+\end{itemize}
+Statement (Q) is the finite-dimensional question of \cite[Question~1.4]{LS} and \cite{CPR}. It is equivalent to the conjecture (recalled in \cite[p.~273]{Na}) that $X$ is large if and only if for some $c>0$ and all $b\in\ell^2_+$ some $f\in X$ with $\|f\|\le1$ has $\sum_jb_j|x_j(f)|\ge c|b|$, and it implies a positive answer to our question \cite[Theorem~2(b), (c)]{CPR}. (U) says that the union of two large systems is large, and (S) says that largeness is stable under small perturbations of the system. In (S) the space $Z$ need not be complete, and $C$-large is defined as in Section~\ref{ssec:question}.
+
+\begin{theorem}\label{t:union}
+\begin{enumerate}
+\item[(a)] If \textup{(U)} is true with $\psi$, then every finitely $C$-large space $X$ is $C'$-large with $C'=\psi(12C^2)/C$.
+\item[(b)] \textup{(U)} is true if and only if for every $C\ge1$ there is $C'<\infty$ such that all $X$, $(x_j)$ as in Section~\textup{\ref{ssec:question}} and all $A,B\subset\N$ have the following property: if $X$ is $C$-large for $A$ and for $B$, then it is $C'$-large for $A\cup B$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{t:stable}
+If \textup{(S)} is true, then every finitely $C$-large space is large. More precisely, if $X$ is finitely $C$-large and $C_1>C$, then $X$ is $C''$-large for every $C''>C'(C_1)$, with $C'(\cdot)$ from \textup{(S)}.
+\end{theorem}
+
+Both statements follow from (Q).
+
+\begin{proposition}\label{p:implications}
+\textup{(Q)} implies \textup{(U)} with $\psi(C)=\Lambda(1/(\sqrt2\,C))$, and it implies \textup{(S)} with $\eps(C)=1/(2C)$ and $C'(C)=2\Lambda(1/(2C+1))$.
+\end{proposition}
+
+\begin{proof}
+Let $K$ be $C$-large on $A$ and on $B$, $A\cup B=\{1,\dots,m\}$, and let $b\ge0$, $|b|=1$. One of the numbers $|b\one_A|$, $|b\one_B|$, say the first one, is at least $1/\sqrt2$. Let $v\in C|b\one_A|K$ with $|v_j|\ge b_j$ on $A$. Then $w=v/(C|b\one_A|)\in K$ and $\sum_jb_j|w_j|\ge|b\one_A|/C\ge1/(\sqrt2\,C)$. This is \eqref{eq:D} with $c=1/(\sqrt2\,C)$. The statement on (S) is Lemma~\ref{l:QS} below.
+\end{proof}
+
+So (Q)$\Rightarrow$(U), (Q)$\Rightarrow$(S), and each of (U) and (S) implies a positive answer to the question. We do not know whether (U) or (S) is true, whether one of them implies the other one or (Q), or whether they follow from a positive answer to the question. In (U) the two sets of coordinates are given once and for all, while under \eqref{eq:D} alone the part of the coordinates which one vector can serve depends on $b$. In (S) the bound is only required near a large system, with a radius that depends on $C$. The proof of Theorem~\ref{t:stable} uses (S) for one constant $C_1$ only; this gives a second proof of \cite[Theorem~2(c)]{CPR}: if (Q) is true for one number $c_0<1$, then every space that is finitely $C$-large with $C<1/c_0$ is large (Remark~\ref{r:onec}). For homogeneous Banach spaces of functions on the circle a statement like Theorem~\ref{t:stable} was proved in \cite{CPU} with convolution operators.
+
+\subsection{Positive answers}\label{ssec:positive}
+Let $\cK$ be the closure of $\{x(f):f\in X,\ \|f\|\le1\}$ in $\ell^2$, the \emph{closed coefficient body} of $X$. It is absolutely convex and weakly compact, and by \eqref{eq:B} it is contained in the unit ball of $\ell^2$. If $X$ is finitely $C$-large, then for every $b\in\ell^2_+$ some $v\in C|b|\cK$ has $|v_j|\ge b_j$ for all $j$, because $\cK$ is weakly compact. But $v$ need not be of the form $x(f)$.
+
+\begin{theorem}\label{t:sections}
+Let $X$, $(x_j)$ be as in Section~\textup{\ref{ssec:question}} and $M\ge1$.
+\begin{enumerate}
+\item[(a)] Suppose that for infinitely many $q\in\N$ every $b\in\ell^2_+$ that vanishes outside of $(0,q]$ has some $v\in M|b|\cK$ with $|v_j|\ge b_j$ for $j\le q$ and $v_j=0$ for $j>q$. Then $X$ is $M'$-large for every $M'>M$.
+\item[(b)] Suppose that for $p=0$ and for infinitely many $p\in\N$ every finitely supported $b\in\ell^2_+$ that vanishes on $(0,p]$ has some $v\in M|b|\cK$ with $|v_j|\ge b_j$ for $j>p$ and $v_j=0$ for $j\le p$. Then $X$ is $M'$-large for every $M'>M$.
+\item[(c)] Suppose that $x_j\ne0$ for all $j$, and that for each pair $p<q$ in $\N$ at least one of the following two statements is true for all $b\in\ell^2_+$ that vanish outside of $(p,q]$: some $v\in M|b|\cK$ has $|v_j|\ge b_j$ on $(p,q]$ and $v_j=0$ for all $j>q$; or some $v\in M|b|\cK$ has $|v_j|\ge b_j$ on $(p,q]$ and $v_j=0$ for all $j\le p$. Then $X$ is large.
+\end{enumerate}
+\end{theorem}
+
+In \cite[Theorem~5.3]{LS} this was proved, also for every $M'>M$, under the stronger hypothesis that for all $p<q$ there is a solution $v$ that vanishes outside of $(p,q]$. It was left open there whether solutions on the initial intervals $(0,q]$ alone are enough; by (a) they are, and infinitely many $q$ suffice. In (a) and (b) the solution may be large on one side of the interval.
+
+\begin{maincor}\label{c:sections}
+\begin{enumerate}
+\item[(a)] If $X$ is finitely $C$-large for every $C>1$, then it is $C$-large for every $C>1$.
+\item[(b)] Let $X$ be finitely $C$-large, and suppose that for infinitely many $q$ the projection $v\mapsto v\one_{(0,q]}$ maps $\cK$ into $M_1\cK$. Then $X$ is $M'$-large for every $M'>M_1C$.
+\end{enumerate}
+\end{maincor}
+
+In (a) and (b) of Theorem~\ref{t:sections} the solutions have no spill at all to the other side of a cut. In the next theorem it only has to stay bounded.
+
+\begin{theorem}\label{t:spill}
+Let $X$ be finitely $C$-large.
+\begin{enumerate}
+\item[(a)] Let $M\ge1$ and $B<\infty$. Suppose that for infinitely many $q\in\N$ there is a finite set $\cG_q\subset X$ with $\|y\|\le M$ for $y\in\cG_q$ such that for every $f\in X$ with $\|f\|\le1$ some $y\in\cG_q$ has $|x_j(y)-x_j(f)|\le\frac1q$ for all $j\le q$, and
+\[
+\sum_{j>q}\max_{y\in\cG_q}|x_j(y)|^2\le B^2 .
+\]
+Then $X$ is $C'$-large for every $C'>MC$.
+\item[(b)] Let $\lambda\ge1$, let $S_i$, $i\in\N$, be weakly compact operators on $X$ with $\|S_i\|\le\lambda$, and let $d^i_j\in[0,1]$ be numbers such that for every fixed $j$ we have $d^i_j\to1$ and $\|x_j\circ S_i-x_j\|\to0$ as $i\to\infty$, and
+\[
+\sup_i\sum_j\|x_j\circ S_i-d^i_jx_j\|_{X^*}^2<\infty .
+\]
+Then $X$ is $C'$-large for every $C'>\lambda C$.
+\end{enumerate}
+\end{theorem}
+
+By compactness there are always finite sets $\cG_q$ in the unit ball with the first property in (a), and for each of them the sum is finite by \eqref{eq:B}. So the hypothesis says that the sums do not tend to $\infty$ for the best choice of $\cG_q$. If the $x_j$ are eigenvectors of the operators $S_i^*$ with eigenvalues in $[0,1]$, then the sum in (b) is $0$ for a suitable choice of the $d^i_j$; this case is in \cite[Corollary~6]{CPR}.
+
+\subsection{One right side is not enough}\label{ssec:one}
+One might hope to treat every right side separately: if all finite subsystems of $|x_j(f)|\ge a_j$ have solutions with one bound for this particular $a$, is the whole system solvable? For functionals that do not satisfy \eqref{eq:B} an example in \cite[Section~5]{CPB} shows that this is false. The next theorem shows that it is false also under \eqref{eq:B} and with functionals of norm $1$.
+
+\begin{theorem}\label{t:one}
+Let $a\in\ell^2_+$ with $|a|\le1$ and $\sum_ja_j=\infty$. There are a separable Banach space $X$ over $\K$ and $x_j\in X^*$ with \eqref{eq:B} and $\|x_j\|=1$ for all $j$ such that for every $n$ some $f\in X$ with $\|f\|\le1$ solves $a$ on $\{1,\dots,n\}$, but no $f\in X$ solves $a$ on $\N$.
+\end{theorem}
+
+If $\sum_ja_j<\infty$ and $\inf_j\|x_j\|>0$, there is always a solution on $\N$, by Ball's plank theorem \cite{Ball}. So among the square-summable sequences $a$ the summable ones are exactly those for which the condition on finite subsystems for $a$ alone, together with $\|x_j\|=1$ and \eqref{eq:B}, is sufficient. The space $X$ in Theorem~\ref{t:one} is a quotient of $\ell^1$. It is not finitely large (Remark~\ref{r:notlarge}). So a proof of a positive answer has to use the hypothesis for other right sides than the given one.
+
+\subsection{Bang's choice of signs with errors}\label{ssec:bang}
+In this section the scalars are real, and $\ip vy=\sum_jv_jy_j$ on $\R^m$. Let $K$ be the coefficient body of vectors $x_1,\dots,x_m$ in a Hilbert space. Then $V(y)=(\ip{\sum_iy_ix_i}{x_j})_{j\le m}$ is a linear, symmetric and positive map, and Bang's method \cite{Bang}, to choose the signs of $y_j=\pm a_j$ such that $\ip{V(y)}y$ is as large as possible, solves all right sides. The following theorem says that this method is stable. The map $V$ need neither be linear nor symmetric, and there is no relation between the size $\eps$ of the errors and the dimension.
+
+\begin{theorem}\label{t:bang}
+Let $K\subset B^m$ be a body in $\R^m$, $\{1,\dots,m\}=A\cup B$, $0<\eps\le1$ and $0<c_0\le1\le C$. Suppose that $\eps B^m\subset CK$, and that there is a map $V\colon\R^m\to\R^m$ such that
+\begin{align}
+&V(y)\in C|y|K\quad\text{for all }y\in\R^m,\label{eq:V1}\\
+&\bigl|V\bigl(\textstyle\sum_iy_i\bigr)-\sum_iV(y_i)\bigr|\le\eps\sum_i|y_i|\quad\text{for all finite families }(y_i)\text{ in }\R^m,\label{eq:V2}\\
+&|\ip{V(y)}{y'}-\ip{V(y')}y|\le\eps|y||y'|\quad\text{for all }y,y'\in\R^m,\label{eq:V3}\\
+&\ip{V(y)}y\ge c_0|y|^2\quad\text{for all }y\text{ with }\supp y\subset A\text{ or }\supp y\subset B.\label{eq:V4}
+\end{align}
+Then $K$ is $(72C/c_0)$-large on $\{1,\dots,m\}$.
+\end{theorem}
+
+For $B=\emptyset$, a linear symmetric positive $V$ and $\eps\to0$ this is Bang's argument. The next corollary is an application in which $V$ is not linear.
+
+\begin{maincor}\label{c:twisted}
+For every $C\ge1$ there is $C'<\infty$ with the following property. Let $0<\eps\le1$, let $K\subset B^m$ be a body in $\R^m$, let $\{1,\dots,m\}$ be the disjoint union of $A$ and $B$, and suppose that
+\begin{enumerate}
+\item[(T1)] for every $\beta\in\R^B$ there is $v\in C|\beta|K$ with $v_j=\beta_j$ for all $j\in B$;
+\item[(T2)] if $v\in K$ and $v_j=0$ for all $j\in B$, then $|v|\le C\eps$; and every $v\in\R^m$ with $|v|\le\eps$ and $v_j=0$ for all $j\in B$ belongs to $CK$;
+\item[(T3)] for every $y\in\R^A$ some $v\in K$ has $\sum_{j\in A}y_jv_j\ge|y|/C$.
+\end{enumerate}
+Then $K$ is $C'$-large on $\{1,\dots,m\}$.
+\end{maincor}
+
+The hypotheses can be read in the space whose norm is $N(y)=\max_{v\in K}\ip vy$, with the unit vectors $x_j$. (T1) and $K\subset B^m$ say that the $x_j$, $j\in B$, are equivalent to an orthonormal basis, (T3) says the same for the $x_j$, $j\in A$, and by (T2) the images of the vectors $\eps^{-1}x_j$, $j\in A$, in the quotient by the span of the $x_j$, $j\in B$, are also equivalent to an orthonormal basis. So the space is a twisted sum of two Hilbert spaces, and $\eps$ is the scale at which it differs from a Hilbert space. The interesting case is $\eps\to0$; for fixed $\eps$ the corollary is trivial. (Twisted sums of two Hilbert spaces that are not isomorphic to a Hilbert space were found by Enflo, Lindenstrauss and Pisier \cite{ELP}; see also Kalton and Peck \cite{KP}. We have not checked whether the finite-dimensional parts of their spaces satisfy (T1)--(T3).) So bodies of this simplest non-Hilbertian type are no counterexamples to (U). By Section~\ref{sec:open} the case of many different scales is open.
+
+\subsection{What was known}\label{ssec:known}
+A positive answer to the question was known for $X=C(T)$ and all systems with \eqref{eq:B} (\cite[Part~3]{Na}, for complex scalars see \cite{CPU}), if the unit ball of $X$ is closed in $L^2$ in the main example \cite{LS}, for lattice norms \cite{LS}, for the space of uniformly convergent Fourier series \cite{CPU}, if the closed linear span of the $x_j$ in $X^*$ is reflexive \cite{MM} or a UMD space \cite{MM}, for systems of eigenvectors of weakly compact operators that tend to the identity \cite{CPR}, and in some other cases. For every space it is known up to a logarithm: if $X$ is finitely $C$-large and $\sum_ja_j^2(\ln\frac e{a_j})^\gamma<\infty$ with $\gamma>2+4\log_2C$, $0<a_j\le1$, then $a$ has a solution on $\N$ \cite{CPB}. (For systems of linear \emph{equations} $x_j(f)=a_j$ the solvability of all finite subsystems with one bound gives, by the theorem of Helly and by weak$^*$ compactness, a solution in $X^{**}$, but in general not in $X$.) As far as we know, the theorems of this paper are new; the fact that (Q) for one number $c_0<1/C$ is sufficient for finitely $C$-large spaces is from \cite{CPR}. The tools are standard: gliding blocks, compactness of finite-dimensional sets, averages with slowly decreasing weights, and Ramsey's theorem.
+
+\subsection{Ideas of the proofs}\label{ssec:ideas}
+\emph{Gluing.} Finitely many elements of $X$ are enough to solve all $b$ with $|b|\le1$ on $(0,q]$, with a small increase of the norm. The maximum of the moduli of their coefficients is a sequence in $\ell^2$. So there is $h(q)$ such that all of them have small coefficients, in the mean, on $(h(q),\infty)$. If the indices in $(q,h(q)]$ do not matter, one can solve block after block: for the blocks with the numbers $1,\dots,n$ one chooses the solutions in the order $n,n-1,\dots,1$, and each solution is large enough on its block to dominate the solutions that were chosen before; the solutions for earlier blocks are small on later blocks anyway. As there are only finitely many candidates for each block, there is a limit for $n\to\infty$, and it belongs to $X$. This is Theorem~\ref{t:split}. In general the solution for one block spills over to the next one. The blocks with odd numbers do not disturb each other, and neither do those with even numbers. In the proof of Theorem~\ref{t:union} we put all blocks into one norm-compact set with the help of weights, as in \cite{CPR}; there the dual condition was preserved with random signs, while here largeness on $A$ and on $B$ is preserved by the gluing argument.
+
+\emph{Averages.} For Theorems~\ref{t:stable} and~\ref{t:spill} we replace an element $f$ by an average $\sum_lc_lf_l$, where $f_l$ is close to $f$ on the first $l$ blocks and belongs to a fixed finite-dimensional space or to a fixed finite set. The weights $c_l$ are chosen such that $c_l$ is small compared with $\sum_{i>l}c_i$. On the $l$th block the elements $f_i$ with $i>l$ are correct, those with $i<l$ are small, and only $f_l$ is out of control; but its weight is relatively small. So up to a slowly decreasing factor the average is a small perturbation of $f$.
+
+\subsection{Organization}\label{ssec:org}
+Section~\ref{sec:glue} contains the gluing lemma. Theorem~\ref{t:split} is proved in Section~\ref{sec:split}, Theorem~\ref{t:union} in Section~\ref{sec:union}, Theorem~\ref{t:sections} and Corollary~\ref{c:sections} in Section~\ref{sec:sections}, Theorem~\ref{t:stable} in Section~\ref{sec:stable}, Theorem~\ref{t:spill} in Section~\ref{sec:spill}, Theorem~\ref{t:one} in Section~\ref{sec:one}, and Theorem~\ref{t:bang} and Corollary~\ref{c:twisted} in Section~\ref{sec:bang}. Section~\ref{sec:open} contains open questions.
+
+\section{Gluing finite sets of solutions}\label{sec:glue}
+
+Throughout, $X$ and $(x_j)$ are as in Section~\ref{ssec:question}. For a finite set $\cG\subset X$ let
+\[
+\tau^{\cG}=\bigl(\max_{g\in\cG}|x_j(g)|\bigr)_{j\in\N}.
+\]
+By \eqref{eq:B} $\tau^\cG\in\ell^2$, since $|\tau^\cG|^2\le\sum_{g\in\cG}\|g\|^2$. For $v\in\ell^2$ we have $|v\one_{(r,\infty)}|\to0$ as $r\to\infty$.
+
+\begin{lemma}\label{l:nets}
+Let $S\subset(0,q]$, $D\ge1$ and $\eta>0$.
+\begin{enumerate}
+\item[(a)] If $X$ is $D$-large for $S$, there is a finite set $\cG\subset X$ with $\|g\|\le(1+\eta)D$ for $g\in\cG$ such that every $b\in\ell^2_+$ that vanishes outside of $S$ and has $|b|\le1$ is solved on $S$ by some $g\in\cG$.
+\item[(b)] Suppose that every $b\in\ell^2_+$ that vanishes outside of $S$ has some $v\in D|b|\cK$ with $|v_j|\ge b_j$ for $j\in S$ and $v_j=0$ for $j>q$. Then for every $\zeta>0$ there is a set $\cG$ as in \textup{(a)} with $|\tau^\cG\one_{(q,\infty)}|\le\zeta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\delta=\eta/(2\sqrt q)$. For $b$ as in (a) let $b'_j$ be the smallest number in $\delta\N$ with $b'_j\ge b_j+\delta$ for $j\in S$, and $b'_j=0$ otherwise. Then $b_j+\delta\le b_j'\le b_j+2\delta$ on $S$ and $|b'|\le1+\eta$, and only finitely many vectors $b'$ occur, say $n_0$. For (a) take for each $b'$ one $g\in X$ with $\|g\|\le(1+\eta)D$ that solves $b'$ on $S$. For (b) take for each $b'$ some $v\in(1+\eta)D\cK$ with $|v_j|\ge b_j'$ on $S$ and $v_j=0$ for $j>q$, and then $g\in X$ with $\|g\|\le(1+\eta)D$ and $|x(g)-v|\le\min(\delta,\zeta n_0^{-1/2})$. Then $|x_j(g)|\ge b_j'-\delta\ge b_j$ on $S$, and $\sum_{j>q}\max_g|x_j(g)|^2\le\sum_g|x(g)-v|^2\le\zeta^2$.
+\end{proof}
+
+\begin{lemma}[gluing]\label{l:glue}
+Let $I_1,I_2,\dots$ be disjoint finite subsets of $\N$ with the union $J$, let $M_0\ge1$, let $\cG_1,\cG_2,\dots$ be finite subsets of the ball of radius $M_0$ in $X$, and let $\tau^1,\tau^2,\ldots\in\ell^2_+$, such that for all $k$
+\begin{enumerate}
+\item[(i)] every $\beta\in\ell^2_+$ that vanishes outside of $I_k$ and has $|\beta|\le1$ is solved on $I_k$ by some $g\in\cG_k$;
+\item[(ii)] $|x_j(g)|\le\tau^k_j$ for all $g\in\cG_k$ and all $j\in I_l$, $l>k$.
+\end{enumerate}
+Let $b\in\ell^2_+$ and $R_k>0$ with $\sum_kR_k<\infty$ and
+\begin{equation}\label{eq:R}
+|b\one_{I_k}|+\sum_{i<k}R_i|\tau^i\one_{I_k}|+M_0\sum_{l>k}R_l\le R_k\qquad(k\ge1).
+\end{equation}
+Then there are $g_k\in\cG_k$ such that $F=\sum_kR_kg_k$ solves $b$ on $J$, and $\|F\|\le M_0\sum_kR_k$.
+\end{lemma}
+
+\begin{proof}
+Fix $n$. For $k=n,n-1,\dots,1$, in this order, we choose $g_k^n\in\cG_k$ with
+\begin{equation}\label{eq:choice}
+R_k|x_j(g_k^n)|\ge b_j+\sum_{i<k}R_i\tau^i_j+\Bigl|\sum_{k<l\le n}R_lx_j(g_l^n)\Bigr|\qquad(j\in I_k).
+\end{equation}
+This is possible by (i), because by \eqref{eq:R} and $|x(g)|\le\|g\|\le M_0$ the right side, as a vector on $I_k$, has norm at most $R_k$. The sets $\cG_k$ are finite. So there is a subsequence of the numbers $n$ along which, for every $k$, $g_k^n$ is finally constant, say equal to $g_k$. Let $n\to\infty$ along it in \eqref{eq:choice}. As $|\sum_{l>L}R_lx_j(g_l^n)|\le M_0\sum_{l>L}R_l\to0$ for $L\to\infty$, uniformly in $n$, we get \eqref{eq:choice} with $g_k$, $g_l$ in place of $g_k^n$, $g_l^n$ and with the sum over all $l>k$. Hence for $j\in I_k$
+\[
+|x_j(F)|\ge R_k|x_j(g_k)|-\Bigl|\sum_{l>k}R_lx_j(g_l)\Bigr|-\sum_{i<k}R_i|x_j(g_i)|\ge b_j
+\]
+by (ii).
+\end{proof}
+
+\emph{The weights.} For $M_0\ge1$, $B_0>0$ and $0<e\le1$ let
+\begin{equation}\label{eq:weights}
+R_1=B_0+e,\qquad R_k=e\,(4M_0)^{-(k-1)}\quad(k\ge2).
+\end{equation}
+Then $\sum_{l>k}R_l\le R_k/(3M_0)$ for $k\ge2$, and $M_0\sum_{l\ge2}R_l\le\frac e3$. So if $|b|\le B_0$, then \eqref{eq:R} follows from
+\begin{equation}\label{eq:thirds}
+|b\one_{I_k}|\le\tfrac13R_k\quad\text{and}\quad\sum_{i<k}R_i|\tau^i\one_{I_k}|\le\tfrac13R_k\qquad(k\ge2),
+\end{equation}
+and the element $F$ of Lemma~\ref{l:glue} has $\|F\|\le M_0(B_0+2e)$. The numbers $R_k$ do not depend on the sets $I_k$ and $\cG_k$.
+
+\section{Splitting: proof of Theorem \ref{t:split}}\label{sec:split}
+
+Let $C_*\ge1$ be the infimum of all $C$ for which $X$ is finitely $C$-large; so $X$ is $C$-large for $(0,q]$ for all $q$ and all $C>C_*$. (We have $C_*\ge1$: if $f$ solves on $\{j\}$ the right side with $b_j=1$, then $1\le|x_j(f)|\le\|f\|$ by \eqref{eq:B}.) For every $q\in\N$ let $\cG(q)$ be a finite set as in Lemma~\ref{l:nets}(a) for $S=(0,q]$, with $\|g\|\le(1+\frac1q)C_*$ for $g\in\cG(q)$. We choose these sets once and for all, and we let $h(q)>q$ be the least integer with
+\begin{equation}\label{eq:h}
+|\tau^{\cG(q)}\one_{(h(q),\infty)}|\le\tfrac1q .
+\end{equation}
+
+\subsection{Proof of (a)}
+Let $A\cap(q,h(q)]=\emptyset$ for all $q$ in an infinite set $Q$. Let $C'>C\ge C_*$ and $b\in\ell^2_+$, $|b|=1$, with $b=b\one_A$. Choose $e\in(0,1]$ with $C_*(1+e)(1+2e)\le C'$, let $M_0=(1+e)C_*$, $B_0=1$, and let $R_k$ be as in \eqref{eq:weights}. We choose $q_1<q_2<\dots$ in $Q$ with $q_1\ge\frac1e$ and $q_k>h(q_{k-1})$ for $k\ge2$, and put
+\[
+I_1=A\cap(0,q_1],\qquad I_k=A\cap(q_{k-1},q_k]=A\cap(h(q_{k-1}),q_k]\quad(k\ge2),\qquad\cG_k=\cG(q_k),
+\]
+and $\tau^k=\tau^{\cG_k}\one_{(h(q_k),\infty)}$. Then $A$ is the union of the $I_k$, $\|g\|\le M_0$ on $\cG_k$, (i) of Lemma~\ref{l:glue} holds by the choice of $\cG(q)$, and (ii) holds because $I_l\subset(h(q_k),\infty)$ for $l>k$. For $k\ge2$ we have $|b\one_{I_k}|\le|b\one_{(q_{k-1},\infty)}|$, $R_{k-1}|\tau^{k-1}|\le R_{k-1}/q_{k-1}$ by \eqref{eq:h}, and $|\tau^i\one_{I_k}|\le|\tau^i\one_{(q_{k-1},\infty)}|$ for $i\le k-2$. If $q_1,\dots,q_{k-2}$ are fixed, all these numbers tend to $0$ for $q_{k-1}\to\infty$. So \eqref{eq:thirds} holds if every $q_{k-1}$ is chosen large enough. By Lemma~\ref{l:glue} some $F\in X$ with $\|F\|\le M_0(1+2e)\le C'$ solves $b$ on $A$.
+
+For the second statement let $t_0=0$, $t_1=1$, $t_{i+1}=h(t_i)$, and let $A$ be the union of the intervals $(t_{2i},t_{2i+1}]$ and $B$ the union of the intervals $(t_{2i+1},t_{2i+2}]$, $i\ge0$. Then $A\cap(q,h(q)]=\emptyset$ for $q=t_{2i+1}$, $i\ge0$, and $B\cap(q,h(q)]=\emptyset$ for $q=t_{2i}$, $i\ge1$.
+
+\subsection{Proof of (b)}
+Let $|a|=1$, $s(q)=\sum_{q<j\le h(q)}a_j^{2/3}$ and $C'>C\ge C_*$. Choose $e\in(0,1]$ with $C_*(1+e)(1+3e)\le C'$, let $M_0=(1+e)C_*$, $B_0=1+\frac e2$, and let $R_k$ be as in \eqref{eq:weights}.
+
+\emph{Small functions for the gaps.} We shall choose $q_1<q_2<\dots$ with $q_k>h(q_{k-1})$ for $k\ge2$. Let $h_0=0$, $h_k=h(q_k)$ and
+\[
+I_k=(h_{k-1},q_k],\qquad H_k=(q_k,h_k],\qquad\cG_k=\cG(q_k),\qquad\tau^k=\tau^{\cG_k}\one_{(h_k,\infty)}\qquad(k\ge1).
+\]
+If $s(q_k)=0$, let $g_k^*=0$. If $s(q_k)>0$, let $L=4^{k+1}s(q_k)$ and $\beta_j=La_j^{1/3}$ for $j\in H_k$; the norm of this vector is $Ls(q_k)^{1/2}$. As $X$ is $2C_*$-large for finite sets, some $g_k^*\in X$ solves $\beta$ on $H_k$, and
+\begin{equation}\label{eq:gaps}
+\|g_k^*\|\le2C_*4^{k+1}s(q_k)^{3/2},\qquad\sum_{j\in H_k,\,a_j>0}\frac{2a_j}{\beta_j}=\frac{2s(q_k)}L=2\cdot4^{-k-1}.
+\end{equation}
+Since $\liminf s=0$, we can choose $q_k\ge\frac1e$ arbitrarily large such that $\|g_k^*\|\le n_k:=\min(2^{-k-1}e,\,2^{-k-4}R_{k+1})$.
+
+\emph{The blocks.} Let $\hat a_j=a_j+\sum_k|x_j(g_k^*)|$. Then $|\hat a|\le1+\sum_kn_k\le B_0$. For $k\ge2$
+\[
+|\hat a\one_{I_k}|\le|a\one_{(q_{k-1},\infty)}|+\sum_{i\le k-2}|x(g_i^*)\one_{(q_{k-1},\infty)}|+\sum_{i\ge k-1}n_i .
+\]
+The last sum is at most $\sum_{i\ge k-1}2^{-i-4}R_{i+1}\le\frac18R_k$, and the other terms are at most $\frac18R_k$ if $q_{k-1}$ is large enough, for given $q_1,\dots,q_{k-2}$. The condition on the $\tau^i$ in \eqref{eq:thirds} is satisfied for large $q_{k-1}$ as in the proof of (a). By Lemma~\ref{l:glue} for $b=\hat a$ some $F_0\in X$ with $\|F_0\|\le M_0(B_0+2e)$ solves $\hat a$ on $J=\bigcup_kI_k$. For $t=(t_k)\in[0,1]^\N$ let $F_t=F_0+\sum_kt_kg_k^*$. Then $\|F_t\|\le M_0(1+\frac52e)+\frac e2\le M_0(1+3e)\le C'$, and $|x_j(F_t)|\ge\hat a_j-\sum_k|x_j(g_k^*)|=a_j$ for $j\in J$ and all $t$.
+
+\emph{The gaps.} Let the $t_k$ be independent and uniformly distributed on $[0,1]$. Let $j\in H_k$ and $a_j>0$. Then $x_j(F_t)=u+t_kw$, where $u$ does not depend on $t_k$ and $|w|=|x_j(g_k^*)|\ge\beta_j$. For fixed $u$ the set of all real $t_k$ with $|u+t_kw|<a_j$ is contained in an interval of length $2a_j/\beta_j$. So by \eqref{eq:gaps} the probability that $|x_j(F_t)|<a_j$ for some $j$ in some $H_k$ is at most $\sum_k2\cdot4^{-k-1}=\frac16$. Hence $F_t$ solves $a$ on $\N$ for some $t$. \qed
+
+\section{The union of two large systems: proof of Theorem \ref{t:union}}\label{sec:union}
+
+\subsection{Proof of (a)}
+Let $X$ be finitely $C$-large, so $C\ge1$, let $b\in\ell^2_+$ with $|b|=1$, and put $\kappa=4C$, $s_k=\kappa^{-(k-1)}$ for $k\ge1$, and $e=\frac1{8C}$.
+
+\emph{Blocks.} We choose $0=t_0<t_1<t_2<\cdots$ and finite subsets $\cG_1,\cG_2,\dots$ of the unit ball of $X$ in the order $t_1,\cG_1,t_2,\cG_2,\dots$, and put $I_k=(t_{k-1},t_k]$, $\tau^k=\tau^{\cG_k}$. The set $\cG_k$ has the property that for every $\beta\in\ell^2_+$ that vanishes outside of $(0,t_k]$ some $g\in\cG_k$ satisfies $(1+e)C|\beta||x_j(g)|\ge\beta_j$ for $j\le t_k$; it exists by Lemma~\ref{l:nets}(a). The number $t_{k-1}$, $k\ge2$, is chosen so large that
+\begin{equation}\label{eq:blocks}
+|b\one_{(t_{k-1},\infty)}|\le2^{-k}e\,s_k,\qquad s_i|\tau^i\one_{(t_{k-1},\infty)}|\le2^{-k-i}e\,s_k\quad(i\le k-2).
+\end{equation}
+
+\emph{A compact operator.} Let $E_k$ be the linear span of $\cG_k$, with the norm $|\cdot|_k$ whose unit ball is the absolutely convex hull of $\cG_k$. For $u\in E_k$ we have $|x(u)|\le\|u\|\le|u|_k$ and $|x_j(u)|\le\tau^k_j|u|_k$. Let $Z$ be the $\ell^2$-sum of the spaces $E_k$, and for $u=(u_k)\in Z$ let
+\[
+Tu=\sum_ks_ku_k\in X,\qquad z_j(u)=\frac{x_j(Tu)}{s_k}=\sum_l\frac{s_l}{s_k}\,x_j(u_l)\quad(j\in I_k).
+\]
+As $\sum_ks_k^2<\infty$, $T$ is a limit in norm of operators of finite rank. Since $Z$ is reflexive, $T$ maps every closed ball of $Z$ onto a norm-compact subset of $X$.
+
+\emph{We have $|z(u)|\le(\kappa+2)|u|_Z$ for $u\in Z$.} The restriction of $z(u)$ to $I_k$ has the norm at most
+\[
+\sum_{l\ge k}\kappa^{-(l-k)}|u_l|_l+\kappa|u_{k-1}|_{k-1}+\sum_{l\le k-2}\frac{s_l}{s_k}|\tau^l\one_{I_k}||u_l|_l,
+\]
+and the last sum is at most $2^{-k}e|u|_Z$ by \eqref{eq:blocks}. We take the $\ell^2$-norm over $k$ and get $|z(u)|\le\bigl((1-\frac1\kappa)^{-1}+\kappa+e\bigr)|u|_Z\le(\frac43+\kappa+\frac18)|u|_Z$. So for every $n$
+\[
+K_n=\bigl\{(\kappa+2)^{-1}(z_j(u))_{j\le t_n}:u\in Z,\ |u|_Z\le1\bigr\}
+\]
+is a body in $B^{t_n}$.
+
+\emph{Let $A_n$ and $B_n$ be the unions of the $I_k$, $k\le n$, with odd $k$ and with even $k$, respectively. Then $K_n$ is $12C^2$-large on $A_n$ and on $B_n$.} We treat $A_n$; for $B_n$ take even indices. Let $\beta\ge0$ vanish outside of $A_n$, $|\beta|=1$, and $\beta(k)=|\beta\one_{I_k}|$. For sequences $r=(r_k)$ indexed by the odd numbers let
+\[
+(Lr)_k=\sum_{i\le k-2}2^{-k-i}e\,r_i+\sum_{l\ge k+2}\kappa^{-(l-k)}r_l\qquad(i,k,l\text{ odd}).
+\]
+The norm of $L$ in $\ell^2$ is at most $\frac e3+\frac1{\kappa^2-1}\le\frac1{24C}+\frac1{15C^2}$. So $(1+e)C\|L\|\le\frac98(\frac1{24}+\frac1{15})<\frac18$, and the equation $r=(1+e)C(\beta(\cdot)+Lr)$ has a solution $r\ge0$ in $\ell^2$ with $|r|\le\frac98C\cdot\frac87\le2C$. For odd $k\le n$, beginning with the largest one, we choose $u_k\in E_k$ with $|u_k|_k\le r_k$ and
+\begin{equation}\label{eq:uk}
+|x_j(u_k)|\ge c^k_j:=\beta_j+\sum_{i<k}\frac{s_i}{s_k}r_i\tau^i_j+\Bigl|\sum_{k<l\le n}\frac{s_l}{s_k}x_j(u_l)\Bigr|\qquad(j\in I_k;\ i,l\text{ odd}).
+\end{equation}
+This is possible: by \eqref{eq:blocks} and $|x(u_l)|\le r_l$ the vector $c^k$ on $I_k$ has the norm at most $\beta(k)+(Lr)_k$, so $(1+e)C|c^k|\le r_k$, and a multiple of an element of $\cG_k$ has the required properties. For all other $k$ let $u_k=0$. Then $|u|_Z\le|r|\le2C$, and \eqref{eq:uk} gives $|z_j(u)|\ge\beta_j$ for $j\in A_n$. The vector $(z_j(u))_{j\le t_n}$ belongs to $2C(\kappa+2)K_n$, and $2C(\kappa+2)=8C^2+4C\le12C^2$.
+
+\emph{Conclusion.} By (U) $K_n$ is $\psi$-large on $(0,t_n]$ with $\psi=\psi(12C^2)$. We apply this to the right side $\tilde b_j=b_j/s_k$, $j\in I_k$, $k\le n$. By \eqref{eq:blocks} $|\tilde b|^2\le1+\sum_{k\ge2}4^{-k}e^2\le(1+e)^2$. So there is $u^n\in Z$ with $|u^n|_Z\le(1+e)\psi$ and $(\kappa+2)^{-1}|z_j(u^n)|\ge\tilde b_j$ for $j\le t_n$. Then $f_n=(\kappa+2)^{-1}Tu^n\in X$ satisfies $|x_j(f_n)|\ge b_j$ for $j\le t_n$. All $f_n$ belong to one norm-compact set. So a subsequence converges in $X$ to some $F$ with $|x_j(F)|\ge b_j$ for all $j\in\N$, and
+\[
+\|F\|\le\frac{(1+e)\psi}{\kappa+2}\Bigl(\sum_ks_k^2\Bigr)^{1/2}\le\frac98\Bigl(\frac{16}{15}\Bigr)^{1/2}\frac{\psi}{4C+2}\le\frac\psi C .
+\]
+
+\subsection{Proof of (b)}
+Suppose first that the property in (b) holds, with $C'=C'(C)$. Let $K\subset B^m$ be a body that is $C$-large on $A$ and on $B$, $A\cup B=\{1,\dots,m\}$. Let $X$ be the linear span of $K$ with the norm whose closed unit ball is $K$, let $x_j$ be the $j$th coordinate for $j\le m$ and $x_j=0$ for $j>m$. Then \eqref{eq:B} holds because $K\subset B^m$, and $X$ is $C$-large for $A$ and for $B$. So it is $C'(C)$-large for $\{1,\dots,m\}$, and this means that $K$ is $C'(C)$-large on $\{1,\dots,m\}$.
+
+Now let (U) be true, and let $X$ be $C$-large for $A$ and for $B$. Let $S\subset A\cup B$ be finite and not empty, and let $K_S$ be the closure of $\{(x_j(f))_{j\in S}:\|f\|\le1\}$ in $\K^S$. This is a body that is $C$-large on $A\cap S$ and on $B\cap S$, so it is $\psi(C)$-large on $S$. Let $b\ge0$ be a vector on $S$ with $|b|=1$, and $\delta=|S|^{-1/2}$. The vector $(b_j+\delta)_{j\in S}$ has the norm at most $2$. So there are $v\in2\psi(C)K_S$ with $|v_j|\ge b_j+\delta$ for $j\in S$, and $f\in X$ with $\|f\|\le2\psi(C)$ and $|x_j(f)-v_j|\le\delta$ for $j\in S$; this $f$ solves $b$ on $S$. Hence $X$ is finitely $2\psi(C)$-large for the system $(x_j)_{j\in A\cup B}$. If $A\cup B$ is infinite, we enumerate it and apply (a) to this system. \qed
+
+\section{One-sided sections: proof of Theorem \ref{t:sections} and Corollary \ref{c:sections}}\label{sec:sections}
+
+For the proof of (c) we need (a) and (b) in a slightly more general form. Let $p_0\in\N\cup\{0\}$.
+
+\begin{lemma}\label{l:right}
+Let $Q\subset(p_0,\infty)$ be infinite, and suppose that for all $q\in Q$ every $b\in\ell^2_+$ that vanishes outside of $(p_0,q]$ has some $v\in M|b|\cK$ with $|v_j|\ge b_j$ on $(p_0,q]$ and $v_j=0$ for $j>q$. Then $X$ is $M'$-large for $(p_0,\infty)$, for every $M'>M$.
+\end{lemma}
+
+\begin{proof}
+For $q\in Q$ let $\cG(q)$ be the set of Lemma~\ref{l:nets}(b) for $S=(p_0,q]$, $D=M$ and $\eta=\zeta=\frac1q$. We repeat the proof of Theorem~\ref{t:split}(a) with $M$ in place of $C_*$, $(p_0,\infty)$ in place of $A$ and $q$ in place of $h(q)$: choose $e\in(0,1]$ with $M(1+e)(1+2e)\le M'$, $M_0=(1+e)M$, $B_0=1$, numbers $q_1<q_2<\cdots$ in $Q$ with $q_1\ge\frac1e$, $I_1=(p_0,q_1]$, $I_k=(q_{k-1},q_k]$ for $k\ge2$, $\cG_k=\cG(q_k)$ and $\tau^k=\tau^{\cG_k}\one_{(q_k,\infty)}$. Then $|\tau^k|\le\frac1{q_k}$, and \eqref{eq:thirds} holds if each $q_{k-1}$ is large enough for given $q_1,\dots,q_{k-2}$.
+\end{proof}
+
+\begin{lemma}\label{l:left}
+Let $P\subset(p_0,\infty)$ be infinite, and suppose that for all $p\in P\cup\{p_0\}$ every finitely supported $b\in\ell^2_+$ that vanishes on $(0,p]$ has some $v\in M|b|\cK$ with $|v_j|\ge b_j$ for $j>p$ and $v_j=0$ for $j\le p$. Then $X$ is $M'$-large for $(p_0,\infty)$, for every $M'>M$.
+\end{lemma}
+
+\begin{proof}
+For $p\in P\cup\{p_0\}$ the property holds for all $b\in\ell^2_+$ that vanish on $(0,p]$. Indeed, let $v^n\in M|b|\cK$ belong to $b\one_{(0,n]}$. As $M|b|\cK$ is weakly compact, $(v^n)$ has a weak limit point $v\in M|b|\cK$, and the inequalities and equations pass to $v$.
+
+Let $b\in\ell^2_+$, $|b|=1$, vanish on $(0,p_0]$, and let $0<e\le1$. Let $w_j=2^{-j}$; so $|w|<1$. Put $\hat b=b+e\,w\one_{(p_0,\infty)}$ and $e_k=4^{-k}e/M$. We construct $p_1<p_2<\cdots$ in $P$, $v^k\in n_k\cK$ and $f_k\in X$ for $k\ge1$; let $U_k=\sum_{i\le k}x(f_i)$ and $U_0=0$. Let $n_1=(1+e)M$, and let $v^1\in n_1\cK$ with $|v^1_j|\ge\hat b_j$ for $j>p_0$ and $v^1_j=0$ for $j\le p_0$. If $v^k$ and $f_1,\dots,f_{k-1}$ are given, we choose $p_k\in P$, larger than $p_{k-1}$ if $k\ge2$, such that the restrictions of $v^k$, $\hat b$ and $U_{k-1}$ to $(p_k,\infty)$ have norms at most $e_k$, and then $f_k\in X$ with
+\[
+\|f_k\|\le n_k,\qquad|x(f_k)-v^k|\le\delta_k:=\min\bigl(e_k,\,2^{-k-1}e\,w_{p_k}\bigr).
+\]
+Let $n_{k+1}=4Me_k$. The restriction of $\hat b+(|U_{k,j}|)_j$ to $(p_k,\infty)$ has norm at most $e_k+e_k+(e_k+\delta_k)\le4e_k$. So there is $v^{k+1}\in n_{k+1}\cK$ with $v^{k+1}_j=0$ for $j\le p_k$ and $|v^{k+1}_j|\ge\hat b_j+|U_{k,j}|$ for $j>p_k$.
+
+Let $F=\sum_kf_k$. Then $\|F\|\le(1+e)M+4M\sum_ke_k\le(1+e)M+2e$. Let $p_{k-1}<j\le p_k$. We have
+\[
+x_j(F)=\bigl(U_{k-1,j}+v^k_j\bigr)+\bigl(x_j(f_k)-v^k_j\bigr)+\sum_{l>k}x_j(f_l).
+\]
+The modulus of the first bracket is at least $\hat b_j$, and that of the second one is at most $\delta_k$. For $l>k$ we have $j\le p_{l-1}$, so $v^l_j=0$ and $|x_j(f_l)|\le\delta_l$. As $w$ is decreasing, $\sum_{l\ge k}\delta_l\le e\,w_{p_k}\le e\,w_j$. Hence $|x_j(F)|\ge\hat b_j-e\,w_j=b_j$. This holds for all $j>p_0$, and $e$ was arbitrary.
+\end{proof}
+
+\begin{lemma}\label{l:finite}
+If $x_j\ne0$ for $j\le p$ and $X$ is large for $(p,\infty)$, then $X$ is large.
+\end{lemma}
+
+\begin{proof}
+A vector space over $\K$ is not a finite union of proper subspaces. So there is $y\in X$ with $|x_j(y)|\ge1$ for $j\le p$. Let $X$ be $D$-large for $(p,\infty)$, let $s_0=2p+1$, $b\in\ell^2_+$ and $|b|=1$. Let $f$ solve $b_j+s_0|x_j(y)|$ on $(p,\infty)$, $\|f\|\le D(1+s_0\|y\|)$. For $j\le p$ the set of all real $s$ with $|x_j(f)+sx_j(y)|<b_j$ is contained in an interval of length at most $2$. So there is $s\in[0,s_0]$ that belongs to none of these $p$ sets. Then $f+sy$ solves $b$ on $\N$, and $\|f+sy\|\le D(1+s_0\|y\|)+s_0\|y\|$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:sections}}]
+(a) and (b) are Lemmas~\ref{l:right} and~\ref{l:left} for $p_0=0$. For (c) we colour the pairs $p<q$ in $\N$ with two colours: a pair has the first colour if the first statement in (c) is true for it, and the second colour otherwise. By Ramsey's theorem there is an infinite set $H\subset\N$ such that all pairs in $H$ have the same colour. Let $p_0=\min H$ and $P=H\setminus\{p_0\}$. If it is the first colour, Lemma~\ref{l:right} applies with $Q=P$. If it is the second one, let $p\in H$, and let $b\in\ell^2_+$ be finitely supported and vanish on $(0,p]$. Let $q\in H$ be so large that $q>p$ and $b_j=0$ for $j>q$. The second statement for the pair $p<q$ gives some $v\in M|b|\cK$ with $|v_j|\ge b_j$ for $j>p$ and $v_j=0$ for $j\le p$. So Lemma~\ref{l:left} applies. In both cases $X$ is large for $(p_0,\infty)$, and by Lemma~\ref{l:finite} it is large.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{c:sections}}]
+(a) Let $b\in\ell^2_+$ vanish outside of $(0,q]$, $|b|=1$. For $n\in\N$ let $f_n\in X$ solve $b$ on $(0,q]$, $\|f_n\|\le1+\frac1n$. A weak limit point $v$ of $(x(f_n))$ belongs to $(1+\frac1n)\cK$ for every $n$, hence to $\cK$, and $|v_j|\ge b_j$ for $j\le q$. As $|v|\le1=|b|$, we have $|v_j|=b_j$ for $j\le q$ and $v_j=0$ for $j>q$. So the hypothesis of Theorem~\ref{t:sections}(a) holds with $M=1$ for all $q$.
+
+(b) Let $b\in\ell^2_+$ vanish outside of $(0,q]$, and let $f\in X$ solve $b$ on $(0,q]$, $\|f\|\le C|b|$. Then $x(f)\in C|b|\cK$ and $v=x(f)\one_{(0,q]}\in M_1C|b|\cK$ for infinitely many $q$. So the hypothesis of Theorem~\ref{t:sections}(a) holds with $M=M_1C$.
+\end{proof}
+
+\section{Small perturbations: proof of Theorem \ref{t:stable}}\label{sec:stable}
+
+\subsection{Averages with slowly decreasing weights}\label{ssec:weights}
+In this section and in the next one we use the following weights. Let $d_i>0$, $i\in\N$, with $\sum_id_i=\infty$ and $\sum_id_i^2<\infty$, and put
+\begin{equation}\label{eq:slow}
+s_0=1,\qquad s_i=\frac{s_{i-1}}{1+d_i},\qquad c_i=s_{i-1}-s_i=d_is_i\qquad(i\ge1).
+\end{equation}
+Then $s_i\to0$, and $\sum_{l>i}c_l=s_i$ for $i\ge0$; in particular $\sum_{l\ge1}c_l=1$.
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:stable}}]
+Let $X$ be finitely $C$-large, $C_1>C$, and let $\eps=\eps(C_1)$ and $D=C'(C_1)$ be the numbers of (S). Let $b\in\ell^2_+$ with $|b|=1$, and $0<\delta\le\min(1,\frac{C_1-C}{2C})$. We construct $F\in X$ with $\|F\|\le(1+\delta)D$ that solves $b$ on $\N$. As $\delta$ can be arbitrarily small, this proves the theorem.
+
+Choose the $d_i$ in \eqref{eq:slow} with $\sum_id_i^2\le(\eps/2)^2$ and $d_1\le\frac\delta2$. Let $w_j=2^{-j}$ for $j\ge0$; so $\sum_{j\ge1}w_j^2<1$.
+
+\emph{Subspaces and blocks.} Let $r_0=0$. If $r_{l-1}$ is given, $l\ge1$, let $E_l$ be a finite-dimensional subspace of $X$ such that for every $f\in X$ there is $f'\in E_l$ with
+\begin{equation}\label{eq:El}
+\|f'\|\le\|f\|,\qquad|x_j(f')-x_j(f)|\le\frac{\delta w_{r_{l-1}}}{2C}\,\|f\|\quad(j\le r_{l-1}).
+\end{equation}
+It exists: the set $\{(x_j(f))_{j\le r_{l-1}}:\|f\|=1\}$ is totally bounded, and we may take the span of finitely many $f'$ with $\|f'\|=1$ whose images form a sufficiently fine net. Then let $r_l>r_{l-1}$ be so large that
+\begin{equation}\label{eq:rl}
+|x(g)\one_{(r_l,\infty)}|\le\tfrac\eps2\,2^{-(l+1)-i}s_{l+1}\|g\|\quad(g\in E_i,\ i\le l),\qquad|b\one_{(r_l,\infty)}|\le2^{-(l+1)}\delta\,s_{l+1}.
+\end{equation}
+This is possible, because the unit balls of the $E_i$ are compact. Let $J_i=(r_{i-1},r_i]$.
+
+\emph{A normed space with two systems.} Fix $n$. Let $Z$ be the space of all bounded sequences $f=(f_l)_{l\ge1}$ with $f_l\in E_l$. For $f\in Z$ and $i\ge1$ let $F_i(f)=s_i^{-1}\sum_{l>i}c_lf_l$; this is an average of the later terms. Let
+\[
+\|f\|_Z=\max\Bigl\{\sup_l\|f_l\|,\ \Bigl(\sum_{i\le n}|x(F_i(f))\one_{J_i}|^2\Bigr)^{1/2}\Bigr\},
+\]
+and for $j\in J_i$, $i\le n$,
+\[
+y_j(f)=x_j(F_i(f)),\qquad y'_j(f)=\frac1{s_i}\,x_j\Bigl(\sum_{l\ge1}c_lf_l\Bigr).
+\]
+By definition $|y(f)|\le\|f\|_Z$. For $j\in J_i$ we have, since $c_i=d_is_i$,
+\[
+y'_j(f)-y_j(f)=d_ix_j(f_i)+\frac1{s_i}\sum_{l<i}c_lx_j(f_l).
+\]
+The first terms, for all $j\le r_n$ together, have $\ell^2$-norm at most $(\sum_id_i^2\|f_i\|^2)^{1/2}\le\frac\eps2\|f\|_Z$. By \eqref{eq:rl} with $i-1$ in place of $l$ and by $c_l\le1$, the second terms have on $J_i$ the norm at most $\frac\eps22^{-i}\|f\|_Z$, and together at most $\frac\eps2\|f\|_Z$. So $|y'(f)-y(f)|\le\eps\|f\|_Z$.
+
+\emph{$Z$ is $C_1$-large for $(y_j)_{j\le r_n}$.} Let $\beta\ge0$ be a vector on $(0,r_n]$ with $|\beta|=1$. There is $f\in X$ with $\|f\|\le(1+\delta)C$ and $|x_j(f)|\ge\beta_j+\delta w_j$ for $j\le r_n$. Let $f_l\in E_l$ belong to $f$ by \eqref{eq:El}, and $\tilde f=(f_l)$. If $j\in J_i$, $i\le n$ and $l>i$, then $j\le r_i\le r_{l-1}$, and $|x_j(f_l)-x_j(f)|\le\frac12(1+\delta)\delta w_{r_{l-1}}\le\delta w_j$. Hence $|x_j(F_i(\tilde f))-x_j(f)|\le\delta w_j$ and $|y_j(\tilde f)|\ge\beta_j$. Moreover $\sup_l\|f_l\|\le(1+\delta)C$, and the second term in the definition of $\|\tilde f\|_Z$ is at most $|x(f)|+\delta\le(1+\delta)C+\delta$. So $\|\tilde f\|_Z\le(1+2\delta)C\le C_1$.
+
+\emph{Conclusion.} By (S) $Z$ is $D$-large for $(y'_j)_{j\le r_n}$. Let $\tilde b_j=b_j/s_i$ for $j\in J_i$, $i\le n$. By \eqref{eq:rl} $|\tilde b|\le\frac1{s_1}+\sum_{i\ge2}2^{-i}\delta\le1+d_1+\frac\delta2\le1+\delta$. So there is $f^n\in Z$ with $\|f^n\|_Z\le(1+\delta)D$ and $|y'_j(f^n)|\ge\tilde b_j$ for $j\le r_n$, that is, $g_n=\sum_lc_lf^n_l$ satisfies $|x_j(g_n)|\ge b_j$ for $j\le r_n$. All $g_n$ belong to the set of all sums $\sum_lc_lh_l$ with $h_l\in E_l$, $\|h_l\|\le(1+\delta)D$. This set does not depend on $n$, and it is norm-compact, because $\sum_lc_l<\infty$ and the balls of the $E_l$ are compact. So a subsequence of $(g_n)$ converges to some $F\in X$. It satisfies $|x_j(F)|\ge b_j$ for all $j$ and $\|F\|\le(1+\delta)D\sum_lc_l=(1+\delta)D$.
+\end{proof}
+
+\subsection{The dual condition is stable}
+\begin{lemma}\label{l:QS}
+Let $C\ge1$, $0<\eps<\frac1C$ and $c=(\frac1C-\eps)/(1+\eps)$. Suppose that for this number $c$ every body, for any $m$, with the property \eqref{eq:D} is $\Lambda$-large on all its coordinates. Then the assertion of \textup{(S)} is true for this $C$ with $\eps(C)=\eps$ and $C'(C)=2\Lambda$.
+\end{lemma}
+
+\begin{proof}
+Let $Z$, $x_j$, $x_j'$ be as in (S) with this $\eps$, and let $Z$ be $C$-large for $x_1,\dots,x_m$. Let $b\ge0$, $|b|=1$, let $f$ solve $b$ for the $x_j$, $\|f\|\le C$, and $g=f/C$. Then $\|g\|\le1$ and
+\[
+\sum_jb_j|x'_j(g)|\ge\sum_jb_j|x_j(g)|-|x'(g)-x(g)|\ge\tfrac1C-\eps .
+\]
+Since $|x'(g)|\le(1+\eps)\|g\|$ on $Z$, the closure $K'$ of $\{(1+\eps)^{-1}x'(g):\|g\|\le1\}$ in $\K^m$ is a body with the property \eqref{eq:D}. So it is $\Lambda$-large. Given $b\ge0$ with $|b|=1$ let $\delta=m^{-1/2}$. The vector $(b_j+\delta)_j$ has the norm at most $2$. So there are $v\in2\Lambda K'$ with $|v_j|\ge b_j+\delta$ for all $j$, and $g\in Z$ with $\|g\|\le2\Lambda$ and $|x'_j(g)-v_j|\le\delta$ for all $j$. This $g$ solves $b$ for the system $(x'_j)$.
+\end{proof}
+
+\begin{remark}\label{r:onec}
+Suppose that (Q) is true for one number $c_0<1$, that is, $\Lambda(c_0)<\infty$, and let $X$ be finitely $C$-large with $C<\frac1{c_0}$. Let $C<C_1<\frac1{c_0}$, and let $\eps>0$ be so small that $(\frac1{C_1}-\eps)/(1+\eps)\ge c_0$. By Lemma~\ref{l:QS} the assertion of (S) is true for the constant $C_1$, and the proof of Theorem~\ref{t:stable} uses (S) only for this constant. So $X$ is large. This is \cite[Theorem~2(c)]{CPR}, with a different proof.
+\end{remark}
+
+\section{Bounded spill: proof of Theorem \ref{t:spill}}\label{sec:spill}
+
+\subsection{Proof of (a)}
+Let $Q$ be the infinite set of the numbers $q$ in the hypothesis. For $q\in Q$ let $\sigma^q_j=\max_{y\in\cG_q}|x_j(y)|$ for $j>q$ and $\sigma^q_j=0$ for $j\le q$; so $|\sigma^q|\le B$, and we may assume that $B\ge1$. Let $b\in\ell^2_+$, $|b|=1$, and $0<\delta<\frac1{6C}$. We use the weights \eqref{eq:slow} with $B^2\sum_id_i^2\le\delta^2$. Let $q_0=0$, and choose $q_1<q_2<\cdots$ in $Q$ with $q_k\ge4^k\delta^{-2}$ and
+\begin{equation}\label{eq:qk}
+|\sigma^{q_l}\one_{(q_k,\infty)}|\le2^{-(k+1)-l}\delta s_k\quad(l<k),\qquad|b\one_{(q_k,\infty)}|\le2^{-(k+1)}\delta s_k .
+\end{equation}
+Let $R>0$, $f\in X$ and $\|f\|\le R$. By hypothesis, applied to $f/R$, there are $y_k\in\cG_{q_k}$ with $|Rx_j(y_k)-x_j(f)|\le R/q_k$ for $j\le q_k$. Let $F=R\sum_kc_ky_k$; so $\|F\|\le RM$. For $q_{k-1}<j\le q_k$ we split the sum into the parts $l\ge k$ and $l<k$. As $\sum_{l\ge k}c_l=s_{k-1}$, we get
+\[
+|x_j(F)-s_{k-1}x_j(f)|\le R\,\theta_j,\qquad\theta_j=\frac{s_{k-1}}{q_k}+\sum_{l<k}c_l\sigma^{q_l}_j .
+\]
+Put $D_j=s_{k-1}$ for these $j$. Since $c_{k-1}=d_{k-1}s_{k-1}$ for $k\ge2$, we have
+\[
+\frac{\theta_j}{D_j}\le\frac1{q_k}+d_{k-1}\sigma^{q_{k-1}}_j+\frac1{s_{k-1}}\sum_{l<k-1}c_l\sigma^{q_l}_j,
+\]
+where the last two terms are absent for $k=1$. The $\ell^2$-norms over all $j$ of the three terms are at most $(\sum_kq_k^{-1})^{1/2}\le\delta$, $(B^2\sum_kd_k^2)^{1/2}\le\delta$ and, by \eqref{eq:qk} with $k-1$ in place of $k$, $(\sum_k4^{-k}\delta^2)^{1/2}\le\delta$. So $|(\theta_j/D_j)_j|\le3\delta$, and $|(b_j/D_j)_j|\le1+\sum_{k\ge2}2^{-k}\delta\le1+\delta$.
+
+Let $R=\frac{(1+\delta)C}{1-3\delta C}$ and $\beta_j=(b_j+R\theta_j)/D_j$. Then $C|\beta|\le C(1+\delta+3\delta R)=R$. For $n\in\N$ let $f_n\in X$ solve $\beta$ on $(0,n]$, $\|f_n\|\le C|\beta|\le R$, and let $F_n=R\sum_kc_ky^n_k$ belong to $f_n$ as above. For $j\le n$ we have $|x_j(F_n)|\ge D_j\beta_j-R\theta_j=b_j$. The sets $\cG_{q_k}$ are finite. So along a subsequence $y^n_k$ is finally constant for every $k$, say equal to $y_k$, and $F_n\to F=R\sum_kc_ky_k$ in the norm of $X$, since $\sum_kc_k<\infty$. Hence $|x_j(F)|\ge b_j$ for all $j$, and $\|F\|\le RM$. As $R\to C$ for $\delta\to0$, this proves (a).
+
+\subsection{Proof of (b)}
+Let $\rho^i_j=\|x_j\circ S_i-d^i_jx_j\|$ and $B\ge1$ with $\sum_j(\rho^i_j)^2\le B^2$ for all $i$. For fixed $j$ we have $\rho^i_j\le\|x_j\circ S_i-x_j\|+(1-d^i_j)\|x_j\|\to0$. Let $b\in\ell^2_+$, $|b|=1$, and $0<\delta<\frac1{6C}$. We use the weights \eqref{eq:slow} with $B^2\sum_id_i^2\le\delta^2$ and $d_1\le\delta$. Let $r_0=0$. For $k=1,2,\dots$ we choose first $i_k$ with
+\begin{equation}\label{eq:ik}
+d^{i_k}_j\ge1-\delta\quad\text{and}\quad\rho^{i_k}_j\le2^{-k}\delta r_{k-1}^{-1/2}\qquad\text{for all }j\le r_{k-1}
+\end{equation}
+(no condition for $k=1$), and then $r_k>r_{k-1}$ with
+\begin{equation}\label{eq:rk}
+|\rho^{i_l}\one_{(r_k,\infty)}|\le2^{-(k+1)-l}\delta s_{k+1}\quad(l\le k),\qquad|b\one_{(r_k,\infty)}|\le2^{-(k+1)}\delta s_{k+1} .
+\end{equation}
+Let $W=\sum_kc_kS_{i_k}$. The series converges in the operator norm. So $\|W\|\le\lambda$, and $W$ is weakly compact. For $f\in X$
+\[
+|x_j(Wf)-D_jx_j(f)|\le\theta_j\|f\|,\qquad D_j=\sum_kc_kd^{i_k}_j,\qquad\theta_j=\sum_kc_k\rho^{i_k}_j .
+\]
+Let $r_{k-1}<j\le r_k$. By \eqref{eq:ik} $D_j\ge\sum_{l>k}c_l(1-\delta)=(1-\delta)s_k>0$. Moreover
+\[
+\frac{\theta_j}{s_k}=d_k\rho^{i_k}_j+\frac1{s_k}\sum_{l>k}c_l\rho^{i_l}_j+\frac1{s_k}\sum_{l<k}c_l\rho^{i_l}_j .
+\]
+The first terms, for all $j$ together, have the $\ell^2$-norm at most $(B^2\sum_kd_k^2)^{1/2}\le\delta$. The second term is at most $\sup_{l>k}\rho^{i_l}_j\le2^{-k-1}\delta r_k^{-1/2}$ by \eqref{eq:ik}, so its norm on $(r_{k-1},r_k]$ is at most $2^{-k-1}\delta$. The norm of the third term on this interval is at most $\sum_{l<k}2^{-k-l}\delta\le2^{-k}\delta$, by \eqref{eq:rk} with $k-1$ in place of $k$. So
+\[
+\Bigl|\Bigl(\frac{\theta_j}{D_j}\Bigr)_j\Bigr|\le\frac{3\delta}{1-\delta},\qquad\Bigl|\Bigl(\frac{b_j}{D_j}\Bigr)_j\Bigr|\le\frac1{1-\delta}\Bigl(\frac1{s_1}+\sum_{k\ge2}2^{-k}\delta\Bigr)\le\frac{1+2\delta}{1-\delta}.
+\]
+Let $R=\frac{(1+2\delta)C}{1-\delta-3\delta C}$ and $\beta_j=(b_j+R\theta_j)/D_j$. Then $C|\beta|\le\frac{C(1+2\delta+3\delta R)}{1-\delta}=R$. For $n\in\N$ let $f_n$ solve $\beta$ on $(0,n]$, $\|f_n\|\le R$. For $j\le n$ we get $|x_j(Wf_n)|\ge D_j\beta_j-R\theta_j=b_j$. Since $W$ is weakly compact, a subsequence of $(Wf_n)$ converges weakly to some $F\in X$. Then $\|F\|\le\lambda R$ and $|x_j(F)|\ge b_j$ for all $j$. As $R\to C$ for $\delta\to0$, this proves (b). \qed
+
+\section{One right side: proof of Theorem \ref{t:one}}\label{sec:one}
+
+Let $\{e_j\}$ be the unit vectors of $\ell^2=\ell^2(\N;\K)$, and $a^{(n)}=a\one_{(0,n]}$. On $\ell^1\times\ell^1$, with the norm $\|(\alpha,\gamma)\|=\sum_j|\alpha_j|+\sum_n|\gamma_n|$, let
+\[
+T(\alpha,\gamma)=\sum_j\alpha_je_j+\sum_n\gamma_na^{(n)}\in\ell^2 .
+\]
+As $|e_j|=1$ and $|a^{(n)}|\le|a|\le1$, we have $|T(\alpha,\gamma)|\le\|(\alpha,\gamma)\|$. Let $X$ be the quotient of $\ell^1\times\ell^1$ by the kernel of $T$. This is a separable Banach space, and $T$ induces a linear map $x\colon X\to\ell^2$ with $|x(f)|\le\|f\|$. Let $x_j(f)$ be the $j$th coordinate of $x(f)$. Then \eqref{eq:B} holds, so $\|x_j\|\le1$. For the class $f$ of $(e_j,0)$ we have $\|f\|\le1$ and $x_j(f)=1$; so $\|x_j\|=1$.
+
+\emph{Finite subsystems.} Let $f$ be the class of $(0,\gamma)$, where $\gamma$ is the $n$th unit vector. Then $\|f\|\le1$ and $x_j(f)=a_j$ for $j\le n$.
+
+\emph{The whole system.} Let $f\in X$ be the class of $(\alpha,\gamma)$. Then
+\[
+x_j(f)=\alpha_j+a_j\sum_{n\ge j}\gamma_n\qquad(j\in\N).
+\]
+Since $\gamma\in\ell^1$, there is $j_0$ with $|\sum_{n\ge j}\gamma_n|\le\frac12$ for $j\ge j_0$. If $|x_j(f)|\ge a_j$ for all $j$, then $|\alpha_j|\ge\frac12a_j$ for $j\ge j_0$, and $\sum_ja_j<\infty$, a contradiction. \qed
+
+\begin{remark}\label{r:notlarge}
+The space $X$ is not finitely large. Suppose that it is finitely $C$-large. For $k\in\N$ let $S$ be a set of $k$ indices with $a_j\le\frac1{4Ck^{1/2}}$ for $j\in S$, and $b=k^{-1/2}\one_S$. Some $f\in X$ with $\|f\|\le C$ solves $b$ on $S$, and $f$ is the class of some $(\alpha,\gamma)$ with $\|(\alpha,\gamma)\|\le2C$. Then $|\alpha_j|\ge k^{-1/2}-2Ca_j\ge\frac12k^{-1/2}$ for $j\in S$. So $2C\ge\frac12k^{1/2}$ for all $k$, a contradiction.
+\end{remark}
+
+\begin{remark}\label{r:ball}
+Let $\sum_ja_j<\infty$ and $\|x_j\|\ge\beta>0$ for all $j$. By Ball's plank theorem \cite{Ball} for every $D>\beta^{-1}\sum_ja_j$ some $f\in X$ with $\|f\|\le D$ satisfies $|x_j(f)|\ge a_j$ for all $j$; neither \eqref{eq:B} nor a condition on finite subsystems is needed. (For complex $X$ apply the theorem to the real parts of the $x_j$, which have the same norms on the underlying real space.)
+\end{remark}
+
+\section{Bang's choice of signs with errors: proofs of Theorem \ref{t:bang} and Corollary \ref{c:twisted}}\label{sec:bang}
+
+\subsection{Proof of Theorem \ref{t:bang}}
+Let $a\ge0$, $|a|=1$. As $K$ is compact, we may assume that $a_j>0$ for all $j$. Put $\delta=\frac{c_0}4$ and $\rho=\frac{32\eps}{c_0}$. A \emph{vertex} is a vector $y\in\R^m$ with $|y_j|=a_j$ for all $j$.
+
+\emph{The process.} A \emph{phase} starts with a vertex $y_0$ and $v_0=V(y_0)$. If the vertex $y_{t-1}$ and $v_{t-1}$ are defined, $t\ge1$, let
+\[
+S=\{j:\sgn(y_{t-1,j})\,v_{t-1,j}<\delta a_j\}.
+\]
+If $|a\one_S|<2\rho$, the whole process stops. Otherwise $|a\one_{S'}|\ge\rho$ for $S'=S\cap A$ or for $S'=S\cap B$. For such an $S'$ let
+\[
+h_t=-2y_{t-1}\one_{S'},\qquad y_t=y_{t-1}+h_t,\qquad v_t=v_{t-1}+V(h_t).
+\]
+So $y_t$ is the vertex that arises from $y_{t-1}$ by a change of the signs on $S'$, and $2\rho\le|h_t|=2|a\one_{S'}|\le2$. The phase ends with the first $T$ for which $H=\sum_{t\le T}|h_t|\ge1$; then $H\le3$. The next phase starts with the vertex $y_T$, and with $V(y_T)$ in place of $v_T$.
+
+\emph{The gain.} By the definition of $S$ and by \eqref{eq:V4}
+\begin{align*}
+w_t:=\ip{v_{t-1}}{h_t}+\tfrac12\ip{V(h_t)}{h_t}&\ge-2\delta|a\one_{S'}|^2+\tfrac{c_0}2|h_t|^2\\
+&=\tfrac12(c_0-\delta)|h_t|^2=\tfrac{3c_0}8|h_t|^2 .
+\end{align*}
+As $|h_t|\ge2\rho$, for a complete phase $\sum_{t\le T}w_t\ge\frac{3c_0}8\cdot2\rho H\ge\frac{3c_0}4\rho=24\eps$.
+
+\emph{The potential.} Let $P(y)=\frac12\ip{V(y)}y$. By \eqref{eq:V1} and $K\subset B^m$ we have $|P(y)|\le\frac C2$ for all vertices. For a complete phase let $V(y_T)=V(y_0)+\sum_tV(h_t)+r$; by \eqref{eq:V2} $|r|\le\eps(1+H)$. As $y_T=y_0+\sum_th_t$, \eqref{eq:V3} gives
+\begin{align*}
+2P(y_T)&=2P(y_0)+2\sum_t\ip{V(y_0)}{h_t}+\sum_t\ip{V(h_t)}{h_t}+2\sum_{i<t}\ip{V(h_i)}{h_t}+r'\\
+&=2P(y_0)+2\sum_tw_t+r',
+\end{align*}
+because $v_{t-1}=V(y_0)+\sum_{i<t}V(h_i)$, and
+\[
+|r'|\le|\ip r{y_T}|+\eps\sum_t|h_t|+\eps\sum_{i<t}|h_i||h_t|\le\eps(1+H)+\eps H+\tfrac12\eps H^2\le\eps(1+H)^2\le16\eps .
+\]
+Hence $P(y_T)\ge P(y_0)+24\eps-8\eps=P(y_0)+16\eps$. So there are only finitely many complete phases. Each phase has at most $\frac1{2\rho}+1$ steps. So the process stops.
+
+\emph{The end.} The process stops within a phase in which the sum of the $|h_t|$ is less than $1$. Let $v=v_{t-1}$ be the last vector and $S$ the last set, so $|a\one_S|<2\rho$. By \eqref{eq:V1} $v\in C(1+1)K=2CK$. For $j\notin S$ we have $|v_j|\ge\delta a_j$. Let $u_j=\delta a_j\sgn(v_j)$ for $j\in S$, with $\sgn0=1$, and $u_j=0$ for $j\notin S$. Then $|u|\le2\delta\rho=16\eps$, and so $u\in16CK$, because $\eps B^m\subset CK$. Moreover $|v_j+u_j|\ge\delta a_j$ for all $j$. Therefore $\delta^{-1}(v+u)\in\frac{4}{c_0}18CK$ solves $a$. \qed
+
+\begin{remark}\label{r:bang}
+For complex scalars the same proof works with the pairing $\re\sum_jv_j\overline{y_j}$, if $\sgn(y_{j})v_j$ is replaced by $\re(\overline{y_j}v_j)/a_j$; it is enough to use the changes $y_j\mapsto-y_j$. If one maximizes $P$ over all vertices, as in Bang's proof, one gets only an exceptional set $S$ with $|a\one_S|^2\le C'\eps$, which is not small enough for the last step, because $P$ is quadratic only up to an error of order $\eps$. In the process above the error is proportional to the length of the path.
+\end{remark}
+
+\subsection{Proof of Corollary \ref{c:twisted}}
+We write $v=(v_A,v_B)$ for $v\in\R^m$. Let $a\ge0$, $|a|=1$. By (T1) there is $v\in CK$ with $v_B=a_B$. Let $u_B=0$ and $u_j=a_j\sgn(v_j)$ for $j\in A$, with $\sgn0=1$. By (T2) $u\in\frac C\eps K$, and $v+u$ solves $a$. So $K$ is $(C+\frac C\eps)$-large, and we may assume that $\eps\le\frac1{48C^6}$.
+
+\emph{Two maps.} For $\beta\in\R^B$ choose $\theta(\beta)\in\R^A$ with $(\theta(\beta),\beta)\in C|\beta|K$, such that $\theta$ is odd and homogeneous: $\theta(s\beta)=s\theta(\beta)$ for $s\in\R$. If $\beta=\sum_i\beta_i$ is a finite sum, then $(\sum_i\theta(\beta_i)-\theta(\beta),0)\in2C(\sum_i|\beta_i|)K$. So by (T2) and $K\subset B^m$
+\begin{equation}\label{eq:theta}
+\Bigl|\sum_i\theta(\beta_i)-\theta(\beta)\Bigr|\le2C^2\eps\sum_i|\beta_i|,\qquad|\theta(\beta)|\le C|\beta| .
+\end{equation}
+Let $N(y)=\max_{v\in K}\ip vy$ for $y\in\R^m$. We regard $\R^A$ and $\R^B$ as subspaces of $\R^m$. By the Hahn--Banach theorem and (T2) for $y\in\R^A$
+\[
+\inf_{z\in\R^B}N(y-z)=\max\{\ip vy:v\in K,\ v_B=0\}\le C\eps|y| .
+\]
+Choose $z(y)\in\R^B$ with $N(y-z(y))\le2C\eps|y|$, such that $z$ is odd and homogeneous. As $(\theta(\beta),\beta)\in C|\beta|K$, we get
+\begin{equation}\label{eq:zadj}
+|\ip{\theta(\beta)}y-\ip\beta{z(y)}|\le2C^2\eps|\beta||y|\qquad(\beta\in\R^B,\ y\in\R^A);
+\end{equation}
+note that $\ip{(\theta(\beta),\beta)}{y-z(y)}=\ip{\theta(\beta)}y-\ip\beta{z(y)}$. With $\beta=z(y)$ this implies $|z(y)|\le(C+2C^2\eps)|y|\le3C^2|y|$, and for a finite sum $y=\sum_iy_i$ it implies, by linearity of $\ip{\theta(\beta)}\cdot$,
+\begin{equation}\label{eq:zadd}
+\Bigl|z(y)-\sum_iz(y_i)\Bigr|\le4C^2\eps\sum_i|y_i| .
+\end{equation}
+Since $N\le|\cdot|$, (T3) gives $|z(y)|\ge N(z(y))\ge N(y)-2C\eps|y|\ge\frac{|y|}{2C}$ for $y\in\R^A$.
+
+\emph{The map $V$.} For $y\in\R^m$ let $\beta(y)=y_B+z(y_A)\in\R^B$ and $V(y)=(\theta(\beta(y)),\beta(y))$. Then $|\beta(y)|\le4C^2|y|$ and $V(y)\in4C^3|y|K$. We check the hypotheses of Theorem~\ref{t:bang} for the numbers
+\[
+C_1=72C^6,\qquad\eps_1=24C^4\eps\le1,\qquad c_0=\frac1{8C^2}
+\]
+in place of $C$, $\eps$ and $c_0$. \eqref{eq:V1} is clear.
+
+\eqref{eq:V2}: Let $(y_i)$ be a finite family and $d=\beta(\sum_iy_i)-\sum_i\beta(y_i)$. By \eqref{eq:zadd} $|d|\le4C^2\eps\sum_i|y_i|$. We apply \eqref{eq:theta} to the family that consists of $d$ and of the vectors $\beta(y_i)$ and get
+\[
+\Bigl|V\Bigl(\sum_iy_i\Bigr)-\sum_iV(y_i)\Bigr|\le|d|+|\theta(d)|+2C^2\eps\Bigl(|d|+\sum_i|\beta(y_i)|\Bigr)\le(4C^2+4C^3+16C^4)\,\eps\sum_i|y_i| .
+\]
+
+\eqref{eq:V3}: We have $\ip{V(y)}{y'}=\ip{\theta(\beta(y))}{y'_A}+\ip{\beta(y)}{y'_B}$. By \eqref{eq:zadj} this differs from $\ip{\beta(y)}{\beta(y')}$ by at most $2C^2\eps|\beta(y)||y'|\le8C^4\eps|y||y'|$. So \eqref{eq:V3} holds with $16C^4\eps\le\eps_1$.
+
+\eqref{eq:V4}: If $\supp y\subset B$, then $\beta(y)=y$ and $\ip{V(y)}y=|y|^2$. If $\supp y\subset A$, then by \eqref{eq:zadj} and the bounds for $|z(y)|$
+\[
+\ip{V(y)}y=\ip{\theta(z(y))}y\ge|z(y)|^2-2C^2\eps|z(y)||y|\ge\Bigl(\frac1{4C^2}-6C^4\eps\Bigr)|y|^2\ge\frac{|y|^2}{8C^2} .
+\]
+
+$\eps_1B^m\subset C_1K$: Let $|v|\le\eps$. Then $(\theta(v_B),v_B)\in C\eps K\subset CK$, and $(v_A-\theta(v_B),0)$ has the norm at most $\eps+C\eps\le2C\eps$, so it belongs to $2C^2K$ by (T2). Hence $v\in3C^2K$. So $\eps B^m\subset3C^2K$ and $\eps_1B^m\subset72C^6K$.
+
+By Theorem~\ref{t:bang} $K$ is $C'$-large with $C'=72C_1/c_0=72\cdot72\cdot8\,C^8$. \qed
+
+\section{Open questions}\label{sec:open}
+
+(1) The question of Section~\ref{ssec:question} is open, and so are the statements (Q), (U) and (S). It is not known whether $\Lambda(c)<\infty$ in (Q) for any $c<1$. For $C=1$ (U) is trivial with $\psi(1)=\sqrt2$: if $K\subset B^m$ is $1$-large on $A$ and on $B$ and $b\ge0$, then there are $v\in|b\one_A|K$ and $v'\in|b\one_{B\setminus A}|K$ with $|v|=b\one_A$ and $|v'|=b\one_{B\setminus A}$ coordinatewise, because $K\subset B^m$, and $v+v'$ solves $b$. For $C=1$ (S) is equivalent to $\Lambda(c)<\infty$ for some $c<1$. One direction is Lemma~\ref{l:QS}. For the other one let $K$ have the property \eqref{eq:D}, let $I$ be the set of all unit vectors $b\ge0$ in $\R^m$, and for $b\in I$ let $v^b\in K$ with $\sum_jb_j|v^b_j|\ge c$; so $\sum_j(|v^b_j|-b_j)^2\le2-2c$. On $Z=\ell^1(I)$ let $x(e_b)=(s^b_jb_j)_j$ and $x'(e_b)=v^b$, where $e_b$ are the unit vectors and $|s_j^b|=1$, $s^b_j|v^b_j|=v^b_j$. Then $Z$ is $1$-large for $x$ and $|x'(f)-x(f)|\le(2-2c)^{1/2}\|f\|$, and (S) for $C=1$ gives a bound for $K$ if $c$ is close to $1$.
+
+(2) By the results of this paper a counterexample to the question must have the following properties for every enumeration of the system. If $a$ is a right side without a solution, then $\sum_{q<j\le h(q)}a_j^{2/3}\ge c(a)>0$ for all large $q$, where $h$ is the function in Theorem~\ref{t:split}. Both one-sided properties in Theorem~\ref{t:sections} fail with every constant along every infinite set of cuts. The projections $v\mapsto v\one_{(0,q]}$ are not uniformly bounded on $\cK$ along any sequence $q\to\infty$. For every $M$ the smallest possible value of the sum in Theorem~\ref{t:spill}(a) tends to $\infty$ for $q\to\infty$.
+
+(3) In (U) one may ask first for bodies on which even \emph{equations} can be solved on $A$ and on $B$: for every $b\in\R^A$ some $v\in C|b|K$ has $v_j=b_j$ for $j\in A$, and the same for $B$. In terms of the norm $N(y)=\max_{v\in K}\ip vy$ this means that $\R^A$ and $\R^B$, with the norm $N$, are $C$-isomorphic to Euclidean spaces, in the natural coordinates. Corollary~\ref{c:twisted} treats the case in which the distance of $y\in\R^A$ to $\R^B$ in the norm $N$ is comparable to $\eps|y|$. What happens if the images of the unit vectors of $\R^A$ in the quotient by $\R^B$ have norms of many different orders?
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ball}
+K.~Ball, \emph{The plank problem for symmetric bodies}, Invent. Math. \textbf{104} (1991), 535--543.
+
+\bibitem{Bang}
+T.~Bang, \emph{A solution of the ``plank problem''}, Proc. Amer. Math. Soc. \textbf{2} (1951), 990--993.
+
+\bibitem{LS}
+Curated by Paata Ivanisvili, \emph{On two questions of Nazarov about large spaces in the coefficient problem}, companion preprint, version~1.1, 2026.
+
+\bibitem{CPU}
+Curated by Paata Ivanisvili, \emph{Large spaces and the coefficient problem for uniformly convergent Fourier series}, companion preprint, version~1.1, 2026.
+
+\bibitem{CPB}
+Curated by Paata Ivanisvili, \emph{The coefficient problem in general Banach spaces}, companion preprint, version~2.1, 2026.
+
+\bibitem{CPR}
+Curated by Paata Ivanisvili, \emph{The duality conjecture for the coefficient problem is a finite-dimensional question}, companion preprint, version~1.1, 2026.
+
+\bibitem{MM}
+Curated by Paata Ivanisvili, \emph{Martingale methods for the coefficient problem in Banach spaces}, companion preprint, version~1.1, 2026.
+
+\bibitem{dLKK}
+K.~de~Leeuw, Y.~Katznelson, J.-P.~Kahane, \emph{Sur les coefficients de Fourier des fonctions continues}, C. R. Acad. Sci. Paris S\'er. A-B \textbf{285} (1977), no.~16, A1001--A1003.
+
+\bibitem{ELP}
+P.~Enflo, J.~Lindenstrauss, G.~Pisier, \emph{On the ``three space problem''}, Math. Scand. \textbf{36} (1975), 199--210.
+
+\bibitem{KP}
+N.~J.~Kalton, N.~T.~Peck, \emph{Twisted sums of sequence spaces and the three space problem}, Trans. Amer. Math. Soc. \textbf{255} (1979), 1--30.
+
+\bibitem{Na}
+F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl., St. Petersburg Math. J. \textbf{9} (1998), no.~2, 407--419. Page numbers refer to the Russian original, parts to its sections; the English quotation is from the author's text, archived at \url{https://web.archive.org/web/20230322023104/https://users.math.msu.edu/users/fedja/Published/coe.tex}.
+
+\end{thebibliography}
+
+\end{document}
