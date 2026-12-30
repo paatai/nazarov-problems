@@ -1,0 +1,4 @@
+pairs (b,a): 72000  with |U I_l(a)| > K+4: 7751  violations of disjointness: 0
+K=3: largest |U I_l(a)|-|U I_l(b) minus I_a(b)|-u = 3.043, allowed K+3.5 = 6.5
+K=4: largest |U I_l(a)|-|U I_l(b) minus I_a(b)|-u = 4.016, allowed K+3.5 = 7.5
+K=6: largest |U I_l(a)|-|U I_l(b) minus I_a(b)|-u = 6.002, allowed K+3.5 = 9.5

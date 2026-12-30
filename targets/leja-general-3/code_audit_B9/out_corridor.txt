@@ -1,0 +1,11 @@
+   p   P0      X   alpha  M | decay/layer a=-dlog g/dlam (corridor axis) |  a*sqrt(p)/P0 | mass ratio | text: chain constant 1.31
+   16   16   2.000  0.500   5 | 1.6658   (pi log X/(2 alpha)=2.1776) | 0.416 | 1.6662 | neg mass 7.7e-08, smallest layer mass 1.5e-04
+   16   16   2.000  0.500   5 | 1.6658   (pi log X/(2 alpha)=2.1776) | 0.416 | 1.6662 | neg mass 1.7e-09, smallest layer mass 1.5e-04
+   36   18   1.500  0.333   5 | 1.5036   (pi log X/(2 alpha)=1.9107) | 0.501 | 1.5044 | neg mass 2.3e-09, smallest layer mass 2.0e-04
+  100   36   1.360  0.200   5 | 1.8020   (pi log X/(2 alpha)=2.4150) | 0.501 | 1.8023 | neg mass 2.7e-09, smallest layer mass 4.4e-05
+  400   36   1.090  0.100   6 | 1.1331   (pi log X/(2 alpha)=1.3537) | 0.630 | 1.1351 | neg mass 9.7e-09, smallest layer mass 7.7e-05
+  400   64   1.160  0.100   6 | 1.7555   (pi log X/(2 alpha)=2.3314) | 0.549 | 1.7557 | neg mass 6.7e-09, smallest layer mass 4.8e-06
+  900   36   1.040  0.067   6 | 0.8076   (pi log X/(2 alpha)=0.9241) | 0.673 | 0.8160 | neg mass 2.2e-08, smallest layer mass 2.1e-04
+  900   64   1.071  0.067   6 | 1.3162   (pi log X/(2 alpha)=1.6186) | 0.617 | 1.3173 | neg mass 1.0e-08, smallest layer mass 2.3e-05
+ 1600   64   1.040  0.050   6 | 1.0449   (pi log X/(2 alpha)=1.2322) | 0.653 | 1.0501 | neg mass 1.6e-08, smallest layer mass 5.7e-05
+ 3600   64   1.018  0.033   6 | 0.7310   (pi log X/(2 alpha)=0.8304) | 0.685 | 0.7995 | neg mass 3.3e-08, smallest layer mass 1.5e-04

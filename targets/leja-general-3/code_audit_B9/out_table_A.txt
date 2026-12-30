@@ -1,0 +1,7 @@
+p=  400 P0=64 M= 8 X=1.1600 alpha=0.100 | gain (one site left) 3.66 > 2 | a=1.7562 (spread 0.0000), a*sqrt(p)/P0=0.549 (pi/4=0.785) | (2-log X)/a=1.05 | 2/a-2=-0.86
+p=  400 P0=64 M=12 X=1.1600 alpha=0.100 | gain (one site left) 3.66 > 2 | a=1.7562 (spread 0.0000), a*sqrt(p)/P0=0.549 (pi/4=0.785) | (2-log X)/a=1.05 | 2/a-2=-0.86
+p= 1600 P0=64 M=10 X=1.0400 alpha=0.050 | gain (one site left) 3.66 > 2 | a=1.0499 (spread 0.0010), a*sqrt(p)/P0=0.656 (pi/4=0.785) | (2-log X)/a=1.87 | 2/a-2=-0.10
+p= 2500 P0=64 M=10 X=1.0256 alpha=0.040 | gain (one site left) 3.66 > 2 | a=0.8702 (spread 0.0022), a*sqrt(p)/P0=0.680 (pi/4=0.785) | (2-log X)/a=2.27 | 2/a-2=0.30
+p= 2500 P0=64 M=14 X=1.0256 alpha=0.040 | gain (one site left) 3.66 > 2 | a=0.8707 (spread 0.0023), a*sqrt(p)/P0=0.680 (pi/4=0.785) | (2-log X)/a=2.27 | 2/a-2=0.30
+p= 4900 P0=64 M=14 X=1.0131 alpha=0.029 | gain (one site left) 3.66 > 2 | a=0.6472 (spread 0.0055), a*sqrt(p)/P0=0.708 (pi/4=0.785) | (2-log X)/a=3.07 | 2/a-2=1.09
+p=10000 P0=64 M=14 X=1.0064 alpha=0.020 | gain (one site left) 3.66 > 2 | a=0.4652 (spread 0.0097), a*sqrt(p)/P0=0.727 (pi/4=0.785) | (2-log X)/a=4.29 | 2/a-2=2.30

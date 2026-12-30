@@ -108,3 +108,34 @@ The version of the proof in the paper joins the two proofs and has one reader so
 
 1. The true order of the growth for uniformly perfect sets. Is the factor log(1/delta_n) needed for general compact sets?
 2. Connected sets: constructor B works on them. The criterion of the text B6 is not in the new paper and stays available for that work.
+
+---
+
+# Fourth and fifth part: the texts B8 (upper bound with log^2 n) and B9 (connected sets) (30 December 2026, PT)
+
+Record: `AUDIT.md`, Sections 18 to 23. No label and no count changes. N162 stays solved, the answer is no.
+
+## State of the checks
+
+| On the sheet | Hostile audit | Blind reconstruction |
+|---|---|---|
+| "Connected sets", part (1): one continuum, one infinite tau_0-quasi Leja sequence, tau_0 = e^{-6} | VALID, five small remarks, carried out | PROVED, level 1, by another construction |
+| "Connected sets", part (2): closed Jordan domains with analytic boundary, finite sequences | VALID | PROVED, level 1 |
+| "The best known upper bound", bound for w_n'(x_k) and the bounds for uniformly perfect sets | VALID, five cosmetic remarks, carried out | PROVED, level 2 |
+| the same, bound for Lambda_n without assumptions on K | short consequence, by the hostile auditor | - ; read by the integrator |
+| the same, continua: the constant depends only on tau | yes, in the report on B9 | - ; read by the integrator |
+| "Capacity zero" | a slightly weaker form | - ; one line from the theorem of `paper/leja-all-compact-sets` |
+
+## Where the texts go
+
+- Sheet N162: 15 replacements, among them the new subsection "Connected sets" and the new theorem on the upper bound; two of them are the texts D1 and D2 of the merge of `paper/leja-all-compact-sets`.
+- `problems.yaml`, N162: `short_title`, `keywords` and passages in `our_status`. `target`, `papers`, `progress`, `result`, `literature_status` do not change.
+- `catalog/openness/E2_approx_fourier.md`, block P129-Q1: one new last line. `catalog/recheck/LOG.md`, `PROGRESS.md`: one entry each. `STATE.md`: the paragraph N162.
+- `../leja-general-2/AUDIT_U.md`, "What stays open", nos. 1 and 2, and `../leja-general-2/AUDIT.md`, last line: dated notes.
+- Dated notes in `STATUS.md` of `paper/leja-all-compact-sets` and of `paper/leja-superpolynomial-uniformly-perfect`. The final papers themselves are not changed.
+
+## Open points
+
+1. Connected sets: tau = 1 and e^{-6} < tau < 1; quasicircles, closed quasidiscs, Lipschitz graphs, curves with cusps, for every tau.
+2. The largest possible growth, for uniformly perfect sets and for continua: between "faster than every power for infinitely many n" and exp(C log^2 n (1+loglog n)^7). No lower bound with a rate is known.
+3. Papers: B9 is suitable for a paper on connected sets, B8 for a short paper on the upper bound (it uses the exact chain of `paper/leja-all-compact-sets`).

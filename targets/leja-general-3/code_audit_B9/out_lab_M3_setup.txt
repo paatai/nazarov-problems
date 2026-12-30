@@ -1,0 +1,3 @@
+well depths 4.77 5.48
+it 0 N 330705 rounding 0.089 nodes per edge [  1363   1363   6723   6723  75341  75341    346     53    283 163169] residual quantiles 1,5,95,99%%: [-0.563 -0.38   0.14   0.417] worst dip -1.43 median per edge [ 0.23  0.23 -0.11 -0.11  0.04  0.04  0.04  0.31  0.12 -0.23] mass correction 0.43
+spacing at 0: 9.26e-09, r_0=0.016, log N=12.71

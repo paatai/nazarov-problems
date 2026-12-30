@@ -214,3 +214,103 @@ From the second part the paper contains Theorems 2 and 3 of B5 and their form fo
 30 December 2026, 11:41 PT. Published in commit 1eafa9aae (11:32 PT). Entered: `problems.yaml` (N162; its target stays `leja-general-2`, and its date stays the time of the solution), `catalog/openness/E2_approx_fourier.md` (P129-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, one dated sentence in `../leja-general-2/AUDIT_U.md` and in `../leja-general-2/AUDIT.md`. N162 stays **solved**, the answer is no; no count changed.
 
 Added at 14:07 PT: the paper `leja-all-compact-sets` is final since commit b4e87ff62 (13:19 PT). Entered: `problems.yaml` (N162, state of the paper), `catalog/openness/E2_approx_fourier.md` (P129-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N162 stays **solved**; no count changed.
+
+---
+
+# Fourth part (30 December 2026, PT): the text B8 of constructor B, the upper bound with log^2 n
+
+Prepared by the integrator, who took no part in the checks. Note on Section 16: the paper `leja-all-compact-sets` is final since 30 December 2026 (version 1.0, commit b4e87ff62, 13:19 PT); both paper audits derived its proof again.
+
+## 18. Which statement has which check (B8)
+
+| Statement (`constructor_B8.md`) | Hostile audit (11:42 to 11:56 PT) | Blind reconstruction (11:42 to 13:00 PT) | Sheet |
+|---|---|---|---|
+| Theorem 1: for every infinite compact K, diam K <= 1, and every tau-Leja sequence log(‖w_N‖/\|w_N'(x_j)\|) <= C(ell) L log N (log L)^7, L = log(1/delta_N)+log N+10, N >= 2, 0 <= j < N | VALID | level 1: NOT DONE (stuck, said openly); **level 2: PROVED**, exponent 7 | "The best known upper bound", first inequality |
+| Theorem 2: uniformly perfect K, n >= 3: \|w_n'(x_k)\| >= exp(-C log^2 n (loglog n+1)^7)‖w_n‖, Lambda_n <= exp(C log^2 n (loglog n+1)^7) | VALID | level 2: PROVED | the same, second part |
+| Lemmas 1 to 16, Propositions 8 and 9 | VALID, five cosmetic remarks | the six key steps K1 to K6 (`blind_level2_B8.md`): PROVED, three of them with other constants | idea of the proof |
+| Corollary: for every infinite compact K log Lambda_n <= C(ell) L log n (log L)^7 | found and proved by the hostile auditor (its Section 6) | not in the statements; read by the integrator | first part, second inequality |
+| Continua: C' depends only on tau | hostile report on B9, Section 4a | - ; read by the integrator (diam K = 1: g <= C dist^{1/2}, so delta_n >= c(tau) n^{-2}) | last sentence of the theorem |
+| Remarks 1 to 4 in Section 7 | 1 is a comment, 2 not checked | - | not used |
+
+**Level 2, said openly.** The blind reader tried the theorems from the statements alone and was stuck; he says so in his report. After that he received the statements of six key steps without proofs. He proved all of them and the theorems. So the idea of the second chain and of the level sets is not found independently; the proofs of all steps are.
+
+**Constants of the blind reader.** K2 with 1/22 in place of 1/4; K3 with 1/2 in place of 2 and without exceptional indices; K6 in the form Cost <= C(a^3 V + a L) in place of C a^3 V + 2L; K1 with (2 ell+1)V. **No effect on the theorems.** The end of his proof gives a little more: log(‖w_N‖/|w_N'(x_j)|) <= C(ell)[(log N)^2 (log L)^7 + L log N (log L)^4].
+
+**What B8 uses.** The exact chain of B7 (audited, third part) and the definition (2.1) of B6 (audited, second part). The blind reader used version 0.9 of `paper/leja-all-compact-sets` in place of B7.
+
+## 19. Files and remarks (B8)
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_B8.md` | 69ab895909f3fa0117c5c852aa845b11 | audited text, unchanged |
+| `constructor_B8_v2.md` | aacb754d225cd1f2b238d3854707171b | version 2: the five remarks, the corollary for Lambda_n, a table of the blind reader's constants |
+| `blind_statements_B8.md`, `blind_level2_B8.md` | e79ebf47b4612a89b0e4f5a08c790c6e, d481460e8541d1b629a69397d05a2574 | what the blind reader received, level 1 and level 2 |
+| `audit_hostile_B8.md` | c135718437964768e20a9ec0a15f8a1a | hostile audit |
+| `blind_reconstruction_B8.md` | ea7a6982b38e3372a1ce348abf555c0e | blind reconstruction |
+| `code_audit_B8/`, `code_blind_B8/` | - | programs and output of the two readers (evidence only) |
+
+| Remark of the hostile audit (all cosmetic) | Carried out in version 2 |
+|---|---|
+| 1 (the sets A(k,m) must not contain rare nodes) | Section 4.1 |
+| 2 (what exactly stays in D_k before the landing) | Section 3.4 |
+| 3 (mean values of log over the circles) | Lemma 12(c) |
+| 4 (C(ell) is at most a power of 1+ell) | Section 6 |
+| 5 (which numbers belong to the last node t) | Section 6, last step |
+
+**Comparison with the bound of the paper.** For uniformly perfect sets one factor log n is saved. If delta_n is extremely small, that is, if (log L)^7 is larger than log n loglog n, the bound (diam K/delta_n)^{C log^2 n loglog n} of the paper is the better one. Only the older bound is used for the remark on sets of capacity zero on the sheet: Lambda_n^{1/n} -> 1 if log(diam K/delta_n) = o(n/(log^2 n loglog n)). The hostile auditor made this remark with the bound of B8, which needs a stronger hypothesis in the relevant range, log(1/delta_n) log n (loglog(1/delta_n))^7 = o(n); the form with the bound of the paper is a one-line consequence, written down by the integrator. It partly answers the sentence "We do not know if the same is true for sets of zero capacity" in the introduction of Totik's paper (read on the publisher's page).
+
+---
+
+# Fifth part (30 December 2026, PT): the text B9 of constructor B, connected sets
+
+## 20. Which statement has which check (B9)
+
+| Statement (`constructor_B9.md`), tau_0 = e^{-6} | Hostile audit (12:31 to 13:04 PT) | Blind reconstruction (12:30 to 13:35 PT) | Sheet |
+|---|---|---|---|
+| Theorem 1: for every A >= 1 a closed Jordan domain K with analytic boundary, n >= A and a finite tau_0-Leja sequence x_0,...,x_n on the boundary of K with min_{k<n} \|w_n'(x_k)\| <= n^{-A}‖w_n‖_K | VALID, no fatal gap | PROVED, **level 1**, by another construction | "Connected sets", part (2) |
+| Theorem 2: one continuum K with connected complement and one infinite tau_0-Leja sequence with this property for every A and infinitely many n; Lambda_n >= tau_0 n^A/diam K | VALID | PROVED, level 1, with Lambda_n >= n^A/diam K | the same, part (1), in the form of the blind reader |
+| Remark 1 in Section 8 (where tau is used) | made precise: log(1/tau) > 3+log 3 is enough | the reader's proof works for tau_0 = e^{-5.7} | not used |
+| Remarks 2 and 3 in Section 8 | not checked | - | "corridors of a relative width of about 1/A": read off the construction |
+| Remark 4 in Section 8 (rate) | its premise is false for this proof | - | corrected in version 2: the proof gives no rate |
+
+The blind reader disclosed that he knew the paper on the Main Theorem (`paper/leja-superpolynomial-uniformly-perfect`). So the outward wave, the corridor and the gain lemma are not found independently; the passage to a connected set is.
+
+**Two different proofs.** Constructor: an explicit analytic landscape H, a polynomial w = Q-J with w = e^{-H}(q-1), a sum of Green functions of all zeros (Lemma 9), a contact lemma and a weak Harnack inequality across the thin set (Lemma 11). Blind reader: a Fekete polynomial and interpolation for w, point charges near the sites, and a rule that compares the largest value of |w_t| at the unvisited zeros with the largest value near the free sites. Both use the same skeleton: a segment that joins the arcs of the layers.
+
+## 21. Files of the fifth part
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_B9.md` | efbc189f53142d62140bd25c588657c1 | audited text, unchanged |
+| `constructor_B9_v2.md` | 492e03e4a8c59c5d370a767d3f58ba67 | version 2 with the five remarks |
+| `blind_statements_B9.md` | e9d5f9d75dbd9209c3a20bda520f6b41 | what the blind reader received |
+| `audit_hostile_B9.md` | 4df646d364e0cc8f0b8002164ad670bf | hostile audit |
+| `blind_reconstruction_B9.md` | 1283498da98e34f1782f121f25bb4640 | blind reconstruction, a second complete proof |
+| `code_B/rule_circle.py` | 0c1fdb368222db4b94787cf97a65aae6 | program of the constructor (evidence only; read by the auditor, not run) |
+| `code_audit_B9/` | - | programs and output of the hostile auditor (evidence only) |
+
+**Numerical tests** (hostile auditor, evidence only). The rule was carried out with tau = e^{-5} on skeletons with p = 8 and M = 2 (63682 zeros, three variants) and M = 3 (330705 zeros). In all four runs the sites came layer after layer. At some early second visits a few zeros nearby were still unvisited; Proposition 12 excludes this only for large M.
+
+## 22. Remarks of the hostile audit and where they are carried out
+
+| Remark (none of them changes a statement) | Carried out in version 2 |
+|---|---|
+| 1 (Harnack's inequality only in {\|z\| < r_lambda X^{5/8}} and {\|z\| < X^{-1/8} r''}, because h may be negative in the small discs about unvisited zeros) | Section 5, Steps 4 and 5 |
+| 2 (four rays with right angles at the crossings) | Lemma 7(a), Step 2 |
+| 3 (the removed arc contains no node) | Lemma 14 |
+| 4 (eta_1 := 1) | proof of Theorem 2 |
+| 5 (the remark on a rate) | Section 8, Remark 4 |
+
+## 23. What the fourth and the fifth part say
+
+**Connected sets, exactly.**
+- *False:* polynomial growth for all tau-quasi Leja sequences of all continua, if tau <= e^{-6}. For these tau there is also no bound Lambda_n <= C n^C with C = C(tau) for all closed Jordan domains with analytic boundary. The source proves the polynomial bound on the line for every tau in (0,1]; so this part of its Theorem 2 does not extend to connected plane sets, if tau <= e^{-6}.
+- *True for every tau:* polynomial growth with constants that depend on K, if the outer boundary lies in a finite union of segments or of disjoint C^{1,alpha} curves and arcs (points on the outer boundary), and for the other classes on the sheet; this contains each single domain in Theorem 1 of B9. For all continua Lambda_n <= exp(C(tau) log^2 n (1+loglog n)^7).
+- *Open (as far as the checked results go):* tau = 1, and e^{-6} < tau < 1, for all continua; polynomial growth for every quasicircle, closed quasidisc, Lipschitz graph, and curve with cusps, for every tau; a rate.
+- The theorem gives one sequence. Other tau_0-quasi Leja sequences of the same set may have polynomial growth.
+
+**All uniformly perfect sets.** Lambda_n <= exp(C log^2 n (1+loglog n)^7); for some of them Lambda_n exceeds every power of n for infinitely many n. By the upper bound no version of the construction in B9 can give a loss larger than (log n)^{2+o(1)} in the exponent. The largest possible growth is not known; this is a question of our own.
+
+**No contradiction** between the parts: the hostile report on B9, Section 4a, compares B9 with B8 and with the positive theorems. For the sets of B9 the loss is of the order M and log n of the order M/sqrt(p); B8 needs M >= p^{1-o(1)}, and this holds in the proof, because there log M >= c p^2/P_0 with an absolute number P_0.
+
+**Integrator (third reader):** read both texts and the four reports completely; no error found beyond the points above. The proofs were not derived again line by line. Neither text is in a paper yet.

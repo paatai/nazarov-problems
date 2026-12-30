@@ -1,0 +1,8 @@
+C0=1 ell=   0 kap=L     max D/(a^7 kap L) for L=1e4,1e16,1e32,1e64,1e128: 9.62e-12 2.25e-03 9.68e-02 9.07e-02 8.73e-02
+C0=1 ell=   0 kap=log L max D/(a^7 kap L) for L=1e4,1e16,1e32,1e64,1e128: 6.18e-15 3.67e-18 1.01e-19 2.92e-21 8.72e-23
+C0=1 ell=  30 kap=L     max D/(a^7 kap L) for L=1e4,1e16,1e32,1e64,1e128: 1.31e-05 1.14e-01 9.96e-02 9.21e-02 8.80e-02
+C0=1 ell=  30 kap=log L max D/(a^7 kap L) for L=1e4,1e16,1e32,1e64,1e128: 8.91e-09 5.91e-14 1.71e-15 5.33e-17 1.67e-18
+C0=3 ell=   0 kap=L     max D/(a^7 kap L) for L=1e4,1e16,1e32,1e64,1e128: 2.89e-10 6.24e-02 7.98e+00 7.42e+00 7.11e+00
+C0=3 ell=   0 kap=log L max D/(a^7 kap L) for L=1e4,1e16,1e32,1e64,1e128: 1.80e-13 1.03e-16 2.79e-18 7.98e-20 2.37e-21
+C0=3 ell=  30 kap=L     max D/(a^7 kap L) for L=1e4,1e16,1e32,1e64,1e128: 3.80e-04 9.48e+00 8.21e+00 7.53e+00 7.16e+00
+C0=3 ell=  30 kap=log L max D/(a^7 kap L) for L=1e4,1e16,1e32,1e64,1e128: 2.67e-07 2.90e-13 5.12e-15 1.60e-16 5.00e-18
