@@ -1,0 +1,5 @@
+max of |e(t0)-z||t-x|/L - |e(t)-z| per case (must be <= rounding): {'0': -9.0, 'A': -4.478414612603677e-08, 'B1': 4.440892098500626e-16, 'B2': -2.235066430111149e-09} {'0': 0, 'A': 19405, 'B1': 21038, 'B2': 19557}
+hL = 3.0  min over x of the max excess = 0.0
+hL = 3.1416  min over x of the max excess = 0.0
+hL = 3.2  min over x of the max excess = 0.000426
+hL = 3.4  min over x of the max excess = 0.005

@@ -1,0 +1,79 @@
+Curated by Paata Ivanisvili
+== lemma1.py
+min over 300000 cases of max(slack of alternative 1, slack of alternative 2) = 3.99349664448323e-09 (np.float64(0.00019610411835346915), np.float64(0.9999984042062054), np.float64(0.0), np.float64(0.0))
+== lp.py 1 60
+cases 60 max of ratio/(1/2 (4L/delta)^N): (np.float64(0.48991989885563797), np.float64(0.9798397977112759), 1, 2.946451875577438, np.float64(0.44468931060650785), 1)
+largest effective constants A=ratio^(1/N)*delta/L: [(np.float64(2.578), 4, 1.68, np.float64(0.184)), (np.float64(2.116), 5, 2.1, np.float64(0.058)), (np.float64(1.872), 4, 2.22, np.float64(0.696)), (np.float64(1.538), 4, 2.15, np.float64(0.781)), (np.float64(1.462), 2, 3.75, np.float64(0.286)), (1.383, 5, 6.87, 0.139)]
+== lp.py 2 700
+cases 699 max of ratio/(1/2 (4L/delta)^N): (np.float64(0.7317625975374205), np.float64(1.463525195074841), 1, 0.906572902174847, np.float64(0.021878334504924157), 1)
+largest effective constants A=ratio^(1/N)*delta/L: [(np.float64(2.771), 5, 1.85, np.float64(0.133)), (np.float64(2.766), 5, 2.11, np.float64(0.051)), (np.float64(2.678), 4, 2.07, np.float64(0.093)), (np.float64(2.653), 4, 0.39, np.float64(0.208)), (np.float64(2.473), 5, 0.55, np.float64(0.414)), (np.float64(2.375), 4, 2.13, np.float64(0.17))]
+== lp_climb.py 3 90
+N 1 band (0.05, 2) max q 0.9977 hL 0.055 delta 0.004 E [0.996 1.   ]
+N 1 band (2, 2.2) max q 0.8379 hL 2.0 delta 0.013 E [0.    0.013 1.    1.   ]
+N 1 band (2.2, 6.3) max q 0.5001 hL 6.3 delta 1.0 E [0. 1.]
+N 1 band (6.3, 14) max q 0.5003 hL 10.62 delta 1.0 E [0. 1.]
+N 2 band (0.05, 2) max q 0.9921 hL 0.07 delta 0.007 E [0.993 1.   ]
+N 2 band (2, 2.2) max q 0.7074 hL 2.0 delta 0.002 E [0.    0.002]
+N 2 band (2.2, 6.3) max q 0.6558 hL 2.2 delta 0.002 E [0.998 1.   ]
+N 2 band (6.3, 14) max q 0.2052 hL 8.099 delta 0.155 E [0.153 0.238 0.929 1.   ]
+N 3 band (0.05, 2) max q 0.9788 hL 0.29 delta 0.007 E [0.993 1.   ]
+N 3 band (2, 2.2) max q 0.5913 hL 2.0 delta 0.008 E [0.    0.008]
+N 3 band (2.2, 6.3) max q 0.5261 hL 2.2 delta 0.013 E [0.987 1.   ]
+N 3 band (6.3, 14) max q 0.0712 hL 9.166 delta 0.46 E [0.058 0.292 0.753 0.979]
+N 4 band (0.05, 2) max q 0.5695 hL 0.508 delta 0.215 E [0.782 0.879 0.882 1.    1.    1.   ]
+N 4 band (2, 2.2) max q 0.491 hL 2.0 delta 0.016 E [0.    0.    0.    0.016]
+N 4 band (2.2, 6.3) max q 0.4193 hL 2.2 delta 0.024 E [0.976 1.   ]
+N 4 band (6.3, 14) max q 0.0147 hL 10.876 delta 0.5 E [0.006 0.259 0.59  0.838]
+== prod.py
+hmax 2.0 N 1 max q 0.9899 delta 0.01 h in [ 0.843 0.843 ] max|Im z| 0.0
+hmax 2.0 N 2 max q 1.0242 delta 0.01 h in [ 0.001 0.001 ] max|Im z| 0.0002
+hmax 2.0 N 3 max q 0.705 delta 0.2 h in [ 0.001 0.333 ] max|Im z| 0.0025
+hmax 2.0 N 5 max q 0.3055 delta 0.319 h in [ 0.12 1.44 ] max|Im z| 0.0179
+hmax 2.0 N 8 max q 0.0657 delta 0.474 h in [ 0.45 1.669 ] max|Im z| 0.0196
+hmax 2.0 N 12 max q 0.0034 delta 0.588 h in [ 0.333 1.991 ] max|Im z| 0.0696
+hmax 2.094 N 1 max q 0.9922 delta 0.01 h in [ 0.768 0.768 ] max|Im z| 0.0002
+hmax 2.094 N 2 max q 1.0125 delta 0.012 h in [ 0.001 0.001 ] max|Im z| 0.0003
+hmax 2.094 N 3 max q 0.7896 delta 0.109 h in [ 0.001 0.062 ] max|Im z| 0.0033
+hmax 2.094 N 5 max q 0.4069 delta 0.268 h in [ 0.001 1.354 ] max|Im z| 0.0024
+hmax 2.094 N 8 max q 0.0772 delta 0.363 h in [ 0.601 1.91 ] max|Im z| 0.0748
+hmax 2.094 N 12 max q 0.0032 delta 0.516 h in [ 0.259 2.059 ] max|Im z| 0.1085
+== prod_fine.py
+hmax 2.094 N 1 max q 0.923 delta 0.01 h in [ 1.347 1.347 ] max|Im z| 0.0
+hmax 2.094 N 2 max q 0.9461 delta 0.023 h in [ 0.496 0.668 ] max|Im z| 0.0002
+hmax 2.094 N 3 max q 0.611 delta 0.226 h in [ 0.001 0.999 ] max|Im z| 0.0141
+== circle.py
+(i) max of LP value / T_N(1/sin(|K|/4)) = 1.0092095549221944 (5, 1, np.float64(2.655)) (discretization may give values slightly above 1 for one arc)
+(ii) min hL/(2m) = 1.00000000050005  min (4L/delta) tan(|E*|/8) with the smallest possible |E*| = 1.0000000017807307 ; (iii) min (4L/delta) sin(|E*|/4)/2 = 1.0000020150814222
+folding violations 0
+== circle2.py
+N 1 one arc, nodes 40/160/640: [1. 1. 1.]  two arcs, max of 6: 0.99676
+N 2 one arc, nodes 40/160/640: [1. 1. 1.]  two arcs, max of 6: 0.76227
+N 3 one arc, nodes 40/160/640: [1.00246 1.00025 1.     ]  two arcs, max of 6: 0.97405
+N 5 one arc, nodes 40/160/640: [1.00022 1.00022 1.00001]  two arcs, max of 6: 0.93228
+N 6 one arc, nodes 40/160/640: [1.00389 1.00025 1.00004]  two arcs, max of 6: 0.9734
+== polya.py
+max ratio 1.0000000000001739
+== example.py
+4G/pi - log pi = 0.0215137302738749464101104745206
+delta 0.5  log sup - int - log(4/delta) = 0.0451111787550969221317585518174
+delta 0.1  log sup - int - log(4/delta) = 0.0224466883887618858319428439297
+delta 0.01  log sup - int - log(4/delta) = 0.0215230554680854381236060461201
+delta 0.0001  log sup - int - log(4/delta) = 0.0215137312063899415506011195432
+delta 0.00000001  log sup - int - log(4/delta) = 0.0215137302738749557352604214986
+Polya: max measured |{|q|<=c}| / (4 (c/2)^(1/m)) = 1.0206311705827806
+== prop2.py
+N 1 d 0.1 A=|E|/(T s)= 1.9  max of |p(t)|^(1/N)/(1-t/T) for t<inf E: 1.039474  (log|p|)'(0)*T/N = -1.05263
+N 1 d 0.01 A=|E|/(T s)= 1.99  max of |p(t)|^(1/N)/(1-t/T) for t<inf E: 1.003769  (log|p|)'(0)*T/N = -1.00503
+N 1 d 0.001 A=|E|/(T s)= 1.999  max of |p(t)|^(1/N)/(1-t/T) for t<inf E: 1.000375  (log|p|)'(0)*T/N = -1.0005
+N 2 d 0.1 A=|E|/(T s)= 2.6851  max of |p(t)|^(1/N)/(1-t/T) for t<inf E: 1.040153  (log|p|)'(0)*T/N = -1.05409
+N 2 d 0.01 A=|E|/(T s)= 2.8143  max of |p(t)|^(1/N)/(1-t/T) for t<inf E: 1.003775  (log|p|)'(0)*T/N = -1.00504
+N 2 d 0.001 A=|E|/(T s)= 2.827  max of |p(t)|^(1/N)/(1-t/T) for t<inf E: 1.000375  (log|p|)'(0)*T/N = -1.0005
+N 3 d 0.1 A=|E|/(T s)= 3.014  max of |p(t)|^(1/N)/(1-t/T) for t<inf E: 1.040153  (log|p|)'(0)*T/N = -1.05409
+N 3 d 0.01 A=|E|/(T s)= 3.1589  max of |p(t)|^(1/N)/(1-t/T) for t<inf E: 1.003775  (log|p|)'(0)*T/N = -1.00504
+N 3 d 0.001 A=|E|/(T s)= 3.1732  max of |p(t)|^(1/N)/(1-t/T) for t<inf E: 1.000375  (log|p|)'(0)*T/N = -1.0005
+N 5 d 0.1 A=|E|/(T s)= 3.3058  max of |p(t)|^(1/N)/(1-t/T) for t<inf E: 1.040153  (log|p|)'(0)*T/N = -1.05409
+N 5 d 0.01 A=|E|/(T s)= 3.4648  max of |p(t)|^(1/N)/(1-t/T) for t<inf E: 1.003775  (log|p|)'(0)*T/N = -1.00504
+N 5 d 0.001 A=|E|/(T s)= 3.4805  max of |p(t)|^(1/N)/(1-t/T) for t<inf E: 1.000375  (log|p|)'(0)*T/N = -1.0005
+== half.py
+(b) max of T_N(1/sin(e/4)) / ((1/2)(4L/delta)^N) = 0.999999999902 (1, 2.0943951023986336, 0.9999999989756613, 1)  (must be <= 1; the border case is N=1, h|I|=2 pi/3, |E|=|I|)
+(a) smallest slack in Lemma 1 with 1/2 for h|I|<=2 pi/3: 1.5116681484350636e-07

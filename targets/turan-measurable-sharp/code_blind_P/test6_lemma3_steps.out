@@ -1,0 +1,4 @@
+max(||psi|-1|, |arg(-psi)|-e/2): 2.9847e-40
+max ||b|-1|: 2.9847e-40
+max |V - (2|Q|^2/m^2-1)| on the circle: 5.6953e-40
+relative error of |G_n(infinity)| = (1/2)(4 g^{2M}/m^2)^n at |w|=1e12: 1.1611e-10

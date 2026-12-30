@@ -1,0 +1,3 @@
+(a) max of m(r) - 2 r/r0 (grid error 1/10000 per end point allowed): -0.0008000000000000021
+(b) max of log|f(t0)| - mean_E log|f| - log(2e/|E|): -0.0012049901974098276  at (h,x,t0,|E|) = (0.14439812571025826, 0.000339204867671139, 1.0, 0.0006777005366006663)
+(c) products, random E: max of log(LHS/RHS): -0.15759333353958738

@@ -1,0 +1,12 @@
+(a) one factor, hL<=2pi/3: max of |e(t0)-z||t-x|/L - |e(t)-z| = -9.00969838828725e-09
+(b) circle factor: max of sin(|u-tau|/2) - min(1,ratio) = -5.88418203051333e-15
+(c) arc lemma: min of log(max|Q| / (2 sin^M(e/4))) = -2.5259530678473457e-07
+    minimised over zeros: M=2 e=1.0: log ratio = 0.000000
+    minimised over zeros: M=2 e=3.0: log ratio = 0.000000
+    minimised over zeros: M=2 e=5.5: log ratio = 0.000000
+    minimised over zeros: M=3 e=1.0: log ratio = -0.000004
+    minimised over zeros: M=3 e=3.0: log ratio = -0.000006
+    minimised over zeros: M=3 e=5.5: log ratio = 0.000615
+    minimised over zeros: M=5 e=1.0: log ratio = 0.000044
+    minimised over zeros: M=5 e=3.0: log ratio = 0.007445
+    minimised over zeros: M=5 e=5.5: log ratio = 0.000032

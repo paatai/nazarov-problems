@@ -1,0 +1,35 @@
+Curated by Paata Ivanisvili
+
+# N129, second half: the sharp constant for measurable sets, and the exact absolute constant (note of the coordinator, 29 December 2026, 11:05 AM PT)
+
+## What is known now
+* `targets/turan-sharp-constant/constructor_A.md` (in check): for two intervals J ⊂ I and n exponentials with real frequencies, sup_I|p| ≤ C n^C ρ(|I|/|J|)^{n−1} sup_J|p|, ρ(r) = 2r − 1 + 2√(r² − r) ≤ 4r. So A_n → 4 for intervals.
+* Measurable sets E ⊂ I in place of J: only A_n^{meas} ≤ 316 (Nazarov) and liminf ≥ 4.
+
+## Targets
+**(M)** For every measurable E ⊂ I, |E| > 0, and real frequencies: sup_I|p| ≤ e^{o(n)} (4|I|/|E|)^{n−1} sup_E|p|, o(n) uniform in E, I and the frequencies. (Then A_∞^{meas} = 4 and N129 is settled.)
+**(X)** The exact form. For Λ = {λ_1, …, λ_n} ⊂ ℝ let H_Λ = span{e^{iλ_j t}}, and let K_{Λ,E}(x,x) = sup{|p(x)|²/∫_E|p|² : p ∈ H_Λ}. Conjecture: for E ⊂ [0, T], |E| = δ, x ∈ [0, T],
+  K_{Λ,E}(x, x) ≤ δ^{−1} Σ_{k<n} (2k + 1) P_k(2T/δ − 1)²  (P_k Legendre),
+the value for polynomials of degree n − 1, E = [T − δ, T], x = 0. Since C(2m, m)²(2m + 1) ≤ 16^m, (X) gives sup_I|p| ≤ (4|I|/|E|)^{n−1} sup_E|p| for every n, so sup_n A_n = sup_n A_n^{meas} = 4 exactly.
+**(X-int)** The case E = interval of (X): K_{Λ,[−1,1]}(R, R) ≤ Σ_{k<n} (k + ½)P_k(R)² for R ≥ 1. It already gives A_n ≤ 4 for all n for two intervals.
+
+## Numerical evidence (`code_note/measE.py`, `incr.py`)
+(X) was tested for n = 2, 3, 4, unions of 2 and 3 intervals, δ/T = 0.7, 0.3, 0.05, with optimization over Λ, E and x: the supremum of the ratio is 1, reached only for coinciding frequencies and E an interval at the far end. For n = 2 (X) is elementary. False: the stronger statement that each increment K_{Λ} − K_{Λ∖λ_n} is at most the polynomial one (fails for n = 3 at R = 1).
+
+## Remarks that may save time
+1. *Compactness.* For fixed κ (all frequencies in an interval of length κn/|I|) let u = lim (1/n) log|p_n| (subharmonic, L¹_loc). Restrictions to ℝ converge in L¹(I). So (M) for |E|/|I| ≥ δ_0 and bounded κ is a statement about limit functions u with a fixed set E = {u ≤ 0}, and E may be taken to be a finite union of intervals. For κ → 0 one is in the polynomial case (old paper, Theorem A). For κ ≥ κ_1 (absolute) Nazarov's induction gains at each step. The hard range is κ_0 ≤ κ ≤ κ_1.
+2. *For a fixed set with gaps coinciding frequencies are not the worst case.* If E is h-periodic of density d and Λ = (2π/h){0, …, n−1}, the growth is cot(πd/4)^{n−1} ≈ (4/(πd))^{n−1}, while for polynomials it is e^{o(n)} as the number of periods grows. So the proof for intervals (sum of translates of one weight) does not extend set by set; one has to use the supremum over E of given measure.
+3. For Λ = (2π/h){0, …, n−1} one can fold: E mod h. Then (M) follows from the Remez inequality on the circle, with 8/π in place of 4 when h ≤ 2|I|, and with 4·sin(π|I|/h)/(π|I|/h) when h is larger. Is the worst Λ for a given E always such a progression (h = ∞ allowed), up to e^{o(n)}?
+4. *Two intervals J_1, J_2 at distance g.* If a rational function r = A/B of degree d satisfies e^{igλ_j} = r(λ_j) for all j, then q = A(−i d/dt)p satisfies q(t) = (B(−i d/dt)p)(t + g); so q is controlled on J_1 and on J_2 − g, that is on an interval of length |E|, at the cost of d derivatives. If no r of degree o(n) exists, then p cannot have (1 − o(1))n zeros at both intervals.
+5. The weighted form of the interval theorem, log|p(R)| ≤ ∫_J log|p| dω_R + (n − 1)g_J(R, ∞), ω_R = harmonic measure of ℂ∖J, is false (trigonometric polynomials, J containing many periods).
+6. *Variation.* For E = {|p| ≤ c} optimal for given Λ, δ, T and p = K_{Λ,E}(·, 0): contraction Λ → (1 − ε)Λ changes K at the rate S = ∫_E(c² − |p|²) − T(c² − |p(T)|²)1_{T∈E}. So K increases under contraction as long as the optimal E does not touch T. S can be negative (n = 2, E = [0, T]).
+7. *Consecutive nodes.* For nodes h(m + 1), …, h(m + n) the coefficients of p(0) = Σ a_k p(h(m + k)) are Schur functions of the numbers e^{iλ_j h}, so they are largest for coinciding frequencies (Makai, de Bruijn). Nodes with the Chebyshev distribution would be needed for the constant 4.
+
+## Additions of the coordinator, 29 December 2026, 11:30 AM PT
+8. **A second problem hangs on this: N234** (Nazarov's problem 6: is there B with B(0+) = 0 and sup_I|p| ≤ e^{B(|G|)n+o(n)} sup_{I∖G}|p| for all measurable G ⊂ I = [0,1] of small measure and all real frequencies, o(n) uniform?). The form of (M) with ρ(r) = 2r − 1 + 2√(r² − r) in place of 4r, or (X), gives it at once with B(x) = 2√x(1 + o(1)). Any bound e^{o(n)}ρ̃(|I|/|E|)^{n} with ρ̃(1+) = 1 is enough for N234, so a proof with a bad constant that works for |E| close to |I| would also settle an open problem. Known there (sheet N234): spread of the frequencies ≤ Kn; G a union of few intervals; few clusters; progressions of clusters.
+9. *Sup-norm version of the variation.* Fix |p(0)| = M and let d(p) = max_T |{t ∈ [0,T]: |p(t)| ≤ 1}|/T (invariant under dilations of Λ). (M) says M ≤ e^{o(n)}(4/d)^{n−1}. Let T be the maximal point, t_i ∈ (0,T] the boundary points of E = {|p| ≤ 1} (T included: |p(T)| = 1 and |p| crosses 1 outward there). If p is a critical point of d among sums with n distinct real frequencies, then with weights ν_i = C/| |p|′(t_i)| (at T: θC/|p|′(T), θ = 1 − |E|/T):
+ (E1) Σ_iν_i \bar p(t_i) f(t_i) = \bar p(0) f(0) for all f ∈ H_Λ, so Σν_i = M² and p/M is the reproducing kernel at 0 of H_Λ in L²(ν);
+ (E2) c_j Σ_iν_i t_i \bar p(t_i)e^{iλ_jt_i} ∈ ℝ for every j; equivalently A(s) = ∫t p(t+s)\bar p(t)dν(t) satisfies A(−s) = \bar{A(s)} for all real s.
+ Put Q_ij = ν_i\bar p(t_i)c_je^{iλ_jt_i}. Then Σ_jIm Q_ij = 0, Σ_it_iIm Q_ij = 0, Σ_jλ_jIm Q_ij = +C at left ends of the components of E, −C at right ends, −θC at T, Σ_iQ_ij = \bar p(0)c_j. For n = 2 there is no critical point.
+10. *L² version, operator form.* On H_Λ with the norm of L²(0,δ) let D = −i d/dx, k_a the kernel at a. D has the spectrum Λ (real, simple), Im D = ½(k_0⊗k_0 − k_δ⊗k_δ), k_x = e^{−ixD*}k_0, ∫_0^δ k_x⊗k_x dx = Id. (X-int) says ‖e^{isD*}k_0‖² ≤ δ^{−1}Σ_{k<n}(2k+1)P_k(1+2s/δ)². The case s = 0, K(0,0) ≤ n²/δ, is already of interest. The Gram matrix (e^{iδ(λ_j−λ_k)} − 1)/(i(λ_j − λ_k)) is the Pick matrix of the boundary interpolation problem b(λ_j) = e^{iδλ_j}, angular derivative δ; its extremal solutions are Blaschke products of degree n (for coinciding frequencies: the diagonal Padé approximants of e^{iδξ}), and K(0,0) is the sum of the imaginary parts of the zeros of such a Blaschke product, averaged over the free unimodular parameter.
+11. *Determinantal form.* K_{Λ,E}(x,x) = n∫_{E^{n−1}}|det(e^{iλ_jt_k})|²_{t_n=x}/∫_{E^n}|det(e^{iλ_jt_k})|², and |det(e^{iλ_jt_k})|² = c_Λ Δ(t)²|φ_Λ(t)|², φ_Λ(t) = ∫_{U(n)}exp(i tr ΛU diag(t)U*)dU. So (X-int) says: the mean of |φ_Λ|² over the Vandermonde-weighted configurations with one point at x is at most its mean over the configurations in E. The ratio K_Λ(x,x)/K_0(x,x) is *not* a positive definite function of Λ (n = 2, checked numerically; the negative part is small).

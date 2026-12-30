@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+MAIN READY (PARTIAL result for N129, measurable sets), 04:47 PM PT, 29 December 2026
+constructor_A.md is final and will not be edited unless asked.
+Claims (real frequencies, measurable E in I, n-term sums p):
+Theorem A: for every eta > 0 there is delta_0 > 0 such that for all n >= 2 and 0 < |E| <= delta_0|I|: sup_I|p| <= ((4+eta)|I|/|E|)^(n-1) sup_E|p|.
+Theorem A' (equivalent level set form): |{t in I : |p| <= e^(-L(n-1)) sup_I|p|}| <= (4+eta)e^(-L)|I| for L >= L_0(eta), all n >= 2.
+Theorem B: for fixed n and |E| = delta|I|, delta -> 0, the best constant is asymptotically (1/2)(4/delta)^(n-1), the value for polynomials of degree n-1.
+Tools: Nazarov 1993 (Thm 1.5), Halasz 1983 (Thm 1), Langer's zero count, Remez. Not used: the exact interval theorem, turan-sharp-constant.
+Not claimed: ratios |E|/|I| that are not small, the exact L2 form (X), N234, complex frequencies, values of delta_0.
+New as far as we can tell (web search of 29 December 2026).
+For the blind reconstruction: blind_statements_A.md (statements only).
+md5 of constructor_A.md:      93b863017dfc0849b373cdb651638b1a
+md5 of blind_statements_A.md: 1d283fd074caaa5a1370e1120570fab7

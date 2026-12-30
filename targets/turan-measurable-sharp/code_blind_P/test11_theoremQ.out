@@ -1,0 +1,5 @@
+(a) max |omega-measure - (2/pi)arctan r| = 2.278305028413641e-06
+(b) max of X - F(kappa) = -0.001150379033629052
+(c) max of P(K,v1)-P(K,0) = -0.0004817276649016211
+(d) max eta+2P(c0) = 1.376742687776881 ; max eta+2 sqrt(8k/(pi e)), k=3min(z,s)/(2+z): 1.3756550991443153 ; log 4 = 1.3862943611198906
+(e) min over 12000 random (E,t0,h,x) of int log|f/f(t0)| dmu - log(|E|/4) = 0.050090423141068374

@@ -1,0 +1,10 @@
+4G/pi - log pi = 0.0215137302738749464101104745206
+delta 0.9  D = 0.100246333427446  D - target = 0.078733  (D-target)/delta^2 = 0.097201
+delta 0.5  D = 0.0451111787550969  D - target = 0.023597  (D-target)/delta^2 = 0.09439
+delta 0.1  D = 0.0224466883887619  D - target = 0.00093296  (D-target)/delta^2 = 0.093296
+delta 0.01  D = 0.0215230554680854  D - target = 9.3252e-6  (D-target)/delta^2 = 0.093252
+delta 0.001  D = 0.0215138235253788  D - target = 9.3252e-8  (D-target)/delta^2 = 0.093252
+delta 0.0001  D = 0.0215137312063899  D - target = 9.3251e-10  (D-target)/delta^2 = 0.093251
+delta 1.0e-6  D = 0.0215137302739682  D - target = 9.3251e-14  (D-target)/delta^2 = 0.093251
+midpoint rule, delta 0.1 : 0.02244599420874982
+midpoint rule, delta 0.01 : 0.021522342687872786
