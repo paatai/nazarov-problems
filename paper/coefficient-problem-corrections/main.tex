@@ -1,0 +1,450 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The method of successive corrections in the coefficient problem},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{maincor}[theorem]{Corollary}
+\newtheorem{mainprop}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\vc}{vc}
+
+\begin{document}
+
+\title[Successive corrections in the coefficient problem]{The method of successive corrections\\ in the coefficient problem}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.0, 30 December 2026}
+
+\subjclass[2020]{Primary 46B20, 91A05; Secondary 42C15, 46B07, 52A21, 52C17}
+\keywords{coefficient problem, large spaces, dual condition, plank problem, balancing game, combinatorial dimension}
+
+\begin{abstract}
+Let $V$ be a compact convex symmetric subset of the Euclidean unit ball of $\R^m$. Let $d(V)$ be the largest $c$ such that for every unit vector $b$ with entries $b_j\ge0$ some $v\in V$ has $\sum_jb_j|v_j|\ge c$, and let $L(V)$ be the least $\lambda$ such that for every unit vector $a$ with $a_j\ge0$ some $v\in\lambda V$ has $|v_j|\ge a_j$ for all $j$. A conjecture of Nazarov on the coefficient problem in Banach spaces, which he expects to be false, is equivalent to the question whether $L(V)$ is bounded by a function of $d(V)$ alone. We do not answer this question. We study the method of successive corrections: a vector is changed step by step, the size of each change is prescribed up to a relative error $\eta$, and one chooses its sign. We describe the method by a game and show that its cost is between $c(\eta)(\ln m)^{\eta^2/24}$ and $C(\ln(em))^{15\eta^2}$. The upper bound gives $L(V)\le C(\ln(em))^{30\eps}$ if $d(V)\ge1-\eps$, and a version for all real and complex Banach spaces and infinite systems. By the lower bound the method alone cannot give a bound that does not depend on $m$. We also show three facts that do not use the game. If $d(V)\ge c$, then all coordinates can be reached with $\log^*(m)+1$ vectors in place of one. If $d(V)$ is close to $1$, then most sign vectors on every set of coordinates are close to a fixed multiple of $V$. The number $d$ is supermultiplicative under a composition of bodies; so a composition under which also $L$ is multiplicative would give a positive answer to the question.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{ss:question}
+Let $X$ be a Banach space over $\K=\R$ or $\K=\C$, and let $x_j\in X^*$ ($j\in J$, $J$ finite or countable) satisfy
+\begin{equation}\label{eq:bessel}
+\sum_{j\in J}|x_j(f)|^2\le\|f\|^2\qquad(f\in X).
+\end{equation}
+In Nazarov's paper \cite{Na} $X$ is a space of functions, $x_j(f)=(f,\psi_j)$, and $\{\psi_j\}$ is an orthonormal system. The space $X$ is \emph{large} if for all $a_j>0$ with $\sum_ja_j^2=1$ there is $F\in X$ with $|x_j(F)|\ge a_j$ for all $j$. A large space satisfies the \emph{dual condition}: there is $c>0$ such that
+\begin{equation}\label{eq:dual}
+\sup_{\|f\|\le1}\sum_jb_j|x_j(f)|\ \ge\ c\,\Bigl(\sum_jb_j^2\Bigr)^{1/2}\qquad\text{for all }b_j\ge0\text{ with }\sum_jb_j^2<\infty .
+\end{equation}
+Nazarov states the conjecture that \eqref{eq:dual} implies that $X$ is large, and he writes that ``a lot of people now (me among them) believe that it is false'' \cite[Part~1]{Na}.
+
+The conjecture is equivalent to a question on convex bodies. Let $V\subset\R^m$ be a compact convex symmetric subset of the Euclidean unit ball. We write $|\cdot|$ for the Euclidean norm and put
+\[
+d(V)=\min_b\max_{v\in V}\sum_jb_j|v_j|,\qquad L(V)=\max_a\min\{\lambda\ge0:\ \text{some }v\in\lambda V\text{ has }|v_j|\ge a_j\text{ for all }j\},
+\]
+where $a$ and $b$ run through the unit vectors with nonnegative entries. By \cite[Theorem~2]{RED} the conjecture is true for all real Banach spaces if and only if
+\begin{equation}\label{eq:Q}
+\text{there is a function }\phi\text{ with }L(V)\le\phi(d(V))\text{ for all }m\text{ and all }V\text{ with }d(V)>0 .\tag{Q}
+\end{equation}
+Always $L(V)\ge1/d(V)$. The best general upper bound that we know is $L(V)\le Cd(V)^{-6}\ln(em)$ \cite[Corollary~4]{MM}. If $d(V)\ge1-\eps$ with a small $\eps$, then $L(V)\le C(\ln(em))^{C\eps}$ \cite[Theorem~8]{RED}; before, the exponent $C\sqrt\eps$ was known \cite[Theorem~8]{CPB}. All these bounds tend to infinity with $m$. Whether \eqref{eq:Q} holds is open, also if one considers only bodies with $d(V)\ge1-\eps$ for a fixed small $\eps>0$.
+
+\subsection{The correction game}\label{ss:game}
+The proofs for $d(V)$ close to $1$ use only the following consequence of the hypothesis: for every $b$ with $b_j\ge0$ there is $v\in|b|V$ whose moduli $|v_j|$ are close to $b_j$. The signs of the $v_j$ are not known. One adds $v$ or $-v$ to the current vector and repeats this. We describe all procedures of this kind by a game.
+
+Let $\mu$ be a measure on a finite or countable set $J$ with $\mu(J)\le1$ and $\mu\{j\}>0$ for all $j$. In this paper $\|\cdot\|$, applied to functions on $J$, is the norm of $L_2(\mu)$. Let $0<\eta\le\frac12$. The state of the game is a function $\xi:J\to\K$. \emph{One move:} the solver names a bounded function $\beta:J\to[0,\infty)$ and pays $\|\beta\|$; the opponent, who knows $\xi$ and $\beta$, names $u:J\to\K$ with
+\begin{equation}\label{eq:answer}
+\bigl\||u|-\beta\bigr\|\le\eta\|\beta\| ;
+\end{equation}
+then the solver replaces $\xi$ by $\xi+u$ or by $\xi-u$, as he likes. He wins as soon as $|\xi_j|\ge1$ for all $j$.
+
+\begin{theorem}\label{t:game}
+Let $J=\{1,\dots,m\}$ and $\xi=0$ at the start.
+
+\textup{(a)} Let $0<\eta\le2^{-25}$ and $\mu\{j\}\ge\frac1{2m}$ for all $j$. The solver can win with a total cost of at most $80(\ln(em))^{15\eta^2}$ against every opponent.
+
+\textup{(b)} Let $0<\eta\le\frac12$, $\mu\{j\}=\frac1m$ and $\K=\R$. There is $c(\eta)>0$, which does not depend on $m$, such that for every strategy of the solver there is an opponent against whom the solver does not win with a total cost below $c(\eta)(\ln m)^{\eta^2/24}$.
+\end{theorem}
+\begin{maincor}\label{c:bodies}
+If $V\subset\R^m$ is as above and $d(V)\ge1-\eps$, $0<\eps\le2^{-51}$, then $L(V)\le120\,(\ln(em))^{30\eps}$.
+\end{maincor}
+So the exponent $C\eps$ in \cite[Theorem~8]{RED} has the right order for the method, and no refinement of the method that uses only \eqref{eq:answer} can remove the dependence on $m$. This is a statement about the method and not about $L(V)$. The opponent in the game sees the state $\xi$, but a body $V$ gives for each $b$ always the same vectors, whatever the current vector is. We do not know a body that behaves like the opponent in the proof of (b). In \cite[Proposition~9]{RED} a lower bound for a smaller class of procedures was shown, in which a coordinate is either left alone or overwritten.
+
+\subsection{All Banach spaces}\label{ss:banach}
+The strategy in Theorem~\ref{t:game}(a) also works for complex scalars and in infinite dimension.
+\begin{theorem}\label{t:banach}
+There are absolute constants $\eps_0,C>0$ with the following property. Let $X$ be a real or complex Banach space, let $x_j\in X^*$ \textup{(}$j\in J$, $J$ finite or countable\textup{)} satisfy \eqref{eq:bessel}, and let \eqref{eq:dual} hold with $c=1-\eps$, $0<\eps\le\eps_0$.
+
+\textup{(a)} If $J$ has $m$ elements, $a_j\ge0$ and $\sum_ja_j^2\le1$, then some $F\in X$ has $|x_j(F)|\ge a_j$ for all $j$ and $\|F\|\le(1+C\eps^{1/4})(\ln(em))^{33\eps}$. In particular $L(V)\le(1+C\eps^{1/4})(\ln(em))^{33\eps}$ if $d(V)\ge1-\eps$.
+
+\textup{(b)} If $0<a_j\le1$ and $\sum_ja_j^2\bigl(\ln\frac e{a_j}\bigr)^{66\eps}\le1$, then for arbitrary $z_j\in\K$ some $F\in X$ has
+\[
+|z_j+x_j(F)|\ge a_j\quad\text{for all }j\in J,\qquad\|F\|\le20 .
+\]
+\end{theorem}
+For a general constant $c$ in \eqref{eq:dual} the statement (b) is known with the exponent $\gamma>2+4\log_2\frac1c$ in place of $66\eps$, and with a bound that depends on $c$ and $\gamma$ \cite[Theorem~1]{CPB}; for $c=1-\eps$ it was known with the exponent $C\sqrt\eps$ \cite[Theorem~8]{CPB}.
+
+Part (b) also says something about Nazarov's second question, whether it is enough to check largeness on finite subsystems. Suppose that for every finite set $I\subset J$ and all $a_j\ge0$ with $\sum_{j\in I}a_j^2\le1$ some $F$ with $\|F\|\le C_0$ has $|x_j(F)|\ge a_j$ for $j\in I$. Then \eqref{eq:dual} holds with $c=1/C_0$. So for $C_0\le1/(1-\eps)$ the conclusion of (b) holds for the whole system.
+
+\subsection{Three facts that do not use the game}\label{ss:facts}
+Let $\log^*(m)$ be the number of times the logarithm has to be applied to $m$ until the result is at most $1$.
+\begin{theorem}\label{t:logstar}
+For all $c,\delta\in(0,1]$ there is a number $C(c,\delta)$ such that for all $m$, all $V$ with $d(V)\ge c$ and all $a_j\ge0$ with $\sum_ja_j^2\le1$ there are $k\le\log^*(m)+1$ and vectors $v^1\in C(c,\delta)V$, $v^i\in\delta2^{-i}V$ $(2\le i\le k)$ with
+\[
+\max_{1\le i\le k}|v^i_j|\ge a_j\qquad\text{for all }j\le m .
+\]
+\end{theorem}
+For $k=1$ this would be \eqref{eq:Q}. So to reach every coordinate is cheap. The difficulty is to add the vectors without destroying what has been reached.
+
+\begin{mainprop}\label{p:signs}
+For every $\tau\in(0,1)$ there are $\eps(\tau)>0$ and $C(\tau)<\infty$ such that for all $m$, all $V$ with $d(V)\ge1-\eps(\tau)$ and all nonempty $I\subset\{1,\dots,m\}$
+\[
+\E\,\dist\bigl(|I|^{-1/2}(e_j\one_I(j))_{j\le m},\ C(\tau)V\bigr)\ \le\ \tau ,
+\]
+where $e_1,\dots,e_m$ are independent random signs, and $\dist$ is the Euclidean distance.
+\end{mainprop}
+The hypothesis gives for $b=|I|^{-1/2}\one_I$ one pair $\pm s$ of sign vectors for which $(s_jb_j)$ is close to $V$. By the proposition most sign vectors on $I$ have this property for a fixed multiple of $V$.
+
+For compact convex symmetric sets $V_i\subset\R^{m_i}$ $(i=1,2)$ in the unit balls let $V_1\circ V_2$ be the convex hull of all matrices $(u_jw^j_k)_{j\le m_1,k\le m_2}$ with $u\in V_1$ and $w^1,\dots,w^{m_1}\in V_2$.
+\begin{mainprop}\label{p:compose}
+\textup{(a)} $V_1\circ V_2$ lies in the unit ball of $\R^{m_1m_2}$, and $d(V_1\circ V_2)\ge d(V_1)d(V_2)$.
+
+\textup{(b)} Let $V_0$ be a body, $q,\kappa,\alpha\in(0,1]$ and $A\ge1$. Suppose that for every $n\ge1$ there is a body $V^{(n)}$ in the unit ball of $\R^{m_n}$ with
+\[
+\ln(em_n)\le A^n,\qquad d(V^{(n)})\ge q^n,\qquad L(V^{(n)})\ge\bigl(\kappa L(V_0)^\alpha\bigr)^n .
+\]
+Then $L(V_0)\le(Aq^{-6}/\kappa)^{1/\alpha}$.
+\end{mainprop}
+So \eqref{eq:Q} would follow if for every $V_0$ such bodies exist with $q,\kappa,\alpha,A$ that depend only on $d(V_0)$. The composition in (a) is multiplicative for $d$ in this sense, but for $L$ we only know $L(V_1\circ V_2)\ge L(V_2)$, because the signs of $u$ are lost in the rows of the matrix.
+
+\subsection{What the results say about \texorpdfstring{\eqref{eq:Q}}{(Q)}, and credits}\label{ss:credits}
+None of the results decides \eqref{eq:Q} or one of the questions of Nazarov. They show where the difficulty lies. For $d(V)\ge1-\eps$ the best known bounds for $L(V)$ come from successive corrections, and by Theorem~\ref{t:game} this method gives the power $(\ln m)^{\theta}$ with $\theta$ of the exact order $\eps$, but not a bound independent of $m$. To prove \eqref{eq:Q} one has to use more of $V$, for example the convexity for several vectors that belong to the same $b$, or the fact that the answers of $V$ do not depend on the current vector. A counterexample has to give the answers of the opponent in Theorem~\ref{t:game}(b), or answers that are as harmful, without knowing the current vector. By Theorem~\ref{t:logstar} only the addition of the corrections is a problem.
+
+Games in which one player names a vector and the other one chooses its sign were studied by Spencer \cite{Sp}; there the sums have to stay small. We found no game with an approximate answer as in \eqref{eq:answer} in the literature. The potential functions in Section~\ref{sec:upper} continue those of \cite{RED,CPB}, which go back to Bang's proof of the plank theorem \cite{Bang}. Theorem~\ref{t:logstar} is a short consequence of a bound in \cite{MM}. Proposition~\ref{p:signs} is an application of the theorem of Mendelson and Vershynin \cite{MV} on entropy and combinatorial dimension; the theorems of Elton \cite{El} and Talagrand \cite{Ta} are of the same type. The argument for Proposition~\ref{p:compose}(b) is the usual one with tensor powers. As far as we know, Theorems~\ref{t:game}, \ref{t:banach} and~\ref{t:logstar} and Propositions~\ref{p:signs} and~\ref{p:compose} are new. Corollary~\ref{c:bodies} differs from \cite[Theorem~8]{RED} only in the numerical value of the exponent.
+
+\section{The upper bound for the game}\label{sec:upper}
+In this section $\mu$ is a measure on a finite or countable set $J$, $\mu(J)\le1$, and the values of $\xi$ and $u$ are real or complex numbers. By a \emph{move} we mean a move of the game with the given $\eta$; its \emph{cost} is $\|\beta\|$. The bounds hold for every opponent.
+
+\begin{lemma}[coarse step]\label{l:coarse}
+Let $t>0$, $0<\delta<1$ and $\mu\{|\xi|<t\}\le\rho$. One move of cost at most $2t\rho^{1/2}$ leads to a state with $\mu\{|\xi|<(1-\delta)t\}\le4\eta^2\delta^{-2}\rho$.
+\end{lemma}
+\begin{proof}
+Let $\beta=2t\one_{\{|\xi|<t\}}$ and $\zeta=|u|-\beta$, so $\|\zeta\|\le\eta\|\beta\|\le2\eta t\rho^{1/2}$. If $|\xi_j|<t$, then $|\xi_j\pm u_j|\ge|u_j|-|\xi_j|\ge t-|\zeta_j|$. If $|\xi_j|\ge t$, then $|u_j|=|\zeta_j|$ and $|\xi_j\pm u_j|\ge t-|\zeta_j|$. So the new modulus is below $(1-\delta)t$ only where $|\zeta_j|>\delta t$, that is, on a set of measure at most $\|\zeta\|^2/(\delta t)^2$.
+\end{proof}
+
+\begin{lemma}[fine step]\label{l:fine}
+Let $0<\eta\le\frac18$, $T>0$, $0<\rho\le1$ and $\mu\{|\xi|<T\}\le\rho$. Finitely many moves of total cost at most $6\eta^{-2}\rho^{1/4}T$ lead to a state with $\mu\{|\xi|<(1-3\eta^2)T\}\le\rho^{3/2}$.
+\end{lemma}
+\begin{proof}
+By scaling we may assume that $T=1$. Let $r=1/(1+2\eta^2)$, and for $t\ge0$ let
+\[
+\varphi(t)=\tfrac r2-\tfrac{t^2}2\ (0\le t\le r),\qquad\varphi(t)=\frac{(1-t)^2}{4\eta^2}\ (r\le t\le1),\qquad\varphi(t)=0\ (t\ge1),
+\]
+and $\varphi(-t)=\varphi(t)$. As $1-r=2\eta^2r$, both formulas give at $t=r$ the value $\eta^2r^2$ and the derivative $-r$. So $\varphi$ is continuously differentiable, $0\le\varphi\le\frac12$, and $\varphi''\le1/(2\eta^2)$ almost everywhere. Let $P(\xi)=\int\varphi(|\xi|)\,d\mu$ and $B=\{|\xi|<(1-\eta^2)r\}$. If $\mu(B)\le\rho^{3/2}$, we stop; this is what we want, since $(1-\eta^2)r\ge1-3\eta^2$. Otherwise we make the move with $\beta=(r-|\xi|)\one_B$. We show that for the answer $u$
+\begin{equation}\label{eq:mean}
+\tfrac12\bigl(P(\xi+u)+P(\xi-u)\bigr)\ \le\ P(\xi)-\tfrac18\|\beta\|^2 .
+\end{equation}
+
+\emph{Reduction to real numbers.} For fixed $j$ let $\psi(w)=\frac12\bigl(\varphi(|\xi_j|+w)+\varphi(|\xi_j|-w)\bigr)$, $w\ge0$. Then
+\begin{equation}\label{eq:complex}
+\tfrac12\bigl(\varphi(|\xi_j+u_j|)+\varphi(|\xi_j-u_j|)\bigr)\le\psi(|u_j|).
+\end{equation}
+For real scalars this is an equality. For complex scalars $|\xi_j\pm u_j|^2=M\pm N$ with $M=|\xi_j|^2+|u_j|^2$ and $|N|\le2|\xi_j||u_j|$. The function $G(x)=\varphi(\sqrt x)$, $x\ge0$, is continuously differentiable for $x>0$; its derivative is $-\frac12$ on $(0,r^2)$, $-(x^{-1/2}-1)/(4\eta^2)$ on $(r^2,1)$ and $0$ on $(1,\infty)$, so it is nondecreasing and $G$ is convex. Hence $G(M+N)+G(M-N)$ is largest for $|N|=2|\xi_j||u_j|$, and this value is $2\psi(|u_j|)$.
+
+\emph{The mean over the two signs.} We have $\psi''\le1/(2\eta^2)$. If $j\in B$, then $|\xi_j|\pm\beta_j\in[-r,r]$, so $\psi(\beta_j)=\varphi(|\xi_j|)-\frac12\beta_j^2$ and $\psi'(\beta_j)=-\beta_j$. If $j\notin B$, then $\beta_j=0$, $\psi(0)=\varphi(|\xi_j|)$ and $\psi'(0)=0$. With $\zeta=|u|-\beta$, Taylor's formula gives in both cases
+\[
+\psi(|u_j|)\ \le\ \varphi(|\xi_j|)-\tfrac12\beta_j^2-\beta_j\zeta_j+\tfrac1{4\eta^2}\zeta_j^2 .
+\]
+We integrate and use $\|\zeta\|\le\eta\|\beta\|$. The left side of \eqref{eq:mean} is at most $P(\xi)-(\frac12-\eta-\frac14)\|\beta\|^2$, and $\eta\le\frac18$. This proves \eqref{eq:mean}.
+
+\emph{The number of moves.} We choose the sign for which $P$ is smaller. Then each move lowers $P$ by at least $\frac18\|\beta\|^2$. At the start $P\le\frac12\rho$. So the sum of the squares of the costs is at most $4\rho$. As long as we do not stop, $\|\beta\|^2\ge(\eta^2r)^2\mu(B)\ge\frac12\eta^4\rho^{3/2}$, because $r^2\ge\frac12$. So there are at most $8\eta^{-4}\rho^{-1/2}$ moves, and by the Cauchy--Schwarz inequality the total cost is at most $(8\eta^{-4}\rho^{-1/2}\cdot4\rho)^{1/2}\le6\eta^{-2}\rho^{1/4}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:game}\textup{(a)}]
+Let $I\ge0$ be the least integer with $(\frac32)^I\ge1+\ln(2m)$. Since $1+\ln(2m)\le2\ln(em)$, we have $I\le1+\ln(2\ln(em))/\ln\frac32$. Let $t_0=2(1-3\eta^2)^{-I}$.
+
+\emph{Start.} We use Lemma~\ref{l:coarse} five times, for $i=0,\dots,4$, with $\delta_i=2^{-i-2}$, $t_{i+1}=(1-\delta_i)t_i$, $\rho_0=1$ and $\rho_{i+1}=4\eta^2\delta_i^{-2}\rho_i=64\cdot4^i\eta^2\rho_i$. As $\eta\le2^{-25}$, all $\rho_i$ are at most $1$, and the cost is $\sum_i2t_i\rho_i^{1/2}\le10t_0$. Since $\sum\delta_i\le\frac12$, we have $t_5\ge\frac12t_0$. So we reach a state with
+\[
+\mu\{|\xi|<\tfrac12t_0\}\le\rho_*:=2^{50}\eta^{10},\qquad\rho_*\le2^{-200},\qquad\eta^{-2}\rho_*^{1/4}=2^{12.5}\eta^{1/2}\le1 .
+\]
+
+\emph{Descent.} We use Lemma~\ref{l:fine} for $i=0,\dots,I-1$ with $T_i=\frac12t_0(1-3\eta^2)^i$ and $\rho_*^{(3/2)^i}$ in the place of $\rho$. The cost is at most
+\[
+\sum_i6\eta^{-2}\rho_*^{(3/2)^i/4}\,T_i\ \le\ 3t_0\,\eta^{-2}\rho_*^{1/4}\sum_i\rho_*^{((3/2)^i-1)/4}\ \le\ 6t_0 .
+\]
+At the end $\mu\{|\xi|<1\}\le\rho_*^{(3/2)^I}\le e^{-1-\ln(2m)}<\frac1{2m}$, since $\frac12t_0(1-3\eta^2)^I=1$. All atoms of $\mu$ are at least $\frac1{2m}$, so $|\xi_j|\ge1$ for all $j$.
+
+\emph{The cost.} The total cost is at most $16t_0$. As $(1-s)^{-1}\le e^{2s}$ for $0\le s\le\frac12$ and $6/\ln\frac32<15$, we have $t_0\le2e^{6\eta^2I}\le2e^{6\eta^2}(2\ln(em))^{15\eta^2}\le5(\ln(em))^{15\eta^2}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:bodies}]
+Let $a$ be a unit vector with $a_j\ge0$, $\bar a_j=((a_j^2+\frac1m)/2)^{1/2}$ and $\mu\{j\}=\bar a_j^2$. So $\mu(J)=1$, $\mu\{j\}\ge\frac1{2m}$ and $a_j\le\sqrt2\bar a_j$. Let $\eta=(2\eps)^{1/2}\le2^{-25}$. We play the game with the following opponent. If $\beta\ne0$ is named, let $b_j=\bar a_j\beta_j$, so that $|b|=\|\beta\|$, and choose $v\in|b|V$ with $\sum_jb_j|v_j|\ge(1-\eps)|b|^2$. Since $|v|\le|b|$, we have $\sum_j(|v_j|-b_j)^2\le2|b|^2-2(1-\eps)|b|^2=\eta^2|b|^2$. So $u_j=v_j/\bar a_j$ is an admissible answer. The vector $(\bar a_j\xi_j)_j$ is changed by $\pm v$ with $v\in\|\beta\|V$. By Theorem~\ref{t:game}(a) we reach $\xi$ with $|\xi_j|\ge1$ for all $j$ and $(\bar a_j\xi_j)_j\in80(\ln(em))^{30\eps}V$. Multiplication by $\sqrt2$ gives $|v_j|\ge a_j$ for all $j$.
+\end{proof}
+
+\section{The lower bound for the game}\label{sec:lower}
+We prove Theorem~\ref{t:game}(b). Now $J=\{1,\dots,m\}$, all scalars are real, and $\|x\|^2=\frac1m\sum_jx_j^2$. The \emph{mass} of a set of indices is its cardinality divided by $m$. We write $x$ for the state, $b=\|\beta\|$ for the cost of a move, and $w_j=|u_j|$. The idea: the opponent keeps small masses of indices below levels $t_0<t_1<\dots<t_K$. The mass below $t_k$ is about the square of the mass below $t_{k+1}$. When the solver lifts indices from below $t_k$, the opponent moves a small part of the indices that are a little above $t_k$ down. This costs him only a part of the error that he is allowed to make.
+
+\subsection{Parameters}\label{ss:param}
+Let $\lambda=\eta^2/30\le\frac1{120}$ and $c_4=\eta^4/9000$. For an integer $K\ge1$ let
+\[
+t_k=\tfrac12(1+\lambda)^k\ (0\le k\le K),\quad S=\tfrac13t_K,\quad\kappa=\frac{c_4}{S^2},\quad\rho_K=\tfrac12,\quad\rho_k=\kappa\rho_{k+1}^2\ (0\le k<K).
+\]
+We choose $K$ in Section~\ref{ss:K} such that, for large $m$, $S\ge1$ and
+\begin{equation}\label{eq:rho0}
+\rho_0\ge m^{-1/3},\qquad\frac{m^{1/3}}{36S^2}\ge100,\qquad\frac{DS}{\sqrt m}\le\frac{\rho_0}4,\qquad D:=(72\ln(4K+4))^{1/2}.
+\end{equation}
+Then $\kappa\le c_4$, $\rho_k\le\frac1{32}\rho_{k+1}$ and $\sum_{i<k}\rho_i\le\frac1{31}\rho_k$. Let
+\[
+f_k(t)=\max(0,1-t^2/t_k^2),\qquad n_k(x)=\frac1m\sum_jf_k(x_j).
+\]
+So $n_k(x)$ is at most the mass of $\{|x_j|<t_k\}$, and $n_k(0)=1$.
+
+\begin{lemma}\label{l:claim}
+The opponent can play such that $n_0(x)\ge\rho_0$ as long as the total cost is at most $S$.
+\end{lemma}
+Then some $|x_j|<t_0=\frac12$, and the solver has not won. So a strategy that wins against this opponent has a cost greater than $S$.
+
+\subsection{The effect of one move}\label{ss:effect}
+The opponent first chooses the moduli $w_j\ge0$ with $\|w-\beta\|\le\eta b$, and then signs $\sigma_j$; $u_j=\sigma_jw_j$. We have $\|w\|^2\le(1+\eta)^2b^2\le\frac94b^2$. Let
+\[
+g_k(y,w)=\tfrac12\bigl(f_k(y+w)+f_k(y-w)\bigr),\qquad N_k=\frac1m\sum_jg_k(x_j,w_j)=\tfrac12\bigl(n_k(x+u)+n_k(x-u)\bigr).
+\]
+$N_k$ does not depend on the signs $\sigma_j$. Since $f_k(y)\ge1-y^2/t_k^2$ with equality for $|y|\le t_k$, and $f_k\ge0$, we have $g_k(y,w)\ge f_k(y)-w^2/t_k^2$ for all $y$ and $w$. Hence
+\begin{equation}\label{eq:loss}
+N_k\ \ge\ n_k(x)-\tfrac94\,b^2/t_k^2 .
+\end{equation}
+
+\emph{Choice of the signs.} There are signs such that $n_k(x+u)$ and $n_k(x-u)$ are at least $N_k-Db/\sqrt m$ for all $k\le K$. Indeed $n_k(x\pm u)-N_k=\pm\frac1{2m}\sum_j\sigma_j\Delta_{jk}$ with $\Delta_{jk}=f_k(x_j+w_j)-f_k(x_j-w_j)$ and $|\Delta_{jk}|\le4w_j/t_k\le8w_j$, so $\sum_j\Delta_{jk}^2\le144mb^2$. For random signs Hoeffding's inequality gives $\mathbb P(|\sum_j\sigma_j\Delta_{jk}|\ge s)\le2\exp(-s^2/(288mb^2))$. For $s^2=288mb^2\ln(4K+4)$ the sum of these bounds over the $K+1$ values of $k$ is at most $\frac12$, and $s/(2m)=Db/\sqrt m$. So whatever sign the solver takes, afterwards
+\begin{equation}\label{eq:signs}
+n_k\ \ge\ N_k-Db/\sqrt m\qquad(0\le k\le K).
+\end{equation}
+
+\subsection{Low and active levels}\label{ss:levels}
+Let a move with cost $b>0$ be given, and let $k<K$. We call $k$ \emph{low} if $b^2>\frac\lambda4\rho_{k+1}t_k^2$. As $\rho_{k+1}t_k^2$ increases with $k$, the low levels are $k=0,\dots,k_0-1$ for some $k_0$. Let $b_k^*=\rho_kt_k^2/(3S)$, which also increases with $k$. A level $k\ge k_0$ is \emph{active} if $b>b_k^*$. Only $k_0$ and $k_0+1$ can be active: for $k\ge k_0+2$
+\[
+b\ \le\ \tfrac12\sqrt{\lambda\rho_{k_0+1}}\;t_{k_0}=\tfrac12\sqrt{\lambda c_4}\,S^{-1}\rho_{k_0+2}\,t_{k_0}\ \le\ \frac{\rho_{k_0+2}\,t_{k_0+2}^2}{3S}=b_{k_0+2}^*\le b_k^* ,
+\]
+because $\frac12\sqrt{\lambda c_4}\le\frac16\le\frac13t_{k_0+2}$.
+
+\subsection{The moduli}\label{ss:moduli}
+Suppose that $n_k(x)\ge\rho_k$ for all $k\le K$. The opponent puts $w_j=\beta_j$ outside of the following disjoint sets.
+
+\emph{(a) Low levels.} For $k=0,1,\dots,k_0-1$, in this order, let $H_k$ be a set of $\lceil5\rho_km\rceil\le6\rho_km$ indices with
+\[
+|x_j|<t_{k+1},\qquad\beta_j^2\le4b^2/\rho_{k+1},\qquad j\notin H_0\cup\dots\cup H_{k-1};
+\]
+on $H_k$ let $w_j=|x_j|$. Such indices exist: $\{|x_j|<t_{k+1}\}$ has mass at least $n_{k+1}(x)\ge\rho_{k+1}$, less than $\frac14\rho_{k+1}$ is lost by the second condition and at most $6\sum_{i<k}\rho_i\le\frac14\rho_{k+1}$ by the third, and $\frac12\rho_{k+1}\ge6\rho_k$. \emph{Effect:} one of the numbers $x_j\pm w_j$ is $0$, so $g_k(x_j,w_j)\ge\frac12$ on $H_k$ and
+\begin{equation}\label{eq:lowgain}
+N_k\ge\tfrac52\rho_k\qquad(k<k_0).
+\end{equation}
+\emph{Price:} since $k$ is low, $t_{k+1}^2=(1+\lambda)^2t_k^2\le5b^2/(\lambda\rho_{k+1})$. So
+\[
+\frac1m\sum_{j\in H_k}(w_j-\beta_j)^2\le6\rho_k\max\Bigl(t_{k+1}^2,\frac{4b^2}{\rho_{k+1}}\Bigr)\le\frac{30\rho_kb^2}{\lambda\rho_{k+1}}=\frac{30\kappa\rho_{k+1}b^2}\lambda ,
+\]
+and the sum over $k<k_0$ is at most $30c_4b^2/\lambda=\frac1{10}\eta^2b^2$.
+
+\emph{(b) Active levels.} Let $k\in\{k_0,k_0+1\}$ be active. If $n_k(x)\ge2\rho_k+\frac94b^2/t_k^2$, nothing is done for $k$. Let
+\begin{equation}\label{eq:need}
+n_k(x)<2\rho_k+\tfrac94b^2/t_k^2 .
+\end{equation}
+Since $k$ is not low, $b^2\le\frac\lambda4\rho_{k+1}t_k^2$. Let $Q_k$ be a set of $\lceil3b^2m/(\lambda t_k^2)\rceil$ indices with
+\[
+|x_j|<t_{k+1},\qquad f_k(x_j)\le\lambda,\qquad\beta_j\le4\lambda t_k ,
+\]
+outside of all $H_i$, and outside of $Q_{k_0}$ if $k=k_0+1$; on $Q_k$ let $w_j=2\lambda t_k$. As $b>b_k^*$, we have $b^2m/t_k^2\ge\rho_k^2t_k^2m/(9S^2)\ge m^{1/3}/(36S^2)\ge100$ by \eqref{eq:rho0}. So the mass of $Q_k$ is at most $1.01\cdot3b^2/(\lambda t_k^2)\le\rho_{k+1}$.
+
+\emph{Existence.} By \eqref{eq:need} $n_k(x)<2\rho_k+\frac9{16}\lambda\rho_{k+1}\le\frac18\rho_{k+1}\le\frac18n_{k+1}(x)$. We have $0\le f_{k+1}-f_k\le1-(1+\lambda)^{-2}\le2\lambda$, and both functions vanish for $|t|\ge t_{k+1}$. So $\{|x_j|<t_{k+1}\}$ has mass at least $(n_{k+1}(x)-n_k(x))/(2\lambda)\ge\frac{7}{16\lambda}n_{k+1}(x)$. The set $\{f_k(x_j)>\lambda\}$ has mass at most $n_k(x)/\lambda\le\frac1{8\lambda}n_{k+1}(x)$. Hence the first two conditions hold on a set of mass at least $\frac5{16\lambda}\rho_{k+1}$. We remove $\{\beta_j>4\lambda t_k\}$, the sets $H_i$ and, if $k=k_0+1$, the set $Q_{k_0}$. Their masses are at most $b^2/(16\lambda^2t_k^2)\le\frac1{64\lambda}\rho_{k+1}$, $6\sum_{i<k_0}\rho_i\le\frac1{64\lambda}\rho_{k+1}$ and $\rho_{k_0+1}=\rho_k\le\frac1{64\lambda}\rho_{k+1}$. At least $\frac{17}{64\lambda}\rho_{k+1}\ge\rho_{k+1}$ is left.
+
+\emph{Effect.} We claim $g_k(x_j,2\lambda t_k)\ge f_k(x_j)+\frac34\lambda$ on $Q_k$. Let $y=|x_j|/t_k$, so $(1-\lambda)^{1/2}\le y<1+\lambda$. If $y\ge1$, then $f_k(x_j)=0$, $0\le y-2\lambda<1-\lambda$, and $g_k\ge\frac12(1-(1-\lambda)^2)\ge\frac34\lambda$. If $y<1$, then $y\ge1-\lambda$ and $y+2\lambda>1$, so
+\[
+g_k-f_k(x_j)=\tfrac12\bigl(1-(y-2\lambda)^2\bigr)-(1-y^2)=\tfrac12\bigl(y^2-1+4\lambda y-4\lambda^2\bigr)\ge\tfrac12(3\lambda-8\lambda^2)\ge\tfrac34\lambda .
+\]
+For $j\notin Q_k$ we use $g_k\ge f_k-w_j^2/t_k^2$ as in \eqref{eq:loss}. Since $Q_k$ has at least $3b^2m/(\lambda t_k^2)$ elements,
+\begin{equation}\label{eq:activegain}
+N_k\ \ge\ n_k(x)-\tfrac94\,b^2/t_k^2+\tfrac34\lambda\cdot\frac{3b^2}{\lambda t_k^2}\ =\ n_k(x).
+\end{equation}
+
+\emph{Price.} On $Q_k$ we have $0\le\beta_j\le4\lambda t_k$, so $|w_j-\beta_j|\le2\lambda t_k$ and $\frac1m\sum_{Q_k}(w_j-\beta_j)^2\le1.01\cdot12\lambda b^2\le0.41\,\eta^2b^2$.
+
+Together $\|w-\beta\|^2\le(0.1+0.82)\eta^2b^2\le\eta^2b^2$. So the answer is admissible.
+
+\subsection{Proof of Lemma~\ref{l:claim}}\label{ss:invariant}
+Let $b_1,b_2,\dots$ be the costs of the moves up to a certain time, $\sum_ib_i\le S$. We show that at this time
+\begin{align}
+n_k(x)&\ge2\rho_k-\frac9{4t_k^2}\sum\{b_i^2:b_i\le b_k^*\}-\frac D{\sqrt m}\sum_ib_i\qquad(0\le k<K),\label{eq:inv}\\
+n_K(x)&\ge1-\frac9{4t_K^2}\sum_ib_i^2-\frac D{\sqrt m}\sum_ib_i .\label{eq:invK}
+\end{align}
+These inequalities imply $n_k(x)\ge\rho_k$ for all $k\le K$. For $k<K$ we have $\sum\{b_i^2:b_i\le b_k^*\}\le b_k^*S=\frac13\rho_kt_k^2$, so $n_k\ge(2-\frac34-\frac14)\rho_k$ by \eqref{eq:rho0}. For $k=K$ we have $\sum b_i^2\le S^2=\frac19t_K^2$ and $n_K\ge1-\frac14-\frac14=\rho_K$.
+
+At the start \eqref{eq:inv} and \eqref{eq:invK} hold, because $n_k(0)=1\ge2\rho_k$. Suppose that they hold before a move with cost $b$. Then $n_k(x)\ge\rho_k$ for all $k$, and the opponent answers as described. For $k=K$ use \eqref{eq:loss} and \eqref{eq:signs}. If $k<K$ is low, use \eqref{eq:lowgain}. If $k$ is not low and $b\le b_k^*$, use \eqref{eq:loss}; the loss appears in the first sum of \eqref{eq:inv}. If $k$ is active, then $N_k\ge2\rho_k$ or $N_k\ge n_k(x)$, by \eqref{eq:loss} or by \eqref{eq:activegain}. In all cases the term $-Db/\sqrt m$ in \eqref{eq:signs} appears in the last sum. So the inequalities hold after the move. For $k=0$ we get the lemma.\hfill$\square$
+
+\subsection{The choice of \texorpdfstring{$K$}{K} and the end of the proof}\label{ss:K}
+Let $A=\ln(2/c_4)$, and let $K$ be the largest integer with $2^K(A+2\lambda K)\le\frac13\ln m$; it exists for large $m$. From $\kappa\rho_k=(\kappa\rho_{k+1})^2$ we get $\kappa\rho_0=(\kappa/2)^{2^K}$. As $\ln(2/\kappa)=A+2\ln S\le A+2\lambda K$,
+\[
+\rho_0\ \ge\ (\kappa/2)^{2^K}\ \ge\ \exp\bigl(-2^K(A+2\lambda K)\bigr)\ \ge\ m^{-1/3}.
+\]
+If $m\to\infty$, then $K\to\infty$ and $K\le\log_2\ln m$, while $S\le2^K$ and $D$ are at most powers of $\ln m$. So $S\ge1$ and \eqref{eq:rho0} hold for $m\ge m_0(\eta)$. Since $K$ is maximal, $2^{K+1}(A+2\lambda(K+1))>\frac13\ln m$. With $\vartheta=\log_2(1+\lambda)$ we obtain
+\[
+S=\tfrac16(2^K)^\vartheta\ \ge\ \tfrac16(\ln m)^\vartheta\bigl(6A+12\lambda(1+\log_2\ln m)\bigr)^{-\vartheta},\qquad\vartheta\ge\frac{\lambda(1-\lambda/2)}{\ln2}\ge\frac{\eta^2}{21}.
+\]
+The right side is at least $c_1(\eta)(\ln m)^{\eta^2/24}$ for $m\ge m_0(\eta)$. By Lemma~\ref{l:claim} the solver does not win with a cost of at most $S$. Let $m<m_0(\eta)$. A win needs $\|x\|\ge1$, and $\|x\|\le(1+\eta)\sum b_i$; so the cost is at least $\frac23$. Hence $c(\eta)=\min\bigl(c_1(\eta),\frac23(1+\ln m_0(\eta))^{-1}\bigr)$ has the required property. This proves Theorem~\ref{t:game}(b).\hfill$\square$
+
+\begin{remark}\label{r:exponent}
+With a more careful choice of the constants the same proof gives a somewhat larger exponent. We made no attempt to find the best one; for $\eta\le2^{-25}$ it is at most $15\eta^2$ by Theorem~\ref{t:game}(a). The number of moves plays no role in the proof.
+\end{remark}
+
+\section{All Banach spaces}\label{sec:banach}
+We prove Theorem~\ref{t:banach}. Let $\eta=2\sqrt\eps$, $\sigma=3\eta^2=12\eps$ and $\tau=\eta^{1/2}$. We assume that $\eps_0$ is so small that all conditions of the form ``$\eta$ is small'' below hold; there are finitely many of them, and none depends on $m$, $X$, $a_j$ or $z_j$. $C$ denotes absolute constants.
+
+\emph{The answers.} Let $b_j\ge0$, $|b|^2=\sum_jb_j^2<\infty$. By \eqref{eq:dual} with $c=1-\eps$ there is $f\in X$ with $\|f\|\le|b|$ and $\sum_jb_j|x_j(f)|\ge(1-2\eps)|b|^2$. By \eqref{eq:bessel}
+\begin{equation}\label{eq:answerX}
+\sum_j\bigl(|x_j(f)|-b_j\bigr)^2\le2|b|^2-2(1-2\eps)|b|^2=\eta^2|b|^2 .
+\end{equation}
+Let $A_j>0$ with $\sum_jA_j^2\le1$, and let $\mu\{j\}=A_j^2$. If a bounded function $\beta\ge0$ is named, we apply this to $b_j=A_j\beta_j$; then $|b|=\|\beta\|$, and $u_j=x_j(f)/A_j$ is an admissible answer. If $\xi_j=(w_j+x_j(F))/A_j$ is the state for some $F\in X$, then the two states $\xi\pm u$ belong to $F\pm f$. So all lemmas of Section~\ref{sec:upper} can be used, and a sequence of moves with total cost $\Lambda$ changes $F$ by an element of norm at most $\Lambda$.
+
+\emph{Descent.} Suppose that a state satisfies $\mu\{|\xi|<T_0\}\le\rho_0$ with $\rho_0\le2^{-16}$. Let $T_i=T_0(1-\sigma)^i$ and $\rho_i=\rho_0^{(3/2)^i}$. Lemma~\ref{l:fine} gives successively states with $\mu\{|\xi|<T_i\}\le\rho_i$, and the cost of the step from $i$ to $i+1$ is at most $6\eta^{-2}\rho_i^{1/4}T_i$. Since $\rho_{i+1}^{1/4}\le\rho_0^{1/8}\rho_i^{1/4}\le\frac14\rho_i^{1/4}$, the cost of all steps from $i$ on is at most
+\begin{equation}\label{eq:tail}
+12\,\eta^{-2}\rho_i^{1/4}\,T_i .
+\end{equation}
+Moreover $\rho_i\le\rho_0e^{-q}$ if $(\frac32)^i\ge1+q$, because $\rho_0\le e^{-1}$. We also use $(1-\sigma)^{-1}\le e^{1.1\sigma}$ and $1.1\cdot12/\ln\frac32<33$.
+
+\begin{proof}[Proof of Theorem~\ref{t:banach}\textup{(a)}]
+Let $A_j=((1-\tau)a_j^2+\tau/m)^{1/2}$. Then $\sum_jA_j^2\le1$, $\mu\{j\}\ge\tau/m$ and $a_j\le(1-\tau)^{-1/2}A_j\le(1+\tau)A_j$. Let $i_0\ge0$ be the least integer with $(\frac32)^{i_0}\ge\ln(em)$, and $\Lambda=(1-\sigma)^{-i_0}$. We start with $F=0$ and $w=0$.
+
+\emph{Start.} The move with $\beta_j=\Lambda(1+\tau)$ for all $j$ gives $|\xi_j|\ge\Lambda(1+\tau)-|\zeta_j|$, $\zeta=|u|-\beta$. For $i=1,\dots,11$ let $S_i$ be the set of all $j$ with $|\xi_j|<\Lambda(1+\tau-\frac{i\tau}{12})$ at this moment, and make the move with $\beta_j=\Lambda(1+\tau)+|\xi_j|\le3\Lambda$ on $S_i$ and $\beta_j=0$ elsewhere. After it $|\xi_j|\ge\Lambda(1+\tau)-|\zeta_j|$ on $S_i$, and the other $|\xi_j|$ have changed by at most $|\zeta_j|$. Let $S_{12}$ be defined in the same way after the last move; so $S_{12}=\{|\xi_j|<\Lambda\}$. An index belongs to $S_{i+1}$ only if $|\zeta_j|>\Lambda\tau/12$ in the last move, and the same is true for $S_1$. With $\kappa=36\eta/\tau=36\eta^{1/2}$ we get
+\[
+\mu(S_1)\le\Bigl(\frac{12\cdot2\eta}\tau\Bigr)^2\le\kappa^2,\qquad\mu(S_{i+1})\le\Bigl(\frac{12\cdot3\eta}\tau\Bigr)^2\mu(S_i)=\kappa^2\mu(S_i).
+\]
+So $\mu\{|\xi|<\Lambda\}\le\rho_0:=\kappa^{24}$, and the cost is at most $\Lambda(1+\tau)+3\Lambda\sum_{i\ge1}\kappa^i\le\Lambda(1+C\eta^{1/2})$.
+
+\emph{Descent} with $T_0=\Lambda$ and $i_0$ steps. By \eqref{eq:tail} the cost is at most $12\eta^{-2}\kappa^6\Lambda=C\eta\Lambda$. As $(\frac32)^{i_0}\ge1+\ln m$, we have $\rho_{i_0}\le\rho_0/m<\tau/m\le\mu\{j\}$ for all $j$. So at the end $|\xi_j|\ge T_{i_0}=1$, that is, $|x_j(F)|\ge A_j$ for all $j$, with $\|F\|\le(1+C\eta^{1/2})\Lambda$. We multiply $F$ by $1+\tau$. Since $i_0\le1+\ln\ln(em)/\ln\frac32$, we have $\Lambda\le e^{1.1\sigma i_0}\le(1+C\eps)(\ln(em))^{33\eps}$. For $V\subset\R^m$ take $X=\operatorname{span}V$ with the unit ball $V$, and the coordinates as $x_j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:banach}\textup{(b)}]
+\emph{Step 1.} Let $0<A_j\le1$, $\sum_jA_j^2\le1$ and $w_j\in\K$. We show that some $F\in X$ with $\|F\|\le10$ has
+\begin{equation}\label{eq:step1}
+|w_j+x_j(F)|\ \ge\ \tfrac12A_j\Bigl(\ln\frac e{A_j}\Bigr)^{-33\eps}\qquad\text{for all }j\in J .
+\end{equation}
+We start with $F=0$, i.e.\ with the state $\xi_j=w_j/A_j$. For $i=1,\dots,12$ let $S_i=\{|\xi_j|<4-\frac{i-1}6\}$ at this moment, and make the move with $\beta_j=4+|\xi_j|\le8$ on $S_i$ and $\beta_j=0$ elsewhere. As in the proof of (a), an index belongs to $S_{i+1}$ only if $|\zeta_j|>\frac16$ in the $i$-th move; here $S_{13}=\{|\xi_j|<2\}$ after the last move. So $\mu(S_1)\le1$ and $\mu(S_{i+1})\le(6\cdot8\eta)^2\mu(S_i)$. We get $\mu\{|\xi|<2\}\le\rho_0:=(48\eta)^{24}$ at a cost of at most $8\sum_{i\ge0}(48\eta)^i\le9$.
+
+Now we use the descent with $T_0=2$ and infinitely many steps. By \eqref{eq:tail} its cost is at most $24\eta^{-2}(48\eta)^6\le1$. The elements $F_0,F_1,\dots$ after the steps form a Cauchy sequence, and $F=\lim F_i$ has $\|F\|\le10$. Fix $j$, and let $i\ge0$ be the least integer with $(\frac32)^i\ge1+4\ln\frac1{A_j}$. Then $\rho_i\le\rho_0A_j^4<A_j^2=\mu\{j\}$. So $|w_j+x_j(F_i)|\ge A_jT_i$. By \eqref{eq:bessel} $|x_j(f)|\le\|f\|$, and by \eqref{eq:tail}
+\[
+|x_j(F)-x_j(F_i)|\ \le\ 12\eta^{-2}\rho_i^{1/4}T_i\ \le\ 12\eta^{-2}(48\eta)^6A_jT_i\ \le\ \tfrac12A_jT_i .
+\]
+Hence $|w_j+x_j(F)|\ge\frac12A_jT_i=A_j(1-\sigma)^i$. As $(\frac32)^i\le6\ln\frac e{A_j}$, we have $(1-\sigma)^i\ge e^{-1.1\sigma i}\ge\bigl(6\ln\frac e{A_j}\bigr)^{-33\eps}\ge\frac12\bigl(\ln\frac e{A_j}\bigr)^{-33\eps}$.
+
+\emph{Step 2.} Let $a_j$ and $z_j$ be as in (b), and $A_j=a_j\bigl(\ln\frac e{a_j}\bigr)^{33\eps}$. Then $a_j\le A_j$ and $\sum_jA_j^2\le1$. Step~1 for $w_j=\frac12z_j$ gives $F$ with $\|F\|\le10$ and
+\[
+|\tfrac12z_j+x_j(F)|\ \ge\ \tfrac12A_j\Bigl(\ln\frac e{A_j}\Bigr)^{-33\eps}\ \ge\ \tfrac12a_j ,
+\]
+because $\ln\frac e{A_j}\le\ln\frac e{a_j}$. So $2F$ has the required properties.
+\end{proof}
+
+\section{\texorpdfstring{$\log^*(m)+1$}{log*(m)+1} vectors are enough}\label{sec:logstar}
+We prove Theorem~\ref{t:logstar} from the following bound \cite[Theorem~2]{MM}, which holds for all Banach spaces: there is an absolute constant $C_0\ge1$ such that for $V$ with $d(V)\ge c$, $a_j\ge0$, $\sum_ja_j^2\le1$ and $0<\rho\le1$ some $v\in C_0c^{-6}\ln\frac e\rho\,V$ has $\sum\{a_j^2:|v_j|<a_j\}\le\rho$. If $\sum_ja_j^2\le W$ and $0<\rho\le W$, we apply this to $a/\sqrt W$ and $\rho/W$ and obtain
+\begin{equation}\label{eq:scaled}
+v\in\sqrt W\,B\ln\frac{eW}\rho\,V\quad\text{with}\quad\sum\{a_j^2:|v_j|<a_j\}\le\rho,\qquad B:=C_0c^{-6}.
+\end{equation}
+
+\emph{Weights.} Let $\bar a_j=((a_j^2+\frac1m)/2)^{1/2}$. Then $\sum_j\bar a_j^2\le1$, $\bar a_j^2\ge\frac1{2m}$ and $a_j\le\sqrt2\,\bar a_j$. If the theorem holds for $\bar a$ with $\delta'=\delta/\sqrt2$, we multiply the vectors by $\sqrt2$ and get it for $a$ and $\delta$. So we may assume $a_j^2\ge\frac1{2m}$, and we have to find $v^i\in\delta'2^{-i}V$ for $i\ge2$.
+
+\emph{Masses.} Let $\kappa=\delta'/B\le1$, $s_1=20+12\ln2+4\ln\frac1\kappa$, and for $i\ge2$
+\[
+s_i=s_{i-1}-1+\kappa2^{-i}e^{s_{i-1}/2},\qquad\rho_i=e^{-s_i}\ (i\ge1).
+\]
+We claim that for $i\ge2$
+\begin{equation}\label{eq:sclaim}
+s_{i-1}\ge20,\qquad s_{i-1}\ge4(i+1)\ln2+4\ln\tfrac1\kappa,\qquad s_i\ge e^{s_{i-1}/4}.
+\end{equation}
+For $i=2$ the first two inequalities hold by the choice of $s_1$. If they hold for $i$, then $\kappa2^{-i}e^{s_{i-1}/4}\ge2$. So $\kappa2^{-i}e^{s_{i-1}/2}\ge2e^{s_{i-1}/4}\ge e^{s_{i-1}/4}+1$, and $s_i\ge s_{i-1}+e^{s_{i-1}/4}$. As $e^{y/4}\ge4\ln2$ for $y\ge20$, we get the third inequality for $i$ and the first two for $i+1$. In particular $\rho_i\le\rho_{i-1}$.
+
+\emph{Construction.} By \eqref{eq:scaled} with $W=1$ there is $v^1\in B(1+s_1)V$ such that $E_1=\{j:|v^1_j|<a_j\}$ satisfies $\sum_{E_1}a_j^2\le\rho_1$. Let $i\ge2$ and let $E_{i-1}$ with $\sum_{E_{i-1}}a_j^2\le\rho_{i-1}$ be given. We use \eqref{eq:scaled} for $a\one_{E_{i-1}}$, $W=\rho_{i-1}$ and $\rho=\rho_i$. This gives $v^i\in\rho_{i-1}^{1/2}B(1+s_i-s_{i-1})V=\kappa2^{-i}BV=\delta'2^{-i}V$ such that $E_i=\{j\in E_{i-1}:|v^i_j|<a_j\}$ satisfies $\sum_{E_i}a_j^2\le\rho_i$. We stop at the first $k$ with $s_k>\ln(2m)$. Then $\sum_{E_k}a_j^2<\frac1{2m}$, so $E_k=\emptyset$, and for each $j$ some $i\le k$ has $|v^i_j|\ge a_j$.
+
+\emph{The number of vectors.} Let $y_i=\frac14s_i-2$, so $y_1\ge3$. For $t=\frac14s_{i-1}\ge5$ we have $y_i\ge\frac14e^t-2\ge e^{t-2}=e^{y_{i-1}}$, because $(\frac14-e^{-2})e^5>2$. So $y_i\ge\exp^{(i-1)}(1)$, the $(i-1)$-fold iterated exponential. If $r=\log^*(m)$, then $m\le\exp^{(r)}(1)$ and $s_{r+1}\ge4y_{r+1}\ge4m>\ln(2m)$. So $k\le r+1$. This proves Theorem~\ref{t:logstar} with $C(c,\delta)=\sqrt2B(1+s_1)$.\hfill$\square$
+
+\section{Random signs}\label{sec:signs}
+We prove Proposition~\ref{p:signs}. Let $\mathcal F$ be a class of functions with values in $[-1,1]$ on a finite set $I$. For $t>0$ a set $D\subset I$ is \emph{$t$-shattered} by $\mathcal F$ if there is $h:D\to\R$ such that for every $D'\subset D$ some $f\in\mathcal F$ has $f\le h$ on $D'$ and $f\ge h+t$ on $D\setminus D'$. Let $\vc(\mathcal F,t)$ be the maximal cardinality of such a set. By \cite[Theorem~1]{MV} there are absolute constants $K_0,c_0>0$ such that for every probability measure $\nu$ on $I$ and $0<t<1$ the class $\mathcal F$ can be covered by at most $(2/t)^{K_0\vc(\mathcal F,c_0t)}$ balls of radius $t$ in $L_2(\nu)$.
+
+\begin{proof}[Proof of Proposition~\ref{p:signs}]
+Let $n=|I|$, $b=n^{-1/2}\one_I$, $x_e=(e_jb_j)_j$, and $h_V(z)=\max_{v\in V}\langle v,z\rangle$. Let $\Lambda\ge1$ and $Z=\{z:|z|\le1,\ h_V(z)\le1/\Lambda\}$, a convex symmetric set.
+
+\emph{Step 1: duality.} $\dist(x_e,\Lambda V)\le\sup_{z\in Z}\langle z,x_e\rangle$. Let $x_e\notin\Lambda V$, let $p$ be the point of $\Lambda V$ nearest to $x_e$, and $z=(x_e-p)/|x_e-p|$. The nearest point map onto $\Lambda V$ is a contraction and fixes $0$. So $\Lambda h_V(z)=\langle z,p\rangle\le|p|\le|x_e|=1$, hence $z\in Z$, and $\dist(x_e,\Lambda V)=\langle z,x_e-p\rangle\le\langle z,x_e\rangle$, because $\langle z,p\rangle\ge0$.
+
+\emph{Step 2: a bounded class.} Suppose that $\E\,\dist(x_e,\Lambda V)>\tau$. Let $M=4/\tau$ and $\theta(t)=\max(-M,\min(M,t))$. For $z\in Z$ at most $n/M^2$ indices $j\in I$ have $\sqrt n|z_j|>M$. So
+\[
+\Bigl|\langle z,x_e\rangle-\frac1n\sum_{j\in I}e_j\theta(\sqrt nz_j)\Bigr|\ \le\ \frac1{\sqrt n}\Bigl(\frac n{M^2}\Bigr)^{1/2}|z|\ \le\ \frac\tau4 .
+\]
+Let $\mathcal F$ be the class of the functions $f_z(j)=\theta(\sqrt nz_j)/M$ on $I$, $z\in Z$. Then $\E\sup_{f\in\mathcal F}\frac1n\sum_Ie_jf(j)\ge\frac{3\tau}{4M}=\frac{3\tau^2}{16}=:\delta_1$.
+
+\emph{Step 3: a large shattered set.} Let $\nu$ be the uniform probability measure on $I$ and $N$ the least number of balls of radius $\delta_1/2$ in $L_2(\nu)$ that cover $\mathcal F$; we may take centres $g_i$ with values in $[-1,1]$. Then $\frac1n\sum e_jf(j)\le\max_i\frac1n\sum e_jg_i(j)+\frac{\delta_1}2$ for $f\in\mathcal F$, and $\E\max_{i\le N}\sum_je_jg_i(j)\le(2n\ln N)^{1/2}$. So $\frac{\delta_1}2\le(2\ln N/n)^{1/2}$, i.e.\ $\ln N\ge n\delta_1^2/8$. By the quoted theorem with $t=\delta_1/2$ there is $D\subset I$, $D\ne\emptyset$, that is $t_1$-shattered by $\mathcal F$, with
+\[
+|D|\ge\gamma n,\qquad t_1=\tfrac12c_0\delta_1,\qquad\gamma=\frac{\delta_1^2}{8K_0\ln(4/\delta_1)} .
+\]
+The numbers $t_1$ and $\gamma$ depend only on $\tau$.
+
+\emph{Step 4: all sign patterns on $D$.} Let $s\in\{-1,1\}^D$. There are $z,z'\in Z$ with $s_j(f_z(j)-f_{z'}(j))\ge t_1$ for all $j\in D$. As $\theta$ is nondecreasing and has Lipschitz constant $1$, $s_j\sqrt n(z_j-z'_j)\ge Mt_1$. So $w^s=\frac12(z-z')\in Z$ satisfies $s_jw^s_j\ge\frac{Mt_1}{2\sqrt n}$ for all $j\in D$.
+
+\emph{Step 5: contradiction.} Let $d(V)\ge1-\eps$, $\eps\le\frac12$. There is $v\in V$ with $|D|^{-1/2}\sum_D|v_j|\ge1-\eps$. So $\sum_Dv_j^2\ge(1-\eps)^2$ and $\sum_{j\notin D}v_j^2\le2\eps$. Let $s_j=1$ if $v_j\ge0$ and $s_j=-1$ if $v_j<0$. Then
+\[
+\frac1\Lambda\ \ge\ h_V(w^s)\ \ge\ \langle v,w^s\rangle\ \ge\ \frac{Mt_1}{2\sqrt n}\sum_D|v_j|-(2\eps)^{1/2}\ \ge\ \kappa_1-(2\eps)^{1/2},\qquad\kappa_1=\tfrac14Mt_1\sqrt\gamma .
+\]
+The number $\kappa_1$ depends only on $\tau$. For $\Lambda=C(\tau):=\max(1,4/\kappa_1)$ and $\eps\le\eps(\tau):=\min(\frac12,\frac1{32}\kappa_1^2)$ we get $\kappa_1\le\frac12\kappa_1$, a contradiction.
+\end{proof}
+
+\section{Compositions}\label{sec:compose}
+\begin{proof}[Proof of Proposition~\ref{p:compose}]
+(a) For $u\in V_1$ and $w^j\in V_2$ we have $\sum_{j,k}u_j^2(w^j_k)^2\le\sum_ju_j^2\le1$, and the unit ball is convex. Let $b=(b_{jk})$ be a unit vector with nonnegative entries, and $\beta_j=(\sum_kb_{jk}^2)^{1/2}$. There are $w^j\in V_2$ with $\sum_kb_{jk}|w^j_k|\ge d(V_2)\beta_j$ and $u\in V_1$ with $\sum_j\beta_j|u_j|\ge d(V_1)$. So $\sum_{j,k}b_{jk}|u_jw^j_k|\ge d(V_1)d(V_2)$.
+
+(b) By \cite[Corollary~4]{MM} $L(V^{(n)})\le C\,d(V^{(n)})^{-6}\ln(em_n)\le C(Aq^{-6})^n$. So $(\kappa L(V_0)^\alpha)^n\le C(Aq^{-6})^n$ for all $n$. Take $n$-th roots and let $n\to\infty$.
+\end{proof}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bang}
+T.~Bang, \emph{A solution of the ``plank problem''}, Proc. Amer. Math. Soc. \textbf{2} (1951), 990--993.
+
+\bibitem{CPB}
+Curated by Paata Ivanisvili, \emph{The coefficient problem in general Banach spaces}, companion preprint, version~2.1, 2026.
+
+\bibitem{El}
+J.~Elton, \emph{Sign-embeddings of $\ell_1^n$}, Trans. Amer. Math. Soc. \textbf{279} (1983), no.~1, 113--124.
+
+\bibitem{MM}
+Curated by Paata Ivanisvili, \emph{Martingale methods for the coefficient problem in Banach spaces}, companion preprint, version~1.1, 2026.
+
+\bibitem{RED}
+Curated by Paata Ivanisvili, \emph{The duality conjecture for the coefficient problem is a finite-dimensional question}, companion preprint, version~1.1, 2026.
+
+\bibitem{MV}
+S.~Mendelson, R.~Vershynin, \emph{Entropy and the combinatorial dimension}, Invent. Math. \textbf{152} (2003), no.~1, 37--55.
+
+\bibitem{Na}
+F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl., St. Petersburg Math. J. \textbf{9} (1998), no.~2, 407--419. Parts refer to the sections; the English quotation is from the author's text.
+
+\bibitem{Sp}
+J.~Spencer, \emph{Balancing games}, J. Combin. Theory Ser. B \textbf{23} (1977), no.~1, 68--74.
+
+\bibitem{Ta}
+M.~Talagrand, \emph{Type, infratype and the Elton--Pajor theorem}, Invent. Math. \textbf{107} (1992), no.~1, 41--59.
+
+\end{thebibliography}
+
+\end{document}
