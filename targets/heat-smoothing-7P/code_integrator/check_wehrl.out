@@ -1,0 +1,15 @@
+# Curated by Paata Ivanisvili
+# output of check_wehrl.py
+Gaussian, |R|^2 = N(0,1/2): mass, E, Wehrl - log(2 pi) at z = 1/2: [1.0, 1.765512] 1.0 (Wehrl-Lieb minimum: 1)
+Gaussian  z=0.5+0.0i  mass 1.000000  s^2*Laplacian of the Wehrl entropy = 0.5012  (bound 0.5, equality for Gaussians)
+Gaussian  z=1.0+0.7i  mass 1.000000  s^2*Laplacian of the Wehrl entropy = 0.5004  (bound 0.5, equality for Gaussians)
+Gaussian  z=0.4+-0.5i  mass 1.000000  s^2*Laplacian of the Wehrl entropy = 0.5026  (bound 0.5, equality for Gaussians)
+h_1       z=0.5+0.0i  mass 1.000000  s^2*Laplacian of the Wehrl entropy = 0.2508  (bound 0.5, equality for Gaussians)
+h_1       z=1.0+0.7i  mass 1.000000  s^2*Laplacian of the Wehrl entropy = 0.3443  (bound 0.5, equality for Gaussians)
+h_1       z=0.4+-0.5i  mass 1.000000  s^2*Laplacian of the Wehrl entropy = 0.3382  (bound 0.5, equality for Gaussians)
+h_2       z=0.5+0.0i  mass 1.000000  s^2*Laplacian of the Wehrl entropy = 0.4837  (bound 0.5, equality for Gaussians)
+h_2       z=1.0+0.7i  mass 1.000000  s^2*Laplacian of the Wehrl entropy = 0.2699  (bound 0.5, equality for Gaussians)
+h_2       z=0.4+-0.5i  mass 1.000000  s^2*Laplacian of the Wehrl entropy = 0.2686  (bound 0.5, equality for Gaussians)
+random    z=0.5+0.0i  mass 1.000000  s^2*Laplacian of the Wehrl entropy = 0.3950  (bound 0.5, equality for Gaussians)
+random    z=1.0+0.7i  mass 1.000000  s^2*Laplacian of the Wehrl entropy = 0.3287  (bound 0.5, equality for Gaussians)
+random    z=0.4+-0.5i  mass 1.000000  s^2*Laplacian of the Wehrl entropy = 0.2487  (bound 0.5, equality for Gaussians)

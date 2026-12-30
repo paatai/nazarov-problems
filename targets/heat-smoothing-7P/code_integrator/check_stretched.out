@@ -1,0 +1,12 @@
+# Curated by Paata Ivanisvili
+# output of check_stretched.py
+alpha=0.50 m=16 sigma=1.00: log of the quotient = -15.737 (lower bound of the proof -23.277, k=15, |u|_2=0.685 <= sqrt 2);  -m sigma = -16.0, -sqrt(m sigma) = -4.00
+alpha=0.50 m=64 sigma=1.00: log of the quotient = -34.857 (lower bound of the proof -42.854, k=27, |u|_2=0.784 <= sqrt 2);  -m sigma = -64.0, -sqrt(m sigma) = -8.00
+alpha=0.50 m=256 sigma=1.00: log of the quotient = -72.398 (lower bound of the proof -81.420, k=51, |u|_2=0.834 <= sqrt 2);  -m sigma = -256.0, -sqrt(m sigma) = -16.00
+alpha=0.50 m=256 sigma=0.10: log of the quotient = -16.574 (lower bound of the proof -23.172, k=21, |u|_2=0.825 <= sqrt 2);  -m sigma = -25.6, -sqrt(m sigma) = -5.06
+alpha=0.50 m=512 sigma=0.06: log of the quotient = -18.310 (lower bound of the proof -23.846, k=21, |u|_2=1.052 <= sqrt 2);  -m sigma = -32.0, -sqrt(m sigma) = -5.66
+alpha=0.20 m=16 sigma=1.00: log of the quotient = -15.669 (lower bound of the proof -22.874, k=15, |u|_2=0.685 <= sqrt 2);  -m sigma = -16.0, -sqrt(m sigma) = -4.00
+alpha=0.20 m=64 sigma=1.00: log of the quotient = -34.484 (lower bound of the proof -42.267, k=27, |u|_2=0.784 <= sqrt 2);  -m sigma = -64.0, -sqrt(m sigma) = -8.00
+alpha=0.20 m=256 sigma=1.00: log of the quotient = -71.776 (lower bound of the proof -80.638, k=51, |u|_2=0.834 <= sqrt 2);  -m sigma = -256.0, -sqrt(m sigma) = -16.00
+alpha=0.20 m=256 sigma=0.10: log of the quotient = -16.048 (lower bound of the proof -22.663, k=21, |u|_2=0.825 <= sqrt 2);  -m sigma = -25.6, -sqrt(m sigma) = -5.06
+alpha=0.20 m=512 sigma=0.06: log of the quotient = -17.730 (lower bound of the proof -23.337, k=21, |u|_2=1.052 <= sqrt 2);  -m sigma = -32.0, -sqrt(m sigma) = -5.66

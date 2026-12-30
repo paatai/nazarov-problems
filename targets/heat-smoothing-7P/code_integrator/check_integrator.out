@@ -1,0 +1,28 @@
+# Curated by Paata Ivanisvili
+# output of check_integrator.py
+p=4 m=8: c_m, L_m = 10.3870, 11.0880;  (rho, v=1, best v): (0.3: 1.394, 1.712)  (0.1: 7.562, 8.134)  (0.03: 10.075, 10.762)  (0.01: 10.350, 11.049)
+p=4 m=6: c_m, L_m = 0.9986, 1.4151;  (rho, v=1, best v): (0.3: 0.379, 0.913)  (0.1: 0.871, 1.302)  (0.03: 0.986, 1.404)  (0.01: 0.997, 1.414)
+p=3 m=6: c_m, L_m = 1.4343, 1.8499;  (rho, v=1, best v): (0.3: 0.541, 1.032)  (0.1: 1.248, 1.669)  (0.03: 1.416, 1.832)  (0.01: 1.432, 1.848)
+p=2.5 m=6: c_m, L_m = 1.4991, 1.9066;  (rho, v=1, best v): (0.3: 0.567, 1.067)  (0.1: 1.303, 1.717)  (0.03: 1.479, 1.888)  (0.01: 1.497, 1.904)
+p=6 m=8: c_m, L_m = 4.7034, 5.1123;  (rho, v=1, best v): (0.3: 0.621, 1.030)  (0.1: 3.437, 3.799)  (0.03: 4.564, 4.968)  (0.01: 4.677, 5.086)
+p=10 m=8: c_m, L_m = 1.9114, 2.2666;  (rho, v=1, best v): (0.3: 0.230, 0.878)  (0.1: 1.395, 1.770)  (0.03: 1.855, 2.211)  (0.01: 1.861, 2.224)
+p=20 m=10: c_m, L_m = 9.0800, 9.4468;  (rho, v=1, best v): (0.3: 0.332, 0.935)  (0.1: 5.103, 5.370)  (0.03: 8.581, 8.934)
+case 0 sigma 0.05: right side minus left side = 0.00853
+case 0 sigma 0.2: right side minus left side = 0.00060
+case 0 sigma 0.5: right side minus left side = 0.00004
+case 1 sigma 0.05: right side minus left side = 0.58076
+case 1 sigma 0.2: right side minus left side = 1.15462
+case 1 sigma 0.5: right side minus left side = 1.51134
+case 2 sigma 0.05: right side minus left side = 0.46362
+case 2 sigma 0.2: right side minus left side = 1.05707
+case 2 sigma 0.5: right side minus left side = 1.45839
+case 3 sigma 0.05: right side minus left side = 0.41054
+case 3 sigma 0.2: right side minus left side = 0.92580
+case 3 sigma 0.5: right side minus left side = 1.28409
+case 4 sigma 0.05: right side minus left side = 0.26033
+case 4 sigma 0.2: right side minus left side = 0.67042
+case 4 sigma 0.5: right side minus left side = 1.04328
+case 5 sigma 0.05: right side minus left side = 0.19406
+case 5 sigma 0.2: right side minus left side = 0.46891
+case 5 sigma 0.5: right side minus left side = 0.73047
+smallest gap for the non-Gaussian cases: 0.19406

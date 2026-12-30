@@ -1,0 +1,17 @@
+# Curated by Paata Ivanisvili
+# output of check_step3.py
+Gaussian       s=0.1 K=0.4999/0.5000  E'(s)= 1.66667  difference quotient  1.66667  bound 4K/(1+4sK)= 1.66667  mean of h*conj(R)dR + 2 i s K = 5.6e-17
+Gaussian       s=0.5 K=0.4999/0.5000  E'(s)= 1.00000  difference quotient  1.00003  bound 4K/(1+4sK)= 1.00000  mean of h*conj(R)dR + 2 i s K = 1.2e-18
+Gaussian       s=2.0 K=0.4999/0.5000  E'(s)= 0.40000  difference quotient  0.40003  bound 4K/(1+4sK)= 0.40000  mean of h*conj(R)dR + 2 i s K = 5.6e-13
+h_1            s=0.1 K=1.4995/1.5000  E'(s)= 2.72850  difference quotient  2.72776  bound 4K/(1+4sK)= 3.75000  mean of h*conj(R)dR + 2 i s K = 8.2e-18
+h_1            s=0.5 K=1.4995/1.5000  E'(s)= 1.00061  difference quotient  1.00008  bound 4K/(1+4sK)= 1.50000  mean of h*conj(R)dR + 2 i s K = 3.0e-18
+h_1            s=2.0 K=1.4995/1.5000  E'(s)= 0.34679  difference quotient  0.34670  bound 4K/(1+4sK)= 0.46154  mean of h*conj(R)dR + 2 i s K = 2.7e-11
+h_3            s=0.1 K=3.4975/3.5000  E'(s)= 3.09754  difference quotient  3.09582  bound 4K/(1+4sK)= 5.83333  mean of h*conj(R)dR + 2 i s K = 1.6e-17
+h_3            s=0.5 K=3.4975/3.5000  E'(s)= 1.00000  difference quotient  1.00003  bound 4K/(1+4sK)= 1.75000  mean of h*conj(R)dR + 2 i s K = 1.6e-17
+h_3            s=2.0 K=3.4975/3.5000  E'(s)= 0.33929  difference quotient  0.33936  bound 4K/(1+4sK)= 0.48276  mean of h*conj(R)dR + 2 i s K = 9.1e-09
+random real    s=0.1 K=4.0115/4.0149  E'(s)= 3.12045  difference quotient  3.11758  bound 4K/(1+4sK)= 6.16265  mean of h*conj(R)dR + 2 i s K = 3.3e-16
+random real    s=0.5 K=4.0115/4.0149  E'(s)= 1.04976  difference quotient  1.04980  bound 4K/(1+4sK)= 1.77851  mean of h*conj(R)dR + 2 i s K = 8.9e-16
+random real    s=2.0 K=4.0115/4.0149  E'(s)= 0.39012  difference quotient  0.39016  bound 4K/(1+4sK)= 0.48490  mean of h*conj(R)dR + 2 i s K = 6.9e-08
+random complex s=0.1 K=4.8927/4.8970  E'(s)= 2.31807  difference quotient  2.31903  bound 4K/(1+4sK)= 6.62024  mean of h*conj(R)dR + 2 i s K = 7.0e-18
+random complex s=0.5 K=4.8927/4.8970  E'(s)= 0.76155  difference quotient  0.76165  bound 4K/(1+4sK)= 1.81471  mean of h*conj(R)dR + 2 i s K = 8.9e-16
+random complex s=2.0 K=4.8927/4.8970  E'(s)= 0.33022  difference quotient  0.33016  bound 4K/(1+4sK)= 0.48755  mean of h*conj(R)dR + 2 i s K = 7.3e-08

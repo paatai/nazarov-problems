@@ -1,0 +1,19 @@
+# Curated by Paata Ivanisvili
+# output of table_L.py
+p=4: kappa_0,2,4,6,8 = ['1', '1/2', '-1/4', '19/8', '-559/16']
+p=    2.1 alpha=0.0476: smallest m with L_m>1: 6, L_m=1.1774; L_(m-1)=0.9646; L_8=10.955, L_10=298.046, L_12=1.26e+04, L_20=8.76e+11; L_m>1 for all m from 6 to 40: True
+p=    2.5 alpha=0.2000: smallest m with L_m>1: 5, L_m=1.0145; L_(m-1)=0.9326; L_8=22.147, L_10=523.916, L_12=1.94e+04, L_20=8.14e+11; L_m>1 for all m from 5 to 40: True
+p=    3.0 alpha=0.3333: smallest m with L_m>1: 5, L_m=1.0287; L_(m-1)=0.9428; L_8=18.700, L_10=390.502, L_12=1.28e+04, L_20=3.47e+11; L_m>1 for all m from 5 to 40: True
+p=    4.0 alpha=0.5000: smallest m with L_m>1: 6, L_m=1.4151; L_(m-1)=0.9763; L_8=11.088, L_10=197.943, L_12=5.61e+03, L_20=8.74e+10; L_m>1 for all m from 6 to 40: True
+p=    6.0 alpha=0.6667: smallest m with L_m>1: 6, L_m=1.0364; L_(m-1)=0.9260; L_8=5.112, L_10=77.336, L_12=1.89e+03, L_20=1.7e+10; L_m>1 for all m from 6 to 40: True
+p=    8.0 alpha=0.7500: smallest m with L_m>1: 7, L_m=1.1287; L_(m-1)=0.9474; L_8=3.138, L_10=42.800, L_12=972, L_20=6.62e+09; L_m>1 for all m from 7 to 40: True
+p=   10.0 alpha=0.8000: smallest m with L_m>1: 7, L_m=1.0289; L_(m-1)=0.9278; L_8=2.267, L_10=28.252, L_12=614, L_20=3.54e+09; L_m>1 for all m from 7 to 40: True
+p=   20.0 alpha=0.9000: smallest m with L_m>1: 8, L_m=1.2092; L_(m-1)=0.9660; L_8=1.209, L_10=9.447, L_12=187, L_20=7.77e+08; L_m>1 for all m from 8 to 40: True
+p=   50.0 alpha=0.9600: smallest m with L_m>1: 8, L_m=1.0050; L_(m-1)=0.9805; L_8=1.005, L_10=3.055, L_12=55, L_20=1.87e+08; L_m>1 for all m from 8 to 40: True
+p=  100.0 alpha=0.9800: smallest m with L_m>1: 10, L_m=1.6433; L_(m-1)=0.9908; L_8=0.993, L_10=1.643, L_12=24.8, L_20=7.88e+07; L_m>1 for all m from 10 to 40: True
+p= 1000.0 alpha=0.9980: smallest m with L_m>1: 10, L_m=1.0035; L_(m-1)=0.9964; L_8=0.999, L_10=1.003, L_12=2.47, L_20=6.75e+06; L_m>1 for all m from 10 to 40: True
+k = 5  -a1^k (-1)^k kappa_2k/((2k)! c_k) = 0.8399048658752232
+k = 10  -a1^k (-1)^k kappa_2k/((2k)! c_k) = 0.8668460947747284
+k = 20  -a1^k (-1)^k kappa_2k/((2k)! c_k) = 0.8772783818544397
+k = 40  -a1^k (-1)^k kappa_2k/((2k)! c_k) = 0.881918421107118
+G(a1) = 0.886226925452758

@@ -1,0 +1,505 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An entropy inequality for the Schroedinger group and a duality functional for heat smoothing},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\M}{\mathbf{E}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\av}[1]{\langle#1\rangle}
+\newcommand{\loc}{\mathcal{E}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+
+\begin{document}
+\title[An entropy inequality and a duality functional]{An entropy inequality for the Schr\"odinger group and a duality functional for heat smoothing}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 47D07, 94A17; Secondary 35Q41, 42C10, 81S30}
+\keywords{entropy, free Schr\"odinger evolution, Wehrl entropy, coherent states, heat smoothing conjecture, tail spaces, Hamming cube}
+\begin{abstract}
+Let $S_\tau$ be the differential entropy of the density $|e^{i\tau\Delta}R|^2$, where $R$ is a Schwartz function on $\R^n$ with $\|R\|_2=1$. We prove that for every $\sigma>0$ the average of $S_\tau$ with the weight $\sigma/(\pi(\sigma^2+\tau^2))$ is at most $S_0+n\log(1+4\sigma\|\nabla R\|_2^2/n)$, with equality for centred real Gaussian functions. The reason is that the Wehrl entropy of $R$, as a function of the complex width of the coherent states, is superharmonic up to an explicit term. In the second part we study a functional on the Hamming cube that is connected with the heat smoothing conjecture of Mendel and Naor. For $p>2$, $\alpha=1-\frac2p$ and a real function $f$ let $M_f(\sigma)$ be the logarithm of the supremum of $\M f\,(e^{-\sigma N}u)^\alpha e^{-\sigma N}v$ over all $u\ge0$ and $v$ with $L^2$ norm one, so that $M_f(0)=\log\|f\|_p$. If $M_f$ were convex for all $f$ without Walsh terms of degree less than $d$, the conjecture would be true with the best possible constant. We show that $M_f$ is convex for $f\ge0$, and that $M_f''(0)\ge0$ if $f$ has no zeros. But for every $p>2$ the function $M_f$ is not convex for $f=x_1x_2\cdots x_m$ if $m$ is large, and for $p=4$ this is so for $m=6$. For these $f$ and even $m$ the decay of $e^{M_f(\sigma)}$ on $[\frac1m,1]$ is not faster than $e^{-C\sqrt{m\sigma}}$. So the conjecture cannot be proved in this way. It remains open for every $p>2$, and so does an inequality for the derivative at $\sigma=0$ that would also give the best constant.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+This paper has two parts, which can be read independently. In both parts the time of a heat semigroup is made complex, and we use that the unitary group obtained in this way preserves $L^2$ norms. In the first part this gives a sharp inequality for entropies. In the second part we study a functional whose convexity would prove the heat smoothing conjecture of Mendel and Naor on the Hamming cube, with the best constant. It is convex for nonnegative functions, by the same method, but not in general.
+
+\subsection{An entropy inequality for the Schr\"odinger group}
+For $R$ in the Schwartz space $\cS(\R^n)$ with $\|R\|_2=1$ let
+\[
+S_\tau=-\int_{\R^n}|e^{i\tau\Delta}R|^2\log|e^{i\tau\Delta}R|^2\,dx,\qquad\tau\in\R,
+\]
+be the differential entropy of the density of the free Schr\"odinger evolution at time $\tau$.
+
+\begin{theorem}\label{thm:entropy}
+Let $R\in\cS(\R^n)$, $\|R\|_2=1$. For every $\sigma>0$
+\begin{equation}\label{eq:main}
+\int_\R S_\tau\,\frac{\sigma\,d\tau}{\pi(\sigma^2+\tau^2)}\ \le\ S_0+n\log\Bigl(1+\frac{4\sigma}n\|\nabla R\|_2^2\Bigr)\ \le\ S_0+4\sigma\|\nabla R\|_2^2 .
+\end{equation}
+The first inequality is an equality if $R(x)=c\,e^{-|x|^2/4v}$ with $v>0$. So the number $4$ in the second bound is best possible for every $n$.
+\end{theorem}
+
+So the mean value of the entropy for a Cauchy distribution of the time is controlled by the entropy and the energy at time zero. No moment of $|x|$ enters, in contrast to the usual bound $S_\tau\le\frac n2\log\bigl(\frac{2\pi e}n\int|x|^2|e^{i\tau\Delta}R|^2dx\bigr)$.
+
+Theorem~\ref{thm:entropy} is a statement on the Wehrl entropy. For $z$ in the half plane $\re z>0$ and $a,k\in\R^n$ let
+\[
+g_{z;a,k}(x)=c_z\exp\Bigl(-\frac{|x-a|^2}{4\bar z}+ik\cdot(x-a)\Bigr),\qquad c_z>0,\quad\|g_{z;a,k}\|_2=1,
+\]
+be the coherent state of complex width $z$ at the point $(a,k)$ of the phase space; in physics $z$ describes the squeezing. The Husimi function $Q_z(a,k)=|\ip{g_{z;a,k}}R|^2$ is a probability density with respect to $(2\pi)^{-n}da\,dk$, and
+\[
+W(z)=-\iint_{\R^n\times\R^n}Q_z\log Q_z\,\frac{da\,dk}{(2\pi)^n}
+\]
+is the Wehrl entropy of $R$ \cite{Weh79}, for coherent states of width $z$.
+
+\begin{theorem}\label{thm:wehrl}
+Let $R\in\cS(\R^n)$, $\|R\|_2=1$. The function $W(z)+\frac n2\log\re z$ is superharmonic in the half plane $\re z>0$. In other words, $(\re z)^2\Delta W\le\frac n2$ in the sense of distributions, where $(\re z)^2\Delta$ is the Laplace operator of the hyperbolic metric of the half plane. If $R(x)=c\,e^{-|x|^2/4v}$ with $v>0$, then equality holds everywhere.
+\end{theorem}
+
+Up to an explicit term, the boundary values of $W$ on the line $\re z=0$ are the entropies $S_\tau$. So the first step in the proof of Theorem~\ref{thm:entropy} is the minimum principle. The second step is an upper bound for the derivative of $W$ on the real axis; see Section~\ref{sec:entropy}.
+
+We did not find Theorems~\ref{thm:entropy} and~\ref{thm:wehrl} in the literature. The entropy $S_\tau$ of a free wave packet as a function of the time was studied by Grabowski \cite{Gra81,Gra86}; see also Garbaczewski \cite{Gar05}. The inequality of Hirschman \cite{Hir57} and Beckner \cite{Bec75} bounds the sum of $S_0$ and of the entropy of $|\hat R|^2$ from below. The Wehrl entropy for a fixed $z$ is at least $n$, by a theorem of Lieb \cite{Lie78}, with equality only if $R$ itself is a coherent state of width $z$, up to a constant factor (Carlen \cite{Car91}); see Frank \cite{Fra23} for recent results and references. The change of $W$ with the width $z$ seems not to have been considered in this form.
+
+There is an equivalent inequality in Gauss space. Let $\gamma$ be the standard Gaussian measure on $\R^n$ and $N=-\Delta+x\cdot\nabla$.
+
+\begin{corollary}\label{cor:gauss}
+Let $F$ be a polynomial on $\R^n$ with complex coefficients and $\int|F|^2d\gamma=1$. For $\theta\in\R$ let $F_\theta=e^{-i\theta N}F$ and $h(\theta)=\int|F_\theta|^2\log|F_\theta|^2d\gamma$. Then for $-1<\varrho<1$
+\[
+h(0)\ \le\ (1-\varrho)\int|\nabla F|^2\,d\gamma+\int_{-\pi/2}^{\pi/2}h(\theta)\,\frac{1-\varrho^2}{1-2\varrho\cos2\theta+\varrho^2}\,\frac{d\theta}\pi .
+\]
+\end{corollary}
+
+The logarithmic Sobolev inequality of Gross \cite{Gro75} is $h(0)\le2\int|\nabla F|^2d\gamma$. Here the constant is smaller, and the price is a mean value of the entropies $h(\theta)$, which are nonnegative by Jensen's inequality.
+
+\subsection{A duality functional for heat smoothing}
+Let $\{-1,1\}^n$ carry the uniform probability measure, with mean $\M$ and norms $\|\cdot\|_p$. For $S\subset\{1,\dots,n\}$ let $W_S(x)=\prod_{j\in S}x_j$ be the Walsh functions, and let $N$ be the operator with $NW_S=|S|W_S$, and $P_t=e^{-tN}$. All functions on the cube are real. For $d\ge1$ let $\cT_d$ be the space of all $f$ with $\M fW_S=0$ whenever $|S|<d$. The \emph{heat smoothing conjecture} says that for every $p>2$ there is $c_p>0$ with
+\begin{equation}\label{eq:HS}
+\|P_tf\|_p\le e^{-c_pdt}\|f\|_p\qquad\text{for all }t\ge0,\ n\ge d\ge1,\ f\in\cT_d .
+\end{equation}
+This goes back to a question of Mendel and Naor \cite[Remark~5.5]{MN14}; see also Heilman, Mossel and Oleszkiewicz \cite[Conjecture~1.1]{HMO17}. For $1<p<2$ no such constant exists, by a theorem of Heilman and Ivanisvili \cite{HI26}. For $p>2$ the conjecture is open. The best rates known to us are $d/(\log(ed))^2$ in place of $d$ for all $p>2$, due to Cortooms \cite[Theorem~1]{Cort26}, and $d/\log(ed)$ for $2<p\le4$ \cite{HSG}. Cortooms also proved that \eqref{eq:HS} can hold only with $c_p\le\frac2p$ \cite[Theorem~5]{Cort26}. In Gauss space the inequality is true with $c_p=\frac2p$ \cite[Theorem~1.1]{GS}. The proof there uses that the logarithm of a certain dual norm is a convex function of a parameter \cite[Theorem~1.4]{GS}. So it is natural to look for a convex function of this kind on the cube.
+
+Let $p>2$ and $\alpha=1-\frac2p\in(0,1)$. By H\"older's inequality $\M fu^\alpha v\le\|f\|_p\|u\|_2^\alpha\|v\|_2$ for $u\ge0$, and equality holds for $u=|f|^{p/2}$, $v=|f|^{p/2}\sgn f$. For $f\ne0$ and $\sigma\ge0$ let
+\begin{equation}\label{eq:M}
+M_f(\sigma)=\log\sup\bigl\{\M f\,(P_\sigma u)^\alpha P_\sigma v:\ u\ge0,\ \|u\|_2=\|v\|_2=1\bigr\} .
+\end{equation}
+So $M_f(0)=\log\|f\|_p$. The function $M_f$ depends on $\alpha$, and we write $p=\frac2{1-\alpha}$. If $f\in\cT_d$, then $M_f(\sigma)\le C_f-d\sigma$ for large $\sigma$ (Lemma~\ref{lem:large}). If in addition $M_f$ is convex, then it follows that
+\begin{equation}\label{eq:strong}
+M_f(\sigma)\le\log\|f\|_p-d\sigma\qquad\text{for all }\sigma\ge0 .
+\end{equation}
+The unknown constant $C_f$ has disappeared, as in \cite{GS}. The derivative of \eqref{eq:strong} at $\sigma=0$ gives
+\begin{equation}\label{eq:SC}
+\M R\,NR+\alpha\,\M|R|\,N|R|\ \ge\ d\,\M R^2,\qquad R=|f|^{p/2}\sgn f,
+\end{equation}
+and if this is true for all $f\in\cT_d$ and all $d$, then \eqref{eq:HS} holds with the best constant $c_p=\frac2p$ (Proposition~\ref{prop:chain}).
+
+\begin{theorem}\label{thm:M}
+Let $0<\alpha<1$, and let $f\ne0$ be a real function on $\{-1,1\}^n$.
+\begin{enumerate}
+\item[(a)] If $f\ge0$, then $M_f$ is convex on $[0,\infty)$.
+\item[(b)] If $f$ has no zeros, then $M_f$ is smooth on some interval $[0,\sigma_f)$, and $M_f''(0)\ge0$.
+\item[(c)] Let $f=x_1x_2\cdots x_m$ on $\{-1,1\}^m$, so that $f\in\cT_m$ and $|f|=1$. If $m\ge m_0(\alpha)$, then $M_f$ is not convex, and \eqref{eq:strong} with $d=m$ is false for all large $\sigma$. For $p=4$ this is so for $m=6$.
+\item[(d)] There is a constant $C_\alpha$ such that $M_f(\sigma)\ge-C_\alpha\sqrt{m\sigma}$ for all even $m$, $f=x_1x_2\cdots x_m$ and $\frac1m\le\sigma\le1$.
+\end{enumerate}
+\end{theorem}
+
+An exact formula for $M_f''(0)$ is in Proposition~\ref{prop:second}. By (c), for no $p>2$ can the conjecture be proved with \eqref{eq:strong} or with the convexity of $M_f$. By (d) a smaller constant in \eqref{eq:strong} does not help: there are no $c>0$ and $C<\infty$ such that $\M f(P_\sigma u)^\alpha P_\sigma v\le Ce^{-cd\sigma}\|f\|_p\|u\|_2^\alpha\|v\|_2$ for all $d$, all $f\in\cT_d$ and all $\sigma\ge0$, $u\ge0$ and $v$. By (b) the failure is not visible to second order at $\sigma=0$. It is also easily missed in small dimensions: the function $u$ in our proof of (c) is concentrated at two opposite points of the cube, and for $p=4$ it gives nothing for $m\le5$.
+
+A weak form of the decay, without an exact rate, is nevertheless equivalent to the conjecture.
+
+\begin{proposition}\label{prop:dec}
+Let $p>2$. Inequality \eqref{eq:HS} holds with some $c_p>0$ if and only if there is a constant $C$ such that $M_f(\frac Cd)\le\log\bigl(\frac12\|f\|_p\bigr)$ for all $n\ge d\ge1$ and all $f\in\cT_d$, $f\ne0$.
+\end{proposition}
+
+\subsection{What remains open}\label{sec:open}
+The conjecture is open for every $p>2$, and nothing in this paper changes the known rates. Inequality \eqref{eq:SC} is also open. It is not refuted by Theorem~\ref{thm:M}: for $f=x_1\cdots x_m$, $d=m$ we have $|R|=1$, and \eqref{eq:SC} is an equality. Its analogue in Gauss space is true (Remark~\ref{rem:gaussSC}).
+
+\section{The entropy inequality}\label{sec:entropy}
+\subsection{A holomorphic extension}
+Let $\hat R(\xi)=(2\pi)^{-n/2}\int R(x)e^{-i\xi\cdot x}dx$ and $K=\|\nabla R\|_2^2=\int|\xi|^2|\hat R|^2d\xi$. Until Section~\ref{sec:endproof} we assume that $\hat R\in C_c^\infty(\R^n)$. For $z\in\C$ and $\zeta\in\C^n$ let
+\[
+V(z,\zeta)=(2\pi)^{-n/2}\int_{\R^n}\hat R(\xi)\,e^{i\xi\cdot\zeta-z|\xi|^2}\,d\xi,\qquad q(z,\zeta)=\sum_{j=1}^nV_j(z,\zeta)^2,\qquad V_j=\partial_{\zeta_j}V .
+\]
+These functions are entire, $V(i\tau,y)=(e^{i\tau\Delta}R)(y)$ for $y\in\R^n$, and $\partial_zV=\sum_jV_{jj}$, where $V_{jj}=\partial_{\zeta_j}^2V$. We write $z=\sigma+i\tau$ and $\zeta=y+i\eta$ with $y,\eta\in\R^n$. If $z$ stays in a compact set, then for every $M$
+\begin{equation}\label{eq:decay}
+|V(z,y+i\eta)|\le C_M(1+|y|)^{-M}e^{C|\eta|},
+\end{equation}
+and the same is true for all derivatives of $V$. For $\sigma>0$ let $w_\sigma(\eta)=(2\pi\sigma)^{-n/2}e^{-|\eta|^2/2\sigma}$ and
+\[
+\av B_\sigma=\iint_{\R^n\times\R^n}B(y,\eta)\,w_\sigma(\eta)\,dy\,d\eta .
+\]
+By \eqref{eq:decay} all integrals below converge, locally uniformly in $z$, also after differentiation.
+
+\begin{lemma}\label{lem:planch}
+Let $\re z=\sigma>0$. Then $\av{|V|^2}_\sigma=1$, $\sum_j\av{|V_j|^2}_\sigma=K$,
+\[
+\av{|\eta|^2|V|^2}_\sigma=n\sigma+4\sigma^2K,\qquad \sum_j\av{\eta_jV_j\bar V}_\sigma=-2i\sigma K .
+\]
+\end{lemma}
+\begin{proof}
+For fixed $\eta$ the function $y\mapsto V(z,y+i\eta)$ is the inverse Fourier transform of $\hat R(\xi)e^{-\xi\cdot\eta-z|\xi|^2}$, and $V_j$ has the additional factor $i\xi_j$. Moreover $e^{-2\xi\cdot\eta-2\sigma|\xi|^2}w_\sigma(\eta)=w_\sigma(\eta+2\sigma\xi)$. So by Plancherel's theorem the four quantities are the integrals, with the weight $|\hat R(\xi)|^2d\xi$, of $1$, of $|\xi|^2$, and of the mean values of $|\eta|^2$ and of $i\xi\cdot\eta$ with respect to the density $w_\sigma(\eta+2\sigma\xi)$ in $\eta$. These mean values are $n\sigma+4\sigma^2|\xi|^2$ and $-2i\sigma|\xi|^2$.
+\end{proof}
+
+\subsection{Superharmonicity}
+For $\eps>0$ and $U\ge0$ let $\Phi_\eps(U)=(U+\eps)\log(U+\eps)-\eps\log\eps$, and for $\re z=\sigma>0$ let $H_\eps(z)=\av{\Phi_\eps(|V|^2)}_\sigma$.
+
+\begin{lemma}\label{lem:sub}
+For $\re z=\sigma>0$
+\begin{equation}\label{eq:first}
+\partial_{\bar z}H_\eps=-\Bigl\langle\frac{V^2\,\bar q}{|V|^2+\eps}\Bigr\rangle_\sigma,\qquad
+\partial_z\partial_{\bar z}H_\eps=\Bigl\langle\frac{2\eps^2|q|^2}{(|V|^2+\eps)^3}\Bigr\rangle_\sigma\ \ge\ 0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $B(z,y,\eta)$ be a smooth function that satisfies bounds as in \eqref{eq:decay}, together with its derivatives. Since $\partial_\sigma w_\sigma=\frac12\Delta w_\sigma$, both $\partial_z$ and $\partial_{\bar z}$ act on $w_{\re z}$ as $\frac14\Delta_\eta$, and we can integrate by parts in $\eta$. Since $w_\sigma$ does not depend on $y$, we have $\av{\partial_{y_j}B}_\sigma=0$ and therefore $\av{\partial_{\zeta_j}^2B}_\sigma=\av{\partial_{\bar\zeta_j}^2B}_\sigma=-\frac14\av{\partial_{\eta_j}^2B}_\sigma$. Hence
+\begin{equation}\label{eq:rule}
+\partial_z\av B_\sigma=\Bigl\langle\partial_zB-\sum_j\partial_{\zeta_j}^2B\Bigr\rangle_\sigma,\qquad
+\partial_{\bar z}\av B_\sigma=\Bigl\langle\partial_{\bar z}B-\sum_j\partial_{\bar\zeta_j}^2B\Bigr\rangle_\sigma .
+\end{equation}
+Let $\Psi(s)=\Phi_\eps(|s|^2)$ for $s\in\C$. We denote its Wirtinger derivatives by indices $s$, $\bar s$. So $\Psi_{\bar s\bar s}=\Phi_\eps''(|s|^2)s^2=s^2/(|s|^2+\eps)$, and with $U=s\bar s$
+\[
+\Psi_{ss\bar s\bar s}=\partial_s^2\,\frac{s^2}{s\bar s+\eps}=\frac{d^2}{dU^2}\,\frac{U^2}{U+\eps}=\frac{d^2}{dU^2}\Bigl(U-\eps+\frac{\eps^2}{U+\eps}\Bigr)=\frac{2\eps^2}{(U+\eps)^3} .
+\]
+First take $B=\Psi(V)$. As $V$ is holomorphic in $z$ and $\zeta$ and $\partial_zV=\sum_jV_{jj}$, we have $\partial_{\bar z}B=\Psi_{\bar s}(V)\sum_j\overline{V_{jj}}$ and $\sum_j\partial_{\bar\zeta_j}^2B=\Psi_{\bar s\bar s}(V)\,\bar q+\Psi_{\bar s}(V)\sum_j\overline{V_{jj}}$. So \eqref{eq:rule} gives the first formula. Now take $B=\Psi_{\bar s\bar s}(V)\,\bar q$. Since $\bar q$ is antiholomorphic in $z$ and $\zeta$, we have $\partial_zB=\Psi_{s\bar s\bar s}(V)\,\bar q\sum_jV_{jj}$ and $\sum_j\partial_{\zeta_j}^2B=\Psi_{ss\bar s\bar s}(V)\,|q|^2+\Psi_{s\bar s\bar s}(V)\,\bar q\sum_jV_{jj}$, and \eqref{eq:rule} gives the second formula.
+\end{proof}
+
+For $\re z=\sigma>0$ let $H(z)=\av{|V|^2\log|V|^2}_\sigma$ and
+\begin{equation}\label{eq:Lambda}
+\Lambda(z)=2\sigma K-H(z),\qquad\text{and}\quad \Lambda(i\tau)=-H(i\tau)=S_\tau,\quad H_\eps(i\tau)=\int_{\R^n}\Phi_\eps(|V(i\tau,y)|^2)\,dy .
+\end{equation}
+Since $\log(1+x)\le\sqrt x$ for $x\ge0$,
+\[
+0\ \le\ \Phi_\eps(U)-U\log U=U\log\Bigl(1+\frac\eps U\Bigr)+\eps\log\Bigl(1+\frac U\eps\Bigr)\ \le\ 2\sqrt{\eps U} ,
+\]
+so $|H_\eps-H|\le2\sqrt\eps\,\av{|V|}_\sigma$. With the substitution $\eta=\sqrt\sigma\,\eta'$, \eqref{eq:decay} and dominated convergence we see that $H_\eps$ is continuous on the closed half plane $\re z\ge0$, and that $\av{|V|}_\sigma$ is bounded on bounded subsets of it. So $H_\eps\to H$ locally uniformly as $\eps\to0$. By Lemma~\ref{lem:sub} this gives:
+\begin{equation}\label{eq:super}
+\text{$\Lambda$ is continuous for $\re z\ge0$ and superharmonic for $\re z>0$.}
+\end{equation}
+
+\subsection{The boundary values}
+\begin{lemma}\label{lem:poisson}
+For $\sigma>0$ we have $\displaystyle\int_\R S_\tau\,\frac{\sigma\,d\tau}{\pi(\sigma^2+\tau^2)}\le\Lambda(\sigma)$.
+\end{lemma}
+\begin{proof}
+Let $C_R=(2\pi)^{-n/2}\|\hat R\|_1$. Since $|\xi||\eta|-\sigma|\xi|^2\le|\eta|^2/4\sigma$, we have $|V(z,y+i\eta)|\le C_Re^{|\eta|^2/4\sigma}$ for $\re z=\sigma>0$. So by Lemma~\ref{lem:planch}
+\[
+H(z)\le2\log C_R+\frac{n\sigma+4\sigma^2K}{2\sigma},\qquad \Lambda(z)\ge-2\log C_R-\frac n2 ,
+\]
+and by continuity $\Lambda$ is bounded below on the closed half plane. For $M>0$ let $u_M$ be the Poisson integral of the bounded continuous function $\tau\mapsto\min(S_\tau,M)$; it is bounded and harmonic for $\re z>0$ and has these boundary values. For $\delta>0$ the function $\Lambda-u_M+\delta\log|1+z|$ is superharmonic for $\re z>0$. Its lower limits at the boundary points $i\tau$ are at least $S_\tau-\min(S_\tau,M)\ge0$, and it tends to $+\infty$ as $|z|\to\infty$. By the minimum principle it is nonnegative. Let $\delta\to0$ and then $M\to\infty$.
+\end{proof}
+
+\subsection{The real axis}
+\begin{lemma}\label{lem:real}
+For $\sigma>0$ we have $\Lambda(\sigma)\le S_0+n\log\bigl(1+\frac{4\sigma K}n\bigr)$.
+\end{lemma}
+\begin{proof}
+Let $0<s\le\sigma$. On the real axis $\frac d{ds}=\partial_z+\partial_{\bar z}$, so by \eqref{eq:first}
+\begin{equation}\label{eq:ds}
+\frac d{ds}\bigl(2sK-H_\eps(s)\bigr)=2K+2\re\Bigl\langle\frac{V^2\,\bar q}{|V|^2+\eps}\Bigr\rangle_s .
+\end{equation}
+Let $a$ be a real number, which we choose later, let $L_j=V_j+a\zeta_jV$ and $\zeta\cdot\zeta=\sum_j\zeta_j^2$. Then
+\[
+q=\sum_jL_j^2-2aV\sum_j\zeta_jV_j-a^2(\zeta\cdot\zeta)V^2 .
+\]
+We insert this into \eqref{eq:ds} and use $|V^2|/(|V|^2+\eps)\le1$ for the first sum. With $\theta_\eps=|V|^2/(|V|^2+\eps)$ the last term of \eqref{eq:ds} is at most
+\[
+2\sum_j\av{|L_j|^2}_s-2\re\Bigl\langle\theta_\eps\bar V\Bigl(2a\sum_j\zeta_jV_j+a^2(\zeta\cdot\zeta)V\Bigr)\Bigr\rangle_s .
+\]
+The entire function $V(s,\cdot)$ does not vanish identically, so $\theta_\eps\to1$ almost everywhere as $\eps\to0$. In the limit the bound becomes, after expansion of $|L_j|^2$,
+\[
+2\sum_j\av{|V_j|^2}_s+4a\re\sum_j\av{(\bar\zeta_j-\zeta_j)V_j\bar V}_s+2a^2\av{(|\zeta|^2-\re\zeta\cdot\zeta)|V|^2}_s .
+\]
+Here $\bar\zeta_j-\zeta_j=-2i\eta_j$ and $|\zeta|^2-\re\zeta\cdot\zeta=2|\eta|^2$. By Lemma~\ref{lem:planch} the bound is $2K-16asK+4a^2s(n+4sK)$. We choose $a=\frac{2K}{n+4sK}$ and get
+\[
+\limsup_{\eps\to0}\frac d{ds}\bigl(2sK-H_\eps(s)\bigr)\le4K-\frac{16sK^2}{n+4sK}=\frac{4K}{1+4sK/n} .
+\]
+By \eqref{eq:ds} the derivative is at most $2K+2\av{|q|}_s\le4K$ in absolute value. So we can integrate over $0<s<\sigma$ and use Fatou's lemma. As $\Lambda(\sigma)-S_0$ is the limit of $2\sigma K-H_\eps(\sigma)+H_\eps(0)$, it is at most $\int_0^\sigma\frac{4K\,ds}{1+4sK/n}=n\log\bigl(1+\frac{4\sigma K}n\bigr)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:entropy}}\label{sec:endproof}
+If $\hat R\in C_c^\infty(\R^n)$, then \eqref{eq:main} follows from Lemmas~\ref{lem:poisson} and~\ref{lem:real} and from $\log(1+x)\le x$. For a general $R$ we take functions $R_j\to R$ in $\cS(\R^n)$ with $\|R_j\|_2=1$ and $\hat R_j\in C_c^\infty(\R^n)$. Then $e^{i\tau\Delta}R_j\to e^{i\tau\Delta}R$ in $\cS(\R^n)$, so $S_\tau(R_j)\to S_\tau(R)$ for every $\tau$, and $\|\nabla R_j\|_2\to\|\nabla R\|_2$. Moreover, since $\|xe^{i\tau\Delta}R_j\|_2\le\|xR_j\|_2+2|\tau|\|\nabla R_j\|_2$,
+\[
+-2\log\frac{\|\hat R_j\|_1}{(2\pi)^{n/2}}\ \le\ S_\tau(R_j)\ \le\ \frac n2\log\Bigl(\frac{2\pi e}n\int|x|^2|e^{i\tau\Delta}R_j|^2dx\Bigr)\ \le\ C\bigl(1+\log(2+|\tau|)\bigr)
+\]
+with $C$ independent of $j$. By dominated convergence \eqref{eq:main} holds for $R$.
+
+Let $R(x)=ce^{-|x|^2/4v}$. Then $|e^{i\tau\Delta}R|^2$ is the density of the normal distribution with covariance matrix $\frac{v^2+\tau^2}v\,\mathrm{Id}$, and $S_\tau=\frac n2\log\bigl(2\pi e\,\frac{|v+i\tau|^2}v\bigr)$. The function $\log|v+z|^2$ is harmonic for $\re z>-v$ and grows logarithmically, so the left side of \eqref{eq:main} is $\frac n2\log\bigl(2\pi e\,\frac{(v+\sigma)^2}v\bigr)=S_0+n\log(1+\frac\sigma v)$. As $\|\nabla R\|_2^2=\frac n{4v}$, this is the middle term of \eqref{eq:main}. For $\sigma\to0$ it is $S_0+4\sigma\|\nabla R\|_2^2+O(\sigma^2)$. So the constant $4$ is best possible.\qed
+
+\subsection{Proof of Theorem~\ref{thm:wehrl}}
+Let $R\in\cS(\R^n)$, $\|R\|_2=1$ and $z=\sigma+i\tau$ with $\sigma>0$. Then $V(z,\zeta)=(4\pi z)^{-n/2}\int R(x)\,e^{-(x-\zeta)\cdot(x-\zeta)/4z}dx$. For $\zeta=y+i\eta$ let
+\begin{equation}\label{eq:ak}
+a=y+\frac\tau\sigma\eta,\qquad k=-\frac\eta{2\sigma} .
+\end{equation}
+Then $x-\bar\zeta=(x-a)+\frac{i\bar z}\sigma\eta$, and therefore
+\[
+\frac{(x-\bar\zeta)\cdot(x-\bar\zeta)}{4\bar z}=\frac{|x-a|^2}{4\bar z}-ik\cdot(x-a)-\frac{\bar z|\eta|^2}{4\sigma^2} .
+\]
+So $|V(z,\zeta)|=(4\pi|z|)^{-n/2}e^{|\eta|^2/4\sigma}c_z^{-1}|\ip{g_{z;a,k}}R|$. Here $c_z^{-2}=\int e^{-\sigma|x|^2/2|z|^2}dx=(2\pi|z|^2/\sigma)^{n/2}$, and we get $|V|^2w_\sigma(\eta)=(4\pi\sigma)^{-n}Q_z(a,k)$. Since $dy\,d\eta=(2\sigma)^nda\,dk$,
+\begin{equation}\label{eq:husimi}
+|V(z,y+i\eta)|^2w_\sigma(\eta)\,dy\,d\eta=Q_z(a,k)\,\frac{da\,dk}{(2\pi)^n} .
+\end{equation}
+Let $\hat R\in C_c^\infty(\R^n)$. We take the logarithm of $|V|^2w_\sigma=(4\pi\sigma)^{-n}Q_z$ and integrate against \eqref{eq:husimi}. By Lemma~\ref{lem:planch} the result is $-\Lambda(z)-\frac n2\log(2\pi e\sigma)=-W(z)-n\log(4\pi\sigma)$, that is,
+\begin{equation}\label{eq:LW}
+\Lambda(z)=W(z)+\frac n2\log\frac{8\pi\sigma}e .
+\end{equation}
+So Theorem~\ref{thm:wehrl} follows from \eqref{eq:super}. For a general $R$ take $R_j\to R$ as in Section~\ref{sec:endproof}. Then $\ip{g_{z;a,k}}{R_j}\to\ip{g_{z;a,k}}R$, uniformly for $z$ in compact subsets of the half plane, also after multiplication by any power of $1+|a|+|k|$. So the corresponding Wehrl entropies converge locally uniformly, and the limit of $W+\frac n2\log\sigma$ is superharmonic. For $R(x)=ce^{-|x|^2/4v}$ the function $Q_z$ is Gaussian, and one finds $W(z)=n+\frac n2\log\frac{|v+z|^2}{4v\sigma}$. So here $W+\frac n2\log\sigma$ is harmonic.\qed
+
+\subsection{Proof of Corollary~\ref{cor:gauss}}
+Let $R(x)=(2\pi)^{-n/4}e^{-|x|^2/4}F(x)$, so $\|R\|_2=1$, and let $\partial_j^*=y_j-\partial_j$ be the adjoint of $\partial_j$ in $L^2(\gamma)$. Let $\nu=\int|\nabla F|^2d\gamma$ and $\omega=\sum_j\int\bar F\,\partial_j^2F\,d\gamma$.
+
+(1) For $\theta=\arctan\tau$ and $v_\tau=1+\tau^2$ we have
+\[
+|e^{i\tau\Delta}R(x)|^2=(2\pi v_\tau)^{-n/2}e^{-|x|^2/2v_\tau}\,|F_\theta(x/\sqrt{v_\tau})|^2 .
+\]
+It is enough to compare the coefficients of the powers of $b\in\C^n$ for $F(y)=e^{b\cdot y-b\cdot b/2}$, the generating function of the Hermite polynomials, for which $F_\theta(y)=\exp(e^{-i\theta}b\cdot y-\frac12e^{-2i\theta}b\cdot b)$. In this case
+\[
+e^{z\Delta}\exp\Bigl(-\frac{|x|^2}4+b\cdot x-\frac{b\cdot b}2\Bigr)=(1+z)^{-n/2}\exp\Bigl(-\frac{|x|^2}{4(1+z)}+\frac{b\cdot x}{1+z}-\frac{1-z}{1+z}\,\frac{b\cdot b}2\Bigr),
+\]
+and for $z=i\tau$ we have $1+z=\sqrt{v_\tau}\,e^{i\theta}$ and $\frac{1-z}{1+z}=e^{-2i\theta}$.
+
+(2) Since $y_j=\partial_j+\partial_j^*$, $\partial_j\partial_j^*=\partial_j^*\partial_j+1$ and $\partial_je^{-i\theta N}=e^{-i\theta}e^{-i\theta N}\partial_j$, we have $\frac12\int|y|^2|F_\theta|^2d\gamma=\nu+\frac n2+\re(e^{-2i\theta}\omega)$ and
+\[
+4\|\nabla R\|_2^2=\sum_j\int|2\partial_jF-y_jF|^2d\gamma=\sum_j\int|(\partial_j-\partial_j^*)F|^2d\gamma=2\nu+n-2\re\omega .
+\]
+
+(3) By (1) and (2) $S_\tau=\frac n2\log(2\pi v_\tau)+\nu+\frac n2+\re(e^{-2i\theta}\omega)-h(\theta)$. The map $z\mapsto\frac{1-z}{1+z}$ is conformal from the half plane onto the unit disc. It maps $i\tau$ to $e^{-2i\theta}$. Let $\sigma>0$ be the point that is mapped to $\varrho$, so that $\frac\sigma{1+\sigma}=\frac{1-\varrho}2$. Then the measure $\frac{\sigma d\tau}{\pi(\sigma^2+\tau^2)}$ becomes $dP(\theta)=\frac{1-\varrho^2}{1-2\varrho\cos2\theta+\varrho^2}\frac{d\theta}\pi$ on $(-\frac\pi2,\frac\pi2)$, with $\int e^{-2i\theta}dP=\varrho$ and $\int\log v_\tau\,dP=2\log(1+\sigma)$. So Theorem~\ref{thm:entropy} says that
+\[
+n\log(1+\sigma)-(1-\varrho)\re\omega+h(0)-\int h\,dP\ \le\ n\log\Bigl(1+\frac{4\sigma}n\|\nabla R\|_2^2\Bigr) .
+\]
+By $\log x\le\log x_0+\frac{x-x_0}{x_0}$ with $x_0=1+\sigma$ and by (2) the right side is at most
+\[
+n\log(1+\sigma)+\frac{\sigma(4\|\nabla R\|_2^2-n)}{1+\sigma}=n\log(1+\sigma)+(1-\varrho)(\nu-\re\omega) .
+\]
+This gives $h(0)-\int h\,dP\le(1-\varrho)\nu$.\qed
+
+\begin{remark}
+(1) One can also prove Corollary~\ref{cor:gauss} directly, with the arguments of this section for the Gaussian measures on $\C^n$ with $\int\zeta_j\bar\zeta_k=\delta_{jk}$ and $\int\zeta_j\zeta_k=c\,\delta_{jk}$, $|c|<1$, in place of $w_\sigma(\eta)dy\,d\eta$. Then Theorem~\ref{thm:entropy} follows from it: apply it to $F(x)=(2\pi v)^{n/4}e^{|x|^2/4}R(\sqrt v\,x)$ with $v=n/(4\|\nabla R\|_2^2)$, after an approximation. So the two inequalities are equivalent.
+
+(2) Another proof of Lemma~\ref{lem:real} uses that $\Lambda(\sigma)+\frac n2\log(2\pi e\sigma)$ is the entropy of the density $|V|^2w_\sigma$ on $\R^{2n}$, and that it is at most the sum of the entropies of the two marginals. By Lemma~\ref{lem:planch} the marginal in $\eta$ has entropy at most $\frac n2\log(2\pi e\sigma(1+4\sigma K/n))$. The marginal in $y$ is the convolution $|R|^2*w_\sigma$. Its entropy is at most $S_0+\frac n2\log(1+4\sigma K/n)$, by the concavity of the entropy power (Costa \cite{Cos85}) and because the Fisher information of $|R|^2$ is at most $4K$.
+\end{remark}
+
+\section{The functional \texorpdfstring{$M_f$}{M(f)}}\label{sec:M}
+Throughout this section $0<\alpha<1$ and $p=\frac2{1-\alpha}>2$. The supremum in \eqref{eq:M} is taken over a compact set and is attained. For $u\ge0$ we have $P_\sigma u\ge0$, and $P_\sigma u>0$ if $\sigma>0$ and $u\ne0$. For fixed $u$ the supremum over $v$ is $\|P_\sigma(f(P_\sigma u)^\alpha)\|_2$. For $u=1$ this is $\|P_\sigma f\|_2>0$, so $M_f$ is finite. As the supremum of a jointly continuous function over a compact set, $M_f$ is continuous on $[0,\infty)$.
+
+\subsection{Why convexity would be enough}
+\begin{lemma}\label{lem:large}
+If $f\in\cT_d$, $f\ne0$, then there are $C_f$ and $\sigma_n$ with $M_f(\sigma)\le C_f-d\sigma$ for $\sigma\ge\sigma_n$.
+\end{lemma}
+\begin{proof}
+Let $u\ge0$, $\|u\|_2=\|v\|_2=1$ and $a=\M u$. Since $u\le2^{n/2}$, we have $1=\M u^2\le2^{n/2}a$, so $a>0$; also $a\le1$. For complex $\rho$ with $|\rho|\le r_n=2^{-n-1}$ let $u_\rho=\sum_S\rho^{|S|}\M(uW_S)W_S=a(1+g_\rho)$ and $v_\rho=\sum_S\rho^{|S|}\M(vW_S)W_S$. As $|\M(uW_S)|\le a$ and $|\M(vW_S)|\le1$, we have $|g_\rho|\le2^nr_n=\frac12$ and $|v_\rho|\le2^n$. So $G(\rho)=a^\alpha\M f(1+g_\rho)^\alpha v_\rho$ is holomorphic for $|\rho|<r_n$ and bounded by $2^{n+1}\|f\|_1$. The coefficient of $\rho^l$ in $(1+g_\rho)^\alpha v_\rho$ is a linear combination of products $W_{S_1}\cdots W_{S_k}$ with $|S_1|+\dots+|S_k|=l$, hence a polynomial of degree at most $l$, and for $l<d$ it is orthogonal to $f$. So $G$ has a zero of order at least $d$ at $0$, and by the Schwarz lemma $|G(\rho)|\le2^{n+1}\|f\|_1(\rho/r_n)^d$ for $0<\rho<r_n$. For $\rho=e^{-\sigma}$ we have $G(\rho)=\M f(P_\sigma u)^\alpha P_\sigma v$. The bound does not depend on $u$, $v$.
+\end{proof}
+
+\begin{proposition}\label{prop:chain}
+Let $f\in\cT_d$, $f\ne0$, $R=|f|^{p/2}\sgn f$.
+\begin{enumerate}
+\item[(a)] If $M_f$ is convex, then \eqref{eq:strong} holds.
+\item[(b)] If \eqref{eq:strong} holds, then \eqref{eq:SC} holds.
+\item[(c)] If \eqref{eq:SC} holds, then $\M|f|^{p-2}f\,Nf\ge\frac{2d}p\M|f|^p$. If this is true for all $f\in\cT_d$, then $\|P_tf\|_p\le e^{-2dt/p}\|f\|_p$ for all $f\in\cT_d$ and $t\ge0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) For $0<\sigma<\sigma'$ convexity and Lemma~\ref{lem:large} give $M_f(\sigma)\le(1-\frac\sigma{\sigma'})M_f(0)+\frac\sigma{\sigma'}(C_f-d\sigma')$ if $\sigma'$ is large. Let $\sigma'\to\infty$.
+
+(b) We may assume $\M R^2=\M|f|^p=1$, so $\log\|f\|_p=0$. For $u=|R|$, $v=R$ let $G(\sigma)=\M f(P_\sigma|R|)^\alpha P_\sigma R$. Then $G(\sigma)\le e^{-d\sigma}$ and $G(0)=1$, because $f|R|^\alpha=R$. Only points with $f\ne0$ contribute to $G$, and there $|R|>0$. So $G$ is differentiable at $0$, and since $f|R|^{\alpha-1}R=|R|$ on these points,
+\[
+-d\ge G'(0)=-\alpha\M|R|\,N|R|-\M R\,NR .
+\]
+
+(c) For real $a$, $b$ and $\varphi(a)=|a|^{p/2}\sgn a$ we claim
+\begin{equation}\label{eq:pointwise}
+(\varphi(a)-\varphi(b))^2+\alpha(|\varphi(a)|-|\varphi(b)|)^2\le\tfrac p2\,(|a|^{p-2}a-|b|^{p-2}b)(a-b) .
+\end{equation}
+If $a>b\ge0$, then by the Cauchy--Schwarz inequality $(a^{p/2}-b^{p/2})^2=\bigl(\frac p2\int_b^as^{p/2-1}ds\bigr)^2\le\frac{p^2}{4(p-1)}(a-b)(a^{p-1}-b^{p-1})$. As $1+\alpha=\frac{2(p-1)}p$, this is \eqref{eq:pointwise}. For values $a>0$ and $-b<0$ the left side is $(1+\alpha)(a^p+b^p)+2(1-\alpha)(ab)^{p/2}=(2-\frac2p)(a^p+b^p)+\frac4p(ab)^{p/2}$. The right side is $\frac p2(a^p+b^p+a^{p-1}b+ab^{p-1})\ge\frac p2(a^p+b^p)+p(ab)^{p/2}$. Since $\frac p2-2+\frac2p=\frac{(p-2)^2}{2p}\ge0$ and $p\ge\frac4p$, \eqref{eq:pointwise} follows. The other cases follow by symmetry and continuity.
+
+If $x^i$ is $x$ with the $i$-th sign changed, then $\M gNh=\frac14\sum_i\M(g(x)-g(x^i))(h(x)-h(x^i))$. So \eqref{eq:pointwise} gives $\M RNR+\alpha\M|R|N|R|\le\frac p2\M|f|^{p-2}fNf$, and with \eqref{eq:SC} the first claim of (c) follows. If it holds for all elements of $\cT_d$, it holds for $P_tf$, and $\frac d{dt}\M|P_tf|^p=-p\,\M|P_tf|^{p-2}P_tf\,NP_tf\le-2d\,\M|P_tf|^p$.
+\end{proof}
+
+\begin{remark}\label{rem:gaussSC}
+In Gauss space \eqref{eq:SC} is true. Let $f$ be a real polynomial on $\R^n$ without Hermite terms of degree less than $d$, let $R=|f|^{p/2}\sgn f$, and replace $\M gNg$ by $\int|\nabla g|^2d\gamma$. As $|\nabla|R||=|\nabla R|=\frac p2|f|^{p/2-1}|\nabla f|$ almost everywhere, the left side of \eqref{eq:SC} is $(1+\alpha)\frac{p^2}4\int|f|^{p-2}|\nabla f|^2d\gamma=\frac p2\int|f|^{p-2}fNf\,d\gamma$. So here \eqref{eq:SC} is the same as $\int|f|^{p-2}fNf\,d\gamma\ge\frac{2d}p\int|f|^pd\gamma$, and this is \cite[Theorem~1.1(b)]{GS}. On the cube \eqref{eq:SC} is stronger than the corresponding inequality for $f$.
+\end{remark}
+
+\subsection{Proof of Proposition~\ref{prop:dec}}
+By homogeneity we may assume $\|f\|_p=1$. Suppose first that $M_f(\frac Cd)\le\log\frac12$ for all $d$ and all $f\in\cT_d$ with $\|f\|_p=1$. For such an $f$ let $R=|f|^{p/2}\sgn f$, $k=\M RNR$ and $\sigma=\frac Cd$. We use $u=|R|$, $v=R$ and $f|R|^\alpha=R$:
+\[
+\tfrac12\ge\M f(P_\sigma|R|)^\alpha P_\sigma R=1-\M R(R-P_\sigma R)-\M f\bigl(|R|^\alpha-(P_\sigma|R|)^\alpha\bigr)P_\sigma R .
+\]
+Here $\M R(R-P_\sigma R)\le\sigma k$, since $1-e^{-x}\le x$ for $x\ge0$. By H\"older's inequality with $\frac1p+\frac\alpha2+\frac12=1$ and by $|b^\alpha-c^\alpha|\le|b-c|^\alpha$ for $b,c\ge0$, the last term is at most $\||R|-P_\sigma|R|\|_2^\alpha\le(\sigma\M|R|N|R|)^{\alpha/2}\le(\sigma k)^{\alpha/2}$, since $(1-e^{-x})^2\le x$. So $\sigma k+(\sigma k)^{\alpha/2}\ge\frac12$, and therefore $\sigma k\ge\kappa$ with some $\kappa=\kappa(\alpha)>0$. With \eqref{eq:pointwise} we get $\frac p2\M|f|^{p-2}fNf\ge k\ge\frac{\kappa d}C\M|f|^p$ for all $f\in\cT_d$. As in the proof of Proposition~\ref{prop:chain}(c) this gives \eqref{eq:HS} with $c_p=\frac{2\kappa}{pC}$.
+
+Now let \eqref{eq:HS} be true. Let $f\in\cT_d$, $\|f\|_p=1$, $u\ge0$, $\|u\|_2=\|v\|_2=1$, $\sigma>0$ and $U=P_\sigma u$, $V_0=P_\sigma v$, $G=U^\alpha V_0$. By H\"older's inequality $\|G\|_{p'}\le1$, where $p'=\frac p{p-1}$, so for $t>0$
+\[
+\M fG=\M f(G-P_tG)+\M(P_tf)\,G\le\|G-P_tG\|_{p'}+e^{-c_pdt} .
+\]
+Let $x$ be uniformly distributed on the cube, and let $y$ be a random point such that $\M\varphi(x)\psi(y)=\M\varphi P_t\psi$ for all $\varphi$, $\psi$. By Jensen's inequality $\|G-P_tG\|_{p'}\le(\M|G(x)-G(y)|^{p'})^{1/p'}$. We have
+\[
+|G(x)-G(y)|\le|U(x)-U(y)|^\alpha|V_0(x)|+U(y)^\alpha|V_0(x)-V_0(y)| ,
+\]
+and $\M|U(x)-U(y)|^2=2\M U(U-P_tU)\le2t\,\M uNe^{-2\sigma N}u\le\frac t{e\sigma}$, because $xe^{-2\sigma x}\le\frac1{2e\sigma}$; the same holds for $V_0$. So by the inequalities of Minkowski and H\"older $\|G-P_tG\|_{p'}\le2(\frac t{e\sigma})^{\alpha/2}$ for $t\le e\sigma$. Take $t=\delta\sigma$, where $\delta=\delta(\alpha)$ is so small that this is at most $\frac14$, and then $\sigma=\frac Cd$ with $e^{-c_p\delta C}\le\frac14$. Then $\M fG\le\frac12$ for all $u$, $v$.\qed
+
+\subsection{Nonnegative functions: proof of Theorem~\ref{thm:M}(a)}
+Let $f\ge0$, $f\ne0$ and $\sigma_0>0$, and let $(u,v)$ be a maximizing pair in \eqref{eq:M} for $\sigma=\sigma_0$. Since $|P_{\sigma_0}v|\le P_{\sigma_0}|v|$, we may assume $v\ge0$. As $P_{\sigma_0}u>0$, the function
+\[
+\phi(z)=\M f\,(P_zu)^\alpha P_zv,\qquad P_z=e^{-zN},
+\]
+is defined and holomorphic for complex $z$ near $\sigma_0$, with the branch of the power that is positive at $z=\sigma_0$. Let $z=\sigma+i\tau$ and $u_\tau=|e^{-i\tau N}u|$, $v_\tau=|e^{-i\tau N}v|$. Then $\|u_\tau\|_2=\|v_\tau\|_2=1$, and since $P_\sigma$ has a positive kernel, $|P_zu|\le P_\sigma u_\tau$ and $|P_zv|\le P_\sigma v_\tau$. As $f\ge0$,
+\[
+|\phi(z)|\le\M f\,(P_\sigma u_\tau)^\alpha P_\sigma v_\tau\le e^{M_f(\sigma)},\qquad \phi(\sigma_0)=e^{M_f(\sigma_0)}>0 .
+\]
+The function $\log|\phi|$ is harmonic near $\sigma_0$. So $M_f(\sigma_0)$ is at most the mean value of $z\mapsto M_f(\re z)$ over each small circle around $\sigma_0$. Since $M_f$ is continuous and $\sigma_0>0$ is arbitrary, and since a translation in the direction of $i\R$ changes nothing, $z\mapsto M_f(\re z)$ is subharmonic for $\re z>0$. A subharmonic function that depends only on $\re z$ is convex in this variable. By continuity $M_f$ is convex on $[0,\infty)$.\qed
+
+\begin{remark}
+The proof works for every symmetric Markov semigroup on a finite probability space whose kernels are positive for $\sigma>0$. Without the last assumption one can replace $N$ by $N+\eps(1-\M)$ and let $\eps\to0$.
+\end{remark}
+
+\subsection{The second derivative at zero: proof of Theorem~\ref{thm:M}(b)}
+Since $M_{cf}=M_f+\log|c|$, we may assume $\|f\|_p=1$. For a probability measure $\mu$ let $\Var_\mu$ be the variance.
+
+\begin{proposition}\label{prop:second}
+Let $f$ have no zeros, $\|f\|_p=1$, $r=|f|^{p/2}$ and $s=\sgn f$. Let $\mu$ be the probability measure with density $r^2$, and
+\[
+A=\frac{Nr}r,\qquad B=\frac{sN(sr)}r,\qquad \loc=\alpha A+B .
+\]
+Then $M_f$ is smooth on some interval $[0,\sigma_f)$, $M_f'(0)=-\int\loc\,d\mu$ and $M_f''(0)=\dfrac2{1-\alpha}\Var_\mu(\loc)$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1.} For $u\ge0$, $\|u\|_2=\|v\|_2=1$ we have $\M fu^\alpha v\le\|fu^\alpha\|_2\le\|f\|_p\|u\|_2^\alpha=1$. Equality in the second step holds only for $u^2=|f|^p$, that is, $u=r$. Since $f=sr^{1-\alpha}$, equality in the first step then holds only for $v=sr$. So $(r,sr)$ is the only maximizing pair for $\sigma=0$. By compactness the maximizing pairs for $\sigma$ tend to $(r,sr)$ as $\sigma\to0$.
+
+\emph{Step 2.} We write $P_\sigma u=re^\xi$ and $P_\sigma v=sre^\eta$ with real functions $\xi$, $\eta$ on the cube. For small $\sigma$ this describes all pairs $(u,v)$ near $(r,sr)$, up to normalization. The operators $L_1g=N(rg)/r$ and $L_2g=N(srg)/(sr)$ are symmetric in $L^2(\mu)$, and $L_11=A$, $L_21=B$. Since $\M u^2=\M re^\xi e^{2\sigma N}(re^\xi)=\int e^\xi e^{2\sigma L_1}e^\xi d\mu$, the logarithm of the quotient $\M f(P_\sigma u)^\alpha P_\sigma v/(\|u\|_2^\alpha\|v\|_2)$ is
+\[
+\Psi(\sigma,\xi,\eta)=\log\int e^{\alpha\xi+\eta}d\mu-\frac\alpha2\log\int e^\xi e^{2\sigma L_1}e^\xi d\mu-\frac12\log\int e^\eta e^{2\sigma L_2}e^\eta d\mu .
+\]
+This function is analytic near $0$ and does not change if constants are added to $\xi$ and $\eta$. So we may assume $\int\xi d\mu=\int\eta d\mu=0$. By the symmetry of $L_1$ the Taylor expansion of the second logarithm is $2\int(\xi+\sigma A)d\mu+2\Var_\mu(\xi+\sigma A)$ up to terms of order three, and similarly for the third one. Hence
+\begin{equation}\label{eq:Psi}
+\Psi=-\sigma\int\loc\,d\mu+\tfrac12\Var_\mu(\alpha\xi+\eta)-\alpha\Var_\mu(\xi+\sigma A)-\Var_\mu(\eta+\sigma B)+O\bigl((\sigma+|\xi|+|\eta|)^3\bigr) .
+\end{equation}
+
+\emph{Step 3.} By the Cauchy--Schwarz inequality $\Var_\mu(\alpha\xi+\eta)\le(1+\alpha)(\alpha\Var_\mu\xi+\Var_\mu\eta)$. As $\frac12(1+\alpha)<1$, the quadratic form in \eqref{eq:Psi} for $\sigma=0$ is negative definite. So by the implicit function theorem $\Psi(\sigma,\cdot,\cdot)$ has for small $\sigma$ exactly one critical point $(\xi_\sigma,\eta_\sigma)$ near $0$. It is a maximum, and it is a smooth function of $\sigma$ with $\xi_0=\eta_0=0$. By Step~1 $M_f(\sigma)=\Psi(\sigma,\xi_\sigma,\eta_\sigma)$ for small $\sigma\ge0$. So $M_f$ is smooth there. Since $\xi_\sigma$, $\eta_\sigma=O(\sigma)$, \eqref{eq:Psi} gives $M_f(\sigma)=-\sigma\int\loc\,d\mu+\sigma^2m+O(\sigma^3)$ with
+\[
+m=\max_{\xi,\eta}\bigl\{\tfrac12\Var_\mu(\alpha\xi+\eta)-\alpha\Var_\mu(\xi+A)-\Var_\mu(\eta+B)\bigr\} .
+\]
+Put $\xi'=\xi+A$, $\eta'=\eta+B$ and $g=\alpha\xi'+\eta'$, so $\alpha\xi+\eta=g-\loc$. For given $g$ the minimum of $\alpha\Var_\mu\xi'+\Var_\mu\eta'$ is $\frac1{1+\alpha}\Var_\mu g$, attained for $\xi'=\eta'=\frac g{1+\alpha}$. So $m=\max_g\{\frac12\Var_\mu(g-\loc)-\frac1{1+\alpha}\Var_\mu g\}$. The maximum is attained for $g=-\frac{1+\alpha}{1-\alpha}\loc$, and it is $\frac1{1-\alpha}\Var_\mu(\loc)$.
+\end{proof}
+
+\subsection{Characters: proof of Theorem~\ref{thm:M}(c)}
+Let $(\cosh y)^\alpha=\sum_{j\ge0}\kappa_jy^j/j!$ for $|y|<\frac\pi2$; so $\kappa_j=0$ for odd $j$. For $m\ge1$ let
+\begin{equation}\label{eq:L}
+L_m=2^{-\alpha(m-1)/2}\Bigl(\sum_{j=0}^m\binom mj\kappa_j^2\Bigr)^{1/2} .
+\end{equation}
+
+\begin{proposition}\label{prop:char}
+Let $f=x_1x_2\cdots x_m$ on $\{-1,1\}^m$. Then $\liminf_{\sigma\to\infty}\bigl(M_f(\sigma)+m\sigma\bigr)\ge\log L_m$. For every $\alpha\in(0,1)$ we have $L_m\to\infty$ as $m\to\infty$.
+\end{proposition}
+\begin{proof}
+Let $u=2^{(m-1)/2}$ at the two points $\pm(1,\dots,1)$ and $u=0$ elsewhere. Then $\|u\|_2=1$ and $\M u=2^{-(m-1)/2}$. The kernel of $P_\sigma$ is $\prod_i(1+\rho x_iy_i)$ with $\rho=e^{-\sigma}$. With $\rho=\tanh t$ and $\mathsf S=x_1+\dots+x_m$ we get
+\[
+P_\sigma u=\M u\cdot\tfrac12\Bigl(\prod_i(1+\rho x_i)+\prod_i(1-\rho x_i)\Bigr)=\M u\,(1-\rho^2)^{m/2}\cosh(t\mathsf S) .
+\]
+For large $\sigma$ we have $m|t|<\frac\pi2$ and $(\cosh t\mathsf S)^\alpha=\sum_j\kappa_jt^j\mathsf S^j/j!$. For $|T|=i$ the coefficient of $W_T$ in the Walsh expansion of $\mathsf S^j$ is $0$ for $j<i$ and $j!$ for $j=i$. So the coefficient of $W_T$ in $(P_\sigma u)^\alpha$ is $(\M u)^\alpha(\kappa_i\rho^i+O(\rho^{i+1}))$. Multiplication by $f$ maps $W_T$ to $W_{T^c}$, and $P_\sigma W_{T^c}=\rho^{m-i}W_{T^c}$. Hence
+\[
+\|P_\sigma(f(P_\sigma u)^\alpha)\|_2=\rho^m(\M u)^\alpha\Bigl(\Bigl(\sum_i\binom mi\kappa_i^2\Bigr)^{1/2}+O(\rho)\Bigr)=e^{-m\sigma}\bigl(L_m+O(e^{-\sigma})\bigr) .
+\]
+The left side is the supremum over $v$ for this $u$, so it is at most $e^{M_f(\sigma)}$. This is the first claim.
+
+For the second claim let $a_j=(j-\frac12)^2\pi^2$. From $\cos w=\prod_{j\ge1}(1-w^2/a_j)$ we get
+\[
+(\cos\sqrt s)^\alpha=\Bigl(1-\frac s{a_1}\Bigr)^\alpha g(s),\qquad g(s)=\prod_{j\ge2}\Bigl(1-\frac s{a_j}\Bigr)^\alpha=\sum_{i\ge0}g_is^i\quad(|s|<a_2=9a_1),
+\]
+and the coefficient of $s^k$ on the left side is $(-1)^k\kappa_{2k}/(2k)!$. We have $(1-\frac s{a_1})^\alpha=1-\sum_{k\ge1}b_k(s/a_1)^k$ with $b_k=|\binom\alpha k|>0$, and $b_kk^{1+\alpha}$ has a positive limit as $k\to\infty$. So $b_{k-i}/b_k\le C(1+i)^{1+\alpha}$ for $1\le i<k$, while $|g_i|a_1^i\le C2^{-i}$. By dominated convergence
+\[
+\frac{(-1)^ka_1^k\kappa_{2k}}{(2k)!\,b_k}=\frac{g_ka_1^k}{b_k}-\sum_{i=0}^{k-1}g_ia_1^i\,\frac{b_{k-i}}{b_k}\ \longrightarrow\ -g(a_1)\ne0\qquad(k\to\infty).
+\]
+So $|\kappa_{2k}|\ge c\,(2k)!\,a_1^{-k}k^{-1-\alpha}$ for large $k$, with some $c>0$. Since $L_m\ge2^{-\alpha m/2}|\kappa_j|$ for the even number $j\in\{m-1,m\}$, we get $L_m\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:M}\textup{(c)}]
+Here $f\in\cT_m$ and $M_f(0)=\log\|f\|_p=0$. If $L_m>1$, then by Proposition~\ref{prop:char} $M_f(\sigma)>-m\sigma$ for all large $\sigma$. So \eqref{eq:strong} with $d=m$ is false for these $\sigma$, and by Proposition~\ref{prop:chain}(a) $M_f$ is not convex. As $L_m\to\infty$, this is so for all $m\ge m_0(\alpha)$. For $p=4$ we have $\alpha=\frac12$ and $\kappa_0,\kappa_2,\kappa_4,\kappa_6=1,\frac12,-\frac14,\frac{19}8$. Hence
+\[
+L_6^2=2^{-5/2}\Bigl(1+\frac{15}4+\frac{15}{16}+\frac{361}{64}\Bigr)=2^{-5/2}\cdot\frac{725}{64}=2.002\ldots>1 .\qedhere
+\]
+\end{proof}
+
+For $p=\frac52,3,4,6,8,10,20$ the smallest $m$ with $L_m>1$ is $5,5,6,6,7,7,8$, and the values of $L_8$ are $22.1$, $18.7$, $11.1$, $5.1$, $3.1$, $2.3$, $1.2$ (rounded; the numbers $\kappa_j$ were computed in rational arithmetic).
+
+\subsection{Characters at a fixed time: proof of Theorem~\ref{thm:M}(d)}
+Let $m$ be even, $f=x_1\cdots x_m$, $\frac1m\le\sigma\le1$, $\rho=e^{-\sigma}$ and $\mathsf S=x_1+\dots+x_m$. For $\psi\in\R$ we have $\M fe^{i\psi\mathsf S}=(i\sin\psi)^m$, so
+\begin{equation}\label{eq:sin}
+(-1)^{m/2}\,\M f\cos(\psi\mathsf S)=\sin^m\psi\ge0 .
+\end{equation}
+Let $0<\theta<\frac\pi2$ and $u=1-\cos(\theta\mathsf S)\ge0$, so $\|u\|_2\le2$. Since $P_\sigma e^{i\theta x_j}=\cos\theta+i\rho x_j\sin\theta$,
+\[
+P_\sigma u=1-\lambda^m\cos(\varphi\mathsf S),\qquad \lambda e^{i\varphi}=\cos\theta+i\rho\sin\theta,\quad 0<\lambda<1,\quad 0<\varphi<\tfrac\pi2 .
+\]
+For $|w|<1$ we have $(1-w)^\alpha=1-\sum_{k\ge1}b_kw^k$ with $b_k=|\binom\alpha k|>0$, and $\cos^kx=2^{-k}\sum_{j=0}^k\binom kj\cos((k-2j)x)$. So by \eqref{eq:sin}
+\[
+-(-1)^{m/2}\,\M f(P_\sigma u)^\alpha=\sum_{k\ge1}b_k\lambda^{mk}2^{-k}\sum_{j=0}^k\binom kj\sin^m\bigl((k-2j)\varphi\bigr) .
+\]
+All terms are nonnegative. We keep only the terms with $j=0$ and $j=k$ for one number $k\ge2$, and we choose $\theta$ so that $\varphi=\frac\pi{2k}$, that is, $\tan\theta=e^\sigma\tan\varphi$. With $v=\pm1$ and the normalized function $u/\|u\|_2$ this gives
+\[
+M_f(\sigma)\ge\log\bigl(b_k2^{1-k}\lambda^{mk}\bigr)-\alpha\log2 .
+\]
+Now $\lambda\cos\varphi=\cos\theta$, so $\lambda^{-2}=\cos^2\varphi\,(1+e^{2\sigma}\tan^2\varphi)=1+(e^{2\sigma}-1)\sin^2\varphi$. Since $e^{2\sigma}-1\le(e^2-1)\sigma$ for $0\le\sigma\le1$, we get
+\[
+-mk\log\lambda\le\frac{mk}2(e^2-1)\sigma\,\frac{\pi^2}{4k^2}\le\frac{8m\sigma}k .
+\]
+Let $k=1+\lceil\sqrt{m\sigma}\,\rceil$. As $m\sigma\ge1$, we have $2\le k\le3\sqrt{m\sigma}$, and $-\log b_k\le C_\alpha\log k$ because $b_kk^{1+\alpha}$ has a positive limit. So
+\[
+-M_f(\sigma)\le\frac{8m\sigma}k+k\log2+C_\alpha\log k+\log2\le C_\alpha'\sqrt{m\sigma} .\qed
+\]
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{HMO17}
+
+\bibitem[Bec75]{Bec75} W.~Beckner, \emph{Inequalities in Fourier analysis}, Ann.\ of Math.\ (2) \textbf{102} (1975), no.~1, 159--182.
+
+\bibitem[Car91]{Car91} E.~A.~Carlen, \emph{Some integral identities and inequalities for entire functions and their application to the coherent state transform}, J.\ Funct.\ Anal.\ \textbf{97} (1991), no.~1, 231--249.
+
+\bibitem[Cort26]{Cort26} B.~Cortooms, \emph{Almost linear heat smoothing on the Hamming cube for exponents at least two}, unrefereed preprint, version~2, 17~December 2026, \url{https://hexagonmath.org/2612.03357v2}.
+
+\bibitem[Cos85]{Cos85} M.~H.~M.~Costa, \emph{A new entropy power inequality}, IEEE Trans.\ Inform.\ Theory \textbf{31} (1985), no.~6, 751--760.
+
+\bibitem[Fra23]{Fra23} R.~L.~Frank, \emph{Sharp inequalities for coherent states and their optimizers}, Adv.\ Nonlinear Stud.\ \textbf{23} (2023), 20220050.
+
+\bibitem[Gar05]{Gar05} P.~Garbaczewski, \emph{Differential entropy and time}, Entropy \textbf{7} (2005), no.~4, 253--299; arXiv:quant-ph/0408192.
+
+\bibitem[Gra81]{Gra81} M.~Grabowski, \emph{The spreading of free wave packets and the entropy of position}, J.\ Math.\ Phys.\ \textbf{22} (1981), 303--305.
+
+\bibitem[Gra86]{Gra86} M.~Grabowski, \emph{The entropy of position and the spreading of wave packets}, Rep.\ Math.\ Phys.\ \textbf{24} (1986), 327--331.
+
+\bibitem[Gro75]{Gro75} L.~Gross, \emph{Logarithmic Sobolev inequalities}, Amer.\ J.\ Math.\ \textbf{97} (1975), no.~4, 1061--1083.
+
+\bibitem[GS]{GS} Curated by Paata Ivanisvili, \emph{The heat smoothing conjecture in Gauss space for exponents at least two}, companion preprint, version~1.0, 2026.
+
+\bibitem[HI26]{HI26} S.~Heilman, P.~Ivanisvili, \emph{A counterexample to Mendel--Naor heat smoothing for $1<p<2$}, unrefereed preprint, 22~December 2026, arXiv:2612.36345.
+
+\bibitem[Hir57]{Hir57} I.~I.~Hirschman, Jr., \emph{A note on entropy}, Amer.\ J.\ Math.\ \textbf{79} (1957), no.~1, 152--156.
+
+\bibitem[HMO17]{HMO17} S.~Heilman, E.~Mossel, K.~Oleszkiewicz, \emph{Strong contraction and influences in tail spaces}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{369} (2017), no.~7, 4843--4863; arXiv:1406.7855.
+
+\bibitem[HSG]{HSG} Curated by Paata Ivanisvili, \emph{Heat smoothing on the Hamming cube for exponents between two and four}, companion preprint, version~1.1, 2026.
+
+\bibitem[Lie78]{Lie78} E.~H.~Lieb, \emph{Proof of an entropy conjecture of Wehrl}, Comm.\ Math.\ Phys.\ \textbf{62} (1978), no.~1, 35--41.
+
+\bibitem[MN14]{MN14} M.~Mendel, A.~Naor, \emph{Nonlinear spectral calculus and super-expanders}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{119} (2014), 1--95; arXiv:1207.4705.
+
+\bibitem[Weh79]{Weh79} A.~Wehrl, \emph{On the relation between classical and quantum-mechanical entropy}, Rep.\ Math.\ Phys.\ \textbf{16} (1979), 353--358.
+
+\end{thebibliography}
+\end{document}
