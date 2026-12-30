@@ -67,7 +67,7 @@ So $\Phi(t)=O(e^{-Bt^p})$ and $\Psi(t)=O(e^{-B't^{p'}})$ with $\frac1p+\frac1{p'
 \end{quote}
 (We quote the author's English file; its \S5 is Section~2.5 of the paper.) In the earlier announcement \cite[p.~121]{N92} he says that he could not obtain a good analogue of the one-sided Morgan theorem for decay in distribution.
 
-If $f$ is small on the whole line and $\hat f$ only on $\Rm$, then there is a uniqueness theorem with the factor $e^{97ab\log ab}$ in place of $e^{66ab}$ \cite[Theorem~2.4]{N93}, and also one with the factor $e^{Cab}$ \cite{SHARP}. In this paper both conditions are one-sided. The difficulty is that smallness in distribution on a half-line gives no analyticity. The exceptional sets may have infinitely many pieces, at all scales and arbitrarily far from the origin, and arguments of Phragm\'en--Lindel\"of type do not apply.
+If $f$ is small on the whole line and $\hat f$ only on $\Rm$, then there is a uniqueness theorem with the factor $e^{97ab\log ab}$ in place of $e^{66ab}$ \cite[Theorem~2.4]{N93}, and also one with the factor $e^{Cab}$ \cite{SHARP}. In this paper both conditions are one-sided. The difficulty is that smallness in distribution on a half-line gives no analyticity. The exceptional sets may have infinitely many pieces, at all scales and arbitrarily far from the origin, and arguments of Phragm\'en--Lindel\"of type do not apply directly.
 
 \subsection{Results}
 For $f\in L^2(\R)$ and $a,b>0$ let
@@ -97,7 +97,7 @@ There is an absolute constant $c>0$ such that for every $f\in L^2(\R)$, $f\ne0$,
 \end{equation}
 \end{theorem}
 
-The number $M(f)$ must depend on $f$, because $f$ can be concentrated far away from $\Rm$. Theorem~\ref{t:Q} contains Nazarov's theorem: if $f$ and $\hat f$ vanish on $\Rm$ outside of sets of finite measure, then $A_f$ and $B_f$ are bounded, so $f=0$.
+The number $M(f)$ must depend on $f$, because $f$ and $\hat f$ can both be concentrated far away from $\Rm$: for $f(x)=2^{1/4}e^{-\pi(x-r)^2+2\pi irx}$ with $r>0$ we have $A_f(M)=B_f(M)=0$ for all $M\le\pi r^2$. Theorem~\ref{t:Q} contains Nazarov's theorem: if $f$ and $\hat f$ vanish on $\Rm$ outside of sets of finite measure, then $A_f$ and $B_f$ are bounded, so $f=0$.
 
 \begin{corollary}\label{c:V}
 Let $\Phi$ and $\Psi$ majorize $|f|$ and $|\hat f|$ in distribution on $\Rm$. Then $f=0$ in each of the following two cases, for $t\to\infty$:
@@ -122,7 +122,7 @@ Then there are $h\in\Hp$ and $X\in[0,C_2a]$ such that $f_1=f-h$ satisfies $\nm{f
 The function $f_1$ has the same negative frequencies as $f$, and its left tail is tiny. So one of the two conditions in distribution has become a condition on a tail. Nothing is assumed about $E$ and $\Sigma$ except their measures.
 
 \subsection{What is not proved, and related results}\label{ss:known}
-For two-sided conditions \eqref{eq:two} gives $A(M)B(M)\ge cM$ for the corresponding quantities. We expect that $\log M$ in \eqref{eq:Q} can be replaced by $M$, but we cannot prove it. More precisely, the following questions remain open. Let $\Phi$ and $\Psi$ majorize $|f|$ and $|\hat f|$ in distribution on $\Rm$.
+For two-sided conditions and $f\ne0$, \eqref{eq:two} gives $A(M)B(M)\ge cM$ for the corresponding quantities and all large $M$. We expect that $\log M$ in \eqref{eq:Q} can be replaced by $M$, but we cannot prove it. More precisely, the following questions remain open. Let $\Phi$ and $\Psi$ majorize $|f|$ and $|\hat f|$ in distribution on $\Rm$.
 \begin{enumerate}
 \item[(Q1)] Is there an absolute constant $C$ such that $\liminf_{a,b\to\infty}e^{Cab}(\alpha_f(a)+\beta_f(b))=0$ implies $f=0$?
 \item[(Q2)] Let $\Phi(t)=O(e^{-Bt^p})$ and $\Psi(t)=O(e^{-B't^{p'}})$ with $\frac1p+\frac1{p'}=1$. Is $f=0$ if $B^{1/p}B'^{1/p'}$ is large enough in terms of $p$?
@@ -130,12 +130,12 @@ For two-sided conditions \eqref{eq:two} gives $A(M)B(M)\ge cM$ for the correspon
 \end{enumerate}
 A positive answer to (Q1) implies one to (Q2), and this implies one to (Q3). Theorem~\ref{t:U} and Corollary~\ref{c:V} are the analogues for a factor and for majorants that contain one more exponential. So we answer Nazarov's question for very fast decrease, and not for the rates of decrease of Morgan's theorem.
 
-The following is known about (Q1)--(Q3). They have positive answers if one of the two majorants is a majorant on the whole line; this is \cite[Theorem~2.4]{N93} for (Q3), and \cite[Theorem~C]{SHARP} for (Q1) and (Q2). They have positive answers if one of the two conditions is replaced by a condition on a tail, for example $\alpha_f(a)$ by $\int_{-\infty}^{-a}|f|^2$ in (Q1), or by a pointwise bound in (Q2) \cite{SOU,OSM}. In the first case $4\pi^2$ is the best constant, and in (Q1) itself every admissible $C$ is at least $4\pi^2$ \cite{SOU}. For pointwise decay on $\Rm$ of both functions the one-sided Morgan theorem is known with its sharp constant, see \cite[Section~2.3]{N93}, \cite{Dem,BD}. Malman \cite{Mal} studies the consequences of fast decay of $f$ alone on a half-line. Among the known results on two half-lines Kulikov, Nazarov and Sodin \cite[Section~1.1]{KNS} mention only the theorem on sets of finite measure. For the two-sided theory see also \cite{AB,Ben,HJ}.
+The following is known about (Q1)--(Q3). They have positive answers if one of the two majorants is a majorant on the whole line; this is \cite[Theorem~2.4]{N93} for (Q3), and \cite[Theorem~C]{SHARP} for (Q1), and so for (Q2). They have positive answers if one of the two conditions is replaced by a condition on a tail, for example $\alpha_f(a)$ by $\int_{-\infty}^{-a}|f|^2$ in (Q1), or by a pointwise bound in (Q2) \cite{SOU,OSM}. In the first case $4\pi^2$ is the best constant, and in (Q1) itself every admissible $C$ is at least $4\pi^2$ \cite{SOU}. For pointwise decay on $\Rm$ of both functions the one-sided Morgan theorem is known with its sharp constant, see \cite[Section~2.3]{N93}, \cite[Theorem~1.6.5]{Dem}, \cite[Theorem~7.2]{BD}. Malman \cite{Mal} studies the consequences of fast decay of $f$ alone on a half-line. Among the known results on two half-lines Kulikov, Nazarov and Sodin \cite[Section~1.1]{KNS} mention only the theorem on sets of finite measure. For the two-sided theory see also \cite{AB,Ben,HJ}.
 
 Some lower bound for $M$ in terms of $ab$ is necessary for a splitting as in Theorem~\ref{t:R} with $M'\ge1$. Wave packets show that $M\ge\frac\pi4ab$ is not enough; see Remark~\ref{r:packet}. We do not know what happens for $M$ between $\frac\pi4ab$ and $\exp(C_1(1+ab))$.
 
 \subsection{The idea of the proof}\label{ss:idea}
-Let $P_-$ be the projection of $L^2(\R)$ onto the functions with frequencies in $\Rm$. Theorem~\ref{t:R} follows if we find a point $-X$ such that $P_-(f\one_{(-\infty,-X)})$ is tiny; ``tiny'' means at most a fixed power of $e^{-M}$. We go from $-\infty$ to the right.
+Let $P_-$ be the projection of $L^2(\R)$ onto the functions with frequencies in $\Rm$. Theorem~\ref{t:R} follows if we find a point $-X$ such that $P_-(f\one_{(-\infty,-X)})$ is tiny; ``tiny'' means at most $e^{-\eta M}$, where $\eta>0$ depends only on $ab$. We go from $-\infty$ to the right.
 
 \emph{A small portion of $E$.} Suppose first that $|E|\,|\Sigma|$ is small. Nazarov's proof of the one-sided theorem \cite[Section~2.5]{N93} uses a combination of translates
 \[
@@ -143,9 +143,9 @@ G_L=f+\sum_{k\ge1}q_kf(\cdot-kL),\qquad\hat G_L(\xi)=q(L\xi)\hat f(\xi),
 \]
 where $q$ is a function of period $1$ that is tiny on the image of $\Sigma$ and not large elsewhere. So $G_L$ has almost no negative frequencies, and on $\Rm$ it is almost equal to $f$ outside of the set $e_L=\bigcup_{k\ge1}(E+kL)$. For one period $L$ the set $e_L$ is an obstacle, in particular if $E$ has many pieces. Our main observation is that \emph{every point $z$ of the upper half-plane sees $e_L$ with small harmonic measure for most $L$ in an interval $(\ell,2\ell)$}. This is so for every set $E$ of the given measure. Let $O_L$ be the outer function that is tiny on $e_L$ and has modulus $1$ elsewhere on $\R$. Then $O_Lf$ is almost equal to $O_LG_L$ on all of $\Rm$, and
 \[
-\int_\ell^{2\ell}|O_L(z)|^2\,dL\ \text{ is not small, for all }z .
+\int_\ell^{2\ell}|O_L(z)|^2\,dL\ge\ell\,e^{-cM}\quad\text{for all }z\in\Cp,\ \text{with a small }c .
 \]
-This is the hypothesis of Carleson's corona theorem for infinitely many functions. So there are analytic functions $g_L$ of moderate size with $\int g_LO_L\,dL=1$, and $A=\int g_LO_LG_L\,dL$ is almost equal to $f$ on all of $\Rm$. In this way we find a single function $A$ that is analytic in the upper half-plane and approximates $f$ on the whole half-line, whatever the structure of $E$ is.
+This is the hypothesis of Carleson's corona theorem for infinitely many functions. So there are analytic functions $g_L$ with $\int g_LO_L\,dL=1$ whose size is at most a small power of $e^M$, and $A=\int g_LO_LG_L\,dL$ is almost equal to $f$ on all of $\Rm$. In this way we find a single function $A$ that is analytic in the upper half-plane and approximates $f$ on the whole half-line, whatever the structure of $E$ is.
 
 \emph{The cut.} If $E$ has small density in $(x-s,x)$ for all $s>0$, then Jensen's inequality shows that $A$ is tiny on the vertical line through $x$. By Cauchy's theorem in the quarter-plane to the left of this line, $P_-(f\one_{(-\infty,x)})$ is tiny.
 
@@ -232,14 +232,14 @@ One can take $O(z)=\exp\bigl(-\frac m{\pi i}\int_S\bigl(\frac1{t-z}-\frac t{1+t^
 Let $\cH=L^2([1,2])$. We write the elements of $\cH$ as functions of $L\in[1,2]$, and an analytic function $F:\Cp\to\cH$ as $F(z)=(F_L(z))_{1\le L\le2}$.
 
 \begin{theorem}[corona theorem for infinitely many functions]\label{t:corona}
-There is an absolute constant $C_0$ with the following property. Let $0<\delta\le\frac12$, and let $F:\Cp\to\cH$ be analytic with $\delta\le\nm{F(z)}_\cH\le1$ for all $z\in\Cp$. Then there is an analytic function $g:\Cp\to\cH$ with
+There is an absolute constant $C_0\ge1$ with the following property. Let $0<\delta\le\frac12$, and let $F:\Cp\to\cH$ be analytic with $\delta\le\nm{F(z)}_\cH\le1$ for all $z\in\Cp$. Then there is an analytic function $g:\Cp\to\cH$ with
 \[
 \int_1^2F_L(z)\,g_L(z)\,dL=1\quad\text{and}\quad\nm{g(z)}_\cH\le C_0\,\delta^{-3}\qquad\text{for all }z\in\Cp .
 \]
 \end{theorem}
 
 \begin{proof}[Sources]
-Let $(e_j)_{j\ge1}$ be an orthonormal basis of $\cH$ that consists of real functions, and expand $F=\sum_jF_je_j$, $g=\sum_jg_je_j$. Then $\nm F_\cH^2=\sum|F_j|^2$ and $\int_1^2F_Lg_L\,dL=\sum_jF_jg_j$. So the statement is the corona theorem for a sequence $(F_j)$ of bounded analytic functions with $\delta^2\le\sum|F_j|^2\le1$, and by a conformal map we may replace $\Cp$ by the unit disc. For finitely many functions the theorem is due to Carleson \cite{Car}, with a bound that depends on their number. For sequences, with a bound that is a power of $\frac1\delta$ up to a logarithm, it is due to Rosenblum \cite{Ros}, Tolokonnikov \cite{Tol} and Uchiyama (unpublished, 1980), whose bound is $C\delta^{-2}\log\frac1\delta$. See \cite[(1.1)]{TW} for this statement and \cite{Tre} for a proof with explicit constants.
+Let $(e_j)_{j\ge1}$ be an orthonormal basis of $\cH$ that consists of real functions, and expand $F=\sum_jF_je_j$, $g=\sum_jg_je_j$. Then $\nm F_\cH^2=\sum|F_j|^2$ and $\int_1^2F_Lg_L\,dL=\sum_jF_jg_j$. So the statement is the corona theorem for a sequence $(F_j)$ of bounded analytic functions with $\delta^2\le\sum|F_j|^2\le1$, and by a conformal map we may replace $\Cp$ by the unit disc. For finitely many functions the theorem is due to Carleson \cite{Car}, with a bound that depends on their number. For sequences, with a bound that is a power of $\frac1\delta$ up to a logarithm, it is due to Rosenblum \cite{Ros}, Tolokonnikov \cite{Tol} and Uchiyama (unpublished, 1980), whose bound is $C\delta^{-2}\log\frac1\delta$. See \cite[(1.1)]{TW} for this statement, \cite[Section~3.5]{DKSTW} for the history and \cite{Tre} for a proof with explicit constants.
 \end{proof}
 
 The exponent $3$ is not important. Any bound of the form $C\delta^{-C}$ would be enough.
@@ -537,7 +537,7 @@ and in the same way $\beta_f(b)\le\exp(-e^s)$. Hence $\exp(\exp(C_*ab))(\alpha_f
 \section{Remarks and open questions}\label{s:rem}
 
 \begin{remark}[the roles of $f$ and $\hat f$]
-Let $g=\overline{\hat f}$. Then $\hat g=\bar f$. So Theorem~\ref{t:R} can also be used to remove the exceptional set of $\hat f$: under the hypothesis \eqref{eq:hypR} there is $h\in L^2(\R)$ with $h=0$ on $\Rm$ such that $\hat f-\hat h$ has norm at most $e^{-M'}$ on $(-\infty,-X)$ for some $X\le C_2b$.
+Let $g=\overline{\hat f}$. Then $\hat g=\bar f$. So Theorem~\ref{t:R} can also be used to remove the exceptional set of $\hat f$: under the hypotheses of Theorem~\ref{t:R} there is $h\in L^2(\R)$ with $h=0$ on $\Rm$ such that $\hat f-\hat h$ has norm at most $e^{-M'}$ on $(-\infty,-X)$ for some $X\le C_2b$.
 \end{remark}
 
 \begin{remark}[wave packets]\label{r:packet}
@@ -564,7 +564,7 @@ In Proposition~\ref{p:small} it is necessary that $E$ is sparse at $0$, or some 
 \[
 (1+A_f(M))(1+B_f(M))\ge\rho(M)
 \]
-for every $f\in L^2(\R)$, $f\ne0$, and all $M\ge M(f)$? Theorem~\ref{t:Q} answers this for $\rho(M)=c\log M$.
+for every $f\in L^2(\R)$, $f\ne0$, and all $M\ge M(f)$? Theorem~\ref{t:Q} answers this for $\rho(M)=\max(1,c\log M)$.
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -575,9 +575,10 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem{BD} A.~Bonami and B.~Demange, \emph{A survey on uncertainty principles related to quadratic forms}, Collect. Math. \textbf{57} (2006), Vol. Extra, 1--36.
 \bibitem{Car} L.~Carleson, \emph{Interpolations by bounded analytic functions and the corona problem}, Ann. of Math. (2) \textbf{76} (1962), no.~3, 547--559.
 \bibitem{Dem} B.~Demange, \emph{Uncertainty principles associated to non-degenerate quadratic forms}, M\'em. Soc. Math. Fr. (N.S.) \textbf{119} (2009).
+\bibitem{DKSTW} R.~G.~Douglas, S.~G.~Krantz, E.~T.~Sawyer, S.~Treil and B.~D.~Wick, \emph{A history of the corona problem}, in: The corona problem, Fields Inst. Commun. \textbf{72}, Springer, New York, 2014, 1--29.
 \bibitem{HJ} V.~Havin and B.~J\"oricke, \emph{The uncertainty principle in harmonic analysis}, Ergeb. Math. Grenzgeb. (3) \textbf{28}, Springer, Berlin, 1994.
-\bibitem{KNS} A.~Kulikov, F.~Nazarov and M.~Sodin, \emph{Fourier uniqueness and non-uniqueness pairs}, J. Math. Phys. Anal. Geom. \textbf{21} (2025), no.~1; arXiv:2306.14013.
-\bibitem{Mal} B.~Malman, \emph{Spectral clumping for functions and distributions decreasing rapidly on a half-line}, Amer. J. Math., to appear; arXiv:2310.20188.
+\bibitem{KNS} A.~Kulikov, F.~Nazarov and M.~Sodin, \emph{Fourier uniqueness and non-uniqueness pairs}, J. Math. Phys. Anal. Geom. \textbf{21} (2025), no.~1, 84--130; arXiv:2306.14013.
+\bibitem{Mal} B.~Malman, \emph{Spectral clumping for functions and distributions decreasing rapidly on a half-line}, Amer. J. Math., to appear; arXiv:2310.20188 (there with the title \emph{Spectral clumping for functions decreasing rapidly on a half-line}).
 \bibitem{Mor} G.~W.~Morgan, \emph{A note on Fourier transforms}, J. London Math. Soc. \textbf{9} (1934), no.~3, 187--192.
 \bibitem{N92} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap. Nauchn. Sem. POMI \textbf{201} (1992), 117--123 (Russian); English transl. J. Math. Sci. (N.Y.) \textbf{78} (1996), no.~2, 195--198.
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl. St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717. Quoted from the author's English file of 28 December 1992, archived copy: \url{https://web.archive.org/web/20230322034253/https://users.math.msu.edu/users/fedja/Published/paper.tex}.

@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+
+output of check_lemmas.py:
+sup of the sum over k: (1.5, 2)
+max of (average of om_z(e_L)) / (3/2|E|): 0.626
+Lemma 2.1: max quotient 0.68  Lemma 2.2 (E empty): max quotient 0.35
+
+output of check_packets_and_steps.py:
+e^-pi 0.04321391826377226  lower bound 0.825276884213203
+a=b= 2 tail 0.0003927505882862946 <= e^{-2M} 0.0018674427317079893 True
+a=b= 3 tail 1.0528273642202294e-07 <= e^{-2M} 7.249472515987942e-07 True
+a=b= 5 tail 7.840196524114703e-19 <= e^{-2M} 8.816487111649147e-18 True
+steps / (1+2|E|/c), max over 400 random sets: 0.69
