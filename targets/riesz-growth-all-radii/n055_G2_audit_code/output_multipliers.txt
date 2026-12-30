@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+(a) min over xi in [1e-3,1e2] of beta_l/min(xi^2,xi^-D)
+  k=s=2 l=0: kappa=1e-06: 0.6 kappa=0.001: 0.6 kappa=0.05: 0.611 kappa=0.5: 0.696 kappa=0.9: 0.753 kappa=0.99: 0.763
+  k=s=2 l=1: kappa=1e-06: 0.6 kappa=0.001: 0.6 kappa=0.05: 0.602 kappa=0.5: 0.588 kappa=0.9: 0.535 kappa=0.99: 0.521
+  k=s=2 l=2: kappa=1e-06: 0.176 kappa=0.001: 0.176 kappa=0.05: 0.175 kappa=0.5: 0.165 kappa=0.9: 0.157 kappa=0.99: 0.156
+  k=s=2 l=3: kappa=1e-06: 0.0462 kappa=0.001: 0.0462 kappa=0.05: 0.0466 kappa=0.5: 0.0511 kappa=0.9: 0.0561 kappa=0.99: 0.0574
+  k=s=2 l=6: kappa=1e-06: 0.00355 kappa=0.001: 0.00355 kappa=0.05: 0.00371 kappa=0.5: 0.00556 kappa=0.9: 0.00799 kappa=0.99: 0.00868
+  k=s=3 l=0: kappa=1e-06: 0.628 kappa=0.001: 0.629 kappa=0.05: 0.644 kappa=0.5: 0.774 kappa=0.9: 0.868 kappa=0.99: 0.886
+  k=s=3 l=1: kappa=1e-06: 0.739 kappa=0.001: 0.739 kappa=0.05: 0.742 kappa=0.5: 0.723 kappa=0.9: 0.66 kappa=0.99: 0.642
+  k=s=3 l=2: kappa=1e-06: 0.242 kappa=0.001: 0.242 kappa=0.05: 0.239 kappa=0.5: 0.22 kappa=0.9: 0.207 kappa=0.99: 0.204
+  k=s=3 l=3: kappa=1e-06: 0.0679 kappa=0.001: 0.0679 kappa=0.05: 0.0683 kappa=0.5: 0.0723 kappa=0.9: 0.0775 kappa=0.99: 0.0789
+  k=s=3 l=6: kappa=1e-06: 0.00589 kappa=0.001: 0.0059 kappa=0.05: 0.00613 kappa=0.5: 0.00871 kappa=0.9: 0.012 kappa=0.99: 0.013
+(b) d=4..12, l<=40, sigma=1.5..1.9999: number of non-positive values = 0 ; min for l=0 of xi Im k_0/min(xi^2,xi^-d) = 8.13e-05

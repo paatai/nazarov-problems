@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+J = 3, m_2 = 5.5: terms n = 1, 2: [np.float64(0.8232), np.float64(0.6174)] sum 1.4406 < pi/2 = 1.5708
+J = 4, m_2 = 4.5, eta >= 1: [1.3521 0.7647 0.5579 0.4429] sum 3.1176 < pi;  eta < 1: [0.6055 0.311  0.1892] sum 1.1057 < pi/2
+max Psi = 1.5050 at x = 0.00, eta = 2.73;  min Psi = -1.5708;  pi/2 = 1.5708

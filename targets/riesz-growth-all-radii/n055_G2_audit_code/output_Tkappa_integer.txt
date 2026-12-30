@@ -1,0 +1,41 @@
+Curated by Paata Ivanisvili
+gauss
+  kappa=0.000 T=33.59 renormalised part=33.59 second term=0 I=0.14288 ratio T/I=235.1
+  kappa=0.001 T=33.603 renormalised part=33.562 second term=0.041239 I=0.14296 ratio T/I=235.1
+  kappa=0.010 T=33.726 renormalised part=33.313 second term=0.41292 I=0.14365 ratio T/I=234.8
+  kappa=0.100 T=35.183 renormalised part=30.974 second term=4.2097 I=0.1511 ratio T/I=232.8
+  kappa=0.300 T=40.502 renormalised part=26.634 second term=13.868 I=0.17105 ratio T/I=236.8
+  kappa=0.600 T=61.303 renormalised part=21.855 second term=39.448 I=0.21261 ratio T/I=288.3
+  kappa=0.900 T=218.27 renormalised part=18.598 second term=199.67 I=0.27526 ratio T/I=793
+mix1
+  kappa=0.000 T=6043.3 renormalised part=6043.3 second term=0 I=24.696 ratio T/I=244.7
+  kappa=0.001 T=6044.9 renormalised part=6037.3 second term=7.5551 I=24.705 ratio T/I=244.7
+  kappa=0.010 T=6059.8 renormalised part=5984.3 second term=75.539 I=24.788 ratio T/I=244.5
+  kappa=0.100 T=6252.7 renormalised part=5492.9 second term=759.83 I=25.699 ratio T/I=243.3
+  kappa=0.300 T=7061.3 renormalised part=4618.1 second term=2443.1 I=28.306 ratio T/I=249.5
+  kappa=0.600 T=10521 renormalised part=3720.1 second term=6800.8 I=34.175 ratio T/I=307.9
+  kappa=0.900 T=37417 renormalised part=3161.5 second term=34256 I=43.578 ratio T/I=858.6
+mix2
+  kappa=0.000 T=332.32 renormalised part=332.32 second term=0 I=1.4416 ratio T/I=230.5
+  kappa=0.001 T=332.37 renormalised part=331.95 second term=0.42565 I=1.442 ratio T/I=230.5
+  kappa=0.010 T=332.84 renormalised part=328.59 second term=4.2499 I=1.4451 ratio T/I=230.3
+  kappa=0.100 T=340.42 renormalised part=298.19 second term=42.228 I=1.4832 ratio T/I=229.5
+  kappa=0.300 T=380.97 renormalised part=247.35 second term=133.62 I=1.6129 ratio T/I=236.2
+  kappa=0.600 T=574.36 renormalised part=200.92 second term=373.43 I=1.9569 ratio T/I=293.5
+  kappa=0.900 T=2121.9 renormalised part=177.22 second term=1944.6 I=2.5721 ratio T/I=825
+mix3
+  kappa=0.000 T=15155 renormalised part=15155 second term=0 I=59.656 ratio T/I=254
+  kappa=0.001 T=15164 renormalised part=15144 second term=20.254 I=59.698 ratio T/I=254
+  kappa=0.010 T=15251 renormalised part=15048 second term=202.94 I=60.08 ratio T/I=253.8
+  kappa=0.100 T=16285 renormalised part=14194 second term=2090.6 I=64.306 ratio T/I=253.2
+  kappa=0.300 T=20066 renormalised part=12875 second term=7191.3 I=76.884 ratio T/I=261
+  kappa=0.600 T=34902 renormalised part=12013 second term=22889 I=107.59 ratio T/I=324.4
+  kappa=0.900 T=1.4799e+05 renormalised part=12160 second term=1.3583e+05 I=162.58 ratio T/I=910.2
+two far
+  kappa=0.000 T=67.12 renormalised part=67.12 second term=0 I=0.28556 ratio T/I=235
+  kappa=0.001 T=67.147 renormalised part=67.065 second term=0.082262 I=0.28571 ratio T/I=235
+  kappa=0.010 T=67.393 renormalised part=66.569 second term=0.82369 I=0.28711 ratio T/I=234.7
+  kappa=0.100 T=70.311 renormalised part=61.911 second term=8.3998 I=0.30202 ratio T/I=232.8
+  kappa=0.300 T=80.951 renormalised part=53.265 second term=27.686 I=0.34195 ratio T/I=236.7
+  kappa=0.600 T=122.54 renormalised part=43.729 second term=78.813 I=0.42511 ratio T/I=288.3
+  kappa=0.900 T=436.34 renormalised part=37.22 second term=399.12 I=0.55043 ratio T/I=792.7

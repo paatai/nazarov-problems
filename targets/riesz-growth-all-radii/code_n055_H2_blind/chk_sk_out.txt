@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+k=s=2 kappa=0.05  J/(pi*gamma*Gagliardo): min 15.5815 max 16.4852
+k=s=2 kappa=0.20  J/(pi*gamma*Gagliardo): min 4.0672 max 4.2761
+k=s=2 kappa=0.50  J/(pi*gamma*Gagliardo): min 1.7807 max 1.8242
+k=s=2 kappa=0.80  J/(pi*gamma*Gagliardo): min 1.1976 max 1.2095
+k=s=2 kappa=0.95  J/(pi*gamma*Gagliardo): min 1.0428 max 1.0442
+k=s=2 kappa=0.99  J/(pi*gamma*Gagliardo): min 1.0082 max 1.0085
+k=s=3 kappa=0.05  J/(pi*gamma*Gagliardo): min 17.1323 max 17.5467
+k=s=3 kappa=0.20  J/(pi*gamma*Gagliardo): min 4.3885 max 4.4707
+k=s=3 kappa=0.50  J/(pi*gamma*Gagliardo): min 1.8614 max 1.8776
+k=s=3 kappa=0.80  J/(pi*gamma*Gagliardo): min 1.2186 max 1.2197
+k=s=3 kappa=0.95  J/(pi*gamma*Gagliardo): min 1.0455 max 1.0466
+k=s=3 kappa=0.99  J/(pi*gamma*Gagliardo): min 1.0089 max 1.0089

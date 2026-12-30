@@ -1,0 +1,41 @@
+Curated by Paata Ivanisvili
+1. sup over s of max_{l<12, eta} S_l - pi, by dimension (s in (1,d-1), step 0.05)
+   d =  3: max S - pi = -1.5710 at s = 1.95, l = 0; positive form
+   d =  4: max S - pi = -1.5709 at s = 2.95, l = 0; positive form
+   d =  5: max S - pi = -1.5709 at s = 3.50, l = 0; positive form
+   d =  6: max S - pi = -1.5708 at s = 4.00, l = 0; positive form
+   d =  7: max S - pi = -1.5708 at s = 4.50, l = 0; positive form
+   d =  8: max S - pi = -1.5173 at s = 5.00, l = 0; positive form
+   d =  9: max S - pi = -1.4174 at s = 5.50, l = 0; positive form
+   d = 10: max S - pi = -1.3030 at s = 6.00, l = 0; positive form
+   d = 11: max S - pi = -1.1815 at s = 6.50, l = 0; positive form
+   d = 12: max S - pi = -1.0557 at s = 7.00, l = 0; positive form
+   d = 13: max S - pi = -0.9274 at s = 7.50, l = 0; positive form
+   d = 14: max S - pi = -0.7972 at s = 8.00, l = 0; positive form
+   d = 15: max S - pi = -0.6656 at s = 8.50, l = 0; positive form
+   d = 16: max S - pi = -0.5331 at s = 9.00, l = 0; positive form
+   d = 17: max S - pi = -0.3998 at s = 9.50, l = 0; positive form
+   d = 18: max S - pi = -0.2659 at s = 10.00, l = 0; positive form
+   d = 19: max S - pi = -0.1315 at s = 10.50, l = 0; positive form
+   d = 20: max S - pi = +0.0033 at s = 11.00, l = 0; FORM NOT POSITIVE for some s
+   d = 21: max S - pi = +0.1384 at s = 11.50, l = 0; FORM NOT POSITIVE for some s
+   d = 22: max S - pi = +0.2738 at s = 12.00, l = 0; FORM NOT POSITIVE for some s
+2. border of (C): s = 5 and s = d-3 in large dimensions
+   d =  16: s = 5: max S - pi = -1.04368 (l = 0);  s = d-3: -1.04368 (l = 0)
+   d =  20: s = 5: max S - pi = -0.92554 (l = 0);  s = d-3: -0.92554 (l = 0)
+   d =  30: s = 5: max S - pi = -0.74704 (l = 0);  s = d-3: -0.74704 (l = 0)
+   d =  50: s = 5: max S - pi = -0.57338 (l = 0);  s = d-3: -0.57338 (l = 0)
+   d = 100: s = 5: max S - pi = -0.40269 (l = 0);  s = d-3: -0.40269 (l = 0)
+   d = 400: s = 5: max S - pi = -0.20033 (l = 0);  s = d-3: -0.20033 (l = 0)
+3. for which s > 5 does positivity fail in dimension d?
+   d =  20: bad s from 10.65 to 11.35
+   d =  21: bad s from 9.10 to 13.90
+   d =  24: bad s from 7.95 to 18.05
+   d =  30: bad s from 7.10 to 24.90
+   d =  50: bad s from 6.25 to 45.75
+4. min of S_l over the grid (must be > 0): 1.1252210676025243e-07
+5. asymptotics of b_0 for large xi: b_0 xi^{d+1-s} and b_0(0)
+   d =  3, s = 1.5: b_0(0) formula 9.027; values 9.027 1.7811 3.4953 3.5351 3.5355; limit 2^{2N} * 2MN = 3.5355
+   d =  5, s = 3.5: b_0(0) formula 1.5045; values 1.5045 1.2662 16.124 17.661 17.678; limit 2^{2N} * 2MN = 17.678
+   d = 11, s = 6.5: b_0(0) formula 0.03821; values 0.03821 0.031239 222.15 674.62 684.38; limit 2^{2N} * 2MN = 684.48
+   d = 15, s = 8.0: b_0(0) formula 0.000592; values 0.000592 0.00044493 459.25 6875 7165; limit 2^{2N} * 2MN = 7168

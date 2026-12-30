@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+d = 3, s = 1.5, l = 0: direct 77.1795, formula (2.2) 77.1794, ratio 1.00000
+d = 3, s = 1.5, l = 1: direct 9.02764, formula (2.2) 9.02764, ratio 1.00000
+d = 3, s = 1.5, l = 3: direct 1.59791, formula (2.2) 1.59791, ratio 1.00000
+d = 4, s = 2.5, l = 0: direct 101.603, formula (2.2) 101.603, ratio 1.00000
+d = 4, s = 2.5, l = 1: direct 27.4231, formula (2.2) 27.4231, ratio 1.00000
+d = 4, s = 2.5, l = 3: direct 6.19054, formula (2.2) 6.19054, ratio 1.00000
+d = 5, s = 3.5, l = 0: direct 116.184, formula (2.2) 116.184, ratio 1.00000
+d = 5, s = 3.5, l = 1: direct 42.4973, formula (2.2) 42.4973, ratio 1.00000
+d = 5, s = 3.5, l = 3: direct 11.3026, formula (2.2) 11.3026, ratio 1.00000
+d = 7, s = 3.0, l = 0: direct 5282.82, formula (2.2) 5282.82, ratio 1.00000
+d = 7, s = 3.0, l = 1: direct 961.93, formula (2.2) 961.93, ratio 1.00000
+d = 7, s = 3.0, l = 3: direct 110.139, formula (2.2) 110.139, ratio 1.00000
+d = 8, s = 6.5, l = 0: direct 98.4943, formula (2.2) 98.4942, ratio 1.00000
+d = 8, s = 6.5, l = 1: direct 50.9141, formula (2.2) 50.9141, ratio 1.00000
+d = 8, s = 6.5, l = 3: direct 17.9625, formula (2.2) 17.9625, ratio 1.00000

@@ -1,19 +1,34 @@
 Curated by Paata Ivanisvili
 
-Status: DRAFT, paper audit pending
+# STATUS: paper/reflectionless-growth-all-radii
 
-- Version 0.1 (non-integer orders), 30 December 2026, 02:18 PT. Pages: 18. md5 of `main.tex`: c70240260dc025c7df3d49090cb7e0a8.
-- Title: Growth of reflectionless measures for Riesz transforms at all large radii. Sheet: N055.
-- Sources: `targets/riesz-growth-all-radii/constructor_G.md` (md5 as audited b310cdc00297e49d5ea6b9a956a3f375), `blind_reconstruction_G.md` (md5 0650bc46b2c761d5158c961cf5ad502e). Hostile audit: VALID, all corrections are built in. The paper joins the proof of the constructor and that of the blind reconstruction and takes the shorter one for each part, see `AUDIT.md`, Section 4.
-- New: Theorem 1.1 (all large radii, non-integer 4/3 < s < 3), Theorem 1.3 (Liouville theorem on R^k with a weak hypothesis at small scales). The remark on larger orders was checked by the hostile auditor and by the integrator only.
-- Quoted without proof: `paper/reflectionless-cubic-identity` (final), the facts (F1) to (F4) in Section 2.
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-Points that a paper auditor should attack:
-1. Proposition 3.1 and Corollary 3.2: the cubic estimate at every radius and every centre; the far terms; the constants do not depend on R.
-2. Lemma 4.3 (the far field on the support): the null set in step (i), the choice of the scale r, the two integrals in step (iii).
-3. Proposition 5.1 (one barrier function): the annulus, the pairs with |y| large, the order of the constants C_1, c_1, C_2.
-4. Proposition 6.2 (the form on R^k as a limit from R^(k+1); the factor kappa' in front of the second term) and Proposition 6.3 (the constant does not tend to 0 as kappa' tends to 0; Lemma 6.4).
-5. Lemma 6.5 (heat flow, commutator), Lemma 6.7 (absorption; order of the constants kappa_*, gamma_0, kappa_0).
-6. Lemma 6.8 (maximum principle) and the verification of its hypotheses: the formula for the product of density and field, the exponent (kappa_* - 1)/2, the error terms O(exp(-c/sigma)).
-7. Section 7: the limit measure, the equation (L3), the last computation of exponents.
-8. Theorem 1.3 against Proposition 3.3 of Jaye and Nazarov (what is new).
+"Growth of reflectionless measures for Riesz transforms at all large radii". **Version 2.0**, built 30 December 2026, 04:33 PT (audited draft: 30 December 2026, 03:30 PT). It replaces version 1 (18 pages, non-integer s < 3), whose results are contained in it with the same exponents. Problem N055 (Question 10.4 of Jaye and Nazarov); it stays partial.
+
+| | |
+|---|---|
+| Pages | 38, 12 references (audited draft: 47), `amsart` |
+| `main.tex` | md5 `74e3eeea12806fe4ce572afa1c6fcc71` (audited draft: `53bb060f0770029f07cab1d441039993`) |
+| `main.pdf` | md5 `4793c75e1480b4484d18276ec16bf771` (changes with every build) |
+| `AUDIT_paper_1.md` | md5 `fe8d196630d1fce6a99096c446aa08a2`; ACCEPT WITH FIXES (6 minor, others cosmetic or formal); programs in `code_audit1/` |
+| `AUDIT_paper_2.md` | md5 `ddc79fdc691935421a0bd9cffa38e25e`; ACCEPT WITH FIXES (7 minor, 2 cosmetic); programs in `code_audit2/` |
+| Sources | `targets/riesz-growth-all-radii/`: constructor texts G, G2, R, R2, H2, R3 (md5 in `AUDIT.md` there) |
+| Checks of the sources | `targets/riesz-growth-all-radii/AUDIT.md`: hostile audit VALID and blind reconstruction PROVED for every case |
+| Build | three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no overfull boxes |
+
+Fixes and changes after the audits: `REVISIONS.md`. After the fixes every changed line was read again. One part of the audited draft ("no planes", non-integer s in (4,d-3) for d >= 12) was taken out, because its blind reconstruction is not finished; it is kept for a second paper.
+
+## What is proved
+
+The answer to Question 10.4 is yes, except for its last sentence, for all s in (1,d-1) with s ≠ 3 and [s <= 4, or s >= d-3, or d <= 11, or s an integer and (s = 5 or d <= 19)]. Exponents: Table 1 of the paper. For s = 3 the growth exponent is 4/3 and a little more; this is less than 3/2.
+
+## What is new (as far as we can tell)
+
+1. Theorem 1.1 with the exponents in Table 1.
+2. Theorem 1.2: a Liouville theorem on R^k for measures with a weak bound at small scales, k-1 < s <= k. For nice measures and non-integer s it is Proposition 3.3 of Jaye and Nazarov.
+3. The method: the cluster is thin, and the density at small scales is compared by a blow-up.
+
+## Not checked
+
+The proofs of the facts that are quoted from Jaye and Nazarov, and of the results quoted from companion papers, except where the audits say so.

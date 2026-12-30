@@ -9,6 +9,8 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
@@ -31,10 +33,8 @@
 \newcommand{\cR}{\mathcal{R}}
 \newcommand{\fE}{\mathfrak{E}}
 \newcommand{\ff}{\mathfrak{f}}
-\newcommand{\fh}{\mathfrak{h}}
 \newcommand{\sF}{\mathsf{F}}
 \newcommand{\sU}{\mathsf{U}}
-\newcommand{\lgg}{\mathsf{l}}
 \newcommand{\sT}{\mathsf{T}}
 \newcommand{\bD}{\mathbf{D}}
 \newcommand{\one}{\mathbf{1}}
@@ -52,7 +52,8 @@
 \DeclareMathOperator{\supp}{supp}
 \DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\diver}{div}
-\DeclareMathOperator{\linspan}{span}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cP}{\mathcal{P}}
 
 \begin{document}
 
@@ -60,13 +61,10 @@
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
 \subjclass[2020]{Primary 42B20; Secondary 28A75, 31B15, 35R11}
-\keywords{Reflectionless measure, Riesz transform, non-integer dimension, growth at infinity, Liouville theorem, fractional Laplacian}
+\keywords{Reflectionless measure, Riesz transform, growth at infinity, Liouville theorem, fractional Laplacian, positive quadratic forms}
 
 \begin{abstract}
-Let $1<s<d-1$, and let $\mu\ne0$ be a measure on $\R^d$ with $\mu(B(x,r))\le\Lambda r^s$ for all balls that is reflectionless for the $s$-Riesz transform. Jaye and Nazarov asked whether there is $\eps>0$ with $\mu(B(0,R))\ge R^{s/2+\eps}$ for all sufficiently large $R$. We prove that the answer is yes for all
-non-integer $s\in(1,3)$, with explicit exponents.
-The proof looks at one radius $T$ at which $\mu(B(0,T))$ is small. The mass at distance at least $T$ acts on the inner part of $\mu$ like a linear field that expands in many directions. Therefore the inner part lies in a thin neighbourhood of a plane of dimension $k=\lceil s\rceil$. On this plane we use a Liouville theorem: a measure on $\R^k$ that is reflectionless for the $s$-Riesz transform, $k-1<s<k$, and whose density tends to zero at infinity like a power is zero. It follows that the density of $\mu$ is small at a scale that is much smaller than the inner cluster, and this contradicts a cubic estimate for $\mu$ at this scale.
-
+Let $1<s<d-1$, and let $\mu\ne0$ be a measure on $\R^d$ with $\mu(B(x,r))\le\Lambda r^s$ for all balls that is reflectionless for the $s$-Riesz transform. Jaye and Nazarov asked whether there is $\eps>0$ with $\mu(B(0,R))\ge R^{s/2+\eps}$ for all sufficiently large $R$. We prove that the answer is yes for all $s\ne3$ with $s\le4$ or $s\ge d-3$, for all $s\ne3$ if $d\le11$, for $s=5$, and for all integers $s\ne3$ if $d\le19$. The numbers $\eps$ are explicit except for $s=2$ and $s=4$. The proof looks at one radius $T$ at which $\mu(B(0,T))$ is small. The mass at distance at least $T$ acts on the inner part of $\mu$ like a linear field that expands in many directions. Therefore the inner part lies in a thin neighbourhood of a plane of dimension $k=\lceil s\rceil$. On this plane we use a Liouville theorem: a measure on $\R^k$ that is reflectionless for the $s$-Riesz transform, $k-1<s\le k$, and whose density tends to zero at infinity like a power is zero. It follows that the density of $\mu$ is small at a scale that is much smaller than the inner part, and this contradicts a lower bound that comes from positive quadratic forms.
 \end{abstract}
 
 \maketitle
@@ -86,106 +84,280 @@ does not depend on $\psi$, and $\mu$ is \emph{reflectionless} for the $s$-Riesz 
 \begin{quote}
 Suppose that $\mu$ is a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform with $s\in(1,d-1)$. If $\mu\ne0$, does there exist $\eps>0$ such that $\mu(B(0,R))\ge R^{\frac s2+\eps}$ for all sufficiently large $R>0$? We would be especially interested if one could answer this question with $\eps=\frac s2$.
 \end{quote}
-The answer was known to be yes for $1<s<\frac{1+\sqrt{97}}6\approx1.808$, for $2<s<\frac{1+\sqrt{17}}2\approx2.561$ and, if $d\le11$, for $3<s<\frac{5+\sqrt{217}}6\approx3.288$ \cite[Corollary~4]{CI}. For $1<s\le\frac43$ there is no measure $\mu\ne0$ of this kind \cite[Theorem~1]{CI}.
+The answer was known to be yes for $1<s<\frac{1+\sqrt{97}}6\approx1.808$, for $2<s<\frac{1+\sqrt{17}}2\approx2.562$ and, if $d\le11$, for $3<s<\frac{5+\sqrt{217}}6\approx3.288$ \cite[Corollary~4]{CI}. For $1<s\le\frac43$ there is no measure $\mu\ne0$ of this kind \cite[Theorem~1]{CI}.
 
 \subsection{Results}
-For a non-integer $s$ let $k=\lceil s\rceil$, $u=3s-2k$ and
-\begin{equation}\label{eq:g1}
-g_1(s)=\frac{3s+(s-1)u}{3+2u}=\begin{cases}\dfrac{3s^2-4s+4}{6s-5}&(1<s<2),\\[2ex]\dfrac{s^2-2s+2}{2s-3}&(2<s<3).\end{cases}
-\end{equation}
-
-\begin{theorem}[non-integer orders]\label{t:G}
-Let $d\ge3$, $\frac43<s<3$, $s\ne2$ and $s<d-1$. Let $\mu\ne0$ be a nice reflectionless measure for the $s$-Riesz transform in $\R^d$. Then
+\begin{theorem}\label{t:main}
+Let $d\ge3$, $1<s<d-1$ and $s\ne3$, and suppose that
+\begin{enumerate}
+\item[(i)] $s\le4$, or $s\ge d-3$, or $d\le11$; or
+\item[(ii)] $s$ is an integer, and $s=5$ or $d\le19$.
+\end{enumerate}
+There is $\eps=\eps(d,s)>0$ such that every nonzero nice reflectionless measure $\mu$ for the $s$-Riesz transform in $\R^d$ satisfies
 \[
-\lim_{R\to\infty}R^{-g}\mu(B(0,R))=\infty\qquad\text{for every }g<g_1(s).
+\lim_{R\to\infty}R^{-\frac s2-\eps}\,\mu(B(0,R))=\infty .
 \]
 \end{theorem}
 
-For $s\le\frac43$ there is no such $\mu$. We have $2g_1(s)-s=\frac{8-3s}{6s-5}$ for $\frac43<s<2$ and $2g_1(s)-s=\frac{4-s}{2s-3}$ for $2<s<3$. So $g_1(s)>\frac s2$. The exponent in \cite[Theorem~3(a)]{CI} is $\frac{2k}{3s+3-2k}=\frac{3s-u}{3+u}$, and $g_1(s)$ is larger by $\frac{(s+1)u^2}{(3+u)(3+2u)}$.
+So for these $d$ and $s$ the answer to \cite[Question~10.4]{JN19} is yes, except for its last sentence. In dimensions $d\le11$ the only order that is left is $s=3$. The radius from which on the bound $\mu(B(0,R))\ge R^{\frac s2+\eps}$ holds depends on $\mu$. Table~\ref{tab:cases} shows the exponents, the additional conditions and the places of the proofs. Here $k=\lceil s\rceil$, and
+\begin{equation}\label{eq:g1}
+g_1(s)=\frac{3s+(s-1)(3s-2k)}{3+2(3s-2k)}=\begin{cases}\dfrac{3s^2-4s+4}{6s-5}&(1<s<2),\\[2ex]\dfrac{s^2-2s+2}{2s-3}&(2<s<3).\end{cases}
+\end{equation}
 
-\begin{corollary}\label{c:answer}
-Let $d\ge3$, $1<s<3$ and $s<d-1$, and suppose that $s\ne2$. There is $\eps>0$, which depends only on $s$, such that every nonzero nice reflectionless measure $\mu$ for the $s$-Riesz transform in $\R^d$ satisfies $\mu(B(0,R))\ge R^{\frac s2+\eps}$ for all sufficiently large $R$. So for these $s$ the answer to \cite[Question~10.4]{JN19} is yes, except for its last sentence.
-\end{corollary}
+\begin{table}[ht]
+\caption{Growth with every exponent $g<g_{\max}$: $R^{-g}\mu(B(0,R))\to\infty$. Always $s<d-1$.}\label{tab:cases}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{llll}
+\hline
+order $s$&condition&$g_{\max}$&proof\\
+\hline
+$\frac43<s<3$, $s\ne2$&---&$g_1(s)$&Theorem~\ref{t:nonint}(i)\\
+$s=2$&---&$1+\eps(d)$&Theorem~\ref{t:int}\\
+$s=3$ (here $g_{\max}<\frac s2$)&---&$\frac43+\eps(d)$&Theorem~\ref{t:int}\\
+$3<s<\frac{11}3$ or $4<s<\frac{13}3$&$d\le11$ or $s\ge d-3$&$g_1(s)$&Theorem~\ref{t:nonint}(i)\\
+$s>3$, $s\notin\Z$&$s<4$, or $s\ge d-3$, or $d\le11$&$\frac{2s-1}3$&Theorem~\ref{t:nonint}(ii)\\
+$s=4$&---&$2+\eps(d)$&Theorem~\ref{t:int}\\
+$s\ge5$, $s\in\Z$&$s=5$, or $s\ge d-3$, or $d\le19$&$\frac{2(s-1)}3+\eps(d,s)$&Theorem~\ref{t:int}\\
+\hline
+\end{tabular}
+\end{table}
 
-\begin{proof}
-For $s\le\frac43$ there is nothing to prove, because $\mu=0$ \cite[Theorem~1]{CI}. For $\frac43<s<3$, $s\ne2$, take $g\in(\frac s2,g_1(s))$ in Theorem~\ref{t:G}.
-\end{proof}
+For $1<s\le\frac43$ there is nothing to prove. The numbers $\eps(\cdot)$ in the table are positive and not explicit. We have $g_1(s)\ge\frac{2s-1}3$ where both are given in the table, and all numbers $g_{\max}$ except the one for $s=3$ are larger than $\frac s2$. For all $s$ in the table the exponents are larger than those that were known before for all large radii.
 
-The radius from which on the bound holds depends on $\mu$. For $d=3$ the range $1<s<d-1$ contains no integer, so the corollary covers all $s\in(1,2)$. The main new tool is the following theorem. For the measures in it (L3) is a weak form of the equation $K*\nu=0$ on $\supp\nu$. Let $\chi\in C_c^\infty(B(0,2))$ be a fixed radial function with $0\le\chi\le1$ and $\chi=1$ on $B(0,1)$, on every space $\R^n$, and let $\chi_R=\chi(\cdot/R)$. Let $\Lip(\R^n)$ be the set of all Lipschitz maps $\R^n\to\R^n$ with compact support.
+The main new tool is the following theorem on $\R^k$. For the measures in it (L3) is a weak form of the equation $K*\nu=0$ on $\supp\nu$. Let $\chi\in C_c^\infty(B(0,2))$ be a fixed radial function with $0\le\chi\le1$ and $\chi=1$ on $B(0,1)$, on every space $\R^n$, and let $\chi_R=\chi(\cdot/R)$. Let $\Lip(\R^n)$ be the set of all Lipschitz maps $\R^n\to\R^n$ with compact support.
 
 \begin{theorem}[a Liouville theorem]\label{t:L}
-Let $k\ge2$ be an integer and $k-1<s<k$. There is a number $\kappa_0<2(k-s)$ that depends only on $k$ and $s$ and has the following property. Let $\kappa_0\le\kappa<2(k-s)$, $0<A<1$, $\lambda>0$ and $C_1<\infty$, and let $\nu$ be a measure on $\R^k$ such that for all $\rho\ge1$ and with $\nu_\rho=\chi_\rho\,\nu$
+Let $k\ge2$ be an integer and $k-1<s\le k$. Let $\kappa_-\in(-2,2)$ with $\kappa_->1-s$ and $\kappa_->-2(s-k+1)$. Let $0<A<1$, $\lambda>0$ and $C_1<\infty$, and let $\nu$ be a measure on $\R^k$ such that for all $\rho\ge1$ and with $\nu_\rho=\chi_\rho\,\nu$
 \begin{enumerate}
 \item[(L1)] $\nu(B(p,r))\le C_1\,\rho^{-\lambda}\bigl(\frac\rho r\bigr)^A\,r^s$ for $|p|\le\rho$ and $0<r\le\rho$;
-\item[(L2)] $\displaystyle\int\int_0^\infty\bigl(r^{-s}\nu_\rho(B(x,r))\bigr)^2\,r^{-\kappa}\,\frac{dr}r\,d\nu_\rho(x)\le C_1\,\rho^{s-\kappa-3\lambda}$;
+\item[(L2)] $\displaystyle\int\int_0^\infty\bigl(r^{-s}\nu_\rho(B(x,r))\bigr)^2\,r^{-\kappa_-}\,\frac{dr}r\,d\nu_\rho(x)\le C_1\,\rho^{s-\kappa_--3\lambda}$;
 \item[(L3)] $\displaystyle\iint K_s(x-y)\cdot\bigl(X(x)-X(y)\bigr)\,d\nu(x)\,d\nu(y)=0$ for all $X\in\Lip(\R^k)$.
 \end{enumerate}
 Then $\nu=0$.
 \end{theorem}
 
-By (L1) with $\rho=\max(1,|p|,r)$ the integral in (L3) converges absolutely. For nice measures, that is, if (L1) holds with $A=0$ and $\lambda=0$, the conclusion is known without (L2): Jaye and Nazarov proved that there is no nonzero nice reflectionless measure in $\R^k$ for $k-1<s<k$ \cite[Proposition~3.3]{JN19}. New is that at small scales only the weaker bound with the factor $(\frac\rho r)^A$ is assumed; for this we need the decay $\rho^{-\lambda}$ at infinity and (L2).
+By (L1) with $\rho=\max(1,|p|,r)$ the integral in (L3) converges absolutely. For nice measures, that is, if (L1) holds with $A=0$ and $\lambda=0$, and for $k-1<s<k$ the conclusion is known without (L2): Jaye and Nazarov proved that there is no nonzero nice reflectionless measure in $\R^k$ for these $s$ \cite[Proposition~3.3]{JN19}. New is that at small scales only the weaker bound with the factor $(\frac\rho r)^A$ is assumed; for this we need the decay $\rho^{-\lambda}$ at infinity and (L2). For $s=k$ the Lebesgue measure on $\R^k$ satisfies (L3), if the integral is understood as the limit of the integrals over $\{|x-y|<R\}$ for $R\to\infty$; so a condition of decay is necessary. The condition $\kappa_->-2(s-k+1)$ is necessary, too: for $k-1<s<k$ hyperplanes satisfy (L1), (L3) and (L2) for all smaller $\kappa_-$; see Section~\ref{ss:boot}.
 
 \subsection{What stays open}\label{ss:open}
-For the integers $s\ge2$ and for non-integer $s>3$ outside of the ranges in \cite[Corollary~4]{CI} and in Remark~\ref{r:ext} below we do not know whether \cite[Question~10.4]{JN19} has a positive answer. For $s\le3$ and all large $R$ the bound $R^{-g}\mu(B(0,R))\to\infty$ is known for every $g<\frac{2s}{s+3}$ \cite[Theorem~1.2]{SO}; for integer $s$ this exponent is smaller than $\frac s2$. Along a sequence of radii $R_j\to\infty$ exponents above $\frac s2$ are known for every $s\in(1,d-1)$, integer or not \cite{CI,PG,AD,SO}. The last sentence of the question, $\eps=\frac s2$, is open for all $s$ for which there is a nonzero measure of this kind; note that $g_1(s)<s$ for $s>\frac43$. For non-integer $s\in(\frac43,d-1)$ no such measure is known, and for most of these $s$ it is open whether there is one \cite[Question~1.2]{JN19}. If there is none for some $s$, then Theorem~\ref{t:G} is empty for this $s$.
+The question remains open for $s=3$, $d\ge5$, for non-integer $s\in(4,d-3)$ if $d\ge12$, and for integers $s\in(5,d-3)$ if $d\ge20$. For $s=3$ our exponent is only slightly larger than $\frac43$; see Remark~\ref{r:three}. If $s>5$ and $d$ is large, the positive forms in Section~\ref{s:density} are in general not available; see Remark~\ref{r:larged}. For non-integer $s\in(4,d-3)$ there is the additional difficulty that the energy bound in Section~\ref{s:density} is too weak for Theorem~\ref{t:L}, because of planes of dimension $\lfloor s\rfloor$; see Remark~\ref{r:planes}. The rest of the scheme does not depend on $d$. We intend to treat these orders in a second paper. For $s=2$ and $s=4$ the number $\eps$ is not explicit. The last sentence of the question, $\eps=\frac s2$, is open for all $s$ for which there is a nonzero measure of this kind; note that $g_{\max}<s$ in Table~\ref{tab:cases}. For integers $s$ the measures $c\,\cH^s$ on $s$-planes are of this kind. For $1<s<\frac43+\eta_d$ with some $\eta_d>0$ there is no measure $\mu\ne0$ of this kind \cite[Theorem~1]{CI}. The same is true if $s<d-1$ is sufficiently close to $d-1$ \cite[Theorem~1.1]{BC}, and if $s$ is slightly larger than an integer $n$ with $2\le n\le d-2$ for many pairs $(n,d)$, among them all pairs with $n\le3$, or $n\ge d-3$, or $d\le11$ \cite[Theorem~1.1]{NI}. For the other non-integer $s$ it is open whether there is one \cite[Question~1.2]{JN19}. If there is none for some $s$, then Theorem~\ref{t:main} is empty for this $s$. Along a sequence of radii $R_j\to\infty$ exponents above $\frac s2$ were known for every $s\in(1,d-1)$ \cite{CI,PG,AD,SO}.
 
 \subsection{The idea of the proof}\label{ss:idea}
-Let $\mu$ be as in Theorem~\ref{t:G}, let $k=\lceil s\rceil$, and suppose that $\mu(B(0,T))\le C_*T^g$ for a large radius $T$.
+Let $\mu$ be as in Theorem~\ref{t:main}, let $\theta(x,r)=r^{-s}\mu(B(x,r))$, and suppose that $M=\mu(B(0,T))$ is small for a large radius $T$. We assume that $0\in\supp\mu$.
 
-\emph{A cubic estimate at every scale.} Let $\theta(0,r)=r^{-s}\mu(B(0,r))$ and $0<\kappa<2(k-s)$. The method of \cite{CI} gives $c\le\theta(0,R)^3R^{s-\kappa}$ for all large $R$, up to the influence of the far part of $\mu$; see Corollary~\ref{c:cubic}. For $R=T$ this yields the exponent of \cite{CI}. We want to use it at a much smaller radius.
+\emph{A lower bound.} Positive quadratic forms show that the density cannot grow too fast towards small scales: for all points $x$ in the relevant region, $\theta(x,r)$ is at most a constant times $E_x(R)(\frac Rr)^A$ for $r\le R$, where $A<1$ and $E_x(R)$ is the density at $x$ at the scale $R$ together with the influence of the far charges (Theorem~\ref{t:density}). For $x=0$ and $r=1$ this gives $E_0(R)\ge c\,R^{-A}$. For $R=T$ this yields an exponent of growth, but only a small one. We want to use it at a much smaller radius.
 
-\emph{The inner cluster.} Let $M=\mu(B(0,T))$ and $a=\int_{|y|\ge T/8}|y|^{-s-1}d\mu(y)\le C/T$. For $|x|\ll T$ the charges at distance at least $T/8$ act on $x$ by a field $F(x)=F(0)+\bD x+O(a|x|^2/T)$ with a matrix $\bD$ of norm at most $sa$. This field and the density $\theta(0,r)$ are of the same size at the radius $t=(M/a)^{1/(s+1)}$. If $t$ is comparable with $T$, then the cubic estimate is good enough. So let $t\ll T$. We show first that $|F|\le C\,at$ on $\supp\mu$ (Lemma~\ref{l:field}): at a point where the field is stronger, the charges are pushed in one direction, and nothing can hold them.
+\emph{The inner cluster.} Let $a=\int_{|y|\ge T/8}|y|^{-s-1}d\mu(y)\le C/T$. For $|x|\ll T$ the charges at distance at least $T/8$ act on $x$ by a field $F(x)=F(0)+\bD x+O(a|x|^2/T)$ with a matrix $\bD$ of norm at most $Ca$. This field and the density are of the same size at the radius $t=(M/a)^{1/(s+1)}$. Suppose that $t\ll T$. From $A<1$ it follows that $|F|\le C\,at$ on $\supp\mu$ (Lemma~\ref{l:field}): at a point where the field is stronger, the charges are pushed in one direction, and nothing can hold them.
 
-\emph{Thinness.} In every subspace of dimension $k+1>s+1$ the field $\bD x$ has a direction in which it expands at a rate comparable with $a$. So there is a subspace $L$, $\dim L=k$, such that the field expands in all directions orthogonal to $L$. The repulsion between the charges in the cluster has the same sign. In these directions only the quadratic part of the field, of size $a|x|^2/T$, can hold a charge. Hence $\supp\mu\cap B(0,t)$ lies in the $\frac{Ct^2}T$-neighbourhood of $L$ (Proposition~\ref{p:thin}).
+\emph{Thinness.} Let $s$ be not an integer. In every subspace of dimension $k+1>s+1$ the field $\bD x$ has a direction in which it expands at a rate comparable with $a$. So there is a subspace $L$, $\dim L=k$, such that the field expands in all directions orthogonal to $L$. The repulsion between the charges in the cluster has the same sign. In these directions only the quadratic part of the field, of size $a|x|^2/T$, can hold a charge. Hence $\supp\mu\cap B(0,t)$ lies in the $\frac{Ct^2}T$-neighbourhood of $L$ (Proposition~\ref{p:thin}).
 
-\emph{The density cannot decrease.} At the scales between $h=T^{o(1)}\frac{t^2}T$ and $t$ the measure $\mu$ looks like a measure on $\R^k$, and the far field is negligible if the density is much larger than $at$. If $\theta(0,r)$ were much larger at $r=h$ than at $r=t$, then a blow-up would give a nonzero measure on $\R^k$ as in Theorem~\ref{t:L}, which does not exist. So $\theta(0,h)\le T^{o(1)}\theta(0,t)=T^{o(1)}at$. The cubic estimate at $R=h$ is $c\le T^{o(1)}(at)^3(\frac{t^2}T)^{s-\kappa}$, and with $a\le C/T$ and $\kappa\to2(k-s)$ it gives $g\ge g_1(s)$.
+\emph{The density cannot increase.} At the scales between $h=T^{o(1)}\frac{t^2}T$ and $t$ the measure $\mu$ looks like a measure on $\R^k$, and the far field is negligible if the density is much larger than $at$. If $\theta(0,r)$ were much larger at $r=h$ than at $r=t$, then a blow-up would give a nonzero measure on $\R^k$ as in Theorem~\ref{t:L}, which does not exist (Proposition~\ref{p:blowup}). So $E_0(h)\le T^{o(1)}E_0(t)\approx T^{o(1)}at$. With the lower bound at $R=h$ this gives $at\,(\frac{t^2}T)^A\ge T^{-o(1)}$, and with $a\le C/T$ the growth with every exponent smaller than $g(s,A)=\frac{s+A(s-1)}{1+2A}$. This is larger than $\frac s2$ if $2A<s$.
 
-\emph{The Liouville theorem.} Let $\nu$ be a measure on $\R^k$ with a nice density, and let $v$ be a component of $K_s*\nu$. Then $(-\Delta)^{\alpha/2}v$, $\alpha=k+1-s\in(1,2)$, is a multiple of a derivative of $\nu$; so it is $0$ outside of $\supp\nu$. The equation says that $v=0$ on $\supp\nu$. Therefore $|v|$ is subharmonic for $(-\Delta)^{\alpha/2}$. Since the density of $\nu$ tends to $0$ at infinity, so does $v$ in the mean, and hence $v=0$ and $\nu=0$. The work is to prove enough regularity of $\nu$ to justify this. For $s<k-\frac12$ the hypothesis (L2) is enough. In general we use the identity of \cite{CI} for $\int(K_s*n)\cdot(K_{s+\kappa}*n)\,n\,dx$ for exponents $\kappa$ slightly \emph{above} $2(k-s)$. In $\R^k$ it contains an additional positive term, and it stays coercive as $\kappa$ decreases to $2(k-s)$.
+\emph{Integers $s$.} Then $\bD$ may be small on a subspace of dimension $k+1$, and we need a second level and a distinction of two regimes; see the beginning of Section~\ref{s:integers}.
 
-\subsection{Conventions}
-$C$ and $c$ denote positive constants that may change from line to line; it is said on what they depend. $K=K_s$, $\hat y=y/|y|$, and $\one_E$ is the indicator function of $E$. The class of nice reflectionless measures for a fixed $s$ is invariant under translations, dilations and multiplication by positive constants. So we may and do assume that $\mu$ is $1$-nice. All sets and functions are Borel measurable.
+\emph{The Liouville theorem.} Let $\nu$ be a measure on $\R^k$ with a nice density, and let $v$ be a component of $K_s*\nu$. Then $(-\Delta)^{\alpha/2}v$, $\alpha=k+1-s\in[1,2)$, is a multiple of a derivative of $\nu$; so it is $0$ outside of $\supp\nu$. The equation says that $v=0$ on $\supp\nu$. Therefore $|v|$ is subharmonic for $(-\Delta)^{\alpha/2}$. Since the density of $\nu$ tends to $0$ at infinity, so does $v$ in the mean, and hence $v=0$ and $\nu=0$. The work is to prove enough regularity of $\nu$ to justify this. We use the identity of \cite{CI} for $\int(K_s*n)\cdot(K_{s+\kappa}*n)\,n\,dx$, first for exponents $\kappa$ below $2(k-s)$ to improve (L2), and then for exponents slightly \emph{above} $2(k-s)$. In $\R^k$ it then contains an additional positive term, and it stays coercive as $\kappa$ decreases to $2(k-s)$.
+
+\subsection{Organization}
+Section~\ref{s:prelim} contains notation and quoted facts, and Section~\ref{s:far} the far field. The density theorem is stated and proved in Section~\ref{s:density}. Sections~\ref{s:cluster} and~\ref{s:blowup} treat the cluster and the blow-up and contain the proof for non-integer $s$, up to the Liouville theorem. Theorem~\ref{t:L} is proved in Section~\ref{s:liouville} for $s<k$ and in Section~\ref{s:liouville2} for $s=k$. Section~\ref{s:integers} treats integers $s$. Theorem~\ref{t:main} follows from Theorem~\ref{t:nonint}, from Theorem~\ref{t:int} for $s\ne3$, and from \cite[Theorem~1]{CI}.
 
 \section{Notation and quoted facts}\label{s:prelim}
 
-In Sections~\ref{s:prelim}--\ref{s:end} let $d\ge3$, let $s\in(1,d-1)$ be not an integer, $k=\lceil s\rceil$ and $\kc=2(k-s)\in(0,2)$; so $2\le k\le d-1$. We assume
-\begin{equation}\label{eq:H}
-s\le3,\quad\text{or}\quad s\ge d-3,\quad\text{or}\quad d\le11 .
-\end{equation}
-In Theorem~\ref{t:G} this holds because $s<3$. Let $\mu\ne0$ be a $1$-nice reflectionless measure. We write $\theta(x,r)=r^{-s}\mu(B(x,r))$; so $\theta\le1$. We fix $\kappa\in(0,\kc)$ and put
-\begin{equation}\label{eq:A}
-A=\frac{s-\kappa}3,\qquad h(R)=\int\int_0^\infty\bigl(r^{-s}\nu(B(x,r))\bigr)^2\,r^{-\kappa}\,\frac{dr}r\,d\nu(x)\quad\text{with }\nu=\chi_R\,\mu .
-\end{equation}
-In this and the next sections the constants $C$, $c$ depend only on $d$, $s$, $\kappa$ and $\chi$, unless something else is said.
+\subsection{Conventions}
+$C$ and $c$ denote positive constants that may change from line to line; it is said on what they depend. $K=K_s$, $\hat y=y/|y|$, and $\one_E$ is the indicator function of $E$. All sets and functions are Borel measurable. The cut-off functions $\chi$ and $\chi_R$ and the set $\Lip(\R^n)$ were introduced before Theorem~\ref{t:L}, and $\chi_{z,R}=\chi(\frac{\cdot-z}R)$. For a real number $s$ we write $\lfloor s\rfloor$ for the largest integer $\le s$ and $\lceil s\rceil$ for the smallest integer $\ge s$.
 
-\subsection{Facts from \texorpdfstring{\cite{CI}}{[CI]}}
-The following facts are proved in \cite{CI} for all $\mu$ and $s$ as above.
+The class of nice reflectionless measures for a fixed $s$ is invariant under translations, dilations, rotations and multiplication by positive constants. In this paper $\mu$ is always a nonzero nice reflectionless measure for the $s$-Riesz transform in $\R^d$, and if nothing else is said we assume that $\mu$ is $1$-nice. For a measure $\nu$ let
+\[
+\theta_\nu(x,r)=r^{-s}\nu(B(x,r)),\qquad\theta(x,r)=\theta_\mu(x,r)\le1 .
+\]
+For $-2<\kappa<2$ and a finite measure $\nu$ let
+\begin{equation}\label{eq:hk}
+h_\kappa(\nu)=\int\int_0^\infty\theta_\nu(x,r)^2\,r^{-\kappa}\,\frac{dr}r\,d\nu(x).
+\end{equation}
+We have $h_\kappa(\nu)=(2s+\kappa)^{-1}\iiint\max(|x-y|,|x-z|)^{-2s-\kappa}\,d\nu(x)\,d\nu(y)\,d\nu(z)$. So $h_\kappa$ is increasing in $\nu$, and it is lower semicontinuous with respect to weak convergence of measures with supports in a fixed compact set. For small radii the condition $h_\kappa(\nu)<\infty$ is stronger for larger $\kappa$.
+
+The following conditions on the pair $(d,s)$ will be used:
+\begin{align}
+&s\le3,\quad\text{or}\quad s\ge d-3,\quad\text{or}\quad d\le11;\label{eq:H}\\
+&s\le5,\quad\text{or}\quad s\ge d-3,\quad\text{or}\quad d\le19.\label{eq:C}
+\end{align}
+
+\subsection{Facts on reflectionless measures}
 \begin{enumerate}
-\item[(F1)] \cite[Lemma~2.1]{CI} For $\delta>0$ let $K_\delta(v)=v\max(|v|,\delta)^{-s-1}$. There are continuous functions $\sT_\delta:\R^d\to\R^d$ with $|\sT_\delta|\le C$, with
+\item[(F1)] \cite[Lemma~2.1]{CI} For $\delta>0$ let $K_\delta(v)=v\max(|v|,\delta)^{-s-1}$. There are continuous functions $\sT_\delta:\R^d\to\R^d$ with $|\sT_\delta|\le C(d,s)$, with
 \begin{align*}
 \sT_\delta(x)-\sT_{\delta'}(x)&=\int[K_\delta(x-y)-K_{\delta'}(x-y)]\,d\mu(y)&&(0<\delta\le\delta'),\\
 \sT_\delta(x)-\sT_\delta(z)&=\int[K_\delta(x-y)-K_\delta(z-y)]\,d\mu(y)&&(x,z\in\R^d),
 \end{align*}
 and with $\int\sT_\delta f\,d\mu\to0$ for $\delta\to0$ for every Lipschitz function $f$ with compact support.
-\item[(F2)] \cite[Propositions~7.2 and~7.3]{CI} $h(R)<\infty$ and $h(R)\le C\,R^{s-\kappa}$ for all $R>0$.
-\item[(F3)] \cite[Remark~7.4]{CI} There are $c_\mu>0$ and $R_\mu$, depending on $\mu$, with $h(R)\ge c_\mu$ for $R\ge R_\mu$.
-\item[(F4)] \cite[Lemmas~5.2 and~7.1]{CI} Let $H_\eps$ be the integral in \eqref{eq:A} over $r>\eps$ in place of $r>0$. There are numbers $J_\eps$, $0<\eps\le R$, with
-\[
-|J_\eps|\le\frac CR\iint(\eps+|x-z|)^{-s-\kappa}\,|x-z|\,\bigl[N(x,|x-z|)+N(z,|x-z|)+|\sT_{|x-z|}(z)|\bigr]\,d\nu(x)\,d\nu(z),
-\]
-where $N(x,\vr)=\int_\vr^\infty\theta(x,r)\min\{1,\frac Rr\}\frac{dr}r+\frac1\vr\int_0^{6\vr}\theta(x,r)\,dr$, and with the following property: if $\fB>0$, $C_1\ge1$ and $|J_\eps|\le C_1\{(H_\eps\fB)^{1/2}+\fB\}$ for $0<\eps\le R$, then $h(R)\le C\,\fB$, where $C$ depends also on $C_1$.
+\item[(F2)] \cite[Proposition~10.2]{JN19} $\iint|x-y|^{1-s}\,d\mu(x)\,d\mu(y)=\infty$. In particular $\supp\mu$ is not compact.
 \end{enumerate}
-We also use the elementary inequality \cite[(2.7)]{CI}: if $G\ge0$ and $G(t)\le C'G(t')$ for $t\le t'\le2t$, then for every measure $\nu$
+These facts are due to Jaye and Nazarov; (F1) is proved in \cite{JN18}. We also use the elementary inequality \cite[(2.6)]{CI}: if $G\ge0$ and $G(t)\le C'G(t')$ for $t\le t'\le2t$, then for every measure $\nu$
 \begin{equation}\label{eq:shell}
 \int_{a\le|x-y|<b}G(|x-y|)\,d\nu(y)\le2C'\int_a^{2b}G(r)\,\nu(B(x,r))\,\frac{dr}r .
 \end{equation}
 For example, $\int_{|x-y|<b}|x-y|^{1-s}\,d\mu(y)\le C\int_0^{2b}\theta(x,r)\,dr$.
 
-\section{A cubic estimate at every scale}\label{s:cubic}
+\subsection{Phases of the Gamma function}\label{ss:phase}
+Let $\log\Gamma$ be the branch on $\mathbb C\sm(-\infty,0]$ that is real on $(0,\infty)$. For $\eta>0$ and $x>0$ let $\Gamma_\eta(x)=\operatorname{Im}\log\Gamma(x+i\eta)$, and let $\Gamma_\eta(0)=\Gamma_\eta(1)-\frac\pi2$, which is the limit for $x\to0$. For $l=0,1,2,\dots$ let
+\begin{equation}\label{eq:Sl}
+S_l(\eta)=\Gamma_\eta\Bigl(\frac{l+s-1}2\Bigr)+\Gamma_\eta\Bigl(\frac{l+d+1-s}2\Bigr)-\Gamma_\eta\Bigl(\frac l2\Bigr)-\Gamma_\eta\Bigl(\frac{l+d}2\Bigr).
+\end{equation}
+
+\begin{lemma}\label{l:phase}
+Let $1<s<d-1$, and suppose \eqref{eq:C}. Then $0<S_l(\eta)<\pi$ for all $l\ge0$ and $\eta>0$.
+\end{lemma}
+
+\begin{proof}
+In the notation of \cite[Section~14]{PG} $S_l(\eta)$ is $\Theta(\frac l2;\frac{d+1-s}2,\frac{s-1}2;\eta)$, and the statements that we need are proved there. We recall them. Let $\Theta(x;p,q;\eta)=\Gamma_\eta(x+p)+\Gamma_\eta(x+q)-\Gamma_\eta(x)-\Gamma_\eta(x+p+q)$ for $x\ge0$ and $p,q>0$. This number is positive, symmetric in $p$ and $q$ and increasing in both, and for a fixed sum $p+q$ it is largest for $p=q$. If $p$ is an integer, then
+\[
+\Theta(x;p,q;\eta)=\sum_{j=0}^{p-1}\Bigl[\arctan\frac\eta{x+j}-\arctan\frac\eta{x+q+j}\Bigr],\qquad\arctan\frac\eta0=\frac\pi2 .
+\]
+If $s\le5$ or $s\ge d-3$, then one of the numbers $\frac{s-1}2$, $\frac{d+1-s}2$ is at most $2$. So $S_l\le\Theta(\frac l2;2,q;\eta)<\pi$ with some $q>0$. Let $d\le19$. The sum of the two numbers is $\frac d2\le\frac{19}2$, and hence $S_l\le\Theta(\frac l2;5,\frac{19}4;\eta)$. This is the sum of $\arctan\frac{2\eta}l\le\frac\pi2$ and of a number that is less than $\frac\pi2$ by \cite[Lemma~14.7]{PG}.
+\end{proof}
+
+Only the conclusion of this lemma will be used, and not \eqref{eq:C} itself. Numerically it holds also for $d\ge20$ if $s$ is not too close to $\frac d2+1$; see Remark~\ref{r:larged}.
+
+\section{The far field}\label{s:far}
+
+In this section $s\in(1,d-1)$ is any real number, integer or not, and $T$ is a large radius. The constants $C$, $c$ depend only on $d$ and $s$, unless something else is said. ``For large $T$'' means: for $T\ge T_0$, where $T_0$ may depend on $\mu$ and on all parameters.
+
+\subsection{The local equation}\label{ss:local}
+Let
+\[
+M=\mu(B(0,T)),\qquad a=\int_{|y|\ge T/8}|y|^{-s-1}\,d\mu(y).
+\]
+Since $\mu$ is nice, $a\le C/T$, and $a>0$ by (F2). For $|x|<\frac T{16}$ let
+\begin{equation}\label{eq:Fdef}
+F(x)=\sT_\delta(x)-\int_{|y|<T/8}K_\delta(x-y)\,d\mu(y),\qquad0<\delta<\frac T{16}.
+\end{equation}
+By (F1) this does not depend on $\delta$, because $K_\delta(x-y)=K(x-y)$ for $|x-y|\ge\delta$. It is the field of the charges outside of $B(0,\frac T8)$, renormalized at infinity: for $|x|,|x'|<\frac T{16}$
+\[
+F(x)-F(x')=\int_{|y|\ge T/8}\bigl[K(x-y)-K(x'-y)\bigr]d\mu(y).
+\]
+The derivative of $K$ at $-y$ is $|y|^{-s-1}(I-(s+1)\hat y\hat y^\top)$, and $|D^2K(v)|\le C|v|^{-s-2}$. So with the symmetric matrix
+\[
+\bD=\int_{|y|\ge T/8}|y|^{-s-1}\bigl(I-(s+1)\,\hat y\hat y^{\top}\bigr)\,d\mu(y)
+\]
+we have
+\begin{equation}\label{eq:F}
+|F(x)-F(0)-\bD x|\le C\,\frac aT\,|x|^2,\qquad|F(x)-F(x')|\le C\,a\,|x-x'| .
+\end{equation}
+
+\begin{lemma}[local equation]\label{l:local}
+For all $X\in\Lip(\R^d)$ with $\supp X\subset B(0,\frac T{16})$
+\begin{equation}\label{eq:local}
+\frac12\iint_{B(0,T/8)^2}K(x-y)\cdot\bigl(X(x)-X(y)\bigr)\,d\mu(x)\,d\mu(y)=-\int F\cdot X\,d\mu .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By (F1), $\int\sT_\delta\cdot X\,d\mu\to0$ as $\delta\to0$. We insert \eqref{eq:Fdef} and use that $K_\delta$ is odd. The integral that appears is $\frac12\iint_{B(0,T/8)^2}K_\delta(x-y)\cdot(X(x)-X(y))\,d\mu\,d\mu$. It converges to the same integral with $K$, since $|K_\delta(x-y)||X(x)-X(y)|\le C_X|x-y|^{1-s}$, and this function is integrable because $\mu$ is nice.
+\end{proof}
+
+\subsection{Densities}\label{ss:DT}
+In the rest of the paper a \emph{centre} is a point $z$ with $|z|\le2^{-13}T$. For a centre $z$ and $0<r\le\frac T4$ let
+\[
+\fD_T(z,r)=\sum_{j\ge0,\ 2^jr\le T/4}2^{-j}\,\theta(z,2^jr)+rMT^{-s-1}.
+\]
+This is the density at $z$ at the scale $r$ together with the influence of the other charges in $B(0,T)$. The charges outside of $B(0,T)$ will be treated separately. The following inequalities follow directly from the definition, as long as the second arguments of $\fD_T$ are at most $\frac T4$:
+\begin{equation}\label{eq:DT}
+\begin{gathered}
+\theta(z,r)\le\fD_T(z,r),\qquad\fD_T(z,r)\le C\,\fD_T(z,8r),\qquad\fD_T(z,br)\le C\,b\,\fD_T(z,r)\quad(b\ge1),\\
+\fD_T(z,r)\le C\,Mr^{-s},\qquad r\int_{|y|<T/8,\ |y-z|\ge r}|y-z|^{-s-1}\,d\mu(y)\le C\,\fD_T(z,r).
+\end{gathered}
+\end{equation}
+
+\subsection{Effective far fields}\label{ss:eff}
+Let $z$ be a centre. Let $C_\ff\ge1$, let $\ff:(0,\frac T{16}]\to(0,C_\ff]$ be a non-decreasing function with $\ff(br)\le C_\ff\,b^2\ff(r)$ for $b\ge1$, and let $q_*\in\R^d$ be such that
+\begin{equation}\label{eq:ff}
+|F(x)-q_*|\le\ff(R)\qquad\text{for all }x\in\supp\mu\text{ with }|x-z|\le2R,\quad0<R\le\tfrac T{64}.
+\end{equation}
+We call $\ff$ an \emph{effective far field at the centre $z$} and put $\fE(r)=\fD_T(z,r)+\ff(r)$. Then
+\begin{equation}\label{eq:fE}
+\theta(z,r)\le\fE(r),\qquad\fE(br)\le C\,b^2\,\fE(r)\quad(b\ge1,\ br\le\tfrac T{16}),
+\end{equation}
+where $C$ depends also on $C_\ff$. The \emph{basic example} is $q_*=F(z)$ and $\ff(r)=C_0\,ar$ with a number $C_0=C_0(d,s)$; see \eqref{eq:F}. On the support of $\mu$ the variation of the far field can be much smaller than this, and for integer $s$ we shall need it.
+
+\subsection{The field of a cut-off measure}\label{ss:VR}
+For a centre $z$ and $0<R<\frac T{64}$ let $\chi_{z,R}=\chi(\frac{\cdot-z}R)$, $\nu=\chi_{z,R}\,\mu$, and for $|x-z|\le2R$
+\[
+V_R(x)=\int_{|y|<T/8}K(x-y)\bigl(\chi_{z,R}(y)-\chi_{z,R}(x)\bigr)\,d\mu(y)-\chi_{z,R}(x)\,F(x).
+\]
+
+\begin{lemma}\label{l:VR}
+\begin{enumerate}
+\item[(a)] For all Lipschitz maps $f:\R^d\to\R^d$ we have
+\begin{equation}\label{eq:weakV}
+\frac12\iint K(x-y)\cdot\bigl(f(x)-f(y)\bigr)\,d\nu(x)\,d\nu(y)=\int V_R\cdot f\,d\nu .
+\end{equation}
+This is also true for bounded maps $f$ that are H\"older continuous with some exponent $\gamma'>0$. In particular $\int V_R\,d\nu=0$.
+\item[(b)] For every $q_*\in\R^d$ we have $V_R=V_R^0-\chi_{z,R}\,(Q_R+F-q_*)$ with
+\begin{equation}\label{eq:VR}
+\begin{gathered}
+Q_R=q_*+\int_{|y|<T/8,\ |y-z|\ge4R}K(z-y)\,d\mu(y),\\
+|V_R^0(x)|\le C\bigl(e_R(x)+\fD_T(z,R)\bigr),\qquad e_R(x)=\frac1R\int_0^{2R}\theta(x,r)\,dr,
+\end{gathered}
+\end{equation}
+and $|V_R^0(x)|\le C\,\fD_T(z,R)$ if $|x-z|\le\frac R2$.
+\item[(c)] $|V_R|\le C$, and $|Q_R|\le C$ if $q_*=F(z)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\chi=\chi_{z,R}$ and $X=\chi f$ with a Lipschitz map $f$; the support of $X$ is contained in $B(0,\frac T{16})$. We have
+\[
+\chi(x)\chi(y)\bigl(f(x)-f(y)\bigr)=\bigl(\chi(y)-\chi(x)\bigr)\bigl(X(x)+X(y)\bigr)+(\chi X)(x)-(\chi X)(y).
+\]
+We multiply by $\frac12K(x-y)$ and integrate over $B(0,T/8)^2$. As $K$ is odd, the first term on the right gives $\int X(x)\cdot\int_{|y|<T/8}K(x-y)(\chi(y)-\chi(x))\,d\mu(y)\,d\mu(x)$. The other two terms give $-\int F\cdot\chi X\,d\mu$ by \eqref{eq:local}. Since $X\,d\mu=f\,d\nu$, \eqref{eq:weakV} follows. If $f$ is only H\"older continuous, we approximate it by mollifications; the function $|x-y|^{\gamma'-s}$ is integrable with respect to $\nu\otimes\nu$, because $\nu$ is nice. Constant maps $f$ give $\int V_R\,d\nu=0$.
+
+(b) In the integral over $y$ in $V_R(x)$ the points with $|y-z|<4R$ contribute at most $\frac CR\int_{|x-y|<6R}|x-y|^{1-s}d\mu(y)\le C(e_R(x)+\theta(z,16R))$, see \eqref{eq:shell}. If $|x-z|\le\frac R2$, then $\chi(x)=1$, only the points with $R\le|y-z|<4R$ contribute, and we get the bound $CR^{-s}\mu(B(z,4R))$. For $|y-z|\ge4R$ the integrand is $-\chi(x)K(x-y)$, and we replace $K(x-y)$ by $K(z-y)$; the error is at most $CR\int_{|y|<T/8,\,|y-z|\ge4R}|y-z|^{-s-1}d\mu(y)\le C\,\fD_T(z,R)$ by \eqref{eq:DT}. This is \eqref{eq:VR}.
+
+(c) Let $q_*=F(z)$. By \eqref{eq:Fdef} with $\delta=4R$
+\[
+Q_R=\sT_{4R}(z)-\int_{|y-z|<4R}K_{4R}(z-y)\,d\mu(y),
+\]
+and this is bounded by a constant. Since $|F-F(z)|\le CaR\le C$ on $B(z,2R)$ by \eqref{eq:F}, we get $|V_R|\le C$.
+\end{proof}
+
+\section{The density theorem}\label{s:density}
+
+\subsection{Statement}\label{ss:density}
+The next theorem contains everything that we need to know about the pair $(d,s)$. The rest of the scheme uses only this theorem and the Liouville theorem in Section~\ref{s:liouville}. So a new pair $(d,s)$ can be treated by the same scheme as soon as \eqref{eq:PD} and \eqref{eq:EN} are proved for it.
+
+\begin{theorem}[density theorem]\label{t:density}
+Let $1<s<d-1$ and $k=\lceil s\rceil$, and let $\kappa_-\in(-2,2)$. Suppose that one of the following conditions is satisfied.
+\begin{enumerate}
+\item[(a)] $s$ is not an integer, $\frac43<s<1+\frac{2k}3$, \eqref{eq:H} holds, and $\max\{0,s-3\}<\kappa_-<\min\{s,2(k-s)\}$.
+\item[(b)] $s\in\{2,3\}$ and $-1<\kappa_-<0$.
+\item[(c)] $s>3$, \eqref{eq:C} holds, and $\kappa_-=-b$ with the number $b=b(d,s)\in(0,2)$ defined in \eqref{eq:b}.
+\end{enumerate}
+Let $0<\eps<1$ and $C_\ff\ge1$. There are $A\in(0,1)$ and $C<\infty$, which depend only on $d$, $s$, $\kappa_-$, $\eps$ and $C_\ff$, with the following property. Let $T$ be large, depending on $\mu$ and on these numbers but not on $z$ and $\ff$, let $\ff$ be an effective far field with the constant $C_\ff$ at a centre $z$ --- in case \textup{(a)} the basic example --- and let $\fE=\fD_T(z,\cdot)+\ff$. Then for $0<R\le T^{1-\eps}$
+\begin{gather}
+\theta(z,r)\le C\,\fE(R)\Bigl(\frac Rr\Bigr)^A\qquad(0<r\le R),\label{eq:PD}\\
+h_{\kappa_-}(\chi_{z,R}\,\mu)\le C\,\fE(R)^3\,R^{s-\kappa_-}.\label{eq:EN}
+\end{gather}
+In case \textup{(a)} we have $A=\frac{s-\kappa_-}3$. In cases \textup{(b)} and \textup{(c)} we have $A=\min\{\frac s3,1\}-\gamma$ with a number $\gamma=\gamma(d,s,\eps,C_\ff)>0$.
+\end{theorem}
+
+The condition $s<1+\frac{2k}3$ in (a) means that $\frac{s-\kappa_-}3<1$ for some $\kappa_-<2(k-s)$. It holds for $s<3$, and for $3<s<\frac{11}3$ and $4<s<\frac{13}3$. The number $\gamma$ is not explicit, and it is small. It is needed only to have $A<1$, with one exception: for $s=2$ and $s=4$ it decides at the end of the proof.
+
+Case (a) is proved in Section~\ref{ss:cubic}. In the cases (b) and (c) the proof has three steps. First a quadratic form that is positive gives an estimate for the \emph{mean} of the density over a ball (Section~\ref{ss:mean}); it contains \eqref{eq:EN}. In case (c) a second positive form, with one fixed centre, gives an estimate for the density at the centre (Section~\ref{ss:centre}). Finally an elementary argument that is known as hole filling gives the small gain $\gamma$ (Section~\ref{ss:hole}).
+
+\subsection{Case (a): a cubic estimate for non-integer orders}\label{ss:cubic}
+In this subsection $s$ is not an integer, $k=\lceil s\rceil$, \eqref{eq:H} holds, $\kappa\in(0,2(k-s))$, and the constants depend only on $d$, $s$, $\kappa$ and $\chi$, unless something else is said. Let $h(R)=h_\kappa(\chi_R\,\mu)$. The following facts are proved in \cite{CI}.
+\begin{enumerate}
+\item[(F3)] \cite[Propositions~7.2 and~7.3]{CI} $h(R)<\infty$ and $h(R)\le C\,R^{s-\kappa}$ for all $R>0$.
+\item[(F4)] \cite[Lemmas~5.2 and~7.1]{CI} Let $\nu=\chi_R\,\mu$, and let $H_\eps$ be the integral in \eqref{eq:hk} over $r>\eps$ in place of $r>0$. There are numbers $J_\eps$, $0<\eps\le R$, with
+\[
+|J_\eps|\le\frac CR\iint(\eps+|x-z|)^{-s-\kappa}\,|x-z|\,\bigl[N(x,|x-z|)+N(z,|x-z|)+|\sT_{|x-z|}(z)|\bigr]\,d\nu(x)\,d\nu(z),
+\]
+where $N(x,\vr)=\int_\vr^\infty\theta(x,r)\min\{1,\frac Rr\}\frac{dr}r+\frac1\vr\int_0^{6\vr}\theta(x,r)\,dr$, and with the following property: if $\fB>0$, $C_1\ge1$ and $|J_\eps|\le C_1\{(H_\eps\fB)^{1/2}+\fB\}$ for $0<\eps\le R$, then $h(R)\le C\,\fB$, where $C$ depends also on $C_1$.
+\end{enumerate}
 
 For $x\in\R^d$ and $\rho>0$ let
 \[
 \fD(x,\rho)=\sum_{j\ge0}2^{-j}\,\theta(x,2^j\rho)\qquad\text{and}\qquad\fD(\rho)=\fD(0,\rho).
 \]
-This is the density at $x$ at the scale $\rho$, together with the influence of the far part of $\mu$. The following facts are immediate from the definition and from $\theta\le1$; the constants depend only on $s$:
+This is the density at $x$ at the scale $\rho$, together with the influence of the far part of $\mu$; here the far part is not separated as in $\fD_T$. The following facts are immediate from the definition and from $\theta\le1$; the constants depend only on $s$:
 \begin{equation}\label{eq:D}
 \begin{gathered}
 \theta(0,\rho)\le\fD(\rho)\le2,\qquad\fD(b\rho)\le C\,b\,\fD(\rho)\quad(b\ge1),\qquad\mu(B(0,2^j\rho))\le2^{j(s+1)}\rho^s\,\fD(\rho),\\
@@ -260,101 +432,382 @@ Since $4^s/\Gamma\le\frac14$ and $m_jR_j^{-s}\le C\fD(R_j)$, the integral is at 
 \[
 h(R)\le C\,\Gamma\eta^2\sum_{j\ge0}\Bigl(\frac{4^\kappa}\Gamma\Bigr)^jh(4^{j+1}R)+C_{\Gamma,\eta}\sum_{j\ge0}\Bigl(\frac{4^\kappa}\Gamma\Bigr)^j\fD(4^jR)^2\,\mu(B(0,2\cdot4^jR))\,(4^jR)^{-\kappa}.
 \]
-We fix $\Gamma$ with $4^\kappa/\Gamma\le4^{-2L}$. The sum $\Sigma=\sum_{i\ge0}4^{-Li}h(4^iR)$ is finite by (F2), because $L\ge s>s-\kappa$. We write the inequality for $4^iR$ in place of $R$, multiply it by $4^{-Li}$ and sum over $i$. The first terms give at most $C\,\Gamma\eta^2\cdot2\cdot4^L\,\Sigma$, and this is at most $\frac12\Sigma$ if $\eta$ is small, depending on $L$ and $\Gamma$. So $h(R)\le\Sigma$ is at most a constant times the right side of the proposition.
+We fix $\Gamma$ with $4^\kappa/\Gamma\le4^{-2L}$. The sum $\Sigma=\sum_{i\ge0}4^{-Li}h(4^iR)$ is finite by (F3), because $L\ge s>s-\kappa$. We write the inequality for $4^iR$ in place of $R$, multiply it by $4^{-Li}$ and sum over $i$. The first terms give at most $C\,\Gamma\eta^2\cdot2\cdot4^L\,\Sigma$, and this is at most $\frac12\Sigma$ if $\eta$ is small, depending on $L$ and $\Gamma$. So $h(R)\le\Sigma$ is at most a constant times the right side of the proposition.
 \end{proof}
 
-Reflectionless measures can be translated. So the proposition is true for every centre $x\in\R^d$ in place of the origin, with the same constant. We write $h(x,R)$ for the number $h(R)$ of the translated measure, that is, with $\nu=\chi((\cdot-x)/R)\,\mu$ in \eqref{eq:A}.
+Reflectionless measures can be translated. So the proposition is true for every centre $x\in\R^d$ in place of the origin, with the same constant. We write $h(x,R)=h_\kappa(\chi_{x,R}\,\mu)$.
 
 \begin{corollary}\label{c:cubic}
-Let $x\in\R^d$ and $R>0$.
-\begin{enumerate}
-\item[(a)] $h(x,R)\le C\,\fD(x,R)^3\,R^{s-\kappa}$.
-\item[(b)] $\theta(p,r)^3\,r^{s-\kappa}\le C\,h(x,2R)$ for all $p\in B(x,R)$ and $0<r\le R$.
-\item[(c)] There is $c>0$, depending on $\mu$, with $\fD(R)^3\,R^{s-\kappa}\ge c$ for $R\ge R_\mu$.
-\end{enumerate}
+Let $x\in\R^d$ and $R>0$. Then $h(x,R)\le C\,\fD(x,R)^3\,R^{s-\kappa}$, and $\theta(p,r)^3\,r^{s-\kappa}\le C\,h(x,2R)$ for all $p\in B(x,R)$ and $0<r\le R$.
 \end{corollary}
 
 \begin{proof}
-Let $x=0$. (a) Take $L=s+4$ in Proposition~\ref{p:cubic} and use \eqref{eq:D}; since $-(s+4)+2+(s+1)=-1$, the $i$-th term is at most $C\,4^{-i}\,\fD(R)^3R^{s-\kappa}$. (b) If $y\in B(p,r)$ and $2r\le r'\le4r$, then $B(y,r')\supset B(p,r)$, and $\chi_{2R}=1$ on $B(p,r)\subset B(0,2R)$. So $h(2R)\ge c\int_{B(p,r)}\theta(p,r)^2r^{-\kappa}\,d\mu=c\,\theta(p,r)^3r^{s-\kappa}$. (c) This follows from (a) and (F3).
+Let $x=0$. For the first estimate take $L=s+4$ in Proposition~\ref{p:cubic} and use \eqref{eq:D}; since $-(s+4)+2+(s+1)=-1$, the $i$-th term is at most $C\,4^{-i}\,\fD(R)^3R^{s-\kappa}$. For the second one let $y\in B(p,r)$ and $2r\le r'\le4r$. Then $B(y,r')\supset B(p,r)$, and $\chi_{2R}=1$ on $B(p,r)\subset B(0,2R)$. So $h(2R)\ge c\int_{B(p,r)}\theta(p,r)^2r^{-\kappa}\,d\mu=c\,\theta(p,r)^3r^{s-\kappa}$.
 \end{proof}
 
-\section{The inner cluster and the far field}\label{s:cluster}
+\begin{proof}[Proof of Theorem~\textup{\ref{t:density}} in case \textup{(a)}]
+Let $z$ be a centre and $R\le\frac T{16}$. The terms of $\fD(z,R)$ with $2^jR>\frac T4$ have a sum of at most $CR\int\max(|y-z|,T)^{-s-1}d\mu(y)\le CR\,(MT^{-s-1}+a)$, because $|y-z|\ge\frac12|y|$ for $|y|\ge\frac T8$. So $\fD(z,R)\le C\,\fE(R)$ for the basic example. We use Corollary~\ref{c:cubic} with $\kappa=\kappa_-$. The first estimate is \eqref{eq:EN}, and both together give $\theta(z,r)^3r^{s-\kappa_-}\le C\,\fE(R)^3R^{s-\kappa_-}$. This is \eqref{eq:PD} with $A=\frac{s-\kappa_-}3$, and $0<A<1$ by the choice of $\kappa_-$.
+\end{proof}
 
-\subsection{The scales}\label{ss:scales}
-In Sections~\ref{s:cluster}, \ref{s:thin} and~\ref{s:end} let $\frac43<s<3$, $s\ne2$, $s<d-1$, let $g<g_1(s)$, and suppose that Theorem~\ref{t:G} fails for this $g$: there is $C_*<\infty$ with
-\begin{equation}\label{eq:T}
-\mu(B(0,T))\le C_*T^g
+\subsection{A form with two kernels}\label{ss:two}
+In this subsection we recall a positive form from \cite{CI} and adapt it. It will be used in $\R^d$ for Case (c), and in $\R^{k+1}$ in Section~\ref{s:liouville}. Let $n\ge3$, and let
+\begin{equation}\label{eq:ssp}
+1<s<n,\qquad1<s'<n,\qquad\kappa=s'-s\ne0,\qquad|\kappa|<2,\qquad\sigma=\frac{s+s'}2\notin\Z .
 \end{equation}
-for a sequence of radii $T\to\infty$. We derive a contradiction. After a translation we may assume that $0\in\supp\mu$; a translation of $\mu$ changes $\mu(B(0,R))$ only by a bounded shift of $R$. In what follows $T$ is always a large radius of this sequence. Put
+Let $\varpi\in C_c^\infty(\R^n)$ be a fixed radial function with $\varpi\ge0$, $\int\varpi=1$ and support in $B(0,1)$, and let $\varpi_\eps=\eps^{-n}\varpi(\cdot/\eps)$. Let $\nu$ be a finite measure with compact support on $\R^n$ such that for some $A<1$ and $C_\nu<\infty$
+\begin{equation}\label{eq:nuA}
+\nu(B(x,r))\le C_\nu\,r^{s-A}\qquad\text{for all }x\text{ and }0<r\le1 .
+\end{equation}
+Then $\iint|x-y|^{1-s}d\nu\,d\nu<\infty$. For $\eps>0$ let $F_\eps=K_{s'}*\varpi_\eps*\varpi_\eps*\nu$, which is a Lipschitz map, and
+\begin{gather*}
+J_\eps=\frac12\iint K_s(x-y)\cdot\bigl(F_\eps(x)-F_\eps(y)\bigr)\,d\nu(x)\,d\nu(y),\\
+H_\eps=\int\int_\eps^\infty\theta_\nu(x,r)^2\,r^{-\kappa}\,\frac{dr}r\,d\nu(x),\qquad\Omega_\eps=\int\int_0^\infty w\Bigl(\frac r\eps\Bigr)\theta_\nu(x,r)^2\,r^{-\kappa}\,\frac{dr}r\,d\nu(x),
+\end{gather*}
+where $w(u)=\min(u,\frac1u)^\vartheta$ and $0<\vartheta\le\frac12$ will be chosen. If $\nu$ has a smooth density and $\eps\to0$, then $J_\eps$ tends to $\int(K_s*\nu)\cdot(K_{s'}*\nu)\,d\nu$. By \cite[Theorem~7]{CI} this number is a sum of squares with the multipliers $\beta_l(\xi)$, $l\ge0$, $\xi\in\R$, that are defined in \cite[(1.8)]{CI} for the smaller exponent $s_-=\min\{s,s'\}$ and the larger one $s_+=\max\{s,s'\}$. We consider the condition
+\begin{equation}\label{eq:M}
+\beta_l(\xi)\ge c_l\min\{\xi^2,|\xi|^{-n}\}\qquad\text{for all }l\ge0\text{ and }\xi\in\R,\text{ with }c_l>0 .
+\end{equation}
+
+\begin{proposition}\label{p:two}
+Let $\mathcal K$ be a set of pairs $(s,s')$ with \eqref{eq:ssp} that is contained in a compact subset of $\{1<s,s'<n,\ |s-s'|<2,\ \frac{s+s'}2\notin\Z\}$, and suppose that \eqref{eq:M} holds with numbers $c_l$ that are the same for all pairs in $\mathcal K$. There are $\vartheta\in(0,\frac12]$ and $C$, depending only on $n$, $\mathcal K$ and the $c_l$, such that $H_\eps\le C\{J_\eps+\Omega_\eps\}$ for all $(s,s')\in\mathcal K$, all $\nu$ as above and all $\eps>0$.
+\end{proposition}
+
+\begin{proof}
+For non-integer $s$ and $0<\kappa\le\kappa_1<2(\lceil s\rceil-s)$ this is contained in \cite[Lemma~4.1 and Proposition~6.3]{CI}, with another weight $w$. We go through the proofs. Let $D_r(x)=r^{-\sigma}\nu(B(x,r))$; so $D_r^2=\theta_\nu(\cdot,r)^2r^{-\kappa}$. Let $\bar\kappa<2$ be an upper bound for $|\kappa|$ on $\mathcal K$, and let $\vartheta=\frac12\min\{1,2-\bar\kappa\}$. Let $\nu_\eps=\nu*\varpi_\eps$ and $\bar J_\eps=\int(K_s*\nu_\eps)\cdot(K_{s'}*\nu_\eps)\,d\nu_\eps$.
+
+\emph{Step 1: $|\bar J_\eps-J_\eps|\le C\,\Omega_\eps$.} The proof of \cite[Lemma~4.1]{CI} does not use the sign of $\kappa$ until the last estimates. It shows that $|\bar J_\eps-J_\eps|$ is at most a constant times the integral with respect to $\nu(x)$ of
+\begin{gather*}
+\int_\eps^\infty\int_\eps^\infty\frac\eps t\Bigl(\frac tr\Bigr)^{\frac\kappa2}\min\Bigl\{1,\frac tr\Bigr\}D_t\,D_r\,\frac{dr}r\,\frac{dt}t+I\,D_{4\eps}+I\int_0^{8\eps}D_r\Bigl(\frac r\eps\Bigr)^{1+\frac\kappa2}\frac{dr}r,\\
+I=\int_\eps^\infty D_r\Bigl(\frac\eps r\Bigr)^{1+\frac\kappa2}\frac{dr}r .
+\end{gather*}
+We have $1\pm\frac\kappa2\ge\vartheta$. So for $r,t\ge\eps$ the kernel in the first integral is at most $(\frac\eps t)^{\vartheta/2}(\frac\eps r)^{\vartheta/2}\min\{\frac tr,\frac rt\}^{\vartheta/2}$. To see this, write $t=\eps e^x$ and $r=\eps e^y$; for $x\ge y$ the logarithm of the kernel is $-y-(1-\frac\kappa2)(x-y)$, for $x<y$ it is $-x-(1+\frac\kappa2)(y-x)$, and the logarithm of the claimed bound is $-\vartheta y-\vartheta(x-y)$ and $-\vartheta x-\vartheta(y-x)$, respectively. By Schur's test the first integral is at most $C\int_\eps^\infty(\frac\eps r)^\vartheta D_r^2\frac{dr}r$. By the Cauchy--Schwarz inequality and since $2+\kappa-\vartheta>0$,
 \[
-M=\mu(B(0,T)),\qquad a=\int_{|y|\ge T/8}|y|^{-s-1}\,d\mu(y),\qquad t=\Bigl(\frac Ma\Bigr)^{\frac1{s+1}} .
+I^2\le C\int_\eps^\infty\Bigl(\frac\eps r\Bigr)^\vartheta D_r^2\,\frac{dr}r,\qquad\Bigl(\int_0^{8\eps}D_r\Bigl(\frac r\eps\Bigr)^{1+\frac\kappa2}\frac{dr}r\Bigr)^2\le C\int_0^{8\eps}\Bigl(\frac r\eps\Bigr)^\vartheta D_r^2\,\frac{dr}r ,
 \]
-Since $\mu$ is nice, $a\le C/T$. We have $a>0$; otherwise $\mu$ has compact support, $\fD(R)=O(R^{-s})$, and this contradicts Corollary~\ref{c:cubic}(c). For large $T$ the mass $M$ is bounded from below, so $t^{s+1}\ge cT$ with $c$ depending on $\mu$, and $t\to\infty$ as $T\to\infty$.
+and $D_{4\eps}^2\le C\int_{4\eps}^{8\eps}D_r^2\frac{dr}r$. Integrate over $x$.
 
-Let $|x|\le\frac T{20}$ and $0<\rho\le\frac T8$. The terms of $\fD(x,\rho)$ with $2^j\rho\le\frac T2$ are at most $2^{-j}M(2^j\rho)^{-s}$, because $B(x,2^j\rho)\subset B(0,T)$, and the sum of the other terms is at most $C\rho\int\max(|x-y|,T)^{-s-1}d\mu(y)\le C\rho(MT^{-s-1}+a)$. So
-\begin{equation}\label{eq:DMa}
-\fD(x,\rho)\le C(M\rho^{-s}+a\rho),\qquad\text{in particular}\quad\fD(x,\rho)\le CM\rho^{-s}\ \text{ for }\rho\le t,\qquad\fD(x,t)\le C\,at,
+\emph{Step 2: $H_\eps\le C\{\bar J_\eps+\Omega_\eps\}$.} This is the proof of \cite[Proposition~6.3]{CI}. What is used there is the following: the identity \cite[Theorem~7(a), (b)]{CI}, in which $s$ and $s'$ may be exchanged; the lower bound \eqref{eq:M}; that $w(u)\ge c\,u^{-2}$ for $u\ge1$; and that $\sigma$ stays in a compact set without integers, so that the compactness argument \cite[Lemma~6.2]{CI} applies. In the hypothesis~(iii) of that lemma one has to read $t^{\sigma-1/4}$ in place of $t^{s-1/4}$; this exponent is positive. All constants depend only on the quantities named in the proposition.
+\end{proof}
+
+\begin{lemma}\label{l:mult}
+\begin{enumerate}
+\item[(i)] Let $1<s_-<s_+<n$ and $s_+-s_-<2$, and suppose that $s_-\le3$, or $s_+\ge n-3$, or $n\le11$. Then \eqref{eq:M} holds. On a set of such pairs whose closure is contained in $\{1<s_-\le s_+<n,\ s_+-s_-<2\}$ the numbers $c_l$ can be chosen independently of the pair.
+\item[(ii)] Let $n=d$, $3<s<d-1$, and suppose \eqref{eq:C}. There is $e_0=e_0(d,s)\in(0,\frac14)$ such that \eqref{eq:M} holds for $s_+=s$ and $s_-=s-2+2e_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) This is \cite[Lemma~3.1]{CI}. There $s_-$ is fixed. The proof is an argument of continuity and compactness, and it applies to the sets of pairs described in the lemma: for every $l$ the numbers $a_l+M_1$, $a_l+M_2$ and $a_l+M_1+M_2$ that occur there stay in compact subsets of $(0,\infty)$, and $a_l=\frac{l-1}2+\frac14(s_+-s_-)$ stays in a compact subset of $[0,\infty)$ if $l\ge1$, and of $[-\frac12,0)$ if $l=0$.
+
+(ii) Let $0<e\le\frac14$, $s_-=s-2+2e$, $\xi>0$ and $\eta=\frac\xi2$. By \cite[Section~3.3]{CI} $\beta_l(\xi)$ is a positive multiple of $\xi\,|k_l(\xi)|\sin\Theta_l$, where $k_l$ is the quotient of Gamma functions in \cite[(1.8)]{CI} and
+\begin{gather*}
+\Theta_l=\Gamma_\eta(a_l+M_1)+\Gamma_\eta(a_l+M_2)-\Gamma_\eta(a_l)-\Gamma_\eta(a_l+M_1+M_2)>0,\\
+a_l=\frac{l-e}2,\qquad M_1=\frac{s-1}2+e,\qquad M_2=\frac{d+1-s}2 .
+\end{gather*}
+For $e\to0$ this tends to the number $S_l(\eta)$ in \eqref{eq:Sl}. We show that $\Theta_l<\pi$ for all $l$ and $\eta$ if $e$ is small. In the following statements the constants depend only on $d$ and $s$.
+
+\emph{Large $l$ or $\eta$.} We have $\Gamma_\eta'(x)=\sum_{m\ge0}\frac\eta{(m+x)^2+\eta^2}$ and hence $|\Gamma_\eta''(x)|\le\sum_m(m+x)^{-2}\le\frac Cx$ for $x\ge\frac14$. As $\Theta_l=\int_{a_l}^{a_l+M_2}[\Gamma_\eta'(x)-\Gamma_\eta'(x+M_1)]\,dx$, there is $l_1$ with $\Theta_l\le\frac\pi2$ for $l\ge l_1$. By Stirling's formula $\Theta_l=M_1M_2/\eta+O(\eta^{-2})$ uniformly for $l\le l_1$. So $\Theta_l\le\frac\pi2$ for $\eta\ge\eta_1$.
+
+\emph{Small $\eta$.} For $1\le l\le l_1$ we have $a_l\ge\frac38$ and $\Theta_l=O(\eta)$. Let $l=0$; so $a_0=-\frac e2<0$. By \cite[(3.5)]{CI}
+\[
+\pi-\Theta_0=\Bigl[\arctan\frac{2\eta}e-\arctan\frac\eta{1-\frac e2}\Bigr]+\Xi_0,\qquad|\Xi_0|\le C_1\eta\quad(0<\eta\le1),
+\]
+since $\Xi_0$ is a combination of values of $\Gamma_\eta$ at four points of a compact subset of $(0,\infty)$. The second arctangent is at most $2\eta$. If first $\eta_0$ and then $e$ is small, then $\arctan\frac{2\eta}e\ge2(C_1+2)\eta$ for $0<\eta\le\eta_0$, because the arctangent is concave. So $\pi-\Theta_0\ge(C_1+2)\eta$ there.
+
+\emph{The other $l$ and $\eta$.} For $l\le l_1$ and $\eta$ in a compact subset of $(0,\infty)$ $\Theta_l$ tends to $S_l(\eta)$ uniformly as $e\to0$, and $\max S_l<\pi$ by Lemma~\ref{l:phase}. So $0<\Theta_l<\pi$ for all $l$ and $\eta$ if $e\le e_0$.
+
+\emph{Lower bounds.} Let $e=e_0$. For $\xi\to\infty$, $\xi|k_l|\sin\Theta_l$ is comparable with $\xi^{s-d-1}$. For $\xi\to0$ we have $|k_l|\ge c$ and $\sin\Theta_l\ge c\,\eta$: for $l\ge1$ because $\Theta_l\to0$ and $\Theta_l\ge c\,\eta$, and for $l=0$ because $\Theta_0\to\pi$ and $\pi-\Theta_0\ge c\,\eta$. In between $\sin\Theta_l$ is positive and continuous.
+\end{proof}
+
+We may and do choose $e_0$ so small that also $e_0<1-(s-\lfloor s\rfloor)$. Then $s-1+e_0$ is not an integer; for non-integer $s$ it lies in $(\lfloor s\rfloor-1,\lfloor s\rfloor)$. For $s>3$ with \eqref{eq:C} and $k=\lceil s\rceil$ we define
+\begin{equation}\label{eq:b}
+b=b(d,s)=\begin{cases}s-k+1&\text{if }s\le4,\text{ or }s\ge d-3,\text{ or }d\le11,\\2-2e_0(d,s)&\text{otherwise.}\end{cases}
 \end{equation}
-because $M\rho^{-s}=a\rho\,(t/\rho)^{s+1}$.
+In the first case $s-b=k-1$, and $s-\frac b2$ lies in $(k-1,k)$. In both cases \eqref{eq:M} holds for the exponents $s-b>1$ and $s$, and $s-\frac b2$ is not an integer.
 
-Let $0<\eps_0<\frac14$. \emph{The case $t\ge T^{1-\eps_0}$.} We use Corollary~\ref{c:cubic}(c) and \eqref{eq:DMa} for $\rho=\frac18T^{1-\eps_0}$ and get $c\le(M\rho^{-s})^3\rho^{s-\kappa}$, that is, $M\ge cT^{(1-\eps_0)(2s+\kappa)/3}$. As $\kappa\to\kc$ we have $\frac{2s+\kappa}3\to\frac{2k}3$. Moreover $g_1(s)\le\frac{2k}3$: for $k=2$ this means that $9s^2-36s+32\le0$, which is true for $\frac43\le s\le\frac83$, and for $k=3$ it means that $(s-2)(s-4)\le0$. So $g<\frac{2k}3$, and if $\kappa$ is close to $\kc$ and $\eps_0$ is small, this case contradicts \eqref{eq:T} for large $T$. From now on $\kappa$ and $\eps_0$ have this property, and $t<T^{1-\eps_0}$.
+\begin{corollary}\label{c:two}
+Let $s>3$, suppose \eqref{eq:C}, and let $b=b(d,s)$. Let $\nu$ be a nice finite measure on $\R^d$ with compact support, and let $V:\R^d\to\R^d$ be a bounded function such that $\frac12\iint K(x-y)\cdot(f(x)-f(y))\,d\nu\,d\nu=\int V\cdot f\,d\nu$ for all bounded H\"older continuous maps $f$. Then
+\[
+h_{-b}(\nu)\le C\int V\cdot(K_{s-b}*\nu)\,d\nu,\qquad C=C(d,s).
+\]
+\end{corollary}
 
-We also assume that $A=\frac{s-\kappa}3<1$. This is true if $\kappa$ is close to $\kc$, because $\frac{s-\kc}3=s-\frac{2k}3<1$ for $s<k\le3$. Moreover $s-\kappa>0$, because $\kc\le s$ for $s\ge\frac43$. The constants $C$, $c$ in this and the next section depend only on $d$, $s$ and $\kappa$, unless something else is said; they do not depend on $\mu$ and $T$, but $T$ has to be large, depending on $\mu$ and $\eps_0$.
+\begin{proof}
+Since $\nu$ is nice, $W=K_{s-b}*\nu$ is bounded and H\"older continuous, and the maps $F_\eps=W*\varpi_\eps*\varpi_\eps$ converge to $W$ uniformly as $\eps\to0$. We use Proposition~\ref{p:two} for the single pair $(s,s-b)$. There $J_\eps=\int V\cdot F_\eps\,d\nu\to\int V\cdot W\,d\nu$. Moreover $h_{-b}(\nu)<\infty$, because $\theta_\nu(x,r)^2r^b\le C_\nu\min(r^b,r^{b-2s})$. So $\Omega_\eps\to0$ by dominated convergence, and $H_\eps\to h_{-b}(\nu)$.
+\end{proof}
+
+\subsection{The mean of the density over a ball}\label{ss:mean}
+In this subsection we treat the cases (b) and (c) of Theorem~\ref{t:density} together. In case (b) let $b=0$; in case (c) $b\in(0,2)$ is the number in \eqref{eq:b}. For a measure $\nu$ on $\R^d$ we define an energy $\cH(\nu)$ and for $x\in\R^d$ and $R>0$ a mean value $g_R(x)$ of the density at $x$.
+
+\emph{Case} (c). Here $\cH(\nu)=h_{-b}(\nu)$ and
+\[
+g_R(x)=e_R(x)+R^{-b}\int_0^{8R}r^b\,\theta(x,r)\,\frac{dr}r,\qquad e_R(x)=\frac1R\int_0^{2R}\theta(x,r)\,dr .
+\]
+
+\emph{Case} (b). Fix $\Phi\in C_c^\infty((\frac12,4))$ with $0\le\Phi\le1$ and $\Phi=1$ on $[1,2]$, and let $\ph(\tau)=s\,\Phi(\tau)+\tau\Phi'(\tau)$; so $\int_0^\infty\ph(\tau)\,\tau^{s-1}d\tau=0$. For a measure $\nu$ let
+\[
+\sF_r[\nu](x)=r^{-s}\int\Phi\Bigl(\frac{|y-x|}r\Bigr)d\nu(y),\qquad\sU_r[\nu](x)=-r\,\partial_r\sF_r[\nu](x)=r^{-s}\int\ph\Bigl(\frac{|y-x|}r\Bigr)d\nu(y).
+\]
+Here $\cH(\nu)=\int\int_0^\infty|\sU_r[\nu]|^2\frac{dr}r\,d\nu$ and $g_R=e_R$. If $\nu$ has no atoms, then
+\begin{equation}\label{eq:FU}
+r^{-s}\nu(B(x,r))\le\sum_{l\ge1}2^{-sl}\,\sF_{2^{-l}r}[\nu](x),\qquad\sF_\tau[\nu](x)-\sF_r[\nu](x)=\int_\tau^r\sU_{\tau'}[\nu](x)\,\frac{d\tau'}{\tau'}\quad(\tau<r),
+\end{equation}
+because $\{0<|y-x|\le r\}$ is the union of the shells $2^{-l}r<|y-x|\le2^{1-l}r$, $l\ge1$. We use the following inequality.
+\begin{enumerate}
+\item[(F5)] \cite[Theorem~1.3]{SO} Let $s\le3$. Let $\nu$ be a nice finite measure on $\R^d$ with compact support, and let $V:\R^d\to\R^d$ be a bounded function with $\frac12\iint K(x-y)\cdot(f(x)-f(y))\,d\nu\,d\nu=\int V\cdot f\,d\nu$ for all Lipschitz maps $f$. Then $\cH(\nu)\le C\int|V|^2\,d\nu$ with $C=C(d,s)$.
+\end{enumerate}
+
+For a centre $z$ let $\cH(z,R)=\cH(\chi_{z,R}\,\mu)$. In the rest of this section $\ff$ is an effective far field with the constant $C_\ff$ at the centre $z$, $\fE=\fD_T(z,\cdot)+\ff$, and $Q_R$ is the vector in Lemma~\ref{l:VR}(b).
+
+\begin{lemma}\label{l:axioms}
+Let $z$ be a centre and $0<R<\frac T{64}$. Then, with $C$ depending only on $d$, $s$ and with $c_0=\min\{b,2-b\}$ in case \textup{(c)} and $c_0=2$ in case \textup{(b)},
+\begin{gather}
+\cH(z,R)\le C\,R^b\int_{B(z,2R)}\bigl(g_R^2+\fE(R)^2+|Q_R|^2\bigr)\,d\mu,\label{eq:ax1}\\
+\int_{B(z,3R)}g_R^2\,d\mu\le C\,\eta^{c_0}R^{-b}\,\cH(z,8R)+C_\eta\,\fD_T(z,R)^2\,\mu(B(z,3R))\qquad(0<\eta\le1,\ R\le2^{-9}T),\label{eq:ax2}\\
+\cH(z,R)\le C\,R^b\,\mu(B(z,2R)).\label{eq:ax3}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+Let $\nu=\chi_{z,R}\,\mu$. By Lemma~\ref{l:VR} and \eqref{eq:ff}, $|V_R|\le C(e_R+\fE(R)+|Q_R|)$ on $\supp\nu$. For $|x-z|\le3R$ and $\eta R\le r\le8R$ we have $\theta(x,r)\le C_\eta\,\fD_T(z,R)$.
+
+\emph{Case} (c). By Corollary~\ref{c:two}, $\cH(z,R)\le C\int|V_R|\,|K_{s-b}*\nu|\,d\nu$. For $|x-z|\le2R$ we have by \eqref{eq:shell} $|K_{s-b}*\nu(x)|\le\int|x-y|^{b-s}d\nu(y)\le C\int_0^{8R}r^b\theta(x,r)\frac{dr}r\le C\,R^bg_R(x)$. This proves \eqref{eq:ax1}. For \eqref{eq:ax2} we use the Cauchy--Schwarz inequality for the parts $r\le\eta R$ of the integrals in $g_R$:
+\[
+\Bigl(\frac1R\int_0^{\eta R}\theta\,dr\Bigr)^2\le C\,\eta^{2-b}R^{-b}\int_0^{\eta R}\theta^2\,r^b\,\frac{dr}r,\qquad\Bigl(R^{-b}\int_0^{\eta R}r^b\,\theta\,\frac{dr}r\Bigr)^2\le C\,\eta^bR^{-b}\int_0^{\eta R}\theta^2\,r^b\,\frac{dr}r ,
+\]
+with $\theta=\theta(x,r)$. For $|x-z|<3R$ and $r\le R$ the ball $B(x,r)$ lies in $B(z,8R)$, where $\chi_{z,8R}=1$. So the integral of the right sides over $B(z,3R)$ is at most $C\eta^{c_0}R^{-b}\cH(z,8R)$. For \eqref{eq:ax3} note that $\theta_\nu(x,r)\le\min\{1,r^{-s}(4R)^s\}$.
+
+\emph{Case} (b). \eqref{eq:ax1} follows from (F5). For the basic example we have $|V_R|\le C$ by Lemma~\ref{l:VR}(c), and (F5) gives \eqref{eq:ax3}. For \eqref{eq:ax2} let $|x-z|\le3R$. For $\tau\le R$ we have $\sU_\tau[\mu](x)=\sU_\tau[\chi_{z,8R}\,\mu](x)$, and $\theta(x,\tau)+\sF_\tau[\mu](x)\le C\,\fD_T(z,R)$ for $R\le\tau\le2R$. By \eqref{eq:FU}
+\[
+e_R(x)\le C\,\fD_T(z,R)+\frac CR\sum_{l\ge1}2^{-sl}\int_0^R\int_{2^{-l}\tau}^R|\sU_{\tau'}[\mu](x)|\,\frac{d\tau'}{\tau'}\,d\tau\le C\,\fD_T(z,R)+C\int_0^R\frac\tau R\,|\sU_\tau[\mu](x)|\,\frac{d\tau}\tau ,
+\]
+because $\sum_l2^{-sl}2^l<\infty$. For $\tau\ge\eta R$ we use $|\sU_\tau[\mu](x)|\le C_\eta\,\fD_T(z,R)$, and for $\tau<\eta R$ the Cauchy--Schwarz inequality.
+\end{proof}
+
+\begin{proposition}\label{p:mean}
+For every $L\ge4$ there is a constant $C$ that depends only on $d$, $s$, $C_\ff$ and $L$ such that for $0<R<\frac T{64}$
+\[
+\cH(z,R)\le C\Bigl\{\sum_{i\ge0,\ 8^iR<T/64}8^{-Li}\,(8^iR)^b\,\fE(8^iR)^2\,\mu(B(z,2\cdot8^iR))+\Bigl(\frac RT\Bigr)^LT^{s+b}\Bigr\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $z=0$ to simplify the notation. The constants depend on $d$, $s$ and $C_\ff$, and those with an index also on the parameters in the index. By \eqref{eq:ax3}, $\cH(0,R)\le CR^{s+b}$. So we may assume that $R\le2^{-12}T$; otherwise the last term is large enough.
+
+(i) \emph{The vector $Q_R$.} Let $\Gamma\ge8^{s+1}$, $R_i=8^iR$ and $m_i=\int\chi_{R_i}^2\,d\mu$, and let $j\ge0$ be the first index with $\mu(B(0,R_{j+1}))\le\Gamma m_j$. We may assume that $m_0>0$, since otherwise $\cH(0,R)=0$. Then $j$ exists, because $m_i\le(2R_i)^s$. We have
+\begin{equation}\label{eq:mi2}
+m_i\le\Gamma^{-(j'-i)}m_{j'}\quad(0\le i\le j'\le j),\qquad\mu(B(0,2R))\le\Gamma^{1-j'}m_{j'}\quad(1\le j'\le j\text{ or }j'=j).
+\end{equation}
+If $R_{j+1}\ge\frac T{64}$, let $j'\le j$ be the largest index with $R_{j'}<\frac T{64}$; so $j'\ge1$ and $8^{j'}\ge cT/R$. Then \eqref{eq:ax3} gives
+\begin{equation}\label{eq:farcase}
+\cH(0,R)\le C\,R^b\,\Gamma^{1-j'}T^s\le C_\Gamma\,\Bigl(\frac RT\Bigr)^{2L}T^{s+b}\qquad\text{if }\Gamma\ge8^{2L}.
+\end{equation}
+Now let $R_{j+1}<\frac T{64}$. By Lemma~\ref{l:VR}(a), $\int V_{R_j}\chi_{R_j}d\mu=0$. By \eqref{eq:VR} and \eqref{eq:ff} it follows that $|Q_{R_j}|\,m_j\le C\int_{B(0,2R_j)}(e_{R_j}+\fE(R_j))\,d\mu$, and hence, since $\mu(B(0,3R_j))\le\Gamma m_j$,
+\[
+|Q_{R_j}|^2\le C_\Gamma\Bigl\{\frac1{m_j}\int_{B(0,2R_j)}g_{R_j}^2\,d\mu+\fE(R_j)^2\Bigr\}.
+\]
+Moreover $|Q_R-Q_{R_j}|\le\int_{4R\le|y|<4R_j}|y|^{-s}d\mu(y)\le C\int_R^{8R_j}\theta(0,r)\frac{dr}r$. For $R_i\le r\le R_{i+1}$, $i<j$, we have $\theta(0,r)\le R_i^{-s}m_{i+1}\le8^s(8^s/\Gamma)^{j-i-1}m_jR_j^{-s}$ by \eqref{eq:mi2}, and $m_jR_j^{-s}\le C\fD_T(0,R_j)$. So $|Q_R-Q_{R_j}|\le C\,\fD_T(0,R_j)$. With \eqref{eq:ax2} for $R_j$ and \eqref{eq:mi2} we get
+\begin{equation}\label{eq:QR}
+|Q_R|^2\,\mu(B(0,2R))\le C_\Gamma\,\Gamma^{-j}\bigl\{\eta^{c_0}R_j^{-b}\,\cH(0,8R_j)+C_\eta\,\fE(R_j)^2\,m_j\bigr\}.
+\end{equation}
+
+(ii) \emph{Absorption.} We insert \eqref{eq:ax2} and \eqref{eq:QR} in \eqref{eq:ax1}, or we use \eqref{eq:farcase}. Then we write the result for $R_i=8^iR$ in place of $R$, multiply by $8^{-Li}$ and sum over all $i$ with $R_i<\frac T{64}$; for $R_i>2^{-12}T$ we only use $\cH(0,R_i)\le CT^{s+b}$. Let $\Sigma=\sum8^{-Li}\cH(0,8^iR)$ be the sum over these $i$. We fix $\Gamma=8^{2L+s+1}$. The terms with $\eta^{c_0}$ give at most $C_\Gamma\,\eta^{c_0}\,\Sigma\le\frac12\Sigma$ if $\eta$ is small. The terms from \eqref{eq:farcase} and those with $R_i>2^{-12}T$ give at most $C\sum_i8^{-Li}(8^iR/T)^{2L}T^{s+b}+C(R/T)^LT^{s+b}\le C(R/T)^LT^{s+b}$. The other terms are at most a constant times the sum in the proposition. Since $\Sigma$ is a finite sum of finite numbers, the proposition follows.
+\end{proof}
+
+\begin{corollary}\label{c:mean}
+Let $0<\eps<1$. There is $C=C(d,s,C_\ff,\eps)$ such that for large $T$, depending on $\mu$ and $\eps$, and $0<R\le T^{1-\eps}$
+\[
+\cH(z,R)\le C\,\fE(R)^3R^{s+b},\qquad\int_{B(z,3R)}g_R^2\,d\mu\le C\,\fE(R)^3R^s,\qquad\int_{B(z,3R)}g_R\,d\mu\le C\,\fE(R)^2R^s .
+\]
+In particular \eqref{eq:EN} holds in the cases \textup{(b)} and \textup{(c)}.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:fE} $\mu(B(z,2\cdot8^iR))\le C\,(8^iR)^s\,\fE(8^iR)$ and $\fE(8^iR)\le C\,8^{2i}\fE(R)$. So the $i$-th term in Proposition~\ref{p:mean} is at most $C\,8^{(-L+b+s+6)i}\,\fE(R)^3R^{s+b}$, and the sum is at most $C\fE(R)^3R^{s+b}$ if $L>s+b+6$. Moreover $\fE(R)\ge RMT^{-s-1}\ge cRT^{-s-1}$, where $c$ depends on $\mu$. So $(\frac RT)^LT^{s+b}\le\fE(R)^3R^{s+b}$ for $R\le T^{1-\eps}$ and large $T$, if $L$ is large, depending on $\eps$. The second estimate follows from the first one for $8R$, with $\frac\eps2$ in place of $\eps$, and from \eqref{eq:ax2} with $\eta=1$, and the third one from the second one and the Cauchy--Schwarz inequality, as $\mu(B(z,3R))\le C\fE(R)R^s$.
+
+In case (c) the first estimate is \eqref{eq:EN}. In case (b) let $\nu=\chi_{z,R}\,\mu$ and $\zeta=-\kappa_-\in(0,1)$. By \eqref{eq:FU} and the Cauchy--Schwarz inequality we have for $0<r\le R$
+\[
+\theta_\nu(x,r)\le C\,\fE(R)+C\Bigl(1+\log\frac Rr\Bigr)^{1/2}\Bigl(\int_0^\infty|\sU_\tau[\nu](x)|^2\,\frac{d\tau}\tau\Bigr)^{1/2}\qquad(|x-z|\le2R).
+\]
+So $\int\theta_\nu(x,r)^2\,d\nu(x)\le C\,(1+\log\frac Rr)\,\fE(R)^3R^s$. For $r\ge R$ we have $\theta_\nu(x,r)\le C(\frac Rr)^s\fE(R)$. We multiply by $r^\zeta$ and integrate with respect to $\frac{dr}r$. The result is $h_{-\zeta}(\nu)\le C\fE(R)^3R^{s+\zeta}$.
+\end{proof}
+
+\subsection{The density at one centre}\label{ss:centre}
+In case (c) we use a second positive form, with one fixed centre.
+
+\begin{lemma}\label{l:one}
+Let $3<s<d-1$, and suppose \eqref{eq:C}. There is $C=C(d,s)$ such that for all nice finite measures $\nu$ on $\R^d$ with compact support and all $p\in\R^d$, with $X_p(x)=|x-p|^{1-s}(x-p)$,
+\begin{equation}\label{eq:one2}
+\int_0^\infty\bigl(r\,\theta_\nu(p,r)\bigr)^2\,\frac{dr}r\le C\iint K(x-y)\cdot\bigl(X_p(x)-X_p(y)\bigr)\,d\nu(x)\,d\nu(y),
+\end{equation}
+and the integral on the right converges absolutely.
+\end{lemma}
+
+This form was studied by Eilertsen \cite{Eil}. He proved that it is nonnegative, also for signed measures, for $s\le5$ and for $s\ge d-3$, and that for every $\eps>0$ this is false for $5+\eps<s<d-3-\eps$ if $d$ is sufficiently large; see \cite[Section~14]{PG} for the translation. We need the lower bound in \eqref{eq:one2}, and we derive it from \cite{PG}, where the field $|x-p|^{-\kappa}(x-p)$ with $\kappa<s-1$ is considered.
+
+\begin{proof}
+Let $p=0$, $\tau=\frac{s-1}2$ and $\sigma=\frac{d+1-s}2$; so $\sigma+\tau=\frac d2$. \emph{Smooth measures.} Let first $\nu$ have a density in $C_c^\infty(\R^d\sm\{0\})$. Let $0<\kappa<s-1$, $\gamma=\tau-\frac\kappa2$ and $X^\kappa(x)=|x|^{-\kappa}x$. For $\kappa$ close to $s-1$ the condition \cite[(14.2)]{PG} holds. Under \eqref{eq:C} this is \cite[Lemma~14.4(a)--(c)]{PG}. It also follows from Lemma~\ref{l:phase} alone, by continuity and compactness as in the proof of Lemma~\ref{l:mult}(ii); for $l=0$ and small $\eta$ the number $\Theta$ in \cite[(14.2)]{PG} is $\arctan\frac{2\eta}\gamma+O(\eta)$. So by \cite[(14.15)]{PG} and the remark after it
+\[
+\iint K(x-y)\cdot\bigl(X^\kappa(x)-X^\kappa(y)\bigr)\,d\nu\,d\nu\ge c_0(\kappa)\iint(|x||y|)^{-\frac\kappa2}\,(|x|+|y|)^{1-s}\,d\nu(x)\,d\nu(y).
+\]
+Here $c_0(\kappa)$ is the minimum over $\xi\in\R$ of the quotient $\hat q_0(\xi)/\hat h_0(\xi)$ of the two multipliers for spherical harmonics of degree $0$. By \cite[Lemma~14.12]{PG}, with $\eta=\frac\xi2$, this quotient is a positive multiple of
+\[
+\operatorname{Re}\biggl[\frac{\Gamma(1+\frac\gamma2+i\eta)\,\Gamma(\tau-\frac\gamma2-i\eta)}{\Gamma(\frac\gamma2+\sigma+i\eta)\,\Gamma(\frac d2-\frac\gamma2-i\eta)}\biggr]\cdot\biggl|\frac{\Gamma(\frac{d-\tau}2+i\eta)}{\Gamma(\frac\tau2+i\eta)}\biggr|^2 .
+\]
+This is a continuous function of $(\gamma,\xi)$, up to $\gamma=0$, and by Stirling's formula it has a positive limit for $|\xi|\to\infty$, uniformly for small $\gamma$. For $\gamma=0$ and $\eta>0$ the number in the square bracket has the argument $\Gamma_\eta(1)-\Gamma_\eta(\tau)-\Gamma_\eta(\sigma)+\Gamma_\eta(\frac d2)=\frac\pi2-S_0(\eta)$. By Lemma~\ref{l:phase} it lies in $(-\frac\pi2,\frac\pi2)$, and for $\eta=0$ the number is positive. So $c_0(\kappa)\ge c>0$ for $\kappa$ close to $s-1$. Let $\kappa\to s-1$. We obtain
+\[
+\iint K(x-y)\cdot\bigl(X_0(x)-X_0(y)\bigr)\,d\nu\,d\nu\ge c\iint(|x||y|)^{\frac{1-s}2}(|x|+|y|)^{1-s}\,d\nu\,d\nu\ge c\sum_{j\in\Z}m_j^2
+\]
+with $m_j=2^{-j(s-1)}\nu(\{2^{j-1}\le|x|<2^j\})$. For $2^{j-1}\le r<2^j$ we have $r\,\theta_\nu(0,r)=r^{1-s}\nu(B(0,r))\le C\sum_{i\le j}2^{-(j-i)(s-1)}m_i$. By Young's inequality for sums this proves \eqref{eq:one2}.
+
+\emph{General measures.} If $|x-y|\le\frac12\max(|x|,|y|)$, then $|X_0(x)-X_0(y)|\le C|x|^{1-s}|x-y|$. Otherwise $|X_0(x)-X_0(y)|\le|x|^{2-s}+|y|^{2-s}$ and $|x-y|\ge\frac12\max(|x|,|y|)$. Since $\nu$ is nice, it follows that the integral of $|K(x-y)\cdot(X_0(x)-X_0(y))|$ is at most $C_\nu\int|x|^{2-s}(1+\log^+\frac{\rho_\nu}{|x|})\,d\nu(x)<\infty$, if $\supp\nu\subset B(0,\rho_\nu)$. So \eqref{eq:one2} for $\nu$ follows from \eqref{eq:one2} for the restrictions of $\nu$ to $\{|x|>\delta\}$, $\delta\to0$. These are limits of mollifications with a scale $\eps\to0$; the double integrals converge, because the integrands are at most $C_\delta|x-y|^{1-s}$, and on the left side we use Fatou's lemma.
+\end{proof}
+
+\begin{proposition}\label{p:centre}
+Let $s>3$ and suppose \eqref{eq:C}. Let $0<\eps<1$. There is $C=C(d,s,C_\ff,\eps)$ such that for large $T$, depending on $\mu$ and $\eps$, and $0<R\le T^{1-\eps}$
+\[
+\int_0^R\bigl(r\,\theta(z,r)\bigr)^2\,\frac{dr}r\le C\,\bigl(R\,\fE(R)\bigr)^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\cS^2$ be the left side; it is at most $R^2$. We may assume that $B(z,R)$ meets $\supp\mu$. Let $\nu=\chi_{z,R}\,\mu$, and
+\[
+m_1=\int_{B(z,2R)}|x-z|^{2-s}\,d\mu(x)=(2R)^{2-s}\mu(B(z,2R))+(s-2)\int_0^{2R}r\cdot r\,\theta(z,r)\,\frac{dr}r .
+\]
+We use the Cauchy--Schwarz inequality for $r\le r_1$, and $r^2\theta(z,r)\le r^{2-s}\mu(B(z,2R))$ for $r\ge r_1$. As $s>2$, this gives
+\begin{equation}\label{eq:m1}
+m_1\le C\bigl\{r_1\,\cS+r_1^{2-s}\,\mu(B(z,2R))\bigr\}\qquad\text{for all }r_1\in(0,R].
+\end{equation}
+
+\emph{The test.} We apply Lemma~\ref{l:one} to $\nu$ and $p=z$, and we use \eqref{eq:weakV} with $f=X_z$. (The map $X_z$ is not Lipschitz at $z$. We multiply it by a cut-off function that vanishes in $B(z,\delta)$ and is $1$ off $B(z,2\delta)$, and let $\delta\to0$; the bounds in the proof of Lemma~\ref{l:one} are uniform in $\delta$, and $\int|X_z|\,d\nu\le m_1<\infty$.) So $\cS^2\le C\int|V_R|\,|x-z|^{2-s}\,d\nu(x)$. By Lemma~\ref{l:VR}(b) and \eqref{eq:ff}, on $\supp\nu$ the function $|V_R|$ is at most $C(\fE(R)+|Q_R|)$ if $|x-z|\le\frac R2$, and at most $C(e_R+\fE(R)+|Q_R|)$ everywhere. By Corollary~\ref{c:mean}
+\begin{equation}\label{eq:S1}
+\cS^2\le C\bigl(\fE(R)+|Q_R|\bigr)m_1+C\,R^{2-s}\int_{B(z,2R)}e_R\,d\mu\le C\bigl(\fE(R)+|Q_R|\bigr)m_1+C\,R^2\fE(R)^2 .
+\end{equation}
+
+\emph{The vector $Q_R$.} The equation $\int V_R\,d\nu=0$ gives $Q_R$ only as a mean value over $B(z,2R)$. This is useless if this ball is much lighter than the larger balls. So we pass to a larger radius. Let $\Lambda_1\ge3s$, $R_i=8^iR$, and let $j\ge0$ be an index for which $8^{-\Lambda_1i}\mu(B(z,2R_i))$ is maximal among all $i\ge0$ with $R_i<\frac T{64}$. Let $m=\mu(B(z,2R_j))$. Then
+\begin{equation}\label{eq:maxi}
+\mu(B(z,2R_i))\le8^{\Lambda_1(i-j)}\,m\quad(R_i<\tfrac T{64}),\qquad\mu(B(z,2R))\le8^{-\Lambda_1j}\,m .
+\end{equation}
+
+\emph{Case 1: $R_j\le T^{1-\eps/2}$.} Let $R'=R_{j+1}$. We claim that $|Q_{R'}|\le C\,\fE(R')$, with $C$ depending also on $\Lambda_1$. We have $\int\chi_{z,R'}^2d\mu\ge\mu(B(z,R'))\ge m$. So the equation $\int V_{R'}\chi_{z,R'}\,d\mu=0$ and \eqref{eq:maxi} give
+\[
+|Q_{R'}|\le\frac Cm\int_{B(z,2R')}\bigl(e_{R'}+\fE(R')\bigr)d\mu\le C\Bigl(\frac1m\int_{B(z,2R')}g_{R'}^2\,d\mu\Bigr)^{1/2}+C\,\fE(R').
+\]
+By \eqref{eq:ax2}, by Proposition~\ref{p:mean} for the radius $8R'$ and with $L>\Lambda_1+b+4$, and by \eqref{eq:maxi} and \eqref{eq:fE}
+\[
+\int_{B(z,2R')}g_{R'}^2\,d\mu\le C\,\fE(R')^2m\Bigl\{1+\sum_{i\ge0}8^{(-L+b+4+\Lambda_1)i}\Bigr\}+C\,R'^{-b}\Bigl(\frac{R'}T\Bigr)^LT^{s+b}.
+\]
+The last term is smaller than $\fE(R')^2m$ if $L$ is large, depending on $\eps$ and $\Lambda_1$, and $T$ is large. Indeed, $\fE(R')\ge c\,R'T^{-s-1}$ with $c$ depending on $\mu$, and by \eqref{eq:maxi} for the largest index $i$ we have $m\ge c\,(R'/T)^{\Lambda_1}$. This proves the claim. Moreover $|Q_R-Q_{R'}|\le C\int_R^{8R'}\theta(z,r)\frac{dr}r\le C\sum_{i\le j+2}\fE(8^iR)$. As $\fE(8^iR)\le C8^{2i}\fE(R)$, we get $|Q_R|\le C\,8^{2j}\,\fE(R)$. Now we use \eqref{eq:m1} with $r_1=8^{-2j}R$ for the product $|Q_R|\,m_1$ and with $r_1=R$ for $\fE(R)\,m_1$. By \eqref{eq:maxi} and \eqref{eq:fE} $\mu(B(z,2R))\le8^{-\Lambda_1j}\,C\,R_j^s\,\fE(R_j)\le C\,8^{(s+2-\Lambda_1)j}R^s\,\fE(R)$. So
+\[
+|Q_R|\,m_1\le C\,R\,\fE(R)\,\cS+C\,8^{(2+2(s-2)+s+2-\Lambda_1)j}\,R^2\fE(R)^2\le C\,R\,\fE(R)\,\cS+C\,R^2\fE(R)^2 ,
+\]
+since $\Lambda_1\ge3s$, and $\fE(R)\,m_1$ has the same bound. Hence $\cS^2\le C\{R\,\fE(R)\,\cS+R^2\fE(R)^2\}$ by \eqref{eq:S1}, and $\cS\le C\,R\,\fE(R)$.
+
+\emph{Case 2: $R_j>T^{1-\eps/2}$.} Since $B(z,R)$ meets $\supp\mu$, \eqref{eq:ff} and \eqref{eq:F} give $|q_*-F(z)|\le C$, and $|Q_R|\le C$ by Lemma~\ref{l:VR}(c). By \eqref{eq:maxi} $\mu(B(z,2R))\le C(R/R_j)^{\Lambda_1}T^s\le C(R/T)^{\Lambda_1}T^{s+\Lambda_1\eps/2}$. We use \eqref{eq:m1} with $r_1=c\,R\,\fE(R)$, where $c$ is so small that $r_1\le R$. So
+\[
+\bigl(\fE(R)+|Q_R|\bigr)m_1\le C\,R\,\fE(R)\,\cS+C\,\bigl(R\,\fE(R)\bigr)^{2-s}\Bigl(\frac RT\Bigr)^{\Lambda_1}T^{s+\Lambda_1\eps/2}.
+\]
+Since $R\,\fE(R)\ge c\,R^2T^{-s-1}$ and $R\le T^{1-\eps}$, the last term is at most $(R\,\fE(R))^2$ for large $T$, if $\frac{\eps\Lambda_1}2>s^2+2s\eps$. As before, $\cS\le C\,R\,\fE(R)$.
+\end{proof}
+
+\subsection{Hole filling}\label{ss:hole}
+The next lemma is elementary. It turns an estimate that is sharp for a density of the form $\theta(z,r)=\mathrm{const}\cdot r^{-A_0}$ into an estimate with a slightly smaller exponent. The reason is that for such a density all scales would contribute equally to the quantity $\cP$ below, but this quantity is bounded by its value at one scale.
+
+\begin{lemma}\label{l:hole}
+Let $A_0>0$, $q\ge1$ and $0<R\le\frac T{64}$, and for $0<r\le R$ let $D(r)=r^{A_0}\theta(z,r)$. Let $\cP:(0,R]\to[0,\infty)$ be a non-decreasing function. Suppose that
+\begin{enumerate}
+\item[(H1)] $\cP(r)\le C_1\bigl(r^{A_0}\fE(r)\bigr)^q$ for $0<r\le R$;
+\item[(H2)] for every $N=2^i\ge16$, $i\in\N$, and $0<r\le\frac RN$
+\[
+D(r)^q\le C_N\bigl(\cP(Nr)-\cP(\tfrac rN)\bigr)+\epsilon_N\bigl(D(Nr)^q+D(\tfrac rN)^q\bigr),
+\]
+where $\epsilon_N\to0$ as $N\to\infty$.
+\end{enumerate}
+There are $\gamma\in(0,A_0)$ and $C$, which depend only on $d$, $s$, $A_0$, $q$, $C_\ff$, $C_1$ and on the numbers $C_N$ and $\epsilon_N$, such that $\theta(z,r)\le C\,\fE(R)(\frac Rr)^{A_0-\gamma}$ for $0<r\le R$.
+\end{lemma}
+
+\begin{proof}
+Let $E=R^{A_0}\fE(R)$. For $N$ as in (H2) and $i\ge0$ let $r_i=N^{-i}R$, $D_i=D(r_i)$ and $\cP_i=\cP(r_i)$. The constants $C_N'$ may depend on $N$ and on the numbers named in the lemma.
+
+\emph{A bound for $\cP_i$.} In $\fD_T(z,r_i)$ the terms with $2^jr_i>R$ and the last term have a sum of at most $C\,\frac{r_i}R\,\fD_T(z,R)$. For the other terms we compare $2^jr_i$ with the next larger radius $r_l$, $l\le i$; then $\theta(z,2^jr_i)\le N^s\theta(z,r_l)$ and $2^{-j}\le N\,\frac{r_i}{r_l}$. Since $\ff$ is non-decreasing, we get
+\[
+r_i^{A_0}\fE(r_i)\le C_N'\sum_{l=0}^iN^{-(i-l)(1+A_0)}D_l+C\,N^{-iA_0}E ,
+\]
+and hence, by (H1) and H\"older's inequality, $\cP_i\le C_N'\bigl\{\sum_{l=0}^iN^{-(i-l)}D_l^q+N^{-iqA_0}E^q\bigr\}$.
+
+\emph{Summation.} Let $\gamma>0$ with $q\gamma\le\frac12$, $\gamma\le\frac{A_0}2$ and $N^{q\gamma}\le2$, and let $P=\sum_{i\ge0}N^{q\gamma i}D_i^q$. The sum is finite, because $\theta\le1$ and hence $D_i\le r_i^{A_0}$. The bound for $\cP_i$ gives $\sum_iN^{q\gamma i}\cP_i\le C_N'(P+E^q)$. We have $D_0\le E$, and for $i\ge1$ we use (H2). So
+\[
+P\le E^q+C_N\sum_{i\ge1}N^{q\gamma i}(\cP_{i-1}-\cP_{i+1})+2\,\epsilon_N\,N^{q\gamma}P .
+\]
+By summation by parts
+\[
+\sum_{i\ge1}N^{q\gamma i}(\cP_{i-1}-\cP_{i+1})\le2\cP_0+4\cP_1+\bigl(N^{q\gamma}-N^{-q\gamma}\bigr)\sum_{i\ge2}N^{q\gamma i}\cP_i\le C_N'E^q+C_N'\bigl(N^{q\gamma}-N^{-q\gamma}\bigr)(P+E^q).
+\]
+First we choose $N$ with $4\epsilon_N\le\frac14$, and then $\gamma$ so small that the factor of $P$ in the last expression, multiplied by $C_N$, is at most $\frac14$. Then $P\le C\,E^q$, that is, $D_i\le C\,N^{-\gamma i}E$. This is the claim for $r=r_i$, and for $r_{i+1}<r<r_i$ we use $\theta(z,r)\le N^s\theta(z,r_i)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:density}} in the cases \textup{(b)} and \textup{(c)}]
+\eqref{eq:EN} is contained in Corollary~\ref{c:mean}. It suffices to prove \eqref{eq:PD} for $R\le\frac18T^{1-\eps}$, because $\fE(\frac R8)\le C\,\fE(R)$ by \eqref{eq:DT}.
+
+\emph{Case} (c). Let $A_0=1$, $q=2$ and $\cP(r)=\int_0^r(r'\,\theta(z,r'))^2\frac{dr'}{r'}$. Proposition~\ref{p:centre} is (H1). Since $r'\,\theta(z,r')\ge2^{-s}r\,\theta(z,r)$ for $r\le r'\le2r$, we have $D(r)^2\le C(\cP(2r)-\cP(r))$, and this gives (H2) with $\epsilon_N=0$. So Lemma~\ref{l:hole} gives \eqref{eq:PD} with $A=1-\gamma$.
+
+\emph{Case} (b). Let $A_0=\frac s3$, $q=3$ and $\cP(r)=\int_{B(z,r)}\int_0^r|\sU_\tau[\mu](x)|^2\frac{d\tau}\tau\,d\mu(x)$. For $|x-z|<r$ and $\tau\le r$ the number $\sU_\tau[\mu](x)$ depends only on $\mu$ in $B(z,5r)$. So $\cP(r)\le\cH(z,8r)\le C\,\fE(r)^3r^s$ by Corollary~\ref{c:mean}, and this is (H1). To prove (H2) let $\theta=\theta(z,r)>0$. We distinguish three cases. The constants $c$ do not depend on $N$.
+
+(i) \emph{$\theta(z,Nr)\ge c_1\theta$, where $c_1$ is chosen in \textup{(iii)}.} Then $D(Nr)\ge c\,N^{s/3}D(r)$, and $D(r)^3\le C\,N^{-s}D(Nr)^3$.
+
+(ii) \emph{$\mu(B(z,\frac rN))\ge\frac12\mu(B(z,r))$.} Then $\theta(z,\frac rN)\ge\frac12N^s\theta$ and $D(\frac rN)\ge\frac12N^{2s/3}D(r)$. So $D(r)^3\le8\,N^{-2s}D(\frac rN)^3$.
+
+(iii) \emph{Neither {\upshape(i)} nor {\upshape(ii)} is true.} Let $|x-z|<r$. By \eqref{eq:FU}, $2^{-s}\theta\le\theta(x,2r)\le\sum_{l\ge1}2^{-sl}\sF_{2^{1-l}r}[\mu](x)$. Since $s>1$, there is $l\ge1$ with $\sF_{2^{1-l}r}[\mu](x)\ge c_2\,2^l\theta$. On the other hand $\sF_{Nr/8}[\mu](x)\le8^s\theta(z,Nr)\le8^sc_1\theta\le c_2\theta$, if $c_1$ is small. So the difference of the two values of $\sF$ is at least $\frac{c_2}22^l\theta$. By \eqref{eq:FU} it is the integral of $\sU_\tau[\mu](x)\frac{d\tau}\tau$ over $(2^{1-l}r,\frac{Nr}8)$, and the Cauchy--Schwarz inequality gives
+\[
+\int_0^{Nr/8}|\sU_\tau[\mu](x)|^2\,\frac{d\tau}\tau\ge\frac{c\,4^l\,\theta^2}{\log(2^lN)}\ge c_N\,\theta^2 .
+\]
+We integrate over $\{\frac rN\le|x-z|<r\}$. This set has at least the measure $\frac12\mu(B(z,r))=\frac12r^s\theta$. The result is $\cP(Nr)-\cP(\frac rN)\ge\frac12c_N\,\theta^3r^s=\frac12c_N\,D(r)^3$.
+
+So (H2) holds with $\epsilon_N=C(N^{-s}+N^{-2s})$, and Lemma~\ref{l:hole} gives \eqref{eq:PD} with $A=\frac s3-\gamma$.
+\end{proof}
+
+\section{The inner cluster}\label{s:cluster}
+
+\subsection{The scale \texorpdfstring{$t$}{t}}\label{ss:scale}
+In this and the next section we assume that $(d,s)$ and $\kappa_-$ satisfy (a), (b) or (c) in Theorem~\ref{t:density}. Let $M$, $a$, $F$ and $\bD$ be as in Section~\ref{ss:local}, and let
+\[
+t=\Bigl(\frac Ma\Bigr)^{\frac1{s+1}} .
+\]
+At the distance $t$ from the origin the field of the cluster and the variation of the far field are of the same size, $Mt^{-s}=at$. After a translation we may assume that $0\in\supp\mu$. For large $T$ the mass $M$ is bounded from below, so $t^{s+1}\ge c\,T$ with $c$ depending on $\mu$, and $t\to\infty$ as $T\to\infty$.
+
+Let $0<\eps_0<\frac14$. In this section we suppose that $T$ is a large radius with
+\begin{equation}\label{eq:tT}
+t<T^{1-\eps_0} .
+\end{equation}
+Let $A<1$ be the number in Theorem~\ref{t:density} for $\eps=\frac{\eps_0}2$ and the basic example. The constants $C$, $c$ depend only on $d$, $s$, $\kappa_-$ and $\eps_0$, unless something else is said. Of Theorem~\ref{t:density} only \eqref{eq:PD} is used in this section, for all centres and with the basic example. That $A<1$ is essential.
 
 \begin{lemma}\label{l:density}
-For $|x|\le\frac T{20}$ we have
+For every centre $x$ we have
 \begin{equation}\label{eq:dens}
 \theta(x,r)\le C\,at\,\Bigl(\frac tr\Bigr)^A\quad(0<r\le t),\qquad\int_{|y|<T/8}|x-y|^{1-s}\,d\mu(y)\le C\,at^2 .
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-By Corollary~\ref{c:cubic}(b), (a) and \eqref{eq:DMa}, $\theta(x,r)^3r^{s-\kappa}\le C\,h(x,2t)\le C\,\fD(x,2t)^3\,t^{s-\kappa}\le C\,(at)^3\,t^{s-\kappa}$. This is the first inequality. Since $A<1$, it follows with \eqref{eq:shell} that the points $y$ with $|x-y|<t$ contribute at most $C\int_0^{2t}\theta(x,r)\,dr\le C\,at^2$ to the integral. The other points contribute at most $t^{1-s}M=at^2$.
+By \eqref{eq:DT} $\fE(t)\le C(Mt^{-s}+at)=C\,at$ for the basic example at $x$. So the first inequality is \eqref{eq:PD} with $R=t$. Since $A<1$, it follows with \eqref{eq:shell} that the points $y$ with $|x-y|<t$ contribute at most $C\int_0^{2t}\theta(x,r)\,dr\le C\,at^2$ to the integral. The other points contribute at most $t^{1-s}M=at^2$.
 \end{proof}
 
-\subsection{The far field}\label{ss:local}
-For $|x|<\frac T{16}$ let
-\begin{equation}\label{eq:Fdef}
-F(x)=\sT_\delta(x)-\int_{|y|<T/8}K_\delta(x-y)\,d\mu(y),\qquad0<\delta<\frac T{16}.
-\end{equation}
-By (F1) this does not depend on $\delta$, because $K_\delta(x-y)=K(x-y)$ for $|x-y|\ge\delta$. It is the field of the charges outside of $B(0,\frac T8)$, renormalized at infinity: for $|x|,|x'|<\frac T{16}$
-\[
-F(x)-F(x')=\int_{|y|\ge T/8}\bigl[K(x-y)-K(x'-y)\bigr]d\mu(y).
-\]
-The derivative of $K$ at $-y$ is $|y|^{-s-1}(I-(s+1)\hat y\hat y^\top)$, and $|D^2K(v)|\le C|v|^{-s-2}$. So with the symmetric matrix
-\[
-\bD=\int_{|y|\ge T/8}|y|^{-s-1}\bigl(I-(s+1)\,\hat y\hat y^{\top}\bigr)\,d\mu(y)
-\]
-we have
-\begin{equation}\label{eq:F}
-|F(x)-F(0)-\bD x|\le C\,\frac aT\,|x|^2,\qquad|F(x)-F(x')|\le C\,a\,|x-x'| .
-\end{equation}
-
-\begin{lemma}\label{l:local}
-For all $X\in\Lip(\R^d)$ with $\supp X\subset B(0,\frac T{16})$
-\begin{equation}\label{eq:local}
-\frac12\iint_{B(0,T/8)^2}K(x-y)\cdot\bigl(X(x)-X(y)\bigr)\,d\mu(x)\,d\mu(y)=-\int F\cdot X\,d\mu .
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-By (F1), $\int\sT_\delta\cdot X\,d\mu\to0$ as $\delta\to0$. We insert \eqref{eq:Fdef} and use that $K_\delta$ is odd. The integral that appears is $\frac12\iint_{B(0,T/8)^2}K_\delta(x-y)\cdot(X(x)-X(y))\,d\mu\,d\mu$. It converges to the same integral with $K$, since $|K_\delta(x-y)||X(x)-X(y)|\le C_X|x-y|^{1-s}$, and this function is integrable because $\mu$ is nice.
-\end{proof}
-
-The next lemma is the key to everything that follows. It says that on the support of $\mu$ the far field is not larger than the density of the cluster at the scale $t$.
+\subsection{The far field on the support}\label{ss:field}
+The next lemma is the key to the geometry of the cluster. It says that on the support of $\mu$ the far field is not larger than the density of the cluster at the scale $t$.
 
 \begin{lemma}\label{l:field}
-We have $|F(x)|\le C\,at$ for all $x\in\supp\mu$ with $|x|\le\frac T{32}$.
+We have $|F(x)|\le C\,at$ for all $x\in\supp\mu$ with $|x|\le2^{-14}T$.
 \end{lemma}
 
 \begin{proof}
 (i) \emph{For $\mu$-almost all $x\in B(0,\frac T{16})$ with $\int_0^1\theta(x,r)\frac{dr}r<\infty$ we have $F(x)=-\int_{|y|<T/8}K(x-y)\,d\mu(y)$, and the integral converges absolutely.} Let $E$ be the set of all $x\in\R^d$ with $\int_0^1\theta(x,r)\frac{dr}r<\infty$. For $x\in E$ we have $\int_{|x-y|<1}|x-y|^{-s}d\mu(y)<\infty$, and by (F1) the limit $\mathsf S(x)=\lim_{\delta\to0}\sT_\delta(x)$ exists. The functions $\sT_\delta$ are uniformly bounded. So the last statement in (F1) is true for all $f\in L^1(\mu)$, and by dominated convergence $\int_E\mathsf Sf\,d\mu=0$ for all $f\in L^1(\mu)$. Hence $\mathsf S=0$ $\mu$-almost everywhere on $E$. Let $\delta\to0$ in \eqref{eq:Fdef}.
 
-(ii) \emph{Choice of a scale.} Let $C_7$ be a large constant, and suppose that $|F(x)|>C_7\,at$ for some $x\in\supp\mu$ with $|x|\le\frac T{32}$. Since $F$ is continuous, this is true for a set of positive measure of points $x$ in $B(0,\frac T{20})$, and we may assume that $x$ does not belong to the null set in (i). Let
+(ii) \emph{Choice of a scale.} Let $C_7$ be a large constant, and suppose that $|F(x)|>C_7\,at$ for some $x\in\supp\mu$ with $|x|\le2^{-14}T$. Since $F$ is continuous, this is true for a set of positive measure of points $x$ with $|x|<\frac32\,2^{-14}T$, and we may assume that $x$ does not belong to the null set in (i). For large $T$ all points of $B(x,t)$ are centres. Let
 \[
 Q=|F(x)|,\qquad Q_r=Q\,\Bigl(\frac rt\Bigr)^{1/2}\quad(0<r\le t),
 \]
-and let $\epsilon\in(0,1)$ be a small number that will depend only on $d$, $s$ and $\kappa$. There is $r\in(0,t]$ with $\theta(x,r)\ge\epsilon Q_r$. Otherwise $x\in E$, and by (i) and \eqref{eq:shell}
+and let $\epsilon\in(0,1)$ be a small number that will depend only on the constants $C$. There is $r\in(0,t]$ with $\theta(x,r)\ge\epsilon\,Q_r$. Otherwise $x\in E$, and by (i) and \eqref{eq:shell}
 \[
 Q\le\int_{|y|<T/8}|x-y|^{-s}\,d\mu(y)\le C\int_0^{2t}\theta(x,r)\,\frac{dr}r+Mt^{-s}\le C\,\epsilon\,Q+C\,at\le C\,(\epsilon+C_7^{-1})\,Q ,
 \]
@@ -362,45 +815,43 @@ and this is false for small $\epsilon$ and large $C_7$. We choose such an $r$ th
 \begin{equation}\label{eq:maxscale}
 \theta(x,r)\ge\epsilon\,Q_r,\qquad\theta(x,r')<\epsilon\,Q_{r'}\quad\text{for }2r\le r'\le t .
 \end{equation}
-For $\frac t8\le r'\le t$ we have $\theta(x,r')\le8^sMt^{-s}=8^sat\le8^sC_7^{-1}Q$. So $r\le\frac t8$ if $C_7$ is large. In $\fD(x,r)$ the terms with $2^jr\le t$ are at most $C\,2^{-j}\epsilon\,Q_{2^jr}=C\,2^{-j/2}\epsilon\,Q_r$ by \eqref{eq:maxscale}. The sum of the other terms is at most $C\frac rt\fD(x,t)\le C\frac rtat\le C\,C_7^{-1}Q_r$. So for large $C_7$
+For $\frac t8\le r'\le t$ we have $\theta(x,r')\le8^sMt^{-s}=8^sat\le8^sC_7^{-1}Q$. So $r\le\frac t8$ if $C_7$ is large. In $\fD_T(x,r)$ the terms with $2^jr\le t$ are at most $C\,2^{-j}\epsilon\,Q_{2^jr}=C\,2^{-j/2}\epsilon\,Q_r$ by \eqref{eq:maxscale}. The sum of the other terms is at most $C\frac rt\fD_T(x,t)\le C\frac rtat\le C\,C_7^{-1}Q_r$, and $ar\le C_7^{-1}Q_r$, too. So for large $C_7$ we have, for the basic example at $x$,
 \begin{equation}\label{eq:Dsmall}
-\fD(x,r)\le C\,\epsilon\,Q_r,\qquad\mu(B(x,8r))\le C\,\epsilon\,Q_r\,r^s\le C\,m,\qquad\text{where }m=\mu(B(x,r))\ge\epsilon\,Q_r\,r^s .
+\fE(r)\le C\,\epsilon\,Q_r,\qquad\mu(B(x,8r))\le C\,\epsilon\,Q_r\,r^s\le C\,m,\qquad\text{where }m=\mu(B(x,r))\ge\epsilon\,Q_r\,r^s .
 \end{equation}
 
 (iii) \emph{The test.} Let $e=F(x)/Q$, and let $f$ be a function with values in $[0,1]$ and Lipschitz constant $\frac1r$ such that $f=1$ on $B(x,r)$ and $f=0$ off $B(x,2r)$. We use \eqref{eq:local} with $X=fe$. By \eqref{eq:F} we have $|F-F(x)|\le Car\le C\,C_7^{-1}Q\le\frac12Q$ on $B(x,2r)$. So $\int F\cdot X\,d\mu\ge\frac12Qm$. The left side of \eqref{eq:local} is at most
 \[
 \int_{B(x,2r)}\Bigl\{\frac1r\int_{|x'-y|<r}|x'-y|^{1-s}\,d\mu(y)+\int_{|x'-y|\ge r,\ |y|<T/8}|x'-y|^{-s}\,d\mu(y)\Bigr\}d\mu(x').
 \]
-For $x'\in B(x,2r)$ and $r'\ge r$ we have $B(x',r')\subset B(x,3r')$. So by \eqref{eq:maxscale} the second inner integral is at most $C\sum_{2^ir\le t}\epsilon\,Q_{2^ir}+C\,at\le C(\epsilon+C_7^{-1})Q$. The first inner integral is at most $C\int_0^{2r}\theta(x',r')\,dr'$. By the Cauchy--Schwarz inequality, Corollary~\ref{c:cubic}(a) and \eqref{eq:Dsmall}
-\begin{align*}
-\frac1r\int_{B(x,2r)}\int_0^{2r}\theta(x',r')\,dr'\,d\mu(x')&\le\frac Cr\bigl(h(x,4r)\,\mu(B(x,2r))\,r^{2+\kappa}\bigr)^{1/2}\\
-&\le C\bigl((\epsilon Q_r)^3r^{s-\kappa}\cdot\epsilon Q_r\,r^s\cdot r^\kappa\bigr)^{1/2}=C(\epsilon Q_r)^2r^s\le C\,\epsilon\,Q\,m .
-\end{align*}
-Therefore $\frac12Qm\le C(\epsilon+C_7^{-1})Qm$. This is a contradiction if first $\epsilon$ is small and then $C_7$ is large.
+For $x'\in B(x,2r)$ and $r'\ge r$ we have $B(x',r')\subset B(x,3r')$. So by \eqref{eq:maxscale} the second inner integral is at most $C\sum_{2^ir\le t}\epsilon\,Q_{2^ir}+C\,at\le C(\epsilon+C_7^{-1})Q$. For the first one we use \eqref{eq:PD} at the centre $x'$ with $R=2r$. The quantity $\fE(2r)$ for the centre $x'$ is at most a constant times the one for $x$, so it is at most $C\,\epsilon\,Q_r$, and since $A<1$
+\begin{equation}\label{eq:firstinner}
+\frac1r\int_{|x'-y|<r}|x'-y|^{1-s}\,d\mu(y)\le\frac Cr\int_0^{2r}\theta(x',r')\,dr'\le C\,\epsilon\,Q_r\le C\,\epsilon\,Q .
+\end{equation}
+Therefore $\frac12Qm\le C(\epsilon+C_7^{-1})\,Q\,\mu(B(x,2r))\le C(\epsilon+C_7^{-1})\,Qm$. This is a contradiction if first $\epsilon$ is small and then $C_7$ is large.
 \end{proof}
 
-\section{The inner cluster is thin}\label{s:thin}
-
-Let $\alpha_1\le\dots\le\alpha_d$ be the eigenvalues of $\bD$. If $P$ is the orthogonal projection onto a subspace of dimension $k+1$, then
+\subsection{The inner cluster is thin}\label{ss:thin}
+Let $k_1=\lfloor s\rfloor+1$; this is $\lceil s\rceil$ if $s$ is not an integer, and $s+1$ if $s$ is an integer. Since $s<d-1$, we have $k_1+1\le d$. Let $\alpha_1\le\dots\le\alpha_d$ be the eigenvalues of $\bD$. If $P$ is the orthogonal projection onto a subspace of dimension $k_1+1$, then
 \begin{equation}\label{eq:trace}
-\tr(P\bD)=\int_{|y|\ge T/8}\bigl(k+1-(s+1)|P\hat y|^2\bigr)|y|^{-s-1}\,d\mu(y)\ge(k-s)\,a .
+\tr(P\bD)=\int_{|y|\ge T/8}\bigl(k_1+1-(s+1)|P\hat y|^2\bigr)|y|^{-s-1}\,d\mu(y)\ge(k_1-s)\,a .
 \end{equation}
-So $\alpha_1+\dots+\alpha_{k+1}\ge(k-s)a$, and hence $\alpha_i\ge c_sa$ for $i\ge k+1$, where $c_s=\frac{k-s}{k+1}>0$. Note that $k+1\le d$. Let $L$ be the span of the eigenvectors for $\alpha_1,\dots,\alpha_k$, and $N=L^\perp$ the span of the others. We write $x=x_L+x_N$ with $x_L\in L$ and $x_N\in N$. On $N$ the matrix $\bD$ is invertible. Let $b\in N$ be the vector with $\bD b=-F(0)_N$. By \eqref{eq:F}
+So $\alpha_1+\dots+\alpha_{k_1+1}\ge(k_1-s)a$, and hence $\alpha_i\ge c_sa$ for $i\ge k_1+1$, where $c_s=\frac{k_1-s}{k_1+1}>0$. Let $L$ be the span of the eigenvectors for $\alpha_1,\dots,\alpha_{k_1}$, and $N=L^\perp$ the span of the others. We write $x=x_L+x_N$ with $x_L\in L$ and $x_N\in N$. On $N$ the matrix $\bD$ is invertible. Let $b\in N$ be the vector with $\bD b=-F(0)_N$. By \eqref{eq:F}
 \begin{equation}\label{eq:FN}
 \bigl|F(x)_N-\bD(x_N-b)\bigr|\le C\,\frac aT\,|x|^2 .
 \end{equation}
 So in the directions of $N$ the far field pushes away from $b$, and only its quadratic part can hold a charge. The repulsion between the charges in the cluster also drives them away from each other.
 
 \begin{proposition}[thinness]\label{p:thin}
-There are $c_1\in(0,1)$ and $C<\infty$, depending only on $d$, $s$ and $\kappa$, such that for all large $T$
+There are $c_1\in(0,1)$ and $C<\infty$, depending only on $d$, $s$, $\kappa_-$ and $\eps_0$, such that for all large $T$ with \eqref{eq:tT}
 \begin{equation}\label{eq:thin}
 |x_N-b|\le\frac CT\,\bigl(t^2+|x_L|^2\bigr)\qquad\text{for all }x\in\supp\mu\text{ with }|x|<c_1T .
 \end{equation}
-In particular $|b|\le\frac CTt^2$, and $\supp\mu\cap B(0,t)$ lies in the $\frac{Ct^2}T$-neighbourhood of the $k$-dimensional subspace $L$.
+In particular $|b|\le\frac CTt^2$, and $\supp\mu\cap B(0,t)$ lies in the $\frac{Ct^2}T$-neighbourhood of the $k_1$-dimensional subspace $L$.
 \end{proposition}
 
 \begin{proof}
-Let $p(x)=x_N-b$. \emph{A rough bound.} For $x\in\supp\mu$ with $|x|\le\frac T{32}$ we have by \eqref{eq:FN} and Lemma~\ref{l:field}
+Let $p(x)=x_N-b$. \emph{A rough bound.} For $x\in\supp\mu$ with $|x|\le2^{-14}T$ we have by \eqref{eq:FN} and Lemma~\ref{l:field}
 \begin{equation}\label{eq:rough}
 c_sa|p(x)|\le|\bD p(x)|\le|F(x)|+C\frac aT|x|^2,\qquad\text{so}\quad|p(x)|\le C_8\Bigl(t+\frac{|x|^2}T\Bigr)\quad\text{and}\quad|b|\le C_8t .
 \end{equation}
@@ -409,7 +860,7 @@ c_sa|p(x)|\le|\bD p(x)|\le|F(x)|+C\frac aT|x|^2,\qquad\text{so}\quad|p(x)|\le C_
 \[
 \Psi(x)=|p(x)|-\frac{C_1|x_L|^2+C_2t^2}T .
 \]
-The constants are chosen in the order $C_1$, $c_1$, $C_2$, and then $T$ is large. Let $C_1\ge3C_8$ and $c_1\le\min\{\frac1{64},\frac1{12C_8},\frac1{4C_1}\}$. We claim that
+The constants are chosen in the order $C_1$, $c_1$, $C_2$, and then $T$ is large. Let $C_1\ge3C_8$ and $c_1\le\min\{2^{-15},\frac1{12C_8},\frac1{4C_1}\}$. We claim that
 \begin{equation}\label{eq:annulus}
 \Psi(x)<0\qquad\text{for all }x\in\supp\mu\text{ with }c_1T\le|x|\le2c_1T .
 \end{equation}
@@ -447,15 +898,181 @@ F\cdot\nabla\Psi\ge\Bigl(\frac{c_s}2C_2-C(C_1)\Bigr)\frac{at^2}T .
 By \eqref{eq:local}, (i) and (ii), $\bigl(\frac{c_s}2C_2-C(C_1)-C(C_1,c_1)\bigr)\frac{at^2}T\int f\,d\mu\le0$. We choose $C_2$ so large that the bracket is positive. Then $\int f\,d\mu=0$. So the open set $\{|x|<c_1T,\ \Psi(x)>0\}$ has the measure $0$ and does not meet $\supp\mu$. This is \eqref{eq:thin}. The remaining claims follow with $x=0$ and with $|x_N|\le|x_N-b|+|b|$.
 \end{proof}
 
+\section{Blow-up, and the end of the proof for non-integer orders}\label{s:blowup}
+
+\subsection{The blow-up}\label{ss:blowup}
+The next proposition will be used twice: for the cluster of radius $t$ in Section~\ref{s:cluster}, and in Section~\ref{s:integers} for integers $s$ on a second level. It compares the density at a small radius $h$ with the density at a large radius $t_\sharp$. Let $k=\lceil s\rceil$, and let $\mathsf f>0$ be a number that measures the strength of the field at the scale $t_\sharp$. All quantities depend on $T$. We suppose that $0\in\supp\mu$ and that with numbers $\eps',\eps_5>0$ and $C_3$, $C_\ff$ that do not depend on $T$:
+\begin{enumerate}
+\item[(D1)] $0<h\le t_\sharp\le T^{1-\eps'}$;
+\item[(D2)] $M\,t_\sharp^{-s}\le C_3\,\mathsf f$; for every $z\in\supp\mu$ with $|z|\le t_\sharp$ there is an effective far field $\ff_z$ at $z$ with the constant $C_\ff$ --- in case (a) of Theorem~\ref{t:density} the basic example --- such that $\ff_0(r)\le C_3\,\mathsf f$ for $0<r\le t_\sharp$, and $\ff_z(r)\le C_3\,\ff_0(r)$ for $\frac12|z|\le r\le t_\sharp$;
+\item[(D3)] all points of $\supp\mu\cap B(0,t_\sharp)$ have a distance of at most $T^{-\eps'}h$ from a $k$-dimensional subspace $L$;
+\item[(D4)] $|F|\le T^{\eps_5}\,\mathsf f$ on $\supp\mu\cap B(0,t_\sharp)$.
+\end{enumerate}
+Let $\fE=\fD_T(0,\cdot)+\ff_0$, and let $A<1$ be the number in Theorem~\ref{t:density} for $\eps=\frac{\eps'}2$. In this section the constants may depend on $\mu$ and on all parameters, but not on $T$.
+
+\begin{proposition}[blow-up]\label{p:blowup}
+Let $\lambda\in(0,1)$ and $\eps_4>\eps_5$, and suppose that $\fE(h)>T^{\eps_4}\,\mathsf f\,(t_\sharp/h)^\lambda$ for a sequence $T=T_j\to\infty$. After passing to a subsequence there are $r_j\in[h,t_\sharp]$ with $t_\sharp/r_j\to\infty$ and rotations that map $L$ to $\R^k\times\{0\}$, such that the images $\nu_j$ of the measures $E\mapsto\mu(r_jE)/(r_j^s\,\fE(r_j))$ under these rotations converge weakly to a measure $\nu\ne0$ that is carried by $\R^k\times\{0\}$. As a measure on $\R^k$, $\nu$ satisfies the conditions \textup{(L1), (L2), (L3)} of Theorem~\textup{\ref{t:L}} with the numbers $A$, $\lambda$, $\kappa_-$ and with some $C_1$. If the $\ff_z$ are the basic examples, then moreover (this will not be used below)
+\begin{equation}\label{eq:globalD}
+\limsup_{j\to\infty}\ \sum_{i\ge0}2^{-i}\,\theta_{\nu_j}(0,2^i\rho)\le C\,\rho^{-\lambda}\qquad\text{for all }\rho\ge1 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $r_j\in[h,t_\sharp]$ be such that $\fE(r)\,r^\lambda\le2\,\fE(r_j)\,r_j^\lambda$ for all $r\in[h,t_\sharp]$. Then
+\begin{equation}\label{eq:fsmall}
+2\,\fE(r_j)\,r_j^\lambda\ge\fE(h)\,h^\lambda>T^{\eps_4}\,\mathsf f\,t_\sharp^\lambda,\qquad\text{in particular}\quad\mathsf f\le2\,T^{-\eps_4}\,\fE(r_j).
+\end{equation}
+By \eqref{eq:DT} and (D2), $\fE(r)\le C\,\mathsf f\,(t_\sharp/r)^s$ for $r\le t_\sharp$. Since $s>\lambda$, it follows that $J_j:=t_\sharp/r_j\to\infty$. For $1\le\rho\le J_j$ we have $\fE(\rho r_j)\le2\rho^{-\lambda}\fE(r_j)$. In the following the constants do not depend on $j$ and $\rho$. We claim that for $1\le\rho\le\frac14J_j$
+\begin{equation}\label{eq:nuj}
+\nu_j(B(p,r))\le C\rho^{-\lambda}\Bigl(\frac\rho r\Bigr)^Ar^s\quad(|p|\le\rho,\ 0<r\le\rho),\qquad h_{\kappa_-}(\chi_\rho\,\nu_j)\le C\rho^{s-\kappa_--3\lambda}.
+\end{equation}
+For the first inequality we may assume that $B(p,r)$ contains a point $p'$ of $\supp\nu_j$. Let $z\in\supp\mu$ be the point that corresponds to $p'$; so $|z|\le2\rho r_j$. By (D2) and \eqref{eq:DT} the quantity $\fE(2\rho r_j)$ for the centre $z$ is at most $C\,\fE(\rho r_j)\le C\rho^{-\lambda}\fE(r_j)$. So \eqref{eq:PD} for the centre $z$ and the radii $2rr_j\le2\rho r_j$ gives the claim. The second inequality is \eqref{eq:EN} for the centre $0$ and the radius $\rho r_j$.
+
+\emph{Mass near the origin.} By (D2) and \eqref{eq:fsmall}, $\fD_T(0,r_j)\ge\frac12\fE(r_j)$ for large $j$. The terms $2^{-i}\theta(0,2^ir_j)$ of $\fD_T(0,r_j)$ with $i\ge3$ and its last term have the sum $\frac18\fD_T(0,8r_j)\le\frac14\fE(r_j)$. So $\sum_{i<3}2^{-i}\theta(0,2^ir_j)\ge\frac14\fE(r_j)$, and $\nu_j(B(0,8))\ge c>0$.
+
+\emph{The limit.} By (D3) all points of $\supp\nu_j\cap B(0,J_j)$ have a distance of at most $T^{-\eps'}$ from $\R^k\times\{0\}$. By \eqref{eq:nuj} a subsequence of $\nu_j$ converges weakly to a measure $\nu$ that is carried by $\R^k\times\{0\}$, and $\nu(\overline{B(0,8)})\ge c$. (L1) and (L2) follow from \eqref{eq:nuj}, because $h_{\kappa_-}$ is lower semicontinuous.
+
+\emph{Proof of} (L3). We write $x=(x',x'')\in\R^k\times\R^{d-k}$. Let $X\in\Lip(\R^k)$ with $\supp X\subset B(0,\rho_1)$, $\rho_1\ge1$, and let $\hat X(x',x'')=\bigl(X(x')\,\chi(x''),0\bigr)$, where $\chi$ is the cut-off function on $\R^{d-k}$. We use \eqref{eq:local} for the field $\hat X(\cdot/r_j)$. After scaling and rotation, with the rotated far field $\widetilde F$, it says that
+\begin{equation}\label{eq:locall}
+\frac12\iint_{B(0,T/(8r_j))^2}K(x-y)\cdot\bigl(\hat X(x)-\hat X(y)\bigr)\,d\nu_j(x)\,d\nu_j(y)=-\frac1{\fE(r_j)}\int\widetilde F(r_jx)\cdot\hat X(x)\,d\nu_j(x).
+\end{equation}
+By (D4) and \eqref{eq:fsmall} the right side is at most $C_X\,T^{\eps_5-\eps_4}$, and it tends to $0$. On the left side we have for $|x|\le\rho_1+3$, $0<\tau\le1$ and $2\rho_1+6\le l\le\frac14J_j$, by \eqref{eq:nuj} and since $A<1$,
+\begin{equation}\label{eq:near}
+\int_{|x-y|<\tau}|x-y|^{1-s}\,d\nu_j(y)\le C_{\rho_1}\,\tau^{1-A},\qquad\int_{l\le|y|<T/(8r_j)}|y|^{-s}\,d\nu_j(y)\le C\,l^{-\lambda}+C\,T^{-\eps_4};
+\end{equation}
+the last term is the contribution of $|y|\ge\frac14J_j$, which is at most $\fE(r_j)^{-1}M(\frac14t_\sharp)^{-s}\le C\,\mathsf f/\fE(r_j)$. So the parts of the left side of \eqref{eq:locall} with $|x-y|<\tau$ and with $|y|\ge l$ or $|x|\ge l$ are small, uniformly in $j$, if $\tau$ is small and $l$ and $j$ are large. In the remaining part (with smooth cut-off functions in place of the sharp ones) the integrand is continuous, and we can pass to the limit. The same bounds hold for $\nu$. This gives (L3).
+
+\emph{Proof of} \eqref{eq:globalD}. For the basic example we have $\sum_{i\ge0}2^{-i}\theta(0,2^iR)\le C\,\fE(R)$ for $R\le\frac T{16}$; this was shown in the proof of Theorem~\ref{t:density} in case (a), and that proof is valid for all $s$. So the sum in \eqref{eq:globalD} is at most $C\,\fE(\rho r_j)/\fE(r_j)\le C\rho^{-\lambda}$ for $\rho\le J_j$.
+\end{proof}
+
+\begin{corollary}\label{c:blowup}
+Suppose that every measure $\nu$ on $\R^k$ that can arise in Proposition~\textup{\ref{p:blowup}} is zero. Then, under the assumptions \textup{(D1)--(D4)} and for all $\lambda\in(0,1)$ and $\eps_4>\eps_5$, we have $\fE(h)\le T^{\eps_4}\,\mathsf f\,(t_\sharp/h)^\lambda$ for all large $T$.
+\end{corollary}
+
+This hypothesis is satisfied by Theorem~\ref{t:L} if
+\begin{equation}\label{eq:kminus}
+\kappa_->\max\{1-s,\,-2(s-k+1)\}.
+\end{equation}
+This is so in the cases (a) and (b) of Theorem~\ref{t:density}, and in case (c) if $s$ is an integer, or if $b(d,s)=s-k+1$. In case (c) for the other $s$ see Remark~\ref{r:planes}.
+
+\subsection{Growth for non-integer orders}\label{ss:endnon}
+For $0<A\le1$ let
+\begin{equation}\label{eq:gsA}
+g(s,A)=\frac{s+A(s-1)}{1+2A}.
+\end{equation}
+
+\begin{theorem}\label{t:nonint}
+Let $s\in(\frac43,d-1)$ be not an integer, and let $\mu\ne0$ be a nice reflectionless measure for the $s$-Riesz transform in $\R^d$.
+\begin{enumerate}
+\item[(i)] If \eqref{eq:H} holds and $s<1+\frac23\lceil s\rceil$, then $\lim_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ for every $g<g(s,A_*)$ with $A_*=\frac{3s-2\lceil s\rceil}3$.
+\item[(ii)] If $3<s<4$, or if $s>4$ and $s\ge d-3$ or $d\le11$, then the same is true with $A_*=1$.
+\end{enumerate}
+\end{theorem}
+
+We have $g(s,\frac{3s-2k}3)=g_1(s)$ and $g(s,1)=\frac{2s-1}3$. The function $g(s,\cdot)$ is decreasing, and
+\begin{equation}\label{eq:gprop}
+g(s,A)-\frac s2=\frac{s-2A}{2(1+2A)},\qquad s-A-g(s,A)=\frac{A(s-2A)}{1+2A} .
+\end{equation}
+So all exponents in the theorem are larger than $\frac s2$: in (i) $2A_*<s$, because $6s-4k<3s$ for $s<k$, and in (ii) $s>2$.
+
+\begin{proof}
+Let $g<g(s,A_*)$, and suppose that there is $C_*<\infty$ with $\mu(B(0,T))\le C_*T^g$ for a sequence of radii $T\to\infty$. We derive a contradiction; this proves the theorem. We assume that $\mu$ is $1$-nice and that $0\in\supp\mu$; a translation of $\mu$ changes $\mu(B(0,R))$ only by a bounded shift of $R$. In (i) we use case~(a) of Theorem~\ref{t:density} with $\kappa_-<2(k-s)$ close to $2(k-s)$; then $A=\frac{s-\kappa_-}3$ is as close to $A_*$ as we like, and we choose $\kappa_-$ such that $g<g(s,A)$. In (ii) we use case~(c); here $b(d,s)=s-k+1$. There $A<1$ depends on $\eps$, but we always have $g<g(s,1)\le g(s,A)$ and $s-A\ge s-1$.
+
+By \eqref{eq:gprop} we can choose $\eps_0\in(0,\frac14)$ with $(1-\eps_0)(s-A)>g$; in (ii) we choose it with $(1-\eps_0)(s-1)>g$, before $A$ is known. In this proof the constants may depend on everything except $T$, and $A$ is the number in Theorem~\ref{t:density} for $\eps=\frac{\eps_0}2$. (Section~\ref{s:blowup} uses this theorem also for a smaller $\eps$; the number $A$ there only has to be smaller than $1$.) Let $\fE$ belong to the basic example at $z=0$; so $\fE(r)\le C\,(Mr^{-s}+ar)$ for $r\le\frac T{16}$ by \eqref{eq:DT}, and this is at most $C\,Mr^{-s}$ for $r\le t$. Since $0\in\supp\mu$, the number $\theta(0,1)$ is positive. So \eqref{eq:PD} gives
+\begin{equation}\label{eq:lower}
+c\le\fE(r)\,r^A\qquad\text{for }1\le r\le T^{1-\eps_0/2}.
+\end{equation}
+
+\emph{The case $t\ge T^{1-\eps_0}$.} For $r=T^{1-\eps_0}$ \eqref{eq:lower} gives $M\ge c\,r^{s-A}=c\,T^{(1-\eps_0)(s-A)}$. For large $T$ this contradicts $M\le C_*T^g$.
+
+\emph{The case $t<T^{1-\eps_0}$.} Now Section~\ref{s:cluster} applies. Let
+\[
+\eps_1=\frac{\eps_0}4,\qquad h=T^{\eps_1}\,\frac{t^2}T,\qquad t_\sharp=t,\qquad\mathsf f=at,\qquad\ff_z(r)=C_0\,ar .
+\]
+By \eqref{eq:lower} for $r=t$ and since $a\le C/T$ we have $c\le C\,at^{1+A}\le C\,t^{1+A}/T$. As $A<1$, it follows that $t^2/T\to\infty$. So $1\le h\le T^{\eps_1-\eps_0}t$ for large $T$. The assumptions (D1)--(D4) are satisfied with $\eps'=\frac{\eps_1}2$ and every $\eps_5>0$: (D2) because $Mt^{-s}=at$, (D3) by Proposition~\ref{p:thin}, where $k_1=k$, and (D4) by Lemma~\ref{l:field}. Hence by Corollary~\ref{c:blowup}
+\begin{equation}\label{eq:Eh}
+\fE(h)\le T^{\eps_4}\,at\,\Bigl(\frac th\Bigr)^\lambda\le T^{\eps_4+\lambda}\,at .
+\end{equation}
+The hypothesis of this corollary is satisfied by Theorem~\ref{t:L}, because \eqref{eq:kminus} holds in (i) and in (ii).
+
+\emph{The end.} We insert \eqref{eq:Eh} in \eqref{eq:lower} for $r=h$. With $\sigma_0=\eps_4+\lambda+\eps_1$ this gives
+\[
+c\le T^{\eps_4+\lambda}\,at\,\Bigl(T^{\eps_1}\,\frac{t^2}T\Bigr)^A,\qquad\text{so}\qquad a\,t^{1+2A}\ge c\,T^{A-\sigma_0}.
+\]
+Since $M=at^{s+1}$, $a\le C/T$ and $2A<s$,
+\[
+M=\bigl(a\,t^{1+2A}\bigr)^{\frac{s+1}{1+2A}}\,a^{-\frac{s-2A}{1+2A}}\ge c\,T^{\frac{(A-\sigma_0)(s+1)+s-2A}{1+2A}}\ge c\,T^{g(s,A)-(s+1)\sigma_0}.
+\]
+We have chosen $\eps_1=\frac{\eps_0}4$, where $\eps_0$ can be as small as we like, and $\lambda$ and $\eps_4$ are arbitrary. So we may assume that $g(s,A)-(s+1)\sigma_0>g$, and this contradicts $M\le C_*T^g$ for large $T$.
+\end{proof}
+
+\begin{remark}[a new pair $(d,s)$]
+The proof shows what is needed for a non-integer $s$ and a dimension $d$ that are not covered here. It is enough to have \eqref{eq:PD} for the basic example and all centres with a number $A<1$ with $2A<s$, and \eqref{eq:EN} for some $\kappa_->-2$ such that the measures $\nu$ in Proposition~\ref{p:blowup} are zero. The conclusion is then the growth with every exponent $g<g(s,A)$.
+\end{remark}
+
 \section{The Liouville theorem}\label{s:liouville}
 
-In this section we prove Theorem~\ref{t:L}. Let $k\ge2$ be an integer and $k-1<s<k$. All measures and functions live on $\R^k$. We put
+In this and the next section we prove Theorem~\ref{t:L}. Let $k\ge2$ be an integer and $k-1<s\le k$. All measures and functions live on $\R^k$. Section~\ref{ss:boot} improves the hypothesis (L2), for all these $s$. The rest of this section treats $s<k$, and Section~\ref{s:liouville2} the case $s=k$.
+
+\subsection{Improvement of the energy bound}\label{ss:boot}
+
+\begin{proposition}\label{p:boot}
+Let $n\ge2$ be an integer and $n-2\le s<n+1$, $s>1$, and let $-2<\kappa_-<\kappa_e<2$ be numbers such that $s+\kappa_->1$, $s+\kappa_e<n+1$, $\kappa_e<2+\min\{\kappa_-,0\}$, and the interval $[s+\frac{\kappa_-}2,s+\frac{\kappa_e}2]$ contains no integer. Let $\nu$ be a measure on $\R^n$ that satisfies \textup{(L1)} and \textup{(L2)} with some $A<1$, $\lambda>0$ and $C_1$, and \textup{(L3)}. Then $h_{\kappa_e}(\chi_\rho\,\nu)\le C\rho^{s-\kappa_e-3\lambda}$ for all $\rho\ge1$, where $C$ depends only on $n$, $s$, $\kappa_-$, $\kappa_e$, $A$, $\lambda$ and $C_1$.
+\end{proposition}
+
+We use this for $n=k$, $k-1<s\le k$, and all $\kappa_e<2(k-s)$. If $\kappa_-$ is as in Theorem~\ref{t:L}, then the hypotheses are satisfied: $k-1<s+\frac\kappa2<k$ for $\kappa\in[\kappa_-,\kappa_e]$, and $\kappa_e-\kappa_-<2(k-s)+2(s-k+1)=2$. For exponents $\kappa_e\in(-2,\kappa_-]$ the conclusion follows directly from (L1) and (L2): we have $r^{-\kappa_e}\le\rho^{\kappa_--\kappa_e}r^{-\kappa_-}$ for $r\le\rho$, and the radii $r\ge\rho$ contribute at most $C\rho^{s-\kappa_e-3\lambda}$ to $h_{\kappa_e}(\chi_\rho\,\nu)$. So under the hypotheses of Theorem~\ref{t:L}, (L2) holds for all exponents in $(-2,2(k-s))$, with constants that depend on the exponent.
+
+For small $r$ the bound for $\kappa$ is the stronger the larger $\kappa$ is. The proof works as long as $\sigma=s+\frac\kappa2$ does not cross an integer. This is the reason for the condition $\kappa_->-2(s-k+1)$ in Theorem~\ref{t:L}, and it is necessary: if $k-1<s<k$ and $\nu$ is the surface measure of a hyperplane in $\R^k$ through the origin, then (L1), (L3) and, for $\kappa_-<-2(s-k+1)$, also (L2) hold with $A=\lambda=s-k+1$.
+
+\begin{proof}
+For $\rho\ge1$ the measure $\nu^\rho(E)=\rho^{\lambda-s}\nu(\rho E)$ satisfies (L1)--(L3) with the same constants, and $h_\kappa(\chi\,\nu^\rho)=\rho^{3\lambda-s+\kappa}h_\kappa(\chi_\rho\,\nu)$. So it suffices to consider $\rho=1$. Let $\om=\chi\,\nu$. For $\kappa\in[\kappa_-,\kappa_e]$, $\kappa\ne0$, we use Proposition~\ref{p:two} in $\R^{n+1}$ for the pair $(s,s+\kappa)$ and for $\om$, which we regard as a measure on $\R^n\times\{0\}$. The hypotheses are satisfied: the larger one of the two exponents is at least $s\ge(n+1)-3$, so \eqref{eq:M} holds by Lemma~\ref{l:mult}(i), uniformly in $\kappa$; and \eqref{eq:nuA} follows from (L1). With $H_\eps$, $J_\eps$ and $\Omega_\eps$ for this pair we have
+\begin{equation}\label{eq:HJO}
+H_\eps\le C_0\{J_\eps+\Omega_\eps\}\qquad(\eps>0),
+\end{equation}
+where $C_0$ depends only on $n$, $s$, $\kappa_-$ and $\kappa_e$. This is important in Step~2. All other constants may depend also on $A$, $\lambda$ and $C_1$.
+
+\emph{Step 1: $|J_\eps|\le C_4(H_\eps^{1/2}+1)$ for $0<\eps\le1$.} For Lipschitz maps $X$ we have
+\begin{equation}\label{eq:Vchi}
+\frac12\iint K(x-y)\cdot\bigl(X(x)-X(y)\bigr)\,d\om\,d\om=\int X\cdot V^\chi\,d\om,\qquad V^\chi(x)=\int K(x-y)\bigl(\chi(y)-\chi(x)\bigr)\,d\nu(y).
+\end{equation}
+To see this, subtract (L3) for the field $\chi^2X$, use the identity
+\[
+\chi(x)\chi(y)\bigl(X(x)-X(y)\bigr)-\chi(x)^2X(x)+\chi(y)^2X(y)=-\bigl(\chi(x)-\chi(y)\bigr)\bigl(\chi(x)X(x)+\chi(y)X(y)\bigr)
+\]
+and that $K$ is odd. So $J_\eps=\int F_\eps\cdot V^\chi\,d\om$, where $F_\eps$ is the convolution of $\om$ with an odd kernel that is at most $C(\eps+|v|)^{-s-\kappa}$. Hence
+\[
+|J_\eps|\le C\iint(\eps+|x-z|)^{-s-\kappa}\,|V^\chi(x)-V^\chi(z)|\,d\om(x)\,d\om(z).
+\]
+Let $x,z\in B(0,2)$ and $\vr=|x-z|>0$. The points $y$ with $|y-x|<2\vr$ contribute to $V^\chi(x)$ and to $V^\chi(z)$ at most $C\int_{|y-x|<2\vr}(|x-y|^{1-s}+|z-y|^{1-s})d\nu(y)$. For the other points we write the difference of the integrands as $[K(x-y)-K(z-y)](\chi(y)-\chi(x))+K(z-y)(\chi(z)-\chi(x))$, and this is at most $C\vr\,|x-y|^{-s}$. So by \eqref{eq:shell}
+\[
+|V^\chi(x)-V^\chi(z)|\le C\vr\,\bigl[N(x,\vr)+N(z,\vr)\bigr],\qquad N(x,\vr)=\int_\vr^\infty\theta_\nu(x,r)\,\frac{dr}r+\frac1\vr\int_0^{6\vr}\theta_\nu(x,r)\,dr .
+\]
+Let $N'(x,r)=\int_{r/4}^\infty\theta_\nu(x,r')\frac{dr'}{r'}+\frac1r\int_0^{6r}\theta_\nu(x,r')\,dr'$. We have $\vr N(x,\vr)\le C\,r\,N'(x,r)$ if $\frac r2\le\vr\le r$, and also if $\vr\le\eps\le r\le2\eps$. We sum over dyadic shells of $|x-z|$ and use the Cauchy--Schwarz inequality:
+\begin{equation}\label{eq:JN}
+|J_\eps|\le C\int\int_\eps^{16}\theta_\om(x,r)\,r^{1-\kappa}\,N'(x,r)\,\frac{dr}r\,d\om(x)\le C\,H_\eps^{1/2}\Bigl(\int\int_0^{16}r^{2-\kappa}\,N'(x,r)^2\,\frac{dr}r\,d\om(x)\Bigr)^{1/2}.
+\end{equation}
+Let $b_1$ be a number with $\max\{-\kappa_-,0\}\le b_1<2-\kappa_e$ and $0<b_1<2$. By (L2) for $\rho=128$ the function $\Theta(x)=\int_0^{100}\theta_\nu(x,r)^2\,r^{b_1}\frac{dr}r$ has an integral $\int\Theta\,d\om\le C$, because $r^{b_1}\le C\,r^{-\kappa_-}$ for $r\le100$. For $r\le16$ and $|x|\le2$ the Cauchy--Schwarz inequality gives
+\[
+\Bigl(\int_{r/4}^{100}\theta_\nu(x,r')\,\frac{dr'}{r'}\Bigr)^2+\Bigl(\frac1r\int_0^{6r}\theta_\nu(x,r')\,dr'\Bigr)^2\le C\,r^{-b_1}\,\Theta(x),
+\]
+and $\int_{100}^\infty\theta_\nu(x,r')\frac{dr'}{r'}\le C$ by (L1). As $2-\kappa-b_1>0$, the last factor in \eqref{eq:JN} is at most $C$.
+
+\emph{Step 2: absorption.} By \eqref{eq:HJO} and Step~1, $H_\eps\le2C_0\,\Omega_\eps+C_5$ for $0<\eps\le1$. Let $E(r)=\int\theta_\om(x,r)^2\,d\om(x)$. So $H_\eps=\int_\eps^\infty E(r)\,r^{-\kappa}\frac{dr}r$ and $\Omega_\eps=\int_0^\infty w(\frac r\eps)\,E(r)\,r^{-\kappa}\frac{dr}r$ with $w(u)=\min(u,\frac1u)^\vartheta$, where $\vartheta$ depends only on $n$, $s$, $\kappa_-$ and $\kappa_e$. We claim that with a number $\tau_0\in(0,\frac\vartheta2]$ that depends only on $C_0$ and $\vartheta$
+\begin{equation}\label{eq:step}
+\int_0^1E(r)\,r^{\tau-\kappa}\,\frac{dr}r<\infty\ \text{ for some }\tau\in(0,\tau_0]\qquad\text{implies}\qquad h_\kappa(\om)\le C_5 .
+\end{equation}
+Suppose that $h_\kappa(\om)=\infty$. Then there is $\eps_1\in(0,1]$ with $H_\eps\ge2C_5$, and hence $H_\eps\le4C_0\Omega_\eps$, for $0<\eps\le\eps_1$. We multiply by $\eps^\tau$ and integrate over $(0,\eps_1)$ with respect to $\frac{d\eps}\eps$. The left side becomes $\tau^{-1}Z$ with $Z=\int_0^\infty E(r)\,r^{-\kappa}\min(r,\eps_1)^\tau\frac{dr}r$, and $0<Z<\infty$ by the hypothesis. On the right side $\int_0^{\eps_1}\eps^\tau w(\frac r\eps)\frac{d\eps}\eps\le\frac3\vartheta\min(r,\eps_1)^\tau$. So $\tau^{-1}\le12\,C_0/\vartheta$. This is false if $\tau_0$ is small. Hence $h_\kappa(\om)<\infty$. Then $\int_0^\infty\Omega_\eps\frac{d\eps}\eps<\infty$, so $\Omega_\eps\to0$ for a sequence $\eps\to0$, and $h_\kappa(\om)\le C_5$.
+
+\emph{Step 3: induction.} By (L2) and since $\theta_\om(x,r)\le C\,r^{-s}$ for $r\ge1$, $h_{\kappa_-}(\om)<\infty$. If $h_\kappa(\om)<\infty$ and $\kappa<\kappa'\le\min\{\kappa+\tau_0,\kappa_e\}$, $\kappa'\ne0$, then the hypothesis of \eqref{eq:step} holds for $\kappa'$ and $\tau=\kappa'-\kappa$, and $h_{\kappa'}(\om)\le C_5$. After finitely many steps we reach $\kappa_e$.
+\end{proof}
+
+\subsection{Notation for \texorpdfstring{$s<k$}{s<k}}\label{ss:notation}
+In the rest of this section $k-1<s<k$. We put
 \[
 \alpha=k+1-s\in(1,2),\qquad\kc=2(k-s)\in(0,2),\qquad\beta=\frac{s+1-k}2\in\bigl(0,\tfrac12\bigr);\qquad\text{so }\alpha-\kc=2-\alpha=2\beta .
 \]
-The number $\kappa$ in (L2) will be called $\kappa_-$. In this section $\kappa$ denotes exponents \emph{above} $\kc$, namely $\kappa\in(\kc,\kappa_*]$, where $\kappa_*=\frac12(\max\{1,\kc\}+\alpha)$; note that $\max\{1,\kc\}<\kappa_*<\alpha$. We write $\kappa'=\kappa-\kc\in(0,2\beta)$ and $\kappa'_*=\kappa_*-\kc$. The constants $C$, $c$ depend only on $k$, $s$ and $\kappa_*$ unless something else is said; in particular they do not depend on $\kappa$.
+By Proposition~\ref{p:boot} we may assume that (L2) holds with an exponent $\kappa_-<\kc$ that is as close to $\kc$ as we like. In the following $\kappa$ denotes exponents \emph{above} $\kc$, namely $\kappa\in(\kc,\kappa_*]$, where $\kappa_*=\frac12(\max\{1,\kc\}+\alpha)$; note that $\max\{1,\kc\}<\kappa_*<\alpha$. We write $\kappa'=\kappa-\kc\in(0,2\beta)$ and $\kappa'_*=\kappa_*-\kc$. The constants $C$, $c$ depend only on $k$, $s$ and $\kappa_*$ unless something else is said; in particular they do not depend on $\kappa$.
 
-\subsection{Notation}\label{ss:notation}
 Let $p_\sigma(x)=(4\pi\sigma)^{-k/2}e^{-|x|^2/(4\sigma)}$ and $q_\sigma=p_\sigma*q=e^{\sigma\Delta}q$ for functions and finite measures $q$. For a finite measure $\om$ with compact support let
 \begin{equation}\label{eq:GbI}
 G(\sigma)=\nm{\nabla\om_\sigma}_{L^3(\R^k)},\qquad b_\kappa(\sigma)=\sigma^{\frac12(1-\frac{\kappa'}3)}G(\sigma),\qquad I_\kappa(\tau)=\int_\tau^\infty b_\kappa(\sigma)^3\,\frac{d\sigma}\sigma .
@@ -487,7 +1104,7 @@ The constant depends only on $n$, $s$, $\bar\kappa$, $Y$, and on bounds for the 
 \end{lemma}
 
 \begin{proof}
-For non-integer $s$ and $\kappa\le2(\lceil s\rceil-s)$ this is \cite[Lemma~3.2]{CI}. The same proof works here. It uses \cite[Theorem~7]{CI}, which holds for all $s$ and $\kappa$ as above, and the lower bound of \cite[Lemma~3.1]{CI} for the multipliers. In the proof of the latter the condition on $\kappa$ is used only in the following way: $s+\kappa$ stays away from $n$, and the number $a_0=-\frac12+\frac\kappa4$ stays away from $0$. Both are true for $\kappa\le\bar\kappa$.
+By Lemma~\ref{l:mult}(i) the lower bound \eqref{eq:M} for the multipliers holds uniformly for the pairs $(s,s+\kappa)$, $0<\kappa\le\bar\kappa$. With this bound the proof of \cite[Lemma~3.2]{CI} applies.
 \end{proof}
 
 \subsection{Renormalized positivity}
@@ -568,7 +1185,7 @@ If (g1) fails, then $\delta_\nu(x,r)^2r^{-\kappa'}\le A_0^{-2}\sum_j2^{-j(1-\kap
 \begin{equation}\label{eq:good}
 \eta_0\,\delta_\nu(x,r)^2\le\sum_{i\le N}\int_{1/N}^N\Bigl\{|U_i(x,vr)|^2+\frac1{\nu(B(x,Nr))}\int_{B(x,Nr)}|U_i(y,vr)|^2\,d\nu(y)\Bigr\}\frac{dv}v
 \end{equation}
-for all good pairs of all measures $\nu$.
+for all good pairs with $\delta_\nu(x,r)<\infty$ of all measures $\nu$; since $\cW<\infty$, the other pairs do not matter.
 
 \emph{A contradicting sequence.} Suppose that this is not possible. After translations, dilations and multiplications by constants there are measures $\nu_n$ for which $(0,1)$ is good, $N_{\nu_n}(0,1)=1$, and \eqref{eq:good} fails for $(0,1)$ with $N=n$ and $\eta_0=n^{-k-3}$. Let $\delta_n=\delta_{\nu_n}(0,1)>0$, and let $b_n$ be nearly optimal, that is, $\nms{\nu_n-b_nH}\le2\delta_n$. By (g1), for $l=2^j\ge1$
 \begin{equation}\label{eq:g1cons}
@@ -644,9 +1261,9 @@ The weight is at most $C(\frac u\tau)^{m_3/2}(\frac uv)^{m_1}(\frac\tau{v'})^{m_
 \end{proof}
 
 \subsection{The boundary term}\label{ss:boundary}
-From now on let $\nu$ be a measure as in Theorem~\ref{t:L}, with $\kappa_-$ in place of $\kappa$ in (L2), let $\om=\chi\nu$, and
+From now on let $\nu$ be a measure as in Theorem~\ref{t:L}, let $\om=\chi\nu$, and let $V^\chi$ be the field in \eqref{eq:Vchi}. By Proposition~\ref{p:boot} (L2) holds for every $\kappa_-<\kc$. We choose $\kappa_-$ such that
 \[
-\zeta=\frac{\kc-\kappa_-}6,\qquad\text{where we assume that}\qquad\zeta<\min\Bigl\{\frac{\alpha-\kappa_*}8,\frac{k-s}4,\frac18\Bigr\}.
+\zeta:=\frac{\kc-\kappa_-}6<\min\Bigl\{\frac{\alpha-\kappa_*}8,\frac{k-s}4,\frac18\Bigr\}.
 \]
 In this subsection and the next one $C$ may depend also on $\kappa_-$, $\lambda$, $A$ and $C_1$.
 
@@ -655,15 +1272,7 @@ $|\langle\cV,W[\om_{2\tau}]\rangle|\le C$ for all $\tau\in(0,1]$ and $\kappa\in(
 \end{lemma}
 
 \begin{proof}
-(a) \emph{A formula.} We have
-\begin{equation}\label{eq:Vchi}
-\langle\cV,X\rangle=\int X\cdot V^\chi\,d\om,\qquad V^\chi(x)=\int K_s(x-y)\bigl(\chi(y)-\chi(x)\bigr)\,d\nu(y).
-\end{equation}
-To see this, subtract (L3) for the field $\chi^2X$ and use the identity
-\[
-\chi(x)\chi(y)\bigl(X(x)-X(y)\bigr)-\chi(x)^2X(x)+\chi(y)^2X(y)=-\bigl(\chi(x)-\chi(y)\bigr)\bigl(\chi(x)X(x)+\chi(y)X(y)\bigr)
-\]
-and that $K_s$ is odd.
+(a) \emph{A formula.} By \eqref{eq:Vchi}, $\langle\cV,X\rangle=\int X\cdot V^\chi\,d\om$ for all Lipschitz maps $X$.
 
 (b) \emph{Bounds.} By (L1), $V^\chi$ is bounded and continuous on $\R^k$: the part $|x-y|<1$ is at most $C\int_{|x-y|<1}|x-y|^{1-s}d\nu(y)\le C$, since $A<1$, and the part $|x-y|\ge1$ is at most $C\sum_i2^{-is}\nu(B(0,2^{i+3}))\le C\sum_i2^{-i\lambda}$. Next, for $0<\sigma\le1$
 \begin{equation}\label{eq:apriori}
@@ -714,7 +1323,7 @@ First, $b_\kappa(\sigma)^3=O(\sigma^{-k-\kappa'/2})$ as $\sigma\to\infty$, so $I
 \end{proof}
 
 \subsection{A maximum principle}\label{ss:max}
-The components of $K_s*\nu$ satisfy an equation with a fractional Laplacian, whose right side is a derivative of $\nu$. They vanish where $\nu$ lives. So their absolute values are subharmonic for this operator. We make this precise in a form that will be used\ here for $s<k$; it is true for $s=k$, too. For $k-1<s\le k$ let $\alpha=k+1-s\in[1,2)$ and
+The components of $K_s*\nu$ satisfy an equation with a fractional Laplacian, whose right side is a derivative of $\nu$. They vanish where $\nu$ lives. So their absolute values are subharmonic for this operator. For nice measures and $k-1<s<k$ the use of the maximum principle for this operator is due to Jaye and Nazarov \cite[Section~9.1]{JN19}. We make this precise in a form that will be used also for $s=k$ in Section~\ref{s:liouville2}. For $k-1<s\le k$ let $\alpha=k+1-s\in[1,2)$ and
 \[
 \cL g(x)=\int\frac{g(x)-g(y)}{|x-y|^{k+\alpha}}\,dy\quad\text{(principal value)}
 \]
@@ -734,7 +1343,7 @@ Then $\nu=0$.
 \begin{equation}\label{eq:LV}
 \cL V_\sigma=-c_5\nabla\nu_\sigma .
 \end{equation}
-To see this take $q=\chi_\rho\nu_\sigma$ and let $\rho\to\infty$. By (L1) we have $\nu_\sigma\le C_\sigma\rho^{A-\lambda}$ on $B(0,2\rho)$ and $\nu_\sigma(B(0,2\rho))\le C\rho^{s-\lambda}$. So $K_s*q\to V_\sigma$ locally uniformly with all derivatives, and $\int_{|x|>\rho/2}|K_s*q|\,|x|^{-k-\alpha}dx\le C_\sigma\rho^{A-\lambda-\alpha}+C\rho^{-\lambda-\alpha}\to0$.
+To see this take $q=\chi_\rho\nu_\sigma$ and let $\rho\to\infty$. By (L1) we have $\nu_\sigma+|\nabla\nu_\sigma|\le C_\sigma\rho^{A-\lambda}$ on $B(0,2\rho)$ and $\nu_\sigma(B(0,2\rho))\le C\rho^{s-\lambda}$. (The bound for the gradient is needed for $s=k$, because then $K_s*q$ is a principal value.) So $K_s*q\to V_\sigma$ locally uniformly with all derivatives, and $\int_{|x|>\rho/2}|K_s*q|\,|x|^{-k-\alpha}dx\le C_\sigma\rho^{A-\lambda-\alpha}+C\rho^{-\lambda-\alpha}\to0$.
 
 \emph{Convex functions of $V_\sigma$.} Let $e$ be a unit vector, $v_\sigma=e\cdot V_\sigma$, $\delta>0$, and let $\mathsf g\in C^\infty(\R)$ be odd and non-decreasing with $\mathsf g=0$ on $[-\delta,\delta]$ and $\mathsf g=1$ on $[2\delta,\infty)$. Let $\mathsf H(\tau)=\int_0^\tau\mathsf g$. This is a convex function with $0\le\mathsf H(\tau)\le|\tau|$ and $\mathsf H(\tau)>0$ for $|\tau|>\delta$. From $\mathsf H(\tau')\ge\mathsf H(\tau)+\mathsf g(\tau)(\tau'-\tau)$ we get the pointwise inequality $\cL(\mathsf H(v_\sigma))\le\mathsf g(v_\sigma)\,\cL v_\sigma$; for $\mathsf H(\tau)=\tau^2$ it is due to C\'ordoba and C\'ordoba \cite{CC}. Let $0\le\ph\in C_c^\infty(\R^k)$ and $B$ a ball with $\supp\ph\subset B$. By \eqref{eq:LV}
 \[
@@ -756,8 +1365,8 @@ g_\eps(p)\le C\int_{|y|>R_0}\frac{R_0^\alpha}{|y|^{k+\alpha}}\,g_\eps(p+y)\,dy\l
 The right side tends to $0$ as $R_0\to\infty$. So $\mathsf H(v)=0$, that is, $|e\cdot V|\le\delta$ almost everywhere. As $\delta$ and $e$ are arbitrary, $V=0$. Since $V_\sigma=p_\sigma*V$ by (i), we have $V_\sigma=0$, and by \eqref{eq:LV} $\nu_\sigma$ is constant. By (L1) this constant is at most $C\rho^{-k}\nu(B(0,2\rho))+o(1)\le C\rho^{s-k-\lambda}+o(1)$ as $\rho\to\infty$. So $\nu_\sigma=0$ for all $\sigma$, and $\nu=0$.
 \end{proof}
 
-\subsection{End of the proof of Theorem~\ref{t:L}}\label{ss:endL}
-Let $\gamma_0$ be the number in Lemma~\ref{l:reg} and choose $\kappa_0<\kc$ such that $\zeta=\frac{\kc-\kappa_-}6$ satisfies all conditions in Section~\ref{ss:boundary} and in Lemma~\ref{l:reg} if $\kappa_0\le\kappa_-<\kc$; so $\kappa_0$ depends only on $k$ and $s$. We verify the hypotheses of Lemma~\ref{l:max}.
+\subsection{End of the proof of Theorem~\ref{t:L} for \texorpdfstring{$s<k$}{s<k}}\label{ss:endL}
+Let $\gamma_0$ be the number in Lemma~\ref{l:reg}. We choose $\kappa_-<\kc$ such that $\zeta=\frac{\kc-\kappa_-}6$ satisfies all conditions in Section~\ref{ss:boundary} and in Lemma~\ref{l:reg}. We verify the hypotheses of Lemma~\ref{l:max}.
 
 (i) By (L1), $\nu_\sigma(B(0,2\rho))\le C\rho^{s-\lambda}$ and $\int_{|y|\ge2\rho}|y|^{-s}\nu_\sigma(y)\,dy\le C\rho^{-\lambda}$ for $\rho\ge1$. So $\int_{B(0,\rho)}|V_\sigma|\,dx\le C\rho^{k-s}\rho^{s-\lambda}+C\rho^k\rho^{-\lambda}$. The same is true for $V=K_s*\nu\in L^1_{\mathrm{loc}}$, and $V_\sigma=p_\sigma*V\to V$ in $L^1_{\mathrm{loc}}$.
 
@@ -785,104 +1394,446 @@ On $B(0,1)$ we have $\chi=1$, hence $V^\chi=-K_s*((1-\chi)\nu)$ and $U=V$ there.
 \]
 This is (ii). So Lemma~\ref{l:max} gives $\nu=0$. \qed
 
-\begin{remark}\label{r:easy}
-For $s<k-\frac12$ we have $\kc>1$. Then the bound \eqref{eq:apriori}, which has the exponent $-\frac12-\zeta$ in place of $-\frac12+\frac{\kappa'_*}6$, is good enough in the last proof if $\zeta$ is small, because $\frac12-2\beta=\frac{\kc-1}2>0$. So Lemmas~\ref{l:sf}--\ref{l:comm} and~\ref{l:reg} are needed only for $s\ge k-\frac12$, except for the identity \eqref{eq:heat} and the estimate of $\nabla V_u$ after it.
-\end{remark}
 
-\section{Compactness, and the end of the proof of Theorem~\ref{t:G}}\label{s:end}
+\section{The Liouville theorem for \texorpdfstring{$s=k$}{s=k}}\label{s:liouville2}
 
-We return to the situation of Sections~\ref{s:cluster} and~\ref{s:thin}. Let $\kappa_0$ be the number in Theorem~\ref{t:L}. We assume in addition that $\kappa_0\le\kappa<\kc$. Let $0<\eps<\frac{\eps_0}2$, $\lambda\in(0,1)$ and
+In this section $k\ge2$ is an integer, $s=k$ and $K(v)=v|v|^{-k-1}$, and all measures and functions live on $\R^k$. Let $\nu$ be as in Theorem~\ref{t:L}. By Proposition~\ref{p:boot} the condition (L2) holds for every exponent $\kappa_-<0$. The proof of Theorem~\ref{t:L} follows the proof in Section~\ref{s:liouville} with $s=k$. Then
 \[
-h_*=T^\eps\,\frac{t^2}T .
+\alpha=1,\qquad\kc=0,\qquad\beta=\tfrac12,\qquad\kappa'=\kappa .
 \]
-Then $h_*\le T^{\eps-\eps_0}t$. Moreover $h_*\to\infty$: by Corollary~\ref{c:cubic}(c) and \eqref{eq:DMa} at the radius $t$ we have $c\le(at)^3t^{s-\kappa}\le CT^{-3}t^{3+s-\kappa}$, and $3+s-\kappa<6$. In this section the constants may depend on $\mu$ and on all parameters, but not on $T$.
+The exponent $\kappa$ runs through $(0,\kappa_*]$, where $\kappa_*\in(0,1)$ depends only on $k$; it is chosen in Lemma~\ref{l:end3}, after a number $\gamma_1$ that depends only on $k$, too. $C$ and $c$ depend only on $k$ and $\kappa_*$ unless something else is said; in particular they do not depend on $\kappa$. The functions $G$, $b_\kappa$, $I_\kappa$ are defined by \eqref{eq:GbI} with $\kappa'=\kappa$. There are three new points. The field $V[q]=K*q$ is now a singular integral of $q$. There is no exponent $\kappa$ with $1<\kappa<\alpha$, so at the end we need a limit case (Section~\ref{ss:end3}). And the commutator estimate in Lemma~\ref{l:comm} is not uniform for $\kappa\to0$, because there $m_3=\frac12-\beta+\frac{\kappa'}3=\frac\kappa3$; we need a better one.
 
-\begin{proposition}\label{p:compact}
-For all large $T$ we have $\fD(h_*)\le T^\eps\,at\,\bigl(\frac t{h_*}\bigr)^\lambda$.
+Let $\cR_j=\partial_j(-\Delta)^{-1/2}$ and $\cR=(\cR_1,\dots,\cR_k)$. These operators are bounded on $L^p(\R^k)$, $1<p<\infty$, commute with $e^{\sigma\Delta}$, and $\cR_j^*=-\cR_j$. With $c_{\cR}>0$ and $c_4=c_4(\kappa)$ bounded from above and below we have
+\begin{equation}\label{eq:VW2}
+V[q]=K*q=-c_{\cR}\,\cR q,\qquad W[q]=K_{k+\kappa}*q=-c_4\int_0^\infty v^{\frac{1-\kappa}2-1}\,\nabla q_v\,dv .
+\end{equation}
+
+\subsection{Positivity and coercivity}
+\emph{Propositions~\textup{\ref{p:pos}} and~\textup{\ref{p:coer}} hold for $s=k$ and all $\kappa\in(0,\kappa_*]$, with constants $e_\kappa\ge c\kappa^2$ and $c_7=c_7(k,\kappa_*)$.} We list the changes in the proof of Proposition~\ref{p:pos}.
+
+(1) The bracket in $Q_x$ is $\frac\kappa2(y-x)\cdot\nabla w(x)+O(|y-x|^2)$ near $y=x$. So $Q_x$ and $I_x$ are principal values, that is, limits of the integrals over $|y-x|>\eps$. For $\int Q_x\,q(x)\,dx=\cT_\kappa(q)$ one integrates over $|x-y|>\eps$ first; the truncated singular integrals of the smooth function $q$ converge uniformly.
+
+(2) In the computation of $I_x$ the function $\bar w(r)/r$ tends to $0$ as $r\to0$ and as $r\to\infty$. So the integration by parts gives the same formula, with the factor $s-k+\frac\kappa2=\frac\kappa2$, and as before $I_x=c\,\kappa\,(-\Delta)^{\kappa/2}q(x)$.
+
+(3) The integral $\Qt_x$ converges absolutely, because $\qt_x(x)=0$. The majorant \eqref{eq:major} contains $|y|^{-k}$, which is not integrable near $0$. But $|\qt(y)|\le C_q\min(1,|y|)$, and the integral of $m(y,z)\min(1,|y|)\min(1,|z|)$ over $\{l\le|y|+|z|\le2l\}$ is at most $C\,l^{2-\kappa}$ for $l\le1$ and at most $C\,l^{-\kappa}(1+\log l)$ for $l\ge1$. So \eqref{eq:kernel} converges absolutely, and the limits in Step~3 exist by dominated convergence.
+
+(4) Lemma~\ref{l:sf} is used in $\R^{k+1}$ with $s=k\ge(k+1)-3$ and $\bar\kappa=\kappa_*$; we have $k+\kappa_*<k+1$.
+
+The rest of this proof, Lemma~\ref{l:flat} and the proof of Proposition~\ref{p:coer} are statements about the exponent $\kappa'$ on $\R^k$, and they do not change.
+
+\subsection{The commutator}\label{ss:comm2}
+\begin{lemma}\label{l:calderon}
+Let $v>0$, $Z\in L^3(\R^k)$ and $X=e^{\frac v2\Delta}Z$. For all smooth $f\in L^3(\R^k)$ with bounded derivatives and all $i,j$
+\[
+\nm{\partial_i\cR_j(Xf)-X\,\partial_i\cR_jf}_{3/2}\le C\,v^{-1/2}\,\nm Z_3\,\nm f_3 .
+\]
+\end{lemma}
+
+This is a special case of Calder\'on's theorem on commutators \cite[Theorem~2]{Cal}. Since $X$ is smooth at the scale $\sqrt v$, there is an elementary proof.
+
+\begin{proof}
+The symbol of $\partial_i\cR_j$ is $-\xi_i\xi_j/|\xi|$. It is even, homogeneous of degree $1$ and smooth away from $0$. So there is an even function $h$, homogeneous of degree $-k-1$ and smooth away from $0$, such that $\partial_i\cR_jf(x)=\lim_{\eps\to0}\int_{|x-y|>\eps}h(x-y)(f(y)-f(x))\,dy$. (The difference of the two sides would be an even distribution with support $\{0\}$ that is homogeneous of degree $-k-1$; there is none except $0$.) Hence the commutator is
+\[
+\lim_{\eps\to0}\int_{|x-y|>\eps}h(x-y)\,\bigl(X(y)-X(x)\bigr)f(y)\,dy .
+\]
+The part $|x-y|>\sqrt v$ is at most $\int_{|x-y|>\sqrt v}C|x-y|^{-k-1}(|X(x)|+|X(y)|)|f(y)|\,dy$. Its norm in $L^{3/2}$ is at most $Cv^{-1/2}\nm X_3\nm f_3$ by the inequalities of H\"older and Young. For $|x-y|\le\sqrt v$ we write $X(y)-X(x)=\nabla X(x)\cdot(y-x)+O(|x-y|^2E(x))$ with $E(x)=\sup_{|z|\le\sqrt v}|D^2X(x+z)|\le Cv^{-1}\,p_v*|Z|(x)$. The first term gives $\nabla X(x)$ times a truncated singular integral of $f$ with the odd kernel $h(z)z$, which is homogeneous of degree $-k$. Such truncations are bounded on $L^3$, uniformly in the truncation, and $\nm{\nabla X}_3\le Cv^{-1/2}\nm Z_3$. The second term is at most $CE(x)\int_{|x-y|\le\sqrt v}|x-y|^{1-k}|f(y)|\,dy$, with a norm of at most $C\nm E_3\,v^{1/2}\nm f_3\le Cv^{-1/2}\nm Z_3\nm f_3$.
+\end{proof}
+
+Let $\om$ be a finite measure with compact support on $\R^k$ with $\om(B(x,r))\le C_\om r^{k-A}$ for $r\le1$, where $A<1$, and let $\langle\cV,X\rangle$ be defined as in Section~\ref{ss:comm} with $K$ in place of $K_s$. Let $b(\sigma)=\sigma^{1/2}G(\sigma)$; so $b_\kappa(\sigma)=\sigma^{-\kappa/6}b(\sigma)$.
+
+\begin{lemma}\label{l:Buv}
+For $0<u\le v$ let $B(u,v)=\sum_{i,j}\int\partial_i\om_u\,(\partial_i\cR_j\om_u)\,\partial_j\om_v\,dx$. Then
+\[
+|B(u,v)|\le C\,u^{-1/2}\,b(u)\;v^{-1}\,b(\tfrac v2)\int_{u/2}^vb(y)\,\frac{dy}y .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $X_j=\partial_j\om_v$ and $\om_u=\om_v+f$, $f=-\int_u^v\Delta\om_y\,dy$. We have
+\[
+\nm f_3\le C\int_u^vy^{-1/2}G(\tfrac y2)\,dy\le C\int_{u/2}^vb(y)\,\frac{dy}y,\qquad\nm{\nabla f}_3\le2G(u),\qquad\nm{X_j}_3\le G(v)\le G(u),
+\]
+and $\nm{\nabla X_j}_3+\nm{D^2\cR\om_v}_3\le Cv^{-1/2}G(\frac v2)$. We insert $\om_u=\om_v+f$ in the first two factors of $B(u,v)$. The term without $f$ is at most $CG(v)^3\le CG(u)\,v^{-1/2}G(\frac v2)\,b(v)$, and $b(v)\le C\int_{v/2}^vb(y)\frac{dy}y$, because $G$ is non-increasing. In the two terms with one $f$ we integrate by parts, so that no derivative falls on $f$; they are at most $C\nm f_3\,v^{-1/2}G(\frac v2)\,G(v)$. In the last term let $g_i=\partial_if$. Since $\cR_j^*=-\cR_j$,
+\[
+\int g_i\,(\cR_jg_i)\,X_j\,dx=-\frac12\int g_i\,\bigl(\cR_j(X_jg_i)-X_j\cR_jg_i\bigr)\,dx ,
+\]
+and $\cR_j(X_j\partial_if)-X_j\cR_j\partial_if=\partial_i\cR_j(X_jf)-X_j\,\partial_i\cR_jf-\cR_j\bigl((\partial_iX_j)f\bigr)$. By Lemma~\ref{l:calderon} with $Z=\partial_j\om_{v/2}$ the norm of this function in $L^{3/2}$ is at most $Cv^{-1/2}G(\frac v2)\nm f_3$. So the last term is at most $CG(u)\,v^{-1/2}G(\frac v2)\,\nm f_3$. Now we use $G(u)=u^{-1/2}b(u)$ and $v^{-1/2}G(\frac v2)\le2v^{-1}b(\frac v2)$.
+\end{proof}
+
+\begin{lemma}\label{l:comm2}
+There is $C_8$, depending only on $k$ and $\kappa_*$, such that \eqref{eq:comm} holds with $c_9=\frac13$ for all $\tau>0$ and all $\kappa\in(0,\kappa_*]$.
+\end{lemma}
+
+\begin{proof}
+The identity \eqref{eq:heat} holds as before, if its last term is read as the limit of the integrals over $u\in(\delta,\tau)$ for $\delta\to0$. We take $X=W[\om_\tau]$. By \eqref{eq:VW2} and with $v=2\tau-u+v'$ the last term in \eqref{eq:heat} is at most
+\[
+C\int_0^\tau\int_{2\tau-u}^\infty(v-2\tau+u)^{-\frac{1+\kappa}2}\,|B(u,v)|\,dv\,du .
+\]
+For $l\in\Z$ let $a_l\ge0$ with $a_l^3=\int_{2^{l-2}\tau}^{2^{l+1}\tau}b_\kappa(y)^3\frac{dy}y$. Since $G$ is non-increasing, H\"older's inequality gives $b(y)\le C\int_{y/2}^yb(z)\frac{dz}z\le C(2^l\tau)^{\kappa/6}a_l$ for $2^{l-1}\tau\le y\le2^{l+1}\tau$. Let $2^{-i-1}\tau\le u\le2^{-i}\tau$ and $2^j\tau\le v\le2^{j+1}\tau$ with $i,j\ge0$. By Lemma~\ref{l:Buv}
+\[
+|B(u,v)|\le C\,(2^{-i}\tau)^{-\frac12+\frac\kappa6}\,a_{-i}\,(2^j\tau)^{-1+\frac\kappa6}\,a_j\sum_{l=-i-1}^{j+1}(2^l\tau)^{\frac\kappa6}\,a_l .
+\]
+The integral of $(v-2\tau+u)^{-(1+\kappa)/2}$ over these $v$ is at most $C(2^j\tau)^{(1-\kappa)/2}$, uniformly for $\kappa\le\kappa_*<1$, and the interval of $u$ has the length $2^{-i-1}\tau$. The powers of $\tau$ cancel, and the powers of $2$ are at most $C\,2^{-\frac i2-\frac j2}$. So the last term in \eqref{eq:heat} is at most
+\[
+C\sum_{i,j\ge0}2^{-\frac{i+j}2}\,a_{-i}\,a_j\sum_{l=-i-1}^{j+1}a_l\le C\sum_{i,j\ge0}2^{-\frac{i+j}2}\sum_{l=-i-1}^{j+1}\bigl(a_{-i}^3+a_j^3+a_l^3\bigr)\le C\sum_{l\in\Z}2^{-|l|/3}\,a_l^3 ,
+\]
+and this is at most $C\int_0^\infty\varpi(\frac\sigma\tau)\,b_\kappa(\sigma)^3\frac{d\sigma}\sigma$ with $\varpi(u)=\min(u,\frac1u)^{1/3}$.
+\end{proof}
+
+It is important that $C_8$ does not depend on $\kappa$. With a constant of size $\frac1\kappa$ the induction in Section~\ref{ss:reg2} could not start.
+
+\subsection{The boundary term}\label{ss:boundary2}
+From now on let $\om=\chi\nu$ and $\nu'=\chi_{16}\nu$. The constants may now depend also on $A$, $\lambda$ and $C_1$. Let $\zeta$ be a small positive number that depends only on $k$ and $\kappa_*$, with $\zeta<\frac{1-\kappa_*}{12}$; the constants may depend on it.
+
+\begin{lemma}\label{l:boundary2}
+For $0<\sigma\le1$ we have
+\begin{equation}\label{eq:log}
+\nm{\om_\sigma}_3+\nm{\nu'_\sigma}_3\le C\,\sigma^{-\zeta},\qquad G(\sigma)+\nm{\nabla\nu'_\sigma}_3\le C\,\sigma^{-\frac12-\zeta},
+\end{equation}
+and $|\langle\cV,W[\om_{2\tau}]\rangle|\le C$ for all $\tau\in(0,1]$ and $\kappa\in(0,\kappa_*]$.
+\end{lemma}
+
+\begin{proof}
+(a) \emph{Bounds with a small loss.} By (L2) with $\kappa_-=-6\zeta$ and $\rho=1$ we have $\int(r^{-k}\om(B(y,r)))^2d\om(y)\le C\,r^{-6\zeta}$ for $0<r\le1$, because $\theta_\om(y,r')\ge2^{-k}\theta_\om(y,r)$ for $r\le r'\le2r$. For $r\ge1$ the integral is bounded. As in part~(b) of the proof of Lemma~\ref{l:boundary},
+\[
+\int\om_\sigma^3\,dx\le C\sum_{m\ge0}e^{-c4^m}\int\bigl(\sigma^{-\frac k2}\,\om(B(y,2^m\sqrt\sigma))\bigr)^2d\om(y)\le C\,\sigma^{-3\zeta}.
+\]
+For $\nu'$ we use $\rho=16$. The bounds for the gradients follow from $\nm{\nabla\om_\sigma}_3\le C\sigma^{-1/2}\nm{\om_{\sigma/2}}_3$.
+
+(b) \emph{The field $V^\chi$.} The field $V^\chi$ in \eqref{eq:Vchi} is bounded and continuous by (L1), as before. We show that $V^\chi_u=e^{u\Delta}V^\chi$ satisfies
+\begin{equation}\label{eq:gradV2}
+\nm{\nabla V^\chi_u}_3\le C\,u^{-\zeta}\qquad(0<u\le1).
+\end{equation}
+Let $V^\chi=V'+V''$, where $V'$ is the contribution of $\nu'$ and $V''$ that of $\nu-\nu'$. Since $\nu-\nu'$ lives on $\{|y|\ge16\}$, $V''=-\chi\,K*(\nu-\nu')$ is a function in $C_c^1(\R^k)$. Moreover $V'=K*(\chi\nu')-\chi\,(K*\nu')=-c_{\cR}\{\cR(\chi\nu')-\chi\,\cR\nu'\}$ in the sense of distributions. For a distribution $S$ such that the integrals exist let
+\[
+J_u(S)=e^{u\Delta}(\chi S)-\chi\,S_u=\int_0^ue^{(u-u')\Delta}\bigl(2\nabla\chi\cdot\nabla S_{u'}+(\Delta\chi)\,S_{u'}\bigr)du' ,\qquad S_u=e^{u\Delta}S ;
+\]
+to see the second equality, differentiate $e^{(u-u')\Delta}(\chi S_{u'})$ with respect to $u'$. We get
+\[
+V'_u=-c_{\cR}\bigl\{\cR(\chi\nu'_u)-\chi\,\cR\nu'_u+\cR J_u(\nu')-J_u(\cR\nu')\bigr\}.
+\]
+The operators $f\mapsto\partial_i(\cR_j(\chi f)-\chi\cR_jf)=\partial_i\cR_j(\chi f)-\chi\,\partial_i\cR_jf-(\partial_i\chi)\cR_jf$ are bounded on $L^3$; this follows as in the proof of Lemma~\ref{l:calderon}, with $\chi$ in place of $X$, with the splitting at $|x-y|=1$ and with bounded derivatives of $\chi$. And for $S=\nu'$ and $S=\cR\nu'$ we have by \eqref{eq:log}
+\[
+\nm{\nabla J_u(S)}_3\le C\int_0^u(u-u')^{-1/2}\bigl(\nm{\nabla S_{u'}}_3+\nm{S_{u'}}_3\bigr)du'\le C\int_0^u(u-u')^{-1/2}\,u'^{-\frac12-\zeta}\,du'\le C\,u^{-\zeta}.
+\]
+This proves \eqref{eq:gradV2}.
+
+(c) \emph{Conclusion.} The identity \eqref{eq:Z} and the formula after it hold as before. For $0<\sigma\le1$ they give
+\begin{equation}\label{eq:Vom}
+\Bigl|\int V^\chi\cdot\nabla\om_{2\sigma}\,d\om\Bigr|\le C\nm{\nabla V^\chi_\sigma}_3\,\nm{\om_\sigma}_3^2+C\,G(\sigma)\int_0^\sigma\nm{\nabla V^\chi_u}_3\,G(u)\,du .
+\end{equation}
+By \eqref{eq:log} and \eqref{eq:gradV2} this is at most $C\,\sigma^{-3\zeta}$. For $\sigma\ge1$ the integral is at most $C\sigma^{-(k+1)/2}$. Hence
+\[
+|\langle\cV,W[\om_{2\tau}]\rangle|\le c_4\int_0^\infty v^{\frac{1-\kappa}2-1}\Bigl|\int V^\chi\cdot\nabla\om_{2\tau+v}\,d\om\Bigr|\,dv\le C ,
+\]
+uniformly for $\kappa\in(0,\kappa_*]$, because $3\zeta<\frac{1-\kappa_*}2$.
+\end{proof}
+
+\subsection{Regularity}\label{ss:reg2}
+\begin{lemma}\label{l:reg2}
+For $\om=\chi\nu$ we have $I_{\kappa_*}(0)\le C$, and consequently
+\begin{equation}\label{eq:better2}
+G(\sigma)\le C\,\sigma^{-\frac12+\frac{\kappa_*}6}\quad(0<\sigma\le1),\qquad\nm{\om_\sigma}_3\le C\quad(0<\sigma\le1),\qquad\nm{\nabla V^\chi}_3\le C .
+\end{equation}
+Here $C$ depends only on $k$, $\kappa_*$, $A$, $\lambda$ and $C_1$. In particular $\nu=n\,dx$ with $0\le n\in L^3_{\mathrm{loc}}(\R^k)$, and
+\begin{equation}\label{eq:L3growth}
+\nm n_{L^3(B(0,\rho))}\le C\rho^{\frac k3-\lambda}\qquad(\rho\ge1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{p:coer} and Lemmas~\ref{l:comm2} and~\ref{l:boundary2} the inequality \eqref{eq:absorb} holds for all $\kappa\in(0,\kappa_*]$ and $0<\tau\le1$, with $C_{11}=C_{11}(k,\kappa_*)$. The absorption argument in the proof of Lemma~\ref{l:reg} gives $\gamma_0\in(0,\frac16]$, depending only on $k$ and $\kappa_*$, with \eqref{eq:absorption}. We choose $\zeta<\frac{\gamma_0}6$; this is possible, because $C_{11}$ and $\gamma_0$ do not depend on $\zeta$. By \eqref{eq:log}, $\sigma^{\gamma_0}b_\kappa(\sigma)^3\le C\sigma^{\gamma_0-\frac\kappa2-3\zeta}$ for $\sigma\le1$. So the hypothesis of \eqref{eq:absorption} is true for $\kappa=\min(\gamma_0,\kappa_*)$, and we reach $\kappa_*$ in steps of length at most $2\gamma_0$, as in Lemma~\ref{l:reg}. So $I_{\kappa_*}(0)<\infty$. Then $\Theta_{\kappa_*}(\tau)\to0$ as $\tau\to0$, and \eqref{eq:absorb} gives $I_{\kappa_*}(0)\le C_{12}$.
+
+The bound for $G$ follows as \eqref{eq:better}. Since $\frac d{du}\om_u=\Delta\om_u$ and $\nm{\Delta\om_u}_3\le Cu^{-1/2}G(\frac u2)$, integration over $u\in(\sigma,1)$ gives the second bound in \eqref{eq:better2}. For $\rho\ge1$ the measure $\nu^\rho(E)=\rho^{\lambda-k}\nu(\rho E)$ satisfies (L1)--(L3) with the same constants. So $\nm{(\chi\nu^\rho)_\sigma}_3\le C$ for $0<\sigma\le1$, and \eqref{eq:L3growth} follows with $\sigma\to0$. In particular $\nu'=n'dx$ with $\nm{n'}_3\le C$. Since $V'=-c_{\cR}\{\cR(\chi n')-\chi\,\cR n'\}$, we have $\nm{\nabla V'}_3\le C$ by part~(b) of the last proof, and $\nabla V''$ is bounded with compact support.
+\end{proof}
+
+\subsection{The end point}\label{ss:end3}
+In Section~\ref{ss:endL} the condition for the regularity exponent was $\kappa_*>1$. For $s=k$ we have $\kappa<\alpha=1$, and we need the limit case $\kappa=1$. Let
+\[
+b_e(\sigma)=\sigma^{1/3}\,G(\sigma),\qquad I_e(\tau)=\int_\tau^\infty b_e(\sigma)^3\,\frac{d\sigma}\sigma,\qquad\Theta_e(\tau)=\int_0^\infty\varpi\Bigl(\frac\sigma\tau\Bigr)b_e(\sigma)^3\,\frac{d\sigma}\sigma
+\]
+with $\varpi(u)=\min(u,\frac1u)^{1/3}$.
+
+\begin{lemma}\label{l:end3}
+There is $\kappa_*\in(0,1)$, depending only on $k$, such that $I_e(0)<\infty$ for $\om=\chi\nu$.
+\end{lemma}
+
+\begin{proof}
+Let first $\kappa_*$ be arbitrary. For smooth, rapidly decreasing $q$ we have $\diver V[q](x)=\int(q(x)-q(y))|x-y|^{-k-1}dy$ (principal value), because $\diver K=-|\cdot|^{-k-1}$ away from $0$. We use \eqref{eq:heat} with $X=\nabla\om_\tau$ and $V_\tau=V[\om_\tau]$. Its left side is $\frac12\int V_\tau\cdot\nabla(\om_\tau^2)\,dx=-\frac12\int\om_\tau^2\diver V_\tau\,dx$. So
+\begin{equation}\label{eq:endid}
+\frac12\int\om_\tau^2\diver V_\tau\,dx=-\langle\cV,\nabla\om_{2\tau}\rangle+2\int_0^\tau\int(\partial_i\om_u\,\partial_iV_u)\cdot\nabla\om_{2\tau-u}\,dx\,du .
+\end{equation}
+The left side is
+\[
+\frac14\iint\frac{(\om_\tau(x)^2-\om_\tau(y)^2)(\om_\tau(x)-\om_\tau(y))}{|x-y|^{k+1}}\,dx\,dy\ge\frac14\iint\frac{|\om_\tau(x)-\om_\tau(y)|^3}{|x-y|^{k+1}}\,dx\,dy\ge c\,I_e(2\tau),
+\]
+where the last inequality is proved as after Proposition~\ref{p:coer}. By \eqref{eq:VW2} $\nm{\nabla V_u}_3\le CG(u)$. Hence the last term in \eqref{eq:endid} is at most
+\begin{equation}\label{eq:GGG}
+C\,G(\tau)\int_0^\tau G(u)^2\,du=C\int_0^\tau\Bigl(\frac u\tau\Bigr)^{1/3}b_e(u)^2\,b_e(\tau)\,\frac{du}u\le C\,\Theta_e(\tau);
+\end{equation}
+for the last step note that $b_e(\tau)^3\le C\int_{\tau/2}^\tau b_e(u)^3\frac{du}u$. By \eqref{eq:Vchi}, \eqref{eq:Vom} and \eqref{eq:better2} we have $|\langle\cV,\nabla\om_{2\tau}\rangle|\le C$ for $0<\tau\le1$. So $I_e(2\tau)\le C_{13}\Theta_e(\tau)+C$ for these $\tau$, where $C_{13}$ depends only on $k$. The absorption argument in the proof of Lemma~\ref{l:reg} gives $\gamma_1>0$, depending only on $k$, such that $\int_0^1\sigma^{\gamma_1}b_e(\sigma)^3\frac{d\sigma}\sigma<\infty$ implies $I_e(0)<\infty$. Now we choose $\kappa_*$ with $1-\kappa_*\le2\gamma_1$. Then $\sigma^{\gamma_1}b_e(\sigma)^3\le b_{\kappa_*}(\sigma)^3$ for $\sigma\le1$, and $I_{\kappa_*}(0)<\infty$ by Lemma~\ref{l:reg2}.
+\end{proof}
+
+\subsection{End of the proof of Theorem~\ref{t:L} for \texorpdfstring{$s=k$}{s=k}}
+We fix this $\kappa_*$ and verify the hypotheses of Lemma~\ref{l:max} for $s=k$, $\alpha=1$.
+
+(i) Let $\rho\ge1$. On $B(0,\rho)$ we split $V_\sigma=K*\nu_\sigma$ into the contributions of $\chi_{2\rho}\nu$ and $(1-\chi_{2\rho})\nu$. The first one is $-c_{\cR}\,\cR(\chi_{2\rho}\nu)_\sigma$. By \eqref{eq:L3growth} its norm in $L^3$ is at most $C\rho^{\frac k3-\lambda}$, and it converges in $L^3$ as $\sigma\to0$. The second one is $e^{\sigma\Delta}$ applied to a function that is smooth on $B(0,2\rho)$ and at most $C\int_{|y|\ge2\rho}|y|^{-k}d\nu(y)\le C\rho^{-\lambda}$ on $B(0,\frac32\rho)$; it converges uniformly on $B(0,\rho)$ and is at most $C\rho^{-\lambda}$ there. By H\"older's inequality $\int_{B(0,\rho)}|V_\sigma|\,dx\le C\rho^{\frac{2k}3}\rho^{\frac k3-\lambda}+C\rho^{k-\lambda}$.
+
+(ii) As in Section~\ref{ss:endL} we may assume that $\overline B\subset B(0,1)$, and with $U=K*\om-V^\chi$ it is enough to show that $\nm{\om_\sigma U_\sigma}_{3/2}(1+\nm{\nabla U_\sigma}_3)\to0$ for a sequence $\sigma=\sigma_j\to0$. By \eqref{eq:VW2} and \eqref{eq:better2} $\nm{\nabla U_u}_3\le C(G(u)+1)$. So \eqref{eq:omU} gives
+\[
+\nm{\om_\sigma U_\sigma}_{3/2}\,\bigl(1+\nm{\nabla U_\sigma}_3\bigr)\le C\int_0^\sigma G(u)\,(G(u)+1)\,du\;(1+G(\sigma)).
+\]
+By \eqref{eq:better2} the terms without the product $G(\sigma)\int_0^\sigma G(u)^2du$ are at most $C\sigma^{\kappa_*/3}$. The remaining term is at most $C\,\Theta_e(\sigma)$ by \eqref{eq:GGG}. Since $I_e(0)<\infty$, we have $\int_0^1\Theta_e(\sigma)\frac{d\sigma}\sigma<\infty$, and there are $\sigma_j\to0$ with $\Theta_e(\sigma_j)\to0$.
+
+So Lemma~\ref{l:max} gives $\nu=0$. \qed
+
+\section{Integer orders}\label{s:integers}
+
+\subsection{The result}
+In this section $s=k\ge2$ is an integer, $d\ge k+2$, and for $k\ge4$ we suppose \eqref{eq:C}. For $0<A\le1$ let
+\[
+g_2(s,A)=\frac{2(s-A)}{2+A}.
+\]
+
+\begin{theorem}\label{t:int}
+Let $s\ge2$ be an integer, $s\le d-2$, and suppose \eqref{eq:C}. Let $A_{\mathrm F}=\min\{\frac s3,1\}$ and $G_s=g_2(s,A_{\mathrm F})$, that is,
+\[
+G_2=1,\qquad G_3=\tfrac43,\qquad G_s=\tfrac{2(s-1)}3\quad(s\ge4).
+\]
+There is $\eps=\eps(d,s)>0$ such that $\lim_{R\to\infty}R^{-G_s-\eps}\mu(B(0,R))=\infty$ for every nonzero nice reflectionless measure $\mu$ for the $s$-Riesz transform in $\R^d$.
+\end{theorem}
+
+We have $G_s=\frac s2$ for $s\in\{2,4\}$, $G_s>\frac s2$ for $s\ge5$, and $G_3<\frac32$. So for $s=2$ and $s=4$ it is important that $\eps>0$, and for $s=3$ the theorem does not answer \cite[Question~10.4]{JN19}.
+
+There are two obstacles that do not exist for non-integer $s$. The sum of the $k+1$ smallest eigenvalues of $\bD$ is only known to be nonnegative. So Proposition~\ref{p:thin} shows only that the cluster is thin around a subspace of dimension $k+1$, and it may be spread along this subspace if $\bD$ is small on it. Let $a_2\ge0$ be the $(k+1)$-st eigenvalue. If $a_2$ is not too small, we repeat the argument of Section~\ref{s:cluster} inside the $(k+1)$-dimensional subspace. The cluster is thin around a $k$-dimensional subspace, but at a larger scale $t_2$ than before, and then we argue as for non-integer $s$. If $a_2$ is very small, the far field varies very little on the cluster. In this case we do not need the thinness on a second level; we use only the density theorem at a suitable scale. Without the number $\gamma$ in Theorem~\ref{t:density} this would give exactly the exponent $G_s$. So the small gain $\gamma$ decides for $s=2$ and $s=4$.
+
+The function $g_2(s,\cdot)$ is decreasing, and $g_2(s,A)>\frac s2$ if and only if $A<\frac{2s}{s+4}$.
+
+\subsection{The first level}\label{ss:level1}
+We suppose that $\mu(B(0,T))\le C_*T^g$ for a sequence of radii $T\to\infty$, where $g>G_s$ will be chosen in Section~\ref{ss:param}, and $0\in\supp\mu$. In what follows $T$ is a large radius of this sequence. Let $\eps_0=\frac16$. We use Theorem~\ref{t:density} in the cases (b) and (c), with $\kappa_-=-\frac12$ in case (b). In both cases \eqref{eq:kminus} holds. In all applications of \eqref{eq:PD} the exponent is smaller than $A_{\mathrm F}$. Let $A_{\mathrm D}<A_{\mathrm F}$ be the number $A$ in Theorem~\ref{t:density} for $\eps=\frac{\eps_0}2=\frac1{12}$ and for the constant $C_\ff=C_\ff(d,s)$ in Lemma~\ref{l:eff} below, which we take so large that it is admissible also for the basic example. We may assume that $A_{\mathrm D}\ge\frac12$. The number $A_{\mathrm D}$ depends only on $d$ and $s$.
+
+Since $\theta(0,1)>0$, we have as in \eqref{eq:lower}, for every effective far field at $z=0$ with the constant $C_\ff$,
+\begin{equation}\label{eq:lowerD}
+c\le\fE(r)\,r^{A_{\mathrm D}}\qquad\text{for }1\le r\le T^{11/12},
+\end{equation}
+where $c$ depends on $\mu$. If $t\ge T^{5/6}$, we use this for the basic example and $r=T^{5/6}$ and get $M\ge c\,T^{\frac56(s-A_{\mathrm D})}$. As $2+A_{\mathrm D}\ge\frac{12}5$, this exponent is at least $g_2(s,A_{\mathrm D})$. We shall choose $g<g_2(s,A_{\mathrm D})$. So for large $T$ we have $t<T^{5/6}$, that is, \eqref{eq:tT} with $\eps_0=\frac16$, and Section~\ref{s:cluster} applies. Here $k_1=k+1$. We write $L_1$, $N_1$, $b_1$ for the subspaces and the vector $L$, $N$, $b$ in Proposition~\ref{p:thin}. So with $C=C(d,s)$ and $c_1=c_1(d,s)$
+\begin{equation}\label{eq:thin1}
+|x_{N_1}-b_1|\le\frac CT\,(t^2+|x|^2)\quad\text{for all }x\in\supp\mu\text{ with }|x|<c_1T,\qquad|b_1|\le\frac CTt^2 .
+\end{equation}
+By \eqref{eq:lowerD} for $r=t$ we have $c\le C\,at^{1+A_{\mathrm D}}\le C\,t^{1+A_{\mathrm D}}/T$, and hence $t^2/T\to\infty$ as $T\to\infty$.
+
+Let $\alpha_1\le\dots\le\alpha_d$ be the eigenvalues of $\bD$, and $a_2=\alpha_{k+1}$. As in \eqref{eq:trace}, $\alpha_1+\dots+\alpha_{k+1}\ge0$. So $a_2\ge0$ and $\alpha_1\ge-k\,a_2$. Since $L_1$ is spanned by the eigenvectors for $\alpha_1,\dots,\alpha_{k+1}$, and since the norm of $\bD$ is at most $ka$,
+\begin{equation}\label{eq:DL1}
+|\bD x|\le k\,a_2\,|x|\quad\text{for }x\in L_1,\qquad0\le a_2\le k\,a .
+\end{equation}
+
+\begin{lemma}\label{l:eff}
+Let $z\in\supp\mu$ and $|z|\le2^{-13}T$. If $C_0=C_0(d,s)$ is large, then $q_*=F(z)$ and
+\[
+\ff_z(r)=C_0\Bigl\{a_2r+a\min\Bigl(r,\frac{t^2+|z|^2+r^2}T\Bigr)\Bigr\}
+\]
+define an effective far field at the centre $z$, with a constant $C_\ff$ that depends only on $d$ and $s$.
+\end{lemma}
+
+\begin{proof}
+Clearly $\ff_z$ is non-decreasing, $\ff_z(br)\le b^2\ff_z(r)$ for $b\ge1$, and $\ff_z(r)\le(k+1)C_0ar\le C(d,s)$. Let $x\in\supp\mu$ and $|x-z|\le2R\le\frac T{32}$. By \eqref{eq:F}, $|F(x)-F(z)|\le C\,aR$. This is enough if $|z|\ge\frac{c_1}4T$ or $R\ge\frac{c_1}4T$, because then the minimum in $\ff_z(R)$ is at least $cR$. Otherwise $|x|$, $|z|<c_1T$, and by \eqref{eq:F}
+\[
+F(x)-F(z)=\bD(x-z)_{L_1}+\bD(x_{N_1}-b_1)-\bD(z_{N_1}-b_1)+O\Bigl(\frac aT(|x|^2+|z|^2)\Bigr).
+\]
+By \eqref{eq:DL1} and \eqref{eq:thin1} this is at most $2k\,a_2R+C\frac aT(t^2+|x|^2+|z|^2)$, and $|x|^2\le2|z|^2+8R^2$.
+\end{proof}
+
+\subsection{The second scale and two regimes}\label{ss:regimes}
+Let
+\[
+t_2=\Bigl(\frac M{a_2}\Bigr)^{\frac1{s+1}}\in(0,\infty],\qquad S=\frac{a_2}a\,T\in[0,kT].
+\]
+By \eqref{eq:DL1} $t_2\ge c\,t$. At the distance $|x|=S$ the quadratic part $\frac aT|x|^2$ of the far field is as large as $a_2|x|$. Let $\eps_*\in(0,\frac14)$; this number will be chosen in Section~\ref{ss:param} and depends only on $d$ and $s$. We distinguish two regimes:
+\begin{center}
+(D)\quad $S<T^{\eps_*}t_2$,\qquad\qquad(F)\quad $S\ge T^{\eps_*}t_2$.
+\end{center}
+
+\subsection{Regime (D)}\label{ss:D}
+Let $t_3=(MT/a)^{\frac1{s+2}}$; so $t_3^{s+2}=t^{s+1}T$. Since $t<T^{5/6}$,
+\[
+t\le t_3\le T^{1-\frac{s+1}{6(s+2)}}\le T^{7/8},\qquad Mt_3^{-s}=\frac{a\,t_3^2}T .
+\]
+Let $\fE$ belong to $\ff_0$, that is, to the centre $z=0$ in Lemma~\ref{l:eff}. We claim that
+\begin{equation}\label{eq:Et3}
+\fE(t_3)\le C\,T^{\eps_*}\,\frac{a\,t_3^2}T .
+\end{equation}
+By \eqref{eq:DT} $\fD_T(0,t_3)\le CMt_3^{-s}$, and $\ff_0(t_3)\le C\{a_2t_3+\frac aT(t^2+t_3^2)\}$. It remains to estimate $a_2t_3$. Let $a_2>0$. From $M=a_2t_2^{s+1}$ and $M=at_3^{s+2}/T$ we get $S=t_3^{s+2}/t_2^{s+1}$. In regime (D) it follows that $(t_3/t_2)^{s+2}<T^{\eps_*}$, and
+\[
+a_2t_3=\frac{a\,S\,t_3}T=\frac{a\,t_3^2}T\Bigl(\frac{t_3}{t_2}\Bigr)^{s+1}\le T^{\eps_*}\,\frac{a\,t_3^2}T .
+\]
+This proves \eqref{eq:Et3}. By \eqref{eq:lowerD} for $r=t_3$ we get $a\,t_3^{2+A_{\mathrm D}}\ge c\,T^{1-\eps_*}$. Since $M=at_3^{s+2}/T$, $a\le C/T$ and $A_{\mathrm D}<s$,
+\begin{equation}\label{eq:endD}
+M=\frac1T\bigl(a\,t_3^{2+A_{\mathrm D}}\bigr)^{\frac{s+2}{2+A_{\mathrm D}}}\,a^{-\frac{s-A_{\mathrm D}}{2+A_{\mathrm D}}}\ge c\,T^{\,g_2(s,A_{\mathrm D})-\frac{s+2}{2+A_{\mathrm D}}\eps_*}.
+\end{equation}
+
+\subsection{Regime (F): the field on the second level}\label{ss:F}
+In the rest of this section we are in regime (F). So
+\begin{equation}\label{eq:F1}
+M=a_2t_2^{s+1},\qquad\frac aT=\frac{a_2}S,\qquad c\,t\le t_2\le T^{-\eps_*}S .
+\end{equation}
+In particular $S\ge1$. Let $A_1<1$ be the number $A$ in Theorem~\ref{t:density} for $\eps=\frac{\eps_*}4$ and the constant $C_\ff$ in Lemma~\ref{l:eff}. Let $\lambda>0$, $\eps_4>0$ and $\eps_1>0$ be small numbers with $\eps_1\le\frac{\eps_*}{100}$ and $\eps_1\le\frac{\eps_4}{10}$. In this and the next subsections the constants $C$, $c$ may depend on everything except $T$. Let
+\[
+\rho_*=T^{\eps_1}(t_2S)^{1/2};\qquad\text{then}\quad T^{\eps_*/2}t_2\le\rho_*\le T^{\eps_1-\frac{\eps_*}2}S .
+\]
+For $z\in\supp\mu$ with $|z|\le3\rho_*$ and $0<r\le8t_2$ we have by \eqref{eq:F1}
+\begin{equation}\label{eq:small}
+\frac aT(t^2+|z|^2+r^2)\le C\,\frac{a_2}S(t_2^2+\rho_*^2)\le C\,T^{2\eps_1}a_2t_2,\qquad\text{so}\quad\ff_z(r)\le C\,T^{2\eps_1}a_2t_2 .
+\end{equation}
+
+\begin{lemma}\label{l:level2}
+For $z\in\supp\mu$ with $|z|\le2\rho_*$ and for large $T$ we have
+\begin{enumerate}
+\item[(a)] $\displaystyle\theta(z,r)\le C\,T^{2\eps_1}a_2t_2\Bigl(\frac{t_2}r\Bigr)^{A_1}\ (0<r\le t_2)$ and $\displaystyle\int_{|y|<T/8}|z-y|^{1-s}\,d\mu(y)\le C\,T^{2\eps_1}a_2t_2^2$;
+\item[(b)] $|F(z)|\le T^{3\eps_1}a_2t_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $z\in\supp\mu$ with $|z|\le3\rho_*$ let $\fE_z=\fD_T(z,\cdot)+\ff_z$.
+
+(a) By \eqref{eq:DT} and \eqref{eq:small}, $\fE_z(t_2)\le C(Mt_2^{-s}+T^{2\eps_1}a_2t_2)\le C\,T^{2\eps_1}a_2t_2$. So the first inequality is \eqref{eq:PD}, and the second one follows as in Lemma~\ref{l:density}.
+
+(b) We modify the proof of Lemma~\ref{l:field}. Let $\upsilon=\frac{\eps_1}2$. Suppose that $|F(z)|>T^{3\eps_1}a_2t_2$ for some $z\in\supp\mu$ with $|z|\le2\rho_*$. As there, we may assume that $z$ does not belong to the null set in step~(i), if we allow $|z|<\frac52\rho_*$. Let $Q=|F(z)|$ and $Q_r=Q(r/t_2)^\upsilon$ for $0<r\le t_2$, and let $\epsilon\in(0,1)$ be a small number that does not depend on $T$. There is $r\in(0,t_2]$ with $\theta(z,r)\ge\epsilon\,Q_r$; otherwise
+\[
+Q\le\int_{|y|<T/8}|z-y|^{-s}\,d\mu(y)\le C\,\frac\epsilon\upsilon\,Q+C\,Mt_2^{-s}\le C\Bigl(\frac\epsilon\upsilon+T^{-3\eps_1}\Bigr)Q ,
+\]
+which is false. We choose $r$ such that also $\theta(z,r')<\epsilon\,Q_{r'}$ for $2r\le r'\le t_2$. For $\frac{t_2}8\le r'\le t_2$ we have $\theta(z,r')\le8^sMt_2^{-s}=8^sa_2t_2$, so $r\le\frac{t_2}8$ for large $T$. We claim that for all $x\in\supp\mu\cap B(z,2r)$
+\begin{equation}\label{eq:Esmall}
+\fE_x(2r)\le C\,\epsilon\,Q_r,\qquad\ff_x(2r)\le C\,T^{-\eps_1/2}\,Q_r .
+\end{equation}
+We have $\fD_T(x,2r)\le C\,\fD_T(z,r)$. The terms of $\fD_T(z,r)$ with $2^jr\le t_2$ are at most $C2^{-j}\epsilon\,Q_{2^jr}\le C2^{-j/2}\epsilon\,Q_r$, and the sum of the others is at most $C\frac r{t_2}\fD_T(z,t_2)\le C\frac r{t_2}a_2t_2\le C\,T^{-3\eps_1}Q_r$. In the same way $a_2r\le T^{-3\eps_1}Q_r$. By \eqref{eq:small} the last term of $\ff_x(2r)$ is at most $C\min(ar,Z)$ with $Z=C\,T^{2\eps_1}a_2t_2$. We have $ar=\frac r{t_2}\,a_2t_2\,\frac TS$ and $S\ge1$. So
+\[
+\min(ar,Z)\le(ar)^\upsilon Z^{1-\upsilon}\le C\Bigl(\frac r{t_2}\Bigr)^\upsilon T^{\upsilon+2\eps_1}\,a_2t_2\le C\,T^{\upsilon-\eps_1}\,Q_r=C\,T^{-\eps_1/2}\,Q_r .
+\]
+This proves \eqref{eq:Esmall}. Let $m=\mu(B(z,r))\ge\epsilon\,Q_rr^s$. By \eqref{eq:Esmall} $\mu(B(z,8r))\le C\epsilon\,Q_rr^s\le Cm$. Now we use \eqref{eq:local} with the field $X=fe$, where $e=F(z)/Q$, $0\le f\le1$, $f=1$ on $B(z,r)$, $f=0$ off $B(z,2r)$ and $f$ has the Lipschitz constant $\frac1r$. By \eqref{eq:ff} and \eqref{eq:Esmall} $|F-F(z)|\le\ff_z(r)\le\frac12Q$ on $\supp\mu\cap B(z,2r)$. So $\int F\cdot X\,d\mu\ge\frac12Qm$. The left side of \eqref{eq:local} is estimated as in Lemma~\ref{l:field}. In place of \eqref{eq:firstinner} we use \eqref{eq:PD} at the centres $x\in\supp\mu\cap B(z,2r)$ with $R=2r$ and \eqref{eq:Esmall}. So the left side is at most
+\[
+\int_{B(z,2r)}\Bigl\{C\,\epsilon\,Q_r+C\sum_{2^ir\le t_2}\epsilon\,Q_{2^ir}+C\,Mt_2^{-s}\Bigr\}d\mu\le C\Bigl(\epsilon+\frac\epsilon\upsilon+T^{-3\eps_1}\Bigr)Qm .
+\]
+This is a contradiction if $\epsilon$ is small and $T$ is large.
+\end{proof}
+
+\subsection{Regime (F): thinness on the second level}\label{ss:thin2}
+
+\begin{proposition}\label{p:thin2}
+There is a subspace $L_2$ with $\dim L_2=k$ such that for all large $T$ every $x\in\supp\mu$ with $|x|\le t_2$ has a distance of at most $w_2:=T^{10\eps_1}\,t_2^2/S$ from $L_2$.
 \end{proposition}
 
 \begin{proof}
-Suppose that this fails for $T=T_j\to\infty$. All quantities depend on $j$. Let $r_j\in[h_*,t]$ be such that $\fD(r)\,r^\lambda\le2\,\fD(r_j)\,r_j^\lambda$ for all $r\in[h_*,t]$. Then
-\begin{equation}\label{eq:atsmall}
-2\,\fD(r_j)\,r_j^\lambda\ge\fD(h_*)\,h_*^\lambda>T^\eps\,at^{1+\lambda},\qquad\text{in particular}\quad at\le2T^{-\eps}\,\fD(r_j).
-\end{equation}
-As $\fD(r_j)\le CMr_j^{-s}=Cat(\frac t{r_j})^s$ by \eqref{eq:DMa}, it follows that $J_j:=t/r_j\to\infty$. Let
+We use the barrier of Proposition~\ref{p:thin} in one more direction. Let $e\in L_1$ be a unit vector with $\bD e=a_2e$, let $L_2$ be the orthogonal complement of $e$ in $L_1$, and
 \[
-\nu_j(E)=\frac{\mu(r_jE)}{r_j^s\,\fD(r_j)} .
+p(x)=x\cdot e-b_2,\qquad b_2=-\frac{F(0)\cdot e}{a_2}.
 \]
-For $1\le\rho\le J_j$ we have $\fD(\rho r_j)\le2\rho^{-\lambda}\fD(r_j)$. Hence by Corollary~\ref{c:cubic}(a) and~(b) (used at the radius $2\rho r_j$), with constants that do not depend on $j$ and $\rho$,
-\begin{equation}\label{eq:nuj}
-\begin{gathered}
-\nu_j(B(p,r))\le C\rho^{-\lambda}\Bigl(\frac\rho r\Bigr)^Ar^s\quad(|p|\le\rho,\ 0<r\le\rho),\\
-\int\int_0^\infty\bigl(r^{-s}(\chi_\rho\nu_j)(B(x,r))\bigr)^2r^{-\kappa}\,\frac{dr}r\,d(\chi_\rho\nu_j)(x)\le C\rho^{s-\kappa-3\lambda}
-\end{gathered}
+By \eqref{eq:F} and \eqref{eq:F1}, $|F(x)\cdot e-a_2p(x)|\le Ca_2|x|^2/S$. With Lemma~\ref{l:level2}(b) it follows that
+\begin{equation}\label{eq:rough2}
+|p(x)|\le T^{3\eps_1}t_2+C\,\frac{|x|^2}S\quad(x\in\supp\mu,\ |x|\le2\rho_*),\qquad|b_2|\le T^{3\eps_1}t_2 .
 \end{equation}
-for $1\le\rho\le\frac14J_j$.
-
-\emph{Mass near the origin.} We have $\sum_{i\ge3}2^{-i}\theta(0,2^ir_j)=\frac18\fD(8r_j)\le\frac14\fD(r_j)$. So $\theta(0,2^ir_j)\ge c\,\fD(r_j)$ for some $i<3$, and $\nu_j(B(0,8))\ge c>0$.
-
-\emph{The limit.} By Proposition~\ref{p:thin}, all points of $\supp\nu_j\cap B(0,J_j)$ have a distance of at most $\frac{Ct^2}{Tr_j}\le\frac{Ct^2}{Th_*}=CT^{-\eps}$ from the subspace $L$. Rotations preserve the class of reflectionless measures. So we may assume that $L=\R^k\times\{0\}$, and we write $x=(x',x'')\in\R^k\times\R^{d-k}$. By \eqref{eq:nuj} a subsequence of $\nu_j$ converges weakly to a measure $\nu$ that is carried by $\R^k\times\{0\}$, and $\nu(\overline{B(0,8)})\ge c$. We show that $\nu$, as a measure on $\R^k$, satisfies (L1)--(L3). By Theorem~\ref{t:L} it follows that $\nu=0$, and this contradiction proves the proposition.
-
-(L1) follows from \eqref{eq:nuj}. (L2) follows also, because for a finite measure $\nu$ the integral in \eqref{eq:A} is equal to $(2s+\kappa)^{-1}\iiint\max(|x-y|,|x-z|)^{-2s-\kappa}\,d\nu(x)\,d\nu(y)\,d\nu(z)$, and this is lower semicontinuous with respect to weak convergence of measures with supports in a fixed compact set.
-
-\emph{Proof of} (L3). Let $X\in\Lip(\R^k)$ with $\supp X\subset B(0,\rho_1)$, $\rho_1\ge1$, and let $\hat X(x',x'')=\bigl(X(x')\,\chi(x''),0\bigr)\in\R^k\times\R^{d-k}$, where $\chi$ is the cut-off function on $\R^{d-k}$. We use \eqref{eq:local} for the field $\hat X(\cdot/r_j)$. After scaling it says that
-\begin{equation}\label{eq:locall}
-\frac12\iint_{B(0,T/(8r_j))^2}K(x-y)\cdot\bigl(\hat X(x)-\hat X(y)\bigr)\,d\nu_j(x)\,d\nu_j(y)=-\frac1{\fD(r_j)}\int F(r_jx)\cdot\hat X(x)\,d\nu_j(x).
+For the component in $N_1$ we have by \eqref{eq:thin1}, for $x\in\supp\mu$ with $|x|\le2\rho_*$,
+\begin{equation}\label{eq:N1}
+|x_{N_1}|\le|x_{N_1}-b_1|+|b_1|\le\frac CS\,(t_2^2+|x|^2),
 \end{equation}
-By Lemma~\ref{l:field} and \eqref{eq:atsmall} the right side is at most $\frac{C\,at}{\fD(r_j)}\int|\hat X|\,d\nu_j\le C_X\,T^{-\eps}$, and it tends to $0$. On the left side we have for $|x|\le\rho_1+3$, $0<\tau\le1$ and $2\rho_1+6\le l\le J_j$, by \eqref{eq:nuj} and since $A<1$,
-\begin{equation}\label{eq:near}
-\int_{|x-y|<\tau}|x-y|^{1-s}\,d\nu_j(y)\le C_{\rho_1}\,\tau^{1-A},\qquad\int_{l\le|y|<T/(8r_j)}|y|^{-s}\,d\nu_j(y)\le C\,l^{-\lambda}+\frac{C\,at}{\fD(r_j)} ;
-\end{equation}
-the last term is the contribution of $|y|\ge\frac14J_j$, where we use that $M(\frac14t)^{-s}=4^sat$. So the parts of the left side of \eqref{eq:locall} with $|x-y|<\tau$ and with $|y|\ge l$ or $|x|\ge l$ are small, uniformly in $j$, if $\tau$ is small and $l$ and $j$ are large. In the remaining part (with smooth cut-off functions in place of the sharp ones) the integrand is continuous, and we can pass to the limit. The same bounds hold for $\nu$. Hence $\frac12\iint K(x-y)\cdot(X(x)-X(y))\,d\nu(x)\,d\nu(y)=0$.
+because $S\le kT$. Let
+\[
+\Psi(x)=|p(x)|-\frac{T^{2\eps_1}|x_{L_2}|^2+T^{9\eps_1}t_2^2}S .
+\]
+
+\emph{We have $\Psi(x)<0$ for $x\in\supp\mu$ with $\rho_*\le|x|\le2\rho_*$.} Indeed, $t_2=T^{-2\eps_1}\rho_*^2/S\le T^{-2\eps_1}|x|^2/S$. So \eqref{eq:rough2} gives $|p|\le2T^{\eps_1}|x|^2/S$ and $|x\cdot e|\le3T^{\eps_1}|x|^2/S$. Since $\frac{|x|}S\le2\frac{\rho_*}S\le2T^{\eps_1-\eps_*/2}$ and $\eps_1\le\frac{\eps_*}{100}$, the numbers $|x\cdot e|$ and $|x_{N_1}|$ are at most $\frac14|x|$ for large $T$. Therefore $|x_{L_2}|^2\ge\frac12|x|^2$, and $T^{2\eps_1}|x_{L_2}|^2\ge\frac12T^{2\eps_1}|x|^2>S|p|$.
+
+Let $X=\zeta\Psi_+\nabla\Psi$, where $\zeta$ is a smooth function with $0\le\zeta\le1$, $\zeta=1$ on $B(0,\rho_*)$ and $\zeta=0$ off $B(0,2\rho_*)$, and let $f=\one_{B(0,\rho_*)}\Psi_+$. As before, $X$ is a Lipschitz map, and on $\supp\mu$ it is $\Psi_+\nabla\Psi$ on $B(0,2\rho_*)$ and $0$ on $\{|x|\ge\rho_*\}$. We have $|\nabla\Psi|\le1+4T^{2\eps_1}\frac{\rho_*}S\le2$ on $B(0,2\rho_*)$.
+
+(i) \emph{The interaction.} As in the proof of Proposition~\ref{p:thin}, the left side of \eqref{eq:local} is at least
+\[
+-\int f(x)\Bigl\{\frac{T^{2\eps_1}}S\int_{|y|<T/8}|x-y|^{1-s}\,d\mu(y)+2M\rho_*^{-s}\Bigr\}d\mu(x)\ge-C\,T^{4\eps_1}\,\frac{a_2t_2^2}S\int f\,d\mu
+\]
+by Lemma~\ref{l:level2}(a) and since $M\rho_*^{-s}\le Mt_2^{2-s}\rho_*^{-2}=T^{-2\eps_1}a_2t_2^2/S$.
+
+(ii) \emph{The far field.} Let $x\in\supp\mu$, $|x|<\rho_*$ and $\Psi(x)>0$. Then $\nabla\Psi=\pm e-\frac{2T^{2\eps_1}}Sx_{L_2}$, where $\pm$ is the sign of $p(x)$. By Lemma~\ref{l:level2}(b)
+\[
+F\cdot\nabla\Psi\ge a_2|p|-Ca_2\frac{|x|^2}S-\frac{2T^{5\eps_1}}S\,a_2t_2|x_{L_2}| .
+\]
+We have $|x|^2\le4(|x_{L_2}|^2+|p|^2+|b_2|^2+|x_{N_1}|^2)$. By \eqref{eq:N1} and since $\frac{\rho_*}S$ is small, $|x_{N_1}|^2\le Ct_2^2+\frac1{16}|x|^2$. Moreover $|b_2|\le T^{3\eps_1}t_2$ and $|p|\le|x|+|b_2|\le2\rho_*$. Hence for large $T$
+\[
+C\,\frac{|x|^2}S\le\frac18|p|+\frac{T^{2\eps_1}}{8S}|x_{L_2}|^2+\frac{T^{7\eps_1}}St_2^2,\qquad\frac{2T^{5\eps_1}}S\,t_2|x_{L_2}|\le\frac{T^{2\eps_1}}{8S}|x_{L_2}|^2+\frac{8T^{8\eps_1}}St_2^2 .
+\]
+Since $|p|\ge\frac1S(T^{2\eps_1}|x_{L_2}|^2+T^{9\eps_1}t_2^2)$, we get $F\cdot\nabla\Psi\ge\frac12T^{9\eps_1}\,\frac{a_2t_2^2}S$ for large $T$.
+
+By \eqref{eq:local}, (i) and (ii), $(\frac12T^{9\eps_1}-C\,T^{4\eps_1})\int f\,d\mu\le0$. So $\int f\,d\mu=0$ for large $T$, and as before $\Psi\le0$ on $\supp\mu\cap B(0,\rho_*)$. For $x\in\supp\mu$ with $|x|\le t_2$ this gives $|p(x)|\le2T^{9\eps_1}t_2^2/S$, and with $x=0$ also $|b_2|\le T^{9\eps_1}t_2^2/S$. The distance of $x$ from $L_2$ is at most $|x\cdot e|+|x_{N_1}|\le|p(x)|+|b_2|+|x_{N_1}|$. With \eqref{eq:N1} this is at most $w_2$ for large $T$.
 \end{proof}
 
-\subsection*{End of the proof of Theorem~\ref{t:G}}
-We use Corollary~\ref{c:cubic}(c) at the radius $h_*$ and Proposition~\ref{p:compact}:
+\subsection{Regime (F): the end}\label{ss:endF}
+We apply Section~\ref{s:blowup} with
 \[
-c\le\fD(h_*)^3\,h_*^{s-\kappa}\le T^{3\eps}(at)^3\Bigl(\frac t{h_*}\Bigr)^{3\lambda}h_*^{s-\kappa}.
+t_\sharp=t_2,\qquad\mathsf f=a_2t_2,\qquad h=h_2:=T^{\eps_1}w_2=T^{11\eps_1}\,\frac{t_2^2}S,\qquad\eps'=\frac{\eps_1}2,\qquad\eps_5=3\eps_1,
 \]
-We have $s-\kappa>0$, $t/h_*\le T/t$ and $h_*=T^\eps t^2/T$. So
-\begin{equation}\label{eq:final}
-(at)^3\Bigl(\frac Tt\Bigr)^{3\lambda}\Bigl(\frac{t^2}T\Bigr)^{s-\kappa}\ge c\,T^{-6\eps}.
+and with the effective far fields $\ff_z$ of Lemma~\ref{l:eff}. We have $h_2\le T^{11\eps_1-\eps_*}t_2\le t_2$, and $h_2\ge c\,\frac{t^2}T\to\infty$, because $t_2\ge ct$ and $S\le kT$. The assumptions are satisfied: (D1) by \eqref{eq:F1}; (D2) because $Mt_2^{-s}=a_2t_2$, because $\frac aTt_2^2=\frac{a_2}St_2^2\le a_2t_2$, and by the definition of $\ff_z$; (D3) by Proposition~\ref{p:thin2}; and (D4) by Lemma~\ref{l:level2}(b). Moreover $\eps_5<\eps_4$. By \eqref{eq:kminus} and Theorem~\ref{t:L} the hypothesis of Corollary~\ref{c:blowup} is satisfied. So for large $T$, with $\fE=\fD_T(0,\cdot)+\ff_0$,
+\[
+\fE(h_2)\le T^{\eps_4}\,a_2t_2\,\Bigl(\frac{t_2}{h_2}\Bigr)^\lambda\le T^{\eps_4+\lambda}\,a_2t_2 .
+\]
+Let $A=A_{\mathrm F}$. By \eqref{eq:PD} for $\eps=\frac{\eps_*}4$ and with $r=1$, $c\le\fE(h_2)\,h_2^A$. With $\sigma_0=\eps_4+\lambda+11\eps_1$ we get
+\begin{equation}\label{eq:final2}
+a_2t_2\Bigl(\frac{t_2^2}S\Bigr)^A\ge c\,T^{-\sigma_0}.
 \end{equation}
-Write $M=T^{g'}$ and $t=T^\tau$. Then $a=Mt^{-s-1}=T^{g'-(s+1)\tau}$, and $g'\le g+o(1)$ by \eqref{eq:T}, where $o(1)\to0$ as $T\to\infty$. Since $a\le C/T$, we have $\tau\ge\frac{g'+1}{s+1}-o(1)$. By \eqref{eq:final}
+There are two lower bounds for $S$. In regime (F) we have $S=T^{\eps_*}t_2Y$ with $Y\ge1$. And since $a\le C/T$, we have $a_2=\frac{aS}T\le C\,ST^{-2}$. We insert the second one in \eqref{eq:final2} and get $t_2^{1+2A}\ge c\,T^{2-\sigma_0}S^{-(1-A)}$, that is,
 \[
-3(g'-s\tau)+3\lambda(1-\tau)+(s-\kappa)(2\tau-1)\ge-6\eps-o(1).
+t_2^{2+A}\ge c\,T^{2-\sigma_0-(1-A)\eps_*}\,Y^{-(1-A)}.
 \]
-The left side is a decreasing function of $\tau$, because $2(s-\kappa)<3s$. So the same lower bound holds for $\tau=\frac{g'+1}{s+1}$, and after multiplication by $s+1$
+By \eqref{eq:final2} again
 \[
-(s-\kappa)(2g'+1-s)-3(1-\lambda)(s-g')\ge-24\eps-o(1).
+M=a_2t_2^{s+1}\ge c\,T^{-\sigma_0}S^At_2^{s-2A}=c\,T^{A\eps_*-\sigma_0}\,Y^A\,t_2^{s-A}\ge c\,T^{\,g_2(s,A)+c_s\eps_*-s\sigma_0}\,Y^{c_s},\qquad c_s=A-\frac{(1-A)(s-A)}{2+A},
 \]
-We solve for $g'$:
+where we have used that $1+\frac{s-A}{2+A}\le s$. For $s=2$ we have $A=\frac23$ and $c_s=\frac12$, and for $s\ge3$ we have $A=1$ and $c_s=1$. So in regime (F)
+\begin{equation}\label{eq:endF}
+M\ge c\,T^{\,G_s+\frac12\eps_*-s\sigma_0}.
+\end{equation}
+
+\subsection{The choice of the parameters}\label{ss:param}
+\begin{proof}[Proof of Theorem~\textup{\ref{t:int}}]
+Since $A_{\mathrm D}<A_{\mathrm F}$, we have $g_2(s,A_{\mathrm D})>G_s$. We choose $\eps_*$ with
 \[
-g'\ge\frac{3(1-\lambda)s+(s-\kappa)(s-1)}{3(1-\lambda)+2(s-\kappa)}-C\eps-o(1),
+g_2(s,A_{\mathrm D})-\frac{s+2}{2+A_{\mathrm D}}\,\eps_*>G_s ;
 \]
-with a constant $C$ that depends only on $s$. As $\lambda\to0$ and $\kappa\to\kc=2(k-s)$, we have $s-\kappa\to3s-2k=u$, and the fraction tends to $\frac{3s+(s-1)u}{3+2u}=g_1(s)$. So for a suitable choice of the parameters $\kappa$, $\eps_0$, $\eps$ and $\lambda$ we have $g'>g+c$ for all large $T$, a contradiction. Hence for every $g<g_1(s)$ and every $C_*$ the inequality $\mu(B(0,T))\le C_*T^g$ holds only for a bounded set of radii $T$. This is Theorem~\ref{t:G}. \qed
+it depends only on $d$ and $s$. Then we choose $g>G_s$ that is smaller than this number and smaller than $G_s+\frac14\eps_*$, and we choose $\lambda$, $\eps_4$ and $\eps_1$ so small that $s\sigma_0<\frac14\eps_*$. Then \eqref{eq:endD} and \eqref{eq:endF} contradict $M\le C_*T^g$ for large $T$. So for this $g$ and every $C_*$ the inequality $\mu(B(0,T))\le C_*T^g$ holds only for a bounded set of radii $T$.
+\end{proof}
+
+\begin{remark}[the order three]\label{r:three}
+For $s=3$ an exponent above $\frac32$ would follow in regime (D) if $A_{\mathrm D}<\frac67$, up to an error that is small with $\eps_*$. Theorem~\ref{t:density} gives only $A_{\mathrm D}=1-\gamma$. In regime (F) the exponent is $\frac43+\eps_*$ up to small errors, because $c_s=1$, and this is larger than $\frac32$ if $\eps_*>\frac16$. So regime (F) is not the difficulty. What is missing is a better use of the geometry in regime (D), where the cluster lies near a subspace of dimension four on which the far field is very small.
+\end{remark}
 
 \section{Remarks}\label{s:rem}
 
-\begin{remark}[larger orders]\label{r:ext}
-In Theorem~\ref{t:G} the condition $s<3$ was used only to have \eqref{eq:H}, $A<1$ and $t^2/T\to\infty$. The last two conditions hold for $\kappa$ close to $\kc$ if and only if $s<1+\frac23\lceil s\rceil$. The other conditions on $s$, namely $\kc\le s$ and $g_1(s)\le\frac{2k}3$, hold for all non-integer $s>\frac43$; the second one is equivalent to $3s\le4k$. So Theorem~\ref{t:G} is true, with $g_1(s)$ as in the first formula of \eqref{eq:g1}, for all non-integer $s\in(\frac43,d-1)$ with $s<1+\frac23\lceil s\rceil$ that satisfy \eqref{eq:H}. For $s>3$ these are the $s$ in $(3,\frac{11}3)\cup(4,\frac{13}3)$ with $s<d-1$ and $d\le11$. Since $2g_1(s)-s=\frac{4k-3s}{3+6s-4k}>0$, the answer to \cite[Question~10.4]{JN19} is yes for these $s$, too. For larger $s$ we have $A\ge1$, and Corollary~\ref{c:cubic}(b) gives no bound for $\int_{|x-y|<r}|x-y|^{1-s}\,d\mu(y)$ that is small if the density at the origin is small.
+\begin{remark}[larger dimensions]\label{r:larged}
+Condition \eqref{eq:C} was used only through Lemma~\ref{l:phase}, that is, through the inequalities $S_l(\eta)<\pi$ for all $l$ and $\eta$. They are also necessary for the positivity of the form in Lemma~\ref{l:one} on signed measures. Numerically the maximum of $S_l(\eta)$ over $l$ and $\eta$ is attained for $l=0$. For $d=19$ it is at most $0.958\,\pi$. For $d\ge20$ it is larger than $\pi$ exactly for $s$ in an interval around $\frac d2+1$: for $d=20$ this interval is about $(10.64,11.36)$, for $d=21$ about $(9.09,13.91)$, for $d=24$ about $(7.90,18.10)$ and for $d=30$ about $(7.05,24.95)$. So Theorem~\ref{t:int} should be true also for the integers $s$ outside of these intervals; we have not proved this. For $d\to\infty$ the intervals exhaust $(5,\infty)$. Inside of them we do not know whether \eqref{eq:PD} holds with some $A<1$. Nothing else in the proof depends on $d$.
 \end{remark}
 
-\begin{remark}[the exponent]
-The exponent $g_1(s)$ corresponds to the following picture. In the ball $B(0,T)$ there is a cluster of radius $t$ near a $k$-plane, with $t^{s+1}\approx MT$ and with the same density at all scales between $t^2/T$ and $t$, and at the scale $t^2/T$ the cubic estimate is sharp. We do not know whether there are such measures. For $s=\frac43$ the exponent is $s$, as large as possible; as $s$ increases to $2$ and to $3$ it tends to $\frac87$ and to $\frac53$.
+\begin{remark}[planes in the limit]\label{r:planes}
+Let $s\in(4,d-3)$ be not an integer, $d\ge12$, and suppose \eqref{eq:C}. Then Theorem~\ref{t:density}(c) and all of Sections~\ref{s:cluster} and~\ref{ss:blowup} are true, with $\kappa_-=-b$ and $b=2-2e_0(d,s)$. But $\kappa_-<-2(s-k+1)$, and Theorem~\ref{t:L} cannot be used. The measure $\nu$ in Proposition~\ref{p:blowup} could be a multiple of the surface measure of a hyperplane in $\R^k$, that is, of a plane of dimension $\lfloor s\rfloor$, because this measure satisfies (L1)--(L3); see Section~\ref{ss:boot}. To exclude it one has to use more than (L1)--(L3), for example that $\nu$ is a limit of nice reflectionless measures with the property \eqref{eq:globalD}.
+\end{remark}
+
+\begin{remark}[the exponents]
+The exponent $g(s,A)$ corresponds to the following picture. In the ball $B(0,T)$ there is a cluster of radius $t$ near a $k$-plane, with $t^{s+1}\approx MT$ and with the same density at all scales between $t^2/T$ and $t$, and at smaller scales the density grows like $r^{-A}$. We do not know whether there are such measures. For $s=\frac43$ the exponent $g_1(s)$ is $s$, as large as possible; as $s$ increases to $2$ and to $3$ it tends to $\frac87$ and to $\frac53$.
 \end{remark}
 
 \begin{remark}[the hypotheses of the Liouville theorem]
-In Theorem~\ref{t:L} the condition (L2) does not follow from (L1), because the integral of $r^{-2A-\kappa}\frac{dr}r$ diverges at $0$. It says that the density $r^{-s}\nu(B(x,r))$ is small at small scales, in the mean over $x$. In the application it is the cubic estimate. That $\kappa$ is close to $2(k-s)$ is used only in Lemma~\ref{l:reg}, to start the induction. We do not know whether this condition is necessary.
+In Theorem~\ref{t:L} the condition (L2) does not follow from (L1), because the integral of $r^{-2A-\kappa_-}\frac{dr}r$ may diverge at $0$. It bounds the density $r^{-s}\nu(B(x,r))$ at small scales, in the mean over $x$; if $\kappa_->0$, it says that the density is small there. In the application it is the estimate \eqref{eq:EN}.
 \end{remark}
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{99}
-
+\bibitem{Cal} A.~P.~Calder\'on, \emph{Commutators of singular integral operators}, Proc. Nat. Acad. Sci. U.S.A. \textbf{53} (1965), 1092--1099.
 \bibitem{CC} A.~C\'ordoba and D.~C\'ordoba, \emph{A maximum principle applied to quasi-geostrophic equations}, Comm. Math. Phys. \textbf{249} (2004), 511--528.
 \bibitem{CI} Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for $1<s\le\frac43$, and growth}, companion paper, 2026.
 \bibitem{PG} Curated by Paata Ivanisvili, \emph{Power growth of reflectionless measures for Riesz transforms}, companion paper, 2026.
+\bibitem{NI} Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of dimension slightly larger than an integer}, companion paper, 2026.
+\bibitem{BC} Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of codimension slightly larger than one}, companion paper, 2026.
 \bibitem{AD} Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms in all dimensions: a virial inequality for positive measures, Wolff energy and growth}, companion paper, 2026.
 \bibitem{SO} Curated by Paata Ivanisvili, \emph{Growth of reflectionless measures for Riesz transforms of order at most three}, companion paper, 2026.
+\bibitem{Eil} S.~Eilertsen, \emph{On weighted fractional integral inequalities}, J. Funct. Anal. \textbf{185} (2001), no.~1, 342--366.
 \bibitem{JN18} B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
 \bibitem{JN19} B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J. Eur. Math. Soc. \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
 \bibitem{Lan} N.~S.~Landkof, \emph{Foundations of modern potential theory}, Grundlehren der mathematischen Wissenschaften \textbf{180}, Springer, New York--Heidelberg, 1972.
