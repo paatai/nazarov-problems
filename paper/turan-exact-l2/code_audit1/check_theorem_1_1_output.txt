@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+Lemma 2.1, n=3, quadrature over the simplex
+  rel. error 1.1977e-21
+  rel. error 1.6213e-21
+Theorem 1.1: max of (sup ratio)/kappa over random frequencies
+  n = 1  max ratio 1.0  nearly coinciding: 1.0
+  n = 2  max ratio 0.99941755  nearly coinciding: 0.999999999631
+  n = 3  max ratio 0.99871514  nearly coinciding: 0.999999999319
+  n = 4  max ratio 0.99952172  nearly coinciding: 0.999999998998
+  n = 5  max ratio 0.99949495  nearly coinciding: 0.999999998677
+  n = 6  max ratio 0.99960201  nearly coinciding: 0.999999998355
+  n = 7  max ratio 0.99779896  nearly coinciding: 0.999999998034
+control: one frequency with Im>0, and evaluation at an interior point
+   1.1169387
+   2.0 (cos(pi t/2) on [-1,1], center; > 1 means that the comparison fails)
+Theorem 1.2 for n = 2 with the explicit q of Remark 3.1
+  violations: 0  smallest (int|p|^2 - int|q|^2)/int|p|^2: 0.0006733

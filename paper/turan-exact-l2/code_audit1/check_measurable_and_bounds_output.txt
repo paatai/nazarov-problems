@@ -1,0 +1,37 @@
+Curated by Paata Ivanisvili
+Lemma 6.1: convexity of f(d)=phi(d,1), and f'(d) = (S1/S2)^2
+  n 1 min second difference -1.1479e-41  f' error 3.75e-31
+  n 2 min second difference 6.3234e-8  f' error 3.16e-25
+  n 3 min second difference 5.3174e-13  f' error 4.02e-26
+  n 4 min second difference 3.6239e-18  f' error 1.84e-27
+  n 5 min second difference 2.3514e-23  f' error 5.8e-29
+  n 6 min second difference 1.5038e-28  f' error 1.5e-30
+  n 7 min second difference 9.5667e-34  f' error 3.44e-32
+  n 8 min second difference 6.0715e-39  f' error 7.22e-34
+Theorem 1.6(b): min over sublevel sets of int_E|p|^2/(phi_2(|E|,T) max|p|^2); Corollary 1.7
+  min ratio (should be >= 1 up to the grid error): 1.000652465908111  Corollary 1.7: 1.000133819830217
+constants: c_k, 49/60
+  c_0 = 1.000000  c_1 = 0.750000  c_2 = 0.703125  c_3 = 0.683594  c_4 = 0.672913  c_5 = 0.666183  c_6 = 0.661557  c_7 = 0.658182
+bounds for A_n: lower 4*2^(-1/(n-1)); upper (1.11); exact L2 function sup_r; factor of Makai and de Bruijn with (A.3) of [P]
+  n= 2  lower 2.0000  (1.11) 3.6148  L2 3.4641  classical 3.0000 (limit 2.0000)
+  n= 3  lower 2.8284  (1.11) 3.8025  L2 3.6628  classical 2.8284 (limit 2.8284)
+  n= 4  lower 3.1748  (1.11) 3.8672  L2 3.7543  classical 3.3014 (limit 3.3019)
+  n= 5  lower 3.3636  (1.11) 3.9000  L2 3.8068  classical 3.6132 (limit 3.6144)
+  n= 6  lower 3.4822  (1.11) 3.9198  L2 3.8408  classical 3.8366 (limit 3.8385)
+  n= 7  lower 3.5636  (1.11) 3.9331  L2 3.8646  classical 4.0056 (limit 4.0083)
+  n= 8  lower 3.6229  (1.11) 3.9426  L2 3.8823  classical 4.1385 (limit 4.1420)
+  n= 9  lower 3.6680  (1.11) 3.9497  L2 3.8958  classical 4.2462 (limit 4.2504)
+  n=10  lower 3.7035  (1.11) 3.9552  L2 3.9066  classical 4.3353 (limit 4.3403)
+  n=11  lower 3.7321  (1.11) 3.9597  L2 3.9153  classical 4.4104 (limit 4.4163)
+  n=12  lower 3.7557  (1.11) 3.9633  L2 3.9226  classical 4.4746 (limit 4.4813)
+exact: 2^(n-1)(k+n-2)^(n-1)/(n-1)! - P_{k-1,n} as a polynomial in k, smallest coefficient
+  n= 3  1
+  n= 4  2
+  n= 5  8/3
+  n= 6  2
+  n= 7  16/15
+  n= 8  4/9
+  n= 9  16/105
+  n=10  2/45
+  n=11  32/2835
+  n=12  4/1575

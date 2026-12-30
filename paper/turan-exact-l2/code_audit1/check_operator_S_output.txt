@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+largest |c_k|, k >= n (must be 0): 4.0332e-31
+largest |q(0)-p(0)|: 5.0734e-36
+largest ratio int_a^b|q|^2 / int_a^b|p|^2: 1.0
+largest ||S L_k||^2 on (0,b): 1.0
+largest |q(b)-e(b)p(b)| (relative): 1.0571e-39
+largest coefficient of prod(D + i lam_j)(e(t) t^(n-1)): 1.1956e-72
+example n = 2, lam = 1, -1, h = 1 on (0,1): transform of Sh minus mean of h^(m_theta): 5.29e-23
+example n = 2, lam = 1, -1, h = 1 on (0,1): transform of Sh minus mean of h^(m_theta): 0.0

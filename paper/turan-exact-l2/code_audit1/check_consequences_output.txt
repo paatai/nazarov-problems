@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+Theorem 1.3, (1.9): all x in a grid of I, complex frequencies on both sides
+   max ratio: 1.0
+Tijdeman with 4 and 2(n-1), disjoint intervals
+   max ratio: 0.61360457
+Corollary 1.4(c): L2 form n^2 e^{2(n-1)eta} >= kappa_n(a,a+1); 2T_{n-1}(1+2a) >= e^{(n-1)eta}
+    True
+Remark 3.1: Sh = prod(D + i lam_j)(e w), n = 3: transform against E F(m_theta) at two points s
+   w(1), w'(1), w''(1): [0, 0, 0]
+   s = (0.7 + 1.1j)  difference 3.081e-15
+   s = (-2.0 + 0.4j)  difference 2.726e-15
+   ||Sh||^2/||h||^2 = 0.86140546
+   int Sh e^{i lam t} = (1.0 + 6.006480036e-16j)
+   int Sh e^{i lam t} = (1.0 - 3.900959417e-16j)
+   int Sh e^{i lam t} = (1.0 + 8.530502693e-16j)
