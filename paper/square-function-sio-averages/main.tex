@@ -1,0 +1,1104 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1,OT1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={From a square function to singular integrals: averages with cancellation in place of energies},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\MM}{\mathfrak M}
+\newcommand{\ED}{\mathsf E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\wh}{\widehat}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\fc}{\mathfrak c}
+\newcommand{\Dabr}{D{\fontencoding{T1}\selectfont\k{a}}browski}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\spann}{span}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dev}{dev}
+
+\begin{document}
+
+\title[Averages with cancellation in place of energies]{From a square function to singular integrals:\\ averages with cancellation in place of energies}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 42B25, 28A75, 28A33}
+\keywords{Square function, singular integral, odd kernel, non-doubling measure, Wolff energy, Jones energy, blow-up, symmetric measure, forms of three points}
+
+\begin{abstract}
+Let $0<s<d$, and let $\mu$ be a locally finite measure without atoms on $\mathbb R^d$. Jaye, Nazarov and Tolsa proved that the square function formed with smooth truncations of the $s$-dimensional Riesz kernel is bounded on $L^2(\mu)$ if and only if all singular integrals with smooth odd $s$-dimensional kernels are bounded on $L^2(\mu)$. Their proof goes through the Wolff energy ($s\notin\mathbb Z$) or the Jones energy ($s\in\mathbb Z$) of $\mu$, and they remark that proofs that avoid the energies appear to be non-trivial. We give such a proof for all $s$ and $d$. For a finite measure $\nu$ with $\nu(B(x,r))\le\Lambda r^s$ we consider the averages of $\nu$ against normalized smooth functions $k$ with support in a ball $B(x,t)$ that have \emph{radial cancellation}: the integral of $k$ against $\varrho^{s-1}\,d\varrho$ vanishes on every ray from $x$. Let $A_\nu(x,t)$ be the supremum of the moduli of these averages. We prove that the square function of the Riesz kernels controls the square function of $A_\nu$, and that the latter controls, up to a multiple of $\Lambda^2\nu(\mathbb R^d)$, all singular integrals with odd kernels. The first statement follows from a local inequality for arbitrary locally finite measures. It is proved by compactness, so its constant is not explicit: the limits of rescaled measures are planes of dimension $s$, and the limit of the normalized deviation from the plane solves linear equations whose solutions are not seen by averages with radial cancellation. The second statement is of an algebraic nature and concerns forms of three points. We also compare the averages with the energies: the square function of $A_\nu$ is comparable to the Wolff energy if $s$ is not an integer, and it bounds the Jones energy if $s$ is an integer.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}\label{ss:question}
+Let $d\ge1$ and $0<s<d$. In this paper a \emph{measure} is a non-negative Borel measure on $\R^d$ that is finite on bounded sets, and $B(x,r)$ is the closed ball with centre $x$ and radius $r$. We fix a non-increasing function $\ph\in C^\infty([0,\infty))$ with $\ph=1$ on $[0,1]$ and $\ph=0$ on $[2,\infty)$. For a finite signed measure $\nu$ let
+\[
+R_t\nu(x)=\int\frac{x-y}{t^{s+1}}\,\ph\Bigl(\frac{|x-y|}t\Bigr)d\nu(y)\quad(t>0),\qquad S_\nu(x)=\Bigl(\int_0^\infty|R_t\nu(x)|^2\,\frac{dt}t\Bigr)^{1/2} .
+\]
+For a measure $\mu$ and $f\in L^2(\mu)$ with bounded support let $\cS_\mu f=S_{f\mu}$. The square function operator $\cS_\mu$ is \emph{bounded on $L^2(\mu)$ with norm $\mathsf N$} if $\mathsf N$ is the smallest number with $\|\cS_\mu f\|_{L^2(\mu)}\le\mathsf N\|f\|_{L^2(\mu)}$ for all these $f$. For $K\colon\R^d\setminus\{0\}\to\R$ and $\delta>0$ let
+\[
+T_{K,\delta}\nu(x)=\int_{|x-y|>\delta}K(x-y)\,d\nu(y) .
+\]
+The \emph{singular integral with the kernel $K$} is bounded on $L^2(\mu)$ with norm $\mathsf N$ if $\mathsf N$ is the smallest number with $\|T_{K,\delta}(f\mu)\|_{L^2(\mu)}\le\mathsf N\|f\|_{L^2(\mu)}$ for all $\delta>0$ and all $f\in L^2(\mu)$ with bounded support.
+
+Jaye, Nazarov and Tolsa \cite[Theorem~1.3]{JNT18} proved that the following conditions are equivalent if $\mu$ has no atoms.
+\begin{itemize}
+\item[(i)] All singular integrals with odd kernels $K\in C^\infty(\R^d\setminus\{0\})$ that satisfy $|\partial^\alpha K(x)|\le C_\alpha|x|^{-s-|\alpha|}$ for all multi-indices $\alpha$ are bounded on $L^2(\mu)$.
+\item[(ii)] All singular integrals with kernels $\psi(|x|)\,x|x|^{-s-1}$ are bounded on $L^2(\mu)$, where $\psi\in C^\infty((0,\infty))$ and $|\psi^{(k)}(t)|\le C_kt^{-k}$ for all $k\ge0$.
+\item[(iii)] The square function operator $\cS_\mu$ is bounded on $L^2(\mu)$.
+\item[(iv)] If $s\notin\Z$: there is a constant $C$ such that for every cube $Q\subset\R^d$
+\begin{equation}\label{eq:wolff}
+\int_Q\int_0^\infty\Bigl(\frac{\mu(Q\cap B(x,r))}{r^s}\Bigr)^2\,\frac{dr}r\,d\mu(x)\le C\mu(Q) .
+\end{equation}
+If $s\in\Z$: $\mu(B(x,r))\le Cr^s$ for all balls, and \eqref{eq:wolff} holds with the additional factor $\beta_{\mu|_Q}(x,r)^2$ in the integrand, where
+\begin{equation}\label{eq:beta}
+\beta_\nu(x,r)=\Bigl(\inf_L\frac1{\nu(B(x,r))}\int_{B(x,r)}\Bigl(\frac{\dist(y,L)}r\Bigr)^2d\nu(y)\Bigr)^{1/2}
+\end{equation}
+and $L$ runs through the affine $s$-planes.
+\end{itemize}
+The left side of \eqref{eq:wolff} is the \emph{Wolff energy} of $\mu|_Q$; with the additional factor it is the \emph{Jones energy}. (In \cite[Theorem~1.3]{JNT18} condition (ii) is stated for $\psi\in C^\infty([0,\infty))$, and the growth condition in (iv) is not repeated from \cite[Theorem~1.2]{JNT18}; see \cite[Section~1.1]{SFD}.) Clearly (i) implies (ii), and (ii) implies (iii) by a direct argument with random signs \cite[Section~1.4]{JNT18}, which goes back to David and Semmes \cite{DS91} and Mattila and Preiss \cite{MP95}. That (iii) implies (iv) is proved in \cite[Theorems~1.1 and~1.2]{JNT18} by compactness. That (iv) implies (i) is due to Mateu, Prat and Verdera \cite{MPV05} for $s\notin\Z$ (see \cite[Appendix~A]{JN19}) and to Girela-Sarri\'on \cite{GS19} for $s\in\Z$. The authors of \cite{JNT18} write (p.~6 of the arXiv version): ``Proving that (iii) implies (ii) or (ii) implies (i) without going through (iv) appears to be non-trivial. (At least we do not know how to do that.)''
+
+Proofs that do not go through (iv) were given in \cite{SFD} for $0<s\le1$ and in \cite{SFR} for $1<s<d$ if $\min(s,d-s)\le14$ or $d\le58$, and for some other pairs. (For $s<1$ the density of the Wolff energy appears in \cite{SFD} as an intermediate quantity.) These proofs are direct, without compactness, and for these pairs the $s$-Riesz transform, that is, the kernel $x|x|^{-s-1}$ alone, suffices in (ii). In this paper we give a proof that works for all $s$ and $d$. It uses compactness, and it does not say anything about the Riesz transform alone.
+
+\subsection{Results}\label{ss:results}
+A measure $\nu$ has \emph{growth} $\Lambda$ if $\nu(B(x,r))\le\Lambda r^s$ for all $x\in\R^d$ and $r>0$. Let $S=S^{d-1}$ be the unit sphere. We say that a function $k\in C_c(\R^d)$ has \emph{radial cancellation about $y$} if
+\begin{equation}\label{eq:radial}
+\int_0^\infty k(y+\varrho\omega)\,\varrho^{s-1}\,d\varrho=0\qquad\text{for every }\omega\in S .
+\end{equation}
+If $s$ is an integer, then the integral of such a function over every $s$-dimensional plane through $y$ with respect to $\cH^s$ is $0$. An example is $k(u)=u\cdot\nabla g(u)+s\,g(u)$ with $g\in C_c^\infty(\R^d)$ and $y=0$, because $(\varrho\,\partial_\varrho g+sg)\varrho^{s-1}=\partial_\varrho(\varrho^sg)$. Fix an integer $N\ge4$. For $k\in C^N(\R^d)$ let $\|k\|_{(N)}=\sum_{m=0}^N\sup_x|D^mk(x)|$, where $|D^mk(x)|$ is the norm of the $m$-linear form $D^mk(x)$; this norm is invariant under rotations. Let
+\begin{gather}
+\cA=\bigl\{k\in C^N(\R^d):\ \supp k\subset B(0,1),\ \|k\|_{(N)}\le1,\ k\text{ has radial cancellation about }0\bigr\},\notag\\
+A_\nu(x,t)=\sup_{k\in\cA}\Bigl|\frac1{t^s}\int k\Bigl(\frac{y-x}t\Bigr)d\nu(y)\Bigr| .\label{eq:A}
+\end{gather}
+
+\begin{theorem}\label{thm:first}
+Let $0<s<d$ and $N\ge4$. There is a constant $C$, depending only on $d$, $s$, $N$ and $\ph$, such that
+\begin{equation}\label{eq:first}
+\int\int_0^\infty A_\nu(x,t)^2\,\frac{dt}t\,d\nu(x)\le C\int S_\nu^2\,d\nu
+\end{equation}
+for every finite measure $\nu$ on $\R^d$ that has growth $\Lambda$ for some $\Lambda<\infty$.
+\end{theorem}
+
+The constant does not depend on $\Lambda$. For an integer $M\ge1$ let $\cK(s,M)$ be the class of all real-valued odd functions $K\in C^M(\R^d\setminus\{0\})$ with $|\partial^\alpha K(x)|\le|x|^{-s-|\alpha|}$ for $|\alpha|\le M$.
+
+\begin{theorem}\label{thm:second}
+Let $0<s<d$ and $N\ge4$. There are $M$ and $C$, depending only on $d$, $s$ and $N$, such that for every finite measure $\nu$ on $\R^d$ with growth $\Lambda$, every $\delta>0$ and every $K\in\cK(s,M)$
+\begin{equation}\label{eq:second}
+\int|T_{K,\delta}\nu|^2\,d\nu\le C\Bigl(\int\int_0^\infty A_\nu(x,t)^2\,\frac{dt}t\,d\nu(x)+\Lambda^2\,\nu(\R^d)\Bigr) .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+Let $0<s<d$. There are $M$ and $C$, depending only on $d$, $s$ and $\ph$, such that the following holds. Let $\mu$ be a measure on $\R^d$ without atoms such that $\cS_\mu$ is bounded on $L^2(\mu)$ with norm $\mathsf N$. Then for every $K\in\cK(s,M)$ the singular integral with the kernel $K$ is bounded on $L^2(\mu)$ with norm at most $C\,\mathsf N$. So \textup{(iii)} implies \textup{(i)}, hence \textup{(iii)} implies \textup{(ii)}; and since \textup{(ii)} implies \textup{(iii)}, also \textup{(ii)} implies \textup{(i)}.
+\end{corollary}
+
+Theorem~\ref{thm:first} is a consequence of a local inequality, which holds without any condition on the growth of the measure. For a Borel function $g\ge0$ on $\R^d\times(0,\infty)$ and $i\in\Z$ let $g_i(y,t)=\int_{2^it}^{2^{i+1}t}g(y,\tau)\,\frac{d\tau}\tau$, and for a measure $\nu$, $x\in\supp\nu$ and $t>0$ let
+\begin{equation}\label{eq:M}
+\MM_\nu g(x,t)=\sum_{i\in\Z}\frac1{(1+|i|)^3}\Bigl[g_i(x,t)+\sum_{l=0}^\infty\frac{2^{-l}}{\nu(B(x,2^{l+1}t))}\int_{B(x,2^lt)}g_i(y,t)\,d\nu(y)\Bigr].
+\end{equation}
+This is a weighted average of $g$ over all scales, and over the point $x$ and all balls around it. We write $A_\nu^2$ and $|R\nu|^2$ for the functions $(y,\tau)\mapsto A_\nu(y,\tau)^2$ and $(y,\tau)\mapsto|R_\tau\nu(y)|^2$.
+
+\begin{theorem}\label{thm:local}
+Let $0<s<d$ and $N\ge4$. For every $\eps>0$ there is $C_\eps$, depending only on $\eps$, $d$, $s$, $N$ and $\ph$, such that for every measure $\nu$ on $\R^d$, every $x\in\supp\nu$ and every $t>0$
+\begin{equation}\label{eq:local}
+A_\nu(x,t)^2\le\eps\,\MM_\nu[A_\nu^2](x,t)+C_\eps\,\MM_\nu[|R\nu|^2](x,t).
+\end{equation}
+\end{theorem}
+
+For $s\notin\Z$ the statements of Theorems~\ref{thm:first} and~\ref{thm:second} can be obtained from known results through the Wolff energy, see Section~\ref{ss:compare}; then only the proofs are new. As far as we know the following is new: Theorem~\ref{thm:local}; Theorem~\ref{thm:first} for integers $s$; Theorem~\ref{thm:second}, with a proof in which no energies and no planes occur; and the proof of Corollary~\ref{cor:main} for the pairs $(s,d)$ that are not covered by \cite{SFD,SFR}.
+
+\subsection{Comparison with the energies}\label{ss:compare}
+How close are the averages $A_\nu$ to condition (iv)? Let $\theta(x,t)=t^{-s}\nu(B(x,t))$.
+
+\begin{proposition}\label{prop:compare}
+Let $0<s<d$ and $N\ge4$. There is $C=C(d,s,N)$ such that for every finite measure $\nu$ on $\R^d$
+\begin{align}
+\int\int_0^\infty A_\nu(x,t)^2\,\frac{dt}t\,d\nu(x)&\le\int\int_0^\infty\theta(x,t)^2\,\frac{dt}t\,d\nu(x),\label{eq:cmp1}\\
+\int\int_0^\infty\theta(x,t)^2\,\frac{dt}t\,d\nu(x)&\le C\int\int_0^\infty A_\nu(x,t)^2\,\frac{dt}t\,d\nu(x)&&\text{if }s\notin\Z,\label{eq:cmp2}\\
+\int\int_0^\infty\beta_\nu(x,t)^2\,\theta(x,t)^2\,\frac{dt}t\,d\nu(x)&\le C\int\int_0^\infty A_\nu(x,t)^2\,\frac{dt}t\,d\nu(x)&&\text{if }s\in\Z.\label{eq:cmp3}
+\end{align}
+\end{proposition}
+
+The first inequality is trivial, because $A_\nu\le\theta$. The other two are proved in Section~\ref{s:compare} by a compactness argument at one scale; they are not used in the proofs of the theorems. For $s\notin\Z$ and the differences $\theta(x,t)-\theta(x,2t)$ in place of $A_\nu(x,t)$ the inequality \eqref{eq:cmp2} is a theorem of Chousionis, Prat and Tolsa \cite{CPT16}.
+
+So Theorem~\ref{thm:first} is not weaker than (iii)$\Rightarrow$(iv). If $s\notin\Z$, then its left side is comparable to the Wolff energy of $\nu$; the statement of Theorem~\ref{thm:first} is then contained in \cite[Theorem~3.1]{JNT18}, and with an additional term $\Lambda^2\nu(\R^d)$ it was proved in \cite[Theorem~1.7]{SFR} without compactness. If $s\in\Z$, then by \eqref{eq:cmp3} the theorem contains, for finite measures, the bound of the Jones energy in \cite[Theorem~3.2]{JNT18}. In both cases we obtain a new proof of (iii)$\Rightarrow$(iv).
+
+\subsection{In which sense the proof avoids the energies}\label{ss:sense}
+The proof of Corollary~\ref{cor:main} neither uses nor estimates the energies, and it does not use any theorem that starts from (iv), in particular not the implications (iv)$\Rightarrow$(i) of \cite{MPV05} and \cite{GS19}. The only quantities between $S_\nu$ and $T_{K,\delta}\nu$ are the averages $A_\nu$. In the proof of Theorem~\ref{thm:second} there are no planes and no compactness. In the proof of Theorem~\ref{thm:local} planes occur as limits of measures, and for integers $s$ we use the distances of the points of a single rescaled measure to its limit plane; no sum of such distances over the scales is estimated. Three points should be kept in mind.
+\begin{itemize}
+\item[(1)] The proof of Theorem~\ref{thm:local} is by contradiction and uses weak limits of measures, as the proof of (iii)$\Rightarrow$(iv) in \cite{JNT18}. So the constants in Theorems~\ref{thm:local} and~\ref{thm:first} and in Corollary~\ref{cor:main} are not explicit.
+\item[(2)] As explained in Section~\ref{ss:compare}, the intermediate quantity, the square function of $A_\nu$, has at least the strength of the energies; for $s\notin\Z$ it is comparable to the Wolff energy. The definition of $A_\nu$ and the beginning of the proof are the same for all $s$, however, and the comparison is not used. The same averages, one spherical harmonic at a time, are also the intermediate quantity in \cite{SFR}. For integers $s$ the difference to (iv) is essential. If $\nu$ lives on an $s$-plane and has a density that is not constant, then its Jones energy is $0$, but the left side of \eqref{eq:first} is not. A bound of this left side by the Jones energy of $\nu$ plus $\Lambda^2\nu(\R^d)$ would give, by Theorem~\ref{thm:second}, the implication (iv)$\Rightarrow$(i), which is proved in \cite{GS19} with a corona decomposition.
+\item[(3)] In (ii)$\Rightarrow$(i) we use all kernels that occur in the argument with random signs for (ii)$\Rightarrow$(iii). We do not show that the $s$-Riesz transform alone suffices; for the pairs for which this is known see Section~\ref{ss:known}.
+\end{itemize}
+
+\subsection{What was known}\label{ss:known}
+The equivalence of (i)--(iv) is known \cite{JNT18,MPV05,GS19}. For Ahlfors--David regular measures of integer dimension the equivalence of (i) with conditions on square functions and on $\beta$-numbers is a theorem of David and Semmes \cite{DS91}. For $0<s\le1$, and for $1<s<d$ in the cases quoted above, proofs of (iii)$\Rightarrow$(i) and (ii)$\Rightarrow$(i) without (iv) and without compactness are in \cite{SFD,SFR}. That the $s$-Riesz transform alone implies (i) is known for $0<s<1$ \cite{MPV05}, for $s=1$ (\cite{Tol04} for $d=2$, \cite{SFD}), for $d-1\le s<d$ \cite{JNRT20,DT26} and for the pairs in \cite{SFR}. For the other pairs it is open; for $s\notin\Z$ it is a conjecture of Mateu, Prat and Verdera, see \cite{JNT18}.
+
+Tolsa \cite{Tol17} and Chousionis, Prat and Tolsa \cite{CPT16} studied the square function of the differences $\theta(x,t)-\theta(x,2t)$, which are averages with radial cancellation, with a kernel that is not smooth. In \cite{Tol17} this square function characterizes, for $s=1$ and $d=2$, the measures for which the Cauchy transform is bounded; the proof uses a corona decomposition.
+
+The proof of Theorem~\ref{thm:local} has several predecessors. Blow-ups for which the square function tends to $0$, and the measures that arise as their limits, are the main tool in \cite{JNT18}; there the cubes at which one blows up have to be selected, and cubes that are dominated by larger ones are removed \cite[Section~8]{JNT18}. For the growth of the limit measures (Lemma~\ref{lem:large} below) we use the argument of Mattila and Preiss \cite{MP95} in the form of \cite[Lemmas~4.2--4.4]{JNT18}: a Taylor expansion at a basis of points of the support and the trace of the second derivative. What is new is the local inequality \eqref{eq:local}: if it fails for a sequence of measures, then one obtains bounds for the averages of these measures at all scales, and these bounds grow only like powers of the logarithm of the scale. Then Lemma~\ref{lem:large} together with its counterpart at small scales, Lemma~\ref{lem:small}, suffices, and no selection of cubes is needed. The second part of the proof, for integers $s$, is related to the ``cylindrical blow-up'' in \cite[Section~11]{JNT18}. There the distances to the plane are normalized by a $\beta$-number, and the limit is a harmonic function; here the averages with cancellation are normalized, and the translation invariance \eqref{eq:translation} takes the place of an estimate for $\beta$-numbers. Theorem~\ref{thm:second} for $s>1$ is proved with the forms of three points from \cite{SFR}; the point is that the positivity of the pair $(s,d)$, which is needed in \cite{SFR}, was used there only to bound averages with cancellation. The reduction of $s\le1$ to $s+1$ in Section~\ref{s:small} is new as far as we know.
+
+\subsection{Idea of the proofs}\label{ss:idea}
+\emph{Theorem~\ref{thm:local}.} Suppose that \eqref{eq:local} fails for some $\eps$ and arbitrarily large $C_\eps$. We translate $x$ to $0$, dilate $t$ to $1$ and normalize the mass. This gives a sequence of measures $\nu_j$ for which, with $\alpha_j=A_{\nu_j}(0,1)$, the averages with cancellation at the point $0$ and at most other points are at most $\alpha_j$ times a power of the logarithm of the scale, while the averages $R_\rho\nu_j$ are $o(\alpha_j)$. For a limit $\nu$ of the sequence we get $R_\rho\nu=0$ on $\supp\nu$ for all $\rho$. Let $k$ be the dimension of the span of $\supp\nu$. Then $\nu(B(0,\rho))$ grows like $\rho^k$. Averages with cancellation control the derivative of $\theta(y,\rho)$ in $\log\rho$. They grow at most logarithmically as $\rho\to\infty$, so $k\le s$; the same is true as $\rho\to0$, and this excludes tangent spaces of dimension less than $s$. So $s$ is an integer, and $\nu$ is the surface measure of an $s$-plane $V$.
+
+If $s$ is an integer, then $\alpha_j\to0$, and we divide by $\alpha_j$. For a test function $\psi$ the function $k_y(z)=(z-y)\cdot\nabla\psi(z)+s\psi(z)$ has radial cancellation about $y$, and
+\begin{equation}\label{eq:translation}
+k_y-k_{y'}=(y'-y)\cdot\nabla\psi .
+\end{equation}
+So the measures are invariant under translations by the points of their support, up to errors of the size $\alpha_j$. This gives compactness for the deviation from the plane divided by $\alpha_j$, first with a loss of one derivative (Lemma~\ref{lem:dev}), then without loss (Lemma~\ref{lem:noloss}). The limit consists of a density $F$ on $V$ and a height $h\colon V\to V^\perp$. Since $R_\rho\nu_j=o(\alpha_j)$, we get $\nabla F=0$, $\Delta h=0$ and $h(0)=0$, and the bounds at large scales show that $h$ is linear. But the integral of $k\in\cA$ over every $s$-dimensional subspace vanishes, so $k$ does not see such a deviation, and $A_{\nu_j}(0,1)=o(\alpha_j)$. This is a contradiction.
+
+Theorem~\ref{thm:first} follows from Theorem~\ref{thm:local} by integration, because $\MM_\nu$ is bounded on $L^1(d\nu\,\frac{dt}t)$ and the first term on the right of \eqref{eq:local} can be absorbed.
+
+\emph{Theorem~\ref{thm:second}.} Let $s>1$. We expand $K$ in spherical harmonics and write $\int|T_{K,\delta}\nu|^2d\nu$ as a sum of integrals $\iiint F\,d\nu^3$ over triangles $x,y,z$, where each $F$ lives at two scales. If $F$ has cancellation in both sides at one of the three vertices, then the integral is bounded by the square function of $A_\nu$. The shapes of triangles form the hyperbolic plane, and an identity in the enveloping algebra of $\mathfrak{sl}_2$ shows that a form at one scale is a sum of such forms if two integrals over the space of triangles vanish. For odd kernels they vanish by symmetry. This part is taken from \cite{SFR}; we give complete proofs, because the setting is slightly different. For $s\le1$ we apply the result to $\nu\times dv$ on $\R^{d+1}$, a measure of dimension $s+1$ whose averages with radial cancellation are averages of $\nu$ with radial cancellation.
+
+\subsection{What stays open}\label{ss:open}
+Let $(s,d)$ be a pair that is not covered by \cite{SFD,SFR}; then $s>14$, $d-s>14$ and $d\ge59$. The following is open.
+
+(a) A proof of (iii)$\Rightarrow$(ii) or of (ii)$\Rightarrow$(i) that uses neither (iv) nor compactness. For integers $s$ we know no proof of (iii)$\Rightarrow$(i) without compactness at all, and so no explicit constant in Corollary~\ref{cor:main}. For $s\notin\Z$ such a proof is known, but it goes through the Wolff energy \cite[Theorem~1.7]{SFR}.
+
+(b) Does the boundedness of the $s$-Riesz transform imply (i)?
+
+By Theorem~\ref{thm:second} the answer to (b) is positive if for the kernel $K(x)=x|x|^{-s-1}$
+\[
+\int\int_0^\infty A_\nu(x,t)^2\,\frac{dt}t\,d\nu(x)\le C\Bigl(\liminf_{\delta\to0}\int|T_{K,\delta}\nu|^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr).
+\]
+A proof of this inequality without compactness would also settle (a).
+
+\subsection{Plan of the paper and notation}\label{ss:notation}
+Section~\ref{s:avg} contains simple properties of the averages. In Section~\ref{s:zoom} we derive Theorem~\ref{thm:first} from Theorem~\ref{thm:local} and begin the proof of Theorem~\ref{thm:local}, which is completed for $s\notin\Z$ in Section~\ref{s:plane} and for integers $s$ in Section~\ref{s:integer}. Theorem~\ref{thm:second} is proved for $s>1$ in Sections~\ref{s:onescale} and~\ref{s:twoscales}, and for $s\le1$ in Section~\ref{s:small}, where we also prove Corollary~\ref{cor:main}. Section~\ref{s:compare} contains the proof of Proposition~\ref{prop:compare}. Sections and theorems of papers with an arXiv number are quoted from the arXiv version.
+
+The letters $C$ and $c$ denote positive constants that depend only on $d$, $s$, $N$ and $\ph$ and may change from line to line; other dependences are indicated. For a measure $\nu$ and $\rho>0$ let
+\begin{equation}\label{eq:theta}
+J_\rho(x)=J_\rho\nu(x)=\int\ph\Bigl(\frac{|x-y|}\rho\Bigr)d\nu(y),\qquad\theta_\nu(x,\rho)=\rho^{-s}J_\rho\nu(x) .
+\end{equation}
+So $\rho^{-s}\nu(B(x,\rho))\le\theta_\nu(x,\rho)\le\rho^{-s}\nu(B(x,2\rho))$. The functions $R_\rho\nu$, $\theta_\nu$ and $A_\nu$ are defined by the same formulas if $\nu$ is not finite. Measures $\nu_j$ \emph{converge vaguely} to $\nu$ if $\int f\,d\nu_j\to\int f\,d\nu$ for all $f\in C_c(\R^d)$. We use polar coordinates $z=y+\varrho\omega$, $\varrho\ge0$, $\omega\in S$, about points $y$.
+
+\section{Averages with radial cancellation}\label{s:avg}
+
+\begin{lemma}\label{lem:avg}
+Let $\nu$ be a measure on $\R^d$, let $x,y\in\R^d$ and $t>0$.
+\begin{enumerate}
+\item[(a)] $A_\nu(x,t)\le t^{-s}\nu(B(x,t))\le\theta_\nu(x,t)$.
+\item[(b)] Let $k\in C^N(\R^d)$ have radial cancellation about $y$ and support in $B(y,b)$, and let $\|k(y+b\,\cdot)\|_{(N)}\le\lambda$. Then $|\int k\,d\nu|\le\lambda\,b^sA_\nu(y,b)$. In particular $A_\nu(x,t)\le C\,A_\nu(x,t')$ for $t\le t'\le2t$.
+\item[(c)] $|t\,\partial_t\theta_\nu(x,t)|\le C\,A_\nu(x,2t)$. Hence for $0<t<t'$
+\begin{equation}\label{eq:thetadiff}
+|\theta_\nu(x,t')-\theta_\nu(x,t)|\le C\int_t^{t'}A_\nu(x,2\tau)\,\frac{d\tau}\tau .
+\end{equation}
+\item[(d)] Let $\beta\in C_c^\infty((\frac12,1))$ be a fixed function with $\int_0^\infty\beta(\varrho)\varrho^{s-1}d\varrho=1$, and $\beta_\tau(\varrho)=\tau^{-s}\beta(\frac\varrho\tau)$. For $m\in C^N(S)$ let $[m,\beta_\tau]_y$ be the function $y+\varrho\omega\mapsto m(\omega)\beta_\tau(\varrho)$. Then for $0<\tau<\tau'$
+\begin{equation}\label{eq:betadiff}
+\Bigl|\int[m,\beta_{\tau'}]_y\,d\nu-\int[m,\beta_\tau]_y\,d\nu\Bigr|\le C\,\|m\|_{C^N(S)}\int_\tau^{\tau'}A_\nu(y,\sigma)\,\frac{d\sigma}\sigma .
+\end{equation}
+\item[(e)] Let $\nu_j\to\nu$ vaguely. Then $A_{\nu_j}\to A_\nu$, $\theta_{\nu_j}\to\theta_\nu$ and $R_\rho\nu_j(x)\to R_\rho\nu(x)$, uniformly for $x$ in compact sets and $t$, $\rho$ in compact subsets of $(0,\infty)$, and the limits are continuous.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) holds because $|k|\le1$ for $k\in\cA$. (b) The function $\lambda^{-1}k(y+b\,\cdot)$ belongs to $\cA$. If $k\in\cA$ and $t\le t'\le2t$, then $k(\frac{t'}t\,\cdot)$ has radial cancellation about $0$, support in $B(0,1)$ and $\|k(\frac{t'}t\,\cdot)\|_{(N)}\le2^N$. (c) We have $t\,\partial_t\theta_\nu(x,t)=t^{-s}\int g(\frac{y-x}t)\,d\nu(y)$ with $g(u)=-s\ph(|u|)-|u|\ph'(|u|)$. This function is smooth, since $\ph=1$ near $0$, its support is contained in $B(0,2)$, and $\int_0^\infty g(\varrho\omega)\varrho^{s-1}d\varrho=-\int_0^\infty(\varrho^s\ph)'d\varrho=0$. Use (b). (d) The function $\tau\,\partial_\tau[m,\beta_\tau]_y$ has the value $m(\omega)\tau^{-s}(-s\beta-v\beta')(v)$ at $y+\varrho\omega$, $v=\frac\varrho\tau$. It has radial cancellation about $y$ for the same reason and support in $B(y,\tau)$; use (b) and integrate. (e) The functions $k(\frac{\cdot-x}t)$, $k\in\cA$, with $x$ and $t$ in compact sets have their supports in a fixed ball and are uniformly Lipschitz, so they form a relatively compact subset of $C_c(\R^d)$. As $\sup_j\nu_j(B)<\infty$ for every ball $B$, the convergence $\int f\,d\nu_j\to\int f\,d\nu$ is uniform on relatively compact sets of functions $f$ with supports in a fixed ball. The same holds for $\theta$ and $R_\rho$.
+\end{proof}
+
+\begin{lemma}\label{lem:cover}
+Let $\nu$ be a measure on $\R^d$, $r>0$, and let $F\ge0$ be a Borel function. Then
+\[
+\int\frac1{\nu(B(x,2r))}\int_{B(x,r)}F(y)\,d\nu(y)\,d\nu(x)\le\int F\,d\nu .
+\]
+\end{lemma}
+
+\begin{proof}
+By Tonelli's theorem the left side is $\int F(y)\bigl[\int_{B(y,r)}\nu(B(x,2r))^{-1}d\nu(x)\bigr]d\nu(y)$. If $x\in B(y,r)$, then $B(y,r)\subset B(x,2r)$. So the bracket is at most $1$.
+\end{proof}
+
+\section{The local inequality}\label{s:zoom}
+
+\subsection{Theorem \texorpdfstring{\ref{thm:local}}{1.4} implies Theorem \texorpdfstring{\ref{thm:first}}{1.1}}\label{ss:integrate}
+Let $\nu$ be a finite measure with growth $\Lambda<\infty$. We may assume $\int S_\nu^2\,d\nu<\infty$. For $\delta\ge0$ let $W(\delta)=\int\int_\delta^\infty A_\nu(x,t)^2\,\frac{dt}t\,d\nu(x)$. By Lemma~\ref{lem:avg}(a) $A_\nu(x,t)\le\min(\Lambda,t^{-s}\nu(\R^d))$, so $W(\delta)<\infty$ for $\delta>0$. Let $g\ge0$ be a Borel function on $\R^d\times(0,\infty)$. For $i\in\Z$ and $x\in\R^d$ we have $\int_\delta^\infty g_i(x,t)\,\frac{dt}t\le\log2\int_{2^i\delta}^\infty g(x,\tau)\,\frac{d\tau}\tau$. We use this and, for every $t$ and $l$, Lemma~\ref{lem:cover} with $r=2^lt$, and get
+\begin{equation}\label{eq:Mint}
+\int\int_\delta^\infty\MM_\nu g(x,t)\,\frac{dt}t\,d\nu(x)\le3\log2\,\sum_{i\in\Z}\frac1{(1+|i|)^3}\int\int_{2^i\delta}^\infty g(y,\tau)\,\frac{d\tau}\tau\,d\nu(y)\qquad(\delta\ge0).
+\end{equation}
+For $g=|R\nu|^2$ the right side is at most $C\int S_\nu^2\,d\nu$. For $g=A_\nu^2$ and $i<0$ the double integral on the right is at most $W(\delta)+|i|\log2\;\Lambda^2\nu(\R^d)$, because $A_\nu\le\Lambda$; for $i\ge0$ it is at most $W(\delta)$. So there is an absolute constant $C_1$ with
+\[
+\int\int_\delta^\infty\MM_\nu[A_\nu^2](x,t)\,\frac{dt}t\,d\nu(x)\le C_1\bigl(W(\delta)+\Lambda^2\nu(\R^d)\bigr)\quad(\delta>0),\qquad\int\int_0^\infty\MM_\nu[A_\nu^2](x,t)\,\frac{dt}t\,d\nu(x)\le C_1W(0).
+\]
+We integrate \eqref{eq:local} with $\eps=\frac1{2C_1}$. For $\delta>0$ we can absorb $\frac12W(\delta)$ and obtain $W(\delta)\le\Lambda^2\nu(\R^d)+C\int S_\nu^2\,d\nu$. Here $C$ does not depend on $\delta$. Hence $W(0)<\infty$. Now we integrate \eqref{eq:local} over all $t>0$, absorb $\frac12W(0)$, and get $W(0)\le C\int S_\nu^2\,d\nu$. This is Theorem~\ref{thm:first}.
+
+\subsection{A sequence of measures}\label{ss:seq0}
+Suppose that Theorem~\ref{thm:local} is false for some $d$, $s$, $N$, $\ph$ and $\eps$. The inequality \eqref{eq:local} is invariant under translations, under multiplication of $\nu$ by positive constants, and under dilations: for $\nu'(E)=\nu(tE)$ we have $A_{\nu'}(y,\tau)=t^sA_\nu(ty,t\tau)$ and $R_\tau\nu'(y)=t^sR_{t\tau}\nu(ty)$. So for every $j\ge1$ there is a measure $\nu_j$ with $0\in\supp\nu_j$ and $\theta_{\nu_j}(0,1)=1$ for which \eqref{eq:local} fails at $x=0$, $t=1$ with $C_\eps=j$. Let
+\[
+\alpha_j=A_{\nu_j}(0,1).
+\]
+Then $0<\alpha_j\le\theta_{\nu_j}(0,1)=1$ and
+\begin{equation}\label{eq:contra}
+\MM_{\nu_j}[A_{\nu_j}^2](0,1)\le\eps^{-1}\alpha_j^2,\qquad\MM_{\nu_j}[|R\nu_j|^2](0,1)\le j^{-1}\alpha_j^2 .
+\end{equation}
+In Sections~\ref{s:zoom}--\ref{s:integer} constants may also depend on $\eps$, but not on $j$. By Lemma~\ref{lem:avg}(b)
+\begin{equation}\label{eq:pointwise}
+A_{\nu_j}(y,\tau)^2\le C\int_{2^i}^{2^{i+1}}A_{\nu_j}(y,\tau')^2\,\frac{d\tau'}{\tau'}\qquad\text{for }2^{i-1}\le\tau\le2^i,\ i\in\Z .
+\end{equation}
+So \eqref{eq:contra} gives the following bounds, in which $i\in\Z$, $l\ge0$ and $G_j(y,\tau)$ is $A_{\nu_j}(y,\tau)$ with $b_j=C$, or $|R_\tau\nu_j(y)|$ with $b_j=j^{-1}$:
+\begin{gather}
+A_{\nu_j}(0,\tau)\le C(1+|\log\tau|)^{3/2}\,\alpha_j\quad(\tau>0),\qquad\int_{2^i}^{2^{i+1}}G_j(0,\tau)^2\,\frac{d\tau}\tau\le b_j(1+|i|)^3\alpha_j^2,\label{eq:at0}\\
+\int_{B(0,2^l)}\int_{2^i}^{2^{i+1}}G_j(y,\tau)^2\,\frac{d\tau}\tau\,d\nu_j(y)\le b_j\,2^l(1+|i|)^3\,\nu_j(B(0,2^{l+1}))\,\alpha_j^2 .\label{eq:onballs}
+\end{gather}
+By \eqref{eq:thetadiff}, \eqref{eq:at0} and $\alpha_j\le1$
+\begin{equation}\label{eq:growth0}
+\theta_{\nu_j}(0,\rho)\le1+C\int_1^\rho A_{\nu_j}(0,2\tau)\,\frac{d\tau}\tau\le C(1+\log\rho)^{5/2}\qquad(\rho\ge1).
+\end{equation}
+In particular $\nu_j(B(0,\rho))\le C(\rho)$ for every $\rho$. So we can pass to a subsequence for which
+\begin{equation}\label{eq:limit}
+\nu_j\to\nu\quad\text{vaguely, and }\ \alpha_j\to A_\nu(0,1),
+\end{equation}
+where $\nu$ is a measure on $\R^d$ \cite[Theorem~1.23]{Mat95}; the second statement is Lemma~\ref{lem:avg}(e).
+
+\begin{lemma}\label{lem:limit}
+\begin{enumerate}
+\item[(a)] $\theta_\nu(0,1)=1$, and $R_\rho\nu(y)=0$ for all $\rho>0$ and all $y\in\supp\nu\cup\{0\}$.
+\item[(b)] $\nu(B(0,\rho))\le C\rho^s(1+\log\rho)^{5/2}$ for $\rho\ge1$, and $A_\nu(0,\rho)\le C(1+|\log\rho|)^{3/2}$ for $\rho>0$.
+\item[(c)] For $\nu$-almost every $y$ there is $C_y$ with $\int_\rho^1A_\nu(y,2\tau)\,\frac{d\tau}\tau\le C_y\bigl(1+\log\frac1\rho\bigr)^4$ for $0<\rho\le1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The first part of (a) is clear. Let $l\ge1$ and let $\chi\in C_c(\R^d)$ with $\one_{B(0,2^{l-1})}\le\chi\le\one_{B(0,2^l)}$. By Lemma~\ref{lem:avg}(e) $\int\chi\,|R_\tau\nu_j|^2\,d\nu_j\to\int\chi\,|R_\tau\nu|^2\,d\nu$, uniformly for $\tau$ in compact subsets of $(0,\infty)$, and the same holds for $A_{\nu_j}(\cdot,\tau)$. As the numbers $\nu_j(B(0,2^{l+1}))$ are bounded, \eqref{eq:onballs} gives
+\[
+\int\chi\int_{2^i}^{2^{i+1}}|R_\tau\nu|^2\,\frac{d\tau}\tau\,d\nu=0,\qquad\int\chi\int_{2^i}^{2^{i+1}}A_\nu(y,\tau)^2\,\frac{d\tau}\tau\,d\nu(y)\le C(l)(1+|i|)^3\qquad(i\in\Z).
+\]
+Since $R_\tau\nu(y)$ is continuous in $(y,\tau)$, the first equality implies $R_\tau\nu=0$ on $\supp\nu$ for all $\tau>0$; at the point $0$ we use the second part of \eqref{eq:at0}. This proves (a). (b) follows from \eqref{eq:growth0} and the first part of \eqref{eq:at0} in the limit. For (c) we multiply the last inequality by $(1+|i|)^{-5}$ and sum over $i\le1$. So for $\nu$-almost every $y$ there is $C_y$ with $\int_{2^i}^{2^{i+1}}A_\nu(y,\tau)^2\,\frac{d\tau}\tau\le C_y(1+|i|)^5$ for all $i\le1$. By the Cauchy--Schwarz inequality the integral of $A_\nu(y,\tau)\frac{d\tau}\tau$ over $(2^i,2^{i+1})$ is at most $C_y(1+|i|)^{5/2}$, and (c) follows by summation.
+\end{proof}
+
+\begin{remark}
+The bounds \eqref{eq:at0} and \eqref{eq:onballs} say that, in the mean, the averages with cancellation of $\nu_j$ at all points and scales are not much larger than the one at the point $0$ and the scale $1$. Instead of using \eqref{eq:local} one can argue directly with \eqref{eq:first}: if this inequality fails for a measure $\nu$, one chooses the point $x$ and the scale $t$ at random with a density proportional to $A_\nu(x,t)^2$ with respect to $d\nu(x)\frac{dt}t$. Then Lemma~\ref{lem:cover} gives similar bounds for the rescaled measures in the sense of expectations.
+\end{remark}
+
+\section{Measures with vanishing averages of degree one}\label{s:sym}
+
+In this section $\nu$ is a fixed measure on $\R^d$ with the following two properties.
+\begin{enumerate}
+\item[(P1)] $\nu\ne0$, and $R_\rho\nu(y)=0$ for all $\rho>0$ and all $y\in\supp\nu\cup\{0\}$.
+\item[(P2)] There is $C_\nu$ with $\nu(B(0,R))\le C_\nu R^{s+1}$ for all $R\ge1$.
+\end{enumerate}
+By Lemma~\ref{lem:limit} the limit in \eqref{eq:limit} has these properties. Measures with (P1), with $y\in\supp\nu$ only, are called $\ph$-symmetric in \cite{JNT18}. Let $V$ be the linear span of $\supp\nu$, and $k=\dim V$. For $u\ge0$ let
+\[
+\Phi(u)=\int_u^\infty v\ph(v)\,dv,\qquad\psi(u)=-u\ph'(u)\ge0,
+\]
+and for $x\in\R^d$ and $\rho>0$ let $I_\rho(x)=\int\Phi(\frac{|x-z|}\rho)\,d\nu(z)$. Then $\nabla I_\rho=-\rho^{s-1}R_\rho\nu$. With $\omega=\frac{x-z}{|x-z|}$ and $\ph$, $\psi$ taken at $\frac{|x-z|}\rho$ we have
+\[
+D^2I_\rho(x)=-\rho^{-2}\int\bigl[\ph\,\mathrm{Id}-\psi\,\omega\otimes\omega\bigr]d\nu(z),\qquad\rho\,\partial_\rho J_\rho(x)=\int\psi\,d\nu(z) .
+\]
+Let $x\in V$. Then all vectors $\omega$ belong to $V$, and the trace over $V$ is
+\begin{equation}\label{eq:trace}
+-\rho^2\tr_VD^2I_\rho(x)=k\,J_\rho(x)-\rho\,\partial_\rho J_\rho(x) .
+\end{equation}
+By (P1) $\nabla I_\rho=0$ on $\supp\nu\cup\{0\}$ for every $\rho>0$. The next lemma is a version of the growth lemma of Mattila and Preiss \cite{MP95}, \cite[Lemmas~4.2--4.4]{JNT18}.
+
+\begin{lemma}[large scales]\label{lem:large}
+There is $G\in(0,\infty)$ such that for every $x\in V$
+\[
+\rho^{-k}J_\rho(x)\to G\qquad\text{and}\qquad\rho^{-k}\,\rho\,\partial_\rho J_\rho(x)\to kG\qquad(\rho\to\infty).
+\]
+\end{lemma}
+
+\begin{proof}
+If $k=0$, then $\nu$ is a multiple of $\delta_0$, and the assertion is trivial. Let $k\ge1$, and let $y_1,\dots,y_k\in\supp\nu$ be a basis of $V$. Since $\nabla I_\rho(y_i)=\nabla I_\rho(0)=0$ and $|D^3I_\rho(x)|\le C\rho^{-3}\nu(B(x,2\rho))$, Taylor's formula gives $|D^2I_\rho(0)y_i|\le C|y_i|^2\rho^{-3}\nu(B(0,3\rho))$ for $\rho\ge|y_i|$. So there are $\rho_\nu$ and $C_\nu$ with $|D^2I_\rho(0)v|\le C_\nu|v|\rho^{-3}\nu(B(0,3\rho))$ for $v\in V$, $\rho\ge\rho_\nu$. Let $g(\rho)=\rho^{-k}J_\rho(0)$. As $\nu(B(0,3\rho))\le J_{3\rho}(0)$, \eqref{eq:trace} implies
+\begin{equation}\label{eq:gprime}
+|\rho\,g'(\rho)|=\rho^{-k}\bigl|\rho\,\partial_\rho J_\rho(0)-kJ_\rho(0)\bigr|\le C_\nu\,\rho^{-1}g(3\rho)\qquad(\rho\ge\rho_\nu).
+\end{equation}
+By (P2) $g(\rho)=O(\rho^a)$ as $\rho\to\infty$ for some $a>0$. If $a\ne1$, then \eqref{eq:gprime} gives $g(\rho)=O(1+\rho^{a-1})$. After finitely many steps $g$ is bounded. (Increase $a$ a little if $a$ is an integer.) Then $|g'(\rho)|\le C_\nu\rho^{-2}$, so $g$ has a limit $G\ge0$. If $G=0$, then $h(\rho)=\sup_{\tau\ge\rho}g(\tau)$ satisfies $h(\rho)\le\int_\rho^\infty C_\nu\tau^{-2}g(3\tau)\,d\tau\le C_\nu\rho^{-1}h(\rho)$, so $g=0$ for large $\rho$ and $\nu=0$, which is impossible. The second limit at $x=0$ follows from \eqref{eq:gprime}. For $x\in V$ and $\rho\ge|x|$
+\[
+|J_\rho(x)-J_\rho(0)|+|\rho\,\partial_\rho J_\rho(x)-\rho\,\partial_\rho J_\rho(0)|\le C\,\frac{|x|}\rho\,\nu(B(0,3\rho))=O(\rho^{k-1}).\qedhere
+\]
+\end{proof}
+
+For $y\in\supp\nu$ let $T_y$ be the span of all limits of unit vectors $\frac{y_n-y}{|y_n-y|}$ with $y_n\in\supp\nu\setminus\{y\}$, $y_n\to y$, and let $m(y)=\dim T_y$. If $y$ is isolated in $\supp\nu$, then $T_y=\{0\}$. Since $\supp\nu\subset V$, we have $T_y\subset V$ and $m(y)\le k$.
+
+\begin{lemma}[small scales]\label{lem:small}
+For $\nu$-almost every $y$ we have $\liminf_{\rho\to0}\rho^{-m(y)}\nu(B(y,\rho))>0$.
+\end{lemma}
+
+\begin{proof}
+Fix $m$. Let $y\in\supp\nu$ with $\dim T_y=m$. For an $m$-dimensional subspace $T$ let $P_{T^\perp}$ be the projection onto $T^\perp$. If $T$ is so close to $T_y$ that $|P_{T^\perp}v|\le\frac14$ for all unit vectors $v\in T_y$, then there is an integer $i\ge1$ with
+\begin{equation}\label{eq:cone}
+|P_{T^\perp}(z-y)|\le\tfrac12|z-y|\qquad\text{for all }z\in\supp\nu\cap B(y,\tfrac1i),
+\end{equation}
+because otherwise there would be a limit $v\in T_y$ of unit vectors with $|P_{T^\perp}v|\ge\frac12$. For fixed $T$ and $i$ let $E$ be the set of all $y\in\supp\nu$ with \eqref{eq:cone}. Two points of $E$ with distance at most $\frac1i$ satisfy the cone condition \eqref{eq:cone} with respect to each other. So the intersection of $E$ with a ball of diameter $\frac1i$ is contained in the graph of a Lipschitz function from $T$ to $T^\perp$. If $T$ runs through a countable dense set of subspaces, we see that $\{y\in\supp\nu:m(y)=m\}$ is covered by countably many $m$-dimensional Lipschitz graphs $\Gamma$. Now $\Gamma$ is bi-Lipschitz equivalent to $\R^m$, and for a locally finite measure $\lambda$ on $\R^m$ we have $\liminf_{\rho\to0}\rho^{-m}\lambda(B(w,\rho))>0$ for $\lambda$-almost every $w$, because the Lebesgue measure has a finite derivative with respect to $\lambda$ at $\lambda$-almost every point \cite[Theorem~2.12]{Mat95}. We apply this to the image of $\nu|_\Gamma$.
+\end{proof}
+
+\begin{lemma}[planes]\label{lem:planes}
+Let $k=s$, so that $s$ is an integer, and let $m(y)=s$ for $\nu$-almost every $y$. Then $\nu=c\,\cH^s|_V$ with a constant $c>0$.
+\end{lemma}
+
+\begin{proof}
+Let $y\in\supp\nu$, and let $v$ be the limit of unit vectors $\frac{y_n-y}{|y_n-y|}$ as above. For every $\rho>0$
+\[
+0=\nabla I_\rho(y_n)-\nabla I_\rho(y)=D^2I_\rho(y)(y_n-y)+O_\rho(|y_n-y|^2),
+\]
+so $D^2I_\rho(y)v=0$. Hence $D^2I_\rho(y)$ vanishes on $T_y$. If $m(y)=s$, then $T_y=V$, and \eqref{eq:trace} gives $\rho\,\partial_\rho J_\rho(y)=s\,J_\rho(y)$ for all $\rho>0$. So $J_\rho(y)$ is a multiple of $\rho^s$, and by Lemma~\ref{lem:large} $J_\rho(y)=G\rho^s$. This holds for $\nu$-almost all $y$, hence by continuity for all $y\in\supp\nu$ and all $\rho>0$.
+
+It follows that $\nu(B(y,\rho))\le G\rho^s$ for $y\in\supp\nu$, so $\nu$ is absolutely continuous with respect to $\cH^s|_V$, $\nu=f\,\cH^s|_V$. At almost every point $y$ of $F=\{f>0\}$ we have $\rho^{-s}J_\rho(y)\to f(y)\int_V\ph(|w|)\,d\cH^s(w)$ as $\rho\to0$. So $f$ is almost everywhere on $F$ equal to the constant $c=G/\int_V\ph(|w|)\,d\cH^s(w)$. For $y\in\supp\nu$ and $\rho>0$ we get
+\[
+c\int_F\ph\Bigl(\frac{|z-y|}\rho\Bigr)d\cH^s(z)=G\rho^s=c\int_V\ph\Bigl(\frac{|z-y|}\rho\Bigr)d\cH^s(z).
+\]
+Hence $\cH^s(V\cap B(y,\rho)\setminus F)=0$ for every $\rho$, and $\nu=c\,\cH^s|_V$.
+\end{proof}
+
+\section{The limit is a plane}\label{s:plane}
+
+\begin{proposition}\label{prop:plane}
+Let $\nu$ be the measure in \eqref{eq:limit}. Then $s$ is an integer, and $\nu=c_0\,\cH^s|_V$, where $V$ is an $s$-dimensional linear subspace and $c_0=\bigl(\int_{\R^s}\ph(|w|)\,dw\bigr)^{-1}$. In particular $\alpha_j\to A_\nu(0,1)=0$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:limit} $\nu$ has the properties (P1) and (P2), and we use the notation of Section~\ref{s:sym}.
+
+\emph{Step 1: $k\le s$.} By Lemma~\ref{lem:avg}(c) $A_\nu(0,2\rho)\ge c\,\rho^{-s}|\rho\,\partial_\rho J_\rho(0)-s\,J_\rho(0)|$. If $k>s$, then by Lemma~\ref{lem:large} the right side is $c\,\rho^{k-s}\bigl((k-s)G+o(1)\bigr)$ as $\rho\to\infty$. This contradicts the second part of Lemma~\ref{lem:limit}(b).
+
+\emph{Step 2: $m(y)\ge s$ for $\nu$-almost every $y$.} By \eqref{eq:thetadiff} and Lemma~\ref{lem:limit}(c), for $\nu$-almost every $y$ there is $C_y$ with
+\[
+\rho^{-s}\nu(B(y,\rho))\le\theta_\nu(y,\rho)\le\theta_\nu(y,1)+C\int_\rho^1A_\nu(y,2\tau)\,\frac{d\tau}\tau\le C_y\Bigl(1+\log\frac1\rho\Bigr)^4\qquad(0<\rho\le1).
+\]
+By Lemma~\ref{lem:small}, for $\nu$-almost every $y$ the left side is at least $c_y\,\rho^{m(y)-s}$ for small $\rho$, with $c_y>0$. So $m(y)\ge s$.
+
+\emph{Step 3.} Since $m(y)\le k$, we get $m(y)=k=s$ for $\nu$-almost every $y$. So $s$ is an integer, and by Lemma~\ref{lem:planes} $\nu=c\,\cH^s|_V$. As $0\in V$ and $\theta_\nu(0,1)=1$, we have $c=c_0$. The integral of $k\in\cA$ over $V$ is $\int_{S\cap V}\int_0^\infty k(\varrho\omega)\varrho^{s-1}\,d\varrho\,d\cH^{s-1}(\omega)=0$. So $A_\nu(0,1)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:local}} for $s\notin\Z$]
+If the theorem were false, then $s$ would be an integer by Proposition~\ref{prop:plane}.
+\end{proof}
+
+\section{Integer \texorpdfstring{$s$}{s}: the deviation from the plane}\label{s:integer}
+
+In this section $s$ is an integer, $1\le s<d$. We continue the proof of Theorem~\ref{thm:local} by contradiction and keep the notation of Section~\ref{ss:seq0}. By Proposition~\ref{prop:plane}
+\begin{equation}\label{eq:seq1}
+\nu_j\to c_0\,\cH^s|_V\ \text{ vaguely},\qquad\alpha_j=A_{\nu_j}(0,1)>0,\qquad\alpha_j\to0,
+\end{equation}
+with an $s$-dimensional linear subspace $V$. We shall show that $\alpha_j^{-1}A_{\nu_j}(0,1)\to0$ for a subsequence, although this quotient is $1$ by definition.
+
+\subsection{Bounds for the averages}\label{ss:sequence}
+For integers $i,m\ge0$ let $\fa_j^{i,m}(y)=\sum_{l=-m}^{i+4}A_{\nu_j}(y,2^l)$. By the Cauchy--Schwarz inequality and \eqref{eq:pointwise}
+\[
+\fa_j^{i,m}(y)^2\le C(1+i+m)\sum_{l=-m}^{i+4}\int_{2^l}^{2^{l+1}}A_{\nu_j}(y,\tau)^2\,\frac{d\tau}\tau .
+\]
+By \eqref{eq:seq1} $\nu_j(B(0,2^{i+1}))/\nu_j(B(0,2^i))\to2^s$ as $j\to\infty$. So \eqref{eq:at0} and \eqref{eq:onballs} give
+\begin{gather}
+\fa_j^{i,m}(0)^2+\frac1{\nu_j(B(0,2^i))}\int_{B(0,2^i)}(\fa_j^{i,m})^2\,d\nu_j\le C\,2^i(1+i+m)^6\,\alpha_j^2\qquad(i,m\ge0,\ j\ge j(i)),\label{eq:seq2}\\
+\int_{2^{-i}}^{2^i}\Bigl[|R_\rho\nu_j(0)|^2+\int_{B(0,2^i)}|R_\rho\nu_j|^2\,d\nu_j\Bigr]\frac{d\rho}\rho=o(\alpha_j^2)\qquad(j\to\infty)\quad\text{for every }i\ge0.\label{eq:seq3}
+\end{gather}
+In \eqref{eq:seq2} the constant does not depend on $i$, $m$ and $j$. In this section $C(i)$ denotes constants that may depend on $i$ in addition; no constant depends on $j$. Many statements hold only for all sufficiently large $j$; we then write $j\ge j(i)$ or $j\ge j(\eta)$ if the bound for $j$ depends on $i$ or on $\eta$.
+
+\subsection{Translation invariance}\label{ss:translation}
+Let $\psi\in C_c^{N+1}(\R^d)$ and $y\in\R^d$. The function $k_y(z)=(z-y)\cdot\nabla\psi(z)+s\,\psi(z)$ satisfies
+\[
+k_y(y+\varrho\omega)\varrho^{s-1}=\partial_\varrho\bigl[\varrho^s\psi(y+\varrho\omega)\bigr],
+\]
+so it has radial cancellation about $y$, and $k_0-k_y=y\cdot\nabla\psi$. Let $\supp\psi\subset B(0,2^i)$ and $y\in B(0,2^i)$. Then $k_0$ and $k_y$ have their supports in $B(0,2^{i+1})$ and in $B(y,2^{i+1})$, and Lemma~\ref{lem:avg}(b) gives
+\begin{equation}\label{eq:trans}
+\Bigl|y\cdot\int\nabla\psi\,d\nu_j\Bigr|\le C(i)\,\|\psi\|_{C^{N+1}}\bigl(A_{\nu_j}(y,2^{i+1})+A_{\nu_j}(0,2^{i+1})\bigr)\qquad(y\in B(0,2^i)).
+\end{equation}
+This holds, with the same constant, for every measure in place of $\nu_j$.
+
+\subsection{Heights}\label{ss:heights}
+Let $V^\perp$ be the orthogonal complement of $V$, let $P$ and $P^\perp$ be the orthogonal projections onto $V$ and $V^\perp$, and let $e_1,\dots,e_{d-s}$ be an orthonormal basis of $V^\perp$. Choose $\chi\in C_c^\infty(\R^d)$ with $\supp\chi\subset B(0,1)$ and $c_0\int_V\chi\,d\cH^s=1$, and put
+\[
+\psi_a(z)=(z\cdot e_a)\,\chi(z),\qquad T_{a,j}=\int\nabla\psi_a\,d\nu_j\qquad(1\le a\le d-s).
+\]
+On $V$ we have $\nabla\psi_a=\chi e_a$, so $T_{a,j}\to e_a$ as $j\to\infty$. Let $V_j$ be the orthogonal complement of the span of $T_{1,j},\dots,T_{d-s,j}$. For large $j$ this is an $s$-dimensional subspace, $V_j\to V$, and $\dist(y,V_j)\le2\sum_a|y\cdot T_{a,j}|$ for all $y$. By \eqref{eq:trans}
+\[
+\dist(y,V_j)\le C(i)\bigl(A_{\nu_j}(y,2^{i+1})+A_{\nu_j}(0,2^{i+1})\bigr)\qquad(y\in B(0,2^i)).
+\]
+The set $\cA$ and the conditions \eqref{eq:seq1}--\eqref{eq:seq3} are invariant under rotations about $0$, if $V$ is rotated as well. Let $O_j$ be rotations with $O_jV_j=V$ and $O_j\to\mathrm{Id}$. We replace $\nu_j$ by its image under $O_j$. The new measures satisfy \eqref{eq:seq1}--\eqref{eq:seq3} with the same $V$. So we may assume that $V_j=V$ for all large $j$. Let
+\[
+h_j(y)=\alpha_j^{-1}P^\perp y .
+\]
+Then by \eqref{eq:seq2} for every $i\ge0$ and $j\ge j(i)$
+\begin{equation}\label{eq:height}
+\int_{B(0,2^i)}|h_j|^2\,d\nu_j\le C(i),\qquad\nu_j\bigl(\{y\in B(0,2^i):|P^\perp y|\ge\kappa\}\bigr)\le C(i)\,\kappa^{-2}\alpha_j^2\quad(\kappa>0).
+\end{equation}
+
+We need a more precise bound at large scales. The measures $\nu_j'(E)=2^{-is}\nu_j(2^iE)$ also converge vaguely to $c_0\,\cH^s|_V$, and $A_{\nu_j'}(y,2)=A_{\nu_j}(2^iy,2^{i+1})$. The same construction for $\nu'_j$, with the same functions $\psi_a$, gives $s$-dimensional subspaces $V_j^{(i)}$ with $V_j^{(i)}\to V$ as $j\to\infty$ and
+\[
+\dist(y,V_j^{(i)})\le C\,2^i\bigl(A_{\nu_j}(y,2^{i+1})+A_{\nu_j}(0,2^{i+1})\bigr)\qquad(y\in B(0,2^i),\ j\ge j(i)),
+\]
+where $C$ is the constant from \eqref{eq:trans} with $i=0$; it does \emph{not} depend on $i$. By \eqref{eq:seq2}
+\begin{equation}\label{eq:heightbig}
+\frac1{\nu_j(B(0,2^i))}\int_{B(0,2^i)}\dist(y,V_j^{(i)})^2\,d\nu_j(y)\le C(1+i)^6\,2^{3i}\alpha_j^2\qquad(i\ge0,\ j\ge j(i)).
+\end{equation}
+
+\subsection{The deviation}\label{ss:deviation}
+Fix $\zeta\in C_c^\infty([0,2))$ with $0\le\zeta\le1$ and $\zeta=1$ on $[0,1]$. For a function $q$ on $V$ let $\tilde q(z)=q(Pz)\,\zeta(|P^\perp z|)$; we also write $q^\sim$ for $\tilde q$. Fix $q_1\in C_c^\infty(V)$ with $\supp q_1\subset B(0,1)$ and $\int_Vq_1\,d\cH^s=1$, and let $c_j=\int\tilde q_1\,d\nu_j$. Then $c_j\to c_0$. For $q\in C_c(\R^d)$ let
+\[
+\dev_j(q)=\int q\,d\nu_j-c_j\int_Vq\,d\cH^s .
+\]
+So $\dev_j(\tilde q_1)=0$. In the rest of this section integrals over $V$ are taken with respect to $\cH^s$, and we often omit $d\cH^s$.
+
+\begin{lemma}\label{lem:dev}
+For every $i\ge0$ and $j\ge j(i)$ we have $|\dev_j(q)|\le C(i)\,\|q\|_{C^{N+1}}\,\alpha_j$ for all $q\in C_c^{N+1}(\R^d)$ with $\supp q\subset B(0,2^i)$.
+\end{lemma}
+
+\begin{proof}
+Let $\bar q$ be the restriction of $q$ to $V$. The functions $q$ and $(\bar q)^\sim$ agree on $V$. Their difference is at most $C\|q\|_{C^1}|P^\perp z|$ in modulus, and it vanishes outside $B(0,2^i+2)$. By \eqref{eq:height} and the Cauchy--Schwarz inequality $|\dev_j(q-(\bar q)^\sim)|\le C\|q\|_{C^1}\int_{B(0,2^i+2)}\alpha_j|h_j|\,d\nu_j\le C(i)\|q\|_{C^1}\alpha_j$. So it suffices to consider $(\bar q)^\sim$.
+
+Let $v_1,\dots,v_s$ be an orthonormal basis of $V$. We write
+\begin{equation}\label{eq:divform}
+\bar q=\Bigl(\int_V\bar q\Bigr)q_1+\sum_{l=1}^s\partial_{v_l}\psi_l,\qquad\|\psi_l\|_{C^{N+1}}\le C(i)\,\|q\|_{C^{N+1}},
+\end{equation}
+where the functions $\psi_l\in C_c^{N+1}(V)$ have their supports in the cube $\{|w\cdot v_l|\le2^i,\ 1\le l\le s\}$. Such functions are obtained by integration in one variable after the other: if $f$ has support in the cube and $\int_Vf=0$, and if $\omega\in C_c^\infty((-1,1))$ with $\int\omega=1$, one takes away from $f$ the product of $\omega(w_1)$ and $\int f\,dw_1$, integrates the difference in $w_1$, and goes on with $\int f\,dw_1$ as a function of $w_2,\dots,w_s$. Let $e\ge1$ be an integer with $2^e\ge\sqrt s$. Then the cube is contained in $B(0,2^{i+e})$, and $\supp\tilde\psi_l\subset B(0,2^{i+e+1})$.
+
+Since $\dev_j(\tilde q_1)=0$ and $\int_V\partial_{v_l}\psi_l=0$, we have $\dev_j((\bar q)^\sim)=\sum_l\int(\partial_{v_l}\psi_l)^\sim\,d\nu_j=\sum_lv_l\cdot T_l$ with $T_l=\int\nabla\tilde\psi_l\,d\nu_j$. We fix $l$ and write $T=T_l$. By \eqref{eq:trans} with $i+e+1$ in place of $i$, for $y\in B(0,1)$
+\[
+|Py\cdot T|\le|y\cdot T|+|P^\perp y||T|\le C(i)\,\|q\|_{C^{N+1}}\bigl(A_{\nu_j}(y,2^{i+e+2})+A_{\nu_j}(0,2^{i+e+2})+\alpha_j|h_j(y)|\bigr),
+\]
+because $|T|\le C(i)\|\psi_l\|_{C^1}$. We square, integrate over $B(0,1)$ with respect to $\nu_j$, and use \eqref{eq:seq2} with $i+e$ in place of $i$, and \eqref{eq:height}:
+\[
+\int_{B(0,1)}|Py\cdot T|^2\,d\nu_j(y)\le C(i)\,\|q\|_{C^{N+1}}^2\,\alpha_j^2 .
+\]
+As $j\to\infty$, the matrices $\int_{B(0,1)}Py\otimes Py\,d\nu_j(y)$ converge to $c_0\int_{V\cap B(0,1)}w\otimes w$, which is a positive multiple of the identity on $V$. Hence $|v_l\cdot T|\le|PT|\le C(i)\|q\|_{C^{N+1}}\alpha_j$.
+\end{proof}
+
+Lemma~\ref{lem:dev} loses one derivative: the functions in $\cA$ are only bounded in $C^N$. The next lemma repairs this.
+
+\begin{lemma}\label{lem:noloss}
+There are $C$ and $j_0$, and for every $\eta\in(0,\frac14]$ there is $j(\eta)$, such that the following holds for all $q\in C_c^N(\R^d)$ with $\supp q\subset B(0,4)$.
+\begin{enumerate}
+\item[(a)] If $\|q\|_{C^N}\le1$, then $|\dev_j(q)|\le C\alpha_j$ for $j\ge j_0$.
+\item[(b)] If $|\partial^\gamma q|\le\eta^{N-|\gamma|}$ for $|\gamma|\le N$, then $|\dev_j(q)|\le C\eta^{N-2}\alpha_j$ for $j\ge j(\eta)$. Here $C$ does not depend on $\eta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\beta$, $\beta_\tau$ and $[m,\beta_\tau]_y$ be as in Lemma~\ref{lem:avg}(d), and
+\[
+\Theta_j=\sup\bigl\{|\dev_j([m,\beta]_0)|:\ \|m\|_{C^N(S)}\le1\bigr\} .
+\]
+Since $\nu_j(B(0,1))$ is bounded, $\Theta_j\le C$.
+
+\emph{Step 1: re-centring at $0$.} Let $q\in C_c^N(\R^d)$ with $\supp q\subset B(0,8)$, and let $m_q(\omega)=\int_0^\infty q(\varrho\omega)\varrho^{s-1}\,d\varrho$. Then $\|m_q\|_{C^N(S)}\le C\|q\|_{C^N}$, and $q-[m_q,\beta]_0$ has radial cancellation about $0$. So its integral over $V$ is $0$, and by Lemma~\ref{lem:avg}(b) and \eqref{eq:seq2} its integral with respect to $\nu_j$ is at most $C\|q\|_{C^N}A_{\nu_j}(0,8)\le C\|q\|_{C^N}\alpha_j$. Hence
+\begin{equation}\label{eq:recentre}
+|\dev_j(q)|\le C\,\|q\|_{C^N}\,(\alpha_j+\Theta_j).
+\end{equation}
+
+\emph{Step 2: small bumps.} Let $q$ be as in (b). Let $p_1,\dots,p_n$ be a maximal subset of $V\cap B(0,5)$ with mutual distances at least $\eta$; so $n\le C\eta^{-s}$. If $|z|\le4$ and $|P^\perp z|\le\frac\eta2$, then $|z-p_b|<\frac32\eta$ for some $b$. So there are $\zeta_b\in C_c^\infty(\R^d)$ with $\supp\zeta_b\subset B(p_b,2\eta)$, $|\partial^\gamma\zeta_b|\le C_\gamma\eta^{-|\gamma|}$, $0\le\sum_b\zeta_b\le1$, and $\sum_b\zeta_b=1$ on this set. Let $r_b=q\,\zeta_b$. The function $q-\sum_br_b$ is at most $\eta^N$, it vanishes if $|P^\perp z|\le\frac\eta2$, in particular on $V$, and its support is contained in $B(0,4)$. So by \eqref{eq:height}
+\begin{equation}\label{eq:rest}
+\Bigl|\dev_j\Bigl(q-\sum_br_b\Bigr)\Bigr|\le C\eta^{N-2}\alpha_j^2 .
+\end{equation}
+
+Let $m\ge2$ be the integer with $2^{-m}\le\eta<2^{1-m}$, and $\fc_j(y)=\alpha_j^{-1}\fa_j^{3,m}(y)+|h_j(y)|$. By \eqref{eq:seq2} and \eqref{eq:height} $\int_{B(0,8)}\fc_j^2\,d\nu_j\le C(1+\log\frac1\eta)^6$. The balls $B(p_b,\frac\eta4)$ are disjoint, and for $j\ge j(\eta)$ each of them has $\nu_j$-measure at least $c\,\eta^s$. We choose $y_b\in\supp\nu_j\cap B(p_b,\frac\eta4)$ such that $\fc_j(y_b)^2$ is at most the mean of $\fc_j^2$ over this ball. By the Cauchy--Schwarz inequality
+\begin{equation}\label{eq:sumc}
+\sum_b\eta^s\fc_j(y_b)\le(n\eta^s)^{1/2}\Bigl(\sum_b\eta^s\fc_j(y_b)^2\Bigr)^{1/2}\le C\Bigl(\int_{B(0,8)}\fc_j^2\,d\nu_j\Bigr)^{1/2}\le C\Bigl(1+\log\frac1\eta\Bigr)^3 .
+\end{equation}
+
+\emph{Step 3: moving one bump to the scale $1$.} Fix $b$, let $y=y_b$, and let $m_b(\omega)=\int_0^\infty r_b(y+\varrho\omega)\varrho^{s-1}\,d\varrho$. We have $\supp r_b\subset B(y,3\eta)$ and $|\partial^\gamma r_b|\le C\eta^{N-|\gamma|}$ for $|\gamma|\le N$. A derivative with respect to $\omega$ gives a factor $\varrho\le3\eta$, so $\|m_b\|_{C^N(S)}\le C\eta^{N+s}$. We write
+\[
+r_b=\bigl(r_b-[m_b,\beta_{3\eta}]_y\bigr)+\bigl([m_b,\beta_{3\eta}]_y-[m_b,\beta_1]_y\bigr)+[m_b,\beta_1]_y .
+\]
+The first difference has radial cancellation about $y$, support in $B(y,3\eta)$, and after dilation by $3\eta$ its $C^N$ norm is at most $C\eta^N$. For the second one we use \eqref{eq:betadiff}. Together with Lemma~\ref{lem:avg}(b) this gives
+\[
+\Bigl|\int r_b\,d\nu_j-\int[m_b,\beta_1]_y\,d\nu_j\Bigr|\le C\eta^{N+s}\Bigl(A_{\nu_j}(y,3\eta)+\int_{3\eta}^1A_{\nu_j}(y,\sigma)\,\frac{d\sigma}\sigma\Bigr)\le C\eta^{N+s}\,\fa_j^{3,m}(y)\le C\eta^{N+s}\alpha_j\,\fc_j(y).
+\]
+The functions $r_b$ and $[m_b,\beta_1]_y$ have the same integral on every ray from $y$ with respect to $\varrho^{s-1}\,d\varrho$, hence the same integral over the affine plane $y+V=V+P^\perp y$. If we replace this plane by $V$, then the integrals change by at most $C|P^\perp y|\,\eta^{N-1}\eta^s$ and $C|P^\perp y|\,\eta^{N+s}$, respectively, because the gradients are at most $C\eta^{N-1}$ and $C\eta^{N+s}$. As $|P^\perp y|=\alpha_j|h_j(y)|\le\alpha_j\fc_j(y)$, we obtain
+\[
+|\dev_j(r_b)-\dev_j([m_b,\beta_1]_{y_b})|\le C\,\eta^{N-1+s}\,\alpha_j\,\fc_j(y_b).
+\]
+We sum over $b$ and use \eqref{eq:sumc}, \eqref{eq:rest} and $\eta(1+\log\frac1\eta)^3\le C$. With $q'=\sum_b[m_b,\beta_1]_{y_b}$ this gives $|\dev_j(q)|\le|\dev_j(q')|+C\eta^{N-2}\alpha_j$ for $j\ge j(\eta)$. Now $\supp q'\subset B(0,8)$ and
+\[
+\|q'\|_{C^N}\le C\sum_b\|m_b\|_{C^N(S)}\le C\,n\,\eta^{N+s}\le C\eta^N .
+\]
+This is the decisive point: $C$ does not depend on $\eta$. By \eqref{eq:recentre} for $q'$
+\begin{equation}\label{eq:bumpbound}
+|\dev_j(q)|\le C\eta^{N-2}\alpha_j+C\eta^N\Theta_j\qquad(j\ge j(\eta)).
+\end{equation}
+The numbers $j(\eta)$ do not depend on $q$, because the points $p_b$ and $y_b$ do not.
+
+\emph{Step 4: $\Theta_j\le C\alpha_j$ for large $j$.} Let $\kappa\in C_c^\infty(B(0,1))$ with $\int\kappa=1$ and $\int u^\gamma\kappa(u)\,du=0$ for $1\le|\gamma|\le N-1$, and $\kappa_\eta=\eta^{-d}\kappa(\frac\cdot\eta)$. Let $q=[m,\beta]_0$ with $\|m\|_{C^N(S)}\le1$. Then $\|q\|_{C^N}\le C$, and by Taylor's formula $|\partial^\gamma(q-q*\kappa_\eta)|\le C\eta^{N-|\gamma|}$ for $|\gamma|\le N$, while $\|q*\kappa_\eta\|_{C^{N+1}}\le C\eta^{-1}$. By Lemma~\ref{lem:dev} for $q*\kappa_\eta$ and \eqref{eq:bumpbound} for $q-q*\kappa_\eta$
+\[
+|\dev_j(q)|\le C(\eta)\,\alpha_j+C\eta^{N-2}\alpha_j+C\eta^N\Theta_j\qquad(j\ge j(\eta)).
+\]
+We take the supremum over $m$ and fix $\eta$ so small that $C\eta^N\le\frac12$. Since $\Theta_j<\infty$, this gives $\Theta_j\le C\alpha_j$ for $j\ge j_0$. Now \eqref{eq:recentre} implies (a), and \eqref{eq:bumpbound} implies (b).
+\end{proof}
+
+\subsection{The limits of the normalized deviations}\label{ss:limits}
+Let $\lambda_j$ be the image of the measure $\zeta(|P^\perp z|)\,d\nu_j(z)$ under $P$, and let $F_j$ be the signed measure on $V$ with
+\[
+\int_Vq\,d\lambda_j=\int\tilde q\,d\nu_j=c_j\int_Vq+\alpha_jF_j(q)\qquad(q\in C_c(V)),
+\]
+that is, $F_j(q)=\alpha_j^{-1}\dev_j(\tilde q)$. So $F_j(q_1)=0$. By Lemma~\ref{lem:dev} the $F_j$ are bounded, uniformly in $j\ge j(i)$, on bounded subsets of $C_c^{N+1}(V\cap B(0,2^i))$, for every $i$. As the embedding of $C^{N+2}$ in $C^{N+1}$ is compact for functions with supports in a fixed ball, we can pass to a subsequence such that $F_j\to F$ for a distribution $F$ on $V$, uniformly on bounded subsets of $C_c^{N+2}(V\cap B(0,2^i))$ for every $i$. By \eqref{eq:height} we may also assume that the $V^\perp$-valued measures $P_*\bigl(\zeta(|P^\perp\cdot|)\,h_j\nu_j\bigr)$ converge vaguely to a measure on $V$. By the Cauchy--Schwarz inequality this limit is of the form $c_0h\,\cH^s|_V$ with $h\in L^2_{\mathrm{loc}}(V;V^\perp)$.
+
+Let $w\in C_c^\infty((0,\infty))$, $w\ge0$, $w\ne0$, and
+\[
+\ph_w(u)=\int_0^\infty w(\rho)\,\rho^{-s-1}\,\ph\Bigl(\frac u\rho\Bigr)\frac{d\rho}\rho,\qquad R^w\nu_j(y)=\int_0^\infty w(\rho)R_\rho\nu_j(y)\,\frac{d\rho}\rho=\int(y-z)\,\ph_w(|y-z|)\,d\nu_j(z).
+\]
+The function $\ph_w$ is non-negative, has bounded support and is constant near $0$, so $\ph_w(|u|)$ is a smooth function of $|u|^2$. By \eqref{eq:seq3} and the Cauchy--Schwarz inequality
+\begin{equation}\label{eq:Rw}
+\int_{B(0,2^i)}|R^w\nu_j|^2\,d\nu_j=o(\alpha_j^2)\quad(i\ge0),\qquad R^w\nu_j(0)=o(\alpha_j)\qquad(j\to\infty).
+\end{equation}
+
+\begin{lemma}\label{lem:F}
+$F=0$.
+\end{lemma}
+
+\begin{proof}
+Let $\Psi\in C_c^\infty(V;V)$ and $\tilde\Psi(y)=\Psi(Py)\,\zeta(|P^\perp y|)$. By \eqref{eq:Rw} and antisymmetry
+\begin{equation}\label{eq:anti}
+o(\alpha_j)=\int\tilde\Psi\cdot R^w\nu_j\,d\nu_j=\frac12\iint\bigl(\tilde\Psi(y)-\tilde\Psi(z)\bigr)\cdot(y-z)\,\ph_w(|y-z|)\,d\nu_j(y)\,d\nu_j(z).
+\end{equation}
+The integrand is bounded and vanishes outside a bounded set. The pairs with $|P^\perp y|>1$ or $|P^\perp z|>1$ contribute $O(\alpha_j^2)$ by \eqref{eq:height}. For the other pairs the integrand is $(\Psi(Py)-\Psi(Pz))\cdot P(y-z)\,\ph_w(|y-z|)$, because $\Psi$ has values in $V$. Since $\ph_w(|u|)$ is a smooth function of $|u|^2$ and $|y-z|^2=|P(y-z)|^2+|P^\perp(y-z)|^2$, it differs from $\cG(Py,Pz)$,
+\[
+\cG(u,v)=(\Psi(u)-\Psi(v))\cdot(u-v)\,\ph_w(|u-v|)\qquad(u,v\in V),
+\]
+by at most $C|P^\perp(y-z)|^2$. By \eqref{eq:height} the integral of this error is $O(\alpha_j^2)$. So $\iint_{V\times V}\cG\,d\lambda_j\,d\lambda_j=o(\alpha_j)$. The function $\cG$ is symmetric and belongs to $C_c^\infty(V\times V)$, and $\iint_{V\times V}\cG=2\int_V\Psi(u)\cdot\int_V(u-v)\,\ph_w(|u-v|)\,dv\,du=0$. We insert $\lambda_j=c_j\cH^s|_V+\alpha_jF_j$. As $(F_j\otimes F_j)(\cG)=O(1)$, we get $2c_j\alpha_jF_j(\cG_1)+O(\alpha_j^2)=o(\alpha_j)$ with $\cG_1(u)=\int_V\cG(u,v)\,dv$. Hence $F(\cG_1)=0$.
+
+Let $\Phi_w(u)=\int_{|u|}^\infty v\,\ph_w(v)\,dv$, $u\in V$. Then $\nabla\Phi_w(u)=-u\,\ph_w(|u|)$, and an integration by parts gives
+\[
+\cG_1(u)=-\int_V\Psi(v)\cdot(u-v)\,\ph_w(|u-v|)\,dv=\int_V\Phi_w(u-v)\dv\Psi(v)\,dv .
+\]
+Every $q\in C_c^\infty(V)$ with $\int_Vq=0$ is the divergence of some $\Psi\in C_c^\infty(V;V)$. So $F(\Phi_w*q)=0$ for all these $q$. If the support of $w$ shrinks to $0$, then $\Phi_w/\int_V\Phi_w$ is an approximate identity. Hence $F(q)=0$ whenever $\int_Vq=0$. So $F$ is a constant multiple of $\cH^s|_V$, and $F(q_1)=0$ shows that $F=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:h}
+The function $h$ is linear: $h(u)=Lu$ for a linear map $L\colon V\to V^\perp$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: $h$ is harmonic.} Let now $\Psi\in C_c^\infty(V;V^\perp)$. We use \eqref{eq:anti} again. Here $(\tilde\Psi(y)-\tilde\Psi(z))\cdot(y-z)=\alpha_j(\tilde\Psi(y)-\tilde\Psi(z))\cdot(h_j(y)-h_j(z))$, and we divide by $\alpha_j$. First we discard the pairs with $|P^\perp y|>1$ or $|P^\perp z|>1$. Where $|P^\perp y|>1$ we have $|h_j(y)|\le\alpha_j|h_j(y)|^2$, and if also $|P^\perp z|\le1$, then $|h_j(z)|\le|h_j(y)|$. So these pairs, which lie in a bounded set, contribute $O(\alpha_j)$ by \eqref{eq:height}. For the remaining pairs
+\[
+\bigl|\ph_w(|y-z|)-\ph_w(|Py-Pz|)\bigr|\le C\min\bigl(1,|P^\perp(y-z)|^2\bigr)\le C\alpha_j|h_j(y)-h_j(z)| ,
+\]
+so we may replace $\ph_w(|y-z|)$ by $\ph_w(|Py-Pz|)$; the error is at most $C\alpha_j\iint|h_j(y)-h_j(z)|^2=O(\alpha_j)$, where the integral is over a bounded set. Finally we may insert the factors $\zeta(|P^\perp y|)\zeta(|P^\perp z|)$ and drop the restriction to $|P^\perp y|,|P^\perp z|\le1$, again with an error $O(\alpha_j)$. By symmetry we obtain
+\[
+\iint\bigl(\Psi(Py)-\Psi(Pz)\bigr)\cdot h_j(y)\,\ph_w(|Py-Pz|)\,\zeta(|P^\perp y|)\,\zeta(|P^\perp z|)\,d\nu_j(y)\,d\nu_j(z)\to0 .
+\]
+The product of the measures $P_*(\zeta(|P^\perp\cdot|)h_j\nu_j)$ and $\lambda_j$ converges vaguely to $c_0h\,\cH^s|_V\otimes c_0\cH^s|_V$. So with $m_w=\int_V\ph_w(|u|)\,du$
+\[
+0=c_0^2\int_Vh\cdot\bigl(m_w\Psi-\ph_w(|\cdot|)*\Psi\bigr)=c_0^2\int_V\Psi\cdot\bigl(m_wh-\ph_w(|\cdot|)*h\bigr).
+\]
+Since $\Psi$ is arbitrary, $\ph_w(|\cdot|)*h=m_wh$ for all $w$. Hence $h$ is smooth after a change on a null set, and if the support of $w$ shrinks to $0$, Taylor's formula gives $\Delta h=0$ on $V$.
+
+\emph{Step 2: growth.} Let $i\ge1$. For $j\ge j(i)$ the subspace $V_j^{(i)}$ in \eqref{eq:heightbig} is the graph over $V$ of a linear map $\alpha_jL_{i,j}\colon V\to V^\perp$ with $\|\alpha_jL_{i,j}\|\le1$, and $\dist(y,V_j^{(i)})\ge\frac12|P^\perp y-\alpha_jL_{i,j}Py|$. So by \eqref{eq:heightbig}
+\[
+\frac1{\nu_j(B(0,2^i))}\int_{B(0,2^i)}|h_j-L_{i,j}P|^2\,d\nu_j\le C(1+i)^6\,2^{3i},
+\]
+where $C$ does not depend on $i$. By \eqref{eq:height} $\int_{B(0,2^i)}|L_{i,j}Py|^2\,d\nu_j(y)$ is bounded in $j$, hence $L_{i,j}$ is bounded in $j$, and we may assume that $L_{i,j}\to L_i$ as $j\to\infty$, for every $i$. By lower semicontinuity the mean value of $|h-L_i|^2$ over $V\cap B(0,2^i)$ is at most $C(1+i)^62^{3i}$. The function $h-L_i$ is harmonic, so on $V\cap B(0,2^{i-1})$
+\[
+|D^2h|=|D^2(h-L_i)|\le C\,2^{-2i}\,(1+i)^3\,2^{3i/2}=C(1+i)^3\,2^{-i/2} .
+\]
+As $i\to\infty$ we get $D^2h=0$, that is, $h(u)=a+Lu$ with $a\in V^\perp$ and a linear map $L$.
+
+\emph{Step 3: $a=0$.} By \eqref{eq:Rw} $\alpha_j\int h_j(z)\,\ph_w(|z|)\,d\nu_j(z)=-P^\perp R^w\nu_j(0)=o(\alpha_j)$. In the limit $0=c_0\int_V(a+Lu)\,\ph_w(|u|)\,du=c_0m_wa$.
+\end{proof}
+
+\subsection{End of the proof of Theorem \texorpdfstring{\ref{thm:local}}{1.4}}\label{ss:end}
+For every $j$ we choose $k_j\in\cA$ with $|\int k_j\,d\nu_j|\ge\frac12A_{\nu_j}(0,1)=\frac12\alpha_j$. After passing to a subsequence $k_j\to k$ in $C^{N-1}$, and $k$ has radial cancellation about $0$. As $V$ contains $0$, $\int_Vk_j\,d\cH^s=0$ and $\int k_j\,d\nu_j=\dev_j(k_j)$. Let $0<\eta\le\frac14$ and $k_j^\eta=k_j*\kappa_\eta$ with the function $\kappa$ from the proof of Lemma~\ref{lem:noloss}. By part (b) of this lemma, applied to a multiple of $k_j-k_j^\eta$, $|\dev_j(k_j-k_j^\eta)|\le C\eta^{N-2}\alpha_j$ for $j\ge j(\eta)$.
+
+Fix $\eta$. Then $k_j^\eta\to k^\eta=k*\kappa_\eta$ in $C^{N+3}$ as $j\to\infty$. For $|P^\perp z|\le1$ we have $k_j^\eta(z)=k_j^\eta(Pz)+(P^\perp z\cdot\nabla)k_j^\eta(Pz)+O_\eta(|P^\perp z|^2)$. With \eqref{eq:height} this gives
+\[
+\alpha_j^{-1}\dev_j(k_j^\eta)=F_j\bigl(k_j^\eta|_V\bigr)+\int\bigl(h_j(z)\cdot\nabla\bigr)k_j^\eta(Pz)\,\zeta(|P^\perp z|)\,d\nu_j(z)+O_\eta(\alpha_j).
+\]
+As $j\to\infty$, the first term tends to $F(k^\eta|_V)=0$ by Lemma~\ref{lem:F}, and by Lemma~\ref{lem:h} the second one tends to $c_0\int_V(Lw\cdot\nabla)k^\eta(w)\,dw$. Hence
+\[
+\frac12\le\limsup_{j\to\infty}\alpha_j^{-1}\Bigl|\int k_j\,d\nu_j\Bigr|\le C\eta^{N-2}+c_0\Bigl|\int_V(Lw\cdot\nabla)k^\eta(w)\,dw\Bigr| .
+\]
+Let $\eta\to0$. The first term on the right tends to $0$, and the integral tends to $\int_V(Lw\cdot\nabla)k(w)\,dw$, because $k\in C^{N-1}$. This last integral is $0$: for $\tau\in\R$ the set $\{w+\tau Lw:w\in V\}$ is an $s$-dimensional linear subspace, and $w\mapsto w+\tau Lw$ is a linear parametrization of it. So the radial cancellation of $k$ about $0$ implies $\int_Vk(w+\tau Lw)\,dw=0$ for all $\tau$, and we can differentiate at $\tau=0$. Altogether we get $\frac12\le0$, a contradiction. This proves Theorem~\ref{thm:local} for integers $s$. \qed
+
+\section{Forms at one scale}\label{s:onescale}
+
+Sections~\ref{s:onescale} and~\ref{s:twoscales} contain the proof of Theorem~\ref{thm:second} for $1<s<d$; so $d\ge2$. They follow \cite[Sections~8 and~9]{SFR}. There the averages with cancellation were bounded by $\int|R^s_\delta\nu|^2\,d\nu$, for the positive pairs $(s,d)$ only; here they are bounded by the square function of $A_\nu$, for all $1<s<d$, and all scales are treated in the same way. Throughout $\nu$ is a finite measure with growth $\Lambda$, and
+\begin{equation}\label{eq:cE}
+\cE=\int\int_0^\infty A_\nu(x,t)^2\,\frac{dt}t\,d\nu(x) .
+\end{equation}
+We may assume that $\cE<\infty$. In these sections the constants $C$ depend only on $d$, $s$ and $N$.
+
+\subsection{Averages over shells}
+Let $\sigma_1$ be the normalized surface measure on $S$, and let $(Y_{lm})_{1\le m\le D_l}$ be an orthonormal basis of the real spherical harmonics of degree $l$ in $L^2(\sigma_1)$. Let $P_l$ be the zonal polynomial of degree $l$ with $P_l(1)=1$ (Gegenbauer polynomial; $P_l(\cos\theta)=\cos l\theta$ for $d=2$). Then
+\begin{equation}\label{eq:addition}
+\sum_mY_{lm}(\omega)Y_{lm}(\omega')=D_lP_l(\omega\cdot\omega'),\qquad|P_l|\le1\text{ on }[-1,1],\qquad D_l\le C(1+l)^{d-2}
+\end{equation}
+\cite[Chapter~IV]{SW71}. Let $A_1\ge4$ be a constant that depends only on $d$ and $s$; it is fixed in the proof of Proposition~\ref{prop:onescale}. For a complex-valued function $\xi\in C_c^{N+1}((-A_1,A_1))$ and $t>0$ let
+\begin{equation}\label{eq:D}
+D^{\xi,lm}_t(x)=\int|x-y|^{-s}\,\xi'\Bigl(\log\frac{|x-y|}t\Bigr)Y_{lm}\Bigl(\frac{y-x}{|y-x|}\Bigr)d\nu(y).
+\end{equation}
+
+\begin{lemma}\label{lem:shells}
+Let $\vartheta\in[1,2)$, $l\ge0$, $t_i=2^{-i}\vartheta$, and let $\xi_i\in C_c^{N+1}((-A_1,A_1))$ for $i\in\Z$. Then
+\[
+\sum_{i\in\Z}\sum_m\int\bigl|D^{\xi_i,lm}_{t_i}\bigr|^2\,d\nu\le C(1+l)^{4N+2d}\,\sup_i\|\xi_i\|_{C^{N+1}}^2\ \cE .
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume that the $\xi_i$ are real. Let $\sum_ma_m^2=1$ and $Y=\sum_ma_mY_{lm}$. By \eqref{eq:addition} $Y(\omega)=D_l\int Y(\omega')P_l(\omega\cdot\omega')\,d\sigma_1(\omega')$, and by Markov's inequality the derivatives of $P_l$ up to the order $N$ are at most $C(1+l)^{2N}$ on $[-1,1]$. So $\|Y\|_{C^N(S)}\le C(1+l)^{2N+d}$. The function $k(u)=|u|^{-s}\xi_i'(\log|u|)\,Y(\frac u{|u|})$ has its support in the shell $e^{-A_1}\le|u|\le e^{A_1}$, and it has radial cancellation about $0$, because $\int_0^\infty\varrho^{-s}\xi_i'(\log\varrho)\varrho^{s-1}\,d\varrho=\int_\R\xi_i'=0$. Hence by Lemma~\ref{lem:avg}(b), with $b=e^{A_1}t$,
+\[
+\Bigl|\sum_ma_mD_t^{\xi_i,lm}(x)\Bigr|=\Bigl|\frac1{t^s}\int k\Bigl(\frac{y-x}t\Bigr)d\nu(y)\Bigr|\le C(1+l)^{2N+d}\,\|\xi_i\|_{C^{N+1}}\,A_\nu(x,e^{A_1}t).
+\]
+The supremum over $(a_m)$ is $(\sum_m|D_t^{\xi_i,lm}(x)|^2)^{1/2}$. By the second part of Lemma~\ref{lem:avg}(b) $\sum_iA_\nu(x,e^{A_1}t_i)^2\le C\int_0^\infty A_\nu(x,t)^2\,\frac{dt}t$. Integrate over $x$.
+\end{proof}
+
+\subsection{Vector fields on the space of triangles}
+For three points $x,y,z\in\R^d$ let
+\[
+p=|x-y|,\quad q=|x-z|,\quad r=|y-z|,\qquad P=p^2,\quad Q=q^2,\quad R=r^2 .
+\]
+A \emph{form} is a function $F$ of the triangle $x,y,z$, that is, of $(P,Q,R)$; symmetry in $y$ and $z$ is not required. If it is written as a function of $(p,q,\gamma)$, then $\gamma=\cos\theta_x$, where $\theta_x$ is the angle at $x$; $\theta_y$ and $\theta_z$ are the angles at $y$ and $z$.
+
+For every vertex we consider the vector field that dilates one of the two sides at this vertex and keeps the other side and the angle fixed. At the vertices $x,y,z$ these are $X=p\,\partial_p$ in the coordinates $(p,q,\theta_x)$, $Y=p\,\partial_p$ in $(p,r,\theta_y)$ and $Z=q\,\partial_q$ in $(q,r,\theta_z)$. In the variables $(P,Q,R)$
+\[
+X=2P\partial_P+(P-Q+R)\partial_R,\quad Y=2P\partial_P+(P+Q-R)\partial_Q,\quad Z=2Q\partial_Q+(P+Q-R)\partial_P .
+\]
+Let $\ED=2(P\partial_P+Q\partial_Q+R\partial_R)$ be the generator of the dilations of the triangle. Then $\ED-X$, $\ED-Y$, $\ED-Z$ are the fields that dilate the other side at the vertex. Put $E_s=\frac12\ED+s$ and
+\begin{align*}
+H_x&=X-\tfrac12\ED=P\partial_P-Q\partial_Q+(P-Q)\partial_R,\\
+H_y&=Y-\tfrac12\ED=P\partial_P-R\partial_R+(P-R)\partial_Q,\\
+H_z&=Z-\tfrac12\ED=Q\partial_Q-R\partial_R+(Q-R)\partial_P .
+\end{align*}
+These linear fields commute with $\ED$ and have divergence $0$, and one computes
+\begin{equation}\label{eq:brackets}
+[H_x,H_y]=H_y-H_x,\qquad[H_x,H_z]=-H_x-H_z,\qquad[H_y,H_z]=H_y-H_z .
+\end{equation}
+They annihilate $16\area^2=2PQ+2QR+2RP-P^2-Q^2-R^2$. (The triangles up to similarity form the hyperbolic plane, and $H_x,H_y,H_z$ generate the translations along the three sides of an ideal triangle.) For every smooth function $G$
+\begin{equation}\label{eq:double}
+(E_s^2-H_x^2)G=(X+s)(\ED-X+s)G=(pq)^{-s}\,\partial_{\log p}\,\partial_{\log q}\bigl[(pq)^sG\bigr],
+\end{equation}
+where the derivatives are taken for fixed $\theta_x$. The same holds at $y$ with the sides $p,r$ and the angle $\theta_y$, and at $z$ with $q,r$ and $\theta_z$. These are the forms with cancellation in both sides at one vertex.
+
+\begin{lemma}\label{lem:identity}
+Let $u,v$ be elements of an associative algebra with unit such that $uv-vu=u-v$, and let $\lambda$ commute with $u$ and $v$. Then
+\begin{equation}\label{eq:identity}
+(u^2+\lambda)\bigl((v-2)^2+\lambda\bigr)-(v^2+\lambda)\bigl((u-2)^2+\lambda\bigr)=(4\lambda+1)(u-v).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+From $uv=vu+u-v$ we get $uvu=vu^2+u^2-vu$, $u^2v=vu^2+2u^2-uv-vu$ and $v^2u=uv^2+2v^2-uv-vu$. Hence
+\[
+[u^2,v^2]=u(uv+vu-2v^2)+(uv+vu-2v^2)u=u^2v+2uvu+vu^2-2uv^2-2v^2u=4u^2(v-1)-4v^2(u-1)+u-v,
+\]
+where in the second step $[u,v^2]=(u-v)v+v(u-v)=uv+vu-2v^2$ was used and in the last step $vu^2$ and $uv^2$ were expressed by $u^2v$ and $v^2u$. The left side of \eqref{eq:identity} is $[u^2,v^2]-4u^2(v-1)+4v^2(u-1)+4\lambda(u-v)$.
+\end{proof}
+
+\begin{proposition}\label{prop:ideal}
+There are polynomials $\mathcal D_v^{(w)}$ and $\mathcal D_v$, $v,w\in\{x,y,z\}$, with real coefficients in the non-commuting operators $H_x,H_y,H_z,E_s$ such that for all smooth functions $G$ of $(P,Q,R)$
+\[
+(1-4E_s^2)H_wG=\sum_{v}(E_s^2-H_v^2)\,\mathcal D_v^{(w)}G,\qquad E_s^2(1-4E_s^2)G=\sum_v(E_s^2-H_v^2)\,\mathcal D_vG .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\lambda=-E_s^2$; it commutes with $H_x,H_y,H_z$. Let $\cJ$ be the set of the operators $\sum_v(H_v^2+\lambda)A_v$, where the $A_v$ are polynomials in $H_x,H_y,H_z,E_s$. This is a right ideal: $\cJ A\subset\cJ$. By \eqref{eq:brackets} the relation of Lemma~\ref{lem:identity} holds for $(u,v)=(-H_x,-H_y)$, $(H_x,-H_z)$ and $(H_y,H_z)$. So $(4\lambda+1)(H_y-H_x)$, $(4\lambda+1)(H_x+H_z)$ and $(4\lambda+1)(H_y-H_z)$ belong to $\cJ$. As $2H_x=(H_x+H_z)+(H_y-H_z)-(H_y-H_x)$, also $(4\lambda+1)H_x\in\cJ$, and then $(4\lambda+1)H_y,(4\lambda+1)H_z\in\cJ$. Finally
+\[
+\lambda(4\lambda+1)=(H_x^2+\lambda)(4\lambda+1)-(4\lambda+1)H_x\cdot H_x\in\cJ .\qedhere
+\]
+\end{proof}
+
+\subsection{Decomposition}
+In the coordinates $\varrho=\log\sqrt{pq}$, $t=\log\frac pq$, $\gamma=\cos\theta_x$ we have $\area=\frac12e^{2\varrho}(1-\gamma^2)^{1/2}$ and
+\begin{gather}
+dm_s:=\area^{s-3}\,dP\,dQ\,dR=c_s\,e^{2s\varrho}(1-\gamma^2)^{\frac{s-3}2}\,d\varrho\,dt\,d\gamma,\qquad\ED=\partial_\varrho,\qquad H_x=\partial_t,\notag\\
+H_y=(1-e^t\gamma)\,\partial_t+\tfrac12e^t\gamma\,\partial_\varrho+e^t(1-\gamma^2)\,\partial_\gamma,\label{eq:coord}
+\end{gather}
+and $H_z$ arises from $H_y$ by the substitution $t\mapsto-t$. For an open interval $I\Subset(0,\infty)$ let $\cC(I)$ be the set of all $F=F(p,q,\gamma)$ in $C_c^\infty(I\times I\times[-1,1])$, that is, smooth up to $\gamma=\pm1$. By \eqref{eq:coord} all these fields map $\cC(I)$ into itself. For $F\in\cC(I)$ let
+\begin{equation}\label{eq:moments}
+I_0(F)=\int F\,dm_s,\qquad I_1(F)=\int F\log(\area)\,dm_s .
+\end{equation}
+The measure $m_s$ and the area do not change if the vertices of the triangle are permuted. For $s>1$ the integrals converge.
+
+\begin{lemma}\label{lem:decomp}
+Let $s>1$ and let $I$ be given. There is an interval $I'\Subset(0,\infty)$ such that every $F\in\cC(I)$ with $I_0(F)=I_1(F)=0$ can be written as $F=E_s^2F_1+H_xF_2+H_yF_3$ with $F_1,F_2,F_3\in\cC(I')$, whose $C^k$ norms are at most $C\|F\|_{C^{k'}}$, $k'=k'(k)$, $C=C(k,I)$.
+\end{lemma}
+
+\begin{proof}
+We write $F=e^{-2s\varrho}F^\sharp(\varrho,t,\gamma)$. Then $E_sF=e^{-2s\varrho}\,\frac12\partial_\varrho F^\sharp$. So $e^{-2s\varrho}\Psi$, where $\Psi$ has compact support, is of the form $E_s^2F_1$, $F_1$ of compact support, if and only if $\int\Psi\,d\varrho=\int\varrho\Psi\,d\varrho=0$ for all $(t,\gamma)$. We write $\equiv$ for equality up to terms $E_s^2F_1+H_xF_2+H_yF_3$ of the required kind. Let $d\sigma_s=(1-\gamma^2)^{(s-3)/2}\,dt\,d\gamma$.
+
+(1) \emph{Let $M(t,\gamma)$ be smooth on $\R\times[-1,1]$ with compact support and $\iint M\,d\sigma_s=0$. There is a smooth function $k_1(t,\gamma)$ with compact support such that $e^{-2s\varrho}M\eta\equiv-e^{-2s\varrho}k_1\eta'$ for all $\eta=\eta(\varrho)\in C_c^\infty(\R)$, and $\iint k_1\,d\sigma_s=\frac14\iint M\log(1-\gamma^2)\,d\sigma_s$.} Let $\bar M(\gamma)=\int M\,dt$ and let $\chi=\chi(t)\in C_c^\infty(\R)$ with $\int\chi=1$. Then $M-\chi\bar M=\partial_tn$, where $n$ has compact support, and $e^{-2s\varrho}(M-\chi\bar M)\eta=H_x(e^{-2s\varrho}n\eta)$. Since $\int\bar M(1-\gamma^2)^{(s-3)/2}\,d\gamma=0$, the function
+\[
+k(\gamma)=(1-\gamma^2)^{-\frac{s-1}2}\int_{-1}^\gamma\bar M(\gamma')(1-\gamma'^2)^{\frac{s-3}2}\,d\gamma'=-(1-\gamma^2)^{-\frac{s-1}2}\int_\gamma^1\bar M(\gamma')(1-\gamma'^2)^{\frac{s-3}2}\,d\gamma'
+\]
+is smooth on $[-1,1]$: near $-1$ substitute $\gamma'=-1+(1+\gamma)\xi$, $0<\xi<1$, in the first formula; here $s>1$ is used. By \eqref{eq:coord}
+\[
+e^{-2s\varrho}\eta\chi k\,\bigl[(\gamma-e^{-t})H_x+e^{-t}H_y\bigr]=e^{-2s\varrho}\eta\chi k\,\bigl[(1-\gamma^2)\partial_\gamma+\tfrac\gamma2\partial_\varrho\bigr].
+\]
+The fields $H_x$ and $H_y$ have divergence $0$ with respect to $m_s$, because they have divergence $0$ in the variables $P,Q,R$ and annihilate the area. So the divergence of the field on the left with respect to $m_s$ is $H_xF_2+H_yF_3$ with $F_2=e^{-2s\varrho}\eta\chi k(\gamma-e^{-t})$ and $F_3=e^{-2s\varrho}\eta\chi ke^{-t}$. The divergence of the field on the right is
+\[
+e^{-2s\varrho}\eta\chi\,(1-\gamma^2)^{-\frac{s-3}2}\,\partial_\gamma\bigl[(1-\gamma^2)^{\frac{s-1}2}k\bigr]+e^{-2s\varrho}\,\tfrac\gamma2\chi k\,\eta'=e^{-2s\varrho}\bigl(\eta\chi\bar M+\tfrac\gamma2\chi k\,\eta'\bigr).
+\]
+So the claim holds with $k_1=\frac\gamma2k(\gamma)\chi(t)$. Integration by parts gives
+\[
+\int\bar M\log(1-\gamma^2)(1-\gamma^2)^{\frac{s-3}2}\,d\gamma=\int\log(1-\gamma^2)\,\partial_\gamma\bigl[(1-\gamma^2)^{\frac{s-1}2}k\bigr]d\gamma=2\int\gamma k\,(1-\gamma^2)^{\frac{s-3}2}\,d\gamma=4\iint k_1\,d\sigma_s .
+\]
+
+(2) Let $M=\int F^\sharp\,d\varrho$, $M_1=\int\varrho F^\sharp\,d\varrho$, and let $\eta_0,\eta_1\in C_c^\infty(\R)$ with $\int\eta_0=1$, $\int\varrho\eta_0=0$, $\int\eta_1=0$, $\int\varrho\eta_1=1$. Then $F\equiv e^{-2s\varrho}(M\eta_0+M_1\eta_1)$. As $\log\area=2\varrho+\frac12\log(1-\gamma^2)-\log2$, the hypotheses say that $\iint M\,d\sigma_s=0$ and $2\iint M_1\,d\sigma_s+\frac12\iint M\log(1-\gamma^2)\,d\sigma_s=0$. By (1) $e^{-2s\varrho}M\eta_0\equiv-e^{-2s\varrho}k_1\eta_0'$, and the moments of $-\eta_0'$ of the orders $0$ and $1$ are those of $\eta_1$. So $F\equiv e^{-2s\varrho}(k_1+M_1)\eta_1$, and $\iint(k_1+M_1)\,d\sigma_s=0$. By (1) again $F\equiv-e^{-2s\varrho}k_1^*\eta_1'$ with a function $k_1^*(t,\gamma)$, and since $\int\eta_1'=0$ and $\int\varrho\eta_1'=-\int\eta_1=0$, we get $F\equiv0$. The statements on supports and norms are clear from the construction.
+\end{proof}
+
+\begin{proposition}\label{prop:decomp}
+Let $s>1$, let $F\in\cC(I)$ with $I_0(F)=I_1(F)=0$, and let $I'$ be as in Lemma~\textup{\ref{lem:decomp}}. There are $G_x,G_y,G_z\in\cC(I')$ with $\|G_v\|_{C^k}\le C\|F\|_{C^{k'}}$ such that for all triangles $T$
+\begin{equation}\label{eq:decomp}
+F(T)=\int_\R\tfrac12\,e^{-|\eta|+2s\eta}\,\wh G(e^\eta T)\,d\eta,\qquad\wh G=\sum_{v\in\{x,y,z\}}(E_s^2-H_v^2)\,G_v ,
+\end{equation}
+where $e^\eta T$ is the triangle with the sides $e^\eta p,e^\eta q,e^\eta r$.
+\end{proposition}
+
+\begin{proof}
+In the notation of the last proof $1-4E_s^2$ acts on $F^\sharp$ as $1-\partial_\varrho^2$, whose inverse is the convolution with $\frac12e^{-|\varrho|}$. So $\mathcal AF(T)=\int\frac12e^{-|\eta|+2s\eta}F(e^\eta T)\,d\eta$ satisfies $\mathcal A(1-4E_s^2)F=F$. By Lemma~\ref{lem:decomp} and Proposition~\ref{prop:ideal}
+\[
+F=\mathcal A(1-4E_s^2)\bigl(E_s^2F_1+H_xF_2+H_yF_3\bigr)=\mathcal A\sum_v(E_s^2-H_v^2)\bigl(\mathcal D_vF_1+\mathcal D_v^{(x)}F_2+\mathcal D_v^{(y)}F_3\bigr).\qedhere
+\]
+\end{proof}
+
+\subsection{The estimate}
+For a form $F$ and $t>0$ we write $F(T/t)$ for the value of $F$ at the triangle with the sides $\frac pt,\frac qt,\frac rt$. We often use the following trivial bound, which is clear by growth: \emph{if $|G|\le1$, and if $G(T/t)=0$ unless two sides of $T$ with a common vertex are at most $at$ and $bt$, respectively, then}
+\begin{equation}\label{eq:trivial}
+\iiint t^{-2s}|G(T/t)|\,d\nu^3\le a^sb^s\Lambda^2\nu(\R^d).
+\end{equation}
+
+\begin{proposition}\label{prop:onescale}
+Let $s>1$ and $I=(2^{-6},2^3)$. There are $k_0$ and $C$ such that for all $\vartheta\in[1,2)$, $t_j=2^{-j}\vartheta$, and all $F_j\in\cC(I)$, $j\in\Z$, with $\|F_j\|_{C^{k_0}}\le1$ and $I_0(F_j)=I_1(F_j)=0$
+\[
+\sum_{j\in\Z}\Bigl|\iiint t_j^{-2s}\,F_j(T/t_j)\,d\nu^3\Bigr|\le C\,\cE .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $I'\subset(\frac1{A_2},A_2)$ be the interval that belongs to $I$ in Lemma~\ref{lem:decomp}, $A_2\ge4$. We fix an integer $A_1>\log A_2+2$.
+
+\emph{Reduction.} We insert \eqref{eq:decomp} for $F_j$, with $\wh G_j$ in place of $\wh G$. With $t=t_je^{-\eta}$ we have $t_j^{-2s}e^{2s\eta}\wh G_j(e^\eta T/t_j)=t^{-2s}\wh G_j(T/t)$. For fixed $\eta$ the numbers $t_je^{-\eta}$ form again a geometric progression with ratio $2$, and $\int e^{-|\eta|}\,d\eta<\infty$. So it suffices to show for each vertex $v$ and all $G_j\in\cC(I')$ with $\|G_j\|_{C^{k_1}}\le1$, for arbitrary $\vartheta$ and with $C$ independent of $\vartheta$,
+\begin{equation}\label{eq:vertex}
+\sum_{j\in\Z}\Bigl|\iiint t_j^{-2s}\,\bigl[(E_s^2-H_v^2)G_j\bigr](T/t_j)\,d\nu^3\Bigr|\le C\,\cE .
+\end{equation}
+
+\emph{The vertex $y$.} The sides at $y$ are $p$ and $r$; let $\gamma_y=\cos\theta_y$. On the support of $G_j$ we have $p,q\in I'$ and $0\le r\le2A_2$, and $q^2=p^2+r^2-2pr\gamma_y$, $q\cos\theta_x=p-r\gamma_y$. So $G_j$ is a smooth function of $(p,r,\gamma_y)$ with bounded derivatives; $r$ may be arbitrarily small. Let $\chi_0\in C_c^\infty((\frac12,2))$, $\chi_0\ge0$, with $\sum_{i\in\Z}\chi_0(2^i\varrho)=1$ for $\varrho>0$. Then $G_j=\sum_{i\ge-i_0}G_j\,\chi_0(2^ir)$ for $r>0$, and by \eqref{eq:double} at the vertex $y$
+\begin{gather*}
+(E_s^2-H_y^2)\bigl[G_j\chi_0(2^ir)\bigr]=2^{-is}(pr)^{-s}\,\bigl[\partial_a\partial_bg_{ij}\bigr](\log p,\log(2^ir),\gamma_y),\\
+g_{ij}(a,b,\gamma_y)=e^{s(a+b)}\chi_0(e^b)\,G_j\big|_{p=e^a,\,r=2^{-i}e^b}.
+\end{gather*}
+The functions $g_{ij}$ are bounded in $C^{k_1}$, and their supports are contained in $[-\log A_2,\log A_2]\times[-\log2,\log2]\times[-1,1]$. We expand $g_{ij}=\sum_lg_{ijl}(a,b)P_l(\gamma_y)$. As $\omega'\mapsto g_{ij}(a,b,\omega\cdot\omega')$ is a smooth function on the sphere, $\|g_{ijl}\|_{C^{k_2}}\le C(1+l)^{-k_3}$, where $k_2$ and $k_3$ are as large as we like if $k_1$ is large. Let $\psi\in C_c^\infty((-A_1,A_1))$ with $\psi=1$ on $[-\log A_2,\log A_2]$, and $e_\alpha(a)=e^{\pi i\alpha a/A_1}$. A double Fourier series on $(-A_1,A_1)^2$ gives
+\[
+g_{ijl}(a,b)=\sum_{\alpha,\beta\in\Z}c_{\alpha\beta}^{ijl}\,(\psi e_\alpha)(a)\,(\psi e_\beta)(b),\qquad|c_{\alpha\beta}^{ijl}|\le C(1+l)^{-k_3}(1+|\alpha|+|\beta|)^{-k_2}.
+\]
+Since $t_j^{-2s}(\frac p{t_j})^{-s}(\frac r{t_j})^{-s}=(pr)^{-s}$, the $i$-th part of the integral in \eqref{eq:vertex} is, by \eqref{eq:addition},
+\[
+2^{-is}\sum_{l,\alpha,\beta}c_{\alpha\beta}^{ijl}\,D_l^{-1}\sum_m\int D^{\psi e_\alpha,lm}_{t_j}\,D^{\psi e_\beta,lm}_{2^{-i}t_j}\,d\nu .
+\]
+\emph{Both} factors are averages with cancellation. We use the Cauchy--Schwarz inequality for the sum over $j$ and $m$ and the integral, and Lemma~\ref{lem:shells}. As $\|\psi e_\alpha\|_{C^{N+1}}\le C(1+|\alpha|)^{N+1}$, for fixed $i,l,\alpha,\beta$ the sum over $j$ is at most $C2^{-is}(1+l)^{4N+2d-k_3}(1+|\alpha|+|\beta|)^{2N+2-k_2}\,\cE$. If $k_2$ and $k_3$ are large, this can be summed over $i\ge-i_0$, $l$, $\alpha$ and $\beta$. The interchange of the sums and the integral is justified, for fixed $j$, by \eqref{eq:trivial} with $a=A_2$ and $b=2^{1-i}$, because the form $(E_s^2-H_y^2)[G_j\chi_0(2^ir)]$ is bounded by a constant that does not depend on $i$. (The set $\{r=0\}$ is a null set for $\nu^3$, since $\nu$ has no atoms by growth.)
+
+The vertex $z$ is treated in the same way with $q$ in place of $p$. At the vertex $x$ both sides $p,q$ lie in $I'$; no partition is needed, and the rest of the argument is the same.
+\end{proof}
+
+\section{Two scales, and the proof of Theorem \texorpdfstring{\ref{thm:second}}{1.2} for \texorpdfstring{$s>1$}{s>1}}\label{s:twoscales}
+
+We keep the assumptions and the notation of Section~\ref{s:onescale}. Let $t_j=2^{-j}$, $j\in\Z$. For odd $n$ and $\varkappa,\varkappa'\in C_c^{k_4}((\frac12,2))$ let
+\[
+W^{(n)}_{jk}[\varkappa,\varkappa']=\iiint(pq)^{-s}\,\varkappa\Bigl(\frac p{t_j}\Bigr)\varkappa'\Bigl(\frac q{t_k}\Bigr)P_n(\cos\theta_x)\,d\nu^3 .
+\]
+
+\begin{proposition}\label{prop:twoscales}
+There are $k_4$, $\mathsf A$ and $C$ such that for all odd $n$, all integers $m\ge0$ and all $\varkappa_j,\varkappa_j'$, $j\in\Z$, with $C^{k_4}$ norms at most $1$
+\[
+\sum_{j\in\Z}\bigl|W^{(n)}_{j,j+m}[\varkappa_j,\varkappa'_j]\bigr|\le C\,n^{\mathsf A}\,(1+m)^2\,2^{-m}\,\cE .
+\]
+\end{proposition}
+
+\begin{proof}
+By approximation we may assume that $\varkappa_j,\varkappa'_j$ are smooth. Let $m\le4$. Then $W^{(n)}_{j,j+m}$ is the integral of $t_j^{-2s}F_j(\frac p{t_j},\frac q{t_j},\gamma)$ with $F_j=(pq)^{-s}\varkappa_j(p)\varkappa_j'(2^mq)P_n(\gamma)$. This function is odd in $\gamma$, while $m_s$ and the area are even in $\gamma$. So $I_0(F_j)=I_1(F_j)=0$. By Markov's inequality $\|F_j\|_{C^{k_0}}\le Cn^{2k_0}$, and Proposition~\ref{prop:onescale} applies.
+
+Let $m\ge5$ and $k=j+m$. We omit the index $j$ of $\varkappa$ and $\varkappa'$.
+
+\emph{Step 1: antisymmetry gives the factor $2^{-m}$.} Let $F_0(x;y,z)=(pq)^{-s}\varkappa(\frac p{t_j})\varkappa'(\frac q{t_k})P_n(\cos\theta_x)$ and $F'(x;y,z)=\frac12[F_0(x;y,z)+F_0(z;y,x)]$. Exchanging the names of $x$ and $z$ we see that $W^{(n)}_{jk}[\varkappa,\varkappa']=\iiint F'\,d\nu^3$. Now $\cos\theta_z=\frac{q-p\gamma}r$ with $\gamma=\cos\theta_x$, and $P_n$ is odd. So
+\[
+F'=\tfrac12\,q^{-s}\varkappa'\Bigl(\frac q{t_k}\Bigr)\bigl[\Theta(p,0,\gamma)-\Theta(p,q,\gamma)\bigr],\quad\Theta(p,q,\gamma)=r^{-s}\varkappa\Bigl(\frac r{t_j}\Bigr)P_n\Bigl(\frac{p\gamma-q}r\Bigr),\quad r=(p^2-2pq\gamma+q^2)^{1/2}.
+\]
+On the support $q\le\frac1{16}t_j$ and $p\in(\frac14t_j,4t_j)$, so $\Theta$ is smooth there. By Taylor's formula in $q$
+\begin{equation}\label{eq:G}
+F'=2^{-m}(pq)^{-s}\,G\Bigl(\log\frac p{t_j},\log\frac q{t_k},\gamma\Bigr),\qquad\|G\|_{C^{k'}}\le C(k')\,n^{2k'+2},
+\end{equation}
+where $G$ is supported in $[-\log4,\log4]\times[-\log2,\log2]\times[-1,1]$ and the bounds are uniform in $m$ and $j$. Moreover
+\begin{equation}\label{eq:three}
+\int F'\,dm_s=\int F'\log q\,dm_s=\int F'\log(\area)\,dm_s=0 .
+\end{equation}
+Indeed, $m_s$, $q=|x-z|$ and the area do not change if $x$ and $z$ are exchanged, so each integral is equal to the one with $F_0$ in place of $F'$; and $F_0$ is odd in $\gamma$, while the other factors are even.
+
+\emph{Step 2: moments.} We expand $G=\sum_lG_l(a,b)P_l(\gamma)$; as before $\|G_l\|_{C^{k'}}\le Cn^{\mathsf A}(1+l)^{-k''}$ with $k''$ as large as we need. Let $\alpha_l=\int_{-1}^1P_l(\gamma)(1-\gamma^2)^{\frac{s-3}2}\,d\gamma$, $\alpha'_l=\frac12\int_{-1}^1P_l(\gamma)\log(1-\gamma^2)(1-\gamma^2)^{\frac{s-3}2}\,d\gamma$ and $\Omega_l=\iint G_l\,da\,db$. In the variables $a=\log\frac p{t_j}$, $b=\log\frac q{t_k}$ we have $dm_s=c_s(pq)^s(1-\gamma^2)^{(s-3)/2}\,da\,db\,d\gamma$, and $\log\area=\log p+\log q+\frac12\log(1-\gamma^2)-\log2$. So \eqref{eq:three} says
+\begin{equation}\label{eq:mom}
+\sum_l\alpha_l\Omega_l=0,\qquad\sum_l\alpha_l\iint b\,G_l\,da\,db=0,\qquad\sum_l\alpha_l\iint a\,G_l\,da\,db+\sum_l\alpha_l'\Omega_l=0 .
+\end{equation}
+
+\emph{Step 3: splitting.} Fix an even function $\beta\in C_c^\infty((-\frac12,\frac12))$ with $\int\beta=1$ and put $\beta_i(p)=\beta(\log\frac p{t_i})$. Then $\beta_i-\beta_{i+1}=\zeta_0'(\log\frac{\cdot}{t_i})$ with a fixed $\zeta_0\in C_c^\infty((-2,2))$. Let $h_l(b)=\int G_l(a,b)\,da-\Omega_l\beta(b)$ and $\tilde h_l(a)=\int G_l(a,b)\,db-\Omega_l\beta(a)$. Their integrals vanish, and
+\[
+G_l(a,b)=G_l^{cc}(a,b)+\beta(a)h_l(b)+\tilde h_l(a)\beta(b)+\Omega_l\,\beta(a)\beta(b),
+\]
+where the integrals of $G_l^{cc}$ in $a$ and in $b$ vanish. We call
+\[
+\iiint(pq)^{-s}\,\zeta'\Bigl(\log\frac p{t_i}\Bigr)\xi'\Bigl(\log\frac q{t_{i'}}\Bigr)P_l(\gamma)\,d\nu^3=D_l^{-1}\sum_{m'}\int D^{\zeta,lm'}_{t_i}\,D^{\xi,lm'}_{t_{i'}}\,d\nu\qquad(j\le i,i'\le k)
+\]
+an \emph{admissible term}. For fixed differences $i-j$ and $i'-j$ the sum of its absolute values over $j$ is at most $C(1+l)^{4N+2d}\sup\|\zeta\|_{C^{N+1}}\sup\|\xi\|_{C^{N+1}}\,\cE$ by Lemma~\ref{lem:shells}, also if $\zeta,\xi\in C_c^\infty((-2,2))$ depend on $j$. The four parts of $G_l$ are treated as follows; each time we multiply by $(pq)^{-s}P_l(\gamma)$ and, where indicated, sum over $l$.
+
+(1) $G_l^{cc}=\partial_a\partial_bg_l$ with $g_l$ of compact support. A double Fourier series of $g_l$, as in the proof of Proposition~\ref{prop:onescale}, gives admissible terms.
+
+(2) $\beta_j(p)h_l(\log\frac q{t_k})=\beta_k(p)h_l(\log\frac q{t_k})+\sum_{i=j}^{k-1}(\beta_i-\beta_{i+1})(p)\,h_l(\log\frac q{t_k})$. The terms of the sum are admissible. The first terms, summed over $l$, give the form $(pq)^{-s}\beta(\log p)\sum_lh_l(\log q)P_l(\gamma)$ at the single scale $t_k$. For it $I_0=c_s\sum_l\alpha_l\int\beta\int h_l=0$, and $I_1=c_s\sum_l\alpha_l\int b\,h_l(b)\,db=c_s\sum_l\alpha_l\iint b\,G_l=0$ by \eqref{eq:mom}; the other terms contain $\int h_l=0$ or $\int b\beta(b)\,db=0$. So Proposition~\ref{prop:onescale} applies.
+
+(3) $\tilde h_l(\log\frac p{t_j})\beta_k(q)=\tilde h_l(\log\frac p{t_j})\beta_j(q)-\sum_{i=j}^{k-1}\tilde h_l(\log\frac p{t_j})(\beta_i-\beta_{i+1})(q)$. The terms of the sum are admissible.
+
+(4) We have
+\[
+\beta_j(p)\beta_k(q)=\beta_j(p)\beta_j(q)-\sum_{i=j}^{k-1}\beta_i(p)(\beta_i-\beta_{i+1})(q)-\sum_{j\le i'<i<k}(\beta_{i'}-\beta_{i'+1})(p)\,(\beta_i-\beta_{i+1})(q).
+\]
+The terms of the double sum are admissible. Let $\Upsilon(\gamma)=\sum_l\Omega_lP_l(\gamma)$. This function is smooth, and by \eqref{eq:mom} $\int\Upsilon(\gamma)(1-\gamma^2)^{(s-3)/2}\,d\gamma=\sum_l\alpha_l\Omega_l=0$. The terms of the simple sum, summed over $l$, give at the single scale $t_i$ the forms
+\[
+-(pq)^{-s}\,\beta(\log p)\,\zeta_0'(\log q)\,\Upsilon(\gamma).
+\]
+For them $I_0=I_1=0$, because the integral of $\Upsilon$ above and $\int\zeta_0'$ vanish. Proposition~\ref{prop:onescale} applies.
+
+(5) From (3) and (4) there remains the form
+\[
+(pq)^{-s}\,\beta(\log q)\Bigl[\sum_l\tilde h_l(\log p)P_l(\gamma)+\beta(\log p)\Upsilon(\gamma)\Bigr]
+\]
+at the single scale $t_j$. For it $I_0=c_s\sum_l\alpha_l\Omega_l=0$ and $I_1=c_s\bigl[\sum_l\alpha_l\int a\,\tilde h_l(a)\,da+\sum_l\alpha_l'\Omega_l\bigr]=c_s\bigl[\sum_l\alpha_l\iint a\,G_l+\sum_l\alpha'_l\Omega_l\bigr]=0$ by \eqref{eq:mom}. Proposition~\ref{prop:onescale} applies.
+
+All norms are at most $Cn^{\mathsf A}$ with a suitable $\mathsf A$, the sums over $l$ converge, there are at most $C(1+m)^2$ sums over $j$, and \eqref{eq:G} gives the common factor $2^{-m}$.
+\end{proof}
+
+The second identity in \eqref{eq:three} is needed because the profiles $\varkappa_j,\varkappa'_j$ at different scales are not related to each other: the forms that remain in (2) and in (5) live at different scales, and each of them must satisfy $I_1=0$.
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:second}} for $s>1$]
+Let $\chi_0$ be as in the proof of Proposition~\ref{prop:onescale}, $t_j=2^{-j}$, and $\phi(v)=\sum_{j:\,t_j\ge\delta}\chi_0(v/t_j)$ for $v>0$. Then $0\le\phi\le1$, $\phi=0$ on $(0,\frac\delta2]$ and $\phi=1$ on $[2\delta,\infty)$. So for $|K(u)|\le|u|^{-s}$ by growth
+\begin{equation}\label{eq:smooth}
+\Bigl|\int_{|x-y|>\delta}K(x-y)\,d\nu(y)-\int\phi(|x-y|)K(x-y)\,d\nu(y)\Bigr|\le\int_{\frac\delta2<|x-y|<2\delta}|x-y|^{-s}\,d\nu(y)\le C\Lambda .
+\end{equation}
+Let $K\in\cK(s,M)$ and $\psi_{ni}(\varrho)=\int_S\varrho^sK(\varrho\omega)Y_{ni}(\omega)\,d\sigma_1(\omega)$. As $K$ is odd, $\varrho^sK(\varrho\omega)=\sum_{n\text{ odd}}\sum_i\psi_{ni}(\varrho)Y_{ni}(\omega)$. Applying the Laplace operator of the sphere $a$ times to $K$ we get $|(\varrho\,\partial_\varrho)^k\psi_{ni}|\le C(a)\,n^{-2a}$ for $k\le k_4$, if $M=k_4+2a$. Let
+\[
+T_{ni}(x)=\int\phi(p)\,p^{-s}\,\psi_{ni}(p)\,Y_{ni}\Bigl(\frac{y-x}p\Bigr)d\nu(y),\qquad p=|x-y| .
+\]
+As $K$ is odd, $\int\phi(p)K(x-y)\,d\nu(y)=-\sum_{n,i}T_{ni}(x)$. We add the non-negative integrals that belong to the other harmonics of degree $n$ with the same radial factor $\psi_{ni}$, and obtain by \eqref{eq:addition}
+\[
+\int|T_{ni}|^2\,d\nu\le D_n\iiint\phi(p)\phi(q)(pq)^{-s}\psi_{ni}(p)\psi_{ni}(q)P_n(\cos\theta_x)\,d\nu^3=D_n\sum_{t_j,t_k\ge\delta}W^{(n)}_{jk}[\varkappa_j,\varkappa_k],
+\]
+where $\varkappa_j(v)=\chi_0(v)\psi_{ni}(t_jv)$. The $C^{k_4}$ norms of these functions are at most $C(a)n^{-2a}$. We use Proposition~\ref{prop:twoscales} for the sum over $k=j+m$, for every $m\ge0$, with $\varkappa_j$ replaced by $0$ if $t_{j+m}<\delta$, and the symmetry of $W^{(n)}$. So the right side is at most $C(a)D_nn^{\mathsf A-4a}\,\cE$. Since $D_n\le Cn^{d-2}$, for $a=a(d,\mathsf A)$ large the expansion of $K$ converges uniformly on $\{|u|\ge\frac\delta2\}$, and $\sum_{n,i}\|T_{ni}\|_{L^2(\nu)}\le C\cE^{1/2}$. With \eqref{eq:smooth} this gives $\int|T_{K,\delta}\nu|^2\,d\nu\le C(\cE+\Lambda^2\nu(\R^d))$.
+\end{proof}
+
+\section{The case \texorpdfstring{$s\le1$}{s<=1}, and the proof of Corollary \texorpdfstring{\ref{cor:main}}{1.3}}\label{s:small}
+
+\subsection{One more variable}
+We now derive Theorem~\ref{thm:second} for $0<s\le1$, $s<d$, from the case $s>1$. Let $s'=s+1$ and $d'=d+1$; so $1<s'<d'$. The points of $\R^{d'}$ are written as $(x,h)$ with $x\in\R^d$ and $h\in\R$. Let $\nu$ be a finite measure on $\R^d$ with growth $\Lambda$, let $R>0$, and let
+\[
+\nu_R=\nu\times\one_{[-R,R]}(h)\,dh .
+\]
+This is a finite measure on $\R^{d'}$ with $\nu_R(\R^{d'})=2R\,\nu(\R^d)$, and
+\begin{equation}\label{eq:growthR}
+\nu_R(B((x,h),t))\le2\min(t,R)\,\nu(B(x,t))\le2\Lambda\,t^s\min(t,R) .
+\end{equation}
+So $\nu_R$ has growth $2\Lambda$ for the exponent $s'$. Let $A'$ denote the averages \eqref{eq:A} for the pair $(s',d')$ and the same $N$.
+
+\begin{lemma}\label{lem:product}
+We have
+\[
+\int\int_0^\infty A'_{\nu_R}(\xi,t)^2\,\frac{dt}t\,d\nu_R(\xi)\le8R\int\int_0^\infty A_\nu(x,t)^2\,\frac{dt}t\,d\nu(x)+12R\,\Lambda^2\,\nu(\R^d).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $|h|<R$. First let $t<R-|h|$. For an admissible function $k$ for $(s',d')$ let $\bar k(u)=\int_\R k(u,v)\,dv$, $u\in\R^d$. Its support is contained in the unit ball, $\|\bar k\|_{(N)}\le2$, and for every unit vector $\omega\in\R^d$, in polar coordinates $\varrho=r\cos\gamma$, $v=r\sin\gamma$ of the half plane $\{(\varrho\omega,v):\varrho>0\}$,
+\[
+\int_0^\infty\bar k(\varrho\omega)\,\varrho^{s-1}\,d\varrho=\int_{-\pi/2}^{\pi/2}(\cos\gamma)^{s-1}\int_0^\infty k\bigl(r(\cos\gamma\,\omega,\sin\gamma)\bigr)\,r^{s'-1}\,dr\,d\gamma=0 .
+\]
+So $\frac12\bar k$ is admissible for $(s,d)$. The ball $B((x,h),t)$ is contained in $\R^d\times[-R,R]$, hence
+\[
+\frac1{t^{s'}}\int k\Bigl(\frac{\eta-(x,h)}t\Bigr)d\nu_R(\eta)=\frac1{t^s}\int\bar k\Bigl(\frac{y-x}t\Bigr)d\nu(y),
+\]
+and therefore $A'_{\nu_R}((x,h),t)\le2A_\nu(x,t)$. If $t\ge R-|h|$, then $A'_{\nu_R}((x,h),t)\le\Lambda\min(2,\frac{2R}t)$ by \eqref{eq:growthR}, and
+\[
+\int_{-R}^R\int_{R-|h|}^\infty\min\Bigl(2,\frac{2R}t\Bigr)^2\frac{dt}t\,dh=\int_{-R}^R\Bigl(4\log\frac R{R-|h|}+2\Bigr)dh=12R .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:second}} for $s\le1$]
+Let $M$ be the number that belongs to $(s',d')$ and $N$, and let $K\in\cK(s,M)$ on $\R^d$. We fix an even function $g\in C_c^\infty((-1,1))$ with $\int g=1$ and define a kernel on $\R^{d'}\setminus\{0\}$ by
+\[
+K'(u,v)=K(u)\,\frac1{|u|}\,g\Bigl(\frac v{|u|}\Bigr)\quad(|v|<|u|),\qquad K'(u,v)=0\quad(|v|\ge|u|).
+\]
+It is odd and of class $C^M$, and since $|(u,v)|\le2|u|$ on its support, $c\,K'\in\cK(s',M)$ with a constant $c=c(d,s,M)>0$. By the case $s'>1$ of the theorem and Lemma~\ref{lem:product}
+\begin{equation}\label{eq:lifted}
+\int|T_{K',\delta}\nu_R|^2\,d\nu_R\le C\Bigl(\int\int_0^\infty A'^2_{\nu_R}\,\frac{dt}t\,d\nu_R+4\Lambda^2\nu_R(\R^{d'})\Bigr)\le CR\,\bigl(\cE+\Lambda^2\nu(\R^d)\bigr)
+\end{equation}
+with $\cE$ as in \eqref{eq:cE}. For $u\ne0$ the integral of $K'(u,v)$ over $\{v:|(u,v)|>\delta\}$ is $K(u)$ if $|u|>\delta$, it is $0$ if $|u|\le\delta/\sqrt2$, and it is at most $C|u|^{-s}$ in modulus in between. If $|x-y|<R-|h|$, then $K'(x-y,h-v)\ne0$ implies $|v|<R$. So for $|h|<R$ and $x\in\R^d$
+\begin{align*}
+|T_{K',\delta}\nu_R(x,h)-T_{K,\delta}\nu(x)|&\le C\int_{\frac\delta2<|x-y|\le\delta}\frac{d\nu(y)}{|x-y|^s}+C\int_{|x-y|\ge\max(R-|h|,\frac\delta2)}\frac{d\nu(y)}{|x-y|^s}\\
+&\le C\Lambda+C\,\nu(\R^d)\max\bigl(R-|h|,\tfrac\delta2\bigr)^{-s} .
+\end{align*}
+We square, integrate over $\nu$ and over $|h|<R$, and divide by $2R$. By \eqref{eq:lifted}
+\[
+\int|T_{K,\delta}\nu|^2\,d\nu\le C\bigl(\cE+\Lambda^2\nu(\R^d)\bigr)+C\,\nu(\R^d)^3\,\frac1R\int_0^R\max\bigl(\tau,\tfrac\delta2\bigr)^{-2s}\,d\tau .
+\]
+The constants do not depend on $R$, and the last term tends to $0$ as $R\to\infty$.
+\end{proof}
+
+\begin{remark}\label{rem:product}
+The same device derives the results of \cite{SFD} for $0<s\le1$ from those of \cite{SFR}. The pair $(s+1,d+1)$ is positive in the sense of \cite{SFR}, because $s+1\le2$. The integral in the last variable of the Riesz kernel of order $s+1$ on $\R^{d+1}$ is a multiple of the Riesz kernel $u|u|^{-s-1}$ on $\R^d$, and the function
+\[
+\ph_1(r)=-\frac1\pi\int_0^\infty\frac{\ph'(\sqrt{r^2+w^2})}{\sqrt{r^2+w^2}}\,dw
+\]
+satisfies $\int_\R\ph_1(\sqrt{u^2+v^2})\,dv=\ph(u)$ for $u\ge0$. It is smooth, non-negative, vanishes on $[2,\infty)$, and is bounded below on $[0,1)$ by a positive constant. So \cite[Theorem~1.5]{SFR}, applied to the measures $\nu_R$ and to a multiple of $\ph_1$ in place of $\ph$, bounds $\int|T_{K,\delta}\nu|^2\,d\nu$ for $0<s\le1$, up to a multiple of $\Lambda^2\nu(\R^d)$, by the same integral for the kernel $u|u|^{-s-1}$ and by $\int S_\nu^2\,d\nu$. In this proof there is no compactness, and neither the density of the Wolff energy nor the Menger curvature occurs. The error terms are estimated as in the proof above.
+\end{remark}
+
+\subsection{Growth, and the proof of Corollary \texorpdfstring{\ref{cor:main}}{1.3}}
+\begin{lemma}\label{lem:growth}
+Let $\mu$ be a measure without atoms such that $\cS_\mu$ is bounded on $L^2(\mu)$ with norm $\mathsf N$. Then $\mu$ has growth $C\,\mathsf N$, $C=C(d,s,\ph)$.
+\end{lemma}
+
+This is well known and essentially due to G.~David, see \cite[Lemma~2.4]{JNT18}; we give the proof from \cite[Lemma~2.2]{SFD}.
+
+\begin{proof}
+Let $a\ge12$ be a constant with $(a/4)^s\ge4$, let $B=B(x_0,\rho)$ be a ball with $\mu(B)>0$, and let $D=\mu(B)\rho^{-s}$. We cover $B$ by at most $C$ balls of radius $\frac\rho a$ with centres in $B$. For one of them, $B(y_0,\frac\rho a)$, the set $E=B\cap B(y_0,\frac\rho a)$ satisfies $\mu(E)\ge C^{-1}\mu(B)$. Let $E'=B\setminus B(y_0,\frac{4\rho}a)$. For $x\in E'$ and $y\in E$ we have $|y-y_0|\le\frac14|x-y_0|$, hence $(x-y)\cdot(x-y_0)\ge\frac34|x-y_0|^2$. If $2\rho<t<4\rho$, then $|x-y|<t$ and $\ph(\frac{|x-y|}t)=1$, so
+\[
+|R_t(\one_E\mu)(x)|\ge\tfrac34\,t^{-s-1}|x-y_0|\,\mu(E)\ge C^{-1}\rho^{-s}\mu(E)\qquad(x\in E').
+\]
+Therefore $\mathsf N^2\mu(E)\ge\int_{E'}|\cS_\mu\one_E|^2\,d\mu\ge C^{-1}\rho^{-2s}\mu(E)^2\mu(E')$, that is, $\mu(E')\le C_1(\mathsf N/D)^2\mu(B)$.
+
+Suppose that $D>(2C_1)^{1/2}\,\mathsf N$. Then the ball $B_1=B(y_0,\rho_1)$, $\rho_1=\frac{4\rho}a$, satisfies $\mu(B_1)\ge\frac12\mu(B)$ and $D_1=\mu(B_1)\rho_1^{-s}\ge\frac12(\frac a4)^sD\ge2D$. So we can repeat the argument with $B_1$ in place of $B$, and so on. We obtain balls $B_k$ with radii $\rho_k=(4/a)^k\rho$ and densities $D_k\ge2^kD$, such that the centre of $B_{k+1}$ lies in $B_k$ and $\mu(B_{k+1})\ge(1-C_1\mathsf N^2D_k^{-2})\mu(B_k)\ge(1-\frac12\,4^{-k})\mu(B_k)$. Since $\frac4a\le\frac13$, the centres converge to a point $x_\infty$, and $B_k\subset B(x_\infty,3\rho_k)$. So $\mu(\{x_\infty\})\ge\prod_{k\ge0}(1-\frac12\,4^{-k})\,\mu(B)>0$, a contradiction. Hence $D\le(2C_1)^{1/2}\,\mathsf N$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{cor:main}}]
+Let $M$ be the number in Theorem~\ref{thm:second} for $N=4$, and let $K\in\cK(s,M)$. By Lemma~\ref{lem:growth} $\mu$ has growth $C\,\mathsf N$. For a cube $Q$ let $\nu=\one_Q\mu$. This is a finite measure with growth $C\,\mathsf N$, and $\int S_\nu^2\,d\nu=\int_Q|\cS_\mu\one_Q|^2\,d\mu\le\mathsf N^2\mu(Q)$. By Theorems~\ref{thm:first} and~\ref{thm:second}
+\begin{equation}\label{eq:testing}
+\int_Q|T_{K,\delta}(\one_Q\mu)|^2\,d\mu\le C\,\mathsf N^2\mu(Q)\qquad\text{for all cubes $Q$ and all }\delta>0 .
+\end{equation}
+The kernel $K$ is odd and satisfies $|K(u)|\le|u|^{-s}$ and $|\nabla K(u)|\le C|u|^{-s-1}$. For such kernels and measures with growth, without a doubling condition, \eqref{eq:testing} implies by the $T1$ theorem of Nazarov, Treil and Volberg \cite{NTV97,NTV03} that the operators $f\mapsto T_{K,\delta}(f\mu)$ are bounded on $L^2(\mu)$ with norms at most $C\,\mathsf N$. In this form the theorem is stated in \cite[Theorem~4]{Tol05}. For \cite[Theorem~1.3]{Tol01}, which holds for all real growth exponents in $(0,d]$, the hypotheses are verified in \cite[Section~2.3]{SFD}; the condition $s\le1$ of that paper is not used there.
+
+Every kernel in (i) is a multiple of an element of $\cK(s,M)$, and the kernels in (ii) are special cases of those in (i). So (iii) implies (i) and (ii). As (ii) implies (iii) by \cite[Section~1.4]{JNT18}, (ii) implies (i).
+\end{proof}
+
+\section{Comparison with the energies: proof of Proposition \texorpdfstring{\ref{prop:compare}}{1.4}}\label{s:compare}
+
+This section is independent of Sections~\ref{s:zoom}--\ref{s:plane} and \ref{s:onescale}--\ref{s:small}. In this section $C$ depends only on $d$, $s$ and $N$. (The function $\ph$ in \eqref{eq:theta} is fixed once and for all here.) For a measure $\nu$ with $0\in\supp\nu$ let
+\[
+D_\nu=\Bigl(A_\nu(0,16)^2+\frac1{\nu(B(0,32))}\int_{B(0,16)}A_\nu(y,16)^2\,d\nu(y)\Bigr)^{1/2}.
+\]
+
+\begin{lemma}\label{lem:onescale}
+There is $C$ such that for every measure $\nu$ on $\R^d$ with $0\in\supp\nu$ at least one of the following inequalities holds.
+\begin{enumerate}
+\item[(a)] $\nu(B(0,1))\le C\int_{1/2}^{32}A_\nu(0,2\tau)\,\frac{d\tau}\tau$.
+\item[(b)] $\nu(B(0,1))\le C\,D_\nu$ if $s\notin\Z$, and $\beta_\nu(0,1)\,\nu(B(0,1))\le C\,D_\nu$ if $s\in\Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $C_0=2^{1+s}32^s$. If $\nu(B(0,32))>C_0\,\nu(B(0,1))$, then
+\[
+\theta_\nu(0,32)-\theta_\nu(0,\tfrac12)\ge32^{-s}\nu(B(0,32))-2^s\nu(B(0,1))\ge2^s\nu(B(0,1)),
+\]
+and \eqref{eq:thetadiff} gives (a). We show that there is a constant $C$ for which (b) holds for all $\nu$ with $\nu(B(0,32))\le C_0\,\nu(B(0,1))$. Otherwise, by homogeneity, for every $n\ge1$ there is such a measure $\nu_n$ with $\nu_n(B(0,1))=1$, for which (b) is false with $C=n$. Then $D_{\nu_n}<\frac1n$, also for $s\in\Z$, because $\beta_{\nu_n}(0,1)\le1$. Let $U_r$ be the open ball with centre $0$ and radius $r$. After passing to a subsequence $\nu_n\to\nu$ vaguely on $U_{16}$, where $\nu(U_{16})\le C_0$ and $\nu(B(0,1))\ge1$. Let $0<\rho\le4$. By repeated use of Lemma~\ref{lem:avg}(b) $A_{\nu_n}(y,\rho)\le C(\rho)A_{\nu_n}(y,16)$ for all $y$. As in the proof of Lemma~\ref{lem:limit} we get
+\begin{equation}\label{eq:zero}
+A_\nu(y,\rho)=0\qquad\text{for }0<\rho\le4\text{ and all }y\in(\supp\nu\cap U_4)\cup\{0\};
+\end{equation}
+here only the values of $\nu$ on $B(y,\rho)\subset U_{16}$ matter. Let $\psi\in C_c^\infty(U_2)$ and $y\in\supp\nu\cap U_2$. The functions $k_y$ and $k_0$ of Section~\ref{ss:translation}, which have radial cancellation about $y$ and $0$, have their supports in $U_2\subset B(y,4)$. By \eqref{eq:zero} their integrals vanish, and so
+\[
+y\cdot\int\nabla\psi\,d\nu=\int(k_0-k_y)\,d\nu=0\qquad\text{for all }\psi\in C_c^\infty(U_2).
+\]
+Let $W$ be the span of $\supp\nu\cap U_2$, and $k=\dim W$. We see that the restriction of $\nu$ to $U_2$ lives on $W$, and its derivatives in all directions of $W$ vanish in $U_2$. Hence $\nu=c\,\cH^k|_W$ on $U_2$ with a constant $c>0$. By Lemma~\ref{lem:avg}(c) and \eqref{eq:zero} $\theta_\nu(0,\rho)$ is constant for $0<\rho<1$. On the other hand it is a positive multiple of $\rho^{k-s}$. So $k=s$. This is impossible if $s\notin\Z$.
+
+Let $s\in\Z$, and let $e_1,\dots,e_{d-s}$ be an orthonormal basis of $W^\perp$. As in Section~\ref{ss:heights} we choose $\chi\in C_c^\infty(U_1)$ with $c\int_W\chi\,d\cH^s=1$, and put $\psi_a(z)=(z\cdot e_a)\chi(z)$ and $T_{a,n}=\int\nabla\psi_a\,d\nu_n$. Then $T_{a,n}\to e_a$. Let $V_n$ be the orthogonal complement of $T_{1,n},\dots,T_{d-s,n}$. For large $n$ it is an $s$-dimensional subspace, and by \eqref{eq:trans} with $i=0$ and Lemma~\ref{lem:avg}(b)
+\[
+\dist(y,V_n)\le C'\bigl(A_{\nu_n}(y,2)+A_{\nu_n}(0,2)\bigr)\le C''\bigl(A_{\nu_n}(y,16)+A_{\nu_n}(0,16)\bigr)\qquad(y\in B(0,1)),
+\]
+where $C'$ and $C''$ do not depend on $n$. We square and integrate over $B(0,1)$. As $\nu_n(B(0,1))=1$ and $\nu_n(B(0,32))\le C_0$, this gives $\beta_{\nu_n}(0,1)\le C'''D_{\nu_n}$, which contradicts the choice of $\nu_n$ for large $n$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\textup{\ref{prop:compare}}]
+The inequality \eqref{eq:cmp1} follows from Lemma~\ref{lem:avg}(a). For \eqref{eq:cmp2} and \eqref{eq:cmp3} let $\kappa(x,t)=1$ if $s\notin\Z$ and $\kappa(x,t)=\beta_\nu(x,t)\le1$ if $s\in\Z$. For $x\in\supp\nu$ and $t>0$ we apply Lemma~\ref{lem:onescale} to the measure $\nu_{x,t}(E)=\nu(x+tE)$. As $\nu_{x,t}(B(0,1))=t^s\theta(x,t)$ and $A_{\nu_{x,t}}(y,\rho)=t^sA_\nu(x+ty,\rho t)$, we get, by the Cauchy--Schwarz inequality in case (a),
+\[
+\kappa(x,t)^2\theta(x,t)^2\le C\int_{t/2}^{32t}A_\nu(x,2\tau)^2\,\frac{d\tau}\tau+C\,A_\nu(x,16t)^2+\frac C{\nu(B(x,32t))}\int_{B(x,16t)}A_\nu(y,16t)^2\,d\nu(y).
+\]
+We integrate with respect to $d\nu(x)\frac{dt}t$. Each of the three terms gives at most $C\int\int_0^\infty A_\nu(x,t)^2\,\frac{dt}t\,d\nu(x)$: the first two after a substitution in $t$, and the third one by Lemma~\ref{lem:cover} with $r=16t$ for every $t$.
+\end{proof}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{CPT16}
+V.~Chousionis, L.~Prat and X.~Tolsa, \emph{Square functions of fractional homogeneity and Wolff potentials}, Int. Math. Res. Not. IMRN \textbf{2016}, no.~8, 2295--2319; arXiv:1410.5272.
+
+\bibitem{DT26}
+D.~\Dabr{} and X.~Tolsa, \emph{The measures with $L^2$-bounded Riesz transform and the Painlev\'e problem}, Mem. Amer. Math. Soc. \textbf{321} (2026), no.~1634; arXiv:2402.08615.
+
+\bibitem{DS91}
+G.~David and S.~Semmes, \emph{Singular integrals and rectifiable sets in $\mathbf R^n$: Au-del\`a des graphes lipschitziens}, Ast\'erisque \textbf{193} (1991).
+
+\bibitem{GS19}
+D.~Girela-Sarri\'on, \emph{Geometric conditions for the $L^2$-boundedness of singular integral operators with odd kernels with respect to measures with polynomial growth in $\mathbb R^d$}, J. Anal. Math. \textbf{137} (2019), no.~1, 339--372; arXiv:1505.07264.
+
+\bibitem{JN19}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J. Eur. Math. Soc. \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
+
+\bibitem{JNRT20}
+B.~Jaye, F.~Nazarov, M.~C.~Reguera and X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem. Amer. Math. Soc. \textbf{266} (2020), no.~1293; arXiv:1602.02821.
+
+\bibitem{JNT18}
+B.~Jaye, F.~Nazarov and X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv. Math. \textbf{339} (2018), 60--112; arXiv:1612.04754.
+
+\bibitem{Kal17}
+O.~Kallenberg, \emph{Random Measures, Theory and Applications}, Probability Theory and Stochastic Modelling \textbf{77}, Springer, Cham, 2017.
+
+\bibitem{MPV05}
+J.~Mateu, L.~Prat and J.~Verdera, \emph{The capacity associated to signed Riesz kernels, and Wolff potentials}, J. Reine Angew. Math. \textbf{578} (2005), 201--223.
+
+\bibitem{Mat95}
+P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Studies in Advanced Mathematics \textbf{44}, Cambridge University Press, Cambridge, 1995.
+
+\bibitem{MP95}
+P.~Mattila and D.~Preiss, \emph{Rectifiable measures in $\mathbf R^n$ and existence of principal values for singular integrals}, J. London Math. Soc. (2) \textbf{52} (1995), no.~3, 482--496.
+
+\bibitem{NTV97}
+F.~Nazarov, S.~Treil and A.~Volberg, \emph{Cauchy integral and Calder\'on--Zygmund operators on nonhomogeneous spaces}, Internat. Math. Res. Notices \textbf{1997}, no.~15, 703--726.
+
+\bibitem{NTV03}
+F.~Nazarov, S.~Treil and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math. \textbf{190} (2003), no.~2, 151--239.
+
+\bibitem{SFD}
+Curated by Paata Ivanisvili, \emph{From a square function to singular integrals: a direct proof for kernels of dimension at most one}, companion paper, 2026 (\path{paper/square-function-direct/main.pdf} in the same repository).
+
+\bibitem{SFR}
+Curated by Paata Ivanisvili, \emph{Square functions, Riesz transforms and all odd kernels of dimension greater than one}, companion paper, 2026 (\path{paper/square-function-riesz-all-odd-kernels/main.pdf} in the same repository).
+
+\bibitem{SW71}
+E.~M.~Stein and G.~Weiss, \emph{Introduction to Fourier Analysis on Euclidean Spaces}, Princeton Mathematical Series \textbf{32}, Princeton University Press, Princeton, NJ, 1971.
+
+\bibitem{Tol01}
+X.~Tolsa, \emph{Littlewood--Paley theory and the $T(1)$ theorem with non-doubling measures}, Adv. Math. \textbf{164} (2001), no.~1, 57--116.
+
+\bibitem{Tol04}
+X.~Tolsa, \emph{$L^2$ boundedness of the Cauchy transform implies $L^2$ boundedness of all Calder\'on--Zygmund operators associated to odd kernels}, Publ. Mat. \textbf{48} (2004), no.~2, 445--479.
+
+\bibitem{Tol05}
+X.~Tolsa, \emph{Painlev\'e's problem, analytic capacity and curvature of measures}, European Congress of Mathematics (Stockholm, 2004), Eur. Math. Soc., Z\"urich, 2005, 459--476.
+
+\bibitem{Tol17}
+X.~Tolsa, \emph{Rectifiable measures, square functions involving densities, and the Cauchy transform}, Mem. Amer. Math. Soc. \textbf{245} (2017), no.~1158; arXiv:1408.6979.
+
+\end{thebibliography}
+
+\end{document}
