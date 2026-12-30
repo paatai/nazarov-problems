@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 1.0, 29 December 2026, 20:00 PT).
 
-"Multilinear sparse operators and multilinear Riesz transforms on a weighted space". 29 pages (draft: 28), 23 references (draft: 21), `amsart`. Problem N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14), partial: m ≥ 2, all functions carry the same weight. Target: `targets/sparse-information-loss-5/` (record: `AUDIT.md` there).
+"Multilinear sparse operators and multilinear Riesz transforms on a weighted space". 29 pages (draft: 28), 23 references (draft: 21), `amsart`. Problem N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14), labelled solved since 29 December 2026 (open-ended question; panel of three readers). This paper: m ≥ 2, all functions carry the same weight. Target: `targets/sparse-information-loss-5/` (record: `AUDIT.md` there).
 
 | | |
 |---|---|
@@ -44,7 +44,7 @@ Build: pdfTeX, four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonsto
 
 ## Wording of the points that are not treated here
 
-Two further texts on N028 were being checked when this version was made: all components for p < 2 (`targets/sparse-information-loss-5/constructor_A2.md`) and different weights (`targets/sparse-information-loss-5B/`). They are not part of this paper and get their own integration. The sentences that called these points open now say that they are not treated (or not determined) here, so they stay correct in every case: Section 1.6, last sentence; title of Section 9 (before: "What remains open"); Section 9, item 1 (best exponent and best power for p < 2; inequality (9.2)) and item 5 (different weights); on the sheet: item (5) of the header, title and two items of the list at the end of Section 3. If the texts are verified, a reference can be added at these places.
+Two further texts on N028 were being checked when this version was made: all components for p < 2 (`targets/sparse-information-loss-5/constructor_A2.md`) and different weights (`targets/sparse-information-loss-5B/`). They are not part of this paper and get their own integration. The sentences that called these points open now say that they are not treated (or not determined) here, so they stay correct in every case: Section 1.6, last sentence; title of Section 9 (before: "What remains open"); Section 9, item 1 (best exponent and best power for p < 2; inequality (9.2)) and item 5 (different weights); on the sheet: item (5) of the header, title and two items of the list at the end of Section 3. If the texts are verified, a reference can be added at these places. (2026-12-29, 22:16 PT: both texts have been integrated, as the drafts `paper/multilinear-llogl` and `paper/sparse-information-loss-different-weights`.)
 
 ## Statements, sources of the proofs, readers
 
