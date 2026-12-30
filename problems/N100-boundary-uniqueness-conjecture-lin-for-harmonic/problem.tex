@@ -87,7 +87,25 @@ conjecture.
 \item \emph{A quantitative form of Tolsa's theorem (preprint)}: Cai, Jeznach, Pacati and Puliatti \cite[Theorem~1.1]{CJPP26} (22~December 2026; only the introduction was read for this sheet). Let the Lipschitz constant be smaller than some
 $\tau_0(d)$, let $h$ be harmonic in $\Omega\cap B(x,r)$, $x\in\partial\Omega$, with $h=0$ on $\partial\Omega\cap B(x,r)$ and $\sup|h|=1$, and let $r|\partial_\nu h|\le\varepsilon$ on a subset of $\partial\Omega\cap B(x,r)$ of surface measure at least
 $\gamma r^{d-1}$. Then $|h|\le C\varepsilon^\alpha$ in $\Omega\cap B(x,r/2)$, where $C$ and $\alpha>0$ depend only on $d$ and~$\gamma$. For $\varepsilon=0$ this is Tolsa's theorem.
-\item \emph{What remains}: general Lipschitz domains (large Lipschitz constant) in dimension $d\ge3$.
+\item \emph{A height bound at one point; every Lipschitz constant}: Yu \cite{Yu26} (30~December 2026; unrefereed; automated assistance disclosed by the author; the proof was read completely by two
+automated readers of this project, independently of each other, no gap found). Let $d\ge3$. Call $L$ \emph{admissible} if it is of class $C^1$ on some $[R_0,\infty)$, $R_0\ge2$, and
+\[
+L\ge1,\qquad 0\le\frac{RL'(R)}{L(R)}\le\frac1{10},\qquad \int_{R_0}^\infty\frac{dR}{R\,L(R)}=\infty;
+\]
+for example $L(R)=1$, $\log R$ or $\log R\,\log\log R$ for large $R$. The \emph{height bound} holds at $p\in U$ if there are $\kappa>0$, an admissible $L$ and orthonormal coordinates with origin $p$ such that, for all small $r$,
+\begin{equation}\label{eq:height}
+B_r\cap\{x_d>\kappa r^2L(1/r)\}\subset\Omega\cap B_r\subset B_r\cap\{x_d>-\kappa r^2L(1/r)\},\qquad B_r=B(0,r).
+\end{equation}
+\emph{Theorem~A.} Let $h$ be bounded and harmonic in $\Omega$ with $h=0$ on $U$. If $h$ vanishes to infinite order at one point $p\in U$ at which \eqref{eq:height} holds, then $h\equiv0$.
+\emph{Theorem~B.} The conjecture is true if \eqref{eq:height} holds at one density point (for the surface measure) of the set $\{\nabla h=0\}\cap U$; in particular if it holds at almost every point of $U$. The coordinates, $\kappa$ and
+$L$ may depend on the point. This includes, for every Lipschitz constant, all $U$ that are locally graphs of Lipschitz functions $\varphi$ of $d-1$ variables such that $\Delta\varphi$ is a locally finite signed measure if $d=3$
+(for example $\nabla\varphi\in BV_{\mathrm{loc}}$), or $\Delta\varphi$ lies locally in weak $L^{(d-1)/2}$ if $d\ge4$ (for example $\varphi\in W^{2,(d-1)/2}_{\mathrm{loc}}$).
+Theorem~B follows from Theorem~A, because $h\not\equiv0$ vanishes to infinite order at every density point of $\{\nabla h=0\}\cap U$, for every Lipschitz constant \cite[Lemma~4.3]{Tol23}.
+\emph{Comparison (our remarks).} With $L=1$ the height bound holds at every boundary point of a $C^{1,1}$ domain and, by Aleksandrov's theorem, at almost every boundary point of a convex domain. It can fail at every point of a
+$C^{1,\alpha}$ domain, $\alpha<1$; so Tolsa's theorem is not contained in Theorem~B. New is a class of rough domains: \cite[Section~7]{Yu26} gives graphs in $W^{2,(d-1)/2}$ with steep bumps near every point of a set of
+positive measure, and no other result on this sheet proves the conjecture for them. Theorem~A needs some condition: in $C^1$ domains a function $h\not\equiv0$ can vanish to infinite order at a point of $U$ (see the sheet of N099).
+\item \emph{What remains}: general Lipschitz domains (large Lipschitz constant) in dimension $d\ge3$. By \cite{Yu26}, for a counterexample the boundary must be rough at almost every point $p$ of $\{\nabla h=0\}\cap U$: for no $\kappa$ and no
+hyperplane through $p$ does it stay, in $B(p,r)$ and for all small $r$, within $\kappa r^2\log\frac1r\,\log\log\frac1r$ of this hyperplane. For a general Lipschitz boundary only the distance $o(r)$ is known, at almost every point.
 \item \emph{Most recent confirmation of openness}: Vita, Bull.\ Lond.\ Math.\ Soc.\ (2026) \cite{Vit26} (arXiv version of March 2026):
 ``The conjecture in its generality is still open.'' Zhu--Zhuge, Adv.\ Math.\ (2026) \cite{ZZ26}: ``The above full
 conjecture is still open for $d\ge3$ in general Lipschitz domains.'' Tolsa's curriculum vitae (version of 23 Dec 2025)
@@ -195,7 +213,7 @@ graphs.
 $\sigma(U\cap K_{\tau_0})>0$. So the boundary must fail to be $\tau_0$-flat at every point of a set of positive surface
 measure. In every neighbourhood of such a point, the gradient of a local graph then has essential oscillation at least
 $c(\tau_0,L)>0$, where $L$ is the Lipschitz constant; otherwise a tilted frame would make the point $\tau_0$-flat. This
-case is settled for domains of revolution by the first result, and it is left open in general. So the conjecture remains open for general Lipschitz domains in $d\ge3$.
+case is settled for domains of revolution by the first result, and by \cite{Yu26} if the height bound \eqref{eq:height} holds at one density point of $E$ (Section~\ref{sec:prev}); it is left open in general. So the conjecture remains open for general Lipschitz domains in $d\ge3$.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
@@ -229,6 +247,8 @@ collected by D.~Jerison), 225--226; DOI 10.4310/cdm.1997.v1997.n1.a14.
 domains}, J.\ Math.\ Phys.\ (2025), DOI 10.1063/5.0227056; arXiv:2405.05044.
 \bibitem{CJPP26} Y.~Cai, C.~Jeznach, A.~Pacati, C.~Puliatti, \emph{Sharp quantitative propagation of smallness from the boundary in $C^1$ domains}, arXiv:2612.37415v1 (22~December 2026), preprint.
 \bibitem{JT26} C.~Jeznach, X.~Tolsa, \emph{Boundary singular set for harmonic functions in $C^1$ domains}, arXiv:2612.42592v1 (26~December 2026), preprint.
+\bibitem{Yu26} H.-M.~Yu, \emph{Boundary unique continuation under a one-point height bound}, 30~December 2026 (00:18~UTC), unrefereed (automated assistance disclosed by the author), public repository
+\url{https://github.com/hmyuuu/OP}, folder \texttt{problems/\allowbreak pc-004748-\allowbreak boundary-\allowbreak unique-\allowbreak continuation-\allowbreak harmonic-\allowbreak functions-\allowbreak lipschitz-\allowbreak domains}, file \texttt{proof.md}, commit 6dadccc843; entry no.~14368 of Physics Commons.
 \bibitem{BLRR10} L.~Baratchart, J.~Leblond, S.~Rigat, E.~Russ, \emph{Hardy spaces of the conjugate Beltrami equation}, J.\ Funct.\ Anal.\ \textbf{259} (2010), no.~2, 384--427;
 arXiv:0907.0744.
 \bibitem{Vit26} S.~Vita, \emph{Boundary unique continuation in planar domains by conformal mapping}, Bull.\ Lond.\ Math.\

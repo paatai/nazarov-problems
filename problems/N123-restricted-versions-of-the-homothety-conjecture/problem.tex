@@ -39,7 +39,7 @@ conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat. Argentina
 $K\subset\R^2$ is an origin-symmetric convex body and $K^D=\lambda K$ for one $D\in(0,\frac12)$ and some $\lambda>0$, then $K$ is an ellipse. No smoothness and no closeness to an ellipse is
 assumed; see Section~\ref{sec:prev}.\\
 \textbf{Note of 29~December 2026:} the public repository with the texts of V\'azquez is no longer public (error~404 on 28 and 29~December), so the links to it do not work. The text \cite{Vaz26a} was read in a copy of 22~December 2026. The
-reports of both readings, \texttt{catalog/recheck/deep\_check\_N123\_A.md} and \texttt{catalog/recheck/deep\_check\_N123\_B.md}, go through the proof step by step in our own words.\\
+reports of both readings, \texttt{catalog/recheck/deep\_check\_N123\_A.md} and \texttt{catalog/recheck/deep\_check\_N123\_B.md}, go through the proof step by step in our own words. A later proof of the same theorem, by A.~Stancu, is public: \cite[Theorem~2]{Sta26}, version~2 of 29~December 2026; see Section~\ref{sec:prev}.\\
 \textbf{Our progress:} found already solved in the literature \cite{Vaz26a}; the proof was checked independently twice by automated readers of this project. The priority is V\'azquez's. This project has later proofs of
 the same theorem (21~December 2026), found independently and by different methods; they are verified (passed hostile audit and blind reconstruction).
 \emph{What is ours, as far as we can tell, and not in his texts:} the results on the body of buoyancy in place of the body of flotation. In the plane every convex body, symmetric or not, that is homothetic to its body of
@@ -116,12 +116,15 @@ with $0\in\mathrm{int}\,K$ and $K_\delta=\lambda(\delta)K$ for every $\delta$ in
 symmetry assumed); for $n\ge3$, an origin-symmetric infinitely smooth $K$ with $K_\delta$ homothetic to $K$ for every
 $\delta\in(\delta_0,\mathrm{vol}_n(K)/2)$ is an ellipsoid.
 \item \textbf{Infinitely many $\delta$ (later).} Zh.~Wang \cite[Theorems~1 and~2, Corollary~3]{Wan26} (29~December 2026, unrefereed; statements read, proofs not checked by us): a planar convex body, symmetric or not, that is homothetic to $K_\delta$ for infinitely many $\delta\in(0,\frac12\mathrm{vol}_2(K))$ is an ellipse. A convex body $K\subset\R^n$, $n\ge2$, that is homothetic to $K_{\delta_j}$ for a sequence $\delta_j\to\frac12\mathrm{vol}_n(K)$ is an ellipsoid; if $\partial K$ is real-analytic, every infinite set of $\delta$ is enough. The centers of the homotheties may depend on $\delta$.
-\item \textbf{One $\delta$, bodies of revolution (December 2026).} Stancu \cite[Theorem~1]{Sta26} (preprint, unrefereed; automated
-assistance disclosed by the author): let $K$ be a centrally symmetric convex body of revolution in $\R^n$, $n\ge3$, or a centrally
-symmetric planar convex body with an axis of symmetry. If $K_\delta$ is a positive homothetic copy of $K$ for one
-$\delta\in(0,\frac12\mathrm{vol}_n(K))$, then $K$ is an ellipsoid; no regularity and no closeness to a ball is assumed. These cases are
-also contained in \cite{Vaz26a,Vaz26b} (four days older) and in the theorems of the section \emph{Our progress}. Not contained in \cite{Sta26}: planar symmetric bodies without an axis of symmetry,
-and in $\R^n$ the bodies that are invariant under $O(p)\times O(q)$ with $p,q\ge2$.
+\item \textbf{One $\delta$, all symmetric planar bodies and the bodies of revolution (December 2026).} Stancu \cite[Theorems~1 and~2]{Sta26} (arXiv preprint, unrefereed; automated
+assistance disclosed by the author): let $K$ be a centrally symmetric convex body of revolution in $\R^n$, $n\ge3$, or any centrally
+symmetric convex body in the plane. If $K_\delta$ is a positive homothetic copy of $K$ for one
+$\delta\in(0,\frac12\mathrm{vol}_n(K))$, then $K$ is an ellipsoid; no regularity and no closeness to a ball is assumed. The planar statement is the question of this sheet. It is in version~2 of 29~December 2026;
+version~1 of 18~December needed an axis of symmetry in the plane. The proof of the planar theorem was read completely by two automated readers of this project, independently of each other, no gap found. It differs from the other proofs:
+consider the normal velocities of $\partial K$ under three area-preserving linear flows. If they were linearly independent, then a combination of them would have two simple zeros and one or two double zeros (antipodal points counted once);
+but a double zero forces two more double zeros, at the ends of a cutting chord. The priority does not change: the planar theorem is in \cite{Vaz26a} of 14~December, and our proofs are of 21~December. Stancu reports a further
+independent proof by Ryabogin, Yaskin and Zvavitch (private communication). The bodies of revolution are also contained in \cite{Vaz26b} and in the theorems of the section \emph{Our progress}. Not contained in \cite{Sta26}: the
+bodies in $\R^n$ that are invariant under $O(p)\times O(q)$ with $p,q\ge2$.
 \item \textbf{One $\delta$, block symmetries (December 2026).} V\'azquez \cite{Vaz26b} (14~December 2026; unrefereed; read line by line once by an automated reader of this project, no error found, one quoted lemma replaced): let $n\ge3$, and let $K\subset\R^n$ be a convex body that is invariant, in suitable affine
 coordinates, under $O(d_1)\times\dots\times O(d_q)$, $d_1+\dots+d_q=n$, where at most two of the $d_i$ are less than~$3$. If $K_\delta$ is homothetic to $K$ for one $\delta\in(0,\frac12\mathrm{vol}_n(K))$, then $K$ is an ellipsoid. For two
 blocks this is the statement of part (a) of the second theorem in the section \emph{Our progress}. The text takes from \cite[Lemma~2]{WY11} that $\partial K$ is of class $C^1$; the proof that is printed there
@@ -202,7 +205,7 @@ the mean $m$ of its largest and smallest value, defines a continuous map from th
 $Q$ and $-Q$. This contradicts the Borsuk--Ulam theorem.
 
 \emph{What was known.} The theorem itself: \cite{Vaz26a}, a week before our proofs, which were found independently and by different methods. Partial results for one density: bodies close to an ellipse, for $D$ in a compact subset of $(0,\frac12)$ \cite[Theorem~1.1]{ANRSY26}; every $K$, if $D$ is small depending on $K$
-\cite{Sta06,Sta09,WY11}; bodies with an axis of symmetry \cite[Theorem~1]{Sta26} (18~December 2026). For all $D$ in an interval: \cite[Theorem~5.2]{FRSY26}. A manuscript of Rodriguez Marcondes and Stancu \cite{RMS26} of February 2026 still calls the conjecture open for centrally symmetric bodies.
+\cite{Sta06,Sta09,WY11}; bodies with an axis of symmetry (version~1 of \cite{Sta26}, 18~December 2026; version~2 of 29~December has all origin-symmetric planar bodies). For all $D$ in an interval: \cite[Theorem~5.2]{FRSY26}. A manuscript of Rodriguez Marcondes and Stancu \cite{RMS26} of February 2026 still calls the conjecture open for centrally symmetric bodies.
 
 \emph{Credit.} The theorem is V\'azquez's \cite{Vaz26a}; his proof starts from the same first step and then goes another way (an extremal shear and a reflection, see Section~\ref{sec:prev}). The first step is Dupin's theorem and the theorem of Meyer and Reisner \cite{MR91} (convexity was also proved by K.~Ball, see the remark there). The minimal position in the fifth step is Green's
 \cite{Gre53}, and the count of sign changes is the classical argument behind the Sturm--Hurwitz theorem. The main step and the connectedness argument, that is, the method and not the result, are new as far as we can tell (searches: arXiv, the works citing
@@ -283,7 +286,7 @@ equation, there with $|\langle x,u\rangle|$ in place of $(\langle x,u\rangle-t(u
 positivity fails; the argument with the maximum of $f/g$ and the set $Z$ replaces it. For planar $K$ close to the disc, symmetric or not,
 and every fixed density the statement for $B_\delta(K)$ was announced by Shaw \cite{Sha26} (lecture; stated without proof in the report of the workshop). In the class of part (a),
 the unit balls of $\ell_r^2$ were treated in \cite{WY11} for every density, and the bodies of revolution ($q=1$) and, for $n=2$, all bodies in
-\cite[Theorem~1]{Sta26} (preprint of 18 December 2026; by an integral equation for the centroids of the caps and a maximum principle for a quotient). The whole class of part (a), and more general block symmetries, are in \cite{Vaz26b} (14~December 2026, unrefereed, checked once by us; by a lift to a higher
+\cite[Theorems~1 and~2]{Sta26} (preprint of 18 December 2026, for $n=2$ version~2 of 29~December; for $n\ge3$ by an integral equation for the centroids of the caps and a maximum principle for a quotient). The whole class of part (a), and more general block symmetries, are in \cite{Vaz26b} (14~December 2026, unrefereed, checked once by us; by a lift to a higher
 dimension and a maximum principle for a quotient). Our proof of (a), of 21 December 2026, is independent of both and different. Part (b) for $\delta\ne\frac12\mathrm{vol}_n(K)$ is
 new as far as we can tell. Alfonseca, Ryabogin, Stancu and Yaskin (Acta Math.\ Sci.\ Ser.\ B \textbf{45} (2025), 280--290) characterize balls and ellipsoids by homothety
 conditions of infinitesimal type; we have seen the abstract only.
@@ -478,8 +481,8 @@ surfaces}, Geom. Dedicata \textbf{37} (1991), 327--337, DOI 10.1007/BF00181409.
 DOI 10.1112/S0024609306018728.
 \bibitem[Sta09]{Sta09} A.~Stancu, \emph{Two volume product inequalities and their applications}, Canad. Math. Bull.
 \textbf{52} (2009), 464--472, DOI 10.4153/CMB-2009-049-0.
-\bibitem[Sta26]{Sta26} A.~Stancu, \emph{The homothety conjecture for centrally symmetric bodies of revolution}, arXiv:2612.31613v1
-(18~December 2026).
+\bibitem[Sta26]{Sta26} A.~Stancu, \emph{The homothety conjecture for centrally symmetric planar convex bodies and bodies of revolution}, arXiv:2612.31613v2
+(29~December 2026); version~1 (18~December 2026) has the title \emph{The homothety conjecture for centrally symmetric bodies of revolution}.
 \bibitem[SW94]{SW94} C.~Sch\"utt, E.~Werner, \emph{Homothetic floating bodies}, Geom. Dedicata \textbf{49} (1994), 335--348,
 DOI 10.1007/BF01264033.
 \bibitem[Vaz26a]{Vaz26a} A.~V\'azquez Velasco, \emph{Every centrally symmetric planar body homothetic to one of its floating bodies is an ellipse}, research draft (not refereed), 14~December 2026, 04:03 Pacific time (\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/af7a17066e2aec48f0e4e1a80a6aaf4683909334/research/floating-homothety-higher/PLANAR-ALL.md}{commit af7a17066}; no longer public on 29~December 2026).

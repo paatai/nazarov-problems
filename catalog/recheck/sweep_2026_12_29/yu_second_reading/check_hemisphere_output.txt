@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+closed form of m_l(z) against the regular solution (2F1): largest relative difference 5.82e-31
+identity (7): largest error 2.47e-29
+d= 3: sup |m|/(l+lam+|tau|+1) = 0.99383 ; sup (-Re m)/lam = 1.0132 ; sup ||u||^2 = 1.7562
+d= 4: sup |m|/(l+lam+|tau|+1) = 0.99385 ; sup (-Re m)/lam = 1.0 ; sup ||u||^2 = 1.7137
+d= 5: sup |m|/(l+lam+|tau|+1) = 0.99385 ; sup (-Re m)/lam = 0.99999 ; sup ||u||^2 = 1.6624
+d= 6: sup |m|/(l+lam+|tau|+1) = 0.99385 ; sup (-Re m)/lam = 0.99996 ; sup ||u||^2 = 1.6124
+d= 9: sup |m|/(l+lam+|tau|+1) = 0.99378 ; sup (-Re m)/lam = 0.99984 ; sup ||u||^2 = 1.5798
+d=15: sup |m|/(l+lam+|tau|+1) = 0.99341 ; sup (-Re m)/lam = 0.99936 ; sup ||u||^2 = 1.5728
+negative values of ||u||^2 (must be 0): 0

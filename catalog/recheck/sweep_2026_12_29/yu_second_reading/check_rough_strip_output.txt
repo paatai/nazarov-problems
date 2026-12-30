@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+model half-space (exact, flat boundary at s=0): sup over mu=2,4,6,.. and tau of sqrt(mu^2+lam^2+tau^2)/|mu^2-(lam-i tau)^2| is close to 1/(2*dist)*sqrt(2)
+eps=lam*delta=0.05 lam=  2.5 delta=0.0200 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.440, P=6delta 1.432, comb 1.402 ; flat 1.423
+eps=lam*delta=0.05 lam=  4.5 delta=0.0111 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.436, P=6delta 1.426, comb 1.393 ; flat 1.417
+eps=lam*delta=0.05 lam=  8.5 delta=0.0059 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.435, P=6delta 1.425, comb 1.390 ; flat 1.415
+eps=lam*delta=0.05 lam= 16.5 delta=0.0030 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.435, P=6delta 1.425, comb 1.389 ; flat 1.414
+eps=lam*delta=0.05 lam= 32.5 delta=0.0015 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.427, P=6delta 1.418, comb 1.386 ; flat 1.414
+eps=lam*delta=0.10 lam=  2.5 delta=0.0400 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.483, P=6delta 1.461, comb 1.382 ; flat 1.423
+eps=lam*delta=0.10 lam=  4.5 delta=0.0222 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.455, P=6delta 1.436, comb 1.371 ; flat 1.417
+eps=lam*delta=0.10 lam=  8.5 delta=0.0118 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.455, P=6delta 1.435, comb 1.366 ; flat 1.415
+eps=lam*delta=0.20 lam=  2.5 delta=0.0800 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.550, P=6delta 1.502, comb 1.344 ; flat 1.423
+eps=lam*delta=0.20 lam=  4.5 delta=0.0444 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.496, P=6delta 1.456, comb 1.328 ; flat 1.416
+eps=lam*delta=0.20 lam=  8.5 delta=0.0235 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.564, P=6delta 1.508, comb 1.320 ; flat 1.414
+eps=lam*delta=0.20 lam= 16.5 delta=0.0121 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.567, P=6delta 1.509, comb 1.316 ; flat 1.412
+eps=lam*delta=0.40 lam=  2.5 delta=0.1600 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.708, P=6delta 1.595, comb 1.277 ; flat 1.422
+eps=lam*delta=0.40 lam=  4.5 delta=0.0889 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.584, P=6delta 1.498, comb 1.250 ; flat 1.415
+eps=lam*delta=0.40 lam=  8.5 delta=0.0471 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.590, P=6delta 1.498, comb 1.237 ; flat 1.411
+eps=lam*delta=0.40 lam= 16.5 delta=0.0242 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.752, P=6delta 1.613, comb 1.228 ; flat 1.407
+eps=lam*delta=0.80 lam=  2.5 delta=0.3200 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.782, P=6delta 1.596, comb 1.167 ; flat 1.420
+eps=lam*delta=0.80 lam=  4.5 delta=0.1778 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.799, P=6delta 1.592, comb 1.126 ; flat 1.410
+eps=lam*delta=0.80 lam=  8.5 delta=0.0941 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.807, P=6delta 1.587, comb 1.099 ; flat 1.400
+eps=lam*delta=0.80 lam= 16.5 delta=0.0485 : ||L^-1|| (F in L2 -> lam-norm) square P=2delta 1.791, P=6delta 1.569, comb 1.078 ; flat 1.383

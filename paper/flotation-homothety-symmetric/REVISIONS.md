@@ -2,6 +2,52 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/flotation-homothety-symmetric
 
+## Version 1.6 (07:28 PT, 30 December 2026): a preprint has a new version; the paper stays FINAL
+
+Reason: `catalog/recheck/sweep_2026_12_29/report_new_papers.md`, Sections 2 ("still missing") and 5 (N123).
+
+1. version line
+   Old:
+```tex
+\date{Version 1.5, 29 December 2026}
+```
+   New:
+```tex
+\date{Version 1.6, 30 December 2026}
+```
+
+2. Section 1.2, last paragraph
+   Old:
+```tex
+was also proved by Stancu in an unrefereed preprint \cite[Theorem~1]{Sta26} of 18~December 2026.
+```
+   New:
+```tex
+was also proved by Stancu in an unrefereed preprint \cite{Sta26} of 18~December 2026; version~2 of 29~December proves Theorem~\ref{thm:plane} for all origin-symmetric planar bodies \cite[Theorem~2]{Sta26}.
+```
+
+3. Section 1.3, known results
+   Old:
+```tex
+Stancu (unrefereed preprint \cite[Theorem~1]{Sta26}) proved for every $\delta\in(0,\frac12|K|)$, without regularity assumptions, that $K$ is an ellipsoid if $K_\delta$ is a positive homothetic copy of $K$ and $K$ is an origin-symmetric convex body of revolution in $\R^n$, $n\ge3$, or an origin-symmetric convex body in $\R^2$ with an axis of symmetry. She derives an integral equation on the meridian curve from the centroids of the sets that are cut off, and applies a maximum principle to a quotient. Her theorem is the case $p=1$ of Theorem~\ref{thm:rev} and a part of Theorem~\ref{thm:plane}; it does not cover the other bodies in these two theorems.
+```
+   New:
+```tex
+Stancu (unrefereed preprint \cite{Sta26}) proved for every $\delta\in(0,\frac12|K|)$, without regularity assumptions, that $K$ is an ellipsoid if $K_\delta$ is a positive homothetic copy of $K$ and $K$ is an origin-symmetric convex body of revolution in $\R^n$, $n\ge3$ \cite[Theorem~1]{Sta26}, or an origin-symmetric convex body in $\R^2$ \cite[Theorem~2]{Sta26}; in the plane, version~1 of 18~December 2026 needed an axis of symmetry, version~2 of 29~December does not. For $n\ge3$ she derives an integral equation on the meridian curve from the centroids of the sets that are cut off, and applies a maximum principle to a quotient. In the plane she counts the zeros of the normal velocities of $\partial K$ under area-preserving linear flows. Her theorems are the case $p=1$ of Theorem~\ref{thm:rev} and Theorem~\ref{thm:plane}, the latter with a proof that is later than \cite{Vaz1} and ours and different from both; they do not cover the other bodies in Theorem~\ref{thm:rev}.
+```
+
+4. reference [St3]
+   Old:
+```tex
+A. Stancu, \emph{The homothety conjecture for centrally symmetric bodies of revolution}, unrefereed preprint, arXiv:2612.31613v1 (2026).
+```
+   New:
+```tex
+A. Stancu, \emph{The homothety conjecture for centrally symmetric planar convex bodies and bodies of revolution}, unrefereed preprint, arXiv:2612.31613v2 (29~December 2026); version~1 (18~December 2026) has the title \emph{The homothety conjecture for centrally symmetric bodies of revolution}.
+```
+
+No theorem, proof or number changed.
+
 ## Version 1.5 (15:27 PT, 29 December 2026): a later preprint, dead links; the paper stays FINAL
 
 Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 16 (N123).

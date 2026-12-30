@@ -131,6 +131,15 @@ $|x||\nabla g(x)|\le\varepsilon/\log(1/|x|)$ for the coefficient matrix $g$, wit
 \item \emph{Dimension two}: the answer is yes for every Lipschitz (even chord-arc) domain, by a conformal map onto a
 half-disc, Schwarz reflection and quasisymmetry of the boundary correspondence. We did not find this stated in the
 literature; it is the conformal method of Vita \cite{Vit26}. See item (2) of Section~\ref{sec:progress}.
+\item \emph{Later partial results for every Lipschitz constant}: two texts of Yu (unrefereed; automated assistance disclosed by the author). Both agree with Theorem~\ref{thm:neg}.
+(i)~\cite[Theorem~C]{Yu26a} (29~December 2026; the proof of this theorem was read once by an automated reader of this project, no gap found). Let $\partial\Omega$ be locally the graph of a Lipschitz function $f$. For $p=(a,f(a))$ put
+\[
+E(p,s)=\frac1s\,\operatorname*{ess\,sup}_{|y-a|<s}\bigl[f(y)-f(a)-\nabla f(y)\cdot(y-a)\bigr]_+ .
+\]
+If the sums $\sum_{j\ge0}E(p,2^{-j}r_0)$ are bounded uniformly in $p$, then the index is uniformly bounded. Convex and $C^{1,\mathrm{Dini}}$ domains are special cases; no common modulus is needed, and there may be reentrant creases in every open part of the boundary.
+By Theorem~B there (proof not checked by us) the index is also bounded if at every $p$ the Lipschitz constants $\delta_n$ of $f$ at the scales $2^{-n}$ satisfy $\limsup_n n\delta_n<\frac1{48}$; compare Theorem~\ref{thm:mod}(b).
+(ii)~\cite[Theorem~A]{Yu26b} (30~December 2026; the proof was read completely by two automated readers of this project, no gap found). Let $p$ be a boundary point such that in $B(p,r)$, for all small $r$, the boundary stays within
+$Cr^2\log\frac1r\,\log\log\frac1r$ of a fixed hyperplane. Then $h\not\equiv0$ does not vanish to infinite order at $p$. So the index is bounded at $p$, by the theorem of Kriventsov and Li quoted above; the bound may depend on $h$ and $p$. See the sheet of N100.
 \item \emph{State of the literature}: before Theorem~\ref{thm:neg} the Question was open for $d\ge3$, for general Lipschitz domains and already for $C^1$ (non-Dini) domains. Zhu and Zhuge
 \cite{ZZ26} (2026): ``we prove the almost monotonicity of doubling index in quasiconvex domains. There is no obvious evidence showing that this property can be
 extended to more general domains.'' Cai, Zhu and Zhuge \cite{CZZ25} (December 2025): ``For less regular domains, such as Lipschitz domains, the boundedness of doubling index is still
@@ -482,6 +491,10 @@ arXiv:2102.07281.
 \bibitem{KZ25} C.~Kenig, Z.~Zhao, \emph{A note on the critical set of harmonic functions near the boundary}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{378} (2025), no.~5, 3721--3754;
 arXiv:2402.08881.
 \bibitem{CJPP26} Y.~Cai, C.~Jeznach, A.~Pacati, C.~Puliatti, \emph{Sharp quantitative propagation of smallness from the boundary in $C^1$ domains}, arXiv:2612.37415v1 (22~December 2026), preprint.
+\bibitem{Yu26a} H.-M.~Yu, \emph{Boundary doubling from one scale of small slope and from summable errors in star-shapedness}, 29~December 2026 (21:11~UTC), unrefereed (automated assistance disclosed by the author), public
+repository \url{https://github.com/hmyuuu/OP}, folder \texttt{problems/\allowbreak pc-004749-\allowbreak boundary-\allowbreak doubling-\allowbreak index-\allowbreak harmonic-\allowbreak functions}, file \texttt{proof.md}, commit 45a326f984; entry no.~14211 of Physics Commons.
+\bibitem{Yu26b} H.-M.~Yu, \emph{Boundary unique continuation under a one-point height bound}, 30~December 2026 (00:18~UTC), unrefereed (automated assistance disclosed by the author), same repository, folder
+\texttt{problems/\allowbreak pc-004748-\allowbreak boundary-\allowbreak unique-\allowbreak continuation-\allowbreak harmonic-\allowbreak functions-\allowbreak lipschitz-\allowbreak domains}, file \texttt{proof.md}, commit 6dadccc843; entry no.~14368 of Physics Commons.
 \bibitem{TWZ26} L.~Teng, Z.~Wang, J.~Zhu, \emph{Propagation of smallness for gradients from sets of dimension greater than $n-2$}, arXiv:2612.35272 (21~December 2026).
 \bibitem{BJ97} C.~J.~Bishop, P.~W.~Jones, \emph{Wiggly sets and limit sets}, Ark.\ Mat.\ \textbf{35} (1997), no.~2, 201--224.
 \bibitem{BP87} J.~Becker, Ch.~Pommerenke, \emph{On the Hausdorff dimension of quasicircles}, Ann.\ Acad.\ Sci.\ Fenn.\ Ser.\ A I Math.\ \textbf{12} (1987), no.~2, 329--333.

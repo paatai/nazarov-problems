@@ -1,5 +1,11 @@
 Curated by Paata Ivanisvili
 
+## Version 1.6 (07:28 PT, 30 December 2026): a preprint has a new version; the paper stays FINAL
+
+Sections 1.2 and 1.3 and one reference now name version 2 (29 December 2026) of A. Stancu's preprint, arXiv:2612.31613, which has a new title. Its Theorem 2 is the statement of Theorem 1.1 for all origin-symmetric planar bodies; version 1 needed an axis of symmetry. The proof is later than those of Vázquez (14 December) and of this paper (21 December), and different from both. Its planar part (Sections 2 and 6) was read completely by two readers of this project, no gap found. No theorem, proof or number of a statement changed. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `d61bcd1b383dfd00d7297ad705ca56a2`, `main.pdf` md5 `ff76e9b238f9c8e4d58101185dc53bef`, 17 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no warnings, no undefined references, no overfull or underfull boxes. No git command that writes was run.
+The text before (version 1.5): `main.tex` md5 `d1b5ff7bc6858e8d493388d8775e6b63`, `main.pdf` md5 `710ff98507a1fb6dbad95f0d604c95cd`; its record follows.
+
 ## Version 1.5 (15:27 PT, 29 December 2026): a later preprint, dead links; the paper stays FINAL
 
 Section 1.2 names a later preprint of Zh. Wang (29 December 2026, DOI 10.5281/zenodo.25742452, not refereed; statements read, not checked by us) on infinitely many densities. The public repository github.com/aadrianvv/kiwi-math-slopdrop is no longer accessible (error 404 on 28 and 29 December 2026). The references to it now say so; commit and date are kept. Nothing else changed. No theorem, proof or number of a statement changed. **The new sentences were not read by the paper auditors.** The paper stays FINAL. Exact old and new text: `REVISIONS.md`.
