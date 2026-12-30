@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**30 December 2026, 05:47 PT: note on later papers.** Dated note in Section 1.5: the maximum principle for the s-dimensional Riesz transform is proved for s = 1 (`paper/riesz-max-principle`, final) and for many integers s ≥ 2 (`paper/riesz-max-principle-integers`, draft of 30 December 2026). Two references added; no theorem and no proof changed. `main.tex` md5 543aca92d8183357627d76eb866551e1 (before: e11aa522f815d3ee2e01cee239c16bd4), `main.pdf` 22 pages.
+
 ## Version 1.1 (20:49 PT, 22 December 2026): a note on later partial results; the paper stays FINAL
 
 A dated note at the end of Section 1.7 states the partial results of the later paper `paper/reflectionless-first-variation` for all pairs 2 ≤ n < d: stationary supports, locally finite unions of convex polyhedra, closed C² submanifolds with mean curvature in Lⁿ, infinite first variation near singular points, conical measures. The question of Jaye and Nazarov stays open for 2 ≤ n ≤ d−2; N051 and N052 stay partial.

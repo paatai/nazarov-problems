@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 2, 29 December 2026, 17:38 PT).
 
+**30 December 2026, 05:47 PT: note on later papers.** Abstract, and dated note after the first paragraph of Section 8: the maximum principle is proved for more orders, among them all integers 1 ≤ s ≤ d − 1 if d ≤ 11 (`paper/riesz-max-principle-integers`, draft of 30 December 2026; `paper/reflectionless-near-integers` and `paper/reflectionless-below-codimension-one`, both final). Three references added; no theorem and no proof changed. `main.tex` md5 3e85f3d80c7cf183b9ec2f62d3f1b113 (before: 210ae0e9669208a2d16ff09c5f2f2d6f), `main.pdf` 23 pages.
+
 | | |
 |---|---|
 | Version | 2: Theorem F and Section 9, the maximum principle for s = 1 in every dimension (problem N047) |

@@ -41,7 +41,7 @@ Later restated by Tolsa \cite[Question~4.10]{Tol26} and Chen--Liu--Liu \cite{CLL
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial. \emph{Part (a):} \textbf{the answer is yes for $1<s<\frac43$ in every dimension $d\ge3$}, and also for $\frac43\le s<\frac43+\eta_d$ with some $\eta_d>0$ that is not explicit. \textbf{The answer is also yes for $s$ slightly larger than an integer $n$}, $2\le n\le d-2$, for the pairs $(n,d)$ in Theorem~\ref{thm:IV}, in particular for all these $n$ if $d\le11$.
 \textbf{It is also yes for $s$ slightly smaller than $d-1$}, for every $d\ge3$ (Theorem~\ref{thm:V}).
-For the other non-integer $s\in(1,d-1)$ part (a) is open; every rotation-invariant
+For the other non-integer $s\in(1,d-1)$ part (a) is open. For all non-integer $s\in(1,d)$ the answer is yes if balls of the same radius with centres in the support have comparable masses (30~December 2026). Every rotation-invariant
 reflectionless measure with $0<s\le d-1$ is zero. \emph{Part (b):} the answer is yes for $s=d-1$. Every
 $(d-1)$-AD regular reflectionless measure on $\R^d$ is $c\,\mathcal H^{d-1}|_L$ for a hyperplane $L$ and a constant $c>0$. For integers $2\le s\le d-2$ the answer to
 (b) is yes if one blow-down of $\mu$ is close to an $s$-plane, if the support lies in an $(s+1)$-plane, if $\mu(B(x,r))/r^s$ is almost constant on the support, if the
@@ -184,6 +184,8 @@ By (iv) all this is finite for $\kappa<2(k-s)$, that is, for every $a>s-n$. The 
 This is Statement~T on the sheet of problem N047, where the proof is outlined; $s$ may be an integer or not.
 \end{itemize}
 \noindent By compactness it is enough in question (a) to exclude measures whose Gaussian density has a maximum over all $x\in\R^d$ and $r>0$. These facts do not decide (a) or (b) for any new $s$.
+
+\medskip\noindent\emph{Measures with comparable balls} (added on 30~December 2026). Let $1<s<d$, and let $\mu\ne0$ be a reflectionless measure for the $s$-Riesz transform with $\mu(B(x,r))\le\Lambda r^s$ for all balls. Suppose that there is $C_0$ with $\mu(B(x,r))\le C_0\,\mu(B(y,r))$ for all $x,y\in\operatorname{supp}\mu$ and all $r>0$. Then $s$ is an integer and $\mu$ is $s$-AD regular: $\mu(B(x,r))\ge c\,r^s\,\sup_{t>0}\mu(B(x,t))t^{-s}$ for all $x\in\operatorname{supp}\mu$ and $r>0$, with $c>0$ depending only on $d$ and $C_0$. So a counterexample to (a) must have balls of the same radius, centred on its support, whose masses have an unbounded ratio, and for measures with comparable balls question (b) needs no lower mass bound. This is new as far as we can tell, except for the non-integer $s$ for which the answer to (a) is known. Outlines of the proofs are on the sheets of the problems N041 (non-integer $s$) and N050 (integers $s$).
 
 \subsection*{Part (b): integer $s$, AD regular measures}
 \noindent In Theorems~\ref{thm:A} and~\ref{thm:B}, as in the problem, no bound for the Riesz transform on $L^2(\mu)$ is assumed.
@@ -427,7 +429,7 @@ that do not lie in one of the intervals $(n,n+\eta(n,d))$, where $2\le n\le d-2$
 \item For $d\ge12$ one has in addition the $s$ slightly larger than an integer $n$ that is not in the list; the first such pair is $(n,d)=(6,12)$.
 \end{itemize}
 The question is open only for measures without a lower mass bound: if $\mu(B(x,r))\ge c_0r^s$ for
-$x\in\operatorname{supp}\mu$ and $r>0$, the answer is yes (Section~\ref{sec:prev}). (For $0<s<1$ the answer is yes, see Section~\ref{sec:prev}.)
+$x\in\operatorname{supp}\mu$ and $r>0$, the answer is yes (Section~\ref{sec:prev}). It is also yes if balls of the same radius with centres in the support have comparable masses (see \emph{Measures with comparable balls} above). (For $0<s<1$ the answer is yes, see Section~\ref{sec:prev}.)
 \item The question of Tolsa \cite[Question~4.10]{Tol26} for measures with $\mu(B(x,r))\le Cr^n$ but without a lower bound, for all integers $2\le n\le d-1$, including $n=d-1$. (For $n=d-1$ see the statement after Theorem~\ref{thm:V}.)
 (\cite[Question~1.2(b)]{JN19} assumes the lower bound.)
 \end{itemize}
@@ -438,7 +440,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 {\raggedright\noindent Audit records: \texttt{targets/reflectionless-square-function/AUDIT.md} (Theorems~\ref{thm:I}--\ref{thm:III}), \texttt{targets/riesz-random-zoom/AUDIT.md} (Theorems~\ref{thm:IV} and~\ref{thm:V} and the statement after it; one hostile audit and one blind reconstruction for each, 30~December 2026), \texttt{targets/constant-potential-flat/AUDIT.md} (Theorems~\ref{thm:A}--\ref{thm:C} and the related statement),
 \texttt{targets/reflectionless-higher-codimension/AUDIT.md} (Theorem~\ref{thm:D}), \texttt{targets/reflectionless-positive-pairs/AUDIT.md} (Theorem~\ref{thm:E}),
 \texttt{targets/reflectionless-codim-one/AUDIT.md} (items (1)--(3)) and
-\texttt{targets/reflectionless-liouville/AUDIT.md} (item (4)), \texttt{targets/riesz-all-dimensions-3/AUDIT.md} and \texttt{targets/riesz-all-dimensions/AUDIT.md} (restrictions (1)--(3) for all $1<s<d$), \texttt{targets/riesz-max-principle-integers/AUDIT.md} (restriction (4)); hostile audits and blind reconstructions, December 2026.\\
+\texttt{targets/reflectionless-liouville/AUDIT.md} (item (4)), \texttt{targets/riesz-all-dimensions-3/AUDIT.md} and \texttt{targets/riesz-all-dimensions/AUDIT.md} (restrictions (1)--(3) for all $1<s<d$), \texttt{targets/riesz-max-principle-integers/AUDIT.md} (restriction (4)), \texttt{targets/\allowbreak riesz-all-dimensions-5/AUDIT.md} (measures with comparable balls); hostile audits and blind reconstructions, December 2026.\\
 Papers: Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for $1<s\le\frac43$, and growth}
 (\texttt{paper/\allowbreak reflectionless-cubic-identity/\allowbreak main.pdf}, 25~pp.; paper final, passed two independent paper audits). It contains complete proofs of Theorems~\ref{thm:I}--\ref{thm:III} (Theorems~1, 5 and~6 there).\\
 Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of dimension slightly larger than an integer}
