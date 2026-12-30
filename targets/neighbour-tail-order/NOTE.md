@@ -23,7 +23,7 @@ typical functions (its cost is of small-ball type); the zeros of the GEF are rig
 **3. The missing ingredient.** For a fixed point z the flow has the exact law P{tau_z > t} = e^{-2t} (Liouville and
 stationarity). This is what makes ell_z (N064) and the sampled count X_z solvable. *No such law is known for the separatrices
 of saddles.* Smallest missing lemma: for one saddle, P(its separatrix lands in a basin of area <= e^{-2T} near it) <= e^{-cT}
-("saddles sample the basins like points"), and a joint version for N saddles. A change of variables in local blocks would
+("saddles sample the basins like points"), and a joint version for N saddles. *(Note of 30 December 2026, 08:55 PT: for one saddle this is proved with the bound C exp(-T/3) for separatrices that are after the time T above the level -T^c and have a rest of diameter at least 1/2, and with C exp(-T^c) for all separatrices with a macroscopic rest; `targets/neighbour-tail-order-2`. The joint version is open.)* A change of variables in local blocks would
 give the joint version if the flux offset of each near-connection had a derivative bounded below in its own block:
 couplings need to be small only compared with this diagonal, not with the windows e^{-2T}, so (heuristically) blocks at
 logarithmic distance suffice, while independence needs distance sqrt(T). Open: a uniform lower bound for that
@@ -32,6 +32,7 @@ derivative (degenerate, winding separatrices) and bounded multiplicity on the bl
     30|**4. A cleaner test case: one saddle.** The distance D_z from a_z to its farthest neighbouring zero needs the lemma for ONE
 saddle only. Heuristics: P{D_z >= R} = exp(-R^{8/5+o(1)}), as for |z - a_z|. Known results give only
 exp(-C R^{14/5}) <= P{D_z >= R} <= C exp(-c R (log R)^{3/2}) (tree of `neighbour-tail-lower`; diameter tail of [NSV]).
+*(Note of 30 December 2026, 08:55 PT: now exp(-C R^{8/5}) <= P{D_z >= R} <= C exp(-R^{1+c}) for all R >= 1, with a very small c > 0; `targets/neighbour-tail-order-2/AUDIT.md`. The exponent 8/5 of the upper bound is still open.)*
 (N_z is to X_z what D_z is to |z - a_z|; for the sampled quantities the exponents 7/5 and 8/5 are proved.) Most promising
 route: fix the saddle by the Kac-Rice formula, use a Gaussian coordinate that keeps it critical (psi'(z) = conj(z) psi(z))
 and rotates its separatrix, and average over windows; this reduces the event to the expected area of slow points near a

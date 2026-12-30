@@ -80,6 +80,7 @@ E2. *Model problem with one saddle: the farthest neighbour.* D_z = max |b - a_z|
    above; the tree of neighbour-tail-lower below). Analogy: N_z is to X_z (sampled points, exact 7/5) what D_z is to
    |z - a_z| (one sampled point, exact 8/5). In both cases the only missing input is that saddles "sample" the fine
    structure of the basins as independent points do.
+   *(Note of 30 December 2026, 08:55 PT: both bounds are improved in `targets/neighbour-tail-order-2`: R^{1+c} <~ -log P{D_z >= R} <~ R^{8/5}.)*
 E3. *Route to the one-saddle lemma (not completed).* Kac-Rice for the zeros of F = f' - conj(z) f turns the saddle into
    a fixed point z (condition F(z) = 0). Perturbations psi with psi'(z) = conj(z) psi(z), e.g. psi = c (w-z)^2 k_z,
    keep z critical and rotate the separatrix about z. In the linear model U = (b y^2 - (b+2) x^2)/2 + eps Q, grad Q(0) = 0,
@@ -90,6 +91,7 @@ E3. *Route to the one-saddle lemma (not completed).* Kac-Rice for the zeros of F
    into the expected slow area near the saddle, which is <= C e^{-(2-o(1))T} by stationarity. Gaps: (a) degeneracy of the
    local Melnikov integral, (b) stability of the strand structure inside a window when some parent lies near z,
    (c) Kac-Rice with a non-local mark. Each is a separate technical project; not feasible today.
+   *(Note of 30 December 2026, 08:55 PT: carried out in another way in `targets/neighbour-tail-order-2`: a rotation of (f, g) for an independent copy g in place of Kac-Rice, and the second variation where the Melnikov integral is degenerate.)*
 E4. *Why fixed points are easier* (comparison with N064, solved on 22 December: -log P{ell_z > R} is of order
    R^{3/2} (log R)^{1/4}). For a fixed point the "sampling price" is exact, P{tau_z > t} = e^{-2t} (Liouville and
    stationarity), and the rest is a packing estimate (Khavinson-Neumann). For saddles no such law is known; this is the

@@ -74,3 +74,7 @@ See FIXES.md: 22 corrections (3 were required: measurability in two texts, one w
 `constructor_A.md`, `constructor_A2.md`, `constructor_A3.md` (audited versions); `constructor_A_v2.md`, `constructor_A2_v2.md`, `constructor_A3_v2.md` (corrected versions, to be cited); `apply_fixes.py`, `FIXES.md`; `audit_hostile_A.md`, `audit_hostile_A2.md`, `audit_hostile_A3.md`;
 `blind_statements_A.md`, `blind_statements_A2.md`, `blind_statements_A3.md` (what the blind readers got at level 1); `blind_level2_A.md`, `blind_level2_A3.md` (lists of lemmas for level 2; the reader of the second text got the first text and Proposition 25 instead); `blind_reconstruction_A.md`, `blind_reconstruction_A2.md`, `blind_reconstruction_A3.md`;
 `code_audit_A`, `code_audit_A2`, `code_audit_A3`, `code_blind_A` (small programs of the readers; evidence only, no proof depends on them); `MAIN_READY.txt`, `MAIN_READY_A2.txt`, `MAIN_READY_A3.txt` (notes of the constructor). In the reports the texts are called T3 or [A], D2 or [A2], A3.
+
+## Recorded
+
+30 December 2026, 08:55 PT. Published in commit 84daa822d (08:53 PT). Entered: `problems.yaml` (N066; its target stays `neighbour-tail-lower`), `catalog/openness/C1_random_zeros.md` (P037-Q4), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in `targets/neighbour-tail-order/NOTE.md`, `SKETCH.md` and `paper/near-saddle-connections/STATUS.md`. N066 stays **partial**, literature status STILL OPEN; no count changed.

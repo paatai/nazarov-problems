@@ -41,3 +41,7 @@ The form of Theorem 4 without changes of the list and without the property (P) i
 ## The sheet
 
 N129, Section 3.2, item (b) (Theorem 5); Section 3.3, item (k) (Theorem 4 with F1, together with Theorem T for small sets). No paper yet.
+
+## Recorded
+
+30 December 2026, 08:48 PT. This folder was published in commit e40882a0c (08:42 PT). Entered: `problems.yaml` (N129; its target stays `turan-exact-l2`), `catalog/openness/E1_uncertainty.md` (P004-Q5), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N129 stays **partial**, literature status STILL OPEN; no count changed.

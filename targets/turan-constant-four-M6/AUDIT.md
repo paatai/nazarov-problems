@@ -41,3 +41,7 @@ New as far as the hostile auditor and the integrator could see (short searches, 
 ## The sheet
 
 N129, Section 3.3: item (f), and the last sentence of the theorem (additional frequencies). No paper yet.
+
+## Recorded
+
+30 December 2026, 08:48 PT. This folder was published in commit e40882a0c (08:42 PT). Entered: `problems.yaml` (N129; its target stays `turan-exact-l2`), `catalog/openness/E1_uncertainty.md` (P004-Q5), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N129 stays **partial**, literature status STILL OPEN; no count changed.

@@ -26,6 +26,8 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 3. **Theorems 1.7, 1.8, Corollary 1.9:** consequences for N_z. If e^{−cN} is the right order, then this is due to long near-connections.
 4. **Propositions 7.1, 7.2:** cells of low regularity are rare; the number of critical points in cells has all exponential moments.
 
+*Later result (30 December 2026, 08:55 PT; not in the paper):* for one saddle in place of N, estimates without a restriction on the length of the near-connection are proved in `targets/neighbour-tail-order-2` (sheet N066, Theorems D, E, F). For N saddles the open points of Section 1.4 are unchanged.
+
 ## Fixes of the two audits (exact texts: `REVISIONS.md`)
 
 Both audits derived all proofs again and found no gap. Audit 1: 2 minor, 6 cosmetic. Audit 2: 2 minor, 4 cosmetic.

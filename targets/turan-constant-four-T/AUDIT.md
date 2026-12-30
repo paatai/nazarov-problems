@@ -44,3 +44,7 @@ The integrator's theorem on the open range (Theorem R). It corrects the first fo
 ## The sheet
 
 N129, Section 3.2, item (a) for small sets; Section 3.3, item (d); Section 3.4 (what is still open; its last two sentences use `consequence.md`); short proofs in Section 3.5. No paper yet. `code_constructor/`, `code_audit/`, `code_integration/`: programs, no part of a proof.
+
+## Recorded
+
+30 December 2026, 08:48 PT. This folder was published in commit e40882a0c (08:42 PT). Entered: `problems.yaml` (N129; its target stays `turan-exact-l2`), `catalog/openness/E1_uncertainty.md` (P004-Q5), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N129 stays **partial**, literature status STILL OPEN; no count changed.

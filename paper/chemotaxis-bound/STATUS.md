@@ -1130,3 +1130,5 @@ with empty standard error.
 - Paper audit 2 re-review: **PASS** (2026-12-06 05:57 PT); optional nits: Table 2 (10⁵,1), δ=0.3 entry 0.6145 vs 0.6144 over the exact window;
   '(solver (I))' in the peak-window sentence; README.txt links to targets/ files. Paper audit 1 re-review: **PASS** (2026-12-06 06:28 PT).
 - Status: **FINAL** (passed two independent paper audits).
+
+**Present files (checked on 30 December 2026, 08:48 PT):** after the change of the acknowledgment sentence on 22 December 2026, 15:18 PT `main.tex` has the md5 73ba0e805b33969fbee3d9d04b6390c6, and `main.pdf` has 72 pages; a new build of this text gives the same PDF text. The md5 values above are those of the text before that change.

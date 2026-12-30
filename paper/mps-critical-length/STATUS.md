@@ -65,3 +65,5 @@ The multiplier in the proof of Theorem F on the sheet (bound (11) there) had one
 ## Bibliography
 
 New entries: Lyubarskii–Seip (Crossref, doi 10.4171/rmi/224; abstract and introduction of the arXiv version read), Kadec (Math-Net.Ru; two papers that quote it), Young (place of the theorem taken from two papers that quote the book; the book was not opened). The paper contains a proof of Kadec's theorem. For the other entries see `STATUS_v1.md`.
+
+**Present files (checked on 30 December 2026, 08:48 PT):** after the correction of the notes on 29 December 2026, 19:49 PT `main.tex` has the md5 b0e8cc95eb2751d3851d2f370c055c5e, and `main.pdf` has 23 pages; a new build of this text gives the same PDF text. The md5 values above are those of the text before that change.

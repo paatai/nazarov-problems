@@ -82,3 +82,5 @@ Croft, Falconer and Guy (Problem A25); Nazarov, Ryabogin and Yaskin 2025 (questi
 **Added on 30 December 2026, 06:15 PT.** The papers `centres-higher-dimensions` (commit 6f516f5e0) and `centres-two-distances` (commit b7b440997) are final, version 1.0 each, after two independent paper audits each.
 
 30 December 2026, 06:41 PT. Version 4 of the sheet, part 1, was published in commit 588de7cc8 (06:35 PT). Entered: `problems.yaml` (N121, `our_status`), `catalog/openness/D_convex.md` (P139-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N121 stays **partial**; no count changed.
+
+30 December 2026, 08:48 PT. The version of this folder with Theorems 8 and 9 was published in commit 8685fcdce (08:43 PT). Entered: `problems.yaml` (N121, `our_status` and `papers`), `catalog/openness/D_convex.md` (P139-Q3; commit 2ad84ba5f), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N121 stays **partial**, literature status PARTIALLY SOLVED; no count changed.

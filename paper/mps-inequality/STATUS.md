@@ -57,3 +57,5 @@ Compilation as for version 3: no warnings, no undefined references, no overfull 
 | 967–971 (Question 9.6) | question removed; both parts are answered | [Iv2], Theorem 1.7 |
 | 974 | acknowledgment in the form now required | — |
 | bibliography | [Iv2] added | — |
+
+**Present files (checked on 30 December 2026, 08:48 PT):** after the correction of the notes on 29 December 2026, 19:49 PT `main.tex` has the md5 5483bbb35e4d4a58fc19cf735a36f8e6, and `main.pdf` has 26 pages; a new build of this text gives the same PDF text. The md5 values above are those of the text before that change.

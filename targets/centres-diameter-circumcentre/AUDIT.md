@@ -44,3 +44,7 @@ Short search on 30 December 2026 (Crossref, arXiv, web), made by the integrator.
 ## What is not claimed
 
 The value of Δ_d for any d ≥ 4; that g−o is orthogonal to the contact points for an extremal body; h*_4 = c_4/2 (numerical only). The constructor is preparing a second part with two-sided bounds for Δ_d; it is not in this folder.
+
+## Recorded
+
+30 December 2026, 08:48 PT. This folder was published in commit 8685fcdce (08:43 PT). Entered: `problems.yaml` (N121, `our_status` and `papers`), `catalog/openness/D_convex.md` (P139-Q3; commit 2ad84ba5f), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N121 stays **partial**, literature status PARTIALLY SOLVED; no count changed.
