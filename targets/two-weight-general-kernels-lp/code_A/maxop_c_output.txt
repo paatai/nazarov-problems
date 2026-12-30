@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+directional N= 4  norm >= 1.250
+directional N= 8  norm >= 1.455
+directional N=12  norm >= 1.558
+directional N=16  norm >= 1.605
+directional N=24  norm >= 1.689
+scalar      N= 4  norm >= 1.267
+scalar      N= 8  norm >= 1.625
+scalar      N=12  norm >= 1.929
+scalar      N=16  norm >= 2.084
+scalar      N=24  norm >= 2.458

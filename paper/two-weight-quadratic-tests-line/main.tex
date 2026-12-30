@@ -1,0 +1,664 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Quadratic tests for Calderon-Zygmund operators on the line with two weights},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+\allowdisplaybreaks
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\fB}{\mathfrak{B}}
+\newcommand{\bN}{\mathbf{N}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\Lip}{\mathrm{Lip}_1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\bignorm}[1]{\Bigl\lVert #1\Bigr\rVert}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\dist}{dist}
+
+\begin{document}
+
+\title[Quadratic tests on the line]{Quadratic tests for Calder\'on--Zygmund operators\\ on the line with two weights}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 42A50, 42B25, 47G10}
+\keywords{Two-weight inequality, Calder\'on--Zygmund operator, quadratic testing, Muckenhoupt condition, suppressed kernel, common point masses}
+
+\begin{abstract}
+Let $\sigma$ and $w$ be locally finite positive measures on the line, let $1<p<\infty$, and let $k$ be a Calder\'on--Zygmund kernel with bounds for two derivatives in each variable. We prove that the smoothly truncated operators $f\mapsto\int k(\cdot,y)f(y)\,d\sigma(y)$ are bounded from $L^p(\sigma)$ to $L^p(w)$ if they satisfy the two local quadratic tests on indicators of intervals and if $\sigma,w$ satisfy the two quadratic Muckenhoupt--Poisson conditions of Hyt\"onen and Vuorinen. If $|k(x,y)|\ge c|x-y|^{-1}$, then the quadratic tests alone are necessary and sufficient. No cancellation of the kernel is assumed, and the measures may have common point masses. For the Hilbert transform the second statement is contained in a recent preprint of Li, Sawyer, Shen and Wick. The passage from $p=2$ to other exponents follows their method: one weight on each side, and two changes of measure with suppressed kernels. The case $p=2$ comes from a companion paper. The new step is that for every non-degenerate kernel the tests imply the $A_2$ condition for the auxiliary measures.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\subsection{The question}\label{ss:question}
+Let $\sigma$ and $w$ be two positive measures. For which pairs is a given singular integral operator $f\mapsto T(f\sigma)$ bounded from $L^p(\sigma)$ to $L^p(w)$? Nazarov, Reznikov, Treil and Volberg \cite{NRTV13} call this the ``original (still open) question about two weight estimates for the singular integral operators''. For the Hilbert transform and $p=2$ the answer is given by a condition of Muckenhoupt type and tests on indicators of intervals \cite{LSSUT,L,Hy}; the tests alone are enough (Sawyer and Wick, see \cite[Corollary~4]{S26}). For $p\ne2$ such tests, one interval at a time, are not sufficient \cite{AST25}. Hyt\"onen and Vuorinen \cite{HV} proposed \emph{quadratic} tests in this case. In this paper we show that quadratic tests characterize the boundedness for every smooth kernel on the line that does not degenerate.
+
+\subsection{Setting}\label{ss:setting}
+Let $\sigma,w$ be positive locally finite Borel measures on $\R$. Common point masses are allowed. An \emph{interval} is a bounded interval of positive length; it may be open, closed or half-open. We write $|I|$ for the length and $c_I$ for the centre of $I$, and $\frac1p+\frac1{p'}=1$.
+
+Let $\cK(C_0)$ be the set of all kernels $k\colon\{(x,y)\in\R^2:x\ne y\}\to\R^m$ whose derivatives in $x$ and in $y$ up to order $2$ are continuous and satisfy
+\begin{equation}\label{eq:kernel}
+|\partial_x^jk(x,y)|+|\partial_y^jk(x,y)|\le C_0|x-y|^{-1-j},\qquad j=0,1,2 .
+\end{equation}
+No cancellation is assumed. Complex kernels are included ($m=2$). We call $k$ \emph{non-degenerate} (with constant $c_0>0$) if $|k(x,y)|\ge c_0|x-y|^{-1}$ for all $x\ne y$. Fix a nondecreasing $\chi\in C^\infty([0,\infty))$ with $\chi=0$ on $[0,1]$ and $\chi=1$ on $[2,\infty)$. For $0<a<b<\infty$ let $k_{a,b}(x,y)=\chi(|x-y|/a)\,\chi(b/|x-y|)\,k(x,y)$ for $x\ne y$, $k_{a,b}(x,x)=0$, and
+\begin{equation}\label{eq:Tab}
+T_{a,b}f(x)=\int k_{a,b}(x,y)f(y)\,d\sigma(y),\qquad T'_{a,b}g(y)=\int k_{a,b}(x,y)g(x)\,dw(x).
+\end{equation}
+
+Let $\cQ_p^{a,b}$ be the least constant such that for all finite families of intervals $I_i$ and real numbers $c_i$
+\begin{equation}\label{eq:test}
+\bignorm{\Bigl(\sum_ic_i^2\one_{I_i}|T_{a,b}\one_{I_i}|^2\Bigr)^{1/2}}_{L^p(w)}\le\cQ_p^{a,b}\,\bignorm{\Bigl(\sum_ic_i^2\one_{I_i}\Bigr)^{1/2}}_{L^p(\sigma)},
+\end{equation}
+and let $\cQ'^{\,a,b}_{p'}$ be the least constant in the same inequality with $(T'_{a,b},w,\sigma,p')$ in place of $(T_{a,b},\sigma,w,p)$. These are the local \emph{quadratic tests}. For $p=2$ it is enough to test one interval at a time. Let $\cA_p$ be the least constant such that for all finite families of intervals $I_i$ and Borel functions $f_i\ge0$
+\begin{equation}\label{eq:Ap}
+\bignorm{\Bigl(\sum_i\one_{I_i}\Bigl(\int_{\R\setminus I_i}\frac{f_i(y)\,d\sigma(y)}{|I_i|+|y-c_{I_i}|}\Bigr)^2\Bigr)^{1/2}}_{L^p(w)}\le\cA_p\,\bignorm{\Bigl(\sum_if_i^2\Bigr)^{1/2}}_{L^p(\sigma)},
+\end{equation}
+and let $\cA'_{p'}$ be the same constant with $(w,\sigma,p')$ in place of $(\sigma,w,p)$. The conditions $\cA_p<\infty$ and $\cA'_{p'}<\infty$ are the quadratic Muckenhoupt--Poisson conditions of \cite[(4.8)]{HV}; there the denominator is $|y-c_{I_i}|$, which changes the constants by a factor at most $3$.
+
+\subsection{Results}\label{ss:results}
+\begin{theorem}\label{thm:all}
+Let $1<p<\infty$ and $k\in\cK(C_0)$. Then for all $\sigma,w$ and all $0<a<b<\infty$
+\[
+\norm{T_{a,b}}_{L^p(\sigma)\to L^p(w)}\le C\bigl(\cA_p+\cA'_{p'}+\cQ_p^{a,b}+\cQ'^{\,a,b}_{p'}\bigr),
+\]
+where $C$ depends only on $p,m,C_0$ and $\chi$.
+\end{theorem}
+\begin{theorem}\label{thm:nondeg}
+Let $1<p<\infty$, and let $k\in\cK(C_0)$ be non-degenerate. Then for all $\sigma,w$
+\[
+C^{-1}\sup_{0<a<b<\infty}\bigl(\cQ_p^{a,b}+\cQ'^{\,a,b}_{p'}\bigr)\le\sup_{0<a<b<\infty}\norm{T_{a,b}}_{L^p(\sigma)\to L^p(w)}\le C\sup_{0<a<b<\infty}\bigl(\cQ_p^{a,b}+\cQ'^{\,a,b}_{p'}\bigr),
+\]
+where $C$ depends only on $p,m,C_0,c_0$ and $\chi$.
+\end{theorem}
+So for non-degenerate kernels the quadratic tests on indicators of intervals alone characterize the boundedness. The left inequality is an application of the theorem of Marcinkiewicz and Zygmund \cite{MZ}: a bounded linear operator $T$ from $L^p(\sigma)$ to $L^p(w)$ satisfies
+\begin{equation}\label{eq:MZ}
+\bignorm{\Bigl(\sum_i|Tf_i|^2\Bigr)^{1/2}}_{L^p(w)}\le C\,\norm T\,\bignorm{\Bigl(\sum_i|f_i|^2\Bigr)^{1/2}}_{L^p(\sigma)} ;
+\end{equation}
+take $f_i=c_i\one_{I_i}$. The components of $T'_{a,b}$ are the adjoints of the components of $T_{a,b}$, so the same argument applies to them. By \eqref{eq:MZ} the tests without the factors $\one_{I_i}$ on the left characterize the boundedness as well. For $p=2$ Theorem~\ref{thm:nondeg} is \cite[Theorem~1.2(b)]{GK}. For $p\ne2$ it is not enough to test one interval at a time, not even for the Hilbert transform \cite{AST25}. If $k$ is degenerate, Theorem~\ref{thm:all} gives a sufficient condition only. For such kernels the conditions $\cA_p,\cA'_{p'}<\infty$ need not be necessary (take $k=0$), and on the other hand the tests alone are not sufficient in general, even for $p=2$ \cite[Theorem~1.4]{GK}.
+
+\subsection{What was known, and what is new}\label{ss:known}
+Hyt\"onen and Vuorinen \cite[Conjecture~4.2]{HV} conjectured that the quadratic tests without the factors $\one_{I_i}$ on the left characterize the boundedness of the Hilbert transform. They also proposed the local tests together with the conditions $\cA_p,\cA'_{p'}<\infty$ and a weak boundedness condition \cite[(4.10)]{HV}. Sawyer and Wick \cite{SW3} proved variants of both statements for $\frac43<p<4$ and measures without common point masses, under extended energy conditions. That the local tests alone suffice, for the vector of the Riesz transforms in $\R^n$, $n\ge1$, for all measures and all $1<p<\infty$, is Theorem~1.1 of the preprint of Li, Sawyer, Shen and Wick \cite{LSSW} of 22~December 2026, which is not refereed. For doubling measures Sawyer and Wick \cite{SW} proved a quadratic theorem, with output on tripled cubes, for fractional vector Riesz transforms, all $n$ and all $1<p<\infty$; for the vector of the Riesz transforms it was improved in \cite{AST26}. For other kernels that are elliptic in the sense of Stein they assume in addition a pivotal condition \cite[Remark~3]{SW}.
+
+\emph{What is taken from \cite{LSSW}.} The scheme of Sections~\ref{sec:suppressed}--\ref{sec:all} is that of \cite[Sections~2 and~3]{LSSW}, with kernels in $\cK(C_0)$ in place of the Riesz transforms. The suppressed kernels of Section~\ref{sec:suppressed} are those of \cite[Section~3.1]{LSSW}. Condition \eqref{eq:R} is \cite[(2.1)]{LSSW}, Proposition~\ref{prop:Tb} corresponds to \cite[Theorem~2.1]{LSSW}, Lemmas~\ref{lem:suptests} and~\ref{lem:change} to \cite[Lemmas~3.1 and~3.2]{LSSW}, and Lemmas~\ref{lem:A1}--\ref{lem:select} to \cite[Lemma~2.2, (2.6)--(2.8) and Section~2.5]{LSSW}. The way in which the tails are summed in Section~\ref{ss:tails} is that of \cite[Section~2.3]{LSSW}. On the line the proofs become shorter: the components of the exceptional set are intervals, and near the diagonal Hardy's inequality at the two end points of an interval is enough. All proofs are given here, and no result of \cite{LSSW} is used.
+
+\emph{The case $p=2$.} Theorem~\ref{thm:two} below, the case $p=2$ of Theorem~\ref{thm:all}, is for real kernels \cite[Corollary~5.5]{LSSW}. We take it from the companion paper \cite{GK}, whose Theorem~1.1 (due to Li, Shen, Volberg and Wick \cite{LSVW}, with a different proof in \cite{GK}) treats tests on affine functions. This is the only ingredient that is not proved here, apart from textbook facts.
+
+\emph{What is new,} as far as we know. Theorem~\ref{thm:all} for $p\ne2$ and general kernels: given the case $p=2$, it is an observation on the method of \cite{LSSW}, where only the Riesz transforms are treated for $p\ne2$. Theorem~\ref{thm:nondeg} for $p\ne2$ and kernels other than $1/(x-y)$, also for doubling measures. The additional step is in Section~\ref{sec:nondeg}: the tests imply the $A_2$ condition for the auxiliary measures, for every non-degenerate kernel. In \cite{LSSW} this step uses the identity $(x-y)\cdot\frac1{x-y}=1$. We replace it by an iteration over scales, together with an observation of Sawyer \cite[Lemma~3]{S26}: if $I$ and $R$ are adjacent intervals, then $T\one_I=T\one_{I\cup R}-T\one_R$ on $R$. A real-valued non-degenerate $k$ has a constant sign on each side of the diagonal, and then this step is close to \cite[Lemma~3]{S26}; the iteration is needed for complex and vector-valued kernels, whose direction may turn. For $\sigma,w$ themselves and $p=2$ the $A_2$ condition is contained in \cite[Theorem~1.3(i)]{GK}, with a different proof.
+
+\subsection{About the proof}\label{ss:about}
+Let $p>2$ and $r=p/(p-2)$. By duality one has to bound $\int|T(f\sigma)|^2v_0\,dw$ for $v_0\ge0$ with $\norm{v_0}_{L^r(w)}\le1$. One chooses $v\ge v_0$ and a function $u>0$ in $L^r(\sigma)$ such that the quadratic tests turn into tests on single intervals for the pair $\mu=u^{-1}\sigma$, $\nu=vw$. This is a well-known principle for $\ell^2$-valued inequalities (Maurey, Rubio de Francia; see \cite[Chapter~VI]{GCRF}). It remains to bound $T$ from $L^2(\mu)$ to $L^2(\nu)$. Since $u\mu=\sigma$ and $v^{-1}\nu=w$, the tests for this pair are tests on the functions $u\one_I$ and $v^{-1}\one_I$, not on $\one_I$; so one needs a $Tb$ theorem for $p=2$ with these two functions. (A local two-weight $Tb$ theorem on the line for elliptic and gradient elliptic kernels is due to Sawyer, Shen and Uriarte-Tuero \cite{SSU}; we do not use it.) The theorem that we need is proved in Section~\ref{sec:change} by a change of the measure: a test on $u\one_I$ for $\mu$ is a test on $\one_I$ for the measure $u\mu$. The density $u$ has to be cut off where it is much larger than its average. There the kernel is suppressed near the diagonal (Nazarov, Treil and Volberg \cite{NTVs}), and what remains is bounded by a positive kernel of Hardy type.
+
+\subsection{Conventions}\label{ss:conv}
+$C$ denotes positive constants that may change from line to line. The functions $\chi$, $\zeta$, $\xi$ (the last two are chosen in Section~\ref{sec:suppressed}) are fixed, and we do not mention the dependence on them. All functions $f,g$ are real-valued; this is enough, because the kernels are. If $\eta$ is a measure and $f$ is a function, then $f\eta$ is the measure with density $f$ with respect to $\eta$. In Sections~\ref{sec:two}--\ref{sec:all} the kernels are scalar ($m=1$). Theorem~\ref{thm:all} for vector-valued $k$ follows, because the components of $k$ are in $\cK(C_0)$ and their tests are bounded by the tests of $k$. Suprema of quotients over intervals $I$ are taken over those $I$ for which the denominator is not zero.
+
+\section{The case \texorpdfstring{$p=2$}{p=2}}\label{sec:two}
+For two positive locally finite measures $\sigma,w$ let $\cA(\sigma,w)\ge0$ be defined by
+\begin{equation}\label{eq:A2}
+\cA(\sigma,w)^2=\sup_Iw(I)\int_{\R\setminus I}\frac{d\sigma(y)}{(|I|+|y-c_I|)^2}+\sup_I\sigma(I)\int_{\R\setminus I}\frac{dw(x)}{(|I|+|x-c_I|)^2}.
+\end{equation}
+It is symmetric, it is monotone in $\sigma$ and in $w$, and $\cA(M\sigma,w)^2=M\cA(\sigma,w)^2$ for $M>0$.
+
+\begin{lemma}\label{lem:pairs}
+$(w\times\sigma)\{(x,y)\in I\times I:x\ne y\}\le64\,\cA(\sigma,w)^2|I|^2$ for every interval $I$.
+\end{lemma}
+\begin{proof}
+Let $\tilde I\supset I$ be a half-open interval of length $2|I|$. For $x\ne y$ in $I$ let $S$ be the smallest dyadic subinterval of $\tilde I$ that contains both points. They lie in different halves $S_1\ni x$, $S_2\ni y$ of $S$, and $|S_1|+|y-c_{S_1}|\le2|S|$ on $S_2$. So $w(S_1)\sigma(S_2)\le4|S|^2\cA(\sigma,w)^2$. There are $2^j$ intervals $S$ of length $2^{1-j}|I|$, each with two choices of $(S_1,S_2)$, and $\sum_{j\ge0}2^j\cdot2\cdot4\cdot4^{1-j}=64$.
+\end{proof}
+
+\begin{lemma}[Hardy's inequality]\label{lem:hardy}
+For $z\in\R$ let $L_z(x,y)=\max(|x-z|,|y-z|)^{-1}$ if $x\ne y$, and $L_z(x,x)=0$. Then for all $f,g\ge0$
+\[
+\iint L_z(x,y)f(y)g(x)\,d\sigma(y)dw(x)\le C\cA(\sigma,w)\,\norm f_{L^2(\sigma)}\norm g_{L^2(w)} .
+\]
+\end{lemma}
+\begin{proof}
+Let $\cA=\cA(\sigma,w)$ and $d(x)=|x-z|$. We split the set of the pairs $x\ne y$ into parts, which may overlap.
+
+\emph{(a) $x=z$ or $y=z$.} Apply \eqref{eq:A2} to intervals with the centre $z$ whose lengths tend to $0$. By monotone convergence $w(\{z\})\int_{y\ne z}d(y)^{-2}d\sigma(y)\le\cA^2$ and $\sigma(\{z\})\int_{x\ne z}d(x)^{-2}dw(x)\le\cA^2$. With the Cauchy--Schwarz inequality this bounds the two parts by $\cA\norm f\norm g$.
+
+\emph{(b) $2^i\le d(x),d(y)<2^{i+1}$ for some $i\in\Z$.} For fixed $i$ all these points lie in an interval of length $2^{i+2}$, and $L_z\le2^{-i}$. By the Cauchy--Schwarz inequality and Lemma~\ref{lem:pairs} this part is at most $C\cA\norm{f_i}\norm{g_i}$, where $f_i,g_i$ are the restrictions to $\{2^i\le d<2^{i+1}\}$. Sum over $i$.
+
+\emph{(c) $0<d(y)<d(x)$.} Here $L_z(x,y)=d(x)^{-1}$. Let $B=3\cA$. The interval $I=\{d<\rho\}$ in \eqref{eq:A2} gives
+\begin{equation}\label{eq:SW}
+\sigma\{0<d<\rho\}\,W(\rho)\le B^2,\qquad W(\rho)=\int_{\{d(x)\ge\rho\}}d(x)^{-2}\,dw(x),\qquad\rho>0,
+\end{equation}
+because $|I|+d(x)\le3d(x)$ off $I$. We may assume that $W(\rho)<\infty$ for all $\rho$; if $W(\rho)=\infty$ for one $\rho$, then this holds for all $\rho$, and there are no points $y$ with $d(y)>0$, up to a null set of $\sigma$. Let $S(t)=\sigma\{0<d\le t\}$ and $W^+(t)=\int_{\{d(x)>t\}}d(x)^{-2}dw(x)$. If $\rho$ decreases to $t$ in \eqref{eq:SW}, we get $S(t)W^+(t)\le B^2$. We use the following fact: if $\eta$ is a measure on $(0,\infty)$ and $E$ is an interval $(0,t)$ or $(t,\infty)$ with $\eta(E)<\infty$, then
+\[
+\int_E\eta\bigl((0,s]\cap E\bigr)^{-1/2}d\eta(s)\le2\eta(E)^{1/2},\qquad\int_E\eta\bigl([s,\infty)\cap E\bigr)^{-1/2}d\eta(s)\le2\eta(E)^{1/2}.
+\]
+Indeed, the $\eta$-measure of the points $s\in E$ with $\eta((0,s]\cap E)\le\tau$ is at most $\tau$, so the first integral is at most $\int_0^{\eta(E)}\tau^{-1/2}d\tau$; the second one is similar. By the Cauchy--Schwarz inequality with the weight $S(d(y))^{1/2}$, the first fact and \eqref{eq:SW} with $\rho=d(x)$,
+\begin{align*}
+\Bigl(\int_{\{0<d(y)<d(x)\}}f\,d\sigma\Bigr)^2&\le2\,\sigma\{0<d<d(x)\}^{1/2}\int_{\{0<d(y)<d(x)\}}f(y)^2S(d(y))^{1/2}d\sigma(y)\\
+&\le2B\,W(d(x))^{-1/2}\int_{\{0<d(y)<d(x)\}}f(y)^2S(d(y))^{1/2}d\sigma(y)
+\end{align*}
+for $w$-almost all $x$. Multiply by $d(x)^{-2}$ and integrate with respect to $w$. By Fubini's theorem and the second fact we obtain
+\[
+\int\Bigl(\frac1{d(x)}\int_{\{0<d(y)<d(x)\}}f\,d\sigma\Bigr)^2dw(x)\le4B\int f(y)^2\,S(d(y))^{1/2}\,W^+(d(y))^{1/2}\,d\sigma(y)\le4B^2\norm f^2 .
+\]
+So this part is at most $2B\norm f\norm g$.
+
+\emph{(d) $0<d(x)<d(y)$.} This is (c) with $(\sigma,f)$ and $(w,g)$ exchanged.
+\end{proof}
+The argument in (c) is that of Muckenhoupt \cite{Mu}.
+
+Let $\cK_*(C_0)$ be the set of all real-valued $\kappa\in\cK(C_0)$ for which there are $0<a<b<\infty$ with $\kappa(x,y)=0$ unless $a\le|x-y|\le b$; we put $\kappa(x,x)=0$. For a measure $\eta$ (with finite total variation on bounded sets) let
+\[
+T_\kappa\eta(x)=\int\kappa(x,y)\,d\eta(y),\qquad T^*_\kappa\eta(y)=\int\kappa(x,y)\,d\eta(x).
+\]
+For a function $g$ and measures $\alpha,\beta$ let
+\begin{equation}\label{eq:tests}
+\bT(\kappa,g;\alpha,\beta)=\sup_I\frac{\norm{\one_IT_\kappa(g\one_I\alpha)}_{L^2(\beta)}}{\norm{g\one_I}_{L^2(\alpha)}},\qquad\bT^*(\kappa,f;\beta,\alpha)=\sup_I\frac{\norm{\one_IT^*_\kappa(f\one_I\beta)}_{L^2(\alpha)}}{\norm{f\one_I}_{L^2(\beta)}} .
+\end{equation}
+In the first constant $g$ is a function on the side of $\alpha$, in the second one $f$ is a function on the side of $\beta$. Let $\bN(\kappa;\alpha,\beta)$ be the norm of $f\mapsto T_\kappa(f\alpha)$ from $L^2(\alpha)$ to $L^2(\beta)$. It is also the norm of $g\mapsto T^*_\kappa(g\beta)$ from $L^2(\beta)$ to $L^2(\alpha)$.
+
+\begin{lemma}[from indicators to affine functions]\label{lem:affine}
+Let $\kappa\in\cK_*(C_0)$. For every interval $I$ and every affine function $q$
+\[
+\norm{T_\kappa(q\one_I\sigma)}_{L^2(w)}\le C\bigl(\cA(\sigma,w)+\bT(\kappa,1;\sigma,w)\bigr)\norm{q\one_I}_{L^2(\sigma)},\qquad C=C(C_0).
+\]
+\end{lemma}
+This is \cite[Proposition~8.2]{GK}; for the Hilbert transform the argument is due to \cite[Section~10]{LSVW}, see also the proof of \cite[Corollary~5.5]{LSSW}. We give the proof, because we need it for one fixed kernel.
+\begin{proof}
+Let $q\ne0$, and let $Z$ consist of the end points of $I$ and, if $q$ is not constant, of the zero $z_0$ of $q$. Let $s(x)=\dist(x,Z)$ and $\theta=2^{-7}$. We write $T_\kappa(q\one_I\sigma)(x)=F_{\mathrm{far}}(x)+F_{\mathrm{near}}(x)$ with the integrals over $\{y\in I:|x-y|\ge\theta s(x)\}$ and $\{y\in I:|x-y|<\theta s(x)\}$.
+
+\emph{The far part.} Let $z\in Z$ be a point nearest to $x$. If $|x-y|\ge\theta s(x)$, then $|x-z|\le\theta^{-1}|x-y|$ and $|y-z|\le(1+\theta^{-1})|x-y|$. So $|\kappa(x,y)|\le C\sum_{z\in Z}L_z(x,y)$ there, and $\norm{F_{\mathrm{far}}}_{L^2(w)}\le C\cA(\sigma,w)\norm{q\one_I}_{L^2(\sigma)}$ by Lemma~\ref{lem:hardy}.
+
+\emph{The near part.} If $x\notin I$ and $y\in I$, then an end point of $I$ lies between $x$ and $y$ (or is one of them), so $|x-y|\ge s(x)$ and $F_{\mathrm{near}}(x)=0$. For $l\in\Z$ let $G$ run through the half-open dyadic intervals of length $\theta2^l$, and let $E=E(l,G)=\{x\in I\cap G:2^l\le s(x)<2^{l+1}\}$. These sets are disjoint and cover $\{x\in I:s(x)>0\}$. Let $E\ne\emptyset$, and let $J$ be the closed interval of length $5|G|$ with the same centre as $G$. Fix $x\in E$. If $|x-y|<\theta s(x)$, then $|x-y|<2|G|$ and $y\in J$. For $y\in J$ we have $|x-y|\le3|G|\le3\theta s(x)<\frac1{40}s(x)$. So $J$ contains no point of $Z$, and $J\subset I$. Moreover $|q(y)-q(x)|\le2^{-l}|x-y||q(x)|$ and $\sup_J|q|\le2\inf_J|q|$: this is trivial if $q$ is constant, and otherwise $q(y)/q(x)=(y-z_0)/(x-z_0)$ and $|x-z_0|\ge s(x)\ge2^l$. Hence
+\[
+F_{\mathrm{near}}(x)=q(x)\,T_\kappa(\one_J\sigma)(x)+\int_J\kappa(x,y)(q(y)-q(x))\,d\sigma(y)-\int_{\{y\in J:|x-y|\ge\theta s(x)\}}\kappa(x,y)q(y)\,d\sigma(y),
+\]
+and the last two terms are at most $C2^{-l}\sup_J|q|\,\sigma(J\setminus\{x\})$. In $L^2(w)$ the first term, multiplied by $\one_E$, is at most $2\inf_J|q|\,\bT(\kappa,1;\sigma,w)\sigma(J)^{1/2}$. For the other two we use Lemma~\ref{lem:pairs}:
+\[
+\int_J\sigma(J\setminus\{x\})^2dw(x)\le\sigma(J)\,(w\times\sigma)\{(x,y)\in J\times J:x\ne y\}\le C\cA(\sigma,w)^2|J|^2\sigma(J),\qquad|J|\le2^l.
+\]
+So $\norm{\one_EF_{\mathrm{near}}}_{L^2(w)}\le C(\cA(\sigma,w)+\bT(\kappa,1;\sigma,w))\norm{q\one_J}_{L^2(\sigma)}$. If $y\in J(l,G)$ and $x\in E(l,G)$, then $|s(y)-s(x)|\le\frac1{40}s(x)$, so $2^{l-1}<s(y)<2^{l+2}$; for given $y$ this is possible for at most three $l$, and for given $l$ at most six of the intervals $J$ contain $y$. So the intervals $J$ have bounded overlap, and the lemma follows by summation of the squares.
+\end{proof}
+
+\begin{theorem}\label{thm:two}
+For all $\kappa\in\cK_*(C_0)$ and all positive locally finite measures $\sigma,w$
+\[
+\bN(\kappa;\sigma,w)\le C\bigl(\cA(\sigma,w)+\bT(\kappa,1;\sigma,w)+\bT^*(\kappa,1;w,\sigma)\bigr),\qquad C=C(C_0).
+\]
+\end{theorem}
+\begin{proof}
+Let $\kappa(x,y)=0$ unless $a\le|x-y|\le b$. Then $\kappa_{a/2,2b}=\kappa$. So \cite[Theorem~1.1]{GK} with $n=1$ bounds $\bN(\kappa;\sigma,w)$ by $C$ times the sum of $\cA(\sigma,w)$ and of the tests of $T_\kappa$ and $T_\kappa^*$ on the functions $q\one_I$ with affine $q$. Apply Lemma~\ref{lem:affine} to $\kappa(x,y)$ and to $\kappa(y,x)$.
+\end{proof}
+It is important that no lower bound for $|\kappa|$ is assumed here: we shall apply the theorem to kernels that vanish in a neighbourhood of a part of the diagonal.
+
+\section{Suppressed kernels}\label{sec:suppressed}
+Let $\Lip$ be the set of all functions $\varphi\colon\R\to[0,\infty)$ with $|\varphi(x)-\varphi(y)|\le|x-y|$. Fix $\zeta\in C_c^\infty((-1,1))$ with $\zeta\ge0$ and $\int\zeta=1$, and a nonincreasing $\xi\in C^\infty(\R)$ with $\xi=1$ on $(-\infty,65]$ and $\xi=0$ on $[255,\infty)$. For $\varphi\in\Lip$, $x\ne y$ and $\rho=|x-y|$ let
+\[
+\varphi_\rho(x)=\int\varphi(x-\rho t)\zeta(t)\,dt,\qquad W_\varphi(x,y)=\xi\Bigl(\frac{\varphi_\rho(x)}\rho\Bigr)\,\xi\Bigl(\frac{\varphi_\rho(y)}\rho\Bigr),
+\]
+and $\kappa_\varphi(x,y)=\kappa(x,y)W_\varphi(x,y)$, $\kappa_\varphi(x,x)=0$. So $\kappa_0=\kappa$, and $W_\varphi$ is symmetric.
+
+\begin{lemma}\label{lem:sup}
+Let $\varphi\in\Lip$, $x\ne y$ and $\rho=|x-y|$.
+\begin{enumerate}
+\item[(a)] $W_\varphi(x,y)=0$ if $\max(\varphi(x),\varphi(y))\ge256\rho$, and $W_\varphi(x,y)=1$ if $\max(\varphi(x),\varphi(y))\le64\rho$.
+\item[(b)] If $\kappa\in\cK_*(C_0)$, then $\kappa_\varphi\in\cK_*(C_1)$ and $|\kappa_\varphi|\le|\kappa|$, where $C_1$ depends only on $C_0$.
+\item[(c)] Let $\psi\in\Lip$ and $\psi(x),\psi(y)\le\rho$. Then $W_{\max(\varphi,\psi)}(x,y)=W_\varphi(x,y)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) follows from $|\varphi_\rho-\varphi|\le\rho$.
+
+(b) We have to show that $|\partial_x^jW_\varphi|+|\partial_y^jW_\varphi|\le C\rho^{-j}$ for $j=1,2$. Consider $\varphi_\rho(x)=\int\varphi(t)\rho^{-1}\zeta((x-t)/\rho)\,dt$ as a function of $(x,\rho)$, $\rho>0$. The derivatives of order $i\ge1$ of $\rho^{-1}\zeta((x-t)/\rho)$ with respect to $(x,\rho)$ have integral $0$ in $t$, they vanish for $|x-t|>\rho$, and their norms in $L^1(dt)$ are at most $C\rho^{-i}$. If we replace $\varphi(t)$ by $\varphi(t)-\varphi(x_0)$ and then put $x_0=x$, we see that the derivatives of order $i$ of $\varphi_\rho(x)$ are at most $C\rho^{1-i}$. If a derivative of $\xi$ at the point $\varphi_\rho(x)/\rho$ is not zero, then $\varphi_\rho(x)\le255\rho$, and so the derivatives of order $i$ of $\varphi_\rho(x)/\rho$ are at most $C\rho^{-i}$ there. Now use the chain rule with $\rho=\pm(x-y)$.
+
+(c) If $\max(\varphi(x),\varphi(y))\le64\rho$, then the same is true for $\max(\varphi,\psi)$, and both sides are $1$. Otherwise $\varphi>63\rho$ at $x$ and at $y$. If $|t-x|\le\rho$ or $|t-y|\le\rho$, then $\varphi(t)>62\rho$ and $\psi(t)\le2\rho$, so $\max(\varphi,\psi)=\varphi$ at $t$. These are the only values that enter into $W(x,y)$.
+\end{proof}
+
+From now on up to the end of Section~\ref{sec:change} we fix $\kappa\in\cK_*(C_0)$. The letters $\alpha,\beta$ denote finite positive Borel measures on $\R$ with bounded support.
+
+\begin{lemma}\label{lem:suptests}
+Let $g$ be a function with $0<\int g^2d\alpha<\infty$, and let $\varphi\in\Lip$. Then
+\[
+\bT(\kappa_\varphi,g;\alpha,\beta)\le C\bigl(\bT(\kappa,g;\alpha,\beta)+\cA(\alpha,\beta)\bigr),\qquad C=C(C_0),
+\]
+and the same is true for $\bT^*(\,\cdot\,,f;\beta,\alpha)$ if $0<\int f^2d\beta<\infty$.
+\end{lemma}
+\begin{proof}
+Let $Q$ be an interval, and let $\cJ$ be the set of the maximal half-open dyadic intervals $J$ with $2^{12}|J|\le\inf_J\varphi$. They are disjoint, their union is $\{\varphi>0\}$, and since the dyadic interval of length $2|J|$ that contains $J$ is not admissible,
+\begin{equation}\label{eq:whitney}
+2^{12}|J|\le\varphi\le2^{14}|J|\quad\text{on }J .
+\end{equation}
+If $\varphi(x)=0$, then $\varphi(y)\le|x-y|$ for all $y$, so $T_{\kappa_\varphi}(g\one_Q\alpha)(x)=T_\kappa(g\one_Q\alpha)(x)$ by Lemma~\ref{lem:sup}(a). Now let $x\in J\cap Q$, $J\in\cJ$, and let $3J$ be the interval of length $3|J|$ with the same centre. For $y\in3J$ we have $|x-y|\le2|J|\le\varphi(x)/256$, so $\kappa_\varphi(x,y)=0$. Hence
+\begin{equation}\label{eq:threeterms}
+T_{\kappa_\varphi}(g\one_Q\alpha)(x)=T_\kappa(g\one_Q\alpha)(x)-T_\kappa(g\one_{Q\cap3J}\alpha)(x)+\int_{Q\setminus3J}(\kappa_\varphi-\kappa)(x,y)g(y)\,d\alpha(y).
+\end{equation}
+Let $y\notin3J$, $\rho=|x-y|$ and $\kappa_\varphi(x,y)\ne\kappa(x,y)$. Then $\rho\ge|J|$ and $\max(\varphi(x),\varphi(y))>64\rho$. So $\varphi(x)>63\rho$ and $\rho\le2^9|J|$. Let $J^*$ be the interval of length $2^{11}|J|$ with the same centre as $J$. The last integral in \eqref{eq:threeterms} is at most $C|J|^{-1}\int_{Q\cap(J^*\setminus3J)}|g|\,d\alpha$. By Lemma~\ref{lem:pairs} its norm in $L^2(\beta|_{J})$ is at most
+\[
+C|J|^{-1}\beta(J)^{1/2}\alpha(J^*\setminus3J)^{1/2}\norm{g\one_{Q\cap J^*}}_{L^2(\alpha)}\le C\cA(\alpha,\beta)\norm{g\one_{Q\cap J^*}}_{L^2(\alpha)} .
+\]
+By \eqref{eq:whitney} $\varphi$ is between $2^{11}|J|$ and $2^{15}|J|$ on $J^*$. So the intervals $J^*$, $J\in\cJ$, have bounded overlap. If $J\cap Q\ne\emptyset$, then $Q\cap3J$ is an interval of positive length that contains $J\cap Q$, and we can use the test on it. We obtain
+\begin{align*}
+\norm{\one_QT_{\kappa_\varphi}(g\one_Q\alpha)}_{L^2(\beta)}&\le\bT(\kappa,g;\alpha,\beta)\Bigl(\norm{g\one_Q}+\Bigl(\sum_{J\in\cJ}\norm{g\one_{Q\cap3J}}^2\Bigr)^{1/2}\Bigr)+C\cA(\alpha,\beta)\Bigl(\sum_{J\in\cJ}\norm{g\one_{Q\cap J^*}}^2\Bigr)^{1/2}\\
+&\le C\bigl(\bT(\kappa,g;\alpha,\beta)+\cA(\alpha,\beta)\bigr)\norm{g\one_Q},
+\end{align*}
+where the norms without index are those of $L^2(\alpha)$. The second claim is proved in the same way.
+\end{proof}
+
+\section{Change of the measure and a two-weight \texorpdfstring{$Tb$}{Tb} theorem}\label{sec:change}
+Let $0<\delta\le1$ and $C_R\ge1$. We say that a pair $(\alpha,g)$, where $g>0$ $\alpha$-almost everywhere, satisfies \eqref{eq:R} if for every interval $I$ with $\alpha(I)>0$ the average $m_I=\alpha(I)^{-1}\int_Ig\,d\alpha$ is finite and
+\begin{equation}\label{eq:R}\tag{R}
+\int_Ig^{2+\delta}d\alpha\le C_R\,m_I^{2+\delta}\alpha(I),\qquad\alpha\{x\in I:g(x)<tm_I\}\le C_R\,t^\delta\alpha(I)\quad\text{for }0<t<1 .
+\end{equation}
+The pair $(\alpha,1)$ satisfies \eqref{eq:R}. If $(\alpha,g)$ satisfies \eqref{eq:R}, then so does $(\one_J\alpha,g)$ for every interval $J$, with the same constants (if $I\cap J$ is one point, both inequalities are trivial).
+
+For $\psi\in\Lip$ let
+\begin{gather*}
+\bN_\psi(\alpha,\beta)=\sup_\varphi\bN(\kappa_\varphi;\alpha,\beta),\qquad\bT_\psi(g;\alpha,\beta)=\sup_\varphi\bT(\kappa_\varphi,g;\alpha,\beta),\qquad\bT^*_\psi(f;\beta,\alpha)=\sup_\varphi\bT^*(\kappa_\varphi,f;\beta,\alpha),
+\end{gather*}
+where $\varphi$ runs through all $\varphi\in\Lip$ with $\varphi\ge\psi$. Since $\kappa$ is bounded,
+\begin{equation}\label{eq:finite}
+\bN_\psi(\alpha,\beta)\le\sup|\kappa|\,(\alpha(\R)\beta(\R))^{1/2}<\infty .
+\end{equation}
+
+\begin{lemma}\label{lem:change}
+Let $\fB$ be a set of pairs $(\beta,f)$, where $f>0$ $\beta$-almost everywhere and $f\in L^2(\beta)$, such that $(\beta,f)\in\fB$ implies $(\one_J\beta,f)\in\fB$ for all intervals $J$. Suppose that there is a constant $C_*$ with
+\begin{equation}\label{eq:hyp}
+\bN_\psi(\alpha,\beta)\le C_*\bigl(\cA(\alpha,\beta)+\bT_\psi(1;\alpha,\beta)+\bT^*_\psi(f;\beta,\alpha)\bigr)\quad\text{for all $\alpha$, all $(\beta,f)\in\fB$ and all $\psi\in\Lip$.}
+\end{equation}
+Then for all $(\alpha,g)$ with \eqref{eq:R}, all $(\beta,f)\in\fB$ and all $\psi\in\Lip$
+\begin{equation}\label{eq:concl}
+\bN_\psi(\alpha,\beta)\le C\bigl(\cA(\alpha,\beta)+\bT_\psi(g;\alpha,\beta)+\bT^*_\psi(f;\beta,\alpha)\bigr),
+\end{equation}
+where $C$ depends only on $C_0,C_*,C_R$ and $\delta$.
+\end{lemma}
+So the test function $1$ on the side of $\alpha$ is replaced by $g$. The point is that \eqref{eq:hyp} is assumed for \emph{all} measures $\alpha$ with one constant.
+\begin{proof}
+Let $F$ be the sum of the three constants on the right side of \eqref{eq:concl}, and $\bN=\bN_\psi(\alpha,\beta)$. We may assume that $F<\infty$. We shall prove that for every $\eps>0$
+\begin{equation}\label{eq:absorb}
+\bT_\psi(1;\alpha,\beta)\le C_\eps F+\eps\bN,\qquad C_\eps=C(\eps,C_0,C_*,C_R,\delta).
+\end{equation}
+Then \eqref{eq:hyp} with $\eps=1/(2C_*)$ and \eqref{eq:finite} give \eqref{eq:concl}. In the proof of \eqref{eq:absorb} the constants $C$ depend on $C_0,C_*,C_R,\delta$.
+
+Fix $\varphi\in\Lip$ with $\varphi\ge\psi$ and an interval $Q$ with $\alpha(Q)>0$, and put $X=g/m_Q$. Let $\lambda\ge1$, $M\ge\lambda$ and $0<t<1$ be numbers that will be chosen at the end.
+
+\emph{Step 1: the exceptional set.} Let $O$ be the union of all intervals $I\subset Q$ with $\alpha(I)>0$ and $m_I>\lambda m_Q$. It is the union of countably many of these intervals (their interiors have a countable subcover, and every other point of $O$ is an end point of a component of the union of the interiors), and every finite union of intervals is the union of a subfamily in which no point belongs to more than two intervals. For such a subfamily $\sum\alpha(I)\le(\lambda m_Q)^{-1}\sum\int_Ig\,d\alpha\le2(\lambda m_Q)^{-1}\int_Qg\,d\alpha$. Hence
+\begin{equation}\label{eq:O}
+\alpha(O)\le\frac2\lambda\,\alpha(Q).
+\end{equation}
+Let $J_1,J_2,\dots$ be the connected components of $O$; they are intervals. Let $\omega(x)=\dist(x,\R\setminus J_j)$ for $x\in J_j$ and $\omega=0$ outside $O$. Then $\omega\in\Lip$. Put $\varphi_1=\max(\varphi,\omega)$. So $\kappa_{\varphi_1}$ is suppressed near the diagonal of $J_j\times J_j$; see Figure~\ref{fig:O}. For $x\in Q$, $y\in Q\setminus O$, $x\ne y$ we have $\omega(y)=0$ and $\omega(x)\le|x-y|$, and Lemma~\ref{lem:sup}(c) gives
+\begin{equation}\label{eq:same}
+\kappa_{\varphi_1}(x,y)=\kappa_\varphi(x,y)\qquad\text{for }x\in Q,\ y\in Q\setminus O .
+\end{equation}
+
+\emph{Step 2: the new measures.} Let $h=\min(X,M)$, $\alpha_1=h\one_Q\alpha\le M\alpha$ and $\beta_1=\one_Q\beta$. Then $(\beta_1,f)\in\fB$. We apply \eqref{eq:hyp} to $\alpha_1$, $(\beta_1,f)$ and $\varphi_1$ in place of $\alpha$, $(\beta,f)$ and $\psi$. Clearly
+\begin{equation}\label{eq:easy}
+\cA(\alpha_1,\beta_1)\le M^{1/2}\cA(\alpha,\beta)\le M^{1/2}F,\qquad\bT^*_{\varphi_1}(f;\beta_1,\alpha_1)\le M^{1/2}\bT^*_\psi(f;\beta,\alpha)\le M^{1/2}F .
+\end{equation}
+For the second inequality replace $I$ in \eqref{eq:tests} by $I\cap Q$; if this is one point, the term is zero because $\kappa_{\varphi}(x,x)=0$. We claim that
+\begin{equation}\label{eq:claim}
+\bT_{\varphi_1}(1;\alpha_1,\beta_1)\le C\bigl(M^{1/2}F+\lambda^{(1+\delta)/2}M^{-\delta/2}\bN\bigr)\qquad\text{if }C_R(\lambda/M)^{1+\delta}\le\tfrac12 .
+\end{equation}
+
+\emph{Step 3: proof of \eqref{eq:claim}.} Let $\varphi'\in\Lip$ with $\varphi'\ge\varphi_1$, let $A$ be the intersection of $Q$ with an interval, and let $\alpha_1(A)>0$. We may assume that $A$ is an interval. We have to estimate $\norm{\one_AT_{\kappa_{\varphi'}}(\one_A\alpha_1)}_{L^2(\beta)}$. Let $D=m_A/m_Q$; this is the average of $X$ on $A$ with respect to $\alpha$.
+
+\emph{Case 1: $D\le\lambda$.} On $Q$ write $h=X-e$ with $e=\max(X-M,0)$. Then $e\le M^{-1-\delta}X^{2+\delta}$ and $e^2\le M^{-\delta}X^{2+\delta}$, and $\int_AX^{2+\delta}d\alpha\le C_RD^{2+\delta}\alpha(A)$ by \eqref{eq:R}. Hence
+\[
+\alpha_1(A)=D\alpha(A)-\int_Ae\,d\alpha\ge D\alpha(A)\bigl(1-C_R(D/M)^{1+\delta}\bigr)\ge\tfrac12D\alpha(A),
+\]
+and with H\"older's inequality for the first estimate
+\[
+\norm{X\one_A}_{L^2(\alpha)}^2\le CD^2\alpha(A)\le C\lambda\,\alpha_1(A),\qquad\norm{e\one_A}_{L^2(\alpha)}^2\le CM^{-\delta}D^{2+\delta}\alpha(A)\le CM^{-\delta}\lambda^{1+\delta}\alpha_1(A).
+\]
+Since $\one_A\alpha_1=m_Q^{-1}g\one_A\alpha-e\one_A\alpha$ and $\varphi'\ge\psi$, it follows that
+\[
+\norm{\one_AT_{\kappa_{\varphi'}}(\one_A\alpha_1)}_{L^2(\beta)}\le F\norm{X\one_A}_{L^2(\alpha)}+\bN\norm{e\one_A}_{L^2(\alpha)}\le C\bigl(\lambda^{1/2}F+\lambda^{(1+\delta)/2}M^{-\delta/2}\bN\bigr)\alpha_1(A)^{1/2}.
+\]
+
+\emph{Case 2: $D>\lambda$.} Then $A$ is one of the intervals in the definition of $O$. So $A\subset J_j$ for some $j$, and $\varphi'(x)\ge\omega(x)\ge\dist(x,\R\setminus A)$ for $x\in A$. Let $x,y\in A$, $x\ne y$, $\kappa_{\varphi'}(x,y)\ne0$, and let $z$ be the end point of $A$ that is nearest to $x$. By Lemma~\ref{lem:sup}(a) $|x-z|=\dist(x,\R\setminus A)\le\varphi'(x)<256|x-y|$ and $|y-z|<257|x-y|$. Therefore
+\[
+|\kappa_{\varphi'}(x,y)|\le\frac{C_0}{|x-y|}\le257\,C_0\sum_zL_z(x,y)\qquad(x,y\in A),
+\]
+where the sum is over the two end points $z$ of $A$. By Lemma~\ref{lem:hardy} for $\alpha_1,\beta_1$ and \eqref{eq:easy} the norm that we have to estimate is at most $C\cA(\alpha_1,\beta_1)\alpha_1(A)^{1/2}\le CM^{1/2}F\alpha_1(A)^{1/2}$. No test was used in this case. This proves \eqref{eq:claim}.
+
+\emph{Step 4: back to $\alpha$.} By \eqref{eq:hyp}, \eqref{eq:easy} and \eqref{eq:claim}
+\[
+\bN_1:=\bN_{\varphi_1}(\alpha_1,\beta_1)\le C\bigl(M^{1/2}F+\lambda^{(1+\delta)/2}M^{-\delta/2}\bN\bigr).
+\]
+Let $E=\{y\in Q\setminus O:X(y)\ge t\}$ and $E'=\{y\in Q\setminus O:X(y)<t\}$. By \eqref{eq:same} we have on $Q$
+\[
+T_{\kappa_\varphi}(\one_Q\alpha)=T_{\kappa_{\varphi_1}}(h^{-1}\one_E\alpha_1)+T_{\kappa_{\varphi_1}}(\one_{E'}\alpha)+T_{\kappa_\varphi}(\one_O\alpha).
+\]
+Since $h\ge t$ on $E$, the norm of the first term in $L^2(\beta_1)$ is at most $\bN_1(\int_Eh^{-2}d\alpha_1)^{1/2}=\bN_1(\int_Eh^{-1}d\alpha)^{1/2}\le t^{-1/2}\bN_1\alpha(Q)^{1/2}$. By \eqref{eq:R} and \eqref{eq:O} the norms of the other two terms are at most $\bN(C_Rt^\delta\alpha(Q))^{1/2}$ and $\bN(\frac2\lambda\alpha(Q))^{1/2}$. So
+\[
+\bT_\psi(1;\alpha,\beta)\le t^{-1/2}\bN_1+\bigl(C_R^{1/2}t^{\delta/2}+(2/\lambda)^{1/2}\bigr)\bN .
+\]
+
+\emph{Choice of the numbers.} Insert the estimate for $\bN_1$. Given $\eps$, choose first $\lambda$ and $t$ so that $C_R^{1/2}t^{\delta/2}+(2/\lambda)^{1/2}\le\frac\eps2$, and then $M$ so large that $C_R(\lambda/M)^{1+\delta}\le\frac12$ and $Ct^{-1/2}\lambda^{(1+\delta)/2}M^{-\delta/2}\le\frac\eps2$. Since $\varphi$ and $Q$ were arbitrary, this proves \eqref{eq:absorb} and the lemma.
+\end{proof}
+
+\begin{figure}[ht]
+\begin{tikzpicture}[x=0.95cm,y=0.95cm]
+\draw (0,0) rectangle (6,6);
+\draw[dashed] (0,0)--(6,6);
+\fill[gray!45] (0.8,0.8) .. controls (1.35,1.75) .. (2.6,2.6) .. controls (1.75,1.35) .. (0.8,0.8);
+\fill[gray!45] (3.4,3.4) .. controls (3.7,3.9) .. (4.4,4.4) .. controls (3.9,3.7) .. (3.4,3.4);
+\draw (0.8,0.8) rectangle (2.6,2.6);
+\draw (3.4,3.4) rectangle (4.4,4.4);
+\node at (0.95,2.95) {\small $J_1\times J_1$};
+\node at (3.45,4.7) {\small $J_2\times J_2$};
+\node[right] at (6.05,3) {$Q\times Q$};
+\draw[->] (-0.3,-1.6)--(6.5,-1.6) node[right] {$x$};
+\draw[thick] (0,-1.6)--(0.8,-1.6)--(1.7,-0.7)--(2.6,-1.6)--(3.4,-1.6)--(3.9,-1.1)--(4.4,-1.6)--(6,-1.6);
+\node at (2.65,-0.8) {$\omega(x)$};
+\draw (0,-1.5)--(0,-1.7); \draw (6,-1.5)--(6,-1.7);
+\node[below] at (1.7,-1.6) {$J_1$}; \node[below] at (3.9,-1.6) {$J_2$};
+\end{tikzpicture}
+\caption{The function $\omega$ and the kernel $\kappa_{\varphi_1}$ (schematic). In the grey regions, near the diagonal of $J_j\times J_j$, the kernel is suppressed. It is unchanged if $x$ or $y$ lies outside $O=J_1\cup J_2\cup\cdots$.}\label{fig:O}
+\end{figure}
+
+\begin{proposition}\label{prop:Tb}
+Let $(\alpha,g)$ and $(\beta,f)$ satisfy \eqref{eq:R}. Then
+\[
+\bN(\kappa;\alpha,\beta)\le C\bigl(\cA(\alpha,\beta)+\bT(\kappa,g;\alpha,\beta)+\bT^*(\kappa,f;\beta,\alpha)\bigr),
+\]
+where $C$ depends only on $C_0,C_R$ and $\delta$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:sup}(b) all kernels $\kappa_\varphi$, $\varphi\in\Lip$, belong to $\cK_*(C_1)$. Theorem~\ref{thm:two} for these kernels gives \eqref{eq:hyp} for the set $\fB$ of all pairs $(\beta,1)$, with $C_*=C(C_0)$. By Lemma~\ref{lem:change}
+\begin{equation}\label{eq:first}
+\bN_\psi(\alpha,\beta)\le C\bigl(\cA(\alpha,\beta)+\bT_\psi(g;\alpha,\beta)+\bT^*_\psi(1;\beta,\alpha)\bigr)
+\end{equation}
+for all $(\alpha,g)$ with \eqref{eq:R}, all $\beta$ and all $\psi$. Now exchange the two sides. The kernel $\kappa'(x,y)=\kappa(y,x)$ is in $\cK_*(C_0)$, $(\kappa')_\varphi=(\kappa_\varphi)'$ because $W_\varphi$ is symmetric, and $T_{\kappa'}=T_\kappa^*$. So \eqref{eq:first} is the hypothesis \eqref{eq:hyp} for $\kappa'$, with $\beta$ in the role of the measure that is changed, and with the set of all pairs $(\alpha,g)$ that satisfy \eqref{eq:R} with the given constants in the role of $\fB$; for these pairs $g\in L^2(\alpha)$, by \eqref{eq:R} for an interval that contains the support of $\alpha$. A second application of Lemma~\ref{lem:change} gives
+\[
+\bN_\psi(\alpha,\beta)\le C\bigl(\cA(\alpha,\beta)+\bT_\psi(g;\alpha,\beta)+\bT^*_\psi(f;\beta,\alpha)\bigr)
+\]
+for all $(\alpha,g)$ and $(\beta,f)$ with \eqref{eq:R} and all $\psi$. Take $\psi=0$. The left side is at least $\bN(\kappa;\alpha,\beta)$, and by Lemma~\ref{lem:suptests} $\bT_0(g;\alpha,\beta)\le C(\bT(\kappa,g;\alpha,\beta)+\cA(\alpha,\beta))$, and similarly for $\bT_0^*$.
+\end{proof}
+
+\section{Choice of the weights}\label{sec:weights}
+In this section $2<p<\infty$ and $r=p/(p-2)$, so that $r$ is the conjugate exponent of $p/2$. Fix $\delta\in(0,1]$, depending only on $p$, with $1+\delta<r$. The measures $\sigma,w$ are finite with bounded support, and $C$ depends only on $p$.
+
+\begin{lemma}\label{lem:A1}
+Let $\eta$ be a finite positive measure with bounded support, $0\le b_0\in L^r(\eta)$ and $\eps_1>0$. There is a Borel function $b\colon\R\to(0,\infty]$, finite $\eta$-almost everywhere, with $b\ge b_0+\eps_1$ and $\norm b_{L^r(\eta)}\le C\norm{b_0+\eps_1}_{L^r(\eta)}$ such that for every interval $I$ with $\eta(I)>0$
+\begin{equation}\label{eq:A1}
+c_1\ell_I\le b\quad\text{on }I,\qquad\text{where}\quad\ell_I=\ell_I(b)=\Bigl(\frac1{\eta(I)}\int_Ib^{1+\delta}d\eta\Bigr)^{1/(1+\delta)}<\infty
+\end{equation}
+and $c_1\in(0,1]$ depends only on $p$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal Mf(x)=\sup\{\eta(I)^{-1}\int_I|f|\,d\eta:x\in I,\eta(I)>0\}$, the supremum over intervals. By the covering property used in Step~1 above, $\eta\{\mathcal Mf>s\}\le2s^{-1}\norm f_{L^1(\eta)}$. So $\mathcal M$ is bounded on $L^{r/(1+\delta)}(\eta)$ with a norm $B$ that depends only on $p$. Define $b$ by $b^{1+\delta}=\sum_{j\ge0}(2B)^{-j}\mathcal M^j\bigl((b_0+\eps_1)^{1+\delta}\bigr)$ (iteration of Rubio de Francia; $\mathcal M^0f=f$). Then $\norm{b^{1+\delta}}_{r/(1+\delta)}\le2\norm{(b_0+\eps_1)^{1+\delta}}_{r/(1+\delta)}$ and $\mathcal M(b^{1+\delta})\le2B\,b^{1+\delta}$, which is \eqref{eq:A1} with $c_1=(2B)^{-1/(1+\delta)}$.
+\end{proof}
+
+\begin{lemma}\label{lem:weights}
+\begin{enumerate}
+\item[(a)] Let $u>0$ satisfy \eqref{eq:A1} with respect to $\sigma$, and let $\mu=u^{-1}\sigma$. Then $(\mu,u)$ satisfies \eqref{eq:R} with the constants $\delta$ and $C_R=C$, and for intervals $J\subset I$
+\begin{equation}\label{eq:mu}
+\sigma(I)^2\le\mu(I)\int_Iu\,d\sigma\le C\sigma(I)^2,\qquad\mu(J)\,\sigma(I)\le C\sigma(J)\,\mu(I).
+\end{equation}
+\item[(b)] Let $v>0$ satisfy \eqref{eq:A1} with respect to $w$, let $\nu=vw$ and $\vartheta=\delta/(1+\delta)$. Then $(\nu,v^{-1})$ satisfies \eqref{eq:R} with the constants $\delta$ and $C_R=C$, and for intervals $J\subset I$ with $w(I)>0$
+\begin{equation}\label{eq:nu}
+w(I)^2\le\nu(I)\int_Iv^{-1}dw\le Cw(I)^2,\qquad\nu(J)\le C\Bigl(\frac{w(J)}{w(I)}\Bigr)^\vartheta\nu(I).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first inequality in \eqref{eq:mu} and in \eqref{eq:nu} is the Cauchy--Schwarz inequality.
+
+(a) We have $\int_Iu\,d\sigma\le\ell_I\sigma(I)$ and $u\ge c_1\ell_I$ on $I$. So
+\[
+\frac{\sigma(I)}{\ell_I}\le\mu(I)\le\frac{\sigma(I)}{c_1\ell_I},\qquad\mu(J)\le\frac{\sigma(J)}{c_1\ell_I}\le\frac{\sigma(J)\mu(I)}{c_1\sigma(I)} ,
+\]
+and \eqref{eq:mu} follows. The average of $u$ on $I$ with respect to $\mu$ is $m_I=\sigma(I)/\mu(I)\in[c_1\ell_I,\ell_I]$. Hence $\int_Iu^{2+\delta}d\mu=\int_Iu^{1+\delta}d\sigma=\ell_I^{1+\delta}\sigma(I)\le\ell_I^{2+\delta}\mu(I)\le Cm_I^{2+\delta}\mu(I)$. Since $u\ge c_1\ell_I\ge c_1m_I$ on $I$, the set $\{x\in I:u(x)<tm_I\}$ is empty for $t\le c_1$, and for $t>c_1$ the second part of \eqref{eq:R} is trivial.
+
+(b) Now $c_1\ell_Iw(I)\le\nu(I)\le\ell_Iw(I)$, and $\int_Iv^{-1}dw\le w(I)/(c_1\ell_I)$. The average of $v^{-1}$ on $I$ with respect to $\nu$ is $m_I=w(I)/\nu(I)\in[\ell_I^{-1},(c_1\ell_I)^{-1}]$. Since $v^{-1}\le(c_1\ell_I)^{-1}\le c_1^{-1}m_I$ on $I$, the first part of \eqref{eq:R} is clear. If $v^{-1}<tm_I$, then $v>c_1\ell_I/t$, and
+\[
+\nu\{x\in I:v>c_1\ell_I/t\}=\int_{I\cap\{v>c_1\ell_I/t\}}v\,dw\le\Bigl(\frac t{c_1\ell_I}\Bigr)^\delta\int_Iv^{1+\delta}dw=\Bigl(\frac t{c_1}\Bigr)^\delta\ell_Iw(I)\le Ct^\delta\nu(I).
+\]
+Finally $\nu(J)\le\bigl(\int_Iv^{1+\delta}dw\bigr)^{1/(1+\delta)}w(J)^\vartheta=\ell_Iw(I)^{1-\vartheta}w(J)^\vartheta\le C(w(J)/w(I))^\vartheta\nu(I)$.
+\end{proof}
+
+The next lemma turns quadratic inequalities into inequalities for single functions. It is a form of the duality principle of Maurey and Rubio de Francia, with one weight $u$ for two families.
+
+\begin{lemma}[selection of $u$]\label{lem:select}
+Let $K,B>0$. Let $\cF$ be a set of pairs $(A,D)$ with $0\le A\in L^p(w)$, $0\le D\in L^p(\sigma)$, and $\cG$ a set of pairs $(A,D)$ where $A\ge0$ is bounded and $0\le D\in L^{p'}(w)$, such that for all finite families and all $\lambda_i\ge0$
+\begin{align}
+\bignorm{\Bigl(\sum_i\lambda_iA_i^2\Bigr)^{1/2}}_{L^p(w)}&\le K\,\bignorm{\Bigl(\sum_i\lambda_iD_i^2\Bigr)^{1/2}}_{L^p(\sigma)}\quad\text{for }(A_i,D_i)\in\cF,\label{eq:F}\\
+\bignorm{\Bigl(\sum_i\lambda_iA_i^2\Bigr)^{1/2}}_{L^{p'}(\sigma)}&\le K\,\bignorm{\Bigl(\sum_i\lambda_iD_i^2\Bigr)^{1/2}}_{L^{p'}(w)}\quad\text{for }(A_i,D_i)\in\cG.\label{eq:G}
+\end{align}
+Let $v>0$ and $\norm v_{L^r(w)}\le B$. Then there is $u_0\ge0$ with $\norm{u_0}_{L^r(\sigma)}\le2$ such that for every $u\ge u_0$, $u>0$,
+\begin{equation}\label{eq:select}
+\begin{aligned}
+\int A^2v\,dw&\le BK^2\int D^2u\,d\sigma&&\text{for }(A,D)\in\cF,\\
+\int A^2u^{-1}d\sigma&\le BK^2\int D^2v^{-1}dw&&\text{for }(A,D)\in\cG.
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\cU=\{u\ge0:\norm u_{L^r(\sigma)}\le1\}$. This set is convex and weakly compact. It is enough to find $u_1\in\cU$ for $\cF$ and $u_2\in\cU$ for $\cG$; then $u_0=u_1+u_2$, because the inequalities \eqref{eq:select} remain true if $u$ is replaced by a larger function. We use the minimax theorem \cite{Si}: if $\Phi(\lambda,u)$ is affine in $\lambda$ from a simplex, and convex and weakly lower semicontinuous in $u\in\cU$, then $\max_\lambda\min_u\Phi=\min_u\max_\lambda\Phi$.
+
+\emph{The family $\cF$.} Let finitely many pairs $(A_i,D_i)\in\cF$ be given and let $\lambda_i\ge0$, $\sum\lambda_i=1$. By H\"older's inequality, \eqref{eq:F}, and duality between $L^{p/2}(\sigma)$ and $L^r(\sigma)$
+\[
+\sum_i\lambda_i\int A_i^2v\,dw\le B\bignorm{\sum_i\lambda_iA_i^2}_{L^{p/2}(w)}\le BK^2\bignorm{\sum_i\lambda_iD_i^2}_{L^{p/2}(\sigma)}=\max_{u\in\cU}BK^2\sum_i\lambda_i\int D_i^2u\,d\sigma .
+\]
+So $\min_u\sum_i\lambda_i(\int A_i^2v\,dw-BK^2\int D_i^2u\,d\sigma)\le0$ for all $\lambda$. By the minimax theorem there is one $u\in\cU$ that satisfies the first inequality in \eqref{eq:select} for these finitely many pairs. For each pair the set of these $u$ is weakly compact. So there is one $u_1\in\cU$ for all pairs.
+
+\emph{The family $\cG$.} Let $0\le\Phi\in L^{p'}(\sigma)$ and $u\in\cU$. Note that $\frac{2-p'}{p'}=\frac1r$. H\"older's inequality for $\Phi^{p'}=(\Phi^2u^{-1})^{p'/2}u^{p'/2}$ gives $\norm\Phi_{L^{p'}(\sigma)}^2\le\int\Phi^2u^{-1}d\sigma$ (with $0\cdot\infty=0$), and for $\Phi\ne0$ there is equality if $u$ is the multiple of $\Phi^{2-p'}$ with norm $1$. In the same way $\norm\Psi_{L^{p'}(w)}^2\le B\int\Psi^2v^{-1}dw$. Let finitely many pairs $(A_i,D_i)\in\cG$ with $\int D_i^2v^{-1}dw<\infty$ be given, and let $\lambda_i\ge0$, $\sum\lambda_i=1$. With $\Phi=(\sum\lambda_iA_i^2)^{1/2}$ and the best $u$ we get from \eqref{eq:G}
+\[
+\min_{u\in\cU}\sum_i\lambda_i\int\frac{A_i^2}{u+\eps}\,d\sigma\le\norm\Phi_{L^{p'}(\sigma)}^2\le K^2\bignorm{\Bigl(\sum_i\lambda_iD_i^2\Bigr)^{1/2}}_{L^{p'}(w)}^2\le BK^2\sum_i\lambda_i\int D_i^2v^{-1}dw
+\]
+for every $\eps>0$. Since $A_i$ is bounded and $\sigma$ is finite, $u\mapsto\int A_i^2(u+\eps)^{-1}d\sigma$ is finite, convex and continuous on $\cU$ in the norm of $L^r(\sigma)$, and hence weakly lower semicontinuous. By the minimax theorem there is $u\in\cU$ with $\int A_i^2(u+\eps)^{-1}d\sigma\le BK^2\int D_i^2v^{-1}dw$ for these finitely many pairs. These conditions become stronger if $\eps$ decreases, and for each pair and each $\eps$ the set of these $u$ is weakly compact. So there is one $u_2\in\cU$ for all pairs in $\cG$ and all $\eps>0$. Let $\eps\to0$.
+\end{proof}
+
+\section{All kernels: proof of Theorem \ref{thm:all}}\label{sec:all}
+\subsection{Reductions}\label{ss:red}
+Let $m=1$ and fix $0<a<b<\infty$; let $\kappa=k_{a,b}$. By the product rule $\kappa\in\cK_*(C(C_0))$. In the notation of Section~\ref{sec:two} $T_{a,b}f=T_\kappa(f\sigma)$ and $T'_{a,b}g=T^*_\kappa(gw)$. If we exchange $\sigma$ and $w$, replace $\kappa(x,y)$ by $\kappa(y,x)$ and $p$ by $p'$, then the statement of the theorem does not change. So let $p\ge2$. For $p=2$ the theorem is Theorem~\ref{thm:two}, because $\cA(\sigma,w)^2\le\cA_2^2+(\cA_2')^2$: apply \eqref{eq:Ap} to one interval $I$ and $f(y)=\one_{\{|y|\le N\}\setminus I}(y)\,(|I|+|y-c_I|)^{-1}$, and let $N\to\infty$.
+
+Let $p>2$ and $r=p/(p-2)$. We may assume that $\sigma$ and $w$ are finite with bounded support. Indeed, if $\sigma,w$ are replaced by $\one_{[-N,N]}\sigma$, $\one_{[-N,N]}w$, then none of the four constants on the right side of the theorem increases: $I_i\cap[-N,N]$ is an interval, or it has at most one point, and then $\one_{I_i}T_\kappa(\one_{I_i}\one_{[-N,N]}\sigma)=0$ on $[-N,N]$, because $\kappa(x,x)=0$. If the theorem holds for these measures with a constant that does not depend on $N$, then we get it for $\sigma,w$ and functions $f$ with bounded support by monotone convergence, and then for all $f\in L^p(\sigma)$ because $\kappa$ has bounded range.
+
+Let $K$ be a number with $K>\cA_p+\cA'_{p'}+\cQ_p^{a,b}+\cQ'^{\,a,b}_{p'}$. We have to show that $\norm{T_\kappa(f\sigma)}_{L^p(w)}\le CK\norm f_{L^p(\sigma)}$. By duality
+\begin{equation}\label{eq:dual}
+\norm{T_\kappa(f\sigma)}_{L^p(w)}^2=\sup_{v_0}\int|T_\kappa(f\sigma)|^2v_0\,dw,
+\end{equation}
+where $v_0$ runs through the functions $v_0\ge0$ with $\norm{v_0}_{L^r(w)}\le1$. Fix such a function $v_0$.
+
+\subsection{The weights}\label{ss:uv}
+By Lemma~\ref{lem:A1} for $\eta=w$ there is a function $v\ge v_0$ with $\norm v_{L^r(w)}\le C$ that is bounded below by a positive constant and satisfies \eqref{eq:A1} with respect to $w$. Let $\cF$ and $\cG$ consist of the following pairs, where $I$ runs through all intervals and $f,h$ through all nonnegative functions in the given spaces:
+\begin{equation}\label{eq:pairs}
+\begin{aligned}
+\cF:&\quad\bigl(\one_I|T_\kappa(\one_I\sigma)|,\one_I\bigr),&&\Bigl(\one_I\int_{\R\setminus I}\frac{f(y)\,d\sigma(y)}{|I|+|y-c_I|},f\Bigr),\quad f\in L^p(\sigma),\\
+\cG:&\quad\bigl(\one_I|T^*_\kappa(\one_Iw)|,\one_I\bigr),&&\Bigl(\one_I\int_{\R\setminus I}\frac{h(x)\,dw(x)}{|I|+|x-c_I|},h\Bigr),\quad h\in L^{p'}(w).
+\end{aligned}
+\end{equation}
+Since $\kappa$ is bounded and $\sigma,w$ are finite, the first function of each pair is bounded. By the definition of the four constants \eqref{eq:F} and \eqref{eq:G} hold with $2K$ in place of $K$: split a finite family into its two kinds. Lemma~\ref{lem:select} gives $u_0$, and Lemma~\ref{lem:A1} for $\eta=\sigma$ gives $u\ge u_0$ with $\norm u_{L^r(\sigma)}\le C$ that is bounded below by a positive constant and satisfies \eqref{eq:A1} with respect to $\sigma$. By Lemma~\ref{lem:select} the inequalities \eqref{eq:select} hold for this $u$, with $CK^2$ on the right side. Let
+\[
+\mu=u^{-1}\sigma,\qquad\nu=vw .
+\]
+These are finite measures with bounded support. By Lemma~\ref{lem:weights} the pairs $(\mu,u)$ and $(\nu,v^{-1})$ satisfy \eqref{eq:R} with constants that depend only on $p$.
+
+\begin{lemma}\label{lem:A2new}
+$\cA(\mu,\nu)\le CK$.
+\end{lemma}
+\begin{proof}
+Let $I$ be an interval and $f=u^{-1}\one_{\R\setminus I}(|I|+|\cdot-c_I|)^{-1}$. This function is bounded, so $f\in L^p(\sigma)$. The first inequality in \eqref{eq:select} for the pair with this $f$ says that
+\[
+\nu(I)\Bigl(\int_{\R\setminus I}\frac{d\mu(y)}{(|I|+|y-c_I|)^2}\Bigr)^2\le CK^2\int_{\R\setminus I}\frac{d\mu(y)}{(|I|+|y-c_I|)^2},
+\]
+because $f\sigma=(|I|+|\cdot-c_I|)^{-1}\one_{\R\setminus I}\mu$ and $f^2u\,\sigma=(|I|+|\cdot-c_I|)^{-2}\one_{\R\setminus I}\mu$. This is one half of the claim. For the other half take $h=v\one_{\R\setminus I}(|I|+|\cdot-c_I|)^{-1}$ in $\cG$. We have $h\in L^r(w)\subset L^{p'}(w)$, since $p'<r$.
+\end{proof}
+
+\subsection{End of the proof}\label{ss:end}
+Since $u\mu=\sigma$ and $v^{-1}\nu=w$, the inequalities \eqref{eq:select} for the pairs that contain $T_\kappa$ say that for every interval $I$
+\begin{align*}
+\norm{\one_IT_\kappa(u\one_I\mu)}_{L^2(\nu)}^2&=\int_I|T_\kappa(\one_I\sigma)|^2v\,dw\le CK^2\int_Iu\,d\sigma=CK^2\norm{u\one_I}_{L^2(\mu)}^2,\\
+\norm{\one_IT^*_\kappa(v^{-1}\one_I\nu)}_{L^2(\mu)}^2&=\int_I|T^*_\kappa(\one_Iw)|^2u^{-1}d\sigma\le CK^2\int_Iv^{-1}dw=CK^2\norm{v^{-1}\one_I}_{L^2(\nu)}^2 .
+\end{align*}
+So $\bT(\kappa,u;\mu,\nu)+\bT^*(\kappa,v^{-1};\nu,\mu)\le CK$. By Lemma~\ref{lem:A2new} and Proposition~\ref{prop:Tb}, with $\alpha=\mu$, $g=u$, $\beta=\nu$, $f=v^{-1}$, we get $\bN(\kappa;\mu,\nu)\le CK$. For $f\in L^p(\sigma)$ we have $f\sigma=fu\mu$, and therefore
+\begin{align*}
+\int|T_\kappa(f\sigma)|^2v_0\,dw&\le\int|T_\kappa(fu\mu)|^2d\nu\le CK^2\int f^2u^2d\mu=CK^2\int f^2u\,d\sigma\\
+&\le CK^2\norm f_{L^p(\sigma)}^2\norm u_{L^r(\sigma)}\le CK^2\norm f_{L^p(\sigma)}^2 .
+\end{align*}
+Since $v_0$ was arbitrary, \eqref{eq:dual} gives $\norm{T_\kappa(f\sigma)}_{L^p(w)}\le CK\norm f_{L^p(\sigma)}$. This proves Theorem~\ref{thm:all}. \qed
+
+\section{Non-degenerate kernels: proof of Theorem \ref{thm:nondeg}}\label{sec:nondeg}
+The first inequality was proved in Section~\ref{ss:results}. Let $k\in\cK(C_0)$ be non-degenerate, with values in $\R^m$, and let
+\[
+K>\sup_{0<a<b<\infty}\bigl(\cQ_p^{a,b}+\cQ'^{\,a,b}_{p'}\bigr).
+\]
+As in Section~\ref{ss:red} we may assume that $p\ge2$ and that $\sigma,w$ are finite with bounded support. In this section $C$ depends on $p,m,C_0,c_0$. By the results of Section~\ref{sec:all} it remains to show that the tests give the $A_2$ condition for the measures $\mu$ and $\nu$.
+
+\subsection{New pairs for the selection lemma}\label{ss:newpairs}
+Let $\Lambda\ge5$ be an integer with $\Lambda\ge2C_0/c_0$. If $|x-c_I|\ge\Lambda|I|$ and $y\in I$, then by \eqref{eq:kernel}
+\[
+|k(x,y)-k(x,c_I)|\le\frac{|I|}2\cdot\frac{C_0}{(|x-c_I|-\frac12|I|)^2}\le\frac{C_0}{\Lambda|x-c_I|}\le\frac{c_0}{2|x-c_I|}.
+\]
+Hence
+\begin{equation}\label{eq:lower}
+\Bigl|\int_Ik(x,y)\,d\sigma(y)\Bigr|\ge\frac{c_0}2\,\frac{\sigma(I)}{|x-c_I|}\qquad\text{if }|x-c_I|\ge\Lambda|I|,
+\end{equation}
+and the same is true for $k(y,x)$ and $w$. For intervals $I\subset I^*$ let
+\[
+E(I,I^*)=\{x\in I^*:|x-c_I|\ge\Lambda|I|\}.
+\]
+
+\begin{lemma}\label{lem:newpairs}
+The pairs
+\[
+\Bigl(\one_{E(I,I^*)}\frac{\sigma(I)}{|\cdot-c_I|},\one_{I^*}\Bigr),\qquad\Bigl(\one_{E(I,I^*)}\frac{w(I)}{|\cdot-c_I|},\one_{I^*}\Bigr),\qquad I\subset I^*,
+\]
+satisfy \eqref{eq:F} and \eqref{eq:G}, respectively, with $CK$ in place of $K$, also for $p=2$.
+\end{lemma}
+\begin{proof}
+Let finitely many pairs $I_i\subset I_i^*$ be given. Take $a$ so small and $b$ so large that $k_{a,b}(x,y)=k(x,y)$ for all $i$, $x\in E(I_i,I_i^*)$ and $y\in I_i$. This is possible, because $\Lambda|I_i|-\frac12|I_i|\le|x-y|\le|I_i^*|$ for these points. Let $I\subset I^*$ be one of the pairs. We write $I^*=L\cup I\cup R$ with $L$ to the left and $R$ to the right of $I$; each of $L,R$ is an interval, one point or empty. On $R$ we have
+\[
+T_{a,b}\one_I=T_{a,b}\one_{I\cup R}-T_{a,b}\one_R ,
+\]
+and similarly on $L$. So by \eqref{eq:lower}
+\[
+\one_{E(I,I^*)}\frac{\sigma(I)}{|\cdot-c_I|}\le\frac2{c_0}\,\one_{L\cup R}|T_{a,b}\one_I|\le\frac2{c_0}\sum_{S\in\{I\cup R,\,R,\,L\cup I,\,L\}}\one_S|T_{a,b}\one_S| .
+\]
+The four sets $S$ are contained in $I^*$. If $S$ is one point, then $\one_ST_{a,b}\one_S=0$. Now \eqref{eq:F} follows from the triangle inequality in $L^p(w;\ell^2)$ and the quadratic tests for the single operator $T_{a,b}$. The proof of \eqref{eq:G} is the same, with $T'_{a,b}$.
+\end{proof}
+
+\subsection{The \texorpdfstring{$A_2$}{A2} condition for the new measures}\label{ss:A2}
+\begin{lemma}\label{lem:A2tests}
+Let $K_1>0$, let $u,v>0$ satisfy \eqref{eq:A1} with respect to $\sigma$ and $w$, and suppose that for all intervals $I\subset I^*$
+\begin{equation}\label{eq:hypE}
+\sigma(I)^2\int_{E(I,I^*)}\frac{v(x)\,dw(x)}{|x-c_I|^2}\le K_1\int_{I^*}u\,d\sigma,\qquad w(I)^2\int_{E(I,I^*)}\frac{u(y)^{-1}d\sigma(y)}{|y-c_I|^2}\le K_1\int_{I^*}v^{-1}dw .
+\end{equation}
+Then $\cA(\mu,\nu)^2\le CK_1$ for $\mu=u^{-1}\sigma$ and $\nu=vw$. For $p=2$ the same is true with $u=v=1$.
+\end{lemma}
+The proof takes the rest of this subsection and Section~\ref{ss:tails}. By \eqref{eq:hypE}, \eqref{eq:mu} and \eqref{eq:nu} we have for $I\subset I^*$ with $\sigma(I^*)>0$ and $w(I^*)>0$
+\begin{equation}\label{eq:both}
+\mu(I^*)\Bigl(\frac{\sigma(I)}{\sigma(I^*)}\Bigr)^2\int_{E(I,I^*)}\frac{d\nu(x)}{|x-c_I|^2}\le CK_1,\qquad\nu(I^*)\Bigl(\frac{w(I)}{w(I^*)}\Bigr)^2\int_{E(I,I^*)}\frac{d\mu(y)}{|y-c_I|^2}\le CK_1 .
+\end{equation}
+For $u=v=1$ this is \eqref{eq:hypE} itself, and \eqref{eq:mu} and \eqref{eq:nu} are trivial with $C=\vartheta=1$; so the proof below includes the case $p=2$.
+
+\emph{Step 1: pairs of points in one interval.} Let $\Pi(I)=(\mu\times\nu)\{(y,x)\in I\times I:x\ne y\}$. We claim that
+\begin{equation}\label{eq:Pi}
+\Pi(I)\le CK_1|I|^2\qquad\text{for every interval }I .
+\end{equation}
+Let $\mu(I)\nu(I)>0$. Divide $I$ into $N=10\Lambda$ intervals $I_1,\dots,I_N$ of equal length, numbered from left to right. Choose $i_0$ with $\mu(I_{i_0})\ge\mu(I)/N$ and $j_0$ with $\nu(I_{j_0})\ge\nu(I)/N$. By \eqref{eq:mu} and \eqref{eq:nu}
+\[
+\sigma(I_{i_0})\ge c\,\sigma(I),\qquad w(I_{j_0})\ge c\,w(I),\qquad c=c(p,N)>0 .
+\]
+If $|j-i_0|>\Lambda$, then $I_j\subset E(I_{i_0},I)$, and the first inequality in \eqref{eq:both} for $I_{i_0}\subset I$ gives $\mu(I)\nu(I_j)\le CK_1|I|^2$. In the same way $\nu(I)\mu(I_i)\le CK_1|I|^2$ if $|i-j_0|>\Lambda$.
+
+If $|i_0-j_0|>\Lambda$, then $\mu(I)\nu(I)\le N\mu(I)\nu(I_{j_0})\le CK_1|I|^2$. Let $|i_0-j_0|\le\Lambda$. The pairs $(y,x)\in I_i\times I_j$ with $|j-i_0|>\Lambda$ or $|i-j_0|>\Lambda$ contribute at most $CK_1|I|^2$. For the other pairs $|j-i_0|\le\Lambda$ and $|i-i_0|\le2\Lambda$. So $x$ and $y$ lie in an interval $I^{(1)}\subset I$ of length at most $(4\Lambda+1)|I|/N\le\frac12|I|$, and
+\[
+\Pi(I)\le CK_1|I|^2+\Pi(I^{(1)}).
+\]
+We iterate and obtain intervals $I^{(l)}$ with $|I^{(l)}|\le2^{-l}|I|$. The geometric series converges. The sets $\{(y,x)\in I^{(l)}\times I^{(l)}:x\ne y\}$ decrease to the empty set, since $\bigcap_lI^{(l)}$ has at most one point. So $\Pi(I^{(l)})\to0$, because $\mu\times\nu$ is finite, and \eqref{eq:Pi} follows. Common point masses do not matter here, because the pairs with $x=y$ are never counted.
+
+\subsection{The tails}\label{ss:tails}
+\emph{Step 2.} We prove that for every interval $I$
+\begin{equation}\label{eq:tail}
+\nu(I)\int_{\R\setminus I}\frac{d\mu(y)}{(|I|+|y-c_I|)^2}\le CK_1 .
+\end{equation}
+Let $\nu(I)>0$; then $w(I)>0$. For $i\ge0$ let $I_i=\{x:|x-c_I|<2^i|I|\}$, $R_i=I_{i+1}\setminus I_i$ and $w_i=w(I_i)$. The part of the integral over $I_0\setminus I$ is at most $|I|^{-2}\mu(I_0\setminus I)$, and $\nu(I)\mu(I_0\setminus I)\le\Pi(I_0)\le CK_1|I|^2$. On $R_i$ the denominator is at least $4^i|I|^2$. So we have to bound $\nu(I)\sum_{i\ge0}4^{-i}|I|^{-2}\mu(R_i)$.
+
+Let $s_0=0$ and $s_{n+1}=\min\{i>s_n:w_i>2w_{s_n}\}$, with $s_{n+1}=\infty$ if there is no such $i$. Then $w_{s_n}\ge2^nw(I)$, and by \eqref{eq:nu}
+\begin{equation}\label{eq:growth}
+\nu(I)\le C2^{-n\vartheta}\nu(I_i)\qquad\text{for }i\ge s_n .
+\end{equation}
+Fix an integer $q$ with $2^q\ge2\Lambda$, and consider the indices $i$ with $s_n\le i<s_{n+1}$.
+
+(a) Let $i<s_n+q$ or $i=s_{n+1}-1$. These are at most $q+1$ indices. The sets $I_{s_n}$ and $R_i$ are disjoint and contained in $I_{i+1}$. So $\nu(I_{s_n})\mu(R_i)\le\Pi(I_{i+1})\le CK_14^i|I|^2$ by \eqref{eq:Pi}, and \eqref{eq:growth} gives $\nu(I)\,4^{-i}|I|^{-2}\mu(R_i)\le C2^{-n\vartheta}K_1$.
+
+(b) Let $s_n+q\le i\le s_{n+1}-2$. Let $i^*=s_{n+1}-1$ if $s_{n+1}<\infty$, and let $i^*$ be any index larger than $s_n+q$ otherwise. We consider the indices $i<i^*$ of this kind. Then $R_i\subset I_{i^*}$, and for $y\in R_i$ we have $|y-c_I|\ge2^{s_n+q}|I|\ge\Lambda|I_{s_n}|$. So $R_i\subset E(I_{s_n},I_{i^*})$. Moreover $w(I_{i^*})\le2w(I_{s_n})$, since $i^*<s_{n+1}$. The second inequality in \eqref{eq:both} for $I_{s_n}\subset I_{i^*}$ gives
+\[
+\nu(I_{i^*})\sum_{i}4^{-i}|I|^{-2}\mu(R_i)\le4\,\nu(I_{i^*})\int_{E(I_{s_n},I_{i^*})}\frac{d\mu(y)}{|y-c_I|^2}\le CK_1 ,
+\]
+where the sum is over the indices in (b) with $i<i^*$. By \eqref{eq:growth} for $i^*$ the sum of $\nu(I)4^{-i}|I|^{-2}\mu(R_i)$ over these $i$ is at most $C2^{-n\vartheta}K_1$. If $s_{n+1}=\infty$, let $i^*\to\infty$.
+
+The sum over $n$ converges, and \eqref{eq:tail} is proved. The other half of $\cA(\mu,\nu)$, that is, $\mu(I)\int_{\R\setminus I}(|I|+|x-c_I|)^{-2}d\nu(x)$, is estimated in the same way: choose the $s_n$ with $\sigma$ in place of $w$, and use the first inequality in \eqref{eq:both} and \eqref{eq:mu}, which gives \eqref{eq:growth} for $\mu$ with $\vartheta=1$. This proves Lemma~\ref{lem:A2tests}. \qed
+
+\subsection{End of the proof}\label{ss:end2}
+For $p=2$ the hypothesis \eqref{eq:hypE} with $u=v=1$ and $K_1=CK^2$ is Lemma~\ref{lem:newpairs} for a single pair. So $\cA(\sigma,w)\le CK$ by Lemma~\ref{lem:A2tests}, and Theorem~\ref{thm:two} for the components of $k_{a,b}$ gives $\norm{T_{a,b}}\le CK$.
+
+Let $p>2$. Fix $0<a<b<\infty$, and let $\kappa$ be a component of $k_{a,b}$. We repeat Section~\ref{sec:all} for this $\kappa$, with one change: in \eqref{eq:pairs} the second kind of pairs in $\cF$ and in $\cG$ is replaced by the pairs of Lemma~\ref{lem:newpairs}. The first functions of all pairs are bounded, and \eqref{eq:F} and \eqref{eq:G} hold with $CK$ in place of $K$. So we obtain $u,v$ as before, and \eqref{eq:select} for the new pairs is \eqref{eq:hypE} with $K_1=CK^2$. Hence $\cA(\mu,\nu)\le CK$ by Lemma~\ref{lem:A2tests}. This replaces Lemma~\ref{lem:A2new}, and Section~\ref{ss:end} applies without change. This proves Theorem~\ref{thm:nondeg}. \qed
+
+\section{Remarks}\label{sec:remarks}
+\subsection{Higher dimensions}\label{ss:higher}
+Let $n\ge2$ and $p\ne2$. For the vector of the Riesz transforms the quadratic tests on indicators of cubes characterize the boundedness \cite{LSSW}. For other non-degenerate kernels, for example the Beurling--Ahlfors kernel, and arbitrary measures the question is open, as far as we know. There are two places where we do not know how to do without the order of the line. A nonconstant affine function has only one zero, and therefore tests on indicators give tests on affine functions (Lemma~\ref{lem:affine}). And the tests on $I\cup R$ and $R$ give the tests outside $I$ (Lemma~\ref{lem:newpairs}). For $n\ge2$ and $p=2$ the boundedness for a non-degenerate kernel is characterized by tests on polynomials of degree at most $n$ \cite[Theorem~1.2(a)]{GK}. We do not know how to carry out the change of measure of Section~\ref{sec:change} for such tests: the reverse H\"older inequality in \eqref{eq:R} would be needed for the measures $|q|^2\alpha$ with polynomials $q$ as well.
+
+There is also an obstacle if one tries to replace $L^2(\sigma)$ by $L^p(\sigma)$ in the embedding theorems of \cite{GK}. They control certain operators by their values on the functions $q\one_S$, where $q$ is a polynomial of bounded degree and $S$ a cube. For $p\ne2$ this is false, even on the line and for linear functionals and quadratic tests.
+\begin{proposition}\label{prop:model}
+Let $1<p<\infty$, $p\ne2$ and $N\ge1$. Let $j=1$ if $p>2$ and $j=N$ if $p<2$, and let $\sigma_M=\sum_{m=0}^M2^{mjp'}\delta_{2^{-m}}$ and $\ell(f)=\int f(x)\,x^j\,d\sigma_M(x)$. The norm of $\ell$ on $L^p(\sigma_M)$ is $(M+1)^{1/p'}$, but for all finite families of intervals $S_i$ and polynomials $q_i$ of degree at most $N$
+\[
+\Bigl(\sum_i|\ell(q_i\one_{S_i})|^2\Bigr)^{1/2}\le C(N,p)\,(M+1)^{(\frac12-\frac1p)_+}\,\bignorm{\Bigl(\sum_iq_i^2\one_{S_i}\Bigr)^{1/2}}_{L^p(\sigma_M)} .
+\]
+\end{proposition}
+So the quotient of the two constants is at least $c(M+1)^{\min(1/2,1/p')}$. This is a statement about the method. It is not a counterexample to a theorem for Calder\'on--Zygmund kernels in $\R^n$, because no condition of $A_p$ type enters.
+\begin{proof}
+Let $\theta=j(p'-1)$, and for a function $f$ let $F_m=2^{m\theta}f(2^{-m})$, $0\le m\le M$. Then $\norm f_{L^p(\sigma_M)}=\norm F_{\ell^p}$, because $p\theta=jp'$, and $\ell(f)=\sum_mF_m$. This gives the norm of $\ell$. Now let $f=q\one_S$. Then there are integers $m_1\le m_2$ and numbers $c_0,\dots,c_N$ with $F_m=\sum_{l=0}^Nc_l2^{m(\theta-l)}$ for $m_1\le m\le m_2$, and $F_m=0$ for the other $m$. Let $\tau$ be the shift, $(\tau F)_m=F_{m+1}$, and $P(\tau)=\prod_{l=0}^N(\tau-2^{\theta-l})$. Then $P(1)\ne0$, because $\theta\notin\{0,1,\dots,N\}$: if $p>2$, then $\theta=p'-1\in(0,1)$, and if $p<2$, then $\theta=N(p'-1)>N$. Write $P(\tau)=P(1)+(\tau-1)R(\tau)$ with a polynomial $R$ of degree $N$, and let $G=R(\tau)F$. For $m_1\le m\le m_2-N-1$ we have $(P(\tau)F)_m=0$, that is, $F_m=-P(1)^{-1}(G_{m+1}-G_m)$. Summation over these $m$ gives a telescoping sum, and at most $N+1$ further terms remain. Hence $|\ell(f)|\le C\max_m|F_m|\le C\norm F_{\ell^2}$. Apply this to $q_i\one_{S_i}$ and add the squares:
+\[
+\Bigl(\sum_i|\ell(q_i\one_{S_i})|^2\Bigr)^{1/2}\le C\,\bignorm{\Bigl(\sum_i|F^{(i)}|^2\Bigr)^{1/2}}_{\ell^2} .
+\]
+Finally compare the norms of $\ell^2$ and $\ell^p$ on $M+1$ points.
+\end{proof}
+
+\subsection{Degenerate kernels}\label{ss:degenerate}
+Theorem~\ref{thm:all} holds for degenerate kernels too, but it is not a characterization for them. A characterization would follow for every class of kernels for which one can show that $\cA_p+\cA'_{p'}\le C\sup_{a,b}\norm{T_{a,b}}_{L^p(\sigma)\to L^p(w)}$. For one Riesz transform in $\R^n$, $n\ge2$, such an estimate is false: see \cite[Theorem~1.3(ii)]{GK}, where the truncations $T_a$ are used; the proof there uses only the size of the kernel, so it holds for $T_{a,b}$ too.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{LSSUT}
+\bibitem[AST25]{AST25} M.~Alexis, J.~L. Luna-Garcia, E.~T. Sawyer, and I.~Uriarte-Tuero, \emph{The $T1$ theorem for the Hilbert transform fails when $p\neq2$}, J. Anal. Math. \textbf{156} (2025), 27--33, \doi{10.1007/s11854-025-0373-4}.
+\bibitem[AST26]{AST26} M.~Alexis, J.~L. Luna-Garcia, E.~Sawyer, and I.~Uriarte-Tuero, \emph{The scalar $T1$ theorem for pairs of doubling measures fails for Riesz transforms when $p$ not $2$}, J. Lond. Math. Soc. (2) \textbf{113} (2026), no.~1, e70385, \doi{10.1112/jlms.70385}.
+\bibitem[GCRF]{GCRF} J.~Garc\'ia-Cuerva and J.~L. Rubio de Francia, \emph{Weighted norm inequalities and related topics}, North-Holland Math. Stud., vol. 116, North-Holland, Amsterdam, 1985.
+\bibitem[GK]{GK} Curated by Paata Ivanisvili, \emph{Two-weight inequalities for Calder\'on--Zygmund operators with general kernels}, unrefereed preprint, December 2026.
+\bibitem[Hy]{Hy} T.~P. Hyt\"onen, \emph{The two-weight inequality for the Hilbert transform with general measures}, Proc. Lond. Math. Soc. (3) \textbf{117} (2018), 483--526, \doi{10.1112/plms.12136}.
+\bibitem[HV]{HV} T.~Hyt\"onen and E.~Vuorinen, \emph{A two-weight inequality between $L^p(\ell^2)$ and $L^p$}, Mathematika \textbf{64} (2018), no.~1, 284--302, \doi{10.1112/S0025579317000511}; numbers as in \arxiv{1608.07199}.
+\bibitem[L]{L} M.~T. Lacey, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, II}, Duke Math. J. \textbf{163} (2014), 2821--2840, \doi{10.1215/00127094-2826799}.
+\bibitem[LSSUT]{LSSUT} M.~T. Lacey, E.~T. Sawyer, C.-Y. Shen, and I.~Uriarte-Tuero, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, I}, Duke Math. J. \textbf{163} (2014), 2795--2820, \doi{10.1215/00127094-2826690}.
+\bibitem[LSSW]{LSSW} J.~Li, E.~T. Sawyer, C.-Y. Shen, and B.~D. Wick, \emph{Quadratic testing for the Hilbert transform and the Riesz transforms}, unrefereed preprint, 22~December 2026, \arxiv{2612.37913}v1.
+\bibitem[LSVW]{LSVW} J.~Li, C.-Y. Shen, A.~Volberg, and B.~D. Wick, \emph{Two-weight $T1$ theorem for the Riesz transform}, unrefereed preprint, 19~December 2026, \arxiv{2612.32079}v1.
+\bibitem[MZ]{MZ} J.~Marcinkiewicz and A.~Zygmund, \emph{Quelques in\'egalit\'es pour les op\'erations lin\'eaires}, Fund. Math. \textbf{32} (1939), 115--121, \doi{10.4064/fm-32-1-115-121}.
+\bibitem[Mu]{Mu} B.~Muckenhoupt, \emph{Hardy's inequality with weights}, Studia Math. \textbf{44} (1972), 31--38, \doi{10.4064/sm-44-1-31-38}.
+\bibitem[NRTV]{NRTV13} F.~Nazarov, A.~Reznikov, S.~Treil, and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal. Math. \textbf{121} (2013), 255--277, \doi{10.1007/s11854-013-0035-9}.
+\bibitem[NTV]{NTVs} F.~Nazarov, S.~Treil, and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces that proves a conjecture of Vitushkin}, preprint, CRM Barcelona, no.~519, 2000, \arxiv{1401.2479}.
+\bibitem[Sa]{S26} E.~T. Sawyer, \emph{An optimal reprise of the NTV conjecture for the Hilbert transform}, unrefereed preprint, version~14, December 2026, \arxiv{2302.13920}.
+\bibitem[Si]{Si} M.~Sion, \emph{On general minimax theorems}, Pacific J. Math. \textbf{8} (1958), 171--176, \doi{10.2140/pjm.1958.8.171}.
+\bibitem[SSU]{SSU} E.~T. Sawyer, C.-Y. Shen, and I.~Uriarte-Tuero, \emph{A two weight local $Tb$ theorem for the Hilbert transform}, Rev. Mat. Iberoam. \textbf{37} (2021), no.~2, 415--641, \doi{10.4171/rmi/1209}.
+\bibitem[SW25]{SW} E.~T. Sawyer and B.~D. Wick, \emph{Two weight $L^p$ inequalities for $\lambda$-fractional vector Riesz transforms and doubling measures}, J. Geom. Anal. \textbf{35} (2025), Paper No.~44, \doi{10.1007/s12220-024-01858-5}; numbers as in \arxiv{2211.01920}v6.
+\bibitem[SW27]{SW3} E.~T. Sawyer and B.~D. Wick, \emph{The Hyt\"onen--Vuorinen $L^p$ conjecture for the Hilbert transform, with an extended energy side condition, when $\frac43<p<4$ and the measures share no point masses}, Mathematika \textbf{73} (2027), no.~1, e70158, \doi{10.1112/mtk.70158}.
+\end{thebibliography}
+\end{document}

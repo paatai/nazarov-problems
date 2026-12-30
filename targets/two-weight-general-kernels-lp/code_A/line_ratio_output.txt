@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+atoms M= 4   max rho = N/(T+T*) found: 1.000
+atoms M= 6   max rho = N/(T+T*) found: 1.058
+atoms M= 8   max rho = N/(T+T*) found: 1.000
+atoms M=12   max rho = N/(T+T*) found: 1.042

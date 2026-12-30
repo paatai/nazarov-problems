@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+p=4.000 M= 10  sup|sum F|/|F|_2 over tests=3.134  quadratic test<=5.71  true norm=6.04  ratio>=1.06
+p=4.000 M= 20  sup|sum F|/|F|_2 over tests=3.563  quadratic test<=7.63  true norm=9.81  ratio>=1.29
+p=4.000 M= 40  sup|sum F|/|F|_2 over tests=3.619  quadratic test<=9.16  true norm=16.20  ratio>=1.77
+p=4.000 M= 80  sup|sum F|/|F|_2 over tests=3.619  quadratic test<=10.86  true norm=27.00  ratio>=2.49
+p=4.000 M=160  sup|sum F|/|F|_2 over tests=3.619  quadratic test<=12.89  true norm=45.20  ratio>=3.51
+p=1.333 M= 10  sup|sum F|/|F|_2 over tests=1.718  quadratic test<=1.72  true norm=1.82  ratio>=1.06
+p=1.333 M= 20  sup|sum F|/|F|_2 over tests=1.718  quadratic test<=1.72  true norm=2.14  ratio>=1.25
+p=1.333 M= 40  sup|sum F|/|F|_2 over tests=1.718  quadratic test<=1.72  true norm=2.53  ratio>=1.47
+p=1.333 M= 80  sup|sum F|/|F|_2 over tests=1.718  quadratic test<=1.72  true norm=3.00  ratio>=1.75
+p=1.333 M=160  sup|sum F|/|F|_2 over tests=1.718  quadratic test<=1.72  true norm=3.56  ratio>=2.07
+p=2: [(10, 3.32, 3.32), (40, 6.4, 6.4), (160, 12.69, 12.69)]

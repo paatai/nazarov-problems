@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+explicit chain N=6  directional 1.409   scalar 1.357
+explicit chain N=12  directional 1.550   scalar 1.630
+explicit chain N=24  directional 1.642   scalar 2.045
+explicit chain N=40  directional 1.678   scalar 2.486
+climb N=4 directional inf
+climb N=4 scalar      1.235
+climb N=8 directional 1.449
+climb N=8 scalar      1.561
+climb N=12 directional 1.847
+climb N=12 scalar      1.808
