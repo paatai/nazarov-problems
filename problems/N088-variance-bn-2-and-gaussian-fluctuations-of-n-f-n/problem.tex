@@ -240,6 +240,8 @@ this is a law of large numbers, without a bound for the variance. The theorem fo
 
 \medskip\noindent\emph{Bounds for all components} (verified: passed hostile audit and blind reconstruction). There are absolute constants $c>0$, $C$ and $\kappa>0$ such that
 $c\,n^{1+\kappa}\le\operatorname{Var}N(f_n)\le C\,n^{5/2}$ for all large $n$; $\kappa$ is not explicit and very small. The ideas of the proofs and the credits are on the sheet of problem N096.
+Let $\pi_4(r)$ be the probability that a saddle with the value $0$ has four arms to the distance $r/n$ (precise definition there). A lower bound $\operatorname{Var}N(f_n)\ge n^{2-o(1)}$ would follow from $\pi_4(r)\le r^{-1/2+o(1)}$, uniformly for $r\le cn$ (Theorem~7 there, added on 30~December 2026). This bound for $\pi_4$ is not known. Even with it only the order
+of the variance would be known from below, up to a factor $n^{o(1)}$; it gives neither the asymptotics in (a) nor a limit law as in (b).
 
 \medskip\noindent\emph{Conditional remark.} Let $P_n$ be the Legendre polynomial, $e\in\mathbb S^2$, and for $s>0$ let
 $D_n(s)=\E N\bigl(f_n+sP_n(\langle\cdot,e\rangle)\bigr)-\E N(f_n)$. If $|D_n(s)|\ge c\log n$ for some fixed $s,c>0$ and infinitely many $n$, then
@@ -257,7 +259,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 
 {\raggedright\noindent Audit records: \texttt{targets/nodal-small-components-clt/AUDIT.md} (theorem, Proposition~1); \texttt{targets/nodal-short-components/AUDIT.md} (Proposition~2);
 \texttt{targets/nodal-variance-lower/AUDIT.md} (lower bounds, conditional remark);
-\texttt{targets/nodal-variance-cubic/AUDIT.md} (upper bound for all components).\\
+\texttt{targets/nodal-variance-cubic/AUDIT.md} (upper bound for all components); \texttt{targets/nodal-large-components-2/AUDIT.md} (the condition on $\pi_4$, claim C1).\\
 Paper on the theorem: Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics} (\texttt{paper/nodal-count-variance-upper/main.pdf}, 20~pp.; paper final, passed two independent paper audits) (Theorem~1.3; Proposition~1 is quoted there without proof).\par}
 
 \begin{thebibliography}{99}

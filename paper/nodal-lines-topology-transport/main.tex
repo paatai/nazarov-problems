@@ -1,0 +1,769 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Large nodal lines and saddles with four long arms: topology and mass transport},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\bT}{\mathbb{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\vr}{\varrho}
+\newcommand{\om}{\omega}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nm}[1]{\|#1\|}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\inn}{int}
+\DeclareMathOperator{\low}{low}
+\DeclareMathOperator{\Var}{Var}
+
+\begin{document}
+
+\title[Large nodal lines and saddles with four long arms]{Large nodal lines and saddles with four long arms:\\ topology and mass transport}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60G60, 60G15; Secondary 58J50, 60K35, 82B43}
+\keywords{Random plane wave, random spherical harmonics, nodal lines, nodal domains, four-arm event, mass transport, percolation without positive association, Borsuk--Ulam theorem}
+
+\begin{abstract}
+Percolation heuristics predict how many nodal lines of a random wave have a large diameter, and how often a saddle with the value $0$ has four arms, that is, how often no two of its four sectors are joined within a large distance. For the random plane wave and for random spherical harmonics no crossing estimate and no positive association is available. We prove some lower bounds that need neither. (1)~If all nodal domains of a stationary planar field are bounded, then the density $\nu(r)$ of its nodal lines of diameter at least $r$ satisfies $\int_1^\infty r\,\nu(r)\,dr=\infty$. So along a sequence of scales it is at least $r^{-2-o(1)}$, with the exponent of the heuristics. It is an open question whether the nodal domains of the random plane wave are bounded. In a half-plane they are, and there we get an unconditional statement of this kind. (2)~If the random plane wave has an unbounded nodal domain, then saddles with small positive values and four long arms at their own level are frequent in the same sense. (3)~For white noise that is smoothed by a kernel with fast decay and with the symmetry of a rotation by $90^\circ$ a zero saddle has four arms to the distance $R$ with probability at least $cR^{-2}$. (4)~Let $n$ be odd. Almost every four-dimensional space of spherical harmonics of degree $n$ contains a function with a zero saddle that has four arms to a macroscopic distance. For the random spherical harmonic of degree $n$ this gives four arms to the distance $c_\delta$ with probability at least $n^{-6-\delta}$. For even degrees a better bound was known. Together with it and with earlier results at small scales we get a power bound at all scales and for all degrees. The proofs of (1) and (2) rest on stationarity, in the form of the mass transport principle. In (3) the homology classes of loops on a torus change only at such saddles, and in (4) a theorem of Borsuk--Ulam type forces their existence.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{Large nodal lines}\label{ss:question}
+Let $f_n$ be the random spherical harmonic of degree $n$, that is, the centred Gaussian function on the unit sphere of $\R^3$ with covariance $P_n(\cos\angle(\xi,\xi'))$, $P_n$ the Legendre polynomial. Its local limit at the scale $1/n$ is the \emph{random plane wave} $F$, the centred stationary Gaussian field on $\R^2$ with covariance $J_0(|x-y|)$. The components of the zero set are called \emph{nodal lines}, those of the complement \emph{nodal domains}. Let $N_R(f_n)$ be the number of nodal lines of $f_n$ of diameter at least $R/n$. Nazarov and Sodin \cite[Question~6.2]{NS10} asked for its mean. The comparison with critical percolation, due to Bogomolny and Schmit \cite{BS07}, suggests the order $n^2R^{-2+o(1)}$. What is proved is that
+\begin{equation}\label{eq:known}
+c\,n^2R^{-C}\le\E N_R(f_n)\le C\,n^2R^{-1-c}\qquad(1\le R\le cn)
+\end{equation}
+with absolute constants $c,C>0$ that are not explicit \cite[Theorem~1.1]{FPP}. The usual tools of planar percolation, positive association and crossing estimates, are not available for $f_n$ and $F$: the covariances oscillate and decay slowly.
+
+In this paper we collect lower bounds for large nodal lines, and for saddles with four long arms, whose proofs need neither of these tools. They are of two kinds. The first two results rest on stationarity, in the form of the mass transport principle. The other two rest on a topological obstruction.
+
+\subsection{Bounded nodal domains}\label{ss:bounded}
+Let $G$ be a stationary random field on $\R^2$ with $C^2$ paths. We assume that
+\begin{itemize}
+\item[(G1)] almost surely $\nabla G\ne0$ at all points of $\{G=0\}$;
+\item[(G2)] the mean number of the points $x\in[0,1)^2$ with $G(x)=\partial_1G(x)=0$ is finite.
+\end{itemize}
+This holds for the random plane wave, and for every centred stationary Gaussian field with $C^3$ paths for which $(G,\partial_1G,\partial_2G,\partial_{11}G)(0)$ is non-degenerate, by (Q2) and (Q3) in Section~\ref{ss:quoted}. By (G1) the zero set is a closed one-dimensional submanifold of class $C^2$, so only finitely many of its components meet a given bounded set. A bounded component $\Gamma$ is a Jordan curve, and we call it an \emph{oval}. Let $\inn\Gamma$ be the bounded component of its complement, and let $\low(\Gamma)$ be its lowest point, the leftmost one if there are several. For $r\ge0$ let
+\[
+\nu(r)=\E\,\#\{\Gamma\text{ oval}:\low(\Gamma)\in[0,1)^2,\ \diam\Gamma\ge r\}.
+\]
+This is the mean number of ovals of diameter at least $r$ per unit area. As $G=\partial_1G=0$ at $\low(\Gamma)$, we have $\nu(0)<\infty$.
+
+\begin{theorem}\label{thm:bounded}
+Suppose that almost surely all components of $\{G\ne0\}$ are bounded. Then
+\[
+\int_1^\infty r\,\nu(r)\,dr=\infty .
+\]
+So for every $\eps>0$ we have $\nu(r)\ge r^{-2}(\log r)^{-1-\eps}$ for arbitrarily large $r$.
+\end{theorem}
+
+(Then all components of $\{G=0\}$ are bounded, too: an unbounded one would be a part of the boundary of an unbounded nodal domain.) The heuristics predict $\nu(r)=r^{-2+o(1)}$. So under the assumption of the theorem the predicted exponent is correct as a lower bound along a sequence of scales. For the random plane wave it is not known whether the nodal domains are bounded; this is conjectured in \cite[Conjecture~1.11]{MRV23}. For the fields in \cite[Theorem~4]{NDB} the assumption holds. These are fields whose spectral measure is comparable to that of a nonnegative covariance and has mass near $0$; the covariance itself may change its sign, and no rate of decay is assumed.
+
+For the random plane wave let $N_R(T;F)$ be the number of components of $\{F=0\}$ of diameter at least $R$ that are contained in the disc $\{|x|<T\}$.
+
+\begin{corollary}\label{cor:sphere}
+Suppose that the nodal domains of the random plane wave are bounded. Then for every $\eps>0$ there are arbitrarily large numbers $R$ with
+\[
+\liminf_{n\to\infty}n^{-2}\,\E N_R(f_n)\ge R^{-2}(\log R)^{-1-\eps}\quad\text{and}\quad\liminf_{T\to\infty}T^{-2}\,\E N_R(T;F)\ge R^{-2}(\log R)^{-1-\eps}.
+\]
+\end{corollary}
+
+Here $R$ is fixed and $n\to\infty$. The corollary says nothing about diameters of the order $n^{-\alpha}$ with $\alpha<1$. It connects the question of Nazarov and Sodin on large nodal lines with their question whether the nodal domain of the origin is bounded \cite[Section~1.1.3]{NS16}.
+
+In a half-plane the nodal domains of the random plane wave are bounded \cite[Theorem~1]{NDB}, and there we have an unconditional result. Let $H=\{x\in\R^2:x_2\ge0\}$. An \emph{arc} is a component of $\{F=0\}\cap H$ that meets $\partial H$. Almost surely every arc is a simple curve with two end points on $\partial H$ and no other point on $\partial H$. Its \emph{span} is the distance of the end points. For $r\ge0$ let $\lambda(r)$ be the mean number of arcs of span at least $r$ whose left end point lies in a given unit interval of $\partial H$.
+
+\begin{theorem}\label{thm:half}
+For the random plane wave $\int_1^\infty\lambda(r)\,dr=\infty$. So for every $\eps>0$ we have $\lambda(r)\ge r^{-1}(\log r)^{-1-\eps}$ for arbitrarily large $r$.
+\end{theorem}
+
+In critical percolation the corresponding exponent, that of two arms in a half-plane, is $1$ \cite{SW01}. In the other direction $\lambda(r)\le Cr^{-c}$ with some $c>0$, by \cite[Theorem~3(a)]{NDB} and its proof.
+
+\subsection{Unbounded nodal domains}\label{ss:unbounded}
+The next theorem treats the other case. Let $y$ be a non-degenerate saddle of a function $g$, and let $v=g(y)$. The set $\{g\ne v\}$ has four \emph{sectors} at $y$: a small disc about $y$ is divided by $\{g=v\}$ into two parts where $g>v$ and two parts where $g<v$. We say that $y$ has \emph{four arms to the distance $r$ at its own level} if no two of the four sectors are joined in $B(y,r)$ by a path in $\{g>v\}$ or in $\{g<v\}$; here $B(y,r)$ is the open disc of radius $r$ about $y$. For $\ell_0>0$ let $\chi(r,\ell_0)$ be the mean number per unit area of the saddles $y$ of $F$ with $0<F(y)<\ell_0$ that have this property.
+
+\begin{theorem}\label{thm:unbounded}
+Suppose that with positive probability the random plane wave has an unbounded nodal domain. Then for every $\ell_0>0$
+\[
+\int_1^\infty r\,\chi(r,\ell_0)\,dr=\infty .
+\]
+So for all $\eps,\ell_0>0$ we have $\chi(r,\ell_0)\ge r^{-2}(\log r)^{-1-\eps}$ for arbitrarily large $r$.
+\end{theorem}
+
+\begin{corollary}\label{cor:alternative}
+For the random plane wave at least one of the following statements is true.
+\begin{itemize}
+\item[(a)] For every $\eps>0$: $\nu(r)\ge r^{-2}(\log r)^{-1-\eps}$ for arbitrarily large $r$.
+\item[(b)] For all $\eps,\ell_0>0$: $\chi(r,\ell_0)\ge r^{-2}(\log r)^{-1-\eps}$ for arbitrarily large $r$.
+\end{itemize}
+\end{corollary}
+
+If the nodal domains are bounded, Theorem~\ref{thm:bounded} gives (a); otherwise Theorem~\ref{thm:unbounded} gives (b). In the percolation picture both hold. There is an upper bound for all scales: $\chi(r,\ell_0)\le C/r$ for $r\ge1$ \cite[Corollary~4.3]{MRV23}. The critical values in (b) are only known to be small. For a statement on saddles with the value $0$ one would need critical values that are at most a negative power of $r$.
+
+\subsection{Zero saddles with four arms}\label{ss:four}
+A \emph{zero saddle} of a function $g$ is a non-degenerate saddle $x$ with $g(x)=0$. It has \emph{four arms to the distance $r$} if it has them at its own level; this event is denoted by $A_r(x)$. Let $g$ be a centred Gaussian field whose law is invariant under a transitive group of isometries, and let $x$ be a point. The \emph{Palm law} of a critical zero at $x$ is the conditional law of $g$ given that $g(x)=0$ and $\nabla g(x)=0$, weighted with $|\det\nabla^2g(x)|$ and normalized. We write $\pi_4(r)$ for the probability of $A_r(x)$ under this law, with the superscript $F$ for the random plane wave and the superscript $(n)$ for $f_n$; in the second case we measure lengths in the unit $1/N$, $N=n+\frac12$, as in Section~\ref{ss:quoted}. The numbers $\pi_4(r)$ decrease in $r$.
+
+In critical percolation on the triangular lattice $\pi_4(r)=r^{-5/4+o(1)}$ \cite{SW01}. A lower bound $cr^{-2}$ is classical there, and it holds for planar models with positive association and crossing estimates. For $f_n$ the following is known \cite[Theorems~1.3 and~1.4]{FPP}: there are absolute constants $C_2,c_2,c,n_0>0$ with
+\begin{equation}\label{eq:even}
+\pi_4^{(n)}(r)\ge\frac2{(n-1)(n+2)}\quad(n\ge4\text{ even},\ r>0),\qquad\pi_4^{(n)}(r)\ge cr^{-C_2}\quad(n\ge n_0,\ 1\le r\le n^{c_2}) .
+\end{equation}
+
+\emph{Fast decay.} Our next result concerns fields with fast decay of correlations. Let $W$ be white noise on $\R^2$ and
+\begin{equation}\label{eq:qW}
+F_q=q*W,\qquad q\in C^5(\R^2),\ q\not\equiv0,\qquad|\partial^\alpha q(x)|\le C_0(1+|x|)^{-\beta}\ (|\alpha|\le5),\qquad q\circ\vr=q,
+\end{equation}
+where $\beta>5$ and $\vr$ is the rotation of the plane by $90^\circ$ about $0$. The sign of the covariance is arbitrary. An example is a field with a smooth spectral density that is carried by a thin annulus $\{1-\eps<|\om|<1+\eps\}$ and invariant under $\vr$, a random wave with a smoothed spectrum.
+
+\begin{theorem}\label{thm:fast}
+For the field $F_q$ in \eqref{eq:qW} there is $c>0$ with $\pi_4(R)\ge cR^{-2}$ for all $R\ge1$.
+\end{theorem}
+
+\emph{Odd degree.} For even $n$ the bound in \eqref{eq:even} comes from a sign $T(f_n)=-T(-f_n)$, which has to change along every path from $f_n$ to $-f_n$: exactly one of the sets $\{f_n>0\}$ and $\{f_n<0\}$ contains a loop that is not contractible in the projective plane. For odd $n$ there is no such sign. We replace it by the nodal line that is invariant under the antipodal map, and the path by a sphere of dimension $3$.
+
+\begin{theorem}\label{thm:odd}
+Let $n\ge11$ be odd, and let $f_1,\dots,f_4$ be independent copies of $f_n$. Almost surely there is $\theta\in\R^4$, $|\theta|=1$, such that $g=\sum_i\theta_if_i$ has exactly one pair $\pm y$ of critical zeros, $y$ is a non-degenerate saddle, and no two sectors at $y$ are joined in the disc of radius $\frac12$ about $y$ on the unit sphere.
+\end{theorem}
+
+So almost every four-dimensional space of spherical harmonics of odd degree $n\ge11$ contains a function with a zero saddle that has four macroscopic arms. With three or fewer functions our argument gives nothing, because there are odd maps from the two-dimensional sphere to itself.
+
+\begin{theorem}\label{thm:oddprob}
+Let $f$ be the function $f_n$ with lengths measured in the unit $1/N$, let $n$ be odd, and let $\cS$ be the set of all spherical harmonics of degree $n$ with exactly one pair $\pm y$ of critical zeros for which $A_{N/2}(y)$ holds.
+\begin{itemize}
+\item[(a)] There is an absolute constant $c>0$ such that for $n\ge11$ and $0<\eps\le1$
+\[
+\P\{\dist_{C^2}(f,\cS)\le\eps\}\ge c\,\eps^3(\log n)^{-3/2}.
+\]
+\item[(b)] For every $\delta>0$ there are $c_\delta>0$ and $n_\delta$ such that $\pi_4^{(n)}(r)\ge n^{-6-\delta}$ for all odd $n\ge n_\delta$ and all $0<r\le c_\delta n$.
+\end{itemize}
+\end{theorem}
+
+The exponent in (b) is $6=2+2\cdot2$: one factor $n^2$ for the position of the saddle, and a factor $n^2$ for each of the two parameters of the three-dimensional sphere that remain besides one direction in which the critical value passes through $0$. We do not know whether $n^{-2-o(1)}$ is true, as for even $n$. With \eqref{eq:even} we get a power bound at all scales; before, for odd $n$ it was known only for $r\le n^{c_2}$.
+
+\begin{corollary}\label{cor:allscales}
+There are absolute constants $c>0$, $C<\infty$ and $n_0$ such that $\pi_4^{(n)}(r)\ge c\,r^{-C}$ for all $n\ge n_0$, even or odd, and all $1\le r\le cn$.
+\end{corollary}
+\begin{proof}
+Let $r\ge n^{c_2}$, otherwise use \eqref{eq:even}. For even $n$ the first bound in \eqref{eq:even} is at least $n^{-2}\ge r^{-2/c_2}$ for $n\ge n_0$, and for odd $n$ Theorem~\ref{thm:oddprob}(b) with $\delta=1$ gives $n^{-7}\ge r^{-7/c_2}$ for $r\le c_1n$.
+\end{proof}
+
+\subsection{Earlier work}\label{ss:earlier}
+\emph{Many ovals around a point.} The idea of the proof of Theorem~\ref{thm:bounded} is due to Russo \cite[Proposition~1 and the remark after it]{Rus78}. He showed that for a translation invariant percolation measure on $\Z^2$ for which there is no infinite cluster of either type the mean size of the cluster of the origin is infinite, because every site is surrounded by infinitely many finite clusters. No positive association is used. Applied to the nodal domain of the origin his statement gives only $\int_1^\infty r^3\nu(r)\,dr=\infty$, that is, the exponent $-4$. We count all nodal lines around the origin instead, and this gives $-2$. The mass transport principle goes back to H\"aggstr\"om \cite{Hag97} and Benjamini, Lyons, Peres and Schramm \cite{BLPS99}.
+
+\emph{Merging of clusters.} In the proof of Theorem~\ref{thm:unbounded} the level decreases to $0$, and the components of the excursion sets merge. That mass transport excludes components which are never the smaller partner in a merger is an argument of H\"aggstr\"om, Peres and Schonmann \cite{HPS99} for percolation with increasing density on transitive graphs. That all components of $\{F>\ell\}$, $\ell>0$, are bounded is a theorem of Muirhead, Rivera and Vanneuville \cite[Theorem~1.3]{MRV23}. For the mean number of saddles with four arms and with values in short intervals there are upper bounds, see \cite{BMM20} and \cite[Section~4]{MRV23}. We found no lower bound of the kind of Theorem~\ref{thm:unbounded}.
+
+\emph{Fields with fast decay.} To move from a Gaussian field to an independent copy and to count the points at which a topological event changes is a known method \cite{BMR20}. That a function on the torus without critical zeros has one of three kinds of states, see Lemma~\ref{lem:states}, is \cite[Lemma~4.2]{Riv21}. Rivera uses it for positively correlated fields, to bound the variance of the level at which a non-contractible loop appears. We found no lower bound for the probability of four arms without positive association or crossing estimates, apart from \cite{FPP}. For discrete models close to product measures crossing estimates without positive association are proved in \cite{BG17b}.
+
+\emph{Odd degree.} That exactly one nodal line of a spherical harmonic of odd degree is invariant under the antipodal map is in \cite[Section~1]{EJN07}. That the space of one-sided closed curves in the projective plane is homotopy equivalent to the projective plane follows from the theorems of Smale \cite{Sma59} and Gramain \cite{Gra73}. Nodal sets of families of functions that are parametrized by projective spaces, together with cup products, are a tool of min--max theory, see Guth \cite{Gut09} and Marques and Neves \cite{MN17}, and \cite{MK25} for the projective plane. Its use for saddles with long arms seems to be new.
+
+As far as we know, Theorems~\ref{thm:bounded}--\ref{thm:oddprob} are new.
+
+\subsection{Conventions and quoted facts}\label{ss:quoted}
+$C$ and $c>0$ denote constants that may change from line to line. $B(x,r)$ is the open disc with centre $x$ and radius $r$, and $|A|$ is the area of a set $A$. For the random spherical harmonic let $X$ be the sphere of radius $N=n+\frac12$ in $\R^3$ with the geodesic distance $d$, and let $f(x)=f_n(x/N)$ for $x\in X$. Then
+\begin{equation}\label{eq:field}
+\E f(x)f(y)=P_n(\cos(d(x,y)/N)),\qquad\Delta f=-\nu_nf,\quad\nu_n=1-\tfrac1{4N^2},\qquad f(-x)=(-1)^nf(x).
+\end{equation}
+Let $\cH_n$ be the space of the functions $h(x)=h_n(x/N)$ on $X$, $h_n$ a spherical harmonic of degree $n$. If $g\in\cH_n$ has a critical zero at $x$, then the Hessian at $x$ has trace $0$. So a non-degenerate critical zero is a saddle. Derivatives and $C^k$ norms are taken in normal coordinates about the point in question. Two sectors at a zero saddle $x$ are \emph{joined in} a set $S$ if there is a path in $\{g>0\}\cap S$ or in $\{g<0\}\cap S$ from one of them to the other one that starts and ends arbitrarily close to $x$.
+\begin{itemize}
+\item[(Q1)] \emph{Local limit} \cite[Lemma~2.1]{FPP}. In normal coordinates about a point the covariance of $f$ converges to $J_0(|x-y|)$ with all derivatives, uniformly on compact sets. With $d^*(x,y)=\min\{d(x,y),d(x,-y)\}$ the covariance and its derivatives at $x,y$ are at most $C(1+d^*(x,y))^{-1/2}$.
+\item[(Q2)] \emph{Bulinskaya's lemma} \cite[Lemma~11.2.10]{AT07}. Let $\Psi$ be a random $C^1$ map from a compact subset of a $k$-dimensional manifold to $\R^{k+1}$ such that $\Psi(t)$ has a density that is bounded near $0$ uniformly in $t$. Then almost surely $\Psi$ has no zero.
+\item[(Q3)] \emph{Kac--Rice formula with marks} \cite[Theorems~6.2 and~6.4]{AW09}, in the form of \cite[Section~1.5, (Q3)]{FPP}. Let $\Psi:U\to\R^k$ be a Gaussian $C^2$ field on a $k$-dimensional Riemannian manifold with non-degenerate values. Almost surely $\det\Psi'(t)\ne0$ at all zeros $t$ of $\Psi$ \cite[Lemma~1.6]{FPP}. The mean of the sum of $\Phi(t)\ge0$ over the zeros $t$, where $\Phi(t)$ is a Borel function of $t$ and of fields that are jointly Gaussian with $\Psi$, is
+\[
+\int_U\E\bigl[|\det\Psi'(t)|\,\Phi(t)\bigm|\Psi(t)=0\bigr]\,p_{\Psi(t)}(0)\,dt,\qquad p_{\Psi(t)}\text{ the density of }\Psi(t).
+\]
+\item[(Q4)] A centred Gaussian field with continuous paths on a compact set has a supremum with Gaussian tails (Borell's inequality, \cite[Theorem~2.1.1]{AT07}). Since the derivatives of $f$ have bounded variances, for every $k$ there is $C_k$ with $\P\{\nm f_{C^k(X)}\ge C_ks(\log n)^{1/2}\}\le n^{-10s^2}$ for $s\ge1$, $n\ge2$: cover $X$ by $Cn^2$ discs of radius $1$.
+\end{itemize}
+
+\section{Nodal lines around a point}\label{s:around}
+
+\subsection{Infinitely many ovals}\label{ss:ovals}
+
+\begin{lemma}\label{lem:ovals}
+Let $g\in C^2(\R^2)$ have no critical zero, let $Z=\{g=0\}$, and let all components of $\R^2\setminus Z$ be bounded.
+\begin{itemize}
+\item[(a)] For every component $D$ of $\R^2\setminus Z$ there is an oval $\Gamma\subset\partial D$ with $D\subset\inn\Gamma$.
+\item[(b)] For every $x\in\R^2\setminus Z$ there are infinitely many ovals $\Gamma$ with $x\in\inn\Gamma$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Near each of its points $Z$ is one arc, and $g$ has different signs on its two sides. All components of $Z$ are ovals, and only finitely many of them meet a given bounded set.
+
+(a) The set $\partial D\subset Z$ is compact. If a component $\Gamma$ of $Z$ meets $\partial D$, then $\Gamma\subset\partial D$, because the points of $\Gamma$ next to which one of the two sides belongs to $D$ form an open and closed subset of $\Gamma$. So $\partial D$ is the union of finitely many ovals $\Gamma_1,\dots,\Gamma_k$. The connected set $D$ does not meet $\Gamma_i$, so it lies in $\inn\Gamma_i$ or outside $\Gamma_i$. Suppose that it lies outside all $\Gamma_i$, and let $E=D\cup\bigcup_i(\Gamma_i\cup\inn\Gamma_i)$. This set is compact. It is also open: near a point of $\Gamma_i$ one side belongs to $D$, so it is the outer side of $\Gamma_i$, and the other side belongs to $\inn\Gamma_i$. Hence $E=\R^2$, which is impossible for a bounded set.
+
+(b) Let $D_1$ be the component that contains $x$, and let $\Gamma_1$ be as in (a) for $D_1$. If $\Gamma_j$ is constructed, let $D_{j+1}$ be the component of $\R^2\setminus Z$ next to $\Gamma_j$ on the outer side, and let $\Gamma_{j+1}\subset\partial D_{j+1}$ be as in (a). As $D_{j+1}$ lies outside $\Gamma_j$ and inside $\Gamma_{j+1}$, the two ovals are different, hence disjoint. From $\Gamma_j\subset\overline{D_{j+1}}\subset\Gamma_{j+1}\cup\inn\Gamma_{j+1}$ we get $\Gamma_j\subset\inn\Gamma_{j+1}$. So $\inn\Gamma_j\cup\Gamma_j\subset\inn\Gamma_{j+1}$ for all $j$, and all $\Gamma_j$ are different and contain $x$ in their interior.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:bounded}}\label{ss:proofbounded}
+Let $M(x)$ be the number of ovals $\Gamma$ with $x\in\inn\Gamma$. By Lemma~\ref{lem:ovals} almost surely $M(x)=\infty$ for all $x$ with $G(x)\ne0$, and the zero set of $G$ has area $0$. Let $Q=[0,1)^2$. By stationarity
+\begin{align*}
+\infty=\E\int_QM(x)\,dx&=\E\sum_\Gamma|Q\cap\inn\Gamma|=\sum_{k\in\Z^2}\E\sum_{\Gamma:\,\low(\Gamma)\in Q+k}|Q\cap\inn\Gamma|\\
+&=\sum_{k\in\Z^2}\E\sum_{\Gamma:\,\low(\Gamma)\in Q}|(Q-k)\cap\inn\Gamma|=\E\sum_{\Gamma:\,\low(\Gamma)\in Q}|\inn\Gamma| .
+\end{align*}
+By the isodiametric inequality $|\inn\Gamma|\le\frac\pi4(\diam\Gamma)^2=\frac\pi2\int_0^{\diam\Gamma}r\,dr$. So
+\begin{equation}\label{eq:transport}
+\infty\le\frac\pi2\int_0^\infty r\,\nu(r)\,dr\le\frac\pi4\,\nu(0)+\frac\pi2\int_1^\infty r\,\nu(r)\,dr ,
+\end{equation}
+and $\nu(0)<\infty$. If $\nu(r)<r^{-2}(\log r)^{-1-\eps}$ for all large $r$, the integral would be finite. \qed
+
+\begin{remark}
+(a) Only the invariance under $\Z^2$ was used, and no ergodicity. (b) The counts are measurable. For instance, the ovals correspond to the components of $\R^2\setminus Z$ by Lemma~\ref{lem:ovals}(a), a component is determined by the first point of $\Q^2$ in it, in some fixed order, and the existence of paths in open sets can be tested with polygonal paths with rational vertices. We shall not comment on this further.
+\end{remark}
+
+\subsection{Proof of Corollary~\ref{cor:sphere}}\label{ss:proofsphere}
+Let $\nu$ be the function for $G=F$. We show for every $R\ge1$
+\begin{equation}\label{eq:liminf}
+\liminf_{T\to\infty}T^{-2}\,\E N_R(T;F)\ge\pi\,\nu(R),\qquad\liminf_{n\to\infty}n^{-2}\,\E N_R(f_n)\ge4\pi\,\nu(2R).
+\end{equation}
+Both right sides are at least $\pi\nu(2R)$. By Theorem~\ref{thm:bounded}, with $\frac\eps2$ in place of $\eps$ and at the scale $2R$, there are arbitrarily large $R$ with $\pi\nu(2R)\ge\frac\pi4R^{-2}(\log2R)^{-1-\eps/2}$, and for large $R$ this is more than $R^{-2}(\log R)^{-1-\eps}$.
+
+\emph{The plane.} Let $K>R$. If $z\in\Z^2$ and $|z|\le T-K-2$, then every oval with $\low(\Gamma)\in z+Q$ and $\diam\Gamma\le K$ lies in $\{|x|<T\}$. So the first lower limit is at least $\pi\,\E\#\{\Gamma:\low(\Gamma)\in Q,\ R\le\diam\Gamma\le K\}$. Let $K\to\infty$.
+
+\emph{The sphere.} For a nodal line $\Gamma$ let $\Gamma^1$ be the set of the points at distance less than $1$ from $\Gamma$. Let $R<R''<R'<2R<K$. The nodal lines of $f_n$ of diameter at least $R/n$ correspond to those of $f$ on $X$ of diameter at least $NR/n$, and $NR/n\le R''$ for large $n$. So
+\[
+N_R(f_n)\ge\#\{\Gamma\subset X:R''\le\diam\Gamma\le2K\}=\int_X\ \sum_{\Gamma:\,R''\le\diam\Gamma\le2K}\frac{\one\{x\in\Gamma^1\}}{|\Gamma^1|}\,dx .
+\]
+By the invariance under rotations $\E N_R(f_n)\ge4\pi N^2\,\E S_n$ with $S_n=\sum\{|\Gamma^1|^{-1}:o\in\Gamma^1,\ R''\le\diam\Gamma\le2K\}$ for a fixed point $o\in X$. By (Q1) and Skorokhod's theorem we can define the fields such that $f\to F$ almost surely in $C^2$ on compact sets, in normal coordinates about $o$. Almost surely $F$ has no critical zero. So every component $\Gamma$ of $\{F=0\}$ with $0\in\Gamma^1$ and $R'<\diam\Gamma<K$ is the limit of components $\Gamma_n$ of $\{f=0\}$, different ones for different $\Gamma$, with $\diam\Gamma_n\to\diam\Gamma$, $|\Gamma_n^1|\to|\Gamma^1|$ and $o\in\Gamma_n^1$ for large $n$. By Fatou's lemma and by mass transport as in Section~\ref{ss:proofbounded}
+\[
+\liminf_{n\to\infty}n^{-2}\,\E N_R(f_n)\ge4\pi\,\E\sum_{\Gamma:\,0\in\Gamma^1,\ R'<\diam\Gamma<K}\frac1{|\Gamma^1|}=4\pi\,\E\#\{\Gamma:\low(\Gamma)\in Q,\ R'<\diam\Gamma<K\}.
+\]
+Let $K\to\infty$. The right side becomes at least $4\pi\nu(2R)$, because $R'<2R$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:half}}\label{ss:proofhalf}
+Let $Z=\{F=0\}$. Almost surely $F$ has no critical zero, its restriction to $\partial H$ has only simple zeros, by (Q2), and all components of $H\setminus Z$ and of $Z\cap H$ are bounded, by \cite[Theorem~1(b)]{NDB}: a component of $H\setminus Z$ is contained in a nodal domain of the plane cut along a ray in the complement of $H$. Then $Z\cap H$ is a one-dimensional manifold with boundary $Z\cap\partial H$, transversal to $\partial H$. Its components are ovals in the interior of $H$ and the arcs. Let the arc $\Gamma$ have the end points $a(\Gamma)<b(\Gamma)$; we write $\partial H=\R$. The arc and the segment $[a(\Gamma),b(\Gamma)]$ form a Jordan curve. Let $U_\Gamma$ be the union of its interior and of the open segment, and $V_\Gamma=H\setminus(U_\Gamma\cup\Gamma)$. Both sets are relatively open in $H$.
+
+\emph{Infinitely many arcs.} We claim that every $x\in\partial H\setminus Z$ satisfies $a(\Gamma)<x<b(\Gamma)$ for infinitely many arcs $\Gamma$. First let $D$ be a component of $H\setminus Z$ that contains a point of $\partial H$. We show that $D\subset U_\Gamma$ for some arc $\Gamma$ in the relative boundary of $D$ in $H$. This boundary is a finite union of ovals and arcs, as in the proof of Lemma~\ref{lem:ovals}(a), and $D$ lies outside all these ovals. If $D\subset V_\Gamma$ for all these arcs, then the union of $D$, of the ovals with their interiors and of the sets $\Gamma\cup U_\Gamma$ is compact and relatively open in $H$, a contradiction. Now let $D_1\ni x$ and let $\Gamma_1$ be such an arc for $D_1$. Given $\Gamma_j$ with $a(\Gamma_j)<x<b(\Gamma_j)$, let $D_{j+1}$ be the component of $H\setminus Z$ next to $\Gamma_j$ in $V_{\Gamma_j}$. It contains the points $a(\Gamma_j)-s$ and $b(\Gamma_j)+s$ for small $s>0$. So there is an arc $\Gamma_{j+1}$ with $D_{j+1}\subset U_{\Gamma_{j+1}}$, and $a(\Gamma_{j+1})<a(\Gamma_j)<x<b(\Gamma_j)<b(\Gamma_{j+1})$. This proves the claim.
+
+\emph{Transport of length.} The law of $F$ and the half-plane are invariant under translations along $\partial H$. So with $M(t)=\#\{\Gamma:a(\Gamma)<t<b(\Gamma)\}$
+\[
+\infty=\E\int_0^1M(t)\,dt=\sum_{k\in\Z}\E\sum_{a(\Gamma)\in[k,k+1)}\bigl|[0,1]\cap(a(\Gamma),b(\Gamma))\bigr|=\E\sum_{a(\Gamma)\in[0,1)}(b(\Gamma)-a(\Gamma))=\int_0^\infty\lambda(r)\,dr .
+\]
+As $\lambda(0)$ is at most the mean number of zeros of $F$ on a unit interval, it is finite, and $\int_1^\infty\lambda(r)\,dr=\infty$. The second statement follows as before. \qed
+
+\section{Merging excursion sets}\label{s:merging}
+In this section we prove Theorem~\ref{thm:unbounded}. Let $F$ be the random plane wave.
+
+\subsection{Preparations}\label{ss:mergeprep}
+
+\begin{lemma}\label{lem:loop}
+Let $g$ be a $C^3$ function on a surface that contains a closed topological disc $B$, and let $y\in B$ be an interior point of $B$ and a non-degenerate saddle of $g$ with $g(y)=v$. If the two sectors of $\{g<v\}$ at $y$ are joined by a path in $\{g<v\}\cap B$, then there is a Jordan curve $\zeta\subset(\{g<v\}\cap B)\cup\{y\}$ through $y$ such that near $y$ the two sectors of $\{g>v\}$ lie on different sides of $\zeta$. The same holds with $<$ and $>$ exchanged.
+\end{lemma}
+
+\begin{proof}
+Take coordinates $(s,t)$ near $y$ with $g-v=s^2-t^2$. The two sectors of $\{g<v\}$ contain the two halves of the $t$-axis. Join the ends of the given path inside these sectors to points on the two halves. This gives a path $\beta$ in $\{g<v\}\cap B$ between two points of the $t$-axis on different sides of $y$. Let $V$ be a coordinate disc about $y$ that does not meet $\beta$. The union of $\beta$ and of the two pieces of the $t$-axis between $\partial V$ and the ends of $\beta$ contains a simple arc in $\{g<v\}\cap B\setminus V$ that joins the two points of the $t$-axis on $\partial V$. Together with the $t$-axis in $V$ it is a Jordan curve $\zeta$. The two halves of $V\setminus\zeta$ lie on different sides of $\zeta$, since $y$ is a boundary point of both sides.
+\end{proof}
+
+We use the following facts about $F$.
+\begin{itemize}
+\item[(F1)] Almost surely all critical points of $F$ are non-degenerate, and different critical points have different critical values. The mean number of critical points per unit area is finite. This follows from (Q2) and (Q3). For the different values use $(\nabla F(x),\nabla F(y),F(x)-F(y))$ on the set $\{x\ne y\}$; the vector $(F(x),\nabla F(x),F(y),\nabla F(y))$ is non-degenerate for $x\ne y$, see \cite[Lemma~2.2]{FPP}. For the non-degeneracy use $(\nabla F(x),\nabla^2F(x)e)$, $|e|=1$, with three parameters and four components.
+\item[(F2)] For every $\ell>0$ almost surely all components of $\{F>\ell\}$ are bounded \cite[Theorem~1.3]{MRV23}. By monotonicity this holds almost surely for all $\ell>0$ simultaneously.
+\item[(F3)] Almost surely every unbounded nodal domain has infinite area \cite[Proposition~2.7]{Ale96}. Here is a short proof by mass transport. Suppose that $U$ is an unbounded nodal domain of finite area. Only finitely many squares $Q+z$, $z\in\Z^2$, contain the largest part of the area of $U$ that a square contains; let $z(U)$ be the first one of them in the lexicographic order. Let every square that meets $U$ send the mass $1$ to $Q+z(U)$. The mean of the mass that $Q$ sends is at most the mean number of nodal domains that meet $Q$, which is finite, and the mass that $Q+z(U)$ receives is infinite. As the mean mass sent equals the mean mass received, such $U$ do not exist.
+\item[(F4)] If $F$ has an unbounded nodal domain with positive probability, then almost surely $\{F>0\}$ has an unbounded component. For the law of $F$ is ergodic with respect to translations \cite[Appendix~B]{NS16}, and $-F$ has the law of $F$: the event that $\{F>0\}$ has an unbounded component is invariant and has the same probability as the event for $\{F<0\}$; at least one of the two has a positive probability.
+\end{itemize}
+
+Assume from now on that $F$ has an unbounded nodal domain with positive probability, and fix a realization for which (F1)--(F4) hold. For $0<\ell<F(x)$ let $C_\ell(x)$ be the component of $\{F>\ell\}$ that contains $x$. This is a bounded open set, and it does not decrease if $\ell$ decreases.
+
+\subsection{Merging saddles}\label{ss:mergesaddles}
+A saddle $y$ with $v=F(y)>0$ is called \emph{merging} if its two sectors in $\{F>v\}$ belong to different components $C^1(y)\ne C^2(y)$ of $\{F>v\}$. Let
+\[
+d(y)=\min_i\diam C^i(y),\qquad a(y)=\min_i|C^i(y)|,\qquad L(y)=\bigcup\{C^i(y):|C^i(y)|=a(y)\}.
+\]
+By the isodiametric inequality $a(y)\le\frac\pi4d(y)^2$, so $|L(y)|\le2a(y)\le\frac\pi2d(y)^2$.
+
+\begin{lemma}\label{lem:fourarms}
+A merging saddle $y$ has four arms to every distance $r<\frac12d(y)$ at its own level.
+\end{lemma}
+
+\begin{proof}
+The two sectors in $\{F>v\}$ are not joined at all. Suppose that the other two are joined in $\{F<v\}\cap B(y,r)$. Take the curve $\zeta$ of Lemma~\ref{lem:loop}, applied to a closed disc in $B(y,r)$. The sets $C^1(y)$ and $C^2(y)$ are connected, do not meet $\zeta$ and lie on different sides of it. So one of them lies in $B(y,r)$, and $d(y)\le2r$.
+\end{proof}
+
+\begin{lemma}\label{lem:merge}
+Let $x,x'$ belong to one component of $\{F>0\}$, let $0<\ell_1\le\min\{F(x),F(x')\}$, and let $C_\ell(x)\ne C_\ell(x')$ for some $\ell\in(0,\ell_1)$. Then there is a merging saddle $y$ with $v=F(y)\in(0,\ell_1)$ and $\{C_v(x),C_v(x')\}=\{C^1(y),C^2(y)\}$.
+\end{lemma}
+
+\begin{proof}
+Let $I$ be the set of all $\ell\in(0,\ell_1)$ with $C_\ell(x)=C_\ell(x')$. It is not empty, because a path from $x$ to $x'$ in $\{F>0\}$ has a positive minimum of $F$. With $\ell$ it contains all smaller positive numbers, and it is open. So $I=(0,v)$ with $0<v<\ell_1$, and $C_v(x)\ne C_v(x')$. The sets $\overline{C_\ell(x)}$, $\frac v2<\ell<v$, are compact and connected, they contain $x$ and $x'$, and they decrease if $\ell$ increases. So their intersection is connected, and it lies in $\{F\ge v\}$. Let $K$ be the component of $\{F\ge v\}$ that contains $x$ and $x'$. By (F2) it is compact. Let $z\in K$ with $F(z)=v$. If $z$ is not critical or a local minimum, then $\{F>v\}$ is connected near $z$. A local maximum $z$ would be an isolated point of $\{F\ge v\}$, and $K$ has more than one point. If $z$ is a saddle, two sectors at $z$ belong to $\{F>v\}$, and by (F1) there is at most one saddle with the value $v$. If there were no merging saddle in $K$, then every point of $K$ would have a neighbourhood that meets only one component of $\{F>v\}$ contained in $K$. The closures of these components would be disjoint and relatively open in $K$, so there would be only one, a contradiction. So there is exactly one merging saddle $y$ in $K$, and by the same argument $K=\overline{C^1(y)}\cup\overline{C^2(y)}$.
+\end{proof}
+
+\subsection{Every point loses infinitely often}\label{ss:lose}
+We say that $x$ \emph{loses} at a merging saddle $y$ if $x\in L(y)$. Then $F(x)>F(y)$.
+
+\begin{lemma}\label{lem:lose}
+Almost surely every point $x$ of every unbounded component of $\{F>0\}$ loses at infinitely many merging saddles $y$ with $0<F(y)<\ell_0$.
+\end{lemma}
+
+\begin{proof}
+Fix a rational $\ell_1>0$. For an unbounded component $D$ of $\{F>0\}$ let $S(D)$ be the set of all $x\in D$ with $F(x)>\ell_1$ that lose at no merging saddle $y$ with $F(y)<\ell_1$. If $x,x'\in S(D)$, then $C_\ell(x)=C_\ell(x')$ for all $\ell\in(0,\ell_1)$, because otherwise by Lemma~\ref{lem:merge} one of them loses at a saddle $y$ with $F(y)<\ell_1$. So $S(D)\subset C_{\ell_1/2}(x)$ for each $x\in S(D)$, and $S(D)$ is bounded. If $x\in S(D)$ and $x'\in C_{\ell_1}(x)$, then $C_v(x')=C_v(x)$ for all $v<\ell_1$, so $x'\in S(D)$. Hence $S(D)$ is open.
+
+\emph{Mass transport.} For $x,z\in\R^2$ let $m(x,z)=|S(D)|^{-1}$ if $x$ lies in an unbounded component $D$ of $\{F>0\}$ and $z\in S(D)$, and $m(x,z)=0$ otherwise. By stationarity $\E m(x,z)$ depends only on $x-z$. So
+\[
+\E\int m(x,0)\,dx=\E\int m(0,z)\,dz\le1 .
+\]
+If $0\in S(D)$, then $\int m(x,0)\,dx=|D|/|S(D)|=\infty$ by (F3). So the probability that $0$ lies in the union $S$ of all sets $S(D)$ is $0$. By stationarity the mean area of $S$ in every bounded set is $0$, and as $S$ is open, it is almost surely empty. This holds almost surely for all rational $\ell_1>0$. So every $x\in D$ loses at saddles $y$ with arbitrarily small $F(y)>0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:unbounded}}\label{ss:proofunbounded}
+Let $M(x)$ be the number of merging saddles $y$ with $0<F(y)<\ell_0$ and $x\in L(y)$. By (F4) and stationarity $0$ lies in an unbounded component of $\{F>0\}$ with positive probability, and then $M(0)=\infty$ by Lemma~\ref{lem:lose}. In the following sums $y$ runs through the merging saddles with $0<F(y)<\ell_0$. With $Q=[0,1)^2$ and mass transport as in Section~\ref{ss:proofbounded}
+\begin{align*}
+\infty=\E\int_QM(x)\,dx&=\E\sum_{y\in Q}|L(y)|\le\frac\pi2\,\E\sum_{y\in Q}d(y)^2=\pi\int_0^\infty s\,\E\#\{y\in Q:d(y)>s\}\,ds\\
+&\le\pi\int_0^\infty s\,\chi\bigl(\tfrac s2,\ell_0\bigr)\,ds=4\pi\int_0^\infty r\,\chi(r,\ell_0)\,dr .
+\end{align*}
+Here we used Lemma~\ref{lem:fourarms}: if $d(y)>s$, then $y$ has four arms to the distance $\frac s2$ at its own level. By (F1) $\chi(\cdot,\ell_0)$ is bounded, so $\int_1^\infty r\,\chi(r,\ell_0)\,dr=\infty$. The second statement follows as in the proof of Theorem~\ref{thm:bounded}. \qed
+
+\begin{remark}\label{rem:generalmerge}
+The proof uses only stationarity, ergodicity, the symmetry of $F$ and $-F$, the regularity in (F1) and the theorem (F2). So Theorem~\ref{thm:unbounded} and Corollary~\ref{cor:alternative} hold for all fields in \cite[Theorem~1.3]{MRV23} that satisfy (F1).
+\end{remark}
+
+\section{Four arms for fields with fast decay}\label{s:torus}
+In this section $F=F_q$ is the field in \eqref{eq:qW}, and $L$ is a large number. Let $\bT=\R^2/L\Z^2$. Discs of radius less than $\frac L2$ are embedded in $\bT$. The idea is the following. A periodic version $f$ of $F$ on $\bT$ has a state that describes the homology classes of the loops in $\{f>0\}$ and $\{f<0\}$. By symmetry two independent copies have different states with probability at least $\frac12$. On a path from one to the other the state changes, and this can happen only at a zero saddle with four arms to the distance $\frac L2$. The Kac--Rice formula gives the bound $cL^{-2}$ on the torus. The periodic field is so close to $F$ that the bound carries over to the plane.
+
+\subsection{States of functions on the torus}\label{ss:states}
+For $g\in C^2(\bT)$ without critical zeros let $H^+(g)$ and $H^-(g)$ be the subgroups of $H_1(\bT;\Z)=\Z^2$ that are generated by the classes of the loops in $\{g>0\}$ and in $\{g<0\}$. A vector $c\in\Z^2$ is \emph{primitive} if it is not a multiple $kc'$ with $c'\in\Z^2$, $|k|\ge2$, and $c\ne0$.
+
+\begin{lemma}[{\cite[Lemma~4.2]{Riv21}}]\label{lem:states}
+Exactly one of the following statements holds.
+\begin{itemize}
+\item[$(+)$] $H^+(g)=\Z^2$ and $H^-(g)=0$.
+\item[$(-)$] $H^-(g)=\Z^2$ and $H^+(g)=0$.
+\item[$(c)$] $H^+(g)$ and $H^-(g)$ are both different from $0$ and contained in $\Z c$, where $c$ is a primitive vector, unique up to the sign.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+The components of $\{g=0\}$ are disjoint Jordan curves in $\bT$. Suppose first that they are all contractible. Then each of them bounds exactly one closed disc, and two of these discs are disjoint or one contains the other. The complement of the union of the discs is connected, $g$ has one sign on it, and it contains loops of all classes, since every loop can be moved off a disc. All other nodal domains lie in discs. So we are in the case $(+)$ or $(-)$. Suppose now that a component $\gamma$ of $\{g=0\}$ is not contractible. Its class $c$ is primitive, because $\gamma$ is a simple curve. Curves next to $\gamma$ on its two sides lie in $\{g>0\}$ and in $\{g<0\}$. So $c$ or $-c$ belongs to $H^+(g)$ and to $H^-(g)$. A loop in $\{g>0\}$ and a loop in $\{g<0\}$ are disjoint, so the intersection number of their classes is $0$. Hence both groups are contained in the orthogonal complement of $c$ for the intersection form, that is, in $\Z c$.
+\end{proof}
+
+We call $s(g)\in\{+,-\}\cup\{\{\pm c\}\}$ the \emph{state} of $g$. It is determined by $H^+(g)$ alone, and also by $H^-(g)$ alone. We have $s(-g)=-s(g)$ if $s(g)$ is $+$ or $-$, and $s(g\circ\vr^{-1})=\vr s(g)$, where $\vr$ fixes $+$ and $-$. For a vector $c\ne0$ we have $\vr c\ne\pm c$.
+
+\subsection{The periodic field}\label{ss:periodic}
+Let $W_L$ be white noise on $\bT$ and $q_L(x)=\sum_{v\in L\Z^2}q(x+v)$. Then $f=q_L*W_L$ is a stationary Gaussian field on $\bT$ with $C^4$ paths. The fields $f$, $-f$ and $f\circ\vr$ have the same law.
+
+\begin{lemma}\label{lem:nondegtorus}
+For $L\ge L_0$ and $x\ne y$ in $\bT$ the vector $(f(x),\nabla f(x),f(y),\nabla f(y))$ is non-degenerate.
+\end{lemma}
+
+\begin{proof}
+The spectral measure of $f$ charges all $k\in\frac{2\pi}L\Z^2$ with $\hat q(k)\ne0$. As $\hat q$ is continuous and does not vanish identically, for large $L$ these points contain a block $\{k_0+\frac{2\pi}L(j,l):0\le j,l\le3\}$. A linear relation between the six variables gives polynomials $P$, $P'$ of degree at most $1$ with $P(k)+P'(k)e^{i\ip k{y-x}}=0$ on the block. Let $z_a=e^{2\pi i(y_a-x_a)/L}$, $a=1,2$. They are not both $1$; let $z_1\ne1$. The four sequences $1$, $j$, $z_1^j$, $jz_1^j$, $0\le j\le3$, are linearly independent, because they span the solutions of a linear recurrence of order $4$ with the characteristic polynomial $(X-1)^2(X-z_1)^2$. So $P=P'=0$ on every line $l=\mathrm{const}$ of the block, hence $P=P'=0$.
+\end{proof}
+
+Let $f'$ be an independent copy of $f$ and $f_t=\cos t\,f+\sin t\,f'$, $0\le t\le\frac\pi2$. For fixed $t$ the fields $f_t$ and $\partial_tf_t$ are independent copies of $f$. By Lemma~\ref{lem:nondegtorus}, (Q2) and (Q3), applied to $(t,x)\mapsto(f_t(x),\nabla f_t(x))$ and to pairs of points, almost surely there are only finitely many pairs $(t,x)$ for which $x$ is a critical zero of $f_t$, all with $0<t<\frac\pi2$ and with different $t$, and at each of them $x$ is non-degenerate and $\partial_tf_t(x)\ne0$. (For two points at the same $t$ there are six equations and five parameters.) Between these times the state of $f_t$ is constant.
+
+\begin{lemma}\label{lem:statechange}
+If the state of $f_t$ changes at the time $t$, and $x$ is the critical zero of $f_t$, then $x$ is a saddle and has four arms to every distance $r<\frac L2$.
+\end{lemma}
+
+\begin{proof}
+If $x$ is an extremum, then one of the sets $\{\pm f_\tau>0\}$ gains or loses a small disc when $\tau$ passes through $t$, and the other one loses or gains it as a hole. Both groups $H^\pm$ stay the same. Let $x$ be a saddle, and suppose that two sectors at $x$, say the positive ones, are joined by a path $\beta$ in $\{f_t>0\}\cap B(x,r)$. On one side of $t$ the set $\{f_\tau>0\}$ is, up to a small isotopy, the set on the other side with a bridge at $x$ added. Both ends of the bridge belong to the component that contains $\beta$. So the bridge adds to the classes of loops only that of a loop that goes over the bridge and back along $\beta$. This loop lies in an embedded disc, and its class is $0$. Hence $H^+$, and with it the state, does not change. If the negative sectors are joined, use $H^-$.
+\end{proof}
+
+For a stationary field $g$ let $p_g$ be the density of $(g(0),\nabla g(0))$ at $0$, and let
+\[
+\ph_g(r)=p_g\,\E\bigl[|\det\nabla^2g(0)|\,\one_{A_r(0)}\bigm|g(0)=0,\ \nabla g(0)=0\bigr].
+\]
+
+\begin{lemma}\label{lem:torusbound}
+$\ph_f(r)\ge(2\pi)^{-1/2}\sigma_L^{-1}L^{-2}$ for $L\ge L_0$ and $0<r<\frac L2$, where $\sigma_L^2=\E f(0)^2$.
+\end{lemma}
+
+\begin{proof}
+By symmetry $\P\{s(f)=+\}=\P\{s(f)=-\}\le\frac12$, and $\P\{s(f)=\pm c\}=\P\{s(f)=\pm\vr c\}\le\frac12$ for every primitive $c$. So for the independent copies $f_0=f$ and $f_{\pi/2}=f'$ we have $\P\{s(f)\ne s(f')\}=1-\sum_\sigma\P\{s(f)=\sigma\}^2\ge\frac12$. By Lemma~\ref{lem:statechange} the mean number of pairs $(t,x)$ for which $x$ is a critical zero of $f_t$ with the property $A_r(x)$ is at least $\frac12$. By (Q3) this number is $\frac\pi2\cdot L^2\cdot\E|f(0)|\cdot\ph_f(r)$, since the determinant is $\partial_tf_t(x)\det\nabla^2f_t(x)$ and $\partial_tf_t$ is a copy of $f$ that is independent of $f_t$. As $\E|f(0)|=(\frac2\pi)^{1/2}\sigma_L$, the lemma follows.
+\end{proof}
+
+\subsection{Comparison with the plane}\label{ss:compare}
+Let $0<\theta\le\frac{\beta-5}4$, $\lambda=\log L$ and
+\[
+\eps_0=L^{-4-3\theta},\qquad s_0=L^{-1-\theta/2},\qquad0<r\le\tfrac L4-3 .
+\]
+\emph{Coupling.} Let $W$ be the white noise in \eqref{eq:qW}, and let $W_L$ be its restriction to $[-\frac L2,\frac L2)^2$, extended periodically. For $|x|_\infty\le\frac L4$ and $|\alpha|\le5$ the variable $\partial^\alpha(F-f)(x)$ consists of the part of $\partial^\alpha q*W$ that comes from the points $u$ with $|u|_\infty\ge\frac L2$, for which $|x-u|\ge\frac L4$, and of the part $\sum_{v\ne0}\partial^\alpha q(x-u-v)$ with $|u|_\infty\le\frac L2$, $v\in L\Z^2$, for which $|x-u-v|_\infty\ge\frac14|v|_\infty$. So its variance is at most
+\[
+C\int_{|w|\ge L/4}|w|^{-2\beta}\,dw+C\,L^2\cdot L^{-2\beta}\le C\,L^{2-2\beta}.
+\]
+Let $\hat F$ be $F$ minus its linear regression on $(F(0),\nabla F(0))$, and let $\hat f$ be defined in the same way for $f$. Their laws are the conditional laws of $F$ and $f$ given that the value and the gradient at $0$ vanish. The covariances of $F$ and $f$ and their derivatives differ by $O(L^{1-\beta})$ on $B(0,\frac L4)$, and $L^{1-\beta}\le L^{-4-4\theta}$. So by (Q4) with probability at least $1-L^{-10}$, for large $L$,
+\begin{equation}\label{eq:coupled}
+\nm{\hat F-\hat f}_{C^2(B(0,L/4))}\le\eps_0,\qquad\nm{\hat f}_{C^3(B(0,L/4))}\le\lambda .
+\end{equation}
+Let $D=|\det\nabla^2\hat f(0)|$ and $d_0=s_0/(C_1\lambda^2)$ with a large constant $C_1$. Let $\cG$ be the event that \eqref{eq:coupled} holds, that $D\ge s_0$, and that no $y$ with $d_0\le|y|\le\frac L4-1$ satisfies $|\hat f(y)|\le4\eps_0$ and $|\nabla\hat f(y)|\le4\eps_0$.
+
+\begin{lemma}\label{lem:transfer}
+On the event $\cG$: if $A_{r+1}(0)$ holds for $\hat f$, then $A_r(0)$ holds for $\hat F$, and $|\det\nabla^2\hat F(0)|\ge\frac12D$.
+\end{lemma}
+
+\begin{proof}
+The second statement holds because the determinants differ by at most $C\lambda\eps_0\le\frac12s_0$. Let $h_u=\hat f+u(\hat F-\hat f)$, $0\le u\le1$. All these functions vanish at $0$ together with their gradients. As the eigenvalues of $\nabla^2\hat f(0)$ are at most $2\lambda$ in modulus, they are at least $\frac{s_0}{2\lambda}$. So $|\nabla\hat f(y)|\ge\frac{s_0}{4\lambda}|y|$ for $|y|\le d_0$, whereas $|\nabla(\hat F-\hat f)(y)|\le C\eps_0|y|$. Hence $0$ is the only critical point of $h_u$ in $B(0,d_0)$, and it is non-degenerate. If $d_0\le|y|\le\frac L4-1$ and $h_u(y)=0$, then $|\hat f(y)|\le\eps_0$, so $|\nabla\hat f(y)|>4\eps_0$ and $|\nabla h_u(y)|>3\eps_0$. So the zero set of $h_u$ moves with a speed $|\hat F-\hat f|/|\nabla h_u|$ of at most $\frac13$ for $|y|\ge d_0$. For $|y|\le d_0$ the speed is at most $C\eps_0|y|^2\cdot\frac{8\lambda}{s_0|y|}\le|y|$. So there is an isotopy that fixes $0$, moves all points by at most $\frac12$ and maps $\{h_0>0\}\cap B(0,\frac L4-2)$ onto the part of $\{h_1>0\}$ in the image of this disc; the same isotopy works for $\{h_u<0\}$. Sectors at $0$ go to sectors at $0$. If two sectors of $\hat F=h_1$ at $0$ were joined in $B(0,r)$, those of $\hat f$ would be joined in $B(0,r+1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:badevent}
+$\E[D\,\one_{\cG^c}]\le L^{-2-\theta/4}$ for large $L$.
+\end{lemma}
+
+\begin{proof}
+\emph{(i)} If \eqref{eq:coupled} fails, the contribution is at most $(\E D^2)^{1/2}L^{-5}\le CL^{-5}$. From now on let \eqref{eq:coupled} hold; then $D\le C\lambda^2$.
+
+\emph{(ii)} The matrix $\nabla^2\hat f(0)=\bigl(\begin{smallmatrix}a&b\\b&c\end{smallmatrix}\bigr)$ has a non-degenerate Gaussian law in $\R^3$ with a density that is bounded uniformly in $L$. For given $a,b$ the inequality $|ac-b^2|<s_0$ confines $c$ to an interval of length $2s_0/|a|$. So $\P\{D<s_0\}\le C\,\E\min\{1,s_0/|a|\}\le Cs_0\log\frac1{s_0}$, and $\E[D\,\one\{D<s_0\}]\le Cs_0^2\log\frac1{s_0}\le C\lambda L^{-2-\theta}$.
+
+\emph{(iii)} Let $y$ be a point with $d_0\le|y|\le\frac L4-1$ and $|\hat f(y)|,|\nabla\hat f(y)|\le4\eps_0$. We need the density of $(\hat f(z),\nabla\hat f(z))$.
+
+\emph{Claim: for $0<|z|\le\frac L4$ and large $L$ this density is at most $C\min\{1,|z|\}^{-5}$.} For $z\ne0$ the values and the gradients of $F$ at $0$ and at $z$ have a non-degenerate joint law, because the spectral density of $F$ is positive on an open set, and the functions $e^{i\ip z\om}$ and $1$ are linearly independent over the polynomials there. The covariance and its derivatives tend to $0$ at infinity. So the determinant of the covariance matrix is at least $c$ for $|z|\ge1$, and the same holds for $f$ and large $L$, since the covariances differ by $O(L^{1-\beta})$. For $0<|z|\le1$, $z=he$, $|e|=1$, consider the six variables
+\[
+f(0),\quad\nabla f(0),\quad\frac{\nabla f(z)-\nabla f(0)}h,\quad\frac{f(z)-f(0)-\frac h2\,e\cdot(\nabla f(0)+\nabla f(z))}{h^3}.
+\]
+As in \cite[Lemma~2.3]{FPP} they are continuous for $h\in[0,1]$. For $h=0$ they are $f$, $\nabla f$, $\nabla^2f\,e$ and $-\frac1{12}\partial_e^3f$ at $0$, and for the field $F$ these are linearly independent, since on an open set a relation between the polynomials $1$, $\om$, $(\om\cdot e)\om$, $(\om\cdot e)^3$ is trivial. So their covariance matrix is at least $c\,\mathrm{Id}$, for $F$ and then for $f$ and large $L$. The change of variables has the determinant $h^{-5}$. This proves the claim, because the density of $(\hat f(z),\nabla\hat f(z))$ at any point is at most $C$ times the determinant of the covariance matrix of the six original variables to the power $-\frac12$.
+
+\emph{The points with $|y|\ge1$.} Take a net of mesh $\eps_0/\lambda$. At a point $z$ of the net next to $y$ we have $|\hat f(z)|,|\nabla\hat f(z)|\le C\eps_0$. So the contribution is at most
+\[
+C\lambda^2\cdot L^2(\lambda/\eps_0)^2\cdot\eps_0^3=C\lambda^4L^2\eps_0=C\lambda^4L^{-2-3\theta}.
+\]
+\emph{The points with $h\le|y|\le2h$, $d_0\le h\le1$.} As $\nabla\hat f(0)=0$, we have $|\nabla^2\hat f(0)y|\le4\eps_0+C\lambda h^2$. So $\nabla^2\hat f(0)$ has an eigenvalue of modulus at most $4\eps_0/h+C\lambda h\le C\lambda h$, because $\eps_0\le d_0^2\le h^2$, and $D\le C\lambda^2h$. The net has at most $C(\lambda h/\eps_0)^2$ points in the ring. The contribution is at most
+\[
+C\lambda^2h\cdot(\lambda h/\eps_0)^2\cdot h^{-5}\eps_0^3=C\lambda^4\eps_0h^{-2}.
+\]
+The sum over $h=2^jd_0$ is at most $C\lambda^4\eps_0d_0^{-2}\le C\lambda^8L^{-2-2\theta}$. All contributions together are at most $L^{-2-\theta/4}$ for large $L$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:fast}}\label{ss:prooffast}
+Let $L=4r+12$. The densities $p_F$ and $p_f$ and the numbers $\sigma_L$ lie between positive constants for large $L$. By Lemmas~\ref{lem:transfer}, \ref{lem:torusbound} (for $r+1<\frac L2$) and~\ref{lem:badevent}
+\[
+\ph_F(r)\ge\tfrac12p_F\,\E\bigl[D\,\one_{\cG}\one\{A_{r+1}(0)\text{ holds for }\hat f\}\bigr]\ge\tfrac12p_F\Bigl(\frac{\ph_f(r+1)}{p_f}-\E[D\one_{\cG^c}]\Bigr)\ge cL^{-2}-CL^{-2-\theta/4}\ge c'r^{-2}
+\]
+for $r\ge R_0$. As $\pi_4(r)$ is $\ph_F(r)$ divided by the constant $p_F\,\E|\det\nabla^2\hat F(0)|$, this is the theorem for $R\ge R_0$. For $1\le R\le R_0$ we have $\pi_4(R)\ge\pi_4(R_0)>0$. \qed
+
+\begin{remark}\label{rem:torus}
+(a) The condition $\beta>5$ is used only in the comparison: the error $L^{1-\beta}$ of the coupling must be smaller than $L^{-4}$. (b) For the random plane wave there is no periodic version that is close enough: its covariance is not summable, and its spectral measure is singular. (c) The bound on the torus holds for every smooth stationary Gaussian field on $\bT$ that is invariant under $\vr$ and satisfies the conclusion of Lemma~\ref{lem:nondegtorus}.
+\end{remark}
+
+\section{Odd degree: proof of Theorem~\ref{thm:odd}}\label{s:odd}
+In this section $n\ge11$ is odd, and we work on the unit sphere $S^2$ with the geodesic distance; $B(y,\rho)$ is the open disc of radius $\rho$. Let $H_n$ be the space of spherical harmonics of degree $n$. For $g\in H_n$ we have $g(-x)=-g(x)$.
+
+\subsection{The odd nodal line}\label{ss:oddline}
+Let $g\in H_n$ have no critical zero. The graph whose vertices are the nodal domains and whose edges are the nodal lines is a finite tree, and $x\mapsto-x$ acts on it. No vertex is fixed, because $g$ has different signs on a nodal domain $w$ and on $-w$. An automorphism of a finite tree without a fixed vertex inverts exactly one edge. So there is exactly one nodal line $\gamma=\gamma(g)$ with $-\gamma=\gamma$, and $x\mapsto-x$ exchanges its two sides \cite[Section~1]{EJN07}. Let $\Delta=\Delta(g)$ be the side of $\gamma$ on which $g>0$ near $\gamma$. Then $-\Delta$ is the other side, both have the area $2\pi$, and
+\begin{equation}\label{eq:oddside}
+\gamma(-g)=\gamma(g),\qquad\Delta(-g)=-\Delta(g).
+\end{equation}
+
+Let $\cJ$ be the space of all pairs $(\gamma,\Delta)$, where $\gamma\subset S^2$ is a smooth Jordan curve with $-\gamma=\gamma$ and $\Delta$ is one of its sides, with the $C^\infty$ topology. The two sides are exchanged by $x\mapsto-x$, because otherwise $x\mapsto-x$ would map a closed disc to itself without a fixed point. So $(\gamma,\Delta)\mapsto-(\gamma,\Delta):=(\gamma,-\Delta)$ is an involution of $\cJ$ without fixed points. For $p\in S^2$ let $\cJ_p$ be the set of all pairs with $p\in\Delta$, and $\cJ_{p,p'}=\cJ_p\cap\cJ_{p'}$. A space is \emph{weakly contractible} if it is not empty, path-connected and all its homotopy groups are trivial.
+
+\begin{lemma}\label{lem:curves}
+\textup{(a)} The great circles with a side form a copy of $S^2$ in $\cJ$. The inclusion $S^2\to\cJ$ is a weak homotopy equivalence, and it is equivariant for the two involutions. \textup{(b)} The spaces $\cJ_p$ and, for $p'\ne\pm p$, $\cJ_{p,p'}$ are weakly contractible.
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf G$ be the group of the orientation preserving diffeomorphisms of $S^2$ that commute with $x\mapsto-x$. Every diffeomorphism of the projective plane has exactly one lift to $S^2$ that preserves the orientation, so $\mathsf G$ is the diffeomorphism group of the projective plane. The inclusion $SO(3)\to\mathsf G$ is a homotopy equivalence \cite{Sma59,Gra73}. All actions of $\mathsf G$ below are transitive and have local sections, by the isotopy extension theorem, so the orbit maps are fibre bundles.
+
+(a) $\mathsf G$ acts transitively on $\cJ$: the complement of $\gamma/\pm$ in the projective plane is one open disc, and by the Schoenflies theorem all these curves are equivalent; the rotation by $\pi$ about an axis in the plane of a great circle exchanges its sides. Let $\mathsf S$ be the stabilizer of a hemisphere $\Delta_0$. By Smale's theorem on the diffeomorphisms of the disc \cite{Sma59} the inclusion $SO(2)\to\mathsf S$ of the rotations is a homotopy equivalence. So $S^2=SO(3)/SO(2)\to\mathsf G/\mathsf S=\cJ$ is a weak homotopy equivalence.
+
+(b) Let $\mathsf G_p$ and $\mathsf G_{p,p'}$ be the stabilizers in $\mathsf G$ of $p$, and of $p$ and $p'$. From the bundle $\mathsf G_p\to\mathsf G\to S^2$ and its restriction to $SO(3)$ we see that the group $SO(2)$ of the rotations about $p$ is weakly equivalent to $\mathsf G_p$. The bundle $\mathsf G_{p,p'}\to\mathsf G_p\to S^2\setminus\{\pm p\}$, $h\mapsto h(p')$, maps this group to a circle that generates $\pi_1$ of the base. So $\mathsf G_{p,p'}$ is weakly contractible. In the same way let $p$ be the centre of $\Delta_0$ and $p'\in\Delta_0\setminus\{p\}$, and let $\mathsf S_p$, $\mathsf S_{p,p'}$ be the stabilizers in $\mathsf S$. The bundle $\mathsf S_p\to\mathsf S\to\Delta_0$ has a contractible base, so the rotations about $p$ are weakly equivalent to $\mathsf S_p$, and the bundle $\mathsf S_{p,p'}\to\mathsf S_p\to\Delta_0\setminus\{p\}$ shows that $\mathsf S_{p,p'}$ is weakly contractible. The group $\mathsf G_p$ acts transitively on $\cJ_p$, and $\mathsf G_{p,p'}$ acts transitively on $\cJ_{p,p'}$: a disc in the projective plane with one or two marked interior points can be mapped to any other one by a diffeomorphism of the projective plane that respects the points and the orientation of the disc. So $\cJ_p=\mathsf G_p/\mathsf S_p$ and, up to a diffeomorphism that moves $p'$, $\cJ_{p,p'}=\mathsf G_{p,p'}/\mathsf S_{p,p'}$, and both are weakly contractible.
+\end{proof}
+
+\subsection{Small changes of the odd nodal line}\label{ss:flips}
+Let $\theta(s)$, $s\in[0,1]$, be a smooth arc in the unit sphere $S^3$ of $\R^4$, and let $g_s=\sum_i\theta_i(s)f_i$ with $f_1,\dots,f_4\in H_n$. We call the arc \emph{regular} if $g_s$ has critical zeros only for finitely many $s$, all in $(0,1)$, if for each of these $s$ there is exactly one pair $\pm y$ of them, and if $y$ is non-degenerate and $\partial_sg_s(y)\ne0$. Between these \emph{critical times} the nodal set changes by an isotopy that commutes with $x\mapsto-x$, so $(\gamma,\Delta)(g_s)$ moves continuously in $\cJ$.
+
+\begin{lemma}\label{lem:flip}
+Let $s_0$ be a critical time of a regular arc, let $\pm y$ be the critical zeros of $g_{s_0}$, and suppose that two sectors at $y$ are joined in $B(y,\frac12)$. Let $V$ be an open set that contains the closures of $B(y,\frac12)$ and $B(-y,\frac12)$. Then for all $s_-<s_0<s_+$ close to $s_0$ the pairs $(\gamma,\Delta)(g_{s_-})$ and $(\gamma,\Delta)(g_{s_+})$ can be joined by a path in $\cJ$ along which, up to an isotopy that is as small as we like, nothing changes outside $V$. In particular, if $p\notin V$ and $g_{s_0}(p)\ne0$, then $p\in\Delta$ either along the whole path or nowhere on it.
+\end{lemma}
+
+\begin{proof}
+Let $g=g_{s_0}$. As $\Delta_{S^2}g(y)=0$, $y$ is a saddle. Suppose that the two positive sectors at $y$ are joined by a simple path in $\{g>0\}\cap B(y,\frac12)$; otherwise consider $-g_s$ and use \eqref{eq:oddside}. Together with $y$ it forms a Jordan curve $\vartheta\subset B(y,\frac12)$, by Lemma~\ref{lem:loop}. Let $E\subset B(y,\frac12)$ be the open disc bounded by $\vartheta$. It contains exactly one of the two negative sectors at $y$. Let $g_+$ be the function $g_s$ for $s$ close to $s_0$ on the side where the positive sectors at $y$ are connected through a bridge in a small disc $U_0$ about $y$, and $g_-$ the one on the other side.
+
+For $g_+$ the curve $\vartheta$, changed a little in $U_0$, lies in $\{g_+>0\}$. So one of the two arcs of $\{g_+=0\}$ in $U_0$ belongs to a nodal line $\gamma_1\subset E\cup U_0$, and the other one to a nodal line $\gamma_2\ne\gamma_1$ outside $\vartheta$. The set $E\cup U_0$ lies in a disc of radius less than $\frac\pi2$, so it contains no pair of antipodal points. Hence $\gamma_1\ne\pm\gamma(g_+)$. When we pass from $g_+$ to $g_-$, the curves $\gamma_1$ and $\gamma_2$ are replaced by one curve $\gamma_1\#\gamma_2$, their connected sum in $U_0$, the same happens at $-y$ with $-\gamma_1$ and $-\gamma_2$, and apart from a small isotopy nothing else changes.
+
+If $\gamma_2\ne\gamma(g_+)$, then $\gamma(g_+)$ is not one of the four curves $\pm\gamma_1$, $\pm\gamma_2$. So up to a small isotopy it is a nodal line of $g_-$, and it is still symmetric. Hence $\gamma(g_-)=\gamma(g_+)$ up to a small isotopy. If $\gamma_2=\gamma(g_+)$, then $-\gamma_2=\gamma_2$, and the symmetric nodal line of $g_-$ is $\gamma_2\#\gamma_1\#(-\gamma_1)$. It differs from $\gamma_2$ only in the disc $\overline{E\cup U_0}$ and in its image under $x\mapsto-x$; these two sets are disjoint. In the first disc an arc of $\gamma_2$ close to its boundary is replaced by another arc with the same ends, embedded in the disc. Two arcs in a disc with the same ends are isotopic with fixed ends. We carry out such an isotopy in the first disc and its image under $x\mapsto-x$ in the second one. This is the required path in $\cJ$; the side $\Delta$ is carried along. In all cases the side on which the functions are positive does not change, because $\gamma(g_+)$ and $\gamma(g_-)$ have a common part outside the two discs, and there the functions have the same signs. A point $p\notin V$ with $g(p)\ne0$ is not met by the small isotopies.
+\end{proof}
+
+\subsection{Four critical zeros do not occur}\label{ss:jets}
+
+\begin{lemma}\label{lem:jets}
+Let $n\ge10$, $m\le4$, and let $y_1,\dots,y_m\in S^2$ with $y_i\ne\pm y_j$ for $i\ne j$. Then the $3m$ variables $f_n(y_i)$, $\nabla f_n(y_i)$ have a non-degenerate joint law.
+\end{lemma}
+
+\begin{proof}
+The functions $x\mapsto(a\cdot x)^n$ with $a\in\C^3$, $a\cdot a=0$, belong to the complexification of $H_n$, where $a\cdot x=\sum a_ix_i$. We use $a(z)=(1-z^2,i(1+z^2),2z)$, $z\in\C$, and $q_i(z)=a(z)\cdot y_i$. The discriminant of this quadratic polynomial is $4|y_i|^2=4$. After a rotation all $q_i$ have the degree $2$, so each of them has two different roots. For $i\ne j$ the polynomials $q_i$, $q_j$ have no common root: a vector $a\ne0$ that is orthogonal to $y_i$ and $y_j$ is a multiple of the real vector $y_i\times y_j\ne0$, and then $a\cdot a\ne0$. Suppose that a linear combination of the $3m$ variables vanishes almost surely. Then it vanishes for every element of $H_n$, hence for the functions $(a(z)\cdot x)^n$, and this gives
+\begin{equation}\label{eq:jets}
+\sum_{i=1}^mq_i(z)^{n-1}Q_i(z)=0\quad(z\in\C),\qquad\deg Q_i\le2,
+\end{equation}
+where $Q_i(z)=\alpha_iq_i(z)+n\,a(z)\cdot\beta_i$, with the coefficients $\alpha_i$ of $f_n(y_i)$ and $\beta_i\perp y_i$ of $\nabla f_n(y_i)$. The three functions $q_i$ and $a\cdot\beta$, $\beta\perp y_i$, are linearly independent. So we have to show that all $Q_i$ vanish.
+
+Suppose that this is false. Among the functions $u_i=q_i^{n-1}Q_i$ that are not $0$ choose a minimal linearly dependent set $u_1,\dots,u_k$, $2\le k\le m$. Any $k-1$ of them are linearly independent, and their Wronskian is, up to a constant factor different from $0$, the same polynomial $w\ne0$ for all choices. So $w$ is divisible by $q_i^{n-1-(k-2)}$ for $i=1,\dots,k$, hence by the product of these powers. On the other hand $w$ is a Wronskian of $k-1$ linearly independent polynomials of degree at most $2n$, and after a linear change these have different degrees. So
+\[
+2k(n-k+1)\le\deg w\le(k-1)\cdot2n-(k-1)(k-2),
+\]
+that is, $2n\le(k-1)(k+2)\le18$, which contradicts $n\ge10$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:odd}}\label{ss:proofodd}
+Let $n\ge11$ be odd, let $f_1,\dots,f_4$ be independent copies of $f_n$, and $g_\theta=\sum_i\theta_if_i$ for $\theta\in S^3$. For fixed $\theta$ the function $g_\theta$ has the law of $f_n$. Fix a sequence of triangulations $\cT_m$, $m\ge1$, of $S^3$ by geodesic simplices, invariant under $\theta\mapsto-\theta$, whose mesh tends to $0$. The following statements hold almost surely.
+\begin{itemize}
+\item[(a)] Every $g_\theta$, $\theta\in S^3$, has at most three pairs $\pm y$ of critical zeros. For four pairs would give a zero $(\theta,y_1,\dots,y_4)$ of a map with $12$ components on a manifold of dimension $3+8=11$, and by Lemma~\ref{lem:jets} (Q2) applies on its compact subsets.
+\item[(b)] For all $m$ the vertices $\theta$ of $\cT_m$ carry functions $g_\theta$ without critical zeros, and all edges are regular arcs. This follows from (Q2), (Q3) and Lemma~\ref{lem:jets}: for the vertices there are two parameters and three equations, for one critical zero $(s,y)$ on an edge three parameters and three equations, so all zeros are non-degenerate and isolated, and for two pairs at the same $s$ five parameters and six equations.
+\item[(c)] There is $c_1>0$ with $|\{x\in S^2:|g_\theta(x)|\le c_1\}|\le\frac1{100}$ for all $\theta\in S^3$. For $f_1,\dots,f_4$ are linearly independent and real-analytic, so no $g_\theta$ vanishes on a set of positive area, and $S^3$ is compact.
+\end{itemize}
+Fix a realization with these properties. Suppose that the theorem is false for it. Then two sectors at $y$ are joined in $B(y,\frac12)$ for every critical zero $y$ that occurs on an edge of some $\cT_m$, so Lemma~\ref{lem:flip} applies at all critical times of all edges.
+
+\emph{Choice of the triangulation.} The set of all pairs $(\theta,y)$ for which $y$ is a critical zero of $g_\theta$ is compact. By (a) and a compactness argument we can fix $\cT=\cT_m$ with $m$ so large that for every $3$-simplex $\sigma$ of $\cT$
+\begin{itemize}
+\item[(d)] there are points $y_1^\sigma,y_2^\sigma,y_3^\sigma$ such that all critical zeros of all $g_\theta$, $\theta\in\sigma$, lie in $\bigcup_i\pm B(y_i^\sigma,\frac1{100})$;
+\item[(e)] $|g_\theta-g_{\theta'}|\le\frac12c_1$ on $S^2$ for $\theta,\theta'\in\sigma$.
+\end{itemize}
+Moreover no simplex contains two antipodal points, and $\sigma$ and $-\sigma$ have no common face.
+
+\emph{The points $p_\sigma$.} Let $v$ be a vertex of $\sigma$ and $\Delta_v=\Delta(g_v)$. The six discs $\pm B(y_i^\sigma,0.52)$ have together at most the area $6\cdot2\pi(1-\cos0.52)<0.8\cdot2\pi$, and $|\Delta_v|=2\pi$. So by (c) there is a point $p_\sigma\in\Delta_v$ outside these discs with $|g_v(p_\sigma)|>c_1$. By (e) $g_\theta(p_\sigma)\ne0$ for all $\theta\in\sigma$. For an edge $e$ of $\sigma$ join the pairs $(\gamma,\Delta)$ at its two ends by the path $\Phi(e)$ in $\cJ$ that follows $(\gamma,\Delta)(g_\theta)$ between the critical times and the paths of Lemma~\ref{lem:flip} at the critical times. For the open sets $V$ in this lemma we take small neighbourhoods of the discs of radius $\frac12$ about the critical zeros; by (d) they do not contain $p_\sigma$. So no curve of the path $\Phi(e)$ passes through $p_\sigma$. As $\sigma$ is connected through its edges and $p_\sigma\in\Delta_v$, we get $\Phi(e)\subset\cJ_{p_\sigma}$ for all edges $e$ of $\sigma$. The path $\Phi(e)$ does not depend on $\sigma\supset e$. We choose $p_{-\sigma}=-p_\sigma$ and $\Phi(-e)=-\Phi(e)$. This is possible because of \eqref{eq:oddside}.
+
+\emph{Extension.} We have a continuous map $\Phi$ from the $1$-skeleton of $\cT$ to $\cJ$ with $\Phi(-\theta)=-\Phi(\theta)$. Let $t$ be a triangle of $\cT$. It is a face of exactly two $3$-simplices $\sigma,\sigma'$, and $\Phi(\partial t)\subset\cJ_{p_\sigma}\cap\cJ_{p_{\sigma'}}$. We have $p_{\sigma'}\ne-p_\sigma$, since both points lie in $\Delta_v$ for a vertex $v$ of $t$. By Lemma~\ref{lem:curves}(b) $\Phi$ extends to $t$ with values in $\cJ_{p_\sigma,p_{\sigma'}}$, or in $\cJ_{p_\sigma}$ if $p_\sigma=p_{\sigma'}$. Do this for one triangle of each pair $\pm t$, and put $\Phi(-\theta)=-\Phi(\theta)$ on the other one. Then $\Phi(\partial\sigma)\subset\cJ_{p_\sigma}$ for every $3$-simplex, and by Lemma~\ref{lem:curves}(b) $\Phi$ extends to $\sigma$, again symmetrically for $\pm\sigma$. The result is a continuous map $\Phi:S^3\to\cJ$ with $\Phi(-\theta)=-\Phi(\theta)$.
+
+\emph{Contradiction.} Let $\cJ/{\pm}$ be the quotient by the involution, and let $\om\in H^1(\cJ/{\pm};\Z_2)$ be the class of the double covering $\cJ\to\cJ/{\pm}$. By Lemma~\ref{lem:curves}(a) the inclusion of the projective plane $S^2/{\pm}$ into $\cJ/{\pm}$ is a weak homotopy equivalence. So $H^3(\cJ/{\pm};\Z_2)=0$ and $\om^3=0$. The map $\Phi$ induces a map from the projective space $\R P^3=S^3/{\pm}$ to $\cJ/{\pm}$ that pulls the double covering back to $S^3\to\R P^3$, and $\om$ to the generator of $H^1(\R P^3;\Z_2)$. The cube of this generator is not $0$, a contradiction. So for some $m$ there is a critical zero $y$ of a function $g_\theta$ on an edge of $\cT_m$ at which no two sectors are joined in $B(y,\frac12)$, and by the regularity of the edge $\pm y$ are the only critical zeros of $g_\theta$ and are non-degenerate. This proves Theorem~\ref{thm:odd}. \qed
+
+\begin{remark}\label{rem:radius}
+The number $\frac12$ in Theorem~\ref{thm:odd} can be replaced by any number less than $\arccos\frac56=0.585\dots$; then six discs of this radius do not cover half of the sphere. In the audit records of this project there is a second proof, in which the discs $\Delta(g_\theta)$ are replaced by set-valued limits and the theorem of Vietoris and Begle is used instead of Lemma~\ref{lem:curves}. It works for all numbers less than $\frac\pi6$ and for $n\ge13$.
+\end{remark}
+
+\section{Odd degree: probabilities}\label{s:oddprob}
+In this section we prove Theorem~\ref{thm:oddprob}. We measure lengths in the unit $1/N$ again: $X$ is the sphere of radius $N=n+\frac12$, and $f$ is the standard Gaussian vector of $\cH_n$, see Section~\ref{ss:quoted}. For odd $n\ge11$ and independent copies $f_1,\dots,f_4$ of $f$, Theorem~\ref{thm:odd} says that almost surely $\sum_i\theta_if_i\in\cS$ for some $\theta\in S^3$.
+
+\subsection{Proof of part (a)}\label{ss:parta}
+By (Q4) there is $C_1$ with $\P\{\max_i\nm{f_i}_{C^2}\le C_1(\log n)^{1/2}\}\ge\frac12$. Let $\vr=\eps/(4C_1(\log n)^{1/2})$, and let $\theta^1,\dots,\theta^J$ be a $\vr$-net in $S^3$ with $J\le C\vr^{-3}$. Almost surely $g_\theta=\sum_i\theta_if_i\in\cS$ for some $\theta\in S^3$. Choose $j$ with $|\theta-\theta^j|\le\vr$. If $\max_i\nm{f_i}_{C^2}\le C_1(\log n)^{1/2}$, then
+\[
+\nm{g_\theta-g_{\theta^j}}_{C^2}\le\sum_i|\theta_i-\theta_i^j|\,\nm{f_i}_{C^2}\le2\vr C_1(\log n)^{1/2}<\eps .
+\]
+All $g_{\theta^j}$ have the law of $f$. So $\frac12\le J\,\P\{\dist_{C^2}(f,\cS)\le\eps\}$, which is (a). \qed
+
+\subsection{Several points}\label{ss:several}
+
+\begin{lemma}\label{lem:manypoints}
+For $K\in\mathbb N$ and $\kappa>0$ there are $c>0$ and $n_1$ such that for $n\ge n_1$, $m\le K$ and points $z_1,\dots,z_m\in X$ with $d^*(z_i,z_j)\ge\kappa$ for $i\ne j$ the covariance matrix of the variables $f(z_i)$, $\nabla f(z_i)$, $i\le m$, is at least $c\,\mathrm{Id}$.
+\end{lemma}
+
+\begin{proof}
+This is \cite[Lemma~2.2]{FPP} for at most three points. The proof there works for every number of points: if the statement is false, one passes to a limit for a sequence $n_j\to\infty$, and gets a relation between the values and the gradients of the random plane wave at finitely many different points; there is no such relation except the trivial one.
+\end{proof}
+
+\begin{lemma}\label{lem:positive}
+For every $K\in\mathbb N$ there are $\eta\in(0,\frac18)$, $c_K>0$ and $n_1$ such that for odd $n\ge n_1$, $m\le K$ and all points $x_1,\dots,x_m\in X$ with $d(x_i,-x_j)\ge N$ for all $i,j$
+\[
+\P\Bigl\{f\ge1\text{ on }\bigcup_iB(x_i,4\eta),\ \nm f_{C^3}\le\log n\Bigr\}\ge c_K .
+\]
+\end{lemma}
+
+\begin{proof}
+We define numbers $1=\kappa_0>\kappa_1>\dots>\kappa_K>0$, $\Lambda_l\ge1$ and $c_l'>0$ for $l=1,\dots,K$. Let $\kappa_{l-1}$ be given. By Lemma~\ref{lem:manypoints} there is $c_l'>0$ such that for large $n$ and at most $K$ points $z_a$ with mutual distances $d^*\ge\kappa_{l-1}$ we have $\P\{3\le f(z_a)\le4\text{ for all }a\}\ge c_l'$, because the density of this Gaussian vector is bounded from below on bounded sets. Let $\Lambda_l$ be so large that $|\nabla f|$ exceeds $\Lambda_l$ on a union of $K$ discs of radius $1$ with probability at most $\frac12c_l'$, and let $\kappa_l\le\frac12\kappa_{l-1}$ with $K\kappa_l\Lambda_l\le1$. Finally let $\eta\le\frac18$ with $4\eta\Lambda_l\le1$ for all $l$.
+
+For $l=0,\dots,K$ consider the graph on $\{x_1,\dots,x_m\}$ in which points at distance at most $\kappa_l$ are joined. Its number of components does not decrease in $l$ and lies between $1$ and $K$. So for some $l\ge1$ the graphs for $l-1$ and $l$ have the same components. Choose one point $z_a$ in each component. Then $d^*(z_a,z_b)\ge\kappa_{l-1}$ for $a\ne b$, and every $x_i$ has a distance of at most $(K-1)\kappa_l$ from some $z_a$. With probability at least $\frac12c_l'$ we have $f(z_a)\ge3$ for all $a$ and $|\nabla f|\le\Lambda_l$ on $\bigcup_aB(z_a,1)$. As $(K-1)\kappa_l+4\eta\le1$ if $\Lambda_l\ge2$, which we may assume, it follows that $f\ge3-\Lambda_l(K\kappa_l+4\eta)\ge1$ on all discs $B(x_i,4\eta)$. By (Q4) $\nm f_{C^3}>\log n$ has probability at most $n^{-10}$ for large $n$.
+\end{proof}
+
+\subsection{Parameters and near-critical points}\label{ss:param}
+Let $0<\delta\le1$, let $n$ be odd and large, $\ell=\log n$, and let
+\begin{equation}\label{eq:param}
+K=\lceil64/\delta\rceil,\quad\eta=\eta(K)\text{ as in Lemma~\ref{lem:positive}},\quad w=n^{-1-\delta/16},\quad\eps=n^{-2-\delta/4},\quad\rho=\frac N{64K},\quad\varpi=\frac{16\,\eps\,\ell}w .
+\end{equation}
+For large $n$ we have
+\begin{equation}\label{eq:largen}
+64\,\eps\,\ell\le w^2,\qquad\varpi\le\tfrac\eta8,\qquad w\le\tfrac\eta8,\qquad\rho\ge8,\qquad16K\eta\le\tfrac N{16}.
+\end{equation}
+For $h\in\cH_n$ let $\cX(h)=\{x\in X:|h(x)|\le w^2,\ |\nabla h(x)|\le w\}$.
+
+\begin{lemma}\label{lem:nearcritical}
+For large $n$ the following holds with probability at least $1-n^{-7}$: $\nm f_{C^3}\le\ell$, and there are $m\le K$ points $x_i\in\cX(f)$ with $\cX(f)\subset\bigcup_{i\le m}\bigl(B(x_i,\eta)\cup B(-x_i,\eta)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+The first inequality holds with probability at least $1-n^{-10}$ by (Q4). Let it hold, and let $x_1,\dots,x_m$ be a maximal subset of $\cX(f)$ with $d^*(x_i,x_j)\ge\eta$ for $i\ne j$. Then the inclusion holds. Suppose that $m\ge K+1$. Take a net in $X$ of mesh $w$ with at most $Cn^2w^{-2}$ points, and let $z_i$ be a point of it with $d(z_i,x_i)\le w$, $i\le K+1$. Then $|\nabla f(z_i)|\le C\ell w$, $|f(z_i)|\le C\ell w^2$ and $d^*(z_i,z_j)\ge\frac\eta2$. By Lemma~\ref{lem:manypoints} for $K+1$ points the density of the vector $(f(z_i),\nabla f(z_i))_{i\le K+1}$ is bounded. So this has probability at most
+\[
+(Cn^2w^{-2})^{K+1}\,(C\ell^3w^4)^{K+1}=(C\ell^3n^2w^2)^{K+1}=(C\ell^3n^{-\delta/8})^{K+1}\le\tfrac12n^{-7},
+\]
+because $(K+1)\frac\delta8>8$.
+\end{proof}
+
+\begin{lemma}\label{lem:deterministic}
+Let \eqref{eq:largen} hold. Let $f,f'\in\cH_n$ and $g\in\cS$ with $\nm f_{C^3},\nm{f'}_{C^3}\le\ell$ and $\nm{g-f}_{C^2}\le\eps$, and let $\pm y$ be the critical zeros of $g$; so $A_{N/2}(y)$ holds. Let $\cX(f)\subset\bigcup_{i\le m}(B(x_i,\eta)\cup B(-x_i,\eta))$ with $m\le K$, where the signs are chosen such that $x_i\in B(y,\frac N2-1)$ if one of the points $\pm x_i$ lies in this disc, and let $I=\{i:x_i\in B(y,\frac N2-1)\}$. Suppose that $f'\ge1$ on $B(x_i,4\eta)$ for all $i\in I$. Let $h_t=f+tf'$, and suppose that $\{h_t:|t|\le2\eps\}$ is regular: critical zeros occur only for finitely many $t$, all with $|t|<2\eps$, for each of them there is one pair $\pm z$, and $z$ is non-degenerate with $f'(z)\ne0$. Then there are $t\in(-2\eps,2\eps)$ and a critical zero $z$ of $h_t$ with the property $A_\rho(z)$.
+\end{lemma}
+
+\emph{The idea.} Suppose that there is no such pair $(t,z)$. We start with $g$, which has two positive arms at $y$ that are not joined near $y$. If we raise $g$ to $h_{2\eps}$, the value near $y$ becomes positive and the two arms are joined. Now we lower the function from $h_{2\eps}$ to $h_{-2\eps}$. A connection between the two arms can break only at a saddle, and by assumption at each saddle there is a detour of length at most $\rho$, or the passage through the saddle was not needed. So the arms are still joined for $h_{-2\eps}$, away from $y$, and then also for the larger function $g$, a contradiction. It is important that $f'$ is positive near all points where a critical zero can occur, so that all critical values move in the same direction.
+
+\begin{proof}[Proof of Lemma~\ref{lem:deterministic}]
+Suppose that the conclusion is false. Then
+\begin{equation}\label{eq:star}
+\parbox{0.84\textwidth}{for every critical zero $z$ of a function $h_t$, $|t|<2\eps$, two of the four sectors at $z$ are joined by a path in $\{h_t>0\}\cap B(z,\rho)$ or in $\{h_t<0\}\cap B(z,\rho)$.}
+\end{equation}
+
+\emph{Step 0. Gradients.} Let $\cU$ be the convex hull of $g$ and all $h_t$, $|t|\le2\eps$. For $k\in\cU$ we have $\nm{k-f}_{C^2}\le2\eps\ell\le\frac1{32}w^2$. So
+\begin{equation}\label{eq:grad}
+\text{if }x\notin\bigcup_iB(\pm x_i,\eta)\text{ and }|k(x)|\le\tfrac12w^2,\text{ then }x\notin\cX(f),\ |f(x)|\le w^2,\text{ and }|\nabla k(x)|\ge\tfrac12w .
+\end{equation}
+
+\emph{Step 1. A circle.} The numbers $d(x,y)$ with $x\in\bigcup_iB(\pm x_i,\rho+4\eta)$ fill a set of measure at most $2K(2\rho+8\eta)\le\frac N8$. So there is $s\in(\frac N8,\frac N4)$ such that the circle $\Sigma=\partial B(y,s)$ meets none of the discs $B(\pm x_i,\rho+4\eta)$. Let $I_s=\{i:x_i\in B(y,s)\}\subset I$. For $i\in I_s$ the disc $B(x_i,\rho+4\eta)$ lies in $B(y,s)$, and all other points $\pm x_i$ have a distance of at least $s+\rho+4\eta$ from $y$. So in $B(y,s+4)$ only the discs $B(x_i,4\eta)$ with $i\in I_s$ play a role. Let
+\[
+V=\bigcup_{i\in I_s}B(x_i,\rho+2\eta)\subset B(y,s).
+\]
+As $|f(y)|,|\nabla f(y)|\le\eps$, we have $y\in\cX(f)$, so $y\in B(x_i,\eta)$ for some $i\in I_s$.
+
+\emph{Step 2. Two arms of $g$.} Let $S_1$ and $S_3$ be the two positive sectors of $g$ at $y$. By \cite[Lemma~7.4]{FPP} each of the four branches of $\{g=0\}$ at $y$ reaches $\Sigma$. Next to them we find paths in $\{g>0\}\cap B(y,s)$ from $S_1$ and from $S_3$ to points as close to $\Sigma$ as we like. If $g<\frac14w^2$ at the end of such a path, continue it along $\nabla g/|\nabla g|^2$ until $g=\frac14w^2$; by \eqref{eq:grad} the additional length is at most $\frac12w$. So there are paths $\alpha_1$, $\alpha_3$ in $\{g>0\}\cap B(y,s+w)$ from $S_1$ and $S_3$ to points $p_1$, $p_3$ at distance at most $w$ from $\Sigma$ with $g(p_1),g(p_3)\ge\frac14w^2$. Hence
+\begin{equation}\label{eq:ends}
+k(p_1),k(p_3)\ge\tfrac18w^2\qquad(k\in\cU).
+\end{equation}
+Let $\zeta$ be the path from $p_1$ along $\alpha_1$ to $y$ and along $\alpha_3$ to $p_3$. Then $g>0$ on $\zeta$ except at $y$.
+
+\emph{Step 3. Raising.} We claim: \emph{let $k_0,k_1\in\cU$ with $k_1>k_0$ on $B(x_i,4\eta)$ for all $i\in I_s$, and let $\zeta_0\subset B(y,s+1)$ be a path from $p_1$ to $p_3$ on which $k_0>0$, except perhaps for zeros of $k_0$ in $\bigcup_{i\in I_s}B(x_i,2\eta)$. Then there is a path $\zeta_1$ from $p_1$ to $p_3$ on which $k_1>0$ and whose points have distance at most $\varpi$ from $\zeta_0$.}
+
+Let $q=k_1-k_0$ and $k_\tau=k_0+\tau q\in\cU$, $0\le\tau\le1$. Then $|q|\le4\eps\ell$. Let $\chi$ be a Lipschitz function on $X$ with values in $[0,1]$, $\chi=0$ on $\bigcup_{I_s}B(x_i,2\eta)$ and outside $B(y,s+3)$, and $\chi=1$ on $B(y,s+2)\setminus\bigcup_{I_s}B(x_i,3\eta)$. Let $\mu:\R\to[0,1]$ be Lipschitz, $\mu=1$ on $[-\frac1{16},\frac1{16}]$, $\mu=0$ outside $[-\frac18,\frac18]$. The field
+\[
+Y_\tau=\chi\,\mu(k_\tau/w^2)\,|q|\,\frac{\nabla k_\tau}{|\nabla k_\tau|^2}
+\]
+is Lipschitz, because \eqref{eq:grad} holds on its support, and $|Y_\tau|\le4\eps\ell\cdot\frac2w\le\varpi$. Let $\ph_\tau$ be its flow, $x\in\zeta_0$ and $u(\tau)=k_\tau(\ph_\tau(x))$. Then $u'=(q+\chi\,\mu(u/w^2)\,|q|)(\ph_\tau(x))$. So $u'>0$ if $\ph_\tau(x)$ lies in a disc $B(x_i,4\eta)$, $i\in I_s$, and $u'\ge0$ if it lies outside the discs $B(x_i,3\eta)$ and $|u|\le\frac1{16}w^2$. Hence $u$ cannot decrease from positive values to $0$. If $k_0(x)=0$, then $x\in B(x_i,2\eta)$ for some $i\in I_s$, so $\ph_\tau(x)=x$ and $u(1)=q(x)>0$. Therefore $k_1>0$ on $\zeta_1=\ph_1(\zeta_0)$. By \eqref{eq:ends} the points $p_1$, $p_3$ are fixed.
+
+\emph{Step 4. From $g$ to $h_{2\eps}$.} Apply Step~3 to $k_0=g$, $k_1=h_{2\eps}$ and $\zeta_0=\zeta$. On $B(x_i,4\eta)$, $i\in I$, we have $h_{2\eps}-g=(f-g)+2\eps f'\ge\eps>0$, and the only zero of $g$ on $\zeta$ is $y\in B(x_i,\eta)$. So there is a path $\zeta^+$ from $p_1$ to $p_3$ in $\{h_{2\eps}>0\}$ within the distance $\varpi$ of $\zeta$.
+
+\emph{Step 5. From $h_{2\eps}$ down to $h_{-2\eps}$.} Let $r(t)=\varpi+(2\eps-t)\frac{2\ell}w$; so $r(t)\le\frac32\varpi$ for $|t|\le2\eps$. We claim: \emph{for all $t\in[-2\eps,2\eps]$ that are not critical times there is a path $\zeta_t$ from $p_1$ to $p_3$ in $\{h_t>0\}$ whose points have distance at most $r(t)$ from $\zeta\cup V$.} Such points lie in $B(y,s+1)$. For $t=2\eps$ take $\zeta^+$. Let $t$ decrease.
+
+\emph{(5a) No critical time in $[a,b]$, and $\zeta_b$ is given.} There is $e\in(0,\frac1{16}w^2)$ with $\nabla h_t\ne0$ on $\{|h_t|\le e\}$ for $t\in[a,b]$. Let $\mu_e:\R\to[0,1]$ be Lipschitz, $\mu_e=1$ on $[-\frac e2,\frac e2]$ and $\mu_e=0$ outside $[-e,e]$. While $t$ decreases from $b$ to $a$, move the points of $\zeta_b$ with the velocity $\mu_e(h_t)\,|f'|\,\nabla h_t/|\nabla h_t|^2$. Along this motion $h_t$ changes at the rate $-f'+\mu_e(h_t)|f'|$, which is not negative where $|h_t|\le\frac e2$. So $h_t$ stays positive. By \eqref{eq:ends} $p_1$ and $p_3$ are fixed. Outside the discs $B(\pm x_i,\eta)$ the speed is at most $\frac{2\ell}w$, by \eqref{eq:grad}, and in $B(y,s+4)$ these discs lie in $V$. So the distance of a moving point from $\zeta\cup V$ grows at most with the speed $\frac{2\ell}w$, and the image of $\zeta_b$ is a path $\zeta_a$ as claimed.
+
+\emph{(5b) A critical time $t^*$.} Let $\pm z$ be the critical zeros of $h_{t^*}$. If both points have a distance of more than $2\varpi$ from $\zeta\cup V$, then the motion in (5a), cut off near $\pm z$, leads from times $t>t^*$ to times $t<t^*$. Otherwise let $z$ be the one of the two points that is close to $\zeta\cup V$; then $-z$ is far away, because $\zeta\cup V\subset B(y,s+w)$. As $|f(z)|,|\nabla f(z)|\le2\eps\ell$, we have $z\in\cX(f)$, so $z\in B(x_i,\eta)$ with $i\in I_s$. Hence $f'(z)\ge1$, and $B(z,\rho)\subset B(x_i,\rho+2\eta)\subset V$. The points $p_1,p_3$ do not lie in $B(z,\rho)$, because they have a distance of at least $\rho+4\eta-w$ from $x_i$. Let $U$ be a small disc about $z$ in which $\{h_{t^*}=0\}$ is a cross. For $t$ close to $t^*$ the set $\{h_t>0\}\cap\partial U$ consists of two arcs $a_1$, $a_3$, one in each positive sector at $z$.
+
+We show that for $t>t^*$ close to $t^*$ the path $\zeta_t$ can be replaced by a path $\zeta_t'\subset\zeta_t\cup B(z,\rho)$ from $p_1$ to $p_3$ in $\{h_t>0\}$ that does not meet $U$. Then the motion in (5a), cut off in a smaller disc about $z$, leads from $\zeta_t'$ to a path $\zeta_{t'}$ with $t'<t^*$, if $t$ and $t'$ are close enough to $t^*$, and the bound for the distances remains true, because $B(z,\rho)\subset V$. A passage of $\zeta_t$ through $U$ that begins and ends on the same arc $a_j$ is replaced by a part of $a_j$. For the passages from $a_1$ to $a_3$ or back we use \eqref{eq:star}.
+\begin{itemize}
+\item If the two positive sectors at $z$ are joined by a path $\beta$ in $\{h_{t^*}>0\}\cap B(z,\rho)$, we may assume that $\beta$ joins $a_1$ to $a_3$ outside $U$, and $h_t>0$ on $\beta$ for $t$ close to $t^*$. Replace each such passage by $\beta$ and parts of $a_1$ and $a_3$.
+\item If the negative sectors are joined in $\{h_{t^*}<0\}\cap B(z,\rho)$, Lemma~\ref{lem:loop} gives a Jordan curve $J\subset(\{h_{t^*}<0\}\cap B(z,\rho))\cup\{z\}$ that separates the two positive sectors at $z$. For $t$ close to $t^*$ we have $h_t<0$ on $J\setminus U$. Let $a_3$ be the arc in the interior of $J$, the side that is contained in $B(z,\rho)$. Outside $U$ the path $\zeta_t$ does not meet $J$, and $p_1,p_3$ are not in the interior of $J$. So after a passage from $a_1$ to $a_3$ the path has to come back through $U$ from $a_3$ to $a_1$. Replace the piece between the first point on $a_1$ and the last one by a part of $a_1$.
+\end{itemize}
+There are finitely many such passages and finitely many critical times. This proves the claim.
+
+\emph{Step 6. Back to $g$.} Apply Step~3 to $k_0=h_{-2\eps}$, $k_1=g$ and $\zeta_0=\zeta_{-2\eps}$. On $B(x_i,4\eta)$, $i\in I$, we have $g-h_{-2\eps}=(g-f)+2\eps f'\ge\eps>0$. So there is a path from $p_1$ to $p_3$ in $\{g>0\}\cap B(y,s+2)$. Together with $\alpha_1$ and $\alpha_3$ it joins $S_1$ to $S_3$ in $\{g>0\}\cap B(y,\frac N2)$. This contradicts $A_{N/2}(y)$.
+\end{proof}
+
+\subsection{Proof of part (b)}\label{ss:partb}
+We may assume that $\delta\le1$. Let $f,f'$ be independent copies of the field, and use \eqref{eq:param}. By part (a), with $\frac\eps2$ in place of $\eps$, and Lemma~\ref{lem:nearcritical} the event $\cE$ that $\dist_{C^2}(f,\cS)<\eps$ and that the two statements of Lemma~\ref{lem:nearcritical} hold for $f$ has probability at least
+\[
+c\,\eps^3\ell^{-3/2}-n^{-7}\ge\tfrac c2\,\eps^3\ell^{-3/2},\qquad\text{since }\eps^3=n^{-6-3\delta/4}.
+\]
+Let $f\in\cE$ be fixed. There is $g\in\cS$ with $\nm{g-f}_{C^2}\le\eps$; let $\pm y$ be its critical zeros. Choose the points $x_i$ and the set $I$ as in Lemma~\ref{lem:deterministic}. For $i,j\in I$ we have $d(x_i,-x_j)=\pi N-d(x_i,x_j)\ge\pi N-(N-2)\ge N$. By Lemma~\ref{lem:positive} with probability at least $c_K$ we have $f'\ge1$ on all $B(x_i,4\eta)$, $i\in I$, and $\nm{f'}_{C^3}\le\ell$. For almost all pairs $(f,f')$ the family $h_t=f+tf'$ is regular on $[-2\eps,2\eps]$, by (Q2), (Q3) and Lemma~\ref{lem:jets}, as in Section~\ref{ss:proofodd}(b). So by Lemma~\ref{lem:deterministic} and Fubini's theorem
+\begin{equation}\label{eq:lowerodd}
+\P\{\text{for some }|t|<2\eps\text{ the function }h_t\text{ has a critical zero }z\text{ with }A_\rho(z)\}\ge\tfrac{c\,c_K}2\,\eps^3\ell^{-3/2}.
+\end{equation}
+Let $t=\tan\ph$. Then $h_t=(1+t^2)^{1/2}f_\ph$ with $f_\ph=\cos\ph\,f+\sin\ph\,f'$, and $f_\ph$ and $\partial_\ph f_\ph$ are independent copies of $f$. By (Q3) for $(\ph,z)\mapsto(f_\ph(z),\nabla f_\ph(z))$ the mean number of pairs $(\ph,z)$ with $|\ph|\le2\eps$ for which $z$ is a critical zero of $f_\ph$ with $A_\rho(z)$ is
+\[
+4\eps\cdot4\pi N^2\cdot p_0\,\E|f(o)|\,\E\bigl[|\det\nabla^2f(o)|\bigm|f(o)=0,\nabla f(o)=0\bigr]\,\pi_4^{(n)}(\rho)\le C\,\eps\,n^2\,\pi_4^{(n)}(\rho),
+\]
+where $p_0$ is the density of $(f(o),\nabla f(o))$ at $0$. With \eqref{eq:lowerodd} we get
+\[
+\pi_4^{(n)}(\rho)\ge c(\delta)\,\eps^2n^{-2}\ell^{-3/2}=c(\delta)\,n^{-6-\delta/2}(\log n)^{-3/2}\ge n^{-6-\delta}
+\]
+for large $n$. As $\pi_4^{(n)}$ is decreasing and $\rho=N/(64K)$, this proves (b) with $c_\delta=\frac1{64K}$. \qed
+
+\section{Open problems}\label{s:open}
+\begin{enumerate}
+\item Are the nodal domains of the random plane wave bounded? By Corollary~\ref{cor:alternative} each answer has a consequence for large nodal structures.
+\item Is $\nu(r)\ge r^{-2-o(1)}$ for all large $r$, and not only along a sequence, for fields with bounded nodal domains? For positively associated fields with the symmetries of the square this follows from crossing estimates. In general a few very long nodal lines could fill the plane at some scales.
+\item For fields as in Theorem~\ref{thm:fast} let $u(r)$ be the probability that no nodal line crosses the annulus $\{r<|x|<r^{1+\eps}\}$. If $u(r)\ge r^{-\eps}$ for all $\eps>0$ and large $r$, then one gets $\nu(r)\ge r^{-2-o(1)}$ for all large $r$: two separated annuli of this kind are almost independent; by the symmetry of $F$ and $-F$ each of them contains a circuit of a given sign with probability at least $\frac12u$; and between two circuits of different signs there is a nodal line around the origin. Can one prove $u(r)\ge r^{-\eps}$ without positive association?
+\item Let $n$ be odd. Is $\pi_4^{(n)}(r)\ge n^{-2-o(1)}$ for $r\le cn$? Theorem~\ref{thm:odd} finds one function in a three-dimensional sphere; one would like to find a surface of such functions.
+\item Does Theorem~\ref{thm:odd} hold for subspaces of dimension three or two? The proof gives nothing, because there are odd maps from $S^2$ to $S^2$.
+\end{enumerate}
+
+\subsection*{Acknowledgments} The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AT07}
+R.~J.~Adler and J.~E.~Taylor, \emph{Random fields and geometry}, Springer Monographs in Mathematics, Springer, New York, 2007.
+
+\bibitem{Ale96}
+K.~S.~Alexander, \emph{Boundedness of level lines for two-dimensional random fields}, Ann. Probab. \textbf{24} (1996), no.~4, 1653--1674.
+
+\bibitem{AW09}
+J.-M.~Aza\"is and M.~Wschebor, \emph{Level sets and extrema of random processes and fields}, John Wiley \& Sons, Hoboken, NJ, 2009.
+
+\bibitem{BG17b}
+V.~Beffara and D.~Gayet, \emph{Percolation without FKG}, unrefereed preprint, arXiv:1710.10644v3, 2026.
+
+\bibitem{BMM20}
+D.~Beliaev, M.~McAuley, and S.~Muirhead, \emph{Smoothness and monotonicity of the excursion set density of planar Gaussian fields}, Electron. J. Probab. \textbf{25} (2020), paper no.~93, 37~pp.; arXiv:1905.09759.
+
+\bibitem{BMR20}
+D.~Beliaev, S.~Muirhead, and A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian fields}, Ann. Probab. \textbf{48} (2020), no.~6, 2845--2893; arXiv:1811.08169.
+
+\bibitem{BLPS99}
+I.~Benjamini, R.~Lyons, Y.~Peres, and O.~Schramm, \emph{Group-invariant percolation on graphs}, Geom. Funct. Anal. \textbf{9} (1999), no.~1, 29--66.
+
+\bibitem{BS07}
+E.~Bogomolny and C.~Schmit, \emph{Random wavefunctions and percolation}, J. Phys. A \textbf{40} (2007), no.~47, 14033--14043.
+
+\bibitem{EJN07}
+A.~Eremenko, D.~Jakobson, and N.~Nadirashvili, \emph{On nodal sets and nodal domains on $S^2$ and $\mathbb R^2$}, Ann. Inst. Fourier (Grenoble) \textbf{57} (2007), no.~7, 2345--2360.
+
+\bibitem{Gra73}
+A.~Gramain, \emph{Le type d'homotopie du groupe des diff\'eomorphismes d'une surface compacte}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{6} (1973), 53--66.
+
+\bibitem{Gut09}
+L.~Guth, \emph{Minimax problems related to cup powers and Steenrod squares}, Geom. Funct. Anal. \textbf{18} (2009), no.~6, 1917--1987.
+
+\bibitem{Hag97}
+O.~H\"aggstr\"om, \emph{Infinite clusters in dependent automorphism invariant percolation on trees}, Ann. Probab. \textbf{25} (1997), no.~3, 1423--1436.
+
+\bibitem{HPS99}
+O.~H\"aggstr\"om, Y.~Peres, and R.~H.~Schonmann, \emph{Percolation on transitive graphs as a coalescent process: relentless merging followed by simultaneous uniqueness}, in: Perplexing problems in probability, Progr. Probab.~44, Birkh\"auser, Boston, MA, 1999, pp.~69--90.
+
+\bibitem{NDB}
+Curated by Paata Ivanisvili, \emph{On the boundedness of nodal domains of planar Gaussian fields}, companion paper, version~1.1, 2026.
+
+\bibitem{FPP}
+Curated by Paata Ivanisvili, \emph{Four arms on the projective plane and large nodal components of random spherical harmonics}, companion paper, version~2.1, 2026.
+
+\bibitem{MN17}
+F.~C.~Marques and A.~Neves, \emph{Existence of infinitely many minimal hypersurfaces in positive Ricci curvature}, Invent. Math. \textbf{209} (2017), no.~2, 577--616.
+
+\bibitem{MK25}
+J.~Marx-Kuo, \emph{The $p$-widths of $\mathbb{RP}^2$}, preprint, arXiv:2501.13311, 2025.
+
+\bibitem{MRV23}
+S.~Muirhead, A.~Rivera, and H.~Vanneuville, with an appendix by L.~K\"ohler-Schindler, \emph{The phase transition for planar Gaussian percolation models without FKG}, Ann. Probab. \textbf{51} (2023), no.~5, 1785--1829; arXiv:2010.11770. The numbers of the statements are those of arXiv version~3.
+
+\bibitem{NS10}
+F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians, Vol.~III, Hindustan Book Agency, New Delhi, 2010, pp.~1450--1484; arXiv:1003.4237.
+
+\bibitem{NS16}
+F.~Nazarov and M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions}, J. Math. Phys. Anal. Geom. \textbf{12} (2016), no.~3, 205--278; arXiv:1507.02017.
+
+\bibitem{Riv21}
+A.~Rivera, \emph{Talagrand's inequality in planar Gaussian field percolation}, Electron. J. Probab. \textbf{26} (2021), paper no.~26, 25~pp.; arXiv:1905.13317.
+
+\bibitem{Rus78}
+L.~Russo, \emph{A note on percolation}, Z. Wahrscheinlichkeitstheorie verw. Gebiete \textbf{43} (1978), no.~1, 39--48.
+
+\bibitem{Sma59}
+S.~Smale, \emph{Diffeomorphisms of the $2$-sphere}, Proc. Amer. Math. Soc. \textbf{10} (1959), 621--626.
+
+\bibitem{SW01}
+S.~Smirnov and W.~Werner, \emph{Critical exponents for two-dimensional percolation}, Math. Res. Lett. \textbf{8} (2001), no.~6, 729--744.
+
+\end{thebibliography}
+
+\end{document}

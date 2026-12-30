@@ -37,7 +37,7 @@ PDF).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial:
 $c\,n^{1+\kappa}\le\operatorname{Var}N(f_n)\le C\,n^{5/2}$ for all large $n$, with absolute constants $c>0$, $C$ and $\kappa>0$; $\kappa$ is not explicit and very small
 (before: $n^\sigma$ with a small unquantified $\sigma>0$, and $n^{4-2/15}$).
-The conjectured lower bound $n^{2-o(1)}$ is reduced to a bound for the probability that a saddle with the value $0$ has four arms to the distance $r/n$ (Theorem~6). For the components of diameter at most $\rho/n$, with a fixed
+The conjectured lower bound $n^{2-o(1)}$ is reduced to a bound for the probability $\pi_4(r)$ that a saddle with the value $0$ has four arms to the distance $r/n$: $\pi_4(r)\le r^{-1/2+o(1)}$, uniformly for $r\le cn$, would be enough (Theorem~7); this is not known. For the components of diameter at most $\rho/n$, with a fixed
 $\rho>2j$ ($j=2.404\ldots$ the first zero of $J_0$), the variance of their number lies between $c_\rho n^2$ and $C_\rho n^2\log n$. For every regular ensemble
 $(f_L)$ of \cite{NS20} with decay exponent $\gamma$, $\operatorname{Var}N(f_L)$ is at least $cL^{2\gamma}$ if $\gamma<1$, $cL^2/\log L$ if $\gamma=1$, and $cL^2$ if
 $\gamma>1$ (before: $L^\sigma$ with an unquantified $\sigma>0$). For random spherical harmonics of degree $n$ on $\mathbb S^m$ the variance lies between $c\,n^{m-1}$ and $C\,n^{m+1}$. Two papers on
@@ -275,8 +275,8 @@ event for $f_n$ under the condition that a given point is a zero saddle (Palm la
 \end{itemize}
 \end{quote}
 By (i) and (ii), $\operatorname{Var}N(f_n)\ge c_\varepsilon n^{1+a-\varepsilon}$, which contains Theorem~5. The lower half of the conjecture, $\operatorname{Var}N(f_n)\ge n^{2-o(1)}$, would follow from
-$\pi_4(r)\le r^{-1+o(1)}$, uniformly for $r\le\kappa_0n$. This is not known. In critical percolation the exponent is $\frac54$ \cite{SW01}. For the random plane wave the variance of the number of nodal components in a disc of radius $R$ is at least
-$c\,R^{1+\kappa}$ (problem N225, item (11)). A lower bound $\pi_4(r)\ge c\,r^{-C_2}$ is item (7) on the sheet of problem N091.
+$\pi_4(r)\le r^{-1+o(1)}$, uniformly for $r\le\kappa_0n$; by Theorem~7 below the exponent $\frac12$ in place of $1$ is enough. No bound of this kind is known. In critical percolation the exponent is $\frac54$ \cite{SW01}. For the random plane wave the variance of the number of nodal components in a disc of radius $R$ is at least
+$c\,R^{1+\kappa}$ (problem N225, item (11)). A lower bound, $\pi_4(r)\ge c_\delta\,r^{-5-\delta}$ for every $\delta>0$ and $r\le n^{2/5-\delta}$, is item (11) on the sheet of problem N091.
 
 \smallskip\noindent\emph{Idea of the proof of Theorem 6(i)} (lengths in the unit $1/n$). In law $f_n=\alpha u+\delta v$ with independent copies $u,v$ of $f_n$. Consider a disc of radius $R$ and $\delta$ slightly smaller than $1/R$. The disc contains about $R^{1-c_0/4}$ saddles $p$ of $u$ with a value so small that the sign of $f_n$ at the nearby saddle of $f_n$ is decided by $v$; $c_0>0$ is a small constant. About $N=R^{1-c_0/2}$ of them, those at which $|f_n|$ is smaller still by the factor $R^{-c_0/4}$, are called switches. A switch is open if the two positive sectors are connected there.
 \begin{itemize}
@@ -306,6 +306,21 @@ have to take $\delta=c/n$, and the result would be the bound of Theorem~1.
 \smallskip\noindent\emph{Credit for Theorems 5 and 6.} B.~Chen \cite{Che26} proved that for the random plane wave $\pi_4(r)\to0$ as $r\to\infty$, without a rate. The method of the proof of (i) is his: the graph of the switches with its terminals, the exploration inequality with the entropy of the signs, the directions $V_p$ and the estimates for them. His text is not refereed; nothing is
 quoted from it, and our text contains complete proofs. The idea to bound arms by counting clusters goes back to Aizenman, Kesten and Newman \cite{AKN87}. The splitting $f_n=\alpha u+\delta v$ and the role of the near-critical saddles are due to Nazarov and Sodin \cite{NS20}. Beliaev, McAuley and Muirhead
 introduced four-arm saddles into the study of component counts \cite{BMM20}; in \cite{BMM22} a bound for their number is an assumption for lower bounds of the variance. New as far as we can tell: the rate $r^{-a}$, which comes from the bound for the number of long nodal arcs; the version for $f_n$ that is uniform in $n$; the identity with $H_5$; Theorem~5 and part~(ii). The identity is of the same kind as the exact covariance formulas of Beliaev, Muirhead and Rivera \cite{BMR20} and of Beliaev, McAuley and Muirhead \cite{BMM25}, in which the critical points at the given level enter with a sign.
+
+\begin{quote}
+\textbf{Theorem 7 (the square of the four-arm probability; added on 30~December 2026).} For every $\varepsilon>0$ there are $c_\varepsilon>0$ and $n_0(\varepsilon)$ such that for $n\ge n_0(\varepsilon)$
+\[
+\operatorname{Var}N(f_n)\ \ge\ \frac{c_\varepsilon\,n^{2-\varepsilon}}{\max\bigl\{1,\ \max\{r\,\pi_4(r)^2:1\le r\le\kappa_0n\}\bigr\}} .
+\]
+\end{quote}
+This is stronger than Theorem~6(ii), where $\pi_4$ stands in place of $\pi_4^2$. The lower half of the conjecture would follow from $\pi_4(r)\le r^{-1/2+o(1)}$, uniformly for $r\le\kappa_0n$. This in turn would follow from an estimate for crossings: it is enough that the number $X_R$ of components of $\{f_n>0\}$ in a disc of radius $R/n$ that meet both the
+concentric disc of half the radius and the boundary circle satisfies $\E X_R^2\le R^{o(1)}$, uniformly for $R\le cn$ (item (15) on the sheet of problem N091). Neither estimate is known. For $\pi_4$ we only have the very small exponent $a$ of Theorem~6(i).
+
+\smallskip\noindent\emph{Idea of the proof.} In the proof of Theorem~6(ii) the zero saddles with four arms to the distance $Y$ are estimated with the Cauchy--Schwarz inequality; this gives only the factor $\pi_4(Y)^{1/2}$. Now we use a Hermite polynomial $H_m$ of high odd degree in place of $H_5$ and H\"older's inequality with a high exponent $2k$. For this one needs the moments of order $2k$ of the sum over the
+points $q$ at a distance of about $L/n$ from $x$. Expand the power. If a point $q$ occurs only once in a product and is far from the other points, then the product has a very small mean, because $H_{m-1}(v(q))$ has mean $0$ and is almost independent of the rest. So only products matter in which the points form at most $k$ groups, and the moment is as small as for independent terms. In the end
+$\pi_4(Y)^{1/2}$ is replaced by $\pi_4(Y)^{1-1/2k}$.
+
+\smallskip\noindent\emph{Credit and checks for Theorem 7.} The theorem is a refinement of Theorem~6(ii) by the same method. It passed a hostile audit and a blind reconstruction; the blind reader has a different proof (a test function without Hermite polynomials). New as far as we can tell.
 
 \begin{quote}
 \textbf{Other dimensions and manifolds} (sheet of problem N094, Theorem~6). Let $f_n$ be a random spherical harmonic of degree $n$ on $\mathbb S^m$, $m\ge2$, with independent standard Gaussian coefficients in an orthonormal basis. There are
@@ -355,8 +370,8 @@ square integrable functional that is invariant under rotations and under multipl
 which has the exact leading term of the variance \cite{Wig10}.
 
 \smallskip\noindent\emph{What remains open.} The conjectured order $n^{2+o(1)}$ (and the sharper form $\operatorname{Var}N(f_n)\sim bn^2$, problem N088). For
-$\operatorname{Var}N(f_n)$ we only have the bounds $c\,n^{1+\kappa}$, with a very small $\kappa>0$, and $C\,n^{5/2}$. For the lower half of the conjecture the bound $\pi_4(r)\le C_\varepsilon r^{-1+\varepsilon}$ for every $\varepsilon>0$, uniformly for
-$r\le\kappa_0n$, would be enough (Theorem~6(ii)). What is missing for the upper half is a control of the number of the components of diameter much larger than $1/n$; here the bound $m_n(L)\le C_\varepsilon L^{1/2+\varepsilon}$ for
+$\operatorname{Var}N(f_n)$ we only have the bounds $c\,n^{1+\kappa}$, with a very small $\kappa>0$, and $C\,n^{5/2}$. For the lower half of the conjecture the bound $\pi_4(r)\le C_\varepsilon r^{-1/2+\varepsilon}$ for every $\varepsilon>0$, uniformly for
+$r\le\kappa_0n$, would be enough (Theorem~7); it would follow from a bound $R^{o(1)}$ for the second moment of the number of crossings of annuli of radius $R/n$. What is missing for the upper half is a control of the number of the components of diameter much larger than $1/n$; here the bound $m_n(L)\le C_\varepsilon L^{1/2+\varepsilon}$ for
 every $\varepsilon>0$ would be enough. For the random plane wave, the local limit of $f_n$, a lower bound of order $R^2$ would follow from a non-zero second variation of the Nazarov--Sodin
 constant at the uniform spectral measure (sheet of problem N225, item (14)); nothing follows for $f_n$ itself. For general regular ensembles
 the true order of the variance is open (for $\gamma>2$ see the remark after Theorem~4). For $m\ge3$ the order on $\mathbb S^m$ is open between $n^{m-1}$ and $n^{m+1}$.
@@ -364,7 +379,7 @@ the true order of the variance is open (for $\gamma>2$ see the remark after Theo
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-{\smallskip\raggedright\noindent Audit records: for Theorems 1, 2 and 4 and for the remark, \texttt{targets/nodal-variance-lower/AUDIT.md}; for Theorems 5 and 6, \texttt{targets/nodal-variance-power/AUDIT.md}; for the bounds in other dimensions and on other manifolds, \texttt{targets/nodal-variance-general/AUDIT.md}, part N094; for Theorem 3 and the reduction,
+{\smallskip\raggedright\noindent Audit records: for Theorems 1, 2 and 4 and for the remark, \texttt{targets/nodal-variance-lower/AUDIT.md}; for Theorems 5 and 6, \texttt{targets/nodal-variance-power/AUDIT.md}; for Theorem 7, \texttt{targets/nodal-large-components-2/AUDIT.md} (claims C1 and C2); for the bounds in other dimensions and on other manifolds, \texttt{targets/nodal-variance-general/AUDIT.md}, part N094; for Theorem 3 and the reduction,
 \texttt{targets/nodal-variance-cubic/AUDIT.md}; for the bound
 $n^{10/3+\gamma}$, \texttt{targets/nodal-concentration/AUDIT.md}; for the bound $n^{7/2}$, \texttt{targets/nodal-variance/AUDIT.md}. There are two independent complete
 proofs of each theorem: for Theorem 1 in \texttt{constructor\_A5.md} and \texttt{blind\_reconstruction\_G.md} (Section~6) of the folder \texttt{targets/nodal-variance-lower/}; for Theorem 2
@@ -378,6 +393,7 @@ passed two independent paper audits); Curated by Paata Ivanisvili, \emph{An $n^{
 domains of random spherical harmonics} (\texttt{paper/nodal-variance/main.pdf}, version~1.3, 13~pp.; paper final, passed two independent paper audits). The later versions of both only add notes on Theorems~1 and~3 and on problems N088 and N225.\\
 Paper on Theorems~1 and~4: Curated by Paata Ivanisvili, \emph{Lower bounds for the variance of the number of nodal components of Gaussian fields} (\texttt{paper/nodal-count-variance-lower/main.pdf}, 21~pp.; paper final, passed two independent paper audits).\\
 Paper on Theorems~5 and~6: Curated by Paata Ivanisvili, \emph{Zero saddles with four arms and the variance of the number of nodal components of random spherical harmonics} (\texttt{paper/nodal-four-arms/main.pdf}, 26~pp.; paper final, passed two independent paper audits).\\
+Paper on Theorem~7 (draft, paper audits pending): Curated by Paata Ivanisvili, \emph{Four-arm saddles of random spherical harmonics and large nodal components, II} (\texttt{paper/nodal-four-arms-projective-2/main.pdf}, 24~pp.), Theorems~1.5 and~1.6.\\
 Paper on Theorems~2 and~3: Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics} (\texttt{paper/nodal-count-variance-upper/main.pdf}, 20~pp.; paper final, passed two independent paper audits). It contains the reduction for the upper half of the conjecture as Theorem~1.2, and for Theorem~2 the exact asymptotics of problem N088.\par}
 
 \begin{thebibliography}{99}

@@ -1,0 +1,1020 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Four-arm saddles of random spherical harmonics and large nodal components, II},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\EP}{\mathbf{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\vr}{\varrho}
+\newcommand{\om}{\omega}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nm}[1]{\|#1\|}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\sgn}{sgn}
+
+\begin{document}
+
+\title[Four-arm saddles and large nodal components, II]{Four-arm saddles of random spherical harmonics\\ and large nodal components, II}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60G60, 60G15; Secondary 58J50, 60K35, 82B43}
+\keywords{Random spherical harmonics, random plane wave, nodal components, four-arm event, variance, noise sensitivity, hypercontractivity, percolation}
+
+\begin{abstract}
+Let $f_n$ be the random Gaussian spherical harmonic of degree $n$ on the two-dimensional sphere, and let $N_R(f_n)$ be the number of components of its zero set of diameter at least $R/n$. In the first part of this work we proved $\E N_R(f_n)\ge c\,n^2R^{-C}$ with a constant $C$ that was not specified. Here we show $\E N_R(f_n)\ge c_\delta n^2R^{-7-\delta}$ for every $\delta>0$ and $1\le R\le cn$, and the analogue for the random plane wave. So the mean number of nodal components of diameter at least $n^{-\alpha}$ tends to infinity for every $\alpha>\frac57$. The proof rests on an explicit bound for saddles with the value $0$: no two of the four sectors of such a saddle are joined within the distance $r/n$ with probability at least $c_\delta r^{-5-\delta}$, if $r$ is at most $n^{2/5-\delta}$. The percolation heuristics predicts the exponents $2$ and $\frac54$ instead of $7$ and $5$. For even $n$ we study the sign of the nodal domain that contains a non-contractible loop of the projective plane. We show that the mean number of its changes on a path from $f_n$ to $-f_n$ tends to infinity; it lies between $c(\log n)^{1/2}$ and $n^{3/2+o(1)}$. Finally let $\pi_4(r)$ be the probability of the four-arm event above. We show that the variance of the number of nodal components is at least $n^{2-\eps}$ divided by the maximum of $1$ and $r\pi_4(r)^2$, $r\le cn$. So the lower half of the prediction of Bogomolny and Schmit would follow from $\pi_4(r)\le r^{-1/2+o(1)}$, and this bound follows if the number of crossings of an annulus has a second moment that grows more slowly than every power of the radius.
+\end{abstract}
+
+\maketitle
+\section{Introduction}\label{s:intro}
+
+\subsection{Large nodal components}\label{ss:question}
+Let $f_n$ be the random spherical harmonic of degree $n$, the centred Gaussian function on the unit sphere of $\R^3$ with covariance $P_n(\cos\angle(\xi,\xi'))$, $P_n$ the Legendre polynomial. Almost surely its zero set consists of finitely many smooth closed curves, the \emph{nodal components}. Let $N_R(f_n)$ be the number of nodal components of diameter at least $R/n$. Nazarov and Sodin \cite[Question~6.2]{NS10} asked for the mean of this number, in particular for $R=n^{1-\alpha}$ with $0<\alpha<1$. The percolation heuristics of Bogomolny and Schmit \cite{BS07} suggests $\E N_R(f_n)=n^2R^{-2+o(1)}$. The local limit of $f_n$ at the scale $1/n$ is the \emph{random plane wave} $F$, the centred stationary Gaussian field on $\R^2$ with covariance $J_0(|x-y|)$. Let $N_R(T;F)$ be the number of components of $\{F=0\}$ of diameter at least $R$ in the disc $\{|x|<T\}$.
+
+In the first part of this work \cite{FPP} we proved $c\,n^2R^{-C}\le\E N_R(f_n)\le C\,n^2R^{-1-c}$ for $1\le R\le cn$, with absolute constants that were not specified. Our first result gives a value for the exponent in the lower bound.
+
+\begin{theorem}\label{thm:explicit}
+For every $\delta>0$ there is $c_\delta>0$ with the following properties, where $c>0$ is an absolute constant.
+\begin{itemize}
+\item[(a)] $\E N_R(f_n)\ge c_\delta\,n^2R^{-7-\delta}$ for all $n\ge1$ and $1\le R\le cn$.
+\item[(b)] For every $R\ge1$ there is $T_0(R)$ with $\E N_R(T;F)\ge c_\delta\,T^2R^{-7-\delta}$ for all $T\ge T_0(R)$.
+\end{itemize}
+\end{theorem}
+
+\begin{corollary}\label{cor:explicit}
+\begin{itemize}
+\item[(a)] Let $0<\alpha<1$. For every $\delta>0$ the mean number of nodal components of $f_n$ of diameter at least $n^{-\alpha}$ is at least $c_\delta\,n^{2-7(1-\alpha)-\delta}$ for large $n$. So it tends to infinity if $\alpha>\frac57$.
+\item[(b)] For every small $\delta>0$ there are $c_\delta>0$ and $R_\delta$ such that for $R\ge R_\delta$ and $R^7\le n$ the mean number of nodal components of $f_n$ with a diameter between $R/n$ and $R^7/n$ is at least $c_\delta\,n^2R^{-7-\delta}$.
+\end{itemize}
+\end{corollary}
+
+For $\alpha\le\frac57$ no lower bound that tends to infinity is known without a hypothesis. The order of growth stays open, and also the question for diameters between $n^{-\alpha}$ and $2n^{-\alpha}$.
+
+\subsection{Zero saddles with four arms}\label{ss:arms}
+We measure lengths in the unit $1/N$, $N=n+\frac12$, see Section~\ref{ss:quoted}. A \emph{zero saddle} of a function $g$ is a non-degenerate saddle $x$ with $g(x)=0$. A small disc about $x$ is divided by $\{g=0\}$ into four \emph{sectors}, two positive and two negative ones. We say that $x$ has \emph{four arms to the distance $r$} if no two of them are joined in $B(x,r)$ by a path in $\{g>0\}$ or in $\{g<0\}$, where $B(x,r)$ is the open disc of radius $r$ about $x$. This event is denoted by $A_r(x)$. Let $\pi_4^{(n)}(r)$ and $\pi_4^F(r)$ be its probabilities under the \emph{Palm law} at $x$ for $f_n$ and for $F$, that is, for the field conditioned to have the value and the gradient $0$ at $x$ and weighted with $|\det\nabla^2(x)|$. In critical percolation on the triangular lattice the exponent of the four-arm probability is $\frac54$ \cite{SW01}.
+
+\begin{theorem}\label{thm:arms}
+For every $\delta>0$ there are $c_\delta>0$ and $n_\delta$ such that $\pi_4^F(r)\ge c_\delta\,r^{-5-\delta}$ for all $r\ge1$, and $\pi_4^{(n)}(r)\ge c_\delta\,r^{-5-\delta}$ for all $n\ge n_\delta$, even or odd, and all $r\ge1$ with $r^{5/2+\delta}\le n$.
+\end{theorem}
+
+In \cite{FPP} this was proved with an exponent that was not specified, for $r\le n^{c}$ with a small $c$. The starting point is the bound $\pi_4^{(n)}(r)\ge\frac2{(n-1)(n+2)}$ for even $n\ge4$ and all $r>0$ \cite[Theorem~1.3]{FPP}. It comes from the following topological fact. For even $n$ the function $f_n$ lives on the projective plane, and exactly one of the sets $\{f_n>0\}$ and $\{f_n<0\}$ contains a loop that is not contractible. Let $T(f_n)\in\{1,-1\}$ be its sign. Let $f_n'$ be an independent copy of $f_n$. As $T(-f_n)=-T(f_n)$, the sign has to change on the path $\cos t\,f_n+\sin t\,f_n'$, $0\le t\le\pi$, and it can change only at a zero saddle with four arms to every distance. In \cite[Section~9]{FPP} we asked whether the mean number of changes tends to infinity.
+
+\begin{theorem}\label{thm:signs}
+Let $n\ge4$ be even, and let $L_n$ be the mean number of changes of $T(\cos t\,f_n+\sin t\,f_n')$ for $0\le t\le\pi$. There are an absolute constant $c>0$ and for every $\eps>0$ a constant $C_\eps$ with
+\[
+c\,(\log n)^{1/2}\le L_n\le C_\eps\,n^{3/2+\eps}.
+\]
+Hence $\pi_4^{(n)}(r)\ge\dfrac{2L_n}{(n-1)(n+2)}\ge c\,(\log n)^{1/2}\,n^{-2}$ for all even $n\ge4$ and all $r>0$.
+\end{theorem}
+
+The percolation picture suggests $L_n=n^{3/4+o(1)}$. In simulations of two readers of this project $L_n$ was about $3$, $5.4$, $8.9$, $15$ for $n=4,8,16,32$. The second inequality in the last line of the theorem says that the order $n^{-2}$ is not attained.
+
+\subsection{The variance of the number of nodal components}\label{ss:variance}
+Let $N(f_n)$ be the number of nodal components of $f_n$, and let $N(R;F)$ be the number of components of $\{F=0\}$ in the disc $\{|x|<R\}$. Bogomolny and Schmit predict $\Var N(f_n)=n^{2+o(1)}$. Known are $cn^{1+\kappa}\le\Var N(f_n)\le Cn^{5/2}$ with a very small $\kappa>0$ \cite{NFA,VU}, and
+\begin{equation}\label{eq:oldvar}
+\Var N(f_n)\ge\frac{c_\eps\,n^{2-\eps}}{\max\{r\,\pi_4^{(n)}(r):1\le r\le\kappa_0n\}}
+\end{equation}
+with an absolute constant $\kappa_0>0$ \cite[Theorem~1.3]{NFA}. By this bound the lower half of the prediction would follow from $\pi_4^{(n)}(r)\le r^{-1+o(1)}$. We show that one half of this exponent is enough.
+
+\begin{theorem}\label{thm:variance}
+For every $\eps>0$ there are $c_\eps>0$, $n_0(\eps)$ and $R_0(\eps)$ with
+\begin{itemize}
+\item[(a)] $\displaystyle\Var N(f_n)\ge\frac{c_\eps\,n^{2-\eps}}{\max\bigl\{1,\ \max_{1\le r\le\kappa_0n}r\,\pi_4^{(n)}(r)^2\bigr\}}\ $ for $n\ge n_0(\eps)$;
+\item[(b)] $\displaystyle\Var N(R;F)\ge\frac{c_\eps\,R^{2-\eps}}{\max\bigl\{1,\ \max_{1\le r\le R}r\,\pi_4^F(r)^2\bigr\}}\ $ for $R\ge R_0(\eps)$.
+\end{itemize}
+\end{theorem}
+
+With the known bound $\pi_4(r)\le Cr^{-a}$, where $a>0$ is very small \cite[Theorem~1.1]{NFA}, the theorem gives $\Var N(f_n)\ge c_\eps n^{1+2a-\eps}$. This is better than before only in a number that is not explicit.
+
+\subsection{What a crossing estimate would give}\label{ss:crossing}
+No estimate for crossings of rectangles or annuli is known for $f_n$ or $F$ at the level $0$. We state what a weak estimate of this kind would imply. Let $o$ be a fixed point and $R>0$. Let $X_R$ be the number of components of $\{f_n>0\}\cap\overline{B(o,R)}$ that meet both $B(o,\frac R2)$ and $\partial B(o,R)$, in the unit of length $1/N$.
+\begin{itemize}
+\item[(X)] \emph{For every $\eps>0$ there is $R_0(\eps)$ with $\E X_R^2\le R^\eps$ for all $n$ and $R_0(\eps)\le R\le\frac n{20}$.}
+\end{itemize}
+One expects $\E X_R^2=O(1)$. For the plane wave the bound $\E X_R^2\le CR^{2-2c}$ with a small $c>0$ is known \cite[Theorem~8]{NDB}.
+
+\begin{theorem}\label{thm:crossing}
+Suppose that \textup{(X)} holds. Then for every $\eps>0$ there are $R_1(\eps)$ and $n_1(\eps)$ such that
+\begin{itemize}
+\item[(i)] $\pi_4^{(n)}(R)\le R^{-1/2+\eps}$ for all $n$ and $R_1(\eps)\le R\le\frac n{20}$;
+\item[(ii)] $\Var N(f_n)\ge n^{2-\eps}$ for $n\ge n_1(\eps)$;
+\item[(iii)] $\E N_R(f_n)\le n^2R^{-2+\eps}$ for all $n$ and $R_1(\eps)\le R\le\frac n{20}$.
+\end{itemize}
+\end{theorem}
+
+A lower bound $\E N_R(f_n)\ge n^2R^{-2-o(1)}$ does not follow from (X): one nodal line that fills the sphere and crosses every annulus a bounded number of times is compatible with it. For this one needs closed curves around a disc on which $f_n$ has one sign, see \cite{LNC}.
+
+\subsection{Earlier work}\label{ss:earlier}
+\emph{Large components and four arms.} The upper bound for $\E N_R(f_n)$ and the lower bound without an explicit exponent are in \cite{FPP}. In \cite{LNC} the expected order was proved under hypotheses on closed curves of one sign, which are known for positively correlated planar fields with the symmetries of the square \cite{KST23}, but not for $f_n$. The scheme that leads from saddles with four arms to large components, with Euler's formula and few changes at the corners of one domain, comes from the work of Nazarov and Sodin \cite{NS20} on the variance. The observation that one of two colours contains an essential loop of the projective plane is due to Freedman \cite{Fre97}. In percolation it is standard to move monotonically from one configuration to another one and to look at the first pivotal point. The use in Lemma~\ref{lem:monotone}, to replace a union bound over many configurations of signs by one parameter, seems to be new.
+
+\emph{Sign changes and noise.} The proof of the lower bound in Theorem~\ref{thm:signs} is the argument of Kahn, Kalai and Linial \cite{KKL88} and Talagrand \cite{Tal94}: if all influences are small, hypercontractivity shows that the function has no low frequencies. In Gauss space Keller, Mossel and Sen \cite[Theorem~1.4]{KMS12} proved that for a set of measure $t$ in $\R^n$ some geometric influence is at least $ct(1-t)(\log n)^{1/2}/n$; our bound has the same order. For Gaussian fields hypercontractivity was used in this way by Rivera \cite{Riv21} and by Muirhead, Rivera and Vanneuville \cite{MRV23} to bound the variance of the level at which a percolation event occurs, see also Chatterjee \cite{Cha14}. Let $\ell^*$ be the level $\ell$ at which $T(f_n-\ell)$ changes its sign. Then $L_n=(2\pi)^{1/2}p(0)$, where $p$ is the density of $\ell^*$. The lower bound for the density at one point does not follow from an upper bound for the variance. Noise sensitivity of the nodal set of the Bargmann--Fock field is proved in \cite{GV20}. The upper bound in Theorem~\ref{thm:signs} and the bound (i) in Theorem~\ref{thm:crossing} are versions of the classical estimate of the total influence of a monotone function by the root of the number of variables. The slow decay of the correlations, like the root of the inverse distance, is the reason for the weaker exponents.
+
+\emph{Variance.} The method for Theorem~\ref{thm:variance} is that of \cite[Sections~8--11]{NFA}. Four-arm saddles appear in the study of component counts in \cite{BMM20,BMM22}.
+
+As far as we know, Theorems~\ref{thm:explicit}--\ref{thm:crossing} are new.
+
+\subsection{Ideas of the proofs}\label{ss:ideas}
+\emph{Four arms.} In a disc of radius $R$ the field $f_n$, in the unit $1/n$, and $F$ can be coupled with an error of the order $R^3n^{-2}$. This is exact up to constants. At this level near-critical points are rare in the disc if $R^3n^{-2}\ll R^{-2}$, that is, $n\gg R^{5/2}$. So for even $n=R^{5/2+o(1)}$ one can hope to carry over the bound $n^{-2}=R^{-5-o(1)}$ to $F$. The difficulty is that the error is larger than the probability in question, so that a rare event may be destroyed at one of the few near-critical places. The monotone lemma shows the following. Suppose that some function that is close to $F$ has a zero saddle with four arms to the distance $R$ near a given point. Then the one-parameter family $F+s\kappa$, where $\kappa$ is about $1$ at all near-critical places, contains a function with a zero saddle with four arms to the distance $\eta R$, for a value $s$ of the size of the error. The probability of this is estimated by a first moment, and the factor that comes from the length of the interval for $s$ is the same as the one that comes from the coupling.
+
+\emph{Large components.} See the beginning of Section~\ref{s:components}.
+
+\emph{Variance.} For $f=\alpha u+\delta v$ with independent copies $u,v$ of $f$ one tests the number of components against a sum over the near-critical points of $u$. The contribution of a point at distance $L$ from a zero saddle of $f$ matters only if the saddle has four arms to a distance close to $L$. All moments of the sum of the contributions from distance $L$ are controlled, of the order $(\delta L)^{1/2}$. So by H\"older's inequality four-arm saddles contribute $\pi_4(L)^{1-o(1)}(\delta L)^{1/2}$, whose square is $\delta L\,\pi_4(L)^{2-o(1)}$.
+
+\subsection{Conventions and quoted facts}\label{ss:quoted}
+$C$ and $c>0$ denote constants that may change from line to line and may depend on $\delta$, $\eps$ and other fixed parameters, but not on $n$ and $R$. Let $X$ be the sphere of radius $N=n+\frac12$ in $\R^3$ with the geodesic distance $d$, $f(x)=f_n(x/N)$ for $x\in X$, and
+\begin{equation}\label{eq:field}
+P(x,y)=\E f(x)f(y)=P_n(\cos(d(x,y)/N)),\qquad\Delta f=-\nu f,\quad\nu=1-\tfrac1{4N^2},\qquad f(-x)=(-1)^nf(x).
+\end{equation}
+Let $\cH$ be the space of the functions $h(x/N)$, $h$ a spherical harmonic of degree $n$, with the inner product for which $P$ is the reproducing kernel, and $K_x=P(x,\cdot)$. So $\ip h{K_x}=h(x)$, $\nm{K_x}=1$, and $f$ is the standard Gaussian vector of $\cH$. The Cameron--Martin space of $F$ is defined in the same way with $J_0(|x-y|)$. Let $d^*(x,y)=\min\{d(x,y),d(x,-y)\}$; in the plane $d^*(x,y)=|x-y|$. Derivatives at $x$ and $C^k$ norms are taken in normal coordinates about $x$. The \emph{reduced $2$-jet} of $g$ at $x$ is $(g,\nabla g,\frac12(\partial_{11}-\partial_{22})g,\partial_{12}g)(x)\in\R^5$. Two sectors at a zero saddle $x$ are joined in a set $S$ if there is a path in $\{g>0\}\cap S$ or in $\{g<0\}\cap S$ from one to the other that starts and ends arbitrarily close to $x$. If $g\in\cH$ has a critical zero at $x$, then its Hessian at $x$ has trace $0$. We use the following facts.
+\begin{itemize}
+\item[(Q1)] \emph{Decay and local limit} \cite[Lemma~2.1]{FPP}. $|\partial_x^\alpha\partial_y^\beta P(x,y)|\le C_{\alpha\beta}(1+d^*(x,y))^{-1/2}$, and in normal coordinates $P(x,y)\to J_0(|x-y|)$ with all derivatives, uniformly on compact sets, for $n\to\infty$. For at most three points with mutual distances $d^*\ge\delta_0$ the covariance matrix of the reduced $2$-jets is at least $c(\delta_0)\,\mathrm{Id}$ if $n\ge n_0(\delta_0)$ \cite[Lemma~2.2]{FPP}; for two points at a small distance see \cite[Lemma~2.3]{FPP}.
+\item[(Q2)] \emph{Bulinskaya's lemma} \cite[Lemma~11.2.10]{AT07}. A random $C^1$ map from a compact subset of a $k$-dimensional manifold to $\R^{k+1}$ whose values have uniformly bounded densities near $0$ has almost surely no zero.
+\item[(Q3)] \emph{Kac--Rice formula with marks} \cite[Theorems~6.2 and~6.4]{AW09}, in the form of \cite[Section~1.5, (Q3)]{FPP}: for a Gaussian $C^2$ field $\Psi:U\to\R^k$ on a $k$-dimensional manifold with non-degenerate values, almost surely all zeros $t$ are non-degenerate \cite[Lemma~1.6]{FPP}, and the mean of the sum of a mark $\Phi(t)\ge0$ over the zeros is $\int_U\E[|\det\Psi'(t)|\Phi(t)\mid\Psi(t)=0]\,p_{\Psi(t)}(0)\,dt$.
+\item[(Q4)] A centred Gaussian field with continuous paths on a compact set has a supremum with Gaussian tails (Borell's inequality, \cite[Theorem~2.1.1]{AT07}). In particular $\P\{\sup_B|\partial^\alpha f|>s\}\le C_\alpha e^{-c_\alpha s^2}$ for every disc $B$ of radius $1$.
+\item[(Q5)] \emph{Cameron--Martin formula.} The law of $f+h$, $h\in\cH$, has the density $\exp(\ip fh-\frac12\nm h^2)$ with respect to the law of $f$.
+\item[(Q6)] Two closed curves on the projective plane that are not contractible intersect.
+\end{itemize}
+
+\section{Even degree: the number of sign changes tends to infinity}\label{s:signs}
+In this section $n\ge4$ is even. Recall that $T(g)\in\{1,-1\}$ is defined for all $C^2$ functions $g$ on the projective plane $X/{\pm}$ without critical zeros: $T(g)$ is the sign of the one of the two sets $\{g>0\}$, $\{g<0\}$ that contains a non-contractible loop, and $T(-g)=-T(g)$ \cite[Section~3.1]{FPP}. If $g\le\tilde g$, then $\{g>0\}\subset\{\tilde g>0\}$, so $T(g)\le T(\tilde g)$. Let $f'$ be an independent copy of $f$ and $f_t=\cos t\,f+\sin t\,f'$. By \cite[Lemmas~3.1 and~3.2]{FPP} $T(f_t)$ changes only at times at which $f_t$ has exactly one pair $\pm x$ of critical zeros, and then $A_r(x)$ holds for every $r>0$. Here we prove the lower bound in Theorem~\ref{thm:signs}, $L_n\ge c(\log n)^{1/2}$, where $L_n$ is the mean number of sign changes of $T(f_t)$ for $0\le t\le\pi$. The upper bound is proved in Section~\ref{ss:upper}.
+
+\emph{The idea} is that of Kahn, Kalai and Linial \cite{KKL88} and Talagrand \cite{Tal94}, with the density of the saddles at which $T$ changes in place of the influences. This density is the same at all points of $X$. If it is as small as $n^{-2+o(1)}$, then by hypercontractivity the low Hermite--Wiener chaoses of $T(f)$ are small. So $T(f_s)$ is almost independent of $T(f)$ already for a small $s$, and $T$ has to change often. The influences are combined with the covariance of $f$, which decays slowly. This costs a factor $n$, but the influences are smaller than that.
+
+\subsection{The gradient of a smoothed sign}\label{ss:gradient}
+Let $\cH=\cH_n$, with the scalar product for which $f$ is the standard Gaussian vector of $\cH$, and $K_x=P(x,\cdot)$; so $\ip v{K_x}=v(x)$ for $v\in\cH$. We say that a zero saddle $x$ of $g\in\cH$ is \emph{pivotal}, and write $g\in\mathrm{Piv}_x$, if $\pm x$ are the only critical zeros of $g$ and $T(g+\eta K_x)\ne T(g-\eta K_x)$ for small $\eta>0$. As $K_x\ge\frac12$ near $\pm x$, by monotonicity, up to a small isotopy, $T(g+\eta K_x)=1$ and $T(g-\eta K_x)=-1$. For $0<t<\frac\pi2$, $x\in X$ and $h\in\cH$ let $g$ be an independent copy of $f$, $h_t=\cos t\,h+\sin t\,g$, and
+\[
+P_tG(h)=\E_gG(h_t),\qquad q_t(x;h)=p_{t,x,h}\,\E_g\bigl[|\det\nabla^2h_t(x)|\,\one\{h_t\in\mathrm{Piv}_x\}\bigm|h_t(x)=0,\nabla h_t(x)=0\bigr]\ge0,
+\]
+where $p_{t,x,h}$ is the density of $(h_t(x),\nabla h_t(x))$ at $0$ for fixed $h$.
+
+\begin{lemma}\label{lem:gradient}
+For almost every $h\in\cH$ we have $\displaystyle\nabla P_tT(h)=\cos t\int_Xq_t(x;h)\,K_x\,dx$.
+\end{lemma}
+
+\begin{proof}
+Let $v\in\cH$ and $D(u)=\E_gT(h_t+uv)$, $u\in\R$. By the Cameron--Martin formula $D$ is smooth. By (Q2), (Q3) and the non-degeneracy of the values and gradients at two points $x$, $y\ne\pm x$ \cite[(3.2)]{FPP}, for almost every $g$ the function $h_t+uv$ has for $u$ in a bounded interval critical zeros only at finitely many $u$, at each of them one pair $\pm x$ of non-degenerate saddles, and $v(x)\ne0$ there: at a zero of $(u,x)\mapsto(h_t+uv,\nabla(h_t+uv))(x)$ the determinant of the derivative is $v(x)\det\nabla^2(h_t+uv)(x)$. When $u$ increases through such a value, $T$ jumps by $2\sgn v(x)$ if $x$ is pivotal, and it does not jump otherwise. Each pair $\pm x$ gives two zeros of this map. So by (Q3)
+\[
+D(u_1)-D(0)=\int_0^{u_1}\!\!\int_Xv(x)\,q_t\Bigl(x;h+\frac{uv}{\cos t}\Bigr)dx\,du .
+\]
+Hence $D'(u)=\int_Xv(x)q_t(x;h+uv/\cos t)\,dx$ for almost every $u$. By Fubini's theorem on the lines $h+\R v$ this holds at $u=0$ for almost every $h$. As $D'(0)=(\cos t)^{-1}\ip{\nabla P_tT(h)}v$, we get the claim for all $v$ from a basis of $\cH$.
+\end{proof}
+
+By the addition theorem the operator $u\mapsto\int_XP(\cdot,y)u(y)\,dy$ on $L^2(X)$ is $\frac{4\pi N^2}{2n+1}=2\pi N$ times the orthogonal projection onto the space of spherical harmonics of degree $n$. So $\nm{\int u(x)K_x\,dx}_\cH^2=\iint u(x)P(x,y)u(y)\,dx\,dy\le2\pi N\nm u_{L^2(X)}^2$, and with the invariance under rotations
+\begin{equation}\label{eq:gradbound}
+\E\nm{\nabla P_tT(f)}^2\le2\pi N\int_X\E\,q_t(x;f)^2\,dx=8\pi^2N^3\,\E\,q_t(o;f)^2 .
+\end{equation}
+
+\subsection{Hypercontractivity}\label{ss:hyper}
+Let $\vr_n=\E\,q_t(o;f)=p_0\,\E[|\det\nabla^2f(o)|\one\{f\in\mathrm{Piv}_o\}\mid f(o)=0,\nabla f(o)=0]$, where $p_0$ is the density of $(f(o),\nabla f(o))$ at $0$. This number does not depend on $t$. By the Kac--Rice formula on the path $f_t$, $0\le t\le\pi$, and since each sign change belongs to two points $\pm x$,
+\begin{equation}\label{eq:LnRho}
+2L_n=\pi\cdot4\pi N^2\cdot\Bigl(\frac2\pi\Bigr)^{1/2}\vr_n,\qquad\text{that is,}\qquad\vr_n=(2\pi)^{-3/2}N^{-2}L_n .
+\end{equation}
+
+\begin{lemma}\label{lem:hyper}
+If $L_n\le n^{1/8}$ and $\cos^2t=\frac1{20}$, then $\E\nm{\nabla P_tT(f)}^2\le Cn^{-1/4}$.
+\end{lemma}
+
+\begin{proof}
+Write $\cos t=\cos a\cos b$ with $\cos^2a=\frac1{10}$ and $\cos^2b=\frac12$. The law of $h_t$ is the mean of the law of $h'_b$ over $h'=\cos a\,h+\sin a\,g_1$. So $q_t(o;\cdot)=P_aq_b(o;\cdot)$. By Nelson's theorem \cite[Theorem~5.8]{Jan97} $\nm{P_aG}_2\le\nm G_p$ for $p=1+\cos^2a=1.1$; norms are taken in $L^p$ of the law of $f$.
+
+\emph{The fourth moment.} Given $h$, the density of $(h_b(o),\nabla h_b(o))$ is at most $C$, because $\sin^2b=\frac12$. If $h_b(o)=0$ and $\nabla h_b(o)=0$, then the Hessian of $h_b$ at $o$ has trace $0$, and $|\det\nabla^2h_b(o)|$ is at most the square of the norm of its trace-free part, which is independent of the value and the gradient. So $q_b(o;h)\le C(1+|\nabla^2h(o)|^2)$ and $\nm{q_b(o;\cdot)}_4\le C$.
+
+\emph{Interpolation.} Let $\frac1p=\frac\theta1+\frac{1-\theta}4$, so $\theta=\frac13(\frac4p-1)=\frac{29}{33}$. By H\"older's inequality and \eqref{eq:LnRho}
+\[
+\nm{q_t(o;\cdot)}_2\le\nm{q_b(o;\cdot)}_p\le\nm{q_b(o;\cdot)}_1^\theta\,\nm{q_b(o;\cdot)}_4^{1-\theta}\le C\bigl(N^{-2}L_n\bigr)^{29/33}.
+\]
+With \eqref{eq:gradbound} $\E\nm{\nabla P_tT(f)}^2\le CN^{3-116/33}L_n^{58/33}\le CN^{-17/33+58/264}\le Cn^{-1/4}$.
+\end{proof}
+
+\subsection{Proof of the lower bound}\label{ss:lowersigns}
+Let $T(f)=\sum_{k\ge0}T_k$ be the expansion into Wiener chaoses and $W_k=\nm{T_k}_2^2$. As $T(-f)=-T(f)$, $W_0=0$, and $\sum_kW_k=1$. We have
+\[
+\E\,T(f_0)T(f_s)=\sum_{k\ge1}W_k\cos^ks,\qquad\E\nm{\nabla P_tT(f)}^2=\sum_{k\ge1}kW_k\cos^{2k}t .
+\]
+If $L_n>n^{1/8}$, there is nothing to prove. Let $L_n\le n^{1/8}$. By Lemma~\ref{lem:hyper} $W_k\le C\,20^k\,n^{-1/4}$ for all $k\ge1$. Let $m=\lfloor\log n/(8\log20)\rfloor$. Then $\sum_{k\le m}W_k\le C\,20^mn^{-1/4}\le Cn^{-1/8}\le\frac12$ for $n\ge n_0$. So for $s=m^{-1/2}$, since $\cos^ks\le\cos^ms\le e^{-ms^2/2}=e^{-1/2}$ for $k>m$,
+\[
+\P\{T(f_0)\ne T(f_s)\}=\tfrac12\sum_{k\ge1}W_k(1-\cos^ks)\ge\tfrac14\bigl(1-e^{-1/2}\bigr)>0.09 .
+\]
+The law of the path $(f_t)$ is invariant under shifts of $t$. So the mean number of sign changes in $[0,s]$ is $sL_n/\pi$, and $\P\{T(f_0)\ne T(f_s)\}\le sL_n/\pi$. Hence $L_n\ge0.09\,\pi\,m^{1/2}\ge c(\log n)^{1/2}$ for $n\ge n_0$. For $n<n_0$ we have $L_n\ge1$, because $f_\pi=-f_0$. \qed
+
+\begin{remark}\label{rem:noise}
+(a) The proof shows that $T(f)$ is sensitive to noise: if $L_n\le n^{1/8}$, all its chaoses of degree at most $c\log n$ are small. (b) The logarithm is the limit of this method. A power of $n$ would follow if, given $h$ and for noise of size $n^{-c}$, every zero saddle were pivotal with a conditional probability of at most $n^{-1-c}$. For the random plane wave no such conditional bound for the four-arm event is known.
+\end{remark}
+
+\section{A test field made of near-critical points}\label{s:testfield}
+In this section we construct a random element $V$ of $\cH$ with three properties: $V$ depends only on a field $f^1$ that is close to $f$; the mean of $\nm V^2$ is small; and $V(x)$ is bounded from below at a zero saddle $x$ of $f$, whatever other information on the saddle is given. The field is a sum of the kernels $K_y$ over the points $y$ at which $f^1$ is almost critical and almost $0$. It is used in Section~\ref{s:levelone} for two monotone functionals, the sign $T$ and the number of crossings of an annulus.
+
+\subsection{A decoupling inequality}\label{ss:decoupling}
+Let $\nm\cdot_{\mathrm{HS}}$ be the Hilbert--Schmidt norm.
+
+\begin{lemma}\label{lem:decoupling}
+Let $W=(W_0,\dots,W_L)$ be a centred Gaussian vector such that each $W_j$ is a standard Gaussian vector in $\R^{m_j}$, let $W_0=(\zeta_0,\zeta_1)$ and $C_{ij}=\E W_iW_j^{T}$. Let $B\subset\{1,\dots,L\}$, $T_j\ge1$ for $j\in B$, and $T_j=1$ for the other $j$. For $1<p<2$ there are $\delta_p>0$ and $C_p$, which depend only on $p$ and on the dimension of $\zeta_0$, with the following property. If $\sum_{i\ne j}T_i^2T_j^2\nm{C_{ij}}_{\mathrm{HS}}^2\le\delta_p^2$, then
+\[
+\Bigl|\E\Bigl[G(\zeta_1)\prod_{j\ge1}\phi_j(W_j)\Bigm|\zeta_0=0\Bigr]\Bigr|\le C_p\,\nm G_p\prod_{j\ge1}\nm{\phi_j}_p\prod_{j\in B}T_j^{-2}
+\]
+for all $G\in L^p$ and bounded $\phi_j$ such that for $j\in B$ the function $\phi_j$ is even and $\E\phi_j(W_j)=0$. The norms belong to the laws of $\zeta_1$ and $W_j$.
+\end{lemma}
+
+\begin{proof}
+For $t\in\C^B$ with $|t_j|\le T_j$ put $t_j=1$ for $j\notin B$, and let $\Lambda(t)=I+E(t)$, $E(t)_{ij}=t_it_jC_{ij}$ for $i\ne j$, $E(t)_{ii}=0$. Then $\nm{E(t)}_{\mathrm{HS}}\le\delta_p\le\frac12$. For $t\in[-1,1]^B$ the matrix $\Lambda(t)$ is the covariance matrix of $(t_jW_j+(1-t_j^2)^{1/2}W_j')_j$ with independent copies $W_j'$ of $W_j$. Let $p_t$ be the Gaussian density with the matrix $\Lambda(t)$, defined for complex $t$ by the same formula, where the root of the determinant is continued from $t=0$; let $p_I$ be the standard density, and
+\[
+\Phi(t)=(2\pi)^{\frac12\dim\zeta_0}\int G(\zeta_1)\prod_j\phi_j(w_j)\,p_t(0,\zeta_1,w_1,\dots,w_L)\,d\zeta_1\,dw .
+\]
+So $\Phi(1,\dots,1)$ is the conditional mean in the lemma. Let $A$ be the real part of $\Lambda(t)^{-1}-I$ and $A'$ its compression to $w'=(\zeta_1,w_1,\dots,w_L)$. On $\{\zeta_0=0\}$ we have $|p_t/p_I|=|\det\Lambda(t)|^{-1/2}e^{-\frac12\ip{A'w'}{w'}}$. As $E(t)$ has trace $0$ and $\Lambda^{-1}-I=-E+E^2\Lambda^{-1}$, we get $\nm A_{\mathrm{HS}}\le2\delta_p$, $|\operatorname{tr}A|\le2\delta_p^2$, $|\operatorname{tr}A'|\le2\delta_p^2+2\delta_p\dim\zeta_0$ and $|\log|\det\Lambda(t)||\le\delta_p^2$. Let $\frac1p+\frac1{p'}=1$. If $p'\delta_p$ is small, the $L^{p'}$ norm of $p_t/p_I$ for the standard Gaussian law of $w'$ is $|\det\Lambda|^{-1/2}\det(I+p'A')^{-1/(2p')}\le C_p$. By H\"older's inequality $|\Phi(t)|\le C_p\Pi$ with $\Pi=\nm G_p\prod\nm{\phi_j}_p$, on the whole polydisc $\{|t_j|\le T_j\}$, and $\Phi$ is analytic there. It is even in each $t_j$, $j\in B$, because $t_j\to-t_j$ corresponds to $w_j\to-w_j$. If $t_j=0$, then $w_j$ is independent of the other variables, and $\Phi(t)=0$. So $\Phi(t)\prod_{j\in B}t_j^{-2}$ is analytic, and by the maximum principle it is at most $C_p\Pi\prod_{j\in B}T_j^{-2}$ in modulus. Take $t=(1,\dots,1)$.
+\end{proof}
+
+\subsection{Blocks}\label{ss:blocks}
+For $y\in X$ let $\Pi_{y,k}$ be the orthogonal projection of $\cH$ onto the functions of angular order at most $k$ about $y$. By \cite[Lemma~2.2]{LNC}, in the units of $X$,
+\begin{equation}\label{eq:blockmass}
+\nm{\Pi_{y,k}h}^2\le\frac8{\pi\rho}\int_{B(y,\rho)}h^2,\qquad\rho=20(k+1)\le N,\quad h\in\cH ,
+\end{equation}
+and for $k\ge60$ the variance of $f-\Pi_{y,k}f$ at the points of $B(y,4)$ is at most $e^{-2k}$. Let $d^*(y,y')\ge2(\rho+\rho')$ with $\rho'=20(k'+1)\le N$. Then
+\begin{equation}\label{eq:blockcov}
+\nm{\Pi_{y,k}\Pi_{y',k'}}^2_{\mathrm{HS}}\le\frac{C(k+1)(k'+1)}{d^*(y,y')} .
+\end{equation}
+Indeed, let $(e_l)$ be an orthonormal basis of the range of $\Pi_{y',k'}$. By \eqref{eq:blockmass} the left side is at most $\frac C\rho\int_{B(y,\rho)}\sum_le_l(z)^2dz$, and $\sum_le_l(z)^2=\nm{\Pi_{y',k'}K_z}^2\le\frac C{\rho'}\int_{B(y',\rho')}P(z,z')^2dz'\le\frac{C\rho'}{d^*(y,y')}$, because $P(z,z')^2\le C/d^*(z,z')$.
+
+\subsection{The field}\label{ss:field}
+Let $0<\eps_0<1$. All statements below hold for $M\ge M_0(\eps_0)$ and all $N\ge10M$. Let
+\begin{equation}\label{eq:testparam}
+k=\lceil2/\eps_0\rceil,\quad\eps_1=\frac{\eps_0}{16k},\quad\eps_2=\frac{\eps_0}{32k},\quad\eta=M^{-1-\eps_0},\quad\tau=\frac\eta{\log M},\quad r=M^{\eps_1},\quad k_0=\lceil100\log M\rceil .
+\end{equation}
+Let $f^1,f^2$ be independent copies of $f$. We put
+\begin{equation}\label{eq:ftau}
+f=\cos\tau\,f^1+\sin\tau\,f^2,\qquad f^3=\sin\tau\,f^1-\cos\tau\,f^2 .
+\end{equation}
+Then $f$ and $f^3$ are again independent copies, and $f^1=\cos\tau\,f+\sin\tau\,f^3$. Let $D=B(p,M)\subset X$, and let $D$ be divided into at most $CM^2$ Borel cells $Q$ of diameter at most $\frac12$, each with a centre $o_Q\in Q$. For $y\in Q$ let
+\[
+\xi(y)=1\ \text{ if there is }y'\in B(y,\tfrac14)\text{ with }|g_Q(y')|\le\eta,\ |\nabla g_Q(y')|\le\eta,\qquad g_Q:=\Pi_{o_Q,k_0}f^1 ,
+\]
+and $\xi(y)=0$ otherwise. For $y\in Q$ this is an even function of the vector $Z_Q$ of the coordinates of $\Pi_{o_Q,k_0}f^1$. Let $\bar\xi=\xi-\E\xi$ and
+\begin{equation}\label{eq:V}
+V=V(f^1)=\int_D\bar\xi(y)\,K_y\,dy\in\cH,\qquad V(x)=\int_D\bar\xi(y)P(x,y)\,dy .
+\end{equation}
+For $x\in X$ let $\P_x$ and $\E_x$ be the probability and the mean given $f(x)=0$, $\nabla f(x)=0$, and let $J_x=|\det\nabla^2f(x)|$. (There is no weight in $\P_x$; the weight $J_x$ is always written.)
+
+\begin{proposition}\label{prop:testfield}
+Let $D^-=B(p,M-1)$ and $D^+=B(p,M+2)$.
+\begin{itemize}
+\item[(a)] $\E\nm V^2\le M^{1-3\eps_0/4}$.
+\item[(b)] For every $x\in X$ there is a random variable $\om_x\ge0$ with $\E_x[\om_xJ_x]\le CM^{-1/2}$ and $|V(x)|\le M^{-\eps_2}+\om_x$ if $x\notin D^+\cup-D^+$.
+\item[(c)] If $x\in D^+$, then $V(x)\ge-M^{-\eps_2}-\om_x$, and if $x\in D^-$, then even $V(x)\ge\frac1{20}-\om_x$. For even $n$ the same holds for $-x$ in place of $x$.
+\end{itemize}
+\end{proposition}
+
+In the application the saddle $x$ of $f$ has a further property, for example that it is pivotal. This property may be very unlikely and is not independent of $f^1$. It is important that (c) is a lower bound for almost all configurations, with an error $\om_x$ whose mean is small in absolute terms.
+
+\subsection{Probabilities}\label{ss:testprob}
+Let $E_Q$ be the event that $\xi$ does not vanish on $Q$, and $p_E=C_1\eta\log^2M$ with a large constant $C_1$.
+
+\begin{lemma}\label{lem:EQ}
+\textup{(i)} $\P(E_Q)\le p_E$. \textup{(ii)} $\P_x(E_Q)\le p_E$ if $d^*(x,o_Q)\ge\frac32$. \textup{(iii)} With $\P_x$-probability at least $1-M^{-10}$ we have $\xi(y)=1$ for all $y\in D$ with $d(x,y)\le\frac14$, and for even $n$ also for all $y\in D$ with $d(-x,y)\le\frac14$.
+\end{lemma}
+
+\begin{proof}
+Let $u=f^1-g_Q$. By Section~\ref{ss:blocks} the variances of $u$ on $B(o_Q,4)$ are at most $M^{-200}$, and by elliptic estimates the same holds, up to a constant, for its derivatives of order at most $2$ on $B(o_Q,3)$. The condition $f(x)=0$, $\nabla f(x)=0$ does not increase variances. At a point $y'$ the covariance matrix of $(f^1,\nabla f^1)(y')$ is $\operatorname{diag}(1,\frac\nu2,\frac\nu2)$, and under $\P_x$ with $d^*(x,y')\ge\frac12$ it is at least $c\,\mathrm{Id}$, by \cite[Lemma~2.2]{FPP} for $f$ and since $f^1=\cos\tau\,f+\sin\tau\,f^3$. So $(g_Q,\nabla g_Q)(y')$ has a density of at most $C$ in both cases. Outside an event of probability $M^{-20}$ the derivatives of $g_Q$ of order at most $2$ are at most $\log M$ on $B(o_Q,2)$. Then $E_Q$ implies $|g_Q|,|\nabla g_Q|\le2\eta$ at a point of a net of mesh $\eta/(2\log M)$ in the $\frac14$-neighbourhood of $Q$. The net has at most $C(\eta^{-1}\log M)^2$ points, and each of them has probability at most $C\eta^3$. This proves (i) and (ii). (iii) Under $\P_x$ we have $f^1(x)=\sin\tau\,f^3(x)$ and $\nabla f^1(x)=\sin\tau\,\nabla f^3(x)$, and $f^3$ is independent of $f$. So $|f^1(x)|+|\nabla f^1(x)|\le\frac\eta2$ outside an event of probability $M^{-20}$, and $|g_Q|,|\nabla g_Q|\le\eta$ at $x$ for the boundedly many cells $Q$ near $x$. For even $n$ use $f^1(-x)=f^1(x)$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:testfield}}\label{ss:testproof}
+\emph{Part (a).} We have $\E\nm V^2=\sum_{Q,Q'}\int_Q\int_{Q'}\E[\bar\xi(y)\bar\xi(y')]P(y,y')\,dy\,dy'$. The pairs with $d(o_Q,o_{Q'})\le r$ contribute at most $CM^2r^2p_E$, because $\E|\bar\xi(y)|\le2p_E$. Let $d=d(o_Q,o_{Q'})>r$. We use Lemma~\ref{lem:decoupling} without $W_0$, with $W_1=Z_Q$, $W_2=Z_{Q'}$, $B=\{1,2\}$, $p=\frac54$ and $T_1^2=T_2^2=c\,d^{1/2}(k_0+1)^{-2}$ with a small constant $c$; this is at least $1$ for large $M$. By \eqref{eq:blockcov} the hypothesis holds. So $|\E\bar\xi(y)\bar\xi(y')|\le C(k_0+1)^4d^{-1}p_E^{2/p}$. As $|P(y,y')|\le Cd^{-1/2}$, these pairs contribute at most
+\[
+C(k_0+1)^4p_E^{2/p}\sum_{Q,Q'}d(o_Q,o_{Q'})^{-3/2}\le C(k_0+1)^4p_E^{2/p}M^{5/2}\le CM^2p_E ,
+\]
+since $p_E^{2/p-1}=p_E^{3/5}\le M^{-1/2}(k_0+1)^{-4}$. Hence $\E\nm V^2\le CM^2r^2p_E\le M^{1-3\eps_0/4}$.
+
+\emph{Parts (b) and (c).} Fix $x$, and let
+\[
+Y=\sum_{Q:\,d^*(x,o_Q)>r}\zeta_Q,\qquad\zeta_Q=\int_Q\bar\xi(y)P(x,y)\,dy .
+\]
+Let $\mathrm{bad}$ be the event that the statement in Lemma~\ref{lem:EQ}(iii) fails or that $E_Q$ occurs for some $Q$ with $\frac32\le d^*(x,o_Q)\le r$. By Lemma~\ref{lem:EQ} $\P_x(\mathrm{bad})\le Cr^2p_E+M^{-10}$. If $\mathrm{bad}$ does not occur, the cells with $\frac32\le d^*(x,o_Q)\le r$ contribute $-\int\E\xi(y)\,P(x,y)\,dy$ to $V(x)$, which is at most $Cr^2p_E\le\frac14M^{-\eps_2}$ in modulus. The cells with $d^*(x,o_Q)<\frac32$ occur only if $x\in D^+\cup-D^+$. For large $n$ we have $P(x,y)\ge0$ if $d(x,y)\le2$ and $P(x,y)\ge\frac12$ if $d(x,y)\le1$, because $J_0>0$ on $[0,2.4]$ and $J_0(1)>0.7$. So if $x\in D^+$, they contribute at least $-Cp_E$, and if $x\in D^-$ and $\mathrm{bad}$ does not occur, at least $\frac12|B(x,\frac14)|-Cp_E\ge0.09$. For even $n$ the same holds for $-x$. In all cases $|V(x)|\le CM^2$ trivially, and the part of $V(x)$ from the cells with $d^*(x,o_Q)\le r$ is at most $Cr^2$. So (b) and (c) hold with
+\[
+\om_x=C\,r^2\one_{\mathrm{bad}}+|Y|\,\one\{|Y|>\tfrac12M^{-\eps_2}\},
+\]
+as $0.09-M^{-\eps_2}\ge\frac1{20}$. By the Cauchy--Schwarz inequality $\E_x[r^2\one_{\mathrm{bad}}J_x]\le Cr^2(r^2p_E+M^{-10})^{1/2}\le CM^{-1/2}$. For the second term we show
+\begin{equation}\label{eq:highmoment}
+\E_x\bigl[Y^{2k}J_x\bigr]\le M^{-1/2-\eps_0/8} .
+\end{equation}
+Then $\E_x[|Y|\one\{|Y|>\frac12M^{-\eps_2}\}J_x]\le(2M^{\eps_2})^{2k-1}M^{-1/2-\eps_0/8}\le CM^{-1/2}$, because $2k\eps_2=\frac{\eps_0}{16}$.
+
+\emph{Proof of \eqref{eq:highmoment}.} Colour the cells $Q$ with $d^*(x,o_Q)>r$ with $A\le Cr^2$ colours such that two cells of the same colour have $d(o_Q,o_{Q'})\ge r$. Then $Y=\sum_{a\le A}Y_a$ and $\E_x[Y^{2k}J_x]\le A^{2k}\max_a\E_x[Y_a^{2k}J_x]$, with $A^{2k}\le Cr^{4k}=CM^{\eps_0/4}$. Fix a colour. The mean $\E_x[Y_a^{2k}J_x]$ is at most $C_k$ times the sum of
+\begin{equation}\label{eq:tuple}
+\Bigl|\E_x\Bigl[J_x\prod_{j=1}^L\zeta_{Q_j}^{m_j}\Bigr]\Bigr|
+\end{equation}
+over $L\le2k$, $m_1+\dots+m_L=2k$ and different cells $Q_1,\dots,Q_L$ of this colour. We use Lemma~\ref{lem:decoupling} with $p=1+\frac{\eps_0}4$. Let $W_0=(\zeta_0,\zeta_1)$ be the coordinates of $\Pi_{x,2}f$, where $\zeta_0$ belongs to the angular orders $0$ and $1$. The condition is $\zeta_0=0$, and then $J_x$ is a constant times $|\zeta_1|^2$. Let $W_j=Z_{Q_j}$ and $B=\{j:m_j=1\}$. For $j\in B$ the function $\zeta_{Q_j}$ is an even function of $Z_{Q_j}$ with mean $0$. Put $o_0=x$, $o_j=o_{Q_j}$ and
+\[
+d_j=\min\{d^*(o_i,o_j):0\le i\le L,\ i\ne j\}\ge r,\qquad T_j^2=c\,d_j^{1/2}(k_0+1)^{-2}\quad(j\in B)
+\]
+with a small $c=c(p,k)>0$. By \eqref{eq:blockcov} $T_i^2T_j^2\nm{C_{ij}}^2_{\mathrm{HS}}$ is at most $Cc^2(k_0+1)^{-2}$ for $i,j\in B$, since $d_i,d_j\le d^*(o_i,o_j)$; it is at most $Cc\,r^{-1/2}$ if one of $i,j$ is in $B$, and at most $C(k_0+1)^2r^{-1}$ otherwise. (The covariances of $W_0$, which belongs to $f$, with the other blocks are $\cos\tau$ times those for $f^1$.) So the hypothesis of the lemma holds for large $M$.
+
+Let $a_Q=d^*(x,o_Q)^{-1/2}$. We have $|\zeta_Q|\le Ca_Q(\one_{E_Q}+p_E)$, so $\nm{\zeta_Q^m}_p\le(Ca_Q)^mp_E^{1/p}$. By Lemma~\ref{lem:decoupling} the number \eqref{eq:tuple} is at most
+\begin{equation}\label{eq:tuplebound}
+C_k(k_0+1)^{4k}\prod_{j\in B}\bigl[a_{Q_j}d_j^{-1/2}p_E^{1/p}\bigr]\prod_{j\notin B}\bigl[a_{Q_j}^{m_j}p_E^{1/p}\bigr].
+\end{equation}
+Now we sum over the cells. We have $\sum_Qa_Q^2\le CM$, $\sum_Qa_Q^3\le CM^{1/2}$ and $\sum_Qa_Q^m\le C\log M$ for $m\ge4$. We claim that for fixed cells $Q_j$, $j\notin B$,
+\begin{equation}\label{eq:sumB}
+\sum_{(Q_j)_{j\in B}}\ \prod_{j\in B}a_{Q_j}d_j^{-1/2}\le C_kM^{\#B}.
+\end{equation}
+For $j\in B$ let $i(j)\in\{0,\dots,L\}\setminus\{j\}$ be the index of the nearest point, $d_j=d^*(o_{i(j)},o_j)$, the smallest index if there are several. It is enough to sum over the configurations with a fixed map $j\mapsto i(j)$. Suppose first that some $j\in B$ is not in $i(B)$. Then we sum over $Q_j$ first: $\sum_Qa_Qd^*(o_Q,z)^{-1/2}\le\frac12\sum_Q(a_Q^2+d^*(o_Q,z)^{-1})\le CM$ for every $z\in X$, where $d^*(o_Q,z)\ge r$. We remove $j$ from $B$ and repeat this. What remains is a set on which $i$ is a permutation. Along a cycle of $i$ the distances do not increase, so they are all equal. In a cycle of length at least $3$ the points $i(j)$ and $i^{-1}(j)$ have the same distance from $j$, so $i(j)<i^{-1}(j)$ for all $j$ of the cycle, by the choice of the smallest index; this is impossible, because it would mean that the index decreases with every second step along the cycle. So there are only cycles of length $2$, and each of them gives at most
+\[
+\sum_{Q}a_Q\sum_{Q'}a_{Q'}d^*(o_Q,o_{Q'})^{-1}\le C\sum_Qa_Q\,M^{1/2}\le CM^2 .
+\]
+This proves \eqref{eq:sumB}. So the sum of \eqref{eq:tuple} over all tuples is at most
+\[
+C_k(\log M)^{C_k}\max_{L,(m_j)}\prod_{j=1}^L\bigl(p_E^{1/p}\sigma_{m_j}\bigr),\qquad\sigma_1=\sigma_2=M,\quad\sigma_3=M^{1/2},\quad\sigma_m=1\ (m\ge4).
+\]
+As $(1+\eps_0)/p>1+\frac{\eps_0}2$, we have $p_E^{1/p}\le M^{-1-\eps_0/2}$ for large $M$. So all factors are less than $1$. If some $m_j\ge3$, the product is at most $M^{-1/2-\eps_0/2}$. Otherwise $L\ge k$, and it is at most $M^{-k\eps_0/2}\le M^{-1}$. With the factor $A^{2k}\le CM^{\eps_0/4}$ we get \eqref{eq:highmoment} for large $M$. This completes the proof of Proposition~\ref{prop:testfield}. \qed
+
+\section{Two monotone functionals}\label{s:levelone}
+
+\subsection{Upper bound for the number of sign changes}\label{ss:upper}
+Let $n\ge4$ be even. We prove $L_n\le C_\eps n^{3/2+\eps}$ in Theorem~\ref{thm:signs}. Let $f,f^1,f^2$ be as in \eqref{eq:ftau}, and let $V=V(f^1)\in\cH$ be a bounded Borel function of $f^1$. We claim that
+\begin{equation}\label{eq:levelone}
+\sin\tau\;p_0\int_X\E_x\bigl[V(x)\,\one\{f\in\mathrm{Piv}_x\}\,J_x\bigr]\,dx=\E\bigl[T(f)\ip{f^2}{V}\bigr]\le(\E\nm V^2)^{1/2}.
+\end{equation}
+For fixed $f^1$ the Cameron--Martin formula shows that $\E[T(f)\ip{f^2}V\mid f^1]$ is the derivative at $u=0$ of $D(u)=\E[T(f+u\sin\tau\,V)\mid f^1]$. As in the proof of Lemma~\ref{lem:gradient}, $D'(u)$ is $\sin\tau$ times the integral over $x$ of the conditional density of the pivotal saddles of $f+u\sin\tau\,V$, weighted with $V(x)$ and with the determinant. By the Cameron--Martin formula this is continuous in $u$, so it holds at $u=0$. Take the mean over $f^1$. This is the identity in \eqref{eq:levelone}. The inequality holds because $|T|=1$ and $\E[\ip{f^2}V^2\mid f^1]=\nm V^2$.
+
+Let $0<\eps_0<1$, $M=\frac N{10}$ and $D=B(p,M)$ with any $p\in X$, and let $V$ be the field of Section~\ref{s:testfield}. Let $\Pi=\E_x[\one\{f\in\mathrm{Piv}_x\}J_x]$; this number does not depend on $x$. By Proposition~\ref{prop:testfield} the left side of \eqref{eq:levelone} is at least
+\[
+c\,\tau\Bigl(\tfrac1{20}\,|D^-|\,\Pi-|X|\,M^{-\eps_2}\,\Pi-|X|\,CM^{-1/2}\Bigr)\ge c\,\tau M^2\bigl(\Pi-CM^{-1/2}\bigr)
+\]
+for large $n$, because $|X|\le CM^2$. The right side is at most $M^{1/2-3\eps_0/8}$, and $\tau=M^{-1-\eps_0}/\log M$. So $\Pi\le CM^{-1/2}+CM^{-1/2+\eps_0}\le CM^{-1/2+\eps_0}$. By \eqref{eq:LnRho}, where $\vr_n=p_0\Pi$, we get $L_n\le CN^2\Pi\le C\,n^{3/2+\eps_0}$ for large $n$, and for bounded $n$ the statement is trivial. \qed
+
+\subsection{The number of crossings of an annulus}\label{ss:crossings}
+In this subsection $n$ is even or odd. Let $o\in X$ and $U=B(o,R)$, $1\le R\le\frac N{20}$. Recall that $X_R=X_R(f)$ is the number of components of $\{f>0\}\cap\overline U$ that meet both $B(o,\frac R2)$ and $\partial U$. We show that the second moment of $X_R$ controls the probability of four arms.
+
+\begin{proposition}\label{prop:crossarms}
+For every $\eps_0\in(0,1)$ there are $\eps_2>0$, $C$ and $R_0$ such that for $R_0\le R\le\frac N{20}$
+\[
+\pi_4^{(n)}(2R)\le CR^{-2-\eps_2}\int_U\pi_4^{(n)}(d(x))\,dx+CR^{-1/2+\eps_0}\bigl(1+(\E X_R^2)^{1/2}\bigr),
+\]
+where $d(x)$ is the distance of $x$ from the two circles $\partial U$ and $\partial B(o,\frac R2)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Jumps of $X_R$.} Let $x\in U$ be the only zero saddle of a function $g$ in $\overline U$, not on the two circles, and let $j(x)$ be the change of $X_R$ when the value at $x$ increases through $0$. Then the two components of $\{g>0\}\cap\overline U$ that contain the positive sectors at $x$ merge, if they are different, and nothing else happens. So $|j(x)|\le1$. If two sectors at $x$ are joined in $B(x,d(x))$, then $j(x)=0$: if the positive ones are joined, no two components merge; if the negative ones are joined, one of the positive sectors is enclosed in $B(x,d(x))$, and its component meets neither circle. If $x\in B(o,\frac R2)$, then every component that contains a sector at $x$ meets $B(o,\frac R2)$; so $j(x)=-1$ if the two positive sectors lie in different components and both of them meet $\partial U$, and $j(x)=0$ otherwise. If $x\in B(o,\frac R8)$ and $A_{2R}(x)$ holds, then $j(x)=-1$, because $\overline U\subset B(x,2R)$ and the branches of $\{g=0\}$ at $x$ leave $\overline U$ \cite[Lemma~7.4]{FPP}. With $\Pi_0=\E_x[J_x]$ we get, since $\E_x[\one_{A_\rho(x)}J_x]=\Pi_0\pi_4^{(n)}(\rho)$,
+\begin{equation}\label{eq:jumpbounds}
+\E_x[\one\{j(x)\ne0\}J_x]\le\Pi_0\,\pi_4^{(n)}(d(x))\ (x\in U),\qquad\E_x[\one\{j(x)=-1\}J_x]\ge\Pi_0\,\pi_4^{(n)}(2R)\ (x\in B(o,\tfrac R8)).
+\end{equation}
+
+\emph{The identity.} Let $M=\frac R8$, $D=B(o,M)$, and let $V=V(f^1)$ be the field of Section~\ref{s:testfield}. As for \eqref{eq:levelone}
+\begin{equation}\label{eq:XRidentity}
+\E\bigl[X_R(f)\ip{f^2}V\bigr]=\sin\tau\;p_0\int_U\E_x[j(x)V(x)J_x]\,dx+\mathsf R .
+\end{equation}
+The last term comes from the other jumps of $X_R$. They occur when the function has a zero $z$ on one of the two circles at which its derivative along the circle vanishes, and they are at most $1$ in modulus. By (Q3) for the restriction to the circles
+\[
+|\mathsf R|\le C\tau\int_{\partial U\cup\partial B(o,R/2)}\E'_z\bigl[|V(z)|\,|\partial_s^2f(z)|\bigr]\,dz ,
+\]
+where $\E'_z$ is the mean given $f(z)=0$, $\partial_sf(z)=0$. For these $z$ all cells of $D$ have a distance of at least $M$ from $z$, so $|V(z)|\le CM^{-1/2}\sum_Q(\one_{E_Q}+p_E)$, and $E_Q$ has probability at most $p_E$ under this condition by the proof of Lemma~\ref{lem:EQ}(ii). By H\"older's inequality $\E_z'[|V(z)||\partial_s^2f(z)|]\le CM^{-1/2}M^2p_E^{1-\eps_0/4}\le CM^{1/2-\eps_0/4}$. So $|\mathsf R|\le C\tau M^{3/2}$.
+
+\emph{Estimate.} On $D^+\subset B(o,\frac R2)$ we have $j\le0$. By Proposition~\ref{prop:testfield}, with $\om_x$ as there,
+\[
+\E_x[j(x)V(x)J_x]\le-\tfrac1{20}\one\{x\in D^-\}\,\E_x[\one\{j(x)=-1\}J_x]+M^{-\eps_2}\,\E_x[\one\{j(x)\ne0\}J_x]+\E_x[\om_xJ_x]\qquad(x\in U).
+\]
+The left side of \eqref{eq:XRidentity} is at most $(\E X_R^2)^{1/2}(\E\nm V^2)^{1/2}\le(\E X_R^2)^{1/2}M^{1/2-3\eps_0/8}$ in modulus. With \eqref{eq:jumpbounds} we get
+\[
+c\,\tau M^2\,\pi_4^{(n)}(2R)\le C\tau M^{-\eps_2}\int_U\pi_4^{(n)}(d(x))\,dx+C\tau M^{3/2}+(\E X_R^2)^{1/2}M^{1/2-3\eps_0/8} .
+\]
+Divide by $\tau M^2$, where $\tau=M^{-1-\eps_0}/\log M$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:crossing}}\label{ss:proofcrossing}
+Assume Hypothesis~(X).
+
+\emph{Part (i).} Let $0<\eps_0<\frac14$, and suppose that for some $\beta\in[0,\frac12]$ there is a constant $C_\beta$ with $\pi_4^{(n)}(d)\le C_\beta d^{-\beta}$ for all $n$ and $1\le d\le\frac N{20}$. This is true for $\beta=0$. As $\beta<1$, we have $\int_U\pi_4^{(n)}(d(x))\,dx\le C R^{2-\beta}$ for $R\le\frac N{20}$. By (X) and Proposition~\ref{prop:crossarms}
+\[
+\pi_4^{(n)}(2R)\le C\bigl(R^{-\beta-\eps_2}+R^{-1/2+2\eps_0}\bigr)\qquad(R_0(\eps_0)\le R\le\tfrac n{20}).
+\]
+So the assumption holds for $\min\{\beta+\eps_2,\frac12-2\eps_0\}$ in place of $\beta$. As $\eps_2$ depends only on $\eps_0$, we reach $\frac12-2\eps_0$ after finitely many steps.
+
+\emph{Part (ii)} follows from (i) and Theorem~\ref{thm:variance}: by (i) and monotonicity $L\,\pi_4^{(n)}(L)^2\le C_\eps n^{\eps/2}$ for $1\le L\le\kappa_0n$.
+
+\emph{Part (iii).} Cover $X$ by at most $C(n/R)^2$ discs $B(z,\frac R2)$. A nodal component of diameter at least $4R$ meets one of these discs and leaves $B(z,R)$. Let $q_z$ be the number of components of $\{f=0\}\cap\overline{B(z,R)}$ that meet $B(z,\frac R2)$ and $\partial B(z,R)$. Almost surely they are disjoint arcs with both end points on $\partial B(z,R)$. They divide the disc into $q_z+1$ regions. In each region there is exactly one component of $\{f\ne0\}\cap\overline{B(z,R)}$ that is adjacent to one of the $q_z$ arcs: two different ones would be separated by a further component of $\{f=0\}\cap\overline{B(z,R)}$, which would have to cross the connected set $B(z,\frac R2)$. These $q_z+1$ components meet $B(z,\frac R2)$ and $\partial B(z,R)$. So $q_z$ is at most the sum of the numbers $X_R$ for $f$ and $-f$ and the disc $B(z,R)$, and
+\[
+\E N_{4R}\le C(n/R)^2\cdot2\,\E X_R\le C_\eps n^2R^{-2+\eps}. \qed
+\]
+
+\section{The variance of the number of nodal components}\label{s:variance}
+In this section we prove Theorem~\ref{thm:variance}. We use the notation and the results of \cite[Sections~8--11]{NFA}; there the unit of length is $\frac1n$ and not $\frac1N$, which makes no difference. We recall what we need.
+
+Let $u,v$ be independent copies of $f$, $0<\delta<1$, $\alpha=(1-\delta^2)^{1/2}$ and $f=\alpha u+\delta v$. Let $m\ge5$ be odd, $H_m$ the Hermite polynomial, and
+\[
+Z=\sum_qw_qH_m(v(q)),\qquad\cY(x)=\sum_qw_q\,P(x,q)\,H_{m-1}(v(q)),
+\]
+where $q$ runs through the critical points of $u$ and $w_q=w_q(u)$ are the bounded weights in \cite[(8.4)]{NFA}. They vanish unless $|u(q)|<\delta$ and $q$ is a regular critical point. Different regular critical points have a distance of at least $4a_1$, with an absolute constant $a_1>0$. Let $\EP_x[\,\cdot\,]=\E[J_x\,\cdot\mid f(x)=0,\nabla f(x)=0]$, and let $\eps_x\in[-1,1]$ be half of the change of the number $N(f)$ of nodal components when the value at the zero saddle $x$ increases through $0$. For $r<\frac{\pi n}2$ let $\eps_x^{\le r}=\eps_x$ if two sectors at $x$ are joined in $B(x,r)$, and $\eps_x^{\le r}=0$ otherwise. So $|\eps_x-\eps_x^{\le r}|\le\one_{A_r(x)}$. For an interval $I$ let $\cY_I(x)$ be the part of $\cY(x)$ that belongs to the points $q$ with $d^*(q,x)\in I$. Let $p_0$ be the density of $(f(x),\nabla f(x))$ at $0$. Then for $n\ge n_0(m)$ and $\delta\log n\le1$, with constants that may depend on $m$,
+\begin{align}
+&\E Z=0,\qquad\E Z^2\le C\delta n^2,\qquad\E[N(f)Z]=\delta p_0\int_X\EP_x[\eps_x\cY(x)]\,dx,\label{eq:nfa1}\\
+&\EP_x[\eps_x\cY(x)]=2c_1^{(n)}+o(1)+\EP_x[\eps_x\cY_{[a_1,\pi n/2]}(x)]\quad(\delta\to0),\qquad|c_1^{(n)}|\ge c_1>0,\label{eq:nfa2}\\
+&\EP_x[\cY_I(x)^2]\le C\delta\rho\quad\text{for }I\subset[a_1,\rho],\ 1\le\rho\le\tfrac{\pi n}2,\label{eq:nfa3}\\
+&\bigl|\EP_x[\eps_x^{\le r}\cY_{[L,2L)}(x)]\bigr|\le C\delta\,r^{\frac{m-1}2}L^{\frac{4-m}2}+Ce^{-cr}(\delta n)^{1/2}\quad\text{for }1\le r\le cn,\ L\ge Cr.\label{eq:nfa4}
+\end{align}
+These are \cite[Lemma~8.3 and Proposition~8.2; Lemma~9.1 and Section~9.5; Lemma~9.3; Lemma~9.4]{NFA}; for \eqref{eq:nfa4} the lemma is applied to the intervals $[L,\frac{\pi n}2]$ and $[2L,\frac{\pi n}2]$. In \cite{NFA} the contribution of a saddle with four arms to the distance $r$ is estimated with the Cauchy--Schwarz inequality and \eqref{eq:nfa3}. Here we use H\"older's inequality and higher moments of $\cY_I$. This replaces $\pi_4$ by $\pi_4^2$ in the final estimate.
+
+\begin{lemma}\label{lem:highmoments}
+Let $k\in\mathbb N$ and $\theta_0\in(0,1)$. If $m$ is odd and large enough, depending on $k$ and $\theta_0$, then there are $C$ and $n_0$ such that for $n\ge n_0$, $n^{-2}\le\delta\le(\log n)^{-1}$ and $n^{\theta_0}\le L\le\frac{\pi n}2$
+\[
+\EP_x\bigl[\cY_{[L,2L)}(x)^{2k}\bigr]\le C\,n^{4k\theta_0}\bigl((\delta L)^k+L^{-k}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\ell=n^{\theta_0}$. Expand the power into a sum over $2k$-tuples of regular critical points $q$ of $u$ with $|u(q)|<\delta$ and $L\le d^*(q,x)<2L$. Let $q_1,\dots,q_s$ be the different points of a tuple, up to the sign, and $\mu_1,\dots,\mu_s$ their multiplicities, $\sum\mu_i=2k$. We call two points neighbours if their distance $d^*$ is less than $\ell$, and we call the classes of the equivalence relation generated by this \emph{clusters}. We need two facts. \emph{First}, \cite[Lemma~2.2]{NFA} holds for any fixed number of points with mutual distances $d^*\ge a_1$, with the same proof. So, as in the proof of \cite[Lemma~9.3]{NFA}, under $\EP_x$ the density of $s$-tuples of critical points of $u$ with values in $(-\delta,\delta)$ at such places is at most $C\delta^s$, and the moments of the derivatives of $u$ and $v$ at these points and at $x$ are bounded. \emph{Secondly}, let $j$ be the reduced $2$-jet of $v$ at $x$. Given $u$ and $j$, $v$ is a Gaussian field, and the condition at $x$ and the weight $J_x$ are determined.
+
+\emph{Tuples with an isolated simple point.} Suppose that a cluster consists of one point, $q_1$, say, with $\mu_1=1$. Given $u$, $j$ and the values $v(q_2),\dots,v(q_s)$, the variable $v(q_1)$ is Gaussian with a mean $a$ and a variance $1-\vartheta^2$, where $\vartheta^2\le C\ell^{-1}$ and $|a|\le C\ell^{-1/2}(1+|j|+\sum_{i\ge2}|v(q_i)|)$, because its covariances with the other variables are at most $C\ell^{-1/2}$. So the conditional mean of $H_{m-1}(v(q_1))$ is $\vartheta^{m-1}H_{m-1}(a/\vartheta)$, which is at most $C(\vartheta+|a|)^{m-1}$ in modulus. The density of the $s$-tuples is bounded, and there are at most $Cn^{4k}$ places for them, up to unit discs. So all these tuples together contribute at most $Cn^{4k}\ell^{-(m-1)/2}$, and this is at most $n^{-k}$ if $m$ is large.
+
+\emph{The other tuples.} Now every cluster has a total multiplicity of at least $2$. So there are $b\le k$ clusters. Given one point of each cluster, the other points lie in regions of area at most $C\ell^2$. So the mean number of tuples of a given type is at most $C\delta^s(L^2)^b(\ell^2)^{s-b}\le C(\delta L^2)^b\ell^{4k}$. As $|P(x,q)|\le CL^{-1/2}$, the contribution of these tuples is at most
+\[
+C\,L^{-k}\,\ell^{4k}\max_{1\le b\le k}(\delta L^2)^b\le C\,n^{4k\theta_0}\bigl((\delta L)^k+L^{-k}\bigr). \qedhere
+\]
+\end{proof}
+
+\subsection{Proof for the sphere}\label{ss:proofvariance}
+Let $0<\eps<1$, $\theta=\frac\eps6$, $k=\lceil10/\theta\rceil$, $\theta_0=\frac\theta{40}$, and let $m$ be odd, so large that Lemma~\ref{lem:highmoments} holds for $k$ and $\theta_0$, and $m\ge1+\frac{120}\theta$. Let
+\[
+\mathbf M=\max\Bigl\{1,\max_{1\le L\le\kappa_0n}L\,\pi_4^{(n)}(L)^2\Bigr\},\qquad\delta=\frac{n^{-4\theta}}{\mathbf M},\qquad Y=n^\theta .
+\]
+We have $1\le\mathbf M\le n$, so $n^{-2}\le\delta\le n^{-4\theta}$. We show that for large $n$
+\begin{equation}\label{eq:farsmall}
+\EP_x\bigl[\eps_x\cY_{[a_1,\pi n/2]}(x)\bigr]=O\bigl(n^{-\theta/4}\bigr)\qquad\text{uniformly in }x .
+\end{equation}
+Then by \eqref{eq:nfa1} and \eqref{eq:nfa2} $|\E[N(f)Z]|\ge c\,\delta n^2$, and by the Cauchy--Schwarz inequality
+\[
+\Var N(f_n)\ge\frac{(\E[N(f)Z])^2}{\E Z^2}\ge c\,\delta n^2=\frac{c\,n^{2-4\theta}}{\mathbf M},
+\]
+which is Theorem~\ref{thm:variance}(a).
+
+\emph{Points at distance at most $Y$.} Their contribution to $\EP_x[|\cY(x)|]$ is at most $C\delta\int_0^Y(1+D)^{-1/2}D\,dD\le C\delta Y^{3/2}\le Cn^{-5\theta/2}$.
+
+\emph{Points at distance between $L$ and $2L$, $L=2^iY$.} There are $O(\log n)$ such scales. If $\delta L\le n^{-\theta}$, then by \eqref{eq:nfa3} their contribution is at most $C(\delta L)^{1/2}\le Cn^{-\theta/2}$. Let $\delta L>n^{-\theta}$, and let $r=Ln^{-\theta/20}$. By \eqref{eq:nfa4}
+\[
+\bigl|\EP_x[\eps_x^{\le r}\cY_{[L,2L)}(x)]\bigr|\le C\,\delta\,L^{3/2}\Bigl(\frac rL\Bigr)^{\frac{m-1}2}+Ce^{-cr}n^{1/2}\le C\,n^{3/2-\frac\theta{20}\cdot\frac{m-1}2}+n^{-1}\le Cn^{-1}.
+\]
+For the rest of $\eps_x$ we use $|\eps_x-\eps_x^{\le r}|\le\one_{A_r(x)}$, H\"older's inequality with the exponents $\frac{2k}{2k-1}$ and $2k$, and Lemma~\ref{lem:highmoments}. With $\pi=\pi_4^{(n)}(r)$
+\begin{equation}\label{eq:hoelder}
+\bigl|\EP_x[(\eps_x-\eps_x^{\le r})\cY_{[L,2L)}(x)]\bigr|\le C\,\pi^{1-\frac1{2k}}\,n^{2\theta_0}\bigl((\delta L)^{1/2}+L^{-1/2}\bigr).
+\end{equation}
+Here $L^{-1/2}<(n^\theta\delta)^{1/2}\le n^{-3\theta/2}$. We have $1\le r\le\kappa_0n$ for large $n$, so $r\pi^2\le\mathbf M$ and
+\[
+\pi\,(\delta L)^{1/2}=\bigl(n^{\theta/20}\,\delta\,r\pi^2\bigr)^{1/2}\le\bigl(n^{\theta/20}\,\delta\,\mathbf M\bigr)^{1/2}=n^{\theta/40-2\theta}.
+\]
+If $\pi\ge n^{-10}$, then $\pi^{-1/(2k)}\le n^{\theta/2}$, and the right side of \eqref{eq:hoelder} is at most $Cn^{\theta/2+\theta/20}(n^{\theta/40-2\theta}+n^{-3\theta/2})\le Cn^{-\theta/2}$. If $\pi<n^{-10}$, it is at most $Cn^{-1}$. The sum over all scales is at most $Cn^{-\theta/2}\log n$. This proves \eqref{eq:farsmall}. \qed
+
+\subsection{Proof for the random plane wave}\label{ss:planevariance}
+Let $D_R=\{|x|<R\}$. We use the version of \eqref{eq:nfa1}--\eqref{eq:nfa4} for the plane in \cite[Section~11]{NFA}: $u,v$ are independent random plane waves, in $Z$ and $\cY(x)$ only the points $|q|<\frac R2$ occur, $\E Z^2\le C\delta R^2$, and
+\[
+\E[N(R;F)Z]=\delta p_0\int_{D_R}\EP_x[\eps_x^R\cY(x)]\,dx+O\bigl(\delta R\,(\delta R)^{1/2}\bigr).
+\]
+Here $\eps_x^R\in[-1,1]$, and $|\eps_x^R-\eps_x^{\le r}|\le\one_{A_r(x)}$ if $B(x,r)\subset D_R$. The points next to $x$ contribute $\frac{\pi R^2}4(c_1^F+o(1))+O(R)$ to the integral, with $|c_1^F|\ge c_1$. The estimates \eqref{eq:nfa3} and \eqref{eq:nfa4} and Lemma~\ref{lem:highmoments} hold with $R$ in place of $n$. We define $\theta,k,\theta_0,m$ as before, $\mathbf M=\max\{1,\max_{1\le L\le R}L\,\pi_4^F(L)^2\}$, $\delta=R^{-4\theta}/\mathbf M$ and $Y=R^\theta$. We have to show that the far points contribute $o(R^2)$ to the integral. Let $x\in D_R$ and $d=R-|x|$.
+
+The part of $D_R$ with $d\le Y$ has the area $O(RY)$, and there $|\EP_x[\eps^R_x\cY(x)]|\le C(\delta R)^{1/2}+C$; so it contributes at most $CR^{3/2+\theta}$. Let $d>Y$. The points at distance at most $Y$ from $x$, those at distances in $[L,2L)$ with $\delta L\le R^{-\theta}$, and those with $\delta L>R^{-\theta}$ and $r=LR^{-\theta/20}\le d$ contribute at most $CR^{-\theta/2}\log R$ to $\EP_x[\eps_x^R\cY(x)]$, as before. Let $\delta L>R^{-\theta}$ and $LR^{-\theta/20}>d$. We split $\eps_x^R$ with $r=d$. The part with $\eps_x^{\le d}$ is at most $CR^{-1}$ by \eqref{eq:nfa4}, because $\frac dL\le R^{-\theta/20}$. By H\"older's inequality and by $\pi_4^F(d)\le(\mathbf M/d)^{1/2}$ the other part is at most
+\[
+C\,R^{\theta/2+\theta/20}\Bigl(\Bigl(\frac{\delta\,\mathbf M\,L}d\Bigr)^{1/2}+L^{-1/2}\Bigr)\quad\text{if }\pi_4^F(d)\ge R^{-10},\qquad\text{and at most }CR^{-1}\text{ otherwise}.
+\]
+The area of $\{x:d\in(s,s+ds)\}$ is at most $2\pi R\,ds$. So the integral of this over the $x$ with $Y<d<LR^{-\theta/20}$ is at most
+\[
+C\,R^{1+0.55\theta}\bigl(R^{-2\theta}L^{1/2}\cdot L^{1/2}+L^{1/2}\bigr)+CR\le C\bigl(R^{2-1.45\theta}+R^{3/2+\theta}\bigr)\qquad(L\le2R).
+\]
+The sum over the $O(\log R)$ scales $L$ is $o(R^2)$. Hence $|\E[N(R;F)Z]|\ge c\,\delta R^2$ for large $R$, and $\Var N(R;F)\ge c\,\delta R^2=cR^{2-4\theta}/\mathbf M$. This is Theorem~\ref{thm:variance}(b). \qed
+
+\section{Near-critical points}\label{s:nearcritical}
+Sections~\ref{s:nearcritical}--\ref{s:components} contain the proof of Theorem~\ref{thm:explicit}. The letters $\delta$, $M$, $S$, $\eta$, $\tau$ and others have new meanings.
+
+\subsection{Conventions}\label{ss:convB}
+We fix $\delta\in(0,\frac1{100})$. In Sections~\ref{s:nearcritical}--\ref{s:components} the constants $C,c>0$ and the integers $J,K_0,A_0,M,\dots$ depend only on $\delta$; their order is given in Sections~\ref{ss:order} and~\ref{ss:endcomp}. We assume that $R\ge R_0(\delta)$, and put
+\[
+\lambda=\log R,\qquad R_1=10R^{1+\delta},\qquad b_+=R^{-2-4\delta},\qquad b_-=R^{-2-5\delta}.
+\]
+All radii $\rho$ satisfy $R^{1/2}\le\rho\le R^{1+\delta}$. Let $\mathbb F$ be the random plane wave $F$ on $\mathbb M=\R^2$, or $f$ on the sphere $\mathbb M=X$ with $n\ge R^2$. Let $K(x,y)$ be its covariance, $K_x=K(x,\cdot)$, and $\cH$ its Cameron--Martin space. An event is called \emph{negligible} if its probability is $O(R^{-60})$. For a function $g$ and $b>0$ let
+\[
+\mathrm{NC}_b(g)=\{z:|g(z)|\le b,\ |\nabla g(z)|\le b\}.
+\]
+Let $\mu_x$ be the Palm law at $x$: the law of $\mathbb F$ given $\mathbb F(x)=0$, $\nabla\mathbb F(x)=0$, weighted with $|\det\nabla^2\mathbb F(x)|$ and normalized; $\mu=\mu_o$ for a fixed point $o$. In these sections $A_\rho(x)$ is the event that $x$ is a zero saddle, that it is the only critical zero in $B(x,\rho)$, and that no two sectors at $x$ are joined in $B(x,\rho)$. Under $\mu_x$ there is almost surely no second critical zero in $B(x,\rho)$, so $\pi_4(\rho)=\mu(A_\rho(o))$. By (Q4) for every $k$ all derivatives of $\mathbb F$ of order at most $k$ on $B(o,11R_1)$ are at most $\lambda$, up to a negligible event, if $R\ge R_0(k)$, also under $\mu$ and for the conditional laws, given bounded values of the reduced $2$-jets at boundedly many points. We use this without mention.
+
+\subsection{The sphere and the plane}\label{ss:coupling}
+In geodesic polar coordinates $(r,\om)$ about $o$ let
+\begin{equation}\label{eq:expansionB}
+f=\sum_{k\in\Z}\xi_kQ_{|k|}(r)t_k(\om),\qquad F=\sum_{k\in\Z}\xi_kJ_{|k|}(r)t_k(\om),
+\end{equation}
+where the $\xi_k$ are independent standard normal variables, $t_0=1$, $t_k=\sqrt2\cos k\om$, $t_{-k}=\sqrt2\sin k\om$ for $k\ge1$, and $Q_k$, $0\le k\le n$, is the multiple of the associated Legendre function $P_n^k(\cos\frac rN)$ in \cite[(2.1)]{FPP}, $Q_k=0$ for $k>n$. These series have the laws of the two fields. In the following lemma the exponent $3$ of $R_1$ is decisive for the exponent in Theorem~\ref{thm:arms}. A direct estimate as in \cite[Lemma~4.1]{FPP} gives only $R_1^4n^{-2}$.
+
+\begin{lemma}\label{lem:couplingB}
+\textup{(a)} $\E|f(x)-F(x)|^2\le CN^{-4}(r+r^3)^2$ for $r=|x|<\pi N$, with an absolute constant $C$. \textup{(b)} If $n\ge R_1$, then $\nm{f-F}_{C^2(B(o,10R_1))}\le\lambda^CR_1^3n^{-2}$ in normal coordinates about $o$, up to a negligible event, and the covariances of the derivatives of order at most $2$ of $f$ and of $F$ at points of this disc differ by at most $\lambda^CR_1^3n^{-2}$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $Q_{-k}=(-1)^kQ_k$, $J_{-k}=(-1)^kJ_k$ for $k\ge1$ and $\beta_k=\max\{0,1-(k-\frac12)^2N^{-2}\}^{1/2}$ for $k\in\Z$. The recurrence relations for the derivatives of the associated Legendre functions and of the Bessel functions are
+\[
+2Q_k'=\beta_kQ_{k-1}-\beta_{k+1}Q_{k+1}\quad(|k|\le n),\qquad2J_k'=J_{k-1}-J_{k+1}\quad(k\in\Z);
+\]
+note that $(n+k)(n-k+1)=N^2-(k-\frac12)^2$ and $\beta_{n+1}=0$. So the vectors $\mathbf Q(r)=(Q_k(r))_{k\in\Z}$ and $\mathbf J(r)=(J_k(r))_{k\in\Z}$ in $\ell^2(\Z)$ satisfy $\mathbf Q'=\mathbf M_N\mathbf Q$ and $\mathbf J'=\mathbf M_\infty\mathbf J$ with bounded antisymmetric matrices, and $\mathbf Q(0)=\mathbf J(0)=(\delta_{k0})_k$. By Duhamel's formula, since $e^{t\mathbf M_N}$ is an isometry,
+\[
+|\mathbf Q(r)-\mathbf J(r)|=\Bigl|\int_0^re^{(r-s)\mathbf M_N}(\mathbf M_N-\mathbf M_\infty)\mathbf J(s)\,ds\Bigr|\le\int_0^r|(\mathbf M_N-\mathbf M_\infty)\mathbf J(s)|\,ds .
+\]
+We have $0\le1-\beta_k\le(k-\frac12)^2N^{-2}$ for all $k$. As $\sum_kJ_k(s)e^{ik\om}=e^{is\sin\om}$, Parseval's formula for the second derivative gives $\sum_kk^4J_k(s)^2\le C(s^2+s^4)$. So the last integrand is at most $CN^{-2}(\sum_k(1+k^4)J_k(s)^2)^{1/2}\le CN^{-2}(1+s^2)$, and $|\mathbf Q(r)-\mathbf J(r)|\le CN^{-2}(r+r^3)$. By \eqref{eq:expansionB} $\E|f(x)-F(x)|^2=|\mathbf Q(r)-\mathbf J(r)|^2$.
+
+(b) In normal coordinates $u=f-F$ satisfies $\Delta u+u=(\Delta-\Delta_X)f+\frac1{4N^2}f$. The coefficients of $\Delta-\Delta_X$ and their derivatives are at most $CR_1^2N^{-2}$ on $B(o,11R_1)$. So the right side is at most $\lambda^CR_1^2n^{-2}$ in $C^1$, up to a negligible event. By (a) the $L^2$ norm of $u$ on a disc of radius $1$ is at most $\lambda R_1^3n^{-2}$ up to a negligible event. Interior elliptic estimates on discs of radius $1$ give the first statement. The mean of the square of the $C^2$ norm has the corresponding bound, and this gives the second statement.
+\end{proof}
+
+\subsection{Non-degeneracy}\label{ss:nondegB}
+
+\begin{lemma}\label{lem:nondegB}
+For every $q$ there are $c_q,C_q>0$ with the following property. Let $z_1,\dots,z_q$ be points with mutual distances at least $r$, where $R^{-1/C_q}\le r\le1$, and, if $\mathbb M=X$, in a disc of radius $100R_1$. Then the covariance matrix of the reduced $2$-jets of $\mathbb F$ at these points is at least $c_qr^{C_q}\,\mathrm{Id}$.
+\end{lemma}
+
+\begin{proof}
+\emph{The plane.} The spectral measure of $F$ is the uniform measure on the circle $S^1=\{|\om|=1\}$. So linear combinations of the variables correspond to functions $\phi(\om)=\sum_jp_j(\om)e^{i\ip{z_j}\om}$ in $L^2(S^1)$ with polynomials $p_j$ of degree at most $2$, and the points $z_j$ may be translated. Let first all points lie in a disc of radius $D$. The determinant of the Gram matrix is a real-analytic function of the points, and it vanishes only if two points coincide \cite[Lemma~2.2]{NFA}. So by {\L}ojasiewicz's inequality it is at least $c(D,q)r^{C(D,q)}$. We need a second fact: \emph{there is $C(D,q)$ such that $\nm\phi_{C^2(S^1)}\le C(D,q)\nm\phi_{L^2(S^1)}$ for all functions $\phi$ of this form, however close the points are.} Put $\om=(\cos s,\sin s)$. The functions $\phi$ form a family $\phi_\Lambda(s)$ that is analytic in $s$ and in the parameters $\Lambda$, the points and the coefficients, where by homogeneity the coefficients run through a compact set. For such a family the ideal that is generated by all Taylor coefficients at a point is generated by finitely many of them near every parameter value, and this gives a bound for the supremum over a complex neighbourhood of $[0,2\pi]$ by a constant times the supremum over $[0,2\pi]$, uniformly in $\Lambda$; see Roytwarf and Yomdin \cite{RY97} on Bernstein classes. The same holds with the $L^2$ norm on the right side.
+
+In the general case choose $1=D_1\ll D_2\ll\dots\ll D_{q^2+1}$ that depend only on $q$. For some $i$ no distance of two of the points lies in $[D_i,D_{i+1}]$. Then the points form groups of diameter at most $qD_i$, and different groups have a distance of at least $D_{i+1}$. Let $\phi$ and $\psi$ be unit vectors in the spans of two groups, which are contained in discs with the centres $a$ and $b$. By the second fact $\phi=e^{i\ip a\om}\tilde\phi$, $\psi=e^{i\ip b\om}\tilde\psi$, where the $C^2$ norms of $\tilde\phi$ and $\tilde\psi$ are at most $C(D_i,q)$. By van der Corput's lemma $|\ip\phi\psi|\le C(D_i,q)D_{i+1}^{-1/2}\le\frac1{2q}$ if $D_{i+1}$ is large enough. So the smallest eigenvalue of the whole matrix is at least half of the smallest one of the groups.
+
+\emph{The sphere.} By Lemma~\ref{lem:couplingB}(b) the covariances of the variables for $f$ and $F$ differ by at most $\lambda^CR_1^3n^{-2}\le R^{-1/2}$, since $n\ge R^2$. This is less than half of the lower bound for the plane if $r\ge R^{-1/C_q}$ with a larger constant $C_q$.
+\end{proof}
+
+\subsection{Few clusters, few critical points, few zeros}\label{ss:few}
+
+\begin{lemma}[few clusters]\label{lem:clusters}
+Let $q\in\mathbb N$, $R^{-1/C_q}\le s\le1$ and $R^{-3}\le b\le1$. The probability that $\mathrm{NC}_b(\mathbb F)\cap B(o,10R_1)$ contains $q$ points with mutual distances at least $s$ is at most $(C\lambda^2R_1^2b)^qs^{-C_q}$, up to a negligible event. The same holds under $\mu$ for $q$ points that also have a distance of at least $s$ from $o$. For $b=2b_+$ and $R\ge R_0$ the bound is at most $R^{-\delta q}s^{-C_q}$.
+\end{lemma}
+
+\begin{proof}
+If $z\in\mathrm{NC}_b(\mathbb F)$, then $|\mathbb F|\le2b$ and $|\nabla\mathbb F|\le2b$ on $B(z,b/\lambda)$. So we may move the $q$ points to a net of mesh $b/\lambda$, which has at most $C(R_1\lambda/b)^2$ points in $B(o,10R_1)$. For given points of the net the density of the values and gradients is at most $Cs^{-C_q/2}$ by Lemma~\ref{lem:nondegB}, so the probability is at most $Cs^{-C_q/2}(Cb^3)^q$. Under $\mu$ the point $o$ is added to the $q$ points. The last statement holds because $\lambda^2R_1^2b_+\le C\lambda^2R^{-2\delta}$.
+\end{proof}
+
+\begin{lemma}[few critical points]\label{lem:fewcrit}
+Let $e\in(0,1)$ and $s\le R^{-e}$, and let $\kappa$ be a fixed smooth function with $\frac12\le\kappa\le2$ and $|\partial^\alpha\kappa|\le C_\alpha$ on $B(o,2s)$. There is $K_0=K_0(e)$ such that up to a negligible event $\mathbb F/\kappa$ has at most $K_0$ critical points in $B(o,s)$. The same holds under $\mu$.
+\end{lemma}
+
+\begin{proof}
+By (Q3) for $\nabla(\mathbb F/\kappa)$, under $\mu$ with the two-point densities of \cite[Lemma~2.3]{FPP}, the mean number of critical points with $|\det\nabla^2(\mathbb F/\kappa)|\le R^{-130}$ is at most $R^{-60}$. If all critical points in $B(o,s)$ have larger determinants, their mutual distances are at least $R^{-131}$, and they persist under perturbations that are at most $R^{-600}$ in $C^2$. The Taylor polynomial of $\mathbb F/\kappa$ at $o$ of degree $k-1$ is such a perturbation if $k$ is large, depending on $e$: the error in $C^2(B(o,s))$ is at most $C_k\lambda s^{k-2}$. By B\'ezout's theorem it has at most $(k-2)^2$ non-degenerate critical points.
+\end{proof}
+
+\begin{lemma}[few zeros on small circles]\label{lem:circles}
+Let $e\in(0,\frac1{10})$ and $A_0=\lceil15e^{-1/2}\rceil$. Up to a negligible event $\mathbb F$ has at most $2A_0$ zeros on every circle $\partial B(z,s)$ with $z\in B(o,10R_1)$ and $R^{-2e}\le s\le R^{-e/2}$.
+\end{lemma}
+
+\begin{proof}
+In polar coordinates $(s,\om)$ about $z$ we have $\mathbb F=\sum_{j\in\Z}\xi_j(z)q_{|j|}(s)t_j(\om)$ with independent standard normal variables $\xi_j(z)$, $t_0=1$, $t_j=\sqrt2\cos j\om$, $t_{-j}=\sqrt2\sin j\om$ for $j\ge1$, and $cs^{|j|}\le q_{|j|}(s)\le s^{|j|}$ for $|j|\le A_0$ and $s\le1$, see \cite[(2.1)]{FPP}. Suppose that the function $\phi(\om)=\mathbb F(s,\om)$ has at least $2A_0+1$ zeros. Write $\phi=p+r$, where $p$ consists of the terms with $|j|\le A_0$. The derivatives of $r$ of order at most $2A_0$ are at most $C\lambda s^{A_0+1}$. The trigonometric polynomials of degree at most $A_0$ form a space of dimension $2A_0+1$, and only $0$ has $2A_0+1$ zeros, counted with multiplicity. So by interpolation and compactness $p$ is at most $C\sup_{i\le2A_0}\nm{r^{(i)}}_\infty\le C\lambda s^{A_0+1}$. Hence $|\xi_j(z)|\le C\lambda s^{A_0+1-|j|}$ for $|j|\le A_0$. If this holds for some $z$ and $s$, then it holds with a larger $C$ for a point of a net of mesh $R^{-10}$ in $B(o,10R_1)$ and for some $s\in\{2^{-i}\}$. For given $z$ and $s$ the probability is at most $(C\lambda)^{2A_0+1}s^{(A_0+1)^2}\le R^{-110}$, because $\sum_{|j|\le A_0}(A_0+1-|j|)=(A_0+1)^2$ and $s\le R^{-e/2}$, and there are at most $R^{25}$ pairs.
+\end{proof}
+
+\section{One parameter in place of many}\label{s:monotone}
+The near-critical set $\mathrm{NC}_{b_+}(\mathbb F)$ in a disc of radius $R_1$ consists of boundedly many tiny clusters. The four-arm event for a function close to $\mathbb F$ depends on the signs that this function has at these clusters. In this section we show that a one-parameter family of functions, which raises the values at all clusters simultaneously, meets a four-arm saddle whenever some function close to $\mathbb F$ has one. This replaces a union bound over all configurations of signs.
+
+\subsection{Structures}\label{ss:structures}
+Let $J=\lceil130/\delta\rceil$. We fix a large integer $M$ and a small $\delta_6>0$, see Section~\ref{ss:order}, and put $s_i=(R^{-\delta_6})^{M^{-i}}$ for $0\le i\le J^2+1$; so $s_{i-1}=s_i^M$. For a \emph{type} $i\in\{1,\dots,J^2+1\}$ let
+\[
+S=\tfrac12s_i,\qquad r_0=5s_{i-1}=5(2S)^M,\qquad r_1=S^{C_9+2},
+\]
+where $C_9$ is the exponent in \eqref{eq:regression} below. If $M\ge C_9+3$, all these numbers lie between $R^{-\delta_6}$ and $R^{-\delta_7}$ for large $R$, $\delta_7=\frac12\delta_6M^{-J^2-1}$.
+
+A \emph{structure} $\mathbf z$ is a type together with points $z_0,\dots,z_m$, $0\le m<J$, of a fixed net of mesh $\frac1{10}r_0$ in $\mathbb M$, such that $|z_j-z_l|\ge S$ for $j\ne l$ and all $z_j$ lie in $B(z_0,3R_1+1)$. We write $|\cdot-\cdot|$ for the distance also on $X$. Let
+\[
+D=B(z_0,3R_1),\qquad B_j=B(z_j,r_0),\qquad B_j'=B(z_j,r_1) .
+\]
+A function $g$ \emph{has the structure $\mathbf z$} if $\mathrm{NC}_{b_+}(g)\cap D\subset\bigcup_jB(z_j,\frac12r_0)$, if every $B(z_j,\frac12r_0)$ meets $\mathrm{NC}_{b_+}(g)$, and if $|\partial^\alpha g|\le\lambda$ on $B(z_0,3R_1+2)$ for $|\alpha|\le3$. It has the structure \emph{in the weak sense} if $\mathrm{NC}_{b_+/2}(g)\cap D\subset\bigcup_jB_j$, if every $B_j$ meets $\mathrm{NC}_{2b_+}(g)$, and if $|\partial^\alpha g|\le2\lambda$ there.
+
+\begin{lemma}\label{lem:structures}
+\textup{(a)} Up to a negligible event, $\mathbb F$ has for every $x\in\mathrm{NC}_{b_+}(\mathbb F)\cap B(o,1)$ a structure $\mathbf z$ with $|x-z_0|\le\frac1{10}r_0$. The same holds under $\mu$ for $x=o$. \textup{(b)} Let $\cN_y$ be the number of the structures that $\mathbb F$ has in the weak sense and for which $y\in\bigcup_jB_j$. Then $\E[\cN_y\one_E]\le R^{-28}$ for every negligible event $E$, and $\cN_y\le C$ up to a negligible event, under the law of $\mathbb F$ and under $\mu_y$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $s=s_0=R^{-\delta_6}$, and let $e_0=x,e_1,\dots,e_q$ be a maximal subset of $\mathrm{NC}_{b_+}(\mathbb F)\cap B(x,4R_1)$ with mutual distances at least $s_0$ that contains $x$. By Lemma~\ref{lem:clusters}, $q<J$ up to a negligible event, if $\delta_6$ is small. There are less than $J^2+1$ distances $|e_j-e_l|$, so there is a type $i$ for which none of them lies in $[s_{i-1},s_i)$. For this type $|e_j-e_l|<s_{i-1}$ is an equivalence relation, because $2s_{i-1}\le s_i$. Choose one point in each class, the point $x$ in its class, keep only the classes for which the $2s_{i-1}$-neighbourhood of the chosen point meets $D$, and move the chosen points to points $z_j$ of the net at distance at most $\frac1{10}r_0$, $z_0$ belonging to $x$. The points of $\mathrm{NC}_{b_+}(\mathbb F)$ within $s_0$ of a class lie in $B(z_j,2s_{i-1}+\frac1{10}r_0)=B(z_j,\frac12r_0)$, and $|z_j-z_l|\ge s_i-\frac15r_0\ge S$.
+
+(b) If $\mathbf z$ is counted, then all $z_j$ lie in the $r_0$-neighbourhood of $\mathrm{NC}_{2b_+}(\mathbb F)\cap B(y,10R_1)$. If this set is covered by $q$ discs of radius $s_0\le r_0$, then $\cN_y\le(Cq)^J$, and always $\cN_y\le R^{C}$. By Lemma~\ref{lem:clusters} the probability that $q\ge q'$ is at most $R^{-\delta q'/2}$ for $J\le q'\le Q_0$, where $Q_0$ is as large as we like if $\delta_6$ is small. So $\E\cN_y^2\le C$, and the Cauchy--Schwarz inequality gives the first statement.
+\end{proof}
+
+\emph{Regression.} For a structure $\mathbf z$ and $\mathbb F$ let $v_j=\mathbb F(z_j)$, $g_j=\nabla\mathbb F(z_j)$ and
+\begin{equation}\label{eq:regr}
+\mathbb F=\xi+\sum_jv_j\kappa_j+\sum_jg_j\cdot\kappa_j',
+\end{equation}
+where $\xi$ is independent of $(v,g)$. Then $\kappa_j\in\cH$, $\kappa_j(z_l)=\delta_{jl}$, $\nabla\kappa_j(z_l)=0$. By Lemma~\ref{lem:nondegB} there is $C_9$, which depends only on $J$, with
+\begin{equation}\label{eq:regression}
+\nm{\kappa_j}_\cH,\ \nm{\kappa_j}_{C^3}\le S^{-C_9},\qquad|\kappa_j-\delta_{jl}|+|\nabla\kappa_j|\le S^2\text{ on }B_l,\qquad|\kappa_j-\delta_{jl}|\le S^2\text{ on }B_l' .
+\end{equation}
+The last two bounds follow from the first one, since $r_0\le S^{M-1}$ and $r_1^2=S^{2C_9+4}$, if $M\ge3C_9+10$. Let
+\[
+\kappa_\Sigma=\sum_j\kappa_j,\qquad e_0=\tfrac1{100}b_+r_1 .
+\]
+So $\frac34\le\kappa_\Sigma\le\frac54$ on $\bigcup_jB_j'$.
+
+\subsection{The monotone lemma}\label{ss:monotone}
+
+\begin{lemma}\label{lem:move}
+Let $\psi$ have the structure $\mathbf z$ in the weak sense, and let $\chi_1,\chi_2\in C^2(D)$ satisfy $|\chi_i-\psi|+|\nabla(\chi_i-\psi)|\le2e_0$ on $D$. Let $G=\{\chi_1\ne\chi_2\}$, and let $\chi_2\ge\chi_1$ on $\bigcup_jB_j'$. Then every path in $\{\chi_1>0\}$ whose points have a distance of at least $1$ from $\partial D$ can be moved to a path in $\{\chi_2>0\}$, where all points move by at most $\frac14r_1$ and the points at distance at least $\frac12$ from $G$ do not move. The same holds for $\{\chi_1<0\}$ and $\{\chi_2<0\}$ if $\chi_2\le\chi_1$ on $\bigcup_jB_j'$.
+\end{lemma}
+
+\begin{proof}
+Let $\zeta$ be a continuous function with values in $[0,1]$, $\zeta=0$ on $\bigcup_jB(z_j,\frac12r_1)$ and at distance at least $\frac12$ from $G$, and $\zeta=1$ outside $\bigcup_jB(z_j,\frac34r_1)$ at distance at most $\frac14$ from $G$. Move the point $p$ of the path along the flow of $\nabla\chi_1/|\nabla\chi_1|^2$ during the time $\zeta(p)\max\{0,5e_0-\chi_1(p)\}$. At a point outside $\bigcup_jB_j$ with $0<\chi_1\le5e_0$ we have $|\psi|\le7e_0<\frac12b_+$. So $|\nabla\psi|>\frac12b_+$ and $|\nabla\chi_1|\ge\frac13b_+$, and the way is at most $15e_0/b_+<\frac14r_1$. Consider the end of the motion. If $\zeta(p)=1$, then $\chi_1\ge5e_0$ there, and $\chi_2\ge\chi_1-4e_0>0$. If $p\in B(z_j,\frac34r_1)$, the end lies in $B_j'$, and $\chi_2\ge\chi_1>0$ there. If $p$ has a distance of at least $\frac14$ from $G$, the end is not in $G$, and $\chi_2=\chi_1>0$.
+\end{proof}
+
+\begin{lemma}[monotone lemma]\label{lem:monotone}
+Let $\psi$ have the structure $\mathbf z$ in the weak sense, let $|\chi-\psi|+|\nabla(\chi-\psi)|\le e_0$ on $D$, and let $\chi$ have the property $A_\rho(x)$ for some $x\in\bigcup_jB_j$ with $B(x,\rho+1)\subset D$. Let $\sigma>0$, $\theta_s=\psi+s\kappa_\Sigma$, and suppose that
+\begin{itemize}
+\item[(i)] $|\theta_s-\psi|+|\nabla(\theta_s-\psi)|\le e_0$ on $D$ for $|s|\le\sigma$, and $\theta_{-\sigma}<\chi<\theta_\sigma$ on the closures of all $B_j'$;
+\item[(ii)] in $D$ critical zeros of $\theta_s$, $|s|\le\sigma$, occur only for finitely many $s$, one at a time, and they are non-degenerate.
+\end{itemize}
+Let $\eta=\frac1{20J}$. Then for some $s\in(-\sigma,\sigma)$ the function $\theta_s$ has the property $A_{\eta\rho}(y)$ for a point $y\in\bigcup_jB_j\cap B(x,\rho)$.
+\end{lemma}
+
+\begin{proof}
+\emph{A gap between the clusters.} Divide $\{\frac\rho2<|z-x|<\rho\}$ into $2J+1$ annuli of width $\frac\rho{4J+2}$. There are at most $J$ discs $B_j$, and each of them meets at most two of the annuli. So there are $r$ and $w=\frac\rho{8J+4}-1$ such that $r+w\le\rho-1$ and $\{r-w<|z-x|<r+w\}$ meets no $B_j$. Let $\beta$ be a smooth function with $\beta=0$ for $|z-x|\le r-\frac w2$, $\beta=1$ for $|z-x|\ge r$ and $|\nabla\beta|\le\frac4w$, and let
+\[
+\tilde\theta_s=(1-\beta)\theta_s+\beta\chi .
+\]
+Then $|\tilde\theta_s-\psi|+|\nabla(\tilde\theta_s-\psi)|\le2e_0$ on $D$. So a critical zero of $\tilde\theta_s$ in $D$ belongs to $\mathrm{NC}_{b_+/2}(\psi)$ and lies in some $B_j$. For $|z-x|\ge r$ we have $\tilde\theta_s=\chi$, and there $\chi$ has no critical zero in $B(x,\rho)$. Let $U=B(x,\rho-\frac12)$. The critical zeros of $\tilde\theta_s$ in $U$ lie in discs $B_j\subset B(x,r-w)$. There $\tilde\theta_s=\theta_s$ and $\partial_s\theta_s=\kappa_\Sigma>0$.
+
+\emph{Connections.} The four sectors of $\chi$ at $x$ are, in cyclic order, $P_1,N_1,P_2,N_2$, the $P_i$ positive. By \cite[Lemma~7.4]{FPP} they are joined inside $U$ to points $a_1,b_1,a_2,b_2$ of $\partial U$ in this cyclic order, $P_i$ to $a_i$ in $\{\chi>0\}$ and $N_i$ to $b_i$ in $\{\chi<0\}$. Let $E^+(s)$ be the statement that $a_1$ and $a_2$ are joined in $\{\tilde\theta_s>0\}\cap\overline U$, and $E^-(s)$ the statement that $b_1$ and $b_2$ are joined in $\{\tilde\theta_s<0\}\cap\overline U$. They exclude each other. Lower $\chi$ a little in a small disc about $x$. Then $b_1$ and $b_2$ are joined by a path through $x$ on which the new function is negative, and on $\bigcup_jB_j'$ the new function is still at least $\tilde\theta_{-\sigma}$, because $\theta_{-\sigma}<\chi$ there. The two functions differ only in $B(x,r)$. So by Lemma~\ref{lem:move} $E^-(-\sigma)$ holds. In the same way $E^+(\sigma)$ holds, so $E^-(\sigma)$ is false.
+
+\emph{The saddle.} Near $\partial U$ the function $\tilde\theta_s$ does not depend on $s$. As long as $\tilde\theta_s$ has no critical zero in $U$, the set $\{\tilde\theta_s<0\}\cap U$ changes by an isotopy that fixes $\partial U$, and $E^-(s)$ does not change. So there is a first $s$ after which $E^-$ fails, and then $\tilde\theta_s$ has a critical zero $y\in B_j\subset B(x,r-w)$, where the functions increase in $s$. At this $s$ the points $b_1$, $b_2$ are not joined in $\{\tilde\theta_s<0\}\cap\overline U$, but they are joined if $y$ is added to this set. So $y$ is a saddle, its two negative sectors are joined in $U$ to $b_1$ and to $b_2$, respectively, and they are not joined to each other in $U$. If the positive sectors at $y$ were joined in $B(y,\frac w2-1)\subset B(x,r-\frac w2)$, one of the negative sectors would be enclosed in this disc by Lemma~\ref{lem:loop2}, and it could not be joined to $\partial U$. So no two sectors at $y$ are joined in $B(y,\frac w2-1)$. In this disc $\tilde\theta_s=\theta_s$, and $\frac w2-1\ge\eta\rho$ for large $R$. By (ii) $y$ is the only critical zero of $\theta_s$ in $D$.
+\end{proof}
+
+Here we used the following elementary fact, see \cite[Lemma~3.1]{NLT}.
+
+\begin{lemma}\label{lem:loop2}
+Let $y$ be a zero saddle of a $C^3$ function $g$, and let the two positive sectors at $y$ be joined in $\{g>0\}\cap B$, where $B\ni y$ is an open disc. Then there is a Jordan curve in $(\{g>0\}\cap B)\cup\{y\}$ through $y$ that separates the two negative sectors at $y$. The same holds with the signs exchanged. \qed
+\end{lemma}
+
+\subsection{Functions close to \texorpdfstring{$\mathbb F$}{F}}\label{ss:harmful}
+Let $g$ be a $C^2$ function on $\mathbb M$, $q\in\mathbb M$ and $0<a\le b_-$. We call $q$ \emph{$(a,\rho)$-harmful} for $g$ if there is a $C^2$ function $\chi$ on $B(q,4R_1)$ with
+\[
+|\chi-g|+|\nabla(\chi-g)|\le b_-\text{ on }B(q,4R_1),\qquad|\chi-g|\le a\text{ on the }R^{-\delta_7}\text{-neighbourhood of }\mathrm{NC}_{b_+}(g),
+\]
+such that $\chi$ has the property $A_\rho(x)$ for some $x\in B(q,1)$.
+
+\begin{proposition}\label{prop:harmful}
+For $R^{-3}\le a\le b_-$ we have $\P\{q\text{ is }(a,\rho)\text{-harmful for }\mathbb F\}\le Ca\,\pi_4(\eta\rho)+O(R^{-28})$, where $\pi_4$ belongs to $\mathbb F$ and $\eta=\frac1{20J}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. A first moment.} For a structure $\mathbf z$ let $N_{\mathbf z}$ be the mean number of pairs $(y,s)$ with $|s|\le2a$ and $y\in\bigcup_jB_j$ for which $\mathbb F+s\kappa_\Sigma$ has a critical zero at $y$ with the property $A_{\eta\rho}(y)$ and has the structure $\mathbf z$ in the weak sense. We apply (Q3) to $(y,s)\mapsto(\mathbb F+s\kappa_\Sigma,\nabla(\mathbb F+s\kappa_\Sigma))(y)$. At a zero the determinant is $\kappa_\Sigma(y)\det\nabla^2(\mathbb F+s\kappa_\Sigma)(y)$ up to the sign. By (Q5) the law of $\mathbb F+s\kappa_\Sigma$ has a density with respect to that of $\mathbb F$. As $\nm{s\kappa_\Sigma}_\cH\le R^{-1}$, this density is at most $2$ outside an event of probability at most $e^{-R}$, which depends on $\mathbf z$. So
+\begin{equation}\label{eq:firstmoment}
+N_{\mathbf z}\le C\,a\int_{\bigcup_jB_j}\mu_y\bigl(A_{\eta\rho}(y),\ \mathbb F\text{ has }\mathbf z\text{ in the weak sense}\bigr)\,dy+e^{-R/2}.
+\end{equation}
+
+\emph{Step 2. Harmful points.} Let $q$ be harmful, and let $\chi$ and $x$ be as in the definition. Then $x\in\mathrm{NC}_{b_+}(\mathbb F)$, because $b_-<b_+$. By Lemma~\ref{lem:structures}(a) up to a negligible event $\mathbb F$ has a structure $\mathbf z$ with $|x-z_0|\le\frac1{10}r_0$. We apply Lemma~\ref{lem:monotone} with $\psi=\mathbb F$ and $\sigma=2a$. Its hypotheses hold: if $\delta_6$ is small, then $b_-=R^{-\delta}b_+\le e_0$, and $2a\nm{\kappa_\Sigma}_{C^1}\le CR^{-\delta}b_+S^{-C_9}\le e_0$; the discs $B_j'$ lie in the $R^{-\delta_7}$-neighbourhood of $\mathrm{NC}_{b_+}(\mathbb F)$, so $|\chi-\mathbb F|\le a<2a\kappa_\Sigma$ on them. Hypothesis (ii) holds almost surely for all structures simultaneously, by (Q2) and (Q3). So there is a pair $(y,s)$ that is counted in $N_{\mathbf z}$. Hence
+\[
+\P\{q\text{ is harmful}\}\le\sum_{\mathbf z:\,|z_0-q|\le2}N_{\mathbf z}+O(R^{-60}).
+\]
+
+\emph{Step 3. The sum over the structures.} The probability does not depend on $q$. So we take the mean over $q$ in $\cU$, where $\cU=X$, or $\cU=B(0,R^{10})$ in the case of the plane. Each structure with $z_0\in\cU$, or close to it, occurs for a set of points $q$ of area at most $C$. The number of the structures with $z_0$ in a given disc of radius $R_1$ is at most $R^C$. So by \eqref{eq:firstmoment} and Lemma~\ref{lem:structures}(b)
+\[
+\P\{q\text{ is harmful}\}\le\frac{C\,a}{|\cU|}\int_{\cU'}\E_{\mu_y}\bigl[\one_{A_{\eta\rho}(y)}\cN_y\bigr]\,dy+O(R^{-60})\le C\,a\,\bigl(\pi_4(\eta\rho)+R^{-28}\bigr)+O(R^{-60}),
+\]
+where $\cU'$ is the $4R_1$-neighbourhood of $\cU$.
+\end{proof}
+
+\section{Explicit exponents for four arms}\label{s:armsexplicit}
+
+\begin{lemma}[comparison]\label{lem:comparison}
+Let each of $\mathbb F$ and $\mathbb G$ be the random plane wave or the field $f$ for some $n\ge R^{5/2+5\delta}$. Then $\pi_4^{\mathbb G}(\eta\rho)\ge c\,\pi_4^{\mathbb F}(\rho)-R^{-20}$ for $R^{1/2}\le\rho\le R^{1+\delta}$ and $R\ge R_0$.
+\end{lemma}
+
+\begin{proof}
+Fix a point $q$ in both spaces, and define both fields with the same variables $\xi_k$ in polar coordinates about $q$. Let $a=R^{-2-6\delta}$. By Lemma~\ref{lem:couplingB}(b), since $\lambda^CR_1^3n^{-2}\le\lambda^CR^{3+3\delta-5-10\delta}$, we have $|\mathbb F-\mathbb G|+|\nabla(\mathbb F-\mathbb G)|\le\frac a4$ on $B(q,5R_1)$, up to a negligible event. Divide $B(q,1)$ into Borel sets $Q$ of diameter at most $R^{-\delta_6}$ and area at least $cR^{-2\delta_6}$. By (Q3) for the map $(x,u)\mapsto(\mathbb F-uK_q,\nabla(\mathbb F-uK_q))(x)$ on $Q\times[-\frac a4,\frac a4]$, where $K_q\ge\frac12$ on $B(q,1)$, and by (Q5), the mean number of pairs $(x,u)$ for which $\mathbb F-uK_q$ has the property $A_\rho(x)$ is at least $c\,a|Q|\,\pi_4^{\mathbb F}(\rho)-e^{-R}$. For a given function $\mathbb F$ these pairs belong to different critical points $x$ of $\mathbb F/K_q$, and by Lemma~\ref{lem:fewcrit} there are at most $K_0$ of them in $Q$, up to a negligible event. So with probability at least $c\,a|Q|\,\pi_4^{\mathbb F}(\rho)-O(R^{-28})$ there is such a pair with $x\in Q$. If there is one, then $q$ is $(a,\rho)$-harmful for $\mathbb G$, with $\chi=\mathbb F-uK_q$, and $x\in\mathrm{NC}_{b_+}(\mathbb G)\cap Q$. By Lemma~\ref{lem:clusters} up to a negligible event $\mathrm{NC}_{b_+}(\mathbb G)\cap B(q,1)$ meets at most $C$ of the sets $Q$. We sum over $Q$ and use Proposition~\ref{prop:harmful} for $\mathbb G$:
+\[
+c\,a\,\pi_4^{\mathbb F}(\rho)-O(R^{-27})\le C\,\P\{q\text{ is }(a,\rho)\text{-harmful for }\mathbb G\}\le C\,a\,\pi_4^{\mathbb G}(\eta\rho)+O(R^{-28}).
+\]
+Divide by $a$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:arms}]
+Let $R\ge R_0(\delta)$, and let $n'$ be an even number with $R^{5/2+5\delta}\le n'\le2R^{5/2+5\delta}$. By \cite[Theorem~1.3]{FPP} we have $\pi_4^{(n')}(\rho)\ge(n')^{-2}$ for every $\rho>0$. For large $R$ we have $R/\eta\le R^{1+\delta}$. So Lemma~\ref{lem:comparison} for the field of degree $n'$, the random plane wave and $\rho=R/\eta$ gives
+\[
+\pi_4^F(R)\ge c\,(n')^{-2}-R^{-20}\ge c\,R^{-5-10\delta}\qquad(R\ge R_0).
+\]
+Now let $n\ge R^{5/2+5\delta}$ be even or odd. Lemma~\ref{lem:comparison} for the random plane wave, the field of degree $n$ and $\rho=R/\eta$ gives $\pi_4^{(n)}(R)\ge c\,\pi_4^F(R/\eta)-R^{-20}\ge c\,R^{-5-10\delta}$. Here $\delta\in(0,\frac1{100})$ was arbitrary; replace it by $\frac\delta{10}$. For $1\le R\le R_0$ use that $\pi_4$ is decreasing, that $\pi_4^F(R_0)>0$, and that $\pi_4^{(n)}(R_0)\to\pi_4^F(R_0)$ for $n\to\infty$ \cite[Lemma~2.6]{NFA}.
+\end{proof}
+
+\begin{remark}\label{rem:five}
+(a) \emph{Why $5$.} With the coupling of Lemma~\ref{lem:couplingB} the difference of $f$ and $F$ in a disc of radius $R$ is of the order $R^3n^{-2}$. It has to be smaller than the level $R^{-2-o(1)}$ below which near-critical points become rare in this disc. This means $n\ge R^{5/2+o(1)}$, and the bound $n^{-2}$ for even $n$ becomes $R^{-5-o(1)}$. (b) In the audit records of this project there is a second proof of Theorem~\ref{thm:arms}. It moves the curvature $\kappa$ of the surface from $N^{-2}$ to $0$ and shows for the four-arm probability $y(\kappa)$ that $|y'|\le CR^{5+\eps}y^{1-\eps}+CR^{-c}$, with Gaussian integration by parts in a small independent part of the field.
+\end{remark}
+
+\subsection{Order of the constants}\label{ss:order}
+In Sections~\ref{s:nearcritical}--\ref{s:armsexplicit} the constants are chosen in this order: $\delta$; $J=\lceil130/\delta\rceil$ and $\eta=\frac1{20J}$; $Q_0\ge CJ/\delta$ and the exponents $C_q$ in Lemma~\ref{lem:nondegB} for $q\le Q_0$; $C_9$, which depends on $J$; $M\ge3C_9+10$; then $\delta_6$ so small that $\delta_6C_q\le1$ for $q\le Q_0$ and $2\delta_6\le\delta$; then $\delta_7=\frac12\delta_6M^{-J^2-1}$, $K_0=K_0(\delta_6)$, and at the end $R_0$.
+
+\section{From saddles to large components}\label{s:components}
+In this section we prove Theorem~\ref{thm:explicit}. Let $N_R$ be the number of components of $\{f=0\}\subset X$ of diameter at least $R$. Let $0<\eps<\frac1{10}$. We show that
+\begin{equation}\label{eq:goal}
+\E N_R\ge c_\eps\,n^2R^{-7-5\eps}\qquad(1\le R\le cn).
+\end{equation}
+There is a nodal component of diameter at least $R$ with probability at least $\frac12$ for $1\le R\le cn$ \cite[Theorem~4(a)]{LNC}. So $\E N_R\ge\frac12$, and \eqref{eq:goal} is trivial if $n^2R^{-7-5\eps}\le C$. For bounded $R$ see \cite[Theorem~1.1(a)]{FPP}. So we assume that $R_0(\eps)\le R\le n^{2/7}$. Let $\lambda=\log R$.
+
+\emph{The idea.} Near-critical points of $f$ at the level $R^{-2-\eps}$ are rare in a disc of radius $R$, so they form small clusters. For each cluster we compare the function in which all its near-critical points are lowered with the one in which they are raised. The cluster is essential if this changes the connections between distant arcs of the nodal set. By Theorem~\ref{thm:arms} many clusters are essential. By Euler's formula there are at least as many domains that are affected as there are essential changes. For one such domain we use a small independent part of the field: with probability at least $R^{-\eps}$ it lowers the function at all essential clusters that this domain touches, so that the domain becomes a nodal domain of its own, and does not matter elsewhere. In \cite{FPP} the levels had to be a high power of the four-arm probability, and only for this reason the exponent there was large.
+
+\subsection{Clusters}\label{ss:clusters}
+Let $k=\lceil200/\eps\rceil$, and let $e\in(0,\frac\eps8)$ be small, depending on $k$. Let $h,f_2$ be independent copies of $f$, and let
+\[
+t_c=R^{-2-\eps},\quad\mathcal C=\mathrm{NC}_{t_c}(h),\quad r_0=R^{-e},\quad R_i=4\cdot100^i\,R\ (0\le i\le2k+2),\quad\rho_*=R_{2k+2}.
+\]
+We have $\mathcal C=-\mathcal C$. A point $x\in\mathcal C$ is \emph{good} if $\mathcal C\cap B(x,\rho_*)$ contains at most $k$ points with mutual distances at least $r_0$. Then these points lie in at most $k$ discs of radius $r_0$. Each of these discs meets at most two of the $2k+1$ annuli $\{R_i<d(x,\cdot)\le R_{i+1}\}$, $0\le i\le2k$, and the one that contains $x$ meets none. Let $i(x)$ be the smallest $i\le2k$ for which the annulus does not meet $\mathcal C$. Choose good points $x_1,x_2,\dots$ one after the other, in pairs $\pm x_j$, each time with the largest possible $i(x_j)$, and remove after each step the points of $\mathcal C$ in $B(\pm x_j,R_{i(x_j)})$. The \emph{clusters} are the sets $\mathfrak c=\mathcal C\cap B(x_j,R_{i(x_j)})$. If two of the discs $B(x_j,3R_{i(x_j)})$ and $B(x_l,3R_{i(x_l)})$, $j<l$, had a common point, then $d(x_j,x_l)\le6R_{i(x_j)}<R_{i(x_j)+1}$, and $x_l$ would have been removed. So these discs are disjoint, and every good point lies in exactly one cluster.
+
+For a cluster $\mathfrak c=\mathcal C\cap B(x_j,R_i)$ let $B_{\mathfrak c}$ be the closed disc about $x_j$ with a radius of the form $2R_i+l\in[2R_i,3R_i-1]$, $l\in\{0,\dots,79\}$, such that no $x\in\partial B_{\mathfrak c}$ satisfies $|h(x)|,|\partial_sh(x)|\le t_c$, where $\partial_s$ is the derivative along the circle. Let $\cK$ be the set of the clusters for which such a radius exists. Then $\mathcal C\cap B_{\mathfrak c}=\mathfrak c$, and the distance of $\mathfrak c$ from $\partial B_{\mathfrak c}$ is at least $4R$. Let $\chi_{\mathfrak c}$ be a smooth function with $\chi_{\mathfrak c}=1$ on $\{d(\cdot,\mathfrak c)\le r_0\}$, $\chi_{\mathfrak c}=0$ on $\{d(\cdot,\mathfrak c)\ge2r_0\}$, $0\le\chi_{\mathfrak c}\le1$, $|\nabla\chi_{\mathfrak c}|\le C/r_0$. The set $\{d(\cdot,\mathfrak c)\le2r_0\}$ has at most $k$ components. We call them the \emph{spots} of $\mathfrak c$; their diameters are at most $6kr_0$. The choices are made such that everything is invariant under $x\mapsto-x$.
+
+\begin{itemize}
+\item[(P)] \emph{Let $|g-h|+|\nabla(g-h)|\le\frac12t_c$ at all points at distance at least $r_0$ from $\mathcal C$ in a disc $B_{\mathfrak c}$. Then $g$ has no critical zero there, and $g$ restricted to $\partial B_{\mathfrak c}$ has only simple zeros. If $g_s$, $0\le s\le1$, is a $C^1$ family of such functions that does not depend on $s$ at the points at distance less than $r_0$ from $\mathcal C$, then the sets $\{g_s>0\}$ change by an isotopy.} This is clear, because $|h|>t_c$ or $|\nabla h|>t_c$ at the points in question.
+\end{itemize}
+
+\subsection{Patterns}\label{ss:patterns}
+Let $\mathfrak c\in\cK$, and let $g$ be a function on $B_{\mathfrak c}$ as in (P). The zeros of $h$ divide $\partial B_{\mathfrak c}$ into positive and negative arcs, and those of $g$ correspond to them. Let $\cP_{\mathfrak c}(g)$ be the partition of the set of the positive arcs that is given by the connections in $\{g>0\}\cap B_{\mathfrak c}$, and $\cN_{\mathfrak c}(g)$ the one of the negative arcs given by $\{g<0\}\cap B_{\mathfrak c}$. The elements of the partitions are called \emph{blocks}. If there are $2m\ge2$ arcs, then the $m$ nodal arcs of $g$ with end points on $\partial B_{\mathfrak c}$ divide $B_{\mathfrak c}$ into $m+1$ regions, and to each region belongs exactly one block; so $\#\cP_{\mathfrak c}(g)+\#\cN_{\mathfrak c}(g)=m+1$.
+
+Let $\bar\theta>0$ be a small number, to be chosen below, with $\bar\theta\le R^{-e}t_cr_0$. For $0<t\le\bar\theta$ let
+\[
+e_{\mathfrak c}(t)=\#\cP_{\mathfrak c}(h-t\chi_{\mathfrak c})-\#\cP_{\mathfrak c}(h+t\chi_{\mathfrak c})\ge0,\qquad V(t)=\E\sum_{\mathfrak c\in\cK}e_{\mathfrak c}(t).
+\]
+Since the first partition becomes finer and the second one coarser when $t$ increases, $e_{\mathfrak c}$ and $V$ are nondecreasing. Fix $\tau\in(0,\frac12\bar\theta]$, and let
+\[
+g^\pm=h\pm\tau\sum_{\mathfrak c\in\cK}\chi_{\mathfrak c}.
+\]
+Almost surely $0$ is a regular value of $g^\pm$. A cluster $\mathfrak c\in\cK$ is \emph{essential} if $e_{\mathfrak c}(\tau)\ge1$. A block of $\cP_{\mathfrak c}(g^-)$ is \emph{merging} if it is not a block of $\cP_{\mathfrak c}(g^+)$, and a block of $\cN_{\mathfrak c}(g^+)$ is merging if it is not a block of $\cN_{\mathfrak c}(g^-)$. Let $\cW^+$ be the set of the positive nodal domains of $g^-$ that contain a merging block of some $\cP_{\mathfrak c}(g^-)$, $\cW^-$ the set of the negative nodal domains of $g^+$ that contain a merging block of some $\cN_{\mathfrak c}(g^+)$, and $\cW=\cW^+\cup\cW^-$.
+
+\begin{lemma}\label{lem:eulerB}
+$\#\cW\ge\sum_{\mathfrak c\in\cK}e_{\mathfrak c}(\tau)$.
+\end{lemma}
+
+\begin{proof}
+For a function $g$ let $n_+(g)$ and $n_-(g)$ be the numbers of its positive and of its negative nodal domains that meet $\bigcup_{\mathfrak c\in\cK}\partial B_{\mathfrak c}$. We show
+\begin{equation}\label{eq:eulerB}
+\bigl[n_+(g^-)-n_+(g^+)\bigr]+\bigl[n_-(g^+)-n_-(g^-)\bigr]=\sum_{\mathfrak c\in\cK}e_{\mathfrak c}(\tau).
+\end{equation}
+Outside the discs $B_{\mathfrak c}$ the functions $g^\pm$ are equal to $h$. So $n_\pm$ depends only on the set $\{h>0\}$ outside the discs and on the patterns in the discs. In each disc $\cP_{\mathfrak c}(g^-)$ is finer than $\cP_{\mathfrak c}(g^+)$. Both are non-crossing partitions of the positive arcs, and there is a chain of $e_{\mathfrak c}(\tau)$ steps from the first one to the second one through non-crossing partitions such that in every step two positive blocks are joined by a bridge and one negative block is divided into two. Consider one step, in which a bridge joins the positive blocks $P_1$ and $P_2$ and divides a negative block into $N_1$ and $N_2$. If $P_1$ and $P_2$ belong to one domain before the step, then a path between them in this domain and the bridge form a closed curve on which the new function is positive and which separates $N_1$ from $N_2$. So $n_-$ grows by $1$, and $n_+$ is unchanged. If $P_1$ and $P_2$ belong to different domains, $n_+$ decreases by $1$. In this case $N_1$ and $N_2$ still belong to one domain. Otherwise a simple closed curve in the new positive set separates them; since they were connected at the place of the bridge, this curve passes over the bridge an odd number of times; so one of its pieces outside the bridge joins $P_1$ to $P_2$, a contradiction. In both cases $n_--n_+$ grows by $1$. This proves \eqref{eq:eulerB}.
+
+A positive domain of $g^-$ that meets $\bigcup\partial B_{\mathfrak c}$ and contains no merging block has in every $B_{\mathfrak c}$ only blocks that are also blocks of $\cP_{\mathfrak c}(g^+)$. So the domain of $g^+$ that contains it meets exactly the same arcs. Different domains of this kind give different domains of $g^+$. Hence there are at most $n_+(g^+)$ of them, and $\#\cW^+\ge n_+(g^-)-n_+(g^+)$. In the same way $\#\cW^-\ge n_-(g^+)-n_-(g^-)$. Now use \eqref{eq:eulerB}.
+\end{proof}
+
+\begin{lemma}\label{lem:sizeB}
+Let $w\in\cW^+$ contain the merging block $Y$ of $\cP_{\mathfrak c}(g^-)$. Let $x_Y$ be a point of an arc of $Y$ at which $h$ is maximal on this arc. Then $h(x_Y)>t_c$, and there is a path in $w\cap\{h>0\}\cap B_{\mathfrak c}\cap\{d(\cdot,\mathfrak c)\ge2r_0\}$ from $x_Y$ to a point with $d(\cdot,\mathfrak c)=2r_0$. In particular $\diam w\ge3R$. The same holds for $\cW^-$ with $-h$ in place of $h$.
+\end{lemma}
+
+\begin{proof}
+At $x_Y$ we have $\partial_sh=0$, so $h(x_Y)>t_c$ by the choice of $\partial B_{\mathfrak c}$. (If $\partial B_{\mathfrak c}$ contained no zero of $h$, there would be only one arc and no merging block.) Suppose that the component of $\{g^->0\}\cap B_{\mathfrak c}$ that contains $Y$ does not meet $\{d(\cdot,\mathfrak c)\le2r_0\}$. Then $g^+=g^-$ in a neighbourhood of its closure, so it is a component of $\{g^+>0\}\cap B_{\mathfrak c}$, and $Y$ is a block of $\cP_{\mathfrak c}(g^+)$, a contradiction. Where $d(\cdot,\mathfrak c)\ge2r_0$ in $B_{\mathfrak c}$, we have $g^-=h$.
+\end{proof}
+
+\begin{lemma}\label{lem:essential}
+Let $y$ be a critical point of $h$ with $|h(y)|\le\frac\tau4$ that is a good point of $\mathcal C$ and belongs to the cluster $\mathfrak c\in\cK$. Let $h_y=h-h(y)K_y$ have a zero saddle at $y$ with the property $A_{\rho_*}(y)$. Then $\mathfrak c$ is essential.
+\end{lemma}
+
+\begin{proof}
+We have $B_{\mathfrak c}\subset B(y,4R_{i})\subset B(y,\rho_*)$ for the index $i$ of the cluster. By \cite[Lemma~7.4]{FPP} the branches of $\{h_y=0\}$ at $y$ leave $B_{\mathfrak c}$. So the two positive sectors at $y$ lie in different components $S_1,S_2$ of $\{h_y>0\}\cap B_{\mathfrak c}$, and these contain arcs of $\partial B_{\mathfrak c}$, which correspond to positive arcs $I_1,I_2$ of $h$ by (P). We have $|h_y-h|\le\frac\tau4$, and $\nabla K_y$ is bounded. Let
+\[
+w_1=h_y-\tfrac\tau2\chi_{\mathfrak c},\qquad w_2=w_1+\tfrac\tau4(1-\chi_{\mathfrak c}).
+\]
+Then $g^-=h-\tau\chi_{\mathfrak c}\le w_2$ on $B_{\mathfrak c}$. By (P), applied to the family $w_1+s(w_2-w_1)$, the functions $w_1$ and $w_2$ have the same pattern. As $\{w_1>0\}\subset\{h_y>0\}$, the arcs $I_1$ and $I_2$ are not connected in $\{w_1>0\}\cap B_{\mathfrak c}$, hence not in $\{g^->0\}\cap B_{\mathfrak c}$. In the same way $g^+\ge h_y+\frac\tau2\chi_{\mathfrak c}-\frac\tau4(1-\chi_{\mathfrak c})$, and the right side has the pattern of $h_y+\frac\tau2\chi_{\mathfrak c}$, for which $S_1$ and $S_2$ are joined through $y$. So $I_1$ and $I_2$ are connected in $\{g^+>0\}\cap B_{\mathfrak c}$, and $e_{\mathfrak c}(\tau)\ge1$.
+\end{proof}
+
+\subsection{The number of essential changes and the choice of the noise level}\label{ss:levels}
+We fix a covering of $X$ by at most $Cn^2$ discs $Q$ of radius $1$, invariant under $x\mapsto-x$. A disc $Q$ is \emph{bad} if it contains a point of $\mathcal C$ that is not good or belongs to a cluster outside $\cK$. In this section ``negligible'' refers to one disc $Q$: an event that depends on $h$ in $B(Q,C_kR)$ and has probability $O(R^{-60})$. If $e$ is small, then
+\begin{equation}\label{eq:badB}
+\P\{Q\text{ is bad}\}=O(R^{-60}).
+\end{equation}
+Indeed, by the proof of Lemma~\ref{lem:clusters}, with $t_c$ in place of $b$ and $r_0=R^{-e}$ in place of $s$, a disc of radius $CR$ contains $k+1$ points of $\mathcal C$ with mutual distances at least $r_0$ with probability at most $(C\lambda^2R^2t_c)^{k+1}R^{eC_{k+1}}\le R^{-\eps k/2}$, up to a negligible event. If a cluster near $Q$ is not in $\cK$, then all the $80$ circles about its centre have a point with $|h|,|\partial_sh|\le t_c$. These circles have mutual distances of at least $1$, so by Lemma~\ref{lem:nondegB} and a net argument this has probability at most $R^{C}(C\lambda^2Rt_c)^{80}$, where $C$ is an absolute constant that comes from the position of the centre and is at most $5$.
+
+\begin{lemma}\label{lem:Vbounds}
+For $R^{-2-2\eps}\le\tau\le\frac12\bar\theta$ we have $V(\tau)\ge\E\,\#\{\mathfrak c\in\cK\text{ essential}\}\ge n^2R^{-7-4\eps}$, and $V(t)\le n^2R^3$ for all $t\le\bar\theta$.
+\end{lemma}
+
+\begin{proof}
+Let $p=\pi_4^{(n)}(\rho_*)$. As $\rho_*=C_kR$ and $R\le n^{2/7}$, Theorem~\ref{thm:arms} gives $p\ge R^{-5-\eps}$. By \cite[Section~7.3]{FPP} the function $h_y$ has, given $\nabla h(y)=0$ and $h(y)=v$, the law of $f^\circ$, that is, of $f$ given $f(o)=0$, $\nabla f(o)=0$, and $|\det\nabla^2h(y)|=|\det\nabla^2h_y(y)|+O(v^2)$. So the mean number of critical points $y\in Q$ of $h$ with $|h(y)|\le\frac\tau4$ for which $h_y$ has the property $A_{\rho_*}(y)$ is at least $c\,\tau\,(p-C\tau^2\gamma_*)$, where $\gamma_*$ is the probability of this property for $f^\circ$ without the weight. As the weight is the square of the length of a Gaussian vector in the plane, $\gamma_*\le Cp^{1/2}$. So the mean number is at least $c\,\tau p$, since $\tau^2p^{1/2}\le R^{-4}p^{1/2}\ll p$. By \eqref{eq:badB} the points $y$ in bad discs contribute at most $R^{-20}$. By Lemma~\ref{lem:fewcrit} a disc of radius $r_0$ contains at most $K_0(e)$ critical points of $h$, up to a negligible event, and a cluster is covered by $k$ such discs. So by Lemma~\ref{lem:essential} the mean number of essential clusters is at least $c_kn^2(\tau p-R^{-20})\ge n^2R^{-7-4\eps}$. The upper bound for $V$ holds because $e_{\mathfrak c}(t)$ is at most the number of zeros of $h$ on $\partial B_{\mathfrak c}$, and the mean of the largest number of zeros on a circle with centre in $Q$ and radius at most $\rho_*$ is at most $CR^2$, by Jensen's formula as in \cite[(7.9)]{FPP}.
+\end{proof}
+
+Let $a_0>0$ be small, $A_1$ large, and $\vartheta\in(0,1)$. We put
+\begin{equation}\label{eq:levelsB}
+\tau=a_0\,\vartheta\,\lambda^{1/2},\qquad\bar\theta=2A_1\,\vartheta\,\lambda^{1/2},\qquad a_1=\frac{a_0^2}{100}.
+\end{equation}
+With $\vartheta_j=(2A_1/a_0)^{-j}\,\vartheta_0$, $\vartheta_0=R^{-2-\eps-3e}$, the number $\bar\theta$ for $\vartheta_{j+1}$ is the number $\tau$ for $\vartheta_j$. By Lemma~\ref{lem:Vbounds} there is $j\le12/a_1$ such that for $\vartheta=\vartheta_{j+1}$
+\begin{equation}\label{eq:pigeon}
+V(\bar\theta)\le R^{a_1}V(\tau);
+\end{equation}
+otherwise $V$ would grow by more than the factor $R^{12}$ between the two bounds of the lemma. We fix this $\vartheta$. For large $R$ the hypotheses $\bar\theta\le R^{-e}t_cr_0$ and $\tau\ge R^{-2-2\eps}$ hold. Let
+\begin{equation}\label{eq:noise}
+f=\cos\vartheta\,h+\sin\vartheta\,f_2,\qquad u=\tan\vartheta\,f_2,\qquad\text{so that }\ f=\cos\vartheta\,(h+u).
+\end{equation}
+
+\subsection{Domains that touch few spots}\label{ss:touch}
+A domain $w\in\cW$ \emph{touches} a spot if it meets it. Let $A_0=A_0(e)$ be the number in Lemma~\ref{lem:circles}.
+
+\begin{lemma}\label{lem:touch}
+\textup{(i)} For every $Q$ let $a_Q$ be the number of elements of $\cW$ that meet the disc of radius $3$ about the centre of $Q$. Then $\P\{a_Q\ge m\}\le Ce^{-cm}$ for $m\ge1$. \textup{(ii)} Up to a negligible event every spot in $Q$ is touched by at most $2A_0$ elements of $\cW$. \textup{(iii)} The mean number of the $w\in\cW$ that touch more than $T_0:=20kA_0$ spots of essential clusters is at most $\frac1{10}V(\tau)+n^2R^{-20}$.
+\end{lemma}
+
+\begin{proof}
+(i) By Lemma~\ref{lem:sizeB} an element of $\cW$ that meets this disc meets all circles of radius between $4$ and $5$ about the centre $q$ of $Q$. Near $q$ there are at most $k$ spots, up to those of other clusters, which have a distance of at least $R$, and their diameters are at most $6kr_0$. So there is such a circle on which $g^\pm=h$. So $a_Q$ is at most $2$ plus the number of zeros of $h$ on this circle, and this is estimated by Jensen's formula as in \cite[(7.9)]{FPP}, uniformly in the radius. (ii) Let $y\in\mathfrak c$ be a point of the spot. The $k$ spots of $\mathfrak c$ meet circles about $y$ whose radii form a set of measure at most $6k^2r_0$. So there is a circle about $y$ with a radius between $7kr_0$ and $20k^2r_0$ that meets no spot. On this circle $g^\pm=h$, and by Lemma~\ref{lem:circles} $h$ has at most $2A_0$ zeros on it, up to a negligible event. Every element of $\cW$ that touches the spot crosses the circle; so there are at most $A_0$ of each sign. (iii) By (i) and (ii) the mean number of pairs of an element of $\cW$ and a spot of an essential cluster touched by it is at most $2kA_0\,\E\#\{\mathfrak c\text{ essential}\}+n^2R^{-20}$, and $\#\{\mathfrak c\text{ essential}\}\le\sum_{\mathfrak c}e_{\mathfrak c}(\tau)$.
+\end{proof}
+
+\subsection{Antipodal spots}\label{ss:antipodal}
+For odd $n$ all functions in $\cH$ are odd, so a function cannot be lowered at $y$ and at $-y$. Therefore we have to exclude domains that touch two nearly antipodal spots. Let $\kappa_1\in(0,\frac1{10})$ be an absolute constant.
+
+\begin{lemma}\label{lem:antipodal}
+Let $n$ be odd, and let $\cA$ be the set of the $w\in\cW$ that touch two spots $Y$, $Y'$ of essential clusters such that the distance of $Y$ and $-Y'$ is less than $\kappa_1$. Then $\E\,\#\cA\le C\lambda+n^2R^{-20}$.
+\end{lemma}
+
+\begin{proof}
+Consider $\cA^+=\cA\cap\cW^+$; for $\cW^-$ replace $h$ by $-h$. For $w\in\cA^+$ there are points $p,p'\in w$ with $d(p,-p')<2\kappa_1$, because the spots are small. Let $\zeta_w$ be the closed curve on the projective plane $X/{\pm}$ that consists of the image of a path in $w$ from $p$ to $p'$ and of the image of the geodesic segment $\sigma_w$ from $p'$ to $-p$. It has a lift from $p$ to $-p$, so it is not contractible. Let $w_1\ne w_2$ be two elements of $\cA^+$. By (Q6) $\zeta_{w_1}$ and $\zeta_{w_2}$ intersect. The domains $w_1$ and $w_2$ are disjoint. As $n$ is odd and the clusters are chosen symmetrically, $g^-(-x)=-g^+(x)$. So $-w_2$ is a component of $\{g^+<0\}$, and it does not meet $w_1\subset\{g^->0\}$, because $g^-\le g^+$. Hence the intersection lies on the image of $\sigma_{w_1}$ or of $\sigma_{w_2}$. Both ends of $\pm\sigma_{w_2}$ belong to $w_2\cup-w_2$. So $w_2$ or $-w_2$ comes closer than $1$ to the point $p'$ of $w_1$, or the other way round.
+
+For $w\in\cA^+$ let $Q_w$ be a disc of the covering that contains the point $p'$ of $w$. Let $\cA_1$ be the set of the $w\in\cA^+$ with $a_{Q_w}+a_{-Q_w}>C_1\lambda$. If $C_1$ is large, Lemma~\ref{lem:touch}(i) gives $\E\#\cA_1\le\sum_Q\E[a_Q\one\{a_Q+a_{-Q}>C_1\lambda\}]\le n^2R^{-20}$. Each of the pairs of different elements of $\cA^+\setminus\cA_1$ is counted in the number $a_{Q_w}+a_{-Q_w}\le C_1\lambda$ of at least one of its elements $w$. So $\#(\cA^+\setminus\cA_1)\le2C_1\lambda+1$.
+\end{proof}
+
+\begin{lemma}\label{lem:dual}
+For every $m$ there are $C_m$ and $n_m$ with the following property. Let $n\ge n_m$, and let $y_1,\dots,y_m\in X$ be points with $d(y_i,-y_j)\ge\kappa_1$ for all $i,j$ if $n$ is odd, and arbitrary points if $n$ is even. Then there is $\ph\in\cH$ with $\ph(y_j)\ge1$ for all $j$, $\nm\ph_\cH\le C_m$ and $|\ph(x)|+|\nabla\ph(x)|\le C_m\sum_j(1+d^*(x,y_j))^{-1/2}$.
+\end{lemma}
+
+\begin{proof}
+Let $k_0$ be the point of the convex hull of $K_{y_1},\dots,K_{y_m}$ with the smallest norm. If $k_0\ne0$, then $\ip{k_0}{K_{y_j}}\ge\nm{k_0}^2$ for all $j$, and $\ph=k_0/\nm{k_0}^2$ has the required properties if $\nm{k_0}$ is bounded from below. Suppose that this is false. Then there are $n\to\infty$, points $y_j$ and weights $p_j\ge0$, $\sum_jp_j=1$, with $\nm{\sum_jp_jK_{y_j}}\to0$. We have $K_{-y}=(-1)^nK_y$. As in the proof of \cite[Lemma~2.2]{FPP}, after replacing some of the points by their antipodes and passing to a subsequence, we get different points $z_i\in\R^2$ and a relation $\sum_ic_iF(z_i)=0$, where $c_i$ is a sum of limits of weights $p_j$, with the sign $-1$ if $n$ is odd and $y_j$ was replaced. For odd $n$ all weights that contribute to one $c_i$ have the same sign, because otherwise two points $y_j$, $-y_l$ would be close to each other. So not all $c_i$ are $0$, for a suitable group of points. This contradicts the linear independence of the values of $F$ at different points.
+\end{proof}
+
+\subsection{Isolation of one domain}\label{ss:isolation}
+Let $w\in\cW^+$, let $\cT(w)$ be the set of the spots of essential clusters that $w$ touches, and let $\cK_s(w)$ be the set of the clusters $\mathfrak c\in\cK$ that are not essential and for which $w$ contains a block of $\cP_{\mathfrak c}(g^-)$ that is not a block of $\cP_{\mathfrak c}(h+\bar\theta\chi_{\mathfrak c})$. Let
+\[
+\mathcal O_w=\{d(\cdot,w)\le1\}\cup\bigcup\{B_{\mathfrak c}:\mathfrak c\in\cK,\ B_{\mathfrak c}\cap w\ne\emptyset\},
+\]
+and let $\cE_w$ be the event that
+\begin{itemize}
+\item[(a)] $u\le-2\tau$ on all spots in $\cT(w)$;
+\item[(b)] $u\le\tau$ on $\{d(\cdot,\mathfrak c)\le2r_0\}$ for all $\mathfrak c\in\cK_s(w)$;
+\item[(c)] $|u|,|\nabla u|\le\frac12\bar\theta$ at all points at distance at most $1$ from $\mathcal O_w$.
+\end{itemize}
+
+\begin{lemma}\label{lem:isolation}
+Suppose that no bad disc comes within the distance $2$ of $\mathcal O_w$. On $\cE_w$ there is a nodal domain $D_w\subset\{f>0\}$ of $f$ with $\diam D_w\ge3R-1$. If $w\ne w'$ are two elements of $\cW^+$ with this property and $\cE_w\cap\cE_{w'}$ occurs, then $D_w\ne D_{w'}$.
+\end{lemma}
+
+\begin{proof}
+For a spot $Y$ of $\mathfrak c$ let $\chi_Y=\chi_{\mathfrak c}$ on $Y$ and $\chi_Y=0$ elsewhere. So $\chi_{\mathfrak c}=\sum_Y\chi_Y$, and $\{\chi_Y>0\}$ lies in the interior of $Y$. Let
+\[
+U^0=h+\sum_Y\alpha_Y\chi_Y,\qquad U=U^0+\bar\theta\Bigl(1-\sum_Y\chi_Y\Bigr),
+\]
+where the sums run over the spots of all clusters in $\cK$, $\alpha_Y=-\tau$ for $Y\in\cT(w)$, $\alpha_Y=\tau$ for the spots of the clusters in $\cK_s(w)$, and $\alpha_Y=\bar\theta$ for all other spots. By (a)--(c) $h+u\le U$ on $\mathcal O_w$; look separately at the points outside the spots and at those in a spot of each of the three kinds, and note that $\tau\le\bar\theta$.
+
+\emph{The domain of $U^0$.} Outside the discs $B_{\mathfrak c}$ we have $U^0=g^-=h$. Let $B_{\mathfrak c}\cap w\ne\emptyset$. If $\mathfrak c$ is essential, then $U^0=g^-$ on $\overline w\cap B_{\mathfrak c}$, because the two functions differ only in the interior of spots that $w$ does not touch. So the components of $w\cap B_{\mathfrak c}$ are components of $\{U^0>0\}\cap B_{\mathfrak c}$. If $\mathfrak c$ is not essential, then the blocks of $\cP_{\mathfrak c}(g^-)$ contained in $w$ are blocks of $\cP_{\mathfrak c}(U^0)$: for $\mathfrak c\in\cK_s(w)$ because $\cP_{\mathfrak c}(h+\tau\chi_{\mathfrak c})=\cP_{\mathfrak c}(g^-)$, and for the others by the definition of $\cK_s(w)$. So the positive domain $w^0$ of $U^0$ that contains the part of $w$ outside the discs $B_{\mathfrak c}$ meets exactly the same arcs of the circles $\partial B_{\mathfrak c}$ as $w$, and it is contained in $w\cup\bigcup\{B_{\mathfrak c}:B_{\mathfrak c}\cap w\ne\emptyset\}$.
+
+\emph{The domain of $U$.} By (P) and since there is no bad disc near $\mathcal O_w$, the family $U^0+s\bar\theta(1-\sum\chi_Y)$, $0\le s\le1$, has no critical zero in $\mathcal O_w$ that depends on $s$ and no tangency on the circles $\partial B_{\mathfrak c}$, and its nodal lines move by at most $2\bar\theta/t_c\le\frac12$. Let $\hat w\subset\mathcal O_w$ be the positive domain of $U$ that corresponds to $w^0$. The arcs of the circles that it meets correspond to those of $w$. On $\partial\hat w$ we have $h+u\le U=0$. So a domain of $\{f>0\}$ that meets $\hat w$ is contained in $\hat w$.
+
+\emph{A large domain in $\hat w$.} Let $\mathfrak c$ be a cluster with a merging block $Y_0\subset w$, let $x_{Y_0}$ and the path from this point to $\{d(\cdot,\mathfrak c)=2r_0\}$ in $\{h>0\}$ be as in Lemma~\ref{lem:sizeB}. Move the points of the path along the flow of $\nabla h/|\nabla h|^2$ during the time $\max\{0,\bar\theta-h\}$. Where $0\le h\le\bar\theta$ at distance at least $r_0$ from $\mathcal C$, we have $|\nabla h|>t_c$. So the points move by at most $\bar\theta/t_c\le\frac12r_0$, the point $x_{Y_0}$ does not move, because $h(x_{Y_0})>t_c$, and $h\ge\bar\theta$ on the new path. On this path $U\ge h-\tau>0$, so it lies in $\hat w$, and $h+u\ge\frac12\bar\theta>0$ by (c), so it lies in one domain $D_w$ of $\{f>0\}$, and $D_w\subset\hat w$. Its diameter is at least $4R-1$.
+
+If $D_w=D_{w'}$, then the point $x_{Y_0'}$ that belongs to $w'$ lies in $\hat w$. So the arc of $\partial B_{\mathfrak c'}$ that contains it corresponds to an arc that $w$ meets, and this arc is contained in $w$ and in $w'$, a contradiction.
+\end{proof}
+
+For $w\in\cW^-$ we apply the lemma to $-h$ and $-f_2$, and get a domain of $\{f<0\}$.
+
+\begin{lemma}\label{lem:probability}
+Let $w\in\cW^+$ touch at most $T_0$ spots of essential clusters, let $w\notin\cA$ if $n$ is odd, let $\#\cK_s(w)\le R^{2a_1}$, and let $w$ meet at most $R^{10}$ of the discs $Q$. Then $\P(\cE_w\mid h)\ge R^{-C_*a_0^2}$, where $C_*$ depends only on $T_0$ and $\kappa_1$, if $A_1$ is large and $R\ge R_0$.
+\end{lemma}
+
+\begin{proof}
+Choose a point $y_Y$ in every spot $Y\in\cT(w)$, and take $\ph$ from Lemma~\ref{lem:dual} for these points; this is possible, because $w\notin\cA$. Since the diameters of the spots tend to $0$, $\ph\ge\frac12$ on all $Y\in\cT(w)$. We have $1\le\nm\ph\le C_*$. Let $\hat\ph=\ph/\nm\ph$ and $f_2=\zeta\hat\ph+f_2^\perp$, where $\zeta$ is a standard normal variable, independent of $f_2^\perp$ and of $h$. Let $s_*=8a_0\nm\ph\lambda^{1/2}$ and suppose that $-s_*-1\le\zeta\le-s_*$. This has probability at least $ce^{-(s_*+1)^2/2}\ge R^{-C_*a_0^2}$ for large $R$. Then $\zeta\hat\ph\le-4a_0\lambda^{1/2}$ on the spots in $\cT(w)$. We show that the following holds with probability at least $\frac12$.
+\begin{itemize}
+\item $|f_2^\perp|\le a_0\lambda^{1/2}$ on the spots in $\cT(w)$. These are at most $T_0$ small sets, and $\lambda\to\infty$. Then $f_2\le-3a_0\lambda^{1/2}$ there, and (a) holds.
+\item $f_2^\perp\le\frac12a_0\lambda^{1/2}$ on $\{d(\cdot,\mathfrak c)\le2r_0\}$ for all $\mathfrak c\in\cK_s(w)$. By (Q4) this fails with probability at most $CkR^{2a_1}R^{-a_0^2/10}$, which tends to $0$, since $2a_1=\frac{a_0^2}{50}$. The clusters in $\cK_s(w)$ are not essential. So they and their antipodes are different from the clusters with spots in $\cT(w)$, and their distance from these spots and from the antipodes of these spots is at least $R$. By Lemma~\ref{lem:dual} $|\zeta\hat\ph|\le C_*a_0\lambda^{1/2}R^{-1/2}$ there, and (b) holds.
+\item $|f_2^\perp|,|\nabla f_2^\perp|\le\frac12A_1\lambda^{1/2}$ at all points at distance at most $1$ from $\mathcal O_w$. This set is covered by $R^{13}$ discs of radius $1$, so this fails with probability at most $CR^{13-cA_1^2}$. Moreover $|\zeta|(|\hat\ph|+|\nabla\hat\ph|)\le C_*a_0\lambda^{1/2}\le\frac14A_1\lambda^{1/2}$, and (c) holds. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{End of the proof}\label{ss:endcomp}
+\emph{The sphere.} We call $w\in\cW$ \emph{suitable} if it satisfies the hypotheses of Lemmas~\ref{lem:isolation} and~\ref{lem:probability}. We show
+\begin{equation}\label{eq:suitable}
+\E\,\#\{w\text{ suitable}\}\ge\tfrac12V(\tau)-C\lambda .
+\end{equation}
+By Lemma~\ref{lem:eulerB} $\E\#\cW\ge V(\tau)$. We subtract the domains that violate one of the conditions.
+\begin{itemize}
+\item Domains that touch more than $T_0$ spots of essential clusters, and those in $\cA$ for odd $n$: at most $\frac1{10}V(\tau)+C\lambda+2n^2R^{-20}$ in the mean, by Lemmas~\ref{lem:touch}(iii) and~\ref{lem:antipodal}.
+\item Domains with $\#\cK_s(w)>R^{2a_1}$. A block of $\cP_{\mathfrak c}(h+\bar\theta\chi_{\mathfrak c})$ that consists of $j\ge2$ blocks of $\cP_{\mathfrak c}(g^-)$ contributes $j-1$ to $\#\cP_{\mathfrak c}(g^-)-\#\cP_{\mathfrak c}(h+\bar\theta\chi_{\mathfrak c})\le e_{\mathfrak c}(\bar\theta)$. So at most $2e_{\mathfrak c}(\bar\theta)$ blocks of $\cP_{\mathfrak c}(g^-)$ are not blocks of the second partition, and $\sum_{w\in\cW}\#\cK_s(w)\le4\sum_{\mathfrak c}e_{\mathfrak c}(\bar\theta)$. By \eqref{eq:pigeon} the mean number of these domains is at most $4R^{-2a_1}V(\bar\theta)\le4R^{-a_1}V(\tau)$.
+\item Domains that meet more than $R^{10}$ of the discs $Q$: at most $R^{-10}\sum_Q\E a_Q\le Cn^2R^{-10}$ in the mean, by Lemma~\ref{lem:touch}(i).
+\item Domains $w$ for which a bad disc comes within the distance $2$ of $\mathcal O_w$. Then $w$ meets a disc $Q$ at distance at most $4\rho_*$ from a bad disc. By \eqref{eq:badB}, Lemma~\ref{lem:touch}(i) and the Cauchy--Schwarz inequality their mean number is at most $Cn^2R^3R^{-30}$.
+\end{itemize}
+As $V(\tau)\ge n^2R^{-7-4\eps}$, this gives \eqref{eq:suitable}.
+
+By Lemmas~\ref{lem:isolation} and~\ref{lem:probability} the mean number of the nodal domains of $f$ of diameter at least $3R-1\ge2R$ is at least
+\[
+\E\sum_{w\text{ suitable}}\P(\cE_w\mid h)\ge R^{-C_*a_0^2}\bigl(\tfrac12V(\tau)-C\lambda\bigr)\ge R^{-\eps/2}\bigl(\tfrac12n^2R^{-7-4\eps}-C\lambda\bigr),
+\]
+if $C_*a_0^2\le\frac\eps2$; within $\cW^+$ and within $\cW^-$ the domains $D_w$ are different, and the domains for $\cW^+$ and $\cW^-$ have different signs. By \cite[Lemma~7.2]{FPP} $N_R$ is at least the number of these domains minus $1$. If $n^2R^{-7-5\eps}\ge C_\eps$ with a large constant $C_\eps$, the result is at least $\frac14n^2R^{-7-5\eps}$. Otherwise \eqref{eq:goal} follows from $\E N_R\ge\frac12$. This proves \eqref{eq:goal}. Since $\eps$ is arbitrary and the diameters on $X$ and on the unit sphere differ by the factor $N$, $n\le N\le2n$, this is Theorem~\ref{thm:explicit}(a).
+
+The constants are chosen in this order: $\eps$; $k$; $e$; $A_0=A_0(e)$, $T_0=20kA_0$, $\kappa_1$ and $C_*$; $a_0$ with $C_*a_0^2\le\frac\eps2$; $A_1$; $a_1$; $R_0$.
+
+\emph{The random plane wave.} Let $R\ge2$ be fixed and $K=7+\delta$. By part (a) $\E N_R\ge cn^2R^{-K}$ for all large $n$, and $\E N_{R'}\le Cn^2/R'$ by the length of the nodal set. So for $R'=C_8R^K$ with a large constant $C_8$ the mean number of components of $\{f=0\}$ with a diameter between $R$ and $R'$ is at least $\frac c2n^2R^{-K}$. From here the proof of the lower bound in \cite[Section~8.3]{FPP} applies without change: one passes to discs of radius $R'$ by the invariance under rotations, and then to the limit $n\to\infty$. It gives $\E N_{R-1}(T;F)\ge cT^2R^{-K}$ for $T\ge4R'$. This is Theorem~\ref{thm:explicit}(b). \qed
+
+\begin{proof}[Proof of Corollary~\ref{cor:explicit}]
+(a) is Theorem~\ref{thm:explicit}(a) with $R=n^{1-\alpha}$. (b) By \cite[Theorem~1.1(a)]{FPP} there is $c_0>0$ with $\E N_{R^7}(f_n)\le Cn^2R^{-7-7c_0}$ for $R^7\le n$. We may assume that $\delta\le\frac72c_0$. Then for $R\ge R_\delta$ this is less than half of the lower bound $c_\delta n^2R^{-7-\delta}$ for $\E N_R(f_n)$ in Theorem~\ref{thm:explicit}(a).
+\end{proof}
+
+\begin{remark}\label{rem:contacts}
+The audit records of this project contain a second proof of Theorem~\ref{thm:explicit}, which stays closer to \cite{FPP}: one cleans the surroundings of the four-arm saddles by a refinement of Lemma~\ref{lem:monotone}, changes the critical values at the corners of one face by an explicit map, and shows that this map is boundedly many-to-one. The proof above is shorter.
+\end{remark}
+
+\section{Open problems}\label{s:open}
+\begin{enumerate}
+\item Let $0<\alpha\le\frac57$. Does the mean number of nodal components of $f_n$ of diameter at least $n^{-\alpha}$ tend to infinity? The true order should be $n^{2\alpha+o(1)}$.
+\item With the coupling of Lemma~\ref{lem:couplingB} the exponent $5$ in Theorem~\ref{thm:arms} is the limit of the method. Is there a direct lower bound for $\pi_4^F(r)$ that does not use the sphere? For fields with fast decay of correlations and the symmetry of a rotation by $90^\circ$ one has $\pi_4(r)\ge cr^{-2}$ \cite[Theorem~1.6]{NLT}.
+\item If $\pi_4^{(n)}(r)=r^{-5/4+o(1)}$ were known, the method of Section~\ref{s:components} would give $\E N_R(f_n)\ge n^2R^{-13/4-o(1)}$. The factor $R^{-2-o(1)}$ comes from the level below which near-critical points are rare. How can one reach the exponent $2$ without crossing estimates?
+\item Is $L_n\ge n^c$ with some $c>0$ in Theorem~\ref{thm:signs}? See Remark~\ref{rem:noise}(b).
+\item Is $\pi_4^{(n)}(r)\le r^{-1/2+o(1)}$? By Theorem~\ref{thm:variance} this would prove the lower half of the prediction for the variance. By Theorem~\ref{thm:signs} it is true for even $n$ and for $r$ comparable to $n$ in the following weak sense: the probability that $T$ changes at a zero saddle is at most $n^{-1/2+o(1)}$.
+\item Does Hypothesis~(X) hold?
+\end{enumerate}
+
+\subsection*{Acknowledgments} The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AT07}
+R.~J.~Adler and J.~E.~Taylor, \emph{Random fields and geometry}, Springer Monographs in Mathematics, Springer, New York, 2007.
+
+\bibitem{AW09}
+J.-M.~Aza\"is and M.~Wschebor, \emph{Level sets and extrema of random processes and fields}, John Wiley \& Sons, Hoboken, NJ, 2009.
+
+\bibitem{BMM20}
+D.~Beliaev, M.~McAuley, and S.~Muirhead, \emph{Smoothness and monotonicity of the excursion set density of planar Gaussian fields}, Electron. J. Probab. \textbf{25} (2020), paper no.~93, 37~pp.; arXiv:1905.09759.
+
+\bibitem{BMM22}
+D.~Beliaev, M.~McAuley, and S.~Muirhead, \emph{Fluctuations of the number of excursion sets of planar Gaussian fields}, Probab. Math. Phys. \textbf{3} (2022), no.~1, 105--144; arXiv:1908.10708.
+
+\bibitem{BS07}
+E.~Bogomolny and C.~Schmit, \emph{Random wavefunctions and percolation}, J. Phys. A \textbf{40} (2007), no.~47, 14033--14043.
+
+\bibitem{Cha14}
+S.~Chatterjee, \emph{Superconcentration and related topics}, Springer Monographs in Mathematics, Springer, Cham, 2014.
+
+\bibitem{Fre97}
+M.~H.~Freedman, \emph{Percolation on the projective plane}, Math. Res. Lett. \textbf{4} (1997), no.~6, 889--894.
+
+\bibitem{GV20}
+C.~Garban and H.~Vanneuville, \emph{Bargmann--Fock percolation is noise sensitive}, Electron. J. Probab. \textbf{25} (2020), 1--20, doi:10.1214/20-EJP491; arXiv:1906.02666.
+
+\bibitem{NDB}
+Curated by Paata Ivanisvili, \emph{On the boundedness of nodal domains of planar Gaussian fields}, companion paper, version~1.1, 2026.
+
+\bibitem{NFA}
+Curated by Paata Ivanisvili, \emph{Zero saddles with four arms and the variance of the number of nodal components of random spherical harmonics}, companion paper, version~1.1, 2026.
+
+\bibitem{FPP}
+Curated by Paata Ivanisvili, \emph{Four arms on the projective plane and large nodal components of random spherical harmonics}, companion paper, version~2.1, 2026.
+
+\bibitem{NLT}
+Curated by Paata Ivanisvili, \emph{Large nodal lines and saddles with four long arms: topology and mass transport}, companion paper, 2026.
+
+\bibitem{LNC}
+Curated by Paata Ivanisvili, \emph{Lower bounds for large nodal components of random spherical harmonics}, companion paper, 2026.
+
+\bibitem{VU}
+Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics}, companion paper, 2026.
+
+\bibitem{Jan97}
+S.~Janson, \emph{Gaussian Hilbert spaces}, Cambridge Tracts in Mathematics~129, Cambridge University Press, Cambridge, 1997.
+
+\bibitem{KKL88}
+J.~Kahn, G.~Kalai, and N.~Linial, \emph{The influence of variables on Boolean functions}, Proceedings of the 29th Annual Symposium on Foundations of Computer Science, IEEE, 1988, pp.~68--80.
+
+\bibitem{KMS12}
+N.~Keller, E.~Mossel, and A.~Sen, \emph{Geometric influences}, Ann. Probab. \textbf{40} (2012), no.~3, 1135--1166; arXiv:0911.1601.
+
+\bibitem{KST23}
+L.~K\"ohler-Schindler and V.~Tassion, \emph{Crossing probabilities for planar percolation}, Duke Math. J. \textbf{172} (2023), no.~4, 809--838; arXiv:2011.04618.
+
+\bibitem{MRV23}
+S.~Muirhead, A.~Rivera, and H.~Vanneuville, with an appendix by L.~K\"ohler-Schindler, \emph{The phase transition for planar Gaussian percolation models without FKG}, Ann. Probab. \textbf{51} (2023), no.~5, 1785--1829; arXiv:2010.11770.
+
+\bibitem{NS10}
+F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians, Vol.~III, Hindustan Book Agency, New Delhi, 2010, pp.~1450--1484; arXiv:1003.4237.
+
+\bibitem{NS20}
+F.~Nazarov and M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J. Math. Phys. \textbf{61} (2020), no.~12, 123302; arXiv:2006.07730.
+
+\bibitem{Riv21}
+A.~Rivera, \emph{Talagrand's inequality in planar Gaussian field percolation}, Electron. J. Probab. \textbf{26} (2021), paper no.~26, 25~pp.; arXiv:1905.13317.
+
+\bibitem{RY97}
+N.~Roytwarf and Y.~Yomdin, \emph{Bernstein classes}, Ann. Inst. Fourier (Grenoble) \textbf{47} (1997), no.~3, 825--858.
+
+\bibitem{SW01}
+S.~Smirnov and W.~Werner, \emph{Critical exponents for two-dimensional percolation}, Math. Res. Lett. \textbf{8} (2001), no.~6, 729--744.
+
+\bibitem{Tal94}
+M.~Talagrand, \emph{On Russo's approximate zero-one law}, Ann. Probab. \textbf{22} (1994), no.~3, 1576--1587.
+
+\end{thebibliography}
+
+\end{document}
