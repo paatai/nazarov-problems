@@ -1,0 +1,199 @@
+zone 0
+   (C3a) slope of lambda_{i+1} >= k > 0 on [x_c,x_E]                   ok  k=15.29 Y(x_c)=0.4520 lambda(x_c)=0.2894
+   (C3b) lambda_{i+1}/(sqrt3-x)^4 falls from >0.48 to <0.09 at a_{i+1} ok  
+   (C3c) slope K_{i+1} on N_{i+1} (>=140 used for all i>=9)            ok  K=674.82 N/T_{i+1}: 1-0.000492, 1+8.92e-5
+   (C3d) R,R_b<0 at zeta_E for all a in N_i; rho/2<Y(x_E)<Y(e_{i+1})   ok  
+   (C4a) levels 1-4: uniqueness (5.3), slopes (5.5), eta_n>0           ok  r_1=0.06542 r_1/2=0.02483 r=0.06542 eta=0.82 0.90 0.94 0.97
+   (C4b) levels >= 5                                                   ok  r^=0.065419 D_5=0.05246 D_41=7.9e-13
+   (C4c) r^ g(a,b) < T^3(b-a) for a<b in one dom_s                     ok  |dom_s|<=0.008914 T, quotient 1.23e-6
+   (C5a) label 1 not optimal at lambda(x_c), i.e. q_{i+1}>x_c          ok  0.0760
+   (C5b) label 0 is the only optimal one at Lambda_i^+=0.1686          ok  -0.00560
+   (C5c) label 1 is the only optimal one at Lambda_i^-=0.1525          ok  -0.00123  Y(rho_{i+1})=0.44628
+   (C5d) L^+ +|P|<lambda(a_i), R(a,e_{i+1})+0.09rho^4<L^-              ok  |P|<=0.0157 R<=0.0211
+   (C6a) a=a(b), 1/2<=zeta<=0.930: E>0                                 ok  0.0111
+   (C6b) a=a(b), 0.930<=zeta<=zeta_c: R(a,b)>lambda(m)                 ok  0.127
+   (C6c) r_i<a<rho_{i+1}, b>=sqrt3: E>0 or (7.4) or (7.5) fails        ok  boxes: 184
+   (C6d) a<rho_{i+1}, r_{i+1}<b<sqrt3: E>0 or (7.4) or (7.5) fails     ok  boxes: 72
+   (C6e) lambda_{i+1}>0.48(sqrt3-x)^4 from rho_{i+1} to N_{i+1}        ok  cells: 172
+   time 2 s
+zone 1
+   (C3a) slope of lambda_{i+1} >= k > 0 on [x_c,x_E]                   ok  k=1.151 Y(x_c)=0.3649 lambda(x_c)=0.1481
+   (C3b) lambda_{i+1}/(sqrt3-x)^4 falls from >0.48 to <0.09 at a_{i+1} ok  
+   (C3c) slope K_{i+1} on N_{i+1} (>=140 used for all i>=9)            ok  K=137.69 N/T_{i+1}: 1-0.00241, 1+0.000508
+   (C3d) R,R_b<0 at zeta_E for all a in N_i; rho/2<Y(x_E)<Y(e_{i+1})   ok  
+   (C4a) levels 1-4: uniqueness (5.3), slopes (5.5), eta_n>0           ok  r_1=0.8685 r_1/2=0.4236 r=0.8690 eta=0.85 0.92 0.95 0.97
+   (C4b) levels >= 5                                                   ok  r^=0.86919 D_5=0.1078 D_41=1.6e-12
+   (C4c) r^ g(a,b) < T^3(b-a) for a<b in one dom_s                     ok  |dom_s|<=0.06164 T, quotient 0.00124
+   (C5a) label 1 not optimal at lambda(x_c), i.e. q_{i+1}>x_c          ok  0.0108
+   (C5b) label 0 is the only optimal one at Lambda_i^+=0.1468          ok  -0.00145
+   (C5c) label 1 is the only optimal one at Lambda_i^-=0.1190          ok  -0.00300  Y(rho_{i+1})=0.3452
+   (C5d) L^+ +|P|<lambda(a_i), R(a,e_{i+1})+0.09rho^4<L^-              ok  |P|<=0.0449 R<=0.0477
+   (C6a) a=a(b), 1/2<=zeta<=0.710: E>0                                 ok  0.00610
+   (C6b) a=a(b), 0.710<=zeta<=zeta_c: R(a,b)>lambda(m)                 ok  0.0243
+   (C6c) r_i<a<rho_{i+1}, b>=sqrt3: E>0 or (7.4) or (7.5) fails        ok  boxes: 144
+   (C6d) a<rho_{i+1}, r_{i+1}<b<sqrt3: E>0 or (7.4) or (7.5) fails     ok  boxes: 72
+   (C6e) lambda_{i+1}>0.48(sqrt3-x)^4 from rho_{i+1} to N_{i+1}        ok  cells: 303
+   time 5 s
+zone 2
+   (C3a) slope of lambda_{i+1} >= k > 0 on [x_c,x_E]                   ok  k=0.4472 Y(x_c)=0.3357 lambda(x_c)=0.1096
+   (C3b) lambda_{i+1}/(sqrt3-x)^4 falls from >0.48 to <0.09 at a_{i+1} ok  
+   (C3c) slope K_{i+1} on N_{i+1} (>=140 used for all i>=9)            ok  K=137.23 N/T_{i+1}: 1-0.00240, 1+0.000524
+   (C3d) R,R_b<0 at zeta_E for all a in N_i; rho/2<Y(x_E)<Y(e_{i+1})   ok  
+   (C4a) levels 1-4: uniqueness (5.3), slopes (5.5), eta_n>0           ok  r_1=2.236 r_1/2=1.721 r=2.263 eta=0.54 0.87 0.94 0.97
+   (C4b) levels >= 5                                                   ok  r^=2.2778 D_5=0.1512 D_41=2.2e-12
+   (C4c) r^ g(a,b) < T^3(b-a) for a<b in one dom_s                     ok  |dom_s|<=0.1074 T, quotient 0.0121
+   (C5a) label 1 not optimal at lambda(x_c), i.e. q_{i+1}>x_c          ok  0.00240
+   (C5b) label 0 is the only optimal one at Lambda_i^+=0.1341          ok  -0.00135
+   (C5c) label 1 is the only optimal one at Lambda_i^-=0.09850         ok  -0.00160  Y(rho_{i+1})=0.315
+   (C5d) L^+ +|P|<lambda(a_i), R(a,e_{i+1})+0.09rho^4<L^-              ok  |P|<=0.0741 R<=0.0612
+   (C6a) a=a(b), 1/2<=zeta<=0.635: E>0                                 ok  0.00198
+   (C6b) a=a(b), 0.635<=zeta<=zeta_c: R(a,b)>lambda(m)                 ok  0.00692
+   (C6c) r_i<a<rho_{i+1}, b>=sqrt3: E>0 or (7.4) or (7.5) fails        ok  boxes: 146
+   (C6d) a<rho_{i+1}, r_{i+1}<b<sqrt3: E>0 or (7.4) or (7.5) fails     ok  boxes: 78
+   (C6e) lambda_{i+1}>0.48(sqrt3-x)^4 from rho_{i+1} to N_{i+1}        ok  cells: 367
+   time 8 s
+zone 3
+   (C3a) slope of lambda_{i+1} >= k > 0 on [x_c,x_E]                   ok  k=0.3299 Y(x_c)=0.3319 lambda(x_c)=0.1006
+   (C3b) lambda_{i+1}/(sqrt3-x)^4 falls from >0.48 to <0.09 at a_{i+1} ok  
+   (C3c) slope K_{i+1} on N_{i+1} (>=140 used for all i>=9)            ok  K=148.39 N/T_{i+1}: 1-0.00222, 1+0.000485
+   (C3d) R,R_b<0 at zeta_E for all a in N_i; rho/2<Y(x_E)<Y(e_{i+1})   ok  
+   (C4a) levels 1-4: uniqueness (5.3), slopes (5.5), eta_n>0           ok  r_1=3.031 r_1/2=3.009 r=3.140 eta=0.36 0.78 0.93 0.97
+   (C4b) levels >= 5                                                   ok  r^=3.2112 D_5=0.1679 D_41=2.5e-12
+   (C4c) r^ g(a,b) < T^3(b-a) for a<b in one dom_s                     ok  |dom_s|<=0.1256 T, quotient 0.0249
+   (C5a) label 1 not optimal at lambda(x_c), i.e. q_{i+1}>x_c          ok  0.00139
+   (C5b) label 0 is the only optimal one at Lambda_i^+=0.1300          ok  -0.00108
+   (C5c) label 1 is the only optimal one at Lambda_i^-=0.09220         ok  -0.00137  Y(rho_{i+1})=0.3109
+   (C5d) L^+ +|P|<lambda(a_i), R(a,e_{i+1})+0.09rho^4<L^-              ok  |P|<=0.0861 R<=0.0638
+   (C6a) a=a(b), 1/2<=zeta<=0.610: E>0                                 ok  0.00130
+   (C6b) a=a(b), 0.610<=zeta<=zeta_c: R(a,b)>lambda(m)                 ok  0.00446
+   (C6c) r_i<a<rho_{i+1}, b>=sqrt3: E>0 or (7.4) or (7.5) fails        ok  boxes: 146
+   (C6d) a<rho_{i+1}, r_{i+1}<b<sqrt3: E>0 or (7.4) or (7.5) fails     ok  boxes: 86
+   (C6e) lambda_{i+1}>0.48(sqrt3-x)^4 from rho_{i+1} to N_{i+1}        ok  cells: 382
+   time 11 s
+zone 4
+   (C3a) slope of lambda_{i+1} >= k > 0 on [x_c,x_E]                   ok  k=0.3110 Y(x_c)=0.3308 lambda(x_c)=0.0984
+   (C3b) lambda_{i+1}/(sqrt3-x)^4 falls from >0.48 to <0.09 at a_{i+1} ok  
+   (C3c) slope K_{i+1} on N_{i+1} (>=140 used for all i>=9)            ok  K=151.94 N/T_{i+1}: 1-0.00216, 1+0.000474
+   (C3d) R,R_b<0 at zeta_E for all a in N_i; rho/2<Y(x_E)<Y(e_{i+1})   ok  
+   (C4a) levels 1-4: uniqueness (5.3), slopes (5.5), eta_n>0           ok  r_1=3.216 r_1/2=3.381 r=3.559 eta=0.32 0.76 0.92 0.97
+   (C4b) levels >= 5                                                   ok  r^=3.6797 D_5=0.1714 D_41=2.5e-12
+   (C4c) r^ g(a,b) < T^3(b-a) for a<b in one dom_s                     ok  |dom_s|<=0.1295 T, quotient 0.0307
+   (C5a) label 1 not optimal at lambda(x_c), i.e. q_{i+1}>x_c          ok  0.00116
+   (C5b) label 0 is the only optimal one at Lambda_i^+=0.1300          ok  -0.00171
+   (C5c) label 1 is the only optimal one at Lambda_i^-=0.09060         ok  -0.00143  Y(rho_{i+1})=0.3099
+   (C5d) L^+ +|P|<lambda(a_i), R(a,e_{i+1})+0.09rho^4<L^-              ok  |P|<=0.0890 R<=0.0643
+   (C6a) a=a(b), 1/2<=zeta<=0.605: E>0                                 ok  0.00116
+   (C6b) a=a(b), 0.605<=zeta<=zeta_c: R(a,b)>lambda(m)                 ok  0.00373
+   (C6c) r_i<a<rho_{i+1}, b>=sqrt3: E>0 or (7.4) or (7.5) fails        ok  boxes: 146
+   (C6d) a<rho_{i+1}, r_{i+1}<b<sqrt3: E>0 or (7.4) or (7.5) fails     ok  boxes: 88
+   (C6e) lambda_{i+1}>0.48(sqrt3-x)^4 from rho_{i+1} to N_{i+1}        ok  cells: 386
+   time 14 s
+zone 5
+   (C3a) slope of lambda_{i+1} >= k > 0 on [x_c,x_E]                   ok  k=0.3031 Y(x_c)=0.3313 lambda(x_c)=0.0982
+   (C3b) lambda_{i+1}/(sqrt3-x)^4 falls from >0.48 to <0.09 at a_{i+1} ok  
+   (C3c) slope K_{i+1} on N_{i+1} (>=140 used for all i>=9)            ok  K=152.73 N/T_{i+1}: 1-0.00215, 1+0.000472
+   (C3d) R,R_b<0 at zeta_E for all a in N_i; rho/2<Y(x_E)<Y(e_{i+1})   ok  
+   (C4a) levels 1-4: uniqueness (5.3), slopes (5.5), eta_n>0           ok  r_1=3.299 r_1/2=3.565 r=3.792 eta=0.30 0.74 0.91 0.96
+   (C4b) levels >= 5                                                   ok  r^=3.9485 D_5=0.1729 D_41=2.6e-12
+   (C4c) r^ g(a,b) < T^3(b-a) for a<b in one dom_s                     ok  |dom_s|<=0.1310 T, quotient 0.0339
+   (C5a) label 1 not optimal at lambda(x_c), i.e. q_{i+1}>x_c          ok  0.00118
+   (C5b) label 0 is the only optimal one at Lambda_i^+=0.1300          ok  -0.00184
+   (C5c) label 1 is the only optimal one at Lambda_i^-=0.09020         ok  -0.00148  Y(rho_{i+1})=0.3095
+   (C5d) L^+ +|P|<lambda(a_i), R(a,e_{i+1})+0.09rho^4<L^-              ok  |P|<=0.0896 R<=0.0644
+   (C6a) a=a(b), 1/2<=zeta<=0.605: E>0                                 ok  0.00110
+   (C6b) a=a(b), 0.605<=zeta<=zeta_c: R(a,b)>lambda(m)                 ok  0.00381
+   (C6c) r_i<a<rho_{i+1}, b>=sqrt3: E>0 or (7.4) or (7.5) fails        ok  boxes: 146
+   (C6d) a<rho_{i+1}, r_{i+1}<b<sqrt3: E>0 or (7.4) or (7.5) fails     ok  boxes: 90
+   (C6e) lambda_{i+1}>0.48(sqrt3-x)^4 from rho_{i+1} to N_{i+1}        ok  cells: 384
+   time 17 s
+zone 6
+   (C3a) slope of lambda_{i+1} >= k > 0 on [x_c,x_E]                   ok  k=0.3037 Y(x_c)=0.3311 lambda(x_c)=0.0981
+   (C3b) lambda_{i+1}/(sqrt3-x)^4 falls from >0.48 to <0.09 at a_{i+1} ok  
+   (C3c) slope K_{i+1} on N_{i+1} (>=140 used for all i>=9)            ok  K=152.89 N/T_{i+1}: 1-0.00215, 1+0.000471
+   (C3d) R,R_b<0 at zeta_E for all a in N_i; rho/2<Y(x_E)<Y(e_{i+1})   ok  
+   (C4a) levels 1-4: uniqueness (5.3), slopes (5.5), eta_n>0           ok  r_1=3.293 r_1/2=3.548 r=3.771 eta=0.30 0.74 0.91 0.96
+   (C4b) levels >= 5                                                   ok  r^=3.9242 D_5=0.1728 D_41=2.6e-12
+   (C4c) r^ g(a,b) < T^3(b-a) for a<b in one dom_s                     ok  |dom_s|<=0.1309 T, quotient 0.0336
+   (C5a) label 1 not optimal at lambda(x_c), i.e. q_{i+1}>x_c          ok  0.00115
+   (C5b) label 0 is the only optimal one at Lambda_i^+=0.1300          ok  -0.00186
+   (C5c) label 1 is the only optimal one at Lambda_i^-=0.09020         ok  -0.00145  Y(rho_{i+1})=0.3097
+   (C5d) L^+ +|P|<lambda(a_i), R(a,e_{i+1})+0.09rho^4<L^-              ok  |P|<=0.0898 R<=0.0644
+   (C6a) a=a(b), 1/2<=zeta<=0.605: E>0                                 ok  0.00109
+   (C6b) a=a(b), 0.605<=zeta<=zeta_c: R(a,b)>lambda(m)                 ok  0.00372
+   (C6c) r_i<a<rho_{i+1}, b>=sqrt3: E>0 or (7.4) or (7.5) fails        ok  boxes: 146
+   (C6d) a<rho_{i+1}, r_{i+1}<b<sqrt3: E>0 or (7.4) or (7.5) fails     ok  boxes: 90
+   (C6e) lambda_{i+1}>0.48(sqrt3-x)^4 from rho_{i+1} to N_{i+1}        ok  cells: 385
+   time 20 s
+zone 7
+   (C3a) slope of lambda_{i+1} >= k > 0 on [x_c,x_E]                   ok  k=0.3038 Y(x_c)=0.3310 lambda(x_c)=0.0980
+   (C3b) lambda_{i+1}/(sqrt3-x)^4 falls from >0.48 to <0.09 at a_{i+1} ok  
+   (C3c) slope K_{i+1} on N_{i+1} (>=140 used for all i>=9)            ok  K=152.93 N/T_{i+1}: 1-0.00215, 1+0.000471
+   (C3d) R,R_b<0 at zeta_E for all a in N_i; rho/2<Y(x_E)<Y(e_{i+1})   ok  
+   (C4a) levels 1-4: uniqueness (5.3), slopes (5.5), eta_n>0           ok  r_1=3.291 r_1/2=3.545 r=3.767 eta=0.30 0.74 0.91 0.96
+   (C4b) levels >= 5                                                   ok  r^=3.9194 D_5=0.1728 D_41=2.6e-12
+   (C4c) r^ g(a,b) < T^3(b-a) for a<b in one dom_s                     ok  |dom_s|<=0.1309 T, quotient 0.0336
+   (C5a) label 1 not optimal at lambda(x_c), i.e. q_{i+1}>x_c          ok  0.00114
+   (C5b) label 0 is the only optimal one at Lambda_i^+=0.1300          ok  -0.00187
+   (C5c) label 1 is the only optimal one at Lambda_i^-=0.09020         ok  -0.00144  Y(rho_{i+1})=0.3097
+   (C5d) L^+ +|P|<lambda(a_i), R(a,e_{i+1})+0.09rho^4<L^-              ok  |P|<=0.0898 R<=0.0644
+   (C6a) a=a(b), 1/2<=zeta<=0.605: E>0                                 ok  0.00109
+   (C6b) a=a(b), 0.605<=zeta<=zeta_c: R(a,b)>lambda(m)                 ok  0.00370
+   (C6c) r_i<a<rho_{i+1}, b>=sqrt3: E>0 or (7.4) or (7.5) fails        ok  boxes: 146
+   (C6d) a<rho_{i+1}, r_{i+1}<b<sqrt3: E>0 or (7.4) or (7.5) fails     ok  boxes: 90
+   (C6e) lambda_{i+1}>0.48(sqrt3-x)^4 from rho_{i+1} to N_{i+1}        ok  cells: 385
+   time 23 s
+zone 8
+   (C3a) slope of lambda_{i+1} >= k > 0 on [x_c,x_E]                   ok  k=0.3039 Y(x_c)=0.3310 lambda(x_c)=0.0980
+   (C3b) lambda_{i+1}/(sqrt3-x)^4 falls from >0.48 to <0.09 at a_{i+1} ok  
+   (C3c) slope K_{i+1} on N_{i+1} (>=140 used for all i>=9)            ok  K=152.93 N/T_{i+1}: 1-0.00215, 1+0.000471
+   (C3d) R,R_b<0 at zeta_E for all a in N_i; rho/2<Y(x_E)<Y(e_{i+1})   ok  
+   (C4a) levels 1-4: uniqueness (5.3), slopes (5.5), eta_n>0           ok  r_1=3.291 r_1/2=3.544 r=3.766 eta=0.30 0.74 0.91 0.96
+   (C4b) levels >= 5                                                   ok  r^=3.9184 D_5=0.1728 D_41=2.6e-12
+   (C4c) r^ g(a,b) < T^3(b-a) for a<b in one dom_s                     ok  |dom_s|<=0.1309 T, quotient 0.0336
+   (C5a) label 1 not optimal at lambda(x_c), i.e. q_{i+1}>x_c          ok  0.00114
+   (C5b) label 0 is the only optimal one at Lambda_i^+=0.1300          ok  -0.00187
+   (C5c) label 1 is the only optimal one at Lambda_i^-=0.09020         ok  -0.00144  Y(rho_{i+1})=0.3097
+   (C5d) L^+ +|P|<lambda(a_i), R(a,e_{i+1})+0.09rho^4<L^-              ok  |P|<=0.0898 R<=0.0644
+   (C6a) a=a(b), 1/2<=zeta<=0.605: E>0                                 ok  0.00109
+   (C6b) a=a(b), 0.605<=zeta<=zeta_c: R(a,b)>lambda(m)                 ok  0.00369
+   (C6c) r_i<a<rho_{i+1}, b>=sqrt3: E>0 or (7.4) or (7.5) fails        ok  boxes: 146
+   (C6d) a<rho_{i+1}, r_{i+1}<b<sqrt3: E>0 or (7.4) or (7.5) fails     ok  boxes: 90
+   (C6e) lambda_{i+1}>0.48(sqrt3-x)^4 from rho_{i+1} to N_{i+1}        ok  cells: 385
+   time 26 s
+zone 9
+   (C3a) slope of lambda_{i+1} >= k > 0 on [x_c,x_E]                   ok  k=0.3039 Y(x_c)=0.3310 lambda(x_c)=0.0980
+   (C3b) lambda_{i+1}/(sqrt3-x)^4 falls from >0.48 to <0.09 at a_{i+1} ok  
+   (C3c) slope K_{i+1} on N_{i+1} (>=140 used for all i>=9)            ok  K=152.94 N/T_{i+1}: 1-0.00240, 1+0.000530
+   (C3d) R,R_b<0 at zeta_E for all a in N_i; rho/2<Y(x_E)<Y(e_{i+1})   ok  
+   (C4a) levels 1-4: uniqueness (5.3), slopes (5.5), eta_n>0           ok  r_1=3.291 r_1/2=3.544 r=3.766 eta=0.30 0.74 0.91 0.96
+   (C4b) levels >= 5                                                   ok  r^=3.9187 D_5=0.1728 D_41=2.6e-12
+   (C4c) r^ g(a,b) < T^3(b-a) for a<b in one dom_s                     ok  |dom_s|<=0.1310 T, quotient 0.0336
+   (C5a) label 1 not optimal at lambda(x_c), i.e. q_{i+1}>x_c          ok  0.00114
+   (C5b) label 0 is the only optimal one at Lambda_i^+=0.1300          ok  -0.00187
+   (C5c) label 1 is the only optimal one at Lambda_i^-=0.09020         ok  -0.00144  Y(rho_{i+1})=0.3097
+   (C5d) L^+ +|P|<lambda(a_i), R(a,e_{i+1})+0.09rho^4<L^-              ok  |P|<=0.0898 R<=0.0644
+   (C6a) a=a(b), 1/2<=zeta<=0.605: E>0                                 ok  0.00109
+   (C6b) a=a(b), 0.605<=zeta<=zeta_c: R(a,b)>lambda(m)                 ok  0.00369
+   (C6c) r_i<a<rho_{i+1}, b>=sqrt3: E>0 or (7.4) or (7.5) fails        ok  boxes: 146
+   (C6d) a<rho_{i+1}, r_{i+1}<b<sqrt3: E>0 or (7.4) or (7.5) fails     ok  boxes: 90
+   (C6e) lambda_{i+1}>0.48(sqrt3-x)^4 from rho_{i+1} to N_{i+1}        ok  cells: 385
+   time 29 s
+zone >=10
+   (C3a) slope of lambda_{i+1} >= k > 0 on [x_c,x_E]                   ok  k=0.3034 Y(x_c)=0.3310 lambda(x_c)=0.0980
+   (C3b) lambda_{i+1}/(sqrt3-x)^4 falls from >0.48 to <0.09 at a_{i+1} ok  
+   (C3c) slope K_{i+1} on N_{i+1} (>=140 used for all i>=9)            ok  K=152.78 N/T_{i+1}: 1-0.00240, 1+0.000530
+   (C3d) R,R_b<0 at zeta_E for all a in N_i; rho/2<Y(x_E)<Y(e_{i+1})   ok  
+   (C4a) levels 1-4: uniqueness (5.3), slopes (5.5), eta_n>0           ok  r_1=3.296 r_1/2=3.560 r=3.786 eta=0.30 0.74 0.91 0.96
+   (C4b) levels >= 5                                                   ok  r^=3.9422 D_5=0.1728 D_41=2.6e-12
+   (C4c) r^ g(a,b) < T^3(b-a) for a<b in one dom_s                     ok  |dom_s|<=0.1310 T, quotient 0.0338
+   (C5a) label 1 not optimal at lambda(x_c), i.e. q_{i+1}>x_c          ok  0.00113
+   (C5b) label 0 is the only optimal one at Lambda_i^+=0.1300          ok  -0.00184
+   (C5c) label 1 is the only optimal one at Lambda_i^-=0.09020         ok  -0.00140  Y(rho_{i+1})=0.3097
+   (C5d) L^+ +|P|<lambda(a_i), R(a,e_{i+1})+0.09rho^4<L^-              ok  |P|<=0.0898 R<=0.0644
+   (C6a) a=a(b), 1/2<=zeta<=0.605: E>0                                 ok  0.00106
+   (C6b) a=a(b), 0.605<=zeta<=zeta_c: R(a,b)>lambda(m)                 ok  0.00363
+   (C6c) r_i<a<rho_{i+1}, b>=sqrt3: E>0 or (7.4) or (7.5) fails        ok  boxes: 146
+   (C6d) a<rho_{i+1}, r_{i+1}<b<sqrt3: E>0 or (7.4) or (7.5) fails     ok  boxes: 90
+   (C6e) lambda_{i+1}>0.48(sqrt3-x)^4 from rho_{i+1} to N_{i+1}        ok  cells: 385
+   time 31 s
+ALL CERTIFIED

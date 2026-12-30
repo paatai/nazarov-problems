@@ -1,0 +1,2 @@
+A >= 0.16 and B >= 0.17 on 2675 closed boxes that cover [0,0.7321]x[0,1]^2 (4350 evaluations)
+(C1) CERTIFIED

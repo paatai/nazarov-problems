@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+N_1 : slope constant K0 >= 672.71428   (T=sqrt3-1)
+N_2 : slope constant K0 >= 133.58636   (T in T_1*[0.996,1.002])
+N_3 : slope constant K0 >= 132.37644   (T in T_2*[0.996,1.002])
+N_4 : slope constant K0 >= 142.15190   (T in T_3*[0.996,1.002])
+N_5 : slope constant K0 >= 145.16081   (T in T_4*[0.996,1.002])
+N_6 : slope constant K0 >= 145.82534   (T in T_5*[0.996,1.002])
+N_7 : slope constant K0 >= 145.75954   (T in [0,0.0002] (all i>=7))
+CERTIFIED

@@ -1,0 +1,1030 @@
+% Curated by Paata Ivanisvili
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Bellman function of the Chang-Wilson-Wolff problem between 1 and sqrt 3},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\BB}{\mathbb{B}}
+\newcommand{\hB}{\widehat B}
+\newcommand{\DD}{\mathbb{D}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\cs}{c_*}
+\newcommand{\vf}{\varphi}
+\newcommand{\vr}{\varrho}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\cert}[1]{\textup{(#1)}}
+\newcommand{\prog}[1]{\texttt{#1}}
+\title[A Bellman function between $1$ and $\sqrt3$]{The Bellman function of the Chang--Wilson--Wolff problem between $1$ and $\sqrt3$}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.0, 29 December 2026}
+\subjclass[2020]{Primary 42B25, 60G42; Secondary 60E15, 49L20}
+\keywords{Bellman function, dyadic square function, Rademacher sums, tail estimates, interval arithmetic}
+\begin{document}
+\begin{abstract}
+Let $\BB(x)$ be the largest possible measure of the set $\{f\ge x\}$ for functions $f$ on $[0,1]$ whose dyadic square function is at most $1$. Nazarov, Vasyunin and Volberg described $\BB$ on $[0,1]$ and proved that $\BB$ is a multiple $c\,\Phi$ of the Gaussian tail on $[\sqrt3,\infty)$. We describe $\BB$ on the interval $(1,\sqrt3)$ between these two regions. There are disjoint compact intervals $I_s$, one for every dyadic rational $s>0$, whose union is dense in $(1,\sqrt3)$. Each point of $I_s$ has exactly one extremal splitting, and its two ends lie in the intervals of the two dyadic neighbours of $s$. The points outside the intervals have no extremal splitting. This gives a recursion which computes $\BB$ up to an error $O(16^{-n})$ after $n$ dyadic levels. The proof is computer-assisted: a finite number of explicit inequalities is verified in interval arithmetic. No closed formula is obtained.
+\end{abstract}
+\maketitle
+\section{Introduction}\label{s:intro}
+\subsection{The function \texorpdfstring{$\BB$}{B}}
+For a dyadic interval $J\subset[0,1]$ let $h_J$ be the Haar function with the values $\pm1$ on the two halves of $J$ and $0$ outside $J$. For a finite or infinite sum $f=\sum_Ja_Jh_J$ let $Sf=(\sum_Ja_J^2\chi_J)^{1/2}$ be its dyadic square function. Chang, Wilson and Wolff \cite{CWW} proved that $f$ has Gaussian tails if $Sf$ is bounded. The best possible tail is the function
+\[
+\BB(x)=\sup\bigl\{|\{t\in[0,1]:f(t)\ge x\}|:\ \|Sf\|_\infty\le1\bigr\},\qquad x\in\R ,
+\]
+which was studied by Nazarov, Vasyunin and Volberg \cite{NVV}. In terms of coin tossing: a player bets in each round an amount $v_i\ge0$, which may depend on the past, under the restriction $\sum v_i^2\le1$; then $\BB(x)$ is the largest probability of a total gain of at least $x$.
+
+If the first bet is $\tau$, then after a win or a loss the player needs $x-\tau$ or $x+\tau$, and the remaining budget is $1-\tau^2$. After rescaling the new targets are $a=(x-\tau)/\sqrt{1-\tau^2}$ and $b=(x+\tau)/\sqrt{1-\tau^2}$. The pairs $a<b$ which arise in this way are exactly the pairs $a<b$ with $M(a,b)=x$, where
+\begin{equation}\label{e:M}
+M(a,b)=\frac{a+b}{\sqrt{4+(b-a)^2}} .
+\end{equation}
+We call them the \emph{splittings} of $x$. The Bellman inequality says
+\begin{equation}\label{e:bell}
+2\BB(M(a,b))\ge\BB(a)+\BB(b)\qquad(a,b\in\R),
+\end{equation}
+and $\BB$ is the least continuous non-increasing function $B\ge0$ with $B=1$ on $(-\infty,0]$ and \eqref{e:bell} \cite[\S2.3]{NVV}. A splitting $(a,b)$ of $x$ is \emph{extremal} if $2\BB(x)=\BB(a)+\BB(b)$. To know the extremal splittings means to know the best first bet.
+
+Throughout the paper
+\[
+\vf(x)=e^{-x^2/2},\qquad \Phi(x)=\int_x^\infty\vf(y)\,dy .
+\]
+In \cite{NVV} the function $\BB$ is found on $[0,1]$ (it is $1-\mathfrak A^{-1}$ with the ``dyadic suspension bridge'' $\mathfrak A$; in particular $\BB(1)=\frac12$), and it is shown that $\BB=c\,\Phi$ on $[\sqrt3,\infty)$ with a constant $c$. The authors write that they ``do not have any clear idea about what $\mathcal B$ may be between $1$ and $\sqrt3$''. Eriksson \cite{Er26} found the constant $c=1.28611247\ldots$, a majorant of $\BB$ on $[1,\sqrt3]$, and a sequence of points $a_i\uparrow\sqrt3$ at which the majorant equals $\BB$; he leaves ``the full pointwise identification of $B$ between the contact levels open''. In this paper we describe $\BB$ on $(1,\sqrt3)$ completely by its extremal splittings.
+\subsection{The result}
+Let $\DD$ be the set of the dyadic rationals $s\ge0$. For $s\in\DD\setminus\Z$ let $n\ge1$ be the least integer with $2^ns\in\Z$ (the \emph{level} of $s$), and let $s^\pm=s\pm2^{-n}$ be the two dyadic neighbours of $s$; their levels are smaller than $n$. Integers have the level $0$.
+
+\begin{theorem}\label{t:main}
+There are compact intervals (``arcs'') $I_s=[q_s,r_s]$, $s\in\DD$, with $I_0=\{1\}$ and $I_s\subset(1,\sqrt3)$ for $s>0$, such that the following holds.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item\label{i:arcs} $q_s<r_s$ for $s>0$, and $r_s<q_t$ for $s<t$. The union of the arcs is dense in $(1,\sqrt3)$. Between any two arcs its complement has positive measure. If $i\to\infty$ through the integers, then $I_i$ tends to $\sqrt3$.
+\item\label{i:split} If $x\in I_{i+1}$ with an integer $i\ge0$, then $x$ has exactly one extremal splitting $(a,b)$; here $a\in I_i$ and $b>\sqrt3$. If $x\in I_s$ with $s\notin\Z$, then $x$ has exactly one extremal splitting $(a,b)$; here $a\in I_{s^-}$ and $b\in I_{s^+}$. If $x\in(1,\sqrt3)$ lies in no arc, then $x$ has no extremal splitting.
+\item\label{i:form} Hence, with the maximum over all pairs with $M(a,b)=x$,
+\begin{align*}
+\BB(x)&=\max\bigl\{\tfrac12(\BB(a)+c\,\Phi(b)):\ a\in I_i,\ b\ge\sqrt3\bigr\}&&\text{for }x\in I_{i+1},\\
+\BB(x)&=\max\bigl\{\tfrac12(\BB(a)+\BB(b)):\ a\in I_{s^-},\ b\in I_{s^+}\bigr\}&&\text{for }x\in I_s,\ s\notin\Z.
+\end{align*}
+On every arc $I_s$, $s>0$, $\BB$ coincides with a function $H_s$ that is real-analytic and satisfies $H_s''+xH_s'<0$ in a neighbourhood of $I_s$. On $I_s$ with $i\le s\le i+1$ the number $\BB(x)$ is a finite sum $\frac12p_s+c\sum_jw_j\Phi(b_j)$ with $b_j=b_j(x)>\sqrt3$, dyadic weights $w_j>0$ and $p_s=2^{-i}\bigl(1-\frac{s-i}2\bigr)=1-\sum_jw_j$.
+\item\label{i:err} Let $s<t$ be consecutive multiples of $2^{-n}$ in $[i,i+1]$, and $T=\sqrt3-a_i$ with the point $a_i\in I_i$ of part \ref{i:const}. Let $\ell$ be the function that is affine in the variable $\Phi(x)$ and equal to $\BB$ at $r_s$ and $q_t$. Then on $[r_s,q_t]$
+\[
+0\le\BB-\ell\le C\,16^{-n}\,T^5,\qquad C^{-1}2^{-n}T\le q_t-r_s\le C\,2^{-n}\,T ,
+\]
+with an absolute constant $C$. The length of an arc $I_s$, $i\le s\le i+1$, of level $n$ is at most $C\,8^{-n}\,T$.
+\item\label{i:reg} $\BB$ is $C^1$ on $(1,\infty)$ and has a corner at $1$: $\BB'(1+)<-0.74$, while every limit of $(\BB(1)-\BB(x))/(1-x)$ for $x\uparrow1$ is at least $-\frac12$. The function $L=\log(-\BB'/\vf)$ is absolutely continuous and non-decreasing on $(1,\sqrt3)$, and $L'=0$ almost everywhere outside the arcs.
+\item\label{i:const} Put $a_0=1$. There are $b_j>\sqrt3$ and $a_{j+1}=M(a_j,b_j)\in I_{j+1}$ $(j\ge0)$ such that
+\[
+c=\frac1{2(\Phi(1)-V_0)},\qquad V_0=\sum_{j\ge0}2^{j+1}\psi(a_j,b_j),\qquad \psi(a,b)=\tfrac12(\Phi(a)+\Phi(b))-\Phi(M(a,b)),
+\]
+and $c=1.286112477438938997772\ldots$
+\end{enumerate}
+\end{theorem}
+\subsection{The picture, and how to compute \texorpdfstring{$\BB(x)$}{B(x)}}\label{ss:picture}
+Start with $\BB(1)=\frac12$ and with the known function $c\,\Phi$ beyond $\sqrt3$. Combine the point $1$ with the points $b>\sqrt3$: this gives the values $\frac12(\frac12+c\,\Phi(b))$ at the points $x=M(1,b)$, and near $a_1\approx1.4075$ no other first bet is as good. These $x$ form the arc $I_1$; there
+\begin{equation}\label{e:I1}
+\BB(x)=\tfrac14+\tfrac c2\,\Phi(b),\qquad b=\frac{1+x^2-2x\sqrt{2-x^2}}{x^2-1}.
+\end{equation}
+Combine the points of $I_1$ with points beyond $\sqrt3$: this gives the arc $I_2$ near $a_2\approx1.6334$, and so on. The arcs $I_i$ approach $\sqrt3$ geometrically; the quotient of consecutive distances tends to $0.2005\ldots$ Between $I_i$ and $I_{i+1}$ the picture is that of a dyadic bridge. Combine a point of $I_i$ with a point of $I_{i+1}$: this gives the arc $I_{i+1/2}$. Combine $I_i$ with $I_{i+1/2}$ and $I_{i+1/2}$ with $I_{i+1}$, which gives $I_{i+1/4}$ and $I_{i+3/4}$, and so on. The lengths of the arcs decrease like $8^{-n}$ and the gaps between them like $2^{-n}$. So, in contrast to the bridge on $[0,1]$, the points of the bridge are replaced by intervals, and the points without an extremal splitting have positive measure.
+
+For a computation the end points of the arcs are not needed. The rule in Theorem~\ref{t:main}\ref{i:form} defines functions $H_s$ also near the arcs: $H_0(1)=\frac12$; for integers, $H_{i+1}(x)$ is the maximum of $\frac12(H_i(a)+c\,\Phi(b))$ over $M(a,b)=x$ with $a$ near $a_i$ and $b\ge\sqrt3$; for $s\notin\Z$, $H_s(x)$ is the maximum of $\frac12(H_{s^-}(a)+H_{s^+}(b))$ over $M(a,b)=x$ (the domains are given in Sections~\ref{s:int} and \ref{s:tree}). All these functions are $\le\BB$, and $H_s=\BB$ on $I_s$.
+
+\begin{corollary}\label{c:alg}
+Let $i\ge0$, $n\ge0$, and let $B^{(n)}$ be the least function on $[a_i,a_{i+1}]$ that is concave in the variable $\Phi(x)$ and not smaller than any of the $2^n+1$ functions $H_s$ with $2^ns\in\Z$, $i\le s\le i+1$. Then $0\le\BB-B^{(n)}\le C\,16^{-n}(\sqrt3-a_i)^5$ on $[a_i,a_{i+1}]$, with an absolute constant $C$.
+\end{corollary}
+
+In the dual form this is a short program: for a slope $\sigma=e^\ell$ the number $h_s(\ell)=\max(H_s-e^\ell\Phi)$ is computed from the two neighbours of $s$ by solving two equations (Section~\ref{s:tree}), and $\BB(x)\approx\min_\ell\max_s(h_s(\ell)+e^\ell\Phi(x))$. The program \prog{evaluate.py} does this in floating point; see Section~\ref{s:num}.
+
+\begin{corollary}\label{c:att}
+For no $x>1$ is the supremum in the definition of $\BB(x)$ attained.
+\end{corollary}
+At $x=1$ it is attained by the first Haar function, and for $x\in[0,1]$ it is attained if $\BB(x)$ is a dyadic rational \cite[\S2.8]{NVV}.
+\subsection{Idea of the proof}
+\emph{Four points.} The main tool is an inequality for four thresholds $y_1\le y_2\le y_3\le y_4$ in $[1,\sqrt3]$: if they are combined in two rounds, it is best to pair the two extreme ones and the two middle ones (Theorem~\ref{t:four}). \emph{Integer labels.} The functions $H_i$ near $a_i$ are found from the equation for the best pair; in the scaled variable $(\sqrt3-x)/(\sqrt3-a_i)$ everything has polynomial limits for $i\to\infty$, so that a finite computation covers all $i$ (Section~\ref{s:int}). \emph{Dyadic labels.} For $i\le s\le i+1$ we work with the inverse functions $X_s$ of the logarithmic slopes of the $H_s$; their Lipschitz constants are bounded on all levels at once, because in one step they grow only by a factor $1+O(h^6)$, where $h$ is half the distance of the two ends of the splitting. With the four-point inequality we get by induction
+\[
+H_s(a)+H_t(b)\le2H_{(s+t)/2}(M(a,b))
+\]
+for all $s,t$ (Theorem~\ref{t:strong}). So the supremum of the $H_s$ satisfies the Bellman inequality between two consecutive integer labels. \emph{Arcs.} The arc $I_s$ is the set where the label $s$ is the best one. That it is not a single point follows from $\psi(y,y+D)\approx\mathrm{const}\cdot D^4$ and $(p+q)^4>\frac87(p^4+q^4)$ for numbers $p,q>0$ of comparable size (Section~\ref{s:arcs}). \emph{Global function.} The pieces are glued to a function $\hB\le\BB$. If the Bellman inequality failed for $\hB$, then at the worst pair $(a,b)$ two equations between the slopes at $a$, $b$ and $M(a,b)$ would hold; they are excluded by inequalities in one or two variables (Sections~\ref{s:glob} and \ref{s:left}). So $\hB=\BB$ by the minimality of $\BB$.
+
+\subsection{Credits and earlier work}\label{ss:credit}
+From \cite{NVV} we use the setting and the following facts, all proved there without a computer: the characterization of $\BB$ as the least supersolution, the majorant $1/(1+x^2)$, the identity $\BB=c\,\Phi$ on $[\sqrt3,\infty)$ and the Bellman inequality for $\Phi$ there. The computer-assisted identity on $[0,1]$ is not used. The scheme of our induction over the dyadic labels, with its two cases, is that of \cite{NVV} for the inequality $\mathfrak A(\frac{s+t}2)\ge M(\mathfrak A(s),\mathfrak A(t))$, and Theorem~\ref{t:four} is the analogue on $[1,\sqrt3]$ of their inequalities for $M$ on $[0,1]$. The Bellman inequality for $\Phi$ beyond $\sqrt3$ is already in Bobkov, G\"otze and Houdr\'e \cite{BGH}.
+
+From Eriksson \cite{Er26} we take the logarithmic slope and the weights $P,R$ of Section~\ref{s:prel} with the formula for $\partial_bR$, the sequence of contact points $a_i,b_i$ with the equation $R(a_i,b_i)=g(a_{i+1},b_{i+1})$, the formula for $c$ in Theorem~\ref{t:main}\ref{i:const}, and the limit of $(\sqrt3-a_{i+1})/(\sqrt3-a_i)$. We give an own proof for the existence of the sequence and for the value of $c$, because we need more information near the points $a_i$; the value agrees with his.
+
+For constant bets $v_i$ the sharp Gaussian comparison is due to Bentkus and Dzindzalieta \cite{BD15}. Sharp moment estimates for general filtrations are in \cite{SVZZ}. Lower and upper bounds for $c$ and a certified approximation of $\BB$ were given in \cite{N033}; they are not used here.
+
+\subsection{Role of the computer}\label{ss:comp}
+The proof uses the certified statements \cert{C1}--\cert{C7}: finitely many inequalities between explicit elementary functions on compact boxes, verified in ball arithmetic with outward rounding. They are quoted where they are used and collected in Section~\ref{s:cert}, with the programs and the smallest margins. The programs run in less than one minute. A second set of programs, written independently, certifies the corresponding statements of a second proof (see Section~\ref{s:cert}).
+\section{Preliminaries}\label{s:prel}
+\subsection{Known facts}
+We use the following facts from \cite{NVV}.
+\begin{enumerate}[label=\textup{(F\arabic*)},leftmargin=2.7em]
+\item\label{F1} (\S2.3) $\BB$ is the least element of the class of continuous non-increasing functions $B\ge0$ on $\R$ with $B=1$ on $(-\infty,0]$ and $2B(M(a,b))\ge B(a)+B(b)$ for all $a,b\in\R$.
+\item\label{F2} (\S2.5) $K(x)=1/(1+x^2)$ satisfies $2K(M(a,b))\ge K(a)+K(b)$ for $a,b\ge0$. Moreover $\BB\le K$ on $[0,\infty)$, and $\BB(1)=\frac12$ (\S2.7).
+\item\label{F3} (\S2.6) $2\Phi(M(a,b))>\Phi(a)+\Phi(b)$ if $a<b$ and $M(a,b)\ge\sqrt3$. Moreover $\BB=c\,\Phi$ on $[\sqrt3,\infty)$ and $\BB\le c\,\Phi$ on $\R$.
+\end{enumerate}
+
+\subsection{The functions of a pair}
+For a pair $a,b$ we write
+\[
+\mu=\tfrac{a+b}2,\quad h=\tfrac{b-a}2,\quad d=1+h^2,\quad m=M(a,b)=\tfrac\mu{\sqrt d},\quad U=1+bh=d+\mu h,\quad V=1-ah=d-\mu h .
+\]
+Then $M_a=U/(2d^{3/2})$, $M_b=V/(2d^{3/2})$ (indices denote partial derivatives), so $M_a+M_b=d^{-1/2}$. For $U,V>0$ we define the weights $P,R$ by
+\begin{equation}\label{e:PR}
+e^{P(a,b)}=\frac{2M_a\vf(m)}{\vf(a)},\qquad e^{R(a,b)}=\frac{2M_b\vf(m)}{\vf(b)},\qquad g=R-P=\frac{b^2-a^2}2-\log\frac UV .
+\end{equation}
+So $P=\log U-\frac32\log d+\frac12(a^2-m^2)$, $R=\log V-\frac32\log d+\frac12(b^2-m^2)$ and $P(a,b)=R(b,a)$. All three functions vanish for $a=b$. Since $d\Phi=-\vf\,dx$,
+\begin{equation}\label{e:dM}
+\frac{\partial\Phi(M)}{\partial\Phi(a)}=\tfrac12e^{P},\qquad\frac{\partial\Phi(M)}{\partial\Phi(b)}=\tfrac12e^{R}.
+\end{equation}
+The \emph{gain} of the pair is $\psi(a,b)=\frac12(\Phi(a)+\Phi(b))-\Phi(M(a,b))$; by \eqref{e:dM}
+\begin{equation}\label{e:dpsi}
+\frac{\partial\psi}{\partial\Phi(a)}=\tfrac12(1-e^{P}),\qquad\frac{\partial\psi}{\partial\Phi(b)}=\tfrac12(1-e^{R}).
+\end{equation}
+
+\begin{lemma}\label{l:der}
+Let $n=\mu(3-\mu^2+3h^2)$ and $N(x,k)=x(3-x^2)-5(x^2-1)k-4xk^2-(2x^2-4)k^3-4xk^4$. If $U,V>0$, then
+\begin{align}
+&R_a=-\frac{h^2n}{2d^2V},\quad P_b=-\frac{h^2n}{2d^2U},\quad R_b=\frac{h^2N(a,h)}{2d^2V},\quad P_a=\frac{h^2N(b,-h)}{2d^2U},\label{e:der}\\
+&g_b=\frac{h^2}{UV}\bigl(a(3-a^2)-4h(a^2-1)-4ah^2\bigr),\label{e:gb}\\
+&J:=P_aR_b-P_bR_a=-\frac{h^6(m^2-1)^2}{UV},\qquad M_ag_b-M_bg_a=\frac{P_a+R_b}{\sqrt d},\qquad M_aP_b=M_bR_a .\label{e:J}
+\end{align}
+With $q=\mu^2-d=d(m^2-1)$ one also has
+\begin{equation}\label{e:second}
+R_b=\frac{h^2}2\Bigl[\frac{\mu(3-\mu^2+h^2)}{dV}-\frac{hq}d\Bigl(\frac1V+\frac1d\Bigr)\Bigr],\quad
+P_a=\frac{h^2}2\Bigl[\frac{\mu(3-\mu^2+h^2)}{dU}+\frac{hq}d\Bigl(\frac1U+\frac1d\Bigr)\Bigr].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Differentiate the explicit formulas, with $\partial_a=\frac12(\partial_\mu-\partial_h)$ and $\partial_b=\frac12(\partial_\mu+\partial_h)$. For instance $g=2\mu h-\log(U/V)$ and $UV=d^2-\mu^2h^2$ give $g_\mu=-2h^3q/(UV)$, $g_h=2\mu h^2(3-\mu^2+h^2)/(UV)$. The program \prog{identities.py} verifies all formulas of the lemma symbolically.
+\end{proof}
+\begin{lemma}\label{l:sign}
+Let $1\le a\le b\le\sqrt3$. Then $U\ge d\ge V>0$, $P_a\ge0\ge P_b$, $R_b\ge0\ge R_a$ (with $P_a,R_b>0$ if $a<b$), and
+\[
+-0.0205<P\le0\le R<0.0331,\qquad g\ge0,\qquad a\le M(a,b)\le\mu\le M(a,b)+\tfrac{\sqrt3}2h^2 .
+\]
+\end{lemma}
+\begin{proof}
+We have $ah\le\sqrt3(\sqrt3-1)/2<0.64$, so $V>0$. Since $b\le\sqrt3$, $\sqrt3-\mu\ge h$ and $3-\mu^2\ge h(\sqrt3+\mu)$. As $M_a,M_b>0$, $a=M(a,a)\le m$; so $m\ge1$ and $q\ge0$. Now $R_a,P_b\le0$ and $P_a\ge0$ are visible. Because of $V\le d$ the second term in the bracket for $R_b$ is at most $2hq/(dV)\le2h(\mu^2-1)/(dV)$, and $\mu(3-\mu^2)\ge\mu h(\sqrt3+\mu)>2h(\mu^2-1)$, since $\sqrt3\mu+2>\mu^2$. So $R_b\ge0$. Hence $P$ decreases and $R$ increases in $b$ from the value $0$ at $b=a$, and $P$ is smallest and $R$ largest at $(1,\sqrt3)$, where $P=-0.02035\ldots$, $R=0.03287\ldots$ Finally $\mu\ge m=\mu(1+h^2)^{-1/2}\ge\mu(1-\frac12h^2)$.
+\end{proof}
+
+\begin{lemma}\label{l:one}
+Let $1\le a\le\sqrt3$. If $V(a,b_0)>0$, $b_0>a$ and $R_b(a,b_0)\le0$, then $R(a,\cdot)$ is decreasing on $\{b\ge b_0:V(a,b)>0\}$.
+\end{lemma}
+\begin{proof}
+For $k>0$, $\partial_kN(a,k)=-5(a^2-1)-8ak-3(2a^2-4)k^2-16ak^3\le-2k(4-3k+8k^2)<0$, and the sign of $R_b$ is that of $N(a,h)$.
+\end{proof}
+
+\begin{proposition}[density of the gain]\label{p:dens}
+For all real $a\le b$
+\begin{equation}\label{e:dens}
+\psi(a,b)=\iint_{a<p<q<b}w(p,q)\,\vf(p)\vf(q)\,dp\,dq,\qquad w=\frac{\vf(m)\,h^2\mu(3-\mu^2+3h^2)}{4d^{7/2}\,\vf(p)\vf(q)}
+\end{equation}
+($\mu,h,d,m$ belong to the pair $(p,q)$). On $1\le p<q\le\sqrt3$ the function $w$ is positive, increasing in $q$ and decreasing in $p$.
+\end{proposition}
+\begin{proof}
+$\psi_{ab}=\partial_a(\vf(m)M_b)=\vf(m)(M_{ab}-mM_aM_b)$ with $M_{ab}=\mu(1-2h^2)/(4d^{5/2})$, and $mM_aM_b-M_{ab}=\mu[(d^2-\mu^2h^2)-(1-2h^2)d]/(4d^{7/2})=h^2n/(4d^{7/2})$. So $\psi_{ab}=-w\vf(a)\vf(b)$. On the diagonal $\psi$, $\psi_a$ and $\psi_b$ vanish; two integrations give \eqref{e:dens}.
+
+Let $1\le p<q\le\sqrt3$. Then $\mu\le\sqrt3$ and $w>0$. We have
+\[
+\partial_q\log w=-mM_q+\frac1{2\mu}+\frac1h+\frac{3h-\mu}{3-\mu^2+3h^2}-\frac{7h}{2d}+q .
+\]
+Here $mM_q=\mu V/(2d^2)\le\mu/2$, $q=\mu+h$ and, since $3-\mu^2\ge h(\sqrt3+\mu)\ge2h\mu$, the fourth term is at least $-1/(2h)$. So $\partial_q\log w\ge\frac1{2h}+(\frac1{2\mu}+\frac\mu2)-\frac52h\ge\frac1{2h}+1-\frac52h>0$, because $h\le0.3661$. In the same way
+\[
+\partial_p\log w=-mM_p+\frac1{2\mu}-\frac1h-\frac{\mu+3h}{3-\mu^2+3h^2}+\frac{7h}{2d}+p\le\tfrac12\bigl(\tfrac1\mu+\mu\bigr)+\tfrac52h-\tfrac1h<1.16+0.92-2.73<0,
+\]
+where we used $p=\mu-h$ and $mM_p=\mu U/(2d^2)\ge\mu/2$, that is $d+\mu h\ge d^2$, which holds since $\mu\ge1\ge h+h^3$.
+\end{proof}
+\subsection{Functions that are concave in \texorpdfstring{$\Phi$}{Phi}}\label{ss:conc}
+Let $H$ be a function on an interval $J\subset[1,\infty)$. We say that $H$ is \emph{concave in $\Phi$} if $H\circ\Phi^{-1}$ is concave on $\Phi(J)$. The number $e^\ell$ is a \emph{supergradient} of $H$ at $x\in J$, and $\ell$ is called an \emph{exponent} of $H$ at $x$, if
+\[
+H(y)\le H(x)+e^\ell(\Phi(y)-\Phi(x))\qquad\text{for all }y\in J .
+\]
+If $H$ is concave in $\Phi$ and differentiable at an interior point $x$ with $H'(x)<0$, the only exponent at $x$ is $\log(-H'(x)/\vf(x))$. Exponents do not decrease from the left to the right: if $\ell$ is an exponent at $x$ and $\ell'$ one at $x'>x$, then $\ell\le\ell'$.
+
+Let $\cs>0$ be the constant defined in \eqref{e:cs} below. For differentiable $H$ with $H'<0$ we write
+\begin{equation}\label{e:lam}
+H'=-\cs\vf e^{-\lambda_H},\qquad\lambda_H=\log\cs-\log(-H'/\vf),
+\end{equation}
+and call $\lambda_H(x)$ the \emph{$\lambda$-value} of $H$ at $x$. It is non-increasing if $H$ is concave in $\Phi$, and it is $0$ for $\cs\Phi$.
+
+\begin{lemma}\label{l:midconc}
+Let $J\subset[1,\sqrt3]$ be an interval, and let $H$ be non-increasing on $J$ with $2H(M(a,b))\ge H(a)+H(b)$ for all $a,b\in J$. Then $H$ is concave in $\Phi$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{l:sign}, $M(a,b)$ lies between $a$ and $b$. By Proposition~\ref{p:dens}, $\Phi(M(a,b))\le t:=\frac12(\Phi(a)+\Phi(b))$. As $H\circ\Phi^{-1}$ is non-decreasing, its value at $t$ is at least $H(M(a,b))\ge\frac12(H(a)+H(b))$. A monotone function with this midpoint property is concave.
+\end{proof}
+
+\section{Four points}\label{s:four}
+\begin{theorem}\label{t:four}
+Let $1\le y_1\le y_2\le y_3\le y_4\le\sqrt3$ and $M_{jk}=M(y_j,y_k)$. Then
+\[
+\textup{(a)}\ \ M(M_{14},M_{23})\ge M(M_{12},M_{34}),\qquad\textup{(b)}\ \ M(M_{14},M_{23})\ge M(M_{13},M_{24}).
+\]
+\textup{(b)} is strict if $y_1<y_2$ and $y_3<y_4$. \textup{(a)} is strict if at least two of the gaps $y_2-y_1$, $y_3-y_2$, $y_4-y_3$ are positive.
+\end{theorem}
+Write $\psi_{jk}=\psi(y_j,y_k)$. Since $\Phi(M(a,b))=\frac12(\Phi(a)+\Phi(b))-\psi(a,b)$ and $\Phi$ decreases, (a) and (b) say $D_1\ge0$ and $D_2\ge0$ for
+\begin{align*}
+D_1&=\tfrac12\psi_{14}+\tfrac12\psi_{23}+\psi(M_{14},M_{23})-\tfrac12\psi_{12}-\tfrac12\psi_{34}-\psi(M_{12},M_{34}),\\
+D_2&=\tfrac12\psi_{14}+\tfrac12\psi_{23}+\psi(M_{14},M_{23})-\tfrac12\psi_{13}-\tfrac12\psi_{24}-\psi(M_{13},M_{24}).
+\end{align*}
+Here $\psi(x,y)=\psi(y,x)$ also for $x>y$. We first differentiate in $y_1$ and $y_4$. Let $t_j=\Phi(y_j)$, $w_{jk}=w(y_j,y_k)$, $P_{jk}=P(y_j,y_k)$, $R_{jk}=R(y_j,y_k)$. By \eqref{e:dM} and Proposition~\ref{p:dens} $\partial_{t_1}\partial_{t_4}\Phi(M_{14})=w_{14}$. Let $e^{Q}/2=\partial\Phi(M(x,M_{23}))/\partial\Phi(x)$ and $S=\partial^2\psi(x,M_{23})/\partial\Phi(x)^2$ at $x=M_{14}$. So $Q=P(M_{14},M_{23})$ if $M_{14}\le M_{23}$, and $Q=R(M_{23},M_{14})$ if not. The chain rule gives $-\partial_{t_1}\partial_{t_4}D_j=K_j$ with
+\begin{equation}\label{e:K}
+\begin{aligned}
+K_1&=\tfrac12e^Qw_{14}-\tfrac14Se^{P_{14}+R_{14}}-\tfrac14w(M_{12},M_{34})e^{P_{12}+R_{34}},\\
+K_2&=\tfrac12e^Qw_{14}-\tfrac14Se^{P_{14}+R_{14}}-\tfrac14w(M_{13},M_{24})e^{P_{13}+R_{24}} .
+\end{aligned}
+\end{equation}
+\begin{lemma}\label{l:K}
+If $y_1<y_4$, then $S\le0.79\,w_{14}$ and $K_1,K_2\ge0.027\,w_{14}>0$.
+\end{lemma}
+\begin{proof}
+Let $\mu,h,d$ and $m=M_{14}$ belong to $(y_1,y_4)$, let $n=M_{23}$, and let $\mu',h',d',V'$ belong to the pair formed by $m$ and $n$. In \eqref{e:dens} $d^{7/2}\vf(y_1)\vf(y_4)/\vf(m)^2=\exp(\frac72\log d+m^2-\mu^2-h^2)$, where $m^2-\mu^2=-m^2h^2$, $\log d\le h^2$ and $m\ge1$. So this number is at most $e^{3h^2/2}\le1.2227$ ($h^2\le0.13398$), and
+\begin{equation}\label{e:w14}
+\frac{\mu h^2(3-\mu^2+3h^2)}{4\vf(m)}\le1.2227\,w_{14}.
+\end{equation}
+
+\emph{Case $n\ge m$.} Here $S=\frac12e^QP_a(m,n)/\vf(m)$ with $Q\le0$, and by \eqref{e:second} $P_a(m,n)\le\frac12[\mu'h'^2(3-\mu'^2+h'^2)+2h'^3(\mu'^2-1)]$. From $n\le y_4$ and Lemma~\ref{l:sign}, $2h'\le y_4-m\le h+\frac12\mu h^2$. As $\mu h=\frac14(y_4^2-y_1^2)\le\frac12$, $h'\le\frac58h$. Also $\mu'\le\frac12(m+y_4)\le\mu+\frac h2\le1.134\,\mu$ (because $\mu\ge1+h$, $h\le0.3661$), so $\mu'h'^2\le0.4431\,\mu h^2$. Since $\mu'=m+h'$, $3-\mu'^2+h'^2\le3-m^2\le3-\mu^2+3h^2$. Next $\mu'\le\frac12(\mu+\sqrt3)$, hence
+\[
+\frac{\mu'^2-1}{\mu(\sqrt3+\mu)}\le\frac{\mu+\sqrt3}{4\mu}-\frac1{\mu(\sqrt3+\mu)}\le\frac14+\frac{\sqrt3}4-\frac1{2\sqrt3}<0.395,
+\]
+and $h(\sqrt3+\mu)\le3-\mu^2+3h^2$ gives $2h'^3(\mu'^2-1)\le2(\frac58)^3\,0.395\,\mu h^2(3-\mu^2+3h^2)\le0.193\,\mu h^2(3-\mu^2+3h^2)$. Together with \eqref{e:w14}: $S\le0.6361\cdot1.2227\,w_{14}<0.778\,w_{14}$.
+
+\emph{Case $n\le m$.} Here $S=\frac12e^QR_b(n,m)/\vf(m)$ with $Q\le0.0331$, and $R_b(n,m)\le\frac12\mu'h'^2(3-\mu'^2+h'^2)/V'$. As $n\ge y_1$, $2h'\le m-y_1\le h$. So $V'\ge1-\sqrt3\cdot0.1831>0.682$ and $\mu'\le\mu$, and $\mu'=m-h'$ gives
+\[
+3-\mu'^2+h'^2=3-m^2+2mh'\le3-\mu^2+3h^2+\mu h\le\tfrac32(3-\mu^2+3h^2),
+\]
+because $\frac12(3-\mu^2)\ge\frac12h(\sqrt3+\mu)\ge\mu h$. So $S\le\frac14\cdot1.0337\cdot\frac14\cdot\frac32\cdot\frac1{0.682}\cdot\mu h^2(3-\mu^2+3h^2)/\vf(m)\le0.5685\cdot1.2227\,w_{14}<0.70\,w_{14}$.
+
+Now $e^Q\ge e^{-0.0205}>0.9797$, $e^{P}\le1$, $e^{R}\le1.0337$, and by the monotonicity of $w$ in Proposition~\ref{p:dens} $w(M_{12},M_{34})\le w_{14}$, $w(M_{13},M_{24})\le w_{14}$. So $K_j/w_{14}\ge0.48985-0.25843\cdot1.79>0.027$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:four}]
+\emph{Part} (b). For fixed $y_2\le y_3$, $D_2$ vanishes for $y_1=y_2$ and for $y_4=y_3$, since then the two pairings coincide. So
+$D_2=\int_{y_1}^{y_2}\int_{y_3}^{y_4}\vf(u)\vf(v)K_2(u,y_2,y_3,v)\,dv\,du\ge0$, and $D_2>0$ if $y_1<y_2$, $y_3<y_4$.
+
+\emph{Part} (a). In the same way, with $D_1(y_2,y_2,y_3,y_3)=0$,
+\begin{equation}\label{e:D1}
+D_1=\int_{y_1}^{y_2}\!\!\int_{y_3}^{y_4}\vf(u)\vf(v)K_1\,dv\,du+E_1(y_2,y_3,y_4)+E_2(y_1,y_2,y_3),
+\end{equation}
+where for $a\le b\le e$, with $M_{ab}=M(a,b)$ etc.,
+\begin{align*}
+E_1(a,b,e)&=D_1(a,a,b,e)=\tfrac12\psi(a,e)+\tfrac12\psi(a,b)+\psi(M_{ab},M_{ae})-\tfrac12\psi(b,e)-\psi(a,M_{be}),\\
+E_2(a,b,e)&=D_1(a,b,e,e)=\tfrac12\psi(a,e)+\tfrac12\psi(b,e)+\psi(M_{ae},M_{be})-\tfrac12\psi(a,b)-\psi(M_{ab},e).
+\end{align*}
+It remains to show $E_1,E_2>0$ for $a<b<e$; if two points coincide, $E_1$ and $E_2$ are $\ge0$ by continuity. We have $E_1(a,b,b)=0$ and $E_2(b,b,e)=0$. By \eqref{e:dM}, \eqref{e:dpsi}
+\[
+\frac{\partial E_1}{\partial\Phi(e)}=\tfrac14\bigl[e^{R(a,M_{be})+R(b,e)}-e^{R(M_{ab},M_{ae})+R(a,e)}\bigr],\quad
+\frac{\partial E_2}{\partial\Phi(a)}=\tfrac14\bigl[e^{P(a,b)+P(M_{ab},e)}-e^{P(a,e)+P(M_{ae},M_{be})}\bigr].
+\]
+So $E_1$ increases in $e$ and $E_2$ decreases in $a$, and therefore $E_1,E_2>0$, if
+\begin{align*}
+\Theta_R(a,b,e)&:=R(a,e)+R(M_{ab},M_{ae})-R(a,M_{be})-R(b,e)>0,\\
+\Theta_P(a,b,e)&:=P(a,b)+P(M_{ab},e)-P(a,e)-P(M_{ae},M_{be})>0\qquad(a<b<e).
+\end{align*}
+Both functions vanish for $a=b$ and for $b=e$. Hence $\Theta_R(a,b,e)=\int_a^b\int_b^e(-\partial_u\partial_v\Theta_R)(u,b,v)\,dv\,du$, and the same holds for $\Theta_P$. So Theorem~\ref{t:four} follows from the next lemma. For the strictness in (a): if $y_1<y_2$ and $y_3<y_4$, the double integral in \eqref{e:D1} is positive; if $y_2<y_3<y_4$, then $E_1(y_2,y_3,y_4)>0$; if $y_1<y_2<y_3$, then $E_2(y_1,y_2,y_3)>0$.
+\end{proof}
+
+\begin{lemma}[certified, \cert{C1}]\label{l:theta}
+For $1\le a\le b\le e\le\sqrt3$ with $a<e$
+\[
+-\partial_a\partial_e\Theta_R\ge0.16\,(\sqrt3-a)\,\tfrac{e-a}2,\qquad-\partial_a\partial_e\Theta_P\ge0.17\,(\sqrt3-a)\,\tfrac{e-a}2 .
+\]
+\end{lemma}
+\begin{proof}
+By the chain rule, with $'$ for derivatives at $(M_{ab},M_{ae})$ in the first formula and at $(M_{ae},M_{be})$ in the second one,
+\begin{align*}
+-\partial_a\partial_e\Theta_R&=-R_{ab}(a,e)+R_{ab}(a,M_{be})M_b(b,e)\\
+&\quad-\bigl[R'_{ab}M_a(a,b)+R'_{bb}M_a(a,e)\bigr]M_b(a,e)-R'_bM_{ab}(a,e),\\
+-\partial_a\partial_e\Theta_P&=P_{ab}(a,e)-P_{ab}(M_{ab},e)M_a(a,b)\\
+&\quad+\bigl[P'_{aa}M_b(a,e)+P'_{ab}M_b(b,e)\bigr]M_a(a,e)+P'_aM_{ab}(a,e).
+\end{align*}
+Here the indices of $R$, $P$, $M$ are partial derivatives with respect to the first ($a$) and the second ($b$) variable. Put $a=\sqrt3-T$, $e=\sqrt3-Ty$, $b=a+\theta(e-a)$ with $0\le T\le\sqrt3-1$, $0\le y,\theta\le1$. By \eqref{e:der} all second derivatives of $R$ and $P$ are rational functions, and they contain the factors $h$ and $T$ of their pair: with $h=TH$, $\mu=\sqrt3-TC$ we have $3-\mu^2=TC(\sqrt3+\mu)$. After division by $T(e-a)/2$ the two right-hand sides become continuous functions $A(T,y,\theta)$, $B(T,y,\theta)$ on the closed box, which are written in \prog{four\_points.py} with the four operations and square roots only (the quotients of half-lengths, such as $h(a,M_{be})/h(a,e)=\frac{1+\theta}2-O(T)$, are written out). The program verifies $A\ge0.16$ and $B\ge0.17$ on closed boxes which cover $[0,0.7321]\times[0,1]^2$.
+\end{proof}
+\section{Integer labels}\label{s:int}
+\subsection{Scaled variables}\label{ss:scale}
+Fix $T>0$. We describe a point $x$ by its \emph{coordinate} $Y=(\sqrt3-x)/T$; larger coordinates are farther to the left. For $a=\sqrt3-TY_1$, $b=\sqrt3-TY_2$ put $C=\frac12(Y_1+Y_2)$, $H=\frac12(Y_1-Y_2)$ and
+\[
+\hat R=\frac R{T^4},\quad\hat P=\frac P{T^4},\quad\hat g=\frac g{T^4},\quad\hat y=\frac{\sqrt3-M(a,b)}T,\quad\hat\psi=\frac{\psi(a,b)}{\vf(\sqrt3)T^5}.
+\]
+Because of $3-\mu^2=TC(\sqrt3+\mu)$ these functions of $Y_1,Y_2$ extend smoothly to $T=0$, with the values
+\begin{equation}\label{e:limits}
+\hat R=\tfrac12H^3(4C-H),\quad\hat P=-\tfrac12H^3(4C+H),\quad\hat g=4CH^3,\quad\hat y=C,\quad\hat\psi=\tfrac12CH^4 .
+\end{equation}
+This is the reason why finitely many computations suffice: for small $T$ we work with a whole interval $T\in[0,t_0]$ at once. The derivatives $R_a$, $R_b$, $P_a$, $P_b$ are of order $T^3$ in this scaling, $J$ is of order $T^6$, and $M_a,M_b$ tend to $\frac12$.
+
+\subsection{The contact chain}
+\begin{proposition}[certified, \cert{C2}]\label{p:chain}
+There are $a_0=1$, $b_j>\sqrt3$ and $a_{j+1}=M(a_j,b_j)\in(1,\sqrt3)$, $j\ge0$, such that
+\begin{equation}\label{e:contact}
+R(a_j,b_j)=g(a_{j+1},b_{j+1})\qquad(j\ge0).
+\end{equation}
+Let $T_j=\sqrt3-a_j$, $b_j=a_j+2T_jz_j$, $\Lambda_j=g(a_j,b_j)/T_j^4$ and $G_j=\sum_{l\ge0}2^{l+1}\psi(a_{j+l},b_{j+l})/(\vf(\sqrt3)T_j^5)$. The first values are
+\begin{center}\small
+\begin{tabular}{c|cccccc}
+$j$&$0$&$1$&$2$&$3$&$4$&$5$\\\hline
+$T_j$&$0.7320508075$&$0.3245442906$&$0.0986614812$&$0.0225834520$&$0.0046693344$&$0.0009422554$\\
+$z_j$&$1.1227705739$&$0.9116810632$&$0.8289530321$&$0.8059081814$&$0.8007952115$&$0.7997458431$\\
+$\Lambda_j$&$0.399490$&$0.420189$&$0.412118$&$0.410216$&$0.409927$&$0.409876$\\
+$G_j$&$0.190178$&$0.128879$&$0.094624$&$0.084734$&$0.082537$&$0.082086$
+\end{tabular}
+\end{center}
+(digits truncated), and for all $j\ge10$: $z_j\in[0.7994812,0.7994815]$, $T_{j+1}/T_j\in[0.200517,0.200520]$, $G_j\in[0.08197,0.081975]$. In particular $T_{j+1}/T_j\in(0.2005,0.4434)$ for all $j$, and $T_j\to0$.
+\end{proposition}
+\begin{proof}
+Let $Z_j$ be small compact intervals around approximate values of $z_j$ for $j<26$, and $Z_j=[0.799,0.8001]$ for $j\ge26$. A sequence $z\in\prod Z_j$ defines $T_0=\sqrt3-1$ and $T_{j+1}=T_j\,\hat y(1,1-2z_j;T_j)$, hence $a_j$, $b_j$. The program \prog{chain.py} verifies for all these sequences that the function
+\[
+\zeta\mapsto\hat R(1,1-2\zeta;T_j)-\hat g(1,1-2z_{j+1};T_{j+1})\,(T_{j+1}/T_j)^4,\qquad\zeta\in Z_j,
+\]
+is strictly decreasing, positive at the left and negative at the right end of $Z_j$. (For $j\ge26$ all $T_j\in[0,T_{26}]$ are treated at once.) Let $z_j'$ be its zero. The map $z\mapsto z'$ sends the compact convex set $\prod Z_j\subset\R^{\mathbb N}$ continuously into itself, so it has a fixed point by the Schauder--Tychonoff theorem, and a fixed point is a solution of \eqref{e:contact}. The numbers follow from the intervals $Z_j$; $G_j=2\hat\psi_j+2(T_{j+1}/T_j)^5G_{j+1}$ with $\hat\psi_j=\hat\psi(1,1-2z_j;T_j)$, and the bounded solution of this recursion is enclosed from the tail. The intervals for $j\ge10$ are obtained by using the equation again with the known interval for $z_{j+1}$.
+\end{proof}
+The points $a_j,b_j$ are the contact points of Eriksson \cite{Er26}; \eqref{e:contact} is his equation. We fix this sequence.
+\begin{proposition}\label{p:cstar}
+Let $V_0=\sum_{j\ge0}2^{j+1}\psi(a_j,b_j)=\vf(\sqrt3)T_0^5G_0$ and
+\begin{equation}\label{e:cs}
+\cs=\frac1{2(\Phi(1)-V_0)} .
+\end{equation}
+Then $c\ge\cs$, and $\cs=1.286112477438938997772\ldots$
+\end{proposition}
+\begin{proof}
+Put $e_j=c\,\Phi(a_j)-\BB(a_j)\ge0$. By \eqref{e:bell} and $\BB(b_j)=c\,\Phi(b_j)$,
+\[
+e_{j+1}\le c\,\Phi(a_{j+1})-\tfrac12\BB(a_j)-\tfrac12c\,\Phi(b_j)=\tfrac12e_j-c\,\psi(a_j,b_j).
+\]
+So $e_0\ge2c\,\psi(a_0,b_0)+2e_1\ge\dots\ge c\sum_{j<n}2^{j+1}\psi(a_j,b_j)$ for all $n$, that is $c\,\Phi(1)-\frac12=e_0\ge c\,V_0$. The value is computed in \prog{chain.py}.
+\end{proof}
+We shall see in Section~\ref{s:left} that $c=\cs$. From now on $\lambda$-values are defined with $\cs$ as in \eqref{e:lam}. For a function $H$ near $a_i$ we also use the scaled defect
+\begin{equation}\label{e:G}
+G_H(x)=\frac{\Phi(x)-H(x)/\cs}{\vf(\sqrt3)\,T_i^5}.
+\end{equation}
+
+\subsection{The functions \texorpdfstring{$H_i$}{Hi}}\label{ss:Hi}
+In zone $i$, that is between $a_i$ and $a_{i+1}$, we use the unit $T=T_i$ and write the points to the right of $\sqrt3$ as
+\[
+b(\zeta)=\sqrt3-T_i(1-2\zeta),\qquad\zeta\ge\tfrac12 .
+\]
+Suppose that $H_i$ is defined near $a_i$ with $H_i'=-\cs\vf e^{-\lambda_i}$, $\lambda_i'<0$. Which pair $(a,b)$ with $b\ge\sqrt3$ and $M(a,b)=x$ is the best one? Differentiating $H_i(a)+\cs\Phi(b)$ along the curve $M=x$ one finds the condition $\lambda_i(a)=g(a,b)$. This defines a curve $b\mapsto(a(b),b)$, and we put
+\begin{equation}\label{e:Hnext}
+x=x(b)=M(a(b),b),\qquad H_{i+1}(x)=\tfrac12\bigl(H_i(a(b))+\cs\Phi(b)\bigr).
+\end{equation}
+\begin{lemma}\label{l:curve}
+Let $\vr=-1/\lambda_i'(a)>0$, or $\vr=0$ if $i=0$ and $a\equiv1$. If $1+\vr g_a>0$ and $M_b-\vr\,(M_ag_b-M_bg_a)>0$ on the curve, then
+\begin{equation}\label{e:curve}
+\frac{da}{db}=\frac{-\vr g_b}{1+\vr g_a},\qquad\frac{dx}{db}=\frac{M_b-\vr\,(M_ag_b-M_bg_a)}{1+\vr g_a}>0,
+\end{equation}
+and $H_{i+1}$ has at $x(b)$ the $\lambda$-value $\lambda_{i+1}(x)=R(a,b)$, with
+\begin{equation}\label{e:lamslope}
+-\lambda_{i+1}'(x)=\frac{-R_b+\vr J}{M_b-\vr\,(M_ag_b-M_bg_a)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\eqref{e:curve} is implicit differentiation. By \eqref{e:PR} $\vf(b)=2M_b\vf(x)e^{-R}$ and $\vf(a)e^{-g}=2M_a\vf(x)e^{-R}$. As $\lambda_i(a)=g$,
+\[
+dH_{i+1}=-\tfrac12\cs\bigl(\vf(a)e^{-g}da+\vf(b)db\bigr)=-\cs\vf(x)e^{-R}(M_ada+M_bdb)=-\cs\vf(x)e^{-R}dx .
+\]
+Finally $d\lambda_{i+1}/db=R_a\frac{da}{db}+R_b=(R_b-\vr(R_ag_b-R_bg_a))/(1+\vr g_a)$, and $R_ag_b-R_bg_a=P_aR_b-P_bR_a=J$.
+\end{proof}
+\begin{proposition}[certified, \cert{C3}]\label{p:Hi}
+Let $N_0=\{1\}$, $H_0(1)=\frac12$. There are compact intervals $N_i=[l_i,e_i]\subset(1,\sqrt3)$, $i\ge1$, with $a_i$ in the interior, and functions $H_i$, real-analytic near $N_i$, with $\lambda$-value $\lambda_i$, such that the following holds for every zone $i\ge0$, with $T=T_i$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item\label{Ha} ($i\ge1$) $\lambda_i(x)/(\sqrt3-x)^4$ decreases on $N_i$ from $0.48$ at $l_i$ to $0.09$ at $e_i$, and $-\lambda_i'\ge K_iT^3$ on $N_i$ with a number $K_i\ge130$. The coordinates of the points of $N_i$ lie in $[1-\delta_i^-,1+\delta_i^+]$ with $\delta_i^-\le0.0025$, $\delta_i^+\le0.0006$. Moreover $\lambda_i(a_i)=g(a_i,b_i)$ and $G_{H_i}(a_i)=G_i$.
+\item\label{Hb} There are numbers $\zeta_c<z_i<\zeta_E$ such that for $\frac12\le\zeta\le\zeta_E$ and $b=b(\zeta)$ there is exactly one $a=a(b)\in N_i$ with $\lambda_i(a)=g(a,b)$ (for $i=0$: $a(b)=1$). On $[\zeta_c,\zeta_E]$ the hypotheses of Lemma~\ref{l:curve} hold. So \eqref{e:Hnext} defines a real-analytic function $H_{i+1}$ on $[x_c,x_E]$, $x_c=x(b(\zeta_c))$, $x_E=x(b(\zeta_E))$, with $\lambda_{i+1}(x(b))=R(a(b),b)$ and $-\lambda_{i+1}'\ge0.29\,T^3$.
+\item\label{Hc} $x_c<l_{i+1}<a_{i+1}<e_{i+1}<x_E$, and the coordinate $(\sqrt3-x_E)/T$ is larger than $\frac12T_{i+1}/T_i$.
+\item\label{Hd} For all $a\in N_i$ and all $b\ge b(\zeta_E)$ with $V(a,b)>0$ we have $R(a,b)<0$.
+\item\label{He} $H_i\le\BB$ on $N_i$ and $H_{i+1}\le\BB$ on $[x_c,x_E]$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Induction on $i$. Let \ref{Ha} hold for $i$ (for $i=0$ there is nothing to assume). The program \prog{zone\_graph.py} works with interval enclosures of $T_i,z_i,\Lambda_i,G_i,T_{i+1}/T_i$ from \cert{C2}, for $i=0,\dots,9$ separately and for all $i\ge10$ at once.
+
+\emph{The point $a(b)$.} It is checked that $0.09Y^4<\hat g(Y,1-2\zeta)<0.48Y^4$ for all coordinates $Y$ of points of $N_i$. By \ref{Ha} the function $Y\mapsto\lambda_i/T^4-\hat g(Y,1-2\zeta)$ is negative at $e_i$, positive at $l_i$, and its slope is at least $D:=K_i-\sup|\partial\hat g/\partial Y_1|>0$. So $a(b)$ exists and is unique, and since the value at $a_i$ is $\Lambda_i-\hat g(1,1-2\zeta)$, the coordinate of $a(b)$ differs from $1$ by at most $|\hat g(1,1-2\zeta)-\Lambda_i|/D$, with a known sign. With these enclosures the hypotheses of Lemma~\ref{l:curve} and the bound for \eqref{e:lamslope} are verified for all $\vr\in[0,1/(K_iT^3)]$ on closed intervals which cover $[\zeta_c,\zeta_E]$; this is \ref{Hb}. For $b=b_i$ we have $a(b_i)=a_i$, $x(b_i)=a_{i+1}$, and by \eqref{e:contact} $\lambda_{i+1}(a_{i+1})=R(a_i,b_i)=g(a_{i+1},b_{i+1})$. In the unit of zone $i$ \eqref{e:Hnext} reads
+\begin{equation}\label{e:Gnext}
+G_{H_{i+1}}(x(b))=\tfrac12G_{H_i}(a(b))-\hat\psi(a(b),b),
+\end{equation}
+since $\Phi(b)-\cs\Phi(b)/\cs=0$. At $b=b_i$ the right side is $\frac12G_i-\hat\psi_i=(T_{i+1}/T_i)^5G_{i+1}$; so $G_{H_{i+1}}(a_{i+1})=G_{i+1}$ in the unit of zone $i+1$. (For $i=0$, $G_{H_0}(1)=G_0$ is the definition of $\cs$.)
+
+\emph{The interval $N_{i+1}$.} On an explicit interval of $\zeta$ around $z_i$ the quotient $\lambda_{i+1}(x)/(\sqrt3-x)^4$ is shown to be monotone, $>0.48$ at the left end and $<0.09$ at the right end, and $-\lambda_{i+1}'\ge K_{i+1}T_{i+1}^3$. Let $N_{i+1}$ be the set where the quotient lies in $[0.09,0.48]$. In the coordinate $u=(\sqrt3-x)/T_{i+1}$ the derivative of the quotient is at least $K_{i+1}u^{-4}-4\cdot0.48\,u^{-1}\ge K_{i+1}-4$ for $0.99\le u\le1.0007$ (as $K_{i+1}\le700$), and the quotient is $\Lambda_{i+1}$ at $u=1$. This gives $\delta_{i+1}^-=(\Lambda_{i+1}-0.09)/(K_{i+1}-4)$ and $\delta_{i+1}^+=(0.48-\Lambda_{i+1})/(K_{i+1}-4)$. So \ref{Ha} holds for $i+1$. For $i\ge9$ the program uses $K_{i+1}=140$ and the fixed numbers $\delta^-=0.0024$, $\delta^+=0.00053$, and checks that they are reproduced; so the induction covers all $i$.
+
+\ref{Hc} is a comparison of numbers. For \ref{Hd} the program checks $R<0$ and $R_b<0$ at $b(\zeta_E)$ for all $a\in N_i$; then use Lemma~\ref{l:one}. For \ref{He}: $H_0(1)=\BB(1)$, and if $H_i\le\BB$ on $N_i$, then $H_{i+1}(x(b))\le\frac12(\BB(a(b))+c\,\Phi(b))\le\BB(x(b))$ by $\cs\le c$ and \eqref{e:bell}.
+\end{proof}
+In zone $i$ we use $H_i$ only on $\dom_0:=N_i$ and $H_{i+1}$ only on $\dom_1:=[x_c,e_{i+1}]$.
+\section{Dyadic labels}\label{s:tree}
+In this section a zone $i$ is fixed, and $T=T_i$. We write $s\in[0,1]$ for the label $i+s$; so $H_0,H_1$ stand for $H_i,H_{i+1}$ with the domains $\dom_0=N_i$ and $\dom_1=[x_c,e_{i+1}]$. $C$ denotes positive absolute constants (in particular independent of $i$, of labels and of levels), which may change from line to line.
+
+\subsection{Profiles}
+\begin{definition}\label{d:prof}
+A \emph{profile} is a non-decreasing Lipschitz function $X:\R\to\R$ which is constant near $-\infty$ and near $+\infty$; its range is a compact interval, denoted by $\dom$. A continuous function $H$ on $\dom$ \emph{has the profile} $X$ if for every $\ell\in\R$ the function $H-e^\ell\Phi$ attains its maximum over $\dom$ at the point $X(\ell)$ only.
+\end{definition}
+So $X$ is the inverse of the logarithmic slope of $H$. If $H$ has the profile $X$, then $X(\ell)=x$ holds if and only if $\ell$ is an exponent of $H$ at $x$. As every point has an exponent, $H$ is concave in $\Phi$; it is strictly decreasing. With $h(\ell)=\max_{\dom}(H-e^\ell\Phi)$ we have
+\begin{equation}\label{e:dual}
+H(x)=\min_\ell\bigl(h(\ell)+e^\ell\Phi(x)\bigr),\qquad h'(\ell)=-e^\ell\Phi(X(\ell)).
+\end{equation}
+\emph{Examples.} $H_0$ on $\{1\}$ ($i=0$) has the profile $X\equiv1$. If $H$ is $C^1$ on $[\alpha,\beta]$ with $-\lambda_H'\ge k>0$, then $H$ has a profile with Lipschitz constant $1/k$: $X(\ell)$ is the point with $\lambda_H=\log\cs-\ell$, and $X(\ell)=\alpha$ or $\beta$ if $\ell$ is too small or too large. So by Proposition~\ref{p:Hi} $H_0$ and $H_1$ have profiles $X_0$ and $X_1$ with the Lipschitz constants $T^{-3}/K_i$ ($0$ if $i=0$) and $r_1T^{-3}$, where $r_1$ is the largest value of $-T^3/\lambda_{i+1}'$ on $\dom_1$.
+
+\begin{lemma}[combination]\label{l:comb}
+Let $H_\mp$ have the profiles $X_\mp$ with ranges $\dom_\mp=[\alpha_\mp,\beta_\mp]\subset[1,\sqrt3]$. Suppose that for every $\ell$ the system
+\begin{equation}\label{e:S}
+a=X_-(\ell+P(a,b)),\qquad b=X_+(\ell+R(a,b)),\qquad (a,b)\in\dom_-\times\dom_+
+\end{equation}
+has at most one solution. Then it has exactly one solution $(a(\ell),b(\ell))$, and $X(\ell):=M(a(\ell),b(\ell))$ is continuous and non-decreasing with range $[M(\alpha_-,\alpha_+),M(\beta_-,\beta_+)]$. On this interval put
+\[
+H(x)=\max\bigl\{\tfrac12(H_-(a)+H_+(b)):(a,b)\in\dom_-\times\dom_+,\ M(a,b)=x\bigr\}.
+\]
+For every $\ell$ the point $X(\ell)$ is the only maximum point of $H-e^\ell\Phi$. For every $x$ the maximum in the definition of $H(x)$ is attained at exactly one pair, namely at $(a(\ell),b(\ell))$ for any $\ell$ with $X(\ell)=x$.
+\end{lemma}
+\begin{proof}
+($P,R$ are given by \eqref{e:PR} also for $a>b$; on $[1,\sqrt3]^2$ always $U,V>0$.) Let $(a,b)$ be a maximum point of $F_\ell(a,b)=\frac12(H_-(a)+H_+(b))-e^\ell\Phi(M(a,b))$ on the rectangle. As a function of $t=\Phi(a)$, $\frac12H_-$ is concave and $e^\ell\Phi(M)$ is differentiable with the derivative $\frac12e^{\ell+P}$, by \eqref{e:dM}. So $\ell+P(a,b)$ is an exponent of $H_-$ at $a$ (also at an end point of $\dom_-$, where only one direction is possible), that is $a=X_-(\ell+P)$. In the same way $b=X_+(\ell+R)$. So every maximum point solves \eqref{e:S}; hence there is exactly one solution, and it is the only maximum point. By compactness it depends continuously on $\ell$. The maximum $h(\ell)$ of $F_\ell$ is a convex function of $\sigma=e^\ell$, as a maximum of affine functions of $\sigma$, and its derivative is $-\Phi(X(\ell))$. So $X$ is non-decreasing. Near $\ell=\mp\infty$ the solution is $(\alpha_-,\alpha_+)$ or $(\beta_-,\beta_+)$, because $P,R$ are bounded; this gives the range. For every pair with $M(a,b)=x$ we have $\frac12(H_-(a)+H_+(b))\le h(\ell)+e^\ell\Phi(x)$, with equality only for $(a,b)=(a(\ell),b(\ell))$. This proves the remaining statements.
+\end{proof}
+\begin{lemma}[uniqueness and composition of slopes]\label{l:slope}
+In the situation of Lemma~\ref{l:comb} let $r_\mp$ be Lipschitz constants of $X_\mp$, and let $Q\subset\dom_-\times\dom_+$ be a convex set which contains all solutions of \eqref{e:S} for all $\ell$. Suppose that $1\le a\le b\le\sqrt3$ on $Q$, and that $|P_a|\le p_1$, $|P_b|\le p_2$, $|R_a|\le p_3$, $|R_b|\le p_4$ on $Q$ with
+\begin{equation}\label{e:uniq}
+1-r_-p_1-r_+p_4-r_-r_+p_2p_3>0 .
+\end{equation}
+Then \eqref{e:S} has at most one solution, and $X$ is Lipschitz with the constant $\sup\RR(a,b;r_-,r_+)$, the supremum over all solutions, where
+\begin{equation}\label{e:RR}
+\RR(a,b;\vr_-,\vr_+)=\frac{M_a\vr_-(1-\vr_+g_b)+M_b\vr_+(1+\vr_-g_a)}{\Delta},\qquad\Delta=1-P_a\vr_--R_b\vr_++J\vr_-\vr_+ .
+\end{equation}
+With $r=\max(r_-,r_+)$ and $W=P_a+R_b$, if $rW+r^2|J|<1$, then
+\begin{equation}\label{e:loss}
+\RR(a,b;r_-,r_+)\le\frac{r}{1-r^2|J|/(1-rW)},\qquad|J|=\frac{h^6(m^2-1)^2}{UV}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $(a,b)$, $(a',b')$ be two solutions for the same $\ell$. The mean value theorem on $Q$ gives $|a-a'|\le r_-(p_1|a-a'|+p_2|b-b'|)$ and $|b-b'|\le r_+(p_3|a-a'|+p_4|b-b'|)$. If the solutions are different, then multiplication gives $(1-r_-p_1)(1-r_+p_4)\le r_-r_+p_2p_3$, contrary to \eqref{e:uniq}. The same estimate with different $\ell,\ell'$ shows that the solution is a Lipschitz function of $\ell$.
+
+Let $\ell'=\ell+\delta$ with $\delta\downarrow0$, and let $\Delta a,\Delta b$ be the increments of the solution. As $X_\mp$ are non-decreasing,
+\[
+\Delta a=\vr_-(\delta+P_a\Delta a+P_b\Delta b)+o(\delta),\qquad\Delta b=\vr_+(\delta+R_a\Delta a+R_b\Delta b)+o(\delta)
+\]
+with some $\vr_\mp\in[0,r_\mp]$. The determinant of this linear system is $\Delta$; by $P_a,R_b\ge0\ge P_b,R_a$ it is not smaller than the left side of \eqref{e:uniq}. We get $\Delta a=\vr_-(1-\vr_+g_b)\delta/\Delta+o(\delta)$, $\Delta b=\vr_+(1+\vr_-g_a)\delta/\Delta+o(\delta)$, and so the increment of $X=M(a,b)$ is $\RR(a,b;\vr_-,\vr_+)\delta+o(\delta)$. By \eqref{e:J}
+\[
+\frac{\partial\RR}{\partial\vr_-}=\frac{M_a(1-\vr_+g_b)^2}{\Delta^2}\ge0,\qquad\frac{\partial\RR}{\partial\vr_+}=\frac{M_b(1+\vr_-g_a)^2}{\Delta^2}\ge0
+\]
+(\prog{identities.py}). So the upper right derivative of the continuous function $X$ is at most $\RR(a,b;r_-,r_+)$, which proves the Lipschitz bound. Moreover $\RR(a,b;r_-,r_+)\le\RR(a,b;r,r)$, and by \eqref{e:J} the numerator of $\RR(a,b;r,r)$ is $rd^{-1/2}(1-rW)$, the denominator $1-rW-r^2|J|$.
+\end{proof}
+The point of \eqref{e:loss} is that the constant grows only by a factor $1+O(h^6)$. (With the crude estimate of \eqref{e:S} the loss would be of order $h^2$.)
+
+\subsection{The tree}
+Let $s\in\DD\cap[0,1]$. For $0<s<1$ of level $n\ge1$ the neighbours $s^\mp=s\mp2^{-n}$ have levels $<n$. Two labels $s<t$ which are consecutive multiples of $2^{-n}$ are called \emph{consecutive labels of level} $n$; they are the neighbours of $u=\frac{s+t}2$, which has the level $n+1$. The functions $H_s$ are defined by induction on the level: for $0<s<1$
+\begin{equation}\label{e:Hs}
+H_s(x)=\max\bigl\{\tfrac12(H_{s^-}(a)+H_{s^+}(b)):a\in\dom_{s^-},\ b\in\dom_{s^+},\ M(a,b)=x\bigr\},
+\end{equation}
+for $x\in\dom_s=[\alpha_s,\beta_s]:=[M(\alpha_{s^-},\alpha_{s^+}),M(\beta_{s^-},\beta_{s^+})]$.
+\begin{theorem}[certified, \cert{C4}]\label{t:tree}
+There is a number $\hat r\le4$, depending on the zone, such that for every dyadic $s\in(0,1)$ the system \eqref{e:S} for $H_{s^-},H_{s^+}$ has exactly one solution for each $\ell$. So $H_s$ has a profile $X_s$. Moreover:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item\label{Ta} $X_s$ is Lipschitz with the constant $\hat rT^{-3}$, for all $s\in[0,1]$.
+\item\label{Tb} $X_s(\ell)<X_t(\ell)$ for all $\ell$ and $s<t$.
+\item\label{Tc} The solutions of \eqref{e:S} for a label of level $n\ge1$ satisfy $0<b-a\le C2^{-n}T$. For consecutive labels $s<t$ of level $n\ge0$ and all $\ell$, $C^{-1}2^{-n}T\le X_t(\ell)-X_s(\ell)\le C2^{-n}T$.
+\item\label{Td} $\hat rT^{-3}g(a,b)<b-a$ if $a<b$ lie in one and the same interval $\dom_s$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We use coordinates as in Section~\ref{ss:scale} and write $H=\frac{b-a}{2T}$ for the scaled half-length of a pair. All coordinates of points of $\dom_0$, $\dom_1$ lie in $[0.19,1.001]$. By \eqref{e:der}, $\hat R$ and $|\hat P|$ are integrals over one variable of expressions $k^2\cdot\mu(C(\sqrt3+\mu)+3Tk^2)/(2d^2(d\mp\mu h))$, where $k\le H$ is the scaled half-length of the pair $(p,b)$ or $(a,q)$, and $\int k^2=\frac23H^3$. This gives explicit constants with
+\begin{equation}\label{e:cub}
+\hat R\le c_RH^3,\qquad|\hat P|\le c_PH^3,\qquad\hat g\le(c_R+c_P)H^3 .
+\end{equation}
+The program \prog{zone\_tree.py} computes upper bounds $r$ for the Lipschitz constants (in the unit $T^{-3}$), level by level, and at the end $\hat r$. We describe the induction step. Suppose that (a), (b) hold for the labels of level $<n$, with a constant $rT^{-3}$, $r\le\hat r$. Let $s<t$ be consecutive labels of level $n-1$, $u=\frac{s+t}2$, and let $(a,b)$ be a solution of \eqref{e:S} for $u$.
+
+(1) \emph{$a<b$.} Suppose $a\ge b$. Then $P(a,b)=R(b,a)\ge0\ge R(a,b)$. Put $a'=X_s(\ell+R(a,b))$. By (b) $a'\le X_t(\ell+R(a,b))=b\le a$, so $b$ lies between two points of $\dom_s$, and $a-b\le a-a'\le rT^{-3}(P(a,b)-R(a,b))=rT^{-3}g(b,a)$. By (d) this is impossible for $b<a$. If $a=b$, then $P=R=0$ and $X_s(\ell)=a=b=X_t(\ell)$, contrary to (b).
+
+(2) So $P\le0\le R$, $a=X_s(\ell+P)\le X_s(\ell)$, $b=X_t(\ell+R)\ge X_t(\ell)$, and
+\begin{equation}\label{e:shift}
+X_t(\ell)-X_s(\ell)\le b-a\le X_t(\ell)-X_s(\ell)+rT^{-3}g(a,b).
+\end{equation}
+
+(3) \emph{Uniqueness and slope.} Lemma~\ref{l:slope} is applied with $Q=\dom_0\times\dom_1$ for $n=1$, with $Q=\{(a,b)\in\dom_s\times\dom_t:a\le b\}$ for $n=2,3,4$, and with $Q=\{(a,b)\in\dom_s\times\dom_t:a\le b\le a+D_nT\}$ for $n\ge5$, where $D_nT$ is a bound for $b-a$ (see (5)). The program checks \eqref{e:uniq}; for $u=\frac12$ it computes the Lipschitz constant from \eqref{e:RR}, for $n\ge2$ from \eqref{e:loss}.
+
+(4) \emph{Order.} We have $X_s(\ell)\le a+rT^{-3}|P|$ and $X_t(\ell)\ge b-rT^{-3}R$. With $M(a,b)-a\ge TH-\frac{\sqrt3}2T^2H^2$, $b-M(a,b)\ge TH$ (Lemma~\ref{l:sign}) and \eqref{e:cub},
+\begin{equation}\label{e:cross}
+X_u(\ell)-X_s(\ell)\ge\eta TH,\quad X_t(\ell)-X_u(\ell)\ge\eta TH,\qquad\eta=\min\bigl(1-\tfrac{\sqrt3}2TH-rc_PH^2,\ 1-rc_RH^2\bigr).
+\end{equation}
+The program checks $\eta>0$ for the largest $H$ of the level. This gives (b) for the labels of level $n$.
+
+(5) \emph{Size.} Also $X_u(\ell)-X_s(\ell)\le M(a,b)-a\le\frac{b-a}2$ and $X_t(\ell)-X_u(\ell)\le b-M(a,b)\le\frac{b-a}2(1+\frac{\sqrt3}2TH)$. Hence, by \eqref{e:shift} for the next level, if $b-a\le D_nT$ for the solutions of level $n$, then the solutions $(a',b')$ of level $n+1$ satisfy
+\begin{equation}\label{e:D}
+D'\le\tfrac12D_n\bigl(1+\tfrac{\sqrt3}4TD_n\bigr)+\tfrac r8(c_R+c_P)D'^3,\qquad D'=\frac{b'-a'}T .
+\end{equation}
+An a priori bound comes from the domains. Let $w$ be the largest length (in coordinates) of the domains of the labels of level $\le4$. Since $M_a,M_b\ge0$ and $M_a+M_b\le1$, no domain of a higher level is longer. Let $S_n$ be the largest value of $(\beta_t-\alpha_s)/T$ for consecutive labels of level $n$. Then $S_{n+1}\le\frac12S_n+\frac12w+\frac{\sqrt3}8TS_n^2$. The program computes $S_4$ and checks $w+\frac{\sqrt3}4TS_4^2<S_4$; so $S_n\le S_4=:D_5$ for all $n\ge4$, and all solutions of level $\ge5$ satisfy $b-a\le D_5T$. Starting with $D'\le D_5$, \eqref{e:D} is iterated; this gives numbers $D_6,D_7,\dots$ with $D_{n+1}<0.6D_n$, computed for $n\le40$, where $D_{41}<10^{-9}$. For $n>40$ the same inequality gives $D_{n+1}<0.51D_n$. So $D_n\le C2^{-n}$ by \eqref{e:D}, and the product of the remaining factors in \eqref{e:loss} is less than $1+10^{-6}$. This proves (a) for all levels, with the number $\hat r$ printed by the program.
+
+(6) The upper bounds in (c) are proved. The lower bound holds for $n=0$, since the coordinates of $\dom_0$ and $\dom_1$ differ by at least $0.54$. For the higher levels it follows from \eqref{e:cross} and $TH\ge\frac12(X_t(\ell)-X_s(\ell))$, because $\eta\ge1-C2^{-n}$ and $\eta>0$ on every level. Finally (d) follows from $\hat g\le(c_R+c_P)H^3$ and $\hat r(c_R+c_P)w^2/8<1$. This is an inequality between the numbers which the program computes, and the intervals $\dom_s$ are defined independently of the systems \eqref{e:S}; so there is no circle in the use of (d) in step (1).
+\end{proof}
+The certified numbers are $\hat r\le0.0655$, $0.870$, $2.278$, $3.212$, $3.680$, $3.949$, $3.925$ for $i=0,\dots,6$ and $\hat r\le3.943$ for $i\ge7$.
+
+\subsection{The strong inequality}
+\begin{lemma}[exchange]\label{l:ex}
+Let $s\le t$, $y\in\dom_s$, $y'\in\dom_t$ and $y'\le y$. Then $y'\in\dom_s$, $y\in\dom_t$ and $H_s(y)+H_t(y')\le H_s(y')+H_t(y)$.
+\end{lemma}
+\begin{proof}
+Let $s<t$. By Theorem~\ref{t:tree}\ref{Tb} $\alpha_s\le\alpha_t\le y'\le y\le\beta_s\le\beta_t$. Let $x\in[y',y]$ and let $\ell$ be an exponent of $H_t$ at $x$, so $X_t(\ell)=x$. Then $X_s(\ell)<x$, so all exponents of $H_s$ at $x$ are $\ge\ell$. So the derivative of $(H_s-H_t)\circ\Phi^{-1}$ is $\ge0$ almost everywhere on $[\Phi(y),\Phi(y')]$, that is $H_s(y')-H_s(y)\ge H_t(y')-H_t(y)$.
+\end{proof}
+For a label $s$ and $x\in[1,\beta_s]$ put $H_s^*(x)=H_s(\max(x,\alpha_s))$; this function is non-increasing.
+
+\begin{theorem}[strong inequality]\label{t:strong}
+Let $s,t\in\DD\cap[0,1]$ and $u=\frac{s+t}2$. If $a\in\dom_s$, $b\in\dom_t$, then $M(a,b)\le\beta_u$ and
+\begin{equation}\label{e:strong}
+H_s(a)+H_t(b)\le2H_u^*(M(a,b)).
+\end{equation}
+The same is true for $H_s^*,H_t^*$ and all $a\in[1,\beta_s]$, $b\in[1,\beta_t]$. If $s=t$ and $a,b\in\dom_s$, equality holds only for $a=b$.
+\end{theorem}
+\begin{proof}
+The second statement follows from the first one: replacing $a$ by $\max(a,\alpha_s)$ and $b$ by $\max(b,\alpha_t)$ increases $M(a,b)$, and $H_u^*$ is non-increasing. Let $s\le t$.
+
+\emph{Case $s=t$.} Let $H=H_s$, $X=X_s$, and suppose that $E(a,b)=2H(M(a,b))-H(a)-H(b)$ has on $\{a\le b;\ a,b\in\dom_s\}$ a minimum point $(a,b)$ with $a<b$; let $m=M(a,b)\in(a,b)$. The exponents of $H$ at a point $x$ form an interval with end points $\ell^-(x)\le\ell^+(x)$. At a minimum point $E$ does not decrease if we move $a$ a little to the right. By \eqref{e:dM} this means $\ell^+(a)\ge\ell^+(m)+P(a,b)$. If we move $b$ to the left, we get $\ell^-(b)\le\ell^-(m)+R(a,b)$. Subtraction gives $\ell^-(b)-\ell^+(a)\le g(a,b)$, and so
+\[
+b-a=X(\ell^-(b))-X(\ell^+(a))\le\hat rT^{-3}g(a,b),
+\]
+which contradicts Theorem~\ref{t:tree}\ref{Td}. So the minimum of $E$ is $0$, and it is attained only for $a=b$.
+
+\emph{Case $s<t$.} Let $N$ be the larger one of the levels of $s,t$. We use induction on $N$. All labels in question are multiples of $2^{-N}$. If $t-s=2^{-N}$, then $s,t$ are the neighbours of $u$, and \eqref{e:strong} is the definition of $H_u$. Let $t-s\ge2\cdot2^{-N}$. If $s$ has the level $N$, let $(y_1,y_2)$ be the maximizing pair in the definition of $H_s(a)$; so $a=M(y_1,y_2)$, $y_1<y_2$ and $H_s(a)=\frac12(H_{s^-}(y_1)+H_{s^+}(y_2))$. If the level of $s$ is smaller, put $y_1=y_2=a$ and $s^\mp=s$. Define $y_3\le y_4$ and $t^\mp$ in the same way for $b$. The labels
+\[
+\sigma_1:=s^-\ \le\ \sigma_2:=s^+\ \le\ \sigma_3:=t^-\ \le\ \sigma_4:=t^+
+\]
+have levels $\le N-1$, and $H_s(a)+H_t(b)=\frac12\sum_jH_{\sigma_j}(y_j)$. Let $z_1\le z_2\le z_3\le z_4$ be the numbers $y_j$ in increasing order. Apply Lemma~\ref{l:ex} repeatedly to neighbours in the wrong order. The result is $z_j\in\dom_{\sigma_j}$ and
+\[
+\sum_jH_{\sigma_j}(y_j)\le\sum_jH_{\sigma_j}(z_j).
+\]
+Put $u'=\frac{\sigma_1+\sigma_4}2$, $u''=\frac{\sigma_2+\sigma_3}2$. By the induction hypothesis, or by the first case if two labels are equal,
+\[
+H_{\sigma_1}(z_1)+H_{\sigma_4}(z_4)\le2H^*_{u'}(M(z_1,z_4)),\qquad H_{\sigma_2}(z_2)+H_{\sigma_3}(z_3)\le2H^*_{u''}(M(z_2,z_3)).
+\]
+Let $x'=M(M(z_1,z_4),M(z_2,z_3))$. If both $s$ and $t$ have the level $N$, then $u'=u''=u$, and the first case gives $H_u^*(M(z_1,z_4))+H_u^*(M(z_2,z_3))\le2H_u^*(x')$. If only one of them has the level $N$, then $u',u''$ are $u\mp2^{-N-1}$ in some order; $u$ has the level $N+1$ and $u',u''$ are its neighbours, so the same inequality holds by the definition of $H_u$. In both cases $x'\le\beta_u$, and
+\begin{equation}\label{e:chain}
+H_s(a)+H_t(b)\le2H_u^*(x').
+\end{equation}
+The pairs $\{y_1,y_2\}$, $\{y_3,y_4\}$ form one of the three pairings of $z_1,\dots,z_4$. So by Theorem~\ref{t:four} $M(a,b)\le x'$, and \eqref{e:strong} follows since $H_u^*$ is non-increasing.
+\end{proof}
+This induction has the same structure as the one in \cite{NVV} for the inequality $\mathfrak A(\frac{s+t}2)\ge M(\mathfrak A(s),\mathfrak A(t))$; new are the exchange lemma and the fact that the labels carry functions and not numbers.
+\begin{corollary}\label{c:Bi}
+For $x\in[l_i,e_{i+1}]$ let $B_i(x)$ be the supremum of $H_s^*(x)$ over all $s\in\DD\cap[0,1]$ with $x\le\beta_s$. Then
+\begin{equation}\label{e:Bi}
+2B_i(M(a,b))\ge B_i(a)+B_i(b)\qquad(a,b\in[l_i,e_{i+1}]).
+\end{equation}
+$B_i$ is non-increasing, concave in $\Phi$, continuous on $[l_i,e_{i+1})$, and $B_i\le\BB$. With $h_s(\ell)=\max(H_s-e^\ell\Phi)$ we have $h^B(\ell):=\sup(B_i-e^\ell\Phi)=\sup_sh_s(\ell)$, and for all $\ell$
+\begin{align}
+&h_s(\ell)+h_t(\ell)\le2h_{(s+t)/2}(\ell)-2e^\ell\psi(X_s(\ell),X_t(\ell)),\label{e:conc}\\
+&h_u(\ell)\le\tfrac12\bigl(h_{u^-}(\ell)+h_{u^+}(\ell)\bigr)+e^\ell\psi(a,b),\label{e:upper}\\
+&(h_t-h_s)'(\ell)=e^\ell\bigl(\Phi(X_s(\ell))-\Phi(X_t(\ell))\bigr)>0\quad(s<t),\label{e:mono}
+\end{align}
+where in \eqref{e:upper} $0<u<1$ and $(a,b)$ is the solution of \eqref{e:S} for $u$. In particular $s\mapsto h_s(\ell)$ is a concave function on $\DD\cap[0,1]$.
+\end{corollary}
+\begin{proof}
+\eqref{e:Bi} is \eqref{e:strong}. Concavity in $\Phi$ is Lemma~\ref{l:midconc}. A concave and non-decreasing function of $t=\Phi(x)$ can only be discontinuous at the smallest $t$, that is at $x=e_{i+1}$. By induction on the level $H_s\le\BB$ on $\dom_s$, from \eqref{e:Hs}, \eqref{e:bell} and Proposition~\ref{p:Hi}\ref{He}; for $x<\alpha_s$ $H_s^*(x)=H_s(\alpha_s)\le\BB(\alpha_s)\le\BB(x)$. For $x<\alpha_s$ also $H_s^*(x)-e^\ell\Phi(x)<H_s(\alpha_s)-e^\ell\Phi(\alpha_s)\le h_s(\ell)$; this gives $h^B=\sup h_s$. For \eqref{e:conc} put $a=X_s(\ell)$, $b=X_t(\ell)$ in \eqref{e:strong}: the left side is $h_s+h_t+e^\ell(\Phi(a)+\Phi(b))$, the right side is at most $2h_{(s+t)/2}+2e^\ell\Phi(M(a,b))$. For \eqref{e:upper}: $h_u(\ell)=\frac12(H_{u^-}(a)+H_{u^+}(b))-e^\ell\Phi(M(a,b))$ by Lemma~\ref{l:comb}, and $\Phi(M(a,b))=\frac12(\Phi(a)+\Phi(b))-\psi(a,b)$. \eqref{e:mono} is \eqref{e:dual} and Theorem~\ref{t:tree}\ref{Tb}.
+\end{proof}
+\section{The arcs in one zone}\label{s:arcs}
+The zone $i$ is still fixed, $T=T_i$, and labels are in $[0,1]$.
+\subsection{Optimal labels}
+A label $s$ is \emph{optimal} at $\ell$ if $h_s(\ell)=h^B(\ell)$. Let
+\[
+\LL_s=\{\ell\in\R:h_s(\ell)=h^B(\ell)\},\qquad I_s=X_s(\LL_s).
+\]
+\begin{lemma}\label{l:opt}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item\label{Oa} $\LL_s$ is a closed interval (perhaps empty). If $s<t$, then every element of $\LL_s$ is smaller than every element of $\LL_t$.
+\item\label{Ob} If $\ell\in\LL_s$ and $x=X_s(\ell)$, then $B_i(x)=H_s(x)$ and $\ell$ is an exponent of $B_i$ at $x$. Conversely, if $x\in\dom_s$, $B_i(x)=H_s(x)$ and $\ell$ is an exponent of $B_i$ at $x$, then $\ell\in\LL_s$ and $X_s(\ell)=x$.
+\item\label{Oc} Let $0<s<1$, $\ell\in\LL_s$, and let $(a,b)$ be the solution of \eqref{e:S} for $s$. Then $\ell+P(a,b)\in\LL_{s^-}$ and $\ell+R(a,b)\in\LL_{s^+}$. So $a\in I_{s^-}$ and $b\in I_{s^+}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\ref{Oa} By \eqref{e:mono} $\{h_t\le h_s\}$ is a closed left half-line for $t>s$ and a closed right half-line for $t<s$. This gives the first statement, and the weak form of the second one. If $\ell\in\LL_s\cap\LL_t$, $s<t$, then \eqref{e:conc} gives $h_{(s+t)/2}(\ell)\ge h^B(\ell)+e^\ell\psi(X_s(\ell),X_t(\ell))>h^B(\ell)$, a contradiction.
+
+\ref{Ob} For $\ell\in\LL_s$ and all $y$, $B_i(y)\le h^B(\ell)+e^\ell\Phi(y)=h_s(\ell)+e^\ell\Phi(y)$. For $y=x$ the right side is $H_s(x)\le B_i(x)$. Conversely, $h^B(\ell)=B_i(x)-e^\ell\Phi(x)=H_s(x)-e^\ell\Phi(x)\le h_s(\ell)$.
+
+\ref{Oc} Let $x=X_s(\ell)=M(a,b)$. Then $2B_i(x)=2H_s(x)=H_{s^-}(a)+H_{s^+}(b)\le B_i(a)+B_i(b)\le2B_i(x)$, so $H_{s^-}(a)=B_i(a)$, $H_{s^+}(b)=B_i(b)$. For every $b'$ in the domain of $B_i$
+\[
+B_i(b')\le2B_i(M(a,b'))-B_i(a)\le2B_i(x)+2e^\ell\bigl(\Phi(M(a,b'))-\Phi(x)\bigr)-B_i(a),
+\]
+with equality for $b'=b$. By \eqref{e:dM} the right side has at $b$ the derivative $e^{\ell+R(a,b)}$ with respect to $\Phi(b')$. Since $B_i$ is concave in $\Phi$, $\ell+R(a,b)$ is an exponent of $B_i$ at $b$, and \ref{Ob} applies. The proof for $a$ is the same.
+\end{proof}
+
+\subsection{Scaled form}
+For $\xi\in\R$ let $\ell=\log\cs-\xi T^4$; then $\xi$ is a $\lambda$-value in the unit $T^4$. Put $\check\xi=(1-e^{-\xi T^4})/T^4$, $\hat t(x)=(\Phi(x)-\Phi(\sqrt3))/(\vf(\sqrt3)T)$, and with the defect \eqref{e:G}
+\begin{equation}\label{e:Ds}
+D_s(\xi)=\max_{x\in\dom_s}\bigl(\check\xi\,\hat t(x)-G_{H_s}(x)\bigr).
+\end{equation}
+Then $h_s(\ell)=\cs(1-e^{-\xi T^4})\Phi(\sqrt3)+\cs\vf(\sqrt3)T^5D_s(\xi)$. So $s$ is optimal at $\ell$ if and only if $D_s(\xi)$ is maximal among all labels; we say that $s$ is optimal at $\xi$. We write $X_s(\xi)$ for $X_s(\ell)$, and $\Lambda(x)$ for a $\lambda$-value divided by $T^4$. With $\hat\psi$ from Section~\ref{ss:scale}, \eqref{e:conc}--\eqref{e:mono} become
+\begin{align}
+&D_s+D_t\le2D_{(s+t)/2}-2e^{-\xi T^4}\hat\psi(X_s,X_t),\label{e:conc2}\\
+&D_u\le\tfrac12(D_{u^-}+D_{u^+})+e^{-\xi T^4}\hat\psi(a,b),\label{e:upper2}\\
+&D_s'(\xi)=e^{-\xi T^4}\,\hat t(X_s(\xi)),\quad\text{so $D_s-D_t$ is increasing in $\xi$ for $s<t$.}\label{e:mono2}
+\end{align}
+\subsection{The ends of the gap between two integer labels}
+\begin{lemma}\label{l:crit}
+Let $(a_n,b_n)$ be the solution of \eqref{e:S} at $\xi$ for the label $2^{-n}$, and $(a_n',b_n')$ the one for $1-2^{-n}$. If
+\begin{equation}\label{e:crit}
+2(D_{1/2}-D_0)(\xi)+e^{-\xi T^4}\sum_{n\ge2}2^n\hat\psi(a_n,b_n)<0,
+\end{equation}
+then $0$ is the only optimal label at $\xi$. If the same holds with $D_1$ and $(a_n',b_n')$ instead of $D_0$ and $(a_n,b_n)$, then $1$ is the only optimal label at $\xi$.
+\end{lemma}
+\begin{proof}
+By \eqref{e:upper2} $2^n(D_{2^{-n}}-D_0)\le2^{n-1}(D_{2^{-n+1}}-D_0)+2^ne^{-\xi T^4}\hat\psi(a_n,b_n)$ for $n\ge2$. So the numbers $2^n(D_{2^{-n}}-D_0)$ are bounded by the left side of \eqref{e:crit}. As $s\mapsto D_s$ is concave, $(D_s-D_0)/s\le2^n(D_{2^{-n}}-D_0)$ for $2^{-n}\le s$. Hence $D_s<D_0$ for all $s>0$. The second statement is symmetric.
+\end{proof}
+
+\begin{proposition}[certified, \cert{C5}]\label{p:ends}
+Let $\Lambda_i^\pm$ be the numbers
+\begin{center}\small
+\begin{tabular}{c|cccccc}
+$i$&$0$&$1$&$2$&$3$&$4$&$\ge5$\\\hline
+$\Lambda_i^+$&$0.1686$&$0.1468$&$0.1341$&$0.13$&$0.13$&$0.13$\\
+$\Lambda_i^-$&$0.1525$&$0.119$&$0.0985$&$0.0922$&$0.0906$&$0.0902$
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item\label{Ea} The label $1$ is not optimal at $\xi=\lambda_{i+1}(x_c)/T^4$.
+\item\label{Eb} At $\xi=\Lambda_i^+$ the label $0$ is the only optimal one.
+\item\label{Ec} At $\xi=\Lambda_i^-$ the label $1$ is the only optimal one.
+\item\label{Ed} $\Lambda_i^++|\hat P(a,b)|<\Lambda_i$ for $a\in\dom_0$, $b\in\dom_1$ if $i\ge1$, and $\hat R(a,e_{i+1})+0.09\,(T_{i+1}/T_i)^4<\Lambda_i^-$ for $a\in[l_i,e_{i+1}]$ ($l_0=1$).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(\prog{zone\_ends.py}) For \ref{Ea}: if $b\in\dom_1$ and $m=M(a_i,b)$, then by the definition of $H_{1/2}$ $D_{1/2}(\xi)\ge\check\xi\,\hat t(m)-\frac12(G_i+G_{H_1}(b))+\hat\psi(a_i,b)$, while $D_1(\xi)=\check\xi\,\hat t(x_c)-G_{H_1}(x_c)$. The first number is larger for a suitable $b$.
+
+\ref{Eb}, \ref{Ec}: \emph{Enclosures.} Let $X_s$ be the profile for a label $s=2^{-n}$. Its value at $\xi$ is $M(a,b)$, where $a=X_0(\xi-\hat P(a,b))$ and $b=X_{2s}(\xi-\hat R(a,b))$. Here $X_0$ is known up to the small interval $\dom_0$, $X_1$ is the inverse function of $\lambda_{i+1}/T^4$ on $\dom_1$, and all profiles are monotone. Starting from the known domains, a few iterations of these two equations, recursively in $n$, give small intervals which contain the coordinates of $a$ and $b$. The same is done for $s=1-2^{-n}$. \emph{The series} in \eqref{e:crit} is computed for $n\le5$ with these enclosures; for $n>5$ one uses $\hat\psi\le0.08\,(\vf(l_i)/\vf(\sqrt3))\,((b-a)/T)^4$, which follows from $\psi(a,b)=\frac12\int_a^b(e^{R(a,q)}-1)\vf(q)\,dq$ and \eqref{e:cub}, and \eqref{e:D}, by which $b-a$ decreases at least by the factor $0.6$ in every step. \emph{The number} $D_{1/2}$. Because of $\Phi(M)=\frac12(\Phi(a)+\Phi(b))-\psi$,
+\[
+D_{1/2}(\xi)=F(a,b):=\tfrac12\bigl(\check\xi\,\hat t(a)-G_{H_0}(a)\bigr)+\tfrac12\bigl(\check\xi\,\hat t(b)-G_{H_1}(b)\bigr)+e^{-\xi T^4}\hat\psi(a,b)
+\]
+at the solution $(a,b)$ for the label $\frac12$. For $i=0$, $a=1$. For $i\ge1$ the coordinate of $a$ is at most $1$, since $\xi-\hat P(a,b)<\Lambda_i$ by \ref{Ed}. The derivative of $F$ with respect to the coordinate $Y$ of the first point is $\frac12\vf(\cdot)\vf(\sqrt3)^{-1}$ times the difference of $(1-e^{-\eta T^4})/T^4$ at $\eta=\xi-\hat P$ and at $\eta=\Lambda(a)$. The number $\Lambda(\cdot)-(\xi-\hat P)$ vanishes at the solution, increases in $Y$ with slope $\ge K_i-2$ and equals $\Lambda_i-\xi+\hat P(a_i,b)$ at $Y=1$. So
+\begin{equation}\label{e:half}
+D_{1/2}(\xi)\le F(a_i,b)+\frac{\vf(a_i)}{\vf(\sqrt3)}\,\frac{(\Lambda_i-\xi+\hat P(a_i,b))^2}{4(K_i-2)} .
+\end{equation}
+Finally $D_0(\xi)\ge\check\xi\,\hat t(a_i)-G_i$ and $D_1(\xi)=\check\xi\,\hat t(\rho)-G_{H_1}(\rho)$ for the point $\rho\in\dom_1$ with $\Lambda(\rho)=\xi$. The left sides of the two criteria are at most $-0.0010$ in all zones.
+
+\ref{Ed} is checked directly.
+\end{proof}
+By Lemma~\ref{l:opt}\ref{Oa} the labels $0$ and $1$ are optimal exactly on two half-lines $\LL_0=(-\infty,\ell_r]$, $\LL_1=[\ell_q,\infty)$ with $\ell_r<\ell_q$. Let $\xi_r>\xi_q$ be the corresponding values of $\xi$, and put $r_i=X_0(\ell_r)$, $q_{i+1}=X_1(\ell_q)$. Let $\rho_{i+1}\in\dom_1$ be the point with $\lambda_{i+1}(\rho_{i+1})=\Lambda_i^-T^4$.
+
+\begin{corollary}\label{c:ends}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item\label{Ca} $\Lambda_i^-\le\xi_q<\xi_r\le\Lambda_i^+$ and $\xi_q<\lambda_{i+1}(x_c)/T^4$.
+\item\label{Cb} $I_0=[l_i,r_i]$ with $a_i<r_i<e_i$ if $i\ge1$, and $I_0=\{1\}$, $r_0=1$ if $i=0$. $I_1=[q_{i+1},e_{i+1}]$ with $x_c<q_{i+1}\le\rho_{i+1}<a_{i+1}$. $B_i=H_i$ on $I_0$ and $B_i=H_{i+1}$ on $I_1$.
+\item\label{Cc} If $r_i<x<q_{i+1}$, then all exponents of $B_i$ at $x$ belong to $\xi\in[\xi_q,\xi_r]$.
+\item\label{Cd} Let $0<s<1$, $\ell\in\LL_s$, and let $(a,b)$ be the solution of \eqref{e:S} for $s$. If $s^-=0$, then $a=1$ ($i=0$) or $a_i<a\le r_i$ ($i\ge1$). If $s^+=1$, then $q_{i+1}\le b<e_{i+1}$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\ref{Ca} is Proposition~\ref{p:ends}. \ref{Cb} $X_0(\ell)\to l_i$ for $\ell\to-\infty$, so $I_0=[l_i,r_i]$. Let $i\ge1$. The coordinate of $l_i$ is at least $1$ and that of $e_i$ at most $1$, so the scaled $\lambda$-value of $H_i$ is at least $0.48>\Lambda_i^+$ at $l_i$ and at most $0.09<\Lambda_i^-$ at $e_i$, while $\xi_r\in[\Lambda_i^-,\Lambda_i^+]$. So $r_i$ is an interior point of $N_i$ and $\lambda_i(r_i)=\xi_rT^4\le\Lambda_i^+T^4<\Lambda_iT^4=\lambda_i(a_i)$, that is $a_i<r_i$. In the same way $I_1=[q_{i+1},e_{i+1}]$, $q_{i+1}>x_c$ by \ref{Ca}, and $q_{i+1}\le X_1(\Lambda_i^-)=\rho_{i+1}$; and $\lambda_{i+1}(a_{i+1})=\Lambda_{i+1}T_{i+1}^4<0.43\cdot(0.4434)^4T^4<0.09T^4$ gives $\rho_{i+1}<a_{i+1}$. The last statement is Lemma~\ref{l:opt}\ref{Ob}. \ref{Cc} is the monotonicity of exponents. \ref{Cd} Let $\ell$ belong to $\xi\in(\xi_q,\xi_r)$. By Lemma~\ref{l:opt}\ref{Oc} $a\in I_0$, $b\in I_1$. If $i\ge1$, the scaled $\lambda$-value of $a$ is $\xi-\hat P(a,b)<\Lambda_i$ by Proposition~\ref{p:ends}\ref{Ed}; here $|P(a,b)|$ is smaller for a smaller $b$ because of $P_b\le0$. So $a>a_i$. If $b=e_{i+1}$, then $\xi-\hat R(a,b)\le\lambda_{i+1}(e_{i+1})/T^4\le0.09(T_{i+1}/T)^4$, contrary to Proposition~\ref{p:ends}\ref{Ed} and $\xi\ge\Lambda_i^-$.
+\end{proof}
+\subsection{All arcs}
+\begin{proposition}\label{p:arcs}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item\label{Aa} For $0<s<1$ the set $\LL_s$ is a compact interval of positive length, and $X_s$ is strictly increasing on it. So $I_s=[q_s,r_s]$ with $q_s<r_s$. Its length is at most $C8^{-n}T$ if $s$ has the level $n$.
+\item\label{Ab} Let $s<t$ be consecutive labels of level $n\ge0$. (For $s=0$ read $r_s=r_i$, for $t=1$ read $q_t=q_{i+1}$.) Then $C^{-1}2^{-n}T\le q_t-r_s\le C2^{-n}T$, and the exponents of $B_i$ at the points of the open interval $(r_s,q_t)$ differ at most by $C8^{-n}T^4$.
+\item\label{Ac} $B_i$ is continuously differentiable on $(l_i,e_{i+1})$ if $i\ge1$, and on $(1,e_1)$ if $i=0$. On $(r_i,q_{i+1})$ its scaled $\lambda$-value lies in $[\Lambda_i^-,\Lambda_i^+]$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+All $\xi$ below belong to $[0,1]$. By Proposition~\ref{p:dens}, uniformly for $a=\sqrt3-TY_1<b=\sqrt3-TY_2$ with coordinates in $[0.19,1.001]$, and for any $x\in[a,b]$,
+\begin{equation}\label{e:quart}
+\hat\psi(a,b)=\kappa(x)\,(Y_1-Y_2)^4\,\bigl(1+O(Y_1-Y_2)\bigr),\qquad\kappa(x)=\frac{\vf(x)\,x(3-x^2)}{192\,\vf(\sqrt3)\,T},\quad C^{-1}\le\kappa\le C .
+\end{equation}
+(The density is $\frac1{16}\vf(x)x(3-x^2)(q-p)^2(1+O(Y_1-Y_2))$, and $\iint_{a<p<q<b}(q-p)^2=\frac1{12}(b-a)^4$.)
+
+\emph{One-sided slopes in the label.} For $s<1$ and $s>0$ respectively let
+\[
+d_s^+(\xi)=\lim_n2^n(D_{s+2^{-n}}-D_s)(\xi),\qquad d_s^-(\xi)=\lim_n2^n(D_s-D_{s-2^{-n}})(\xi).
+\]
+By concavity in $s$ the first sequence is non-decreasing and the second one is non-increasing in $n$, $d_s^+\le d_s^-$, and $s$ is optimal at $\xi$ if and only if $d_s^+(\xi)\le0\le d_s^-(\xi)$ (one condition for $s=0,1$). Let $n\ge$ the level of $s$. As in the proof of Lemma~\ref{l:crit}, \eqref{e:upper2} for the labels $s\pm2^{-k-1}$, $k\ge n$, gives
+\begin{equation}\label{e:ser}
+0\le d_s^+-2^n(D_{s+2^{-n}}-D_s)\le\sum_{k\ge n}2^{k+1}e^{-\xi T^4}\hat\psi(a,b)\big|_{s+2^{-k-1}}\le C8^{-n},
+\end{equation}
+where $\hat\psi(a,b)$ is taken at the solution of \eqref{e:S} for the label $s+2^{-k-1}$, and the last inequality follows from Theorem~\ref{t:tree}\ref{Tc} and \eqref{e:quart}. The same holds for $2^n(D_s-D_{s-2^{-n}})-d_s^-$. By \eqref{e:mono2} and Theorem~\ref{t:tree}\ref{Tc}, for consecutive labels $s<t$ of level $n$
+\begin{equation}\label{e:rate}
+-C\le\frac{d}{d\xi}\bigl[2^n(D_t-D_s)\bigr]\le-C^{-1}.
+\end{equation}
+So $d_s^\pm$ are Lipschitz functions which decrease with rates in $[C^{-1},C]$.
+
+\emph{$\LL_s$ is non-empty.} Let $0<s<1$. At $\xi=\Lambda_i^+$ only the label $0$ is optimal, so $d_s^-\le(D_s-D_0)/s<0$. At $\xi=\Lambda_i^-$ only $1$ is optimal, so $d_s^+\ge(D_1-D_s)/(1-s)>0$. Hence $d_s^+$ has a unique zero $\xi_s'$ and $d_s^-$ a unique zero $\xi_s''$ in $(\Lambda_i^-,\Lambda_i^+)$. Since $d_s^+\le d_s^-$, $\xi_s'\le\xi_s''$, and $s$ is optimal exactly for $\xi\in[\xi_s',\xi_s'']$. For $s=0$ let $\xi_0'=\xi_r$ be the zero of $d_0^+$, for $t=1$ let $\xi_1''=\xi_q$ be the zero of $d_1^-$.
+
+\emph{Gaps.} Let $s<t$ be consecutive labels of level $n$. By Lemma~\ref{l:opt}\ref{Oa} $\xi_t''<\xi_s'$. At $\xi_s'$ we have $d_s^+=0$, so $2^n(D_t-D_s)\ge-C8^{-n}$ by \eqref{e:ser}. At $\xi_t''$ we have $d_t^-=0$, so $2^n(D_t-D_s)\le C8^{-n}$. With \eqref{e:rate}
+\begin{equation}\label{e:gapxi}
+0<\xi_s'-\xi_t''\le C8^{-n}.
+\end{equation}
+A label $s$ of level $n\ge1$ is optimal only between $\xi''_{s^+}$ and $\xi'_{s^-}$, where $s^\mp$ are consecutive labels of level $n-1$; so $\xi_s''-\xi_s'\le C8^{-n}$. As $X_s$ has the Lipschitz constant $\hat rT^{-3}$ in $\ell$, that is $\hat rT$ in $\xi$, the length of $I_s$ is at most $C8^{-n}T$. The right end of $I_s$ is $r_s=X_s(\xi_s')$, the left end of $I_t$ is $q_t=X_t(\xi_t'')$, so
+\[
+q_t-r_s=\bigl[X_t(\xi_t'')-X_s(\xi_t'')\bigr]+\bigl[X_s(\xi_t'')-X_s(\xi_s')\bigr].
+\]
+The first bracket is between $C^{-1}2^{-n}T$ and $C2^{-n}T$ by Theorem~\ref{t:tree}\ref{Tc}, the second one is between $0$ and $C8^{-n}T$. By Lemma~\ref{l:opt}\ref{Ob} the exponents which correspond to $\xi_s'$ and $\xi_t''$ are exponents of $B_i$ at $r_s$ and at $q_t$. By monotonicity all exponents at points of $(r_s,q_t)$ lie between them, and \eqref{e:gapxi} applies. This proves \ref{Ab} and the last statement of \ref{Aa}.
+
+\emph{$\LL_s$ is not a point.} Suppose $\xi_s'=\xi_s''=:\xi$ for a label $0<s<1$. Then $d_s^+=d_s^-=0$ at $\xi$. Put
+\[
+u_m=\bigl(X_s-X_{s-2^{-m}}\bigr)(\xi)/T,\qquad v_n=\bigl(X_{s+2^{-n}}-X_s\bigr)(\xi)/T .
+\]
+Let $(a,b)$ be the solution of \eqref{e:S} for $s+2^{-n-1}$. By \eqref{e:shift} the distances of $a$ from $X_s$ and of $b$ from $X_{s+2^{-n}}$ are $O(8^{-n})T$, and $M(a,b)=\frac{a+b}2+O(4^{-n}T^2)$. Hence $v_{n+1}=\frac12v_n(1+O(2^{-n}))$, and similarly $u_{m+1}=\frac12u_m(1+O(2^{-m}))$. So there are arbitrarily large $m,n$ with $0.7\le u_m/v_n\le1.43$. Let $\kappa=\kappa(X_s(\xi))$. From \eqref{e:ser} with $d_s^+=0$, \eqref{e:quart} and $v_{n+j}=2^{-j}v_n(1+o(1))$ we get, as $m,n\to\infty$,
+\[
+D_s-D_{s+2^{-n}}\le2^{-n}\sum_{j\ge0}2^{n+j+1}e^{-\xi T^4}\kappa\,(2^{-j}v_n)^4(1+o(1))=\tfrac{16}7\,e^{-\xi T^4}\kappa\,v_n^4\,(1+o(1)),
+\]
+and in the same way $D_s-D_{s-2^{-m}}\le\frac{16}7e^{-\xi T^4}\kappa\,u_m^4(1+o(1))$. On the other hand, by \eqref{e:conc2} for the labels $s-2^{-m}$ and $s+2^{-n}$, and since $s$ is optimal at $\xi$,
+\[
+D_{s-2^{-m}}+D_{s+2^{-n}}\le2D_s-2e^{-\xi T^4}\kappa\,(u_m+v_n)^4(1+o(1)).
+\]
+Together $(u_m+v_n)^4\le\frac87(u_m^4+v_n^4)(1+o(1))$. But for $\theta=u_m/v_n\in[0.7,1.43]$ we have $(1+\theta)^4-(1+\theta^4)=4\theta+6\theta^2+4\theta^3>7$ and $\frac17(1+\theta^4)<0.75$. This is a contradiction.
+
+\emph{$X_s$ is strictly increasing on $\LL_s$.} We use induction on the level of $s$. Suppose that $X_s$ is constant on an interval $\LL'\subset\LL_s$ of positive length. By Lemma~\ref{l:comb} the maximizing pair $(a,b)$ is the same for all $\ell\in\LL'$, so $X_{s^+}(\ell+R(a,b))=b$ for $\ell\in\LL'$, and the numbers $\ell+R(a,b)$ belong to $\LL_{s^+}$. If $s^+<1$, this contradicts the induction hypothesis. If $s^+=1$, then $x_c<b<e_{i+1}$ by Corollary~\ref{c:ends}, and $X_1$ takes the value $b$ only once, a contradiction. So \ref{Aa} is proved.
+
+\ref{Ac} Let $x$ be an interior point of the domain, $x>1$. If $x\in I_s$ for a label $s$, then by Lemma~\ref{l:opt}\ref{Ob} the exponents of $B_i$ at $x$ are the numbers $\ell\in\LL_s$ with $X_s(\ell)=x$. There is only one, by \ref{Aa}, or for $s=0,1$ because $X_0,X_1$ take the values inside $\dom_0,\dom_1$ only once. If $x$ lies in no arc, then $r_i<x<q_{i+1}$, and for every $n$ the point $x$ lies between two consecutive arcs of the labels of level $\le n$; by \ref{Ab} its exponents differ at most by $C8^{-n}T^4$. So $B_i$ has exactly one exponent at $x$, that is $B_i\circ\Phi^{-1}$ is differentiable there. A concave function which is differentiable everywhere is continuously differentiable. The last statement is Corollary~\ref{c:ends}\ref{Ca},\ref{Cc}.
+\end{proof}
+
+\section{The global function and far pairs}\label{s:glob}
+\subsection{Definition and first properties}
+For $i\ge1$ the interval $[l_i,r_i]$ is contained in $[q_i,e_i]$: we have $\lambda_i(\rho_i)=\Lambda_{i-1}^-T_{i-1}^4>0.48\,(\sqrt3-l_i)^4=\lambda_i(l_i)$, so $q_i\le\rho_i<l_i$, and $r_i<e_i$. By Corollary~\ref{c:ends} $B_{i-1}=H_i=B_i$ on $[l_i,r_i]$. So the following function is well defined on $[1,\infty)$ ($l_0=1$):
+\begin{equation}\label{e:hB}
+\hB=B_i\ \text{ on }[l_i,r_{i+1}],\ i\ge0,\qquad\hB=\cs\Phi\ \text{ on }[\sqrt3,\infty).
+\end{equation}
+For integers $i\ge1$ let $I_i=[q_i,r_i]$ from now on. For $s\in\DD\setminus\Z$, $i<s<i+1$, let $I_s$ be the arc with the label $s-i$ of zone $i$; $I_0=\{1\}$.
+
+\begin{lemma}\label{l:hB}
+$\hB\le\BB$ on $[1,\infty)$, $\hB(1)=\frac12$. $\hB$ is concave in $\Phi$ and continuously differentiable on $(1,\infty)$, strictly decreasing, and $\hB\le\cs\Phi$. Its $\lambda$-value $\lambda=\lambda_{\hB}$ is continuous and non-increasing on $(1,\infty)$, positive on $(1,\sqrt3)$, zero on $[\sqrt3,\infty)$, and for all $i\ge0$
+\begin{align}
+&\lambda\ge\Lambda_i^-T_i^4\text{ on }(1,\rho_{i+1}],\qquad\lambda\le\Lambda_i^+T_i^4\text{ on }[r_i,\infty)\ (\text{on }(1,\infty)\text{ if }i=0),\label{e:lbounds}\\
+&\hB=H_{i+1}\ \text{and}\ \lambda=\lambda_{i+1}\ \text{on }[q_{i+1},r_{i+1}].\label{e:onI}
+\end{align}
+\end{lemma}
+\begin{proof}
+On $[1,\sqrt3)$ all statements except $\hB\le\cs\Phi$ follow from Corollary~\ref{c:Bi}, Corollary~\ref{c:ends} and Proposition~\ref{p:arcs}, because the intervals $(l_i,r_{i+1})$ overlap, and because $\lambda(\rho_{i+1})=\lambda_{i+1}(\rho_{i+1})=\Lambda_i^-T_i^4$, $\lambda(r_i)\le\Lambda_i^+T_i^4$. Since $a_i\to\sqrt3$, $\lambda(a_i)=\Lambda_iT_i^4\to0$ and $\cs\Phi(a_i)-\hB(a_i)=\cs\vf(\sqrt3)T_i^5G_i\to0$, the function and its derivative are continuous at $\sqrt3$. The derivative of $\cs\Phi-\hB$ is $-\cs\vf(1-e^{-\lambda})\le0$, so $\cs\Phi-\hB\ge0$ on $[1,\sqrt3]$. Beyond $\sqrt3$ use $\cs\le c$.
+\end{proof}
+
+\subsection{The Bellman inequality for \texorpdfstring{$\hB$}{B-hat}}
+For $1\le a\le b$ let
+\[
+E(a,b)=2\hB(M(a,b))-\hB(a)-\hB(b).
+\]
+\begin{proposition}\label{p:far}
+$E(a,b)\ge0$ for all $1\le a\le b$. If $a<b$, $M(a,b)<\sqrt3$ and $E(a,b)=0$, then for some $i\ge0$ one of the following holds:
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=2.2em]
+\item\label{altA} $a,b\in[l_i,r_{i+1}]$;
+\item\label{altB} $b>\sqrt3$, $(a,b)=(a(b),b)$ is one of the pairs of Proposition~\ref{p:Hi}\ref{Hb} for zone $i$, $a\in[l_i,r_i]$ and $M(a,b)\in I_{i+1}$.
+\end{enumerate}
+\end{proposition}
+
+\emph{Reduction to minimum points.} Let $m=M(a,b)$. If $m\ge\sqrt3$, then $E(a,b)\ge0$ by \ref{F3} and $\hB\le\cs\Phi$. If $b\ge a+2/a$, then $V=1-ah\le0$, so $M_b\le0$ and
+\[
+\partial_bE=2\hB'(m)M_b-\hB'(b)>0 .
+\]
+So $E(a,b)\ge E(a,a+2/a)$, and it is enough to consider $b\le a+2/a$; there $M(a,\cdot)$ increases, so $m\ge a$. For $a\ge\sqrt3$ this gives $m\ge\sqrt3$. Hence, if $E$ has a negative value, then $E$ has a negative minimum, attained at some $(a,b)$ with $1\le a<\sqrt3$, $a<b<a+2/a$ and $a<m<\sqrt3$. If $E\ge0$ and $E(a,b)=0$ for a pair with $a<b$, $m<\sqrt3$, then $(a,b)$ is a minimum point as well, and again $b<a+2/a$. So the following lemma proves the proposition.
+
+\begin{lemma}[certified, \cert{C6}]\label{l:far}
+Let $(a,b)$ be a minimum point of $E$ with $1\le a<b<a+2/a$, $m=M(a,b)<\sqrt3$ and $E(a,b)\le0$. Then $E(a,b)=0$, and \textup{\ref{altA}} or \textup{\ref{altB}} holds.
+\end{lemma}
+\begin{proof}
+By \eqref{e:lam} and \eqref{e:PR}
+\[
+\partial_bE=\cs\vf(b)\bigl(e^{-\lambda(b)}-e^{R(a,b)-\lambda(m)}\bigr),\qquad\partial_aE=\cs\vf(a)\bigl(e^{-\lambda(a)}-e^{P(a,b)-\lambda(m)}\bigr)\quad(a>1).
+\]
+At the minimum point these derivatives vanish (the second one if $a>1$). So
+\begin{align}
+&\lambda(m)-\lambda(b)=R(a,b),\label{e:eqR}\\
+&\lambda(a)-\lambda(b)=g(a,b)\quad\text{if }a>1.\label{e:eqg}
+\end{align}
+In particular $R(a,b)\ge0$, because $m<b$ and $\lambda$ is non-increasing. Let $i$ be the index with $l_i\le a<l_{i+1}$. If $b\le r_{i+1}$, then $E(a,b)\ge0$ by \eqref{e:Bi}, and we have case \ref{altA}. From now on let $b>r_{i+1}$. We use the unit $T=T_i$. With the defect $G(x)=(\Phi(x)-\hB(x)/\cs)/(\vf(\sqrt3)T^5)$,
+\begin{equation}\label{e:EG}
+\frac{E(a,b)}{\cs\vf(\sqrt3)T^5}=G(a)+G(b)-2G(m)-2\hat\psi(a,b),\qquad G\ge0,\quad G=0\text{ on }[\sqrt3,\infty).
+\end{equation}
+
+\emph{Bounds for $G$ on $[l_i,r_{i+1}]$.} There $\hB=B_i$. By the definition \eqref{e:Ds} of $D_s$, $G(x)\ge\check\xi\,\hat t(x)-\sup_sD_s(\xi)$ for all $\xi$ and $x$. At $\xi=\Lambda_i^+$ and $\xi=\Lambda_i^-$ the supremum is $D_0$ and $D_1$, by Proposition~\ref{p:ends}. So
+\begin{equation}\label{e:Glow}
+G(x)\ge\check\Lambda_i^+\bigl(\hat t(x)-\hat t(a_i)\bigr)+G_i-\frac{\vf(a_i)}{\vf(\sqrt3)}\frac{(\Lambda_i-\Lambda_i^+)^2}{2K_i},\qquad
+G(x)\ge\check\Lambda_i^-\,\hat t(x)-D_1(\Lambda_i^-),
+\end{equation}
+where the term with $K_i$ is absent if $i=0$. (It bounds the difference between $D_0(\Lambda_i^+)$ and the value of $\check\xi\,\hat t-G_{H_0}$ at $a_i$, as in \eqref{e:half}.) For upper bounds we use that $G$ is a convex, non-decreasing function of $\Phi(x)$ with $G(\sqrt3)=0$. Hence between two points it is below its chord, and the values at finitely many points give bounds everywhere. Such points are $a_i$, with $G(a_i)=G_i$; points $x(b)\in[x_c,a_{i+1}]$, where $G\le G_{H_{i+1}}$ is given by \eqref{e:Gnext}; and by \eqref{e:Bi} further points $M(p,q)$ with
+\begin{equation}\label{e:Gup}
+G(M(p,q))\le\tfrac12(G(p)+G(q))-\hat\psi(p,q),
+\end{equation}
+if bounds at $p,q$ are known. The program \prog{zone\_far.py} uses some twenty points of the form $M(a_i,x(b))$, $M(a_i,M(a_i,x(b)))$, etc. There are four cases.
+
+\emph{Case I: $a\le r_i$, $b\ge\sqrt3$.} If $i\ge1$, \eqref{e:eqg} says $\lambda_i(a)=g(a,b)$, because of $\lambda(b)=0$; if $i=0$, then $a=1$. If $b\ge b(\zeta_E)$, then $R(a,b)<0$ by Proposition~\ref{p:Hi}\ref{Hd}, which is excluded. So $b=b(\zeta)$ with $\frac12\le\zeta<\zeta_E$, $a=a(b)$ and $m=x(b)$. Let $\zeta^*$ be $0.93,0.71,0.635,0.61$ for $i=0,1,2,3$ and $0.605$ for $i\ge4$.
+\begin{itemize}[leftmargin=1.5em]
+\item $\frac12\le\zeta\le\zeta^*$: \cert{C6a} certifies that the right side of \eqref{e:EG} is positive, with the upper bound for $G(m)$. This contradicts $E(a,b)\le0$.
+\item $\zeta^*\le\zeta\le\zeta_c$: by convexity, for every $x_0<m$
+\[
+\frac{1-e^{-\lambda(m)}}{T^4}\le\frac{G(x_0)-G(m)}{\hat t(x_0)-\hat t(m)} .
+\]
+With the upper bounds \eqref{e:Gup} for $G(x_0)$ and the second lower bound \eqref{e:Glow} for $G(m)$, \cert{C6b} certifies that the right side is smaller than $(1-e^{-R(a,b)})/T^4$ for one of the points $x_0$. So $\lambda(m)<R(a,b)$, contrary to \eqref{e:eqR}.
+\item $\zeta_c\le\zeta<\zeta_E$: now $m\in[x_c,x_E)$, and $E(a,b)=2\hB(m)-H_i(a)-\cs\Phi(b)=2(\hB-H_{i+1})(m)$. If $m\le e_{i+1}$, then $\hB(m)\ge H_{i+1}(m)$, because $H_{i+1}$ is one of the functions in the definition of $B_i$ (for $m\le r_{i+1}$) and of $B_{i+1}$ (for $r_{i+1}<m\le e_{i+1}$). So $E(a,b)=0$ and $\hB(m)=H_{i+1}(m)$. By Lemma~\ref{l:opt}\ref{Ob}, in zone $i$ or in zone $i+1$, $m$ belongs to $[q_{i+1},r_{i+1}]=I_{i+1}$; this is \ref{altB}, with $b>\sqrt3$ because of $\zeta_c>\frac12$. If $m>e_{i+1}$, then by Proposition~\ref{p:Hi}\ref{Hc} the coordinate of $m$ in zone $i+1$ is larger than $\frac12$, so $m$ is to the left of the point $x_c$ of zone $i+1$ (whose coordinate is less than $0.46$), hence of $\rho_{i+2}$, and $\lambda(m)\ge\Lambda_{i+1}^-T_{i+1}^4>0.09\,T_{i+1}^4>\lambda_{i+1}(e_{i+1})>\lambda_{i+1}(m)=R(a,b)$, contrary to \eqref{e:eqR}.
+\end{itemize}
+
+\emph{Case II: $r_i<a<\rho_{i+1}$, $b\ge\sqrt3$.} Again $\lambda(b)=0$. By \eqref{e:lbounds} and \eqref{e:eqg} $g(a,b)=\lambda(a)$ lies in $[\Lambda_i^-T^4,\Lambda_i^+T^4]$, and $R(a,b)\ge0$. \cert{C6c} certifies for all such pairs with $m\le\sqrt3$ that $E(a,b)>0$, with \eqref{e:EG}, \eqref{e:Glow} and the upper bounds. The pairs are covered by boxes in the coordinates of $a$ and $b$; on each box one of $R<0$, $g<\Lambda_i^-T^4$, $g>\Lambda_i^+T^4$, $m>\sqrt3$, $E>0$ is verified. For $b\ge a+2(\sqrt3-a)\zeta_M$ with $\zeta_M=1.16$ ($i=0$), $1.02$ ($i\ge1$) one has $R<0$, by its values and Lemma~\ref{l:one}.
+
+\emph{Case III: $a<\rho_{i+1}$, $r_{i+1}<b<\sqrt3$.} By \eqref{e:lbounds} $\lambda(b)\le\Lambda_{i+1}^+T_{i+1}^4=:\bar\lambda$ and $\lambda(a)\ge\Lambda_i^-T^4$, and also $\lambda(m)\ge\Lambda_i^-T^4$ if $m\le\rho_{i+1}$. \cert{C6d} covers all these pairs by boxes, on each of which one of the following is verified: $g+\bar\lambda<\Lambda_i^-T^4$ and $a>1$, which contradicts \eqref{e:eqg}; or $m<\rho_{i+1}$ and $R+\bar\lambda<\Lambda_i^-T^4$, which contradicts \eqref{e:eqR}; or $E>0$.
+
+\emph{Case IV: $\rho_{i+1}\le a<l_{i+1}$.} Here $a\in I_{i+1}$ and $\lambda(a)=\lambda_{i+1}(a)$. By \cert{C6e} and the monotonicity of $\lambda_{i+1}(x)/(\sqrt3-x)^4$ near $N_{i+1}$ (proof of Proposition~\ref{p:Hi}), $\lambda(a)\ge0.48\,(\sqrt3-a)^4$. \cert{C6f} certifies, for all $a$ with $0<\sqrt3-a\le0.327$,
+\[
+g(a,b)<0.48\,(\sqrt3-a)^4\ \text{ for all $b>a$ with $V(a,b)>0$},\qquad g(a,b)<0.3\,(\sqrt3-a)^4\ \text{ if }b\le\sqrt3 .
+\]
+(By \eqref{e:gb} $g(a,\cdot)$ increases first and then decreases, so a bounded range of $b$ suffices.) If $b\ge\sqrt3$, then $\lambda(b)=0$, and \eqref{e:eqg} is impossible. If $b<\sqrt3$, then $\lambda(b)\le\Lambda_{i+1}^+T_{i+1}^4\le0.1468\,(\sqrt3-a)^4$, and $g(a,b)+\lambda(b)<0.48(\sqrt3-a)^4\le\lambda(a)$; again \eqref{e:eqg} is impossible.
+\end{proof}
+
+\section{The left part of the line}\label{s:left}
+\begin{theorem}[certified, \cert{C7}]\label{t:B}
+$c=\cs$, and $\BB=\hB$ on $[1,\infty)$. Moreover, $2\BB(M(a,b))>\BB(a)+\BB(b)$ whenever $a<1<M(a,b)$.
+\end{theorem}
+\begin{proof}
+Let $\widetilde B=1$ on $(-\infty,0]$, $\widetilde B=K$ on $[0,1]$ with $K(x)=1/(1+x^2)$, and $\widetilde B=\hB$ on $[1,\infty)$. This function is continuous, non-negative and non-increasing, and $\widetilde B\le K$ on $[0,\infty)$, since $\hB\le\BB\le K$ on $[1,\infty)$ (Lemma~\ref{l:hB}, \ref{F2}). We show
+\begin{equation}\label{e:tB}
+2\widetilde B(M(a,b))\ge\widetilde B(a)+\widetilde B(b)\qquad(a\le b).
+\end{equation}
+Let $m=M(a,b)$. If $m\le0$, the left side is $2$. If $a<0<m$, then $(a,b)=((x-\tau)/\sqrt{1-\tau^2},(x+\tau)/\sqrt{1-\tau^2})$ with $x=m<\tau<1$, and the pair with $\tau=x$ is $(0,b_0)$ with $b_0<b$ and $M(0,b_0)=m$; so $\widetilde B(a)+\widetilde B(b)\le\widetilde B(0)+\widetilde B(b_0)$, and we may assume $a\ge0$.
+
+If $m\le1$, then by \ref{F2} $2\widetilde B(m)=2K(m)\ge K(a)+K(b)\ge\widetilde B(a)+\widetilde B(b)$. If $a\ge1$, \eqref{e:tB} is Proposition~\ref{p:far}. There remains the case $0\le a<1<m$. As $m^2-1=(ab-1)/d$, this means $ab>1$. Let
+\[
+E(a,b)=2\hB(m)-K(a)-\hB(b).
+\]
+We show $E>0$. By \eqref{e:lbounds} for $i=0$, $\cs e^{-\lambda}\ge p_{\min}:=\cs\exp(-0.1686\,(\sqrt3-1)^4)=1.2253\ldots$ on $(1,\infty)$.
+
+\emph{$b\le3.5$.} For $\frac1b<a<1$
+\[
+\partial_aE=-2\cs\vf(m)e^{-\lambda(m)}M_a+\frac{2a}{(1+a^2)^2}\le-p_{\min}\,\vf(m)\frac{1+bh}{d^{3/2}}+\frac{2a}{(1+a^2)^2}<0
+\]
+by the first part of \cert{C7}:
+\begin{equation}\label{e:G1}
+p_{\min}\,\vf(m)\,\frac{1+bh}{d^{3/2}}>\frac{2a}{(1+a^2)^2}\qquad(1\le b\le3.5,\ \tfrac1b\le a\le1).
+\end{equation}
+So $E(a,b)>E(1,b)\ge0$, the last inequality by Proposition~\ref{p:far} and $K(1)=\hB(1)$.
+
+\emph{$b\ge3.5$.} Then $m\le M(1,b)\le M(1,3.5)<1.4056<a_1$, because $M_a>0$ and $\partial_bM(1,b)<0$ for $b>3$. On $[1,a_1]$ $\hB$ is not smaller than its chord in the variable $\Phi$, so $\frac12-\hB(m)\le p_c(\Phi(1)-\Phi(m))$ with
+\[
+p_c=\frac{\frac12-\hB(a_1)}{\Phi(1)-\Phi(a_1)}=1.22885\ldots,\qquad\hB(a_1)=\cs\bigl(\Phi(a_1)-\vf(\sqrt3)T_1^5G_1\bigr)=0.256606\ldots
+\]
+Hence $E(a,b)\ge\frac{a^2}{1+a^2}-2p_c(\Phi(1)-\Phi(m))-\cs\Phi(b)$. For $b\le20$ this is positive by the second part of \cert{C7}:
+\begin{equation}\label{e:G2}
+\frac{a^2}{1+a^2}>2p_c(\Phi(1)-\Phi(m))+\cs\Phi(b)\qquad(3.5\le b\le20,\ \tfrac1b\le a\le1).
+\end{equation}
+Let $b\ge20$, $\tau=1/b$, $\theta=\tau/a\in(0,1)$. Then $(m^2-1)/a^2=4\theta(1-\theta)/(4\tau^2+(1-a\tau)^2)\le4\theta(1-\theta)/0.95^2$ and $\Phi(1)-\Phi(m)\le\frac12\vf(1)(m^2-1)$. As $p_c\vf(1)<0.76$,
+\[
+\frac{2p_c(\Phi(1)-\Phi(m))}{a^2}\le0.8422\cdot4\theta(1-\theta).
+\]
+If $a\le0.4$, this is at most $0.8422$, and $1/(1+a^2)>0.862$. If $a>0.4$, then $\theta<\frac18$, it is less than $0.369$, and $1/(1+a^2)\ge\frac12$. Finally $\cs\Phi(b)/a^2\le\cs b^2\Phi(b)\le\cs b\,e^{-b^2/2}<10^{-80}$. So $E(a,b)>0$.
+
+By \ref{F1} $\BB\le\widetilde B$. On $[\sqrt3,\infty)$ this gives $c\le\cs$, hence $c=\cs$ by Proposition~\ref{p:cstar}. On $[1,\infty)$ we have $\hB\le\BB\le\hB$. Finally let $a<1<M(a,b)$. Then $ab>1$, $a>0$, and $2\BB(m)-\BB(a)-\BB(b)\ge2\hB(m)-K(a)-\hB(b)=E(a,b)>0$.
+\end{proof}
+
+\section{Proof of the main theorem}\label{s:proof}
+From now on $\cs=c$, $\hB=\BB$ on $[1,\infty)$, and $\BB$ is $C^1$ on $(1,\infty)$. In Theorem~\ref{t:main} the arcs are those of Section~\ref{s:glob}: $I_0=\{1\}$, $I_i=[q_i,r_i]$ for integers $i\ge1$, and for $i<s<i+1$ the arc $I_s$ with the label $s-i$ of zone $i$. $C$ denotes absolute constants, as in Section~\ref{s:arcs}.
+
+\subsection{Extremal splittings inside a zone}
+\begin{proposition}\label{p:extr}
+Let $l_i\le a<b\le r_{i+1}$, $x=M(a,b)$ and $2\BB(x)=\BB(a)+\BB(b)$. Then there is a label $u\in(0,1)$ of zone $i$ such that $x$ belongs to the arc of $u$ and $(a,b)$ is the maximizing pair in the definition \eqref{e:Hs} of $H_u(x)$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: $a$ and $b$ lie in arcs.} The function $E\ge0$ vanishes at $(a,b)$. Suppose that $a$ lies in no arc. Then $r_i<a<q_{i+1}$, and for every large $n$ there are consecutive labels $s<t$ of level $n$ with $r_s<a<q_t$. For $p\in(r_s,q_t)$
+\[
+\partial_aE(p,b)=\vf(p)\bigl(e^{L(p)}-e^{L(M(p,b))+P(p,b)}\bigr),\qquad L=\log(-\BB'/\vf),
+\]
+and this is $0$ for $p=a$. $L$ is non-decreasing, and by Proposition~\ref{p:arcs}\ref{Ab} it varies on $(r_s,q_t)$ by at most $\omega_n=C8^{-n}$. By Lemma~\ref{l:sign} $P_a(a,b)>0$, so there is $c_1>0$ with $P(p,b)\ge P(a,b)+c_1(p-a)$ for $p>a$ near $a$, and $\le$ for $p<a$ near $a$. Hence $\partial_aE(p,b)\le C'(\omega_n-c_2(p-a))$ for $p>a$, and $\partial_aE(p,b)\ge C'(c_2(a-p)-\omega_n)$ for $p<a$, with $C',c_2>0$ independent of $n$. After integration
+\[
+E(a\pm\eta,b)\le C'\eta\,(\omega_n-\tfrac12c_2\eta)\qquad\text{if }a\pm\eta\in(r_s,q_t).
+\]
+For one of the signs we may take $\eta=\frac14(q_t-r_s)\ge c_32^{-n}$, with $c_3>0$ depending on $i$. For large $n$ we get $E<0$, a contradiction. If $b$ lies in no arc, the same argument works with $\partial_bE$ and $R_b(a,b)>0$.
+
+\emph{Step 2: labels.} Let $a\in I_s$, $b\in I_t$ with labels $s\le t$ in $[0,1]$, and $u=\frac{s+t}2$. By \eqref{e:strong}
+\begin{equation}\label{e:eq}
+2\BB(x)=H_s(a)+H_t(b)\le2H_u^*(x)\le2\BB(x),
+\end{equation}
+so there is equality. If $s=t$, Theorem~\ref{t:strong} gives $a=b$, a contradiction. So $s<t$. If $x<\alpha_u$, then $\BB(x)=H_u(\alpha_u)\le\BB(\alpha_u)<\BB(x)$, a contradiction. So $x\in\dom_u$ and $H_u(x)=\BB(x)$; by Lemma~\ref{l:opt}\ref{Ob} $x$ belongs to the arc of $u$. Let $N$ be the larger level of $s,t$. If $t-s=2^{-N}$, then $s,t$ are the neighbours of $u$, and by \eqref{e:eq} $(a,b)$ is the maximizing pair for $H_u(x)$.
+
+Let $t-s\ge2\cdot2^{-N}$. We go through the proof of Theorem~\ref{t:strong}, which gave $H_s(a)+H_t(b)\le2H_u^*(x')$ with $x'\ge x$, and show that $x'>x$. By Lemma~\ref{l:opt}\ref{Oc} the points $y_1<y_2$ lie in the arcs of $s^-,s^+$ if $s$ has the level $N$, and $y_3<y_4$ lie in the arcs of $t^-,t^+$ if $t$ has the level $N$; arcs of different labels are disjoint and ordered as the labels.
+\begin{itemize}[leftmargin=1.5em]
+\item Both levels are $N$. Then $y_1<y_2$, $y_3<y_4$, $y_1<y_3$, $y_2<y_4$. If $y_2\le y_3$, the pairing is $(12|34)$, and $z_1<z_2$, $z_3<z_4$. If $y_3<y_2$, the pairing is $(13|24)$, and again $z_1<z_2$, $z_3<z_4$.
+\item Only $s$ has the level $N$. Then $s^+<t$, $(z_1,z_2,z_3,z_4)=(y_1,y_2,b,b)$ with $y_1<y_2<b$, and the pairing is $(12|34)$. If only $t$ has the level $N$, then similarly $(z_j)=(a,a,y_3,y_4)$ with $a<y_3<y_4$.
+\end{itemize}
+In all cases Theorem~\ref{t:four} is strict, so $x=M(a,b)<x'\le\beta_u$. As $H_u$ is strictly decreasing on $\dom_u\ni x$, \eqref{e:eq} gives $2\BB(x)\le2H_u(x')<2H_u(x)\le2\BB(x)$, a contradiction.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:main}}
+\emph{Part \ref{i:split}.} Let $x\in I_{i+1}$ with an integer $i\ge0$. Then $x\in[q_{i+1},r_{i+1}]\subset[x_c,e_{i+1}]$, so $x=x(b)$ for exactly one $b=b(\zeta)$, $\zeta_c\le\zeta\le\zeta_E$, and with $a=a(b)$
+\[
+2\BB(x)=2H_{i+1}(x)=H_i(a)+c\,\Phi(b)\le\BB(a)+\BB(b)\le2\BB(x).
+\]
+So $(a,b)$ is extremal, $b>\sqrt3$, and $H_i(a)=\BB(a)$ with $a\in N_i$. For $i\ge1$, Lemma~\ref{l:opt}\ref{Ob} in zone $i$ gives $a\in[l_i,r_i]\subset I_i$; for $i=0$, $a=1$. Let $x\in I_s$ with $s\notin\Z$. The maximizing pair $(a,b)$ for $H_s(x)$ satisfies $2\BB(x)=2H_s(x)\le\BB(a)+\BB(b)\le2\BB(x)$, so it is extremal, and $a\in I_{s^-}$, $b\in I_{s^+}$ by Lemma~\ref{l:opt}\ref{Oc}, Corollary~\ref{c:ends}\ref{Cd} and the definition of the arcs.
+
+Conversely, let $(a,b)$ be any extremal splitting of $x\in(1,\sqrt3)$. By Theorem~\ref{t:B} $a\ge1$. By Proposition~\ref{p:far} we have case \ref{altB}, which is the pair just described for $x\in I_{i+1}$, or case \ref{altA}, and then by Proposition~\ref{p:extr} $x$ lies in an arc $I_s$, $s\notin\Z$, and $(a,b)$ is the maximizing pair for $H_s(x)$. Since the arcs are pairwise disjoint (Lemma~\ref{l:opt}\ref{Oa}, Proposition~\ref{p:arcs}\ref{Ab}, and $q_i\le\rho_i<a_i<r_i$ for integers), every point has at most one extremal splitting, and the points outside the arcs have none.
+
+\emph{Part \ref{i:arcs}.} $q_s<r_s$ is Proposition~\ref{p:arcs}\ref{Aa}, and for integers $q_i\le\rho_i<a_i<r_i$ (Corollary~\ref{c:ends}). Let $s<t$. For large $n$, $s$ and $t$ are multiples of $2^{-n}$, and by Proposition~\ref{p:arcs}\ref{Ab} the gaps between consecutive labels of level $n$ have positive length; so $r_s<q_t$. A point outside the arcs lies, for every $n$, in a gap of level $n$ of its zone, whose end points belong to arcs and whose length is at most $C2^{-n}$. So the union of the arcs is dense. \emph{Positive measure.} An interval between two arcs contains gaps $(r_s,q_t)$ of consecutive labels of level $n$ of some zone $i$, for all large $n$. The arcs inside such a gap have levels $k>n$, there are $2^{k-n-1}$ of level $k$, and by Proposition~\ref{p:arcs}\ref{Aa} their total length is at most $\sum_{k>n}2^{k-n}C8^{-k}T_i\le C8^{-n}T_i$. For large $n$ this is smaller than $q_t-r_s\ge C^{-1}2^{-n}T_i$. Finally $a_i\in I_i$, $a_i\to\sqrt3$.
+
+\emph{Part \ref{i:form}.} The two formulas follow from part \ref{i:split} and \eqref{e:bell}: no pair with $M(a,b)=x$ gives more than $\BB(x)$, and the extremal pair is admitted. \emph{Analyticity.} On $I_{i+1}$ $\BB=H_{i+1}$, which is real-analytic with $\lambda_{i+1}'<0$ on a neighbourhood of $I_{i+1}$ (Proposition~\ref{p:Hi}); in terms of $L=\log\cs-\lambda_{i+1}$ this is $L'>0$. For $s\notin\Z$ we show by induction on the level that $X_s$ is real-analytic with $X_s'>0$ in a neighbourhood of $\LL_s$. Let $\ell_0\in\LL_s$ and let $(a_0,b_0)$ be the solution of \eqref{e:S}. By Lemma~\ref{l:opt}\ref{Oc}, Corollary~\ref{c:ends}\ref{Cd} and the induction hypothesis, $X_{s^-}$ is analytic near $\ell_0+P(a_0,b_0)$ with a derivative $\vr_->0$ (or $X_{s^-}\equiv1$, $\vr_-=0$), and $X_{s^+}$ is analytic near $\ell_0+R(a_0,b_0)$ with a derivative $\vr_+>0$. The Jacobian determinant of the system \eqref{e:S} with respect to $(a,b)$ is $\Delta>0$ of \eqref{e:RR}. So $a(\ell)$, $b(\ell)$ and $X_s(\ell)$ are analytic near $\ell_0$, and by the monotonicity of $\RR$
+\[
+X_s'(\ell_0)=\RR(a_0,b_0;\vr_-,\vr_+)\ge\RR(a_0,b_0;0,\vr_+)=\frac{M_b\vr_+}{1-R_b\vr_+}>0 .
+\]
+Hence $L=\log(-H_s'/\vf)=X_s^{-1}$ is analytic near $I_s$ with $0<L'<\infty$, and so is $H_s$. From $H_s'=-\vf e^L$ we get $H_s''+xH_s'=-\vf e^LL'<0$. \emph{Finite sum.} $\BB(1)=\frac12$, so $p_0=1$. If $x\in I_{i+1}$, then $\BB(x)=\frac12\BB(a)+\frac12c\,\Phi(b)$ with $a\in I_i$; so $p_{i+1}=\frac12p_i$, and the weights add up to $\frac12(1-p_i)+\frac12=1-p_{i+1}$. If $x\in I_s$, then $\BB(x)=\frac12(\BB(a)+\BB(b))$ gives $p_s=\frac12(p_{s^-}+p_{s^+})$. So $p_i=2^{-i}$, and $p$ is affine on $\DD\cap[i,i+1]$. The recursion ends after finitely many steps, since the levels decrease.
+
+\emph{Part \ref{i:err}.} The bounds for the lengths are Proposition~\ref{p:arcs}. Since $\BB$ is concave in $\Phi$ with the derivative $e^L$, we have on $[r_s,q_t]$
+\[
+0\le\BB-\ell\le\bigl(e^{L(q_t)}-e^{L(r_s)}\bigr)\bigl(\Phi(r_s)-\Phi(q_t)\bigr)\le C8^{-n}T_i^4\cdot C2^{-n}T_i ,
+\]
+where $L(r_s)$ is the limit from the right if $r_s=1$.
+
+\emph{Part \ref{i:reg}.} $\BB\in C^1(1,\infty)$ is Lemma~\ref{l:hB}. For $x<1$, $\BB(x)\le K(x)$ and $\BB(1)=K(1)$, so $(\BB(1)-\BB(x))/(1-x)\ge(K(1)-K(x))/(1-x)\to-\frac12$. And $\BB'(1+)=-c\,\vf(1)e^{-\lambda(1+)}\le-p_{\min}\vf(1)<-0.743$. The function $L$ is continuous and non-decreasing on $(1,\sqrt3)$. Let $\mathcal K$ be the complement of the arcs in the zone $(r_i,q_{i+1})$. For every $n$ it is covered by the $2^n$ gaps of level $n$, and the increase of $L$ on each of them is at most $C8^{-n}$. So the measure $dL$ satisfies $dL(\mathcal K)\le C4^{-n}\to0$. On every arc $L$ is analytic. Therefore $dL$ is absolutely continuous, and its density $L'$ vanishes almost everywhere on $\mathcal K$.
+
+\emph{Part \ref{i:const}} is Proposition~\ref{p:chain}, Proposition~\ref{p:cstar} and $c=\cs$; $a_j\in I_j$ by Corollary~\ref{c:ends}\ref{Cb}.\qed
+
+\subsection{Proof of the corollaries}
+\begin{proof}[Proof of Corollary~\ref{c:alg}]
+Here $H_s$ is considered on its domain $\dom_{s-i}$ in zone $i$. As $H_s\le\BB$ and $\BB$ is concave in $\Phi$, $B^{(n)}\le\BB$. On the arcs $I_s$ with $2^ns\in\Z$ we have $B^{(n)}\ge H_s=\BB$. On a gap $[r_s,q_t]$ of level $n$ the function $B^{(n)}$, being concave in $\Phi$, is not smaller than the function $\ell$ of Theorem~\ref{t:main}\ref{i:err}. So $\BB-B^{(n)}\le\BB-\ell\le C16^{-n}T_i^5$ there.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{c:att}]
+Suppose that $x>1$, $\|Sf\|_\infty\le1$ and $|\{f\ge x\}|=\BB(x)$. As $\BB(x)>0$, $f\ne0$. Let $J$ be a dyadic interval of the largest length with $a_J\ne0$. On every dyadic interval $J'$ of the same length the function $f$, rescaled to $[0,1]$, is admissible, so $|\{f\ge x\}\cap J'|\le\BB(x)|J'|$. The average over all $J'$ is $\BB(x)$; so there is equality for $J'=J$, and $f|_J$, rescaled, is also extremal for $x$. Therefore we may assume $\tau:=|a_{[0,1]}|>0$. If $\tau=1$, then $f=\pm h_{[0,1]}\le1<x$, a contradiction. If $\tau<1$, the two halves of $f$, after subtraction of $\pm\tau$ and division by $\sqrt{1-\tau^2}$, are admissible, so they are extremal for $a=(x-\tau)/\sqrt{1-\tau^2}$ and $b=(x+\tau)/\sqrt{1-\tau^2}$, and $(a,b)$ is an extremal splitting of $x$. This is impossible for $x\ge\sqrt3$ by \ref{F3}. If $1<x<\sqrt3$, then $x$ lies in an arc $I_s$, $s>0$, and there is an extremal function for $b$, where $b>\sqrt3$ or $b\in I_{s^+}$ with a label $s^+$ of smaller level. After finitely many steps we obtain an extremal function for some $b>\sqrt3$, a contradiction.
+\end{proof}
+
+\section{The certified computations}\label{s:cert}
+\subsection{Table}
+Every statement is verified on finitely many closed boxes which cover the stated range. ``Second program'' means a program with the same purpose, written independently by a reader who did not know the first one; see Section~\ref{ss:second}.
+\begin{center}\small
+\begin{tabular}{l|p{7.2cm}|l|l}
+label&statement&program&second\\\hline
+\cert{C1}&Lemma~\ref{l:theta}: the two mixed derivatives, three parameters&\prog{four\_points.py}&\prog{four\_point.py}\\
+\cert{C2}&Proposition~\ref{p:chain}: contact chain; value of $\cs$&\prog{chain.py}&\prog{chain.py}\\
+\cert{C3}&Proposition~\ref{p:Hi}: the functions $H_{i+1}$, windows $N_i$&\prog{zone\_graph.py}&\prog{zone.py}\\
+\cert{C4}&Theorem~\ref{t:tree}: uniqueness, slopes, sizes of the trees&\prog{zone\_tree.py}&\prog{zone.py}\\
+\cert{C5}&Proposition~\ref{p:ends}: position of $r_i$ and $q_{i+1}$&\prog{zone\_ends.py}&\prog{zone.py}\\
+\cert{C6a--e}&Lemma~\ref{l:far}: pairs in different zones&\prog{zone\_far.py}&\prog{zone.py}\\
+\cert{C6f}&Case IV in Lemma~\ref{l:far}: upper bound for $g$&\prog{global\_g.py}&\prog{zone.py}\\
+\cert{C7}&Theorem~\ref{t:B}: the inequalities \eqref{e:G1}, \eqref{e:G2} and the values of $p_{\min}$, $p_c$, $\hB(a_1)$&\prog{left.py}&\prog{left\_region.py}\\\hline
+---&algebraic identities of Lemma~\ref{l:der}, Proposition~\ref{p:dens}, Lemma~\ref{l:slope}&\prog{identities.py}&
+\end{tabular}
+\end{center}
+The first programs are in the folder \texttt{code}, the second ones in \texttt{code/second}, each with its exact output. \cert{C3}--\cert{C6e} are run by \prog{run\_zones.py} for the zones $i=0,\dots,9$ one by one and for all $i\ge10$ at once. All margins are positive. The smallest ones, in the natural units of the zone, are: \cert{C1} $A\ge0.165$, $B\ge0.174$ (second program); \cert{C3} slope $\ge0.30$ (needed: $>0$); \cert{C4} the smallest number $\eta$ in \eqref{e:cross} is $0.29$, and the quotient in Theorem~\ref{t:tree}\ref{Td} is at most $0.034$ (needed: $<1$); \cert{C5} $0.0011$ for \ref{Ea}, $0.0010$ for \ref{Eb}, $0.0012$ for \ref{Ec}; \cert{C6a} $0.0010$; \cert{C6b} $0.0036$.
+
+\subsection{How the numbers are enclosed}
+The first programs use the ball arithmetic of the library Arb through \texttt{python-flint}; all operations round outward. The functions $\hat R$, $\hat P$, $\hat g$, $\hat y$, $\hat\psi$ are evaluated in \prog{scaled.py}.
+
+(1) \emph{$T$ is a number} (zones $0$--$9$). On a box of coordinates $Y_1,Y_2$ we use the mean value theorem: the value at the midpoint is computed from the definitions with $300$ or more bits (this compensates the cancellation for small $T$), and the derivatives on the whole box from \eqref{e:der}, \eqref{e:dpsi}, where the factors $T^3$ and $T^4$ are cancelled by hand. The small radius of $T$ itself is treated in the same way.
+
+(2) \emph{$T$ is an interval $[0,t_0]$} ($i\ge10$, $t_0<3.1\cdot10^{-7}$). Then the value is the polynomial \eqref{e:limits} plus a remainder, estimated through the integrals
+\[
+\begin{gathered}
+\hat R=\int_{Y_2}^{Y_1}(-R_a/T^3)(Y,Y_2)\,dY,\qquad|\hat P|=\int_{Y_2}^{Y_1}(-P_b/T^3)(Y_1,Y)\,dY,\\
+\hat\psi=\tfrac12\int_{Y_2}^{Y_1}\frac{\vf(\sqrt3-TY)}{\vf(\sqrt3)}\,\frac{e^{T^4\hat R(Y_1,Y)}-1}{T^4}\,dY ,
+\end{gathered}
+\]
+whose integrands differ from their limits by $O(T)$ with explicit constants.
+
+(3) Undefined values (for instance a division by an interval that contains $0$) raise an error; they are never skipped in a minimum or maximum.
+
+\subsection{The second set of programs}\label{ss:second}
+The programs in \texttt{code/second} belong to a second proof of Theorem~\ref{t:main}, which was written by a reader who knew only the statements. \prog{four\_point.py} certifies the same inequalities as \cert{C1}, with other formulas for the second derivatives and with another interval arithmetic (IEEE double precision with outward rounding by one unit in the last place). \prog{chain.py} finds the contact chain by a shooting method instead of a fixed point argument; it gives the same digits. \prog{leftfun.py} and \prog{zone.py} certify \cert{C3}, \cert{C4} and \cert{C5} with slightly different domains $\dom_0,\dom_1$ and with other estimates; the numbers $\Lambda_i^\pm$ of Proposition~\ref{p:ends} are the same. For the pairs in different zones (\cert{C6}) and for $a<1$ (\cert{C7}) that proof uses the monotonicity of $E$ in one variable instead of minimum points, so the inequalities there are not the same, but they serve the same purpose. The four-point theorem, the tree and the position of $r_i,q_{i+1}$ are the decisive steps; for them two independent programs exist.
+
+Further tests which are not part of the proof: random tests of all formulas against difference quotients of the definitions, and direct minimization of $2\BB(x)-\BB(a)-\BB(b)$ over all splittings for the numerical function $\BB$. In every tested case the minimum was $0$ (up to rounding) for $x$ in an arc, and positive outside.
+
+\section{Numerical values and remarks}\label{s:num}
+The values of this section are numerical, not certified. They are computed by \prog{evaluate.py} with the recursion of Section~\ref{s:tree} in the dual form of Section~\ref{ss:picture}.
+\begin{center}\small
+\begin{tabular}{c|ll|ll}
+$s$&$q_s$&$r_s$&$\log c-L(q_s)$&$\log c-L(r_s)$\\\hline
+$1/4$&$1.08506997$&$1.08507228$&$0.0469948$&$0.0467944$\\
+$1/2$&$1.17878769$&$1.17884267$&$0.0467563$&$0.0445799$\\
+$3/4$&$1.28388298$&$1.28389878$&$0.0445295$&$0.0441742$\\
+$1$&$1.40532649$&$1.40763522$&$0.0441059$&$0.0016088$\\
+$5/4$&$1.45540147$&$1.45546210$&$0.0016053$&$0.0015831$\\
+$3/2$&$1.50658147$&$1.50763804$&$0.0015793$&$0.0013877$\\
+$7/4$&$1.56114146$&$1.56136630$&$0.0013841$&$0.0013620$\\
+$2$&$1.61939988$&$1.63358399$&$0.0013585$&$1.2446\cdot10^{-5}$\\
+$9/4$&$1.65046496$&$1.65056150$&$1.2389\cdot10^{-5}$&$1.2062\cdot10^{-5}$\\
+$5/2$&$1.66760904$&$1.66880199$&$1.2014\cdot10^{-5}$&$9.7898\cdot10^{-6}$\\
+$11/4$&$1.68451258$&$1.68468217$&$9.7604\cdot10^{-6}$&$9.5991\cdot10^{-6}$\\
+$3$&$1.70054012$&$1.70951222$&$9.5772\cdot10^{-6}$&$3.3163\cdot10^{-8}$
+\end{tabular}
+\end{center}
+Moreover $\log c-L(1+)=0.0470241$, that is $\BB'(1+)=-0.74423\ldots$ The arcs $I_s$ with $i<s<i+1$ cover only a small part of $(r_i,q_{i+1})$: about $0.02\%$, $0.7\%$, $2.3\%$, $3.2\%$ for $i=0,1,2,3$. As $i\to\infty$ the coordinates $(\sqrt3-x)/T_i$ of $q_{i+1}$ and $r_{i+1}$ tend to $0.3160$ and $0.2002$ (that of $a_{i+1}$ to $0.2005$), and the scaled $\lambda$-values $\xi_r$ and $\xi_q$ tend to $0.1265$ and $0.0928$. Some values of $\BB$:
+\begin{center}\small
+\begin{tabular}{c|cccccccc}
+$x$&$1.05$&$1.1$&$1.2$&$1.3$&$1.4$&$1.5$&$1.6$&$1.7$\\\hline
+$\BB(x)$&$0.4637180$&$0.4292885$&$0.3658957$&$0.3095623$&$0.2600733$&$0.2153063$&$0.1766489$&$0.1436703$
+\end{tabular}
+\end{center}
+(digits truncated). The approximations of $\BB(1.2)$ from the dyadic levels $1,2,3,4$ are $0.3658927280$, $0.3658953868$, $0.3658956694$, $0.3658957022$.
+
+The proof gives certified, less precise positions of the first arcs with integer labels:
+\begin{gather*}
+1.4011<q_1<1.4054,\qquad1.40750<r_1<1.40767,\\
+1.6136<q_2<1.6201,\qquad1.63338<r_2<1.63364,\\
+1.6989<q_3<1.7010,\qquad1.70946<r_3<1.70953 .
+\end{gather*}
+\begin{remark}
+What is not known: a closed formula or a direct characterization of the end points $q_s$, $r_s$ (here they are determined by all functions $H_t$ together), a proof without a computer, and explicit values of the constant $C$ in Theorem~\ref{t:main}\ref{i:err}.
+\end{remark}
+\begin{remark}
+The function $L=\log(-\BB'/\vf)$ increases only on the arcs, and the arcs are dense. So $L$ is a kind of devil's staircase with exchanged roles: it is absolutely continuous, the complement of the arcs has positive measure, and $L'=0$ almost everywhere there.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+\bibitem{BD15} V.~K. Bentkus and D.~Dzindzalieta, \emph{A tight Gaussian bound for weighted sums of Rademacher random variables}, Bernoulli \textbf{21} (2015), no.~2, 1231--1237; arXiv:1307.3451.
+\bibitem{BGH} S.~G. Bobkov, F.~G\"otze and C.~Houdr\'e, \emph{On Gaussian and Bernoulli covariance representations}, Bernoulli \textbf{7} (2001), no.~3, 439--451.
+\bibitem{CWW} S.-Y.~A. Chang, J.~M. Wilson and T.~H. Wolff, \emph{Some weighted norm inequalities concerning the Schr\"odinger operators}, Comment.\ Math.\ Helv.\ \textbf{60} (1985), 217--246.
+\bibitem{N033} Curated by Paata Ivanisvili, \emph{On the Gaussian constant of a Bellman function associated with the Chang--Wilson--Wolff theorem}, 2026, \texttt{paper/cww-constant} in the repository of this project.
+\bibitem{Er26} L.~Eriksson, \emph{The sharp Gaussian comparison constant for dyadic martingales with bounded square function}, working paper ARR-2026-2M2WDV9TGY8A4SVH, version~1, 26~December 2026 (not refereed; automated assistance disclosed by the author), \url{https://airr.science/papers/ARR-2026-2M2WDV9TGY8A4SVH/}.
+\bibitem{NVV} F.~Nazarov, V.~Vasyunin and A.~Volberg, \emph{On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study}, St.\ Petersburg Math.\ J. \textbf{33} (2022), no.~4, 633--659; arXiv:2204.01336.
+\bibitem{SVZZ} D.~Stolyarov, V.~Vasyunin, P.~Zatitskiy and I.~Zlotnikov, \emph{Sharp moment estimates for martingales with uniformly bounded square functions}, Math.\ Z. \textbf{302} (2022), no.~1, 181--217; arXiv:2102.11568.
+\end{thebibliography}
+\end{document}

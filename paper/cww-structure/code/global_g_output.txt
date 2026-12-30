@@ -1,0 +1,2 @@
+g(a,b) < 0.48 (sqrt3-a)^4 for all b: 15188 boxes;  g(a,b) < 0.3 (sqrt3-a)^4 for b<=sqrt3: 800 boxes;  g_b<0 at y=-1.45: True
+(C6f) CERTIFIED

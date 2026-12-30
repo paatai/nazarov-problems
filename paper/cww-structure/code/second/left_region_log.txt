@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+e_0 [0.011473744 +/- 2.62e-10] e_1 [0.00013316572 +/- 2.98e-12]
+region 1: min [0.0064245 +/- 1.02e-8] boxes 100
+region 2: min [0.0026229 +/- 2.15e-8] boxes 274
+region 3: min [7.4912e-5 +/- 2.55e-10] boxes 601
+CERTIFIED

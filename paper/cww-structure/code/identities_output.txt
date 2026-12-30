@@ -1,0 +1,11 @@
+M_a, M_b, M_ab                                               [0, 0, 0]
+U=1+bh, V=1-ah                                               [0, 0]
+R_a, P_b                                                     [0, 0]
+R_b, P_a                                                     [0, 0]
+R_b, P_a, second form                                        [0, 0]
+g_h, g_mu, g_b                                               [0, 0, 0]
+J = P_a R_b - P_b R_a                                        [0]
+M_a g_b - M_b g_a = (P_a+R_b)/sqrt d, M_a P_b = M_b R_a      [0, 0]
+density: m M_a M_b - M_ab                                    [0]
+slope of a composition, derivatives                          [0, 0]
+ALL ZERO
