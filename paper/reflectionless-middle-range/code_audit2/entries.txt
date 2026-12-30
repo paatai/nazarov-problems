@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili. python3 entries.py ./drv
+2986 random points in the four regions [715, 805, 751, 715]: largest distance of the own entries from the intervals, relative to the largest entry: 1.3e-10; largest width of the intervals 3.8e-08

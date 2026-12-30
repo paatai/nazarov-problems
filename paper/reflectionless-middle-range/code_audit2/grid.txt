@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili. python3 grid.py
+about x, log rho in [-7,-0.6]                    min 7.346e-04; largest relative change between neighbours: radial 0.135, angle 0.315, s 1.123
+about 0, log|p| in [-7,-0.5]                     min 2.685e-03; largest relative change between neighbours: radial 0.144, angle 0.428, s 3.424
+about 0, log|p| in [-0.5,7], without rho < 0.3   min 6.182e-04; largest relative change between neighbours: radial 0.212, angle 0.252, s 1.578
+points 4504815

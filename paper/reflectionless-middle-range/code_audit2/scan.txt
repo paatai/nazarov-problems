@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili. python3 scan.py 7 60000
+near x, r in [1e-3, .4]            n=  60000  not positive: 0  H>0: True  smallest eigenvalue (normalized) 1.360e-03 at x 0.39952 0.7342 1.4
+near x, r in [1e-25, 1e-3]         n=  60000  not positive: 0  H>0: True  smallest eigenvalue (normalized) 1.240e-01 at x 0.00082304 1.5117 1.333
+near 0, |p| in [1e-3, .4]          n=  60000  not positive: 0  H>0: True  smallest eigenvalue (normalized) 4.774e-03 at o 0.38518 2.6346 1.4
+near 0, |p| in [1e-25, 1e-3]       n=  60000  not positive: 0  H>0: True  smallest eigenvalue (normalized) 1.470e-02 at o 1.0026e-25 0.56061 1.4
+|p| in [2.5, 1e3]                  n=  60000  not positive: 0  H>0: True  smallest eigenvalue (normalized) 1.171e-03 at o 2.5121 0 1.4
+|p| in [1e3, 1e25]                 n=  60000  not positive: 0  H>0: True  smallest eigenvalue (normalized) 1.737e-02 at o 9.9029e+24 2.8941 1.4
+rectangle [-3,3]x[0,3]             n= 120000  not positive: 0  H>0: True  smallest eigenvalue (normalized) 6.184e-04 at o 2.0344 0.0063865 1.4
+close to the circle |p| = 1        n=  60000  not positive: 0  H>0: True  smallest eigenvalue (normalized) 9.761e-04 at o 1.167 0.40609 1.333

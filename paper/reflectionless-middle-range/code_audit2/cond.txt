@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili. python3 cond.py
+s=1.333: (4.1) True (4.5) True (4.4) True (5.5) True; margins in (5.5): {'A': (1.657, 1.117, 1.95), 'B': (1.257, 0.907, 1.075), 'C': (0.857, 0.697, 0.2)} linear condition: 0
+s=1.4: (4.1) True (4.5) True (4.4) True (5.5) True; margins in (5.5): {'A': (1.59, 1.05, 1.95), 'B': (1.19, 0.84, 1.075), 'C': (0.79, 0.63, 0.2)} linear condition: 0
+s=1.401: (4.1) True (4.5) True (4.4) True (5.5) True; margins in (5.5): {'A': (1.589, 1.049, 1.95), 'B': (1.189, 0.839, 1.075), 'C': (0.789, 0.629, 0.2)} linear condition: 0
+s=1.405: (4.1) False (4.5) True (4.4) True (5.5) True; margins in (5.5): {'A': (1.585, 1.045, 1.95), 'B': (1.185, 0.835, 1.075), 'C': (0.785, 0.625, 0.2)} linear condition: 0
+exponents of rho in F_b with X = p, k = 0: [-2400, -1400, -400, 600]  k values: {'H': [0], 'A': [0], 'B': [0, 1, 2], 'C': [0]}  l1, j1, g1: {(-1000, -1000, 2000)}
+H exponents [(-1600, 60), (-1400, -140), (-1200, -340), (-1000, -540)]

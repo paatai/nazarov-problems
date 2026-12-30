@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili. python3 kern.py
+check of the potential: total mass / far field 1.00000000
+s=1.3330: 64 bumps, all diagonal entries > 0: True, smallest eigenvalues (normalized) [0.0323948 0.0757216 0.0875438 0.102402 ], inf Q[m]/u(e_1)^2 on the span: 0.08787
+s=1.3665: 64 bumps, all diagonal entries > 0: True, smallest eigenvalues (normalized) [0.0324557 0.0761944 0.0870758 0.1018719], inf Q[m]/u(e_1)^2 on the span: 0.08132
+s=1.4000: 64 bumps, all diagonal entries > 0: True, smallest eigenvalues (normalized) [0.0325149 0.0766553 0.0865733 0.1013137], inf Q[m]/u(e_1)^2 on the span: 0.07451
+control, H = 0, s = 1.4: negative diagonal entries 0 smallest eigenvalue -0.3730063874273265

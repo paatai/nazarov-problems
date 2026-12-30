@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili. python3 fail.py
+s=1.4010  M not positive: none | H <= 0: none | min of H |p|^m = 1.140e-02 at |p| = 1.05, angle 3.1
+s=1.4015  M not positive: 305 points, |p| in [6.78, 7.93], angle <= 0.122 | H <= 0: none | min of H |p|^m = 1.136e-02 at |p| = 1.05, angle 3.1
+s=1.4018  M not positive: 648 points, |p| in [2.69, 8.22], angle <= 0.175 | H <= 0: none | min of H |p|^m = 1.134e-02 at |p| = 1.05, angle 3.1
+s=1.4020  M not positive: 973 points, |p| in [2.11, 8.4], angle <= 2.48 | H <= 0: none | min of H |p|^m = 1.133e-02 at |p| = 1.05, angle 3.1
+s=1.4022  M not positive: 1337 points, |p| in [2.07, 8.56], angle <= 2.51 | H <= 0: none | min of H |p|^m = 1.131e-02 at |p| = 1.05, angle 3.1
+s=1.4030  M not positive: 2750 points, |p| in [1.97, 9.07], angle <= 2.55 | H <= 0: none | min of H |p|^m = 1.125e-02 at |p| = 1.05, angle 3.1
+s=1.400 axis: H|p|^m [0.1409948  0.05386581 0.05270943 0.05269793 0.05269793]  normalized [0.00162481 0.01126165 0.03926409 0.05943274 0.04412388]
+      smallest eigenvalue with the scaling of the paper [0.00106878 0.00021274 0.00035046 0.00094935 0.00060681]
+s=1.401 axis: H|p|^m [0.14069513 0.05365609 0.05250207 0.05249059 0.05249059]  normalized [0.00159928 0.01092573 0.03913451 0.05905359 0.04375981]
+      smallest eigenvalue with the scaling of the paper [0.00099634 0.00020778 0.00034961 0.00093927 0.00059895]
+s=1.402 axis: H|p|^m [0.14039552 0.05344664 0.05229497 0.05228352 0.05228352]  normalized [-0.05900834  0.01058283  0.03900599  0.05867186  0.04339339]
+      smallest eigenvalue with the scaling of the paper [-0.00066383  0.0002027   0.00034878  0.00092916  0.00059108]
+s=1.403 axis: H|p|^m [0.14009597 0.05323744 0.05208814 0.05207671 0.0520767 ]  normalized [-0.57890573  0.01023264  0.03887849  0.05828746  0.04302455]
+      smallest eigenvalue with the scaling of the paper [-0.00392512  0.0001975   0.00034798  0.00091901  0.00058321]

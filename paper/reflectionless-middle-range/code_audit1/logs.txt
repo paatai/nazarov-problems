@@ -1,0 +1,111 @@
+Curated by Paata Ivanisvili
+
+Logs of the paper audit MR_1 (30 December 2026). The paths in the programs are those of the machine of the auditor: /tmp/mr/run contains the files of the folder code of the paper and the compiled programs.
+
+## Complete run of verify_S.cpp (options of code/README.md)
+Wed Dec 30 10:33:44 PM UTC 2026
+layer 0 s in [1.333000,1.400001] region x-end     cells 8242 evaluations 16982 boxes 34597 failures 0
+layer 0 s in [1.333000,1.400001] region 0-end     cells 8242 evaluations 29898 boxes 549313 failures 0
+layer 0 s in [1.333000,1.400001] region infinity  cells 8242 evaluations 25294 boxes 372241 failures 0
+layer 0 s in [1.333000,1.400001] region middle    cells 768 evaluations 140618 boxes 17436964 failures 0
+VERIFIED layer 0 of 1: s in [1.332999999,1.400000002], cells 25494, failures 0
+VERIFIED : cells 25494 (evaluations 212792), boxes 18393115, depth 41, failures 0
+
+real	17m4.108s
+user	17m2.046s
+sys	0m1.932s
+Wed Dec 30 10:50:48 PM UTC 2026
+
+## Complete run of the second program (summary lines)
+Wed Dec 30 10:33:44 PM UTC 2026
+SUMMARY chart I: initial boxes 768, verified boxes (t,angle,s) 12836, skipped (r<1/2) 0, failed 0, evaluations 4880, tests 22600; smallest half sizes t 0.00713 angle 0.00614 z 0.0157; smallest margin 4.38e-05; time 23.1 s
+SUMMARY chart I limit strip (small variable <= exp(-80)): verified 32, failed 0; smallest half sizes angle 0.197 z 0.25; smallest margin 0.43
+SUMMARY chart 0: initial boxes 784, verified boxes (t,angle,s) 19153, skipped (r<1/2) 162, failed 0, evaluations 8086, tests 35660; smallest half sizes t 0.00782 angle 0.00614 z 0.0157; smallest margin 3.67e-05; time 18.9 s
+SUMMARY chart 0 limit strip (small variable <= exp(-80)): verified 52, failed 0; smallest half sizes angle 0.197 z 0.0313; smallest margin 0.0397
+SUMMARY chart inf: initial boxes 1344, verified boxes (t,angle,s) 36677, skipped (r<1/2) 185, failed 0, evaluations 11815, tests 68483; smallest half sizes t 0.00391 angle 0.00614 z 0.0157; smallest margin 4.37e-06; time 31.1 s
+SUMMARY chart inf limit strip (small variable <= exp(-150)): verified 32, failed 0; smallest half sizes angle 0.197 z 0.25; smallest margin 0.921
+Wed Dec 30 10:34:57 PM UTC 2026
+
+## Complete run of the third program, s in [1.333,1.4]
+Wed Dec 30 10:33:44 PM UTC 2026
+s in [1.333000000,1.400000000] region 0: cells 2067, with splits 3291, boxes 131762, failures 0
+VERIFIED for all s in [1.333000000,1.400000000]: failures 0
+s in [1.333000000,1.400000000] region 1: cells 2067, with splits 6375, boxes 734128, failures 0
+VERIFIED for all s in [1.333000000,1.400000000]: failures 0
+s in [1.333000000,1.400000000] region 2: cells 2067, with splits 124633, boxes 632359, failures 0
+VERIFIED for all s in [1.333000000,1.400000000]: failures 0
+s in [1.333000000,1.400000000] region 3: cells 452, with splits 13688, boxes 3184376, failures 0
+VERIFIED for all s in [1.333000000,1.400000000]: failures 0
+Wed Dec 30 10:37:35 PM UTC 2026
+
+## Third program, s in [1.4,1.401]
+region 0: cells 2067, with splits 3439, boxes 11546, failures 0
+region 1: cells 2067, with splits 3351, boxes 64644, failures 0
+region 2: cells 2067, with splits 111157, boxes 98229, failures 0
+region 3: cells 452, with splits 12524, boxes 261662, failures 0
+VERIFIED for all s in [1.400000000,1.401000000]: failures 0 (2m56s)
+
+## cmp1.py: verify_S.cpp (compiled in harness1.cpp) against own_M.py
+points: 240 x 11 entries, outside of the enclosure: 0, largest width 2.0e-09
+cells: 136 (of them 36 end cells z<=e^-T), 8976 entries tested at interior points, outside: 0; largest width 1.7e+02, end cells 4.2e+00
+(the widths of cells that the program would divide are large; the test concerns only the inclusion)
+
+## cmp2.py: exact term list of the second program against own_M.py
+items 126 terms 13514
+points 75, entries 675 largest difference 8.5e-57
+exit 0
+
+## cmp3.py: third program against own_M.py
+points 160 entries 1760 outside 0 not evaluated 0 largest width 2.3e-08
+cells 120 of them end cells 18 entries 6600 outside 0 largest remainder 3.1e+00
+exit 0
+
+## flux.py: exact check of the conditions for every term
+s=1.333 (4.1) True (4.5) True (4.4) True; margins of (5.5), must be > 0: {'pole': 0.857, 'zero': 0.697, 'inf': 0.2}
+s=1.4 (4.1) True (4.5) True (4.4) True; margins of (5.5), must be > 0: {'pole': 0.79, 'zero': 0.63, 'inf': 0.2}
+s=1.401 (4.1) True (4.5) True (4.4) True; margins of (5.5), must be > 0: {'pole': 0.789, 'zero': 0.629, 'inf': 0.2}
+s=1.402 (4.1) True (4.5) True (4.4) True; margins of (5.5), must be > 0: {'pole': 0.788, 'zero': 0.628, 'inf': 0.2}
+exit 0
+
+## eig.py: smallest eigenvalues (not rigorous)
+pole smallest eigenvalue found 2.504e-04 at z=0.3679 angle 0.689 s=1.4000
+zero smallest eigenvalue found 9.956e-05 at z=0.1258 angle 3.142 s=1.4000
+infinity smallest eigenvalue found 9.586e-05 at z=0.3679 angle 2.480 s=1.3330
+rest: smallest eigenvalue found 2.305e-06 at (-2.130381056920405, 1.6881858258824909, 1.333010566167825)
+infinity, s=1.400: min over a grid 9.466e-05 at z=0.449 angle 2.461
+infinity, s=1.401: min over a grid 8.379e-05 at z=0.449 angle 2.461
+infinity, s=1.402: min over a grid -4.436e-04 at z=0.133 angle 0.000
+
+## libm.py: errors of the library functions
+exp largest relative error / 2^-50 = 0.1244
+log largest relative error / 2^-50 = 0.1205
+log near 1 largest relative error / 2^-50 = 0.1250
+sin largest absolute error / 2^-50 = 0.0629
+cos largest absolute error / 2^-50 = 0.0629
+sqrt largest relative error / 2^-50 = 0.1243
+exit 0
+
+## endtoend.py 0.1 48 24: Proposition 5.7 end to end
+s=1.370 [(1.0, -1.0, 0.5)] c=0.21632 gamma*Q=1.78886595 first line 1.78886588 second line 1.02e-08 (absolute integral 0.815) rel.diff -3.7e-08 Q/c^2=2.097
+s=1.400 [(1.0, 2.0, 0.6), (0.5, -0.7, 0.4)] c=0.76595 gamma*Q=5.6340659 first line 5.63406581 second line 8.69e-10 (absolute integral 1.5) rel.diff -1.6e-08 Q/c^2=0.5268
+s=1.333 [(1.0, 0.3, 0.7), (-0.8, 1.6, 0.5)] c=-0.16770 gamma*Q=6.36351277 first line 6.36351269 second line -1.76e-08 (absolute integral 1.17) rel.diff -1.3e-08 Q/c^2=12.41
+s=1.360 [(1.0, 1.0, 0.5)] c=1.58868 gamma*Q=24.8573723 first line 24.8573721 second line -1.31e-08 (absolute integral 8.44) rel.diff -1.0e-08 Q/c^2=0.5403
+s=1.390 [(1.0, 0.5, 3.0)] c=0.09132 gamma*Q=0.0223986739 first line 0.0223986738 second line -8.62e-11 (absolute integral 0.01) rel.diff -3.6e-09 Q/c^2=0.1473
+
+real	0m54.683s
+user	4m1.902s
+sys	1m28.867s
+
+## gram.py 0.08: the form Q on 26 Gaussian densities
+s=1.3330 mode 0: 26 functions, diagonal min 1.94e-05, smallest eigenvalues 0.0144 0.0339 0.0543 0.0614 0.0781  min Q/u(e1)^2 = 0.05358
+s=1.3330 mode 1: 26 functions, diagonal min 4.29e-06, smallest eigenvalues 0.0405 0.0759 0.142 0.168 0.183 
+s=1.3667 mode 0: 26 functions, diagonal min 1.73e-05, smallest eigenvalues 0.0143 0.0339 0.0546 0.0614 0.0779  min Q/u(e1)^2 = 0.04915
+s=1.3667 mode 1: 26 functions, diagonal min 3.9e-06, smallest eigenvalues 0.0395 0.0753 0.141 0.166 0.182 
+s=1.4000 mode 0: 26 functions, diagonal min 1.53e-05, smallest eigenvalues 0.0141 0.0338 0.0547 0.0614 0.0776  min Q/u(e1)^2 = 0.04487
+s=1.4000 mode 1: 26 functions, diagonal min 3.54e-06, smallest eigenvalues 0.0386 0.0746 0.14 0.165 0.182
+
+## check_matrix.py, check_identity.py of the paper
+rerun with the arguments in their output files: the same numbers
+
+## apply_corrections.py, test build
+all replacements applied; 14 pages, no undefined reference, no overfull box

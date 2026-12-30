@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili. python3 major.py
+s=1.333 scales down to 1e-2: sup of the quotient in the cases (I), (II), (III): [1.41, 8.68, 0.31] triples [264345, 82319, 53336]
+s=1.333 scales down to 1e-4: sup of the quotient in the cases (I), (II), (III): [1.41, 5.06, 0.3] triples [182457, 140536, 77007]
+s=1.333 scales down to 1e-6: sup of the quotient in the cases (I), (II), (III): [1.41, 1.24, 0.32] triples [154852, 160418, 84730]
+s=1.400 scales down to 1e-2: sup of the quotient in the cases (I), (II), (III): [1.49, 5.76, 0.28] triples [263870, 82716, 53414]
+s=1.400 scales down to 1e-4: sup of the quotient in the cases (I), (II), (III): [1.48, 4.67, 0.28] triples [182203, 140262, 77535]
+s=1.400 scales down to 1e-6: sup of the quotient in the cases (I), (II), (III): [1.51, 1.86, 0.27] triples [155040, 160077, 84883]

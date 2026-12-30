@@ -19,7 +19,7 @@ Curated by Paata Ivanisvili
 `g++ -O2 -march=native -frounding-math -ffp-contract=off -std=c++17 -o verify_S verify_S.cpp ; ./verify_S cert_S_1333_1400.txt all 8 0.125 0.0625 80 0 1 1`
 The arguments are: data, regions, order of the Taylor polynomials, half-widths of the first cells in log z and in the angle, exponent of the last cell (z ≤ e^{−80}), and "one layer for the whole interval of s". The compiler options are necessary, because the program changes the rounding mode. Output of a complete run: `verify_S_output.txt`. The last line must contain VERIFIED and "failures 0".
 
-**`check_matrix.py`**, part (a): checks the conditions (4.1), (4.4), (4.5) and (5.5) with exact rational arithmetic. All exponents are affine functions of s, so the end points of the interval are sufficient.
+**`check_matrix.py`**, part (a): checks the conditions (4.1), (4.4), (4.5) and (5.5) with exact rational arithmetic. All exponents are affine functions of s, so the end points of the interval are sufficient. Command for both parts: `python3 check_matrix.py cert_S_1333_1400.txt 60 1` (number of random points and seed for part (b)).
 
 **`second_program/`**: the second verification of Section 6.4, written independently from the statement and the data file. It needs no result of `verify_S.cpp`.
 `python3 gen11.py ../cert_S_1333_1400.txt terms11.txt ; g++ -O2 -march=native -frounding-math -ffp-contract=off -fopenmp -o cert11 cert11.cpp ; ./cert11 terms11.txt 110`
@@ -32,4 +32,4 @@ Output of a complete run (without the list of the boxes): `cert11_output.txt`. E
 
 **`check_matrix.py`**, part (b): computes the matrix M(p;s) with 60 digits directly from formula (5.12), without the formulas of `verify_S.cpp`, and prints the smallest eigenvalue of the scaled matrix at random points (p,s). Output: `check_matrix.out`.
 
-**`check_identity.py`**: tests the identity in Step 1 of the proof of Proposition 5.7 (the divergence of the field (5.8) is the integrand (5.6)) at eight random points in the half-space of ℝ⁴, for the functions of the data file; relative error about 10⁻⁴⁰. Output: `check_identity.out`.
+**`check_identity.py`**: tests the identity in Step 1 of the proof of Proposition 5.7 (the divergence of the field (5.8) is the integrand (5.6)) at eight random points in the half-space of ℝ⁴, for the functions of the data file; relative error about 10⁻⁴⁰. Command: `python3 check_identity.py cert_S_1333_1400.txt`. Output: `check_identity.out`.

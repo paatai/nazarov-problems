@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili. python3 kern3d.py 1
+volume check 1.0000000000
+s=1.333: 70 bumps in general position, smallest eigenvalues (normalized) [0.45292 0.46688 0.48722 0.63278], inf Q[m]/u(e_1)^2 on the span 0.1893
+s=1.400: 70 bumps in general position, smallest eigenvalues (normalized) [0.44712 0.46854 0.48146 0.62779], inf Q[m]/u(e_1)^2 on the span 0.1604

@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili. python3 ident.py
+24 random points and solutions: largest |div_a Z - form|/(sum of absolute values) = 4.54e-12
