@@ -76,7 +76,7 @@ Let $n$ and $d$ be integers with $2\le n\le d-2$ and
 There is a number $\eta>0$ that depends only on $n$ and $d$ and has the following property. If $n<s<n+\eta$, then the only $1$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$ is $\mu=0$.
 \end{theorem}
 
-For integers $2\le n\le d-2$ condition \eqref{eq:good} holds if and only if $d\le11$, or $\min(n,d-n)\le3$, or $\min(n,d-n)=4$ and $d\le15$, or $\min(n,d-n)=5$ and $d=12$ \cite[Corollary~1.3]{RSF}. (There equality is allowed in \eqref{eq:good}; it does not occur for integers. For $d\le11$ see \cite[Section~3.3]{CI}, for $\min(n,d-n)\le3$ use that $\psi$ is increasing, and in the other cases the two sides differ by more than $0.01$.) So Theorem~\ref{thm:main} applies to all integers $2\le n\le d-2$ if $d\le11$. As in the question, neither a lower bound for $\mu(B(x,r))$ nor the boundedness of the Riesz transform on $L^2(\mu)$ is assumed. The number $\eta$ is not computed. For $s=n$ the statement would be false: multiples of the Hausdorff measure $\cH^n$ on $n$-planes are reflectionless.
+For integers $2\le n\le d-2$ condition \eqref{eq:good} holds if and only if $d\le11$, or $\min(n,d-n)\le3$, or $\min(n,d-n)=4$ and $d\le15$, or $\min(n,d-n)=5$ and $d=12$ \cite[Corollary~1.3]{RSF}. (There equality is allowed in \eqref{eq:good}; it does not occur for integers. For $d\le11$ see \cite[Section~3.3]{CI}, for $\min(n,d-n)\le3$ use that $\psi$ is increasing, and in the other cases the two sides differ by more than $0.01$.) So Theorem~\ref{thm:main} applies to all integers $2\le n\le d-2$ if $d\le11$. For $n=1$ and $d\ge3$ the corresponding statement is contained in \cite[Theorem~1]{CI}. As in the question, neither a lower bound for $\mu(B(x,r))$ nor the boundedness of the Riesz transform on $L^2(\mu)$ is assumed. The number $\eta$ is not computed. For $s=n$ the statement would be false: multiples of the Hausdorff measure $\cH^n$ on $n$-planes are reflectionless.
 
 \begin{theorem}[maximum principle]\label{thm:mp}
 Let $n$, $d$ and $s$ be as in Theorem~\textup{\ref{thm:main}}. There is a constant $C$ that depends only on $d$ and $s$ such that
@@ -89,9 +89,8 @@ for every measure $\mu=\rho\,dx$ with a continuous function $\rho\ge0$ of compac
 This is Conjecture~1.1 of Eiderman and Nazarov \cite{EN18} for these $s$. Theorem~\ref{thm:mp} follows from Theorem~\ref{thm:main} by their argument; see Section~\ref{s:proofs}.
 
 \subsection{What was known}
-The question of Jaye and Nazarov has a positive answer in the following cases: for $0<s<1$ and measures whose $s$-Riesz transform is bounded on $L^2(\mu)$, by Prat and Tolsa \cite{PT15}; for $1<s<\frac43+\eta_d$ in every dimension $d\ge3$, with some $\eta_d>0$ \cite[Theorem~1]{CI}; and for $d-1<s<d$, by Jaye and Nazarov \cite[Proposition~3.3]{JN19}. If one assumes in addition that $\mu(B(x,r))\ge cr^s$ for $x\in\supp\mu$ and $r>0$, then it is positive for all non-integer $s\in(0,d)$: the truncated Riesz transforms are bounded \cite[Lemma~7.1]{JN18}, and a theorem of Vihtil\"a \cite[Theorem~5]{Vih96} excludes $\mu\ne0$. For the other non-integer $s\in(1,d-1)$ and general $1$-nice measures we found no result in the literature. The maximum principle was known for $0<s<1$ \cite[Theorem~2.3]{EN18}, for $s=1$ \cite[Theorem~F]{MP}, for $1<s<\frac43+\eta_d$ \cite[Theorem~2]{CI} and for $d-1\le s<d$ (see \cite[Section~1]{EN18}).
-% AUDIT, BLIND (Theorem Y, second paper): when both checks are done, add to this subsection:
-% "The case in which $s$ is slightly smaller than $d-1$ is treated by a different method in \cite{Y}."
+The question of Jaye and Nazarov has a positive answer in the following cases: for $0<s<1$, by Prat and Tolsa \cite{PT15} (they assume that the $s$-Riesz transform is bounded on $L^2(\mu)$; for a $1$-nice reflectionless measure this follows from \cite[Lemma~7.1]{JN18} and the $T(1)$ theorem for non-homogeneous spaces \cite{NTV}); for $1<s<\frac43+\eta_d$ in every dimension $d\ge3$, with some $\eta_d>0$ \cite[Theorem~1]{CI}; and for $d-1<s<d$, by Jaye and Nazarov \cite[Proposition~3.3]{JN19}. If one assumes in addition that $\mu(B(x,r))\ge cr^s$ for $x\in\supp\mu$ and $r>0$, then it is positive for all non-integer $s\in(0,d)$: the truncated Riesz transforms are bounded \cite[Lemma~7.1]{JN18}, and a theorem of Vihtil\"a \cite[Theorem~5]{Vih96} excludes $\mu\ne0$. For the other non-integer $s\in(1,d-1)$ and general $1$-nice measures we found no result in the literature. The maximum principle was known for $0<s<1$ \cite[Theorem~2.3]{EN18}, for $s=1$ \cite[Theorem~F]{MP}, for $1<s<\frac43+\eta_d$ \cite[Theorem~2]{CI} and for $d-1\le s<d$ (see \cite[Section~1]{EN18}; for $s>d-1$ the density is assumed to be smooth there).
+The case in which $s$ is slightly smaller than $d-1$ is treated by a different method in \cite[Theorem~1]{Y}.
 
 \subsection{Idea of the proof}
 Let $n<s<n+1$, $0<\kappa<2$ and $s'=s+\kappa$. In \cite{CI} there is a quadratic form $Q_x(\rho)$ with a centre $x\in\R^d$ such that
@@ -102,14 +101,12 @@ and $Q_x(\rho)\ge0$ for the pairs $(s,d)$ considered. In that paper $\rho$ is th
 \begin{equation}\label{eq:mainintro}
 \int Q_x(\chi\mu)\,d\mu(x)=\frac a{s'-1}\int P\,\cL\chi\,d\mu,\qquad a=1-\frac\kappa2 ,
 \end{equation}
-where $P(y)=\int|y-z|^{1-s'}\chi(z)\,d\mu(z)$ and $\cL\chi(y)=\int(\chi(y)-\chi(x))|y-x|^{-s-1}d\mu(x)$. The function $\cL\chi$ is bounded, uniformly as $s$ decreases to $n$; here the growth condition \eqref{eq:nice} is used at large distances. The multiplier of the form $Q_y$ for radial functions contains a Gamma factor with a pole near the real axis, and this gives $(aP(y))^2\le C\,a\,Q_y(\chi\mu)$. So the left side of \eqref{eq:mainintro} is at most $Ca$. By the regularity of $\mu$ at small scales, proved in \cite{CI}, everything is finite as long as $\kappa<2(n+1-s)$, that is, for every $a>s-n$. Hence the left side is at most $C(s-n)$. On the other hand it is bounded below by a positive constant: for $|x|<1$ the measure $\chi\mu$ has a fixed amount of mass at distances between $\frac14$ and $3$ from $x$ and no mass at larger distances, whereas the form vanishes only on measures that are homogeneous about~$x$. So $s-n$ cannot be small.
+where $P(y)=\int|y-z|^{1-s'}\chi(z)\,d\mu(z)$ and $\cL\chi(y)=\int(\chi(y)-\chi(x))|y-x|^{-s-1}d\mu(x)$. The function $\cL\chi$ is bounded, uniformly as $s$ decreases to $n$; here the growth condition \eqref{eq:nice} is used at large distances. The multiplier of the form $Q_y$ for radial functions contains a Gamma factor with a pole near the real axis, and this gives $(aP(y))^2\le C\,a\,Q_y(\chi\mu)$. So the left side of \eqref{eq:mainintro} is at most $Ca$. By the regularity of $\mu$ at small scales, proved in \cite{CI}, everything is finite as long as $\kappa<2(n+1-s)$, that is, for every $a>s-n$. Hence the left side is at most $C(s-n)$. On the other hand it is bounded below by a positive constant: for $|x|<1$ the measure $\chi\mu$ has a fixed amount of mass at distances between $\frac14$ and $3$ from $x$ and no mass at larger distances, whereas a small value of the form means that the measure is almost homogeneous about~$x$, also at larger distances. So $s-n$ cannot be small.
 
 The device of integrating the centre over the whole measure was used before in an unpublished text of the same project on integer exponents. A second proof of Theorem~\ref{thm:main}, which was found independently and uses other tools, is sketched in Remark~\ref{rem:second}.
 
 \subsection{What stays open}
-The question of Jaye and Nazarov is open for the non-integer $s\in[\frac43+\eta_d,d-1)$ that are not covered by Theorem~\ref{thm:main}. Among them are the $s$ that are slightly smaller than an integer; there the factor $a$ in \eqref{eq:mainintro} is not small. For $d\ge12$ they also include the $s$ that are slightly larger than an integer $n$ for which \eqref{eq:good} fails; the first such pair is $(n,d)=(6,12)$.
-% AUDIT, BLIND (Theorem Y): when both checks are done, replace the second sentence by:
-% "Among them are the $s$ that are slightly smaller than an integer $2\le n\le d-2$; there the factor $a$ in \eqref{eq:mainintro} is not small. (For $s$ slightly smaller than $d-1$ see \cite{Y}.)"
+The question of Jaye and Nazarov is open for the non-integer $s\in[\frac43+\eta_d,d-1)$ that are covered neither by Theorem~\ref{thm:main} nor by \cite[Theorem~1]{Y}, where $s$ is slightly smaller than $d-1$. Among them are the $s$ that are slightly smaller than an integer $2\le n\le d-2$; there the factor $a$ in \eqref{eq:mainintro} is not small. For $d\ge12$ they also include the $s$ that are slightly larger than an integer $n$ for which \eqref{eq:good} fails; the first such pair is $(n,d)=(6,12)$.
 
 \subsection{Conventions}
 $C$ and $c$ denote positive constants that may change from line to line. They depend only on $n$, $d$ and on fixed cut-off functions, but \emph{not} on $s$, $\kappa$ and $\mu$; this is essential for the proof. $S$ is the unit sphere of $\R^d$ and $|S|$ its surface measure.
@@ -141,7 +138,7 @@ Let $n<s\le n+\eps_0$, and let $\mu$ be a $1$-nice reflectionless measure for th
 \end{lemma}
 
 \begin{proof}
-This is \cite[Proposition~7.2]{CI}. There $s\in(1,d-1)$ is not an integer, and it is assumed that $s\le3$, or $s\ge d-3$, or $d\le11$. This assumption is used in \cite[Sections~3--7]{CI} only for the positivity of the multipliers $\beta_l$ for $0\le\kappa\le\kc$. For our $s$ this positivity is Lemma~\ref{lem:sign} below, and the proof of Lemma~\ref{lem:sign} does not use the present lemma.
+This is \cite[Proposition~7.2]{CI}. There $s\in(1,d-1)$ is not an integer, and it is assumed that $s\le3$, or $s\ge d-3$, or $d\le11$. This assumption is used in \cite[Sections~3--7]{CI} only in \cite[Lemma~3.1]{CI}, that is, for the bounds $\beta_l(\xi)\ge c_l\min\{\xi^2,|\xi|^{-d}\}$, $l\ge0$, $0<\kappa\le\kc$, where $c_l>0$ may depend on $s$ and $l$. They hold for our $s$ as well. The multipliers are positive for $0\le\kappa\le\kc$ and $\xi\ne0$ by Lemma~\ref{lem:sign} below, and large $|\xi|$ are treated as in \cite{CI}. For $\xi\to0$ and $l=0$ use the second assertion of Lemma~\ref{lem:sign}; here $a\ge s-n>0$, and the limit in its proof is uniform and continuous in $\kappa$. For $\xi\to0$ and $l\ge1$ no assumption is needed: the argument $\Theta_l$ of $k_l(\xi)$ is at least $c\,|\xi|$ as in \cite{CI}, and it stays away from $\pi$, because it tends to $0$ if $l\ge2$ and its upper limit is at most $\frac\pi2$ if $l=1$, uniformly in $\kappa$. The proof of Lemma~\ref{lem:sign} does not use the present lemma.
 \end{proof}
 
 We use Lemma~\ref{lem:F1} only as a qualitative statement; no bound that is uniform in $s$, $\kappa$ or $\mu$ is needed. Let $1\le\kappa<\kc$. By the Cauchy--Schwarz inequality and Lemma~\ref{lem:F1}, applied with an exponent in $(\kappa,\kc)$ for the first function and with $\kappa$ for the second one,
@@ -193,7 +190,7 @@ Moreover,
 \end{lemma}
 
 \begin{proof}
-\emph{Size.} Let $p=|x-y|$, $q=|x-z|$ and $r=|y-z|$. We have $K_s(y-x)\cdot K_{s'}(y-z)+K_s(z-x)\cdot K_{s'}(z-y)=K_{s'}(y-z)\cdot[K_s(y-x)-K_s(z-x)]$. If $r\le\min(p,q)$, then $p$ and $q$ are comparable, and the first brace and each of the two fractions in the second brace are $O(r^{1-s'}p^{-s-1})$. If $p\le\min(q,r)$, then $q$ and $r$ are comparable, and these three terms are $O(p^{-s}q^{-s'}+p^{1-s'}q^{-s-1})$; here we use $|r^{1-s'}-q^{1-s'}|\le Cpq^{-s'}$. The case $q\le\min(p,r)$ is symmetric. Now integrate over dyadic shells around the common end point $y$ (or $z$) of the two shorter sides, and let $t\le T$ be the lengths of these sides, up to constants. With $f(t)=t^{-\kappa/2}\theta(y,t)$ the result is at most
+\emph{Size.} Let $p=|x-y|$, $q=|x-z|$ and $r=|y-z|$. We have $K_s(y-x)\cdot K_{s'}(y-z)+K_s(z-x)\cdot K_{s'}(z-y)=K_{s'}(y-z)\cdot[K_s(y-x)-K_s(z-x)]$. If $r\le\min(p,q)$, then $p$ and $q$ are comparable, and the first brace and each of the two fractions in the second brace are $O(r^{1-s'}p^{-s-1})$. If $p\le\min(q,r)$, then $q$ and $r$ are comparable, and these three terms are $O(p^{-s}q^{-s'}+p^{1-s'}q^{-s-1})$; here we use $|r^{1-s'}-q^{1-s'}|\le Cpq^{-s'}$. The case $q\le\min(p,r)$ is symmetric. In each case the shortest side and one of the two other sides, which are comparable, have $y$ or $z$ as a common end point. Now integrate over dyadic shells around this point, say $y$, and let $t\le T$ be the lengths of these two sides, up to constants. With $f(t)=t^{-\kappa/2}\theta(y,t)$ the result is at most
 \[
 C\int_{B(0,2)}\iint_{0<t\le T}\Bigl[\Bigl(\frac tT\Bigr)^{a}+\Bigl(\frac tT\Bigr)^{\frac\kappa2}\Bigr]f(t)f(T)\,\frac{dt}t\,\frac{dT}T\,d\mu(y).
 \]
@@ -344,7 +341,7 @@ The integrals are finite by Lemma~\ref{lem:identity} and the remark after \eqref
 
 \section{Two estimates}\label{s:two}
 
-In this section $n<s\le n+\eps_0$, $1\le\kappa<\kc$, $\mu$ is a $1$-nice reflectionless measure for the $s$-Riesz transform with \eqref{eq:norm}, and $\rho=\chi\mu$. For $x$ as in Lemma~\ref{lem:square} let $h_x$ be the image of the measure $|y-x|^{-\sigma}d\rho(y)$ under the map $y\mapsto t=\log|y-x|$. It is a finite measure on $\R$, and $\hat h_x(\xi)=\int e^{-i\xi t}dh_x(t)$ is the function in \eqref{eq:square}. If $u$ is a Schwartz function on $\R$ with $\hat u(0)=\int u\,dt=0$, then by the inversion formula, the Cauchy--Schwarz inequality, \eqref{eq:square} and Lemma~\ref{lem:radial}
+In this section $n<s\le n+\eps_0$, $1\le\kappa<\kc$, $\mu$ is a $1$-nice reflectionless measure for the $s$-Riesz transform with \eqref{eq:norm}, and $\rho=\chi\mu$. For $x$ as in Lemma~\ref{lem:square} let $h_x$ be the image of the measure $|y-x|^{-\sigma}d\rho(y)$ under the map $y\mapsto t=\log|y-x|$. It is a finite measure on $\R$, and $\hat h_x(\xi)=\int e^{-i\xi t}dh_x(t)$ is the function in \eqref{eq:square}. If $u$ is a Schwartz function on $\R$ with $\hat u(0)=\int u\,dt=0$, then by the inversion formula, the Cauchy--Schwarz inequality, \eqref{eq:square} and Lemma~\ref{lem:radial}, which applies because $s+\frac\kappa2<n+1$,
 \begin{equation}\label{eq:test}
 \Bigl(\int u\,dh_x\Bigr)^2\le C\int\frac{|\hat u(\xi)|^2}{\beta_0(\xi)}\,d\xi\cdot\int\beta_0|\hat h_x|^2\,d\xi\le C\,Q_x(\rho)\int|\hat u(\xi)|^2\Bigl[\frac{a^2+\xi^2}{\xi^2}+|\xi|^d\Bigr]d\xi .
 \end{equation}
@@ -391,7 +388,7 @@ This is the argument of Eiderman and Nazarov \cite[Section~2]{EN18}; see also \c
 \begin{equation}\label{eq:E}
 \sup_{\R^d}|K_s*\mu|\le\sup_{\supp\mu}|K_s*\mu|+C\theta^*_\mu,\qquad\theta^*_\mu\le C\sup_{\R^d}|K_s*\mu| .
 \end{equation}
-Suppose that the theorem fails for this $s$. Then there are measures $\mu_j$ with continuous densities of compact support, $\sup_{\R^d}|K_s*\mu_j|=1$ and $\sup_{\supp\mu_j}|K_s*\mu_j|\le\frac1j$. By \eqref{eq:E}, $c\le\theta^*_{\mu_j}\le C$ for large $j$. The maps $\mu\mapsto r^{-s}\mu(x+r\,\cdot)$ change $K_s*\mu$ only by a change of variables, so we may assume that $\mu_j(B(0,1))\ge\frac c2$. A subsequence converges weakly to a measure $\mu'$ with $\mu'(\overline{B(0,1)})\ge\frac c2$ and $\mu'(B(x,r))\le Cr^s$. If $f$ has support in $B(0,T)$, Lipschitz constant at most $1$ and $\int f\,d\mu_j=0$, then, since $\mu_j$ has a bounded density with compact support, $|\langle R(f\mu_j),1\rangle_{\mu_j}|=|\int f\,(K_s*\mu_j)\,d\mu_j|\le\frac CjT^{s+1}$. By \cite[Lemma~2.2]{CI} (for fixed $s$ this is contained in \cite[Section~8]{JN18}) the limit $\mu'$ is reflectionless for the $s$-Riesz transform. A multiple of $\mu'$ is $1$-nice, and $\mu'\ne0$. This contradicts Theorem~\ref{thm:main}.
+Suppose that the theorem fails for this $s$. Then there are measures $\mu_j$ with continuous densities of compact support, $\sup_{\R^d}|K_s*\mu_j|=1$ and $\sup_{\supp\mu_j}|K_s*\mu_j|\le\frac1j$. By \eqref{eq:E}, $c\le\theta^*_{\mu_j}\le C$ for large $j$. The maps $\mu\mapsto r^{-s}\mu(x+r\,\cdot)$ change $K_s*\mu$ only by a change of variables, so we may assume that $\mu_j(B(0,1))\ge\frac c2$. A subsequence converges weakly to a measure $\mu'$ with $\mu'(\overline{B(0,1)})\ge\frac c2$ and $\mu'(B(x,r))\le Cr^s$. If $f$ has support in $B(0,T)$, Lipschitz constant at most $1$ and $\int f\,d\mu_j=0$, then $|f|\le T$, and since $\mu_j$ has a bounded density with compact support, $|\langle R(f\mu_j),1\rangle_{\mu_j}|=|\int f\,(K_s*\mu_j)\,d\mu_j|\le\frac CjT^{s+1}$. By \cite[Lemma~2.2]{CI} (for fixed $s$ this is contained in \cite[Section~8]{JN18}) the limit $\mu'$ is reflectionless for the $s$-Riesz transform. A multiple of $\mu'$ is $1$-nice, and $\mu'\ne0$. This contradicts Theorem~\ref{thm:main}.
 \end{proof}
 
 \section{Remarks}\label{s:remarks}
@@ -409,8 +406,6 @@ For $s=n$ and $\kc=2$, Sections~\ref{s:prelim}--\ref{s:two} remain true if Lemma
 \end{proof}
 
 For multiples of $\cH^n$ on $n$-planes the integral in \eqref{eq:reg} is infinite already for $\kappa=0$.
-% AUDIT (claim of the blind reconstruction, Sections 3 to 6, not checked by a second reader):
-% "The proof in Remark \ref{rem:second} does not use \eqref{eq:good}; so Proposition~\ref{prop:integer} holds for all integers $2\le n\le d-2$."
 
 \begin{remark}[a second proof]\label{rem:second}
 There is another proof of Theorem~\ref{thm:main}, which was found independently. Suppose that the theorem fails for a sequence $s_j\downarrow n$. For a fixed $\kappa<2$ the exponents $s_j+\frac\kappa2$ stay away from the integers. Therefore the argument of \cite{CI}, together with the qualitative Lemma~\ref{lem:F1}, bounds the integrals in Lemma~\ref{lem:F1} uniformly in $j$, and suitably normalized measures converge to a nonzero reflectionless measure for the exponent $n$ with \eqref{eq:reg}. At typical points and scales the masses at larger distances force this measure to be close to an $(n+1)$-plane, and a comparison of entropies shows that it is close to a multiple of $\cH^{n+1}$ on this plane. Such a piece cannot be in equilibrium. Indeed, the forces between its parts push it apart. A mass outside of it at the point $v$ acts on it to first order through the derivative of $K_n$, whose trace over the directions of an $(n+1)$-dimensional space $V$ is
@@ -439,10 +434,13 @@ V.~Eiderman and F.~Nazarov, \emph{On the maximum principle for the Riesz transfo
 B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556. (Section and lemma numbers refer to the arXiv version.)
 
 \bibitem{JN19}
-B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J. Eur. Math. Soc. \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J. Eur. Math. Soc. \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329. (The question is quoted from the arXiv version.)
 
 \bibitem{MP}
 Curated by Paata Ivanisvili, \emph{The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds}, companion paper, 2026 (\path{paper/riesz-max-principle/main.pdf} in the same repository).
+
+\bibitem{NTV}
+F.~Nazarov, S.~Treil and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math. \textbf{190} (2003), no.~2, 151--239.
 
 \bibitem{PT15}
 L.~Prat and X.~Tolsa, \emph{Non-existence of reflectionless measures for the $s$-Riesz transform when $0<s<1$}, Ann. Acad. Sci. Fenn. Math. \textbf{40} (2015), 957--968; arXiv:1502.01483.
@@ -452,6 +450,9 @@ Curated by Paata Ivanisvili, \emph{Riesz transforms of measures as sums of squar
 
 \bibitem{Vih96}
 M.~Vihtil\"a, \emph{The boundedness of Riesz $s$-transforms of measures in $\mathbf R^n$}, Proc. Amer. Math. Soc. \textbf{124} (1996), no.~12, 3797--3804.
+
+\bibitem{Y}
+Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of codimension slightly larger than one}, companion paper, 2026 (\path{paper/reflectionless-below-codimension-one/main.pdf} in the same repository).
 
 \end{thebibliography}
 

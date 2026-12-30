@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+all k<=7 operator largest quotient found 1.070 [ 0.868 -1.    -0.015  0.058  0.044  0.016  0.003 -0.   ]
+all k<=7 HS largest quotient found 1.037 [-1.     0.241  0.04   0.007 -0.002 -0.001 -0.     0.   ]
+odd k<=9 operator largest quotient found 1.008 [-1.     0.024 -0.008  0.002 -0.001]
+odd k<=9 HS largest quotient found 0.923 [-1.     0.035 -0.009  0.002 -0.001]

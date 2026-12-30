@@ -1,0 +1,50 @@
+Curated by Paata Ivanisvili
+Output of the three programs, new run of 30 December 2026, 02:18 PT
+== check_pairs.py
+mismatches with the printed list: 0
+smallest |difference| for d > 11, min(n,d-n) > 3: 0.01232 at (4, 16)
+== check_mellin.py
+d=4 s=2.10 kappa=1.5 l=0  numeric/formula: 0.70640/0.70640  1.06056/1.06056  0.81281/0.81281
+d=4 s=2.10 kappa=1.5 l=1  numeric/formula: 0.10560/0.10560  0.47283/0.47283  0.56061/0.56061
+d=4 s=2.10 kappa=1.5 l=2  numeric/formula: 0.01577/0.01577  0.13269/0.13269  0.31797/0.31797
+d=4 s=2.10 kappa=1.5 l=3  numeric/formula: 0.00499/0.00499  0.04873/0.04873  0.17193/0.17193
+d=4 s=2.02 kappa=1.9 l=0  numeric/formula: 1.04421/1.04421  1.03763/1.03763  0.84049/0.84049
+d=4 s=2.02 kappa=1.9 l=1  numeric/formula: 0.06972/0.06972  0.39556/0.39556  0.57933/0.57933
+d=4 s=2.02 kappa=1.9 l=2  numeric/formula: 0.01396/0.01396  0.12373/0.12373  0.33822/0.33822
+d=4 s=2.02 kappa=1.9 l=3  numeric/formula: 0.00508/0.00508  0.05056/0.05056  0.19206/0.19206
+d=5 s=3.10 kappa=1.6 l=0  numeric/formula: 0.78536/0.78536  1.09109/1.09109  0.99660/0.99660
+d=5 s=3.10 kappa=1.6 l=1  numeric/formula: 0.10300/0.10300  0.50572/0.50572  0.69715/0.69715
+d=5 s=3.10 kappa=1.6 l=2  numeric/formula: 0.01800/0.01800  0.15569/0.15569  0.40924/0.40924
+d=5 s=3.10 kappa=1.6 l=3  numeric/formula: 0.00625/0.00625  0.06178/0.06178  0.23050/0.23050
+d=5 s=2.10 kappa=1.2 l=0  numeric/formula: 0.62432/0.62432  1.27719/1.27719  0.77700/0.77700
+d=5 s=2.10 kappa=1.2 l=1  numeric/formula: 0.16007/0.16007  0.53968/0.53968  0.46505/0.46505
+d=5 s=2.10 kappa=1.2 l=2  numeric/formula: 0.01470/0.01470  0.11526/0.11526  0.22225/0.22225
+d=5 s=2.10 kappa=1.2 l=3  numeric/formula: 0.00344/0.00344  0.03255/0.03255  0.10016/0.10016
+d=6 s=2.00 kappa=1.0 l=0  numeric/formula: 0.59012/0.59012  1.41923/1.41923  0.72802/0.72802
+d=6 s=2.00 kappa=1.0 l=1  numeric/formula: 0.20710/0.20710  0.55234/0.55234  0.37777/0.37777
+d=6 s=2.00 kappa=1.0 l=2  numeric/formula: 0.01272/0.01272  0.09426/0.09426  0.15383/0.15383
+d=6 s=2.00 kappa=1.0 l=3  numeric/formula: 0.00231/0.00231  0.02127/0.02127  0.05877/0.05877
+largest difference: 2.9e-09
+== check_signs.py
+(3, 12) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.10591
+(4, 12) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.05450
+(5, 12) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.00287
+(7, 12) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.01154
+(8, 12) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.07525
+(3, 13) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.11245
+(4, 13) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.02579
+(9, 13) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.04881
+(3, 14) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.11829
+(4, 14) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.00239
+(10, 14) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.02717
+(3, 15) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.11082
+(4, 15) eps0 = 0.0673, min sin(Theta_l)/min(xi,1/xi) = 0.00175
+(11, 15) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.00913
+(3, 16) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.09869
+(3, 17) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.08822
+(3, 18) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.07908
+(3, 19) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.07105
+(3, 20) eps0 = 0.2500, min sin(Theta_l)/min(xi,1/xi) = 0.06392
+19 pairs, all values positive
+control, (1.3) fails: (6, 12) minimum = -0.00808
+control, (1.3) fails: (4, 16) minimum = -0.00616

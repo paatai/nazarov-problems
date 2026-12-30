@@ -2,41 +2,48 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/reflectionless-near-integers
 
-Status: DRAFT, paper audit pending
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-"Reflectionless measures for Riesz transforms of dimension slightly larger than an integer". Version 1, 30 December 2026, 01:30 PT. 9 pages, 8 references, `amsart`. Problems N052, part (a), and N047; both stay partial.
+"Reflectionless measures for Riesz transforms of dimension slightly larger than an integer". **Version 1.1**, built 30 December 2026, 02:18 PT (audited draft: version 1, 30 December 2026, 01:30 PT). This file: 30 December 2026, 02:19 PT. Problems N052, part (a), and N047; both stay partial.
 
 | | |
 |---|---|
-| `main.tex` | md5 `05dc71a7cd158b2548123c4ee0499682` |
-| `main.pdf` | md5 `53940d6262a5cb1b66ad9fa09aa8c0cc` (changes with every build) |
+| Pages | 9, 10 references (draft: 8), `amsart` |
+| `main.tex` | md5 `8661d1da0a9efa13d38a8af491eec90d` (draft: `05dc71a7cd158b2548123c4ee0499682`) |
+| `main.pdf` | md5 `272594a7aa9e0244c476a1605e04f8a1` (changes with every build) |
+| `AUDIT_paper_1.md` | md5 `24fc51e0e5154544d7d0470bc5dbc52e`; ACCEPT WITH FIXES (1 minor, 3 cosmetic); programs in `code_audit1/` |
+| `AUDIT_paper_2.md` | md5 `2a72dbd2959895c49c42782fa6d45465`; ACCEPT WITH FIXES (3 minor, 2 cosmetic, one of the minor ones for the sheet N052); it left no program |
 | Source | `targets/riesz-random-zoom/constructor_Z.md`, md5 eafe6004d736f798e43418f630e24bd4 |
 | Checks of the source | `targets/riesz-random-zoom/AUDIT.md`: hostile audit VALID, blind reconstruction PROVED (level 1) |
 | Build | three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no overfull boxes |
 
+## Fixes (all details in `REVISIONS.md`)
+
+| Fix | Where | Report |
+|---|---|---|
+| reason why [1, Proposition 7.2] holds for the pairs outside its hypothesis | proof of Lemma 2.1 | 1, issue 1; 2, item 1 |
+| credit for 0 < s < 1, new reference [6] | Section 1.3 | 2, items 2a, 2b |
+| version of the quotation | reference [4] | 2, item 3 |
+| choice of the common end point | proof of Lemma 3.1 | 1, issue 2 |
+| wording on homogeneous measures | Section 1.4 | 1, issue 3 |
+| working comments in the source | Sections 1.3, 1.5 (carried out), Section 8 (deleted) | 1, issue 4; 2, items 4a to 4c |
+| item 5 of report 2 (sheet N052) | done by the integrator of `n052Z`, version 2 of the sheet | 2, items 5a, 5b |
+| four optional remarks | Sections 1.2, 1.3, 6, 7 | see `REVISIONS.md` |
+
+**Different from report 2:** the comments in Sections 1.3 and 1.5 are carried out, not deleted, because their condition holds now: the result for s slightly smaller than d-1 (Theorem Y) has passed its hostile audit and its blind reconstruction. It is quoted from `paper/reflectionless-below-codimension-one`, Theorem 1. **That paper is still a draft (paper audit pending).** No proof here uses it. If its audit changes Theorem 1, Sections 1.3 and 1.5 of this paper have to be changed.
+
+*Correction to report 1:* in its table the equation numbers (3.2) to (3.4) in the row of Lemma 3.1 should read (3.1) to (3.3).
+
+After the fixes all changed places were read again in the PDF, with the pages before and after them.
+
 ## What is new (as far as we can tell)
 
-1. Theorem 1: for integers 2 <= n <= d-2 with the inequality (1.3) (all of them if d <= 11) there is no nonzero reflectionless measure with growth s for n < s < n+eta. Before: 0 < s < 1 (with an L2 bound), 1 < s < 4/3+eta_d, d-1 < s < d.
+1. Theorem 1: for integers 2 <= n <= d-2 with the inequality (1.3) (all of them if d <= 11) there is no nonzero reflectionless measure with growth s for n < s < n+eta. Before: 0 < s < 1, 1 < s < 4/3+eta_d, d-1 < s < d.
 2. Theorem 2: the maximum principle of Eiderman and Nazarov for these s (by their argument).
 3. Proposition 8.1: for the integer exponent n itself, a reflectionless measure that is regular at small scales in the sense of (8.1) is zero.
 
-## Differences from the audited text
+## Older records
 
-- The lower bound of the quadratic form is the pointwise bound of the hostile audit, Section 3(e) (Lemma 6.2 here). It replaces Lemmas 6 and 7 of the source, a compactness argument. The integrator checked it.
-- Lemma 5.1 has a short proof (from the blind reconstruction, Section 7) next to the reference.
-- Lemma 5.4 is stated for the radial term only; more is not needed.
-- Remark R3 of the source (what one gets for all s) is left out.
-- Proposition 8.1 is the cross-check of the hostile audit, Section 3(f); the blind reconstruction proves it in another way (its Sections 4 to 6).
-
-## Points that a paper auditor should attack
-
-1. Lemma 3.1: absolute integrability for 1 <= kappa < kappa_c, and the separate integration of the two braces.
-2. Lemma 4.1: the constant must not depend on s-n (growth at large distances, normalization (4.1)).
-3. Lemma 5.3 near (s,kappa) = (n,2), where a and xi are small at the same time.
-4. Lemma 2.1: [1, Proposition 7.2] for the pairs with (1.3) that are outside the hypothesis (1.4) of [1].
-5. The order of the choices in Section 7: kappa depends on s; no constant does.
-6. Comparison with the literature in Section 1.3.
-
-## Marks in the source file
-
-Three comments "% AUDIT, BLIND (Theorem Y)" or "% AUDIT" in `main.tex` contain sentences that are not printed. They wait for the checks of Theorem Y (second paper) and of one claim of the blind reconstruction.
+- *Differences of the paper from the audited source.* The lower bound of the quadratic form is the pointwise bound of the hostile audit, Section 3(e) (Lemma 6.2 here); it replaces Lemmas 6 and 7 of the source. Lemma 5.1 has a short proof (blind reconstruction, Section 7). Lemma 5.4 is stated for the radial term only. Remark R3 of the source is left out. Proposition 8.1 is the cross-check of the hostile audit, Section 3(f).
+- *Points that were named for the auditors* (Lemmas 2.1, 3.1, 4.1, 5.3, order of the choices in Section 7, literature): both auditors attacked all of them.
+- *Not checked by the auditors:* the complete proof behind the sketch in Remark 8.2 (it is the blind reconstruction of the target).

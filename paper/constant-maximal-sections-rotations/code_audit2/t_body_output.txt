@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+eps=0.80: gap/eps^2 0.015594, V/2/eps^2 0.014594, rel. error/eps 0.086  gap/eps^2 0.015467, V/2/eps^2 0.017878, rel. error/eps -0.169  gap/eps^2 0.025949, V/2/eps^2 0.027927, rel. error/eps -0.089
+eps=0.40: gap/eps^2 0.010341, V/2/eps^2 0.010182, rel. error/eps 0.039  gap/eps^2 0.013706, V/2/eps^2 0.014214, rel. error/eps -0.089  gap/eps^2 0.014771, V/2/eps^2 0.015270, rel. error/eps -0.082
+eps=0.20: gap/eps^2 0.009112, V/2/eps^2 0.009078, rel. error/eps 0.019  gap/eps^2 0.013178, V/2/eps^2 0.013298, rel. error/eps -0.045  gap/eps^2 0.011980, V/2/eps^2 0.012106, rel. error/eps -0.052
+eps=0.10: gap/eps^2 0.008811, V/2/eps^2 0.008803, rel. error/eps 0.009  gap/eps^2 0.013039, V/2/eps^2 0.013069, rel. error/eps -0.023  gap/eps^2 0.011283, V/2/eps^2 0.011315, rel. error/eps -0.028

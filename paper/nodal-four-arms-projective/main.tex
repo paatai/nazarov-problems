@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass{amsart}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
@@ -37,8 +38,6 @@
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\nm}[1]{\|#1\|}
-\DeclareMathOperator{\Var}{Var}
-\DeclareMathOperator{\sgn}{sgn}
 \DeclareMathOperator{\diam}{diam}
 \DeclareMathOperator{\im}{Im}
 \DeclareMathOperator{\re}{Re}
@@ -52,7 +51,7 @@
 \keywords{Random spherical harmonics, random plane wave, nodal components, four-arm event, projective plane, percolation, Kac--Rice formula}
 
 \begin{abstract}
-Let $f_n$ be the random Gaussian spherical harmonic of degree $n$ on the two-dimensional sphere, and let $N_R(f_n)$ be the number of components of its zero set of diameter at least $R/n$. Nazarov and Sodin asked for the mean of this number. We prove power bounds from both sides at all scales: $c\,n^2R^{-C}\le\E N_R(f_n)\le C\,n^2R^{-1-c}$ for $1\le R\le cn$, with absolute constants $c,C>0$, and the analogue for the random plane wave. The percolation heuristics predicts $n^2R^{-2+o(1)}$. The lower bound needs no hypothesis; it gives a number of components that tends to infinity if $R$ is at most a small power of $n$. The proof has two parts. The first part concerns saddles of $f_n$ with the value $0$. Such a saddle has four arms to the distance $r$ if no two of its four sectors are joined within the distance $r/n$. For even $n$ this has probability at least $2/((n-1)(n+2))$ for every $r$. The reason is topological: on the projective plane exactly one of the sets $\{f_n>0\}$ and $\{f_n<0\}$ contains a non-contractible loop. A comparison of the fields gives a lower bound $cr^{-C}$ for the random plane wave and for all $f_n$. The second part shows that many saddles with four arms and very small values produce many large components: the signs of at most eight critical values are changed, so that one large nodal domain is cut off, and this is counted with Euler's formula. No crossing estimate is used.
+Let $f_n$ be the random Gaussian spherical harmonic of degree $n$ on the two-dimensional sphere, and let $N_R(f_n)$ be the number of components of its zero set of diameter at least $R/n$. Nazarov and Sodin asked for the mean of this number. We prove power bounds from both sides at all scales: $c\,n^2R^{-C}\le\E N_R(f_n)\le C\,n^2R^{-1-c}$ for $1\le R\le cn$, with absolute constants $c,C>0$, and the analogue for the random plane wave. The percolation heuristics predicts $n^2R^{-2+o(1)}$. The lower bound needs no hypothesis; it gives a number of components that tends to infinity if $R$ is at most a small power of $n$. The proof has two parts. The first part concerns saddles of $f_n$ with the value $0$. Such a saddle has four arms to the distance $r$ if no two of its four sectors are joined within the distance $r/n$. For even $n\ge4$ this has probability at least $2/((n-1)(n+2))$ for every $r$. The reason is topological: on the projective plane exactly one of the sets $\{f_n>0\}$ and $\{f_n<0\}$ contains a non-contractible loop. A comparison of the fields gives a lower bound $cr^{-C}$ for the random plane wave and for all $f_n$. The second part shows that many saddles with four arms and very small values produce many large components: the signs of at most eight critical values are changed, so that one large nodal domain is cut off, and this is counted with Euler's formula. No crossing estimate is used.
 \end{abstract}
 
 \maketitle
@@ -60,7 +59,7 @@ Let $f_n$ be the random Gaussian spherical harmonic of degree $n$ on the two-dim
 \section{Introduction}
 
 \subsection{Large nodal components}\label{ss:question}
-Let $f_n$ be the random spherical harmonic of degree $n$, that is, the centred Gaussian function on the unit sphere of $\R^3$ with covariance $\E f_n(\xi)f_n(\xi')=P_n(\cos\angle(\xi,\xi'))$, $P_n$ the Legendre polynomial. Almost surely its zero set consists of finitely many smooth closed curves, the \emph{nodal components}. By Nazarov and Sodin \cite{NS09} their number is close to $cn^2$ with some $c>0$, and most of them have a diameter of the order $1/n$. In \cite[Question~6.2]{NS10} they asked for the mean number of components that are much larger, for instance of those whose diameter is comparable to $n^{-\alpha}$, $0<\alpha<1$. The percolation heuristics of Bogomolny and Schmit \cite{BS07} suggests the order $n^{2\alpha+o(1)}$.
+Let $f_n$ be the random spherical harmonic of degree $n$, that is, the centred Gaussian function on the unit sphere of $\R^3$ with covariance $\E f_n(\xi)f_n(\xi')=P_n(\cos\angle(\xi,\xi'))$, $P_n$ the Legendre polynomial. Almost surely its zero set consists of finitely many smooth closed curves, the \emph{nodal components}. By Nazarov and Sodin \cite{NS09} their number is close to $cn^2$ with some $c>0$, and most of them have a diameter of the order $1/n$. In \cite[Question~6.2]{NS10} they asked: ``Estimate the mean number of large components of the nodal set whose diameter is much bigger than $1/n$. For instance, of those whose diameter is comparable to $n^{-\alpha}$ with $0<\alpha<1$.'' The percolation heuristics of Bogomolny and Schmit \cite{BS07} suggests the order $n^{2\alpha+o(1)}$.
 
 Let $N_R(f_n)$ be the number of nodal components of $f_n$ of diameter at least $R/n$. The length of the nodal set is at most $Cn$, so $N_R(f_n)\le Cn^2/R$. The \emph{random plane wave} $F$ is the centred stationary Gaussian field on $\R^2$ with covariance $J_0(|x-y|)$. It is the local limit of $f_n$ at the scale $1/n$. Let $N_R(T;F)$ be the number of components of $\{F=0\}$ of diameter at least $R$ that are contained in the disc $\{|x|<T\}$.
 
@@ -71,19 +70,20 @@ There are absolute constants $c>0$ and $C<\infty$ with the following properties.
 \[
 c\,n^2R^{-C}\le\E N_R(f_n)\le C\,n^2R^{-1-c}.
 \]
-\item[(b)] For all $R\ge1$ and all $T\ge T_0(R)$
+\item[(b)] For all $R\ge1$ and all $T\ge CR^C$
 \[
 c\,T^2R^{-C}\le\E N_R(T;F)\le C\,T^2R^{-1-c}.
 \]
 \end{itemize}
 \end{theorem}
 
-The constants are not explicit; $C$ is large and $c$ in the exponent of the upper bound is small. The upper bound rests on an estimate for the number of long nodal arcs from \cite{NDB}. For $1\le R\le cn$ the only lower bounds without a hypothesis that we knew before are exponentially small in $R$, or say that there is at least one component of diameter $R/n$ with probability at least $\frac12$ \cite{LNC}. For $R=n^{1-\alpha}$ the theorem gives the following statement on the question of Nazarov and Sodin.
+The constants are not explicit; $C$ is large and $c$ in the exponent of the upper bound is small. The upper bound rests on an estimate for the number of long nodal arcs from \cite{NDB}. For $1\le R\le cn$ the only lower bounds without a hypothesis that we knew before are exponentially small in $R$, or say that there is at least one component of diameter at least $R/n$ with probability at least $\frac12$ \cite{LNC}. For $R=n^{1-\alpha}$ the theorem gives the following statement on the question of Nazarov and Sodin.
 
 \begin{corollary}\label{cor:windows}
 \begin{itemize}
 \item[(a)] There is an absolute constant $C_*$ such that for $R\ge2$ and $R^{C_*}\le n$ the mean number of nodal components of $f_n$ with a diameter between $R/n$ and $R^{C_*}/n$ is at least $n^2R^{-C_*}$, if $n$ is large.
 \item[(b)] Let $0<\alpha<1$. For large $n$ the mean number of nodal components of $f_n$ of diameter at least $n^{-\alpha}$ is at least $c\,n^{2-C(1-\alpha)}$ and at most $C\,n^{1+\alpha-c(1-\alpha)}$.
+\item[(c)] With the same $C_*$, for all $R\ge2$ and all sufficiently large $T$ (depending on $R$), the mean number of components of $\{F=0\}$ in the disc $\{|x|<T\}$ with a diameter between $R$ and $R^{C_*}$ is at least $T^2R^{-C_*}$.
 \end{itemize}
 \end{corollary}
 
@@ -116,10 +116,10 @@ There are absolute constants $c>0$, $C<\infty$ and $R_0$ such that
 \end{itemize}
 \end{theorem}
 
-The exponents have no significance. Theorem~\ref{thm:arms2comp} does not need an upper bound for $\pi_4^{(n)}$. Such bounds, $\pi_4^F(r)\le Cr^{-a}$ and $\pi_4^{(n)}(r)\le Cr^{-a}$ with some $a>0$, are proved in \cite{NFA}; they are not used in this paper.
+The exponents have no significance. Theorem~\ref{thm:arms2comp} does not need an upper bound for $\pi_4^{(n)}$. Such bounds, $\pi_4^F(r)\le Cr^{-a}$ for $r\ge1$ and $\pi_4^{(n)}(r)\le Cr^{-a}$ for $1\le r\le cn$, with some $a,c>0$, are proved in \cite[Theorem~1.1]{NFA}; they are not used in this paper.
 
 \subsection{Earlier work}\label{ss:earlier}
-\emph{Large components.} The upper bound $Cn^2/R$ from the length is in \cite{NS10}. In \cite{LNC} we proved lower bounds of the expected order $n^2R^{-2+o(1)}$ under hypotheses on crossings of annuli. These hypotheses are not known for $f_n$. For positively correlated planar fields crossing estimates of the type of Russo, Seymour and Welsh are available; the covariance of $F$ oscillates and decays like $|x-y|^{-1/2}$, and no such estimate is known for $F$ or $f_n$ at the level $0$. If $n$ is odd, exactly one nodal component is invariant under $x\mapsto-x$, and it has the diameter $\pi$; if $n$ is even, there is none \cite[Section~1]{EJN07}.
+\emph{Large components.} The upper bound $Cn^2/R$ from the length is in \cite{NS10}. In \cite{LNC} we proved lower bounds of the expected order $n^2R^{-2+o(1)}$ under hypotheses on crossings of annuli. These hypotheses are not known for $f_n$. For positively correlated planar fields with the symmetries of the square crossing estimates of the type of Russo, Seymour and Welsh are available \cite{KST23}; the covariance of $F$ oscillates and decays like $|x-y|^{-1/2}$, and no such estimate is known for $F$ or $f_n$ at the level $0$. If $n$ is odd, exactly one nodal component is invariant under $x\mapsto-x$, and it has the diameter $\pi$; if $n$ is even, there is none \cite[Section~1]{EJN07}.
 
 \emph{Four arms.} For critical percolation on the triangular lattice the probability of four arms to the distance $r$ is $r^{-5/4+o(1)}$ \cite{SW01}. In many planar models a lower bound by a power of $r$ follows from crossing estimates. That $\pi_4^F(r)\to0$ was proved by B.~Chen \cite{Che26}. Four-arm saddles appear in the study of component counts in \cite{BMM20,BMM22}. M.~H.~Freedman \cite{Fre97} observed that for percolation on the projective plane exactly one of the two colours contains an essential cycle, so that each colour does so with probability $\frac12$. This is the topological part of the proof of Theorem~\ref{thm:even}. To move along a path from a Gaussian field to an independent copy, and to count the points at which a topological event changes, is a known method; see for example the covariance formula of Beliaev, Muirhead and Rivera \cite{BMR20}.
 
@@ -261,7 +261,7 @@ Let $g$ be a $C^2$ function on $\cP$ without critical zeros. The components of $
 \end{equation}
 For percolation this is Freedman's observation \cite{Fre97}.
 
-\subsection{A path from $f$ to $-f$}\label{ss:path}
+\subsection{A path from \texorpdfstring{$f$}{f} to \texorpdfstring{$-f$}{-f}}\label{ss:path}
 Let $f'$ be an independent copy of $f$ and
 \[
 f_t=\cos t\,f+\sin t\,f',\qquad 0\le t\le\pi,\qquad\text{so that } f_\pi=-f_0 .
@@ -335,7 +335,7 @@ Let $0<c_1\le\frac1{100}$, $R=n^{c_1}$, $\ph=n^{-2+7c_1}$ and $\eta=\fo-\Fo$, wh
 \end{lemma}
 
 \begin{proof}
-Let $u_k(x)=Q_k(r)e^{ik\om}$, $v_k(x)=J_k(r)e^{ik\om}$ and $m_k=\frac{((n-k)!(n+k)!)^{1/2}}{n!}$. For $x\in\R^2$ let $z=x_1\cos\alpha+x_2\sin\alpha=r\cos(\alpha-\om)$. Laplace's integral for $P_n^k$ and Bessel's integral, \cite[(14.12.7) and (10.9.2)]{DLMF}, give, up to the convention for the sign,
+Let $u_k(x)=Q_k(r)e^{ik\om}$, $v_k(x)=J_k(r)e^{ik\om}$ and $m_k=\frac{((n-k)!(n+k)!)^{1/2}}{n!}$. For $x\in\R^2$ let $z=x_1\cos\alpha+x_2\sin\alpha=r\cos(\alpha-\om)$. Laplace's integral for $P_n^k$ and Bessel's integral, \cite[(14.12.7) and (10.9.2)]{DLMF}, give, up to the convention for the sign (the first formula is stated there for arguments larger than $1$; both sides are polynomials in the argument $t$ and in $(t^2-1)^{1/2}$, so it holds for $t=\cos\frac rN$, too),
 \begin{equation}\label{eq:laplace}
 \begin{aligned}
 u_k(x)&=m_ki^{-k}\,\frac1{2\pi}\int_0^{2\pi}\Bigl(\cos\tfrac rN+i\,\frac{\sin(r/N)}r\,z\Bigr)^ne^{ik\alpha}\,d\alpha\quad(k\le n),\\
@@ -528,7 +528,7 @@ There are absolute constants $c>0$, $C<\infty$, $s_0\in(0,1)$ and $R_0$ such tha
 \end{proposition}
 
 \begin{proof}[Proof of Theorem~\ref{thm:arms2comp}]
-Let $p=\pi_4^{(n)}(4R)$. If $n$ is bounded, there is nothing to prove, because the constant $C$ in the theorem may be large.
+Let $p=\pi_4^{(n)}(4R)$. In (a) we may assume that $p>0$. If $n$ is bounded, there is nothing to prove, because the constant $C$ in the theorem may be large.
 
 (a) Let $s=c_5\min\{p^{10},R^{-5/2}\}$ with a small absolute constant $c_5\le s_0$. Then $Cs^{1/10}\le\frac12p$ and $R\le\frac1{100}s^{-2/5}$. Since $\min\{x,y\}\ge xy$ for $x,y\in[0,1]$, we have $sp\ge c_5R^{-5/2}p^{11}$. If $n\ge100s^{-2/5}$, the proposition gives $\E N_R\ge\frac c2n^2sp-C$, which is (a). If $n<100s^{-2/5}$, then
 \[
@@ -687,7 +687,7 @@ Almost surely $f$ has no critical zero. Then $Z$ is the set of the critical zero
 \begin{equation}\label{eq:incident}
 \text{if $w$ meets $B(y,\tfrac12t^{0.09})$, then $w$ is incident to $y$.}
 \end{equation}
-By Lemma~\ref{lem:stable} for $f_y$ and $f-f(y)\chi_y$ we have $\rho_g(y)\ge\rho_0-t^{0.2}$, and by Lemma~\ref{lem:arms} every face that is incident to a contact has a diameter of at least $\rho_0-1$.
+By Lemma~\ref{lem:stable} for $f_y$ and $f-f(y)\chi_y$ we have $\rho_g(y)\ge\rho_0-t^{0.2}$, because $g=f-f(y)\chi_y$ in $B(y,r_*-1)$. (The lemma is not applied to $g$ itself: near the boundary of $B(y,r_*)$ there may be points of the discs about other contacts, where $\nabla(g-f)$ can be of the order $s\,t^{-0.1}$.) By Lemma~\ref{lem:arms} every face that is incident to a contact has a diameter of at least $\rho_0-1$.
 
 We call a face $w$ of $g$ \emph{good} if its degree is between $1$ and $8$, if it is not incident to two antipodal contacts, and if $d(w,\cA)>2$.
 
@@ -742,7 +742,7 @@ The points $y\in\pm Y$ are critical points of $f_u$ with $|f_u(y)|\le s$, and $g
 
 \emph{Step 2. The gradient on the nodal set.} Let $d(x,w)\le1$, $x\notin B(y,t^{0.1})$ for all $y\in\pm Y$, and $g_u(x)=0$ for some $u\in[0,1]$. We claim that $|\nabla g_u(x)|\ge\frac12t^{0.7}$. Here $g_u(x)=f_u(x)$, so $|f(x)|\le|h(x)|$. By \eqref{eq:h} it is enough to show that $|\nabla f(x)|>t^{0.7}$, that is, $x\notin\cN$. If $x\in U$, this follows from \eqref{eq:nearnormal} for the normal points of $\pm Y$. Let $x\notin U$ and suppose that $x\in\cN$. As $d(w,\cA)>2$, $x$ is normal. Let $y$ be the critical point of $f$ near $x$ from \eqref{eq:nearnormal}. Then $|f(y)|\le C_6s^{1.2}+t^{1.2}<s^{1.12}$. So $y$ has the property (A1), and $y\in\cA$. But $d(y,w)\le1+t^{0.6}<2$, a contradiction.
 
-\emph{Step 3. The face moves by an isotopy.} By Step~2 and \eqref{eq:standard} the only critical zeros of $g_u$ in $\{x:d(x,w)\le1\}$ are points of $\pm Y$, and they do not depend on $u$. So the nodal set of $g_u$ moves there by an isotopy with the speed $|\partial_ug_u|/|\nabla g_u|$. Outside the discs $B(y,t^{0.1})$, $y\in\pm Y$, the speed is at most $C_6s/(\frac12t^{0.7})\le t^{0.29}$. In these discs $|\nabla g_u(x)|\ge ct^{0.07}|x-y|$. For $|x-y|\le\frac12t^{0.1}$ we have $|\partial_ug_u(x)|=|h(x)-h(y)|\le Cs|x-y|^2$, because $\nabla h(y)=0$; so the speed is at most $Cst^{-0.07}|x-y|$, and $y$ is fixed. For $|x-y|\ge\frac12t^{0.1}$ the speed is at most $Cst^{-0.17}$. Hence for $0\le u\le1$ the face $w$ is moved to a face $w_u$ of $g_u$ of the same sign, all points are moved by at most $t^{0.29}$, and $w_u$ has the same sectors at the points of $Y$ as $w$. In particular $w_1$ does not meet the discs $B(y,\frac14t^{0.09})$ for the contacts $y\notin Y$ of $f$.
+\emph{Step 3. The face moves by an isotopy.} By Step~2 and \eqref{eq:standard} the only critical zeros of $g_u$ in $\{x:d(x,w)\le1\}$ are points of $\pm Y$, and they do not depend on $u$. So the nodal set of $g_u$ moves there by an isotopy with the speed $|\partial_ug_u|/|\nabla g_u|$; in particular no component of it appears or disappears there. Outside the discs $B(y,t^{0.1})$, $y\in\pm Y$, the speed is at most $C_6s/(\frac12t^{0.7})\le t^{0.29}$. In these discs $|\nabla g_u(x)|\ge ct^{0.07}|x-y|$. For $|x-y|\le\frac12t^{0.1}$ we have $|\partial_ug_u(x)|=|h(x)-h(y)|\le Cs|x-y|^2$, because $\nabla h(y)=0$; so the speed is at most $Cst^{-0.07}|x-y|$, and $y$ is fixed. For $|x-y|\ge\frac12t^{0.1}$ the speed is at most $Cst^{-0.17}$. Hence for $0\le u\le1$ the face $w$ is moved to a face $w_u$ of $g_u$ of the same sign, all points are moved by at most $t^{0.29}$, and $w_u$ has the same sectors at the points of $Y$ as $w$. In particular $w_1$ does not meet the discs $B(y,\frac14t^{0.09})$ for the contacts $y\notin Y$ of $f$.
 
 \emph{Step 4. The face is cut off.} We have $f'=f_1=g_1+\sum_{y\in\pm Y}f'(y)\chi_y$. On $w_1$ the functions $f'$ and $g_1$ differ only in the discs $B(y_i,t^{0.1})$, and there $f'\le g_1$, because $f'(y_i)=v_i'<0$. In the disc $B(y_i,t^{0.09})$ the set $\{f'>0\}$ has two components, one in each of the two positive sectors of $g_1$ at $y_i$; each of them is the sector without a neighbourhood of its tip, and it comes within the distance $Cs^{1/2}t^{-0.04}\le t^{0.4}$ of $y_i$. So $w':=w_1\cap\{f'>0\}$ is connected, and it is a face of $f'$. By Lemma~\ref{lem:arms} the branches at $y_1$ that bound a sector of $w$ leave the disc $B(y_1,\rho_0-1)$. So $w$, $w_1$ and $w'$ contain points close to $y_1$ and points at a distance of at least $\rho_0-1-t^{0.2}$ from $y_1$, and $\diam w'\ge\rho_0-2$.
 
@@ -810,7 +810,7 @@ We have $\E N_R\le Cn^2$, since every nodal domain contains a critical point. So
 
 \emph{Step 2. The length.} An $r$-arc has a length of at least $r$. So $M_r^f(o)\le\frac1rL$, where $L$ is the length of $\{f=0\}\cap B(o,2r)$. We claim that $\E L^2\le Cr^4$. By Crofton's formula $L$ is a mean, over the great circles of $X$ that meet $B(o,2r)$, of the number of zeros of $f$ on their part in $B(o,2r)$, times $Cr$. On a great circle with arc length $\tau$ we have $f=\sum_{|k|\le n}A_ke^{ik\tau/N}$ with uncorrelated $A_k$ and $\sum_k\E|A_k|^2=1$; so $\E|f(\tau+i\eta)|^2\le e^{2|\eta|}$. By Jensen's formula, as in the proof of \eqref{eq:zeros}, the number of zeros on a piece of length $1$ has a bounded second moment. This proves the claim. Hence $\E M_r^f(o)^2\le Cr^2$.
 
-\emph{Step 3. Comparison with the plane wave.} The proof of Lemma~\ref{lem:coupling}(i) also applies to $f-F$ in place of $\fo-\Fo$ and to $\gamma$ in place of $\mu$, because \eqref{eq:uv} holds for all $k\ge0$. We use it with $c_1=\frac1{100}$. Let $\Omega$ be the event that $\nm{f-F}_{C^4(D_{4r})}\le n^{-1.9}$ and that no $z\in D_{4r}$ satisfies $|F(z)|\le n^{-1/2}$, $|\nabla F(z)|\le n^{-1/2}$. Take a net of mesh $n^{-1/2}/\log n$; as $(F(z),\nabla F(z))$ has a bounded density, $\P(\Omega^c)\le Cr^2n\log^2n\cdot n^{-3/2}+n^{-9}\le n^{-1/4}$. On $\Omega$ the functions $F+u(f-F)$, $0\le u\le1$, have a gradient of at least $\frac12n^{-1/2}$ at their zeros in $D_{4r}$. So $\{f=0\}\cap D_{3r}$ is moved into $\{F=0\}$ by an isotopy that moves points by at most $n^{-1}$. The $r$-arcs that are counted by $M_r^f(o)$ become non-overlapping arcs of $\{F=0\}$ that start in $D_{r+1}$ and whose end points have a distance of at least $r-1$. Each of them contains an $(r-1)$-arc of $\{F=0\}$ with the same start. Cover $D_{r+1}$ by $C$ discs of radius $r-1$. By (Q8) and stationarity $\E M_r^f(o)\one_\Omega\le Cr^{1-c_Q}$. By Step~2 $\E M_r^f(o)\one_{\Omega^c}\le Cr\,\P(\Omega^c)^{1/2}\le C$. With \eqref{eq:arcs} we get
+\emph{Step 3. Comparison with the plane wave.} The proof of Lemma~\ref{lem:coupling}(i) also applies to $f-F$ in place of $\fo-\Fo$ and to $\gamma$ in place of $\mu$, because \eqref{eq:uv} holds for all $k\ge0$. We use it with $c_1=\frac1{100}$. Let $\Omega$ be the event that $\nm{f-F}_{C^4(D_{4r})}\le n^{-1.9}$, that $\nm F_{C^2(D_{4r})}\le\log n$, and that no $z\in D_{4r}$ satisfies $|F(z)|\le n^{-1/2}$, $|\nabla F(z)|\le n^{-1/2}$. Take a net of mesh $n^{-1/2}/\log n$; as $(F(z),\nabla F(z))$ has a bounded density, and as by (Q7) the norm of $F$ exceeds $\log n$ with probability at most $Cr^2e^{-c\log^2n}$, we have $\P(\Omega^c)\le Cr^2n\log^2n\cdot n^{-3/2}+n^{-9}\le n^{-1/4}$. On $\Omega$ the functions $F+u(f-F)$, $0\le u\le1$, have a gradient of at least $\frac12n^{-1/2}$ at their zeros in $D_{4r}$. So $\{f=0\}\cap D_{3r}$ is moved into $\{F=0\}$ by an isotopy that moves points by at most $n^{-1}$. The $r$-arcs that are counted by $M_r^f(o)$ become non-overlapping arcs of $\{F=0\}$ that start in $D_{r+1}$ and whose end points have a distance of at least $r-1$. Each of them contains an $(r-1)$-arc of $\{F=0\}$ with the same start. Cover $D_{r+1}$ by $C$ discs of radius $r-1$. By (Q8) and stationarity $\E M_r^f(o)\one_\Omega\le Cr^{1-c_Q}$. By Step~2 $\E M_r^f(o)\one_{\Omega^c}\le Cr\,\P(\Omega^c)^{1/2}\le C$. With \eqref{eq:arcs} we get
 \[
 \E N_R\le C\Bigl(\frac nr\Bigr)^2\frac rR\,r^{1-c_Q}=C\,n^2R^{-1}r^{-c_Q}\le C\,n^2R^{-1-c_Q/100}.
 \]
@@ -819,10 +819,10 @@ This is the upper bound in Theorem~\ref{thm:main}(a).
 \subsection{The random plane wave}\label{ss:plane}
 \emph{Upper bound.} Let $R\ge8$, $T\ge R$ and $r=\frac R4$. As in Step~1 every component of $\{F=0\}$ in $B(0,T)$ of diameter at least $R$ contains at least two non-overlapping $r$-arcs. By (Q8) for $C(T/r)^2$ discs of radius $r$ we get $\E N_R(T;F)\le C(T/r)^2r^{1-c_Q}\le CT^2R^{-1-c_Q}$. For $R\le8$ use $\E N_R(T;F)\le CT^2$.
 
-\emph{Lower bound.} Let $K$ be the exponent $C$ in the lower bound on the sphere. Let $R\ge2$ be fixed and $R'=C_8R^K$ with a large constant $C_8$. By the upper bound on the sphere the mean number of components of $\{f=0\}$ with a diameter between $R$ and $R'$ is at least $c\,n^2R^{-K}$ for all large $n$. Cover $X$ by at most $C(n/R')^2$ discs of radius $R'$. By the invariance under rotations the mean number of the components of $\{f=0\}$ with a diameter between $R$ and $R'$ that are contained in $B(o,2R'+1)$ is at least $c\,R'^2R^{-K}$ for all large $n$. Let $n\to\infty$, with $f$ and $F$ defined by \eqref{eq:expansion}. By the proof of Lemma~\ref{lem:coupling} and the Borel--Cantelli lemma $f\to F$ almost surely in $C^2$ on compact sets, and $0$ is a regular value of $F$. So for large $n$ the components in question are close to different components of $\{F=0\}$, which have a diameter of at least $R-1$ and lie in $B(0,2R'+2)$. The number of components in a disc is at most the number of critical points in it, and by Lemma~\ref{lem:crit} this has a bounded second moment, uniformly in $n$. Hence the mean number of the components of $\{F=0\}$ in $B(0,2R'+2)$ of diameter at least $R-1$ is at least $c\,R'^2R^{-K}$. For $T\ge4R'$ the disc $B(0,T)$ contains at least $c\,(T/R')^2$ disjoint discs of radius $2R'+2$. So $\E N_{R-1}(T;F)\ge c\,T^2R^{-K}$. This proves Theorem~\ref{thm:main}(b). \qed
+\emph{Lower bound.} Let $K$ be the exponent $C$ in the lower bound on the sphere. Let $R\ge2$ be fixed and $R'=C_8R^K$ with a large constant $C_8$. By the upper bound on the sphere the mean number of components of $\{f=0\}$ with a diameter between $R$ and $R'$ is at least $c\,n^2R^{-K}$ for all large $n$. Cover $X$ by at most $C(n/R')^2$ discs of radius $R'$. By the invariance under rotations the mean number of the components of $\{f=0\}$ with a diameter between $R$ and $R'$ that are contained in $B(o,2R'+1)$ is at least $c\,R'^2R^{-K}$ for all large $n$. Let $n\to\infty$, with $f$ and $F$ defined by \eqref{eq:expansion}. By the proof of Lemma~\ref{lem:coupling} and the Borel--Cantelli lemma $f\to F$ almost surely in $C^2$ on compact sets, and $0$ is a regular value of $F$. So for large $n$ the components in question are close to different components of $\{F=0\}$, which have a diameter of at least $R-1$ and lie in $B(0,2R'+2)$. The number of components in a disc is at most the number of critical points in it: the nodal domain next to a component on its inner side lies in the disc and contains a critical point, and different components have different such domains. By Lemma~\ref{lem:crit} the number of critical points has a bounded second moment, uniformly in $n$. Hence the mean number of the components of $\{F=0\}$ in $B(0,2R'+2)$ of diameter at least $R-1$ is at least $c\,R'^2R^{-K}$. For $T\ge4R'$ the disc $B(0,T)$ contains at least $c\,(T/R')^2$ disjoint discs of radius $2R'+2$. So $\E N_{R-1}(T;F)\ge c\,T^2R^{-K}$ for $T\ge4C_8R^K$. This proves Theorem~\ref{thm:main}(b). \qed
 
 \subsection{Proof of Corollary~\ref{cor:windows}}\label{ss:cor}
-(a) By Theorem~\ref{thm:main}(a) the mean number in question is at least $cn^2R^{-K}-C'n^2R^{-C_*}$ with absolute constants $c$, $K$ and $C'$. If $C_*$ is large enough, this is at least $n^2R^{-C_*}$ for all $R\ge2$. (b) is Theorem~\ref{thm:main}(a) with $R=n^{1-\alpha}$. \qed
+(a) By Theorem~\ref{thm:main}(a), whose upper bound holds for $1\le R\le n$ with another constant because $N_R$ decreases in $R$, the mean number in question is at least $cn^2R^{-K}-C'n^2R^{-C_*}$ with absolute constants $c$, $K$ and $C'$. If $C_*$ is large enough, this is at least $n^2R^{-C_*}$ for all $R\ge2$. (b) is Theorem~\ref{thm:main}(a) with $R=n^{1-\alpha}$. (c) follows from Theorem~\ref{thm:main}(b) in the same way as (a). \qed
 
 \begin{remark}\label{rem:quality}
 The constant $C$ in the lower bound is large. If $\pi_4^{(n)}(R)$ were equal to $R^{-5/4+o(1)}$ for all $R\le n$, as in critical percolation, then Theorem~\ref{thm:arms2comp} would give $\E N_R\ge n^2R^{-65/4-o(1)}$ by part (a), and by part (b) growth for $R\le n^{2/15-\eps}$, that is, for $\alpha>\frac{13}{15}$. So even with the best expected information on four arms the method in Section~\ref{s:flip} does not reach all $\alpha\in(0,1)$. The loss comes from the condition that the critical values are so small that a change at $8$ contacts has no effect on other saddles near the face.
@@ -830,7 +830,7 @@ The constant $C$ in the lower bound is large. If $\pi_4^{(n)}(R)$ were equal to 
 
 \section{Open problems}\label{s:open}
 \begin{enumerate}
-\item Let $\gamma\in(0,1)$. Does $\E N_R(f_n)$ tend to infinity for $R=n^\gamma$? By Theorem~\ref{thm:main} this is true for small $\gamma$. For $\gamma$ close to $1$ we only know that there are at least one or two components of this size with probability close to $1$ \cite{LNC}.
+\item Let $\gamma\in(0,1)$. Does $\E N_R(f_n)$ tend to infinity for $R=n^\gamma$? By Theorem~\ref{thm:main} this is true for small $\gamma$. For $\gamma$ close to $1$ we only know that with probability close to $1$ there is at least one component of this size, and for even $n$ at least two, since then no component is invariant under $x\mapsto-x$ \cite{LNC,EJN07}.
 \item Is $\E N_R(f_n)=n^2R^{-2+o(1)}$ for $1\le R\le n$, as the percolation heuristics predicts? By Theorem~\ref{thm:main} the exponent of $R$ lies between two absolute constants, $-C$ and $-1-c$.
 \item Is there a lower bound for the mean number of components with a diameter between $R/n$ and $2R/n$? Corollary~\ref{cor:windows}(a) concerns the intervals $[R,R^{C_*}]$.
 \item Is $\pi_4^{(n)}(r)\ge cr^{-2}$ for $r\le n$, for even and for odd $n$? For even $n$ and $r$ comparable to $n$ this is Theorem~\ref{thm:even}. In critical percolation the exponent is $\frac54$ \cite{SW01}.
@@ -874,6 +874,9 @@ A.~Eremenko, D.~Jakobson, and N.~Nadirashvili, \emph{On nodal sets and nodal dom
 \bibitem{Fre97}
 M.~H.~Freedman, \emph{Percolation on the projective plane}, Math. Res. Lett. \textbf{4} (1997), no.~6, 889--894.
 
+\bibitem{KST23}
+L.~K\"ohler-Schindler and V.~Tassion, \emph{Crossing probabilities for planar percolation}, Duke Math. J. \textbf{172} (2023), no.~4, 809--838; arXiv:2011.04618.
+
 \bibitem{NDB}
 Curated by Paata Ivanisvili, \emph{On the boundedness of nodal domains of planar Gaussian fields}, companion paper, version~1.1, 2026.
 
@@ -881,7 +884,7 @@ Curated by Paata Ivanisvili, \emph{On the boundedness of nodal domains of planar
 Curated by Paata Ivanisvili, \emph{Lower bounds for large nodal components of random spherical harmonics}, companion paper, 2026.
 
 \bibitem{NFA}
-Curated by Paata Ivanisvili, \emph{Zero saddles with four arms and the variance of the number of nodal components of random spherical harmonics}, companion paper, 2026.
+Curated by Paata Ivanisvili, \emph{Zero saddles with four arms and the variance of the number of nodal components of random spherical harmonics}, companion paper, version~1.1, 2026.
 
 \bibitem{NS09}
 F.~Nazarov and M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer. J. Math. \textbf{131} (2009), no.~5, 1337--1357; arXiv:0706.2409.
@@ -889,6 +892,7 @@ F.~Nazarov and M.~Sodin, \emph{On the number of nodal domains of random spherica
 \bibitem{NS10}
 F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians, Vol.~III, Hindustan Book Agency, New Delhi, 2010, pp.~1450--1484; arXiv:1003.4237.
 
+\enlargethispage{26pt}
 \bibitem{NS20}
 F.~Nazarov and M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J. Math. Phys. \textbf{61} (2020), no.~12, 123302; arXiv:2006.07730.
 

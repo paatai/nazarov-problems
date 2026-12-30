@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+l=7 mean V / formula 0.792   std over directions / mean 0.416   times sqrt(l) 1.10
+l=15 mean V / formula 0.952   std over directions / mean 0.311   times sqrt(l) 1.20
+l=31 mean V / formula 0.902   std over directions / mean 0.189   times sqrt(l) 1.05
+l=61 mean V / formula 0.950   std over directions / mean 0.135   times sqrt(l) 1.05

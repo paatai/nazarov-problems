@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+d=3 N=2: min quotient of the integrals 0.2639, min of r_y/h_y 0.0427, cos 0.0000, 1-tan^2(pi/2N) 0.0000
+d=3 N=3: min quotient of the integrals 0.7050, min of r_y/h_y 0.6737, cos 0.5000, 1-tan^2(pi/2N) 0.6667
+d=3 N=4: min quotient of the integrals 0.8407, min of r_y/h_y 0.8292, cos 0.7071, 1-tan^2(pi/2N) 0.8284
+d=3 N=5: min quotient of the integrals 0.9099, min of r_y/h_y 0.8950, cos 0.8090, 1-tan^2(pi/2N) 0.8944
+d=3 N=8: min quotient of the integrals 0.9665, min of r_y/h_y 0.9606, cos 0.9239, 1-tan^2(pi/2N) 0.9604
+d=4 N=2: min quotient of the integrals 0.2930, min of r_y/h_y 0.0201, cos 0.0000, 1-tan^2(pi/2N) 0.0000
+d=4 N=3: min quotient of the integrals 0.8415, min of r_y/h_y 0.6810, cos 0.5000, 1-tan^2(pi/2N) 0.6667
+d=4 N=4: min quotient of the integrals 0.9124, min of r_y/h_y 0.8387, cos 0.7071, 1-tan^2(pi/2N) 0.8284
+d=4 N=5: min quotient of the integrals 0.9348, min of r_y/h_y 0.9006, cos 0.8090, 1-tan^2(pi/2N) 0.8944
+d=4 N=8: min quotient of the integrals 0.9774, min of r_y/h_y 0.9626, cos 0.9239, 1-tan^2(pi/2N) 0.9604

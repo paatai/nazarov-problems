@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+L=3: smallest osc V_p/(sup|p|)^2 found 7.5026, mean of V_p/(sup|p|)^2 there 4.728
+L=5: smallest osc V_p/(sup|p|)^2 found 7.5518, mean of V_p/(sup|p|)^2 there 4.517
+L=7: smallest osc V_p/(sup|p|)^2 found 5.7520, mean of V_p/(sup|p|)^2 there 4.229
