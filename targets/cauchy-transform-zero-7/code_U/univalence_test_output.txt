@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+Cantor 1/4  N=1024: area(P)=-0.0000 area(Q)=-0.0000; winding numbers of P: 0..1, of Q: 0..1; area inside at u=0.02: 0.62, 0.69
+Cantor 1/4  N=2048: area(P)=0.0000 area(Q)=-0.0000; winding numbers of P: 0..1, of Q: 0..1; area inside at u=0.02: 0.81, 0.62
+Cantor 1/4  N=4096: area(P)=-0.0000 area(Q)=-0.0000; winding numbers of P: 0..1, of Q: 0..1; area inside at u=0.02: 0.56, 0.50
+Cantor 0.4  N=1024: area(P)=0.0000 area(Q)=-0.0000; winding numbers of P: 0..1, of Q: 0..1; area inside at u=0.02: 0.38, 0.31
+Cantor 0.4  N=2048: area(P)=0.0000 area(Q)=-0.0000; winding numbers of P: 0..1, of Q: 0..1; area inside at u=0.02: 0.56, 0.75
+Cantor 0.4  N=4096: area(P)=0.0000 area(Q)=-0.0000; winding numbers of P: 0..1, of Q: 0..1; area inside at u=0.02: 0.50, 0.75
+geometric   N=1024: area(P)=-0.0000 area(Q)=-0.0000; winding numbers of P: 0..1, of Q: 0..1; area inside at u=0.02: 0.50, 0.62
+geometric   N=2048: area(P)=0.0000 area(Q)=0.0000; winding numbers of P: 0..1, of Q: 0..1; area inside at u=0.02: 0.31, 0.44
+geometric   N=4096: area(P)=-0.0000 area(Q)=-0.0000; winding numbers of P: 0..1, of Q: 0..1; area inside at u=0.02: 0.50, 0.75
+
+real	0m43.679s
+user	0m30.887s
+sys	0m3.646s

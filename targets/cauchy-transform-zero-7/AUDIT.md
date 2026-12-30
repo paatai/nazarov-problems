@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT: target cauchy-transform-zero-7 (problem N054, all finite positive measures: atoms allowed, supports not compact)
 
-**What is claimed** (exact definitions in `DEFINITIONS_V2.md`). ν is a finite positive measure, not 0. It is a *solution* if C(ν) = 0 ν-almost everywhere, and a *solution off its atoms* if C(ν) = 0 at ν-almost every point without mass. *Theorem A′:* every solution off its atoms has exactly one system of lines (H,Z) and exactly one comb (H,τ,J), up to a rotation of the circle; the comb satisfies the rules (G1) to (G6) and the condition (T), and Z is an embedding of it; ν is a solution if and only if Z is balanced at every atom. *Theorem B′:* every comb with (G1) to (G6) and (T) has an embedding, and for every embedding the image of dv/2π under the end map is a solution off its atoms with this comb; it is a solution if and only if the embedding is balanced. *Theorem D:* (a) so the solutions correspond one-to-one to the pairs (comb with (T), balanced embedding), up to equivalence; (b) if supp ν lies on a closed connected set of locally finite length, the comb alone determines ν up to z ↦ az+b; (c) two solutions with the same comb differ by a map that is conformal off the support, and in general it is not affine, also if there are atoms; (d) what the comb says about the size of ν; (e) a criterion for an arbitrary finite positive measure; *Corollary:* ν lies on a line if and only if τ is a reflection and J is symmetric. *Theorems E, F:* what the balance means, and which finite combs are balanced. On the sheet this is Theorem 1. There (G1) to (G6) are called (C1) to (C6), (T) is (T*), (E1) to (E5′) are the lead-in and (E1) to (E4), and D(d), D(e) are Theorem 1(e), 1(d).
+**What is claimed** (exact definitions in `DEFINITIONS_V2.md`). ν is a finite positive measure, not 0. It is a *solution* if C(ν) = 0 ν-almost everywhere, and a *solution off its atoms* if C(ν) = 0 at ν-almost every point without mass. *Theorem A′:* every solution off its atoms has exactly one system of lines (H,Z) and exactly one comb (H,τ,J), up to a rotation of the circle; the comb satisfies the rules (G1) to (G6) and the condition (T), and Z is an embedding of it; ν is a solution if and only if Z is balanced at every atom. *Theorem B′:* every comb with (G1) to (G6) and (T) has an embedding, and for every embedding the image of dv/2π under the end map is a solution off its atoms with this comb; it is a solution if and only if the embedding is balanced. *Theorem D:* (a) so the solutions correspond one-to-one to the pairs (comb with (T), balanced embedding), up to equivalence; (b) if supp ν lies on a closed connected set of locally finite length, the comb alone determines ν up to z ↦ az+b; (c) two solutions with the same comb differ by a map that is conformal off the support, and in general it is not affine, also if there are atoms; (d) what the comb says about the size of ν; (e) a criterion for an arbitrary finite positive measure; *Corollary:* ν lies on a line if and only if τ is a reflection and J is symmetric. *Theorems E, F:* what the balance means, and which finite combs are balanced. *Theorem U (canonical embeddings; J bounded, that is, compact support):* every comb has a circle of canonical embeddings, given by linear minimum problems on the comb; the embedding is unique up to z ↦ az+b if and only if the canonical embeddings P and Q agree (span 0); if not, uncountably many measures have the comb; for unbounded J a sufficient condition. On the sheet this is Theorem 1. There (G1) to (G6) are called (C1) to (C6), (T) is (T*), (E1) to (E5′) are the lead-in and (E1) to (E4), and D(d), D(e) are Theorem 1(e), 1(d). Theorem U is Theorem 1(f).
 
 ## Files
 
@@ -13,9 +13,14 @@ Curated by Paata Ivanisvili
 | blind_statements_A2.md, _B2.md, _D.md | de2c61b9aeaaf03ffaa9ae3e3c0db40c, a49e43c65ea7aeccac2dd17c66e64a20, 525d5f5019782dc57d33ac9600eed04d | input of the blind readers |
 | audit_hostile_A2.md, _B2.md, _D.md | 22f9e3f0d9abfa5010097501011705fd, 6ce97b2a78469157879a7eab1280bc4e, 24cf4073c59face73762bc8616894bdd | 04:42 to 05:03 PT, 30 December 2026; programs in code_audit_A/, code_audit_B/, code_audit_D/ |
 | blind_reconstruction_A2.md, _B2.md, _D.md | 44db21c73b85747bdda75ca58e2b3397, 633513bfddcd9a20375e930294afd178, 4539c2b411a1742c90151a6e44809afd | level 1 (from the statements alone); A2 04:52 to 05:22 PT, B2 finished 04:54 PT, D 05:02 to 05:10 PT |
-| code_B/ | | test programs of the constructor |
+| constructor_U.md | 2db7f37428c0de86423eee2b5e29aeee | proof of Theorem U, as audited (n054_7U_audit_version.md) |
+| blind_statements_U.md | 66a61ca8a89bd527c381fdf12e4cfcc2 | input of the blind reader |
+| audit_hostile_U.md, blind_reconstruction_U.md | 595246f9892ba8b6c96ac6e4dbbdc8a3, 0f632f4f97b461a94ed6637789bd7a1d | hostile audit 06:06 to 06:32 PT, 30 December 2026, programs in code_audit_U/; blind reconstruction 06:06 to 06:17 PT, level 1 (from the statements alone) |
+| code_B/, code_U/ | | test programs of the constructor |
 
-Every one of A′, B′ (with E, F) and D has one hostile audit and one blind reconstruction. No reader had seen the other report on the same theorem. The blind reader of A′ knew his own reconstruction of Theorem A of target -5, that of B′ his own of Theorem B, and that of D his own of Theorem C.
+Every one of A′, B′ (with E, F), D and U has one hostile audit and one blind reconstruction, without a fatal error. The corrections below do not change Theorem 1 of the sheet. No reader had seen the other report on the same theorem.
+
+**What the blind readers knew.** The blind readers of A′, B′ and D knew their own earlier proofs for compact support without atoms, that is, their reconstructions of Theorems A, B and C of target -5, and used arguments from them. So these three reconstructions are independent of the constructor and of the auditors, but they were not a first contact with the subject. The blind reader of U knew his own reconstruction of B′; he used from it the existence of an embedding and an area formula.
 
 ## Verdicts, claim by claim
 
@@ -36,12 +41,16 @@ Every one of A′, B′ (with E, F) and D has one hostile audit and one blind re
 | Theorem D(a), (b), (c), (d) | VALID (small completions D-2 to D-4) | PROVED |
 | Theorem D(e), the criterion | VALID (completion D-5); second derivation in audit_hostile_D.md, D1 | PROVED |
 | Corollary (lines) | VALID (completion D-2) | PROVED |
+| Theorem U(a), canonical embeddings | VALID | PROVED |
+| Theorem U(b), extremal property | VALID | PROVED |
+| Theorem U(c), (d), uniqueness; uncountably many measures if the span is positive | VALID ((d) given Theorems A′ and B′) | PROVED |
+| Theorem U(e), sufficient condition for unbounded J | VALID; one quotation completed (U-1) | PROVED |
 
-No fatal error was found. The mutual use of A′ and B′ is not a circle: A′ uses from B′ only Lemma 13′, whose proof uses from A′ only Lemmas 0(a), 1′ and B (checked by all three auditors). The blind proof of Theorem A′ does not use Lemma 13′.
+No fatal error was found. The mutual use of A′ and B′ is not a circle: A′ uses from B′ only Lemma 13′, whose proof uses from A′ only Lemmas 0(a), 1′ and B (checked by the auditors of A′, B′ and D). The blind proof of Theorem A′ does not use Lemma 13′.
 
 ## Corrections
 
-"paper" means: carried out in the text of paper/cauchy-combs (version 1, draft, paper audit pending). The complete texts of the corrections are in the reports.
+"paper" means: carried out in the text of paper/cauchy-combs, which has complete proofs of A′, B′ and D (Theorem 1(a) to (e) of the sheet). Version 1.1 is final after two independent paper audits, both ACCEPT WITH FIXES, no fatal and no major issue; both auditors compared Theorem 1(a) to (e) with the theorems of the paper: same hypotheses, same conclusions. Theorem U is not in version 1.1. "Section" means the text of a new section with its proof, which is written and not audited yet. The complete texts of the corrections are in the reports.
 
 | no. | place | correction | carried out |
 |---|---|---|---|
@@ -59,6 +68,11 @@ No fatal error was found. The mutual use of A′ and B′ is not a circle: A′ 
 | D-4 | constructor_D, 5.2 | the surface Y is simply connected (van Kampen) | paper |
 | D-5 | constructor_D, 6.1 | the inputs of Lemma J for an arbitrary system of lines | paper |
 | D-6 | constructor_D | names, quotations; none of the conditions "U finite", "τ", "(T)" in (e) can be omitted | sheet, "What cannot be left out" |
+| U-1 | constructor_U, 5.4 (part (e)) | the quotation "all points with \|Z\| < R lie in one class" is for solutions; for every embedding of a comb with (T0) it needs the potential of the measure of Z (complete text in the report) | FIXES_U.md; section |
+| U-2 | constructor_U, 5.1 | the cut-off function: w′ = χ(u)w | FIXES_U.md |
+| U-3, U-4 | constructor_U, 1.1(iii), Section 3 | points of density; (2.2) holds for the chosen level c₀ | FIXES_U.md |
+| U-5, U-6 | constructor_U, Section 0, 5.2 | the meaning of Z(Ω); ∂_uZ ≠ 0 almost everywhere is quoted; the exceptional curves | FIXES_U.md; section |
+| U-7 | constructor_U, 5.3 | the rotation preserves τ, too | FIXES_U.md; section |
 
 ## Is the description free of circular conditions?
 
@@ -66,22 +80,30 @@ The auditor of D was asked this question; the answer is Section 4 of `audit_host
 
 ## What is used from other parts of the project
 
-A′ uses the structure of the solutions, items (2) and (3) of the sheet (for positive measures the structure is a theorem of Tolsa), and texts of target -5. B′ uses part (G)(b) of the sheet for the last step (another end of the proof, with Tolsa's theorem and item (1), is in Section 7.4 of the hostile audit of Theorem B of target -5). D uses A′, B′, part (C)(b) of the sheet for the Corollary, and the example of target -6 for solutions without atoms. All these results have both checks.
+Theorem U uses the existence of one embedding (B′; only in the blind proof), Lemma 13′ (∂_uZ ≠ 0 almost everywhere) and, for part (d), A′ and B′. A′ uses the structure of the solutions, items (2) and (3) of the sheet (for positive measures the structure is a theorem of Tolsa), and texts of target -5. B′ uses part (G)(b) of the sheet for the last step (another end of the proof, with Tolsa's theorem and item (1), is in Section 7.4 of the hostile audit of Theorem B of target -5). D uses A′, B′, part (C)(b) of the sheet for the Corollary, and the example of target -6 for solutions without atoms. All these results have both checks.
 
 ## What it means for the problem
 
-*Given:* for all finite positive measures a list: every solution is in it, the combs are characterized by conditions on functions on a circle, and the comb together with the embedding determines the solution. For measures without atoms every comb with (T) belongs to a solution.
-*Not given:* a description of all embeddings of a given comb; a condition on the comb that decides, when there are atoms, whether a balanced embedding exists; more than the equation for measures that consist only of atoms; a decision whether a given set carries a solution; complex measures.
-The label is decided by a panel. The sheet for the panel is written without a proposal.
+*Given:* for all finite positive measures a list of pairs of a comb and an embedding. Every solution is in it, with exactly one such pair, and the pair determines the solution. The combs that occur for the equation off the atoms are characterized by conditions on functions on a circle; without atoms exactly the combs with (T) belong to solutions. One can choose the comb; one cannot choose the embedding.
+*Given for compact support (Theorem U, both checks positive):* two linear minimum problems on the comb decide whether the comb alone determines the measure.
+*Not given:* a description of all embeddings of a comb with positive span; a geometric condition for span 0; a criterion for uniqueness if the support is not compact; a condition on the comb that decides, when there are atoms, whether a balanced embedding exists; more than the equation for measures that consist only of atoms; a decision whether a given set carries a solution; complex measures.
 
-## Not contained here
+## Vote on the status
 
-`constructor_U.md` (which combs determine the solution) is a newer text without checks. It is not used on the sheet and not copied to this folder.
+30 December 2026, 06:45 to 06:52 PT: **three of three readers voted for "solved", as an open-ended question, for finite positive measures**, the class of the source (`catalog/recheck/panel_N054_v3_A.md`, about 70 to 30; `_B.md`, 75 to 25; `_C.md`, 70 to 30). They read a copy of the sheet without a label and without a word on earlier votes (`problem_neutral.tex`, 45 pages, md5 b173b6b02336e7f8ee173b4a73049c4d). Theorem 1 and all proofs on the sheet are the same as in this copy.
+
+* *The readers.* They are the three readers of the two earlier panels of this day (2 of 3 and 3 of 3 for partial), so they were not blind. The folded comb goes back to a sketch in the first report of reader C, who declares this. They did not check the proofs.
+* *Two builds of the copy.* The PDF was built twice from the same tex file: md5 f0b777729ffbc698a7a2d94a715a0eb6, and from 06:41 to 06:45 PT, by a mistake of the integrator, md5 59b0eff2477b77ad59bd119d098cbe01. The text is the same; only the build time and the file ID differ. Reader C names the second one.
+* *An objection that all three name.* One cannot choose the embedding, it contains the measure, and if a comb has several embeddings, it is not known how to list them. At the atoms the equation itself remains.
+* *Conditions of the readers for the label, all carried out on the sheet:* the class (finite positive measures) and the words "open-ended question" in the status line; in the same paragraph the three things that are not given (the set of all embeddings of a comb that has several; which combs with atoms occur; a list for complex measures without atoms, Melnikov, Poltoratski and Volberg, p. 290) and the state of the checks; nowhere "all solutions are given by free data"; the remark above on what the blind readers knew.
+* *What would bring the votes back to partial:* an error in B′, for A and B also one in A′; or a decision that the label is also on complex measures.
 
 ## Literature
 
-No earlier statement of the theorems was found by the constructor and by the auditors (short searches). For what is close see the credits for Theorem 1 on the sheet: Melnikov, Poltoratski and Volberg; Eremenko and Yuditskii; Brelot and Choquet; Nazarov, Sodin and Volberg; Lin and Rohde; Ahlfors and Beurling; Stahl, Gonchar and Rakhmanov; Strebel; Haegi; and the credits for part (J).
+No earlier statement of the theorems was found by the constructor and by the auditors (short searches). For what is close see the credits for Theorem 1 on the sheet: Melnikov, Poltoratski and Volberg; Eremenko and Yuditskii; Brelot and Choquet; Nazarov, Sodin and Volberg; Lin and Rohde; Ahlfors and Beurling; Stahl, Gonchar and Rakhmanov; Strebel; Haegi; and the credits for part (J). For Theorem U: the parallel slit maps (Koebe, Grötzsch, de Possel), the span (Schiffer 1943) and the theorem of Ahlfors and Beurling (1950) on the class of removable sets for plane domains; no version for measurable combs was looked for.
 
 ## Recorded
 
 30 December 2026, 06:26 PT. Published in commit 8e4e75001 (06:16 PT); the paper `cauchy-combs` (version 1, draft, 40 pages) in commit e59b43d0e. Entered: `problems.yaml` (N054; its target is this folder now), `catalog/openness/B_riesz.md` (P097-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N054 stays **partial** until three readers vote; literature status STILL OPEN; no count changed.
+
+**Added later on 30 December 2026.** Theorem U is in this folder now, with its two reports and the list of corrections. The paper `cauchy-combs` is final (version 1.1). After the vote described above the label of N054 is **solved**, as an open-ended question, for finite positive measures; the literature status stays STILL OPEN.
