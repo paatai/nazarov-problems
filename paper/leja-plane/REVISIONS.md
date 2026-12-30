@@ -68,3 +68,28 @@ No theorem, proof or number of a statement changed. `main.tex` md5 `79d6bd5cac69
 ```
 
 No theorem, proof or number of a statement changed. `main.tex` md5 `6048907a6c6624f7c2afb3ef5cba4fc6`, `main.pdf` md5 `121fb55f208d6858876bbd56f7948deb`, 15 pages.
+
+## Dated note (06:16 PT, 30 December 2026): a note on question (d)
+
+1. `main.tex`, line 162 of the old text (Section 1.5, question (d); inserted)
+   - Old:
+```
+and for convex arcs of turning at most $\pi/4$ it is yes, without the additional separation, by Theorem~\ref{thm:convex}.
+```
+   - New:
+```
+and for convex arcs of turning at most $\pi/4$ it is yes, without the additional separation, by Theorem~\ref{thm:convex}. (Note added on 30 December 2026: the answer is yes, also without the additional separation, for every analytic Jordan curve and for two circles that lie outside each other \cite[Corollary~6]{PGC}. For two nested circles the question is open.)
+```
+2. `main.tex`, line 694 of the old text (bibliography; inserted)
+   - Old:
+```
+\bibitem{PPS}
+```
+   - New:
+```
+\bibitem{PGC} Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on plane graphs, smooth curves and Cantor sets}, companion preprint, 2026.
+
+\bibitem{PPS}
+```
+
+No theorem, proof or number of a statement changed; the new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 1f5c96119bb1bb291c72b1f984697071 (before: 6048907a6c6624f7c2afb3ef5cba4fc6), `main.pdf` 15 pages.

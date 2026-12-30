@@ -174,3 +174,29 @@ Added after the last paragraph of Section 7, together with the entries [DC] and 
 ```
 
 **The new sentences were not read by the paper auditors.** No theorem, proof or number of a statement changed.
+
+## Dated note (06:16 PT, 30 December 2026): a note after the proof of Theorem 5.3
+
+1. `main.tex`, line 451 of the old text (after the proof of Theorem 5.3; inserted)
+   - Old:
+```
+We do not know whether it suffices to assume that the sections of $\cK$ by the initial intervals $\{1,\dots,q\}$ are uniformly large.
+```
+   - New:
+```
+We do not know whether it suffices to assume that the sections of $\cK$ by the initial intervals $\{1,\dots,q\}$ are uniformly large. (Note added on 30~December 2026: it suffices, even for infinitely many $q$ only \cite[Theorem~4(a)]{FS}.)
+```
+2. `main.tex`, line 528 of the old text (bibliography; inserted)
+   - Old:
+```
+\bibitem[Ki]{Ki}
+```
+   - New:
+```
+\bibitem[FS]{FS}
+Curated by Paata Ivanisvili, \emph{Finite subsystems and large Banach spaces in the coefficient problem}, manuscript, 2026.
+
+\bibitem[Ki]{Ki}
+```
+
+No theorem, proof or number of a statement changed; the new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 47defef19d37bfaf86998216fc32fc56 (before: 0a53a1ed89705ba7784e039bd3d14de2), `main.pdf` 13 pages.

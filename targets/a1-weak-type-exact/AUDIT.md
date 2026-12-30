@@ -104,3 +104,7 @@ New as far as we can tell: all other statements. The searches of the constructor
 Decided by a status panel and not by this record. Panel on version 3, 30 December 2026 (`panel_A_N027.md`, `panel_B_N027.md`, `panel_C_N027.md`): three times "stays half", about 65:35, 70:30, 60:40. The three members noticed no error; they did not check the proofs. Each of them would vote for "solved" if one of two statements were proved for d = 1: an equation or a recursion for C(Q) with functions of one variable and without 𝐁_Q, or that Q ↦ C(Q) is not definable in any o-minimal expansion of the real field (target `a1-weak-type-definability`). Both are in Section 3.7 of the sheet.
 
 Source (b): the passage with the two tasks is in the arXiv version (2016, §3.2, p. 16) only and not in the printed article (2018). Found by member C; the integrator compared the two texts.
+
+## Recorded
+
+30 December 2026, 06:15 PT. Version 3 was published in the commits 951d48056 (05:55 PT) and 7bd5b954a. Entered: `problems.yaml` (N027), `catalog/openness/A2_weights.md` (P109-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. The three votes on version 3 are in `catalog/recheck/panel_N027_A.md`, `panel_N027_B.md`, `panel_N027_C.md`. N027 stays **partial**; no count changed.

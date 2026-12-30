@@ -52,3 +52,7 @@ Not in this folder: `notes_Q.md`, `FOR_A_and_others.md` and the programs on the 
 3. For q = 2 (p = 4) the paper takes m = 0 (the text takes m = 1).
 4. Credit added for d = 1 (Heilman–Mossel–Oleszkiewicz, Cattiaux–Guillin–Roberto).
 5. As third reader the integrator recomputed all steps of the printed proofs and found no error in the text beyond the issues of the audit.
+
+## Recorded
+
+30 December 2026, 06:15 PT. Published in commit a9da112c1 (05:51 PT). Entered: `problems.yaml` (N213; its target is this folder now), `catalog/openness/G_prob_comb.md` (P125-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N213 stays **partial**, literature status PARTIALLY SOLVED; no count changed.

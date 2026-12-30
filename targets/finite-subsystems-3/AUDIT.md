@@ -73,3 +73,7 @@ Known: Corollary 4; two functions are enough (item (x)); sections on all interva
 ## Status
 
 N142 `partial`, N141 `partial`, both unchanged. The next step for N142 is (FD-U) or (FD-S).
+
+## Recorded
+
+30 December 2026, 06:15 PT. Published in commit 8836104f8 (05:50 PT). Entered: `problems.yaml` (N142, whose target is this folder now, and N141), `catalog/openness/E1_uncertainty.md` (P014-Q4, P014-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. The dated notes of part (g) of `INTEGRATION.md` are entered in the three final papers. N142 and N141 stay **partial**, literature status STILL OPEN; no count changed.

@@ -1,5 +1,10 @@
 Curated by Paata Ivanisvili
 
+## Version 3.7 (06:16 PT, 30 December 2026): one later result; the paper stays FINAL
+
+New item (6) in the note on later results at the end of Section 1.4, and short notes after Problems 10.2 and 10.3: the Key Lemma holds, with other constants, on all analytic Jordan curves and arcs (Problem 10.3: yes) and on two circles that lie outside each other (Problem 10.2: yes in this case); for two nested circles Problem 10.2 is open. Source: Corollary 6 of `paper/leja-graphs-cantor`, version 1.1 (final, two independent paper audits; problem N162). One reference added; new version line.
+No theorem, proof or number of a statement changed; the new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 dc866cd44c5da5cff18dacdd5613f091 (before: 486299a65e501cd080bff4c2eb5bb4e2), `main.pdf` 22 pages.
+
 ## Version 3.6 (19:40 PT, 29 December 2026): two later results; the paper stays FINAL
 
 New item (5) in the note on later results at the end of Section 1.4: polynomial growth of Λ_n for the Leja sequences of all sets whose outer boundary is a finite union of piecewise C^{1,1} curves with convex corners and arcs without cusps, and Λ_n ≤ exp(C log⁴n) for all τ-Leja sequences of all uniformly perfect sets (`paper/leja-planar-sets` (final, passed two independent paper audits; problem N162, `targets/leja-general-2/AUDIT.md`)). New reference [LPS26]; new version line. Question 1.1 stays open for general K.

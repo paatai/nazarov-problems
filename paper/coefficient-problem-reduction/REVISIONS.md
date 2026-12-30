@@ -232,3 +232,31 @@ New:
 ```latex
 \date{Version 1.1, 30 December 2026}
 ```
+
+## Dated note (06:16 PT, 30 December 2026): a note in Section 1.6
+
+1. `main.tex`, line 190 of the old text (end of Section 1.6; inserted)
+   - Old:
+```
+whereas for the bodies that come from the set $W$ in Theorem~\ref{thm:compact} we know only that $d\ge(1-\delta)/C$.
+```
+   - New:
+```
+whereas for the bodies that come from the set $W$ in Theorem~\ref{thm:compact} we know only that $d\ge(1-\delta)/C$.
+
+\emph{Note added on 30~December 2026.} For a positive answer to the second question each of two finite-dimensional statements is enough that are formally weaker than a positive answer to the finite-dimensional question: a body in the Euclidean unit ball that is large on two sets of coordinates is large on their union, with a bound that does not depend on the dimension; or finite largeness is stable under small perturbations of the functionals \cite[Theorems~2 and~3]{FS}. Both statements are open.
+```
+2. `main.tex`, line 495 of the old text (bibliography; inserted)
+   - Old:
+```
+\bibitem{Fort}
+```
+   - New:
+```
+\bibitem{FS}
+Curated by Paata Ivanisvili, \emph{Finite subsystems and large Banach spaces in the coefficient problem}, manuscript, 2026.
+
+\bibitem{Fort}
+```
+
+No theorem, proof or number of a statement changed; the new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 eed795e40429a477773fdb9a4bcb7a7a (before: 966c8229b2be512d222864a747692dc4), `main.pdf` 13 pages.

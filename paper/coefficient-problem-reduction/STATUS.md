@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**30 December 2026, 06:16 PT: a note in Section 1.6; the paper stays FINAL.** For a positive answer to the second question of Nazarov each of two finite-dimensional statements is enough that are formally weaker than a positive answer to the finite-dimensional question; both are open. Source: Theorems 2 and 3 of `paper/coefficient-problem-finite-subsystems` (draft, two paper audits running; problem N142, `targets/finite-subsystems-3/AUDIT.md`). One reference added. No theorem, proof or number of a statement changed; the new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 eed795e40429a477773fdb9a4bcb7a7a (before: 966c8229b2be512d222864a747692dc4), `main.pdf` 13 pages.
+
 # STATUS: "The duality conjecture for the coefficient problem is a finite-dimensional question", version 1.1
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**

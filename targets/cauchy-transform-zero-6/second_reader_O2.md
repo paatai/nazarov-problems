@@ -9,3 +9,5 @@ Status: proved by one auditor (`audit_hostile.md`, O2), not checked. Please do n
 **Statement.** For all ν in a dense G_δ subset of 𝓢(B) there is no full continuum N with more than one point such that ν(N) = 0, the boundary of N is in supp ν, U = u₀ on N and U ≥ u₀ in a neighbourhood of N. The same holds for 𝓢.
 
 **Questions.** (1) Is it true? (2) Does it follow that natural data in the sense of part (M)(d) of the sheet can separate typical solutions up to z ↦ az+b?
+
+**Answered on 30 December 2026:** (1) yes; (2) yes for 𝓢(B), in an abstract sense. See `paper/pv-cauchy-gluing/AUDIT_paper_1.md`, Section 4, and `AUDIT_paper_2.md`, Section 3.

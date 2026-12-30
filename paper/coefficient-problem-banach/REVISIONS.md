@@ -118,3 +118,31 @@ Added after item (2) of the subsection "What remains open", together with two en
 ```
 
 **The new sentences were not read by the paper auditors.** No theorem, proof or number of a statement changed.
+
+## Dated note (06:16 PT, 30 December 2026): Remark 8.2, new part (c)
+
+1. `main.tex`, line 713 of the old text (Remark 8.2, new part (c); inserted)
+   - Old:
+```
+we have $x_0(F)=1\ge a_0$ and $x_{n,l}(F')=n/r_n=a_{n,l}$ for all $n$ and $l$.
+```
+   - New:
+```
+we have $x_0(F)=1\ge a_0$ and $x_{n,l}(F')=n/r_n=a_{n,l}$ for all $n$ and $l$.
+
+(c) (Added on 30~December 2026.) The sets of indices for the two elements can be chosen independently of the numbers $a_j$. If $X$ is finitely $C$-large, then there are disjoint sets $A$, $B$ with $A\cup B=\N$ such that for every $C'>C$ and all $(a_j)$ there are $F,F'\in X$ of norm at most $C'|a|$ with $|x_j(F)|\ge a_j$ for $j\in A$ and $|x_j(F')|\ge a_j$ for $j\in B$ \cite[Theorem~1(a)]{FS}. There both norms can be of the size $C|a|$, whereas Proposition~\ref{prop:two} gives $\|F'\|\le\eps$.
+```
+2. `main.tex`, line 741 of the old text (bibliography; inserted)
+   - Old:
+```
+\bibitem{HI}
+```
+   - New:
+```
+\bibitem{FS}
+Curated by Paata Ivanisvili, \emph{Finite subsystems and large Banach spaces in the coefficient problem}, manuscript, 2026.
+
+\bibitem{HI}
+```
+
+No theorem, proof or number of a statement changed; the new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 dd10258e2cbdf3e75335281456558bec (before: 3e6e5e26a1d84cc8346894cb712eda07), `main.pdf` 18 pages.

@@ -37,7 +37,7 @@
 \title[Lebesgue constants for Leja points on circles and discs]{Polynomial Lebesgue constants for Leja points on circles and discs via a M\"obius transfer}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
-\date{Version 3.6, 29 December 2026}
+\date{Version 3.7, 30 December 2026}
 \subjclass[2020]{Primary 41A05; Secondary 30C85, 31A15, 41A10, 11J70}
 \keywords{Leja points, Lebesgue constants, Lagrange interpolation, M\"obius transformations, Green function, uniformly perfect sets, Sudler products}
 
@@ -164,8 +164,9 @@ Examples are the closed disc $\Dbar$, closed annuli $\{\rho\le|z|\le1\}$ contain
 \item Let $\Gamma$ be, up to a rigid motion, the graph of a convex function on a compact interval, and let the directions of its chords lie in an angle of size at most $\pi/4$; corners are allowed. For points of $\Gamma$ the Key Lemma holds with other constants, also without mutual separation, and $\Lambda_n$ grows at most polynomially for every $\tau$-Leja sequence of every uniformly perfect $K\subset\Gamma$ \cite[Theorem~2]{LP}. This answers Problem~\ref{prob:curve} positively for analytic arcs of this kind.
 \item If the outer boundary of $K$ is a finite union of pairwise disjoint smooth Jordan curves and arcs, then $\Lambda_n$ grows at most polynomially for Leja sequences of $K$, and for $\tau$-Leja sequences whose points after the first one lie on the outer boundary \cite{N162}. This includes ellipses and unions of disjoint circles or discs. The proof does not decide Problems~\ref{prob:2c} and~\ref{prob:curve}.
 \item (Added in version~3.6, 29 December 2026.) If the outer boundary of $K$ is a finite union of pairwise disjoint piecewise $C^{1,1}$ Jordan curves with convex corners and piecewise $C^{1,1}$ arcs without cusps, for instance the boundary of a square or a bent segment, then $\Lambda_n$ grows at most polynomially for every Leja sequence of $K$ \cite[Theorem~1]{LPS}. For every uniformly perfect $K\subset\C$ and every $\tau$-Leja sequence of $K$ we have $\Lambda_n\le\exp(C\log^4n)$, where $C$ depends only on $K$ and $\tau$ \cite[Corollary~5]{LPS}; this improves the bound in~(2).
+\item (Added in version~3.7, 30 December 2026.) The Key Lemma holds, with other constants and also without mutual separation, for points of a finite union of pairwise disjoint Jordan curves and arcs of class $C^{1,\alpha}$, none of which lies inside one of the curves \cite[Corollary~6]{LGC}. So the answer to Problem~\ref{prob:curve} is yes, and the answer to Problem~\ref{prob:2c} is yes if the two circles lie outside each other. For two nested circles Problem~\ref{prob:2c} is open.
 \end{enumerate}
-Question~\ref{q:main} and Problem~\ref{prob:ckl} remain open for general $K$, and so do Problem~\ref{prob:2c} and, for other curves, Problem~\ref{prob:curve}. The theorems and proofs of this paper are unchanged.
+Question~\ref{q:main} and Problem~\ref{prob:ckl} remain open for general $K$, and so does Problem~\ref{prob:2c} for two nested circles. The theorems and proofs of this paper are unchanged.
 
 \newpage
 \subsection{Related work}\label{sec:intro-known}
@@ -801,12 +802,13 @@ This is the inequality of Definition~\ref{def:ckl}, restricted to the configurat
 \begin{problem}[Two circles]\label{prob:2c}
 Does $\mathrm{CKL}_{\rm sep}$ hold on the union of two disjoint circles $S_1\cup S_2$?
 \end{problem}
+(Note added in version~3.7: the answer is yes if the circles lie outside each other; see item~(6) of the note in Section~\ref{sec:intro-results}. For two nested circles the problem is open.)
 By Proposition~\ref{prop:ckl-P} a positive answer would give polynomial growth for $\tau$-Leja sequences on $S_1\cup S_2$ and, by the maximum principle, for Leja sequences on the union of the two closed discs started on their boundary. Lemma~\ref{lem:mobius} still applies, but no M\"obius map sends two disjoint circles into one line, so the reduction to the real Key Lemma used in Sections~\ref{sec:A} and~\ref{sec:B} is not available. For a general M\"obius map the distortion factor in \eqref{eq:mobius} is only bounded by $(\max_i|\varphi'(y_0)|/|\varphi'(y_i)|)^{(q-1)/2}$, which can be exponential in $q$.
 
 \begin{problem}[Analytic curves]\label{prob:curve}
 Does $\mathrm{CKL}_{\rm sep}$ hold on a fixed analytic Jordan curve or arc, for instance an ellipse?
 \end{problem}
-For a conformal map $f$ the identity \eqref{eq:distortion} holds only up to factors $1+O(|z-w|^2)$, with constants controlled by the Schwarzian derivative of $f$, and these factors accumulate over the $q$ factors of $R_\bn$. A localization principle for $I_\tau$, with a bounded cost for each dyadic scale around $y_0$, would give a bound $C(D/\Delta)^A$, because there are about $\log_2(D/\Delta)$ such scales between $\Delta$ and $D$. By Theorem~\ref{thm:fail}, no such principle holds in the plane, even under mutual separation. We do not know whether it holds on a single analytic curve or on the union of two circles; the construction of Section~\ref{sec:fail} needs the centre and an unbounded number of concentric circles. On these sets such a principle would be one route to Problems~\ref{prob:2c} and~\ref{prob:curve}. (Note added in version~3.5: for analytic convex arcs of turning at most $\pi/4$ the answer to Problem~\ref{prob:curve} is yes; see item~(3) of the note in Section~\ref{sec:intro-results}.)
+For a conformal map $f$ the identity \eqref{eq:distortion} holds only up to factors $1+O(|z-w|^2)$, with constants controlled by the Schwarzian derivative of $f$, and these factors accumulate over the $q$ factors of $R_\bn$. A localization principle for $I_\tau$, with a bounded cost for each dyadic scale around $y_0$, would give a bound $C(D/\Delta)^A$, because there are about $\log_2(D/\Delta)$ such scales between $\Delta$ and $D$. By Theorem~\ref{thm:fail}, no such principle holds in the plane, even under mutual separation. We do not know whether it holds on a single analytic curve or on the union of two circles; the construction of Section~\ref{sec:fail} needs the centre and an unbounded number of concentric circles. On these sets such a principle would be one route to Problems~\ref{prob:2c} and~\ref{prob:curve}. (Note added in version~3.5: for analytic convex arcs of turning at most $\pi/4$ the answer to Problem~\ref{prob:curve} is yes; see item~(3) of the note in Section~\ref{sec:intro-results}. Added in version~3.7: the answer is yes for all analytic Jordan curves and arcs; see item~(6) there.)
 
 \begin{problem}[$\tau$-Leja sequences of the disc]\label{prob:disc}
 Are the Lebesgue constants of $\tau$-Leja sequences of $\Dbar$, $\tau<1$, polynomially bounded? Here the points need not lie on $\T$ (Remark~\ref{rem:C}(2)), and $\mathrm{CKL}_{\rm sep}$ fails on $\Dbar$ (Theorem~\ref{thm:fail}), so a proof must use the $\tau$-Leja property beyond the separation of Lemma~\ref{lem:R2}, for instance through a positive answer to Problem~\ref{prob:ckl} for $K=\Dbar$. The configurations of Section~\ref{sec:fail} with $3^{1-L}<\tau$ are not tails of $\tau$-Leja sequences of $\Dbar$ (Remark~\ref{rem:fail-scope}(1)), so they do not answer this problem.
@@ -852,6 +854,9 @@ A.~Irigoyen, \emph{A uniform bound for the Lagrange polynomials of Leja points f
 
 \bibitem[LP26]{LP}
 Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: the disc, convex arcs and general compact sets}, preprint, 2026.
+
+\bibitem[LGC26]{LGC}
+Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on plane graphs, smooth curves and Cantor sets}, companion preprint, 2026.
 
 \bibitem[LPS26]{LPS}
 Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: sets with corners and uniformly perfect sets}, companion preprint, 2026.

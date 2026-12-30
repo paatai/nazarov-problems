@@ -49,3 +49,7 @@ No statement had to be changed.
 ## The remark on lists with a large spread
 
 Section 6, item 6 of the hostile report combines lines C2 and P: (T4) holds if no short interval contains many frequencies. The auditor asked for one more reader. The integrator read it, and `paper/turan-constant-four-sets`, Theorem 1.3 contains a complete proof in a stronger form (absolute numbers, all measurable sets). This theorem has one proof and one reader.
+
+## Recorded
+
+30 December 2026, 06:15 PT. Published in commit 5374beaf8 (05:54 PT). Entered: `problems.yaml` (N129; its target stays `turan-exact-l2`), `catalog/openness/E1_uncertainty.md` (P004-Q5), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N129 stays **partial**, literature status STILL OPEN; no count changed.

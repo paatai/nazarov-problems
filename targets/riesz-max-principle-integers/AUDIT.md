@@ -74,3 +74,9 @@ Known: 0 < s < 1 (Eiderman, Nazarov), s = 1 (`targets/riesz-reflectionless-addit
 - Non-integer s with 4/3+η_d ≤ s ≤ d−1−η(d) that are not close from above to an integer satisfying the condition.
 
 For d ≤ 11 all integer orders 1 ≤ s ≤ d−1 are settled. The problem stays partial.
+
+## Recorded
+
+30 December 2026, 05:10 PT. Published in commit 6c9f31e88 (05:06 PT). Entered: `problems.yaml` (N047, N052), `catalog/openness/B_riesz.md` (P118-Q1, P092-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N047 and N052 stay **partial**, literature status unchanged; no count changed.
+
+30 December 2026, 06:15 PT. The final package (paper `riesz-max-principle-integers`, this file, sheet N047) was published in commit 502ef3c31 (05:55 PT). Entered: `papers` of N047 and N052 and `target` of N047 in `problems.yaml`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`.

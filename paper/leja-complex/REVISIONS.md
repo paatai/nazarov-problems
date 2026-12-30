@@ -245,3 +245,69 @@ Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plan
 ```
 
 No theorem, proof or number of a statement changed. `main.tex` md5 `486299a65e501cd080bff4c2eb5bb4e2`, `main.pdf` md5 `1037254750f871a694e52656015a27d6`, 22 pages.
+
+## Version 3.7 (06:16 PT, 30 December 2026): one later result; the paper stays FINAL
+
+1. `main.tex`, line 40 of the old text (version line; changed)
+   - Old:
+```
+\date{Version 3.6, 29 December 2026}
+```
+   - New:
+```
+\date{Version 3.7, 30 December 2026}
+```
+2. `main.tex`, line 166 of the old text (Section 1.4, note on later results, new item (6); inserted)
+   - Old:
+```
+where $C$ depends only on $K$ and $\tau$ \cite[Corollary~5]{LPS}; this improves the bound in~(2).
+```
+   - New:
+```
+where $C$ depends only on $K$ and $\tau$ \cite[Corollary~5]{LPS}; this improves the bound in~(2).
+\item (Added in version~3.7, 30 December 2026.) The Key Lemma holds, with other constants and also without mutual separation, for points of a finite union of pairwise disjoint Jordan curves and arcs of class $C^{1,\alpha}$, none of which lies inside one of the curves \cite[Corollary~6]{LGC}. So the answer to Problem~\ref{prob:curve} is yes, and the answer to Problem~\ref{prob:2c} is yes if the two circles lie outside each other. For two nested circles Problem~\ref{prob:2c} is open.
+```
+3. `main.tex`, line 169 of the old text (Section 1.4, sentence after the note; changed)
+   - Old:
+```
+remain open for general $K$, and so do Problem~\ref{prob:2c} and, for other curves, Problem~\ref{prob:curve}.
+```
+   - New:
+```
+remain open for general $K$, and so does Problem~\ref{prob:2c} for two nested circles.
+```
+4. `main.tex`, line 803 of the old text (Section 10, after Problem 10.2; inserted)
+   - Old:
+```
+Does $\mathrm{CKL}_{\rm sep}$ hold on the union of two disjoint circles $S_1\cup S_2$?
+\end{problem}
+```
+   - New:
+```
+Does $\mathrm{CKL}_{\rm sep}$ hold on the union of two disjoint circles $S_1\cup S_2$?
+\end{problem}
+(Note added in version~3.7: the answer is yes if the circles lie outside each other; see item~(6) of the note in Section~\ref{sec:intro-results}. For two nested circles the problem is open.)
+```
+5. `main.tex`, line 811 of the old text (Section 10, end of the text after Problem 10.3; changed)
+   - Old:
+```
+see item~(3) of the note in Section~\ref{sec:intro-results}.)
+```
+   - New:
+```
+see item~(3) of the note in Section~\ref{sec:intro-results}. Added in version~3.7: the answer is yes for all analytic Jordan curves and arcs; see item~(6) there.)
+```
+6. `main.tex`, line 858 of the old text (bibliography; inserted)
+   - Old:
+```
+\bibitem[LPS26]{LPS}
+```
+   - New:
+```
+\bibitem[LGC26]{LGC}
+Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on plane graphs, smooth curves and Cantor sets}, companion preprint, 2026.
+
+\bibitem[LPS26]{LPS}
+```
+
+No theorem, proof or number of a statement changed; the new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 dc866cd44c5da5cff18dacdd5613f091 (before: 486299a65e501cd080bff4c2eb5bb4e2), `main.pdf` 22 pages.

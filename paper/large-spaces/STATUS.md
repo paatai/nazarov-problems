@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**30 December 2026, 06:16 PT: a note after the proof of Theorem 5.3; the paper stays FINAL.** It is enough that the sections by initial intervals are uniformly large, even for infinitely many of them only: Theorem 4(a) of `paper/coefficient-problem-finite-subsystems` (draft, two paper audits running; problem N142, `targets/finite-subsystems-3/AUDIT.md`). One reference added. No theorem, proof or number of a statement changed; the new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 47defef19d37bfaf86998216fc32fc56 (before: 0a53a1ed89705ba7784e039bd3d14de2), `main.pdf` 13 pages.
+
 ## Dated note (30 December 2026, 01:20 PT); the paper stays FINAL
 
 New: a dated note at the end of Section 7 and two entries of the bibliography. The question on finite subsystems can be omitted in the equivalence of Theorem 1.5(a) (`paper/coefficient-problem-reduction`, Theorem 2), and L(K) ≤ C d(K)⁻⁶ ln(em) (`paper/coefficient-problem-martingales`, Corollary 4). Both statements passed a hostile audit and a blind reconstruction; both papers are final (version 1.1 each). **The new sentences were not read by the paper auditors.** No theorem, proof or number of a statement changed. Exact text: `REVISIONS.md`.

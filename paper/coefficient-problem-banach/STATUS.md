@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**30 December 2026, 06:16 PT: Remark 8.2, new part (c); the paper stays FINAL.** The two sets of indices can be chosen independently of the numbers a_j, with both norms at most C′|a|. Source: Theorem 1(a) of `paper/coefficient-problem-finite-subsystems` (draft, two paper audits running; problem N142, `targets/finite-subsystems-3/AUDIT.md`). One reference added. No theorem, proof or number of a statement changed; the new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 dd10258e2cbdf3e75335281456558bec (before: 3e6e5e26a1d84cc8346894cb712eda07), `main.pdf` 18 pages.
+
 # STATUS: "The coefficient problem in general Banach spaces", version 2.1
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**

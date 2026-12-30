@@ -47,7 +47,7 @@ Curated by Paata Ivanisvili
 
 **A stronger definition of "natural" (O1 of the audit), used on the sheet.** In ν ~ ν′ it is also asked that the potential is not smaller near N than on N. The measures of Theorem 3 have this property by construction, so Theorem 5(a) and its proof do not change, and more maps are natural. The audit proves that then almost no line of steepest descent ends on N. This proposition has one reader besides its author (the integrator); the sheet does not use it.
 
-**Not used: O2 of the audit.** The auditor also has a proof that a typical solution has no hidden continuum of this kind. So for typical solutions the reason for Theorem 5(a) is absent. This has not been checked by a second reader; see `second_reader_O2.md` for the statement. The sheet only says that it is not known whether natural data determine a typical solution.
+**O2 of the audit (not used at first; used since 30 December 2026, 06:00 PT, see the note at the end).** The auditor also has a proof that a typical solution has no hidden continuum of this kind. So for typical solutions the reason for Theorem 5(a) is absent. This has not been checked by a second reader; see `second_reader_O2.md` for the statement. The sheet only says that it is not known whether natural data determine a typical solution.
 
 ## What it means for the problem
 
@@ -64,3 +64,5 @@ Short searches of the constructor, of the auditor and of the integrator on 30 De
 ## Recorded
 
 30 December 2026, 04:29 PT. Published in commit 467cfd55d (04:21 PT). Entered: `problems.yaml` (N054; its target is this folder now), `catalog/openness/B_riesz.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N054 stays **partial** (last vote on version 2 of the sheet, 3 of 3; no vote on version 3 yet), literature status STILL OPEN; no count changed.
+
+**Added on 30 December 2026, 06:15 PT: O2 of the audit is used now.** Both auditors of `paper/pv-cauchy-gluing` checked the proof that a typical solution has no hidden continuum, and each has an own proof; a third reader checked the printed one. It is Theorem 1.2(c) of version 1.1 of the paper (final, commit babe29bbb), and it is in (M)(b) of the sheet. So natural data, in the abstract sense, separate the typical solutions in 𝓢(B); explicit data of this kind are not known.

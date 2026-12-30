@@ -56,3 +56,7 @@ The hostile report (Section 3.5) remarks that M3 and M4 also hold with the exact
 ## Not used
 
 The results of constructor B for small spread (`targets/turan-measurable-sharp-B`) are contained in Theorem 1.2 for |E| ≥ δ_0|I| (one group, K = 1). They had no audit and are not quoted.
+
+## Recorded
+
+30 December 2026, 06:15 PT. Published in commit 5374beaf8 (05:54 PT). Entered: `problems.yaml` (N129; its target stays `turan-exact-l2`), `catalog/openness/E1_uncertainty.md` (P004-Q5), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N129 stays **partial**, literature status STILL OPEN; no count changed.

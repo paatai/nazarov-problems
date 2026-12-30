@@ -54,3 +54,7 @@ Points 2 and 3 have one proof and one reader (the integrator). `code_integration
 ## Later text, not part of this record
 
 Constructor C froze a second text at 04:38 PT (in the exchange: `n129_C2b_audit_version.md`, md5 190745438e52d6ad7b6adfbbe12f53a5). It contains one removal step for the canonical measure at the cost log(4/δ) − 0.23, gaps ≤ 0.65/|I| without a factor, a theorem on mixtures of different kinds of lists, and an inequality for sets of almost full measure. **Its checks began at 04:52 PT and were not finished when this record was written.** So nothing from it is used here, in the papers or on the sheet. Its author calls it `constructor_C2.md`; the file with this name in the present folder is the first text.
+
+## Recorded
+
+30 December 2026, 06:15 PT. Published in commit 5374beaf8 (05:54 PT). Entered: `problems.yaml` (N129; its target stays `turan-exact-l2`), `catalog/openness/E1_uncertainty.md` (P004-Q5), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N129 stays **partial**, literature status STILL OPEN; no count changed.
