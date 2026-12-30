@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Output of functional_tests.py
+f>=0: smallest second difference 7.14e-03
+M'(0), M''(0): largest relative errors 1.3e-06 4.5e-03
+(3.1): largest quotient left/right 1.000000
+m=6,p=4,sigma=1: log||P(f(Pu)^a)||+6 sigma = -0.1783 (log L_6 = 0.3472)
+m=6,p=4,sigma=2: log||P(f(Pu)^a)||+6 sigma = 0.2041 (log L_6 = 0.3472)
+m=6,p=4,sigma=3: log||P(f(Pu)^a)||+6 sigma = 0.3252 (log L_6 = 0.3472)
+m=6,p=4,sigma=4: log||P(f(Pu)^a)||+6 sigma = 0.3442 (log L_6 = 0.3472)
+Section 3.6: violations 0

@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Output of entropy_tests.py
+smallest reserve: Corollary 1.3 8.15e-07, Theorem 1.1 5.13e-05
+smallest reserve: Lambda(z0)-mean over a circle 2.24e-04 (>=0), Lemma 2.4 6.91e-02 (>=0)
+Gaussian: Lambda-(S_0+log(1+s)) = [0.0, 0.0, 0.0]

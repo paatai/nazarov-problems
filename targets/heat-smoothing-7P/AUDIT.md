@@ -27,7 +27,7 @@ Audited text: `constructor_P.md`, md5 304d13131928498f41028d49c25ddede (frozen 0
 ## Fixes of the hostile audit, all carried out in `constructor_P_v2.md` (marked [F1] … [F7])
 F1 (I6) growth of Φ in Step 1 of Theorem 1 · F2 (I7) Costa's theorem at time 0 · F3 (I3) Lemma 2.1: the Phragmén–Lindelöf principle with the right reason · F4 (I1) Conjecture 5 deleted, Proposition C with its proof inserted, last sentence of Theorem 3(b), title and status lines · F5 (I2) the table of numerical tests: the tests missed all counterexamples, and one row was wrong · F6 (I4) remark at the end of Section 4 · F7 (I8) the paragraph "Meaning for N213" is heuristic · I5: Theorem 2 is not new, see `targets/heat-smoothing-7W` and item (xii) of the sheet. No statement of a theorem was changed.
 
-## The paper draft `paper/heat-smoothing-duality-functional` (version 0.9): which proof comes from where
+## The paper `paper/heat-smoothing-duality-functional` (version 1.0, final after two paper audits): which proof comes from where
 | Place in the paper | Source |
 |---|---|
 | Theorem 1.1, first step (Lemmas 2.2, 2.3) | constructor, Steps 1 and 2 |
@@ -37,12 +37,12 @@ F1 (I6) growth of Φ in Step 1 of Theorem 1 · F2 (I7) Costa's theorem at time 0
 | Lemma 3.1, Proposition 3.2 | constructor and blind reader; the pointwise inequality (3.1) is the blind reader's (shorter) |
 | Theorem 1.4(a) | constructor (shorter than the blind proof); the reduction in Remark 3.4 is the blind reader's |
 | Theorem 1.4(b), Proposition 3.5 | blind reader's coordinates (cleaner), the maximization at the end is shortened by the integrator |
-| Theorem 1.4(c), Proposition 3.6 | functions: hostile auditor; constant L_m: blind reader; the proof that L_m → ∞ (dominated convergence in place of Darboux' method): integrator; exact values: `table_L.py` |
-| **Theorem 1.4(d)**: M_f(σ) ≥ −C_α√(mσ) for f = x_1⋯x_m, 1/m ≤ σ ≤ 1 | hostile audit, 2.7 ("Other u"); derived again by the integrator, also for m ≡ 2 mod 4; check: `check_stretched.py` |
+| Theorem 1.4(c), Proposition 3.6 | functions: hostile auditor; constant L_m: blind reader; the proof that L_m → ∞ (dominated convergence in place of Darboux' method): integrator; exact values: `table_L.py`. For p ≥ 6 and all m ≥ 5 (end of Section 3.5, new in version 1.0): paper auditor 2, derived again by paper auditor 1 |
+| **Theorem 1.4(d)**: M_f(σ) ≥ −C_α√(mσ) for f = x_1⋯x_m, 1/m ≤ σ ≤ 1 | hostile audit, 2.7 ("Other u"); derived again by the integrator, also for m ≡ 2 mod 4; check: `check_stretched.py`. Odd m (new in version 1.0): paper auditor 2, derived again by paper auditor 1 |
 | **Proposition 1.5**: a weak decay of M_f is equivalent to the conjecture | hostile audit, 2.8; derived again by the integrator |
 | Remark 3.3: (SC) is true in Gauss space | integrator, from Theorem 1.1(b) of `paper/heat-smoothing-gauss-space` |
 
-**Not yet seen by two checkers, so not on the sheet:** the last three rows, the exact form of Theorem 1.2 and the new arrangement of Lemma 2.4. The two paper audits have to check them. (The sheet has one sentence of this kind: that the entropy in the proof of Theorem 1 is a Wehrl entropy; source: hostile audit, 4.3, and integrator.)
+**Not on the sheet:** the last three rows, the exact form of Theorem 1.2 and the new arrangement of Lemma 2.4. They had fewer than two readers in this target. Both paper audits (30 December 2026) derived them again and found them correct. (The sheet has one sentence of this kind: that the entropy in the proof of Theorem 1 is a Wehrl entropy; source: hostile audit, 4.3, and integrator.)
 
 ## Not used
 - Theorem 2 is not in the paper: its result is in `paper/heat-smoothing-gauss-space`, Theorem 1.2(c). Its two proofs here (Lemma 2.1 of the text, Lemma 5.A of the blind report) are further proofs.

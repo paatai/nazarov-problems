@@ -36,7 +36,7 @@
 \subjclass[2020]{Primary 47D07, 94A17; Secondary 35Q41, 42C10, 81S30}
 \keywords{entropy, free Schr\"odinger evolution, Wehrl entropy, coherent states, heat smoothing conjecture, tail spaces, Hamming cube}
 \begin{abstract}
-Let $S_\tau$ be the differential entropy of the density $|e^{i\tau\Delta}R|^2$, where $R$ is a Schwartz function on $\R^n$ with $\|R\|_2=1$. We prove that for every $\sigma>0$ the average of $S_\tau$ with the weight $\sigma/(\pi(\sigma^2+\tau^2))$ is at most $S_0+n\log(1+4\sigma\|\nabla R\|_2^2/n)$, with equality for centred real Gaussian functions. The reason is that the Wehrl entropy of $R$, as a function of the complex width of the coherent states, is superharmonic up to an explicit term. In the second part we study a functional on the Hamming cube that is connected with the heat smoothing conjecture of Mendel and Naor. For $p>2$, $\alpha=1-\frac2p$ and a real function $f$ let $M_f(\sigma)$ be the logarithm of the supremum of $\M f\,(e^{-\sigma N}u)^\alpha e^{-\sigma N}v$ over all $u\ge0$ and $v$ with $L^2$ norm one, so that $M_f(0)=\log\|f\|_p$. If $M_f$ were convex for all $f$ without Walsh terms of degree less than $d$, the conjecture would be true with the best possible constant. We show that $M_f$ is convex for $f\ge0$, and that $M_f''(0)\ge0$ if $f$ has no zeros. But for every $p>2$ the function $M_f$ is not convex for $f=x_1x_2\cdots x_m$ if $m$ is large, and for $p=4$ this is so for $m=6$. For these $f$ and even $m$ the decay of $e^{M_f(\sigma)}$ on $[\frac1m,1]$ is not faster than $e^{-C\sqrt{m\sigma}}$. So the conjecture cannot be proved in this way. It remains open for every $p>2$, and so does an inequality for the derivative at $\sigma=0$ that would also give the best constant.
+Let $S_\tau$ be the differential entropy of the density $|e^{i\tau\Delta}R|^2$, where $R$ is a Schwartz function on $\R^n$ with $\|R\|_2=1$. We prove that for every $\sigma>0$ the average of $S_\tau$ with the weight $\sigma/(\pi(\sigma^2+\tau^2))$ is at most $S_0+n\log(1+4\sigma\|\nabla R\|_2^2/n)$, with equality for $R(x)=c\,e^{-|x|^2/4v}$, $v>0$. The reason is that the Wehrl entropy of $R$, as a function of the complex width of the coherent states, is superharmonic up to an explicit term. In the second part we study a functional on the Hamming cube that is connected with the heat smoothing conjecture of Mendel and Naor. For $p>2$, $\alpha=1-\frac2p$ and a real function $f$ let $M_f(\sigma)$ be the logarithm of the supremum of $\M f\,(e^{-\sigma N}u)^\alpha e^{-\sigma N}v$ over all $u\ge0$ and $v$ with $L^2$ norm one, so that $M_f(0)=\log\|f\|_p$. If $M_f$ were convex for all $f$ without Walsh terms of degree less than $d$, the conjecture would be true with the best possible constant. We show that $M_f$ is convex for $f\ge0$, and that $M_f''(0)\ge0$ if $f$ has no zeros. But for every $p>2$ the function $M_f$ is not convex for $f=x_1x_2\cdots x_m$ if $m$ is large, and for $p=4$ this is so for $m=6$. For these $f$ the decay of $e^{M_f(\sigma)}$ on $[\frac1m,1]$ is not faster than $e^{-C\sqrt{m\sigma}}$. So the conjecture cannot be proved in this way. It remains open for every $p>2$, and so does an inequality for the derivative at $\sigma=0$ that would also give the best constant.
 \end{abstract}
 \maketitle
 
@@ -76,7 +76,7 @@ Let $R\in\cS(\R^n)$, $\|R\|_2=1$. The function $W(z)+\frac n2\log\re z$ is super
 
 Up to an explicit term, the boundary values of $W$ on the line $\re z=0$ are the entropies $S_\tau$. So the first step in the proof of Theorem~\ref{thm:entropy} is the minimum principle. The second step is an upper bound for the derivative of $W$ on the real axis; see Section~\ref{sec:entropy}.
 
-We did not find Theorems~\ref{thm:entropy} and~\ref{thm:wehrl} in the literature. The entropy $S_\tau$ of a free wave packet as a function of the time was studied by Grabowski \cite{Gra81,Gra86}; see also Garbaczewski \cite{Gar05}. The inequality of Hirschman \cite{Hir57} and Beckner \cite{Bec75} bounds the sum of $S_0$ and of the entropy of $|\hat R|^2$ from below. The Wehrl entropy for a fixed $z$ is at least $n$, by a theorem of Lieb \cite{Lie78}, with equality only if $R$ itself is a coherent state of width $z$, up to a constant factor (Carlen \cite{Car91}); see Frank \cite{Fra23} for recent results and references. The change of $W$ with the width $z$ seems not to have been considered in this form.
+We did not find Theorems~\ref{thm:entropy} and~\ref{thm:wehrl} in the literature. The entropy $S_\tau$ of a free wave packet as a function of the time was studied by Grabowski \cite{Gra81,Gra86}; see also Garbaczewski \cite{Gar05}. The inequality of Hirschman \cite{Hir57} and Beckner \cite{Bec75} bounds the sum of $S_0$ and of the entropy of $|\hat R|^2$ from below. The Wehrl entropy for a fixed $z$ is at least $n$, by a theorem of Lieb \cite{Lie78}, with equality only if $R$ itself is a coherent state of width $z$, up to a constant factor (Carlen \cite{Car91}); see Frank \cite{Fra23} for recent results and references. The entropy of the density $(a,k)\mapsto|\ip{g_{a,k}}R|^2$, where the $g_{a,k}$ are the phase space translates of another state $g$, for example of a squeezed state, was studied by Bu\v{z}ek, Keitel and Knight \cite{BKK95}; for squeezed states they reduce the lower bound to the theorem of Lieb by a unitary transformation. We did not find a study of $W$ as a function of the complex width~$z$.
 
 There is an equivalent inequality in Gauss space. Let $\gamma$ be the standard Gaussian measure on $\R^n$ and $N=-\Delta+x\cdot\nabla$.
 
@@ -115,12 +115,12 @@ Let $0<\alpha<1$, and let $f\ne0$ be a real function on $\{-1,1\}^n$.
 \begin{enumerate}
 \item[(a)] If $f\ge0$, then $M_f$ is convex on $[0,\infty)$.
 \item[(b)] If $f$ has no zeros, then $M_f$ is smooth on some interval $[0,\sigma_f)$, and $M_f''(0)\ge0$.
-\item[(c)] Let $f=x_1x_2\cdots x_m$ on $\{-1,1\}^m$, so that $f\in\cT_m$ and $|f|=1$. If $m\ge m_0(\alpha)$, then $M_f$ is not convex, and \eqref{eq:strong} with $d=m$ is false for all large $\sigma$. For $p=4$ this is so for $m=6$.
-\item[(d)] There is a constant $C_\alpha$ such that $M_f(\sigma)\ge-C_\alpha\sqrt{m\sigma}$ for all even $m$, $f=x_1x_2\cdots x_m$ and $\frac1m\le\sigma\le1$.
+\item[(c)] Let $f=x_1x_2\cdots x_m$ on $\{-1,1\}^m$, so that $f\in\cT_m$ and $|f|=1$. If $m\ge m_0(\alpha)$, then $M_f$ is not convex, and \eqref{eq:strong} with $d=m$ is false for all large $\sigma$. For $p=4$ this is so for $m=6$, and for every $p\ge6$ it is so for all $m\ge5$.
+\item[(d)] There is a constant $C_\alpha$ such that $M_f(\sigma)\ge-C_\alpha\sqrt{m\sigma}$ for all $m\ge1$, $f=x_1x_2\cdots x_m$ and $\frac1m\le\sigma\le1$.
 \end{enumerate}
 \end{theorem}
 
-An exact formula for $M_f''(0)$ is in Proposition~\ref{prop:second}. By (c), for no $p>2$ can the conjecture be proved with \eqref{eq:strong} or with the convexity of $M_f$. By (d) a smaller constant in \eqref{eq:strong} does not help: there are no $c>0$ and $C<\infty$ such that $\M f(P_\sigma u)^\alpha P_\sigma v\le Ce^{-cd\sigma}\|f\|_p\|u\|_2^\alpha\|v\|_2$ for all $d$, all $f\in\cT_d$ and all $\sigma\ge0$, $u\ge0$ and $v$. By (b) the failure is not visible to second order at $\sigma=0$. It is also easily missed in small dimensions: the function $u$ in our proof of (c) is concentrated at two opposite points of the cube, and for $p=4$ it gives nothing for $m\le5$.
+An exact formula for $M_f''(0)$ is in Proposition~\ref{prop:second}. By (c), for no $p>2$ can the conjecture be proved with \eqref{eq:strong} or with the convexity of $M_f$. By (d) a smaller constant in \eqref{eq:strong} does not help: there are no $c>0$ and $C<\infty$ such that $\M f(P_\sigma u)^\alpha P_\sigma v\le Ce^{-cd\sigma}\|f\|_p\|u\|_2^\alpha\|v\|_2$ for all $d$, all $f\in\cT_d$ and all $\sigma\ge0$, $u\ge0$ and $v$. By (b) the failure is not visible to second order at $\sigma=0$. It is also easily missed in small dimensions: for $p=4$ the function $u$ in our proof of (c) is concentrated at two opposite points of the cube, and it gives nothing for $m\le5$.
 
 A weak form of the decay, without an exact rate, is nevertheless equivalent to the conjecture.
 
@@ -129,7 +129,7 @@ Let $p>2$. Inequality \eqref{eq:HS} holds with some $c_p>0$ if and only if there
 \end{proposition}
 
 \subsection{What remains open}\label{sec:open}
-The conjecture is open for every $p>2$, and nothing in this paper changes the known rates. Inequality \eqref{eq:SC} is also open. It is not refuted by Theorem~\ref{thm:M}: for $f=x_1\cdots x_m$, $d=m$ we have $|R|=1$, and \eqref{eq:SC} is an equality. Its analogue in Gauss space is true (Remark~\ref{rem:gaussSC}).
+The conjecture is open for every $p>2$, and nothing in this paper changes the known rates. Inequality \eqref{eq:SC} is also open. It is not refuted by Theorem~\ref{thm:M}: for $f=x_1\cdots x_m$, $d=m$ we have $|R|=1$, and \eqref{eq:SC} is an equality. Its analogue in Gauss space is true (Remark~\ref{rem:gaussSC}). Since $\M|R|\,N|R|\le\M R\,NR$, inequality \eqref{eq:SC} would give $\M R\,NR\ge\frac d{1+\alpha}\M R^2$. This would remove the logarithms from the main estimate in \cite{Cort26}, which says that $\M R\,NR\ge\frac d{1024(1+\lfloor\log_2d\rfloor)^2}\,\M R^2$.
 
 \section{The entropy inequality}\label{sec:entropy}
 \subsection{A holomorphic extension}
@@ -436,8 +436,14 @@ L_6^2=2^{-5/2}\Bigl(1+\frac{15}4+\frac{15}{16}+\frac{361}{64}\Bigr)=2^{-5/2}\cdo
 
 For $p=\frac52,3,4,6,8,10,20$ the smallest $m$ with $L_m>1$ is $5,5,6,6,7,7,8$, and the values of $L_8$ are $22.1$, $18.7$, $11.1$, $5.1$, $3.1$, $2.3$, $1.2$ (rounded; the numbers $\kappa_j$ were computed in rational arithmetic).
 
+It remains to prove the statement for $p\ge6$ in Theorem~\ref{thm:M}(c). The numbers above belong to the function $u$ in the proof of Proposition~\ref{prop:char}, and for large $p$ another function is better. Let $m=5$, $\mathsf S=x_1+\dots+x_5$ and $\rho=e^{-\sigma}$, and let $u$ be the indicator function of the set $\{|\mathsf S|\ge3\}$. Then $\M u=\M u^2=\frac38$, and the Walsh coefficients of $u/\M u$ are $\frac13$ and $-\frac13$ at the sets with two and four elements, and $0$ at the sets with an odd number of elements. In $(P_\sigma u/\M u)^\alpha$ the coefficients at these sets are $\rho^2(\frac\alpha3+O(\rho))$ and $\rho^4\bigl(-\frac\alpha3+3\alpha(\alpha-1)\frac19+O(\rho)\bigr)$, since a set of four elements has three partitions into pairs. As in the proof of Proposition~\ref{prop:char} we get
+\[
+\liminf_{\sigma\to\infty}\bigl(M_f(\sigma)+5\sigma\bigr)\ge\frac12\log\Bigl(\bigl(\tfrac38\bigr)^\alpha q(\alpha)\Bigr),\qquad q(\alpha)=1+\frac{10}9\alpha^2+\frac59\alpha^2(2-\alpha)^2 .
+\]
+Here $q'=\frac{20}9\bigl(1-(1-\alpha)^3\bigr)$ and $q''=\frac{20}3(1-\alpha)^2$. For $\frac23\le\alpha\le1$ we have $q\,q''\le\frac83\cdot\frac{20}{27}<2$ and $(q')^2>4$, so $\log q(\alpha)-\alpha\log\frac83$ is concave on this interval. It is $0$ for $\alpha=1$, and it is positive for $\alpha=\frac23$, because $q(\frac23)^3=(\frac{1409}{729})^3>(\frac83)^2$. Hence $(\frac38)^\alpha q(\alpha)>1$ for $\frac23\le\alpha<1$, that is, for all $p\ge6$. So for $p\ge6$ inequality \eqref{eq:strong} with $d=m$ is false for $m=5$ and large $\sigma$. If it is false for $m$, then it is false for $m+1$: take the same $u$, and multiply $v$ by $x_{m+1}$. By Proposition~\ref{prop:chain}(a) $M_f$ is not convex in these cases.
+
 \subsection{Characters at a fixed time: proof of Theorem~\ref{thm:M}(d)}
-Let $m$ be even, $f=x_1\cdots x_m$, $\frac1m\le\sigma\le1$, $\rho=e^{-\sigma}$ and $\mathsf S=x_1+\dots+x_m$. For $\psi\in\R$ we have $\M fe^{i\psi\mathsf S}=(i\sin\psi)^m$, so
+First let $m$ be even, $f=x_1\cdots x_m$, $\frac1m\le\sigma\le1$, $\rho=e^{-\sigma}$ and $\mathsf S=x_1+\dots+x_m$. For $\psi\in\R$ we have $\M fe^{i\psi\mathsf S}=(i\sin\psi)^m$, so
 \begin{equation}\label{eq:sin}
 (-1)^{m/2}\,\M f\cos(\psi\mathsf S)=\sin^m\psi\ge0 .
 \end{equation}
@@ -459,8 +465,9 @@ Now $\lambda\cos\varphi=\cos\theta$, so $\lambda^{-2}=\cos^2\varphi\,(1+e^{2\sig
 \]
 Let $k=1+\lceil\sqrt{m\sigma}\,\rceil$. As $m\sigma\ge1$, we have $2\le k\le3\sqrt{m\sigma}$, and $-\log b_k\le C_\alpha\log k$ because $b_kk^{1+\alpha}$ has a positive limit. So
 \[
--M_f(\sigma)\le\frac{8m\sigma}k+k\log2+C_\alpha\log k+\log2\le C_\alpha'\sqrt{m\sigma} .\qed
+-M_f(\sigma)\le\frac{8m\sigma}k+k\log2+C_\alpha\log k+\log2\le C_\alpha'\sqrt{m\sigma} .
 \]
+Now let $m$ be odd and $f'=x_1\cdots x_{m-1}$. If $u$ and $v'$ do not depend on $x_m$ and $v=x_mv'$, then $\M f(P_\sigma u)^\alpha P_\sigma v=e^{-\sigma}\M f'(P_\sigma u)^\alpha P_\sigma v'$. So $M_f(\sigma)\ge M_{f'}(\sigma)-\sigma$, and for $(m-1)\sigma\ge1$ the claim follows from the even case, since $\sigma\le\sqrt{m\sigma}$. If $(m-1)\sigma<1$, then $1\le m\sigma<2$, and the choice $u=1$, $v=f$ gives $M_f(\sigma)\ge-m\sigma\ge-2\sqrt{m\sigma}$.\qed
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -468,6 +475,8 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \begin{thebibliography}{HMO17}
 
 \bibitem[Bec75]{Bec75} W.~Beckner, \emph{Inequalities in Fourier analysis}, Ann.\ of Math.\ (2) \textbf{102} (1975), no.~1, 159--182.
+
+\bibitem[BKK95]{BKK95} V.~Bu\v{z}ek, C.~H.~Keitel, P.~L.~Knight, \emph{Sampling entropies and operational phase-space measurement. I. General formalism}, Phys.\ Rev.\ A \textbf{51} (1995), no.~3, 2575--2593.
 
 \bibitem[Car91]{Car91} E.~A.~Carlen, \emph{Some integral identities and inequalities for entire functions and their application to the coherent state transform}, J.\ Funct.\ Anal.\ \textbf{97} (1991), no.~1, 231--249.
 
@@ -479,9 +488,9 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[Gar05]{Gar05} P.~Garbaczewski, \emph{Differential entropy and time}, Entropy \textbf{7} (2005), no.~4, 253--299; arXiv:quant-ph/0408192.
 
-\bibitem[Gra81]{Gra81} M.~Grabowski, \emph{The spreading of free wave packets and the entropy of position}, J.\ Math.\ Phys.\ \textbf{22} (1981), 303--305.
+\bibitem[Gra81]{Gra81} M.~Grabowski, \emph{The spreading of free wave packets and the entropy of position}, J.\ Math.\ Phys.\ \textbf{22} (1981), no.~2, 303--305.
 
-\bibitem[Gra86]{Gra86} M.~Grabowski, \emph{The entropy of position and the spreading of wave packets}, Rep.\ Math.\ Phys.\ \textbf{24} (1986), 327--331.
+\bibitem[Gra86]{Gra86} M.~Grabowski, \emph{The entropy of position and the spreading of wave packets}, Rep.\ Math.\ Phys.\ \textbf{24} (1986), no.~3, 327--331.
 
 \bibitem[Gro75]{Gro75} L.~Gross, \emph{Logarithmic Sobolev inequalities}, Amer.\ J.\ Math.\ \textbf{97} (1975), no.~4, 1061--1083.
 
@@ -499,7 +508,7 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[MN14]{MN14} M.~Mendel, A.~Naor, \emph{Nonlinear spectral calculus and super-expanders}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{119} (2014), 1--95; arXiv:1207.4705.
 
-\bibitem[Weh79]{Weh79} A.~Wehrl, \emph{On the relation between classical and quantum-mechanical entropy}, Rep.\ Math.\ Phys.\ \textbf{16} (1979), 353--358.
+\bibitem[Weh79]{Weh79} A.~Wehrl, \emph{On the relation between classical and quantum-mechanical entropy}, Rep.\ Math.\ Phys.\ \textbf{16} (1979), no.~3, 353--358.
 
 \end{thebibliography}
 \end{document}
