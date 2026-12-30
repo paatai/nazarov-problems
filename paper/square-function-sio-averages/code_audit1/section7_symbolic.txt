@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+Output of section7_symbolic.py
+H_x (P, -Q, P - Q) H_y (P, P - R, -R) H_z (Q - R, Q, -R)
+divergences [0, 0, 0]
+H(16 area^2) [0, 0, 0]
+[Hx,Hy]=Hy-Hx True [Hx,Hz]=-Hx-Hz True [Hy,Hz]=Hy-Hz True
+Jacobian/8e^{6rho}: 1
+Hx in coordinates (rho,t,gamma): [0, 0, 0]
+Hy in coordinates (rho,t,gamma): [0, 0, 0]
+Hz in coordinates (rho,t,gamma): [0, 0, 0]
+E in coordinates (rho,t,gamma): [0, 0, 0]
+Lemma 7.2: lhs - (4 lambda+1)(u-v) = {}
+(7.5) first equality: 0

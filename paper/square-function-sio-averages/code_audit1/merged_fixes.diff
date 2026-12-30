@@ -1,0 +1,129 @@
+Curated by Paata Ivanisvili
+--- a/paper/square-function-sio-averages/main.tex (md5 1c992c659ecf0761087f0bf0b2aa7ec9)
++++ b/paper/square-function-sio-averages/main.tex
+@@ -17,8 +17,6 @@
+ 
+ \newcommand{\R}{\mathbb{R}}
+ \newcommand{\Z}{\mathbb{Z}}
+-\newcommand{\E}{\mathbb{E}}
+-\renewcommand{\P}{\mathbb{P}}
+ \newcommand{\cA}{\mathcal A}
+ \newcommand{\cC}{\mathcal C}
+ \newcommand{\cE}{\mathcal E}
+@@ -37,7 +35,6 @@
+ \newcommand{\fc}{\mathfrak c}
+ \newcommand{\Dabr}{D{\fontencoding{T1}\selectfont\k{a}}browski}
+ \DeclareMathOperator{\supp}{supp}
+-\DeclareMathOperator{\spann}{span}
+ \DeclareMathOperator{\tr}{tr}
+ \DeclareMathOperator{\dv}{div}
+ \DeclareMathOperator{\area}{area}
+@@ -71,7 +68,7 @@
+ \]
+ The \emph{singular integral with the kernel $K$} is bounded on $L^2(\mu)$ with norm $\mathsf N$ if $\mathsf N$ is the smallest number with $\|T_{K,\delta}(f\mu)\|_{L^2(\mu)}\le\mathsf N\|f\|_{L^2(\mu)}$ for all $\delta>0$ and all $f\in L^2(\mu)$ with bounded support.
+ 
+-Jaye, Nazarov and Tolsa \cite[Theorem~1.3]{JNT18} proved that the following conditions are equivalent if $\mu$ has no atoms.
++Jaye, Nazarov and Tolsa \cite[Theorem~1.3]{JNT18} proved, for $d\ge2$, that the following conditions are equivalent if $\mu$ has no atoms. (The case $d=1$ follows if one regards $\R$ as a line in $\R^2$: every kernel $K$ in (i) for $d=1$ is the restriction to this line of the kernel $K(|x|)\,g(\frac x{|x|})$ on $\R^2$, where $g\in C^\infty(S^1)$ is odd and $g(1,0)=1$.)
+ \begin{itemize}
+ \item[(i)] All singular integrals with odd kernels $K\in C^\infty(\R^d\setminus\{0\})$ that satisfy $|\partial^\alpha K(x)|\le C_\alpha|x|^{-s-|\alpha|}$ for all multi-indices $\alpha$ are bounded on $L^2(\mu)$.
+ \item[(ii)] All singular integrals with kernels $\psi(|x|)\,x|x|^{-s-1}$ are bounded on $L^2(\mu)$, where $\psi\in C^\infty((0,\infty))$ and $|\psi^{(k)}(t)|\le C_kt^{-k}$ for all $k\ge0$.
+@@ -86,7 +83,7 @@
+ \end{equation}
+ and $L$ runs through the affine $s$-planes.
+ \end{itemize}
+-The left side of \eqref{eq:wolff} is the \emph{Wolff energy} of $\mu|_Q$; with the additional factor it is the \emph{Jones energy}. (In \cite[Theorem~1.3]{JNT18} condition (ii) is stated for $\psi\in C^\infty([0,\infty))$, and the growth condition in (iv) is not repeated from \cite[Theorem~1.2]{JNT18}; see \cite[Section~1.1]{SFD}.) Clearly (i) implies (ii), and (ii) implies (iii) by a direct argument with random signs \cite[Section~1.4]{JNT18}, which goes back to David and Semmes \cite{DS91} and Mattila and Preiss \cite{MP95}. That (iii) implies (iv) is proved in \cite[Theorems~1.1 and~1.2]{JNT18} by compactness. That (iv) implies (i) is due to Mateu, Prat and Verdera \cite{MPV05} for $s\notin\Z$ (see \cite[Appendix~A]{JN19}) and to Girela-Sarri\'on \cite{GS19} for $s\in\Z$. The authors of \cite{JNT18} write (p.~6 of the arXiv version): ``Proving that (iii) implies (ii) or (ii) implies (i) without going through (iv) appears to be non-trivial. (At least we do not know how to do that.)''
++The left side of \eqref{eq:wolff} is the \emph{Wolff energy} of $\mu|_Q$; with the additional factor it is the \emph{Jones energy}. (In \cite[Theorem~1.3]{JNT18} condition (ii) is stated for $\psi\in C^\infty([0,\infty))$, and the growth condition in (iv) is not repeated from \cite[Theorem~1.2]{JNT18}; see \cite[Section~1.1]{SFD}.) Clearly (i) implies (ii), and (ii) implies (iii) by a direct argument with random signs \cite[Section~1.4]{JNT18}, which goes back to David and Semmes \cite{DS91} and Mattila and Preiss \cite{MP95}. (In (ii) no uniform bound is assumed. By the closed graph theorem for the map $\psi\mapsto(T_{K_\psi,\delta})_{\delta>0}$, $K_\psi(x)=\psi(|x|)x|x|^{-s-1}$, from the Fr\'echet space of the functions $\psi$ in (ii) to the bounded families of operators on $L^2(\mu)$, the norms are at most $C_\mu\max_{k\le k_\mu}\sup_{t>0}t^k|\psi^{(k)}(t)|$; so they are bounded uniformly in the signs.) That (iii) implies (iv) is proved in \cite[Theorems~1.1 and~1.2]{JNT18} by compactness. That (iv) implies (i) is due to Mateu, Prat and Verdera \cite{MPV05} for $s\notin\Z$ (see \cite[Appendix~A]{JN19}) and to Girela-Sarri\'on \cite{GS19} for $s\in\Z$. The authors of \cite{JNT18} write (p.~6 of the arXiv version): ``Proving that (iii) implies (ii) or (ii) implies (i) without going through (iv) appears to be non-trivial. (At least we do not know how to do that.)''
+ 
+ Proofs that do not go through (iv) were given in \cite{SFD} for $0<s\le1$ and in \cite{SFR} for $1<s<d$ if $\min(s,d-s)\le14$ or $d\le58$, and for some other pairs. (For $s<1$ the density of the Wolff energy appears in \cite{SFD} as an intermediate quantity.) These proofs are direct, without compactness, and for these pairs the $s$-Riesz transform, that is, the kernel $x|x|^{-s-1}$ alone, suffices in (ii). In this paper we give a proof that works for all $s$ and $d$. It uses compactness, and it does not say anything about the Riesz transform alone.
+ 
+@@ -135,7 +132,7 @@
+ \end{equation}
+ \end{theorem}
+ 
+-For $s\notin\Z$ the statements of Theorems~\ref{thm:first} and~\ref{thm:second} can be obtained from known results through the Wolff energy, see Section~\ref{ss:compare}; then only the proofs are new. As far as we know the following is new: Theorem~\ref{thm:local}; Theorem~\ref{thm:first} for integers $s$; Theorem~\ref{thm:second}, with a proof in which no energies and no planes occur; and the proof of Corollary~\ref{cor:main} for the pairs $(s,d)$ that are not covered by \cite{SFD,SFR}.
++For $s\notin\Z$ the statements of Theorems~\ref{thm:first} and~\ref{thm:second} can be obtained from known results and \eqref{eq:cmp2}, through the Wolff energy, see Section~\ref{ss:compare}; then only the proofs are new. As far as we know the following is new: Theorem~\ref{thm:local}; Theorem~\ref{thm:first} for integers $s$ (for $s>1$ and the pairs covered by \cite{SFR}, the inequality \eqref{eq:first} with the additional term $\Lambda^2\nu(\R^d)$ on the right side, and for large $N$, follows from \cite[Lemma~7.2 and the proof of Theorem~1.5]{SFR} by an expansion of $k\in\cA$ in spherical harmonics); Theorem~\ref{thm:second}, with a proof in which no energies and no planes occur; and the proof of Corollary~\ref{cor:main} for the pairs $(s,d)$ that are not covered by \cite{SFD,SFR}.
+ 
+ \subsection{Comparison with the energies}\label{ss:compare}
+ How close are the averages $A_\nu$ to condition (iv)? Let $\theta(x,t)=t^{-s}\nu(B(x,t))$.
+@@ -151,7 +148,7 @@
+ 
+ The first inequality is trivial, because $A_\nu\le\theta$. The other two are proved in Section~\ref{s:compare} by a compactness argument at one scale; they are not used in the proofs of the theorems. For $s\notin\Z$ and the differences $\theta(x,t)-\theta(x,2t)$ in place of $A_\nu(x,t)$ the inequality \eqref{eq:cmp2} is a theorem of Chousionis, Prat and Tolsa \cite{CPT16}.
+ 
+-So Theorem~\ref{thm:first} is not weaker than (iii)$\Rightarrow$(iv). If $s\notin\Z$, then its left side is comparable to the Wolff energy of $\nu$; the statement of Theorem~\ref{thm:first} is then contained in \cite[Theorem~3.1]{JNT18}, and with an additional term $\Lambda^2\nu(\R^d)$ it was proved in \cite[Theorem~1.7]{SFR} without compactness. If $s\in\Z$, then by \eqref{eq:cmp3} the theorem contains, for finite measures, the bound of the Jones energy in \cite[Theorem~3.2]{JNT18}. In both cases we obtain a new proof of (iii)$\Rightarrow$(iv).
++So Theorem~\ref{thm:first} is not weaker than (iii)$\Rightarrow$(iv). If $s\notin\Z$, then its left side is comparable to the Wolff energy of $\nu$; the statement of Theorem~\ref{thm:first} is then contained, for $d\ge2$, in \cite[Theorem~3.1]{JNT18}, and with an additional term $\Lambda^2\nu(\R^d)$ it was proved in \cite[Theorem~1.7]{SFR} without compactness. If $s\in\Z$, then by \eqref{eq:cmp3} the theorem contains, for finite measures, the bound of the Jones energy in \cite[Theorem~3.2]{JNT18}. In both cases we obtain a new proof of (iii)$\Rightarrow$(iv).
+ 
+ \subsection{In which sense the proof avoids the energies}\label{ss:sense}
+ The proof of Corollary~\ref{cor:main} neither uses nor estimates the energies, and it does not use any theorem that starts from (iv), in particular not the implications (iv)$\Rightarrow$(i) of \cite{MPV05} and \cite{GS19}. The only quantities between $S_\nu$ and $T_{K,\delta}\nu$ are the averages $A_\nu$. In the proof of Theorem~\ref{thm:second} there are no planes and no compactness. In the proof of Theorem~\ref{thm:local} planes occur as limits of measures, and for integers $s$ we use the distances of the points of a single rescaled measure to its limit plane; no sum of such distances over the scales is estimated. Three points should be kept in mind.
+@@ -166,7 +163,7 @@
+ 
+ Tolsa \cite{Tol17} and Chousionis, Prat and Tolsa \cite{CPT16} studied the square function of the differences $\theta(x,t)-\theta(x,2t)$, which are averages with radial cancellation, with a kernel that is not smooth. In \cite{Tol17} this square function characterizes, for $s=1$ and $d=2$, the measures for which the Cauchy transform is bounded; the proof uses a corona decomposition.
+ 
+-The proof of Theorem~\ref{thm:local} has several predecessors. Blow-ups for which the square function tends to $0$, and the measures that arise as their limits, are the main tool in \cite{JNT18}; there the cubes at which one blows up have to be selected, and cubes that are dominated by larger ones are removed \cite[Section~8]{JNT18}. For the growth of the limit measures (Lemma~\ref{lem:large} below) we use the argument of Mattila and Preiss \cite{MP95} in the form of \cite[Lemmas~4.2--4.4]{JNT18}: a Taylor expansion at a basis of points of the support and the trace of the second derivative. What is new is the local inequality \eqref{eq:local}: if it fails for a sequence of measures, then one obtains bounds for the averages of these measures at all scales, and these bounds grow only like powers of the logarithm of the scale. Then Lemma~\ref{lem:large} together with its counterpart at small scales, Lemma~\ref{lem:small}, suffices, and no selection of cubes is needed. The second part of the proof, for integers $s$, is related to the ``cylindrical blow-up'' in \cite[Section~11]{JNT18}. There the distances to the plane are normalized by a $\beta$-number, and the limit is a harmonic function; here the averages with cancellation are normalized, and the translation invariance \eqref{eq:translation} takes the place of an estimate for $\beta$-numbers. Theorem~\ref{thm:second} for $s>1$ is proved with the forms of three points from \cite{SFR}; the point is that the positivity of the pair $(s,d)$, which is needed in \cite{SFR}, was used there only to bound averages with cancellation. The reduction of $s\le1$ to $s+1$ in Section~\ref{s:small} is new as far as we know.
++The proof of Theorem~\ref{thm:local} has several predecessors. Blow-ups for which the square function tends to $0$, and the measures that arise as their limits, are the main tool in \cite{JNT18}; there the cubes at which one blows up have to be selected, and cubes that are dominated by larger ones are removed \cite[Section~8]{JNT18}. For the growth of the limit measures (Lemma~\ref{lem:large} below) we use the argument of Mattila and Preiss \cite{MP95} in the form of \cite[Lemmas~4.2--4.4]{JNT18}: a Taylor expansion at a basis of points of the support and the trace of the second derivative. What is new is the local inequality \eqref{eq:local}: if it fails for a sequence of measures, then one obtains bounds for the averages of these measures at all scales, and these bounds grow only like powers of the logarithm of the scale. Then Lemma~\ref{lem:large} together with its counterpart at small scales, Lemma~\ref{lem:small}, suffices, and no selection of cubes is needed. The second part of the proof, for integers $s$, is related to the ``cylinder blow-up argument'' in \cite[Section~11]{JNT18}. There the distances to the plane are normalized by a $\beta$-number, and the limit is a harmonic function; here the averages with cancellation are normalized, and the translation invariance \eqref{eq:translation} takes the place of an estimate for $\beta$-numbers. Theorem~\ref{thm:second} for $s>1$ is proved with the forms of three points from \cite{SFR}; the point is that the positivity of the pair $(s,d)$, which is needed in \cite{SFR}, was used there only to bound averages with cancellation. The reduction of $s\le1$ to $s+1$ in Section~\ref{s:small} is new as far as we know.
+ 
+ \subsection{Idea of the proofs}\label{ss:idea}
+ \emph{Theorem~\ref{thm:local}.} Suppose that \eqref{eq:local} fails for some $\eps$ and arbitrarily large $C_\eps$. We translate $x$ to $0$, dilate $t$ to $1$ and normalize the mass. This gives a sequence of measures $\nu_j$ for which, with $\alpha_j=A_{\nu_j}(0,1)$, the averages with cancellation at the point $0$ and at most other points are at most $\alpha_j$ times a power of the logarithm of the scale, while the averages $R_\rho\nu_j$ are $o(\alpha_j)$. For a limit $\nu$ of the sequence we get $R_\rho\nu=0$ on $\supp\nu$ for all $\rho$. Let $k$ be the dimension of the span of $\supp\nu$. Then $\nu(B(0,\rho))$ grows like $\rho^k$. Averages with cancellation control the derivative of $\theta(y,\rho)$ in $\log\rho$. They grow at most logarithmically as $\rho\to\infty$, so $k\le s$; the same is true as $\rho\to0$, and this excludes tangent spaces of dimension less than $s$. So $s$ is an integer, and $\nu$ is the surface measure of an $s$-plane $V$.
+@@ -572,7 +569,7 @@
+ \[
+ \cG(u,v)=(\Psi(u)-\Psi(v))\cdot(u-v)\,\ph_w(|u-v|)\qquad(u,v\in V),
+ \]
+-by at most $C|P^\perp(y-z)|^2$. By \eqref{eq:height} the integral of this error is $O(\alpha_j^2)$. So $\iint_{V\times V}\cG\,d\lambda_j\,d\lambda_j=o(\alpha_j)$. The function $\cG$ is symmetric and belongs to $C_c^\infty(V\times V)$, and $\iint_{V\times V}\cG=2\int_V\Psi(u)\cdot\int_V(u-v)\,\ph_w(|u-v|)\,dv\,du=0$. We insert $\lambda_j=c_j\cH^s|_V+\alpha_jF_j$. As $(F_j\otimes F_j)(\cG)=O(1)$, we get $2c_j\alpha_jF_j(\cG_1)+O(\alpha_j^2)=o(\alpha_j)$ with $\cG_1(u)=\int_V\cG(u,v)\,dv$. Hence $F(\cG_1)=0$.
++by at most $C|P^\perp(y-z)|^2$. By \eqref{eq:height} the integral of this error is $O(\alpha_j^2)$. The factors $\zeta$ in $\lambda_j$ concern only pairs with $|P^\perp y|>1$ or $|P^\perp z|>1$ and cost again $O(\alpha_j^2)$. So $\iint_{V\times V}\cG\,d\lambda_j\,d\lambda_j=o(\alpha_j)$. The function $\cG$ is symmetric and belongs to $C_c^\infty(V\times V)$, and $\iint_{V\times V}\cG=2\int_V\Psi(u)\cdot\int_V(u-v)\,\ph_w(|u-v|)\,dv\,du=0$. We insert $\lambda_j=c_j\cH^s|_V+\alpha_jF_j$. As $(F_j\otimes F_j)(\cG)=O(1)$, we get $2c_j\alpha_jF_j(\cG_1)+O(\alpha_j^2)=o(\alpha_j)$ with $\cG_1(u)=\int_V\cG(u,v)\,dv$. Hence $F(\cG_1)=0$.
+ 
+ Let $\Phi_w(u)=\int_{|u|}^\infty v\,\ph_w(v)\,dv$, $u\in V$. Then $\nabla\Phi_w(u)=-u\,\ph_w(|u|)$, and an integration by parts gives
+ \[
+@@ -604,7 +601,7 @@
+ \[
+ \frac1{\nu_j(B(0,2^i))}\int_{B(0,2^i)}|h_j-L_{i,j}P|^2\,d\nu_j\le C(1+i)^6\,2^{3i},
+ \]
+-where $C$ does not depend on $i$. By \eqref{eq:height} $\int_{B(0,2^i)}|L_{i,j}Py|^2\,d\nu_j(y)$ is bounded in $j$, hence $L_{i,j}$ is bounded in $j$, and we may assume that $L_{i,j}\to L_i$ as $j\to\infty$, for every $i$. By lower semicontinuity the mean value of $|h-L_i|^2$ over $V\cap B(0,2^i)$ is at most $C(1+i)^62^{3i}$. The function $h-L_i$ is harmonic, so on $V\cap B(0,2^{i-1})$
++where $C$ does not depend on $i$. By \eqref{eq:height} $\int_{B(0,2^i)}|L_{i,j}Py|^2\,d\nu_j(y)$ is bounded in $j$, hence $L_{i,j}$ is bounded in $j$, and we may assume that $L_{i,j}\to L_i$ as $j\to\infty$, for every $i$. By lower semicontinuity (first on smaller balls; by \eqref{eq:height} the points with $|P^\perp y|\ge\kappa$ have $\nu_j$-measure $O(\kappa^{-2}\alpha_j^2)$, so they do not contribute in the limit) the mean value of $|h-L_i|^2$ over $V\cap B(0,2^i)$ is at most $C(1+i)^62^{3i}$. The function $h-L_i$ is harmonic, so on $V\cap B(0,2^{i-1})$
+ \[
+ |D^2h|=|D^2(h-L_i)|\le C\,2^{-2i}\,(1+i)^3\,2^{3i/2}=C(1+i)^3\,2^{-i/2} .
+ \]
+@@ -895,7 +892,7 @@
+ \[
+ \int|T_{ni}|^2\,d\nu\le D_n\iiint\phi(p)\phi(q)(pq)^{-s}\psi_{ni}(p)\psi_{ni}(q)P_n(\cos\theta_x)\,d\nu^3=D_n\sum_{t_j,t_k\ge\delta}W^{(n)}_{jk}[\varkappa_j,\varkappa_k],
+ \]
+-where $\varkappa_j(v)=\chi_0(v)\psi_{ni}(t_jv)$. The $C^{k_4}$ norms of these functions are at most $C(a)n^{-2a}$. We use Proposition~\ref{prop:twoscales} for the sum over $k=j+m$, for every $m\ge0$, with $\varkappa_j$ replaced by $0$ if $t_{j+m}<\delta$, and the symmetry of $W^{(n)}$. So the right side is at most $C(a)D_nn^{\mathsf A-4a}\,\cE$. Since $D_n\le Cn^{d-2}$, for $a=a(d,\mathsf A)$ large the expansion of $K$ converges uniformly on $\{|u|\ge\frac\delta2\}$, and $\sum_{n,i}\|T_{ni}\|_{L^2(\nu)}\le C\cE^{1/2}$. With \eqref{eq:smooth} this gives $\int|T_{K,\delta}\nu|^2\,d\nu\le C(\cE+\Lambda^2\nu(\R^d))$.
++where $\varkappa_j(v)=\chi_0(v)\psi_{ni}(t_jv)$. The $C^{k_4}$ norms of these functions are at most $C(a)n^{-2a}$. The sums may be taken out of the integral, because by growth and since $\nu$ is finite $\sum_{t_j\ge\delta}\int\chi_0(\frac p{t_j})\,p^{-s}\,d\nu(y)\le C\sum_{t_j\ge\delta}\min\bigl(\Lambda,t_j^{-s}\nu(\R^d)\bigr)<\infty$ uniformly in $x$. We use Proposition~\ref{prop:twoscales} for the sum over $k=j+m$, for every $m\ge0$, with $\varkappa_j$ replaced by $0$ if $t_{j+m}<\delta$, and the symmetry of $W^{(n)}$. So the right side is at most $C(a)D_nn^{\mathsf A-4a}\,\cE$. Since $D_n\le Cn^{d-2}$, for $a=a(d,\mathsf A)$ large the expansion of $K$ converges uniformly on $\{|u|\ge\frac\delta2\}$, and $\sum_{n,i}\|T_{ni}\|_{L^2(\nu)}\le C\cE^{1/2}$. With \eqref{eq:smooth} this gives $\int|T_{K,\delta}\nu|^2\,d\nu\le C(\cE+\Lambda^2\nu(\R^d))$.
+ \end{proof}
+ 
+ \section{The case \texorpdfstring{$s\le1$}{s<=1}, and the proof of Corollary \texorpdfstring{\ref{cor:main}}{1.3}}\label{s:small}
+@@ -959,7 +956,7 @@
+ \[
+ \ph_1(r)=-\frac1\pi\int_0^\infty\frac{\ph'(\sqrt{r^2+w^2})}{\sqrt{r^2+w^2}}\,dw
+ \]
+-satisfies $\int_\R\ph_1(\sqrt{u^2+v^2})\,dv=\ph(u)$ for $u\ge0$. It is smooth, non-negative, vanishes on $[2,\infty)$, and is bounded below on $[0,1)$ by a positive constant. So \cite[Theorem~1.5]{SFR}, applied to the measures $\nu_R$ and to a multiple of $\ph_1$ in place of $\ph$, bounds $\int|T_{K,\delta}\nu|^2\,d\nu$ for $0<s\le1$, up to a multiple of $\Lambda^2\nu(\R^d)$, by the same integral for the kernel $u|u|^{-s-1}$ and by $\int S_\nu^2\,d\nu$. In this proof there is no compactness, and neither the density of the Wolff energy nor the Menger curvature occurs. The error terms are estimated as in the proof above.
++satisfies $\int_\R\ph_1(\sqrt{u^2+v^2})\,dv=\ph(u)$ for $u\ge0$. It is smooth, non-negative, vanishes on $[2,\infty)$, and is bounded below on $[0,1)$ by a positive constant. So \cite[Theorem~1.5]{SFR}, applied to the measures $\nu_R$ and to a multiple of $\ph_1$ in place of $\ph$ (in \cite{SFR} only $\ph\ge0$, bounded with bounded support, and $\ph\ge1$ on $[0,1)$ is assumed), bounds $\int|T_{K,\delta}\nu|^2\,d\nu$ for $0<s\le1$, up to a multiple of $\Lambda^2\nu(\R^d)$, by the same integral for the kernel $u|u|^{-s-1}$ and by $\int S_\nu^2\,d\nu$. In this proof there is no compactness, and neither the density of the Wolff energy nor the Menger curvature occurs. The error terms are estimated as in the proof above.
+ \end{remark}
+ 
+ \subsection{Growth, and the proof of Corollary \texorpdfstring{\ref{cor:main}}{1.3}}
+@@ -984,14 +981,14 @@
+ \begin{equation}\label{eq:testing}
+ \int_Q|T_{K,\delta}(\one_Q\mu)|^2\,d\mu\le C\,\mathsf N^2\mu(Q)\qquad\text{for all cubes $Q$ and all }\delta>0 .
+ \end{equation}
+-The kernel $K$ is odd and satisfies $|K(u)|\le|u|^{-s}$ and $|\nabla K(u)|\le C|u|^{-s-1}$. For such kernels and measures with growth, without a doubling condition, \eqref{eq:testing} implies by the $T1$ theorem of Nazarov, Treil and Volberg \cite{NTV97,NTV03} that the operators $f\mapsto T_{K,\delta}(f\mu)$ are bounded on $L^2(\mu)$ with norms at most $C\,\mathsf N$. In this form the theorem is stated in \cite[Theorem~4]{Tol05}. For \cite[Theorem~1.3]{Tol01}, which holds for all real growth exponents in $(0,d]$, the hypotheses are verified in \cite[Section~2.3]{SFD}; the condition $s\le1$ of that paper is not used there.
++The kernel $K$ is odd and satisfies $|K(u)|\le|u|^{-s}$ and $|\nabla K(u)|\le C|u|^{-s-1}$. For such kernels and measures with growth, without a doubling condition, \eqref{eq:testing} implies by the $T1$ theorem of Nazarov, Treil and Volberg \cite{NTV97,NTV03} that the operators $f\mapsto T_{K,\delta}(f\mu)$ are bounded on $L^2(\mu)$ with norms at most $C\,\mathsf N$. In this form the theorem is stated in \cite[Theorem~4]{Tol05}. (The bound is linear in $\mathsf N$ by scaling. If $\mathsf N=0$, then $\mu=0$. If $\mathsf N>0$, then the measure $\mu/\mathsf N$ has growth $C$ and satisfies \eqref{eq:testing} with $C$ in place of $C\,\mathsf N^2$. So the norms for $\mu/\mathsf N$ are at most $C$, and the norms for $\mu$ are $\mathsf N$ times as large.) For \cite[Theorem~1.3]{Tol01}, which holds for all real growth exponents in $(0,d]$, the hypotheses are verified in \cite[Section~2.3]{SFD}; the condition $s\le1$ of that paper is not used there.
+ 
+ Every kernel in (i) is a multiple of an element of $\cK(s,M)$, and the kernels in (ii) are special cases of those in (i). So (iii) implies (i) and (ii). As (ii) implies (iii) by \cite[Section~1.4]{JNT18}, (ii) implies (i).
+ \end{proof}
+ 
+-\section{Comparison with the energies: proof of Proposition \texorpdfstring{\ref{prop:compare}}{1.4}}\label{s:compare}
++\section{Comparison with the energies: proof of Proposition \texorpdfstring{\ref{prop:compare}}{1.5}}\label{s:compare}
+ 
+-This section is independent of Sections~\ref{s:zoom}--\ref{s:plane} and \ref{s:onescale}--\ref{s:small}. In this section $C$ depends only on $d$, $s$ and $N$. (The function $\ph$ in \eqref{eq:theta} is fixed once and for all here.) For a measure $\nu$ with $0\in\supp\nu$ let
++This section uses only Section~\ref{s:avg}, Sections~\ref{ss:translation} and~\ref{ss:heights}, and once more the limit argument in the proof of Lemma~\ref{lem:limit}. In this section $C$ depends only on $d$, $s$ and $N$. (The function $\ph$ in \eqref{eq:theta} is fixed once and for all here.) For a measure $\nu$ with $0\in\supp\nu$ let
+ \[
+ D_\nu=\Bigl(A_\nu(0,16)^2+\frac1{\nu(B(0,32))}\int_{B(0,16)}A_\nu(y,16)^2\,d\nu(y)\Bigr)^{1/2}.
+ \]
+@@ -1060,9 +1057,6 @@
+ \bibitem{JNT18}
+ B.~Jaye, F.~Nazarov and X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv. Math. \textbf{339} (2018), 60--112; arXiv:1612.04754.
+ 
+-\bibitem{Kal17}
+-O.~Kallenberg, \emph{Random Measures, Theory and Applications}, Probability Theory and Stochastic Modelling \textbf{77}, Springer, Cham, 2017.
+-
+ \bibitem{MPV05}
+ J.~Mateu, L.~Prat and J.~Verdera, \emph{The capacity associated to signed Riesz kernels, and Wolff potentials}, J. Reine Angew. Math. \textbf{578} (2005), 201--223.
+ 

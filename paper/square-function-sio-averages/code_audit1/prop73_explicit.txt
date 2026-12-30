@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Output of prop73_explicit.py
+(-Hx,-Hy) True
+(Hx,-Hz) True
+(Hy,Hz) True
+2(4l+1)Hx G = T2+T3-T1: True
