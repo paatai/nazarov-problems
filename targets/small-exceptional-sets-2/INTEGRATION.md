@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # INTEGRATION — target `small-exceptional-sets-2` (problem N234, power rate; 30 December 2026, 12:12 PT)
 
+*Note of 30 December 2026, 14:22 PT. The two paper audits of Section 5 are finished: version 2 of the paper is final since 12:35 PT, and version 2.1 adds Remark 9.12(d). The package named in Section 3 has been carried out; `records/apply_papers.py` must not be run any more. The additions 1 and 2 of the auditor are confirmed by both paper auditors.*
+
 ## 1. What is new
 
 N234 (problem 6 of Nazarov's page) was solved on 29 December 2026 with B(x) = C(log log(1/x))²/log(1/x). The label does not change (solved). New is the rate:

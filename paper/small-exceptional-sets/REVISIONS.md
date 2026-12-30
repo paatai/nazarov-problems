@@ -42,7 +42,7 @@ Curated by Paata Ivanisvili
 | optional 2.O2: Theorem 1.4 for the L^q norms, factor 4^(1/q)Cn (proof also in report 1, O1; derived again by the merger) | Remark 9.12(b) | optional |
 
 **Not applied:**
-- **1.O1** (L^q norms, fixed q < ∞: a power of x for ALL n ≥ 1, without an error term). Complete proof in `AUDIT_paper_v2_1.md`, ready to be inserted as Remark 9.12(d). Only auditor 1 has read it; by the rules a second reading is necessary.
+- **1.O1** (L^q norms, fixed q < ∞: a power of x for ALL n ≥ 1, without an error term). Complete proof in `AUDIT_paper_v2_1.md`, ready to be inserted as Remark 9.12(d). Only auditor 1 has read it; by the rules a second reading is necessary. *(Note, 14:22 PT: the second reading is done, VALID; applied in version 2.1, see below.)*
 - 2.O3 (what Theorem 1.4 would give in Section 3 of `paper/zygmund-exponent-one`): not necessary, not checked.
 
 The exact old and new texts are in `code_audit_v2_1/merged_fixes.diff`. The version line of the paper stays "Version 2, 30 December 2026"; the draft with the same line has the md5 `612c07025260037f102de440acd9434b`.
@@ -50,3 +50,19 @@ The exact old and new texts are in `code_audit_v2_1/merged_fixes.diff`. The vers
 No other sentence, proof or constant of version 1 was changed. The exact differences are in `version1_to_version2.diff`.
 
 **Pages:** 27 (version 1: 18).
+
+## Version 2.1 (30 December 2026, 14:22 PT), base: version 2, `main.tex` md5 `7038837801b46569f81a5dd123e3e705`
+
+**Reason.** The second reading of two statements of version 2 is finished (`SECOND_READING_v2.md`): both are valid. All its remarks are carried out.
+
+| Place | Change | Source |
+|---|---|---|
+| Version line | "Version 2.1, 30 December 2026" | — |
+| Abstract | "then the rate is optimal" → "then, for the sup norm, the rate is optimal": for the L^q norms with fixed q < ∞ this would contradict the new Remark 9.12(d) | integrator |
+| Section 1.1, after Theorem 1.4 | the bound that follows from [ZO, Theorem 1.4] has the additional term C(log(en))^14 in place of log(Cn) | second reading, Section 1 |
+| Section 1.1, after Corollary 1.5 | new sentence: the second rate of the corollary is not optimal; for fixed q < ∞ a power of x is possible for all n | second reading, 3b |
+| Remark 9.12 | new item (d) with proof: the L^q norms for fixed q < ∞ and all n ≥ 1, without an error term | second reading, 3a; found by paper auditor 1 of version 2 (O1) |
+
+No theorem, no proof and no number of version 2 changed. The exact texts are in `version2_to_version2.1.diff`. **Pages:** 27, as before.
+
+On the sheet N234 the corresponding sentences were adapted (header, first theorem, checks, open points).

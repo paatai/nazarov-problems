@@ -94,3 +94,14 @@ The powers 21, 14 and 8 are the result of the bookkeeping; nobody tried to impro
 30 December 2026, 12:20 PT. Published in commit 598a0bada (12:14 PT). Entered: `problems.yaml` (N234: `our_status`, `short_title`, one keyword; its target stays `small-exceptional-sets`, and its date stays the time of the solution), `catalog/openness/W001_unsolved_page.md` (W001-Q6), `catalog/openness/E1_uncertainty.md` (P017), `../small-exceptional-sets/AUDIT.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N234 stays **solved**; no count changed.
 
 Added at 12:42 PT: version 2 of the paper is final since commit a0a675238 (12:35 PT; two independent paper audits, both with every line of Section 9 derived again). Entered: `problems.yaml` (N234, state of the paper), `catalog/openness/W001_unsolved_page.md` (W001-Q6), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N234 stays **solved**; no count changed.
+
+## Added on 30 December 2026, 14:22 PT: two statements of the paper with a second reading
+
+Both statements come from paper audit 1 of version 2 (`paper/small-exceptional-sets/AUDIT_paper_v2_1.md`); they are not in the audited text of this target. Second reading: `paper/small-exceptional-sets/SECOND_READING_v2.md` (12:43 – 12:49 PT).
+
+| Statement | Second reading | Place |
+|---|---|---|
+| L^q norms, fixed q < ∞: for all n ≥ 1 and \|E\| ≤ x ≤ 1/2 the exponent C_q(x^{1/21}(log(e/x))^{2/3} + x^{1/max{2,q}}log(e/x))n is possible, without an error term; for q < 21 the second term can be omitted. So for all n at once a logarithmic rate is necessary only for q = ∞, or if the constant shall not depend on q | VALID; also derived again by the integrator | paper, version 2.1, Remark 9.12(d); sheet, after the first theorem |
+| sup_I\|P\| ≤ exp{Cx^{1/3}(log(en))^{14/3}n + C(log(en))^{14}} sup_{I∖E}\|P\| for all n ≥ 1 and \|E\| ≤ x ≤ 1/2 (from N133, Theorem 1.4) | VALID, derived again; not fully blind, because the form of the bound was known to the reader | paper, Section 10.2; sheet, "A linear rate at the centre" |
+
+The first statement rests on Theorem 1.4 of the paper, so on Theorem P, and on the inequality of Nikolskii type of Erdélyi (Theorems 2.3 and 2.4 of the preprint). Addition 1 above gives C_q/log(1/x) for the L^q norms; for fixed q < ∞ this order is not optimal. Version 2.1 of the paper stays final.

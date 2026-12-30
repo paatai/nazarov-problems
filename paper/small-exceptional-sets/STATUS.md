@@ -2,7 +2,42 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/small-exceptional-sets
 
-**Status: FINAL (two independent paper audits for each of versions 1 and 2: ACCEPT WITH FIXES, all fixes applied)**
+**Status: FINAL (version 2.1; two independent paper audits for each of versions 1 and 2: ACCEPT WITH FIXES, all fixes applied; version 2.1 adds one remark, which has a second reading)**
+
+*Turán's lemma with a small exceptional set*. Problem N234 (solved on 29 December 2026). Targets: `targets/small-exceptional-sets`, `targets/small-exceptional-sets-2`.
+
+## Version 2.1 (30 December 2026, 14:22 PT): one remark on the L^q norms; the paper stays FINAL
+
+**New: Remark 9.12(d).** For fixed q < ∞ a power of x is possible for all n ≥ 1, without an error term: ‖P‖_{L^q(I)} ≤ exp{C_q(x^{1/21}(log(e/x))^{2/3} + x^{1/max{2,q}}log(e/x))n}·‖P‖_{L^q(I∖E)} for |E| ≤ x ≤ 1/2; for q < 21 the second term can be omitted. So the logarithmic rate for all n is necessary only for q = ∞, or if the constant shall not depend on q. The proof is that of paper auditor 1 of version 2 (`AUDIT_paper_v2_1.md`, O1).
+
+**Second reading** (`SECOND_READING_v2.md`, md5 `54a3c590879cd9ead6c5bf172f4e16c1`, 30 December 2026, 12:43 – 12:49 PT): Remark 9.12(d) VALID, in the text that is printed now; the inequality with x^{1/3}(log(en))^{14/3} in Section 10.2, which had one reader before, VALID, derived again.
+
+| Change (exact texts: `version2_to_version2.1.diff`, `REVISIONS.md`) | Text by | Read by |
+|---|---|---|
+| Remark 9.12, new item (d) | auditor 1 of version 2, changed by the second reader | auditor 1, second reader, integrator |
+| Section 1.1, after Corollary 1.5: the second rate there is not optimal | auditor 1, second reader | auditor 1, second reader, integrator |
+| Section 1.1, after Theorem 1.4: the bound from [ZO] has the additional term C(log(en))^{14} | second reader | second reader, integrator |
+| Abstract: "for the sup norm" added to the sentence on the optimal rate, which would be wrong for the L^q norms with fixed q | integrator | integrator only |
+| Version line | — | — |
+
+No theorem and no proof of version 2 changed, and no number of a statement or an equation changed. [Er, Theorem 2.4], which is quoted now, was compared with arXiv:1602.02315 by the second reader and by the integrator. Not checked in the second reading: the proofs of the quoted theorems, and Section 9, on which Remark 9.12(d) depends (both paper auditors of version 2 derived it).
+
+| | |
+|---|---|
+| Pages | 27, 18 references |
+| `main.tex` | md5 `f2d18197c8dddd06f86da8a66f282055` |
+| `main.pdf` | md5 `d90096c2e0dc4906edd75546cdd404cb` (contains a time stamp) |
+| The text before | version 2: `main.tex` md5 `7038837801b46569f81a5dd123e3e705`, `main.pdf` md5 `f9d368d7a35dc52bb4ce5b4f9f322c59` |
+
+Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull boxes.
+
+`CHANGES_merge.md` is the record of the merge of version 1. Two published files referred to it, but it was missing in the repository; it is published now, unchanged except for a dated note at its beginning.
+
+---
+
+# Record of version 2 (final; the file STATUS.md of version 2 without its title)
+
+**Version 2: final (two independent paper audits for each of versions 1 and 2: ACCEPT WITH FIXES, all fixes applied)**
 
 *Turán's lemma with a small exceptional set*. Version 2, 30 December 2026, 12:32 PT. Problem N234 (solved on 29 December 2026; version 2 improves the rate only). Targets: `targets/small-exceptional-sets`, `targets/small-exceptional-sets-2`. Merged by paper auditor 1 of version 2.
 
@@ -44,7 +79,7 @@ Quoted for Section 9: Nazarov's Theorem 1.5 of 1993; Theorem 1.4 and Proposition
 | optional 2.O2: Theorem 1.4 for the L^q norms, factor 4^(1/q)Cn (proof also in report 1, O1; derived again by the merger) | Remark 9.12(b) | optional |
 
 **Not applied:**
-- **1.O1** (L^q norms, fixed q < ∞: a power of x for ALL n ≥ 1, without an error term). Complete proof in `AUDIT_paper_v2_1.md`, ready to be inserted as Remark 9.12(d). Only auditor 1 has read it; by the rules a second reading is necessary.
+- **1.O1** (L^q norms, fixed q < ∞: a power of x for ALL n ≥ 1, without an error term). Complete proof in `AUDIT_paper_v2_1.md`, ready to be inserted as Remark 9.12(d). Only auditor 1 has read it; by the rules a second reading is necessary. *(Note, 14:22 PT: the second reading is done, VALID; applied in version 2.1.)*
 - 2.O3 (what Theorem 1.4 would give in Section 3 of `paper/zygmund-exponent-one`): not necessary, not checked.
 
 # Record of the draft of version 2 (12:09 PT)
@@ -156,7 +191,7 @@ No number of a section, theorem, lemma or equation changed; new numbers: (1.6), 
 
 - `paper/turan-small-sets` (version 2.1, final) and `paper/turan-small-sets-2` (final). **Superseded:** the statement that Problem Q is open; as far as the existence of B with B(0+) = 0 is concerned, all positive answers for special classes; the necessary conditions for counterexamples (Section 12 of the first, Theorem 1.7 of the second paper).
 - **Not superseded:** the rates (powers of |E|), which are better in large parts of these classes; the sharp rate for small spread and the lower bound B(x) ≥ log((1+√x)/(1−√x)) (Theorem B); the equivalence with the L² form (Proposition E) and with the central version (Proposition 1.1 of the second paper); the local bound (Theorem 3.1); the vector form of the zero-counting lemma (Theorem 9.2); the lattice inequality with holes; the linear rate for E ⊂ [2/5, 3/5] (sheet, item (vii)).
-- Suggested sentence for both papers: `targets/small-exceptional-sets/INTEGRATION.md`, Section 4. The first paper quotes Nazarov's theorem on the circle with the norms of the preprint of 1995, which are not normalized (formula (1.2)); its Proposition 10.1 is not affected. See CHANGES of the merge.
+- Suggested sentence for both papers: `targets/small-exceptional-sets/INTEGRATION.md`, Section 4. The first paper quotes Nazarov's theorem on the circle with the norms of the preprint of 1995, which are not normalized (formula (1.2)); its Proposition 10.1 is not affected. See `CHANGES_merge.md`.
 
 ---
 
