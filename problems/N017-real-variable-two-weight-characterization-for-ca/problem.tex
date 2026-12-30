@@ -100,7 +100,7 @@ Hyt\"onen and Vuorinen \cite[Conjecture~4.2 and (4.10) of the arXiv version]{HV}
 \section{Our progress}\label{sec:our}
 verified (passed hostile audit and blind reconstruction) --- partial.
 Theorems~\ref{t:cond} and~\ref{t:uncond} concern $p=2$, Theorems~\ref{t:locA} and~\ref{t:line} all $1<p<\infty$; Theorem~\ref{t:line} is about the line. No unrefereed result is used in the proofs. Complete proofs are in the papers
-\texttt{paper/two-weight-general-kernels} (Theorems~\ref{t:cond} to~\ref{t:locA}) and \texttt{paper/two-weight-quadratic-tests-line} (Theorem~\ref{t:line}); both are drafts, paper audit pending. Only the second claim of Theorem~\ref{t:uncond}(i) is proved there with a constant that is not explicit.
+\texttt{paper/two-weight-general-kernels} (Theorems~\ref{t:cond} to~\ref{t:locA}; draft, paper audit pending) and \texttt{paper/two-weight-quadratic-tests-line} (Theorem~\ref{t:line}; paper final, passed two independent paper audits). Only the second claim of Theorem~\ref{t:uncond}(i) is proved there with a constant that is not explicit.
 
 \smallskip
 \noindent\emph{Notation.} Let $\sigma,w$ be positive locally finite Borel measures on $\R^n$; common point masses are allowed. Cubes $Q$ are closed, with sides parallel to the axes,
@@ -329,10 +329,10 @@ $A_p$ condition, for measures without common point masses, was known for convolu
 $n\ge2$, the converse in (ii), and (iii), where only the local tests are used.
 
 \smallskip
-\noindent\emph{Credits for Theorem~\ref{t:line}.} For the Hilbert transform Hyt\"onen and Vuorinen \cite[Conjecture~4.2]{HV} conjectured (i) with the global tests, that is, without the factors $\mathbf 1_{I_i}$ on the left; they also proposed the local tests together with the conditions $\mathcal M_p,\mathcal M^*_{p'}<\infty$ and a weak
+\noindent\emph{Credits for Theorem~\ref{t:line}.} For the Hilbert transform Hyt\"onen and Vuorinen \cite[Conjecture~4.2]{HV} conjectured (i) with the global tests, that is, without the factors $\mathbf 1_{I_i}$ on the left (this form follows from (i), because the global tests are necessary, too); they also proposed the local tests together with the conditions $\mathcal M_p,\mathcal M^*_{p'}<\infty$ and a weak
 boundedness condition \cite[(4.10)]{HV}. With the local tests, (i) for the Hilbert transform is contained in the preprint \cite[Theorem~1.1]{LSSW2} on the vector of Riesz transforms, $n\ge1$. The passage from $p=2$ to $p\ne2$ follows \cite[Sections~2 and~3]{LSSW2}: the choice of $u$ and $v$, the regularity of $u$ and $v^{-1}$ that is needed, and the two
 changes of measure with suppressed kernels are taken from there. The proofs are given in full for all kernels of $\mathcal K(C_0)$ on the line, where they become shorter. So (ii) is, given the case $p=2$, an observation on their method; the case $p=2$ of (ii) for real kernels is \cite[Corollary~5.5]{LSSW2}. New, as far as we can tell, is (i) for $p\ne2$ and all
-kernels other than $1/(x-y)$, also for doubling measures. The step that is not in \cite{LSSW2} is that the tests imply the $A_2$ conditions for $\mu,\nu$ for every non-degenerate kernel; \cite{LSSW2} uses the identity $(x-y)K(x-y)=1$. Suppressed kernels are due to Nazarov, Treil and Volberg \cite{NTVs}. For doubling measures, all $n$ and all $p$, Sawyer and Wick
+kernels other than $1/(x-y)$, also for doubling measures. The step that is not in \cite{LSSW2} is that the tests imply the $A_2$ conditions for $\mu,\nu$ for every non-degenerate kernel; \cite{LSSW2} uses the identity $(x-y)K(x-y)=1$. If such a kernel is real-valued, it has a constant sign on each side of the diagonal, and the step is close to \cite[Lemma~3]{S26}. Suppressed kernels are due to Nazarov, Treil and Volberg \cite{NTVs}. For doubling measures, all $n$ and all $p$, Sawyer and Wick
 \cite{SW} proved a quadratic theorem, with output on tripled cubes, for fractional vector Riesz transforms; for other kernels that are elliptic in the sense of Stein they assume in addition a pivotal condition.
 
 \smallskip
@@ -345,7 +345,7 @@ analogue of the Cotlar--Sadosky criterion for other CZOs.
 \smallskip
 \noindent\emph{State of the checks (30 December 2026).} Theorems~\ref{t:uncond} and~\ref{t:locA} and the deduction of (a), (b), (c) from (H) passed a hostile audit and a blind reconstruction on 21 and 22~December 2026.
 The new proof of (H) passed a hostile audit; one gap, the choice of the size of the largest cubes, was found and repaired. A blind reconstruction was finished on 30~December 2026: (H) is proved for all pairs of measures, and so is the version for matrix-valued measures. For this the blind reader had been given the statements of the key lemmas, without proofs. They do not concern common point masses; there the argument of the blind reader is different from the one outlined above.
-Theorem~\ref{t:line} passed a hostile audit on 29~December 2026 (no gap in a proof; three corrections of the credits, which are entered above). Part (i) also passed a blind reconstruction; part (ii) was not given to the blind reader. Both readers took the case $p=2$ of Theorem~\ref{t:line}(ii) as given. It follows from (H) for $n=1$ and Theorem~\ref{t:uncond}(ii), which are checked as described above. For real kernels this case is also \cite[Corollary~5.5]{LSSW2}.
+Theorem~\ref{t:line} passed a hostile audit on 29~December 2026 (no gap in a proof; three corrections of the credits, which are entered above). Part (i) also passed a blind reconstruction; part (ii) was not given to the blind reader, but both paper auditors derived it again. Both readers took the case $p=2$ of Theorem~\ref{t:line}(ii) as given. It follows from (H) for $n=1$ and Theorem~\ref{t:uncond}(ii), which are checked as described above. For real kernels this case is also \cite[Corollary~5.5]{LSSW2}.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 \smallskip
@@ -381,6 +381,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 \bibitem{LSU} M.~T. Lacey, E.~T. Sawyer and I.~Uriarte-Tuero, \emph{A characterization of two weight norm inequalities for maximal singular integrals with one doubling measure}, Anal.\ PDE \textbf{5} (2012), no.~1, 1--60; DOI 10.2140/apde.2012.5.1; arXiv:0807.0246v8 (lemma number as there).
 \bibitem{ALS} M.~Alexis, J.~L. Luna-Garcia and E.~T. Sawyer, \emph{Haar basis testing}, preprint, arXiv:2309.03743v2 (2024).
 \bibitem{LSSW2} J.~Li, E.~T. Sawyer, C.-Y. Shen and B.~D. Wick, \emph{Quadratic testing for the Hilbert transform and the Riesz transforms}, preprint (22 December 2026), arXiv:2612.37913v1.
+\enlargethispage{\baselineskip}
 \bibitem{HV} T.~Hyt\"onen and E.~Vuorinen, \emph{A two-weight inequality between $L^p(\ell^2)$ and $L^p$}, Mathematika \textbf{64} (2018), 284--302; DOI 10.1112/S0025579317000511; arXiv:1608.07199.
 \bibitem{SW3} E.~T. Sawyer and B.~D. Wick, \emph{The Hyt\"onen--Vuorinen $L^p$ conjecture for the Hilbert transform, with an extended energy side condition, when $\frac43<p<4$ and the measures share no point masses}, Mathematika \textbf{73} (2027), no.~1, e70158; DOI 10.1112/mtk.70158; arXiv:2308.10733.
 \bibitem{NTVs} F.~Nazarov, S.~Treil and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces that proves a conjecture of Vitushkin}, preprint, CRM Barcelona no.~519 (2000); arXiv:1401.2479.

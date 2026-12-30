@@ -51,14 +51,14 @@ My opinion: "partial" stays, and no panel is needed now. The printed questions s
 2. The method is different, and so are the credits: Sections 3 to 6 of the new paper follow Sections 2 and 3 of arXiv:2612.37913, while the first paper is independent of that preprint. In a paper of its own this can be said clearly.
 3. The new proof uses the first paper only once, as a black box (Theorem 1.1 there for n = 1). If the check of that theorem fails, only one sentence changes: Corollary 5.5 of arXiv:2612.37913 is a second source.
 
-`paper/two-weight-quadratic-tests-line`: 14 pages, complete proofs, version 0.9.
+`paper/two-weight-quadratic-tests-line`: 15 pages, complete proofs, version 1.0 (final, two paper audits merged).
 
 ## (f) Files (all under `EX/integration/n017v2/`, with the paths of the repository)
 
 | File | md5 | Action |
 |---|---|---|
 | `problems/N017-real-variable-two-weight-characterization-for-ca/problem.tex`, `problem.pdf` | 18ff45911f2e1bf6a15a03184fa73f1b | replace (final; the three places marked `% BLIND` are changed) |
-| `paper/two-weight-quadratic-tests-line/main.tex`, `main.pdf`, `STATUS.md` | 7ee221316a5f23594905f14702ad395b | new |
+| `paper/two-weight-quadratic-tests-line/` (`main.tex`, `main.pdf`, `STATUS.md`, `REVISIONS.md`, two audits, `code_audit1/`) | c77f74545263b57efe55e5d1bad83205 | new, version 1.0 |
 | `paper/two-weight-general-kernels/main.tex`, `main.pdf`, `STATUS.md` | 3cba0d8b09abbad214d9b5705bc10694 | version 0.91 in place of version 0.9 of package 1 (credits and one reference only; `work/paper/gk_edit.py` makes the same changes in a later version) |
 | `targets/two-weight-general-kernels-lp/` | see its `AUDIT.md` | new, complete |
 | `targets/two-weight-general-kernels/AUDIT.md`, `INTEGRATION.md` | – | as in package 1, with the result of the blind reconstruction and a reference to this target |
@@ -67,7 +67,7 @@ My opinion: "partial" stays, and no panel is needed now. The printed questions s
 
 ## (g) Not done, and what follows for other files
 
-1. The paper audits are missing (state of 00:13 PT; the audits of `paper/two-weight-quadratic-tests-line` have been written since then and are merged by another agent). Theorem 1 of the constructor (all kernels, sheet Theorem 4(ii)) was not given to the blind reader; the sheet and AUDIT.md say so.
+1. `paper/two-weight-quadratic-tests-line` is final (version 1.0, two independent paper audits merged on 30 December 2026); the audits of `paper/two-weight-general-kernels` are not merged yet. Theorem 1 of the constructor (all kernels, sheet Theorem 4(ii)) was not given to the blind reader; the sheet and AUDIT.md say so.
 2. Items 2 to 5 of (f) in the INTEGRATION.md of package 1 stay valid.
 3. Sheets N004 and N019 and the paper `bumps-for-measures` mention the quadratic tests for the Hilbert transform and the Riesz transforms with a reference to N017. No change is needed.
 4. The two papers cite each other: [QL] in `two-weight-general-kernels`, [GK] in `two-weight-quadratic-tests-line`. If a title or the number of a theorem changes (Theorems 1.1, 1.2, 1.3, 1.4 and Proposition 8.2 of the first paper are quoted), change it in both.

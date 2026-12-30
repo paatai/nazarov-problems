@@ -54,13 +54,13 @@ Both proofs have the same plan: pieces of E and Σ with \|E_i\|\|Σ_j\| ≤ c, t
 
 The integrator read the blind reconstruction line by line, with the appendix, and recomputed the constants. No gap. Sheet and paper state Theorem C for all A₀, B₀ ≥ 0; this form has the proof of the blind reader and this reading.
 
-## 5. What has only one reader so far
+## 5. What has no blind reconstruction
 
-- Paper, Theorem 1.5 and Lemma 3.3: the removal of the exceptional set of f (Theorem R of the sheet) with √(ab) in place of ab. **New in the integration.**
+- Paper, Theorem 1.5 and Lemma 3.3: the removal of the exceptional set of f (Theorem R of the sheet) with √(ab) in place of ab. New in the integration.
 - Paper, Corollary 1.3 (b): the border case.
 - Paper, Remark 6.3: a wave packet shows that M ≥ (π/4)ab is not enough in Theorem C.
 
-They are not on the sheet. The paper auditors are asked to check them (`STATUS.md` of the paper, points 1 and 7).
+Both paper auditors derived them again on 30 December 2026: VALID (`AUDIT_paper_1.md` and `AUDIT_paper_2.md` of the paper). So each of them has three readers.
 
 ## 6. Evidence that is not part of the proofs
 

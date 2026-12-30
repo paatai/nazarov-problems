@@ -278,8 +278,7 @@ By (i) and (ii), $\operatorname{Var}N(f_n)\ge c_\varepsilon n^{1+a-\varepsilon}$
 $\pi_4(r)\le r^{-1+o(1)}$, uniformly for $r\le\kappa_0n$. This is not known. In critical percolation the exponent is $\frac54$ \cite{SW01}. For the random plane wave the variance of the number of nodal components in a disc of radius $R$ is at least
 $c\,R^{1+\kappa}$ (problem N225, item (11)). A lower bound $\pi_4(r)\ge c\,r^{-C_2}$ is item (7) on the sheet of problem N091.
 
-\smallskip\noindent\emph{Idea of the proof of Theorem 6(i)} (lengths in the unit $1/n$). In law $f_n=\alpha u+\delta v$ with independent copies $u,v$ of $f_n$. Consider a disc of radius $R$ and $\delta$ slightly smaller than $1/R$. The disc contains about
-$N=R^{1-c_0/2}$ saddles $p$ of $u$ with a value so small that the sign of $f_n$ at the nearby saddle of $f_n$ is decided by $v$; $c_0>0$ is a small constant. We call them switches. A switch is open if the two positive sectors are connected there.
+\smallskip\noindent\emph{Idea of the proof of Theorem 6(i)} (lengths in the unit $1/n$). In law $f_n=\alpha u+\delta v$ with independent copies $u,v$ of $f_n$. Consider a disc of radius $R$ and $\delta$ slightly smaller than $1/R$. The disc contains about $R^{1-c_0/4}$ saddles $p$ of $u$ with a value so small that the sign of $f_n$ at the nearby saddle of $f_n$ is decided by $v$; $c_0>0$ is a small constant. About $N=R^{1-c_0/2}$ of them, those at which $|f_n|$ is smaller still by the factor $R^{-c_0/4}$, are called switches. A switch is open if the two positive sectors are connected there.
 \begin{itemize}
 \item \emph{Percolation on a finite graph.} The positive clusters outside small rectangles about the switches are the vertices, the switches are the edges. Let $k$ be the number of vertices that reach the boundary of the disc. For fair independent signs, and more generally
 for signs of relative entropy $\mathfrak D$ with respect to fair ones, an exploration of the clusters shows: the mean of $\sum\sigma_pb_p$ is at most $C\bigl(N(k+1+\mathfrak D)\bigr)^{1/2}$, where $\sigma_p=\pm1$ is the sign ($+1$ for a closed switch) and $b_p\in\{0,1,2\}$ the number of
@@ -304,10 +303,9 @@ $x$, it depends only on about $Y$ angular modes of $f_n$ about $x$, and $v(q)$ a
 For $Y=n^{1/5}$ and $\kappa<\frac a5$ this tends to $0$. So $|\E[N(f_n)Z]|\ge c\,\delta n^2$, and by the Cauchy--Schwarz inequality $\operatorname{Var}N(f_n)\ge c\,\delta n^2=c\,n^{1+\kappa}$. For (ii) the distances are divided into dyadic scales. With the trivial bound $\pi_4(Y)\le1$ in this place one would
 have to take $\delta=c/n$, and the result would be the bound of Theorem~1.
 
-\smallskip\noindent\emph{Credit for Theorems 5 and 6.} B.~Chen \cite{Che26} proved that for the random plane wave $\pi_4(r)\to0$ as $r\to\infty$, without a rate. The method of the proof of (i), the entropy of the signs, the directions $V_p$ and the estimates for them, is his. His text is not refereed; nothing is
-quoted from it, and our text contains complete proofs. The argument with the exploration of clusters goes back to Aizenman, Kesten and Newman \cite{AKN87}. The splitting $f_n=\alpha u+\delta v$ and the role of the near-critical saddles are due to Nazarov and Sodin \cite{NS20}. Beliaev, McAuley and Muirhead
-introduced four-arm saddles into the study of component counts \cite{BMM20}; in \cite{BMM22} a bound for their number is an assumption for lower bounds of the variance. New as far as we can tell: the rate $r^{-a}$, which comes from the bound for the number of long nodal arcs; the version for $f_n$ that is uniform in $n$; the identity
-with $H_5$; Theorem~5 and part~(ii).
+\smallskip\noindent\emph{Credit for Theorems 5 and 6.} B.~Chen \cite{Che26} proved that for the random plane wave $\pi_4(r)\to0$ as $r\to\infty$, without a rate. The method of the proof of (i) is his: the graph of the switches with its terminals, the exploration inequality with the entropy of the signs, the directions $V_p$ and the estimates for them. His text is not refereed; nothing is
+quoted from it, and our text contains complete proofs. The idea to bound arms by counting clusters goes back to Aizenman, Kesten and Newman \cite{AKN87}. The splitting $f_n=\alpha u+\delta v$ and the role of the near-critical saddles are due to Nazarov and Sodin \cite{NS20}. Beliaev, McAuley and Muirhead
+introduced four-arm saddles into the study of component counts \cite{BMM20}; in \cite{BMM22} a bound for their number is an assumption for lower bounds of the variance. New as far as we can tell: the rate $r^{-a}$, which comes from the bound for the number of long nodal arcs; the version for $f_n$ that is uniform in $n$; the identity with $H_5$; Theorem~5 and part~(ii). The identity is of the same kind as the exact covariance formulas of Beliaev, Muirhead and Rivera \cite{BMR20} and of Beliaev, McAuley and Muirhead \cite{BMM25}, in which the critical points at the given level enter with a sign.
 
 \begin{quote}
 \textbf{Other dimensions and manifolds} (sheet of problem N094, Theorem~6). Let $f_n$ be a random spherical harmonic of degree $n$ on $\mathbb S^m$, $m\ge2$, with independent standard Gaussian coefficients in an orthonormal basis. There are
@@ -379,7 +377,7 @@ spherical harmonics: from $\varepsilon^{15}$ to $\varepsilon^{3+\gamma}$} (\text
 passed two independent paper audits); Curated by Paata Ivanisvili, \emph{An $n^{7/2}$ bound for the variance of the number of nodal
 domains of random spherical harmonics} (\texttt{paper/nodal-variance/main.pdf}, version~1.3, 13~pp.; paper final, passed two independent paper audits). The later versions of both only add notes on Theorems~1 and~3 and on problems N088 and N225.\\
 Paper on Theorems~1 and~4: Curated by Paata Ivanisvili, \emph{Lower bounds for the variance of the number of nodal components of Gaussian fields} (\texttt{paper/nodal-count-variance-lower/main.pdf}, 21~pp.; paper final, passed two independent paper audits).\\
-Paper on Theorems~5 and~6: Curated by Paata Ivanisvili, \emph{Zero saddles with four arms and the variance of the number of nodal components of random spherical harmonics} (\texttt{paper/nodal-four-arms/main.pdf}, 25~pp.; draft, paper audits pending).\\
+Paper on Theorems~5 and~6: Curated by Paata Ivanisvili, \emph{Zero saddles with four arms and the variance of the number of nodal components of random spherical harmonics} (\texttt{paper/nodal-four-arms/main.pdf}, 26~pp.; paper final, passed two independent paper audits).\\
 Paper on Theorems~2 and~3: Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics} (\texttt{paper/nodal-count-variance-upper/main.pdf}, 20~pp.; paper final, passed two independent paper audits). It contains the reduction for the upper half of the conjecture as Theorem~1.2, and for Theorem~2 the exact asymptotics of problem N088.\par}
 
 \begin{thebibliography}{99}
@@ -394,6 +392,7 @@ Henri Poincar\'e Probab.\ Stat.\ (2026), DOI 10.1214/25-aihp1574; arXiv:2012.103
 \bibitem{BMM25} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{A covariance formula for the number of excursion set
 components of Gaussian fields and applications}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{61} (2025), no.~1,
 713--745; arXiv:2303.07823.
+\bibitem{BMR20} D.~Beliaev, S.~Muirhead, A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian fields}, Ann.\ Probab.\ \textbf{48} (2020), no.~6, 2845--2893; arXiv:1811.08169.
 \bibitem{BMM22} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{Fluctuations of the number of excursion sets of planar Gaussian
 fields}, Probab.\ Math.\ Phys.\ \textbf{3} (2022), 105--144; arXiv:1908.10708.
 \bibitem{McA26} M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via

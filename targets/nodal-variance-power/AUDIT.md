@@ -54,4 +54,4 @@ Constructor, two hostile auditors and two blind readers are different automated 
 
 ## Paper
 
-`paper/nodal-four-arms/` (25 pp., 30 December 2026, DRAFT, paper audits pending): Theorems 1.1, 1.2, 1.3 = Theorems 1, 2, 3 of the text, for f_n and for the random plane wave, with complete proofs. C1 to C5 and `errata.md` are built in (C1: Section 4, Application; C2: Section 5.3; C3: Section 8.3; C4: Section 1.4; C5: Section 7.3). (Q4) is quoted from `paper/nodal-domains-bounded`, Theorem 8.
+`paper/nodal-four-arms/` (version 1.1, 26 pp., 30 December 2026, FINAL, passed two independent paper audits): Theorems 1.1, 1.2, 1.3 = Theorems 1, 2, 3 of the text, for f_n and for the random plane wave, with complete proofs. C1 to C5 and `errata.md` are built in (C1: Section 4, Application; C2: Section 5.3; C3: Section 8.3; C4: Section 1.4; C5: Section 7.3). (Q4) is quoted from `paper/nodal-domains-bounded`, Theorem 8.

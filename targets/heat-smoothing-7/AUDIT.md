@@ -60,3 +60,5 @@ The integrator is the hostile auditor of this target; so the paper needs readers
 M. Mendel and A. Naor (the question); P.-A. Meyer (first bound for p ≥ 2, through Mendel and Naor); S. Heilman, E. Mossel, K. Oleszkiewicz (d = 1); A. Eskenazis and P. Ivanisvili, P. Ivanisvili and F. Nazarov (other powers of d); **B. Cortooms** (rate c_p·d/(log d)² for all p ≥ 2, also for E|f|^{p−2}fΔf and for values in a Hilbert space; upper bound (2/p+o(1))d for the rate); **S. Heilman and P. Ivanisvili** (the conjecture is false for 1 < p < 2); C.-C. Poon (parabolic frequency function); Stroock and Varopoulos (two-point inequality).
 
 Integration: 01:02–01:16 PT, 30 December 2026. See `INTEGRATION.md`.
+
+**Note of 30 December 2026, 02:06 PT.** The paper `paper/heat-smoothing-one-logarithm` is final (version 1.1, two independent paper audits). Both paper auditors checked all proofs of the paper, also the case of Gauss space (Theorem 1.3(ii)), which was not among the statements for the blind reader. Credit added by the audits: the two-point inequality (Lemma 6.1) and the comparison of the quadratic forms for the bound with E|f|^{p−2}fΔf are due to Cortooms.

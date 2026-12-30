@@ -12,7 +12,7 @@ Curated by Paata Ivanisvili
 | Proposition 3: two-weight Tb theorem, p = 2 | VALID | not in the statements | paper 4.2 |
 | Theorem 1: all kernels, 1 < p < ∞ | VALID | not in the statements | sheet Theorem 4(ii), paper 1.1 |
 | Theorem 2: non-degenerate kernels, tests alone | VALID | PROVED, other organization of the proof | sheet Theorem 4(i), paper 1.2 |
-| Proposition 9: a dyadic model, the method for p = 2 fails for p ≠ 2 | VALID | not in the statements | paper 8.1 |
+| Proposition 9: a dyadic model, the method for p = 2 fails for p ≠ 2 if p′−1 ∉ {2,…,N} | VALID | not in the statements | paper 8.1, there with an example for every p ≠ 2 |
 | Credits (Sections 0, 10, 11) | three corrections, texts in the audit | – | sheet, paper 1.4 |
 
 **Dependence on the case p = 2.** Everything rests on Proposition 0. Two sources:
@@ -21,7 +21,7 @@ Curated by Paata Ivanisvili
 
 So source 1 has passed both checks, and no result of another preprint is needed. Source 2 is a second, independent way.
 
-**Third reading** by the integrator (29–30 December, 23:50–00:10 PT): all steps of Sections 1 to 9 of `constructor_A.md` re-derived, no error found. In the blind reconstruction Sections 5 to 8 were checked step by step and Sections 1 to 4 read once, no error found. All checks were made by automated readers, not by human referees.
+**Third reading** by the integrator (29–30 December, 23:50–00:10 PT): all steps of Sections 1 to 9 of `constructor_A.md` re-derived, no error found. In the blind reconstruction Sections 5 to 8 were checked step by step and Sections 1 to 4 read once, no error found. The paper `paper/two-weight-quadratic-tests-line` is final (version 1.0, two independent paper audits merged on 30 December 2026); both auditors derived every step again, also Theorem 1 and Proposition 3, which the blind reader did not have. All checks were made by automated readers, not by human referees.
 
 ## Files
 

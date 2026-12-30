@@ -53,10 +53,10 @@ The files of the target are left as they were audited; the corrections are in th
 7. **Not in the paper:** (Z1)–(Z3), "Together", the remark on p sets, Sections 8 and 9 of the text.
 
 ## Statements that have not passed two independent proofs
-Corollary 1.5 (few common differences), Corollary 1.8 (counterexamples), Proposition 7.1 (comparison): one proof (text), checked by the auditor and by the integrator. Proposition 7.2: from the audit; the generic choice and the constants in (c) were written by the integrator. All are marked in `paper/zygmund-union-popular-differences/STATUS.md` for the paper auditors.
+Corollary 1.5 (few common differences), Corollary 1.8 (counterexamples), Proposition 7.1 (comparison): one proof (text), checked by the auditor and by the integrator. Proposition 7.2: from the audit; the generic choice and the constants in (c) were written by the integrator. Both paper auditors derived all of them again on 30 December 2026 (table in `paper/zygmund-union-popular-differences/STATUS.md`).
 
 ## Independence
-Author of the text, hostile auditor A, blind reader A and integrator are four different readers. The integrator read all files completely and derived every step of the paper again. The text itself reports two earlier internal checks. All checks were made by automated readers. Two paper audits are still needed before the paper is called final.
+Author of the text, hostile auditor A, blind reader A and integrator are four different readers. The integrator read all files completely and derived every step of the paper again. The text itself reports two earlier internal checks. All checks were made by automated readers. Two independent paper audits followed on 30 December 2026 (ACCEPT WITH FIXES, all fixes applied); the paper is final (version 1.1).
 
 ## Known and new
 Known: the reduction to orthonormal functions that are small on E and the expansion step (Zygmund, Nazarov 1993); Jensen's inequality for semibounded spectra; the function g and the lemma on few dyadic intervals (fourth paper of the project). Mikheev (1975) and Hare (1988): C(E,A∪B) < ∞ for each single E, with constants that depend on E.
