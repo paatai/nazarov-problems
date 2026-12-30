@@ -23,11 +23,9 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\D}{\mathbb{D}}
 \newcommand{\cH}{\mathcal{H}^1}
-\newcommand{\cC}{\mathcal{C}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\sd}{\mathbin{\triangle}}
 \DeclareMathOperator{\dist}{dist}
-\DeclareMathOperator{\diam}{diam}
 \DeclareMathOperator{\supp}{supp}
 \DeclareMathOperator{\capa}{cap}
 \renewcommand{\Re}{\operatorname{Re}}
@@ -42,7 +40,7 @@
 \keywords{Cauchy transform, principal value, logarithmic potential, level domain, conformal centre, rectifiability, equilibrium of point charges}
 
 \begin{abstract}
-Let $\nu$ be a finite positive Borel measure in the plane. We show that the principal value of its Cauchy transform vanishes $\nu$-almost everywhere if and only if the level domains of the logarithmic potential of $\nu$ have two geometric properties: at $\nu$-almost every point without mass the small level domains are asymptotically symmetric about the point, and every atom is asymptotically the conformal centre of its cell. No regularity of $\nu$ is assumed. The first property characterizes the zeros of the principal value at $\nu$-almost every point without mass, for every $\nu$. If the field at an atom converges absolutely, then the second property can also be expressed by the symmetry of the level domains, with an explicit constant. We show moreover that a sequence of positive numbers is the sequence of the masses of a purely atomic measure of this kind if and only if it has one element or is infinite and summable, and that every finite system of positive point masses can be completed by an arbitrarily small density. For measures on a line we give a formula for all solutions, with or without atoms.
+Let $\nu$ be a finite positive Borel measure in the plane. We show that the principal value of its Cauchy transform vanishes $\nu$-almost everywhere if and only if two geometric conditions hold. At $\nu$-almost every point without mass the small level domains of the logarithmic potential of $\nu$ are asymptotically symmetric about the point. At every atom the gradient of the logarithm of the inner radius of its cell tends to $0$; a cell is a small level domain of the atom after the other charge near the atom has been removed. No regularity of $\nu$ is assumed. The first condition characterizes the zeros of the principal value at $\nu$-almost every point without mass, for every $\nu$. The second one is the equation at the atom in a geometric form; if the field at the atom converges absolutely, then it can also be expressed by the symmetry of the level domains of the potential, with an explicit constant. We show moreover that a sequence of positive numbers is the sequence of the masses of a purely atomic measure of this kind if and only if it has one element or is infinite and summable, and that every finite system of positive point masses can be completed by an arbitrarily small density. For measures on a line we give a formula for all solutions, with or without atoms.
 \end{abstract}
 
 \maketitle
@@ -65,7 +63,7 @@ $B(x,r)$ is the closed disc, $|A|$ is the area of a set $A\subset\C$ or the leng
 \[
 U(z)=\int\bigl(\log|z-w|-\log^+|w|\bigr)\,d\nu(w)\in[-\infty,\infty)
 \]
-be its logarithmic potential. $U$ is subharmonic, $\Delta U=2\pi\nu$, and $2\partial U(z)=\int\frac{d\nu(w)}{z-w}$ almost everywhere. For $U(x)<t$ the \emph{level domain} $D_t(x)$ is the component of the open set $\{U<t\}$ that contains $x$. It is bounded and simply connected (Lemma~\ref{lem:level}). Let
+be its logarithmic potential. $U$ is subharmonic, $\Delta U=2\pi\nu$, and $2\partial U(z)=\int\frac{d\nu(w)}{z-w}$ almost everywhere, where $\partial=\frac12(\partial_1-i\partial_2)$. For $U(x)<t$ the \emph{level domain} $D_t(x)$ is the component of the open set $\{U<t\}$ that contains $x$. It is bounded and simply connected (Lemma~\ref{lem:level}). Let
 \[
 h_t(x)=\dist(x,\C\setminus D_t(x)).
 \]
@@ -78,13 +76,13 @@ Let $x\in\supp\nu$ and $\nu(\{x\})=0$. We say that $\nu$ is \emph{balanced at $x
 \]
 \end{definition}
 
-So at the scale of their inner radius the small level domains of a balanced point are almost symmetric about the point. At an atom we use conformal maps. Let $D\ne\C$ be a simply connected domain, $z\in D$, and let $f$ map the unit disc $\D$ conformally onto $D$ with $f(0)=z$ and $f'(0)>0$. Put
+So at the scale $h_t(x)$ the small level domains of a balanced point are almost symmetric about the point. At an atom we use conformal maps. Let $D\ne\C$ be a simply connected domain, $z\in D$, and let $f$ map the unit disc $\D$ conformally onto $D$ with $f(0)=z$ and $f'(0)>0$. Put
 \[
 \kappa(D,z)=\frac{f''(0)}{2f'(0)^2}.
 \]
-If $\varrho(\zeta)$ is the inner radius of $D$ at $\zeta$, then $\kappa(D,z)=\partial\log\varrho(z)$ with $\partial=\frac12(\partial_1-i\partial_2)$. So $\kappa(D,z)=0$ if and only if $z$ is a critical point of the inner radius. Then $z$ is called a \emph{conformal centre} of $D$; see Haegi \cite{Ha} and Ogawa \cite{Og}.
+If $\varrho(\zeta)$ is the inner radius of $D$ at $\zeta$, that is, $|g'(0)|$ for a conformal map $g$ of $\D$ onto $D$ with $g(0)=\zeta$, then $\kappa(D,z)=\partial\log\varrho(z)$. So $\kappa(D,z)=0$ if and only if $z$ is a critical point of the inner radius. Then we call $z$ a \emph{conformal centre} of $D$. (Haegi \cite{Ha} speaks of stationary points of the inner radius. Ogawa \cite{Og} uses the name conformal center for bounded convex domains, which have exactly one such point.)
 
-Let $z$ be an atom of $\nu$. For $r>0$ let $\nu_r$ be $\nu$ without the charge in $\{0<|w-z|\le r\}$. A \emph{cell} of $z$ for $\nu_r$ is a level domain of $z$ for the measure $\nu_r$ whose closure is contained in $\{|w-z|<r\}$. The number $\kappa_r(z)=\kappa(D,z)$ is the same for all cells $D$ of $z$ for $\nu_r$ (Lemma~\ref{lem:atom}). If $z$ is an isolated point of $\supp\nu$ and $r$ is small, then $\nu_r=\nu$, and the cells are the level domains $D_t(z)$ for small $t$.
+Let $z$ be an atom of $\nu$. For $r>0$ let $\nu_r$ be $\nu$ without the charge in $\{0<|w-z|\le r\}$. A \emph{cell} of $z$ for $\nu_r$ is a level domain of $z$ for the measure $\nu_r$ whose closure is contained in $\{|w-z|<r\}$. The number $\kappa_r(z)=\kappa(D,z)$ is the same for all cells $D$ of $z$ for $\nu_r$ (Lemma~\ref{lem:atom}). If $z$ is an isolated point of $\supp\nu$ and $r$ is small, then $\nu_r=\nu$, and the cells are the level domains $D_t(z)$ for all $t$ near $-\infty$.
 
 \begin{theorem}\label{thm:main}
 A measure $\nu\ne0$ is a solution if and only if
@@ -158,7 +156,7 @@ g(x)=\frac m{\pi|x|}\exp\Bigl(\mathrm{p.v.}\!\int_\R\frac{\xi(t)-\mathbf 1_{(0,\
 \item[(iii)] $\displaystyle\int_Eg\,dx+\sum_{x\in Z}me^{-\Lambda(x)}=m$;
 \item[(iv)] $C(\nu)(x)=0$ for every $x\in Z$.
 \end{enumerate}
-The sets $E,F$ are determined by $\nu$ up to null sets. For all $m>0$ and all $E,F$ with \textup{(i)} the left side of \textup{(iii)} is at most $m$. If $x\in Z$, then $\int_{w\ne x}\frac{d\nu(w)}{|w-x|}<\infty$ if and only if $\int_\R\frac{|\varphi_x(t)|}{(t-x)^2}\,dt<\infty$, and in this case \textup{(iv)} at $x$ is equivalent to
+The sets $E,F$ are determined by $\nu$ up to null sets. For all $m>0$ and all $E,F$ with \textup{(i)} the left side of \textup{(iii)} is at most $m$. If \textup{(i)}--\textup{(iii)} hold and $x\in Z$, then $\int_{w\ne x}\frac{d\nu(w)}{|w-x|}<\infty$ if and only if $\int_\R\frac{|\varphi_x(t)|}{(t-x)^2}\,dt<\infty$, and in this case \textup{(iv)} at $x$ is equivalent to
 \begin{equation}\label{eq:balance}
 \int_{-\infty}^x\frac{\xi(t)}{(x-t)^2}\,dt=\int_x^\infty\frac{1-\xi(t)}{(t-x)^2}\,dt .
 \end{equation}
@@ -167,20 +165,20 @@ The sets $E,F$ are determined by $\nu$ up to null sets. For all $m>0$ and all $E
 So a solution on a line whose atoms are isolated is given by its mass and by two sets that satisfy explicit integral conditions. For measures without atoms ($Z=\varnothing$) the formula is the usual exponential representation \cite{AD} of a reflectionless function.
 
 \subsection{What the criterion says, and what it does not say}\label{ss:says}
-Theorem~\ref{thm:main} is a criterion through the potential of $\nu$. It is a test for a given measure, and not a list of the solutions.
+Theorem~\ref{thm:main} is a criterion through the potential of $\nu$. It is a test for a given measure, and not a list of the solutions. We do not claim that the test is easier to carry out than the equation.
 
 \emph{Points without mass.} The condition (S) speaks only about the shape of small domains, and nothing is assumed about $\nu$. That $\nu$ is carried there by a rectifiable set, that its density is finite and that the principal value exists are conclusions. This is the content of the theorem. If one knows already that $\nu$ is a density $g$ on a rectifiable set, then (S) is close to the equation. At almost every point $x$ of this set $C(\nu)(x)$ exists \cite{MM}, and the computation of $v_r$ in Section~\ref{s:necessary}, in which the term $\Re(y\,C_{Rr}\nu(x))$ now stays, shows that
 \[
 \frac{U(x+ry)-U(x)}r\longrightarrow\pi g(x)\dist(y,\ell)+\Re\bigl(y\,C(\nu)(x)\bigr)\quad\text{in }L^1_{\mathrm{loc}}(\C)\text{ as }r\to0,
 \]
-where $\ell$ is the line through $0$ in the direction of the tangent at $x$. So (S) says that the linear term vanishes. By Theorem~\ref{thm:quoted} all solutions without atoms are such densities.
+where $\ell$ is the line through $0$ in the direction of the tangent at $x$. So (S) says that the linear term vanishes, that is, that the limits of $\nabla U$ on the two sides of $\ell$ are opposite to each other. This is known: a measure without atoms is a solution if and only if it is a density on a rectifiable set and at almost every point these two limits are opposite \cite[Theorem~4]{Z}. The condition has two parts: the derivative of $U$ along the tangent vanishes (equilibrium), and the derivatives of $U$ in the two directions that point away from the tangent are equal. The second part is the $S$-property of Stahl \cite{Sta} and of Gonchar and Rakhmanov \cite{GR}; for critical measures see \cite[Lemma~5.14]{MFR}. By Theorem~\ref{thm:quoted} all solutions without atoms are such densities, and about them (S) says nothing new. New is that the symmetry alone implies that $\nu$ is such a density.
 
-\emph{Atoms.} By Theorem~\ref{thm:parts}(b) the condition (K) at $z$ is the equation $C(\nu)(z)=0$, written as a property of a conformal map. In particular, for a purely atomic measure Theorem~\ref{thm:main} says no more than the definition, and then the information is in Theorems~\ref{thm:masses} and~\ref{thm:line}.
+\emph{Atoms.} By Theorem~\ref{thm:parts}(b) the condition (K) at $z$ is the equation $C(\nu)(z)=0$, written as a property of a conformal map. It is stronger than asymptotic symmetry at the scale of the cell: if $f$ maps $\D$ onto a cell for $\nu_r$ as in Section~\ref{ss:criterion}, then $f'(0)\le r$ and $\bigl|\frac{f''(0)}{2f'(0)}\bigr|\le\frac{r\,|C_r\nu(z)|}{\nu(\{z\})}$, and by dominated convergence this tends to $0$ as $r\to0$ at every atom of every measure. In particular, for a purely atomic measure Theorem~\ref{thm:main} says no more than the definition, and then the information is in Theorems~\ref{thm:masses} and~\ref{thm:line}.
 
-We do not know a parametrization of the solutions off a line. The criterion does not tell which sets carry a solution, and we do not know this even for finite unions of real-analytic arcs. The proof uses that $U$ is subharmonic, and so it does not apply to complex measures. For them there is a criterion of a different kind, through the square of the Cauchy transform; see \cite{S} for densities on rectifiable sets and \cite{A} for all finite complex measures.
+We do not know a parametrization of the solutions off a line. The criterion does not tell which sets carry a solution. On a line a Borel set carries a solution without atoms, other than $0$, if and only if it has positive length; in the plane a Borel set carries a complex measure of this kind if and only if it is not purely unrectifiable \cite[Theorem~4]{S}. For positive measures off a line we do not know this even for finite unions of real-analytic arcs. The proof uses that $U$ is subharmonic, and so it does not apply to complex measures. There is a second criterion, through the square of the Cauchy transform: \cite[Theorem~3]{S} for densities on rectifiable sets, and \cite[Theorem~1.1]{A} for all finite complex measures. The latter applies in particular to the positive measures of this paper, and there, too, the structure of $\nu$ is a conclusion.
 
 \subsection{Comparison with the literature}\label{ss:literature}
-\emph{Uniqueness and examples.} Tolsa and Verdera \cite{TV} proved that $C(\nu)=0$ $\nu$-a.e.\ implies $\nu=0$ if $\nu$ is absolutely continuous with respect to area, or if $\nu$ has linear growth and finite Menger curvature. Melnikov, Poltoratski and Volberg \cite{MPV} proved the same for measures without atoms whose maximal Cauchy transform is integrable, and they found many solutions without atoms on the line, for example $\frac1\pi(1-x^2)^{-1/2}\,dx$ on $(-1,1)$. For absolutely continuous measures on the line they give a criterion in terms of a comb-like domain if the boundary of this domain is rectifiable. About atoms they write: ``Examples of infinite discrete measures with vanishing Cauchy transforms can also be constructed with little effort.'' Theorem~\ref{thm:masses} says which masses occur.
+\emph{Uniqueness and examples.} Tolsa and Verdera \cite{TV} proved that $C(\nu)=0$ $\nu$-a.e.\ implies $\nu=0$ if $\nu$ is absolutely continuous with respect to area, or if $\nu$ has finite Menger curvature and $\sup_{r>0}\nu(B(x,r))/r$ belongs to $L^2(\nu)$, for example if $\nu$ has linear growth. Melnikov, Poltoratski and Volberg \cite{MPV} proved the same for measures without atoms whose maximal Cauchy transform is integrable, and they found many solutions without atoms on the line, for example $\frac1\pi(1-x^2)^{-1/2}\,dx$ on $(-1,1)$. For absolutely continuous measures on the line they give a criterion in terms of a comb-like domain if the boundary of this domain is rectifiable. About atoms they write: ``Examples of infinite discrete measures with vanishing Cauchy transforms can also be constructed with little effort.'' Theorem~\ref{thm:masses} says which masses occur.
 
 \emph{Structure.} That every solution is a sum of point masses and of a density on rectifiable curves is proved in \cite{Z,S}. For measures the main part of this is a theorem of Tolsa \cite{To}. We use these results in the form of Theorem~\ref{thm:quoted} below. They are applied to measures of which we know only that they are balanced; it is the main step of this paper to show that such measures satisfy the hypotheses.
 
@@ -207,7 +205,7 @@ Let $\nu$ be a measure.
 \end{enumerate}
 \end{theorem}
 
-Part (a) is \cite[Theorem~2]{S}; for measures it is due to Tolsa \cite[Theorems~1.1 and~1.3]{To}. Part (b) is \cite[Theorem~1]{Z}.
+Part (a) is \cite[Theorem~2]{S}. For measures it is due to Tolsa, on the set where $\sup_{r>0}|C_r\nu|<\infty$ \cite[Theorem~1.1]{To} and on the set where $C_r\nu(x)=o(\nu(B(x,r))/r)$ \cite[Theorem~1.3]{To}. Part (b) is \cite[Theorem~1]{Z}.
 
 We use the following form of Hartogs' lemma \cite[Theorem~4.1.9]{Ho}. If subharmonic functions $u_k$ converge in $L^1_{\mathrm{loc}}$ to a subharmonic function $u$ and $Q$ is a compact set, then
 \begin{equation}\label{eq:hartogs}
@@ -509,9 +507,9 @@ By Chebyshev's inequality there is a set $T\subset\R$ with $|T\cap[-s-1,-s]|\to0
 |D_t\sd\Phi_t|=o(\varrho^3)\qquad(t\to-\infty,\ t\notin T).
 \end{equation}
 
-\emph{Conclusion.} By \eqref{eq:close} and \eqref{eq:boundary} $|D_t|=\pi\varrho^2(1+o(1))$, that is, $r_t/\varrho\to1$. If $|y|=\varrho(\alpha)$ is the curve \eqref{eq:boundary}, then
+\emph{Conclusion.} By \eqref{eq:close} and \eqref{eq:boundary} $|D_t|=\pi\varrho^2(1+o(1))$, that is, $r_t/\varrho\to1$. If $|y|=R(\alpha)$ is the curve \eqref{eq:boundary}, then
 \[
-|\Phi_t\sd(-\Phi_t)|=\frac12\int_0^{2\pi}|\varrho(\alpha)^2-\varrho(\alpha+\pi)^2|\,d\alpha=\frac{2\varrho^3}m\int_0^{2\pi}|\Re(ce^{i\alpha})|\,d\alpha+O(\varrho^4)=\frac{8|c|}m\,\varrho^3+O(\varrho^4).
+|\Phi_t\sd(-\Phi_t)|=\frac12\int_0^{2\pi}|R(\alpha)^2-R(\alpha+\pi)^2|\,d\alpha=\frac{2\varrho^3}m\int_0^{2\pi}|\Re(ce^{i\alpha})|\,d\alpha+O(\varrho^4)=\frac{8|c|}m\,\varrho^3+O(\varrho^4).
 \]
 Together with \eqref{eq:close} this proves the theorem.\qed
 
@@ -567,7 +565,7 @@ holomorphic off the segments $[p_k-\lambda,p_k+\lambda]$ and asymptotic to $z^{3
 \[
 I(w)=\frac1{a_k}\int_0^wG_k(p_k+\lambda\cos w')\,dw'
 \]
-is odd and close to $w$ for $|\Im w|\le1$, $|\Re w|\le4$, and $I(\pi)=\pi$, because $a_k$ is the integral of $F$ around the cut. So $\{w:I(w)\in[0,\pi]\}$ is an analytic arc from $0$ to $\pi$ near the segment $[0,\pi]$. Its image $\gamma_k$ under $w\mapsto p_k+\lambda\cos w$ is a simple analytic arc from $p_k+\lambda$ to $p_k-\lambda$ close to the segment. We replace the segments by the arcs $\gamma_k$ as cuts of $\rho_\lambda$. On the two sides of $\gamma_k$ the values of $F\,dz$ are $\pm i\,a_k\,dI$ with $dI>0$. By Cauchy's formula $F_{\lambda,a}$ is the Cauchy transform $\int\frac{d\nu(w)}{z-w}$ of the measure
+is odd and close to $w$ for $|\Im w|\le1$, $|\Re w|\le4$, and $I(\pi)=\pi$, because the integral of $F\,dz$ around the cut is $2\pi i\,a_k$. Since $\cos$ is even and has the period $2\pi$, also $I(2\pi-w)=2\pi-I(w)$. So $\{w:I(w)\in[0,\pi]\}$ is an analytic arc from $0$ to $\pi$ near the segment $[0,\pi]$. Its image $\gamma_k$ under $w\mapsto p_k+\lambda\cos w$ is an analytic arc from $p_k+\lambda$ to $p_k-\lambda$ close to the segment. It is simple: if two points $w,\tilde w$ of the first arc have the same cosine, then $\tilde w$ is $w$, $-w$ or $2\pi-w$, and $I(-w)=-I(w)$, $I(2\pi-w)=2\pi-I(w)$ give $\tilde w=w$ in each case. We replace the segments by the arcs $\gamma_k$ as cuts of $\rho_\lambda$. On the two sides of $\gamma_k$ the values of $F\,dz$ are $\pm i\,a_k\,dI$ with $dI>0$. By Cauchy's formula $F_{\lambda,a}$ is the Cauchy transform $\int\frac{d\nu(w)}{z-w}$ of the measure
 \[
 \nu_{\lambda,a}=\sum_jm_j\delta_{z_j}+\beta_{\lambda,a},\qquad\beta_{\lambda,a}=\frac{a_k}\pi\,dI\ \text{ on }\gamma_k ,
 \]
@@ -617,7 +615,7 @@ By Fubini's theorem
 \]
 So the left integrals are finite if and only if $\int\frac{d\nu'(t)}{|t|}<\infty$ and $\int\frac{|\varphi(t)|}{t^2}\,dt<\infty$, respectively.
 
-Suppose that $\int|\varphi|\frac{dt}{t^2}<\infty$. Then $\varrho$ is bounded, and $yP\le m_0(e^\varrho-1)\le C\varrho$ by \eqref{eq:real}. Hence $\int_0^1P\frac{dy}y\le C\int_0^1\varrho\frac{dy}{y^2}<\infty$. Conversely suppose that $\int\frac{d\nu'(t)}{|t|}<\infty$. Then $G$ is bounded, so $|e^{\varrho+i\psi}-1|\le Cy$, and $\varrho+|\psi|\le Cy$ for small $y$. Since $e^\varrho\cos\psi\ge1+\varrho-\psi^2$ for small $y$, \eqref{eq:real} gives $\varrho\le yP/m_0+Cy^2$. Hence $\int_0^1\varrho\frac{dy}{y^2}<\infty$.
+Suppose that $\int|\varphi|\frac{dt}{t^2}<\infty$. Then $\varrho$ is bounded, and $yP\le m_0(e^\varrho-1)\le C\varrho$ by \eqref{eq:real}. Hence $\int_0^1P\frac{dy}y\le C\int_0^1\varrho\frac{dy}{y^2}<\infty$. Conversely suppose that $\int\frac{d\nu'(t)}{|t|}<\infty$. Then $G$ is bounded, so $|e^{\varrho+i\psi}-1|\le Cy$. Since $\Lambda(0)<\infty$, dominated convergence gives $\varrho(y)\to0$ and $|\psi(y)|\le\int\frac{|\varphi(t)|}{|t|}\,\frac{|t|\,y}{t^2+y^2}\,dt\to0$. Hence $\varrho+|\psi|\le Cy$ for small $y$. Since $e^\varrho\cos\psi\ge1+\varrho-\psi^2$ for small $y$, \eqref{eq:real} gives $\varrho\le yP/m_0+Cy^2$. Hence $\int_0^1\varrho\frac{dy}{y^2}<\infty$.
 
 In this case let $J=\int\frac{\varphi(t)}{t^2}\,dt$. Since $\Lambda(0)=-\int\frac{\varphi(t)}t\,dt$, we have
 \[
@@ -656,6 +654,9 @@ N.~Aronszajn and W.~F.~Donoghue, \emph{On exponential representations of analyti
 \bibitem[BF]{BF}
 C.~Bandle and M.~Flucher, \emph{Harmonic radius and concentration of energy; hyperbolic radius and Liouville's equations $\Delta U=e^U$ and $\Delta U=U^{(n+2)/(n-2)}$}, SIAM Rev. \textbf{38} (1996), no.~2, 191--238.
 
+\bibitem[GR]{GR}
+A.~A.~Gonchar and E.~A.~Rakhmanov, \emph{Equilibrium distributions and degree of rational approximation of analytic functions}, Math. USSR-Sb. \textbf{62} (1989), no.~2, 305--348.
+
 \bibitem[Ha]{Ha}
 H.~R.~Haegi, \emph{Extremalprobleme und Ungleichungen konformer Gebietsgr\"o\ss en}, Compositio Math. \textbf{8} (1951), 81--111.
 
@@ -664,6 +665,9 @@ L.~H\"ormander, \emph{The Analysis of Linear Partial Differential Operators~I}, 
 
 \bibitem[JN]{JN}
 B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators~I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+
+\bibitem[MFR]{MFR}
+A.~Mart\'inez-Finkelshtein and E.~A.~Rakhmanov, \emph{Critical measures, quadratic differentials, and weak limits of zeros of Stieltjes polynomials}, Comm. Math. Phys. \textbf{302} (2011), no.~1, 53--111; arXiv:0902.0193 (numbering as in the arXiv version).
 
 \bibitem[Ma]{Ma}
 P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Studies in Advanced Mathematics \textbf{44}, Cambridge University Press, Cambridge, 1995.
@@ -685,6 +689,9 @@ T.~Ransford, \emph{Potential Theory in the Complex Plane}, London Mathematical S
 
 \bibitem[S]{S}
 Curated by Paata Ivanisvili, \emph{The structure of complex measures with vanishing principal-value Cauchy transform}, companion preprint, version~2, 2026.
+
+\bibitem[Sta]{Sta}
+H.~Stahl, \emph{The structure of extremal domains associated with an analytic function}, Complex Variables Theory Appl. \textbf{4} (1985), no.~4, 339--354.
 
 \bibitem[St]{St}
 T.~J.~Stieltjes, \emph{Sur certains polyn\^omes qui v\'erifient une \'equation diff\'erentielle lin\'eaire du second ordre et sur la th\'eorie des fonctions de Lam\'e}, Acta Math. \textbf{6} (1885), 321--326.

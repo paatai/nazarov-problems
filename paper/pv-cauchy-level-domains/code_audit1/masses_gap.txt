@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+   2^-j n=14  max|C_j| inside 4.4e-08  2f - sum m_j m_k = 1.5e-11  min gap/bound = 1.862
+  1/j^2 n=30  max|C_j| inside 1.5e-09  2f - sum m_j m_k = -7.7e-13  min gap/bound = 2.958
+ random n=20  max|C_j| inside 2.2e-13  2f - sum m_j m_k = 1.2e-13  min gap/bound = 1.241

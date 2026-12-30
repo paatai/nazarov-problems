@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+kappa = (-0.00512652-0.11548432j)   -C/m = (-0.00512652-0.11548432j)
+kappa = (0.11431972+0.20633539j)   -C/m = (0.11431972+0.20633539j)
+kappa = (-0.84221219+0.92854718j)   -C/m = (-0.84221219+0.92854718j)
+kappa = (0.06934988+0.97063891j)   -C/m = (0.06934988+0.97063891j)
+atom with C_r nu(z) -> 2, not in equilibrium:
+size of cell 0.120: kappa = -2.000000, kappa*f'(0) = -0.240213
+size of cell 0.032: kappa = -2.000000, kappa*f'(0) = -0.063493
+size of cell 0.010: kappa = -2.000000, kappa*f'(0) = -0.020384
+size of cell 0.003: kappa = -2.000000, kappa*f'(0) = -0.006034
