@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+1. largest entry of |E| at x = (1,2,6): 1.5e-14 (decay in x3)
+1. q_x(G') = -(6*x1 + 2*x2 - sqrt(pi)*(2*x3**2 - 1)*sin(x1)*cos(x2) + 4)*exp(-x3**2)/sqrt(pi) 
+   A_phi(x') = -6*x1 - 2*x2 - 4 (a polynomial in x' for every phi, although N is not one)
+   q_x(omega omega^T) = 0 (this is B(mu,mu) = 0)
+2. n = 3: smallest eigenvalue for a = -n+.1, -1, 0, n-2.1, n-1.9: ['0.017', '0.333', '0.500', '0.050', '-0.050']
+2. n = 4: smallest eigenvalue for a = -n+.1, -1, 0, n-2.1, n-1.9: ['0.025', '0.750', '1.000', '0.050', '-0.050']
+2. n = 5: smallest eigenvalue for a = -n+.1, -1, 0, n-2.1, n-1.9: ['0.030', '1.200', '1.500', '0.050', '-0.050']
+3. R_1                      rank of the span: 2
+3. 3 + R_1                  rank of the span: 2
+3. R_1R_2                   rank of the span: 3
+3. R_1 + R_2^2              rank of the span: 3
+3. exp(i omega_1) (circle)  rank of the span: 2
+4. lambda =  5: integral -1.0239, limit by averaging over the angles -1.2673
+4. lambda = 20: integral -1.2680, limit by averaging over the angles -1.2673
+4. lambda = 60: integral -1.2672, limit by averaging over the angles -1.2673

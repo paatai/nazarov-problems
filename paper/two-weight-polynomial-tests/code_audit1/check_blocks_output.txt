@@ -1,0 +1,37 @@
+Curated by Paata Ivanisvili
+Lemma 2.1: sup of l1/l2 over intervals of length L = 5, 20, 80, 320
+  m/(p-1) = 1/2, D = 3                               ['2.24', '3.91', '3.99', '3.99']
+  m/(p-1) = 0.9, D = 3                               ['2.24', '4.32', '6.06', '6.09']
+  m/(p-1) = 2 (integer: exponent 0 occurs), D = 3    ['2.24', '4.47', '8.94', '17.89']
+  flat case, Lambda = {-(p'-1)}, p = 3, D = 3        ['2.24', '4.03', '4.10', '4.13']
+Blocks for one Riesz transform in R^2 (m = 1, n = 2, theta_0 = e_2): norm quotient of u^(p'-1) for T; largest quadratic test quotients found, D = 2
+  p = 3.0, K =  4: norm >= 1.99 (K^(1/2) = 2); tests for T: 1.99, for T*: 1.45
+  p = 3.0, K = 16: norm >= 4.00 (K^(1/2) = 4); tests for T: 3.30, for T*: 1.45
+  p = 3.0, K = 64: norm >= 8.00 (K^(1/2) = 8); tests for T: 2.97, for T*: 1.45
+  p = 2.5, K =  4: norm >= 2.03 (K^(1/2) = 2); tests for T: 2.03, for T*: 1.59
+  p = 2.5, K = 16: norm >= 4.00 (K^(1/2) = 4); tests for T: 3.53, for T*: 1.59
+  p = 2.5, K = 64: norm >= 8.02 (K^(1/2) = 8); tests for T: 3.47, for T*: 1.59
+  p = 4.0, K =  4: norm >= 2.00 (K^(1/2) = 2); tests for T: 1.99, for T*: 1.32
+  p = 4.0, K = 16: norm >= 4.00 (K^(1/2) = 4); tests for T: 3.26, for T*: 1.32
+  p = 4.0, K = 64: norm >= 8.00 (K^(1/2) = 8); tests for T: 2.76, for T*: 1.32
+The same construction for p = 2 (m/(p-1) = 1 is an integer): the test with a linear polynomial sees the norm
+  K =  4: norm >= 1.98, largest test quotient found for T: 1.98
+  K = 16: norm >= 4.00, largest test quotient found for T: 4.00
+  K = 64: norm >= 8.00, largest test quotient found for T: 8.00
+Lemma 4.1: z_0 = z and lambda = f'(z) with the smallest margin, checked on 200 points
+  f = -1/t          kappa =   2: z_0 = 0.05, f(z_0+zeta)-f(z_0)-lambda zeta in [-0.1818, 0.0]
+  f = -1/t          kappa =  20: z_0 = 0.000781, f(z_0+zeta)-f(z_0)-lambda zeta in [-0.3077, 0.0]
+  f = -1/t          kappa = 272: z_0 = 6.1e-6, f(z_0+zeta)-f(z_0)-lambda zeta in [-0.4508, 0.0]
+  f = -t^(-1/4)     kappa =   2: z_0 = 4.88e-5, f(z_0+zeta)-f(z_0)-lambda zeta in [-0.5625, 0.0]
+  f = -t^(-1/4)     kappa =  20: z_0 = 4.55e-14, f(z_0+zeta)-f(z_0)-lambda zeta in [-0.4494, 0.0]
+  f = -t^(-1/4)     kappa = 272: z_0 = 4.24e-23, f(z_0+zeta)-f(z_0)-lambda zeta in [-0.4709, 0.0]
+  f = -(log 1/t)^2  kappa =   2: z_0 = 0.05, f(z_0+zeta)-f(z_0)-lambda zeta in [-0.3572, 0.0]
+  f = -(log 1/t)^2  kappa =  20: z_0 = 6.46e-87, f(z_0+zeta)-f(z_0)-lambda zeta in [-0.49, 0.0]
+  f = -(log 1/t)^2  kappa = 272: z_0 = 3.03e-17050, f(z_0+zeta)-f(z_0)-lambda zeta in [-0.4701, 0.0]
+Proposition 1.6 (p = 2, exact linear algebra): tests for T with D = 2 (all intervals J), tests for T* with indicators (all I), norm
+  n = 2, K =  4: tests for T 1.833, for T* on indicators 1.621, norm 1.981 (K^(1/2) = 2)
+  n = 2, K = 16: tests for T 1.866, for T* on indicators 1.732, norm 3.998 (K^(1/2) = 4)
+  n = 2, K = 64: tests for T 1.866, for T* on indicators 1.732, norm 8.000 (K^(1/2) = 8)
+  n = 3, K =  4: tests for T 1.781, for T* on indicators 1.619, norm 1.974 (K^(1/2) = 2)
+  n = 3, K = 16: tests for T 1.797, for T* on indicators 1.732, norm 3.997 (K^(1/2) = 4)
+  n = 3, K = 64: tests for T 1.797, for T* on indicators 1.732, norm 8.000 (K^(1/2) = 8)

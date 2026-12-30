@@ -44,7 +44,7 @@ In B Theorem 1 of `two-weight-general-kernels/constructor_S.md` (matrix measures
 
 *Reading aid.* In the blind reports of B4 and CS2 "REFUTED" means that the question in the statement file ("prove or disprove") is answered in the negative, as the constructor claims. The blind reader of B4 found a different example (measures with power densities on two half-lines, no point masses).
 
-*Third and fourth paper.* Paper P, `paper/two-weight-polynomial-tests` (B4 and B5): draft, version 0.9; the two paper audits are not finished. Paper C, `paper/two-weight-no-finite-certificate` (CS2, R1 to R3): draft, version 0.9; the two paper audits are not finished. The integrator derived again all steps of B4, B5, CS2 and of R1 to R3 (11:33–11:56 PT); one inaccurate phrase was found (E1), no error in a proof.
+*Third and fourth paper.* Paper P, `paper/two-weight-polynomial-tests` (B4 and B5), and paper C, `paper/two-weight-no-finite-certificate` (CS2, R1 to R3): final, version 1.0 each (two independent paper audits each, ACCEPT WITH FIXES, no fatal or major issue). Every step of every proof was derived again, also Corollary 1.5 and Lemma 5.1 of P and Theorem 1.6 of C, which had fewer readers before. The integrator derived again all steps of B4, B5, CS2 and of R1 to R3 (11:33–11:56 PT); one inaccurate phrase was found (E1), no error in a proof.
 
 ## Fixes and where they are carried out
 | Item | Class | Paper | Sheet |

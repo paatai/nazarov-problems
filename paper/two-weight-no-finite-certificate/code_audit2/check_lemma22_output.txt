@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+one operator, auxiliary bumps with disjoint supports, |xi| > 0.03: dimension of the span 15..15 of 16; largest distance of mu'mu'^* from the span 1.6e-15 (random matrix: up to 0.59)
+one operator, auxiliary bumps with disjoint supports, |xi| > 19.95: dimension of the span 14..14 of 16; largest distance of mu'mu'^* from the span 1.6e-15 (random matrix: up to 0.60)
+complex symbols, overlapping bumps, |xi| > 0.03: dimension of the span 16..16 of 16; largest distance of mu'mu'^* from the span 1.8e-15 (random matrix: up to 0.00)
+complex symbols, overlapping bumps, |xi| > 19.95: dimension of the span 16..16 of 16; largest distance of mu'mu'^* from the span 1.6e-15 (random matrix: up to 0.00)
+m_1 itself a bump, |xi| > 0.03: dimension of the span 16..16 of 16; largest distance of mu'mu'^* from the span 1.6e-15 (random matrix: up to 0.00)
+m_1 itself a bump, |xi| > 19.95: dimension of the span 16..16 of 16; largest distance of mu'mu'^* from the span 2.0e-15 (random matrix: up to 0.00)

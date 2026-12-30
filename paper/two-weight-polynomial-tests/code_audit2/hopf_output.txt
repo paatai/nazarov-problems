@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+x1x2x3 (n=3), start at e1: degree 3, order of the zero found: 1.0000 .. 1.0000
+x1x2(x1^2-x2^2) (n=3), start at e3: degree 4, order of the zero found: 0.9885 .. 1.0000
+Re(x1+ix2)^5 (n=4), start at e3: degree 5, order of the zero found: 0.9896 .. 1.0000
