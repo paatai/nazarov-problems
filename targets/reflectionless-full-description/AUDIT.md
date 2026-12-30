@@ -2,16 +2,19 @@ Curated by Paata Ivanisvili
 
 # AUDIT: target `reflectionless-full-description` (problem N060; 29 and 30 December 2026, PT)
 
-**Subject.** Jaye, Nazarov, Reguera and Tolsa (Mem. Amer. Math. Soc. 266 (2020), no. 1293, arXiv:1602.02821, Section 5) call a full description of the reflectionless measures of the s-Riesz transform, d−1 < s < d, "an interesting open problem". Three texts:
+**Subject.** Jaye, Nazarov, Reguera and Tolsa (Mem. Amer. Math. Soc. 266 (2020), no. 1293, arXiv:1602.02821, Section 5) call a full description of the reflectionless measures of the s-Riesz transform, d−1 < s < d, "an interesting open problem". Six texts; part 1 of this record treats the first three, part 2 (at the end) the other three:
 - **R2** (`constructor_R2.md`): complete description of the reflectionless measures that are invariant under the translations parallel to a hyperplane. After the reduction to one variable: for every mass structure (which masses are atoms, in which order, how much non-atomic mass between them) there is exactly one k-reflectionless measure on the line, up to increasing affine maps, k(t) = sign(t)|t|^{−β}, β = s−d+1.
 - **R** (`constructor_R.md`): for every s ∈ (d−1,d) there are reflectionless measures on periodically undulated layers near the equally spaced hyperplanes of the source; they are not products, and for d = 2 they have no continuous symmetry.
 - **R3** (`constructor_R3.md`): the same for every even number L of layers per period with masses near 1: families with L+1 parameters; no countable list of families with a bounded number of parameters contains them all (Corollary D′).
+- **R4** (`constructor_R4.md`): the reflectionless measures that are invariant under a connected group of isometries with an orbit of dimension d−1 (hyperplanes, spheres, cylinders) are described by their ordered masses.
+- **R5** (`constructor_R5.md`): the local minimizers of the renormalized energy are only c·m_d and the half-space measures.
+- **R6** (`constructor_R6.md`): for every d ≥ 2 and every s there are reflectionless measures without any one-parameter symmetry group; they form an infinite-dimensional set, and the ordered masses do not determine them.
+
+# Part 1: R2, R, R3
 
 ## Verdict
 
-**30 December 2026, 00:52 PT. R2, R and R3: VERIFIED. Each text passed a hostile audit and a blind reconstruction of level 1, made by two different readers.** Blind verdicts: T1–T5 PROVED (R2); S1 ("every reflectionless measure is a product or rotation-invariant") DISPROVED with two examples, S2, S3 PROVED (R); U1, U2 PROVED (R3). The two papers are drafts and have not been audited as papers.
-
-A fourth text (`constructor_R4.md`: reflectionless measures invariant under a connected group of isometries with (d−1)-dimensional orbits) is in its checks. It is not part of this record; a row in the table below and a line in "Files" are reserved for it.
+**30 December 2026, 00:52 PT. R2, R and R3: VERIFIED. Each text passed a hostile audit and a blind reconstruction of level 1, made by two different readers.** Blind verdicts: T1–T5 PROVED (R2); S1 ("every reflectionless measure is a product or rotation-invariant") DISPROVED with two examples, S2, S3 PROVED (R); U1, U2 PROVED (R3). The two papers are final since 30 December 2026 (two independent paper audits each).
 
 | Claim | Hostile audit | Blind reconstruction (level 1) |
 |---|---|---|
@@ -28,7 +31,6 @@ A fourth text (`constructor_R4.md`: reflectionless measures invariant under a co
 | R3, Theorem D(a), (b) | VALID | U1 computed (matrix, determinant, kernel of dimension 1), U2 PROVED: for every w near (1,…,1) a branch of non-products, a real-analytic family with the L+1 parameters (w,ε). **More than R3:** near the bifurcation point there are no other solutions, and μ_{w,−ε} is a translate of μ_{w,ε} |
 | R3, Theorem D(c) (at most 4L congruent ones) | VALID | asked only in the form "dimension L+1": the measure determines (w,ε) if vertical translations are fixed. The count modulo rigid motions was not asked; read by the integrator: correct |
 | R3, Corollary D′ (exact form of "no finite list") | proof written by the auditor (issue 3); read by the integrator: correct | not asked; it uses only the family of Theorem D and an elementary argument on Hausdorff dimension |
-| R4, Theorems E, E′ | reserved | reserved |
 
 *Consequence, in the words of the blind reader of R2:* up to increasing affine maps, the nonzero k-reflectionless measures are the single atoms and exactly one measure for each mass structure of type R, L or Z. This agrees with Theorem B as confirmed by the hostile audit; the mass c of a single atom c δ_0 is a datum as well.
 
@@ -77,7 +79,7 @@ A fourth text (`constructor_R4.md`: reflectionless measures invariant under a co
 
 ## The papers and the audited texts
 
-Paper P1 = `paper/reflectionless-mass-structures` (17 pages, draft), P2 = `paper/reflectionless-undulated-layers` (11 pages, draft). Both contain complete proofs. Neither has been audited as a paper. Where the papers differ from the audited texts:
+Paper P1 = `paper/reflectionless-mass-structures` (17 pages; version 2, final since 30 December 2026, two independent paper audits), P2 = `paper/reflectionless-undulated-layers` (11 pages; version 1.1, final since 30 December 2026, two independent paper audits). Both contain complete proofs. Where the papers differ from the audited texts:
 
 | Paper | Audited text | Difference |
 |---|---|---|
@@ -90,7 +92,7 @@ Paper P1 = `paper/reflectionless-mass-structures` (17 pages, draft), P2 = `paper
 | P2, Lemma 2.1 | R, Section 3 | windows D_J and cut-off in the plane; serves both theorems |
 | P2, Sections 3-5 | R, Sections 4-8; R3, Sections 3-5 | one proof for all w and L; the amplitude is divided out before the implicit function theorem is applied |
 | P2, Corollary 1.2 | R3, Corollary D' | Brouwer's theorem instead of a local diffeomorphism |
-| P2, Theorem 1.3 | in no constructor text | from the blind report of R (Theorem 1 and by-product), checked by the integrator; no hostile audit yet |
+| P2, Theorem 1.3 | in no constructor text | from the blind report of R (Theorem 1 and by-product), checked by the integrator and by both paper auditors, 30 December 2026: VALID |
 | P2, Remark 8.2 | not in R3 | from the blind report, Theorem 5: no other solutions near the bifurcation point |
 
 ## What R2 uses from earlier work of this project
@@ -101,6 +103,87 @@ Paper P1 = `paper/reflectionless-mass-structures` (17 pages, draft), P2 = `paper
 
 The reduction to one variable, the structure of the one-dimensional measures and items (30)–(32) are earlier results of this project. New as far as we can tell: Theorem B, the two inequalities of Theorem C, the comparison with a trap (Lemma 9), the rigidity of convex rearrangements (Theorem 12); Theorems A and D and Corollary D′ for the undulated layers. The method of R and R3 (bifurcation from a simple eigenvalue for a nonlocal equation in Hölder spaces) is known: Cabré, Fall, Solà-Morales and Weth; Cabré, Fall and Weth; for infinitely many parallel slabs Minlend, Niang and Thiam. For equal particles and summable forces: Georgakopoulos and Kolountzakis; Ferudun.
 
+# Part 2: R4, R5, R6
+
+## Verdict
+
+**30 December 2026, 02:45 PT. R4, R5 and R6: VERIFIED. Each text passed a hostile audit and a blind reconstruction of level 1, made by different readers.** The paper P3 = `paper/reflectionless-symmetry` with complete proofs of all three is a draft; it has not been audited as a paper.
+
+| Claim | Hostile audit | Blind reconstruction (level 1) |
+|---|---|---|
+| R4, Theorem E(a), infinite mass | VALID | PROVED (Lemma 4(c) of the report) |
+| R4, Theorem E(b), existence for every mass structure | VALID | V2 PROVED ("true"), other proof: minimization over radius functions, no partitions |
+| R4, Theorem E(b), uniqueness | VALID | V3 PROVED ("true"), other proof: comparison principle and barriers |
+| R4, Corollary 1, concentric spheres | VALID | V1 ANSWERED, PROVED: exactly the sequences of infinite sum; radii unique up to a factor |
+| R4, Theorem E′, spheres and cylinders | VALID | V4 PROVED (Theorem 4, classes C_n) |
+| R4, Theorem E′, products | VALID, given Theorem B of R2 | V4: reduction PROVED; the description by mass structures quotes T2–T4 (these were proved in the blind report of R2) |
+| R4, Proposition 2; Proposition 4 | VALID WITH FIXES (issues 1, 2) | not needed in the other proof |
+| R4, Proposition 10 (gaps); "atoms are isolated" | VALID; Lemma 11 added by the auditor (issue 4) | not asked |
+| R5, Theorem M, (i) ⇔ (ii) | VALID | M1 PROVED ("true"), with equality everywhere on the support |
+| R5, Theorem M, (ii) ⇔ (iii) | VALID | M2 ANSWERED, PROVED: the same two families; other end of the proof (boundary Harnack principle) |
+| R5, Corollary (hyperplanes, spheres are no minimizers) | VALID | M3 PROVED: no, in all three cases |
+| R5, "critical points under displacements" | VALID WITH FIXES (issue 1: condition ∫X dμ = 0, proof added) | remark in the report, for continuous V |
+| R6, Theorem F(a), (b) | VALID | W1 PROVED, for every d and s, by two different families (Theorems A, B of the report) |
+| R6, Theorem F(c) | VALID | (2) in the proof of Theorem C of the report |
+| R6, Corollary: not a countable union of finite-dimensional sets | VALID WITH FIXES (issue 1: quotient not Hausdorff; exact form of "no finite list") | W2 REFUTED (the statement "it is a countable union"): the set contains a closed Hilbert cube |
+| R6, ordered masses do not determine the measure | VALID | W3: yes, there can be such measures |
+
+The integrator read all three texts, all six reports and both proofs of R4 and R5 line by line. No contradiction was found. The integrator wrote the hostile audit of R6 (and of R2); for R4 and R5 he is an independent third reader.
+
+## Files of part 2
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_R4.md` | a2c97d02… | as audited; the fixes are in the reports and in P3 |
+| `constructor_R5.md` | ea428db8… | as audited |
+| `constructor_R6.md` | ceb2faf4… | as audited |
+| `audit_hostile_R4.md`, `_R5.md`, `_R6.md` | fe1cda66 3de1b6e2 b83b3948  | 30 December, 00:51–01:08, 01:03–01:08, 01:04–01:14 PT |
+| `blind_statements_R4.md`, `_R5.md`, `_R6.md` | 6eff97e1 69af7d38 b1a126bd  | statements given to the blind readers |
+| `blind_reconstruction_R4.md`, `_R5.md`, `_R6.md` | b2901975 fec85629 594ec2c6  | 30 December, 01:25–01:56, 01:47–01:56, 01:04–01:26 PT |
+| `FINAL_FORM.md` | 221092db | the constructor's summary, corrected by the integrator as the audits require |
+| `code_R/halfspace.py`, `light.py`, `radial.py`, `radial2.py`, `code_audit_R6/`, `code_blind_R6/` | | programs; no proof depends on them |
+
+## Fixes required by the audits of part 2, and where they were carried out
+
+| Audit, issue | What | Paper P3, sheet |
+|---|---|---|
+| R4, 1 | Proposition 2: extension of the formulas to all test functions | not needed: P3 proves the cut identity for every cut directly (Lemma 3.3), as the blind reader did |
+| R4, 2 | partitions in Proposition 4 | not needed: no partitions in P3 |
+| R4, 3 | proof that the spheres and cylinders are not products | Theorem 1.4, last part of the proof; sheet (38) |
+| R4, 4 | proof that atoms are isolated | Proposition 1.3(a), with the auditor's proof in the notation of P3 |
+| R4, 5 | "connected Lie group" | Theorem 1.4, sheet (38) |
+| R4, 6 | hypotheses in (K2), Lemma 3(b) | Lemma 3.1(d), Lemma 4.1(b) |
+| R4, 7; R5, 2 | item numbers | sheet: (36) products, (37) undulated layers and crossing hyperplanes, (38) R4, (39) R5, (40) R6 |
+| R5, 1 | critical points: condition and proof | Proposition 1.5 with proof in Section 8.1; sheet (39) |
+| R5, 3 | "nonzero diffuse", "finite energy" | Definition 1.6, Theorem 1.7; sheet (39) |
+| R5, 4, 5 | two wordings | not in P3 |
+| R6, 1 | corollary: exact form and proof | Corollary 1.9(a), (b) with proofs; sheet (40)(b), (c) |
+| R6, 2, 3 | n ≥ 2 in the criterion; transversality | Lemmas 9.5, 10.5 |
+| R6, 4 | wordings; FINAL_FORM.md | corrected |
+
+## The paper P3 and the audited texts
+
+The brief asks for the shorter or cleaner proof where the blind report has one. P3 follows the blind reports in most places; every step was derived again by the integrator.
+
+| Paper P3 | Audited text | Source of the proof in P3 |
+|---|---|---|
+| Lemmas 3.1–3.3, 4.2 | R4, (K1)–(K5), Proposition 2 | blind report of R4, Lemmas 1–3, 5; the cut identity holds at every cut, not only almost everywhere |
+| Lemma 4.1 | R4, Lemma 3 | R4 (averages over cuts), in the notation of the blind report |
+| Section 5, existence | R4, Proposition 4, Lemma 5 | blind report of R4, Theorem 2 (minimization over radius functions) |
+| Section 6, uniqueness | R4, Lemmas 1, 6, 7, Propositions 8, 9 (window problems, squeezing, trap) | blind report of R4, Lemmas 6, 7, Theorem 1 (comparison principle, barriers). Simplified by the integrator: one sharp cut-off near 0 in place of an average over many |
+| Proposition 1.3 | R4, Proposition 10, Lemma 11 of the audit | the same, with the block identity (6.6) |
+| Section 7 | R4, Section 10 | blind report, Lemmas 8, 9 |
+| Section 8.2, 8.3 | R5, Sections 3, 4 | R5; continuity of the potential added first (continuity principle), so that all test functions are continuous |
+| Lemma 8.2 | R5, Lemma 1 | blind report of R5, Step 3 (one mollified second difference) |
+| Theorem 1.7, end | R5, Lemma 2, Section 6 (power gain; theorem of Caffarelli, Ros-Oton and Serra) | density as in R5; then Lemmas 25.2, 25.4–25.6 of `reflectionless-products` (boundary Harnack principle), as in the blind report, Step 4. No power gain is needed |
+| Sections 9, 10 | R6, Sections 3–5 (Hölder spaces, weights) | blind report of R6: absolutely convergent Fourier series, energy space for the heights, sums over the layers; masses with sum of the deviations equal to minus the light mass |
+| Theorem 1.8(c), Corollary 1.9 | R6, Theorem F(c), corollary | audit of R6 (a), blind report (b) |
+| Theorem 1.10, equal layers in every dimension | not in R6 | blind report of R6, Theorem A; the sign facts are quoted from P2, Proposition 4.2. **No hostile audit yet** |
+
+## Known and new (part 2)
+
+Known: obstacle problems for minimizers of interaction energies; convexity by the extension; classification of global solutions; bifurcation from a simple eigenvalue for nonlocal equations; localized modes at defects of layered media; equilibria of finitely many shells for attractive-repulsive forces. New as far as we can tell: Theorem E and its proofs, Theorem M for measures of infinite mass under restricted growth alone, Theorem F with its corollary. The searches are described in the reports.
+
 ## Status of N060
 
-Not decided by this record. The printed request is "a full description of the reflectionless measures associated to the s-Riesz transform". Answered: the class of the measures invariant under the translations parallel to a hyperplane, completely. Not answered: the measures that are not products.
+Not decided by this record. The arguments for and against counting the printed problem as answered are in INTEGRATION.md. The label stays partial unless a panel decides otherwise.
