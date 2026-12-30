@@ -2,6 +2,27 @@ Curated by Paata Ivanisvili
 
 # Revisions of paper/two-weight-doubling-cotlar-sadosky
 
+**Version 1.01 (final), 30 December 2026, 12:48 PT.** Dated note. `main.tex` md5 c62c71cb22de10cacdd928a3a7443620, 15 pages, 31 references. Two changes against version 1.0; every old text occurs exactly once there. No number of a section, statement or equation has changed. The note was not read by the auditors of this paper as a part of it; its source has two paper audits of its own.
+
+*Section 1.3, after Corollary 1.9.* Old:
+```latex
+Certificates for one operator with further auxiliary operators are not excluded if $n\ge3$; see Section~\ref{ss:notexcluded}.
+```
+New:
+```latex
+Certificates for one operator with further auxiliary operators are not excluded here if $n\ge3$; see Section~\ref{ss:notexcluded}. (Note added on 30~December 2026: they are not a criterion either, for any finite number of auxiliary operators whose symbols are smooth on an open dense set \cite[Corollary~1.3]{NFC}.)
+```
+
+*References, new entry [NFC].* Old:
+```latex
+\bibitem[NTV08]{NTV08}
+```
+New:
+```latex
+\bibitem[NFC]{NFC} Curated by Paata Ivanisvili, \emph{The condition of Cotlar and Sadosky in higher dimensions: finitely many auxiliary operators do not help}, unrefereed preprint, December 2026.
+\bibitem[NTV08]{NTV08}
+```
+
 **Version 1.0 (final), 30 December 2026, 11:32 PT.** Merge of two independent paper audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`; both ACCEPT WITH FIXES, no fatal and no major issue). `main.tex` md5 bf06eeb067d30c8f4dc5b5c2cb46be95, 15 pages. No number of a section, statement or equation of version 0.96 has changed. New statements: the last sentence of Theorem 1.6, the converse in case (iii) of Theorem 1.5, Remark 6.2.
 
 **Version 0.96 (draft), 30 December 2026, 10:23 PT.** 14 pages, `main.tex` md5 5b9741ac7294dff3ba3d0ab716eff352. Object of both audits.

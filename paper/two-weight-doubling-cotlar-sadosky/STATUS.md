@@ -1,16 +1,19 @@
 Curated by Paata Ivanisvili
 
-# STATUS: "Two weights for Calderón–Zygmund operators: one doubling measure, and the condition of Cotlar and Sadosky", version 1.0
+# STATUS: "Two weights for Calderón–Zygmund operators: one doubling measure, and the condition of Cotlar and Sadosky", version 1.01
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-Version 1.0, 30 December 2026, 11:32 PT. Problem N017. Target: `two-weight-all-exponents` (texts B2 and CS).
+**30 December 2026, 12:48 PT: dated note (version 1.01).** Section 1.3 had said that certificates for one operator with further auxiliary operators are not excluded for n >= 3. A note after this sentence says now that they are not a criterion either, for any finite number of auxiliary operators whose symbols are smooth on an open dense set. Source: `paper/two-weight-no-finite-certificate`, Corollary 1.3 (final, version 1.0, two paper audits). One reference is new. The note was not read by the auditors of this paper as a part of it. No theorem, no proof and no number of a statement or equation has changed.
+
+Version 1.01, 30 December 2026, 12:48 PT; version 1.0, the merge of both audits: 11:32 PT. Problem N017. Target: `two-weight-all-exponents` (texts B2 and CS).
 
 | | |
 |---|---|
-| Pages | 15, 30 references |
-| `main.tex` | md5 `bf06eeb067d30c8f4dc5b5c2cb46be95` |
-| `main.pdf` | md5 `802a26f48e2791dd2d82c3ffcba5a7a3` (contains a time stamp) |
+| Pages | 15, 31 references |
+| `main.tex` | md5 `c62c71cb22de10cacdd928a3a7443620` |
+| `main.tex` of version 1.0 | md5 `bf06eeb067d30c8f4dc5b5c2cb46be95` |
+| `main.pdf` | md5 `78916fc11a0aeeb572958b3a9db0ac90` (contains a time stamp) |
 | `main.tex` of version 0.96, the object of both audits | md5 `5b9741ac7294dff3ba3d0ab716eff352` |
 | `AUDIT_paper_1.md` | md5 `1e1735ca00389004b92de157e1c0fd9b`; no fatal or major issue, 4 minor and 8 cosmetic issues, 4 optional items; its programs in `code_audit1/` |
 | `AUDIT_paper_2.md` | md5 `34afcf53bf61c1d65d0348807a5038f4`; no fatal or major issue, 5 minor and 2 cosmetic issues, 6 optional items |
@@ -41,4 +44,4 @@ The integrator derived all proofs again while writing the paper. All checks were
 It does not say that a question is answered completely. Two arbitrary measures and one Riesz transform are not treated, except under the moment condition of Proposition 1.3. Proposition 3.1 is about the dyadic model only. Conditions of a different form than (1.7) are not excluded; discontinuous symbols are not covered, and larger systems for n >= 3 only in one example (Proposition 6.1, Remark 6.2).
 
 ## Planned
-When the result B3 (tests on two functions for one Riesz transform and two arbitrary measures) is confirmed, three sentences and one reference will be added (version 1.01); no statement and no proof is affected.
+When the result B3 (tests on two functions for one Riesz transform and two arbitrary measures) is confirmed, three sentences and one reference will be added (version 1.02; the number 1.01 was used for the dated note of 30 December 2026); no statement and no proof is affected.
