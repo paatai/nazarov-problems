@@ -1,59 +1,92 @@
 Curated by Paata Ivanisvili
 
-Status: DRAFT, paper audit pending
-
 # STATUS — paper/leja-planar-sets
 
-- Title: *Lebesgue constants of Leja points in the plane: sets with corners and uniformly perfect sets*. Problem N162 (after V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), arXiv:2111.04607, Section 2).
-- Version: draft 2 (after a first reading), 29 December 2026, 19:12 PT. 23 pages, 14 references.
-- Target: `targets/leja-general-2` (`AUDIT.md`: verified; N162 stays partial until independent readers decide). Sheet N162, results (a) and (b).
-- Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no undefined references, no overfull boxes. No git command that writes was run.
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-| File | md5 |
+*Lebesgue constants of Leja points in the plane: sets with corners and uniformly perfect sets*. Version 1.0, 29 December 2026, 20:13 PT. Problem N162 (after V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), arXiv:2111.04607, Section 2); the problem stays PARTIAL. Target: `targets/leja-general-2`. Sheet N162, results (a) and (b).
+
+| | |
 |---|---|
-| `main.tex` | 34faaf8dda9f57f854094d9a16e6ccd1 |
-| `main.pdf` | 8923fdf8f7d93af6f2d3d2da151766ba (changes with every build) |
+| Pages | 23 (audited draft: 23), 16 references (draft: 14), `amsart` |
+| `main.tex` | md5 `1f279f2b1aa3ce13a0a3aac8ff35bf45` (audited draft: `34faaf8dda9f57f854094d9a16e6ccd1`) |
+| `main.pdf` | md5 `6a73e2fd0133b62becaf5e3c477aff9e` (contains a time stamp, changes with every build) |
+| Audit 1 | `AUDIT_paper_1.md`, md5 `92a65b11af3d07a4242c97f5463300e1`: ACCEPT WITH FIXES (0 fatal, 0 major, 2 minor, 5 cosmetic, 6 optional); its programs were not handed over |
+| Audit 2 | `AUDIT_paper_2.md`, md5 `e1d0b0e5544ad273e6fb87b388e90978`: ACCEPT WITH FIXES (0 fatal, 0 major, 4 minor, 4 cosmetic, 4 optional); programs in `code_audit2/` |
+| Changes | `code_audit2/merged_fixes.diff` (audited draft against the final text) |
 
-## Statements, proofs and checks
+Both auditors derived every proof again, independently of each other. Neither found an error in a theorem or in a constant. One statement had to be made precise: in Lemma 3.1(b) the choice of the normal at a corner was made only in the proof (audit 2 no. 1; audit 1 had counted the lemma as valid). No number of a theorem, lemma or equation changed (all 95 labels were compared). The numbers of the references from [7] on changed.
 
-| Paper | Target | Proof in the paper | Who has read this proof |
+Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory: no errors, no undefined references, no overfull or underfull boxes. No git command that writes was run.
+
+## Fixes of the two paper audits
+
+| Item | Place | What was done |
+|---|---|---|
+| Audit 2 no. 1 (minor) | Lemma 3.1(b) | near a corner ν points away from the angle between the sides, ν·e_v < 0; this is now part of the statement. For an arc with a corner, (e) is false for the other normal. Lemma 3.1(e), Lemma 3.3 and the proofs did not change |
+| Audit 1 no. 1 = audit 2 no. 2 (minor) | Section 1.3, General sets | the theorem of [PD] also assumes that the outer boundary is uniformly perfect, and q depends on both constants. First sentence: common text of both audits, with the ending of audit 2; second sentence: audit 1 |
+| Audit 1 no. 4 = audit 2 no. 4 (minor) | Section 1.3, General sets; references | earlier results on the distribution of Leja points: text of audit 1, with the new references [Goe] and [Pr] |
+| Audit 2 no. 3 (minor) | Section 1.4 | credit to Pouchol, Section 3.1, for the random choice between two reference points; in parentheses, so that the next sentence still refers to the two points |
+| Audit 1 no. 2 (cosmetic) | proof of Lemma 8.3 | (8.5) is stated and proved for 0 ≤ m < N, because Section 8.5 uses it for m = N−1; "For m ∈ I let a_m" was added, since the range of a_m came from the replaced sentence |
+| Audit 1 no. 3 = audit 2 no. 6 (cosmetic) | proof of Proposition 6.3 | the bound m g_K ≤ 1 is replaced by m g_K ≤ log Q; text of audit 1 |
+| Audit 1 no. 5 (cosmetic) | Section 1.3, Polynomial growth | "regular K ⊂ ℝ" |
+| Audit 2 no. 5 (cosmetic) | Section 5.1 | 12Δ/τ in place of 12Δ |
+| Audit 2 no. 7 (cosmetic) | Section 1.4 | cost γ_m + 1/n in place of γ_m |
+| Audit 1 no. 6 (cosmetic) | sheet N162, outline of the proof of (a) | which part of the measure absorbs the curvature |
+| Audit 1 no. 7 = audit 2 no. 8 (sheet) | sheet N162, "Still open" and audit records | Proposition 6.3 was checked in the paper audits; paper final; text of audit 1 |
+| Audit 1 optional 1 | Section 6.6, part (d) | the argument is written for the sets K_i together with the bounded components of their complements; the sets K_i themselves may separate the plane |
+| Audit 1 optional 2, 3, 4 | proof of Proposition 6.2, Step 2; proof of Lemma 5.1; Section 2.2 | short reasons added (isolated points; ab ≤ ρ², ε ≤ 1, δ_1 ≤ ρ ≤ 1; S is connected) |
+| Audit 1 optional 5 | after Theorem 3 | pointer to Remark 7.4 |
+| Audit 1 optional 6 | Section 1.3 | "(see the references in [Ou])" for Calvi–Phung and Chkifa |
+| Audit 2 optional 1 | abstract | the exception is a union of polygonal arcs and *boundaries* of convex polygons |
+
+### Wording that differs from the reports
+- [Goe]: "on quasiconformal curves and arcs" (audit 1: "curves"). The abstract of the paper says "a quasiconformal curve or arc"; the paper itself was not opened.
+- [Pr] was opened for the merge (arXiv:1307.6076): Theorem 2.4 with (2.4), which the proof of Corollary 2.3 verifies for Leja points, gives the rate (log n/n)^{1/2}, because the nodes lie in K. Bibliographic data of [Goe] and [Pr]: Crossref.
+- Audit 1 optional 2 is written with "would be" and "would have".
+- Abstract: "a union of polygonal arcs and boundaries of convex polygons"; the order in audit 2 could be misread.
+
+### Not applied (all optional, audit 2)
+- Optional 2 ("problem sheet N162" in place of "unpublished notes" in Section 1.3): the sheet now contains only a short description of that proof; the proof is in `targets/leja-smooth-curves`.
+- Optional 3 (images of Leja sequences of the disc under exterior conformal maps): these are in general not Leja sequences of the image curve; [PL] names them.
+- Optional 4 (a remark on the size of the gain constant in Lemma 3.3): numerical evidence only.
+
+Merged by paper auditor 2. Every changed place was read again in the compiled PDF, with the text before and after it.
+
+---
+
+## Record of the draft (29 December 2026, 19:12 PT; `main.tex` md5 `34faaf8dda9f57f854094d9a16e6ccd1`)
+
+### Statements, proofs and checks
+
+| Paper | Target | Proof in the paper | Who had read this proof before the paper audits |
 |---|---|---|---|
-| Theorem 1 | Theorems 1, 3, 6 | constructor's proof, written once for curved sides and F ⊂ Γ (Sections 4–6); the far references (Section 3) are constructed in a new way | hostile auditor: the constructor's version. **Lemmas 3.3–3.5: written by the integrator, not in the audited texts** |
+| Theorem 1 | Theorems 1, 3, 6 | constructor's proof, written once for curved sides and F ⊂ Γ (Sections 4–6); the far references (Section 3) are constructed in a new way | hostile auditor: the constructor's version. Lemmas 3.3–3.5: only the integrator |
 | Corollary 2 | Corollary 2 and examples of Theorems 3, 6 | from Theorem 1 | same |
-| Proposition 6.3 (bound in the form of [AN, Theorem 1] for all regular K with F ⊂ Γ) | **not in the target** | by-product of the integrator: the proof of Theorem 1 with other parameters | only the first reader (see below); the sheet mentions it as not audited |
+| Proposition 6.3 | not in the target | by-product of the integrator: the proof of Theorem 1 with other parameters | only the first reader |
 | Theorem 3 | Theorem 1′ | constructor's Section 7′, shortened with the new far references (Lemma 7.1 is new) | hostile auditor: the constructor's version |
-| Remark 7.4 (Theorem 3 for F contained in a union of polygons and polygonal arcs) | **not in the target** | observation of the first reader | only the first reader and the integrator; not on the sheet |
-| Theorem 4 (i)–(iii) | Theorem 4 | **blind reconstruction, Part I (exponent 4)** | **the hostile auditor has not read this proof**; he read the constructor's proof with the exponent 8. Re-derived line by line by the integrator |
-| Theorem 4 (iv) | constructor, Section 9, Step 1 and Remark 1 | constructor's argument, with the bound of (i)–(iii) | hostile auditor (step (9.2)); not among the statements for the blind reader |
+| Remark 7.4 | not in the target | observation of the first reader | the first reader and the integrator; not on the sheet |
+| Theorem 4 (i)–(iii) | Theorem 4 | blind reconstruction, Part I (exponent 4) | the integrator line by line; the hostile auditor read the constructor's proof with the exponent 8 |
+| Theorem 4 (iv) | constructor, Section 9, Step 1 and Remark 1 | constructor's argument, with the bound of (i)–(iii) | hostile auditor; not among the statements for the blind reader |
 | Corollary 5 | Corollary 5 | from Theorem 4 | same as Theorem 4 |
-| Section 9.1 (re-entrant corners) | constructor, 10.1, in a stronger form | constructor's idea (mean over the equilibrium measure), complete proof by the first reader | first reader and integrator |
+| Section 9.1 | constructor, 10.1, in a stronger form | constructor's idea, complete proof by the first reader | the first reader and the integrator |
 
-Every statement of Theorems 1, 3, 4 (i)–(iii) and of the corollaries was proved twice, by the constructor and by the blind reader, with different proofs (Theorem 4 and Corollary 5 with the exponent 8 by the constructor and 4 by the blind reader). Theorem 1 (i) is the form of the target's Theorem 6 (linear in the distance to the nodes, for all z ∈ K). For Theorem 3 (i) the target has the weaker form of Theorem 1′ for z ∈ Γ; the form in the paper, for all z ∈ K, also inside the polygons, follows from the bound for H_n in the same way as in Theorem 1 and is written only here.
+Both paper auditors have now derived all of these proofs again. Before that, every statement of Theorems 1, 3, 4 (i)–(iii) and of the corollaries had been proved twice, by the constructor and by the blind reader, with different proofs (Theorem 4 and Corollary 5 with the exponent 8 by the constructor and 4 by the blind reader). For Theorem 3 (i) the target has a weaker form, for z ∈ Γ; the form for all z ∈ K is written only in the paper.
 
-## Reading before the audit
+### Reading before the audits
+A first reader, who saw only the text of the paper, derived every estimate in Sections 2–8 and in Proposition 6.3 again: no fatal error; 8 points to be fixed and 23 cosmetic points. They are in the audited draft, except for two cosmetic points (the prescribed sentence in the Acknowledgments; [AN] also defines G with the distance 2δ). Report: `READING_0.md`, programs in `code_reading/`. This reading is not one of the two paper audits; the auditors did not open it before their reports were finished.
 
-A first reader (a helper of the integrator, who saw only the text of the paper) re-derived every estimate in Sections 2–8 and in Proposition 6.3. Result: no fatal error, no gap that breaks a proof; 8 points to be fixed and 23 cosmetic points. All 8 and, except for two, all cosmetic points are carried out in this version (not changed: the sentence in the Acknowledgments, which is prescribed, and point 1-D, because [AN] defines G with the distance 2δ, as we do). The changed places were read once more by the same reader ("Check of version 3" in the report); the few half sentences that were still missing are in the text, too. Report: `READING_0.md`. This reading is not one of the paper audits. **The auditors of the paper should write their own reports before they open it.**
-
-## What is new in this text compared with the target
-1. Lemma 3.3: near a corner v a part of the harmonic measure of y + hν is replaced: ω at v − ρe/2 instead of ω at v − ρe. This replaces the constructor's Lemmas 3–5, 7 and Section 8.4 (Hahn–Banach, minimum principle, limiting cone, perturbation of the cone) and the explicit conformal map in the auditor's second proof. Lemmas 3.4 and 3.5 are sums over dyadic scales as in the auditor's second proof.
+### What is new in the paper compared with the target
+1. Lemma 3.3: near a corner v a part of the harmonic measure of y + hν is replaced, ω at v − ρe/2 instead of ω at v − ρe. This replaces the constructor's Lemmas 3–5, 7 and Section 8.4 and the explicit conformal map in the hostile auditor's second proof. Lemmas 3.4 and 3.5 are sums over dyadic scales, as in that second proof.
 2. The far measure is not discretized; the initial value ∫h_m dπ is estimated with the bound λ(D(x,s)) ≤ C(s/ρ)^{1/2} (Lemma 5.1).
-3. The gap has the factor 4/5 in place of e^{−1/5}, so that the same inequality (Lemma 4.1) serves for nodes on the side and for nodes inside a polygon close to the side.
-4. Proposition 6.3 (Section 6.5): Λ_n ≤ n[diam(K)/d · e^{nG(d)}]^C for every regular K with F ⊂ Γ and every d. New statement, not in the target. Also new: Remark 7.4.
+3. The gap has the factor 4/5 in place of e^{−1/5}, so that Lemma 4.1 serves for nodes on the side and for nodes inside a polygon close to the side.
+4. Proposition 6.3 and Remark 7.4.
 5. One descent lemma (Lemma 2.3) for both parts of the paper, with the moved mass θ_j in place of the number of switches.
 
-## Points that a paper auditor should attack
-1. Lemma 3.1 (e) and Lemma 3.3: Harnack constants that do not depend on ρ(y); the lower bound for B(x) for all x ∈ Γ, near and far from v; the order κ, r_*, ρ_*, c_0, c_1.
-2. Lemma 3.2 on Γ: the limit of circular means.
-3. Lemma 4.2: order of the constants M, k_0, c_3; the range t ≥ 2c_0ρ, where the near references have positive cost.
-4. Lemma 4.3 at end points (a = ∞) and for curved sides, (4.6).
-5. Lemma 5.1: h_m ≤ H_m only at good points; the part of λ close to the nodes.
-6. Proposition 6.2, Cases 2 and 3: base points and references in Γ∖F; the use of (5.3).
-7. Proposition 6.3: is (1.2) used anywhere in Sections 5 and 6.1–6.3 except for the facts that its proof names?
-8. Lemma 7.1: (7.3) in both cases; Lemma 7.2, Case 5, where both references move; Lemma 7.3, (7.5).
-9. Lemma 8.3: the second moment; the strong Markov property; the classes M_k. Then T < ∞ and T ≤ C(l²(T+1)^{1/2} + l³).
-10. Section 1.3: is every known result named? The theorem on smooth outer boundaries (`targets/leja-smooth-curves`) is on the sheet N162 and in the note added to `paper/leja-complex` (version 3.5), but its proof is in no paper; Section 1.3 says so.
+The draft listed ten points that an auditor should attack. Report 1 answers them one by one at the end of its Section 1; report 2 treats the statements that few readers had seen in its Section 3. No gap was found.
 
-## Sources
+### Sources
+
 | Source | md5 |
 |---|---|
 | `targets/leja-general-2/constructor_A.md` | 68dcd414f313483fe4bb28aafc45578a |
@@ -63,5 +96,5 @@ A first reader (a helper of the integrator, who saw only the text of the paper) 
 
 `constructor_A2.md` (unfinished) was not used.
 
-## References
-Checked on 29 December 2026: Andrievskii–Nazarov (full arXiv text; the quotation is exact), Totik 2023 (publisher's page with the abstract, Theorem 1 and excerpts), Taylor–Totik 2010 (abstract page), Pouchol (arXiv v2, abstract and Theorems 1.1, 1.2), Andrievskii 2017, Białas-Cież–Kosek–Stawiska 2018, Ounaïes 2017 (arXiv and Crossref data), Białas-Cież–Calvi 2012, Pommerenke 1979, Garnett–Marshall 2005 (Crossref data). Theorem III.9.2 and Corollary III.9.3 of Garnett–Marshall: the numbers and the content were confirmed from lecture notes and papers that quote them; the book was not opened. Carleson–Totik 2004, pp. 562–563: quoted as in Andrievskii–Nazarov; Section 2.2 contains a proof.
+### References
+Opened by the writer or an auditor: Andrievskii–Nazarov, Pouchol (v2), Andrievskii 2017, Białas-Cież–Kosek–Stawiska, Ounaïes, Pritsker 2011 (all from arXiv) and the three papers of this project. Seen only as an abstract or through quotations: Totik 2023 (the writer also saw Theorem 1 and excerpts), Taylor–Totik 2010, Götz 2001, Carleson–Totik 2004 (quoted as in Andrievskii–Nazarov; Section 2.2 contains a proof). Not opened: Garnett–Marshall 2005 (the content of Theorem III.9.2 and Corollary III.9.3 was confirmed from lecture notes; audit 1 derived (2.1) from Beurling's projection theorem), Pommerenke 1979, Białas-Cież–Calvi 2012.
