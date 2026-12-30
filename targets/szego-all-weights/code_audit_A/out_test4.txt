@@ -1,0 +1,18 @@
+/cursor/stores/bc-1e1b46d6-99db-5083-8790-16a4527f3ca5/exchange/n149_audit_code/test4_claimF.py:71: RuntimeWarning: overflow encountered in square
+  g = (gh - h / n * gn) / n * delta / np.cosh(z) ** 2
+/cursor/stores/bc-1e1b46d6-99db-5083-8790-16a4527f3ca5/exchange/n149_audit_code/test4_claimF.py:71: RuntimeWarning: overflow encountered in cosh
+  g = (gh - h / n * gn) / n * delta / np.cosh(z) ** 2
+gradient errors 1.1514045183957933e-07 3.5523353147937087e-09
+(2-y)^4 delta=0.05 M=60: min H/N=0.2561 (sup|x|=0.049, part l^r: 0.00) max H/N=0.8450
+(2-y)^4 delta=0.05 M=120: min H/N=0.2677 (sup|x|=0.049, part l^r: 0.00) max H/N=1.4928
+(2-y)^4 delta=0.05 M=240: min H/N=0.2909 (sup|x|=0.030, part l^r: 0.72) max H/N=3.6603
+(2-y)^4 delta=0.1 M=60: min H/N=0.1770 (sup|x|=0.100, part l^r: 0.01) max H/N=1.6068
+(2-y)^4 delta=0.1 M=120: min H/N=0.4486 (sup|x|=0.100, part l^r: 0.00) max H/N=1.4684
+(2-y)^4 delta=0.1 M=240: min H/N=0.4475 (sup|x|=0.100, part l^r: 0.00) max H/N=1.9288
+(2-y)^4 delta=0.2 M=60: min H/N=0.0342 (sup|x|=0.182, part l^r: 0.07) max H/N=1.1557
+(2-y)^4 delta=0.2 M=120: min H/N=0.4085 (sup|x|=0.200, part l^r: 0.00) max H/N=3.2267
+(2-y)^4 delta=0.2 M=240: min H/N=0.3936 (sup|x|=0.200, part l^r: 0.00) max H/N=4.8110
+
+real	0m27.028s
+user	1m7.438s
+sys	0m6.354s

@@ -1,0 +1,18 @@
+(2-x)^2 direction [-0.61 -1.  ]:
+   eps=1e-02: defect/eps=0.128 |kappa|/eps=1.37 |kappa mod B|/eps=0.227 mass outside: False
+   eps=1e-03: defect/eps=0.053 |kappa|/eps=1.27 |kappa mod B|/eps=0.066 mass outside: False
+   eps=1e-04: defect/eps=0.023 |kappa|/eps=1.23 |kappa mod B|/eps=0.025 mass outside: False
+   eps=1e-05: defect/eps=0.010 |kappa|/eps=1.22 |kappa mod B|/eps=0.011 mass outside: False
+(2-x)^2 direction [-0.59  1.  ]:
+   eps=1e-02: defect/eps=0.080 |kappa|/eps=4.95 |kappa mod B|/eps=0.036 mass outside: True
+   eps=1e-03: defect/eps=0.009 |kappa|/eps=4.95 |kappa mod B|/eps=0.004 mass outside: True
+   eps=1e-04: defect/eps=0.001 |kappa|/eps=4.95 |kappa mod B|/eps=0.000 mass outside: True
+   eps=1e-05: defect/eps=0.000 |kappa|/eps=4.95 |kappa mod B|/eps=0.000 mass outside: True
+(2-x)^2 direction [1.  0.1]:
+   eps=1e-02: defect/eps=0.236 |kappa|/eps=5.05 |kappa mod B|/eps=0.353 mass outside: False
+   eps=1e-03: defect/eps=0.124 |kappa|/eps=4.93 |kappa mod B|/eps=0.153 mass outside: False
+   eps=1e-04: defect/eps=0.061 |kappa|/eps=4.87 |kappa mod B|/eps=0.068 mass outside: False
+   eps=1e-05: defect/eps=0.029 |kappa|/eps=4.84 |kappa mod B|/eps=0.031 mass outside: False
+(4-x^2)^2 direction [-0.34 -0.48  0.46  1.  ]:
+   eps=1e-02: defect/eps=0.044 |kappa|/eps=10.30 |kappa mod B|/eps=0.088 mass outside: True
+   eps=1e-03: defect/eps=0.005 |kappa|/eps=10.29 |kappa mod B|/eps=0.009 mass outside: True

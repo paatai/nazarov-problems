@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+Output of check_formulas.py
+(1) A = x^2: max over directions of |error|/R^3
+   R = 0.1 ['0.2568', '0.90471']
+   R = 0.01 ['0.26966', '0.98517']
+   R = 0.001 ['0.27103', '0.99401']
+(2) A = (x-2)^2: |next pair - linear part|/|s-s0| (b = (z-1)^2)
+   direction 4.2  |s-s0| = 1e-2,...,1e-6: ['0.348', '0.153', '0.0678', '0.0307', '0.0141']
+   direction 4.8  |s-s0| = 1e-2,...,1e-6: ['1.11', '0.545', '0.257', '0.12', '0.0558']
+   direction 5.4  |s-s0| = 1e-2,...,1e-6: ['1.44', '0.736', '0.356', '0.168', '0.0787']
+   direction 6.0  |s-s0| = 1e-2,...,1e-6: ['1.14', '0.599', '0.295', '0.141', '0.0661']
+   direction 0.3  |s-s0| = 1e-2,...,1e-6: ['0.446', '0.246', '0.124', '0.06', '0.0284']
+(3) W = 1-cos: Psi_W(a)-a/(1+|a|)
+    (0.0 + 0.0j) factorization error 2.3e-41 outer: True
+    (-5.74e-42 + 7.17e-43j) factorization error 1.84e-40 outer: True
+    (-1.79e-43 + 0.0j) factorization error 3.09e-41 outer: True

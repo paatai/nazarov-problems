@@ -1,0 +1,9 @@
+c=+0.5 s=0.2: n*defect^2: 3.55e-01 6.69e-01 1.20e+00 2.07e+00 3.48e+00 ; n*g: 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 ; observed exponents +0.23, +nan (expected +0.20)
+c=+0.5 s=0.25: n*defect^2: 1.56e-01 1.85e-01 2.07e-01 2.22e-01 2.33e-01 ; n*g: 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 ; observed exponents +0.02, +nan (expected +0.00)
+c=+0.5 s=0.3: n*defect^2: 6.75e-02 5.02e-02 3.49e-02 2.33e-02 1.52e-02 ; n*g: 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 ; observed exponents -0.19, +nan (expected -0.20)
+c=-0.5 s=0.2: n*defect^2: 1.31e-01 2.74e-01 5.50e-01 1.06e+00 1.98e+00 ; n*g: 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 ; observed exponents +0.27, +nan (expected +0.20)
+c=-0.5 s=0.25: n*defect^2: 5.99e-02 8.24e-02 1.06e-01 1.30e-01 1.52e-01 ; n*g: 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 ; observed exponents +0.07, +nan (expected +0.00)
+c=-0.5 s=0.3: n*defect^2: 2.72e-02 2.43e-02 1.98e-02 1.52e-02 1.11e-02 ; n*g: 0.00e+00 0.00e+00 0.00e+00 0.00e+00 0.00e+00 ; observed exponents -0.14, +nan (expected -0.20)
+one soliton x_j=amp*sech^2(sqrt(amp) j/2):
+  amp=0.2: sum defect^2/amp^3.5=1.1147, sum g_A/amp^3.5=0.0000, H_A/amp^3.5=0.5463, sum F_A(b)/amp^3.5=0.5462, eigenvalues [2.1964]
+  amp=0.1: sum defect^2/amp^3.5=1.3784, sum g_A/amp^3.5=0.0000, H_A/amp^3.5=0.5585, sum F_A(b)/amp^3.5=0.5585, eigenvalues [2.0991]

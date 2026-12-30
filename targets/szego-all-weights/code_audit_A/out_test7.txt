@@ -1,0 +1,12 @@
+1-cos                      L=1: e_W/|a_L-Psi|^2 in [0.502,1.232], min quotient to the proved lower bound D(0)^2 prod(1-|a|^2)^2: 1.004 (must be >=1)
+(1-cos)^2                  L=2: e_W/|a_L-Psi|^2 in [0.312,2.505], min quotient to the proved lower bound D(0)^2 prod(1-|a|^2)^2: 1.247 (must be >=1)
+(1-cos)^2(1+cos)           L=3: e_W/|a_L-Psi|^2 in [0.145,0.741], min quotient to the proved lower bound D(0)^2 prod(1-|a|^2)^2: 1.168 (must be >=1)
+A=2-x : 4sin^2(2-2cos)     L=3: e_W/|a_L-Psi|^2 in [1.183,5.026], min quotient to the proved lower bound D(0)^2 prod(1-|a|^2)^2: 1.193 (must be >=1)
+A=4-x^2: 16 sin^4          L=4: e_W/|a_L-Psi|^2 in [1.351,7.563], min quotient to the proved lower bound D(0)^2 prod(1-|a|^2)^2: 1.365 (must be >=1)
+(1-cos)(1-cos(t-1))        L=2: e_W/|a_L-Psi|^2 in [0.269,1.461], min quotient to the proved lower bound D(0)^2 prod(1-|a|^2)^2: 1.081 (must be >=1)
+1+0.5cos (no zero)         L=1: e_W/|a_L-Psi|^2 in [0.933,1.084], min quotient to the proved lower bound D(0)^2 prod(1-|a|^2)^2: 1.000 (must be >=1)
+Sequences: n*|a_{n+L}-Psi|^2 at n=1e2..1e6
+ Lukic (1+(-1)^n)/(3(n+1)^{1/4}), W=(1-cos)^2(1+cos) (integral = -infty): 1.05e-01 1.40e-01 1.63e-01 1.77e-01 1.86e-01
+ (2/3)(n+1)^{-1/4}, same W (finite: slow part at 0 with m=2, l^6): 2.91e-02 1.38e-02 5.38e-03 1.91e-03 6.45e-04
+ (-1)^n(2/3)(n+1)^{-0.3}, same W (finite, s>1/4): 6.99e-01 5.98e-01 4.35e-01 2.94e-01 1.92e-01
+ (-1)^n(2/3)(n+1)^{-1/4}, same W (infinite): 1.58e+00 2.15e+00 2.54e+00 2.79e+00 2.94e+00

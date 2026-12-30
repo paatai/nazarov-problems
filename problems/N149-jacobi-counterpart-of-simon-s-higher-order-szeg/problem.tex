@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection -- N149
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
@@ -25,13 +26,23 @@
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} F.~Nazarov, F.~Peherstorfer, A.~Volberg, P.~Yuditskii, \emph{On generalized sum rules for Jacobi matrices}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2005}, no.~3, 155--186; arXiv:math/0311469, DOI 10.1155/IMRN.2005.155 \cite{NPVY}. Location: Appendix ``Laptev--Naboko--Safronov Example'', final subsection ``Simon's conjecture'' (the Lemma with the expansion of $H_A$ and the paragraph after it), p.~17 of arXiv v3.\\
 \textbf{Literature status:} PARTIALLY SOLVED ($A=U_l^2$: \cite[Theorem~6.4]{NPVY}; $A=(4-x^2)^2$: Kupin \cite{Ku04}; see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: an exact condition for all $J$ if $A(\pm2)\ne0$ and all zeros of $A$ in $(-2,2)$ have multiplicity at most $4$ (Theorem~13):
-$dj\in\ell^6$, and (r2) holds after $dj$ has been replaced by $dj-B(dj)$ with an explicit quadratic expression $B(dj)$ of finite range; if there are double zeros as well, one $\ell^4$ condition is added. For zeros of every multiplicity in $(-2,2)$ the same holds for all $J$ with $dj\in\ell^6$, with a more precise correction (Theorem~15). If all zeros of $A$ in $[-2,2]$ are double, also at $\pm2$, the
-condition is ``(r2) and $dj\in\ell^4$'' (Theorem~2). If the zeros of $A$ in $[-2,2]$ are exactly $2$ and $-2$, both of multiplicity $2k$, the condition is ``(r2) and $dj\in\ell^{2k+2}$'', for every $k$ and all $J$ (Theorem~17); if $0$ is a third zero of the same multiplicity $2k\ge4$, this condition is
-not sufficient (Theorem~18). For interior zeros of multiplicity at least $4$ (apart from one exceptional configuration) no condition ``(r2) and $dj\in\ell^r$'' is a characterization (Theorem~3). On the circle, Lukic's modification of Simon's
-conjecture (the condition is a decomposition of the Verblunsky coefficients into pieces that oscillate at the critical points) is true if all multiplicities are at most $2$ (Theorem~12), and for all multiplicities if the coefficients are in $\ell^6$ (Theorem~15). Simon's conjecture is true for one critical point of any order, and more generally for the vertices of a regular polygon with equal multiplicities (Theorem~16). If multiplicity $3$ is allowed, the decomposition is in general neither sufficient
-(Yan \cite{Yan26}) nor necessary; the same holds for Jacobi matrices with spectrum $[-2,2]$, for example for $A=(x-\sqrt2)^6$ and for $A=(2-x)^2(x-1)^4$ (Theorem~10). For zeros of every multiplicity there are exact conditions if the first differences of $p_n$ and $q_n$ are
-in $\ell^2$, and if the coefficients are of bounded variation modulo a period (Theorems~5 and~6). Open: $J$ with $dj\notin\ell^6$ if $A$ has a zero of multiplicity at least $6$ in $(-2,2)$; and general $J$ if $A$ has a zero at $2$ or $-2$ and a zero of multiplicity at least $4$ in $[-2,2]$, except when the zeros of $A$ in $[-2,2]$ are exactly $\pm2$ with equal multiplicities.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: an exact condition on the coefficients for every polynomial $A\ge0$ and all $J$, and the complete list of the weights for which this condition is ``(r2) and $dj\in\ell^r$'' with one exponent $r$, as in Simon's conjecture.
+\emph{Not known} is, for many weights, for example $A=(x-\sqrt2)^6$ and $A=(2-x)^4(2+x)^2$, a condition as explicit as Simon's.
+
+\smallskip\noindent\textbf{Status:} decided by three fresh readers, 3 of 3 (29~December 2026; \texttt{catalog/\allowbreak recheck/\allowbreak panel\_\allowbreak N149\_\allowbreak A.md}, \texttt{panel\_\allowbreak N149\_\allowbreak B.md}, \texttt{panel\_\allowbreak N149\_\allowbreak C.md}). It is a judgement call: the source states a belief and no precise conjecture.
+
+\smallskip\noindent\emph{The condition.}
+Let $2k$ be the number of the zeros of $A$ in $[-2,2]$, counted with multiplicity. Then $\Lambda_A(J)<\infty$ if and only if $p_n\to1$, $q_n\to0$, every pair $(q_{n+k},p_{n+k+1})$ is, up to an error in $\ell^2$, a fixed function $\Psi_A$ of the $k$ pairs before it, and, only if $A(2)A(-2)=0$, one more series of nonnegative terms, which are computed from the same data, converges (Theorem~19).
+The function $\Psi_A$ is given by algebraic equations, and its linear part at the free matrix is (r2), for every $A$, also if $A(2)A(-2)=0$. The literal counterpart of Simon's conjecture, ``(r2) and $dj\in\ell^r$'' with one exponent $r$, is right for exactly four kinds of weights: $A$ has no zeros in $[-2,2]$; or only double zeros; or exactly the zeros $2$ and $-2$, with equal multiplicities; or exactly one zero, at $2$ or at $-2$, of multiplicity $4$. Then $r$ is the multiplicity plus $2$ (Theorem~20). For the other weights this excludes only one exponent for the whole sequence $dj$; conditions with several exponents are not excluded.
+There is also an exact condition for every weight on the circle (Theorem~21).
+
+\smallskip\noindent\emph{More explicit conditions on the line.} If $A(\pm2)\ne0$ and all zeros of $A$ in $(-2,2)$ have multiplicity at most $4$, the condition is: $dj\in\ell^6$, and (r2) holds after $dj$ has been replaced by $dj-B(dj)$ with an explicit quadratic expression $B(dj)$ of finite range; if there are double zeros as well, one $\ell^4$ condition is added (Theorem~13). For zeros of every multiplicity in $(-2,2)$ the same holds for all $J$ with $dj\in\ell^6$, with a more precise correction (Theorem~15).
+For zeros of every multiplicity there are explicit conditions if the first differences of $p_n$ and $q_n$ are in $\ell^2$, and if the coefficients are of bounded variation modulo a period (Theorems~5 and~6).
+
+\smallskip\noindent\emph{Older results on the circle.} Lukic's modification of Simon's conjecture (the condition is a decomposition of the Verblunsky coefficients into pieces that oscillate at the critical points) is true if all multiplicities are at most $2$ (Theorem~12), and for all multiplicities if the coefficients are in $\ell^6$ (Theorem~15). Simon's conjecture is true for one critical point of any order, and more generally for the vertices of a regular polygon with equal multiplicities (Theorem~16).
+If multiplicity $3$ is allowed, the decomposition is in general neither sufficient (Yan \cite{Yan26}) nor necessary; the same holds for Jacobi matrices with spectrum $[-2,2]$, for example for $A=(x-\sqrt2)^6$ and for $A=(2-x)^2(x-1)^4$ (Theorem~10).
+
+\smallskip\noindent\emph{What is not known, in detail:} an explicit form of the condition of Theorem~19, like that of Theorem~13, for $J$ with $dj\notin\ell^6$ if $A$ has a zero of multiplicity at least $6$ in $(-2,2)$, and for general $J$ if $A$ vanishes at $2$ or $-2$, has a zero of multiplicity at least $4$ in $[-2,2]$, and is not one of the weights of Theorem~20; and whether the second series in Theorem~19 can be omitted.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -59,7 +70,7 @@ condition (r2) means
 \]
 compare (37).
 \end{quote}
-\hfill --- \cite[Appendix, subsection ``Simon's conjecture'', p.~17]{NPVY}; [S] is B.~Simon's talk \emph{Sum rules and the spectral theory of orthogonal polynomials}, OPSFA, Copenhagen, August 2003. Condition (37) is that of \cite[Theorem~6.4]{NPVY}, see Section~\ref{sec:prev}.
+\hfill --- \cite[Appendix, subsection ``Simon's conjecture'', p.~17]{NPVY}; [S] is B.~Simon's talk \emph{Sum rules and the spectral theory of orthogonal polynomials}, OPSFA, Copenhagen, August 2003. Condition (37) is that of \cite[Theorem~6.4]{NPVY}, see Section~\ref{sec:prev}. The numbers are those of arXiv v3; there the label (r2) is (47), and [S] is reference~[12]. In the printed version (we have seen the page proofs) (r2) is (A.41), Theorem~6.4 and its condition (37) are Theorem~A.4 and (A.15), Theorem~1.4 is Theorem~1.5, and the sentence begins ``We believe that related to this quadratic form the condition''.
 
 \subsection*{Precise restatement}
 \emph{Setting.} A Jacobi matrix $J$ acts by $Je_n=p_ne_{n-1}+q_ne_n+p_{n+1}e_{n+1}$, $p_n>0$, $q_n\in\R$. In the Appendix of \cite{NPVY} two-sided matrices on $l^2(\Z)$ are used; $J_0=S+S^*$ ($p_n\equiv1$, $q_n\equiv0$) is the free matrix with spectrum $[-2,2]$, $dJ=J-J_0$, $dp_n=p_n-1$, $dq_n=q_n$, and $dj=(\dots,2dp_0,dq_0,2dp_1,dq_1,\dots)$. For a nonnegative polynomial $A$, $\Lambda_A(J)$ is the Killip--Simon-type functional built from the spectral data (the discrete spectrum outside $[-2,2]$ and $\log\sigma'_{\rm ac}$ weighted by $A(x)\sqrt{4-x^2}$), and $H_A(J)$ is the corresponding series in the coefficients $p_n,q_n$. Theorem~1.4 of \cite{NPVY} (numbers follow arXiv v3): for $J$ with spectrum $[-2,2]\cup X$, $X$ accumulating only at $\pm2$, $\Lambda_A(J)<\infty$ iff the series $H_A(J)$ converges, and then $H_A(J)=\Lambda_A(J)$. The Lemma above says that the Taylor expansion of $H_A$ at $J_0$ starts with $\frac12\langle A(J_0)dj,dj\rangle$.
@@ -82,7 +93,7 @@ by \cite[Theorem~6.4]{NPVY}. Find the counterpart for the other polynomials $A$:
 with exponents given by the multiplicities of the zeros of $A$ in $[-2,2]$ (these zeros play the role of the critical points $\theta_k$), or, where this is impossible,
 find the condition that has to replace them.
 \end{problem*}
-The paper states no conjecture; it only expresses the belief that (r2) ``should play an important role in a counterpart of Simon's conjecture''. Since the model
+The text in this Problem is ours. The paper states no conjecture and asks no direct question; it only expresses the belief that (r2) ``should play an important role in a counterpart of Simon's conjecture''. Since the model
 conjecture is false in general (Lukic, below), finding the correct formulation is part of the problem.
 
 \section{Previous results}\label{sec:prev}
@@ -108,23 +119,85 @@ conditions were not known, and that the answer ``presently appears to be out of 
 $2\cos\frac{\pi l}N$ (Last--Lukic \cite[Theorem~1.2]{LL}; Kaluzhny--Shamis \cite{KSh} for the absolutely continuous spectrum). So for such $J$ only the behaviour at these points and at $\pm2$ matters. For several classes of monotone coefficients
 the size of $\log\sigma'_{\rm ac}$ near $\pm2$ is known (Kreimer--Last--Simon \cite{KLS}). None of these papers gives a condition for $\Lambda_A(J)<\infty$ when $A$ vanishes at these points.
 \item \emph{What was open.} In all cases in which a characterization without a priori assumptions was known, $A$ has no zeros in $[-2,2]$, or all of them are double and
-at special points (the points $2\cos(\pi k/l)$, or $\pm2$). For other weights we found only results under a priori assumptions; Yuditskii \cite[Introduction]{Yu} wrote in 2015 that only for the family related to Chebyshev polynomials the general
-criterion of \cite{NPVY} could be converted into explicit relations on the coefficients.
+at special points (the points $2\cos(\pi k/l)$, or $\pm2$). For other weights we found only results under a priori assumptions; Yuditskii, one of the authors of \cite{NPVY}, wrote in 2015 about this work \cite[Section~1.2, p.~10]{Yu}: ``But only for a very special family (related to Chebyshev polynomials of an arbitrary degree $n$), which was initially found in [22], we were able to convert the result of the form (1.19) to explicit relations on the coefficients of the given $J_+$. Otherwise, each particular case becomes a reason for an interesting research, see e.g.\ [21, 16, 36].''
+(There [22], [21], [16] and [36] are \cite{LNS}, \cite{Ku04}, \cite{GZ} and \cite{SZ}, and (1.19) is a Hilbert--Schmidt condition for a function of the matrix.)
 \item \emph{Most recent confirmation of openness.} Piao, arXiv:2605.06722 (2026) \cite{Pi2}, works only in the OPUC setting and refers to the Jacobi works (NPVY, Kupin, Laptev--Naboko--Safronov) as ``an important parallel perspective''; apart from \cite[Theorem~6.4]{NPVY} for $A=U_l^2$ and \cite{Ku04} for $A=(4-x^2)^2$, no paper relates the NPVY/Denisov--Kupin conditions to a quadratic form (openness check of 2026-12-06; corrected 2026-12-21; a new search on 2026-12-22 of arXiv and of the works that cite \cite{NPVY,Ku05,Lu16,BSZ}
-found nothing on the Jacobi side; another one on the same day, for Theorems~8 and~9 below, found neither of them, a third one, for Theorems~10 and~11, found only \cite{Yan26}, a fourth one, for Theorems~12--14, found none of them, a fifth one, for Theorem~15, found only results with additional assumptions on the coefficients, and a sixth one, on 2026-12-29 for Theorems~16--18, found only the preprints \cite{Pi1,Pi2,Yan26}, which are discussed below).
+found nothing on the Jacobi side; another one on the same day, for Theorems~8 and~9 below, found neither of them, a third one, for Theorems~10 and~11, found only \cite{Yan26}, a fourth one, for Theorems~12--14, found none of them, a fifth one, for Theorem~15, found only results with additional assumptions on the coefficients, a sixth one, on 2026-12-29 for Theorems~16--18, found only the preprints \cite{Pi1,Pi2,Yan26}, which are discussed below, and a seventh one, on the same day for Theorems~19--21, found conditions in which a series of finite-range terms has to converge \cite{NPVY,DK,GZ,BSZ,GNR,GNR25}, but none of the three theorems).
 \end{itemize}
 
 \section{Our progress}\label{sec:our}
-Partial result. For all $J$ there is a complete answer when all zeros of $A$ in $[-2,2]$ are double (Theorem~2), when $A(\pm2)\ne0$ and all zeros of $A$ in $(-2,2)$ have multiplicity at most $4$ (Theorem~13), and when the zeros of $A$ in $[-2,2]$ are $2$ and $-2$ with equal multiplicity (Theorem~17). For interior zeros of higher multiplicity the literal form
+For every polynomial $A\ge0$ and all $J\in\mathcal J$ there is an exact condition on the coefficients (Theorem~19): the pairs $(q_n,p_{n+1})$ satisfy an algebraic recursion up to an error in $\ell^2$; the linear part of this recursion is (r2); if $A(2)A(-2)=0$, one more series occurs. All weights for which the condition can be written as ``(r2) and $dj\in\ell^r$'' with one exponent $r$ are known (Theorem~20). Theorem~21 is the exact condition on the circle, for every weight.
+
+For many weights the condition of Theorem~19 is not explicit. More explicit conditions for all $J$ are known when all zeros of $A$ in $[-2,2]$ are double (Theorem~2), when $A(\pm2)\ne0$ and all zeros of $A$ in $(-2,2)$ have multiplicity at most $4$ (Theorem~13), when the zeros of $A$ in $[-2,2]$ are $2$ and $-2$ with equal multiplicity (Theorem~17), and when there is only one zero, at $2$ or $-2$, of multiplicity $4$ (Theorem~20(d)). For interior zeros of higher multiplicity the literal form
 of the answer is wrong (Theorem~3); $dj$ has to be corrected by a quadratic term. If $A(\pm2)\ne0$ and $dj\in\ell^6$, this gives an exact condition for zeros of every multiplicity (Theorem~15). For zeros of every multiplicity there are exact conditions in two classes of slowly varying coefficients (Theorems~5 and~6), and there are more weights for which no exponent works
 (Theorem~7). Theorems~12 and~15(a) concern the model on the circle: Lukic's modified conjecture is true for multiplicities at most $2$, and for all multiplicities if $\alpha\in\ell^6$. For matrices with spectrum $[-2,2]$ its analogue is in general false in both directions (Theorem~10); for zeros of multiplicity at most $6$ in $(-2,2)$ and
 at most $2$ at $\pm2$ one more term is needed, and with it the condition is exact for coefficients of bounded variation modulo a period (Theorem~11). Theorem~14 is a two-sided estimate for block Jacobi matrices; it gives a second form of the condition for some of the weights of Theorem~13. Theorem~16 is Simon's conjecture for one critical point of any order, and for regular polygons with equal multiplicities. Theorem~18 shows that the assumptions on the zeros in Theorems~16 and~17 cannot be omitted.
 Theorems~4, 8 and~9 are special cases of Theorems~12 and~13. (The numbers follow the order in which the theorems were found; the most general ones are stated first.)
 
+\subsection*{The sentence of the source and what is proved}
+The source contains no formal question. It says that (r2) ``should play an important role in a counterpart of Simon's conjecture formulated for the unit circle''. We compare this sentence with Theorems~19--21 below.
+\begin{itemize}
+\item \emph{Which weights?} The functional $\Lambda_A$, the sum rule \cite[Theorem~1.4]{NPVY} and the Lemma before the sentence are for every nonnegative polynomial $A$. Only $A=U_l^2$ is named as an example. Theorem~19 is for every polynomial $A\ge0$, $A\not\equiv0$, and for all $J$ of the class of \cite[Theorem~1.4]{NPVY}.
+\item \emph{What kind of condition?} The source does not say it. Simon's conjecture is an equivalence between the finiteness of a weighted integral of $\log w$ and two explicit conditions on the coefficients: a quadratic one in $\ell^2$, and one in $\ell^p$ with $p=2\max_km_k+2$. For $A=U_l^2$ the authors prove a condition of the same form, (37). So the literal counterpart is: $\Lambda_A(J)<\infty$ if and only if (r2) holds and $dj\in\ell^r$, with $r$ given by the multiplicities. Theorem~20 says for which $A$ this is true with one exponent $r$: for exactly four kinds of weights, and there $r$ is the multiplicity of the zeros plus $2$. For all other $A$ no $r$ is possible. Conditions with (r2) and several requirements $b_i(S)dj\in\ell^{r_i}$, like the form that Lukic proposed for the circle in 2013 \cite{Lu13} (Theorem~12), are not excluded by Theorem~20.
+\item \emph{The role of \textup{(r2)}.} In the exact condition of Theorem~19 the linear part of the recursion is (r2), for every $A$, also if $A(2)A(-2)=0$. The nonlinear part of $\Psi_A$ takes the place of the condition $dj\in\ell^r$; for the weights of Theorem~20 the two are equivalent. For other weights (r2) itself need not be necessary (Theorem~3(b)), and together with $dj\in\ell^r$ it need not be sufficient (Theorems~3(a) and~18).
+\item \emph{What the authors had already.} For every $A$ they had an exact criterion, and even one with nonnegative terms: if $p_n\to1$ and $q_n\to0$, then $\Lambda_A(J)<\infty$ if and only if $\sum_kg(J^{(k)})<\infty$, where $J^{(k)}$ is $J$ without its first $k$ rows and columns and $g\ge0$ is a continuous function of finitely many coefficients \cite[Corollaries~3.3 and~3.4]{NPVY}. They call their result ``a kind of `existence theorem'\,''. The introduction of the printed version (we quote the page proofs) says: ``This positive function hides the sum rules! But we use only its existence rather than how it looks like to prove our trace formula and orthogonal polynomial asymptotics.'' And on such sums: ``their explicit form becomes very fast a quagmire of combinatorial nature''. Theorem~19 says how such a function looks like, up to constant factors: it is the square of the distance to a recursion with the linear part (r2), plus a second term if $A(2)A(-2)=0$.
+\item \emph{What is not proved.} $\Psi_A$ is defined by an extremal problem and can be computed from algebraic equations, but there is no closed formula for general $A$. For the weights that are not covered by Theorems~2, 13, 17 and~20, for example $(x-\sqrt2)^6$ and $(2-x)^4(2+x)^2$, we do not have a condition for all $J$ that consists of finitely many $\ell^p$ conditions on explicit expressions in the coefficients, as in Theorem~13. If $A(2)A(-2)=0$, we do not know whether the second series in Theorem~19 can be omitted.
+\end{itemize}
+The Problem in Section~1 is our reading of the sentence, and it has two parts. For which $A$ is ``(r2) and $dj\in\ell^r$'' a characterization, and with which $r$? Theorem~20 answers this for all $A$, for conditions with one exponent. Which condition replaces it for the other $A$? Theorem~19 gives an exact one for all $A$, with the reservation of the last item.
+
+So the belief of the authors is confirmed in this form: there is a counterpart for every weight, and (r2) is its linear part. If one asks for an exact condition on the coefficients, Theorem~19 gives it for every $A$. If one asks for a condition as explicit as in Simon's conjecture, or as in Theorem~13, it is known only for a part of the weights.
+This is the strongest objection to the word ``solved'': the authors had an exact criterion and still spoke of a counterpart to come, and the words of Yuditskii that are quoted in Section~\ref{sec:prev} show that he counts explicit relations. The source itself does not ask for them.
+
+
 \subsection*{Statements}
 Notation: $x=dj$, that is, $x_{2n}=2(p_n-1)$ for $n\ge1$, $x_{2n+1}=q_n$ for $n\ge0$, $x_j=0$ for $j\le0$; $S$, $b$ and (r2) are as in the Problem; $a(\varphi)=A(2\cos\varphi)$.
 Real zeros of $A\ge0$ have even multiplicity. $\mathcal J$ is the class of the matrices $J$ in the Problem. For a finitely supported real sequence $x$ on $\Z$, $H_A(x)$ is the
 functional $H_A$ of the two-sided matrix with $p_n=1+x_{2n}/2$, $q_n=x_{2n+1}$.
+
+\medskip\noindent\textbf{Theorem 19} (every weight: an exact condition). \emph{Let $A\ge0$ be a polynomial, $A\not\equiv0$. Let $2k$ be the number of its zeros in $[-2,2]$, counted with multiplicity, and let $A_*$ be the monic polynomial with exactly these zeros. Put $d\nu=\frac1{2\pi}A_*(x)\sqrt{4-x^2}\,dx$ on $[-2,2]$ and
+$F_*(y)=\bigl|\int_{\pm2}^yA_*(x)\sqrt{x^2-4}\,dx\bigr|$ for $\pm y>2$. For every $s=(q_0,p_1,\dots,q_{k-1},p_k)$ in a neighbourhood of the free values $(0,1,\dots,0,1)$ there is exactly one probability measure
+\begin{equation}\label{eq:sigmas}
+\sigma_s=\frac{A_*(x)\sqrt{4-x^2}}{2\pi\,\rho_s(x)}\,dx\Big|_{[-2,2]}+\sum_z\tau_z\delta_z,\qquad\rho_s(z)=0,\quad\tau_z\ge0,
+\end{equation}
+with a polynomial $\rho_s$ of degree $2k$ that is nonnegative on $\R$, whose Jacobi matrix $J_s$ has the first coefficients $s$. Let $\Psi_A(s)=(q_k,p_{k+1})$ be the next two coefficients of $J_s$, and let
+$g_A(s)=\sum_bF_*(b)-\sum_aF_*(a)\ge0$, where $b$ and $a$ run through the eigenvalues outside $[-2,2]$ of $J_s$ and of $J_s$ without its first row and column. For $J\in\mathcal J$ put $s_n=(q_n,p_{n+1},\dots,q_{n+k-1},p_{n+k})$.}
+
+\emph{\textup{(a)} $\Lambda_A(J)<\infty$ if and only if $p_n\to1$, $q_n\to0$,
+\begin{equation}\label{eq:rec}
+\sum_n\bigl|(q_{n+k},p_{n+k+1})-\Psi_A(s_n)\bigr|^2<\infty\qquad\text{and}\qquad\sum_ng_A(s_n)<\infty
+\end{equation}
+\textup{(}sums over all large $n$\textup{)}. If $A(2)\ne0$ and $A(-2)\ne0$, then $g_A=0$ near the free values, and the second condition is void.}
+
+\emph{\textup{(b)} $\Psi_A$ is continuous near the free values and differentiable there, and its linear part is \textup{(r2)}: let $x_1,x_2,\dots$ be the entries $q_0,2(p_1-1),q_1,2(p_2-1),\dots$ of $J_s$, and let $b_A(z)=\sum_{i=0}^{2k}b_iz^i$ be the monic real polynomial with $|b_A(e^{i\varphi})|^2=A_*(2\cos\varphi)$; then
+$\sum_ib_ix_{i+1}$ and $\sum_ib_ix_{i+2}$ are $o\bigl(|(x_1,\dots,x_{2k})|\bigr)$ as $s$ tends to the free values.}
+
+\emph{\textup{(c)} For $s$ near the free values, $\int\log\frac{\sqrt{4-x^2}}{2\pi\sigma'}\,d\nu$ has exactly one minimizer among the probability measures on $[-2,2]$ with the first coefficients $s$. Let $\Psi^\bullet_A(s)$ be the next two coefficients of its Jacobi matrix. For every $A$ the conditions $p_n\to1$, $q_n\to0$ and $\sum_n|(q_{n+k},p_{n+k+1})-\Psi^\bullet_A(s_n)|^2<\infty$ imply $\Lambda_A(J)<\infty$. If $A(\pm2)\ne0$, then $\Psi^\bullet_A=\Psi_A$ near the free values, and these conditions are also necessary.}
+
+If $A$ has no zeros in $[-2,2]$, then $k=0$ and $\Psi_A=(0,1)$, and (a) is the theorem of Killip and Simon. That $\Lambda_A(J)<\infty$ is equivalent to the convergence of some series of nonnegative local terms was known \cite[Corollaries~3.3 and~3.4]{NPVY}; new is that such a term is comparable to $|(q_{n+k},p_{n+k+1})-\Psi_A(s_n)|^2$, up to $g_A$. The measure $\sigma_s$ is the unique minimizer of $\int\log\frac{\sqrt{4-x^2}}{2\pi\sigma'}\,d\nu$ among all probability measures with compact support and the first coefficients $s$; so $\Psi_A(s)$ continues the data $s$ in the way that makes this integral smallest.
+
+\emph{How to compute $\Psi_A$.} Let $\rho_s(x)=\sum_i\varrho_ix^i$, and let $c_j$ be the moments of $\sigma_s$; $c_0,\dots,c_{2k}$ depend only on $s$. Then $\sum_{i=0}^{2k}\varrho_ic_{i+j}=\int x^jd\nu$ for all $j\ge0$. This gives $c_{2k+1}$, $c_{2k+2}$, and so $\Psi_A(s)$, if $\rho_s$ is known. If $\rho_s=r\prod_{i\le k}|x-\lambda_i|^2$ with different $\lambda_i$ in the upper half-plane, then $\rho_s$ is determined by the algebraic equations
+\[
+L_s(\rho_s)=\int d\nu,\qquad L_s\Bigl(\frac{\rho_s(x)}{\lambda_i-x}\Bigr)=\int\frac{d\nu(x)}{\lambda_i-x}\quad(1\le i\le k),
+\]
+where $L_s$ is the linear functional on polynomials with $L_s(x^j)=c_j$, $j\le2k$. For $A=x^2$ and small $R=(q^2+\pi^2)^{1/2}$, $\pi=p^2-1$, the pair $(q',p')=\Psi_A(q,p)$ satisfies
+$q'=-q(1-\frac R2)+O(R^3)$ and $p'^2-1=-\pi(1-\frac R2)+\frac12(\pi^2-q^2)+O(R^3)$. The factor $1-\frac R2$ is not smooth at $R=0$. It damps the wave with frequency $\frac\pi2$, and this is where the condition $dj\in\ell^4$ of Theorem~2 comes from.
+
+\medskip\noindent\textbf{Theorem 20} (the weights with an $\ell^r$ condition). \emph{Let $A\ge0$ be a polynomial, $A\not\equiv0$. There is an $r\in(0,\infty)$ such that
+\[
+\Lambda_A(J)<\infty\iff\text{\textup{(r2)} holds and }dj\in\ell^r\qquad\text{for all }J\in\mathcal J,
+\]
+if and only if $A$ has in $[-2,2]$ \textup{(a)} no zeros, or \textup{(b)} only double zeros, or \textup{(c)} exactly the zeros $2$ and $-2$, with equal multiplicities, or \textup{(d)} exactly one zero, at $2$ or at $-2$, and this zero has multiplicity $4$. In \textup{(b)--(d)} $r$ is the multiplicity plus $2$, and no other $r$ is possible.}
+
+Part (a) is the theorem of Killip and Simon, (b) is Theorem~2, and (c) is Theorem~17. New are (d) and the statement that there are no other weights. The theorem is about conditions with one exponent. It does not exclude that for other weights (r2) and several conditions $b_i(S)dj\in\ell^{r_i}$ characterize $\Lambda_A(J)<\infty$; for zeros of different multiplicities at $2$ and $-2$ this is conceivable, and it is not decided here. For $A=(2-x)^4$ the condition says: $dj\in\ell^6$ and $dj_{j+4}-4dj_{j+3}+6dj_{j+2}-4dj_{j+1}+dj_j\in\ell^2$. There are $\delta,c,C>0$ such that for this $A$ and all finitely supported real $x$ with $\|x\|_\infty\le\delta$
+\[
+c\bigl(\|(S-1)^4x\|_2^2+\|x\|_6^6\bigr)\le H_A(x)\le C\bigl(\|(S-1)^4x\|_2^2+\|x\|_6^6\bigr).
+\]
+
+\medskip\noindent\textbf{Theorem 21} (the circle, every weight). \emph{Let $W\ge0$, $W\not\equiv0$, be a trigonometric polynomial of degree at most $L$, $L\ge1$, and let $w$, $\alpha$ be as in Theorem~12. For a polynomial $B$ of degree at most $L-1$ let $A_B$ be the polynomial of degree at most $L$ without zeros in $|z|<1$ with $A_B(0)>0$ and $|A_B|^2=W+|B|^2$ on $|z|=1$. The map that sends $B$ to the first $L$ Schur parameters of $B/A_B$ is a homeomorphism of $\C^L$ onto $\{|z|<1\}^L$. Let $\Psi_W(a)$ be the next Schur parameter of $B/A_B$, if $a$ is the vector of the first $L$ ones. Then
+\[
+\int W\log w\,\frac{d\theta}{2\pi}>-\infty\iff\alpha_n\to0\ \text{ and }\ \sum_n\bigl|\alpha_{n+L}-\Psi_W(\alpha_n,\dots,\alpha_{n+L-1})\bigr|^2<\infty .
+\]}
+For $W=\prod_k(1-\cos(\theta-\theta_k))^{m_k}$ and $L=\sum_km_k$ the linear part of $\alpha_{n+L}-\Psi_W(\alpha_n,\dots,\alpha_{n+L-1})$ is $(\prod_k(S-e^{-i\theta_k})^{m_k}\alpha)_n$. So for every choice of the critical points and multiplicities the exact condition is Simon's quadratic condition with a nonlinear correction. For $W=1-\cos\theta$ one has $\Psi_W(a)=a/(1+|a|)$.
 
 \medskip\noindent\textbf{Theorem 12} (the circle, all multiplicities at most $2$). \emph{Let $\theta_1,\dots,\theta_K\in\R/2\pi\Z$ be distinct and $m_k\in\{1,2\}$. Let $w$ be the density of the absolutely continuous part of a probability measure on the circle with infinite
 support, and $\alpha=(\alpha_n)$ its \textup{(}complex\textup{)} Verblunsky coefficients. Then
@@ -330,6 +403,27 @@ $\mathcal N_3(\beta)_n=-c_0^3r_n^3\cos(3\theta_0n)/(2\sin^2\theta_0)$. We conjec
 all real $\alpha\to0$ and all $A$ as in Theorem~11. If all zeros in $(-2,2)$ have multiplicity at most $4$ and $A(\pm2)\ne0$, this is true by Theorem~12, because then $\mathcal N_3(\beta)\in\ell^2$. For zeros of higher multiplicity we do not have a precise conjecture.
 
 \subsection*{Outline of the proofs}
+\emph{Theorem 19.} Put $F^0(\sigma)=\int\log\frac{\sqrt{4-x^2}}{2\pi\sigma'}\,d\nu$, and let $J^{(1)}$ be $J$ without its first row and column. (1) \emph{One step.} A contour integral of $A_*(z)\sqrt{z^2-4}\,\log\frac{m(z)}{m_0(z)}$, $m$ and $m_0$ the $m$-functions of $J$ and of the free matrix, gives
+$\Lambda_{A_*}(J)=T(s,u)+\Lambda_{A_*}(J^{(1)})$, where $s$ is the vector of the first $2k$ coefficients of $J$, $u$ is the next pair, and $T$ is an explicit continuous function. (2) \emph{Minimizers.} If $\sigma$ has the first coefficients $s$, and $\rho\ge0$ is a polynomial of degree at most $2k$, then $\int\rho\,d\sigma=L_s(\rho)$ depends only on $s$, and with $h=\rho\sigma'/\nu'$
+\[
+F^0(\sigma)=\int\log\frac{\rho}{A_*}\,d\nu+\int d\nu-L_s(\rho)+\int(h-1-\log h)\,d\nu+\int\rho\,d\sigma_{\rm sing},
+\]
+where $\sigma_{\rm sing}$ is $\sigma$ without its absolutely continuous part on $[-2,2]$. The last two terms are nonnegative, and they vanish exactly for the measures \eqref{eq:sigmas}. So the minimum $V(s)$ of $F^0$ is the maximum of the concave function $\int\log\frac\rho{A_*}d\nu+\int d\nu-L_s(\rho)$ of $\rho$. The maximizer is $\rho_s$; the masses $\tau_z$ are Lagrange multipliers of the condition $\rho\ge0$. (3) \emph{Telescoping.} Let $s'$ be the shifted vector.
+The cost $D(s,u)=T(s,u)+V(s')-V(s)$ is nonnegative, and the sum of $D(s_n,u_n)$ over $n_0\le n<N$ is the sum of the terms $T(s_n,u_n)$ up to the bounded term $V(s_N)-V(s_{n_0})$. (4) \emph{Two-sided estimate} near the free values:
+\[
+c\bigl(|u-\Psi_A(s)|^2+g_A(s')\bigr)\le D(s,u)\le C|u-\Psi_A(s)|^2+g_A(s).
+\]
+The first term on the left comes from the last two terms of the formula for $F^0$ and the Cauchy inequality. The term $g_A(s')$ comes from Boole's identity: for $R(x)=\sum_i\frac{\tau_i}{x-b_i}$ with $\tau_i>0$ the sets $\{R>\lambda\}$ and $\{R<-\lambda\}$ both have the measure $\frac1\lambda\sum_i\tau_i$. The upper bound comes from one trial measure, $\sigma_s$ plus a small multiple of $f\sqrt{4-x^2}\,dx$, with $f$ chosen such that the eigenvalue term of the step does not increase.
+(5) If $\Lambda_A(J)<\infty$, then $p_n\to1$ and $q_n\to0$ by the theorem of Denisov and Rakhmanov, and (3), (4) and the lower semicontinuity of $\Lambda_A$ give the theorem. (6) \emph{Linear part.} Write $A_*=B^2$. If $s$ tends to the free values from one direction, then the first-order change $\theta$ of the moments of $\sigma_s$ satisfies $\theta(Bh)=\int h\,\kappa\sqrt{4-x^2}\,dx$ for all polynomials $h$, with a polynomial $\kappa$ of degree at most $k$. For the orthonormal polynomials $h$ of degree $k+1$ and $k+2$ of the free matrix the right side is $0$; this is the recursion in (b). It works for every $A$, also if $A(\pm2)=0$. There are two independent proofs of (a), (b) \textup{(}for $A(\pm2)\ne0$\textup{)} and (c).
+
+\emph{Theorem 20.} \emph{If.} Only (d) is new. For $A=(2-x)^4$ the terms of degree $3,4,5$ in $H_A$ vanish at the frequency $0$ to the orders $6,4,2$ (one sees this from the Geronimus relations \eqref{eq:ger} and the circle), and so they are bounded by $C(\|(S-1)^4x\|_2^2+\|x\|_6^6)$. For the lower bound compare $A$ with $(4-x^2)^4\le CA$: Theorem~17 controls $\|x\|_6$ and the part of $x$ with frequencies away from $\pi$. The part $r$ with frequencies near $\pi$
+is estimated from the equation $\nabla H_A(x)=A(J_0)x+\dots$ and $\|\nabla H_A(x)\|_2^2\le CH_A(x)$; the only dangerous quadratic term in this equation contains two differences. For multiplicity $\mu\ge6$ this term is not small enough, and the condition is false (Theorem~18(b)).
+\emph{Only if.} Every zero of $A$ in $[-2,2]$, of multiplicity $\mu$, forces $r=\mu+2$: at $\pm2$ this follows from Theorem~5; at an interior zero long waves with constant amplitude show $r\le\mu+2$, and waves whose Schur function is $\frac18\bigl(\frac t{1+t-e^{-i\theta}z}\bigr)^{\mu/2+1}$ plus the same term with $-\theta$, $t\to0$, show $r\ge\mu+2$. So all multiplicities are equal. If one zero is interior and $\mu\ge4$, a slowly varying part of the coefficients
+acts on the wave at the interior zero as a gauge potential, as in Theorem~18, and the condition is not sufficient (or Theorem~3 applies). If only one of $\pm2$ is a zero, then $\mu\le4$ by Theorem~18(b).
+
+\emph{Theorem 21.} The same scheme, but simpler, because there are no eigenvalues outside the support: $\int W\log(1-|f|^2)$ for the Schur function $f$ takes the place of $-F^0$, the step is the Schur algorithm, and the extremal functions are $B/A_B$. The cost of one step is comparable to $|\alpha_{n+L}-\Psi_W|^2$. That $B\mapsto(\text{first $L$ Schur parameters})$ is a homeomorphism follows from uniqueness of the minimizer, invariance of domain and properness.
+The linear part follows from $A_Bf=B$: the coefficient of $z^L$ of the left side is $0$.
+
 \emph{Theorem 12.} Let $W$ be the weight in the integral. For finitely supported $\alpha$ on $\Z$ let $H(\alpha)=\int W\log|\mathfrak a|^2\,\frac{d\theta}{2\pi}\ge0$, where $\mathfrak a$ is the diagonal entry of the product of the Szeg\H{o} transfer matrices. By the Schur algorithm $H(\alpha)$ is a sum of
 terms that depend on a bounded number of neighbouring coefficients. As $H(e^{i\gamma}\alpha)=H(\alpha)$, only even degrees occur: $H=Q+T_4+T_6+O(\|\alpha\|_8^8)$. With $a(\varphi)=W(-\varphi)$ one has $Q(\alpha)=\frac1{2\pi}\int a|\hat\alpha|^2d\varphi$, and the symbol of $T_4$ is, for
 $\varphi_1-\varphi_2+\varphi_3-\varphi_4\in2\pi\Z$,
@@ -501,25 +595,31 @@ $\varepsilon\sum_n(|((S-1)^m\alpha)_n|^2+|\alpha_n|^{2m+2})+C_\varepsilon$. For 
 is treated as a constant. For regular polygons with $N\ge2$ the known cases were $N=2$, $m=1$ \cite{SZ}, $\alpha\in\ell^4$ \cite{GZ}, and Theorems~12 and~15. In Theorem~17 the case $k=1$ is due to Kupin \cite{Ku04}, and the implication ``$\Leftarrow$'' for first differences in $\ell^2$ as well \cite{Ku05}. The case $0,\frac\pi2$, $m=3$, of Theorem~18(c) is due to Yan \cite{Yan26} (unrefereed). That a sum rule has a nonnegative local density
 is shown in \cite[Section~3]{NPVY}. We have not found in print Theorem~16 for $m\ge3$ beyond these cases, Theorem~17 for $k\ge2$, or Theorem~18 beyond Yan's example. They are new as far as we can tell. The two-sided estimates in Theorems~16 and~17 have two independent proofs.
 
-\subsection*{What remains}
-The remaining question: \emph{characterize $\Lambda_A(J)<\infty$ for all $J\in\mathcal J$ when $A$ is not covered by Theorem~2, Theorem~13 or Theorem~17.} These are the following weights.
+\emph{Theorems 19--21.} That for every $A$ there is a nonnegative continuous function of finitely many neighbouring coefficients, whose sum over all shifts is finite if and only if $\Lambda_A(J)<\infty$, is due to Nazarov, Peherstorfer, Volberg and Yuditskii \cite[Lemma~3.1, Corollaries~3.3 and~3.4]{NPVY}; the proof is by duality, and the function is not computed. On the circle this was done by Denisov and Kupin \cite[Lemma~2.2, Theorem~2.3]{DK}.
+Conditions with explicit terms of both signs are in \cite[Theorem~3.3]{GZ} and, by large deviations, in \cite[Theorem~3.5]{BSZ} and \cite{GNR}. New is that the function is comparable to the square of the distance to an algebraic recursion, plus $g_A$, and what the recursion is.
+The minimizers are known in systems theory: on the circle by Byrnes, Georgiou and Lindquist \cite{BGeL}, and the dual problem on compact intervals and on the circle by Byrnes, Gusev and Lindquist \cite{BGuL} and Byrnes and Lindquist \cite{BL}; on compact sets, minimizers of the form \eqref{eq:sigmas}, with a singular part on the zeros of the denominator, are in Karlsson, Lindquist and Ringh \cite[Theorems~5.1 and~5.2]{KLR}. So the first statement of Theorem~19 is a variant of known results. For $W>0$ the first statement of Theorem~21 and the recursion $\alpha_{n+L}=\Psi_W(\alpha_n,\dots,\alpha_{n+L-1})$ are essentially the theorem of Byrnes, Lindquist, Gusev and Matveev \cite{BLGM} on rational covariance extensions with prescribed zeros (conjectured and in part proved by Georgiou \cite{Geo}), and the fast filtering algorithm that they study as a dynamical system; the relation to $\int W\log w$ is not there. In Theorem~19 the weight lives on $[-2,2]$, but the polynomials are nonnegative on $\R$. The step-by-step sum rules are due to Killip and Simon \cite{KS} and Simon \cite{Si04}; Boole's identity is classical.
+In Theorem~20 the necessity of equal multiplicities was known at the points $2\cos\frac{\pi l}N$ (Theorem~7), and several weights had been excluded before (Theorems~3 and~18). We have not found in print Theorem~19, the equivalence in Theorem~21 or, beyond the cases named after it, Theorem~20. They are new as far as we can tell. Each of the three theorems has two independent proofs. The exception is Theorem~19(b) for $A(2)A(-2)=0$: it has one proof, which the hostile auditor and three more readers have checked line by line.
 
-(i) $A$ has a zero of multiplicity at least $6$ in $(-2,2)$. (Real zeros of $A\ge0$ have even multiplicity.) If $A(\pm2)\ne0$, the case $dj\in\ell^6$ is settled by Theorem~15. If $dj\notin\ell^6$, then products of three waves with slowly varying amplitudes need not be in $\ell^2$, so terms of degree three have to be taken into account. For matrices $J(\alpha)$ with spectrum $[-2,2]$ and multiplicities at most $6$ in $(-2,2)$
+\subsection*{What remains}
+Theorem~19 gives an exact condition for every $A$ and all $J\in\mathcal J$, and Theorem~20 gives the list of all $A$ for which the condition can be written as ``(r2) and $dj\in\ell^r$'' with one exponent $r$. The following is not known.
+
+(i) \emph{A more explicit condition for the other weights.} Theorems~2, 13, 17 and~20(d) give conditions for all $J$ that consist of finitely many $\ell^p$ conditions on explicit expressions in $dj$. We do not have such a condition for all $J$ in the following two cases.
+
+\quad --- \emph{$A$ has a zero of multiplicity at least $6$ in $(-2,2)$.} (Real zeros of $A\ge0$ have even multiplicity.) If $A(\pm2)\ne0$ and $dj\in\ell^6$, Theorem~15 gives one. If $dj\notin\ell^6$, then products of three waves with slowly varying amplitudes need not be in $\ell^2$, so terms of degree three have to be taken into account. For matrices $J(\alpha)$ with spectrum $[-2,2]$ and multiplicities at most $6$ in $(-2,2)$
 and at most $2$ at $\pm2$, \eqref{eq:C} is the conjectured condition on $\alpha$; it is proved if $\alpha$ is of bounded variation modulo a period (Theorem~11). For multiplicities larger than $6$ we do not have a precise conjecture.
 
-(ii) $A$ vanishes at $2$ or at $-2$, some zero of $A$ in $[-2,2]$ has multiplicity at least $4$, and the zeros of $A$ in $[-2,2]$ are not exactly $2$ and $-2$ with equal multiplicities (this case is settled by Theorem~17). There are three kinds of such weights.
+\quad --- \emph{$A$ vanishes at $2$ or at $-2$, some zero of $A$ in $[-2,2]$ has multiplicity at least $4$, and $A$ is not one of the weights of Theorem~20.} These weights are: one zero at $2$ or $-2$ of multiplicity at least $6$ and no other zero in $[-2,2]$; zeros at $2$ and $-2$ with different multiplicities, for example $A=(2-x)^4(2+x)^2$; zeros at $2$ or $-2$ and in $(-2,2)$, for example $A=(2-x)^2(x-1)^4$ or $A=x^4(4-x^2)^4$.
 
-\quad --- \emph{A zero at one end point only, of multiplicity $\mu\ge4$, and $A\ne0$ on the rest of $[-2,2]$.} The simplest open case is $A=(2-x)^4$. For $\mu\ge6$ the condition ``(r2) and $dj\in\ell^{\mu+2}$'' is not sufficient (Theorem~18(b)); for $\mu=4$ we do not know whether it is.
+If $2$ and $-2$ are the only zeros of $A$ in $[-2,2]$, with different multiplicities $\mu_+$ and $\mu_-$ \textup{(}one of them may be $0$\textup{)}, a scaling argument, which is not a proof, suggests that (r2) together with $(S+1)^{\mu_-}dj\in\ell^{\mu_++2}$ and $(S-1)^{\mu_+}dj\in\ell^{\mu_-+2}$ is an exact condition if and only if $|\mu_+-\mu_-|\le4$. This does not contradict Theorem~20: it excludes only conditions with one exponent $r$ for the whole sequence $dj$. Conditions with several exponents, like the form that Lukic proposed for the circle in 2013 \cite{Lu13}, are not excluded by it. For some weights, for example $A=(x-\sqrt2)^6$, his decomposition is neither sufficient nor necessary, already for matrices with spectrum $[-2,2]$ (Theorem~10); for others, for example $A=(2-x)^4(2+x)^2$, a condition with two exponents is conceivable and has not been decided.
 
-\quad --- \emph{Zeros at $2$ and $-2$ with different multiplicities}, for example $A=(2-x)^4(2+x)^2$. If there are no other zeros in $[-2,2]$, there is no exponent (Theorem~7 with $N=1$).
+For these weights explicit conditions are known if $dj\in\ell^4$ (Theorem~1), if the first differences of $p_n$ and $q_n$ are in $\ell^2$ (Theorem~5), and if the coefficients are of bounded variation modulo a period (Theorem~6).
 
-\quad --- \emph{Zeros at $2$ or $-2$ and in $(-2,2)$}, also a double zero at $2$ together with a zero of multiplicity $4$ in $(-2,2)$. This contains the exceptional case $A(2)=A(-2)=A(x_0^2-2)=A(2-x_0^2)=0$ of Theorem~3. For $x_0=0$ and for $x_0=\pm1$ Theorem~7 (with $N=2$ and $N=3$) shows that there is no exponent
-unless the multiplicities at $0,\pm2$, respectively at $\pm1,\pm2$, are all equal. If they are all equal to $\mu\ge4$, then ``(r2) and $dj\in\ell^{\mu+2}$'' is the right condition for coefficients of bounded variation modulo a period (Theorem~7), but for $0,\pm2$ it is not sufficient for all $J$ (Theorem~18(a)). For $\pm1,\pm2$ and for the points $2\cos\frac{\pi l}N$, $0\le l\le N$, with $N\ge4$ we
-expect the same, but this is not proved.
+(ii) \emph{The second series in \eqref{eq:rec}.} If $A(2)A(-2)=0$, is the single condition with $\Psi^\bullet_A$ in Theorem~19(c) also necessary?
 
-For these weights the condition is known if $dj\in\ell^4$ (Theorem~1), if $dj\in\ell^6$ and $A(\pm2)\ne0$ (Theorem~15), if the first differences of $p_n$ and $q_n$ are in $\ell^2$ (Theorem~5), and if the coefficients are of bounded variation modulo a period (Theorem~6). For the weights $(4-x^2)^{m-1/2}$ with even $m$ Kupin's question \cite[Section~6.2]{Ku05} is open for general $J$; for $J$ with spectrum in $[-2,2]$ see Theorem~16 with $N=1$ and the remark after it.
-On the circle Lukic's condition is right for all $\alpha$ if all multiplicities are at most $2$ (Theorem~12), and for equal multiplicities $m\ge3$ if and only if the critical points are the vertices of a regular polygon (Theorems~16 and~18(c)). It remains to decide for which critical points with different multiplicities, some of them at least $3$, it is right
-also for $\alpha\notin\ell^6$, and to find the right condition in the other cases.
+(iii) \emph{Weights that change sign.} For the weights $(4-x^2)^{m-1/2}$ with even $m$ the polynomial $A=(4-x^2)^{m-1}$ is negative outside $[-2,2]$. Kupin's question \cite[Section~6.2]{Ku05} is open for these $m$ and general $J$. For $J$ with spectrum $[-2,2]$ see Theorem~21, and Theorem~16 with $N=1$ and the remark after it.
+
+(iv) \emph{Decompositions on the circle.} Theorem~21 is an exact condition for all critical points and multiplicities, but not in the form that Lukic proposed. Lukic's condition is right for all $\alpha$ if all multiplicities are at most $2$ (Theorem~12), and for equal multiplicities $m\ge3$ if and only if the critical points are the vertices of a regular polygon (Theorems~16 and~18(c)). It remains to decide for which critical points with different multiplicities, some of them at least $3$, it is right
+also for $\alpha\notin\ell^6$, and to find an explicit condition of this kind in the other cases.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
@@ -528,7 +628,8 @@ All checks of this project mentioned on this sheet were made by automated reader
 \texttt{targets/jacobi-simon-counterpart-2/AUDIT.md} (Theorems 5--9),\\
 \texttt{targets/jacobi-simon-counterpart-3/AUDIT.md} (Theorems 10 and 11),\\
 \texttt{targets/jacobi-higher-order-general/AUDIT.md} (Theorems 12--15),\\
-\texttt{targets/simon-one-critical-point/AUDIT.md} (Theorems 16--18).
+\texttt{targets/simon-one-critical-point/AUDIT.md} (Theorems 16--18),\\
+\texttt{targets/szego-all-weights/AUDIT.md} (Theorems 19--21).
 
 \smallskip\noindent Paper: Curated by Paata Ivanisvili, \emph{A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture} (\texttt{paper/\allowbreak jacobi-\allowbreak higher-\allowbreak order-\allowbreak szego/\allowbreak main.pdf}, 24~pp.; paper final, passed two independent paper audits). It contains complete proofs of Theorems~1--3, 5, 6, 8, 10 and~11 and of the first part of Theorem~7. Theorem~10 is proved there for all angles $\theta_0\in\pi\mathbb Q$ for which $3\theta_0$ \textup{(}in (a)\textup{)}, respectively $2\theta_0$ \textup{(}in (b)\textup{)}, is not critical, again without upper bounds for the multiplicities. Not in the paper: Theorems~4, 9 and~12, which concern the circle only, the second part of Theorem~7, and Theorems~13--15, which were found later. The case of one zero of multiplicity $4$ at a point different from $0$, which the paper calls open, is settled by Theorem~13; a dated note in the paper (version~1.1) refers to this and to Theorem~15.
 
@@ -536,6 +637,8 @@ All checks of this project mentioned on this sheet were made by automated reader
 
 
 \smallskip\noindent Third paper: Curated by Paata Ivanisvili, \emph{Simon's higher-order Szeg\H{o} conjecture for one critical point of any order, and its Jacobi counterpart at the ends of the spectrum} (\texttt{paper/\allowbreak simon-\allowbreak one-\allowbreak critical-\allowbreak point/\allowbreak main.pdf}, 30~pp.; paper final, passed two independent paper audits). It contains complete proofs of Theorems~16--18 and of the sum rule for two-sided matrices (``Expansion'' above).
+
+\smallskip\noindent Fourth paper: Curated by Paata Ivanisvili, \emph{An exact higher-order Szeg\H{o} condition for every polynomial weight} (\texttt{paper/\allowbreak szego-\allowbreak all-\allowbreak weights/\allowbreak main.pdf}; draft, paper audit pending). It contains complete proofs of Theorems~19--21.
 
 
 \small
@@ -573,5 +676,13 @@ All checks of this project mentioned on this sheet were made by automated reader
 \bibitem{JS} J.~Janas, S.~Simonov, \emph{A Weyl--Titchmarsh type formula for a discrete Schr\"odinger operator with Wigner--von Neumann potential}, Studia Math.\ \textbf{201} (2010), 167--189; arXiv:1003.3319.
 \bibitem{Lu11} M.~Lukic, \emph{Orthogonal polynomials with recursion coefficients of generalized bounded variation}, Comm.\ Math.\ Phys.\ \textbf{306} (2011), 485--509; arXiv:1008.3844.
 \bibitem{Saf26} O.~Safronov, \emph{Spectral theory of Schr\"odinger operators with potentials that are measures supported on $\N$}, J.\ Math.\ Phys.\ \textbf{67} (2026), 112101; arXiv:2509.20320.
+\bibitem{BGeL} C.~I.~Byrnes, T.~T.~Georgiou, A.~Lindquist, \emph{A generalized entropy criterion for Nevanlinna--Pick interpolation with degree constraint}, IEEE Trans.\ Automat.\ Control \textbf{46} (2001), 822--839.
+\bibitem{BGuL} C.~I.~Byrnes, S.~V.~Gusev, A.~Lindquist, \emph{From finite covariance windows to modeling filters: a convex optimization approach}, SIAM Rev.\ \textbf{43} (2001), 645--675.
+\bibitem{BL} C.~I.~Byrnes, A.~Lindquist, \emph{The generalized moment problem with complexity constraint}, Integral Equations Operator Theory \textbf{56} (2006), 163--180.
+\bibitem{BLGM} C.~I.~Byrnes, A.~Lindquist, S.~V.~Gusev, A.~S.~Matveev, \emph{A complete parameterization of all positive rational extensions of a covariance sequence}, IEEE Trans.\ Automat.\ Control \textbf{40} (1995), 1841--1857.
+\bibitem{Geo} T.~T.~Georgiou, \emph{Realization of power spectra from partial covariance sequences}, IEEE Trans.\ Acoust.\ Speech Signal Process.\ \textbf{35} (1987), 438--449.
+\bibitem{KLR} J.~Karlsson, A.~Lindquist, A.~Ringh, \emph{The multidimensional moment problem with complexity constraint}, Integral Equations Operator Theory \textbf{84} (2016), 395--418.
+\bibitem{Si04} B.~Simon, \emph{A canonical factorization for meromorphic Herglotz functions on the unit disk and sum rules for Jacobi matrices}, J.\ Funct.\ Anal.\ \textbf{214} (2004), 396--409.
+\bibitem{GNR25} F.~Gamboa, J.~Nagel, A.~Rouault, \emph{Sum rules via large deviations: polynomial potentials and multi-cut regime on the unit circle}, preprint, arXiv:2509.23814 (2025).
 \end{thebibliography}
 \end{document}

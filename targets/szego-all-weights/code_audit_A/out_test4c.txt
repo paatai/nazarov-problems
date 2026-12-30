@@ -1,0 +1,4 @@
+M=176 (28 soliton widths): min ratio 0.00671; l6 part 0.120; sup 0.039, effective support 130
+M=354 (56 soliton widths): min ratio 0.00649; l6 part 0.122; sup 0.049, effective support 265
+M=708 (112 soliton widths): min ratio 0.00661; l6 part 0.123; sup 0.066, effective support 603
+M=1138 (180 soliton widths): min ratio 0.00705; l6 part 0.129; sup 0.068, effective support 415

@@ -1,0 +1,1252 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An exact higher-order Szego condition for every polynomial weight},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\fra}{\mathfrak{a}}
+\newcommand{\frb}{\mathfrak{b}}
+\newcommand{\ddj}{dj}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sing}{\mathrm{s}}
+\newcommand{\Pb}{\Psi^\bullet}
+\newcommand{\ang}[1]{\langle#1\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Eig}{Eig}
+
+\begin{document}
+
+\title[An exact higher-order Szeg\H{o} condition]{An exact higher-order Szeg\H{o} condition\\ for every polynomial weight}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 47B36, 42C05; Secondary 30C85, 44A60}
+\keywords{Jacobi matrix, sum rule, Killip--Simon functional, higher-order Szeg\H{o} theorem, Verblunsky coefficients, Simon's conjecture, moment problem, entropy}
+
+\begin{abstract}
+Let $J$ be a half-line Jacobi matrix whose spectrum outside $[-2,2]$ accumulates at most at $\pm2$, and let $\Lambda_A(J)$ be the Killip--Simon functional with an additional polynomial weight $A\ge0$, which was introduced by Nazarov, Peherstorfer, Volberg and Yuditskii. They expected that a certain quadratic condition on the coefficients $p_n,q_n$ should play an important role in a counterpart of Simon's higher-order Szeg\H{o} conjecture. We give an exact condition for $\Lambda_A(J)<\infty$ for every $A$. Let $2k$ be the number of zeros of $A$ in $[-2,2]$, counted with multiplicity. Then $\Lambda_A(J)<\infty$ if and only if $p_n\to1$, $q_n\to0$, and each pair $(q_{n+k},p_{n+k+1})$ is, up to an error in $\ell^2$, a fixed continuous function $\Psi_A$ of the $k$ pairs before it; if $A(2)A(-2)=0$, one more series of nonnegative terms, which are computed from the same data, has to converge. The function $\Psi_A$ comes from an extremal problem for measures with given moments and is described by algebraic equations. Its linear part at the free matrix is this quadratic condition, for every $A$. For many weights, for example $(x-\sqrt2)^6$ and $(2-x)^4(2+x)^2$, we do not know a condition as explicit as the one in Simon's conjecture. We also determine all weights $A$ for which $\Lambda_A(J)<\infty$ is equivalent to the quadratic condition together with $p_n-1,q_n\in\ell^r$ for one exponent $r$. This is so if and only if $A$ has in $[-2,2]$ no zeros, or only double zeros, or exactly the zeros $2$ and $-2$ with equal multiplicities, or exactly one zero, at $2$ or at $-2$, of multiplicity $4$. The last case is new. On the unit circle we obtain in the same way an exact condition on the Verblunsky coefficients for every nonnegative trigonometric polynomial in the place of the weight.
+\end{abstract}
+
+\maketitle
+
+%%SEC1
+\section{Introduction}\label{s:intro}
+
+\subsection{The functional}
+Let $J$ be a half-line Jacobi matrix with bounded coefficients $p_n>0$, $q_n\in\R$,
+\begin{equation}\label{eq:J}
+Je_n=p_ne_{n-1}+q_ne_n+p_{n+1}e_{n+1}\qquad(n\ge0),
+\end{equation}
+where the first term is absent for $n=0$. So the entries of $J$ are $q_0,p_1,q_1,p_2,\dots$. Let $\sigma$ be the spectral measure of the vector $e_0$, and let $\sigma'$ be the density of its absolutely continuous part. The free matrix $J_0$ has $p_n=1$, $q_n=0$ and the spectrum $[-2,2]$. Let $\cJ$ be the set of all $J$ with the spectrum $[-2,2]\cup X$, where $X\subset\R\setminus[-2,2]$ accumulates at most at $\pm2$. Let $A\not\equiv0$ be a polynomial that is nonnegative on $\R$. Nazarov, Peherstorfer, Volberg and Yuditskii \cite{NPVY} studied the functional
+\begin{equation}\label{eq:Lambda}
+\begin{gathered}
+\Lambda_A(J)=\frac1{2\pi}\int_{-2}^2\log\Bigl(\frac{\sqrt{4-x^2}}{2\pi\sigma'(x)}\Bigr)A(x)\sqrt{4-x^2}\,dx+\sum_{y\in X}F_A(y),\\
+F_A(y)=\Bigl|\int_{\pm2}^yA(x)\sqrt{x^2-4}\,dx\Bigr|\quad(\pm y>2).
+\end{gathered}
+\end{equation}
+It has values in $(-\infty,\infty]$. For $A=1$ Killip and Simon \cite{KS} proved that $\Lambda_1(J)<\infty$ if and only if $\sum_n\bigl((p_n-1)^2+q_n^2\bigr)<\infty$. If $A$ has zeros in $[-2,2]$, then $\sigma'$ may be much smaller near these zeros, and more matrices are allowed. The question is which ones.
+
+We put
+\begin{equation}\label{eq:dj}
+\ddj_{2n}=2(p_n-1)\ \ (n\ge1),\qquad\ddj_{2n+1}=q_n\ \ (n\ge0),\qquad\ddj_j=0\ \ (j\le0),\qquad(Sx)_j=x_{j+1}.
+\end{equation}
+Real zeros of $A$ have even multiplicity. Let $2k$ be the number of the zeros of $A$ in $[-2,2]$, counted with multiplicity, and let $A_*$ be the monic polynomial of degree $2k$ with exactly these zeros. There is exactly one monic real polynomial $b$ of degree $2k$ with $|b(e^{i\varphi})|^2=A_*(2\cos\varphi)$; if $A_*=B^2$, then $b(z)=z^kB(z+1/z)$. The condition
+\begin{equation}\label{eq:r2}
+b(S)\,\ddj\in\ell^2(\Z)
+\end{equation}
+is linear in $\ddj$. In \cite{NPVY} it is written as $\ang{A(J_0)\,\ddj,\ddj}<\infty$. It is proved there that $\Lambda_A(J)<\infty$ if and only if a certain series in the coefficients converges, and that the Taylor expansion of this series at $J_0$ begins with $\frac12\ang{A(J_0)\,\ddj,\ddj}$. The authors write \cite[Section~6.3]{NPVY} that they ``believe that'' this condition ``should play an important role in a counterpart of Simon's conjecture formulated for the unit circle''. This is a belief; no precise conjecture is stated there. Simon's conjecture \cite[Section~2.8]{Si1} says that a weighted integral of $\log w$ is finite if and only if the Verblunsky coefficients satisfy one quadratic condition like \eqref{eq:r2} and one $\ell^p$ condition. It is false in general \cite{Lu13}. The literal counterpart for Jacobi matrices, ``$\Lambda_A(J)<\infty$ if and only if \eqref{eq:r2} holds and $\ddj\in\ell^r$'', is known to be true for some weights and false for others \cite{I,II,III}. In this paper we give an exact condition for every $A$, and we determine all $A$ for which the literal counterpart is true.
+
+\subsection{The exact condition}\label{ss:exact}
+Let
+\begin{equation}\label{eq:F0}
+d\nu(x)=\frac1{2\pi}A_*(x)\sqrt{4-x^2}\,dx\ \text{ on }[-2,2],\qquad F^0(\sigma)=\int\log\Bigl(\frac{\sqrt{4-x^2}}{2\pi\sigma'(x)}\Bigr)d\nu(x).
+\end{equation}
+So $F^0(\sigma)$ is the first term of $\Lambda_{A_*}(J)$. A \emph{state} is a vector $s=(q_0,p_1,\dots,q_{k-1},p_k)\in(\R\times(0,\infty))^k$, and $s^0=(0,1,\dots,0,1)$ is the \emph{free state}. A probability measure with compact and infinite support \emph{has the first coefficients $s$} if $s$ consists of the first $2k$ entries of its Jacobi matrix.
+
+\begin{theorem}[Minimizers]\label{thm:min}
+There is a neighbourhood $\cU$ of $s^0$ such that for every $s\in\cU$ there is exactly one probability measure $\sigma_s$ with the first coefficients $s$ that has the form
+\begin{equation}\label{eq:sigmas}
+\sigma_s=\frac{A_*(x)\sqrt{4-x^2}}{2\pi\,\rho_s(x)}\,dx\Big|_{[-2,2]}+\sum_z\tau_z\delta_z,\qquad\rho_s(z)=0,\quad\tau_z\ge0,
+\end{equation}
+where $\rho_s$ is a polynomial of degree $2k$ that is nonnegative on $\R$. It is the only minimizer of $F^0$ among all probability measures with compact support and the first coefficients $s$. Let $J_s$ be its Jacobi matrix, let
+\[
+\Psi_A(s)=(q_k,p_{k+1})\ \text{ be the next two entries of }J_s,\qquad\text{and}\qquad g_A(s)=\sum_bF_{A_*}(b)-\sum_aF_{A_*}(a),
+\]
+where $b$ and $a$ run through the eigenvalues outside $[-2,2]$ of $J_s$ and of $J_s$ without its first row and column. Then $\Psi_A$ is continuous on $\cU$, $\Psi_A(s^0)=(0,1)$ and $g_A\ge0$. If $A(2)\ne0$ and $A(-2)\ne0$, then $g_A=0$ in a neighbourhood of $s^0$.
+\end{theorem}
+
+\begin{theorem}[Exact condition]\label{thm:main}
+Let $A\ge0$ be a polynomial, $A\not\equiv0$, let $J\in\cJ$, and put $s_n=(q_n,p_{n+1},\dots,q_{n+k-1},p_{n+k})$. Then $\Lambda_A(J)<\infty$ if and only if $p_n\to1$, $q_n\to0$,
+\begin{equation}\label{eq:rec}
+\sum_n\bigl|(q_{n+k},p_{n+k+1})-\Psi_A(s_n)\bigr|^2<\infty\qquad\text{and}\qquad\sum_ng_A(s_n)<\infty .
+\end{equation}
+\end{theorem}
+
+The sums in \eqref{eq:rec} are over all $n\ge n_0$, where $n_0$ is such that $s_n\in\cU$ for $n\ge n_0$. If $k=0$, then there are no states, $\Psi_A=(0,1)$ and $g_A=0$, and Theorem~\ref{thm:main} is the theorem of Killip and Simon. Each term depends on at most $2k+2$ neighbouring coefficients. If $A(2)A(-2)\ne0$, the second condition is void. It was known that $\Lambda_A(J)<\infty$ is equivalent to the convergence of some series of nonnegative local terms \cite[Corollaries~3.3 and~3.4]{NPVY}. New is that such a term is comparable to $|(q_{n+k},p_{n+k+1})-\Psi_A(s_n)|^2$, up to $g_A$. The functions $\Psi_A$ and $g_A$ can be computed from algebraic equations (Section~\ref{s:compute}), but in general there is no closed formula. For many weights, for example $(x-\sqrt2)^6$ and $(2-x)^4(2+x)^2$, we do not know a condition for all $J\in\cJ$ that is as explicit as the one in Simon's conjecture (Section~\ref{s:open}).
+
+\begin{theorem}[Linear part]\label{thm:linear}
+$\Psi_A$ is differentiable at $s^0$. Let $x_1,x_2,\dots$ be the numbers $\ddj_1,\ddj_2,\dots$ of the matrix $J_s$, and let $b(z)=\sum_{i=0}^{2k}b_iz^i$ be the polynomial in \eqref{eq:r2}. Then
+\[
+\sum_{i=0}^{2k}b_i\,x_{i+l}=o(|s-s^0|)\qquad(s\to s^0),\quad l=1,2 .
+\]
+\end{theorem}
+
+So the first condition in \eqref{eq:rec} is \eqref{eq:r2} with a nonlinear correction, for every $A$, also if $A(2)A(-2)=0$. In this sense the quadratic condition has the role that was expected in \cite{NPVY}. The correction replaces the $\ell^p$ condition of Simon's conjecture.
+
+\begin{theorem}[One sufficient condition]\label{thm:one}
+For $s$ in a neighbourhood of $s^0$ the functional $F^0$ has exactly one minimizer among the probability measures on $[-2,2]$ with the first coefficients $s$. Let $\Pb_A(s)$ be the next two entries of its Jacobi matrix. If $p_n\to1$, $q_n\to0$ and $\sum_n|(q_{n+k},p_{n+k+1})-\Pb_A(s_n)|^2<\infty$, then $\Lambda_A(J)<\infty$.
+\end{theorem}
+
+If $A(2)A(-2)\ne0$, then $\Pb_A=\Psi_A$ near $s^0$, and the condition is also necessary. If $A(2)A(-2)=0$, we do not know whether it is.
+
+\subsection{Weights with an \texorpdfstring{$\ell^r$}{l-r} condition}\label{ss:class}
+\begin{theorem}\label{thm:class}
+Let $A\ge0$ be a polynomial, $A\not\equiv0$. There is an $r\in(0,\infty)$ such that
+\begin{equation}\label{eq:lr}
+\Lambda_A(J)<\infty\iff\text{\eqref{eq:r2} holds and }\ddj\in\ell^r\qquad\text{for all }J\in\cJ
+\end{equation}
+if and only if $A$ has in $[-2,2]$ one of the following sets of zeros:
+\begin{enumerate}
+\item[(a)] no zeros;
+\item[(b)] only double zeros;
+\item[(c)] exactly the zeros $2$ and $-2$, with equal multiplicities;
+\item[(d)] exactly one zero, at $2$ or at $-2$, and this zero has multiplicity $4$.
+\end{enumerate}
+In the cases \textup{(b)--(d)} $r$ is the multiplicity of the zeros plus $2$, and no other $r$ is possible. In the case \textup{(a)} every $r\ge2$ is possible.
+\end{theorem}
+
+Part (a) is the theorem of Killip and Simon, (b) is \cite[Theorem~1]{I} and (c) is \cite[Theorem~1.2]{III}. New are (d) and the statement that there are no other weights. As far as the form \eqref{eq:lr} is concerned, the theorem also settles the cases that are called open in \cite[Section~10, items~3 and~4]{I}. For example, if $A$ has equal multiplicities $\mu\ge4$ at the points $2\cos\frac{\pi l}N$, $0\le l\le N$, and no other zeros in $[-2,2]$, then \eqref{eq:lr} is true for one $r$ if $N=1$ and false for all $r$ if $N\ge2$.
+
+Theorem~\ref{thm:class} is about conditions with one exponent $r$ for the whole sequence $\ddj$, as in Simon's conjecture. It does not exclude that for other weights \eqref{eq:r2} together with several conditions $b_i(S)\,\ddj\in\ell^{r_i}$, like those that Lukic \cite{Lu13} proposed for the circle, is an exact condition. For zeros of different multiplicities at $2$ and $-2$ this is conceivable, and we do not decide it.
+
+For (d) we prove a two-sided estimate. For a finitely supported real sequence $x$ on $\Z$ let $H_A(x)$ be the functional for the two-sided Jacobi matrix with $p_n=1+\frac12x_{2n}$, $q_n=x_{2n+1}$; see Section~\ref{ss:twosided}.
+
+\begin{theorem}\label{thm:edge}
+\textup{(a)} Let $2$ be the only zero of $A$ in $[-2,2]$, with multiplicity $4$, and let $J\in\cJ$. Then $\Lambda_A(J)<\infty$ if and only if $\ddj\in\ell^6$ and $(S-1)^4\ddj\in\ell^2$, that is,
+\[
+\sum_j\bigl|\ddj_{j+4}-4\,\ddj_{j+3}+6\,\ddj_{j+2}-4\,\ddj_{j+1}+\ddj_j\bigr|^2<\infty .
+\]
+\textup{(b)} Let $A=(2-x)^4$. There are $\delta,c,C>0$ such that for all finitely supported real $x$ with $\norm x_\infty\le\delta$
+\[
+c\bigl(\norm{(S-1)^4x}_2^2+\norm x_6^6\bigr)\le H_A(x)\le C\bigl(\norm{(S-1)^4x}_2^2+\norm x_6^6\bigr).
+\]
+\end{theorem}
+
+\subsection{The unit circle}\label{ss:circleintro}
+Let $w$ be the density with respect to $dm=d\theta/2\pi$ of the absolutely continuous part of a probability measure on the unit circle with infinite support, and let $\alpha=(\alpha_n)_{n\ge0}$ be its Verblunsky coefficients, $|\alpha_n|<1$. Let $\D$ be the open unit disc. Let $W\ge0$, $W\not\equiv0$, be a trigonometric polynomial of degree at most $L$, $L\ge1$. For a polynomial $B$ of degree at most $L-1$ let $A_B$ be the polynomial of degree at most $L$ without zeros in $\D$ with
+\begin{equation}\label{eq:AB}
+A_B(0)>0,\qquad|A_B|^2=W+|B|^2\ \text{ on }|z|=1 .
+\end{equation}
+
+\begin{theorem}\label{thm:circle}
+The map that sends $B$ to the first $L$ Schur parameters of $B/A_B$ is a homeomorphism of $\C^L$ onto $\D^L$. For $a\in\D^L$ let $\Psi_W(a)$ be the next Schur parameter of $B/A_B$, where $B$ is the polynomial that belongs to $a$. Then
+\begin{equation}\label{eq:circle}
+\int W\log w\,dm>-\infty\iff\alpha_n\to0\ \text{ and }\ \sum_{n\ge0}\bigl|\alpha_{n+L}-\Psi_W(\alpha_n,\dots,\alpha_{n+L-1})\bigr|^2<\infty .
+\end{equation}
+\end{theorem}
+
+For $W=\prod_k(1-\cos(\theta-\theta_k))^{m_k}$ and $L=\sum_km_k$ the linear part of $\alpha_{n+L}-\Psi_W(\alpha_n,\dots,\alpha_{n+L-1})$ is $\prod_k(S-e^{-i\theta_k})^{m_k}\alpha$ (Proposition~\ref{prop:circlelinear}). This is the quadratic condition in Simon's conjecture. For $W=1-\cos\theta$ one finds $\Psi_W(a)=a/(1+|a|)$, and \eqref{eq:circle} is equivalent to Simon's conditions $(S-1)\alpha\in\ell^2$ and $\alpha\in\ell^4$ (Section~\ref{ss:circleexample}).
+
+\subsection{Comparison with the literature}\label{ss:literature}
+\emph{Explicit conditions.} Without a priori assumptions on the coefficients, conditions for $\Lambda_A(J)<\infty$ were proved for $A=1$ \cite{KS}, $A=x^2$ (Laptev, Naboko and Safronov \cite[Theorem~1.2]{LNS}), the squares of the Chebyshev polynomials of the second kind \cite[Theorem~6.4]{NPVY}, and $A=(4-x^2)^2$ with compact $J-J_0$ (Kupin \cite[Theorem~0.1]{Ku04}). They all have the form \eqref{eq:lr}, with $r=4$ if $A$ is not constant. The papers \cite{I,II,III} treat the cases (b) and (c) of Theorem~\ref{thm:class}, and all weights with $A(\pm2)\ne0$ whose zeros in $(-2,2)$ have multiplicity at most $4$. In the last case $\ddj$ has to be corrected in \eqref{eq:r2} by an explicit quadratic term. That \eqref{eq:lr} is false for certain weights is shown in \cite[Theorem~2, Proposition~7.3]{I} and \cite[Theorem~1.4, Proposition~11.2]{III}. For the case (d) and for most weights with zeros of high multiplicity no such condition was known. Yuditskii wrote in 2015 about the results of \cite{NPVY} that ``only for a very special family (related to Chebyshev polynomials of an arbitrary degree $n$)'' they ``were able to convert the result'' to ``explicit relations on the coefficients'', and that ``[o]therwise, each particular case becomes a reason for an interesting research'' \cite[Section~1.2]{Yu}. In this sense our Theorem~\ref{thm:main} is not explicit, except for special weights.
+
+\emph{Local densities.} For every $A$ there is a continuous nonnegative function of finitely many neighbouring coefficients whose sum over all shifts is finite if and only if $\Lambda_A(J)<\infty$. This is due to Nazarov, Peherstorfer, Volberg and Yuditskii \cite[Lemma~3.1, Corollaries~3.3 and~3.4]{NPVY}; the proof is by duality, and the function is not computed. In the introduction of the printed version (we quote the page proofs) they write: ``This positive function hides the sum rules! But we use only its existence rather than how it looks like to prove our trace formula and orthogonal polynomial asymptotics.'' On the circle the same was done by Denisov and Kupin \cite[Lemma~2.2, Theorem~2.3]{DK}. Conditions in which a series of explicit terms of both signs has to converge are in Golinskii and Zlato\v{s} \cite[Theorem~3.3]{GZ} and, by large deviations, in Breuer, Simon and Zeitouni \cite[Theorem~3.5]{BSZ} and Gamboa, Nagel and Rouault \cite{GNR,GNR25}. New in Theorems~\ref{thm:main} and~\ref{thm:circle} is how such a function looks like, up to constant factors: it is comparable to the square of the distance to a recursion, plus the term with $g_A$ on the line, and the recursion is described.
+
+\emph{Minimizers.} Weighted entropies with given moments or Taylor coefficients, and their minimizers, are well known in systems theory. The functions $B/A_B$ occur in Byrnes, Georgiou and Lindquist \cite{BGeL}. The dual problem, which is a concave maximization over nonnegative polynomials, is due to Byrnes, Gusev and Lindquist \cite{BGuL}; see also Byrnes and Lindquist \cite{BL} for general moment problems. For moment problems on compact sets Karlsson, Lindquist and Ringh \cite[Theorems~5.1 and~5.2]{KLR} proved that there are minimizers of the form \eqref{eq:sigmas}, with a singular part on the zeros of the polynomial in the denominator. So Theorem~\ref{thm:min} is a variant of known results; we give a complete proof, because we need the uniqueness and the continuity. If $W>0$ on the circle, the measures with the Schur functions $B/A_B$ are the rational extensions of bounded degree of a finite covariance sequence, with prescribed zeros. That there is exactly one for given data was conjectured, and in part proved, by Georgiou \cite{Ge}, and it was proved by Byrnes, Lindquist, Gusev and Matveev \cite{BLGM}. The recursion $a_{n+L}=\Psi_W(a_n,\dots,a_{n+L-1})$ is then the restriction of a fast filtering algorithm, which was studied as a nonlinear dynamical system in \cite{BLM,BLGM}, to the leaf with the given zeros. So for $W>0$ the first statement of Theorem~\ref{thm:circle} and the recursion are essentially known. New are the relation to $\int W\log w\,dm$ and the case in which $W$ has zeros on the circle. In Theorem~\ref{thm:min} the weight lives on $[-2,2]$, but the measures live on $\R$. Therefore the polynomials $\rho_s$ are nonnegative on $\R$, and point masses outside $[-2,2]$ can occur.
+
+\emph{The circle.} Simon's conjecture was disproved by Lukic \cite{Lu13}, who proposed a modified condition. It is true if all critical points have multiplicity at most $2$ \cite{II}, and false in general \cite{Yan26,I}. For one critical point of any order Simon's conjecture is true \cite{III}; the history is described in \cite{II,III}. Theorem~\ref{thm:circle} holds for all $W$, but it is less explicit.
+
+\subsection{Idea of the proofs}\label{ss:idea}
+Let $V(s)=F^0(\sigma_s)$ be the minimal value, let $u$ be the pair of coefficients after the state $s$, and let $s'$ be the next state. The step-by-step sum rule says $\Lambda_{A_*}(J)=T(s,u)+\Lambda_{A_*}(J^{(1)})$, where $J^{(1)}$ is $J$ without its first row and column, and $T$ is an explicit function. The \emph{cost} $D(s,u)=T(s,u)+V(s')-V(s)$ of one step is nonnegative, and the sums of the costs are the sums of the terms $T$ up to a bounded error. We prove that near the free state
+\begin{equation}\label{eq:twosidedintro}
+c\bigl(|u-\Psi_A(s)|^2+g_A(s')\bigr)\le D(s,u)\le C\,|u-\Psi_A(s)|^2+g_A(s).
+\end{equation}
+This gives Theorem~\ref{thm:main}. The functional $F^0$ does not contain the eigenvalues, and so its minimizers are unique and depend continuously on $s$. The price is the term with $g_A$. In the lower bound it belongs to the next state, and it comes from Boole's identity for sums of simple fractions with positive residues. The upper bound comes from one trial measure. For Theorem~\ref{thm:class} we show that each zero of $A$ in $[-2,2]$ determines $r$, so all multiplicities are equal; if they are at least $4$, a slowly varying part of $\ddj$ acts on a wave with the frequency of an interior zero as a gauge potential, and this excludes interior zeros.
+
+%%SEC2
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Notation}\label{ss:notation}
+$C$ and $c$ are positive constants that may change from line to line. They depend only on $A$ (or $W$), unless something else is said. Let
+\[
+d\sigma_0=\frac1{2\pi}\sqrt{4-x^2}\,dx\ \text{ on }[-2,2] .
+\]
+This is the spectral measure of the free matrix $J_0$. In Sections~\ref{s:prelim}--\ref{s:compute} we assume that $A=A_*$, that is, $A$ is monic of degree $2k$ and all its zeros are in $[-2,2]$; this is justified in Lemma~\ref{lem:reduction}. So $\nu=A\sigma_0$. Let $\nu_0=\nu(\R)>0$. A finite measure $\sigma\ge0$ with compact support is written as
+\[
+\sigma=w\,\sigma_0+\sigma^\sing,
+\]
+where $w\sigma_0$ is the absolutely continuous part of $\sigma$ on $[-2,2]$ and $\sigma^\sing$ is all the rest: the singular part on $[-2,2]$ and everything outside $[-2,2]$. So $w=2\pi\sigma'/\sqrt{4-x^2}$ and
+\[
+F^0(\sigma)=-\int\log w\,d\nu\in(-\infty,\infty],
+\]
+because $\log^+w\le w$ and $\int w\,d\nu\le\max_{[-2,2]}A\cdot\sigma(\R)$. For $J\in\cJ$ with the spectral measure $\sigma$
+\begin{equation}\label{eq:LambdaF}
+\Lambda_A(J)=F^0(\sigma)+\sum_yF_A(y),
+\end{equation}
+where the sum is over the eigenvalues $y$ of $J$ outside $[-2,2]$.
+
+Let $P_n(x)=U_n(x/2)$, $n\ge0$, be the orthonormal polynomials of $\sigma_0$; so $P_0=1$, $xP_n=P_{n+1}+P_{n-1}$ with $P_{-1}=0$, and $P_n(\zeta+1/\zeta)=(\zeta^{n+1}-\zeta^{-n-1})/(\zeta-\zeta^{-1})$. From the generating function $\sum_n\zeta^{n+1}P_n(t)=(\zeta+1/\zeta-t)^{-1}$ we get
+\begin{equation}\label{eq:Pn}
+\int\frac{P_n(t)}{x-t}\,d\sigma_0(t)=\zeta^{n+1},\qquad x=\zeta+1/\zeta,\quad0<|\zeta|<1 .
+\end{equation}
+This holds also for $\zeta=\pm1$, because $\int(2\mp t)^{-1}d\sigma_0(t)<\infty$.
+
+Let $G(h)=h-1-\log h$ for $h>0$, and $G(0)=\infty$. Then $G\ge0$, and
+\begin{equation}\label{eq:G}
+|h-1|\le2G(h)^{1/2}+4G(h)\quad(h\ge0),\qquad G(h)\le(h-1)^2\quad\text{if }|h-1|\le\tfrac12 .
+\end{equation}
+Indeed $G(h)=\int_1^h(t-1)\,dt/t$. This is at least $(1-h)^2/2$ for $h\le1$ and at least $(h-1)^2/4$ for $1\le h\le2$. For $h\ge2$ convexity and $G(1)=0$ give $G(h)\ge(h-1)G(2)\ge(h-1)/4$. The last inequality follows from $1/t\le2$ for $t\ge\frac12$. We also see that
+\begin{equation}\label{eq:G2}
+G(h)\ge\tfrac14(h-1)^2\ \ (0\le h\le2),\qquad G(h)\ge\tfrac14(h-1)\ \ (h\ge2).
+\end{equation}
+
+\subsection{Reduction to monic weights with all zeros in \texorpdfstring{$[-2,2]$}{[-2,2]}}
+\begin{lemma}\label{lem:reduction}
+Let $A\ge0$ be a polynomial, $A\not\equiv0$, and let $A_*$ be as in Section~\ref{s:intro}. For $J\in\cJ$ we have $\Lambda_A(J)<\infty$ if and only if $\Lambda_{A_*}(J)<\infty$.
+\end{lemma}
+
+\begin{proof}
+Real zeros of $A$ have even multiplicity, so $A_*\ge0$ on $\R$, and $A/A_*$ is a polynomial that is positive on $[-2,2]$. Hence $cA_*\le A\le CA_*$ on $[-2-\eta,2+\eta]$ for some $\eta,c,C>0$. For both weights the first term of $\Lambda$ is greater than $-\infty$ and the sum is nonnegative. So $\Lambda<\infty$ if and only if both are finite. The first term is finite if and only if $\int\log^-w\,A\,d\sigma_0<\infty$, $\log^-=\max(-\log,0)$, and this integral and the one with $A_*$ bound each other up to constants. All but finitely many points $y\in X$ satisfy $2<|y|<2+\eta$, and for these $cF_{A_*}(y)\le F_A(y)\le CF_{A_*}(y)$. For each of the other points both numbers are finite.
+\end{proof}
+
+\subsection{The eigenvalues outside \texorpdfstring{$[-2,2]$}{[-2,2]}}\label{ss:eig}
+A bounded matrix $J$ is in $\cJ$ if and only if its essential spectrum is $[-2,2]$. Let $J^{(1)}$ be $J$ without its first row and column. By Weyl's theorem $J\in\cJ$ if and only if $J^{(1)}\in\cJ$. If $p_n\to1$ and $q_n\to0$, then $J\in\cJ$. Let $m(z)=\int\frac{d\sigma(t)}{t-z}$ be the $m$-function of $J$, and let $m_1$ be the one of $J^{(1)}$. Then
+\begin{equation}\label{eq:riccati}
+-\frac1{m(z)}=z-q_0+p_1^2\,m_1(z).
+\end{equation}
+Since $A$ is monic with zeros in $[-2,2]$ only and has even degree, $|F_A'(x)|=A(x)\sqrt{x^2-4}$ for $|x|>2$; this function increases on $(2,\infty)$ and decreases on $(-\infty,-2)$, and its limit at $\pm2$ is $0$. Put $F_A(\pm2)=0$ and
+\begin{equation}\label{eq:Eig}
+\Eig(J)=\int_2^\infty|F_A'(x)|\,\one_{\{m(x)>0\}}\,dx+\int_{-\infty}^{-2}|F_A'(x)|\,\one_{\{m(x)<0\}}\,dx .
+\end{equation}
+
+\begin{lemma}\label{lem:eig}
+Let $J\in\cJ$. Then $0\le\Eig(J)<\infty$ and
+\begin{equation}\label{eq:eig}
+\sum_bF_A(b)=\sum_aF_A(a)+\Eig(J)\quad\text{in }[0,\infty],
+\end{equation}
+where $b$ and $a$ run through the eigenvalues of $J$ and of $J^{(1)}$ outside $[-2,2]$. If $J$ has no eigenvalues outside $[-2,2]$, then $J^{(1)}$ has none either.
+\end{lemma}
+
+\begin{proof}
+The vector $e_0$ is cyclic. So the eigenvalues $b$ of $J$ outside $[-2,2]$ are the poles of $m$ there, and $m(x)\sim\sigma(\{b\})/(b-x)$ near $b$. By \eqref{eq:riccati} the zeros of $m$ outside $[-2,2]$ are the poles of $m_1$, that is, the eigenvalues of $J^{(1)}$. Between the poles $m'>0$ on $\R\setminus[-2,2]$. We consider $(2,\infty)$; the other side is analogous. Let $b_1>b_2>\cdots$ be the eigenvalues of $J$ in $(2,\infty)$. To the right of $b_1$ (on all of $(2,\infty)$, if there is no $b_j$) we have $m<0$. On $(b_{j+1},b_j)$ the function $m$ increases from $-\infty$ to $\infty$; so it has exactly one zero $a_j$ there, and it is positive exactly on $(a_j,b_j)$. If $b_\ell$ is the last eigenvalue, then $m$ increases on $(2,b_\ell)$ up to $+\infty$. Either it has one zero $a_\ell$ there, or $m>0$ on $(2,b_\ell)$, and then we put $a_\ell=2$, which contributes $F_A(2)=0$. So the first integral in \eqref{eq:Eig} is $\sum_j(F_A(b_j)-F_A(a_j))$. The intervals $(a_j,b_j)$ are disjoint, and hence this sum is at most $F_A(b_1)$. Adding the identities $F_A(b_j)=F_A(a_j)+(F_A(b_j)-F_A(a_j))$ we get \eqref{eq:eig}.
+\end{proof}
+
+\subsection{The step-by-step sum rule}\label{ss:step}
+For $z\notin[-2,2]$ let $z=\zeta+1/\zeta$, $|\zeta|<1$, and $\sqrt{z^2-4}=1/\zeta-\zeta$. The $m$-function of the free matrix is $m_0(z)=-\zeta$. For a function that is analytic near $\infty$ except for a pole at $\infty$ let $[z^{-1}]$ denote the coefficient of $z^{-1}$ in its Laurent series.
+
+\begin{lemma}\label{lem:step}
+Let $J\in\cJ$, let $s=(q_0,p_1,\dots,q_{k-1},p_k)$ be its first $2k$ entries, and let $u=(q_k,p_{k+1})$ be the next pair. Let $\sigma$ and $\sigma_1$ be the spectral measures of $J$ and $J^{(1)}$. Then
+\begin{equation}\label{eq:step}
+F^0(\sigma)+\Eig(J)=T(s,u)+F^0(\sigma_1),\qquad T(s,u)=[z^{-1}]\Bigl\{\log\frac{m(z)}{m_0(z)}\cdot A(z)\sqrt{z^2-4}\Bigr\}-2\nu_0\log p_1 ,
+\end{equation}
+in $(-\infty,\infty]$, and $T$ is a continuous function of $(s,u)$ alone. Consequently
+\begin{equation}\label{eq:stepLambda}
+\Lambda_A(J)=T(s,u)+\Lambda_A(J^{(1)}) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $\log(m/m_0)=\sum_{j\ge1}h_jz^{-j}$ near $\infty$, where $h_j$ is a polynomial in the moments $c_1,\dots,c_j$ of $\sigma$, and $A(z)\sqrt{z^2-4}=z^{2k+1}(1+O(1/z))$. So $T$ depends only on $p_1$ and on $c_1,\dots,c_{2k+2}$, and these moments are polynomials in the entries of $(s,u)$.
+
+\emph{Step 1.} In the upper half-plane $\C_+$ the functions $m$ and $m_0$ have positive imaginary parts. Let $H=\log m-\log m_0$ there, with arguments in $(0,\pi)$. Then $|\im H|<\pi$ and $H(z)\to0$ as $z\to\infty$. Let $h(x)=\im H(x+i0)$; this limit exists for almost every $x\in\R$. Let $K=\max(\norm J,2)$. For $|x|>K$ the numbers $m(x)$ and $m_0(x)$ are real and have the same sign, so $h(x)=0$. The bounded harmonic function $\im H$ is the Poisson integral of $h$. Hence
+\begin{equation}\label{eq:cauchy}
+H(z)=\frac1\pi\int_{-K}^K\frac{h(x)}{x-z}\,dx\qquad(z\in\C_+),
+\end{equation}
+because both sides have the same imaginary part and tend to $0$ at $\infty$. So $H(\cdot+iy)\to H(\cdot+i0)$ in $L^2(\R)$ as $y\downarrow0$. Formula \eqref{eq:cauchy} continues $H$ to $\C\setminus[-K,K]$, with $H(\bar z)=\overline{H(z)}$, and near $\infty$ this is $\log(m/m_0)$.
+
+\emph{Step 2.} Let $Q(z)=A(z)\sqrt{z^2-4}$ and $R>K$. The boundary values are $Q(x\pm i0)=\pm iA(x)\sqrt{4-x^2}$ on $(-2,2)$ and $Q(x)=\operatorname{sgn}(x)A(x)\sqrt{x^2-4}$ for $|x|>2$. By Cauchy's theorem in $\{|z|<R,\ \im z>y\}$ and in the reflected region, and by the $L^2$ convergence,
+\[
+2\pi i\,[z^{-1}](HQ)=\oint_{|z|=R}HQ\,dz=-\int_{-R}^R\bigl\{(HQ)(x+i0)-(HQ)(x-i0)\bigr\}dx .
+\]
+On $(-2,2)$ the bracket is $2iA\sqrt{4-x^2}\,\re H(x+i0)=2iA\sqrt{4-x^2}\,\log|m(x+i0)|$, because $|m_0(x+i0)|=1$. For $|x|>2$ it is $2i\,\operatorname{sgn}(x)A\sqrt{x^2-4}\,h(x)$. For almost every $x>2$ the number $m(x)$ is real and $m_0(x)<0$, so $h(x)=-\pi\one_{\{m(x)>0\}}$; for almost every $x<-2$ we have $m_0(x)>0$ and $h(x)=\pi\one_{\{m(x)<0\}}$. Therefore
+\begin{equation}\label{eq:logm}
+2\int\log|m(x+i0)|\,d\nu(x)=\Eig(J)-[z^{-1}](HQ),
+\end{equation}
+and the integral converges absolutely.
+
+\emph{Step 3.} By \eqref{eq:riccati} $\im m/|m|^2=p_1^2\im m_1$ almost everywhere on $(-2,2)$. So the densities $w$, $w_1$ of $\sigma$, $\sigma_1$ satisfy $w=p_1^2|m|^2w_1$, and $\log w-\log w_1\in L^1(\nu)$ where $w_1>0$. Hence $F^0(\sigma)=F^0(\sigma_1)-2\nu_0\log p_1-2\int\log|m|\,d\nu$, also if both sides are $+\infty$. Insert \eqref{eq:logm}. This proves \eqref{eq:step}. Now add $\sum_aF_A(a)$ and use Lemma~\ref{lem:eig} and \eqref{eq:LambdaF}.
+\end{proof}
+
+For $A=1$ one finds $T=\frac12q_0^2+p_1^2-1-\log p_1^2$. The method is that of Killip and Simon \cite{KS} and Simon \cite{Si04}.
+
+\subsection{Semicontinuity}
+\begin{lemma}\label{lem:semi}
+\textup{(a)} If finite measures $\sigma_n\ge0$ with supports in one compact set converge weakly to $\sigma$, then $F^0(\sigma)\le\liminf F^0(\sigma_n)$.
+
+\textup{(b)} Let $J_n,J\in\cJ$, $\sup_n\norm{J_n}<\infty$, and let the entries of $J_n$ converge to those of $J$. Then $\Lambda_A(J)\le\liminf\Lambda_A(J_n)$.
+\end{lemma}
+
+\begin{proof}
+(a) For a continuous function $\phi>0$ let $I_\phi(\sigma)=\int\log\phi\,d\nu+\nu_0-\int\phi A\,d\sigma$. Since $-\log w\ge\log\phi+1-\phi w$ and $\int\phi w\,d\nu\le\int\phi A\,d\sigma$, we have $F^0(\sigma)\ge I_\phi(\sigma)$. As $I_\phi$ is weakly continuous, it is enough to show that $\sup_\phi I_\phi(\sigma)=F^0(\sigma)$. Let $0<\delta<1$. Let $N\supset\R\setminus[-2,2]$ be a Borel set with $\sigma_0(N)=0$ and $\sigma^\sing(\R\setminus N)=0$. Put $\phi_*=\delta$ on $N$ and $\phi_*=\max(\delta,1/(w+\delta))$ on $\R\setminus N$. By Lusin's theorem there are continuous functions $\phi_n$ with $\delta\le\phi_n\le1/\delta$ that converge to $\phi_*$ almost everywhere with respect to $\sigma+\nu$. So $I_{\phi_n}(\sigma)\to\int\log\phi_*\,d\nu+\nu_0-\int\phi_*A\,d\sigma$. Here $\int\log\phi_*\,d\nu\ge-\int\log(w+\delta)\,d\nu$ and
+\[
+\int\phi_*A\,d\sigma\le\int\frac w{w+\delta}\,d\nu+\delta\int A\,d\sigma\le\nu_0+\delta\int A\,d\sigma .
+\]
+Hence $\sup_\phi I_\phi(\sigma)\ge-\int\log(w+\delta)\,d\nu-\delta\int A\,d\sigma$. For $\delta\downarrow0$ the right side tends to $F^0(\sigma)$ by monotone convergence, because $-\log(w+\delta)\ge-\log(w+1)$ and $\log(w+1)\le w$ is $\nu$-integrable.
+
+(b) $J_n\to J$ strongly. So all moments of the spectral measures converge, and the spectral measures converge weakly. By (a) it remains to treat the eigenvalue sums. For $E>2$ let $N_E(J)$ be the number of the eigenvalues in $(E,\infty)$. If $\psi_1,\dots,\psi_N$ are orthonormal eigenvectors of $J$ with eigenvalues greater than $E$, then $\ang{J_n\psi,\psi}>E\norm\psi^2$ for all $\psi\ne0$ in their span, if $n$ is large. So $N_E(J)\le\liminf N_E(J_n)$. Since $\sum_{b>2}F_A(b)=\int_2^\infty F_A'(E)N_E(J)\,dE$, Fatou's lemma gives the semicontinuity of this sum. The eigenvalues in $(-\infty,-2)$ are treated in the same way. All terms are bounded from below, because $F^0(\sigma)\ge-\max_{[-2,2]}A$ for every probability measure $\sigma$.
+\end{proof}
+
+%%SEC3
+\section{The minimizers}\label{s:min}
+
+Let $\cP$ be the space of the real polynomials of degree at most $2k$, and let $\cP_+$ be the closed convex cone of all $\rho\in\cP$ with $\rho\ge0$ on $\R$. A state $s$ and the moments $c_0=1,c_1,\dots,c_{2k}$ of a measure with the first coefficients $s$ determine each other continuously. So $L_s(h)=\int h\,d\sigma$, $h\in\cP$, depends only on $s$, if $\sigma$ has the first coefficients $s$; and $L_{s^0}(h)=\int h\,d\sigma_0$. For $\rho\in\cP_+\setminus\{0\}$ let
+\begin{equation}\label{eq:Phi}
+\Phi_s(\rho)=\int\log\frac\rho A\,d\nu+\nu_0-L_s(\rho)\in\R .
+\end{equation}
+
+\begin{lemma}[Duality]\label{lem:dual}
+Let $\sigma=w\sigma_0+\sigma^\sing$ be a probability measure with compact support and the first coefficients $s$, and let $\rho\in\cP_+\setminus\{0\}$. Then
+\begin{equation}\label{eq:dual}
+F^0(\sigma)-\Phi_s(\rho)=\int G\Bigl(\frac{\rho w}A\Bigr)d\nu+\int\rho\,d\sigma^\sing\ \ge\ 0 .
+\end{equation}
+We have $F^0(\sigma)=\Phi_s(\rho)$ if and only if $\sigma=\frac A\rho\,\sigma_0+\sum_z\tau_z\delta_z$ with real zeros $z$ of $\rho$ and $\tau_z\ge0$. If this holds for some pair $(\sigma,\rho)$, then $\rho$ is the only maximizer of $\Phi_s$ on $\cP_+\setminus\{0\}$, $\sigma$ is the only minimizer of $F^0$ among the probability measures with compact support and the first coefficients $s$, and $(\sigma,\rho)$ is the only pair of this kind.
+\end{lemma}
+
+\begin{proof}
+We have $\int G(\rho w/A)\,d\nu=\int\rho w\,d\sigma_0-\nu_0-\int\log\frac\rho A\,d\nu+F^0(\sigma)$ and $\int\rho w\,d\sigma_0=L_s(\rho)-\int\rho\,d\sigma^\sing$. This is \eqref{eq:dual}; both sides may be $+\infty$. The right side vanishes if and only if $w=A/\rho$ almost everywhere and $\sigma^\sing$ is carried by the zeros of $\rho$. Let $(\sigma,\rho)$ be a pair with equality. Then $F^0(\tilde\sigma)\ge\Phi_s(\rho)=F^0(\sigma)\ge\Phi_s(\tilde\rho)$ for all other $\tilde\sigma$, $\tilde\rho$. So $\rho$ is a maximizer and $\sigma$ is a minimizer. Two different polynomials differ almost everywhere, so $\Phi_s$ is strictly concave and $\rho$ is unique. Let $\tilde\sigma$ be another minimizer. Then $F^0(\tilde\sigma)=\Phi_s(\rho)$, so $\tilde\sigma$ has the special form with the same $\rho$, and $\tilde\sigma-\sigma$ is a combination of point masses at real zeros of $\rho$. These zeros have even multiplicity, so there are at most $k$ of them. The moments of $\tilde\sigma-\sigma$ of order less than $k$ vanish, and by Vandermonde's determinant $\tilde\sigma=\sigma$. Since every pair of the special form gives equality, the pair is unique.
+\end{proof}
+
+\begin{lemma}\label{lem:maximizer}
+There are a neighbourhood $\cU_0$ of $s^0$ and $M<\infty$ such that for $s\in\cU_0$ the function $\Phi_s$ has exactly one maximizer $\rho_s$ on $\cP_+\setminus\{0\}$, and $1/M\le\norm{\rho_s}\le M$, where $\norm\rho=\max_{[-2,2]}|\rho|$. The maps $s\mapsto\rho_s$ and $s\mapsto V(s):=\Phi_s(\rho_s)$ are continuous on $\cU_0$, $\rho_{s^0}=A$ and $V(s^0)=0$.
+\end{lemma}
+
+\begin{proof}
+By compactness $\int\rho\,d\sigma_0\ge2c_0\norm\rho$ on $\cP_+$ with some $c_0>0$. Since $L_s$ depends continuously on $s$, we have $L_s(\rho)\ge c_0\norm\rho$ on $\cP_+$ for $s\in\cU_0$. Hence $\Phi_s(\rho)\le\nu_0\log\norm\rho+C-c_0\norm\rho$, while $\Phi_s(A)=\nu_0-L_s(A)\ge-C$. So the supremum of $\Phi_s$ is the supremum over $K_M=\{\rho\in\cP_+:1/M\le\norm\rho\le M\}$, with $M$ independent of $s$. If $s_n\to s$ and $\rho_n\to\rho$ in $K_M$, then $\limsup\Phi_{s_n}(\rho_n)\le\Phi_s(\rho)$, by Fatou's lemma for $-\log\rho_n$. With $s_n=s$ this shows that a maximizer exists; it is unique by strict concavity. Let $s_n\to s$ in $\cU_0$, and let $\rho_{s_n}\to\rho_*$ along a subsequence. Then
+\[
+\Phi_s(\rho_s)=\lim\Phi_{s_n}(\rho_s)\le\liminf\Phi_{s_n}(\rho_{s_n})\le\limsup\Phi_{s_n}(\rho_{s_n})\le\Phi_s(\rho_*)\le\Phi_s(\rho_s).
+\]
+So $\rho_*=\rho_s$ and $V(s_n)\to V(s)$. For $s=s^0$ the pair $(\sigma_0,A)$ has the special form of Lemma~\ref{lem:dual}, so $\rho_{s^0}=A$ and $V(s^0)=F^0(\sigma_0)=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:measure}
+Let $s\in\cU_0$, and let $\rho_s$ have degree $2k$. Then there is a probability measure $\sigma_s=\frac A{\rho_s}\,\sigma_0+\sum_z\tau_z\delta_z$ with real zeros $z$ of $\rho_s$ and $\tau_z\ge0$ that has the first coefficients $s$, and $F^0(\sigma_s)=V(s)$.
+\end{lemma}
+
+\begin{proof}
+Let $\rho\in\cP_+$ and $0<t\le\frac12$. From $\Phi_s((1-t)\rho_s+t\rho)\le\Phi_s(\rho_s)$ we get
+\[
+\int\frac1t\log\Bigl(1+t\Bigl(\frac\rho{\rho_s}-1\Bigr)\Bigr)d\nu\le L_s(\rho)-L_s(\rho_s).
+\]
+For $t\downarrow0$ the integrand increases to $\rho/\rho_s-1$, and at $t=\frac12$ it is at least $-2\log2$. By monotone convergence $\int\frac\rho{\rho_s}\,d\nu-\nu_0\le L_s(\rho)-L_s(\rho_s)$. The choices $\rho=0$ and $\rho=2\rho_s$ give $L_s(\rho_s)=\nu_0$. So
+\[
+\int\frac\rho{\rho_s}\,d\nu\le L_s(\rho)\qquad(\rho\in\cP_+),
+\]
+and in particular $\int d\nu/\rho_s<\infty$. Hence the linear functional $\ell(h)=L_s(h)-\int\frac h{\rho_s}\,d\nu$ on $\cP$ is finite, it is nonnegative on $\cP_+$, and $\ell(\rho_s)=0$.
+
+For $x\in\R$ let $e_x(h)=h(x)/(1+x^2)^k$, and let $e_\infty(h)$ be the coefficient of $x^{2k}$ in $h$. The set $E=\{e_x:x\in\R\cup\{\infty\}\}\subset\cP^*$ is compact, and all its elements have the value $1$ at $(1+x^2)^k$. So the cone generated by the convex hull of $E$ is closed. If $\ell$ were not in this cone, there would be $h\in\cP$ with $e(h)\ge0$ for all $e\in E$ and $\ell(h)<0$; but then $h\in\cP_+$, a contradiction. So $\ell(h)=\sum_j\tau_jh(x_j)+\kappa e_\infty(h)$ with finitely many $x_j\in\R$, $\tau_j>0$ and $\kappa\ge0$. In $0=\ell(\rho_s)=\sum_j\tau_j\rho_s(x_j)+\kappa e_\infty(\rho_s)$ all terms are nonnegative and $e_\infty(\rho_s)>0$. Hence $\kappa=0$ and $\rho_s(x_j)=0$. The measure $\sigma_s=\frac A{\rho_s}\sigma_0+\sum_j\tau_j\delta_{x_j}$ satisfies $\int h\,d\sigma_s=L_s(h)$ for all $h\in\cP$. So it is a probability measure with infinite support and the first coefficients $s$, and $F^0(\sigma_s)=\Phi_s(\rho_s)=V(s)$ by Lemma~\ref{lem:dual}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:min}]
+By Lemma~\ref{lem:maximizer} $\rho_s\to A$ as $s\to s^0$, and $A$ is monic of degree $2k$. So by Hurwitz' theorem the zeros of $\rho_s$ are close to those of $A$ if $s$ is close to $s^0$, and there is a neighbourhood $\cU\subset\cU_0$ of $s^0$ such that for $s\in\cU$
+\begin{equation}\label{eq:U}
+\text{the leading coefficient of $\rho_s$ is in $[\tfrac12,2]$, and all real zeros of $\rho_s$ are in $[-\tfrac94,\tfrac94]$.}
+\end{equation}
+Lemmas~\ref{lem:measure} and~\ref{lem:dual} give the measure $\sigma_s$, its uniqueness and the minimum property. We have $\supp\sigma_s\subset[-\frac94,\frac94]$.
+
+\emph{Continuity.} Let $s_n\to s$ in $\cU$. Every subsequence of $(\sigma_{s_n})$ has a weakly convergent subsequence. Its limit $\sigma_*$ is a probability measure with the moments that belong to $s$, and by Lemma~\ref{lem:semi}(a) $F^0(\sigma_*)\le\lim V(s_n)=V(s)<\infty$. So $\sigma_*$ has a positive density almost everywhere on $[-2,2]$, it has the first coefficients $s$, and by uniqueness $\sigma_*=\sigma_s$. Hence
+\begin{equation}\label{eq:weak}
+\sigma_{s_n}\to\sigma_s\ \text{ weakly if }s_n\to s\text{ in }\cU .
+\end{equation}
+So all moments of $\sigma_s$ and the entries $\Psi_A(s)$ are continuous on $\cU$. Since $\sigma_{s^0}=\sigma_0$, $\Psi_A(s^0)=(0,1)$.
+
+\emph{The function $g_A$.} The density of $\sigma_s$ is positive almost everywhere on $[-2,2]$, and outside $[-2,2]$ there are at most $k$ point masses. So $J_s\in\cJ$ and by Lemma~\ref{lem:eig} $g_A(s)=\Eig(J_s)\ge0$. If $A(\pm2)\ne0$, then for $s$ near $s^0$ all real zeros of $\rho_s$ are in $(-2,2)$. So $J_s$ has no eigenvalues outside $[-2,2]$, and $g_A(s)=0$.
+\end{proof}
+
+%%SEC4
+\section{The two-sided estimate and the exact condition}\label{s:main}
+
+For $s=(q_0,p_1,\dots,q_{k-1},p_k)$ and $u=(q_k,p_{k+1})$ let $s'=(q_1,p_2,\dots,q_k,p_{k+1})$. For $k=1$ this is $u$. For $k=0$ there are no states, and we put $V=0$, $g_A=0$. For $s,s'\in\cU$ let
+\begin{equation}\label{eq:cost}
+D(s,u)=T(s,u)+V(s')-V(s)
+\end{equation}
+be the \emph{cost} of the step from $s$ to $s'$. We say that a statement holds for $(s,u)$ \emph{near the free state} if it holds whenever $s$ is close enough to $s^0$ and $u$ is close enough to $(0,1)$.
+
+\begin{lemma}\label{lem:cost}
+Let $s,s'\in\cU$. Let $J\in\cJ$ have the first $2k+2$ entries $(s,u)$, and let $\sigma$, $\sigma_1$ be the spectral measures of $J$, $J^{(1)}$. Then
+\begin{equation}\label{eq:costid}
+[F^0(\sigma)-V(s)]+\Eig(J)=D(s,u)+[F^0(\sigma_1)-V(s')],
+\end{equation}
+and the terms $F^0(\sigma)-V(s)$, $\Eig(J)$ and $F^0(\sigma_1)-V(s')$ are nonnegative. Consequently:
+\begin{enumerate}
+\item[(a)] $D(s,u)\le[F^0(\sigma)-V(s)]+\Eig(J)$.
+\item[(b)] If $J^{(1)}=J_{s'}$, then $D(s,u)=[F^0(\sigma)-V(s)]+\Eig(J)$. In particular $D(s,u)\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\eqref{eq:costid} is \eqref{eq:step}. By Theorem~\ref{thm:min} $F^0(\sigma)\ge V(s)$ and $F^0(\sigma_1)\ge V(s')$, because $J^{(1)}$ has the first coefficients $s'$; for $J^{(1)}=J_{s'}$ there is equality in the second inequality. The matrix $J$ with the first entries $q_0,p_1$ and with $J^{(1)}=J_{s'}$ is in $\cJ$ and has the first entries $(s,u)$.
+\end{proof}
+
+\begin{lemma}[First lower bound]\label{lem:lower1}
+There is $c>0$ such that $D(s,u)\ge c\,|u-\Psi_A(s)|^2$ for $(s,u)$ near the free state.
+\end{lemma}
+
+\begin{proof}
+Let $J$ be the matrix in Lemma~\ref{lem:cost}(b), with the spectral measure $\sigma=w\sigma_0+\sigma^\sing$. Since $\norm{J_{s'}}\le\frac94$, we have $\norm J\le5$ and $\supp\sigma\subset[-5,5]$. Let $h=\rho_sw/A$ and
+\[
+e=F^0(\sigma)-V(s)=\int G(h)\,d\nu+\int\rho_s\,d\sigma^\sing ,
+\]
+see \eqref{eq:dual}. Then $e\le D(s,u)$. If $e>1$, the claim holds because $|u-\Psi_A(s)|$ is bounded. Let $e\le1$. Since $\rho_s\sigma_s=\nu$ and $\rho_s\sigma=h\nu+\rho_s\sigma^\sing$, we have for $i=1,2$ by \eqref{eq:G} and the Cauchy--Schwarz inequality
+\[
+\Bigl|\int x^i\rho_s\,d\sigma-\int x^i\rho_s\,d\sigma_s\Bigr|\le25\Bigl(\int|h-1|\,d\nu+e\Bigr)\le25\bigl(2\nu_0^{1/2}e^{1/2}+5e\bigr)\le Ce^{1/2} .
+\]
+The measures $\sigma$ and $\sigma_s$ have the same moments of order at most $2k$, and $\rho_s$ has bounded coefficients and a leading coefficient in $[\frac12,2]$. So for $i=1$ and then for $i=2$ we see that the moments of order $2k+1$ and $2k+2$ of $\sigma$ and $\sigma_s$ differ by at most $Ce^{1/2}$. Since $J^ke_0=p_1\cdots p_k\,e_k+\cdots$, where the dots stand for a combination of $e_0,\dots,e_{k-1}$, these moments are
+\begin{equation}\label{eq:moments}
+c_{2k+1}=(p_1\cdots p_k)^2q_k+\phi_1(s),\qquad c_{2k+2}=(p_1\cdots p_{k+1})^2+\phi_2(s,q_k)
+\end{equation}
+with polynomials $\phi_1,\phi_2$. So for fixed $s$ near $s^0$ the pair $u$ is a Lipschitz function of $(c_{2k+1},c_{2k+2})$ near the free values, uniformly in $s$. Hence $|u-\Psi_A(s)|\le Ce^{1/2}\le CD(s,u)^{1/2}$.
+\end{proof}
+
+\begin{lemma}[Second lower bound]\label{lem:lower2}
+$D(s,u)\ge\frac1{18}\,g_A(s')$ for $(s,u)$ near the free state.
+\end{lemma}
+
+\begin{proof}
+We use \emph{Boole's identity} \cite{Bo}. Let $R(x)=\sum_{i\le N}\frac{\tau_i}{x-b_i}$ with $\tau_i>0$ and different real $b_i$. Then for $\lambda>0$, with $|\cdot|$ for the Lebesgue measure,
+\begin{equation}\label{eq:boole}
+|\{R>\lambda\}|=|\{R<-\lambda\}|=\frac1\lambda\sum_i\tau_i .
+\end{equation}
+Indeed $R$ decreases from $+\infty$ to $-\infty$ between two neighbouring poles. So $\{R>\lambda\}=\bigcup_i(b_i,x_i)$, where the $x_i$ are the roots of $\lambda\prod_i(x-b_i)-\sum_i\tau_i\prod_{l\ne i}(x-b_l)$, and $\sum_i(x_i-b_i)=\frac1\lambda\sum_i\tau_i$ by Vieta's formula. For $-\lambda$ replace $x$ by $-x$.
+
+Let $J$ be the matrix in Lemma~\ref{lem:cost}(b). Then $D(s,u)\ge\Eig(J)$. Let $m$ and $m_1$ be the $m$-functions of $J$ and of $J^{(1)}=J_{s'}$. We show
+\begin{equation}\label{eq:EE}
+\int_2^\infty F_A'(x)\one_{\{m(x)>0\}}\,dx\ge\frac1{18}\int_2^\infty F_A'(x)\one_{\{m_1(x)>0\}}\,dx .
+\end{equation}
+The reflection $x\mapsto-x$, that is, $q_n\mapsto-q_n$, $A(x)\mapsto A(-x)$, $m(x)\mapsto-m(-x)$, gives the same for $(-\infty,-2)$. The sum of the two inequalities is $\Eig(J)\ge\frac1{18}\Eig(J_{s'})=\frac1{18}g_A(s')$.
+
+Let $R(x)=-m_1(x)=\int\frac{d\sigma_{s'}(t)}{x-t}$. By \eqref{eq:riccati} we have, for all but finitely many $x>2$,
+\[
+m(x)>0\iff R(x)>\frac{x-q_0}{p_1^2},\qquad\qquad m_1(x)>0\iff R(x)<0 .
+\]
+If $(s,u)$ is near the free state, then
+\begin{equation}\label{eq:near}
+\supp\sigma_{s'}\subset[-\tfrac94,\tfrac94],\qquad\sigma_{s'}((2,\infty))\le\tfrac14,\qquad\frac{\frac52+|q_0|}{p_1^2}\le3 .
+\end{equation}
+For the second property note that $\sigma_{s'}\to\sigma_0$ weakly as $s'\to s^0$, by \eqref{eq:weak}. Let
+\[
+E_0=\{x>2:R(x)<0\},\qquad E_1=\Bigl\{x>2:R(x)>\frac{x-q_0}{p_1^2}\Bigr\}.
+\]
+
+Fix $y\ge2$. The measure $\sigma_{s'}$ has finitely many point masses $\tau_i$ at points $b_i>y$. Let $\tau=\sum_i\tau_i\le\frac14$, $R^+(x)=\sum_i\frac{\tau_i}{x-b_i}$ and $R^-(x)=\int_{t\le y}\frac{d\sigma_{s'}(t)}{x-t}$. So $R=R^++R^-$, and $R^->0$ on $(y,\infty)$.
+
+(i) To the right of the support of $\sigma_{s'}$ we have $R>0$; so $E_0\subset(2,\frac94)$. For $x\in E_0$, $x>y$, we have $R^-(x)\ge(1-\tau)/\frac92\ge\frac16$ and therefore $R^+(x)<-\frac16$. By \eqref{eq:boole} $|E_0\cap(y,\infty)|\le6\tau$.
+
+(ii) The set $\{R^+>3\}$ has the measure $\tau/3$. It is contained in $(y,\infty)$, because $R^+<0$ on $(-\infty,y]$. It lies to the left of $\frac52$, because $R^+(x)\le\tau/(x-\frac94)$ for $x>\frac94$ and $\frac94+\frac\tau3<\frac52$. On it $R\ge R^+>3\ge(x-q_0)/p_1^2$. So $\{R^+>3\}\subset E_1\cap(y,\infty)$ and $|E_1\cap(y,\infty)|\ge\tau/3$.
+
+Hence $|E_1\cap(y,\infty)|\ge\frac1{18}|E_0\cap(y,\infty)|$ for every $y\ge2$. The function $f=F_A'$ is continuous and increasing on $[2,\infty)$ with $f(2)=0$. By Fubini's theorem $\int_Ef\,dx=\int_{[2,\infty)}|E\cap(y,\infty)|\,df(y)$ for every measurable $E\subset(2,\infty)$. Apply this to $E_1$ and $E_0$. This is \eqref{eq:EE}.
+\end{proof}
+
+\begin{lemma}[Upper bound]\label{lem:upper}
+There is $C<\infty$ such that $D(s,u)\le C|u-\Psi_A(s)|^2+g_A(s)$ for $(s,u)$ near the free state.
+\end{lemma}
+
+\begin{proof}
+We construct a measure with the first $2k+2$ coefficients $(s,u)$ and use Lemma~\ref{lem:cost}(a).
+
+\emph{Step 1: at the free state.} For $v\in\R^2$, $|v|\le1$, let $f_v=v_1P_{2k+1}+v_2P_{2k+2}+4P_{2k+4}$. By \eqref{eq:Pn}
+\[
+\int\frac{f_v(t)}{x-t}\,d\sigma_0(t)=v_1\zeta^{2k+2}+v_2\zeta^{2k+3}+4\zeta^{2k+5},\qquad x=\zeta+1/\zeta,\quad0<|\zeta|\le1 .
+\]
+This is at least $2$ for $\zeta=1$ and at most $-2$ for $\zeta=-1$. By continuity there is $\eta\in(0,\frac14)$ such that for all $|v|\le1$ it is at least $\frac32$ for $x\in[2,2+\eta]$ and at most $-\frac32$ for $x\in[-2-\eta,-2]$.
+
+\emph{Step 2: cut-off.} Let $\chi_s=\min(1,A/\rho_s)$ on $[-2,2]$. As $s\to s^0$ we have $\chi_s\to1$ outside the zeros of $A$, and $0\le\chi_s\le1$. The matrix $\bigl(\int P_iP_j\chi_s\,d\sigma_0\bigr)_{i,j\le2k+2}$ tends to the identity. So for $s$ near $s^0$ there is exactly one polynomial $\kappa_{s,v}$ of degree at most $2k+2$ such that
+\begin{equation}\label{eq:fsv}
+f_{s,v}:=\chi_s\,(f_v+\kappa_{s,v})\quad\text{satisfies}\quad\int P_jf_{s,v}\,d\sigma_0=\int P_jf_v\,d\sigma_0=\begin{cases}0&(0\le j\le2k)\\v_1&(j=2k+1)\\v_2&(j=2k+2)\end{cases}
+\end{equation}
+and $\kappa_{s,v}\to0$ as $s\to s^0$, uniformly for $|v|\le1$, because the right side of the linear system for $\kappa_{s,v}$ is $\int P_j(1-\chi_s)f_v\,d\sigma_0$. Hence $|f_{s,v}|\le C_1\chi_s$, and by dominated convergence
+\[
+\sup_{\pm x\ge2}\Bigl|\int\frac{f_{s,v}(t)-f_v(t)}{x-t}\,d\sigma_0(t)\Bigr|\le\int\frac{|f_{s,v}(t)-f_v(t)|}{2\mp t}\,d\sigma_0(t)\to0\qquad\text{uniformly in }v .
+\]
+So for $s$ near $s^0$ and $|v|\le1$
+\begin{equation}\label{eq:sign}
+\int\frac{f_{s,v}(t)}{x-t}\,d\sigma_0(t)>0\ \text{ on }[2,2+\eta],\qquad<0\ \text{ on }[-2-\eta,-2] .
+\end{equation}
+
+\emph{Step 3: the trial measure.} Let $0\le\eps\le1/(2C_1)$ and $\sigma=\sigma_s+\eps f_{s,v}\,\sigma_0$. Its density is $w=A/\rho_s+\eps f_{s,v}\ge\chi_s-\frac12\chi_s=\frac12\chi_s>0$ almost everywhere. So $\sigma\ge0$, $\supp\sigma=\supp\sigma_s$, and the Jacobi matrix $J_\sigma$ of $\sigma$ is in $\cJ$. By \eqref{eq:fsv} $\sigma$ has the same moments of order at most $2k$ as $\sigma_s$, so it is a probability measure with the first coefficients $s$, and the integrals of $(P_{2k+1},P_{2k+2})$ with respect to $\sigma$ and $\sigma_s$ differ by $\eps v$. By \eqref{eq:moments} these two integrals are for fixed $s$ Lipschitz functions of the pair that follows $s$, uniformly near the free state. So for $(s,u)$ near the free state there are $|v|=1$ and $\eps\le C|u-\Psi_A(s)|\le1/(2C_1)$ such that $\sigma$ has the first $2k+2$ coefficients $(s,u)$. (If $u=\Psi_A(s)$, then $\eps=0$.)
+
+\emph{Step 4: the entropy.} In \eqref{eq:dual} with $\rho=\rho_s$ we have $h=\rho_sw/A=1+\eps f_{s,v}\rho_s/A$. Since $|f_{s,v}|\rho_s/A\le C_1\min(\rho_s/A,1)\le C_1$, we get $|h-1|\le C_1\eps\le\frac12$. The part $\sigma^\sing=\sigma_s^\sing$ is carried by zeros of $\rho_s$. By \eqref{eq:G} $F^0(\sigma)-V(s)=\int G(h)\,d\nu\le C_1^2\nu_0\eps^2\le C|u-\Psi_A(s)|^2$.
+
+\emph{Step 5: the eigenvalues.} Let $m_\sigma$ and $m_s$ be the $m$-functions of $J_\sigma$ and $J_s$. For $s$ near $s^0$ the support of $\sigma$ is contained in $[-2-\eta,2+\eta]$, so $m_\sigma<0$ on $(2+\eta,\infty)$. For $x\in(2,2+\eta]$ outside the support we have by \eqref{eq:sign}
+\[
+m_\sigma(x)=m_s(x)-\eps\int\frac{f_{s,v}(t)}{x-t}\,d\sigma_0(t)\le m_s(x).
+\]
+So $\{x>2:m_\sigma(x)>0\}\subset\{x>2:m_s(x)>0\}$ up to finitely many points. In the same way $\{x<-2:m_\sigma(x)<0\}\subset\{x<-2:m_s(x)<0\}$. By \eqref{eq:Eig} $\Eig(J_\sigma)\le\Eig(J_s)=g_A(s)$. Now Lemma~\ref{lem:cost}(a) gives the claim.
+\end{proof}
+
+Lemmas~\ref{lem:lower1}, \ref{lem:lower2} and~\ref{lem:upper} give the following estimate.
+
+\begin{proposition}\label{prop:twosided}
+There are $c,C>0$ such that for $(s,u)$ near the free state
+\begin{equation}\label{eq:twosided}
+c\bigl(|u-\Psi_A(s)|^2+g_A(s')\bigr)\le D(s,u)\le C\,|u-\Psi_A(s)|^2+g_A(s).
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:reduction} we may assume $A=A_*$. Let $J^{(n)}$ be $J$ without the first $n$ rows and columns, let $\sigma_{(n)}$ be its spectral measure, and put $u_n=(q_{n+k},p_{n+k+1})$. So $J^{(n)}$ has the first entries $(s_n,u_n)$, and $(s_n)'=s_{n+1}$. If $p_n\to1$ and $q_n\to0$, then there is $n_0$ such that $(s_n,u_n)$ is near the free state for $n\ge n_0$, in the sense of Proposition~\ref{prop:twosided}. By \eqref{eq:cost}, for $n>n_0$,
+\begin{equation}\label{eq:telescope}
+\sum_{j=n_0}^{n-1}D(s_j,u_j)=\sum_{j=n_0}^{n-1}T(s_j,u_j)+V(s_n)-V(s_{n_0}).
+\end{equation}
+
+\emph{Necessity.} Let $\Lambda_A(J)<\infty$. Then $F^0(\sigma)<\infty$, so $\sigma'>0$ almost everywhere on $[-2,2]$. The essential spectrum of $J$ is $[-2,2]$. So $p_n\to1$ and $q_n\to0$ by the theorem of Denisov and Rakhmanov \cite{De}. By \eqref{eq:stepLambda} all $\Lambda_A(J^{(n)})$ are finite, and $\sum_{j=n_0}^{n-1}T(s_j,u_j)=\Lambda_A(J^{(n_0)})-\Lambda_A(J^{(n)})$. Since $J^{(n)}$ has the first coefficients $s_n$ and the sum over its eigenvalues is nonnegative, $\Lambda_A(J^{(n)})\ge F^0(\sigma_{(n)})\ge V(s_n)$. With \eqref{eq:telescope} we get
+\[
+\sum_{j=n_0}^{n-1}D(s_j,u_j)\le\Lambda_A(J^{(n_0)})-V(s_{n_0})\qquad(n>n_0).
+\]
+By the left inequality in \eqref{eq:twosided} both sums in \eqref{eq:rec} are finite.
+
+\emph{Sufficiency.} Let $p_n\to1$, $q_n\to0$, and let both sums in \eqref{eq:rec} be finite. By the right inequality in \eqref{eq:twosided} $\Sigma:=\sum_{j\ge n_0}D(s_j,u_j)<\infty$. For $n>n_0$ let $J_n$ be the Jacobi matrix whose entries are $q_{n_0},p_{n_0+1},\dots,q_{n+k-1},p_{n+k}$, followed by the entries of $J_{s_n}$ after its first $2k$ entries. So $J_n$ without its first $n-n_0$ rows and columns is $J_{s_n}$. Then $J_n\in\cJ$, $\sup_n\norm{J_n}<\infty$, and the entries of $J_n$ converge to those of $J^{(n_0)}$. By \eqref{eq:stepLambda} and \eqref{eq:telescope}
+\[
+\Lambda_A(J_n)=\sum_{j=n_0}^{n-1}T(s_j,u_j)+\Lambda_A(J_{s_n})=\sum_{j=n_0}^{n-1}D(s_j,u_j)+V(s_{n_0})-V(s_n)+\Lambda_A(J_{s_n})\le\Sigma+V(s_{n_0})+C .
+\]
+Here we used $F^0(\sigma_{s_n})=V(s_n)$ and that $J_{s_n}$ has at most $k$ eigenvalues outside $[-2,2]$, all of them in $[-\frac94,\frac94]$. By Lemma~\ref{lem:semi}(b) $\Lambda_A(J^{(n_0)})<\infty$, and by \eqref{eq:stepLambda} $\Lambda_A(J)<\infty$.
+\end{proof}
+
+\begin{remark}[Why the next state]\label{rem:next}
+In the lower bound in \eqref{eq:twosided} one cannot replace $g_A(s')$ by $g_A(s)$. For $A=(x-2)^2$ and every $c>0$ there are $(s,u)$, arbitrarily near to the free state, with $D(s,u)<c\,g_A(s)$. To see this fix a small $d>0$. For small $\tau>0$ let $\rho=r(x-2-d)^2$ and $\sigma_s=\frac A\rho\sigma_0+\tau\delta_{2+d}$, where $r$ is such that the mass is $1$. By Lemma~\ref{lem:dual} this is the measure $\sigma_s$ of Theorem~\ref{thm:min} for its state $s$, and $s$ is near $s^0$ if $d$ and $\tau$ are small. The function $m_s$ has a zero $a<2+d$ with $2+d-a\ge c_1\tau$, so $g_A(s)=F_A(2+d)-F_A(a)\ge c_2\tau$ with $c_1,c_2>0$ that depend on $d$. On the other hand one can remove the point mass. Let $f$ be the polynomial of degree at most $2$ with $\int x^jf\frac A\rho\,d\sigma_0=(2+d)^j$, $j=0,1,2$. For small $\tau$ the measure $\sigma=(1+\tau f)\frac A\rho\,\sigma_0$ is a probability measure on $[-2,2]$ with the first coefficients $s$. Let $u$ be its next pair. Since $\Eig(J_\sigma)=0$, Lemma~\ref{lem:cost}(a) and \eqref{eq:dual} give $D(s,u)\le\int G(1+\tau f)\,d\nu\le C_d\tau^2$. The sum $\sum_ng_A(s_n)$ is nevertheless controlled by the costs, because the step before the state $s_n$ pays for $g_A(s_n)$.
+\end{remark}
+
+%%SEC5
+\section{One sufficient condition}\label{s:one}
+
+Let $\cP_\bullet$ be the closed convex cone of all $\rho\in\cP$ with $\rho\ge0$ on $[-2,2]$. So $\cP_+\subset\cP_\bullet$.
+
+\begin{lemma}\label{lem:bullet}
+For $s$ in a neighbourhood of $s^0$ there is exactly one minimizer $\sigma^\bullet_s$ of $F^0$ among the probability measures on $[-2,2]$ with the first coefficients $s$. It has the form $\sigma^\bullet_s=\frac A{\rho^\bullet_s}\,\sigma_0+\sum_z\tau_z\delta_z$ with $\rho^\bullet_s\in\cP_\bullet$, zeros $z\in[-2,2]$ of $\rho^\bullet_s$ and $\tau_z\ge0$. As $s\to s^0$ we have $\rho^\bullet_s\to A$ and $\sigma^\bullet_s\to\sigma_0$ weakly. The functions $V^\bullet(s)=F^0(\sigma^\bullet_s)$ and $\Pb_A(s)$ are continuous near $s^0$, $V^\bullet(s^0)=0$ and $\Pb_A(s^0)=(0,1)$. If $A(\pm2)\ne0$, then $\sigma^\bullet_s=\sigma_s$ and $\Pb_A(s)=\Psi_A(s)$ for $s$ near $s^0$.
+\end{lemma}
+
+\begin{proof}
+We repeat Section~\ref{s:min} with $\cP_\bullet$ in place of $\cP_+$ and with measures on $[-2,2]$. For such a measure $\sigma$ and $\rho\in\cP_\bullet\setminus\{0\}$ formula \eqref{eq:dual} holds with the same proof, and $\int\rho\,d\sigma^\sing\ge0$ because $\sigma^\sing$ is carried by $[-2,2]$. So Lemma~\ref{lem:dual} holds with zeros $z\in[-2,2]$. In the uniqueness part $\rho$ has at most $2k$ different zeros, and the moments of order less than $2k$ determine the masses. Lemma~\ref{lem:maximizer} and its proof do not change. In the proof of Lemma~\ref{lem:measure} the functional $\ell$ is nonnegative on $\cP_\bullet$. The set of the evaluations $h\mapsto h(x)$, $x\in[-2,2]$, is compact, and all of them have the value $1$ at $h=1$. So $\ell(h)=\sum_j\tau_jh(x_j)$ with $x_j\in[-2,2]$. There is no term at infinity, and no condition on the degree of $\rho^\bullet_s$ is needed. The weak continuity of $s\mapsto\sigma^\bullet_s$ and the continuity of $\Pb_A$ follow as in the proof of Theorem~\ref{thm:min}. If $A(\pm2)\ne0$, then for $s$ near $s^0$ the measure $\sigma_s$ has no mass outside $[-2,2]$, because $\rho_s$ has no zeros there. So it is the minimizer also in the smaller class.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+By Lemma~\ref{lem:reduction} let $A=A_*$. We have $J\in\cJ$. Let $D^\bullet(s,u)=T(s,u)+V^\bullet(s')-V^\bullet(s)$.
+
+\emph{Claim: $D^\bullet(s,u)\le C|u-\Pb_A(s)|^2$ for $(s,u)$ near the free state.} Let $\chi=\min(1,A/\rho^\bullet_s)$ and $f_{s,v}=\chi\,(v_1P_{2k+1}+v_2P_{2k+2}+\kappa_{s,v})$ for $|v|\le1$, where the polynomial $\kappa_{s,v}$ of degree at most $2k+2$ is chosen as in Step~2 of the proof of Lemma~\ref{lem:upper}. This uses only $\rho^\bullet_s\to A$; the term $4P_{2k+4}$ and \eqref{eq:sign} are not needed. As in Steps~3 and~4 there we get a probability measure $\sigma=\sigma^\bullet_s+\eps f_{s,v}\sigma_0$ on $[-2,2]$ with a positive density almost everywhere on $[-2,2]$ and the first $2k+2$ coefficients $(s,u)$ such that $F^0(\sigma)-V^\bullet(s)\le C|u-\Pb_A(s)|^2$. The spectrum of $J_\sigma$ is $[-2,2]$. The matrix $J^{(1)}_\sigma$ is a compression of $J_\sigma$, so its spectral measure $\sigma_1$ is carried by $[-2,2]$ too, and it has the first coefficients $s'$. Hence $\Eig(J_\sigma)=0$ and $F^0(\sigma_1)\ge V^\bullet(s')$. By \eqref{eq:step}
+\[
+D^\bullet(s,u)=F^0(\sigma)-F^0(\sigma_1)+V^\bullet(s')-V^\bullet(s)\le F^0(\sigma)-V^\bullet(s).
+\]
+This proves the claim.
+
+Choose $n_0$ such that the claim applies to all $(s_j,u_j)$, $j\ge n_0$, where $u_j=(q_{j+k},p_{j+k+1})$. Then $\sum_{j=n_0}^{n-1}D^\bullet(s_j,u_j)\le C'$ for all $n>n_0$. (The number $D^\bullet$ may be negative. This is why the proof does not give the converse.) Let $J_n$ be the matrix with the entries $q_{n_0},p_{n_0+1},\dots,q_{n+k-1},p_{n+k}$, followed by the entries of the matrix of $\sigma^\bullet_{s_n}$ after its first $2k$ entries. The latter matrix has the spectrum $[-2,2]$. So by \eqref{eq:stepLambda}
+\[
+\Lambda_A(J_n)=\sum_{j=n_0}^{n-1}T(s_j,u_j)+V^\bullet(s_n)=\sum_{j=n_0}^{n-1}D^\bullet(s_j,u_j)+V^\bullet(s_{n_0})\le C'+V^\bullet(s_{n_0}).
+\]
+As in the proof of Theorem~\ref{thm:main}, Lemma~\ref{lem:semi}(b) gives $\Lambda_A(J)<\infty$.
+\end{proof}
+
+%%SEC6
+\section{How to compute \texorpdfstring{$\Psi_A$}{Psi\_A}, and its linear part}\label{s:compute}
+
+As before $A=A_*$. Let $\nu_j=\int x^j\,d\nu$.
+
+\subsection{Algebraic equations}
+\begin{proposition}\label{prop:algebraic}
+Let $s\in\cU$, $\rho_s(x)=\sum_{i=0}^{2k}\varrho_ix^i$, and let $c_j$ be the moments of $\sigma_s$.
+\begin{enumerate}
+\item[(a)] $\sum_{i=0}^{2k}\varrho_i\,c_{i+j}=\nu_j$ for all $j\ge0$. In particular $c_{2k+1}$, $c_{2k+2}$ and, by \eqref{eq:moments}, $\Psi_A(s)$ can be computed from $s$ and $\rho_s$.
+\item[(b)] Let $\rho=r\prod_{i\le k}(x-\lambda_i)(x-\bar\lambda_i)$ with $r>0$ and different numbers $\lambda_i\in\C_+$. Then $\rho=\rho_s$ if and only if
+\begin{equation}\label{eq:algebraic}
+L_s(\rho)=\nu_0,\qquad L_s\Bigl(\frac{\rho(x)}{\lambda_i-x}\Bigr)=\int\frac{d\nu(x)}{\lambda_i-x}\qquad(1\le i\le k).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+Here $L_s$ is extended to complex polynomials. It is given by the moments $c_0,\dots,c_{2k}$, which depend only on $s$. If $A=\sum_ja_jP_j$ and $\lambda=\zeta+1/\zeta$, $|\zeta|<1$, then the integral on the right is $\sum_ja_j\zeta^{j+1}$ by \eqref{eq:Pn}. So \eqref{eq:algebraic} is a system of $2k+1$ real algebraic equations for the $2k+1$ real unknowns $r$, $\re\lambda_i$, $\im\lambda_i$.
+
+\begin{proof}
+(a) $\rho_s$ vanishes at the point masses of $\sigma_s$, so $\rho_s\sigma_s=\nu$. Integrate $x^j$.
+
+(b) If $\rho=\rho_s$, then $\sigma_s$ has no point masses and $\sigma_s=\frac A\rho\sigma_0$. This gives \eqref{eq:algebraic}. Conversely, let \eqref{eq:algebraic} hold, and let $\ell(h)=L_s(h)-\int\frac h\rho\,d\nu$ for complex polynomials $h$ of degree at most $2k$. Then $\ell$ vanishes at $\rho$, at the polynomials $\rho/(\lambda_i-x)$ and, by conjugation, at $\rho/(\bar\lambda_i-x)$. These $2k+1$ polynomials are linearly independent, because the functions $1$, $(\lambda_i-x)^{-1}$, $(\bar\lambda_i-x)^{-1}$ have different poles. So $\ell=0$. Hence $\frac A\rho\sigma_0$ is a probability measure with the first coefficients $s$, and $\rho=\rho_s$ by Lemma~\ref{lem:dual}.
+\end{proof}
+
+\emph{Example.} Let $A=x^2$ and $s=(0,p)$. Here $\nu_0=1$, $\nu_1=0$, $\nu_2=2$ and $\int\frac{d\nu(x)}{\lambda-x}=\lambda^2\zeta-\lambda$. Let $p$ be close to $1$. For $p>1$ the numbers $\lambda=2i\sinh t$, $\zeta=-ie^{-t}$ and $r=e^{-2t}$ with $e^{-2t}=2-p^2$ satisfy \eqref{eq:algebraic}. By (a) $c_3=0$ and $c_4=p^4+1$, and so
+\[
+\Psi_A(0,p)=(0,1/p)\qquad(p\ge1).
+\]
+For $p\le1$ we have $\rho_s=x^2/p^2$ and $\sigma_s=p^2\sigma_0+(1-p^2)\delta_0$, and this gives $\Psi_A(0,p)=(0,\sqrt{2-p^2})$. So $\Psi_A$ is not smooth at $s^0$. For the sequence $p_1,p_2,\dots$ that one gets by iterating $\Psi_A$ the numbers $\pi_n=p_n^2-1$ satisfy $\pi_{n+1}=-\pi_n$ if $\pi_n\le0$ and $\pi_{n+1}=-\pi_n/(1+\pi_n)$ if $\pi_n\ge0$. This is a wave with alternating signs whose amplitude decays like $1/n$.
+
+\subsection{Proof of Theorem~\ref{thm:linear}}\label{ss:linear}
+Let $A=B^2$, where $B=\prod_i(x-x_i)^{m_i}$ is monic of degree $k$ with zeros in $[-2,2]$, and $b(\zeta)=\zeta^kB(\zeta+1/\zeta)=\sum_{i=0}^{2k}b_i\zeta^i$. So $b_{2k}=1$, $b_i=b_{2k-i}$, and from the formula for $P_n(\zeta+1/\zeta)$ in Section~\ref{ss:notation} we get
+\begin{equation}\label{eq:BP}
+BP_l=\sum_{i=0}^{2k}b_i\,P_{l-k+i}\qquad(l\ge k).
+\end{equation}
+
+\emph{First order perturbation.} For a bounded matrix $J$ whose first $j$ entries are close to those of $J_0$
+\begin{equation}\label{eq:firstorder}
+\int P_j\,d\sigma=\ddj_j+O\bigl(|(\ddj_1,\dots,\ddj_j)|^2\bigr)\qquad(j\ge1).
+\end{equation}
+Indeed $\int P_j\,d\sigma$ is a polynomial in the first $j$ entries, and $-m(z)=\sum_{j\ge0}\zeta^{j+1}\int P_j\,d\sigma$. The first variation of $-m=-\ang{(J-z)^{-1}e_0,e_0}$ at $J_0$ in the direction $\delta J$ is $\ang{\delta J\,\psi,\psi}$ with $\psi=(J_0-z)^{-1}e_0$, $\psi_n=-\zeta^{n+1}$, that is, $\sum_{n\ge0}q_n\zeta^{2n+2}+2\sum_{n\ge1}(p_n-1)\zeta^{2n+1}=\sum_{j\ge1}\ddj_j\,\zeta^{j+1}$.
+
+\emph{Set-up.} Let $s_n\to s^0$, $s_n\ne s^0$, let $\eps_n$ be the norm of the vector $(\ddj_1,\dots,\ddj_{2k})$ that belongs to $s_n$, and suppose that this vector divided by $\eps_n$ converges to $(x_1,\dots,x_{2k})$. Put $\rho_n=\rho_{s_n}$, $\sigma_n=\sigma_{s_n}=w_n\sigma_0+\sigma^\sing_n$, $w_n=A/\rho_n$, $\omega_n=A-\rho_n$ and
+\[
+\vartheta_n(h)=\frac1{\eps_n}\Bigl(\int h\,d\sigma_n-\int h\,d\sigma_0\Bigr).
+\]
+We show that along a subsequence $\vartheta_n(h)\to\vartheta(h)$ for all polynomials $h$, where
+\begin{equation}\label{eq:theta}
+\vartheta(P_j)=x_j\ \ (1\le j\le2k),\qquad\vartheta(Bh)=\int h\,\omega_*\,d\sigma_0\ \text{ for all polynomials }h,
+\end{equation}
+with a polynomial $\omega_*$ of degree at most $k$.
+
+\emph{Step 1: energy.} Let $E_n=\int G(w_n)\,d\nu+\int A\,d\sigma_n^\sing$. By \eqref{eq:dual} with $\rho=A$, $E_n=F^0(\sigma_n)-\Phi_{s_n}(A)$. Let $f_n=\sum_{j=1}^{2k}L_{s_n}(P_j)P_j$. By \eqref{eq:firstorder} $|f_n|\le C\eps_n$ on $[-2,2]$. For large $n$ the measure $(1+f_n)\sigma_0$ is a probability measure with the first coefficients $s_n$. Since $\sigma_n$ is the minimizer, \eqref{eq:dual} and \eqref{eq:G} give
+\begin{equation}\label{eq:En}
+E_n\le F^0((1+f_n)\sigma_0)-\Phi_{s_n}(A)=\int G(1+f_n)\,d\nu\le\int f_n^2\,d\nu\le C\eps_n^2 .
+\end{equation}
+
+\emph{Step 2: $\omega_n=O(\eps_n)$.} Let $I\subset[-2,2]$ be an interval without zeros of $A$. For large $n$ we have $|w_n-1|\le\frac12$ on $I$, and $w_n-1=\omega_n/\rho_n$. By \eqref{eq:G2} and \eqref{eq:En} $\int_I\omega_n^2\,d\sigma_0\le C\int G(w_n)\,d\nu\le C\eps_n^2$. All norms on $\cP$ are equivalent. So along a subsequence $\omega_n/\eps_n\to\omega\in\cP$.
+
+\emph{Step 3: $\vartheta$ exists.} We have $\vartheta_n(1)=0$ and $\vartheta_n(P_j)=L_{s_n}(P_j)/\eps_n\to x_j$ for $1\le j\le2k$, by \eqref{eq:firstorder}. Since $A\sigma_0=\nu=\rho_n\sigma_n$, we have for a polynomial $h$
+\[
+\vartheta_n(Ah)=\frac1{\eps_n}\int(A-\rho_n)h\,d\sigma_n\to\int\omega h\,d\sigma_0,
+\]
+because $\sigma_n\to\sigma_0$ weakly. By division with remainder by $A$ the numbers $\vartheta_n(h)$ converge for every polynomial $h$.
+
+\emph{Step 4: the formula for $\vartheta(Bh)$.} Let
+\[
+g_n=\frac{B(w_n-1)}{\eps_n}\,\one_{\{w_n\le2\}},\qquad\beta_n=(w_n-1)\one_{\{w_n>2\}}\sigma_0+\sigma_n^\sing\ge0 .
+\]
+Then $\vartheta_n(Bh)=\int g_nh\,d\sigma_0+\eps_n^{-1}\int Bh\,d\beta_n$. By \eqref{eq:G2} and \eqref{eq:En}
+\begin{align*}
+\int g_n^2\,d\sigma_0&=\eps_n^{-2}\int_{\{w_n\le2\}}(w_n-1)^2\,d\nu\le\frac{4E_n}{\eps_n^2}\le C,\\
+\int B^2\,d\beta_n&=\int_{\{w_n>2\}}(w_n-1)\,d\nu+\int A\,d\sigma_n^\sing\le4E_n\le C\eps_n^2 .
+\end{align*}
+Moreover $\beta_n(\R)\to0$. To see this, let $Z_\delta$ be the closed $\delta$-neighbourhood of the set of the zeros of $A$. For large $n$ the set $\{w_n>2\}$ and the support of $\sigma_n^\sing$ are contained in $Z_\delta$. So $\limsup\beta_n(\R)\le\limsup\sigma_n(Z_\delta)\le\sigma_0(Z_\delta)$, and this tends to $0$ as $\delta\to0$. By the Cauchy--Schwarz inequality
+\[
+\frac1{\eps_n}\Bigl|\int Bh\,d\beta_n\Bigr|\le C_h\Bigl(\eps_n^{-2}\int B^2\,d\beta_n\Bigr)^{1/2}\beta_n(\R)^{1/2}\to0 .
+\]
+Along a subsequence $g_n\to g$ weakly in $L^2(\sigma_0)$, so $\vartheta(Bh)=\int gh\,d\sigma_0$. Away from the zeros of $A$ we have $g_n=B\omega_n/(\eps_n\rho_n)\to B\omega/A=\omega/B$ locally uniformly. Hence $g=\omega/B\in L^2(\sigma_0)$. If $\omega\not\equiv0$ had at some $x_i$ a zero of an order less than $m_i$, then $|\omega/B|^2\sqrt{4-x^2}\ge c|x-x_i|^{-3/2}$ near $x_i$ in $[-2,2]$ (the worst case is $x_i=\pm2$), and this is not integrable. So $B$ divides $\omega$, and $\omega_*=\omega/B$ is a polynomial of degree at most $k$. This proves \eqref{eq:theta}.
+
+\emph{Step 5: the recursion.} For $l\ge k+1$ we have $\vartheta(BP_l)=\int P_l\,\omega_*\,d\sigma_0=0$ by orthogonality. With \eqref{eq:BP} for $l=k+1$ and $l=k+2$
+\[
+\sum_{i=0}^{2k}b_i\,\vartheta(P_{i+1})=0,\qquad\sum_{i=0}^{2k}b_i\,\vartheta(P_{i+2})=0 .
+\]
+Since $b_{2k}=1$, the numbers $x_{2k+1}:=\vartheta(P_{2k+1})$ and $x_{2k+2}:=\vartheta(P_{2k+2})$ are determined by $x_1,\dots,x_{2k}$. So they do not depend on the subsequence, and $\eps_n^{-1}\int P_{2k+i}\,d\sigma_n\to x_{2k+i}$ for the whole sequence, $i=1,2$. Let $y_n\in\R^2$ be the entries $\ddj_{2k+1},\ddj_{2k+2}$ of $J_{s_n}$. Then $y_n\to0$, because $\Psi_A$ is continuous, and by \eqref{eq:firstorder} $y_n=\eps_n(x_{2k+1},x_{2k+2})+o(\eps_n)+O(\eps_n^2+|y_n|^2)$. Hence $y_n=\eps_n(x_{2k+1},x_{2k+2})+o(\eps_n)$. Every sequence $s_n\to s^0$ has a subsequence as in the set-up. So $\Psi_A$ is differentiable at $s^0$, and its derivative is the continuation of $(x_1,\dots,x_{2k})$ by the recursion $\sum_ib_ix_{i+l}=0$, $l=1,2$. This is the theorem.\qed
+
+\begin{remark}
+If $A(\pm2)\ne0$, there is another proof: for $s$ near $s^0$ the function $(m_s+\zeta)/(m_s+1/\zeta)$, where $m_s$ is the $m$-function of $J_s$, is a quotient of two polynomials in $\zeta$ after the cancellation of common zeros, and its denominator tends to $2b(\zeta)(1-\zeta^2)$. This is the way in which the recursion appears on the circle in Proposition~\ref{prop:circlelinear}.
+\end{remark}
+
+\subsection{The weight \texorpdfstring{$x^2$}{x2}}\label{ss:x2}
+\begin{proposition}\label{prop:x2}
+Let $A=x^2$, $s=(q,p)$, $t=p^2-1$, $R=(q^2+t^2)^{1/2}$ and $(q',p')=\Psi_A(q,p)$. As $R\to0$
+\begin{equation}\label{eq:x2}
+q'=-q\Bigl(1-\frac R2\Bigr)+O(R^3),\qquad p'^2-1=-t\Bigl(1-\frac R2\Bigr)+\frac{t^2-q^2}2+O(R^3).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We have $\nu_0=1$, $\nu_1=0$, $\nu_2=2$, $c_1=q$ and $c_2=p^2+q^2=1+t+q^2$. By Theorem~\ref{thm:min} $\rho_s(x)=r\,(x-\lambda)(x-\bar\lambda)$ with $r>0$, $\lambda=\lambda_1+i\lambda_2$, $\lambda_2\ge0$, and $r\to1$, $\lambda\to0$ as $R\to0$.
+
+\emph{Equations.} Let $\lambda_2>0$. The number $\zeta$ with $\lambda=\zeta+1/\zeta$, $|\zeta|<1$, is $\frac\lambda2-i\sqrt{1-\lambda^2/4}$. So \eqref{eq:algebraic} says $r(\bar\lambda-q)=\lambda^2\zeta-\lambda$ and $r(c_2-2\lambda_1q+|\lambda|^2)=1$. We have $\lambda^2\zeta=-if(\lambda)+\frac12\lambda^3$, where $f(\lambda)=\lambda^2\sqrt{1-\lambda^2/4}$ is a power series with real coefficients, and $\re f(\lambda)=f(\lambda_1)-\lambda_2^2+O(\lambda_2|\lambda|^3)$. The real and the imaginary part of the first equation, and the second equation, give
+\begin{gather}
+r(\lambda_1-q)=-\lambda_1+2\lambda_1\lambda_2+O(|\lambda|^3),\label{eq:e1}\\
+(r-1)\lambda_2=\lambda_1^2\bigl(1+O(\lambda_1^2)\bigr)-\lambda_2^2+O(\lambda_2|\lambda|^2),\label{eq:e2}\\
+\frac1r=1+t+q^2-2\lambda_1q+|\lambda|^2 .\label{eq:e3}
+\end{gather}
+If $\lambda_2=0$, then $\lambda=0$, because $A/\rho_s$ is integrable. So $\sigma_s=\frac1r\sigma_0+(1-\frac1r)\delta_0$, $q=0$, $\frac1r=1+t$ and $t\le0$, and the three equations hold as well.
+
+\emph{First order.} By \eqref{eq:e3} $|r-1|\le C(R+|\lambda|^2)$, by \eqref{eq:e1} $|\lambda_1|\le C(R+|\lambda|^2)$, and by \eqref{eq:e2} $\lambda_2^2\le C\lambda_1^2+|r-1|\lambda_2+C\lambda_2|\lambda|^2$. As $\lambda\to0$, this implies $|\lambda|\le CR$. Hence $r-1=-t+O(R^2)$, $\lambda_1=\frac q2+O(R^2)$ and, by \eqref{eq:e2}, $\lambda_2^2-t\lambda_2-\frac{q^2}4=O(R^3)$, that is, $(\lambda_2-\frac t2)^2=\frac{R^2}4+O(R^3)$. So $\lambda_2=\frac{t\pm R}2+O(R^2)$. For small $R>0$ the sign is $+$. This is clear if $\lambda_2=0$, because then $t=-R$. Let $\lambda_2>0$. By \eqref{eq:e2} $\lambda_2\bigl(\lambda_2+r-1+O(R^2)\bigr)\ge0$, so $\lambda_2\ge t-O(R^2)$. If $\lambda_2=\frac{t-R}2+O(R^2)$, this gives $t+R\le O(R^2)$ and so $\lambda_2=-R+\frac{t+R}2+O(R^2)<0$, a contradiction. With \eqref{eq:e2} we get
+\begin{equation}\label{eq:e4}
+\lambda_2=\frac{t+R}2+O(R^2),\qquad|\lambda|^2=\lambda_1^2+\lambda_2^2=\frac{q^2}2+t\lambda_2+O(R^3)=\frac{R(R+t)}2+O(R^3).
+\end{equation}
+
+\emph{Second order.} By \eqref{eq:e3} $\frac1r=1+t+\frac12R(R+t)+O(R^3)$. By \eqref{eq:e1} $\lambda_1(1+r-2\lambda_2)=rq+O(R^3)$, where $1+r-2\lambda_2=2-2t-R+O(R^2)$ and $r=1-t+O(R^2)$; so $\lambda_1=\frac q2(1+\frac R2)+O(R^3)$.
+
+\emph{Moments.} Proposition~\ref{prop:algebraic}(a) with $j=1,2$ gives
+\begin{gather*}
+c_3=2\lambda_1c_2-|\lambda|^2c_1=q\Bigl(1+t+\frac R2\Bigr)+O(R^3),\\
+c_4=\frac2r+2\lambda_1c_3-|\lambda|^2c_2=2+2t+q^2+\frac{R(R+t)}2+O(R^3).
+\end{gather*}
+On the other hand $c_3=q^3+2qp^2+p^2q'$ and $c_4=(q^2+p^2)^2+p^2(q+q')^2+p^2p'^2$. The first formula gives $(1+t)q'=q(-1-t+\frac R2)+O(R^3)$, hence $q'=-q(1-\frac R2)+O(R^3)$ and $q+q'=O(R^2)$. The second one gives
+\[
+(1+t)p'^2=c_4-(1+t+q^2)^2+O(R^4)=1-\frac{R^2}2+\frac{tR}2+O(R^3).
+\]
+Multiply by $(1+t)^{-1}=1-t+t^2+O(R^3)$ and use $R^2=q^2+t^2$. This is the second formula in \eqref{eq:x2}.
+\end{proof}
+
+The factor $1-\frac R2$ is not smooth at $R=0$. It damps the wave $q_{n+1}=-q_n$, $t_{n+1}=-t_n$, and this produces the $\ell^4$ condition. The mechanism is the following.
+
+\begin{lemma}\label{lem:damping}
+Let $a_n,\beta_n\ge0$, $a_n\to0$, $\sum\beta_n^2<\infty$, and let $a_{n+1}\le a_n-c_0a_n^2+\beta_n$ for all $n$ with some $c_0>0$. Then $\sum a_n^4<\infty$.
+\end{lemma}
+
+\begin{proof}
+We may assume $a_n\le\min(1,1/c_0)$ and $\beta_n\le1$. Then $(a_n-c_0a_n^2)^3\le a_n^3-c_0a_n^4$, and
+\[
+a_{n+1}^3\le a_n^3-c_0a_n^4+3a_n^2\beta_n+3a_n\beta_n^2+\beta_n^3\le a_n^3-\tfrac12c_0a_n^4+C\beta_n^2 .
+\]
+Add these inequalities.
+\end{proof}
+
+\begin{corollary}[Laptev, Naboko and Safronov {\cite[Theorem~1.2]{LNS}}]\label{cor:LNS}
+For $A=x^2$ and $J\in\cJ$ we have $\Lambda_A(J)<\infty$ if and only if $\ddj\in\ell^4$, $q_n+q_{n+1}\in\ell^2$ and $p_n+p_{n+1}-2\in\ell^2$.
+\end{corollary}
+
+\begin{proof}
+Let $t_n=p_{n+1}^2-1$, $R_n=(q_n^2+t_n^2)^{1/2}$, and let $p_n\to1$, $q_n\to0$. By \eqref{eq:x2} the condition \eqref{eq:rec} says that
+\[
+q_{n+1}=-q_n\Bigl(1-\frac{R_n}2\Bigr)+O(R_n^3)+\beta_n,\qquad t_{n+1}=-t_n\Bigl(1-\frac{R_n}2\Bigr)+\frac{t_n^2-q_n^2}2+O(R_n^3)+\beta'_n,\qquad\beta,\beta'\in\ell^2 .
+\]
+If $\ddj\in\ell^4$, then all nonlinear terms are in $\ell^2$, and this is equivalent to $q_n+q_{n+1}\in\ell^2$ and $p_n+p_{n+1}-2\in\ell^2$. It remains to show that it implies $\ddj\in\ell^4$. Let $\gamma_n=|\beta_n|+|\beta'_n|$, $Q_n=t_n(t_n^2-q_n^2)$ and $U_n=R_n^2-\frac12Q_n$. Then $R_{n+1}^2=R_n^2-R_n^3-Q_n+O(R_n^4+R_n\gamma_n+\gamma_n^2)$ and $Q_{n+1}=-Q_n+O(R_n^4+R_n^2\gamma_n+\gamma_n^3)$. Hence
+\[
+U_{n+1}\le U_n-R_n^3+C(R_n^4+R_n\gamma_n+\gamma_n^2).
+\]
+For large $n$ we have $U_n\ge0$, and $a_n=U_n^{1/2}$ satisfies $a_n=R_n(1+O(R_n))$. So $a_{n+1}^2\le a_n^2-\frac34a_n^3+C(a_n\gamma_n+\gamma_n^2)\le(a_n-\frac14a_n^2+K\gamma_n)^2$ for large $n$ and a suitable $K$. By Lemma~\ref{lem:damping} $\sum R_n^4<\infty$.
+\end{proof}
+
+%%SEC7
+\section{The unit circle}\label{s:circle}
+
+In this section we prove Theorem~\ref{thm:circle}. Let $W\ge0$, $W\not\equiv0$, be a trigonometric polynomial of degree at most $L$, and $W_0=\int W\,dm>0$. Let $f$ be the Schur function of the measure; so $\frac{1+zf}{1-zf}=\int\frac{e^{i\theta}+z}{e^{i\theta}-z}\,d\mu$. By Geronimus' theorem its Schur parameters are the Verblunsky coefficients $\alpha_n$, and $w=(1-|f|^2)/|1-zf|^2$ almost everywhere on the circle \cite{Si1}. For a Schur function $g$, that is, an analytic function $g$ on $\D$ with $|g|\le1$, let
+\[
+\cE(g)=-\int W\log(1-|g|^2)\,dm\in[0,\infty].
+\]
+Since $\re(1-zf)>0$ in $\D$, the function $\log|1-zf|$ is square integrable on the circle. So
+\begin{equation}\label{eq:reduceE}
+\int W\log w\,dm>-\infty\iff\cE(f)<\infty .
+\end{equation}
+
+\subsection{One step of the Schur algorithm}
+Let $f_0=f$ and $f_n=(\alpha_n+zf_{n+1})/(1+\bar\alpha_nzf_{n+1})$. On the circle $1-|f_n|^2=(1-|\alpha_n|^2)(1-|f_{n+1}|^2)/|1+\bar\alpha_nzf_{n+1}|^2$. Hence
+\begin{equation}\label{eq:stepC}
+\cE(f_n)=T_W(\alpha_n,\dots,\alpha_{n+L})+\cE(f_{n+1}),\quad T_W=-W_0\log(1-|\alpha_n|^2)+2\re\int W\log(1+\bar\alpha_nzf_{n+1})\,dm .
+\end{equation}
+The bounded analytic function $\log(1+\bar\alpha_nzf_{n+1})=\sum_{j\ge1}l_jz^j$ enters only with $l_1,\dots,l_L$, and $l_j$ depends only on $\alpha_n$ and on the first $j$ Taylor coefficients of $f_{n+1}$. So $T_W$ is a finite number that depends only on the parameters shown.
+
+\subsection{The minimizers}
+For a polynomial $B$ of degree at most $L-1$ let $A_B$ be as in \eqref{eq:AB}; it exists by the theorem of Fej\'er and Riesz. Put $f_B=B/A_B$.
+
+\begin{lemma}\label{lem:minC}
+$f_B$ is a Schur function, $\cE(f_B)<\infty$, and for every Schur function $g$ with $g-f_B=O(z^L)$ at $z=0$
+\begin{equation}\label{eq:minC}
+\cE(g)\ge\cE(f_B)+\int W|g-f_B|^2\,dm .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A zero of $A_B$ on $|z|=1$ is a zero of $B$ of at least the same order, because $|B|\le|A_B|$ there. So $f_B$ is analytic in a neighbourhood of the closed disc, and $|f_B|\le1$ by the maximum principle. On the circle $1-|f_B|^2=W/|A_B|^2$, so $\cE(f_B)<\infty$. Let $\phi(\xi)=-\log(1-|\xi|^2)=|\xi|^2+\sum_{j\ge2}\frac1j|\xi|^{2j}$. The last sum is a convex function of $\xi$. Hence for $|\xi_0|<1$, $|\xi|\le1$
+\[
+\phi(\xi)\ge\phi(\xi_0)+\frac{2\re\bar\xi_0(\xi-\xi_0)}{1-|\xi_0|^2}+|\xi-\xi_0|^2 .
+\]
+Put $\xi_0=f_B$, $\xi=g$, multiply by $W$ and integrate. Since $W/(1-|f_B|^2)=|A_B|^2$, the integral of the linear term is $2\re\int\bar B\,A_B(g-f_B)\,dm$. This is $0$, because the bounded analytic function $A_B(g-f_B)$ vanishes at $0$ to the order $L$ and $\deg B\le L-1$.
+\end{proof}
+
+\begin{lemma}\label{lem:homeo}
+The map $\Gamma_W:B\mapsto(\text{first $L$ Schur parameters of }f_B)$ is a homeomorphism of $\C^L$ onto $\D^L$.
+\end{lemma}
+
+\begin{proof}
+\emph{Values.} $|f_B|<1$ almost everywhere on the circle. So $f_B$ is not a finite Blaschke product, and its Schur parameters are in $\D$.
+
+\emph{Continuity.} Let $B_n\to B$. The polynomials $A_{B_n}$ are bounded. A limit point $\tilde A$ satisfies $|\tilde A|^2=W+|B|^2$ on the circle, so $\tilde A\not\equiv0$. By Hurwitz' theorem it has no zeros in $\D$, so $\tilde A(0)>0$ and $\tilde A=A_B$. Hence $A_{B_n}\to A_B$, and the Taylor coefficients of $f_{B_n}$ at $0$ converge to those of $f_B$.
+
+\emph{Injectivity.} If $\Gamma_W(B)=\Gamma_W(\tilde B)$, then $f_B-f_{\tilde B}=O(z^L)$. By \eqref{eq:minC} in both directions $\int W|f_B-f_{\tilde B}|^2dm=0$, so $f_B=f_{\tilde B}$. Then $|A_B|^2=W/(1-|f_B|^2)=|A_{\tilde B}|^2$, so $A_B=A_{\tilde B}$ and $B=\tilde B$.
+
+\emph{Properness.} Let $\Gamma_W(B_n)$ stay in a compact subset of $\D^L$. Let $g_n$ be the Schur function with the parameters $\Gamma_W(B_n),0,0,\dots$. By the Schur algorithm $|g_n|\le1-c$ with $c>0$ independent of $n$. So $\cE(g_n)\le C$ and by \eqref{eq:minC} $\cE(f_{B_n})\le C$. Now let $A$ be a polynomial of degree at most $L$ with $\norm A=\max_{|z|=1}|A|>0$. Its coefficients are at most $2^L\exp\int\log|A|\,dm$ (Mahler), so $\int\log\frac{|A|}{\norm A}\,dm\ge-\log((L+1)2^L)$, and
+\[
+\int W\log|A|^2\,dm\ge W_0\log\norm A^2-2\max W\cdot\log\bigl((L+1)2^L\bigr).
+\]
+Since $\cE(f_{B_n})=\int W\log|A_{B_n}|^2dm-\int W\log W\,dm$, the norms $\norm{A_{B_n}}$ are bounded, and $|B_n|\le|A_{B_n}|$ on the circle.
+
+\emph{End.} $\Gamma_W$ is continuous, injective and proper from $\C^L$ to $\D^L$. By invariance of domain it is an open map. Its image is open, and by properness closed in $\D^L$. So it is $\D^L$, and the inverse map is continuous.
+\end{proof}
+
+For $a\in\D^L$ let $f_a=f_B$ with $\Gamma_W(B)=a$, and $V_W(a)=\cE(f_a)$. By \eqref{eq:minC} $V_W(a)$ is the minimum of $\cE$ over all Schur functions with the first parameters $a$. The parameter $\Psi_W(a)\in\D$ of $f_a$ with the index $L$ is a continuous function of $a$, and $\Psi_W(0)=0$. For $a=(a_1,\dots,a_L)$ and $\alpha\in\D$ let $a'=(a_2,\dots,a_L,\alpha)$ and
+\[
+D_W(a,\alpha)=T_W(a,\alpha)+V_W(a')-V_W(a).
+\]
+
+\begin{lemma}\label{lem:costC}
+\textup{(a)} If the first $L+1$ parameters of the Schur function $g$ are $(a,\alpha)$, then $D_W(a,\alpha)\le\cE(g)-V_W(a)$, with equality if the first Schur iterate of $g$ is $f_{a'}$.
+
+\textup{(b)} For every compact $K\subset\D^L$ there are $c,C,\delta>0$ such that for $a\in K$ and $\alpha\in\D$
+\[
+c|\alpha-\Psi_W(a)|^2\le D_W(a,\alpha),\qquad\text{and}\quad D_W(a,\alpha)\le C|\alpha-\Psi_W(a)|^2\ \text{ if }|\alpha-\Psi_W(a)|\le\delta .
+\]
+\end{lemma}
+
+\begin{proof}
+(a) By \eqref{eq:stepC} $\cE(g)=T_W(a,\alpha)+\cE(g_1)$, where the first $L$ parameters of $g_1$ are $a'$. So $\cE(g_1)\ge V_W(a')$.
+
+(b) Let $N$ be the polynomial of degree at most $L$ without zeros in $\D$ with $|N|^2=W$ on the circle and $N(0)>0$. If two Schur functions have the same first $L$ parameters $a$ and the next parameters $\alpha$ and $\tilde\alpha$, then their difference is $\kappa(a)(\alpha-\tilde\alpha)z^L+O(z^{L+1})$ with $\kappa(a)=\prod_j(1-|a_j|^2)$.
+
+\emph{Lower bound.} Let $g$ be the Schur function whose first parameter is $a_1$ and whose first iterate is $f_{a'}$. By (a) and \eqref{eq:minC}
+\[
+D_W(a,\alpha)=\cE(g)-V_W(a)\ge\int|N(g-f_a)|^2\,dm\ge N(0)^2\kappa(a)^2|\alpha-\Psi_W(a)|^2,
+\]
+because the last expression is the square of the modulus of the coefficient of $z^L$ in $N(g-f_a)$.
+
+\emph{Upper bound.} Write $f_a=B/A$ with $A=A_B$. Each zero of $A$ on the circle is a zero of $N$ of at least the same order, because $|N|\le|A|$ there. So $N/A$ is analytic near the closed disc, and $|N/A|^2=1-|f_a|^2$ on the circle. Let $g=f_a+\tau z^LN^2/A^2$, where $\tau N(0)^2/A(0)^2=\kappa(a)(\alpha-\Psi_W(a))$. For $a\in K$ the number $A(0)$ is bounded, so $|\tau|\le C|\alpha-\Psi_W(a)|$. Let $\delta$ be so small that $|\tau|\le\frac14$. On the circle $|g-f_a|=|\tau|(1-|f_a|^2)\le\frac12(1-|f_a|)$. So $|g|\le1$, and $g$ is a Schur function with the first parameters $(a,\alpha)$. On the segment $\xi_t=f_a+t(g-f_a)$, $0\le t\le1$, we have $1-|\xi_t|^2\ge\frac12(1-|f_a|)\ge\frac14(1-|f_a|^2)$. The second derivative of $\phi(\xi)=-\log(1-|\xi|^2)$ at $\xi_t$ in the direction $\xi$ is at most $4|\xi|^2/(1-|\xi_t|^2)^2$. Hence, almost everywhere on the circle,
+\[
+\phi(g)-\phi(f_a)-\frac{2\re\bar f_a(g-f_a)}{1-|f_a|^2}\le\frac{32\,|g-f_a|^2}{(1-|f_a|^2)^2}=32|\tau|^2 .
+\]
+Multiply by $W$ and integrate. The linear term gives $0$ as in the proof of Lemma~\ref{lem:minC}. By (a) $D_W(a,\alpha)\le\cE(g)-V_W(a)\le32W_0|\tau|^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:circle}]
+The first statement is Lemma~\ref{lem:homeo}. Let $a_n=(\alpha_n,\dots,\alpha_{n+L-1})$. Then $(a_n)'=a_{n+1}$ for $\alpha=\alpha_{n+L}$, and
+\begin{equation}\label{eq:telC}
+\sum_{j=n_0}^{n-1}D_W(a_j,\alpha_{j+L})=\sum_{j=n_0}^{n-1}T_W(\alpha_j,\dots,\alpha_{j+L})+V_W(a_n)-V_W(a_{n_0}).
+\end{equation}
+
+\emph{Necessity.} Let $\int W\log w\,dm>-\infty$. Then $w>0$ almost everywhere, and $\alpha_n\to0$ by Rakhmanov's theorem \cite{Ra}. So all $a_n$ are in one compact set $K\subset\D^L$. By \eqref{eq:reduceE} and \eqref{eq:stepC} all $\cE(f_n)$ are finite, and $\cE(f_n)\ge V_W(a_n)$. So the left side of \eqref{eq:telC} with $n_0=0$ is $\cE(f_0)-\cE(f_n)+V_W(a_n)-V_W(a_0)\le\cE(f_0)$. Now use the lower bound in Lemma~\ref{lem:costC}.
+
+\emph{Sufficiency.} Let $\alpha_n\to0$, and let the sum in \eqref{eq:circle} be finite. Again all $a_n$ are in a compact set $K$. Choose $n_0$ with $|\alpha_{n+L}-\Psi_W(a_n)|\le\delta$ for $n\ge n_0$. By Lemma~\ref{lem:costC} $\Sigma:=\sum_{n\ge n_0}D_W(a_n,\alpha_{n+L})<\infty$. For $n>n_0$ let $g^{(n)}$ be the Schur function with the parameters $\alpha_{n_0},\dots,\alpha_{n-1}$ followed by those of $f_{a_n}$. By \eqref{eq:stepC} and \eqref{eq:telC}
+\[
+\cE(g^{(n)})=\sum_{j=n_0}^{n-1}T_W(\alpha_j,\dots,\alpha_{j+L})+V_W(a_n)=\sum_{j=n_0}^{n-1}D_W(a_j,\alpha_{j+L})+V_W(a_{n_0})\le\Sigma+V_W(a_{n_0}).
+\]
+The Taylor coefficients of $g^{(n)}$ converge to those of $f_{n_0}$, and $|g^{(n)}|\le1$. So $g^{(n)}\to f_{n_0}$ weakly in $L^2(dm)$. The functional $\cE$ is convex on $\{g\in L^2(dm):|g|\le1\}$, and by Fatou's lemma it is lower semicontinuous in the norm. Hence it is weakly lower semicontinuous, and $\cE(f_{n_0})<\infty$. By \eqref{eq:stepC} $\cE(f)<\infty$, and \eqref{eq:reduceE} gives the claim.
+\end{proof}
+
+The proof shows a little more: if $\sup_n|\alpha_n|<1$, then the integral is finite if and only if the sum in \eqref{eq:circle} is finite. No smallness is needed.
+
+\subsection{The linear part}
+\begin{proposition}\label{prop:circlelinear}
+Let $W=c_0\prod_k(1-\cos(\theta-\theta_k))^{m_k}$ with $c_0>0$, $L=\sum_km_k$ and $\prod_k(z-e^{-i\theta_k})^{m_k}=\sum_{i=0}^Ld_iz^i$. For $a=(a_0,\dots,a_{L-1})\in\D^L$ let $a_L=\Psi_W(a)$. Then $\sum_{i=0}^Ld_ia_i=o(|a|)$ as $a\to0$.
+\end{proposition}
+
+So the linear part of $\alpha_{n+L}-\Psi_W(\alpha_n,\dots,\alpha_{n+L-1})$ is $\bigl(\prod_k(S-e^{-i\theta_k})^{m_k}\alpha\bigr)_n$.
+
+\begin{proof}
+Let $a\to0$. By Lemma~\ref{lem:homeo} the polynomial $B$ with $\Gamma_W(B)=a$ tends to $0$, and $A_B=\sum_iA_{B,i}z^i$ tends to $A_0=\sum_iA_{0,i}z^i$, where $|A_0|^2=W$ and so $A_0(z)=A_0(0)\prod_k(1-e^{-i\theta_k}z)^{m_k}$. Hence $A_{0,i}=A_0(0)\,d_{L-i}$. Let $\varphi_n$ be the Taylor coefficients of $f_B$. Then $\varphi_n=a_n+O(|(a_0,\dots,a_n)|^2)$. Since $A_Bf_B=B$ has a degree of at most $L-1$, the coefficient of $z^L$ gives $\sum_{i=0}^LA_{B,i}\,\varphi_{L-i}=0$. As $A_{B,0}\to A_0(0)>0$, it follows first that $\varphi_L=O(|a|)$ and $a_L=O(|a|)$, and then that $\sum_iA_{0,i}\,a_{L-i}=o(|a|)$.
+\end{proof}
+
+\subsection{An example and a remark}\label{ss:circleexample}
+Let $W=1-\cos\theta$ and $L=1$. Then $B$ is a constant, and $A_B=x+yz$ with $x>0$, $2xy=-1$, $x^2+y^2=1+|B|^2$ and $x\ge|y|$. The first parameter of $f_B$ is $a=B/x$, and the next one is
+\[
+\frac{-By/x^2}{1-|a|^2}=\frac a{2x^2(1-|a|^2)} .
+\]
+From $x^2+\frac1{4x^2}=1+|a|^2x^2$ and $x^2\ge\frac12$ we get $x^2=\frac1{2(1-|a|)}$. So
+\[
+\Psi_W(a)=\frac a{1+|a|} .
+\]
+Theorem~\ref{thm:circle} says that $\int(1-\cos\theta)\log w\,dm>-\infty$ if and only if $\alpha_n\to0$ and $\beta_n:=\alpha_{n+1}-\frac{\alpha_n}{1+|\alpha_n|}$ is in $\ell^2$. In this case $|\alpha_{n+1}|\le|\alpha_n|-\frac12|\alpha_n|^2+|\beta_n|$, and Lemma~\ref{lem:damping} gives $\alpha\in\ell^4$. For $\alpha\in\ell^4$ the condition $\beta\in\ell^2$ is equivalent to $(S-1)\alpha\in\ell^2$. This is Simon's theorem \cite[Section~2.8]{Si1}.
+
+\begin{remark}\label{rem:geronimus}
+Let $J$ have the spectrum $[-2,2]$, and let $\alpha$ be the (real) Verblunsky coefficients of the symmetric measure on the circle whose image under $e^{i\theta}\mapsto2\cos\theta$ is $\sigma$. Then $\Lambda_A(J)<\infty$ if and only if $\int W\log w\,dm>-\infty$ with $W(\theta)=A(2\cos\theta)\sin^2\theta$. So for these matrices Theorem~\ref{thm:circle} gives an exact condition for every $A$ in terms of $\alpha$, without a second sum, also if $A(2)A(-2)=0$. The coefficients of $J$ and $\alpha$ are related by the Geronimus relations \cite[Theorem~13.1.7]{Si2}.
+\end{remark}
+
+%%SEC8
+\section{Weights with an \texorpdfstring{$\ell^r$}{l-r} condition}\label{s:class}
+
+From now on $A\ge0$ is an arbitrary polynomial, $A\not\equiv0$, and $b$ is the polynomial in \eqref{eq:r2}. If $2\cos\theta\in(-2,2)$ is a zero of $A$ of multiplicity $\mu$, then $b$ has zeros of order $\mu/2$ at $e^{\pm i\theta}$. If $\pm2$ is a zero of $A$ of multiplicity $\mu$, then $b$ has a zero of order $\mu$ at $\pm1$. In \cite{I,II,III} $b$ may have further zeros off the unit circle. This does not change the condition \eqref{eq:r2}: if a polynomial $b_1$ has no zeros on $|z|=1$, then by Wiener's lemma $b_1(S)$ is invertible on $\ell^\infty(\Z)$ and on $\ell^2(\Z)$.
+
+\subsection{Two-sided matrices, and facts from \texorpdfstring{\cite{I,II,III}}{[I,II,III]}}\label{ss:twosided}
+For a bounded real sequence $x$ on $\Z$ with $x_{2n}>-2$ let $J_x$ be the two-sided Jacobi matrix with $p_n=1+\frac12x_{2n}$ and $q_n=x_{2n+1}$. Let $x$ be finitely supported, $|z|=1$, $z\ne\pm1$. The solution of $J_xu=(z+1/z)u$ with $u_n=z^n$ for large $n$ has the form $u_n=\fra_x(z)z^n+\frb_x(z)z^{-n}$ to the left of the support of $x$, and $|\fra_x|^2-|\frb_x|^2=1$. Let
+\begin{equation}\label{eq:HA}
+H_A(x)=\frac12\int W_A(\varphi)\log|\fra_x(e^{i\varphi})|^2\,dm+\sum_iF_A(E_i)\ge0,\qquad W_A(\varphi)=4\sin^2\!\varphi\,A(2\cos\varphi),
+\end{equation}
+where $E_i$ are the eigenvalues of $J_x$ outside $[-2,2]$. We use the following facts. The proofs are in the papers quoted. For the whole of this section $C$, $c$ depend only on $A$ and on what is named.
+
+\smallskip
+(F1) \cite[Lemmas~2.3 and~2.5]{III} $H_A$ is a sum of local terms. It does not change if $x$ is replaced by $S^2x$, and $H_A(x+y)=H_A(x)+H_A(y)$ if the distance between the supports of $x$ and $y$ is greater than some number $C$. Let $p_n\to1$, $q_n\to0$, let $|\ddj_j|\le1$ for $j\ge2n_0$, and let $x^{(n)}=\ddj\,\one_{[2n_0,2n)}$. Let $J(n)$ be the matrix that has the coefficients $p_l,q_l$ of $J$ for $l<n$ and $1,0$ for $l\ge n$. Then $\Lambda_A(J(n))-H_A(x^{(n)})$ is bounded, uniformly in $n$. If $\Lambda_A(J)<\infty$, then $\sup_nH_A(x^{(n)})<\infty$. Conversely, if $H_A(x^{(n)})$ is bounded for some sequence of numbers $n\to\infty$, then $\Lambda_A(J)<\infty$; this follows from Lemma~\ref{lem:semi}(b), whose proof holds for all $A$.
+
+(F2) \cite[Section~2.3]{III} There are forms $H_s$ of degree $s\ge2$,
+\begin{equation}\label{eq:forms}
+H_s(x)=\sum_{n\in\Z}\sum_l\bigl(c_l+(-1)^nc_l'\bigr)\prod_{i=1}^sx_{n+l_i},
+\end{equation}
+with finite sums over $l\in\Z^s$, such that $|H_A(x)-\sum_{s=2}^{J}H_s(x)|\le C_J\norm x_{J+1}^{J+1}$ for $\norm x_\infty\le1$ and $J\ge1$. Moreover $H_2(x)=\frac12\int A(2\cos\varphi)|\hat x(\varphi)|^2dm$, $\hat x(\varphi)=\sum_nx_ne^{i\varphi n}$. In particular $H_A$ is defined and continuous on $\{x\in\ell^2(\Z):\norm x_\infty\le1\}$, and $0\le H_A(x)\le C\norm x_2^2$ there.
+
+(F3) \cite[Lemma~5.2 and its proof]{II} There is $\delta_1>0$ such that for real $x,\rho\in\ell^2(\Z)$ with $\norm x_\infty,\norm\rho_\infty\le\delta_1$
+\begin{equation}\label{eq:grad}
+\norm{\nabla H_A(x)}_2^2\le C\,H_A(x),\qquad H_A(x+\rho)\le2H_A(x)+C\norm\rho_2^2 .
+\end{equation}
+
+(F4) \cite[Lemma~2.6]{III} For a finitely supported real sequence $\alpha$ on $\Z$ with $|\alpha_n|<1$ let $\Gamma(\alpha)=x$ be given by the Geronimus relations
+\begin{equation}\label{eq:ger}
+\Bigl(1+\frac{x_{2n}}2\Bigr)^2=(1-\alpha_{2n-3})(1-\alpha_{2n-2}^2)(1+\alpha_{2n-1}),\quad x_{2n+1}=(1-\alpha_{2n-1})\alpha_{2n}-(1+\alpha_{2n-1})\alpha_{2n-2}.
+\end{equation}
+Then $H_A(\Gamma(\alpha))=-\frac12\int W_A\log(1-|f|^2)\,dm$, where $f$ is the Schur function whose parameters are the numbers $\alpha_n$, beginning at any place to the left of the support of $\alpha$. We also write $\frac12H_{W_A}(\alpha)$ for this number.
+
+(F5) \cite[Lemma~4.6 and Proposition~5.2 with $N=1$]{III} For $q\in C_c^\infty(\R;\C)$ and $\xi\in\R$ let $(\mathsf b,\mathsf a)$ be the solution of the Zakharov--Shabat system $\mathsf b'=-qe^{i\xi X}\mathsf a$, $\mathsf a'=-\bar qe^{-i\xi X}\mathsf b$ with $(\mathsf b,\mathsf a)=(0,1)$ for large $X$, and let $a(\xi;q)$ be the value of $\mathsf a$ near $-\infty$. Then $|a(\xi;q)|\ge1$, and for every integer $m\ge1$ there is $c_m>0$ with
+\begin{equation}\label{eq:coercive}
+\int_\R\xi^{2m}\log|a(\xi;q)|^2\,d\xi\ge c_m\bigl(\norm{q^{(m)}}_2^2+\norm q_{2m+2}^{2m+2}\bigr).
+\end{equation}
+Moreover $|a(\xi;\kappa q)|=|a(\xi;q)|$ for $|\kappa|=1$, and $|a(-\xi;\bar q)|=|a(\xi;q)|$.
+
+\smallskip
+We also use the theorems on single weights that are quoted below at the places where they occur: \cite[Theorem~1(b), Theorem~2, Proposition~7.2]{I} and \cite[Theorems~1.2 and~1.5(b), Proposition~11.2]{III}.
+
+\subsection{From finite sequences to matrices}
+\begin{lemma}\label{lem:blocks}
+Let $r>0$ and $N(x)=\norm{b(S)x}_2^2+\norm x_r^r$. Let $x^{[i]}\ne0$, $i\ge1$, be finitely supported real sequences with $\norm{x^{[i]}}_\infty\to0$.
+\begin{enumerate}
+\item[(a)] If $N(x^{[i]})\to0$ and $H_A(x^{[i]})/N(x^{[i]})\to\infty$, then there is $J\in\cJ$ with \eqref{eq:r2} and $\ddj\in\ell^r$, but $\Lambda_A(J)=\infty$.
+\item[(b)] If $H_A(x^{[i]})\to0$ and $H_A(x^{[i]})/\norm{x^{[i]}}_r^r\to0$, then there is $J\in\cJ$ with $\Lambda_A(J)<\infty$, but $\ddj\notin\ell^r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) We pass to a subsequence with $N(x^{[i]})\le2^{-i}$, $H_A(x^{[i]})\ge2^iN(x^{[i]})$ and $\norm{x^{[i]}}_\infty\le1$. Let $\ddj$ consist of $r_i=\lceil2^{-i}/N(x^{[i]})\rceil$ translates of $x^{[i]}$ by even numbers, $i=1,2,\dots$, separated by long intervals of zeros. Then $\norm{b(S)\ddj}_2^2+\norm{\ddj}_r^r=\sum_ir_iN(x^{[i]})\le\sum_i2^{1-i}<\infty$. The value of $H_A$ at the truncation of $\ddj$ after the $i$-th group is $\sum_{l\le i}r_lH_A(x^{[l]})\ge i$. By (F1) $\Lambda_A(J)=\infty$.
+
+(b) Now let $H_A(x^{[i]})\le2^{-i}$ and $\norm{x^{[i]}}_r^r\ge2^iH_A(x^{[i]})$. Let $r_i$ be the smallest positive integer with $r_i\norm{x^{[i]}}_r^r\ge1$. Then $\norm{\ddj}_r^r=\infty$ and $r_iH_A(x^{[i]})\le H_A(x^{[i]})+2^{-i}\le2^{1-i}$. So $H_A$ is bounded at the truncations after the groups, and $\Lambda_A(J)<\infty$ by (F1).
+\end{proof}
+
+\subsection{Slowly varying waves at an interior energy}\label{ss:waves}
+Let $0<\theta<\pi$, $f\in C_c^\infty(\R;\R)$, $\zeta\in C_c^\infty(\R;\C)$, and for small $t>0$
+\begin{equation}\label{eq:wave}
+x^t_j=t\bigl[f(tj)+\zeta(tj)e^{-i\theta j}+\overline{\zeta(tj)}\,e^{i\theta j}\bigr],\qquad j\in\Z .
+\end{equation}
+Put $c_\theta=\frac12\cot\frac\theta2>0$, $F(X)=\int_{-\infty}^Xf(2Y)\,dY$ and $q_*(X)=\zeta(2X)\,e^{2ic_\theta F(X)}/\sin\theta$.
+
+\begin{lemma}\label{lem:waves}
+\textup{(a)} $|\fra_{x^t}(e^{-i(\theta+t\xi)})|\to|a(2\xi;q_*)|$ as $t\to0$, uniformly for $\xi$ in compact sets.
+
+\textup{(b)} Let $2\cos\theta$ be a zero of $A$ of multiplicity $2m\ge2$. There is $c>0$, independent of $f$ and $\zeta$, with
+\begin{equation}\label{eq:wavelow}
+\liminf_{t\to0}t^{-(2m+1)}H_A(x^t)\ge c\bigl(\norm{q_*^{(m)}}_2^2+\norm{q_*}_{2m+2}^{2m+2}\bigr).
+\end{equation}
+\end{lemma}
+
+So a slowly varying part $f$ of the coefficients acts on the wave with the frequency $\theta$ as a gauge potential: the amplitude that counts is $\zeta e^{2ic_\theta F}$, not $\zeta$.
+
+\begin{proof}
+\emph{Step 1: variation of constants.} Let $|\xi|\le\Xi$, $\varphi=\theta+t\xi$, $y=2\cos\varphi$, and let $u$ be the solution of $J_{x^t}u=yu$ with $u_n=e^{-i\varphi n}$ for large $n$. Define $A_n$, $B_n$ by $u_l=A_ne^{-i\varphi l}+B_ne^{i\varphi l}$ for $l=n,n+1$. The equation says $u_{n+1}-yu_n+u_{n-1}=-r_n$ with $r_n=\frac12x_{2n}u_{n-1}+x_{2n+1}u_n+\frac12x_{2n+2}u_{n+1}$. The sequence $l\mapsto A_{n-1}e^{-i\varphi l}+B_{n-1}e^{i\varphi l}$ has at $n-1$, $n$, $n+1$ the values $u_{n-1}$, $u_n$, $yu_n-u_{n-1}$. Comparing it with $u$ at $n$ and $n+1$ we get
+\begin{equation}\label{eq:varconst}
+A_n-A_{n-1}=\frac{e^{i\varphi n}r_n}{2i\sin\varphi},\qquad B_n-B_{n-1}=-\frac{e^{-i\varphi n}r_n}{2i\sin\varphi} .
+\end{equation}
+Since $x^t=O(t)$, in $r_n$ we may write all three values of $u$ with $A_n$ and $B_n$, with an error of $O(t^2)(|A_n|+|B_n|)$. If $x_j=t\psi(tj)e^{-i\omega j}$ with a smooth function $\psi$, and if $u_l=e^{i\eta l}$, then
+\[
+r_n=t\psi(2tn)\,e^{-i\omega}\bigl(1+\cos(\eta-\omega)\bigr)e^{i(\eta-2\omega)n}+O(t^2).
+\]
+We use this for $\psi=f,\zeta,\bar\zeta$ with $\omega=0,\theta,-\theta$, and for $\eta=\mp\varphi$. In \eqref{eq:varconst} the terms with $f$ in the diagonal have no oscillating factor. The same is true for the term with $\zeta$ and $B_n$ in the first equation, where the factor is $e^{2i(\varphi-\theta)n}=e^{2i\xi tn}$, and for the term with $\bar\zeta$ and $A_n$ in the second equation. All other terms contain a factor $e^{i\omega'n}$ with $\omega'=\pm2\theta$ or $\omega'=\pm4\theta$, times a smooth function of $tn$. We have $e^{\pm2i\theta}\ne1$. If $e^{4i\theta}=1$, then $\theta=\frac\pi2$, and the terms with $\omega'=\pm4\theta$ have the coefficient $1+\cos2\theta+O(t)=O(t)$. So with $Y_n=(A_n,B_n)^T$ and $X=tn$
+\begin{gather*}
+Y_{n-1}=\Bigl(I-t\,\mathsf K(tn)-t\sum_{\omega'}e^{i\omega'n}\mathsf K_{\omega'}(tn)+O(t^2)\Bigr)Y_n,\qquad e^{i\omega'}\ne1,\\
+\mathsf K(X)=\begin{pmatrix}-ic_\theta f(2X)&-ie^{-i\theta}\zeta(2X)e^{2i\xi X}/\sin\theta\\ie^{i\theta}\bar\zeta(2X)e^{-2i\xi X}/\sin\theta&ic_\theta f(2X)\end{pmatrix}.
+\end{gather*}
+
+\emph{Step 2: averaging.} Let $\mathsf G_n=I+t\sum_{\omega'}(1-e^{-i\omega'})^{-1}e^{i\omega'n}\mathsf K_{\omega'}(tn)$. Then $\mathsf G_n-\mathsf G_{n-1}=t\sum_{\omega'}e^{i\omega'n}\mathsf K_{\omega'}(tn)+O(t^2)$, and so $\tilde Y_n=\mathsf G_n^{-1}Y_n$ satisfies $\tilde Y_{n-1}=(I-t\,\mathsf K(tn)+O(t^2))\tilde Y_n$. Away from the support of $x^t$ we have $\mathsf G_n=I$. There are $O(1/t)$ factors different from $I$. So by Euler's method $\tilde Y_n$ converges, uniformly for $|\xi|\le\Xi$, to the solution $(\mathsf A,\mathsf B)^T$ of $Y'=\mathsf K(X)Y$ with $Y=(1,0)^T$ for large $X$. To the left of the support $A_n=\fra_{x^t}(e^{-i\varphi})$.
+
+\emph{Step 3: gauge transformation.} Put $\mathsf A=e^{-ic_\theta F}\mathsf a$, $\mathsf B=e^{ic_\theta F}\mathsf b$ and $\tilde q=-ie^{-i\theta}\zeta(2X)e^{2ic_\theta F(X)}/\sin\theta$. Then $\mathsf a'=\tilde qe^{2i\xi X}\mathsf b$ and $\mathsf b'=\overline{\tilde q}\,e^{-2i\xi X}\mathsf a$. This is the system in (F5) with the potential $-\overline{\tilde q}$ and the parameter $-2\xi$. By the symmetries in (F5) the modulus of $\mathsf A$ near $-\infty$ is $|a(-2\xi;-\overline{\tilde q})|=|a(2\xi;\tilde q)|=|a(2\xi;q_*)|$. This proves (a).
+
+\emph{Step 4.} By \eqref{eq:HA} $H_A(x^t)$ is at least the integral of $\frac12W_A\log|\fra_{x^t}|^2$ over the two arcs $|\varphi\mp\theta|\le t\Xi$, and $|\fra(\bar z)|=|\fra(z)|$. For $\varphi=\theta+t\xi$ we have $W_A(\varphi)=t^{2m}(w_*\xi^{2m}+O(t))$ with $w_*>0$ and $dm=t\,d\xi/2\pi$. So by (a) the left side of \eqref{eq:wavelow} is at least $c\int_{-\Xi}^\Xi\xi^{2m}\log|a(2\xi;q_*)|^2d\xi$. Let $\Xi\to\infty$, substitute $2\xi$, and use \eqref{eq:coercive}.
+\end{proof}
+
+\subsection{Every zero determines the exponent}\label{ss:exponent}
+\begin{lemma}\label{lem:exponent}
+Let \eqref{eq:lr} hold for $A$ and $r$. Then all zeros of $A$ in $[-2,2]$ have the multiplicity $r-2$.
+\end{lemma}
+
+\begin{proof}
+\emph{(i) End points.} Let $A(2)=0$ with the multiplicity $\mu$. For $s>0$ let $q_n=2(p_n-1)=\frac12n^{-s}$, $n\ge1$. Then $(S-1)\ddj\in\ell^2$, and since $b(1)=0$, \eqref{eq:r2} holds. By \cite[Proposition~7.2]{I}, for matrices whose first differences are in $\ell^2$ we have $\Lambda_A(J)<\infty$ if and only if $\sum_n|2(p_n-1)+q_n|^{\mu+2}<\infty$ and $\sum_n|2(p_n-1)-q_n|^{\mu_-+2}<\infty$, where $\mu_-$ is the multiplicity of $-2$. Here this means $s(\mu+2)>1$. On the other hand $\ddj\in\ell^r$ if and only if $sr>1$. So $r=\mu+2$. For the zero $-2$ take $q_n=-2(p_n-1)$.
+
+\emph{(ii) Interior zeros: $r\le2m+2$.} Let $2\cos\theta\in(-2,2)$ be a zero of $A$ of multiplicity $2m$, and suppose $r>2m+2$. Let $\chi\in C_c^\infty(\R)$, $0\le\chi\le1$, $\chi=1$ on $[-1,1]$ and $\chi=0$ outside $[-2,2]$. For $\varrho\ge1$ let $x_j=2t\,\chi(tj/\varrho)\cos\theta j$. This is \eqref{eq:wave} with $f=0$ and $\zeta=\chi(\cdot/\varrho)$. Since $b$ is divisible by $(z-e^{i\theta})^m(z-e^{-i\theta})^m$, the entries of $b(S)x$ are at most $Ct(t/\varrho)^m$, and at most $C\varrho/t$ of them are not $0$. So
+\[
+N(x)\le C\varrho^{1-2m}t^{2m+1}+C_\varrho t^{r-1},\qquad\liminf_{t\to0}t^{-(2m+1)}H_A(x)\ge c\,\norm{q_*}_{2m+2}^{2m+2}\ge c'\varrho .
+\]
+As $r-1>2m+1$, we have $H_A(x)/N(x)\ge c''\varrho^{2m}$ if $t$ is small enough, depending on $\varrho$. Let $\varrho\to\infty$ and use Lemma~\ref{lem:blocks}(a). This contradicts \eqref{eq:lr}.
+
+\emph{(iii) Interior zeros: $r\ge2m+2$.} Suppose $r<2m+2$. We may assume $r\ge2$, because $\ell^r\subset\ell^2$ for $r<2$. For $0<t\le1$ let
+\[
+f_t(z)=\frac18\Bigl(\frac t{1+t-e^{-i\theta}z}\Bigr)^{m+1}+\frac18\Bigl(\frac t{1+t-e^{i\theta}z}\Bigr)^{m+1} .
+\]
+The Taylor coefficients of $f_t$ are real, and the sum of their moduli is at most $\frac14$, the value at $x=1$ of $\frac14\bigl(\frac t{1+t-x}\bigr)^{m+1}$. So $f_t$ is a Schur function with $|f_t|\le\frac14$. Let $\alpha_0,\alpha_1,\dots$ be its Schur parameters; they are real.
+
+\emph{We have $\sum|\alpha_n|\le1$.} Let $a_n$ be the sum of the moduli of the Taylor coefficients of the $n$-th Schur iterate $f_{t,n}$. From $f_{t,n+1}=(f_{t,n}-\alpha_n)/(z(1-\alpha_nf_{t,n}))$ and $\alpha_n=f_{t,n}(0)$ we get, as long as $a_n<1$,
+\[
+a_{n+1}\le\frac{a_n-|\alpha_n|}{1-|\alpha_n|a_n}\le a_n-|\alpha_n|(1-a_n^2).
+\]
+Since $a_0\le\frac14$, all $a_n$ are at most $\frac14$, and $\frac{15}{16}\sum_n|\alpha_n|\le\frac14$.
+
+\emph{Upper and lower bounds.} At $z=e^{i(\pm\theta+u)}$ we have $c(t+|u|)\le|1+t-e^{iu}|\le t+|u|$ for $|u|\le\pi$. The function $W_A$ vanishes at $\pm\theta$ to the order $2m$. Therefore
+\begin{equation}\label{eq:ftupper}
+-\int W_A\log(1-|f_t|^2)\,dm\le C\int W_A|f_t|^2\,dm\le C\int_\R u^{2m}\Bigl(\frac t{t+|u|}\Bigr)^{2m+2}du+Ct^{2m+2}\le Ct^{2m+1} .
+\end{equation}
+For $|u|\le t$ and small $t$ we have $|f_t|\ge c$. So with the weight $W_1=4\sin^2\!\varphi$, which belongs to $A=1$,
+\begin{equation}\label{eq:ftlower}
+-\int W_1\log(1-|f_t|^2)\,dm\ge\int W_1|f_t|^2\,dm\ge c\,t .
+\end{equation}
+Finally, by Szeg\H{o}'s theorem in the form of Verblunsky and $\int\log|1-zf_t|\,dm=0$ we have $-\sum_n\log(1-|\alpha_n|^2)=-\int\log(1-|f_t|^2)\,dm\le Ct$ \cite{Si1}, so $\sup_n|\alpha_n|\le C\sqrt t$.
+
+\emph{Finite sequences.} Let $\alpha^{(M)}$ be the sequence $\alpha\,\one_{[0,M)}$ on $\Z$ and $f^{(M)}$ its Schur function. The composition of the first $M$ steps of the Schur algorithm has a derivative of modulus at most $\prod_n\frac{1+|\alpha_n|}{1-|\alpha_n|}\le C$ on the unit disc. So $|f^{(M+1)}-f^{(M)}|\le C|\alpha_M|$ for $|z|\le1$, and $f^{(M)}\to f_t$ uniformly, because the Taylor coefficients converge. Let $x=\Gamma(\alpha^{(M)})$ with $M=M(t)$ large. By (F4), \eqref{eq:ftupper} and \eqref{eq:ftlower}
+\[
+H_A(x)\le C\,t^{2m+1},\qquad c\,t\le H_1(x)\le C\norm x_2^2 ,
+\]
+where $H_1$ is the functional for $A=1$. By \eqref{eq:ger} $x_j$ is an analytic function of $\alpha_{j-1},\alpha_{j-2},\alpha_{j-3}$ that vanishes at $0$. So $\norm x_1\le C\sum|\alpha_n|\le C$, and $\norm x_\infty\le C\sqrt t$. By H\"older's inequality $\norm x_2^2\le\norm x_1^{(r-2)/(r-1)}\norm x_r^{r/(r-1)}$. Hence $\norm x_r^r\ge c\,t^{r-1}$ and $H_A(x)/\norm x_r^r\le C\,t^{2m+2-r}\to0$ as $t\to0$. Now Lemma~\ref{lem:blocks}(b) contradicts \eqref{eq:lr}.
+\end{proof}
+
+\subsection{Interior zeros of multiplicity at least \texorpdfstring{$4$}{4}}\label{ss:interior}
+\begin{lemma}\label{lem:interior}
+Let all zeros of $A$ in $[-2,2]$ have the same multiplicity $2m\ge4$, and let one of them be in $(-2,2)$. Then \eqref{eq:lr} holds for no $r$.
+\end{lemma}
+
+\begin{proof}
+Suppose that \eqref{eq:lr} holds. By Lemma~\ref{lem:exponent} $r=2m+2\ge6$. Let $2\cos\theta\in(-2,2)$ be a zero of $A$.
+
+\emph{Case 1: $A(2)\ne0$ or $A(-2)\ne0$.} By \cite[Theorem~2]{I} there is $J\in\cJ$ for which \eqref{eq:r2} holds and $\ddj\in\ell^{r'}$ for all $r'>4$, but $\Lambda_A(J)=\infty$. This is a contradiction.
+
+\emph{Case 2: $A(2)=A(-2)=0$.} We use only $A(2)=0$. Fix a real $g\in C_c^\infty(\R)$, $g\not\equiv0$, and $\chi_0\in C_c^\infty(\R)$ with $0\le\chi_0\le1$ and $\chi_0=1$ in a neighbourhood of $\supp g$. For $\omega\ge1$ let $f_\omega(X)=\chi_0(X)\cos\omega X$ and
+\[
+x_j=t\bigl[f_\omega(tj)+2g(tj)\cos\theta j\bigr].
+\]
+This is \eqref{eq:wave} with $\zeta=g$. The polynomial $b$ has a zero of order $2m$ at $1$ and zeros of order $m$ at $e^{\pm i\theta}$. So
+\[
+\norm{b(S)x}_2^2\le C_\omega t^{4m+1}+C_gt^{2m+1},\qquad\norm x_{2m+2}^{2m+2}\le C_gt^{2m+1},
+\]
+where $C_g$ does not depend on $\omega$, because $|f_\omega|\le\chi_0$. By Lemma~\ref{lem:waves}(b)
+\[
+\liminf_{t\to0}t^{-(2m+1)}H_A(x)\ge c\,\norm{q_\omega^{(m)}}_2^2,\qquad q_\omega(X)=\frac{g(2X)e^{iF_\omega(X)}}{\sin\theta},\quad F_\omega'(X)=2c_\theta f_\omega(2X).
+\]
+On $\supp g(2\,\cdot)$ we have $F_\omega'(X)=2c_\theta\cos2\omega X$ with $c_\theta\ne0$. So there $|F_\omega^{(i)}|\le C\omega^{i-1}$ for $i\ge1$, and $|F_\omega^{(m)}(X)|=2c_\theta(2\omega)^{m-1}|\tau(2\omega X)|$, where $\tau$ is $\cos$ or $\sin$. The derivative $(e^{iF_\omega})^{(l)}$ is $e^{iF_\omega}$ times $iF_\omega^{(l)}$ plus a combination of products of at least two derivatives of $F_\omega$ of total order $l$; these products are $O(\omega^{l-2})$. Since $m\ge2$, Leibniz' formula gives
+\[
+|q_\omega^{(m)}(X)|\ge c\,\omega^{m-1}|g(2X)\,\tau(2\omega X)|-C\omega^{m-2} ,
+\]
+and $q_\omega^{(m)}=0$ outside $\supp g(2\,\cdot)$. Hence $\norm{q_\omega^{(m)}}_2\to\infty$ as $\omega\to\infty$. For given $\omega$ choose $t$ so small that $C_\omega t^{4m+1}\le C_gt^{2m+1}$ and $H_A(x)\ge\frac c2\norm{q_\omega^{(m)}}_2^2\,t^{2m+1}$. Then $H_A(x)/N(x)\to\infty$ for $\omega\to\infty$ and suitable $t=t(\omega)\to0$. Lemma~\ref{lem:blocks}(a) contradicts \eqref{eq:lr}.
+\end{proof}
+
+For $m=1$ the argument fails, in agreement with the case (b) of Theorem~\ref{thm:class}: $q_\omega'$ stays bounded in $L^2$. For $A=(x(4-x^2))^{2m}$ and $p_n=1$ the lemma is \cite[Theorem~1.4]{III}, and the method is the same.
+
+\subsection{Proof of Theorem~\ref{thm:class}}
+\emph{If.} (a) Here $k=0$ and $b=1$, so \eqref{eq:r2} says $\ddj\in\ell^2$. By Theorem~\ref{thm:main} this is equivalent to $\Lambda_A(J)<\infty$, and it implies $\ddj\in\ell^r$ for $r\ge2$. (b) is \cite[Theorem~1(b)]{I}, with $r=4$. (c) is \cite[Theorem~1.2]{III}. (d) is Theorem~\ref{thm:edge}(a), which is proved in Section~\ref{s:edge}. For the zero $-2$ replace $J$ by $-J$ and conjugate with the diagonal matrix with the entries $(-1)^n$. This leaves $p_n$ unchanged and replaces $q_n$ by $-q_n$, $\ddj_j$ by $(-1)^j\ddj_j$ and $A(x)$ by $A(-x)$.
+
+\emph{Only if.} Let \eqref{eq:lr} hold for $r$, and let $A$ have zeros in $[-2,2]$. By Lemma~\ref{lem:exponent} all of them have the multiplicity $\mu=r-2$. So $r$ is unique. If $\mu=2$, we are in the case (b). Let $\mu\ge4$. By Lemma~\ref{lem:interior} there are no zeros in $(-2,2)$. If $2$ and $-2$ are zeros, this is the case (c). If only one of them is a zero, then $\mu\ge6$ is impossible by \cite[Proposition~11.2]{III}, which gives a matrix $J\in\cJ$ with \eqref{eq:r2} and $\ddj\in\ell^{\mu+2}$, but $\Lambda_A(J)=\infty$. So $\mu=4$, and this is the case (d).\qed
+
+%%SEC9
+\section{One end point of multiplicity four}\label{s:edge}
+
+In this section we prove Theorem~\ref{thm:edge}. The spectral variable is $y$, and $A(y)=(2-y)^4$. Then $W_A(\varphi)=4\sin^2\!\varphi\,(2-2\cos\varphi)^4$, and by (F2)
+\begin{equation}\label{eq:H2edge}
+H_2(x)=\frac12\int|e^{-i\varphi}-1|^8|\hat x|^2\,dm=\frac12\norm{(S-1)^4x}_2^2 .
+\end{equation}
+Let $N_6(x)=\norm{(S-1)^4x}_2^2+\norm x_6^6$.
+
+\emph{Part (b) implies part (a).} By Lemma~\ref{lem:reduction} we may assume $A=(2-y)^4$. Let $\Lambda_A(J)<\infty$. Then $p_n\to1$ and $q_n\to0$. Choose $n_0$ with $|\ddj_j|\le\delta$ for $j\ge2n_0$. By (F1) and part (b) $N_6(\ddj\,\one_{[2n_0,2n)})$ is bounded in $n$, so $\ddj\in\ell^6$ and $(S-1)^4\ddj\in\ell^2$. Conversely, these two conditions imply $\ddj_j\to0$ and that $N_6(\ddj\,\one_{[2n_0,2n)})$ is bounded in $n$, because $(S-1)^4(\ddj\,\one_{[2n_0,2n)})$ differs from $\one_{[2n_0,2n)}(S-1)^4\ddj$ only at a bounded number of places. By part (b) and (F1) $\Lambda_A(J)<\infty$.
+
+\subsection{Symbols and slowly varying sequences}\label{ss:symbols}
+By \eqref{eq:forms} $H_s(x)$ is the integral of $\sigma_s(\varphi)\prod_{i\le s}\hat x(\varphi_i)$ over $\{\sum\varphi_i\equiv0\}$ plus the integral of $\sigma_s'(\varphi)\prod\hat x(\varphi_i)$ over $\{\sum\varphi_i\equiv\pi\}$ (modulo $2\pi$), with trigonometric polynomials $\sigma_s$ and $\sigma'_s$, which we choose symmetric. Let $\Pi=\{\xi\in\R^s:\sum\xi_i=0\}$, and let $\sigma_{s,d}$ be the homogeneous part of degree $d$ of the Taylor series of $\sigma_s$ at $0$ on $\Pi$. We use the following facts from \cite{III}.
+
+(F6) \cite[Lemma~4.2]{III} Let $v^t_j=t^2u^t(tj)$, where $u^t\in C_c^\infty(\R;\R)$ depends smoothly on $t\in[0,t_0]$ and all supports are in one compact set. Then for every $d_0$
+\[
+H_s(v^t)=\sum_{d=0}^{d_0}t^{2s-1+d}\,\mathcal B_{s,d}(u^t)+O(t^{2s+d_0}),\qquad\mathcal B_{s,d}(u)=(2\pi)^{1-s}\int_\Pi\sigma_{s,d}(\xi)\prod_i\hat u(\xi_i)\,d\xi .
+\]
+The number $\mathcal B_{s,d}(u)$ is the integral over $\R$ of a polynomial in $u,u',u'',\dots$ whose monomials have $s$ factors and $d$ derivatives in total. If $\mathcal B_{s,d}(u)=0$ for all real $u\in C_c^\infty(\R)$, then $\sigma_{s,d}=0$ on $\Pi$.
+
+(F7) \cite[Lemma~4.3]{III} On $\Pi$ every monomial of degree $d\ge1$ is a linear combination of monomials $\xi^\gamma$ with $|\gamma|=d$ and $\gamma_i\le\lceil d/2\rceil$ for all $i$.
+
+(F8) \cite[Section~6.3, with $M=4$, $p=6$]{III} Let $v\in\ell^2(\Z)$ be such that $\hat v(\varphi)=0$ for $1\le|\varphi|\le\pi$, let $\partial^iv$ be the sequence with the Fourier transform $\varphi^i\hat v(\varphi)$, and let $\frac1{p_i}=\frac{2+i}{12}$, that is, $(p_0,\dots,p_4)=(6,4,3,\frac{12}5,2)$. Then
+\begin{equation}\label{eq:GN}
+\norm{\partial^iv}_{p_i}\le C\,N_6(v)^{1/p_i}\qquad(0\le i\le4).
+\end{equation}
+This is an inequality of Gagliardo and Nirenberg for the function $u(X)=\int\hat v(\varphi)e^{-i\varphi X}dm$, which satisfies $u(n)=v_n$ and $|u^{(i)}(n)|=|(\partial^iv)_n|$.
+
+\begin{lemma}\label{lem:orders}
+For $s=3,4,5$ the function $\sigma_s$ vanishes at $0$ on $\Pi$ at least to the order $12-2s$.
+\end{lemma}
+
+\begin{proof}
+Let $o_s$ be the order of the zero of $\sigma_s$ at $0$ on $\Pi$ ($o_s=\infty$ if $\sigma_s=0$ on $\Pi$ near $0$); so $o_2=8$ by \eqref{eq:H2edge}. Suppose that $\omega:=\min_{2\le s\le5}(2s+o_s)<12$. Let $v^t$ be as in (F6). The terms of $H_A(v^t)$ of degree at least $6$ are $O(\norm{v^t}_6^6)=O(t^{11})$. So by (F6)
+\begin{equation}\label{eq:E0}
+H_A(v^t)=t^{\omega-1}\bigl(E_0(u^0)+O(t)\bigr),\qquad E_0(u)=\sum_{2\le s\le5,\ 2s+o_s=\omega}\mathcal B_{s,o_s}(u).
+\end{equation}
+
+\emph{Step 1: a family with small energy.} Let $g\in C_c^\infty(\R;\R)$, $\alpha^t_n=tg(tn)$ and $x^t=\Gamma(\alpha^t)$. Since $\sin^2\!\varphi\le2(1-\cos\varphi)$, we have $W_A\le128(1-\cos\varphi)^5$. By (F4) and \cite[Lemma~4.1 with $N=1$, $m=5$]{III}
+\begin{equation}\label{eq:miurasmall}
+H_A(x^t)=\tfrac12H_{W_A}(\alpha^t)\le C\,t^{11}.
+\end{equation}
+Fix $j$ and put $a=\alpha^t_{j-2}$, $\beta=1+\alpha^t_{j-1}$, $\gamma=1-\alpha^t_{j-3}$ and
+\[
+v^t_j=(1-a)\beta+(1+a)\gamma-2=\alpha^t_{j-1}-\alpha^t_{j-3}-\alpha^t_{j-2}(\alpha^t_{j-1}+\alpha^t_{j-3}).
+\]
+By \eqref{eq:ger} $x^t_j=v^t_j$ for odd $j$, and for even $j$
+\[
+\Bigl(1+\frac{x^t_j}2\Bigr)^2=(1-a^2)\beta\gamma=\Bigl(1+\frac{v^t_j}2\Bigr)^2-\frac14\bigl[(1-a)\beta-(1+a)\gamma\bigr]^2 .
+\]
+The bracket is $\alpha^t_{j-1}-2\alpha^t_{j-2}+\alpha^t_{j-3}-\alpha^t_{j-2}(\alpha^t_{j-1}-\alpha^t_{j-3})=O(t^3)$. So $x^t-v^t=O(t^6)$ at $O(1/t)$ places, and
+\begin{equation}\label{eq:xv}
+\norm{x^t-v^t}_2=O(t^{11/2}),\qquad H_A(v^t)=O(t^{11}),
+\end{equation}
+where we used \eqref{eq:grad}. We have $v^t_j=t^2u^t(t(j-2))$ with functions $u^t$ as in (F6) and $u^0=2(g'-g^2)$. The shift by $2$ does not change $H_A$. Since $\omega-1<11$, \eqref{eq:E0} and \eqref{eq:xv} give
+\begin{equation}\label{eq:E0zero}
+E_0\bigl(2(g'-g^2)\bigr)=0\qquad\text{for all }g\in C_c^\infty(\R;\R).
+\end{equation}
+
+\emph{Step 2: $E_0=0$.} Let $\mathcal G(u)$ be the Euler--Lagrange expression of $E_0$, a polynomial in $u,u',\dots$ without constant term, so that $\frac d{d\eps}E_0(u+\eps v)|_{\eps=0}=\int\mathcal G(u)v\,dX$. We differentiate \eqref{eq:E0zero} in the direction $\eta$ of $g$. With $u=2(g'-g^2)$ this gives $\int\mathcal G(u)\cdot2(\eta'-2g\eta)\,dX=0$ for all $\eta\in C_c^\infty(\R;\R)$. So $h=\mathcal G(u)$ satisfies $h'+2gh=0$, and since $h$ has compact support, $h=0$. The derivatives of $2(g'-g^2)$ at $X=0$ up to any given order can be prescribed arbitrarily: take $g(0)=0$ and determine the higher derivatives of $g$ at $0$ successively. Hence $\mathcal G=0$ as a polynomial, and $E_0(u)=\int_0^1\frac d{d\tau}E_0(\tau u)\,d\tau=0$ for all $u$.
+
+\emph{Step 3.} The summands of $E_0$ are homogeneous of different degrees $s$. So each of them vanishes for all $u$, and by (F6) $\sigma_{s,o_s}=0$ for these $s$. This contradicts the definition of $o_s$.
+\end{proof}
+
+\begin{lemma}\label{lem:B1}
+Write $\nabla H_3(x)_j=B_0(x,x)_j+(-1)^jB_1(x,x)_j$ with symmetric translation invariant bilinear forms $B_i(x,x)_j=\sum_{l,l'}c^{(i)}_{ll'}x_{j+l}x_{j+l'}$ of finite range. Then $B_1(x,x)$ is a linear combination of products $S^l(S-1)^2x\cdot S^{l'}x$ and $S^l(S-1)x\cdot S^{l'}(S-1)x$.
+\end{lemma}
+
+\begin{proof}
+Let $x^t$ and $v^t$ be as in the last proof, with $g\not\equiv0$. By \eqref{eq:grad} and \eqref{eq:miurasmall} $\norm{\nabla H_A(x^t)}_2=O(t^{11/2})$. For small sup norms $\nabla H_A$ is Lipschitz continuous on $\ell^2$, because the second derivative of $H_A$ is a bounded band matrix. So by \eqref{eq:xv} $\norm{\nabla H_A(v^t)}_2=O(t^{11/2})$. We have $\nabla H_A(v)=A(J_0)v+\nabla H_3(v)+\mathcal E(v)$, where $\mathcal E(v)_j$ is at most $C\sum_{|i|\le C}|v_{j+i}|^3$. Hence $\norm{\mathcal E(v^t)}_2\le C\norm{v^t}_6^3=O(t^{11/2})$. Let $P$ be a multiplier whose symbol is smooth, equal to $1$ near $\varphi=\pi$ and equal to $0$ near $\varphi=0$. The sequences $A(J_0)v^t$, $B_0(v^t,v^t)$ and $B_1(v^t,v^t)$ are smooth functions of $(t,tj)$. By Poisson's formula their Fourier transforms are $O(t^K)$ for all $K$ away from $\varphi=0$. So
+\[
+\norm{B_1(v^t,v^t)}_2=\norm{P\bigl[(-1)^jB_1(v^t,v^t)_j\bigr]}_2+O(t^K)=O(t^{11/2}).
+\]
+On the other hand, with $c_{ll'}=c^{(1)}_{ll'}$ and $v^t_j=t^2u^t(X)$, $X=t(j-2)$,
+\[
+B_1(v^t,v^t)_j=t^4\Bigl(\sum_{l,l'}c_{ll'}\cdot u^t(X)^2+t\sum_{l,l'}c_{ll'}(l+l')\cdot u^t(X)(u^t)'(X)+O(t^2)\Bigr).
+\]
+The $\ell^2$ norms of the first two terms are of the orders $t^{7/2}$ and $t^{9/2}$, unless the constants vanish. So $\sum c_{ll'}=0$ and then $\sum c_{ll'}(l+l')=0$. By symmetry the Laurent polynomial $\sum c_{ll'}Y^lZ^{l'}$ vanishes at $(1,1)$ to the order $2$. So it is in the ideal generated by $(Y-1)^2$, $(Y-1)(Z-1)$ and $(Z-1)^2$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:edge}\textup{(b)}}\label{ss:edgeproof}
+Let $\chi\in C_c^\infty(\R)$ be even, $0\le\chi\le1$, $\chi=1$ on $[-1,1]$ and $\chi=0$ outside $[-2,2]$, and let $\delta_0=\frac1{20}$. For a finitely supported real $x$ with $\norm x_\infty\le\delta$ let $v$, $r$, $u$ be the real sequences with
+\[
+\hat v(\varphi)=\chi(\varphi/\delta_0)\hat x(\varphi),\qquad\hat r(\varphi)=\chi((\varphi-\pi)/\delta_0)\hat x(\varphi)\ \ (0\le\varphi\le2\pi),\qquad u=x-v-r .
+\]
+The kernels of these multipliers are in $\ell^1$. So the norms of $v$, $r$, $u$ in $\ell^p$, $1\le p\le\infty$, are at most $C\norm x_p$, and for small $\delta$ we can use \eqref{eq:grad}. By \eqref{eq:GN} and because $|\varphi|$ and $|e^{-i\varphi}-1|$ are comparable on the support of $\hat v$, we have $\norm{(S-1)^iv}_{p_i}\le CN_6(v)^{1/p_i}$ for $0\le i\le4$.
+
+\emph{Upper bound.} We have $\norm{x-v}_2\le C\norm{(S-1)^4x}_2$, because $|e^{-i\varphi}-1|\ge c$ for $\delta_0\le|\varphi|\le\pi$, and $N_6(v)\le CN_6(x)$. By \eqref{eq:grad} $H_A(x)\le2H_A(v)+C\norm{(S-1)^4x}_2^2$. By (F2) and \eqref{eq:H2edge} it remains to estimate $H_s(v)$ for $s=3,4,5$, because the terms of degree at least $6$ are at most $C\norm v_6^6$. All frequencies of $v$ are in $[-2\delta_0,2\delta_0]$, and $2s\delta_0<\pi$. So the integral over $\{\sum\varphi_i\equiv\pi\}$ is $0$, and in the other one $\sum\varphi_i=0$. By Lemma~\ref{lem:orders}, Taylor's formula and (F7), near $0$ on $\Pi$
+\[
+\sigma_s(\xi)=\sum_{|\gamma|=12-2s}\xi^\gamma\sigma_{s,\gamma}(\xi),\qquad\gamma_i\le6-s\le3,
+\]
+with smooth functions $\sigma_{s,\gamma}$, which we multiply by a cut-off function. A form with a smooth symbol satisfies H\"older's inequality \cite[(2.2)]{III}. So $H_s(v)$ is a sum of forms that are at most $C\prod_i\norm{\partial^{\gamma_i}v}_{p_{\gamma_i}}$, where $\sum_i\frac1{p_{\gamma_i}}=\frac{2s+12-2s}{12}=1$. By \eqref{eq:GN} $|H_s(v)|\le CN_6(v)$. This gives $H_A(x)\le CN_6(x)$.
+
+\emph{Lower bound.} Let $\delta\le\frac1{10}$. The spectrum of $J_x$ is in $[-3,3]$, and there $(4-y^2)^4=(2+y)^4A(y)\le625A(y)$. By \eqref{eq:HA} $H_A(x)$ is, for fixed $x$, the integral of $A$ with respect to a positive measure on $[-3,3]$ that does not depend on $A$. So $H_{(4-y^2)^4}(x)\le625\,H_A(x)$. For the weight $(4-y^2)^4$ a two-sided estimate is known: by \cite[Theorem~1.5(b) with $m=2$]{III}, for small $\delta$,
+\begin{equation}\label{eq:twoedges}
+\norm{(S^2-1)^4x}_2^2+\norm x_6^6\le C\,H_A(x).
+\end{equation}
+On the frequencies of $u$ the factor $e^{-2i\varphi}-1$ is bounded from below, and on those of $v$ the factor $e^{-i\varphi}+1$. So
+\begin{equation}\label{eq:uv}
+\norm u_2+\norm{(S-1)^4v}_2\le C\,H_A(x)^{1/2},\qquad N_6(v)\le C\,H_A(x).
+\end{equation}
+It remains to estimate $r$. Let $P$ be the multiplier with the symbol $\chi((\varphi-\pi)/\delta_0)$; so $Px=r$. We apply $P$ to
+\[
+\nabla H_A(x)=A(J_0)x+\nabla H_3(x)+\mathcal E(x),\qquad\norm{\mathcal E(x)}_2\le C\norm x_6^3 .
+\]
+First, $\norm{PA(J_0)x}_2=\norm{A(J_0)r}_2\ge c\norm r_2$, because $A(2\cos\varphi)\ge c$ on the frequencies of $r$. Second, $\nabla H_3$ is quadratic. In $P\,\nabla H_3(v+r+u)$ the terms with a factor $r$ or $u$ are at most $C\delta(\norm r_2+\norm u_2)$ in $\ell^2$. In the term with $v$ only, $B_0(v,v)$ has frequencies in $[-4\delta_0,4\delta_0]$ and is annihilated by $P$. By Lemma~\ref{lem:B1}, H\"older's inequality and \eqref{eq:GN}
+\begin{equation}\label{eq:B1est}
+\norm{B_1(v,v)}_2\le C\bigl(\norm{(S-1)v}_4^2+\norm v_6\,\norm{(S-1)^2v}_3\bigr)\le C\,N_6(v)^{1/2}\le C\,H_A(x)^{1/2}.
+\end{equation}
+With $\norm{\nabla H_A(x)}_2\le CH_A(x)^{1/2}$ from \eqref{eq:grad}, with $\norm x_6^3\le CH_A(x)^{1/2}$ from \eqref{eq:twoedges} and with \eqref{eq:uv} we get
+\[
+c\norm r_2\le C\,H_A(x)^{1/2}+C\delta\norm r_2 .
+\]
+For small $\delta$ this gives $\norm r_2\le CH_A(x)^{1/2}$. Hence $\norm{(S-1)^4x}_2\le C\bigl(\norm{(S-1)^4v}_2+\norm r_2+\norm u_2\bigr)\le CH_A(x)^{1/2}$, and with \eqref{eq:twoedges} $N_6(x)\le CH_A(x)$.\qed
+
+\begin{remark}\label{rem:borderline}
+The multiplicity $4$ is a borderline. A slowly varying $\ddj$ acts at the other end point $-2$, where $A\ne0$, through the square of its first difference, as \eqref{eq:B1est} shows, and this square has to be in $\ell^2$. For a zero at $2$ of multiplicity $\mu$ the conditions $(S-1)^\mu\ddj\in\ell^2$ and $\ddj\in\ell^{\mu+2}$ imply $(S-1)\ddj\in\ell^4$ only if $\mu\le4$. For $\mu\ge6$ the condition \eqref{eq:lr} is false \cite[Proposition~11.2]{III}.
+\end{remark}
+
+%%SEC10
+\section{Open questions}\label{s:open}
+
+1. \emph{More explicit conditions.} Theorem~\ref{thm:main} is an exact condition for every $A$, but $\Psi_A$ is given by algebraic equations. For the weights of Theorem~\ref{thm:class}, and for the weights with $A(\pm2)\ne0$ whose zeros in $(-2,2)$ have multiplicity at most $4$ \cite{II}, there are conditions that consist of finitely many $\ell^p$ conditions on explicit expressions in $\ddj$. If $A(\pm2)\ne0$, this is so for zeros of every multiplicity under the assumption $\ddj\in\ell^6$ \cite{II}. We do not know such conditions for all $J\in\cJ$ if $A$ has a zero of multiplicity at least $6$ in $(-2,2)$, or if $A(2)A(-2)=0$, some zero in $[-2,2]$ has multiplicity at least $4$, and $A$ is not one of the weights of Theorem~\ref{thm:class}. Can one derive them from an expansion of $\Psi_A$ near the free state, as in Corollary~\ref{cor:LNS}? Simple examples are $A=(x-\sqrt2)^6$ and $A=(2-x)^4(2+x)^2$. Theorem~\ref{thm:class} excludes only conditions with one exponent for the whole sequence $\ddj$; conditions with several exponents, like those of Lukic \cite{Lu13} on the circle, are not excluded by it. Let $2$ and $-2$ be the only zeros of $A$ in $[-2,2]$, with different multiplicities $\mu_+$ and $\mu_-$, one of which may be $0$. A scaling argument, which is not a proof, suggests that \eqref{eq:r2} together with $(S+1)^{\mu_-}\ddj\in\ell^{\mu_++2}$ and $(S-1)^{\mu_+}\ddj\in\ell^{\mu_-+2}$ is an exact condition if and only if $|\mu_+-\mu_-|\le4$. For $\mu_-=0$ this is true by Theorem~\ref{thm:edge}, \cite[Theorem~1]{I} and \cite[Proposition~11.2]{III}.
+
+2. \emph{The second series.} Let $A(2)A(-2)=0$. Is the condition of Theorem~\ref{thm:one} necessary? Equivalently, can one omit the condition $\sum_ng_A(s_n)<\infty$ in Theorem~\ref{thm:main} if $\Psi_A$ is replaced by $\Pb_A$? The cost $D^\bullet$ in Section~\ref{s:one} can be negative, so our proof does not decide this.
+
+3. \emph{Weights that change their sign.} Kupin \cite[Section~6.2]{Ku05} asks for necessary and sufficient conditions for the weights $(4-x^2)^{m-1/2}$. For odd $m$ and all $J\in\cJ$ they are given in \cite[Theorem~1.2]{III}. For even $m$ the polynomial $A=(4-x^2)^{m-1}$ is negative outside $[-2,2]$, and the eigenvalues enter with the opposite sign. If the spectrum of $J$ is $[-2,2]$, Theorem~\ref{thm:circle} applies (Remark~\ref{rem:geronimus}). For other $J$ the question is open.
+
+4. \emph{Decompositions on the circle.} For which $W$ is the condition \eqref{eq:circle} equivalent to the condition of Lukic \cite{Lu13}, that is, to a decomposition of $\alpha$ into sequences $\beta^{(k)}$ with $(S-e^{-i\theta_k})^{m_k}\beta^{(k)}\in\ell^2$ and $\beta^{(k)}\in\ell^{2m_k+2}$? This is known if all $m_k\le2$ \cite{II}, and for equal multiplicities $m\ge3$ it holds if and only if the $e^{i\theta_k}$ are the vertices of a regular polygon \cite{III}.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bo}
+G.~Boole, \emph{On the comparison of transcendents, with certain applications to the theory of definite integrals}, Philos. Trans. Roy. Soc. London \textbf{147} (1857), 745--803.
+
+\bibitem{BSZ}
+J.~Breuer, B.~Simon and O.~Zeitouni, \emph{Large deviations and the Lukic conjecture}, Duke Math. J. \textbf{167} (2018), no.~15, 2857--2902; arXiv:1703.00653.
+
+\bibitem{BGeL}
+C.~I.~Byrnes, T.~T.~Georgiou and A.~Lindquist, \emph{A generalized entropy criterion for Nevanlinna--Pick interpolation with degree constraint}, IEEE Trans. Automat. Control \textbf{46} (2001), no.~6, 822--839.
+
+\bibitem{BGuL}
+C.~I.~Byrnes, S.~V.~Gusev and A.~Lindquist, \emph{From finite covariance windows to modeling filters: a convex optimization approach}, SIAM Rev. \textbf{43} (2001), no.~4, 645--675.
+
+\bibitem{BLGM}
+C.~I.~Byrnes, A.~Lindquist, S.~V.~Gusev and A.~S.~Matveev, \emph{A complete parameterization of all positive rational extensions of a covariance sequence}, IEEE Trans. Automat. Control \textbf{40} (1995), no.~11, 1841--1857.
+
+\bibitem{BLM}
+C.~I.~Byrnes, A.~Lindquist and T.~McGregor, \emph{Predictability and unpredictability in Kalman filtering}, IEEE Trans. Automat. Control \textbf{36} (1991), no.~5, 563--579.
+
+\bibitem{BL}
+C.~I.~Byrnes and A.~Lindquist, \emph{The generalized moment problem with complexity constraint}, Integral Equations Operator Theory \textbf{56} (2006), no.~2, 163--180.
+
+\bibitem{De}
+S.~A.~Denisov, \emph{On Rakhmanov's theorem for Jacobi matrices}, Proc. Amer. Math. Soc. \textbf{132} (2004), no.~3, 847--852.
+
+\bibitem{DK}
+S.~A.~Denisov and S.~Kupin, \emph{Asymptotics of the orthogonal polynomials for the Szeg\H{o} class with a polynomial weight}, J. Approx. Theory \textbf{139} (2006), no.~1--2, 8--28; arXiv:math/0404506 (numbering as on arXiv).
+
+\bibitem{GNR}
+F.~Gamboa, J.~Nagel and A.~Rouault, \emph{Sum rules via large deviations: extension to polynomial potentials and the multi-cut regime}, J. Funct. Anal. \textbf{282} (2022), no.~3, 109307; arXiv:2004.13566.
+
+\bibitem{GNR25}
+F.~Gamboa, J.~Nagel and A.~Rouault, \emph{Sum rules via large deviations: polynomial potentials and multi-cut regime on the unit circle}, preprint, 2025, arXiv:2509.23814.
+
+\bibitem{Ge}
+T.~T.~Georgiou, \emph{Realization of power spectra from partial covariance sequences}, IEEE Trans. Acoust. Speech Signal Process. \textbf{35} (1987), no.~4, 438--449.
+
+\bibitem{GZ}
+L.~Golinskii and A.~Zlato\v{s}, \emph{Coefficients of orthogonal polynomials on the unit circle and higher-order Szeg\H{o} theorems}, Constr. Approx. \textbf{26} (2007), no.~3, 361--382; arXiv:math/0509192.
+
+\bibitem{I}
+Curated by Paata Ivanisvili, \emph{A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture}, companion paper, 2026 (\path{paper/jacobi-higher-order-szego/main.pdf} in the same repository).
+
+\bibitem{II}
+Curated by Paata Ivanisvili, \emph{A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture, II: zeros of higher multiplicity}, companion paper, 2026 (\path{paper/jacobi-higher-order-szego-2/main.pdf} in the same repository).
+
+\bibitem{III}
+Curated by Paata Ivanisvili, \emph{Simon's higher-order Szeg\H{o} conjecture for one critical point of any order, and its Jacobi counterpart at the ends of the spectrum}, companion paper, 2026 (\path{paper/simon-one-critical-point/main.pdf} in the same repository).
+
+\bibitem{KLR}
+J.~Karlsson, A.~Lindquist and A.~Ringh, \emph{The multidimensional moment problem with complexity constraint}, Integral Equations Operator Theory \textbf{84} (2016), no.~3, 395--418.
+
+\bibitem{KS}
+R.~Killip and B.~Simon, \emph{Sum rules for Jacobi matrices and their applications to spectral theory}, Ann. of Math. (2) \textbf{158} (2003), no.~1, 253--321.
+
+\bibitem{Ku04}
+S.~Kupin, \emph{On a spectral property of Jacobi matrices}, Proc. Amer. Math. Soc. \textbf{132} (2004), no.~5, 1377--1383.
+
+\bibitem{Ku05}
+S.~Kupin, \emph{Spectral properties of Jacobi matrices and sum rules of special form}, J. Funct. Anal. \textbf{227} (2005), no.~1, 1--29.
+
+\bibitem{LNS}
+A.~Laptev, S.~Naboko and O.~Safronov, \emph{On new relations between spectral properties of Jacobi matrices and their coefficients}, Comm. Math. Phys. \textbf{241} (2003), no.~1, 91--110.
+
+\bibitem{Lu13}
+M.~Lukic, \emph{On a conjecture for higher-order Szeg\H{o} theorems}, Constr. Approx. \textbf{38} (2013), no.~1, 161--169; arXiv:1210.6953.
+
+\bibitem{NPVY}
+F.~Nazarov, F.~Peherstorfer, A.~Volberg and P.~Yuditskii, \emph{On generalized sum rules for Jacobi matrices}, Int. Math. Res. Not. \textbf{2005}, no.~3, 155--186; arXiv:math/0311469 (numbering as in version~3 on arXiv).
+
+\bibitem{Ra}
+E.~A.~Rakhmanov, \emph{On the asymptotics of the ratio of orthogonal polynomials. II}, Math. USSR-Sb. \textbf{46} (1983), no.~1, 105--117.
+
+\bibitem{Si04}
+B.~Simon, \emph{A canonical factorization for meromorphic Herglotz functions on the unit disk and sum rules for Jacobi matrices}, J. Funct. Anal. \textbf{214} (2004), no.~2, 396--409.
+
+\bibitem{Si1}
+B.~Simon, \emph{Orthogonal Polynomials on the Unit Circle, Part~1: Classical Theory}, Amer. Math. Soc. Colloq. Publ. \textbf{54}, Part~1, Amer. Math. Soc., Providence, RI, 2005.
+
+\bibitem{Si2}
+B.~Simon, \emph{Orthogonal Polynomials on the Unit Circle, Part~2: Spectral Theory}, Amer. Math. Soc. Colloq. Publ. \textbf{54}, Part~2, Amer. Math. Soc., Providence, RI, 2005.
+
+\bibitem{Yan26}
+J.~Yan, \emph{A mixed-resonance counterexample to the Lukic conjecture}, unrefereed preprint, 2026, arXiv:2607.26419.
+
+\bibitem{Yu}
+P.~Yuditskii, \emph{Killip--Simon problem and Jacobi flow on GMP matrices}, Adv. Math. \textbf{323} (2018), 811--865; arXiv:1505.00972.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,9 @@
+(a) Jacobian: -144*(4*a**3 + c)/(a**3 + c)**4  claimed: -144(4a^3+c)/(a^3+c)^4 ; difference 0
+(b) degree 2: order-of-derivative parts that are total derivatives (0..8): [True, True, True, True, True, True, True, True, False]  -> symbol vanishes at (0,..,0) to order 8 (claimed >= 8)
+(b) degree 3: order-of-derivative parts that are total derivatives (0..6): [True, True, True, True, True, True, False]  -> symbol vanishes at (0,..,0) to order 6 (claimed >= 6)
+(b) degree 4: order-of-derivative parts that are total derivatives (0..4): [True, True, True, True, False]  -> symbol vanishes at (0,..,0) to order 4 (claimed >= 4)
+(b) degree 5: order-of-derivative parts that are total derivatives (0..2): [True, True, False]  -> symbol vanishes at (0,..,0) to order 2 (claimed >= 2)
+(c) coefficient of r at order T^0: 0
+(c) coefficient of r at order T^1: 0
+(c) coefficient of r at order T^2: 16*Derivative(v(X), X)**2
+(c) quadratic part in r (symbol at pi): 256*R**2  = 1/2 A(-2) R^2 * 2 entries per site expected: 256 R^2

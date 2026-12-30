@@ -1,0 +1,7 @@
+gradient check 2.757488459792512e-09
+amp=0.1 M=176: min H/N = 0.0006 (soliton at 2:0.0021, soliton at -2:0.0021, opposite sign at -2:0.0006, both:0.0021, wave:0.4727, wave at pi:0.0011); max H/N = 26.75
+amp=0.1 M=354: min H/N = 0.0006 (soliton at 2:0.0102, soliton at -2:0.0009, opposite sign at -2:0.0006, both:0.0009, wave:0.2900, wave at pi:0.0007); max H/N = 29.46
+amp=0.1 M=708: min H/N = 0.0006 (soliton at 2:0.0102, soliton at -2:0.0009, opposite sign at -2:0.0006, both:0.0009, wave:0.0028, wave at pi:0.0008); max H/N = 33.19
+amp=0.05 M=250: min H/N = 0.0009 (soliton at 2:0.0085, soliton at -2:0.0023, opposite sign at -2:0.0011, both:0.0022, wave:0.4671, wave at pi:0.0009); max H/N = 21.73
+amp=0.05 M=500: min H/N = 0.0006 (soliton at 2:0.0085, soliton at -2:0.0008, opposite sign at -2:0.0006, both:0.0008, wave:0.4084, wave at pi:0.0007); max H/N = 21.95
+amp=0.05 M=1000: min H/N = 0.0006 (soliton at 2:0.0085, soliton at -2:0.0008, opposite sign at -2:0.0006, both:0.0009, wave:0.0074, wave at pi:0.0010); max H/N = 22.00

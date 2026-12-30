@@ -1,0 +1,18 @@
+amp=0.2 M=124
+   soliton: start 0.1392 -> 0.0072 (sup 0.058, fast part 8.1e-04)
+   soliton+pi part: start 0.1771 -> 0.0072 (sup 0.058, fast part 8.0e-04)
+   minus soliton: start 4.2703 -> 0.4418 (sup 0.260, fast part 1.1e-01)
+   two solitons: start 0.1533 -> 0.0074 (sup 0.110, fast part 2.9e-03)
+   wave: start 3.5699 -> 0.4442 (sup 0.260, fast part 1.3e-01)
+amp=0.1 M=176
+   soliton: start 0.1386 -> 0.0075 (sup 0.086, fast part 1.7e-03)
+   soliton+pi part: start 0.1801 -> 0.0075 (sup 0.086, fast part 1.7e-03)
+   minus soliton: start 4.5348 -> 0.5295 (sup 0.130, fast part 6.5e-02)
+   two solitons: start 0.1522 -> 0.0070 (sup 0.085, fast part 1.7e-03)
+   wave: start 4.0075 -> 0.4663 (sup 0.130, fast part 6.5e-02)
+amp=0.05 M=248
+   soliton: start 0.1382 -> 0.0068 (sup 0.043, fast part 4.4e-04)
+   soliton+pi part: start 0.1821 -> 0.0068 (sup 0.043, fast part 4.4e-04)
+   minus soliton: start 4.6764 -> 0.4789 (sup 0.065, fast part 2.3e-02)
+   two solitons: start 0.1516 -> 0.0071 (sup 0.043, fast part 4.4e-04)
+   wave: start 4.2521 -> 0.4789 (sup 0.065, fast part 2.3e-02)
