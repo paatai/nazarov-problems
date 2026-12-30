@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+(output of a run of the merger)
+symmetric, h|I| = 3.14: max N(E)/c_n = 0.4645 (<= 1), max N(E)/N(J) = 0.9987
+general,   h|I| = 2.19: max N(E)/c_n = 0.4971 (<= n), max N(E)/N(J) = 0.9997
+Lemma 5.1: coarse max(left - right) = 3.8e-04; 7 cases above -0.01, with 300000 points per interval: max = -3.4e-04

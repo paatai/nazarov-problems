@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+Lemma 5.1: largest (left side - right side) in 4000 cases: 0.00000 (claimed <= 0)

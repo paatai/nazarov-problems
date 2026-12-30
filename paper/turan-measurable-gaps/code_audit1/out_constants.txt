@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+-2 log cos 1.095                                     1.56156927549  <= 1.562  True
+1.562 < pi/2                                         1.562  <= 1.5707963267949  True
+2 arccos(e^(-pi/4)) = 2.1947406687
+Lemma 5.1: slope                                     1.19466851657  <= 1.1947  True
+Lemma 5.1: intercept                                 2.81303659845  <= 2.8131  True
+min over a of 2.8131 + 1.1947 a - e^l(a): 0.0001106227
+grad Y                                               0.296496684424  <= 0.2966  True
+G(0), Jensen                                         3.01855345718  <= 3.0186  True
+   G(0) exact 3.00244186374
+oscillation of G                                     3.01010507748  <= 3.0102  True
+3/(4 pi) 3.0102                                      0.718632314543  <= 0.7187  True
+coefficient of m in |g|                              5.7466  <= 5.75  True
+coefficient of S in |g|                              2.5581593171  <= 2.56  True
+12.496                                               12.495725  <= 12.496  True
+8.4311                                               8.43105724494  <= 8.4311  True
+final constant                                       20.9877060404  <= 21  True
+c_n(r)^2 / (n rho^(n-1))^2: max 1.0   c_n(r)^2/(4r)^(2n-2): max 1.0  (n <= 60)

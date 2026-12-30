@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+h(b-a) = 2.6000, n <= 7, no symmetry: 3324 configurations, wrong signs: 0, smallest value 5.718e-5
+h(b-a) = 3.0000, n <= 7, no symmetry: 3706 configurations, wrong signs: 0, smallest value 6.032e-5
+h(b-a) = 3.1415, n <= 7, no symmetry: 3645 configurations, wrong signs: 0, smallest value 6.159e-5

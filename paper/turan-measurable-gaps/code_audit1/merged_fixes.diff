@@ -1,0 +1,101 @@
+Curated by Paata Ivanisvili
+--- a/paper/turan-measurable-gaps/main.tex
++++ b/paper/turan-measurable-gaps/main.tex
+@@ -45,14 +45,14 @@
+ \begin{equation}\label{eq:nazarov}
+ \sup_I|p|\le\Bigl(\frac{A\,|I|}{|E|}\Bigr)^{n-1}\sup_E|p|
+ \end{equation}
+-for all bounded intervals $I$ and all measurable sets $E\subset I$ with $|E|>0$, where $A$ is an absolute constant and $|\cdot|$ denotes the Lebesgue measure. Nazarov has $A=316$. For algebraic polynomials of degree $n-1$ in place of $p$ the inequality is true with $A=4$, by the inequality of Remez \cite{Re}. No smaller absolute constant is possible, also for exponential sums, because polynomials are limits of exponential sums whose frequencies tend to $0$. It is not known whether $A=4$ is possible for all exponential sums. This is true if $E$ is an interval \cite[Theorem~1.3]{L2}, if the frequencies belong to an arithmetic progression with $n$ terms \cite[Theorem~1.1]{L3}, and if $p$ is a product of $n-1$ factors with two terms \cite[Theorem~1.2]{L3}. In this paper we prove \eqref{eq:nazarov} with $A=4$, up to a factor $n$, for all lists of frequencies without large gaps. For arbitrary real frequencies we prove it with $A=21$.
++for all bounded intervals $I$ and all measurable sets $E\subset I$ with $|E|>0$, where $A$ is an absolute constant and $|\cdot|$ denotes the Lebesgue measure. Nazarov has $A=316$. For algebraic polynomials of degree $n-1$ in place of $p$ the inequality is true with $A=4$, by the inequality of Remez \cite{Re}. No smaller absolute constant is possible, also for exponential sums, because polynomials are limits of exponential sums whose frequencies tend to $0$. It is not known whether $A=4$ is possible for all exponential sums. This is true if $E$ is an interval \cite[Theorem~1.3]{L2}, if the frequencies belong to an arithmetic progression with $n$ terms \cite[Theorem~1.1]{L3}, and if $p$ is a product of $n-1$ factors with two terms \cite[Theorem~1.2]{L3} (here $n$ need not be the number of terms). In this paper we prove \eqref{eq:nazarov} with $A=4$, up to a factor $n$, for all lists of frequencies without large gaps, and without this factor for symmetric lists. For arbitrary real frequencies we prove it with $A=21$.
+ 
+ \subsection{Results}\label{ss:results}
+ For $n\ge1$ and $r\ge1$ let
+ \[
+ c_n(r)=\Bigl(\sum_{k=0}^{n-1}(2k+1)P_k(2r-1)^2\Bigr)^{1/2},\qquad\rho(r)=2r-1+2\sqrt{r^2-r},
+ \]
+-where $P_k$ are the Legendre polynomials. The function $c_n$ is increasing. For intervals $J\subset I$ and all real frequencies we have, by \cite[Theorem~1.3]{L2} and by Laplace's formula for $P_k$, which gives $P_k(2r-1)\le\rho(r)^k$,
++where $P_k$ are the Legendre polynomials. The function $c_n$ is increasing. For intervals $J\subset I$ and all real frequencies we have, by \cite[Theorem~1.3 and its proof]{L2} and by Laplace's formula for $P_k$, which gives $P_k(2r-1)\le\rho(r)^k$,
+ \begin{equation}\label{eq:interval}
+ \sup_I|p|\le c_n\Bigl(\frac{|I|}{|J|}\Bigr)\sup_J|p|,\qquad c_n(r)\le\min\bigl\{n\,\rho(r)^{n-1},\,(4r)^{n-1}\bigr\}.
+ \end{equation}
+@@ -102,16 +102,18 @@
+ 
+ \emph{Moving zeros.} For algebraic polynomials the comparison of $E$ with an interval of the same length is a classical proof of the inequality of Remez. It is called a Markov-type ``moving zeroes'' argument in \cite[Section~2]{NSV}. If a zero of a polynomial $q$ moves, then the quotient $|q(x)/q(x^*)|$ is a monotone function of this zero between $x^*$ and $x$, and also outside. For exponential sums this monotonicity is not clear, and in general it is false. We prove it for lists without large gaps.
+ 
+-\emph{Zeros.} Langer \cite{La} proved that $p\not\equiv0$ has at most $n-1+(\lambda_n-\lambda_1)l/2\pi$ zeros in an open vertical strip of width $l$; see also \cite[Lemma~1.3]{N2}. Lemma~\ref{lem:zeros} is a refinement of this bound. It shows that there are at most $n-1$ zeros if all gaps are at most $\pi/l$. For real spaces of exponential sums the largest length of an interval on which no function has too many zeros is called the critical length, see Troch \cite{Tr} and Carnicer, Mainar and Pe\~na \cite{CMP}. The general lower bounds that we know depend on the largest frequency and not on the gaps.
++\emph{Zeros.} Langer \cite{La} proved that $p\not\equiv0$ has at most $n-1+(\lambda_n-\lambda_1)l/2\pi$ zeros in an open vertical strip of width $l$; see also \cite[Lemma~1.3]{N2}. Voorhoeve \cite{Vo} refined this bound by means of the angles between neighbouring terms of $p$. Lemma~\ref{lem:zeros} is contained in his Theorems~2 and~3, and by his Corollary~3 there are at most $n-1$ zeros if all gaps are smaller than $\pi/l$. We give a short proof, because we also need the case of equality (Lemma~\ref{lem:monotone}). For real spaces of exponential sums the largest length of an interval on which no function has too many zeros is called the critical length, see Troch \cite{Tr} and Carnicer, Mainar and Pe\~na \cite{CMP}.
+ 
+-\emph{Univalent functions.} The quotient of two functions $u,v$ takes no value twice if and only if no nontrivial linear combination of $u$ and $v$ has two zeros. This observation is well known from the work of Nehari \cite{Ne} on linear differential equations of second order. We apply it to sums with $n-2$ common zeros.
++\emph{Univalent functions.} The quotient of two functions $u,v$ takes no value twice if and only if no nontrivial linear combination of $u$ and $v$ has two zeros besides the common zeros of $u$ and $v$. This observation is well known from the work of Nehari \cite{Ne} on linear differential equations of second order. We apply it to sums with $n-2$ common zeros.
+ 
+ \subsection{Idea of the proof}\label{ss:idea}
+-Let $p$ be given, and let $x\in I$ lie to the right of $E$. We write $p(x)=\sum_jp(t_j)\ell_j(x)$ with $n$ nodes $t_j\in E$ and the Lagrange functions $\ell_j$. Let $J$ be the interval of length $|E|$ at the left end of $I$. The nodes are chosen such that they are mapped to good nodes of $J$ if the gaps of $E$ are closed. In a coordinate system that moves with $t_j$ all other nodes move towards $t_j$. By the monotonicity mentioned above $|\ell_j(x)|$ does not decrease. So it is enough to know the inequality for the interval $J$, and this is \eqref{eq:interval}. The monotonicity is proved in Section~\ref{s:moving}. There we use that $f=u/v$ is univalent in a strip, where $u$ and $v$ span the space of all sums that vanish at $n-2$ given points. The derivative that we need is the real part of an expression that is invariant under M\"obius transformations of $f$, and Goluzin's inequality shows that its argument is smaller than $\pi/2$ if $h|I|\le2.19$, where $h$ is the largest gap. The proof of Theorem~\ref{thm:all} in Section~\ref{s:all} is independent of this. It uses only Langer's bound and Tur\'an's lemma for intervals.
++Let $p$ be given, and let $x\in I$ lie to the right of $E$. We write $p(x)=\sum_jp(t_j)\ell_j(x)$ with $n$ nodes $t_j\in E$ and the Lagrange functions $\ell_j$. Let $J$ be the interval of length $|E|$ at the left end of $I$. The nodes are chosen such that they are mapped to good nodes of $J$ if the gaps of $E$ are closed. In a coordinate system that moves with $t_j$ all other nodes move towards $t_j$. By the monotonicity mentioned above $|\ell_j(x)|$ does not decrease. So it is enough to know the inequality for the interval $J$, and this is \eqref{eq:interval}. The monotonicity is proved in Section~\ref{s:moving}. There we use that $f=u/v$ is univalent in a strip, where $u$ and $v$ span the space of all sums that vanish at $n-2$ given points. The derivative that we need is the real part of an expression that is invariant under M\"obius transformations of $f$, and Goluzin's inequality shows that, up to a real factor of known sign, its argument is smaller than $\pi/2$ in absolute value if $h|I|\le2.19$, where $h$ is the largest gap. The proof of Theorem~\ref{thm:all} in Section~\ref{s:all} is independent of this. It uses only Langer's bound and Tur\'an's lemma for intervals.
+ 
+ \section{Zeros in vertical strips}\label{s:zeros}
+ Let $\Lambda=\{\lambda_1<\dots<\lambda_n\}$ be a set of real numbers and let $\HL$ be the span of the functions $e^{i\lambda_jz}$, $z\in\C$. The numbers $\mu_j=\lambda_{j+1}-\lambda_j$, $1\le j<n$, are called the gaps of $\Lambda$. Zeros are counted with multiplicities. For $p(z)=\sum_jc_je^{i\lambda_jz}$ with $c_j\ne0$ for all $j$ and for $x\in\R$ let $\ang_j(x)\in[0,\pi]$ be the angle between the complex numbers $c_je^{i\lambda_jx}$ and $c_{j+1}e^{i\lambda_{j+1}x}$.
+ 
++The next lemma and part (b) of the corollary after it are due to Voorhoeve \cite[Theorems~2 and~3, Corollary~3]{Vo}.
++
+ \begin{lemma}\label{lem:zeros}
+ Let $p(z)=\sum_jc_je^{i\lambda_jz}$ with $c_j\ne0$ for all $j$.
+ \begin{enumerate}
+@@ -196,7 +198,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-Let $x_j=\sum_\mu\gamma_\mu z_\mu^j$ and $y_j=\sum_\mu\delta_\mu z_\mu^j$, $j\ge1$. Then $Q(\gamma)=\sum_{j\ge1}|x_j|^2/j$ and $Q(\delta)=\sum_{j\ge1}|y_j|^2/j$. The function $g(\zeta)=\sum_\mu\gamma_\mu F(\zeta,z_\mu)=\sum_{j\ge0}g_j\zeta^j$ is holomorphic in $\D$. Let $\max_\mu|z_\mu|<R<1$, and let $\Gamma$ be the image of the circle $|\zeta|=R$ under $G$. The complement $M$ of $G(\{|\zeta|<R\})$ in the sphere is simply connected. Since $\sum_\mu\gamma_\mu=0$, the function $\Psi(w)=\sum_\mu\gamma_\mu\log(w-G(z_\mu))$ has a holomorphic branch in a neighbourhood of $M$, also at $\infty$. For $|\zeta|$ close to $R$ we have, up to a constant,
++Let $x_j=\sum_\mu\gamma_\mu z_\mu^j$ and $y_j=\sum_\mu\delta_\mu z_\mu^j$, $j\ge1$. Then $Q(\gamma)=\sum_{j\ge1}|x_j|^2/j$ and $Q(\delta)=\sum_{j\ge1}|y_j|^2/j$. The function $g(\zeta)=\sum_\mu\gamma_\mu F(\zeta,z_\mu)=\sum_{j\ge0}g_j\zeta^j$ is holomorphic in $\D$. Let $\max_\mu|z_\mu|<R<1$, and let $\Gamma$ be the image of the positively oriented circle $|\zeta|=R$ under $G$. The complement $M$ of $G(\{|\zeta|<R\})$ in the sphere is simply connected. Since $\sum_\mu\gamma_\mu=0$, the function $\Psi(w)=\sum_\mu\gamma_\mu\log(w-G(z_\mu))$ has a holomorphic branch in a neighbourhood of $M$, also at $\infty$. For $|\zeta|$ close to $R$ we have, up to a constant,
+ \[
+ \Psi(G(\zeta))=g(\zeta)+\sum_\mu\gamma_\mu\log\Bigl(1-\frac{z_\mu}\zeta\Bigr)=g(\zeta)-\sum_{j\ge1}\frac{x_j}j\,\zeta^{-j}.
+ \]
+@@ -204,9 +206,11 @@
+ \[
+ 0\le\int_M|\Psi'|^2\,dA=-\frac1{2i}\int_\Gamma\overline\Psi\,d\Psi=\pi\Bigl(\sum_{j\ge1}\frac{|x_j|^2}jR^{-2j}-\sum_{j\ge1}j|g_j|^2R^{2j}\Bigr).
+ \]
+-For $R\to1$ we get $\sum_jj|g_j|^2\le Q(\gamma)$. Finally $\sum_{\mu,\nu}\gamma_\mu\delta_\nu F(z_\mu,z_\nu)=\sum_\nu\delta_\nu g(z_\nu)=\sum_{j\ge1}g_jy_j$, and the claim follows from the Cauchy--Schwarz inequality.
++For $R\to1$ we get $\sum_jj|g_j|^2\le Q(\gamma)$. Finally, since $F(z,\zeta)=F(\zeta,z)$ and $\sum_\nu\delta_\nu=0$, we have $\sum_{\mu,\nu}\gamma_\mu\delta_\nu F(z_\mu,z_\nu)=\sum_\nu\delta_\nu g(z_\nu)=\sum_{j\ge1}g_jy_j$, and the claim follows from the Cauchy--Schwarz inequality.
+ \end{proof}
+ 
++For $G(z)=z/(1-z)^2$, real points $z_\mu$ and real $\gamma=\delta$ there is equality, because in this case $F(z,\zeta)=\log(1-z\zeta)-2\log(1-z)-2\log(1-\zeta)$.
++
+ \begin{lemma}\label{lem:sign}
+ Suppose that
+ \begin{enumerate}
+@@ -233,7 +237,7 @@
+ \end{proof}
+ 
+ \begin{remark}\label{rem:number}
+-The proof of (a) works for $h(b-a)<2\arccos(e^{-\pi/4})=2.1947\ldots$ In numerical experiments the sign rule was true also for larger values of $h(b-a)$.
++The proof of (a) works for $h(b-a)<2\arccos(e^{-\pi/4})=2.1947\ldots$ In numerical experiments with at most $7$ frequencies the sign rule was true also for larger values of $h(b-a)$, up to $3.14$.
+ \end{remark}
+ 
+ \section{Closing the gaps of \texorpdfstring{$E$}{E}}\label{s:closing}
+@@ -338,7 +342,7 @@
+ We divide by $\tau'/\tau$ and let $c\to c^*$. Since $p(c^*)\ne0$, this gives $\log|p(c^*)|-M\le m$, and so $W(c^*,c^*)\le m$. This contradicts \eqref{eq:Wmax}.
+ 
+ \subsection{Removal of an extreme frequency}\label{ss:removal}
+-The function $W$ and the statement $(S_m)$ do not change under affine changes of the variable, and if $p$ is multiplied by a constant or by $e^{i\lambda t}$. So let $x^*=0$, $b=1$, $p(0)=1$, and let $-\frac S2$ and $\frac S2$ be the smallest and the largest frequency of $p$. We write $E$ for the set $E\cap[c^*,1]\subset(0,1]$ and put $\delta=|E|\le1$. The function $x\mapsto W(x,c^*)$ has a maximum over $(-\infty,c^*]$ at the interior point $0$. Therefore
++The function $W$ and the statement $(S_m)$ do not change under increasing affine changes of the variable, and if $p$ is multiplied by a constant or by $e^{i\lambda t}$. So let $x^*=0$, $b=1$, $p(0)=1$, and let $-\frac S2$ and $\frac S2$ be the smallest and the largest frequency of $p$. We write $E$ for the set $E\cap[c^*,1]\subset(0,1]$ and put $\delta=|E|\le1$. The function $x\mapsto W(x,c^*)$ has a maximum over $(-\infty,c^*]$ at the interior point $0$. Therefore
+ \begin{equation}\label{eq:atzero}
+ \re p'(0)=-m,\qquad|p(t)|\le(1+|t|)^m\quad(t\le0),
+ \end{equation}
+@@ -361,7 +365,7 @@
+ \end{equation}
+ 
+ \subsection{Growth of \texorpdfstring{$p$}{p}}\label{ss:growth}
+-Let $K=\log(4e)$. Tur\'an's lemma \cite{Tu} for intervals $J\subset I$ is the inequality
++Let $K=\log(4e)$. Tur\'an's lemma \cite{Tu} for intervals $J\subset I$ (it also follows from \eqref{eq:interval}) is the inequality
+ \[
+ \sup_I|p|\le\Bigl(\frac{4e|I|}{|J|}\Bigr)^m\sup_J|p| .
+ \]
+@@ -459,6 +463,9 @@
+ \bibitem[Tu]{Tu}
+ P.~Tur\'an, \emph{Eine neue Methode in der Analysis und deren Anwendungen}, Akad\'emiai Kiad\'o, Budapest, 1953.
+ 
++\bibitem[Vo]{Vo}
++M.~Voorhoeve, \emph{A generalization of Descartes' rule}, J. London Math. Soc. (2) \textbf{20} (1979), no.~3, 446--456. We use the numbering of the preprint ZW 115/78, Mathematisch Centrum, Amsterdam, 1978.
++
+ \end{thebibliography}
+ 
+ \end{document}

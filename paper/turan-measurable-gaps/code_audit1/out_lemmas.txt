@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Lemma 3.2: largest |bilinear form| / (Q Q)^(1/2): {'z+cz^2': 0.828264, 'koebe': 1.0, 'moebius': 0.0, 'odd': 1.0}
+Lemma 2.3: smallest Re q'/q on the right line: 1.31263e-8 (claimed >= 0)
+Lemma 3.3: h(b-a) = 2.1900, symmetric False: (violations, largest wrong-sign value) = (0, '-9.8796e-5')
+Lemma 3.3: h(b-a) = 3.1415, symmetric True: (violations, largest wrong-sign value) = (0, '-0.0002104')
+Lemma 3.3: h(b-a) = 2.6000, symmetric False: (violations, largest wrong-sign value) = (0, '-0.00016836')
+Lemma 3.3: h(b-a) = 3.1415, symmetric False: (violations, largest wrong-sign value) = (0, '-0.00041289')

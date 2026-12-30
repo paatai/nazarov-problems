@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+(output of a run of the merger)
+violations {'zeros': 0, 'l23': 0, 'sign': 0, 'l41': 0} of {'zeros': 150, 'l23': 150, 'sign': 1242, 'l41': 2348} | min of normalized |derivative| 0.8141

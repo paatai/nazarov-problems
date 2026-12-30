@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+(output of a run of the merger)
+koebe      max ratio 1.000000 (<= 1)
+strip      max ratio 0.466002 (<= 1)
+halfplane  max ratio 0.000000 (<= 1)
+id         max ratio 0.000000 (<= 1)
+poly       max ratio 0.820517 (<= 1)
+cubic      max ratio 0.578801 (<= 1)
+slit2      max ratio 0.998104 (<= 1)
+exp        max ratio 0.841864 (<= 1)

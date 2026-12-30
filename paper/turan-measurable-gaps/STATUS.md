@@ -2,48 +2,57 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/turan-measurable-gaps (problem N129)
 
-Status: DRAFT, paper audit pending
+Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-"Turán's lemma for measurable sets: frequencies without large gaps". Version 1, 30 December 2026, 00:17 PT, 10 pages, amsart, 13 references. Target: `targets/turan-measurable-all-ratios`.
+"Turán's lemma for measurable sets: frequencies without large gaps". **Version 1.1**, 30 December 2026, 1:00 AM PT, 10 pages, amsart, 14 references. Target: `targets/turan-measurable-all-ratios`.
 
 | file | md5 |
 |---|---|
-| main.tex | f8c1298b853955379442a32d41575718 |
-| main.pdf | 53b9bd8ac133428243b7ee9000762fd9 (contains a time stamp) |
+| main.tex | f40a88bf20885836dae214f1cf9573ab (audited version 1: f8c1298b853955379442a32d41575718) |
+| main.pdf | 4487a4aa0abd013ea68d71bc02c42c1a (contains a time stamp, changes with every build) |
+| AUDIT_paper_1.md | 4c430a25d45cb8d229827545eab077b4: ACCEPT WITH FIXES (paper: 0 fatal, 0 major, 1 minor, 1 cosmetic; sheet: 1 minor, 1 cosmetic); programs with outputs in `code_audit1/` |
+| AUDIT_paper_2.md | 40f22d2e3ce60187a6763a2960560af9: ACCEPT WITH FIXES (paper: 0 fatal, 0 major, 1 minor, 3 cosmetic; sheet: 1 minor); programs in `code_audit2/`, outputs from runs of the merger |
 
-Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull boxes.
+Both auditors read all proofs line by line and derived the main steps again, without knowledge of the other report. No statement and no constant was wrong. The fixes concern one credit, one false sentence in Section 1.3 that no proof uses, and wording. All 49 numbers of sections, statements and equations are unchanged. Merged by paper auditor 1, who has written no part of the paper.
 
-## Sources
+Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull boxes.
 
-| source | md5 |
-|---|---|
-| C: constructor_C.md | cde07cbbd718a64d9069a11e55d4a11f |
-| H: hostile audit, n129_C_audit_hostile.md | 215f40f4c29378d16cdd5c0a6a8b9520 |
-| B: blind reconstruction, n129_C_blind_reconstruction.md | e6e801dd27035ba2f774e5deb6889712 |
+## What is proved, and who has checked the printed proof
 
-I = integrator, the author of this text; he took part in none of the checks.
+C = `constructor_C.md`, H = hostile audit, B = blind reconstruction, I = integrator (author of the text), P1, P2 = the two paper audits.
 
-## What is proved, and where the printed proof comes from
+| statement | printed proof | checked by |
+|---|---|---|
+| Lemma 2.1, Corollary 2.2 | B; known, due to Voorhoeve (1979) except for part (a) of the corollary (Langer) | I, P1, P2 |
+| Lemma 2.3 (case of equality) | B | I, P1, P2 |
+| Lemma 3.1 | C, B | H, I, P1, P2 |
+| Lemma 3.2 (Goluzin) | I (area method) | P1, P2: derived again, VALID |
+| Lemma 3.3, Remark 3.4 | B | I, P1, P2 (H: proof of C) |
+| Lemma 4.1, choice of the nodes | B | I, P1, P2 |
+| Theorems 1.1, 1.2 | B | I, P1, P2 (H: proof of C) |
+| Corollary 1.3 | C, B | H, I, P1, P2 |
+| Theorem 1.4 (constant 21) | C | H, I, P1, P2. B has another proof with 200 in place of 21 |
+| Remark 4.2 | H, shortened | I, P1, P2 |
 
-| statement | name in C | printed proof | checked by |
-|---|---|---|---|
-| Lemma 2.1, Corollary 2.2 | Lemma Z, Z1 | B | H (proof of C), I |
-| Lemma 2.3 (case of equality) | not in C | B | I |
-| Lemma 3.1 (univalence) | Lemma 6.2 | C, B | H, I |
-| Lemma 3.2 (Goluzin, bilinear form) | (6.3) | I (area method; C and B quote the inequality) | statement: H, test; **printed proof: I only** |
-| Lemma 3.3 (sign rule) | Lemma 6.3, Proposition M | B | H (proof of C), I |
-| Lemma 4.1 and the choice of the nodes | not in C (C closes the gaps by a variational argument, Proposition 7.1) | B | I |
-| Theorem 1.1 | Theorem G; factor c_n(r) from H, Issue 5 | B | H (proof of C), I |
-| Theorem 1.2 | Theorem S; c_n(r) from H | B | H (proof of C), I |
-| Corollary 1.3 | Theorem F | C, B | H, I |
-| Theorem 1.4, constant 21 | Theorems U, U' | C | H (every line), I; **B proves it with 200 in place of 21, by another proof** |
-| Remark 4.2 (closing gaps fails for some progressions) | H, Issue 4 | H, shortened | I |
+## Points of the two paper audits
 
-## Points that a paper auditor should attack first
+| item | place | what was done |
+|---|---|---|
+| audit 1, issue 1 (minor) | Section 1.3 "Zeros"; before Lemma 2.1; references | Lemma 2.1 and Corollary 2.2(b) are credited to Voorhoeve; the sentence that the known lower bounds do not depend on the gaps is deleted |
+| audit 2, issue 1 (minor) | Section 1.3 "Univalent functions" | "besides the common zeros of u and v" |
+| audit 1, issue 2 (cosmetic) | Lemma 3.2, proof | orientation of Γ; symmetry of F |
+| audit 2, issue 2 (cosmetic) | Section 1.4 | "up to a real factor of known sign … in absolute value" |
+| audit 2, issue 3 (cosmetic) | Section 5.4 | "increasing affine changes" |
+| audit 2, issue 4 (cosmetic) | Section 1.2, before (1.2) | "Theorem 1.3 and its proof" |
+| audit 1, option 1 = audit 2, O3 | Section 5.5 | Turán's lemma for intervals also follows from (1.2) |
+| audit 1, option 2 | after Lemma 3.2 | the case of equality, with its reason |
+| audit 1, option 3 | Remark 3.4 | what was tested: at most 7 frequencies, h(b−a) up to 3.14 (`code_audit1/signrule_large.py`, 10675 configurations) |
+| audit 2, O1, O2 | Section 1.1 | symmetric lists need no factor; for products n need not be the number of terms |
 
-1. Lemma 3.2: the area argument, the branch of Ψ at ∞, the sign in Green's formula, the limit R → 1.
-2. Lemma 2.3: strict inequality if a coefficient is 0; the use on real intervals.
-3. Lemma 4.1: order of the moves; Lemma 3.3 is used with x* = t_j. The map σ of E' onto J.
-4. Proof of Theorem 1.2: alternation in V₀; the sign of ℓ_j(x; t'); all evaluation points are brought to x by Lemma 2.3.
-5. Section 5: the case k = m near c = b; the case x* = c*; (5.4) for the cut set; the numbers in 5.6 (interval check: `code_integration/const21.py`).
-6. Sections 1.1 and 1.3: opened by I: Friedland (arXiv, Theorem 1.2), Nazarov–Sodin–Volberg (arXiv, Section 2). Data checked in Crossref: Carnicer–Mainar–Peña, Langer, Nehari, Troch. Not opened: Goluzin, Boole, Turán, Remez, Nazarov 1993 (quoted from the sheet and the companion papers).
+Every point of both reports on the paper was taken over. Three points on which the reports differ were decided with a proof or at the source: see CHANGES.md of the merge, part 3. Points on the sheet N129: SHEET_N129.md of the merge.
+
+**Not opened by the auditors:** Goluzin, Boole, Turán, Remez, Nazarov 1993, and the journal version of Voorhoeve (the preprint ZW 115/78 was read). No proof depends on them, except through the classical theorems of Descartes, Banach and Boole.
+
+## Older records
+
+Version 1 (30 December 2026, 00:17 PT, 10 pages, 13 references): the audited draft, commit 9e475d35b. Sources: `constructor_C.md` md5 cde07cbbd718a64d9069a11e55d4a11f; hostile audit 215f40f4c29378d16cdd5c0a6a8b9520; blind reconstruction e6e801dd27035ba2f774e5deb6889712. The integrator took part in none of these checks. Crossref data were compared for Carnicer–Mainar–Peña, Langer, Nehari, Troch and (audit 1) Voorhoeve. Interval check of the constant 21: `targets/turan-measurable-all-ratios/code_integration/const21.py`.

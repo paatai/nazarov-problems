@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Theorem 1.2 (symmetric, gaps <= pi): max value/c_n(r) = 0.5502, value/(21 r)^(n-1) = 0.0743, at (2, np.float64(1.59))
+Theorem 1.1 (gaps <= 2.19): max value/c_n(r) = 0.4865 (allowed: n), value/(21 r)^(n-1) = 0.0671, at (3, np.float64(5.84))
+gaps up to 12, no theorem with 4 (only Theorem 1.4): max value/c_n(r) = 0.2692, value/(21 r)^(n-1) = 0.0266, at (3, np.float64(1.9))
