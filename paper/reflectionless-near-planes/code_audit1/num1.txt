@@ -1,0 +1,27 @@
+Curated by Paata Ivanisvili
+(1) half space of R^n, density dist^b; field = C x^(1+b-e)+const, e=s-n+1
+  n=2 s=1.5: b=+0.25 C=-2.58494e-26  b=-0.75 C=0.0  b=+0.30 C=-0.642829  admissible range b<0.50
+  n=2 s=1.2: b=+0.10 C=-2.47243e-15  b=-0.90 C=0.0  b=+0.30 C=3.61242  admissible range b<0.20
+  n=3 s=2.7: b=+0.35 C=-5.16988e-26  b=-0.65 C=0.0  b=+0.30 C=0.448766  admissible range b<0.70
+  n=1 s=1.5: b=+0.75 C=5.16988e-26  b=-0.25 C=0.0  b=+0.30 C=-6.49386  admissible range b<1.50
+  n=2 s=2.4: b=+0.70 C=5.16988e-26  b=-0.30 C=0.0  b=+0.30 C=-11.3125  admissible range b<1.40
+  direct F(0.3)-F(1) = -0.0249 (cut-off 1e7, tail O(Y^(b-e)) = 0.0249)
+  direct F(2.0)-F(1) = 0.0356 (cut-off 1e7, tail O(Y^(b-e)) = 0.0356)
+  direct F(5.0)-F(1) = 0.1423 (cut-off 1e7, tail O(Y^(b-e)) = 0.1423)
+(2) light double planes between heavy planes
+  m=1 s=1.5 R=3: h=0.97912, force 2.7e-24; D/A at r=2 sqrt R is of the order 0.155
+  m=1 s=1.5 R=30: h=1.114335, force 2.3e-23; D/A at r=2 sqrt R is of the order 0.0276
+  m=1 s=1.5 R=300: h=1.119214, force 1.1e-23; D/A at r=2 sqrt R is of the order 0.0049
+  m=1 s=1.5 R=3000: h=1.119367, force 2.6e-21; D/A at r=2 sqrt R is of the order 0.000872
+  m=1 s=1.9 R=3: h=0.8791731, force 4.6e-24; D/A at r=2 sqrt R is of the order 0.0944
+  m=1 s=1.9 R=30: h=0.9272411, force 1.7e-23; D/A at r=2 sqrt R is of the order 0.0106
+  m=1 s=1.9 R=300: h=0.9278758, force 3.6e-22; D/A at r=2 sqrt R is of the order 0.00119
+  m=1 s=1.9 R=3000: h=0.9278836, force 1.2e-21; D/A at r=2 sqrt R is of the order 0.000133
+  m=2 s=2.3 R=3: h=1.052074, force 2.3e-24; D/A at r=2 sqrt R is of the order 0.199
+  m=2 s=2.3 R=30: h=1.29845, force 7.8e-24; D/A at r=2 sqrt R is of the order 0.0445
+  m=2 s=2.3 R=300: h=1.314104, force 7.4e-23; D/A at r=2 sqrt R is of the order 0.00997
+  m=2 s=2.3 R=3000: h=1.314896, force 2.1e-21; D/A at r=2 sqrt R is of the order 0.00223
+
+real	0m5.427s
+user	0m4.364s
+sys	0m0.083s

@@ -32,7 +32,7 @@ D(x,r) = r^{−s}ν(B(x,r)), A(x,r) = r∫_{|y−x|>r}|y−x|^{−s−1}dν(y). 
 | 2 (needed) | "exceptional" defined by a measurable event | Proposition 4.4(f) | (f) |
 | 3 | the set G lies in B(z₀,Cr₀) | Theorem K(b) | Theorem 1.1(b) |
 | 4 (needed for random measures) | tame measures; the laws of `riesz-all-dimensions-3`, Theorem 4, live on them | Section 0, Corollary L2, 6.1 | Definition 3.1, Section 9, Remark 10.1 |
-| 5 | the vectors c_j are bounded, they need not tend to 0 | Lemma 4.2 | Lemma 6.2 |
+| 5 | the vectors c_j are bounded, they need not tend to 0 | Lemma 4.2 | Lemma 6.2 (the last sentence of the fix, on the vectors a_j, was missing in the draft; it is in the final version) |
 | 6 | four small precisions | Lemmas 3.1, 4.3, Proposition 5.3, Theorem L | Lemmas 5.1, 6.3, Proposition 8.3, Theorem 1.2 |
 The integrator compared version 2 with the audit line by line: all fixes are there; nothing else was changed in the proofs.
 
@@ -44,10 +44,10 @@ The integrator compared version 2 with the audit line by line: all fixes are the
 5. *Remark 10.1*: the example against K(b) for measures without a density bound (layers of parallel m-planes) is from the list of the hostile auditor.
 6. The blind reader's proofs are not in the paper. They are in `blind_reconstruction_L.md` in full.
 
-**Integrator (third reader):** read the text, the audit and the blind report completely and derived every step again while writing the paper. No error found. Points 2, 3 and 4 above have not been read by anybody else; the paper audits should look at them first.
+**Integrator (third reader):** read the text, the audit and the blind report completely and derived every step again while writing the paper. No error found. Points 2, 3 and 4 above were then read by both paper auditors (30 December 2026), who found them correct. The paper is final (version 1.0, two paper audits, ACCEPT WITH FIXES, all fixes applied).
 
 ## What stays open
-- *N041, N045:* the pairs with d ≥ 59, s > 14, d−s > 14 (a few of them are settled), as before. Part 1 restricts a possible counterexample: a nice reflectionless measure ν ≠ 0 with ∫₀¹D(z,t)² dt/t = ∞ almost everywhere is doubling with constants that depend on s and d only, D ≥ ε₀A at every point and scale, and it is nowhere close to an m-plane or a k-plane. The random reflectionless measures of N041 that are recurrent have these properties, too. Such measures are not excluded: doubling is weaker than the comparability of all balls of the same radius, for which the answer is known (`paper/riesz-comparable-balls`).
+- *N041, N045:* the pairs with d ≥ 59, s > 14, d−s > 14 (a few of them are settled), as before. Part 1 restricts a possible counterexample: a nice reflectionless measure ν ≠ 0 with ∫₀¹D(z,t)² dt/t = ∞ almost everywhere is doubling with constants that depend on s and d only, D ≥ ε₀A at every point and scale, and it is nowhere close to an m-plane or a k-plane. This can happen only for these pairs: the s-Riesz transform is always bounded on L²(ν), and for the other pairs this implies, by `paper/square-function-riesz-all-odd-kernels`, Theorem 1.8(a), that the integral is finite almost everywhere (found by both paper auditors; Section 1.2 of the paper). If s ≤ 3, or s ≥ d−3, or d ≤ 11, the decay in Theorems K(b) and L is known at almost every point (`paper/reflectionless-cubic-identity`, Theorem 5). The random reflectionless measures of N041 that are recurrent have these properties, too. Such measures are not excluded: doubling is weaker than the comparability of all balls of the same radius, for which the answer is known (`paper/riesz-comparable-balls`).
 - Nothing is said about random measures that are not recurrent, and about points with ∫₀¹D² dt/t < ∞ except that light places lie above pieces of dimension larger than s.
 - *N050:* Part 1 gives nothing for integers n. Its proofs use in three places that s is not an integer.
 - All constants come from compactness and are not explicit.

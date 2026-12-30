@@ -2,31 +2,47 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/reflectionless-near-planes
 
-**Status: DRAFT, paper audit pending**
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-"Reflectionless measures near planes". **Version 1.0**, 30 December 2026, 10:14 PT. Problems N041, N045 (both stay PARTIAL; no new pair (s,d) is settled). Target `targets/riesz-near-planes`, Part 1.
+"Reflectionless measures near planes". **Version 1.0, final**, 30 December 2026, 11:36 PT. Problems N041, N045 (both stay PARTIAL; no new pair (s,d) is settled). Target `targets/riesz-near-planes`, Part 1. Second part: `paper/reflectionless-near-planes-2`.
 
 | | |
 |---|---|
-| Pages | 23, 15 references, `amsart` |
-| `main.tex` | md5 `27d3f4fc45f67134788596640769d00f` |
-| Build | `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, largest overfull box 2.0 pt |
-| Sources | `targets/riesz-near-planes/constructor_L_v2.md` (md5 9879e22183cf9c48600a5c1e7f0d22d0; hostile audit VALID WITH FIXES, all built in; blind reconstruction PROVED); `targets/riesz-all-dimensions-5/theorem_N.md` (both checks passed) |
+| Pages | 24, 25 references, `amsart` |
+| `main.tex` | md5 `05e67a78037bf3b73b9eb42c1ccb9c5e` |
+| Build | `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, largest overfull box 3.2 pt |
+| Audits | `AUDIT_paper_1.md` (md5 `6b55861a7806577850ea8371125bdd5b`), `AUDIT_paper_2.md` (md5 `f32d022c5ba3e0265417b3fc633e1af6`), programs of audit 1 in `code_audit1/`. Both: no error in a theorem or a proof |
+| Sources | `targets/riesz-near-planes/constructor_L_v2.md` (hostile audit VALID WITH FIXES, all built in; blind reconstruction PROVED); `targets/riesz-all-dimensions-5/theorem_N.md` (both checks passed) |
 
 **What is new.** Theorem 1.1: a reflectionless measure with ν(B(x,r)) ≤ Λr^s, s not an integer, is nowhere close to a ⌊s⌋-plane; near a ⌈s⌉-plane its density decays like a power on a set of positive measure. Theorem 1.2: the same decay near every place at which the field of the outer masses is much stronger than the local density. Corollary 1.3: if the square of the density is not integrable with respect to dr/r at almost every point, the measure is doubling with constants that depend only on s and d. Theorem 1.4: the energy of a reflectionless measure does not concentrate at small distances. Theorem 1.5: measures on planes have flat blow-ups near every point. Corollary 9.1: recurrent random reflectionless measures.
 
+**Scope (the major point of both audits).** For measures with this growth Corollary 1.3 has content only for d ≥ 59 and 14 < s < d−14: for all other pairs the integral in its hypothesis is finite almost everywhere (`paper/square-function-riesz-all-odd-kernels`). Theorems 1.1(b) and 1.2 have content only for d ≥ 12 and 3 < s < d−3: for the other pairs the decay is known at almost every point (`paper/reflectionless-cubic-identity`, Theorem 5). There is no such restriction for Theorem 1.1(a), Proposition 8.3 and Theorems 1.4, 1.5. The abstract, Sections 1.1, 1.2 and 1.4 say this now.
+
 **What stays open** (Section 1.4): the question of Jaye and Nazarov for all pairs (s,d) for which it was open; integers s; random measures that are not recurrent.
 
-## For the paper auditors: points to attack first
-1. Remark 3.3 and the proof of Theorem 1.5 (measures on planes that are not limits of nice ones). Added by the integrator; read by nobody else.
-2. Corollary 9.1, "Energies": the bound E e_ν(R) ≤ CR^{2s} from (9.1) and (9.2). Written by the integrator from the auditor's argument.
-3. Section 2 is the text of Theorem N with the constant K = 1; check the indices in Lemmas 2.3–2.5 and the end of the proof (choice of L_0, ζ, C_1).
-4. Proposition 4.2: Step 2 (exponents g_j − l/2), Step 3 (the term M), Step 5 (only V_jλ_j has to converge).
-5. Lemma 5.1: no loss of mass in the limit (i), stationarity (ii), entropy (iv).
-6. Lemma 6.2: iteration to infinity with constants C_q; masses off the plane.
-7. Proposition 7.1: order of the constants (7.1), measurability in (e) and (f), the count in (a), inequality (7.4).
-8. Lemma 8.1 (sums over shells), Lemma 8.2 (energy o(M_j)), Proposition 8.3, Steps 1 and 2.
-9. Remark 10.1: the examples.
-10. Section 1: credits, and whether an earlier result on doubling or on light places is known.
+## The fixes (exact texts in `REVISIONS.md`)
+| Audit, issue | Kind | Place |
+|---|---|---|
+| 1, issue 1; 2, issue 1 | major (text) | abstract, Sections 1.1, 1.2, 1.4: scope of Corollary 1.3 and Theorems 1.1(b), 1.2; earlier results of companion papers; new references |
+| 1, issue 2 | minor | abstract: the growth bound in the sentence on doubling |
+| 1, issue 3 | minor | proof of Lemma 6.2: the vectors a_j depend on R; what they contain (rest of Fix 5 of the hostile audit); two constants C are C_q |
+| 1, issue 4; 2, issue 2 | minor | Section 1.4: earlier results of Jaye and Nazarov, of Chen, Liu and Liu |
+| 1, issue 5 | minor | Section 1.4: credits for the tools |
+| 1, issue 6 | minor | Section 3.2: the metric is invariant under rotations |
+| 2, issue 3 | minor | Section 1.1: hypothesis of Prat and Tolsa |
+| 1, issue 7; 2, issue 4 | cosmetic, minor | Section 1.3: source of the example on a half-space |
+| 1, issue 8 | cosmetic | display (6.3) |
+| 2, issue 5 | cosmetic | Remark 10.1 |
+| 2, issue 6 | cosmetic | Section 7: the constant K is now ϰ |
+| 1, optional 2, 3, 4; 2, optional 3 | optional | display (8.4), Remark 3.3, Corollary 9.1 and its proof |
 
-Two parts can be added without a change of this text: "All points near a k-plane" (Theorem K*) and "A symmetrization formula and a reduction". Their checks are running. The numbers of all statements up to Section 9 do not change then; only the last section (Remarks) gets another number.
+**Where the two reports differ.** (a) Audit 2 says that Theorems 1.1(b), 1.2 and Corollary 1.3 are of interest for d ≥ 12 and 3 < s < d−3; for Corollary 1.3 the smaller range of audit 1 is right and is in the paper. (b) For the half-space the reference of audit 1 was taken, because it contains the general case. (c) The major point is supported by two different arguments: audit 1 uses a lemma of Jaye and Nazarov and the T(1) theorem (Section 1.2, a short argument, *new in this version* and written by audit 1), audit 2 multiplies the measure by a weight. The merger checked both.
+
+**Not applied:** audit 2, optional 1 (Remark 10.4, its proof of the same fact; one proof is enough) and optional 2 (the largest possible exponent in Theorem 1.4).
+
+## What was read by whom
+Remark 3.3 with Theorem 1.5, the text of Section 2 and the energy bound in Corollary 9.1 were new in the paper and had been read by the integrator only. Both auditors derived them again. No number of a theorem, lemma or equation has changed, so the references in the second paper are right.
+*Not opened by either auditor:* [CS07], [FKS82], [MPV05], [Pat76], [Wei99], and of the new references [NTV03], [Fur08], [UR26]. The merger compared the quotations from [JN13], [JN18], [JN19] and [CLL] with the arXiv texts.
+
+## Earlier version
+Draft, 30 December 2026, 10:14 PT, 23 pages, `main.tex` md5 `27d3f4fc45f67134788596640769d00f`; this is the text that both auditors read.
