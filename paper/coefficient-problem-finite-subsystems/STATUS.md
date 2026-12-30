@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (version 1.1; two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-**30 December 2026, 12:20 PT: dated note.** Section 1.7 says now that the question has a positive answer also if the closed linear span of the functionals has type 2; this span need not be reflexive. Source: `paper/coefficient-problem-type-2` (draft; its two paper auditors derived both statements again) and `targets/dual-type-2/AUDIT.md`. The new sentences were not read by the auditors of this paper. No theorem and no proof was changed; version number and status stay. One reference was added at the end of the list. `main.tex` md5 8befebb1ae8a2dd536acd9752eebef36 (before: 3da1da6e1c1c61ce3abac789d0d8458f), `main.pdf` 15 pages.
+**30 December 2026, 12:20 PT: dated note.** Section 1.7 says now that the question has a positive answer also if the closed linear span of the functionals has type 2; this span need not be reflexive. Source: `paper/coefficient-problem-type-2` (draft at that time, final since 13:19 PT, version 1.1; its two paper auditors derived both statements again) and `targets/dual-type-2/AUDIT.md`. The new sentences were not read by the auditors of this paper. No theorem and no proof was changed; version number and status stay. One reference was added at the end of the list. `main.tex` md5 8befebb1ae8a2dd536acd9752eebef36 (before: 3da1da6e1c1c61ce3abac789d0d8458f), `main.pdf` 15 pages.
 
 Version 1.1, 30 December 2026, 06:26 PT. Problem N142 (and N141 where it is touched); both stay open, and the paper says so.
 

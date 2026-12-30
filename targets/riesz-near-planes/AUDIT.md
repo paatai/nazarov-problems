@@ -246,6 +246,6 @@ Names in the texts: "constructor_E_Z", "[Z]" = text Z; "[D6]" = text D6; "[D5]" 
 - Part 2: published in commit b1351a45e (10:46 PT), entered at 10:59 PT: `problems.yaml` (N041, one paper and one keyword), `catalog/openness/B_riesz.md` (P053-Q1, P075-Q1, P086-Q1). Corrected later: the formula of Theorem A is known in another notation (see the table of Part 2); the note is final, version 1.1.
 - Part 3: published in commit eb11302e2 (11:09 PT), entered at 11:15 PT: `catalog/openness/B_riesz.md` (P075-Q1, P053-Q1); no change of `problems.yaml`.
 - The second paper is final since commit b318a611e (12:14 PT), the first one is version 1.1; entered at 12:20 PT: `problems.yaml` (N045, one sentence), `catalog/openness/B_riesz.md` (P053-Q1).
-- Parts 4 and 5: published in commit {{COMMIT}}, entered at {{TIME}} PT: `problems.yaml` (N045, N050, N052, one sentence each), `catalog/openness/B_riesz.md` (P075-Q1, P086-Q1, P092-Q2).
+- Parts 4 and 5: published in commit 9a627ee5e (30 December 2026, 13:28 PT), entered at 14:07 PT: `problems.yaml` (N045, N050, N052, one sentence each), `catalog/openness/B_riesz.md` (P075-Q1, P086-Q1, P092-Q2).
 
 Each part has its entry in `catalog/recheck/LOG.md` and `PROGRESS.md` and a clause in `STATE.md`. N041, N045, N050 stay **partial**, literature status STILL OPEN; N052 stays **partial**, literature status PARTIALLY SOLVED; no count changed.

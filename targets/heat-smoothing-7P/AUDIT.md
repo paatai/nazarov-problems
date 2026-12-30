@@ -77,3 +77,5 @@ Text frozen 08:50; hostile audit 08:53–10:58; blind reconstruction 08:56–11:
 
 ## Recorded
 30 December 2026, 12:08 PT. Published in commit 4d924857a (12:04 PT). Entered: `problems.yaml` (N213; its target stays `heat-smoothing-7W`), `catalog/openness/G_prob_comb.md` (P125-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N213 stays **partial**, literature status PARTIALLY SOLVED; no count changed.
+
+Added at 14:07 PT: the paper `heat-smoothing-duality-functional` is final since commit 10ea50e94 (13:19 PT; version 1.0, two independent paper audits). Entered: `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N213 stays **partial**; no count changed.

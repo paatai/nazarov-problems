@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-**30 December 2026, 12:20 PT: dated note.** Section 1.3 says now that the conjecture and the second question have positive answers also if Z has type 2, with a bound that is linear in the type 2 constant; for subspaces of L^p, 2 ≤ p < ∞, this gives the order p^(1/2) in place of p². Source: `paper/coefficient-problem-type-2` (draft; its two paper auditors derived both statements again) and `targets/dual-type-2/AUDIT.md`. The new sentences were not read by the auditors of this paper. No theorem and no proof was changed; version number and status stay. One reference was added at the end of the list. `main.tex` md5 ddea26b6b030fa236400e0953dcb0942 (before: 62bf87b71efc385697d702811eea9538), `main.pdf` 20 pages.
+**30 December 2026, 12:20 PT: dated note.** Section 1.3 says now that the conjecture and the second question have positive answers also if Z has type 2, with a bound that is linear in the type 2 constant; for subspaces of L^p, 2 ≤ p < ∞, this gives the order p^(1/2) in place of p². Source: `paper/coefficient-problem-type-2` (draft at that time, final since 13:19 PT, version 1.1; its two paper auditors derived both statements again) and `targets/dual-type-2/AUDIT.md`. The new sentences were not read by the auditors of this paper. No theorem and no proof was changed; version number and status stay. One reference was added at the end of the list. `main.tex` md5 ddea26b6b030fa236400e0953dcb0942 (before: 62bf87b71efc385697d702811eea9538), `main.pdf` 20 pages.
 
 Version 1.1, 30 December 2026, 02:10 PT. Problems N141 and N142; both stay open, and the paper says so.
 

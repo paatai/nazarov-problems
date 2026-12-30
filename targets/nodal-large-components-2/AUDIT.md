@@ -61,7 +61,7 @@ Curated by Paata Ivanisvili
 | Sheet N091 (16); paper I, Theorems 1.1 to 1.4 | D, D.1, D′, and G in the stronger form of the blind reader | the integral form of G: blind proof; the hostile auditor notes that the constructor's proof gives it, too (his Section 4.2, Step 4). D.1 has only the hostile audit (it was not among the blind statements) |
 | Sheet N091, model case after (16); paper I, Theorem 1.6 | E | same |
 | Sheet N096, Theorem 7; paper II, Theorem 1.5(a) | C1 | same |
-| Sheet N225, addition after (12); paper II, Theorem 1.5(b) | **the version of C1 for the plane** | written by the integrator after a remark of the hostile auditor; **no separate check**; marked "claimed, audit pending" on the sheet |
+| Sheet N225, addition after (12); paper II, Theorem 1.5(b) | **the version of C1 for the plane** | written by the integrator after a remark of the hostile auditor; **no separate check** when this was written; *derived again in both paper audits of paper II, see Section 9* |
 
 "Paper I" = `nodal-lines-topology-transport`, "paper II" = `nodal-four-arms-projective-2`.
 
@@ -70,6 +70,8 @@ Curated by Paata Ivanisvili
 In the version of 10:41 PT the blind report used that for given points y₁, …, y_m there is a function in the space of spherical harmonics that is ≥ 1 near all of them. For odd n this is false if two of the points are nearly antipodal, because then the functions are odd. The integrator found this at 10:50 PT and told the coordinator. The final version (11:03 PT, md5 below) has the condition d(y_i,−y_j) ≥ 1/2 for odd n and shows that in the mean at most C log n domains touch two antipodal places. The integrator read the new text (B2.1(D), B2.7, B2.8) and found no gap. Section 9 of paper II was written before this version was known to the integrator; it uses the same idea with small spots, and at most C log R such domains. The constructor's proof of B2 had treated antipodal pairs correctly from the beginning (B.6, "Antipodal pairs").
 
 ## 5. Not checked separately
+
+*(Items 1 and 2 are out of date since 13:19 PT, 30 December 2026: both papers are final, and the paper auditors derived these parts again.)*
 
 1. The version of C1 for the random plane wave (Section 3, last line of the table).
 2. The two papers as written: no paper audit yet. New proofs by the integrator in them: paper II, Lemma 6.1 (difference of f_n and F of the order R³n^(−2), by Duhamel's formula), the form of Section 9 with small spots, Theorem 1.5(b), Corollary 1.2(b); paper I, Lemma 6.2.
@@ -129,3 +131,5 @@ Constructor: Parts A to C frozen at 03:50, Parts D to G in the morning, errata b
 30 December 2026, 11:41 PT. Published in commit cf9640b52 (11:31 PT). Entered: `problems.yaml` (N091, its target is this folder now; N096, N088, N225 with their old targets), `catalog/openness/C2_nodal.md` (P067-Q18, P127-Q1, P040-Q2 / P067-Q16), `catalog/openness/ATT_attributed.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. All four problems stay **partial**; no count changed.
 
 Added at 12:20 PT: the paper `nodal-lines-topology-transport` is final since commit 883b90ae8 (12:13 PT; version 1.1, two independent paper audits). N091 stays **partial**.
+
+Added at 14:07 PT: the paper `nodal-four-arms-projective-2` is final since commit 601263fd7 (13:19 PT; version 1.1, two independent paper audits). The version of C1 for the random plane wave (Section 3, last line of the table; Section 5, item 1; Theorem 1.5(b) of the paper) was derived again in both paper audits; it has no blind reconstruction. Entered: `problems.yaml` (N091, N225), `catalog/openness/ATT_attributed.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. The four problems stay **partial**.
