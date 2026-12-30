@@ -60,6 +60,8 @@ F1–F4 are listed as errata at the end of `constructor_A.md` and are applied on
 - Item 2 for all components R_j^{(i)} together, for n = 1, and the sharpness for other exponents: is the root of the logarithm needed? A sufficient condition for "nothing is lost" is in Section 8 of `constructor_A.md`, (O1).
 - Upper bounds for classes of m-linear operators with cancellation, as in part 1 for m = 1.
 
+**Dated note, 30 December 2026, 03:20 PT:** the second point is answered for n = 1. For 1 < p < ∞ and any two weights nothing is lost, and one operator, R^(1) − R^(2), is enough; the sufficient condition in (O1) holds. See `targets/sparse-maximal-function/AUDIT.md`. For n ≥ 2 it stays open.
+
 *Not to be written:* that the exponent in item 3 is known; that the root of the logarithm is needed for all bilinear Riesz transforms together; that the question of Lerner and Nazarov is solved.
 
 ## Recorded

@@ -1,0 +1,1153 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An L1 estimate of the bilinear maximal function by a bilinear singular integral on the line},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{thmE}{Theorem}
+\renewcommand{\thethmE}{E}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\allowdisplaybreaks
+\emergencystretch=3em
+\binoppenalty=300
+\relpenalty=150
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+
+\begin{document}
+\title[An $L^1$ estimate of the bilinear maximal function]{An $L^1$ estimate of the bilinear maximal function\\ by a bilinear singular integral on the line}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 42B25, 42B30, 31A05}
+\keywords{Bilinear Riesz transforms, bilinear maximal function, sparse operators, two-weight inequalities, stopping time, random dyadic grid}
+
+\begin{abstract}
+Let $D$ be the bilinear singular integral on the line with the symbol $-i(\zeta+\xi)(\xi^2+\zeta^2)^{-1/2}$, $\zeta=\xi+\eta$. Up to a constant factor it is the difference of the adjoints, in the second function, of the two bilinear Riesz transforms. We prove that
+\[
+\Bigl\|\sup_{Q\ni x}\langle f\rangle_Q\langle g\rangle_Q\Bigr\|_{L^1(\mathbb R)}\le C\,\|D[f,g]\|_{L^1(\mathbb R)}\qquad\text{for all }f,g\ge0\text{ in }L^2(\mathbb R),
+\]
+where $\langle f\rangle_Q$ is the mean of $f$ on the interval $Q$. As a consequence, on the line a bilinear sparse operator from $L^p(\sigma)\times L^\infty$ to $L^p(w)$, $1<p<\infty$, has at most a constant times the norm of the difference of the two bilinear Riesz transforms, for any two weights $\sigma$, $w$. The proof combines an exact inequality for $\|D[f,g]\|_1$ with an area term, which rests on the lemma of Schwarz and Pick, with a stopping time argument in a random dyadic grid.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:1}
+
+\subsection{The result}\label{ss:res}
+For functions $f$, $g$ on $\R$ put
+\[
+D[f,g](z)=\frac1{2\pi}\,\mathrm{p.v.}\iint f(u)g(x)\,\kappa(u,x,z)\,du\,dx,\qquad \kappa(u,x,z)=(z-u)\bigl((x-u)^2+(x-z)^2\bigr)^{-3/2}.
+\]
+The principal value is the limit for $\delta\to0$ of the integrals over $(x-u)^2+(x-z)^2>\delta^2$. As a function of $(z-u,z-x)$ the kernel is odd, homogeneous of degree $-2$ and smooth off the origin. With $f$ at the frequency $\xi$ and $g$ at the frequency $\eta$ (that is, $f=e^{i\xi x}$, $g=e^{i\eta x}$) and $\zeta=\xi+\eta$, $D$ is the bilinear multiplier with the symbol
+\[
+-i(\zeta+\xi)(\xi^2+\zeta^2)^{-1/2},
+\]
+which is smooth off the origin and homogeneous of degree $0$. So $D$ is bounded from $L^2(\R)\times L^2(\R)$ to $L^1(\R)$, by (Q1) in Section~\ref{ss:quo}. For $f$, $g\in L^2(\R)$ the function $D[f,g]$ is the extension by continuity; it is given by the principal value at almost every $z$, by (Q2), and the principal value exists at every $z$ near which $f$ and $g$ are smooth. For an interval $Q$ let $\langle f\rangle_Q$ be the mean of $f$ on $Q$.
+
+\begin{theorem}\label{t:main}
+There is an absolute constant $C$ such that for all $f$, $g\ge0$ in $L^2(\R)$
+\[
+\int_\R\sup_{Q\ni x}\langle f\rangle_Q\langle g\rangle_Q\,dx\le C\int_\R|D[f,g]|\,dx ,
+\]
+where $Q$ runs through all intervals that contain $x$.
+\end{theorem}
+
+\begin{remark}[positivity]\label{r:pos}
+For complex functions, with $|f|$, $|g|$ on the left side, the inequality is false. Let $\varphi\ge0$ be smooth with compact support, $\varphi\not\equiv0$, and $f=e^{iNx}\varphi$, $g=e^{-2iNx}\varphi$. The left side does not depend on $N$, but $\|D[f,g]\|_1=O(1/N)$, because the symbol vanishes on the line $\eta=-2\xi$.
+\end{remark}
+
+\begin{remark}[other exponents]\label{r:exp}
+Theorem~\ref{t:main} holds with the same constant for $f\ge0$ in $L^p(\R)$ and $g\ge0$ in $L^{p'}(\R)$, $1<p<\infty$, $1/p+1/p'=1$. Let $f_j=\min(f,j)\mathbf 1_{[-j,j]}$ and $g_j=\min(g,j)\mathbf 1_{[-j,j]}$. These functions are in $L^2$; $D[f_j,g_j]\to D[f,g]$ in $L^1$ by (Q1) with the exponents $p$, $p'$; and $\sup_{Q\ni x}\langle f_j\rangle_Q\langle g_j\rangle_Q$ increases to $\sup_{Q\ni x}\langle f\rangle_Q\langle g\rangle_Q$. Use monotone convergence.
+\end{remark}
+
+\begin{remark}[the converse inequality]\label{r:conv}
+$D$ is a bilinear Calder\'on--Zygmund operator. By a theorem of Lerner and Nazarov \cite[Theorem~13.2]{LN} (see also \cite{CAR}), $|D[f,g]|$ is at most $C$ times a sum of boundedly many sparse operators $\sum_{Q\in\mathcal S}\langle|f|\rangle_Q\langle|g|\rangle_Q\mathbf 1_Q$ for bounded $f$, $g$ with bounded support. Hence $\|D[f,g]\|_1\le C\|\sup_{Q\ni x}\langle|f|\rangle_Q\langle|g|\rangle_Q\|_1$, and by approximation this holds for all $f$, $g\in L^2(\R)$. So for $f$, $g\ge0$ the two sides in Theorem~\ref{t:main} are comparable; only the inequality of the theorem is new.
+\end{remark}
+
+\begin{remark}[a larger maximal function]\label{r:nt}
+We prove a little more. Let $f_y$, $g_y$ be the Poisson extensions of $f$, $g$. Then for all $f$, $g\ge0$ in $L^2(\R)$
+\[
+\int_\R\sup_{|x'-x|<y}f_y(x')g_y(x')\,dx\le C\int_\R|D[f,g]|\,dx ,
+\]
+where the supremum is taken over all $(x',y)$, $y>0$, with $|x'-x|<y$; see the end of Section~\ref{ss:8.3}. By Harnack's inequality it is comparable to $\sup_{y>0}f_y(x)g_y(x)$, and it is at least $c\sup_{Q\ni x}\langle f\rangle_Q\langle g\rangle_Q$ with an absolute $c>0$.
+\end{remark}
+
+\smallskip\noindent\emph{Computation of the symbol.} The Fourier transform of $s_j|s|^{-3}$ on $\R^2$ is $\int s_j|s|^{-3}e^{-is\cdot\tau}\,ds=-2\pi i\tau_j/|\tau|$. The kernel is the difference $\kappa=(x-u)|s|^{-3}-(x-z)|s|^{-3}$ with $s=(x-u,x-z)$. Pair $D[f,g]$ with $h=e^{-i\zeta z}$. For fixed $x$ the integral over $(u,z)$ of $e^{i\xi u}e^{-i\zeta z}s_1|s|^{-3}$ is
+\[
+e^{i(\xi-\zeta)x}\int s_1|s|^{-3}e^{-i\xi s_1+i\zeta s_2}\,ds=e^{i(\xi-\zeta)x}(-2\pi i)\,\xi(\xi^2+\zeta^2)^{-1/2},
+\]
+and with $s_2$ in place of $s_1$ it is $e^{i(\xi-\zeta)x}(+2\pi i)\,\zeta(\xi^2+\zeta^2)^{-1/2}$. The difference, divided by $2\pi$, is $-i(\xi+\zeta)(\xi^2+\zeta^2)^{-1/2}$. \qed
+
+\subsection{Sparse operators with two weights}\label{ss:spa}
+On the line the two bilinear Riesz transforms are
+\[
+R^{(i)}[f_1,f_2](x)=\mathrm{p.v.}\iint\frac{x-y_i}{|(x-y_1,x-y_2)|^3}\,f_1(y_1)f_2(y_2)\,dy_1\,dy_2,\qquad i=1,2 .
+\]
+Let $*2$ denote the adjoint in the second function, so that $\int R^{(i)}[f,h]\,g\,dx=\int(R^{(i)})^{*2}[f,g]\,h\,dz$. The kernels give, with $|s|^2=(x-u)^2+(x-z)^2$,
+\[
+(R^{(1)})^{*2}[f,g](z)=\mathrm{p.v.}\iint\frac{x-u}{|s|^3}\,f(u)g(x)\,du\,dx,\qquad (R^{(2)})^{*2}[f,g](z)=\mathrm{p.v.}\iint\frac{x-z}{|s|^3}\,f(u)g(x)\,du\,dx .
+\]
+As $z-u=(x-u)-(x-z)$,
+\[
+D=(2\pi)^{-1}\bigl\{(R^{(1)})^{*2}-(R^{(2)})^{*2}\bigr\}.
+\]
+
+A family $\mathcal S$ of dyadic intervals is \emph{$\Lambda$-Carleson} if $\sum_{Q'\subset Q,\,Q'\in\mathcal S}|Q'|\le\Lambda|Q|$ for all $Q\in\mathcal S$.
+
+\begin{corollary}\label{c:sparse}
+Let $1<p<\infty$, let $\sigma$, $w\ge0$ be locally integrable on $\R$, and let $\mathcal S$ be a $\Lambda$-Carleson family of dyadic intervals. Then the norm of
+\[
+(\varphi,h)\mapsto\sum_{Q\in\mathcal S}\langle\varphi\sigma\rangle_Q\langle h\rangle_Q\mathbf 1_Q\qquad\text{from }L^p(\sigma)\times L^\infty\text{ to }L^p(w)
+\]
+is at most $C\Lambda$ times the norm of $(\varphi,h)\mapsto(R^{(1)}-R^{(2)})[\varphi\sigma,h]$ between the same spaces. Here $C$ is absolute, and the norms are taken over bounded functions with bounded support.
+\end{corollary}
+
+So on the line nothing is lost, not even a logarithm, when a bilinear singular integral of this kind is replaced by a sparse operator, if the second function carries no weight. The weights $\sigma$, $w$ are arbitrary and need not be related.
+
+\begin{proof}
+Let $1/p+1/p'=1$, let $\varphi$, $\psi\ge0$ be bounded with bounded support, and $|h|\le1$. By monotone convergence one may replace $\varphi$, $\psi$ by $\varphi\mathbf 1_{\{\sigma\le k\}}$, $\psi\mathbf 1_{\{w\le k\}}$, $k\to\infty$. This does not increase their norms, and $f=\varphi\sigma$, $g=\psi w$ are then in $L^2$. By (Q7) there are pairwise disjoint sets $E_Q\subset Q$, $Q\in\mathcal S$, with $|E_Q|\ge|Q|/\Lambda$. So
+\begin{align*}
+\int\sum_{Q\in\mathcal S}\langle\varphi\sigma\rangle_Q\langle|h|\rangle_Q\mathbf 1_Q\,\psi w\,dx&\le\sum_{Q\in\mathcal S}\langle f\rangle_Q\langle g\rangle_Q|Q|\\
+&\le\Lambda\sum_{Q\in\mathcal S}\int_{E_Q}\sup_{I\ni x}\langle f\rangle_I\langle g\rangle_I\,dx\le C\Lambda\|D[f,g]\|_1 .
+\end{align*}
+The norm $\|D[f,g]\|_1$ is the supremum of $\int D[f,g]k$ over bounded $k$ with bounded support, $|k|\le1$. By the definition of $*2$
+\[
+\int D[f,g]k=\frac1{2\pi}\int(R^{(1)}-R^{(2)})[\varphi\sigma,k]\,\psi w\,dx\le\frac1{2\pi}\|R^{(1)}-R^{(2)}\|\,\|\varphi\|_{L^p(\sigma)}\|\psi\|_{L^{p'}(w)},
+\]
+where $\|R^{(1)}-R^{(2)}\|$ is the norm in the Corollary. Take the supremum over $\psi$.
+\end{proof}
+
+The converse is also true. $R^{(1)}-R^{(2)}$ is a bilinear Calder\'on--Zygmund operator, so by \cite[Theorem~13.2]{LN} the norm of $(\varphi,h)\mapsto(R^{(1)}-R^{(2)})[\varphi\sigma,h]$ is at most $C$ times the supremum of the norms of the sparse operators over all $\Lambda_0$-Carleson families in dyadic grids, where $\Lambda_0$ is absolute. So for two weights on the line the boundedness of one operator, the difference of the two components, is equivalent to the uniform boundedness of the sparse operators.
+
+\subsection{Comparison with the literature}\label{ss:lit}
+\emph{Linear case.} By a theorem of Zygmund \cite{Zyg} the conjugate function of a periodic $f\in L\log L$ is integrable. For $f\ge0$ there is a converse, and it is the linear analogue of Theorem~\ref{t:main}. If $f\in L^1(\R)$ is nonnegative on an interval $B$ and its Hilbert transform is integrable over $B$, then $f\in L\log L$ on every interval whose closure lies in the interior of $B$. This is the case $n=1$ of a theorem of Stein \cite[Theorem~3]{Ste}. He states it without proof, proves the periodic version \cite[Theorem~2]{Ste} for all dimensions, and notes that for the Hilbert transform the periodic version was known before. By \cite[Theorem~1]{Ste} the conclusion means that for every such interval $I$ the maximal function of $f\mathbf 1_I$ is integrable over $I$. Positivity is essential there as well. In the linear case the use of $\arg(f+iHf)$ as a test function is classical. Theorem~\ref{t:E} below is a bilinear version of this device; the area term in it is needed in our proof.
+
+\emph{Bilinear operators.} The converse of our inequality is known (Remark~\ref{r:conv}): it is contained in the pointwise bound by sparse operators of Lerner and Nazarov \cite{LN} and of Conde-Alonso and Rey \cite{CAR}. Lerner, Ombrosi, P\'erez, Torres and Trujillo-Gonz\'alez \cite[Theorem~3.11]{LOPTT} and Kakaroumpas and Nieraeth \cite{KN} deduce the joint Muckenhoupt condition of the weights from the boundedness of multilinear Riesz transforms. This tests single cubes and does not bound the maximal function. Li and Sun \cite{LiS} characterize two-weight inequalities for multilinear maximal operators by testing conditions, without singular integrals. Li and Wick \cite{LW} prove weak factorizations of $H^1$ by multilinear Riesz transforms, and Dalenc and Petermichl \cite{DP} prove lower bounds for iterated commutators by a $\mathrm{BMO}$ norm of the symbol. Positivity plays no role in these two papers; by Remark~\ref{r:pos} Theorem~\ref{t:main} has no version without positivity.
+
+\emph{The question that is answered.} Lerner and Nazarov \cite[Section~14]{LN} ask what is lost when Calder\'on--Zygmund operators are replaced by sparse operators. For multilinear operators with one function without weight this is studied in the report \cite{ML}, with the following results. Let $m=2$ and let the second function be bounded. In one-weight inequalities on $\R^n$ the loss against the two components $R_1^{(1)}$, $R_1^{(2)}$ is at most of the order $(\log[w]_{A_p})^{1/2}$. For $n\ge2$ and $p=2$ this is attained; for two weights the loss against these two components is infinite. It was left open what happens for $n=1$, and for $n\ge2$ if one compares with all components $R_j^{(i)}$, $i=1,2$, $1\le j\le n$, together. It was observed that nothing would be lost, even for two weights, if
+\[
+\Bigl\|\sup_{Q\ni x}\langle f\rangle_Q\langle g\rangle_Q\Bigr\|_{L^1(\R^n)}\le C\sum_{i,j}\bigl\|(R_j^{(i)})^{*2}[f,g]\bigr\|_{L^1(\R^n)}\qquad\text{for all }f,g\ge0 .\tag{$*$}
+\]
+Theorem~\ref{t:main} proves $(*)$ for $n=1$, and with one operator, the difference of the two components, in place of the sum. For $n\ge2$ the inequality $(*)$ remains open. Our proof uses analytic functions of one variable in Section~\ref{s:2}, and we have no substitute for this step in higher dimensions.
+
+\subsection{Plan of the proof}\label{ss:plan}
+Let $f_y$, $g_y$ be the Poisson extensions of $f$ and $g$.
+
+(1) \emph{Theorem~\ref{t:E}} (Section~\ref{s:2}) is an exact inequality: $\int g|f+iHf|$ plus an area integral is at most $\frac\pi2\|D[f,g]\|_1$. It has two uses. It bounds $\int fg$, and it is applied to localized functions, where $Hf$ appears only up to an additive constant.
+
+(2) \emph{Section~\ref{s:3}} reduces the maximal function to the area integral $\mathcal G_f^{\mathrm{loc}}=\iint g_{(z)}f_y|a|^2\,dx\,dy/y$, where $a=y\nabla f_y/f_y$ and $g_{(z)}$ is the mean of $g$ over $|x'-x|<y/2$. The argument is of the type $H^1$--$\mathrm{BMO}$.
+
+(3) \emph{Sections~\ref{s:4}--\ref{s:8}} bound $\mathcal G_f^{\mathrm{loc}}$ by $\|D[f,g]\|_1$ with a stopping time argument. For an interval $Q$ let $D_Q$ be the part of $D[f,g]$ on $Q$ that comes from outside of $Q\times Q$, and let $X_Q^{*}$ be $\langle f\rangle_Q\langle g\rangle_Q$ with tails (Section~\ref{ss:4.3}). If $|D_Q|$ is much larger than $X_Q^{*}$ (FAR), then the operator produces only a small relative change of $D_Q$, and Jensen's inequality for $|D|$ and H\"older's inequality are enough. If $|D_Q|$ is at most a constant times $X_Q^{*}$ (NEAR), then Theorem~\ref{t:E} is applied to the localized functions. It must be restarted whenever $Hf$ has moved by $K$ times $f$. The restart costs a multiple of $X^{*}$, and it is paid by the term $g|f+iHf|\ge KX^{*}$ of Theorem~\ref{t:E}. The potential
+\[
+V(Q)=C_1X_Q^{*}\bigl(1+|D_Q|/X_Q^{*}\bigr)^{1-s}-A|D_Q|
+\]
+keeps the accounts: in every period $V|Q|$ decreases, up to $A\int|D[f,g]|$ and errors, at least by the part of the area integral that belongs to the period.
+
+\subsection{Quoted results}\label{ss:quo}
+Everything that is not in this list is proved in this paper, except the standard facts named at the end of the list.
+
+\smallskip\noindent\textbf{(Q1)} (Coifman and Meyer, Grafakos and Torres; \cite[Proposition~6]{GT}, and \cite[Th\'eor\`eme~1]{CM} for symbols that are also smooth at the origin.) Let $m_0\in C^\infty(\R^2\setminus\{0\})$ be homogeneous of degree $0$. The bilinear multiplier $T[f,g](x)=\iint m_0(\xi,\eta)\hat f(\xi)\hat g(\eta)e^{ix(\xi+\eta)}\,d\xi\,d\eta$ is bounded from $L^p\times L^q$ to $L^r$ for $1<p,q<\infty$, $1/r=1/p+1/q\le1$. We use it for $D$ with $p=q=2$, $r=1$.
+
+\smallskip\noindent\textbf{(Q2)} (Grafakos and Torres \cite{GT2}.) An $m$-linear Calder\'on--Zygmund operator $T$ is an operator with a kernel $K(y_0,\dots,y_m)$ of size $\le A(\sum|y_k-y_l|)^{-mn}$ and the corresponding H\"older condition that is bounded on one product of Lebesgue spaces. Let $T_{\max}=\sup_{\delta>0}|T_\delta|$, where $T_\delta$ is the integral over $|x-y_1|^2+\dots+|x-y_m|^2>\delta^2$. By \cite[Corollary~1]{GT2}, for $1/q=\sum1/q_j$, $T_{\max}$ maps $L^{q_1}\times\dots\times L^{q_m}$ to $L^q$ if $1<q_1,\dots,q_m\le\infty$ and $q<\infty$, and to $L^{q,\infty}$ if at least one $q_j$ is equal to $1$. We use this for $D$, that is, $m=2$, $n=1$. With $q_1=q_2=1$ it gives
+\[
+|\{T_{\max}(f,g)>\lambda\}|\le C\bigl(\|f\|_1\|g\|_1/\lambda\bigr)^{1/2}.
+\]
+With $q_1=q_2=2$ it gives the principal value of $D[f,g]$ at almost every $z$, because for $f$, $g\in C_c^\infty$ the limit exists everywhere. (The truncations $(x-u)^2+(x-z)^2>\delta^2$ of Section~\ref{ss:res} and $(z-u)^2+(z-x)^2>\delta^2$ of (Q2) differ only where $|x-u|+|x-z|\sim\delta$. So their maximal operators differ by $\le C\,Mf\cdot Mg$, and for smooth $f$, $g$ their limits are equal, since $\kappa$ is odd.)
+
+\smallskip\noindent\textbf{(Q3)} (Kolmogorov.) For $0<p<1$, $|E|<\infty$ and $h\in L^1$, $\int_E(Mh)^p\,dx\le C_p|E|^{1-p}\|h\|_1^p$, where $M$ is the Hardy--Littlewood maximal operator. It follows from the weak type $(1,1)$ of $M$.
+
+\smallskip\noindent\textbf{(Q4)} (Fefferman and Stein \cite[Theorem~9]{FS}.) If $p\in L^1(\R)$ and its Hilbert transform $Hp\in L^1(\R)$, then $\|\sup_{y>0}|P_y*p|\|_1\le C(\|p\|_1+\|Hp\|_1)$, where $P_y$ is the Poisson kernel. We write $p\in H^1$ and $\|p\|_{H^1}=\|p\|_1+\|Hp\|_1$.
+
+\smallskip\noindent\textbf{(Q4$'$)} (Coifman and Weiss \cite[Theorem~(4.1)]{CW}.) The dual of the closure of $C_c^\infty(\R)$ in $\mathrm{BMO}$ is $H^1$, with equivalent norms. (There $C_c(\R)$ is taken, which has the same closure, and $H^1$ is defined with atoms; by Section~1 of that paper this is the same space with an equivalent norm.)
+
+\smallskip\noindent\textbf{(Q5)} (Tent spaces: Coifman, Meyer and Stein \cite[Theorem~1]{CMS}; we use the form in Duong and Yan \cite[Proposition~4.1(a)]{DY}.) Let $A$, $B$ be measurable on the half-plane, let $\mathcal A(x)^2=\iint_{|x'-x|<y}|A|^2\,dx'\,dy/y^2$ be such that $\mathcal A\in L^1(\R)$, and let the supremum below be bounded in $x$. Then
+\[
+\iint|A||B|\,\frac{dx\,dy}y\le C\int_\R\mathcal A(x)\,\sup_{I\ni x}\Bigl(|I|^{-1}\iint_{I\times(0,|I|)}|B|^2\,\frac{dx'\,dy}y\Bigr)^{1/2}dx .
+\]
+(In the source the integral of $|B|^2$ is taken over the tent over $I$, which is contained in $I\times(0,|I|)$.) Moreover, for $h\in\mathrm{BMO}$ with the Poisson extension $h_y$,
+\[
+\iint_{I\times(0,|I|)}y|\nabla h_y|^2\,dx\,dy\le C|I|\,\|h\|_{\mathrm{BMO}}^2
+\]
+by Fefferman and Stein \cite[Theorem~3, (i) $\Rightarrow$ (iii)]{FS}.
+
+\smallskip\noindent\textbf{(Q6)} (Hadamard's three circles theorem \cite[Theorem~VI.3.13]{Con}.) If $G$ is analytic in $|w|<\varrho$ and $M(r)=\max_{|w|=r}|G|$, then $\log M(r)$ is a convex function of $\log r$, $0<r<\varrho$.
+
+\smallskip\noindent\textbf{(Q7)} (Lerner and Nazarov \cite[Lemma~6.3]{LN}.) A $\Lambda$-Carleson family $\mathcal S$ of dyadic intervals is $\Lambda^{-1}$-sparse: there are pairwise disjoint sets $E_Q\subset Q$, $Q\in\mathcal S$, with $|E_Q|\ge|Q|/\Lambda$. (There the Carleson condition is assumed for all dyadic $Q$; it follows from the one for $Q\in\mathcal S$, applied to the maximal elements of $\mathcal S$ in $Q$.) This is used only in Corollary~\ref{c:sparse}.
+
+\smallskip\noindent\textbf{Standard facts.} Harnack's inequality for positive harmonic functions; the subharmonicity of $|\nabla u|^2$ for harmonic $u$; the maximal theorem in $L^2$ and its weak type $(1,1)$ \cite[Theorem~I.4.3]{Gar}; Fatou's lemma; the lemma of Schwarz and Pick \cite[Section~I.1]{Gar}, used in Section~\ref{ss:2.6}; $\|Hf\|_2=\|f\|_2$; for $f\in L^2$ the convergence $f_y\to f$ and $y\nabla f_y\to0$ almost everywhere on the line, used in (S1), Step~1 (the integral of $y\nabla P_y$ is $0$, and $|y\nabla P_y|=P_y$); the identity $\|(\iint_{|x'-x|<y}|\nabla f_y|^2\,dx'\,dy)^{1/2}\|_{L^2(dx)}=\|f\|_2$, used in (S2) (Fubini and Plancherel); and the Riesz decomposition, used in (S5), Step~3: a subharmonic function in the half-plane that has a harmonic majorant is its least harmonic majorant minus a Green potential \cite[Part~1, Section~IV.8]{Doo}.
+
+\subsection{Notation}\label{ss:not}
+\emph{Points and extensions.} $z = (x,y)$, $y > 0$, is a point of the upper half-plane. $P_y(t) = \pi^{-1}y(y^{2}+t^{2})^{-1}$, $f_y = P_y*f$ (convolution), and $(Hf)_y$ is the Poisson extension of the Hilbert transform $Hf$. $F = f+iHf$ is analytic in the half-plane. As $|\nabla P_y| = P_y/y$ exactly (the gradient in $(t,y)$), $|\nabla f_y| = |\nabla (Hf)_y| \le f_y/y$ for $f \ge 0$. ``Hyperbolic'' refers to the metric $|dz|/y$; $B(z,r)$ is the hyperbolic ball; by Harnack's inequality $f_y$ changes at most by the factor $e^r$ over the hyperbolic distance $r$.
+\[
+X = f_yg_y,\qquad a = y\nabla f_y/f_y,\qquad b = y\nabla g_y/g_y;\quad\text{so $|a|$, $|b| \le 1$.}
+\]
+
+\emph{Means.} $m_f(B) = \int_Bf$, $\langle f\rangle_Q = m_f(Q)/|Q|$, $X_Q = \langle f\rangle_Q\langle g\rangle_Q$, $\mathcal M(x) = \sup_{y>0}f_y(x)g_y(x)$; $kQ$ is the interval with the same centre and the length $k|Q|$. In this text the star as an upper index is written $*$ and is not a convolution:
+\[
+f^{*}_Q = \sum_{k\ge 0}2^{-k/2}\langle f\rangle_{2^kQ},\qquad f^{*}(z) = \sum_{k\ge 0}2^{-k/2}f_{2^ky}(x).
+\]
+
+If $Q$, ${\tilde Q}$ have comparable lengths and a distance $\le C|Q|$, then $2^k{\tilde Q} \subset 2^{k+m}Q$ with a fixed $m$, so $f^{*}_Q$ and $f^{*}_{\tilde Q}$ are comparable; the same holds for $f^{*}(z)$ under bounded hyperbolic moves. Since $P_y \le C_0\sum_k2^{-k}(2^ky)^{-1}\mathbf 1_{|t|\le 2^ky}$, $f_y(x) \le C_0f^{*}_Q$ for $x \in 3Q$, $y \sim |Q|$.
+
+\emph{Kernel.} In Sections~\ref{s:3}--\ref{s:8} the variable of $f$ is $u$, the variable of $g$ is $x$ (or $x'$), the variable of $D[f,g]$ is $z \in \R$ when it stands in $\kappa$. $d = |x-u|+|x-z|$; then $|\kappa | \le C_0d^{-2}$, $|\nabla \kappa | \le C_0d^{-3}$.
+
+\emph{Truncations.} Let $\theta$ be smooth on $[0,\infty)$, $\theta = 0$ on $[0,1]$, $\theta = 1$ on $[2,\infty)$, and
+\[
+N(x,y) = \tfrac1{2\pi}\iint f(u)g(x')\kappa (u,x',x)\theta (d/y)\, du\, dx',\qquad d = |x'-u|+|x'-x|.
+\]
+
+This is $D$ truncated at the scale $y$; the integral converges absolutely, because $\iint_{d\ge y}f(u)g(x')d^{-2}\, du\, dx' \le C_0\sum_{k\ge 0}X_{2^kQ}$ for $Q = [x-y,x+y]$, and $X_{2^kQ} \le (2^k|Q|)^{-1}\|f\|_2\|g\|_2$. For $z$, $z' \in 3Q\times [|Q|/4,4|Q|]$
+\begin{equation}\label{eq:1.1}
+|N(z)-N(z')| \le C_0f^{*}_Qg^{*}_Q.
+\end{equation}
+
+\smallskip\noindent \emph{Proof.} The gradient of $\kappa \theta (d/y)$ in $(x,y)$ is $\le C_0d^{-3}$ and vanishes for $d < y$. So the left side is $\le C_0|Q|\sum_{k\ge 0}(2^k|Q|)^{-3}m_f(2^{k+4}Q)m_g(2^{k+4}Q) \le C_0\sum_k2^{-k}X_{2^{k+4}Q}$, and $2^{-k}X_{2^kQ} = 2^{-k/2}\langle f\rangle_{2^kQ}\cdot 2^{-k/2}\langle g\rangle_{2^kQ}$. \qed 
+
+\emph{Area integrals} (over the half-plane). $g_{(z)}$ is the mean of $g$ over $|x'-x| < y/2$ (a local mean, without tails), and
+\[\begin{gathered}
+\mathcal G_f = \iint X|a|^{2}\, dx\, dy/y,\qquad \mathcal G_g = \iint X|b|^{2}\, dx\, dy/y,\qquad \mathcal G = \mathcal G_f+\mathcal G_g,\\
+\mathcal G_f^{\mathrm{loc}} = \iint g_{(z)}f_y|a|^{2}\, dx\, dy/y \le C_0\mathcal G_f.
+\end{gathered}\]
+
+The difference between $g_{(z)}$ and $g_y$ is important: Theorem~\ref{t:E} controls only $\mathcal G_f^{\mathrm{loc}}$, and $g_{(z)}$, in contrast to $g_y$, is not stable under hyperbolic moves.
+
+\emph{Constants.} $C_0$, $C$, $s$, $s'$, $\Lambda$, $c_1$: see Section~\ref{ss:ord}. $A \sim B$ means $C^{-1}A \le B \le CA$.
+
+\emph{Letters with more than one meaning.} $\Delta$ is the Laplacian when it stands before a function of $(x,y)$, also in $\Delta_w$ in (S5) and in $\Delta w$ in the proof of Lemma~\ref{l:7}; but $\Delta = D[{\hat f},\hat g]$ in Sections~\ref{s:5}--\ref{s:7}, and $\Delta_jf$ is a piece of $f$ in (S3). ${\hat f}$ is the Fourier transform of $f$ in Section~\ref{ss:quo} and in Section~\ref{s:3}, but a modified function in Sections~\ref{s:5}--\ref{s:7}. $a$, $b$ are the vectors above, but $a \in \R$ in Sections~\ref{ss:2.4}--\ref{ss:2.7}. $\E$ is the expectation over the random grid; $E_Q$, $E_k$ are sets, $E(z)$ is an error term in (N2). $\Lambda$ is the Carleson constant in Corollary~\ref{c:sparse} and (Q7), otherwise the constant of Section~\ref{ss:ord}. $s$ is an exponent, but a vector in Sections~\ref{ss:res}, \ref{ss:spa} and~\ref{ss:2.2}. $d$ is $|x-u|+|x-z|$ where $\kappa$ or $\theta$ stands; in Section~\ref{ss:4.5} and in Lemma~\ref{l:4} it is a dyadic number, in Section~\ref{s:7} a distance or a dyadic number. $Mf$ is the maximal function; $M$ and $M_j$ are defined at their place. $A$, $J$, $L$, $S$, $T$, $V$, $W$, $p$, $\varphi$, $\omega$ are used locally, with the meaning that was given last. A \emph{window} is always a stop of the second kind in Section~\ref{s:7}.
+\subsection{Order of choices}\label{ss:ord}
+Each line depends only on the lines before it.
+\begin{enumerate}
+\item \emph{Exponents} $0<s<s'<\frac12$, for instance $s=\frac14$, $s'=\frac25$.
+\item \emph{Absolute constants} $C_0$ (generic, it may change from line to line) and $B_0$ (Proposition~\ref{p:3}). They depend on $s$, $s'$ only.
+\item $\Lambda$ (large) and $c_1$ (small, a power of $2$) with $C_0^2B_0(\Lambda^{-1}+c_1)\le\frac14$, see \eqref{eq:8.5}. They depend on $C_0$, $B_0$ only.
+\item $C$ (generic): the largest of the finitely many constants in Sections~\ref{s:4}--\ref{s:8}. It depends on $s$, $s'$, $\Lambda$, $c_1$, and on nothing that is chosen later. Also $\Lambda_w=Cc_1^{-3/2}\Lambda$.
+\item $r_0\ge8C$.
+\item $r_1\ge Cr_0$ with $C(r_0/r_1)^{s'-s}\le\frac18$, $Cr_1^{-(1-s/s')/2}\le\frac18$ and $r_1^{1-s}\ge2$. It depends on $C$, $r_0$.
+\item $n_0\ge1$, a free parameter; the next lines define $C_9$, $r_2$, $v$, $K$, $A$ as functions of $n_0$.
+\item $C_9=8C\{(n_0+1)^3+r_1\}$.
+\item $r_2=(8C_9)^{1/s}$ and $v=\sup_{\rho\ge0}[C_9(1+\rho)^{1-s}-\rho/4]$.
+\item $K=8Cv\Lambda_wr_1$.
+\item $A=8C(K\Lambda_w)^2r_1$ and $C_1=C_9A$.
+\item Now $n_0$ is fixed, so large that $C_0B_0CA(n_0+1)^22^{-n_0}\le\frac14$. This is possible, because $v$, $K$, $A$ are bounded by a constant times a power of $n_0+1$.
+\item \emph{The functions and the first interval:} $f$, $g>0$ smooth and bounded in $L^1\cap L^2$; $Q_0$ long; at the end $|Q_0|\to\infty$, and then general $f$, $g\ge0$ in $L^2$ by approximation.
+\end{enumerate}
+
+\emph{The random grid} (Section~\ref{s:4}) is chosen after $c_1$ and $Q_0$ and does not depend on $f$, $g$, $n_0$, $r_i$, $K$, $A$. \emph{What is conditioned on what:} $\mathcal F_n$ is the $\sigma$-algebra of the positions of all division points of generation $\le n$ up to cells of length $c_12^{-n}|Q_0|$. Every decision about an interval of generation $n$ (whether it is cut, whether it is a stop, whether the next period is NEAR or FAR, the shift $\hat c$) is $\mathcal F_n$-measurable. Expectations of the edge terms $\mathcal E_Q$ are taken conditionally on $\mathcal F_n$, for one end point of $Q$ at a time; the independence of the two end points is never used. Lemma~\ref{l:8} is an expectation over the whole grid for a fixed point of the half-plane; it does not refer to the stops.
+
+\section{Theorem~\ref{t:E}: an exact inequality with an area term}\label{s:2}
+\emph{What is proved and how it is used.} The test function $\vartheta = \arg (f+iHf)$ turns $\|D[f,g]\|_1$ into a lower bound for $\int g|f+iHf|$ plus an area integral of $f(\nabla \log (f+iHf))^{2}$. The first term will pay for the restarts in the NEAR periods (Section~\ref{s:7}) and gives $\int fg \le (\pi /2)\|D[f,g]\|_1$ (Section~\ref{s:3}); the area term is the source of the bound for $\mathcal G_f^{\mathrm{loc}}$. In this section $w = x+iy$ denotes a point of the upper half-plane, $u$ is the variable of $f$, $t$ the variable of $D[f,g]$, $x$ the variable of $g$.
+\begin{thmE}\label{t:E}
+There is an absolute constant $c_0 > 0$ such that for all $f$, $g \ge 0$ in $L^{2}(\R)$, $f \not\equiv 0$, with the analytic function $F(x+iy) = f_y(x)+i(Hf)_y(x)$,
+\[
+\int_\R g|f+iHf|\, dx+c_0\iint \mathbf mg(x,y)\, f_y(x)|F'(x+iy)/F(x+iy)|^{2}\, y\, dx\, dy \le (\pi /2)\int_\R |D[f,g]|\, dt,
+\]
+where $\mathbf mg(x,y)$ is the mean of $g$ over $|x'-x| < \tfrac34y$. In particular $\int fg\, dx \le (\pi /2)\|D[f,g]\|_1$.
+\end{thmE}
+
+\emph{Remark.} If $D$ is replaced by $(R^{(1)})^{*2}-(R^{(2)})^{*2} = 2\pi D$, then the constant $\pi /2$ becomes $\tfrac14$.
+
+\subsection{First class of functions}\label{ss:2.1}
+Until Section~\ref{ss:2.7} let $f_0 \ge 0$ be bounded with bounded support, $f_0 \not\equiv 0$, $M = \int f_0$, $\varepsilon > 0$, $f = P_\varepsilon *f_0$, and let $g \ge 0$ be in $C_c^\infty$. Then
+\[
+F(w) = (i/\pi)\int f_0(v)(w+i\varepsilon -v)^{-1}\, dv
+\]
+is analytic in $\operatorname{Im} w > -\varepsilon$, because $i/(w-v) = (y+i(x-v))/|w-v|^{2}$ gives the Poisson kernel and its conjugate; on the real line $F = f+iHf$ ($H$ has the symbol $-i \operatorname{sgn} \xi$). For $\operatorname{Im} w \ge 0$ we have $\operatorname{Re} F > 0$, and for $|w| \to \infty$
+\begin{equation}\label{eq:2.1}
+F(w) = iM/(\pi w)+O(|w|^{-2}),\qquad F'(w) = -iM/(\pi w^{2})+O(|w|^{-3}).
+\end{equation}
+
+Let $L = \log F$ be the principal branch, $\vartheta = \operatorname{Im} L$ on the real line, $|\vartheta | < \pi /2$, so $Hf = f \tan \vartheta$. By \eqref{eq:2.1} $L' = F'/F$ is bounded and $L'(w) = -1/w+O(|w|^{-2})$. Note that $\vartheta$ does not decay: by \eqref{eq:2.1} $\vartheta (x) \to \pm \pi /2$ for $x \to \pm \infty$, and $L$ is unbounded at infinity; both facts are harmless, see Sections~\ref{ss:2.3} and \ref{ss:2.4}.
+
+\subsection{The pairing}\label{ss:2.2}
+Let $\kappa_x(u,t) = (t-u)((x-u)^{2}+(x-t)^{2})^{-3/2}$ and
+\[
+\Pi (x) = \tfrac1{2\pi}\, \mathrm{p.v.}\iint f(u)\vartheta (t)\kappa_x(u,t)\, du\, dt.
+\]
+
+\emph{Claim:} $\int D[f,g]\vartheta \, dt = \int g\Pi \, dx$. Let $\kappa^\delta$ be $\kappa$ multiplied by the indicator of $(x-u)^{2}+(x-t)^{2} > \delta^{2}$. Since $|\kappa | \le 2|s|^{-2}$, $|s|^{2} = (x-u)^{2}+(x-t)^{2}$, and $\int_{|s|>\delta}|s|^{-2}\, dt \le C/\max (|x-u|,\delta)$, the triple integral of $f(u)g(x)|\vartheta (t)||\kappa^\delta |$ is finite, and Fubini's theorem gives the claim for $\kappa^\delta$. For $\delta \to 0$: $\kappa$ is odd in $s$, so the integral of $f(u)g(x)\kappa$ over $|s| < \delta$ with $t$ fixed is $\le C\delta \sup (|\nabla f||g|+|f||\nabla g|)$, the supremum over $|x-t|$, $|u-t| \le 2\delta$; this is $\le C\delta$ times a fixed integrable function of $t$. In the same way for $x$ fixed the integral of $f(u)\vartheta (t)\kappa$ over $|s| < \delta$ is $\le C\delta \sup (|f'|+|\vartheta'|)$. So both sides converge. \qed 
+
+\subsection{The kernel as a mean over two rays}\label{ss:2.3}
+By translation let $x = 0$. For $-\pi /4 < \varphi < \pi /4$ put $\omega (\varphi) = (\sqrt 2/\pi)(\cos 2\varphi)^{-1/2}$. It is even, and with $\tau = \sqrt 2 \sin \varphi$
+\begin{equation}\label{eq:2.2}
+\int_{-\pi /4}^{\pi /4}\omega (\varphi)\cos \varphi \, d\varphi = (1/\pi)\int_{-1}^{1}(1-\tau^{2})^{-1/2}\, d\tau = 1.
+\end{equation}
+
+\emph{Arcsine law.} For real $u$, $t$, not both 0,
+\begin{equation}\label{eq:2.3}
+(u^{2}+t^{2})^{-1/2} = \int_{-\pi /4}^{\pi /4}\omega (\varphi)(|u|e^{-i\varphi}+|t|e^{i\varphi})^{-1}\, d\varphi.
+\end{equation}
+
+\smallskip\noindent \emph{Proof.} For $A > 0$, $B \in \R$, $\int_{-1}^{1}(1-\sigma^{2})^{-1/2}(A+iB\sigma)^{-1}\, d\sigma = \tfrac12\int_0^{2\pi}(A+iB \sin \theta)^{-1}\, d\theta = \pi (A^{2}+B^{2})^{-1/2}$. Take $A = |u|+|t|$, $B = |t|-|u|$, $\sigma = \tan \varphi$. Then $|u|e^{-i\varphi}+|t|e^{i\varphi} = \cos \varphi\, (A+iB\sigma)$, $d\sigma = d\varphi /\cos^{2}\varphi$, $(1-\sigma^{2})^{1/2} = (\cos 2\varphi)^{1/2}/\cos \varphi$, and $A^{2}+B^{2} = 2(u^{2}+t^{2})$. \qed 
+
+The denominator in \eqref{eq:2.3} satisfies $||u|e^{-i\varphi}+|t|e^{i\varphi}|^{2} = u^{2}+t^{2}+2|ut|\cos 2\varphi \ge u^{2}+t^{2}$. So for $u$, $t \ne 0$ one may differentiate under the integral; $\partial_u-\partial_t$ gives
+\begin{equation}\label{eq:2.4}
+(t-u)(u^{2}+t^{2})^{-3/2} = \int \omega (\varphi)[\operatorname{sgn}(t)e^{i\varphi}-\operatorname{sgn}(u)e^{-i\varphi}](|u|e^{-i\varphi}+|t|e^{i\varphi})^{-2}\, d\varphi.
+\end{equation}
+
+\emph{Rays.} For $\eta > 0$ write $F(i\eta) = p(\eta)+iq(\eta)$, $L(i\eta) = U(\eta)+i\Theta (\eta)$. By the Poisson formulas, with the bounded function $\vartheta = \operatorname{Im} L$,
+\[\begin{gathered}
+p(\eta) = \pi^{-1}\int f(u)\eta (\eta^{2}+u^{2})^{-1}\, du,\qquad q(\eta) = -\pi^{-1}\int f(u)u(\eta^{2}+u^{2})^{-1}\, du,\\
+\Theta (\eta) = \pi^{-1}\int \vartheta (t)\eta (\eta^{2}+t^{2})^{-1}\, dt,\qquad U'(\eta) = -2\pi^{-1}\int \vartheta (t)t\eta (\eta^{2}+t^{2})^{-2}\, dt.
+\end{gathered}\]
+
+(The last formula: $L'(w) = \pi^{-1}\int \vartheta (t)(t-w)^{-2}\, dt$, because the imaginary part of a primitive of the right side is the Poisson integral of $\vartheta$; take $w = i\eta$. The integral converges absolutely, although $\vartheta$ does not decay.) These functions extend analytically to $|\arg \eta | < \pi /2$. For $|\varphi | < \pi /4$ let
+\begin{equation}\label{eq:2.5}
+I(\varphi) = -\int_0^\infty p(\rho e^{i\varphi})U'(\rho e^{-i\varphi})\, d\rho -\int_0^\infty \Theta (\rho e^{-i\varphi})q'(\rho e^{i\varphi})\, d\rho.
+\end{equation}
+
+\emph{Claim:} $\Pi (0) = \int_{-\pi /4}^{\pi /4}\omega (\varphi)I(\varphi)\, d\varphi$.
+
+\smallskip\noindent \emph{Proof.} Put $\alpha = |u|e^{-i\varphi}$, $\beta = |t|e^{i\varphi}$; both have positive real part, $\rho^{2}e^{2i\varphi}+u^{2} = e^{2i\varphi}(\rho^{2}+\alpha^{2})$, $\rho^{2}e^{-2i\varphi}+t^{2} = e^{-2i\varphi}(\rho^{2}+\beta^{2})$. Hence
+\[
+-p(\rho e^{i\varphi})U'(\rho e^{-i\varphi}) = 2\pi^{-2}e^{i\varphi}\iint f(u)\vartheta (t)\operatorname{sgn}(t)\beta \rho^{2}(\rho^{2}+\alpha^{2})^{-1}(\rho^{2}+\beta^{2})^{-2}\, du\, dt,
+\]
+\[
+-\Theta (\rho e^{-i\varphi})q'(\rho e^{i\varphi}) = -2\pi^{-2}e^{-i\varphi}\iint f(u)\vartheta (t)\operatorname{sgn}(u)\alpha \rho^{2}(\rho^{2}+\alpha^{2})^{-2}(\rho^{2}+\beta^{2})^{-1}\, du\, dt.
+\]
+
+From $\int_0^\infty \rho^{2}(\rho^{2}+\alpha^{2})^{-1}(\rho^{2}+\beta^{2})^{-1}\, d\rho = \pi /(2(\alpha +\beta))$ (partial fractions for $\alpha$, $\beta > 0$; both sides are analytic for $\operatorname{Re} \alpha$, $\operatorname{Re} \beta > 0$, $|\arg \alpha |$, $|\arg \beta | < \pi /4$) one gets, by $-\partial_\beta$ and $-\partial_\alpha$, $\int_0^\infty 2\beta \rho^{2}(\rho^{2}+\alpha^{2})^{-1}(\rho^{2}+\beta^{2})^{-2}\, d\rho = \int_0^\infty 2\alpha \rho^{2}(\rho^{2}+\alpha^{2})^{-2}(\rho^{2}+\beta^{2})^{-1}\, d\rho = \pi /(2(\alpha +\beta)^{2})$. So, if the integrals may be interchanged,
+\[
+I(\varphi) = \tfrac1{2\pi}\iint f(u)\vartheta (t)[\operatorname{sgn}(t)e^{i\varphi}-\operatorname{sgn}(u)e^{-i\varphi}](\alpha +\beta)^{-2}\, du\, dt,
+\]
+and \eqref{eq:2.4} gives the claim.
+
+\emph{Interchange of the integrals.} The integral $\Pi (0)$ is a principal value at $(u,t) = (0,0)$. Split $f = f_e+f_o$, $\vartheta = \vartheta_e+\vartheta_o$ into even and odd parts. The two parts $t(u^{2}+t^{2})^{-3/2}$ and $u(u^{2}+t^{2})^{-3/2}$ of the kernel are odd in one variable and even in the other, so on the symmetric domains $u^{2}+t^{2} > \delta^{2}$ only $f_e\vartheta_o$ and $f_o\vartheta_e$ contribute; the same holds for \eqref{eq:2.4} and for the integrands of \eqref{eq:2.5}: $p$ contains $f_e$ only, $U'$ contains $\vartheta_o$ only, $q'$ contains $f_o$ only, $\Theta$ contains $\vartheta_e$ only. As $f$ and $\vartheta$ are smooth, $|\vartheta_o(t)| \le C \min (1,|t|)$, $|f_o(u)| \le C \min (|u|,u^{-2})$, $f_e(u) \le C(1+u^{2})^{-1}$. Moreover $|\rho^{2}+\alpha^{2}|^{2} \ge \rho^{4}+u^{4}$ and $|\rho^{2}+\beta^{2}|^{2} \ge \rho^{4}+t^{4}$ for $|\varphi | \le \pi /4$, so the integrals over $\rho$ of the absolute values are $\le C(|u|+|t|)^{-2}$, uniformly in $\varphi$. Finally
+\[
+\iint (f_e(u)|\vartheta_o(t)|+|f_o(u)||\vartheta_e(t)|)(|u|+|t|)^{-2}\, du\, dt < \infty :
+\]
+near the origin the numerator is $\le C(|u|+|t|)$; for large $|t|$ use $\int_{|t|>1}(|u|+|t|)^{-2}\, dt \le 2$, and for large $|u|$ the decay of $f$. So all integrals converge absolutely after the splitting, Fubini's theorem applies, and $\omega$ is integrable. \qed 
+
+\subsection{Algebra}\label{ss:2.4}
+For $a \in \R$ put $F_\pm (a) = F(ie^{a\pm i\varphi})$, $L_\pm (a) = \log F_\pm (a)$; a prime denotes $d/da$ here. Since $p(\eta) = \tfrac12(F(i\eta)+\overline{F(i{\bar \eta})})$ and so on for complex $\eta$, with $\rho = e^a$
+\[\begin{gathered}
+p(\rho e^{i\varphi}) = \tfrac12(F_++{\bar F}_-),\qquad q(\rho e^{i\varphi}) = (F_+-{\bar F}_-)/(2i),\qquad U(\rho e^{-i\varphi}) = \tfrac12(L_-+{\bar L}_+),\\
+\Theta (\rho e^{-i\varphi}) = (L_--{\bar L}_+)/(2i).
+\end{gathered}\]
+
+In \eqref{eq:2.5} $U'(\rho e^{-i\varphi})\, d\rho = e^{i\varphi}d[U(\rho e^{-i\varphi})]$ and $q'(\rho e^{i\varphi})\, d\rho = e^{-i\varphi}d[q(\rho e^{i\varphi})]$. So
+\[
+I(\varphi) = -\tfrac14e^{i\varphi}\int_\R (F_++{\bar F}_-)(L_-+{\bar L}_+)'\, da+\tfrac14e^{-i\varphi}\int_\R (L_--{\bar L}_+)(F_+-{\bar F}_-)'\, da.
+\]
+
+\emph{Behaviour at the ends.} For $a \to -\infty$: $F_\pm \to F(0)$, $L_\pm \to L(0)$, and $F_\pm'$, $L_\pm' = O(e^a)$. For $a \to +\infty$, by \eqref{eq:2.1}: $F_\pm$, $F_\pm' = O(e^{-a})$, $L_\pm' \to -1$, and $L_--{\bar L}_+ \to 0$, because $F(ie^{a-i\varphi})$ and the conjugate of $F(ie^{a+i\varphi})$ both are $(M/\pi)e^{-a+i\varphi}+O(e^{-2a})$. So all integrals converge absolutely, and in the second one partial integration gives the boundary term
+\[
+[(L_--{\bar L}_+)(F_+-{\bar F}_-)]_{-\infty}^{\infty} = 0-(2i\vartheta (0))(2iHf(0)) = 4\vartheta (0)Hf(0).
+\]
+
+Collecting the products $F_+L_-'$, ${\bar F}_-{\bar L}_+'$ (factor $e^{i\varphi}+e^{-i\varphi}$) and $F_+{\bar L}_+'$, ${\bar F}_-L_-'$ (factor $e^{i\varphi}-e^{-i\varphi}$),
+\[
+I(\varphi) = e^{-i\varphi}\vartheta Hf-\tfrac12\cos \varphi \int (F_+L_-'+{\bar F}_-{\bar L}_+')\, da-(i/2)\sin \varphi \int (F_+{\bar L}_+'+{\bar F}_-L_-')\, da,\quad\text{with $\vartheta Hf$ at the point 0.}
+\]
+
+Exchanging $\varphi$ and $-\varphi$ exchanges the indices $\pm$, so $I(-\varphi) = \overline{I(\varphi)}$, and since $\omega$ is even, $\Pi (0) = \int \omega (\varphi)\operatorname{Re} I(\varphi)\, d\varphi$. Now $F_\pm L_\pm' = F_\pm'$, hence $F_+L_-'+F_-L_+' = F_+'+F_-'-(F_+-F_-)(L_+-L_-)'$, and $\int (F_+'+F_-')\, da = -2F(0)$. Therefore
+\begin{equation}\label{eq:2.6}
+\operatorname{Re} I(\varphi) = \cos \varphi \, (f+\vartheta Hf)(0)+\tfrac12\cos \varphi \, T(\varphi)+\tfrac12\sin \varphi \, V(\varphi),
+\end{equation}
+\[
+T(\varphi) = \operatorname{Re}\int (F_+-F_-)(L_+-L_-)'\, da,\qquad V(\varphi) = -\int \operatorname{Im}[{\bar F}_+L_+'-{\bar F}_-L_-']\, da.
+\]
+
+\subsection{The derivatives of $T$ and $V$}\label{ss:2.5}
+Let $0 \le \varphi \le \pi /4$. $T(0) = V(0) = 0$, because $F_+ = F_-$ and $L_+ = L_-$ for $\varphi = 0$. As functions of $(a,\varphi)$, the functions $F_\pm$ and $L_\pm$ are analytic in $a\pm i\varphi$, so $\partial_\varphi F_\pm = \pm iF_\pm'$, $\partial_\varphi L_\pm = \pm iL_\pm'$. By the behaviour at the ends (which holds, with one more derivative, uniformly for $\varphi \in [0,\pi /4]$, by Cauchy's estimates in a slightly larger strip) one may differentiate under the integral, and all boundary terms below vanish: at $a = +\infty$ we have $F_\pm$, $F_\pm' \to 0$ and $L_\pm'$, $L_\pm''$ are bounded, at $a = -\infty$ we have $F_+-F_- \to 0$ and $F_\pm'$, $L_\pm' \to 0$. Partial integration gives
+\[\begin{aligned}
+T'(\varphi) &= \operatorname{Re} i\int [(F_+'+F_-')(L_+-L_-)'+(F_+-F_-)(L_+'+L_-')']\, da \\
+&= \operatorname{Re} i\int [(F_+'+F_-')(L_+'-L_-')-(F_+'-F_-')(L_+'+L_-')]\, da = 2\operatorname{Re} i\int (F_-'L_+'-F_+'L_-')\, da,
+\end{aligned}\]
+and with $F_\pm' = F_\pm L_\pm'$
+\begin{equation}\label{eq:2.7}
+T'(\varphi) = 2\operatorname{Im}\int (F_+-F_-)L_+'L_-'\, da.
+\end{equation}
+
+In the same way $\partial_\varphi \int {\bar F}_+L_+'\, da = \int (-i{\bar F}_+'L_+'+i{\bar F}_+L_+'')\, da = -2i\int {\bar F}_+'L_+'\, da = -2i\int {\bar F}_+|L_+'|^{2}\, da$ and $\partial_\varphi \int {\bar F}_-L_-'\, da = 2i\int {\bar F}_-|L_-'|^{2}\, da$. With $f_\pm = \operatorname{Re} F_\pm > 0$
+\begin{equation}\label{eq:2.8}
+V'(\varphi) = 2\int (f_+|L_+'|^{2}+f_-|L_-'|^{2})\, da \ge 0.
+\end{equation}
+
+\subsection{Schwarz--Pick (this is the place where $f \ge 0$ is used)}\label{ss:2.6}
+Let $0 < \psi \le \pi /4$, $w_\pm = ie^{a\pm i\psi}$. Then $|w_+-w_-| = 2e^a \sin \psi$ and $|w_+-{\bar w}_-| = 2e^a$, so the pseudohyperbolic distance of $w_+$, $w_-$ in the upper half-plane is $\sin \psi$. $F$ maps the upper half-plane into the right half-plane; by the lemma of Schwarz and Pick $|F_+-F_-| \le \sin \psi\, |F_++{\bar F}_-|$. Since $|F_++{\bar F}_-|^{2} = |F_+-F_-|^{2}+4f_+f_-$, this gives
+\begin{equation}\label{eq:2.9}
+|F_+-F_-| \le 2\tan \psi \, (f_+f_-)^{1/2}\quad\text{at the angle $\psi$.}
+\end{equation}
+
+From \eqref{eq:2.7}, \eqref{eq:2.9}, $2(f_+f_-)^{1/2}|L_+'L_-'| \le f_+|L_+'|^{2}+f_-|L_-'|^{2}$ and \eqref{eq:2.8}: $|T'(\psi)| \le \tan \psi \cdot V'(\psi)$. So for $0 \le \varphi < \pi /4$
+\begin{equation}\label{eq:2.10}
+\tfrac12\cos \varphi \, T(\varphi)+\tfrac12\sin \varphi \, V(\varphi) \ge \tfrac12\int_0^\varphi (\sin \varphi -\cos \varphi \tan \psi)V'(\psi)\, d\psi = \tfrac12\int_0^\varphi [\sin (\varphi -\psi)/\cos \psi]V'(\psi)\, d\psi \ge 0.
+\end{equation}
+
+\subsection{The pointwise inequality}\label{ss:2.7}
+$T$ is even and $V$ is odd in $\varphi$. Insert \eqref{eq:2.10} into \eqref{eq:2.6}, multiply by $\omega$, integrate over $(-\pi /4,\pi /4)$ and use \eqref{eq:2.2}. In \eqref{eq:2.8} put $w = ie^{a\pm i\psi} = ire^{\pm i\psi}$, $r = e^a$: $|L_\pm'|^{2}\, da = r^{2}|L'(w)|^{2}\, dr/r$, and $dA = r\, dr\, d\psi$. So for every $x$ (translate back)
+\begin{equation}\label{eq:2.11}\begin{gathered}
+\Pi (x) \ge f(x)+\vartheta (x)Hf(x)+\iint_{|\psi |<\pi /4}W(\psi)\operatorname{Re} F(w)|L'(w)|^{2}\, dA(w),\qquad w = x+ire^{i\psi},\\
+W(\psi) = 2\int_{|\psi |}^{\pi /4}\omega (\varphi)[\sin (\varphi -|\psi |)/\cos \psi]\, d\varphi.
+\end{gathered}\end{equation}
+
+$W$ is continuous and positive for $|\psi | < \pi /4$. Moreover
+\begin{equation}\label{eq:2.12}
+f+\vartheta Hf \ge |f+iHf|,
+\end{equation}
+because $Hf = f \tan \vartheta$ and $1+\vartheta \tan \vartheta \ge 1/\cos \vartheta$; the last inequality says $\cos \vartheta +\vartheta \sin \vartheta \ge 1$, and the left side has the derivative $\vartheta \cos \vartheta$.
+
+Integrate \eqref{eq:2.11} against $g \ge 0$. By Section~\ref{ss:2.2} and $|\vartheta | \le \pi /2$ the left side is $\int D[f,g]\vartheta \le (\pi /2)\|D[f,g]\|_1$. In the area term let $w = x'+iy$; then $x = x'+y \tan \psi$, and the points $x$ with $|x-x'| < \tfrac34y$ are those with $|\psi | < \arctan \tfrac34$. \emph{Why $\tfrac34$ is allowed:} $\arctan \tfrac34 = 0.6435 < \pi /4 = 0.7853$, so $W \ge c_W\, := \min_{|\psi |\le \arctan \tfrac34}W > 0$ there, and $\int g(x)W(\psi)\, dx \ge c_W\int_{|x-x'|<\tfrac34y}g\, dx = (3/2)c_W\, y\, \mathbf mg(x',y)$. (Any width $< 1$ would do in place of $\tfrac34$.) As $|L'| = |F'/F|$ and $\operatorname{Re} F = f_y$, Theorem~\ref{t:E} follows for the functions of Section~\ref{ss:2.1}, with $c_0 = (3/2)c_W$.
+
+\subsection{All $f$, $g \ge 0$ in $L^{2}$}\label{ss:2.8}
+Let $f$, $g \ge 0$ in $L^{2}(\R)$, $f \not\equiv 0$. If $g \equiv 0$, both sides are 0; so let $g \not\equiv 0$. Put $f_j = P_{1/j}*(\min (f,j)\mathbf 1_{[-j,j]})$, and let $g_j \ge 0$ be in $C_c^\infty$ with $g_j \to g$ in $L^{2}$; then $f_j \to f$ in $L^{2}$. Theorem~\ref{t:E} holds for $f_j$, $g_j$ ($j$ large, so that $f_j \not\equiv 0$). \emph{Right side:} $D[f_j,g_j] \to D[f,g]$ in $L^{1}$ by (Q1). \emph{First term:} $Hf_j \to Hf$ in $L^{2}$, so $\int g_j|f_j+iHf_j| \to \int g|f+iHf|$. \emph{Area term:} at every point of the half-plane $\mathbf mg_j \to \mathbf mg$, $F_j \to F$, $F_j' \to F'$, because these are integrals against functions in $L^{2}$, and $F \ne 0$ there since $\operatorname{Re} F = f_y > 0$; Fatou's lemma. Finally $\int fg \le \int g|f+iHf|$. \qed 
+
+\emph{Remarks.} (1) Theorem~\ref{t:E} is applied in Section~\ref{s:7} to functions ${\hat f}$, $\hat g$ that are bounded, have bounded support and may have jumps; they are in $L^{2}$, so Section~\ref{ss:2.8} covers them. (2) In the class of Section~\ref{ss:2.1} the inequality \eqref{eq:2.11} holds pointwise, for every $x$; only its integral against $g$ is used later.
+\section{Reduction to the area integral of $f$}\label{s:3}
+\emph{What is proved and how it is used.} The $L^{1}$ norm of $\mathcal M$, the maximal function of the product of the Poisson extensions, is bounded by $\|D[f,g]\|_1$ and the area integral $\mathcal G_f^{\mathrm{loc}}$. So after this section only $\mathcal G_f^{\mathrm{loc}}$ has to be estimated. The proof is of the type $H^1$--$\mathrm{BMO}$: $D[f,g]$ is, up to errors of the size of the area integrals, the Hilbert transform of a paraproduct, and the paraproduct itself is controlled by $fg$. The section contains also two facts for later use: \eqref{eq:3.1}, and the bound $\mathcal G \le C_0\|\mathcal M\|_1$, which allows us to absorb small multiples of the full area integral $\mathcal G$ at the very end.
+\begin{proposition}\label{p:3}
+There is an absolute constant $B_0$ (depending on $s$ only) such that $\|\mathcal M\|_1 \le B_0(\|D[f,g]\|_1+\mathcal G_f^{\mathrm{loc}})$ for all smooth $f$, $g > 0$ in $L^{2}(\R)$.
+\end{proposition}
+
+Throughout this section $f$, $g > 0$ are smooth and in $L^{2}(\R)$. Then $\|\mathcal M\|_1 \le \|Mf\|_2\|Mg\|_2 < \infty$.
+
+\medskip\noindent\textbf{(S1)} \emph{$\mathcal G \le C_0\|\mathcal M\|_1$.}
+
+\emph{Step 1, superharmonic powers.} Let $U = X^s = f_y^sg_y^s$. As $f_y$ is harmonic, $y^{2}\Delta \log f_y = -|a|^{2}$; with $\log U = s(\log f_y+\log g_y$)
+\[
+y^{2}\Delta U = U(y^{2}|\nabla \log U|^{2}+y^{2}\Delta \log U) = U(s^{2}|a+b|^{2}-s(|a|^{2}+|b|^{2})) \le -s(1-2s)U(|a|^{2}+|b|^{2}),
+\]
+because $|a+b|^{2} \le 2|a|^{2}+2|b|^{2}$ and $2s < 1$. \emph{Consequence:} for all $f$, $g \ge 0$ in $L^{2}$ (not 0) and every interval $Q$
+\begin{equation}\label{eq:3.1}
+\iint_{Q\times (0,|Q|)}X^s(|a|^{2}+|b|^{2})\, dx\, dy/y \le C_0|Q|(f^{*}_Qg^{*}_Q)^s.
+\end{equation}
+
+\smallskip\noindent \emph{Proof.} Let $\varphi (x) = 1$ on $Q$, $\eta (y) = 1$ for $y \le |Q|$, $0 \le \varphi$, $\eta \le 1$ smooth with supports in $2Q$ and $[0,2|Q|]$, and $v = y\varphi \eta$; then $|\Delta v| \le C_0/|Q|$. Green's formula on $\{y > \varepsilon \}$ and $\varepsilon \to 0$ give
+\[
+\iint v(-\Delta U)\, dx\, dy = -\iint U\Delta v\, dx\, dy-\int U(x,0)\varphi (x)\, dx \le (C_0/|Q|)\int_0^{2|Q|}\int_{2Q}X^s\, dx\, dy.
+\]
+
+(The terms on $y = \varepsilon$: $\int U\partial_yv \to \int U(x,0)\varphi$, and $|v\partial_yU| \le \varepsilon \varphi \cdot |\nabla U| \le \varphi U(|a|+|b|)$, which tends to 0 almost everywhere, because $y\nabla f_y \to 0$ and $y\nabla g_y \to 0$ at almost every boundary point, and is dominated by $(Mf\cdot Mg)^s \in L^{1}_{\mathrm{loc}}$.) For $x \in 2Q$, $y \le 2|Q|$ one has $f_y \le P_y*(f\mathbf 1_{4Q})+C_0f^{*}_Q$, since $P_y(x-u) \le C_0|Q||x-u|^{-2}$ for $u \notin 4Q$. By Cauchy--Schwarz $\int_{2Q}X^s \le (\int_{2Q}f_y^{2s})^{1/2}(\int_{2Q}g_y^{2s})^{1/2}$, and by Hölder's inequality with $2s < 1$
+\[
+\int_{2Q}f_y^{2s}\, dx \le |2Q|^{1-2s}m_f(4Q)^{2s}+C_0|Q|(f^{*}_Q)^{2s} \le C_0|Q|(f^{*}_Q)^{2s}.
+\]
+
+Together with the lower bound for $-\Delta U$ this is \eqref{eq:3.1}, the factor $1/(s(1-2s))$ being part of $C_0$. \qed 
+
+\emph{Step 2, the bound for $\mathcal G$.} Let $\mathcal N(x)=\sup\{X(x',y)\colon|x'-x|<y\}$. By Harnack's inequality $\mathcal M\le\mathcal N\le C_0\mathcal M$. For $\lambda>0$ the set $\Omega_\lambda=\{\mathcal N>\lambda\}$ is open and has finite measure. Let $W_\lambda$ be the set of all points $(x,y)$ of the half-plane with $(x-y,x+y)\subset\Omega_\lambda$. If $X(x,y)>\lambda$, then $\mathcal N>\lambda$ on $(x-y,x+y)$; so $\{X>\lambda\}\subset W_\lambda$. The upper boundary of $W_\lambda$ is the graph of $\operatorname{dist}(x,\R\setminus\Omega_\lambda)$ over $\Omega_\lambda$, a function with the Lipschitz constant $1$. If $(x,y)$ is a point of this graph, there is $x_0\notin\Omega_\lambda$ with $|x-x_0|=y$. So $X(x,2y)\le\mathcal N(x_0)\le\lambda$, and by Harnack's inequality $U\le C_0\lambda^s$ and $y|\nabla U|\le sU(|a|+|b|)\le C_0\lambda^s$ at $(x,y)$. Green's formula for $U$ and $y-\varepsilon$ in $W_\lambda\cap\{y>\varepsilon\}$ gives
+\[
+\iint_{W_\lambda\cap\{y>\varepsilon\}}(y-\varepsilon)(-\Delta U)\,dx\,dy\le\int(U+y|\nabla U|)\,d\sigma\le C_0\lambda^s|\Omega_\lambda| ,
+\]
+where the integral in the middle is taken over the upper boundary; the boundary term on $y=\varepsilon$ is $-\int U(x,\varepsilon)\,dx\le0$. Let $\varepsilon\to0$ and use the lower bound for $-\Delta U$ in Step~1:
+\[
+\iint_{W_\lambda}X^s(|a|^2+|b|^2)\,dx\,dy/y\le C_0\lambda^s|\Omega_\lambda|\qquad(\lambda>0).
+\]
+Multiply by $(1-s)\lambda^{-s}$ and integrate over $\lambda\in(0,\infty)$. Since $\{X>\lambda\}\subset W_\lambda$ and $\int_0^X(1-s)\lambda^{-s}\,d\lambda=X^{1-s}$, the left side becomes at least $\mathcal G$. The right side becomes $C_0\int_0^\infty|\Omega_\lambda|\,d\lambda=C_0\|\mathcal N\|_1\le C_0\|\mathcal M\|_1$. \qed
+
+\medskip\noindent\textbf{(S2) Paraproducts.} Define functions $P_f(g)$, $P_g(f)$, $\beta$, $\beta'$ by their pairings with $h \in C_c^\infty (\R)$:
+\[\begin{gathered}
+\int P_f(g)h = \iint 2yf_y\nabla g_y\cdot \nabla h_y\, dx\, dy,\qquad \int P_g(f)h = \iint 2yg_y\nabla f_y\cdot \nabla h_y\, dx\, dy,\\
+\int \beta h = \iint 2yh_y\nabla f_y\cdot \nabla g_y\, dx\, dy,\qquad \int \beta'h = \iint 2yh_y\nabla f_y\cdot \nabla (Hg)_y\, dx\, dy.
+\end{gathered}\]
+
+The first two integrals converge absolutely, also for $h \in \mathrm{BMO}$, and define functions in $H^{1}$: apply (Q5) to $A = yf_y|\nabla g_y|$, $B = y|\nabla h_y|$; here $\mathcal A(x) \le C_0Mf(x)\cdot (\iint_{|x'-x|<y}|\nabla g_y|^{2}\, dx'\, dy)^{1/2}$ is a product of two functions in $L^{2}$, so it is in $L^{1}$, and (Q4$^{\prime}$) applies. (This is only qualitative; a bound by the right quantities follows in (S5).) $\beta$ and $\beta'$ are functions in $L^{1}$ with $\|\beta \|_1$, $\|\beta'\|_1 \le \iint 2y|\nabla f_y||\nabla g_y|\, dx\, dy = 2\iint X|a||b|\, dx\, dy/y \le 2(\mathcal G_f\mathcal G_g)^{1/2}$, because $\int h_y(x)\mu (dx\, dy)$ is the integral of $h$ against the balayage of $\mu$, whose total mass is that of $\mu$. From $\Delta (f_yg_yh_y) = 2(h_y\nabla f_y\cdot \nabla g_y+f_y\nabla g_y\cdot \nabla h_y+g_y\nabla f_y\cdot \nabla h_y)$ and $\iint y\Delta (f_yg_yh_y)\, dx\, dy = \int fgh\, dx$ we get
+\begin{equation}\label{eq:3.2}
+fg = P_f(g)+P_g(f)+\beta.
+\end{equation}
+
+Put
+\begin{equation}\label{eq:3.3}
+D^\flat = HP_f(g)+\sqrt 2HP_g(f)-\beta'.
+\end{equation}
+
+\emph{Symbols.} Take $f$, $g$, $h$ with the frequencies $\xi$, $\eta$, $-\zeta$, $\zeta = \xi +\eta$. Then $\nabla g_y\cdot \nabla h_y$ has the symbol $(\eta \zeta +|\eta \zeta |)e^{-y(|\eta |+|\zeta |)}$, and $\int_0^\infty 2ye^{-y\sigma}\, dy = 2\sigma^{-2}$. So with $\sigma = |\xi |+|\eta |+|\zeta |$ the symbols are
+\[
+P_f(g):\ 2(\eta\zeta+|\eta\zeta|)\sigma^{-2};\qquad P_g(f):\ 2(\xi\zeta+|\xi\zeta|)\sigma^{-2};\qquad \beta':\ 2(|\xi\eta|-\xi\eta)(-i\operatorname{sgn}\eta)\sigma^{-2}.
+\]
+On the line $\xi = 0$ ($\eta = \zeta$, $\sigma = 2|\eta |$) they are 1, 0, 0; on $\eta = 0$ they are 0, 1, 0; on $\zeta = 0$ ($\eta = -\xi$, $\sigma = 2|\xi |$) they are 0, 0, $i \operatorname{sgn} \xi$. Hence $D^\flat$ has the values $-i \operatorname{sgn} \eta$, $-\sqrt 2 i \operatorname{sgn} \xi$, $-i \operatorname{sgn} \xi$ on the three lines, and these are the values of the symbol $-i(\zeta +\xi)(\xi^{2}+\zeta^{2})^{-1/2}$ of $D$. So the symbol $m$ of $D-D^\flat$ is bounded, homogeneous of degree 0, smooth in each of the six closed sectors between the three lines (without the origin), and zero on the three lines.
+
+\medskip\noindent\textbf{(S3)} \emph{$\|D[f,g]-D^\flat \|_1 \le C_0(\mathcal G_f^{\mathrm{sum}}\mathcal G_g^{\mathrm{sum}})^{1/2}$}, where
+\[
+\mathcal G_f^{\mathrm{sum}} = \sum_{i\ge 0}2^{-i/2}T_i,\qquad T_i = \iint f_y|a|^{2}g^{[i]}(z)\, dx\, dy/y,\qquad g^{[i]}(z) =\text{ the mean of $g$ on $|x'-x| < 2^iy$,}
+\]
+and $\mathcal G_g^{\mathrm{sum}}$ is defined with $f$ and $g$ exchanged and $|b|$ in place of $|a|$. Since $g_y \le C_0\sum_i2^{-i}g^{[i]}$, $\mathcal G_f \le C_0\mathcal G_f^{\mathrm{sum}}$ and $\mathcal G_g \le C_0\mathcal G_g^{\mathrm{sum}}$.
+
+\smallskip\noindent \emph{Proof.} Take a smooth partition of unity in $|\xi | \sim 2^j$, $|\eta | \sim 2^k$, $|\zeta | \sim 2^l$. Since $\zeta = \xi +\eta$, the two largest of the three frequencies are comparable; the cases are: $\xi$ smallest ($j \le k-4$, $|k-l| \le 2$), $\eta$ smallest ($k \le j-4$, $|j-l| \le 2$), $\zeta$ smallest ($l \le k-4$, $|j-k| \le 2$), and finitely many differences $j-k$, $k-l$ in which all three are comparable.
+
+\emph{One function.} Let $\omega_j(t) = 2^j(1+2^j|t|)^{-8}$. For $G \ge 0$ we have $\omega_j*G \le C_0P_y*G$ with $y = 2^{-j}$ (convolutions), because $(1+\tau)^{-8} \le (1+\tau^{2})^{-1}$. The piece $\Delta_jf$ of $f$ with $|\xi | \sim 2^j$ is $\Phi_j*(y\partial_yf_y)$, $y = 2^{-j}$: the symbol of $y\partial_yP_y$ is $-y|\xi |e^{-y|\xi |}$, and the quotient of the cut-off $\psi (2^{-j}\xi)$ and this symbol is a smooth function of $2^{-j}\xi$ with compact support off 0; so $|\Phi_j| \le C_0\omega_j$. Hence, with Cauchy--Schwarz,
+\begin{equation}\label{eq:3.4}\begin{gathered}
+|\Delta_jf| \le C_0P_y*(f_y|a|) \le C_0(P_y*(f_y|a|^{2}))^{1/2}(P_y*f_y)^{1/2},\qquad P_y*f_y = f_{2y},\\
+y = 2^{-j};\quad\text{the same with $g$ and $b$.}
+\end{gathered}\end{equation}
+
+\emph{Case 1, $\xi$ smallest.} Fix the signs of $\xi$ and $\eta$. In the two closed sectors at the line $\xi = 0$ we may write $m = \xi n$, $n$ smooth and homogeneous of degree $-1$ off the origin, because $m = 0$ for $\xi = 0$. On the piece the signs are smooth cut-offs, since $|\xi | \sim 2^j$. So the multiplier of the piece is $2^{j-k}\mu (2^{-j}\xi,2^{-k}\eta)$ with $\mu$ smooth, of compact support, and with bounds for all derivatives that do not depend on $j$, $k$. Its kernel is $\le C_02^{j-k}\omega_j(x-u)\omega_k(x-v)$, $u$, $v$ the variables of $f$, $g$.
+
+Let $y = 2^{-j}$, $i = k-j \ge 4$, $y' = 2^{-k} = 2^{-i}y$. At the point $x$ the piece is $\le C_02^{-i}(\omega_j*|\Delta_jf|)(x)(\omega_k*|\Delta_kg|)(x) \le C_02^{-i}(P_y*|\Delta_jf|)(x)(P_{y'}*|\Delta_kg|)(x)$. By \eqref{eq:3.4}, Cauchy--Schwarz and $P_y*P_y = P_{2y}$, $P_y*|\Delta_jf| \le C_0(P_{2y}*(f_y|a|^{2}))^{1/2}(f_{3y})^{1/2}$, and the same for $g$. So the $L^{1}$ norm of the piece is at most
+\[\begin{aligned}
+&C_02^{-i}\int (P_{2y}*(f_y|a|^{2}))^{1/2}(f_{3y})^{1/2}(P_{2y'}*(g_{y'}|b|^{2}))^{1/2}(g_{3y'})^{1/2}\, dx \\
+&\le C_02^{-i}\Bigl(\int P_{2y}*(f_y|a|^{2})\cdot g_{3y'}\, dx\Bigr)^{1/2}\Bigl(\int P_{2y'}*(g_{y'}|b|^{2})\cdot f_{3y}\, dx\Bigr)^{1/2},
+\end{aligned}\]
+here $a$ is taken at the height $y$ and $b$ at the height $y'$. Move the Poisson kernels to the other factor ($P$ is even): $P_{2y}*g_{3y'} = g_{2y+3y'} \le C_0g_y$ and $P_{2y'}*f_{3y} = f_{3y+2y'} \le C_0f_y$, by Harnack. So the piece is $\le$
+\begin{equation}\label{eq:3.5}
+C_02^{-i}\Bigl(\int f_y|a|^{2}g_y\, dx\Bigr)^{1/2}\Bigl(\int g_{y'}|b|^{2}f_{2^iy'}\, dx\Bigr)^{1/2}.
+\end{equation}
+
+Sum over $j$ and $i$ with Cauchy--Schwarz. A sum over the heights $2^{-j}$ is $\le C_0$ times the integral with $dy/y$: $|\nabla f_y|^{2}$ is subharmonic, so its value at a point is at most $C_0$ times its mean over a hyperbolic ball of radius $\tfrac12$, and $f_y$, $g_y$ are comparable on this ball. Moreover $f_{2^iy'}(x) \le C_0\sum_{m\ge 0}2^{-m}f^{[i+m]}(x,y')$. So the second factors add up to $\sum_i2^{-i}\sum_m2^{-m}\iint g_{y'}|b|^{2}f^{[i+m]}\, dx\, dy'/y' = \sum_r(r+1)2^{-r}\iint g_{y'}|b|^{2}f^{[r]}\, dx\, dy'/y' \le C_0\mathcal G_g^{\mathrm{sum}}$. The first factors add up to $\le C_0\mathcal G_f$. Hence Case 1 contributes $\le C_0(\mathcal G_f\mathcal G_g^{\mathrm{sum}})^{1/2}$.
+
+\emph{Case 2, $\eta$ smallest.} The only properties of $m$ that were used in Case 1 are smoothness in the closed sectors and $m = 0$ on the line of the smallest frequency. They hold for $\eta = 0$ as well; so Case 1 with $f$ and $g$ exchanged gives $\le C_0(\mathcal G_f^{\mathrm{sum}}\mathcal G_g)^{1/2}$.
+
+\emph{Case 3, $\zeta$ smallest.} Now $\xi$ and $\eta$ have opposite signs, and $m = \zeta n$ near the line $\zeta = 0$. In the variables $(\zeta,\eta)$ the multiplier of the piece is $2^{l-k}\mu (2^{-l}\zeta,2^{-k}\eta)$. With the phase $e^{i\xi (x-u)+i\eta (x-v)} = e^{i\zeta (x-u)+i\eta (u-v)}$ the kernel is $\le C_02^{l-k}\omega_l(x-u)\omega_k(u-v)$. Integrate in $x$ first and then sum over $l \le k-4$: the $L^{1}$ norm of the sum of these pieces for fixed $j$, $k$ is $\le C_0\int |\Delta_jf|(\omega_k*|\Delta_kg|)\, du$. As $|j-k| \le 2$, this is an expression of the kind estimated in Case 1 with $i = 0$ and heights that differ at most by the factor 4; it is $\le C_0(\int f_y|a|^{2}g_y\, dx)^{1/2}(\int g_y|b|^{2}f_y\, dx)^{1/2}$, up to replacing $y$ by comparable heights.
+
+\emph{Comparable frequencies.} There are finitely many differences $j-k$, $k-l$, and $|\xi |$, $|\eta |$, $|\zeta |$ are comparable on the piece. So the support of the cut-off has a positive (scale invariant) distance from the three lines, $m$ is smooth there, the multiplier is $\mu (2^{-k}\xi,2^{-k}\eta)$ with $\mu$ from a finite set of smooth functions with compact support, the kernel is $\le C_0\omega_k(x-u)\omega_k(x-v)$, and the estimate of Case 1 with $i = 0$ applies.
+
+Altogether the $L^{1}$ norm of the sum of all pieces is $\le C_0\{(\mathcal G_f\mathcal G_g^{\mathrm{sum}})^{1/2}+(\mathcal G_f^{\mathrm{sum}}\mathcal G_g)^{1/2}+(\mathcal G_f\mathcal G_g)^{1/2}\}$. Since $m$ is bounded and $f$, $g \in L^{2}$, the pairing with a Schwartz function $h$ is the absolutely convergent sum of the pairings of the pieces ($\iint |{\hat f}(\xi)\hat g(\eta)\hat h(\xi +\eta)|\, d\xi \, d\eta \le \|{\hat f}\|_2\|\hat g\|_2\|\hat h\|_1$); so $D[f,g]-D^\flat$ is this function in $L^{1}$. \qed 
+
+\medskip\noindent\textbf{(S4)} \emph{(i) $\mathcal G_f^{\mathrm{sum}}+\mathcal G_g^{\mathrm{sum}} \le C_0\mathcal G \le C_0\|\mathcal M\|_1$. (ii) For every $\varepsilon > 0$ there is $C_\varepsilon$, depending on $\varepsilon$ and $s$ only, with $\mathcal G_f^{\mathrm{sum}} \le \varepsilon \|\mathcal M\|_1+C_\varepsilon \mathcal G_f^{\mathrm{loc}}$.}
+
+\emph{Remark.} $\mathcal G_f^{\mathrm{sum}}$ contains means of $g$ over larger intervals, $\mathcal G_f^{\mathrm{loc}}$ only the mean over $|x'-x| < y/2$. (ii) says that the difference is harmless: where the larger mean is much larger than the local one, $g$ has dropped just before, and this is seen by $\mathcal G_g$.
+
+\smallskip\noindent \emph{Proof.} Fix $i \ge 0$ and split the half-plane into $A = \{g^{[i]}(z) \le \Lambda_12^{i/4}g_{(z)}\}$ and its complement $B$, $\Lambda_1$ a large absolute constant.
+
+\emph{Part $A$.} The integral over $A$ is $\le \Lambda_12^{i/4}\mathcal G_f^{\mathrm{loc}}$, by definition. (It is important here that $T_i$ contains $|a|^{2}$ itself and not its maximum over a hyperbolic ball: the averaging interval of $g_{(z)}$ is not stable under hyperbolic moves.)
+
+\emph{Part $B$.} For $|u| \ge y/2$ one has $P_{y/20}(u) \le \tfrac14P_y(u)$ (the quotient is $(u^{2}+y^{2})/(20(u^{2}+y^{2}/400)) \le 0.2476$), and $P_{y/20}(u) \le 20/(\pi y)$ for all $u$. Hence $g_{y/20}(x) \le 20g_{(z)}+\tfrac14g_y(x)$, so
+
+either (1) $g_y(x) \le 80g_{(z)}$, or (2) $g_{y/20}(x) \le \tfrac12g_y(x)$.
+
+Note that $g_{2^iy}(x) \ge c_0'g^{[i]}(z)$ with an absolute $c_0' > 0$. \emph{If $g_{y'}(x) \le \tfrac12g_{2^iy}(x)$ for some $y' \in [y/20,2^iy]$, start at $t = 2^iy$.} This holds in case (1): on $B$ we have $g_{2^iy}(x) \ge c_0'\Lambda_1g_{(z)} \ge (c_0'\Lambda_1/80)g_y(x) \ge 2g_y(x)$, if $\Lambda_1$ is large. \emph{If not,} we are in case (2), and $g_t(x) > \tfrac12g_{2^iy}(x)$ for all $t \in [y/20,2^iy]$; start at $t = y$. In both cases $t \mapsto g_t(x)$ loses at least half of its starting value on the way down to $y/20$, and $g_t(x) \ge \tfrac12g_{2^iy}(x)$ up to the first time when this has happened. On this stretch $\int |\partial_t \log g_t(x)|\, dt \ge \log 2$, and $|t\partial_t \log g_t| \le |b(x,t)|$. The stretch has the logarithmic length $\le (i+C_0)\log 2$, so by Cauchy--Schwarz $\int |b(x,t)|^{2}\, dt/t \ge c/(i+1)$, and
+\begin{equation}\label{eq:3.6}
+g^{[i]}(z) \le C_0g_{2^iy}(x) \le C_0(i+1)\int_{y/20}^{2^iy}g_t(x)|b(x,t)|^{2}\, dt/t.
+\end{equation}
+
+Let $t = 2^jy$, $-5 \le j \le i$ (up to a factor in $[1,2)$), and let $G(x) = g_t(x)|b(x,t)|^{2}$. Its maximum $G^{\max}(x)$ over the hyperbolic ball of radius 1 about $(x,t)$ satisfies $\int f_yG\, dx \le C_0\int f_tG^{\max}\, dx$: for $t \ge y$ we have $G \le C_0P_t*G^{\max}$, and $P_t*f_y = f_{t+y} \le C_0f_t$; for $t \in [y/20,y]$ we have $f_y \le C_0f_t$ by Harnack. Since $|\nabla g_t|^{2}$ is subharmonic and $f_t$, $g_t$ satisfy Harnack's inequality, $\iint f_tG^{\max}\, dx\, dt/t \le C_0\mathcal G_g$. So, with $S_B =$ the supremum of $|a|^{2}$ over the points of $B$ that are counted,
+\begin{equation}\label{eq:3.7}
+\text{the part of $T_i$ over $B$ is }\le C_0(i+1)^{2}\cdot S_B\cdot\mathcal G_g.
+\end{equation}
+\smallskip\noindent \emph{Proof of (i).} Take $S_B \le 1$ and sum $A$ and $B$ with the weights $2^{-i/2}$: $\mathcal G_f^{\mathrm{sum}} \le C_0(\mathcal G_f^{\mathrm{loc}}+\mathcal G_g) \le C_0\mathcal G$; exchange $f$ and $g$ for $\mathcal G_g^{\mathrm{sum}}$. The second inequality is (S1).
+
+\smallskip\noindent \emph{Proof of (ii).} Part $A$ gives $\le C_0\mathcal G_f^{\mathrm{loc}}$. For part $B$ choose $i_0 = i_0(\varepsilon)$ with $\sum_{i>i_0}2^{-i/2}C_0(i+1)^{2}\cdot C_0 \le \varepsilon /2$; so the terms $i > i_0$ of $B$ give $\le (\varepsilon /2)\|\mathcal M\|_1$ by \eqref{eq:3.7} and (S1). For $i \le i_0$ consider first the points of $B$ with $|a(z)| < \varepsilon'$; by \eqref{eq:3.7} with $S_B \le \varepsilon'^{2}$ they give $\le (\varepsilon /2)\|\mathcal M\|_1$, if $\varepsilon' = \varepsilon'(\varepsilon) > 0$ is small. There remain
+\[
+B_i = \{z \in B: |a(z)| \ge \varepsilon'\},\qquad i \le i_0.
+\]
+
+For $z = (x,y) \in B_i$ let $J = \{x': |x'-x| < 2^iy\}$, so $g^{[i]}(z)|J| = m_g(J)$.
+
+\emph{Chain of balls.} On the half-plane $F_1(z) = \partial_xf_y-i\partial_yf_y$ is analytic, and $|F_1| = |\nabla f_y|$. Let $x' \in J$, $z' = (x',y)$. Join $z = z_0$ with $z_M = z'$ by points $z_0,\dots,z_M$ with hyperbolic distances $\le \tfrac12$ between neighbours: go up to the height $2^iy$, across, and down; $M \le C_0(i_0+1)$. Let $\mathcal U$ be the union of the balls $B(z_l,1)$. By Harnack $y|F_1| \le f_y \le C(i_0)f_y(x) =: S$ on $\mathcal U$. Put $s_l = S^{-1}\sup_{B(z_l,1/8)}y|F_1|$; so $s_l \le 1$. Map the half-plane onto the unit disc with $z_{l+1} \mapsto 0$; hyperbolic balls with centre $z_{l+1}$ become discs with centre 0, $y$ changes on $B(z_{l+1},1)$ at most by the factor $e^{2}$, and $B(z_l,1/8) \subset B(z_{l+1},5/8)$. (Q6), applied to $F_1$ with the three radii that belong to the hyperbolic radii $1/8$, $5/8$, 1, gives $s_l \le C_0s_{l+1}^{\theta_0}$ with an absolute $\theta_0 \in (0,1)$. Since $s_0 \ge \varepsilon'/C(i_0)$, it follows that $s_M \ge c(\varepsilon',i_0) > 0$. So there is a point $z'' \in B(z',1/8)$ with $y|\nabla f_y|(z'') \ge c(\varepsilon',i_0)f_y(x)$; by the subharmonicity of $|\nabla f_y|^{2}$ on the ball $B(z'',1/8) \subset B(z',\tfrac14)$ and Harnack
+\begin{equation}\label{eq:3.8}
+\iint_{B(z',1/4)}f|a|^{2}\, dA \ge c(\varepsilon',i_0)f_y(x)y^{2}\quad\text{for all $z' = (x',y)$, $x' \in J$.}
+\end{equation}
+
+\emph{Summation.} Let $x'$ run through finitely many points of $J$, neighbours at the distance $\le y/8$ (and $\ge y/16$), the first and the last one at a distance $< y/10$ from the ends of $J$. For $z'' = (x'',y'') \in B(z',\tfrac14)$ one has $y'' \ge e^{-1/4}y$ and $|x''-x'| \le y \sinh \tfrac14$, so $\tfrac12y''-|x''-x'| \ge (0.389-0.253)y > y/10$: the averaging interval of $g_{(z'')}$ contains $|u-x'| < y/10$. The intervals $|u-x'| < y/10$ cover $J$, so $\sum_{x'}yg_{(z''_{x'})} \ge c_0''m_g(J)$ for all choices $z''_{x'} \in B(z',\tfrac14)$. With $|a(z)| \le 1$ and \eqref{eq:3.8}
+\[
+f_y(x)|a(z)|^{2}g^{[i]}(z)|J| \le f_y(x)m_g(J) \le C(\varepsilon',i_0)\sum_{x'}\iint_{B(z',1/4)}f|a|^{2}g_{(z'')}\, dA(z'')/y''.
+\]
+
+(For each $x'$ replace $g_{(z'')}$ by its infimum over the ball, which is $\ge c_0''y^{-1}m_g(|u-x'| < y/10)$.) Divide by $|J| = 2^{i+1}y$ and integrate over $z \in B_i$ with $dx\, dy/y$. A given point $z''$ occurs only for $z$ with $y \sim y''$, $|x-x''| \le C_02^iy''$, and for $\le C_0$ points $x'$ of the net; so its total weight is $\le C_0$, and the part of $T_i$ over $B_i$ is $\le C(\varepsilon',i_0)\iint f|a|^{2}g_{(z'')}\, dA(z'')/y'' = C(\varepsilon',i_0)\mathcal G_f^{\mathrm{loc}}$. Sum over $i \le i_0$. \qed 
+
+\medskip\noindent\textbf{(S5) End of the proof of Proposition~\ref{p:3}.} 
+
+\emph{Step 1, $P_g(f)$.} For $h \in C_c^\infty$, by (Q5) with $A = yg_y|\nabla f_y|$ and $B = y|\nabla h_y|$,
+\[\begin{gathered}
+\Bigl|\int P_g(f)h\Bigr| \le 2\iint (yg_y|\nabla f_y|)(y|\nabla h_y|)\, dx\, dy/y \le C_0\|h\|_{\mathrm{BMO}}\int_\R \Bigl(\iint_{\Gamma (x)}g_y^{2}|\nabla f_y|^{2}\, dx'\, dy\Bigr)^{1/2}\, dx,\\
+\Gamma (x) = \{(x',y): |x'-x| < y\}.
+\end{gathered}\]
+
+By (Q4$^{\prime}$) $\|P_g(f)\|_{H^{1}}$ is at most $C_0$ times the last integral. Since $g_y^{2}|\nabla f_y|^{2} = X\cdot X|a|^{2}y^{-2}$, the inner integral is $\le \sup_{\Gamma (x)}X\cdot \iint_{\Gamma (x)}X|a|^{2}y^{-2}\, dx'\, dy$. By Cauchy--Schwarz in $x$ and Fubini ($\int_\R \mathbf 1_{\Gamma (x)}(x',y)\, dx = 2y$) the outer integral is $\le \|\sup_{\Gamma (x)}X\|_1^{1/2}(2\mathcal G_f)^{1/2}$. By Harnack $X$ changes only by a bounded factor between $(x',y) \in \Gamma (x)$ and $(x,y)$, so $\sup_{\Gamma (x)}X \le C_0\mathcal M(x)$, and we get
+\begin{equation}\label{eq:3.9}
+\|P_g(f)\|_{H^{1}} \le C_0(\|\mathcal M\|_1\mathcal G_f)^{1/2} \le C_0(\|\mathcal M\|_1\mathcal G_f^{\mathrm{sum}})^{1/2}.
+\end{equation}
+
+\emph{Step 2, $P_f(g)$.} Let $p = P_f(g)$. By \eqref{eq:3.2} $p = fg-P_g(f)-\beta$, and by \eqref{eq:3.3} $Hp = D[f,g]-(D[f,g]-D^\flat)-\sqrt 2HP_g(f)+\beta'$. Theorem~\ref{t:E} gives $\int fg \le (\pi /2)\|D[f,g]\|_1$; with \eqref{eq:3.9}, (S2), (S3) and $\mathcal G_g \le C_0\mathcal G_g^{\mathrm{sum}} \le C_0\|\mathcal M\|_1$, $\mathcal G_f \le C_0\mathcal G_f^{\mathrm{sum}}$:
+\begin{equation}\label{eq:3.10}
+\|p\|_{H^{1}} \le C_0\|D[f,g]\|_1+C_0(\|\mathcal M\|_1\mathcal G_f^{\mathrm{sum}})^{1/2}.
+\end{equation}
+
+\emph{Step 3, $f_yg_y$ against $P_y(fg)$.} Let $G(z,w) \ge 0$ be the Green function of the half-plane, $w = (w_1,w_2)$, and $\Delta_w = \Delta (f_yg_y)$ at $w$, that is, $2\nabla f\cdot \nabla g$. Then $f_yg_y(x) = P_y*(fg)(x)-\iint G(z,w)\Delta_w\, dA(w)$. (By $f_yg_y = \tfrac14((f+g)_y^{2}-(f-g)_y^{2})$ it is enough to know this for $v_y^{2}$, $v \in L^{2}$: $v_y^{2}$ is subharmonic, its least harmonic majorant lies between $v_y^{2}$ and $P_y*(v^{2})$, so it is the Poisson integral of a function that is $\le v^{2}$ and, since $v_y^{2} \to v^{2}$ almost everywhere on the line, also $\ge v^{2}$; so it is $P_y*(v^{2})$, and the formula is the Riesz decomposition.) Since $\int \beta h = \iint w_2h_{w_2}(w_1)\Delta_w\, dA(w)$, $P_y*\beta (x) = \iint w_2P_{y+w_2}(x-w_1)\Delta_w\, dA(w)$. With $fg = p+P_g(f)+\beta$,
+\[
+f_yg_y(x) = P_y*p(x)+P_y*P_g(f)(x)+\iint k(z,w)\Delta_w\, dA(w),\qquad k(z,w) = w_2P_{y+w_2}(x-w_1)-G(z,w).
+\]
+
+Let $t = |x-w_1|$; $G = (1/4\pi)\log (1+4yw_2/(t^{2}+(y-w_2)^{2}))$.
+\begin{itemize}
+\item $y \ge 2w_2$: $|G-\pi^{-1}yw_2/(t^{2}+(y-w_2)^{2})| \le C_0y^{2}w_2^{2}/(t^{2}+y^{2})^{2} \le C_0w_2^{2}/(t^{2}+y^{2})$, and $\pi^{-1}yw_2/(t^{2}+(y-w_2)^{2})$ and $\pi^{-1}(y+w_2)w_2/(t^{2}+(y+w_2)^{2})$ differ from $\pi^{-1}yw_2/(t^{2}+y^{2})$ by $\le C_0w_2^{2}/(t^{2}+y^{2})$. So $|k| \le C_0w_2^{2}/(t^{2}+y^{2})$.
+\item $y \le w_2/2$: both terms are $\ge 0$ and $\le C_0w_2^{2}/(t^{2}+w_2^{2})$, so $|k| \le C_0w_2^{2}/(t^{2}+w_2^{2})$.
+\item $w_2/2 < y < 2w_2$: $|k| \le C_0\min (1,w_2^{2}/t^{2})(1+\log^{+}(w_2/t))$, because $t^{2}+(y-w_2)^{2} \ge t^{2}$.
+\end{itemize}
+
+The three bounds do not depend on $y$ after taking the supremum over $y$ (in the first one insert $y \ge 2w_2$), and each of them has an integral $\le C_0w_2$ over $x \in \R$. So $\int_\R \sup_{y>0}|k(z,w)|\, dx \le C_0w_2$ and
+\begin{equation}\label{eq:3.11}\begin{aligned}
+\int_\R \sup_y\Bigl|\iint k(z,w)\Delta_w\, dA(w)\Bigr|\, dx &\le C_0\iint w_2\cdot 2|\nabla f||\nabla g|\, dA(w) \le C_0(\mathcal G_f\mathcal G_g)^{1/2} \\
+&\le C_0(\|\mathcal M\|_1\mathcal G_f^{\mathrm{sum}})^{1/2}.
+\end{aligned}\end{equation}
+
+\emph{Step 4.} By Step 3, (Q4) and \eqref{eq:3.9}--\eqref{eq:3.11} $\|\mathcal M\|_1 \le C_0\|D[f,g]\|_1+C_0(\|\mathcal M\|_1\mathcal G_f^{\mathrm{sum}})^{1/2} \le C_0\|D[f,g]\|_1+\tfrac12\|\mathcal M\|_1+C_0\mathcal G_f^{\mathrm{sum}}$. Since $\|\mathcal M\|_1 < \infty$, $\|\mathcal M\|_1 \le C_0\|D[f,g]\|_1+C_0\mathcal G_f^{\mathrm{sum}}$; now use (S4)(ii) with $\varepsilon$ so small that $C_0\varepsilon \le \tfrac12$. \qed 
+\section{The random grid and the edge terms}\label{s:4}
+\emph{What is proved and how it is used.} From here to the last paragraph of Section~\ref{ss:8.3} the functions $f$, $g > 0$ are smooth and bounded and lie in $L^{1}\cap L^{2}$. Sections~\ref{s:5}--\ref{s:8} work with a tree of nested intervals. When $f\mathbf 1_Q$ and $g\mathbf 1_Q$ are cut out, the interaction of $f$ and $g$ near the two end points of $Q$ produces errors that cannot be bounded by $X^{*}_Q|Q|$, if both functions are concentrated there. The remedy is to choose the end points at random and late: all decisions use only a coarse knowledge of the end points, and the \emph{edge terms} $\mathcal E_Q$, which collect all these errors, have a small expectation given this knowledge (Lemma~\ref{l:4}). Lemma~\ref{l:4} is used only once, in the summation in Section~\ref{s:8}.
+
+\subsection{Grid}\label{ss:4.1}
+Scale so that the first interval $Q_0$ has length about 1 (for a long $Q_0$ all lengths below are multiplied by its length). \emph{Cells of level $n$} are the dyadic intervals of length $c_12^{-n}$; $c_1 \le 2^{-4}$ is a power of 2. The two end points of $Q_0$ (generation 0) are independent and uniformly distributed in two dyadic intervals of length $\tfrac18$ (their \emph{slots}) whose centres have a distance in $[1,2]$. Let $P$ be an interval of generation $n-1$, $n \ge 1$, and let $L$ be the distance of the centres of the two cells of level $n$ that contain its end points.
+\begin{itemize}
+\item If $L \le 2\cdot 2^{-n}$, $P$ is not cut; it is also an interval of generation $n$.
+\item If $L > 2\cdot 2^{-n}$, let $k = \lceil L/(2\cdot 2^{-n})\rceil \ge 2$ and divide the interval between the two centres into $k$ equal parts, of length $L/k \in (2^{-n},2\cdot 2^{-n}]$. For each of the $k-1$ division points take the dyadic interval of length $2^{-n-3}$ that contains it (the \emph{slot}, a union of cells of level $n$), and let the new point be uniformly distributed in this slot, independently of everything else. The new points cut $P$ into $k$ intervals of generation $n$.
+\end{itemize}
+
+A new point is at a distance $\le 2^{-n-3}$ from the division point, and an end point of $P$ at a distance $\le \tfrac12c_12^{-n} \le 2^{-n-5}$ from the centre of its cell. By induction every interval of generation $n$ has a length in $[\tfrac34\cdot 2^{-n},(9/4)\cdot 2^{-n}]$ (an interval that is not cut in generation $n$ has length $\ge \tfrac34\cdot 2^{-n+1}$). So $k \le 3$. An interval that is not cut in generation $n$ has length $\ge (3/2)2^{-n} > 2\cdot 2^{-(n+1)}+2^{-n-4}$, so it is cut in generation $n+1$: \emph{an interval belongs to at most two generations.} It is essential that ``cut or not cut'' and $k$ depend on the cells only, not on the true length.
+
+\subsection{What is random}\label{ss:4.2}
+Let $\mathcal F_n$ be generated by the cells of level $n$ of all points of generations $\le n$. As the cells are dyadic, $\mathcal F_n \subset \mathcal F_{n+1}$.
+
+\emph{Claim: given $\mathcal F_n$, all points of generations $\le n$ are independent and uniformly distributed in their cells of level $n$.} Induction: let it be true for $n-1$. The cells of level $n$ of the old points are finer; a uniformly distributed point is, given its dyadic subcell, uniformly distributed in this subcell, and independence is kept. The slots of generation $n$ are functions of the cells of level $n$ of old points, so given these cells the new points are independent of the exact positions of the old ones, and uniform in the slots; given their cells of level $n$ they are uniform in these cells. \qed 
+
+\subsection{The numbers $X^{*}_Q$, $D^\sharp_Q$, $\rho_Q$}\label{ss:4.3}
+For $Q$ of generation $n$ let $Q^\sharp$ be the interval between the centres of the cells of level $n$ of its end points, and
+\[
+X^{*}_Q=f^{*}_{Q^\sharp}g^{*}_{Q^\sharp},\qquad D^\sharp_Q=N(\text{centre of }Q^\sharp,|Q^\sharp|),\qquad \rho_Q=|D^\sharp_Q|/X^{*}_Q.
+\]
+They are $\mathcal F_n$-measurable, and $X^{*}_Q \sim f^{*}_Qg^{*}_Q$. From an interval to a piece of it $X^{*}$ changes at most by a bounded factor, and $D^\sharp$ by $\le CX^{*}$, by \eqref{eq:1.1} (used twice, with an intermediate height, if the piece is shorter than a quarter of the interval). An interval that belongs to two generations is tested in both (Sections~\ref{s:6}, \ref{s:7}). If it becomes a stop, its numbers $X^{*}_Q$, $D^\sharp_Q$, $\rho_Q$ and $V(Q)$ (Section~\ref{s:8}) are formed in the generation in which this happens for the first time, and the next period starts with the same numbers.
+
+\subsection{Points near the ends}\label{ss:4.4}
+\emph{For fixed $x$ and $n$ the probability that $x$ lies within $100c_12^{-n}$ of an end point of the interval of generation $n$ that contains $x$ is $\le C_0c_1$.} Let such an end point be made in generation $n_e \le n$. Then it is one of the at most two new points in the interval $P \ni x$ of generation $n_e-1$ (or an end point of $Q_0$, $n_e = 0$), and given the position of $P$ it is uniformly distributed in a slot of length $2^{-n_e-3}$. So for each $n_e$ the probability is $\le 2\cdot 200c_12^{-n}/2^{-n_e-3} = 3200c_12^{-(n-n_e)}$. Sum over $n_e \le n$. \qed 
+
+\subsection{Edge terms}\label{ss:4.5}
+For an interval $Q$ with the end points $e$ let
+\[\begin{gathered}
+\varphi_k(e) = f^{*}_Q+\sum_{0\le j\le k}f_{2^{-j}|Q|}(e),\\
+\gamma_k(e) = g^{*}_Q+\sum_{0\le j\le k}g_{2^{-j}|Q|}(e)\quad\text{(Poisson extensions at the point $e$), and}
+\end{gathered}\]
+\[\begin{aligned}
+\mathcal E_Q={}&\sum_e\sum_{k\ge0}2^{-k}|Q|\varphi_k(e)\gamma_k(e)\\
+&+\sum_e\sum_d d^{-1}m_g(B(e,2d))\sum_{t\le d}m_f(B(e,t))\qquad(d,t\in\{2^{-j}|Q|:j\ge0\})\\
+&+\sum_e\sum_{k\ge0}(k+1)^{2}2^{-k}|Q|\bigl(f^{*}_Q\gamma_k(e)+g^{*}_Q\varphi_k(e)\bigr).
+\end{aligned}\]
+$B(e,r) = (e-r,e+r)$. The first sum measures $f$ and $g$ near the same end point at the same scale; the second one is needed when $f$ is seen from a larger distance than its own scale (Section~\ref{s:7}); the third one is needed for the mass of $f$ near one end point that is seen from the other end point, with a logarithm (Section~\ref{s:7}, (e) and ($\beta$)). $\mathcal E_Q$ is used only as an upper bound for errors.
+
+\emph{Remark on means.} The mean of $f$ on $B(e,2^{-k}|Q|)$ is $\le C_0f_{2^{-k}|Q|}(e) \le C_0\varphi_k(e)$. Let ${\tilde f}$ arise from $f$ by replacing it on disjoint intervals $J$ of length $\le C|Q|$ by its means. Then the mean of ${\tilde f}$ on $B(e,2^{-k}|Q|)$ is still $\le C\varphi_k(e)$: the $J$ that meet this ball and are shorter than its radius have the same mass for $f$ and ${\tilde f}$ and lie in the ball of twice the radius; a longer $J$ that meets the ball lies in $B(e,2|J|)$, so $\langle f\rangle_J \le C_0f_{|J|}(e)$, which is $\le C_0$ times a term of $\varphi_k(e)$ (or $\le Cf^{*}_Q$, if $|J| > |Q|$).
+\begin{lemma}\label{l:4}
+$\E$ is the expectation over the random grid. Let $Q$ have generation $n$, let $n_0 \ge 1$, and let $\mathcal G(5Q;m)$ be the part of $\mathcal G$ over $x \in 5Q^\sharp$, $2^{-m-1}|Q^\sharp | < y \le 2^{-m}|Q^\sharp |$ (it is $\mathcal F_n$-measurable). Then
+\[
+\E [\mathcal E_Q | \mathcal F_n] \le C(n_0+1)^{3}X^{*}_Q|Q|+C\sum_{m\ge n_0}(m+1)^{2}2^{-m}\mathcal G(5Q;m).
+\]
+Let $\mathcal T$ be a random set of intervals of the grid, every interval counted at most once, in one of its generations $n$, and let $\{Q \in \mathcal T\} \in \mathcal F_n$ for this $n$. Then
+\[
+\E \sum_{Q\in \mathcal T}\mathcal E_Q \le C(n_0+1)^{3}\E \sum_{Q\in \mathcal T}X^{*}_Q|Q|+C(n_0+1)^{2}2^{-n_0}\mathcal G.
+\]
+\end{lemma}
+
+\smallskip\noindent \emph{Proof.} Given $\mathcal F_n$, $|Q|$, $f^{*}_Q$, $g^{*}_Q$ are known up to bounded factors, and each end point $e$ is uniformly distributed in a cell of length $c_12^{-n} \ge c|Q|$ with $c = c(c_1)$. So for a function $G \ge 0$ the conditional mean of $G(e)$ is $\le (C/|Q|)\int_{2Q^\sharp}G$, because this cell lies in $2Q^\sharp$. (Only one end point at a time is used.)
+
+\emph{Third sum.} For $y \le |Q|$ we have $\int_{2Q^\sharp}g_y\, dx \le C|Q|g^{*}_Q$. So the conditional mean of $\gamma_k(e)$ is $\le C(k+1)g^{*}_Q$, that of $\varphi_k(e)$ is $\le C(k+1)f^{*}_Q$, and the third sum contributes $\le C\sum_k(k+1)^{3}2^{-k}X^{*}_Q|Q| \le CX^{*}_Q|Q|$.
+
+\emph{First and second sum: reduction to $M_j$.} Let $\ell = |Q^\sharp |$, $y_j = 2^{-j}\ell$, $M_j = \int_{4Q^\sharp}f_{y_j}g_{y_j}\, dx$. By Harnack the scales $2^{-j}|Q|$ may be replaced by $y_j$.
+
+(i) \emph{For $j \le l$ we have $\int_{2Q^\sharp}f_{y_j}g_{y_l}\, dx \le C(M_j+X^{*}_Q|Q|)$.} For $j \le 1$ we have $f_{y_j} \le Cf^{*}_Q$ on $2Q^\sharp$ and $\int_{2Q^\sharp}g_{y_l} \le C|Q|g^{*}_Q$. Let $j \ge 2$, $y = y_j$, $y' = y_l \le y$. For an interval $I$ of length $y$ one has $P_{y'}*\mathbf 1_I \le C_0P_y*\mathbf 1_I$ (convolutions): at a distance $\le 2y$ from $I$ the left side is $\le 1$ and the right side $\ge c_0$, and at a larger distance $P_{y'} \le C_0P_y$. So $\int_Ig_{y'} = \int g(P_{y'}*\mathbf 1_I) \le C_0\int_Ig_y$. As $f_y$ is comparable with a constant on $I$, $\int_If_yg_{y'} \le C_0\int_If_yg_y$. Sum over a partition into such $I$; those that meet $2Q^\sharp$ lie in $4Q^\sharp$.
+
+(ii) \emph{First sum.} Its conditional mean is $\le C\sum_k2^{-k}\int_{2Q^\sharp}\varphi_k\gamma_k\, dx$. Multiply out: the products with $f^{*}_Q$ or $g^{*}_Q$ give $\le C\sum_k2^{-k}(k+1)X^{*}_Q|Q|$, the products $f_{y_j}g_{y_l}$ with $j$, $l \le k$ give by (i) $\le C\sum_k2^{-k}\sum_{j,l\le k}(M_{\min (j,l)}+X^{*}_Q|Q|)$. Since there are $\le 2(k-j+1)$ pairs with $\min = j$, and $\sum_{k\ge j}(k-j+1)2^{-k} \le C2^{-j}$, altogether $\le C\sum_j2^{-j}M_j+CX^{*}_Q|Q|$.
+
+(iii) \emph{Second sum.} For $t \le d = y_j$ we have $\int_{2Q^\sharp}m_f(B(e,t))m_g(B(e,2d))\, de \le 2t\iint_{|u-x|<3d}f(u)g(x)\, du\, dx$, $u$ in the $t$-neighbourhood of $2Q^\sharp$. Divide into intervals $I$ of length $d$: $m_f(I)m_g(7I) \le Cd\cdot \int_If_dg_d\, dx$. So the double integral is $\le Cd(M_j+X^{*}_Q|Q|)$ (for $j \le 1$ trivially), and the second sum contributes $\le C|Q|^{-1}\sum_dd^{-1}\sum_{t\le d}td(M_j+X^{*}_Q|Q|) \le C\sum_j2^{-j}(M_j+X^{*}_Q|Q|)$.
+
+\emph{Estimate of $M_j$.} For $j \le n_0$ we have $M_j \le C2^jX^{*}_Q|Q|$, because $P_{y_j} \le 2^jP_\ell$, so $f_{y_j} \le C2^jf^{*}_Q$ on $4Q^\sharp$, and $\int_{4Q^\sharp}g_{y_j} \le C|Q|g^{*}_Q$. These $j$ contribute $\le C(n_0+1)X^{*}_Q|Q|$.
+
+For $j>n_0$ let $A(y)=\int_{4Q^\sharp}f_yg_y\,dx$, and let $S$ be the maximum of $A$ on $[y_j,y_{n_0}]$. Since $|y\partial_y(f_yg_y)|\le X(|a|+|b|)$, the Cauchy--Schwarz inequality gives
+\[
+S\le M_{n_0}+\bigl(C(j-n_0)S\bigr)^{1/2}\Bigl(\sum_{n_0\le m<j}\mathcal G(5Q;m)\Bigr)^{1/2},\qquad\text{so}\quad M_j\le S\le2M_{n_0}+C(j-n_0)\sum_{n_0\le m<j}\mathcal G(5Q;m).
+\]
+Here $M_{n_0}\le C2^{n_0}X^{*}_Q|Q|$. Multiply by $2^{-j}$ and sum over $j>n_0$: $\le CX^{*}_Q|Q|+C\sum_{m\ge n_0}(m+1)2^{-m}\mathcal G(5Q;m)$. This proves the first statement (with smaller powers of $n_0+1$ and $m+1$ than stated; the weaker form is enough).
+
+\emph{Second statement.} Number the intervals of generation $n$ from the left to the right; this numbering and $\{Q \in \mathcal T\}$ are known from $\mathcal F_n$. Take the conditional means and sum over $Q$ and $n$. For fixed $m$ a point $(x,y)$ belongs to the region of $\mathcal G(5Q;m)$ only if $|Q^\sharp | \in [2^my,2^{m+1}y)$ and $x \in 5Q^\sharp$; intervals of one generation are disjoint and of comparable length, so this happens for at most $C$ intervals. So the sum of the second terms is $\le C\sum_{m\ge n_0}(m+1)^{2}2^{-m}\mathcal G \le C(n_0+1)^{2}2^{-n_0}\mathcal G$. \qed 
+
+\emph{Remark.} A deterministic bound of $\mathcal E_Q$ by $X^{*}_Q|Q|$ is false: $f = g = r^{-1}\mathbf 1_{(e,e+r)}$ with $r \to 0$ has $X^{*}_Q|Q| \sim 1$ for $|Q| = 1$, but $\mathcal E_Q \sim 1/r$. This is why the end points are random.
+\section{Localization}\label{s:5}
+\emph{What is proved and how it is used.} On an interval $Q$ the function $D[f,g]$ is, up to errors $\le C(X^{*}_Q|Q|+\mathcal E_Q)$ in $L^{1}$, the sum of a number $D_Q$ (the influence from outside) and of $D[f\mathbf 1_Q,g\mathbf 1_Q]$ (Lemma~\ref{l:5}). In a period with stops $Q'$ one may replace $f$, $g$ on every $Q'$ by their means; the operator then produces $\Delta = D[{\hat f},\hat g]$, and $D_{Q'} \approx D_Q+\Delta$ on $Q'$ (Lemma~\ref{l:6}; used in (F4) and in (N0)). Lemma~\ref{l:5}(b), the comparison of $D_Q$ with the $\mathcal F_n$-measurable number $D^\sharp_Q$, is used again in Proposition~\ref{p:9} and in Section~\ref{ss:8.2}. Lemma~\ref{l:7} expresses $\int \hat gH{\hat f}$ by an area integral; it is used only in (F4).
+
+For an interval $Q$ let $D_Q$ be the mean on $Q$ of $D[f,g]-D[f\mathbf 1_Q,g\mathbf 1_Q]$.
+\begin{lemma}\label{l:5}
+For all bounded smooth $f$, $g \ge 0$ in $L^{2}(\R)$
+
+(a) $\int_Q|D[f,g]-D[f\mathbf 1_Q,g\mathbf 1_Q]-D_Q|\, dz+\int_{\R \setminus Q}|D[f\mathbf 1_Q,g\mathbf 1_Q]|\, dz \le C(X^{*}_Q|Q|+\mathcal E_Q)$,
+
+(b) $|D_Q-D^\sharp_Q||Q| \le C(X^{*}_Q|Q|+\mathcal E_Q)$.
+\end{lemma}
+
+\smallskip\noindent \emph{Proof.} Let $z$ be an inner point of $Q$. The principal values in $D[f,g](z)$ and $D[f\mathbf 1_Q,g\mathbf 1_Q](z)$ belong to the same singularity $u = x = z$, and near it the two integrands agree; so
+\[
+D[f,g](z)-D[f\mathbf 1_Q,g\mathbf 1_Q](z)-N(z,|Q|) = \tfrac1{2\pi}\iint [\mathbf 1_{(u,x)\notin Q\times Q}-\theta (d/|Q|)]f(u)g(x)\kappa \, du\, dx.
+\]
+
+1. $d \ge 2|Q|$: then $(u,x) \notin Q\times Q$ (for $u$, $x$, $z \in Q$ one has $d < 2|Q|$) and $\theta = 1$; the bracket is 0.
+
+2. $|Q|/4 \le d < 2|Q|$: $|\kappa | \le C|Q|^{-2}$, and $u$, $x \in 7Q$; the contribution is $\le C|Q|^{-2}m_f(7Q)m_g(7Q) \le CX^{*}_Q$ for every $z$.
+
+3. $d < |Q|/4$: $\theta = 0$, the bracket is $\mathbf 1_{(u,x)\notin Q\times Q}$. As $z \in Q$ and one of $u$, $x$ is outside of $Q$, there is an end point $e$ between them, and all three points have a distance $\le 2d$ from $e$. Let $t = |x-u|+|x-e|$. We have $|x-e| \le 2d$ and $|x-u| \le d$, so $d \ge t/3$, and $d \ge |x-z|$. So the integral in $z$ of $d^{-2}$ is $\le C\int dz/(t+|x-z|)^{2} \le C/t$. Also $u$, $x \in B(e,2t)$. Sum over dyadic $t \le |Q|$:
+\[
+\le C\sum_tt^{-1}m_f(B(e,2t))m_g(B(e,2t)) \le C\sum_kt\cdot f_t(e)g_t(e) \le C\mathcal E_Q\quad\text{($t = 2^{-k}|Q|$; first sum in $\mathcal E_Q$).}
+\]
+
+By \eqref{eq:1.1} $N(\cdot,|Q|)$ varies on $Q$ by $\le CX^{*}_Q$ and differs from $D^\sharp_Q$ by $\le CX^{*}_Q$. So $\int_Q|D[f,g]-D[f\mathbf 1_Q,g\mathbf 1_Q]-D^\sharp_Q|\, dz \le C(X^{*}_Q|Q|+\mathcal E_Q)$. Taking the mean gives (b), and (b) gives the first part of (a).
+
+For $z \notin Q$, $u$, $x \in Q$ the kernel is not singular except at the end points. Let $\delta_x = \operatorname{dist}(x,\R \setminus Q)$. Then $d \ge |x-z| \ge \delta_x$ and $d \ge |x-u|$, so $\int_{\R \setminus Q}d^{-2}\, dz \le C/(|x-u|+\delta_x)$. With the end point $e$ next to $x$, $t = |x-u|+|x-e| \le 2|Q|$ and $u$, $x \in B(e,2t)$; so one obtains the same sum over $t$, where the terms with $t > |Q|/2$ are $\le CX^{*}_Q|Q|$. \qed 
+
+\medskip\noindent\textbf{One period.} Let $Q$ be an interval of the grid, $Q'$ finitely or infinitely many disjoint intervals of the grid in $Q$ (``stops''), $S = Q\setminus \bigcup Q'$,
+\[
+{\hat f} = f\mathbf 1_S+\sum \langle f\rangle_{Q'}\mathbf 1_{Q'},\qquad \hat g = g\mathbf 1_S+\sum \langle g\rangle_{Q'}\mathbf 1_{Q'},\qquad \Delta = D[{\hat f},\hat g],
+\]
+\[
+\operatorname{Err}(Q) = X^{*}_Q|Q|+\mathcal E_Q+\sum_{Q'}(X^{*}_{Q'}|Q'|+\mathcal E_{Q'}).
+\]
+
+(So ${\hat f}$, $\hat g$ are not Fourier transforms here, and $\Delta$ is not the Laplacian.)
+\begin{lemma}\label{l:6}
+For every period
+\[
+\int_S|D[f,g]-D_Q-\Delta |\, dz+\sum_{Q'}\int_{Q'}|D_{Q'}-D_Q-\Delta |\, dz+\int_{\R \setminus Q}|\Delta |\, dz \le C \operatorname{Err}(Q).
+\]
+\end{lemma}
+
+\smallskip\noindent \emph{Proof.} Let first the number of stops be finite. (In general keep the first $M$ stops only: ${\hat f}_M \to {\hat f}$ and $\hat g_M \to \hat g$ in $L^{2}$, so $\Delta_M \to \Delta$ in $L^{1}$ by (Q1); $\operatorname{Err}(Q)$ does not increase, and Fatou's lemma gives the Lemma for $M \to \infty$.) The stops and the single points of $S$ are called \emph{atoms}. For $z \in Q$ let $\mathbf B(f,g)(z)$ be $D[f,g](z)$ without the triples $(z,u,x)$ that lie in one and the same stop: $\mathbf B(f\mathbf 1_Q,g\mathbf 1_Q) = D[f\mathbf 1_Q,g\mathbf 1_Q]$ on $S$ and $= D[f\mathbf 1_Q,g\mathbf 1_Q]-D[f\mathbf 1_{Q'},g\mathbf 1_{Q'}]$ on $Q'$; the same for ${\hat f}$, $\hat g$.
+
+\emph{Reduction.} On $S$: $D[f,g]-D_Q-\Delta = (D[f,g]-D[f\mathbf 1_Q,g\mathbf 1_Q]-D_Q)+\mathbf B(f\mathbf 1_Q,g\mathbf 1_Q)-\mathbf B({\hat f},\hat g)$. On $Q'$:
+\[\begin{aligned}
+D_{Q'}-D_Q-\Delta &= -(D[f,g]-D[f\mathbf 1_{Q'},g\mathbf 1_{Q'}]-D_{Q'})+(D[f,g]-D[f\mathbf 1_Q,g\mathbf 1_Q]-D_Q)+\mathbf B(f\mathbf 1_Q,g\mathbf 1_Q)\\
+&\quad -\mathbf B({\hat f},\hat g)-X_{Q'}D[\mathbf 1_{Q'},\mathbf 1_{Q'}].
+\end{aligned}\]
+
+The brackets are estimated by Lemma~\ref{l:5}(a) for $Q$ and for the $Q'$, and $\|D[\mathbf 1_{Q'},\mathbf 1_{Q'}]\|_1 \le C|Q'|$ by (Q1). So the first two terms of the Lemma are $\le C \operatorname{Err}(Q)+\int_Q|\mathbf B(f\mathbf 1_Q,g\mathbf 1_Q)-\mathbf B({\hat f},\hat g)|\, dz$.
+
+\emph{The difference.} For two atoms $Q_1 \ni u$, $Q_2 \ni x$ the part of the difference is $\iint_{Q_1\times Q_2}f(u')g(x')[\kappa (u',x',z)-{\bar \kappa}(z)]\, du'\, dx'$, where ${\bar \kappa}(z)$ is the mean of $\kappa (\cdot,\cdot,z)$ over $Q_1\times Q_2$ (no mean in a variable whose atom is a point). For every $z$ that is not an end point these integrals converge absolutely, because the triples in one stop are left out and two points of $S$ give no difference. Let $\ell$ be the larger of the two lengths and $\delta$ the distance of the atoms.
+
+1. \emph{$\delta \ge \ell > 0$.} On $Q_1\times Q_2$ the function $d$ changes at most by $3\ell \le 3\delta \le 3d$, so the bracket is $\le C\ell d^{-3}$, and its integral over $z \in \R$ is $\le C\ell |x-u|^{-2} \le C\ell \delta^{-2}$. Let $\ell = |Q_1|$. The $Q_2$ with $2^k|Q_1| \le \delta < 2^{k+1}|Q_1|$ lie in $2^{k+3}Q_1$; so for fixed $Q_1$ the sum is $\le Cm_f(Q_1)|Q_1|\sum_{k\ge 0}m_g(2^{k+3}Q_1)(2^k|Q_1|)^{-2} \le C\langle f\rangle_{Q_1}|Q_1|\sum_k2^{-k}\langle g\rangle_{2^{k+3}Q_1} \le CX^{*}_{Q_1}|Q_1|$. The pairs with $\ell = |Q_2|$ give the same with $f$ and $g$ exchanged.
+
+2. \emph{$\delta < \ell$, $Q_1 \ne Q_2$.} Estimate both terms in the bracket separately. We have $\int_\R d^{-2}\, dz \le C/|x-u|$. Let $\ell = |Q_1|$, and let $e$ be the end point of $Q_1$ next to $Q_2$; then $|x-u| = |x-e|+|u-e|$ and $|x-e| \le 2|Q_1|$. \emph{The functions $f$, $g$:} the sum over $Q_2$ is $\le C\sum_tt^{-1}m_f(B(e,t))m_g(B(e,t))$, $t \le 4|Q_1|$ dyadic, so $\le C\mathcal E_{Q_1}$. \emph{The means:} $\int_{Q_1}\, du/(|x-e|+|u-e|) = \log (1+|Q_1|/|x-e|)$, and the mean of this over $x \in Q_2$ is $\le C+\log^{+}(|Q_1|/(\delta +|Q_2|))$. (For a point $Q_2 = \{x\}$ it is $\le C+\log^{+}(|Q_1|/\delta)$.) Let $E_k$ be the union of the $Q_2$ with $2^{-k-1}|Q_1| < \delta +|Q_2| \le 2^{-k}|Q_1|$, $k \ge -1$. The $E_k$ are disjoint, $E_k \subset B(e,2^{-k}|Q_1|)$, and so the sum over $Q_2$ is
+\[
+\le C\langle f\rangle_{Q_1}\sum_{k\ge -1}(k+2)m_g(E_k) \le C\langle f\rangle_{Q_1}\sum_{i\ge -1}m_g(B(e,2^{-i}|Q_1|)) \le C(X^{*}_{Q_1}|Q_1|+\mathcal E_{Q_1}).
+\]
+
+For $\ell = |Q_2|$ exchange $f$ and $g$; the estimate $\int d^{-2}\, dz \le C/|x-u|$ is symmetric.
+
+3. \emph{$Q_1 = Q_2 = Q'$, $z \notin Q'$.} By Lemma~\ref{l:5}(a) $\int_{\R \setminus Q'}|D[f\mathbf 1_{Q'},g\mathbf 1_{Q'}]|\, dz \le C(X^{*}_{Q'}|Q'|+\mathcal E_{Q'})$, and for the constants the integral is $\le CX_{Q'}|Q'|$.
+
+4. \emph{Two points of $S$.} No difference.
+
+Summation over the stops gives $C \operatorname{Err}(Q)$.
+
+\emph{The last integral.} ${\hat f}$, $\hat g$ vanish outside of $Q$. In the last part of the proof of Lemma~\ref{l:5} only the sums $\sum_tt^{-1}m_{{\hat f}}(B(e,2t))m_{\hat g}(B(e,2t))$ occur, and by the remark on means in Section~\ref{ss:4.5} they are $\le C\sum_k2^{-k}|Q|\varphi_k(e)\gamma_k(e) \le C\mathcal E_Q$. \qed 
+\begin{lemma}\label{l:7}
+Let $f$, $g$ be smooth, $T_Q = Q\times (0,|Q|)$, $R_Q = T_Q\setminus \bigcup T_{Q'}$. Then $|\int_\R \hat g\, H{\hat f}\, dx-\iint_{R_Q}2y\nabla g_y\cdot \nabla (Hf)_y\, dx\, dy| \le C \operatorname{Err}(Q)$.
+\end{lemma}
+
+\smallskip\noindent \emph{Proof.}  \emph{Step 1: one interval.} We show $|\int_QgH(f\mathbf 1_Q)\, dx-\iint_{T_Q}2y\nabla g_y\cdot \nabla (Hf)_y\, dx\, dy| \le C(X^{*}_Q|Q|+\mathcal E_Q)$. Let $x_Q$ be the centre of $Q$, $c = (Hf)_{|Q|}(x_Q)$ and $w = g_y((Hf)_y-c)$; so its Laplacian is $\Delta w = 2\nabla g_y\cdot \nabla (Hf)_y$. Green's formula $\iint (y\Delta w-w\Delta y) = \oint (y\partial_\nu w-w\partial_\nu y)$ in $Q\times (\varepsilon,|Q|)$ and $\varepsilon \to 0$ ($f$, $g$ are smooth, so $(Hf)_y$ and $g_y$ converge locally uniformly and $y\nabla (Hf)_y$, $y\nabla g_y \to 0$) give
+\[
+\iint_{T_Q}y\Delta w = \int_Qg(Hf-c)\, dx+\int_Q(|Q|\partial_yw-w)(x,|Q|)\, dx\pm \sum_e\int_0^{|Q|}y\partial_xw(e,y)\, dy.
+\]
+
+\emph{Top.} At the height $|Q|$ we have $|\nabla (Hf)_y| \le f_y/y \le Cf^{*}_Q/|Q|$, so $|(Hf)_y-c| \le Cf^{*}_Q$; with $g_y \le Cg^{*}_Q$ and $|\nabla g_y| \le g_y/y$ the integral over the top is $\le CX^{*}_Q|Q|$.
+
+\emph{Sides.} $y|\partial_xw| \le g_y(|(Hf)_y-c|+f_y)$. Going from $(x_Q,|Q|)$ to $(e,|Q|)$ and then down, $|(Hf)_y(e)-c| \le Cf^{*}_Q+\int_y^{|Q|}f_t(e)\, dt/t \le C\varphi_k(e)$ for $2^{-k-1}|Q| < y \le 2^{-k}|Q|$. So the sides give $\le C\sum_e\sum_k2^{-k}|Q|\gamma_k(e)\varphi_k(e) \le C\mathcal E_Q$.
+
+\emph{From $Hf-c$ to $H(f\mathbf 1_Q)$.} For $x \in Q$ compare $H(f\mathbf 1_{\R \setminus Q})(x) = \pi^{-1}\int_{\R \setminus Q}f(u)(x-u)^{-1}\, du$ with $c = \pi^{-1}\int f(u)(x_Q-u)((x_Q-u)^{2}+|Q|^{2})^{-1}\, du$. For $|u-x| \ge |Q|$ the two kernels differ by $\le C|Q||x-u|^{-2}$, and for $|u-x| < |Q|$ the second one is $\le C/|Q|$. So $|H(f\mathbf 1_{\R \setminus Q})(x)-c| \le Cf^{*}_Q+C\int_{u\notin Q,|u-x|<|Q|}f(u)|x-u|^{-1}\, du$. In the last integral $u$ and $x$ lie on different sides of an end point $e$, $|x-u| = |x-e|+|u-e|$; multiplied by $g(x)$ and integrated over $Q$ it gives $\le C\sum_tt^{-1}m_f(B(e,t))m_g(B(e,t)) \le C\mathcal E_Q$, $t \le 2|Q|$ dyadic. So $|\int_Qg(Hf-c)\, dx-\int_QgH(f\mathbf 1_Q)\, dx| \le C(X^{*}_Q|Q|+\mathcal E_Q)$, and Step 1 is proved.
+
+\emph{Step 2: the period.} Again let the number of stops be finite; the general case follows as in Lemma~\ref{l:6}, because $y|\nabla g_y||\nabla (Hf)_y|$ is integrable over the half-plane. Apply Step 1 to $Q$ and to all stops and subtract; the $T_{Q'}$ are disjoint subsets of $T_Q$. It remains to compare $\int \hat gH{\hat f}\, dx$ with $\int_QgH(f\mathbf 1_Q)\, dx-\sum_{Q'}\int_{Q'}gH(f\mathbf 1_{Q'})\, dx$. Decompose into pairs of atoms, $x \in Q_2$, $u \in Q_1$, with the kernel $\pi^{-1}(x-u)^{-1}$. The pairs $Q_1 = Q_2 = Q'$ are absent in the second expression, and in the first one they give $\langle f\rangle_{Q'}\langle g\rangle_{Q'}\int_{Q'}H\mathbf 1_{Q'}\, dx = 0$, because the kernel is odd. Two points of $S$ give no difference. For $Q_1 \ne Q_2$ the bounds used in 1 and 2 in the proof of Lemma~\ref{l:6} after the integration in $z$ are $\le C\ell |x-u|^{-2}$ for $\delta \ge \ell$, and $\le C|x-u|^{-1}$ for each of the two terms for $\delta < \ell$. The kernel $(x-u)^{-1}$ satisfies the same two bounds. So the sum is $\le C \operatorname{Err}(Q)$. \qed 
+\section{FAR periods}\label{s:6}
+\emph{What is proved and how it is used.} Let $|D^\sharp_Q|$ be much larger than $X^{*}_Q$. The period ends when this is no longer true or when $D^\sharp$ has changed by a half. Then $f$, $g$ and their product cannot do much: $\mathcal G$ on the period, the sum of all $X^{*}_{Q'}|Q'|$ and the total length of the jumps are small compared with $|D^\sharp_Q||Q|$ ((F1)--(F3), by Hölder's inequality, \eqref{eq:3.1}, Kolmogorov, (Q2)), and $\sum |Q'||D_{Q'}|$ is almost not smaller than $|Q||D_Q|$ ((F4), by Jensen's inequality). These facts are used in Proposition~\ref{p:9}, case FAR. Theorem~\ref{t:E} is not used here.
+
+The constants satisfy $8C \le r_0 \ll r_1$ (see Section~\ref{ss:ord}). Let $Q$ be an interval of the grid with $\rho_Q > r_1$, $\mathfrak D = |D^\sharp_Q|$, so $X^{*}_Q = \mathfrak D/\rho_Q \le \mathfrak D/r_1$. Let $\mathcal G(Q) = \iint_{R_Q}X(|a|^{2}+|b|^{2})\, dx\, dy/y$.
+
+\emph{Stops:} the maximal intervals $Q' \subset Q$ of the grid with $|D^\sharp_{Q'}| \le r_0X^{*}_{Q'}$ (\emph{return}) or $|D^\sharp_{Q'}-D^\sharp_Q| \ge \tfrac12\mathfrak D$ (\emph{jump}). $Q$ itself satisfies neither condition. These are conditions on $\mathcal F_n$-measurable numbers.
+
+\medskip\noindent\textbf{(F0)} \emph{$X^{*}_{Q'} \le C\mathfrak D/r_0$ and $|D^\sharp_{Q'}| \le 2\mathfrak D$ for all stops; $X \le C\mathfrak D/r_0$ on $R_Q$.}
+
+\smallskip\noindent \emph{Proof.} If $I \subset Q$ is not contained in a stop, then $r_0X^{*}_I < |D^\sharp_I| < (3/2)\mathfrak D$. For a stop $Q'$ let $I$ be the interval of the generation before in which $Q'$ lies (possibly the same interval, tested one generation earlier); it is not contained in a stop. From $I$ to $Q'$ the number $X^{*}$ changes by a bounded factor and $D^\sharp$ by $\le CX^{*}_I \le C\mathfrak D/r_0 \le \tfrac12\mathfrak D$. For $z = (x,y) \in R_Q$ there is an interval $I \ni x$ of the grid, not contained in a stop, with $|I| \sim y$: if $x$ lies in a stop $Q'$, then $y \ge |Q'|$, and the interval before $Q'$ has length $\le C|Q'|$. So $X(z) \le CX^{*}_I$. \qed 
+
+\medskip\noindent\textbf{(F1)} \emph{$\mathcal G(Q) \le Cr_0^{-(1-s)}\rho_Q^{1-s}X^{*}_Q|Q|$.}
+
+\smallskip\noindent \emph{Proof.} On $R_Q$ we have $X \le X^s(C\mathfrak D/r_0)^{1-s}$. By \eqref{eq:3.1} $\iint_{T_Q}X^s(|a|^{2}+|b|^{2})\, dx\, dy/y \le C(X^{*}_Q)^s|Q|$; insert $\mathfrak D = \rho_QX^{*}_Q$. \qed 
+
+\medskip\noindent\textbf{(F2)} \emph{$\sum_{Q'}X^{*}_{Q'}|Q'| \le C(\rho_Q/r_0)^{1-s'}X^{*}_Q|Q|$, the sum over all stops.}
+
+\smallskip\noindent \emph{Proof.} First, for every family of disjoint intervals $Q' \subset Q$
+\begin{equation}\label{eq:6.1}
+\sum |Q'|(X^{*}_{Q'})^{s'} \le \Bigl(\sum |Q'|(f^{*}_{Q'})^{2s'}\Bigr)^{1/2}\Bigl(\sum |Q'|(g^{*}_{Q'})^{2s'}\Bigr)^{1/2} \le C|Q|(X^{*}_Q)^{s'}.
+\end{equation}
+
+For this let $M$ be the maximal operator. If $2^k|Q'| \le |Q|$, then $2^kQ' \subset 4Q$, so $\langle f\rangle_{2^kQ'} \le C \inf_{Q'}M(f\mathbf 1_{4Q})$; if $2^k|Q'| \sim 2^m|Q|$, $m \ge 0$, then $2^kQ' \subset 2^{m+3}Q$ and $2^{-k/2}\langle f\rangle_{2^kQ'} \le C2^{-m/2}\langle f\rangle_{2^{m+3}Q}$. So $f^{*}_{Q'} \le C \inf_{Q'}M(f\mathbf 1_{4Q})+Cf^{*}_Q$. Since $2s' < 1$, Kolmogorov's inequality (Q3) gives $\int_QM(f\mathbf 1_{4Q})^{2s'}\, dx \le C|Q|(\langle f\rangle_{4Q})^{2s'} \le C|Q|(f^{*}_Q)^{2s'}$; the same for $g$. This proves \eqref{eq:6.1}. Now $X^{*}_{Q'} \le (C\mathfrak D/r_0)^{1-s'}(X^{*}_{Q'})^{s'}$ by (F0), and \eqref{eq:6.1} gives (F2). \qed 
+
+\medskip\noindent\textbf{(F3)} \emph{Let $J$ be the union of the jumps, $p = |J|/|Q|$. Then $p \le Cr_1^{-1/2}$ and $\sum_{\text{jumps}}|Q'|(X^{*}_{Q'})^s \le Cp^{1-s/s'}|Q|(X^{*}_Q)^s$.}
+
+\smallskip\noindent \emph{Proof.} Let $x \in Q' \subset J$. By \eqref{eq:1.1} and (F0) $|N(x,|Q'|)-N(x,|Q|)| \ge |D^\sharp_{Q'}-D^\sharp_Q|-CX^{*}_{Q'}-CX^{*}_Q \ge \tfrac12\mathfrak D-C\mathfrak D/r_0-C\mathfrak D/r_1 \ge \tfrac14\mathfrak D$. In this difference the kernel is multiplied by $\theta (d/|Q'|)-\theta (d/|Q|)$, which is 0 for $d \ge 2|Q|$. As $d \ge |x-x'|$ and $d \ge |x-u|$, only $u$, $x' \in 5Q$ count, so $f$, $g$ may be replaced by $f\mathbf 1_{5Q}$, $g\mathbf 1_{5Q}$. Hence $\sup_{y>0}|N(x,y)| \ge \tfrac18\mathfrak D$ on $J$, $N$ formed with $f\mathbf 1_{5Q}$, $g\mathbf 1_{5Q}$. \emph{Smooth and sharp truncation:} $\theta (d/y)$ and the indicator of $|x-u|^{2}+|x-x'|^{2} > y^{2}$ differ only where $d \sim y$, and there $|\kappa | \le Cy^{-2}$; so $\sup_y|N(x,y)| \le T_{\max} (x)+C\, M(f\mathbf 1_{5Q})(x)M(g\mathbf 1_{5Q})(x)$, $T_{\max}$ the maximal operator of (Q2) for $D$. For $T_{\max}$ use (Q2), and for the product $|\{M{\tilde f}\cdot M{\tilde g} > \lambda \}| \le |\{M{\tilde f} > (\lambda \|{\tilde f}\|_1/\|{\tilde g}\|_1)^{1/2}\}|+|\{M{\tilde g} > (\lambda \|{\tilde g}\|_1/\|{\tilde f}\|_1)^{1/2}\}| \le C(\|{\tilde f}\|_1\|{\tilde g}\|_1/\lambda)^{1/2}$. So
+\[
+|J| \le C(\|f\mathbf 1_{5Q}\|_1\|g\mathbf 1_{5Q}\|_1/\mathfrak D)^{1/2} \le C|Q|(X^{*}_Q/\mathfrak D)^{1/2} = C|Q|\rho_Q^{-1/2} \le C|Q|r_1^{-1/2}.
+\]
+
+The second claim: Hölder's inequality with the exponents $(1-s/s')^{-1}$ and $s'/s$ gives $\sum_{\text{jumps}}|Q'|(X^{*}_{Q'})^s \le |J|^{1-s/s'}(\sum |Q'|(X^{*}_{Q'})^{s'})^{s/s'}$; insert \eqref{eq:6.1}. \qed 
+
+\medskip\noindent\textbf{(F4)} \emph{$\sum_{Q'}|Q'||D_{Q'}|+\int_S|D[f,g]| \ge |Q||D_Q|-\mathcal G(Q)-C \operatorname{Err}(Q)$.}
+
+\smallskip\noindent \emph{Proof.} By Lemma~\ref{l:6} the left side is $\ge \int_Q|D_Q+\Delta |\, dz-C \operatorname{Err}(Q)$, and
+\[
+\int_Q|D_Q+\Delta | \ge \Bigl|\int_Q(D_Q+\Delta)\Bigr| \ge |Q||D_Q|-\Bigl|\int_\R \Delta \Bigr|-\int_{\R \setminus Q}|\Delta |,
+\]
+where the last integral is $\le C \operatorname{Err}(Q)$, again by Lemma~\ref{l:6}.
+
+\emph{The integral of $\Delta$ over $\R$.} $\Delta = D[{\hat f},\hat g]$ is in $L^{1}$, ${\hat f}$, $\hat g \in L^{2}$. Its Fourier transform at $\zeta$ is $\int m_D(\xi,\zeta -\xi)$ times the transforms of ${\hat f}$ at $\xi$ and of $\hat g$ at $\zeta -\xi$, integrated over $\xi$, where $m_D$ is the symbol of $D$ (computed in Section~\ref{ss:res}); this is continuous in $\zeta$, since $m_D$ is bounded and continuous off the origin. At $\zeta = 0$ the symbol is $-i(\zeta +\xi)(\xi^{2}+\zeta^{2})^{-1/2} = -i \operatorname{sgn} \xi$, the symbol of $H$. So $\int_\R \Delta = \int_\R \hat gH{\hat f}\, dx$. By Lemma~\ref{l:7} this is $\iint_{R_Q}2y\nabla g_y\cdot \nabla (Hf)_y\, dx\, dy$ up to $C \operatorname{Err}(Q)$, and since $|\nabla (Hf)_y| = |\nabla f_y|$,
+\[
+2y|\nabla g_y||\nabla (Hf)_y| = 2X|a||b|/y \le X(|a|^{2}+|b|^{2})/y.
+\]
+
+This proves (F4). \qed 
+
+The constant in front of $|Q||D_Q|$ is 1; this is needed in Section~\ref{s:8}, where the term is multiplied by the large constant $A$.
+\section{NEAR periods}\label{s:7}
+\emph{What is proved and how it is used.} Let $|D^\sharp_Q| \le r_1X^{*}_Q$. Theorem~\ref{t:E} is applied to the localized functions ${\hat f}$, $\hat g$ and gives (N0): the integral of $\hat g|{\hat f}+iH{\hat f}|$ and an area integral are bounded by $\mathfrak B(Q)$, the change of the $L^{1}$-mass of $D$ in the period, up to errors. The area integral of Theorem~\ref{t:E} has the weight $|\nabla \log {\hat F}|^{2}$ with ${\hat F} = {\hat f}+iH{\hat f}$; it is comparable with $|a|^{2}$ only as long as $|H{\hat f}| \lesssim K\cdot f$. Therefore the period is ended also when a local version $\hat c$ of $Hf$ exceeds $Kf^{*}$ (``window''). (N1): such windows have a small total $X^{*}$, because the first term of Theorem~\ref{t:E} is large there. (N2): the area integral over the good points of the period is bounded. Lemma~\ref{l:8}: the other points are few, in the mean over the random grid. (N1) and (N2) are used in Proposition~\ref{p:9}, case NEAR; Lemma~\ref{l:8} is used in Section~\ref{ss:8.3}.
+
+The constants satisfy $r_2 \gg r_1$, $K \gg 1$ and $\Lambda_w = Cc_1^{-3/2}\Lambda$; see Section~\ref{ss:ord}. Let $Q$ be an interval of the grid with $\rho_Q \le r_1$.
+
+\subsection{Stops}\label{ss:7.1}
+For an interval $J$ whose end points are points of the grid of generation $\le n$ let $J^{(n)}$ be the interval between the centres of the cells of level $n$ of its end points. The period is decided generation by generation. Let $I \subset Q$ have generation $n$, and let the stops of generations $< n$ be known. Put
+
+$f^{[n]} = f\mathbf 1_{Q^{(n)}}$, replaced on $J^{(n)}$ by its mean over $J^{(n)}$ for all stops $J$ of generation $< n$,
+
+$\hat c_I = (Hf^{[n]})_y$ at the point (centre of $I^\sharp,|I^\sharp |$), $I^\flat = I$ without its two end cells of level $n$.
+
+So $f^{[n]}$ and $\hat c_I$ are $\mathcal F_n$-measurable; $\hat c_I$ is an approximation to the value of $H{\hat f}$ that one sees from $I$. \emph{Stops:} the maximal $Q' \subset Q$ with
+\begin{itemize}
+\item $\rho_{Q'} \ge r_2$ (\emph{exit}), or
+\item $|\hat c_{Q'}| \ge Kf^{*}_{Q'^\sharp}$ and $\langle g\rangle_{Q'^\flat} \ge \Lambda_w^{-1}g^{*}_{Q'^\sharp}$ (\emph{window}).
+\end{itemize}
+
+$\langle g\rangle_{Q'^\flat}$ here means the mean over the interval between the two end cells; it is known from $\mathcal F_n$. $Q$ itself is never a stop of its own period: $\rho_Q \le r_1 < r_2$, and for $I = Q$ in its first generation there are no earlier stops, $f^{[n]} = f\mathbf 1_{Q^\sharp}$, and the value of its Hilbert transform at the point over the centre is $\le Cf^{*}_{Q^\sharp} < Kf^{*}_{Q^\sharp}$; the same in a second generation of $Q$.
+
+Even for constant $f$, $g$ there are windows at the two ends of $Q$, because $H{\hat f}$ has a logarithm there. This does no harm; see (N1).
+
+$S$, ${\hat f}$, $\hat g$, $\Delta$, $R_Q$, $\operatorname{Err}(Q)$ are as in Section~\ref{s:5}, ${\hat F} = {\hat f}+iH{\hat f}$, and
+\[
+\mathfrak B(Q) = \int_S|D[f,g]|+\sum_{Q'}|Q'||D_{Q'}|+|Q||D_Q|.
+\]
+
+\medskip\noindent\textbf{(N0)} We have
+\[
+\int \hat g|{\hat F}|\, dx+c_0\iint \mathbf m\hat g(z){\hat f}_y|\nabla \log {\hat F}|^{2}y\, dx\, dy \le (\pi /2)\int_\R |\Delta | \le (\pi /2)\mathfrak B(Q)+C \operatorname{Err}(Q).
+\]
+
+\smallskip\noindent \emph{Proof.} The first inequality is Theorem~\ref{t:E} for ${\hat f}$, $\hat g \in L^{2}$, ${\hat f}$, $\hat g \ge 0$; $\mathbf m\hat g(z)$ is the mean over $|x'-x| < \tfrac34y$. By Lemma~\ref{l:6} $|\Delta | \le |D[f,g]|+|D_Q|$ on $S$ and $|\Delta | \le |D_{Q'}|+|D_Q|$ on $Q'$, up to errors whose integrals have the sum $\le C \operatorname{Err}(Q)$, and $\int_{\R \setminus Q}|\Delta | \le C \operatorname{Err}(Q)$. \qed 
+
+\subsection{The windows}\label{ss:7.2}
+\medskip\noindent\textbf{(N1)} \emph{$\sum_{\text{windows}}X^{*}_{Q'}|Q'| \le (C\Lambda_w/K)(\mathfrak B(Q)+\operatorname{Err}(Q))$.}
+
+\smallskip\noindent \emph{Proof.} We show below
+\begin{equation}\label{eq:7.1}
+\sum_{all\, stops}\langle g\rangle_{Q'}\Bigl|\int_{Q'}H{\hat f}\, dx-|Q'|\hat c_{Q'}\Bigr| \le C \operatorname{Err}(Q).
+\end{equation}
+
+On a window ${\hat f}$ and $\hat g$ are constant, so $\int_{Q'}\hat g|{\hat F}| \ge \langle g\rangle_{Q'}|\int_{Q'}H{\hat f}\, dx|$. Since $Q'^\flat \subset Q'$ has a length $\ge c|Q'|$, $\langle g\rangle_{Q'} \ge c\Lambda_w^{-1}g^{*}_{Q'}$; and $|\hat c_{Q'}| \ge cKf^{*}_{Q'}$. So $X^{*}_{Q'}|Q'| \le (C\Lambda_w/K)\langle g\rangle_{Q'}|Q'||\hat c_{Q'}|$, and with \eqref{eq:7.1} and (N0)
+\[
+\sum_{\text{windows}}X^{*}_{Q'}|Q'| \le (C\Lambda_w/K)\Bigl(\int \hat g|{\hat F}|\, dx+C \operatorname{Err}(Q)\Bigr) \le (C\Lambda_w/K)(\mathfrak B(Q)+\operatorname{Err}(Q)).
+\]
+
+\smallskip\noindent \emph{Proof of \eqref{eq:7.1}.} Let $Q'$ be a stop of generation $n$ and $z' = (x_0,y')$ the point (centre of $Q'^\sharp,|Q'^\sharp |$) that belongs to $\hat c_{Q'}$; $y' \sim |Q'|$. The kernel of $(H\cdot)_{y'}(x_0)$ is $\pi^{-1}(x_0-u)((x_0-u)^{2}+y'^{2})^{-1}$; it is $\le C(|x_0-u|+|Q'|)^{-1}$, and its derivative in $u$ is $\le C(|x_0-u|+|Q'|)^{-2}$. Write
+\[
+|Q'|^{-1}\int_{Q'}H{\hat f}\, dx-\hat c_{Q'} = \Bigl\{|Q'|^{-1}\int_{Q'}H{\hat f}\, dx-(H{\hat f})_{y'}(x_0)\Bigr\}+(H({\hat f}-f^{[n]}))_{y'}(x_0).
+\]
+
+(a)--(c) concern the first bracket, (d), (e) the last term. Everything is multiplied by $\langle g\rangle_{Q'}|Q'| = m_g(Q')$ and summed over $Q'$. $Q''$ denotes other stops, $\delta = \operatorname{dist}(Q',Q'')$.
+
+(a) \emph{${\hat f}$ on $Q'$.} $\int_{Q'}H\mathbf 1_{Q'}\, dx = 0$, and in the second term ${\hat f}\mathbf 1_{Q'}$ gives $\le C\langle f\rangle_{Q'}$. Sum: $\le C\sum X_{Q'}|Q'|$.
+
+(b) \emph{${\hat f}$ at a distance $< |Q'|$ from $Q'$.} Both terms are $\le C|Q'|^{-1}\int {\hat f}(u)\log (2+|Q'|/\operatorname{dist}(u,Q'))\, du$ over this set. \emph{Points of $S$ and stops with $|Q''| \le |Q'|$:} exactly as in 2 in the proof of Lemma~\ref{l:6} (the means, $f$ and $g$ exchanged, $Q'$ in the place of $Q_1$) the sum is $\le C(X^{*}_{Q'}|Q'|+\mathcal E_{Q'})$. \emph{Stops with $|Q''| > |Q'|$:} the integral is $\le C\langle f\rangle_{Q''}|Q'|$, so we get $C\langle f\rangle_{Q''}m_g(Q')$. For fixed $Q''$ these $Q'$ are disjoint and lie in $5Q''$; so the sum over $Q'$ is $\le C\langle f\rangle_{Q''}m_g(5Q'') \le CX^{*}_{Q''}|Q''|$.
+
+(c) \emph{${\hat f}$ at a distance $\ge |Q'|$ from $Q'$.} The two kernels differ by $\le C|Q'||x_0-u|^{-2}$. \emph{Points of $S$ and stops with $|Q''| \le \max (\delta,|Q'|)$:} on $Q''$ the distance $|x_0-u|$ is comparable with a constant, so the mean may be replaced by $f$, and we get $\le C|Q'|\int f(u)(|x_0-u|+|Q'|)^{-2}\, du \le C\sum_k2^{-k}\langle f\rangle_{2^kQ'} \le Cf^{*}_{Q'}$. \emph{Stops with $|Q''| > \max (\delta,|Q'|)$:} $\le C\langle f\rangle_{Q''}|Q'|/\max (\delta,|Q'|) \le C\langle f\rangle_{Q''}$; for fixed $Q''$ the $Q'$ lie in $5Q''$, and the sum is $\le CX^{*}_{Q''}|Q''|$ as in (b).
+
+(d) \emph{Stops $Q''$ of generation $\ge n$ (also $Q'' = Q'$)} carry their mean in ${\hat f}$, but $f$ itself in $f^{[n]}$. $(\langle f\rangle_{Q''}-f)\mathbf 1_{Q''}$ has integral 0 and $|Q''| \le C|Q'|$, so it gives $\le Cm_f(Q'')|Q'|(\delta +|Q'|)^{-2}$. Sum over the disjoint $Q''$: $\le Cf^{*}_{Q'}$.
+
+(e) \emph{End cells.} Let ${\tilde f}$ be $f\mathbf 1_Q$ with means on the true stops $Q''$ of generation $< n$. By (d) it remains to estimate ${\tilde f}-f^{[n]} = \sum_{Q''}G_{Q''}+(f\mathbf 1_Q-f\mathbf 1_{Q^{(n)}})$, the sum over the stops of generation $< n$,
+\[
+G_{Q''} = (\langle f\rangle_{Q''}-f)\mathbf 1_{Q''}-(\langle f\rangle_{Q''^{(n)}}-f)\mathbf 1_{Q''^{(n)}},\qquad \int G_{Q''} = 0.
+\]
+
+On $Q''\cap Q''^{(n)}$ the function $G_{Q''}$ is the constant $\gamma = \langle f\rangle_{Q''}-\langle f\rangle_{Q''^{(n)}}$; the rest lies in the end cells at the two end points $e$ of $Q''$. So $G_{Q''} = \gamma \mathbf 1_{Q''}+\sum_e\mu_e$ with $\mu_e$ supported in $B(e,c_12^{-n})$, and since $c_12^{-n} \le |Q''|$,
+\[\begin{gathered}
+\|\mu_e\|_1 \le C\{m_f(B(e,c_12^{-n}))+c_12^{-n}\langle f\rangle_{Q''}+c_12^{-n}|Q''|^{-1}m_f(B(e',c_12^{-n}))\},\\
+|\gamma | \le C|Q''|^{-1}\sum_e\|\mu_e\|_1,
+\end{gathered}\]
+the last because $\int G_{Q''} = 0$; $e'$ is always \emph{the other end point of the same stop}. Note that $c_12^{-n} \le |Q'| \le C|Q''|$.
+
+Let $e$ be the end point of $Q''$ next to $Q'$, $d = \operatorname{dist}(e,Q')$, $d_1 = \max (d,|Q'|)$.
+
+\emph{Case $d \le |Q''|$.} $\mu_e$ is seen from $z'$ with the kernel $\le C/d_1$, $\mu_{e'}$ with $\le C/|Q''|$, and $\gamma \mathbf 1_{Q''}$ gives $\le C|\gamma |(1+\log^{+}(|Q''|/d_1))$: the Hilbert transform of an indicator has a logarithm at both ends, and $\gamma$ contains the masses at both ends. For the masses at $e$ and for $|Q'|\langle f\rangle_{Q''}$ the logarithm is harmless, because $(1+\log r)/r \le C$ for $r = |Q''|/d_1 \ge c$. So $G_{Q''}$ contributes at most
+\begin{equation}\label{eq:7.2}
+C\{m_f(B(e,|Q'|))+|Q'|\langle f\rangle_{Q''}\}/d_1+C(1+\log^{+}(|Q''|/d_1))m_f(B(e',|Q'|))/|Q''|.
+\end{equation}
+
+Multiply by $m_g(Q')$ and sum over the $Q'$ for fixed $Q''$ and $e$. The $Q'$ with $d_1 \in (r/2,r]$, $r$ dyadic, are disjoint and lie in $B(e,2r)$, and $|Q'| \le r$. So
+\begin{itemize}
+\item the first mass gives $\le C\sum_rr^{-1}m_f(B(e,r))m_g(B(e,2r)) \le C(\mathcal E_{Q''}+X^{*}_{Q''}|Q''|)$ (\emph{second sum} in $\mathcal E$);
+\item $|Q'|\langle f\rangle_{Q''}/d_1 \le \langle f\rangle_{Q''}$ gives $\le C\langle f\rangle_{Q''}m_g(7Q'') \le CX^{*}_{Q''}|Q''|$;
+\item in the last term $m_f(B(e',|Q'|)) \le C|Q''|f^{*}_{Q''}$, and we get $\le Cf^{*}_{Q''}\sum_{k\ge 0}(k+1)m_g(B(e,2^{2-k}|Q''|)) \le Cf^{*}_{Q''}\sum_k(k+1)2^{-k}|Q''|\gamma_k(e) \le C\mathcal E_{Q''}$ (\emph{third sum} in $\mathcal E$; this is the only reason why the third sum is there, together with the same term in (N2), ($\beta$)).
+\end{itemize}
+
+\emph{Case $d > |Q''|$.} Since $\int G_{Q''} = 0$ and $|Q''| < d$, the contribution is $\le C\|G_{Q''}\|_1|Q''|d^{-2} \le Cm_f(3Q'')|Q''|d^{-2}$. The $Q'$ with $d \sim 2^k|Q''|$ are disjoint and lie in $2^{k+4}Q''$; so the sum is $\le Cm_f(3Q'')\sum_k2^{-2k}|Q''|^{-1}m_g(2^{k+4}Q'') \le Cm_f(3Q'')\sum_k2^{-k}\langle g\rangle_{2^{k+4}Q''} \le CX^{*}_{Q''}|Q''|$.
+
+\emph{The end points of $Q$.} $f\mathbf 1_Q-f\mathbf 1_{Q^{(n)}}$ consists of masses $\le m_f(B(e,|Q'|))$ at the end points $e$ of $Q$, $d \le |Q|$; as in the first item the sum is $\le C(\mathcal E_Q+X^{*}_Q|Q|)$.
+
+Finally sum over the stops $Q''$. This proves \eqref{eq:7.1} and (N1). \qed 
+
+\subsection{Good points}\label{ss:7.3}
+For $0 < y \le c_1$ (after the scaling $|Q_0| \sim 1$) let $n(y) \ge 0$ be defined by $c_12^{-n-1} < y \le c_12^{-n}$. A point $z = (x,y)$ is \emph{good} if
+\[
+f_y(x) \ge \Lambda^{-1}f^{*}(z),\qquad g_{(z)} \ge \Lambda^{-1}g^{*}(z),
+\]
+and $x$ is not within $10y$ of an end point of the interval of generation $n(y)$ of the grid that contains $x$ (for $y > c_1$ the third condition is void). $\mathcal G_f^{\mathrm{good}}(Q)$ is the part of $\mathcal G_f^{\mathrm{loc}}$ over the good points of $R_Q$.
+
+\subsection{The good points of a period}\label{ss:7.4}
+\medskip\noindent\textbf{(N2)} \emph{$\mathcal G_f^{\mathrm{good}}(Q) \le C(K\Lambda_w)^{2}(\mathfrak B(Q)+\operatorname{Err}(Q))$.}
+
+The proof has three steps in this order: ($\alpha$) ${\hat f}_y$ is compared with $f_y$, and the points where they are not comparable are removed; ($\beta$) then $|{\hat F}| \le CK\Lambda {\hat f}_y$ at the other good points, up to removable ones; ($\gamma$) then (N0).
+
+\emph{($\alpha$) ${\hat f}$ against $f$.} The following points are removed first; since $f_y|a|^{2} \le f_y$, it is enough to estimate $\iint g_{(z)}f_y\, dx\, dy/y$ over them.
+\begin{itemize}
+\item $y > (4/9)c_1|Q|$: $\le CX^{*}_Q|Q|$. (All points with $y > c_1$ are of this kind, as $|Q| \le 9/4$.)
+\item $x$ within $10y$ of an end point $e$ of $Q$ or of a stop with $|Q'| \ge y/10$: by Harnack $f_y(x) \le Cf_y(e)$, $g_{(z)} \le C_0g_y(x) \le Cg_y(e)$, so for one $e$ these points give $\le C\int_0^{10|Q'|}f_y(e)g_y(e)\, dy \le C\sum_{k\ge -4}2^{-k}|Q'|(f_yg_y)(e)|_{y=2^{-k}|Q'|} \le C(\mathcal E_{Q'}+X^{*}_{Q'}|Q'|)$, and the same for $Q$.
+\end{itemize}
+
+Let $z$ be another point of $R_Q$, and for a stop $Q'$ let $\delta = \operatorname{dist}(x,Q')$.
+\begin{itemize}
+\item \emph{Stops with $|Q'| \le y+\delta$.} $({\hat f}-f)\mathbf 1_{Q'}$ has integral 0, and the $u$-derivatives of $P_y(x-u)$ and of $y\nabla P_y(x-u)$ are $\le Cy(y+|x-u|)^{-3}$. So its Poisson extension and $y$ times the gradient of it are at $z \le e_{Q'}(z) = Cm_f(Q')|Q'|y(y+\delta)^{-3}$. Integrating over $y+\delta \sim 2^k|Q'|$, $k \ge -1$: $\iint g_{(z)}e_{Q'}\, dx\, dy/y \le Cm_f(Q')|Q'|\sum_k(2^k|Q'|)^{-3}\cdot 2^k|Q'|\cdot m_g(2^{k+4}Q') \le Cm_f(Q')\sum_k2^{-k}\langle g\rangle_{2^{k+4}Q'} \le CX^{*}_{Q'}|Q'|$.
+\item \emph{Stops with $|Q'| > y+\delta$.} Then $x \notin Q'$ (otherwise $z \in T_{Q'}$), and $\delta \ge 10y$ by the second item. Let $e$ be the end point of $Q'$ next to $x$, $|x-e| = \delta$. For $u \in Q'$ we have $|x-u| = \delta +|u-e|$. With $\varphi (t) = \varphi_k(e)$, $k$ the integer with $2^{-k-1}|Q'| < t \le 2^{-k}|Q'|$, the masses of $f$ and ${\hat f}$ in $B(e,2t)$ are $\le Ct\varphi (t)$ (remark on means in Section~\ref{ss:4.5}), so the Poisson extensions of $f\mathbf 1_{Q'}$, ${\hat f}\mathbf 1_{Q'}$ and $y$ times their gradients are at $z \le C\sum_{t\ge \delta}yt^{-2}\cdot t\varphi (t) \le C(y/\delta)\varphi (\delta)$, because $\varphi$ decreases in $t$. The integral is $\le C\sum_{\delta \text{ dyadic}}\varphi (\delta)m_g(B(e,3\delta))\int_{y<\delta}(y/\delta)\, dy/y \le C\sum_k2^{-k}|Q'|\varphi_k(e)\gamma_k(e)+CX^{*}_{Q'}|Q'| \le C(\mathcal E_{Q'}+X^{*}_{Q'}|Q'|)$.
+\item \emph{$f\mathbf 1_{\R \setminus Q}$.} The same with $Q$ in the place of $Q'$, $\delta = |x-e|$ for each of the two end points $e$ of $Q$; the part of $f$ at a distance $\ge |Q|$ gives $\le C(y/|Q|)f^{*}_Q$. The integral is $\le C(\mathcal E_Q+X^{*}_Q|Q|)$.
+\end{itemize}
+
+Let $e(z)$ be the sum of all these bounds. Then
+\begin{equation}\label{eq:7.3}\begin{gathered}
+|{\hat f}_y-f_y|(z)+|y\nabla ({\hat f}-f)_y|(z) \le e(z),\\
+\iint g_{(z)}e(z)\, dx\, dy/y \le C \operatorname{Err}(Q),\quad\text{the integral over the points that are not removed.}
+\end{gathered}\end{equation}
+
+If ${\hat f}_y/f_y \notin [\tfrac12,2]$ at $z$, then $f_y \le 2e(z)$, so $f_y|a|^{2} \le 2e(z)$; these points are removed, too. At the others $|y\nabla ({\hat f}-f)_y| \le {\hat f}_y+f_y \le 3f_y$, and
+\begin{equation}\label{eq:7.4}
+f_y|a|^{2} = |y\nabla f_y|^{2}/f_y \le 4|y\nabla {\hat f}_y|^{2}/{\hat f}_y+6e(z).
+\end{equation}
+
+\emph{($\beta$) The size of ${\hat F}$.} Let $z = (x,y)$ be a good point of $R_Q$ that was not removed in ($\alpha$); so ${\hat f}_y \sim f_y$ at $z$. Let $n = n(y)$ and $I \ni x$ the interval of generation $n$; so $2^{-n} \sim y/c_1 \sim |I|$, and $I \subset Q$, because otherwise $Q$ has a generation $\ge n+1$ and $|Q| \le (9/4)2^{-n-1} < (9/4)y/c_1 \le |Q|$. $I$ is not contained in a stop $Q'$ (otherwise $x \in Q'$, $y < |Q'|$, $z \in T_{Q'}$). So $I$ was tested in generation $n$ and satisfies neither stopping condition.
+
+\emph{The number $\hat c_I$.} By the third condition for good points the averaging interval $|x'-x| < y/2$ of $g_{(z)}$ has a distance $\ge 9y$ from the end points of $I$, and the end cells have the length $c_12^{-n} < 2y$; so it lies in $I^\flat$ and $\langle g\rangle_{I^\flat} \ge cc_1g_{(z)} \ge cc_1\Lambda^{-1}g^{*}(z) \ge cc_1^{3/2}\Lambda^{-1}g^{*}_{I^\sharp} \ge \Lambda_w^{-1}g^{*}_{I^\sharp}$. (For the third inequality drop the terms with $2^ky < |I|$ in $g^{*}(z)$; the others have the factor $2^{-k/2} \sim c_1^{1/2}2^{-j/2}$, $2^ky \sim 2^j|I|$.) As $I$ is not a window, $|\hat c_I| < Kf^{*}_{I^\sharp} \le CKf^{*}(z)$.
+
+\emph{$(Hf^{[n]})_y(z)$ against $\hat c_I$.} The point of $\hat c_I$ and $z$ have a hyperbolic distance $\le C$, and $|\nabla (Hf^{[n]})_t| \le f^{[n]}_t/t$; by Harnack $|(Hf^{[n]})_y(z)-\hat c_I| \le Cf^{[n]}_y(z)$.
+
+\emph{$H{\hat f}$ against $Hf^{[n]}$.} ${\hat f}-f^{[n]} = ({\hat f}-{\tilde f})+({\tilde f}-f^{[n]})$ as in the proof of \eqref{eq:7.1}. The stops of generation $\ge n$ in ${\hat f}-{\tilde f}$ have lengths $\le Cy$, so as in (d) their contribution to $(H\cdot)_y(z)$ is $\le C\sum m_f(Q'')y(y+\delta)^{-2} \le Cf_y(z)$. The end cells in ${\tilde f}-f^{[n]}$ belong to stops $Q''$ of generation $< n$, so $|Q''| \ge y$, and to $Q$. Here $z$ takes the place of $z'$, $y$ that of $|Q'|$ (the cells have the length $< 2y$), and the derivation of \eqref{eq:7.2} gives for the contribution to $(H\cdot)_y(z)$ and to the Poisson extension at $z$ the bound
+\begin{equation}\label{eq:7.5}\begin{gathered}
+\begin{aligned}
+E(z) &= C\sum_e\{m_f(B(e,2y))+y\langle f\rangle_{Q''}\}d_e^{-1}\min (1,|Q''|/d_e)\\
+&\quad +C\sum_{e: d_e\le |Q''|}(1+\log (|Q''|/d_e))m_f(B(e',2y))/|Q''|,
+\end{aligned}\\
+d_e = |x-e| \ge 10y;
+\end{gathered}\end{equation}
+$e$ runs through the end points of these $Q''$, $e'$ is the other end point of the same $Q''$; for the end points of $Q$ the first sum is taken without $y\langle f\rangle_{Q''}$ and the second one is absent. ($d_e \ge 10y$ by ($\alpha$).)
+
+Since ${\tilde f} \le {\hat f}+f$, we have $f^{[n]}_y \le {\hat f}_y+f_y+E$ at $z$. Here ${\hat f}_y \sim f_y$ is used, and this is why ($\alpha$) comes first. Altogether
+\begin{equation}\label{eq:7.6}
+|{\hat F}(z)| \le {\hat f}_y(z)+|(H{\hat f})_y(z)| \le CKf^{*}(z)+CE(z).
+\end{equation}
+
+\emph{Removal of the points with $E(z) \ge Kf^{*}(z)$.} There $f_y|a|^{2} \le Cf^{*}(z) \le CE(z)$, so it is enough that
+\begin{equation}\label{eq:7.7}
+\iint g_{(z)}E(z)\, dx\, dy/y \le C \operatorname{Err}(Q),\quad\text{the integral over the points with $d_e \ge 10y$ for all $e$.}
+\end{equation}
+
+Fix $Q''$ and $e$, and let $d/2 < d_e \le d$, $d$ dyadic; the averaging intervals lie in $B(e,2d)$.
+\begin{itemize}
+\item \emph{First sum, $d \le |Q''|$:} $\le C\sum_dd^{-1}m_g(B(e,2d))\sum_{t\le d}m_f(B(e,t))+C\langle f\rangle_{Q''}\sum_dm_g(B(e,2d)) \le C(\mathcal E_{Q''}+X^{*}_{Q''}|Q''|)$; second sum and third sum in $\mathcal E$.
+\item \emph{Second sum:} $\log (|Q''|/d_e) \le \log (|Q''|/y)$, and $\int_{|x-e|\le |Q''|}g_{(z)}\, dx \le C|Q''|g^{*}_{Q''}$. So we get $\le Cg^{*}_{Q''}\sum_{t\le |Q''|}(1+\log (|Q''|/t))m_f(B(e',2t)) \le Cg^{*}_{Q''}\sum_k(k+1)2^{-k}|Q''|\varphi_k(e')+CX^{*}_{Q''}|Q''| \le C(\mathcal E_{Q''}+X^{*}_{Q''}|Q''|)$; third sum in $\mathcal E$.
+\item \emph{First sum, $d = 2^j|Q''|$, $j \ge 1$:} $d^{-2}|Q''|m_g(B(e,2d)) \le C2^{-j}\langle g\rangle_{2^{j+3}Q''}$; the sum over $j$ is $\le Cg^{*}_{Q''}$. So we get $\le Cg^{*}_{Q''}\{\sum_{t\le |Q''|}m_f(B(e,2t))+|Q''|\langle f\rangle_{Q''}\} \le C(\mathcal E_{Q''}+X^{*}_{Q''}|Q''|)$.
+\item \emph{End points of $Q$:} $d_e \le |Q|$, as in the first item, $\le C(\mathcal E_Q+X^{*}_Q|Q|)$.
+\end{itemize}
+
+Sum over the stops $Q''$. This proves \eqref{eq:7.7}.
+
+\emph{($\gamma$) End of the proof of (N2).} At the good points that remain, $E(z) < Kf^{*}(z)$, so by \eqref{eq:7.6} $|{\hat F}(z)| \le CKf^{*}(z) \le CK\Lambda f_y(z) \le CK\Lambda {\hat f}_y(z)$. Since $|{\hat F}'| = |\nabla {\hat f}_y|$,
+\[
+{\hat f}_y|\nabla \log {\hat F}|^{2} = {\hat f}_y|\nabla {\hat f}_y|^{2}/|{\hat F}|^{2} \ge c(K\Lambda)^{-2}|\nabla {\hat f}_y|^{2}/{\hat f}_y.
+\]
+
+The stops that meet $|x'-x| < y/2$ are shorter than $y/10$ (the others have been treated in the second item of ($\alpha$)), so they lie in $|x'-x| < \tfrac34y$; hence $\int_{|x'-x|<3y/4}\hat g \ge \int_{|x'-x|<y/2}g$ and $\mathbf m\hat g(z) \ge \tfrac23g_{(z)}$. This is why the mean in Theorem~\ref{t:E} is taken over $\tfrac34y$ and the one in $g_{(z)}$ over $\tfrac12y$. With \eqref{eq:7.4}, \eqref{eq:7.3} and (N0)
+\[
+\mathcal G_f^{\mathrm{good}}(Q) \le C(K\Lambda)^{2}\iint \mathbf m\hat g\, {\hat f}_y|\nabla \log {\hat F}|^{2}y\, dx\, dy+C \operatorname{Err}(Q) \le C(K\Lambda_w)^{2}(\mathfrak B(Q)+\operatorname{Err}(Q)).
+\]
+
+This proves (N2). \qed 
+\begin{lemma}[points that are not good]\label{l:8}
+The expectation of the part of $\mathcal G_f^{\mathrm{loc}}$ over the points of $T_{Q_0}$ that are not good is $\le C_0(\Lambda^{-1}+c_1)\mathcal G$, with an absolute constant $C_0$.
+\end{lemma}
+
+\smallskip\noindent \emph{Proof.}  \emph{1. Points with $g_{(z)} < \Lambda^{-1}g^{*}(z)$.} Since $g_{2^iy}(x) \le C_0\sum_{k\ge 0}2^{-k}g^{[i+k]}(z)$, $g^{*}(z) \le C_0\sum_i2^{-i/2}g^{[i]}(z)$. So this part is $\le C_0\Lambda^{-1}\sum_i2^{-i/2}T_i = C_0\Lambda^{-1}\mathcal G_f^{\mathrm{sum}} \le C_0\Lambda^{-1}\mathcal G$ by (S4)(i).
+
+\emph{2. Points with $f_y(x) < \Lambda^{-1}f^{*}(z)$.} As $f^{*}(z) = \sum_i2^{-i/2}f_{2^iy}(x)$, there is an $i \ge 0$ with $f_y(x) \le C_0\Lambda^{-1}2^{-i/4}f_{2^iy}(x)$, and $i \ge 1$ if $\Lambda > 2C_0$. Let $m_1 = f_{\tau_1}(x)$ be the maximum of $f_\tau (x)$ over $y \le \tau \le 2^iy$. Then $f_y(x) \le \tfrac12m_1$; let $\tau_0 < \tau_1$ be the largest $\tau$ with $f_\tau (x) = \tfrac12m_1$. On $[\tau_0,\tau_1]$ we have $\tfrac12m_1 \le f_\tau \le m_1$, and with $|\partial_\tau f_\tau | \le f_\tau |a|/\tau$ and Cauchy--Schwarz
+\[
+\tfrac12m_1 \le \int_{\tau_0}^{\tau_1}f_\tau |a|\, d\tau /\tau \le \Bigl(\int_{\tau_0}^{\tau_1}f_\tau |a|^{2}\, d\tau /\tau\Bigr)^{1/2}(m_1\, i \log 2)^{1/2},
+\]
+so that
+\[
+f_{2^iy}(x) \le m_1 \le 4i\int_y^{2^iy}G_\tau (x)\, d\tau /\tau,\qquad G_\tau (x) = f_\tau (x)|a(x,\tau)|^{2}.
+\]
+
+Hence this part of $\mathcal G_f^{\mathrm{loc}}$ is at most
+\[
+C_0\Lambda^{-1}\sum_{i\ge 1}i2^{-i/4}\int_0^\infty (d\tau /\tau)\int_{2^{-i}\tau}^\tau (dy/y)\int_\R g_{(x,y)}G_\tau (x)\, dx.
+\]
+
+For $y \le \tau$ the integral $\int g_{(x,y)}G_\tau (x)\, dx$ is the integral of $g(x')$ times the mean of $G_\tau$ over $|x-x'| < y/2$; so it is $\le \int g(x')\sup_{|x-x'|\le \tau /2}G_\tau (x)\, dx'$. By subharmonicity of $|\nabla f|^{2}$ and Harnack the supremum is $\le C_0\tau^{-2}\iint_{B((x',\tau),1)}f|a|^{2}\, dA$. Interchange the integrals: $\int (d\tau /\tau)\int g(x')\sup G_\tau \, dx' \le C_0\iint f|a|^{2}(z'')g_{y''}(x'')\, dA(z'')/y'' = C_0\mathcal G_f$. The integral over $y$ gives the factor $i \log 2$. So this part is $\le C_0\Lambda^{-1}\sum_ii^{2}2^{-i/4}\mathcal G_f \le C_0\Lambda^{-1}\mathcal G$.
+
+\emph{3. Points near an end point of the grid,} $y \le c_1$. Fix $z$. We have $10y \le 10c_12^{-n(y)}$, so by Section~\ref{ss:4.4} the probability that the third condition is violated is $\le C_0c_1$. By Fubini's theorem the expectation of this part is $\le C_0c_1\mathcal G_f^{\mathrm{loc}} \le C_0c_1\mathcal G$. \qed 
+
+The points in 1 and 2 do not depend on the grid, and no property of the stops is used. So there is no conflict between the average in 3 and the choice of the stops, which depends on the same grid.
+\section{The potential, the summation, and the end of the proof}\label{s:8}
+\emph{What is proved.} The potential $V(Q)$ compares the two ways in which a period is paid for. Proposition~\ref{p:9}: from the start of a period to its stops $V|Q|$ decreases at least by the part $\mathcal G_Q$ of the area integral, up to $A$ times the $L^{1}$-norm of $D[f,g]$ on $S$ and up to errors, and in addition a multiple of $X^{*}_Q|Q|$ is gained that absorbs the errors. Adding up over all periods and all levels (Section~\ref{ss:8.2}, with Lemma~\ref{l:4} for the expectations) and using Lemma~\ref{l:8} and Proposition~\ref{p:3} we obtain Theorem~\ref{t:main} (Section~\ref{ss:8.3}).
+
+\subsection{Definition and the inequality for one period}\label{ss:8.1}
+For an interval $Q$ of the grid put
+\[
+V(Q) = C_1X^{*}_Q(1+\rho_Q)^{1-s}-A|D_Q|,\qquad C_1 = C_9A.
+\]
+
+($D_Q$ belongs to the true interval $Q$, $X^{*}_Q$ and $\rho_Q$ to $Q^\sharp$.) $Q$ is a NEAR start if $\rho_Q \le r_1$, a FAR start if $\rho_Q > r_1$. Let $\mathcal G_Q = \mathcal G_f^{\mathrm{good}}(Q)$, $\kappa_Q = 1$ for NEAR starts and $\mathcal G_Q = \mathcal G(Q)$, $\kappa_Q = \tfrac12\rho_Q^{1-s}$ for FAR starts; $\kappa_Q \ge 1$ in both cases, because $r_1^{1-s} \ge 2$.
+
+The constants are those of Section~\ref{ss:ord}: $r_0 \ge 8C$; $r_1 \ge Cr_0$ with $C(r_0/r_1)^{s'-s} \le \tfrac18$ and $Cr_1^{-(1-s/s')/2} \le \tfrac18$; $C_9 = 8C\{(n_0+1)^{3}+r_1\}$; $r_2 = (8C_9)^{1/s}$; $v = \sup_{\rho \ge 0}[C_9(1+\rho)^{1-s}-\rho /4]$; $K = 8Cv\Lambda_wr_1$; $A = 8C(K\Lambda_w)^{2}r_1$. So $C_9 \ge 8C(r_1+1)$, $r_1 \ge 8$ and $v \ge C_9$.
+\begin{proposition}\label{p:9}
+For every start $Q$ and every position of the points of the grid
+\[
+V(Q)|Q| \ge \mathcal G_Q+\sum_{Q'}V(Q')|Q'|-A\int_S|D[f,g]|\, dz+\tfrac12AC_9\kappa_QX^{*}_Q|Q|-CA \operatorname{Err}(Q).\tag{PI}
+\]
+\end{proposition}
+
+\smallskip\noindent \emph{Proof.} Terms $\le CA \operatorname{Err}(Q)$ are called errors. By Lemma~\ref{l:5}(b) $|D^\sharp_Q||Q|$ and $|D_Q||Q|$ (also $|D^\sharp_{Q'}||Q'|$ and $|D_{Q'}||Q'|$, summed over $Q'$) may be exchanged with an error, if they carry the factor $A$.
+
+\emph{NEAR.} At an exit $\rho = \rho_{Q'} \ge r_2 \ge 1$, so $C_1X^{*}_{Q'}(1+\rho)^{1-s} \le 2C_9A\, X^{*}_{Q'}\rho \cdot \rho^{-s} = 2C_9A\rho^{-s}|D^\sharp_{Q'}| \le \tfrac14A|D^\sharp_{Q'}|$. At a window $C_9(1+\rho)^{1-s} \le v+\rho /4$ gives $C_1X^{*}_{Q'}(1+\rho)^{1-s} \le AvX^{*}_{Q'}+\tfrac14A|D^\sharp_{Q'}|$. So
+\[
+\sum_{Q'}V(Q')|Q'| \le Av\sum_{\text{windows}}X^{*}_{Q'}|Q'|-\tfrac34A\sum_{Q'}|Q'||D_{Q'}|+\text{errors}.
+\]
+
+Let $\mathfrak B' = \int_S|D[f,g]|+\sum_{Q'}|Q'||D_{Q'}|$, so $\mathfrak B(Q) = \mathfrak B'+|Q||D_Q|$. By (N1) and the choice of $K$ the first term is $\le (AvC\Lambda_w/K)(\mathfrak B(Q)+\operatorname{Err}(Q)) = (A/(8r_1))(\mathfrak B(Q)+\operatorname{Err}(Q))$, and by (N2) and the choice of $A$ we have $\mathcal G_Q \le (A/(8r_1))(\mathfrak B(Q)+\operatorname{Err}(Q))$. Since $A/(4r_1) \le \tfrac34A$ and $|Q||D_Q| \le r_1X^{*}_Q|Q|+C(X^{*}_Q|Q|+\mathcal E_Q)$,
+\[
+\mathcal G_Q+\sum_{Q'}V(Q')|Q'|-A\int_S|D[f,g]| \le (A/(4r_1))|Q||D_Q|+\text{errors} \le \tfrac14AX^{*}_Q|Q|+\text{errors}.
+\]
+
+On the other side $V(Q)|Q| \ge C_9AX^{*}_Q|Q|-A|D_Q||Q| \ge A(C_9-r_1)X^{*}_Q|Q|-\text{errors}$, and $C_9-r_1-\tfrac14 \ge \tfrac12C_9$. This is (PI).
+
+\emph{FAR.} Let $\mathfrak D = |D^\sharp_Q| = \rho_QX^{*}_Q$ and $Y = C_1\rho_Q^{1-s}X^{*}_Q|Q|$.
+\begin{itemize}
+\item \emph{Returns.} $\rho_{Q'} \le r_0$, so $V(Q') \le 2C_1r_0^{1-s}X^{*}_{Q'}-A|D_{Q'}|$, and by (F2) the first terms add up to at most $2C_1r_0^{1-s}\cdot C(\rho_Q/r_0)^{1-s'}X^{*}_Q|Q| = 2C(r_0/\rho_Q)^{s'-s}Y \le \tfrac14Y$.
+\item \emph{Jumps.} $X^{*}_{Q'}(1+\rho_{Q'})^{1-s} = (X^{*}_{Q'})^s(X^{*}_{Q'}+|D^\sharp_{Q'}|)^{1-s} \le 3(X^{*}_{Q'})^s\mathfrak D^{1-s}$ by (F0). By (F3) and $(X^{*}_Q)^s\mathfrak D^{1-s} = \rho_Q^{1-s}X^{*}_Q$ these terms add up to at most $Cp^{1-s/s'}Y \le Cr_1^{-(1-s/s')/2}Y \le \tfrac18Y$.
+\item By (F4) $-A(\sum_{Q'}|Q'||D_{Q'}|+\int_S|D[f,g]|) \le -A|Q||D_Q|+A\mathcal G(Q)+\text{errors}$.
+\item By (F1) $(1+A)\mathcal G(Q) \le 2A\cdot C\rho_Q^{1-s}X^{*}_Q|Q| = (2C/C_9)Y \le \tfrac18Y$.
+\end{itemize}
+
+Together $\mathcal G_Q+\sum_{Q'}V(Q')|Q'|-A\int_S|D[f,g]| \le -A|Q||D_Q|+\tfrac12Y+\text{errors}$, while $V(Q)|Q| \ge Y-A|Q||D_Q|$. The terms $-A|Q||D_Q|$ cancel, since the constant in (F4) is 1. The difference is $\ge \tfrac12Y-\text{errors} = AC_9\kappa_QX^{*}_Q|Q|-\text{errors}$. \qed 
+
+\emph{No error carries the factor $C_1$:} the terms with $C_1$ are estimated by the definition of the stops and by (F2), (F3) only, where no edge terms occur. This matters, because the gain $\tfrac12AC_9\kappa_QX^{*}_Q|Q|$ must absorb the errors, which are $\le C(n_0+1)^{3}AX^{*}_Q|Q|$ in the mean.
+
+\subsection{Summation over all periods}\label{ss:8.2}
+Recall that $f$, $g > 0$ are smooth and bounded and lie in $L^{1}\cap L^{2}$. Start with $Q_0$; every stop is the start of the next period. \emph{Level 0} is $\{Q_0\}$; \emph{level $k+1$} consists of the stops of the periods that start at level $k$. Whether an interval $Q$ of generation $n$ is a start, and of which level, is $\mathcal F_n$-measurable, because all decisions about generations $\le n$ are.
+
+\emph{An interval is never a stop of its own period.} Let $Q$ be a start with its numbers from generation $m$. It could be a stop of its own period only as an interval of generation $m$ or, if it is not cut, of generation $m+1$. In generation $m+1$ the numbers are formed with other cells: $X^{*}$ changes by a factor in $[C^{-1},C]$ and $D^\sharp$ by $\le CX^{*}_Q$. FAR: $|D^\sharp |$ changes by $\le C\mathfrak D/r_1 < \tfrac12\mathfrak D$, so there is no jump; $|D^\sharp | \ge \tfrac12\mathfrak D$ and $r_0X^{*} \le Cr_0\mathfrak D/r_1 < \tfrac12\mathfrak D$, so there is no return ($Cr_0/r_1 \le C(r_0/r_1)^{s'-s} \le \tfrac18$). NEAR: $\rho \le C(r_1+C) < r_2$, so there is no exit; there are no earlier stops, so $f^{[\cdot]} = f\mathbf 1_{Q^\sharp}$, and since the kernel of $(H\cdot)_y$ is $\le 1/(2\pi y)$, $|\hat c_Q| \le C\langle f\rangle_{Q^\sharp} < Kf^{*}_{Q^\sharp}$, so there is no window. ($r_2 = (8C_9)^{1/s} \ge C(r_1+C)$.)
+
+Hence every stop is a proper piece of $Q$, and every interval occurs at most once as $Q$ and at most once as $Q'$ in the sum of (PI) over all periods. If $P$ of generation $j-1$ is cut, then $L > 2\cdot 2^{-j}$ in Section~\ref{ss:4.1}, and its pieces have lengths $\le \tfrac12L+2^{-j-2} \le \tfrac34|P|$. So the starts of level $k$ have lengths $\le C(\tfrac34)^k$.
+
+\emph{Bounds for fixed $f$, $g$, $Q_0$.} There are $c_{fg}$, $C_{fg} > 0$, depending on $f$, $g$, $Q_0$ and on the constants of Section~\ref{ss:ord}, such that for every interval $Q$ of the grid
+\begin{equation}\label{eq:8.1}
+X^{*}_Q \ge c_{fg},\qquad X^{*}_Q+|D^\sharp_Q|+|D_Q|+|Q|^{-1}\mathcal E_Q+|V(Q)| \le C_{fg}.
+\end{equation}
+
+\smallskip\noindent \emph{Proof.} $f$ and $g$ are continuous and positive, so they have positive minima on a fixed compact interval that contains $2Q_0$ for all positions of $Q_0$, and $X^{*}_Q \ge \langle f\rangle_{Q^\sharp}\langle g\rangle_{Q^\sharp}$. Next, $f^{*}_Q \le C\|f\|_\infty$, $\varphi_k(e) \le C(k+1)\|f\|_\infty$, $m_f(B(e,t)) \le 2t\|f\|_\infty$, and the same for $g$; so $\mathcal E_Q \le C|Q|\|f\|_\infty \|g\|_\infty$. $D^\sharp_Q$ is a value of $N(x,y)$, $x$ near $Q_0$. The part $d \ge 1$ of the integral is $\le C\|f\|_2\|g\|_2$ (see Section~\ref{ss:not}). For $y < 1$ the part with the factor $\theta (d/y)-\theta (d)$, whose support is in $y \le d \le 2$, is estimated with the oddness of $\kappa$: $f(u)g(x')$ may be replaced by $f(u)g(x')-f(x)g(x) = O(d)$, and $\iint_{d\le 2}d\cdot d^{-2}\, du\, dx' < \infty$. So $N$ is bounded. Lemma~\ref{l:5}(b) gives the bound for $D_Q$, and then $V(Q)$ is bounded. \qed 
+
+\emph{Adding up.} Add (PI) over all starts of the levels $< k$. By \eqref{eq:8.1} all sums converge absolutely, since the intervals of one level are disjoint. The sets $S$ of all periods are disjoint. The terms $V(Q')|Q'|$ of the levels $1,\dots,k-1$ cancel, and so
+\[
+\sum_{\text{levels}<k}(\mathcal G_Q+\tfrac12AC_9\kappa_QX^{*}_Q|Q|) \le V(Q_0)|Q_0|-\sum_{\text{level}\, k}V(Q)|Q|+A\|D[f,g]\|_1+2CA\sum_{\text{levels}\le k}(X^{*}_Q|Q|+\mathcal E_Q).
+\]
+
+Take the expectation (all sums are finite, by \eqref{eq:8.1} and since $\mathcal G < \infty$, so terms may be subtracted) and apply Lemma~\ref{l:4} to $\mathcal T =$ the starts of the levels $\le k$. The last term is in the mean $\le C'A(n_0+1)^{3}\E \sum_{\text{levels}\le k}X^{*}_Q|Q|+C'A(n_0+1)^{2}2^{-n_0}\mathcal G$, where $C'$ comes from the constants in (PI) and in Lemma~\ref{l:4}; they are known before $C_9$ is chosen, and we take $C \ge C'$ in $C_9 = 8C\{(n_0+1)^{3}+r_1\}$. So for the levels $< k$ the first part is $\le \tfrac18AC_9\E \sum_{\text{levels}<k}X^{*}_Q|Q|$ and is absorbed, as $\kappa_Q \ge 1$. The level $k$ is estimated by \eqref{eq:8.1}. With $\lambda_k =$ the total length of the intervals of level $k$, $\lambda_k \le |Q_0|$,
+\begin{equation}\label{eq:8.2}
+\E \sum_{\text{levels}<k}(\mathcal G_Q+\tfrac14AC_9X^{*}_Q|Q|) \le \E V(Q_0)|Q_0|+A\|D[f,g]\|_1+CA(n_0+1)^{2}2^{-n_0}\mathcal G+C_{fg}'\E \lambda_k,
+\end{equation}
+\[
+C_{fg}' = C_{fg}+C'A(n_0+1)^{3}C_{fg}.
+\]
+
+\emph{The levels die out.} The right side of \eqref{eq:8.2} is bounded uniformly in $k$, because $\lambda_k \le |Q_0|$. By \eqref{eq:8.1} the left side is $\ge \tfrac14AC_9c_{fg}\sum_{j<k}\E \lambda_j$. So $\sum_j\E \lambda_j < \infty$, and $\E \lambda_k \to 0$. Let $k \to \infty$ in \eqref{eq:8.2}:
+\begin{equation}\label{eq:8.3}
+\E \sum_Q\mathcal G_Q \le \E V(Q_0)|Q_0|+A\|D[f,g]\|_1+CA(n_0+1)^{2}2^{-n_0}\mathcal G,\quad\text{the sum over all starts of all levels.}
+\end{equation}
+
+(This argument is qualitative; $c_{fg}$, $C_{fg}$ do not enter in \eqref{eq:8.3}. It is not true that every point lies in finitely many periods: even for constant $f$, $g$ there are windows at the ends of every NEAR start.)
+
+\subsection{End of the proof of Theorem~\ref{t:main}}\label{ss:8.3}
+\emph{From the periods to $\mathcal G_f^{\mathrm{loc}}$.} Let $z = (x,y) \in T_{Q_0}$. The unions of the $T_Q$ over the starts of level $k$ decrease with $k$ and do not contain $z$ if $C(\tfrac34)^k < y$ (after scaling); so $z$ lies in exactly one $R_Q$. If $Q$ is a FAR start, $z$ is counted in $\mathcal G(Q)$, because $g_{(z)} \le C_0g_y(x)$. If $Q$ is a NEAR start and $z$ is good, $z$ is counted in $\mathcal G_f^{\mathrm{good}}(Q)$. The points that are not good are estimated by Lemma~\ref{l:8}. So
+\[
+\E \iint_{T_{Q_0}}g_{(z)}f_y|a|^{2}\, dx\, dy/y \le C_0\E \sum_Q\mathcal G_Q+C_0(\Lambda^{-1}+c_1)\mathcal G.
+\]
+
+\emph{$Q_0 \to \R$.} Take the slots of the end points of $Q_0$ symmetric to 0, $|Q_0| \sim L \to \infty$. The left side tends to $\mathcal G_f^{\mathrm{loc}}$ (monotone convergence). Since $f$, $g \in L^{1}$, $X^{*}_{Q_0} \le C\|f\|_1\|g\|_1L^{-2}$, and $|D^\sharp_{Q_0}| \le C\|f\|_1\|g\|_1L^{-2}$, because only $d \ge |Q_0^\sharp |$ counts and $|\kappa | \le Cd^{-2}$. So $V(Q_0)|Q_0| \le C_1(X^{*}_{Q_0}+|D^\sharp_{Q_0}|)|Q_0| \le CC_1\|f\|_1\|g\|_1L^{-1} \to 0$. The other constants do not depend on $L$. With \eqref{eq:8.3}
+\begin{equation}\label{eq:8.4}
+\mathcal G_f^{\mathrm{loc}} \le CA\|D[f,g]\|_1+C_0(\Lambda^{-1}+c_1)\mathcal G+CA(n_0+1)^{2}2^{-n_0}\mathcal G.
+\end{equation}
+
+\emph{Choice of the constants.} By (S1) and Proposition~\ref{p:3}
+\[
+\mathcal G \le C_0\|\mathcal M\|_1 \le C_0B_0(\|D[f,g]\|_1+\mathcal G_f^{\mathrm{loc}}),
+\]
+and these quantities are finite, since $\|\mathcal M\|_1 \le C_0\|f\|_2\|g\|_2$. Choose $\Lambda$ and $c_1$ with
+\begin{equation}\label{eq:8.5}
+C_0^{2}B_0(\Lambda^{-1}+c_1) \le \tfrac14,
+\end{equation}
+and then $n_0$ so large that $C_0B_0CA(n_0+1)^{2}2^{-n_0} \le \tfrac14$. This is possible: $r_0$, $r_1$, $\Lambda_w$ do not depend on $n_0$, $C_9 \le C(n_0+1)^{3}$, $v \le CC_9^{1/s}$ (the supremum is attained where $(1+\rho)^s = 4(1-s)C_9$), $K = 8Cv\Lambda_wr_1$, and $A = 8C(K\Lambda_w)^{2}r_1$; so $A$ is at most a constant times a power of $n_0+1$. The last two terms in \eqref{eq:8.4} are then $\le \tfrac12(\|D[f,g]\|_1+\mathcal G_f^{\mathrm{loc}})$, and since $\mathcal G_f^{\mathrm{loc}} < \infty$,
+\[
+\mathcal G_f^{\mathrm{loc}} \le C\|D[f,g]\|_1.
+\]
+
+Proposition~\ref{p:3} gives $\|\mathcal M\|_1 \le C\|D[f,g]\|_1$ for all smooth bounded $f$, $g > 0$ in $L^{1}\cap L^{2}$.
+
+\emph{General $f$, $g \ge 0$ in $L^{2}$.} If $f \equiv 0$ or $g \equiv 0$, both sides are 0. So let $f$, $g \not\equiv 0$. The functions $f_j = P_{1/j}*(\min (f,j)\mathbf 1_{(-j,j)})$ (convolution) are, for large $j$, positive, smooth, bounded and in $L^{1}\cap L^{2}$, and $f_j \to f$ in $L^{2}$; define $g_j$ in the same way. By (Q1) $D[f_j,g_j] \to D[f,g]$ in $L^{1}$. At every point of the half-plane the Poisson extensions of $f_j$, $g_j$ converge to those of $f$, $g$; so $\mathcal M[f,g] \le \liminf \mathcal M[f_j,g_j]$ at every point of $\R$, and by Fatou's lemma $\int \mathcal M[f,g] \le C\|D[f,g]\|_1$. If $x \in Q$ and $y = |Q|$, then $\langle f\rangle_Q \le C_0f_y(x)$ and $\langle g\rangle_Q \le C_0g_y(x)$. So $\sup_{Q\ni x}\langle f\rangle_Q\langle g\rangle_Q \le C_0\mathcal M(x)$, and Theorem~\ref{t:main} is proved. \qed 
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{CM} R.~R. Coifman and Y.~Meyer, \emph{Commutateurs d'int\'egrales singuli\`eres et op\'erateurs multilin\'eaires}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{28} (1978), no.~3, 177--202.
+
+\bibitem{CMS} R.~R. Coifman, Y.~Meyer and E.~M. Stein, \emph{Some new function spaces and their applications to harmonic analysis}, J.\ Funct.\ Anal.\ \textbf{62} (1985), no.~2, 304--335.
+
+\bibitem{CW} R.~R. Coifman and G.~Weiss, \emph{Extensions of Hardy spaces and their use in analysis}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{83} (1977), no.~4, 569--645.
+
+\bibitem{CAR} J.~M. Conde-Alonso and G.~Rey, \emph{A pointwise estimate for positive dyadic shifts and some applications}, Math.\ Ann.\ \textbf{365} (2016), no.~3--4, 1111--1135.
+
+\bibitem{Con} J.~B. Conway, \emph{Functions of one complex variable~I}, 2nd ed., Graduate Texts in Mathematics~11, Springer, New York, 1978.
+
+\bibitem{ML} Curated by Paata Ivanisvili, \emph{$m$-linear sparse operators: a power of the characteristic is lost for $m=1$, the square root of a logarithm for $m=2$, nothing for $m\ge3$}, report, 2026; complete proofs are in the folder \path{targets/sparse-information-loss-4} of the repository that contains this paper.
+
+\bibitem{DP} L.~Dalenc and S.~Petermichl, \emph{A lower bound criterion for iterated commutators}, J.\ Funct.\ Anal.\ \textbf{266} (2014), no.~8, 5300--5320.
+
+\bibitem{Doo} J.~L. Doob, \emph{Classical potential theory and its probabilistic counterpart}, Grundlehren der mathematischen Wissenschaften~262, Springer, New York, 1984.
+
+\bibitem{DY} X.~T. Duong and L.~Yan, \emph{Duality of Hardy and BMO spaces associated with operators with heat kernel bounds}, J.\ Amer.\ Math.\ Soc.\ \textbf{18} (2005), no.~4, 943--973.
+
+\bibitem{FS} C.~Fefferman and E.~M. Stein, \emph{$H^p$ spaces of several variables}, Acta Math.\ \textbf{129} (1972), 137--193.
+
+\bibitem{Gar} J.~B. Garnett, \emph{Bounded analytic functions}, revised first edition, Graduate Texts in Mathematics~236, Springer, New York, 2007.
+
+\bibitem{GT} L.~Grafakos and R.~H. Torres, \emph{Multilinear Calder\'on--Zygmund theory}, Adv.\ Math.\ \textbf{165} (2002), no.~1, 124--164.
+
+\bibitem{GT2} L.~Grafakos and R.~H. Torres, \emph{Maximal operator and weighted norm inequalities for multilinear singular integrals}, Indiana Univ.\ Math.\ J.\ \textbf{51} (2002), no.~5, 1261--1276.
+
+\bibitem{KN} S.~Kakaroumpas and Z.~Nieraeth, \emph{Multilinear matrix weights}, Adv.\ Math.\ \textbf{486} (2026), 110744.
+
+\bibitem{LN} A.~K. Lerner and F.~Nazarov, \emph{Intuitive dyadic calculus: the basics}, Expo.\ Math.\ \textbf{37} (2019), no.~3, 225--265; numbering of arXiv:1508.05639.
+
+\bibitem{LOPTT} A.~K. Lerner, S.~Ombrosi, C.~P\'erez, R.~H. Torres and R.~Trujillo-Gonz\'alez, \emph{New maximal functions and multiple weights for the multilinear Calder\'on--Zygmund theory}, Adv.\ Math.\ \textbf{220} (2009), no.~4, 1222--1264.
+
+\bibitem{LiS} K.~Li and W.~Sun, \emph{Characterization of a two weight inequality for multilinear fractional maximal operators}, Houston J.\ Math.\ \textbf{42} (2016), no.~3, 977--990; arXiv:1305.4267.
+
+\bibitem{LW} J.~Li and B.~D. Wick, \emph{Weak factorizations of the Hardy space $H^1(\mathbb R^n)$ in terms of multilinear Riesz transforms}, Canad.\ Math.\ Bull.\ \textbf{60} (2017), no.~3, 571--585.
+
+\bibitem{Ste} E.~M. Stein, \emph{Note on the class $L\log L$}, Studia Math.\ \textbf{32} (1969), no.~3, 305--310.
+
+\bibitem{Zyg} A.~Zygmund, \emph{Sur les fonctions conjugu\'ees}, Fund.\ Math.\ \textbf{13} (1929), 284--303.
+
+\end{thebibliography}
+
+\end{document}

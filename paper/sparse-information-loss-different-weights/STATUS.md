@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 1.1, 29 December 2026, 23:23 PT).
 
+**Dated note added.** 30 December 2026, 03:07 PT: one note at the end of Section 8 ("What is not treated here") on bilinear operators on the line with one bounded function without weight, and one reference at the end of the list. No theorem, proof or number changed. Now `main.tex` md5 513f8e839c9961f21f94cf74cfc9e65b, `main.pdf` md5 c0ebb7b173299ee51c42829c1d2afdea (the values in the table below belong to the version before).
+
 "Multilinear sparse operators and multilinear Riesz transforms with different weights". 37 pages. Problem N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14). Record: `targets/sparse-information-loss-5B/AUDIT.md`.
 
 | | |
