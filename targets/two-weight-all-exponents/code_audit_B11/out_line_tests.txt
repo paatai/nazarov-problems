@@ -1,0 +1,36 @@
+Curated by Paata Ivanisvili
+tail     H   p = 1.05: 1 common + 1 + 1 points: 1.94;  2 common + 3 + 3 points: 1.96;  3 common + 6 + 6 points: 1.79
+tail     H   p = 1.20: 1 common + 1 + 1 points: 1.78;  2 common + 3 + 3 points: 1.8;  3 common + 6 + 6 points: 2.04
+tail     H   p = 2.00: 1 common + 1 + 1 points: 1.41;  2 common + 3 + 3 points: 1.48;  3 common + 6 + 6 points: 1.36
+tail     H   p = 5.00: 1 common + 1 + 1 points: 1.74;  2 common + 3 + 3 points: 1.8;  3 common + 6 + 6 points: 1.96
+tail     H   p = 21.00: 1 common + 1 + 1 points: 1.34;  2 common + 3 + 3 points: 2.01;  3 common + 6 + 6 points: 1.97
+tail     osc p = 1.05: 1 common + 1 + 1 points: 1.94;  2 common + 3 + 3 points: 2.45;  3 common + 6 + 6 points: 2.81
+tail     osc p = 1.20: 1 common + 1 + 1 points: 1.82;  2 common + 3 + 3 points: 1.99;  3 common + 6 + 6 points: 1.49
+tail     osc p = 2.00: 1 common + 1 + 1 points: 1.42;  2 common + 3 + 3 points: 1.43;  3 common + 6 + 6 points: 1.72
+tail     osc p = 5.00: 1 common + 1 + 1 points: 1.78;  2 common + 3 + 3 points: 2.24;  3 common + 6 + 6 points: 2.09
+tail     osc p = 21.00: 1 common + 1 + 1 points: 1.95;  2 common + 3 + 3 points: 2.49;  3 common + 6 + 6 points: 2.41
+tail     abs p = 1.05: 1 common + 1 + 1 points: 1.24;  2 common + 3 + 3 points: 1.26;  3 common + 6 + 6 points: 1.31
+tail     abs p = 1.20: 1 common + 1 + 1 points: 1.36;  2 common + 3 + 3 points: 1.42;  3 common + 6 + 6 points: 1.34
+tail     abs p = 2.00: 1 common + 1 + 1 points: 1.39;  2 common + 3 + 3 points: 1.28;  3 common + 6 + 6 points: 1.2
+tail     abs p = 5.00: 1 common + 1 + 1 points: 1.47;  2 common + 3 + 3 points: 1.27;  3 common + 6 + 6 points: 1.4
+tail     abs p = 21.00: 1 common + 1 + 1 points: 1.27;  2 common + 3 + 3 points: 1.25;  3 common + 6 + 6 points: 1.27
+disjoint H   p = 1.05: 1 common + 1 + 1 points: 1;  2 common + 3 + 3 points: 1;  3 common + 6 + 6 points: 1
+disjoint H   p = 1.20: 1 common + 1 + 1 points: 1;  2 common + 3 + 3 points: 1.09;  3 common + 6 + 6 points: 1.09
+disjoint H   p = 2.00: 1 common + 1 + 1 points: 1;  2 common + 3 + 3 points: 1.15;  3 common + 6 + 6 points: 1
+disjoint H   p = 5.00: 1 common + 1 + 1 points: 1;  2 common + 3 + 3 points: 1.09;  3 common + 6 + 6 points: 1.09
+disjoint H   p = 21.00: 1 common + 1 + 1 points: 1;  2 common + 3 + 3 points: 1.03;  3 common + 6 + 6 points: 1
+disjoint osc p = 1.05: 1 common + 1 + 1 points: 1.42;  2 common + 3 + 3 points: 1.27;  3 common + 6 + 6 points: 1.02
+disjoint osc p = 1.20: 1 common + 1 + 1 points: 1.31;  2 common + 3 + 3 points: 1.27;  3 common + 6 + 6 points: 1.08
+disjoint osc p = 2.00: 1 common + 1 + 1 points: 1.09;  2 common + 3 + 3 points: 1.08;  3 common + 6 + 6 points: 1.08
+disjoint osc p = 5.00: 1 common + 1 + 1 points: 1.29;  2 common + 3 + 3 points: 1.1;  3 common + 6 + 6 points: 1.08
+disjoint osc p = 21.00: 1 common + 1 + 1 points: 1.4;  2 common + 3 + 3 points: 1;  3 common + 6 + 6 points: 1.02
+disjoint abs p = 1.05: 1 common + 1 + 1 points: 1;  2 common + 3 + 3 points: 1;  3 common + 6 + 6 points: 1
+disjoint abs p = 1.20: 1 common + 1 + 1 points: 1;  2 common + 3 + 3 points: 1;  3 common + 6 + 6 points: 1
+disjoint abs p = 2.00: 1 common + 1 + 1 points: 1;  2 common + 3 + 3 points: 1.15;  3 common + 6 + 6 points: 1
+disjoint abs p = 5.00: 1 common + 1 + 1 points: 1;  2 common + 3 + 3 points: 1.1;  3 common + 6 + 6 points: 1
+disjoint abs p = 21.00: 1 common + 1 + 1 points: 1;  2 common + 3 + 3 points: 1.03;  3 common + 6 + 6 points: 1
+norm     H   p = 2.00: 1 common + 1 + 1 points: 1.55;  2 common + 3 + 3 points: 1.22;  3 common + 6 + 6 points: 1.22
+norm     osc p = 2.00: 1 common + 1 + 1 points: 1.62;  2 common + 3 + 3 points: 1.29;  3 common + 6 + 6 points: 1.63
+norm     abs p = 2.00: 1 common + 1 + 1 points: 1.32;  2 common + 3 + 3 points: 1.4;  3 common + 6 + 6 points: 1.22
+whole    H   p = 2.00: 1 common + 1 + 1 points: 1.14e+26;  2 common + 3 + 3 points: 1.14e+26;  3 common + 6 + 6 points: 8.73e+18
+finished

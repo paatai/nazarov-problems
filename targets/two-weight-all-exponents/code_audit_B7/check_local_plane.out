@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+(finite random family of 900 squares: rho is overestimated; see check_local_beurling.out for the complete family)
+beurling  uniform  K=20: rho 1.28 -> 3.02
+beurling  uniform  K=40: rho 1.55 -> 9.13
+beurling  cantor   K=20: rho 1.68 -> 2.13
+beurling  cantor   K=40: rho 2.06 -> 3.21
+beurling  slab     K=20: rho 1.15 -> 1.87
+beurling  slab     K=40: rho 1.19 -> 3.10
+riesz     uniform  K=20: rho 1.07 -> 1.47
+riesz     uniform  K=40: rho 1.27 -> 1.61
+riesz     cantor   K=20: rho 1.06 -> 1.32
+riesz     cantor   K=40: rho 1.07 -> 1.49
+riesz     slab     K=20: rho 1.00 -> 1.26
+riesz     slab     K=40: rho 1.02 -> 1.32

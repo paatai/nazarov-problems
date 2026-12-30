@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+(i)  uniform  K=10,  7 common points: rho_local=2.97
+(i)  uniform  K=20, 14 common points: rho_local=3.81
+(i)  uniform  K=40, 27 common points: rho_local=3.12
+(i)  cantor   K=40, 27 common points: rho_local=2.52
+(ii) sup of int_S|T*1_{S minus t}|^2 dsigma/w(S minus t) divided by max(local tests, A_2): 0.02 (60 configurations, 250 steps each)

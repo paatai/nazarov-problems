@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+uniform  K=10 (   544 different squares): rho_local=2.44  rho_global=1.70
+uniform  K=20 (  2885 different squares): rho_local=2.59  rho_global=1.61
+uniform  K=40 ( 14175 different squares): rho_local=2.16  rho_global=1.56
+uniform  K=60 ( 35597 different squares): rho_local=2.30  rho_global=1.39
+slab     K=40 (  8802 different squares): rho_local=1.57  rho_global=1.55
+cantor   K=40 ( 10325 different squares): rho_local=1.92  rho_global=1.90

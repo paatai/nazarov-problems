@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 *Note of the integrator, 30 December 2026:* the text is that of the constructor, written before the checks were finished. The state of the checks of [A], [B], [B2] is in `AUDIT.md`. "Theorem t:uncond" is Theorem 2 of the sheet; [A], Theorems 2 and 1 are Theorem 5(i), (ii) there, [B], Theorem B1 is Theorem 6, [B2], Theorem B4 is Theorem 7.
 
+*Added on 30 December 2026 with the texts B7 and B8:* in case 1 the output of the tests has to be measured only on the tested cube, for all pairs of measures (text B11; before for measures without common point masses): the local quadratic tests on indicators of cubes characterize boundedness for all n and p (Theorem 10 of the sheet).
+
 *Added on 30 December 2026 with the texts B4 and B5:* two points of the last paragraph are settled in the negative. (b) For one Riesz transform and p ≠ 2 tests on polynomials of any fixed degree times indicators do not suffice. (c) If a homogeneous kernel has a zero of infinite order with a regular behaviour, tests on polynomials do not suffice, for no p. So for these cases a criterion, if there is one, needs other test functions. Zeros of finite order on one side only (p = 2) stay open. See `AUDIT.md` and Theorem 9 of the sheet.
 
 [A] = constructor_A.md, [B] = constructor_B.md, [B2] = constructor_B2.md. "Sheet" = problems/N017-…/problem.tex. Status 30 December 2026; [A] and [B] are checked by independent readers at the moment, [B2] is new.

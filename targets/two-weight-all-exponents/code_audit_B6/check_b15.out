@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+p=2.5: max relative error of  lam_max = best L^2 constant for (sigma/u, v w): 4.4e-16;  of  max_v lam = |T|^2: 4.4e-16
+p=3.0: max relative error of  lam_max = best L^2 constant for (sigma/u, v w): 7.8e-16;  of  max_v lam = |T|^2: 1.1e-15
+p=5.0: max relative error of  lam_max = best L^2 constant for (sigma/u, v w): 1.3e-15;  of  max_v lam = |T|^2: 6.7e-16
+B10 block, p=3, K=4: affine test: with the optimal u 4.000, minimum over 3000 random u 4.055, K_2^{2/p}=4.000
+B10 block, p=3, K=16: affine test: with the optimal u 16.000, minimum over 3000 random u 133.881, K_2^{2/p}=16.000
+B10 block, p=3, K=40: affine test: with the optimal u 64.000, minimum over 3000 random u 496488.459, K_2^{2/p}=64.000

@@ -1,8 +1,8 @@
 Curated by Paata Ivanisvili
 
-# AUDIT — target `two-weight-all-exponents` (problem N017; 30 December 2026, 12:08 PT)
+# AUDIT — target `two-weight-all-exponents` (problem N017; 30 December 2026, 15:29 PT)
 
-**Subject.** Seven texts (B4, B5, CS2 were added with the package n017v6). *A:* for all n, all 1 < p < ∞ and all pairs of locally finite measures (common point masses allowed) the quadratic A_p condition and the quadratic tests on indicators of cubes bound every smooth Calderón–Zygmund operator; if |k(x,y)| ≥ c|x−y|^(−n), then the tests alone are necessary and sufficient. *B:* for p = 2 one Riesz transform, and every kernel that is a polynomial times a kernel without zeros, is characterized by tests on polynomials times indicators. The tests are global (output on the whole space). *B2:* if one of the two measures is doubling and the other one is arbitrary, then the quadratic tests on indicators characterize boundedness for all n and p and for every smooth kernel that is non-degenerate in one direction at every point and scale, for example every homogeneous kernel Ω ≢ 0; a variant for one Riesz transform and p = 2 with a moment condition; a counterexample in a dyadic model. *CS:* the condition of Cotlar and Sadosky, written with "certificates", for one multiplier operator, the vector of Riesz transforms, systems in the plane, and Haar multipliers: certificates exist only for trivial pairs of weights (for the systems in the plane: only if v is bounded on bounded sets). *B4:* for one Riesz transform and p ≠ 2 tests on polynomials of any fixed degree times indicators of cubes are not sufficient; for p = 2 tests on indicators are not sufficient, so linear functions are needed. *B5:* for which homogeneous kernels and which p such tests decide: not for regular zeros of infinite order, not for zeros of order m if m(p−1) or m/(p−1) is not an integer; two dichotomies. *CS2:* no condition of Cotlar–Sadosky type with a finite number of auxiliary operators is a criterion for an operator on ℝⁿ, n ≥ 2, with a smooth homogeneous symbol that is not constant; for one Riesz transform no local expression in (f,Tf), for every p.
+**Subject.** Eleven texts (B4, B5, CS2 were added with the package n017v6, B6, B7, B8 with the package n017v7, B11 with the block B11 of n017v7). *A:* for all n, all 1 < p < ∞ and all pairs of locally finite measures (common point masses allowed) the quadratic A_p condition and the quadratic tests on indicators of cubes bound every smooth Calderón–Zygmund operator; if |k(x,y)| ≥ c|x−y|^(−n), then the tests alone are necessary and sufficient. *B:* for p = 2 one Riesz transform, and every kernel that is a polynomial times a kernel without zeros, is characterized by tests on polynomials times indicators. The tests are global (output on the whole space). *B2:* if one of the two measures is doubling and the other one is arbitrary, then the quadratic tests on indicators characterize boundedness for all n and p and for every smooth kernel that is non-degenerate in one direction at every point and scale, for example every homogeneous kernel Ω ≢ 0; a variant for one Riesz transform and p = 2 with a moment condition; a counterexample in a dyadic model. *CS:* the condition of Cotlar and Sadosky, written with "certificates", for one multiplier operator, the vector of Riesz transforms, systems in the plane, and Haar multipliers: certificates exist only for trivial pairs of weights (for the systems in the plane: only if v is bounded on bounded sets). *B4:* for one Riesz transform and p ≠ 2 tests on polynomials of any fixed degree times indicators of cubes are not sufficient; for p = 2 tests on indicators are not sufficient, so linear functions are needed. *B5:* for which homogeneous kernels and which p such tests decide: not for regular zeros of infinite order, not for zeros of order m if m(p−1) or m/(p−1) is not an integer; two dichotomies. *CS2:* no condition of Cotlar–Sadosky type with a finite number of auxiliary operators is a criterion for an operator on ℝⁿ, n ≥ 2, with a smooth homogeneous symbol that is not constant; for one Riesz transform no local expression in (f,Tf), for every p. *B6:* for p ≠ 2 a reduction to p = 2 with an auxiliary weight (principle of Maurey and Rubio de Francia); it is not a characterization. *B7:* in the results of text A on all smooth kernels the tests can be local, that is, the output of T𝟏_Q is measured on Q only. *B8:* for kernels without zeros the local quadratic tests on indicators of cubes alone characterize boundedness, for all n and all 1 < p < ∞. The checked statements of B7 and B8 are for pairs of measures without common point masses. *B11:* the statements of B7 and B8 for all pairs of locally finite measures, common point masses included.
 
 ## Verdicts
 | Claim | Hostile audit | Blind reconstruction | Where |
@@ -33,10 +33,18 @@ Curated by Paata Ivanisvili
 | CS2, Theorem C7 (one operator, every p, every local expression) | VALID | confirmed, level 1, for T = R₁, 1 < p < ∞ | paper C 1.5; sheet Theorem 8(v) |
 | R1: the L^p form of the certificates, p > 2, is excluded, too | found there, with proof | – | paper C 1.6; sheet after Theorem 8 |
 | Riesz transforms of every order: tests on polynomials decide if and only if p = 2 | – (integrator; zero of order 1 by Hopf's lemma) | – | paper P 1.5; not on the sheet |
+| B6, Theorem B15 (p ≠ 2: reduction to p = 2 with an auxiliary weight) | VALID; it is a reduction and not a characterization of the pairs of measures (J1 to J3) | PROVED, level 1 | sheet, "What remains open", (1) |
+| B7, Theorem B16 (every smooth kernel: quadratic A_p condition and local quadratic tests), no common point masses | VALID | PROVED, level 1 | sheet Theorem 10(iii) |
+| B7, Corollary B17 (kernels without zeros; p = 2: the two local tests alone), no common point masses | VALID | PROVED, level 1 | sheet Theorem 10(ii) |
+| B8, Theorem B19 (kernels without zeros, all n and p: local quadratic tests alone), no common point masses | VALID; one clause was missing in Lemma 1 (K1) and is added | PROVED, level 1, with a different proof of the size conditions | sheet Theorem 10(i) |
+| B7, Section B7.2a (B16 and B17 with common point masses) | the proof is from the hostile auditor (R1); it was read again completely in the hostile audit of B11: correct | kernels without zeros: S1 of B11, PROVED, level 1; all kernels: Theorem L′ in the blind report of B11, together with the proof of Lemma 1.2 of A | sheet Theorem 10(ii), (iii) |
+| B11, Theorem B22 (kernels without zeros, all n and p, all pairs of measures: local quadratic tests alone) | VALID WITH FIXES (F1: the estimate at the largest scale for p ≠ 2, repaired; F2: one more family of sets in the choice of a weight); both are in the third version | PROVED, level 1 | sheet Theorem 10(i) |
 
 In B Theorem 1 of `two-weight-general-kernels/constructor_S.md` (matrix measures) was taken as given by both readers; it has its own hostile audit (VALID) and blind reconstruction (PROVED). *Third reading by the integrator* (30 December, 07:55–08:25 PT): all steps of A, of B and of Section 5.2 of the blind report derived again; no error found. The last row was also derived again by both paper auditors (VALID, VALID); the complete proof for one pair of measures with N = ∞ is from audit 2.
 
 *Blind reconstruction of A, two readers.* Reader 1 (`blind_reconstruction_A.md`, without the key lemmas): S4, the dyadic model, proved at 08:59 PT, S3, the case p = 2 for all smooth kernels, proved at 10:26 PT; he had not treated S1 and S2 when the report was copied. Reader 2 (`blind_reconstruction_A_2.md`; the statements of the lemmas L1 to L15 in `level2_statements.md` were given to him, without proofs): S3, S2 and S1 proved, and all the lemmas; complete at 10:28 PT. The blind statements are for C^∞ kernels; for p = 2 reader 2 uses n+1 derivatives, as the paper does, for p ≠ 2 he does not count them. The number M(n,p) in the paper was checked by the hostile auditor and by both paper auditors.
+
+*B11.* The audited text has the md5 bbb7dd75b371d719f6ebaec2fdb6d7b5; `constructor_B11_v3.md` contains all fixes of the audit. The blind reader used his own reports on A and on B7, B8. The integrator derived again all steps of B11 and of Section B7.2a of B7 (14:54–14:58 PT); the missing clause F2 had escaped him. In F1 the auditor takes a larger number B′; the old one is large enough, because θ = 1/(p−1).
 
 *Paper audits* (30 December, 08:45–09:28 PT): `AUDIT_paper_1.md` and `AUDIT_paper_2.md` in `paper/two-weight-indicator-tests`, both ACCEPT WITH FIXES, no fatal or major issue; every step of every proof was derived again. The paper is final (version 1.0).
 
@@ -45,6 +53,8 @@ In B Theorem 1 of `two-weight-general-kernels/constructor_S.md` (matrix measures
 *Reading aid.* In the blind reports of B4 and CS2 "REFUTED" means that the question in the statement file ("prove or disprove") is answered in the negative, as the constructor claims. The blind reader of B4 found a different example (measures with power densities on two half-lines, no point masses).
 
 *Third and fourth paper.* Paper P, `paper/two-weight-polynomial-tests` (B4 and B5), and paper C, `paper/two-weight-no-finite-certificate` (CS2, R1 to R3): final, version 1.0 each (two independent paper audits each, ACCEPT WITH FIXES, no fatal or major issue). Every step of every proof was derived again, also Corollary 1.5 and Lemma 5.1 of P and Theorem 1.6 of C, which had fewer readers before. The integrator derived again all steps of B4, B5, CS2 and of R1 to R3 (11:33–11:56 PT); one inaccurate phrase was found (E1), no error in a proof.
+
+*B7 and B8.* One blind reader had the statements of both texts without hints (`blind_reconstruction_B7_B8.md`). He proves the size conditions with alternating sums of cubes and iteration, without the compactness argument of B8, Lemma 1; the short proof of necessity on the sheet is his. The integrator derived again all steps of B7 (for pairs without common point masses) and of B8 (14:44–14:49 PT); no error in a proof was found, one wrong number in a reference (E2). `constructor_B7_v2.md` is given here without its part on one Riesz transform (Theorem B18, Section B7.4), which rests on a text whose checks are not finished; the complete file has the md5 b6c09afe0e8062d77e1b0dc288395aaf.
 
 ## Fixes and where they are carried out
 | Item | Class | Paper | Sheet |
@@ -72,6 +82,17 @@ In B Theorem 1 of `two-weight-general-kernels/constructor_S.md` (matrix measures
 | CS2: I4 (scope: symbols smooth near a common direction; growth of Φ), I5 (Beurling–Ahlfors is not a real operator) | to be fixed | C 1.2, 1.5, 1.4(b) | Theorem 8(iv), (v) |
 | B4, B5: I6; CS2: E1 (integrator) | cosmetic | P 3, 2.3; C 3.1 | – |
 | CS2: R1 (L^p form), R2 (integrability of N), R3 (complex operators), example H₁H₂ | additions of the auditor; derived again by the integrator | C 1.6, 2.1, 1.4 | after Theorem 8 (R1); open items (H₁H₂) |
+| B6: J1 to J4 (what the theorem is and what it is not; quantifiers; sources) | to be fixed | text `constructor_B6_v2.md` | "What remains open", (1), after J5 |
+| B7: I1 (credit for the step from global to local tests), I2 (where text A uses global tests) | to be fixed | text `constructor_B7_v2.md` | credits for Theorem 10 |
+| B7: I3, I4; B8: K3, K4 | cosmetic | texts, second versions | – |
+| B7: R1 (common point masses), an addition of the auditor | improvement; checked together with B11 | text `constructor_B7_v2.md`, B7.2a | Theorem 10(ii), (iii) |
+| B8: K1 (one clause in the approximation by rational cubes, Lemma 1(i)) | small gap, closed | text `constructor_B8_v2.md` | – |
+| B8: K2 (comparison with B7), K5 (credit) | to be fixed | text `constructor_B8_v2.md` | Theorem 10, credits |
+| B7: E2 (integrator): the surgery lemma of Lacey and Wick, arXiv:1312.6163, is Lemma 8.5 in all versions, not 8.8 | credit | corrected in the copy of B7 here | credits for Theorem 10 |
+| B11: F1 (the estimate (1.2) at the largest scale, p ≠ 2: the first version used there a statement that is false with common point masses) | wrong step, repaired by the auditor; the constructor checked the repair, and the integrator found the same gap and the same repair before he read the audit | text `constructor_B11_v3.md`, (1.2) | – |
+| B11: F2 (one more family of sets in the choice of the weight v) | missing clause | text `constructor_B11_v3.md`, B11.3 | – |
+| B11: F3 (credit), F4 (text for the sheet) | to be fixed | text `constructor_B11_v3.md` | Theorem 10, credits |
+| B11: C1 to C6 | cosmetic | text `constructor_B11_v3.md` | – |
 
 The audited texts stay frozen; the corrections of B4, B5 and CS2 with old and new text are in `errata_B4_B5_CS2.md`. In `constructor_A.md`, Section 10, the sentence "by the examples on the sheet no condition of the form 'A_p and tests' or 'tests' can be necessary and sufficient for all of them" is proved only for p = 2 (I6(f)).
 
@@ -81,7 +102,10 @@ The audited texts stay frozen; the corrections of B4, B5 and CS2 with old and ne
 - *B2, known:* both measures doubling (Sawyer; Alexis, Sawyer, Uriarte-Tuero; Sawyer and Wick); one doubling measure: necessity of the A_p condition on one scale (Cruz-Uribe and MacLellan 2021), maximal truncations with other tests (Lacey, Sawyer, Uriarte-Tuero 2012). *New as far as we can tell:* the characterization by tests on indicators with one doubling and one arbitrary measure.
 - *CS, known:* the theorem for the Hilbert transform (Cotlar and Sadosky 1979); a remark of Sadosky (2008) that the method fails in ℝⁿ; for one weight Garnett and Jones (1978); the case of the off-diagonal entry alone (lower bounds for commutators, Janson and Uchiyama 1978); Rellich identities. *New as far as we can tell:* C1 to C5 and the result on all R_jR_k in ℝ³. The auditor calls C1 to C5 "new observations with short proofs, not deep theorems".
 - *B4, B5, known:* for p ≠ 2 tests on one cube at a time fail (Alexis, Luna-Garcia, Sawyer, Uriarte-Tuero; arXiv:2308.15739 for one Riesz transform and doubling measures); here the *quadratic* tests hold and T is unbounded. A smooth kernel, not homogeneous, for which no tests on polynomials suffice, p = 2: `two-weight-general-kernels`. *New as far as we can tell* (searches of the auditor): B10 to B14.
+- *B11:* for the Hilbert transform and the vector of the Riesz transforms known for all pairs of measures (Hytönen; arXiv:2612.32079, arXiv:2612.37913). The method for the tails at common point masses is that of arXiv:2612.32079 (Lemma 2.1) and arXiv:2612.37913 (Section 2.3). *New as far as we can tell:* the statement for the other kernels, n ≥ 2.
 - *CS2, known:* Nazarov, Treil and Volberg (arXiv:math/9711209, Section 8) write that "it seems impossible to provide in their frame", that is, in the frame of Cotlar and Sadosky, "the treatment of general Calderón-Zygmund operator between two weighted spaces". *New as far as we can tell:* C6, C7, R1, which make this precise for quadratic conditions with finitely many operators.
+- *B6:* known in principle (Maurey 1974; Rubio de Francia 1987; García-Cuerva 1990, Theorem 3.14(a) for families of operators); no novelty is claimed.
+- *B7, B8, known with local tests:* the Hilbert transform, p = 2 (Lacey, Sawyer, Shen, Uriarte-Tuero; Lacey; Hytönen); the vector of the Riesz transforms (arXiv:2612.32079 for p = 2, arXiv:2612.37913 for all p; unrefereed), for all pairs of measures; n = 1 (`two-weight-general-kernels-lp`); general kernels, p = 2, under additional energy conditions (Sawyer, Shen, Uriarte-Tuero, arXiv:1505.07816); the step from global to local tests (surgery of Nazarov, Treil and Volberg; for two weights and p = 2 Lacey and Wick, arXiv:1312.6163, Lemma 8.5). *New as far as we can tell* (searches of the auditor): B16, B17 and B19 for n ≥ 2 and kernels other than the vector of the Riesz transforms, for example the Beurling–Ahlfors transform.
 
 ## Files
 | File | md5 |
@@ -108,7 +132,7 @@ The audited texts stay frozen; the corrections of B4, B5 and CS2 with old and ne
 | `constructor_B4.md` | 222c5c42556ec90f5f89048dfadb6e36 |
 | `constructor_B5.md` | 0b49557c400ec1790b2324b41d70d37e |
 | `constructor_CS2.md` | 39ff3a4dc1e9da0aa4c2f15cab1f851a |
-| `errata_B4_B5_CS2.md` | 6d0ea473cbe8618e3b665924405d0f9a |
+| `errata_B4_B5_CS2.md` | 97924a752fb02e8036442b269bb94661 |
 | `blind_statements_B4.md` | 9b54f939f0667621e5fd73ba733d069a |
 | `blind_statements_B5.md` | 0e231d5e887035280c675d3bc310ae91 |
 | `blind_statements_CS2.md` | 4de908ab38255db1ec5536e18fd6b533 |
@@ -116,13 +140,30 @@ The audited texts stay frozen; the corrections of B4, B5 and CS2 with old and ne
 | `blind_reconstruction_B4.md` | 741bb1adffa6c8c93132a86c24ddef5a |
 | `blind_reconstruction_B5.md` | 5c0611fe53dc7f1dcd03b325d7c7063f |
 | `blind_reconstruction_CS2.md` | f365b884ff937cb8ca4ec60ccbe0acf5 |
-| `which_operators_are_answered.md` | 158bbf3cd42780438a3b8539b9ab6977 |
-| `QUESTION.md` | fc4708b7e9f1d9237ec679f6f5476ca5 |
+| `constructor_B6_v2.md` | 3ec71e0a26a1a49fe9d1883169c28024 |
+| `constructor_B7_v2.md` | 718cffb1a5fed7ed36b440077f6d1a6e |
+| `constructor_B8_v2.md` | 820ed24d1c8e08e2684c49f5f543e04b |
+| `blind_statements_B6.md` | b1570e6b090dcb0cfd7cb621c9b18b54 |
+| `blind_statements_B7.md` | 4670125af5efbf80504c5384698297d2 |
+| `blind_statements_B8.md` | 845d8623290d19c2018d153d798a1679 |
+| `audit_hostile_B6.md` | 3c53a3571eee8c56806d3d3149ff0a87 |
+| `audit_hostile_B7.md` | 0043ef23ef7868d6544d374bff2bb12a |
+| `audit_hostile_B8.md` | ceaf5c068233b9a57c2c19740135a540 |
+| `blind_reconstruction_B6.md` | 46a3a8573ea0f9ea995763beef4a6b81 |
+| `blind_reconstruction_B7_B8.md` | fb300626f0e7fb21a1260331173e7dfb |
+| `constructor_B11_v3.md` | 7b04c9fdabb2b19f1090767567cc0067 |
+| `blind_statements_B11.md` | d49021b01257405f002e35d3e10ff7de |
+| `audit_hostile_B11.md` | 3cb28a137d84042086abfb31a90ea309 |
+| `blind_reconstruction_B11.md` | 2150f26b6776653aa1d2727c94ee40e1 |
+| `which_operators_are_answered.md` | ce50bf3eef713052c3178e960a24bc7d |
+| `QUESTION.md` | 67b9132c7d60ab42ee8db04f01f24d74 |
 | `code_audit_A/`, `code_audit_B/`, `code_blind_B/` | numerical tests, evidence only (in the reports: `n017_A_audit_hostile_code`, `n017_B_audit_code`, `n017_B_blind_reconstruction_code`; only blanks around the matrix product were added) |
 | `code_audit_B2/`, `code_blind_B2/`, `code_audit_CS/` | the same (`n017_B2_audit_code`, `n017_B2_blind_reconstruction_code`, `n017_CS_audit_hostile_code`) |
 | `code_audit_B4_B5_CS2/` | the same (`n017_B45_audit_code`) |
+| `code_audit_B6/`, `code_audit_B7/`, `code_audit_B8/` | the same (`n017_B6_audit_code`, `n017_B7_audit_code`, `n017_B8_audit_code`) |
+| `code_audit_B11/` | the same, for these texts |
 
-*Times (PT):* A frozen 07:04, hostile audit 07:12–07:56, blind reconstruction 07:29–10:28; B frozen 07:25, hostile audit 07:27–07:55, blind reconstruction 07:26–08:18; B2 frozen 09:42, hostile audit 09:42–09:59, blind reconstruction 09:42–09:52; CS frozen 09:47, hostile audit 09:47–10:14, blind reconstruction 09:47–09:53; B4, B5, CS2 frozen 11:11, 11:30, 11:37, hostile audit of all three 11:41–11:53, blind reconstructions finished 11:56, 11:50, 11:55.
+*Times (PT):* A frozen 07:04, hostile audit 07:12–07:56, blind reconstruction 07:29–10:28; B frozen 07:25, hostile audit 07:27–07:55, blind reconstruction 07:26–08:18; B2 frozen 09:42, hostile audit 09:42–09:59, blind reconstruction 09:42–09:52; CS frozen 09:47, hostile audit 09:47–10:14, blind reconstruction 09:47–09:53; B4, B5, CS2 frozen 11:11, 11:30, 11:37, hostile audit of all three 11:41–11:53, blind reconstructions finished 11:56, 11:50, 11:55; B6 frozen 11:51, hostile audit 12:00–12:07, blind reconstruction finished 12:02; B7 frozen 12:14, hostile audit 12:15–12:32; B8 frozen 12:23, hostile audit 12:26–12:36; blind reconstruction of B7 and B8 12:26–14:26; B11 frozen 14:40, hostile audit 14:44–15:17, blind reconstruction 14:44–14:52.
 
 ## Status of N017
 Not decided here. `QUESTION.md` compares the printed questions with the results. All checks were made by automated readers.
