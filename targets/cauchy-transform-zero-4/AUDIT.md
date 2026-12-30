@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT: target cauchy-transform-zero-4 (problem N054, positive solutions on finite unions of arcs)
 
-**What is claimed.** A *solution* is a finite measure ν without atoms with C(ν) = 0 |ν|-almost everywhere. ν *fills* a finite union E of arcs if its density is different from 0 at almost every point of E; it is only *carried* by E if |ν|(ℂ∖E) = 0. (1) A formula for all solutions that fill E. (2) A finite linear criterion that decides whether a positive solution fills given arcs. (3) All positive solutions that fill finite unions of arcs, by free data: finite plane trees with arbitrary positive lengths. (4) In the plane positive solutions are in general not limits in total variation of these. (5) Given real-analytic arcs carry infinitely many positive solutions if and only if they contain a full preimage p⁻¹(I); otherwise at most 2ⁿ−1. (6) All positive solutions on finite unions of disjoint real-analytic arcs, with any support, by free data.
+**What is claimed.** A *solution* is a finite measure ν without atoms with C(ν) = 0 |ν|-almost everywhere. ν *fills* a finite union E of arcs if its density is different from 0 at almost every point of E; it is only *carried* by E if |ν|(ℂ∖E) = 0. (1) A formula for all solutions that fill E (known for disjoint arcs, see the last section). (2) A finite linear system and a condition on signs that decide whether a positive solution fills given arcs. (3) All positive solutions that fill finite unions of arcs, by free data: finite plane trees with arbitrary positive lengths (for what was known see the last section). (4) In the plane positive solutions are in general not limits in total variation of these. (5) Given real-analytic arcs carry infinitely many positive solutions if and only if they contain a full preimage p⁻¹(I); otherwise at most 2ⁿ−1. (6) All positive solutions on finite unions of disjoint real-analytic arcs, with any support, by free data.
 
 ## Files
 
@@ -15,6 +15,7 @@ Curated by Paata Ivanisvili
 | audit_hostile_2.md | 9da4f02bc379c3cb7537b37e296186a0 | Sections 5 to 7 and the supplement |
 | blind_reconstruction_1.md | d5f5b754f50e5fcc3054ca0674d6a46f | Theorems 1, 2, 4, Proposition 3; code in code_blind_1/ |
 | blind_reconstruction_2.md | 058611d86219dc1a92dffd279e5dbada | Theorems 6, 7, Corollary 8 |
+| blind_reconstruction_3.md | 46284b7b1f7a20f1a0d1c6051bd90e5c | Theorem 10, Lemma S1, Corollary 11, level 1 (from the statements alone) |
 
 ## Verdicts, claim by claim
 
@@ -30,12 +31,13 @@ Curated by Paata Ivanisvili
 | Theorem 6(a), (b), (c) | 1.6 and Section 1.5 | 1, 2: VALID | 2: PROVED |
 | Theorem 7, Corollary 8 (rigidity, number of solutions) | 1.7, 1.8 | 2: VALID | 2: PROVED, by a different proof |
 | Proposition 9 (linear test) | 1.10 | 2: VALID | **not among the statements** |
-| Theorem 10 (decorated plane trees), Lemma S1 | not in version 1 | 2: VALID WITH FIXES (G1 to G3) | running, no result yet |
-| Corollary 11 (example) | not in version 1 | 2: VALID | running, no result yet |
+| Lemma S1 | 8.1 | 2: VALID | 3: PROVED |
+| Theorem 10 (decorated plane trees) | 1.12 | 2: VALID WITH FIXES (G1 to G3) | 3: PROVED; in (a) the uniqueness with a correction of the statement (Remark U) |
+| Corollary 11 (example) | 1.13 | 2: VALID | 3: PROVED |
 
-No fatal error was found. No counterexample to a statement was found; the uniqueness in Theorem 10(a) was false as first stated (G1), because the levels of the vertices and the orientation were missing among the properties.
+No fatal error was found. No counterexample to a statement was found; the uniqueness in Theorem 10(a) was false as first stated (G1), because the levels of the vertices and the orientation were missing among the properties. It was still false after fix G1, because the levels at which the lines end were prescribed for 0 < t < l_e only and not at the ends of the folded edges; blind reader 3 found this and gave a counterexample and the correct statement (next section).
 
-**Verified are all claims with both checks.** Not verified: Theorem 10, Lemma S1 and Corollary 11 (the supplement) and Proposition 9; they have the hostile audit only. The sheet says this at (L)(d), (e).
+**Verified are all claims with both checks:** everything except Proposition 9, which has the hostile audit and the two paper audits. The supplement (Theorem 10, Lemma S1, Corollary 11) has both checks since 30 December 2026, 03:43 PT; it is (L)(e), (f) of the sheet.
 
 ## Fixes of the audits, and where they were carried out
 
@@ -56,9 +58,9 @@ The files of the constructor are kept as they were audited. "Paper" is `paper/pv
 | audit 1, C10 (credit) | Salimov, Ulyanov, Aleksandrov | paper, Section 1.8; sheet |
 | audit 2, F4, F5, F6 | critical points in a gap; branches of V; one constant for all k | paper, Lemma 7.5(b), Lemma 7.2(a), Lemma 7.5(b) |
 | audit 2, F7 | "found by Theorem 2 applied to subarcs" is no finite test | the sentence is not in the paper |
-| audit 2, G1 | Theorem 10(a): levels and orientation among the properties; new step | `work/paper_with_supplement`, Theorem 1.12(a) and Section 8.2 |
-| audit 2, G2, G3 | H_e on both passages for every t; the line λ | `work/paper_with_supplement`, Section 8.3, Steps 2 and 5 |
-| audit 2, G4 | wording: step functions; "on finitely many disjoint real-analytic arcs" | `work/paper_with_supplement`, after Theorem 1.12 |
+| audit 2, G1; blind reader 3, Remark U and Section 4, Step A | Theorem 10(a): among the properties are the orientation, the levels of the vertices, and the levels at which lines end for all t in [0, l_e], the ends included; new step in the proof: no folded edge has a piece without charge at one of its ends. Without the ends t = 0, l_e one measure has the properties for two different trees | paper, version 2, Theorem 1.12(a) and Section 8.2, "Uniqueness" (text by the integrator); sheet, (L)(e) |
+| audit 2, G2, G3 | H_e on both passages for every t; the line λ | paper, version 2, Section 8.3, Steps 2 and 5 |
+| audit 2, G4 | wording: step functions; "on finitely many disjoint real-analytic arcs" | paper, version 2, after Theorem 1.12 |
 | audit 2, G5 (credit) | Biane; Bishop; Shapiro, Takemura and Tater; Lin and Rohde (preprint, not cited: general laminations) | paper, Section 1.8; sheet |
 
 ## Which proof is printed, and who has read it
@@ -72,10 +74,11 @@ The panel of 30 December 2026 had named two things that were missing: (B) for fi
 *Given now:*
 1. For solutions that **fill** given arcs: the decision is finite (Theorem 1.2), and all solutions are known (Theorems 1.2, 1.3).
 2. For solutions that are only **carried** by given real-analytic arcs: infinitely many exactly if E contains p⁻¹(I); otherwise at most one for every set of charged arcs (Corollary 1.8); a linear test if dim N(E) ≤ 1 (Proposition 1.10).
-3. All positive solutions that fill finite unions of arcs by free data (Theorem 1.5). *Announced, not verified:* the same for all positive solutions on finite unions of disjoint real-analytic arcs, with any support (supplement).
+3. All positive solutions that fill finite unions of arcs by free data (Theorem 1.5).
+4. The same for all positive solutions on finite unions of disjoint real-analytic arcs, with any support: plane trees with functions (Theorem 1.12, version 2 of the paper).
 
 *Not given:*
-1. A decision for given real-analytic arcs without p⁻¹(I) in all cases: open if dim N(E′) ≥ 2 for the set E′ of the charged arcs and the solution has infinitely many gaps.
+1. A decision for given real-analytic arcs without p⁻¹(I) in all cases: open if dim N(E′) ≥ 2 for the set E′ of the charged arcs and the solution does not fill E′.
 2. Any description beyond the criterion (G) and the approximation (B) for positive solutions that are not carried by finitely many analytic arcs, for example those of (E)(b), and for solutions with infinitely many gaps on analytic arcs that meet.
 3. Arcs that are smooth but not analytic, if the solution lives on a part of them.
 4. Atoms.
@@ -86,6 +89,15 @@ Both hostile auditors describe the reach of the results in the same way (Section
 
 Real-algebraic curves (`targets/pv-cauchy-measures-4/supplement_A.md`, Theorem 4 and Corollary 5): the hostile audit of 22 December 2026 had repaired three gaps and asked for a second reader. The second reader of 30 December 2026 checked the proof with the repairs line by line (VALID WITH FIXES, text only) and gave a proof of his own; he also proved that one real-analytic arc carries a positive solution only if it is a segment (`targets/pv-cauchy-measures-4/second_reader_supplement_A.md`). The sheet has these results as (E)(d) and (L)(a).
 
-## Vote on the status
+## Votes on the status
 
-To be decided by a new panel. The two versions of the sheet for this panel are `panels_input/N054_v2/problem_P.tex` and `problem_S.tex`.
+30 December 2026, version 2 of the sheet (with (J), (L)(a) to (d) and (E)(d); the supplement was announced): three of three readers "partial" (`catalog/recheck/panel_N054_v2_A.md`, `_B.md`, `_C.md`). Since then the supplement has passed both checks. No panel has voted since.
+
+## Paper audits and merger (30 December 2026)
+
+Two independent audits of `paper/pv-cauchy-arcs`, version 1, both ACCEPT WITH FIXES (`AUDIT_paper_1.md`, `AUDIT_paper_2.md` in the folder of the paper); merged in version 1.1, final. Both auditors derived again all statements, among them Theorem 1.3, Theorem 1.5(b), the last sentence of (e), and Proposition 1.10, which only their authors and the integrator had read: correct. No theorem changed.
+
+*Known before, found by the paper audits:*
+1. The formula (1) for disjoint arcs: Muskhelishvili for Hölder continuous densities, Pritsker (2008), Lemma 3.1, for densities that are only integrable. New is the case of arcs that meet.
+2. Existence and uniqueness in (3) can also be derived from Solynin (arXiv:2011.03855, Theorem 7) and Emel'yanov (2010) on quadratic differentials with given graph, lengths, heights and twists, and from Shapiro, Takemura and Tater (2012) and Baryshnikov and Shapiro (2021) on positive measures. New, as far as we know, is the parametrization by plane trees with free lengths.
+3. By (1) and results of Martínez-Finkelshtein and Rakhmanov (2011) the measures in (3) are exactly the positive measures that are critical with respect to some finite set; for three given points these authors describe all of them, for more points a description is stated and proved in part.

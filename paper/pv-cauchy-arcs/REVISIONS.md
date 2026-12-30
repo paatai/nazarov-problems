@@ -2,6 +2,22 @@ Curated by Paata Ivanisvili
 
 # REVISIONS: paper/pv-cauchy-arcs (problem N054)
 
+## Version 2, 30 December 2026 (addition: all positive solutions on finitely many analytic arcs)
+
+From version 1.1 (`main.tex` md5 51cbe83e0d53ab13c0e8d1c40ba50df6, 22 pages) to version 2 (md5 d8f6b8c25ccf9396526559e64fafe4b4, 28 pages).
+
+Added: Section 1.7 (Definition 1.11, Theorem 1.12, Corollary 1.13), Section 8 (proof of Theorem 1.12), Section 9 (proof of Corollary 1.13), the references [LV] and [Ran]. Nothing is removed. Statements 1.1 to 1.10, Sections 2 to 7 and their equations keep their numbers; old 1.7, 1.8 are 1.8, 1.9.
+
+Sentences of version 1.1 that changed:
+- Abstract: one sentence is added before the last one ("All positive measures with vanishing Cauchy transform that live on such arcs are again parametrized by plane trees, ...").
+- Section 1.1, last sentence: "for the positive solutions that fill finite unions of arcs" is now "for the positive solutions on finite unions of arcs".
+- After Theorem 1.1: "Section 7" is now "Sections 7 to 9".
+- Section 1.8 (old 1.7): Theorem 1.12 is named; not described are now "the solutions with infinitely many gaps on analytic arcs that meet".
+- Section 1.9 (old 1.8), "Combs": the condition has the name (H2), and Theorem 1.12 is in the list at the end.
+- Section 1.10 (plan of the paper): Sections 8 and 9.
+
+No other line of version 1.1 changed.
+
 ## Version 1.1, 30 December 2026 (merger of the two paper audits)
 
 From version 1 (`main.tex` md5 686b5fb0dac4b7ab88ca74353dcc474b, 20 pages, the text that both auditors read) to version 1.1 (md5 51cbe83e0d53ab13c0e8d1c40ba50df6, 22 pages).
