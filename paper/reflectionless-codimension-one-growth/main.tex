@@ -1,0 +1,867 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reflectionless measures of codimension one without a lower mass bound},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{maincorollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\vr}{\varrho}
+\newcommand{\vt}{\vartheta}
+\newcommand{\fg}{\mathfrak{g}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\fP}{\mathfrak{P}}
+\newcommand{\nw}[2]{\|#1\|_{#2}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\def\avint{\mathop{\,\rlap{--}\!\!\int}\nolimits}
+
+\begin{document}
+
+\title[Reflectionless measures of codimension one]{Reflectionless measures of codimension one\\ without a lower mass bound}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20, 28A75; Secondary 31B05, 35B53}
+\keywords{Reflectionless measure, Riesz transform, stress tensor, Liouville theorem, improvement of flatness}
+
+\begin{abstract}
+Let $1\le n<d$ be integers. A measure $\mu$ on $\R^d$ with $\mu(B(x,r))\le Cr^n$ for all balls is reflectionless for the $n$-Riesz transform if, in a weak sense, the $n$-Riesz transform of $\mu$ is constant on the support of $\mu$. In his survey for the International Congress of Mathematicians 2026, Tolsa asked whether every such measure is a multiple of the Hausdorff measure on an $n$-plane. We prove that this is so for $n=d-1$. For Ahlfors--David regular measures it was known; here no lower bound for the masses of balls is assumed. The result follows from a Liouville theorem: a Lipschitz function $u$ on $\R^d$ with $\Delta u\ge0$ whose stress tensor $\nabla u\otimes\nabla u-\frac12|\nabla u|^2I$ is divergence free is affine or has the form $m|x\cdot e-b|+c$. Without a lower mass bound the deviation from a hyperplane could concentrate near the support, at very small scales. We exclude this by measuring the deviation in a weak norm, as the distance of the stress tensor from constant tensors. An exact identity shows that this distance controls the energy of the tangential part of $\nabla u$. For $2\le n\le d-2$ the question of Tolsa is open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question of Tolsa}\label{ss:question}
+Let $1\le n<d$ be integers, and let $K_n(v)=v|v|^{-n-1}$ for $v\in\R^d\setminus\{0\}$. In this paper a \emph{measure} is a nonnegative Borel measure on $\R^d$ that is finite on bounded sets, and $B(x,r)$ is an open ball. A measure $\mu$ has \emph{$n$-polynomial growth} if there is a constant $C$ with
+\begin{equation}\label{eq:growth}
+\mu(B(x,r))\le Cr^n\qquad\text{for all }x\in\R^d\text{ and }r>0 .
+\end{equation}
+Let $\mu$ be such a measure, and let $f$ be a real Lipschitz function with compact support and $\int f\,d\mu=0$. Choose a Lipschitz function $g$ with compact support and $g=1$ in a neighbourhood of $\supp f$, and put
+\begin{equation}\label{eq:pairing}
+\begin{aligned}
+\langle R(f\mu),1\rangle_\mu={}&\frac12\iint K_n(x-y)\bigl[f(y)g(x)-f(x)g(y)\bigr]d\mu(x)\,d\mu(y)\\
+&+\int\bigl(1-g(x)\bigr)\int K_n(x-y)f(y)\,d\mu(y)\,d\mu(x).
+\end{aligned}
+\end{equation}
+Both integrals converge absolutely, and this vector does not depend on $g$ \cite[Section~2.3]{JN19}. Formally it is equal to $-\int f\,(K_n*\mu)\,d\mu$. The measure $\mu$ is \emph{reflectionless} for the $n$-Riesz transform if $\langle R(f\mu),1\rangle_\mu=0$ for all such $f$. So the $n$-Riesz transform $K_n*\mu$ is, formally, constant on $\mu$. The theory of these measures is due to Jaye and Nazarov \cite{JN14,JN18,JN19}.
+
+In his survey for the International Congress of Mathematicians 2026, Tolsa asks the following \cite[Question~4.10]{Tol26}.
+\begin{quote}
+``Let $n$ be an integer such that $2\le n\le d-1$. If $\mu$ is a reflectionless measure with polynomial $n$-growth (or even $n$-Ahlfors regular) for the $n$-Riesz transform, then is $\mu$ $n$-flat?''
+\end{quote}
+Here \emph{$n$-flat} means that $\mu=c\,\cH^n|_L$ for an $n$-plane $L$, where $\cH^n$ is the Hausdorff measure. For $n$-Ahlfors regular measures also the lower bound $\mu(B(x,r))\ge cr^n$ is required, for $x$ in the support and all radii up to the diameter of the support. So the question has two versions: for measures with \eqref{eq:growth}, and for the smaller class of Ahlfors regular measures. In \cite{Tol26} a reflectionless measure is a measure with $n$-polynomial growth such that the $n$-Riesz transform is bounded in $L^2(\mu)$ and the $n$-Riesz transform of $\mu$ ``is zero in a $\mathrm{BMO}(\mu)$ sense'', that is, constant $\mu$-almost everywhere. Such a measure is reflectionless in our sense, because \eqref{eq:pairing} is, up to the sign, the pairing of this element of $\mathrm{BMO}(\mu)$ with $f$. Tolsa writes that the answer is known only for $n=1$, where it is positive, and that it is not known ``even in the $n$-Ahlfors regular case with $n=d-1$''.
+
+\subsection{Results}\label{ss:results}
+\begin{theorem}\label{thm:main}
+Let $d\ge2$, and let $\mu\ne0$ be a measure on $\R^d$ with $(d-1)$-polynomial growth that is reflectionless for the $(d-1)$-Riesz transform. Then $\mu=c\,\cH^{d-1}|_L$ for a hyperplane $L$ and a constant $c>0$.
+\end{theorem}
+
+So the answer to the question of Tolsa is yes for $n=d-1$, in both versions. No lower bound for $\mu(B(x,r))$ is assumed, and it is not needed that the Riesz transform is bounded in $L^2(\mu)$. Conversely, by symmetry, the measures $c\,\cH^{d-1}|_L$ are reflectionless. For Ahlfors regular measures the theorem is known \cite[Theorem~1]{Flat}, and for $d=2$ it is elementary (Section~\ref{ss:toU}). New is the case $d\ge3$ without a lower mass bound. For $2\le n\le d-2$ the question is open, in both versions.
+
+\begin{maincorollary}\label{cor:plane}
+Let $1\le n<d$, and let $\mu\ne0$ be a measure on $\R^d$ with \eqref{eq:growth} that is reflectionless for the $n$-Riesz transform. If $\supp\mu$ is contained in an affine plane of dimension $n+1$, then $\mu=c\,\cH^n|_L$ for an $n$-plane $L$ and a constant $c>0$.
+\end{maincorollary}
+
+Theorem~\ref{thm:main} follows from a Liouville theorem for functions. For vectors $a,a'$ let $a\otimes a'$ be the matrix $(a_ia'_j)$. For a locally Lipschitz function $u$ let
+\begin{equation}\label{eq:T}
+T[u]=\nabla u\otimes\nabla u-\tfrac12|\nabla u|^2I .
+\end{equation}
+
+\begin{theorem}\label{thm:liouville}
+Let $d\ge2$, and let $u$ be a Lipschitz function on $\R^d$ such that
+\begin{equation}\label{eq:stat}
+\Delta u\ge0\qquad\text{and}\qquad\dv T[u]=0
+\end{equation}
+in $\R^d$ in the sense of distributions. Then $u$ is affine, or there are $m>0$, $b,c\in\R$ and a unit vector $e$ such that $u(x)=m|x\cdot e-b|+c$ for all $x\in\R^d$.
+\end{theorem}
+
+The connection is this. If $\mu$ is as in Theorem~\ref{thm:main}, then $K_{d-1}*\mu$, renormalized in a suitable way, is a bounded function; it is the gradient of a function $u$ with \eqref{eq:stat}, and $\Delta u$ is a multiple of $\mu$. The second condition in \eqref{eq:stat} says that $u$ is critical for the Dirichlet integral with respect to deformations of the space with compact support. It holds for every harmonic function $V$, and also for $|V|$, because $\nabla|V|\otimes\nabla|V|=\nabla V\otimes\nabla V$ almost everywhere. Moreover $\Delta|V|\ge0$. So $\nabla u$ must satisfy some condition at infinity. The bound $|\nabla u|\le C$ cannot be replaced by $|\nabla u(x)|\le C(1+|x|)^{1/2}$; see Remark~\ref{rem:halfplane}.
+
+\subsection{What was known}\label{ss:known}
+\emph{The question.} For $n=1$ see \cite[Proposition~8.5 of the arXiv version]{JN14}; the proof there is written for Ahlfors regular measures in the plane. For $n=d-1$ and Ahlfors regular measures the answer is yes by \cite[Theorem~1]{Flat}. This also answers \cite[Question~1.2(b)]{JN19} of Jaye and Nazarov for the dimension $d-1$. The lower mass bound is used in almost every step of the proof in \cite{Flat}, and the case without it was left open there. Three partial results were known in this case. Tolsa \cite[Corollary~1.4]{Tol25} considers $n=d-1$. He proves: if the Hausdorff dimension of a reflectionless measure is at most $d-1+\eps_d$, with a certain $\eps_d>0$, then the points with positive upper density form a rectifiable set that is dense in the support. He remarks that it was not known whether the points of the support with density zero can have positive measure. By Theorem~\ref{thm:main} there are no such points. Chen, Liu and Liu \cite[Theorems~1.2 and~1.3]{CLL26} (unrefereed preprint) consider all $n$ and assume that $\mu(B(x_0,r))\ge cr^n$ for one point $x_0$ and all large $r$. They prove that $\mu$ is flat if it coincides with a flat measure outside a ball, or if it is carried by a Lipschitz graph and certain integrability conditions at infinity hold. Finally, for $n=d-1$ the measure is flat if the length of its renormalized Riesz transform attains its supremum off the support \cite[Theorem~3]{Below}; this is a step of our proof (Proposition~\ref{prop:max}).
+
+\emph{Tools of Jaye and Nazarov.} They proved the following facts for reflectionless measures of all dimensions $s\in(0,d)$. The renormalized transform is bounded \cite[Corollary~7.2]{JN18} and vanishes almost everywhere on the support \cite[Corollary~6.6]{JN18}. Near a point where it is not small, the measure has a lower mass bound at a comparable scale \cite[Corollary~6.5]{JN18}. Weak limits of reflectionless measures are reflectionless \cite[Corollary~8.5]{JN18}. (The numbers are those of the arXiv version.) We quote only the first fact. For the others we give short proofs in the case $n=d-1$, in terms of $u$ (Section~\ref{s:U}).
+
+\emph{Stationary functions.} Rodiac \cite{Rod16} studied functions with $\dv T[u]=0$ whose Laplacian is a measure, in the plane. Near points of the support of $\Delta u$ where $\nabla u$ does not vanish he found the form $u=c\pm|V|$ with $V$ harmonic \cite[Theorem~1.1]{Rod16}. If $u$ is constant on the support of $\Delta u$, then Theorem~\ref{thm:liouville} is known in substance, by the work of Tavares and Terracini \cite{TT12} on segregated configurations; see \cite[Theorem~3]{Flat}, and for two-valued harmonic functions \cite{CW25,SW16}. In our problem it is not known in advance that $u$ is constant on the support.
+
+\emph{Riesz transforms and rectifiability.} David and Semmes asked whether an $n$-Ahlfors regular measure is uniformly rectifiable if its $n$-Riesz transform is bounded in $L^2(\mu)$. For $n=d-1$ this was proved by Nazarov, Tolsa and Volberg \cite{NToV14}. They deduced that a set $E$ with $\cH^{d-1}(E)<\infty$ is rectifiable if the $(d-1)$-Riesz transform is bounded in $L^2(\cH^{d-1}|_E)$ \cite{NToV14b}. Prat, Puliatti and Tolsa \cite{PPT21} extended \cite{NToV14} to gradients of single layer potentials for elliptic operators with H\"older continuous coefficients. For measures that have only $(d-1)$-polynomial growth, D{\fontencoding{T1}\selectfont\k{a}}browski and Tolsa \cite{DT26} characterized the boundedness in $L^2(\mu)$ by a square function that measures the distance of $\mu$ from hyperplanes at all places and scales. It follows from these theorems that such a measure is close to hyperplanes at most places and scales where its density is not small. But they do not give flatness, and we do not use them. In the other direction, Jaye and Nazarov showed that the classification of the Ahlfors regular reflectionless measures implies the theorem of \cite{NToV14}; see \cite[Proposition~3.1]{JN19}. For this the result of \cite{Flat} is sufficient.
+
+\emph{Symmetric measures.} A measure $\nu$ is symmetric in the sense of Mattila if $\int_{B(x,r)}(x-y)\,d\nu(y)=0$ for all $x\in\supp\nu$ and $r>0$. Such measures appear as tangent measures at points where principal values exist. Mattila \cite{Mat95a} in the plane, and Mattila and Preiss \cite{MP95} in $\R^d$, used them to prove that a measure with positive lower density is rectifiable if the principal values of its Riesz transform exist almost everywhere. For a symmetric measure with \eqref{eq:growth} all truncated Riesz transforms vanish on the support, so it is reflectionless. For a reflectionless measure only the full transform is constant on the support, in a weak sense. Huovinen \cite{Huo97} studied the symmetric measures for the kernels $z^{2m-1}|z|^{-2m}$ in the plane. For $m=2$ the length measure on three lines through one point, with angles $\frac\pi3$, is symmetric. So for this kernel the analogue of Theorem~\ref{thm:main} is false.
+
+\subsection{Idea of the proof}\label{ss:idea}
+Let $k=d-1\ge2$. Let $u$ be as in Theorem~\ref{thm:liouville}, not harmonic, and normalized so that $|F|$ has the essential supremum $1$, where $F=\nabla u$. Let $G$ be the support of $\Delta u$.
+
+The general scheme is that of \cite{Flat}. If $|F|=1$ at one point off $G$, then $u=|x\cdot e-b|+c$ (Proposition~\ref{prop:max}). By compactness there are points $z_j\in G$ and radii $r_j$ such that $u$ is close to $|(x-z_j)\cdot e|+c$ in $B(z_j,r_j)$. We go to larger radii. If $u$ stays close to functions of this form at all larger scales, then $u$ is equal to such a function. Otherwise consider the last good radius. Near $z_j$, at this scale, $u$ is still regular: $u=c+|V|$ with a harmonic function $V$. In the limit $|\nabla V|^2$ is a subharmonic function that is at most $1$ and equal to $1$ at one point. So it is constant, and by Proposition~\ref{prop:max} the limit is flat also at the larger scales. This is a contradiction.
+
+For this we need an $\eps$-regularity theorem (Proposition~\ref{prop:reg}): if $u$ is close to $|x\cdot e|$ in $B(0,1)$ and $0\in G$, then $u$ is even closer, after rescaling, to functions $b|x\cdot e'|+c$ in small balls with centres in $G$ near $0$. Usually this is proved by linearization. One takes a sequence of functions that converges to $b|x\cdot e|$, divides the deviation by its size, and passes to a limit, which solves a linear equation. The danger is that a part of the deviation concentrates on the hyperplane. A lower mass bound excludes this. Without it the support may be very irregular at small scales, in places where the density is small.
+
+We measure the deviation in a ball $B(z,t)$ by the distance $\kappa(z,t)$ of $T[u]$ from the constant tensors $T_{b,e}=b^2(e\otimes e-\frac12I)$, in the norm that is dual to $C^1$. Here $T_{b,e}$ is the tensor of $b|x\cdot e|$. Let $F_\perp$ be the part of $F$ that is orthogonal to $e$, and write $x-z=y+he$ with $y\perp e$. The key is the exact identity
+\begin{equation}\label{eq:keyintro}
+(k-1)\int\chi\,|F_\perp|^2\,dx=\int\bigl((T[u]-T_{b,e})\nabla\chi\bigr)\cdot(y+khe)\,dx\qquad(\chi\in C_c^\infty(\R^d)).
+\end{equation}
+So the energy of $F_\perp$, a quadratic quantity, is bounded by the first power of $\kappa$. This is used in two ways. First, suppose that $\kappa(z,t)$ grows at most like $t^{-1/2}$ if $t$ decreases. Then the energy of $F_\perp$ in the slab $\{|x\cdot e|<\tau\}$ is at most $C\tau^{1/2}$ times the deviation at scale $1$. So nothing concentrates, and the limit is harmonic across the hyperplane (Proposition~\ref{prop:lin}). Second, for $b=1$ the bound $|F|\le1$ gives a sign. The function $g=\frac12(1-|F|^2)+|F_\perp|^2$ is nonnegative and dominates $|F_\perp|^2$, and again nothing concentrates (Proposition~\ref{prop:decay}). In Section~\ref{s:reg} we combine both facts by a careful choice of the worst point and the worst scale.
+
+Theorem~\ref{thm:main} was first proved in another way, with the Weiss energy of $u$ in place of the weak norm. We describe this proof in Section~\ref{ss:other}. It uses another exact identity, which may be of independent interest.
+
+\subsection{Conventions}\label{ss:conv}
+Let $k=d-1$ and $K(v)=K_k(v)=v|v|^{-d}$. Let $\omega_d$ be the surface measure of the unit sphere. Then $K=\nabla\Phi$, where $\Phi(v)=-\frac1{d-2}|v|^{2-d}$ for $d\ge3$ and $\Phi(v)=\log|v|$ for $d=2$, and $\Delta\Phi=\omega_d\delta_0$. For matrices $A,B$ let $A:B=\sum_{i,j}A_{ij}B_{ij}$, and for a vector field $X$ let $(DX)_{ij}=\partial_jX_i$. So $\dv T=0$ in the sense of distributions means that $\int T:DX\,dx=0$ for all smooth vector fields $X$ with compact support; if $T$ is bounded, this extends to Lipschitz fields with compact support. $\avint$ is a mean value. The letters $C$ and $c$ denote positive constants that depend only on $d$, unless other parameters are named; they may change from line to line. From Section~\ref{ss:dust} to Section~\ref{s:end} we assume $d\ge3$.
+
+\section{Stationary potentials}\label{s:U}
+
+\subsection{The class \texorpdfstring{$\cU$}{U}}\label{ss:classU}
+Let $\cU$ be the set of all functions $u$ on $\R^d$ with Lipschitz constant at most $1$ such that $\Delta u=\omega_d\mu$ with a measure $\mu$ and $\dv T[u]=0$, in the sense of distributions. For $u\in\cU$ we always write
+\[
+F=\nabla u,\qquad T=T[u]=F\otimes F-\tfrac12|F|^2I,\qquad\mu=\omega_d^{-1}\Delta u,\qquad G=\supp\mu .
+\]
+For functions $u_j$, $v$ and so on we write $F_j,\mu_j,G_j$ and $F_v,\mu_v,G_v$. So $|F|\le1$ almost everywhere, $\curl F=0$, $\dv F=\omega_d\mu$, and $u$ is harmonic off $G$. If $\mu=0$, then $u$ is affine by Liouville's theorem.
+
+\emph{Growth.} Let $\xi$ be a cut-off function with $\xi=1$ on $B(x,r)$, $\supp\xi\subset B(x,2r)$ and $|\nabla\xi|\le\frac2r$. Then $\omega_d\mu(B(x,r))\le-\int F\cdot\nabla\xi$. Hence
+\begin{equation}\label{eq:Ugrowth}
+\mu(B(x,r))\le Cr^k\qquad(u\in\cU,\ x\in\R^d,\ r>0).
+\end{equation}
+By summation over dyadic shells it follows that
+\begin{equation}\label{eq:shell}
+\int_{|x-y|<r}|x-y|^{1-k}\,d\mu(y)\le Cr,\qquad\int_{|x-y|\ge r}|x-y|^{-k-1}\,d\mu(y)\le\frac Cr .
+\end{equation}
+
+\emph{Scaling.} If $u\in\cU$, $z\in\R^d$ and $t>0$, then $u_{z,t}(x)=t^{-1}(u(z+tx)-u(z))$ belongs to $\cU$. Its gradient is $F(z+tx)$, its tensor is $T(z+tx)$, and its measure is $A\mapsto t^{-k}\mu(z+tA)$. The class $\cU$ is also invariant under rotations and reflections.
+
+\begin{lemma}[limits]\label{lem:limit}
+Let $u_j\in\cU$ with $u_j(0)=0$. There is a subsequence that converges locally uniformly to a function $u\in\cU$, and for this subsequence $\mu_j\to\mu$ weakly, $F_j\to F$ in $L^2_{\mathrm{loc}}(\R^d)$ and $T[u_j]\to T[u]$ in $L^1_{\mathrm{loc}}(\R^d)$. If a ball $B$ does not meet $G_j$ for large $j$, then $F_j\to F$ in $B$ locally uniformly with all derivatives.
+\end{lemma}
+
+\begin{proof}
+A subsequence converges locally uniformly to a function $u$ with Lipschitz constant at most $1$, by the theorem of Arzel\`a and Ascoli. Then $\omega_d\mu_j=\Delta u_j\to\Delta u$ in the sense of distributions. So $\Delta u=\omega_d\mu$ with a measure $\mu$, and $\mu_j\to\mu$ weakly. Moreover $F_j\to F$ weakly in $L^2_{\mathrm{loc}}$. For $0\le\chi\in C_c^\infty(\R^d)$
+\[
+\int\chi|F_j|^2dx=-\int u_j\,F_j\cdot\nabla\chi\,dx-\omega_d\int\chi u_j\,d\mu_j\longrightarrow-\int u\,F\cdot\nabla\chi\,dx-\omega_d\int\chi u\,d\mu=\int\chi|F|^2dx .
+\]
+Hence $F_j\to F$ strongly in $L^2_{\mathrm{loc}}$, and $T[u_j]\to T[u]$ in $L^1_{\mathrm{loc}}$. So $\dv T[u]=0$ and $u\in\cU$. In $B$ the functions $u_j$ are harmonic for large $j$, and this gives the last statement.
+\end{proof}
+
+\subsection{The localized equation}\label{ss:local}
+
+\begin{lemma}\label{lem:local}
+Let $w$ be a Lipschitz function on $\R^d$ such that $\Delta w=\omega_d\mu$ with a measure $\mu$. Let $B$ be a ball and $F^>(x)=\nabla w(x)-\int_BK(x-y)\,d\mu(y)$. Then $F^>$ is, after a change on a set of measure zero, smooth in $B$, and for every Lipschitz vector field $X$ with compact support in $B$
+\begin{equation}\label{eq:local}
+-\frac1{\omega_d}\int T[w]:DX\,dx=\int X\cdot F^>\,d\mu+\frac12\iint_{B\times B}K(x-y)\cdot\bigl(X(x)-X(y)\bigr)d\mu(x)\,d\mu(y).
+\end{equation}
+In particular, the right side is $0$ if $w\in\cU$.
+\end{lemma}
+
+\begin{proof}
+Let $F=\nabla w$ and $\nu=\mu|_B$. As in \eqref{eq:Ugrowth}, $\mu(B(x,r))\le C_wr^k$. We have $\nabla(\Phi*\nu)=K*\nu$ and $\Delta(\Phi*\nu)=\omega_d\nu$. So $F^>$ is in $B$ the gradient of a harmonic function. For a smooth function $\tilde w$ with gradient $\tilde F$ one computes
+\begin{equation}\label{eq:divT}
+\sum_j\partial_j\bigl(\tilde F_i\tilde F_j-\tfrac12|\tilde F|^2\delta_{ij}\bigr)=\tilde F_i\,\Delta\tilde w .
+\end{equation}
+Let $\varpi_\delta$ be a radial mollifier with support in $B(0,\delta)$, and let $F_\delta=F*\varpi_\delta$, $\mu_\delta=\mu*\varpi_\delta$ and $\nu_\delta=\nu*\varpi_\delta$. By \eqref{eq:divT} for $w*\varpi_\delta$,
+\[
+-\int T[w*\varpi_\delta]:DX\,dx=\omega_d\int X\cdot F_\delta\,\mu_\delta\,dx .
+\]
+As $\delta\to0$, the functions $F_\delta$ are uniformly bounded and converge to $F$ almost everywhere. So the left side tends to $-\int T[w]:DX\,dx$. On $\supp X$ we have $\mu_\delta=\nu_\delta$ for small $\delta$, and $F_\delta=F^>+K*\nu_\delta$, because $F^>*\varpi_\delta=F^>$ there by the mean value property. Since $K$ is odd,
+\[
+\int X\cdot F_\delta\,\mu_\delta\,dx=\int X\cdot F^>\nu_\delta\,dx+\frac12\iint K(x-y)\cdot\bigl(X(x)-X(y)\bigr)\nu_\delta(x)\,\nu_\delta(y)\,dx\,dy .
+\]
+The first integral tends to $\int X\cdot F^>d\mu$. The kernel of the second one is continuous off the diagonal and at most $C_X|x-y|^{1-k}$. The measures $\nu_\delta\,dx$ converge weakly to $\nu$, have supports in a fixed ball, and satisfy $\int_{B(x,r)}\nu_\delta\,dy\le C_wr^k$. We split the double integral by a continuous cut-off function of $|x-y|$. As in \eqref{eq:shell}, the part with $|x-y|<\tau$ is at most $C_{X,w}\,\tau\,\nu(\R^d)$, uniformly in $\delta$, and the other part converges. This proves \eqref{eq:local}.
+\end{proof}
+
+\subsection{From reflectionless measures to stationary potentials}\label{ss:toU}
+Let $\mu\ne0$ be a measure on $\R^d$, $d\ge2$, with $k$-polynomial growth. Let $\zeta\in C_c^\infty(B(0,2))$ be radial, $0\le\zeta\le1$, $\zeta=1$ on $B(0,1)$, and $\zeta_N=\zeta(\cdot/N)$. For Lipschitz functions $\ph$ with compact support let
+\[
+I_N(\ph)=\frac12\iint K(x-y)\bigl[\ph(x)\zeta_N(y)-\ph(y)\zeta_N(x)\bigr]d\mu(x)\,d\mu(y).
+\]
+Fix a Lipschitz function $\ph_0\ge0$ with compact support and $\int\ph_0\,d\mu=1$, and let $c_N=I_N(\ph_0)$. The \emph{field} of $\mu$ is
+\begin{equation}\label{eq:field}
+F_\mu(x)=\lim_{N\to\infty}\Bigl[\int\zeta_N(y)K(x-y)\,d\mu(y)-c_N\Bigr].
+\end{equation}
+
+Since $K$ is odd, for $N'>N$ large the difference of the two brackets is $\int(\zeta_{N'}-\zeta_N)(y)\int\ph_0(z)[K(x-y)-K(z-y)]\,d\mu(z)\,d\mu(y)=O(\frac1N)$, locally uniformly in $x$. So the limit exists in $L^1_{\mathrm{loc}}(\R^d)$. The brackets are gradients with the divergence $\omega_d\zeta_N\mu$. Hence $F_\mu=\nabla w$ with a function $w\in W^{1,1}_{\mathrm{loc}}(\R^d)$, and $\Delta w=\omega_d\mu$.
+
+\begin{lemma}\label{lem:refl}
+Let $\mu\ne0$ have $k$-polynomial growth and be reflectionless for the $k$-Riesz transform. Then $F_\mu=\nabla w$ with a Lipschitz function $w$ such that $\Delta w=\omega_d\mu$ and $\dv T[w]=0$.
+\end{lemma}
+
+\begin{proof}
+Up to the sign, $F_\mu$ is the function that is denoted by $T_\mu(1)$ in \cite{JN18}. It is bounded by \cite[Corollary~7.2]{JN18}; a short proof for $d\ge3$ is in \cite[Lemma~2.1]{Below}. So $w$ is Lipschitz.
+
+Let $\ph$ be a Lipschitz function with compact support. If $\int\ph\,d\mu=0$, take $g=\zeta_N$ with large $N$ in \eqref{eq:pairing}. The second integral there tends to $0$ as $N\to\infty$, because $|\int K(x-y)\ph(y)\,d\mu(y)|\le C_\ph|x|^{-k-1}$ for large $|x|$. Hence $I_N(\ph)\to-\langle R(\ph\mu),1\rangle_\mu=0$. If we apply this to $\ph-(\int\ph\,d\mu)\ph_0$, we get
+\begin{equation}\label{eq:IN}
+I_N(\ph)-c_N\int\ph\,d\mu\to0\qquad\text{for every Lipschitz function $\ph$ with compact support.}
+\end{equation}
+Let $\supp\ph\subset B$ for a ball $B$, and let $N$ be so large that $\zeta_N=1$ on $B$. Since $K$ is odd and $\ph=0$ off $B$,
+\[
+I_N(\ph)-c_N\int\ph\,d\mu=\int\ph\,F^>_N\,d\mu+\frac12\iint_{B\times B}K(x-y)\bigl(\ph(x)-\ph(y)\bigr)d\mu(x)\,d\mu(y)
+\]
+with $F^>_N(x)=\int_{\R^d\setminus B}\zeta_N(y)K(x-y)\,d\mu(y)-c_N$. On $\supp\ph$ the functions $F^>_N$ converge uniformly to $F^>(x)=F_\mu(x)-\int_BK(x-y)\,d\mu(y)$. Let $X$ be a Lipschitz vector field with compact support in $B$. We take the $i$-th component of this identity for $\ph=X_i$, let $N\to\infty$, and add over $i$. By \eqref{eq:IN} the right side of \eqref{eq:local} is $0$. So $\int T[w]:DX\,dx=0$ by Lemma~\ref{lem:local}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:plane} from Theorem~\ref{thm:liouville}]
+Let $\mu$ be as in Theorem~\ref{thm:main}, and let $w$ be the function of Lemma~\ref{lem:refl}. It satisfies \eqref{eq:stat}, and it is not affine because $\mu\ne0$. By Theorem~\ref{thm:liouville} $w(x)=m|x\cdot e-b|+c$ with $m>0$. So $\omega_d\mu=\Delta w=2m\,\cH^{d-1}|_L$ with $L=\{x\cdot e=b\}$.
+
+Now let $\mu$ be as in Corollary~\ref{cor:plane}, and let $H$ be an $(n+1)$-plane that contains $\supp\mu$. We may assume that $0\in H$. The conditions \eqref{eq:growth} and \eqref{eq:pairing} involve only points of the support, and every Lipschitz function on $H$ with compact support has such an extension to $\R^d$. So $\mu$ is a reflectionless measure for the $n$-Riesz transform on $H\cong\R^{n+1}$, and we can apply Theorem~\ref{thm:main} with $n+1$ in place of $d$.
+\end{proof}
+
+It remains to prove Theorem~\ref{thm:liouville}. We often use the following simple fact.
+
+\begin{lemma}\label{lem:onedim}
+Let $U\subset\R^d$ be open and convex, and let $u$ be a Lipschitz function on $U$ with $\Delta u\ge0$ and $\nabla u=\pm me$ almost everywhere, where $m>0$ and $|e|=1$ are constant and the sign may depend on the point. Then $u$ is affine in $U$, or $u(x)=m|x\cdot e-b|+c$ in $U$, where $\{x\cdot e=b\}$ meets $U$.
+\end{lemma}
+
+\begin{proof}
+The derivatives of $u$ in the directions orthogonal to $e$ vanish, and the sets $\{x\in U:x\cdot e=h\}$ are convex. So $u$ is a function of $h=x\cdot e$, and it is convex, because $\Delta u\ge0$. Its derivative is $\pm m$, so it changes at most once, from $-m$ to $m$.
+\end{proof}
+
+\emph{The case $d=2$.} Let $d=2$ and let $u$ be as in Theorem~\ref{thm:liouville}, $F=\nabla u=(F_1,F_2)$. With $p=F_1^2-F_2^2$ and $q=2F_1F_2$ the second condition in \eqref{eq:stat} says that $\partial_1p+\partial_2q=0$ and $\partial_1q-\partial_2p=0$. These are the Cauchy--Riemann equations for $p-iq=(F_1-iF_2)^2$. So this is a bounded entire function, that is, a constant. Hence $F=\pm P$ almost everywhere with a constant vector $P$, and Theorem~\ref{thm:liouville} follows from Lemma~\ref{lem:onedim} (if $P=0$, then $u$ is constant). For the Cauchy transform of a reflectionless measure this is a form of the resolvent identity in \cite[Lemma~9.2 of the arXiv version]{JN14}; see also \cite[Theorem~2.2]{MPV08}.
+
+\emph{From now on let $d\ge3$.} Let $u$ be as in Theorem~\ref{thm:liouville}. If $\Delta u=0$, then $\nabla u$ is a bounded harmonic function, so $u$ is affine. Otherwise we divide $u$ by $\esssup|\nabla u|>0$. So it suffices to prove the following statement:
+\begin{equation}\label{eq:goal}
+\text{if $u\in\cU$, $\mu\ne0$ and $\esssup|F|=1$, then $u(x)=|x\cdot e-b|+c$ with $|e|=1$ and $b,c\in\R$.}
+\end{equation}
+
+\subsection{Near the support the field is small or the measure is not small}\label{ss:dust}
+The facts in this subsection are due to Jaye and Nazarov \cite[Section~6]{JN18}, for reflectionless measures of all dimensions. We give short proofs for the class $\cU$; they follow \cite[Section~3]{Below}.
+
+For $u\in\cU$, $z\in\R^d$ and $r>0$ let
+\begin{equation}\label{eq:outer}
+F^>_{z,r}(x)=F(x)-\int_{B(z,3r)}K(x-y)\,d\mu(y)\qquad(x\in B(z,3r)).
+\end{equation}
+By Lemma~\ref{lem:local} this is a smooth function in $B(z,3r)$. It is the field of the masses outside $B(z,3r)$ up to a constant:
+
+\begin{lemma}\label{lem:rep}
+If $u\in\cU$, then for almost all $x,x'\in\R^d$
+\begin{equation}\label{eq:rep}
+F(x)-F(x')=\int\bigl[K(x-y)-K(x'-y)\bigr]d\mu(y),
+\end{equation}
+where the integral converges absolutely. In particular
+\begin{equation}\label{eq:gradouter}
+|\nabla F^>_{z,r}(x)|\le C\int_{|y-z|\ge3r}|y-z|^{-k-1}\,d\mu(y)\qquad(x\in B(z,2r)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $V(x)=\int\bigl[K(x-y)-\mathbf 1_{\{|y|>1\}}K(-y)\bigr]d\mu(y)$. By \eqref{eq:shell} this integral converges absolutely for almost every $x$, and $V\in L^1_{\mathrm{loc}}$. We have $\dv V=\omega_d\mu$ and $\curl V=0$. So $F-V$ is a harmonic vector field. Let $R\ge2$ and $|x|<R$. We split the integral for $V$ at $|y|=4R$. The mean over $B(0,R)$ of the part with $K(x-y)$ and $|y|\le4R$ is at most $CR^{-d}\,R\,\mu(B(0,4R))\le C$. The terms $K(-y)$ with $1<|y|\le4R$ contribute at most $C\log R$, and the part with $|y|>4R$ contributes at most $C\int_{|y|>4R}R|y|^{-k-1}d\mu\le C$. So $\avint_{B(0,R)}|F-V|\,dx\le C\log R$. By Liouville's theorem $F-V$ is constant. This gives \eqref{eq:rep}, and \eqref{eq:gradouter} follows by differentiation.
+\end{proof}
+
+\begin{lemma}\label{lem:dust}
+There are numbers $\Lambda\ge8$ and $\delta_0\in(0,\frac14)$, depending only on $d$, such that for every $u\in\cU$, every $z\in G$ and every $r>0$: if $\mu(B(z,\Lambda r))\le\delta_0r^k$, then $|F^>_{z,r}|<\frac14$ on $B(z,r)$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $\mu(B(z,\Lambda r))\le\delta_0r^k$ and that $v:=F^>_{z,r}(x_1)$ satisfies $|v|\ge\frac14$ for some $x_1\in B(z,r)$. Let $z'\in G\cap B(z,\frac r2)$. For $i\ge0$ let $t_i=6^{-i-1}r$, $B_i=B(z',3t_i)$ and $M_i=\mu(B_i)$. Then $B_0=B(z',\frac r2)\subset B(z,r)$ and $B_{i+1}=B(z',\frac12t_i)$. We show by induction that
+\begin{equation}\label{eq:decay}
+M_{i+1}\le6^{-2d}M_i\qquad(i\ge0).
+\end{equation}
+Let this be true for all smaller indices. Since $k-2d=-d-1$, we have $t_j^{-k}M_j\le C6^{(k-2d)j}r^{-k}M_0\le C6^{-dj}\delta_0$ for $j\le i$. Let $x\in B(z',t_i)$. By \eqref{eq:gradouter}, \eqref{eq:shell} and the smallness of $\mu(B(z,\Lambda r))$,
+\[
+|F^>_{z',t_i}(x)-v|\le|F^>_{z,r}(x)-F^>_{z,r}(x_1)|+\int_{B(z,3r)\setminus B_i}\frac{d\mu(y)}{|x-y|^k}\le C\Bigl(\delta_0+\frac1\Lambda\Bigr)+C\sum_{j\le i}t_j^{-k}M_j\le C\Bigl(\delta_0+\frac1\Lambda\Bigr).
+\]
+This is at most $\frac1{16}$ if we choose first $\Lambda$ large and then $\delta_0$ small. Let $0\le\ph\le1$ be a cut-off function with $\ph=1$ on $B_{i+1}$, $\supp\ph\subset B(z',t_i)$ and $|\nabla\ph|\le\frac4{t_i}$. We use \eqref{eq:local} for the ball $B_i$ and $X=\ph v/|v|$. The left side is $0$. On $\supp\ph$ we have $F^>_{z',t_i}\cdot v/|v|\ge\frac14-\frac1{16}\ge\frac18$. Hence
+\[
+\frac18M_{i+1}\le\int X\cdot F^>_{z',t_i}\,d\mu\le\frac2{t_i}\iint_{B_i\times B_i}|x-y|^{1-k}\,d\mu(x)\,d\mu(y)\le\frac C{t_i}M_i^{1+\frac1k}=C\bigl(t_i^{-k}M_i\bigr)^{\frac1k}M_i\le C\delta_0^{\frac1k}M_i .
+\]
+Here we used that $\int_A|x-y|^{1-k}d\mu(y)\le C\mu(A)^{1/k}$ for every bounded Borel set $A$; to see this, split the integral at $|x-y|=\mu(A)^{1/k}$ and use \eqref{eq:shell}. For small $\delta_0$ the last term is at most $\frac186^{-2d}M_i$. This proves \eqref{eq:decay}.
+
+So $\mu(B(z',3t_i))\le6^{-2di}\mu(B(z,r))$ for all $z'\in G\cap B(z,\frac r2)$ and all $i$. The set $G\cap B(z,\frac r4)$ is covered by at most $C6^{di}$ of these balls. Hence $\mu(B(z,\frac r4))\le C6^{-di}\mu(B(z,r))$ for all $i$, and $\mu(B(z,\frac r4))=0$. This contradicts $z\in G$.
+\end{proof}
+
+\begin{corollary}\label{cor:dust}
+Let $u\in\cU$.
+\begin{enumerate}
+\item[(i)] If $G\ne\emptyset$, $x\notin G$, $|F(x)|\ge\frac12$ and $\vr=\dist(x,G)$, then $\mu(B(x,3\Lambda\vr))\ge\delta_0\vr^k$.
+\item[(ii)] $|F|\le\frac12$ almost everywhere on $G$. So, if $\esssup|F|=1$, then $\sup_{\R^d\setminus G}|F|=1$.
+\item[(iii)] Let $u_j\to u$ as in Lemma~\textup{\ref{lem:limit}}, $z_j\in G_j$ and $z_j\to z_0$. If $z_0\notin G$, then $|F(z_0)|<\frac12$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+We first note that for all $u\in\cU$, $z\in\R^d$ and $r>0$
+\begin{equation}\label{eq:mean}
+\avint_{B(z,r)}|F-F^>_{z,r}|\,dx\le Cr^{-d}\int_{B(z,3r)}\int_{B(z,r)}\frac{dx}{|x-y|^k}\,d\mu(y)\le Cr^{-k}\mu(B(z,3r)).
+\end{equation}
+
+(i) Suppose that $\mu(B(x,3\Lambda\vr))<\delta_0\vr^k$. Let $z\in G$ with $|z-x|=\vr$, and let $r=2\vr$. Then $B(z,\Lambda r)\subset B(x,3\Lambda\vr)$, so $|F^>_{z,r}(x)|<\frac14$ by Lemma~\ref{lem:dust}. But no point of $G$ has a distance less than $\vr$ from $x$. So $|F(x)-F^>_{z,r}(x)|\le\vr^{-k}\mu(B(z,3r))\le\delta_0<\frac14$, and $|F(x)|<\frac12$.
+
+(ii) Let $x\in G$ be a Lebesgue point of $F$. We test $\Delta u=\omega_d\mu$ with cut-off functions as in \eqref{eq:Ugrowth} and subtract the constant $F(x)$ from $F$. This gives $\mu(B(x,r))\le Cr^{-1}\int_{B(x,2r)}|F-F(x)|\,dx'=o(r^k)$ as $r\to0$. So $|F^>_{x,r}|<\frac14$ on $B(x,r)$ for small $r$ by Lemma~\ref{lem:dust}, and the mean in \eqref{eq:mean} for $z=x$ tends to $0$. Hence $|F(x)|\le\frac14$. The second statement follows, because $F$ is continuous off $G$.
+
+(iii) Suppose that $z_0\notin G$ and $|F(z_0)|\ge\frac12$. Choose $r>0$ such that $B(z_0,2\Lambda r)$ does not meet $G$ and $|F|\ge\frac38$ on $B(z_0,2r)$. Then $\mu_j(B(z_j,\Lambda r))\to0$. By Lemma~\ref{lem:dust} the outer field of $u_j$ for $z_j$ and $r$ is less than $\frac14$ on $B(z_j,r)$ for large $j$. By \eqref{eq:mean} its mean distance from $F_j$ in this ball tends to $0$. Since $F_j\to F$ in $L^1_{\mathrm{loc}}$, the mean of $|F|$ over $B(z_0,r)$ is at most $\frac14$, a contradiction.
+\end{proof}
+
+\subsection{Components}\label{ss:comp}
+Let $e$ be a unit vector and write $x=y+he$ with $y\perp e$, $h=x\cdot e$. For $F=\nabla u$, $u\in\cU$, let $F_e=F\cdot e$ and $F_\perp=F-F_ee$. For $\frac12\le b\le1$ let
+\[
+T_{b,e}=b^2\bigl(e\otimes e-\tfrac12I\bigr).
+\]
+This is the tensor $T[u]$ of $u=b|x\cdot e|$ and of $u=\pm b\,x\cdot e$. Put
+\begin{equation}\label{eq:comp}
+g=\tfrac12\bigl(b^2-F_e^2+|F_\perp|^2\bigr),\qquad m=F_eF_\perp,\qquad P=|F_\perp|^2I-F_\perp\otimes F_\perp\ \text{ on }e^\perp .
+\end{equation}
+Since $\frac12(b^2-|F|^2)=g-|F_\perp|^2$, one finds
+\begin{equation}\label{eq:TT}
+T-T_{b,e}=-g\,e\otimes e+e\otimes m+m\otimes e+(gI-P),
+\end{equation}
+where $gI-P$ acts on $e^\perp$. As $T_{b,e}$ is constant, $\dv T=0$ says that in the sense of distributions
+\begin{equation}\label{eq:first}
+\partial_hg=\dv_ym,\qquad\partial_hm=-\dv_y(gI-P).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:second}
+\partial_h^2g+\Delta_yg=D_y^2:P ,
+\end{equation}
+where $D_y^2:P=\sum_{i,j}\partial_{y_i}\partial_{y_j}P_{ij}$. If $b=1$, then $g=\frac12(1-|F|^2)+|F_\perp|^2$. In this case
+\begin{equation}\label{eq:gpos}
+0\le|F_\perp|^2\le g,\qquad0\le P\le gI,\qquad1-F_e^2\le2g ,
+\end{equation}
+because $|F|\le1$ and $1-F_e^2=2g-|F_\perp|^2$.
+
+\section{If the supremum is attained}\label{s:max}
+
+\begin{proposition}\label{prop:max}
+Let $u\in\cU$ and $\mu\ne0$, and suppose that $|F(p)|=1$ for a point $p\notin G$. Then $u(x)=|x\cdot e-b|+c$ with $|e|=1$ and $b,c\in\R$.
+\end{proposition}
+
+This is \cite[Theorem~3]{Below}. We give the proof in terms of $u$; Step~2 is shorter than there.
+
+\begin{proof}
+Let $e=F(p)$, and let $O$ be the component of $\R^d\setminus G$ that contains $p$. The function $F\cdot e$ is harmonic in $O$ and at most $1$, with equality at $p$. So $F=e$ on $O$.
+
+\emph{Step 1: $O+te\subset O$ for $t\ge0$.} The function $v=u-x\cdot e$ is subharmonic, and $\partial_ev=F\cdot e-1\le0$ almost everywhere. Let $B\subset O$ be a ball; $v$ is equal to a constant $c_B$ on $B$. On the connected open set $B^+=\bigcup_{t\ge0}(B+te)$ we have $v\le c_B$. By the strong maximum principle $v=c_B$ on $B^+$. So $\mu(B^+)=0$ and $B^+\subset O$.
+
+\emph{Step 2: the nearest points of $G$ lie in the direction $-e$.} Let $x_0\in O$, $\vr=\dist(x_0,G)<\infty$, $z\in G$ with $|z-x_0|=\vr$, and $\omega=(z-x_0)/\vr$. We show that $\omega=-e$. For $0<t<\vr$ the point $z-t\omega$ lies in $B(x_0,\vr)\subset O$ and has the distance $t$ from $G$. By Corollary~\ref{cor:dust}(i)
+\begin{equation}\label{eq:touch}
+\mu(B(z,4\Lambda t))\ge\delta_0t^k\qquad(0<t<\vr).
+\end{equation}
+
+We claim that $\mu$ is concentrated near the plane $z+\omega^\perp$ at small scales. The mean of $K$ over the sphere with centre $v$ and radius $t$ is $K(v)$ if $|v|>t$, and $0$ if $|v|<t$. So by \eqref{eq:rep}, for almost all $0<t<t'$, the vector $\int_{t<|y-z|<t'}K(z-y)\,d\mu(y)$ is the difference of the means of $F$ over $\partial B(z,t)$ and $\partial B(z,t')$. Its modulus is at most $2$. If $y\in G$, then $|y-x_0|\ge\vr$, that is, $\omega\cdot(y-z)\ge-\frac1{2\vr}|y-z|^2$. So the negative part of $\omega\cdot(y-z)\,|y-z|^{-k-1}$ is integrable over $B(z,\vr)$ with respect to $\mu$ by \eqref{eq:shell}, and therefore also the positive part:
+\begin{equation}\label{eq:plane}
+\int_{B(z,\vr)}|\omega\cdot(y-z)|\,|y-z|^{-k-1}\,d\mu(y)<\infty .
+\end{equation}
+
+Let $t_i\to0$ be a sequence such that $u_{z,t_i}\to u'\in\cU$ as in Lemma~\ref{lem:limit}; we write $F',\mu'$ for the gradient and the measure of $u'$. The integral in \eqref{eq:plane} over $B(z,Rt_i)$ tends to $0$ for every $R$. It is equal to $\int_{B(0,R)}|\omega\cdot y|\,|y|^{-k-1}d\mu_i(y)$, where $\mu_i$ is the measure of $u_{z,t_i}$. So $\mu'$ is supported in the hyperplane $\omega^\perp$. By \eqref{eq:touch} $\mu'\ne0$. The rescaled balls $B(x_0,\vr)$ fill the half-space $\{x\cdot\omega<0\}$, so $F'=e$ there. As $u'(0)=0$, we have $u'(x)=e\cdot x$ for $x\cdot\omega\le0$. On $\{x\cdot\omega>0\}$ the function $u'(x)-e\cdot x$ is harmonic and Lipschitz with boundary values $0$. By reflection and Liouville's theorem it is equal to $a\,x\cdot\omega$ with a constant $a$. So $\omega_d\mu'=a\,\cH^k|_{\omega^\perp}$, and $a>0$.
+
+Now $T[u']$ is constant on both sides of $\omega^\perp$, with the values $T^-$ and $T^+$ that belong to the gradients $e$ and $e+a\omega$. Since $\dv T[u']=0$, we have $T^-\omega=T^+\omega$. The gradient $f$ gives $T\omega=(f\cdot\omega)f-\frac12|f|^2\omega$. Let $e'$ be the part of $e$ that is orthogonal to $\omega$. The components orthogonal to $\omega$ give $(e\cdot\omega)e'=(e\cdot\omega+a)e'$, so $e'=0$. The components in the direction $\omega$ give $(e\cdot\omega)^2=(e\cdot\omega+a)^2$, so $a=-2\,e\cdot\omega$. Since $a>0$, we get $\omega=-e$.
+
+\emph{Step 3: $O$ is a half-space.} For $x\in O$ let $\vr(x)=\dist(x,G)$. By Step~2, $x-\vr(x)e\in G$. Let $x,x+v\in O$ with $v\perp e$. The point $x+v-\vr(x+v)e\in G$ is not in $B(x,\vr(x))$, so $\vr(x)^2\le|v|^2+\vr(x+v)^2$. By symmetry $|\vr(x+v)^2-\vr(x)^2|\le|v|^2$. We divide a segment into $N$ equal parts and let $N\to\infty$. So $\vr$ is constant on every segment in $O$ that is orthogonal to $e$. As $\vr(x)>0$, such a segment never leaves $O$. Therefore $x+e^\perp\subset O$ and $x-\vr(x)e+e^\perp\subset G$. With Step~1 it follows that $O=\{h>h_0\}$, where $h=x\cdot e$, and that $\{h=h_0\}\subset G$.
+
+\emph{Step 4: the other side of the plane.} We use Section~\ref{ss:comp} with $b=1$. For $h>h_0$ we have $F=e$, so $g=0$. Let $\ph(y)=\exp(-(1+|y|^2)^{1/2})$ for $y\in e^\perp$; then $|D^2\ph|\le C\ph$. Let $g_\ph(h)=\int g(y+he)\ph(y)\,dy$. This is a bounded function on $\R$, because $0\le g\le1$. We test \eqref{eq:second} with $\xi(h)\ph(y)$, $\xi\in C_c^\infty(\R)$; since $\ph$ and its derivatives decay exponentially, this is allowed. We get
+\[
+\int g_\ph\,\xi''\,dh=\int Q\,\xi\,dh,\qquad Q(h)=\int\bigl(P:D^2\ph-g\,\Delta_y\ph\bigr)(y+he)\,dy,\qquad|Q|\le Cg_\ph ,
+\]
+where the last estimate follows from \eqref{eq:gpos}. So $g_\ph$ has a bounded second derivative with $|g_\ph''|\le Cg_\ph$, and $g_\ph=0$ for $h>h_0$. By the uniqueness theorem for ordinary differential inequalities $g_\ph=0$ on $\R$. Hence $g=0$ almost everywhere, and $F=\pm e$ almost everywhere by \eqref{eq:gpos}. By Lemma~\ref{lem:onedim} $u$ has the asserted form; it is not affine, because $\mu\ne0$.
+\end{proof}
+
+\section{The excess}\label{s:excess}
+
+\subsection{A weak norm}\label{ss:weak}
+For a bounded measurable matrix field $A$, $z\in\R^d$ and $t>0$ let
+\[
+\nw A{z,t}=\sup_\Psi\,t^{-d}\int_{B(z,t)}A:\Psi\,dx ,
+\]
+where the supremum is over all $\Psi\in C_c^1(B(z,t);\R^{d\times d})$ with $|\Psi|\le1$ and $|D\Psi|\le\frac1t$. If $\Psi$ is admissible for $(z',t')$ and $B(z',t')\subset B(z,t)$, then $\frac{t'}t\Psi$ is admissible for $(z,t)$. Hence
+\begin{equation}\label{eq:mono}
+\nw A{z',t'}\le\Bigl(\frac t{t'}\Bigr)^{d+1}\nw A{z,t}\qquad\text{if }B(z',t')\subset B(z,t).
+\end{equation}
+For constant matrices $A$ we have $c|A|\le\nw A{z,t}\le C|A|$.
+
+\subsection{Definition and first properties}\label{ss:defex}
+For $u\in\cU$, $z\in\R^d$ and $t>0$ let
+\[
+\kappa(z,t)=\min_{\frac12\le b\le1,\,|e|=1}\nw{T-T_{b,e}}{z,t},\qquad\kappa^1(z,t)=\min_{|e|=1}\nw{T-T_{1,e}}{z,t}\ge\kappa(z,t).
+\]
+We call $\kappa(z,t)$ the \emph{excess} of $u$ in $B(z,t)$. A pair $(b,e)$ for which the minimum in $\kappa(z,t)$ is attained is called \emph{optimal} for $(z,t)$. If we want to name the function, we write $\kappa_u$ and $\kappa^1_u$. The following facts are used all the time.
+
+\emph{Scaling.} $\kappa_{u_{z,t}}(z',t')=\kappa_u(z+tz',tt')$, and the same holds for $\kappa^1$.
+
+\emph{Continuity.} Let $u_j\to u$ as in Lemma~\ref{lem:limit}, $z_j\to z$ and $t_j\to t>0$. Then $\kappa_{u_j}(z_j,t_j)\to\kappa_u(z,t)$ and $\kappa^1_{u_j}(z_j,t_j)\to\kappa^1_u(z,t)$, and every limit of optimal pairs is optimal. Indeed $\nw A{z,t}=\nw{A(z+t\,\cdot)}{0,1}$, this norm is at most $\int_{B(0,1)}|A(z+tx)|\,dx$, and $T[u_j](z_j+t_j\,\cdot)\to T[u](z+t\,\cdot)$ in $L^1(B(0,1))$. In particular, for fixed $u$, $\kappa$ and $\kappa^1$ are continuous functions of $(z,t)$. They are bounded by $C$.
+
+\emph{Comparison.} Since $\tr T_{b,e}=(1-\frac d2)b^2$ and $d\ge3$, we have
+\begin{equation}\label{eq:pairs}
+c\bigl(|b-b'|+\min\{|e-e'|,|e+e'|\}\bigr)\le|T_{b,e}-T_{b',e'}|\le C\bigl(|b-b'|+\min\{|e-e'|,|e+e'|\}\bigr)
+\end{equation}
+for $b,b'\in[\frac12,1]$. If $B(z',t')\subset B(z,t)$ and $t\le4t'$, and if $(b,e)$ and $(b',e')$ are optimal for $(z,t)$ and $(z',t')$, then by \eqref{eq:mono}
+\begin{equation}\label{eq:compare}
+|T_{b,e}-T_{b',e'}|\le C\bigl(\kappa(z,t)+\kappa(z',t')\bigr).
+\end{equation}
+If $(b,e)$ is optimal for $(z,t)$ and $(b'',e'')$ is any other pair with $\frac12\le b''\le1$, then
+\begin{equation}\label{eq:any}
+|T_{b,e}-T_{b'',e''}|\le C\,\nw{T-T_{b'',e''}}{z,t} .
+\end{equation}
+
+\subsection{Small excess at a point of the support}\label{ss:small}
+
+\begin{lemma}\label{lem:small}
+For every $\vt\in(0,\frac1{10})$ there is $\kappa_0(\vt)>0$ with the following property. Let $u\in\cU$, $z\in G$, $t>0$ and $\kappa(z,t)\le\kappa_0(\vt)$, and let $(b,e)$ be optimal for $(z,t)$. Then, for all $x$ with $|x-z|\le\frac34t$:
+\begin{enumerate}
+\item[(i)] $\bigl|u(x)-u(z)-b|(x-z)\cdot e|\bigr|\le\vt t$;
+\item[(ii)] if $x\in G$, then $|(x-z)\cdot e|\le\vt t$; if $(x-z)\cdot e=0$, then $\dist(x,G)\le\vt t$;
+\item[(iii)] if $|(x-z)\cdot e|\ge\vt t$, then $x\notin G$ and $|F(x)-b\,\sgn((x-z)\cdot e)\,e|\le\vt$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By scaling we may assume that $z=0$, $t=1$ and $u(0)=0$. Suppose that the lemma is false for some $\vt$. Then there are $u_j\in\cU$ with $0\in G_j$, $u_j(0)=0$ and $\kappa_{u_j}(0,1)\to0$, and optimal pairs $(b_j,e_j)$, such that one of the statements fails for every $j$. After rotations $e_j=e$, and for a subsequence $b_j\to b\in[\frac12,1]$ and $u_j\to u$ as in Lemma~\ref{lem:limit}. Then $T[u]=T_{b,e}$ almost everywhere on $B(0,1)$. The trace gives $|F|=b$, and then $F\otimes F=b^2e\otimes e$, so $F=\pm be$. By Lemma~\ref{lem:onedim} $u$ is affine in $B(0,1)$, or $u=b|x\cdot e-h_0|+c$ there. Since $0\in G_j$ and $|F|=b\ge\frac12$, Corollary~\ref{cor:dust}(iii) with $z_j=0$ shows that $0\in G$. Hence $u=b|x\cdot e|$ in $B(0,1)$, and $G\cap B(0,1)=\{x\cdot e=0\}\cap B(0,1)$.
+
+Now (i) holds for large $j$ by uniform convergence. If the second part of (ii) fails for infinitely many $j$, there is a point $x$ with $x\cdot e=0$, $|x|\le\frac34$ and $\mu(B(x,\frac\vt2))=0$, which is wrong. If there are $x_j\in G_j$ with $|x_j|\le\frac78$ and $|x_j\cdot e|\ge\frac\vt2$ for infinitely many $j$, then for a limit point $x$ of these points Corollary~\ref{cor:dust}(iii) gives $|F(x)|<\frac12$, which is wrong, too. So the first part of (ii) holds for large $j$, and the functions $u_j$ are harmonic in $B(x,\frac\vt4)$ for all $x$ with $|x|\le\frac34$ and $|x\cdot e|\ge\vt$. By Lemma~\ref{lem:limit} $F_j\to F$ uniformly on the set of these $x$. This gives (iii) for large $j$, a contradiction.
+\end{proof}
+
+\subsection{The excess controls the tangential energy}\label{ss:identity}
+
+\begin{lemma}\label{lem:identity}
+Let $u\in\cU$, $z\in\R^d$, $|e|=1$ and $b\in[\frac12,1]$. Write $x-z=y+he$ with $y\perp e$, and $F_\perp=F-(F\cdot e)e$. Then for all $\chi\in C_c^\infty(\R^d)$
+\begin{equation}\label{eq:identity}
+(k-1)\int\chi\,|F_\perp|^2\,dx=\int\bigl((T-T_{b,e})\nabla\chi\bigr)\cdot(y+khe)\,dx .
+\end{equation}
+Consequently, for all $t>0$,
+\begin{equation}\label{eq:tilt}
+\int_{B(z,t/2)}|F_\perp|^2\,dx\le Ct^d\,\nw{T-T_{b,e}}{z,t} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $X=\chi\,(y+khe)$. Then $DX=(y+khe)\otimes\nabla\chi+\chi\,(I-e\otimes e+k\,e\otimes e)$. Hence
+\[
+T:DX=(T\nabla\chi)\cdot(y+khe)+\chi\,\bigl(\tr T+(k-1)\,T_{ee}\bigr),\qquad T_{ee}=Te\cdot e .
+\]
+Since $d=k+1$, we have $\tr T=(1-\frac d2)|F|^2=-\frac{k-1}2|F|^2$ and $T_{ee}=F_e^2-\frac12|F|^2$. So the bracket is equal to $(k-1)(F_e^2-|F|^2)=-(k-1)|F_\perp|^2$. As $\int T:DX\,dx=0$, this gives \eqref{eq:identity} with $T$ in place of $T-T_{b,e}$. The same computation for the constant field $be$, whose tensor is $T_{b,e}$ and which has no part orthogonal to $e$, gives $\int(T_{b,e}\nabla\chi)\cdot(y+khe)\,dx=0$.
+
+For \eqref{eq:tilt} let $\chi(x)=\chi_0((x-z)/t)$ with a fixed function $\chi_0\ge0$, $\chi_0=1$ on $B(0,\frac12)$ and $\supp\chi_0\subset B(0,\frac34)$. The matrix field $(y+khe)\otimes\nabla\chi$ and $t$ times its derivative are at most $C$.
+\end{proof}
+
+The left side of \eqref{eq:identity} is quadratic in the deviation of $F$ from $\pm be$, and the right side contains only the first power of the weak distance. This is the reason why the excess is useful without a lower mass bound. The density $\mu(B(z,t))t^{-k}$ appears nowhere. For $d=2$ the factor $k-1$ is $0$, and \eqref{eq:identity} says nothing about $F_\perp$; but for $d=2$ we do not need it.
+
+\section{Linearization}\label{s:lin}
+
+First we show that off the support the excess controls the deviation of $F$ pointwise.
+
+\begin{lemma}\label{lem:off}
+There is $\eps_1=\eps_1(d)>0$ with the following property. Let $u\in\cU$, let $B(x_0,2s)$ contain no point of $G$, and let $\frac12\le b\le1$ and $|e|=1$. Suppose that $F=\sigma(be+w)$ on $B(x_0,2s)$ with a constant $\sigma\in\{1,-1\}$ and $\sup|w|\le\eps_1$. Then
+\[
+\sup_{B(x_0,s)}|w|\le C\,\nw{T-T_{b,e}}{x_0,2s}.
+\]
+\end{lemma}
+
+\begin{proof}
+By scaling let $x_0=0$ and $s=1$; let $q=\nw{T-T_{b,e}}{0,2}$ and $w_e=w\cdot e$. We have
+\begin{equation}\label{eq:Tw}
+T-T_{b,e}=b\,(e\otimes w+w\otimes e-w_eI)+w\otimes w-\tfrac12|w|^2I .
+\end{equation}
+If we apply this matrix to $e$, we get $bw=(T-T_{b,e})e-w_ew+\frac12|w|^2e$. The function $w=\sigma F-be$ is harmonic. For $1\le\vr\le2$ let $a(\vr)=\sup_{B(0,\vr)}|w|$. Let $1\le\vr<\vr'\le2$ and $|x|<\vr$. We write $w(x)$ as a mean value with a smooth radial weight that is supported in $B(x,\vr'-\vr)$. The definition of the weak norm and $b\ge\frac12$ give
+\[
+a(\vr)\le C(\vr'-\vr)^{-d-1}q+3a(\vr')^2 .
+\]
+We use this for $\vr_l=2-2^{-l}$ and $\vr_{l+1}$, $l=0,1,2,\dots$. Since $a\le\eps_1$, we get $a(\vr_l)\le C2^{l(d+1)}q+3\eps_1a(\vr_{l+1})$. If $3\eps_1\le2^{-d-2}$, then iteration gives $a(1)\le C\sum_l2^{-l(d+2)}2^{l(d+1)}q\le Cq$.
+\end{proof}
+
+The next proposition says that the excess at scale $1$ cannot be small if it grows slowly towards large scales and towards small scales. Here ``slowly'' means at most like $t^\alpha$ and $t^{-\alpha}$ with $\alpha<1$.
+
+\begin{proposition}\label{prop:lin}
+Let $0<\alpha<1$, and let $N_1\ge1$ and a function $A:[1,\infty)\to[1,\infty)$ be given. There is no sequence $u_i\in\cU$ with the following properties: $0\in G_i$; $\kappa_i:=\kappa_{u_i}(0,1)>0$ and $\kappa_i\to0$; there are optimal pairs $(b_i,e_i)$ for $(0,1)$ with $b_i\ge\frac58$; and for all $R\ge1$ and $\delta\in(0,1)$ there is $i(R,\delta)$ such that for $i\ge i(R,\delta)$
+\begin{align}
+\kappa_{u_i}(0,t)&\le N_1t^\alpha\kappa_i&&\text{for }1\le t\le R,\label{eq:H1}\\
+\kappa_{u_i}(z,t)&\le A(R)\,t^{-\alpha}\kappa_i&&\text{for }z\in G_i,\ |z|\le R,\ \delta\le t\le1.\label{eq:H2}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Suppose that there is such a sequence. After rotations $e_i=e$, and for a subsequence $b_i\to b\in[\frac58,1]$. Let $h=x\cdot e$, $T_i=T[u_i]$ and $T_i^0=T_{b_i,e}$. The constants $C_R$ may depend on $R$, $\alpha$, $N_1$, $A$ and $d$, but not on $\delta$, $\tau$ and $i$. ``For large $i$'' may depend on all other parameters.
+
+\emph{Step 1: a fixed comparison tensor.} We show that for large $i$
+\begin{align}
+\nw{T_i-T_i^0}{0,t}&\le C_1t^\alpha\kappa_i&&(1\le t\le R),\label{eq:up}\\
+\nw{T_i-T_i^0}{z,t}&\le C_Rt^{-\alpha}\kappa_i&&(z\in G_i,\ |z|\le R+1,\ \delta\le t\le1),\label{eq:down}
+\end{align}
+where $C_1$ depends only on $\alpha$, $N_1$ and $d$. For \eqref{eq:up} we compare the optimal pairs for $(0,1)$, $(0,2)$, $(0,4),\dots$ up to $(0,t)$ by \eqref{eq:compare} and \eqref{eq:H1}. The differences are at most $CN_12^{j\alpha}\kappa_i$, and their sum is at most $C_1t^\alpha\kappa_i$. For \eqref{eq:down} we start at $(z,1)$. By \eqref{eq:mono} and \eqref{eq:up} for the ball $B(0,R+2)$ we have $\nw{T_i-T_i^0}{z,1}\le C_R\kappa_i$, so by \eqref{eq:any} the optimal tensor for $(z,1)$ differs from $T_i^0$ by at most $C_R\kappa_i$. Then we go down to $(z,t)$ in dyadic steps by \eqref{eq:compare} and \eqref{eq:H2}. The sum of the differences is at most $C_Rt^{-\alpha}\kappa_i$.
+
+\emph{Step 2: position of the support.} Fix $R\ge1$ and $\tau\in(0,1)$. By \eqref{eq:up} and \eqref{eq:any} the excess of $u_i$ at $(0,2R+2)$ tends to $0$, and the optimal pairs tend to $(b,\pm e)$. So we can apply Lemma~\ref{lem:small}. For large $i$ we have: $|h|\le\frac\tau{16}$ for all $x\in G_i$ with $|x|\le R+1$; every point of $\{h=0\}$ with $|x|\le R$ has a distance at most $\frac\tau{16}$ from $G_i$; and with $S=\sgn h$ the functions
+\[
+w_i=SF_i-b_ie
+\]
+tend to $0$ uniformly on $\{|x|\le R+1,\ |h|\ge\frac\tau{16}\}$. The same is true for $\frac\tau2$ in place of $\tau$.
+
+\emph{Step 3: a thin slab.} We choose a maximal set of points in $\{h=0,|x|\le R\}$ with mutual distances at least $\frac\tau8$, and for each of them a point $z_l\in G_i$ at a distance at most $\frac\tau{16}$. There are at most $C_R\tau^{-(d-1)}$ points $z_l$, the balls $B(z_l,\frac\tau2)$ cover the slab $\{|x|\le R,\ |h|\le\frac\tau8\}$, and no point lies in more than $C$ of the balls $B(z_l,\tau)$.
+
+Let $(F_i)_\perp$ be the part of $F_i$ orthogonal to $e$. By \eqref{eq:tilt} and \eqref{eq:down}, $\int_{B(z_l,\tau/2)}|(F_i)_\perp|^2dx\le C_R\tau^d\tau^{-\alpha}\kappa_i$. We add these inequalities and get for large $i$
+\begin{equation}\label{eq:slab}
+\int_{\{|x|<R,\,|h|<\tau/8\}}|(F_i)_\perp|^2\,dx\le C_R\,\tau^{-(d-1)}\,\tau^{d-\alpha}\,\kappa_i=C_R\,\tau^{1-\alpha}\kappa_i .
+\end{equation}
+Let $\theta$ be a smooth function of $h$ with $\theta=1$ for $|h|\le\frac\tau{16}$, $\theta=0$ for $|h|\ge\frac\tau8$, $0\le\theta\le1$ and $|\theta'|\le\frac C\tau$. Let $\Psi\in C_c^1(B(0,R);\R^{d\times d})$ with $|\Psi|\le1$ and $|D\Psi|\le1$. We write $\Psi\theta$ as a sum of fields with supports in the balls $B(z_l,\tau)$, by means of a partition of unity, and use \eqref{eq:down} for each of them. In the same way we get
+\begin{equation}\label{eq:slabT}
+\Bigl|\int(T_i-T_i^0):\Psi\theta\,dx\Bigr|\le C_R\,\tau^{1-\alpha}\kappa_i .
+\end{equation}
+
+\emph{Step 4: off the slab.} By Step~2, Lemma~\ref{lem:off} for balls of radius $\frac\tau{32}$, \eqref{eq:mono} and \eqref{eq:up} we have $|w_i|\le C_{R,\tau}\kappa_i$ on $\{|x|\le R,\ |h|\ge\frac\tau{16}\}$ for large $i$. This is true for all $R$ and $\tau$. The functions $w_i$ are harmonic there. So for a subsequence $w_i/\kappa_i\to W$ on $\{h\ne0\}$, locally uniformly with all derivatives, and $W$ is harmonic in $\{h\ne0\}$.
+
+\emph{Step 5: the limit equation.} By \eqref{eq:up} the functionals $\Psi\mapsto\kappa_i^{-1}\int(T_i-T_i^0):\Psi\,dx$ are bounded on $C_c^1(B(0,R))$ for every $R$. So for a subsequence $\kappa_i^{-1}(T_i-T_i^0)$ converges in the sense of distributions to a limit $\Theta$, and for $R\ge1$
+\begin{equation}\label{eq:Theta}
+\Bigl|\int\Theta:\Psi\,dx\Bigr|\le C_1R^{d+\alpha}\qquad\text{if }\Psi\in C_c^\infty(B(0,R)),\ |\Psi|\le1,\ |D\Psi|\le\tfrac1R .
+\end{equation}
+By \eqref{eq:Tw}, $\Theta=b\,(e\otimes W+W\otimes e-(W\cdot e)I)$ on $\{h\ne0\}$. We use the components \eqref{eq:TT} with $b=b_i$, and write $g_i,m_i,P_i$ for them. By \eqref{eq:slab} and Step~4,
+\[
+\int_{B(0,R)}|(F_i)_\perp|^2\,dx\le C_R\,\tau^{1-\alpha}\kappa_i+C_{R,\tau}\kappa_i^2\qquad\text{for large }i.
+\]
+
+We divide by $\kappa_i$, let $i\to\infty$ and then $\tau\to0$. So $\kappa_i^{-1}|(F_i)_\perp|^2\to0$ in $L^1_{\mathrm{loc}}(\R^d)$, and also $\kappa_i^{-1}P_i\to0$. This is the point where concentration on $\{h=0\}$ is excluded. Let $\fg$ and $\fm$ be the limits of $g_i/\kappa_i$ and $m_i/\kappa_i$ in the sense of distributions. Then \eqref{eq:second} gives $\Delta\fg=0$ in $\R^d$, and the second equation in \eqref{eq:first} gives $\partial_h\fm=-\nabla_y\fg$. So $\partial_h\Delta\fm=-\nabla_y\Delta\fg=0$, that is, the distribution $\Delta\fm$ does not depend on $h$. For $h>0$ it is $0$, because there $\fm$ is $b$ times the part of $W$ orthogonal to $e$. Hence $\Delta\fm=0$ in $\R^d$. The components of $\Theta$ are $-\fg$, $\fm$ and $\fg I$. So $\Theta$ is a harmonic function on $\R^d$, and by \eqref{eq:Theta} and the mean value property $|\Theta(x)|\le CC_1R^\alpha$ for $|x|\le\frac R2$, $R\ge1$. Since $\alpha<1$, $\Theta$ is constant by Liouville's theorem. From the formula for $\Theta$ on $\{h\ne0\}$ we get $bW=\Theta e$. So $W$ is equal to the same constant vector $a$ on both sides of $\{h=0\}$, and
+\[
+\Theta=b\,\bigl(e\otimes a+a\otimes e-(a\cdot e)I\bigr).
+\]
+
+\emph{Step 6: the contradiction.} We claim that
+\begin{equation}\label{eq:strong}
+\nw{\kappa_i^{-1}(T_i-T_i^0)-\Theta}{0,1}\to0 .
+\end{equation}
+Let $\Psi\in C_c^1(B(0,1);\R^{d\times d})$ with $|\Psi|\le1$ and $|D\Psi|\le1$, and write $\Psi=\Psi\theta+\Psi(1-\theta)$. By \eqref{eq:slabT} with $R=1$ the contribution of $\Psi\theta$ is at most $C'(\tau^{1-\alpha}+|a|\tau)$ for large $i$, where $C'$ does not depend on $\tau$. On $\{|x|\le1,|h|\ge\frac\tau{16}\}$ the convergence is uniform by Step~4. Since $\tau$ is arbitrary, \eqref{eq:strong} follows.
+
+Let $f_i=b_ie+\kappa_ia$. At the point $x=\frac12e$ we have $SF_i(x)=b_ie+w_i(x)=f_i+o(\kappa_i)$, and $|F_i|\le1$. So $|f_i|\le1+o(\kappa_i)$. Put $b_i'=\min\{1,|f_i|\}$ and $e_i'=f_i/|f_i|$. As $b_i\ge\frac58$, we have $\frac12\le b_i'\le1$ for large $i$. The tensor $f_i\otimes f_i-\frac12|f_i|^2I$ is equal to $T_i^0+\kappa_i\Theta+o(\kappa_i)$, because $b_i\to b$. It differs from $T_{b_i',e_i'}$ also by $o(\kappa_i)$. Hence, by \eqref{eq:strong},
+\[
+\kappa_i\le\nw{T_i-T_{b_i',e_i'}}{0,1}\le\nw{T_i-T_i^0-\kappa_i\Theta}{0,1}+o(\kappa_i)=o(\kappa_i).
+\]
+This contradicts $\kappa_i>0$.
+\end{proof}
+
+\section{Solutions that are flat at infinity with the maximal slope}\label{s:decay}
+
+For the slope $b=1$ the inequality $|F|\le1$ gives a sign, and concentration on the hyperplane can be excluded in another way.
+
+\begin{proposition}\label{prop:decay}
+Let $v\in\cU$, $|e|=1$, $h=x\cdot e$, $0<\alpha\le1$ and $C_3<\infty$. Suppose that
+\begin{enumerate}
+\item[(a)] $\nw{T[v]-T_{1,e}}{0,R}\le C_3R^{-\alpha}$ for all large $R$, and
+\item[(b)] $\sup_{|x|<R}\bigl|v(x)-v(0)-|h|\bigr|=o(R)$ as $R\to\infty$.
+\end{enumerate}
+Then $T[v]=T_{1,e}$ almost everywhere on $\R^d$.
+\end{proposition}
+
+\begin{proof}
+We use Section~\ref{ss:comp} for $v$ with $b=1$; so \eqref{eq:gpos} holds. Let $\psi\in C_c^\infty(B(0,1))$ be radial, $\psi\ge0$, $\int\psi\,dx=1$ and $\psi>0$ on $B(0,\frac34)$, and let
+\[
+M(R)=R^{-d}\int g(x)\,\psi(x/R)\,dx\qquad(R>0).
+\]
+Since $-g$ is the component of $T[v]-T_{1,e}$ in the direction $e\otimes e$, (a) gives $M(R)\le CC_3R^{-\alpha}$ for large $R$. If $g=0$ almost everywhere, then $P=0$ and $F_\perp=0$ by \eqref{eq:gpos}, so $T[v]=T_{1,e}$. Suppose that this is not the case. Then $M(R)>0$ for all large $R$.
+
+\emph{Step 1: choice of the scales.} Let $p=\frac\alpha2$. The positive continuous function $R^pM(R)$ tends to $0$ as $R\to\infty$. So for every large integer $i$ it has a maximum on $[i,\infty)$, at $R_i$ say. With $M_i=M(R_i)>0$ we have $M_i\to0$ and
+\begin{equation}\label{eq:Mi}
+M(\lambda R_i)\le\lambda^{-p}M_i\qquad(\lambda\ge1).
+\end{equation}
+Let $v_i(x)=R_i^{-1}(v(R_ix)-v(0))\in\cU$, and denote by $F_i,g_i,P_i,G_i$ the objects that belong to $v_i$; so $g_i(x)=g(R_ix)$. By (b), $v_i\to|h|$ locally uniformly. By \eqref{eq:Mi} and the choice of $\psi$,
+\begin{equation}\label{eq:gi}
+\int\frac{g_i}{M_i}\,\psi\,dx=1,\qquad\int\frac{g_i}{M_i}\,\psi(x/\lambda)\,dx\le\lambda^{d-p}\quad(\lambda\ge1).
+\end{equation}
+
+\emph{Step 2: off the plane.} We show that for every compact set $Q\subset\{h\ne0\}$
+\begin{equation}\label{eq:offplane}
+\sup_Q\frac{|(F_i)_\perp|^2}{M_i}\to0 .
+\end{equation}
+By symmetry let $Q\subset\{h>0\}$. Let $2\tau$ be the minimum of $h$ on $Q$, and let $\lambda\ge1$ be so large that $|y|<\frac\lambda4$ and $h<\lambda$ on $Q$. The limit of the functions $v_i$ is $|h|$, and its gradient has the length $1$ off $\{h=0\}$. So by Corollary~\ref{cor:dust}(iii) the set $\{|x|\le4\lambda,\ h\ge\tau\}$ contains no point of $G_i$ for large $i$, and $F_i\to e$ uniformly on $\{|x|\le3\lambda,\ h\ge\frac32\tau\}$. On this set $q_i=1-(F_i)_e$ is harmonic, $0\le q_i\le1$, and $q_i\le1-(F_i)_e^2\le2g_i$ by \eqref{eq:gpos}. The mean value property and \eqref{eq:gi} give for $|y|<\frac\lambda4$
+\[
+q_i(y+\lambda e)\le C\lambda^{-d}\int_{B(0,2\lambda)}g_i\,dx\le C\lambda^{-p}M_i,\qquad|\nabla q_i(y+h'e)|\le C_{\lambda,\tau}M_i\quad(2\tau\le h'\le\lambda).
+\]
+Since $\curl F_i=0$, we have $\partial_h(F_i)_\perp=\nabla_y(F_i)_e=-\nabla_yq_i$. Moreover $|(F_i)_\perp|^2\le1-(F_i)_e^2\le2q_i$. So for $x=y+he\in Q$
+\[
+|(F_i)_\perp(x)|\le\bigl(2q_i(y+\lambda e)\bigr)^{1/2}+\int_h^\lambda|\nabla q_i(y+h'e)|\,dh'\le C\lambda^{-p/2}M_i^{1/2}+C_{\lambda,\tau}M_i .
+\]
+As $M_i\to0$, the upper limit of the left side of \eqref{eq:offplane} is at most $C\lambda^{-p}$. This holds for all large $\lambda$, and \eqref{eq:offplane} follows.
+
+\emph{Step 3: the limit.} By \eqref{eq:gi} the measures $M_i^{-1}g_i\,dx$ are bounded on bounded sets, and $0\le P_i\le g_iI$. So for a subsequence $M_i^{-1}g_i\,dx\to\fg$ and $M_i^{-1}P_i\,dx\to\fP$ weakly, where $\fg$ is a measure, $\fP$ is a matrix-valued measure and $0\le\fP\le\fg I$. By \eqref{eq:offplane} $\fP=0$ on $\{h\ne0\}$. By \eqref{eq:second}
+\begin{equation}\label{eq:limdecay}
+\int\Delta\xi\,d\fg=\int D_y^2\xi:d\fP\qquad(\xi\in C_c^\infty(\R^d)).
+\end{equation}
+
+We show that $\fg(\{h=0\})=0$. Let $0\le\ph\in C_c^\infty(e^\perp)$, and for Borel sets $E\subset\R$ let $\pi(E)=\int\mathbf 1_E(h)\,\ph(y)\,d\fg$. This is a measure on $\R$. From \eqref{eq:limdecay} with $\xi=\xi_1(h)\ph(y)$ we see that $\int\xi_1''\,d\pi=\int\xi_1\,d\lambda$ for all $\xi_1\in C_c^\infty(\R)$ with a signed Radon measure $\lambda$ on $\R$. So the second derivative of $\pi$ is a measure, and $\pi$ has a continuous density. In particular $\pi(\{0\})=0$. This holds for all $\ph$, and $\fg(\{h=0\})=0$.
+
+Since $0\le\fP\le\fg I$, it follows that $\fP=0$ on $\R^d$, and $\Delta\fg=0$ by \eqref{eq:limdecay}. So $\fg$ is a nonnegative harmonic function on $\R^d$, that is, a constant. By \eqref{eq:gi}, $\int\psi\,d\fg=1$, so this constant is $1$. But then \eqref{eq:gi} gives $\lambda^d=\int\psi(x/\lambda)\,d\fg\le\lambda^{d-p}$ for $\lambda>1$. This is a contradiction.
+\end{proof}
+
+\section{Regularity near points where the slope is almost maximal}\label{s:reg}
+
+In this section $\alpha=\frac12$ and $\beta=d+1+\alpha$. The main result is Proposition~\ref{prop:reg}. We begin with an estimate for all scales above a certain bound $\ell(z)$ that depends on the point $z$.
+
+\begin{lemma}\label{lem:sup}
+There are $\eta_0\in(0,1)$ and $C_4$, depending only on $d$, such that the following holds for every $\eta\in(0,\eta_0]$. Let $u\in\cU$, $z_*\in G$, $s>0$, $0\le\eps\le1$ and $0<\gamma\le\eta$ with $\eta\eps^\alpha\le\gamma$. Let
+\[
+\ell(z)=2\bigl(s+\eps|z-z_*|^2\bigr),\qquad D=\bigl\{(z,t):z\in G,\ |z-z_*|<\tfrac18,\ \ell(z)\le t\le\tfrac12\bigr\}.
+\]
+Suppose that for all $(z,t)\in D$
+\begin{equation}\label{eq:hypsup}
+\kappa^1(z,t)\le\eta\qquad\text{and}\qquad\kappa(z,t)\le\gamma^2t^{-d-1}.
+\end{equation}
+Then
+\begin{equation}\label{eq:sup}
+\kappa(z,t)\le C_4\Bigl[\gamma t^\alpha+\eta\Bigl(\frac{\ell(z)}t\Bigr)^\alpha\Bigr]\qquad\text{for }(z,t)\in D\text{ with }|z-z_*|<\tfrac1{16}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose that this is false. Then for every $i\ge1$ it fails with $\eta_0=\frac1i$ and $C_4=16^\beta i$. So there are $\eta_i\le\frac1i$ and data $u_i$, $z_*$, $s$, $\eps$, $\gamma$ that satisfy the hypotheses with $\eta=\eta_i$, but \eqref{eq:sup} fails with $C_4=16^\beta i$. We do not write the index $i$ at $z_*,s,\eps,\gamma,\ell,D$. For $(z,t)\in D$ let
+\[
+\rho(z,t)=\gamma t^\alpha+\eta_i\Bigl(\frac{\ell(z)}t\Bigr)^\alpha,\qquad d_z=\tfrac18-|z-z_*|,\qquad\cW(z,t)=d_z^\beta\,\frac{\kappa_{u_i}(z,t)}{\rho(z,t)} .
+\]
+If $|z-z_*|<\frac1{16}$, then $d_z>\frac1{16}$. So $S_i=\sup_D\cW>i$. Moreover $S_i<\infty$, because $t\ge2s$ on $D$. Choose $(z_i,t_i)\in D$ with $\cW(z_i,t_i)\ge\frac12S_i$, and let $\kappa_i=\kappa_{u_i}(z_i,t_i)>0$.
+
+\emph{The choice of $\beta$ gives a small scale.} At $(z_i,t_i)$ the second inequality in \eqref{eq:hypsup} and $\rho\ge\gamma t^\alpha$ give
+\[
+\frac i2<\cW(z_i,t_i)\le d_{z_i}^\beta\,\frac{\gamma^2t_i^{-d-1}}{\gamma t_i^\alpha}\le\Bigl(\frac{d_{z_i}}{t_i}\Bigr)^\beta,\qquad\text{so}\qquad\frac{t_i}{d_{z_i}}\to0 .
+\]
+The first inequality in \eqref{eq:hypsup} and $\rho\ge\eta_i(\ell/t)^\alpha$ give $\frac i2<(t_i/\ell(z_i))^\alpha$, so $\ell(z_i)/t_i\to0$. Also $\kappa_i\le\eta_i\to0$. By \eqref{eq:any}, applied to the best pair $(1,e'')$ in $\kappa^1$, the optimal numbers $b$ for $(z_i,t_i)$ tend to $1$.
+
+\emph{Verification of \eqref{eq:H1} and \eqref{eq:H2}.} Let $v_i=(u_i)_{z_i,t_i}$; so $\kappa_{v_i}(0,1)=\kappa_i$ and $0\in G_{v_i}$. Let $R\ge1$, $\delta\in(0,1)$, $z\in G_{u_i}$ with $|z-z_i|\le Rt_i$, and $t=\lambda t_i$ with $\delta\le\lambda\le R$. For large $i$ we have $d_z\ge\frac12d_{z_i}$ and $t\le\frac12$. Since $|z-z_*|^2\le2|z_i-z_*|^2+2R^2t_i^2$,
+\begin{equation}\label{eq:ell}
+\ell(z)\le2\ell(z_i)+4\eps R^2t_i^2 .
+\end{equation}
+So $\ell(z)/t_i\to0$, uniformly in these $z$, and $(z,t)\in D$ for large $i$. By the choice of $(z_i,t_i)$,
+\begin{equation}\label{eq:quot}
+\kappa_{u_i}(z,t)\le S_i\,\rho(z,t)\,d_z^{-\beta}\le2^{\beta+1}\,\frac{\rho(z,t)}{\rho(z_i,t_i)}\,\kappa_i .
+\end{equation}
+
+For $z=z_i$ the quotient of the $\rho$'s is at most $\max\{\lambda^\alpha,\lambda^{-\alpha}\}$. This gives \eqref{eq:H1} for $v_i$ with $N_1=2^{\beta+1}$. Now let $\lambda\le1$ and let $z$ be general. By \eqref{eq:ell} and $\eta_i\eps^\alpha\le\gamma$,
+\[
+\rho(z,t)\le\gamma t_i^\alpha+\lambda^{-\alpha}\eta_i\Bigl[\Bigl(\frac{2\ell(z_i)}{t_i}\Bigr)^\alpha+\bigl(4R^2\eps t_i\bigr)^\alpha\Bigr]\le\lambda^{-\alpha}\bigl(2+2R\bigr)\rho(z_i,t_i);
+\]
+here we used $\alpha=\frac12$. This gives \eqref{eq:H2} for $v_i$ with $A(R)=2^{\beta+1}(2+2R)$. So the sequence $v_i$ contradicts Proposition~\ref{prop:lin}.
+\end{proof}
+
+\begin{proposition}\label{prop:reg}
+There are $\kappa_*\in(0,1)$ and $C_5$, depending only on $d$, with the following property. If $u\in\cU$, $0\in G$ and $\kappa^1(0,1)\le\kappa_*$, then for all $z\in G$ with $|z|<\frac1{16}$ and all $0<t\le\frac12$ we have $\kappa(z,t)\le C_5t^{1/2}$, and $b\ge\frac58$ for all optimal pairs $(b,e)$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:any} and \eqref{eq:pairs} we can fix $\eta\in(0,\eta_0]$, depending only on $d$, such that $\kappa^1(z,t)\le\eta$ implies $b\ge\frac58$ for all optimal pairs for $(z,t)$.
+
+\emph{Step 1.} We show that there is $\kappa_*>0$ such that $\kappa^1(0,1)\le\kappa_*$ implies $\kappa^1(z,t)\le\eta$ for all $z\in G$ with $|z|\le\frac14$ and all $0<t\le\frac12$. Suppose that this is false. Then there are $u_j\in\cU$ with $0\in G_j$ and unit vectors $e_j$ with
+\[
+q_j:=\kappa^1_{u_j}(0,1)=\nw{T[u_j]-T_{1,e_j}}{0,1}\to0,
+\]
+and $z_0\in G_j$ with $|z_0|\le\frac14$ and $\kappa^1_{u_j}(z_0,t_0)>\eta$ for some $t_0\le\frac12$. Often we do not write the index $j$. For $z\in G_j$ with $|z|<\frac12$ let
+\[
+s(z)=\sup\bigl\{t\in(0,\tfrac12]:\kappa^1_{u_j}(z,t)>\eta\bigr\},
+\]
+and $s(z)=0$ if there is no such $t$. By \eqref{eq:mono}, $\kappa^1_{u_j}(z,t)\le t^{-d-1}q_j$. Hence $s(z)\le\eps_0:=(q_j/\eta)^{1/(d+1)}\to0$. Let $\eps=\eps_0^{1/2}$.
+
+\emph{Selection of a bad point.} If there is $z_1\in G_j$ with $|z_1|<\frac12$ and $s(z_1)>2(s(z_0)+\eps|z_1-z_0|^2)$, we pass from $z_0$ to $z_1$, and so on. In every step the value of $s$ is at least doubled, and $0<s(z_0)$, $s\le\eps_0$. So the procedure stops at some $z_n=:z_*$. We have $s(z_i)\le2^{i-n}\eps_0$ and $|z_i-z_{i-1}|^2\le s(z_i)/(2\eps)$. By summation $|z_*-z_0|\le4(\eps_0/\eps)^{1/2}=4\eps_0^{1/4}\le\frac1{16}$ for large $j$. Let $s_*=s(z_*)>0$. Then $|z_*|\le\frac5{16}$ and
+\begin{equation}\label{eq:stop}
+s(z)\le\ell(z):=2\bigl(s_*+\eps|z-z_*|^2\bigr)\qquad\text{for all }z\in G_j\text{ with }|z|<\tfrac12 .
+\end{equation}
+
+\emph{A bound at the bad point.} We apply Lemma~\ref{lem:sup} to $u_j$ and $z_*$ with $s=s_*$ and $\gamma=\max\{q_j^{1/2},\eta\eps^\alpha\}$. For large $j$ we have $\gamma\le\eta$. If $(z,t)\in D$, then $|z|<\frac12$ and $t\ge\ell(z)\ge s(z)$, so $\kappa^1(z,t)\le\eta$ by the definition of $s(z)$ and continuity. Moreover $\kappa(z,t)\le t^{-d-1}q_j\le\gamma^2t^{-d-1}$. So \eqref{eq:sup} holds. For $z=z_*$ it says that $\kappa(z_*,t)\le C[\gamma t^\alpha+\eta(s_*/t)^\alpha]$ for $2s_*\le t\le\frac12$. We start at $(z_*,\frac12)$, where the distance of $T[u_j]$ from $T_{1,e_j}$ is at most $Cq_j$, and go down in dyadic steps by \eqref{eq:compare} and \eqref{eq:any}. This gives
+\begin{equation}\label{eq:bad}
+\nw{T[u_j]-T_{1,e_j}}{z_*,t}\le C\Bigl[q_j+\gamma+\eta\Bigl(\frac{s_*}t\Bigr)^\alpha\Bigr]\qquad(2s_*\le t\le\tfrac12).
+\end{equation}
+
+\emph{Blow-up at the bad point.} Let $v_j=(u_j)_{z_*,s_*}$. For a subsequence $v_j\to v\in\cU$ and $e_j\to e$. We have $s_*\to0$, $q_j\to0$ and $\gamma\to0$. So \eqref{eq:bad} gives $\nw{T[v]-T_{1,e}}{0,R}\le C\eta R^{-\alpha}$ for all $R\ge2$, which is condition (a) of Proposition~\ref{prop:decay}. Condition (b) holds, too. To see this, let $\vt\in(0,\frac1{10})$. If $R$ is large and $j\ge j(R)$, then by \eqref{eq:bad} and \eqref{eq:any} the excess of $v_j$ at $(0,\frac43R)$ is at most $\kappa_0(\vt)$, and the optimal pairs $(b,e')$ satisfy $1-b\le\vt$ and $\min\{|e'-e|,|e'+e|\}\le\vt$. Since $0\in G_{v_j}$, Lemma~\ref{lem:small}(i) gives $\bigl|v_j(x)-|x\cdot e|\bigr|\le4\vt R$ for $|x|\le R$. The same is true for $v$, and $\vt$ is arbitrary.
+
+By Proposition~\ref{prop:decay}, $T[v]=T_{1,e}$, so $\kappa^1_v(0,1)=0$. On the other hand $\kappa^1_{v_j}(0,1)=\kappa^1_{u_j}(z_*,s_*)\ge\eta$ by the definition of $s_*$ and continuity, so $\kappa^1_v(0,1)\ge\eta$. This contradiction proves Step~1.
+
+\emph{Step 2.} We may assume that $\kappa_*\le\eta^2$. Let $u$ be as in the proposition. By Step~1 and the choice of $\eta$ all optimal pairs in question have $b\ge\frac58$. We apply Lemma~\ref{lem:sup} with $z_*=0$, $\eps=0$, $\gamma=\kappa_*^{1/2}$ and an arbitrary small $s>0$. The first part of \eqref{eq:hypsup} holds by Step~1, and the second part holds because $\kappa(z,t)\le t^{-d-1}\kappa^1(0,1)\le t^{-d-1}\gamma^2$. So $\kappa(z,t)\le C_4[\gamma t^\alpha+\eta(2s/t)^\alpha]$ for $z\in G$, $|z|<\frac1{16}$ and $2s\le t\le\frac12$. Now let $s\to0$.
+\end{proof}
+
+\section{Local structure and the end of the proof}\label{s:end}
+
+\subsection{Local structure}\label{ss:structure}
+
+\begin{lemma}\label{lem:structure}
+Let $v\in\cU$, $0\in G$, and suppose that for all $z\in G$ with $|z|<\frac1{16}$ and all $0<t\le\frac12$ we have $\kappa(z,t)\le C_5t^{1/2}$ and there is an optimal pair $(b(z,t),e(z,t))$ with $b(z,t)\ge\frac58$. Then there are $\vr>0$ and a harmonic function $V$ on $B(0,\vr)$ with $V(0)=0$ and
+\[
+v=v(0)+|V|\quad\text{on }B(0,\vr),\qquad G\cap B(0,\vr)=\{V=0\},\qquad|\nabla V(0)|=\lim_{t\to0}b(0,t).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: tangent planes.} By \eqref{eq:compare}, applied to $(z,t),(z,\frac t2),(z,\frac t4),\dots$, the optimal tensors for $(z,t)$ converge to a tensor $T_{b(z),e(z)}$ as $t\to0$, with an error at most $Ct^{1/2}$. If $z,z'\in G$ are close to $0$ and $t=|z-z'|$, we compare the optimal tensors for $(z',t)$ and $(z,2t)$. So $T_{b(z),e(z)}$ is a H\"older continuous function of $z\in G$ near $0$. By \eqref{eq:pairs} an optimal pair for $(z,t)$ differs from $(b(z),\pm e(z))$ by at most $Ct^{1/2}$. So by Lemma~\ref{lem:small} there is a nondecreasing function $\vt(t)$ with $\vt(t)\to0$ as $t\to0$ such that for $z\in G$ near $0$, small $t$, $b=b(z)$, $e=e(z)$ and all $x$ with $|x-z|\le\frac34t$:
+\begin{align}
+&\bigl|v(x)-v(z)-b|(x-z)\cdot e|\bigr|\le\vt(t)t;\label{eq:s1}\\
+&\text{if }x\in G,\text{ then }|(x-z)\cdot e|\le\vt(t)t;\quad\text{if }(x-z)\cdot e=0,\text{ then }\dist(x,G)\le\vt(t)t;\label{eq:s2}\\
+&\text{if }|(x-z)\cdot e|\ge\vt(t)t,\text{ then }x\notin G\text{ and }|F(x)-b\,\sgn((x-z)\cdot e)\,e|\le\vt(t).\label{eq:s3}
+\end{align}
+Let $e_0=e(0)$. We choose $t_1\in(0,\frac1{32})$ so small that these statements hold for $|z|\le t_1$ and $t\le4t_1$, that $\vt(4t_1)\le\frac1{100}$, and that, with suitable signs, $|e(z)-e_0|\le\frac1{20}$ for $z\in G$ with $|z|\le t_1$. For $x\in\R^d$ let $h(x)=x\cdot e_0$, and let $\pi_0$ be the orthogonal projection to $e_0^\perp$.
+
+\emph{Step 2: $G$ is a graph near $0$.} Let $z,z'\in G$ with $|z|,|z'|\le t_1$. By \eqref{eq:s2} with $t=\frac43|z-z'|$ we have $|(z'-z)\cdot e(z)|\le\frac1{50}|z'-z|$, so $|(z'-z)\cdot e_0|\le\frac1{10}|z'-z|$. Hence the points of $G$ in the closed ball $\{|x|\le t_1\}$ lie on the graph of a function $\ph$ on a subset of $e_0^\perp$ with Lipschitz constant at most $\frac19$, over the direction $e_0$.
+
+Let $E=\pi_0(\{x\in G:|x|\le\frac12t_1\})$. This is a compact set, and $0\in E$. We claim that $E$ contains all $y\in e_0^\perp$ with $|y|\le\frac18t_1$. Suppose that such a $y$ is not in $E$. Let $\pi_0(z)$, $z\in G$, $|z|\le\frac12t_1$, be a point of $E$ that is nearest to $y$, and let $\sigma=|y-\pi_0(z)|$. Then $0<\sigma\le|y|\le\frac18t_1$, so $|\pi_0(z)|\le\frac14t_1$ and $|z|\le\frac3{10}t_1$. Let $x$ be the point with $\pi_0(x)=y$ and $(x-z)\cdot e(z)=0$. Since $|e(z)-e_0|\le\frac1{20}$, we have $|x-z|\le\frac{11}{10}\sigma$. By \eqref{eq:s2} with $t=2\sigma$ there is $z''\in G$ with $|z''-x|\le\frac1{25}\sigma$. Then $|z''|\le\frac3{10}t_1+\frac65\sigma\le\frac12t_1$ and $|\pi_0(z'')-y|<\sigma$. This contradicts the choice of $z$.
+
+So with $\vr_1=\frac18t_1$ the set $\{x\in G:|\pi_0(x)|<\vr_1,\ |h(x)|<\vr_1\}$ is the graph $\Gamma$ of $\ph$ over $\{y\in e_0^\perp:|y|<\vr_1\}$. We say that $x$ is above $\Gamma$ if $h(x)>\ph(\pi_0(x))$, and below $\Gamma$ if $h(x)<\ph(\pi_0(x))$.
+
+\emph{Step 3: $v$ is constant on $\Gamma$.} Let $z,z'\in\Gamma$. We take $N+1$ points $z_0=z,z_1,\dots,z_N=z'$ of $\Gamma$ over equidistant points of a segment. Then $|z_{i+1}-z_i|\le\frac CN$. By \eqref{eq:s1} and \eqref{eq:s2} for $z=z_i$ and $t=\frac43|z_{i+1}-z_i|$ we have $|v(z_{i+1})-v(z_i)|\le\frac CN\vt(\frac CN)$. So $|v(z')-v(z)|\le C\vt(\frac CN)\to0$ as $N\to\infty$. From now on we assume that $v(0)=0$; then $v=0$ on $\Gamma$.
+
+\emph{Step 4: $v$ near $\Gamma$.} Let $|x|<\frac14\vr_1$, $x\notin\Gamma$. Let $z$ be a point of $G$ that is nearest to $x$, and $\sigma=|x-z|$. Since $0\in G$, $\sigma\le|x|$, so $z\in\Gamma$. Let $x'$ be the orthogonal projection of $x$ to the plane through $z$ that is orthogonal to $e(z)$. By \eqref{eq:s2} with $t=\frac43\sigma$ there is a point of $G$ at a distance at most $\frac43\vt(t)\sigma$ from $x'$. As its distance from $x$ is at least $\sigma$, we get
+\begin{equation}\label{eq:normal}
+|(x-z)\cdot e(z)|=|x-x'|\ge\bigl(1-2\vt(\tfrac43\sigma)\bigr)\sigma .
+\end{equation}
+By \eqref{eq:s1}, $v(x)\ge b(z)(1-2\vt)\sigma-2\vt\sigma>0$, because $b(z)\ge\frac58$ and $\vt\le\frac1{100}$. By \eqref{eq:s3}, $|F(x)\mp b(z)e(z)|\le\vt(\frac43\sigma)$, where the upper sign holds if $(x-z)\cdot e(z)>0$ and the lower sign if $(x-z)\cdot e(z)<0$. By \eqref{eq:normal} the direction of $x-z$ is close to $\pm e(z)$, and $e(z)$ is close to $e_0$. Since $\ph$ has a small Lipschitz constant, the first case means that $x$ is above $\Gamma$, and the second case that $x$ is below $\Gamma$.
+
+\emph{Step 5: reflection of the sign.} In $B(0,\frac14\vr_1)$ let $V=v$ above $\Gamma$, $V=-v$ below $\Gamma$ and $V=0$ on $\Gamma$. This function is Lipschitz. By Step~4 $|\nabla V(x)-b(z)e(z)|\le\vt(\frac43\sigma)$ on both sides of $\Gamma$. If $x$ tends to a point $x_0\in\Gamma$, then $z\to x_0$ and $\sigma\to0$. So $\nabla V$ extends continuously to $\Gamma$, with the values $b(x_0)e(x_0)$, and $V$ is of class $C^1$. Off $\Gamma$ it is harmonic. Let $\chi\in C_c^\infty(B(0,\frac14\vr_1))$. We apply the divergence theorem above the graph of $\ph+\delta$ and below the graph of $\ph-\delta$. As $\delta\to0$, the two boundary integrals cancel, because $\nabla V$ is continuous. Hence $\int\nabla V\cdot\nabla\chi\,dx=0$, and $V$ is harmonic. Since $v>0$ off $\Gamma$, we have $v=|V|$ and $\{V=0\}=\Gamma$. Finally $\nabla V(0)=b(0)e(0)$, and $b(0)=\lim_{t\to0}b(0,t)$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\eqref{eq:goal}}{the goal}}\label{ss:proof}
+Let $u\in\cU$, $\mu\ne0$ and $\esssup|F|=1$. By Corollary~\ref{cor:dust}(ii) there are points $x_j\notin G$ with $|F(x_j)|\to1$. Let $r_j=\dist(x_j,G)\in(0,\infty)$, and let $z_j\in G$ with $|z_j-x_j|=r_j$.
+
+\emph{Step 1: near $z_j$ the function is almost flat at the scale $r_j$.} We show that for every $R\ge1$
+\begin{equation}\label{eq:start}
+\kappa^1(z_j,Rr_j)\to0\qquad(j\to\infty).
+\end{equation}
+Let $v_j=u_{z_j,r_j}$ and $x_j'=(x_j-z_j)/r_j$; so $|x_j'|=1$ and $0\in G_{v_j}$. Every subsequence has a further subsequence with $v_j\to v\in\cU$ as in Lemma~\ref{lem:limit} and $x_j'\to x'$. The ball $B(x_j',1)$ contains no point of $G_{v_j}$. So near $x'$ the gradients converge uniformly, $x'\notin G_v$ and $|F_v(x')|=1$. By Corollary~\ref{cor:dust}(i), $\mu_{v_j}(B(x_j',3\Lambda))\ge\delta_0$ for large $j$, so $\mu_v\ne0$. By Proposition~\ref{prop:max} $v=|x\cdot e-b|+c$. In particular $|F_v|=1$ off $G_v$. Since $0\in G_{v_j}$, Corollary~\ref{cor:dust}(iii) gives $0\in G_v$, so $b=0$. Hence $T[v]=T_{1,e}$, and $\kappa^1_{v_j}(0,R)\to\kappa^1_v(0,R)=0$. This proves \eqref{eq:start}.
+
+\emph{Step 2: larger scales.} Let $\kappa_*$ be the number of Proposition~\ref{prop:reg}, and for large $j$ let
+\[
+R_j=\sup\{R\ge r_j:\kappa^1(z_j,t)\le\kappa_*\text{ for }r_j\le t\le R\}\in(r_j,\infty].
+\]
+By \eqref{eq:start} and \eqref{eq:mono}, $R_j/r_j\to\infty$.
+
+\emph{Case A: $R_j=\infty$ for some $j$.} For every $R\ge r_j$ we can apply Proposition~\ref{prop:reg} to $u_{z_j,R}$. It gives $\kappa(z_j,t)\le C_5(t/R)^{1/2}$ for $0<t\le\frac R2$. We let $R\to\infty$ and get $\kappa(z_j,t)=0$ for all $t>0$. So $T$ is constant on $\R^d$, $T=T_{b,e}$ with $b\ge\frac12$, and $F=\pm be$ almost everywhere. By Lemma~\ref{lem:onedim} $u=b|x\cdot e-b'|+c$, since $u$ is not affine. As $\esssup|F|=1$, we have $b=1$. This is the assertion of \eqref{eq:goal}.
+
+\emph{Case B: $R_j<\infty$ for all large $j$.} We derive a contradiction. Let $v_j=u_{z_j,R_j}$ and $\tau_j=r_j/R_j\to0$. By continuity $\kappa^1_{v_j}(0,1)=\kappa_*$. For a subsequence $v_j\to v\in\cU$, and
+\begin{equation}\label{eq:exit}
+\kappa^1_v(0,1)=\kappa_*>0 .
+\end{equation}
+
+By Proposition~\ref{prop:reg}, for $z\in G_{v_j}$ with $|z|<\frac1{16}$ and $0<t\le\frac12$ we have $\kappa_{v_j}(z,t)\le C_5t^{1/2}$, and all optimal pairs have $b\ge\frac58$.
+
+\emph{(i) The slope at $0$.} Let $(b_j(t),e_j(t))$ be optimal for $v_j$ and $(0,t)$. By \eqref{eq:compare} in dyadic steps and \eqref{eq:pairs}, $|b_j(t)-b_j(t')|\le Ct^{1/2}$ for $0<t'<t\le\frac12$. We take $t'=\tau_j$. By \eqref{eq:start} with $R=1$, $\kappa^1_{v_j}(0,\tau_j)=\kappa^1_u(z_j,r_j)\to0$, so $b_j(\tau_j)\to1$ by \eqref{eq:any}. Hence $b_j(t)\ge1-Ct^{1/2}-o(1)$ as $j\to\infty$.
+
+\emph{(ii) The limit.} We have $\kappa_v(0,t)\le C_5t^{1/2}$ for $0<t\le\frac12$, and there is an optimal pair for $v$ and $(0,t)$ with $b\ge\max\{\frac58,1-Ct^{1/2}\}$. Suppose that $0\notin G_v$. Then $F_v$ is continuous near $0$. So for $t\to0$ the tensor $T[v]$ is close to $T[v](0)$ on $B(0,t)$, and by the bound for the excess it is close to $T_{b,e}$ with $b\ge1-Ct^{1/2}$, in the weak norm. Hence $|F_v(0)|=1$. But $|F_v(0)|<\frac12$ by Corollary~\ref{cor:dust}(iii). This contradiction shows that $0\in G_v$.
+
+Every point of $G_v$ is a limit of points of the sets $G_{v_j}$, because $\mu_{v_j}\to\mu_v$ weakly. So for $z\in G_v$ with $|z|<\frac1{16}$ and $0<t\le\frac12$ we have $\kappa_v(z,t)\le C_5t^{1/2}$, and there is an optimal pair with $b\ge\frac58$.
+
+\emph{(iii) The maximum principle.} By Lemma~\ref{lem:structure} we have $v=v(0)+|V|$ on a ball $B(0,\vr)$ with a harmonic function $V$, and $|\nabla V(0)|=1$ by (ii). Moreover $|\nabla V|=|F_v|\le1$ off $\{V=0\}$, and by continuity $|\nabla V|\le1$ on $B(0,\vr)$. Since $|\nabla V|^2$ is subharmonic and attains its maximum at $0$, we have $|\nabla V|=1$ on $B(0,\vr)$. So $|F_v|=1$ at the points of $B(0,\vr)$ that are not in $G_v=\{V=0\}$. By Proposition~\ref{prop:max} $v=|x\cdot e-b'|+c$, and $b'=0$ because $0\in G_v$. Hence $T[v]=T_{1,e}$ and $\kappa^1_v(0,1)=0$. This contradicts \eqref{eq:exit}.
+
+So Case B is impossible. This proves \eqref{eq:goal}, and with it Theorem~\ref{thm:liouville}, Theorem~\ref{thm:main} and Corollary~\ref{cor:plane}.\qed
+
+\section{Remarks}\label{s:remarks}
+
+\subsection{The assumptions}\label{ss:assumptions}
+
+\begin{remark}\label{rem:halfplane}
+The bound for $\nabla u$ in Theorem~\ref{thm:liouville} is needed, and even $|\nabla u(x)|\le C(1+|x|)^{1/2}$ is not sufficient. Let $x_1+ix_2=\vr e^{i\theta}$ with $-\pi<\theta\le\pi$ and
+\[
+u(x)=-\vr^{3/2}\cos\tfrac{3\theta}2 .
+\]
+This function is continuous, and it vanishes on the half-hyperplane $H=\{\theta=\pi\}$. It is harmonic off $H$. On $H$ the derivative in the direction of increasing $\theta$ jumps from $-\frac32\vr^{1/2}$ to $\frac32\vr^{1/2}$. So $\Delta u=3\vr^{1/2}\cH^{d-1}|_H\ge0$. Moreover $(\partial_1u-i\partial_2u)^2=\frac94(x_1+ix_2)$ is a polynomial, so $\dv T[u]=0$ by the computation for $d=2$ in Section~\ref{ss:toU}. We have $|\nabla u|=\frac32\vr^{1/2}$. If $x$ lies on the edge $\{\vr=0\}$ of $H$, then the mass of $B(x,r)$ is $c\,r^{d-1/2}$ for all $r>0$. So the upper bound $Cr^{d-1}$ fails for large $r$, and the lower mass bound fails at these points for small $r$. Other examples, of the form $u=|V|$, are in \cite[Section~8.2]{Flat}.
+\end{remark}
+
+\begin{remark}
+The condition $\Delta u\ge0$ is needed, too. If $\gamma$ is a function on $\R$ with $\gamma'=\pm1$ almost everywhere, then $u(x)=\gamma(x\cdot e)$ is a Lipschitz function with constant $T[u]$.
+\end{remark}
+
+\begin{remark}
+For $2\le n\le d-2$ our method does not apply. The function whose gradient is the kernel $K_n$ is not harmonic off the origin. So the potential $u$ of a reflectionless measure has no local equation, and $|\nabla u|^2$ need not be subharmonic. If the measure is Ahlfors regular and one of its blow-downs is close to an $n$-plane, then it is flat for every $n$ \cite[Theorem~2]{Flat}. The numbers $\kappa_0$, $\kappa_*$ and $C_5$ come from compactness arguments, and we have no explicit values.
+\end{remark}
+
+\subsection{Another proof}\label{ss:other}
+Theorem~\ref{thm:main} was first proved with another measure of flatness, the \emph{tilt} $\int_{B(z,\vr)}|F_\perp|^2dx$. We describe the main tool. Let $u\in\cU$, $z\in\R^d$, $\vr>0$ and $|e|=1$. Let $\nu$ be the outer unit normal of $B(z,\vr)$, $\nu_e=\nu\cdot e$, $h=(x-z)\cdot e$, $\tilde u=u-u(z)$ and $\psi=\tilde u-hF_e$, and let
+\[
+W_z(\vr)=\vr^{-d}\int_{B(z,\vr)}|F|^2\,dx-\vr^{-d-1}\int_{\partial B(z,\vr)}\tilde u^2\,d\cH^{d-1}
+\]
+be the energy of Weiss \cite{Wei99}.
+
+\begin{lemma}\label{lem:tilt}
+For almost every $\vr>0$
+\begin{multline}\label{eq:weiss}
+2\int_{B(z,\vr)}|F_\perp|^2\,dx+2\omega_d\int_{B(z,\vr)}\tilde u\,d\mu+\vr^dW_z(\vr)+\frac1\vr\int_{\partial B(z,\vr)}\psi^2\,d\cH^{d-1}\\
+=\int_{\partial B(z,\vr)}\bigl[\vr\,\nu_e^2\,|F_\perp|^2+2\psi\,F_\perp\cdot\nu\bigr]d\cH^{d-1}.
+\end{multline}
+\end{lemma}
+
+\begin{proof}
+We write $B=B(z,\vr)$ and omit $d\cH^{d-1}$. Let $M=\omega_d\int_B\tilde u\,d\mu$ and $Y=F\cdot\nu-\tilde u/\vr$. On $\partial B$ we have $h=\vr\nu_e$. First, $\dv T=0$ for the field $X=he$ on $B$, with $T_{ee}=\frac12(F_e^2-|F_\perp|^2)$, gives
+\[
+\frac12\int_B(F_e^2-|F_\perp|^2)\,dx=\int_{\partial B}h\bigl[F_e\,F\cdot\nu-\tfrac12|F|^2\nu_e\bigr].
+\]
+Second, $\int_B|F|^2dx+M=\int_{\partial B}\tilde u\,F\cdot\nu$. By the definition of $W_z$ this also gives $M+\vr^dW_z(\vr)=\int_{\partial B}\tilde u\,Y$. We subtract twice the first equation from the second one:
+\[
+2\int_B|F_\perp|^2dx+M=\int_{\partial B}\bigl[(\tilde u-2hF_e)\,F\cdot\nu+\vr\nu_e^2|F|^2\bigr].
+\]
+Now insert $\tilde u=\psi+hF_e$ and $F\cdot\nu=F_\perp\cdot\nu+F_e\nu_e$. The terms with $F_e^2$ cancel. Since $Y=F_\perp\cdot\nu-\psi/\vr$, the integrand becomes $\vr\nu_e^2|F_\perp|^2+\psi F_\perp\cdot\nu-hF_eY$. We add the equation for $M+\vr^dW_z(\vr)$ and use $\tilde u-hF_e=\psi$. The right side is then the integral of $\vr\nu_e^2|F_\perp|^2+2\psi F_\perp\cdot\nu-\psi^2/\vr$.
+\end{proof}
+
+The right side of \eqref{eq:weiss} contains only values on the sphere, which are of higher order if the tilt in a larger ball is small. If $z\in G$ and $u(z)$ is the minimum of $u$ on $G$, then the second and the third term on the left are nonnegative, the third one by the monotonicity of the Weiss energy. So in this case the tilt cannot concentrate near the support. In general one takes for $z$ a point at which $u(q)+\eta|q-p|^2$, $q\in G$, is minimal, with $\eta>0$ small compared with the tilt. This leads to an improvement of flatness for the tilt. The rest of that proof uses the local regularity theory of \cite[Section~5]{Flat} and an argument as in Section~\ref{ss:proof}. The proof in the present paper is shorter and does not use \cite{Flat}. The complete text of the other proof, and a report on it by a second reader, are in the same repository (\path{targets/reflectionless-codimension-one-growth}).
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{CLL26}
+L.~Chen, H.~Liu and H.~Liu, \emph{Rigidity of reflectionless Riesz measures and Sobolev estimates for Riesz transforms on Lipschitz graphs}, preprint, 2026, arXiv:2609.32179.
+
+\bibitem{CW25}
+L.~Cheng and L.~Wang, \emph{A regularity theory for stationary two-valued harmonic functions}, preprint, 2025, arXiv:2503.23318.
+
+\bibitem{Flat}
+Curated by Paata Ivanisvili, \emph{Ahlfors--David regular reflectionless measures of codimension one are flat}, companion paper, 2026 (\path{paper/flat-reflectionless-measures/main.pdf} in the same repository).
+
+\bibitem{Below}
+Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of codimension slightly larger than one}, companion paper, 2026 (\path{paper/reflectionless-below-codimension-one/main.pdf} in the same repository).
+
+\bibitem{DT26}
+D.~D{\fontencoding{T1}\selectfont\k{a}}browski and X.~Tolsa, \emph{The measures with $L^2$-bounded Riesz transform and the Painlev\'e problem}, Mem. Amer. Math. Soc. \textbf{321} (2026), no.~1634; arXiv:2402.08615.
+
+\bibitem{Huo97}
+P.~Huovinen, \emph{Singular integrals and rectifiability of measures in the plane}, Ann. Acad. Sci. Fenn. Math. Diss. \textbf{109} (1997), 63~pp.
+
+\bibitem{JN14}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math. \textbf{2116}, Springer, Cham, 2014, 199--229; arXiv:1307.1156.
+
+\bibitem{JN18}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+
+\bibitem{JN19}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J. Eur. Math. Soc. \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
+
+\bibitem{Mat95a}
+P.~Mattila, \emph{Cauchy singular integrals and rectifiability of measures in the plane}, Adv. Math. \textbf{115} (1995), no.~1, 1--34.
+
+\bibitem{MP95}
+P.~Mattila and D.~Preiss, \emph{Rectifiable measures in $\mathbf R^n$ and existence of principal values for singular integrals}, J. London Math. Soc. (2) \textbf{52} (1995), no.~3, 482--496.
+
+\bibitem{MPV08}
+M.~Melnikov, A.~Poltoratski and A.~Volberg, \emph{Uniqueness theorems for Cauchy integrals}, Publ. Mat. \textbf{52} (2008), no.~2, 289--314; arXiv:0704.0621.
+
+\bibitem{NToV14}
+F.~Nazarov, X.~Tolsa and A.~Volberg, \emph{On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension~$1$}, Acta Math. \textbf{213} (2014), no.~2, 237--321.
+
+\bibitem{NToV14b}
+F.~Nazarov, X.~Tolsa and A.~Volberg, \emph{The Riesz transform, rectifiability, and removability for Lipschitz harmonic functions}, Publ. Mat. \textbf{58} (2014), no.~2, 517--532; arXiv:1212.5431.
+
+\bibitem{PPT21}
+L.~Prat, C.~Puliatti and X.~Tolsa, \emph{$L^2$-boundedness of gradients of single-layer potentials and uniform rectifiability}, Anal. PDE \textbf{14} (2021), no.~3, 717--791; arXiv:1810.06477.
+
+\bibitem{Rod16}
+R.~Rodiac, \emph{Regularity properties of stationary harmonic functions whose Laplacian is a Radon measure}, SIAM J. Math. Anal. \textbf{48} (2016), no.~4, 2495--2531; arXiv:1504.07457.
+
+\bibitem{SW16}
+L.~Simon and N.~Wickramasekera, \emph{A frequency function and singular set bounds for branched minimal immersions}, Comm. Pure Appl. Math. \textbf{69} (2016), no.~7, 1213--1258; arXiv:1012.5028.
+
+\bibitem{TT12}
+H.~Tavares and S.~Terracini, \emph{Regularity of the nodal set of segregated critical configurations under a weak reflection law}, Calc. Var. Partial Differential Equations \textbf{45} (2012), no.~3--4, 273--317.
+
+\bibitem{Tol25}
+X.~Tolsa, \emph{New criteria for the rectifiability of Radon measures in terms of Riesz transforms}, preprint, 2025, arXiv:2512.14534.
+
+\bibitem{Tol26}
+X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, Proc. Int. Congr. Math. 2026, Vol.~2, 313--340; arXiv:2607.16457.
+
+\bibitem{Wei99}
+G.~S.~Weiss, \emph{Partial regularity for a minimum problem with free boundary}, J. Geom. Anal. \textbf{9} (1999), no.~2, 317--326.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,14 @@
+(4.5) d=3  left 172.4404418719  right 172.4404418719
+(4.5) d=3  left 175.7318588508  right 175.7318588508
+(4.5) d=3  left 453.2245779748  right 453.2245779748
+(4.5) d=4  left 2000.6675795008  right 2000.6675795008
+(4.5) d=4  left 3059.3333914321  right 3059.3333914321
+(4.5) d=4  left 4951.9873741040  right 4951.9873741040
+(9.1) harmonic      right side 5714.57568115  difference 0.0e+00
+(9.1) harmonic      right side 136.42151433  difference -5.7e-14
+(9.1) harmonic      right side 22.01767103  difference -3.6e-15
+(9.1) u = |x_3 - b|  right side 0.25302356  difference 8.7e-15
+(9.1) u = |x_3 - b|  right side 14.52595648  difference 3.6e-15
+(9.1) u = |x_3 - b|  right side 0.12369653  difference 5.6e-16
+(9.1) u = |x_3 - b|  right side 12.41499133  difference 1.8e-15
+all checks passed
