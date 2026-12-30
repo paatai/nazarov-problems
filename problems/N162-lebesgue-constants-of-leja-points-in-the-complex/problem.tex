@@ -12,7 +12,7 @@
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
-% This version is valid if the four checks of the Main Theorem are complete without an error (state 30 December 2026, 9:50 PT: hostile audit 2 not yet complete).
+% Main Theorem: record of the checks in targets/leja-general-2/AUDIT_U.md; its paper is final (version 1.0, two independent paper audits, 30 December 2026).
 
 \title{N162. Lebesgue constants of Leja points in the complex plane}
 \author{Curated by Paata Ivanisvili}
@@ -87,7 +87,7 @@ There is a uniformly perfect compact set $K\subset\C$ with the following propert
 \]
 \end{theoremmain}
 \begin{theoremfin}
-There are absolute constants $C_1,p_0$ and $\kappa_0\in(0,1)$ such that for every even $p\ge p_0$ and all $M\ge M_0(p)$ there are a finite union $K$ of disjoint analytic arcs, uniformly perfect with the constant $\kappa_0$, and an integer $n$ with $\log n\le C_1M/\sqrt p+6\log M$, such that for every Leja sequence of $K$ there is $k<n$ with $|w_n'(x_k)|\le e^{-M}\|w_n\|_K$.
+There are absolute constants $C_1,p_0$ and $\kappa_0\in(0,1)$ such that for every even $p\ge p_0$ and all $M\ge M_0(p)$ there are a finite union $K$ of disjoint analytic arcs in the closed unit disc, uniformly perfect with the constant $\kappa_0$, and an integer $n$ with $\log n\le C_1M/\sqrt p+6\log M$, such that for every Leja sequence of $K$ there is $k<n$ with $|w_n'(x_k)|\le e^{-M}\|w_n\|_K$.
 \end{theoremfin}
 \noindent So for large $M$ the loss is at least the power $n^{c\sqrt p}$, while the constant of uniform perfectness does not depend on $p$. The second inequality of the Main Theorem follows from the first one with $|L_{k,n}(x_n)|=\|w_n\|_K/(|x_n-x_k||w_n'(x_k)|)$.
 
@@ -122,7 +122,7 @@ So we can take $X=1+O(1/p)$.
 The Main Theorem follows from the finite version. In a finite union of arcs one replaces a small part by a small copy of such a set with a larger $p$, and the rest of the arcs by clusters of leaves. By compactness the first $n$ points of the Leja sequences change little if the later changes are small enough. The limit in the Hausdorff metric is $K$. It is a Cantor set, and its constant of uniform perfectness is bounded from below by an absolute constant.
 
 \smallskip\noindent
-\emph{No contradiction to the positive results.} Their constants depend on $K$. Each set in the finite version is a finite union of disjoint analytic arcs, so for this set $\Lambda_n$ grows at most polynomially by (\ref{it:hit}). The theorem says that the exponents are not bounded for sets with the same constant of uniform perfectness. The set $K$ of the Main Theorem is not contained in a finite union of segments or smooth curves, and it is not uniformly disconnected: a layer of $p$ sites cannot be separated into parts at a distance larger than $C/p$ times its diameter, and $p$ is not bounded in the construction.
+\emph{No contradiction to the positive results.} Their constants depend on $K$. Each set in the finite version is a finite union of disjoint analytic arcs, so for this set $\Lambda_n$ grows at most polynomially by (\ref{it:hit}). The finite version shows that there is no bound $\Lambda_n\le Cn^C$ $(n\ge1)$ with a number $C$ that depends only on the constant of uniform perfectness. The set $K$ of the Main Theorem is not contained in a finite union of segments or smooth curves, and it is not uniformly disconnected: a layer of $p$ sites cannot be separated into parts at a distance larger than $C/p$ times its diameter, and $p$ is not bounded in the construction.
 
 \smallskip\noindent
 \emph{Numerical illustration.} In small models with $p\le16$ sites and up to $9$ layers the greedy process was carried out exactly as described ($22$ runs, up to $158429$ leaves). In $18$ runs the returns took place in the predicted order. In $4$ runs, where the difference between the gain of a layer and the descent was only about $0.3$, the order was not exactly the predicted one. The models are too small to show a large exponent. No part of the proof uses them.
@@ -345,7 +345,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 \texttt{targets/leja-complex/AUDIT.md} and \texttt{paper/leja-complex/} (results (\ref{it:circ}) and (\ref{it:key}));\\
 \texttt{targets/leja-smooth-curves/AUDIT.md} and \texttt{targets/leja-complex-5/AUDIT.md} (earlier results contained in (\ref{it:corners}) and (\ref{it:general})).\\
 Paper on the Main Theorem, with complete proofs: Curated by Paata Ivanisvili, \emph{A uniformly perfect plane set whose Leja points have Lebesgue constants of superpolynomial growth}
-(\texttt{paper/\allowbreak leja-superpolynomial-uniformly-perfect/\allowbreak main.pdf}, 28~pp.; draft, paper audits to come).\\
+(\texttt{paper/\allowbreak leja-superpolynomial-uniformly-perfect/\allowbreak main.pdf}, 28~pp.; paper final, passed two independent paper audits).\\
 % ROOM-B56-RECORDS (audit records and papers for the new items: insert before this line)
 Paper on (\ref{it:corners}) and (\ref{it:general}), with complete proofs: Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: sets with corners and uniformly perfect sets}
 (\texttt{paper/\allowbreak leja-planar-sets/\allowbreak main.pdf}, 23~pp.; paper final, passed two independent paper audits). The hostile audit and the blind reconstruction confirmed all statements of (\ref{it:corners}) and (\ref{it:general}). The hostile audit read a proof of

@@ -86,12 +86,12 @@ There is a uniformly perfect compact set $K\subset\C$ with the following propert
 \end{equation}
 \end{theorem}
 
-So $\Lambda_n$ is not bounded by any power of $n$. The set $K$ does not depend on $A$, and the statement holds for every starting point $x_0$ and for every choice of the maximum points in \eqref{leja}. Our set $K$ is totally disconnected, see Remark~\ref{r:cantor}. The second inequality follows from the first one: if $x_n$ is the next Leja point, then $\abs{L_{k,n}(x_n)}=\norm{w_n}/(\abs{x_n-x_k}\abs{w_n'(x_k)})$.
+So $\Lambda_n$ is not bounded by any power of $n$. The set $K$ does not depend on $A$, and the statement holds for every starting point $x_0$ and for every choice of the maximum points in \eqref{leja}. The proof shows that the numbers $n$ can be chosen such that they depend only on $K$ and $A$ and not on the Leja sequence. We do not claim \eqref{main} for all large $n$, and we do not know whether a connected set can have this property, see Section~\ref{ss:open}. Our set $K$ is totally disconnected, see Remark~\ref{r:cantor}. The second inequality follows from the first one: if $x_n$ is the next Leja point, then $\abs{L_{k,n}(x_n)}=\norm{w_n}/(\abs{x_n-x_k}\abs{w_n'(x_k)})$.
 
 Theorem~\ref{t:main} is a consequence of a statement on finite unions of arcs, which contains the main part of the proof.
 
 \begin{theorem}\label{t:finite}
-There are absolute constants $C_1,p_0$ and $\kappa_0\in(0,1)$ with the following property. Let $p\ge p_0$ be an even integer, and let $M$ be an integer that is large enough depending on $p$. Then there are a finite union $K$ of pairwise disjoint analytic arcs, which is uniformly perfect with constant $\kappa_0$, and an integer $n$ with
+There are absolute constants $C_1,p_0$ and $\kappa_0\in(0,1)$ with the following property. Let $p\ge p_0$ be an even integer, and let $M$ be an integer that is large enough depending on $p$. Then there are a finite union $K$ of pairwise disjoint analytic arcs in the closed unit disc, which is uniformly perfect with constant $\kappa_0$, and an integer $n$ with
 \begin{equation}\label{fin1}
 \log n\le C_1\frac M{\sqrt p}+6\log M ,
 \end{equation}
@@ -101,7 +101,7 @@ such that for every Leja sequence $(x_t)$ of $K$ there is $k<n$ with
 \end{equation}
 \end{theorem}
 
-For large $M$ the right side of \eqref{fin2} is at most $n^{-c\sqrt p}\norm{w_n}$ with $c=1/(2C_1)$. So the exponent in a polynomial bound cannot be controlled by the constant of uniform perfectness.
+For large $M$ the right side of \eqref{fin2} is at most $n^{-c\sqrt p}\norm{w_n}$ with $c=1/(2C_1)$, and so $\Lambda_n\ge\frac12n^{c\sqrt p}$, because $\diam K\le2$. (A normalization of $K$ is needed in Theorem~\ref{t:finite}, since \eqref{fin2} is not invariant under dilations.) So there is no bound $\Lambda_n\le Cn^C$ $(n\ge1)$ with a number $C$ that depends only on the constant of uniform perfectness.
 
 \emph{Two consequences.} (a) For regular $K\subset\R$ and all $d>0$ the main theorem of \cite{AN} is the bound $\Lambda_n\le2n\bigl[\frac{\diam K}d\,e^{nG(d)}\bigr]^{9/8}$, where $G(d)$ is the maximum of the Green function of $K$ at the points with distance at most $2d$ from $K$. For the set $K$ of Theorem~\ref{t:main} there is no bound of this form, whatever the exponent and the constant are, also if they may depend on $K$. Since $K$ is uniformly perfect, $G(d)\le Cd^b$ with some $b>0$, see \cite[pp.~562--563]{CT}, and with $d=n^{-1/b}$ such a bound would give a power of $n$.
 
@@ -112,11 +112,11 @@ For large $M$ the right side of \eqref{fin2} is at most $n^{-c\sqrt p}\norm{w_n}
 
 \emph{Polynomial growth.} It is known that $\Lambda_n$ grows at most polynomially for the Leja sequences of the following uniformly perfect sets $K$. Here the outer boundary of $K$ is the boundary of the unbounded component of $\C\setminus K$.
 \begin{itemize}[leftmargin=*]
-\item $K\subset\R$, see \cite{AN}, and \cite{Po} for better exponents; $K$ contained in a circle \cite{PC}.
+\item $K\subset\R$, see \cite{AN}, and \cite{Po} for better exponents; $K$ contained in a circle \cite{PC}, or in a convex arc whose chord directions lie in an angle of size $\frac\pi4$; such an arc may have a dense set of corners \cite{PL}.
 \item The outer boundary of $K$ is contained in a finite plane graph with edges of class $C^4$ and without cusps, or in a finite union of disjoint curves and arcs of class $C^{1,\alpha}$ \cite[Theorems~1 and~2]{PG}. This includes all polygons and all finite unions of line segments. For curves with convex corners see also \cite{PS}, and for the closed disc \cite{Ou,PL}.
 \item $K$ is uniformly disconnected, that is, $K$ is the image of the middle-third Cantor set under a quasiconformal map of the plane \cite[Theorem~3]{PG}.
 \end{itemize}
-Theorem~\ref{t:main} does not contradict these results, because their constants depend on the set. Every set $K$ in Theorem~\ref{t:finite} is a finite union of disjoint analytic arcs. So for each of these sets $\Lambda_n$ does grow at most polynomially. Theorem~\ref{t:finite} says that the exponents are not bounded if $p\to\infty$, although all these sets are uniformly perfect with the same constant $\kappa_0$. The set in Theorem~\ref{t:main} contains structures of this kind for a sequence $p\to\infty$, on smaller and smaller scales. It is not contained in a finite graph, and it is not uniformly disconnected: a layer of $p$ groups of arcs, whose neighbours have a distance of about $1/p$ times the diameter of the layer, cannot be separated into parts at a distance larger than $C/p$ times this diameter.
+Theorem~\ref{t:main} does not contradict these results, because their constants depend on the set. Every set $K$ in Theorem~\ref{t:finite} is a finite union of disjoint analytic arcs. So for each of these sets $\Lambda_n$ does grow at most polynomially. By Theorem~\ref{t:finite} the numbers $C$ in the bounds $\Lambda_n\le Cn^C$ $(n\ge1)$ for these sets are not bounded if $p\to\infty$, although all these sets are uniformly perfect with the same constant $\kappa_0$. The set in Theorem~\ref{t:main} contains structures of this kind for a sequence $p\to\infty$, on smaller and smaller scales. By Theorem~\ref{t:main} it is not contained in a graph or in a union of curves and arcs as in the second item, and it is not uniformly disconnected: a layer of $p$ groups of arcs, whose neighbours have a distance of about $1/p$ times the diameter of the layer, cannot be separated into parts at a distance larger than $C/p$ times this diameter.
 
 \emph{Lower bounds.} Pouchol \cite[Theorem~1.1]{Po} proved $\limsup_n\Lambda_n(W_n(K)/n)^{1/2}\ge2^{-1/2}$ for every compact set of positive capacity, where $W_n(K)$ is the Widom factor of $K$. As far as we know, Theorems~\ref{t:main} and~\ref{t:finite} are new, and no Leja sequence of a uniformly perfect set with superpolynomial Lebesgue constants was known before.
 
@@ -539,7 +539,7 @@ with complex numbers $a_k$ that depend on $I$. On the circle $\abs\zeta=\rho\in(
 \begin{equation}\label{ak}
 \abs{a_k}\le4\,\omega_I\,\mathsf R^{-k}\log\mathsf R\qquad(k\ge1) .
 \end{equation}
-This has two consequences. First, with $\varepsilon_1=C_a\varepsilon_0\log\frac1{\varepsilon_0}$
+This has two consequences. First, let $\varepsilon_1=C_a\varepsilon_0\log\frac1{\varepsilon_0}$. In this definition and in all products $C_a\varepsilon_1$ below the constants $C_a$ are absolute, so that $\varepsilon_1$ and $C_a\varepsilon_1$ are small if $\varepsilon_0$ is small. We have
 \begin{equation}\label{gnear}
 \Bigl|\frac{\gD}{\omega_I}-\log\abs\zeta\Bigr|\le\varepsilon_1\qquad\text{if }\tfrac34\le\abs\zeta\le2 .
 \end{equation}
@@ -807,7 +807,7 @@ For every integer $m\ge1$ there is a constant $A_m$, which depends on $m$, $p$, 
 Then $h(z)\le A_mh(z')$.
 \end{lemma}
 \begin{proof}
-Let $V$ be the set of all $z\in\cU_\mu$ with $\abs z>\rh_{\mu-m-1}$; if $\mu-m-1<-1$, let $V=\cU_\mu$. This is an open annulus or disc (or the exterior of a disc or the plane, if $\mu=M$), from which finitely many pairwise disjoint closed discs in its interior have been removed. So $V$ is connected. The circles in the lemma form a compact set $F\subset V$. By Harnack's theorem there is a constant $A$ that depends only on $V$ and $F$, such that $h(z)\le A\,h(z')$ for all $z,z'\in F$ and all harmonic $h\ge0$ in $V$. It remains to see that there are only finitely many pairs $(V,F)$ up to similarity, if $m$ is fixed. The layers and their trees are obtained from each other by multiplication by powers of $X$. If $\mu<M$ and $\mu-m-1\ge-1$, then $r_\mu^{-1}V$ and $r_\mu^{-1}F$ do not depend on $\mu$ and $M$. If $\mu<M$ and $\mu-m-1<-1$, they depend only on $\mu\in\{-1,\dots,m-1\}$. If $\mu=M$, then $V$ and $F$ contain only the layers $M-m,\dots,M-1$ and the outer clusters (and the central cluster if $M=m$), and they do not depend on $M$ for $M>m$.
+Let $V$ be the set of all $z\in\cU_\mu$ with $\abs z>\rh_{\mu-m-1}$; if $\mu-m-1<-1$, let $V=\cU_\mu$. This is an open annulus or disc (or the exterior of a disc or the plane, if $\mu=M$), from which finitely many pairwise disjoint closed discs in its interior have been removed. So $V$ is connected. The circles in the lemma form a compact set $F\subset V$. By Harnack's theorem there is a constant $A$ that depends only on $V$ and $F$, such that $h(z)\le A\,h(z')$ for all $z,z'\in F$ and all harmonic $h\ge0$ in $V$. It remains to see that there are only finitely many pairs $(V,F)$ up to similarity, if $m$ is fixed. The layers and their trees are obtained from each other by multiplication by powers of $X$. If $\mu<M$ and $\mu-m-1\ge-1$, then $r_\mu^{-1}V$ and $r_\mu^{-1}F$ do not depend on $\mu$ and $M$. If $\mu<M$ and $\mu-m-1<-1$, they depend only on $\mu\in\{-1,\dots,m-1\}$. If $\mu=M$, then $V$ and $F$ contain only the layers $M-m,\dots,M-1$ and the outer clusters, and they do not depend on $M$.
 \end{proof}
 
 \subsection{The order of the points}
@@ -1053,11 +1053,11 @@ Note that $\varepsilon_0$, $\theta$, $\Delta$ and $B$ are absolute constants now
 
 \emph{From $\infty$ into the corridor.} All clusters except the outer ones lie in $\abs z\le1$. The probability that a Brownian motion from $\infty$ hits the arc $\{1.9\,e^{i\varphi}:\abs\varphi\le\frac\alpha4\}$ before it hits $\cD$ is at least the probability that it does so before it hits $\Dc(0,1)$ or an outer cluster. This is a positive number that does not depend on $M$. So it is at least $C^{-1}$.
 
-\emph{Through the corridor.} Let $-1\le\mu\le M-1$. In the coordinate $\log z$ the region $W$ is a rectangle of the width $\alpha$. We start at a point with $\abs z=1.9$, $\abs{\arg z}\le\frac\alpha4$, and we want to reach the arc $\{\abs z=\rh_\mu,\abs{\arg z}\le\frac\alpha4\}$ before we leave $W$. In the coordinate $\log z$ this is a distance of $\log\frac{1.9}{\rh_\mu}\le M\log X+1$. We divide it into $m\le\frac1\alpha(M\log X+1)+1$ equal parts of a length of at most $\alpha$. A Brownian motion that starts at a point $x+iy$ with $\abs y\le\frac\alpha4$ hits the segment $\{x-s+iy':\abs{y'}\le\frac\alpha4\}$, $0<s\le\alpha$, before it leaves the rectangle $(x-2\alpha,x+\alpha)\times(-\frac\alpha2,\frac\alpha2)$ with a probability of at least $c_4$, where $c_4>0$ is an absolute constant, by scaling. All these rectangles lie in the image of $W$, because $p\ge B$ is large, so that $\alpha$ is small, and because $\rh_\mu\ge\rh_{-1}\ge\frac7{10}r_0$. So by the strong Markov property we reach the arc on $\abs z=\rh_\mu$ with a probability of at least $c_4^m$. We have $\log X\le\frac Bp$ and $\frac1\alpha=\frac{\sqrt p}2$. So this probability is at least $C^{-1}\exp(-C_1M/\sqrt p)$ with $C_1=\frac B2\log\frac1{c_4}$.
+\emph{Through the corridor.} Let $-1\le\mu\le M-1$. In the coordinate $\log z$ the region $W$ is a rectangle of the width $\alpha$. We start at a point with $\abs z=1.9$, $\abs{\arg z}\le\frac\alpha4$, and we want to reach the arc $\{\abs z=\rh_\mu,\abs{\arg z}\le\frac\alpha4\}$ before we leave $W$. In the coordinate $\log z$ this is a distance of $\log\frac{1.9}{\rh_\mu}\le M\log X+1$. We divide it into $m\le\frac1\alpha(M\log X+1)+1$ equal parts of a length of at most $\alpha$. A Brownian motion that starts at a point $x+iy$ with $\abs y\le\frac\alpha4$ hits the segment $\{x-s+iy':\abs{y'}\le\frac\alpha4\}$, $0<s\le\alpha$, before it leaves the rectangle $(x-2\alpha,x+\alpha)\times(-\frac\alpha2,\frac\alpha2)$ with a probability of at least $c_4$, where $c_4>0$ is an absolute constant, by scaling. All these rectangles lie in the image of $W$, because $p\ge B$ is so large that $\alpha\le\log\frac{1.95}{1.9}$, and because $\rh_\mu\ge\rh_{-1}\ge\frac7{10}r_0$. So by the strong Markov property we reach the arc on $\abs z=\rh_\mu$ with a probability of at least $c_4^m$. We have $\log X\le\frac Bp$ and $\frac1\alpha=\frac{\sqrt p}2$. So this probability is at least $C^{-1}\exp(-C_1M/\sqrt p)$ with $C_1=\frac B2\log\frac1{c_4}$.
 
 \emph{From the corridor to a cluster.} Let $I$ be a cluster with $\mu=\lambda(I)\le M-1$. Let $h(z)$ be the harmonic measure of $\partial B_I$ at $z$ with respect to $\C\setminus\cD$. The function $h$ is positive and harmonic in $\C\setminus\cD$, in particular in $\cU_{\mu+1}$. On $\partial D(c_I,\frac12R_I)$ it is at least the probability that a Brownian motion hits $B_I$ before it leaves $D(c_I,R_I)$, and this is $\log2/\log\frac{R_I}{s_I}=c_a$. So $h\ge A_1^{-1}c_a$ on the circle $\abs z=\rh_\mu$, by Lemma~\ref{l:harnack} in $\cU_{\mu+1}$ with $m=1$. Together with the first two parts this gives the lower bound for $\omega_I$. For an outer cluster $\omega_I\ge C^{-1}$: if we replace all discs $B_{I'}$ with $\lambda(I')<M$ by the disc $\Dc(0,1)$, which contains them, then $\omega_I$ does not increase, and the new number does not depend on $M$.
 
-By \eqref{NI}, $N\le2N_0=2M^4/\min_I\omega_I$, and this gives \eqref{Nbound} for large $M$.
+By \eqref{NI}, $N\le2N_0=2M^4/\min_I\omega_I$, and this gives \eqref{Nbound} for large $M$; how large, depends on $p$, because $C$ does.
 \end{proof}
 
 \subsection{The depth of the centre}
@@ -1107,7 +1107,7 @@ For $z$ in the central cluster, (iii) and (iv) are not needed, because the layer
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t:finite}]
-Let $\Iout=\emptyset$, and let $K$ be the set \eqref{leaf}. It is a finite union of disjoint analytic arcs, and it is uniformly perfect with the constant $\kappa_0$ by Lemma~\ref{l:up}. The numbers $\varepsilon_0,\theta,\Delta,B$ are absolute constants. So $\kappa_0$, $C_1$ and the lower bound $p_0$ for $p$ are absolute. The other claims are Proposition~\ref{p:depth}. The number $n=N+pM-1$ does not depend on the Leja sequence.
+Let $\Iout=\emptyset$, and let $K$ be the set \eqref{leaf}. It is a finite union of disjoint analytic arcs. They lie in the closed unit disc, because all clusters do. $K$ is uniformly perfect with the constant $\kappa_0$ by Lemma~\ref{l:up}. The numbers $\varepsilon_0,\theta,\Delta,B$ are absolute constants. So $\kappa_0$, $C_1$ and the lower bound $p_0$ for $p$ are absolute. The other claims are Proposition~\ref{p:depth}. The number $n=N+pM-1$ does not depend on the Leja sequence.
 \end{proof}
 
 \section{Proof of Theorem~\ref{t:main}}\label{s:proofmain}
@@ -1233,7 +1233,7 @@ $p$ & $M$ & $X$ & gain & $d$ & clusters & $N$ & unvisited leaves at the first re
 
 Table~\ref{tabnum} shows six of $22$ runs. In $18$ runs the first $pM$ returns took place in the main clusters, exactly one in each of them, in the order of the layers. This includes all $14$ runs with $p\le8$. In the runs of the table all leaves of the layer $0$ had been visited at the first return, and almost all leaves of the next layers, while there were still unvisited leaves in the outer layers. This is the situation of Step~5. In the four other runs, with $p=12$ or $p=16$, the margin was only $0.31$ or $0.37$, and the order was not exactly the predicted one. In the run in the last line of the table, the only one of them that we looked at in detail, one site close to the gap got its second point after the first two sites of the next layer. The proof avoids this with a large margin.
 
-In these models $p$ is so small that the depth of the centre is still smaller than $\log N$. So they show the mechanism, but not a large exponent. The programs are contained in the folder \texttt{code} that belongs to this paper.
+In these models $p$ is so small that the depth of the centre is still smaller than $\log N$. So they show the mechanism, but not a large exponent. The programs, and the commands and the output for the six runs of Table~\ref{tabnum}, are contained in the folder \texttt{code} that belongs to this paper; the other $16$ runs are not recorded there.
 
 \section{Remarks and open questions}\label{s:open}
 

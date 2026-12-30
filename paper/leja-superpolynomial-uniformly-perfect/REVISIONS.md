@@ -2,6 +2,172 @@ Curated by Paata Ivanisvili
 
 # REVISIONS: paper/leja-superpolynomial-uniformly-perfect
 
+## Version 1.0, 30 December 2026, 10:56 PT (FINAL)
+
+Base: version 0.91, `main.tex` md5 c62217dc404cc824e9ef58ee66a6c72d. New: md5 7c596c564904d9421037a6148e71b3f6. Fixes of the two paper audits (`AUDIT_paper_1.md` = A1, `AUDIT_paper_2.md` = A2) and four optional items. No error was found in a proof. The only change in a theorem is the normalization in Theorem 2 ("in the closed unit disc"), which the proof gives. No number of a theorem, lemma, equation or table changed. Each old text occurred exactly once.
+
+### 1. Theorem 2
+
+*A1-M1, minor.* Normalization of K: "in the closed unit disc".
+
+Old:
+```latex
+Then there are a finite union $K$ of pairwise disjoint analytic arcs, which is uniformly perfect with constant $\kappa_0$, and an integer $n$ with
+```
+New:
+```latex
+Then there are a finite union $K$ of pairwise disjoint analytic arcs in the closed unit disc, which is uniformly perfect with constant $\kappa_0$, and an integer $n$ with
+```
+
+### 1b. end of Section 6, proof of Theorem 2
+
+*A1-M1, minor.* One sentence of proof for the normalization.
+
+Old:
+```latex
+It is a finite union of disjoint analytic arcs, and it is uniformly perfect with the constant $\kappa_0$ by Lemma~\ref{l:up}.
+```
+New:
+```latex
+It is a finite union of disjoint analytic arcs. They lie in the closed unit disc, because all clusters do. $K$ is uniformly perfect with the constant $\kappa_0$ by Lemma~\ref{l:up}.
+```
+
+### 2. Section 1.2, after Theorem 2
+
+*A1-M1, A2-1, minor.* What follows from Theorem 2: no bound C n^C with C depending on the constant of uniform perfectness only; the lower bound for the Lebesgue constant; why a normalization is needed.
+
+Old:
+```latex
+For large $M$ the right side of \eqref{fin2} is at most $n^{-c\sqrt p}\norm{w_n}$ with $c=1/(2C_1)$. So the exponent in a polynomial bound cannot be controlled by the constant of uniform perfectness.
+```
+New:
+```latex
+For large $M$ the right side of \eqref{fin2} is at most $n^{-c\sqrt p}\norm{w_n}$ with $c=1/(2C_1)$, and so $\Lambda_n\ge\frac12n^{c\sqrt p}$, because $\diam K\le2$. (A normalization of $K$ is needed in Theorem~\ref{t:finite}, since \eqref{fin2} is not invariant under dilations.) So there is no bound $\Lambda_n\le Cn^C$ $(n\ge1)$ with a number $C$ that depends only on the constant of uniform perfectness.
+```
+
+### 3. Section 1.3, after the list
+
+*A2-1, minor.* The same correction: not "the exponents are not bounded".
+
+Old:
+```latex
+Theorem~\ref{t:finite} says that the exponents are not bounded if $p\to\infty$, although all these sets are uniformly perfect with the same constant $\kappa_0$.
+```
+New:
+```latex
+By Theorem~\ref{t:finite} the numbers $C$ in the bounds $\Lambda_n\le Cn^C$ $(n\ge1)$ for these sets are not bounded if $p\to\infty$, although all these sets are uniformly perfect with the same constant $\kappa_0$.
+```
+
+### 4. Section 1.3, after the list
+
+*A1-M2, minor.* "not contained in a finite graph" was false (a totally disconnected compact plane set lies on a Jordan arc); true for the graphs, curves and arcs of the list.
+
+Old:
+```latex
+It is not contained in a finite graph, and it is not uniformly disconnected:
+```
+New:
+```latex
+By Theorem~\ref{t:main} it is not contained in a graph or in a union of curves and arcs as in the second item, and it is not uniformly disconnected:
+```
+
+### 5. Section 4.1, before (4.4)
+
+*A2-2, minor.* The constants in eps_1 and in the products C_a eps_1 are absolute (by Section 1.5 they could have depended on eps_0).
+
+Old:
+```latex
+This has two consequences. First, with $\varepsilon_1=C_a\varepsilon_0\log\frac1{\varepsilon_0}$
+```
+New:
+```latex
+This has two consequences. First, let $\varepsilon_1=C_a\varepsilon_0\log\frac1{\varepsilon_0}$. In this definition and in all products $C_a\varepsilon_1$ below the constants $C_a$ are absolute, so that $\varepsilon_1$ and $C_a\varepsilon_1$ are small if $\varepsilon_0$ is small. We have
+```
+
+### 6. Section 8, last sentence
+
+*A2-3, minor.* Which runs are recorded in the folder code.
+
+Old:
+```latex
+The programs are contained in the folder \texttt{code} that belongs to this paper.
+```
+New:
+```latex
+The programs, and the commands and the output for the six runs of Table~\ref{tabnum}, are contained in the folder \texttt{code} that belongs to this paper; the other $16$ runs are not recorded there.
+```
+
+### 7. proof of Lemma 5.1, last sentence
+
+*A1-C1, A2-4, cosmetic.* The central cluster never occurs for mu = M.
+
+Old:
+```latex
+and the outer clusters (and the central cluster if $M=m$), and they do not depend on $M$ for $M>m$.
+```
+New:
+```latex
+and the outer clusters, and they do not depend on $M$.
+```
+
+### 8. Section 1.2, after Theorem 1
+
+*A1-O2 (A2, Section 2, item 1), optional.* The numbers n do not depend on the Leja sequence; what is not claimed. Reason: The proof gives it (n_j depends only on K); audit 2 uses the same fact. The introduction now says itself what is not claimed.
+
+Old:
+```latex
+The set $K$ does not depend on $A$, and the statement holds for every starting point $x_0$ and for every choice of the maximum points in \eqref{leja}.
+```
+New:
+```latex
+The set $K$ does not depend on $A$, and the statement holds for every starting point $x_0$ and for every choice of the maximum points in \eqref{leja}. The proof shows that the numbers $n$ can be chosen such that they depend only on $K$ and $A$ and not on the Leja sequence. We do not claim \eqref{main} for all large $n$, and we do not know whether a connected set can have this property, see Section~\ref{ss:open}.
+```
+
+### 9. Section 1.3, first item of the list
+
+*A2-O1, optional.* One more class with polynomial growth: convex arcs [PL]. Reason: Completeness of the list of known cases; compared with the abstract of [PL].
+
+Old:
+```latex
+$K$ contained in a circle \cite{PC}.
+```
+New:
+```latex
+$K$ contained in a circle \cite{PC}, or in a convex arc whose chord directions lie in an angle of size $\frac\pi4$; such an arc may have a dense set of corners \cite{PL}.
+```
+
+### 10. proof of Lemma 6.1, through the corridor
+
+*A2-O2 (A1, Section 4, item 8), optional.* The condition on alpha written out. Reason: Both audits computed this condition; it is satisfied, because B_0 >= 24 e^10.
+
+Old:
+```latex
+because $p\ge B$ is large, so that $\alpha$ is small, and because
+```
+New:
+```latex
+because $p\ge B$ is so large that $\alpha\le\log\frac{1.95}{1.9}$, and because
+```
+
+### 11. end of the proof of Lemma 6.1
+
+*A2-O3, optional.* The lower bound for M depends on p. Reason: One clause that prevents a misreading of "large M".
+
+Old:
+```latex
+and this gives \eqref{Nbound} for large $M$.
+```
+New:
+```latex
+and this gives \eqref{Nbound} for large $M$; how large, depends on $p$, because $C$ does.
+```
+
+### Not applied
+
+- A1, O1: a remark that for every fixed tau in (0,1] the same proof gives a set K_tau for all tau-Leja sequences. Reason: only one reader has checked it. The complete text and proof are in `AUDIT_paper_1.md`, Section 3.
+- A2, optional item 4: a column with the margin in Table 3. Reason: it is the difference of two neighbouring columns.
+- A2, Section 5: a line on page 25 that seems to be 3 pt too long. Reason: TeX reports no overfull box; the extraction of the ligature "ff" gives a wrong width.
+
 ## Version 0.91, 30 December 2026, 10:11 PT
 
 Base: version 0.9, `main.tex` md5 e3e70293fadb5adc031a34f6c6f955dc. New: md5 c62217dc404cc824e9ef58ee66a6c72d. 18 replacements; each old text occurred exactly once, and applied in this order they give the new file. No statement of a theorem, proposition or lemma was changed. No number of a theorem, lemma, equation or table changed; Section 9.3 is now Section 9.2.

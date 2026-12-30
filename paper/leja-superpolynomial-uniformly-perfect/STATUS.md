@@ -2,26 +2,61 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/leja-superpolynomial-uniformly-perfect
 
-**Status: DRAFT, paper audit pending**
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-*A uniformly perfect plane set whose Leja points have Lebesgue constants of superpolynomial growth*. Version 0.91, 30 December 2026, 10:11 PT. Problem N162 (solved, the answer is no; after V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), arXiv:2111.04607, Section 2). Written by the constructor of the result.
+*A uniformly perfect plane set whose Leja points have Lebesgue constants of superpolynomial growth*. **Version 1.0, final**, 30 December 2026, 10:56 PT. Problem N162 (solved, the answer is no; after V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), arXiv:2111.04607, Section 2).
 
 | | |
 |---|---|
-| Pages | 28, 11 references, `amsart`, one TikZ picture, 3 tables |
-| `main.tex` | md5 c62217dc404cc824e9ef58ee66a6c72d (version 0.9: e3e70293fadb5adc031a34f6c6f955dc) |
-| Build | three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull or underfull boxes |
-| Source | `targets/leja-general-2/constructor_A2_up.md`, md5 17bed3ac62c782bebee8254feac3065b, with `constructor_A2_up_errata.md`, version 2 |
-| Checks of the source | `targets/leja-general-2/AUDIT_U.md`: two hostile audits (Theorem 12 VALID), one blind reconstruction of level 2 (all statements PROVED) |
-| Programs | `code/` (only for the illustration in Section 8 and for Remark 2.5), unchanged |
+| Pages | 28, 11 references |
+| `main.tex` | md5 7c596c564904d9421037a6148e71b3f6 |
+| version 0.91, read by both auditors | md5 c62217dc404cc824e9ef58ee66a6c72d |
+| `AUDIT_paper_1.md` (A1) | md5 8ea3640ce12e71139823e9dc58fabddc: 0 fatal, 0 major, 2 minor, 1 cosmetic |
+| `AUDIT_paper_2.md` (A2) | md5 ff34812a626d1f56613c89b84ef08821: 0 fatal, 0 major, 3 minor, 1 cosmetic; its own programs were not delivered |
+| `code_audit1/` | 15 further runs of the packaged program, made for this merge |
+
+**Readers.** Both auditors derived every proof with all constants and found no error in a proof. No theorem became weaker, no proof changed, no number of a statement or formula changed. The merger is the author of audit 1. All readers are automated readers, not human referees.
 
 ## Main results
 
-- **Theorem 1** (Theorem 12 of the target). There is a uniformly perfect compact K in the plane such that for every Leja sequence of K and every A > 0 there are infinitely many n with min_{k<n}|w_n'(x_k)| <= n^{-A}||w_n||, hence Lambda_n >= n^A/diam K. K is totally disconnected (Remark 7.3).
-- **Theorem 2** (Proposition 10 and Lemma 11 of the target). Finite unions of arcs, uniformly perfect with one absolute constant, with log n <= C_1 M/sqrt(p) + 6 log M and a loss of at least e^M.
-- Consequences in Section 1.2: no bound of the form of the source for this K, whatever the exponent; no Key Lemma with a power of D/delta for the pieces of its Leja sequences.
+- **Theorem 1.** There is a uniformly perfect compact K in the plane such that for every Leja sequence of K and every A > 0 there are infinitely many n with min_(k<n)|w_n'(x_k)| <= n^(-A)||w_n||, hence Lambda_n >= n^A/diam K. K is totally disconnected.
+- **Theorem 2.** Finite unions of arcs in the closed unit disc, uniformly perfect with one absolute constant, with log n <= C_1 M/sqrt(p) + 6 log M and a loss of at least e^M.
+- **Not claimed:** the inequality for all large n; connected sets; a rate; tau-Leja sequences with tau < 1.
 
-## The issues of the two hostile audits of the target
+## Fixes of the two audits (all applied)
+
+| No. | Source | Class | Place | What |
+|---|---|---|---|---|
+| 1 | A1-M1 | minor | Theorem 2 | normalization of K: "in the closed unit disc" |
+| 1b | A1-M1 | minor | end of Section 6, proof of Theorem 2 | one sentence of proof for the normalization |
+| 2 | A1-M1, A2-1 | minor | Section 1.2, after Theorem 2 | what follows from Theorem 2: no bound C n^C with C depending on the constant of uniform perfectness only; the lower bound for the Lebesgue constant; why a normalization is needed |
+| 3 | A2-1 | minor | Section 1.3, after the list | the same correction: not "the exponents are not bounded" |
+| 4 | A1-M2 | minor | Section 1.3, after the list | "not contained in a finite graph" was false (a totally disconnected compact plane set lies on a Jordan arc); true for the graphs, curves and arcs of the list |
+| 5 | A2-2 | minor | Section 4.1, before (4.4) | the constants in eps_1 and in the products C_a eps_1 are absolute (by Section 1.5 they could have depended on eps_0) |
+| 6 | A2-3 | minor | Section 8, last sentence | which runs are recorded in the folder code |
+| 7 | A1-C1, A2-4 | cosmetic | proof of Lemma 5.1, last sentence | the central cluster never occurs for mu = M |
+
+## Optional items (applied)
+
+| No. | Source | Place | What |
+|---|---|---|---|
+| 8 | A1-O2 (A2, Section 2, item 1) | Section 1.2, after Theorem 1 | the numbers n do not depend on the Leja sequence; what is not claimed |
+| 9 | A2-O1 | Section 1.3, first item of the list | one more class with polynomial growth: convex arcs [PL] |
+| 10 | A2-O2 (A1, Section 4, item 8) | proof of Lemma 6.1, through the corridor | the condition on alpha written out |
+| 11 | A2-O3 | end of the proof of Lemma 6.1 | the lower bound for M depends on p |
+
+**Not applied** (reasons also in `REVISIONS.md`):
+- A1, O1 (for every fixed tau in (0,1] a set K_tau that works for all tau-Leja sequences): the proof is complete in `AUDIT_paper_1.md`, but only one reader has seen it. It can be added in a later version after a second check.
+- A2, optional item 4 (a column "margin" in Table 3): the two numbers, gain and d, stand side by side in the table.
+- A2, Section 5, "one line on page 25 is about 3 pt too long": TeX reports no overfull box, also with a tolerance of 0.1 pt; the 3 pt come from the ligature "ff" in the text extraction.
+
+**Checks of the merger.** The text of the new PDF was compared word by word with version 0.91: only the listed places differ. All 131 labels have the same numbers. Item 9: abstract of `paper/leja-plane` ([PL]). Item 10: B_0 >= 24 e^10 in the proof of Lemma 2.4, so alpha < 0.002. Section 8: the parameters of the 16 runs outside of Table 3 are not known to the merger; instead of them `code_audit1/more_runs.txt` has 15 documented runs with p = 4, 6, 8, 12, 16 and margins from 0.22 to 0.78. In all 15 the first pM returns are in the main clusters, layer after layer.
+
+## Older records (version 0.91)
+
+Source: `targets/leja-general-2/constructor_A2_up.md` (md5 17bed3ac62c782bebee8254feac3065b) with `constructor_A2_up_errata.md`; checks of the source: `targets/leja-general-2/AUDIT_U.md`.
+
+### The issues of the two hostile audits of the target
 
 | Issue | Place in the paper | Since |
 |---|---|---|
@@ -36,7 +71,7 @@ Curated by Paata Ivanisvili
 | A1 F3, Harnack constants | Lemma 5.1 | 0.9 |
 | A1 F6, K totally disconnected | Remark 7.3(b); after Theorem 1 | 0.9; 0.91 |
 
-## Correspondence with the target
+### Correspondence with the target
 
 | Paper | Target | Remarks |
 |---|---|---|
@@ -52,23 +87,13 @@ Curated by Paata Ivanisvili
 
 Notation: P_0, g, D_I, Lambda, Lambda_1, K_I, h_I of the target are B, Delta, N_I, L, R (sans serif), J_I, chi_I in the paper.
 
-## What a paper auditor should attack
-
-1. Lemma 3.1(b): new form, read only by the writer.
-2. Lemma 5.1: is every use of Harnack's inequality in Section 5 and in Lemma 6.1 of this form? (m = 1 in Steps 3, 4 and in Lemma 6.1; m = k_1+4 in Step 5.)
-3. Steps 3 to 5 of Proposition 5.2: constants independent of M and of the layer.
-4. Order of the constants (Table 1): theta and Delta depend only on eps_0; the numbers log(1/theta) cancel in Step 6.
-5. Lemma 4.4: the constants C_a do not depend on theta, Delta, p, G.
-6. Lemma 6.1: the way through the corridor (strong Markov property), and Lemma 7.1(c) for small r with (E1), (E2). Both proofs are written in a new form.
-7. Section 1.3: the comparison with the positive results.
-
-## Points without a proof in the paper
+### Points without a proof in the paper
 
 - Theorems quoted from other papers: Section 1.1 to 1.3 and 9.2 (all from published papers, from the preprint of Pouchol, or from final papers of this project). None of them is used in the proofs of Theorems 1 and 2. The consequences (a), (b) in Section 1.2 use the Hoelder continuity of the Green function (Carleson, Totik), the distances of the nodes ([PS], Section 2.3) and an inequality of the source.
 - Section 1.4 explains the mechanism without proofs. Section 9.1 is a remark on the method.
 - Section 8: 22 runs of small models; 18 with the predicted order, 4 not. The six runs of Table 3 were repeated with the packaged program on 30 December 2026.
 - The mention of the unaudited Theorem 10 (`constructor_A2_single.md`) in Section 9.2 of version 0.9 has been deleted. Nothing in the paper refers to Theorems 8, 9, 10 of the target.
 
-## References
+### References
 
 The data of all entries are copied from the final papers `leja-planar-sets` and `leja-graphs-cantor` of this project; their STATUS files say which sources were opened. For this paper I did not open them again.
