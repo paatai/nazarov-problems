@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+d=5 pi0=0.314922992 lambda=0.625922919 A0 in [0.439145831352,0.439145831352]: all rho>0, chi in [0,6.0000]: 402 rho-cells, 68340 cells (22689 not admissible), fails 0, smallest accepted lower bound 0.331
+d=4 pi0=1.276530264 lambda=0.638792949 A0 in [0.548932289190,0.548932289190]: all rho>0, chi in [0,3.8197]: 1502 rho-cells, 261788 cells (73675 not admissible), fails 0, smallest accepted lower bound 6.79e-07

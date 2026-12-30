@@ -1,0 +1,26 @@
+Curated by Paata Ivanisvili
+Run of the repaired program (with log of all boxes; the decisions are the same), 1 thread, 29-30 December 2026:
+Wed Dec 30 07:57:34 AM UTC 2026
+3242802 start boxes, m from 1e-06 to 1.6
+boxes 730333, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.000096 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+Wed Dec 30 08:08:56 AM UTC 2026
+finished
+real	11m21.908s
+
+Independent checker own_h1_check.cpp on the logged boxes:
+start boxes 3242802, leaves 3290793
+(1) start boxes cover D (m from 1e-06 to 1.600001): yes
+(2) leaves tile all start boxes: yes (0 exceptions)
+(3) excluded leaves checked: 2560460   (4) accepted leaves checked: 730333, evaluated twice (finer cells): 2, smallest lower bound of H/m2^2: 0.00104
+STATEMENT (C) CONFIRMED
+
+Run of the repaired file itself (cert_N121_d3_sb_iv_repaired.cpp, md5 82f77fc8faef26d46e9763ba666092d2, 1 thread):
+Wed Dec 30 12:17:51 AM PST 2026
+3242802 start boxes, m from 1e-06 to 1.6
+boxes 730333, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.000096 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+Wed Dec 30 12:28:52 AM PST 2026
+finished

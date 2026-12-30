@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+mode N         initial boxes   576  processed      926  accepted: {'inequality': 463, 't<0': 288}  FAILED 0  (0 s)
+mode Z         initial boxes   384  processed     7236  accepted: {'outside': 152, 'inequality': 2708, 'm>2.1': 491, 't<0': 459}  FAILED 0  (1 s)
+mode C corner  initial boxes   960  processed   649126  accepted: {'outside': 733, 't<0': 1005, 'm>2.1': 13334, 'inequality': 309971}  FAILED 0  (6 s)
+mode B corner  initial boxes   960  processed   171872  accepted: {'outside': 255, 'first-order condition': 68504, 't<0': 3491, 'inequality': 14166}  FAILED 0  (3 s)
+mode B main    initial boxes  2768  processed   322752  accepted: {'first-order condition': 25241, 'inequality': 112581, 'outside': 2537, 't<0': 22401}  FAILED 0  (14 s)
+mode C main    initial boxes  2768  processed   602988  accepted: {'inequality': 263931, 'outside': 3241, 'm>2.1': 21289, 't<0': 14417}  FAILED 0  (26 s)

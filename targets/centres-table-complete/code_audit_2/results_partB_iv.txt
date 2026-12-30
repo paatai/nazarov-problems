@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+
+t'(chi)<0 on [.7,1.2]                                      proved, 63 intervals
+D<0 on [.7,1.02531]                                        proved, 71 intervals
+D>0 on [1.025314,1.2]                                      proved, 73 intervals
+V/t at 1.02531212: [0.2549583471441015724025612243, 0.2549583471441015724025612243] [0.2549583471441015724025943116, 0.2549583471441015724025943116]
+Gamma<0.2549583472 proved
+(P1): (*) and (B.8) for one q, chi in [.7,1.2]             proved, 19 intervals
+(B.8) for chi=1.2, q=q2
+(P3): right side of (B.6)<0, t=.372, q in [q2,1.5607]      proved, 833 intervals
+(P4): right side of (B.6)<0, q=q2, t in [.372,t2]          proved, 29 intervals
+U_1(.475) <= [0.1117013401309237577232740021, 0.1117013401309237577232740021]  .475*Gamma >= [0.1211052148249999999999997719, 0.1211052148249999999999997719]
+ALL STATEMENTS (P1)-(P5) PROVED AGAIN

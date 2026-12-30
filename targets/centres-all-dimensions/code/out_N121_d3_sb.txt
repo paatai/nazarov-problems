@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+
+1) g++ -O2 -pthread -ffp-contract=off cert_N121_d3_sb_iv_log.cpp -o cert_sb_iv_log ; ./cert_sb_iv_log 1 1e-6 1.6 - boxes      (md5 of the program: 5cc995dcefabe929f3001d8940f65df6)
+Wed Dec 30 01:54:40 AM PST 2026
+3242802 start boxes, m from 9.9999999999999995e-07 to 1.6000000000000001
+boxes 729232, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.000226 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+Wed Dec 30 02:06:14 AM PST 2026
+real time: 11m34.508s
+
+2) g++ -O2 -frounding-math -ffp-contract=off check_N121_d3_sb_boxes.cpp -o check_sb ; ./check_sb boxes_starts.bin boxes_leaves.bin      (md5 of the program: 383595ef40e99376211db8da42145f77)
+start boxes 3242802, leaves 3289530
+(1) start boxes cover D (m from 1e-06 to 1.600001): yes
+(2) leaves tile all start boxes: yes (0 exceptions)
+(3) excluded leaves checked: 2560298   (4) accepted leaves checked: 729232, evaluated twice (finer cells): 2, smallest lower bound of H/m2^2: 0.00104
+STATEMENT (C) CONFIRMED
+real time: 2m30.912s

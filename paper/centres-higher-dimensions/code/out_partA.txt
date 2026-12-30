@@ -1,0 +1,49 @@
+Curated by Paata Ivanisvili
+Run of 30 December 2026 on one processor.
+Command: python3 partA_radius.py ; python3 -u partA_small.py ; g++ -O2 -frounding-math -ffp-contract=off partA_main.cpp -o main3 ; ./main3 ; g++ -O2 -frounding-math -ffp-contract=off partA_ends.cpp -o ends ; ./ends
+
+--- partA_radius.py
+values at s = -3/5, 0, 3/5: [-0.319597 +/- 3.39e-7] [-0.0214967 +/- 2.64e-8] [-0.0148941 +/- 3.80e-8]
+E(s) < -1/500 for -3/5 <= s <= 3/5: PROVED, 6000 pieces, largest upper bound -0.0126
+
+--- partA_small.py
+Part 1 PROVED: A_1(-.99) = [0.268 +/- 7.38e-4], A_1'(-.99) = [-5.2 +/- 0.0564], 100(f(.01)-1) = [0.25042 +/- 2.99e-6], A_1(-.9) = [0.158 +/- 6.02e-4], A_1'(-.9) = [-0.42 +/- 2.87e-3], A_1(-.1) = [0.0951 +/- 6.08e-5], A_1'(-.1) = [-0.0037 +/- 8.06e-5]   (0 s)
+   rho up to 1.02663, step 0.00400, N 800   (1 s)
+   rho up to 1.05863, step 0.00400, N 400   (1 s)
+   rho up to 1.09063, step 0.00400, N 800   (2 s)
+   rho up to 1.12063, step 0.00200, N 3200   (3 s)
+ALL PROVED: Part 1 and Part 2 (1.002504 <= rho <= 1.12050, 32 intervals, smallest margin 0.00014)
+
+--- partA_main.cpp
+S up to 0.10: proved, 8 boxes in the last strip
+S up to 0.20: proved, 20 boxes in the last strip
+S up to 0.30: proved, 176 boxes in the last strip
+S up to 0.40: proved, 276 boxes in the last strip
+S up to 0.50: proved, 520 boxes in the last strip
+S up to 0.60: proved, 112 boxes in the last strip
+S up to 0.70: proved, 150 boxes in the last strip
+S up to 0.72: proved, 209 boxes in the last strip
+(B), A > 0.0201 for 0 <= S <= .72 and G <= .6: PROVED, 5091 boxes, 0 failures, 0 undefined values
+
+--- partA_ends.cpp
+eta up to 0.0277: proved, 28054 boxes
+eta up to 0.0554: proved, 11840 boxes
+eta up to 0.0832: proved, 10080 boxes
+eta up to 0.1109: proved, 10516 boxes
+eta up to 0.1386: proved, 9280 boxes
+eta up to 0.1663: proved, 8794 boxes
+eta up to 0.1941: proved, 8672 boxes
+eta up to 0.2218: proved, 8746 boxes
+eta up to 0.2495: proved, 8954 boxes
+eta up to 0.2772: proved, 9202 boxes
+eta up to 0.3050: proved, 9068 boxes
+eta up to 0.3327: proved, 8800 boxes
+eta up to 0.3604: proved, 8726 boxes
+eta up to 0.3881: proved, 8740 boxes
+eta up to 0.4159: proved, 9170 boxes
+eta up to 0.4436: proved, 10014 boxes
+eta up to 0.4713: proved, 12036 boxes
+eta up to 0.4990: proved, 19934 boxes
+eta up to 0.5268: proved, 12810 boxes
+eta up to 0.5545: proved, 4646 boxes
+(C), F - cost > -0.020 for .56 <= G <= .6, 0 <= eta <= .5545: PROVED, 218082 boxes, 0 failures, 0 undefined values

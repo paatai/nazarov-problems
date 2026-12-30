@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+polygons 20000, max D - D6 = -0.000213, inequalities tested 269156, smallest slack 0.000213

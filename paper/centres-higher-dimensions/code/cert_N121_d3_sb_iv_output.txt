@@ -1,0 +1,248 @@
+Curated by Paata Ivanisvili
+
+Output of the program cert_N121_d3_sb_iv.cpp for 10^-6 <= m <= 1.6, divided into 17 parts.
+
+Source: cert_N121_d3_sb_iv.cpp, md5 409aefb51e5de90b919705446b1ee068; all 17 parts were run with the same binary, compiled once from this source on 30 December 2026 at 00:31 PT:
+  g++ -O2 -pthread -ffp-contract=off cert_N121_d3_sb_iv.cpp -o cert_sb_iv
+Compiler g++ 13.3.0, C library glibc 2.39, 64-bit Linux.  One thread for each part, two parts at a time, lowest priority on a machine
+that was shared with other computations; so "user" is the computing time, and "real" is much longer.
+Arguments: number of threads, lower and upper end of m, file for the boxes with the smallest margins.  The progress lines go to the second output.
+A part is proved if it says "open boxes 0" and "PROVED (interval arithmetic)".  The line "... start boxes, m from ... to ..."
+shows the two ends of m with all digits: neighbouring parts have the same floating point number as common end.
+Sum: 3310128 start boxes, 743945 boxes with (P), 0 open boxes, 0 rejections; computing time 26.5 minutes.
+
+Wed Dec 30 12:51:22 AM PST 2026
+$ ./cert_sb_iv 1 1e-6 3e-6 m_1e-6_3e-6.box 2> m_1e-6_3e-6.err
+661626 start boxes, m from 9.9999999999999995e-07 to 3.0000000000000001e-06
+boxes 27729, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.050699 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+
+real	9m38.747s
+user	1m53.074s
+sys	0m0.477s
+Wed Dec 30 01:01:01 AM PST 2026
+
+------------------------------------------------------------
+
+Wed Dec 30 12:58:02 AM PST 2026
+$ ./cert_sb_iv 1 3e-6 1e-5 m_3e-6_1e-5.box 2> m_3e-6_1e-5.err
+601730 start boxes, m from 3.0000000000000001e-06 to 1.0000000000000001e-05
+boxes 26919, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.010105 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+
+real	7m14.943s
+user	1m42.067s
+sys	0m1.344s
+Wed Dec 30 01:05:17 AM PST 2026
+
+------------------------------------------------------------
+
+Wed Dec 30 01:01:01 AM PST 2026
+$ ./cert_sb_iv 1 1e-5 3e-5 m_1e-5_3e-5.box 2> m_1e-5_3e-5.err
+462536 start boxes, m from 1.0000000000000001e-05 to 3.0000000000000001e-05
+boxes 22696, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.024423 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+
+real	4m35.367s
+user	1m19.336s
+sys	0m0.572s
+Wed Dec 30 01:05:37 AM PST 2026
+
+------------------------------------------------------------
+
+Wed Dec 30 01:05:18 AM PST 2026
+$ ./cert_sb_iv 1 3e-5 1e-4 m_3e-5_1e-4.box 2> m_3e-5_1e-4.err
+410655 start boxes, m from 3.0000000000000001e-05 to 0.0001
+boxes 21561, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.001055 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+
+real	4m17.153s
+user	1m11.756s
+sys	0m0.383s
+Wed Dec 30 01:09:35 AM PST 2026
+
+------------------------------------------------------------
+
+Wed Dec 30 01:05:37 AM PST 2026
+$ ./cert_sb_iv 1 1e-4 3e-4 m_1e-4_3e-4.box 2> m_1e-4_3e-4.err
+310562 start boxes, m from 0.0001 to 0.00029999999999999997
+boxes 20504, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.021223 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+
+real	3m57.462s
+user	1m0.080s
+sys	0m0.349s
+Wed Dec 30 01:09:34 AM PST 2026
+
+------------------------------------------------------------
+
+Wed Dec 30 01:09:34 AM PST 2026
+$ ./cert_sb_iv 1 3e-4 1e-3 m_3e-4_1e-3.box 2> m_3e-4_1e-3.err
+265499 start boxes, m from 0.00029999999999999997 to 0.001
+boxes 18882, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.023558 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+
+real	4m57.855s
+user	0m57.879s
+sys	0m0.307s
+Wed Dec 30 01:14:32 AM PST 2026
+
+------------------------------------------------------------
+
+Wed Dec 30 01:09:35 AM PST 2026
+$ ./cert_sb_iv 1 1e-3 2e-3 m_1e-3_2e-3.box 2> m_1e-3_2e-3.err
+55440 start boxes, m from 0.001 to 0.002
+boxes 56254, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.015146 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+
+real	7m1.860s
+user	1m24.456s
+sys	0m0.233s
+Wed Dec 30 01:16:37 AM PST 2026
+
+------------------------------------------------------------
+
+Wed Dec 30 01:14:32 AM PST 2026
+$ ./cert_sb_iv 1 2e-3 4e-3 m_2e-3_4e-3.box 2> m_2e-3_4e-3.err
+55440 start boxes, m from 0.002 to 0.0040000000000000001
+boxes 56139, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.119499 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+
+real	6m25.777s
+user	1m8.126s
+sys	0m0.150s
+Wed Dec 30 01:20:58 AM PST 2026
+
+------------------------------------------------------------
+
+Wed Dec 30 01:16:38 AM PST 2026
+$ ./cert_sb_iv 1 4e-3 7e-3 m_4e-3_7e-3.box 2> m_4e-3_7e-3.err
+46200 start boxes, m from 0.0040000000000000001 to 0.0070000000000000001
+boxes 46681, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.103806 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+
+real	5m42.035s
+user	1m1.004s
+sys	0m0.232s
+Wed Dec 30 01:22:20 AM PST 2026
+
+------------------------------------------------------------
+
+Wed Dec 30 01:21:00 AM PST 2026
+$ ./cert_sb_iv 1 7e-3 0.012 m_7e-3_0.012.box 2> m_7e-3_0.012.err
+43120 start boxes, m from 0.0070000000000000001 to 0.012
+boxes 43457, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.050120 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+
+real	5m0.398s
+user	0m53.565s
+sys	0m0.149s
+Wed Dec 30 01:26:01 AM PST 2026
+
+------------------------------------------------------------
+
+Wed Dec 30 01:22:20 AM PST 2026
+$ ./cert_sb_iv 1 0.012 0.02 m_0.012_0.02.box 2> m_0.012_0.02.err
+43120 start boxes, m from 0.012 to 0.02
+boxes 43426, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.063630 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+
+real	5m37.081s
+user	1m9.800s
+sys	0m0.247s
+Wed Dec 30 01:27:57 AM PST 2026
+
+------------------------------------------------------------
+
+Wed Dec 30 01:26:01 AM PST 2026
+$ ./cert_sb_iv 1 0.02 0.035 m_0.02_0.035.box 2> m_0.02_0.035.err
+46200 start boxes, m from 0.02 to 0.035000000000000003
+boxes 46589, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.021801 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+
+real	5m52.658s
+user	0m53.458s
+sys	0m0.194s
+Wed Dec 30 01:31:54 AM PST 2026
+
+------------------------------------------------------------
+
+Wed Dec 30 01:27:57 AM PST 2026
+$ ./cert_sb_iv 1 0.035 0.06 m_0.035_0.06.box 2> m_0.035_0.06.err
+43120 start boxes, m from 0.035000000000000003 to 0.059999999999999998
+boxes 43737, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.000693 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+
+real	5m48.523s
+user	1m9.307s
+sys	0m0.202s
+Wed Dec 30 01:33:46 AM PST 2026
+
+------------------------------------------------------------
+
+Wed Dec 30 01:31:54 AM PST 2026
+$ ./cert_sb_iv 1 0.06 0.1 m_0.06_0.1.box 2> m_0.06_0.1.err
+43120 start boxes, m from 0.059999999999999998 to 0.10000000000000001
+boxes 44132, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.001709 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+
+real	4m39.114s
+user	0m59.194s
+sys	0m0.213s
+Wed Dec 30 01:36:34 AM PST 2026
+
+------------------------------------------------------------
+
+Wed Dec 30 12:31:31 AM PST 2026
+$ ./cert_sb_iv 1 0.1 0.2 m_0.1_0.2.box 2> m_0.1_0.2.err
+55440 start boxes, m from 0.10000000000000001 to 0.20000000000000001
+boxes 60351, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.002046 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+
+real	10m41.031s
+user	2m27.255s
+sys	0m0.296s
+Wed Dec 30 12:42:12 AM PST 2026
+
+------------------------------------------------------------
+
+Wed Dec 30 12:31:31 AM PST 2026
+$ ./cert_sb_iv 1 0.2 0.4 m_0.2_0.4.box 2> m_0.2_0.4.err
+55440 start boxes, m from 0.20000000000000001 to 0.40000000000000002
+boxes 63862, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.000283 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+
+real	19m50.227s
+user	4m19.488s
+sys	0m0.883s
+Wed Dec 30 12:51:22 AM PST 2026
+
+------------------------------------------------------------
+
+Wed Dec 30 12:42:12 AM PST 2026
+$ ./cert_sb_iv 1 0.4 1.6 m_0.4_1.6.box 2> m_0.4_1.6.err
+110880 start boxes, m from 0.40000000000000002 to 1.6000000000000001
+boxes 101026, open boxes 0, rejections by LBI after a successful search: 0
+smallest lower end of LBI: 1.001656 in units of 1e-3*m2^2
+PROVED (interval arithmetic)
+
+real	15m49.205s
+user	3m0.829s
+sys	0m0.599s
+Wed Dec 30 12:58:02 AM PST 2026

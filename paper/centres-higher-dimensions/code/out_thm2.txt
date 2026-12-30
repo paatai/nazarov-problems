@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Run of 30 December 2026 on one processor.
+Command: python3 nu_table.py ; g++ -O2 -ffp-contract=off -fopenmp thm2_region1.cpp -o region1 ; ./region1 ; g++ -O2 -ffp-contract=off -fopenmp thm2_region2.cpp -o region2 ; ./region2
+
+kappa 0.626657068658 Delta 0.171227492145 c* 0.726760455265 kappa' 0.112974592222 C* 1.37056596507 C*/3 0.456855321691 total mass 0.726760455265 first moment 0.545070341449
+region I, 0<rho<=0.10: initial boxes 1536, processed 102822, verified 51097, NOT verified 0, smallest accepted margin 1.3e-06, time 1 s
+exit 0
+T<=rho/2: int M dnu/rho >= 0.464909 > C*/3 <= 0.456855 : yes
+region II, 0.06<=rho<=2, T>=0.03: initial boxes 23040, processed 2190796, verified 1096838, NOT verified 0, smallest accepted margin 1e-06, time 110 s
+exit 0

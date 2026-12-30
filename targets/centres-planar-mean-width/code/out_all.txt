@@ -1,0 +1,48 @@
+Curated by Paata Ivanisvili
+output of run_all.sh, 2026-12-29 22:30 PT, 8 cores
+== prog_F.py 0.4252 0.4283 0.118 0.133
+outside t in [0.92,0.96]: undecided boxes 0 of 114
+norm of Y*DG-I on Q0: rows 0.0891, 0.4453  injective: True
+Krawczyk image in the interior of the box: True
+k0          [0.426656871440339121785146307003 +/- 8.32e-32]
+mu0         [0.123859202697953259210162373787 +/- 3.54e-31]
+phi_U       [0.941575036462242679912757191533 +/- 1.84e-31]
+phi_T       [0.415506541135904278027251651749 +/- 8.33e-33]
+L0          [5.08702825476545341898977067928 +/- 4.38e-30]
+A0          [1.47677280248682288027359614959 +/- 7.57e-31]
+|g|/L       [0.0838715356142661927690728201348 +/- 2.76e-32]
+C=pi k0/L0  [0.263490200131073377794373885182 +/- 2.00e-31]
+pi mu0/A0   [0.263490200131073377794373885182 +/- 2.00e-31]
+k0,mu0 in Q: True   |g|/L > 0.0838715: True
+boxes 179 time 0.7 s
+== prog_B.py
+no box satisfies (c1)-(c4): PROVED
+boxes 3455 {'out': 43, 'c2': 852, 'c3': 60, 'c1': 516, 'c4': 257} time 0.1 s
+== prog_C.py 0.4258
+large tilt inequality on [0,0.4258]: PROVED
+boxes 277 time 0.0 s
+== prog_D.py 0.0838715 0.1 1.165 0.02
+ratio 0.0838715 tilt [0.1,1.165] grid points 27 certificates 140 smallest step 9.30e-03 RESULT: ALL CELLS EXCLUDED time 2.5 s
+== prog_D.py 0.0838715 0.05 0.1 0.005
+ratio 0.0838715 tilt [0.05,0.1] grid points 5 certificates 92 smallest step 2.04e-03 RESULT: ALL CELLS EXCLUDED time 1.5 s
+== prog_D.py 0.0838715 0.03 0.05 0.003
+ratio 0.0838715 tilt [0.03,0.05] grid points 4 certificates 123 smallest step 6.81e-04 RESULT: ALL CELLS EXCLUDED time 2.6 s
+== prog_D.py 0.0838715 0.02 0.03 0.0015
+ratio 0.0838715 tilt [0.02,0.03] grid points 4 certificates 192 smallest step 2.50e-04 RESULT: ALL CELLS EXCLUDED time 3.0 s
+== prog_D.py 0.08388 0.0 0.02 0.002
+ratio 0.08388 tilt [0,0.02] grid points 6 certificates 246 smallest step 4.34e-04 RESULT: ALL CELLS EXCLUDED time 3.4 s
+== prog_E.py 0.0838715 0.08388 0.02 0.002 5.07 5.105
+tilt 0.00000  L<=L1 excluded: (True, 12, 5.072343597951179)  L>=L2 excluded: (True, 2, 14.616854805447604)  A in [1.41074,1.58405]
+tilt 0.00400  L<=L1 excluded: (True, 11, 5.070415629536533)  L>=L2 excluded: (True, 2, 14.669618283605715)  A in [1.41077,1.58400]
+tilt 0.00800  L<=L1 excluded: (True, 11, 5.070819414509182)  L>=L2 excluded: (True, 2, 14.82788321531176)  A in [1.41083,1.58385]
+tilt 0.01200  L<=L1 excluded: (True, 11, 5.071115848716138)  L>=L2 excluded: (True, 2, 15.091573014007889)  A in [1.41095,1.58361]
+tilt 0.01600  L<=L1 excluded: (True, 11, 5.07127381388984)  L>=L2 excluded: (True, 2, 15.460559773913717)  A in [1.41110,1.58326]
+tilt 0.02000  L<=L1 excluded: (True, 11, 5.071461365793749)  L>=L2 excluded: (True, 2, 15.934663875216174)  A in [1.41131,1.58282]
+L in [5.07,5.105]: PROVED   A in [1.41074,1.58405]   certificates 367 time 9.6 s
+k in [0.425229,0.428207]   mu in [0.118321,0.132870]
+== prog_L.py 0.4252 0.4283 0.118 0.133 0.02 0.38 0.44
+D(0.38)>0: (True, 511, None)  D(0.44)<0: (True, 2681, None)  R<0 on [0.38,0.44]: (True, 5559, None) boxes 8751 time 2.5 s
+
+real	0m30.137s
+user	0m56.654s
+sys	0m0.792s

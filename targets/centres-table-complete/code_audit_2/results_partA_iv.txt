@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+
+own check of Lemma A14 on 0<=S<=.93, 4m-1e-9<=G<=.42788: PROVED, 26714 boxes, 0 failures

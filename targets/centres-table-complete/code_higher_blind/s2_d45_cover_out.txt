@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+d=5 pi0=0.314923 A0=0.439146 A1=0.449612 lam=0.625923 tau=0.065536 slope at infinity 1.50000
+all rho>0, chi in [0,6.010]: rho-cells 402 cells 68340 fails 0 [] min lower bound on accepted cells 0.3309224
+d=4 pi0=1.276530 A0=0.548932 A1=0.312015 lam=0.638793 tau=0.079102 slope at infinity 1.27324
+all rho>0, chi in [0,3.830]: rho-cells 1502 cells 261788 fails 0 [] min lower bound on accepted cells 0.0000007

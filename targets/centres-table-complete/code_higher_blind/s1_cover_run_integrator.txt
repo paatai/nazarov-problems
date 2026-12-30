@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+Complete run of s1_cover.cpp (statement S1, d = 3) by the integrator, 30 December 2026, 03:23 to 03:38 PT, one processor.
+Version with interval arithmetic, md5 df55fe01712d023e26a33475306e79a6; the later version in this folder differs from it only by a cache of numbers in the function psiL.
+The set [0.002,2.87] x [0,5.93] x [-0.073,1/3] was divided into 8 parts: ./s1_cover 0.002 2.87 0 5.93 k 8, k = 0,...,7.
+Sum: 8108 boxes at the start, 7181 divided, 14389 verified, 900 impossible, no failure.
+
+DONE r[0.002,2.87] eta[0,5.93] part 0/8: initial 1014, verified 2147, impossible 119, split 1252, smallest lower bound/(1.5 rho^2) 1.397e-05 at r=0.0433 e=1.7214 g=0.0519
+DONE r[0.002,2.87] eta[0,5.93] part 1/8: initial 1014, verified 1900, impossible 100, split 986, smallest lower bound/(1.5 rho^2) 0.0006232 at r=0.0871 e=0.6249 g=0.0000
+DONE r[0.002,2.87] eta[0,5.93] part 2/8: initial 1014, verified 1398, impossible 108, split 492, smallest lower bound/(1.5 rho^2) 0.0004736 at r=0.5357 e=2.1320 g=0.0870
+DONE r[0.002,2.87] eta[0,5.93] part 3/8: initial 1014, verified 1693, impossible 93, split 772, smallest lower bound/(1.5 rho^2) 3.932e-06 at r=0.3919 e=1.3512 g=0.0303
+DONE r[0.002,2.87] eta[0,5.93] part 4/8: initial 1013, verified 2109, impossible 132, split 1228, smallest lower bound/(1.5 rho^2) 5.812e-05 at r=0.5759 e=1.3050 g=0.0435
+DONE r[0.002,2.87] eta[0,5.93] part 5/8: initial 1013, verified 1957, impossible 118, split 1062, smallest lower bound/(1.5 rho^2) 0.0004361 at r=0.0498 e=0.4958 g=0.0172
+DONE r[0.002,2.87] eta[0,5.93] part 6/8: initial 1013, verified 1532, impossible 120, split 639, smallest lower bound/(1.5 rho^2) 0.0003777 at r=0.2014 e=0.6359 g=0.0000
+DONE r[0.002,2.87] eta[0,5.93] part 7/8: initial 1013, verified 1653, impossible 110, split 750, smallest lower bound/(1.5 rho^2) 2.718e-06 at r=0.5357 e=1.6404 g=0.0870

@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+Run of 30 December 2026 on one processor.
+Command: g++ -O2 -frounding-math -ffp-contract=off theorem2_own.cpp -o own2 ; ./own2 S ; ./own2 L
+
+nu mass 0.726760456, first moment 0.545070342, C_*/3 0.456855322
+region S, 0<rho<=.1: PROVED, 122511 boxes, 60952 accepted, 0 failures, smallest accepted margin 1.5e-07
+rho up to 0.105: 21821 boxes, 0 failures
+rho up to 0.137: 51666 boxes, 0 failures
+rho up to 0.179: 95837 boxes, 0 failures
+rho up to 0.234: 164390 boxes, 0 failures
+rho up to 0.306: 277327 boxes, 0 failures
+rho up to 0.401: 481020 boxes, 0 failures
+rho up to 0.524: 859141 boxes, 0 failures
+rho up to 0.684: 1465524 boxes, 0 failures
+rho up to 0.895: 2076431 boxes, 0 failures
+rho up to 1.170: 2225222 boxes, 0 failures
+rho up to 1.530: 2231943 boxes, 0 failures
+rho up to 2.000: 2232116 boxes, 0 failures
+T<=rho/2: int M dnu/rho >= 0.464843 > C_*/3 = 0.456856: yes
+region L, .08<=rho<=2, T>=.04: PROVED, 2232116 boxes, 1116037 accepted, 0 failures, smallest accepted margin 1.1e-07

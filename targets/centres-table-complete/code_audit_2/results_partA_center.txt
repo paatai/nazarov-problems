@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+W(0,G_*) = [+/- 4.85e-7]   W_G(0,G_*) = [+/- 1.33e-5]
+W_GG(0,G)<-4.5 on [4m,.42788]: proved, 15 boxes
+W_SS<0 for 0<=S<=.15: proved, 3179 boxes
+W_S<0 for .15<=S<=.3: proved, 4989 boxes
+y2^+>G+2tau, y2^+-<1: proved, 27 boxes

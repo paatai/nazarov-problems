@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+
+Theta<0 for psi,n>=.2, n<=psi, sin psi<=2-12m: proved, 1893 boxes
+Omega(0) in [-0.00001000829891277250742465, -0.00001000829891277250742465] [-0.0000100082988271903584182, -0.0000100082988271903584182]
+Omega''<0 on [0,.1] (1 intervals), Omega<0 on [.1,.7163] (19 intervals), last piece <= [-0.04880848977927363828086, -0.04880848977927363828086]: Proposition A10 proved again

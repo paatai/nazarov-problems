@@ -1,0 +1,42 @@
+Curated by Paata Ivanisvili
+Outputs of the optimisers (29 December 2026).
+
+== opt_exhaustive.py (all contact triples up to reflection, coarse grids of normals)
+case (4) m=16 part 0/3: 94 triples, 53s; claimed 0.389005; best: 0.330538 (2, 3, 11); 0.307244 (0, 6, 14); 0.296596 (4, 6, 13); 0.294097 (5, 7, 11)
+case (4) m=16 part 1/3: 93 triples, 51s; claimed 0.389005; best: 0.299009 (3, 7, 13); 0.292885 (0, 3, 12); 0.288573 (0, 9, 12); 0.286660 (0, 14, 15)
+case (4) m=16 part 2/3: 93 triples, 48s; claimed 0.389005; best: 0.369397 (2, 8, 10); 0.354153 (3, 7, 14); 0.318109 (2, 5, 13); 0.299357 (0, 3, 7)
+case (3) m=16 part 0/2: 140 triples, 73s; claimed 0.237883; best: 0.211371 (0, 5, 9); 0.208435 (0, 10, 12); 0.203705 (2, 3, 10); 0.196328 (3, 5, 14)
+case (3) m=16 part 1/2: 140 triples, 70s; claimed 0.237883; best: 0.227137 (3, 4, 10); 0.190427 (4, 5, 13); 0.185335 (3, 4, 12); 0.182964 (2, 6, 13)
+case (2) m=14 part 0/2: 91 triples, 55s; claimed 0.194502; best: 0.151532 (0, 10, 13); 0.142118 (0, 4, 12); 0.138275 (3, 6, 10); 0.137247 (3, 4, 7)
+case (2) m=14 part 1/2: 91 triples, 61s; claimed 0.194502; best: 0.142684 (0, 3, 8); 0.141632 (3, 4, 8); 0.139144 (3, 7, 12); 0.136276 (2, 5, 12)
+
+== opt_cma.py (no structure assumed)
+case (2) seed 1: restarts 0.1898 0.1835 0.1835 | refinement 0.189804(n=7) 0.191927(n=10) 0.192237(n=13) 0.192237(n=16) 0.192441(n=16) 0.192543(n=21) | claimed supremum 0.194502, difference 1.96e-03
+case (2) seed 2: restarts 0.1876 0.1876 0.1876 0.1835 | refinement 0.187611(n=6) 0.191100(n=9) 0.192061(n=12) 0.192061(n=16) 0.192091(n=16) | claimed supremum 0.194502, difference 2.41e-03
+case (3) seed 1: restarts 0.2338 0.2319 0.2319 0.2280 | refinement 0.233843(n=7) 0.234984(n=10) 0.235578(n=12) 0.235626(n=15) 0.235991(n=21) | claimed supremum 0.237883, difference 1.89e-03
+case (3) seed 2: restarts 0.2349 0.2338 0.2319 0.2280 | refinement 0.234921(n=8) 0.236161(n=12) 0.236339(n=16) 0.236714(n=21) 0.236714(n=28) 0.236714(n=28) | claimed supremum 0.237883, difference 1.17e-03
+case (4) seed 1: restarts 0.3752 0.3669 0.3669 | refinement 0.375222(n=6) 0.382199(n=9) 0.382520(n=12) 0.382611(n=13) 0.383875(n=15) | claimed supremum 0.389005, difference 5.13e-03
+case (4) seed 2: restarts 0.3818 0.3796 0.3752 0.3669 | refinement 0.381803(n=8) 0.384077(n=12) 0.385653(n=15) 0.385847(n=19) 0.385847(n=25) 0.385847(n=25) | claimed supremum 0.389005, difference 3.16e-03
+case (6) seed 1: restarts 0.0572 0.0570 0.0570 0.0567 0.0567 0.0567 0.0563 0.0563 | refinement 0.057178(n=10) 0.057555(n=15) 0.057740(n=21) 0.057816(n=30) | claimed supremum 0.057902, difference 8.68e-05
+case (6) seed 2: restarts 0.0573 0.0572 0.0570 0.0567 0.0567 0.0567 0.0563 0.0563 | refinement 0.057315(n=11) 0.057603(n=16) 0.057756(n=22) 0.057822(n=31) | claimed supremum 0.057902, difference 8.08e-05
+
+== polish.py
+case (2) seed 2: n=20: 0.1935713 (sup-value 9.3e-04, 15 true vertices) | n=30: 0.1938798 (sup-value 6.2e-04, 19 true vertices) | n=40: 0.1940401 (sup-value 4.6e-04, 28 true vertices) | claimed 0.1945023
+case (3) seed 2: n=20: 0.2374159 (sup-value 4.7e-04, 19 true vertices) | n=30: 0.2374589 (sup-value 4.2e-04, 22 true vertices) | n=40: 0.2375687 (sup-value 3.1e-04, 24 true vertices) | claimed 0.2378826
+case (4) seed 2: n=20: 0.3877050 (sup-value 1.3e-03, 19 true vertices) | n=30: 0.3881031 (sup-value 9.0e-04, 20 true vertices) | n=40: 0.3883270 (sup-value 6.8e-04, 26 true vertices) | claimed 0.3890047
+case (6) seed 2: n=28: 0.0578219 (sup-value 8.0e-05, 28 true vertices) | n=30: 0.0578219 (sup-value 8.0e-05, 28 true vertices) | n=40: 0.0578219 (sup-value 8.0e-05, 28 true vertices) | claimed 0.0579023
+
+== opt_cma_fixedk.py (Theorem I (a))
+k=0.2: restarts 0.8906 0.8441 0.8441 | best 0.944172 with 18 vertices, m(k)=0.971689, m-best=2.75e-02
+k=0.5: restarts -0.6147 -0.6187 -0.7573 | best -0.587350 with 20 vertices, m(k)=-0.570511, m-best=1.68e-02
+k=0.78: restarts -2.0578 -2.0578 -2.0587 | best -2.017021 with 29 vertices, m(k)=-2.008681, m-best=8.34e-03
+k=0.7: restarts -1.6512 -1.6513 -1.6514 | best -1.611833 with 22 vertices, m(k)=-1.597988, m-best=1.38e-02
+
+== compare_shape.py
+case (4): vertices to K_k 0.0036, K_k to polygon 0.0059; lowest vertices [[-1.0, -0.0002], [-0.875, -0.0001], [1.0, 0.0002], [-0.9798, 0.1608]]
+case (2): vertices to K_k 0.0061, K_k to polygon 0.0144; lowest vertices [[1.0, -0.0048], [-0.7487, 0.0036], [-1.0, 0.0048], [0.9807, 0.1346]]
+case (3): vertices to K_k 0.0008, K_k to polygon 0.0061; lowest vertices [[-1.0, -0.0008], [-0.7454, -0.0006], [1.0, 0.0008], [0.9719, 0.1529]]
+case (6): longest edge 2.8902 (a6 = 2.8899), direction 0.001 deg, vertices to K_6 0.0002, K_6 to polygon 0.0011
+
+== random_test_partI.py 1 60000
+cases A 4330, B (sigma1<=-k) 23935, B (sigma1>-k) 23132, C 8603; all margins >= 0 up to 1e-15

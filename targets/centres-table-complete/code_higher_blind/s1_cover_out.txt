@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+DONE r[0.3,0.4] eta[0,5.93] part 0/1: initial 156, verified 402, impossible 21, split 267, smallest lower bound/(1.5 rho^2) 0.0002035 at r=0.3709 e=1.3384 g=0.0298
+DONE r[0.4,0.5] eta[0,5.93] part 0/1: initial 96, verified 348, impossible 14, split 266, smallest lower bound/(1.5 rho^2) 0.0001488 at r=0.4000 e=1.2301 g=0.0000
+DONE r[0.5,0.65] eta[0,5.93] part 0/1: initial 69, verified 433, impossible 12, split 376, smallest lower bound/(1.5 rho^2) 2.321e-05 at r=0.5000 e=0.9631 g=0.0409
+DONE r[0.65,0.85] eta[0,5.93] part 0/1: initial 63, verified 482, impossible 11, split 430, smallest lower bound/(1.5 rho^2) 0.0003931 at r=0.6500 e=1.3152 g=0.0517
+DONE r[0.85,1.2] eta[0,5.93] part 0/1: initial 87, verified 447, impossible 20, split 380, smallest lower bound/(1.5 rho^2) 0.001388 at r=1.0508 e=1.0744 g=0.0000
+DONE r[1.2,1.8] eta[0,5.93] part 0/1: initial 52, verified 509, impossible 22, split 479, smallest lower bound/(1.5 rho^2) 6.137e-06 at r=1.5870 e=5.6823 g=0.2500
+DONE r[1.8,2.87] eta[0,5.93] part 0/1: initial 60, verified 333, impossible 32, split 305, smallest lower bound/(1.5 rho^2) 0.000203 at r=1.9350 e=1.2741 g=0.1667
+DONE r[0.2,0.3] eta[0,5.93] part 0/1: initial 192, verified 375, impossible 20, split 203, smallest lower bound/(1.5 rho^2) 0.0006543 at r=0.2300 e=1.4468 g=0.0215
+DONE r[0.12,0.2] eta[0,5.93] part 0/1: initial 397, verified 573, impossible 42, split 218, smallest lower bound/(1.5 rho^2) 0.000552 at r=0.1380 e=1.4511 g=0.0448
+DONE r[0.07,0.12] eta[0,5.93] part 0/1: initial 511, verified 645, impossible 56, split 190, smallest lower bound/(1.5 rho^2) 1.964e-05 at r=0.0753 e=1.4674 g=0.0401
+DONE r[0.04,0.07] eta[0,5.93] part 0/1: initial 839, verified 993, impossible 87, split 241, smallest lower bound/(1.5 rho^2) 0.000482 at r=0.0608 e=1.2602 g=0.0187
+DONE r[0.02,0.04] eta[0,5.93] part 0/1: initial 1051, verified 1217, impossible 109, split 275, smallest lower bound/(1.5 rho^2) 0.001403 at r=0.0230 e=0.4887 g=0.0266
+DONE r[0.01,0.02] eta[0,5.93] part 0/1: initial 1312, verified 1599, impossible 127, split 414, smallest lower bound/(1.5 rho^2) 0.0001822 at r=0.0132 e=0.2131 g=0.0060
+DONE r[0.005,0.01] eta[0,5.93] part 0/1: initial 1464, verified 2073, impossible 139, split 748, smallest lower bound/(1.5 rho^2) 0.0008701 at r=0.0062 e=0.5425 g=0.0233
+DONE r[0.002,0.005] eta[0,5.93] part 0/1: initial 2208, verified 4534, impossible 212, split 2538, smallest lower bound/(1.5 rho^2) 0.0001531 at r=0.0040 e=0.3169 g=0.0093
+ALLDONE
+Wed Dec 30 03:21:22 AM PST 2026

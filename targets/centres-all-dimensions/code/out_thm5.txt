@@ -1,0 +1,25 @@
+Curated by Paata Ivanisvili
+
+d=8  R: max(d-1)=1.411009 diff=3.380e-02 g=1.236 slack>=0.1680   D: max(d-1)=0.777027 diff=1.663e-02 g=1.149 slack>=0.1186
+d=9  R: max(d-1)=1.444804 diff=2.942e-02 g=1.248 slack>=0.1964   D: max(d-1)=0.793660 diff=1.391e-02 g=1.158 slack>=0.1484
+d=10  R: max(d-1)=1.474223 diff=2.587e-02 g=1.259 slack>=0.2194   D: max(d-1)=0.807572 diff=1.184e-02 g=1.169 slack>=0.1735
+d=12  R: max(d-1)=1.523049 diff=2.053e-02 g=1.271 slack>=0.2484   D: max(d-1)=0.829636 diff=8.936e-03 g=1.177 slack>=0.1988
+d=15  R: max(d-1)=1.578814 diff=1.527e-02 g=1.280 slack>=0.2708   D: max(d-1)=0.853493 diff=6.310e-03 g=1.185 slack>=0.2164
+d=20  R: max(d-1)=1.643833 diff=1.025e-02 g=1.296 slack>=0.2923   D: max(d-1)=0.879774 diff=4.008e-03 g=1.191 slack>=0.2222
+d=30  R: max(d-1)=1.722417 diff=5.711e-03 g=1.295 slack>=0.2822   D: max(d-1)=0.909607 diff=2.091e-03 g=1.193 slack>=0.2068
+d=50  R: max(d-1)=1.801193 diff=2.636e-03 g=1.303 slack>=0.2597   D: max(d-1)=0.937593 diff=9.051e-04 g=1.194 slack>=0.1693
+d=80  R: max(d-1)=1.856275 diff=1.256e-03 g=1.269 slack>=0.1868   D: max(d-1)=0.956091 diff=4.119e-04 g=1.163 slack>=0.0932
+d=105  R: max(d-1)=1.881674 diff=8.091e-04 g=1.278 slack>=0.1691   D: max(d-1)=0.964329 diff=2.594e-04 g=1.145 slack>=0.0467
+part 1, 8<=d<=105: condition verified for all d; smallest slack R 0.1528 (d=97), D 0.0467 (d=105)
+d=120  R: max(d-1)=1.892629 diff=6.500e-04 slack>=0.1979   D: max(d-1)=0.967825 diff=2.063e-04 slack>=0.2963
+d=150  R: max(d-1)=1.908927 diff=4.492e-04 slack>=0.3391   D: max(d-1)=0.972962 diff=1.405e-04 slack>=0.4184
+d=160  R: max(d-1)=1.913206 diff=4.033e-04 slack>=0.3731   D: max(d-1)=0.974297 diff=1.256e-04 slack>=0.4482
+d=200  R: max(d-1)=1.926633 diff=2.772e-04 slack>=0.4755   D: max(d-1)=0.978453 diff=8.519e-05 slack>=0.5381
+d=300  R: max(d-1)=1.946274 diff=1.389e-04 slack>=0.6161   D: max(d-1)=0.984429 diff=4.180e-05 slack>=0.6623
+d=500  R: max(d-1)=1.964079 diff=5.723e-05 slack>=0.7418   D: max(d-1)=0.989734 diff=1.687e-05 slack>=0.7712
+d=1001  R: max(d-1)=1.979526 diff=1.678e-05 slack>=0.8529   D: max(d-1)=0.994238 diff=4.834e-06 slack>=0.8712
+part 2, 100<=d<=1001: condition verified for all d; smallest slack R 0.0400 (d=100), D 0.1500 (d=100)
+
+R: eps<=0.02795 r<=1.124e-04 gap-=0.0065 gap+=0.0280 C-=0.1781 U=2.277 V=1.495 W=0.1283 left=0.9319 right=0.5442
+D: eps<=0.00711 r<=2.896e-05 gap-=0.0101 gap+=0.0071 C-=0.1781 U=3.057 V=1.494 W=0.0685 left=0.9730 right=0.6232
+smallest slack of (5.3): 0.0009; of (5.7): 0.3575 (Monte Carlo error about 0.003)

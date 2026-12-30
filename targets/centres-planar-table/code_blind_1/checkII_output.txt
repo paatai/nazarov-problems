@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+phi6 [0.9082428621643485964 +/- 3.46e-20] C6 [0.05790233889496523488 +/- 5.07e-21] a6 [2.8898514117353980072 +/- 5.41e-20] D6 [0.7276222499923573142 +/- 6.69e-20]
+N1 verified: La in (0,0.7], 0<=l<=l_A(La); largest upper bound -0.0075 at La=0.438, l=2.68
+N2 verified: La in [0.7,0.9], 0<=l<=3.2; largest upper bound -0.0310 at La=0.700, l=1.37
+h(0)= [0.6759763108498364608424 +/- 4.84e-23]
+N3 verified: La=0.9, 0<=l<=3.2, g0>=0; largest upper bound -0.0184 at La=0.900, l=0.00

@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Numerical test only (local maximization, SLSQP, 160 starts, 41+41 normals; third line: 48 starts, 31+31 normals). The grid lowers the true suprema.
+F of III.7 (max 0 at K_5) local maxima (value,|V|,b): (-0.00121, 2.80809, 0.0), (-0.00305, 2.80905, -0.2204), (-0.00489, 2.1, -0.58836), (-0.0085, 2.80629, -0.439), (-0.01012, 2.1, 0.84313), (-0.01392, 2.11322, 0.36838), (-0.01751, 2.80199, 0.65411)
+F+2.1 mu of III.8 (must be <0) local maxima (value,|V|,b): (-0.00364, 2.044, 0.47164), (-0.00417, 2.044, 0.73526), (-0.01736, 2.1, 0.34238), (-0.01854, 2.044, 0.98947), (-0.03179, 2.0183, 0), (-0.03859, 2.09307, 0), (-0.03918, 2.1, 0.14629)
+J on the class of Proposition III.8 (must be <1/2) local maxima (value,|V|,b): (0.4743, 2.31761, -1.68775), (0.46668, 2.00753, 0.50919), (0.44046, 1.98193, 1.41811), (0.43758, 2.0356, 0.43825), (0.40886, 1.34094, -0.31294)

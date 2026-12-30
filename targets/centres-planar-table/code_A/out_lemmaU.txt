@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+chi<=0.3: R <= [0.00026196 +/- 1.11e-9]
+k= 0 c in [0.00,0.10] r=0.0400 s=0.0230 b_k=1.0000  sum=[0.9978022 +/- 5.46e-10]  boxes 299+523 failed 0+0  OK {'b<0': 57, 'c too small': 37, 'R small': 43, 'om<0': 13} {'b<0': 70, 'c too small': 32, 'Q small': 147, 'om<0': 13}
+k= 1 c in [0.10,0.20] r=0.0330 s=0.0270 b_k=0.7287  sum=[0.9948022 +/- 5.46e-10]  boxes 323+531 failed 0+0  OK {'b<0': 60, 'c too small': 39, 'R small': 50, 'om<0': 13} {'b<0': 72, 'c too small': 30, 'Q small': 151, 'om<0': 13}
+k= 2 c in [0.20,0.30] r=0.0270 s=0.0320 b_k=0.5804  sum=[0.9938022 +/- 5.46e-10]  boxes 315+539 failed 0+0  OK {'b<0': 58, 'c too small': 41, 'R small': 46, 'om<0': 13} {'b<0': 73, 'c too small': 27, 'Q small': 157, 'om<0': 13}
+k= 3 c in [0.30,0.40] r=0.0220 s=0.0380 b_k=0.4630  sum=[0.9948022 +/- 5.46e-10]  boxes 331+547 failed 0+0  OK {'b<0': 64, 'c too small': 41, 'R small': 48, 'om<0': 13} {'b<0': 74, 'c too small': 28, 'Q small': 159, 'om<0': 13}
+k= 4 c in [0.40,0.50] r=0.0170 s=0.0440 b_k=0.3641  sum=[0.9958022 +/- 5.46e-10]  boxes 355+561 failed 0+0  OK {'b<0': 66, 'c too small': 46, 'R small': 53, 'om<0': 13} {'b<0': 75, 'c too small': 27, 'Q small': 166, 'om<0': 13}
+k= 5 c in [0.50,0.60] r=0.0130 s=0.0420 b_k=0.2786  sum=[0.9898022 +/- 5.46e-10]  boxes 399+637 failed 0+0  OK {'b<0': 80, 'c too small': 48, 'R small': 59, 'om<0': 13} {'b<0': 75, 'c too small': 23, 'Q small': 186, 'cm(b)<c_k': 22, 'om<0': 13}
+k= 6 c in [0.60,0.70] r=0.0100 s=0.0250 b_k=0.2040  sum=[0.9698022 +/- 5.46e-10]  boxes 403+927 failed 0+0  OK {'b<0': 79, 'c too small': 51, 'om<0': 13, 'R small': 59} {'b<0': 75, 'c too small': 26, 'Q small': 253, 'cm(b)<c_k': 97, 'om<0': 13}
+k= 7 c in [0.70,0.80] r=0.0070 s=0.0100 b_k=0.1387  sum=[0.9518022 +/- 5.46e-10]  boxes 383+1215 failed 0+0  OK {'b<0': 81, 'c too small': 46, 'om<0': 13, 'R small': 52} {'b<0': 83, 'c too small': 18, 'Q small': 329, 'cm(b)<c_k': 165, 'om<0': 13}
+k= 8 c in [0.80,1.00] r=0.0050 s=0.0060 b_k=0.0822  sum=[0.9458022 +/- 5.46e-10]  boxes 351+1013 failed 0+0  OK {'b<0': 77, 'c too small': 51, 'om<0': 13, 'R small': 35} {'b<0': 86, 'Q small': 298, 'c too small': 4, 'cm(b)<c_k': 106, 'om<0': 13}
+part (i): 2J <= [0.99780220 +/- 5.45e-10]  boxes 9652
+part (ii): J(f)<1/2 on [-pi/2,pi/2]: boxes 53 {'J<1/2': 27} failed 0

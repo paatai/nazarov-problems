@@ -1,0 +1,394 @@
+Curated by Paata Ivanisvili
+
+# N121 in dimension d ≥ 3 (constructor A)
+
+## 0. Conventions and quoted facts
+
+A convex body K ⊂ ℝ^d is a compact convex set with interior points; h_K its support function, w̄(K) its mean width, D its diameter, R its circumradius, S=|∂K| its surface area, |K| its volume, Q=|K|/S. g=c(K) centroid, b=c(∂K) centroid of the boundary (surface measure), s=s(K) Steiner point, o circumcentre, i an incentre. n=d−1; ω_k is the volume of the unit ball of ℝ^k. γ_d is the mean width of a segment of length 1.
+
+G is a standard Gaussian vector in ℝ^d. For a unit vector u we write G=tu+G', t=⟨G,u⟩, G' ⊥ u. φ is the density of the standard normal law on ℝ, g_n=E|G'|=√2·Γ((n+1)/2)/Γ(n/2). As |G| and G/|G| are independent,
+ (0.1) s(K)=E[h_K(G)G], w̄(K)=2E h_K(G)/E|G|, γ_d=√(2/π)/E|G|.
+For x∈K let x_u=⟨x,u⟩ (height), x'=x−x_uu.
+
+Classical facts (R. Schneider, *Convex Bodies: The Brunn–Minkowski Theory*, 2nd ed.):
+- (Q1) K⊂L implies |∂K|≤|∂L|.
+- (Q2) |∂((1−s)A+sB)|^{1/(k−1)}≥(1−s)|∂A|^{1/(k−1)}+s|∂B|^{1/(k−1)} for convex bodies in ℝ^k, k≥2.
+- (Q3) |∂A|≥kω_k^{1/k}|A|^{(k−1)/k}. (Q4) |∂A|≤kω_k(w̄(A)/2)^{k−1}.
+- (Q5) Co-area formula and divergence theorem for ∂K; the outer unit normal ν exists almost everywhere on ∂K.
+
+## 1. Steiner point and boundary centroid, mean width: all d ≥ 5
+
+**Theorem 1.** Let d≥5. For every convex body K⊂ℝ^d
+ |s(K)−c(∂K)| < ((d−2)/(2dγ_d))·w̄(K),
+and the constant is best possible.
+
+(For d≥6 this is Theorem B of HIGHER_1.md. New: d=5, and the same short proof for all d≥5. For d=3 see HIGHER_1.md, d=4 see Section 2.) The constant is best possible because of thin cones: for K_ε=conv({u}∪{x: x_u=0, |x'|≤ε}) and ε→0 we have s→u/2, c(∂K_ε)→u/d, w̄→γ_d (the base has the relative area O(ε)).
+
+### 1.1 An inequality for the boundary centroid in all directions at once
+
+**Lemma 1.1.** For every G∈ℝ^d: h_K(G) ≤ n·h_K(−G)+d⟨b,G⟩+d|G|Q.
+*Proof.* Let G≠0, e=−G/|G|, let p∈K be a point with the smallest value of ⟨·,e⟩, and W=w_K(e)=max_K⟨x−p,e⟩. For 0<y<W let K_{≤y}={x∈K: ⟨x−p,e⟩≤y} and v_e(y)=|{x∈K: ⟨x−p,e⟩=y}|. By convexity p+(y/W)(K−p)⊂K_{≤y}. So by (Q1) (y/W)^nS≤|∂K_{≤y}|=|{x∈∂K: ⟨x−p,e⟩≤y}|+v_e(y), and therefore
+ S⟨b−p,e⟩=∫_0^W|{x∈∂K: ⟨x−p,e⟩>y}|dy≤∫_0^W[S−(y/W)^nS+v_e(y)]dy=SW(1−1/d)+|K|.
+Here ⟨p,e⟩=−h_K(G)/|G| and W|G|=h_K(G)+h_K(−G). Multiply by |G|/S: h_K(G)−⟨b,G⟩≤(1−1/d)(h_K(G)+h_K(−G))+|G|Q. ∎
+
+### 1.2 Reduction, and the two sides of K
+
+If s=b there is nothing to prove. Otherwise let u be the direction of s−b. By a translation and a dilation let min_Kx_u=0, max_Kx_u=1. Put λ=(d−2)/(2dγ_d), β=b_u; so 0<β<1. We have to show s_u−λw̄(K)<β. Let p₀,p₁∈K have the heights 0 and 1, a=p₁'−p₀'. Let
+ κ=√(2π)(½−1/d); by (0.1) s_u−λw̄(K)=E[(t−κ)h_K(G)], since 2λ/E|G|=2λγ_d√(π/2)=κ.
+For t≥0 let
+ χ₊(t)=E max_{x∈K}(⟨x',G'⟩−t(1−x_u)), χ₋(t)=E max_{x∈K}(⟨x',G'⟩−t x_u).
+Then E h_K(tu+G')=t+χ₊(t), E h_K(−tu+G')=χ₋(t). Both functions are ≥0 (take x=p₁, x=p₀; E⟨p',G'⟩=0) and nonincreasing. As ∫_0^∞(t−κ)tφ=½−κ/√(2π)=1/d,
+ (1.1) s_u−λw̄(K)=1/d+∫_0^∞(t−κ)φχ₊dt−∫_0^∞(t+κ)φχ₋dt.
+
+### 1.3 The upper side is controlled by the lower side
+
+Let Δ=max(0,√(2/π)−κ). As χ₊ is nonincreasing and ∫_0^∞tφ=√(2/π)∫_0^∞φ, Chebyshev's inequality gives ∫_0^∞(t−κ)φχ₊dt≤Δ∫_0^∞φχ₊dt. For t>0 take the mean over G' in Lemma 1.1 for G=tu+G' (−G' has the law of G'):
+ t+χ₊(t)≤nχ₋(t)+dβt+dQ·E_{G'}|tu+G'|.
+Integrate with φ over t>0: ∫φχ₊≤n∫φχ₋+(dβ−1)/√(2π)+½dQE|G|. Insert this in (1.1). With
+ κ'=κ−nΔ, c_*=1−Δd/√(2π), D_*=½ΔdE|G|, C_*=c_*+D_*, 𝒜=∫_0^∞(t+κ')φ(t)χ₋(t)dt
+we get: *the inequality s_u−λw̄(K)<β holds if*
+ (1.2) c_*(β−1/d)+𝒜>D_*Q.
+For d≥6 κ≥0.8355>0.7979>√(2/π), so Δ=0, κ'=κ, c_*=C_*=1, D_*=0. For d=5: κ=0.751988, Δ=0.045896, E|G|=2.127692, κ'=0.568404, c_*=0.908450, D_*=0.244132, C_*=1.152583.
+
+### 1.4 A lower bound for β
+
+For 0≤y≤1 let K_y={x'∈u^⊥: x∈K, x_u=y}, K^y={x∈K: x_u≥y}, v(y)=|K_y|, and for 0<y<1 p(y)=|∂K_y| (dimension n−1). For 0<y<1 almost every boundary point of height y has a normal ν≠±u; there let ω=ν'/|ν'| (the outer normal of K_y) and τ=−ν_u/|ν'|, so 1/|ν'|=√(1+τ²). By (Q5), for 0≤y₁<y₂≤1,
+ (1.3) |{x∈∂K: y₁<x_u<y₂}|=∫_{y₁}^{y₂}∫_{∂K_y}√(1+τ²), v(y₂)−v(y₁)=∫_{y₁}^{y₂}∫_{∂K_y}τ.
+F(y)=(|∂K^y|/S)^{1/n} is concave on [0,1) by (Q1), (Q2), since (1−s)K^y+sK^z⊂K^{(1−s)y+sz}; F(0)=1, 0≤F≤1. As |∂K^y|=|{x∈∂K: x_u>y}|+v(y), we have Sβ=∫_0^1(|∂K^y|−v(y))dy, i.e. β=∫_0^1Fⁿdy−Q. Let 0<h<1, f=F(h). By concavity F(y)≥1−(1−f)y/h on [0,h] and F(y)≥f(1−y)/(1−h) on [h,1). Integration gives
+ (1.4) β≥1/d−Q+D(h), D(h)=(1/d)[h(1+f+…+f^{n−1})−(1−fⁿ)]≥0
+(D(h)≥0 because f≥1−h). For fixed h D(h) increases with f. So we need a lower bound for f.
+
+*Area below h.* Let A=√(1+|a|²). For 0<h<1
+ (1.5) S−|∂K^h|≤∫_0^h[A·p(z)+2n·v(z)/(1−z)]dz.
+Proof. By (1.3) S−|∂K^h|=v(0)−v(h)+∫_0^h∫_{∂K_z}√(1+τ²)=∫_0^h∫_{∂K_z}(√(1+τ²)−τ). Let q_z=p₀'+za∈K_z and r=⟨x'−q_z,ω⟩≥0. From ⟨p₁−x,ν⟩≤0 we get τ≥⟨a,ω⟩−r/(1−z). The function j(x)=√(1+x²)−x has −2<j'<0. So j(τ)≤j(⟨a,ω⟩)+2r/(1−z)≤A−⟨a,ω⟩+2r/(1−z). Integrate over ∂K_z: ∫ω=0, ∫r=n·v(z) (divergence theorem). ∎
+
+*The radius of the sections.* Let ϱ(y)=(p(y)/(nω_n))^{1/(n−1)}. By (Q1), (Q2) ϱ is concave on (0,1); it extends to a continuous concave function on [0,1]. Let ϱ_m=ϱ(T) be its maximum, p_m=nω_nϱ_m^{n−1}, σ=ϱ/ϱ_m. Then
+ (1.6) n·v(y)≤p(y)ϱ(y) by (Q3), Q≤ϱ_m/n, and ϱ(y)≤b̄(y):=½w̄(K_y) by (Q4) (w̄ formed in u^⊥; b̄ is continuous on [0,1]).
+For the second inequality: S≥∫_0^1p by (1.3), and |K|=∫_0^1v≤(ϱ_m/n)∫_0^1p.
+*Area above h, for 0<h≤T.* ϱ(z)≥ϱ_mz/T on [h,T] and ϱ(z)≥ϱ_m(1−z)/(1−T) on [T,1], so
+ |∂K^h|≥∫_h^1p dz≥(p_m/n)[T−hⁿ/T^{n−1}+1−T]≥(p_m/n)(1−h).
+With (1.5) and (1.6): for 0<h≤T, h<1,
+ (1.7) fⁿ=|∂K^h|/S≥(1−h)/(1−h+X), if X≥n∫_0^hσ(z)^{n−1}(A+2ϱ_mσ(z)/(1−z))dz.
+
+### 1.5 Two lower bounds for 𝒜
+
+Let c₁=(1/√(2π)+κ'/2)g_n and c=½+κ'/√(2π). For every y∈[0,1] χ₋(t)≥E h_{K_y}(G')−ty=g_nb̄(y)−ty, hence with (1.6)
+ (1.8) 𝒜≥c₁ϱ(y)−c·y for all y∈[0,1].
+The points p₀, p₁ give χ₋(t)≥E max(0,⟨a,G'⟩−t). With polar coordinates in the plane of (t,⟨a,G'⟩/|a|) (E|·|²=2, E|·|=√(π/2) for a standard Gaussian vector in the plane)
+ (1.9) 𝒜≥𝒯(|a|), 𝒯(α)=(1/2π)[α−arctan α+κ'√(π/2)(√(1+α²)−1)].
+
+### 1.6 End of the proof
+
+Suppose s_u−λw̄(K)≥β. Then (1.2) is false: c_*(β−1/d)+𝒜≤D_*Q. With (1.4) and (1.6) we get c_*D(h)+𝒜≤C_*Q≤C_*ϱ_m/n for all h∈(0,1). So with 𝔞:=𝒜/ϱ_m
+ (1.10) 0≤𝔞≤C_*/n, and D(h)/ϱ_m≤(C_*/n−𝔞)/c_* for all h∈(0,1).
+(1.8) gives, for x=y/ϱ_m, σ(ϱ_mx)≤ℓ(x):=(𝔞+cx)/c₁; for y=T this is T≥ϱ_m(c₁−𝔞)/c, and T≤1 gives ϱ_m≤ϱ̄:=c/(c₁−𝔞). We take **h=0.6ϱ_m**. In all cases below (c₁−𝔞)/c>0.6 and 0.6ϱ̄<1, so h<T. In (1.7) we may take X=ϱ_mξ with
+ (1.11) ξ=n[A∫_0^{0.6}ℓ^{n−1}dx+(2ϱ̄/(1−0.6ϱ̄))∫_0^{0.6}ℓⁿdx].
+If ξ<0.6, then (1.7) gives 1−fⁿ≤ϱ_mξ/(1−ϱ_m(0.6−ξ)), hence
+ (1.12) (1−fⁿ)/ϱ_m≤ξ/(1−ϱ̄(0.6−ξ)), D(h)/ϱ_m≥(1/d)[0.6(1+f+…+f^{n−1})−(1−fⁿ)/ϱ_m].
+
+**d≥6.** Here c_*=C_*=1, c=1−1/d∈[5/6,1), and c₁=(1/√(2π)+κ/2)g_n increases with d; for d=6 c₁=1.73771…. So 𝔞≤1/n≤0.2, ϱ̄≤1/(1.7377−0.2)<0.6504, (c₁−𝔞)/c>1.5. From (1.9), κ√(π/2)≥1.047 and 𝒜=𝔞ϱ_m≤0.1301 we get 0.1666(A−1)≤0.1301, A<1.782. Next ℓ(0.6)≤(0.2+0.6)/1.7377<0.4604. As ℓ is affine with the slope c/c₁, n∫_0^{0.6}ℓ^{n−1}≤(c₁/c)ℓ(0.6)ⁿ=((𝔞+0.6c)/c)ℓ(0.6)^{n−1}≤0.84·0.4604⁴<0.0378 and n∫_0^{0.6}ℓⁿ≤0.4604·0.0378<0.0175. So ξ≤1.782·0.0378+(1.3008/0.6097)·0.0175<0.105, (1−fⁿ)/ϱ_m≤0.105/(1−0.6504·0.495)<0.155 and fⁿ≥1−0.6504·0.155>0.89. As f^j≥fⁿ for j≤n,
+ D(h)/ϱ_m≥(1/d)(0.534n−0.155)≥(2.67−0.155)/6>0.41>1/n
+(the middle term increases with n). This contradicts (1.10).
+
+**d=5.** Here n=4, C_*/n=0.288146, c₁=1.284292, c=0.726760, κ'√(π/2)=0.712389.
+*Case 1: 𝔞≤0.15.* Then ϱ̄≤0.640717, 𝒜≤0.0962; 𝒯(1.1)=0.0976…, so |a|<1.1, A<1.4867. ℓ(x)≤0.116796+0.565884x, ∫_0^{0.6}ℓ³≤0.019075, ∫_0^{0.6}ℓ⁴≤0.006987, ξ≤4(1.4867·0.019075+2.0818·0.006987)<0.1717, (1−f⁴)/ϱ_m≤0.1717/(1−0.640717·0.4283)<0.2367, f⁴≥0.8483, f≥0.9596, and D(h)/ϱ_m≥0.2(0.6·3.7646−0.2367)>0.404. But (1.10) says D(h)/ϱ_m≤0.288146/0.908450<0.3172, a contradiction.
+*Case 2: 0.15<𝔞≤0.28815.* Then ϱ̄≤0.729575, 𝒜≤0.2103; 𝒯(1.68)=0.2111…, so |a|<1.68, A<1.9552. ℓ(x)≤0.224365+0.565884x, ∫_0^{0.6}ℓ³≤0.043551, ∫_0^{0.6}ℓ⁴≤0.019953, ξ≤4(1.9552·0.043551+2.5952·0.019953)<0.5478, (1−f⁴)/ϱ_m≤0.5478/(1−0.729575·0.0522)<0.5696, f⁴≥0.5844, f≥0.8743, and D(h)/ϱ_m≥0.2(0.6·3.3070−0.5696)>0.282. But (1.10) says D(h)/ϱ_m≤(0.288146−0.15)/0.908450<0.1521, a contradiction. ∎
+
+The numbers are checked in ball arithmetic by code/thm1_numbers.py (output code/out_thm1_numbers.txt).
+
+### 1.7 Remarks on Section 1
+
+- *The idea.* In HIGHER_1.md the case d≥6 used κ≥√(2/π): then the part of K near the top (the side of the apex) cannot help. For d=4, 5 this is false. Here Lemma 1.1, the inequality of the type "b divides every width at most in the ratio (d−1):1, up to d|K|/|∂K|", is used for all directions G at once (as in the short proof for s and g in the paper on centres). It bounds χ₊ by nχ₋, and the inequality is reduced to the lower side of K.
+- *Where to attack.* (1) Lemma 1.1 (monotonicity of the surface area; p is a lowest point in the direction e). (2) Chebyshev's inequality in 1.3 and the sign conditions κ'>0, c_*>0. (3) (1.5) for oblique bodies (a≠0). (4) (1.10)–(1.12).
+- *Tests.* code/thm1_tests.py: Lemma 1.1 with exact b and Q for random simplices in ℝ^5, ℝ^6 (many of them thin or needle-like; no violation), and the quotient |s−b|/(λw̄) by Monte Carlo (largest value 1.006 with an error of about 0.005).
+
+## 2. Steiner point and boundary centroid, mean width: d = 4
+
+**Theorem 2.** For every convex body K⊂ℝ⁴: |s(K)−c(∂K)| < (1/(4γ₄))·w̄(K) = (3π/16)·w̄(K), and the constant is best possible. (The last step is a computation.)
+
+So together with Theorem 1 and with Theorem A of HIGHER_1.md (d=3) the sharp constant for s, c(∂K) and the mean width is (d−2)/(2dγ_d) in every dimension d≥3.
+
+*Proof.* Sharpness: thin cones, as in Section 1. We use the notation and the results of 1.1–1.5; they are valid for d=4, n=3, with
+ κ=0.626657, Δ=0.171227, κ'=0.112975, c_*=0.726760, C_*=1.370566
+(κ'>0 and c_*>0 are needed). Suppose s_u−λw̄(K)≥β. Then (1.2) is false. Put 𝒢=∫_0^1F³dy−¼=β−¼+Q; 𝒢≥0 because F(y)≥1−y. So
+ (2.1) c_*𝒢+𝒜 ≤ C_*Q.
+Let ϱ=ϱ_m, and let σ:[0,1]→[0,1] be the concave function of 1.4, σ(T)=1; A=√(1+|a|²).
+
+### 2.1 Four estimates in terms of σ, ϱ and A
+
+(a) Q≤(ϱ/3)r, r:=∫_0^1σ³/∫_0^1σ². Indeed |K|=∫v≤⅓∫pϱ(·) by (1.6), and S≥∫p.
+(b) For 0<h<1 let Π(h)=∫_h^1σ² and Y_A(h)=∫_0^hσ(z)²(A+2ϱσ(z)/(1−z))dz. Then F(h)³=|∂K^h|/S≥Π(h)/(Π(h)+Y_A(h)), since |∂K^h|≥∫_h^1p=p_mΠ(h) and S−|∂K^h|≤p_mY_A(h) by (1.5), (1.6). F is concave and nonincreasing with F(0)=1. So for numbers 0=h_0<h_1<…<h_k<1 and lower bounds f_i of F(h_i) (f_0=1) 𝒢 is at least ∫_0^1L³−¼, where L is the piecewise linear function with L(h_i)=f_i and L(1)=0, and also if the nodes h_i are replaced by smaller numbers.
+(c) *The part of 𝒜 that comes from the sections.* Let r'=|G'| and let f be the direction of G'; they are independent. For fixed t, r' the mean over f of max_{x∈K}(⟨x',G'⟩−tx_u) is at least max_y(r'b̄(y)−ty), and at least 0 (take x=p₀). By b̄≥ϱσ and with θ=t/r'
+ 𝒜≥∫_0^∞M(θ)dν(θ), M(θ)=max{0, max_{0≤y≤1}(ϱσ(y)−θy)}, ν(E)=∫_0^∞φ(t)(t+κ')E[r'; t/r'∈E]dt.
+In polar coordinates (t=|G|sin ϕ, r'=|G|cos ϕ, θ=tan ϕ, 0<ϕ<π/2)
+ (2.2) dν=(2/π)(4cos³ϕ sin ϕ+κ'E|G|cos³ϕ)dϕ, ν(0,∞)=0.726760, ∫θdν=0.545070.
+M is convex. So by Jensen's inequality, for every partition of (0,π/2) into intervals with the ν-masses m_j and the first moments c_j=∫θdν: 𝒜≥Σ_jmax{0, max_y(m_jϱσ(y)−c_jy)}.
+(d) 𝒜≥𝒯(|a|), see (1.9); 𝒯 is increasing.
+
+**Lemma 2.1.** Let J⊂[0,1] be an interval, σ concave on J, 0≤σ≤1, and let the value 1 be attained in J. Then ∫_Jσ³≤(9/8)∫_Jσ²−|J|/8. In particular r≤9/8−1/(8∫_0^1σ²).
+*Proof.* Cut J at a point where σ=1. On each part σ is monotone; let it be nonincreasing. Let q(s)=s³−(9/8)s²+1/8. Then ∫_0^1q=0, q(1)=0, and q>0 on [0,s_0), q<0 on (s_0,1), s_0=0.4215…. The image of dy under σ is an atom at s=1 plus a measure m(s)ds, where m=1/|σ'| is nondecreasing in s (m=0 below the smallest value of σ), because σ is concave. So ∫q(σ(y))dy=∫q(s)m(s)ds≤m(s_0)∫_0^1q=0. ∎
+
+### 2.2 What remains to be shown
+
+By (2.1), (a) and (d) 𝒯(|a|)≤(C_*/3)ϱr−c_*𝒢, and by (2.1), (a), (c) we have a contradiction as soon as
+ (2.3) (1/ϱ)∫M dν+(c_*/ϱ)𝒢 > (C_*/3)r, C_*/3=0.456856.
+In the estimate (b) of 𝒢 only an upper bound of A is needed, and it is found by iteration: from 𝒢≥0 we get 𝒯(|a|)≤(C_*/3)ϱr, hence an upper bound A⁰ for A; with A⁰ (b) gives a lower bound g⁰ for 𝒢, so 𝒯(|a|)≤(C_*/3)ϱr−c_*g⁰ gives a better bound A¹≤A⁰, and so on.
+So everything depends only on the number ϱ>0 and on the concave function σ. *If T≤ϱ/2* (in particular if ϱ≥2), then M(θ)≥ϱ(1−θ/2)₊ and ∫M dν≥0.4649ϱ>(C_*/3)ϱ, and (2.3) holds. It remains to treat ϱ<2, T>ϱ/2.
+
+### 2.3 The computation
+
+We cover the set of all (ϱ,σ) by finitely many boxes and prove (2.3) on each box.
+*Region I: 0<ϱ≤0.1.* A box is given by intervals for ϱ, for the six values σ(ϱη_k), η_k=0, 0.15, 0.4, 0.8, 1.4, 2.5, and for P=(1−H)^{−1}∫_H^1σ², H=2.5ϱ. We have P≥⅓ if T>H, and P≥(1−H)²/3 if T≤H, because then σ(H)≥1−H.
+*Region II: 0.06≤ϱ≤2, T≥0.03.* A box is given by intervals for ϱ, T, for σ(xT), x=0, 0.05, 0.15, 0.35, 0.65, and for P=(1−T)^{−1}∫_T^1σ²∈[⅓,1]. (If ϱ≥0.06 and T<0.03, then T<ϱ/2.)
+*Bounds on a box.* Between two nodes a concave function is at least the chord, and at most the minimum of 1 and of the two lines through the neighbouring pairs of nodes; in region II σ is moreover nondecreasing on [0,T]. With these two envelopes we get: a lower bound for ∫M dν from (c) with the nodes y and 24 intervals for ϕ; an upper bound for r (in region I from Lemma 2.1; in region II r is at most every number r̄ with ∫max(l³−r̄l²,u³−r̄u²)≤0, where on [T,1] Lemma 2.1 is used, ∫_T^1σ³≤(1−T)((9/8)P−⅛)); lower bounds for Π and upper bounds for Y_A at the nodes, and so a lower bound for 𝒢 by (b); the iteration for A of 2.2. In region I all quantities are divided by ϱ, so that the bounds are uniform for ϱ→0: with f_K a lower bound of F at the last node used, 𝒢/ϱ≥Σ(η_{i+1}−η_i)¼(f_i+f_{i+1})(f_i²+f_{i+1}²)−¼[Y/(ϱ(Π+Y))+η_K].
+*Result.* The boxes are bisected until (2.3) holds on each of them with a margin of at least 10^{−6}. All bounds are computed in interval arithmetic with outward rounding (code/ivl.hpp); auxiliary choices (r̄, the bounds for A, the polygon L) are made in ordinary arithmetic and then verified with intervals. No box is left (programs code/thm2_region1.cpp, code/thm2_region2.cpp, table of the m_j, c_j: code/nu_table.py; outputs: code/out_thm2.txt):
+ region I: 102 822 boxes, 1 second; region II: 2 190 796 boxes, about 50 seconds (8 threads).
+The margin of (2.3) found by minimization over concave σ is at least 0.09 (relative to (C_*/3)r≈0.37), attained near ϱ≈1. ∎
+
+*Remark.* The same inequality fails for d=3: there the thin limit of (2.3) is false (minimum 0.188 against C_*/2=0.727). So d=3 needs the finer proof in HIGHER_1.md.
+
+*Tests (no part of the proof).* code/thm2_containment_test.cpp compares the bounds of the box routines with values computed for random concave σ (about 10⁵ tests, no violation); code/thm2_tests.py: |s−b|/(λ₄w̄) for 400 random simplices in ℝ⁴, largest value 0.997 (error about 0.001).
+
+*Where to attack.* (1) (2.1) and the signs of κ', c_*. (2) (b): S−|∂K^h|≤p_mY_A(h) and |∂K^h|≥p_mΠ(h) for the same body, all h∈(0,1). (3) (c): the mean over the direction f for fixed r'. (4) Lemma 2.1 at jumps of σ at the ends 0, 1. (5) The covering: every pair (ϱ,σ) with T>ϱ/2, ϱ<2 is in a box of region I or II.
+
+## 3. The Steiner point and an incentre relative to R and to the diameter
+
+"Incentre": the centre of any ball of maximal radius in K; the statements hold for every incentre. For m≥2 let c_m=(∫₀^π sin^{m−2})^{−1} and
+
+ E_m(α)=1+c_m[∫₀^α cosθ sin^{m−2}θ dθ+cosα∫_α^{(π+α)/2} sin^{m−2}θ dθ−∫_{(π+α)/2}^π sin^{m−2}θ dθ], E_m=max_{0≤α≤π/2}E_m(α);
+ E'_m(α)=c_m[∫₀^α cosθ sin^{m−2}θ dθ+cosα∫_α^{α+π/2} sin^{m−2}θ dθ], E'_m=max_{0≤α≤π/6}E'_m(α).
+
+| m | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| E_m | 1.11533 | (405+51√17)/512=1.20172 | 1.26987 | 1.32542 | 1.37173 |
+| E'_m | √3/4+1/(2π)=0.59217 | (7+2√3)/16=0.65401 | √3/4+5/(6π)=0.69827 | (111+44√3)/256=0.73129 | 0.75672 |
+
+(E_2 is the number of Durocher and Kirkpatrick, E_3 of Durocher; as m→∞, E_m→2 and E'_m→1, because E_m(α)→1+cosα and E'_m(α)→cosα for fixed α>0.)
+
+**Theorem 3.** Let d≥3.
+(a) E_{d−1} ≤ sup|s(K)−i(K)|/R(K) ≤ E_d<2 and E'_{d−1} ≤ sup|s(K)−i(K)|/diam K ≤ E'_d<1.
+(b) For 3≤d≤7 the left sides are the exact values: |s(K)−i(K)|<E_{d−1}R(K) and |s(K)−i(K)|<E'_{d−1}diam K for every convex body K⊂ℝ^d, and both constants are best possible.
+
+So for d=3 the constants are 1.1153… and √3/4+1/(2π), for d=4 they are (405+51√17)/512 and (7+2√3)/16. In no dimension the trivial bounds 2R and diam K are approached. The last step of (b) is an inequality in one variable, checked in ball arithmetic. Compared with the paper: the lower bounds for R and d=3, 4 are in its last section; the upper bounds and the results for the diameter are new.
+
+### 3.1 The Steiner point against any point of the body
+
+**Lemma 3.1.** Let m≥2, K⊂ℝ^m a convex body and z∈K. Then |s(K)−z|≤E_mR(K) and |s(K)−z|≤E'_m diam K. Equality holds for conv({−e}∪C_α) and conv({0}∪C_α), where C_α={y: |y|≤1, y·e≥cosα} and α is a maximum point.
+
+*Proof.* s(K)=m∫h_K(u)u dσ(u) (σ: normalized measure on the sphere), and s(K) is also the mean of the support point y(u) of K over u. Let e be the direction of s(K)−z.
+
+(R) Let R(K)=1 and K⊂B(0,1). Replace K by its mean over the rotations about ℝe (mean of support functions) and z by (z·e)e. This changes neither s·e nor z·e, and the new body lies in B(0,1). So let K be rotationally symmetric about ℝe and z=−τe, |τ|≤1. Let ρ=sinα, 0≤α≤π/2, be the value of h_K at the unit vectors f⊥e. K has a point p=p_ee+ρf, p_e≤cosα, and K⊂{|y|≤1, |y−(y·e)e|≤ρ}. Hence for u=cosθ e+sinθ f:
+ if cosθ>0: h_K(u)≤h_{C_α}(u); if cosθ<0: h_K(u)≥max(p·u, −τcosθ)≥max(cosα cosθ+ρ sinθ, −τcosθ).
+With K_τ=conv(C_α∪{−τe}) this says h_K(u)u_e≤h_{K_τ}(u)u_e for all u, so s(K)·e≤s(K_τ)·e. If τ grows by δ, h_{K_τ}(u) grows by at most δ|u_e| for u_e<0 and does not grow for u_e>0; so s(K_τ)·e decreases by at most m δ∫_{u_e<0}u_e² dσ=δ/2. Hence s(K_τ)·e+τ≤s(K_1)·e+1. The support point of K_1 is u for θ<α, the point (cosα, sinα) for α<θ<(π+α)/2, and −e beyond; so the right side is E_m(α).
+
+(D) Let diam K=1 and z=0. The mean over the rotations about ℝe contains 0 and has width at most 1 in every direction, so its diameter is at most 1 and it lies in B(0,1). Now 2ρ=h_K(f)+h_K(−f)≤1, so α≤π/6. As before h_K(u)u_e≤h_{K_0}(u)u_e with K_0=conv(C_α∪{0}), and s(K_0)·e=E'_m(α). For α≤π/6 the diameter of K_0 is 1. ∎
+
+**Corollary 3.2.** If B(z,r)⊂K, then |s(K)−z|≤E_mR(K)−r and |s(K)−z|≤E'_m diam K−r.
+*Proof.* With e as before, z−re∈K, and (s(K)−z)·e=(s(K)−(z−re))·e−r. ∎
+
+### 3.2 Proof of Theorem 3(a)
+
+The upper bounds are Lemma 3.1; E_d<2 and E'_d<1, because the support point is −e (resp. has first coordinate less than 1) on a set of positive measure. Lower bounds (for R this is the construction of the paper): let L⊂ℝ^{d−1} and z∈L be a body and a point with equality in Lemma 3.1 for m=d−1, and K_ε=conv(L×{0}∪B((z,0),ε)). K_ε lies in a slab of width 2ε, so (z,0) is an incentre. For ε→0, R(K_ε)→R(L), diam K_ε→diam L and s(K_ε)→(s(L),0), because s is the Gaussian mean of h_K(G)G and the projection of a standard Gaussian vector is a standard Gaussian vector. ∎
+
+### 3.3 A projection estimate
+
+**Lemma 3.3.** Let K⊂ℝ^d be a convex body with B(0,r)⊂K, ν a unit vector, W=h_K(ν)+h_K(−ν), s=s(K). Let s=σν+D'e' with σ≥0, D'≥0 and a unit vector e'⊥ν. Then for every q≥0
+ D'+qσ ≤ s(K₀)·e'+W m(q)−rq, m(q)=¾q+¼E max(|G₁G₂|,q),
+where K₀⊂ν^⊥ is the projection of K, s(K₀) is its Steiner point in ν^⊥, and G₁, G₂ are independent standard Gaussian variables.
+
+*Proof.* Let G=G''+gν be standard Gaussian in ℝ^d, G''⊥ν, y=y(G) the support point of K in the direction G and t=y·ν∈[−a,b], where a=h_K(−ν)≥r, b=h_K(ν), a+b=W. Then h_K(G)=y·G''+gt≤h_{K₀}(G'')+gt, and by Jensen's inequality E[h_K(G)|G'']≥h_K(G'')=h_{K₀}(G''). Using the first inequality for G·e'>0 and the second one for G·e'<0 we get
+ D'=E[h_K(G)G·e']≤E[h_{K₀}(G'')G''·e']+E[g(G·e')₊t]=s(K₀)·e'+E[g(G·e')₊t].
+Also σ=E[y(G)·ν]=E t. So D'+qσ−s(K₀)·e'≤E[(Z+q)t], Z=g(G·e')₊, and as −a≤t≤b and E Z=0,
+ E[(Z+q)t]≤b E(Z+q)₊+a E(Z+q)₋=W E(Z+q)₊−aq≤W E(Z+q)₊−rq.
+Finally Z=0 with probability ½, and Z=±|G₁G₂| with probability ¼ each, so E(Z+q)₊=½q+¼(E|G₁G₂|+q)+¼E(q−|G₁G₂|)₊=¾q+¼E max(|G₁G₂|,q). ∎
+
+### 3.4 Proof of Theorem 3(b)
+
+Let r>0 be the inradius of K, i=0, D=|s|. We treat R; for the diameter replace R(K) by diam K and E by E'. Let R(K)=1. By Steinhagen's theorem there is a direction ν with W≤S_dr, S_d=2√d for odd d and S_d=2(d+1)/√(d+2) for even d. Write s=σν+D'e' with σ≥0 (change the sign of ν if necessary) and let first D'>0, q=σ/D'. Then D'+qσ=D√(1+q²). K₀ contains the ball of radius r about 0 in ν^⊥, R(K₀)≤1 (and diam K₀≤diam K); so s(K₀)·e'≤E_{d−1}−r by Corollary 3.2. Lemma 3.3 gives
+
+(3.1) D√(1+q²)≤E_{d−1}+r(S_dm(q)−1−q).
+
+Suppose D≥E_{d−1}. By Corollary 3.2 in ℝ^d, D≤E_d−r, so r≤E_d−E_{d−1}. If S_dm(q)−1−q≤0, then D√(1+q²)≤E_{d−1} by (3.1), so q=0; but S_dm(0)=S_d/(2π)<1 for d≤7, and (3.1) with q=0 gives D<E_{d−1}, a contradiction. Otherwise
+
+(3.2) E_{d−1}(√(1+q²)−1)≤(E_d−E_{d−1})(S_dm(q)−1−q).
+
+If D'=0, then D=σ≤W−r≤(S_d−1)r≤(S_d−1)(E_d−E_{d−1}), which is less than E_{d−1} (the largest value of the right side for 3≤d≤7 is 0.22; for the diameter 0.16). So the theorem follows from
+
+(3.3) E_{d−1}(√(1+q²)−1)−(E_d−E_{d−1})(S_dm(q)−1−q)>0 for all q≥0, 3≤d≤7, and the same with E'.
+
+*Check of (3.3).* m is increasing with m'≤1, and m(q)=¾q+qK₁(q)/(2π)+¼qP(|G₁G₂|<q), P(|G₁G₂|<q)=(2/π)∫₀^qK₀. For q in a cell [q₀,q₁] the left side is at least E_{d−1}(√(1+q₀²)−1)−(E_d−E_{d−1})(S_dm(q₁)−1−q₀). code/thm3_check.py evaluates this in ball arithmetic on the cells of length 1/1024 of [0,8], with enclosures of E_m, E'_m of length 4·10^{−5}, 1.4·10^{−5} (a grid of 20 000 cells and |E_m'(α)|≤1, |E'_m'(α)|≤1; indeed E_m'(α)=−sinα c_m∫_α^{(π+α)/2}sin^{m−2}+c_mcos^m(α/2) and E'_m'(α)=−sinα c_m∫_α^{α+π/2}sin^{m−2}+c_mcos^{m−1}α, and c_m<1 for m≤7). For q≥8, m(q)≤q+1/(2π) and √(1+q²)−1≥q−1 make the left side at least a linear function, which is positive at 8 and increasing. Lower bounds found on [0,8] (R; diameter):
+
+| d | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|
+| R | .0283 | .0141 | .0081 | .0029 | .0005 |
+| diameter | .0173 | .0077 | .0044 | .0016 | .0004 |
+
+This proves (b); the constants are best possible by (a). ∎
+
+*Remarks.* 1. For d=8 inequality (3.3) fails, although S_8<2π: the method stops there, the statement probably not. For d≥10, S_d>2π. For large d the gain r in Corollary 3.2 and the loss in Lemma 3.3 should be compared by averaging over the contact normals of the inscribed ball. We conjecture that E_{d−1} and E'_{d−1} are the exact values for all d≥3.
+2. The estimate of the loss is not sharp: for thin bodies W is close to 2r and the loss is r/π+o(r), while the gain is r. So thin bodies are strict local maxima of the problem.
+3. *Where to attack:* the monotonicity in τ in Lemma 3.1; that the averaged body in (D) has diameter ≤1; the sign of σ and of r q in Lemma 3.3; Steinhagen's constants.
+
+## 4. The remaining entries for D and R: the trivial bounds are not reached in any fixed dimension, and they are the limits for d→∞
+
+Trivial bounds: two of the points g, b, s, i lie in K, so their distance is <diam K and <2R; the distance of g, b or s from o is <R, and R≤√(d/(2(d+1))) diam K (Jung), R≤w̄(K)/(2γ_d) (Linhart). Put
+
+ j_d=√(d/(2(d+1))), σ_d=½+½E√(1−u₁²)=½+½Γ(d/2)²/(Γ((d−1)/2)Γ((d+1)/2)), β_d=1−1/(2d)
+
+(u uniformly distributed on the unit sphere of ℝ^d); so σ_d<1, σ_3=½+π/8=0.8927.
+
+**Theorem 4.** Let d≥3 and let K⊂ℝ^d be a convex body with diameter D and circumradius R.
+(a) For Y=g, b, i, and for every other point Y∈K: |s−Y|≤E_dR and |s−Y|≤E'_dD, with the numbers E_d<2, E'_d<1 of Section 3.
+(b) |s−o|≤σ_dR, |s−o|≤σ_dj_dD, |s−o|≤σ_dw̄/(2γ_d); moreover |s−o|≤0.91·w̄/(2γ_d) for all d.
+(c) |b−o|≤β_dR, |b−o|≤β_dj_dD.
+(d) Let Λ_d(X,Y;size) be the supremum of |X−Y|/size in ℝ^d. For d→∞
+ Λ_d(s,Y;R)→2 and Λ_d(s,Y;D)→1 for Y=g, b, i; Λ_d(X,o;R)→1 and Λ_d(X,o;D)→1/√2 for X=s, b (and for X=g).
+
+So for the pairs s,g; s,b; s,i; s,o; b,o the answer to the question "can the ratio come arbitrarily close to the trivial bound?" is: for D and R not in any fixed dimension, but there is no bound better than the trivial one that holds in all dimensions. For s,o relative to the mean width it is: no, not even for d→∞. (For g,o the corresponding statements follow from the known results: |g−o|<c_dR with c_d<1, hence |g−o|<c_dj_dD.)
+
+*Proof of (a).* This is Lemma 3.1.
+
+*Proof of (b).* Let o=0, R=1, s=|s|v, |s|>0. The Steiner point is the mean of the support point y(u) of K over the unit vectors u. As 0∈K, ⟨y(u),u⟩=h_K(u)≥0. Let u_v=⟨u,v⟩<0, y_v=⟨y(u),v⟩>0. Then y_v|u_v|≤√(1−y_v²)√(1−u_v²), that is y_v≤√(1−u_v²). For u_v>0 we use y_v≤1. So |s|≤½+½E√(1−u_v²)=σ_d. Jung's and Linhart's inequalities give the next two bounds.
+ For the last bound let G be a standard Gaussian vector, H(x)=E[h_K(xv+G')], G'=G−⟨G,v⟩v. H is convex, H≥0 and |H'|≤1. With M=w̄/(2γ_d)=√(π/2)E h_K(G) we have M≥1, |s|=E[∂_vh_K(G)]=E H'(x) for a standard normal x, and M=√(π/2)E H(x)≥√(π/2)H(0) by Jensen's inequality. Let |s|=1−η. For X>0, with the normal density φ,
+ η=E(1−H'(x))≥φ(X)∫_{−X}^0(1−H')=φ(X)(X−H(0)+H(−X))≥φ(X)(X−H(0)),
+so H(0)≥X−η/φ(X). Let X=3/2; φ(X)>0.1295. If η≥0.09, then |s|≤0.91≤0.91M. If η<0.09, then M≥1.2533·(1.5−7.723η)>1.25·(1.5−7.723η), and (1−η)/M≤(1−η)/(1.25(1.5−7.723η)), which increases with η and is less than 0.91 at η=0.09. ∎
+
+*Proof of (c).* **Lemma 4.1.** *Let p∈K and let v be a unit vector. Then d⟨b,v⟩≤(d−1)h_K(v)+⟨p,v⟩+(1/S)∫_{∂K}⟨x−p,ν⟩⟨v,ν⟩dS.*
+ (Paper, Lemma on the divergence theorem on the boundary with N=0, for polytopes; both sides are continuous in K. For smooth K: the tangential part X of φ(x)(x−p), φ=h_K(v)−⟨x,v⟩≥0, κ=⟨x−p,ν⟩≥0, has the divergence (d−1)φ−⟨x−p,v⟩+κ⟨v,ν⟩−φκH with the mean curvature H≥0, and the integral of div X over ∂K is 0.)
+ Let o=0, R=1, b=|b|v, and take p=0∈K. Then ⟨x,ν⟩=h_K(ν)∈[0,1]; so the last term is at most (1/S)∫_{⟨v,ν⟩>0}⟨v,ν⟩dS=|P_vK|/S≤½, because S≥2|P_vK|. So d|b|≤d−1+½. ∎
+
+*Proof of (d).* The upper estimates are the trivial bounds and j_d<1/√2. Examples: let L be a convex body in ℝ^m, z∈L, k≥2, and
+
+(4.1) K_ε=conv(L×{0}∪{z}×εB^k)⊂ℝ^{m+k}.
+
+The section of K_ε over y∈L is a ball of ℝ^k with radius εf(y), where 1−f(y)=|y−z|/ρ_y and ρ_y is the length of the chord of L from z through y. So f is concave, f(z)=1 and f(y)≤1−|y−z|/diam L. In the examples below f is a Lipschitz function on L. For ε→0 (m, k fixed) the diameter, R, o and s of K_ε tend to those of L×{0} (for s see 3.2); g(K_ε)→(g_k,0) and b(K_ε)→(g_{k−1},0), where g_k∈L is the centre of mass of the density f^k on L, because the part of ∂K_ε over A⊂L has the area ε^{k−1}kω_k(∫_Af^{k−1}dy+O(ε²)). For k→∞, g_k→z, since f has its only maximum at z. In each case m is fixed and k=d−m→∞ (after ε→0); then m→∞.
+
+(i) s and Y=g, b relative to R: L=conv({−e}∪C_α), z=−e, 0<α<π/2. Then R(L)=1 and |s−Y|/R→E_m(α), and E_m(α)→1+cosα for m→∞. Now let α→0. For Y=i use Theorem 3(a) and E_m→2.
+(ii) s and Y=g, b relative to D: L=conv({0}∪C_α), z=0, α≤π/6. Then |s−Y|/D→E'_m(α)→cosα; let α→0. For Y=i use Theorem 3(a) and E'_m→1.
+(iii) b and o. For R take thin cones: |b−o|/R→1−2/d. For D let L be a regular simplex in ℝ^m with circumradius 1 and z a vertex; the edge of L is √(2(m+1)/m). Then b→(z,0), o→0 and |b−o|/D→√(m/(2(m+1)))→1/√2. The same body serves for g and o.
+(iv) s and o. For R take L=conv({−e}∪C_α)⊂ℝ^d itself: o=0, R=1 and s·e=E_d(α)−1→cosα. For D let L be the regular simplex as in (iii) with the vertices z=z_0, …, z_m, and now fix ε and let k→∞. Let u=(u',u'') be a random unit vector of ℝ^{m+k}. The support point of K_ε in the direction u is (z,εu''/|u''|) if ε|u''|>max_i⟨z_i−z,u'⟩, and the probability of this event tends to 1 for k→∞, as |u'|→0 in probability. Hence s(K_ε)→(z,0). By symmetry o(K_ε)=(q,0) with |q−z_i|≤R(K_ε)≤1+ε for all i; as 0 is the only point of ℝ^m with |q−z_i|≤1 for all i, |q|≤η(ε) with η(ε)→0, independently of k. Moreover diam K_ε≤√(2(m+1)/m)+2ε. So k→∞, then ε→0, then m→∞ give the limit 1/√2. ∎
+
+*Remarks.* 1. For i, o and for the pairs of g, b, i all constants are known (paper). With Theorem 4 every entry of the table of ten pairs and four sizes in dimension d≥3 has an answer to the question about the trivial bound. The exact constants for D and R remain open for s,g; s,b; s,o; b,o (and g,o for D, d≥4), and for s,i if d≥8.
+2. Thin cones give |s−g|/D→(d−1)/(2(d+1)), |s−b|/D→(d−2)/(2d), and twice these values for R. By (d) these numbers are not the suprema if d is large.
+3. The bounds σ_d, β_d are not sharp. For b, o and R flat bodies L×[−ε,ε] give at least the sharp constant c_{d−1} of the pair g, o in dimension d−1.
+
+## 5. The Steiner point and an incentre in every dimension
+
+**Theorem 5.** For every d≥8 and every convex body K⊂ℝ^d: |s(K)−i(K)|<E_{d−1}R(K) and |s(K)−i(K)|<E'_{d−1}diam K. Hence, with Theorem 3, for all d≥3
+
+ sup|s−i|/R=E_{d−1}, sup|s−i|/diam=E'_{d−1},
+
+and neither supremum is attained.
+
+The lower bounds are 3.2. The proof below is by hand except for the check of the explicit inequalities (5.4) for 8≤d≤105 and (5.8) for 100≤d≤1001 in ball arithmetic. In 3.4 the body was projected along a direction of small width; this loses too much for large d. Here we average over the projections along the contact normals of the inscribed ball.
+
+*Notation.* E_m(α), E'_m(α), E_m, E'_m, C_α as in Section 3; c_m=1/∫₀^π sin^{m−2}; x_±=max(±x,0); φ, Φ̄(x)=∫_x^∞φ normal density and tail; G a standard Gaussian vector in ℝ^d, y(G) the support point of K in the direction G (unique almost surely). d≥8, m=d−1.
+
+### 5.1 Lemma 3.1 with a ball
+
+ζ_m(α)=m c_m∫_{(π+α)/2}^π(|cosθ|−cos²θ)sin^{m−2}θdθ, Z_m(α)=m c_m∫_{π/2+α}^π|cosθ|sin^{m−2}θdθ=(m/(m−1))c_mcos^{m−1}α. Both decrease in α.
+
+**Lemma 5.1.** Let L⊂ℝ^m be compact and convex, B(z,r)⊂L, e a unit vector. Then
+ R(L)≤1: (s(L)−z)·e≤max_α[E_m(α)−r(1+ζ_m(α))]; diam L≤1: (s(L)−z)·e≤max_α[(1−r)E'_m(α)−rZ_m(α)] (0≤α≤π/2).
+
+*Proof.* As for Lemma 3.1; we use its notation (mean over the rotations about ℝe; z=−τe; ρ=sinα). (R) For cosθ<0 now h_L(u)≥max(cos(θ−α), τ|cosθ|+r). Again (s−z)·e does not decrease if τ is replaced by its largest value 1−r. Then τ|cosθ|+r=|cosθ|+r(1−|cosθ|), and |cosθ|≥cos(θ−α) for θ≥(π+α)/2; so the value is at most E_m(α)−r−rζ_m(α). (D) z=0. If x∈L, then −rx/|x|∈L; so |x|≤1−r. Hence L⊂B(0,1−r), and with ρ=(1−r)sinα: h_L(u)≤(1−r)h_{C_α}(u) for cosθ>0 and h_L(u)≥max((1−r)cos(θ−α), r) for cosθ<0. For θ>π/2+α the second number is larger. ∎
+
+*Monotonicity.* E_m'(α)=c_mcos^m(α/2)−sinα·P(α), P(α)=c_m∫_α^{(π+α)/2}sin^{m−2}, and E'_m'(α)=c_mcos^{m−1}α−sinα·P'(α), P'(α)=c_m∫_α^{α+π/2}sin^{m−2}. The programs check that each derivative has exactly one change of sign on [0,π/2], from + to −, and that for m≥7 the maximum of E'_m(α) over [0,π/2] is attained at a point <π/6. (c_mcos^m(α/2)/sinα and c_mcos^{m−1}α/sinα decrease; P increases as long as 2sin(α/2)≤2^{−1/(m−2)} and decreases afterwards; P' increases on [0,π/4], decreases on [π/4,π/2] and is ≥½. So it is enough to compare a few values.)
+
+Let Δ=E_d−E_{d−1} (case R), Δ=E'_d−E'_{d−1} (case D). By Corollary 3.2 a body with |s−i|≥E_{d−1}R, R=1 (resp. |s−i|≥E'_{d−1}diam, diam=1) has inradius r≤Δ. Let E=E_{d−1}, resp. E=E'_{d−1}. By Lemma 5.1 there is an explicit number g with
+
+(5.1) (s(L)−z)·e≤E−g r for all L⊂ℝ^{d−1}, B(z,r)⊂L, 0<r≤Δ, R(L)≤1 (resp. diam L≤1):
+
+if α_+ is larger than the maximum point and E−E_m(α_+)≥Δζ_m(α_+), then g=1+ζ_m(α_+) is admissible; in case D: if (1−Δ)(E−E'_m(α_+))≥ΔZ_m(α_+), then g=E+Z_m(α_+).
+
+### 5.2 Averaging over the contact normals
+
+Let R(K)=1 (resp. diam K=1), i=0, r the inradius, and suppose D:=|s(K)|≥E. Let ν_1,…,ν_N be unit vectors, N≤d+1, with weights μ_k>0, Σμ_k=1, Σμ_kν_k=0, h_K(ν_k)=r (contact normals of the ball). Put ŝ=s/D, X=G·ŝ, c_k=ŝ·ν_k, p_k=√(1−c_k²), g_k=G·ν_k, t_k=y(G)·ν_k. Then t_k≤r, Dc_k=s·ν_k≤r, so c_k≤δ:=r/D, and Σμ_kc_k=0; hence Σμ_k(c_k)_−=Σμ_k(c_k)_+≤δ. The numbers π_k=μ_k(1−t_k/r) are ≥0, Σπ_k=1, and
+
+(5.2) μ_kt_k=r(μ_k−π_k), Σ_kμ_k(t_k)_−≤Σ_kμ_k(t_k)_+≤r.
+
+*One projection.* Let |c_k|<1 and e_k=(ŝ−c_kν_k)/p_k, a unit vector ⊥ν_k. Let K_k be the projection of K on ν_k^⊥ and G'=G−g_kν_k. K_k contains the ball of radius r about 0, R(K_k)≤1 (diam K_k≤1), and E[h_K(G')G·e_k]=s(K_k)·e_k≤E−gr by (5.1). Moreover g_k·(y(G')·ν_k)≤h_K(G)−h_K(G')≤g_kt_k(G). For G·e_k>0 use the upper, for G·e_k<0 the lower bound; g_k is independent of G' and has mean 0. So
+
+(5.3) D p_k=E[h_K(G)G·e_k]≤E−gr+E[(G·e_k)_+g_kt_k].
+
+*The sum.* Let 0<θ<1, Γ={k: c_k≥−θ}, a=Σ_Γμ_k(c_k)_−, b=Σ_{k∉Γ}μ_k|c_k|; a+b≤δ and μ(Γ)≥1−b/θ. Multiply (5.3) by μ_kp_k and add over Γ. As p_k(G·e_k)=X−c_kg_k, D≥E and p_k−p_k²≤c_k²/2,
+ grΣ_Γμ_kp_k≤(E/2)Σ_Γμ_kc_k²+T₁+T₂, T₁=Σ_Γμ_kE[X_+g_kt_k], T₂=Σ_Γμ_kE[((X−c_kg_k)_+−X_+)g_kt_k].
+(i) Σ_Γμ_kc_k²≤δ²+θa=:C, Σ_Γμ_kp_k≥1−b/θ−C; as E≤r/δ, (E/2)Σ_Γμ_kc_k²≤r((a+b)/2+θa/(2δ)).
+(ii) By (5.2) Σ_Γμ_kg_kt_k≤rΣ_Γμ_kg_k+r max_Γ(−g_k)_+. E[X_+g_k]=c_k/2, so the first sum contributes rb/2. For X>0 and k∈Γ, (−g_k)_+≤θX+(−w_k)_+ with standard normal variables w_k=G·(ν_k−c_kŝ)/p_k independent of X. So T₁≤r(b/2+θ/2+κ_N/√(2π)), where κ_N is an upper bound for E max_{k≤N}(w_k)_+: κ_N=x+N(φ(x)−xΦ̄(x)) with any x≥0.
+(iii) |(X−c_kg_k)_+−X_+|≤|c_kg_k|, and a look at the signs shows ((X−c_kg_k)_+−X_+)g_kt_k≤(c_k)_−g_k²(t_k)_++(c_k)_+g_k²(t_k)_−. So by (5.2) T₂≤ra+δrM₂, M₂≥E max_{k≤N}g_k²; M₂=x²+2N((1−x²)Φ̄(x)+xφ(x)) for any x≥0.
+Divide by r. The result is linear in (a,b) on {a,b≥0, a+b≤δ}; with θ=√(2gδ) the vertex (δ,0) is the worst one, and
+ g≤κ_N/√(2π)+θ+δ(3/2+M₂+g(δ+θ)).
+The right side increases with δ, and δ≤Δ/E. So we have a contradiction if
+
+(5.4) κ_N/√(2π)+√(2gδ)+δ(3/2+M₂+g(δ+√(2gδ)))<g for δ=Δ/E, N=d+1.
+
+code/thm5_check.py verifies (5.4) for 8≤d≤105 in both cases; the smallest difference of the two sides is 0.15 (R) and 0.046 (D). For large d (5.4) is false, since κ_N grows like √(2logN) and g→1. ∎ (8≤d≤105)
+
+### 5.3 Large d: the loss in one projection
+
+In (5.3) nothing was gained from G·e_k<0. For large d this gain cancels most of the loss. Let k be fixed with |c_k|<1, ν=ν_k, e=e_k, and let u=cosθe+sinθω, θ∈[0,π], ω a unit vector ⊥e,ν (u is a unit vector of ν^⊥≅ℝ^m). Write G=|G''|(u+ξν), G''=G−g_kν, ξ=g_k/|G''|. u is uniformly distributed on S^{m−1} and independent of (|G''|,ξ). Let 𝔼 be the expectation for uniform ω and for ξ with the law F↦E[|G''|²F(ξ)]/m; its density is a constant times (1+ξ²)^{−(m+3)/2}. In case R let the circumcentre of K be the origin, in case D let i=0; z=i. With y=y(u+ξν) put
+
+ x_e(θ)=𝔼[y·e], x_ω(θ)=𝔼[y·ω], τ(θ)=𝔼[ξ(y·ν)], H(θ)=𝔼h_K(u+ξν)=cosθx_e+sinθx_ω+τ.
+
+y·ν is nondecreasing in ξ, so τ≥0. Let λ=1 (R), λ=1−r (D). As K⊂B(0,λ), x_e²+x_ω²≤λ² (Jensen). With dσ=c_msin^{m−2}θdθ and E|G''|²=m
+
+(5.5) (s(K)−z)·e=m∫_0^πH(θ)cosθdσ−z·e, m∫f(θ)τ(θ)dσ=E[|G''|f(θ)g_kt_k] for bounded f (cosθ=G·e/|G''|).
+
+(A constant shift of y changes nothing in the second formula.) Every y in the mean for θ may be tested in the direction for another θ'; hence
+
+(5.6) H(θ')≥cosθ'x_e(θ)+sinθ'x_ω(θ)+τ(θ).
+
+Let q_e,q_ω,τ₀ be the values of x_e,x_ω,τ at θ=π/2, and q=max(q_ω,0)=:λsinα', 0≤α'≤π/2. As H(π/2)≥r (ball), q_ω>−τ₀. Let U(θ)=cos(θ−α') for θ≥α' and U=1 for θ≤α'.
+
+*(a) θ<π/2.* Let η=(τ(θ)−τ₀)_+. Then H(θ)≤λU(θ)+τ₀+ηχ(θ), where χ=1 for θ<α' and χ=min(1, 1−sinθ+cosθtanα') for θ≥α'. Proof: (5.6) with θ'=π/2 says x_ω+τ≤q_ω+τ₀. If x_ω≤q and τ≤τ₀, then H≤τ₀+max_{s≤q}(cosθ√(λ²−s²)+sinθs)=τ₀+λU. If x_ω>q, then τ≤q+τ₀−x_ω, and H≤cosθ√(λ²−q²)+sinθq+τ₀−(1−sinθ)(x_ω−q)≤λU+τ₀. If x_ω≤q and τ=τ₀+η, then x_ω≤q−η and H≤τ₀+η+max_{s≤q−η}(cosθ√(λ²−s²)+sinθs); this is ≤τ₀+η+λU, and for θ≥α' the maximum is at s=q−η, where √(λ²−s²)≤λcosα'+ηtanα'.
+
+*(b) θ>π/2.* By (5.6) with base π/2, H(θ)≥cosθq_e+sinθq_ω+τ₀≥λcos(θ−α')+τ₀', where τ₀'=τ₀ if q_ω≥0, and τ₀'=0 (α'=0) otherwise. Also H(θ)≥(z·e)cosθ+r.
+
+Insert this into (5.5). As in 5.1, −z·e may be replaced by 1−r in case R, and then (1−r)|cosθ|+r≥|cosθ|. With M_+=m∫_0^{π/2}cosθdσ=mc_m/(m−1), u_k:=τ₀M_+ and
+
+ v_k=E[(G·e)_+g_kt_k]≥0, w_k(α)=E[(G·e)_+(cosθtanα+cos²θ/cos²α)g_kt_k]≥0
+
+(for all θ<π/2, χ≤1 and χ≤cosθtanα'+cos²θ/cos²α') we get
+
+(5.7) R: Dp_k≤E_m(α')−r+u_kcos^{m−1}(α'/2)+min(v_k,w_k(α')); D: Dp_k≤(1−r)E'_m(α')+u_kcos^{m−1}α'+min(v_k,w_k(α')).
+
+(The terms with τ₀ are τ₀M_+−τ₀'m∫_{π/2}^{x}|cosθ|dσ, x=(π+α')/2 resp. π/2+α', because for these θ the first of the two lower bounds is the larger one even without τ₀'.)
+
+### 5.4 Averages
+
+Let 0<c₀≤0.1, δ≤c₀ and Γ'={k: |c_k|≤c₀}; μ(Γ')≥1−δ/c₀. κ_N, M₂ as in 5.2; K₂,M₂,M₃,M₄ are upper bounds for the moments of order 1,…,4 of max_{k≤N}|w_k|, w_k standard normal. p₀²=1−c₀².
+
+(v) As in 5.2: Σ_{Γ'}μ_kv_k≤rV, V=[κ_N/√(2π)+c₀/2+δ(3/2+M₂)]/p₀.
+
+(u) *Σ_{Γ'}μ_ku_k≤rU, U=((m+1)/(m−1))(2π)^{−1/2}[(κ_N+1.6/E)/p₀²+2.3/E].* Proof. Let V_k=G−(G·e_k)e_k=g_kν_k+Z, Z∈ℝ^{m−1}. E[g_ky(V_k)·ν_k] is E|Z| times the mean of ξy(ω+ξν)·ν with the density const·(1+ξ²)^{−(m+1)/2}. The even part of this function of ξ is ≥0; comparing the two densities, τ₀≤((m+1)/m)E[g_ky(V_k)·ν_k]/E|Z|, and c_m=E|Z|/√(2π). So u_k≤((m+1)/(m−1))(2π)^{−1/2}A_k, A_k=E[g_ky(V_k)·ν_k]. Let V=G−Xŝ, ν_k'=(ν_k−c_kŝ)/p_k, w=V·ν_k'. The rotation of the plane of ŝ,ν_k with ŝ→e_k, ν_k'→ν_k maps V to a vector with the law of V_k and moves V by at most 1.002|c_kw|. Integration by parts in w gives A_k=E[(w²−1)h_K(rotated V)]≤A_k'+1.15|c_k|, A_k':=E[(w²−1)h_K(V)]=E[w y(V)·ν_k']≥0, since h_K is 1-Lipschitz and E|w³−w|≤1.138. As V·ν_k=p_kw and y·ν_k=p_ky·ν_k'+c_ky·ŝ, E[(V·ν_k)(y(V)·ν_k)] differs from p_k²A_k' by at most 0.8|c_k|. By (5.2), applied to the points y(V)−i, Σ_kμ_k(V·ν_k)((y(V)−i)·ν_k)≤r max_k(−V·ν_k)_+. Sum up, with Σμ_k|c_k|≤2δ and δ≤r/E.
+
+(w) *Σ_{Γ'}μ_kw_k(α)≤rW(α)*,
+ W(α)=tanα{1/(2√(2πm))+√(3/m)p₀^{−2}[½K₂+.8c₀+2c₀(.8c₀²+c₀K₂+.4M₂)+4c₀²(1.6c₀³+M₃)]+e}+cos^{−2}α{.8/(m√(2π))+3m^{−1}p₀^{−3}[1.5c₀+.8K₂+3c₀(3c₀²+M₂)+3c₀²(6c₀³+1.6M₃)+8c₀³(3c₀⁴+M₄)]+e}, e=(d+2)√N e^{−.107m}.
+Proof. w_k is a mean of F_kg_kt_k with F_k=(G·e_k)_+²/|G''_k| and (G·e_k)_+³/|G''_k|², which are independent of g_k. By (5.2) Σμ_kF_kg_kt_k≤r[Σμ_kF_k(g_k)_++max_{Γ'}F_k(g_k)_−]. The means of the F_k are ≤1/(2√m) and ≤.8/m. If |G''_k|²≥m/3 for all k, use |G''_k|^{−1}≤√(3/m), (G·e_k)_+≤(X_++c₀|g_k|)/p₀ and |g_k|≤c₀|X|+max|w_j|, where the w_j are independent of X, and multiply out. The complement has probability ≤Ne^{−.2159m}; there F_k≤|G| and Schwarz' inequality gives e.
+
+### 5.5 End of the proof for d≥100
+
+Suppose D≥E. Let α_−<α_+ be such that E_m(α)≤E−γ (resp. E'_m(α)≤E−γ) for all α∉[α_−,α_+], γ>0. C_−=cos^{m−1}(α_−/2) (R), cos^{m−1}α_− (D). For k∈Γ' we have 1−p_k≤.51c_k². If α'=α'_k∈[α_−,α_+], then (5.7) gives r≤u_kC_−+w_k(α_+)+.51Ec_k² (in case D: rE≤…). If α'∉[α_−,α_+], then γ≤u_k+v_k+.51Ec_k². By 5.4 and EΣ_{Γ'}μ_kc_k²≤r(δ+c₀), the second alternative holds for a set of indices of measure ≤r(U+V+.51(δ+c₀))/γ. Adding the first one over the other indices in Γ' we get a contradiction if
+
+(5.8) 1−δ/c₀−(U+V+.51(δ+c₀))Δ/γ>UC_−+W(α_+)+.51(δ+c₀), in case D with the left side multiplied by E,
+
+for δ=Δ/E. *This is verified by code/thm5_check.py with c₀=.02 for 100≤d≤1001;* the smallest differences are 0.04 (R) and 0.15 (D), at d=100, and 0.85, 0.87 at d=1001.
+
+*d≥1002.* Let L=log m≥6.9. Let β(α)=c_m∫_{(π+α)/2}^πsin^{m−2}. Then E_m(α)=(1+cosα)(1−β(α))+T(α), 0≤T(α)≤(1−cosα)c_m∫_0^αsin^{m−2}≤½(1−cosα). Let ε=2−E_m.
+1. ε≤4.05L/m: take sin²(α/2)=2L/(m−3) and β≤c_me^{−(m−3)s²/2}/((m−3)s), s=sin(α/2), c_m≤√((m−1)/(2π)).
+2. Δ≤16.3L/m²: E_m increases with m (Lemma 3.1 for lower-dimensional sets), so Δ≤E_d(α)−E_{d−2}(α) for the maximum point α of E_d. The recursion for ∫sin^{d−2} gives c_dcos^{d−3}(α/2)sin(α/2)/(d−2) for the difference of the β's, T decreases, and E_d'(α)=0 gives c_dcos^d(α/2)≤sinα. So Δ≤4sin²(α/2)/(d−2), and sin²(α/2)≤2−E_d because 2−E_d≥½(1−cosα).
+3. α_−: sin²(α_−/2)=L/(2m). C_−≤e^{−(m−1)L/(4m)}, and β(α_−)≥.2547m^{−1/4}/√L (integrate over [s,2s] and use 1−x≥e^{−x−x²}). For α≤α_−, E_m(α)≤2−2β(α_−)+10^{−100}.
+4. α_+: 1−cosα_+=16.2L/m. For α≥α_+, E_m(α)≤2−½(1−cosα)≤2−8.1L/m.
+So γ≥min(2β(α_−)−ε, 4.05L/m)−10^{−100}. In case D in the same way: 1−E'_m≤1.03L/m, Δ≤sin²α/(cosα(d−2))≤4.2L/m², sin²α_−=L/(2m), 1−cosα_+=4.12L/m, γ≥min(β−1.03L/m, 1.03L/m)−10^{−100}. Finally κ_N≤√(2log(N+1)), and E exp(¼max w_k²)≤√2N gives K₂²≤M₂≤4L₁, M₃≤8L₁^{3/2}, M₄≤16L₁², L₁=L+.36. With these bounds every term on the right side of (5.8) decreases in m, and the left side increases. For m=1001 (code/thm5_tail.py):
+
+| | ε | Δ | γ | C_− | U | V | W | left | right |
+|---|---|---|---|---|---|---|---|---|---|
+| R | .0280 | 1.13·10^{−4} | .0065 | .179 | 2.28 | 1.50 | .129 | .931 | .545 |
+| D | .0072 | 2.9·10^{−5} | .0071 | .179 | 3.06 | 1.50 | .069 | .972 | .624 |
+
+So (5.8) holds for all d≥1002. This proves Theorem 5. ∎
+
+*Tests (no part of the proof).* code/thm5_test.py: (5.3) and (5.7) for 60 random polytopes in ℝ⁴ and all their contact normals.
+
+*Where to attack.* (1) (5.2) and (ii), (iii) in 5.2. (2) The law of ξ and the second formula in (5.5). (3) The three cases in 5.3(a). (4) The comparison of A_k and A_k' in 5.4(u). (5) The two alternatives in 5.5.
+

@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+Run of 30 December 2026 on one processor.
+Command: python3 thm5_values.py
+
+m=2   E_m in [1.115326 +/- 5.22e-7]   E'_m in [0.5921677 +/- 5.51e-8]
+m=3   E_m in [1.201716 +/- 4.03e-7]   E'_m in [0.65400636 +/- 9.06e-9]
+m=4   E_m in [1.269874 +/- 5.27e-7]   E'_m in [0.69827095 +/- 9.63e-9]
+m=5   E_m in [1.3254187 +/- 7.63e-8]   E'_m in [0.73128999 +/- 8.63e-9]
+m=6   E_m in [1.371726 +/- 3.16e-7]   E'_m in [0.7567229 +/- 4.17e-8]
+m=7   E_m in [1.4110087 +/- 7.16e-8]   E'_m in [0.77702745 +/- 8.95e-9]
+m=8   E_m in [1.444804 +/- 2.35e-7]   E'_m in [0.7936597 +/- 5.66e-8]
+d=3  S_d=3.4641 theta_d=0.4486 | E_{d-1}=1.1153 diff<=0.0864 r_d>=0.2322 True quotient<=0.372 | E'_{d-1}=0.5921 diff<=0.0619 r'_d>=0.1233 True quotient<=0.502
+d=4  S_d=4.0824 theta_d=0.3502 | E_{d-1}=1.2017 diff<=0.0682 r_d>=0.1450 True quotient<=0.470 | E'_{d-1}=0.6540 diff<=0.0443 r'_d>=0.0789 True quotient<=0.561
+d=5  S_d=4.4721 theta_d=0.2882 | E_{d-1}=1.2698 diff<=0.0556 r_d>=0.1058 True quotient<=0.525 | E'_{d-1}=0.6982 diff<=0.0331 r'_d>=0.0582 True quotient<=0.568
+d=6  S_d=4.9497 theta_d=0.2122 | E_{d-1}=1.3254 diff<=0.0464 r_d>=0.0665 True quotient<=0.696 | E'_{d-1}=0.7312 diff<=0.0255 r'_d>=0.0367 True quotient<=0.693
+d=7  S_d=5.2915 theta_d=0.1578 | E_{d-1}=1.3717 diff<=0.0393 r_d>=0.0447 True quotient<=0.878 | E'_{d-1}=0.7567 diff<=0.0204 r'_d>=0.0246 True quotient<=0.823
+d=8  S_d=5.6920 theta_d=0.0940 | E_{d-1}=1.4110 diff<=0.0338 r_d>=0.0236 False quotient<=1.430 | E'_{d-1}=0.7770 diff<=0.0167 r'_d>=0.0130 False quotient<=1.278
+condition verified for 3<=d<=7 and both sizes (and false for d=8)

@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Run of 30 December 2026 on one processor.
+Command: g++ -O2 -frounding-math -ffp-contract=off own_h2_BC.cpp -o own_h2 ; ./own_h2 B ; ./own_h2 C
+
+(B) on 0<=S<=.72, 4 G-range, |t|<=1: PROVED, 4832 boxes, 0 failures; smallest optimum of A at box centres 0.02031
+(C) on eta<=.5545, rho1<=1, rho2<=1.76, xi<=pi/2: PROVED, 263574 boxes, 0 failures

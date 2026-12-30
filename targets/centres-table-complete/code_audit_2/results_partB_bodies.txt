@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+
+polygons: 17888  cases I, II, II', II'', III, IV: [  194  2191  1532     0 13703   268] 
+smallest slack: {'B.4': 3.79e-05, 'B.5': 3.8e-05, 'B.6': 3.8e-05, 'W-Gamma*diam': 3.8e-05}  consistency error 7.6e-13 
+largest <c-s,u>/diam: 0.0405643674   C_D = 0.0405778812
+polygons: 897  cases I, II, II', II'', III, IV: [  8 116  78   0 680  15] 
+smallest slack: {'B.4': 1.64e-07, 'B.5': 1.65e-07, 'B.6': 1.71e-07, 'W-Gamma*diam': 1.71e-07}  consistency error 1.4e-13 
+largest <c-s,u>/diam: 0.0405778203   C_D = 0.0405778812

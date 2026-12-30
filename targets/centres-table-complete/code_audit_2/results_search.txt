@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+cma_search.py, random starts (29 December 2026)
+case (1) seed 1: restarts 0.26086 0.25939 0.25935 0.25625 | refinement 0.260866(n=10) 0.260866(n=10) | claimed 0.2634902, difference 2.62e-03
+case (1) seed 2: restarts 0.26180 0.26145 0.26086 0.25625 | refinement 0.261800(n=6) 0.261800(n=6) 0.261801(n=6) | claimed 0.2634902, difference 1.69e-03
+case (5) seed 1: restarts 0.03963 0.03963 0.03963 0.03928 0.03928 0.03928 0.03928 0.03928 | refinement 0.040111(n=12) 0.040302(n=16) 0.040302(n=21) 0.040340(n=21) 0.040340(n=22) | claimed 0.0405779, difference 2.38e-04
+case (5) seed 2: restarts 0.03963 0.03963 0.03963 0.03963 0.03963 0.03928 0.03928 0.03928 | refinement 0.040002(n=12) 0.040111(n=15) 0.040192(n=16) 0.040192(n=18) 0.040340(n=18) 0.040340(n=22) | claimed 0.0405779, difference 2.38e-04
+case (7) seed 1: restarts 0.07970 0.07925 0.07857 0.07743 0.07743 0.07743 0.07743 0.07743 | refinement 0.079698(n=13) 0.080004(n=13) 0.080004(n=15) 0.080495(n=15) 0.080495(n=19) 0.080495(n=19) | claimed 0.0811558, difference 6.61e-04
+case (7) seed 2: restarts 0.07925 0.07857 0.07857 0.07857 0.07857 0.07857 0.07743 0.07536 | refinement 0.080222(n=12) 0.080384(n=16) 0.080496(n=18) 0.080496(n=19) 0.080496(n=19) | claimed 0.0811558, difference 6.60e-04
+
+cma_search.py, starts near circular arcs
+case (1) seed 11: restarts 0.26167 0.26086 0.25939 0.25939 | refinement 0.262122(n=13) 0.262122(n=13) 0.262122(n=13) 0.262122(n=13) | claimed 0.2634902, difference 1.37e-03
+case (1) seed 12: restarts 0.26084 0.26079 0.25939 0.25939 | refinement 0.260845(n=10) 0.260894(n=10) 0.260894(n=12) | claimed 0.2634902, difference 2.60e-03
+case (1) seed 13: restarts 0.26146 0.25939 0.25939 0.25625 | refinement 0.262123(n=12) 0.262123(n=13) 0.262123(n=13) 0.262123(n=13) | claimed 0.2634902, difference 1.37e-03
+case (1) seed 14: restarts 0.26149 0.26127 0.25625 0.24804 | refinement 0.262112(n=12) 0.262112(n=13) 0.262112(n=13) 0.262112(n=13) | claimed 0.2634902, difference 1.38e-03
+case (5) seed 15: restarts 0.04000 0.03928 0.03928 0.03928 0.03928 0.03928 0.03928 0.03928 | refinement 0.040192(n=15) 0.040192(n=18) 0.040192(n=18) 0.040192(n=18) 0.040192(n=18) 0.040302(n=18) 0.040302(n=21) | claimed 0.0405779, difference 2.76e-04
+case (7) seed 16: restarts 0.08000 0.07925 0.07857 0.07857 0.07857 0.07857 0.07743 0.07743 | refinement 0.080222(n=15) 0.080384(n=16) 0.080384(n=18) 0.080384(n=18) 0.080384(n=18) | claimed 0.0811558, difference 7.71e-04

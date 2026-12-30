@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+
+m=2  E_m in [1.115325, 1.115365]   E'_m in [0.592168, 0.592181]
+m=3  E_m in [1.201716, 1.201755]   E'_m in [0.654006, 0.654019]
+m=4  E_m in [1.269874, 1.269914]   E'_m in [0.698271, 0.698284]
+m=5  E_m in [1.325419, 1.325458]   E'_m in [0.731290, 0.731303]
+m=6  E_m in [1.371726, 1.371765]   E'_m in [0.756723, 0.756736]
+m=7  E_m in [1.411009, 1.411048]   E'_m in [0.777027, 0.777041]
+d=3 R: min over [0,8] >= 0.028396 ; tail at 8: 6.142, slope 0.902
+d=3 D: min over [0,8] >= 0.017329 ; tail at 8: 2.954, slope 0.440
+d=4 R: min over [0,8] >= 0.014119 ; tail at 8: 6.754, slope 0.991
+d=4 D: min over [0,8] >= 0.007800 ; tail at 8: 3.502, slope 0.518
+d=5 R: min over [0,8] >= 0.008157 ; tail at 8: 7.361, slope 1.077
+d=5 D: min over [0,8] >= 0.004438 ; tail at 8: 3.980, slope 0.584
+d=6 R: min over [0,8] >= 0.002963 ; tail at 8: 7.823, slope 1.142
+d=6 D: min over [0,8] >= 0.001647 ; tail at 8: 4.320, slope 0.631
+d=7 R: min over [0,8] >= 0.000535 ; tail at 8: 8.258, slope 1.203
+d=7 D: min over [0,8] >= 0.000471 ; tail at 8: 4.603, slope 0.670
+largest |s-i|/R = 1.1092 (bound 1.1153), largest |s-i|/D = 0.5850 (bound 0.5922)

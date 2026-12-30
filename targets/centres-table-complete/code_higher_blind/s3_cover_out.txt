@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+depth 0 boxes so far 81912 left 30
+depth 1 boxes so far 81956 left 22
+depth 2 boxes so far 81997 left 6
+depth 3 boxes so far 82007 left 4
+depth 4 boxes so far 82014 left 6
+depth 5 boxes so far 82024 left 10
+depth 6 boxes so far 82042 left 11
+depth 7 boxes so far 82062 left 13
+depth 8 boxes so far 82088 left 0
+DONE  total boxes 82088

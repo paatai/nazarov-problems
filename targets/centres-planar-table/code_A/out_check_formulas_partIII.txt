@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+primitives: 0 0 0
+u - closed formula = 0
+u by quadrature: ['-3.94e-31', '-3.94e-31', '1.97e-31']
+j=u+a: 0.0  j'=p a': 9.86e-32  perimeter: 0.0
+j=u+a: -5.92e-31  j'=p a': 2.22e-31  perimeter: 0.0
+j=u+a: -2.96e-31  j'=p a': 1.97e-31  perimeter: 0.0
+III.6: 8.8e-13  III.8: 1.0e-12
+III.6: -1.06e-12  III.8: 7.16e-13
+III.6: -1.12e-11  III.8: 6.4e-12

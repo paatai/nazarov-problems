@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+conv 2 40 0.386978414
+conv 2 80 0.388629277
+conv 2 120 0.388856742
+conv 2 160 0.388926989
+Richardson 2 40 80 0.38917956
+Richardson 2 80 120 0.38903871
+Richardson 2 120 160 0.38901731
