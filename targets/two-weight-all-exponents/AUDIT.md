@@ -134,3 +134,5 @@ Not decided here. `QUESTION.md` compares the printed questions with the results.
 Added at 11:41 PT: the second paper is final since commit c515c254e (11:37 PT). Two phrases on the condition of Cotlar and Sadosky are corrected on the sheet, in `problems.yaml` and, with a date, in `catalog/openness/A1_bellman.md`: the symbol must not be constant, and the Haar multipliers are those with coefficients ±1 whose signs change infinitely often at almost every point.
 
 Added at 12:20 PT: the texts B4, B5 and CS2 were published in commit e2b602d21 (12:12 PT), with the draft papers `two-weight-polynomial-tests` and `two-weight-no-finite-certificate`. Entered: `problems.yaml` (N017), `catalog/openness/A1_bellman.md` (P043-Q1, P077-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N017 stays **partial**; no count changed.
+
+Added at 12:49 PT: the papers `two-weight-polynomial-tests` and `two-weight-no-finite-certificate` are final since commit 902a7a6a9 (12:46 PT). Entered: `problems.yaml` (N017, one hypothesis in item (g)), `catalog/openness/A1_bellman.md` (P043-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N017 stays **partial**; no count changed.

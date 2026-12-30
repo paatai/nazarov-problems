@@ -78,3 +78,19 @@ Old: `and (b) is the border case $\frac1p+\frac1q=1$.`
 
 New: `and (b) is the border case $\frac1p+\frac1q=1$. Both cases there are contained in case (a) here.`
 
+## Dated note, 30 December 2026, 12:45 PT (version number and status unchanged)
+
+`main.tex` md5 1e71b6350d068f6280fa36903635babe, before d319a3133c2f68697aa36fc901f67b9d. No theorem, no proof and no number was changed. The new sentences were not read by the auditors of this paper.
+
+**Section 6, after "Open questions".** New, after `A natural first step is \eqref{eq:power}: is there a number $\theta>0$ with $(1+A_f(M))(1+B_f(M))\ge M^\theta$ for every $f\ne0$ and all $M\ge M(f)$?`:
+
+```latex
+\emph{Note added on 30~December 2026.} The three questions are still open, but now it is known that a small product requires a special structure of the exceptional sets. Let $f\ne0$ and $0<\theta<1$, let $M$ be large in terms of $f$ and $\theta$, and let $E,\Sigma\subset\Rm$ be sets outside of which $f$ and $\hat f$ have norm at most $e^{-M}$ on $\Rm$; if $(1+|E|)(1+|\Sigma|)\le M^{1-\theta}$, then for at least $M^{\theta/4}/\log^2M$ integers $i$ there are points $x,y$ of $E$, or of $\Sigma$, with $2^i\le|x|<2^{i+1}$ and $cM^{1-\theta/2}\le|x|\,|x-y|\le CM$, where $c$ and $C$ are absolute constants \cite[Corollary~1.3]{OSU3}.
+```
+
+**references, end of the list.** New, after `\bibitem{Tre} T.~T.~Trent, \emph{A new estimate for the vector valued corona problem}, J. Funct. Anal. \textbf{189} (2002), no.~1, 267--282.`:
+
+```latex
+\bibitem{OSU3} Curated by Paata Ivanisvili, \emph{A one-sided uncertainty principle for decay in distribution, III: critical distances at many scales}, companion paper, 2026.
+```
+

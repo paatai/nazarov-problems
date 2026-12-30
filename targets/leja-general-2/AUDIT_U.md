@@ -14,9 +14,10 @@ Curated by Paata Ivanisvili
 |---|---|---|
 | Hostile audit 1 | `audit_hostile_U_1.md`, programs `code_audit_U_1/` | Theorem 12 VALID, every lemma VALID; six cosmetic changes |
 | Hostile audit 2 (did not read audit 1) | `audit_hostile_U_2.md`, programs `code_audit_U_2/` | Theorem 12 VALID; no fatal error, no gap that needs a new idea; seven cosmetic corrections with their complete text (hypothesis p >= P_0 in Lemma 4, factor 2 in P_0, one line on partial layers in Lemma 5(b), radius 1.95 in Lemma 9, the conditions on eta in Lemma 13, the dependence of constants) |
-| Blind reconstruction (level 2) | `blind_reconstruction_U_2.md`, programs `code_blind_U_2/`; input `blind_level2_U.md` | all statements PROVED: Lemmas 1 to 7, Proposition 8, Lemma 9, Proposition 10, Lemmas 11 and 13, Theorem 12; no statement had to be changed |
+| Blind reconstruction 2 (level 2) | `blind_reconstruction_U_2.md`, programs `code_blind_U_2/`; input `blind_level2_U.md` | all statements PROVED: Lemmas 1 to 7, Proposition 8, Lemma 9, Proposition 10, Lemmas 11 and 13, Theorem 12; no statement had to be changed |
+| Blind reconstruction 1 (first from the statement alone, then level 2) | `blind_reconstruction_U_1.md`, programs `code_blind_U_1/`; inputs `blind_statements_U.md`, then `blind_level2_U.md` | from the statement alone: not done, no proof and no counterexample; the obstacle is described. Level 2: all statements PROVED with own proofs, also (3.5) and the limit argument; no statement had to be weakened |
 
-"Level 2" means: the reader had the statements of the lemmas and the definition of the construction, but no proofs. A second blind reader works at the moment from the statement of the theorem alone (`blind_statements_U.md`); his result will be entered here.
+"Level 2" means: the reader had the statements of the lemmas and the definition of the construction, but no proofs. Both blind reconstructions are of this level. Reader 1 had first only the statement of the theorem (09:07 PT); he did not find the mechanism of the construction, closed this stage without a proof and without a counterexample, and then opened the level 2 file. So nobody has proved the theorem from its statement alone. (His report was finished at 10:31 PT; no error in the theorem or in a lemma was found, and so the condition in the vote of reader A of the panel, "for the case that audit 2 and blind reconstruction 1 of Theorem 12 find no error", is fulfilled. The report was entered here on 30 December 2026, 12:49 PT.)
 
 ## The status of N162
 
@@ -34,3 +35,5 @@ Three readers who had taken no part in the work voted on the status (30 December
 ## Recorded
 
 30 December 2026, 10:09 PT. Published in commit 5e620efb3 (10:05 PT). Entered: `problems.yaml` (N162; its target stays `leja-general-2`), `catalog/openness/E2_approx_fourier.md` (P129-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, notes in five papers (`leja-planar-sets`, `leja-graphs-cantor`, `leja-complex`, `leja-doubling`, `leja-plane`) and one sentence in seven older audit records. N162: **partial → solved** (the answer is no), literature status PARTIALLY SOLVED. Counts: 115 solved here (98 solved, 17 disproved), 40 partial, 82 solved in the literature, 0 open.
+
+Added at 12:49 PT: blind report no. 1 (`blind_reconstruction_U_1.md`, `code_blind_U_1/`). Entered: `problems.yaml` (N162, one sentence), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N162 stays **solved**; no count changed.

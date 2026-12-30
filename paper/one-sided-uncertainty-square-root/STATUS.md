@@ -4,19 +4,21 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-Version 1.0, 30 December 2026, 01:49 PT. "A one-sided uncertainty principle for decay in distribution, II: induction over corners". 13 pages, 14 references, one figure. Target: `targets/one-sided-distribution-4B/`.
+Version 1.0, 30 December 2026, 01:49 PT. "A one-sided uncertainty principle for decay in distribution, II: induction over corners". 13 pages, 15 references (14 before the dated note), one figure. Target: `targets/one-sided-distribution-4B/`.
 
 | File | md5 |
 |---|---|
-| `main.tex` | d319a3133c2f68697aa36fc901f67b9d |
-| `main.pdf` (contains a time stamp) | fd95ffbdf3a232d681e4a1aa7886230b |
+| `main.tex` | 1e71b6350d068f6280fa36903635babe (with the dated note of 30 December 2026, 12:45 PT; before it: d319a3133c2f68697aa36fc901f67b9d) |
+| `main.pdf` (contains a time stamp) | 9c47bdb1b7697c8d022755a17891d39d (before: fd95ffbdf3a232d681e4a1aa7886230b) |
 | `AUDIT_paper_1.md` | dbeabfc0c66c7fb2654698a933b06abf: 0 fatal, 0 major, 2 minor, 5 cosmetic |
 | `AUDIT_paper_2.md` | ac287ec989bfe23b1bbf8c1eb5cf76a6: 0 fatal, 0 major, 1 minor, 3 cosmetic |
 | audited version 0.9 | e551d4ba2022dc0fb9f46b33a9dea891 |
 
 Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, no overfull boxes.
 
-*Later result (30 December 2026, 10:06 PT; not in the paper):* for exceptional sets whose far parts have no clusters and little mass in long intervals the product (1+A)(1+B) is at least M/log⁵M in place of c·log²M (sheet N130, Theorem I; `targets/one-sided-distribution-5/AUDIT.md`). For general sets log²M is still the best bound. *(Addition, 11:20 PT: clusters are allowed, except at critical distances, δM < |x||x−y| < M³; sheet N130, Theorem K and Corollary M.)* *(Addition, 11:37 PT: critical distances are allowed at a number of scales that is a small power of M; sheet N130, Theorem Q and Corollary R.)* *(Addition, 12:33 PT: complete proofs, in a stronger form, are in the third part, `paper/one-sided-uncertainty-critical-distances`, final.)*
+**30 December 2026, 12:45 PT: dated note.** After "Open questions" at the end of Section 6 two sentences say that the three questions are still open and what is known now: if f ≠ 0 and (1+|E|)(1+|Σ|) ≤ M^(1−θ), then E or Σ has pairs of points at critical distances at no less than M^(θ/4)/log²M dyadic scales, for all large M (Corollary 1.3 of the third part, `paper/one-sided-uncertainty-critical-distances`, final). One reference was added at the end of the list. No theorem, no proof and no number was changed; version number and status stay. The new sentences were not read by the auditors of this paper. Exact text: `REVISIONS.md`.
+
+*Later results (30 December 2026; in the paper only the dated note; from 10:06 PT):* for exceptional sets whose far parts have no clusters and little mass in long intervals the product (1+A)(1+B) is at least M/log⁵M in place of c·log²M (sheet N130, Theorem I; `targets/one-sided-distribution-5/AUDIT.md`). For general sets log²M is still the best bound. *(Addition, 11:20 PT: clusters are allowed, except at critical distances, δM < |x||x−y| < M³; sheet N130, Theorem K and Corollary M.)* *(Addition, 11:37 PT: critical distances are allowed at a number of scales that is a small power of M; sheet N130, Theorem Q and Corollary R.)* *(Addition, 12:33 PT: complete proofs, in a stronger form, are in the third part, `paper/one-sided-uncertainty-critical-distances`, final.)*
 
 ## Fixes (exact texts in `REVISIONS.md`)
 
