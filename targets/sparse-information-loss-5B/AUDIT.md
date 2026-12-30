@@ -105,3 +105,7 @@ No reader opened the reports of the other two. All three say that they were not 
 **What would change the votes:** an error in Theorem 13(a) or in Theorem 11 of the sheet; a text of the authors that asks for the comparison with all Riesz components.
 
 **Conditions of the readers and where they are met on the sheet:** list in `SHEET_READY.txt`.
+
+## Continuation (30 December 2026)
+
+The second and third part of constructor B (all components, p_min > 2: the exponent for all m ≥ 5 and in part for m = 3, 4; the best power of the norm) are in `targets/sparse-information-loss-6`; paper: `paper/sparse-information-loss-different-weights-2`. Constructor B found no error in `constructor_B.md`; the computer part of Lemma 14 was verified by him once more with interval arithmetic (`constructor_B_errata.md` there).

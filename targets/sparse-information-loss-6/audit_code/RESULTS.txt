@@ -1,0 +1,91 @@
+Curated by Paata Ivanisvili
+# Outputs of the audit programs
+
+== b2_exponents.py
+random exponent tests passed: 20000
+m 3 min eps 5 k 2 2m-2+2/q_M 9/2 1/(p min) 3/20 1/(p*last) 1/6
+m 4 min eps 34/5 k 3 2m-2+2/q_M 32/5 1/(p min) 2/17 1/(p*last) 1/8
+m 5 min eps 8 k 3 2m-2+2/q_M 25/3 1/(p min) 5/48 1/(p*last) 1/10
+m 6 min eps 69/7 k 4 2m-2+2/q_M 72/7 1/(p min) 2/23 1/(p*last) 1/12
+m 7 min eps 11 k 4 2m-2+2/q_M 49/4 1/(p min) 7/88 1/(p*last) 1/14
+Proposition 5 balance ok
+m=3: undecided iff q_1>2+2/q_4; m=4: undecided iff q_1>3+2/q_5 and 1/(1/q_1+1/q_2)>2+1/q_5: confirmed (70215 and 30147 undecided samples; decided but not covered by the condition in Corollary 1(ii): 6258)
+
+== b3_checks.py
+exponents of Theorem 5: ok
+selection logic: admissible random chains tested: 35275
+
+== a4_cert.py
+L = 2*(205*c**4 - 515*c**3 + 447*c**2 - 155*c + 19)
+coupling blocks (rows T,d11,d22,p1 with p2,d12) zero: True
+L roots in [0,1]: 0  value at 1/2: 3.37500
+eta_1 roots in [0,1]: 0  value at 1/2: 426.500
+mu roots in [0,1]: 0  value at 1/2: 102.500
+nu roots in [0,1]: 0  value at 1/2: 40.5000
+y-eta roots in [0,1]: 0  value at 1/2: 248.875
+M1 minor 1 deg 4 roots in [0,1]: 0  value at 1/2: 437.438  grid min: 5.6307
+M1 minor 2 deg 8 roots in [0,1]: 0  value at 1/2: 15558.2  grid min: 166.52
+M1 minor 3 deg 14 roots in [0,1]: 0  value at 1/2: 1.00232e+06  grid min: 2718.6
+M1 minor 4 deg 16 roots in [0,1]: 0  value at 1/2: 7.59977e+06  grid min: 11082
+M2 minor 1 deg 5 roots in [0,1]: 0  value at 1/2: 880.594  grid min: 223
+M2 minor 2 deg 10 roots in [0,1]: 0  value at 1/2: 110047  grid min: 53127
+
+== a4_identity.py
+Lemma 3 exact, n=2: [True, True, True]  n=3: [True, True]
+Lemma 2 minima (1-T, m-maxeig D, mn+T-q kappa/(1-q), S-(1-q)|p|^2), n,m= 2 2 [6.00e-05 9.40e-04 1.89e-03 0.00e+00]
+Lemma 2 minima (1-T, m-maxeig D, mn+T-q kappa/(1-q), S-(1-q)|p|^2), n,m= 3 2 [0.      0.0016  0.00479 0.     ]
+Lemma 2 minima (1-T, m-maxeig D, mn+T-q kappa/(1-q), S-(1-q)|p|^2), n,m= 2 3 [5.00e-05 1.32e-03 2.65e-03 0.00e+00]
+Lemma 2 minima (1-T, m-maxeig D, mn+T-q kappa/(1-q), S-(1-q)|p|^2), n,m= 1 2 [0.00015 0.00455 0.00024 0.     ]
+
+== a5_checks.py
+n 2 (2.3): True
+n 3 (2.3): True
+Lemma 1: min A/q^2, B/q^2 = 1.000000 (must be >= 1), min Phi_P/(q sin(q pi/2)) = 1.000000 (>= 1)
+eta 0.4 [('J=1', 'sup t|DF|/P = 0.681', '<f><1/f> = 1.189'), ('J=3', 'sup t|DF|/P = 0.871', '<f><1/f> = 1.414'), ('J=5', 'sup t|DF|/P = 0.859', '<f><1/f> = 1.681')]
+eta 0.2 [('J=1', 'sup t|DF|/P = 0.318', '<f><1/f> = 1.042'), ('J=3', 'sup t|DF|/P = 0.385', '<f><1/f> = 1.085'), ('J=5', 'sup t|DF|/P = 0.384', '<f><1/f> = 1.130')]
+eta 0.1 [('J=1', 'sup t|DF|/P = 0.163', '<f><1/f> = 1.010'), ('J=3', 'sup t|DF|/P = 0.187', '<f><1/f> = 1.020'), ('J=5', 'sup t|DF|/P = 0.187', '<f><1/f> = 1.031')]
+eta 0.05 [('J=1', 'sup t|DF|/P = 0.083', '<f><1/f> = 1.003'), ('J=3', 'sup t|DF|/P = 0.095', '<f><1/f> = 1.005'), ('J=5', 'sup t|DF|/P = 0.095', '<f><1/f> = 1.008')]
+
+== a6_identity.py
+Lemma 1 of A6, exact: n=2 [True, True, True]  n=3 [True, True]
+
+== a6_real_data.py
+I_1 built: 546 terms, degree in the data 3 (0.1s)
+functions: 1500, smallest relative slack in the constraints of K: 1.5e-11 (>= 0 up to quadrature)
+(3.3) tested at 60000 points (c, V, s/t): smallest quotient 0.3767
+
+== a6_direct.py
+I_1 built: 546 terms, degree in the data 3 (0.6s)
+random sampling, 1.2 million points: min quotient 0.02157 at c=1.000
+local minimisation, 40 starts: min quotient 0.013598; c=0.9651 z=5.4862 kappa=1.5138
+five smallest: [0.0136, 0.01904, 0.01915, 0.02131, 0.02131]
+exact rational admissible points: 400, all positive, smallest quotient 0.3918
+
+== a6_cert_indep.py
+I_1 built: 546 terms, degree in the data 3 (0.6s)
+monomials in the data: 105, entries: 160
+rank 57 (my pivots differ from the file: True )
+y-c eta_1-c l_0 > 0 on [0,1]: True
+piece [0,1/8]: identity exact: True; all 15 matrices positive definite: True; largest determinant degree 120 (2s)
+piece [1/8,1/4]: identity exact: True; all 15 matrices positive definite: True; largest determinant degree 120 (3s)
+piece [1/4,3/8]: identity exact: True; all 15 matrices positive definite: True; largest determinant degree 120 (7s)
+piece [3/8,1/2]: identity exact: True; all 15 matrices positive definite: True; largest determinant degree 120 (9s)
+piece [1/2,5/8]: identity exact: True; all 15 matrices positive definite: True; largest determinant degree 120 (14s)
+piece [5/8,3/4]: identity exact: True; all 15 matrices positive definite: True; largest determinant degree 120 (20s)
+piece [3/4,7/8]: identity exact: True; all 15 matrices positive definite: True; largest determinant degree 120 (26s)
+piece [7/8,1]: identity exact: True; all 15 matrices positive definite: True; largest determinant degree 120 (34s)
+largest correction 5.32e-07
+INDEPENDENTLY VERIFIED
+
+== constructor's cert32_verify.py (rerun)
+105 monomials, 160 multiplier entries, rank 57, 8 pieces
+piece [0, 1/8]: identity exact, positive on 10 intervals  (0 s)
+piece [1/8, 1/4]: identity exact, positive on 52 intervals  (0 s)
+piece [1/4, 3/8]: identity exact, positive on 120 intervals  (1 s)
+piece [3/8, 1/2]: identity exact, positive on 212 intervals  (2 s)
+piece [1/2, 5/8]: identity exact, positive on 284 intervals  (3 s)
+piece [5/8, 3/4]: identity exact, positive on 836 intervals  (8 s)
+piece [3/4, 7/8]: identity exact, positive on 1518 intervals  (15 s)
+piece [7/8, 1]: identity exact, positive on 754 intervals  (19 s)
+largest correction 1.7e-08; largest |E| 0.999; smallest eigenvalues at the centres {'y-c*eta_1-c*l_0': 0.0088, 'A0': 0.00043, 'B0': 0.0037, 'C0': 0.0027, 'A1': 0.00031, 'A2': 7e-05, 'B2': 0.00045, 'C2': 0.0004, 'GS': 6.2e-05, 'GV': 0.00019, 'GW': 0.0011, 'Y3': 0.00035, 'm7': 0.002, 'u3': 1.1, 'u4': 1.1, 'u5': 0.001}
+VERIFIED

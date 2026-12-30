@@ -51,3 +51,5 @@ One change against version 1.0 (29 December 2026, 23:12 PT, never in the reposit
 ## Older record (version 0.4, 29 December 2026, 21:56 PT)
 
 Integrated by the reader who also made the hostile audit. New against the audited text: the fixes of the hostile audit; one logarithm in the upper bounds of Theorems 1(b), 2(a) and 3 (idea of the blind reconstruction: one family with a larger Carleson constant); Corollary 4; Sections 1.4–1.6; Appendix A with interval arithmetic. Both paper audits read these parts with special care and found them correct. Claim 8 of the target is not in the paper; see `paper/multilinear-llogl`, Corollary 2.
+
+Continuation (30 December 2026): `paper/sparse-information-loss-different-weights-2` treats the cases that Theorem 2 leaves open for m ≥ 3 and p_min > 2, and the power of the norm. This paper (Part I) is not changed.

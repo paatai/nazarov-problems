@@ -167,3 +167,7 @@ Known: the case m = 1 (Stein 1969, and for n = 1 before him; Jodeit–Kenig–Sh
 **Not claimed:** Theorem 1 or Theorem 3(a) for n ≥ 2; anything for different functions f_1, …, f_m; that the logarithms in the examples are necessary.
 
 Recorded 29 December 2026, 21:32 PT, by the integrator (who did not take part in the checks of part A2).
+
+## Later parts (30 December 2026)
+
+`constructor_A4.md` (n = m = 2, p < 2, all sparse families): hostile audit VALID (computer-assisted), no blind reconstruction. The report, an erratum (`erratum_A4.md`; no proof is affected) and the fifth and sixth part (A5: flat weights, all n and m, verified; A6: n = 3, m = 2, blind reconstruction not finished) are in `targets/sparse-information-loss-6`.
