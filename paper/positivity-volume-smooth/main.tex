@@ -1,0 +1,1420 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Power-law local asymmetry of Laplace eigenfunctions on smooth manifolds of dimension at least three},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+\renewcommand{\labelitemi}{$\bullet$}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Sn}{\mathbb{S}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\sP}{\mathsf{P}}
+\newcommand{\sq}{\mathsf{q}}
+\newcommand{\sT}{\mathsf{T}}
+\newcommand{\sL}{\mathsf{L}}
+\newcommand{\rr}{\mathfrak{r}}
+\newcommand{\gs}{\tilde g}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cI}{\mathring I}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\inter}{int}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Id}{Id}
+
+\begin{document}
+
+\title[Power-law local asymmetry of eigenfunctions]{Power-law local asymmetry of Laplace eigenfunctions\\ on smooth manifolds of dimension at least three}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1, 29 December 2026}
+
+\subjclass[2020]{Primary 58J50; Secondary 35B05, 35J15, 35P20, 58C40}
+\keywords{Laplace eigenfunctions, positivity set, local asymmetry, smooth metrics, nodal sets, complex waves, small-ball estimates}
+
+\begin{abstract}
+We show that for smooth Riemannian metrics in dimension at least three the sign of a Laplace eigenfunction can be extremely unbalanced in balls whose radius is comparable to the wavelength. Let $n\ge3$. Every neighbourhood of the round metric on the sphere $\Sn^n$, in the $C^\infty$ topology, contains a smooth metric with the following property. There are eigenfunctions $f_j$ with eigenvalues $\lambda_j\to\infty$ and metric balls $D_j$ centred at zeros of $f_j$, with radii comparable to $\lambda_j^{-1/2}$, such that the set $\{f_j>0\}$ fills at most the fraction $\lambda_j^{-c}$ of $D_j$. Here $c>0$ depends only on $n$. So the lower bound of order $(\log\lambda)^{1-n}$ for this fraction, which holds for real-analytic metrics, is false for smooth metrics. Together with a theorem of Mangoubi this shows that the best bound for the class of all smooth metrics lies between two negative powers of $\lambda$. In dimension two the situation is different: there the fraction is bounded from below by a power of $1/\log\lambda$. This is an answer, up to the value of the exponent, to a question of Nazarov, Polterovich and Sodin in the case of smooth metrics. The proof is based on envelopes that satisfy a strict inequality for the sum of two of their second derivatives. Such a function can have compact sublevel components, which we call islands. In dimension at least three the islands can fill a cube up to a set of very small volume. Random sums of complex waves below the envelope are combined with a negative function on the islands, and a small change of the metric turns the result into an exact eigenfunction with the same sign at every point. The use of envelopes, random sums and exact corrections of the metric comes from two recent manuscripts on Yau's conjecture on nodal sets.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+Let $(M,g)$ be a closed connected Riemannian manifold of dimension $n$ with a smooth metric. We write $\Delta_g$ for the Laplace--Beltrami operator, $B_g(x,\varrho)$ for the open metric ball and $\Vol_g$ for the volume. An \emph{eigenfunction with eigenvalue} $\lambda$ is a real function $f\not\equiv0$ on $M$ with $\Delta_gf+\lambda f=0$. For a metric ball $D$ let $\frac12D$ be the concentric ball of half the radius. How small can the fraction
+\begin{equation}\label{eq:fraction}
+\frac{\Vol_g(\{f>0\}\cap D)}{\Vol_g(D)}
+\end{equation}
+be, if $\{f>0\}$ meets $\frac12D$?
+
+Nazarov, Polterovich and Sodin studied this question on surfaces. For $n=2$ and smooth metrics they proved that the fraction is at least $a/(\log\lambda\sqrt{\log\log\lambda})$ for $\lambda\ge3$, with $a>0$ depending only on the metric \cite[Theorem~1.4]{NPS}. On the round sphere $\Sn^2$ it can be as small as $C/\log\lambda$ \cite[Theorem~1.5]{NPS}. About higher dimensions they write \cite[\S7.4]{NPS}: ``It would be interesting to extend Theorem~1.4 and to explore the local asymmetry of the sign distribution for eigenfunctions on higher-dimensional manifolds.'' In the language of the present paper the question is: what is the best lower bound for \eqref{eq:fraction} in terms of $\lambda$, if $n\ge3$?
+
+Two results were known for $n\ge3$. Mangoubi \cite[Theorem~1.2]{Ma} proved for all smooth metrics that
+\begin{equation}\label{eq:mangoubi}
+\frac{\Vol_g(\{f>0\}\cap D)}{\Vol_g(D)}\ \ge\ \frac{a}{\lambda^{(n-1)/2}}\qquad\text{if $f$ has a zero in $\tfrac12D$},
+\end{equation}
+where $a>0$ depends only on the metric. If the metric is real-analytic, then the fraction is at least $a(\log\lambda)^{1-n}$ for $\lambda\ge3$ and all metric balls $D$ of radius less than the injectivity radius for which $\{f>0\}$ meets $\frac12D$, and this order cannot be improved for the class of real-analytic metrics \cite{Iv2}. It was natural to expect that for smooth metrics the power of $\lambda$ in \eqref{eq:mangoubi} can be replaced by an arbitrarily small power or by a power of $\log\lambda$; see Section~\ref{ss:literature}. We show that this is not so.
+
+\subsection{Results}\label{ss:results}
+Let $g_*$ be the round metric on the unit sphere $\Sn^n\subset\R^{n+1}$.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge3$. There is a number $c=c(n)>0$ with the following property. Every neighbourhood of $g_*$ in the $C^\infty$ topology contains a smooth metric $g$ on $\Sn^n$ for which there are eigenfunctions $f_j$ with eigenvalues $\lambda_j\to\infty$ and metric balls $D_j$, centred at zeros of $f_j$ and with radii $\varrho_j$ such that $\varrho_j\sqrt{\lambda_j}\to\frac1{128}$, with
+\begin{equation}\label{eq:main}
+\Vol_g(\{f_j>0\}\cap D_j)\ \le\ \lambda_j^{-c}\,\Vol_g(D_j)\qquad\text{for all }j .
+\end{equation}
+\end{theorem}
+
+The metric $g$ is one fixed smooth metric, and the $f_j$ are exact eigenfunctions of it. An eigenfunction takes both signs in every neighbourhood of a zero. So $\{f_j>0\}$ meets $\frac12D_j$, and the balls $D_j$ are admissible in the question above. The functions $-f_j$ give the same statement for the sets $\{f<0\}$. The number $c(n)$ that comes out of the proof is extremely small. We did not try to compute it, and we do not know the best exponent.
+
+For $n\ge2$ let $\alpha_n$ be the infimum of all $\alpha\ge0$ with the following property: for every closed connected smooth Riemannian manifold $(M,g)$ of dimension $n$ there is $a>0$ such that the fraction \eqref{eq:fraction} is at least $a\lambda^{-\alpha}$ for all eigenfunctions $f$ with eigenvalue $\lambda\ge1$ and all metric balls $D$ in which $f$ has a zero in $\frac12D$.
+
+\begin{corollary}\label{cor:alpha}
+$\alpha_2=0$, and $0<c(n)\le\alpha_n\le\frac{n-1}2$ for every $n\ge3$.
+\end{corollary}
+
+Here $\alpha_2=0$ is the theorem of Nazarov, Polterovich and Sodin, the upper bound for $\alpha_n$ is \eqref{eq:mangoubi}, and the lower bound is Theorem~\ref{thm:main}. In particular no bound of the form $a(\log\lambda)^{-C}$ or $a\lambda^{-o(1)}$ can hold for all smooth metrics if $n\ge3$. For an individual metric the fraction can be much larger, as the real-analytic case shows. The metrics of Theorem~\ref{thm:main} coincide with $g_*$ on a non-empty open set, and the eigenvalues $\lambda_j$ in the proof are simple. A real-analytic metric on $\Sn^n$ that coincides with $g_*$ on a non-empty open set has constant curvature. So it is isometric to $g_*$, and all its positive eigenvalues are multiple. Hence the metrics of Theorem~\ref{thm:main} are not real-analytic, and there is no conflict with \cite{Iv2}.
+
+\begin{remark}\label{rem:products}
+Let $g$, $f_j$, $D_j$ be as in Theorem~\ref{thm:main}, let $(M',g')$ be a closed connected manifold of dimension $m\ge1$, and let $\varrho_j$ be the radius and $x_j$ the centre of $D_j$. On the product $\Sn^n\times M'$ the functions $F_j(x,z)=f_j(x)$ are eigenfunctions with the same eigenvalues $\lambda_j$. The ball of radius $\varrho_j$ about $(x_j,z)$ is contained in $D_j\times B_{g'}(z,\varrho_j)$ and contains the product of the balls of radius $\varrho_j/2$. So the fraction for $F_j$ in this ball is at most $C\lambda_j^{-c}$, where $C$ does not depend on $j$ and $z$. Hence examples as in Theorem~\ref{thm:main} exist on all products $\Sn^n\times M'$, $n\ge3$.
+\end{remark}
+
+\subsection{Comparison with the literature}\label{ss:literature}
+\emph{Dimension two.} The bound of \cite[Theorem~1.4]{NPS} holds for all smooth metrics, and in the companion paper \cite{Iv1} it is improved to $a/\log\lambda$, which has the order of the examples of \cite[Theorem~1.5]{NPS}. So for surfaces there is no difference between smooth and real-analytic metrics in this question. Theorem~\ref{thm:main} shows that in every dimension $n\ge3$ there is one. Remark~\ref{rem:dimtwo} explains why our construction cannot work for $n=2$.
+
+\emph{Real-analytic metrics and harmonic functions.} For a real-analytic metric and a fixed ball $D$ the fraction \eqref{eq:fraction} is bounded from below by a positive constant for all $\lambda\ge\Lambda(D)$. This follows from the work of Donnelly and Fefferman \cite{DF}; see \cite[(1.3)]{NPS}. Uniform bounds for all balls are in \cite{Iv2}. For harmonic functions in the unit ball of $\R^n$, $n\ge3$, that vanish at the origin, Nazarov, Polterovich and Sodin asked for the best lower bound of the volume of the positivity set in terms of the doubling exponent $\beta$ \cite[\S7.4]{NPS}. The answer, $(\log\beta)^{1-n}$ up to constants, is due to Wang \cite{Wa}. It does not contradict Theorem~\ref{thm:main}, although in the balls $D_j$ the metric is very close to a flat one. In our examples, if the balls $\mathcal B_j$ in Section~\ref{s:proofmain} are chosen small enough, the function $|f_j|$ is smaller than $e^{-\lambda_j^{1/5}}\max_{D_j}|f_j|$ on a fixed proportion of $D_j$, namely on the first island. (Compare the envelope on $\partial I_0$ and at distance $c_3\tau$ from $I_0$; see Lemma~\ref{lem:nearislands}(a) and \eqref{eq:lower}.) At such places a change of the metric that is as small as a power of $\lambda_j^{-1}$ is not negligible.
+
+\emph{Lower bounds for smooth metrics.} The bound \eqref{eq:mangoubi} is the best one that we found in print. If the ball $D$ is replaced by the whole manifold, then a better power follows from the bounds of Sogge \cite{So} for the $L^p$ norms of spectral clusters. Indeed, Sogge and Zelditch \cite[Proposition~2]{SZ} deduced from them, by H\"older's inequality, that $\|f\|_1\ge a\lambda^{-(n-1)/8}\|f\|_2$. Since $f$ has mean value zero, the Cauchy--Schwarz inequality gives $\Vol_g\{f>0\}\ge a'\lambda^{-(n-1)/4}$. The same bounds, used on spheres, together with a double counting over the centres of the spheres, improve \eqref{eq:mangoubi} to $a(\log\lambda)^{-n}\lambda^{-(n-2)/4}$. The proof of this will be published separately. It is not used here. With it, the upper bound in Corollary~\ref{cor:alpha} becomes $\alpha_n\le\frac{n-2}4$.
+
+\emph{What was expected.} Georgiev and Mukherjee write in their discussion of \eqref{eq:mangoubi} that ``it is believed that the sets of positivity and negativity should have volumes which are comparable up to a factor of $1/\lambda^{\epsilon}$ for small $\epsilon>0$'' \cite[\S4.3.3]{GM}. A similar sentence about ``the belief in the community'' is in version~4 of \cite[\S3.1.2]{Mu}; the later version~5 does not contain this section. For smooth metrics and $n\ge3$ Theorem~\ref{thm:main} shows that this is false in balls of radius comparable to $\lambda^{-1/2}$, if $\epsilon<c(n)$. For balls of fixed radius the question remains open; see Section~\ref{s:open}. Logunov and Nazarov have announced work on the distribution of the sign of eigenfunctions. According to \cite[\S1.1]{MW} it extends the property of Donnelly and Fefferman (a fixed ball, large $\lambda$) to all smooth closed surfaces. We have not seen it. For random spherical harmonics Muirhead and Wigman \cite[Theorem~1.3]{MW} proved that, with probability close to one, the positive and the negative part have almost the same volume in every ball whose radius exceeds the wavelength by a certain power of the logarithm of the degree.
+
+\emph{Nodal sets.} By Logunov's theorem \cite{Lo2} the nodal set of $f_j$ in $D_j$ has $(n-1)$-dimensional measure at least $a\varrho_j^{n-1}$, however small $\{f_j>0\}\cap D_j$ is. Upper bounds of the nodal measure by a power of $\lambda$ hold for all smooth metrics; see Logunov \cite{Lo1} for $n\ge3$, Logunov and Malinnikova \cite{LM2} for surfaces, and their survey \cite{LM}. According to the manuscripts \cite{A1,A2}, which are not refereed, the upper bound of order $\sqrt\lambda$ that Yau conjectured is false for smooth metrics if $n\ge3$. The present paper is about another quantity, but it uses the method of \cite{A1,A2}; see Section~\ref{ss:credit}.
+
+\emph{Single nodal domains.} Let $n\ge3$ and let the metric be smooth. Every nodal domain contains a ball of radius $a\lambda^{-1/2}(\log\lambda)^{-(n-2)/2}$ about each point at which $|f|$ attains its maximum in the domain \cite[Theorem~1.1]{CM}; see also \cite{Ch}. This is consistent with Theorem~\ref{thm:main}. No component of $\{f_j\ne0\}$ is contained in $D_j$, because the first Dirichlet eigenvalue of $D_j$ is larger than $\lambda_j$ by a big factor. So a positive nodal domain that meets $D_j$ is thin inside $D_j$ and has its maximum outside. For the volume of a component of $\{f\ne0\}\cap D$ that meets $\frac12D$ see \cite{Ma2,CLMM}.
+
+\emph{Metrics made for given eigenfunctions.} That a change of the metric can produce eigenfunctions with prescribed properties is well known. Enciso and Peralta-Salas \cite{EP} prescribed the nodal set of the first nontrivial eigenfunction. Buhovsky, Logunov and Sodin \cite{BLS} constructed one metric on the two-dimensional torus with infinitely many eigenfunctions that have infinitely many isolated critical points. In Theorem~\ref{thm:main} it is also essential that one metric serves for infinitely many eigenvalues, because the constant in a bound like \eqref{eq:mangoubi} may depend on the metric.
+
+We searched the literature up to 29~December 2026 and found no earlier example of a smooth metric for which the fraction \eqref{eq:fraction} is smaller than every power of $1/\log\lambda$.
+
+\subsection{Credit for the method}\label{ss:credit}
+Two manuscripts of September 2026, \emph{Smooth counterexamples to Yau's nodal upper bound in dimensions three and four} \cite{A1} and \emph{Power-law violations of Yau's nodal upper bound} \cite{A2}, construct smooth metrics with eigenfunctions of large nodal measure. They are not refereed. We take from them the following scheme:
+\begin{itemize}
+\item an \emph{envelope} $e^{\Phi}$ whose logarithm satisfies a strict inequality for the sum of two second derivatives, and corrugations of the envelope that preserve this inequality;
+\item complex waves below the envelope and a random sum of them, for which the value and the gradient have no common zero, in a quantitative sense;
+\item an exact correction: a conductivity and a density (a \emph{scalar correction}), a \emph{positive factor} that turns them into a conformal change of the metric, and a \emph{repair} in an annulus in which nothing else happens;
+\item a further small change of the metric that makes the eigenvalue \emph{simple}, and an \emph{iteration} with nested neighbourhoods, which gives one metric for infinitely many eigenvalues.
+\end{itemize}
+The envelopes in \cite{A1,A2} have a large gradient, and this makes the nodal set large. New in the present paper are the islands (Section~\ref{s:island}) and the iteration that fills a cube with islands up to a small volume (Sections~\ref{s:potential} and~\ref{s:iteration}); the envelope $r^{1/2}$ near a sphere of codimension two, which produces a large parameter at the scale of the wavelength (Section~\ref{s:envelope}); the negative function on the islands and the waves at the saddle points of the envelope (Sections~\ref{s:waves} and~\ref{s:approx}); the correction in all dimensions $n\ge3$ (Section~\ref{s:exact}; in \cite{A1} it is done for $n=3$ and $n=4$, in \cite{A2} for a manifold of dimension five with a circle factor); and the conclusion about signs. All steps are proved in full, and no statement of \cite{A1,A2} is used.
+
+\subsection{Plan of the paper}\label{ss:plan}
+Section~\ref{s:idea} explains the idea of the proof. Section~\ref{s:conv} contains the conventions and the order in which the constants are chosen. Part~1 (Sections~\ref{s:profiles} to~\ref{s:iteration}) constructs real functions, the \emph{stratified profiles}; it does not mention eigenfunctions. Part~2 (Sections~\ref{s:step} to~\ref{s:proofmain}) turns profiles into eigenfunctions. Section~\ref{s:open} contains remarks and open questions.
+
+\section{The idea of the proof}\label{s:idea}
+
+\subsection{Envelopes}
+Let us first look at Laplace's equation in $\R^n$; the zero order term of the eigenvalue equation plays no role at this point. Let $H$ be a large number and $\varphi$ a real function. A complex wave $e^{HS}$, with a complex function $S$, solves the equation up to lower order terms if $\nabla S\cdot\nabla S=0$ (bilinear product). We ask when there is such a wave whose modulus touches $e^{H\varphi}$ from below at a given point $y$, that is, $\re S\le\varphi$ with equality at $y$. Then $\nabla S(y)=a+i|a|v$ with $a=\nabla\varphi(y)$ and a unit vector $v\perp a$. Differentiating $\nabla S\cdot\nabla S=0$ one finds $D^2S(y)\nabla S(y)=0$, and hence $D^2(\re S)(a,a)+|a|^2D^2(\re S)(v,v)=0$ at $y$. If $a\ne0$ and $\nu=a/|a|$, a wave of this kind with $\re S(x)\le\varphi(x)-c|x-y|^2$ near $y$, for some $c>0$, exists exactly if
+\begin{equation}\label{eq:J0}
+D^2\varphi(\nu,\nu)+D^2\varphi(v,v)>0\qquad\text{for \emph{some} unit vector }v\perp\nu .
+\end{equation}
+If \eqref{eq:J0} holds at all points, then a random sum of such waves has the size $e^{H\varphi}$ everywhere, up to powers of $H$, and it solves the equation up to a very small relative error. (Points with $\nabla\varphi=0$ need another kind of wave; see Section~\ref{ss:exactidea}.) The function $e^{H\varphi}$ is called an envelope.
+
+In the plane there is only one direction $v$, and \eqref{eq:J0} says that $\varphi$ is subharmonic. In dimension $n\ge3$ we may choose $v$, and \eqref{eq:J0} is much weaker: $\varphi$ may be superharmonic on a large part of the space, as long as there is one good direction $v$ at each point. This is the freedom that we use.
+
+\subsection{Islands}
+Let $\varphi$ be increasing in the direction $x_1$, say $\varphi\approx x_1$, with a small positive second derivative $s_1$ in the direction $x_3$. Add to $\varphi$ the radial potential $a s_1R^2\bigl((|x|/R)^{1/2}-1\bigr)$ in the ball $|x|\le R$, smoothed at the origin and cut off for $R\le|x|\le2R$. The eigenvalues of the Hessian of $|x|^{1/2}$ are a positive number in the directions tangential to the spheres and $-\frac12$ times this number in the radial direction. So the largest eigenvalue dominates the absolute value of the smallest one, and this implies \eqref{eq:J0} for every direction of the gradient. In the annulus $R\le|x|\le2R$ the potential has a Hessian of size $as_1$, and for small $a$ this is paid by the second derivative $s_1$ in the direction $x_3$. The new function has two critical points: a minimum at the origin, more or less, and a saddle point where the gradient of the potential is the negative of the gradient of $x_1$. The component of a sublevel set $\{\varphi\le\varphi_I\}$ around the minimum, with a level $\varphi_I$ a little lower than the value at the saddle point, is a compact set $I$, an \emph{island}. Just outside $I$ the envelope is higher than on $\partial I$.
+
+On an island we do not use waves. There is a positive solution $v_0$ of the full equation, and on the island we take the function $-Me^{H\varphi_I}v_0$, where $M$ is a big power of the frequency. It is negative. Outside the island we cut it off at a small distance from the boundary. There $e^{H\varphi}$ is already much larger than $Me^{H\varphi_I}$, so the error caused by the cut-off is negligible in comparison with the envelope. The waves whose supports reach into the island are not larger than $e^{H\varphi_I}$ there, so they do not change the sign. In this way the sum of all terms is negative on all islands.
+
+\subsection{Filling the volume}
+One island fills a fixed fraction of a cube, if the Hessian of $\varphi$ in this cube has the special form above. In general it does not have this form, but we can prepare the function. In a cube in which $\varphi$ is almost linear, let $\xi$ be a direction $v$ that is good in \eqref{eq:J0}. Since $n\ge3$, there is a direction $e_2$ orthogonal to $\nabla\varphi$ and to $\xi$. We add a small periodic function of $x\cdot e_2$ whose second derivative is a large constant except near a sequence of parallel hyperplanes, the ridges, where it is very negative. Away from the ridges $e_2$ is a new and much better direction. At the ridges the old direction $\xi$ still works, because the slope of the periodic function is so small that the plane spanned by $\nu$ and $\xi$ is almost orthogonal to $e_2$. The price is that on the ridges, which fill a small part of the volume, the relation between the good second derivative and the size of the Hessian becomes worse.
+
+After an island has been made, we divide the rest of the cube into small cubes, whose size is proportional to the distance from the island and from the saddle point, and repeat the procedure in every small cube. We need that after few steps only little volume is left. For this we attach to a cube $Q$ of side $\ell_Q$ a number $s_Q$ that measures its quality, and we show that the sum of $|Q|s_Q^{-\eps}\ell_Q^{-\eps/14}$ over all cubes does not increase from step to step. The gain comes from the volume of the islands and from the improved quality away from the ridges, and it is larger than the loss on the ridges. We stop at cubes in which the side or the quality is smaller than a small number. It follows that the volume that is not covered by islands is at most $C\tau^{c}$, if $\tau$ is the smallest scale of the construction. All derivatives of the final function are controlled by powers of $\tau$. This is Theorem~\ref{thm:profiles}. In the plane the first island is possible as well, but the positive second derivative that pays for the next islands cannot be created again, because the integral of $\Delta\varphi$ is fixed by the boundary values (Remark~\ref{rem:dimtwo}).
+
+\subsection{A large parameter at the scale of the wavelength}
+We start from $w_N=\re(x_1+ix_2)^N$ on the round sphere, an eigenfunction with eigenvalue $\Lambda=N(N+n-1)$ and envelope $r^N$, $r=|x_1+ix_2|$. Fix $t\in(\frac16,\frac13)$. For $r<t$ we replace $N\log r$ by the larger function $N(\log t-1+(r/t)^{1/2})$. The two functions agree at $r=t$, and for $r>t$ the function $N\log r$ is the larger one. So near $r=t$ the waves below the new envelope and $w_N$ change their roles. An inequality like \eqref{eq:J0}, now with the zero order term $\Lambda$, holds for the new envelope if $r\le\frac13$, also for metrics that are close to the round one. (Any exponent $\gamma\in(0,1)$ could be used in place of $\frac12$, for $r^2<\gamma/(1+\gamma)$.)
+
+The new envelope has a singularity on the sphere $\Sigma=\{r=0\}$ of codimension two. Near a point of $\Sigma$ we use coordinates $y=(y',y'')\in\R^2\times\R^{n-2}$ in which the wavelength is a fixed number, so that $|y'|$ is comparable to $Nr$. In these coordinates the envelope is $\exp(\mathrm{const}+H|y'|^{1/2})$ with $H$ comparable to $N^{1/2}$. This is the large parameter. The tube $\{|y'|\le\frac18\}$ is our first island. In the region $\{\frac18<|y'|<1,\ |y''|<1\}$ we replace $|y'|^{1/2}$ by a stratified profile $\varphi$ whose smallest scale $\tau$ is a small negative power of $N$. The ball $D_j$ is a ball of radius $\frac18$ in the coordinates $y$ whose centre is a zero of the final function close to the first island. On the islands the function is negative, and the islands fill $D_j$ up to a set of volume at most $C\tau^c$, which is a negative power of $\lambda_j$. This gives Theorem~\ref{thm:main}.
+
+\subsection{From the envelope to an exact eigenfunction}\label{ss:exactidea}
+Let $e^{\Phi}$ be the envelope on the sphere. For every point $z$ outside the islands we construct $n+1$ real functions with small support near $z$ that are at most a power of $N$ times $e^\Phi$, solve the equation up to an error $N^{-D}e^\Phi$, and for which the values and the gradients at $z$ are linearly independent, in a quantitative sense. Here $D$ is as large as we like. At points where $\nabla\Phi$ is large they are waves as above. Close to a saddle point of $\varphi$ the gradient is small, and we use the functions $e^{\beta Z-\varsigma Z^2/2}$ with $Z=x_e+ix_{e'}$ for two orthogonal directions $e,e'$; they are harmonic, and with a suitable choice their moduli touch the envelope from below. In both cases finitely many correction terms take care of the metric and of the zero order term.
+
+Let $U$ be the sum of $w_N$, cut off for $r<t$, of the negative functions on the islands and of all these local functions with random coefficients. Then $U$ solves the equation up to a relative error $N^{-D}$. The value $U(x)$ and the gradient $\nabla U(x)$ form a random vector in $\R^{n+1}$ with a bounded density, in the correct units, while the sphere has dimension $n$. It follows that with positive probability
+\begin{equation}\label{eq:ideaB}
+|U|+|\nabla U|\ \ge\ N^{-B}\cdot(\text{envelope})\qquad\text{on }\Sn^n .
+\end{equation}
+It is important that $B$ depends only on $n$ and not on $D$. For, if $R=(\Delta_g+\Lambda)U$ is the error and $f=R/(\Lambda U^2+|\nabla U|^2)$, then
+\[
+\dv\bigl((1-fU)\nabla U\bigr)+\Lambda\bigl(1-fU+\Lambda^{-1}\dv(f\nabla U)\bigr)U=0
+\]
+is an identity, and by \eqref{eq:ideaB} the coefficients differ from $1$ only by $O(N^{-D+C})$, with all derivatives that we need. So $U$ is an exact solution of an equation with a conductivity and a density that are very close to $1$. Division of $U$ by a suitable positive function turns this equation into the eigenvalue equation of a metric close to $g$. The sign of $U$ does not change. In an annulus outside the tube $r<t$ the metric is adjusted once more, so that nothing changes farther outside.
+
+\subsection{One metric for infinitely many eigenvalues}
+After a further small change of the metric the eigenvalue is simple. Then the property that $\{f>0\}$ fills a small fraction of a ball centred at a zero of $f$ persists for all metrics in a small neighbourhood. We repeat the construction inside this neighbourhood with a much larger $N$, and so on. The metrics converge, and the limit has the property for infinitely many eigenvalues.
+
+\subsection{Where the hypothesis \texorpdfstring{$n\ge3$}{n >= 3} is used}\label{ss:where}
+It is used in an essential way in three places: for the direction $e_2$ of the corrugation (Lemma~\ref{lem:corr}); for the correction terms at the saddle points, where one integrates with respect to a third variable (Lemma~\ref{lem:saddlewaves}); and for the simplicity of the eigenvalue (Proposition~\ref{prop:simple}). (The exponents $\frac{n+2}{n-2}$ and $\frac n{n-2}$ of Section~\ref{s:exact} also need $n\ge3$, but that section has a simple analogue for $n=2$; see the remark at its end.) The first place is the decisive one: in the plane there are no envelopes whose islands fill almost everything (Remark~\ref{rem:dimtwo}). In dimension two Theorem~\ref{thm:main} is false by \cite[Theorem~1.4]{NPS}.
+
+\section{Conventions and the order of the constants}\label{s:conv}
+
+\subsection{Conventions}
+Throughout $n\ge3$. Points of $\R^n$ are written $y=(y',y'')\in\R^2\times\R^{n-2}$. $B(y,\varrho)$ is the open Euclidean ball, $|E|$ is the Lebesgue measure of a set $E$, and $\inter E$ is its interior. For a symmetric matrix $H$ we write $H(u,v)=\langle u,Hv\rangle$, $|H|$ for the operator norm, and $\lambda_{\max}(H)$, $\lambda_{\min}(H)$ for the largest and the smallest eigenvalue; $\lambda_{\max}+\lambda_{\min}$ is a Lipschitz function of $H$ with constant $2$. For a two-dimensional subspace $\Pi$ let $\tr_\Pi H=H(u,u)+H(v,v)$, where $u,v$ is any orthonormal basis of $\Pi$. For unit vectors $u$ the symbol $u\otimes u$ denotes the matrix of the orthogonal projection onto $\R u$. $|D^k\varphi(y)|$ is a norm of the $k$-th derivative of $\varphi$ at $y$; for $k=2$ it is the operator norm. We often use the inequality
+\begin{equation}\label{eq:normalize}
+\bigl|a/|a|-e\bigr|\le2|a-e|\qquad(a\ne0,\ |e|=1).
+\end{equation}
+Cubes are closed dyadic cubes $2^{-i}(m+[0,1]^n)$ with $i\ge0$ and $m\in\Z^n$. The side of $Q$ is $\ell_Q$, its centre is $x_Q$. A \emph{subcube} of $Q$ is a dyadic cube contained in $Q$. Two dyadic cubes are nested or have disjoint interiors.
+
+The letters $c,C$ denote positive constants that may change from line to line; $c$ is small and $C$ is large. What they depend on is said at the beginning of each part.
+
+\subsection{The order of the constants}\label{ss:order}
+Every constant depends only on constants that appear earlier in the following list.
+
+\emph{Part 1.} All constants depend only on $n$. (1)~Fixed cut-off functions, the numbers $a$, $R=\frac1{20}$, $\delta_0=\frac1{100}$ of Section~\ref{s:island}. (2)~The constants and the threshold $s_*$ of Lemma~\ref{lem:corr}; the threshold $s_2$ of Lemma~\ref{lem:island}. (3)~The numbers $s_0$, $s_{00}=s_0^{8/7}$ and the finite set $S_1$ of Section~\ref{ss:numbers}. (4)~The constants $c_1,C_2$ of Lemma~\ref{lem:island} for $s_1\in S_1$, and with them the constant $c_0$ of Definition~\ref{def:profile}. (5)~The constants $\mathsf K$, $\rho_0$ of Lemma~\ref{lem:whitney} and $\rho_1$ of Lemma~\ref{lem:start}. (6)~The exponent $\eps$ of the potential (Lemma~\ref{lem:potential}). (7)~The constants $K_k$ for the derivatives of order $k$ (Lemma~\ref{lem:derivatives}), one after the other, and with them the constants $C_j$ of Definition~\ref{def:profile}. (8)~The threshold $\tau_*$; it depends on $K_3$, but not on $K_k$ for $k\ge4$. After that $\tau\le\tau_*$ is arbitrary, and the smallest scale in the iteration is $\delta=\tau^{1/5}$.
+
+\emph{Part 2.} (1)~The size $\eta_0$ of the neighbourhood of $g_*$ and the exponents $\Gamma$ and $B$; they depend only on $n$. (2)~In every step of the iteration: the metric $g$, the numbers $t_1<\dots<t_6$ and $t$, the small constants $c_3,c_4$ and the bounds $\bar K_j$ of Section~\ref{s:envelope}, and the numbers $k,P$ that describe how close the new metric has to be to $g$. (3)~The numbers $J$ and $D$ of derivatives and of powers of $N$ (Proposition~\ref{prop:exact}). (4)~The numbers $J_2,J_3$ of Taylor terms and of correction steps for the waves at the saddles, and after them the small exponent $\kappa$ (Lemma~\ref{lem:saddlewaves} and Proposition~\ref{prop:waves}). (5)~The numbers $L,J_1$ for the waves at the regular centres; they depend on $\kappa$ (Lemma~\ref{lem:regularwaves} with $\epsilon=\kappa/2$). (6)~$N$, and with it $\tau=N^{-1/40}$. In particular $B$ does not depend on $J$, $D$ and $\kappa$.
+
+\part{Stratified profiles}
+
+In this part constants $c,C$ depend only on $n$, unless a statement says that they depend also on other parameters. Constants $C_k$, $K_k$, $P_k$ in estimates of derivatives of order $k$ depend also on $k$. The constants $C_1$ in the proof of Lemma~\ref{lem:corr} and $C_0$, $c_1$, $C_2$, $C_3$ in Section~\ref{s:island} are individual constants, not members of such a family.
+
+\section{Definition of profiles and the main theorem of Part 1}\label{s:profiles}
+
+For a function $\varphi$ of class $C^2$ near $y\in\R^n$ with $\nabla\varphi(y)\ne0$ put $\nu=\nabla\varphi(y)/|\nabla\varphi(y)|$ and
+\begin{equation}\label{eq:J}
+\cS_\varphi(y)=\max\bigl\{D^2\varphi(y)(\nu,\nu)+D^2\varphi(y)(v,v):\ |v|=1,\ v\perp\nu\bigr\}=\max_{\Pi\ni\nu}\tr_\Pi D^2\varphi(y),
+\end{equation}
+where $\Pi$ runs through the two-dimensional subspaces that contain $\nu$. Let
+\[
+Q_0=\{y:\ \tfrac18<|y'|<1,\ |y''|<1\},\qquad G_0=\{y:\ \tfrac1{16}<|y'|<2,\ |y''|<2\}.
+\]
+
+\begin{definition}\label{def:profile}
+Let $0<\tau\le\frac1{100}$, $c_0\in(0,1)$ and $C_j\ge1$ for $j\ge1$. A \emph{stratified profile of fineness} $\tau$ with constants $c_0,C_j$ consists of a real function $\varphi\in C^\infty(G_0)$, finitely many pairwise disjoint compact sets $I_1,\dots,I_m\subset Q_0$, called \emph{islands}, with smooth boundaries, each of them the closure of its interior, real numbers $\varphi_1,\dots,\varphi_m$, and finitely many points $p_k\in Q_0$, called \emph{saddles}, such that the following holds with $\Omega=Q_0\setminus\bigcup_iI_i$.
+\begin{enumerate}
+\item[(P1)] $\varphi(y)=|y'|^{1/2}$ on $G_0\setminus Q_0$ and in a neighbourhood of $\partial Q_0$.
+\item[(P2)] $\varphi=\varphi_i$ on $\partial I_i$, and $\varphi>\varphi_i$ at the points of $\Omega$ that are close to $\partial I_i$.
+\item[(P3)] Let $y\in\overline\Omega$ and $|y-p_k|\ge\tau$ for all $k$, and let $A=|\nabla\varphi(y)|$. Then
+\[
+\tau^2\le A\le\tau^{-1},\qquad \cS_\varphi(y)\ge\tau A,\qquad |D^j\varphi|\le C_jA\tau^{1-j}\ \text{ on }B(y,\tfrac\tau2)\text{ for all }j\ge1 .
+\]
+\item[(P4)] The balls $B(p_k,2\tau)$ are pairwise disjoint and contained in $\Omega$, and $\nabla\varphi(p_k)=0$. The matrix $D^2\varphi(p_k)$ has one negative eigenvalue $-a_k$. If $A_k$ is its largest eigenvalue, then its other eigenvalues lie in $[a_k+c_0A_k,A_k]$, and $a_k\ge c_0A_k$, $\tau\le A_k\le\tau^{-1}$. On $B(p_k,2\tau)$ we have $|D^2\varphi-D^2\varphi(p_k)|\le\frac18c_0A_k$ and $|D^j\varphi|\le C_jA_k\tau^{2-j}$ for all $j\ge2$.
+\end{enumerate}
+\end{definition}
+
+So $|\Omega|$ is the volume of the part of $Q_0$ that is not covered by the islands.
+
+\begin{theorem}\label{thm:profiles}
+Let $n\ge3$. There are numbers $\tau_*,c_0,c_V\in(0,1)$, $C_V\ge1$ and $C_j\ge1$, $j\ge1$, that depend only on $n$ \textup{(}$C_j$ also on $j$\textup{)}, such that for every $\tau\in(0,\tau_*]$ there is a stratified profile of fineness $\tau$ with the constants $c_0,C_j$ and with
+\[
+|\Omega|\le C_V\tau^{c_V}.
+\]
+\end{theorem}
+
+The point is that all constants are independent of $\tau$. The factor $\tau$ in the inequality $\cS_\varphi\ge\tau A$ of (P3) tends to $0$ with $\tau$. If one takes $\delta=\tau^{1/m}$ with a fixed $m\ge5$ instead of $\delta=\tau^{1/5}$ in Section~\ref{ss:verify}, then one gets the factor $\tau^{5/m}$ instead of $\tau$, with a smaller exponent $c_V$; we do not know whether a constant factor is possible. Only powers of $\tau$ matter in Part~2. The proof of Theorem~\ref{thm:profiles} occupies Sections~\ref{s:types} to~\ref{s:iteration}.
+
+\section{Two facts about planes; types of cubes}\label{s:types}
+
+\begin{lemma}\label{lem:planes}
+\textup{(a)} Let $H$ be a symmetric matrix with $\lambda_{\max}(H)+\lambda_{\min}(H)\ge\beta$. Then every unit vector $\nu$ lies in a two-dimensional space $\Pi$ with $\tr_\Pi H\ge\beta$.
+
+\textup{(b)} Let $e,e_2,\xi$ be orthonormal, and let $\nu$ be a unit vector with $|\nu-e|\le z\le\frac14$. Then $\Pi=\spn(\nu,\xi)$ has an orthonormal basis $(u,\xi)$ with $|u-e|\le2z$ and $|\langle u,e_2\rangle|\le2z$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $\zeta$ be a unit eigenvector for $\lambda_{\max}(H)$. If $\nu=\pm\zeta$, let $\Pi$ be any plane that contains $\zeta$; otherwise let $\Pi=\spn(\nu,\zeta)$. If $\zeta'\in\Pi$ is a unit vector orthogonal to $\zeta$, then $\tr_\Pi H=H(\zeta,\zeta)+H(\zeta',\zeta')\ge\lambda_{\max}(H)+\lambda_{\min}(H)$.
+
+(b) Put $b=\langle\nu,\xi\rangle=\langle\nu-e,\xi\rangle$, so $|b|\le z<1$, and $u=(\nu-b\xi)/|\nu-b\xi|$. The orthogonal projection onto $\xi^\perp$ maps $\nu$ to $\nu-b\xi$ and $e$ to $e$, so $|\nu-b\xi-e|\le z$ and $|u-e|\le2z$ by \eqref{eq:normalize}. Since $e\perp e_2$, $|\langle u,e_2\rangle|=|\langle u-e,e_2\rangle|\le2z$.
+\end{proof}
+
+Part (a) gives a condition for \eqref{eq:J} that does not depend on the direction of the gradient: if $\nabla\varphi(y)\ne0$, then $\cS_\varphi(y)\ge\lambda_{\max}(D^2\varphi(y))+\lambda_{\min}(D^2\varphi(y))$.
+
+Let $\varphi$ be of class $C^\infty$ in a neighbourhood of a cube $Q$ with
+\[
+A_Q:=|\nabla\varphi(x_Q)|>0,\qquad e_Q:=\nabla\varphi(x_Q)/A_Q .
+\]
+The \emph{normalized function} is
+\[
+\varphi_Q(z)=\frac{\varphi(x_Q+\ell_Qz)-\varphi(x_Q)}{A_Q\ell_Q},\qquad z\in U:=[-\tfrac12,\tfrac12]^n .
+\]
+So $\varphi_Q(0)=0$, $\nabla\varphi_Q(0)=e_Q$, and $D^2\varphi_Q$ is $\ell_Q/A_Q$ times $D^2\varphi$.
+
+\begin{definition}\label{def:types}
+Let $0<s\le1$ and $\delta>0$. The cube $Q$ is \emph{of type $\mathrm G(s)$} for $\varphi$ if $|D^2\varphi_Q|\le s$ on $U$ and there is a unit vector $\xi\perp e_Q$ with
+\[
+D^2\varphi_Q(z)(e_Q,e_Q)+D^2\varphi_Q(z)(\xi,\xi)\ge s^{3/2}\qquad\text{for all }z\in U .
+\]
+It is \emph{of type $\mathrm N(s,\delta)$} if $|D^2\varphi_Q(z)-s\,\xi\otimes\xi|\le\delta s$ for all $z\in U$ and one unit vector $\xi\perp e_Q$.
+\end{definition}
+
+The number $s$ measures the quality: for small $s$ the good term $s^{3/2}$ is a small part of the possible size $s$ of the Hessian. A cube of type $\mathrm G(s)$ with small $s$ is also one in which $\varphi$ is almost linear. The vector $\xi$ is the same for all points of $Q$.
+
+If $Q$ is of type $\mathrm G(s)$ and $s\le1/(64n)$, then
+\begin{align}
+&|\nabla\varphi-A_Qe_Q|\le\tfrac12\sqrt n\,s\,A_Q,\qquad \tfrac12A_Q\le|\nabla\varphi|\le2A_Q\qquad\text{on }Q,\label{eq:gradQ}\\
+&\cS_\varphi\ge\tfrac12s^{3/2}A_Q/\ell_Q\qquad\text{on }Q.\label{eq:JQ}
+\end{align}
+The first line follows from $|z|\le\frac12\sqrt n$ on $U$. For the second one let $\nu$ be the direction of $\nabla\varphi_Q$ at a point of $U$. By \eqref{eq:normalize}, $|\nu-e_Q|\le\sqrt n\,s\le\frac14$. Lemma~\ref{lem:planes}(b) gives a plane $\Pi\ni\nu$ with an orthonormal basis $(u,\xi)$, $|u-e_Q|\le2\sqrt n\,s$. As $|H(u,u)-H(e,e)|=|H(u-e,u+e)|\le2|u-e||H|$ for unit vectors $u,e$, we get $\tr_\Pi D^2\varphi_Q\ge s^{3/2}-4\sqrt n\,s^2\ge\frac12s^{3/2}$; the last inequality is $s\le1/(64n)$.
+
+\section{Corrugation: how to improve the quality}\label{s:corr}
+
+The idea of the following lemma, to add a function of one variable whose differential annihilates the gradient and the good direction, is in \cite[Lemma~2.4]{A1}. Here all constants are powers of one parameter, and this makes the lemma suitable for an iteration; compare \cite[Section~3]{A2}.
+
+For $0<\sigma\le\frac14$ let $\gamma=\gamma_\sigma$ be a $1$-periodic function on $\R$ with mean value $0$ and
+\[
+\gamma''(t)=1-\sum_{k\in\Z}\sigma^{-1}\vartheta\Bigl(\frac{t-k}\sigma\Bigr),
+\]
+where $\vartheta\ge0$ is a fixed smooth function with support in $(-1,1)$ and integral $1$. Then
+\begin{equation}\label{eq:gamma}
+\gamma''=1\ \text{ if }\dist(t,\Z)\ge\sigma,\qquad\gamma''\ge-C/\sigma,\qquad|\gamma|,|\gamma'|\le1,\qquad|\gamma^{(k)}|\le C_k\sigma^{1-k}\ (k\ge2).
+\end{equation}
+Indeed, a continuous periodic function with mean value $0$ has a zero, so its absolute value is at most half of its total variation on a period. The total variation of $\gamma'$ on a period is $\int_0^1|\gamma''|\le2$, so $|\gamma'|\le1$, and then $|\gamma|\le1$ in the same way. Let $\chi=\chi_\sigma\in C_c^\infty(\inter U)$ be a cut-off function, $0\le\chi\le1$, $\chi=1$ on $(1-\sigma)U$, with $|D^k\chi|\le C_k\sigma^{-k}$.
+
+\begin{lemma}\label{lem:corr}
+There is $s_*=s_*(n)\in(0,1/(64n)]$ such that the following holds. Let $0<s\le s_*$, and let $q_c,q_r$ be the largest powers of $2$ with $q_c\le s^{7/8}$ and $q_r\le s^{23/8}$. Let $Q$ be of type $\mathrm G(s)$ for $\varphi$. Then there is $p\in C_c^\infty(\inter Q)$ such that $\varphi'=\varphi+p$ has the following properties.
+\begin{enumerate}
+\item[(R1)] $|\nabla\varphi'-A_Qe_Q|\le CsA_Q\le\frac12A_Q$ on $Q$.
+\item[(R2)] $|D^kp|\le C_kA_Q(q_c\ell_Q)^{1-k}$ on $Q$ for all $k\ge1$.
+\item[(R3)] Some of the subcubes of $Q$ of side $q_c\ell_Q$, called \emph{cells}, are of type $\mathrm N(s^{1/4}q_c,Cs^{3/4})$ and of type $\mathrm G(s^{7/8})$ for $\varphi'$. The other subcubes of this side have total volume at most $Cs^{1/16}|Q|$.
+\item[(R4)] Every subcube of $Q$ of side $q_r\ell_Q$ is of type $\mathrm G(s^3)$ for $\varphi'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By scaling we may assume $Q=U$, $x_Q=0$, $\ell_Q=A_Q=1$. Put $e_1=e_Q$, and let $\xi$ be the vector in the definition of the type. Since $n\ge3$, there is a unit vector $e_2$ orthogonal to $e_1$ and $\xi$. Let
+\[
+\sigma=s^{1/16},\qquad w=s^{3/4},\qquad p(x)=s^{7/4}\,\chi(x)\,\gamma\bigl(\langle x,e_2\rangle/w\bigr).
+\]
+
+\emph{Proof of \textup{(R1)}, \textup{(R2)}.} The $k$-th derivatives of $\gamma(\langle x,e_2\rangle/w)$ and of $\chi$ are at most $C_k(\sigma w)^{-k}$, and $\sigma w=s^{13/16}\ge q_c$. So for $k\ge1$ we have $|D^kp|\le C_ks^{7/4}(\sigma w)^{-k}=C_ks^{15/16}(\sigma w)^{1-k}\le C_kq_c^{1-k}$. For $k=1$ more precisely $|\nabla p|\le s^{7/4}(w^{-1}+C\sigma^{-1})\le Cs$. With \eqref{eq:gradQ} this gives (R1) for small $s$.
+
+\emph{The main inequality.} We write $\gamma,\gamma',\gamma''$ for the values at $\langle x,e_2\rangle/w$. Then
+\[
+D^2\varphi'=D^2\varphi+\chi s^{1/4}\gamma''\,e_2\otimes e_2+s\gamma'\bigl(\nabla\chi\,e_2^{\mathsf t}+e_2\nabla\chi^{\mathsf t}\bigr)+s^{7/4}\gamma\,D^2\chi .
+\]
+Let $e'$ be a unit vector with $|e'-e_1|\le C_1s=:z$, where $C_1$ is twice the constant in (R1), and let $\Pi=\spn(e',\xi)$. By Lemma~\ref{lem:planes}(b), $\Pi$ has an orthonormal basis $(u,\xi)$ with $|u-e_1|\le2z$ and $|\langle u,e_2\rangle|\le2z$. The second and the third matrix vanish on $(\xi,\xi)$, because $\xi\perp e_2$. So at every $x\in U$
+\begin{align*}
+\tr_\Pi D^2\varphi'(x)&=\bigl[D^2\varphi(u,u)+D^2\varphi(\xi,\xi)\bigr]+\chi s^{1/4}\gamma''\langle u,e_2\rangle^2+2s\gamma'\langle\nabla\chi,u\rangle\langle u,e_2\rangle\\
+&\qquad+s^{7/4}\gamma\bigl[D^2\chi(u,u)+D^2\chi(\xi,\xi)\bigr]\\
+&\ge\bigl[s^{3/2}-4zs\bigr]-Cs^{1/4}\sigma^{-1}z^2-Cs\sigma^{-1}z-Cs^{7/4}\sigma^{-2}\\
+&\ge s^{3/2}-C\bigl(s^2+s^{35/16}+s^{31/16}+s^{13/8}\bigr).
+\end{align*}
+All exponents in the last bracket are larger than $\frac32$. Hence, if $s_*$ is small,
+\begin{equation}\label{eq:corr}
+\tr_\Pi D^2\varphi'(x)\ge\tfrac12s^{3/2}\qquad\text{for all }x\in U .
+\end{equation}
+By (R1) and \eqref{eq:normalize} this can be applied to $e'=e_{Q'}$ (computed for $\varphi'$) for every subcube $Q'$; then one plane $\Pi$, and one unit vector $\xi'\in\Pi$ orthogonal to $e_{Q'}$, serves for all points of $U$.
+
+\emph{Proof of \textup{(R4)}.} Let $Q'$ have side $q_r$, and let $A'=|\nabla\varphi'(x_{Q'})|\in[\frac12,2]$. We have $|D^2\varphi'|\le Cs^{1/4}\sigma^{-1}=Cs^{3/16}$. So the normalized Hessian on $Q'$ is at most $(q_r/A')Cs^{3/16}\le Cs^{49/16}\le s^3$. By \eqref{eq:corr} and $q_r>\frac12s^{23/8}$ the sum in the definition of the type is at least $(q_r/A')\frac12s^{3/2}\ge\frac18s^{35/8}\ge(s^3)^{3/2}$.
+
+\emph{Proof of \textup{(R3)}.} Call a subcube $Q'$ of side $q_c$ a cell if $Q'\subset(1-\sigma)U$ and $\dist(\langle x,e_2\rangle/w,\Z)\ge\sigma$ for all $x\in Q'$. In a cell $\chi=1$ and $\gamma''=1$, so $D^2\varphi'=s^{1/4}e_2\otimes e_2+D^2\varphi$ with $|D^2\varphi|\le s$. Let $e'=e_{Q'}$, $A'=|\nabla\varphi'(x_{Q'})|$, and let $\xi'$ be the normalized projection of $e_2$ to $(e')^\perp$. Then $|A'-1|\le Cs$, and $|\xi'-e_2|\le Cs$, because $|\langle e_2,e'\rangle|=|\langle e_2,e'-e_1\rangle|\le Cs$. The normalized Hessian on $Q'$ is $(q_c/A')D^2\varphi'=s_1(\xi'\otimes\xi'+E)$ with $s_1=s^{1/4}q_c$ and
+\[
+E=\tfrac1{A'}\bigl(e_2\otimes e_2+s^{-1/4}D^2\varphi\bigr)-\xi'\otimes\xi',\qquad|E|\le C(s+s^{3/4})\le Cs^{3/4},
+\]
+which is type $\mathrm N(s_1,Cs^{3/4})$. Here $\frac12s^{9/8}<s_1\le s^{9/8}$. For small $s$ the normalized Hessian is at most $2s_1\le2s^{9/8}\le s^{7/8}$, and its trace on $\spn(e',\xi')$ is at least $\frac12s_1\ge\frac14s^{9/8}\ge(s^{7/8})^{3/2}$. So $Q'$ is of type $\mathrm G(s^{7/8})$.
+
+If $Q'$ is not a cell, then it contains a point at distance at most $C\sigma$ from $\partial U$ or a point $x$ with $\dist(\langle x,e_2\rangle/w,\Z)\le\sigma$. The diameter of $Q'$ is at most $\sqrt n\,q_c\le\sqrt n\,\sigma^2w\le\sigma w$. So $Q'$ lies in the union of $\{x\in U:\dist(x,\partial U)\le C\sigma\}$ and $\{x\in U:\dist(\langle x,e_2\rangle/w,\Z)\le2\sigma\}$. The second set consists of at most $C/w$ slabs of width at most $C\sigma w$. Hence the total volume of these cubes is at most $C\sigma$.
+\end{proof}
+
+The slope of the corrugation is at most $Cs$. So the large negative second derivative $-Cs^{1/4}/\sigma$ on the ridges enters \eqref{eq:corr} only with the factor $z^2=O(s^2)$, and the old good term $s^{3/2}$ pays for it. In the cells the new second derivative $s^{1/4}$ dominates the old Hessian.
+
+\section{One island in a normal cube}\label{s:island}
+
+\subsection{The explicit function}
+Let $\chi_0$ be a smooth function on $\R$ with $0\le\chi_0\le1$, $\chi_0=1$ on $(-\infty,1]$ and $\chi_0=0$ on $[2,\infty)$. For $0<\epsilon\le\frac12$ put
+\[
+k(t)=2\chi_0(t)\bigl((t^2+\epsilon^2)^{1/4}-1\bigr),\qquad \mu(t)=(t^2+\epsilon^2)^{-3/4}\qquad(t\ge0).
+\]
+For $0\le t\le1$ we have
+\begin{equation}\label{eq:k}
+k'=t\mu,\qquad k''=\mu\,\frac{\epsilon^2-\frac12t^2}{t^2+\epsilon^2}\in[-\tfrac12\mu,\mu].
+\end{equation}
+For $1\le t\le2$ the numbers $|k|,|k'|,|k''|$ are bounded by an absolute constant $C_0\ge1$ that does not depend on $\epsilon$. Put
+\[
+a=\frac1{40C_0},\qquad R=\frac1{20},\qquad\delta_0=\frac1{100},\qquad\psi(y)=as_1R^2k\bigl(|y|/R\bigr),\qquad F(y)=y_1+\psi(y)\quad(y\in\R^n).
+\]
+Here $s_1>0$, and $\epsilon$ is the following function of $s_1$:
+\begin{equation}\label{eq:T}
+T=\frac1{as_1R},\qquad\epsilon=(4T)^{-2}.
+\end{equation}
+With $t=|y|/R$ and $\hat y=y/|y|$ we have
+\begin{equation}\label{eq:D2psi}
+\nabla\psi=as_1Rk'(t)\hat y,\qquad D^2\psi=as_1\Bigl[k''(t)\,\hat y\otimes\hat y+\frac{k'(t)}t\bigl(\Id-\hat y\otimes\hat y\bigr)\Bigr].
+\end{equation}
+
+Let $Q$ be a cube of type $\mathrm N(s_1,\delta_0)$ for $\varphi$, with the vector $\xi$. Put $e_1=e_Q$, $e_3=\xi$, and complete them to an orthonormal basis $e_1,\dots,e_n$ of $\R^n$. We use this basis also in the space of the variable $y$ of $F$. For $z\in U$ let
+\[
+y(z)=\varphi_Q(z)e_1+\sum_{j\ge2}\langle z,e_j\rangle e_j ,
+\]
+and let $\varphi'$ be the function on $Q$ with $\varphi'(x_Q+\ell_Qz)=\varphi(x_Q)+A_Q\ell_Q\,F(y(z))$. So $\varphi$ is replaced by a fixed function of $\varphi$ and of $n-1$ linear coordinates. The critical points and the sublevel sets of $\varphi'$ are the preimages of those of $F$, whatever $\varphi$ is.
+
+\begin{lemma}\label{lem:island}
+There is $s_2=s_2(n)\in(0,1/(64n)]$ such that for every $s_1\in(0,s_2]$ the following holds with constants $c_1\in(0,1)$, $C_2\ge1$ that depend only on $n$ and $s_1$. Let $Q$ be of type $\mathrm N(s_1,\delta_0)$ for $\varphi$, and let $\varphi'$ be as above. There are a compact set $I\subset\inter Q$ and a point $q\in\inter Q\setminus I$ with the following properties.
+\begin{enumerate}
+\item[(I0)] $\varphi'-\varphi\in C_c^\infty(\inter Q)$.
+\item[(I1)] $\lambda_{\max}(D^2\varphi')+\lambda_{\min}(D^2\varphi')\ge\frac14s_1A_Q/\ell_Q$ on $Q$. If $W\subset Q$ is a cube with $\ell_W\le c_1\ell_Q$ and $e$ is a unit vector, then there is one two-dimensional space $\Pi\ni e$ such that $\tr_\Pi D^2\varphi'\ge\frac18s_1A_Q/\ell_Q$ at all points of $W$.
+\item[(I2)] $I$ is the closure of its interior and has a smooth boundary. On $\partial I$ the function $\varphi'$ is constant, in $\inter I$ it is smaller, and at the points outside $I$ that are close to $I$ it is larger. Moreover $|I|\ge c_1|Q|$, $\dist(I\cup\{q\},\partial Q)\ge\frac14\ell_Q$, $\dist(q,I)\ge c_1\ell_Q$, and
+\[
+\bigl|\{x\in Q\setminus I:\dist(x,I\cup\{q\})\le t\ell_Q\}\bigr|\le C_2t|Q|\qquad(0<t\le1).
+\]
+\item[(I3)] $|\nabla\varphi'|\le C_2A_Q$ and $|D^2\varphi'|\le C_2A_Q/\ell_Q$ on $Q$. We have $\nabla\varphi'(q)=0$, and
+\[
+|\nabla\varphi'(x)|\ge c_1A_Q\min\bigl(1,|x-q|/\ell_Q\bigr)\qquad\text{for all }x\in Q\text{ with }\dist(x,Q\setminus I)\le c_1\ell_Q .
+\]
+\item[(I4)] $D^2\varphi'(q)$ has one negative eigenvalue $-a_q$. If $A_q$ is its largest eigenvalue, then the other ones lie in $[a_q+\frac25A_q,A_q]$, and $c_1A_Q/\ell_Q\le a_q\le A_q\le C_2A_Q/\ell_Q$.
+\item[(I5)] For $k\ge3$, $\sup_U|D^k(F\circ y)|\le4\sup_U|D^k\varphi_Q|+P_k$, where $P_k$ depends only on $n$, $s_1$, $k$ and on bounds for $|D^i\varphi_Q|$ on $U$, $2\le i<k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: the map $y$.} Put $\zeta=\nabla\varphi_Q-e_1$. Since $|D^2\varphi_Q|\le(1+\delta_0)s_1$, we have $|\zeta|\le\sqrt n\,s_1$ on $U$. We take $s_2\le1/(300\sqrt n)$; then $|\zeta|\le\frac1{300}$. The derivative of $y$ is $Dy=\Id+e_1\zeta^{\mathsf t}$, and $U$ is convex. So $|y(z)-y(z')|$ lies between $0.99|z-z'|$ and $1.01|z-z'|$, and since $y(0)=0$, we have $|y(z)-z|\le\frac1{300}|z|$. The image $y(U)$ contains the ball $B(0,0.4)$: for $|b|\le0.4$ the contraction $z\mapsto b-(y(z)-z)$ maps the closed ball of radius $0.45$ into itself. We have $F(y)=y_1$ unless $|y|<2R=\frac1{10}$, and $|y(z)|<\frac1{10}$ implies $|z|<0.11$. This proves (I0). (I5) follows from the chain rule: the only term in $D^k(F(y(z)))$ that contains derivatives of $\varphi_Q$ of order $k$ is $\partial_1F\cdot D^k\varphi_Q$, and $|\partial_1F|\le1+\sup|\nabla\psi|\le4$ by \eqref{eq:slope} below.
+
+\emph{Step 2: the first part of \textup{(I1)}.} Let $H_0(y)=s_1e_3\otimes e_3+D^2\psi(y)$. For $|y|\le R$ put $b=as_1\mu(|y|/R)$, for $|y|>R$ put $b=0$, and let $\beta=\max(s_1,b)$. We claim that
+\begin{equation}\label{eq:model}
+\lambda_{\max}(H_0)+\lambda_{\min}(H_0)\ge\tfrac13\beta .
+\end{equation}
+Let $|y|\le R$. By \eqref{eq:k} and \eqref{eq:D2psi} the eigenvalues of $D^2\psi$ are $b$, with multiplicity $n-1$, and $as_1k''\ge-\frac12b$. So $\lambda_{\min}(H_0)\ge-\frac12b$, while $\lambda_{\max}(H_0)\ge b$ and $\lambda_{\max}(H_0)\ge H_0(e_3,e_3)\ge s_1-\frac12b$. The sum is at least $\max(\frac12b,s_1-b)\ge\frac13\max(s_1,b)$. Let $|y|>R$. Then $|D^2\psi|\le as_1C_0=\frac1{40}s_1$, and the sum is at least $\frac{19}{20}s_1$. This proves \eqref{eq:model}.
+
+The Hessian of $F\circ y$ at $z$ is
+\[
+D^2(F\circ y)=(1+\partial_1\psi)D^2\varphi_Q+Dy^{\mathsf t}\,D^2\psi\,Dy ,
+\]
+with $\psi$ and its derivatives taken at $y=y(z)$. We compare it with $H_0(y)$. First, $|D^2\varphi_Q-s_1e_3\otimes e_3|\le\delta_0s_1\le\frac1{100}\beta$. Next, for $|y|\le R$ we have $|\nabla\psi|=as_1Rt\mu(t)=Rtb\le R\beta$, and for $|y|>R$ we have $|\nabla\psi|\le aC_0Rs_1\le R\beta$; so $|\partial_1\psi||D^2\varphi_Q|\le2s_1R\beta\le s_1\beta$. Finally $|D^2\psi|\le\beta$ and $|Dy-\Id|\le\sqrt n\,s_1$, so $|Dy^{\mathsf t}D^2\psi Dy-D^2\psi|\le3\sqrt n\,s_1\beta$. Together the difference is at most $(\frac1{100}+4\sqrt n\,s_1)\beta\le\frac1{50}\beta$, if $s_2\le1/(400\sqrt n)$. With \eqref{eq:model} we get
+\begin{equation}\label{eq:strong}
+\lambda_{\max}\bigl(D^2(F\circ y)\bigr)+\lambda_{\min}\bigl(D^2(F\circ y)\bigr)\ge\bigl(\tfrac13-\tfrac1{25}\bigr)\beta\ge\tfrac14\beta\ge\tfrac14s_1\qquad\text{on }U .
+\end{equation}
+
+\emph{Step 3: the second part of \textup{(I1)}.} Let $W\subset U$ be a cube of side at most $c_1$ with centre $x_W$, and let $\beta_W$ be the value of $\beta$ at $y(x_W)$. By \eqref{eq:strong} and Lemma~\ref{lem:planes}(a) there is a plane $\Pi\ni e$ such that the trace of $D^2(F\circ y)(x_W)$ on $\Pi$ is at least $\frac14\beta_W$. For $z\in W$ we have
+\[
+|D^2(F\circ y)(z)-D^2(F\circ y)(x_W)|\le|1+\partial_1\psi(y(x_W))|\,|D^2\varphi_Q(z)-D^2\varphi_Q(x_W)|+C_3c_1 ,
+\]
+where $C_3$ depends only on $n$ and $s_1$: apart from the first term on the right, the difference contains only the differences of $\partial_1\psi\circ y$, $D^2\psi\circ y$ and $Dy$ at the points $z$ and $x_W$, and these functions have Lipschitz constants that depend only on $n$ and $s_1$ (for $Dy$ the constant is $\sup_U|D^2\varphi_Q|\le2s_1$). We have no modulus of continuity for $D^2\varphi_Q$, but by the definition of the type its values on $U$ differ by at most $2\delta_0s_1$. Since $|1+\partial_1\psi(y(x_W))|\le1+R\beta_W$ and $s_1(1+R\beta_W)\le2\beta_W$, the first term is at most $4\delta_0\beta_W$. So the trace on $\Pi$ at $z$ is at least $\frac14\beta_W-8\delta_0\beta_W-2C_3c_1\ge\frac{17}{100}s_1-2C_3c_1\ge\frac18s_1$, if $c_1$ is small.
+
+\emph{Step 4: the critical points of $F$.} Let $\nabla F(y)=0$, that is, $\nabla\psi(y)=-e_1$. For $|y|\ge R$ we have $|\nabla\psi|\le aC_0Rs_1<1$. So $0<t=|y|/R<1$, and \eqref{eq:D2psi} with $k'(t)>0$ gives
+\[
+\hat y=-e_1,\qquad k'(t)=T .
+\]
+By \eqref{eq:k}, $k'$ increases on $[0,\sqrt2\epsilon]$ and decreases on $[\sqrt2\epsilon,1]$. We have $k'(0)=0$ and $k'(1)\le1<T$, and
+\begin{equation}\label{eq:slope}
+\max_{[0,1]}k'=k'(\sqrt2\epsilon)=\sqrt2\cdot3^{-3/4}\epsilon^{-1/2}=\sqrt2\cdot3^{-3/4}\cdot4T,\qquad 2T<\sqrt2\cdot3^{-3/4}\cdot4T<3T .
+\end{equation}
+So $|\nabla\psi|\le3$ everywhere, and there are exactly two solutions $0<t_-<\sqrt2\epsilon<t_+<1$ of $k'(t)=T$. The critical points of $F$ are $y^\pm=-Rt_\pm e_1$, and by \eqref{eq:D2psi}
+\[
+D^2F(y^\pm)=as_1\bigl[k''(t_\pm)\,e_1\otimes e_1+\mu(t_\pm)(\Id-e_1\otimes e_1)\bigr],\qquad k''(t_-)>0>k''(t_+)>-\tfrac12\mu(t_+) .
+\]
+Thus $y^-$ is a nondegenerate minimum, and $y^+$ is a nondegenerate critical point with one negative eigenvalue.
+
+\emph{Step 5: the island of $F$.} Let $N_F=B(0,Rt_+)$. On the sphere $\partial N_F$ the function $\psi$ is constant, so $F=y_1+\psi(y^+)\ge-Rt_++\psi(y^+)=F(y^+)$, with equality only at $y^+$. The function $f(t)=F(-Rte_1)=-Rt+as_1R^2k(t)$ has the derivative $R(k'(t)/T-1)$, which is positive for $t_-<t<t_+$. So $F(y^-)<F(y^+)$. Let
+\[
+h_F=\tfrac12\bigl(F(y^-)+F(y^+)\bigr),\qquad I_F=\{y\in\overline{N_F}:\ F(y)\le h_F\}.
+\]
+$I_F$ is compact and contained in the open ball $N_F$, and $y^+\notin I_F$. The only critical point of $F$ in $N_F$ is $y^-$, and $F(y^-)<h_F$. So $h_F$ is a regular value of $F$ on $N_F$, the set $\{y\in N_F:F(y)=h_F\}$ is a smooth hypersurface and the boundary of $I_F$, we have $F<h_F$ in the interior of $I_F$ and $F>h_F$ in $N_F\setminus I_F$, and $I_F$ is the closure of its interior.
+
+\emph{Step 6: end of the proof.} Let $I=x_Q+\ell_Q\,y^{-1}(I_F)$ and $q=x_Q+\ell_Q\,y^{-1}(y^+)$. For $y\in I_F\cup\{y^+\}$ we have $|y|\le R$, so the preimage has norm at most $0.06$. Together with Step~5 this gives (I2); the last inequality holds because $\partial I_F$ is a compact smooth hypersurface and $y$, $y^{-1}$ are Lipschitz maps. Next, $\nabla(F\circ y)=Dy^{\mathsf t}\,\nabla F(y(z))$. On the compact set $\{|y|\le2\sqrt n\}$, which contains $y(U)$, the function $\nabla F$ vanishes only at $y^-$, an interior point of $I_F$, and at $y^+$, where $D^2F$ is invertible. So $|\nabla F(y)|\ge c\min(1,|y-y^+|)$ on this set outside a small ball about $y^-$. If $c_1$ is small, the points $x$ in the last statement of (I3) are not in the preimage of this ball. This gives (I3). All constants depend only on $n$ and $s_1$, because up to a rotation $F$ depends only on $n$ and $s_1$, and because the maps $y$, $y^{-1}$ have the Lipschitz constant $1.01$. Finally, at $z_q=y^{-1}(y^+)$ the gradient of $F$ vanishes, so $\partial_1\psi=-1$ there and $D^2(F\circ y)(z_q)=Dy^{\mathsf t}M_0Dy$ with $M_0=D^2F(y^+)$. The matrix $M_0$ has the eigenvalues $-a_2$ and $a_1$, the second one with multiplicity $n-1$, and $0<a_2<\frac12a_1$. By Sylvester's law of inertia $D^2(F\circ y)(z_q)$ has one negative eigenvalue $-\hat a$ and $n-1$ positive ones. Since $|Dy^{\mathsf t}M_0Dy-M_0|\le\frac1{100}a_1$, we have $\hat a\le0.51a_1$, and the positive eigenvalues lie in $[0.99a_1,1.01a_1]$. As $0.99-0.51\ge\frac25\cdot1.01$, this proves the first part of (I4). The norm of the inverse matrix is at most $|Dy^{-1}|^2|M_0^{-1}|$, so $\hat a\ge c$ with a constant that depends only on $n$ and $s_1$. This completes the proof of (I4).
+\end{proof}
+
+A side remark: the negative eigenvalue at the saddle point is about one half of the positive ones, and all positive ones are nearly equal. This will be convenient in Part~2.
+
+\section{Whitney cubes; the first cubes}\label{s:whitney}
+
+\begin{lemma}\label{lem:whitney}
+Let $s_1\in(0,s_2]$, $s_0\in(0,1/(64n)]$ and $\rho'\in(0,1]$. There are $\mathsf K\ge1$, $\rho_0=2^{-i_0}\le\rho'$, $c\in(0,1)$ and $C\ge1$, depending only on $n,s_1,s_0,\rho'$, such that the following holds. Let $Q,\varphi,\varphi',I,q$ be as in Lemma~\ref{lem:island}, and let $\cW(Q)$ be the family of the maximal cubes among all subcubes $W$ of $Q$ with $\ell_W\le\rho_0\ell_Q$ and $\dist(W,I\cup\{q\})\ge\mathsf K\ell_W$.
+\begin{enumerate}
+\item[(W1)] The cubes of $\cW(Q)$ have disjoint interiors, and their union is $Q\setminus(I\cup\{q\})$. For $i\ge1$ those of side $2^{-i}\rho_0\ell_Q$ have total volume at most $C2^{-i}|Q|$.
+\item[(W2)] Every $W\in\cW(Q)$ is of type $\mathrm G(s_W)$ for $\varphi'$, with a number $s_W\in[c(\ell_W/\ell_Q)^{2/3},s_0]$ for which
+\begin{equation}\label{eq:sW}
+s_W^{3/2}\,\frac{A_W}{\ell_W}=\frac{s_1}8\cdot\frac{A_Q}{\ell_Q}\qquad\text{\textup{(}$A_W=|\nabla\varphi'(x_W)|$\textup{)}}.
+\end{equation}
+\item[(W3)] $c_1(\ell_W/\ell_Q)A_Q\le A_W\le C_2A_Q$ for all $W\in\cW(Q)$, with $c_1,C_2$ from Lemma~\textup{\ref{lem:island}}.
+\end{enumerate}
+The same is true, with other constants $c,C$, for every larger $\mathsf K$ and every smaller $\rho_0=2^{-i}$.
+\end{lemma}
+
+\begin{proof}
+Let $Q=U$, $\ell_Q=A_Q=1$. (W1) Every point of $Q\setminus(I\cup\{q\})$ lies in arbitrarily small admissible subcubes, and dyadic cubes are nested or have disjoint interiors. If $W\in\cW(Q)$ and $\ell_W<\rho_0$, then the parent of $W$ is not admissible, so all points of $W$ have distance at most $(2\mathsf K+2\sqrt n)\ell_W$ from $I\cup\{q\}$. Now use the last inequality of (I2). (If $(2\mathsf K+2\sqrt n)\ell_W>1$, the estimate is trivial.)
+
+(W3) By (I3), $A_W\ge c_1\min(1,|x_W-q|)\ge c_1\min(1,\mathsf K\ell_W)\ge c_1\ell_W$, and $A_W\le C_2$.
+
+(W2) Put $\omega=\ell_W/A_W$ and $\eta=s_1/8$. If $|x_W-q|\ge1$, then $\omega\le\rho_0/c_1$; otherwise $A_W\ge c_1\mathsf K\ell_W$ and $\omega\le1/(c_1\mathsf K)$. So $\omega$ is as small as we like, if $\rho_0$ and $1/\mathsf K$ are small. Let $s_W=(\eta\omega)^{2/3}$; this is \eqref{eq:sW}. The normalized Hessian on $W$ is $\omega D^2\varphi'$. By (I3) it is at most $C_2\omega$, and $C_2\omega\le s_W$ if $\omega\le\eta^2/C_2^3$. If $\rho_0\le c_1$, then (I1) with $e=e_W$ gives a unit vector $\xi\perp e_W$ such that the sum in the definition of the type is at least $\omega\eta=s_W^{3/2}$ on $W$. Finally $s_W\le s_0$ if $\eta\omega\le s_0^{3/2}$, and $s_W\ge(\eta\ell_W/C_2)^{2/3}$, because $\omega\ge\ell_W/C_2$. The only conditions on $\mathsf K$ and $\rho_0$ in this proof are lower bounds for $\mathsf K$ and upper bounds for $\rho_0$; this gives the last statement of the lemma.
+\end{proof}
+
+Near the saddle point $q$ the gradient is small, but only the ratio of the size of $W$ to the distance from $q$ matters. The numbers $s_W$ tend to $0$ near $I$ and $q$; but the lower bound of $\cS_{\varphi'}$ that follows from \eqref{eq:JQ} and \eqref{eq:sW} does not become worse.
+
+\begin{lemma}\label{lem:start}
+Let $\varphi^{(0)}(y)=|y'|^{1/2}$ on $G_0$, and let $s_0\in(0,1/(64n)]$. There are $\rho_1=2^{-i_1}\le1/(8\sqrt n)$, $c\in(0,1)$ and $C\ge1$, depending only on $n$ and $s_0$, such that the family $\cP_0$ of the maximal cubes among all dyadic cubes $W\subset Q_0$ with $\ell_W\le\rho_1$ and $\dist(W,\partial Q_0)\ge\ell_W$ has the following properties. The cubes of $\cP_0$ have disjoint interiors, and their union is $Q_0$. For $i\ge0$ those of side $2^{-i}\rho_1$ have total volume at most $C2^{-i}$. Every $W\in\cP_0$ is of type $\mathrm G(s_W)$ for $\varphi^{(0)}$ with $c\,\ell_W^{2/3}\le s_W\le s_0$ and $s_W^{3/2}A_W/\ell_W=\frac18$, and $\frac12\le A_W\le2$.
+\end{lemma}
+
+\begin{proof}
+Let $\varrho=|y'|$, $\hat r=y'/\varrho$, and let $\hat\vartheta$ be the unit vector orthogonal to $\hat r$ in the plane of $y'$. Then
+\[
+\nabla\varphi^{(0)}=\tfrac12\varrho^{-1/2}\,\hat r,\qquad D^2\varphi^{(0)}=\tfrac12\varrho^{-3/2}\bigl(-\tfrac12\hat r\otimes\hat r+\hat\vartheta\otimes\hat\vartheta\bigr).
+\]
+For $W\in\cP_0$ let $e_W=\hat r(x_W)$ and $\xi=\hat\vartheta(x_W)$. At $x_W$ the sum of $D^2\varphi^{(0)}(e_W,e_W)$ and $D^2\varphi^{(0)}(\xi,\xi)$ is $\frac14\varrho^{-3/2}\ge\frac14$. The third derivatives of $\varphi^{(0)}$ are bounded on $Q_0$. So for small $\rho_1$ the sum with the same two vectors is at least $\frac18$ on $W$. The rest is as in the proof of Lemma~\ref{lem:whitney}, with $\eta=\frac18$ and $\omega=\ell_W/A_W\le2\rho_1$. For the volumes note that the set of all $y\in Q_0$ with $\dist(y,\partial Q_0)\le t$ has measure at most $Ct$.
+\end{proof}
+
+\section{One generation and the potential}\label{s:potential}
+
+\subsection{The numbers \texorpdfstring{$s_0$, $s_{00}$}{s0, s00} and the set \texorpdfstring{$S_1$}{S1}}\label{ss:numbers}
+We fix $s_0=s_0(n)\le s_*$ with $s_0^{9/8}\le s_2$ so small that for all $s\le s_0$ the numbers $Cs^{3/4}$ and $Cs^{1/16}$ in (R3) are at most $\delta_0/2$ and $\frac12$, and the inequality in Case~1 of the proof of Lemma~\ref{lem:potential} holds for all $\eps\in(0,\frac1{100}]$ at once. (The exponent $\eps$ is chosen in Case~2 of that proof, after $s_0$. So it is important that $s_0$ does not depend on $\eps$.) Let $s_{00}=s_0^{8/7}$. For $s\in[s_{00},s_0]$ the number $s^{1/4}q_c(s)$ of (R3) lies in the interval $[\frac12s_{00}^{9/8},s_0^{9/8}]\subset(0,s_2]$. Let $S_1$ be a finite subset of this interval such that for every $s_1'$ in the interval there is $s_1\in S_1$ with $|s_1'-s_1|\le\frac14\delta_0s_1$. Then type $\mathrm N(s_1',\frac12\delta_0)$ implies type $\mathrm N(s_1,\delta_0)$. The set $S_1$ depends only on $n$. From now on the constants $c_1,C_2$ and $P_k$ of Lemma~\ref{lem:island} and $\mathsf K,\rho_0$, $c,C$ of Lemma~\ref{lem:whitney} are chosen for all $s_1\in S_1$ simultaneously, with
+\[
+\rho'=\min\bigl(\tfrac18c_1,\,1/C_2\bigr).
+\]
+This is possible, because $S_1$ is finite and because the statements of the two lemmas remain true for smaller $c_1,c,\rho_0$ and larger $C_2,P_k,\mathsf K,C$. So they depend only on $n$.
+
+\subsection{The operation on a cube}\label{ss:operation}
+Let $Q$ be a cube of type $\mathrm G(s)$ for $\varphi$, $0<s\le s_0$. First we apply Lemma~\ref{lem:corr}. The subcubes of side $q_r\ell_Q$ of those subcubes of side $q_c\ell_Q$ that are not cells are called \emph{ridge cubes}. They are new cubes, and we put $s_{Q'}=s^3$ for a ridge cube $Q'$.
+\begin{itemize}
+\item If $s<s_{00}$, then the cells are new cubes as well, with $s_{Q'}=s^{7/8}<s_0$.
+\item If $s\ge s_{00}$, then every cell $Q'$ is of type $\mathrm N(s_1,\delta_0)$ for some $s_1\in S_1$. We apply Lemma~\ref{lem:island} to it. The new cubes are the cubes $W\in\cW(Q')$ with the numbers $s_W$ of (W2). We also get a \emph{new island} $I(Q')$ and a \emph{new saddle} $q(Q')$.
+\end{itemize}
+In both cases the function changes by an element of $C_c^\infty(\inter Q)$. The new cubes are subcubes of $Q$ with side at most $\frac12\ell_Q$ and with disjoint interiors. Each of them is of type $\mathrm G(s_{Q'})$ for the new function, with $0<s_{Q'}\le s_0$. (A later change in the interior of a cell does not affect the function on a ridge cube.) The union of the new cubes is $Q$ minus the new islands and the new saddles. If $A_{Q'}$ denotes the length of the new gradient at $x_{Q'}$, then for every new cube
+\begin{equation}\label{eq:Asize}
+A_{Q'}\,\ell_{Q'}^{-2}\ge A_Q\,\ell_Q^{-2},\qquad A_{Q'}\,\ell_{Q'}\le A_Q\,\ell_Q .
+\end{equation}
+For cells and ridge cubes this follows from $\frac12A_Q\le A_{Q'}\le\frac32A_Q$, see (R1), and $\ell_{Q'}\le\frac12\ell_Q$. For $W\in\cW(Q')$ we compare with the cell $Q'$: by (W3), $A_W\ell_W^{-2}\ge c_1A_{Q'}/(\ell_W\ell_{Q'})\ge(c_1/\rho_0)A_{Q'}\ell_{Q'}^{-2}$ and $A_W\ell_W\le C_2\rho_0A_{Q'}\ell_{Q'}$, and $\rho_0\le\rho'$.
+
+\subsection{The potential}
+For a cube $Q$ with a number $s_Q\in(0,1]$ and for $\eps>0$ let
+\begin{equation}\label{eq:potential}
+\cV(Q)=|Q|\,s_Q^{-\eps}\,\ell_Q^{-\eps/14}.
+\end{equation}
+
+\begin{lemma}\label{lem:potential}
+There is $\eps=\eps(n)\in(0,\frac1{100}]$ such that for every cube $Q$ as in Section~\textup{\ref{ss:operation}} the sum of $\cV(Q')$ over all new cubes $Q'$ is at most $\cV(Q)$.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be the fraction of the volume of $Q$ that is filled by ridge cubes. By (R3), $f\le Cs^{1/16}\le\frac12$.
+
+\emph{Case 1: $s<s_{00}$.} Since $q_c>\frac12s^{7/8}$ and $q_r>\frac12s^{23/8}$, the quotient $\cV(Q')/|Q'|$ is $\cV(Q)/|Q|$ times a factor that is at most
+\[
+s^{\eps/8}q_c^{-\eps/14}\le2^{\eps/14}s^{\eps/8-\eps/16}\le s^{\eps/32}\ \text{ for cells},\qquad s^{-2\eps}q_r^{-\eps/14}\le s^{-5\eps/2}\ \text{ for ridge cubes}.
+\]
+So we have to show that $(1-f)s^{\eps/32}+fs^{-5\eps/2}\le1$. Put $X=\log\frac1s$. As $e^x-1\le xe^x$ and $\eps\le\frac1{100}$, $f(s^{-5\eps/2}-1)\le Ce^{-X/16}\cdot\frac52\eps Xe^{X/40}\le C'\eps Xe^{-X/32}$. On the other hand $(1-f)(1-e^{-\eps X/32})\ge\frac12\min(\frac12,\frac{\eps X}{64})$, because $1-e^{-x}\ge\min(\frac12,\frac x2)$. If $\frac{\eps X}{64}\le\frac12$, the inequality follows from $C'e^{-X/32}\le\frac1{128}$; if $\frac{\eps X}{64}>\frac12$, it follows from $C'\eps Xe^{-X/32}\le C'Xe^{-X/32}\le\frac14$. Both hold for all $s\le s_0$ if $s_0$ is small enough, and the condition on $s_0$ does not depend on $\eps$.
+
+\emph{Case 2: $s_{00}\le s\le s_0$.} Now $\cV(Q)\ge|Q|\ell_Q^{-\eps/14}$. Since $s\ge s_{00}$, the numbers $s^3$, $q_c$ and $q_r$ are bounded from below by positive constants that depend only on $n$. So by (W2) there is $D=D(n)\ge1$ such that $s_{Q'}^{-\eps}\ell_{Q'}^{-\eps/14}\le D^\eps\ell_Q^{-\eps/14}$ for ridge cubes and
+\[
+s_W^{-\eps}\ell_W^{-\eps/14}\le D^\eps2^{i\eps}\ell_Q^{-\eps/14}\qquad\text{for }W\in\cW(Q'),\ \ell_W=2^{-i}\rho_0\ell_{Q'},
+\]
+where $Q'$ is a cell; note that $\frac23+\frac1{14}<1$. Let $V_i$ be the total volume of the cubes $W\in\cW(Q')$ of side $2^{-i}\rho_0\ell_{Q'}$. By (I2) and (W1), $\sum_iV_i=|Q'|-|I(Q')|\le(1-c_1)|Q'|$ and $V_i\le C2^{-i}|Q'|$ for $i\ge1$. So
+\[
+\sum_{i\ge0}V_i2^{i\eps}\le\bigl(1-c_1+C\,\mathsf h(\eps)\bigr)|Q'|,\qquad \mathsf h(\eps)=\sum_{i\ge1}2^{-i}(2^{i\eps}-1)\to0\quad(\eps\to0).
+\]
+We sum over the cells, which fill the fraction $1-f\ge\frac12$, and over the ridge cubes. The sum of all $\cV(Q')$ is at most $\cV(Q)$ times
+\[
+D^\eps\bigl[f+(1-f)(1-c_1+C\,\mathsf h(\eps))\bigr]\le D^\eps\bigl[1-\tfrac12c_1+C\,\mathsf h(\eps)\bigr],
+\]
+which is at most $1$ if $\eps$ is small, depending only on $n$.
+\end{proof}
+
+In Case~1 the gain comes from the better quality of the cells, in Case~2 from the islands.
+
+\section{The iteration and the proof of Theorem~\ref{thm:profiles}}\label{s:iteration}
+
+\subsection{The iteration}\label{ss:iteration}
+Let $\delta\in(0,1)$ be small. For $j=0,1,2,\dots$ we construct functions $\varphi^{(j)}\in C^\infty(G_0)$ and countable families $\cP_j$ of cubes in $Q_0$ with numbers $s_Q\in(0,s_0]$ such that the following holds. Every $Q\in\cP_j$ is of type $\mathrm G(s_Q)$ for $\varphi^{(j)}$; the interiors of the cubes in $\cP_j$ are disjoint; and the union of these cubes is $Q_0$ minus the islands and the saddles that have been constructed before. For $j=0$ we take $\varphi^{(0)}(y)=|y'|^{1/2}$ and $\cP_0$ from Lemma~\ref{lem:start}. The \emph{active} cubes are
+\[
+\cA_j=\{Q\in\cP_j:\ s_Q\ge\delta\text{ and }\ell_Q\ge\delta\}.
+\]
+This is a finite family. We apply the operation of Section~\ref{ss:operation} to every active cube. Let $\varphi^{(j+1)}$ be the new function, and let $\cP_{j+1}$ consist of the cubes in $\cP_j\setminus\cA_j$, with unchanged numbers $s_Q$, and of all new cubes. All changes have compact support in the interiors of active cubes. So $\varphi^{(j+1)}$ is smooth, it agrees with $\varphi^{(j)}$ on every cube that is not active, together with all derivatives, and the assertions about $\cP_{j+1}$ hold. A cube that is not active stays in all later families and is never changed again.
+
+An active cube of generation $j+1$ is a new cube in an active cube of generation $j$, so its side is at most half of the side of the latter. Hence active cubes of generation $j$ have side at most $2^{-j}$, and $\cA_J=\varnothing$ for some $J\le2+\log_2\frac1\delta$. The profile is
+\[
+\varphi:=\varphi^{(J)} .
+\]
+$I_1,\dots,I_m$ are all islands and $p_k$ all saddles constructed in the generations $0,\dots,J-1$, and $\varphi_i$ is the value of $\varphi$ on $\partial I_i$. No later change touches an island or a saddle, because the later changes happen inside new cubes. With $\Omega=Q_0\setminus\bigcup I_i$ the set $\Omega\setminus\{p_1,p_2,\dots\}$ is the union of the cubes in $\cP_J$, and none of these cubes is active.
+
+\emph{Volume.} By Lemma~\ref{lem:potential} the sum $\sum_{Q\in\cP_j}\cV(Q)$ does not increase with $j$. By Lemma~\ref{lem:start} it is for $j=0$ at most $\sum_iC2^{-i}\cdot C2^{i\eps(2/3+1/14)}\le C$. If $Q\in\cP_J$, then $s_Q<\delta$ or $\ell_Q<\delta$, so $\cV(Q)\ge\delta^{-\eps/14}|Q|$. Hence
+\begin{equation}\label{eq:volume}
+|\Omega|=\sum_{Q\in\cP_J}|Q|\le\delta^{\eps/14}\sum_{Q\in\cP_J}\cV(Q)\le C\delta^{\eps/14}.
+\end{equation}
+
+\emph{Size of the gradient.} For $Q\in\cP_j$ let $A_Q=|\nabla\varphi^{(j)}(x_Q)|$. By Lemma~\ref{lem:start} we have $A_Q\ell_Q^{-2}\ge\frac12$ and $A_Q\ell_Q\le2$ for $Q\in\cP_0$. By \eqref{eq:Asize} these inequalities are inherited. So
+\begin{equation}\label{eq:Abounds}
+\tfrac12\ell_Q^2\le A_Q\le2/\ell_Q\qquad\text{for all }Q\in\cP_j,\ j\ge0,
+\end{equation}
+and the same holds for all cells of active cubes.
+
+\subsection{Derivatives of all orders}
+For $Q\in\cA_j$ let $r_Q=q_c(s_Q)\ell_Q$, the side of the cells. Since $q_c(s)>\frac12s^{7/8}$, we have $r_Q\ge\frac12\delta^{15/8}\ge\delta^2$ for small $\delta$.
+
+\begin{lemma}\label{lem:derivatives}
+There are constants $K_k$, $k\ge3$, depending only on $n$ and $k$, such that for all $j$
+\begin{equation}\label{eq:Kk}
+|D^k\varphi^{(j)}|\le K_kA_Q\ell_Q^{1-k}\quad\text{on every }Q\in\cP_j\qquad(k\ge3).
+\end{equation}
+Moreover, for all $k\ge1$ and $Q\in\cA_j$,
+\begin{equation}\label{eq:Dnew}
+|D^k\varphi^{(j+1)}|\le C_kA_Qr_Q^{1-k}\quad\text{on }Q .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We choose the $K_k$ one after the other; the choice of $K_k$ depends on $K_i$, $3\le i<k$. For $j=0$, \eqref{eq:Kk} holds if $K_k$ is large, because the derivatives of $\varphi^{(0)}$ are bounded on $Q_0$, $A_Q\ge\frac12$ and $\ell_Q\le1$. Let \eqref{eq:Kk} hold for $j$ and let $Q\in\cA_j$.
+
+\emph{After Lemma~\ref{lem:corr}.} Let $\varphi'=\varphi^{(j)}+p$, and let $Q'\subset Q$ be a cube with $\ell_{Q'}\le r_Q$. By (R1) and (R2), and since $k\ge3$ and $q_c\le\frac12$,
+\[
+\frac{\ell_{Q'}^{k-1}}{A_{Q'}}\sup_{Q'}|D^k\varphi'|\le2K_k\Bigl(\frac{\ell_{Q'}}{\ell_Q}\Bigr)^{k-1}+C_k\Bigl(\frac{\ell_{Q'}}{r_Q}\Bigr)^{k-1}\le2q_c^2K_k+C_k\le\tfrac12K_k+C_k .
+\]
+So \eqref{eq:Kk} holds for ridge cubes and cells if $K_k\ge2C_k$.
+
+\emph{After Lemma~\ref{lem:island}} on a cell $Q'$. By (I5), the $k$-th derivative of the normalized new function is at most $4K_k+P_k$, where $P_k$ depends only on $n$, $k$ and $K_i$, $i<k$. For $W\in\cW(Q')$ we have $A_W\ge c_1(\ell_W/\ell_{Q'})A_{Q'}$ by (W3), and $\ell_W\le\rho_0\ell_{Q'}$ with $\rho_0\le\frac18c_1$. As $k\ge3$,
+\[
+\frac{\ell_W^{k-1}}{A_W}\sup_W|D^k\varphi^{(j+1)}|\le(4K_k+P_k)\Bigl(\frac{\ell_W}{\ell_{Q'}}\Bigr)^{k-1}\frac{\ell_{Q'}}{c_1\ell_W}\le(4K_k+P_k)\frac{\rho_0}{c_1}\le\tfrac12K_k+P_k .
+\]
+So \eqref{eq:Kk} holds for $W$ if $K_k\ge2P_k$. This proves \eqref{eq:Kk} for $j+1$.
+
+Now \eqref{eq:Dnew} follows. By (R2), by \eqref{eq:Kk} and by the definition of the type, $\varphi'$ satisfies this estimate on $Q$. On a cell $Q'$ to which Lemma~\ref{lem:island} was applied, $|D^k\varphi^{(j+1)}|\le C_kA_{Q'}\ell_{Q'}^{1-k}$ by (I3) and (I5), and $\ell_{Q'}=r_Q$, $A_{Q'}\le2A_Q$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:profiles}}\label{ss:verify}
+Let $\tau_*\le\frac1{100}$ be small, $0<\tau\le\tau_*$, and use the iteration with $\delta=\tau^{1/5}$. So $\tau=\delta^5$, and we may assume that a positive power of $\delta$ absorbs the constants $c,C$ below. These are finitely many constants that depend only on $n$. The constants $C_i$ in the estimates of the derivatives of order $i$ are not absorbed, with one exception for $i=3$ in the proof of (P4); they become the constants $C_j$ of Definition~\ref{def:profile}. So $\tau_*$ does not depend on the order of the derivatives. By \eqref{eq:volume}, $|\Omega|\le C\tau^{c_V}$ with $c_V=\eps/70$. We verify (P1) to (P4).
+
+\emph{\textup{(P1)}} An active cube is contained in a cube $W\in\cP_0$ of side at least $\delta$, and then $\dist(W,\partial Q_0)\ge\delta$. All changes happen in the interiors of finitely many such cubes. So $\varphi\in C^\infty(G_0)$, and $\varphi=\varphi^{(0)}$ outside $Q_0$ and at distance less than $\delta$ from $\partial Q_0$.
+
+\emph{\textup{(P2)}} This and the statements on the sets $I_i$ follow from (I2). The islands are pairwise disjoint, because an island that is constructed later in the same cell lies in a new cube.
+
+\emph{Neighbourhoods of islands and saddles.} Let $Q'$ be a cell, contained in an active cube $Q$ of generation $j$, to which Lemma~\ref{lem:island} was applied, with island $I$ and saddle $q$. Then $s_Q\ge s_{00}$ and $\ell_{Q'}=r_Q\ge c\delta$. A cube inside $Q'$ that is active in a later generation is equal to or contained in some $W\in\cW(Q')$ that is active in the generation $j+1$, because new cubes are made only in active cubes. So $\ell_W\ge\delta$, and $\dist(W,I\cup\{q\})\ge\mathsf K\ell_W\ge\delta$. Hence $\varphi=\varphi^{(j+1)}$ at all points of $Q'$ whose distance from $I\cup\{q\}$ is less than $\delta$. By (I2), $B(q,2\tau)$ is contained in $\inter Q'\setminus I$, and it does not meet the islands and the balls $B(p_k,2\tau)$ that are constructed later in $Q'$. Cells have disjoint interiors or are nested, and $Q'$ does not meet the islands that were constructed before. So the balls $B(p_k,2\tau)$ are pairwise disjoint and contained in $\Omega$.
+
+\emph{\textup{(P4)}} Let $p_k=q$ with the notation of the last paragraph. The eigenvalues of $D^2\varphi(p_k)$ are described in (I4), with constants that depend only on $n$. So the statements on the eigenvalues hold with $c_0=\min(\frac25,c_1/C_2)$, and $A_k$ is comparable to $A_{Q'}/\ell_{Q'}$, and by \eqref{eq:Abounds} the latter number lies between $\frac12\ell_{Q'}\ge c\delta$ and $2\ell_{Q'}^{-2}\le C\delta^{-2}$. So $\tau\le A_k\le\tau^{-1}$. On $B(p_k,2\tau)$ we have $|D^i\varphi|\le C_iA_{Q'}\ell_{Q'}^{1-i}\le C_iA_k\ell_{Q'}^{2-i}$ by (I3), (I5) and \eqref{eq:Kk}. This is at most $C_iA_k\tau^{2-i}$ for $i\ge2$, and for $i=3$ it gives $|D^2\varphi-D^2\varphi(p_k)|\le CA_k\tau/\ell_{Q'}\le CA_k\delta^4\le\frac18c_0A_k$.
+
+\emph{\textup{(P3)}, derivatives.} Let $y\in\overline\Omega$ with $|y-p_k|\ge\tau$ for all $k$. We claim that for all $x\in B(y,\frac\tau2)$ we have $\nabla\varphi(x)\ne0$ and
+\begin{equation}\label{eq:claimP3}
+|D^i\varphi(x)|\le C_i|\nabla\varphi(x)|\tau^{1-i}\qquad(i\ge2).
+\end{equation}
+Note that $|x-p_k|\ge\frac\tau2$ for all $k$. If $x$ lies in no active cube of any generation, then $\varphi=\varphi^{(0)}$ near $x$, and \eqref{eq:claimP3} holds, because $x\in G_0$, all derivatives of $\varphi^{(0)}$ are bounded on $G_0$, $|\nabla\varphi^{(0)}|\ge\frac13$ there, and $\tau\le1$. Otherwise let $j$ be the largest index such that $x$ lies in a cube $Q\in\cA_j$. The changes in later generations, and those in other cubes of generation $j$, vanish near $x$. So all derivatives of $\varphi$ and $\varphi^{(j+1)}$ at $x$ coincide, and by \eqref{eq:Dnew} they are at most $C_iA_Qr_Q^{1-i}$.
+
+(i) Suppose that $x$ lies in no cell of $Q$ to which Lemma~\ref{lem:island} was applied. Then $|\nabla\varphi(x)|\ge\frac12A_Q$ by (R1), and \eqref{eq:claimP3} follows from $r_Q\ge\delta^2\ge\tau$.
+
+(ii) Suppose that $x$ lies in such a cell $Q'$, with island $I$ and saddle $q=p_k$. We claim that $\dist(x,Q'\setminus I)\le c_1\ell_{Q'}$. This is clear if $x\notin\inter I$. If $x\in\inter I$, then the segment from $x$ to $y$ meets $\partial I$, because $y\in\overline\Omega$ is not in $\inter I$. So $\dist(x,\partial I)\le\tau$, which is less than $c_1\ell_{Q'}$. By (I3) and since $|x-q|\ge\frac\tau2$ and $\ell_{Q'}\ge\tau$, we get $|\nabla\varphi(x)|\ge c_1A_{Q'}\tau/(2\ell_{Q'})$. Hence for $i\ge2$
+\[
+|D^i\varphi(x)|\le C_iA_{Q'}\ell_{Q'}^{1-i}\le C_i|\nabla\varphi(x)|\,\tau^{-1}\ell_{Q'}^{2-i}\le C_i|\nabla\varphi(x)|\tau^{1-i}.
+\]
+This proves \eqref{eq:claimP3}. For $i=2$ it says that $\log|\nabla\varphi|$ has Lipschitz constant at most $C/\tau$ on $B(y,\frac\tau2)$. So $|\nabla\varphi|\le CA$ on this ball, where $A=|\nabla\varphi(y)|$, and the estimate of the derivatives in (P3) follows for all orders.
+
+\emph{\textup{(P3)}, size of the gradient.} We use the same cases for $x=y$. In the first case $A$ lies between two positive constants. In case (i), $\frac12A_Q\le A\le2A_Q$, and in case (ii), $cA_{Q'}\tau/\ell_{Q'}\le A\le CA_{Q'}$ with $A_{Q'}\ge\frac12\ell_{Q'}^2$. By \eqref{eq:Abounds} and $\ell_Q\ge\delta$, $\ell_{Q'}\ge c\delta$ we get $c\delta\tau\le A\le C\delta^{-1}$ in all cases, hence $\tau^2\le A\le\tau^{-1}$.
+
+\emph{\textup{(P3)}, the inequality for $\cS_\varphi$.} We show that $\cS_\varphi(y)\ge c\,\delta^{9/2}A$; this is at least $\tau A$ for small $\delta$. First let $y$ lie in a cube $Q_f\in\cP_J$, with $s_f=s_{Q_f}$, $A_f=A_{Q_f}$, $\ell_f=\ell_{Q_f}$. By \eqref{eq:JQ}, $\cS_\varphi(y)\ge\frac12s_f^{3/2}A_f/\ell_f$, and $A\le2A_f$. There are three kinds of cubes. If $Q_f\in\cP_0$, then $\cS_\varphi(y)\ge\frac1{16}$ by Lemma~\ref{lem:start}, and $A\le4$. If $Q_f\in\cW(Q')$ for a cell $Q'$, then $\cS_\varphi(y)\ge\frac1{16}s_1A_{Q'}/\ell_{Q'}\ge cA_{Q'}$ by \eqref{eq:sW}, and $A\le2A_f\le CA_{Q'}$ by (W3). If $Q_f$ is a cell or a ridge cube in an active cube $Q$, then $s_f\ge s_Q^3\ge\delta^3$ and $\cS_\varphi(y)\ge\frac12\delta^{9/2}A_f\ge\frac14\delta^{9/2}A$. Now let $y$ lie in no cube of $\cP_J$. Then $y\in\partial Q_0$ or $y\in\partial I_i$ for some $i$. In the first case $\varphi=\varphi^{(0)}$ near $y$ and $\cS_\varphi(y)=\frac14|y'|^{-3/2}\ge\frac14\ge cA$. In the second case (I1) and Lemma~\ref{lem:planes}(a) give $\cS_\varphi(y)\ge\frac14s_1A_{Q'}/\ell_{Q'}\ge cA_{Q'}\ge cA$, where $Q'$ is the cell of the island $I_i$. This completes the proof of Theorem~\ref{thm:profiles}.\qed
+
+\begin{remark}[Dimension two]\label{rem:dimtwo}
+For $n=2$ there are no profiles with small $|\Omega|$. Let $Q_0=\{\frac18<|y|<1\}\subset\R^2$, and let $\varphi$ and $I_1,\dots,I_m$ satisfy (P1), (P2) and $\Delta\varphi\ge0$ on $\Omega$. (In the plane $\cS_\varphi=\Delta\varphi$ wherever $\nabla\varphi\ne0$. So the last condition follows from (P3) and, near the saddles, from (P4).) Let $\tilde\varphi=\varphi$ on $\Omega$ and $\tilde\varphi=\varphi_i$ on $I_i$. By (P2) the derivative of $\varphi$ in the direction of the outer normal of $I_i$ is nonnegative on $\partial I_i$. So Green's formula in $\Omega$ shows that the Lipschitz function $\tilde\varphi$ is subharmonic in $Q_0$. The total mass of $\Delta\tilde\varphi$ is determined by the values of $\tilde\varphi=|y|^{1/2}$ near $\partial Q_0$. Hence $w=\tilde\varphi-|y|^{1/2}$ has compact support in $Q_0$, $\Delta w$ is a measure whose total variation is bounded by an absolute constant, and $\nabla w=\frac1{2\pi}\frac{y}{|y|^2}*\Delta w$. So $\nabla\tilde\varphi$ is bounded in $L^{3/2}(Q_0)$ by an absolute constant $C$. On each ray the values of $\tilde\varphi$ at the two end points are $8^{-1/2}$ and $1$, and $\nabla\tilde\varphi=0$ almost everywhere on the islands. It follows that
+\[
+\tfrac{2\pi}8\bigl(1-8^{-1/2}\bigr)\le\int_\Omega|\nabla\varphi|\,dy\le C|\Omega|^{1/3},
+\]
+so $|\Omega|$ is bounded from below by a positive absolute constant. In the plane an island as in Lemma~\ref{lem:island} is possible, but it uses up mass of $\Delta\varphi$, and this mass is limited. In dimension $n\ge3$ the corrugation restores the positive second derivative that is needed for the next islands; the negative second derivative on the ridges, which has the same integral and is even larger in size, is not seen by $\cS_\varphi$, because the plane of $\nu$ and $\xi$ is almost orthogonal to $e_2$.
+\end{remark}
+
+\part{From profiles to eigenfunctions}
+
+\section{The sphere, and one step of the construction}\label{s:step}
+
+\subsection{The sphere}
+We write the unit sphere as $\Sn^n=\{(\xi,\eta)\in\C\times\R^{n-1}:|\xi|^2+|\eta|^2=1\}$, and
+\begin{gather*}
+\xi=x_1+ix_2=re^{i\vartheta},\qquad r=|\xi|,\qquad\Sigma=\{r=0\},\\
+w_N=\re\xi^N=r^N\cos N\vartheta,\qquad\Lambda=\Lambda_N=N(N+n-1).
+\end{gather*}
+$\Sigma$ is a sphere of dimension $n-2$; it is connected. Since $\re\xi^N$ is a homogeneous harmonic polynomial of degree $N$ on $\R^{n+1}$ whose gradient has the length $Nr^{N-1}$ and whose radial derivative on $\Sn^n$ is $Nw_N$, we have for the round metric
+\begin{equation}\label{eq:wN}
+\Delta_{g_*}w_N=-\Lambda w_N,\qquad|\nabla w_N|^2=N^2\bigl(r^{2N-2}-w_N^2\bigr)\ge N^2r^{2N-2}(1-r^2).
+\end{equation}
+Moreover $|\nabla r|^2=1-r^2$, $|\nabla\vartheta|^2=r^{-2}$, $\nabla r\perp\nabla\vartheta$ and $\Delta_{g_*}r^2=4-2(n+1)r^2$.
+
+For $\eta_0>0$ let $\cD(\eta_0)$ be the set of all smooth metrics $g$ on $\Sn^n$ with $\|g-g_*\|_{C^2}<\eta_0$. The norms $C^k$ refer to a fixed finite atlas of $\Sn^n$. A small number $\eta_0=\eta_0(n)$ is fixed in Section~\ref{s:envelope}; it is the smallest of the numbers needed in Section~\ref{ss:coordinates} and in Lemmas~\ref{lem:tube} and~\ref{lem:positive}. In the whole of Part~2, $\nabla$, $\dv$ and norms of gradients belong to the metric under consideration.
+
+\subsection{One step}
+Let $c_V$ be the exponent of Theorem~\ref{thm:profiles}, and
+\[
+\varrho_N=\frac1{128N}.
+\]
+
+\begin{proposition}\label{prop:step}
+Let $n\ge3$ and $\frac16\le r_-<r_+\le\frac13$. Let $g\in\cD(\eta_0)$ with $g=g_*$ on $\{r\ge r_-\}$, let $\cO$ be a neighbourhood of $g$ in the $C^\infty$ topology and $\bar N\ge1$. There are $N\ge\bar N$, a smooth metric $g'\in\cO\cap\cD(\eta_0)$ with $g'=g_*$ on $\{r\ge r_+\}$, and a real function $u\in C^\infty(\Sn^n)$ with the following properties.
+\begin{enumerate}
+\item[(a)] $-\Delta_{g'}u=\Lambda_Nu$, and $\Lambda_N$ is a simple eigenvalue of $-\Delta_{g'}$.
+\item[(b)] The set $\{u=0\}$ has measure zero, and there is a point $x_0$ with $u(x_0)=0$, $\nabla u(x_0)\ne0$ and
+\[
+\Vol_{g'}\bigl(\{u>0\}\cap B_{g'}(x_0,\varrho_N)\bigr)<N^{-c_V/41}\,\Vol_{g'}\bigl(B_{g'}(x_0,\varrho_N)\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+
+Sections~\ref{s:envelope} to~\ref{s:sign} contain the proof of this proposition. Theorem~\ref{thm:main} follows from it in Section~\ref{s:proofmain}.
+
+\subsection{Fixed numbers, constants, large \texorpdfstring{$N$}{N}}\label{ss:fixed}
+In Sections~\ref{s:envelope} to~\ref{s:sign} we fix $g,r_-,r_+$ as in Proposition~\ref{prop:step} and numbers
+\[
+r_-<t_1<t_2<t<t_3<t_4<t_5<t_6<r_+ .
+\]
+Note that $t_6<2t$. The new envelope and $w_N$ change their roles at $r=t$. The function $w_N$ is cut off between $t_1$ and $t_2$, the local waves have their centres in $r\le t_3$ and their supports in $r<t_4$, the metric is corrected in $r<t_5$, and the eigenvalue is made simple by a change of the metric in $t_5<r<t_6$. For large $N$ let
+\begin{equation}\label{eq:tauN}
+\tau=N^{-1/40},
+\end{equation}
+and let $\varphi$, $I_1,\dots,I_m$, $\varphi_i$, $p_k$, $\Omega$ be a stratified profile of fineness $\tau$ as in Theorem~\ref{thm:profiles}.
+
+Constants $c,C$ may depend on $n$, on $g$, on the numbers $t_i,t$, and on finitely many orders of differentiation and approximation that are fixed before $N$. They do not depend on $N$, on the point, on the island or on the saddle. ``For large $N$'' means for all $N\ge N_0$, where $N_0$ may depend on the same data. In particular a constant may be absorbed by a factor $N^{\eps'}$ with a fixed $\eps'>0$. The number of islands and saddles may grow with $N$. No estimate contains a sum over them, because the corresponding supports are disjoint.
+
+\section{The envelope on the sphere}\label{s:envelope}
+
+\subsection{Coordinates near a point of \texorpdfstring{$\Sigma$}{Sigma}}\label{ss:coordinates}
+Let $x_*\in\Sigma$ be the point with $\eta=(1,0,\dots,0)$. We use the chart
+\[
+x=(x',x'')\in\R^2\times\R^{n-2},\ |x|<\tfrac12\quad\longmapsto\quad(\xi,\eta)=\bigl(x',((1-|x|^2)^{1/2},x'')\bigr).
+\]
+Here $r=|x'|$, and $g_*=|dx|^2+(x\cdot dx)^2/(1-|x|^2)$ is the Euclidean metric at $x=0$. Let $G$ be the matrix of $g$ at $x=0$. Then $|G-\Id|\le C(n)\eta_0$, and $G=\sT^{\mathsf t}\sT$ with a block triangular matrix
+\[
+\sT=\begin{pmatrix}T_1&0\\T_2&T_3\end{pmatrix},\qquad T_3=G_{22}^{1/2},\quad T_2=T_3^{-1}G_{21},\quad T_1=(G_{11}-T_2^{\mathsf t}T_2)^{1/2},
+\]
+where $G_{11}$, $G_{21}$, $G_{22}$ are the blocks of $G$ that belong to $(x',x')$, $(x'',x')$ and $(x'',x'')$. Moreover $|\sT-\Id|\le C(n)\eta_0$. Put
+\begin{equation}\label{eq:ycoord}
+s_\circ=\tfrac1{16},\qquad y=\frac N{s_\circ}\sT x,\qquad\gs=\Bigl(\frac N{s_\circ}\Bigr)^2g .
+\end{equation}
+Then $y'=(N/s_\circ)T_1x'$, so $\Sigma$ is the set $\{y'=0\}$, and in the coordinates $y$ the matrix of $\gs$ is $\sT^{-\mathsf t}(g_{ij}(x))\sT^{-1}$, which is the unit matrix at $y=0$. It follows that
+\begin{equation}\label{eq:gsflat}
+|\partial_y^\alpha(\gs_{ij}-\delta_{ij})|\le C_\alpha N^{-1}\quad\text{for }|y|\le10,\qquad\Delta_g+\Lambda=\Bigl(\frac N{s_\circ}\Bigr)^2(\Delta_{\gs}+\lambda_\circ),\quad\lambda_\circ=\frac{s_\circ^2\Lambda}{N^2}\in[s_\circ^2,2s_\circ^2].
+\end{equation}
+(The metric at $x_*$ has to be exactly Euclidean, because the inequality for $\cS_\varphi$ in (P3) has only the small factor $\tau$. Normal coordinates would not be suitable, since $\Sigma$ is in general not totally geodesic for $g$.) Distances between points of the chart are Euclidean distances in the coordinates $y$, unless we say something else.
+
+Next we modify the function $r$ near $x_*$. Let $\omega\in C_c^\infty(\Sn^n;[0,1])$ have support in $|x|<\frac17$, and let $\omega=1$ for $|x|\le\frac1{14}$. For $x\in\Sn^n$ with first coordinates $\xi=x'\in\R^2$ let
+\[
+\rr(x)=\bigl|x'+\omega(x)(T_1-\Id)x'\bigr| .
+\]
+Then $\rr=r$ where $\omega=0$, in particular for $r\ge\frac17$; $\frac9{10}r\le\rr\le\frac{11}{10}r$; and $\rr=|T_1x'|=(s_\circ/N)|y'|$ for $|x|\le\frac1{14}$. The function $\rr$ is smooth outside $\Sigma$, and near $\Sigma$
+\begin{equation}\label{eq:rr}
+|\partial^\alpha\rr|\le C_\alpha r^{1-|\alpha|},\qquad|\partial^\alpha(\rr-r)|\le C(n)\eta_0r^{1-|\alpha|}\quad(|\alpha|\le2).
+\end{equation}
+
+\subsection{The envelope}
+For $\varrho>0$ let
+\begin{equation}\label{eq:Ft}
+F_t(\varrho)=\log t-1+(\varrho/t)^{1/2},\qquad H=\Bigl(\frac{s_\circ N}t\Bigr)^{1/2},\qquad\Phi_*=N(\log t-1).
+\end{equation}
+So $\frac14N^{1/2}\le H\le N^{1/2}$, and $NF_t\bigl((s_\circ/N)|y'|\bigr)=\Phi_*+H|y'|^{1/2}$. The parameter $H$ has to pay for all losses that are caused by the small scale $\tau$ of the profile. The largest one is $\tau^{-9}$ (Case~B in the proof of Lemma~\ref{lem:regular}), and $H\tau^9\ge\frac14N^{11/40}$. The derivative of $F_t(\varrho)-\log\varrho$ is $\varrho^{-1}\bigl(\frac12(\varrho/t)^{1/2}-1\bigr)<0$ for $\varrho\le2t$, and the function vanishes at $\varrho=t$. Hence with some $c>0$
+\begin{equation}\label{eq:cross}
+\begin{aligned}
+&NF_t(r)\ge N\log r+cN\quad(r\le t_2),&&NF_t(r)\ge N\log r\quad(r\le t),\\
+&NF_t(r)\le N\log r\quad(t\le r\le2t),&&NF_t(r)\le N\log r-cN\quad(t_3\le r\le2t).
+\end{aligned}
+\end{equation}
+On $\{x\in\Sn^n:0<\rr(x)<2t\}$ we define
+\begin{equation}\label{eq:Phi}
+\Phi(x)=\begin{cases}\Phi_*+H\varphi(y(x))&\text{if }y(x)\in Q_0,\\NF_t(\rr(x))&\text{otherwise.}\end{cases}
+\end{equation}
+By (P1) the function $\Phi$ is smooth, and $\Phi=\Phi_*+H\varphi(y)$ at all points with $y\in G_0$. Outside the set $\{y\in Q_0\}$ it is an increasing function of $\rr$. For $i\ge1$ we denote the set of all $x\in\Sn^n$ with $y(x)\in I_i$ again by $I_i$. We add one more island, a tube around $\Sigma$:
+\[
+I_0=\Bigl\{x\in\Sn^n:\rr(x)\le\frac{s_\circ}{8N}\Bigr\},\qquad\varphi_0=8^{-1/2},\qquad\Phi_i=\Phi_*+H\varphi_i\quad(i\ge0).
+\]
+$I_0$ is compact and has a smooth boundary, in the chart near $x_*$ it is $\{|y'|\le\frac18\}$, and it is disjoint from the other islands. $\Phi_i$ is the value of $\Phi$ on $\partial I_i$, $i\ge0$.
+
+\begin{lemma}\label{lem:tube}
+Let $\eta_0=\eta_0(n)$ be small, $g\in\cD(\eta_0)$ and $x\in\Sn^n$ with $0<\rr(x)\le\frac13$. Then the function $f=F_t(\rr)$ satisfies $\frac12F_t'(\rr)\le|\nabla f|\le2F_t'(\rr)$ at $x$. With $\nu=\nabla f/|\nabla f|$ there is a unit vector $v\perp\nu$ such that
+\[
+\Hess f(v,v)\ge0,\qquad\Hess f(\nu,\nu)+\Hess f(v,v)\ge\frac{F_t'(\rr)}{8\,\rr}.
+\]
+\end{lemma}
+
+\begin{proof}
+First let $g=g_*$ and $\rr=r$. Let $s=\arcsin r$ be the distance to $\Sigma$. Then $g_*=ds^2+\sin^2\!s\,d\vartheta^2+\cos^2\!s\,g_{\Sn^{n-2}}$, and for a function $f$ of $s$
+\[
+\Hess f=f''ds^2+f'\sin s\cos s\,d\vartheta^2-f'\sin s\cos s\,g_{\Sn^{n-2}} .
+\]
+Here $f'=F_t'\cos s$ and $f''=F_t''\cos^2\!s-F_t'\sin s$ with $F_t''=-F_t'/(2r)$. For the unit vector $v$ in the direction of $\vartheta$ we get $\Hess f(v,v)=f'\cot s=(1-r^2)F_t'/r\ge\frac89F_t'/r$ and
+\[
+\Hess f(\nu,\nu)+\Hess f(v,v)=\frac{F_t'}r\Bigl[-\tfrac12(1-r^2)-r^2+(1-r^2)\Bigr]=\frac{F_t'}r\Bigl[\tfrac12-\tfrac32r^2\Bigr]\ge\frac{F_t'}{3r}.
+\]
+Also $|\nabla f|=F_t'\cos s$. For $g\in\cD(\eta_0)$ and the function $\rr$ the first and second derivatives of $f$ change by at most $C\eta_0F_t'(r)$ and $C\eta_0F_t'(r)/r$, by \eqref{eq:rr}; the Christoffel symbols change by at most $C\eta_0$; and $\nu$ and the normalized projection of $v$ to $\nu^\perp$ change by $O(\eta_0)$. So the lemma holds if $\eta_0$ is small, depending only on $n$.
+\end{proof}
+
+\subsection{Near the islands}
+\begin{lemma}\label{lem:nearislands}
+There is a constant $c_3\in(0,\frac18]$ such that the following holds for large $N$ and $i\ge0$, for points $x$ with $|y''|<\frac32$, $y=y(x)$.
+\begin{enumerate}
+\item[(a)] If $x\notin I_i$ and $d=\dist(y,I_i)\le c_3\tau$, then $x$ lies in no island, and $\Phi(x)\ge\Phi_i+\frac12H\tau^2d$. For $i=0$ even $\Phi(x)\ge\Phi_0+\frac12Hd$.
+\item[(b)] If $x\in I_i$ and $\dist(y,\partial I_i)\le c_3\tau$, then $\Phi(x)\le\Phi_i$.
+\end{enumerate}
+Therefore the sets $\{\dist(y,I_i)\le\frac12c_3\tau\}$ are pairwise disjoint.
+\end{lemma}
+
+\begin{proof}
+Let $b\in\partial I_i$. We claim that there is a number $A_0$, with $A_0\ge\tau^2$ for $i\ge1$ and $A_0\ge1$ for $i=0$, such that
+\begin{equation}\label{eq:normal}
+\langle\nabla\varphi,\mathbf n\rangle\ge\tfrac12A_0\quad\text{on }\overline{B(b,c_3\tau)},\qquad\text{where $\mathbf n$ is the outer unit normal of $I_i$ at $b$}.
+\end{equation}
+Let $i\ge1$. By (P4), $b\in\overline\Omega$ has distance at least $2\tau$ from all $p_k$. So (P3) holds at $b$, with $A=A_0:=|\nabla\varphi(b)|$. By (P2), $\nabla\varphi(b)=A_0\mathbf n$. As $|D^2\varphi|\le C_2A_0/\tau$ on $B(b,\frac\tau2)$, \eqref{eq:normal} follows for small $c_3$. Let $i=0$, so $|b'|=\frac18$. If $|b''|\le1$, then $b\in\partial Q_0$, and the same argument works with $A_0=\frac12(\frac18)^{-1/2}>1$. If $|b''|>1$, then either $\varphi=|y'|^{1/2}$ on the ball, or the point of $\partial Q_0$ nearest to $b$ has distance less than $c_3\tau$ from $b$; it has the same component $b'$, and we use (P3) at this point.
+
+(b) For $i=0$ this is clear, because $\varphi=|y'|^{1/2}$ on $I_0\cap G_0$ and $\Phi$ increases with $\rr$. Let $i\ge1$, and let $b\in\partial I_i$ be a point nearest to $y$, $d=|y-b|$. Since $B(y,d)\subset I_i$, we have $y=b-d\mathbf n$, and \eqref{eq:normal} gives $\varphi(y)\le\varphi_i-\frac12A_0d$.
+
+(a) Let $b\in\partial I_i$ be nearest to $y$. Then $y=b+d\mathbf n$, and $\varphi(y)\ge\varphi_i+\frac12A_0d$ by \eqref{eq:normal}. Suppose that the segment from $b$ to $y$ meets an island $I_l$, $l\ne i$, and let $b+s\mathbf n$ be the first point of the segment in $I_l$; then $0<s\le d$, and $b+s\mathbf n\in\partial I_l$. At this point $\nabla\varphi$ is a positive multiple of the outer normal $\mathbf n_l$ of $I_l$ (for $l\ge1$ by (P2) and (P3), for $l=0$ because $\varphi=|y'|^{1/2}$ on $I_0\cap G_0$). So $\langle\mathbf n_l,\mathbf n\rangle>0$ by \eqref{eq:normal}, and the points $b+s'\mathbf n$ with $s'<s$ close to $s$ belong to $I_l$, a contradiction. This proves (a). If the distances from a point to $I_i$ and to $I_l$, $l\ne i$, were at most $\frac12c_3\tau$, then some point of $I_l$ would have distance at most $c_3\tau$ from $I_i$, against (a).
+\end{proof}
+
+At points outside the chart, or with $|y''|\ge\frac32$, only $I_0$ matters, and the statements corresponding to (a) and (b) with $d=N\rr/s_\circ-\frac18$ are obvious from \eqref{eq:Phi}.
+
+\subsection{Centres of waves}
+Let $\kappa\in(0,\frac1{100}]$; the choice is made in Proposition~\ref{prop:waves}. The set of \emph{centres} is
+\begin{equation}\label{eq:centres}
+\cE=\{x\in\Sn^n:\rr(x)\le t_3\}\setminus\bigcup_{i\ge0}\inter I_i .
+\end{equation}
+A centre $z$ is \emph{critical} if $y(z)\in Q_0$ and $(HA_k)^{1/2}|y(z)-p_k|<N^\kappa$ for some $k$. Otherwise it is \emph{regular}. By (P4) and \eqref{eq:tauN} we have for large $N$
+\begin{equation}\label{eq:HAk}
+N^{2/5}\le HA_k\le N^{3/5},\qquad N^\kappa(HA_k)^{-1/2}\le N^{-1/6}\le\tfrac1{10}\tau .
+\end{equation}
+
+Let $\overline{\mathbb B}$ be the closed unit ball of $\R^n$. Given numbers $\bar K_j\ge1$, \emph{normalized data with margin} $\mu\in(0,1]$ are: a smooth metric $h$ on $\overline{\mathbb B}$, a real function $\psi\in C^\infty(\overline{\mathbb B})$, a number $b\in[\frac14,1]$ and orthonormal vectors $e,v$ such that
+\begin{equation}\label{eq:data}
+\begin{gathered}
+h_{ij}(0)=\delta_{ij},\quad\partial h_{ij}(0)=0,\quad\tfrac12\Id\le(h_{ij})\le2\Id,\quad|\partial^\alpha h_{ij}|\le\bar K_{|\alpha|};\\
+\psi(0)=0,\quad\nabla\psi(0)=be,\quad|\partial^\alpha\psi|\le\bar K_{|\alpha|};\qquad b^2D^2\psi(0)(e,e)+D^2\psi(0)(v,v)\ge\mu .
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label{lem:regular}
+There are constants $\bar K_j$ such that for large $N$ every regular centre $z$ has numbers $\varrho\in[N^{-3/2},1]$ and $\mu\in(0,1]$ with the following properties. Put $\sq=(\Lambda+|\nabla\Phi(z)|^2)^{1/2}$, $K=\varrho\sq$ and $b=|\nabla\Phi(z)|/\sq$.
+\begin{enumerate}
+\item[(a)] $K\le N^2$ and $K\mu^3\ge N^\kappa$.
+\item[(b)] In $g$-normal coordinates $x=\exp_z(\varrho X)$, $|X|\le1$, the functions $h_{ij}(X)=g_{ij}(\varrho X)$ and $\psi(X)=K^{-1}\bigl(\Phi(x)-\Phi(z)\bigr)$ form, with $b$ and some $e,v$, normalized data with margin $\mu$.
+\item[(c)] $B_g(z,\varrho)\subset\{\rr>0\}\cap\{r<t_4\}$, and $\Phi(x)\le\Phi_i$ for all $x\in B_g(z,\varrho)\cap I_i$, $i\ge0$.
+\end{enumerate}
+\end{lemma}
+
+In these coordinates $h$ is $\varrho^{-2}$ times the metric $g$, and since $\Lambda=\sq^2(1-b^2)$,
+\begin{equation}\label{eq:scaled}
+\varrho^2(\Delta_g+\Lambda)=\Delta_h+K^2(1-b^2).
+\end{equation}
+
+\begin{proof}
+Let $c_4>0$ be a small constant. The numbers $\bar K_j$ depend on $g$, $c_4$ and the constants $c_0,C_j$ of the profile, but not on $N$, $\kappa$ and $z$. We write $y=y(z)$, and in the chart $A=|\nabla\varphi(y)|$. The left side of the last inequality in \eqref{eq:data} is
+\begin{equation}\label{eq:marginexpr}
+\frac{\varrho^2}K\bigl[b^2\Hess\Phi(\nu,\nu)+\Hess\Phi(v,v)\bigr],\qquad\nu=\frac{\nabla\Phi(z)}{|\nabla\Phi(z)|},
+\end{equation}
+because at the centre of normal coordinates the covariant Hessian is the matrix of second derivatives.
+
+\emph{Case A: $z$ is not in the set $\{|y'|<\frac32,|y''|<\frac32\}$.} Put $\varrho=c_4\rr(z)$. For small $c_4$ the ball $B_g(z,2\varrho)$ does not meet $\{y\in Q_0\}$, because in the units of $y$ the distance from $y$ to $Q_0$ is at least $\frac13|y'|$ and the radius of the ball is at most $4c_4|y'|$. So $\Phi=NF_t(\rr)$ there. Since $z\notin\inter I_0$, we have $\rr(z)\ge s_\circ/(8N)$ and $\varrho\ge N^{-3/2}$. By Lemma~\ref{lem:tube} and $t,\rr\le\frac13$,
+\[
+|\nabla\Phi(z)|\ge\tfrac12NF_t'(\rr)=\frac N{4\sqrt{t\rr}}\ge\tfrac34N,\qquad\text{so}\qquad b^2\ge\frac{9/16}{9/16+2}>\tfrac1{16},
+\]
+as $\Lambda\le2N^2$. Moreover $\sq$ is comparable to $|\nabla\Phi(z)|$ and to $N\rr^{-1/2}$, so $K$ is comparable to $N\rr(z)^{1/2}$, and $cN^{1/2}\le K\le CN$. By \eqref{eq:rr} the derivatives of $F_t(\rr)$ of order $j\ge1$ are at most $C_jF_t'(\rr(z))\rr(z)^{1-j}$ on $B_g(z,\varrho)$. Hence $|\partial^\alpha\psi|\le C\varrho^{|\alpha|}NF_t'(\rr)\rr^{1-|\alpha|}/K\le C$. In \eqref{eq:marginexpr} the bracket is equal to $b^2[\Hess\Phi(\nu,\nu)+\Hess\Phi(v,v)]+(1-b^2)\Hess\Phi(v,v)$. With $v$ from Lemma~\ref{lem:tube} it is at least $\frac1{16}NF_t'(\rr)/(8\rr)$. So \eqref{eq:data} holds with a constant margin $\mu=c$, and (a) is clear. If $B_g(z,\varrho)$ meets an island, then this is $I_0$, and $\Phi\le\Phi_0$ on $I_0$ because $\Phi$ increases with $\rr$. This proves (c).
+
+\emph{Case B: $|y'|,|y''|<\frac32$, $y\notin Q_0$, or $y\in Q_0$ and $|y-p_k|\ge\tau$ for all $k$.} Put $\varrho=c_4\tau s_\circ/N$, so that $B_g(z,\varrho)$ lies in $\{x:|y(x)-y|<2c_4\tau\}$. We claim that
+\begin{equation}\label{eq:caseB}
+\tau^2\le A\le\tau^{-1},\qquad\cS_\varphi(y)\ge c\,\tau A,\qquad|D^j\varphi|\le C_jA\tau^{1-j}\ \text{ on }B(y,\tfrac\tau4),\ j\ge1 .
+\end{equation}
+For $y\in Q_0$ this is (P3), since $z$ is a centre and hence $y\in\overline\Omega$. Let $y\notin Q_0$. Then $|y'|\ge\frac18$, because $z\notin\inter I_0$. So $\varphi=|y'|^{1/2}$ at $y$, and $A$ and $\cS_\varphi(y)=\frac14|y'|^{-3/2}$ lie between positive constants. If the ball $B(y,\frac\tau4)$ does not meet $Q_0$, then $\varphi=|y'|^{1/2}$ on it, and \eqref{eq:caseB} is clear. Otherwise the ball is contained in $B(y_1,\frac\tau2)$ for a point $y_1\in\partial Q_0$, and we use (P3) at $y_1$.
+
+By \eqref{eq:gsflat} we have $|\nabla\Phi(z)|=(N/s_\circ)HA(1+O(1/N))$. As $HA\ge H\tau^2\to\infty$, this is much larger than $N$. So $b\to1$ and
+\[
+1-b^2=\Lambda/\sq^2\le C(HA)^{-2},\qquad K=c_4\tau HA\,(1+o(1))\in[cH\tau^3,CH].
+\]
+In normal coordinates of $\gs$, scaled by $c_4\tau$, \eqref{eq:caseB} gives $|\partial^\alpha\psi|\le C(c_4\tau)^{|\alpha|}HA\tau^{1-|\alpha|}/K\le C$. The Hessian of $H\varphi$ with respect to $\gs$ and the unit vectors $\nu,v$ differ from the Euclidean ones by $O(HA/N)$ and $O(1/N)$. So for a suitable $v$ the bracket in \eqref{eq:marginexpr}, in the units of $y$, is at least
+\[
+H\Bigl[\cS_\varphi(y)-(1-b^2)\frac{CA}\tau-\frac{CA}{\tau N}\Bigr]\ge HA\bigl[c\tau-C\tau^{-1}(H^{-2}\tau^{-4}+N^{-1})\bigr]\ge\tfrac12c\,\tau HA ,
+\]
+because $H^2\tau^6\ge cN^{1-6/40}$ and $N\tau^2$ tend to infinity. Hence \eqref{eq:data} holds with the margin $\mu=c(c_4\tau)^2\tau HA/K\ge c\tau^2$. This gives
+\[
+K\mu^3\ge cH\tau^3\cdot\tau^6=cN^{1/2-9/40}\ge N^\kappa .
+\]
+Now let $x\in B_g(z,\varrho)\cap I_i$. Since $z\notin\inter I_i$, the segment from $y$ to $y(x)$ meets $\partial I_i$, so $\dist(y(x),\partial I_i)\le2c_4\tau$. For $2c_4\le c_3$, (c) follows from Lemma~\ref{lem:nearislands}(b).
+
+\emph{Case C: $y\in Q_0$ and $0<d:=|y-p_k|<\tau$ for some $k$.} As $z$ is regular, $d\ge(HA_k)^{-1/2}N^\kappa$. Put $\varrho=c_4ds_\circ/N$. By (P4) all eigenvalues of $D^2\varphi(p_k)$ have absolute value at least $c_0A_k$, and $D^2\varphi$ differs from $D^2\varphi(p_k)$ by at most $\frac18c_0A_k$ on $B(p_k,2\tau)$. Integration along the segment from $p_k$ to $y$ gives
+\[
+\tfrac12c_0A_kd\le A\le2A_kd .
+\]
+The sum of the two smallest eigenvalues of $D^2\varphi(p_k)$ is at least $c_0A_k$. So for every two-dimensional space $\Pi$ we have $\tr_\Pi D^2\varphi\ge c_0A_k-\frac14c_0A_k\ge\frac12c_0A_k$ on $B(p_k,2\tau)$, in particular $\cS_\varphi(y)\ge\frac12c_0A_k$. Finally $|D^j\varphi|\le C_jA_k\tau^{2-j}\le C_jA_kd^{2-j}$ on $B(y,d)$ for $j\ge2$. We have $HA\ge cHA_kd\ge c(HA_k)^{1/2}N^\kappa$, which tends to infinity. As in Case~B, $K$ is comparable to $dHA$ and to $HA_kd^2$, so $K\ge cN^{2\kappa}$; the derivatives of $\psi$ are bounded; the bracket in \eqref{eq:marginexpr} is at least $H[\frac12c_0A_k-C(HA)^{-2}A_k-CA_k/N]\ge\frac14c_0HA_k$; and the margin is at least $c(c_4d)^2HA_k/K\ge c$. This gives (a) and (b). The ball $B_g(z,\varrho)$ lies in $\{y(x)\in B(p_k,2\tau)\}$, which does not meet an island.
+
+In all cases $K\le N^2$, since $HA\le CN^{1/2}/\tau$. In Cases~B and~C $\varrho\ge cN^{-1}\min(\tau,N^{-3/10})\ge N^{-3/2}$ by \eqref{eq:HAk}. In all cases $\varrho\le c_4\rr(z)$, because $\rr(z)\ge s_\circ/(8N)$ and $\tau\le\frac18$. Since $\rr$ is Lipschitz with a constant that depends only on $n$, the ball $B_g(z,\varrho)$ lies in $\{\rr>0\}$ if $c_4$ is small. Finally $\rr(z)\le t_3$ implies $r(z)\le t_3$, because $\rr=r$ on $\{r\ge\frac17\}$ and $t_3>\frac17$. So $B_g(z,\varrho)\subset\{r<t_4\}$ if $c_4$ is small in comparison with $t_4-t_3$.
+\end{proof}
+
+\section{Local waves}\label{s:waves}
+
+\subsection{Waves at regular centres}
+Waves below an envelope that satisfies a strict inequality for second derivatives are constructed in \cite[Section~3]{A1} and, with a dependence on the margin, in \cite[Section~4]{A2}. We give a complete proof.
+
+Let normalized data \eqref{eq:data} be given. Put $\sP=be+iv$ and let $a\cdot a'$ be the bilinear product in $\C^n$. Then $\sP\cdot\sP=b^2-1$. The first lemma finds the quadratic part of the phase.
+
+\begin{lemma}\label{lem:phase}
+Let $\Theta$ be a real symmetric $n\times n$ matrix, let $e,v$ be orthonormal, $\frac14\le b\le1$, and $b^2\Theta(e,e)+\Theta(v,v)\ge\mu>0$. There is a complex symmetric matrix $\cQ$ with $\cQ\,\sP=0$, $\re\cQ\le\Theta-\frac\mu2\Id$ and $|\cQ|\le C(n)|\Theta|$.
+\end{lemma}
+
+\begin{proof}
+Let $\theta=(b^2\Theta(e,e)+\Theta(v,v))/(1+b^2)\ge\frac\mu2$ and $G=\Theta-\theta\Id$, so that $b^2G(e,e)+G(v,v)=0$. For $\cQ=G+iE$ with a real symmetric matrix $E$ the equation $\cQ\sP=0$ means $Ev=bGe$ and $Ee=-b^{-1}Gv$. The two conditions agree on the pair $(e,v)$, because $\langle Ee,v\rangle=-b^{-1}G(v,v)=bG(e,e)=\langle Ev,e\rangle$. So there is such a matrix $E$; let $E(w,w')=0$ for $w,w'\perp e,v$. All entries of $E$ are entries of $G$ times $\pm b$ or $\pm b^{-1}$, and $|\theta|\le|\Theta|$.
+\end{proof}
+
+It is important that $\mu$ does not occur in the bound for $|\cQ|$. Only the gap $\Theta-\re\cQ$ becomes small with $\mu$.
+
+\begin{lemma}\label{lem:inverse}
+Let $\cP_m$ be the space of complex homogeneous polynomials of degree $m$ on $\R^n$. The operator $\sP\cdot\partial:\cP_{m+1}\to\cP_m$ has a right inverse whose norm is bounded by a constant $C(n,m)$.
+\end{lemma}
+
+\begin{proof}
+Let $X_1$ be the coordinate in the direction $v$ and $X_2$ the one in the direction $e$. Then $\sP\cdot\partial=i(\partial_1-ib\,\partial_2)$. Let $\mathsf I$ be the integration $\int_0^{X_1}dX_1$. The operator $\mathsf N=-ib\,\partial_2\mathsf I$ maps $\cP_m$ into itself and lowers the degree in $X_2$. So $\mathsf N^{m+1}=0$ on $\cP_m$, and $(\partial_1-ib\,\partial_2)\,\mathsf I\sum_{j\le m}(-\mathsf N)^j=(1+\mathsf N)\sum_{j\le m}(-\mathsf N)^j=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:regularwaves}
+Let numbers $\bar K_j$, $J,D\in\N$ and $\epsilon\in(0,1)$ be given. There are $R_1\in(0,\frac12]$ and $K_0,C\ge1$ with the following property. Let normalized data with margin $\mu$ be given, let $K\ge K_0$ with $K\mu^3\ge K^\epsilon$, and let $e,v,m_3,\dots,m_n$ be an orthonormal basis. Then there are functions $z_1,\dots,z_n\in C_c^\infty(B(0,R_1\mu);\C)$ with
+\begin{equation}\label{eq:wavebounds}
+\begin{aligned}
+&|\partial^\alpha z_l|\le CK^{|\alpha|}e^{K\psi}&&(|\alpha|\le J+2),\\
+&\bigl|\partial^\alpha\bigl(\Delta_h+K^2(1-b^2)\bigr)z_l\bigr|\le CK^{-D}e^{K\psi}&&(|\alpha|\le J),
+\end{aligned}
+\end{equation}
+and, with errors that are bounded by $C$ and $C/K$,
+\begin{equation}\label{eq:wavejets}
+\begin{gathered}
+z_1(0)=1,\qquad\nabla z_1(0)=K\sP+O(1);\qquad z_l(0)=0\quad(2\le l\le n),\\
+\nabla z_2(0)=e+ibv+O(K^{-1}),\qquad\nabla z_l(0)=m_l+O(K^{-1})\quad(3\le l\le n).
+\end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Constants depend on $\bar K_j$, $J$, $D$, $\epsilon$, but not on the data, on $\mu$ and on $K$. Note that $K\mu\ge K\mu^3\ge K^\epsilon$. Let $L$ and $J_1$ be large integers. We look for functions $e^{KS}a$ with polynomials $S$ and $a$.
+
+\emph{Phase.} Let $\cQ$ be the matrix of Lemma~\ref{lem:phase} for $D^2\psi(0)$. We claim that there is a polynomial $S=\sP\cdot X+\frac12\cQ(X,X)+S_3+\dots+S_L$, $S_j\in\cP_j$, with bounded coefficients such that all Taylor coefficients of
+\[
+\cK=h^{ij}\partial_iS\,\partial_jS+1-b^2
+\]
+at $0$ of degree less than $L$ vanish. In degree $0$ this is $\sP\cdot\sP+1-b^2=0$. In degree $1$ it is $2\cQ\sP=0$, since $\partial h_{ij}(0)=0$. In degree $m$, $2\le m\le L-1$, the polynomial $S_{m+1}$ enters only through $2\sP\cdot\partial S_{m+1}$, and the other terms are determined by $S_1,\dots,S_m$. So Lemma~\ref{lem:inverse} gives the $S_{m+1}$ one after the other.
+
+\emph{Amplitudes.} For a smooth function $a$ we have
+\[
+e^{-KS}\bigl(\Delta_h+K^2(1-b^2)\bigr)(e^{KS}a)=K^2\cK a+K\cT a+\Delta_ha,\qquad\cT a=2h^{ij}\partial_iS\,\partial_ja+(\Delta_hS)a .
+\]
+The part of $\cT a$ of degree $m$ is $2\sP\cdot\partial a_{[m+1]}$ plus terms that are determined by $a_{[0]},\dots,a_{[m]}$, where $a_{[j]}$ is the homogeneous part of $a$ of degree $j$. In degree $0$ it is $2\sP\cdot\nabla a(0)+(\Delta_hS)(0)a(0)$. So there are polynomials $a_0,\dots,a_{J_1}$ of degree at most $L$ with bounded coefficients such that $\cT a_i+\Delta_ha_{i-1}$ vanishes to order $L$ at $0$ for $0\le i\le J_1$ $(a_{-1}=0)$, with $a_i(0)=0$ for $i\ge1$, and with prescribed $a_0(0)$; if $a_0(0)=0$, then also $\nabla a_0(0)=w$ can be prescribed, as long as $\sP\cdot w=0$. For $z_1$ we take $a_0(0)=1$. For $z_2$ we take $a_0(0)=0$ and $w=e+ibv$; indeed $\sP\cdot(e+ibv)=b+i\cdot ib=0$. For $z_l$, $l\ge3$, we take $a_0(0)=0$ and $w=m_l$. Let $a=\sum_{i=0}^{J_1}K^{-i}a_i$. Then
+\begin{equation}\label{eq:residual}
+e^{-KS}\bigl(\Delta_h+K^2(1-b^2)\bigr)(e^{KS}a)=K^2\cK a+\sum_{i=0}^{J_1}K^{1-i}\bigl(\cT a_i+\Delta_ha_{i-1}\bigr)+K^{-J_1}\Delta_ha_{J_1}.
+\end{equation}
+
+\emph{Localization.} The function $\re S-\psi$ has no linear part at $0$, its quadratic part is at most $-\frac\mu4|X|^2$ by Lemma~\ref{lem:phase}, and the remainder is at most $C|X|^3$. So for $|X|\le R_1\mu$ with a small $R_1$
+\begin{equation}\label{eq:gauss}
+|e^{KS}|\le e^{K\psi-K\mu|X|^2/8}.
+\end{equation}
+Let $\omega_1$ be a fixed cut-off function, $\omega_1=1$ on $B(0,\frac12)$ and $\supp\omega_1\subset B(0,1)$, and let $z(X)=\omega_1(X/(R_1\mu))e^{KS}a$ with the $a$ chosen above. A derivative costs at most a factor $CK$; for the cut-off it is $C/\mu\le CK$. This gives the first line of \eqref{eq:wavebounds}. Where $\omega_1=1$, a derivative of order at most $J$ of the first two terms in \eqref{eq:residual}, multiplied by $e^{KS}$, is at most $CK^{2+J}|X|^{L-J}|e^{KS}|$. By \eqref{eq:gauss} and $\sup_X|X|^me^{-K\mu|X|^2/8}\le C_m(K\mu)^{-m/2}$ the whole expression is at most
+\[
+C\bigl(K^{2+J-\epsilon(L-J)/2}+K^{J-J_1}\bigr)e^{K\psi}.
+\]
+We take $J_1=J+D$ and $L\ge J+2(J+D+2)/\epsilon$. Where $\omega_1$ is not constant, $|X|\ge\frac12R_1\mu$ and $|e^{KS}|\le e^{K\psi-cK\mu^3}\le e^{K\psi-cK^\epsilon}$, which is smaller than all powers of $K$ times $e^{K\psi}$. This proves the second line.
+
+\emph{Values at $0$.} We have $a(0)=a_0(0)$, $\nabla a(0)=\nabla a_0(0)+O(1/K)$ and $\nabla(e^{KS}a)(0)=K\sP a(0)+\nabla a(0)$. This is \eqref{eq:wavejets}.
+\end{proof}
+
+\subsection{Waves at saddles}
+At a saddle point of $\varphi$ the gradient of the envelope vanishes, and the construction of the last subsection does not work. We replace the waves by the harmonic functions $e^{\beta Z-\varsigma Z^2/2}$ of a complex variable $Z$ and correct them.
+
+\begin{lemma}\label{lem:saddlewaves}
+Let $J,D\in\N$ and $C_5\ge1$. There is $\kappa_0\in(0,\frac1{100}]$ such that for $0<\kappa\le\kappa_0$ and large $N$ the following holds. Let $N^{2/5}\le\mathsf H\le N^{3/5}$, let $y_c\in\R^n$ with $|y_c|\le2$, let $e,e',m_3,\dots,m_n$ be an orthonormal basis, and
+\[
+X=\mathsf H^{1/2}(y-y_c),\qquad Z=\langle e,X\rangle+i\langle e',X\rangle,\qquad f=\beta Z-\tfrac12\varsigma Z^2\quad\text{with }|\beta|\le C_5N^\kappa,\ \varsigma\in[0,1].
+\]
+Put $a_1^0=1$, $a_2^0=Z$ and $a_l^0=\langle m_l,X\rangle$ for $3\le l\le n$. There are polynomials $a_1,\dots,a_n$ in $X$ such that for $|X|\le2N^\kappa$
+\begin{equation}\label{eq:saddlewaves}
+|\partial_X^\alpha(a_l-a_l^0)|\le N^{-1/10}\ \ (|\alpha|\le J+2),\qquad\bigl|\partial_X^\alpha\bigl[(\Delta_{\gs}+\lambda_\circ)(e^fa_l)\bigr]\bigr|\le N^{-D}|e^f|\ \ (|\alpha|\le J).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $X_1,X_2,X_3,\dots$ be the coordinates of $X$ in the basis $e,e',m_3,\dots$, so $Z=X_1+iX_2$. For the Euclidean Laplacian $\Delta$ in $X$ we have $\Delta f=0$ and $\nabla f\cdot\nabla f=0$, hence
+\[
+e^{-f}\Delta(e^fa)=\sL_0a:=\Delta a+2(\beta-\varsigma Z)(\partial_1+i\partial_2)a,\qquad\sL_0a_l^0=0\quad(1\le l\le n).
+\]
+
+\emph{A right inverse of $\sL_0$ on polynomials.} Here we use a third variable. Let $\mathsf I=\int_0^{X_3}dX_3$ and $\mathsf N=\sL_0-\partial_3^2$. Since $\partial_1+i\partial_2=2\partial_{\bar Z}$ and $\partial_1^2+\partial_2^2=4\partial_Z\partial_{\bar Z}$, each term of $\mathsf N$ lowers the degree in the variables $\bar Z,X_4,\dots,X_n$, and $\mathsf N$ does not raise the total degree. So $\mathsf N^{h}a=0$ if $h$ is larger than the degree of $a$. The operator $\mathsf N$ commutes with $\mathsf I$ and $\partial_3$. Therefore the finite sum
+\[
+\mathsf R_0a=\sum_{h\ge0}(-1)^h\mathsf N^h\mathsf I^{2h+2}a\qquad\text{satisfies}\qquad\sL_0\mathsf R_0a=\sum_{h\ge0}(-1)^h\bigl(\mathsf N^h\mathsf I^{2h}a+\mathsf N^{h+1}\mathsf I^{2h+2}a\bigr)=a .
+\]
+If $a$ has degree at most $d$, then $\mathsf R_0a$ has degree at most $3d+2$, and $\|\mathsf R_0a\|\le C_dN^{d\kappa}\|a\|$, where $\|\cdot\|$ is the maximum of the moduli of the coefficients.
+
+\emph{The perturbation.} By \eqref{eq:gsflat}, $\mathsf H^{-1}(\Delta_{\gs}+\lambda_\circ)=\Delta+\sum_{1\le|\alpha|\le2}\epsilon_\alpha(X)\partial^\alpha+\lambda_\circ\mathsf H^{-1}$, where the derivatives of $\epsilon_\alpha$ of order $j$ are at most $C_jN^{-1}\mathsf H^{-j/2}$ for $|X|\le\mathsf H^{1/2}$. Let $\bar\epsilon_\alpha$ be the Taylor polynomial of $\epsilon_\alpha$ at $0$ of degree $J_2\ge J$. As $\mathsf H^{-1/2}\le N^{-1/5}$, we have for $|X|\le2N^\kappa$ and $|\alpha'|\le J$
+\[
+|\partial^{\alpha'}(\epsilon_\alpha-\bar\epsilon_\alpha)|\le C\mathsf H^{-(J_2+1)/2}(2N^\kappa)^{J_2+1}\le CN^{-(J_2+1)/10}.
+\]
+Let $\mathsf Ea=e^{-f}\sum_\alpha\bar\epsilon_\alpha\partial^\alpha(e^fa)+\lambda_\circ\mathsf H^{-1}a$. For polynomials $a$ of degree at most $d$, $\mathsf Ea$ is a polynomial of degree at most $d+J_2+2$, and $\|\mathsf Ea\|\le C_dN^{2\kappa-2/5}\|a\|$.
+
+\emph{The correction.} Let
+\[
+a_l=\sum_{h=0}^{J_3}(-\mathsf R_0\mathsf E)^ha_l^0,\qquad\text{so that}\qquad(\sL_0+\mathsf E)a_l=\mathsf E(-\mathsf R_0\mathsf E)^{J_3}a_l^0 ,
+\]
+because $\sL_0a_l^0=0$ and $\sL_0\mathsf R_0=1$. All polynomials that occur have degree at most $d_*=d_*(J_2,J_3)$, and $\|(\mathsf R_0\mathsf E)^ha_l^0\|\le(CN^{q_*\kappa-2/5})^h$ with $q_*=q_*(J_2,J_3)$. We choose $J_2$ and $J_3$ with $(J_2+1)/10\ge D+5$ and $J_3/5\ge D+5$, and after that $\kappa_0$ with $(q_*+d_*+J+5)\kappa_0\le\frac1{10}$. For $|X|\le2N^\kappa$ the derivatives of $a_l-a_l^0$ are at most $CN^{q_*\kappa-2/5+d_*\kappa}\le N^{-1/10}$, and those of $(\sL_0+\mathsf E)a_l$ are at most $CN^{-J_3/5}$. Finally
+\[
+(\Delta_{\gs}+\lambda_\circ)(e^fa_l)=\mathsf H\,e^f(\sL_0+\mathsf E)a_l+\mathsf H\sum_\alpha(\epsilon_\alpha-\bar\epsilon_\alpha)\partial^\alpha(e^fa_l).
+\]
+A derivative of $e^f$ costs at most a factor $CN^\kappa$, and $\mathsf H\le N^{3/5}$. So all factors other than the small ones are together at most $N^2$, and the second part of \eqref{eq:saddlewaves} follows.
+\end{proof}
+
+For the use of the lemma we need a function $f$ with $\re f$ below the envelope.
+
+\begin{lemma}\label{lem:critical}
+There is a constant $C_5$ such that for $0<\kappa\le\frac1{100}$, large $N$ and every critical centre $z$ the following holds. Let $k$ be the index in the definition, $\mathsf H=HA_k$, $y_c=y(z)$ and $X=\mathsf H^{1/2}(y-y_c)$. There are $e,e',m_3,\dots,m_n$, $\beta$ and $\varsigma$ as in Lemma~\textup{\ref{lem:saddlewaves}} with
+\begin{equation}\label{eq:criticalgap}
+\re f\le\Phi-\Phi(z)-\tfrac18c_0|X|^2\qquad\text{for }|X|\le2N^\kappa .
+\end{equation}
+The set $\{|X|\le2N^\kappa\}$ is contained in $B(p_k,2\tau)$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:HAk}, $|y_c-p_k|\le N^\kappa\mathsf H^{-1/2}\le\frac1{10}\tau$, and the last assertion follows. Let $\Psi(X)=\Phi-\Phi(z)=H\bigl(\varphi(y_c+\mathsf H^{-1/2}X)-\varphi(y_c)\bigr)$. We use Taylor's formula at $y_c$. By (P4), $|D^3\varphi|\le C_3A_k\tau^{-1}$ on $B(p_k,2\tau)$. So with $\mathsf D=A_k^{-1}D^2\varphi(p_k)$ and the vector $\mathsf g=H\mathsf H^{-1/2}\nabla\varphi(y_c)$
+\[
+\Psi(X)=\langle\mathsf g,X\rangle+\tfrac12\mathsf D(X,X)+\mathcal R,\qquad|\mathcal R|\le C\tau^{-1}\mathsf H^{-1/2}N^\kappa|X|^2 .
+\]
+The factor of $|X|^2$ in $\mathcal R$ tends to $0$, because $\mathsf H^{-1/2}\le N^{-1/5}$ and $\tau^{-1}=N^{1/40}$. By (P4), $\mathsf D$ has an eigenvalue $-\alpha$ with $\alpha=a_k/A_k$ and a unit eigenvector $e$, and $\mathsf D\ge(\alpha+c_0)\Id$ on $e^\perp$, with $\alpha+c_0\le1$. We have $|\mathsf g|\le2HA_k\mathsf H^{-1/2}|y_c-p_k|\le2N^\kappa$. Write $\mathsf g=g_1e+g_2e'$ with $g_2\ge0$ and a unit vector $e'\perp e$, and put
+\[
+\beta=g_1-ig_2,\qquad\varsigma=\alpha+\tfrac12c_0 .
+\]
+With $X_1=\langle e,X\rangle$ and $X_2=\langle e',X\rangle$ we get $\re(\beta Z)=g_1X_1+g_2X_2=\langle\mathsf g,X\rangle$ and $\re(-\frac12\varsigma Z^2)=-\frac12\varsigma(X_1^2-X_2^2)$. Let $X_\perp=X-X_1e$. Since $X_2^2\le|X_\perp|^2$,
+\[
+\Psi-\re f\ge\tfrac12\bigl[-\alpha X_1^2+(\alpha+c_0)|X_\perp|^2+\varsigma X_1^2-\varsigma X_2^2\bigr]-|\mathcal R|\ge\tfrac14c_0|X|^2-|\mathcal R|\ge\tfrac18c_0|X|^2 .\qedhere
+\]
+\end{proof}
+
+\subsection{The family of waves}
+\begin{proposition}\label{prop:waves}
+For all $J,D\in\N$ there is $\kappa\in(0,\frac1{100}]$ such that for large $N$ every centre $z\in\cE$ has $n+1$ real functions $w_{z,0},\dots,w_{z,n}\in C_c^\infty(\Sn^n)$ with the following properties.
+\begin{enumerate}
+\item[(W1)] $\supp w_{z,l}\subset\{\rr>0\}\cap\{r<t_4\}$ and $|\nabla^jw_{z,l}|\le N^{4j+1}e^\Phi$ for $0\le j\le J+2$.
+\item[(W2)] $|\nabla^j(\Delta_g+\Lambda)w_{z,l}|\le N^{-D}e^\Phi$ for $0\le j\le J$.
+\item[(W3)] The determinant of the $n+1$ vectors $\bigl(w_{z,l}(z),\nabla w_{z,l}(z)\bigr)\in\R\times T_z\Sn^n\cong\R^{n+1}$ has absolute value at least $\frac12e^{(n+1)\Phi(z)}$.
+\item[(W4)] If $x\in I_i\cap\supp w_{z,l}$ for some $i\ge0$, then $\Phi(x)\le\Phi_i$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\kappa=\kappa_0$ be the number of Lemma~\ref{lem:saddlewaves} for $J$, $D+3J+10$ in place of $D$, and the constant $C_5$ of Lemma~\ref{lem:critical}.
+
+\emph{Regular centres.} Take $\varrho$, $\mu$, $K$, $b$, $\psi$ from Lemma~\ref{lem:regular}. Since $K\le N^2$, we have $K\ge K\mu^3\ge N^\kappa\ge K^{\kappa/2}$. In particular $K$ is larger than the number $K_0$ of Lemma~\ref{lem:regularwaves}, if $N$ is large. Apply Lemma~\ref{lem:regularwaves} with $\epsilon=\kappa/2$ and with $D_0\ge(D+3J+10)/\kappa$ in place of $D$. In the coordinates $x=\exp_z(\varrho X)$ let
+\[
+w_{z,0}=e^{\Phi(z)}\re z_1,\quad w_{z,1}=e^{\Phi(z)}\im z_1,\quad w_{z,l}=e^{\Phi(z)}\re z_l\quad(2\le l\le n).
+\]
+Note that $e^{\Phi(z)+K\psi}=e^\Phi$. A derivative with respect to $x$ costs a factor $C\varrho^{-1}\le CN^{3/2}$ in comparison with one with respect to $X$, and $K\ge K\mu^3\ge N^\kappa$ implies $K^{-D_0}\le N^{-(D+3J+10)}$. So \eqref{eq:wavebounds} and \eqref{eq:scaled} give (W1) and (W2). By \eqref{eq:wavejets} the values and the gradients with respect to $X$ at $X=0$, divided by $e^{\Phi(z)}$, are
+\[
+(1,Kbe+O(1)),\quad(0,Kv+O(1)),\quad(0,e+O(K^{-1})),\quad(0,m_l+O(K^{-1}))\ \ (3\le l\le n).
+\]
+The determinant of these vectors has absolute value at least $\frac12K$. The gradient with respect to $x$ is $\varrho^{-1}$ times the gradient with respect to $X$, and $\varrho\le1$. This proves (W3). (W4) and the statement on the supports are Lemma~\ref{lem:regular}(c).
+
+\emph{Critical centres.} Take $\mathsf H$, $X$, $f$ from Lemma~\ref{lem:critical} and the polynomials $a_l$ of Lemma~\ref{lem:saddlewaves}. Let $\omega_2$ be a fixed cut-off function on $[0,\infty)$ with $\omega_2=1$ on $[0,1]$ and $\omega_2=0$ on $[2,\infty)$, and $z_l=\omega_2(|X|/N^\kappa)e^fa_l$. Let
+\[
+w_{z,0}=e^{\Phi(z)}\re z_1,\quad w_{z,1}=e^{\Phi(z)}\re z_2,\quad w_{z,2}=e^{\Phi(z)}\im z_2,\quad w_{z,l}=e^{\Phi(z)}\re z_l\quad(3\le l\le n).
+\]
+By \eqref{eq:criticalgap}, $e^{\Phi(z)}|e^f|\le e^{\Phi-c_0|X|^2/8}$ for $|X|\le2N^\kappa$. The derivatives of $f$ and $a_l$ are at most $CN^\kappa$, and a derivative with respect to $x$ costs a factor of at most $CN\mathsf H^{1/2}\le CN^{13/10}$ in comparison with one with respect to $X$. This gives (W1). Where $\omega_2=1$, (W2) follows from \eqref{eq:saddlewaves} and $\Delta_g+\Lambda=(N/s_\circ)^2(\Delta_{\gs}+\lambda_\circ)$. Where $\omega_2$ is not constant, we have $|X|\ge N^\kappa$, and the additional factor $e^{-c_0N^{2\kappa}/8}$ is smaller than all powers of $N$. At $X=0$ we have $|a_l-a_l^0|,|\nabla(a_l-a_l^0)|\le N^{-1/10}$ and $|\nabla f|\le CN^\kappa$. So the values and the gradients with respect to $X$, divided by $e^{\Phi(z)}$, are
+\[
+(1,g_1e+g_2e'),\quad(0,e),\quad(0,e'),\quad(0,m_l)\ \ (3\le l\le n)
+\]
+up to errors $O(N^{\kappa-1/10})$. Since $|g_1|,|g_2|\le CN^\kappa$, the determinant is $\pm1+O(N^{2\kappa-1/10})$. As above, (W3) follows, because the factor between the gradients is at least $1$. The support lies in $\{y(x)\in B(p_k,2\tau)\}$. So it does not meet an island, and (W4) is empty.
+\end{proof}
+
+\section{The approximate eigenfunction}\label{s:approx}
+
+\subsection{A positive solution near \texorpdfstring{$\Sigma$}{Sigma}}
+\begin{lemma}\label{lem:positive}
+Let $\eta_0=\eta_0(n)$ be small, $g\in\cD(\eta_0)$ and $N$ large. In the tube $\cT_N=\{x\in\Sn^n:r<4s_\circ/N\}$ there is a smooth function $v_0$ with $(\Delta_g+\Lambda)v_0=0$ and $1\le v_0\le\frac98$, and $|\nabla^jv_0|\le C_jN^j$ on $\{r\le3s_\circ/N\}$.
+\end{lemma}
+
+\begin{proof}
+On $\cT_N$ we have $\Delta_{g_*}r^2=4-2(n+1)r^2\ge\frac72$, and so $\Delta_gr^2\ge3$ for $g\in\cD(\eta_0)$. Let $\mathsf B=1+2(16s_\circ^2-N^2r^2)$. On $\overline{\cT_N}$ we have $1\le\mathsf B\le1+32s_\circ^2=\frac98$ and
+\[
+(-\Delta_g-\Lambda)\mathsf B\ge6N^2-2N^2\cdot\tfrac98>0 .
+\]
+Let $\mu_1$ and $e_1>0$ be the first Dirichlet eigenvalue and eigenfunction of $-\Delta_g-\Lambda$ on $\cT_N$. By Green's formula, with the outer normal derivative $\partial_\nu e_1\le0$,
+\[
+0<\int_{\cT_N}e_1(-\Delta_g-\Lambda)\mathsf B=\mu_1\int_{\cT_N}e_1\mathsf B+\int_{\partial\cT_N}\mathsf B\,\partial_\nu e_1\le\mu_1\int_{\cT_N}e_1\mathsf B ,
+\]
+so $\mu_1>0$. Hence the Dirichlet problem for $-\Delta_g-\Lambda$ on $\cT_N$ is uniquely solvable, and if $(-\Delta_g-\Lambda)u\ge0$ in $\cT_N$ and $u\ge0$ on $\partial\cT_N$, then $u\ge0$ (test with the negative part of $u$). Let $v_0$ be the solution with $v_0=1$ on $\partial\cT_N$. We apply this to $v_0-1$, for which $(-\Delta_g-\Lambda)(v_0-1)=\Lambda$, and to $\mathsf B-v_0$, and get $1\le v_0\le\mathsf B$. Since $|\nabla r|\le1+C(n)\eta_0$, the distance from $\{r\le3s_\circ/N\}$ to $\partial\cT_N$ is larger than $\frac12s_\circ/N$ if $\eta_0$ is small. So the derivatives are bounded by interior elliptic estimates on balls of radius $\frac12s_\circ/N$, after scaling to the unit ball.
+\end{proof}
+
+All islands $I_i$, $i\ge0$, and their neighbourhoods that are used below lie in $\{r\le2s_\circ/N\}$.
+
+\subsection{The function \texorpdfstring{$U$}{U} and the weight \texorpdfstring{$W$}{W}}\label{ss:U}
+Let $J,D\in\N$; they are chosen in Section~\ref{s:sign}. Take $\kappa$ and the waves from Proposition~\ref{prop:waves}. Put
+\begin{equation}\label{eq:Gamma}
+\Gamma=5n^2+10n+8,\qquad M=N^\Gamma,\qquad d_N=\frac{(\log N)^2}{H\tau^2}.
+\end{equation}
+By \eqref{eq:tauN}, $d_N\le CN^{-9/20}(\log N)^2$, which is much smaller than $\tau$. For $i\ge1$ let $I_i^+$ be the set of all $x$ in the chart with $\dist(y(x),I_i)\le2d_N$, and let $I_0^+=\{N\rr/s_\circ\le\frac18+2d_N\}$. By Lemma~\ref{lem:nearislands} the sets $I_i^+$, $i\ge0$, are pairwise disjoint, and
+\begin{equation}\label{eq:collar}
+\Phi\ge\Phi_i\ \text{ on }I_i^+\setminus I_i,\qquad\Phi\ge\Phi_i+\tfrac12(\log N)^2\ \text{ at the points of }I_i^+\text{ with distance at least }d_N\text{ from }I_i .
+\end{equation}
+Let $\chi_i\in C^\infty(\Sn^n;[0,1])$ be cut-off functions, equal to $1$ where the distance from $I_i$ is at most $d_N$ and equal to $0$ outside $I_i^+$, with $|\nabla^j\chi_i|\le C_j(N/d_N)^j\le N^{2j}$ for $1\le j\le J+2$. Let $\chi_w$ be a smooth function of $r$ with $\chi_w=0$ for $r\le t_1$ and $\chi_w=1$ for $r\ge t_2$.
+
+Let $\cC$ be a maximal subset of $\cE$ such that the mutual distances of its points are at least $N^{-(5n+10)}$. It has at most $CN^{n(5n+10)}$ points. For real numbers $\theta_{z,l}\in[-1,1]$ put
+\begin{equation}\label{eq:U}
+U=\chi_ww_N-M\sum_{i\ge0}e^{\Phi_i}\chi_iv_0+U_\theta,\qquad U_\theta=\sum_{z\in\cC}\sum_{l=0}^n\theta_{z,l}w_{z,l}.
+\end{equation}
+
+We compare $U$ with the following positive function $W$. Let $\Phi^\sharp=\Phi_i$ on $I_i$, $i\ge0$, and $\Phi^\sharp=\Phi$ on the rest of $\{\rr<2t\}$. This function is continuous. Let
+\begin{equation}\label{eq:W}
+W=\one_{\{r\ge t_1\}}\,r^N+\one_{\{r\le t_4\}}\,e^{\Phi^\sharp}+M\sum_{i\ge0}e^{\Phi_i}\one_{I_i^+}.
+\end{equation}
+
+\begin{lemma}\label{lem:upper}
+For large $N$ and all $\theta_{z,l}\in[-1,1]$ the following holds.
+\begin{enumerate}
+\item[(a)] $|\nabla^jU_\theta|\le N^{\Gamma-6+4j}e^{\Phi^\sharp}$ for $0\le j\le J+2$, and $U_\theta=0$ on $\{r\ge t_4\}$.
+\item[(b)] $|\nabla^jU|\le N^{\Gamma+4j}W$ for $0\le j\le J+2$, $|\nabla^j(\Delta_g+\Lambda)U|\le N^{\Gamma-D}W$ for $0\le j\le J$, and $U=w_N$ on $\{r\ge t_4\}$.
+\item[(c)] $U\le-\frac12Me^{\Phi_i}<0$ on $I_i$ for all $i\ge0$.
+\item[(d)] $W(x)\le8W(x')$ if $d_g(x,x')\le N^{-4}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By (W4), $e^\Phi\le e^{\Phi^\sharp}$ on the support of each $w_{z,l}$. So (W1) and the number of points of $\cC$ give the bound $CN^{n(5n+10)}N^{4j+1}e^{\Phi^\sharp}$, and $n(5n+10)+2=\Gamma-6$.
+
+(c) On $I_i$ we have $\chi_w=0$, $\chi_i=1$, the other $\chi_l$ vanish, $v_0\ge1$, and $|U_\theta|\le N^{-6}Me^{\Phi_i}$.
+
+(b) $|\nabla^jw_N|\le C_jN^jr^N$ for $r\ge t_1$, and $|\nabla^j(\chi_iv_0)|\le CN^{2j}$. With (a) this gives the first bound. For the second one note that $g=g_*$ for $r\ge t_1$. So $(\Delta_g+\Lambda)(\chi_ww_N)=2\langle\nabla\chi_w,\nabla w_N\rangle+w_N\Delta_g\chi_w$ vanishes outside $\{t_1\le r\le t_2\}$, and there $r^N\le e^{-cN}e^\Phi$ by \eqref{eq:cross}. Next, $(\Delta_g+\Lambda)(\chi_iv_0)=2\langle\nabla\chi_i,\nabla v_0\rangle+v_0\Delta_g\chi_i$ vanishes unless the distance from $I_i$ is between $d_N$ and $2d_N$, and there $Me^{\Phi_i}\le N^\Gamma e^{-(\log N)^2/2}e^\Phi$ by \eqref{eq:collar}. Both factors, $e^{-cN}$ and $e^{-(\log N)^2/2}$, are smaller than every power of $1/N$. By (W2) the waves contribute at most $CN^{n(5n+10)}N^{-D}e^{\Phi^\sharp}$. For $r\ge t_4$ only the first term of \eqref{eq:U} is different from $0$.
+
+(d) On $\{r\ge\frac12t_1\}$ the function $N\log r$ has Lipschitz constant at most $CN$. The function $\Phi^\sharp$ has Lipschitz constant at most $CN^2$ in a neighbourhood of $\{r\le t_4\}$. Indeed, it is constant on the islands. Outside the islands we have $|\nabla\Phi|\le2NF_t'(\rr)\le CN^{3/2}$ where $y\notin Q_0$, by Lemma~\ref{lem:tube} and $\rr\ge s_\circ/(8N)$, and $|\nabla\Phi|\le CNH|\nabla\varphi|\le CNH\tau^{-1}\le CN^2$ where $y\in Q_0$, by (P3) and (P4). So $r^N$ and $e^{\Phi^\sharp}$ change at most by a factor $2$ between $x$ and $x'$. We compare the three parts of $W(x)$ in \eqref{eq:W} with $W(x')$. If the corresponding indicator function is $1$ also at $x'$, then the part at $x$ is at most twice the part at $x'$. Otherwise there are three cases. If $r(x')<t_1\le r(x)$, then $r(x)^N\le2r(x')^N\le2e^{\Phi(x')}$, and if $r(x)\le t_4<r(x')$, then $e^{\Phi^\sharp(x)}\le2e^{\Phi(x')}\le2r(x')^N$, both by \eqref{eq:cross}. If $x\in I_i^+$ and $x'\notin I_i^+$, then the distance from $x'$ to $I_i$ is between $d_N$ and $3d_N$. By Lemma~\ref{lem:nearislands}(a) the point $x'$ lies in no island, and $Me^{\Phi_i}\le N^\Gamma e^{-(\log N)^2/2}e^{\Phi(x')}\le e^{\Phi^\sharp(x')}$. In all cases each of the three parts of $W(x)$ is at most $2W(x')$, and (d) follows.
+\end{proof}
+
+\subsection{The value and the gradient have no common zero}
+Such a statement, with an exponent that does not depend on the order of approximation, is proved for the envelopes of \cite{A1,A2} in \cite[Lemma~3.4]{A1} and \cite[Lemma~5.1]{A2}.
+
+\begin{proposition}\label{prop:lower}
+There is a number $B$ that depends only on $n$ such that for all $J,D$ and all large $N$ the coefficients $\theta_{z,l}\in[-1,1]$ can be chosen with
+\begin{equation}\label{eq:lower}
+|U|+|\nabla U|\ge N^{-B}W\qquad\text{everywhere on }\Sn^n .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $B'=n(\Gamma+9)+(n+1)(\Gamma+1)+1$ and $B=B'+1$. Let $\cE_1$ be the set of all $x\in\cE$ with $W(x)\le N^{\Gamma+1}e^{\Phi(x)}$. We first show that \eqref{eq:lower} is true outside $\cE_1$ for every choice of the coefficients, and then we choose them.
+
+\emph{Outside $\cE_1$.} On an island $I_i$ we have $W=(1+M)e^{\Phi_i}$ and $|U|\ge\frac12Me^{\Phi_i}\ge\frac14W$ by Lemma~\ref{lem:upper}(c). Let $x$ be a point outside all islands with $x\notin\cE_1$. Then either $x\in\cE$ and $W(x)>N^{\Gamma+1}e^{\Phi(x)}$, or $\rr(x)>t_3$. In the first case $x$ is in no set $I_i^+$, because in $I_i^+\setminus I_i$ we have $W=e^\Phi+Me^{\Phi_i}\le(1+M)e^\Phi$. So $W(x)=\one_{\{r\ge t_1\}}r^N+e^{\Phi(x)}$, which implies $r\ge t_1$ and $r^N\ge\frac12N^{\Gamma+1}e^{\Phi(x)}$. In the second case the same inequality holds, if $r\le t_4$, by \eqref{eq:cross}. In both cases it follows that $r>t$, because $r^N\le e^\Phi$ for $t_1\le r\le t$ by \eqref{eq:cross}. So $U=w_N+U_\theta$ near $x$, and $W\le2r^N$. By \eqref{eq:wN}
+\[
+|w_N|+|\nabla w_N|\ge\bigl(w_N^2+N^{-2}|\nabla w_N|^2\bigr)^{1/2}=r^{N-1}\ge r^N,
+\]
+while by Lemma~\ref{lem:upper}(a) $|U_\theta|+|\nabla U_\theta|\le2N^{\Gamma-2}e^{\Phi^\sharp}\le4N^{-3}r^N$, or $U_\theta=0$ near $x$. Hence $|U|+|\nabla U|\ge\frac12r^N\ge\frac14W$.
+
+\emph{One point of $\cE_1$.} Let the $\theta_{z,l}$ be independent random variables that are uniformly distributed in $[-1,1]$. Let $x\in\cE$. By the maximality of $\cC$ there is $z\in\cC$ with $d_g(x,z)\le N^{-(5n+10)}$. We compare the vectors $(w_{z,l}(x),\nabla w_{z,l}(x))$, $0\le l\le n$, with those at $z$ (in frames that are parallel along the shortest geodesic). By \textup{(W1)} they are at most $CN^5e^{\Phi(z)}$, and they change by at most $CN^9e^{\Phi(z)}N^{-(5n+10)}$; here we use that $\Phi$ changes by $o(1)$ only. So their determinant changes by at most $CN^{5n+9-5n-10}e^{(n+1)\Phi(z)}$, and by (W3) it is at least $\frac14e^{(n+1)\Phi(z)}\ge\frac18e^{(n+1)\Phi(x)}$ in absolute value. Now fix all coefficients except $\theta_{z,0},\dots,\theta_{z,n}$. Then $(U(x),\nabla U(x))$ is a fixed vector plus the image of $(\theta_{z,0},\dots,\theta_{z,n})\in[-1,1]^{n+1}$ under a linear map whose determinant is at least $\frac18e^{(n+1)\Phi(x)}$. Therefore, whatever the other coefficients are,
+\begin{equation}\label{eq:onepoint}
+\mathbb P\bigl(|U(x)|+|\nabla U(x)|\le\epsilon\bigr)\le C\epsilon^{n+1}e^{-(n+1)\Phi(x)}\qquad(\epsilon>0).
+\end{equation}
+
+\emph{All points of $\cE_1$.} Let $\cC_1$ be a maximal subset of $\cE_1$ whose points have mutual distances at least $N^{-m}$, $m=B'+\Gamma+9$. It has at most $CN^{nm}$ points. By \eqref{eq:onepoint} with $\epsilon=2N^{-B'}W(x)\le2N^{\Gamma+1-B'}e^{\Phi(x)}$, the probability that $|U|+|\nabla U|\le2N^{-B'}W$ at some point of $\cC_1$ is at most
+\[
+CN^{nm}N^{(n+1)(\Gamma+1-B')}=CN^{-B'+n(\Gamma+9)+(n+1)(\Gamma+1)}=CN^{-1}.
+\]
+So for large $N$ we can fix coefficients for which this does not happen. Let $x\in\cE_1$, and let $x'\in\cC_1$ with $d_g(x,x')\le N^{-m}$. By Lemma~\ref{lem:upper}(b), (d), $|U|+|\nabla U|$ changes between $x'$ and $x$ by at most $CN^{\Gamma+8}W(x')N^{-m}\le N^{-B'}W(x')$. Hence $|U(x)|+|\nabla U(x)|\ge N^{-B'}W(x')\ge\frac18N^{-B'}W(x)$.
+\end{proof}
+
+The proof shows why $B$ does not depend on $D$: the vector $(U,\nabla U)$ has $n+1$ components, the sphere has dimension $n$, and the bounds that enter are the exponents in (W1), (W3) and the number of centres. The numbers $J$, $D$ and $\kappa$ influence only the threshold for $N$.
+
+\section{The exact correction}\label{s:exact}
+
+The scheme of this section is the one of \cite[Section~4]{A1}, where the case $n=3$ is treated in detail. Put
+\[
+p=\frac{n+2}{n-2},\qquad q=\frac n{n-2},\qquad\text{so that }p+1=2q .
+\]
+
+\begin{proposition}\label{prop:exact}
+Let $g$ be a smooth metric on $\Sn^n$ with $g=g_*$ on $\{r\ge t_4\}$, let $t_4<t_5<1$, and let $k,P\in\N$ and $\Gamma,B\ge1$ be given. There are $J=J(n,k)$ and $D'=D'(n,k,P,B,\Gamma)$ such that the following holds for all large $N$. Let $U$ be a real smooth function and $W>0$ any function on $\Sn^n$ with
+\begin{equation}\label{eq:hyp}
+\begin{gathered}
+|U|+|\nabla U|\ge N^{-B}W,\qquad|\nabla^jU|\le N^{\Gamma+4j}W\ \ (j\le J+2),\\
+|\nabla^j(\Delta_g+\Lambda)U|\le N^{-D'}W\ \ (j\le J),\qquad U=w_N\ \text{ on }\{r\ge t_4\}.
+\end{gathered}
+\end{equation}
+Then there are a smooth metric $\hat g$ and a smooth function $\tilde v>0$ such that
+\[
+(\Delta_{\hat g}+\Lambda)(U/\tilde v)=0,\qquad\|\hat g-g\|_{C^k}\le N^{-P},\qquad\|\tilde v-1\|_{C^1}\le N^{-P},
+\]
+and $\hat g=g_*$, $\tilde v=1$ on $\{r\ge t_5\}$.
+\end{proposition}
+
+Note that $W$ need not be differentiable. The proof has three steps. Gradients and divergences belong to $g$.
+
+\subsection*{Step 1: conductivity and density} Let
+\[
+\mathsf R=(\Delta_g+\Lambda)U,\quad\mathsf Y=\Lambda U^2+|\nabla U|^2,\quad\phi=\mathsf R/\mathsf Y,\qquad\beta=1-\phi U,\quad\sigma=1-\phi U+\Lambda^{-1}\dv(\phi\nabla U).
+\]
+By \eqref{eq:hyp}, $\mathsf Y\ge\frac12N^{-2B}W^2>0$, so all functions are smooth. We have
+\begin{equation}\label{eq:betasigma}
+\dv(\beta\nabla U)+\Lambda\sigma U=\Delta_gU-U\dv(\phi\nabla U)-\phi|\nabla U|^2+\Lambda U-\Lambda\phi U^2+U\dv(\phi\nabla U)=\mathsf R-\phi\mathsf Y=0 .
+\end{equation}
+A derivative of order $j$ of $1/\mathsf Y$ is a sum of terms $\mathsf Y^{-1-m}\,\nabla^{j_1}\mathsf Y\cdots\nabla^{j_m}\mathsf Y$ with $j_i\ge1$, $\sum j_i=j$, $m\le j$, and $|\nabla^j\mathsf Y|\le CN^{2\Gamma+4j+8}W^2$. So $|\nabla^j(1/\mathsf Y)|\le N^{E(j+1)}W^{-2}$ with an exponent $E=E(B,\Gamma)$. In the derivatives of $\phi U=\mathsf R\,U/\mathsf Y$ all powers of $W$ cancel. The same is true for $\dv(\phi\nabla U)$. Hence there is $E'=E'(B,\Gamma)$ with
+\begin{equation}\label{eq:betaclose}
+\|\beta-1\|_{C^{J-1}}+\|\sigma-1\|_{C^{J-1}}\le N^{-D'+E'(J+2)},\qquad\beta=\sigma=1\ \text{ on }\{r\ge t_4\},
+\end{equation}
+because $\mathsf R=0$ on $\{r\ge t_4\}$.
+
+\subsection*{Step 2: a positive factor}
+\begin{lemma}\label{lem:factor}
+Let $l>\frac n2$ be an even integer and $m\ge3$. For large $N$ the following holds. If $\|\beta-1\|_{C^l}+\|\sigma-1\|_{C^l}\le N^{-m-3}$, then there is a positive function $v\in C^\infty(\Sn^n)$ with $\|v-1\|_{H^l}\le N^{-m}$ and
+\begin{equation}\label{eq:v}
+-\dv(\beta\nabla v)+\Lambda\beta^qv^p-\Lambda\sigma v=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $v=1+h$, $\mathsf M=-\Delta_g+(p-1)\Lambda$ with $p-1=\frac4{n-2}>0$, and $\mathsf g(h)=(1+h)^p-1-ph$. Then \eqref{eq:v} is equivalent to $\mathsf Mh=\mathcal N(h)$ with
+\[
+\mathcal N(h)=\dv\bigl((\beta-1)\nabla h\bigr)-\Lambda\Bigl\{(\beta^q-\sigma)+\bigl[p(\beta^q-1)-(\sigma-1)\bigr]h+\beta^q\mathsf g(h)\Bigr\}.
+\]
+We use the norms $\|u\|_{H^l}=\|(1-\Delta_g)^{l/2}u\|_{L^2}$. The operator $\mathsf M^{-1}:H^{l-2}\to H^l$ has the norm $\sup(1+\mu)/(\mu+(p-1)\Lambda)$, where $\mu\ge0$ runs through the spectrum of $-\Delta_g$. For large $N$ this is at most $1$: the linearization has the good sign, and there are no small divisors. Since $l>\frac n2$, $H^l$ is an algebra, and $\mathsf g$ is given by a power series that begins with $h^2$ and converges for small $\|h\|_{H^l}$. So on the ball $\{\|h\|_{H^l}\le N^{-m}\}$ the map $\mathsf M^{-1}\mathcal N$ has a Lipschitz constant of at most $CN^2(N^{-m-3}+N^{-m})\le C/N$, and $\|\mathsf M^{-1}\mathcal N(0)\|_{H^l}\le CN^2N^{-m-3}$. It maps the ball into itself and has a fixed point $h$. By Sobolev's embedding $|h|<\frac12$. By elliptic regularity $h$ is smooth.
+\end{proof}
+
+\subsection*{Step 3: the metric}
+\begin{lemma}\label{lem:metric}
+Let $\mathsf A$ be a smooth field of positive endomorphisms of the tangent spaces that are symmetric with respect to $g$, and let $\varpi>0$ be a smooth function with $\det\mathsf A=\varpi^{n-2}$. Then $\hat g(X,Y)=g(\varpi\mathsf A^{-1}X,Y)$ is a Riemannian metric with $dV_{\hat g}=\varpi\,dV_g$ and $\Delta_{\hat g}f=\varpi^{-1}\dv(\mathsf A\nabla f)$ for all $f$.
+\end{lemma}
+
+\begin{proof}
+$\det(\varpi\mathsf A^{-1})=\varpi^n/\varpi^{n-2}=\varpi^2$, so the density of the volume is $\varpi$. The inverse of $\varpi\mathsf A^{-1}$ is $\varpi^{-1}\mathsf A$, so $\int\hat g(\nabla_{\hat g}f,\nabla_{\hat g}h)\,dV_{\hat g}=\int g(\mathsf A\nabla f,\nabla h)\,dV_g$ for all $f,h$. Integrate by parts.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:exact}]
+Let $l$ be an even integer larger than $\frac n2+k+2$, and let $J=l+1$, $m=P+k+3$ and $D'\ge m+4+E'(J+2)$. By \eqref{eq:betaclose} and Lemma~\ref{lem:factor} there is a function $v$ with \eqref{eq:v}, and $\|v-1\|_{C^{k+2}}\le CN^{-m}$ by Sobolev's embedding. Fix $t_4<t_4'<t_5'<t_5$ and a smooth function $\chi$ of $r$ with $\chi=1$ for $r\le t_4'$ and $\chi=0$ for $r\ge t_5'$. Put
+\[
+\tilde v=1+\chi(v-1),\qquad u=U/\tilde v,\qquad\beta_1=\beta\tilde v^2,\qquad\sigma_1=\sigma\tilde v^2+\Lambda^{-1}\tilde v\dv(\beta\nabla\tilde v).
+\]
+Since $\beta_1\nabla u=\beta(\tilde v\nabla U-U\nabla\tilde v)$, \eqref{eq:betasigma} gives $\dv(\beta_1\nabla u)=-\Lambda\sigma\tilde vU-U\dv(\beta\nabla\tilde v)$, that is,
+\begin{equation}\label{eq:u1}
+\dv(\beta_1\nabla u)+\Lambda\sigma_1u=0,\qquad\|\beta_1-1\|_{C^k}+\|\sigma_1-1\|_{C^k}\le CN^{-m}.
+\end{equation}
+For $r<t_4'$ we have $\tilde v=v$, and by \eqref{eq:v}, $\sigma_1=\beta^qv^{p+1}=(\beta v^2)^q=\beta_1^{n/(n-2)}$. For $r>t_5'$ we have $\beta_1=\sigma_1=1$. In the first region \eqref{eq:u1} is the eigenvalue equation of a conformal metric, by Lemma~\ref{lem:metric} with $\mathsf A=\beta_1\Id$ and $\varpi=\sigma_1$. In the annulus $t_4'\le r\le t_5'$ the relation between $\beta_1$ and $\sigma_1$ is lost, and we repair it in the directions orthogonal to $\nabla u$, which do not occur in \eqref{eq:u1}.
+
+In $\{t_4<r<t_5\}$ the metric $g$ is round and $U=w_N$. By \eqref{eq:wN}, $\nabla w_N=Nr^N\mathsf a$ with
+\[
+\mathsf a=r^{-1}\cos(N\vartheta)\nabla r-\sin(N\vartheta)\nabla\vartheta,\qquad|\mathsf a|^2=r^{-2}-\cos^2(N\vartheta)\ge t_5^{-2}-1>0 .
+\]
+So $\nabla u=Nr^N\mathsf b$ with $\mathsf b=\tilde v^{-1}\mathsf a-N^{-1}\cos(N\vartheta)\tilde v^{-2}\nabla\tilde v$, and $|\mathsf b|\ge c$, $|\nabla^j\mathsf b|\le CN^j$ for $j\le k$. The orthogonal projection $\mathsf P_\perp$ onto $(\nabla u)^\perp$ is therefore smooth in this region, and $|\nabla^j\mathsf P_\perp|\le CN^j$. Let
+\[
+\mathsf A=\beta_1\bigl(\Id+(\varsigma_1-1)\mathsf P_\perp\bigr)\ \text{ for }t_4<r<t_5,\quad\mathsf A=\beta_1\Id\ \text{ elsewhere},\qquad\varsigma_1=\bigl(\sigma_1^{n-2}\beta_1^{-n}\bigr)^{1/(n-1)}.
+\]
+We have $\varsigma_1=1$ for $r<t_4'$ and for $r>t_5'$, so $\mathsf A$ is smooth. As $\mathsf P_\perp$ has rank $n-1$, $\det\mathsf A=\beta_1^n\varsigma_1^{n-1}=\sigma_1^{n-2}$ everywhere, and $\mathsf A\nabla u=\beta_1\nabla u$. Let $\hat g(X,Y)=g(\sigma_1\mathsf A^{-1}X,Y)$. By Lemma~\ref{lem:metric} and \eqref{eq:u1},
+\[
+\Delta_{\hat g}u=\sigma_1^{-1}\dv(\beta_1\nabla u)=-\Lambda u .
+\]
+Finally $\|\mathsf A-\Id\|_{C^k}\le CN^{k-m}$, hence $\|\hat g-g\|_{C^k}\le CN^{k-m}=CN^{-P-3}\le N^{-P}$; and for $r\ge t_5'$ we have $\tilde v=1$, $\mathsf A=\Id$ and $\sigma_1=1$.
+\end{proof}
+
+\begin{remark}
+A scalar conductivity $\beta_1$ and a density $\sigma_1$ belong to a metric only if $\sigma_1=\beta_1^{n/(n-2)}$. The factor $v$ restores this relation, and this is the reason for the semilinear equation \eqref{eq:v}. The section uses $n\ge3$ only in this formula. For $n=2$ one would take $v=\beta^{-1/2}$, so that the conductivity becomes $1$ and the density is arbitrary.
+\end{remark}
+
+\section{The sign, the simplicity, and the end of the step}\label{s:sign}
+
+\subsection{A zero near the first island}
+Let $N$ be large, let $U$ be a function \eqref{eq:U} with \eqref{eq:lower}, and let $\hat g,\tilde v$ be as in Proposition~\ref{prop:exact}, with some $k,P\ge1$. Let $u=U/\tilde v$, so $(\Delta_{\hat g}+\Lambda)u=0$. The functions $u$ and $U$ have the same sign at every point. Let $\omega_n=|B(0,1)|$, and let $V=|\Omega|$ be the volume that is not covered by the islands of the profile.
+
+\begin{lemma}\label{lem:zero}
+The set $\{u=0\}$ has measure zero. There is a point $x_0$ with $u(x_0)=0$, $\nabla u(x_0)\ne0$ and
+\begin{equation}\label{eq:ratio}
+\Vol_{\hat g}\bigl(\{u>0\}\cap B_{\hat g}(x_0,\varrho_N)\bigr)\le\frac{2\cdot8^n}{\omega_n}\,V\,\Vol_{\hat g}\bigl(B_{\hat g}(x_0,\varrho_N)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+From $U=\tilde vu$ and $\|\tilde v-1\|_{C^1}\le N^{-1}$ we get
+\begin{equation}\label{eq:uU}
+|u|+|\nabla u|\ge\tfrac14(|U|+|\nabla U|)\ge\tfrac14N^{-B}W>0 .
+\end{equation}
+So $\{u=0\}$ is a smooth hypersurface.
+
+\emph{Existence of a zero.} Let $x_1\in\partial I_0$ be the point with $y(x_1)=y_1:=(\frac18,0,\dots,0)$. We work in the coordinates $y$ with the metric $(N/s_\circ)^2\hat g$, which is $C^1$-close to the Euclidean one for $|y|\le2$ by \eqref{eq:gsflat} and $\|\hat g-g\|_{C^1}\le N^{-1}$. In these coordinates $u$ satisfies an equation $(\Delta+\lambda_\circ)u=0$ with the Laplacian of this metric. Let
+\[
+\varrho=16(B+2\Gamma+5)\,\frac{\log N}H,
+\]
+which is much smaller than $\tau$. Suppose that $u$ has no zero in the ball $B(y_1,\varrho)$. We scale this ball to unit size. By Harnack's inequality \cite[Theorem~8.20]{GT} for $|u|$ and by the interior gradient estimate \cite[Theorem~8.32]{GT}, at the point $x_2$ with $y(x_2)=y_2:=y_1+(\frac\varrho8,0,\dots,0)$
+\[
+|u(x_2)|+|\nabla u(x_2)|\le C\Bigl(1+\frac N\varrho\Bigr)|u(x_1)|\le N^2|U(x_1)|\le N^{2+\Gamma}W(x_1)\le2N^{2+2\Gamma}e^{\Phi_0}.
+\]
+Here Harnack's inequality is used in $B(y_1,\frac\varrho4)$ and the gradient estimate in $B(y_2,\frac\varrho8)\subset B(y_1,\frac\varrho4)$. We also used $N/\varrho\le N^{3/2}$, Lemma~\ref{lem:upper}(b) and $W(x_1)=(1+M)e^{\Phi_0}$. On the other hand, by Lemma~\ref{lem:nearislands}(a) the point $x_2$ lies in no island, and $\Phi(x_2)\ge\Phi_0+\frac12H\frac\varrho8=\Phi_0+(B+2\Gamma+5)\log N$. So by \eqref{eq:uU} the left side is at least $\frac14N^{-B}e^{\Phi(x_2)}\ge\frac14N^{2\Gamma+5}e^{\Phi_0}$. This is a contradiction for large $N$. So there is a zero $x_0$ with $|y(x_0)-y_1|<\varrho$. By \eqref{eq:uU}, $\nabla u(x_0)\ne0$.
+
+\emph{Volume.} In the coordinates $y$ the ball $B_{\hat g}(x_0,\varrho_N)$ is the ball of radius $N\varrho_N/s_\circ=\frac18$ about $y(x_0)$ with respect to the metric $(N/s_\circ)^2\hat g$. For large $N$ it is contained in $\{|y'|<\frac12,\ |y''|<\frac12\}$, and its volume is $8^{-n}\omega_n(1+o(1))$. Each point of this set lies in $I_0$, if $|y'|\le\frac18$, or in $Q_0$, which is the union of $\Omega$ and of the islands $I_i$, $i\ge1$. By Lemma~\ref{lem:upper}(c) the function $U$ is negative on all islands. So $\{u>0\}\cap B_{\hat g}(x_0,\varrho_N)$ is contained in the set of all $x$ with $y(x)\in\Omega$, whose volume in the units of $y$ is $V(1+o(1))$. Since $V>0$, \eqref{eq:ratio} follows.
+\end{proof}
+
+\subsection{Simplicity of the eigenvalue}
+The argument is the one of \cite[Section~5]{A1}, for all $n\ge3$.
+
+\begin{lemma}\label{lem:forms}
+Let $\mathsf V$ be a finite-dimensional real vector space and $\mathsf L$ a linear space of symmetric bilinear forms on $\mathsf V$ such that for every $v\ne0$ there is $\mathsf b\in\mathsf L$ with $\mathsf b(v,v)\ne0$. Then $\mathsf L$ contains a nondegenerate form.
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf a\in\mathsf L$ have maximal rank, and suppose that there is $v\ne0$ in the kernel of $\mathsf a$. The form $\mathsf a$ is nondegenerate on a complement $\mathsf V_1$ of its kernel. Take $\mathsf b\in\mathsf L$ with $\mathsf b(v,v)\ne0$. In a basis of $\mathsf V_1\oplus\R v$ the determinant of $\mathsf a+\epsilon\mathsf b$ is $\epsilon\,\mathsf b(v,v)\det(\mathsf a|_{\mathsf V_1})+O(\epsilon^2)$. For small $\epsilon\ne0$ it is not zero, and the rank of $\mathsf a+\epsilon\mathsf b$ is larger than that of $\mathsf a$. This is a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:simple}
+Let $n\ge3$, $N\ge2$, $0<t_5<t_6<1$, let $h$ be a smooth metric on $\Sn^n$ and $u\not\equiv0$ a real smooth function with $-\Delta_hu=\Lambda u$. Let $h=g_*$ and $u=w_N$ on $\mathcal A=\{t_5<r<t_6\}$. Every neighbourhood of $h$ in the $C^\infty$ topology contains a smooth metric $h'$ such that $h'-h$ has compact support in $\mathcal A$, $dV_{h'}=dV_h$, $-\Delta_{h'}u=\Lambda u$, and $\Lambda$ is a simple eigenvalue of $-\Delta_{h'}$.
+\end{proposition}
+
+\begin{proof}
+Let $E_0$ be the space of all $v$ with $-\Delta_hv=\Lambda v$ and $\int vu\,dV_h=0$. It has finite dimension. If $E_0=0$, take $h'=h$. Let $E_0\ne0$. By \eqref{eq:wN}, $\nabla u\ne0$ on $\mathcal A$. Let $\mathsf P$ be the orthogonal projection onto $(\nabla u)^\perp$ in $\mathcal A$; it has rank $n-1$.
+
+(i) \emph{If $0\ne v\in E_0$, then $\mathsf P\nabla v\not\equiv0$ on $\mathcal A$.} Suppose $\mathsf P\nabla v=0$ on $\mathcal A$. Near a point of $\mathcal A$ with $\sin N\vartheta\ne0$ the differentials of $u=r^N\cos N\vartheta$ and of $r$ are linearly independent. So there are coordinates $(u,r,\dots)$ on a small box, and since $dv$ is a multiple of $du$, we have $v=\mathsf f(u)$ on the box with a smooth function $\mathsf f$. By \eqref{eq:wN},
+\[
+-\Lambda\mathsf f(u)=\Delta_hv=\mathsf f''(u)\,N^2(r^{2N-2}-u^2)-\Lambda u\,\mathsf f'(u).
+\]
+Differentiation with respect to $r$ for fixed $u$ gives $\mathsf f''(u)=0$, and then $\mathsf f(u)=u\,\mathsf f'(u)$. So $v$ is a constant multiple of $u$ on the box, and by unique continuation \cite{Ar} on $\Sn^n$. As $v$ is orthogonal to $u$, $v=0$.
+
+(ii) \emph{Trace-free variations.} Let $\mathsf K$ run through the smooth fields of $h$-symmetric endomorphisms with compact support in $\mathcal A$, $\mathsf K\nabla u=0$ and $\tr\mathsf K=0$, and consider the bilinear forms $\mathsf b_{\mathsf K}(v,v')=\int h(\mathsf K\nabla v,\nabla v')\,dV_h$ on $E_0$. For $0\ne v\in E_0$ let $\mathsf p=\mathsf P\nabla v$, let $\chi\ge0$ be a cut-off function with compact support in $\mathcal A$ and $\int\chi|\mathsf p|^4>0$, and
+\[
+\mathsf K=\chi\Bigl(\mathsf p\otimes\mathsf p-\frac{|\mathsf p|^2}{n-1}\mathsf P\Bigr).
+\]
+Then $\mathsf K$ is admissible and $\mathsf b_{\mathsf K}(v,v)=\frac{n-2}{n-1}\int\chi|\mathsf p|^4\,dV_h>0$; here $n\ge3$ is used. By Lemma~\ref{lem:forms} there is a $\mathsf K$ for which $\mathsf b_{\mathsf K}$ is nondegenerate on $E_0$. We fix it.
+
+(iii) \emph{The perturbation.} Let $h_\epsilon(X,Y)=h(e^{-\epsilon\mathsf K}X,Y)$. By Lemma~\ref{lem:metric} with $\mathsf A=e^{\epsilon\mathsf K}$, $\det\mathsf A=1$ and $\varpi=1$, we have $dV_{h_\epsilon}=dV_h$ and $\Delta_{h_\epsilon}f=\dv(e^{\epsilon\mathsf K}\nabla f)$. Since $e^{\epsilon\mathsf K}\nabla u=\nabla u$, $-\Delta_{h_\epsilon}u=\Lambda u$. We claim that $\Lambda$ is a simple eigenvalue of $-\Delta_{h_\epsilon}$ for all small $\epsilon\ne0$. Otherwise there are $\epsilon_j\to0$, $\epsilon_j\ne0$, and $v_j$ with $-\Delta_{h_{\epsilon_j}}v_j=\Lambda v_j$, $\int v_ju\,dV_h=0$ and $\int v_j^2\,dV_h=1$. The sequence $(v_j)$ is bounded in $H^1$, so we may assume that $v_j\to v$ weakly in $H^1$ and strongly in $L^2$. Then $v\in E_0$ and $\int v^2\,dV_h=1$. For $v'\in E_0$ we test the equations of $v_j$ and $v'$ with each other and get
+\[
+\int h\bigl(\epsilon_j^{-1}(e^{\epsilon_j\mathsf K}-\Id)\nabla v_j,\nabla v'\bigr)\,dV_h=0,
+\]
+and in the limit $\mathsf b_{\mathsf K}(v,v')=0$ for all $v'\in E_0$. This contradicts the choice of $\mathsf K$. So $h'=h_\epsilon$ with a small $\epsilon\ne0$ has all properties.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:step}}
+We may assume that $\cO$ is open; otherwise we replace $\cO$ by its interior, which contains $g$. Then $\cO\cap\cD(\eta_0)$ is open in the $C^\infty$ topology and contains $g$. So there are $k,P\ge1$ such that $\|\hat g-g\|_{C^k}\le N^{-P}$ implies $\hat g\in\cO\cap\cD(\eta_0)$ for all large $N$. The numbers $\Gamma$ in \eqref{eq:Gamma} and $B$ in Proposition~\ref{prop:lower} depend only on $n$. Proposition~\ref{prop:exact} gives $J$ and $D'$ for these $k,P,B,\Gamma$. Let $D=D'+\Gamma$, take $\kappa$ and the waves from Proposition~\ref{prop:waves}, and let $N$ be large. By Proposition~\ref{prop:lower} there is a function $U$ with \eqref{eq:lower}, and by Lemma~\ref{lem:upper}(b) all hypotheses \eqref{eq:hyp} hold. We get $\hat g\in\cO\cap\cD(\eta_0)$ and $u=U/\tilde v$ with $-\Delta_{\hat g}u=\Lambda u$, and $\hat g=g_*$, $u=w_N$ on $\{r\ge t_5\}$. Lemma~\ref{lem:zero} gives the point $x_0$. By Theorem~\ref{thm:profiles} and \eqref{eq:tauN}, $V\le C_VN^{-c_V/40}$. So for large $N$ the right side of \eqref{eq:ratio} is less than $N^{-c_V/41}\Vol_{\hat g}(B_{\hat g}(x_0,\varrho_N))$. Finally we apply Proposition~\ref{prop:simple} to $h=\hat g$ and obtain a metric $g'\in\cO\cap\cD(\eta_0)$ for which $u$ is still an eigenfunction and $\Lambda$ is simple. It differs from $\hat g$ only in $\{t_5<r<t_6\}$, so $g'=g_*$ on $\{r\ge r_+\}$, and near $x_0$ nothing has changed.\qed
+
+\section{One metric for infinitely many eigenvalues}\label{s:proofmain}
+
+The scheme of this section is the one of \cite[Section~6]{A1}.
+
+For a smooth metric $h$ on $\Sn^n$, $N\ge1$ and $\epsilon>0$ let $\mathsf S(h;N,\epsilon)$ be the statement: \emph{there are a simple eigenvalue $\lambda\in(\Lambda_N-1,\Lambda_N+1)$ of $-\Delta_h$, a real function $f\not\equiv0$ with $-\Delta_hf=\lambda f$ and a point $x$ with $f(x)=0$ and}
+\[
+\Vol_h\bigl(\{f>0\}\cap B_h(x,\varrho_N)\bigr)<\epsilon\,\Vol_h\bigl(B_h(x,\varrho_N)\bigr),\qquad\varrho_N=\frac1{128N}.
+\]
+
+\begin{lemma}\label{lem:persist}
+Let $g',N,u,x_0$ be as in Proposition~\textup{\ref{prop:step}(a), (b)}, and put $\epsilon=N^{-c_V/41}$. Then $\mathsf S(h;N,\epsilon)$ holds for all metrics $h$ in a neighbourhood of $g'$ in the $C^\infty$ topology.
+\end{lemma}
+
+\begin{proof}
+Otherwise there are metrics $h_m\to g'$ in $C^\infty$ for which $\mathsf S(h_m;N,\epsilon)$ is false. By the min--max principle the ordered eigenvalues of $-\Delta_{h_m}$ converge to those of $-\Delta_{g'}$. So for large $m$ there is exactly one eigenvalue $\lambda_m$ of $-\Delta_{h_m}$ near $\Lambda_N$, it is simple, and $\lambda_m\to\Lambda_N$. Let $f_m$ be a real eigenfunction with $\int f_m^2\,dV_{h_m}=1$. The elliptic estimates for $\Delta_{h_m}$ are uniform in $m$, so $(f_m)$ is bounded in all Sobolev spaces. After passing to a subsequence and a choice of signs, $f_m$ converges in $C^\infty$ to a positive multiple of $u$; we may assume that the limit is $u$. Since $u(x_0)=0$ and $\nabla u(x_0)\ne0$, $u$ takes both signs in every neighbourhood of $x_0$. So $f_m$ has zeros $x_m\to x_0$. The indicator functions of $B_{h_m}(x_m,\varrho_N)$ converge almost everywhere to that of $B_{g'}(x_0,\varrho_N)$, and $\one_{\{f_m>0\}}\to\one_{\{u>0\}}$ at all points with $u\ne0$, hence almost everywhere. So the fraction of $B_{h_m}(x_m,\varrho_N)$ that is filled by $\{f_m>0\}$ converges to the corresponding fraction for $u$, which is less than $\epsilon$. Hence $\mathsf S(h_m;N,\epsilon)$ is true for large $m$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\cO$ be a neighbourhood of $g_*$ in the $C^\infty$ topology. Let $\mathsf d$ be a complete translation invariant metric for the $C^\infty$ topology on the space of smooth symmetric $2$-tensors on $\Sn^n$, for example $\mathsf d(S,S')=\sum_m2^{-m}\min(1,\|S-S'\|_{C^m})$. Put $r^{(j)}=\frac13(1-2^{-j-1})$, so $r^{(0)}=\frac16$, and let $g_0=g_*$ and $N_0=0$. Let $\mathcal B_0\subset\cO\cap\cD(\eta_0)$ be a closed ball about $g_0$ with respect to $\mathsf d$. We construct metrics $g_j\in\cD(\eta_0)$ with $g_j=g_*$ on $\{r\ge r^{(j)}\}$, integers $N_1<N_2<\cdots$ and closed balls $\mathcal B_j\subset\mathcal B_{j-1}$ about $g_j$ with radius less than $2^{-j}$ such that
+\[
+\mathsf S(h;N_j,N_j^{-c_V/41})\quad\text{holds for all }h\in\mathcal B_j\qquad(j\ge1).
+\]
+Given $g_{j-1}$ and $\mathcal B_{j-1}$, we apply Proposition~\ref{prop:step} to $g=g_{j-1}$, $r_-=r^{(j-1)}$, $r_+=r^{(j)}$, the interior of $\mathcal B_{j-1}$ in the place of $\cO$, and $\bar N=N_{j-1}+1$. We call the result $g_j$ and $N_j$, and we choose $\mathcal B_j$ inside the interior of $\mathcal B_{j-1}$ and inside the neighbourhood of Lemma~\ref{lem:persist}. In the $j$-th step the metric $g_{j-1}$ is fixed before $N_j$ is chosen. So all constants of this step, which depend on the derivatives of $g_{j-1}$, are fixed before $N_j$, and nothing has to be uniform in $j$.
+
+The sequence $(g_j)$ is a Cauchy sequence for $\mathsf d$. Its limit $g$ lies in all balls $\mathcal B_j$. In particular $g\in\cO\cap\cD(\eta_0)$ is a smooth metric, and $\mathsf S(g;N_j,N_j^{-c_V/41})$ holds for every $j\ge1$. This gives eigenfunctions $f_j$ of $\Delta_g$ with simple eigenvalues $\lambda_j$, $|\lambda_j-\Lambda_{N_j}|<1$, zeros $x_j$ of $f_j$ and balls $D_j=B_g(x_j,\varrho_{N_j})$ with $\Vol_g(\{f_j>0\}\cap D_j)<N_j^{-c_V/41}\Vol_g(D_j)$. Since $\lambda_j=N_j^2(1+O(1/N_j))$, we have $\lambda_j\to\infty$ and $\varrho_{N_j}\sqrt{\lambda_j}\to\frac1{128}$, and $N_j^{-c_V/41}\le\lambda_j^{-c}$ for all large $j$ with $c=c_V/84$. We omit the other $j$. The number $c$ depends only on $n$.
+\end{proof}
+
+\section{Remarks and open questions}\label{s:open}
+
+\subsection{The doubling exponents}
+Let $\beta(D,f)=\log\bigl(\max_{\overline D}|f|/\max_{\frac12\overline D}|f|\bigr)$. For the functions $u$ of Section~\ref{s:sign} and the balls $D=B_{\hat g}(x_0,\varrho_N)$ we have $\beta(D,u)\le N^{1/2}$ for large $N$, which is much smaller than the general bound $C\sqrt\lambda$ of Donnelly and Fefferman \cite{DF}. Indeed, by (P3) and (P4) a profile $\varphi$ has no local maximum in $\Omega$, and at the boundaries of the islands it increases to the outside. So $\varphi\le1$ on $\Omega$ and $\varphi_i\le1$, and $|u|\le N^Ce^{\Phi_*+H}$ on $D$. On the other hand $|\nabla u(x_0)|\ge N^{-C}e^{\Phi_0}$ by \eqref{eq:lower}, and the interior gradient estimate gives $\max_{\frac12\overline D}|u|\ge N^{-C}e^{\Phi_0}$. As $\Phi_*+H-\Phi_0=(1-8^{-1/2})H$ and $H\le N^{1/2}$, the claim follows. If the neighbourhoods in Section~\ref{s:proofmain} are small enough, the functions $f_j$ of Theorem~\ref{thm:main} inherit the bound $\beta(D_j,f_j)\le2\lambda_j^{1/4}$. Mangoubi's bound \eqref{eq:mangoubi} follows from a bound in terms of the doubling exponent: for balls whose radius is at most a small multiple of $\lambda^{-1/2}$ the fraction \eqref{eq:fraction} is at least $a\max(\beta,3)^{1-n}$ \cite[(5.1)]{Ma}. (If $\frac1{128}$ is not a small enough multiple, one applies this to a smaller concentric ball; the fraction changes only by a constant factor.) So a loss of a power of $\lambda$ is already possible for functions whose doubling exponent is far below its maximal size.
+
+\subsection{What remains open}
+\begin{enumerate}
+\item \emph{The exponent.} What is the value of $\alpha_n$ in Corollary~\ref{cor:alpha} for $n\ge3$? We know that $0<c(n)\le\alpha_n\le\frac{n-1}2$. By the result announced in Section~\ref{ss:literature}, whose proof is not contained in this paper, the upper bound can be replaced by $\frac{n-2}4$. The exponent $c(n)$ that our proof gives is so small because the volume fraction of one island in its cube is very small. Is $\alpha_n$ attained, up to logarithms, by one metric?
+\item \emph{Dimension two.} For surfaces the order of the best bound for all smooth metrics is known, $1/\log\lambda$ \cite{NPS,Iv1}, and it is attained on the round sphere. We do not know for which other surfaces the logarithm is necessary, for example whether it is necessary for flat tori.
+\item \emph{Real-analytic metrics and classes in between.} For real-analytic metrics and $n\ge3$ the order $(\log\lambda)^{1-n}$ is optimal for the class \cite{Iv2}. The metrics of Theorem~\ref{thm:main} are sums of infinitely many corrections. The $j$-th one is bounded only by a power $N_j^{-P_j}$, where the exponent $P_j$ is fixed before $N_j$ and may grow with $j$, and it varies on scales that are powers of $1/N_j$. These metrics are not real-analytic, and the proof gives no control in Gevrey classes. We do not know what the best bound is for metrics of a Gevrey class or of a quasi-analytic class.
+\item \emph{The round sphere and other individual metrics.} The examples in \cite{Iv2} for the round metric on $\Sn^n$, $n\ge3$, live on very small balls. How small can the fraction \eqref{eq:fraction} be for the round metric on balls of radius comparable to $\lambda^{-1/2}$? For $n=2$ it can be as small as $C/\log\lambda$ on such balls \cite{Iv3}. What is the best bound for a generic smooth metric? Does every closed smooth manifold of dimension $n\ge3$ carry a metric as in Theorem~\ref{thm:main}? Our construction needs an explicit family of eigenfunctions with a logarithmic envelope near a submanifold of codimension two.
+\item \emph{Larger balls.} The balls in Theorem~\ref{thm:main} have radii comparable to the wavelength. Can the fraction be small on balls whose radius is large in comparison with $\lambda^{-1/2}$? In particular, is it bounded from below by a positive constant, for a smooth metric, a fixed ball $D$ and all large $\lambda$, as in the real-analytic case? For $n\ge3$ we do not know the answer.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ar}
+N.~Aronszajn, \emph{A unique continuation theorem for solutions of elliptic partial differential equations or inequalities of second order}, J. Math. Pures Appl. (9) \textbf{36} (1957), 235--249.
+
+\bibitem{A1}
+\emph{Smooth counterexamples to {Y}au's nodal upper bound in dimensions three and four}, manuscript without named human authors, dated 23~September 2026, public since 6~October 2026, \href{https://doi.org/10.83295/duty-da3s}{doi:10.83295/duty-da3s}; not refereed, automated assistance disclosed.
+
+\bibitem{A2}
+\emph{Power-law violations of {Y}au's nodal upper bound}, manuscript without named human authors, dated 23~September 2026, public since 6~October 2026, \href{https://doi.org/10.83295/pfjx-26d3}{doi:10.83295/pfjx-26d3}; not refereed, automated assistance disclosed.
+
+\bibitem{BLS}
+L.~Buhovsky, A.~Logunov and M.~Sodin, \emph{Eigenfunctions with infinitely many isolated critical points}, Int. Math. Res. Not. IMRN 2020, no.~24, 10100--10113, \href{https://doi.org/10.1093/imrn/rnz181}{doi:10.1093/imrn/rnz181}; arXiv:1811.03835.
+
+\bibitem{CLMM}
+S.~Chanillo, A.~Logunov, E.~Malinnikova and D.~Mangoubi, \emph{Local version of {C}ourant's nodal domain theorem}, J. Differential Geom. \textbf{126} (2024), no.~1, 49--63, \href{https://doi.org/10.4310/jdg/1707767334}{doi:10.4310/jdg/1707767334}; arXiv:2008.00677.
+
+\bibitem{Ch}
+P.~Charron, \emph{Capacity estimates and improved lower bounds for the inner radius of nodal domains}, unrefereed preprint, 2026, arXiv:2608.01345v1.
+
+\bibitem{CM}
+P.~Charron and D.~Mangoubi, \emph{The inner radius of nodal domains in high dimensions}, Adv. Math. \textbf{452} (2024), Paper No.~109787, \href{https://doi.org/10.1016/j.aim.2024.109787}{doi:10.1016/j.aim.2024.109787}; arXiv:2306.00159v2.
+
+\bibitem{DF}
+H.~Donnelly and C.~Fefferman, \emph{Nodal sets of eigenfunctions on {R}iemannian manifolds}, Invent. Math. \textbf{93} (1988), no.~1, 161--183, \href{https://doi.org/10.1007/BF01393691}{doi:10.1007/BF01393691}.
+
+\bibitem{EP}
+A.~Enciso and D.~Peralta-Salas, \emph{Eigenfunctions with prescribed nodal sets}, J. Differential Geom. \textbf{101} (2015), no.~2, 197--211, \href{https://doi.org/10.4310/jdg/1442364650}{doi:10.4310/jdg/1442364650}; arXiv:1404.1039.
+
+\bibitem{GM}
+B.~Georgiev and M.~Mukherjee, \emph{Some remarks on nodal geometry in the smooth setting}, Calc. Var. Partial Differential Equations \textbf{58} (2019), no.~3, Paper No.~93, \href{https://doi.org/10.1007/s00526-019-1541-0}{doi:10.1007/s00526-019-1541-0}; arXiv:1608.05344.
+
+\bibitem{GT}
+D.~Gilbarg and N.~S.~Trudinger, \emph{Elliptic partial differential equations of second order}, Classics in Mathematics, Springer-Verlag, Berlin, 2001, reprint of the 1998 edition, \href{https://doi.org/10.1007/978-3-642-61798-0}{doi:10.1007/978-3-642-61798-0}.
+
+\bibitem{Iv1}
+Curated by Paata Ivanisvili, \emph{The sharp local asymmetry bound for {L}aplace eigenfunctions on smooth surfaces}, companion paper, 2026.
+
+\bibitem{Iv2}
+Curated by Paata Ivanisvili, \emph{The sharp local asymmetry bound for {L}aplace eigenfunctions on real-analytic manifolds of dimension at least three}, companion paper, 2026.
+
+\bibitem{Iv3}
+Curated by Paata Ivanisvili, \emph{Logarithmic sign asymmetry of spherical harmonics at the wavelength scale}, companion paper, 2026.
+
+\bibitem{Lo1}
+A.~Logunov, \emph{Nodal sets of {L}aplace eigenfunctions: polynomial upper estimates of the {H}ausdorff measure}, Ann. of Math. (2) \textbf{187} (2018), no.~1, 221--239, \href{https://doi.org/10.4007/annals.2018.187.1.4}{doi:10.4007/annals.2018.187.1.4}; arXiv:1605.02587.
+
+\bibitem{Lo2}
+A.~Logunov, \emph{Nodal sets of {L}aplace eigenfunctions: proof of {N}adirashvili's conjecture and of the lower bound in {Y}au's conjecture}, Ann. of Math. (2) \textbf{187} (2018), no.~1, 241--262, \href{https://doi.org/10.4007/annals.2018.187.1.5}{doi:10.4007/annals.2018.187.1.5}; arXiv:1605.02589.
+
+\bibitem{LM2}
+A.~Logunov and E.~Malinnikova, \emph{Nodal sets of {L}aplace eigenfunctions: estimates of the {H}ausdorff measure in dimensions two and three}, 50 years with Hardy spaces, Oper. Theory Adv. Appl., vol.~261, Birkh\"auser/Springer, Cham, 2018, 333--344, \href{https://doi.org/10.1007/978-3-319-59078-3_17}{doi:10.1007/978-3-319-59078-3\_17}; arXiv:1605.02595.
+
+\bibitem{LM}
+A.~Logunov and E.~Malinnikova, \emph{Review of {Y}au's conjecture on zero sets of {L}aplace eigenfunctions}, Current Developments in Mathematics 2018, International Press, 179--212, \href{https://doi.org/10.4310/CDM.2018.v2018.n1.a4}{doi:10.4310/CDM.2018.v2018.n1.a4}; arXiv:1908.01639.
+
+\bibitem{Ma}
+D.~Mangoubi, \emph{Local asymmetry and the inner radius of nodal domains}, Comm. Partial Differential Equations \textbf{33} (2008), no.~9, 1611--1621, \href{https://doi.org/10.1080/03605300802038577}{doi:10.1080/03605300802038577}; arXiv:math/0703663.
+
+\bibitem{Ma2}
+{\raggedright D.~Mangoubi, \emph{The volume of a local nodal domain}, J. Topol. Anal. \textbf{2} (2010), no.~2, 259--275, \href{https://doi.org/10.1142/S1793525310000306}{doi:10.1142/\allowbreak S1793525310000306}; arXiv:0806.3327.\par}
+
+\bibitem{MW}
+S.~Muirhead and I.~Wigman, \emph{Sign-balance of random {L}aplace eigenfunctions}, preprint, 2026, arXiv:2604.22567v2.
+
+\bibitem{Mu}
+M.~Mukherjee, \emph{Mass non-concentration at the nodal set and a sharp {W}asserstein uncertainty principle}, preprint, arXiv:2103.11633v4 (30~September 2021); version~5 (27~November 2026) has the title \emph{Mass non-concentration at the nodal set and sharp {W}asserstein bounds for eigenfunctions}.
+
+\bibitem{NPS}
+F.~Nazarov, L.~Polterovich and M.~Sodin, \emph{Sign and area in nodal geometry of {L}aplace eigenfunctions}, Amer. J. Math. \textbf{127} (2005), no.~4, 879--910, \href{https://doi.org/10.1353/ajm.2005.0030}{doi:10.1353/ajm.2005.0030}; arXiv:math/0402412v2.
+
+\bibitem{So}
+C.~D.~Sogge, \emph{Concerning the {$L^p$} norm of spectral clusters for second-order elliptic operators on compact manifolds}, J. Funct. Anal. \textbf{77} (1988), no.~1, 123--138, \href{https://doi.org/10.1016/0022-1236(88)90081-X}{doi:10.1016/0022-1236(88)90081-X}.
+
+\bibitem{SZ}
+C.~D.~Sogge and S.~Zelditch, \emph{Lower bounds on the {H}ausdorff measure of nodal sets}, Math. Res. Lett. \textbf{18} (2011), no.~1, 25--37, \href{https://doi.org/10.4310/MRL.2011.v18.n1.a3}{doi:10.4310/MRL.2011.v18.n1.a3}; arXiv:1009.3573.
+
+\bibitem{Wa}
+Z.~Wang, \emph{Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions}, unrefereed preprint, version~2, 22~September 2026, arXiv:2609.11444v2.
+
+\end{thebibliography}
+
+\end{document}
