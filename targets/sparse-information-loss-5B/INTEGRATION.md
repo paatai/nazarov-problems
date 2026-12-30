@@ -31,7 +31,7 @@ Base: the entry of commit 59a98587f. All fields that are not named here stay as 
   result: solved
 ```
 
-When Claim 7 is finished, delete in `our_status` the words "(the upper bound of this case has passed the hostile audit; its blind reconstruction is not finished)".
+Claim 7 is finished (29 December 2026, 23:06 PT): the words "(the upper bound of this case has passed the hostile audit; its blind reconstruction is not finished)" are deleted in `our_status`.
 
 ## (b) Dated line for the block P103-Q1 in `catalog/openness/A2_weights.md`
 
@@ -71,7 +71,7 @@ To copy together with them (written by others, now in the shared folder): `targe
 
 ## (d) What was not done
 
-1. The upper bound in Theorem 3 of the paper on different weights (Claim 7) has only one check. The marks on the sheet stay until the blind reconstruction is finished.
+1. The upper bound in Theorem 3 of the paper on different weights (Claim 7) has only one check. (Done on 29 December 2026, 23:06 PT: the blind reconstruction is finished and proves it; the marks on the sheet are removed.)
 2. The change to one logarithm in the upper bounds (paper on different weights) and the use of the blind reader's proofs in the paper on part A2 have been read by the integrator only. Both STATUS.md files say so, and say where a paper auditor should begin.
 3. The final paper on one weight (`paper/sparse-information-loss-multilinear`, version 1.0) was not changed. Its Section 9 lists as not treated: item 1 (all components, p < 2), now answered on the line; item 5 (different weights), now answered except for the cases above; and the inequality (9.2), now proved for n = 1. A reference to the two new papers can be added at the next revision.
 4. The index, `README.md`, `REPORT.md`, `OPEN_STATUS.md` and the openness file were not edited (rules).

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N028, different weights: blind reconstruction (level 1)
 
-Started 29 December 2026, 7:47 PM PST. Input read: only `blind_inputs/n028_B_blind_statements.md`, the two briefs, and the published papers of the project `paper/sparse-information-loss*` (cited as [EW] = `paper/sparse-information-loss-multilinear/main.tex`, equal weights). [LN] = Lerner–Nazarov, Intuitive dyadic calculus (arXiv:1508.05639), [GT] = Grafakos–Torres, Multilinear Calderón–Zygmund theory (Adv. Math. 165, 2002).
+Started 29 December 2026, 7:47 PM PST. Input read: only `blind_inputs/n028_B_blind_statements.md`, the two briefs, and the papers of the project in `paper/sparse-information-loss*` (cited as [EW] = `paper/sparse-information-loss-multilinear/main.tex`, equal weights). [LN] = Lerner–Nazarov, Intuitive dyadic calculus (arXiv:1508.05639), [GT] = Grafakos–Torres, Multilinear Calderón–Zygmund theory (Adv. Math. 165, 2002).
 
 ## Status table
 
@@ -10,12 +10,15 @@ Started 29 December 2026, 7:47 PM PST. Input read: only `blind_inputs/n028_B_bli
 |---|---|---|
 | 1 | PROVED (level 1) | Sections 0–9 |
 | 2 | PROVED (level 1) | Section 10 |
-| 3 | PROVED, even with log instead of log² | Sections 2–9 |
-| 4 | PROVED, with log instead of (log)^m | Section 11 |
+| 3 | PROVED (level 1), even with log instead of log² | Sections 2–9 |
+| 4 | PROVED (level 1), even with log instead of (log)^m | Section 11 |
 | 5 | PROVED (level 1) | Sections 12, 13 |
 | 6 | PROVED (level 1) | Sections 12, 13 |
-| 7 | in progress | |
+| 7 | PROVED (level 1, computer-assisted for one auxiliary function), with log instead of log², log³ | Sections 14–18, code in `n028_B_blind_code/` |
 | 8 | PROVED (level 1), even with ∫_Q instead of ∫_ℝ on the right side | Sections 14, 15 |
+| (a), (b), (c) | CONFIRMED for Λ > 1 (for Λ = 1 the infima are smaller, see the remark in Section 11) | Sections 10, 13, 18 |
+
+Only Claim 7 uses a computation: two properties of one explicit auxiliary function (Proposition 17, b = 1, 2) are proved with ball arithmetic. Everything else is proved by hand. Section 19 lists the differences from the statements and what was not checked independently.
 
 ## 0. Symmetric formulation
 
@@ -294,7 +297,7 @@ Then ‖φ_i‖_{L^{p_i}(σ_i)} ≤ 1 for all i (each point lies in ≤ q_0 of t
 
 ## 11. Claim 4 (all components), with one logarithm
 
-Remark on Λ = 1 (Consequence (a)): then the cubes of 𝒮 are disjoint, ‖𝒜_{𝒮,m}‖ = sup_{R∈𝒮}A_R ≤ A, and A ≤ CN_1A^{1/(m+1)} by Lemma 2(c); so for Λ = 1 the infimum in (a) is ≤ 1/(p(m+1)) < γ_1. The consequences (a), (b), (c) need Λ > 1.
+Remark on Λ = 1 (Consequence (a)): then the cubes of 𝒮 are disjoint, ‖𝒜_{𝒮,m}‖ = sup_{R∈𝒮}A_R ≤ A, and A ≤ CN_1A^{1/(m+1)} by Lemma 2(c); so for Λ = 1 the infimum in (a) is ≤ 1/(p(m+1)) < γ_1. For N_2 Lemma 11 below gives even ‖𝒜_{𝒮,m}‖ ≤ A ≤ CN_2 if Λ = 1. So the consequences (a), (b), (c) need Λ > 1.
 
 In this section N = N_2, Lo = 1+log_2A. In every cube there is a smaller one in which two of the masses are separated.
 
@@ -491,3 +494,125 @@ Let 𝒯 contain Q and, with T, the maximal dyadic T′ ⊊ T with ⟨f⟩_{T′
 Let λ_0 ≥ 1. If there is an interval I ⊃ T with ⟨f⟩_I > λ_0⟨f⟩_T, then ⟨f⟩_T < λ_0^{−1}Mf(x) for all x ∈ T; for fixed x the sum of ⟨f⟩_T over these T ∋ x is ≤ 2λ_0^{−1}Mf(x). For the other T ∈ 𝒯 we use Lemma 16 with P = T, f_i = f, φ = f/∫_Tf, λ = λ_0^m; note Σ_iR^{(i)}(f,…,f) = mR^{(1)}(f,…,f). It gives F_T ⊂ T, |F_T| ≥ c|T|, with ⟨f⟩_T ≤ C(f(x)+|R^{(1)}(f,…,f)(x)|^{1/m}) for x ∈ F_T, c and C depending on m, λ_0. Hence ∫_Tf ≤ C∫_{F_T}⟨f⟩_Tdx, and for fixed x the sum of the geometrically growing numbers ⟨f⟩_T over the T with x ∈ F_T is ≤ C(f(x)+|R^{(1)}(f,…,f)(x)|^{1/m}). Altogether
  ∫_QM_Qf ≤ 4Σ_{T∈𝒯}∫_Tf ≤ 8λ_0^{−1}∫_QMf+C(λ_0)∫_Q(f+|R^{(1)}(f,…,f)|^{1/m})dx.
 Insert this into (15.6), take λ_0 = 200 and note that ∫_QMf ≤ |Q|‖f‖_∞ < ∞. ∎
+
+## 16. Claim 7: the potentials (n = 1, m = 2)
+
+In Sections 16–18 n = 1, m = 2; so N_1 = N_2 =: N. Let b ∈ {0,1,2}, let c, d be the other two indices, x = x_b, y = x_c, z = x_d, v = x−y, w = x−z. T_{bj} (j = c,d) is the bilinear operator with the kernel K_{bj} and the output variable x_b; its norm L^{p_c}(σ_c)×L^{p_d}(σ_d) → L^{p_b′}(σ_b) is ≤ 2N.
+
+**Proposition 17.** There is a real function H = H_b(v,w,t), homogeneous of degree −1 and real-analytic in a neighbourhood of {t ≥ 0}∖{0}, with
+(H1) ∂_tH(v,w,0) = 0 for (v,w) ≠ 0, and P := −∂_tH ≥ c t(t²+v²+w²)^{−3/2} for t > 0;
+(H2) k := (∂_v+∂_w)H(·,·,0) satisfies k(v,w) = ½(k_1(v,w)+k_1(w,v)), where k_1 is a linear combination of the kernels K_{bc}, K_{bd} with absolute constant coefficients;
+(H3) E := (∂_v+∂_w)²H+∂_t²H satisfies ∬E(x−y,x−z,t)f(y)f(z)dydz ≥ 0 for all x, all t > 0 and all real bounded f with bounded support.
+
+*Proof for b = 0.* H = (v²+w²+t²)^{−1/2}; here D² = v²+w², k_1 = −(v+w)D^{−3} = −(K_{01}+K_{02}). This is Section 14.
+
+*Proof for b = 1* (b = 2 follows by exchanging the indices 1 and 2). Let c = 0, d = 2. Now D² = (x_0−x_1)²+(x_0−x_2)² = v²+(v−w)² =: Q(v,w), K_{10} = vQ^{−3/2}, K_{12} = wQ^{−3/2}. The function (Q+t²)^{−1/2} does not satisfy (H3) [its symbol 2πβ²e^{−tR_1}/R_1, see below, after symmetrization and β → −β, vanishes at (0,0) but not at (α,0), so it is not a positive definite kernel]. We use
+ k_1 := (∂_v+0.7∂_w)Q^{−1/2} = (−1.3v+0.3w)Q^{−3/2} = −1.3K_{10}+0.3K_{12}, k = ½(k_1(v,w)+k_1(w,v)).
+
+*The symbol.* The Fourier transform F̂(α,β) = ∬Fe^{−i(αv+βw)} of Q^{−1/2} is 2π/R_1, R_1² = (α+β)²+β² (inverse matrix, determinant 1). With R_2² = (α+β)²+α² we get k̂ = i(α+β)m_0,
+ m_0 = π[(α+0.7β)/R_1+(β+0.7α)/R_2]/(α+β) (the singularity at α+β = 0 is removable).
+Let σ = (α²+β²)^{1/2} (only in this proof), Y = −2αβ/σ² ∈ [−1,1], c_p = π(1+0.7/√2). As m_0 is even, symmetric and homogeneous of degree −1, m_0 = c_pσ^{−1}𝐍(Y); with K = 1−Y = (α+β)²/σ², Π = (2−3Y+(5/4)Y²)^{1/2} = R_1R_2/σ²
+ 𝐍(Y) = (1+0.7/√2)^{−1}Π^{−1}{(2K+1+2Π)^{1/2}−0.3((K+Y²/2−YΠ)/K)^{1/2}} = Σ_{k≥0}n_kY^k, n_0 = 1.
+The zeros of Π² are 1.2±0.4i. Since (K+½+Π)(K+½−Π) = ¼(1−Y²) and (K+Y²/2)²−Y²Π² = (1−Y)³(1+Y), the first radicand has no zero in |Y| < 1.264 and the second one only a double zero at Y = 1; so 𝐍 is holomorphic there and the power series converges for |Y| < 1.264.
+
+*The functions P_k.* Put λ_0 = 1, λ_1 = 5, P_0(z) = e^{−z} and for k ≥ 1
+ P_k(z) = Σ_{l=0,1}Σ_iv^{(l)}_{k,i}(z^i/i!)e^{−λ_lz}, with P_k(0) = n_k, P_k′(0) = 0. (16.1)
+For 1 ≤ k ≤ 20 the numbers v^{(1)}_{k,i} (i ≤ 2k−1) and v^{(0)}_{k,i} (2 ≤ i ≤ min(16,k)) are the rational numbers in the file `n028_B_blind_code/certificate.json` (denominator 10^{12}; v^{(1)}_{k,i} = 0 for k > 14), and v^{(0)}_{k,0}, v^{(0)}_{k,1} are determined by (16.1). For k > 20: v^{(1)} = 0, v^{(0)}_{k,0} = v^{(0)}_{k,1} = n_k, v^{(0)}_{k,2} = 2n_k−n_{k−1}+0.001a_k(0.82)^k, v^{(0)}_{k,i} = V_ia_k(0.87)^k for 3 ≤ i ≤ 16, with a_k = 4^{−k}binom(2k,k) and rational V_i > 0 from the file. Let M(z,Y) = Σ_kP_k(z)Y^k and
+ m_t(α,β) = c_pσ^{−1}M(tσ,Y), H(v,w,t) = (2π)^{−2}∬m_te^{i(αv+βw)}dαdβ (t > 0).
+
+*Regularity, (H1) first part, (H2).* The functions A_{l,i}(Y) = Σ_kv^{(l)}_{k,i}Y^k are holomorphic for |Y| < 1/0.87. In polar coordinates (α,β) = ϱ(cos θ,sin θ), S = v cos θ+w sin θ,
+ (16.2) H = (c_p/4π²)∫_0^{2π}Σ_{l,i}A_{l,i}(−sin 2θ)t^i(λ_lt−iS)^{−i−1}dθ.
+Let (v,w) = R(cos ω,sin ω). By Cauchy's theorem we may integrate over θ = ω+u−(i/5)sin u, 0 ≤ u ≤ 2π; there |Y| ≤ cosh(0.4) < 1.09 and Re(−iS) = R sin u sinh((1/5)sin u) ≥ 0, so |λ_lt−iS| ≥ c(t+R). This gives the asserted analyticity and homogeneity. For t = 0, R > 0, only i = 0 remains, ΣA_{l,0} = 𝐍; so H(·,·,0) is the inverse Fourier transform of m_0 outside 0, and (∂_v+∂_w)H(·,·,0) = k. Moreover ∂_tH(v,w,0) = (c_p/4π²)∫Σ_l(A_{l,1}−λ_lA_{l,0})(−iS)^{−2}dθ, and Σ_l(A_{l,1}−λ_lA_{l,0}) = Σ_kP_k′(0)Y^k = −1; as ∫cos^{−2}(θ−ω)dθ = 0 over this closed contour (primitive tan), ∂_tH(v,w,0) = 0.
+
+*(H3).* The Fourier transform of E is ∂_t²m_t−(α+β)²m_t = c_pσΣ_{k≥1}Y^ke_k(tσ), e_k = P_k″−P_k+P_{k−1} (since (α+β)² = σ²(1−Y)). By (16.1)
+ e_k(z) = Σ_{l,i}ε^{(l)}_{k,i}(z^i/i!)e^{−λ_lz}, ε^{(l)}_{k,i} = v^{(l)}_{k,i+2}−2λ_lv^{(l)}_{k,i+1}+(λ_l²−1)v^{(l)}_{k,i}+v^{(l)}_{k−1,i}.
+**All ε^{(l)}_{k,i} are ≥ 0, and ε^{(l)}_{k,i} = 0 for i > 2k−1.** (16.3) The second statement holds by the choice of the index sets. The first one is proved by the program `verify_potential.py` (function checkE) in ball arithmetic (library Arb) for k ≤ 340 with rigorous enclosures of n_k. For k ≥ 22, i ≥ 3 it follows from V_{i+2}−2V_{i+1}+V_i/0.87 > 0 (checked) and a_{k−1} ≥ a_k; for k ≥ 22, i = 0 ε = 0.001a_k(0.82)^k exactly. For k > 340, i = 1,2: |n_k| ≤ 7.61·(1.24)^{−k} (Cauchy's estimate on |Y| = 1.24, also in ball arithmetic), a_k ≥ 1/(2√k), and 1.24·0.87 > 1; the program checks that V_3 and V_4−2V_3 dominate the other terms.
+Now let f be real, bounded, with bounded support, g(α) = e^{iαx}f̂(α)/(2π). Replacing β by −β,
+ ∬E(x−y,x−z,t)f(y)f(z)dydz = c_p∬σΣ_kΣ_{l,i}ε^{(l)}_{k,i}(1/i!)(2αβ/σ²)^k(tσ)^ie^{−λ_ltσ}g(α)\overline{g(β)}dαdβ.
+Here σ^{1+i−2k}e^{−λ_ltσ} with 1+i−2k ≤ 0 is a completely monotone function of σ² (a product of the two such functions s^{−(2k−1−i)/2} and e^{−λ_lt√s}, s = σ²), so by Bernstein's theorem it is ∫_0^∞e^{−r(α²+β²)}dμ(r), μ ≥ 0. Hence every term is a nonnegative multiple of ∫|∫α^ke^{−rα²}g(α)dα|²dμ(r) ≥ 0. This is (H3).
+
+*(H1), second part.* P/c_p has the harmonic expansion 2πP(R cos ω,R sin ω,t)/c_p = Σ_{n≥0}C_n(R,t)cos(2n(ω−π/4)) with explicit coefficients (head of `verify_kernel.py`). By symmetry it is enough to consider |ω| ≤ π/4, and by homogeneity one of the numbers R, t equals 1. The program proves in ball arithmetic, with rigorous bounds for the harmonics n > 140, for the interpolation in ω and for the Taylor remainder in t:
+ R = 1, 0 ≤ t ≤ 0.02: ∂_t(2πP/c_p) ≥ 0.066 (and P = 0 for t = 0); R = 1, 0.02 ≤ t ≤ 1: 2πP/(c_pt) ≥ 0.003; R = 1, 1 ≤ t ≤ 10: 2πt²P/c_p ≥ 0.008; t = 1, R ≤ 1/10: 2πP/c_p ≥ 0.09.
+By homogeneity (degree −2) this is (H1). ∎
+
+*Remarks.* The output of the programs is in `verification_output.txt` (running time about one minute). `check_boundary.py` contains independent floating point checks: (∂_v+∂_w)H(·,·,0) = k and P = −∂_tH hold to 8–15 digits. By homogeneity |∂^aH| ≤ C(|v|+|w|+t)^{−1−|a|}, and |P| ≤ Ct(|v|+|w|+t)^{−3} by the first part of (H1). (16.4)
+
+## 17. Two functions that are proportional on P
+
+**Lemma 18.** Let n = 1, m = 2, b, c, d as in Section 16. There are absolute constants c_0 ∈ (0,1), C_0 ≥ 1 with the following property. Let P be an interval, λ ≥ 1, φ ≥ 0 on P, ∫_Pφ = 1, and let f_c, f_d ≥ 0 be bounded functions with bounded support, f_c = M_cφ, f_d = M_dφ on P (M_c, M_d > 0), ⟨f_c⟩_T⟨f_d⟩_T ≤ λ⟨f_c⟩_P⟨f_d⟩_P for all intervals T ⊃ P. Put Π_P = M_cM_d/|P|². Then there is F ⊂ P with |F| ≥ c_0λ^{−C_0}|P| such that at every x ∈ F
+ φ(x) ≥ c_0λ^{−C_0}|P|^{−1} or max_{j=c,d}|T_{bj}(f_c,f_d)(x)| ≥ c_0λ^{−C_0}Π_P.
+
+*Proof.* For b = 0 this is Lemma 16 with m = 2, because R^{(1)}+R^{(2)} = T_{01}+T_{02}. Let b = 1 (b = 2 is the same); c = 0, d = 2. We repeat the proof of Lemma 16 with the potential H = H_1; P = [0,1], M_c = M_d = 1, f_c(T)f_d(T) ≤ λ|T|², both factors ≥ 1 for T ⊃ P. Let
+ h(x,t) = ∬H(x−y,x−z,t)f_c(y)f_d(z)dydz, p = −h_t ≥ 0, q = h_x, E = h_xx+h_tt, u = p.v.∬k_1(x−y,x−z)f_c(y)f_d(z)dydz.
+So |u| ≤ C max_j|T_{bj}(f_c,f_d)|. Lemma 15(b),(d) hold for Z = p+iq, and also for Z = p+i(q+const), since only p_x = −q_t, p_t = q_x−E and p ≥ 0 were used. As in Lemma 15(c), by (16.4) and because P(v,w,t) is homogeneous of degree −2 and ∂_xH(·,0) = k is odd: for a.e. x p(x,t) → c_p′f_c(x)f_d(x), c_p′ = ∬P(v,w,1)dvdw, and q(x,t) → q(x,0) = p.v.∬k f_cf_d. By (H1) p(x,t) ≥ ct^{−2}∫_{|y−x|<t}f_c∫_{|z−x|<t}f_d.
+*The function E.* If dist(x,∂P) ≥ ϱ, then E_−(x,t) ≤ Cλϱ^{−3}, exactly as (15.2): the part with φ1_P in both places is ≥ 0 by (H3), and |E(v,w,t)| ≤ C(|v|+|w|+t)^{−3}.
+*The difference u−q(·,0).* Since k is the symmetrization of k_1, the parts of u and q(·,0) from (y,z) ∈ P×P coincide. So Δ := u−q(·,0) = ∬_{(P×P)^c}(k_1−k)f_cf_d, and as in (15.2) |Δ(x)−Δ(x′)| ≤ Cλϱ^{−3}|x−x′| if x, x′ and the interval between them have distance ≥ ϱ from ∂P. (17.1)
+
+**Case A: ∫_{[2ϱ,1−2ϱ]}φ ≥ ϱ.** Let u_0, u_∞ be the near and the far part of u as in Section 15. If |u_∞(½)| ≥ C_2λ, then |u| ≥ 1 on a set of measure ≥ ½. Otherwise |{x ∈ P: |u(x)|+c_p′φ(x)² > s}| ≤ C(λ/s)^{1/2} for s ≥ C_3λ. Let t_1 = c_4λ^{−1}ϱ⁵ and let x_0, I_0, A_0 ≥ ϱ/2, χ be as in Section 15, K = e^{C}/A_0² with a constant C such that ∫χlog|1+KZ(x,t_1)|dx ≥ 10t_1, where now **Z = p+i(q+Δ(x_0))**. As in Section 15 (the term with E_− is ≤ K·4t_1²·Cλϱ^{−3} ≤ t_1) ∫χlog|1+KZ(x,0)|dx ≥ 5t_1. By (17.1) Z(x,0) = c_p′φ(x)²+i(u(x)+η(x)) with |η| ≤ Cλϱ^{−3}t_1 on supp χ, so K|η| ≤ Cλϱ^{−5}t_1 ≤ 1/8 if c_4 is small. The rest of Case A is unchanged: F = {|x−x_0| ≤ 2t_1: K|Z(x,0)| > ½} has measure ≥ cλ^{−C}, and on F c_p′φ²+|u| ≥ 3/(8K) ≥ cϱ².
+
+**Case B: ∫_{[2ϱ,1−2ϱ]}φ < ϱ.** The reflection x → −x changes only the signs of the kernels; so let ∫_{[0,2ϱ)}φ ≥ ⅜. Now let u = T_{10}(f_0,f_2), with the kernel K_{10} = v(v²+(v−w)²)^{−3/2}. Let K_2 = C_5λ^{1/2}, ρ = c_6λ^{−1}, J = (ρ,2ρ), J′ = (K_2ρ,2K_2ρ), 2K_2ρ ≤ ¼, ϱ ≤ ρ/8. With the notation of Section 15, Case B:
+(1) The term with ℓ_0, ℓ_2 is L(x) = ∬K_{10}ℓ_0ℓ_2 ≥ 0, since v > 0. For x ∈ J the points y,z ∈ [0,2ϱ) give L(x) ≥ c_7ρ^{−2}. For x ∈ J′ L(x) ≤ ∬v^{−2}ℓ_0ℓ_2 ≤ (K_2ρ/2)^{−2}·9λ ≤ ½c_7ρ^{−2} if C_5 is large.
+(2) The terms with some r_i and no μ_i are ≤ Cλ, because D ≥ |w|/√2 and D ≥ |v|.
+(3) The terms with some μ_i are ≤ (c_7/32)ρ^{−2} outside a set of measure ≤ Cρ(ϱλ)^{1/2} ≤ ρ/4.
+(4) The far part of u varies by ≤ Cλ on P.
+As Cλ ≤ (c_7/16)ρ^{−2} for small c_6, u(x)−u(x′) ≥ ¼c_7ρ^{−2} for x ∈ J, x′ ∈ J′ outside the exceptional set, and |u| ≥ c on a set of measure ≥ ρ/2 in J or in J′. ∎
+
+## 18. Proof of Claim 7
+
+**Theorem (Claim 7 with one logarithm).** Let n = 1, m = 2. Then ‖𝒜_{𝒮,2}‖ ≤ C log(e+[w⃗])[w⃗]^{1/(pψ_2)}N_2(w⃗).
+The second inequality of Claim 7 follows, since [w⃗]^{1/p} = A ≤ CN_2 (Lemma 11) and N_2 ≥ c: ‖𝒜_{𝒮,2}‖ ≤ CN_2^{1+1/ψ_2}log(e+N_2).
+
+*Parameters.* Fix b, the level a; c, d are the other indices; a_+ = 1+log_2A−a ≥ 1, Lo = 1+log_2A. λ = C_{13}a_+² as in the proof of Claim 1. Let ϑ ∈ (0,¼] be a small number depending only on p_0, p_1, p_2. **Lemma 11 holds with (1−ϑ)^k instead of (3/4)^k and θ = ϑ/128** (in its proof ¼ becomes ϑ; 4²(1−ϑ)² ≥ 9); then the constants depend on ϑ. Lemma 12 holds with these changes: with "spread" defined by σ_i(Z_P) ≥ ε′σ_i(P), ε′ = ½ε_k, ε_k := θ(1−ϑ)^k, one needs ε_k4^{2k}(1−ϑ)^{3k} ≥ c, which is true. If k(P) = k for some P of the level a, then 9^k2^a ≤ A, so k ≤ a_+. We call a number *harmless* if it is ≤ C(λ(1+k))^C(1−ϑ)^{−C_*k}, where C, C_* depend only on the p_i (C may also depend on ϑ, C_* may not). A harmless number is ≤ C2^{a_+/16} if ϑ is small. We take ε = c_8λ^{−C_6}ε_k², η_1 = c_8λ^{−C_6}, s = 2k+8+⌈C_6log_2(2λ)⌉ with C_6 large, then c_8 small; 1/ε, 1/η_1, s are harmless.
+
+*Division.* By Lemma 7 the bad cubes of 𝒫_b contribute ≤ C_7λ^{−1}X. Divide the good cubes of 𝒫_b into a harmless number (for every k) of sets 𝒬 such that on 𝒬: k(P) = k and e(P,b) are fixed; P′ ⊊ P implies ℓ(P′) ≤ 2^{−s}ℓ(P) (residue classes of log_2ℓ(P)); Σ_{P′∈𝒬,P′⊊P}|P′| ≤ η_1|P| (by [LN, Lemma 6.6] a 2-Carleson set is a union of ⌈1/η_1⌉ sets that are (1+η_1)-Carleson). For P ∈ 𝒬 let ch(P) be the set of the maximal P′ ∈ 𝒬, P′ ⊊ P, and
+ ρ(P) = (σ_c(P)σ_d(P))^{1/2}. P is *loose* if Σ_{P′∈ch(P)}ρ(P′) ≤ (1−ε)ρ(P), otherwise *tight*.
+
+**Lemma 19 (loose cubes).** Σ_{P∈𝒬 loose}λ_P ≤ H·Lo·N·2^{a/ψ_2} with a harmless H.
+
+*Proof.* Let ℒ be the set of the loose cubes, a forest by inclusion. The children in ℒ of R ∈ ℒ lie in cubes of ch(R), and Σρ(P_j) ≤ ρ(∪P_j) for disjoint P_j by Cauchy–Schwarz. So Σ_{P child of R in ℒ}ρ(P) ≤ (1−ε)ρ(R), and Σ_{P^{[K]}=R}ρ(P) ≤ e^{−εK}ρ(R) for the K-th generation below R. Let K be the smallest integer with e^{−εK} ≤ (C_{16}A^{C_{16}})^{−1}; K ≤ (harmless)·Lo. Let ℒ^{top} be the set of the P ∈ ℒ with less than K strict ancestors in ℒ. If P has at least K, R = P^{[K]}, let P ∈ ℒ^c if σ_c(P)/σ_c(R) ≤ σ_d(P)/σ_d(R), and P ∈ ℒ^d otherwise. Then
+ Σ_{P∈ℒ^c,P^{[K]}=R}σ_c(P)/σ_c(R) ≤ Σρ(P)/ρ(R) ≤ e^{−εK}, and similarly for ℒ^d, σ_d.
+As in the proof of Lemma 13, ℒ^c is σ_c-Carleson and ℒ^d is σ_d-Carleson with constant B = K+1, and ℒ^{top} is Carleson for σ_c and σ_d with constant K. So each of the three sets, called 𝒬′, is Carleson with constant B for the indices of a set 𝒞 ∋ b with |𝒞| ≥ 2.
+If e(P,b) ∈ 𝒞, Lemma 12(b) gives Σ_{𝒬′}λ_P ≤ CB^{1/2}N. Otherwise 𝒞 = {b,i}, e(P,b) = i_0 is the third index. Let Ψ = 2+2s_{i_0} if p_{i_0} ≤ 2, and Ψ = 2+p_{i_0}s_{i_0} = 1+p_{i_0} if p_{i_0} > 2; with F_P = P_*∩E_P and ζ_i as in Section 7 every P satisfies
+ (α) ζ_i^{s_i} ≥ c2^{−a/Ψ} for some i ∈ 𝒞, or (β) ζ_{i_0}^{ν} ≥ c2^{−a/Ψ}, ν = ½ if p_{i_0} ≤ 2, ν = 1/p_{i_0} if p_{i_0} > 2,
+because Πζ_i^{s_i} ≥ c2^{−a} and 2+s_{i_0}/ν = Ψ. The P with (α) contribute ≤ CBN2^{a/Ψ} as in the proof of Claim 4. The P with (β) form a σ_{i_0}-Carleson set with constant C2^{a/(νΨ)}. If p_{i_0} ≤ 2, Lemma 12(b) gives the bound CN2^{a/Ψ}. If p_{i_0} > 2, Hölder's inequality gives
+ Σλ_P = ΣA_PΠ_iη_i(P) ≤ 2^{a+1}Π_i(Ση_i(P)^{p_i})^{1/p_i} ≤ C2^aB·2^{a/Ψ} ≤ CBN2^{a/Ψ}, since 2^a ≤ A_{P^♮} ≤ CN.
+**Ψ ≥ ψ_2:** if p_{i_0} ≤ 2, then p_min ≤ 2 and Ψ = 4−2/p_{i_0} ≥ 4−2/p_min = ψ_2. If p_{i_0} > 2 ≥ p_min, then Ψ > 3 ≥ 4−2/p_min = ψ_2. If p_min > 2, then Ψ ≥ 1+p_min ≥ ψ_2. ∎
+
+**Lemma 20 (tight cubes).** Let P ∈ 𝒬 be tight. (a) c and d are both spread in P. (b) There is F_P ⊂ P∖∪_{P′∈ch(P)}P′ with |F_P| ≥ cλ^{−C}|P| such that for large M (Section 6) max_{j=c,d}|T_{bj}(g_c^P1_{U_M},g_d^P1_{U_M})| ≥ cλ^{−C}⟨σ_c⟩_P⟨σ_d⟩_P on F_P.
+
+*Proof.* For P′ ∈ ch(P) let r_i(P′) = σ_i(P′)/σ_i(P), i = c,d. Then Σ(r_cr_d)^{1/2} > 1−ε, Σr_i ≤ 1. So Σr_i ≥ (1−ε)² ≥ 1−2ε, Σ(√r_c−√r_d)² ≤ 2ε, and
+ (18.1) Σ_{P′}|r_c−r_d| ≤ (Σ(√r_c−√r_d)²)^{1/2}(Σ(√r_c+√r_d)²)^{1/2} ≤ (8ε)^{1/2}.
+(a) Let e = e(P,b), say e = c, σ_c(q_e) ≥ ε_kσ_c(P). The P′ ∈ ch(P) that meet q_e lie in Z_P, since ℓ(P′) ≤ w. For them Σr_c ≥ ε_k−2ε, so Σr_d ≥ ε_k−2ε−(8ε)^{1/2} ≥ ½ε_k, because ε ≤ c_8ε_k². So σ_d(Z_P) ≥ ½ε_kσ_d(P), and σ_c(Z_P) ≥ ε_kσ_c(P).
+(b) By scaling let |P| = 1. Let G_i = g_i^P1_{U_M}, κ_i = ∫_PG_i (→ σ_i(P) as M → ∞), φ = (Σr_c)^{−1}Σ_{P′}r_c(P′)|P′|^{−1}1_{P′}, f_i = κ_iφ on P and f_i = G_i outside P. For T ⊃ P ∫_Tf_i = ∫_TG_i ≤ g_i^P(T); as P is good, Π⟨f_i⟩_T ≤ 4λΠ⟨f_i⟩_P for large M. Lemma 18 (with 4λ) gives F ⊂ P. Outside ∪ch(P) φ = 0, so there the second alternative of Lemma 18 holds: max_j|T_{bj}(f_c,f_d)| ≥ s_* := cλ^{−C_0}κ_cκ_d on F∖∪ch(P).
+*Comparison.* Let δ_i = G_i−f_i; it lives on P and ∫δ_i = 0. Write δ_i = δ_i′+δ_i″, δ_i′ = Σ_{P′∈ch(P)}(G_i−⟨G_i⟩_{P′})1_{P′}. Then ∫_{P′}δ_i′ = 0, ∫δ_i″ = 0, and by (18.1) ‖δ_i″‖_1 ≤ Cε^{1/2}κ_i for large M. We have T(G_c,G_d)−T(f_c,f_d) = T(δ_c,G_d)+T(f_c,δ_d), T = T_{bj}. Consider the first term (the second one is similar); normalize κ_c = κ_d = 1. As P is good and g_c^P(T) ≥ σ_c(P), ∫_TG_d ≤ Cλ|T|² for T ⊃ P. (18.2) Let G_d = g′+g″, g′ = G_d1_{3P}, x ∈ P.
+(i) *g″.* The kernel has derivatives O(D^{−3}). As ∫δ_c″ = 0 and ∫_{P′}δ_c′ = 0, (18.2) gives |T(δ_c,g″)(x)| ≤ CΣ_{r≥0}2^{−3r}(ε^{1/2}+max|P′|)λ2^{2r} ≤ Cλ(ε^{1/2}+2^{−s}).
+(ii) *δ_c″, g′.* By the weak type inequality |T(δ_c″,g′)| ≤ s_*/16 outside a set of measure ≤ C(ε^{1/2}λ/s_*)^{1/2}.
+(iii) *δ_c′, g′.* Let K_3 ≥ 4, y_{P′} the centre of P′, and x ∉ ∪K_3P′. With κ_{P′} = ∫_{P′}G_c and A = |x−y_{P′}| ≥ K_3|P′|/2 the part of P′ is at most
+ C|P′|κ_{P′}∫g′(z)(A+|x−z|)^{−3}dz ≤ C|P′|κ_{P′}A^{−2}Mg′(x) ≤ CK_3^{−1/2}Mg′(x)·κ_{P′}|P′|^{1/2}A^{−3/2}.
+The sum W(x) of the last factors over P′ (restricted to A ≥ K_3|P′|/2) satisfies ∫W ≤ CΣκ_{P′} ≤ C, and ‖g′‖_1 ≤ Cλ. So for β ∈ (0,1) |T(δ_c′,g′)| ≤ CK_3^{−1/2}λβ^{−2} outside ∪K_3P′ and a set of measure ≤ Cβ.
+Now choose β = c|F|, then K_3 as a power of λ times a constant so that the bound in (iii) is ≤ s_*/16, then C_6 so large and c_8 so small that the bounds in (i) are ≤ s_*/16, the measure in (ii) is ≤ |F|/16 and |∪K_3P′| ≤ K_3η_1 ≤ |F|/8. For the remaining points of F max_j|T_{bj}(G_c,G_d)| ≥ s_*/2. They form F_P. ∎
+
+**Lemma 21.** Σ_{P∈𝒬 tight}λ_P ≤ H N 2^{a/(3+2/p_b)} with a harmless H.
+
+*Proof.* Let 𝒬^t be the set of the tight cubes, F_P as in Lemma 20, ζ_i(P) = σ_i(F_P)/σ_i(P). The sets F_P ⊂ P∖∪{P′ ∈ 𝒬: P′ ⊊ P} are disjoint.
+*(T_b).* With the random functions ψ_c, ψ_d of Section 6 and u_j = T_{bj}(ψ_cσ_c,ψ_dσ_d) we have, as in (6.1), E|u_j(x)|^{p_b′} ≥ (h_c(P)h_d(P)|T_{bj}(g_c^P1_{U_M},g_d^P1_{U_M})(x)|)^{p_b′} for P ∈ 𝒬^t. Since X_b(P) = σ_b(F_P)^{1/p_b′}h_c(P)h_d(P)⟨σ_c⟩_P⟨σ_d⟩_P, Lemma 20(b) and E‖u_j‖^{p_b′} ≤ CN^{p_b′} give (Σ_{P∈𝒬^t}X_b(P)^{p_b′})^{1/p_b′} ≤ Cλ^CN. By Hölder's inequality and (3.1) Σ_{P∈𝒬^t}ζ_b^{s_b}λ_P = ΣX_b(P)η_b(P) ≤ Cλ^CN. (18.3)
+*Summation.* By Lemma 2(a) Πζ_i^{s_i} ≥ (|F_P|/|P|)²/A_P ≥ cλ^{−C}2^{−a}. Let Ψ = 1+2(s_c+s_d) = 1+2(2−s_b) = 3+2/p_b. So for every P one of the numbers ζ_b^{s_b}, ζ_c^{1/2}, ζ_d^{1/2} is ≥ c(λ^{−C}2^{−a})^{1/Ψ} =: τ_1. For the P with ζ_b^{s_b} ≥ τ_1 use (18.3). The P with ζ_i^{1/2} ≥ τ_1, i = c or d, form a σ_i-Carleson set with constant τ_1^{−2}, because the F_P are disjoint, and i is spread in P by Lemma 20(a); so Lemma 12(a) gives Σλ_P ≤ CNτ_1^{−1}. ∎
+
+**End of the proof.** 3+2/p_b ≥ 3+2/p_max ≥ ψ_2: for p_min > 2 by the definition, for p_min ≤ 2 because ψ_2 = 4−2/p_min ≤ 3. So for every level a and every b, adding over 𝒬 and k ≤ a_+,
+ Σ_{P∈𝒫_b}λ_P ≤ C_7λ^{−1}X+C2^{a_+/8}Lo N2^{a/ψ_2}
+(the product of the harmless factors, the number of the sets 𝒬 and the sum over k ≤ a_+ is again harmless; ϑ is chosen after C_*). Now λ = λ_a = C_{13}a_+² as in the proof of Claim 1. By (9.2), since ψ_2 ≤ 4 (p_min ≤ 3) and hence ⅛ < 1/ψ_2,
+ X ≤ ½X+C Lo NΣ_{0≤a≤log_2A}2^{a_+/8}2^{a/ψ_2} ≤ ½X+C Lo N A^{1/ψ_2},
+and X < ∞. As A = [w⃗]^{1/p}, this is the theorem. ∎
+
+**Consequence (c)** (Λ > 1). The upper bound is Claim 7. If p_min ≤ 2, then ψ_2 = 2+2β_min, and Claim 5 with m = 2 gives the lower bound; if p_min > 2, Claim 6 with m = 2 gives it for both numbers 1+p_min and 3+2/p_max. For p ≥ 2 p_min = p′ (Section 13), ψ_2 = 4−2/p′ = 2+2/p, pψ_2 = 2p+2; for p_1 = p_2 = 4, p = 2: 1/6. ✓
+
+## 19. Summary: what differs from the statements, and what was not checked
+
+*Stronger than stated.* Claim 3 holds with log(e+N_1) instead of its square; Claim 4 with log(e+[w⃗]) instead of (log(e+[w⃗]))^m; Claim 7 with log(e+[w⃗]) instead of its square, and the second inequality of Claim 7 with log(e+N_2) instead of its cube; Claim 8 with ∫_Q instead of ∫_ℝ on the right side. Claims 1, 2, 5, 6 are proved as stated. No claim was refuted.
+*A condition for the consequences.* (a), (b), (c) hold for Λ > 1. For Λ = 1 the infimum is smaller (remark at the beginning of Section 11).
+*Main ideas.* (i) The symmetric form with m+1 weights, Πσ_i^{s_i} = 1; the m+1 dual tests (T_i) and Hölder's inequality (Lemma 5). (ii) The test (T_b) for the index b with the smallest stopping cube: a lower bound for the output function on two sides of the slab that carries all other masses (Lemma 8); if a mass lies outside the slab, either all masses are spread (square function, Lemma 9) or two masses are separated on many scales, which gives a second Carleson index (Lemma 10). (iii) For all components, in every cube a smaller cube with two separated masses and a characteristic that is larger by the factor 3^{km} (Lemma 11). (iv) For n = 1, m = 2: loose cubes give a second Carleson index (Lemma 19), in tight cubes the two masses are almost proportional, and then an identity for the harmonic-type extension Z = p+iq gives the output function (Lemmas 15, 16, 18).
+*Computer-assisted part.* Only (16.3) and the lower bound for P in (H1), for b = 1, 2. For b = 0, and so for Claims 1–6 and 8, no computation is used.
+*Not checked independently:* the correctness of the ball arithmetic library; the quoted theorems ([GT]: strong and weak type bounds and maximal truncations of multilinear Calderón–Zygmund operators; [LN]: Theorem 3.1, Remark 3.2, Lemma 6.6; Burkholder's, Khintchine's and Bernstein's theorems). The numbers of the statements in [LN] are those of the arXiv version, as used in [EW]. The elementary facts (N1)–(N5) are taken from [EW, Section 8.1]; I went through them again, also for the additional nodes D_{(h)}.
+*How it was checked.* All sections were read a second time after they had been written, with the exponents recomputed; the programs were run again from a copy of the code folder with the same result. This second reading was done by the same author; it does not replace an independent referee.
+
+Finished 29 December 2026, 11:06 PM PST.

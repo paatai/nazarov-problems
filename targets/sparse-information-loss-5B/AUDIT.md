@@ -4,13 +4,13 @@ Curated by Paata Ivanisvili
 
 **Question.** A. K. Lerner, F. Nazarov, *Intuitive dyadic calculus: the basics*, Expo. Math. 37 (2019), Section 14: "How much information will be lost on this way?", in the setting of Theorem 17.1 there: weights w_1, …, w_m, v = Πw_i^{p/p_i}, the joint characteristic [w⃗], norms L^{p_1}(w_1)×…×L^{p_m}(w_m) → L^p(v), p > 1. The readers of the status panels (`catalog/recheck/panel_10.md`, `panel_12.md`) had named this case as missing (M3).
 
-## Verdict (29 December 2026, 21:51 PT): everything except the upper bound of Theorem 3 has passed both checks. Status of N028: solved, by the vote of a panel (3:0), see the last section
+## Verdict (29 December 2026, 23:23 PT): all claims have passed the hostile audit and the blind reconstruction. Status of N028: solved, by the vote of a panel (3:0), see the last section
 
 p_min, p_max = the smallest and the largest of p′, p_1, …, p_m; N_1 = largest norm of R_1^{(1)}, …, R_1^{(m)}, N_2 = largest norm of all components R_j^{(i)} of the m-linear Riesz transforms.
 
 1. **One direction (N_1), n ≥ 2, all p > 1.** The best exponent of [w⃗] is 1/(mp+min(p−1, p/max p_i)), attained. The best power of N_1 is 1+1/m, up to a logarithm in the upper bound. For m = 2, p = 2, p_1 = p_2 = 4: 2/9 (one weight: 1/5).
 2. **All components (N_2), m ≥ 3, p_min ≤ 2** (so for all p ≥ 2). The best exponent is 1/(p(m+2−2/p_min)), that is 1/(mp+2) for p ≥ 2.
-3. **All components, m = 2, n = 1.** The best exponent is 1/(pψ_2), ψ_2 = 4−2/p_min or min(1+p_min, 3+2/p_max). *The upper bound (Claim 7) has only one check so far, the hostile audit.*
+3. **All components, m = 2, n = 1.** The best exponent is 1/(pψ_2), ψ_2 = 4−2/p_min or min(1+p_min, 3+2/p_max). *The upper bound (Claim 7) has two different proofs; the blind reconstruction uses another auxiliary function and its own programs.*
 4. **Without exact exponent:** all components for m = 2, n ≥ 2 (for p ≥ 2 between 1/(2p+2) and 1/(2p+2p/max p_i)), and for m ≥ 3, p_min > 2.
 
 ## Files
@@ -20,7 +20,7 @@ p_min, p_max = the smallest and the largest of p′, p_1, …, p_m; N_1 = larges
 | `constructor_B.md` | d783d3b0ce14e9d7b3d3c949bb4fdaab | audited text |
 | `audit_hostile_B.md` (= `EX/n028_B_audit_hostile.md`) | 6f1f4076236b09a3fbf8d61d6d6a7ee0 | hostile audit, final 20:25 PT; programs in `EX/n028_B_audit_code/` |
 | `blind_statements_B.md` | d97889322b0c2437ebedf3d614ee7989 | statements given to the blind reader |
-| `blind_reconstruction_B.md` (= `EX/n028_B_blind_reconstruction.md`) | 0329b7eeda07dc211f29f043f3531542 | level 1; state of 21:37 PT, Claim 7 not finished |
+| `blind_reconstruction_B.md` (= `EX/n028_B_blind_reconstruction.md`) | e23309664b7edd93103208079a0a87dd | level 1, finished 23:06 PT; all claims proved; programs in `n028_B_blind_code/` |
 
 ## Verdicts, claim by claim
 
@@ -32,10 +32,10 @@ p_min, p_max = the smallest and the largest of p′, p_1, …, p_m; N_1 = larges
 | 4: upper bound against N_2 | Theorem 2(a) | VALID WITH FIXES (issue 3), with (log)^m | PROVED, with one logarithm | correct, one logarithm |
 | 5: sharpness, p_min ≤ 2 | Theorem 2(b) | VALID | PROVED | correct |
 | 6: examples, p_min > 2 | Theorem 2(c) | VALID | PROVED | correct |
-| 7: m = 2, n = 1 | Theorem 3 | VALID, with (log)², (log)³ | **in progress** | correct, one logarithm |
+| 7: m = 2, n = 1 | Theorem 3 | VALID, with (log)², (log)³ | PROVED, with one logarithm in both inequalities; computer-assisted for one auxiliary function | correct, one logarithm |
 | 8: maximal function | not in the paper | VALID WITH FIXES (issue 1) | PROVED, even with ∫_Q on the right side | replaced, see below |
 | Consequences (a), (b) | Corollary 4 | VALID | confirmed for Λ > 1 | correct |
-| Consequence (c) | Corollary 4 | VALID | open (needs Claim 7) | correct |
+| Consequence (c) | Corollary 4 | VALID | confirmed for Λ > 1 | correct |
 
 **The integrator made the hostile audit himself.** So the last column is not an independent third reading. The paper auditors should be readers who have not worked on part B.
 
@@ -63,7 +63,7 @@ Paper: `paper/sparse-information-loss-different-weights/main.tex`.
 | Corollary 4, Section 7.3 | integrator | splitting for 1 < Λ < 2 |
 | Appendix A | hostile audit | interval arithmetic |
 
-**Read by one person only:** the change to one logarithm, in the form printed in the paper. For Theorems 1(b) and 2(a) the *statement* with one logarithm is confirmed by the blind reconstruction, for Theorem 3 it is not. If a reader finds an error there, the audited powers (2, m, and 2 and 3) remain. The exponents do not depend on this.
+**The change to one logarithm**, in the form printed in the paper, was not part of the hostile audit. Both paper auditors read it and found it correct. The *statement* with one logarithm is confirmed by the blind reconstruction for Theorems 1(b), 2(a) and 3. The exponents do not depend on this.
 
 **Material that was not used.** The blind reader has one family of examples for Claims 5 and 6 together (his Proposition 14, for every division of the m+1 functions into "core" and "peaks"). It would replace Propositions 5.4 and 7.1. The audited examples were kept, because their text is checked line by line.
 
@@ -77,7 +77,7 @@ Known before: that all components bounded implies the sparse operators bounded, 
 
 `problems/N028-*/problem.tex`: first page, Theorem 13 with an outline, credits, open list. The marks for the state of the checks are explained in `SHEET_READY.txt`.
 
-Recorded 29 December 2026, 21:30 PT, by the integrator. To be changed when Claim 7 is finished: the verdict, row 7 and the row "Consequence (c)", and the md5 of the blind reconstruction.
+Recorded 29 December 2026, 21:30 PT, by the integrator. Changed after the end of the blind reconstruction (29 December 2026, 23:06 PT): the verdict, item 3, row 7, the row "Consequence (c)", the md5 and the paragraph on one logarithm.
 
 ## Status panel, 29 December 2026: "solved", 3:0
 

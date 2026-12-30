@@ -35,8 +35,7 @@
 \textbf{Source:} A.~K. Lerner and F.~Nazarov, \emph{Intuitive dyadic calculus: the basics}, Expo.\ Math.\ \textbf{37} (2019), no.~3, 225--265; DOI 10.1016/j.exmath.2018.01.001; arXiv:1508.05639. Location: \S14 ``Elementary weighted theory of sparse multilinear forms'', opening paragraph, p.~42 (arXiv PDF).\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
 % HEADER: "solved" by the vote of a status panel (3:0, 29 December 2026; catalog/recheck/panel_N028_A.md, _B.md, _C.md). The words "open-ended question", the credit "known in substance" and the list "Not decided" are conditions of the panel. Keep them next to the label.
-% CHECKS: the dagger marks one item, the upper bound in Theorem t:diff(c) (m=2, n=1), Claim 7 of the statements file. When its blind reconstruction is finished, remove: the words about the dagger in the next line, the daggers in the table (two), in the example and in the note below the table, the words in the first line of Section 3, and the dagger and the last sentences at Theorem t:diff(c).
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction; one item, marked $\dagger$: hostile audit passed, blind reconstruction not finished) --- solved: an open-ended question, answered for target exponents $p>1$. For all Calder\'on--Zygmund operators together nothing is lost (known in substance). Against the natural families of $m$-linear Riesz transforms a power of the characteristic of the weights is lost; we find the exact exponent, except in the following cases.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: an open-ended question, answered for target exponents $p>1$. For all Calder\'on--Zygmund operators together nothing is lost (known in substance). Against the natural families of $m$-linear Riesz transforms a power of the characteristic of the weights is lost; we find the exact exponent, except in the following cases.
 
 \smallskip\noindent\textbf{Not decided:} (1) All components of the Riesz transforms together, different weights, $m=2$, $n\ge2$. This is the most usual bilinear case; for $p=2$, $p_1=p_2=4$ the exponent lies between $\frac16$ and $\frac15$. (2) The same for $m\ge3$ if $\min(p',p_1,\dots,p_m)>2$, $p'=\frac p{p-1}$; then $p<2$. (3) All components together, one weight, $n\ge2$, $p<2$ and $mp<2+p'$. (4) Target exponents $p\le1$; matrix weights.
 
@@ -48,13 +47,13 @@
 \hline
 maximum over & one weight: $w_i=w$, $p_i=mp$ & different weights\\ \hline
 $R_1^{(1)},\dots,R_1^{(m)}$, $n\ge2$ & $1/(mp+\min(1,p-1))$, attained & $1/(mp+\min(p-1,\,p/\max p_i))$, attained\\ \hline
-\rule{0pt}{2.7ex}all $R_j^{(i)}$, $p\ge2$ & $1/(mp+2)$ & $1/(mp+2)$, if $m\ge3$, or $m=2$, $n=1\,^\dagger$\\ \hline
+\rule{0pt}{2.7ex}all $R_j^{(i)}$, $p\ge2$ & $1/(mp+2)$ & $1/(mp+2)$, if $m\ge3$, or $m=2$, $n=1$\\ \hline
 \rule{0pt}{2.7ex}all $R_j^{(i)}$, $p<2$ & $\max\bigl(\frac1{mp+p'},\frac1{2mp+p-2}\bigr)$, & $1/\bigl(p\,(m+2-2/p_{\min})\bigr)$, if $p_{\min}\le2$ and\\[-0.4ex]
- & if $n=1$ or $mp\ge2+p'$ & ($m\ge3$, or $m=2$, $n=1\,^\dagger$)\\ \hline
+ & if $n=1$ or $mp\ge2+p'$ & ($m\ge3$, or $m=2$, $n=1$)\\ \hline
 \end{tabular}
 \end{center}
 
-\noindent $^\dagger$ The upper bound for $m=2$, $n=1$ has one check so far. In the last two lines the exponents are exact up to powers of $\log[\vec w]$. For $p_{\min}>2$ see Theorem~\ref{t:diff}. \emph{Example:} $m=2$, $p=2$, $p_1=p_2=4$. Against the operators in one direction the loss is $[w]^{1/5}$ for one weight and $[\vec w]^{2/9}$ for two different weights. Against all components it is $[w]^{1/6}$ for one weight, and also for two different weights if $n=1$.$^\dagger$
+\noindent In the last two lines the exponents are exact up to powers of $\log[\vec w]$. For $p_{\min}>2$ see Theorem~\ref{t:diff}. \emph{Example:} $m=2$, $p=2$, $p_1=p_2=4$. Against the operators in one direction the loss is $[w]^{1/5}$ for one weight and $[\vec w]^{2/9}$ for two different weights. Against all components it is $[w]^{1/6}$ for one weight, and also for two different weights if $n=1$.
 
 \smallskip\noindent\emph{Functions without weight.} If two of the $m$ functions carry no weight (and have exponents greater than $1$), nothing is lost, already for one operator. If $m=2$ and one function carries no weight, the loss against $R_1^{(1)},R_1^{(2)}$ is at most of the order $(\log[w])^{1/2}$; for $n\ge2$, $p=2$ this is attained. \emph{Linear operators, $m=1$.} For two weights the loss can be infinite. For one weight exactly one logarithm of $[w]_{A_p}$ is lost against all normalized operators with $T1=T^*1=0$, and an exactly known power against a finite family of homogeneous real-analytic kernels. For $p=2$ it is $[w]^{1/4}$ for the Hilbert transform, and also for all Riesz transforms together, and $[w]^{1/2}$ for one Riesz transform in dimension $n\ge2$.
 
@@ -127,7 +126,7 @@ some precise versions of the question.
 \end{itemize}
 
 \section{Our progress}\label{sec:ours}
-verified (passed hostile audit and blind reconstruction; for the upper bound in Theorem~\ref{t:diff}(c) the hostile audit is finished and the blind reconstruction is not) --- solved: an open-ended question; the answer and the cases that are not decided are on the first page. The main results on $m$-linear operators are Theorems~\ref{t:diag} (one weight) and~\ref{t:diff} (different weights); they are summarized there. Proposition~\ref{p:mod} was found later; its proof
+verified (passed hostile audit and blind reconstruction) --- solved: an open-ended question; the answer and the cases that are not decided are on the first page. The main results on $m$-linear operators are Theorems~\ref{t:diag} (one weight) and~\ref{t:diff} (different weights); they are summarized there. Proposition~\ref{p:mod} was found later; its proof
 was checked line by line by one independent reader and again in two audits of the paper named at the end of this section. Two further statements, which have one proof and no blind reconstruction, are marked.
 
 \medskip\noindent\textbf{Notation.} All cubes have sides parallel to the axes; $\ell_Q$ is the side of $Q$, and $tQ$ is the concentric cube with side $t\ell_Q$. A
@@ -353,14 +352,14 @@ and neither $\gamma_*$ nor $\beta$ can be lowered. For $n\ge2$ the same two boun
 
 \noindent For $p=2$ the best exponents of $[w]_{A_{2m}}$ are $\frac1{2m+1}$ against $R_1^{(1)},\dots,R_1^{(m)}$, $n\ge2$, and $\frac1{2m+2}$ against all components (the lower bound for all components has a power of $\log[w]_{A_{2m}}$ in the denominator). For $m=1$ these formulas give the exponents $\frac13$ and $\frac14$ of Theorem~\ref{t:class3}. For $m=1$ and one Riesz transform in dimension $n\ge2$ the exponent is $\frac12$; for $m\ge2$ two components in the
 same direction are enough for the smaller loss in (a). \emph{How this was checked.} The hostile audit and the blind reconstruction cover the theorem with a weaker logarithm in two places: with $(\log(e+N))^2$ in (a), and with a factor $\log(e+N_2)$ in the second bound of (b) for $p>2$. The stronger forms stated here were found in the blind
-reconstruction and were checked by one further reader and in two audits of the paper named at the end of this section. The upper bounds in (d) and Theorem~\ref{t:llogl} below were found later; they have passed a second hostile audit and a second blind reconstruction. The lower bounds in (d) are those of the paper.
+reconstruction and were checked by one further reader and in two audits of the paper named at the end of this section. The upper bounds in (d) and Theorem~\ref{t:llogl} below were found later; they have passed a second hostile audit and a second blind reconstruction. The hostile audit covers Theorem~\ref{t:llogl} only with the double interval on the right side; the form stated here was read in the two audits of the paper on this theorem (see the end of this section). The lower bounds in (d) are those of the paper on Theorem~\ref{t:diag}(a)--(c).
 
 \noindent Part (d) rests on an $m$-linear version of the $L\log L$ theorem for the Hilbert transform, which may be of independent interest.
 
 \begin{theorem}[an $m$-linear $L\log L$ theorem on the line]\label{t:llogl}
-Let $n=1$ and $m\ge2$. Let $I$ be an interval, $2I$ the concentric interval of twice the length, and let $f\ge0$ be bounded, $f=0$ outside $2I$, and not identically zero. Then
+Let $n=1$ and $m\ge2$. For every bounded interval $I$ and every bounded function $f\ge0$ on $\R$ with bounded support and $\int_If\,dx>0$
 \[
-\int_If\log\Bigl(e+\frac f{\langle f\rangle_{2I}}\Bigr)dx\le C(m)\Bigl(\int_{2I}|R_1^{(1)}(f,\dots,f)|^{1/m}dx+\int_{2I}f\,dx\Bigr).
+\int_If\log\Bigl(e+\frac f{\langle f\rangle_I}\Bigr)dx\le C(m)\Bigl(\int_I|R_1^{(1)}(f,\dots,f)|^{1/m}dx+\int_If\,dx\Bigr).
 \]
 \end{theorem}
 
@@ -372,13 +371,12 @@ v=\prod_{i=1}^mw_i^{p/p_i},\qquad\sigma_i=w_i^{1-p_i'},\qquad[\vec w]=\sup_Q\,\l
 and assume that $[\vec w]<\infty$. All norms are norms from $L^{p_1}(w_1)\times\dots\times L^{p_m}(w_m)$ to $L^p(v)$. For $w_i=w$ and $p_i=mp$ this is the setting of Theorem~\ref{t:diag}, and $[\vec w]=[w]_{A_{mp}}$. Let $N_1(\vec w)$ be the largest norm of $R_1^{(1)},\dots,R_1^{(m)}$, let $N_2(\vec w)$ be the largest norm of all $R_j^{(i)}$, and put
 $p_{\min}=\min(p',p_1,\dots,p_m)$, $p_{\max}=\max(p',p_1,\dots,p_m)$.
 
-% CHECKS: the blind reconstruction has confirmed everything except the upper bound in (c) (Claim 7), state of 29 December 2026, 21:37 PT. When it is finished, remove the dagger at (c) and change the last two sentences of "How this was checked".
 \begin{theorem}[$m$-linear operators, different weights: exact powers]\label{t:diff}
 Let $\Lambda>1$ and let $\mathcal S$ be $\Lambda$-Carleson. The constants $C$ depend only on $n,m,p_1,\dots,p_m$ and $\Lambda$. A number $\gamma$ is called \emph{admissible} for $N_k$, $k=1,2$, if there is a constant $C$ with $\|\mathcal A_{\mathcal S,m}\|\le C\,[\vec w]^\gamma N_k(\vec w)$ for all $\vec w$ and $\mathcal S$.
 
 $($a$)$ $($One direction.$)$ Let $\gamma_1=1/\bigl(mp+\min(p-1,\,p/\max_ip_i)\bigr)$. Then
 \[
-\|\mathcal A_{\mathcal S,m}\|\le C\,[\vec w]^{\gamma_1}N_1(\vec w)\qquad\text{and}\qquad\|\mathcal A_{\mathcal S,m}\|\le C\,N_1(\vec w)^{1+1/m}\bigl(\log(e+N_1(\vec w))\bigr)^2 .
+\|\mathcal A_{\mathcal S,m}\|\le C\,[\vec w]^{\gamma_1}N_1(\vec w)\qquad\text{and}\qquad\|\mathcal A_{\mathcal S,m}\|\le C\,N_1(\vec w)^{1+1/m}\log(e+N_1(\vec w)) .
 \]
 For $n\ge2$ neither $\gamma_1$ nor $1+\frac1m$ can be lowered: there are $\vec w$ with arbitrarily large $[\vec w]$ and $2$-Carleson families $\mathcal S$ with $\|\mathcal A_{\mathcal S,m}\|\ge c\,[\vec w]^{\gamma_1}N_1(\vec w)$ and $\|\mathcal A_{\mathcal S,m}\|\ge c\,N_1(\vec w)^{1+1/m}$. Moreover $[\vec w]\le C\,N_1(\vec w)^{p(m+1)/m}$.
 
@@ -387,16 +385,16 @@ $($b$)$ $($All components, $m\ge3$.$)$ Let $n\ge1$, $m\ge3$ and $p_{\min}\le2$; 
 \gamma_2=\frac1{p\,(m+2-2/p_{\min})},\qquad\text{that is, }\ \gamma_2=\frac1{mp+2}\ \text{ if }p\ge2 .
 \]
 
-$($c$)\,^\dagger$ $($All components, $m=2$, $n=1$.$)$ The infimum of the admissible exponents for $N_2$ is $\gamma_2=1/(p\psi)$, where $\psi=4-2/p_{\min}$ if $p_{\min}\le2$, and $\psi=\min(1+p_{\min},\,3+2/p_{\max})$ if $p_{\min}>2$. So $\gamma_2=\frac1{2p+2}$ if $p\ge2$.
+$($c$)$ $($All components, $m=2$, $n=1$.$)$ The infimum of the admissible exponents for $N_2$ is $\gamma_2=1/(p\psi_2)$, where $\psi_2=4-2/p_{\min}$ if $p_{\min}\le2$, and $\psi_2=\min(1+p_{\min},\,3+2/p_{\max})$ if $p_{\min}>2$. So $\gamma_2=\frac1{2p+2}$ if $p\ge2$.
 
 $($d$)$ $($All components, the other cases with $p>1$.$)$ For all $n\ge1$ and $m\ge2$ the infimum $\gamma_2$ of the admissible exponents for $N_2$ satisfies
 \[
-\frac1{p\,\psi_1}\le\gamma_2\le\frac1{p\,\psi_2},\qquad\psi_2=\min\Bigl(m+2-\frac2{p_{\min}},\,2m-2+\frac2{p_{\max}}\Bigr),
+\frac1{p\,\psi_1}\le\gamma_2\le\frac1{p\,\psi},\qquad\psi=\min\Bigl(m+2-\frac2{p_{\min}},\,2m-2+\frac2{p_{\max}}\Bigr),
 \]
 where $\psi_1=m+2-2/p_{\min}$ if $p_{\min}\le2$, and $\psi_1=\min(m-1+p_{\min},\,2m-1+2/p_{\max})$ if $p_{\min}>2$.
 \end{theorem}
 
-\noindent In (b), (c) and (d) the upper bounds hold with an additional factor $C(\log(e+[\vec w]))^m$. \emph{Remarks.} In (a) the exponent is larger than the one for equal weights if $p-1>p/\max_ip_i$; for example, it is $\frac29$ and not $\frac15$ for $m=2$, $p=2$, $p_1=p_2=4$. The reason is this. In the worst case one of the $m+1$ weights $v,\sigma_1,\dots,\sigma_m$ has high peaks, and the other $m$ weights have a common core of mass. It is best to give the peaks to the function with the largest exponent. If all weights $w_i$ are equal, only $v$ or all $\sigma_i$ together can have them. For $n=1$ all components are in one direction, so (c) is stronger than (a) there. \emph{How this was checked.} The hostile audit found no gap in the proofs. The blind reconstruction has confirmed (a), (b), (d) and the lower bound in (c), by other proofs; it shows that in (a) and in the upper bounds of (b) and (d) the first power of the logarithm is enough. ($^\dagger$) The upper bound in (c) uses three explicit inequalities for elementary functions of one and two variables. They were verified by two programs that were written independently; the second one uses interval arithmetic, so this step is rigorous. The blind reconstruction of this upper bound is not finished.
+\noindent In (b), (c) and (d) the upper bounds hold with an additional factor $C\log(e+[\vec w])$. \emph{Remarks.} In (a) the exponent is larger than the one for equal weights if $p-1>p/\max_ip_i$; for example, it is $\frac29$ and not $\frac15$ for $m=2$, $p=2$, $p_1=p_2=4$. The reason is this. In the worst case one of the $m+1$ weights $v,\sigma_1,\dots,\sigma_m$ has high peaks, and the other $m$ weights have a common core of mass. It is best to give the peaks to the function with the largest exponent. If all weights $w_i$ are equal, only $v$ or all $\sigma_i$ together can have them. For $n=1$ all components are in one direction, so (c) is stronger than (a) there. \emph{How this was checked.} The hostile audit found no gap in the proofs. The blind reconstruction has confirmed all parts by other proofs, the upper bound in (c) with another auxiliary function and with its own programs; its idea gives the first power of the logarithm in all upper bounds; the proofs are in the paper. In the paper the upper bound in (c) uses three explicit inequalities for elementary functions of one and two variables. They were verified by two programs that were written independently; the second one uses interval arithmetic, so this step is rigorous. This upper bound was also derived line by line in the two audits of the paper.
 
 \subsection*{Proofs}
 \noindent\emph{Theorem~\ref{t:class}.} The first inequality follows from \cite[Theorem~13.2]{LN}; the sparse families there can be divided into boundedly many
@@ -650,7 +648,7 @@ and $[\vec w]^{1/p}$ is the supremum of $x_R=\prod_{l\le M}\langle\sigma_l\rangl
 
 \emph{Sharpness in $($a$)$.} Let $p_{i_0}$ be the largest of the exponents $p',p_1,\dots,p_m$. The weights $\sigma_l$, $l\ne i_0$, have a common core of mass one at $0$ and the mass $1/J$ on each of $J$ dyadic annuli, and $\sigma_{i_0}$ has high peaks at the points $2^{-i}e_2$. If all differences of the variables are equal to $e_2$, the kernels vanish; so the peaks do not see the core. One gets $\|R_1^{(k)}\|\le CJ^m$ for all $k\le m$, $\|\mathcal A_{\mathcal S,m}\|\ge cJ^{m+1}$ and $[\vec w]^{1/p}\approx J^{m+1/p_{i_0}}$.
 
-\emph{All components.} Only those cubes matter in which the masses are not concentrated in one small cube. Then two of the functions see each other in one of the $n$ directions. By an induction on the number of spread functions, with square functions in place of \eqref{e:Ak}, one gets the exponent $1/(p\psi_2)$. The number $2m-2+2/p_{\max}$ in $\psi_2$ comes from families in which only one function is spread; there we have \eqref{e:Ak} for $k=i$ only in the case of the slab described above. For $n=1$, $m=2$ we prove it in all cases that matter. For $\nu\ge0$ let $\mathcal T\nu$ be a suitable combination of the two adjoint operators, applied to $(\nu,\nu)$. There is a function $h_\nu$ on the upper half plane with $\Delta h_\nu\ge0$ and $s=-\partial_th_\nu>0$, such that on the boundary $s$ is a multiple of $\nu^2$ and $-\partial_xh_\nu=\mathcal T\nu$. For every real constant $v_0$ the function $\Phi=s+i(-\partial_xh_\nu+v_0)$ has values in the right half plane, and $\bar\partial\Phi=-\frac i2\Delta h_\nu$. Therefore
+\emph{All components.} Only those cubes matter in which the masses are not concentrated in one small cube. Then two of the functions see each other in one of the $n$ directions. By an induction on the number of spread functions, with square functions in place of \eqref{e:Ak}, one gets the exponent $1/(p\psi)$. The number $2m-2+2/p_{\max}$ in $\psi$ comes from families in which only one function is spread; there we have \eqref{e:Ak} for $k=i$ only in the case of the slab described above. For $n=1$, $m=2$ we prove it in all cases that matter. For $\nu\ge0$ let $\mathcal T\nu$ be a suitable combination of the two adjoint operators, applied to $(\nu,\nu)$. There is a function $h_\nu$ on the upper half plane with $\Delta h_\nu\ge0$ and $s=-\partial_th_\nu>0$, such that on the boundary $s$ is a multiple of $\nu^2$ and $-\partial_xh_\nu=\mathcal T\nu$. For every real constant $v_0$ the function $\Phi=s+i(-\partial_xh_\nu+v_0)$ has values in the right half plane, and $\bar\partial\Phi=-\frac i2\Delta h_\nu$. Therefore
 \[
 \int_I\log\bigl(C\nu^2+|\mathcal T\nu+v_0|\bigr)dx\ \ge\int_I\log s(x,\ell)\,dx-\pi\ell\qquad\text{for every interval $I$ of length }\ell .
 \]
@@ -717,7 +715,7 @@ Paper for Theorem~\ref{t:class3}: Curated by Paata Ivanisvili, \emph{Sparse oper
 and the parts on common zeros of the kernels were added after them). It contains complete proofs of Theorem~\ref{t:class3} and of the remarks after it, except for the remark on the logarithm for real-analytic $\Omega_j$ with \textup{(J)}.
 Paper for Theorem~\ref{t:diag}: Curated by Paata Ivanisvili, \emph{Multilinear sparse operators and multilinear Riesz transforms on a weighted space} (\texttt{paper/\allowbreak sparse-information-\allowbreak loss-\allowbreak multilinear/\allowbreak main.pdf}, 29~pp.; paper final, passed two independent paper audits). It contains complete proofs of Theorem~\ref{t:diag}(a), (b), (c), bounds by powers of the norm for $p<2$, and the lower bounds for general
 homogeneous kernels.
-Papers for the newest results (both are drafts, paper audits pending): for Theorem~\ref{t:diff}, Curated by Paata Ivanisvili, \emph{Multilinear sparse operators and multilinear Riesz transforms with different weights} (\texttt{paper/\allowbreak sparse-information-\allowbreak loss-\allowbreak different-\allowbreak weights/\allowbreak main.pdf}, 37~pp.); for Theorems~\ref{t:llogl} and~\ref{t:diag}(d), Curated by Paata Ivanisvili, \emph{An $m$-linear $L\log L$ theorem and sparse operators on a weighted space} (\texttt{paper/\allowbreak multilinear-\allowbreak llogl/\allowbreak main.pdf}, 8~pp.; there Theorem~\ref{t:llogl} is proved with the same interval on both sides). The first proofs are in \texttt{targets/\allowbreak sparse-\allowbreak information-\allowbreak loss-5B} and in \texttt{targets/\allowbreak sparse-\allowbreak information-\allowbreak loss-5} (second part).\par}
+Papers for the newest results: for Theorem~\ref{t:diff}, Curated by Paata Ivanisvili, \emph{Multilinear sparse operators and multilinear Riesz transforms with different weights} (\texttt{paper/\allowbreak sparse-information-\allowbreak loss-\allowbreak different-\allowbreak weights/\allowbreak main.pdf}, 37~pp.; paper final, passed two independent paper audits); for Theorems~\ref{t:llogl} and~\ref{t:diag}(d), Curated by Paata Ivanisvili, \emph{An $m$-linear $L\log L$ theorem and sparse operators on a weighted space} (\texttt{paper/\allowbreak multilinear-\allowbreak llogl/\allowbreak main.pdf}, 8~pp.; paper final, passed two independent paper audits). The first proofs are in \texttt{targets/\allowbreak sparse-\allowbreak information-\allowbreak loss-5B} and in \texttt{targets/\allowbreak sparse-\allowbreak information-\allowbreak loss-5} (second part).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{LN} A.~K. Lerner and F.~Nazarov, \emph{Intuitive dyadic calculus: the basics}, Expo.\ Math.\ \textbf{37} (2019), no.~3, 225--265; DOI 10.1016/j.exmath.2018.01.001; arXiv:1508.05639.

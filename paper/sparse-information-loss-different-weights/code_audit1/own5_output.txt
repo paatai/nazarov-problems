@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+N(Y) = m_0 sigma/c_p, largest error, |Y|<0.93: 1.8e-15, n_0 = 1.000000000000
+(16.3): smallest scaled eps for k <= 120: 0.00e+00 (0 up to rounding is allowed)
+(H1): min of P (t^2+R^2)^{3/2}/t on the grid = 0.0910 at t/R = 0.10, angle 5.97
+(H2): (d_v+d_w)H(.,.,0) against k on R = 1, 40 points, largest error: 1.1e-15
+(H1): d_t H(.,.,0) = 0, largest value: 2.1e-16
+(H3): smallest / largest eigenvalue of (E(-y_i,-y_j,t)), 18 random sets: 5.5e-08
+
+real	2m53.835s
+user	2m38.207s
+sys	0m0.477s

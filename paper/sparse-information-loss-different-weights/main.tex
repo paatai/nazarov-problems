@@ -200,7 +200,7 @@ all $R_j^{(i)}$, $m=2$, $n\ge2$ & $\frac16$ & between $\frac16$ and $\frac15$\ru
 \hline
 \end{tabular}
 \]
-If $p$ is fixed and $\max_ip_i\to\infty$, then $\gamma_1$ tends to $\frac1{mp}$, its largest value. This has nothing to do with functions without weight: if two of the $w_i$ are constant, then nothing is lost \cite[Theorem~1]{ML}.
+If $p$ is fixed and $\max_ip_i\to\infty$, then $\gamma_1$ tends to $\frac1{mp}$, the supremum of its values. This has nothing to do with functions without weight: if two of the $w_i$ are constant, then nothing is lost (\cite[Theorem~1]{ML} for $m\ge3$; for $m=2$ all weights are constant then).
 
 \subsection{Comparison with the literature}\label{ss:known}
 \emph{Bounds by the characteristic.} Li, Moen and Sun \cite[Theorems~1.4 and~3.2]{LMS} proved that
@@ -213,10 +213,10 @@ and that for $p\ge1$ this power is the best one also for the $m$-linear Riesz tr
 
 \emph{Qualitative equivalence.} By a recent theorem of Cao \cite[Theorem~1.4]{Cao} (a preprint) the operators $\AS$ are uniformly bounded if and only if all components $R_j^{(i)}$ are bounded, even for products of Banach function spaces. No relation between the bounds is stated there. If one keeps track of the constants in the proof, one obtains a power of the norm that is much larger than the one in Theorem~\ref{t:one}(b); for one weight it is computed in \cite[Section~1.4]{MSR}. For $m=1$ see also Nieraeth \cite[Theorem~A]{Nie}.
 
-\emph{This project.} For one common weight the exponents were found in \cite{MSR}. We use three ideas from there: two random signs at once (which go back to \cite{ML}), H\"older's inequality on hidden sets, and two distances from a slab. We also use the two constructions of examples; the second one goes back to Lacey, Sawyer and Uriarte-Tuero \cite{LSU} and to Reguera and Scurry \cite{RS}. New are the symmetric form of the problem with $m+1$ different weights, the notion of spread functions with the induction in Section~\ref{s:all}, the logarithmic inequality in Section~\ref{s:line}, and all exponents for different weights. For $m\ge2$ the only earlier results of this kind that we know are those in \cite{ML,MSR}. The case of one weight, $n=1$ and $p<2$ is completed in \cite{LL}, by a method that is related to Section~\ref{s:line}.
+\emph{This project.} For one common weight the exponents were found in \cite{MSR}. We use three ideas from there: two random signs at once (which go back to \cite{ML}), H\"older's inequality on hidden sets, and two distances from a slab. We also use the two constructions of examples; the second one goes back to Lacey, Sawyer and Uriarte-Tuero \cite{LSU} and to Reguera and Scurry \cite{RS}. The symmetric form of the problem with $m+1$ different weights is that of Lerner and Nazarov \cite[Sections~14, 16 and~17]{LN}; see also \cite[Lemma~3.1]{LMS}. New are the notion of spread functions with the induction in Section~\ref{s:all}, the logarithmic inequality in Section~\ref{s:line}, and all exponents for different weights. For $m\ge2$ the only earlier results of this kind that we know are those in \cite{ML,MSR}. The case of one weight, $n=1$ and $p<2$ is completed in \cite{LL}, by a method that is related to Section~\ref{s:line}.
 
 \subsection{Ideas of the proofs}\label{ss:ideas}
-\emph{Symmetric form.} Put $M=m+1$, $p_M=p'$, $\sigma_M=v$ and $\beta_l=1-1/p_l$. By duality the norm of $\AS$ is the best constant in an inequality for the $M$-linear form $\sum_{R\in\cS}|R|\prod_{l=1}^M\av{f_l}R$. All $M$ functions play the same role, and $\prod_{l=1}^M\sigma_l^{\beta_l}=1$. For every pair $i\ne k$ one of our operators, or a difference of two of them, has the kernel $\pm(y_i-y_k)_1\,|(x-y_1,\dots,x-y_m)|^{-mn-1}$, where $y_M=x$. Its sign does not depend on the other points. So the form can be tested with the same random signs in the functions $i$ and $k$, and there is no cancellation between different cubes.
+\emph{Symmetric form.} As in \cite[Section~17]{LN} put $M=m+1$, $p_M=p'$, $\sigma_M=v$ and $\beta_l=1-1/p_l$. By duality the norm of $\AS$ is the best constant in an inequality for the $M$-linear form $\sum_{R\in\cS}|R|\prod_{l=1}^M\av{f_l}R$. All $M$ functions play the same role, and $\prod_{l=1}^M\sigma_l^{\beta_l}=1$. For every pair $i\ne k$ one of our operators, or a difference of two of them, has the kernel $\pm(y_i-y_k)_1\,|(x-y_1,\dots,x-y_m)|^{-mn-1}$, where $y_M=x$. Its sign does not depend on the other points. So the form can be tested with the same random signs in the functions $i$ and $k$, and there is no cancellation between different cubes.
 
 \emph{Spread functions.} We take stopping cubes for every function and consider the cubes $R$ for which the stopping cube of the $i$-th function is the smallest one. Among them only those matter that are maximal for a given stopping cube. This means that random signs in the $i$-th function are free. We say that $i$ is spread. Suppose that $H_R\subset R$ are disjoint sets with $|H_R|\ge c|R|$, which one of the operators sees from the heavy part of $\sigma_i$. Then for all $k\ne i$
 \begin{equation}\label{e:intro}
@@ -231,7 +231,7 @@ If this is true for $k=i$, too, then H\"older's inequality $|H_R|^m\le\prod_k\si
 \emph{Lower bounds.} In the first example $m$ of the $M$ weights have a core of mass one and $J$ dyadic annuli with the mass $1/J$, and the remaining weight has peaks that do not see the core, because the kernels have a common zero. In the other examples the core is a symmetric Cantor measure, and the peaks sit at its centres of symmetry.
 
 \subsection{Organization}\label{ss:org}
-Section~\ref{s:sym} contains the symmetric form of the problem and the tools. Theorem~\ref{t:one} is proved in Sections~\ref{s:up1} and~\ref{s:ex1}, Theorem~\ref{t:all}(a), (b) in Section~\ref{s:all}, Theorem~\ref{t:line} in Section~\ref{s:line}, and Theorem~\ref{t:all}(c) in Section~\ref{s:ex3}. Section~\ref{s:open} lists what is not treated here. Appendix~\ref{s:comp} describes the computation that verifies three inequalities used in Section~\ref{s:line}.
+Section~\ref{s:sym} contains the symmetric form of the problem and the tools. Theorem~\ref{t:one} is proved in Sections~\ref{s:up1} and~\ref{s:ex1}, Theorem~\ref{t:all}(a), (b) in Section~\ref{s:all}, Theorem~\ref{t:line} in Section~\ref{s:line}, and Theorem~\ref{t:all}(c) in Section~\ref{s:ex3}. Theorem~\ref{t:one}(d) is Lemma~\ref{l:char}, and Corollary~\ref{c:exp} is proved in Section~\ref{ss:cor}. Section~\ref{s:open} lists what is not treated here. Appendix~\ref{s:comp} describes the computation that verifies three inequalities used in Section~\ref{s:line}.
 
 \section{The symmetric form of the problem, and tools}\label{s:sym}
 
@@ -308,7 +308,7 @@ E_R=R\setminus\bigcup_{R'\in\cS,\,R'\subsetneq R}R',\qquad R\in\cS,
 are disjoint, and $|E_R|\ge(1-\eta)|R|$.
 
 \begin{lemma}[two-sided stopping cubes]\label{l:stop}
-Let $\sigma$ be a locally integrable weight, $1<q<\infty$ and $0\le g\in L^q(\sigma)$, and let $\cS$ be a finite set of cubes of a dyadic lattice with $\avs gR\sigma>0$ for all $R\in\cS$. Let $\cF\subset\cS$ contain the maximal cubes of $\cS$ and, with every $F\in\cF$, the maximal cubes $R\in\cS$, $R\subsetneq F$, for which $\avs gR\sigma>2\avs gF\sigma$ or $\avs gR\sigma<\frac12\avs gF\sigma$ \textup{(}the children of $F$\textup{)}. Let $\pi(R)$ be the smallest $F\in\cF$ with $R\subset F$. Then
+Let $\sigma$ be a locally integrable weight, $1<q<\infty$ and $0\le g\in L^q(\sigma)$, and let $\cS$ be a finite set of cubes of a dyadic lattice with $\avs gR\sigma>0$ for all $R\in\cS$. Let $\cF\subset\cS$ be the smallest set that contains the maximal cubes of $\cS$ and, with every $F\in\cF$, the maximal cubes $R\in\cS$, $R\subsetneq F$, for which $\avs gR\sigma>2\avs gF\sigma$ or $\avs gR\sigma<\frac12\avs gF\sigma$ \textup{(}the children of $F$\textup{)}. Let $\pi(R)$ be the smallest $F\in\cF$ with $R\subset F$. Then
 \begin{enumerate}
 \item[(i)] $\frac12\avs g{\pi(R)}\sigma\le\avs gR\sigma\le2\avs g{\pi(R)}\sigma$ for $R\in\cS$;
 \item[(ii)] $\sum_{F\in\cF}\bigl(\avs gF\sigma\bigr)^q\sigma(F)\le C_q\|g\|_{L^q(\sigma)}^q$;
@@ -789,10 +789,10 @@ if $C_0\ge1/\kappa$. We choose $C_0\ge\max(1,1/\kappa)$. A and B prove (ii), and
 In this section $N=N_2(\vw)$, $\bmin=1-1/\pmin$ and $\psi=\min(m+2\bmin,\,2(m-1)+2/\pmax)$. We prove Theorem~\ref{t:all}(a), (b).
 
 \subsection{Split cubes}\label{ss:split}
-Let $\vs$ be a negative power of $2$. A cube $R$ is \emph{concentrated} if there is a cube $Q$ with $\ell(Q)=\vs\ell(R)$ and $\sigma_l(R\cap Q)\ge\frac34\sigma_l(R)$ for all $l=1,\dots,M$. Otherwise it is \emph{split}.
+Let $\eps_1$ be a negative power of $2$. A cube $R$ is \emph{concentrated} if there is a cube $Q$ with $\ell(Q)=\eps_1\ell(R)$ and $\sigma_l(R\cap Q)\ge\frac34\sigma_l(R)$ for all $l=1,\dots,M$. Otherwise it is \emph{split}.
 
 \begin{lemma}[only split cubes matter]\label{l:split}
-There is $\vs$, depending only on $n$ and the $p_l$, with the following property. Let $0<\eta\le\frac12$ and $\cB>0$, and suppose that $\sum_{R\in\cS}\lambda_R\le\cB\prod_l\|f_l\|_{X_l}$ for all bounded $f_l\ge0$ with bounded support and all finite $\eta$-thin families $\cS$ of split cubes on which all $\int_Rf_l>0$. Then $\|\AS\|\le C(\eta)\cB$ for all $\Lambda$-Carleson $\cS$.
+There is $\eps_1$, depending only on $n$ and the $p_l$, with the following property. Let $0<\eta\le\frac12$ and $\cB>0$, and suppose that $\sum_{R\in\cS}\lambda_R\le\cB\prod_l\|f_l\|_{X_l}$ for all bounded $f_l\ge0$ with bounded support and all finite $\eta$-thin families $\cS$ of split cubes on which all $\int_Rf_l>0$. Then $\|\AS\|\le C(\eta)\cB$ for all $\Lambda$-Carleson $\cS$.
 \end{lemma}
 
 \begin{proof}
@@ -800,19 +800,19 @@ Let $\cS\subset\cD$ be finite and $\frac12$-thin, $f_l=g_l\sigma_l\ge0$ bounded 
 \[
 \phi_l=\Bigl(\sum_{F\in\cF_l}\bigl(\avs{g_l}F{\sigma_l}\bigr)^2\one_F\Bigr)^{1/2},\qquad\bar f_l=\phi_l\sigma_l .
 \]
-By Lemma~\ref{l:stop} $\|\bar f_l\|_{X_l}\le C$, and $\phi_l\ge\gamma_l(R)$ on $R$. Let $R\in\cS$ be concentrated, with a cube $Q=Q_R$, and let $Q_R'\supset Q_R$ be a cube of one of $3^n$ lattices with $\ell(Q_R')\le6\vs\ell(R)$. Then
+By Lemma~\ref{l:stop} $\|\bar f_l\|_{X_l}\le C$, and $\phi_l\ge\gamma_l(R)$ on $R$. Let $R\in\cS$ be concentrated, with a cube $Q=Q_R$, and let $Q_R'\supset Q_R$ be a cube of one of $3^n$ lattices with $\ell(Q_R')\le6\eps_1\ell(R)$. Then
 \[
-\lambda_R\le2^M|R|^{-m}\prod_l\gamma_l(R)\sigma_l(R)\le C|R|^{-m}\prod_l\int_{Q_R'}\bar f_l\le C\vs^{nm}\,|Q_R'|\prod_l\av{\bar f_l}{Q_R'} .
+\lambda_R\le2^M|R|^{-m}\prod_l\gamma_l(R)\sigma_l(R)\le C|R|^{-m}\prod_l\int_{Q_R'}\bar f_l\le C\eps_1^{nm}\,|Q_R'|\prod_l\av{\bar f_l}{Q_R'} .
 \]
-A cube $P$ is equal to $Q_R'$ for at most $C$ cubes $R$. The cubes $Q_R'$ in one lattice $\cD'$ form a $C$-Carleson family, with $C$ independent of $\vs$. To see this let $P_0\in\cD'$. The cubes $R$ with $Q_R'\subset P_0$ and $\ell(R)\le\ell(P_0)$ lie in $5P_0$; so their cubes $Q_R'$ have together at most the measure $C|P_0|$. If $\ell(R)>\ell(P_0)$, then $R$ meets $P_0$, and there are at most $C$ such cubes $R$ of each size. For them $|Q_R'|\le(6\vs\ell(R))^n$ and $\vs\ell(R)\le\ell(Q_R')\le\ell(P_0)$. So the sum of these $|Q_R'|$ is at most a geometric sum $\le C|P_0|$.
+A cube $P$ is equal to $Q_R'$ for at most $C$ cubes $R$. The cubes $Q_R'$ in one lattice $\cD'$ form a $C$-Carleson family, with $C$ independent of $\eps_1$. To see this let $P_0\in\cD'$. The cubes $R$ with $Q_R'\subset P_0$ and $\ell(R)\le\ell(P_0)$ lie in $5P_0$; so their cubes $Q_R'$ have together at most the measure $C|P_0|$. If $\ell(R)>\ell(P_0)$, then $R$ meets $P_0$, and there are at most $C$ such cubes $R$ of each size. For them $|Q_R'|\le(6\eps_1\ell(R))^n$ and $\eps_1\ell(R)\le\ell(Q_R')\le\ell(P_0)$. So the sum of these $|Q_R'|$ is at most a geometric sum $\le C|P_0|$.
 
-Hence the sum of $\lambda_R$ over the concentrated cubes is at most $C_1\vs^{nm}\bA$ with $C_1$ independent of $\vs$. The split cubes of $\cS$ form at most $2/\eta+1$ $\eta$-thin families. So $\bA\le C_1\vs^{nm}\bA+C(\eta)\cB$. We take $\vs$ with $C_1\vs^{nm}\le\frac12$ and use that $\bA<\infty$.
+Hence the sum of $\lambda_R$ over the concentrated cubes is at most $C_1\eps_1^{nm}\bA$ with $C_1$ independent of $\eps_1$. The split cubes of $\cS$ form at most $2/\eta+1$ $\eta$-thin families. So $\bA\le C_1\eps_1^{nm}\bA+C(\eta)\cB$. We take $\eps_1$ with $C_1\eps_1^{nm}\le\frac12$ and use that $\bA<\infty$.
 \end{proof}
 
 \subsection{The upper bound}\label{ss:upall}
 By Lemma~\ref{l:split} we consider a finite $\eta$-thin family $\cS$ of split cubes and functions $f_l=g_l\sigma_l\ge0$ with $\|f_l\|_{X_l}=1$ as in that lemma. We use the stopping cubes $\cF_l$, $\pi_l$, the numbers $\gamma_l$, $k$-spread families, \eqref{e:spr}, \eqref{e:disj}, the classes $\cS_{\nu,i}$, $\cS^*_{\nu,i}$ and Lemma~\ref{l:star} of Section~\ref{s:up1}; all this does not depend on the family of operators. Let $\cG(R)$ be the grid of side $\gamma\ell(R)$ and $q_k(R)$ as before, with a power $\gamma$ of $2$ such that
 \begin{equation}\label{e:gfix}
-\gamma\le\min\Bigl(\frac\vs{100},\frac1{16M}\Bigr),\qquad\eta\le\min(\gamma^n,\tfrac14).
+\gamma\le\min\Bigl(\frac{\eps_1}{100},\frac1{16M}\Bigr),\qquad\eta\le\min(\gamma^n,\tfrac14).
 \end{equation}
 Lemma~\ref{l:signs} will be used for all coordinates $j=1,\dots,n$, and Lemma~\ref{l:Ak} holds with the present $N$, since $N\ge N_1(\vw)$.
 
@@ -834,17 +834,17 @@ This implies Theorem~\ref{t:all}(a). Indeed, $\cS^*_{\nu,i}$ is an $(i,\{i\})$-f
 We prove Proposition~\ref{p:Ifam} by induction on $|I^c|$, beginning with $I^c=\emptyset$. The constant $C$ in \eqref{e:Ifam} may increase in each of the at most $m$ steps, but the factor $B$ does not change.
 
 \subsection{Types of cubes}\label{ss:typall}
-Fix $I$, $i\in I$ and an $(i,I)$-family $\cR$. For $R\in\cR$ let $c_R$ be the centre of $q_i(R)$. Let $Q_R$ be the cube with centre $c_R$ and side $\vs\ell(R)/2$, and $Q_R^1$ the concentric cube whose side is the largest odd multiple of $\gamma\ell(R)$ that is at most $\vs\ell(R)/8$. So $R\cap Q_R^1$ is a union of cubes of $\cG(R)$. For $l\ne i$ let
+Fix $I$, $i\in I$ and an $(i,I)$-family $\cR$. For $R\in\cR$ let $c_R$ be the centre of $q_i(R)$. Let $Q_R$ be the cube with centre $c_R$ and side $\eps_1\ell(R)/2$, and $Q_R^1$ the concentric cube whose side is the largest odd multiple of $\gamma\ell(R)$ that is at most $\eps_1\ell(R)/8$. So $R\cap Q_R^1$ is a union of cubes of $\cG(R)$. For $l\ne i$ let
 \[
 o_l(R)=\sigma_l(R\setminus Q_R^1)/\sigma_l(R).
 \]
 Let $\theta_h=2^{-h-2}$ for $0\le h\le M$. There are only $m$ numbers $o_l(R)$, $l\ne i$, and $M=m+1$ intervals $(\theta_h,\theta_{h-1}]$, $1\le h\le M$. So for some $h=h(R)$ none of these numbers lies in $(\theta_h,\theta_{h-1}]$. We call $l\ne i$ \emph{near} \textup{(}for $R$\textup{)} if $o_l(R)\le\theta_h$, and \emph{far} if $o_l(R)>\theta_{h-1}$.
 
-We say that $k$ and $k'$ \emph{see each other} in $R$ if there are a coordinate $j$, a sign $\vs'$ and sets $U,U'\subset R$ with $\vs'(y-z)_j\ge c_0\ell(R)$ for $y\in U$, $z\in U'$, and $\sigma_k(U)\ge c_0\sigma_k(R)$, $\sigma_{k'}(U')\ge c_0\sigma_{k'}(R)$. Here $c_0>0$ depends only on $n,m,\vs,\gamma$.
+We say that $k$ and $k'$ \emph{see each other} in $R$ if there are a coordinate $j$, a sign $\vs'$ and sets $U,U'\subset R$ with $\vs'(y-z)_j\ge c_0\ell(R)$ for $y\in U$, $z\in U'$, and $\sigma_k(U)\ge c_0\sigma_k(R)$, $\sigma_{k'}(U')\ge c_0\sigma_{k'}(R)$. Here $c_0>0$ depends only on $n,m,\eps_1,\gamma$.
 
-(i) \emph{If $l$ is far, then $i$ and $l$ see each other.} Every point of $R\setminus Q_R^1$ has the distance at least $\vs\ell(R)/20$ from $c_R$ in the maximum norm. So a part $U$ of $R\setminus Q_R^1$ with at least $\frac1{2n}$ of its $\sigma_l$-mass lies in $\{\vs'(y-c_R)_j\ge\vs\ell(R)/20\}$ for some $j$ and $\vs'$. Take $U'=q_i(R)$, and use that $\gamma\le\vs/100$.
+(i) \emph{If $l$ is far, then $i$ and $l$ see each other.} Every point of $R\setminus Q_R^1$ has the distance at least $\eps_1\ell(R)/20$ from $c_R$ in the maximum norm. So a part $U$ of $R\setminus Q_R^1$ with at least $\frac1{2n}$ of its $\sigma_l$-mass lies in $\{\vs'(y-c_R)_j\ge\eps_1\ell(R)/20\}$ for some $j$ and $\vs'$. Take $U'=q_i(R)$, and use that $\gamma\le\eps_1/100$.
 
-(ii) \emph{If all $l\ne i$ are near, then $i$ and $l$ see each other for every $l\ne i$.} If we had $\sigma_i(R\setminus Q_R)\le\frac14\sigma_i(R)$, then $R$ would be concentrated, because $\sigma_l(R\setminus Q_R)\le o_l(R)\sigma_l(R)\le\frac14\sigma_l(R)$ for all $l\ne i$. So $\sigma_i(R\setminus Q_R)>\frac14\sigma_i(R)$, while $\sigma_l(R\cap Q_R^1)\ge\frac34\sigma_l(R)$. In some coordinate and direction, at least $\frac1{2n}$ of the $\sigma_i$-mass of $R\setminus Q_R$ has the distance $\ge\vs\ell(R)/8$ from $Q_R^1$.
+(ii) \emph{If all $l\ne i$ are near, then $i$ and $l$ see each other for every $l\ne i$.} If we had $\sigma_i(R\setminus Q_R)\le\frac14\sigma_i(R)$, then $R$ would be concentrated, because $\sigma_l(R\setminus Q_R)\le o_l(R)\sigma_l(R)\le\frac14\sigma_l(R)$ for all $l\ne i$. So $\sigma_i(R\setminus Q_R)>\frac14\sigma_i(R)$, while $\sigma_l(R\cap Q_R^1)\ge\frac34\sigma_l(R)$. In some coordinate and direction, at least $\frac1{2n}$ of the $\sigma_i$-mass of $R\setminus Q_R$ has the distance $\ge\eps_1\ell(R)/8$ from $Q_R^1$.
 
 Hence one of the following cases holds for $R$.
 \begin{itemize}
@@ -1047,7 +1047,7 @@ So the sum of the functions $\AS(f_1,\dots,f_m)$ over the $3^n$ families is at l
 
 \section{Dimension one: the exact exponent for \texorpdfstring{$m=2$}{m=2} and all components}\label{s:line}
 
-In this section $n=1$; the cubes are intervals, and the index $j=1$ is omitted. For $n=1$ the numbers $N_1(\vw)$ and $N_2(\vw)$ are equal, and we write $N$ for them. We prove Theorem~\ref{t:line}. In Section~\ref{ss:upall} the exponent $2(m-1)+2/\pmax$ came only from the families with $I=\{i\}$ in the case $(\beta)$. There all other $m$ functions have a common core of mass and see the function $i$, and the proof uses only that $t_i(R)\le1$. If one had in addition \eqref{e:Ak} for $k=i$, then also $\sum_Rt_i(R)^{\beta_i}\lambda_R\le CN$, and the exponent $e$ would be $1+2(m-\beta_i)=2m-1+2/p_i$, which is large enough. This is what we shall prove. The proof uses one complex variable.
+In this section $n=1$; the cubes are intervals, and the index $j=1$ is omitted. For $n=1$ the numbers $N_1(\vw)$ and $N_2(\vw)$ are equal, and we write $N$ for them. We prove Theorem~\ref{t:line}. In Section~\ref{ss:typall} the exponent $2(m-1)+2/\pmax$ came only from the families with $I=\{i\}$ in the case $(\beta)$. There all other $m$ functions have a common core of mass and see the function $i$, and the proof uses only that $t_i(R)\le1$. If one had in addition \eqref{e:Ak} for $k=i$, then also $\sum_Rt_i(R)^{\beta_i}\lambda_R\le CN$, and the exponent $e$ would be $1+2(m-\beta_i)=2m-1+2/p_i$, which is large enough. This is what we shall prove. The proof uses one complex variable.
 
 \subsection{A logarithmic inequality}\label{ss:log}
 Let $1\le i\le M$. For $k\ne i$ let $\cT_i^k$ be the $m$-linear operator with $\int f_i\,\cT_i^k(f_l:l\ne i)\,dx=\Lambda^{ik}(\vf)$. Its kernel is $\cK^{ik}(\vy)$ with $y_i=x$. By \eqref{e:formN} and duality, as in \eqref{e:adj},
@@ -1149,7 +1149,7 @@ The zeros of $\Pi$ are $(6\pm2i)/5$; they have the modulus $(8/5)^{1/2}$. Since 
 \begin{equation}\label{e:bn}
 \Theta(y)=\sum_{n\ge0}\theta_nb_ny^n,\qquad\theta_n=\frac{\frac12\cdot\frac32\cdots(n-\frac12)}{n!},\qquad\text{so that}\quad\sum_{n\ge0}\theta_nz^n=(1-z)^{-1/2}.
 \end{equation}
-The number $\beta$ was chosen such that $b_0=\Theta(0)=1$. On $|y|=\frac65$ we have $|\sqrt\Pi|\ge0.18$, $|\Pi|\le7.4$, $|\Sigma|\le3.3$ and $|\Sigma|^{-2}=|3-2y-2\sqrt\Pi|/|1-y^2|\le24.7$, hence $|\Theta|\le55$. Since $\theta_n\ge1/(2\sqrt n)$, Cauchy's estimate gives
+The number $\beta$ was chosen such that $b_0=\Theta(0)=1$. On $|y|=\frac65$ we have $|4\Pi|^2=230.4\,c^2-437.76\,c+208\ge0.06$ with $c=\cos\arg y$, hence $|\sqrt\Pi|\ge0.18$; moreover $|\Pi|\le7.4$, $|\Sigma|\le3.3$ and $|\Sigma|^{-2}=|3-2y-2\sqrt\Pi|/|1-y^2|\le24.7$, hence $|\Theta|\le55$. Since $\theta_n\ge1/(2\sqrt n)$, Cauchy's estimate gives
 \begin{equation}\label{e:bdecay}
 |b_n|\le110\sqrt n\,\bigl(\tfrac56\bigr)^n,\qquad n\ge1 .
 \end{equation}
@@ -1223,7 +1223,7 @@ and (C2) gives (E1) with $c_1=1/(400\sqrt\pi)$.
 \[
 \frac1{2\sqrt\pi}\sum_nb_n[\rho^n](a^2-2\rho ab+b^2)^{-1/2}=\frac1{2\sqrt\pi\,r}\sum_nb_n\theta_ny^n=\frac1{2\sqrt\pi}G(a,b).
 \]
-The kernel of $V(\cdot,t)=-\partial_xH(\cdot,t)$ is $t^{-2}\mathfrak v_1(a/t,b/t)$ with an odd smooth function $\mathfrak v_1$. The series for $H$ and for its derivative depend smoothly on $q$ up to $q=0$, with coefficients that grow at most like a power of $n$; so $\mathfrak v_1$ differs from the kernel $-\frac1{2\sqrt\pi}(\partial_a+\partial_b)G$ of $\cT$ by $O(|(a,b)|^{-3})$ at infinity. So $V(\cdot,t)$ is given by a smooth truncation of the kernel of $\cT$, and (E3) follows as in the proof of Lemma~\ref{l:EM}.
+The kernel of $V(\cdot,t)=-\partial_xH(\cdot,t)$ is $t^{-2}\mathfrak v_1(a/t,b/t)$ with an odd smooth function $\mathfrak v_1$. The series for $H$ and for its derivative depend smoothly on $q$ up to $q=0$, with coefficients that grow at most like a power of $n$; so $\mathfrak v_1$ differs from the kernel $-\frac1{2\sqrt\pi}(\partial_a+\partial_b)G$ of $\cT$ by $O(|(a,b)|^{-3})$ at infinity. So $V(\cdot,t)$ is given by a smooth truncation of the kernel of $\cT$. The operators $\cT_1^2$, $\cT_1^3$ are defined by duality, and the principal value in $\Lambda^{12}$, $\Lambda^{13}$ is taken over $\{(y_3-y_1)^2+(y_3-y_2)^2>\eps^2\}=\{a^2+d^2>\eps^2\}$, while for fixed $x=y_1$ we truncate at $a^2+b^2>\eps^2$. Both sets are invariant under $(a,b)\mapsto(-a,-b)$, and the kernels are odd and homogeneous of degree $-2$. So the difference of the two truncated kernels is $\eps^{-2}k(a/\eps,b/\eps)$ with a bounded odd function $k$ of compact support. Applied to $\nu(y_2)\nu(y_3)$ it is bounded and tends to $0$ almost everywhere. So both truncations give the same operator, and (E3) follows as in the proof of Lemma~\ref{l:EM}.
 \end{proof}
 
 \subsection{The field on balanced intervals}\label{ss:bal}
@@ -1272,7 +1272,7 @@ With \eqref{e:mean} and $\log c_7=\log c_6-\pi-2$ we get $2\le\mu(|\log c_7|+m+m
 \begin{itemize}
 \item the intervals $R_j$, of total measure $\le\eta_0\ell$;
 \item the points of $E$ with $C_*\nu^m>c_7/8$; by (2) their measure is at most $C\theta_*\ell$;
-\item the points of $E$ with $|\cT(\hat f_l)-\cT\nu|>c_7/8$; by Step 5 their measure is at most $\frac14\mu\vartheta\ell$ if $\kappa_0,\theta_*,\eta_0$ are small.
+\item the points of $E$ with $|\cT(\hat f_l)-\cT\nu|>c_7/8$; by Step 5 with $\eps=\min\bigl(c_7/(8\sum_k|\gamma_k|),\,\mu\vartheta/(4m)\bigr)$ their measure is at most $\frac14\mu\vartheta\ell$ if $\kappa_0,\theta_*,\eta_0$ are small.
 \end{itemize}
 For small $\eta_0$ and $\theta_*$ a set of measure at least $\frac12\mu\vartheta\ell$ is left. There
 \[
@@ -1295,24 +1295,24 @@ where $l$ runs over the $m-1$ indices different from $i$ and $l'$. (For the last
 \subsection{Proof of Theorem \ref{t:line}}\label{ss:prline}
 
 \begin{lemma}[good and split cubes]\label{l:gs}
-There are $\kappa_1,K_0$ and then $\vs$, depending only on $n$ and the $p_l$, with the following property. Let $0<\eta\le\frac12$ and $\cB>0$, and suppose that $\sum_{R\in\cS}\lambda_R\le\cB\prod_l\|f_l\|_{X_l}$ for all bounded $f_l\ge0$ with bounded support and all finite $\eta$-thin families $\cS$ of cubes that are good for $\vf$ and split. Then $\|\AS\|\le C(\eta)\cB$ for all $\Lambda$-Carleson $\cS$.
+There are $\kappa_1,K_0$ and then $\eps_1$, depending only on $n$ and the $p_l$, with the following property. Let $0<\eta\le\frac12$ and $\cB>0$, and suppose that $\sum_{R\in\cS}\lambda_R\le\cB\prod_l\|f_l\|_{X_l}$ for all bounded $f_l\ge0$ with bounded support and all finite $\eta$-thin families $\cS$ of cubes that are good for $\vf$ and split. Then $\|\AS\|\le C(\eta)\cB$ for all $\Lambda$-Carleson $\cS$.
 \end{lemma}
 
 \begin{proof}
-Let $\cS$ be finite and $\frac12$-thin, and let the $f_l$ be normalized. By the proof of Lemma~\ref{l:good} $\Lambda_\cS(\vf)$ is at most $C$ times the sum of $\lambda_P$ over the good cubes $P$ of at most $C$ families $\cS'$ that are $\frac12$-thin, plus an error $C(\kappa_1+K_0^{-1})\bA$. By the proof of Lemma~\ref{l:split}, applied to $\cS'$, the sum of $\lambda_P$ over the concentrated $P\in\cS'$ is at most $C\vs^{nm}\bA$ with $C$ independent of $\vs$. The good split cubes of $\cS'$ form at most $2/\eta+1$ $\eta$-thin families. So
+Let $\cS$ be finite and $\frac12$-thin, and let the $f_l$ be normalized. By the proof of Lemma~\ref{l:good} $\Lambda_\cS(\vf)$ is at most $C$ times the sum of $\lambda_P$ over the good cubes $P$ of at most $C$ families $\cS'$ that are $\frac12$-thin, plus an error $C(\kappa_1+K_0^{-1})\bA$. By the proof of Lemma~\ref{l:split}, applied to $\cS'$, the sum of $\lambda_P$ over the concentrated $P\in\cS'$ is at most $C\eps_1^{nm}\bA$ with $C$ independent of $\eps_1$. The good split cubes of $\cS'$ form at most $2/\eta+1$ $\eta$-thin families. So
 \[
-\Lambda_\cS(\vf)\le C_1'(\kappa_1+K_0^{-1}+\vs^{nm})\bA+C(\eta)\cB .
+\Lambda_\cS(\vf)\le C_1'(\kappa_1+K_0^{-1}+\eps_1^{nm})\bA+C(\eta)\cB .
 \]
-Choose $\kappa_1,K_0$ and then $\vs$ such that the first term is at most $\frac12\bA$, take the supremum, and use that $\bA<\infty$.
+Choose $\kappa_1,K_0$ and then $\eps_1$ such that the first term is at most $\frac12\bA$, take the supremum, and use that $\bA<\infty$.
 \end{proof}
 
-Now let $n=1$, and let $m\ge2$ be such that $(E_i)$ holds for the index $i$ that is considered. We fix $\kappa_1,K_0,\vs$, and $\gamma$ as in \eqref{e:gfix}. Let $\cS$ be a finite $\eta$-thin family of good split intervals, $\eta\le\min(\gamma,\frac14)$, and $\|f_l\|_{X_l}=1$. For $R\in\cS$ let $\ch(R)$ be the set of the maximal intervals $R'\in\cS$ with $R'\subsetneq R$; so $E_R=R\setminus\bigcup\ch(R)$. Every $R'\in\ch(R)$ lies in an interval of the grid $\cG(R)$.
+Now let $n=1$, and let $m\ge2$ be such that $(E_i)$ holds for the index $i$ that is considered. We fix $\kappa_1,K_0,\eps_1$, and $\gamma$ as in \eqref{e:gfix}. Let $\cS$ be a finite $\eta$-thin family of good split intervals, $\eta\le\min(\gamma,\frac14)$, and $\|f_l\|_{X_l}=1$. For $R\in\cS$ let $\ch(R)$ be the set of the maximal intervals $R'\in\cS$ with $R'\subsetneq R$; so $E_R=R\setminus\bigcup\ch(R)$. Every $R'\in\ch(R)$ lies in an interval of the grid $\cG(R)$.
 
 \emph{Several spread functions.} The proof of \eqref{e:Ifam} for $(i,I)$-families with $|I|\ge2$ uses only the cases $(\alpha)$, $(\gamma)$, and $(\beta)$ with $e\ge m+2\bmin$. If $I^c=\{l\}$ and $p_l>2$, the exponent $e$ in the case $(\beta)$ can be improved. By \eqref{e:lam}, H\"older's inequality, \eqref{e:spr} for $k\in I$, \eqref{e:disj} for $l$, and \eqref{e:aN},
 \[
 \sum_Rt_l(R)^{1/p_l}\lambda_R\le CBa\le CBN .
 \]
-We use this in place of $\sum_Rt_l(R)^{1/2}\lambda_R\le CN$. Then $c/a\le\prod_kt_k(R)^{\beta_k}\le\tau_R^{m+p_l\beta_l}$, and $p_l\beta_l=p_l-1$. Let
+We use this in place of $\sum_Rt_l(R)^{1/2}\lambda_R\le CN$. Then $c/a\le\prod_kt_k(R)^{\beta_k}\le\tau_R^{m+p_l\beta_l}$, where $\tau_R$ is now the largest of the numbers $t_l(R)^{1/p_l}$ and $t_k(R)^{\beta_k}$, $k\in I$; and $p_l\beta_l=p_l-1$. Let
 \[
 h_*(q)=2-\frac2q\quad(1<q\le2),\qquad h_*(q)=q-1\quad(q\ge2);
 \]
@@ -1320,7 +1320,7 @@ this function is increasing. If $m=2$ and $|I|\ge2$, then $|I^c|\le1$. So for $m
 \begin{equation}\label{e:I2}
 \sum_{R\in\cR}\lambda_R\le CB\bigl(1+Na^{1/\psi_0}\bigr)\qquad\text{for every $(i,I)$-family $\cR$ with }|I|\ge2,
 \end{equation}
-where $\psi_0=2+h_*(\pmin)$. For every $m\ge2$ this holds with $\psi_0=m+2\bmin$.
+where $\psi_0=2+h_*(\pmin)$. For every $m\ge2$ this holds with $\psi_0=m+2\bmin$. (The case $(\gamma)$ needs two indices in $I^c$; so for $m=2$ it does not occur here.)
 
 \emph{One spread function.} Let $\cR$ be an $(i,\{i\})$-family. We claim that
 \begin{equation}\label{e:I1}
@@ -1336,7 +1336,7 @@ For $R\in\cR$ and $l\ne i$ let $P_l$ and $P_l^\sigma$ be the vectors with the co
 
 \emph{Second kind:} $\sigma_l(E_R)<\theta_*\sigma_l(R)$, and hence $\int_{E_R}f_l<(\theta_*+\kappa_0)\int_Rf_l$, for all $l\ne i$. The interval $Q_R^1$ meets $R$ in a union of intervals of $\cG(R)$. So $R\setminus Q_R^1$ is, up to a part of $E_R$, a union of intervals of $\ch(R)$, and the numbers $o_l(R)$, $l\ne i$, differ at most by $\kappa_0+2\theta_*\le\frac1{16}$. So either all $o_l(R)\le\frac14$, or all $o_l(R)\ge\frac3{16}$. In both cases $i$ sees every $l\ne i$. Let $\cR'$ be the family of the intervals of the second kind.
 
-(c) \emph{Balanced intervals: the field.} Let $R\in\cR'$. We use Lemma~\ref{l:field}, where the $R_j$ are the intervals of $\ch(R)$: (1) holds because $R$ is good, (2) and (3) hold with $\theta_*+\kappa_0$ and $\kappa_0$, and $\sum_j|R_j|\le\eta|R|$. We fix $\kappa_0,\theta_*$ and then $\eta$ so small that the lemma can be used. So there is a set $H_R\subset E_R$ with $|H_R|\ge c_5|R|$ and $\max_k|\cT_i^k(f_l:l\ne i)|\ge c_5\prod_{l\ne i}\av{f_l}R$ on $H_R$. The sets $H_R$ are disjoint. With \eqref{e:adj2}
+(c) \emph{Balanced intervals: the field.} Let $R\in\cR'$. We use Lemma~\ref{l:field}, where the $R_j$ are the intervals of $\ch(R)$: (1) holds because $R$ is good, (2) and (3) hold with $\theta_*+\kappa_0$ and $\kappa_0$, and $\sum_j|R_j|\le\eta|R|$. We fix $\kappa_0,\theta_*$ and then $\eta$ so small that the lemma can be used; that is, $\kappa_0$, $\theta_*+\kappa_0$ and $\eta$ do not exceed the numbers called $\kappa_0$, $\theta_*$ and $\eta_0$ in Lemma~\ref{l:field}. So there is a set $H_R\subset E_R$ with $|H_R|\ge c_5|R|$ and $\max_k|\cT_i^k(f_l:l\ne i)|\ge c_5\prod_{l\ne i}\av{f_l}R$ on $H_R$. The sets $H_R$ are disjoint. With \eqref{e:adj2}
 \begin{equation}\label{e:Ai}
 \sum_{R\in\cR'}\Bigl(\prod_{l\ne i}\av{f_l}R\Bigr)^{p_i'}\sigma_i(H_R)\le C\sum_{k\ne i}\int|\cT_i^k(f_l:l\ne i)|^{p_i'}\sigma_i\le(CN)^{p_i'} .
 \end{equation}
@@ -1351,7 +1351,11 @@ So $\sum_{R\in\cR'}\lambda_R\le CNa^{1/e}$. This proves \eqref{e:I1}.
 For the second one note that $a\le CN$ whenever a family in the case $(\alpha)$ or $(\beta)$, or the family of the intervals of the first or of the second kind in (b), is not empty; this is Lemma~\ref{l:signs} for one interval, as at the end of Section~\ref{ss:vis}. So for $2^\nu>CN$ the sum over $\cS^*_{\nu,i}$ is at most $CB$. There are at most $CB$ such $\nu$ with $2^\nu\le K$. For the other $\nu$ the sum of the bounds is at most $CB(B+N^{1+1/\psi_2})$. Finally $B\le C\log(e+N)$ by Lemma~\ref{l:char}, and $N\ge c$.\qed
 
 \begin{remark}\label{r:LL}
-The idea of Lemmas~\ref{l:log} and~\ref{l:EM} has another application. In \cite{LL} it is used, with another domain of integration, for one function $f\ge0$, for $i=M$ and for every $m\ge2$. It gives an $m$-linear version of the $L\log L$ theorem for the Hilbert transform: the integral of the maximal function of $f$ over an interval $Q\supset\operatorname{supp}f$ is at most $C(m)\bigl(\int_Q|R^{(1)}(f,\dots,f)|^{1/m}dx+\int_Qf\,dx\bigr)$.
+The idea of Lemmas~\ref{l:log} and~\ref{l:EM} has another application. In \cite[Corollary~2]{LL} it is used, with another domain of integration, for one function $f\ge0$, for $i=M$ and for every $m\ge2$. It gives an $m$-linear version of the $L\log L$ theorem for the Hilbert transform: the integral of the maximal function of $f$ over an interval $Q\supset\operatorname{supp}f$ is at most $C(m)\bigl(\int_Q|R^{(1)}(f,\dots,f)|^{1/m}dx+\int_Qf\,dx\bigr)$.
+\end{remark}
+
+\begin{remark}[a second proof]\label{r:second}
+There is a second proof of Theorem~\ref{t:line}, with the same power of the logarithm. It is given in Section~18 of the file \path{blind_reconstruction_B.md}, and in the earlier sections quoted there, in the folder \path{targets/sparse-information-loss-5B} of the repository that contains this paper. Its plan is similar. The intervals in which the two measures $\sigma_l$, $l\ne i$, are distributed differently are separated from those in which they are almost proportional, and in the second case one uses the logarithm of a function in the half-plane. The main difference is this function. For $i=1,2$ it comes from another potential, which is defined by its Fourier transform. The two properties of this potential that take the place of (C1)--(C3) are verified by another computation with ball arithmetic.
 \end{remark}
 
 \section{The examples for \texorpdfstring{$\pmin>2$}{p min > 2}}\label{s:ex3}
@@ -1467,7 +1471,7 @@ Let $1<\Lambda<2$. Choose an integer $t\ge2$ with $1+\frac1t\le\Lambda$. By \cit
 \section{What is not treated here}\label{s:open}
 
 \begin{enumerate}
-\item[1.] \emph{All components, $m=2$, $n\ge2$.} Here Theorem~\ref{t:all} gives only bounds from both sides for the best exponent; for $p\ge2$ they are $\frac1{2p+2}$ and $\frac1{2p+2p/\max(p_1,p_2)}$. We expect that the lower bound is the true value, as for $n=1$. The proof of Theorem~\ref{t:line} uses the dimension in an essential way only in the construction of the fields and in Lemma~\ref{l:log}. What is missing for $n\ge2$ is the following: \emph{for one function $\nu\ge0$, for a constant vector $v_0$ and for the fields $(\cT_i^k\nu)_{k\ne i}$ with all components, $\nu$ and the field plus $v_0$ cannot both be small at most points of a cube.} For harmonic functions $h$ in $\R^{n+1}$, $n\ge2$, the function $\log|\nabla h|$ is not subharmonic in general, and $|\nabla h|^q$ is subharmonic only for $q\ge\frac{n-1}n$ \cite{SW}. In the $m$-linear problem the boundary values of the fields are only in $L^{1/m,\infty}$, so one would need an exponent $q<\frac1m$.
+\item[1.] \emph{All components, $m=2$, $n\ge2$.} Here Theorem~\ref{t:all} gives only bounds from both sides for the best exponent; for $p\ge2$ they are $\frac1{2p+2}$ and $\frac1{2p+2p/\max(p_1,p_2)}$. We expect that the lower bound is the true value, as for $n=1$. The proof of Theorem~\ref{t:line} uses the dimension in an essential way only in the construction of the fields and in Lemma~\ref{l:log}. What is missing for $n\ge2$ is the following: \emph{for one function $\nu\ge0$, for a constant vector $v_0$ and for the fields $(\cT_i^k\nu)_{k\ne i}$ with all components, $\nu$ and the field plus $v_0$ cannot both be small at most points of a cube.} For harmonic functions $h$ in $\R^{n+1}$, $n\ge2$, the function $\log|\nabla h|$ is not subharmonic in general, and $|\nabla h|^q$ is in general subharmonic only for $q\ge\frac{n-1}n$ \cite{SW}. In the $m$-linear problem the boundary values of the fields are only in $L^{1/m,\infty}$, so one would need an exponent $q<\frac1m$.
 \item[2.] \emph{All components, $m\ge3$, $\pmin>2$.} Then $p<2$, and the best exponent lies between the numbers $1/(p\psi_1)$ of Theorem~\ref{t:all}(c) and $1/(p\psi)$. By Lemma~\ref{l:EM} the family with $i=M$ causes no loss for $n=1$ and every $m$; so for $n=1$ the number $2/\pmax$ in $\psi$ can be replaced by $2/\max_{i\le m}p_i$. We did not study examples in which more than one and less than $m$ of the functions have a common core.
 \item[3.] \emph{Logarithms.} We do not know whether the logarithms in Theorems~\ref{t:one}(b), \ref{t:all} and~\ref{t:line} are necessary. They have no influence on the exponents.
 \item[4.] \emph{The power of the norm.} For the family of all components we do not know the best power of $N_2(\vw)$ in general. For $m=2$, $n=1$ and $\pmin\le2$ Theorem~\ref{t:line} gives the upper bound $1+1/\psi_2$ and Theorem~\ref{t:all}(b) the lower bound $1+\frac13$. They agree if $\pmin=2$, for instance for $p=2$.
