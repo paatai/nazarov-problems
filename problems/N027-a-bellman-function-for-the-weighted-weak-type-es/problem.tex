@@ -17,6 +17,8 @@
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
 \newtheorem*{theorem*}{Theorem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -24,37 +26,55 @@
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
 
-\title{N027. A Bellman function for the weighted weak-type estimate (sharp supersolution; Monge--Amp\`ere problem for $\mathbf B_Q$)}
-\author{Curated by Paata Ivanisvili}
+\title{\vspace{-1.6cm}N027. A Bellman function for the weighted weak-type estimate (sharp supersolution; Monge--Amp\`ere problem for $\mathbf B_Q$)}
+\author{\vspace{-0.7em}Curated by Paata Ivanisvili\vspace{-0.7em}}
 \date{Status as of \today}
 
 \begin{document}
 \maketitle
+\enlargethispage{\baselineskip}\vspace{-2.1em}
 
 \sloppy
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
-\textbf{Source:} (two sources, the same problem)\\
-(a) F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators}, preprint (2015), arXiv:1506.04710 [math.AP]. Location: \S4 ``Bellman function and the estimate of weighted weak norm from above in $A_1$ case'', end of the section, p.~17 (arXiv PDF).\\
-(b) F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{On weak weighted estimates of the martingale transform and a dyadic shift}, Anal.\ PDE \textbf{11} (2018), no.~8, 2089--2109; DOI 10.2140/apde.2018.11.2089; arXiv:1612.03958. Location: \S3.2 ``The goal and the idea of the proof'', p.~16; also \S1.3 ``Plan of the paper'', p.~4 (arXiv PDF).\\
-\textbf{Literature status:} STILL OPEN in the literature (see Section~\ref{sec:prev}); question (a), and for question (b) the leading term of $C(Q)$, are settled in \emph{Our progress} below.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: an explicit supersolution of the sharp size $Q\log Q$, for all
-multipliers $|\varepsilon_J|\le1$ (question (a) below, and the weak form of the Problem); and the leading term of the constant in question (b), $C(Q)=\bigl(\frac4{8-e}+o(1)\bigr)Q\log Q$ as $Q\to\infty$. The exact function $\mathbf B_Q$ and
-the exact value of $C(Q)$ remain open.
+\textbf{Source:} (a) F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators}, preprint (2015), arXiv:1506.04710 [math.AP], end of \S4, p.~17.\\
+(b) The same authors, \emph{On weak weighted estimates of the martingale transform and a dyadic shift}, Anal.\ PDE \textbf{11} (2018), no.~8, 2089--2109; DOI 10.2140/apde.2018.11.2089; arXiv:1612.03958, \S3.2, p.~16, and \S1.3, p.~4.\\
+\textbf{Literature status:} STILL OPEN in the literature (see Section~\ref{sec:prev}).\\
+% CHECKS (for the coordinator): the state of the checks is given in the subsection "State of the checks" and in the comments marked BLIND.
+\textbf{Our progress:} partially solved: there are exact characterizations, but no formulas. The lists on this page say what is proved and what is not known.
 
-\section{Statement}
-\subsection*{Verbatim statement}
-\begin{quote}
-It is left to find our $\mathbb{B}$ to have a sharp estimate from above in $A_1$ problem.
-\end{quote}
-\hfill --- \cite{NRVV15}, \S4, p.~17.
-\begin{quote}
-It would be natural now to solve the corresponding boundary value problem for the Monge--Amp\`ere equation, to find the function $\mathbf B$, as it was done in the unweighted case, and then to find the constant we are interested in:
-\[
-C(Q)=\sup\Big\{\frac{|x_2|\mathbf B(x)}{x_3}\colon x_2<0,\; x_3\ge|x_1|x_5,\; x_5\le x_4\le Qx_5\Big\}\,.
-\]
-However for now this task is too difficult for us. [\dots] After such a candidate was found we have proved that it coincides with the required Bellman function. Now we cannot find a candidate and we will work with the abstractly defined Bellman function whose smoothness is unknown.
-\end{quote}
-\hfill --- \cite{NRVV18}, \S3.2, p.~16; compare \S1.3, p.~4: ``in Section 3 we are unable to find exactly the corresponding Bellman function, we just managed to estimate this difficult object.''
+\subsection*{What the two sources ask}
+\noindent(a) ``It is left to find our $\mathbb{B}$ to have a sharp estimate from above in $A_1$ problem.'' \cite{NRVV15}, \S4, p.~17.
+
+\noindent(b) ``It would be natural now to solve the corresponding boundary value problem for the Monge--Amp\`ere equation, to find the function $\mathbf B$, as it was done in the unweighted case, and then to find the constant we are interested in: $C(Q)=\sup\bigl\{\frac{|x_2|\mathbf B(x)}{x_3}\colon x_2<0,\ x_3\ge|x_1|x_5,\ x_5\le x_4\le Qx_5\bigr\}$. However for now this task is too difficult for us.'' \cite{NRVV18}, \S3.2, p.~16. So two things are asked, for dyadic intervals and every $Q>1$: the function $\mathbf B_Q$ and the constant $C(Q)$.
+
+\medskip\noindent\textbf{What is proved, exactly:}
+\vspace{-5pt}\begin{itemize}\itemsep0pt\parsep0pt
+\item \emph{Question} (a): an explicit supersolution of the sharp size $Q\log Q$ (Section~\ref{sec:super}).
+\item \emph{The function,} by a characterization, not by a formula: $\mathbf B_Q$ is the least solution of a system of obstacle problems in the plane, ordered by one parameter (Theorem~\ref{t:slope}). It is explicit on a part of the domain (Theorem~\ref{t:part}), it is not the least solution of the differential boundary value problem (Theorem~\ref{t:loc}), and it has no formula of the usual kind with finitely many pieces (Theorem~\ref{t:nodef}).
+\item \emph{The constant,} by a characterization, not by a formula: $C(Q)$ is the only number $c$ for which a concave function on $[0,c]$ fits over $\mathbf B_Q$ in a precise sense (Theorem~\ref{t:char}). Leading terms:
+$C(Q)=2Q+(\frac16+o(1))(Q-1)^2\log_2^2\frac1{Q-1}$ as $Q\to1$, and $C(Q)=(\frac4{8-e}+o(1))\,Q\log Q$ as $Q\to\infty$ (Theorem~\ref{t:ends}).
+\item \emph{For another class than in the source} (dyadic cubes in $\R^d$, $d\to\infty$) both are explicit for every $Q>1$ (Theorem~\ref{t:all}).
+\end{itemize}\vspace{-4pt}
+\noindent\textbf{What is proved, as a limit with an explicit error} (every given $Q>1$):
+\vspace{-5pt}\begin{itemize}\itemsep0pt\parsep0pt
+\item \emph{The function:} $K$ steps of a recursion give $\mathbf B_Q$ up to $Q(Q-1)/K$ for $x_5=1$ (Theorem~\ref{t:slope}).
+\item \emph{The constant:} $C_K\le C(Q)\le C_K\bigl(1-\sqrt{2(Q-1)/K}\,\bigr)^{-2}$ after $K$ steps (Theorem~\ref{t:const}); finite tables prove upper bounds as close to $C(Q)$ as one likes (Theorem~\ref{t:cert}). In decimals only lower bounds have passed the checks so far, e.g.\ $C(2)\ge4.571677$.
+\end{itemize}\vspace{-4pt}
+\noindent\textbf{What is not known:}
+(1) a formula for $C(Q)$ for a given $Q>1$, or an equation for it that does not contain $\mathbf B_Q$;
+(2) an explicit description of $\mathbf B_Q$: its pieces, their boundaries, and the optimal jump at each point.
+\subsection*{The formulas, and all dimensions}
+$\mathbf B^{(d)}_Q$, $C^{(d)}(Q)$ belong to dyadic cubes in $\R^d$ (definition in Section~\ref{sec:statement}); the source is $d=1$. As $d\to\infty$ they increase to $\mathbf B^*_Q$, $C^*(Q)$, the function and the constant for arbitrary finite filtrations.
+\begin{itemize}\itemsep1pt
+\item $\mathbf B^*_Q$ is given by explicit formulas in terms of one increasing function $r$ on $[0,Q)$, which is defined by the recursive equation $\int_0^m\frac{dm'}{r(1+\kappa m)-r(m')}=\frac12$ $(0<m<Q)$, $r=0$ on $[0,1]$, $\kappa=1-\frac1Q$; and $C^*(Q)=\lim_{m\to Q}r(m)$ (Theorem~\ref{t:all}).
+\item For every $d$ and $Q>1$: $2Q<C^{(d)}(Q)<C^*(Q)$; $C^{(d)}(Q)=2Q+(\frac{K_d^2}6+o(1))(Q-1)^2\log^2\frac1{Q-1}$ as $Q\to1$, $K_d=\frac{2^d-1}{d\log2}$; and $C^{(d)}(Q)/(Q\log Q)\to\theta_d$ as $Q\to\infty$, $\theta_1=\frac4{8-e}$ (Theorem~\ref{t:ends}).
+\item Theorems~\ref{t:part}, \ref{t:slope}, \ref{t:const}, \ref{t:loc} and~\ref{t:nodef} hold for every $d$. In Theorem~\ref{t:const} the bounds are $C_K\le C^{(d)}(Q)\le C_K\bigl(1-\sqrt{2^d(Q-1)/K}\,\bigr)^{-2}$ for $K>2^d(Q-1)$, and $C^{(d)}$ is continuous in $Q$. Theorems~\ref{t:cert} and~\ref{t:char} are for $d=1$.
+\item ``No formula of the usual kind'' means: for no $Q>1$ is $\mathbf B^{(d)}_Q$ definable in an o-minimal expansion of the real field; so there is no formula with finitely many pieces built from algebraic functions, powers, $\exp$, $\log$ and real-analytic functions on compact boxes (Theorem~\ref{t:nodef}). The function $\mathbf B^*_Q$ has no such formula either.
+\end{itemize}
+
+\section{Statement}\label{sec:statement}
+\subsection*{The passages in the sources}
+The sentence (a) above is the last one of \cite{NRVV15}, \S4. After the words quoted in (b) the authors write \cite[\S3.2]{NRVV18}: ``[\dots] After such a candidate was found we have proved that it coincides with the required Bellman function. Now we cannot find a candidate and we will work with the abstractly defined Bellman function whose smoothness is unknown.'' Compare \S1.3, p.~4: ``in Section 3 we are unable to find exactly the corresponding Bellman function, we just managed to estimate this difficult object.''
 
 \subsection*{Precise restatement}
 Dyadic martingale transforms $T_\varepsilon\varphi=\sum_J\varepsilon_J(\varphi,h_J)h_J$, $|\varepsilon_J|\le1$; dyadic $A_1$ weights with $[w]_{A_1}=\sup_J\langle w\rangle_J/\inf_Jw\le Q$; $C(Q)$ is the best constant in
@@ -75,7 +95,19 @@ all coordinates; this is a misprint, see Theorem~3.1 there and Theorem~2.7 of th
 \mathbf B_Q(x)=\sup\frac1{|I|}w(\{t\in I:\psi(t)\ge0\}),
 \]
 the supremum over dyadic martingales $\varphi$ started at $x_1$, martingales $\psi$ started at $x_2$ and differentially subordinate to $\varphi$, and dyadic $A_1$ weights with $[w]_{A_1}\le Q$, $\langle w\rangle_I=x_4$, $\inf_Iw=x_5$, $\langle|\varphi|w\rangle_I=x_3$.
-\begin{problem*}
+\emph{(c) Other dimensions and other filtrations.} Let $I$ be a cube in $\R^d$ and $\mathcal D(I)$ the family of its dyadic subcubes; every $J$ has $2^d$ children $J'$. For step functions $\varphi$, $\omega>0$ and numbers $|\varepsilon_J|\le1$ put $\psi=x_2+\sum_J\varepsilon_J\Delta_J\varphi$, $\Delta_J\varphi=\sum_{J'}(\langle\varphi\rangle_{J'}-\langle\varphi\rangle_J)\mathbf 1_{J'}$. With these $\psi$ and with $[\omega]=\max_J\langle\omega\rangle_J/\min_J\omega\le Q$ the definition in (b) gives a function $\mathbf B^{(d)}_Q$ on $\Omega$, and $\mathbf B^{(1)}_Q=\mathbf B_Q$. The function $\mathbf B^*_Q$ is defined in the same way for \emph{arbitrary finite filtrations}: a node $J$ has finitely many children with arbitrary positive probabilities, averages are conditional expectations, and the $A_1$ condition is $\mathbb E[\omega|J]\le Q\min_J\omega$ for every node. $C^{(d)}(Q)$ and $C^*(Q)$ are the constants of these functions, defined by the formula for $C(Q)$ above.
+
+\emph{(d) Three variables.} For each of these classes let
+\[
+V(x,y,w,m)=\sup\bigl\{\mathbb E[\omega\mathbf 1_{\psi\ge0}]-\mathbb E[|\varphi|\omega]\bigr\}=m\,U\bigl(x,y,\tfrac wm\bigr),\qquad 1\le\tfrac wm\le Q,
+\]
+the supremum over all data with $\mathbb E\varphi=x$, $\psi_0=y$, $\mathbb E\omega=w$, $\min\omega=m$ ($\psi_0$ is the first value of $\psi$). Then
+\begin{equation}\label{dual}
+\mathbf B(x)=\inf_{K>0}\Bigl[x_5\,U\bigl(Kx_1,Kx_2,\tfrac{x_4}{x_5}\bigr)+Kx_3\Bigr],\qquad C=\inf\{c>0:\ U(0,-c,Q)=0\}.
+\end{equation}
+So $U$ and $\mathbf B$ determine each other. We use the coordinates $a=-(y+x)$, $b=x-y$, so that $|x|=\frac{|a-b|}2$ and $y=-\frac{a+b}2$, and write $U(a,b,s)$, $s=w/m$. $U$ is symmetric in $a,b$. A step with multiplier $\pm1$ changes only one of the numbers $a,b$; for $|\varepsilon_J|\le1$ a step has $\Delta a\cdot\Delta b\le0$.
+
+\begin{problem*}[source (b), $d=1$]
 Find $\mathbf B_Q$ explicitly (e.g.\ by solving the associated homogeneous Monge--Amp\`ere boundary value problem) and compute $C(Q)$ from it; or at least construct a supersolution as in (a) of the sharp size $Q\log Q$.
 \end{problem*}
 
@@ -88,13 +120,209 @@ transforms and with the constant $1/432$, Os\k{e}kowski \cite{Os21}. So $C(Q)\as
 \item \emph{Known about $\mathbf B_Q$.} \cite{NRVV18}, \S3.1: seven properties (boundary conditions, homogeneity, a special form of concavity, monotonicity in $x_5$, monotonicity of $t\mapsto\frac1t\mathcal B(x_1,tx_3,tx_4)$, concavity of the reduced function $\mathcal B$, symmetry); with Aleksandrov's theorem they give the $(\log Q)^{1/3}$ bound. In the unweighted case the exact Bellman function is found (\S2.5, Theorem~2.4; found independently by Os\k{e}kowski, Remark~2.5); it is a boundary value for $\mathbf B_Q$.
 \item \emph{Related Bellman functions with other targets.} Os\k{e}kowski \cite{Os18} (a dual Fefferman--Stein-type weighted weak-type bound for Haar multipliers); Holmes Fay, Rey and \v{S}kreb \cite{HRS} and Holmes Fay, Pence, Small and Zhou \cite{HPSZ} (level sets of sparse operators, unweighted); the monograph of Vasyunin and Volberg \cite{VV}. Brzozowski \cite[Ch.~3]{Brz21}: an explicit special function
 for the weighted weak-type $(p,p)$ inequality with $A_p$ weights, $1<p<2$; the case $p=1$ is not treated there. None constructs either object above.
+\item \emph{Dyadic and continuous problems can have different answers.} For $\mathrm{BMO}$ the exact Bellman functions of the dyadic and of the continuous problem were found by Slavin and Vasyunin \cite{SlV}; ``the results for the two cases are substantially different'' (abstract). For the dyadic square function Nazarov, Vasyunin and Volberg \cite{NVV22} found the exact dyadic Bellman function on $[0,1]$; it has jumps of the first derivative at a dense subset of $[0,1]$. These are precedents for Theorems~\ref{t:loc} and~\ref{t:nodef} below; the weighted weak-type problem is not treated there.
+\item \emph{Two unpublished lemmas of the source.} The \TeX{} file of arXiv:1612.03958 contains, commented out, the values of $\mathbf B_Q$ on the boundary $x_3=|x_1|x_5$ (without proof) and a proof that $x_4-(x_3+x_2x_5)_-^2/(x_5(x_2^2-x_1^2))$ is a supersolution. This is part of Theorem~\ref{t:part}.
 \item \emph{Most recent confirmation of openness:} the source \cite{NRVV18} (2018): ``for now this task is too difficult for us''. No 2023--2026 statement and no construction were found (openness check, 2026-12-06; repeated 2026-12-21), and no statement about the limit of $C(Q)/(Q\log Q)$ (2026-12-22).
 \end{itemize}
 
-\section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial: question (a), and with it the weak form of the Problem, is solved by an explicit function; for question (b) the leading term of $C(Q)$ is found, $\mathbf B_Q$ and the exact value of $C(Q)$ are open.
+\section{Our progress}\label{sec:own}
+Question (a) is solved. For question (b): the function and the constant are found explicitly for all dimensions together (this is not the class of the source); for one dimension $d$ the function is characterized as the least solution of an ordered system and is the limit of a recursion with an explicit error, it has no finite formula of the usual kind, and the constant is, for every given $Q>1$, the limit of lower and upper bounds with an explicit error,
+it is characterized by a concave function that fits over $U(\cdot,Q)$ (Theorem~\ref{t:char}),
+and its leading behaviour is known at both ends. The results of Sections~\ref{sec:all} and~\ref{sec:fixed} are of 29~December 2026; complete proofs are in the paper \texttt{paper/a1-weak-type-exact/main.pdf} (draft).
 
-\subsection*{An explicit supersolution of the sharp size}
+\subsection{All dimensions together: the exact function and the exact constant}\label{sec:all}
+\begin{theorem}\label{t:all}
+Let $Q>1$ and $\kappa=1-\frac1Q$.
+\begin{enumerate}
+\item[(i)] There is exactly one continuous nondecreasing function $r\colon[0,Q)\to[0,\infty)$ with $r=0$ on $[0,1]$ and
+\begin{equation}\label{r}
+\int_0^m\frac{dm'}{r(1+\kappa m)-r(m')}=\frac12\qquad(0<m<Q).
+\end{equation}
+It is bounded. Let $c^*=\lim_{m\to Q}r(m)$.
+\item[(ii)] Let $A$ be the inverse of $r$ on $[1,Q)$, so $A(0)=1$; let $M(b)=(A(b)-1)/\kappa$ for $0<b<c^*$ and $M(b)=Q$ for $b\ge c^*$; let $\ell(m)=r(1+\kappa m)-r(m)$. For $0\le a\le b$, $a<c^*$, $n=A(a)$ put
+\begin{align*}
+S(a,b)&=1-\int_0^n\frac{dm}{b-r(m)}\ \text{ if }n\le M(b),&S(a,b)&=\frac12-\int_{M(b)}^n\frac{b-r(m)}{\ell(m)^2}\,dm\ \text{ if }n\ge M(b),
+\end{align*}
+$h(a,b)=\int_0^aS(a',b)\,da'$, and for $0\le t<Q$, $\alpha=r(1+\kappa t)$,
+\[
+H_t(a,b)=h(\min(a,\alpha),b)+(a-\alpha)_+S(\alpha,b),\qquad H_t(b,a)=H_t(a,b),\qquad H_Q=\lim_{t\to Q}H_t .
+\]
+The function $U^*$ of the class of all finite filtrations is $U^*(a,b,s)=s-\frac{|a-b|}2$ if $\min(a,b)\le0$, and
+\begin{equation}\label{Ustar}
+U^*(a,b,s)=s-\frac{a+b}2+\min_{0\le t\le Q}\Bigl[t\Bigl(1-\frac sQ\Bigr)+H_t(a,b)\Bigr]\qquad(a,b>0,\ 1\le s\le Q);
+\end{equation}
+$\mathbf B^*_Q$ is given by \eqref{dual}. It is the same for multipliers $\pm1$ and for $|\varepsilon_J|\le1$.
+\item[(iii)] $C^*(Q)=c^*$. In the planes $b=\mathrm{const}$, $0\le a\le b$, the function $U^*$ is affine on the segments from $(\alpha,b,Q)$, $0\le\alpha<\min(b,c^*)$, to $(b,b,s_1)$, where $s_1=1$ if $A(\alpha)\le M(b)$ and $s_1=Q-(Q-1)(b-\alpha)^2/\ell(A(\alpha))^2$ if $A(\alpha)\ge M(b)$.
+\item[(iv)] $C^*(Q)\ge2Q\log Q$; $C^*(Q)=2Q\log Q+o(Q)$ as $Q\to\infty$; $C^*(Q)=2Q+(2+o(1))(Q-1)\log\frac1{Q-1}$ as $Q\to1$.
+\item[(v)] For dyadic cubes $\mathbf B^{(d)}_Q\le\mathbf B^{(d+1)}_Q\le\mathbf B^*_Q$, and $\mathbf B^{(d)}_Q\to\mathbf B^*_Q$, $C^{(d)}(Q)\to C^*(Q)$ as $d\to\infty$. But for every $d$ and every $Q>1$ we have $C^{(d)}(Q)<C^*(Q)$, and $U^{(d)}(a,b,Q)<U^*(a,b,Q)$ whenever $0<\min(a,b)<c^*$.
+\end{enumerate}
+\end{theorem}
+\noindent Since $1+\kappa m>m$, equation \eqref{r} is a recursion: the values of $r$ on $[0,m]$ determine $r(1+\kappa m)$. The first step is $r(u)=\frac2\kappa(u-1)$ for $1\le u\le1+\kappa$. By (v), $C^*(Q)$ is the best constant that serves all dimensions. Computed values (not certified): $C^*(1.5)=4.363\ldots$, $C^*(2)=6.766\ldots$, $C^*(5)=24.15\ldots$
+
+\smallskip\noindent\emph{Outline of the proof.} (1) $U^*$ is the least function that is concave on the segments in $(a,b,s)$ along which only one of $a,b$ moves, satisfies $U(\cdot,1)\ge\mathbf 1_{\psi_0\ge0}-|x|$, and has
+\[
+U(z,s')-U(z,s)\ge(s'-s)\,\max_{z'}\frac{U(z',Q)}Q\qquad(s<s'),
+\]
+the maximum over all $z'$ that differ from $z=(a,b)$ in one coordinate. The last condition describes the jumps over $x_4=Qx_5$: a child of tiny probability can carry a fixed part of the mass of the weight. (2) For the function \eqref{Ustar} the best jump from $(a,b)$, $a\le b$, goes to $(a,r(M(a)))$, and the last condition holds with equality at $s'=Q$; this is the equation $A=1+\kappa M$, i.e.\ \eqref{r}. Concavity follows from two identities, $h+(b-a)S=b-A(a)$ for $A(a)\le M(b)$ and $h_b+(b-a)S_b=S$ for $A(a)\ge M(b)$. (3) The lower bound is a comparison argument for these two relations as inequalities. (4) $\mathbf B^{(d)}_Q\to\mathbf B^*_Q$, because for large $d$ a cube has children of small relative measure. For fixed $d$ every jump has probability at least $2^{-d}$. Then \eqref{Ustar} still gives a supersolution if $r$ is replaced by a slightly smaller function; this proves the strict inequalities.
+
+\subsection{One dimension $d$; the source is $d=1$}\label{sec:fixed}
+\begin{theorem}[exact values on a part of the domain]\label{t:part}
+For $x\in\Omega$ let $\beta(x)=1$ if $x_3+x_2x_5\ge0$ and $\beta(x)=1-\frac{(x_3/x_5+x_2)^2}{x_2^2-x_1^2}$ if $x_3+x_2x_5<0$; this is the unweighted function of \cite[Theorem~2.4]{NRVV18}. Let $\mathbf B$ be $\mathbf B^{(d)}_Q$, $d\ge1$, or $\mathbf B^*_Q$. Then:
+\begin{enumerate}
+\item[(a)] $\mathbf B(x)\le x_4-x_5(1-\beta(x))$, with equality if and only if $x_4\le x_5(1+(Q-1)\beta(x))$;
+\item[(b)] if $x_4\ge x_5(1+(Q-1)\beta(x))$, then $\mathbf B(x)\ge Qx_5\beta(x)$; the inequality is strict if also $x_3>|x_1|x_5$ and $x_4>x_5(1+(Q-1)\beta(x))$;
+\item[(c)] if $x_3=|x_1|x_5$, then $\mathbf B(x)=\min\{x_4-x_5(1-\beta(x)),\,Qx_5\beta(x)\}$.
+\end{enumerate}
+\end{theorem}
+\begin{theorem}[the constant at both ends]\label{t:ends}
+Let $d\ge1$.
+\begin{enumerate}
+\item[(a)] $2Q<C^{(d)}(Q)<C^*(Q)$ for every $Q>1$.
+\item[(b)] With $K_d=\frac{2^d-1}{d\log2}$,
+\[
+\lim_{Q\to1+}\frac{C^{(d)}(Q)-2Q}{(Q-1)^2\log^2\frac1{Q-1}}=\frac{K_d^2}6 .
+\]
+For $d=1$ this is $C(Q)=2Q+(\frac16+o(1))(Q-1)^2\log_2^2\frac1{Q-1}$. So $C$ has no expansion $2+2(Q-1)+c(Q-1)^2+o((Q-1)^2)$ at $Q=1$; in particular no formula that is twice differentiable at $Q=1$ gives $C(Q)$ there.
+\item[(c)] $C^{(d)}(Q)/(Q\log Q)\to\theta_d$ as $Q\to\infty$. Here $\theta_1=\frac4{8-e}=0.757\ldots$, and for $d\ge2$ $\theta_d\in(1,2)$ is the root of $\frac\theta2e^{2/\theta-1}=\frac1{1-2^{-d}}$; $\theta_2=1.019\ldots$, $\theta_3=1.242\ldots$, $\theta_d\to2$.
+\end{enumerate}
+\end{theorem}
+\noindent(The case $d=1$ of (c) is the theorem of 22~December in Section~\ref{sec:leading}.) The constant depends on the jumps over $x_4=Qx_5$ that the filtration allows:
+\begin{center}\small
+\begin{tabular}{lll}
+class&$C-2Q$ as $Q\to1$&$C/(Q\log Q)$ as $Q\to\infty$\\\hline
+no jumps ($C^{\mathrm{loc}}$, Theorem~\ref{t:loc})&$\sim\frac16(Q-1)^2\log^2\frac1{Q-1}$&$\frac12$\\
+dyadic intervals (the source)&$\sim\frac1{6\log^22}(Q-1)^2\log^2\frac1{Q-1}$&$\frac4{8-e}=0.757\ldots$\\
+dyadic cubes in $\R^d$, $d\ge2$&$\sim\frac{K_d^2}6(Q-1)^2\log^2\frac1{Q-1}$&$\theta_d$\\
+all finite filtrations&$\sim2(Q-1)\log\frac1{Q-1}$&$2$
+\end{tabular}
+\end{center}
+
+\begin{proposition}[the values at $x_4=Qx_5$]\label{p:rec}
+Let $d\ge1$, $\varpi=2^{-d}$, $g(a,b)=U^{(d)}(a,b,Q)$. Call a segment in the $(a,b)$-plane admissible if $da\cdot db\le0$ along it. For $0\le p\le1$ and a function $g$ let $W_p[g]$ be the least function that is concave on admissible segments, is equal to $Q(1-p)-\frac{|a-b|}2$ for $\min(a,b)\le0$, is $\ge g-pQ$ everywhere, and is $\ge-p$ at the points $(b,b)$, $b\ge2$. Then
+\[
+U^{(d)}(a,b,s)=\min_{0\le p\le1}\bigl(W_p[g](a,b)+ps\bigr),
+\]
+and $g$ is the least function with the following properties: it is concave on admissible segments, $g=Q-\frac{|a-b|}2$ for $\min(a,b)\le0$, $g(b,b)\ge0$ for $b\ge2$, and
+\begin{equation}\label{rec}
+g(P)\ge\varpi\,g(P_+)+(1-\varpi)\bigl(W_p[g](P_-)+pQ\bigr),\qquad p=\frac{g(P_+)}Q,
+\end{equation}
+whenever $P=\varpi P_++(1-\varpi)P_-$, $P_+-P_-$ is admissible and $g(P_+)\ge0$. (For multipliers $\pm1$ only horizontal and vertical segments are used.)
+\end{proposition}
+\noindent So the problem is reduced from five variables to the function $g$ of two variables. This is a characterization of $g$ by a condition that contains $g$ on both sides. The next theorem orders the conditions by the slope $p$ of $U$ in $s$.
+
+\begin{theorem}[least solution ordered by the slope; a convergent recursion]\label{t:slope}
+Let $d\ge1$, $Q>1$, $\varpi=2^{-d}$, $U=U^{(d)}$, $z=(a,b)$, and $W_p(z)=\max_{1\le s\le Q}(U(z,s)-ps)$ for $0\le p\le1$. Then $U(z,s)=\min_{0\le p\le1}(W_p(z)+ps)$, so the family $(W_p)$ determines $\mathbf B^{(d)}_Q$ (by \eqref{dual}, and by Theorem~\ref{t:part}(c) if $x_3=|x_1|x_5$).
+\begin{enumerate}
+\item[(a)] $(W_p)_{0\le p\le1}$ is the least family $(F_p)_{0\le p\le1}$ of functions on $\R^2$ such that
+\begin{enumerate}
+\item[(i)] $F_p$ is concave on admissible segments;
+\item[(ii)] $F_p\ge Q(1-p)-\frac{|a-b|}2$ for $\min(a,b)\le0$, and $F_p(b,b)\ge-p$ for $b>0$;
+\item[(iii)] $F_p(P)+pQ\ge qQ+\varpi F_q(P_+)+(1-\varpi)F_q(P_-)$ whenever $p<q\le1$, $P=\varpi P_++(1-\varpi)P_-$, $P_+-P_-$ is admissible and $F_q(P_+)\ge0$.
+\end{enumerate}
+\item[(b)] Let $K\ge1$ be an integer and $p_k=1-\frac kK$. For $k=0,1,\dots,K$ let $W^{(K)}_k$ be the least function that satisfies (i) and (ii) with $p=p_k$, and (iii) with $p=p_k$, $q=p_j$, $F_q=W^{(K)}_j$ for all $j<k$. Then for all $z$ and $1\le s\le Q$
+\[
+0\le U(z,Q)-W^{(K)}_K(z)\le\frac{Q(Q-1)}K,\qquad\Bigl|U(z,s)-\min_{0\le k\le K}\bigl(W^{(K)}_k(z)+p_ks\bigr)\Bigr|\le\frac{Q(Q-1)}K .
+\]
+If the condition $W^{(K)}_j(P_+)\ge0$ is replaced by $W^{(K)}_j(P_+)\ge-\frac QK$, the last function of the recursion lies between $U(\cdot,Q)$ and $U(\cdot,Q)+\frac{Q(Q-1)}K$.
+\item[(c)] Let $C_K$ be the supremum of all $c$ with $W^{(K)}_K(c',c')>0$ for $0\le c'\le c$. Then $C_K\le C^{(d)}(Q)$, and $C_K\to C^{(d)}(Q)$ as $K\to\infty$.
+\end{enumerate}
+\end{theorem}
+\noindent So $\mathbf B^{(d)}_Q$ is characterized as the least solution of a system of obstacle problems in the plane that is ordered by one parameter $p$: the condition for $F_p$ contains only the functions $F_q$ with $q>p$. The order alone does not determine the family. For example, $F_1=W_1$, $F_p\equiv Q(1-p)$ for $p<1$ is another family in which every $F_p$ is the least function with (i)--(iii) for the given $F_q$, $q>p$; $(W_p)$ is the least one. The recursion in (b) gives $\mathbf B^{(d)}_Q$ up to an explicit error that tends to $0$. Each of its $K$ steps consists of one supremum over the pairs $(P_+,P_-)$ and one least concave majorant of a function of two variables. This is not a closed formula, and it differs from the recursion \eqref{r}, where finitely many steps give exact values. The estimates in (b) are for functions on the plane; the error of a discretization of the plane is not included. Upper bounds for $C^{(d)}(Q)$ and the rate in (c) are in Theorem~\ref{t:const}.
+
+\begin{theorem}[the constant for every given $Q$]\label{t:const}
+Let $d\ge1$, $Q>1$, $\varpi=2^{-d}$ and $C=C^{(d)}(Q)$.
+\begin{enumerate}
+\item[(a)] $U(c,c,Q)\ge\varpi Q\bigl(1-\sqrt{c/C}\,\bigr)^2$ for $0\le c\le C$. So if $0<c\le C$ and $U(c,c,Q)\le\eta<\varpi Q$, then $C\le c\,\bigl(1-\sqrt{\eta/(\varpi Q)}\,\bigr)^{-2}$.
+\item[(b)] Let $C_K$ be the numbers of Theorem~\ref{t:slope}(c). For every integer $K>(Q-1)/\varpi$
+\begin{equation}\label{twosided}
+C_K\le C^{(d)}(Q)\le C_K\Bigl(1-\sqrt{\tfrac{Q-1}{\varpi K}}\,\Bigr)^{-2}.
+\end{equation}
+\item[(c)] If $1<Q<Q'$ and $Q'-Q<\varpi Q'$, then $C^{(d)}(Q)\le C^{(d)}(Q')\le C^{(d)}(Q)\bigl(1-\sqrt{\tfrac{Q'-Q}{\varpi Q'}}\,\bigr)^{-2}$. So $C^{(d)}$ is a continuous function of $Q$.
+\end{enumerate}
+\end{theorem}
+\noindent So for every given $Q>1$ the recursion of Theorem~\ref{t:slope}(b) gives lower and upper bounds that converge to $C^{(d)}(Q)$; after $K$ steps their quotient is $1+O(K^{-1/2})$, with the explicit constant in \eqref{twosided}. As in Theorem~\ref{t:slope}(b) this is a statement about functions on the plane, and the error of a discretization is not included; for $d=1$ finite tables are treated in Theorem~\ref{t:cert}. It is not an equation for $C^{(d)}(Q)$. Whether the power $2$ in (a) is the best one is not known.
+
+\smallskip\noindent\emph{Outline of the proof.} Let $0<c_0<c_1<C$, $\delta=U(c_0,c_0,Q)$, $\theta=1-c_0/c_1$. Concavity in $a$ and in $b$ gives $U(a,b,Q)\le\delta$ if $\min(a,b)=c_0$. If $\min(a,b)\ge c_1$, multiply $\varphi$ and $\psi$ by $c_0/\min(a,b)$: the set $\{\psi\ge0\}$ does not change, and the cost $\E[|\varphi|\omega]$ gets a factor $\le c_0/c_1$. Hence $U(a,b,s)\le\frac sQ\delta-\theta\frac{|a-b|}2$ there, and the same bound, with the mean of the numbers $\frac{|a-b|}2$ of the children, holds for the right side of the main inequality at every splitting. The function
+\[
+L(z,s)=A\,U\bigl(\nu(z-(c_1,c_1)),s\bigr),\qquad A=\frac\delta{\varpi Q},\quad\nu=\frac\theta A,
+\]
+is $U$ itself, scaled in the value and in $z$; so it satisfies the main inequality. On the boundary of the quadrant $\{a>c_1,\,b>c_1\}$ it is equal to $As-\theta\frac{|a-b|}2\ge U$, and everywhere $L\ge-\theta\frac{|a-b|}2$. As $L$ is concave on the line of a splitting, it dominates the splittings that leave the quadrant. So $U\le L$ in the quadrant, because $U$ is the least supersolution. At $a=b=c_1+C/\nu$ we have $L(\cdot,Q)=0$. Hence $C\le c_1+C/\nu$, that is, $\frac\delta{\varpi Q}\ge\frac{(C-c_1)(c_1-c_0)}{Cc_1}$, and $c_1=\sqrt{Cc_0}$ gives (a). For (b) use (a) with $c=C_K$, $\eta=\frac{Q(Q-1)}K$. For (c) use (a) for $Q'$ with $c=C^{(d)}(Q)$, $\eta=Q'-Q$; here $U_{Q'}(z,Q')\le U_Q(z,Q)+Q'-Q$ by a truncation of the weight.
+
+\begin{theorem}[certified bounds for $C(Q)$, $d=1$]\label{t:cert}
+Let $d=1$, $Q>1$, $U=U^{(1)}$.
+\begin{enumerate}
+\item[(a)] \emph{(Finite tables give upper bounds.)} Let $K,n\ge1$, $h>0$, $t_i=ih$, $p_k=\frac kK$. Let $X_k(i,j)$, $0\le k\le K$, $0\le i,j\le n$, be symmetric in $i,j$ and concave in each index, and let $A_0\ge\dots\ge A_K\ge Q$ be such that $X_k(i,j)\le A_k-\frac{|t_i-t_j|}2$, with equality if $i$ or $j$ is $0$ or $n$; $X_k(i,j)\ge p_k(Q-1)-\frac{|t_i-t_j|}2+\frac h4$ if $|i-j|\le1$; and
+\[
+2X_k\bigl(i,\tfrac{j+l}2\bigr)\ge X_\ell(i,j)+X_\ell(i,l)\qquad(0\le l\le n)
+\]
+whenever $k<\ell$ and $X_\ell(i',j')>p_{\ell-1}Q$ for some $i',j'$ with $|i-i'|,|j-j'|\le1$ (at half-integers $X_k$ is interpolated linearly). Then $U(t_i,t_j,Q)\le X_0(i,j)$. So $C(Q)\le t_i\bigl(1-\sqrt{2X_0(i,i)/Q}\,\bigr)^{-2}$ if $i\ge1$ and $X_0(i,i)<\frac Q2$.
+\item[(b)] \emph{(They suffice.)} Let $K\ge4$, $K>2(Q+1)$, $h=K^{-2}$. If $n$ is large, there is a table for which the bound in \textup{(a)} is at most $(C(Q)+K^{-2})\bigl(1-\sqrt{2(Q+1)/K}\,\bigr)^{-2}$ for some $i$; if $Q$ is rational, its entries can be chosen rational.
+\item[(c)] \emph{(One function of one variable.)} Let $\phi$ be concave, decreasing and piecewise linear on $[0,c]$, $\phi(0)=\sqrt Q$, $\phi(c)=0$, $\int_0^c\phi'^2=\frac12$. Then $c=2Q+2c^2\operatorname{Var}(\phi')$, with the variance for the uniform distribution on $[0,c]$. If for every $t\in(0,c)$ at which the slope changes there is a number $b$ between $0$ and the zero of the next linear piece with $U(t,b,Q)\ge\phi(t)^2-(b-t)\int_t^c\phi'^2$, then $C(Q)\ge c$. There is an explicit function $F_\phi$ on $\R^2$, concave in $a$ and in $b$, with $F_\phi(b,b)=0$ exactly for $b\ge c$, such that $U(\cdot,Q)\le F_\phi$ if and only if $F_\phi$ dominates the gain of every single jump (the right side of \eqref{rec}, formed with $U$) for $a,b>0$; in this case $C(Q)\le c$.
+\end{enumerate}
+\end{theorem}
+\noindent By (a), (b) a finite table proves $C(Q)\le c$ for every $c>C(Q)$. For every $c<C(Q)$ finite data $(\varphi,\psi,\omega)$ prove $C(Q)>c$, because $U(c,c,Q)>0$ exactly for $0\le c<C(Q)$. The upper bound in (c) is a criterion: to use it one needs an upper bound for the gain of the jumps. The proofs are for multipliers $\pm1$; for $d=1$ the function $U$ is the same for $|\varepsilon_J|\le1$ (sheet N026).
+
+\smallskip\noindent\emph{Proved lower bounds} from (c). The values of $U$ at the nodes are computed on a lattice with rounding down, and the hypotheses of (c) are then verified in rational arithmetic; for $Q=2$ a second, independent program confirms the values at all $104$ nodes.
+\begin{center}\small
+\begin{tabular}{c|ccccccc}
+$Q$&$1.05$&$1.1$&$1.2$&$1.5$&$2$&$3$&$4$\\\hline
+$C(Q)\ge$&$2.107784$&$2.222095$&$2.460523$&$3.218190$&$4.571677$&$7.503413$&$10.650504$
+\end{tabular}
+\end{center}
+\noindent For $Q=1.05$ and $1.1$ the computation was made with a number $Q'>Q$, $Q'-Q<10^{-16}$. By Theorem~\ref{t:const}(c), $C(Q)\ge C(Q')\bigl(1-\sqrt{2(Q'-Q)/Q'}\,\bigr)^2\ge C(Q')(1-3\cdot10^{-8})$, and the values found for $C(Q')$ are $\ge2.1077845$ and $\ge2.2220957$. So the printed digits hold for $Q$ itself. No upper bound of comparable quality has passed the checks so far.
+
+\smallskip\noindent\emph{Outline of the proof of Theorem~\ref{t:cert}.} (a) Extend $X_k$ bilinearly to the cells of the grid and by $A_k-\frac{|a-b|}2$ to the outside. The conditions at the grid points imply that $F_0=X_0$, $F_p=X_\ell-pQ$ for $p_{\ell-1}<p\le p_\ell$ is a family as in Theorem~\ref{t:slope}(a); so $U(\cdot,Q)\le X_0$. (b) Let also the leaves with $\max(a,b)\ge nh$ count as gain. The functions $\max_s[U(\cdot,s)+p(Q-s)]$ of this problem, shifted in $p$ and by small constants, form a table; the change of the problem costs little, because a dyadic $A_1$ weight has little mass on small sets. (c) $F_\phi$ is equal to $\phi(a)^2-(b-a)\int_a^c\phi'^2$ near the diagonal and affine in $a$ for larger $b$. The upper bound follows since $U(\cdot,Q)$ is the least function in Proposition~\ref{p:rec}. For the lower bound use only that $U$ is concave in $a$ and in $b$, and $U(a,b,Q)\le-\frac12(1-\frac{C(Q)}b)(b-a)$ for $0\le a\le b$, $b\ge C(Q)$.
+
+\begin{theorem}[a characterization of $C(Q)$, $d=1$]\label{t:char}
+Let $d=1$, $Q>1$, $U=U^{(1)}$. For $c>0$ let $\mathcal T(c)$ be the set of all concave, nonincreasing functions $\phi$ on $[0,c]$ with $\phi(0)=\sqrt Q$, $\phi(c)=0$ and $\int_0^c\phi'^2=\frac12$ such that, with $\sigma(a)=\int_a^c\phi'^2$,
+\begin{enumerate}
+\item[(i)] $U(a,b,Q)\le\phi(a)^2-(b-a)\,\sigma(a)$ for $0\le a\le b\le c$;
+\item[(ii)] if $0<a<c$ and $\phi$ is not affine near $a$, then there is equality in \textup{(i)} for some $b\in[a,c]$.
+\end{enumerate}
+Then $\mathcal T(c)$ is empty for $c\ne C(Q)$, and $\mathcal T(C(Q))$ contains exactly one function $\phi$. So $C(Q)=2Q+2C(Q)^2\operatorname{Var}(\phi')$ for this $\phi$, and $C(Q)$ is the supremum of the lower bounds in Theorem~\ref{t:cert}\textup{(c)}.
+\end{theorem}
+\noindent So for every given $Q>1$, $C(Q)$ is the only number $c$ for which a concave function fits over $U(\cdot,Q)$ in this way. The relation with the variance does not determine $C(Q)$ by itself: it holds for every concave $\phi$ with the three normalizations, and such $\phi$ exist on $[0,c]$ for every $c\ge2Q$. The content is in (i) and (ii). They contain the values of $U$, that is, of $\mathbf B_Q$; a description of $\phi$ without $U$ is not known.
+
+\smallskip\noindent\emph{Outline of the proof.} \emph{Existence:} let $C'<C=C(Q)$, and stretch a polygon over the values of $U(\cdot,Q)$ at finitely many nodes in $(0,C']$, always with the largest admissible slope. By Theorem~\ref{t:cert}(c) it ends at a point of $(C',C]$. A limit gives $\phi$ with (i), (ii) for $\sigma+\varrho$ in place of $\sigma$, where $\varrho=\frac12-\int_0^C\phi'^2\ge0$. If $\varrho>0$, then $U(a,b,Q)\le2\phi(c_0)^2-\frac\varrho4|b-a|$ for $b\ge c_0$ and $c_0<C$ close to $C$, and the barrier in the proof of Theorem~\ref{t:const} gives $C-c_0\le\frac{8C}\varrho\phi(c_0)^2=o(C-c_0)$, a contradiction. \emph{Only $c=C(Q)$:} (i) gives $U(c,c,Q)\le0$, so $c\ge C(Q)$. By (ii) and concavity in $a$ and in $b$, $U(a,b,Q)\ge-\lambda(b)(b-a)$ for $b>c$ and $a$ close to $b$, with $\lambda(b)\to0$ as $b\to c$; so $c\le C(Q)$. \emph{Uniqueness:} the same argument, with the function that belongs to a second $\phi$ in place of $U$, shows that both have the same tangent through $(b,0)$ for every $b>C(Q)$.
+
+\begin{theorem}[the boundary value problem in differential form]\label{t:loc}
+Let $\mathcal F$ be the set of the functions $f\ge0$ on $\Omega$ that are concave for fixed $x_5$ on segments with $|dx_2|\le|dx_1|$, do not increase in $x_5$, and satisfy $f(x)\ge x_5\beta(x)$ if $x_4=x_5$. $\mathcal F$ contains $\mathbf B^{(d)}_Q$ for all $d$ and has a least element $\mathbf B^{\mathrm{loc}}_Q$. For every $Q>1$ and every $d$ we have $\mathbf B^{\mathrm{loc}}_Q\ne\mathbf B^{(d)}_Q$. The constant $C^{\mathrm{loc}}(Q)$ of $\mathbf B^{\mathrm{loc}}_Q$ satisfies $2Q<C^{\mathrm{loc}}(Q)\le C(Q)$,
+\[
+\lim_{Q\to1+}\frac{C^{\mathrm{loc}}(Q)-2Q}{(Q-1)^2\log^2\frac1{Q-1}}=\frac16,\qquad\lim_{Q\to\infty}\frac{C^{\mathrm{loc}}(Q)}{Q\log Q}=\frac12 ;
+\]
+so $C^{\mathrm{loc}}(Q)<C(Q)$ if $Q$ is close to $1$ or large.
+\end{theorem}
+\noindent The conditions on $\mathcal F$ are the differential form of the main inequality of \cite{NRVV18} (Lemma~3.1 and \S3.1.4 there) and the known boundary values. So a solution of the corresponding boundary value problem for the Monge--Amp\`ere equation, understood as this least function, is not $\mathbf B_Q$. What is missing is a condition on $x_4=Qx_5$: the jumps over this boundary have a finite size, and for $\mathbf B_Q$ they give the non-local inequality \eqref{rec}. The source remarks itself that its main inequality is ``a partial differential inequality in discrete form'' \cite[\S3.2]{NRVV18}. We have no formula for $\mathbf B^{\mathrm{loc}}_Q$.
+
+\begin{theorem}[no finite formula of the usual kind]\label{t:nodef}
+Let $d\ge1$, $Q>1$, $b_n=2(1-2^{-d})^n$, and let $q_d$ be the continuous function on $[0,b_1]$ that is affine on every interval $[b_{n+1},b_n]$, with $q_d(0)=0$ and $q_d(b_n)=\frac{b_n}{16}(1+\frac1n)$, $n=1,2,3,\dots$
+\begin{enumerate}
+\item[(a)] For $0<f<1-2^{-d}$ and $a\to0+$
+\[
+\mathbf B^{(d)}_Q\bigl(1,-1-a,1+(1-f)a,Q,1\bigr)=Q-\frac{f^2a}{2+a}-\Bigl(1-\frac1Q\Bigr)f^2q_d(2f)\,a^2+o(a^2).
+\]
+The coefficient of $a^2$ has a corner at each of the points $f=(1-2^{-d})^n$, $n=2,3,\dots$ (for $d=1$: $f=\frac14,\frac18,\dots$).
+\item[(b)] Hence $\mathbf B^{(d)}_Q$ is not definable in any o-minimal expansion of the field $\R$.
+\item[(c)] The function $\mathbf B^*_Q$ of Theorem~\ref{t:all} is not definable in $\R_{\mathrm{an},\exp}$ or in its Pfaffian closure.
+\end{enumerate}
+\end{theorem}
+\noindent\emph{What this means.} For no $Q>1$ is $\mathbf B_Q$ given by finitely many formulas, valid in finitely many regions that are described by equations and inequalities between such formulas, if the formulas are composed of algebraic functions, powers, $\exp$, $\log$ and real-analytic functions on compact boxes. This remains true if one adds, repeatedly, functions of \emph{one} variable that are antiderivatives of functions already obtained or solutions of $y'=F(t,y)$ with a $C^1$ function $F$ already obtained \cite{vdDM,Spei}, and integrals $\int g(t,x)\,dt$ with parameters $x$ if $g$ is globally subanalytic \cite{CLR,ClM}. Integrals or solutions that depend on parameters in other ways are not covered. In this sense there is no closed formula for $\mathbf B_Q$ like the one in the unweighted case.
+
+\noindent\emph{What it does not mean.} By (c) the explicitly known function $\mathbf B^*_Q$ is not given by such formulas either: the recursion for $r$ is an explicit description of another kind. For $\mathbf B_Q$ we have the characterization and the recursion of Theorem~\ref{t:slope}. An explicit description of the pieces of $\mathbf B_Q$ (which jump is optimal at which point) is not excluded; it is not known. The infinitely many corners are proved for the second-order term at the boundary part $\{x_2=-|x_1|,\ x_4=Qx_5\}$, not for $\mathbf B_Q$ itself. Nothing is said about $C(Q)$.
+
+\smallskip\noindent\emph{Outline of the proofs for fixed $d$.} \emph{Theorem~\ref{t:part}:} for a weight $\omega\ge x_5$ one has $\omega\{\psi\ge0\}\le\langle\omega\rangle-x_5|\{\psi<0\}|$, so the upper bound in (a) is the unweighted estimate; the lower bounds use only concavity along two explicit lines; for $x_3=|x_1|x_5$ the function $\varphi$ has one sign and vanishes where $\omega>x_5$. \emph{Theorem~\ref{t:ends}(b):} near the point $a=b=2Q$ put $a=2Q(1-u)$, $b=2Q(1-v)$; a jump over $x_4=Qx_5$ that takes $v$ to $2^dv$ with probability $2^{-d}$ and to $0$ otherwise gains a factor $1+(2^d-1)\kappa(1-u)$, and about $\log\frac1{Q-1}/(d\log2)$ such jumps are useful. The second-order limit of $U^{(d)}(\cdot,Q)$ at this point is an explicit function, and $\frac16=\sup_u(1-u^3)/6$ comes from it; the upper bound is an explicit supersolution whose main term is the entropy $\Phi(\pi)=\pi\log\pi$ of $\pi=uv$. \emph{Theorem~\ref{t:ends}(c):} at the scale $|\varphi|=e^{-L}$ the exact function grows linearly in $L$, and $\theta_d$ is the least admissible growth rate; see Section~\ref{sec:leading} for $d=1$. \emph{Theorem~\ref{t:slope}:} in (iii) a point $P_+$ whose value per unit of weight is at least $q$ can absorb additional weight at the price $q$; so $(W_p)$ has the properties (i)--(iii). If $(F_p)$ has them, then $\inf_p(F_p+ps)$ satisfies the main inequality: at a node with several children with $w>Qm$ one takes for $q$ the largest value per unit of weight among them. The error estimate in (b) follows from (a), because the functions $W^{(K)}_k$, shifted by constants of the order $\frac{Q^2}K$, form a family with (i)--(iii). \emph{Theorem~\ref{t:nodef}(a):} for small $a$ the best jump from $(a,b)$ goes to $(a,0)$ with probability $2^{-d}$ and to $(a,b/(1-2^{-d}))$ otherwise. So the value at $b_{n+1}$ comes from the value at $b_n$, starting at $b_0=2$, where the unweighted function changes its form; the resulting recursion $g_{n+1}=2-1/g_n$, $g_1=2$, has the solution $g_n=1+\frac1n$. \emph{(b):} the limit in (a) of a definable function would be definable in $f$, and a definable function of one variable has only finitely many corners. \emph{(c):} in these structures a definable function of one variable is real-analytic off a finite set \cite{vdDM,LiS}. So $r$ would be $C^\infty$ in a left neighbourhood of $Q$; going back along the recursion \eqref{r} one gets $r\in C^\infty(0,Q)$, but $r$ has a corner at $1$.
+
+\subsection{State of the checks}\label{sec:checks}
+% BLIND (for the coordinator; state of 30 December 2026, 0:14 AM PT). Blind proofs, all at level 1:
+%   reader 1: Theorem t:all, Theorem t:part, Proposition p:rec (d = 1, signs);  reader 3: Theorem t:slope with K + ceil(Q-1) steps;
+%   reader 2 (finished): Theorem t:ends (a), (b), (c), Theorem t:loc, Theorem t:nodef (a), (b). A level 2 request for the upper bound in t:ends(b) was granted;
+%     by his record the hints were opened only after his own proof had been written (his Section 2.10).
+%   reader of the constant: Theorem t:const (Theorem t:slope(b) taken as given);  reader of D and F: Theorem t:cert.
+The theorems of Sections~\ref{sec:all} and~\ref{sec:fixed} passed a hostile audit (six readers for different parts), with corrections that are carried out here. Independent second proofs, written without knowledge of the first ones, exist for all of them,
+except
+for four small points, which have only one proof: Theorem~\ref{t:nodef}(c), Proposition~\ref{p:rec} for $d\ge2$ or $|\varepsilon_J|\le1$, the number $K$ of steps in Theorem~\ref{t:slope}(b) (the second proof has $K+\lceil Q-1\rceil$ steps), and the uniqueness of $\phi$ in the characterization of $C(Q)$ by one concave function. The first and the last of these proofs were found by auditors; one other reader checked them. The second proof of Theorem~\ref{t:const} uses a different method; in both proofs part (b) uses Theorem~\ref{t:slope}(b). In the table after Theorem~\ref{t:cert} the lattice values for $Q\ne2$ come from one program. Sections~\ref{sec:super} and~\ref{sec:leading} passed both checks on 22~December.
+
+\subsection{Question (a): an explicit supersolution of the sharp size}\label{sec:super}
 
 \begin{theorem*}
 Let $Q\ge1$, $S=2Q$ and $K=84(Q+1)\log(1+Q)+4Q$. For $V=(F,f,\lambda,w,m)$ with $F\ge|f|m$, $0<m\le w\le Qm$ put
@@ -150,7 +378,7 @@ $B(V_\pm)=B_1(V_\pm)=w_\pm$ for the data $V_\pm$ of the halves, and \eqref{step}
 $w$, and $f^2$ is replaced by the entropy term $m(1+S|f|)\log(1+S|f|)$. The dangerous product $y\,dy\,dw$ is absorbed by the concavity in $w$, which grows linearly in $|f|$, together with the convexity of the entropy term; the entropy term also
 pays for the wrong monotonicity in $m$ that the first correction causes. This is where the logarithm comes from.
 
-\subsection*{The leading term of $C(Q)$}
+\subsection{The leading term of $C(Q)$ for $d=1$, $Q\to\infty$}\label{sec:leading}
 \begin{theorem*}
 \[
 \lim_{Q\to\infty}\frac{C(Q)}{Q\log Q}=\frac4{8-e}=0.7573\ldots
@@ -195,15 +423,18 @@ For $\varepsilon_J=\pm1$ and one-sided level sets the constant is the same as fo
 
 \emph{Checks.} The statements of the theorem were proved twice, by different constructions; the second proof of the lower bound treats the signs $\varepsilon_J=\pm1$ directly, by an explicit strategy. The formula for $B$ above belongs to the first proof and was checked by one independent reader.
 
-\smallskip\noindent\textbf{Credit and novelty.} The bound $C(Q)\lesssim Q\log Q$ is due to Lerner, Ombrosi and P\'erez \cite{LOP}; Os\k{e}kowski \cite{Os17} proved it with explicit special functions for the dual $L^p$ estimate and extrapolation. From below, $C(Q)\gtrsim Q\log Q$ was known \cite{IV17,Os21}, with
-$\liminf_{Q\to\infty}C(Q)/(Q\log Q)\ge\frac1{432}$ \cite{Os21}. The supersolutions and the value of the limit are new as far as we can tell. The variables and the reduction to a concavity problem are those of \cite{NRVV15,NRVV18}; functions $\min\{w,\cdot\}$ and the infimum over $t$ are Burkholder's method.
+\subsection{What is not known}
+The source asks for $\mathbf B_Q$ and for $C(Q)$, for dyadic intervals. The following is not known; therefore question (b) is only partially solved. (1) A formula for $C(Q)$, or an equation for it that does not contain $\mathbf B_Q$. Known are the two-sided bounds of Theorem~\ref{t:const}, which converge to $C(Q)$ for every given $Q>1$ with an explicit rate, $2Q<C(Q)<C^*(Q)$, the bounds of Theorem~\ref{t:cert}, and the limits in Theorem~\ref{t:ends}. Whether the power $2$ in Theorem~\ref{t:const}(a) is the best one is not known, and no upper bound in decimals near the lower bounds in the table after Theorem~\ref{t:cert} has passed the checks so far.
+Theorem~\ref{t:char} characterizes $C(Q)$ by one concave function $\phi$, but the conditions on $\phi$ contain $U$, that is, $\mathbf B_Q$.
+Not known is a description of $\phi$ without $U$, that is, an equation for $C(Q)$ that does not contain $\mathbf B_Q$.
+(2) An explicit description of $\mathbf B_Q$ outside the set in Theorem~\ref{t:part}: the list of its pieces, their boundaries, and the optimal jump at each point. By Theorem~\ref{t:nodef} this cannot be a finite list of formulas of the kind named there. The boundary value problem of Theorem~\ref{t:loc} has no formula for its solution. In Section~\ref{sec:leading} the numbers $C_\theta$, $Q_\theta$ are not estimated; nothing is claimed about the next terms of $C(Q)$ at either end. The constants $84$ and $42$ in Section~\ref{sec:super} are not optimized.
 
-\smallskip\noindent\textbf{What remains open.} The exact Bellman function $\mathbf B_Q$, the associated Monge--Amp\`ere boundary value problem, and the exact value of $C(Q)$ for a given $Q$. The numbers $C_\theta$, $Q_\theta$ are not estimated, and nothing is claimed about the second term of $C(Q)$. The constants $84$ and $42$ are not optimized.
+\smallskip\noindent\textbf{Credit and novelty.} The bound $C(Q)\lesssim Q\log Q$ is due to Lerner, Ombrosi and P\'erez \cite{LOP}; Os\k{e}kowski \cite{Os17} proved it with explicit special functions for the dual $L^p$ estimate and extrapolation. From below, $C(Q)\gtrsim Q\log Q$ was known \cite{IV17,Os21}, with $\liminf_{Q\to\infty}C(Q)/(Q\log Q)\ge\frac1{432}$ \cite{Os21}. The variables, the main inequality and the unweighted function are those of \cite{NRVV15,NRVV18}; functions $\min\{w,\cdot\}$ and the infimum over the scaling are Burkholder's method \cite{Bu84}. That the extremal functions of the classes $|\varepsilon_J|\le1$ and $\varepsilon_J=\pm1$ coincide for $d=1$ is the result on sheet N026. The approximation of a least solution by the number of jumps is a standard method for quasi-variational inequalities of impulse control \cite{BL,HJ}; in Theorem~\ref{t:slope} the order in $p$ and the error bound are special to this problem. To compare a least supersolution with a rescaled copy of itself (Theorem~\ref{t:const}) and to certify it by finitely many linear inequalities (Theorem~\ref{t:cert}(a)) are standard ideas. The exact function for general filtrations, Theorems~\ref{t:slope}, \ref{t:const} and~\ref{t:cert}, the characterization of $C(Q)$ by a concave function, the limits for $Q\to1$, the limits for $d\ge2$, the supersolutions and Theorems~\ref{t:loc} and~\ref{t:nodef} are new as far as we can tell (short searches of 22 and 29~December 2026).
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-\smallskip\noindent Audit records: \texttt{targets/weak-type-supersolution/AUDIT.md}.
+\smallskip\noindent Audit records: \texttt{targets/weak-type-supersolution/AUDIT.md} and\\ \texttt{targets/a1-weak-type-exact/AUDIT.md}.\\ Paper: \texttt{paper/a1-weak-type-exact/main.pdf} (draft, paper audit pending).
 
 \begin{thebibliography}{99}
 \bibitem{NRVV15} F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators}, preprint (2015), arXiv:1506.04710.
@@ -217,5 +448,15 @@ All checks of this project mentioned on this sheet were made by automated reader
 \bibitem{HRS} I.~Holmes Fay, G.~Rey and K.~A. \v{S}kreb, \emph{Sharp restricted weak-type estimates for sparse operators}, J. Funct.\ Anal.\ \textbf{288} (2025), no.~11, 110854; DOI 10.1016/j.jfa.2025.110854; arXiv:2403.06751.
 \bibitem{HPSZ} I.~Holmes Fay, Z.~H. Pence, J.~F. Small and X.~Zhou, \emph{The Bellman function for level sets of sparse operators}, Int.\ Math.\ Res.\ Not.\ IMRN (2026); DOI 10.1093/imrn/rnag044; arXiv:2506.12315.
 \bibitem{VV} V.~Vasyunin and A.~Volberg, \emph{The Bellman Function Technique in Harmonic Analysis}, Cambridge Univ.\ Press, 2020; DOI 10.1017/9781108764469.
+\bibitem{Bu84} D.~L. Burkholder, \emph{Boundary value problems and sharp inequalities for martingale transforms}, Ann.\ Probab.\ \textbf{12} (1984), no.~3, 647--702; DOI 10.1214/aop/1176993220.
+\bibitem{BL} A.~Bensoussan and J.-L. Lions, \emph{Optimal impulse and continuous control: method of nonlinear quasi-variational inequalities}, Trudy Mat.\ Inst.\ Steklov.\ \textbf{134} (1975), 5--22.
+\bibitem{HJ} B.~Hanouzet and J.-L. Joly, \emph{Convergence uniforme des it\'er\'es d\'efinissant la solution d'in\'equations quasi-variationnelles et application \`a la r\'egularit\'e}, Numer.\ Funct.\ Anal.\ Optim.\ \textbf{1} (1979), no.~4, 399--414; DOI 10.1080/01630567908816024.
+\bibitem{SlV} L.~Slavin and V.~Vasyunin, \emph{Sharp results in the integral-form John--Nirenberg inequality}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{363} (2011), no.~8, 4135--4169; DOI 10.1090/S0002-9947-2011-05112-3; arXiv:0709.4332.
+\bibitem{NVV22} F.~Nazarov, V.~Vasyunin and A.~Volberg, \emph{On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study}, St.\ Petersburg Math.\ J.\ \textbf{33} (2022), no.~4, 633--659; DOI 10.1090/spmj/1719; arXiv:2204.01336.
+\bibitem{vdDM} L.~van den Dries and C.~Miller, \emph{On the real exponential field with restricted analytic functions}, Israel J. Math.\ \textbf{85} (1994), 19--56; DOI 10.1007/BF02758635.
+\bibitem{Spei} P.~Speissegger, \emph{The Pfaffian closure of an o-minimal structure}, J. reine angew.\ Math.\ \textbf{508} (1999), 189--211; DOI 10.1515/crll.1999.508.189.
+\bibitem{LiS} J.-M. Lion and P.~Speissegger, \emph{Analytic stratification in the Pfaffian closure of an o-minimal structure}, Duke Math.\ J.\ \textbf{103} (2000), no.~2, 215--231; DOI 10.1215/S0012-7094-00-10322-5.
+\bibitem{CLR} G.~Comte, J.-M. Lion and J.-P. Rolin, \emph{Nature log-analytique du volume des sous-analytiques}, Illinois J. Math.\ \textbf{44} (2000), no.~4, 884--888; DOI 10.1215/ijm/1255984698.
+\bibitem{ClM} R.~Cluckers and D.~J. Miller, \emph{Stability under integration of sums of products of real globally subanalytic functions and their logarithms}, Duke Math.\ J.\ \textbf{156} (2011), no.~2, 311--348; DOI 10.1215/00127094-2010-213.
 \end{thebibliography}
 \end{document}
