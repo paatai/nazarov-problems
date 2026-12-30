@@ -26,3 +26,21 @@ Version 1: `main.tex` md5 107fe127537c5083588be3ae9446a34d, `main.pdf` md5 cd907
 ### Optional proposal that was not used
 
 Audit 1, `code_audit1/optional.diff`: for all 0 < s < d the s-Riesz transform of a nice reflectionless measure is bounded on L²(μ), by [JN18, (3.16) and Lemma 7.1] and Tolsa's T(1) theorem (Adv. Math. 164 (2001)); so the theorem of Prat and Tolsa holds for all nice reflectionless measures with 0 < s < 1, and the restriction in Sections 1.5 and 1.6 is not needed. At the merge the argument and the theorem of Tolsa (growth condition with any real exponent n, 0 < n ≤ d) were checked: correct. It stays out, because the task was to apply the required fixes only.
+
+## Dated notes after version 1 (no theorem, no proof and no number changed)
+
+The notes of 29 December and the first two notes of 30 December 2026 in Section 1.6 are described in `STATUS.md`.
+
+**30 December 2026, 12:24 PT: third note, at the end of Section 1.6.** Question: does the section still call something open that later texts of the repository have settled?
+
+| Point | Result of the comparison | Source |
+|---|---|---|
+| maximum principle, s = 1 | already in the text since 29 December | `paper/riesz-max-principle`, Theorem F |
+| Question 1.2(a) and maximum principle, s slightly larger than n; maximum principle, s = n | already in the second note, but without the exact condition on (n, d); now written out: d ≤ 11, or min(n, d−n) ≤ 3, or min(n, d−n) = 4 and d ≤ 15, or min(n, d−n) = 5 and d = 12 | `paper/reflectionless-near-integers`, Theorems 1, 2; `paper/riesz-max-principle-integers`, Theorem 1 |
+| both, s slightly smaller than d − 1 | already in the second note | `paper/reflectionless-below-codimension-one`, Theorems 1, 2 |
+| both, d = 3 and s close to 7/5 | **was missing**, now in the third note | `targets/riesz-reflectionless-middle-range/AUDIT.md`, Theorem 1 and Corollary (sheets N052, N047) |
+| `reflectionless-near-planes`, `-2`, `riesz-symmetrization-formula` | settle no new pair (s, d); nothing to add | their `STATUS.md` |
+| Question 10.4 with ε = s/2 | void for the non-integer s with a positive answer to 1.2(a); now said | the same sources |
+| 0 < s < 1, "for measures with bounded Riesz transform" | the restriction is not needed; now said (optional proposal of audit 1, see above) | `paper/reflectionless-near-integers`, Section 1.3 |
+
+`main.tex`: md5 1a0f88aef84fedc259a6aaa9bf21fc13 (before: 499b9d378eb55eb518f6b464f4182a64). Three runs of pdflatex: 25 pages, no warnings.

@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**30 December 2026, 12:24 PT: third note on later results.** Dated note at the end of Section 1.6: for d = 3 Question 1.2(a) and the maximum principle are settled for the s close to 7/5 (`targets/riesz-reflectionless-middle-range`, not yet in a paper); the condition on (n, d) of the second note is written out; the ranges that are open now. No reference added; no theorem and no proof changed. `main.tex` md5 1a0f88aef84fedc259a6aaa9bf21fc13 (before: 499b9d378eb55eb518f6b464f4182a64), `main.pdf` 25 pages. Details: `REVISIONS.md`.
+
 **30 December 2026, 07:57 PT: note on a later paper.** Dated note in Section 1.6: Question 10.4 of Jaye and Nazarov is answered with yes for all d ≥ 3 and all s ∈ (1, d − 1), integer or not (`paper/reflectionless-growth-remaining-orders`, version 1.1, final); the strong form ε = s/2 is open. One reference added; no theorem and no proof changed. `main.tex` md5 499b9d378eb55eb518f6b464f4182a64 (before: 5e35a3aac135a17defd7adce30ecefe1), `main.pdf` 25 pages.
 
 **30 December 2026, 04:49 PT: note on a later paper.** Dated note in Section 1.6: Question 10.4 of Jaye and Nazarov is answered for many orders, for example for all s ≠ 3 if d ≤ 11 (`paper/reflectionless-growth-all-radii`, version 2.0, final). One reference added; no theorem and no proof changed. `main.tex` md5 3b11af37edf6d0b90fe9090b5617db78 (before: 30c2b95655c408fa0efd00ea05384e45), `main.pdf` 25 pages.
