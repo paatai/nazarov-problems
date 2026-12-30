@@ -6903,8 +6903,8 @@ problems:
   - quasicircles
   - weighted Leja sequences
   - Green energy
-  recorded: '2026-12-30 10:38 PT'
-  recorded_commit: '7153bc7e'
+  recorded: '2026-12-30 10:05 PT'
+  recorded_commit: '5e620efb'
 - id: N163
   slug: schwartz-convergent-interpolation-formula-for-su
   title: Schwartz-convergent interpolation formula for supercritical pairs

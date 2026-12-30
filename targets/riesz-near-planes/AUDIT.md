@@ -151,3 +151,11 @@ Credits asked for by the auditor: the energy at the exponent α plays the role o
 | `code_K/` | tests of the identities (5.3) and (2.7) by the constructor |
 
 Names in the texts: "EK", "constructor_E_K" = text K*; "[L]" = text L (Part 1); "[N]" = `../riesz-all-dimensions-5/constructor_N.md`; "[C]" = `../riesz-all-dimensions-3/constructor_C.md`; "constructor_E_M.md" is not part of this target (it was not checked).
+
+# Recorded (all three parts)
+
+- Part 1: published in commit 10264144f (30 December 2026, 10:39 PT), entered at 10:59 PT: `problems.yaml` (N041, N045), `catalog/openness/B_riesz.md` (P053-Q1, P075-Q1).
+- Part 2: published in commit b1351a45e (10:46 PT), entered at 10:59 PT: `problems.yaml` (N041, one paper and one keyword), `catalog/openness/B_riesz.md` (P053-Q1, P075-Q1, P086-Q1).
+- Part 3: published in commit eb11302e2 (11:09 PT), entered at 11:15 PT: `catalog/openness/B_riesz.md` (P075-Q1, P053-Q1); no change of `problems.yaml`.
+
+Each part has its entry in `catalog/recheck/LOG.md` and `PROGRESS.md` and a clause in `STATE.md`. N041, N045, N050 stay **partial**, literature status STILL OPEN; no count changed.
