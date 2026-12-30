@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+(1) al, p(x)=1+p1 x+p2 x^2/2 on the slice: tau^3 * h''(tau)/(2 sigma), tau=1e3, 1e5, 1e7  ->  E_1 (error of the order tau^(2-al) or 1/tau)
+    4.5 0.3 0.2 computed ['0.027114127', '0.027142585', '0.027142854'] E_1 = 0.027142857  E_1<=0 iff p2 <= p1^2 (al-2)/(al-1): True
+    3.0 1.0 0.4 computed ['-0.065144633', '-0.050151747', '-0.050001517'] E_1 = -0.05  E_1<=0 iff p2 <= p1^2 (al-2)/(al-1): True
+    6.0 0.0 2.0 computed ['0.24999906', '0.25', '0.25'] E_1 = 0.25  E_1<=0 iff p2 <= p1^2 (al-2)/(al-1): True
+    2.5 -0.5 0.1 computed ['-0.070043216', '0.0080021911', '0.015800194'] E_1 = 0.016666667  E_1<=0 iff p2 <= p1^2 (al-2)/(al-1): True
+(2) Q(x)=1+k|x|, D=1.5, x_0=1/U, sign -: jump of (u Q/h)'/(uQ/h) at u=U before and after the kink (concavity needs both <= 0)
+    U = 20  before: -0.000531954  after: 0.000968046
+    U = 200  before: -1.74005e-7  after: 1.4826e-5
+(3) |x|^d, small balls at e_1 -/+ u e_2, sigma=d u^2 delta_0/2: rate = max_{t<=1-delta_0}(sigma t-D(t)) must be >= (1-delta') sigma if (D*) held
+    d=1.0 u=0.1 delta0=0.5 delta'=0.9: rate 0.00e+00, needed 2.50e-04, (D*) violated: True;  Section 10: max on [1/2,1-delta0/2] = -1.85e-03 < max on [0,1/2] = 0.0e+00 < sigma = 2.50e-03: True
+    d=2.0 u=0.05 delta0=0.2 delta'=0.99: rate 0.00e+00, needed 5.00e-06, (D*) violated: True;  Section 10: max on [1/2,1-delta0/2] = -4.48e-04 < max on [0,1/2] = 0.0e+00 < sigma = 5.00e-04: True
+    d=5.0 u=0.02 delta0=0.8 delta'=0.5: rate 0.00e+00, needed 4.00e-04, (D*) violated: True;  Section 10: max on [1/2,1-delta0/2] = -4.80e-04 < max on [0,1/2] = 0.0e+00 < sigma = 8.00e-04: True

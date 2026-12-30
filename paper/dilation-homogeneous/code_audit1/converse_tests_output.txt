@@ -1,0 +1,25 @@
+Curated by Paata Ivanisvili
+Prop 6.2 for |x|^d on narrow cones: smallest second difference defect of h=(int_a^tau u^(n-1)|w+uv|^d du)^(1/alpha), v=e1, w=e2
+  n=2 d=1 eps=0.3: smallest h(z)-delta h(eta)-(1-delta)h(tau) over h(tau), delta=.02,.5,.98: ['-6.83e-8', '-1.15e-6', '-1.93e-7'] (negative = (1.8) violated by a cap)
+  n=2 d=0.5 eps=0.05: smallest h(z)-delta h(eta)-(1-delta)h(tau) over h(tau), delta=.02,.5,.98: ['1.6e-14', '3.99e-13', '4.67e-13'] (negative = (1.8) violated by a cap)
+  n=3 d=2 eps=0.01: smallest h(z)-delta h(eta)-(1-delta)h(tau) over h(tau), delta=.02,.5,.98: ['-3.55e-11', '-7.51e-10', '-1.34e-10'] (negative = (1.8) violated by a cap)
+  n=2 d=7 eps=0.1: smallest h(z)-delta h(eta)-(1-delta)h(tau) over h(tau), delta=.02,.5,.98: ['-1.38e-6', '-2.93e-5', '-5.13e-6'] (negative = (1.8) violated by a cap)
+Prop 2.3, second case: S with a small dip; hypothesis with delta0=1/2, delta'=0.9, any c_N^(1/N)->1
+  sigma=0.3: max_[0,1-d0] g_r = 0.09868, needed (delta' g(0)+(1-delta')max) = 0.02999 -> not violated
+  sigma=0.1: max_[0,1-d0] g_r = 0.003657, needed (delta' g(0)+(1-delta')max) = 0.009999 -> violated
+  sigma=0.03: max_[0,1-d0] g_r = 0.0002926, needed (delta' g(0)+(1-delta')max) = 0.003 -> violated
+  sigma=0.01: max_[0,1-d0] g_r = 3.164e-5, needed (delta' g(0)+(1-delta')max) = 0.001 -> violated
+Prop 1.4: beta Q(0)-1 for N = C_d eps^-2 log^2(1/eps), and smallest N at which some beta gives beta Q(0)>1
+  d=0.5 eps=0.1: N=271988, beta Q(0)-1 = -8.9e-5 ; threshold N* ~ 271988, N* eps^2/log^2 = 513.0, c_d eps^-2 = 0.00071
+  d=0.5 eps=0.03: N=7008691, beta Q(0)-1 = -3.81e-7 ; threshold N* ~ 2959771, N* eps^2/log^2 = 217.0, c_d eps^-2 = 0.0079
+  d=0.5 eps=0.01: N=108794950, beta Q(0)-1 = 1.76e-8 ; threshold N* ~ 38142383, N* eps^2/log^2 = 180.0, c_d eps^-2 = 0.071
+  d=1.0 eps=0.1: N=136259, beta Q(0)-1 = -7.8e-5 ; threshold N* ~ 113273, N* eps^2/log^2 = 214.0, c_d eps^-2 = 0.0004
+  d=1.0 eps=0.03: N=3511177, beta Q(0)-1 = 4.88e-8 ; threshold N* ~ 1451802, N* eps^2/log^2 = 106.0, c_d eps^-2 = 0.0044
+  d=1.0 eps=0.01: N=54503513, beta Q(0)-1 = 4.53e-8 ; threshold N* ~ 16127310, N* eps^2/log^2 = 76.0, c_d eps^-2 = 0.04
+  d=3.0 eps=0.1: N=45774, beta Q(0)-1 = -3.38e-5 ; threshold N* ~ 21507, N* eps^2/log^2 = 40.6, c_d eps^-2 = 0.0001
+  d=3.0 eps=0.03: N=1179501, beta Q(0)-1 = 1.77e-6 ; threshold N* ~ 385019, N* eps^2/log^2 = 28.2, c_d eps^-2 = 0.0011
+  d=3.0 eps=0.01: N=18309222, beta Q(0)-1 = 1.56e-7 ; threshold N* ~ 4798145, N* eps^2/log^2 = 22.6, c_d eps^-2 = 0.01
+
+real	0m18.141s
+user	0m18.100s
+sys	0m0.040s

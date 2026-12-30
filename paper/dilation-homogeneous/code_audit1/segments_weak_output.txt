@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Theorem 1.3 (b) on segments: 3447 cases (264 with a density that is not log-concave), smallest slack -5.93e-18
+Theorem 1.3 (c) on segments: 3438 cases (613 with a density that is not log-concave), smallest slack 1.43e-17
+d=1/2, eps=0.05, delta=0.02: smallest relative defect -2.62e-18 at eta = 2^18 a (negative: (1.8) violated by a cap)
+d=1/2, eps=0.05, delta=0.5: smallest relative defect -5.18e-17 at eta = 2^19 a (negative: (1.8) violated by a cap)
+d=1/2, eps=0.05, delta=0.98: smallest relative defect -9.41e-18 at eta = 2^19 a (negative: (1.8) violated by a cap)
+
+real	0m46.757s
+user	0m47.179s
+sys	0m0.857s

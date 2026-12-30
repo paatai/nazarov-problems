@@ -89,7 +89,7 @@ multiplicative form $|\lambda X+(1-\lambda)Y|\ge|X|^{\lambda}|Y|^{1-\lambda}$ by
 \end{question*}
 This question is narrower than the printed words, which do not say which ways from (1.1) to (1.3) are meant.
 A difficulty is that $A_\delta$ is determined by $A$, so for one pair $A\subset K$ there is no free scaling parameter
-that could play the role of the rescaling of $X$ and $Y$. In the proof of Theorem~\ref{t:main} such a parameter is found one dimension higher: (1.1) is applied to a body with two ends $U_0$ and $U_1$ that can be chosen freely.
+that could play the role of the rescaling of $X$ and $Y$. In the proof of Theorem~\ref{t:main} such a parameter is found in higher dimensions: (1.1) is applied to bodies with two ends $U_0$ and $U_1$ that can be chosen freely.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -193,7 +193,7 @@ If $n=1$, this contradicts the Lemma with $\psi=1$. Let $n\ge2$. Let $E_1,E_2,\d
 \begin{itemize}
 \item \emph{Where \textup{(1.1)} is used.} Only in Step~1, for the caps $\{t\le z\}$ of the bodies $K_\tau\subset\R^{n+1+m}$ as $m\to\infty$. The core of a cap is again a cap, or empty, and (1.1) for caps says that $|L\cap\{g\le s\}|$ is a log-concave function of $s$ for every convex body $L$ and every affine $g$. This is a known corollary of the Brunn--Minkowski inequality, and the operation $A\mapsto A_\delta$ plays no role in it. Step~1 shows that, in all dimensions together, it is as strong as the Brunn--Minkowski inequality for convex bodies. So in short: (1.1) contains the Brunn--Minkowski inequality for convex bodies, and this inequality contains (1.3).
 \item \emph{Where the exponent comes from.} It comes from Step~2. This is the change of scale by which the Brunn--Minkowski inequality follows from its log-concave form, the case with which the source compares.
-\item \emph{What is known.} Step~2 is classical. The bisection is due to Payne and Weinberger \cite{PW60} and to Lov\'asz and Simonovits \cite{LS93}. The reduction of (1.1) and (1.3) to segments and the inequality on a segment are due to \cite{NSV02,BN07,Fra09}. That the log-concavity of the volumes of sections is a form of the Brunn--Minkowski inequality is classical, too (Pr\'ekopa; see the introduction of \cite{CEK}). All this is proved again here in order to show that nothing else is used. New, as far as we know, is Step~1.
+\item \emph{What is known.} Step~2 is classical. The bisection is due to Payne and Weinberger \cite{PW60} and to Lov\'asz and Simonovits \cite{LS93}. The reduction of (1.1) and (1.3) to segments and the inequality on a segment are due to \cite{NSV02,BN07,Fra09}. That the log-concavity of the volumes of sections is a form of the Brunn--Minkowski inequality is classical, too (Pr\'ekopa; see the introduction of \cite{CEK}). All this is proved again here in order to show that nothing else is used. New, as far as we know, is Step~1. The bodies $K_\tau$, with balls of a growing dimension that produce the weight $e^{ct}$, are a well-known device; see Klartag \cite{Kla07}.
 \item \emph{A weaker hypothesis suffices.} Theorem~\ref{t:main} remains true if (1.1) is only known in the form $|A|\ge c_N|A_{\delta_0}|^{\delta'}|K|^{1-\delta'}$ for caps in $\R^N$, for one pair $\delta_0,\delta'\in(0,1)$, with constants $c_N\in(0,1]$ such that $c_N^{1/N}\to1$. (For $\delta'=1$ this would be trivial.) For the proof one takes in Step~1 $k$ factors $U_t$ instead of one and lets $k\to\infty$; see the paper.
 \end{itemize}
 
@@ -213,7 +213,7 @@ For every homogeneous measure $\mu$ the following are equivalent:
 \textup{(e)}~$\mu(U+V)^{1/\alpha}\ge\mu(U)^{1/\alpha}+\mu(V)^{1/\alpha}$ for all convex bodies $U,V\subset\Gamma$ of positive measure;
 \textup{(f)}~$p$ is log-concave, up to a set of measure zero.
 \end{theorem}
-\noindent So for homogeneous measures the sharp inequality in the given dimension implies the dimension-free inequality in all dimensions, and in this class (1.1) is necessary as well as sufficient for (1.3). An argument that proves \eqref{e:S} for all homogeneous measures cannot do without \eqref{e:D}, because both are false whenever $p$ is not log-concave. For the volume alone the theorem says nothing of this kind; there all six statements are true.
+\noindent So for homogeneous measures the sharp inequality in the given dimension implies the dimension-free inequality in all dimensions, and in this class (1.1) is necessary as well as sufficient for (1.3). Hence every assumption on a homogeneous measure that implies \eqref{e:S} also implies \eqref{e:D}, and both are false whenever $p$ is not log-concave. For the volume alone the theorem says nothing of this kind; there all six statements are true.
 
 \step{Proof in outline.} (b)$\Rightarrow$(e)$\Rightarrow$(c) is the proof of Theorem~\ref{t:main} with $\mu$ in the place of the volume: Step~1 with $U_0,U_1\subset\Gamma$ gives $\mu((1-t)U_0+tU_1)\ge\mu(U_0)^{1-t}\mu(U_1)^t$, Step~2 uses only the homogeneity, and (e) is all that is needed for the reduction to segments, if one uses thin slabs in the place of the sections in \eqref{e:brunn}. (Moreover (e) implies $\alpha\ge n$.) (c)$\Rightarrow$(d) and (a)$\Rightarrow$(b) are trivial, and (f)$\Rightarrow$(a) is the inequality (1.2) of \cite{NSV02} for the log-concave measures $\mu_m$ on $K$. The new step is (d)$\Rightarrow$(f). Let $p$ be positive and twice differentiable, $\alpha>n\ge2$, $v\in\Gamma$ and $w\in\R^n$. We take thin tubes that go to infinity,
 \[
@@ -303,7 +303,7 @@ The first two points are wishes of ours and not questions of the source.
 
 \smallskip\noindent\emph{Papers with complete proofs}, all curated by Paata Ivanisvili:
 \begin{itemize}
-\item Theorems~\ref{t:main} to~\ref{t:char}: \emph{The sharp dilation inequality from the dimension-free one: homogeneous measures and a converse} (draft, paper audit pending), \path{paper/dilation-homogeneous/main.pdf}.
+\item Theorems~\ref{t:main} to~\ref{t:char}: \emph{The sharp dilation inequality from the dimension-free one: homogeneous measures and a converse} (version~1.0, 15~pp.; paper final, passed two independent paper audits), \path{paper/dilation-homogeneous/main.pdf}.
 \item Theorem~\ref{t:dual} and discs: \emph{From the dimension-free dilation inequality to the sharp one: duality and averages over segments} (version~1.0, 10~pp.; paper final, passed two independent paper audits), \path{paper/dilation-averages/main.pdf}.
 \item Affine maps: \emph{On deriving the sharp dilation inequality from the dimension-free one: through affine maps, other bodies do not help unless they look like segments} (version~1.1, 12~pp.; paper final, passed two independent paper audits), \path{paper/dilation-only-segments/main.pdf}.
 \item Items (i) to (iii), and $n=1$: \emph{From the dimension-free dilation inequality to the sharp one: an obstruction and a sufficient property} (version~1.1, 13~pp.; paper final, passed two independent paper audits), \path{paper/dilation-from-dimension-free/main.pdf}.
@@ -311,7 +311,7 @@ The first two points are wishes of ours and not questions of the source.
 \end{itemize}
 
 \noindent
-The proofs on this sheet were generated using Grok Bot using Grok Build. All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+The proofs on this sheet were generated using Grok Bot using Grok Build. All checks of this project mentioned on this sheet were made by automated readers, not by human referees.
 
 \begin{thebibliography}{NSV02}
 \bibitem[BM16]{BM16} S.~G.~Bobkov, J.~Melbourne, \emph{Hyperbolic measures on infinite dimensional spaces}, Probab.\ Surv.\ \textbf{13} (2016),
@@ -324,6 +324,7 @@ convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. 
 Comput.\ Geom.\ \textbf{31} (2004), no.~2, 327--335.
 \bibitem[Fra09]{Fra09} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets
 and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090, DOI 10.1214/EJP.v14-695.
+\bibitem[Kla07]{Kla07} B.~Klartag, \emph{Marginals of geometric inequalities}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math.\ \textbf{1910}, Springer, 2007, 133--166, DOI 10.1007/978-3-540-72053-9\_9.
 \bibitem[KLS95]{KLS95} R.~Kannan, L.~Lov\'asz, M.~Simonovits, \emph{Isoperimetric problems for convex bodies and a localization lemma}, Discrete Comput.\ Geom.\ \textbf{13} (1995), no.~3--4, 541--559.
 \bibitem[Kla17]{Kla17} B.~Klartag, \emph{Needle decompositions in Riemannian geometry}, Mem. Amer. Math. Soc.
 \textbf{249} (2017), no.~1180, DOI 10.1090/memo/1180; arXiv:1408.6322.

@@ -1,0 +1,136 @@
+Curated by Paata Ivanisvili
+--- main.tex (version 0.9)
++++ main.tex (version 1.0)
+@@ -28,13 +28,13 @@
+ 
+ \title[The sharp dilation inequality from the dimension-free one]{The sharp dilation inequality from the dimension-free one:\\ homogeneous measures and a converse}
+ \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+-\date{Version 0.9, 30 December 2026}
++\date{Version 1.0, 30 December 2026}
+ 
+ \subjclass[2020]{Primary 52A40; Secondary 26B25, 28A75, 52A20, 60E15}
+ \keywords{Dilation inequality, convex body, log-concave measure, homogeneous measure, Brunn--Minkowski inequality, localization}
+ 
+ \begin{abstract}
+-Let $A$ be a Borel subset of a convex body $K\subset\R^n$, and let $A_\delta$ be the set of all $x\in A$ such that $A$ has density at least $1-\delta$ on every segment in $K$ that contains $x$. Nazarov, Sodin and Volberg proved the dimension-free inequality $|A|\ge|A_\delta|^\delta|K|^{1-\delta}$; the sharp inequality $|A|^{1/n}\ge\delta|A_\delta|^{1/n}+(1-\delta)|K|^{1/n}$ is due to Bobkov and Nazarov and to Fradelizi. We derive the sharp inequality from the dimension-free one. The dimension-free inequality is applied to half-space cuts of convex bodies in high dimensions. There it gives the log-concave form of the Brunn--Minkowski inequality for convex bodies. A change of scale gives the exponent $1/n$, and the known reduction to segments gives the sharp inequality. No other inequality is used. For the volume all these inequalities are theorems. The implication gets a content if the volume is replaced by a measure that is homogeneous of degree $\alpha$ on an open convex cone. For such a measure the dimension-free inequality for its products with Lebesgue measures, in all dimensions, and the sharp inequality with the exponent $1/\alpha$ in the given dimension are equivalent, and both are equivalent to log-concavity. For $|x|^d\,dx$, $d>0$, on narrow cones both are false, although the dimension-free inequality is true there in all dimensions with a constant $c<1$, or with an exponent $\delta'>\delta$, or to first order, and with the constant $1$ in every dimension up to a given bound. We also show that the dimension-free inequality in all dimensions characterizes the log-concave measures among all measures with a density.
++Let $A$ be a Borel subset of a convex body $K\subset\R^n$, and let $A_\delta$ be the set of all $x\in A$ such that $A$ has density at least $1-\delta$ on every segment in $K$ that contains $x$. Nazarov, Sodin and Volberg proved the dimension-free inequality $|A|\ge|A_\delta|^\delta|K|^{1-\delta}$; the sharp inequality $|A|^{1/n}\ge\delta|A_\delta|^{1/n}+(1-\delta)|K|^{1/n}$ is due to Bobkov and Nazarov and to Fradelizi. We derive the sharp inequality from the dimension-free one. The dimension-free inequality is applied to half-space cuts of convex bodies in high dimensions. There it gives the log-concave form of the Brunn--Minkowski inequality for convex bodies. A change of scale gives the exponent $1/n$, and the known reduction to segments gives the sharp inequality. No other inequality is used. For the volume all these inequalities are theorems. The implication gets a content if the volume is replaced by a measure that is homogeneous of degree $\alpha$ on an open convex cone. For such a measure the dimension-free inequality for its products with Lebesgue measures, in all dimensions, and the sharp inequality with the exponent $1/\alpha$ in the given dimension are equivalent, and both are equivalent to log-concavity. For $|x|^d\,dx$, $d>0$, on narrow cones in $\R^n$, $n\ge2$, both are false, although the dimension-free inequality is true there in all dimensions with a constant $c<1$, or with an exponent $\delta'>\delta$, or to first order, and with the constant $1$ in every dimension up to a given bound. We also show that the dimension-free inequality in all dimensions characterizes the log-concave measures among all measures with a density.
+ \end{abstract}
+ 
+ \maketitle
+@@ -62,7 +62,7 @@
+ \end{equation}
+ It is due to Bobkov and Nazarov \cite[Theorem~1.1]{BN} and, independently, to Fradelizi \cite[Theorem~1]{Fra}. It implies \eqref{eq:df} in every dimension, by the inequality between the arithmetic and the geometric mean, and it becomes \eqref{eq:df} for $n\to\infty$. Bobkov and Nazarov write about the converse \cite[p.~55]{BN}: ``Although it is not clear whether one can go in the opposit direction, the difference between (1.1) and (1.3) seems to be very similar to that between the Brunn--Minkowski inequality and its log-concave variant.'' Their (1.1) and (1.3) are our \eqref{eq:df} and \eqref{eq:sharp}. Both inequalities are theorems. So this remark is about a method.
+ 
+-The log-concave variant of the Brunn--Minkowski inequality is $|(1-t)U+tV|\ge|U|^{1-t}|V|^t$. The inequality itself, $|U+V|^{1/n}\ge|U|^{1/n}+|V|^{1/n}$, follows from it by a change of scale: one applies it to $U/|U|^{1/n}$ and $V/|V|^{1/n}$. For \eqref{eq:df} and one pair $A\subset K$ nothing of this kind is possible, because $A$ determines $A_\delta$. We show that the missing parameter is found one dimension higher.
++The log-concave variant of the Brunn--Minkowski inequality is $|(1-t)U+tV|\ge|U|^{1-t}|V|^t$. The inequality itself, $|U+V|^{1/n}\ge|U|^{1/n}+|V|^{1/n}$, follows from it by a change of scale: one applies it to $U/|U|^{1/n}$ and $V/|V|^{1/n}$. For \eqref{eq:df} and one pair $A\subset K$ nothing of this kind is possible, because $A$ determines $A_\delta$. We show that the missing parameter is found in higher dimensions: there \eqref{eq:df} can be applied to bodies with two ends that are chosen freely.
+ 
+ \subsection{The derivation}\label{ss:main}
+ A \emph{cap} of a convex body $K\subset\R^N$ is a set $\{x\in K:g(x)\le z\}$ with an affine function $g$.
+@@ -86,7 +86,7 @@
+ \begin{equation}\label{eq:Dstar}
+ \mu_{k,m}(A)\ \ge\ c_N\,\mu_{k,m}(A_{\delta_0})^{\delta'}\mu_{k,m}(K)^{1-\delta'}\quad\text{for all $k\ge1$, $m\ge0$, $K\subset\Omega^k\times\R^m$, $A\subset K$, \ $N=kn+m$.}
+ \end{equation}
+-We say that one of these inequalities holds \emph{for caps} if it holds whenever $A$ is a cap of $K$.
++We say that one of these inequalities, or \eqref{eq:S} below, holds \emph{for caps} if it holds whenever $A$ is a cap of $K$.
+ 
+ Now let $\Omega=\Gamma$ be an open convex cone with the vertex $0$; $\Gamma=\R^n$ is allowed. Let $\mu$ be \emph{homogeneous of degree} $\alpha>0$, that is, $\mu(rE)=r^\alpha\mu(E)$ for $r>0$ and all Borel sets $E\subset\Gamma$. The sharp inequality for $\mu$, with the parameter $\delta$, is
+ \begin{equation}\label{eq:S}
+@@ -133,7 +133,7 @@
+ \item[\textup{(e)}] The measure $e^{-x}dx$ on the cone $(0,\infty)$ satisfies \eqref{eq:D} for all $\delta$. But \eqref{eq:S} is false for it, for every $\alpha>0$ and every $\delta$.
+ \end{itemize}
+ \end{theorem}
+-So in Theorem~\ref{thm:equiv}\,(ii) the inequality \eqref{eq:D} cannot be replaced by a weaker one: not by \eqref{eq:D} with a constant $c<1$, not by \eqref{eq:D} with an exponent $\delta'>\delta$, not by its first-order form near $\mu_m(A_\delta)=\mu_m(K)$, and not by \eqref{eq:D} in a bounded number of dimensions. In (iii), where the powers of $\mu$ are used, every exponent $\delta'<1$ is allowed, but by (a) the condition $c_N^{1/N}\to1$ cannot be replaced by $c_N\ge e^{-\eta N}$, for any fixed $\eta>0$. By (e) the exponent $1/\alpha$ needs a change of scale.
++So in Theorem~\ref{thm:equiv}\,(ii) the inequality \eqref{eq:D} cannot be replaced by any of the following weaker ones: \eqref{eq:D} with a constant $c<1$, \eqref{eq:D} with an exponent $\delta'>\delta$, its first-order form near $\mu_m(A_\delta)=\mu_m(K)$, and \eqref{eq:D} in a bounded number of dimensions. (But infinitely many $m$ are enough in (ii), because the first case in the proof of Proposition~\ref{prop:caps} uses only a sequence $m\to\infty$.) In (iii), where the powers of $\mu$ are used, every exponent $\delta'<1$ is allowed, but by (a) the condition $c_N^{1/N}\to1$ cannot be replaced by $c_N\ge e^{-\eta N}$, for any fixed $\eta>0$. By (e) the exponent $1/\alpha$ needs a change of scale.
+ \begin{proposition}\label{prop:dim}
+ Let $c_d=(250(1+d))^{-2}$ and $C_d=1+256/d$. There is $\eps_2(d)>0$ such that for $0<\eps\le\eps_2(d)$ the following holds in $\Gamma_\eps\times\R^m$, $N=n+m$. If $N\le c_d\,\eps^{-2}$, then $\mu^\eps_m(A)\ge\mu^\eps_m(A_\delta)^\delta\mu^\eps_m(K)^{1-\delta}$ for all $K$, $A$ and $\delta$. If $N\ge C_d\,\eps^{-2}\log^2(1/\eps)$, then for every $\delta$ this inequality is false for some convex body $K$ and some cap $A$ of $K$.
+ \end{proposition}
+@@ -149,21 +149,21 @@
+ \subsection{What is claimed and what is not}\label{ss:claims}
+ \emph{The volume.} Theorem~\ref{thm:main} is a proof of \eqref{eq:sharp} in which \eqref{eq:hyp} is the only inequality that is used. There is no new case of \eqref{eq:sharp}. For the volume alone \eqref{eq:df}, \eqref{eq:sharp} and the Brunn--Minkowski inequality are theorems, so for the volume alone the statement that \eqref{eq:df} is needed has no meaning. If one quotes the Brunn--Minkowski inequality for convex bodies instead of deriving it from \eqref{eq:df}, then the first two parts of the proof can be left out, and what remains is the known proof of \eqref{eq:sharp} by a reduction to segments.
+ 
+-\emph{How \eqref{eq:df} is used.} It is used in all high dimensions, and only for caps. The core of a cap is again a cap or empty (Lemma~\ref{lem:cap}), and \eqref{eq:df} for caps says that $|L\cap\{g\le s\}|$ is a log-concave function of $s$ for all convex bodies $L$ and all affine functions $g$. This is a known corollary of the Brunn--Minkowski inequality in which the operation $A\mapsto A_\delta$ plays no role. The set $A$ of \eqref{eq:sharp} is never put into \eqref{eq:df}. It enters in the last part of the proof, through the definition of the core. The change of scale is applied to two auxiliary convex bodies, not to $K$, $A$ and $A_\delta$. In short: \eqref{eq:df} for caps in all dimensions contains the Brunn--Minkowski inequality for convex bodies, and this inequality contains \eqref{eq:sharp}.
++\emph{How \eqref{eq:df} is used.} It is used in arbitrarily high dimensions, and only for caps. The core of a cap is again a cap or empty (Lemma~\ref{lem:cap}), and \eqref{eq:df} for caps says that $|L\cap\{g\le s\}|$ is a log-concave function of $s$ for all convex bodies $L$ and all affine functions $g$. This is a known corollary of the Brunn--Minkowski inequality in which the operation $A\mapsto A_\delta$ plays no role. The set $A$ of \eqref{eq:sharp} is never put into \eqref{eq:df}. It enters in the last part of the proof, through the definition of the core. The change of scale is applied to two auxiliary convex bodies, not to $K$, $A$ and $A_\delta$. In short: \eqref{eq:df} for caps in all dimensions contains the Brunn--Minkowski inequality for convex bodies, and this inequality contains \eqref{eq:sharp}.
+ 
+ \emph{Homogeneous measures.} Theorem~\ref{thm:equiv} gives a meaning to the word ``needed'' for a class of measures. The definition of the core is the same for all these measures, but \eqref{eq:S} is false for some of them. So a proof of \eqref{eq:S} has to use some information about the measure, and by Theorem~\ref{thm:equiv} every assumption on $\mu$ that implies \eqref{eq:S} also implies \eqref{eq:D}. This does not contradict the duality theorem of \cite{Avg}, which says that for a compact set $C\subset K$ every bound for $|K\setminus A|$ that holds for all $A$ with $C\subset A_\delta$ is an average of the definition of the core over segments that start in $C$, together with $C\subset A$. In order to find this average one has to know something about volumes, and here this information comes from \eqref{eq:df}.
+ 
+ \subsection{Relation to the literature}\label{ss:lit}
+-\emph{The question.} We found no paper that discusses the way from \eqref{eq:df} to \eqref{eq:sharp}, except for \cite{DL,Obs,Seg,Avg}. In \cite{Avg} \eqref{eq:sharp} is derived from \eqref{eq:df} for discs in the plane. In that derivation \eqref{eq:df} is applied to sets made from $A$, but it can be replaced by the definition of the core, and the Brunn--Minkowski inequality is quoted. In \cite{Seg} it is shown for $n\ge2$ that applications of \eqref{eq:df} to preimages of $A$ under affine maps do not suffice, unless some of them look like segments. In \cite{Obs} it is shown that formal properties of the operation $A\mapsto A_\delta$ do not suffice. Theorem~\ref{thm:main} is not of these kinds, since \eqref{eq:df} is not applied to sets made from $A$.
++\emph{The question.} We found no paper that discusses the way from \eqref{eq:df} to \eqref{eq:sharp}, except for \cite{DL,Obs,Seg,Avg}. In \cite{Avg} \eqref{eq:sharp} is derived from \eqref{eq:df} for discs in the plane. In that derivation \eqref{eq:df} is applied to sets made from $A$, but it can be replaced by the definition of the core, and the Brunn--Minkowski inequality is quoted. In \cite{Seg} it is shown for $n\ge2$, under conditions that are stated there, that applications of \eqref{eq:df} to preimages of $A$ under affine maps do not suffice, unless some of them look like segments. In \cite{Obs} it is shown that formal properties of the operation $A\mapsto A_\delta$ do not suffice. Theorem~\ref{thm:main} is not of these kinds, since \eqref{eq:df} is not applied to sets made from $A$.
+ 
+-\emph{The first two parts.} That the Brunn--Minkowski inequality for convex bodies expresses the log-concavity of the volumes of parallel sections is classical, and its functional form is the theorem of Pr\'ekopa \cite{Pre}; see the introduction of \cite{CEK}. The change of scale is classical. That a measure that satisfies the log-concave form for convex bodies has a log-concave density goes back to Pr\'ekopa and Borell \cite{Pre,Bor}. New, as far as we know, is that \eqref{eq:df} for caps in all dimensions gives the log-concave form (Proposition~\ref{prop:caps}), and that every exponent $\delta'<1$ is enough if the powers of the measure are used.
++\emph{The first two parts.} That the Brunn--Minkowski inequality for convex bodies expresses the log-concavity of the volumes of parallel sections is classical, and its functional form is the theorem of Pr\'ekopa \cite{Pre}; see the introduction of \cite{CEK}. The change of scale is classical. That a measure that satisfies the log-concave form for convex bodies has a log-concave density goes back to Pr\'ekopa and Borell \cite{Pre,Bor}. New, as far as we know, is that \eqref{eq:df} for caps in all dimensions gives the log-concave form (Proposition~\ref{prop:caps}), and that every exponent $\delta'<1$ is enough if the powers of the measure are used. The bodies in this proof, with balls of a growing dimension that produce the weight $e^{ct}$, are a well-known device; see \cite{Kla}.
+ 
+-\emph{The third part.} The bisection is due to Payne and Weinberger \cite{PW}; as a localization lemma it is due to Lov\'asz and Simonovits \cite{LS} and to Kannan, Lov\'asz and Simonovits \cite{KLS}. The reduction of \eqref{eq:df} and \eqref{eq:sharp} to segments and the inequality on a segment are in \cite{NSV,BN,Fra}. We prove everything again, in order to show that Theorem~\ref{thm:equiv}\,(vi) for convex bodies is the only information about $\mu$ that enters.
++\emph{The third part.} The bisection is due to Payne and Weinberger \cite{PW}; as a localization lemma it is due to Lov\'asz and Simonovits \cite{LS} and to Kannan, Lov\'asz and Simonovits \cite{KLS}. The reduction of \eqref{eq:df} and \eqref{eq:sharp} to segments and the inequality on a segment are in \cite{NSV,BN,Fra}. Bobkov and Melbourne \cite[Theorem~1.3]{BM} extended the inequalities of \cite{BN,Fra} to locally convex spaces. We prove everything again, in order to show that Theorem~\ref{thm:equiv}\,(vi) for convex bodies is the only information about $\mu$ that enters.
+ 
+ \emph{Homogeneous measures.} A homogeneous measure of degree $\alpha$ with a log-concave density is $\frac1\alpha$-concave; this follows from the theorem of Borell \cite{Bor}, see also Brascamp and Lieb \cite{BL}, because the power $\frac1{\alpha-n}$ of the density is concave (Remark~\ref{rem:root}). Such measures are used in isoperimetric problems, for example in \cite{CRS,MR}. For them \eqref{eq:S} is a case of \cite[Theorem~1.1]{BN}. So (vii) $\Rightarrow$ (iv) and (vii) $\Rightarrow$ (vi) are known. New, as far as we know, are the converse (v) $\Rightarrow$ (vii), Theorems~\ref{thm:weak} and~\ref{thm:char}, except for (i) $\Rightarrow$ (ii), which is \eqref{eq:lc}, and Proposition~\ref{prop:dim}.
+ 
+ \subsection{What is quoted}\label{ss:quoted}
+-In the proof of Theorem~\ref{thm:main}, and for (ii) $\Rightarrow$ (vi) $\Rightarrow$ (iv) and (iii) $\Rightarrow$ (vi) in Theorem~\ref{thm:equiv}, nothing is quoted except standard facts of measure theory. For (vii) $\Rightarrow$ (i), (iii), and in the proofs of Theorems~\ref{thm:weak} and~\ref{thm:char} we use the inequality \eqref{eq:lc} of \cite{NSV,BN,Fra}. In the proof of Theorem~\ref{thm:weak}\,(b),\,(c) we use the localization theorem of Fradelizi and Gu\'edon \cite{FG}.
++In the proof of Theorem~\ref{thm:main}, and for (ii) $\Rightarrow$ (vi) $\Rightarrow$ (iv), (iii) $\Rightarrow$ (vi) and (v) $\Rightarrow$ (vii) in Theorem~\ref{thm:equiv}, nothing is quoted except standard facts of measure theory. For (vii) $\Rightarrow$ (i), (iii), and in the proofs of Theorems~\ref{thm:weak} and~\ref{thm:char} we use the inequality \eqref{eq:lc} of \cite{NSV,BN,Fra}. In the proof of Theorem~\ref{thm:weak}\,(b),\,(c) we use the localization theorem of Fradelizi and Gu\'edon \cite{FG}.
+ 
+ \section{From half-space cuts to convex bodies}\label{s:caps}
+ \begin{lemma}\label{lem:cap}
+@@ -328,7 +328,7 @@
+ Let $\mu$ be a homogeneous measure of degree $\alpha$ on $\Gamma\subset\R^n$. If \eqref{eq:BM} holds for all convex bodies $U,V\subset\Gamma$ of positive measure, then \eqref{eq:S} holds for all $\delta\in(0,1)$.
+ \end{proposition}
+ \begin{proof}
+-Suppose that \eqref{eq:S} is false for $K$, $A$ and $\delta$. This means $\mu(K\setminus A)/\mu(K)>1-M(\mu(A_\delta)/\mu(K),1)$. By regularity there are compact sets $C\subset A_\delta$ and $F\subset K\setminus A$ and a number $q$ such that
++By Lemma~\ref{lem:alpha} we have $\alpha\ge n\ge1$, so we can use the function $M$ of Section~\ref{s:segment}. Suppose that \eqref{eq:S} is false for $K$, $A$ and $\delta$. This means $\mu(K\setminus A)/\mu(K)>1-M(\mu(A_\delta)/\mu(K),1)$. By regularity there are compact sets $C\subset A_\delta$ and $F\subset K\setminus A$ and a number $q$ such that
+ \begin{equation}\label{eq:CF}
+ \zeta:=\frac{\mu(C)}{\mu(K)}>0,\qquad\frac{\mu(F)}{\mu(K)}>q>1-M(\zeta,1),\qquad|F\cap[x,y]|\le\delta|x-y|\ \text{ for all }x\in C,\ y\in K.
+ \end{equation}
+@@ -355,7 +355,7 @@
+ \section{The converse}\label{s:converse}
+ In this section we prove (v) $\Rightarrow$ (vii) in Theorem~\ref{thm:equiv}. Let $\mu=p\,dx$ be homogeneous of degree $\alpha$ on $\Gamma\subset\R^n$, and suppose that \eqref{eq:S} holds for one parameter $\delta$ and for caps.
+ \begin{lemma}\label{lem:capsS}
+-Let $L\subset\Gamma$ be a convex body, $g$ a non-constant affine function, $W(s)=\mu(L\cap\{g\le s\})$ and $s_0=\inf\{s:W(s)>0\}$. Then $W^{1/\alpha}$ is concave on $[s_0,\max_Lg]$.
++Let $L\subset\Gamma$ be a convex body with $\mu(L)>0$, $g$ a non-constant affine function, $W(s)=\mu(L\cap\{g\le s\})$ and $s_0=\inf\{s:W(s)>0\}$. Then $W^{1/\alpha}$ is concave on $[s_0,\max_Lg]$.
+ \end{lemma}
+ \begin{proof}
+ Let $s_0<\eta<\tau\le\max_Lg$. By Lemma~\ref{lem:cap} the cap $\{g\le\delta\eta+(1-\delta)\tau\}$ of $L\cap\{g\le\tau\}$ has the core $\{g\le\eta\}$, which has the measure $W(\eta)>0$. So \eqref{eq:S} gives $W^{1/\alpha}(\delta\eta+(1-\delta)\tau)\ge\delta W^{1/\alpha}(\eta)+(1-\delta)W^{1/\alpha}(\tau)$. As $W$ is continuous, this is also true for $\eta=s_0$, and Lemma~\ref{lem:comp} applies.
+@@ -384,7 +384,7 @@
+ \]
+ so $\partial_vp(w)\le0$ for all $w\in\Gamma$ and all $v\ne0$. Hence $p$ is constant. If $n=1$ and $\Gamma\ne\R$, then $p$ is a multiple of $|x|^{\alpha-1}$ on a half-line, and $\alpha\ge1$. If $\Gamma=\R$, then $p(0)>0$ implies $\alpha=1$, and $p$ is constant. In all these cases $p$ is log-concave.
+ 
+-\emph{Step 3: $\alpha>n\ge2$.} Let $v\in\Gamma$ and $w\in\R^n$, and let $p(v+xw)=p_0+p_1x+\frac12p_2x^2+o(x^2)$ for $x\to0$. For large $a$ all points $w+uv=u(v+w/u)$, $u\ge a$, are in $\Gamma$, and $u^{n-1}p(w+uv)=u^{\alpha-1}p(v+w/u)$. As $\alpha>2$, for $\tau\to\infty$
++\emph{Step 3: $\alpha>n\ge2$.} Then $0\notin\Gamma$, because $p(0)=r^{\alpha-n}p(0)$ would give $p(0)=0$. Let $v\in\Gamma$ and $w\in\R^n$, and let $p(v+xw)=p_0+p_1x+\frac12p_2x^2+o(x^2)$ for $x\to0$. For large $a$ all points $w+uv=u(v+w/u)$, $u\ge a$, are in $\Gamma$, and $u^{n-1}p(w+uv)=u^{\alpha-1}p(v+w/u)$. As $\alpha>2$, for $\tau\to\infty$
+ \[
+ h(\tau)^\alpha=\int_a^\tau u^{\alpha-1}p\Bigl(v+\frac wu\Bigr)du=\frac{p_0}\alpha\,\tau^\alpha+\frac{p_1}{\alpha-1}\,\tau^{\alpha-1}+\frac{p_2}{2(\alpha-2)}\,\tau^{\alpha-2}+o(\tau^{\alpha-2}).
+ \]
+@@ -485,7 +485,7 @@
+ \]
+ \end{proof}
+ \begin{proof}[Proof of \textup{(d)}, from \textup{(a)} and \textup{(c)}]
+-Let $\tau\in(0,1)$ be such that $G(1-t)\le1-\delta t-10t^2$ for $0<t\le\tau$, and let $r=\mu^\eps_m(A_\delta)/\mu^\eps_m(K)$. If $r=1$, then $\mu^\eps_m(A)=\mu^\eps_m(K)$. If $1-\tau\le r<1$, we use (c). If $r<1-\tau$, then (a) with $k=1$ says that the quotient $\mu^\eps_m(A)/\mu^\eps_m(K)$ is at least $(\cos\eps)^dr^\delta$, and this is at least $G(r)$ if $\eps$ is so small that $(\cos\eps)^d\ge\sup\{G(r)r^{-\delta}:0<r\le1-\tau\}$. In the example $(1-t)^{\delta'}\le1-\delta't\le1-\delta t-10t^2$ for $0\le t\le(\delta'-\delta)/10$.
++Let $\tau\in(0,1)$ be such that $G(1-t)\le1-\delta t-10t^2$ for $0<t\le\tau$, and let $r=\mu^\eps_m(A_\delta)/\mu^\eps_m(K)$. If $r=1$, then $\mu^\eps_m(A)=\mu^\eps_m(K)$. If $1-\tau\le r<1$, we use (c), for $\eps$ as there. If $r<1-\tau$, then (a) with $k=1$ says that the quotient $\mu^\eps_m(A)/\mu^\eps_m(K)$ is at least $(\cos\eps)^dr^\delta$, and this is at least $G(r)$ if $\eps$ is so small that $(\cos\eps)^d\ge\sup\{G(r)r^{-\delta}:0<r\le1-\tau\}$. In the example $(1-t)^{\delta'}\le1-\delta't\le1-\delta t-10t^2$ for $0\le t\le(\delta'-\delta)/10$.
+ \end{proof}
+ \begin{proof}[Proof of \textup{(e)}]
+ The density is log-concave, so \eqref{eq:D} follows from \eqref{eq:lc}. Let $0<r<\delta y<y<b$, $K=[r,b]$ and $A=[\delta y,b]$. For $x\in[y,b]$ and $x'\in[r,\delta y)$ the part of $[x',x]$ outside of $A$ has the relative length $(\delta y-x')/(x-x')\le\delta y/x\le\delta$. So $A_\delta\supset[y,b]$. For $r\to0$ and $b\to\infty$ \eqref{eq:S} would give $e^{-\delta y/\alpha}\ge\delta e^{-y/\alpha}+1-\delta$. This is false, because the exponential function is strictly convex.
+@@ -597,7 +597,7 @@
+ \[
+ \mu_{k,m}(A)\le e^{-\kappa N}\mu_{k,m}(K)\qquad\text{and}\qquad\mu_{k,m}(A\setminus A_{\delta_0})\le e^{-\kappa N}\mu_{k,m}(A).
+ \]
+-To see this, let $\log S$, $\ell$ and $D$ be as in that proof, let $\sigma>0$ be small, and let $t_1$ be the largest maximum point of $\sigma t-D(t)$ on $[0,1-\frac{\delta_0}2]$. As $D(t_1)\le\sigma t_1\le\sigma$, $t_1$ is close to $0$ for small $\sigma$, since $D$ is positive on $(0,1)$. In particular $t_1<\frac12$, and the maximum $\sigma t_1-D(t_1)$ is less than $\sigma$, the value at $t=1$. So for large $r$ the function $g_r$ is on $[\frac12,1-\frac{\delta_0}2]$ less than its maximum on $[0,\frac12]$, by a fixed amount, and its maximum on $[0,1-\frac{\delta_0}2]$ is less than $g_r(1)$ by a fixed amount. For the cap $\{t\le1-\frac{\delta_0}2\}$ of the body $K$ of that proof the core contains $\{t\le\frac12\}$, by Lemma~\ref{lem:cap}, and $k\to\infty$ gives the claim. So for a measure $\mu$ with a density there are only two possibilities: either $\mu$ is log-concave, or for the powers of $\mu$ nothing better than the trivial inequality $\mu_{k,m}(A)\ge\mu_{k,m}(A_{\delta_0})$ is true for small sets, on an exponential scale.
++To see this, let $\log S$, $\ell$ and $D$ be as in that proof, let $\sigma>0$ be small, and let $t_1$ be the largest maximum point of $\sigma t-D(t)$ on $[0,1-\frac{\delta_0}2]$. As $D(t_1)\le\sigma t_1\le\sigma$, $t_1$ is close to $0$ for small $\sigma$, since $D$ is positive on $(0,1)$. In particular $t_1<\frac12$, and the maximum $\sigma t_1-D(t_1)$ is less than $\sigma$, the value at $t=1$. So for large $r$ the function $g_r$ is on $[\frac12,1-\frac{\delta_0}2]$ less than its maximum on $[0,\frac12]$, by a fixed amount, and its maximum on $[0,1-\frac{\delta_0}2]$ is less than $g_r(1)$ by a fixed amount. For the cap $\{t\le1-\frac{\delta_0}2\}$ of the body $K$ of that proof the core contains $\{t\le\frac12\}$, by Lemma~\ref{lem:cap}, and $k\to\infty$ gives the claim. So for a measure $\mu$ with a density there are only two possibilities: either $\mu$ is log-concave, or for every $\delta_0$ there is $\kappa>0$ such that the trivial inequality $\mu_{k,m}(A)\ge\mu_{k,m}(A_{\delta_0})$ is an equality up to a factor $1-e^{-\kappa N}$ for some caps $A$ with $\mu_{k,m}(A)\le e^{-\kappa N}\mu_{k,m}(K)$, in dimensions $N\to\infty$. This does not concern all small sets: for $\mu^\eps$ and much smaller sets Theorem~\ref{thm:weak}\,(a) gives more than the trivial inequality.
+ 
+ \section*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+@@ -608,6 +608,8 @@
+ 
+ \bibitem[BL]{BL} H.~J.~Brascamp and E.~H.~Lieb, \emph{On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation}, J. Funct. Anal. \textbf{22} (1976), no.~4, 366--389.
+ 
++\bibitem[BM]{BM} S.~G.~Bobkov and J.~Melbourne, \emph{Hyperbolic measures on infinite dimensional spaces}, Probab. Surv. \textbf{13} (2016), 57--88; arXiv:1405.2961.
++
+ \bibitem[BN]{BN} S.~G.~Bobkov and F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. in J. Math. Sci. (N.Y.) \textbf{152} (2008), no.~6, 826--839.
+ 
+ \bibitem[Bor]{Bor} C.~Borell, \emph{Convex set functions in $d$-space}, Period. Math. Hungar. \textbf{6} (1975), no.~2, 111--136.
+@@ -622,6 +624,8 @@
+ 
+ \bibitem[Fra]{Fra} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090; arXiv:0807.0080.
+ 
++\bibitem[Kla]{Kla} B.~Klartag, \emph{Marginals of geometric inequalities}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math. \textbf{1910}, Springer, 2007, 133--166.
++
+ \bibitem[KLS]{KLS} R.~Kannan, L.~Lov\'asz and M.~Simonovits, \emph{Isoperimetric problems for convex bodies and a localization lemma}, Discrete Comput. Geom. \textbf{13} (1995), no.~3--4, 541--559.
+ 
+ \bibitem[LS]{LS} L.~Lov\'asz and M.~Simonovits, \emph{Random walks in a convex body and an improved volume algorithm}, Random Structures Algorithms \textbf{4} (1993), no.~4, 359--412.
