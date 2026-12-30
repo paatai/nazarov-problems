@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+foot with (h,up,h,up) target lengths [1.386 1.389 1.067 0.814 0.559 0.922 0.949 0.55 ]
+   start: residual 7.9e-15 (True, 'pattern realised: types, lengths, cyclic order and corner angles')
+   step 10/40: residual 6.7e-15 (True, 'pattern realised: types, lengths, cyclic order and corner angles')
+   step 20/40: residual 7.1e-15 (True, 'pattern realised: types, lengths, cyclic order and corner angles')
+   step 30/40: residual 1.8e-14 (True, 'pattern realised: types, lengths, cyclic order and corner angles')
+   step 40/40: residual 1.2e-14 (True, 'pattern realised: types, lengths, cyclic order and corner angles')
+   vertices [0.50079+0.00205j 1.     +0.j      0.     +0.j      0.50183+1.1137j
+ 0.50128-0.7122j  0.50225+1.43846j 0.50238+1.53543j 0.50144-0.86433j
+ 0.50144-0.86557j]
+(h,down,h,down) target lengths [0.799 1.468 0.571 1.247 1.457 0.75 ]
+   start: residual 2.7e-15 (True, 'pattern realised: types, lengths, cyclic order and corner angles')
+   step 10/40: residual 4.2e-15 (True, 'pattern realised: types, lengths, cyclic order and corner angles')
+   step 20/40: residual 7.1e-15 (True, 'pattern realised: types, lengths, cyclic order and corner angles')
+   step 30/40: residual 8.1e-15 (True, 'pattern realised: types, lengths, cyclic order and corner angles')
+   step 40/40: residual 2.1e-14 (True, 'pattern realised: types, lengths, cyclic order and corner angles')
+   vertices [0.63946+0.07146j 1.     +0.j      0.     +0.j      0.67386+0.34538j
+ 0.6389 -0.14462j 0.69987+0.47719j 0.63896-0.14588j]

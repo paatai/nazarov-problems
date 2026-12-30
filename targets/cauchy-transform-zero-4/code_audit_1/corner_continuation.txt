@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+target lengths [0.5287 0.6479 1.4282 0.5704] ; start (all lengths 1) found after 1 random starts: [0. +0.j      1. +0.j      0.5+0.3535j  0.5+0.60903j 0.5+0.62837j]
+step 8: residual 2.9e-15 (True, 'pattern realised: types, lengths, cyclic order and corner angles')
+step 16: residual 2.9e-15 (True, 'pattern realised: types, lengths, cyclic order and corner angles')
+step 24: residual 5.0e-15 (True, 'pattern realised: types, lengths, cyclic order and corner angles')
+step 32: residual 1.2e-14 (True, 'pattern realised: types, lengths, cyclic order and corner angles')
+step 40: residual 3.5e-13 (True, 'pattern realised: types, lengths, cyclic order and corner angles')
+vertices [0.      +0.j       1.      +0.j       0.419259+0.344107j
+ 0.392156+0.597414j 0.392136+0.597577j]

@@ -1,0 +1,26 @@
+Curated by Paata Ivanisvili
+segment [0,1]: M = 1, 2k = 2, components N = 1; eigenvalues of M(E)/max: 5.4e-49 1.0e+00; dim V(E) = 1 
+    Q = [-1.+0.j]  signs of g on the edges: -(im 3e-32)  masses of the components: [-1.]
+arc of the unit circle: M = 1, 2k = 2, components N = 1; eigenvalues of M(E)/max: 6.3e-02 1.0e+00; dim V(E) = 0 
+segments [0,1], [1.5,3]: M = 2, 2k = 4, components N = 2; eigenvalues of M(E)/max: -5.3e-49 7.8e-17 6.9e-02 1.0e+00; dim V(E) = 2 
+    Q = [-1.+0.j -0.-0.j]  signs of g on the edges: +(im 2e-31) -(im 7e-32)  masses of the components: [ 0.68147 -0.68147]
+    Q = [ 0.+0.j -1.-0.j]  signs of g on the edges: +(im 1e-15) -(im 8e-16)  masses of the components: [ 0.40382 -1.40382]
+parallel segments [0,1], [0,1]+i: M = 2, 2k = 4, components N = 2; eigenvalues of M(E)/max: 1.6e-02 5.8e-02 2.1e-01 1.0e+00; dim V(E) = 0 
+z^2-i in [-1,1]: M = 2, 2k = 4, components N = 2; eigenvalues of M(E)/max: 4.0e-17 6.6e-02 7.6e-01 1.0e+00; dim V(E) = 1 
+    Q = [-0.-0.j  1.+0.j]  signs of g on the edges: +(im 3e-15) +(im 1e-15)  masses of the components: [0.5 0.5]
+    (g): (0-z)/direction of l_z = [1.886078+0.j 1.030677+0.j 1.349879-0.j]
+    (g): (0-z)/direction of l_z = [1.886078+0.j 1.030677+0.j 1.349879-0.j]
+cross [-1,1] u [-i,i]: M = 4, 2k = 4, components N = 1; eigenvalues of M(E)/max: 0.0e+00 9.1e-01 1.0e+00 1.0e+00; dim V(E) = 1 
+    Q = [ 0.+0.j -1.+0.j]  signs of g on the edges: -(im 2e-18) -(im 9e-17) -(im 9e-17) -(im 2e-17)  masses of the components: [-1.]
+fork z^3 in [0,1]: M = 3, 2k = 4, components N = 1; eigenvalues of M(E)/max: -3.8e-17 6.2e-01 1.0e+00 1.0e+00; dim V(E) = 1 
+    Q = [-0.-0.j  1.-0.j]  signs of g on the edges: +(im 3e-16) +(im 8e-14) +(im 8e-14)  masses of the components: [1.]
+fork with 120 degrees and lengths 1, 0.6, 1 (straight): M = 3, 2k = 4, components N = 1; eigenvalues of M(E)/max: 8.6e-04 4.2e-01 8.6e-01 1.0e+00; dim V(E) = 0 
+T-shape with right angles: M = 3, 2k = 4, components N = 1; eigenvalues of M(E)/max: 1.4e-02 4.7e-01 8.1e-01 1.0e+00; dim V(E) = 0 
+z^2 in [-1,1] u [2,3]: M = 6, 2k = 8, components N = 3; eigenvalues of M(E)/max: -1.1e-16 1.9e-17 5.5e-03 4.0e-02 5.2e-02 6.5e-02 4.5e-01 1.0e+00; dim V(E) = 2 
+    Q = [-0.     -0.j  0.30515-0.j -0.     +0.j -1.     +0.j]  signs of g on the edges: +-(im 1e-15) -(im 4e-16) +-(im 4e-16) -(im 3e-16) -(im 1e-15) -(im 1e-15)  masses of the components: [-0.03836 -0.48082 -0.48082]
+    Q = [-0.     +0.j  1.     -0.j -0.     -0.j  0.30515+0.j]  signs of g on the edges: -(im 1e-16) -(im 2e-16) -(im 5e-16) -(im 8e-17) +(im 2e-16) +(im 5e-16)  masses of the components: [-0.4809   0.39303  0.39303]
+z^2 in [-3,-2] u [0,1]: M = 4, 2k = 6, components N = 3; eigenvalues of M(E)/max: 1.7e-34 8.3e-17 6.3e-02 1.7e-01 3.4e-01 1.0e+00; dim V(E) = 2 
+    Q = [ 1.-0.j -0.-0.j  0.+0.j]  signs of g on the edges: +(im 2e-17) +(im 3e-17) -(im 1e-18) -(im 1e-18)  masses of the components: [ 0.34322 -0.17161 -0.17161]
+    Q = [ 0.+0.j -0.+0.j -1.+0.j]  signs of g on the edges: -(im 2e-16) -(im 4e-17) -(im 4e-16) -(im 3e-16)  masses of the components: [-0.15678 -0.42161 -0.42161]
+ellipse with foci -1, 1 and the segment [-1,1]: M = 3, 2k = 2, components N = 2; eigenvalues of M(E)/max: 5.7e-31 1.0e+00; dim V(E) = 1 (a cycle: only signed solutions)
+    Q = [-1.+0.j]  signs of g on the edges: -(im 7e-16) -(im 6e-16) +(im 2e-15)  masses of the components: [-2.  1.]

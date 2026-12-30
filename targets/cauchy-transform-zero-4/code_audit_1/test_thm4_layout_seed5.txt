@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+foot with (h,up,h,up), three arcs: edges 8, orders r = [0, -1, -1, 2, 2, -1, -1, -1, -1], k = 3; 40 starts, 25 converged; distinct solutions with the pattern: 1
+    vertices: [0.5008+0.002j  1.    +0.j     0.    +0.j     0.5018+1.1137j
+ 0.5013-0.7122j 0.5022+1.4385j 0.5024+1.5354j 0.5014-0.8643j
+ 0.5014-0.8656j]
+line from saddle to saddle, three arcs: edges 7, orders r = [2, -1, 2, -1, -1, -1, -1, -1], k = 3; 40 starts, 17 converged; distinct solutions with the pattern: 1
+    vertices: [0.2719-0.0009j 0.0676-0.0002j 1.    +0.j     1.0055-0.0847j
+ 0.999 +0.0713j 0.    +0.j     1.0071-0.1011j 0.9998+0.1067j]
+monkey saddle, three arcs: edges 6, orders r = [4, -1, -1, -1, -1, -1, -1], k = 3; 40 starts, 21 converged; distinct solutions with the pattern: 1
+    vertices: [ 0.    +0.j      0.9599-0.0021j -0.2346+0.5045j -0.5777-0.6342j
+  1.    +0.j     -0.2361+0.5078j -0.6262-0.6808j]
+(h,down,h,down), three arcs: edges 6, orders r = [4, -1, -1, -1, -1, -1, -1], k = 3; 40 starts, 19 converged; distinct solutions with the pattern: 1
+    vertices: [0.6395+0.0715j 1.    +0.j     0.    +0.j     0.6739+0.3454j
+ 0.6389-0.1446j 0.6999+0.4772j 0.639 -0.1459j]
+fork + arc, foot inside a prong: edges 7, orders r = [1, -1, -1, -1, 0, 2, -1, -1], k = 3; 40 starts, 40 converged; distinct solutions with the pattern: 1
+    vertices: [ 0.1652-0.2886j -1.7936-2.069j   1.    +0.j      0.    -0.j
+ -1.1348-1.7636j -0.7836-2.6082j -0.7005-2.9844j -0.6966-3.0055j]

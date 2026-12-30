@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+    fork vertices [-0.     -0.j       1.     -0.j       0.10591+1.09209j  0.33079+0.29749j]
+fork: k = 2, eigenvalues/max 3e-16 2e-01 1e+00 1e+00; dim V(E) = 1; |Q_tree/Q_kernel - real const| = 3e-11; min g = 0.0496, max |Im g|/|g| = 3e-10; masses minus length/pi: 1e-10
+    right-angled corner (h,h,down) + arc vertices [-0.     -0.j       1.     -0.j       0.41926+0.34411j  0.39216+0.59741j
+  0.39214+0.59758j]
+right-angled corner (h,h,down) + arc: k = 2, eigenvalues/max 5e-15 1e-01 7e-01 1e+00; dim V(E) = 1; |Q_tree/Q_kernel - real const| = 3e-10; min g = 0.0087, max |Im g|/|g| = 2e-09; masses minus length/pi: 8e-09
+    two arcs, generic vertices [ 0.     +0.j       1.     +0.j       0.22877+0.0333j  -1.84696+3.90698j
+ -2.32426+3.40412j -2.11032+3.59051j -0.83415+1.85945j]
+two arcs, generic: k = 2, eigenvalues/max 3e-16 7e-03 7e-02 1e+00; dim V(E) = 1; |Q_tree/Q_kernel - real const| = 6e-10; min g = 0.4145, max |Im g|/|g| = 2e-09; masses minus length/pi: 2e-10
+    (h,down,h,down), three arcs vertices [0.46186-0.03024j 1.     +0.j      0.     +0.j      0.45668+0.32477j
+ 0.44908-0.45067j 0.45643+0.33264j 0.44736-0.48618j]
+(h,down,h,down), three arcs: k = 3, eigenvalues/max 1e-16 1e-05 7e-03 7e-02 1e-01 1e+00; dim V(E) = 1; |Q_tree/Q_kernel - real const| = 4e-09; min g = 0.0003, max |Im g|/|g| = 1e-09; masses minus length/pi: 7e-10
+    fork + arc, foot inside a prong vertices [ 0.23248-0.31781j -0.66729-1.56244j  1.     +0.j       0.     +0.j
+ -0.36316-1.2718j   0.20575-2.47649j  0.31112-2.91945j  0.32584-2.98654j]
+fork + arc, foot inside a prong: k = 3, eigenvalues/max 1e-16 6e-03 3e-02 4e-02 4e-02 1e+00; dim V(E) = 1; |Q_tree/Q_kernel - real const| = 1e-10; min g = 0.0578, max |Im g|/|g| = 9e-10; masses minus length/pi: 1e-10

@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+one arc: edges 1, orders r = [-1, -1], k = 1; 100 starts, 100 converged, 0 of them do not realise the pattern; distinct solutions with the pattern: 1
+    vertices: [0.+0.j 1.+0.j]
+fork, 3 lengths: edges 3, orders r = [-1, -1, -1, 1], k = 2; 100 starts, 100 converged, 47 of them do not realise the pattern; distinct solutions with the pattern: 1
+    vertices: [0.     +0.j      1.     +0.j      0.22123+0.38391j 0.27762+0.17797j]
+path h v v h: edges 4, orders r = [-1, -1, -1, -1, 2], k = 2; 100 starts, 31 converged, 30 of them do not realise the pattern; distinct solutions with the pattern: 1
+    vertices: [0.     +0.j 1.     +0.j 0.04707-0.j 0.9941 -0.j 0.72661-0.j]
+right-angled corner (h,h,down): edges 4, orders r = [-1, -1, 2, -1, -1], k = 2; 100 starts, 28 converged, 27 of them do not realise the pattern; distinct solutions with the pattern: 1
+    vertices: [0.     +0.j      1.     +0.j      0.30707+0.24793j 0.2751 +0.38385j
+ 0.27498+0.38432j]
+two arcs, generic (6 edges): edges 6, orders r = [-1, -1, 0, -1, -1, 0, 2], k = 2; 100 starts, 47 converged, 46 of them do not realise the pattern; distinct solutions with the pattern: 1
+    vertices: [ 0.      +0.j       1.      +0.j       0.39438 +0.02213j
+ -0.99587+10.06686j -2.55179+10.03615j -1.62594 +9.99669j
+ -0.65137 +5.10453j]
+Q = 0 at an end point (h,down), foot inside: edges 4, orders r = [-1, 1, 0, -1, -1], k = 2; 100 starts, 32 converged, 19 of them do not realise the pattern; distinct solutions with the pattern: 1
+    vertices: [0.     +0.j      0.55175+0.11352j 0.96823+0.17838j 1.     +0.j
+ 0.98682+0.42904j]

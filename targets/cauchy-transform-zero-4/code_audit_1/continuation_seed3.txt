@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+path h v v h target lengths [0.5318 1.0064 1.0707 0.6236] ; symmetric start: [0.    +0.j 1.    +0.j 0.0414+0.j 0.9586+0.j 0.5   +0.j]
+   steps with a wrong pattern or a residual > 1e-9: 0 of 40; at the target: residual 7.2e-15 (True, 'pattern realised: types, lengths, cyclic order and corner angles')
+   vertices [0.     +0.j 1.     +0.j 0.00233+0.j 0.99495+0.j 0.45972+0.j]
+two arcs, generic (6 edges) target lengths [1.0029 1.2215 1.433  1.7388 0.7979 1.308 ] ; symmetric start: [0. +0.j     1. +0.j     0.5+0.0525j 1. +4.8105j 0. +4.8105j 0.5+4.7579j
+ 0.5+2.4052j]
+   steps with a wrong pattern or a residual > 1e-9: 0 of 40; at the target: residual 3.0e-15 (True, 'pattern realised: types, lengths, cyclic order and corner angles')
+   vertices [ 0.     +0.j       1.     +0.j       0.43294+0.08948j  0.57663+3.94667j
+ -0.80459+3.94291j -0.01924+3.86177j  0.24775+1.63233j]

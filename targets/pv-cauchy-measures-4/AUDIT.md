@@ -92,3 +92,14 @@ The sheet has the new part (E) and, at the end of "Our progress", the section "W
 
 - `paper/pv-cauchy-structure/main.tex`, "Open questions": "We also do not know which rectifiable sets carry positive solutions." See Corollary 3. *(Done on 22 December 2026, 19:35 PT: dated note at the end of Section 10.)*
 - `targets/pv-cauchy-measures-3/AUDIT.md`, "Open: (i) which rectifiable sets carry a non-zero positive solution without atoms": see Corollary 3 for the general case.
+
+## Addition of 30 December 2026: the supplement has a second reader
+
+Object: `supplement_A.md`, Theorem 4 (main direction: every positive solution with compact support on a real-algebraic curve is p^*ν₀) and Corollary 5, "only if". The record above asked for a second reader of Lemmas S2 to S7 together with the repairs G1 to G3. His report is `second_reader_supplement_A.md` (md5 30f9093074f099bbc5a90325e02b2ff0; programs in `code_second_reader/`).
+
+- He first found a proof of his own from the statement (Part A) and then read the text line by line. **Verdict: VALID WITH FIXES (text only).** The repairs G1 to G3 are correct and complete; two sentences of Lemma S7 have to be replaced (items 1 and 4 of his Part D, now in the errata of `supplement_A.md`).
+- He also proves (Part B): *a real-analytic arc that carries a positive solution without atoms and with compact support is a segment.* Hostile audit 2 of `cauchy-transform-zero-4` confirms this statement as the case of one arc.
+
+**So the main direction of Theorem 4 and Corollary 5 are now verified** (hostile audit with repairs, second reader with an independent proof). They are on the sheet as (E)(d), the statement on one arc as (L)(a). The lines above that say "not verified" describe the state of 22 December 2026.
+
+Credit to be added (Part E of the report): the case of the equilibrium measure of a full arc follows from Stahl's theorem on the S-property, see Christiansen, Eichinger and Rubin, Constr. Approx. 62 (2025), Section 2; it is on the sheet.

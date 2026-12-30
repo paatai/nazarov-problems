@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+one bent C^1 arc: degrees [1, 1], k = 1; |rho^2-prod| 1.5e-14; rho/z^k at 2e6: 1.000000+0.000000j; relative size of rho_+ + rho_- (extrapolated, error O(1e-5)): 1.2e-05; max |C(nu_Q)|/(pi|g|) on E: 2.6e-08; Cc nu_Q - Q/rho: 6.4e-12
+corner of degree 2: degrees [1, 2, 1], k = 1; |rho^2-prod| 2.4e-14; rho/z^k at 2e6: 1.000000-0.000000j; relative size of rho_+ + rho_- (extrapolated, error O(1e-5)): 3.4e-05; max |C(nu_Q)|/(pi|g|) on E: 2.1e-08; Cc nu_Q - Q/rho: 1.2e-12
+fork with bent edges: degrees [3, 1, 1, 1], k = 2; |rho^2-prod| 2.5e-13; rho/z^k at 2e6: 1.000000-0.000000j; relative size of rho_+ + rho_- (extrapolated, error O(1e-5)): 5.8e-05; max |C(nu_Q)|/(pi|g|) on E: 1.1e-07; Cc nu_Q - Q/rho: 4.2e-12
+cross with bent edges: degrees [4, 1, 1, 1, 1], k = 2; |rho^2-prod| 3.6e-13; rho/z^k at 2e6: 1.000000-0.000000j; relative size of rho_+ + rho_- (extrapolated, error O(1e-5)): 7.4e-05; max |C(nu_Q)|/(pi|g|) on E: 1.6e-08; Cc nu_Q - Q/rho: 4.0e-12
+closed curve with a tail and an arc inside: degrees [2, 3, 1, 1, 1], k = 2; |rho^2-prod| 2.2e-13; rho/z^k at 2e6: 1.000000+0.000001j; relative size of rho_+ + rho_- (extrapolated, error O(1e-5)): 4.8e-04; max |C(nu_Q)|/(pi|g|) on E: 2.5e-07; Cc nu_Q - Q/rho: 3.7e-11
+three disjoint arcs: degrees [1, 1, 1, 1, 1, 1], k = 3; |rho^2-prod| 1.7e-12; rho/z^k at 2e6: 1.000000+0.000000j; relative size of rho_+ + rho_- (extrapolated, error O(1e-5)): 2.1e-04; max |C(nu_Q)|/(pi|g|) on E: 3.2e-08; Cc nu_Q - Q/rho: 1.9e-11

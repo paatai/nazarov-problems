@@ -1,0 +1,690 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Positive measures on finite unions of arcs with vanishing Cauchy transform},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cH}{\mathcal{H}^1}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\ord}{\operatorname{ord}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title[Measures on arcs with vanishing Cauchy transform]{Positive measures on finite unions of arcs\\ with vanishing Cauchy transform}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 30E20; Secondary 30C15, 30F30, 31A15, 45E05}
+\keywords{Cauchy transform, principal value, quadratic differential, plane tree, comb domain, polynomial preimage of intervals}
+
+\begin{abstract}
+We study finite measures $\nu$ without atoms in the plane whose Cauchy transform, in the sense of principal values, vanishes $\nu$-almost everywhere. Suppose that $\nu$ lives on a finite union of arcs and that its density is different from zero at almost every point of the arcs. Then the Cauchy transform of $\nu$ is an explicit algebraic function; nothing is assumed about the density except that it is integrable. A finite linear system decides whether given arcs carry a positive measure of this kind, and this measure is unique up to a factor unless the arcs form the preimage of at least two intervals of the real line under a polynomial. All these positive measures together are parametrized, up to affine maps, by finite plane trees whose edges have arbitrary positive lengths. On disjoint real-analytic arcs we also allow supports with infinitely many gaps. Such arcs carry infinitely many positive measures of this kind if and only if they contain the full preimage of an interval under a polynomial. Finally we show that positive measures with vanishing Cauchy transform are in general not limits, in total variation, of such measures on finite unions of arcs.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+For a finite complex Borel measure $\nu$ on $\C$ let
+\[
+\cC\nu(z)=\int\frac{d\nu(w)}{z-w},\qquad C(\nu)(x)=\lim_{\eps\to0}\int_{|x-w|>\eps}\frac{d\nu(w)}{x-w} .
+\]
+The first integral converges absolutely for almost every $z$ with respect to area; the principal value $C(\nu)(x)$ is defined at the points at which the limit exists. In this paper a \emph{solution} is a finite complex measure $\nu$ without atoms such that $C(\nu)(x)$ exists and equals $0$ for $|\nu|$-almost every $x$. A \emph{positive solution} is a solution with $\nu\ge0$ and $\nu\ne0$.
+
+About the finite non-negative measures with $C(\nu)=0$ $\nu$-almost everywhere Jaye and Nazarov write: ``The full characterization of them is still unknown'' \cite[p.~4]{JN}. Melnikov, Poltoratski and Volberg call a full description of the complex solutions an open problem \cite[p.~290]{MPV}. On the real line the positive solutions are known. They are given by the exponential representation, and they correspond to comb-like domains with a one-sided condition on the boundary \cite{MPV,EY,N054}. In the plane every solution has a density with respect to length on a countably rectifiable set \cite{S}, and a given positive measure can be tested by the shape of the level domains of its potential \cite{L}. This is no description of the solutions, because it does not tell which measures there are. Here we give such a description for the positive solutions that fill finite unions of arcs.
+
+\subsection{A formula}\label{ss:formula}
+An \emph{arc} is the image of a compact interval under an injective $C^1$ map whose derivative is never $0$. A \emph{finite graph} is a non-empty union $E$ of finitely many arcs, the \emph{edges}, any two of which have at most end points in common. The main example is a union of $n$ disjoint arcs. The end points of the edges are the \emph{vertices}, $P$ is the set of all vertices, and the \emph{degree} $d(p)$ of $p\in P$ is the number of the edges that end at $p$. Let $P^*$ be the set of the vertices of odd degree. The sum of all degrees is even; so $|P^*|$ is an even number $2k$. For $n$ disjoint arcs $P^*=P$ and $k=n$. We orient the edges. Let $\tau$ be the unit tangent vector, $ds$ the arc length and $dw=\tau\,ds$. The index $+$ means the boundary value from the left side of an edge, and $-$ that from the right side. ``Almost everywhere on $E$'' refers to length.
+
+By Lemma~\ref{lem:root} there is exactly one holomorphic function $\rho$ on $\C\setminus E$ such that $\rho^2=\prod_{c\in P^*}(z-c)$, $\rho_-=-\rho_+$ on the open edges, and $\rho(z)\sim z^k$ as $z\to\infty$. For disjoint arcs with the end points $a_j,b_j$ this is the usual branch of $\prod_j\bigl((z-a_j)(z-b_j)\bigr)^{1/2}$.
+
+We say that $\nu$ is \emph{carried} by $E$ if $|\nu|(\C\setminus E)=0$, and that $\nu$ \emph{fills} $E$ if moreover $\nu=g\,ds$ on $E$ with $g\ne0$ almost everywhere on $E$.
+
+\begin{theorem}\label{thm:formula}
+Let $E$ be a finite graph with $2k$ vertices of odd degree.
+\begin{enumerate}
+\item[(a)] For every polynomial $Q$ of degree at most $k-1$ the measure
+\[
+\nu_Q=\frac i\pi\,\frac Q{\rho_+}\,dw\Big|_E
+\]
+is finite, $\cC\nu_Q=Q/\rho$ on $\C\setminus E$, and $C(\nu_Q)(x)=0$ for every $x\in E\setminus P$.
+\item[(b)] Let $\nu$ be a solution that is carried by $E$, and let $C(\nu)=0$ almost everywhere on $E$. Then $\nu=\nu_Q$ for exactly one polynomial $Q$ of degree at most $k-1$.
+\end{enumerate}
+So the solutions that fill $E$ are exactly the measures $\nu_Q$ with $Q\ne0$.
+\end{theorem}
+
+The measure $\nu_Q$ does not depend on the orientation of the edges. For $k=0$ there is no solution that fills $E$. In (b) nothing is assumed about the density of $\nu$ except that it is integrable, and nothing at all at the vertices. Without the hypothesis ``$C(\nu)=0$ almost everywhere on $E$'' the statement is false: every compact set of positive length in $[0,1]$ carries a positive solution. Solutions on a part of $E$ are treated in Section~\ref{s:rigid}.
+
+\subsection{A decision for given arcs}\label{ss:decision}
+Let $V(E)$ be the real vector space of all polynomials $Q$ of degree at most $k-1$ for which $\nu_Q$ is a real measure. For $0\le j<k$ let
+\[
+h_j=\frac i\pi\,\frac{z^j\tau}{\rho_+}\quad\text{on }E\setminus P,\qquad\varphi=(\Im h_0,\dots,\Im h_{k-1},\Re h_0,\dots,\Re h_{k-1}) .
+\]
+So $h_j$ is the density of $\nu_{z^j}$ with respect to $ds$.
+
+\begin{theorem}\label{thm:decision}
+Let $E$ be a finite graph with $k\ge1$.
+\begin{enumerate}
+\item[(a)] A positive solution fills $E$ if and only if there is $Q\in V(E)$, $Q\ne0$, such that the density of $\nu_Q$ is non-negative. All positive solutions that fill $E$ are of this form.
+\item[(b)] Let $M(E)=\int_E\varphi^T\varphi\,|\rho|\,ds$, a real symmetric matrix with $2k$ rows. For $x,y\in\R^k$ the polynomial $\sum_{j<k}(x_j+iy_j)z^j$ belongs to $V(E)$ if and only if $M(E)(x,y)^T=0$.
+\item[(c)] The dimension of $V(E)$ is at most the number of the components of $E$.
+\item[(d)] If $V(E)\ne\{0\}$, then every edge is a closed real-analytic arc, that is, a part of a longer open real-analytic arc.
+\item[(e)] One arc is filled by a real solution $\nu\ne0$ if and only if it is a segment.
+\item[(f)] Let $E$ consist of two disjoint arcs. A positive solution fills $E$ if and only if the closed rays that start at the points $z\in E\setminus P$ in the direction $i\rho_+(z)/\tau(z)$ have a common point $z_0$. In this case the measures $m\frac i\pi(z-z_0)\,dz/\rho_+$, $m>0$, are positive solutions that fill $E$. If $E$ does not lie on a line, $z_0$ is unique, and these are all of them.
+\end{enumerate}
+\end{theorem}
+
+So for given arcs one computes the null space of one explicit matrix. If its dimension is $1$, one looks at the sign of one function. In general one looks for a non-negative function in a space whose dimension is at most the number of the components. When the dimension is at least $2$, the arcs are special. For a polynomial $p$ of degree $q\ge1$ and a measure $\nu_0$ on $\R$ let
+\[
+p^*\nu_0=\int\ \sum_{p(w)=t}\delta_w\ d\nu_0(t)\qquad\text{(zeros $w$ counted with multiplicity)} .
+\]
+
+\begin{theorem}\label{thm:unique}
+Let a positive solution fill the finite graph $E$. If $\dim V(E)=1$, it is unique up to a factor. If $n_0=\dim V(E)\ge2$, then there are a polynomial $p$ and disjoint intervals $[\alpha_1,\beta_1],\dots,[\alpha_{n_0},\beta_{n_0}]\subset\R$, ordered from left to right, such that $E=p^{-1}\bigl(\bigcup_i[\alpha_i,\beta_i]\bigr)$. In this case the positive solutions that fill $E$ are exactly the measures $p^*\nu_0$, where
+\[
+\cC\nu_0(x)=m\prod_{i=1}^{n_0-1}(x-l_i)\prod_{i=1}^{n_0}\bigl((x-\alpha_i)(x-\beta_i)\bigr)^{-1/2},\qquad m>0,\quad l_i\in[\beta_i,\alpha_{i+1}] .
+\]
+\end{theorem}
+
+\subsection{All positive solutions that fill finite graphs}\label{ss:trees}
+Let $U(z)=\int\log|z-w|\,d\nu(w)$ be the logarithmic potential of a positive measure $\nu$ with compact support. Its gradient, written as a complex number, is $\overline{\cC\nu}$.
+
+\begin{definition}\label{def:marked}
+A \emph{marked plane tree} is a finite tree $T$ with at least one edge that is embedded in the oriented plane. Every edge has a length, which may be any positive number, and is either \emph{horizontal} or \emph{vertical}. A vertical edge has an upper and a lower end; it is an \emph{up-edge} at its lower end and a \emph{down-edge} at its upper end. There are three rules.
+\begin{enumerate}
+\item[(T1)] Two edges that follow each other in the cyclic order at a vertex are never both up-edges. (At a vertex of degree $1$ the edge follows itself. So it is not an up-edge.)
+\item[(T2)] A vertex of degree $1$ is not the upper end of a vertical edge.
+\item[(T3)] At a vertex of degree $2$ the two edges are neither both horizontal nor an up-edge and a down-edge.
+\end{enumerate}
+Two marked plane trees are the same if there is an isomorphism that preserves the cyclic orders at the vertices, the types and the lengths of the edges, and the upper and lower ends.
+\end{definition}
+
+By (T1) and (T2) every vertex of degree $1$ is an end point of a horizontal edge. (T3) only excludes superfluous vertices.
+
+\begin{theorem}\label{thm:trees}
+\begin{enumerate}
+\item[(a)] For every marked plane tree $T$ there are a positive solution $\nu_T$ that fills a finite graph $E$, a closed set $D$, and a homeomorphism of $T$ onto $E\cup D$, compatible with the orientation of the plane, with these properties. The horizontal edges are mapped onto the edges of a decomposition of $E$, and the measure of such an edge is its length divided by $\pi$. Every vertical edge is mapped onto an arc along which $\nabla U$ is tangential, and $U$ grows on it by the length of the edge, from the lower to the upper end.
+\item[(b)] Every positive solution that has the properties in \textup{(a)} for $T$ is the image of $\nu_T$ under a map $z\mapsto az+b$, $a\ne0$.
+\item[(c)] Every positive solution that fills a finite graph is $\nu_T$ for exactly one marked plane tree $T$.
+\item[(d)] $E$ is a union of disjoint Jordan arcs if and only if at most two horizontal edges end at every vertex of $T$. $E$ lies on a line if and only if $T$ is a path.
+\item[(e)] Let $E$ consist of $N$ disjoint arcs, let $\nu_T=\nu_Q$ with a polynomial $Q$ whose zeros are simple and do not lie on $E$, and let the lines of steepest descent of $U$ that start at them end at $2N-2$ different inner points of the arcs. Then $T$ has $5N-4$ edges. Moreover, $E$ determines $T$ up to a common factor of all lengths.
+\end{enumerate}
+\end{theorem}
+
+So the positive solutions that fill finite graphs correspond one-to-one, up to maps $z\mapsto az+b$, to the marked plane trees, and the lengths can be chosen freely. In the generic case of $N$ disjoint arcs there are $5N-4$ free parameters: $5N-5$ for the set $E$ up to maps $z\mapsto az+b$, and the total mass.
+
+\emph{The folded comb.} Walk around $T$ once, with $T$ on the left. Every edge is passed twice, in opposite directions. Let $v$ grow by the length on the passages of horizontal edges, while $u$ is constant, and let $u$ grow or fall by the length on the vertical edges, while $v$ is constant. Let $2\pi m$ be twice the sum of the lengths of the horizontal edges. Since $T$ is a tree, $u$ returns to its first value. By (T1) the walk never goes down and then immediately up. So it is the boundary of a domain
+\begin{equation}\label{eq:comb}
+O=\{(u,v):v\in J,\ u>H(v)\},\qquad J=\R/2\pi m\Z ,
+\end{equation}
+where $H$ is constant on finitely many intervals, and at each of the finitely many points between them $H$ is the largest value of $u$ that the walk takes there. We have $m>0$, because $T$ has a horizontal edge. The two passages of the horizontal edges define a pairing of the intervals by reflections $v\mapsto\theta-v$, and the pairs do not cross. The pair consisting of $H$ and of the pairing, the \emph{folded comb}, determines $T$, and $T$ determines it up to an additive constant of $u$ and a rotation of $J$. If $T$ is a path, one can take $\theta=0$ for all edges, and $O$ is the comb-like domain of \cite{MPV} for measures on a line.
+
+\subsection{Limits}\label{ss:limits}
+Every positive solution is a limit of positive solutions on finite unions of disjoint arcs, if one allows small motions of the plane: for every $\delta>0$ there are such a solution $\nu'$ and a homeomorphism $\Sigma$ of $\C$ with $|\Sigma(z)-z|\le\delta$ and $|(\Sigma(z)-z)-(\Sigma(w)-w)|\le\delta|z-w|$ such that $\|\Sigma_*\nu'-\nu\|<\delta$. The converse is also true. This is proved in the records of the problem sheet \cite[part~(B)]{N054}, and it is not used here. Together with Theorem~\ref{thm:trees} it says that the class of all positive solutions is the closure, in this sense, of a class that is parametrized by finite plane trees. On a line the motions are not needed \cite[part~(C)]{N054}. In the plane they are.
+
+\begin{theorem}\label{thm:circles}
+Let $\nu'$ be a positive solution that fills a finite graph. Then $\nu'(\Sigma)=0$ for every circle $\Sigma$. So if $\nu$ is a positive solution that is carried by countably many circles, then $\|\nu-\nu'\|=\nu(\C)+\nu'(\C)$ for all such $\nu'$.
+\end{theorem}
+
+Positive solutions that are carried by countably many arcs of concentric circles exist \cite[part~(E)(b)]{N054}. They are not limits in total variation of positive solutions that fill finite graphs. For complex solutions there is no such obstacle \cite[part~(A)]{N054}.
+
+\subsection{Solutions on a part of given analytic arcs}\label{ss:part}
+From now on in this introduction $E$ is a union of $n$ disjoint closed real-analytic arcs $G_1,\dots,G_n$. A solution that is only carried by $E$ may live on a part of $E$, and its support may have infinitely many gaps. We say that $\nu$ \emph{charges} $G_j$ if $\nu(G_j)>0$.
+
+\begin{theorem}\label{thm:rigid}
+Let $\nu_1$ and $\nu_2$ be positive solutions that are carried by $E$ and charge every arc of $E$. If $\nu_2$ is not a multiple of $\nu_1$, then there is a non-constant polynomial $p$ with $E\subset p^{-1}(\R)$ such that every positive solution that is carried by $E$ and charges every arc is $p^*\nu_0$ with a positive solution $\nu_0$ on $\R$.
+\end{theorem}
+
+\begin{corollary}\label{cor:number}
+If $E$ contains $p^{-1}(I)$ for a non-constant polynomial $p$ and an interval $I\subset\R$ of positive length, then $E$ carries infinitely many positive solutions, no two of which are proportional. Otherwise $E$ carries, up to positive factors, at most one positive solution for every set of charged arcs, so at most $2^n-1$.
+\end{corollary}
+
+\begin{corollary}\label{cor:onearc}
+If one real-analytic arc carries a positive solution, it is a segment.
+\end{corollary}
+
+There is also a linear test. Let $\tau(x)$ be the unit tangent at $x\in E$, and let $N(E)$ be the real vector space of all real measures $\nu=g\,ds$ on $E$ with $g\in L^1$ and
+\begin{equation}\label{eq:linear}
+\int_E\Im\frac{\tau(x)}{x-y}\,d\nu(y)=0\qquad\text{for every }x\in E .
+\end{equation}
+The kernel is real-analytic on every product $G_i\times G_j$, also at $x=y$.
+
+\begin{proposition}\label{prop:linear}
+Every positive solution that is carried by $E$ and charges every arc belongs to $N(E)$. Let $\nu_1$ be such a solution, and let $\theta_a$ be the numbers of its comb in \eqref{eq:thetaa}. If some difference $\theta_a-\theta_b$ is an irrational multiple of $2\pi\nu_1(\C)$, then $N(E)=\R\nu_1$.
+\end{proposition}
+
+So if $\dim N(E)\le1$, there is at most one candidate up to a factor, and it is the solution of a homogeneous linear integral equation; one has to check its sign and the equation $C(\nu)=0$ $\nu$-almost everywhere. If $\dim N(E)\ge2$, this test does not decide.
+
+\subsection{What is described, and what is not}\label{ss:open}
+Theorem~\ref{thm:decision} decides whether a given finite union of arcs is \emph{filled} by a positive solution. For a union of disjoint real-analytic arcs that contains no set $p^{-1}(I)$ we do not have a test in all cases for the existence of a positive solution that is only \emph{carried} by $E$: it is not decided by Proposition~\ref{prop:linear} if $\dim N(E)\ge2$ (then all differences $\theta_a-\theta_b$ of a solution are rational multiples of $2\pi\nu(\C)$). Theorem~\ref{thm:trees} describes all positive solutions that fill finite graphs. It does not describe the solutions whose support has infinitely many gaps, nor those that are not carried by finitely many arcs, such as those in Section~\ref{ss:limits} on circles. Measures with atoms are not treated here.
+
+\subsection{Comparison with the literature}\label{ss:literature}
+\emph{The formula.} For disjoint arcs and H\"older continuous densities Theorem~\ref{thm:formula} is classical, see the chapter on inversion formulae for arcs in Muskhelishvili \cite{Mu}. The point here is that the density is only integrable. The condition (K2) in Section~\ref{ss:class} on the maximal function, with a small $o$, is the hypothesis of a theorem of Salimov \cite{Sa}: in a domain bounded by a rectifiable Jordan curve such a function is the Cauchy $A$-integral of its boundary values. For the disc see Aleksandrov \cite{Al}, and for Cauchy integrals of finite measures Aliev \cite{Ali}.
+
+\emph{Quadratic differentials.} That a measure whose Cauchy transform has a rational square lives on trajectories of a quadratic differential is standard, see Mart\'inez-Finkelshtein and Rakhmanov \cite[Theorem~5.1]{MFR}. Shapiro, Takemura and Tater \cite{STT} and Baryshnikov and Shapiro \cite{BS} characterize the rational functions $R$ for which there is a real measure with $(\cC\nu)^2=R$, and they show that at most one such measure is positive. The construction of quadratic differentials from metric graphs is classical, see Strebel \cite{Str} and Solynin \cite{So}.
+
+\emph{Connected graphs.} If $E$ is connected, then $T$ has only horizontal edges, $\nu_T/\nu_T(\C)$ is the harmonic measure of $E$ from infinity, and the equation says that both sides of every edge have the same harmonic measure. These sets are the continua of minimal capacity that contain given points, and in this case Theorem~\ref{thm:trees} is known: Tamrazov \cite{Ta} introduced the trees with positive lengths, and Ortega-Cerd\`a and Pridhnani \cite[Theorem~3 and Remark~2]{OP} show that they parametrize these continua. For equal lengths they are the ``true trees'', the preimages of $[-1,1]$ under polynomials with two critical values, see Biane \cite{Bi} and Bishop \cite{B}. New is the case of several components, that is, the vertical edges with their free lengths and the rules (T1)--(T3).
+
+\emph{Preimages of intervals.} That $p^*\nu_0$ is a solution if $\nu_0$ is one is elementary, see Section~\ref{ss:pullback}. Preimages of intervals under polynomials are a classical subject, see \cite{CER} and the references there. That an arc whose equilibrium measure is a solution must be a segment follows from a theorem of Stahl, see \cite[Section~2]{CER}. Corollary~\ref{cor:onearc} allows other measures and gaps. On a real-algebraic curve already one positive solution forces the curve to contain a full preimage \cite[part~(E)(d)]{N054}; in Theorem~\ref{thm:rigid} two solutions are needed, but the arcs need not be algebraic.
+
+\emph{Combs.} For measures on a line the domain $O$ in \eqref{eq:comb} is due to Melnikov, Poltoratski and Volberg \cite{MPV}; see also Eremenko and Yuditskii \cite{EY}. They ask which comb-like domains belong to solutions \cite[p.~306]{MPV}. The answer is the one-sided condition \eqref{eq:T} \cite[part~(C)(b)]{N054}. We do not know an earlier statement of the criterion with the matrix $M(E)$ in Theorem~\ref{thm:decision}, or of Theorems~\ref{thm:unique}, \ref{thm:circles} and~\ref{thm:rigid}.
+
+\subsection{Plan of the paper}
+Section~\ref{s:formula} proves Theorem~\ref{thm:formula}. Sections~\ref{s:decision} and~\ref{s:luroth} contain the proofs of Theorems~\ref{thm:decision} and~\ref{thm:unique}, and the local structure at the vertices. Theorem~\ref{thm:trees} is proved in Section~\ref{s:trees}, and Theorem~\ref{thm:circles} in Section~\ref{s:circles}. Section~\ref{s:rigid} contains the proof of Theorem~\ref{thm:rigid} and of its consequences. The letters $c$ and $C$ denote positive constants that may change from line to line. Discs $B(z,r)$ are open.
+
+\section{The formula}\label{s:formula}
+In this section $E$ is a finite graph with $2k$ vertices of odd degree.
+
+\subsection{The root}\label{ss:root}
+Let $x$ be an inner point of an edge. For all small $r$ the set $E\cap B(x,r)$ is one open subarc of this edge, and it divides $B(x,r)$ into a left part $B^+$ and a right part $B^-$. We call these discs \emph{admissible}.
+
+\begin{lemma}\label{lem:root}
+There is exactly one holomorphic function $\rho$ on $\C\setminus E$ with $\rho^2=\prod_{c\in P^*}(z-c)$, with $\rho_-=-\rho_+$ on every open edge, and with $\rho(z)\sim z^k$ as $z\to\infty$. It has continuous boundary values from both sides on the open edges.
+\end{lemma}
+
+\begin{proof}
+\emph{Existence.} Let $e$ be an edge with the end points $a,b$. An arc does not separate the sphere. So the complement of $e$ in the sphere is simply connected, and there $\frac{z-b}{z-a}$ has a holomorphic square root $q_e$ with $q_e(\infty)=1$. Let $\rho_e=(z-a)q_e$. Then $\rho_e^2=(z-a)(z-b)$ and $\rho_e(z)\sim z$. In an admissible disc $B$ at an inner point of $e$ the restrictions of $\rho_e$ to $B^+$ and to $B^-$ are restrictions of holomorphic branches of $\bigl((z-a)(z-b)\bigr)^{1/2}$ on $B$. So $\rho_e$ has continuous boundary values on the open edge, and $\rho_{e,-}=\sigma\rho_{e,+}$ with a constant $\sigma\in\{1,-1\}$. If $\sigma=1$, then $\rho_e$ is holomorphic in $\C\setminus\{a,b\}$. This is impossible, because $(z-a)(z-b)$ has a simple zero at $a$. So $\sigma=-1$. Let
+\[
+\rho(z)=\prod_e\rho_e(z)\Big/\prod_{c\in P}(z-c)^{\lfloor d(c)/2\rfloor} .
+\]
+Then $\rho^2=\prod_{c\in P}(z-c)^{d(c)-2\lfloor d(c)/2\rfloor}=\prod_{c\in P^*}(z-c)$. The order of growth at infinity is the number of the edges minus $\sum_c\lfloor d(c)/2\rfloor$. This is $\frac12\sum_c\bigl(d(c)-2\lfloor d(c)/2\rfloor\bigr)=k$. On an open edge $e$ only the factor $\rho_e$ changes its sign, and the other factors are continuous and not $0$.
+
+\emph{Uniqueness.} If $\rho'$ has the same properties, then $f=\rho'/\rho$ satisfies $f^2=1$ and $f_+=f_-$ on the open edges. So $f$ extends to a continuous function with values $\pm1$ on the connected set $\C\setminus P$, and $f\to1$ at infinity.
+\end{proof}
+
+\subsection{A class of functions}\label{ss:class}
+\emph{Boxes.} Let $z_0\in E\setminus P$. We take coordinates $x+iy$ with the origin at $z_0$ and with the tangent of $E$ at $z_0$, in the direction of the edge, as $x$-axis. There are $a>0$ and a $C^1$ function $\phi$ with $|\phi'|\le\frac14$ such that in $N_{2a}=\{|x|<2a,\ |y-\phi(x)|<2a\}$ the set $E$ is the graph of $\phi$. For a function $F$ on $\C\setminus E$ and $|x|<a$ let
+\[
+F^*(x)=\sup\bigl\{|F(\xi+i(\phi(\xi)+\eta))|:\ |\xi|<a,\ 0<|\eta|<a,\ |\xi-x|\le|\eta|\bigr\} .
+\]
+If $a$ is replaced by a smaller number, $F^*$ does not increase.
+
+\emph{The class.} Let $\cK(E)$ be the set of all holomorphic functions $F$ on $\C\setminus E$ with the following properties.
+\begin{enumerate}
+\item[(K1)] $F$ is locally integrable on $\C$ with respect to the area $dA$, and $\frac1\delta\int_{B(p,\delta)}|F|\,dA\to0$ as $\delta\to0$ for every vertex $p$.
+\item[(K2)] Every $z_0\in E\setminus P$ has a box in which $t\,\bigl|\{|x|<a:F^*(x)>t\}\bigr|\to0$ as $t\to\infty$.
+\item[(K3)] At almost every point of $E$ the function $F$ has non-tangential limits $F_+$ and $F_-$ from the two sides.
+\end{enumerate}
+
+\begin{lemma}\label{lem:class}
+\begin{enumerate}
+\item[(i)] $\cK(E)$ is a vector space. If $F\in\cK(E)$, and if $B$ is holomorphic off $E$, bounded on bounded sets, and has continuous boundary values from both sides on $E\setminus P$, then $BF\in\cK(E)$.
+\item[(ii)] Let $\nu=g\,dw|_E$ with $\int_E|g|\,ds<\infty$. Then $\cC\nu\in\cK(E)$, the principal value $C(\nu)$ exists almost everywhere on $E$, and $(\cC\nu)_\pm=C(\nu)\mp\pi ig$ almost everywhere on $E$.
+\item[(iii)] Let $F$ be holomorphic off $E$, with continuous boundary values from both sides on $E\setminus P$ and with $|F(z)|\le C|z-p|^{-1/2}$ near every vertex $p$. Then $F\in\cK(E)$.
+\item[(iv)] If $F\in\cK(E)$ and $F_+=F_-$ almost everywhere on $E$, then $F$ extends to an entire function.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Two boxes at $z_0$ differ only in the number $a$; so one can take a common box. Now use $\{(F+G)^*>t\}\subset\{F^*>\frac t2\}\cup\{G^*>\frac t2\}$. The statement on $BF$ is clear.
+
+(iii) In a small box $F^*$ is bounded, and $\int_{B(p,\delta)}|z-p|^{-1/2}\,dA=C\delta^{3/2}$.
+
+(ii) \emph{(K1).} We have $\int_B\frac{dA(z)}{|z-w|}\le2(\pi|B|)^{1/2}$ for every Borel set $B$. So $\cC\nu$ is locally integrable. The number $\frac1\delta\int_{B(p,\delta)}\frac{dA(z)}{|z-w|}$ is at most $2\pi$ for all $w$, and at most $\frac{2\pi\delta}{|w-p|}$ if $|w-p|\ge2\delta$. Since $\nu(\{p\})=0$, the second part of (K1) follows by dominated convergence.
+
+\emph{(K2) and (K3).} In a box let $\nu=\nu'+\nu''$, where $\nu'$ is the restriction of $\nu$ to $N_{2a}$. The function $\cC\nu''$ is continuous on $\overline{N_a}$. Extend $\phi$ to $\R$ with $|\phi'|\le\frac14$ and let $w(t)=t+i\phi(t)$, $\nu'=g(t)w'(t)\,dt$ with $g\in L^1(\R)$. The kernel $\frac1{w(x)-w(t)}$ is a Calder\'on--Zygmund kernel, and it defines a bounded operator on $L^2(\R)$ (Calder\'on \cite{Ca}, Coifman, McIntosh and Meyer \cite{CMM}). So the maximal operator $T_*$ of its truncations $|x-t|>\eps$ is of weak type $(1,1)$, see \cite[Section~I.7.3, Corollary~2]{Ste}. Let $z=\xi+i(\phi(\xi)+\eta)$ with $|\xi-x|\le|\eta|$. Then $|z-w(t)|\ge c|\eta|$ for all $t$, $|z-w(x)|\le3|\eta|$, and $|z-w(t)|\ge\frac34|x-t|$ if $|x-t|>4|\eta|$. Therefore $\cC\nu'(z)$ differs from the truncated integral over $|x-t|>4|\eta|$ at $x$ by at most a constant times the Hardy--Littlewood maximal function of $gw'$ at $x$. Hence
+\begin{equation}\label{eq:weak}
+\bigl|\{(\cC\nu')^*>t\}\bigr|\le\frac Ct\int|g|\,ds .
+\end{equation}
+Let $\nu'=g_1\,dw$ with a $C^1$ function $g_1$ of $t$ with compact support, and let $\sigma$ be a bounded piece of the graph that contains the support in its interior. For $z=\xi+i(\phi(\xi)+\eta)$ and $w_z=w(\xi)$ we have
+\[
+\cC\nu'(z)=\int_\sigma\frac{g_1(w)-g_1(w_z)}{z-w}\,dw+g_1(w_z)\int_\sigma\frac{dw}{z-w} .
+\]
+The first integrand is bounded, because $|g_1(w(t))-g_1(w(\xi))|\le C|t-\xi|\le C|z-w(t)|$. The second integral is a bounded branch of a logarithm for $z$ near the support. So in this case $(\cC\nu')^*$ is bounded. Moreover, the non-tangential limits and the principal value exist at every point near the support, the difference of the limits from the left and from the right is $-2\pi ig_1$, and their mean is $C(\nu')$. Now let $g$ be arbitrary and $\int|g-g_1|\,ds<\eps_1$. By \eqref{eq:weak}, applied to $(g-g_1)\,dw$, we get $|\{(\cC\nu')^*>t\}|\le2C\eps_1/t$ for all large $t$. This is (K2). By \eqref{eq:weak} and the weak type of $T_*$ the limits and the principal value exist almost everywhere for $g$, too, and the formula in (ii) passes to the limit. It does not matter whether one removes $|x-t|<\eps$ or $|w(x)-w(t)|<\eps$: since $\phi$ is differentiable, the second set differs from $\{|x-t|<\eps(1+\phi'(x)^2)^{-1/2}\}$ by a set of measure $o(\eps)$, which is harmless at the Lebesgue points of $g$.
+
+(iv) We show that $\int F\,\dbar\psi\,dA=0$ for every $\psi\in C_c^\infty(\C)$. Then $F$ is entire up to its values on $E$, by Weyl's lemma.
+
+\emph{Near an inner point of an edge.} Take a box as in (K2), and let $\psi$ have its support in $N_{a_1}$, $a_1<a$. Let $K_t=\{|x|<a:F^*(x)\le t\}$, $\lambda_t=|(-a,a)\setminus K_t|$ and $s_t(x)=\dist(x,K_t)$. Since $F$ is continuous off $E$, the set $\{F^*>t\}$ is open, so $K_t$ is closed in $(-a,a)$. By (K2) $t\lambda_t\to0$. For large $t$ we have $s_t\le\lambda_t$ on $(-a_1,a_1)$. If $|\xi|<a_1$, $\eta\ne0$ and $s_t(\xi)\le|\eta|<a$, then $|F(\xi+i(\phi(\xi)+\eta))|\le t$, because there is $x\in K_t$ with $|x-\xi|\le|\eta|$. For small $s>0$ let $L_s$ be the Lipschitz curve $y=\phi(x)+s_t(x)+s$, from left to right. By Green's formula
+\[
+\int_{y>\phi+s_t+s}F\,\dbar\psi\,dA=\frac1{2i}\int_{L_s}F\psi\,dz ,
+\]
+and $|F|\le t$ on $L_s$ within the support of $\psi$. Let $s\to0$. At almost every $x\in K_t$ we have $s_t'(x)=0$, and the integrand tends to $F_+\psi\,(1+i\phi')\,dx$. So by dominated convergence
+\[
+\int_{y>\phi+s_t}F\,\dbar\psi\,dA=\frac1{2i}\int_{K_t}F_+\psi\,(1+i\phi')\,dx+O(t\lambda_t) .
+\]
+In the same way the integral over $\{y<\phi-s_t\}$ is $-\frac1{2i}\int_{K_t}F_-\psi\,(1+i\phi')\,dx+O(t\lambda_t)$. Since $F_+=F_-$ almost everywhere, the sum of the two integrals is $O(t\lambda_t)$, and this tends to $0$. The remaining set $\{|x|<a_1,\ |y-\phi|\le s_t\}$ has an area $O(\lambda_t^2)$, and $F$ is integrable. So $\int F\,\dbar\psi\,dA=0$.
+
+\emph{The general case.} For small $\delta$ and $p\in P$ let $\chi_p$ be a smooth function with $\chi_p=1$ on $B(p,\frac\delta2)$, $\chi_p=0$ off $B(p,\delta)$ and $|\nabla\chi_p|\le\frac C\delta$. Then $\psi-\sum_p\chi_p\psi$ is a finite sum of test functions with supports in boxes or off $E$. So its contribution is $0$. By (K1)
+\[
+\Bigl|\int F\,\dbar(\chi_p\psi)\,dA\Bigr|\le C_\psi\Bigl(1+\frac1\delta\Bigr)\int_{B(p,\delta)}|F|\,dA\to0\qquad(\delta\to0). \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+The small $o$ in (K2) is necessary. For $E=[-1,1]$ and $F(z)=\frac1z$ the numbers $t\,|\{F^*>t\}|$ are bounded and $F_+=F_-$ almost everywhere, but $F$ is not entire. By \eqref{eq:weak} the small $o$ is available as soon as $\nu$ has an integrable density.
+\end{remark}
+
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:formula}}{1.1}}
+(b) By \cite[Corollary~1.1(a)]{S} a solution is absolutely continuous with respect to length on a countable union of rectifiable curves. So $\nu=g\,dw|_E$ with $\int_E|g|\,ds<\infty$. Let $F=\cC\nu$. By Lemma~\ref{lem:class}(ii) $F\in\cK(E)$ and $F_\pm=\mp\pi ig$ almost everywhere on $E$; so $F_-=-F_+$. By Lemma~\ref{lem:root} and Lemma~\ref{lem:class}(i) $\rho F\in\cK(E)$ and $(\rho F)_+=(\rho F)_-$ almost everywhere. By Lemma~\ref{lem:class}(iv) $\rho F$ is entire. At infinity it is $O(|z|^{k-1})$. So $Q=\rho F$ is a polynomial of degree at most $k-1$ ($Q=0$ if $k=0$), and $g=\frac i\pi F_+=\frac i\pi Q/\rho_+$, that is, $\nu=\nu_Q$. The polynomial $Q=\rho\,\cC\nu_Q$ is determined by $\nu_Q$.
+
+(a) Let $F=Q/\rho$. We have $|F(z)|\le C|z-p|^{-1/2}$ near the vertices $p$ of odd degree, and $F$ is bounded near the other vertices. Since $\int_e|w-p|^{-1/2}\,ds<\infty$ for every edge $e$, the measure $\nu_Q$ is finite and has no atoms. By Lemma~\ref{lem:class}(ii), (iii) $\cC\nu_Q$ and $F$ belong to $\cK(E)$. Both have the same jump: $F_+-F_-=2F_+=-2\pi ig$ with $g=\frac i\pi F_+$. So $F-\cC\nu_Q$ is entire by Lemma~\ref{lem:class}(iv). It tends to $0$ at infinity, because $\deg Q\le k-1$. Hence $\cC\nu_Q=Q/\rho$.
+
+\emph{The principal value.} Let $x\in E\setminus P$, let $B=B(x,r)$ be an admissible disc, and let $E\cap B$ run from $w_1$ to $w_2$. Since $F_-=-F_+$, there is a function $F_1$, holomorphic near $\overline B$ for small $r$, with $F=F_1$ on $B^+$ and $F=-F_1$ on $B^-$; so $\nu_Q=\frac i\pi F_1\,dw$ on $E\cap B$. Let $\kappa$ be the arc of the circle from $w_1$ to $w_2$ that bounds $B^-$; it is passed counterclockwise. Let $G_r$ be the Cauchy transform of the restriction of $\nu_Q$ to $E\setminus B$. By Cauchy's theorem we may replace $E\cap B$ by $\kappa$ for $z\in B^+$, and so
+\[
+F_1(z)=\cC\nu_Q(z)=G_r(z)+\frac i\pi\int_\kappa\frac{F_1(w)}{z-w}\,dw\qquad(z\in B^+) .
+\]
+Both sides are holomorphic in $B$; so this holds at $z=x$. Now $F_1(w)=F_1(x)+O(r)$ on $\kappa$, and $\int_\kappa\frac{dw}{w-x}$ tends to $i\pi$ as $r\to0$, because $E$ has a tangent at $x$. Hence $G_r(x)=F_1(x)+\frac i\pi\int_\kappa\frac{F_1(w)}{w-x}\,dw\to F_1(x)+\frac i\pi\,i\pi F_1(x)=0$. But $G_r(x)$ is the truncated integral at $x$. So $C(\nu_Q)(x)=0$.
+
+Finally, let $\nu_Q$ fill $E$, that is, $Q\ne0$; its density vanishes only at the zeros of $Q$. Conversely, for a solution that fills $E$ the equation holds almost everywhere on $E$, and (b) applies.\qed
+
+\section{The decision}\label{s:decision}
+Let $E$ be a finite graph with $k\ge1$, and let $E_1,\dots,E_N$ be its components. For $n$ disjoint arcs $N=k=n$.
+
+\subsection{The potential of a real solution}\label{ss:potential}
+Let $Q\in V(E)$, $\nu=\nu_Q=g\,ds$ with a real density $g$, $F=\cC\nu=Q/\rho$, $m=\nu(\C)$ and $U(z)=\int\log|z-w|\,d\nu(w)$. Since $|g|\le C|w-p|^{-1/2}$ near the vertices, $U$ is continuous on $\C$. Off $E$ it is harmonic, and $\nabla U=\overline F$; the derivative of $U$ in the direction of a unit vector $e$ is $\Re(eF)$. From $g=\frac i\pi F_+\tau$ we get
+\begin{equation}\label{eq:boundary}
+\tau F_+=-i\pi g,\qquad\tau F_-=i\pi g\qquad\text{on the open edges} .
+\end{equation}
+So the tangential derivative of $U$ is $0$ on both sides of an edge, and the derivatives in the directions $i\tau$ on the left side and $-i\tau$ on the right side, away from $E$, are both equal to $\pi g$. In particular \emph{$U$ is constant on every component of $E$}. We write $U=c_j$ on $E_j$. At infinity $U(z)=m\log|z|+O(1/|z|)$ and $F(z)=\frac mz+O(|z|^{-2})$.
+
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:decision}}{1.2}(a), (b), (c)}
+(a) If a positive solution $\nu$ fills $E$, then $\nu=\nu_Q$ by Theorem~\ref{thm:formula}(b), and $Q\in V(E)$, $Q\ne0$, with a density $\ge0$. Conversely, let $\nu_Q$ have these properties. By Theorem~\ref{thm:formula}(a) it is a solution, and its density vanishes only at the zeros of $Q$. So it fills $E$.
+
+(b) The density of $\nu_Q$ for $Q=\sum_j(x_j+iy_j)z^j$ is $g=\sum_j(x_j+iy_j)h_j$, and $\Im g=\varphi\,(x,y)^T$. Hence $(x,y)M(E)(x,y)^T=\int_E(\Im g)^2|\rho|\,ds$. The integral converges, because $|h_j|^2|\rho|\le C/|\rho|$ on $E$. So $M(E)(x,y)^T=0$ if and only if this non-negative quadratic form vanishes at $(x,y)$, if and only if $\Im g=0$ on $E\setminus P$, where $g$ is continuous.
+
+(c) We show that the linear map $Q\mapsto(\nu_Q(E_1),\dots,\nu_Q(E_N))$ is injective on $V(E)$. Let $\nu=\nu_Q$ be real with $\nu(E_j)=0$ for all $j$. Then $m=0$, $U=O(1/|z|)$ and $F=O(|z|^{-2})$. We apply Green's formula in $B(0,R)\setminus E$. The function $U$ is continuous, and $|F|\le C|z-p|^{-1/2}$ near the vertices; so small discs about the vertices do not matter in the limit. By Section~\ref{ss:potential}
+\[
+\int_{B(0,R)}|F|^2\,dA=\int_{|z|=R}U\,\frac{\partial U}{\partial r}\,ds-2\pi\sum_jc_j\,\nu(E_j)=O(R^{-2}) .
+\]
+So $F=0$ and $Q=0$.\qed
+
+\subsection{The local form at the points of \texorpdfstring{$E$}{E}}\label{ss:local}
+Let $q$ be meromorphic near $p$, $q=c(z-p)^r(1+\dots)$ with $c\ne0$ and an integer $r\ge-1$. \emph{There is a conformal coordinate $\zeta$ near $p$ with $\zeta(p)=0$ and $q\,dz^2=\zeta^r\,d\zeta^2$.} To see this let $q=(z-p)^rl(z)^2$ with a holomorphic function $l$, $l(p)\ne0$. The function $(z-p)^{r/2}l(z)$ has a primitive $(z-p)^{(r+2)/2}l_1(z)$ with $l_1$ holomorphic and $l_1(p)=\frac{2l(p)}{r+2}\ne0$. Put $\zeta=(z-p)\bigl(\frac{r+2}2\,l_1(z)\bigr)^{2/(r+2)}$. Then $\frac2{r+2}\zeta^{(r+2)/2}$ is this primitive, and its differential is $\zeta^{r/2}d\zeta$.
+
+For $p\in E$ let $d(p)$ be the degree if $p\in P$, and $d(p)=2$ otherwise. So near $p$ the set $E$ consists of $d(p)$ \emph{pieces} that start at $p$.
+
+\begin{lemma}\label{lem:rays}
+Let $Q\in V(E)$, $Q\ne0$, $F=Q/\rho$, $p\in E$ and $r=\ord_p(F^2)$; so $r\ge-1$. Let $\zeta$ be a coordinate at $p$ with $-F^2dz^2=\zeta^r\,d\zeta^2$. Then near $p$ the set $E$ consists of $d(p)$ different rays among the $r+2$ rays $\{\zeta^{r+2}>0\}$. In particular $d(p)\le r+2$.
+\end{lemma}
+
+\begin{proof}
+$F^2=Q^2/\prod_{c\in P^*}(z-c)$ is a rational function with at most simple poles on $E$; so $r\ge-1$. Let $w(s)$, $0\le s\le\delta$, be one of the pieces, $w(0)=p$. By \eqref{eq:boundary} we have $-F^2\tau^2=\pi^2g^2$ on it, from both sides. So the derivative of $\frac2{r+2}\zeta(w(s))^{(r+2)/2}$ is $\pm\pi g(s)$ with a constant sign, and $g$ has no zero for $0<s\le\delta$ if $\delta$ is small. Hence $\zeta(w(s))^{(r+2)/2}=\pm\frac{(r+2)\pi}2\int_0^sg$. This is real, not $0$, and its modulus increases with $s$. So $\zeta^{r+2}>0$ on the piece, and the piece is the beginning of one of the rays. Different pieces have only $p$ in common; so they lie on different rays.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:decision}(d).} Let $Q\in V(E)$, $Q\ne0$. At an inner point $p$ of an edge the two pieces lie on two rays, and since the edge has a tangent at $p$, the rays are opposite. So near $p$ the edge is a segment in the coordinate $\zeta$. At an end point the edge is a part of a ray, which can be continued. So the edge is a part of a longer open real-analytic arc.\qed
+
+\begin{lemma}\label{lem:sectors}
+Let a positive solution $\nu$ fill $E$, and let $p\in E$ and $r,\zeta$ be as in Lemma~\ref{lem:rays}. Let $W$ be the sector $\theta_0<\arg\zeta<\theta_0+\frac{2\pi j}{r+2}$ of a small disc $\{|\zeta|<\delta\}$ between two neighbouring pieces of $E$ at $p$ $($if $d(p)=1$, from the piece to itself, $j=r+2$$)$. Then $j$ is odd, and in $W$
+\begin{equation}\label{eq:sector}
+U-U(p)=\frac2{r+2}\,|\zeta|^{(r+2)/2}\sin t,\qquad t=\frac{r+2}2(\arg\zeta-\theta_0)\in(0,j\pi) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In $W$ the function $F$ is holomorphic and $F\,dz=\pm i\zeta^{r/2}d\zeta$. So $U-U(p)=\Re\bigl(\pm i\frac2{r+2}\zeta^{(r+2)/2}\bigr)$. Since $\frac{r+2}2\theta_0$ is a multiple of $\pi$, this is $\pm\frac2{r+2}|\zeta|^{(r+2)/2}\sin t$. By Section~\ref{ss:potential} $U$ increases from $E$ into $W$ along both sides of $W$, because $g>0$ there. So the sign is $+$ for small $t$, and $\sin t>0$ for $t$ close to $j\pi$. Therefore $j$ is odd.
+\end{proof}
+
+\begin{proposition}\label{prop:forest}
+Let a positive solution $\nu$ fill the finite graph $E$.
+\begin{enumerate}
+\item[(a)] Let $p\in E$ and $(\cC\nu)^2=c(z-p)^r(1+\dots)$ with $c\ne0$. Then $r+2\ge d(p)$ and $r+2\equiv d(p)$ mod $2$. The angle between two neighbouring pieces of $E$ at $p$ is an odd multiple of $\frac{2\pi}{r+2}$.
+\item[(b)] $\C\setminus E$ is connected. So every component of $E$ is a tree, $k\ge N$, and the number of the vertices minus the number of the edges is $N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By Lemmas~\ref{lem:rays} and~\ref{lem:sectors} the angles are $\frac{2\pi j}{r+2}$ with odd numbers $j$, because $\zeta$ is conformal, and the sum of these $d(p)$ odd numbers is $r+2$.
+
+(b) Suppose that $\C\setminus E$ has a bounded component $G$. The function $U$ is continuous on $\overline G$ and harmonic in $G$. Let $x\in\partial G$ be a point at which $U|_{\partial G}$ is maximal; $x$ lies in some $E_i$. A small disc about $x$ meets $G$ in at least one of the sectors at $x$. The pieces of $E$ that bound this sector lie in $E_i\cap\partial G$, and they contain points with $g>0$. From such a point $U$ increases into the sector, by Section~\ref{ss:potential}. So $U>U(x)$ somewhere in $G$. This contradicts the maximum principle. Hence $\C\setminus E$ has only the unbounded component, and $E$ contains no closed curve. A tree with at least one edge has at least two vertices of degree $1$; so $2k\ge2N$. The last statement is clear for forests with $N$ components.
+\end{proof}
+
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:decision}}{1.2}(e), (f)}
+(e) If $E$ is a segment, we may take $E=[-1,1]$. Then $\rho_+=i(1-x^2)^{1/2}$ on the upper side, and $\nu_1=\frac{dx}{\pi(1-x^2)^{1/2}}$ is real. Conversely, let a real solution $\nu\ne0$ fill the arc $E$. By an affine map we may assume that the end points are $-1$ and $1$. By Theorem~\ref{thm:formula} $\nu=\nu_c$ with a constant $c=\nu(E)$, which is real and not $0$. Let $\zeta=z+\rho(z)$ on $\C\setminus E$. As $(z+\rho)(z-\rho)=1$, $\zeta$ has no zeros, and $\frac{\zeta'}\zeta=\frac1\rho$. So $\cC\nu=c\,\frac{\zeta'}\zeta$ and $U=c\log|\zeta|+\mathrm{const}$ on the connected set $\C\setminus E$. Since $U$ is continuous and constant on $E$, we have $|\zeta_+|=|\zeta_-|=\mathrm{const}$ on $E$. But $\zeta_+\zeta_-=(z+\rho_+)(z-\rho_+)=1$. So $|\zeta_+|=1$ and $z=\frac12(\zeta_++\zeta_+^{-1})=\Re\zeta_+\in[-1,1]$. The arc $E$ lies in $[-1,1]$ and contains $\pm1$; so $E=[-1,1]$.
+
+(f) Here $k=2$. Let $\nu_Q$ be a positive solution that fills $E$. Since $Q/\rho=\frac mz+\dots$ with $m=\nu_Q(\C)>0$, we have $Q=m(z-z_0)$. The density at $z\in E\setminus P$ is $\frac m\pi\,i(z-z_0)\tau/\rho_+$. It is $\ge0$ if and only if $z_0=z+t\,i\rho_+(z)/\tau(z)$ with some $t\ge0$, that is, if and only if $z_0$ lies on the closed ray in (f). (The direction $i\rho_+/\tau$ does not depend on the orientation of the edge.) So $m\frac i\pi(z-z_0)\,dz/\rho_+$, $m>0$, is a positive solution that fills $E$ if and only if $z_0$ lies on all these rays. If there are two different common points, every $z\in E\setminus P$ lies on the line through them.\qed
+
+\section{Uniqueness, or a preimage of intervals}\label{s:luroth}
+
+\subsection{Pull-backs}\label{ss:pullback}
+Let $p$ be a polynomial of degree $q\ge1$ and $\nu_0$ a finite measure on $\R$ with compact support. Since $\sum_{p(w)=t}\frac1{z-w}=\frac{p'(z)}{p(z)-t}$, we have
+\begin{equation}\label{eq:pullback}
+\cC(p^*\nu_0)(z)=p'(z)\,\cC\nu_0(p(z))\qquad(p(z)\notin\supp\nu_0) .
+\end{equation}
+The image of $p^*\nu_0$ under $p$ is $q\nu_0$. So $p^*$ is injective, and $p^*\nu_0\ge0$ if and only if $\nu_0\ge0$. \emph{If $\nu_0$ is a solution, then $p^*\nu_0$ is a solution.} Indeed $\nu_0$ has a density \cite[Corollary~1.1(a)]{S}. Let $\supp\nu_0\subset[-R,R]$. The set $p^{-1}([-R,R])$ is a finite graph with analytic edges, and $p^*\nu_0$ has a density on it. Almost every point $x$ of this graph has a neighbourhood in which $p$ is conformal. By Lemma~\ref{lem:class}(ii) the boundary values of $\cC\nu_0$ from the two sides are opposite at $\nu_0$-almost every point. By \eqref{eq:pullback} the same holds for $p^*\nu_0$, and again by Lemma~\ref{lem:class}(ii) the principal value is their mean.
+
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:unique}}{1.3}}
+If $\dim V(E)=1$, there is nothing to prove. Let $\nu_1=\nu_{Q_1}$ be a positive solution that fills $E$, $m=\nu_1(\C)$, $F_1=Q_1/\rho=\frac mz+\dots$, $R=\prod_{c\in P^*}(z-c)$, and $\dim V(E)\ge2$.
+
+\emph{Step 1: the rational functions that are real on $E$.} Let $K$ be the set of all $f\in\C(z)$ that are real at all points of $E$ that are not poles of $f$. Since $E$ has no isolated points, $K$ is a field. It contains $\R$, but not $i$. If $Q\in V(E)$, then $Q/Q_1$ is on $E$ a quotient of two real densities, so it belongs to $K$. Since $\dim V(E)\ge2$, one of these functions is not constant. We claim that $K=\R(p)$ with some $p\in K$. The set $K+iK$ is a subfield of $\C(z)$ that contains $\C$, and $f+ig$ determines $f,g\in K$. By L\"uroth's theorem $K+iK=\C(s)$ with a non-constant $s$. The map $f+ig\mapsto f-ig$ is an automorphism $A$ of this field that is conjugate linear over $\C$. So $\C(A(s))=\C(s)$, and $A(s)=M(s)$ with a M\"obius map $M$. At all but finitely many points of $E$ the value of $A(s)$ is the complex conjugate of that of $s$. So $\overline x=M(x)$ for infinitely many values $x$ of $s$ on $E$; these are fixed points of $x\mapsto\overline{M(x)}$. An anti-conformal M\"obius map with three fixed points is the reflection in the circle or line $Z$ through them. So $s(E)\subset Z$. Let $L$ be a M\"obius map with $L(Z)=\R\cup\{\infty\}$, and let $p=L(s)$. Then $p\in K$ and $\C(p)=\C(s)$. If $f\in K$, then $f=b(p)$ with $b\in\C(x)$, and $b$ is real at infinitely many real points; so $b$ has real coefficients. This proves the claim. We may still replace $p$ by its image under a real M\"obius map.
+
+\emph{Step 2: $F_1^2dz^2$ is a pull-back.} On an open edge $p$ is real, so $p'\tau$ is real, and by \eqref{eq:boundary} $(F_1/p')^2=(\tau F_{1,+})^2/(\tau p')^2\le0$. So the rational function $(F_1/p')^2=Q_1^2/(Rp'^2)$ belongs to $K$, and it is $b(p)$ with $b\in\R(x)$. Hence
+\begin{equation}\label{eq:pull}
+F_1^2\,dz^2=b(p)\,p'^2dz^2=p^*(b(x)\,dx^2),\qquad b(p(w))<0\text{ for all but finitely many }w\in E .
+\end{equation}
+The orders of a quadratic differential and of its pull-back satisfy $\ord_z(p^*\omega)+2=e_z\,(\ord_{p(z)}\omega+2)$, where $e_z\ge1$ is the ramification index of $p$ at $z$. The order of $F_1^2dz^2$ is at least $-1$ at all finite points, and it is $-2$ at infinity.
+
+\emph{Step 3: $p$ can be chosen as a polynomial.} Let $x_1=p(\infty)$. By the formula for the orders $b\,dx^2$ has the order $-2$ at $x_1$, and then $F_1^2dz^2$ has the order $-2$ at every point of $p^{-1}(x_1)$. So $p^{-1}(x_1)=\{\infty\}$. If $x_1$ were not in $\R\cup\{\infty\}$, then $b\,dx^2$, which has real coefficients, would have the order $-2$ also at $\overline{x_1}$, and $F_1^2dz^2$ at the finite points of $p^{-1}(\overline{x_1})$, which is impossible. So by a real M\"obius map we can achieve $x_1=\infty$. Then $p$ is a polynomial. Let $q=\deg p$. From $F_1=\frac mz+\dots$ and \eqref{eq:pull} we get $b(x)=\bigl(\frac mq\bigr)^2x^{-2}(1+O(\frac1x))$ at infinity, and $\ord_xb\ge-1$ for all $x\in\C$.
+
+\emph{Step 4: the form of $b$.} Let $\ord_xb$ be odd at a point $x\in\C$. If $z\in p^{-1}(x)\setminus E$, then $\ord_zF_1^2=e_z(\ord_xb+2)-2$ is even, because $F_1$ is holomorphic off $E$. So $e_z$ is even. If $x$ were not real, no point of $p^{-1}(x)\cup p^{-1}(\overline x)$ would lie on $E$, and $\ord b$ would be odd at $\overline x$, too. Then the sum of $e_z-1$ over these points would be at least $\frac12(q+q)=q$. But the sum over all finite $z$ is $\deg p'=q-1$. So all points of odd order are real. Let $R_0=\prod(x-x_j)$ over these points. All orders of $bR_0$ at finite points are even; so $bR_0=c\,r_1^2$ with $r_1\in\R(x)$ and a real constant $c$, and $c>0$, because $b$ and $R_0$ are positive near $+\infty$. With $Q_0=\pm c^{1/2}r_1$ we have $b=Q_0^2/R_0$. Since $\ord_xb\ge-1$, $Q_0$ has no poles, so it is a polynomial. By the behaviour at infinity $\deg R_0=2\deg Q_0+2=:2n_0$. We choose the sign such that $Q_0=\frac mq\,x^{n_0-1}+\dots$. Let $\alpha_1<\beta_1<\alpha_2<\dots<\beta_{n_0}$ be the zeros of $R_0$ and
+\[
+E_0=\bigcup_{i=1}^{n_0}[\alpha_i,\beta_i]=\{x\in\R:R_0(x)\le0\} .
+\]
+So for real $x$ we have $b(x)<0$ if and only if $x$ is an inner point of $E_0$ with $Q_0(x)\ne0$. By \eqref{eq:pull}, and since $E$ has no isolated points, $p(E)\subset E_0$.
+
+\emph{Step 5: $E=p^{-1}(E_0)$.} Let $\rho_0$ be the function of Lemma~\ref{lem:root} for the finite graph $E_0$, and $F_0=Q_0/\rho_0$. The open set $\C\setminus p^{-1}(E_0)$ is connected: $p$ maps each of its components properly and hence onto $\C\setminus E_0$, so each component is unbounded and contains a neighbourhood of infinity. This set does not meet $E$. On it $(F_0(p)p')^2=b(p)p'^2=F_1^2$, and both $F_0(p)p'$ and $F_1$ are $\frac mz+\dots$ at infinity. So
+\begin{equation}\label{eq:F1}
+F_1=F_0(p)\,p'\qquad\text{on }\C\setminus p^{-1}(E_0) .
+\end{equation}
+Let $z\in p^{-1}(E_0)$ be such that $p(z)$ is an inner point of $E_0$, $Q_0(p(z))\ne0$ and $p'(z)\ne0$. The boundary values of $F_0$ at $p(z)$ from the two sides are opposite and not $0$. So by \eqref{eq:F1} $F_1$ is not continuous at $z$, and therefore $z\in E$. All but finitely many points of $p^{-1}(E_0)$ are of this kind, this set has no isolated points, and $E$ is closed. So $p^{-1}(E_0)\subset E$, and with Step 4 $E=p^{-1}(E_0)$.
+
+\emph{Step 6: $V(E)$.} Let $Q\in V(E)$. By Step 1 $Q/Q_1=a(p)$ with $a\in\R(x)$. Let $\widetilde Q=aQ_0$. By \eqref{eq:F1} $\cC\nu_Q=a(p)F_1=(\widetilde Q/\rho_0)(p)\,p'$, and $(\cC\nu_Q)^2dz^2=p^*\bigl((\widetilde Q^2/R_0)\,dx^2\bigr)$. All orders of the left side at finite points are at least $-1$; so those of $\widetilde Q^2/R_0$ are at least $-1$, too, and as in Step 4 $\widetilde Q$ is a polynomial. From $\cC\nu_Q=O(\frac1z)$ we get $\deg\widetilde Q\le n_0-1$. So by \eqref{eq:pullback} $\nu_Q$ and $p^*\nu_{\widetilde Q}$, with $\nu_{\widetilde Q}=\frac i\pi(\widetilde Q/\rho_{0,+})\,dx|_{E_0}$, have the same Cauchy transform, and they are equal. Conversely, let $\widetilde Q\in\R[x]$ with $\deg\widetilde Q\le n_0-1$. Since $\rho_{0,+}$ is imaginary on $E_0$, $\nu_{\widetilde Q}$ is real, and so is $p^*\nu_{\widetilde Q}$. Its Cauchy transform is $(\widetilde Q/Q_0)(p)\,Q_1/\rho=Q/\rho$ with a rational function $Q$. The orders of $Q^2/R$ at finite points are at least $-1$, because those of $\widetilde Q^2/R_0$ are. So $Q$ is a polynomial, and $\deg Q\le k-1$ by the behaviour at infinity. Hence $p^*\nu_{\widetilde Q}=\nu_Q$ with $Q\in V(E)$. So $\widetilde Q\mapsto p^*\nu_{\widetilde Q}$ is a bijection of the real polynomials of degree at most $n_0-1$ onto $\{\nu_Q:Q\in V(E)\}$. In particular $\dim V(E)=n_0$.
+
+\emph{Step 7: positivity.} By Theorem~\ref{thm:decision}(a) and Step 6 the positive solutions that fill $E$ are the $p^*\nu_{\widetilde Q}$ with $\widetilde Q\ne0$ and $\nu_{\widetilde Q}\ge0$. We have $\rho_0>0$ on $(\beta_{n_0},\infty)$. If we continue to the left in the upper half-plane, every zero of $R_0$ gives a factor $\sqrt{-1}$; so $\sqrt{-1}/\rho_{0,+}=(-1)^{n_0-i}/|\rho_0|$ on $(\alpha_i,\beta_i)$. Hence $\nu_{\widetilde Q}\ge0$ if and only if $(-1)^{n_0-i}\widetilde Q\ge0$ on $[\alpha_i,\beta_i]$ for all $i$. The polynomials $m\prod_{i<n_0}(x-l_i)$ with $m>0$ and $l_i\in[\beta_i,\alpha_{i+1}]$ have this property. Conversely, it gives $\widetilde Q(\beta_i)\widetilde Q(\alpha_{i+1})\le0$, so $\widetilde Q$ has a zero in each of the $n_0-1$ disjoint intervals $[\beta_i,\alpha_{i+1}]$. These are all its zeros, and its leading coefficient is positive, because $\widetilde Q\ge0$ on $[\alpha_{n_0},\beta_{n_0}]$. Since $\cC\nu_{\widetilde Q}=\widetilde Q/\rho_0$, this proves Theorem~\ref{thm:unique}.\qed
+
+\section{Plane trees}\label{s:trees}
+
+\subsection{From the tree to the solution: proof of Theorem \texorpdfstring{\ref{thm:trees}}{1.5}(a)}\label{ss:construct}
+Let $T$ be a marked plane tree, and let $m$, $J$, $H$ and $O$ be as in \eqref{eq:comb}. We write $W=u+iv$.
+
+\emph{The surface.} Embed $T$ in the sphere. Its complement is an open disc, and the circle of the prime ends of this disc is mapped onto $T$ by the walk around $T$, with $T$ on the left. In the same way the walk passes the boundary circle of $O$ with $O$ on the right. Let $X$ be the union of $O$, a point $\infty$ and the boundary circle of $O$, where two boundary points are identified if they are the same point of $T$. Since $O\cup\{\infty\}$ is an open disc, $X$ is homeomorphic to the sphere, and $T$ is embedded in $X$ in the given way.
+
+\emph{Charts.} (1) At the points of $O$ we take $W$, and at $\infty$ we take $\exp(-W/m)$; here $v$ is an angle modulo $2\pi m$.
+
+(2) Let $y$ be an inner point of a horizontal edge, and let $s$, $s'$ be its two passages. Near them $O$ contains the half-discs $\{\Re(W-W(s))>0\}$ and $\{\Re(W-W(s'))>0\}$, and they are glued by $v-v(s)=-(v-v(s'))$. So $\omega=W-W(s)$ on the first and $\omega=-(W-W(s'))$ on the second half-disc is a chart at $y$.
+
+(3) At an inner point of a vertical edge the half-discs are $\{\Im(W-W(s))<0\}$ for the passage upwards and $\{\Im(W-W(s'))>0\}$ for the passage downwards, and they are glued by equal values of $u$. So $\omega=W-W(s)$ and $\omega=W-W(s')$ fit together to a chart.
+
+(4) At a vertex $x$ of $T$ the domain $O$ has one corner for each pair of consecutive edges. Give a horizontal edge at $x$ the weight $\frac\pi2$, an up-edge the weight $0$ and a down-edge the weight $\pi$. Then the angle of a corner is the sum of the weights of its two edges: it is $\frac\pi2$ for a horizontal edge and an up-edge, $\pi$ for two horizontal edges and for an up-edge and a down-edge, $\frac{3\pi}2$ for a horizontal edge and a down-edge, and $2\pi$ for two down-edges. The angle $0$ of two up-edges does not occur by (T1). So the sum of the angles at $x$ is
+\begin{equation}\label{eq:angle}
+(r+2)\pi,\qquad r+2=d_h(x)+2b(x)\ge1 ,
+\end{equation}
+where $d_h(x)$ and $b(x)$ are the numbers of the horizontal edges and of the down-edges at $x$. Near $x$ the charts $\omega$ of (2) and (3) differ from each other by maps $\omega\mapsto\pm\omega+\mathrm{const}$. If the constants are chosen such that $\omega(x)=0$, then $\zeta=\omega^{2/(r+2)}$, continued around $x$, is a chart at $x$.
+
+All changes of charts are holomorphic. So $X$ is a Riemann surface that is homeomorphic to the sphere. By the uniformization theorem there is a conformal map $\chi$ of $X$ onto $\C\cup\{\infty\}$ with $\chi(\infty)=\infty$, and it is unique up to maps $z\mapsto az+b$.
+
+\emph{The measure.} The function $u$ has equal values at identified points. So $U_1=u\circ\chi^{-1}$ is a continuous function on $\C$. Let $E$ and $D$ be the images under $\chi$ of the union of the closed horizontal edges and of the union of the closed vertical edges. In the charts the edges are segments, and rays of $\zeta$ at their end points. So they are analytic arcs, and $E$ is a finite graph. Off $E$ the function $U_1$ is harmonic; this is clear in the charts (1) and (3), and the finitely many vertices off $E$ are removable singularities. In the chart (2) $U_1=\mathrm{const}+|\Re\omega|$. So $U_1$ is subharmonic off a finite set, and since it is continuous, it is subharmonic on $\C$. Let $\nu=\frac1{2\pi}\Delta U_1$. This is a positive measure on $E$. It has no atoms, because $U_1$ is continuous, and on the open horizontal edges it is $\frac1\pi|d\omega|$. So $\nu$ fills $E$, the measure of an edge is its length divided by $\pi$, and $\nu(\C)=m$. At infinity $\exp(W/m)$ has a simple pole; so $U_1=m\log|z|+O(1)$, and $U_1=U+\mathrm{const}$ with the potential $U$ of $\nu$. Off $E\cup D$ we have $dW=2\,\partial U_1\,dz=\cC\nu\,dz$. By (2) the boundary values of $\cC\nu$ from the two sides of an open edge of $E$ are opposite. So $C(\nu)=0$ $\nu$-almost everywhere by Lemma~\ref{lem:class}(ii). On the vertical edges $v$ is constant; so $\nabla U$ is tangential there, and $U$ grows by the length of the edge. This proves (a) with $\nu_T=\nu$.\qed
+
+\subsection{Lines of steepest descent}\label{ss:lines}
+Let now $\nu=\nu_Q$ be a positive solution that fills the finite graph $E$, $F=\cC\nu=Q/\rho$, $m=\nu(\C)$, and let $U$ be its potential; $U=c_i$ on the component $E_i$. Let $Z$ be the set of the zeros of $F$ in $\C\setminus E$, and $P'$ the set of the vertices of $E$ and of the zeros of $Q$ on $E$. Both are finite. The \emph{lines} are the maximal solutions $z(u)$, $u_1<u<u_2$, of $\frac{dz}{du}=\frac1{F(z)}$ in $\C\setminus(E\cup Z)$. Along a line $\frac d{du}U(z(u))=\Re(F\,\frac{dz}{du})=1$, and we choose the parameter such that $U(z(u))=u$. The imaginary part $V$ of $W=\int F\,dz$ is constant on a line. Through every point of $\C\setminus(E\cup Z)$ there is exactly one line.
+
+\emph{The lines at a point $p$.} Let $p\in E$ and $r=\ord_p(F^2)$. By \eqref{eq:sector} the lines that end at $p$ in a sector between two neighbouring pieces of $E$ are the rays $t=\frac\pi2,\frac{3\pi}2,\dots$ Their number in a sector is odd, on the first and on the last one $U$ grows away from $p$, and lines of this kind, the \emph{ascents}, alternate with the \emph{descents}, on which $U$ falls away from $p$. Let $b(p)$ be the number of the descents at $p$. A sector with the number $j$ of Lemma~\ref{lem:sectors} has $\frac{j-1}2$ descents. The sum of the numbers $j$ is $r+2$, and so
+\begin{equation}\label{eq:descE}
+\ord_p(F^2)=d(p)-2+2b(p)\qquad(p\in E) .
+\end{equation}
+Let $p\in Z$ be a zero of $F$ of order $l$. There is a coordinate $\zeta$ at $p$ with $F\,dz=\zeta^l\,d\zeta$, and $U-U(p)=\Re\frac{\zeta^{l+1}}{l+1}$. So $l+1$ ascents and $l+1$ descents alternate at $p$, and
+\begin{equation}\label{eq:descZ}
+\ord_p(F^2)=2(b(p)-1),\quad b(p)\ge2\qquad(p\in Z) .
+\end{equation}
+
+\begin{lemma}\label{lem:lines}
+Let $z(u)$, $u_1<u<u_2$, be a line.
+\begin{enumerate}
+\item[(a)] We have $u_1>-\infty$, and $z(u)$ tends to a point of $E\cup Z$ as $u\to u_1$.
+\item[(b)] As $u\to u_2$, either $u_2=\infty$ and $z(u)\to\infty$, or $u_2<\infty$ and $z(u)$ tends to a point of $Z\cup P'$.
+\item[(c)] Only finitely many lines end, above or below, at a given point of $Z\cup P'$. At a point of $E\setminus P'$ exactly two lines end, one from each side, and both have their lower end there.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By the minimum principle $U\ge\min_ic_i$; so $u_1>-\infty$. Let $y$ be a limit point of $z(u)$ for $u\to u_1$, or for $u\to u_2$ in the case $u_2<\infty$; the line stays in a bounded set for bounded $u$. If $y\notin E\cup Z$, then all lines near $y$ exist for $|u-U(y)|<\delta$ with one $\delta>0$, and the line could be continued. Let $y\in E\setminus P'$. On each side of $E$ the function $\int_yF\,dz$ maps a one-sided neighbourhood of $y$ conformally onto a half-disc $\{|W|<\delta,\ \Re W>0\}$, by \eqref{eq:boundary} and because $g(y)>0$. In it the lines are the segments $\Im W=\mathrm{const}$, on which $u$ grows away from the edge. This proves the last statement in (c). Moreover, $y$ can be a limit point only for $u\to u_1$, and then the line ends at $y$. Let finally $y\in Z\cup P'$. With the coordinates above we have $W-W(y)=\pm i\frac2{r+2}\zeta^{(r+2)/2}$ in the sectors at $y\in P'$, and $W-W(y)=\frac1{l+1}\zeta^{l+1}$ near $y\in Z$, and $\Im W$ is constant on every passage of the line through a small disc $\{|\zeta|<\delta\}$. A passage from $|\zeta|=\delta$ to $|\zeta|=\frac\delta2$ needs an interval of $u$ of a fixed length. So for $u$ close to the end the line stays in the disc, and since $y$ is a limit point, $\Im W=\Im W(y)$ on it. So the line is one of the finitely many ascents and descents at $y$, and it tends to $y$. If $u_2=\infty$, then $U\to\infty$ on the line, and so $z(u)\to\infty$.
+\end{proof}
+
+\subsection{The tree of a solution}\label{ss:treeof}
+We keep the notation of Section~\ref{ss:lines}. Let $D_0$ be the union of the lines whose upper end lies in $Z\cup P'$; by Lemma~\ref{lem:lines}(c) they are finitely many. Let $D$ be the union of $D_0$ and of the end points of these lines. By \eqref{eq:descZ} $Z\subset D$.
+
+\emph{The comb.} By Lemma~\ref{lem:lines}(b) a line that is not in $D_0$ goes to infinity. For large $u_0$ the function $\exp\bigl(\frac1m\int F\,dz\bigr)=cz+O(1)$ is a coordinate at infinity that maps $\{U>u_0\}$ onto the outside of a disc. So the lines that go to infinity correspond one-to-one to the numbers $v=\Im\int F\,dz\in J=\R/2\pi m\Z$. Let $H(v)$ be the value of $U$ at the lower end of the line $v$, let $O=\{(u,v):v\in J,\ u>H(v)\}$, and let $\Psi(u+iv)$ be the point of the line $v$ at which $U=u$. \emph{$\Psi$ is a conformal map of $O$ onto $\C\setminus(E\cup D)$.} It is injective, because lines do not cross; its image is the union of all lines that are not in $D_0$; and $O$ is open and $\Psi$ is holomorphic, because the lines depend continuously on the initial point and $dW=F\,dz$. By Lemma~\ref{lem:lines}(c) all but finitely many lines $v$ end at points of $E\setminus P'$. Near such a $v$ the function $H$ is constant, by the description of the lines near $E\setminus P'$.
+
+\emph{$E\cup D$ is a tree.} It is a finite union of analytic arcs. Since $O\cup\{\infty\}$ is star-shaped with respect to $\infty$, it is an open disc. So the complement of $\Psi(O)\cup\{\infty\}$ in the sphere, which is $E\cup D$, is connected, and it contains no closed curve, because its complement is connected. The \emph{vertices} are the points of $E\cup D$ that have no neighbourhood in $E\cup D$ which is an open arc contained in $E$, or an open arc contained in $D$ on which $U$ is strictly monotone. There are finitely many. They divide $E\cup D$ into edges. An edge in $E$ is horizontal, and its length is $\pi$ times its measure. An edge in $D$ is vertical, its upper end is the one with the larger value of $U$, and its length is the difference of the values of $U$ at its ends. We write $T_\nu$ for this tree.
+
+\begin{lemma}\label{lem:rules}
+$T_\nu$ is a marked plane tree.
+\end{lemma}
+
+\begin{proof}
+At a point $x\in E\cup D$ the edges of $T_\nu$ are the $d(x)$ pieces of $E$, if $x\in E$, all $b(x)$ descents, and some ascents. (T1): Two different ascents that follow each other at $x$ are separated by a descent or by a piece of $E$, and these belong to $T_\nu$. If only one edge ends at $x$, it is not an ascent: if $x\in E$, a piece of $E$ starts at $x$, and if $x\in Z$, there are $b(x)\ge2$ descents. (T2): From the upper end $x$ of an edge in $D$ a descent starts. If $x\in E$, there is also a piece of $E$ at $x$, and if $x\in Z$, there are at least two descents. (T3): If exactly two edges end at $x$ and both are horizontal, then a neighbourhood of $x$ in $E\cup D$ is an open arc in $E$, so $x$ is not a vertex. If one of them goes up and the other one down, then $x\notin E$ and $b(x)=1$. So $x\notin Z$, and $x$ is an inner point of a line, which is not a vertex.
+\end{proof}
+
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:trees}}{1.5}(b), (c)}\label{ss:bijection}
+\emph{Step 1: $\nu$ is the measure that Section~\ref{ss:construct} constructs from $T_\nu$.} By construction the folded comb of $T_\nu$ consists of $H$ and of the pairing of the two sides of every edge in $E$. By the description of the lines in the coordinates $\zeta$ and $W$ the map $\Psi$ extends continuously to the boundary circle of $O$, and it identifies boundary points exactly as $T_\nu$ does. So $\Psi$ induces a homeomorphism of the surface $X$ of $T_\nu$ onto $\C\cup\{\infty\}$. It is conformal at the points of $O$ and at $\infty$. In the charts (2) and (3) it is conformal, too, because there $\omega=\int F\,dz$ up to a sign and a constant. So it is conformal off finitely many points, and hence everywhere. We may take this map as $\chi$. Then $U_1=U+\mathrm{const}$, and the constructed measure is $\frac1{2\pi}\Delta U_1=\nu$. In particular every positive solution that fills a finite graph is $\nu_T$ for some marked plane tree $T$, up to a map $z\mapsto az+b$, and $T=T_\nu$ is possible.
+
+\emph{Step 2: the tree is determined by the properties in \textup{(a)}.} Let $\nu$ be a positive solution that fills $E$, and let $D'$ be a closed set and $h:T\to E\cup D'$ a homeomorphism with the properties in (a) for some marked plane tree $T$. \emph{Then $D'=D$, and $h$ is an isomorphism of $T$ onto $T_\nu$.}
+
+The union of the closed horizontal edges is mapped onto $E$. Since $h$ is injective, an open vertical edge is mapped into $\C\setminus E$. (i) \emph{If no horizontal edge ends at a vertex $x$ of $T$, then $h(x)\in Z$.} By (T1) there is a down-edge at $x$. If there were only one, then by (T1) there would be at most one up-edge, and $x$ would have degree $1$ or would have one up-edge and one down-edge; this contradicts (T2) or (T3). So at least two down-edges end at $x$. Through a point of $\C\setminus(E\cup Z)$ there is only one line, and only one half of it goes down. Since $h(x)\notin E$, we get $h(x)\in Z$. (ii) So the ends of the image of a vertical edge lie in $E\cup Z$. As $\nabla U$ is tangential and $U$ grows along it, this image is a chain of complete lines, joined at points of $Z$. The upper end of each of these lines lies in $E\cup Z$; by Lemma~\ref{lem:lines}(b) it lies in $Z\cup P'$, and the line belongs to $D_0$. Hence $D'\subset D$. (iii) By (T1) and (T2) all vertices of degree $1$ of the finite tree $E\cup D$ lie on $E$. Every point of a finite tree lies on a path between two vertices of degree $1$. The set $E\cup D'$ is connected and contains $E$; so it contains all these paths, and $E\cup D'=E\cup D$. (iv) By (T1) and (T3) the vertices of $T$ are mapped exactly onto the vertices of $T_\nu$, because at a vertex of degree $2$ the types of the edges are different, or both are down-edges. The types, the upper ends, the cyclic orders and the lengths are preserved by (a).
+
+\emph{Conclusion.} If $\nu$ has the properties in (a) for $T$, then $T=T_\nu$ by Step 2, and by Step 1 $\nu$ is the image of the measure constructed from $T$ under a map $z\mapsto az+b$. This is (b). If $\nu$ is $\nu_T$ and also $\nu_{T'}$, then $T=T_\nu=T'$ by Step 2. With Step 1 this proves (c).\qed
+
+\begin{remark}\label{rem:affine}
+Every isomorphism $T\to T'$ of marked plane trees induces an isometry of the combs that respects the pairings, hence a conformal map $X\to X'$ of the surfaces, and so a map $z\mapsto az+b$ that takes $E\cup D$ to $E'\cup D'$ and induces the given isomorphism.
+\end{remark}
+
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:trees}}{1.5}(d), (e)}
+(d) The components of $E$ correspond to the components of the union of the horizontal edges, which is a forest. Such a component is a Jordan arc if and only if none of its vertices has three or more horizontal edges.
+
+Let $E$ lie on a line. We may assume $E=\bigcup_{i=1}^N[\alpha_i,\beta_i]\subset\R$. By Step 7 in Section~\ref{s:luroth}, applied to $p(z)=z$, $\nu_T=\nu_Q$ with $Q=m\prod_{i<N}(z-l_i)$ and $l_i\in[\beta_i,\alpha_{i+1}]$. On $\R\setminus E$ the function $F=Q/\rho$ is real, and $U''(x)=-\int\frac{d\nu(y)}{(x-y)^2}<0$. So $U$ grows on $[\beta_i,l_i]$ and falls on $[l_i,\alpha_{i+1}]$, and each of these intervals, if it is not a point, is a line with the upper end $l_i$. By \eqref{eq:descE} and \eqref{eq:descZ} there are two descents at $l_i$ if $l_i$ lies inside the gap, and one if it is an end point of the gap. So these are all of them. There are no other zeros of $Q$ and no other descents. So $D$ is the union of the closed gaps, and $T$ is the path $[\alpha_1,\beta_N]$.
+
+Conversely, let $T$ be a path. The image $\nu^*$ of $\nu_T$ under $z\mapsto\overline z$ is a positive solution, and its tree is the mirror image of $T$. At vertices of degree at most $2$ there is only one cyclic order. So $z\mapsto\overline z$ is an isomorphism of the two marked plane trees. By Remark~\ref{rem:affine} there is a map $z\mapsto az+b$ with $az+b=\overline z$ for all $z\in E\cup D$. The set of the solutions of this equation is empty, a point, or a line. So $E$ lies on a line.
+
+(e) Here $k=N$, $\deg Q=N-1$, and by \eqref{eq:descE} no line has its upper end on $E$. From each of the $N-1$ zeros two lines go down. So the vertices of $T$ are the $2N$ end points of the arcs, the $N-1$ zeros and the $2N-2$ lower ends of the lines. These are $5N-3$ vertices, and $T$ has $5N-4$ edges.
+
+For the last statement we show $\dim V(E)=1$. Then $E$ determines $\nu_T$ up to a factor $c>0$, and $c\nu_T$ belongs to the tree $T$ with all lengths multiplied by $c$. For $N=1$ use Theorem~\ref{thm:decision}(c). Let $N\ge2$ and suppose $\dim V(E)\ge2$. By Theorem~\ref{thm:unique} $E=p^{-1}(E_0)$ and $\nu_T=p^*\nu_0$, so $F=p'\,\cC\nu_0(p)$, and $\cC\nu_0$ has a zero $l$ in some closed gap $[b,a']$ of $E_0$. Let $w$ be a point of multiplicity $e$ over the end point $b$. By the formula for the orders in Section~\ref{s:luroth} the order of $F^2$ at $w$ is $e-2$ if $l\ne b$, and $3e-2$ if $l=b$.
+If $l=b$ or $l=a'$, then $F^2$ vanishes at points of $E$. This is excluded, because no zero of $Q$ lies on $E$. So $b<l<a'$. Let $p(w)=l$; then $w\in Z$. The potential of $\nu_T$ is, up to a constant, a function of $p$, namely the potential of $\nu_0$ composed with $p$. So a line goes down from $w$ over the segment $[b,l]$. By assumption it ends at an inner point $w'$ of one of the arcs, and $p(w')=b$. The multiplicity of $p$ at $w'$ is $e\ge2$, because $w'$ is not an end point of $E=p^{-1}(E_0)$, and since $Q(w')\ne0$ the order of $F^2$ at $w'$ is $0$; so $e=2$. Then the two lifts of the segment $[b,l]$ that start at $w'$ leave $E$ on its two sides, and each of them leads up to a zero of $F$, a point over $l$ or a critical point of $p$. So two lines that start at points of $Z$ end at $w'$. This is excluded by assumption.\qed
+
+\section{Circles}\label{s:circles}
+\emph{Proof of Theorem~\ref{thm:circles}.} Let $\nu'$ be a positive solution that fills the finite graph $E$, $F=\cC\nu'=Q/\rho$ and $m=\nu'(\C)>0$. Suppose that $\nu'(\Sigma)>0$ for a circle $\Sigma$. By a map $z\mapsto az+b$ we achieve that $\Sigma$ is the unit circle. Some edge $e$ of $E$ meets $\Sigma$ in a set of positive length. At every accumulation point $z$ of $e\cap\Sigma$ on the open edge the curves $e$ and $\Sigma$ have the same tangent; so $\tau(z)^2=(iz)^2=-z^2$. By \eqref{eq:boundary} $F^2\tau^2=-\pi^2g^2$ on $e$. So the rational function $A(z)=z^2F(z)^2$ takes the value $\pi^2g(z)^2\ge0$ at infinitely many points of $\Sigma$. Therefore the rational functions $A(z)$ and $\overline{A(1/\overline z)}$ agree at infinitely many points, and hence everywhere. As $z\to\infty$ we have $F(z)=\frac mz+\dots$ and $A(z)\to m^2$. So $A(z)\to m^2$ also as $z\to0$, and $F^2$ has a double pole at $0$. But $F^2=Q^2/\prod_{c\in P^*}(z-c)$ has only simple poles. This contradiction proves the first statement.
+
+If $\nu$ is carried by a countable union of circles, then this union has $\nu'$-measure $0$ for every $\nu'$ as above. So $\nu$ and $\nu'$ are mutually singular, and $\|\nu-\nu'\|=\nu(\C)+\nu'(\C)$.\qed
+
+\section{Solutions on a part of given analytic arcs}\label{s:rigid}
+In this section $E$ is a union of $n$ disjoint closed real-analytic arcs $G_1,\dots,G_n$. Each $G_j$ is a part of a longer open real-analytic arc $\widehat G_j$. Let $S_j$ be the Schwarz reflection in $\widehat G_j$; it is defined and anti-conformal near $G_j$ and fixes $\widehat G_j$.
+
+\subsection{Symmetry}\label{ss:symmetry}
+\begin{lemma}\label{lem:symmetry}
+Let $\nu=g\,ds$ be a positive solution that is carried by $E$ and charges $G_j$. Let $F=\cC\nu$, let $U$ be the potential of $\nu$, and let $V$ be a harmonic conjugate of $U$ in $\C\setminus E$ $($which may be multivalued$)$.
+\begin{enumerate}
+\item[(a)] $\int_E\Im\frac{\tau(x)}{x-y}\,d\nu(y)=0$ for every $x\in G_j$, and $U\circ S_j=U$ near $G_j$.
+\item[(b)] At almost every $x\in G_j$ we have $\tau F_\pm=\mp\pi ig(x)$ if $g(x)>0$, and $\tau F_+=\tau F_-$ is real and not $0$ if $g(x)=0$.
+\item[(c)] $V$ extends continuously to both sides of $G_j$. If $x$ moves along $G_j$ in the direction $\tau$, then $V$ decreases on the left side and increases on the right side, in both cases by $\pi$ times the $\nu$-measure of the arc that is passed.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $z(t)$ be a real-analytic parametrization of $\widehat G_j$. Then $\frac{z'(t)}{z(t)-z(s)}=\frac1{t-s}+A(t,s)$ with a function $A$ that is analytic near the compact parameter square of $G_j$. So the kernel $\Im\frac{\tau(x)}{x-y}$ is real-analytic for $x,y$ near $G_j$ on $\widehat G_j$, also at $x=y$. The other arcs have a positive distance from $G_j$. So $N(x)=\int_E\Im\frac{\tau(x)}{x-y}\,d\nu(y)$ is real-analytic on $\widehat G_j$ near $G_j$, and $N(x)=\Im(\tau(x)C(\nu)(x))$ at all $x\in G_j$ at which $C(\nu)(x)$ exists. Hence $N=0$ $\nu$-almost everywhere on $G_j$. The set $\{N=0\}\cap G_j$ is closed and has a positive $\nu$-measure; since $\nu$ has no atoms, it is infinite. So $N=0$ on $\widehat G_j$ near $G_j$.
+
+Let $x_0\in G_j$, and let $\varphi$ be a conformal map near $x_0$ that maps $\widehat G_j$ into $\R$ and $\tau$ to the positive direction. For $w\in G_j$ near $x_0$ we have $\log|z-w|=\log|\varphi(z)-\varphi(w)|+h(z,w)$ with a function $h$ that is harmonic in $z$. So near $x_0$
+\begin{equation}\label{eq:localU}
+U(z)=\int_{\mathrm{near}}\log|\varphi(z)-\varphi(w)|\,d\nu(w)+H_0(z)
+\end{equation}
+with a harmonic function $H_0$, where the integral is taken over a part of $G_j$ about $x_0$. In the direction $i\tau$ the derivative of $\log|z-w|$ at $x\in G_j$ is $-\Im\frac{\tau(x)}{x-w}$, and that of $\log|\varphi(z)-\varphi(w)|$ is $0$ for $w\ne x$. So the normal derivative of $H_0$ on $G_j$ is $-N=0$. Hence $H_0-H_0\circ S_j$ vanishes on $G_j$ together with its normal derivative, and so it is $0$. The integral in \eqref{eq:localU} is symmetric, because $\varphi\circ S_j=\overline\varphi$. This proves (a).
+
+(b) By Lemma~\ref{lem:class}(ii) $\tau F_\pm=\tau C(\nu)\mp\pi ig$ almost everywhere on $G_j$. If $g(x)>0$, then $C(\nu)(x)=0$ for almost every such $x$. If $g(x)=0$, then $\Im(\tau C(\nu))=N=0$. By the uniqueness theorem of Lusin and Privalov $F_\pm\ne0$ almost everywhere, because $F$ is not $0$ in the connected set $\C\setminus E$.
+
+(c) Near $x_0$, on one side of $G_j$, we have $V=\int_{\mathrm{near}}\arg(\varphi(z)-\varphi(w))\,d\nu(w)+H_1(z)$, where $H_1$ is a conjugate of $H_0$. By (a) $H_1$ is constant on $G_j$. The boundary values of the integral at $x$ are $\pi\nu(\{\varphi(w)>\varphi(x)\})$ from the left side and $-\pi\nu(\{\varphi(w)>\varphi(x)\})$ from the right side. They are attained continuously, because $\nu$ has no atoms.
+\end{proof}
+
+\subsection{Lines and the comb}\label{ss:lines2}
+Let $\nu$ be a positive solution that is carried by $E$ and charges every arc, $F=\cC\nu$, $m=\nu(\C)$, and let $Z$ be the set of the zeros of $F$ in $\C\setminus E$. As in Section~\ref{ss:lines} the \emph{lines} are the maximal solutions $z(u)$, $u_1<u<u_2$, of $\frac{dz}{du}=\frac1F$ in $\C\setminus(E\cup Z)$ with $U(z(u))=u$. Now $u_1=-\infty$ is possible.
+
+\begin{lemma}\label{lem:lines2}
+\begin{enumerate}
+\item[(a)] As $u\to u_1$, a line tends to a point of $E\cup Z$. As $u\to u_2$, it tends to infinity or to a point of $E\cup Z$.
+\item[(b)] $Z$ is finite, and only finitely many lines have their upper end in $E\cup Z$. Let $D$ be the union of these lines and of their end points. Then $Z\subset D$, and $E\cup D$ is a finite tree.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $u_2=\infty$, the line tends to infinity as $u\to u_2$. In the other cases let $Y$ be the set of the limit points. $U$ is bounded from above on the part of the line in question; so $Y$ is compact and connected. A point $y\in\C\setminus(E\cup Z)$ is not in $Y$, because all lines near $y$ exist for $|u-U(y)|<\delta$ with one $\delta>0$, and the line could be continued. So $Y\subset E\cup Z$. The points of $Z$ are isolated in $E\cup Z$. Hence $Y$ is one point, or $Y$ contains a subarc $I$ of some $G_j$. Suppose the latter. Then the line passes infinitely often from one end of $I$ to the other one along one side of $I$, at distances that tend to $0$. Let $V$ be a single-valued branch on this side near $I$. On the $k$-th passage $V$ is a constant $v_k$. Since the passages converge uniformly to $I$ and $V$ is continuous up to $I$, $\sup_I|V-v_k|\to0$. So $V$ is constant on this side of $I$, and $\nu(I)=0$ by Lemma~\ref{lem:symmetry}(c). Therefore $U$ is harmonic near the inner points of $I$. Its gradient vanishes there only on a discrete set, and as before a point of $I$ at which it does not vanish is not in $Y$. This is a contradiction.
+
+(b) We also need \emph{paths} that consist of finitely or infinitely many lines, joined at points of $Z$, on which $u$ decreases. Every passage of such a path near a point of $Z$ costs a fixed amount of $u$. So the proof of (a) shows that a path of infinitely many lines tends to a point of $E$.
+
+\emph{Claim: let $Y$ be the union of $E$ and of finitely many such paths with their end points. Then $\C\setminus Y$ has no bounded component.} Let $B$ be a bounded component. $U$ is harmonic in $B$. We walk along the boundary curves of $B$ with $B$ on the right. By Lemma~\ref{lem:symmetry}(c) $V$ is constant on the paths and does not decrease on $E$. The total change of $V$ is the flux of $\nabla U$ through the boundary, up to the sign, and this is $0$. So $V$ is constant on every boundary curve, single-valued in $B$, and continuous on $\overline B$. If $V$ were not constant in $B$, then for $M=\max_{\overline B}V$ and almost every small $s>0$ the set $\{V=M-s\}\cap B$ would be a non-empty compact union of closed curves, on which the normal derivative of $V$ has one sign with respect to $\{V>M-s\}$. But the integral of the normal derivative of $V$ over a closed curve is, up to the sign, the increment of $U$, that is, $0$. So $V$ and $U$ are constant in $B$, and $F=0$. This is a contradiction.
+
+\emph{The count.} Choose $s$ points of $Z$, and $l$ lines with the upper end on $E$. Follow two descending lines from each of the chosen points, and follow the chosen lines downwards, in each case until a chosen point or $E$ is reached; at other points of $Z$ continue along one descending line that is fixed for this point. Contract every arc of $E$ to a point. We get a finite graph. Its vertices are the $n$ arcs, the $s$ chosen points and the $\mu$ points at which paths meet for the first time. Every edge starts at its upper end: two at each chosen point, one for each chosen line, and one at each of the $\mu$ points. So there are $2s+l+\mu$ edges. By the claim the graph contains no cycle. Hence $2s+l+\mu\le n+s+\mu-1$, that is,
+\begin{equation}\label{eq:count}
+s+l\le n-1 .
+\end{equation}
+So $Z$ is finite, and only finitely many lines have their upper end on $E$. At a point of $Z$ finitely many lines end. Therefore $D$ is a finite union of analytic arcs, and by the claim $E\cup D$ contains no closed curve. From every point of $Z$ at least two lines go down, so $Z\subset D$. We shall see below that $E\cup D$ is connected.
+\end{proof}
+
+\emph{The comb.} As in Section~\ref{ss:treeof} the lines that go to infinity are the images of the half-lines $v=\mathrm{const}$ under a conformal map $\Psi$ of
+\[
+O=\{(u,v):v\in J,\ u>H(v)\},\qquad J=\R/2\pi m\Z ,
+\]
+onto $\C\setminus(E\cup D)$. Here $H:J\to[-\infty,\infty)$ is upper semicontinuous, because the lines depend continuously on the initial point. The set $O\cup\{\infty\}$ is star-shaped with respect to $\infty$, so it is a disc. Hence $E\cup D$, the complement of its image in the sphere, is connected, and with Lemma~\ref{lem:lines2} it is a finite tree. Let $\mathcal L$ be the circle of the prime ends of the disc $\Psi(O)\cup\{\infty\}$. It is mapped continuously onto the tree $E\cup D$ by Carath\'eodory's theorem. We pass it with the disc on the right. By Lemma~\ref{lem:symmetry}(c) $V$ extends continuously to $\mathcal L$. This gives a monotone map $\widehat V:\mathcal L\to J$ of degree $1$, which is constant on the sides of the lines in $D$ and grows by $\pi\nu$ on both sides of the arcs of $E$.
+
+The end points of $E$ and of the lines in $D$ divide $E$ into finitely many open arcs $e_a$. For $x\in e_a$ let $x^+$ and $x^-$ be the points of $\mathcal L$ on the two sides. By Lemma~\ref{lem:symmetry}(c)
+\begin{equation}\label{eq:thetaa}
+\widehat V(x^+)+\widehat V(x^-)=\theta_a\qquad\text{does not depend on }x\in e_a .
+\end{equation}
+For all but countably many $v$ the set $\widehat V^{-1}(v)$ is one point $x^+$ or $x^-$ with $x=x(v)\in E$, and the line $v$ ends at $x(v)$. The image of $dv$ under $v\mapsto x(v)$ is $2\pi\nu$.
+
+\subsection{The group of rotations}\label{ss:group}
+Let $\nu_1$ and $\nu_2$ be as in Theorem~\ref{thm:rigid}, and let $\Psi,O,H,J,D,\widehat V,\theta_a$ belong to $\nu=\nu_1$. Let $\mathcal S$ be the set of all positive solutions that are carried by $E$ and charge every arc. For $\nu'\in\mathcal S$ let $r=\cC\nu'/\cC\nu_1$, a meromorphic function on $\C\setminus E$ whose poles lie in $Z$, and let $\widehat r=r\circ\Psi$. This function is holomorphic in $O$. For large $u$ it is a power series in $e^{-(u+iv)/m}$ with the value $\nu'(\C)/m>0$ at infinity. By Lemma~\ref{lem:symmetry}(a) for $\nu'$ and $\nu_1$ we have $r\circ S_j=\overline r$ near $G_j$. Let $x\in e_a\subset G_j$. Near $x^\pm$ the map $S_j$ takes $\Psi(u+iv)$ to $\Psi(u+i(\theta_a-v))$, because $U$ has the same value at both points and the values of $V$ have the sum $\theta_a$. So $\widehat r(u+i(\theta_a-v))=\overline{\widehat r(u+iv)}$ near the lower end of a line, and then along the lines up to infinity. Hence
+\begin{equation}\label{eq:mirror}
+\widehat r(u+i(\theta_a-v))=\overline{\widehat r(u+iv)}\qquad\text{for large }u,\text{ all }v,\text{ all }a\text{ and all }\nu'\in\mathcal S .
+\end{equation}
+Let $R$ be the group of all $t\in J$ with $\widehat r(W+it)=\widehat r(W)$ for large $u$ and all $\nu'\in\mathcal S$. For $\nu'=\nu_2$ the function $r$ is not constant; so $R$ is finite, and we write $q=|R|$. By \eqref{eq:mirror} all differences $\theta_a-\theta_b$ belong to $R$. We choose the origin of $J$ such that $\theta_1=0$. Then \emph{all $\theta_a$ belong to $R$.} We use two consequences.
+
+\begin{lemma}\label{lem:group}
+\begin{enumerate}
+\item[(a)] Suppose that for every $\nu'\in\mathcal S$ the function $\widehat r^{\,2}$ is real on some piece of the half-line $\{v=v_0,\ u>H(v_0)\}$. Then $2v_0\in R$.
+\item[(b)] If $v$ and $v'$ are the values of $\widehat V$ on the two sides of a line in $D$, then $v'-v\in R$ or $v'+v\in R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\widehat r^{\,2}$ is holomorphic near this half-line; so it is real on all of it. By reflection and by \eqref{eq:mirror} with $\theta_1=0$ we get $\widehat r(u+i(v_0+y))^2=\overline{\widehat r(u+i(v_0-y))^2}=\widehat r(u+i(-v_0+y))^2$ for large $u$. So $\widehat r(W+2iv_0)=\pm\widehat r(W)$, and the sign is $+$, because $\widehat r(\infty)>0$.
+
+(b) Let $\mathcal L'$ be the part of $\mathcal L$ between two points of $\mathcal L$ that belong to the same point of the line. Since $E\cup D$ is a plane tree, the pairing $x^+\leftrightarrow x^-$ of the two sides of the arcs $e_a$ maps $\mathcal L'$ into itself. In terms of $v=\widehat V$ it is $v\mapsto\theta_a-v$, and it preserves the measure $dv$. The function $\sin(qv/m)$ is well defined on $J$, and it changes its sign under $v\mapsto\theta_a-v$, because $\theta_a\in R$. So its integral over the interval $\widehat V(\mathcal L')$ from $v$ to $v'$ is $0$, that is, $\cos(qv/m)=\cos(qv'/m)$.
+\end{proof}
+
+\subsection{The function \texorpdfstring{$H$}{H} is invariant}\label{ss:invariance}
+\begin{lemma}\label{lem:T}
+For almost every $v\in J$ we have $H(v)>-\infty$ and
+\begin{equation}\label{eq:T}
+\limsup_{v'\to v}\frac{H(v')-H(v)}{|v'-v|}\le0 ,
+\end{equation}
+and for each given $\nu'\in\mathcal S$ the function $\widehat r(u+iv)^2$ has a finite real limit as $u\to H(v)$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:thetaa} for almost every $v$ the line $v$ ends at a point $x$ of some $e_a$, on the left side, say, with $g(x)>0$, and Lemma~\ref{lem:symmetry}(b) holds at $x$ for $\nu_1$ and $\nu'$. Let $\kappa=F_+(x)=-\pi ig(x)/\tau$ and $\Phi=\int F\,dz$ on the left side near $x$. As $F$ tends to $\kappa$ non-tangentially, $\Phi(z)=P+\kappa(z-x)+o(|z-x|)$ in every cone at $x$, with a finite number $P$. Let $0<\eps<\frac\pi2$. By Rouch\'e's theorem the image of the cone $\{|\arg\frac{z-x}{i\tau}|<\frac\pi2-\frac\eps2,\ |z-x|<\delta\}$ contains the sector $\{|\arg(W-P)|<\frac\pi2-\eps,\ |W-P|<\delta'\}$. For small $\delta$ the cone does not meet $D$. So the points of the sector belong to $O$, with $\Im P=v$, and the segment $P+s$, $0<s<\delta'$, belongs to a line that ends at $x$; this is the line $v$. Hence $H(v)=\Re P$, and $H(v')\le H(v)+|v'-v|\tan\eps$ for $v'$ close to $v$. This is \eqref{eq:T}. In the cone $r$ tends to a quotient of two numbers $\tau F_+$, each of which is imaginary or real and not $0$. So $r^2$ has a finite real limit.
+\end{proof}
+
+\begin{lemma}\label{lem:invariant}
+\begin{enumerate}
+\item[(a)] $H(v+t)=H(v)$ for all $t\in R$ and almost every $v\in J$, and $H(-v)=H(v)$ for almost every $v\in J$.
+\item[(b)] Both statements hold for all $v$ outside a finite set.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of \textup{(a)}]
+For almost every $v$ the lines $v$ and $\theta_a-v$ end at the same point $x(v)\in e_a$, from the two sides, and $H(\theta_a-v)=H(v)$ because $U\circ S_j=U$. So the second statement follows from the first one.
+
+Suppose that the first statement is false, and let $r$ belong to $\nu_2$. There are $t\in R$ and a set $A\subset J$ of positive measure such that $H(v+t)<H(v)$ for $v\in A$ and Lemma~\ref{lem:T} holds at $v$ and at $v+t$ for all $v\in A$. Let $r_t(W)=\widehat r(W+it)^2$ on $O_t=\{u>H(v+t)\}$. This function is holomorphic and not constant, and $r_t(W)=\widehat r(W)^2$ for large $u$, hence near every half-line $\{v=v_0,\ u>\max(H(v_0),H(v_0+t))\}$.
+
+\emph{Step 1.} For $v\in A$ the point $H(v)+iv$ is an inner point of $O_t$, and $r_t$ is real there, as the limit of $\widehat r(u+iv)^2$. The set $\{\Im r_t=0\}$ is a countable union of analytic arcs. Up to countably many points these are countably many segments $\{v=\mathrm{const}\}$ and graphs $u=a(v)$ of real-analytic functions on open intervals. So there are such a function $a$ on an interval $I_1$ and a set $A_1\subset A\cap I_1$ of positive measure with $H=a$ on $A_1$. At a density point $v_0$ of $A_1$ \eqref{eq:T} gives $a(v')-a(v_0)\le o(|v'-v_0|)$ as $v'\to v_0$ from both sides; so $a'(v_0)=0$. This holds almost everywhere on $A_1$. Therefore $a=H_0$ is constant, and \emph{$r_t$ is real on $\{u=H_0,\ v\in I_1\}$.}
+
+\emph{Step 2.} By reflection $r_t(W)=\overline{r_t(2H_0-\overline W)}$, first near this segment. Let $v_1\in A_1$, and let $b(v)=2H_0-H(v+t)$; so $b(v_1)>H_0$. For $v=v_1$ and $H(v_1+t)<u<b(v_1)$ both arguments lie in $O_t$, and so the identity holds near this segment. As $u\to H(v_1+t)$, $r_t$ has a finite real limit by Lemma~\ref{lem:T} at $v_1+t$. So $r_t$ is real at the point $b(v_1)+iv_1$ of $O_t$. As in Step 1, $b$ coincides on a set $A_2\subset A_1$ of positive measure with a real-analytic function $\tilde b$ on an interval $I_2$. By \eqref{eq:T} at $v_0+t$ this function satisfies $\tilde b(v')-\tilde b(v_0)\ge-o(|v'-v_0|)$ at the density points $v_0$ of $A_2$. So $\tilde b=H''$ is constant, $H''>H_0$, and $r_t$ is real on $\{u=H'',\ v\in I_2\}$.
+
+\emph{Step 3.} Let $v_1\in A_2$ and $H'=H(v_1+t)=2H_0-H''$. Near $\{v=v_1,\ H'<u<H''\}$ we have $r_t(W)=\overline{r_t(2H_0-\overline W)}$, and near $\{v=v_1,\ H'<u<2H''-H'\}$ we have $r_t(W)=\overline{r_t(2H''-\overline W)}$. Together these give $r_t(W+2(H''-H_0))=r_t(W)$ near $\{v=v_1,\ H'<u<H''\}$, and by continuation for all $u>H'$ on this half-line. As $u\to\infty$ we see that $r_t$ is constant. This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(b)}]
+Let $\Lambda$ be the finite set of the values of $\widehat V$ on the sides of $D$, at the end points of the lines in $D$ on $E$, and at the end points of $E$. Let $B_0$ be the finite set of all $v$ with $2v\in R$, or with $v+t\in\Lambda$ or $-v+t\in\Lambda$ for some $t\in R$; so $B_0+R=B_0=-B_0$. We show: \emph{if $v_0\notin B_0$, then $H(v_0+t)\le H(v_0)$ and $H(-v_0+t)\le H(v_0)$ for all $t\in R$.} If we apply this to all points of $(v_0+R)\cup(-v_0+R)$, we get (b).
+
+Suppose that $H(w_0)>H(v_0)$ with $w_0=v_0+t$. (For $w_0=-v_0+t$ the proof is the same with complex conjugates, by \eqref{eq:mirror}.) Let $H(v_0)<u'<u''<H(w_0)$. As $H$ is upper semicontinuous, there is $\delta>0$ such that the half-strip $\Sigma=\{|v-v_0|<\delta,\ u>u'\}$ lies in $O$. By (a) there are $v_k\to v_0$ with $u+i(v_k+t)\in O$ for all $u\ge u'$, while $u+iw_0\notin O$ for $u\le u''$. Let $z_k(u)=\Psi(u+i(v_k+t))$ for $u'\le u\le u''$. For $\nu'\in\mathcal S$ let $\mathcal R$ be a primitive of $\widehat r$ in $\Sigma$, and let $U'$, $V'$ be the potential of $\nu'$ and its conjugate. Since $d(U'+iV')=\cC\nu'\,dz=\widehat r\,dW$ and $\widehat r(W+it)=\widehat r(W)$, we have $(U'+iV')(\Psi(W+it))=\mathcal R(W)+\mathrm{const}$ on $\Sigma$ for large $u$, with one constant. By continuation down the half-lines $v=v_k$ this holds at the points $z_k(u)$ with the same constant for all $k$.
+
+As $k\to\infty$, the points $z_k(u)$ approach, in the disc $\Psi(O)\cup\{\infty\}$, the point or closed arc $\ell=\widehat V^{-1}(w_0)$ of $\mathcal L$. As $w_0\notin\Lambda$, $\ell$ lies over one $e_a$, on one side: it is a point $x^\pm$, or one side of a closed gap $[a',b']\subset e_a$, that is, of the closure of a component of $e_a\setminus\supp\nu_1$, and no line of $D$ ends on this closed gap.
+
+\emph{$U$ has at most one critical point $c$ in the open gap.} By symmetry there is a conformal coordinate $\zeta$ at $c$, real on the gap, with $U-U(c)=\pm\Re\zeta^\kappa$ and $\kappa\ge2$. Unless $\kappa=2$ and the sign is $-$, there is a ray in the open upper half-plane on which $U$ falls away from $c$: $\arg\zeta=\frac\pi\kappa$ for the sign $+$, and $\arg\zeta=\frac{2\pi}\kappa$ for the sign $-$ and $\kappa\ge3$. It belongs to a line of $\C\setminus E$ with the upper end $c$, hence to $D$, which is excluded. So $c$ is a strict local maximum of $U$ along the gap. Between two such points there would be a local minimum. So there is at most one.
+
+\emph{Case 1: for some $u_*\in(u',u'')$ a limit point $y$ of the points $z_k(u_*)$ is an inner point of the gap, and $y\ne c$.} Then $U(y)=u_*$, and near $y$ the function $\int F\,dz$ is a conformal coordinate up to the gap. So for all $u$ near $u_*$ the points $z_k(u)$, for a subsequence of $k$, tend to the point of the gap at which $U=u$, and they approach it non-tangentially. At almost every point of the gap $r^2$ has a real non-tangential limit, by Lemma~\ref{lem:symmetry}(b) for $\nu_1$ and for $\nu'$; it does not matter whether $\nu'$ has a density there. Since $r(z_k(u))=\widehat r(u+iv_k)\to\widehat r(u+iv_0)$, the function $\widehat r(u+iv_0)^2$ is real for almost every $u$ near $u_*$.
+
+\emph{Case 2: Case 1 does not occur.} Choose $u'<u_1<u_2<u''$ with $U(c)\notin[u_1,u_2]$. For large $k$ the curves $z_k([u_1,u_2])$ are uniformly close to the set of the end points of the gap (or to $x$); otherwise a subsequence would give a limit point as in Case 1. The curves are connected. So for a subsequence of $k$ they tend to one point, $a'$, say, uniformly on $[u_1,u_2]$. By Lemma~\ref{lem:symmetry}(c) for $\nu'$ the function $V'$ is continuous at $a'$ from this side of $E$. Hence $\Im\mathcal R(u+iv_0)=\lim_k\Im\mathcal R(u+iv_k)$ does not depend on $u\in[u_1,u_2]$, and $\Im\widehat r(u+iv_0)=0$ there.
+
+In both cases $\widehat r^{\,2}$ is real on a piece of the half-line $\{v=v_0,\ u>H(v_0)\}$, for every $\nu'\in\mathcal S$. By Lemma~\ref{lem:group}(a) $2v_0\in R$. This contradicts $v_0\notin B_0$.
+\end{proof}
+
+\begin{remark}
+Part (b) is necessary for the next section. A set of angles $v$ of measure $0$ can carry long slits of $O$, as in combs with uncountably many hairs, and such slits are not removable.
+\end{remark}
+
+\subsection{The polynomial: proof of Theorem \texorpdfstring{\ref{thm:rigid}}{1.7}}\label{ss:polynomial}
+Let $B_1$ be a finite set with $B_1=-B_1=B_1+R$ that contains $B_0$ and $\Lambda$, such that Lemma~\ref{lem:invariant}(b) holds outside $B_1$. For $z=\Psi(u+iv)$ with $v\notin B_1$ let
+\[
+G_t(z)=\Psi(u+i(v+t)),\qquad t\in R ,
+\]
+and let $e_1,\dots,e_q$ be the elementary symmetric functions of the $q$ numbers $G_t(z)$. They are holomorphic off $E$ and off the finite union $Y$ of the analytic arcs in $D$ and $\{\Psi(u+iv):v\in B_1\}$. They are bounded on bounded sets, because $U(G_t(z))=U(z)$.
+
+\emph{Step 1: at almost every $x\in E$ with $\widehat V(x^\pm)\notin B_1$ every $e_j$ has equal non-tangential limits from the two sides.} Let $x\in e_a\subset G_j$ and $v_0=\widehat V(x^+)$. Near $x^+$ the functions $G_t$ are bounded and holomorphic, because $H(v+t)=H(v)$ for all $v$ near $v_0$. So by Fatou's theorem they have limits $y_t$ at almost every such $x$. Let $z=\Psi(u+iv)\to x^+$. Then $v\to v_0$, and $u+iv$ leaves every compact subset of $O$; by Lemma~\ref{lem:invariant}(b) at $v_0$ the same holds for $u+i(v+t)$.
+So $G_t(z)$ approaches $\widehat V^{-1}(v_0+t)$. As $v_0+t\notin\Lambda$, this is a point or one side of a closed gap over some $e_b$, $b=b(t)$, in an arc $G_{j'}$. Hence $S_{j'}(G_t(z))=\Psi(u+i(\theta_b-v-t))$ for $z$ close to $x^+$, and this tends to $S_{j'}(y_t)=y_t$. On the other side of $E$ the point $S_j(z)=\Psi(u+i(\theta_a-v))$ tends to $x^-$, and $G_s(S_j(z))=\Psi(u+i(\theta_a-v+s))$ tends to $y_t$ if $s=\theta_b-\theta_a-t$. This number $s=s(t)$ belongs to $R$. The map $t\mapsto s(t)$ is injective, because $\Psi(u+i(\theta_a-v+s))$ approaches the side of $E$ that is opposite to $\widehat V^{-1}(v_0+t)$, and a side is determined by the opposite side. So it is a bijection of $R$, and the limits of the functions $G_s$ at $x^-$ are the numbers $y_t$ in another order.
+
+\emph{Step 2: the remaining curves.} These are $Y$ and the finitely many gaps on which $\widehat V(x^+)$ or $\widehat V(x^-)$ belongs to $B_1$. Let $v_0\in B_1$. We write $(v_0,-)$ and $(v_0,+)$ for the limits of $\Psi(u_0+iv)$ as $v\to v_0$ with $v<v_0$ and with $v>v_0$, if they exist. We leave out finitely many levels $u_0$. If $(v_0,-)$ exists, then there is $\delta>0$ with $H(v)<u_0-\delta$ for $v_0-\delta<v<v_0$. By Lemma~\ref{lem:invariant}(b) the same is true for all $(v_0+t,-)$ and, after the reflection, for all $(-v_0+t,+)$ with $t\in R$. So each of these symbols is an inner point of $O$, or a point on a side of a line in $D$, or a point on a side of a gap. Each symbol $(v,-)$ is identified with exactly one symbol $(v',+)$, which describes the same point of $\C$ from the other side. If it is an inner point of $O$, then $v'=v$; on a line in $D$ $v'-v\in R$ or $v'+v\in R$ by Lemma~\ref{lem:group}(b); on a gap in $e_a$ $v'=\theta_a-v$, so $v'+v\in R$.
+
+\emph{Claim: if $2v_0\notin R$, then $v'-v\in R$ for all $(v,-)$ with $v\in v_0+R$, or $v'+v\in R$ for all of them.} Suppose that both cases occur. Let $f_-(w)=\widehat r(u_0+iv_0+w)^2$ for small $w$ with $\Im w<0$, and $f_+(w)$ the same for $\Im w>0$. These functions do not change if $v_0$ is replaced by an element of $v_0+R$. By the first case $f_-$ continues analytically across a segment to $f_+$, because $r$ is meromorphic in $\C\setminus E$. In the second case, if the point lies on $D$, the continuation is $\overline{f_-(\overline w)}$ by \eqref{eq:mirror}. If it lies on a gap, then $r^2$ is real almost everywhere there by Lemma~\ref{lem:symmetry}(b); so the function $f_-$, which is analytic on the segment by the first case, is real on it, and again its continuation is $\overline{f_-(\overline w)}$. So $f_+(w)=\overline{f_-(\overline w)}$, first near the segment and then for large $\Re w$. As in the proof of Lemma~\ref{lem:group}(a) we get $2v_0\in R$. This proves the claim.
+
+Consequently, the points that are described by the symbols $(v,-)$, $v\in v_0+R$, are exactly those that are described by the symbols $(v',+)$, $v'\in v_0'+R$, where $(v_0,-)$ is identified with $(v_0',+)$; for $2v_0\in R$ this is clear, because then $v_0+R=-v_0+R$. In other words, the $q$ functions $G_t$ have the same set of limits, counted with multiplicity, from both sides. So every $e_j$ is continuous across the remaining curves outside a finite set.
+
+\emph{Step 3: the polynomial.} By Step 2 and Morera's theorem the functions $e_j$ are holomorphic in $\C\setminus E$ outside a finite set, which is removable, because they are bounded on bounded sets. They belong to the class $\cK(E)$ of Section~\ref{ss:class}: (K1) and (K2) are trivial for functions that are bounded near $E$, and (K3) is Fatou's theorem. By Steps 1 and 2 their boundary values from the two sides agree almost everywhere on $E$. So they are entire by Lemma~\ref{lem:class}(iv). Near infinity $|G_t(z)|\le C|z|$; so $e_j$ is a polynomial of degree at most $j$. In the coordinate $\beta=e^{W/m}$ at infinity $G_t$ is the rotation $\beta\mapsto\beta e^{it/m}$, and $e_j\circ G_t=e_j$. So $e_j$ is a Laurent series in $\beta^q$. For $j<q$ it is $O(|\beta|^j)$, so it is bounded and constant. Let $p(z)=z^q-e_1z^{q-1}+\dots+(-1)^{q-1}e_{q-1}z$. Since $X=z=G_0(z)$ is a zero of $\prod_t(X-G_t(z))$, we get $(-1)^{q+1}e_q=p(z)$ and
+\begin{equation}\label{eq:poly}
+p(X)-p(z)=\prod_{t\in R}(X-G_t(z)) .
+\end{equation}
+In particular $p\circ G_t=p$.
+
+\emph{Step 4: $p(E)$ lies on a line.} For $z=\Psi(u+iv)$, $v\notin B_1$, let $p^\sharp(z)=\overline{p(\Psi(u-iv))}$. This is defined by Lemma~\ref{lem:invariant}(b), holomorphic off $E\cup Y$ and bounded on bounded sets. It is continuous across the remaining curves of Step 2 outside a finite set. Indeed let $(v_0,-)$ be identified with $(v_0',+)$, and let $z_0$ be the point that they describe. We use that the limits of $p(\Psi(u+iv))$ depend only on $v$ modulo $R$. If $v_0'+v_0\in R$, the limits of $p^\sharp$ from the two sides are $\overline{p(\Psi(u_0+i(-v_0)))}$ from the side $+$ and $\overline{p(\Psi(u_0+i(-v_0')))}$ from the side $-$, and both are $\overline{p(z_0)}$. If $v_0'-v_0\in R$ and $2v_0\notin R$, then by the claim in Step 2 the symbols $(v',+)$ with $v'\in v_0+R$ are all identified with symbols $(v,-)$, $v\in v_0+R$. So the symbols $(v,-)$ with $v\in-v_0+R$ are identified with symbols $(v',+)$, $v'\in-v_0+R$. Hence $p(\Psi(u_0+iv))$ has the same limits from both sides at $-v_0$, and so $p^\sharp$ has the same limits at $z_0$.
+
+Let $x\in e_a\subset G_j$ with $\widehat V(x^\pm)\notin B_1$ and $z=\Psi(u+iv)\to x^+$. Then $S_j(z)=\Psi(u+i(\theta_a-v))\to x$, and $p(\Psi(u-iv))=p(\Psi(u+i(\theta_a-v)))=p(S_j(z))\to p(x)$. So $p^\sharp(z)\to\overline{p(x)}$, and the same holds from the other side. As in Step 3, $p^\sharp$ is entire, a polynomial of degree at most $q$, and near infinity a Laurent series in $\beta^q$. So $p^\sharp-\alpha p$ is a constant $\gamma$ for a suitable $\alpha\in\C$. On $E$ we get $\overline{p(x)}=\alpha p(x)+\gamma$. The map $s\mapsto\overline{\alpha s+\gamma}$ fixes the infinitely many points of $p(E)$; so its fixed points form a line, which contains $p(E)$. We replace $p$ by $c_1p+c_2$ with suitable constants and achieve $p(E)\subset\R$.
+
+\emph{Step 5: all solutions.} Let $\nu'\in\mathcal S$ with the potential $U'$ and $r=\cC\nu'/\cC\nu_1$. Near infinity $U'(\Psi(W))=\Re\int\widehat r\,dW$, $\widehat r$ is a power series in $e^{-qW/m}$, and $\widehat r(\infty)$ is real. So $U'(G_t(z))=U'(z)$ near infinity for $t\in R$. Let $M'(s)=\frac1q\sum_{p(w)=s}U'(w)$, with multiplicities. This is a subharmonic function on $\C$. It is harmonic off the compact set $p(E)\subset\R$, and $U'=M'\circ p$ near infinity by \eqref{eq:poly}. The set $\C\setminus p^{-1}(p(E))$ is connected, because each of its components is mapped onto $\C\setminus p(E)$ and is therefore unbounded. So $U'=M'\circ p$ on this set, that is, almost everywhere, and hence everywhere, because both functions are subharmonic. Let $\nu_0=\frac1{2\pi}\Delta M'\ge0$. From $\log|p(z)-t|=\sum_{p(w)=t}\log|z-w|+\mathrm{const}$ we get $\nu'=p^*\nu_0$. The measure $\nu_0$ is carried by $p(E)\subset\R$ and has no atoms. If $N\subset\R$ has length $0$, then so has $p^{-1}(N)\cap E$; hence $\nu_0$ has a density. At $\nu'$-almost every $x\in E$ we have $p'(x)\ne0$, and the boundary values of $\cC\nu'$ from the two sides are opposite. By \eqref{eq:pullback} the same holds for $\cC\nu_0$ at $p(x)$. So $C(\nu_0)=0$ $\nu_0$-almost everywhere by Lemma~\ref{lem:class}(ii). This proves Theorem~\ref{thm:rigid}.\qed
+
+\subsection{Proof of the corollaries and of Proposition \texorpdfstring{\ref{prop:linear}}{1.10}}\label{ss:corollaries}
+\emph{Corollary~\ref{cor:number}.} Let $E$ contain $p^{-1}(I)$. For every closed interval $I'\subset I$ of positive length the arcsine measure of $I'$ is a solution, and by Section~\ref{ss:pullback} its pull-back is a positive solution. It is carried by $p^{-1}(I')\subset E$. For different $I'$ the supports are different. Conversely, suppose that $E$ carries two positive solutions $\nu_1,\nu_2$ that charge the same arcs and are not proportional. Let $E'$ be the union of these arcs. By Theorem~\ref{thm:rigid} for $E'$ we have $\nu_1=p^*\nu_0$ and $E'\subset p^{-1}(\R)$. Since $\nu_1(\C\setminus E')=0$, for $\nu_0$-almost every $t$ all points of $p^{-1}(t)$ lie in $E'$. Since $\nu_0$ has a density, the set of these $t$ has positive length. On each arc of $E'$ $p$ is real-analytic and not constant. So the number of the points of $p^{-1}(t)$ on $E'$ is constant on each of finitely many open intervals of $t$. On one of them it equals $\deg p$. So $E'$ contains $p^{-1}(I)$ for an interval $I$ of positive length. There are $2^n-1$ non-empty sets of arcs.
+
+\emph{Corollary~\ref{cor:onearc}.} Let $n=1$. By \eqref{eq:count} $D$ is empty. So there is only one number $\theta_1$ in \eqref{eq:thetaa}, and we may take $\theta_1=0$. Let $v\ne-v$ in $J$. Then $\ell=\widehat V^{-1}(v)$ is a compact part of one side of the open arc, and near $\ell$ the reflection $S_1$ maps $\Psi(u+iv')$ to $\Psi(u-iv')$. As $u$ decreases to $H(v)$, $\Psi(u+iv)$ approaches $\ell$. So $u-iv\in O$ for $u>H(v)$ close to $H(v)$, and $H(-v)\le H(v)$. By symmetry $H(-v)=H(v)$. This holds for all $v$, and $S(z)=\Psi(u-iv)$ for $z=\Psi(u+iv)$ defines an anti-conformal map of $\C\setminus E$ onto itself that agrees with $S_1$ near $E$. With $S(x)=x$ on $E$ we get an anti-conformal bijection of $\C$; so $S(z)=a\overline z+b$. Its fixed points contain $E$, and so $E$ lies on a line.
+
+\emph{Proposition~\ref{prop:linear}.} The first statement is a part of Lemma~\ref{lem:symmetry}(a). Let $\nu'\in N(E)$. The proof of Lemma~\ref{lem:symmetry}(a) uses only that the integral in \eqref{eq:linear} vanishes on $E$. So the potential of $\nu'$ is symmetric with respect to every $S_j$, and \eqref{eq:mirror} holds for $r=\cC\nu'/\cC\nu_1$; the value $\widehat r(\infty)=\nu'(\C)/m$ may be $0$ now. Hence $\widehat r(W+i(\theta_a-\theta_b))=\widehat r(W)$ for large $u$. If $\theta_a-\theta_b$ is an irrational multiple of $2\pi m$, then the power series $\widehat r$ in $e^{-W/m}$ has infinitely many periods in $J$. So it is constant, and the constant is real by \eqref{eq:mirror}. Therefore $\cC\nu'$ is a real multiple of $\cC\nu_1$, and $\nu'\in\R\nu_1$.\qed
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+\bibitem[Al]{Al} A.~B.~Aleksandrov, \emph{$A$-integrability of the boundary values of harmonic functions}, Math. Notes \textbf{30} (1981), no.~1, 515--523.
+\bibitem[Ali]{Ali} R.~A.~Aliev, \emph{$N^{\pm}$-integrals and boundary values of Cauchy-type integrals of finite measures}, Sb. Math. \textbf{205} (2014), no.~7, 913--935.
+\bibitem[BS]{BS} Yu.~Baryshnikov and B.~Shapiro, \emph{Quadratic differentials and signed measures}, J. Anal. Math. \textbf{144} (2021), 1--19; arXiv:1611.09494.
+\bibitem[Bi]{Bi} P.~Biane, \emph{Shabat polynomials and harmonic measure}, in: S\'eminaire de Probabilit\'es XLII, Lecture Notes in Math. \textbf{1979}, Springer, 2009, 147--151.
+\bibitem[B]{B} C.~J.~Bishop, \emph{True trees are dense}, Invent. Math. \textbf{197} (2014), no.~2, 433--452.
+\bibitem[Ca]{Ca} A.~P.~Calder\'on, \emph{Cauchy integrals on Lipschitz curves and related operators}, Proc. Nat. Acad. Sci. U.S.A. \textbf{74} (1977), no.~4, 1324--1327.
+\bibitem[CER]{CER} J.~S.~Christiansen, B.~Eichinger and O.~Rubin, \emph{Extremal polynomials and sets of minimal capacity}, Constr. Approx. \textbf{62} (2025), no.~3, 523--563; arXiv:2312.12992.
+\bibitem[CMM]{CMM} R.~R.~Coifman, A.~McIntosh and Y.~Meyer, \emph{L'int\'egrale de Cauchy d\'efinit un op\'erateur born\'e sur $L^2$ pour les courbes lipschitziennes}, Ann. of Math. (2) \textbf{116} (1982), no.~2, 361--387.
+\bibitem[EY]{EY} A.~Eremenko and P.~Yuditskii, \emph{Comb functions}, in: Recent Advances in Orthogonal Polynomials, Special Functions, and Their Applications, Contemp. Math. \textbf{578}, Amer. Math. Soc., 2012, 99--118; arXiv:1109.1464.
+\bibitem[JN]{JN} B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators~I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+\bibitem[L]{L} Curated by Paata Ivanisvili, \emph{A geometric criterion for positive measures with vanishing Cauchy transform}, companion preprint, version~2, 2026.
+\bibitem[MFR]{MFR} A.~Mart\'inez-Finkelshtein and E.~A.~Rakhmanov, \emph{Critical measures, quadratic differentials, and weak limits of zeros of Stieltjes polynomials}, Comm. Math. Phys. \textbf{302} (2011), no.~1, 53--111; arXiv:0902.0193.
+\bibitem[MPV]{MPV} M.~Melnikov, A.~Poltoratski and A.~Volberg, \emph{Uniqueness theorems for Cauchy integrals}, Publ. Mat. \textbf{52} (2008), no.~2, 289--314; arXiv:0704.0621.
+\bibitem[Mu]{Mu} N.~I.~Muskhelishvili, \emph{Singular Integral Equations}, translated from the Russian by J.~R.~M.~Radok, P.~Noordhoff, Groningen, 1953.
+\bibitem[N054]{N054} Curated by Paata Ivanisvili, \emph{Measures in $\C$ whose principal-value Cauchy transform vanishes a.e.\ on the measure}, problem sheet N054 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+\bibitem[OP]{OP} J.~Ortega-Cerd\`a and B.~Pridhnani, \emph{The P\'olya--Tchebotar\"ov problem}, in: Harmonic Analysis and Partial Differential Equations, Contemp. Math. \textbf{505}, Amer. Math. Soc., 2010, 153--170; arXiv:0809.2483.
+\bibitem[S]{S} Curated by Paata Ivanisvili, \emph{The structure of complex measures with vanishing principal-value Cauchy transform}, companion preprint, version~2, 2026.
+\bibitem[Sa]{Sa} T.~S.~Salimov, \emph{The $A$-integral and boundary values of analytic functions}, Math. USSR-Sb. \textbf{64} (1989), no.~1, 23--39.
+\bibitem[STT]{STT} B.~Shapiro, K.~Takemura and M.~Tater, \emph{On spectral polynomials of the Heun equation.~II}, Comm. Math. Phys. \textbf{311} (2012), no.~2, 277--300.
+\bibitem[So]{So} A.~Yu.~Solynin, \emph{Quadratic differentials and weighted graphs on compact surfaces}, in: Analysis and Mathematical Physics, Trends Math., Birkh\"auser, 2009, 473--505.
+\bibitem[Ste]{Ste} E.~M.~Stein, \emph{Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals}, Princeton Mathematical Series \textbf{43}, Princeton University Press, Princeton, 1993.
+\bibitem[Str]{Str} K.~Strebel, \emph{Quadratic Differentials}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{5}, Springer, Berlin, 1984.
+\bibitem[Ta]{Ta} P.~M.~Tamrazov, \emph{Tchebotar\"ov's extremal problem}, Cent. Eur. J. Math. \textbf{3} (2005), no.~4, 591--605; Erratum, \textbf{7} (2009), no.~3, 568--570.
+\end{thebibliography}
+
+\end{document}

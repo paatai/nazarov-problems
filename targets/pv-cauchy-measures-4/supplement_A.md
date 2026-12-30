@@ -153,3 +153,21 @@ The text above is the audited version (md5 98425b432334849516086c3f631bed00).
 - F1 (S4, notation). G_t means G_{(0,1,t)}, while G_theta at the end of S2 is a reflection G_{(0,-1,theta)} up to the name.
 - F2 (S6). "The last open item of the sheet" is wrong; see F1 in the errata of `constructor_A.md`. The sentence "an explicit one for subsets of algebraic curves" is not verified in the direction "only if".
 - F3 (S7, sheet text). Not used. The sheet contains only the statements listed above as confirmed by both checks.
+
+---
+
+# Errata after the second reading (30 December 2026)
+
+Main direction of Theorem 4 and Corollary 5, "only if": **verified** (hostile audit of 22 December 2026 with the repairs G1–G3; second reader of 30 December 2026 with a proof of his own, `second_reader_supplement_A.md`). The following text is Part D of his report. No statement changes.
+
+No statement changes. Items 1–4 have to be put into the text; 5–9 are small.
+
+1. *(Needed; Lemma S7, Case 2, (ii), exceptional lines in W **and** gaps. It contains G3.)* **Replace** the two sentences "The limits of the lines on its two sides are … (upper ends of exceptional lines)." **and** "For a gap in gamma_j this is Lemma S3(b): … to a line theta_a-v''. Let z_s be on an exceptional line in W." **by:** "Let z_s be a point of an exceptional line in W or a non-critical point of a gap. The limits of the lines on its two sides are two curves from z_s to infinity, on which U increases, with the angles v and v* near infinity. They consist of finitely many pieces of gradient lines and of gaps (a piece of a new gap begins only at the upper end of one of the finitely many lines of Lemma S2(b)), and they meet K at most at finitely many points, the ends of gaps along which they run. After they have separated they do not meet again: otherwise they would bound a domain D_0 along whose boundary V has no increments; so nu(D_0)=0, V is constant on the boundary of D_0 and in D_0, which is impossible. So from their last common point on they divide the plane into two domains; the domain between them is one of these."
+2. *(Needed; G1.)* Insert the text of G1 into the proof of Lemma S3(a). To its sentence "Otherwise it runs along a gap whose closure contains x_0" **add:** "(from a point of K no line descends into W, because by (S1.1) U increases along the level curve of V that ends there, away from K)."
+3. *(Needed; G2.)* Insert the text of G2. No change.
+4. *(Needed; Lemma S7, (iii).)* After "down to z_s; since H=0 almost everywhere, G(z) stays in Psi(O) on the way." **add:** "z_s is not in B, so G is conformal near z_s, and U(G(z))=U(z) near z_s off finitely many curves. Hence U is harmonic near G(z_s), so G(z_s) is not in K; for generic z_s it is not a critical point, and G(z) crosses the level curve of V through G(z_s) transversally."
+5. *(Recommended; Lemma S2(b), last step. The text is correct, but "flux" means the flux of V, and the following is shorter.)* **Replace** "Its flux through every boundary component is an increment of U, so it is 0, and by the maximum principle V is constant in D." **by** "If D had holes, they would contain components of T, and V would decrease along their boundaries by pi nu > 0 in total; so D is simply connected, V is constant on its boundary, and V is constant in D."
+6. *(S0; repeat the definition from `constructor_A.md`.)* **Add:** "A positive solution is a finite positive measure nu, not 0, without atoms, with C(nu)=0 nu-almost everywhere."
+7. *(Corollary 5(c), first sentence; simpler and self-contained.)* **Replace** the reference to pv-cauchy-measures-2, Remark 9.5(b), **by:** "On a strictly convex arc Im(tau(x)/(x-y)) has the same sign for all y≠x, so N(x)≠0 in the proof of Lemma S1."
+8. *(S4.)* The letter D is used for a domain in S2, S7 and for a polynomial in the proof of Theorem 4; call the polynomial P.
+9. *(Status line.)* **Replace** "Checked by nobody else yet." **by** "Main direction: hostile audit of 22 December 2026 (repairs G1–G3) and second reader of 30 December 2026 (own proof and line-by-line check, items 1–5)."
