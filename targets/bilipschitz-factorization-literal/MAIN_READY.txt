@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+
+N082, literal question, constructor C. Version 1.1: Tuesday 29 December 2026, 19:18 PT (version 1 of 19:12 PT with clarifications, no mathematical change).
+
+Claim in one paragraph. There are absolute constants eps_0, C such that for real q in L^infty(D), ||q|| <= eps_0, every real solution F (not identically 0) of Delta F + qF = 0 in the unit disc D can be written as F = phi (U o h) with U harmonic in D, h a C^1 diffeomorphism of D onto D, h(0) = 0, |Dh - I| <= C||q|| in D, phi continuous, |phi - 1| <= C||q||. So the printed question of Nazarov, Polterovich and Sodin (2005, Section 7.1), with phi a positive function with two-sided bounds chosen together with h after F, has the answer YES, in the C^1 version. Not claimed: that phi solves the equation.
+
+Files and md5:
+constructor_C.md        05614838e77654568dbcdf8fa2b387fe
+blind_statements_C.md   49d1e615e96d038f13065343ac9e7595
+level2_hints_C.md       58b6ad28c16f252c19dd303c4d12f49f   (only for a second-level reconstruction)

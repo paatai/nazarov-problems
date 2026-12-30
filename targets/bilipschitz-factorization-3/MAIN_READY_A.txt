@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+
+N082, third folder, constructor A. Complete version of Tuesday 29 December 2026, 19:24 PT.
+
+Claims in one paragraph. The question printed in the source (F. Nazarov, L. Polterovich, M. Sodin, 2005, Section 7.1: phi a positive function with two-sided bounds) has a POSITIVE answer, in the C^1 form. Theorem 1: there are absolute constants eps_0 > 0, alpha in (0,1), C_0 such that for every real q in L^infinity(D) with |q| <= ||q|| <= eps_0 and every real solution F (not identically 0) of Delta F + qF = 0 in the unit disc D there are U harmonic in D, a homeomorphism h of the closed disc onto itself, h(D) = D, h(0) = 0, with C^{1,alpha}-norm of h - id at most C_0||q||, and phi with C^alpha-norm of phi - 1 at most C_0||q||, such that F = phi (U o h) in D. Theorem 2 (linear form, constant independent of F): for |Q| <= eps_1 and e in L^infinity there are psi, mu in C^alpha of the closed disc with Delta(psi F) + Q psi F + 4 Re d_z(mu f) = eF, f = 2 d_z F, and the C^alpha-norms of psi, mu and d_z V (V = the solution of V_zbar = mu given by the explicit formula in Section 0; it is tangential on the circle and vanishes at 0) at most C_2 sup|e|. Key step: Lemma 3.1 (one-step lemma). NOT claimed: phi is not a solution of the equation; the version with phi a positive solution chosen after F stays open (phi given before F: negative, (A1) of the sheet). Status: complete written proof, no outside check yet.
+
+Files: constructor_A.md (main text, Sections 0-9) md5 c640e3510b34bd661dafa307a6670bd7
+       blind_statements_A.md (statements only) md5 67bb33a14707837184cfcbfae36443ee
+       log_A.md (working log, not part of the proof) md5 1eaa2623e20a459248634eed9d1cb17c

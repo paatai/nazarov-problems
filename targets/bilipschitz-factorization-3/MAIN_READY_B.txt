@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+
+N082, third folder, constructor B. Complete version of Tuesday 29 December 2026, 18:41 PT.
+
+Claims in one paragraph. (1) One-sided bounds, φ given before F: for every positive solution φ, not constant in ½D, and all K, L there is F such that every K-quasiconformal homeomorphism h of D onto D, h(0)=0, with F=φ(U∘h) violates both |dh| ≤ L on ½D and |dh^{-1}| ≤ L on h(½D). (2) For q=λq₀, |λ| small, there is one F such that for all positive solutions φ (chosen after F, no bounds) no h with F=φ(U∘h) is (1+c|λ|log(1/|λ|))-bi-Lipschitz on ½D; (2') one-sided version for (1+κ)-quasiconformal h: D→D. (3) For F in a dense G_delta set all φ outside a set of first category admit no quasiconformal h on D with bounded dh or bounded dh^{-1}; for a fixed φ (not constant near the circle) the same for generic F. (4) ONE F AGAINST ALL φ, NO CONSTANT L AT ALL, for potentials that are small in the conformally invariant norm: for every ε there are a radial q, sup(1-|z|²)²|q| ≤ ε, (1-|z|²)²q → 0 at the circle, a solution φ₀ with |φ₀-1| ≤ ε, and one F such that for all solutions φ with 0 < inf φ ≤ sup φ < ∞ and all quasiconformal h: D→D with F=φ(U∘h) both dh and dh^{-1} are unbounded; with q in C_c^∞(D) for given K, L, C. (5) q=-N², F=sinh(Nx): for N ≥ N₀(L) no positive solution φ admits an L-bi-Lipschitz h on ½D. (6) One F for which the map h_φ of the source is not L-Lipschitz and has no L-Lipschitz inverse, for all solutions φ with C^{-1} ≤ φ ≤ C. NOT answered: one F against all φ for arbitrary L when max|q| is small (the norm of the source); expected there: a good φ exists.
+
+Files: constructor_B.md (main text) md5 f74e9f42703eea57b74aa80660562a7d
+       blind_statements_B.md (statements only) md5 9dcfc9ee6e36b4bc205d94db1089bb48
