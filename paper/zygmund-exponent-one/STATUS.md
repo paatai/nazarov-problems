@@ -6,6 +6,8 @@ Curated by Paata Ivanisvili
 
 *The exponent in Nazarov's quantitative Zygmund theorem*. Version 1.2, 29 December 2026, 22:55 PT. Problem N133 (P005-Q4), target `targets/zygmund-exponent-7`. 24 pages, 22 references, `amsart`. Merged by paper auditor 1.
 
+**30 December 2026, 15:46 PT: one clause added; the paper stays FINAL.** Section 1.4, "Inequalities of Remez type": the norm over E in the quoted inequality is normalized (as in the published paper of Nazarov; without this the formula is false for n = 1). No statement, proof or number of the paper changed; 24 pages. New md5 of `main.tex`: `20cdc3cc1cf7bcf96dad893de0677a39`.
+
 | File | md5 |
 |---|---|
 | `main.tex` (version 1.2, revision 1) | `ce36806052a82e121a275c9201bba3f7` |

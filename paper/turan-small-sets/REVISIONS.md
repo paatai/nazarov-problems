@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/turan-small-sets
 
 The response to the two audits of version 2 is the last section of this file, "Version 2, revision 1". The sections before it
