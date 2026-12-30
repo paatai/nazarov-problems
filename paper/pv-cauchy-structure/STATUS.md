@@ -51,7 +51,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 22 December 2026, 06:55 PT.
 
 - Title: "The structure of complex measures with vanishing principal-value Cauchy transform". 17 pages, `amsart`, 28 references.
-- Problem: N054 (partial when this was written; solved for finite positive measures, as an open-ended question, since 30 December 2026, `targets/cauchy-transform-zero-7/AUDIT.md`); target `targets/pv-cauchy-measures-2`. The paper says in the introduction and in Section 10 what remains open (the weights for a given rectifiable set; the sets that carry positive solutions).
+- Problem: N054 (partial; since 30 December 2026 all finite positive solutions are described, `targets/cauchy-transform-zero-7/AUDIT.md`, the complex ones are open; from 07:09 PT to 10:26 PT on that day the label was solved for finite positive measures); target `targets/pv-cauchy-measures-2`. The paper says in the introduction and in Section 10 what remains open (the weights for a given rectifiable set; the sets that carry positive solutions).
 
 | File | md5 |
 |---|---|

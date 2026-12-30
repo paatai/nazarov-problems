@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (version 1.0; two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-Version 1.0, 30 December 2026, 07:17 PT. Problem N104 (Bobkov and Nazarov 2007, Section 1, p. 55), solved as a remark about a method.
+Version 1.0, 30 December 2026, 07:17 PT. Problem N104 (Bobkov and Nazarov 2007, Section 1, p. 55), partial. (From 06:53 PT to 10:26 PT on 30 December 2026 the label was solved as a remark about a method; the review of pull request #9 set it back, because the derivation of this paper does not need the dimension-free inequality, as the paper itself says. The paper is not concerned.)
 
 | | |
 |---|---|
