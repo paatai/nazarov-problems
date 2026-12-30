@@ -1171,7 +1171,7 @@ problems:
   year: 2022
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: 𝔹 is not of the form αΦ+β on any subinterval of (0,√3) (so √3 is the least threshold for 𝔹 = cΦ) and 𝔹/Φ is strictly increasing there; explicit W with W ≤ 𝔹 ≤ W((1−2⁻²¹)·), i.e. 𝔹 known within 3.7·10⁻⁷ on ℝ (upper half conditional on the paper''s computer-assisted identity); structure (long jumps, bridge cascades) numerical; paper final. By a later working paper of L. Eriksson (26 December 2026, unrefereed, proof checked twice by this project) 𝔹 ≤ √(2π)·c·F on [1,√3] for an explicit function F, with equality at a₀ = 1 and at infinitely many further explicit points that increase to √3, and cΦ − 𝔹 has the exact order (√3−x)⁵ at √3. Open: 𝔹 between these points'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: complete description of 𝔹 on (1,√3) by its extremal splittings, with a recursion of the type of the dyadic suspension bridge; computer-assisted; no closed formula; all checks by automated readers. Let M(a,b) = (a+b)/√(4+(b−a)²). The Bellman inequality says 2𝔹(M(a,b)) ≥ 𝔹(a) + 𝔹(b); a pair a < b with M(a,b) = x is an extremal splitting of x if there is equality. There are disjoint compact intervals (arcs) I_s ⊂ (1,√3), one for every dyadic rational s > 0, in the order of s and with dense union; I_0 = {1}. Every point of an arc I_s has exactly one extremal splitting (a,b): if s is not an integer, a and b lie in the arcs of the two dyadic neighbours of s; if s is an integer, a lies in I_{s−1} and b > √3, where 𝔹 = cΦ. The points outside the arcs have none; they form a set of positive measure, numerically about 96% of the interval. So on I_s 𝔹(x) is the maximum of ½(𝔹(a) + 𝔹(b)) over these pairs, and it is a finite sum of a dyadic rational and of dyadic multiples of cΦ(b_j(x)) with b_j(x) > √3; at the other points 𝔹 is the limit of the same recursion, with an error of at most C·16^(−n) after n dyadic levels (C absolute, not computed). 𝔹 is C¹ on (1,∞) and has a corner at 1. The theorem also gives the constant c of N033 again. The source calls 𝔹 known exactly on [0,1], where it is given by a recursion of the same kind and by continuity; a status panel voted 3 of 3 for “solved” (29 December 2026). Credit: the constant c, a majorant of 𝔹 on [1,√3] that is attained at infinitely many explicit points a_i ∈ I_i which increase to √3, and the exact order (√3−x)⁵ of cΦ − 𝔹 at √3 were found first by L. Eriksson (working paper, 26 December 2026, unrefereed, proof checked twice by this project); he leaves 𝔹 between these points open, and no later answer was found (29 December 2026). Earlier results of this project (6 December 2026, target cww-constant, verified): 𝔹 is not of the form αΦ+β on any subinterval of (0,√3) (so √3 is the least threshold for 𝔹 = cΦ), and 𝔹/Φ is strictly increasing there; an explicit W with W ≤ 𝔹 ≤ W((1−2⁻²¹)·), i.e. 𝔹 known within 3.7·10⁻⁷ on ℝ (upper half conditional on the computer-assisted identity of the source on [0,1], which the new theorem does not use). Not known: a closed formula for 𝔹 or for the end points of the arcs, a proof without computer, explicit constants in the error bounds. Paper on the complete description (cww-structure): in preparation; paper cww-constant: final'
   openness_file: catalog/openness/A2_weights.md
   status_refs:
   - label: L. Eriksson, working paper (26 December 2026; unrefereed; automated assistance disclosed by the author; proof checked independently twice by this project) — the constant c (N033), a majorant of 𝔹 on [1, √3] that is attained at infinitely many explicit points, and the exact order (√3 − x)⁵ of cΦ − 𝔹 at √3
@@ -1183,10 +1183,12 @@ problems:
   - label: V. Bentkus, D. Dzindzalieta, Bernoulli 21 (2015); the best constant for constant weights, which is smaller than c
     url: https://doi.org/10.3150/14-BEJ603
     locator: Thm 1.1
-  target: cww-constant
-  progress: partial
-  result: partial
-  short_title: The Chang–Wilson–Wolff Bellman function on (1, √3)
+  papers:
+  - cww-constant
+  target: cww-structure
+  progress: full
+  result: solved
+  short_title: 'The Chang–Wilson–Wolff Bellman function on (1, √3): complete description by its extremal splittings and a dyadic recursion of the type known on [0, 1] (computer-assisted; no closed formula)'
   keywords:
   - Bellman function
   - Chang–Wilson–Wolff inequality
@@ -1194,8 +1196,11 @@ problems:
   - dyadic martingales
   - explicit sub- and supersolutions
   - threshold
-  recorded: '2026-12-06 04:14 PT'
-  recorded_commit: '731647a8'
+  - extremal splittings
+  - dyadic suspension bridge
+  - computer-assisted proof
+  recorded: '2026-12-29 19:34 PT'
+  recorded_commit: ''
 - id: N035
   slug: principal-values-for-general-czos-on-nonhomogene
   title: Principal values for general CZOs on nonhomogeneous spaces
@@ -2971,7 +2976,7 @@ problems:
   year: 2004
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: part (b) is answered for real-analytic metrics. On a compact real-analytic Riemannian manifold of dimension n ≥ 3, for every eigenfunction with eigenvalue λ and every geodesic ball D whose concentric half meets {f > 0}, the set {f > 0} fills at least the fraction a(log λ)^(1−n) of D; the order is sharp on the round sphere. This theorem is new as far as we can tell (searches up to 22 December 2026). For all other smooth metrics part (b) stays open. There the fraction is at least a(log λ)^(−n) λ^(−(n−2)/4) (29 December 2026; new as far as we can tell); the best earlier bound was λ^(−(n−1)/2) (Mangoubi 2008). Part (a), on harmonic functions, is solved in the literature: Z. Wang, preprint of 22 September 2026 (unrefereed; automated assistance disclosed by the author), Theorem 1.6 and Proposition 6.6; proof checked independently twice by this project. If u is harmonic in a ball of ℝⁿ, n ≥ 3, with u(0) = 0 and doubling exponent β, the positivity set has relative volume at least c_n (log(3 + β))^(1−n), and the order is sharp. The priority for part (a) is Wang''s; our proofs of it are later (21 December 2026) and use no statement of the preprint. Open: the optimal order for smooth metrics that are not real-analytic'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: part (b), on eigenfunctions in dimension n ≥ 3. (1) Real-analytic metrics: on a compact real-analytic Riemannian manifold, for every eigenfunction with eigenvalue λ and every geodesic ball D whose concentric half meets {f > 0}, the set {f > 0} fills at least the fraction a(log λ)^(1−n) of D; the order is sharp on the round sphere (new as far as we can tell, searches up to 22 December 2026). (2) Smooth metrics (29 December 2026): the logarithmic bound is false in every dimension n ≥ 3. Every neighbourhood of the round metric on S^n in the C^∞ topology contains a smooth metric with eigenfunctions f_j, eigenvalues λ_j → ∞, and metric balls D_j of radius comparable to λ_j^(−1/2), centred at zeros of f_j, in which {f_j > 0} fills at most the fraction λ_j^(−c), with c = c(n) > 0. New as far as we can tell (searches up to 29 December 2026); the method comes from two unrefereed manuscripts of September 2026 on Yau''s conjecture (see N086). (3) For every smooth metric the fraction is at least a(log λ)^(−n) λ^(−(n−2)/4); the best earlier bound was λ^(−(n−1)/2) (Mangoubi 2008). So the optimal bound for the class of all smooth metrics lies between two negative powers of λ, in contrast to dimension two. Part (a), on harmonic functions, is solved in the literature: Z. Wang, preprint of 22 September 2026 (unrefereed; automated assistance disclosed by the author), Theorem 1.6 and Proposition 6.6; proof checked independently twice by this project. If u is harmonic in a ball of ℝⁿ, n ≥ 3, with u(0) = 0 and doubling exponent β, the positivity set has relative volume at least c_n (log(3 + β))^(1−n), and the order is sharp. The priority for part (a) is Wang''s; our proofs of it are later (21 December 2026) and use no statement of the preprint. Open: the optimal exponent for smooth metrics; given or generic smooth metrics and classes between real-analytic and smooth; balls that are large compared with the wavelength. Papers: positivity-volume-analytic (real-analytic metrics): final; positivity-volume-smooth (smooth metrics): draft, paper audit pending; the proof of (3) is in targets/centres-revolution-positivity and not yet in a paper'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: 'Z. Wang, Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions (22 September 2026; preprint, version 2, unrefereed; automated assistance disclosed by the author; proof checked independently twice by this project); solves part (a), harmonic functions: Φ_n(β) ≍ (log β)^{1−n}'
@@ -2983,12 +2988,19 @@ problems:
   - label: C. D. Sogge, S. Zelditch, Math. Res. Lett. 18 (2011) — lower bound for the L¹ norm of eigenfunctions from L^p bounds and Hölder's inequality; the method behind our bound for smooth metrics
     url: https://doi.org/10.4310/MRL.2011.v18.n1.a3
     locator: Prop. 2
+  - label: B. Georgiev, M. Mukherjee, Calc. Var. Partial Differential Equations 58 (2019) — report the belief that the volumes of the positivity and the negativity set in a ball are comparable up to λ^(−ε); false for smooth metrics in dimension n ≥ 3 by our result
+    url: https://doi.org/10.1007/s00526-019-1541-0
+    locator: §4.3.3
+  - label: Smooth counterexamples to Yau's nodal upper bound in dimensions three and four; Power-law violations of Yau's nodal upper bound (two manuscripts without named human authors, 6 October 2026; preprints; automated assistance disclosed by the authors) — the method behind our examples for smooth metrics
+    url: https://doi.org/10.83295/duty-da3s
+    locator: §§2–6; second manuscript DOI 10.83295/pfjx-26d3, §§3–5
   papers:
   - positivity-volume-analytic
-  target: positivity-volume-analytic
+  - positivity-volume-smooth
+  target: positivity-volume-smooth
   progress: partial
   result: partial
-  short_title: The positivity set of a Laplace eigenfunction on a real-analytic manifold of dimension n ≥ 3 fills at least a(log λ)^(1−n) of every ball that it meets near the centre; the order is sharp
+  short_title: 'How small a part of a ball can the positivity set of a Laplace eigenfunction fill, dimension n ≥ 3: at least a(log λ)^(1−n) for real-analytic metrics (sharp); for smooth metrics a negative power of λ can occur'
   keywords:
   - harmonic functions
   - doubling exponent
@@ -2997,6 +3009,10 @@ problems:
   - local asymmetry
   - real-analytic metrics
   - frequency function
+  - smooth metrics
+  - counterexamples
+  - complex waves
+  - small-ball estimates
   recorded: '2026-12-22 02:47 PT'
   recorded_commit: '50e8f15d'
 - id: N085
@@ -6385,11 +6401,12 @@ problems:
   year: 2021
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: on a convex arc Γ ⊂ ℂ (up to a rigid motion the graph of a convex function on a compact interval) whose chord directions lie in an angle of size at most π/4, with any number of corners, the Key Lemma of Andrievskii and Nazarov holds with other constants: I_τ(x_0,…,x_q) ≤ 4τ^(−2)(D/Δ)^(8+15 log(1/τ)) for all points of Γ with 0 < |x_j−x_0| ≤ D for 1 ≤ j ≤ q and |x_j−x_0| ≥ Δ for 1 ≤ j < q, where 0 < Δ ≤ D; hence for every uniformly perfect compact K ⊂ Γ, every τ ∈ (0,1] and every starting point the Lebesgue constants of every τ-Leja sequence of K satisfy Λ_n ≤ C n^C with C = C(K,τ), for example for K = [e^(iβ),0] ∪ [0,1] with 3π/4 ≤ β ≤ π (two independent proofs for angles at most arctan(1/6), one proof for angles up to π/4). If the outer boundary of a compact set K ⊂ ℂ (the boundary of the unbounded component of ℂ∖K) is a finite union of disjoint smooth (C^∞) Jordan curves and arcs, then the Lebesgue constants of every Leja sequence of K, with any starting point in K, satisfy Λ_n ≤ C n^C with C = C(K), and the same holds for τ-Leja sequences whose points after the first lie on this boundary. Let K be a compact set that contains a circle and lies in the closed disc bounded by it (closed disc, circle, annulus); for every τ ∈ (0,1] and every starting point the Lebesgue constants of every τ-Leja sequence of K satisfy Λ_n ≤ n^(C_τ) for n ≥ 2, where C_τ depends only on τ; the points may lie inside the disc. If the outer boundary Γ of K is uniformly perfect and the equilibrium measure μ of K is doubling on Γ, in particular if Γ is a Jordan polygon such as the boundary of a square, then every τ-Leja sequence of K with all points on Γ (for τ = 1 only the starting point has to be chosen there) satisfies Λ_n ≤ exp(C log^C n) and |w_n''(x_k)| ≥ ‖w_n‖_K exp(−C log^C n) for n ≥ 3 and k < n, where w_n is the nodal polynomial of x_0,…,x_(n−1) and C = C(K,τ); in all windows of indices and at all scales ≥ n^(−κ) its points are distributed like μ, up to C log^C n points. For every compact K ⊂ ℂ with a Hölder continuous Green function, in particular every uniformly perfect K, and every τ: Λ_n ≤ exp(C√n log n), and the nodal polynomials satisfy (cap K)^m ≤ ‖w_m‖_K ≤ (cap K)^m exp(C log² m). Moreover most fundamental Lagrange polynomials L_(k,n) are polynomially bounded on these K: for every ε ∈ (0,1) and N ≥ 2 all but εN² of the pairs k < n ≤ N satisfy ‖L_(k,n)‖_K ≤ N^(C/ε); this gives no new bound for Λ_n. Before, only Λ_n^(1/n) → 1 was known for such K (Totik 2023), and exp(C√m log m) for the nodal polynomials of Leja sequences (Pritsker 2011). Earlier results of this project: on every regular compact subset of a circle the bound of Andrievskii and Nazarov holds with twice the exponent, by a Möbius map that sends the circle to a line; so the growth is polynomial on arcs, finite unions of arcs and all uniformly perfect subsets of circles (Λ_n = O(n^(13/4)) for Leja sequences on arcs shorter than a semicircle); their Key Lemma fails in the plane, and so does its version for mutually separated points: on the closed disc, for every τ, no bound that is polynomial in the ratio of diameter and separation holds. All new as far as we can tell. Open: polynomial growth of Λ_n for general uniformly perfect K ⊂ ℂ, already for the boundary of a square, for bent segments with a larger angle and for outer boundaries with cusps, and a bound exp(C log^C n) when the equilibrium measure is not doubling; polynomial growth is equivalent to |w_n''(x_k)| ≥ n^(−C)‖w_n‖_K for all k < n'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: (1) let Γ ⊂ ℂ be a finite union of disjoint Jordan curves and arcs, each composed of finitely many C^(1,1) arcs without cusps, and let the outer boundary F of K (the boundary of the unbounded component of ℂ∖K) be Γ or a uniformly perfect subset of Γ, where the Jordan curves contained in F have only convex corners; then the Lebesgue constants of every Leja sequence of K, with any starting point in K, satisfy Λ_n ≤ C n^C, and |w_n''(x_k)| ≥ ‖w_n‖_K/(C n^C) for n ≥ 2 and k < n, where w_n is the nodal polynomial of x_0,…,x_(n−1) and C depends only on K and Γ; the same holds for τ-Leja sequences whose points after the first lie on F, and, if F consists of boundaries of convex polygons and of polygonal arcs, for all τ-Leja sequences of K, with points inside the polygons allowed. This includes the boundary of a square and the closed square, every convex polygon, every polygonal arc (all bent segments), all smooth curves and arcs and their finite disjoint unions, and Cantor sets on the sides of a square. The Key Lemma of Andrievskii and Nazarov is replaced by a comparison of the nodal polynomial at a point with its geometric mean over a measure on Γ. (2) For every uniformly perfect K ⊂ ℂ, every τ ∈ (0,1] and every τ-Leja sequence of K: Λ_n ≤ exp(C log⁴ n); for every regular compact K with diam K = 1: log Λ_n ≤ C log⁴(en/δ) whenever nG(δ) ≤ 1, with C depending only on τ, and in all windows of indices and at all scales ≥ δ the points are distributed like the equilibrium measure up to the same error. Before, exp(C√n log n) was the best bound for general uniformly perfect K. Earlier results of this project: Λ_n ≤ n^(C_τ) for all τ-Leja sequences of every compact set between a circle and its closed disc; a Key Lemma, with explicit exponents, for points on convex arcs of turning at most π/4 with any number of corners; (cap K)^m ≤ ‖w_m‖_K ≤ (cap K)^m exp(C log² m) (for Leja sequences exp(C√m log m) was known before: Pritsker 2011) and polynomial bounds for most fundamental Lagrange polynomials if the Green function is Hölder continuous; the bound of the source with twice the exponent on regular subsets of circles; a Key Lemma for mutually separated points fails on the closed disc for every τ. All new as far as we can tell. Known: Λ_n^(1/n) → 1 for every compact set of positive capacity (Totik 2023). Open: polynomial growth of Λ_n for general uniformly perfect K ⊂ ℂ, already for polygons with a re-entrant corner (L-shape), for outer boundaries with cusps and for the letter T; explicit exponents; polynomial growth is equivalent to |w_n''(x_k)| ≥ n^(−C)‖w_n‖_K for all k < n. Papers: leja-planar-sets for (1) and (2): draft, paper audit pending; leja-plane, leja-complex and leja-doubling for the earlier results: final'
   openness_file: catalog/openness/E2_approx_fourier.md
   status_refs:
-  - label: V. Totik, J. Approx. Theory 287 (2023) — subexponential growth on every nonpolar compact set, all τ, no rate
+  - label: V. Totik, J. Approx. Theory 287 (2023) — subexponential growth on every compact set of positive capacity, all τ, no rate (answers the first part of the question)
     url: https://doi.org/10.1016/j.jat.2023.105863
+    locator: Theorem 1
   - label: I. E. Pritsker, Ark. Mat. 49 (2011) — norms of Leja polynomials up to exp(C√n log n) for Hölder continuous Green functions
     url: https://doi.org/10.1007/s11512-010-0124-2
     locator: Thm 2.1, Cor. 2.3
@@ -6403,13 +6420,14 @@ problems:
     url: https://arxiv.org/abs/2607.01836
     locator: Thms 1.1–1.2
   papers:
+  - leja-planar-sets
   - leja-plane
   - leja-complex
   - leja-doubling
-  target: leja-complex-5
+  target: leja-general-2
   progress: partial
   result: partial
-  short_title: 'Leja points in the plane: polynomial Lebesgue constants on flat convex arcs, smooth curves and the disc; ≤ exp(C log^C n) on polygons, e.g. a square; ≤ exp(C√n log n) on uniformly perfect sets'
+  short_title: 'Leja points in the plane: polynomial Lebesgue constants on squares, convex polygons, polygonal arcs, smooth curves and their uniformly perfect subsets; ≤ exp(C log⁴ n) on every uniformly perfect set'
   keywords:
   - Leja points
   - pseudo Leja sequences
@@ -6423,6 +6441,9 @@ problems:
   - smooth Jordan curves
   - harmonic measure
   - doubling measures
+  - piecewise smooth curves
+  - sets with corners
+  - Brownian motion
   recorded: '2026-12-22 01:42 PT'
   recorded_commit: '43ca016c'
 - id: N163
@@ -8905,7 +8926,7 @@ problems:
   year: 2008
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes, for all real frequencies and all measurable E at the same time, and the term o(n) of the question is not needed. There is an absolute function B with B(x) → 0 as x → 0 such that sup_I|P| ≤ e^{B(|E|)n}·sup_{I∖E}|P| for all n ≥ 1, all sums P of n exponentials with real frequencies and complex coefficients, and all measurable E ⊂ I = [0, 1]. One can take B(x) = C·(log log(1/x))²/log(1/x) for x ≤ 1/10, with an absolute constant C. The same holds for the L^q norms, 0 < q < ∞, with a constant that depends on q; this is an estimate of the kind that Nazarov asks for in the closing remark (i) of his preprint of 1995, with a weaker rate than on the circle (a rate linear in |E| is not possible on an interval). The only theorem that the proof quotes is Nazarov''s Turán lemma for measurable sets (1993). Method: P is filtered around a point of the frequency axis, scale by scale. The set where the filtered sum exceeds a suitable level keeps its measure at all but C(β) scales, however many scales there are, and at these it keeps a fixed proportion; the decay of every filter is adapted to the jump of the levels. New as far as we can tell. Open: the best order of B, between 2√x (Chebyshev polynomials) and the function above; it is not even known whether B(x) = O(x^c) for some c > 0; a linear rate for the value at the centre of an interval; complex exponents. Earlier results stay on the sheet, because they have better rates in special cases (Λ is the spread of the frequencies): the exponent 7.2·max{|E|^{1/2}, (Λ|E|/(n−1))^{1/3}}·(n−1) if this maximum is at most 1/2, and the sharp rate log((1+√x)/(1−√x)) for Λ = o(n); powers of |E| for a fixed number of polynomial-like clusters of frequencies and for dense progressions of clusters of size o(n); up to a power of n as a factor, C·(m|E|)^{1/3}·n for unions E of m intervals and C·max{|E|^{1/4}, (Λ|E|²/n)^{1/6}}·n for all measurable E; C·(m|E|)^{1/2}·n with the factor (30n²)^m for unions of m intervals; and the linear exponent C·n·|E| for all measurable E ⊂ [2/5, 3/5]. The last one follows from a Turán inequality across a gap in the middle, |f(0)| ≤ C·n·e^{C·n·a}·max_{a≤|x|≤1}|f(x)| for 0 < a ≤ 1/2 and complex exponents, which G. Halász expected in 1983 (known before for real exponents: Borwein and Erdélyi, 2000). The sup form is equivalent to an L² concentration form and to its version at the centre of an interval. Two details that the answer does not need have had one reader so far: that this rate holds for small n without an error term, and the L^q form for small n. Paper small-exceptional-sets on the general theorem: draft, paper audits running; the two papers on the special cases are final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes, for all real frequencies and all measurable E at the same time, and the term o(n) of the question is not needed. There is an absolute function B with B(x) → 0 as x → 0 such that sup_I|P| ≤ e^{B(|E|)n}·sup_{I∖E}|P| for all n ≥ 1, all sums P of n exponentials with real frequencies and complex coefficients, and all measurable E ⊂ I = [0, 1]. One can take B(x) = C·(log log(1/x))²/log(1/x) for x ≤ 1/10, with an absolute constant C. The same holds for the L^q norms, 0 < q < ∞, with a constant that depends on q (with an absolute constant, if the norm over I∖E is normalized); this is an estimate of the kind that Nazarov asks for in the first concluding remark of his preprint of 1995, with a weaker rate than on the circle (a rate linear in |E| is not possible on an interval). The only theorem that the proof quotes is Nazarov''s Turán lemma for measurable sets (1993). Method: P is filtered around a point of the frequency axis, scale by scale. The set where the filtered sum exceeds a suitable level keeps its measure at all but C(β) scales, however many scales there are, and at these it keeps a fixed proportion; the decay of every filter is adapted to the jump of the levels. New as far as we can tell. As a bound for all n at once, without an error term, this rate is optimal up to the factor (log log(1/x))²: B(x) ≥ c/log(1/x) is necessary, because of sums of about log(1/x) almost independent exponentials (in essence the second concluding remark of Nazarov''s preprint of 1995). For n ≤ c·|E|^{−1/3} the exponent C·n/log(1/|E|) is enough. Open: whether the factor (log log(1/x))² is necessary; for fixed x and n → ∞, or if a term o(n) is admitted as in the question, the best order, which lies between 2√x (Chebyshev polynomials) and the function above, and for which not even O(x^c) with some c > 0 is known; a linear rate for the value at the centre of an interval; complex exponents. Earlier results stay on the sheet, because they have better rates in special cases (Λ is the spread of the frequencies): the exponent 7.2·max{|E|^{1/2}, (Λ|E|/(n−1))^{1/3}}·(n−1) if this maximum is at most 1/2, and the sharp rate log((1+√x)/(1−√x)) for Λ = o(n); powers of |E| for a fixed number of polynomial-like clusters of frequencies and for dense progressions of clusters of size o(n); up to a power of n as a factor, C·(m|E|)^{1/3}·n for unions E of m intervals and C·max{|E|^{1/4}, (Λ|E|²/n)^{1/6}}·n for all measurable E; C·(m|E|)^{1/2}·n with the factor (30n²)^m for unions of m intervals; and the linear exponent C·n·|E| for all measurable E ⊂ [2/5, 3/5]. The last one follows from a Turán inequality across a gap in the middle, |f(0)| ≤ C·n·e^{C·n·a}·max_{a≤|x|≤1}|f(x)| for 0 < a ≤ 1/2 and complex exponents, which G. Halász expected in 1983 (known before for real exponents: Borwein and Erdélyi, 2000). The sup form is equivalent to an L² concentration form and to its version at the centre of an interval. The paper small-exceptional-sets on the general theorem is final (18 pages, two independent paper audits, which also read again the rate for small n without an error term and the L^q form for small n); the two papers on the special cases are final'
   openness_file: catalog/openness/W001_unsolved_page.md
   status_refs:
   - label: 'G. Halász, in: Studies in Pure Mathematics (1983) — settles the case of an interval E, with B(x) = O(√x); expects a linear rate for a gap in the middle (p. 260)'
@@ -8930,7 +8951,7 @@ problems:
   target: small-exceptional-sets
   progress: full
   result: solved
-  short_title: 'Turán''s lemma with a small exceptional set: sup_I|P| ≤ e^{B(|E|)n}·sup_{I∖E}|P| with B(0+) = 0, for all real frequencies, all measurable E and all n, also in L^q; the best order of B is open'
+  short_title: 'Turán''s lemma with a small exceptional set: sup_I|P| ≤ e^{B(|E|)n}·sup_{I∖E}|P| with B(0+) = 0, for all real frequencies, all measurable E and all n, also in L^q; the rate C(log log(1/x))²/log(1/x) is optimal up to (log log(1/x))² for all n at once, the best order for n → ∞ is open'
   keywords:
   - Turán lemma
   - exponential sums

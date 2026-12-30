@@ -13,7 +13,7 @@ All searches and checks were run on 2026-12-06. Twins are grouped in one block, 
 | STILL OPEN | 8 | P089-Q2 and P107-Q2 (twins; the \(n=1\) argument found in this check is not in the literature), P107-Q1, P099-Q3 and P109-Q2 (twins), P114-Q2, P135-Q1, P135-Q2 |
 | UNCLEAR | 2 | P103-Q1 (methodological question), P114-Q3 (form and pointwise versions claimed in an AI-assisted unrefereed preprint, v2 of Dec 2026; moved from PARTIALLY SOLVED in the re-check of 2026-12-20) |
 
-- 2026-12-29: P135-Q1 is now SOLVED (working paper) and P135-Q2 PARTIALLY SOLVED (same text), after two complete independent readings of the proof; see the last lines of their blocks.
+- 2026-12-29: P135-Q1 is now SOLVED (working paper) and P135-Q2 PARTIALLY SOLVED (same text), after two complete independent readings of the proof; see the last lines of their blocks. P135-Q2 is also solved by this project (N034); this does not change the status in the literature.
 - 2026-12-21: P114-Q3 is now SOLVED (preprint); see the last line of its block. The table gives the counts before this change.
 
 Labelling note.
@@ -404,7 +404,7 @@ Search results:
 
 ### P135-Q2: what is \(\mathbb B\) on \((1,\sqrt3)\)?
 - Statement: with \(\mathbb B\) as in P135-Q1, describe \(\mathbb B\) on \((1,\sqrt3)\): give a formula, or say which splittings \(\tau\) are extremal. It is known exactly on \((-\infty,1]\) (\(\mathbb B=1-\mathfrak A^{-1}\) on \([0,1]\)) and up to the factor \(c\) on \([\sqrt3,\infty)\).
-- Status: PARTIALLY SOLVED (working paper), since 2026-12-29; see the last line of this block. Earlier: STILL OPEN (2026-12-06).
+- Status: PARTIALLY SOLVED (working paper), since 2026-12-29. Earlier: STILL OPEN (2026-12-06). Solved by this project on 2026-12-29; see the last two lines of this block.
 - Evidence:
   - No work cites P135.
   - Coarse numerics in this check (grid step \(\sqrt3/1200\), tentative):
@@ -418,3 +418,4 @@ Search results:
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium for a numerical or conjectural description, low for a proof; key difficulty=the fractal regime on \([0,1]\) (derivative jumps on a dense set) meets the smooth Gaussian regime beyond \(\sqrt3\);
   suggested angle=solve the fixed-point problem on a fine non-uniform grid. Record the active set of \(\tau\) at each \(x\), then fit piecewise \(\alpha_i\Phi+\beta_i\) on the local-regime intervals, with matching conditions at the long-jump points.
 - 2026-12-29 (09:20 PT): **PARTIALLY SOLVED (working paper, not refereed).** The text of L. Eriksson quoted in the last line of P135-Q1, Theorems 1 and 6: \(\mathbb B\le\sqrt{2\pi}\,c\,F\) on \([1,\sqrt3]\), with equality at \(a_0=1\) and at the points \(a_{i+1}=(a_i+b_i)/\sqrt{4+(b_i-a_i)^2}\) (\(b_i\) a minimizer for \(a_i\)), which increase to \(\sqrt3\) (\(a_1\approx1.4075\), \(a_2\approx1.6334\)); \(c\Phi-\mathbb B\) has the exact order \((\sqrt3-x)^5\) at \(\sqrt3\). The author leaves \(\mathbb B\) between these points open.
+- 2026-12-29 (19:34 PT): status in the literature unchanged (PARTIALLY SOLVED, see the line above). **Solved by this project: complete description, computer-assisted, no closed formula** (partial → solved; sheet N034, `targets/cww-structure`; hostile audit VALID WITH FIXES, none of which changes a statement; blind reconstruction of level 1; status panel 3 of 3, `catalog/recheck/panel_N034_A.md` to `panel_N034_C.md`; all by automated readers). Let \(M(a,b)=(a+b)/\sqrt{4+(b-a)^2}\). There are disjoint compact intervals \(I_s\subset(1,\sqrt3)\), one for every dyadic rational \(s>0\), in the order of \(s\) and with dense union; \(I_0=\{1\}\). A point \(x\in I_s\) has exactly one pair \(a<b\) with \(M(a,b)=x\) and \(2\mathbb B(x)=\mathbb B(a)+\mathbb B(b)\): \(a\) and \(b\) lie in the intervals of the two dyadic neighbours of \(s\), or, for an integer \(s\), \(a\in I_{s-1}\) and \(b>\sqrt3\). The other points, a set of positive measure, have no such pair. This gives a recursion for \(\mathbb B\) of the type of the function \(\mathfrak A\) on \([0,1]\), with the error \(O(16^{-n})\) after \(n\) dyadic levels, and the constant \(c\) of P135-Q1 again. The constant \(c\), the points \(a_i\in I_i\) and the values of \(\mathbb B\) there were found first by L. Eriksson (the working paper named above). Not known: a closed formula for the end points of the \(I_s\), a proof without computer, explicit constants in the error bounds. Paper in preparation.
