@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Output of check_bang.py
+runs 1728, all final checks true: True
+runs with a complete phase: 319, most phases 2, most steps 10
+smallest gain of P in a complete phase: 68.7 eps (the proof gives 16 eps)

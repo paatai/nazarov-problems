@@ -1,50 +1,69 @@
 Curated by Paata Ivanisvili
 
-# STATUS: "Finite subsystems and large Banach spaces in the coefficient problem", draft 1
+# STATUS: "Finite subsystems and large Banach spaces in the coefficient problem", version 1.1
 
-**Status: DRAFT, paper audit pending**
+**Status: FINAL (version 1.1; two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-Draft 1, 30 December 2026, 05:31 PT. Problem N142 (and N141 where it is touched); both stay open, and the paper says so.
+Version 1.1, 30 December 2026, 06:26 PT. Problem N142 (and N141 where it is touched); both stay open, and the paper says so.
 
 | | |
 |---|---|
-| Pages | 14, `amsart`, 11 references |
-| `main.tex` | md5 `6cb9cadeb665feb75040de9daa7dd47f` |
-| Build | `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, no overfull boxes |
+| Pages | 15, `amsart`, 12 references |
+| md5 | `main.tex` 3da1da6e1c1c61ce3abac789d0d8458f (the md5 of the PDF changes with every build) |
+| Build | `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references; one page is 4.0 pt too high, no other overfull box |
+| Audits | `AUDIT_paper_1.md` (md5 0e567582ce679b047c383622343ad8ec, programs in `code_audit1/`), `AUDIT_paper_2.md` (md5 56368f235853c60e06764d5ae70380a9, programs in `code_audit2/`); both read draft 1, md5 6cb9cadeb665feb75040de9daa7dd47f |
 | Target | `targets/finite-subsystems-3/` |
 | Sources | `constructor_A.md` (audited md5 600cd032aa337d3568764558fb3b3848), `audit_hostile.md` (fb44dd05f22c44384dd8a7d2e5ffa36f), `blind_reconstruction.md` (d365777c682830b2ec7212989a7f456b) |
 
-**Why a new paper.** The four earlier papers on the coefficient problem are final, and their subject is mainly N141. The results here are about N142 only, use a common method (gluing of finite sets of solutions, averages with slowly decreasing weights), and need from the earlier papers only definitions.
+## Who read what
 
-## Statements, sources of the proofs, checks before the paper audits
+Both paper auditors derived every proof again, with all constants, and found no gap. This also holds for the proofs of the blind reader, which the hostile audit of the target had not seen, and for the additions of the integrator (Theorem 7 for all non-summable a, Remarks 8.1 and 8.2, Section 10 (1)).
 
-| Paper | Text F3 | Proof printed in the paper | Read line by line by |
-|---|---|---|---|
-| Theorem 1 | A, A′ | blind reconstruction, Sections 1, 2, 8 | integrator |
-| Theorem 2 | B | blind reconstruction, Section 5; constant 12C² in place of 128C² | integrator |
-| Theorem 3, Lemma 6.1, Remark 6.2 | F, Corollary 4 | blind reconstruction, Section 6 | integrator |
-| Theorem 4, Corollary 5 | C, Corollaries 1, 2 | blind reconstruction, Section 3 | integrator |
-| Theorem 6 | G, Corollary 5 (without the hypothesis d^i_j = 0 for large j) | blind reconstruction, Section 7 | integrator |
-| Theorem 7 | D, sharper: every non-summable a, norms 1 | blind reconstruction, Section 4 (there a_j = 1/(2j)); the general case by the integrator | integrator |
-| Theorem 8, Corollary 9 | E, Corollary 3 | text F3, Section 7 | hostile auditor, integrator |
+| Paper | Text F3 of the target | Proof taken from |
+|---|---|---|
+| Theorem 1 | A, A′ | blind reconstruction, Sections 1, 2, 8 |
+| Theorem 2 | B | blind reconstruction, Section 5; constant 12C² in place of 128C² |
+| Theorem 3, Lemma 6.1, Remark 6.2 | F, Corollary 4 | blind reconstruction, Section 6 |
+| Theorem 4, Corollary 5 | C, Corollaries 1, 2 | blind reconstruction, Section 3 |
+| Theorem 6 | G, Corollary 5 (without the hypothesis d^i_j = 0 for large j) | blind reconstruction, Section 7 |
+| Theorem 7 | D, sharper: every non-summable a, norms 1 | blind reconstruction, Section 4; general case by the integrator |
+| Theorem 8, Corollary 9 | E, Corollary 3 | text F3, Section 7 |
 
-The statements have two independent proofs each (text F3, hostile audit VALID; blind reconstruction, level 1). The proofs of the blind reader are shorter, but they were not the object of the hostile audit.
+Read by the merger only: the exact wording of F1, F3, F5, F6 (joined from both reports), and the last sentence of F2b (from audit 1). The rest of F2b is the proof of (UP) ⇒ (FD-U) in the target, Theorem B, which passed the hostile audit.
 
-New by the integrator, seen by nobody else: Theorem 7 for all non-summable a (the proof is the same); Remark 8.1 (the space is not finitely large); Remark 8.2 (Ball's theorem for summable a); in Section 10 (1) the triviality of (U) for C = 1; the wording of Sections 1 and 10.
+## Changes from draft 1 to version 1.1 (old and new texts: `REVISIONS.md`)
 
-## Points that a paper auditor should attack
+A1 = audit 1, A2 = audit 2. No theorem has changed. The merger was auditor 1.
 
-1. Lemma 2.2: the order of the choice (from the last block to the first one), the passage n → ∞.
-2. Section 3.2: that q_k can satisfy all conditions at once (liminf, "large enough" for given earlier q's); the probability bound.
-3. Section 4.1: |z(u)| ≤ (κ+2)|u|; the operator L; why only every second block is used; compactness of T on the ball of Z.
-4. Section 6.1: the space Z depends on n, the set that contains all g_n does not; y′ − y; the largeness of Z.
-5. Section 7: the three terms of θ_j/D_j; in (b) that d^i_j → 1 is used only for finitely many j at a time.
-6. Section 9.1: the estimate of r′, and that no positivity of V between A and B is used.
-7. Section 9.2: (9.2), (9.3), and the constants for ε ≤ 1/(48C⁶).
-8. Section 1: what is claimed to be new; the statements on Ball's theorem and on twisted sums.
+| No. | Source | Place |
+|---|---|---|
+| F0 | merger | date line |
+| F1 | A2 issue 1, A1 issue 3 | Section 1.1: words of the source, relation of the two settings, completeness, what is answered |
+| F2 | A1 issue 2 | Section 1.2, last sentence |
+| F2b | A1 issue 2 | Section 1.3, after Theorem 2: the bound in (b) is automatic |
+| F3 | A1 issue 1, A2 issue 2 | Section 1.4, after Corollary 5: credits |
+| F3b | A1 issue 1 | Section 1.7: claim of novelty |
+| F4 | A2 issue 3, A1 issue 4 | Section 1.6: Bang's method needs a lower bound for the norms |
+| F4b | A2 issue 3 | Section 1.6: the constant |
+| F5 | A1 issue 4, A2 optional O3 | Section 1.6, after Theorem 8: relation to Bang's argument |
+| F6 | A1 issue 5, A2 issue 4 | Section 1.7: UMD spaces |
+| F7 | A1 issue 6, A2 issue 5 | abstract: complex scalars |
+| F7b | A2 issue 5 | abstract: two theorems, not one hypothesis |
+| F8 | A1 issue 7 | Section 3.2: sum of the terms |
+| O1 | optional: A2 O1 | Section 1.5: reflexive spans; Theorem 7 in the setting of the source |
+| O2 | optional: A1 O2, A2 O2 | Section 1.7: exponent for C close to 1 |
+| O2b | optional: A1 O2, A2 O2 | references |
+
+**Not applied.** A1 optional O1: a proof that the finite-dimensional parts of the space of Kalton and Peck satisfy (T1)–(T3) in suitable coordinates (a new Remark 9.2). The text is in `AUDIT_paper_1.md`; it was left out because only one auditor has read it. A1 optional O3 (a comment without a text) and A2 optional O4 (a better numerical factor in Theorem 2(a), no text). Where both reports had a text for the same place, one text was made or the clearer one was taken: F1, F3, F4, F5, F6, F7.
 
 ## Programs
 
-`code/check_constants.py` with output: explicit constants of Sections 2, 3, 4, 6, 8 and 9 (not used in the proofs). Programs of the hostile audit: `targets/finite-subsystems-3/code_audit/`.
+`code/check_constants.py` with output: explicit constants of Sections 2, 3, 4, 6, 8 and 9 (not used in the proofs; both auditors ran it again). `code_audit1/twisted.py` and `code_audit2/check_bang.py`: the process of Section 9.1 with maps V that are not linear; no violation. Programs of the hostile audit: `targets/finite-subsystems-3/code_audit/`.
 
-**References.** Compared with Crossref by the integrator: [Bang], [Ball], [KP] (all data), [ELP] (volume, year and first page; the last page is not given there). For [Ball] Crossref gives issue 1, two earlier papers of the repository give no. 3; the paper prints no issue number. Not opened by the integrator: [dLKK] and [Na]; their data, the page numbers of [Na] and the quotation from it are those of the earlier papers and of the sheet N142. An auditor with access should check them.
+## References
+
+[Na]: both auditors compared the quotation with the author's text (on two different servers); it is exact. The page numbers of the Russian original could not be compared with a scan. [Ball], [Bang], [ELP], [KP]: Crossref. [dLKK]: data of the earlier papers.
+
+## Older record
+
+Draft 1, 30 December 2026, 05:31 PT, `main.tex` md5 6cb9cadeb665feb75040de9daa7dd47f, 14 pages, commit 8836104f8; written by the integrator of the target.
