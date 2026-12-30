@@ -46,10 +46,10 @@ Correction in the hostile report itself (made by the same auditor in `../turan-c
 ## What the paper adds
 
 1. C_0 is not necessary (hostile report, Section 8; read and written again by the integrator; the constructor has the same statement in a later text).
-2. **Lemma 2.3(b) of the paper, found by the integrator:** for a large spread the mean cost of one step is at most β(δ) + η with β(δ) = (1/δ)∫_0^δ log(1/sin(πv/2)) dv ≤ log(2/δ), in place of (log 2)/δ. This is exact for one step. So Theorem H holds for all b > β(δ), and (T4) holds without a factor if the relative density of E on all long intervals is at least θ|E|/|I|, θ > ½ fixed.
+2. **Lemma 2.3(b) of the paper, found by the integrator:** for a large spread the mean cost of one step is at most β(δ) + η with β(δ) = (1/δ)∫_0^δ log(1/sin(πv/2)) dv ≤ log(2/δ), in place of (log 2)/δ. This is exact for one step, and in all steps at the same time for p = (1 − e^(iSt))^(n−1) (both paper audits). So Theorem H holds for all b > β(δ), and (T4) holds without a factor if the relative density of E on all long intervals is at least θ|E|/|I|, θ > ½ fixed.
 3. **Theorem 1.3 of the paper** (idea: `../turan-constant-four-P/audit_hostile_P.md`, Section 6, item 6): the constant is at most A > 2 for all measurable sets if no interval of length K(A)n/|I| contains more than θ(A)n frequencies.
 
-Points 2 and 3 had one proof and one reader (the integrator) when this part was written. `code_integration/check_step.py` tests point 2; no violation. **Since 06:23 PT two independent paper auditors have derived both again: VALID.** They corrected one remark of the paper (Remark 5.1) and one sentence on the sheet: the number r in the statement on dense sets may depend on the constant A > 2/θ.
+Points 2 and 3 had one proof and one reader (the integrator) when this part was written. `code_integration/check_step.py` tests point 2; no violation. **Since 06:23 PT two independent paper auditors have derived both again: VALID.** They corrected one remark of the paper (Remark 5.1) and one sentence on the sheet: the number r in the statement on dense sets may depend on the constant A > 2/θ. **30 December 2026, 07:37 PT:** both audits are merged, and the paper is final (version 1.1). Theorem 1.3 has now the geometric mean of |p| over E on the right side.
 
 # Second text of the constructor (C2b): record of the checks
 
@@ -104,3 +104,5 @@ The third text of the constructor (`constructor_C3.md`, 04:51 PT and later: ever
 30 December 2026, 06:15 PT. Published in commit 5374beaf8 (05:54 PT). Entered: `problems.yaml` (N129; its target stays `turan-exact-l2`), `catalog/openness/E1_uncertainty.md` (P004-Q5), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N129 stays **partial**, literature status STILL OPEN; no count changed.
 
 30 December 2026, 06:41 PT. The second text was published in commit 45dc4edc0 (06:34 PT). Entered: `problems.yaml` (N129; its target stays `turan-exact-l2`), `catalog/openness/E1_uncertainty.md` (P004-Q5), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and the better rate of Theorem G in item (i) of the sheet N234. N129 stays **partial**, literature status STILL OPEN; no count changed.
+
+30 December 2026, 07:37 PT. The paper `turan-constant-four-sets` is final (version 1.1, commit 706f5837d, 07:36 PT). Entered: `problems.yaml` (N129), `catalog/openness/E1_uncertainty.md` (P004-Q5), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`.

@@ -80,6 +80,7 @@ Smaller constants near N122: the same author, *A volume lower bound for bodies o
 - **N113, N112:** Koide (row above) as a later second proof for n = 4, 5, 6 and as a tool for N112.
 - **N099** (solved here): optional, the text of Yu named in Section 5.
 - The optional items of `sheet_updates.md`, Sections 22 and 25.
+- *30 December 2026:* N100, N123 (sheet and paper), N099 and one line on N190 are done with the package lit3; arXiv:2612.41854 (N112) and Koide (N112, N113) were on the sheets already at commit 307060f30.
 
 ## 3. Near misses (one line each)
 
