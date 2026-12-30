@@ -116,6 +116,6 @@ Programs of the integrator, `code_integration/` (numerical tests, not part of an
 ## 6. What remains
 
 1. (Done) The second blind reader has proved Theorems U and Q at level 1.
-2. (Done: version 1.2 is final, two independent paper audits, 29 December 2026, 23:03 PT. Its Section 10 is new, has one proof and waits for a second reader.) An independent audit of the paper. Points of attack: `STATUS.md` of the paper.
+2. (Done: version 1.2 is final, two independent paper audits, 29 December 2026, 23:03 PT. Version 1.3, 30 December 2026: only the abstract changed. Section 10 is verified: blind reconstruction with a different proof, all four claims PROVED (`blind_reconstruction_O1.md`).) An independent audit of the paper. Points of attack: `STATUS.md` of the paper.
 3. Theorem R: a second reader, if it is used for more than a remark.
 4. Open: whether (∗) holds with A = 4 for all sums with n ≥ 3 terms, all real frequencies and all measurable sets. Known now: yes for products of n − 1 factors with two terms (in particular for progressions with n terms), and 4 + o(1) as \|E\|/\|I\| → 0. Known from the literature for all frequencies: 316.

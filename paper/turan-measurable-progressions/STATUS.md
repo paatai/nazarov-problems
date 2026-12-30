@@ -2,18 +2,22 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/turan-measurable-progressions (problem N129)
 
-Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied). **Section 10 is new and was not part of the audited text: one proof, to be read by a second reader.**
+Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied). Section 10 was added after these audits. It is verified: blind reconstruction with a different proof (all four claims PROVED, level 1), and the printed proof was read line by line by the integrator.
 
-"Turán's lemma for measurable sets: arithmetic progressions and products". **Version 1.2**, 29 December 2026, 23:03 PT, 16 pages, amsart, 16 references. Problem N129. Target: `targets/turan-measurable-sharp`.
+"Turán's lemma for measurable sets: arithmetic progressions and products". **Version 1.3**, 29 December 2026, 23:54 PT, 16 pages, amsart, 16 references. Problem N129. Target: `targets/turan-measurable-sharp`.
 
 | file | md5 |
 |---|---|
-| main.tex | c657d67ca594e38662c32958bc690e24 |
-| main.pdf | 024a8de16803269d5e1b262017f4ec14 (contains a time stamp) |
+| main.tex | 3bc8e24497a008cbaaca8afcf536a025 |
+| main.pdf | 4f0d9bb1461dca43b7c2093c4ff429a1 (contains a time stamp) |
 | AUDIT_paper_1.md | bae18c445b9f64f2591d977a270385a4 |
 | AUDIT_paper_2.md | 58e6df8082f96652f5caffb2a2714a9f |
 
 Both audits read version 1.1 (md5 43e3da86c8f1ebd6ee07ebca3364da80). Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull boxes. All numbers of statements and equations of version 1.1 are unchanged (69 labels compared).
+
+## Change from version 1.2 (md5 of main.tex c657d67ca594e38662c32958bc690e24) to version 1.3
+
+Only the abstract and the keywords: one sentence on the exact constants (Section 10), one sentence on their proof, and the restriction of "short and elementary" to the inequalities with the constant 4. No statement, proof or number is changed.
 
 ## Fixes of the two paper audits (A1, A2) in version 1.2
 
@@ -35,20 +39,18 @@ Both audits read version 1.1 (md5 43e3da86c8f1ebd6ee07ebca3364da80). Build: four
 
 **Not applied.** A1 Issue 4: it said that Ganzburg 2001 could not be consulted. The paper has now been read by A2 and by the merger. It has no explicit constant for general real frequencies, so the sentence on Nazarov's 316 stays. A2 M1, one sentence on h\|I\| → 0, and A2 optional 2: superseded by Section 10. A2 optional 4 (DOIs), A1 O2 and O3 (shorter proofs), A1 O5: not needed.
 
-## Section 10 (new): what is proved, and who has checked it
+## Section 10: what is proved, and who has checked it
 
-| statement | origin | checked by |
+| statement | origin of the printed proof | checked by |
 |---|---|---|
-| Theorem 10.1 (exact constants for all N, h, \|I\|, \|E\|; the inequality of Remez for all progressions) | A1 (O1), 29 December 2026 | A1 only: **one proof, to be read by a second reader** |
-| Lemma 10.2 (Bernstein and Walsh), Lemma 10.3 (one arc) | known facts, proofs by A1 | A1 only |
-| Lemma 10.4 (polarization of Green functions) | known (Brock and Solynin, Corollary 9.1, for bounded domains and poles in the half-space); proof by A1 | A1 only |
-| Lemma 10.5 (moving the arcs) | A1 | A1 only |
+| Theorem 10.1 (exact constants for all N, h, \|I\|, \|E\|; the inequality of Remez for all progressions) | paper auditor 1 (A1, O1) | statement: blind reader B, own complete proof; printed proof: integrator |
+| Lemma 10.2 (Bernstein and Walsh), Lemma 10.3 (one arc) | known facts, proofs by A1 | B (Lemmas 1, 2 of his report), integrator |
+| Lemma 10.4 (polarization of Green functions) | known (Brock and Solynin, Corollary 9.1, for bounded domains and poles in the half-space); proof by A1 | B (Lemma 3, own proof with the case of equality), integrator |
+| Lemma 10.5 (moving the arcs) | A1 | printed proof: integrator; B has another argument (compactness and the case of equality, Lemmas 4, 5) |
 
-Statement for the second reader: `blind_inputs/n129_O1_statement.md`. Numerical tests (`code_audit1/`): `green_polarization.py` (Lemma 10.4: 2,660 configurations; bound for g_E: 5,385 sets), `exact_lp.py` (Theorem 10.1: 4,425 sets, N ≤ 5, quotients at most 1.00005, equality in the predicted cases). Agreement with the literature: L = d (Tikhonov–Yuditskii), L = d/2 at an end point (Ganzburg 2001, Theorem 3.4, compared with the text). Not known to us: what Lukashov and Aktürk prove for L < d (abstracts only); so the paper does not say that Theorem 10.1 is new.
+B = `n129_O1_blind_reconstruction.md`, md5 77c597c551fbab5997b6864b11e73256, 29 December 2026, 23:45 PT; he saw only the statement file `blind_inputs/n129_O1_statement.md` (md5 6148b39e4ec49098a5618763425e6d55). His proof also covers the case L = d (Tikhonov and Yuditskii), so no published theorem on polynomials is needed. His tests (700 random sets for each N ≤ 4, 17,897 polarizations, 161,600 pairs (L, β)) agree with those of A1 (`code_audit1/`).
 
-Points to attack first: Lemma 10.4, the points of the unit circle and of the line ℓ; Lemma 10.5(b), F^σ ⊂ [λ, d]; the step that moves the free arc to 0; the limit M → ∞.
-
-*After a positive second reading:* one sentence can be added to the abstract: "For these sums we also find the best constant for all values of |I| and |E|; it is at most the constant of Remez for algebraic polynomials of degree n−1." On the sheet the words "is still to be read by a second reader" can then be replaced. *If a gap is found:* delete Section 10 and restore the four places of version 1.1 listed in CHANGES.md under "Section 10".
+Not in the paper: B's remark that for L < d, β ≥ 2L − d and |E| < |I| only intervals at one end of I can be extremal, up to null sets (one reader). The paper does not say that Theorem 10.1 is new, because the texts of Lukashov and Aktürk are known to us only from their abstracts.
 
 # Older records (version 1.1, 29 December 2026)
 

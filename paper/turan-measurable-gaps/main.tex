@@ -1,0 +1,464 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Turan's lemma for measurable sets: frequencies without large gaps},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HL}{H_\Lambda}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\ang}{ang}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+
+\begin{document}
+
+\title[Tur\'an's lemma: no large gaps]{Tur\'an's lemma for measurable sets:\\ frequencies without large gaps}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A05; Secondary 26D05, 30C15, 30C55, 41A17}
+\keywords{Tur\'an's lemma, Remez inequality, exponential sums, zeros of exponential sums, univalent functions, Goluzin's inequality, geometric mean}
+
+\begin{abstract}
+Let $p$ be a sum of $n$ exponentials with real frequencies, let $I$ be an interval, and let $E\subset I$ be a measurable set of positive measure. We prove that $\sup_I|p|\le n(4|I|/|E|)^{n-1}\sup_E|p|$ if neighbouring frequencies differ by at most $2.19/|I|$. There is no condition on the spread of the frequencies. The number $4$ is the constant for algebraic polynomials, and it cannot be replaced by a smaller one. We also find the exact rate of growth in $n$ for every fixed ratio $|I|/|E|$. If the set of the frequencies is symmetric about a point, then the factor $n$ can be omitted, and the differences may be as large as $\pi/|I|$. For arbitrary real frequencies we prove $\sup_I|p|\le(21|I|/|E|)^{n-1}\sup_E|p|$, also with the geometric mean of $|p|$ over $E$ in place of the supremum; for the supremum Nazarov had the constant $316$. In the first result $E$ is compared with an interval of the same length. The proof uses that the quotient of two such sums with $n-2$ common zeros is a univalent function in a vertical strip, and an inequality of Goluzin.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+Let $p(t)=\sum_{j=1}^nc_je^{i\lambda_jt}$ be a sum of $n$ exponentials with real frequencies $\lambda_1<\dots<\lambda_n$ and complex coefficients. Tur\'an's lemma \cite{Tu} in the form of Nazarov \cite[Theorem~1.5]{N2} says that
+\begin{equation}\label{eq:nazarov}
+\sup_I|p|\le\Bigl(\frac{A\,|I|}{|E|}\Bigr)^{n-1}\sup_E|p|
+\end{equation}
+for all bounded intervals $I$ and all measurable sets $E\subset I$ with $|E|>0$, where $A$ is an absolute constant and $|\cdot|$ denotes the Lebesgue measure. Nazarov has $A=316$. For algebraic polynomials of degree $n-1$ in place of $p$ the inequality is true with $A=4$, by the inequality of Remez \cite{Re}. No smaller absolute constant is possible, also for exponential sums, because polynomials are limits of exponential sums whose frequencies tend to $0$. It is not known whether $A=4$ is possible for all exponential sums. This is true if $E$ is an interval \cite[Theorem~1.3]{L2}, if the frequencies belong to an arithmetic progression with $n$ terms \cite[Theorem~1.1]{L3}, and if $p$ is a product of $n-1$ factors with two terms \cite[Theorem~1.2]{L3}. In this paper we prove \eqref{eq:nazarov} with $A=4$, up to a factor $n$, for all lists of frequencies without large gaps. For arbitrary real frequencies we prove it with $A=21$.
+
+\subsection{Results}\label{ss:results}
+For $n\ge1$ and $r\ge1$ let
+\[
+c_n(r)=\Bigl(\sum_{k=0}^{n-1}(2k+1)P_k(2r-1)^2\Bigr)^{1/2},\qquad\rho(r)=2r-1+2\sqrt{r^2-r},
+\]
+where $P_k$ are the Legendre polynomials. The function $c_n$ is increasing. For intervals $J\subset I$ and all real frequencies we have, by \cite[Theorem~1.3]{L2} and by Laplace's formula for $P_k$, which gives $P_k(2r-1)\le\rho(r)^k$,
+\begin{equation}\label{eq:interval}
+\sup_I|p|\le c_n\Bigl(\frac{|I|}{|J|}\Bigr)\sup_J|p|,\qquad c_n(r)\le\min\bigl\{n\,\rho(r)^{n-1},\,(4r)^{n-1}\bigr\}.
+\end{equation}
+
+\begin{theorem}\label{thm:gaps}
+Let $n\ge2$, let $I$ be a bounded interval, and suppose that $\lambda_{j+1}-\lambda_j\le2.19/|I|$ for $1\le j<n$. Let $E\subset I$ be measurable, $|E|>0$, and $r=|I|/|E|$. Then
+\begin{equation}\label{eq:gaps}
+\sup_I|p|\le n\,c_n(r)\,\sup_E|p|\le\min\Bigl\{n^2\rho(r)^{n-1},\;n\Bigl(\frac{4|I|}{|E|}\Bigr)^{n-1}\Bigr\}\sup_E|p| .
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{thm:symmetric}
+Let $n\ge2$, let $I$ be a bounded interval, and suppose that $\lambda_j+\lambda_{n+1-j}$ does not depend on $j$ and that $\lambda_{j+1}-\lambda_j\le\pi/|I|$ for $1\le j<n$. Let $E\subset I$ be measurable, $|E|>0$, and $r=|I|/|E|$. Then
+\begin{equation}\label{eq:symmetric}
+\sup_I|p|\le c_n(r)\,\sup_E|p|\le\min\Bigl\{n\,\rho(r)^{n-1},\;\Bigl(\frac{4|I|}{|E|}\Bigr)^{n-1}\Bigr\}\sup_E|p| .
+\end{equation}
+\end{theorem}
+
+There is no condition on the spread $\lambda_n-\lambda_1$ in these theorems. If the frequencies tend to $0$, then the Chebyshev polynomial $T_{n-1}$ shows that the factor in front of $\sup_E|p|$ cannot be smaller than $T_{n-1}(2r-1)\ge\frac12\rho(r)^{n-1}$, also if $E$ is an interval. So the rate of growth $\rho(r)^{n-1}$ is exact for every $r$. Since $\rho(r)/(4r)\to1$ as $r\to\infty$, the number $4$ cannot be replaced by a smaller one.
+
+A list with large gaps can be completed by additional frequencies. This gives an inequality for all lists.
+
+\begin{corollary}\label{cor:all}
+Let $n\ge2$, let $\lambda_1<\dots<\lambda_n$ be real, let $I$ be a bounded interval, and let
+\[
+K=\sum_{j=1}^{n-1}\Bigl(\Bigl\lceil\frac{(\lambda_{j+1}-\lambda_j)|I|}{2.19}\Bigr\rceil-1\Bigr).
+\]
+Then for all measurable sets $E\subset I$ with $|E|>0$
+\[
+\sup_I|p|\le(n+K)\Bigl(\frac{4|I|}{|E|}\Bigr)^{n-1+K}\sup_E|p| .
+\]
+\end{corollary}
+
+Here $K$ is at most $|I|/2.19$ times the total length of the gaps that are larger than $2.19/|I|$. So for a fixed ratio $|I|/|E|$ the constant $4$ is correct, up to a factor $e^{o(n)}$, for all lists in which these gaps have the total length $o(n/|I|)$. For lists with many large gaps the corollary is weak. The next theorem has no condition on the frequencies.
+
+\begin{theorem}\label{thm:all}
+Let $n\ge1$, let $\lambda_1<\dots<\lambda_n$ be real, and $p\not\equiv0$. Then for all bounded intervals $I$ and all measurable sets $E\subset I$ with $|E|>0$
+\begin{equation}\label{eq:21}
+\sup_I|p|\le\Bigl(\frac{21\,|I|}{|E|}\Bigr)^{n-1}\exp\Bigl(\frac1{|E|}\int_E\log|p|\,dt\Bigr)\le\Bigl(\frac{21\,|I|}{|E|}\Bigr)^{n-1}\sup_E|p| .
+\end{equation}
+\end{theorem}
+
+The constant $21$ is not best possible, and we did not try to find a better one. With the geometric mean on the right side the best constant for polynomials is $2e$, see \cite[Proposition~1.4]{L3}.
+
+\subsection{Comparison with the literature}\label{ss:literature}
+\emph{The constants.} For the supremum norm the constant $316$ is due to Nazarov \cite[Theorem~1.5]{N2}. The inequality with the geometric mean over $E$, with an absolute constant that is not specified, is a theorem of Friedland \cite[Theorem~1.2]{Fr}; he also admits complex frequencies. New in Theorem~\ref{thm:all} is the explicit constant. The main step of our proof, the removal of an extreme frequency by the operator $\frac d{dt}-i\sigma$, is taken from Nazarov \cite[Section~1.4]{N2}. We found no better constant than $316$ in the literature.
+
+\emph{Moving zeros.} For algebraic polynomials the comparison of $E$ with an interval of the same length is a classical proof of the inequality of Remez. It is called a Markov-type ``moving zeroes'' argument in \cite[Section~2]{NSV}. If a zero of a polynomial $q$ moves, then the quotient $|q(x)/q(x^*)|$ is a monotone function of this zero between $x^*$ and $x$, and also outside. For exponential sums this monotonicity is not clear, and in general it is false. We prove it for lists without large gaps.
+
+\emph{Zeros.} Langer \cite{La} proved that $p\not\equiv0$ has at most $n-1+(\lambda_n-\lambda_1)l/2\pi$ zeros in an open vertical strip of width $l$; see also \cite[Lemma~1.3]{N2}. Lemma~\ref{lem:zeros} is a refinement of this bound. It shows that there are at most $n-1$ zeros if all gaps are at most $\pi/l$. For real spaces of exponential sums the largest length of an interval on which no function has too many zeros is called the critical length, see Troch \cite{Tr} and Carnicer, Mainar and Pe\~na \cite{CMP}. The general lower bounds that we know depend on the largest frequency and not on the gaps.
+
+\emph{Univalent functions.} The quotient of two functions $u,v$ takes no value twice if and only if no nontrivial linear combination of $u$ and $v$ has two zeros. This observation is well known from the work of Nehari \cite{Ne} on linear differential equations of second order. We apply it to sums with $n-2$ common zeros.
+
+\subsection{Idea of the proof}\label{ss:idea}
+Let $p$ be given, and let $x\in I$ lie to the right of $E$. We write $p(x)=\sum_jp(t_j)\ell_j(x)$ with $n$ nodes $t_j\in E$ and the Lagrange functions $\ell_j$. Let $J$ be the interval of length $|E|$ at the left end of $I$. The nodes are chosen such that they are mapped to good nodes of $J$ if the gaps of $E$ are closed. In a coordinate system that moves with $t_j$ all other nodes move towards $t_j$. By the monotonicity mentioned above $|\ell_j(x)|$ does not decrease. So it is enough to know the inequality for the interval $J$, and this is \eqref{eq:interval}. The monotonicity is proved in Section~\ref{s:moving}. There we use that $f=u/v$ is univalent in a strip, where $u$ and $v$ span the space of all sums that vanish at $n-2$ given points. The derivative that we need is the real part of an expression that is invariant under M\"obius transformations of $f$, and Goluzin's inequality shows that its argument is smaller than $\pi/2$ if $h|I|\le2.19$, where $h$ is the largest gap. The proof of Theorem~\ref{thm:all} in Section~\ref{s:all} is independent of this. It uses only Langer's bound and Tur\'an's lemma for intervals.
+
+\section{Zeros in vertical strips}\label{s:zeros}
+Let $\Lambda=\{\lambda_1<\dots<\lambda_n\}$ be a set of real numbers and let $\HL$ be the span of the functions $e^{i\lambda_jz}$, $z\in\C$. The numbers $\mu_j=\lambda_{j+1}-\lambda_j$, $1\le j<n$, are called the gaps of $\Lambda$. Zeros are counted with multiplicities. For $p(z)=\sum_jc_je^{i\lambda_jz}$ with $c_j\ne0$ for all $j$ and for $x\in\R$ let $\ang_j(x)\in[0,\pi]$ be the angle between the complex numbers $c_je^{i\lambda_jx}$ and $c_{j+1}e^{i\lambda_{j+1}x}$.
+
+\begin{lemma}\label{lem:zeros}
+Let $p(z)=\sum_jc_je^{i\lambda_jz}$ with $c_j\ne0$ for all $j$.
+\begin{enumerate}
+\item[(a)] If $p\ne0$ on the line $\re z=x$, then the total variation of a continuous argument of $p$ on this line is at most $\sum_{j=1}^{n-1}\ang_j(x)$.
+\item[(b)] Let $\alpha<\beta$, and let $N$ be the number of zeros of $p$ in the strip $\alpha<\re z<\beta$. Then
+\begin{equation}\label{eq:count}
+2\pi N\le\sum_{j=1}^{n-1}\bigl(\mu_j(\beta-\alpha)+\ang_j(\alpha)+\ang_j(\beta)\bigr).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) We have $p(x+iy)=\sum_jC_je^{-\lambda_jy}$ with $C_j=c_je^{i\lambda_jx}$. Let $A(y)$ be a continuous argument of $p(x+iy)$. For $\theta\in[0,\pi)$ the points $y$ with $A(y)\in\theta+\frac\pi2+\pi\mathbb Z$ are the zeros of $\sum_j\re(e^{-i\theta}C_j)e^{-\lambda_jy}$. For all but finitely many $\theta$ no coefficient of this real exponential sum is $0$. By Descartes' rule of signs the number of its zeros is at most the number of all $j$ for which $\re(e^{-i\theta}C_j)$ and $\re(e^{-i\theta}C_{j+1})$ have different signs. For a given $j$ the set of these $\theta$ has the measure $\ang_j(x)$. By Banach's indicatrix theorem the total variation of $A$ is the integral over $\theta\in[0,\pi)$ of the number of zeros, and (a) follows.
+
+(b) As $y\to+\infty$ the term with $\lambda_1$ dominates in $p(x+iy)$, and as $y\to-\infty$ the term with $\lambda_n$. So there are finitely many zeros in the closed strip, and for lines without zeros the limit $V_x=\lim_{Y\to\infty}(A(Y)-A(-Y))$ exists. Let first $p\ne0$ on the two lines $\re z=\alpha,\beta$. We apply the argument principle to the rectangle $[\alpha,\beta]\times[-Y,Y]$ and let $Y\to\infty$. The horizontal sides contribute $(\lambda_n-\lambda_1)(\beta-\alpha)$ in the limit. So
+\begin{equation}\label{eq:argument}
+2\pi N=(\lambda_n-\lambda_1)(\beta-\alpha)+V_\beta-V_\alpha ,
+\end{equation}
+and \eqref{eq:count} follows from (a). In the general case we use a slightly smaller strip that contains the same zeros. The functions $\ang_j$ are continuous.
+\end{proof}
+
+\begin{corollary}\label{cor:strip}
+Let $p\in\HL$, $p\not\equiv0$, and $l>0$.
+\begin{enumerate}
+\item[(a)] \textup{(Langer)} $p$ has at most $n-1+(\lambda_n-\lambda_1)\frac l{2\pi}$ zeros in every open vertical strip of width $l$.
+\item[(b)] If all gaps of $\Lambda$ are at most $\pi/l$, then $p$ has at most $n-1$ zeros in every open vertical strip of width $l$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) If all $c_j$ are different from $0$, use $\ang_j\le\pi$ in \eqref{eq:count}. Otherwise apply this to the shorter list.
+
+(b) Let first $c_j\ne0$ for all $j$, and $\beta=\alpha+l$. We show that every term in \eqref{eq:count} is at most $2\pi$. Let $m=\mu_jl\in(0,\pi]$, and let $\varphi\in(-\pi,\pi]$ be the argument of $c_{j+1}e^{i\lambda_{j+1}\alpha}/(c_je^{i\lambda_j\alpha})$. At $\beta$ the argument is $\varphi+m$. If $\varphi\ge0$ and $\varphi+m\le\pi$, then the term is $2(\varphi+m)$; if $\varphi\ge0$ and $\varphi+m>\pi$, then it is $m+\varphi+(2\pi-\varphi-m)=2\pi$; if $\varphi+m\le0$, then it is $2|\varphi|$; if $\varphi<0<\varphi+m$, then it is $2m$. In all cases it is at most $2\pi$. So $p$ has at most $n-1$ zeros. Now suppose that some $c_j$ are $0$ and that $p$ has $n$ zeros in the open strip. If we change these $c_j$ a little, then there are still $n$ zeros by the theorem of Hurwitz. This is a contradiction.
+\end{proof}
+
+Under the assumption of (b), the space of all $p\in\HL$ that vanish at $k\le n$ given points of an open strip of width $l$ (with multiplicities) has the dimension $n-k$. For if the dimension were larger, then we could prescribe further zeros and would get a function $p\not\equiv0$ with $n$ zeros in the strip.
+
+The following statement on the case of equality is used only for symmetric lists.
+
+\begin{lemma}\label{lem:monotone}
+Let all gaps of $\Lambda$ be at most $h$, let $\alpha<\beta$ and $h(\beta-\alpha)<\pi$, and let $q\in\HL$ have $n-1$ zeros in the strip $\alpha<\re z<\beta$. Then $q\ne0$ and $\re(q'/q)\ge0$ on the line $\re z=\beta$. Consequently, if $q\in\HL$, $q\not\equiv0$, has $n-1$ zeros in the real interval $[a,\tau]$, then $|q|$ is nondecreasing on $[\tau,b]$ for all $b>\tau$ with $h(b-a)<\pi$.
+\end{lemma}
+
+\begin{proof}
+Let $l=\beta-\alpha$. All coefficients of $q$ are different from $0$. Otherwise we apply \eqref{eq:count} to the list of the frequencies that occur. A gap of this list that consists of $k\ge2$ gaps of $\Lambda$ gives a term smaller than $k\pi+2\pi\le2\pi k$, the other terms are at most $2\pi$, and if the first or the last coefficient is $0$, then a gap is lost. So there would be fewer than $n-1$ zeros. By Corollary~\ref{cor:strip}(b) for a slightly wider strip $q$ has no zeros on the lines $\re z=\alpha$ and $\re z=\beta$. By \eqref{eq:argument}, Lemma~\ref{lem:zeros}(a) and the proof of Corollary~\ref{cor:strip}(b)
+\[
+2\pi(n-1)=(\lambda_n-\lambda_1)l+V_\beta-V_\alpha\le\sum_j\bigl(\mu_jl+\ang_j(\alpha)+\ang_j(\beta)\bigr)\le2\pi(n-1).
+\]
+So $V_\beta$ is equal to the total variation of the argument on $\re z=\beta$. Hence $\arg q(\beta+iy)$ is nondecreasing in $y$. Its derivative is $\re(q'/q)(\beta+iy)$. For the last statement take $\beta\in(\tau,b]$ and $\alpha<a$ close to $a$, and note that $(\log|q|)'(\beta)=\re(q'/q)(\beta)$.
+\end{proof}
+
+\section{Moving one zero}\label{s:moving}
+In this section $n\ge2$, all gaps of $\Lambda$ are at most $h$, $a<b$ are real numbers with $h(b-a)<\pi$, and
+\[
+\Sigma=\Bigl\{z:\Bigl|\re z-\frac{a+b}2\Bigr|<\frac\pi{2h}\Bigr\}\supset[a,b].
+\]
+Let $T$ be a list of $n-2$ points of $[a,b]$, repetitions allowed, let $\omega(z)=\prod_{\tau\in T}(z-\tau)$, and let $U$ be the space of all $q\in\HL$ that vanish on $T$ with multiplicities, that is, for which $q/\omega$ is an entire function.
+
+\begin{lemma}\label{lem:univalent}
+We have $\dim U=2$, and there is a basis $u,v$ of $U$ such that $v/\omega$ has no zeros in $\Sigma$ and $f=u/v$ is holomorphic and univalent in $\Sigma$. For $s\in\Sigma$ let $q_s\in U\setminus\{0\}$ be the function for which $q_s/\omega$ vanishes at $s$; it is unique up to a constant factor. Then for real points $x^*\ne x$ of $[a,b]$ that do not belong to $T$, and for $s\in[a,b]\setminus\{x,x^*\}$,
+\begin{equation}\label{eq:derivative}
+\frac d{ds}\log\Bigl|\frac{q_s(x)}{q_s(x^*)}\Bigr|=\re\Phi_f(x^*,x;s),\qquad
+\Phi_f(x^*,x;s)=\frac{f'(s)\,(f(x)-f(x^*))}{(f(s)-f(x^*))(f(s)-f(x))}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Corollary~\ref{cor:strip}(b) and the remark after it, $\dim U=2$, and for $q\in U\setminus\{0\}$ the function $q/\omega$ has at most one zero in $\Sigma$. Let $u,v$ be a basis of $U$. The functions $u/\omega$ and $v/\omega$ have no common zero in $\Sigma$, because otherwise a combination of them would have a second zero. So $f=u/v$ is a meromorphic function in $\Sigma$. It takes no value twice: if $f(z')=f(z'')=c$ with $z'\ne z''$, then $(u-cv)/\omega$ (or $v/\omega$ if $c=\infty$) vanishes at $z'$ and at $z''$. Hence $f$ is a homeomorphism of $\Sigma$ onto an open subset of the sphere. This subset is not the whole sphere, because $\Sigma$ is not compact. So $f$ omits a value, and after a change of the basis we may assume that it omits $\infty$. This means that $v/\omega$ has no zeros in $\Sigma$. We have $q_s=\operatorname{const}\cdot(u-f(s)v)$, and therefore
+\[
+\frac{q_s(x)}{q_s(x^*)}=\frac{v(x)}{v(x^*)}\cdot\frac{f(x)-f(s)}{f(x^*)-f(s)} .
+\]
+The logarithmic derivative with respect to $s$ is $\frac{f'(s)}{f(s)-f(x)}-\frac{f'(s)}{f(s)-f(x^*)}=\Phi_f(x^*,x;s)$.
+\end{proof}
+
+If $f$ is replaced by $(Af+B)/(Cf+D)$ with $AD-BC\ne0$, then $\Phi_f$ does not change. For algebraic polynomials in place of $\HL$ one has $f(z)=z$, and $\Phi_f$ is the real number $(x-x^*)/((s-x^*)(s-x))$. We now show that in our case the real part of $\Phi_f$ has the same sign. We need an inequality of Goluzin \cite{Go}. For completeness we give its proof by the area method.
+
+\begin{lemma}[Goluzin]\label{lem:goluzin}
+Let $G$ be holomorphic and univalent in the unit disc $\D$, and let $F(z,\zeta)=\log\frac{G(z)-G(\zeta)}{z-\zeta}$, $F(z,z)=\log G'(z)$, be a holomorphic branch in $\D\times\D$. Let $z_1,\dots,z_k\in\D$, and let $\gamma,\delta\in\C^k$ with $\sum_\mu\gamma_\mu=\sum_\mu\delta_\mu=0$. Then
+\[
+\Bigl|\sum_{\mu,\nu}\gamma_\mu\delta_\nu F(z_\mu,z_\nu)\Bigr|\le\bigl(Q(\gamma)Q(\delta)\bigr)^{1/2},\qquad Q(\gamma)=\sum_{\mu,\nu}\gamma_\mu\overline{\gamma_\nu}\,\log\frac1{1-z_\mu\overline{z_\nu}} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x_j=\sum_\mu\gamma_\mu z_\mu^j$ and $y_j=\sum_\mu\delta_\mu z_\mu^j$, $j\ge1$. Then $Q(\gamma)=\sum_{j\ge1}|x_j|^2/j$ and $Q(\delta)=\sum_{j\ge1}|y_j|^2/j$. The function $g(\zeta)=\sum_\mu\gamma_\mu F(\zeta,z_\mu)=\sum_{j\ge0}g_j\zeta^j$ is holomorphic in $\D$. Let $\max_\mu|z_\mu|<R<1$, and let $\Gamma$ be the image of the circle $|\zeta|=R$ under $G$. The complement $M$ of $G(\{|\zeta|<R\})$ in the sphere is simply connected. Since $\sum_\mu\gamma_\mu=0$, the function $\Psi(w)=\sum_\mu\gamma_\mu\log(w-G(z_\mu))$ has a holomorphic branch in a neighbourhood of $M$, also at $\infty$. For $|\zeta|$ close to $R$ we have, up to a constant,
+\[
+\Psi(G(\zeta))=g(\zeta)+\sum_\mu\gamma_\mu\log\Bigl(1-\frac{z_\mu}\zeta\Bigr)=g(\zeta)-\sum_{j\ge1}\frac{x_j}j\,\zeta^{-j}.
+\]
+By Green's formula
+\[
+0\le\int_M|\Psi'|^2\,dA=-\frac1{2i}\int_\Gamma\overline\Psi\,d\Psi=\pi\Bigl(\sum_{j\ge1}\frac{|x_j|^2}jR^{-2j}-\sum_{j\ge1}j|g_j|^2R^{2j}\Bigr).
+\]
+For $R\to1$ we get $\sum_jj|g_j|^2\le Q(\gamma)$. Finally $\sum_{\mu,\nu}\gamma_\mu\delta_\nu F(z_\mu,z_\nu)=\sum_\nu\delta_\nu g(z_\nu)=\sum_{j\ge1}g_jy_j$, and the claim follows from the Cauchy--Schwarz inequality.
+\end{proof}
+
+\begin{lemma}\label{lem:sign}
+Suppose that
+\begin{enumerate}
+\item[(a)] $h(b-a)\le2.19$, or
+\item[(b)] $h(b-a)<\pi$, and $\lambda_j+\lambda_{n+1-j}$ does not depend on $j$.
+\end{enumerate}
+Let $x^*<x$ be points of $[a,b]$ that do not belong to $T$. Then the derivative \eqref{eq:derivative} is negative for $x^*<s<x$, and it is positive for $a\le s<x^*$ and for $x<s\le b$.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be the function of Lemma~\ref{lem:univalent}.
+
+(a) After a translation $a+b=0$. The function $\kappa(z)=\tan\frac{hz}2$ maps $\Sigma$ conformally onto $\D$, and it is real and increasing on $\Sigma\cap\R$. Let $G=f\circ\kappa^{-1}$ and $z_1=\kappa(x^*)$, $z_2=\kappa(x)$, $z_3=\kappa(s)$. Then $\Phi_f(x^*,x;s)=\kappa'(s)\,\Phi_G(z_1,z_2;z_3)$ and $\kappa'(s)>0$. With the function $F$ of Lemma~\ref{lem:goluzin} we have
+\[
+\Phi_G(z_1,z_2;z_3)=\frac{z_2-z_1}{(z_3-z_1)(z_3-z_2)}\,e^B,\qquad B=F(z_1,z_2)-F(z_1,z_3)-F(z_3,z_2)+F(z_3,z_3).
+\]
+This is the bilinear form of Lemma~\ref{lem:goluzin} for $\gamma=(1,0,-1)$ and $\delta=(0,1,-1)$. Since the points are real,
+\[
+Q(\gamma)=\log\frac{(1-z_1z_3)^2}{(1-z_1^2)(1-z_3^2)}=\log\frac{\cos^2\frac{u_1+u_3}2}{\cos u_1\cos u_3},\qquad u_1=hx^*,\ u_3=hs .
+\]
+Here $|u_1|,|u_3|\le\frac12h(b-a)\le1.095$. So $Q(\gamma)\le-2\log\cos1.095$, and in the same way $Q(\delta)\le-2\log\cos1.095$. Hence $|\im B|\le|B|\le-2\log\cos1.095<1.562<\frac\pi2$. Therefore $\re\Phi_f$ has the sign of the real number $\frac{z_2-z_1}{(z_3-z_1)(z_3-z_2)}$. Since $\kappa$ is increasing, this is the assertion.
+
+(b) Let $\lambda_j+\lambda_{n+1-j}=2c$. The function $e^{-icz}$ has constant modulus on $\R$. After multiplication by it we may assume $c=0$. Then $\HL$ and $U$ are invariant under $q(z)\mapsto\overline{q(\bar z)}$. So $U$ has a basis $u,v$ of functions that are real on $\R$. Since $\Phi_f$ does not change under M\"obius transformations, we may take $f=u/v$ for this basis. It maps the interval $\Sigma\cap\R$ injectively into the circle $\R\cup\{\infty\}$, but not onto it. After a real M\"obius transformation $f$ is finite, real and strictly monotone on $\Sigma\cap\R$, and $f'\ne0$ there. For fixed $x^*<x$ the function $s\mapsto\Phi_f(x^*,x;s)$ is real and continuous and has no zeros on each of the three intervals into which $x^*$ and $x$ divide $\Sigma\cap\R$. Moreover $\Phi_f\sim-\frac1{s-x^*}$ as $s\to x^*$ and $\Phi_f\sim\frac1{s-x}$ as $s\to x$. This gives the signs.
+\end{proof}
+
+\begin{remark}\label{rem:number}
+The proof of (a) works for $h(b-a)<2\arccos(e^{-\pi/4})=2.1947\ldots$ In numerical experiments the sign rule was true also for larger values of $h(b-a)$.
+\end{remark}
+
+\section{Closing the gaps of \texorpdfstring{$E$}{E}}\label{s:closing}
+Let $a$, $b$ and $\Lambda$ satisfy (a) or (b) of Lemma~\ref{lem:sign}. For points $t=(t_1<\dots<t_n)$ of $[a,b]$ let $\ell_j(\,\cdot\,;t)\in\HL$ be the function with $\ell_j(t_i;t)=\delta_{ij}$. It exists and is unique by Corollary~\ref{cor:strip}(b), and $p=\sum_jp(t_j)\,\ell_j(\,\cdot\,;t)$ for all $p\in\HL$. If $q\in\HL\setminus\{0\}$ vanishes at all $t_i$ with $i\ne j$, then $|\ell_j(x;t)|=|q(x)/q(t_j)|$.
+
+\begin{lemma}\label{lem:compression}
+Let $a\le t_1<\dots<t_n<x\le b$ and $0\le\delta_1\le\dots\le\delta_n$, and suppose that $t_j'=t_j-\delta_j$ satisfies $a\le t_1'<\dots<t_n'$. Then for all $j$ we have $t_n'<x-\delta_j\le x$ and
+\[
+|\ell_j(x;t)|\le|\ell_j(x-\delta_j;t')| .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $t_n'=t_n-\delta_n<x-\delta_n\le x-\delta_j$. Fix $j$. The space $\HL$ is invariant under translations. So $|\ell_j(x-\delta_j;t')|=|\ell_j(x;t'')|$ with $t_i''=t_i'+\delta_j=t_i-(\delta_i-\delta_j)$. Here $t_j''=t_j$, and $t_j<t_i''\le t_i$ for $i>j$, and $t_i\le t_i''<t_j$ for $i<j$. We pass from $t$ to $t''$ by moving one node after the other, first $t_{j+1},\dots,t_n$ to the left and then $t_{j-1},\dots,t_1$ to the right. The nodes remain distinct, they stay in $[t_1,t_n]$, and they do not meet $t_j$ or $x$. We apply Lemma~\ref{lem:sign} with $x^*=t_j$, where $s$ is the node that moves and $T$ consists of the $n-2$ other zeros of $\ell_j$. For $x^*<s<x$ the quotient $|q_s(x)/q_s(x^*)|$ decreases in $s$, so it does not decrease if $s$ moves to the left. For $s<x^*$ it increases in $s$. Therefore $|\ell_j(x;t)|\le|\ell_j(x;t'')|$.
+\end{proof}
+
+\emph{The choice of the nodes.} Let $I$, $\Lambda$ and $E$ be as in Theorem~\ref{thm:gaps} or in Theorem~\ref{thm:symmetric}, let $h$ be the largest gap of $\Lambda$, and if $\Lambda$ is symmetric, suppose first that $h|I|<\pi$. We may assume that $I$ is closed. Let first $E$ be compact, and let $S=\sup_E|p|$. We have to estimate $|p(x)|$ for $x\in I$. For $x\in E$ there is nothing to prove, because $c_n(r)\ge1$. So let $x\in I\setminus E$. The point $x$ divides $I$ into at most two intervals, and for one of them, which we call $I'$, we have $|E\cap I'|/|I'|\ge|E|/|I|$. The assumptions on $\Lambda$ do not change under the reflection $t\mapsto-t$. So let $I'=[a,x]$. Put $E'=E\cap I'$, $e=|E'|>0$ and $J=[a,a+e]$. Since $E$ is closed and $x\notin E$, we have $a+e<x$. The function
+\[
+\sigma(t)=a+|E'\cap[a,t]|
+\]
+maps $E'$ onto $J$. Indeed, let $y\in J$. If $y>a$, let $t$ be the smallest point of $[a,x]$ with $\sigma(t)=y$. Then $E'$ has points in $(t-\eps,t]$ for every $\eps>0$. If $y=a$, let $t$ be the largest point with $\sigma(t)=a$. Then $E'$ has points in $[t,t+\eps)$ for every $\eps>0$. So $t\in E'$ in both cases.
+
+Let $t_1'<\dots<t_n'$ be points of $J$. We choose $t_j\in E'$ with $\sigma(t_j)=t_j'$. Then $t_1<\dots<t_n<x$, and the numbers $\delta_j=t_j-t_j'=|[a,t_j]\setminus E'|$ are nonnegative and nondecreasing in $j$. By Lemma~\ref{lem:compression} with $b=x$
+\begin{equation}\label{eq:nodes}
+|p(x)|\le\sum_{j=1}^n|p(t_j)|\,|\ell_j(x;t)|\le S\sum_{j=1}^n|\ell_j(x-\delta_j;t')| .
+\end{equation}
+Moreover, by \eqref{eq:interval} and since $|I'|/e\le r$,
+\begin{equation}\label{eq:J}
+\sup_{I'}|q|\le c_n(r)\,\sup_J|q|\qquad\text{for all }q\in\HL .
+\end{equation}
+
+\begin{proof}[Proof of Theorem \textup{\ref{thm:gaps}}]
+We choose $t_1'<\dots<t_n'$ in $J$ such that $|\det(e^{i\lambda_jt_k'})|$ is as large as possible among all choices of $n$ points of $J$. The maximum is positive by Corollary~\ref{cor:strip}(b). The number $\ell_j(y;t')$ is the quotient of two such determinants, where $t_j'$ is replaced by $y$ in the numerator. So $|\ell_j(y;t')|\le1$ for $y\in J$. By \eqref{eq:J} $|\ell_j(x-\delta_j;t')|\le c_n(r)$, because $a\le x-\delta_j\le x$. With \eqref{eq:nodes} we get $|p(x)|\le n\,c_n(r)\,S$. This is \eqref{eq:gaps} for compact sets $E$. If $E$ is measurable, then there are compact sets $E_k\subset E$ with $|E_k|\to|E|$, and $c_n$ is continuous. The second inequality in \eqref{eq:gaps} is \eqref{eq:interval}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \textup{\ref{thm:symmetric}}]
+Let first $h|I|<\pi$ and let $E$ be compact. As in the proof of Lemma~\ref{lem:sign}(b) we may assume that $\Lambda=-\Lambda$. Let $V$ be the real vector space of all functions in $\HL$ that are real on $\R$; its dimension is $n$. The space $V_0=\{v\in V:v(x)=0\}$ has dimension $n-1$, and a function $v\ne0$ in $V_0$ has at most $n-2$ zeros in $J$, because $x\notin J$ is also a zero. So $V_0$ is a Haar space on $J$. Let $v_1\in V$, $v_1(x)=1$, and let $w=v_1-v_0$, where $v_0\in V_0$ is the best uniform approximation of $v_1$ on $J$. By the alternation theorem there are points $t_1'<\dots<t_n'$ of $J$ and a sign $\eta$ such that $w(t_j')=\eta(-1)^{n-j}\|w\|$ for all $j$, where $\|w\|=\sup_J|w|$. We have $w(x)=1$, so $\|w\|>0$. The function $\ell_j(\,\cdot\,;t')$ is real, it is equal to $1$ at $t_j'$, and its only zeros in $[a,x]$ are the simple zeros $t_i'$, $i\ne j$. So $\ell_j(x;t')$ has the sign $(-1)^{n-j}$, and \eqref{eq:J} gives
+\[
+\sum_{j=1}^n|\ell_j(x;t')|=\frac1{\|w\|}\Bigl|\sum_{j=1}^nw(t_j')\,\ell_j(x;t')\Bigr|=\frac{|w(x)|}{\|w\|}\le c_n(r).
+\]
+All zeros of $\ell_j(\,\cdot\,;t')$ in $[a,x]$ belong to $[a,t_n']$, and $t_n'<x-\delta_j\le x$. By Lemma~\ref{lem:monotone} $|\ell_j(x-\delta_j;t')|\le|\ell_j(x;t')|$. Now \eqref{eq:nodes} gives $|p(x)|\le c_n(r)\,S$. For measurable sets $E$ we argue as before. If $h|I|=\pi$, we apply the result to $\sum_jc_je^{i(1-\eps)\lambda_jt}$ and let $\eps\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \textup{\ref{cor:all}}]
+Let $y_j=(\lambda_{j+1}-\lambda_j)|I|/2.19$. We divide the $j$-th gap into $\lceil y_j\rceil$ equal parts. The new list has $n+K$ elements, its gaps are at most $2.19/|I|$, and $p$ belongs to its span. So the claim follows from Theorem~\ref{thm:gaps}. We have $\lceil y\rceil-1=0$ for $0<y\le1$ and $\lceil y\rceil-1<y$ for $y>1$. This is the bound for $K$ mentioned in the introduction.
+\end{proof}
+
+\begin{remark}\label{rem:limits}
+The closing of gaps does not work for all lists. Let $\Lambda$ be an arithmetic progression with step $h$, let $\frac{7\pi}3<h|I|\le3\pi$, and let $E$ consist of two intervals of length $\frac\eps2$ at the distance of one period $\frac{2\pi}h$, the second one at the right end of $I$. Modulo the period $E$ is one arc of length $\frac\eps2$. The interval $J$ of length $\eps$ at the right end of $I$ is an arc of length $\eps$. Let $N(E)$ be the largest value of $|q(x)|/\sup_E|q|$ for $q\in\HL$ and points $x\in I$ to the left of $E$, and define $N(J)$ in the same way. The largest value of $|q(x)|/\sup|q|$ for one arc and one point $x$ is known, see \cite[Lemmas~10.2 and~10.3]{L3}, and one finds $(N(E)/N(J))^{1/(n-1)}\to2\sin\frac{h|I|-2\pi}2>1$ as $\eps\to0$. So here the extremal value becomes smaller if the gap is closed. Inequality \eqref{eq:nazarov} is true with $A=4$ in this case, but for another reason \cite[Theorem~1.1]{L3}.
+\end{remark}
+
+\section{All real frequencies: proof of Theorem \texorpdfstring{\ref{thm:all}}{1.4}}\label{s:all}
+\subsection{Sums of simple fractions}\label{ss:fractions}
+\begin{lemma}\label{lem:poles}
+Let $F(t)=\sum_{k=1}^{N_0}\frac1{t-z_k}$ with $z_k\in\C$, let $N\ge N_0$ and $A$ be positive real numbers, and let $E\subset\R$ be measurable, $0<|E|<\infty$. Then with $a=\frac{A|E|}{2N}$
+\[
+\frac1{|E|}\int_E\log(|F|+A)\,dt\le\log\Bigl(\frac{2N}{|E|}(1+a)^{1+1/a}\Bigr)\le\log\Bigl(\frac{5.6262\,N}{|E|}+1.1947\,A\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\log(|F|+A)\ge\log A$, we may assume that $E$ is compact. For $N_0=0$ the first inequality is true because $(1+a)^{1+1/a}>a$. Let $N_0\ge1$. Consider the integral as a function $\Psi$ of the poles. It is continuous in each $z_k$ on the Riemann sphere, where the term with $z_k=\infty$ is $0$. For fixed $t\in E$ we have $\log(|F(t)|+A)=\max_\theta\log|F(t)+Ae^{i\theta}|$, and $F(t)+Ae^{i\theta}$ is a holomorphic function of $z_k$ on the sphere without the point $t$. So $\Psi$ is subharmonic in $z_k$ on the connected set $\widehat\C\setminus E$, and its boundary is $E$. By the maximum principle $\Psi$ does not decrease if we replace $z_k$ by a suitable point of $E$. We do this for one pole after the other. So we may assume that all poles are real. Then Boole's identity \cite{Bo} says that $|\{t\in\R:|F(t)|>y\}|=2N_0/y$ for all $y>0$. Hence the decreasing rearrangement of $|F|$ on $E$ is at most $2N/v$, $0<v<|E|$, and
+\[
+\frac1{|E|}\int_E\log(|F|+A)\,dt\le\int_0^1\log\Bigl(\frac{2N}{|E|v}+A\Bigr)dv=\log\frac{2N}{|E|}+\int_0^1\log\Bigl(\frac1v+a\Bigr)dv .
+\]
+The last integral is $\bigl(1+\frac1a\bigr)\log(1+a)=:\ell(a)$. This proves the first inequality. We have $\ell'(a)=\int_0^1\frac{v\,dv}{1+av}>0$ and $\ell''(a)=-\int_0^1\frac{v^2\,dv}{(1+av)^2}\le-\ell'(a)^2$. So $e^{\ell}$ is increasing and concave, and it lies below its tangent at the point $\frac32$: $e^{\ell(a)}\le2.8131+1.1947\,a$. This gives the second inequality.
+\end{proof}
+
+\subsection{Reduction to one side}\label{ss:oneside}
+For an integer $m\ge0$ let $(S_m)$ be the following statement: \emph{for all sums $p\not\equiv0$ of at most $m+1$ exponentials with real frequencies, all $x\in\R$ and all bounded measurable sets $E\subset[x,\infty)$ with $|E|>0$, we have, with $b=\esssup E$,}
+\begin{equation}\label{eq:Sm}
+\log|p(x)|\le\frac1{|E|}\int_E\log|p|\,dt+m\log\frac{21\,(b-x)}{|E|}.
+\end{equation}
+By reflection the analogous inequality holds for $E\subset(-\infty,x]$.
+
+\emph{$(S_{n-1})$ implies Theorem \textup{\ref{thm:all}}.} Let $I=[\alpha,\beta]$, $|p(x)|=\max_I|p|$, $E_1=E\cap[\alpha,x]$, $E_2=E\cap[x,\beta]$, $l_1=x-\alpha$, $l_2=\beta-x$ and $\theta_i=|E_i|/|E|$. We multiply the inequalities for $E_1$ and $E_2$ by $\theta_1$ and $\theta_2$ and add them; if $\theta_i=0$, then we omit the term. By the concavity of the logarithm $\sum_i\theta_i\log(l_i/|E_i|)\le\log\sum_il_i/|E|=\log(|I|/|E|)$, and this is \eqref{eq:21}.
+
+We prove $(S_m)$ by induction. For $m=0$ the function $|p|$ is constant. Let $m\ge1$, let $(S_{m-1})$ be true, and suppose that $(S_m)$ is false for some $p$, $E$ and the point $x_1$. Then $p$ has exactly $m+1$ terms, because $21(b-x_1)\ge|E|$. We derive a contradiction.
+
+\subsection{A maximal pair}\label{ss:pair}
+For $x_1\le c<b$ let $\tau(c)=|E\cap[c,b]|>0$ and let $M(c)$ be the mean of $\log|p|$ over $E\cap[c,b]$. For $x\le c$ let
+\[
+W(x,c)=\log|p(x)|-M(c)-m\log\frac{b-x}{\tau(c)} .
+\]
+The functions $\tau$ and $M$ are continuous, $\tau(c)\le b-c$, and $W$ is upper semicontinuous with values in $[-\infty,\infty)$. By assumption $W(x_1,x_1)>m\log21$.
+
+\emph{Behaviour near $c=b$.} We show that for every $\eps>0$ there is $c_\eps<b$ such that $W(x,c)\le m+\eps$ if $c_\eps\le c<b$ and $x\le c$. Let $k$ be the order of the zero of $p$ at $b$; $k=0$ is allowed. We have $k\le m$, because $p$ has $m+1$ terms. So $\log|p(t)|=k\log|t-b|+g(t)$ with a function $g$ that is continuous near $b$. Let $\kappa>0$ be so small that $|g-g(b)|\le\frac\eps4$ on $[b-\kappa,b]$. The mean of $\log(b-t)$ over a set of measure $\tau$ to the left of $b$ is at least $\log\tau-1$. Hence $M(c)\ge k(\log\tau(c)-1)+g(b)-\frac\eps4$ for $c\ge b-\kappa$. If $x\ge b-\kappa$, then
+\[
+W(x,c)\le k+\frac\eps2+(k-m)\log\frac{b-x}{\tau(c)}\le m+\frac\eps2 .
+\]
+If $x<b-\kappa$ and $k<m$, then $|p(x)|$ is bounded and $W(x,c)\le\text{const}+(m-k)\log\tau(c)$, which tends to $-\infty$ as $c\to b$, uniformly in $x$. If $k=m$, then $p(t)$ is $i^{-m}p^{(m)}(b)$ times the divided difference of $\lambda\mapsto e^{i\lambda(t-b)}$ at the $m+1$ frequencies, since both functions belong to the span, have a zero of order $m$ at $b$ and have the same derivative of order $m$ there. So $|p(t)|\le|p^{(m)}(b)||t-b|^m/m!$ for all real $t$, that is, $\log|p(x)|\le m\log(b-x)+g(b)$, and $W(x,c)\le m+\frac\eps4$.
+
+\emph{Existence.} We have $m<m\log21$. So near $c=b$ the function $W$ is smaller than $m\log21$. For the other values of $c$ the functions $\tau$ and $M$ are bounded, $\tau$ is bounded from below, and $W(x,c)\to-\infty$ as $x\to-\infty$. Therefore $W$ has a maximum, at a point $(x^*,c^*)$, and
+\begin{equation}\label{eq:Wmax}
+W(x^*,c^*)>m\log21 .
+\end{equation}
+
+\emph{We may assume that $x^*<c^*$.} Suppose that $x^*=c^*$. If $|E\cap[c^*,c]|=0$ for some $c\in(c^*,b)$, then $W(x^*,c)=W(x^*,c^*)$, and we can take $c$ in place of $c^*$. Otherwise let $c>c^*$ and $\tau'=|E\cap[c^*,c]|>0$, and write $\tau,M$ for $\tau(c^*),M(c^*)$. The inequality $W(c^*,c)\le W(c^*,c^*)$ means that
+\[
+\frac1{\tau-\tau'}\int_{E\cap[c^*,c]}(\log|p|-M)\,dt+m\log\Bigl(1-\frac{\tau'}\tau\Bigr)\le0 .
+\]
+We divide by $\tau'/\tau$ and let $c\to c^*$. Since $p(c^*)\ne0$, this gives $\log|p(c^*)|-M\le m$, and so $W(c^*,c^*)\le m$. This contradicts \eqref{eq:Wmax}.
+
+\subsection{Removal of an extreme frequency}\label{ss:removal}
+The function $W$ and the statement $(S_m)$ do not change under affine changes of the variable, and if $p$ is multiplied by a constant or by $e^{i\lambda t}$. So let $x^*=0$, $b=1$, $p(0)=1$, and let $-\frac S2$ and $\frac S2$ be the smallest and the largest frequency of $p$. We write $E$ for the set $E\cap[c^*,1]\subset(0,1]$ and put $\delta=|E|\le1$. The function $x\mapsto W(x,c^*)$ has a maximum over $(-\infty,c^*]$ at the interior point $0$. Therefore
+\begin{equation}\label{eq:atzero}
+\re p'(0)=-m,\qquad|p(t)|\le(1+|t|)^m\quad(t\le0),
+\end{equation}
+and \eqref{eq:Wmax} says that
+\begin{equation}\label{eq:start}
+0>\frac1\delta\int_E\log|p|\,dt+m\log\frac{21}\delta .
+\end{equation}
+Let $\sigma=\frac S2$ if $\im p'(0)\le0$, and $\sigma=-\frac S2$ otherwise. Then
+\[
+|p'(0)-i\sigma|^2=m^2+(\im p'(0)-\sigma)^2\ge\Theta^2,\qquad\Theta=\Bigl(m^2+\frac{S^2}4\Bigr)^{1/2}.
+\]
+The function $q=p'-i\sigma p$ has at most $m$ terms, because the term with the frequency $\sigma$ disappears, and $q(0)\ne0$. We apply $(S_{m-1})$ to $q$, $E$ and the point $0$, and we use \eqref{eq:start}:
+\begin{align*}
+\log\Theta\le\log|q(0)|&\le\frac1\delta\int_E\log|p|\,dt+\frac1\delta\int_E\log\Bigl|\frac{p'}p-i\sigma\Bigr|dt+(m-1)\log\frac{21}\delta\\
+&<\frac1\delta\int_E\log\Bigl|\frac{p'}p-i\sigma\Bigr|dt-\log\frac{21}\delta .
+\end{align*}
+So we have a contradiction, and Theorem~\ref{thm:all} is proved, if we show that
+\begin{equation}\label{eq:goal}
+\frac1\delta\int_E\log\Bigl|\frac{p'}p-i\sigma\Bigr|dt\le\log\frac{21\,\Theta}\delta .
+\end{equation}
+
+\subsection{Growth of \texorpdfstring{$p$}{p}}\label{ss:growth}
+Let $K=\log(4e)$. Tur\'an's lemma \cite{Tu} for intervals $J\subset I$ is the inequality
+\[
+\sup_I|p|\le\Bigl(\frac{4e|I|}{|J|}\Bigr)^m\sup_J|p| .
+\]
+For $t>0$ we use it with $J=[-\sqrt t,0]$ and $I=[-\sqrt t,t]$. By \eqref{eq:atzero} we get $|p(t)|\le\bigl(4e(1+\sqrt t)^2\bigr)^m$. So $\log|p(t)|\le m\gamma(t)$ on $\R$, where $\gamma(t)=\log(1+|t|)$ for $t\le0$ and $\gamma(t)=K+2\log(1+\sqrt t)$ for $t>0$. For $z=|z|e^{i\theta}$, $0\le\theta\le\pi$, let
+\[
+G(z)=2\log|1+\sqrt z|+K\Bigl(1-\frac\theta\pi\Bigr),\qquad G(\bar z)=G(z),
+\]
+with the principal root. In the upper half-plane $G$ is harmonic, $G(z)=O(\log|z|)$ at infinity, and its boundary values are $\gamma$, because $2\log|1+i\sqrt{|t|}|=\log(1+|t|)$. So $G$ is the Poisson integral of $\gamma$. The function $e^{iSz/2}p(z)$ is bounded for $\im z\ge0$, since its frequencies are nonnegative. So the logarithm of its modulus is at most the Poisson integral of $\log|p|$ on $\R$. The lower half-plane is treated in the same way. Hence
+\begin{equation}\label{eq:growth}
+\log|p(z)|\le H(z):=\frac S2|\im z|+m\,G(z)\qquad(z\in\C).
+\end{equation}
+
+\subsection{The logarithmic derivative}\label{ss:logderivative}
+Let $D=\{|z|<3\}$ and let $z_1,\dots,z_{N_0}$ be the zeros of $p$ in $D$. By Corollary~\ref{cor:strip}(a), applied to the strip $|\re z|<3$,
+\begin{equation}\label{eq:N}
+N_0\le N:=m+\frac{3S}\pi .
+\end{equation}
+Let $u$ be the Poisson integral in $D$ of $\log|p|$ on the circle $|z|=3$. By the Poisson--Jensen formula $\log|p(z)|=u(z)+\sum_k\log\bigl|\frac{3(z-z_k)}{9-\bar z_kz}\bigr|$ in $D$. Hence for $t\in[0,1]$ with $p(t)\ne0$
+\[
+\frac{p'(t)}{p(t)}-i\sigma=F(t)+g(t),\qquad F(t)=\sum_{k=1}^{N_0}\frac1{t-z_k},\qquad g(t)=(u_x-iu_y)(t)-i\sigma+\sum_{k=1}^{N_0}\frac{\bar z_k}{9-\bar z_kt}.
+\]
+Since $|9/\bar z_k|>3$, the last sum is at most $N/2$ in absolute value. Let $\widehat H$ be the Poisson integral in $D$ of the function $H$ on the circle. By \eqref{eq:growth} $\widehat H-u$ is harmonic and nonnegative in $D$. For such functions $v$ the Poisson formula gives $|\nabla v(t)|\le\frac6{(3-t)^2}v(0)$, $0\le t<3$. Moreover $u(0)\ge\log|p(0)|=0$. Therefore
+\begin{equation}\label{eq:g}
+|g(t)|\le\frac S2+\frac N2+|\nabla\widehat H(t)|+\frac32\widehat H(0)\qquad(0\le t\le1).
+\end{equation}
+
+\emph{The function $\widehat H$.} We have $\widehat H=\frac S2\widehat Y+m\,\widehat G$, where $\widehat Y$ and $\widehat G$ are the Poisson integrals of $|\im z|$ and $G$. From $|\sin\varphi|=\frac2\pi-\frac4\pi\sum_{k\ge1}\frac{\cos2k\varphi}{4k^2-1}$ we get $\widehat Y(0)=\frac6\pi$ and, for $t=3s$ with $0<s\le\frac13$,
+\[
+|\nabla\widehat Y(t)|=\frac4\pi\sum_{k\ge1}\frac{2k\,s^{2k-1}}{4k^2-1}\le\frac4\pi\sum_{k\ge1}\frac{2k\,3^{1-2k}}{4k^2-1}=\frac2\pi(5\log2-3)<0.2966 .
+\]
+The function $\widehat G$ satisfies, by the concavity of the logarithm,
+\[
+\widehat G(0)=\frac K2+\frac1\pi\int_0^\pi\log\Bigl(4+2\sqrt3\cos\frac\theta2\Bigr)d\theta\le\frac K2+\log\Bigl(4+\frac{4\sqrt3}\pi\Bigr)<3.0186 .
+\]
+On the circle $G$ is a decreasing function of $\theta\in[0,\pi]$, and its oscillation is $K+\log\frac{(1+\sqrt3)^2}4<3.0102$. A harmonic function in $D$ whose values lie in an interval of length $\Omega$ satisfies $|\nabla v(t)|\le\frac{2\Omega}\pi\cdot\frac3{9-t^2}$. This is the Schwarz--Pick lemma for maps of a disc into a strip. So $|\nabla\widehat G(t)|\le\frac3{4\pi}\cdot3.0102<0.7187$ for $0\le t\le1$. With \eqref{eq:N} and \eqref{eq:g} we obtain
+\[
+|g(t)|\le m\Bigl(\frac12+0.7187+\frac32\cdot3.0186\Bigr)+S\Bigl(\frac12+\frac3{2\pi}+0.1483+\frac9{2\pi}\Bigr)\le A:=5.75\,m+2.56\,S .
+\]
+
+\subsection{End of the proof}\label{ss:end}
+On $E$ we have $|p'/p-i\sigma|\le|F|+A$, and $F$ has $N_0\le N$ poles. By Lemma~\ref{lem:poles} and since $\delta\le1$
+\[
+\frac1\delta\int_E\log\Bigl|\frac{p'}p-i\sigma\Bigr|dt\le\log\frac{5.6262\,N+1.1947\,A}\delta .
+\]
+Here $5.6262\,N+1.1947\,A\le12.496\,m+8.4311\,S\le\bigl(12.496^2+4\cdot8.4311^2\bigr)^{1/2}\bigl(m^2+\tfrac{S^2}4\bigr)^{1/2}<21\,\Theta$ by the Cauchy--Schwarz inequality. This is \eqref{eq:goal}. \qed
+
+\section{What remains open}\label{s:open}
+Let $C(\Lambda,I,E)$ be the best constant in $\sup_I|p|\le C\sup_E|p|$ for $p\in\HL$. We do not know whether for every $r\ge1$ there is a sequence $\eps_n\to0$ such that
+\[
+C(\Lambda,I,E)\le\bigl(4r\,(1+\eps_n)\bigr)^{n-1}\qquad\text{if }|I|=r|E|
+\]
+for all sets $\Lambda$ of $n$ real frequencies and all $E\subset I$. By Corollary~\ref{cor:all} this is true if the gaps of $\Lambda$ that are larger than $2.19/|I|$ have the total length $o(n/|I|)$. It is also true if $\Lambda$ is an arithmetic progression \cite{L3}. The simplest case that is open consists of two groups of about $\frac n2$ frequencies whose distance is comparable with $n/|I|$. By Remark~\ref{rem:limits} the closing of gaps alone cannot settle all lists. For a fixed $n\ge3$ the best constant in \eqref{eq:nazarov} is not known.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{CMP}
+
+\bibitem[Bo]{Bo}
+G.~Boole, \emph{On the comparison of transcendents, with certain applications to the theory of definite integrals}, Philos. Trans. Roy. Soc. London \textbf{147} (1857), 745--803.
+
+\bibitem[CMP]{CMP}
+J.~M.~Carnicer, E.~Mainar, and J.~M.~Pe\~na, \emph{Critical length for design purposes and extended Chebyshev spaces}, Constr. Approx. \textbf{20} (2004), no.~1, 55--71.
+
+\bibitem[Fr]{Fr}
+O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov inequality}, preprint, arXiv:2606.24823 (2026).
+
+\bibitem[Go]{Go}
+G.~M.~Goluzin, \emph{Geometric theory of functions of a complex variable}, Transl. Math. Monogr., vol.~26, Amer. Math. Soc., Providence, RI, 1969.
+
+\bibitem[L1]{L2}
+Curated by Paata Ivanisvili, \emph{The exact $L^2$ form of Tur\'an's lemma and the constant $4$}, companion preprint, version~1, 2026.
+
+\bibitem[L2]{L3}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma for measurable sets: arithmetic progressions and products}, companion preprint, version~1.3, 2026.
+
+\bibitem[La]{La}
+R.~E.~Langer, \emph{On the zeros of exponential sums and integrals}, Bull. Amer. Math. Soc. \textbf{37} (1931), no.~4, 213--239.
+
+\bibitem[Na]{N2}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem[NSV]{NSV}
+F.~Nazarov, M.~Sodin, and A.~Volberg, \emph{The geometric Kannan--Lov\'asz--Simonovits lemma, dimension-free estimates for volumes of sublevel sets of polynomials, and distribution of zeroes of random analytic functions}, preprint, arXiv:math/0108212 (2001).
+
+\bibitem[Ne]{Ne}
+Z.~Nehari, \emph{The Schwarzian derivative and schlicht functions}, Bull. Amer. Math. Soc. \textbf{55} (1949), no.~6, 545--551.
+
+\bibitem[Re]{Re}
+E.~J.~Remez, \emph{Sur une propri\'et\'e extr\'emale des polyn\^omes de Tchebychef}, Commun. Inst. Sci. Math. M\'ec. Univ. Kharkoff Soc. Math. Kharkoff (4) \textbf{13} (1936), no.~1, 93--95.
+
+\bibitem[Tr]{Tr}
+I.~Troch, \emph{On the interval of disconjugacy of linear autonomous differential equations}, SIAM J. Math. Anal. \textbf{12} (1981), no.~1, 78--89.
+
+\bibitem[Tu]{Tu}
+P.~Tur\'an, \emph{Eine neue Methode in der Analysis und deren Anwendungen}, Akad\'emiai Kiad\'o, Budapest, 1953.
+
+\end{thebibliography}
+
+\end{document}

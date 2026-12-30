@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Goluzin: largest quotient left/right side 0.999925
+compression lemma: 16966 cases, violations 0, smallest quotient 1.000019
+Theorem 1.1: largest quotient 0.215; Theorem 1.2: 0.458
