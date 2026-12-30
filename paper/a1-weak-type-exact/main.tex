@@ -43,7 +43,7 @@
 
 \begin{abstract}
 Nazarov, Reznikov, Vasyunin and Volberg introduced the Bellman function $\bB_Q$ of the weak-type $(1,1)$ inequality for dyadic martingale transforms with weights of $A_1$ characteristic at most $Q$. They asked for this function and for the best constant $C(Q)$. We solve the problem for arbitrary finite filtrations. For every $Q>1$ the function is given explicitly in terms of one function of one variable, which is defined by a recursive integral equation; the best constant $C^*(Q)$ is the limit of this function at the end point, and $C^*(Q)=2Q\log Q+o(Q)$ as $Q\to\infty$. This is also the limit of the problem for dyadic cubes in $\R^d$ as $d\to\infty$, that is, the sharp dimension-free result. For fixed $d$ the function is characterized as the least solution of a system of obstacle problems in the plane that is ordered by one parameter, and a recursion converges to it with an explicit error. For every given $Q>1$ this recursion also gives lower and upper bounds that converge to the best constant, with an explicit rate; we do not know a formula for it. For dyadic intervals upper bounds can be certified by finite tables, and lower bounds by finitely many values of a function; for example, $C(2)\ge4.571677$.
-For dyadic intervals we also characterize $C(Q)$, for every $Q>1$, as the only number $c$ for which a concave function on $[0,c]$ with a fixed normalization fits over the Bellman function in a certain way, and this concave function is unique.
+For every $d$ and every $Q>1$ we also characterize the constant as the only number $c$ for which a concave function on $[0,c]$ with a fixed normalization fits over the Bellman function in a certain way; this concave function is unique, and it is given by the values of the Bellman function on one line. Weights with boundedly many nested jumps never give the constant, and near the constant the values of the Bellman function on the diagonal lie between two powers of the distance with exponents strictly between $1$ and $2$.
 The best constant is a continuous function of $Q$, it is strictly smaller than $C^*(Q)$ for every $Q>1$, and we find its behaviour for $Q\to1$ and for $Q\to\infty$. For dyadic intervals $C(Q)=2Q+(\frac16+o(1))(Q-1)^2\log_2^2\frac1{Q-1}$ as $Q\to1$ and $C(Q)=(\frac4{8-e}+o(1))\,Q\log Q$ as $Q\to\infty$. We determine $\bB_Q$ on a part of its domain, and we prove two negative results for every $Q>1$, also in $\R^d$. The main inequality in differential form, with the known boundary values, has a least solution that is different from $\bB_Q$. And $\bB_Q$ is not definable in any o-minimal expansion of the real field; so it is not given by finitely many formulas with algebraic functions, powers, $\exp$, $\log$ and real-analytic functions on compact boxes.
 \end{abstract}
 
@@ -64,7 +64,7 @@ they define $\bB_Q(x)$ as the supremum of $|I|^{-1}\omega\{\psi\ge0\}$ over all 
 \[
 [\omega]_{A_1}\le Q,\qquad\ave{|\vp|\omega}_I=x_3,\qquad\ave\omega_I=x_4,\qquad\inf_I\omega=x_5 .
 \]
-They prove several properties of $\bB_Q$ and then write \cite[\S3.2]{NRVV18}:
+They prove several properties of $\bB_Q$, and in the arXiv version of \cite{NRVV18} (2016, \S3.2, p.~16) they write:
 \begin{quote}
 It would be natural now to solve the corresponding boundary value problem for the Monge--Amp\`ere equation, to find the function $\bB$, as it was done in the unweighted case, and then to find the constant we are interested in:
 \[
@@ -72,6 +72,8 @@ C(Q)=\sup\Bigl\{\frac{|x_2|\bB(x)}{x_3}\colon x_2<0,\ x_3\ge|x_1|x_5,\ x_5\le x_
 \]
 However for now this task is too difficult for us.
 \end{quote}
+The printed article (2018) does not contain this passage. It says (p.~2095): ``Ideally we would like to find the formula for $B$, and therefore for $\bB$'', where $B$ is $\bB$ after a reduction of the number of variables; but ``there are many roadblocks on this path''.
+
 In this paper we solve the problem for arbitrary finite filtrations in place of the dyadic one, and we describe how much of the answer remains true for dyadic intervals and for dyadic cubes in $\R^d$. For these, a part of the answer is negative.
 
 \subsection{The classes}\label{ss:classes}
@@ -244,7 +246,7 @@ C_K\le C^{(d)}(Q)\le C_K\Bigl(1-\sqrt{\tfrac{Q-1}{\vpi K}}\,\Bigr)^{-2}.
 \item[(c)] If $1<Q<Q'$ and $Q'-Q<\vpi Q'$, then $C^{(d)}(Q)\le C^{(d)}(Q')\le C^{(d)}(Q)\Bigl(1-\sqrt{\tfrac{Q'-Q}{\vpi Q'}}\,\Bigr)^{-2}$. In particular $C^{(d)}$ is a continuous function of $Q$.
 \end{enumerate}
 \end{theorem}
-So for every given $Q>1$ the recursion of Theorem~\ref{thm:slope}(b) gives lower and upper bounds that converge to $C^{(d)}(Q)$, with an explicit error: $C_K\le C^{(d)}(Q)\le(1+\epsilon)C_K$ if $K\ge\frac{Q-1}{\vpi}\bigl(1-(1+\epsilon)^{-1/2}\bigr)^{-2}$, that is, after about $2^{d+2}(Q-1)/\epsilon^2$ steps. As in Theorem~\ref{thm:slope} this is a statement about functions on the plane; the error of a discretization is not included. For $d=1$ finite tables are treated in Theorem~\ref{thm:cert}. This is not an equation for $C^{(d)}(Q)$. Part (a) says that $U^{(d)}(\cdot,\cdot,Q)$ does not vanish to a higher order than $2$ at the first zero on the diagonal. For $Q=1$ the order is $2$, since $U(c,c,1)=(1-\frac c2)^2$ for $0\le c\le2$. For $Q>1$ we do not know whether the power $2$ in (a), and with it the rate $K^{-1/2}$, is the best one.
+So for every given $Q>1$ the recursion of Theorem~\ref{thm:slope}(b) gives lower and upper bounds that converge to $C^{(d)}(Q)$, with an explicit error: $C_K\le C^{(d)}(Q)\le(1+\epsilon)C_K$ if $K\ge\frac{Q-1}{\vpi}\bigl(1-(1+\epsilon)^{-1/2}\bigr)^{-2}$, that is, after about $2^{d+2}(Q-1)/\epsilon^2$ steps. As in Theorem~\ref{thm:slope} this is a statement about functions on the plane; the error of a discretization is not included. For $d=1$ finite tables are treated in Theorem~\ref{thm:cert}. This is not an equation for $C^{(d)}(Q)$. Part (a) says that $U^{(d)}(\cdot,\cdot,Q)$ does not vanish to a higher order than $2$ at the first zero on the diagonal. For $Q=1$ the order is $2$, since $U(c,c,1)=(1-\frac c2)^2$ for $0\le c\le2$. For $Q>1$ the power $2$ in (a), and with it the rate $K^{-1/2}$, is not the best one; see Theorem~\ref{thm:struct}.
 
 \smallskip
 \emph{Certificates for dyadic intervals.} Let $d=1$, $Q>1$, $K,n\ge1$, $h>0$, $t_i=ih$ and $p_k=\frac kK$. A \emph{table} is a family of symmetric matrices $X_k(i,j)$, $0\le k\le K$, $0\le i,j\le n$, together with numbers $A_0\ge\dots\ge A_K\ge Q$, such that
@@ -270,17 +272,43 @@ then $C\ge c$.
 \item[(d)] Let $\phi$ be as in \textup{(c)}, and let $F_\phi$ be the function \eqref{eq:Fphi}. It is concave in $a$ and in $b$, and $F_\phi(b,b)=0$ for $b>0$ if and only if $b\ge c$. If $F_\phi(z)$ is at least the right side of \eqref{eq:rec}, formed with $g=U(\cdot,Q)$, whenever $g(z_+)>0$ and $z$ has positive coordinates, then $U(\cdot,Q)\le F_\phi$ and $C\le c$.
 \end{enumerate}
 \end{theorem}
-So for every $c>C(Q)$ a finite table proves $C(Q)\le c$, and for every $c<C(Q)$ finite data prove $C(Q)>c$, since $U(c,c,Q)>0$ exactly for $0\le c<C(Q)$. Part (c) needs only $n-1$ values of $U$; numerical results are in Section~\ref{s:open}. By \eqref{eq:rec} the hypothesis in (d) is equivalent to $U(\cdot,Q)\le F_\phi$. So (d) is a criterion: to use it one needs an upper bound for the gain of the jumps. By \cite{MTS} all this holds for $|\eps_J|\le1$ and for $\eps_J=\pm1$.
+So for every $c>C(Q)$ a finite table proves $C(Q)\le c$, and for every $c<C(Q)$ finite data prove $C(Q)>c$, since $U(c,c,Q)>0$ exactly for $0\le c<C(Q)$. If $Q$ is rational, all these data can be chosen rational; so $C(Q)$ is then a computable number (Remark~\ref{rem:comp}). Part (c) needs only $n-1$ values of $U$; numerical results are in Section~\ref{s:open}. By \eqref{eq:rec} the hypothesis in (d) is equivalent to $U(\cdot,Q)\le F_\phi$. So (d) is a criterion: to use it one needs an upper bound for the gain of the jumps. By \cite{MTS} all this holds for $|\eps_J|\le1$ and for $\eps_J=\pm1$.
 
 \begin{theorem}[a characterization of the constant]\label{thm:exact}
-Let $d=1$, $Q>1$, $g=U^{(1)}(\cdot,Q)$. For $c>0$ let $\mathcal T(c)$ be the set of all continuous, concave, nonincreasing functions $\phi$ on $[0,c]$ with $\phi(0)=\sqrt Q$, $\phi(c)=0$ and $\int_0^c\phi'^2=\frac12$ such that, with $\sigma(a)=\int_a^c\phi'^2$,
+Let $d\ge1$, $Q>1$, $g=U^{(d)}(\cdot,Q)$ and $C=C^{(d)}(Q)$. For $c>0$ let $\mathcal T(c)$ be the set of all continuous, concave, nonincreasing functions $\phi$ on $[0,c]$ with $\phi(0)=\sqrt Q$, $\phi(c)=0$ and $\int_0^c\phi'^2=\frac12$ such that, with $\sigma(a)=\int_a^c\phi'^2$,
 \begin{enumerate}
 \item[(i)] $g(a,b)\le\phi(a)^2-(b-a)\,\sigma(a)$ for $0\le a\le b\le c$;
 \item[(ii)] if $0<a<c$ and $\phi$ is not affine near $a$, then there is $\beta\in[a,c]$ with equality in \textup{(i)} at $b=\beta$.
 \end{enumerate}
-Then $\mathcal T(c)$ is empty for $c\ne C(Q)$, and $\mathcal T(C(Q))$ has exactly one element $\phi$. So $C(Q)=2Q+2C(Q)^2\operatorname{Var}(\phi')$ for this $\phi$, and $C(Q)$ is the supremum of the lower bounds in Theorem~\ref{thm:cert}\textup{(c)}.
+Then the following is true.
+\begin{enumerate}
+\item[(a)] $\mathcal T(c)$ is empty for $c\ne C$, and $\mathcal T(C)$ has exactly one element $\phi$.
+\item[(b)] For this $\phi$ there is equality in \textup{(i)} for $b=C$ and every $a\in[0,C]$. With $\rho(u)=-g(C-u,C)$, a convex function on $[0,C]$,
+\begin{equation}\label{eq:phi}
+\phi(C-u)=u\,\Bigl[\frac{\sqrt Q}C+\int_u^C\sqrt{\Bigl(\frac{\rho(s)}s\Bigr)'}\;\frac{ds}s\Bigr]\qquad(0<u\le C),
+\end{equation}
+and $|\phi'(a)|\to\infty$ as $a\to C$.
+\item[(c)] $C=2Q+2C^2\operatorname{Var}(\phi')$ for this $\phi$, with the variance for the uniform distribution on $[0,C]$. If $d=1$, then $C(Q)$ is the supremum of the lower bounds in Theorem~\ref{thm:cert}\textup{(c)}.
+\end{enumerate}
+The same is true for multipliers $\eps_J=\pm1$.
 \end{theorem}
-So for every given $Q>1$, $C(Q)$ is the only number $c$ for which a concave function fits over $U(\cdot,Q)$ in this way. The relation with the variance does not determine $C(Q)$ by itself, since it holds for every concave $\phi$ with the three normalizations; the content is in (i) and (ii). They contain the values of $U$, that is, of $\bB_Q$. A description of $\phi$ without $U$ is not known.
+So for every given $Q>1$, $C^{(d)}(Q)$ is the only number $c$ for which a concave function fits over $U^{(d)}(\cdot,Q)$ in this way. The relation with the variance does not determine the constant by itself, since it holds for every concave $\phi$ with the three normalizations, and such $\phi$ exist on $[0,c]$ for every $c\ge2Q$; the content is in (i) and (ii). They contain the values of $U^{(d)}$, that is, of $\bB^{(d)}_Q$. By (b) $\phi$ is a transform of the values of $U^{(d)}(\cdot,Q)$ on one line. A description of $\phi$ without $U^{(d)}$ is not known.
+
+The next theorem says how the constant is approached. A jump over $w=Qm$ replaces $\min_J\omega$ by a larger minimum on a child of $J$.
+\begin{theorem}\label{thm:struct}
+Let $d\ge1$, $Q>1$, $\kappa=1-\frac1Q$, $U=U^{(d)}$ and $C=C^{(d)}(Q)$. For $|\eps_J|\le1$ and also for $\eps_J=\pm1$ the following is true.
+\begin{enumerate}
+\item[(a)] For $n\ge0$ let $C_{[n]}$ be the best constant if only those step weights $\omega$ with $[\omega]_{A_1}\le Q$ are used for which $\min_J\omega$ increases at most $n$ times along every decreasing sequence of dyadic cubes $J$. Then $C_{[n]}\to C$ as $n\to\infty$, and
+\[
+C-C_{[n]}>2Q\Bigl(\frac{\kappa^2}{486}\Bigr)^{n+1}\qquad(n=0,1,2,\dots).
+\]
+\item[(b)] There are $1<\gamma_1\le\gamma_2<2$ and $c_1,c_2>0$, depending on $d$ and $Q$, such that
+\[
+c_1(C-c)^{\gamma_2}\le U(c,c,Q)\le c_2(C-c)^{\gamma_1}\qquad(0\le c\le C).
+\]
+\end{enumerate}
+\end{theorem}
+By (a) boundedly many nested jumps never give the constant, and for an error $\epsilon$ at least $c(Q)\log\frac1\epsilon$ of them are needed. This is a statement about the extremal weights; it does not say whether $C^{(d)}(Q)$ has a formula. By (b) the power $2$ in Theorem~\ref{thm:const}(a) is not the best one. By \eqref{eq:errK} $U(C_K,C_K,Q)\le Q(Q-1)/K$ for the numbers $C_K$ in Theorem~\ref{thm:slope}(c); so $C-C_K=O(K^{-1/\gamma_2})$ as $K\to\infty$, with a constant that is not explicit. The proof gives values of $\gamma_1$, $\gamma_2$ that are far from each other. We do not know whether one can take $\gamma_1=\gamma_2$.
 
 \subsection{The boundary value problem in differential form}\label{ss:bvp}
 The main inequality of \cite{NRVV18} (Lemma~3.1 there) compares $\bB(x)$ with the mean of $\bB(x^+)$ and $\bB(x^-)$, where $x_i=\frac12(x^+_i+x^-_i)$ for $i\le4$, $x_5=\min(x_5^+,x_5^-)$ and $|x_2^+-x_2^-|\le|x_1^+-x_1^-|$. If all three points have the same $x_5$, this is concavity along the segments with $|dx_2|\le|dx_1|$; if $x^\pm$ differ only in $x_5$, it is monotonicity in $x_5$. Let $\cF$ be the set of all functions $f\ge0$ on $\Omega$ such that
@@ -356,7 +384,9 @@ In the coordinates \eqref{eq:ab} a step of the filtration moves $z=(a,b)$ along 
 
 \emph{Certificates} (Sections~\ref{ss:cert}, \ref{ss:phi}). A table is a discrete version of the family in Theorem~\ref{thm:slope}(a). Bilinear interpolation keeps the concavity in $a$ and in $b$, and the condition for the jumps has to be checked only at the corners of the cells. For the lower bound in Theorem~\ref{thm:cert}(c) no jump is needed: near the first zero on the diagonal $U(\cdot,Q)$ is estimated from below only by concavity in $a$ and in $b$.
 
-\emph{The characterization of $C(Q)$} (Section~\ref{ss:exact}). For $C'<C(Q)$ we stretch a polygon over the values of $U(\cdot,Q)$ on $[0,C']^2$, always with the largest admissible slope. By Theorem~\ref{thm:cert}(c) it ends between $C'$ and $C(Q)$, and a limit gives $\phi$. The only danger is a loss of $\int\phi'^2$ at the end point; it is excluded by the barrier from the proof of Theorem~\ref{thm:const}. For the converse and the uniqueness, the points of contact and concavity give a lower bound for $U(\cdot,Q)$ beyond the end point of any such $\phi$.
+\emph{Near the vertex $(C,C)$} (Section~\ref{s:vertex}). If $\vp$ and $\psi$ are multiplied by $t$, the value of given data is an affine function of $t$. So $U(\cdot,Q)$ is convex along the rays from the origin, and so are the functions $g_n$ for data with at most $n$ increases of the minimum. Together with the concavity in $a$ and in $b$ this controls the functions on both sides of the first zero $C_n$ on the diagonal, with the same constant. No jump starts at a point with both coordinates larger than $C_{n-1}$, so $g_n(\cdot,b)$ is affine on $[C_{n-1},b]$. One more jump gives a factor $1+\kappa$ in the main term below $C_n$, and so $C_{n+1}>C_n$. For $b>C$ we have $U(a,b,Q)=-p(b)(b-a)$ on $C\le a\le b$, and $p$ is a concave function of $\frac1C-\frac1b$. The exponents in Theorem~\ref{thm:struct}(b) come from two inequalities between the values of $p$ at different scales: $p$ cannot be almost constant, since otherwise a rescaled copy of $U$ is a better barrier; and $p$ cannot be almost linear, since otherwise one jump gives more.
+
+\emph{The characterization of the constant} (Sections~\ref{ss:exact}, \ref{ss:phiC}). For the converse, the points of contact and concavity give a lower bound for $U(\cdot,Q)$ beyond the end point of any $\phi\in\mathcal T(c)$, and this bound shows that $c\le C$. For $c=C$ the same two concavities carry the contact from one point $a$ to the next one; the errors are squares of the oscillation of $\phi'$, and in the limit there is contact at $b=C$ for every $a$. This is a differential equation of first order for $\phi$ with the solution \eqref{eq:phi}. Conversely \eqref{eq:phi} defines an element of $\mathcal T(C)$.
 
 \emph{$Q\to1$} (Section~\ref{s:one}). Near $a=b=2Q$ put $a=2Q(1-u)$, $b=2Q(1-v)$. The unweighted function is $Quv$. A jump that takes $v$ to $2^dv$ with probability $2^{-d}$, and to $0$ otherwise, gains the factor $1+(2^d-1)\kappa(1-u)$, and about $\log\frac1\kappa/(d\log2)$ such jumps are useful. So the slope in $v$ at $v=0$ is larger by a factor $1+K_d\kappa\log\frac1\kappa\,(1-u)$ for $v>0$ than for $v<0$; the gain at $v=0$ is of second order, and it is found from a concavity problem in two variables with the solution $F^*$. The upper bound is an explicit supersolution; its main part is $-\Phi(\pi)$ with an entropy $\Phi(\pi)\approx\pi\log\pi$, $\pi=uv$.
 
@@ -366,7 +396,7 @@ In the coordinates \eqref{eq:ab} a step of the filtration moves $z=(a,b)$ along 
 
 \smallskip
 Section~\ref{s:prelim} contains the general facts and 
-the proofs of Theorems~\ref{thm:slope}, \ref{thm:const}, \ref{thm:cert} and~\ref{thm:exact},
+the proofs of Theorems~\ref{thm:slope}, \ref{thm:const} and~\ref{thm:cert}, and of a part of Theorem~\ref{thm:exact}, Section~\ref{s:vertex} the proof of Theorem~\ref{thm:struct} and the rest of that of Theorem~\ref{thm:exact},
  Section~\ref{s:part} the proof of Theorem~\ref{thm:part}, Section~\ref{s:r} the proofs of Theorems~\ref{thm:r} and~\ref{thm:Ustar}, Section~\ref{s:size} that of Theorem~\ref{thm:size}, and Section~\ref{s:dim} that of Theorem~\ref{thm:dim}. Theorem~\ref{thm:ends} is proved in Sections~\ref{s:one} and~\ref{s:infinity}, Theorem~\ref{thm:loc} in Section~\ref{s:loc}, and Theorem~\ref{thm:def} in Section~\ref{s:def}. Section~\ref{s:open} contains numerical values and open questions; no proof depends on it. All constants $C,c$ are positive; $\log$ is the natural logarithm.
 
 \section{General facts}\label{s:prelim}
@@ -806,46 +836,14 @@ The right side is $\le g(z)$ by \eqref{eq:rec}. If $z$ has positive coordinates,
 The first two statements are Lemma~\ref{lem:Fphi}. So Lemma~\ref{lem:domin} with $f=F_\phi$ gives $g\le F_\phi$. In particular $g(c,c)\le0$, that is, $C\le c$.
 \end{proof}
 
-\subsection{A characterization of the constant}\label{ss:exact}
-We prove Theorem~\ref{thm:exact}. As before $g=U^{(1)}(\cdot,Q)$ and $C=C(Q)$.
-\begin{proof}[Proof of Theorem~\ref{thm:exact}]
-Let $C=C(Q)$. In Steps 1 to 5 we show that $\mathcal T(C)$ is not empty.
+\begin{remark}\label{rem:comp}
+Let $d=1$, and let $Q>1$ be rational. Then $C(Q)$ is a computable number. By Theorem~\ref{thm:cert}(b) $C(Q)$ is the infimum of the upper bounds from rational tables. Let $0<c<C(Q)$ be rational. As $U(c,c,Q)>0$, there are data on a finite tree, with signs $\eps_J=\pm1$, $\E\vp=0$, $\psi_0=-c$, $\E\omega=Q$ and $\min\omega=1$, such that $\E[\omega\one_{\psi\ge0}]-\E|\vp|\omega>0$. Fix the tree, the signs, the set $S$ of the leaves with $\psi\ge0$, and a leaf where $\omega=1$. The conditions $\E\vp=0$ and $\psi\ge0$ on $S$ for $\vp$, and $\omega\ge1$, $\E\omega=Q$, $\ave\omega_J\le Q\omega$ on $J$ for $\omega$ (with $\omega=1$ on the given leaf) are finitely many linear conditions with rational coefficients. So the rational points are dense in the set of all admissible values, and the function $\E[\omega\one_S]-\E|\vp|\omega$, which is a lower bound for the value of the data, is continuous. Hence there are rational data with a positive value, and they prove $C(Q)>c$. The rational tables and the rational data can be enumerated.
+\end{remark}
 
-\emph{Step 1: a taut string on a grid.} Let $0<C'<C$, and let $0<s_1<\dots<s_M=C'$ be nodes with the mesh $h$. A state consists of $t$ ($t=0$ or a node), $\phi_t,\sigma_t>0$ and $q_t\ge0$ with $q_t\phi_t\le\sigma_t$. We start with $(0,\sqrt Q,\frac12,0)$. For $q_t\le q\le\sigma_t/\phi_t$ let $\phi^q(s)=\phi_t-q(s-t)$ and $\sigma^q(s)=\sigma_t-q^2(s-t)$. Call $q$ admissible if $t+\phi_t/q>C'$ and, for every node $s>t$,
-\begin{equation}\label{eq:string}
-g(s,b)\le\phi^q(s)^2-(b-s)\,\sigma^q(s),\qquad s\le b\le C' .
-\end{equation}
-The derivative of the right side in $q$ is $-2(s-t)[\phi_t-q(b-t)]<0$ for these $q$. If $t+\phi_t/q\downarrow C'$, then $\phi^q(C')\to0$, and \eqref{eq:string} fails at $s=b=C'$, because $g(C',C')>0$. So the admissible $q$ form an interval $[q_t,\hat q]$, if $q_t$ is admissible. At the start $\hat q>0$, since $g(s,b)<U^*(s,b,Q)\le Q-\frac{b-s}2$ for $0<s<C$ by Theorem~\ref{thm:dim}(b) and Lemma~\ref{lem:basic}(b). If $\hat q<\sigma_t/\phi_t$, there is equality in \eqref{eq:string} for some node $s$ and some $b=\beta$. The largest such $s$ is the next state, with $\phi_s=\phi^{\hat q}(s)$, $\sigma_s=\sigma^{\hat q}(s)$, $q_s=\hat q$. Here $\phi_s>0$ and $\sigma_s-\hat q\phi_s=\sigma_t-\hat q\phi_t>0$. The slope $\hat q$ is admissible for the new state with strict inequalities, so the next slope is larger. If $\hat q=\sigma_t/\phi_t$ or $t=C'$, we go on with the slope $\sigma_t/\phi_t$ up to the zero $c_M=t+\phi_t^2/\sigma_t>C'$; there $\sigma$ vanishes, too. The result is a function $\phi_M$ as in Theorem~\ref{thm:cert}(c) with $c=c_M$. It satisfies \eqref{eq:string} at all nodes, and at every node $t_i$ where its slope changes there is $\beta_i\in[t_i,C']$ with equality; and $C'<c_M\le c_{i+1}$. So $C'<c_M\le C$ by Theorem~\ref{thm:cert}(c).
-
-\emph{Step 2: the limit.} Let $C'\to C$ and $h\to0$; put $\phi_M=0$ on $[c_M,C]$. As $\int\phi_M'^2=\frac12$, a subsequence converges uniformly to a concave, nonincreasing function $\phi$ on $[0,C]$ with $\phi(0)=\sqrt Q$, $\phi(C)=0$. On $[0,a]$, $a<C$, we have $|\phi_M'|\le\sqrt Q/(c_M-a)$, and the slopes converge almost everywhere. So $\sigma_M(a)=\frac12-\int_0^a\phi_M'^2\to\tilde\sigma(a):=\frac12-\int_0^a\phi'^2$. Let $\varrho=\lim_{a\to C}\tilde\sigma(a)\ge0$ and $\varepsilon(a)=\int_a^C\phi'^2$; so $\tilde\sigma=\varrho+\varepsilon$. By continuity of $g$, (i) holds with $\tilde\sigma$ in place of $\sigma$ for $a<C$, $a\le b\le C$. Near a point $a<C$ of the support of $\phi''$ there are nodes at which the slope of $\phi_M$ changes, for all large $M$; so (ii) holds with $\tilde\sigma$, too. It remains to show that $\varrho=0$.
-
-\emph{Step 3: $g$ on $[C,\infty)^2$.} For $b>C$ the function $g(\cdot,b)$ is affine on $[C,b]$, so
-\begin{equation}\label{eq:affsq}
-g(a,b)=\frac{b-a}{b-C}\,g(C,b),\qquad C\le a\le b,\ b>C .
-\end{equation}
-Let $f$ be the right side for $C<a\le b$, $f(b,a)=f(a,b)$, and $f=g$ outside the open square $(C,\infty)^2$. By concavity and $g(b,b)=0$ we have $f\le g$. We show that $f$ is concave in each variable. For fixed $b>C$, $f$ is affine in $a\in[C,b]$ with the slope $\lambda=-g(C,b)/(b-C)\ge0$, and at $a=C$ the slope does not increase, because $f\le g$ with equality for $a\le C$. For fixed $a>C$ and $b=C+u\ge a$ let $\beta=a-C$ and $G(u)=g(C,C+u)$. Then $f=G(u)(1-\frac\beta u)$, $G$ is concave and $G(0)=0$; so $f''=G''(1-\frac\beta u)+\frac{2\beta}{u^3}(uG'-G)\le0$. At $u=\beta$ the slope is $G(\beta)/\beta$, that is, on the diagonal the slope changes from $\lambda$ to $-\lambda$. So $f$ is concave in $a$ and in $b$. If $z$ is in the open square and $z_+$ is on a horizontal or vertical line through $z$, then $g(z_+)\le0$: use Lemma~\ref{lem:outside}, and for $\min(a_+,b_+)<0$ that $g(z_+)=Q-|x_+|<Q-\frac C2<0$. So Lemma~\ref{lem:domin} applies to $f$ (outside the square $f=g$ satisfies \eqref{eq:rec}), and $g\le f$.
-
-\emph{Step 4: $\varrho=0$.} Suppose that $\varrho>0$. We have $\varepsilon(a)\to0$ as $a\to C$, and $\phi(a)^2\le(C-a)\,\varepsilon(a)$ by the Cauchy--Schwarz inequality. Fix $c_*<C$ with $\varepsilon(c_*)\le\frac\varrho4$. Let $c_*<c_0<C$ and $\delta=\phi(c_0)^2$, with $c_0$ so close to $C$ that $2\delta\le\frac\varrho4(c_0-c_*)$. We claim that
-\begin{equation}\label{eq:strip}
-g(a,b)\le2\delta-\tfrac\varrho4|b-a|\qquad\text{for all }a\in\R,\ b\ge c_0 .
-\end{equation}
-By symmetry let $a\le b$ (if $a>b$, exchange the names; then the smaller coordinate is $\ge c_0$).
-
-If $c_0\le a<C$ and $b\le C$, then (i) gives $g(a,b)\le\delta-\varrho(b-a)$. If $c_*\le a<C$ and $b>C$, then $g(a,a)\ge0$, concavity in $b$ and (i) at $b=C$ give
-\[
-g(a,b)\le\frac{b-a}{C-a}\,g(a,C)\le\frac{b-a}{C-a}\bigl[\phi(a)^2-(C-a)\tilde\sigma(a)\bigr]\le-\varrho(b-a).
-\]
-For $a\to C$ this is also true at $a=C$, and by \eqref{eq:affsq} for $a\ge C$. Let $c_*\le a<c_0$ and $b\le C$. Then $\phi(a)^2\le2\delta+\frac\varrho2(c_0-a)$: if $c_0-a>C-c_0$, use $\phi(a)^2\le(C-a)\frac\varrho4$; if $c_0-a\le C-c_0$, use $\phi(a)\le\phi(c_0)+q(c_0-a)$ with $q=|\phi'(c_0-)|$ and $q^2(C-c_0)\le\varepsilon(c_0)\le\frac\varrho4$. So (i) gives $g(a,b)\le2\delta-\frac\varrho2(b-a)$. Finally let $a<c_*$. We have shown that $g(c_*,b)\le2\delta-\frac\varrho2(b-c_*)$. Since $g(b,b)\ge0$, the mean slope of $g(\cdot,b)$ on $[c_*,b]$ is at least $\frac\varrho2-\frac{2\delta}{b-c_*}\ge\frac\varrho4$. By concavity it is not smaller on $[a,c_*]$. This proves \eqref{eq:strip}.
-
-Now let $\min(a,b)\ge c_0$, and let $(z_i,w_i,m_i)$, $i=1,2$, be the children of $(z,w,m)$. One coordinate of $z_i$ is $\ge c_0$. So by Lemma~\ref{lem:basic}(d), \eqref{eq:strip} and $w_i\ge m_i\ge m$
-\[
-V(z_i,w_i,m_i)\le\frac{w_i}Q\,g(z_i)\le\frac{w_i}Q\,2\delta-\theta m|x_i|,\qquad\theta=\frac\varrho{2Q},
-\]
-and in the same way $V(z,w,m)\le\frac wQ\,2\delta-\theta m|x|$. This is \eqref{eq:scale} with $2\delta$ in place of $\delta$ and $c_0$ in place of $c_1$, and $\theta<1$ does not depend on $c_0$. Only \eqref{eq:scale} was used in Steps 2 to 4 of the proof of Theorem~\ref{thm:const}(a). So we get $C\le c_0+\frac{CA}\theta$ with $A=\frac{4\delta}Q$, that is, $C-c_0\le\frac{8C}\varrho\,\delta$. But $\delta\le(C-c_0)\,\varepsilon(c_0)$. Hence $\varepsilon(c_0)\ge\frac\varrho{8C}$ for all $c_0$ close to $C$, a contradiction. So $\varrho=0$ and $\tilde\sigma=\sigma$.
-
-\emph{Step 5: existence.} So $\int_0^C\phi'^2=\frac12$, and (i), (ii) hold. Hence $\phi\in\mathcal T(C)$. From $C\operatorname{Var}(\phi')=\frac12-\frac QC$ we get $C=2Q+2C^2\operatorname{Var}(\phi')$. By Step 1 the bounds $c_M$ of Theorem~\ref{thm:cert}(c) tend to $C$.
-
-\emph{Step 6: $\mathcal T(c)$ is empty for $c\ne C$.} Let $\phi\in\mathcal T(c)$. By (i) with $b=a\to c$ we have $g(c,c)\le0$, so $c\ge C$. For $b>c$ let
+\subsection{A characterization of the constant, first part}\label{ss:exact}
+We prove two statements of Theorem~\ref{thm:exact}: $\mathcal T(c)$ is empty for $c\ne C$, and, for $d=1$, $C(Q)$ is the supremum of the lower bounds in Theorem~\ref{thm:cert}(c). The rest of the theorem is proved in Section~\ref{ss:phiC}. As before $g=U^{(d)}(\cdot,Q)$ and $C=C^{(d)}(Q)$. Lemma~\ref{lem:outside} and its proof hold for every $d\ge1$.
+\begin{proof}[Proof that $\mathcal T(c)$ is empty for $c\ne C$]
+Let $\phi\in\mathcal T(c)$. By (i) with $b=a\to c$ we have $g(c,c)\le0$, so $c\ge C$. For $b>c$ let
 \[
 q_b=\max_{0\le a\le c}\frac{\phi(a)}{b-a},\qquad\Lambda(a,b)=\sigma(a)-\frac{\phi(a)^2}{b-a},\qquad\lambda(b)=\Lambda(A(b),b),
 \]
@@ -866,16 +864,336 @@ h'(y)=-\sigma(A(y))+q_y^2\,(t-A(y))\ge-\sigma(t)-c\,(q_{b_{k+1}}^2-q_{b_k}^2),
 because $|\phi'|\le q_{b_{k+1}}$ on $(A(y),t)$. Hence $g(t,b_k)\ge h(b_k)-\eta_k\ge\ell(b_k)-e_k-\eta_k$ with $e_k=c\,(b_k-b_{k+1})(q_{b_{k+1}}^2-q_{b_k}^2)$. As $\beta<b_{k+1}<b_k$, concavity in $b$ gives $g(t,b_{k+1})\ge\ell(b_{k+1})-e_k-\eta_k$, and concavity in $a$ between $(t,b_{k+1})$ and the diagonal gives $\eta_{k+1}\le\eta_k+e_k$. The sum of the $e_k$ is at most $c\,q_b^2\max_k(b_k-b_{k+1})$. Refine the partition, and then let $b_0\to\infty$. This proves \eqref{eq:lowphi}.
 
 \emph{Conclusion.} Let $b\downarrow c$. Then $A(b)$ increases to some $A_*\le c$. If $A_*=c$, then $\limsup\lambda(b)\le\lim\sigma(A(b))=0$. If $A_*<c$, then $\frac{\phi(a)}{c-a}\le\frac{\phi(A_*)}{c-A_*}$ for all $a<c$; since $\frac{\phi(a)}{c-a}$ does not decrease in $a$, $\phi$ is affine on $[A_*,c]$, and $\lambda(b)\to\sigma(A_*)-\frac{\phi(A_*)^2}{c-A_*}=0$. Now suppose that $c>C$. By \eqref{eq:lowphi} and Lemma~\ref{lem:outside}, $\lambda(b)\ge\frac12(1-\frac Cb)\ge\frac12(1-\frac Cc)>0$ for all $b>c$, a contradiction. So $c=C$.
-
-\emph{Step 7: $\mathcal T(C)$ has only one element.} Let $\phi_1,\phi_2\in\mathcal T(C)$, with $\sigma_j$, $q_{j,b}$, $\lambda_j$. For $b\to\infty$ we have $\sigma_j(A_j(b))\to\frac12$ and $q_{j,b}^2(b-A_j(b))\to0$; so $\lambda_j(b)=\frac12-\int_b^\infty q_{j,y}^2\,dy$. We construct a continuous function $F$ on $[0,\infty)^2$ that is concave in $a$ and in $b$, with $F(0,b)=Q-\frac b2$, $F(b,b)\ge0$ and
-\begin{equation}\label{eq:F2}
-F(a,b)=\phi_2(a)^2-(b-a)\sigma_2(a)\ \ (0\le a\le b\le C),\qquad F(a,b)=-\lambda_2(b)(b-a)\ \ (C\le a\le b).
-\end{equation}
-Take nodes $0=s_0<\dots<s_M<C$ with $\phi_2(s_1)<\sqrt Q$, and the polygon that is equal to $\phi_2$ at the nodes (nodes at which the slope does not change are omitted), and continue it from $s_M$ with the slope $\sigma^M/\phi_2(s_M)$, where $\sigma^M=\frac12-\int_0^{s_M}$ of the square of its slope. By Jensen's inequality $\sigma^M\ge\sigma_2(s_M)\ge|\phi_2'(s_M-)|\,\phi_2(s_M)$; so this is a function $\phi^M$ as in Theorem~\ref{thm:cert}(c), with a zero $c_M$, and $c_M-s_M=\phi_2(s_M)^2/\sigma^M\le C-s_M$ by the Cauchy--Schwarz inequality. Choose the nodes so that $s_M\to C$ and $\phi^M\to\phi_2$ uniformly. Then the slopes converge almost everywhere, and the numbers $q_b$ of $\phi^M$ converge to $q_{2,b}$ for $b>C$. The functions $F_{\phi^M}$ of \eqref{eq:Fphi} are concave in $a$ and in $b$ (Lemma~\ref{lem:Fphi}) and locally bounded, uniformly in $M$; so they are locally equi-Lipschitz. By the formula for $\lambda_j$, which holds for $\phi^M$ as well, they converge for $a\le b<C$ and for $C\le a\le b$, $b>C$, to the values in \eqref{eq:F2}. So a subsequence converges to a function $F$ as required.
-
-In the proof of \eqref{eq:lowphi} we used only that $g$ is concave in $a$ and in $b$, $g(0,b)=Q-\frac b2$, $g(b,b)\ge0$, and $g(t,\beta)\ge\ell(\beta)$ at the points in (ii). For $\phi=\phi_1$ the function $F$ has these properties, too: by \eqref{eq:F2}, (i) for $\phi_2$ and (ii) for $\phi_1$ we have $F(t,\beta)\ge g(t,\beta)=\ell(\beta)$. Hence $-\lambda_2(b)(b-a)\ge-\lambda_1(b)(b-a)$ for $b>C$ and $a$ close to $b$, that is, $\lambda_2\le\lambda_1$ on $(C,\infty)$. By symmetry $\lambda_1=\lambda_2$, and so $q_{1,b}=q_{2,b}$ for all $b>C$. So both graphs have the same tangent through $(b,0)$ for every $b>C$. A concave function on $[0,C]$ that vanishes at $C$ and does not increase is the infimum of these tangents. Hence $\phi_1=\phi_2$.
 \end{proof}
-The relation $C=2Q+2C^2\operatorname{Var}(\phi')$ does not determine $C(Q)$ by itself: it holds for every concave $\phi$ on an interval $[0,c]$ with $\phi(0)^2=Q$, $\phi(c)=0$, $\int_0^c\phi'^2=\frac12$, and such $\phi$ exist for every $c\ge2Q$. The content of the theorem is in (i) and (ii). They contain the values of $g$, so this is not an equation for $C(Q)$ alone.
+
+\begin{proof}[Proof of the last statement of Theorem~\ref{thm:exact}\textup{(c)}: a taut string on a grid]
+Let $d=1$. Let $0<C'<C$, and let $0<s_1<\dots<s_M=C'$ be nodes with the mesh $h$. A state consists of $t$ ($t=0$ or a node), $\phi_t,\sigma_t>0$ and $q_t\ge0$ with $q_t\phi_t\le\sigma_t$. We start with $(0,\sqrt Q,\frac12,0)$. For $q_t\le q\le\sigma_t/\phi_t$ let $\phi^q(s)=\phi_t-q(s-t)$ and $\sigma^q(s)=\sigma_t-q^2(s-t)$. Call $q$ admissible if $t+\phi_t/q>C'$ and, for every node $s>t$,
+\begin{equation}\label{eq:string}
+g(s,b)\le\phi^q(s)^2-(b-s)\,\sigma^q(s),\qquad s\le b\le C' .
+\end{equation}
+The derivative of the right side in $q$ is $-2(s-t)[\phi_t-q(b-t)]<0$ for these $q$. If $t+\phi_t/q\downarrow C'$, then $\phi^q(C')\to0$, and \eqref{eq:string} fails at $s=b=C'$, because $g(C',C')>0$. So the admissible $q$ form an interval $[q_t,\hat q]$, if $q_t$ is admissible. At the start $\hat q>0$, since $g(s,b)<U^*(s,b,Q)\le Q-\frac{b-s}2$ for $0<s<C$ by Theorem~\ref{thm:dim}(b) and Lemma~\ref{lem:basic}(b). If $\hat q<\sigma_t/\phi_t$, there is equality in \eqref{eq:string} for some node $s$ and some $b=\beta$. The largest such $s$ is the next state, with $\phi_s=\phi^{\hat q}(s)$, $\sigma_s=\sigma^{\hat q}(s)$, $q_s=\hat q$. Here $\phi_s>0$ and $\sigma_s-\hat q\phi_s=\sigma_t-\hat q\phi_t>0$. The slope $\hat q$ is admissible for the new state with strict inequalities, so the next slope is larger. If $\hat q=\sigma_t/\phi_t$ or $t=C'$, we go on with the slope $\sigma_t/\phi_t$ up to the zero $c_M=t+\phi_t^2/\sigma_t>C'$; there $\sigma$ vanishes, too. The result is a function $\phi_M$ as in Theorem~\ref{thm:cert}(c) with $c=c_M$. It satisfies \eqref{eq:string} at all nodes, and at every node $t_i$ where its slope changes there is $\beta_i\in[t_i,C']$ with equality; and $C'<c_M\le c_{i+1}$. So $C'<c_M\le C$ by Theorem~\ref{thm:cert}(c). As $C'<C$ is arbitrary, the supremum of these $c_M$ is $C$.
+\end{proof}
+
+\section{Near the vertex: rays, nested jumps, exponents}\label{s:vertex}
+In this section $d\ge1$, $\vpi=2^{-d}$, $\kappa=1-\frac1Q$, $g=U^{(d)}(\cdot,Q)$, $C=C^{(d)}(Q)$ and $D(b)=g(b,b)$. We prove Theorem~\ref{thm:struct} and the rest of Theorem~\ref{thm:exact}. The word ``admissible'' has one of its two meanings (Section~\ref{s:prelim}); the proofs are the same for both. Let $\mathcal N=\{\min(a,b)\le0\}$ and $\Delta=\{(b,b):b>0\}$. A function on $\R^2$ is called \emph{separately concave} if it is concave in $a$ and in $b$; it is then continuous if it is locally bounded. A \emph{triple} consists of $z,z_+,z_-$ with $z=\vpi z_++(1-\vpi)z_-$ such that the segment from $z_-$ to $z_+$ is admissible. For $z_+-z=(\alpha,\beta)$ we have $\alpha\beta\le0$. So
+\begin{equation}\label{eq:T}
+\text{in a triple at least one coordinate of $z_+$ is $\ge$ the same coordinate of $z$; the same is true for $z_-$.}
+\end{equation}
+
+\subsection{Convexity along rays}\label{ss:rays}
+Let $h$ be a function with
+\begin{equation}\label{eq:hh}
+h\le Q-|x|,\qquad h=Q-|x|\ \text{on }\mathcal N,\qquad h\ge0\ \text{on }\Delta .
+\end{equation}
+For $p\le1$ let $X_p[h]$ be the least separately concave function that is $\ge h$, is equal to $Q-|x|$ on $\mathcal N$, and is $\ge p(Q-1)$ on $\Delta$. It exists, because $Q-|x|$ has these properties. It does not decrease in $p$ and in $h$, and $X_p[h]=X_0[h]$ for $p\le0$. If $h$ is separately concave, then $X_0[h]=h$. If $h_i\uparrow h$ and $p_i\uparrow p$, then
+\begin{equation}\label{eq:Xlim}
+X_{p_i}[h_i]\uparrow X_p[h],
+\end{equation}
+because the limit has the properties that define $X_p[h]$. If $f$ is separately concave and $f=Q-|x|$ on $\mathcal N$, then $f\le Q-|x|$, because for $0<a\le b$ the concave function $f(\cdot,b)$ has the slope $\frac12$ on $(-\infty,0]$.
+
+A function $h$ on $\R^2$ is called \emph{ray-convex} if $t\mapsto h(tz)$ is convex on $(0,\infty)$ for every $z$. The function $Q-|x|$ is ray-convex.
+
+\begin{lemma}\label{lem:rays}
+\begin{enumerate}
+\item[(a)] If $h$ satisfies \eqref{eq:hh} and is ray-convex, then $(p,t)\mapsto X_p[h](tz)$ is convex on $(-\infty,1]\times(0,\infty)$ for every $z$.
+\item[(b)] Let $f$ be separately concave and ray-convex, $f=Q-|x|$ on $\mathcal N$. Then $f$ is concave on all segments with $da\cdot db\le0$, and for $a,b>0$, in the sense of distributions,
+\begin{equation}\label{eq:fab}
+f_{ab}\ge0,\qquad a^2f_{aa}+2ab\,f_{ab}+b^2f_{bb}\ge0 .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $h^0=\max(h,p(Q-1))$ on $\Delta$, $h^0=h$ elsewhere, and let $h^{j+1}(z)$ be the supremum of $\alpha h^j(z_1)+(1-\alpha)h^j(z_2)$ over all $z_1,z_2$ on a horizontal or vertical line and $0\le\alpha\le1$ with $z=\alpha z_1+(1-\alpha)z_2$. Then $h^j\uparrow X_p[h]$. The function $h^0(tz)$ is convex in $(p,t)$. If this is true for $h^j$, then also for $h^{j+1}$: the decompositions of $tz$ are $t$ times those of $z$, so $h^{j+1}(tz)$ is a supremum of functions $\alpha h^j(tz_1)+(1-\alpha)h^j(tz_2)$, which are convex in $(p,t)$.
+
+(b) Let $f_\epsilon(a,b)=\iint f(\lambda_1a,\lambda_2b)\,\varrho_\epsilon(\lambda_1)\varrho_\epsilon(\lambda_2)\,d\lambda_1d\lambda_2$ with a smooth probability density $\varrho_\epsilon$ on $(1-\epsilon,1+\epsilon)$. This function is smooth for $a,b>0$, separately concave and ray-convex, and $f_\epsilon\to f$ locally uniformly. For $f_\epsilon$ the second inequality in \eqref{eq:fab} is the convexity along rays. The first one follows, since $f_{\epsilon,aa},f_{\epsilon,bb}\le0$. So $\alpha^2f_{\epsilon,aa}+2\alpha\beta f_{\epsilon,ab}+\beta^2f_{\epsilon,bb}\le0$ if $\alpha\beta\le0$. For $\epsilon\to0$ we get \eqref{eq:fab} and the concavity of $f$ on these segments in $\{a,b\ge0\}$. A line with the direction $(1,-\mu)$, $0<\mu<\infty$, that meets $\{a,b>0\}$ enters this set at a point $(0,b_0)$ and leaves it at a point $(a_0,0)$. Outside, $f=Q-|x|$ is affine on the line, with the slopes $\pm\frac{1+\mu}2$. Inside, $f$ is concave and $\le Q-|x|$, with equality at the two points, where $Q-|x|$ has the same slopes from inside. So $f$ is concave on the line. If the line does not meet $\{a,b>0\}$, then $f=Q-|x|$ on it.
+\end{proof}
+
+\subsection{Boundedly many jumps}\label{ss:order}
+Let $0\le n<\infty$. \emph{Data of order $\le n$} are given on a finite tree of dyadic cubes, with $\vp$, $\psi$ as before, and with a pair $(w_J,m_J)$, $0<m_J\le w_J\le Qm_J$, for each leaf $J$, the mean and the minimum of a weight on $J$. For a cube $J$ that is not a leaf $w_J$ is the mean and $m_J$ the minimum of the numbers of its children, and we require $w_J\le Qm_J$, and that $m_J$ increases at most $n$ times along every branch of the tree. Let $U_n(z,s)$ be the supremum of $\E[w\one_{\psi\ge0}]-\E[|\vp|w]$ over the data of order $\le n$ that start at $z$ with $m=1$, $w=s$ at the root, and
+\[
+g_n(z)=\sup_{1\le s\le Q}U_n(z,s),\qquad\hat g_n(z)=Q\sup_{1\le s\le Q}\frac{U_n(z,s)}s .
+\]
+A pair at a leaf can be replaced by a step weight on this leaf with one more increase of the minimum (one child gets a larger constant than the others), and a step weight is a choice of pairs with $w_J=m_J$. So $U_n\le U$, and $g_n\uparrow g$, because every finite tree has a finite order. For $n=\infty$ we put $g_\infty=\hat g_\infty=g$; note that $g(z)=Q\sup_sU(z,s)/s$ by Lemma~\ref{lem:basic}(d).
+
+\begin{lemma}\label{lem:order}
+Let $0\le n\le\infty$.
+\begin{enumerate}
+\item[(a)] $g_n$ and $\hat g_n$ are ray-convex, and $g_n(a,b)\le g_n(a-t,b-t)$ for $t\ge0$. We have $\hat g_n(z)>0$ if and only if $g_n(z)>0$; then $\hat g_n(z)\ge g_n(z)$, and otherwise $\hat g_n(z)\le g_n(z)$.
+\item[(b)] $g_n$ is the least separately concave function $f$ with $f=Q-|x|$ on $\mathcal N$, $f\ge0$ on $\Delta$ and, if $n\ge1$,
+\begin{equation}\label{eq:Jn}
+f(z)\ge\vpi y+(1-\vpi)X_{y/Q}[f](z_-)\qquad\text{for all triples with }y>0,
+\end{equation}
+where $y=\hat g_{n-1}(z_+)$ if $n<\infty$, and $y=f(z_+)$ if $n=\infty$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If $\vp$ and $\psi$ are multiplied by $t>0$, the set $\{\psi\ge0\}$ does not change; so the value of given data is an affine function of $t$, and $U_n(tz,s)$ is a supremum of affine functions. If $\psi$ is replaced by $\psi+t$, the set $\{\psi\ge0\}$ does not become smaller. The rest is clear, since $Q/s\ge1$.
+
+(b) Let $Y[f]=\hat g_{n-1}$ for $1\le n<\infty$ and $Y[f]=f$ for $n=\infty$; so $y=Y[f](z_+)$.
+
+\emph{Step 1: $g_n$ has these properties.} For $n=\infty$ let $W_p$ be the functions in \eqref{eq:Upg}. By Proposition~\ref{prop:rec} and its proof $W_p+pQ$ has the properties that define $X_p[g]$. So $W_p+pQ\ge X_p[g]$, and \eqref{eq:Jn} follows from \eqref{eq:rec}. Let $n<\infty$, $0\le p\le1$ and $X^n_p(z)=\sup_s[U_n(z,s)+p(Q-s)]$; so $X^n_0=g_n$. If data of order $\le n$ with $m=1$ are given for all children of a cube, together they are data of order $\le n$. So $X^n_p$ is concave on admissible segments (it is locally bounded and satisfies the inequality of midpoints). It is $\ge g_n$, and $\ge p(Q-1)$ on $\Delta$ (take $\vp=0$, $w=1$). On $\mathcal N$ it is equal to $Q-|x|$: it is not larger, since $w\ge1$ and $p\le1$, and the data in the proof of Lemma~\ref{lem:basic}(b), with $w=1$ on the small set and pairs $(Q,1)$ elsewhere, have order $0$. So $X^n_p\ge X_p[g_n]$. Now let $n\ge1$, and let a triple with $\hat g_{n-1}(z_+)>0$ be given. Take data of order $\le n-1$ at $z_+$ with the value $T>0$ and the mean $s_+$, and data of order $\le n$ at $z_-$ with the value $T_-$ and the mean $s_-$; put $q=T/s_+$. Multiply the first weight by $M=(Q-(1-\vpi)s_-)/(\vpi s_+)\ge1$, and use these data for one child and the second ones for the other children. The mean is $Q$, the minimum is $1$, and the order is $\le n$. So
+\[
+g_n(z)\ge\vpi MT+(1-\vpi)T_-=\vpi\,qQ+(1-\vpi)\bigl[T_-+q(Q-s_-)\bigr].
+\]
+Take the supremum over the data at $z_-$, and then over the data at $z_+$: this gives \eqref{eq:Jn} with $X^n_{y/Q}\ge X_{y/Q}[g_n]$.
+
+\emph{Step 2: the least function with these properties is ray-convex.} The right side of \eqref{eq:Jn} does not decrease in $f$. So the infimum $f_*$ of all functions with these properties has them, too. Let $h_*=Q-|x|$ on $\mathcal N$ and $h_*(a,b)=h_*(b,a)=(1-\frac ab)(Q-\frac b2)$ for $0<a\le b$. This function is ray-convex, it satisfies \eqref{eq:hh}, and $h_*\le f_*$ by concavity between $(0,b)$ and $(b,b)$. For $n=0$ we have $f_*=X_0[h_*]$, which is ray-convex by Lemma~\ref{lem:rays}(a). Let $n\ge1$. Put $h^0=g_{n-1}$ if $n<\infty$, and $h^0=X_0[h_*]$ if $n=\infty$. Then $h^0\le f_*$: for $n<\infty$ we may suppose that (b) is true for $n-1$, and $f_*$ has the property \eqref{eq:Jn} also for $n-1$ in place of $n$, because $\hat g_{n-2}\le\hat g_{n-1}$. Let $h^{i+1}=X_0[Jh^i]$, where
+\[
+Jh(z)=\max\Bigl\{h(z),\ \sup\bigl[\vpi y+(1-\vpi)X_{y/Q}[h](z_-)\bigr]\Bigr\},\qquad y=Y[h](z_+),
+\]
+with the supremum over all triples with this $z$ and with $y>0$. By induction $h^i\le f_*\le Q-|x|$, and $h^i$ is separately concave. We show that $h=h^i$ is ray-convex for all $i$. Suppose that this is true for $h=h^i$. For a fixed triple let $y(t)=Y[h](tz_+)$, a convex function with $y(t)\le Q$. By Lemma~\ref{lem:rays}(a), and because $X_p$ does not decrease in $p$, $\Theta(t)=\vpi y(t)+(1-\vpi)X_{y(t)/Q}[h](tz_-)$ is convex. If $y(t)\le0$, then $y(t)\le h(tz_+)$: this is clear for $n=\infty$, and for $n<\infty$ we have $y(t)\le g_{n-1}(tz_+)\le h(tz_+)$ by (a). As $h$ is concave on admissible segments (Lemma~\ref{lem:rays}(b)), $\Theta(t)\le\vpi h(tz_+)+(1-\vpi)h(tz_-)\le h(tz)$ for these $t$. So $Jh(tz)$ is the maximum of $h(tz)$ and of the supremum of all $\Theta(t)$, without the condition $y(t)>0$. Hence $Jh^i$ is ray-convex, and so is $h^{i+1}$. By \eqref{eq:Xlim} $\sup_ih^i$ has the property \eqref{eq:Jn}. So it is equal to $f_*$.
+
+\emph{Step 3: $f_*\ge g_n$.} By Lemma~\ref{lem:rays} the functions $f_*$ and $X_p[f_*]$ are concave on admissible segments. Let $n=\infty$. Then $X_p[f_*]-pQ$ has the properties that define $W_p[f_*]$ in Section~\ref{ss:rec}, so $W_p[f_*]+pQ\le X_p[f_*]$. Hence $f_*$ satisfies \eqref{eq:rec} if $f_*(z_+)>0$; if $f_*(z_+)=0$, \eqref{eq:rec} is concavity. By Proposition~\ref{prop:rec} $g\le f_*$. Let $n<\infty$. We claim that for all data of order $\le n$ with $m=1$ at the root, the value $T$ and the mean $s$,
+\begin{equation}\label{eq:claimX}
+T+p(Q-s)\le X_p[f_*](z)\qquad(0\le p\le1).
+\end{equation}
+For $p=0$ this is $g_n\le f_*$. We use induction on the depth of the tree.
+For a single leaf, $T=s\one_{y\ge0}-s|x|\le s-|x|$ if $z\in\mathcal N$, and then the left side is $\le Q-|x|$. If $a,b>0$, then $y<0$ and $T=-s|x|$, so the left side is $\le p(Q-1)-|x|$; this is $\le X_p[f_*](z)$, because for $0<a\le b$ the slope of $X_p[f_*](\cdot,b)$ is at most $\frac12$, and $X_p[f_*](b,b)\ge p(Q-1)$; similarly for $a>b$.
+
+Now let the $2^d$ children start at $z_i$, with $m_i$ times data with the minimum $1$, the value $T_i$ and the mean $s_i$. The $z_i$ are on an admissible line, $\min m_i=1$, $s=\vpi\sum m_is_i\le Q$, and
+\[
+T+p(Q-s)=pQ+\vpi\sum_im_i(T_i-ps_i).
+\]
+If $m_i>1$, the data of the child $i$ have order $\le n-1$. If $m_i>1$ and $T_i\le ps_i$, we replace $m_i$ by $1$; the right side does not decrease. If then all $m_i=1$, the right side is $\vpi\sum_i[T_i+p(Q-s_i)]\le\vpi\sum_iX_p[f_*](z_i)\le X_p[f_*](z)$ by induction and concavity. Otherwise the right side is an increasing affine function of the remaining $m_i>1$. We maximize it over these $m_i\ge1$ under the condition $\vpi\sum m_is_i\le Q$. The maximum is attained at a vertex: $m_i=1$ for all $i$ except $i=j$, where $q=T_j/s_j\in(p,1]$ is the largest of these quotients, and $\vpi m_js_j=Q-\vpi\sum_{i\ne j}s_i$. The value there is
+\[
+\vpi\sum_{i\ne j}T_i+q\Bigl(Q-\vpi\sum_{i\ne j}s_i\Bigr)=\vpi\,qQ+\vpi\sum_{i\ne j}\bigl[T_i+q(Q-s_i)\bigr]\le\vpi\,qQ+(1-\vpi)X_q[f_*](z_-),
+\]
+where $z_-$ is the mean of the $z_i$, $i\ne j$; the last step is the induction hypothesis and concavity on the line. As $0<qQ\le\hat g_{n-1}(z_j)$, \eqref{eq:Jn} shows that this is $\le f_*(z)\le X_p[f_*](z)$. This proves \eqref{eq:claimX}, and $g_n=f_*$.
+\end{proof}
+
+\begin{lemma}\label{lem:zero}
+Let $0\le n\le\infty$ and $D_n(b)=g_n(b,b)$, so $D_\infty=D$.
+\begin{enumerate}
+\item[(a)] $D_n$ is convex, continuous and nonincreasing on $[0,\infty)$, $D_n(0)=Q$, and $D_n>0$ on $[0,C_n)$, $D_n=0$ on $[C_n,\infty)$ for a number $C_n$. We have $C_0\le C_1\le\dots$, $C_n\to C_\infty=C$, and $g_n(a,b)\le0$ if $\max(a,b)\ge C_n$.
+\item[(b)] $C_{n-1}\le C_{[n]}\le C_n$ for $n\ge1$, and $C_{[0]}\le C_0$.
+\item[(c)] If $a<a'<b$ and $b>0$, then $\dfrac{g_n(a,b)}{b-a}\le\dfrac{g_n(a',b)}{b-a'}$. If $0<a<b$, then $g_n(a,b)\le D_n(a)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By Lemma~\ref{lem:order} $D_n$ is convex and does not increase, and $0\le D_n\le D$. As $g_n\uparrow g$, $D_n(c)>0$ for every $c<C$ and large $n$; so $C_n\to C$. The last claim is the first part of the proof of Lemma~\ref{lem:outside}, which uses only concavity, symmetry and $D_n=0$ on $[C_n,\infty)$.
+
+(b) For every class of weights the best constant is the infimum of all $c>0$ such that the function $U$ of this class is $\le0$ at $(a,b,s)$ for all $a+b=2c$ and all $s$: multiply $\vp$ and $\psi$ by a constant, as in the proof of Lemma~\ref{lem:basic}(e). For the data of order $\le n$ this is $C_n$: if $a+b=2c\ge2C_n$, then $\max(a,b)\ge C_n$, and $g_n(c,c)>0$ for $c<C_n$. Step weights whose minimum increases at most $n$ times are data of order $\le n$, and data of order $\le n-1$ can be replaced by such step weights with the same value.
+
+(c) The first claim is concavity in $a$ on $[a,b]$ and $D_n(b)\ge0$. For the second one let $h=b-a$. Then $D_n(a)\ge\frac12g_n(a-h,a)+\frac12g_n(a+h,a)$, and here $g_n(a+h,a)=g_n(a,b)$ and $g_n(a-h,a)\ge g_n(a,a+h)=g_n(a,b)$ by symmetry and Lemma~\ref{lem:order}(a).
+\end{proof}
+
+\begin{lemma}[the last step]\label{lem:last}
+Let $0\le n<\infty$, $C'=C_{n-1}$ \textup{(}$C_{-1}=0$\textup{)}, and suppose that $C_n>C'$. Let $F(b)=g_n(C',b)$ for $b\ge C'$. Then $C_n$ is the only zero of $F$, and
+\begin{equation}\label{eq:last}
+g_n(a,b)=D_n(b)+(b-a)P(b)\quad(C'\le a\le b,\ b>C'),\qquad P(b)=\frac{F(b)-D_n(b)}{b-C'} .
+\end{equation}
+So $g_n(\cdot,b)$ is affine on $[C',b]$. On $(C',C_n)$ we have $D_n'=-2P$, and $P$ is concave.
+\end{lemma}
+\begin{proof}
+$F$ is concave, $F(C')=D_n(C')>0$, and $F(b)\le Q-\frac{b-C'}2\to-\infty$. So $F$ has exactly one zero $c_1>C'$; $F>0$ on $[C',c_1)$ and $F<0$ on $(c_1,\infty)$. Let $\hat D=0$ on $[c_1,\infty)$,
+\[
+\hat D(b)=2(b-C')^2\int_b^{c_1}\frac{F(t)}{(t-C')^3}\,dt\quad(C'<b\le c_1),\qquad\hat P(b)=\frac{F(b)-\hat D(b)}{b-C'}\quad(b>C').
+\]
+Let $\hat g(a,b)=\hat g(b,a)=\hat D(b)+(b-a)\hat P(b)$ for $C'\le a\le b$, $b>C'$, and $\hat g=g_n$ outside the set $R=\{a,b>C'\}$. For $a=C'$ both definitions give $F(b)$.
+
+\emph{Step 1: $\hat g\le g_n$.} By concavity in $a$ on $[C',b]$, $g_n(b-h,b)\ge D_n(b)+hP(b)$ and $g_n(b+h,b)=g_n(b,b+h)\ge D_n(b+h)+hP(b+h)$ for small $h>0$. Since $D_n(b)\ge\frac12g_n(b-h,b)+\frac12g_n(b+h,b)$, we get $D_n(b)-D_n(b+h)\ge h(P(b)+P(b+h))$. Hence $D_n'\le-2P$ almost everywhere, that is, $\bigl(D_n(b)(b-C')^{-2}\bigr)'\le-2F(b)(b-C')^{-3}$. Integration from $b$ to $c_1$ gives $D_n\ge\hat D$ on $(C',c_1]$; on $[c_1,\infty)$ this is clear. As $\hat g(a,b)=\frac{(b-a)F(b)+(a-C')\hat D(b)}{b-C'}$, concavity in $a$ gives $\hat g\le g_n$.
+
+\emph{Step 2: $\hat g$ is separately concave.} By symmetry it is enough to consider $\hat g(a,\cdot)$. For $a\le C'$ this is $g_n(a,\cdot)$. Let $a>C'$. On $(-\infty,C']$ it is $g_n(a,\cdot)$. On $[C',a]$ it is affine with the end values $F(a)=g_n(a,C')$ and $\hat D(a)\le D_n(a)$; so its slope is at most the left derivative of $g_n(a,\cdot)$ at $C'$. On $[a,\infty)$:
+\begin{itemize}
+\item On $(C',c_1)$ we have $\hat D'=-2\hat P$. From $F=\hat D+(b-C')\hat P$ we get $(b-C')\hat P'=F'+\hat P$, and then $(b-C')\hat P''=F''\le0$, as measures. So $\hat P$ is concave there, and $\partial_b^2\hat g=\hat D''+2\hat P'+(b-a)\hat P''=(b-a)\hat P''\le0$.
+\item On $(c_1,\infty)$, with $t=b-C'$ and $\alpha=a-C'\le t$, $\hat g(a,b)=(1-\frac\alpha t)F(b)$ and $\partial_b^2\hat g=(1-\frac\alpha t)F''+\frac{2\alpha}{t^3}(tF'-F)\le0$, because $tF'(b)-F(b)\le-F(C')\le0$.
+\item At $b=c_1>a$ we have $F=\hat D=\hat P=0$, and the one-sided derivatives of $\hat g(a,\cdot)$ are $\frac{c_1-a}{c_1-C'}F'(c_1\mp)$. They do not increase, because $F$ is concave.
+\item At $b=a$ the slope from the left is $-\hat P(a)$. From the right it is $\hat D'(a)+\hat P(a)=-\hat P(a)$ if $a<c_1$, and $\hat P(a)=\frac{F(a)}{a-C'}\le0\le-\hat P(a)$ if $a\ge c_1$.
+\end{itemize}
+
+\emph{Step 3: $\hat g\ge g_n$.} We have $\hat g=Q-|x|$ on $\mathcal N$, since $\mathcal N$ does not meet $R$, and $\hat g\ge0$ on $\Delta$, since $\hat D\ge0$. For $n=0$ the claim follows from Lemma~\ref{lem:order}(b). Let $n\ge1$, and let a triple with $y=\hat g_{n-1}(z_+)>0$ be given. Then $g_{n-1}(z_+)>0$, and both coordinates of $z_+$ are $<C_{n-1}=C'$ by Lemma~\ref{lem:zero}(a). By \eqref{eq:T} $z\notin R$. So
+\[
+\hat g(z)=g_n(z)\ge\vpi y+(1-\vpi)X_{y/Q}[g_n](z_-)\ge\vpi y+(1-\vpi)X_{y/Q}[\hat g](z_-).
+\]
+Hence $\hat g\ge g_n$ by Lemma~\ref{lem:order}(b). So $\hat g=g_n$, $D_n=\hat D$ and $C_n=c_1$.
+\end{proof}
+For $n=0$ we have $C'=0$ and $F(b)=Q-\frac b2$. So $C_0=2Q$, $D_0(b)=\frac{(2Q-b)^2}{4Q}$ and $g_0(a,b)=\frac{(2Q-a)(2Q-b)}{4Q}$ on $[0,2Q]^2$.
+
+\begin{proposition}\label{prop:corner}
+Let $n$, $C'$, $P$ be as in Lemma~\ref{lem:last}, and $k=-P'(C_n-)$. Then $k>0$, and
+\begin{align}
+g_n(a,b)&\ge k(C_n-b)(b-a)&&\text{for }C'\le a\le b,\ b>C',\label{eq:kl}\\
+g_n(a,b)&\le k(C_n-a)(C_n-b)&&\text{for }C'\le a\le b\le C_n.\label{eq:ku}
+\end{align}
+\end{proposition}
+\begin{proof}
+By the proof of Lemma~\ref{lem:last} $k=-F'(C_n-)/(C_n-C')$, and this is positive, since $F$ is concave, $F>0$ on $[C',C_n)$ and $F(C_n)=0$. $P$ is concave on $(C',C_n)$ and $P(C_n)=0$, so $P(b)\le k(C_n-b)$, $D_n(b)=2\int_b^{C_n}P\le k(C_n-b)^2$, and \eqref{eq:ku} follows from \eqref{eq:last}.
+
+Let $C'<a<b<C_n$. Here $\partial_a^2g_n=0$, $\partial_a\partial_bg_n=-P'(b)$ and $\partial_b^2g_n=(b-a)P''(b)$. By \eqref{eq:fab} $P'\le0$ and $b^2(b-a)P''\ge2ab\,P'(b)\ge-2abk$, since $P'\ge P'(C_n-)=-k$. So $\partial_b^2g_n(a,\cdot)\ge-2k$ on $(a,C_n)$. Moreover $g_n(a,C_n)=0$ and $\partial_bg_n(a,C_n-)=(C_n-a)P'(C_n-)=-k(C_n-a)$. Hence $g_n(a,b)\ge k(C_n-a)(C_n-b)-k(C_n-b)^2$, which is \eqref{eq:kl}. For $a=C'$ use continuity.
+
+Let $C'<a<C_n<b$, and $r(t)=g_n(ta,tC_n)=D_n(tC_n)+t(C_n-a)P(tC_n)$ for $t<1$ close to $1$. So $r(1)=0$ and $r'(1-)=-kC_n(C_n-a)$. As $r$ is convex, $r(t)\ge-(t-1)kC_n(C_n-a)$ for $t>1$. By \eqref{eq:last} $r(t)=t(C_n-a)\frac{F(tC_n)}{tC_n-C'}$ for $t>1$. With $t=b/C_n$ we get $\frac{F(b)}{b-C'}\ge-kC_n\frac{b-C_n}b\ge-k(b-C_n)$, and \eqref{eq:last} gives \eqref{eq:kl} for all $a\in[C',b]$.
+\end{proof}
+
+For later use we note the gain of one jump to the diagonal. Let $f$ be separately concave, let $a_1<b$, $b>0$, and suppose that $f(a_1,b)\ge y>0$ and $f(z)\ge\vpi y+(1-\vpi)X_{y/Q}[f](b,b)$ for the triple $z_+=(a_1,b)$, $z_-=(b,b)$, $z=(b-\vpi(b-a_1),b)$. Then
+\begin{equation}\label{eq:gain}
+f\bigl(\tfrac{a_1+b}2,b\bigr)\ge\tfrac12(1+\kappa)\,y .
+\end{equation}
+Indeed $X_{y/Q}[f](b,b)\ge\frac yQ(Q-1)=\kappa y$, so $f(z)\ge(\vpi+(1-\vpi)\kappa)y$. Since $\vpi\le\frac12$, the point $(\frac{a_1+b}2,b)$ is $\frac{(1/2-\vpi)z_++(1/2)z}{1-\vpi}$, and concavity gives \eqref{eq:gain}. Without the jump, and with the value $0$ at $(b,b)$, concavity gives only $\frac12y$.
+
+\begin{proposition}\label{prop:levels}
+$C_0=2Q$, and $C_{n+1}-C_n>\frac{\kappa^2}{66}(C_n-C_{n-1})$ for all $n\ge0$.
+\end{proposition}
+\begin{proof}
+We use induction; so let $C_n>C_{n-1}$, which is true for $n=0$. Let $C'=C_{n-1}$, $s=C_n-C'$, let $k$ be as in Proposition~\ref{prop:corner}, $f=g_{n+1}\ge g_n$, $t=\frac{\kappa s}9$, $b=C_n-t$ and $a=\frac{C'+b}2=C_n-\frac{s+t}2$. By \eqref{eq:kl} $y:=g_n(C',b)\ge kt(s-t)>0$. By Lemma~\ref{lem:order} $f$ satisfies \eqref{eq:Jn} with $\hat g_n(C',b)\ge y$ in place of $y$, and the right side does not decrease in $y$. So \eqref{eq:gain} with $a_1=C'$ gives
+\[
+f(a,C_n-t)\ge\tfrac12(1+\kappa)\,kt(s-t),
+\]
+and by \eqref{eq:kl} $f(a,C_n+t)\ge g_n(a,C_n+t)\ge-kt(C_n+t-a)=-\frac12kt(s+3t)$. Let $0<v<t$. By concavity of $f(a,\cdot)$
+\begin{align*}
+2t\,f(a,C_n+v)&\ge(t-v)f(a,C_n-t)+(t+v)f(a,C_n+t)\\
+&\ge\tfrac12kt\bigl\{t\bigl[(1+\kappa)(s-t)-(s+3t)\bigr]-v\bigl[(1+\kappa)(s-t)+(s+3t)\bigr]\bigr\}.
+\end{align*}
+The first square bracket is $\kappa s-(4+\kappa)t\ge\kappa s-5t=\frac49\kappa s$, and the second one is $(2+\kappa)s+(2-\kappa)t\le\frac{28}9s$. So $f(a,C_n+v)>0$ for $v=\frac{\kappa^2s}{66}<\frac{\kappa s}9\cdot\frac{4\kappa}{28}$. By Lemma~\ref{lem:zero}(a), applied to $f$, $C_n+v<C_{n+1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:struct}\textup{(a)}]
+By Proposition~\ref{prop:levels} $C_{n+1}-C_n>\bigl(\frac{\kappa^2}{66}\bigr)^{n+1}2Q$ for $n\ge0$. By Lemma~\ref{lem:zero} $C_{[n]}\le C_n$ and $C_{n+1}\le C$. Hence $C-C_{[n]}\ge C_{n+1}-C_n$, and this is more than the claim (with $66$ in place of $486$). Moreover $C_{[n]}\ge C_{n-1}\to C$.
+\end{proof}
+
+\subsection{Beyond the vertex}\label{ss:beyond}
+We turn to $g=g_\infty$. For $b>C$ let
+\[
+p(b)=-\frac{g(C,b)}{b-C},\qquad\zeta_b=\frac1C-\frac1b\in\bigl(0,\tfrac1C\bigr).
+\]
+The functions of $b$ in this subsection are also regarded as functions of $\zeta=\zeta_b$.
+
+\begin{lemma}\label{lem:p}
+We have $g(a,b)=-p(b)(b-a)$ for $C\le a\le b$, $b>C$, and $g(a,b)\le-p(b)(b-a)$ for $a\le C<b$. As a function of $\zeta$, $p$ is concave and nondecreasing on $(0,\frac1C)$, and $0<p<\frac12$.
+\end{lemma}
+\begin{proof}
+Let $F(b)=g(C,b)$. It is concave, and $F\le0=F(C)$ on $[C,\infty)$. Let $\hat g(a,b)=\hat g(b,a)=\frac{b-a}{b-C}F(b)$ for $C\le a\le b$, $b>C$, and $\hat g=g$ outside $R=\{a,b>C\}$. As $D=0$ on $[C,\infty)$, concavity in $a$ gives $\hat g\le g$. The function $\hat g$ is separately concave: let $a>C$; on $(-\infty,C]$ $\hat g(a,\cdot)$ is $g(a,\cdot)$; on $[C,a]$ it is affine from $F(a)=g(a,C)$ to $0$, and since $\hat g\le g$, its slope is at most the left derivative of $g(a,\cdot)$ at $C$; on $[a,\infty)$ it is concave by the formula for $\partial_b^2\hat g$ in the proof of Lemma~\ref{lem:last}, now with $tF'(b)-F(b)\le-F(C)=0$, $t=b-C$; and at $b=a$ the slopes are $-\frac{F(a)}{a-C}\ge0$ and $\frac{F(a)}{a-C}\le0$. If $y=\hat g(z_+)>0$ in a triple, then $g(z_+)>0$, both coordinates of $z_+$ are $<C$ by Lemma~\ref{lem:zero}(a), and $z\notin R$ by \eqref{eq:T}. So $\hat g(z)=g(z)$, and \eqref{eq:Jn} (with $n=\infty$) for $\hat g$ follows from that for $g$. By Lemma~\ref{lem:order}(b) $\hat g\ge g$. So $\hat g=g$. The second claim is Lemma~\ref{lem:zero}(c) with $a'=C$.
+
+Let $0<\varrho<1$. By Lemma~\ref{lem:order}(a) $g(\varrho t,t)=-(1-\varrho)\,t\,p(t)$ is convex in $t\in(C/\varrho,\infty)$. So $t\,p(t)$ is concave on $(C,\infty)$, and then $p$ is a concave function of $\frac1t$, that is, of $\zeta$. From $(1-\frac Cb)(Q-\frac b2)\le g(C,b)\le Q-\frac{b-C}2$ we get $\frac12-\frac Q{b-C}\le p(b)\le\frac12-\frac Qb$. So $p<\frac12$ and $p\to\frac12$ as $b\to\infty$. A concave function that is smaller than its limit at the right end does not decrease. Moreover $p\ge0$, since $F\le0$. If $p$ had a zero $\zeta_1$, then $p=0$ on $(0,\zeta_1]$, and $p\le0$ everywhere by concavity, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:support}
+Let $b_2>C$, $\zeta_2=\zeta_{b_2}$, and let $p_2'\ge0$ be a supergradient of $p$, as a function of $\zeta$, at $\zeta_2$. If $0<a<b$ and $ab_2\ge Cb$, then, with $\zeta_b=\frac1C-\frac1b$ also for $b\le C$,
+\begin{equation}\label{eq:support}
+g(a,b)\ge-(b-a)\bigl[p(b_2)-(\zeta_2-\zeta_b)\,p_2'\bigr].
+\end{equation}
+In particular $g(a,b)\ge-(b-a)\,p(b_2)$ if $b\le b_2$.
+\end{lemma}
+\begin{proof}
+Let first $ab_2>Cb$ and $\varrho=\frac ab$. As $t\mapsto g(\varrho t,t)$ is convex on $(0,\infty)$, so is $H(x)=x\,g(\frac\varrho x,\frac1x)$. By Lemma~\ref{lem:p} $H(x)=-(1-\varrho)\,p(\frac1x)$ for $x<\frac\varrho C$, and $x_2=\frac1{b_2}$ is such a point. Since $\zeta$ and $x$ have the sum $\frac1C$, $(1-\varrho)p_2'$ is a subgradient of $H$ at $x_2$. So $H(\frac1b)\ge-(1-\varrho)p(b_2)+(1-\varrho)p_2'\bigl(\frac1b-\frac1{b_2}\bigr)$. Multiply by $b$. If $ab_2=Cb$, use continuity.
+\end{proof}
+
+\begin{lemma}[comparison with a rescaled copy]\label{lem:rescaled}
+Let $0<a_0<C$, $\eta,\Lambda>0$, and $g(a,b)\le\eta-\Lambda(b-a)$ for all $a\le a_0\le b$. Then $C\le a_0+\dfrac{C\eta}{2\Lambda}$.
+\end{lemma}
+\begin{proof}
+Let $\mu=\frac{2\Lambda}\eta$, $\hat z=\mu(z-(a_0,a_0))$, $\tilde g(z)=\eta\,g(\hat z)$, $M=\{\min(a,b)\le a_0\}$ and $R=\{a,b>a_0\}$. On $M$ we have $\tilde g=\eta\bigl(Q-\mu\frac{|a-b|}2\bigr)=Q\eta-\Lambda|a-b|$. Let $M'$ be the part of $M$ with $\max(a,b)\ge a_0$; there $g\le\eta-\Lambda|a-b|\le\tilde g$. Let $f=\min(g,\tilde g)$ on $R$ and $f=g$ outside $R$. On a line $b=\mathrm{const}>a_0$ we have $f=\min(g,\tilde g)$, because $g\le\tilde g$ on $M'$; on the lines $b\le a_0$ we have $f=g$. So $f$ is separately concave. Moreover $f=Q-|x|$ on $\mathcal N$, and $f\ge0$ on $\Delta$. We show that $f$ satisfies \eqref{eq:Jn} with $n=\infty$. Let $y=f(z_+)>0$ in a triple.
+
+If $f(z)=g(z)$, the inequality follows from that for $g$, since $f\le g$. Let $z\in R$ and $f(z)=\tilde g(z)$. By \eqref{eq:T} $z_+$ and $z_-$ are in $R\cup M'$. So $y\le\tilde y:=\tilde g(z_+)\le Q\eta$. The inequality \eqref{eq:Jn} for $g$ at $\hat z$, multiplied by $\eta$, is
+\[
+\tilde g(z)\ge\vpi\tilde y+(1-\vpi)\widetilde X(z_-),\qquad\widetilde X(z')=\eta\,X_{\tilde y/(\eta Q)}[g](\hat z') .
+\]
+The function $\widetilde X$ is separately concave, it is $\ge\tilde g$, equal to $Q\eta-\Lambda|a-b|$ on $M$, and $\ge\kappa\tilde y$ at $(b,b)$, $b>a_0$. It remains to show that $X_{y/Q}[f](z_-)\le\widetilde X(z_-)$. First, $X_{y/Q}[g]\le g+\kappa y$, because $\min(g+\kappa y,\,Q-|x|)$ has the properties that define $X_{y/Q}[g]$. So on $M'$
+\begin{equation}\label{eq:onM}
+X_{y/Q}[g]\le\eta-\Lambda|a-b|+\kappa Q\eta=Q\eta-\Lambda|a-b|=\widetilde X .
+\end{equation}
+Let $Y=\min(X_{y/Q}[g],\widetilde X)$ on $R$ and $Y=X_{y/Q}[g]$ outside $R$. As for $f$, \eqref{eq:onM} shows that $Y$ is separately concave. Also $Y\ge f$, $Y=Q-|x|$ on $\mathcal N$, and $Y\ge\kappa y$ on $\Delta$. So $X_{y/Q}[f]\le Y$, and $Y(z_-)\le\widetilde X(z_-)$, by the definition of $Y$ if $z_-\in R$ and by \eqref{eq:onM} if $z_-\in M'$.
+
+By Lemma~\ref{lem:order}(b) $g\le f$. So $g\le\tilde g$ on $R$, and $D(b)\le\eta D(\mu(b-a_0))=0$ if $b\ge a_0+\frac C\mu$. Hence $C\le a_0+\frac C\mu$.
+\end{proof}
+
+\begin{proposition}\label{prop:pdown}
+Let $\epsilon=\frac1{2C+7}$. Then $p(C+v)\le(1-\epsilon)\,p(C+11v)$ for $0<v\le\frac C4$. Hence there are $K<\infty$ and $\eta_1>0$ with $p(C+v)\le Kv^{\eta_1}$ for $0<v\le\frac C4$.
+\end{proposition}
+\begin{proof}
+Let $p_0=p(C+11v)$, and suppose that $p(C+v)>(1-\epsilon)p_0$. Let $b'=C+v$, $b''=C+3v$ and $a_0=C-v$.
+
+Let $C-2v\le a\le a_0\le b\le b'$. By Lemma~\ref{lem:p} $g(a,b')\le-(1-\epsilon)p_0(b'-a)$. By Lemma~\ref{lem:support} with $b_2=C+11v$, $g(a,b'')\ge-p_0(b''-a)$; here $(C-2v)(C+11v)\ge C(C+3v)$, because $22v\le6C$. Let $\theta=\frac{b'-b}{b''-b'}\in[0,1]$. As $g(a,\cdot)$ is concave, $g(a,b)\le(1+\theta)g(a,b')-\theta g(a,b'')$. Since $(1+\theta)(b'-a)-\theta(b''-a)=b-a$ and $b'-a\le b-a+2v$, we get
+\begin{equation}\label{eq:near}
+g(a,b)\le-p_0(b-a)+(1+\theta)\epsilon p_0(b'-a)\le4\epsilon p_0v-(1-2\epsilon)p_0(b-a).
+\end{equation}
+For $a<C-2v$ and $a_0\le b\le b'$ Lemma~\ref{lem:zero}(c) and \eqref{eq:near} at $(C-2v,b)$ give $g(a,b)\le-(1-6\epsilon)p_0(b-a)$, because $b-(C-2v)\ge v$. For $a\le a_0$ and $b\ge b'$ we have $g(a,b)\le-p(b)(b-a)\le-(1-\epsilon)p_0(b-a)$. So Lemma~\ref{lem:rescaled} applies with $\eta=4\epsilon p_0v$ and $\Lambda=(1-6\epsilon)p_0>0$. It gives $v=C-a_0\le\frac{2C\epsilon v}{1-6\epsilon}$, that is, $\epsilon\ge\frac1{2C+6}$, a contradiction. Iterate the inequality, and use $p<\frac12$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:struct}\textup{(b)}, upper bound]
+Let $0<u\le\frac C{20}$ and $a=C-u$. By Lemma~\ref{lem:zero}(a) $g(a,C)\le0$. By Lemma~\ref{lem:support} with $b_2=C+5u$, $g(a,C+u)\ge-2u\,p(C+5u)$, since $(C-u)(C+5u)\ge C(C+u)$. As $g(a,\cdot)$ is concave, $D(a)=g(a,a)\le2g(a,C)-g(a,C+u)\le2u\,p(C+5u)$. With Proposition~\ref{prop:pdown} we get $D(C-u)\le K'u^{1+\eta_1}$. For larger $u$ use $D\le Q$. So $\gamma_1=1+\eta_1$ is possible.
+\end{proof}
+
+\begin{proposition}\label{prop:pup}
+Let $\pi(\zeta)=p/\zeta$, which does not increase in $\zeta$, and $\epsilon=\frac{\kappa^2}{1000}$. Then $\pi(\zeta/2)\ge(1+\epsilon)\pi(\zeta)$ for $0<\zeta<\frac1C$. Hence $p\ge c\,\zeta^{1-\epsilon'}$ with $\epsilon'=\log_2(1+\epsilon)\in(0,1)$ and some $c>0$.
+\end{proposition}
+\begin{proof}
+Let $0<\zeta_1<\frac1C$, $\zeta_2=\zeta_1/2$, $m=\pi(\zeta_1)$, and suppose that $\pi(\zeta_2)<(1+\epsilon)m$. For a supergradient $p_2'$ at $\zeta_2$ we have $p_2'\ge\frac{p(\zeta_1)-p(\zeta_2)}{\zeta_1-\zeta_2}\ge(1-\epsilon)m$, and $p(\zeta_2)\le(1+\epsilon)m\zeta_2$. Let $G=C^2\zeta_2<\frac C2$. The number $b_2$ with $\zeta_{b_2}=\zeta_2$ is $\frac{C^2}{C-G}\ge C+G$, and $ab_2\ge Cb$ means $a\ge b(1-\frac GC)$. By Lemma~\ref{lem:support}
+\begin{equation}\label{eq:pim}
+g(a,b)\ge-(b-a)\,m\,\bigl[2\epsilon\zeta_2+(1-\epsilon)\zeta_b\bigr]\qquad\text{if }b\le b_2,\ b(1-\tfrac GC)\le a<b .
+\end{equation}
+Let $t=\frac{\kappa G}{10}$, $w=\frac{\kappa G}{20}$, $k=\frac m{C^2}$ and $y=g(C-G,C-t)$. For $b=C-t$ we have $-\zeta_b\ge\frac t{C^2}$, so \eqref{eq:pim} gives $y\ge k(G-t)[(1-\epsilon)t-2\epsilon G]>0$. By \eqref{eq:Jn} with $n=\infty$ and \eqref{eq:gain} with $f=g$, $a_1=C-G$, $b=C-t$,
+\[
+g(C-u,C-t)\ge\tfrac12(1+\kappa)y,\qquad u=\tfrac{G+t}2 .
+\]
+On the other hand $u+w\le G$ and $C+w\le b_2$, and $0<\zeta_b\le\frac w{C^2}$ for $b=C+w$; so by \eqref{eq:pim} $-g(C-u,C+w)\le k(u+w)(2\epsilon G+w)$. Since $g(C-u,C)\le0$, concavity of $g(C-u,\cdot)$ gives
+\[
+g(C-u,C-t)\le\frac tw\bigl(-g(C-u,C+w)\bigr)\le kt(u+w)\Bigl(1+\frac{2\epsilon G}w\Bigr).
+\]
+We compare the two estimates and divide by $\frac12ktG$:
+\[
+(1+\kappa)\bigl(1-\tfrac\kappa{10}\bigr)\bigl(1-\epsilon-\tfrac\kappa{50}\bigr)\le\bigl(1+\tfrac\kappa5\bigr)\bigl(1+\tfrac\kappa{25}\bigr).
+\]
+The left side is at least $(1+\kappa)(1-0.121\,\kappa)\ge1+0.75\,\kappa$, and the right side is at most $1+0.25\,\kappa$, a contradiction. The last claim follows by iteration, since $\pi$ does not increase.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:struct}\textup{(b)}, lower bound]
+Let $\epsilon_2=\frac1{2C+7}$, let $J$ be such that $(1-\epsilon_2)^J\le\frac12$, and let $0<v\le\frac C{4\cdot11^J}$. Put $b_0=C+11^Jv$, $\zeta_0=\zeta_{b_0}$, $b_2=C+v$. By Proposition~\ref{prop:pdown} $p(b_2)\le\frac12p(b_0)$. So a supergradient $p_2'$ at $\zeta_2=\zeta_{b_2}$ satisfies $p_2'\ge\frac{p(b_0)-p(b_2)}{\zeta_0-\zeta_2}\ge\frac{p(b_0)}{2\zeta_0}$. Let $b=\frac C{1+2C\zeta_0}$, so that $\zeta_b=-2\zeta_0$, and $a=\frac{Cb}{b_2}$. By Lemma~\ref{lem:zero}(c) and Lemma~\ref{lem:support}
+\[
+D(a)\ge g(a,b)\ge(b-a)\bigl[2\zeta_0p_2'-p(b_2)\bigr]\ge\tfrac12(b-a)\,p(b_0).
+\]
+Here $\frac v{2C^2}\le\zeta_0\le\frac{11^Jv}{C^2}<\frac1C$; so $b\ge\frac C3$, $\frac v6\le b-a=\frac{bv}{C+v}\le v$, and $C-a\le2C^2\zeta_0+v\le K_3v$ with $K_3=2\cdot11^J+1$. By Proposition~\ref{prop:pup} $p(b_0)\ge c\,\zeta_0^{1-\epsilon'}$. Since $D$ does not increase, $D(C-K_3v)\ge D(a)\ge c'v^{2-\epsilon'}$. This proves the lower bound for $c$ near $C$, with $\gamma_2=2-\epsilon'$; for the other $c\in[0,C)$ $D$ has a positive lower bound. The two bounds give $\gamma_1\le\gamma_2$.
+\end{proof}
+
+\subsection{The characterization of the constant, second part}\label{ss:phiC}
+Let $\phi$ be concave and nonincreasing on $[0,C]$ with $\phi(0)=\sqrt Q$, $\phi(C)=0$, $\int_0^C\phi'^2=\frac12$, and $\sigma(a)=\int_a^C\phi'^2$. For $0\le a\le C$ and all $b\ge a$ put
+\[
+\Phi(a,b)=\phi(a)^2-(b-a)\,\sigma(a),\qquad\theta_a(b)=\Phi(a,b)-g(a,b).
+\]
+The function $\theta_a$ is convex on $[a,\infty)$, and $\theta_0=0$, since $\Phi(0,b)=Q-\frac b2=g(0,b)$.
+
+\begin{lemma}\label{lem:carry}
+Let $\mathcal K\subset(0,C)$ be relatively closed, let $\phi$ be affine on each component of $(0,C)\setminus\mathcal K$, and for each $a\in\mathcal K$ let there be $\beta(a)\in[a,C]$ with $\theta_a(\beta(a))=0$. Let $a_*\in\mathcal K$, $\delta>0$ and $q_*=|\phi'(a_*-)|$. Then either $\theta_{a_*}\le0$ on $[\beta(a_*),\infty)$, or
+\[
+\theta_{a_*}(b_*)\le(b_*-a_*)\,\delta q_*^2 ,
+\]
+where $b_*\ge C$ is the zero of the secant line of $\phi$ through $a_{**}$ and $a_*$, for some $a_{**}\in[0,a_*)$ such that $a_*-a_{**}\le\delta$ or $\phi$ is affine on $[a_{**},a_*]$.
+\end{lemma}
+\begin{proof}
+We choose $0=a_0<a_1<\dots<a_N=a_*$ with $a_i\in\mathcal K$ for $i\ge1$. Let $a_i$ be the largest point of $\mathcal K$ in $(a_{i-1},\min(a_*,a_{i-1}+\delta)]$; if there is none, let it be the smallest point of $\mathcal K$ in $(a_{i-1}+\delta,a_*]$, and then $\phi$ is affine on $[a_{i-1},a_i]$. Two steps together are longer than $\delta$ or end at $a_*$, so this is a finite sequence. Let $-q_i$ be the slope of the secant line of $\phi$ through $a_{i-1}$ and $a_i$; $q_i$ does not decrease in $i$. If $q_i>0$, let $b_i$ be the zero of this line. By concavity $b_i\ge C$, and $b_i\le b_{i-1}$ (if $q_{i-1}>0$), since the two lines meet at $a_{i-1}$.
+
+Let $q_i>0$ and $e_i=\frac{\theta_{a_i}(b_i)}{b_i-a_i}$. For $j=i-1,i$ we have $\phi(a_j)=q_i(b_i-a_j)$, so $\frac{\Phi(a_j,b_i)}{b_i-a_j}=q_i^2(b_i-a_j)-\sigma(a_j)$. By Lemma~\ref{lem:zero}(c) $\frac{g(a_i,b_i)}{b_i-a_i}\ge\frac{g(a_{i-1},b_i)}{b_i-a_{i-1}}$. Hence
+\begin{equation}\label{eq:move}
+e_i\le\frac{\theta_{a_{i-1}}(b_i)}{b_i-a_{i-1}}+v_i,\qquad v_i=\int_{a_{i-1}}^{a_i}(\phi'^2-q_i^2)=\int_{a_{i-1}}^{a_i}(\phi'+q_i)^2 .
+\end{equation}
+The first term on the right is $0$ for $i=1$. Let $i\ge2$, $A=a_{i-1}$ and $\beta=\beta(A)\le C\le b_i$. If $q_{i-1}>0$, then this term is $\le\max(e_{i-1},0)$. This is clear if $b_i=\beta$. Otherwise $\beta<b_i\le b_{i-1}$, $\theta_A$ is convex and $\theta_A(\beta)=0$, so $\theta_A(b_i)\le\frac{b_i-\beta}{b_{i-1}-\beta}\max(\theta_A(b_{i-1}),0)$, and $\frac{b-\beta}{b-A}$ does not decrease in $b$. If $q_{i-1}=0$, then $\phi=\sqrt Q$ on $[0,A]$, $\sigma(A)=\frac12$, and $g(A,b)\ge(1-\frac Ab)(Q-\frac b2)$ gives $\theta_A(b)\le\frac{AQ}b\to0$ as $b\to\infty$; by convexity $\theta_A\le0$ on $[\beta,\infty)$, and the term is $\le0$. The same argument shows that $\theta_{a_*}\le0$ on $[\beta(a_*),\infty)$ if $q_N=0$.
+
+So $e_N\le\sum_iv_i$ if $q_N>0$. We have $v_i=0$ if $\phi$ is affine on $[a_{i-1},a_i]$, and otherwise $v_i\le\delta\omega_i^2$, where $\omega_i$ is the oscillation of $\phi'$ on $(a_{i-1},a_i)$. Since $\sum\omega_i\le q_*$, we get $e_N\le\delta q_*^2$. Put $b_*=b_N$, $a_{**}=a_{N-1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}: equality at $b=C$, formula \eqref{eq:phi}, uniqueness]
+Let $\phi\in\mathcal T(C)$, and let $\mathcal K$ be the set of all $a\in(0,C)$ near which $\phi$ is not affine. By (i) $\theta_a\ge0$ on $[a,C]$, and by (ii) $\theta_a(\beta(a))=0$ for some $\beta(a)\in[a,C]$ if $a\in\mathcal K$. Let $a\in\mathcal K$. By Lemma~\ref{lem:carry} with $a_*=a$ and by convexity of $\theta_a$ on $[\beta(a),b_*]\ni C$ we have $\theta_a(C)\le0$ or $\theta_a(C)\le\frac{C-a}{b_*-a}\max(\theta_a(b_*),0)\le(C-a)\delta q_*^2$. With $\delta\to0$ we get $\theta_a(C)=0$. Also $\theta_0(C)=0$ and $\Phi(C,C)=0=g(C,C)$. On a component $(a_1,a_2)$ of $(0,C)\setminus\mathcal K$ the slope $\phi'$ is a constant $-q$, and $\partial_a^2\Phi(a,C)=2q^2+2\sigma'(a)=0$; so $\Phi(\cdot,C)$ is affine there. As $g(\cdot,C)$ is concave and $\le\Phi(\cdot,C)$, with equality at $a_1$ and $a_2$, there is equality on $[a_1,a_2]$. So $g(a,C)=\Phi(a,C)$ for all $a\in[0,C]$. With $\chi(u)=\phi(C-u)$ this is
+\[
+\rho(u)=u\int_0^u\chi'^2-\chi(u)^2 .
+\]
+Hence almost everywhere $\bigl(\frac\rho u\bigr)'=\chi'^2-\frac{2\chi\chi'}u+\frac{\chi^2}{u^2}=\bigl(\frac\chi u-\chi'\bigr)^2$. Since $\chi$ is concave and $\chi(0)=0$, $\frac\chi u-\chi'\ge0$. So $\bigl(\frac\chi u\bigr)'=-\frac1u\sqrt{(\rho/u)'}$, and integration from $u$ to $C$, with $\frac{\chi(C)}C=\frac{\sqrt Q}C$, gives \eqref{eq:phi}. In particular $\phi$ is unique.
+
+By (i) with $b=a=C-u$ and Theorem~\ref{thm:struct}(b), $\phi(C-u)^2\ge D(C-u)\ge c_1u^{\gamma_2}$ with $\gamma_2<2$. So the mean $\phi(C-u)/u$ of $|\phi'|$ over $[C-u,C]$ tends to $\infty$ as $u\to0$. As $|\phi'|$ does not decrease, $|\phi'(a)|\to\infty$ for $a\to C$. The first claim in (c) follows from $C\operatorname{Var}(\phi')=\int_0^C\phi'^2-\frac1C\bigl(\int_0^C\phi'\bigr)^2=\frac12-\frac QC$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}: existence]
+Let $\rho(u)=-g(C-u,C)$, $0\le u\le C$. This function is convex, $\rho\ge0=\rho(0)$ by Lemma~\ref{lem:zero}(a), and Lemma~\ref{lem:support} with $b=C$, $a=C-u$, $b_2=\frac{C^2}{C-u}$ gives $\frac{\rho(u)}u\le p(b_2)\to0$ as $u\to0$, by Proposition~\ref{prop:pdown}. Let $\tau=\sqrt{u\rho'-\rho}$. It does not decrease, since $d(u\rho'-\rho)=u\,d\rho'\ge0$, and $\tau(u)^2\le u\rho'(u)\le\rho(2u)=o(u)$. Let
+\[
+\chi(u)=u\Bigl[\frac{\sqrt Q}C+\int_u^C\frac{\tau(s)}{s^2}\,ds\Bigr] .
+\]
+As $\bigl(\frac\rho s\bigr)'=\frac{\tau^2}{s^2}$, this is the right side of \eqref{eq:phi}. We have $\chi(u)^2=o(u)$ as $u\to0$, $\chi'=\frac{\chi-\tau}u$ and $d\chi'=-\frac{d\tau}u\le0$; so $\chi$ is concave. Moreover
+\[
+\Bigl(\frac{\rho+\chi^2}u\Bigr)'=\frac{\tau^2}{u^2}+\frac{2\chi(\chi-\tau)}{u^2}-\frac{\chi^2}{u^2}=\frac{(\chi-\tau)^2}{u^2}=\chi'^2,\qquad\text{so}\qquad\int_0^u\chi'^2=\frac{\rho(u)+\chi(u)^2}u .
+\]
+For $u=C$ this is $\frac12$, because $\chi(C)^2=Q$ and $\rho(C)=-g(0,C)=\frac C2-Q$. Since $\rho'(C-)=\partial_ag(0+,C)\le\frac12$, $\tau(C)^2\le Q=\chi(C)^2$; so $\chi'(C-)\ge0$, and $\chi$ does not decrease. Hence $\phi(a)=\chi(C-a)$ is concave and nonincreasing with $\phi(0)=\sqrt Q$, $\phi(C)=0$, $\int_0^C\phi'^2=\frac12$, and $\Phi(a,C)=\chi(C-a)^2-(C-a)\int_0^{C-a}\chi'^2=-\rho(C-a)=g(a,C)$. This gives (ii), with $\beta=C$.
+
+It remains to show (i), that is, $\theta_a\ge0$ on $[a,C]$ for $0<a<C$. We know that $\theta_a(C)=0$. We use Lemma~\ref{lem:carry} with $\mathcal K=(0,C)$, $\beta(\cdot)=C$, $a_*=a$, and $\delta\to0$. Either $\theta_a\le0$ on $[C,\infty)$, or the zeros $b_*$ converge to $b_\infty=a+\phi(a)/|\phi'(a-)|\ge C$ and $\theta_a(b_\infty)\le0$. If $\theta_a\le0$ at some point larger than $C$, then the convex function $\theta_a$ with $\theta_a(C)=0$ is $\ge0$ on $[a,C]$. The only other case is $b_\infty=C$. Then $\phi$ is affine on $[a,C]$, because it is concave and its tangent at $a$ vanishes at $C$. So $\tau=\chi-u\chi'=0$ on $(0,C-a)$, $\rho$ is linear there, and $\rho=0$ on $[0,C-a]$, since $\rho(u)/u\to0$. Fix $u\in(0,C-a)$ and let $z=(C-u,C)$; so $g(z)=0$. By ray-convexity and because $g$ is locally Lipschitz, $g((1+t)z)\ge2g(z)-g((1-t)z)\ge-K_1t$ for small $t>0$. But $g((1+t)z)\le-p((1+t)C)\,(1+t)u$ by Lemma~\ref{lem:p}. So $p(C+v)\le K_2v$ for small $v>0$. This contradicts the inequality $p\ge c\,\zeta^{1-\epsilon'}$ in Proposition~\ref{prop:pup}.
+\end{proof}
+The proof in this section uses Proposition~\ref{prop:rec}, Lemma~\ref{lem:basic} and the first part of the proof of Lemma~\ref{lem:outside}. For $\eps_J=\pm1$ and $|\eps_J|\le1$ it is the same.
 
 \section{Exact values on a part of the domain}\label{s:part}
 In this section we prove Theorem~\ref{thm:part}, except the words ``only if'' in (a), which are proved at the end of Section~\ref{s:r}. Let $x_5=1$ (homogeneity) and $x_1\ge0$ (symmetry), and write $x=x_1$, $y=x_2$, $F=x_3$, $s=x_4$ and $\bB(x,y,F,s)$; so $a\le b$.
@@ -2313,8 +2631,14 @@ $C(Q)\ge$&$2.107784$&$2.222095$&$2.460523$&$3.218190$&$4.571677$&$7.503413$&$10.
 with between $86$ and $155$ values $U(t_i,\beta_i,Q)$. Lower bounds for these values were computed on a lattice by admissible operations (concavity on lines, the values on the axes and on the diagonal, and \eqref{eq:iii}), each rounded down by more than its rounding error; the hypotheses of Theorem~\ref{thm:cert}(c) were then checked in rational arithmetic. For $Q=2$ a second program, written independently, confirms all $104$ values. For $Q=1.05$ and $1.1$ the computation was made with a number $Q'>Q$, $Q'-Q<10^{-16}$. By Theorem~\ref{thm:const}(c), $C(Q)\ge C(Q')\bigl(1-\sqrt{2(Q'-Q)/Q'}\,\bigr)^2\ge C(Q')(1-3\cdot10^{-8})$, and the values found for $C(Q')$ are $\ge2.1077845$ and $\ge2.2220957$. So the printed digits hold for $Q$ itself.
 
 \smallskip
-\emph{Open questions.} (1) We do not know a formula or an equation for $C(Q)$ for any given $Q>1$. The bounds in Theorem~\ref{thm:const}(b) converge to $C(Q)$, and their quotient after $K$ steps is $1+O(K^{-1/2})$. We do not know whether the power $2$ in Theorem~\ref{thm:const}(a), and with it this rate, is the best one. By Theorem~\ref{thm:cert} finite tables give upper bounds as close to $C(Q)$ as one likes, but this paper contains no upper bound in decimals near the lower bounds in the table above.
-Theorem~\ref{thm:exact} characterizes $C(Q)$ by one concave function, but the conditions on this function contain $U$. We do not know a description of it without $U$, that is, an equation for $C(Q)$ that does not contain $\bB_Q$.
+\emph{Upper bounds in decimals.} The tables in Theorem~\ref{thm:cert}(a) have not been used for numerical work. Another finite certificate gives
+\[
+C(1.5)\le3.251067,\qquad C(2)\le4.612177,\qquad C(3)\le7.711651 .
+\]
+These three inequalities are not proved in this paper, and nothing else depends on them. The certificate is a function $F(z,s)=\min_k(W_k(z)+p_ks)$, piecewise bilinear in $z$, which satisfies the main inequality of dyadic trees (two children with the weights $\frac12,\frac12$) up to a small known error, and $F(z,s)\le\frac sQ\eta-\theta|x|$ for $\max(a,b)\ge c_1$. As in the proof of Lemma~\ref{lem:rescaled}, a bound of this form for $U$ gives $C(Q)\le c_1\bigl(1-\frac\eta{Q\theta}\bigr)^{-1}$. The inequalities between the numbers of the certificate were checked in rational arithmetic, and again with a second program with error bounds. For averages with arbitrary weights in place of $\frac12,\frac12$ the least function is $U^*$, and these upper bounds are false.
+
+\smallskip
+\emph{Open questions.} (1) We do not know a formula for $C(Q)$ for any given $Q>1$, and we do not know an equation for it that does not contain $\bB_Q$. The conditions on the function $\phi$ in Theorem~\ref{thm:exact} contain $U$. We do not prove that there is no formula: Theorem~\ref{thm:def} is about the function $\bB_Q$, and Theorem~\ref{thm:struct}(a) is about the extremal weights. In particular we do not know whether the function $Q\mapsto C(Q)$ is definable in an o-minimal expansion of the real field. We also do not know whether $U(c,c,Q)$ has an exact order $\gamma$ at $c=C(Q)$, and what $\gamma$ is.
 
 (2) The pieces of the function $\bB_Q$, that is, the sets where one jump in \eqref{eq:rec} is optimal, are not known, except for the part of the domain in Theorem~\ref{thm:part} and the asymptotic regimes above.
 
@@ -2338,7 +2662,7 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem[LiS]{LiS} J.-M. Lion and P.~Speissegger, \emph{Analytic stratification in the Pfaffian closure of an o-minimal structure}, Duke Math. J. \textbf{103} (2000), no.~2, 215--231, \href{https://doi.org/10.1215/S0012-7094-00-10322-5}{doi:10.1215/S0012-7094-00-10322-5}.
 \bibitem[MTS]{MTS} Curated by Paata Ivanisvili, \emph{Martingale transforms by signs and by multipliers in $[-1,1]$: the weighted weak-type constants coincide}, unrefereed preprint, version~1.0, December 2026.
 \bibitem[NRVV15]{NRVV15} F.~Nazarov, A.~Reznikov, V.~Vasyunin, and A.~Volberg, \emph{A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators}, preprint (2015), arXiv:1506.04710.
-\bibitem[NRVV18]{NRVV18} F.~Nazarov, A.~Reznikov, V.~Vasyunin, and A.~Volberg, \emph{On weak weighted estimates of the martingale transform and a dyadic shift}, Anal. PDE \textbf{11} (2018), no.~8, 2089--2109, \href{https://doi.org/10.2140/apde.2018.11.2089}{doi:10.2140/apde.2018.11.2089}; arXiv:1612.03958. Numbers of statements refer to the arXiv version.
+\bibitem[NRVV18]{NRVV18} F.~Nazarov, A.~Reznikov, V.~Vasyunin, and A.~Volberg, \emph{On weak weighted estimates of the martingale transform and a dyadic shift}, Anal. PDE \textbf{11} (2018), no.~8, 2089--2109, \href{https://doi.org/10.2140/apde.2018.11.2089}{doi:10.2140/apde.2018.11.2089}; arXiv version (12 December 2016), \emph{On weak weighted estimates of martingale transform}, arXiv:1612.03958. Numbers of statements refer to the arXiv version.
 \bibitem[NVV22]{NVV22} F.~Nazarov, V.~Vasyunin, and A.~Volberg, \emph{On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study}, St. Petersburg Math. J. \textbf{33} (2022), no.~4, 633--659, \href{https://doi.org/10.1090/spmj/1719}{doi:10.1090/spmj/1719}; arXiv:2204.01336.
 \bibitem[Os17]{Os17} A.~Os\k{e}kowski, \emph{Weighted inequalities for martingale transforms and stochastic integrals}, Mathematika \textbf{63} (2017), no.~2, 433--450, \href{https://doi.org/10.1112/S0025579316000322}{doi:10.1112/S0025579316000322}.
 \bibitem[Os21]{Os21} A.~Os\k{e}kowski, \emph{Explicit counterexamples to the weak Muckenhoupt--Wheeden conjecture}, Math. Z. \textbf{298} (2021), 1727--1734, \href{https://doi.org/10.1007/s00209-020-02656-9}{doi:10.1007/s00209-020-02656-9}.
