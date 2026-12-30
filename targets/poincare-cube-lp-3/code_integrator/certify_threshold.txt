@@ -1,0 +1,14 @@
+# Curated by Paata Ivanisvili
+p = 1.09       Z: blow-up, so Lam(p) < 1          at x_1 = 1.0028, s(x_1) in [274.101796391 +- 1.0e-28], 881 steps
+p = 1.1        Z: blow-up, so Lam(p) < 1          at x_1 = 1.0888, s(x_1) in [183.164324785 +- 1.2e-29], 903 steps
+p = 1.1155     Z: blow-up, so Lam(p) < 1          at x_1 = 2.6630, s(x_1) in [13402.1193907 +- 3.4e-27], 1306 steps
+p = 1.115575   Z: blow-up, so Lam(p) < 1          at x_1 = 3.4872, s(x_1) in [93436.0207785 +- 3.9e-25], 1517 steps
+p = 1.115577   Z: blow-up, so Lam(p) < 1          at x_1 = 3.9638, s(x_1) in [247849.205022 +- 7.0e-24], 1639 steps
+p = 1.1155773  P: no blow-up, so Lam(p) >= 1      at x_1 = 4.8036, s(x_1) in [785710.800804 +- 1.1e-21], 1854 steps
+p = 1.11558    P: no blow-up, so Lam(p) >= 1      at x_1 = 4.0927, s(x_1) in [195881.999437 +- 9.0e-24], 1672 steps
+p = 1.1156     P: no blow-up, so Lam(p) >= 1      at x_1 = 3.6317, s(x_1) in [69407.9455931 +- 4.6e-25], 1554 steps
+p = 1.12       P: no blow-up, so Lam(p) >= 1      at x_1 = 2.2606, s(x_1) in [891.705507084 +- 3.3e-29], 1203 steps
+p = 1.15       P: no blow-up, so Lam(p) >= 1      at x_1 = 1.6708, s(x_1) in [29.6259770080 +- 1.0e-32], 1052 steps
+p = 1.2        P: no blow-up, so Lam(p) >= 1      at x_1 = 1.4794, s(x_1) in [6.30961873032 +- 1.0e-34], 1003 steps
+p = 1.5        P: no blow-up, so Lam(p) >= 1      at x_1 = 1.6005, s(x_1) in [1.70808298346 +- 4.8e-36], 1034 steps
+p = 1.9        P: no blow-up, so Lam(p) >= 1      at x_1 = 2.2958, s(x_1) in [1.96328718788 +- 8.1e-36], 1212 steps

@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+p=1.1150 best (a,k)=(0.268596, 23.256883) ratio=0.99944106

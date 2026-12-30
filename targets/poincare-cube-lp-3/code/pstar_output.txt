@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+p* = 1.1155772249   q* = p*/(p*-1) = 9.65222366   check lam(p*)-1 = 0.00e+00
+p=1.020 lam=0.85896227   sqrt(2/pi)=0.79788456
+p=1.030 lam=0.88048860   sqrt(2/pi)=0.79788456

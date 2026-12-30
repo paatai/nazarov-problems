@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+p=1.1150 (41) start odd       : ratio 1.00696965  asymmetry 3.53e-15  iterations 0
+p=1.1150 (41) start odd+bump  : ratio 1.00156971  asymmetry 4.15e-01  iterations 496
+p=1.1150 (41) start shift 0.3 : ratio 1.00406580  asymmetry 5.98e-01  iterations 885
+p=1.1150 (41) start shift -0.5: ratio 1.00476771  asymmetry 8.27e-01  iterations 2016
+p=1.1150 (41) start wide      : ratio 1.00083427  asymmetry 4.18e-01  iterations 1103
+p=1.1150 (42) start odd       : ratio 0.99959218  asymmetry 1.00e-01  iterations 14215
+p=1.1150 (42) start odd+bump  : ratio 0.99963483  asymmetry 1.78e-01  iterations 14194
+p=1.1150 (42) start shift 0.3 : ratio 0.99963483  asymmetry 1.78e-01  iterations 14188
+p=1.1150 (42) start shift -0.5: ratio 0.99963483  asymmetry 1.78e-01  iterations 14203
+p=1.1150 (42) start wide      : ratio 0.99963483  asymmetry 1.78e-01  iterations 14195

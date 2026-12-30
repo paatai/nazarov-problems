@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+p=1.05000  eigenvalue lam=0.9166798964  Rayleigh quotient of the solution on [0,7.0]: 0.91667991   1/E|Z|^p=1.249052
+p=1.10000  eigenvalue lam=0.9837234732  Rayleigh quotient of the solution on [0,7.0]: 0.98372348   1/E|Z|^p=1.243571
+p=1.11000  eigenvalue lam=0.9943746762  Rayleigh quotient of the solution on [0,7.0]: 0.99437468   1/E|Z|^p=1.242333
+p=1.11500  eigenvalue lam=0.9994278065  Rayleigh quotient of the solution on [0,7.0]: 0.99942781   1/E|Z|^p=1.241697
+p=1.11560  eigenvalue lam=1.0000225300  Rayleigh quotient of the solution on [0,7.0]: 1.00002253   1/E|Z|^p=1.241620
+p=1.12000  eigenvalue lam=1.0043096923  Rayleigh quotient of the solution on [0,7.0]: 1.00430969   1/E|Z|^p=1.241050
+p=1.15000  eigenvalue lam=1.0303693371  Rayleigh quotient of the solution on [0,7.0]: 1.03036934   1/E|Z|^p=1.236928
+p=1.30000  eigenvalue lam=1.1040008330  Rayleigh quotient of the solution on [0,7.0]: 1.10400083   1/E|Z|^p=1.210611
+p=1.50000  eigenvalue lam=1.1215542834  Rayleigh quotient of the solution on [0,7.0]: 1.12155428   1/E|Z|^p=1.162737
+p=1.90000  eigenvalue lam=1.0348693651  Rayleigh quotient of the solution on [0,7.0]: 1.03486937   1/E|Z|^p=1.035926

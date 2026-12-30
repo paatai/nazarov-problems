@@ -1,0 +1,42 @@
+Curated by Paata Ivanisvili
+== own_certificate.py all
+Theorem 2 : one point p=2231/2000 (1.1155): N/D in [0.999938101278, 0.999938117241], cells 4389: RATIO < 1 PROVED
+Theorem 2': one point p=44623/40000 (1.115575): N/D in [0.999998200889, 0.999998216614], cells 4644: RATIO < 1 PROVED
+negative control p=1.11558: N/D in [1.00000315054, 1.00000316627]
+Theorem 2 : N(p_j)/D(p_(j+1)) < 1 on 20 intervals covering [1,1.1155]; largest upper bound 0.9999763806
+Theorem 2': N(p_j)/D(p_(j+1)) < 1 on 25 intervals covering [1,1.115575]; largest upper bound 0.9999995007
+== supersolution.py 11157/10000
+p=1.1157: 116048 cells, discrete eigenvalue between 1.00011984 and 1.00011984 (a lower approximation of Lam(p))
+Lam(p) >= 1 PROVED (ball arithmetic)
+== supersolution.py 11156/10000
+p=1.1156: 116048 cells, discrete eigenvalue between 1.00002096 and 1.00002096 (a lower approximation of Lam(p))
+Lam(p) >= 1 PROVED (ball arithmetic)
+== supersolution.py 111558/100000 1e-5 1e-5
+p=1.11558: 1390770 cells, discrete eigenvalue between 1.00000266 and 1.00000266 (a lower approximation of Lam(p))
+Lam(p) >= 1 PROVED (ball arithmetic)
+== supersolution.py 11155/10000 (control)
+p=1.1155: 116048 cells, discrete eigenvalue between 0.99992201 and 0.99992201 (a lower approximation of Lam(p))
+not proved (index -1)
+== checks.py
+(A) ramp phi_w, corners at +-w
+ p=1.05 w=0.05: Gauss 0.945747; cube n=10^3,10^4,10^5,10^6,10^7: [1.12199, 0.99067, 0.966367, 0.953115, 0.94782]
+ p=1.02 w=0.02: Gauss 0.869769; cube n=10^3,10^4,10^5,10^6,10^7: [1.039066, 1.045557, 0.913642, 0.887354, 0.873632]
+ p=1.1 w=0.1: Gauss 1.046506; cube n=10^3,10^4,10^5,10^6,10^7: [1.113606, 1.08458, 1.055322, 1.050322, 1.047407]
+(B) n=3, random g: (Tg)_j(x) - [x_j] int_0^1 E[(xi_j-s x_j) g(xi)] ds/(1-s^2)
+ max error without the factor x_j: 1.2762539653018645  with it: 2.7755575615628914e-16
+ a=[1. 1. 1.]: sup over |g|<=1 of a.Tg(1) = 1.750000;  int E|a.(xi-s)| ds/(1-s^2) = 1.888889;  sqrt(pi/2)|a| = 2.170804
+ a=[1. 2. 3.]: sup over |g|<=1 of a.Tg(1) = 3.750000;  int E|a.(xi-s)| ds/(1-s^2) = 4.000000;  sqrt(pi/2)|a| = 4.689472
+== two_sided_bound.py
+p=1.005000: lower 0.818359 <= integral bound 0.818368 <= Lam nan <= exp. test function 0.818382 <= upper 0.818421;  (Lam/M-1)/e^2 = nan
+p=1.010000: lower 0.833520 <= integral bound 0.833555 <= Lam nan <= exp. test function 0.833611 <= upper 0.833771;  (Lam/M-1)/e^2 = nan
+p=1.020000: lower 0.858584 <= integral bound 0.858732 <= Lam 0.858962 <= exp. test function 0.858970 <= upper 0.859626;  (Lam/M-1)/e^2 = 0.0911
+p=1.050000: lower 0.914060 <= integral bound 0.915054 <= Lam 0.916680 <= exp. test function 0.916802 <= upper 0.921128;  (Lam/M-1)/e^2 = 0.1190
+p=1.090000: lower 0.962823 <= integral bound 0.966254 <= Lam 0.972287 <= exp. test function 0.972951 <= upper 0.987752;  (Lam/M-1)/e^2 = 0.1597
+p=1.100000: lower 0.971758 <= integral bound 0.976045 <= Lam 0.983723 <= exp. test function 0.984614 <= upper 1.003117;  (Lam/M-1)/e^2 = 0.1703
+p=1.115577: lower 0.983450 <= integral bound 0.989270 <= Lam 1.000000 <= exp. test function 1.001319 <= upper 1.026519;  (Lam/M-1)/e^2 = 0.1869
+p=1.150000: lower 1.000530 <= integral bound 1.010599 <= Lam 1.030369 <= exp. test function 1.032975 <= upper 1.077337;  (Lam/M-1)/e^2 = 0.2232
+p=1.200000: lower 1.006329 <= integral bound 1.024581 <= Lam 1.063734 <= exp. test function 1.069013 <= upper 1.153791;  (Lam/M-1)/e^2 = 0.2727
+p=1.300000: lower 0.961424 <= integral bound 1.001722 <= Lam 1.104001 <= exp. test function 1.117114 <= upper 1.349312;  (Lam/M-1)/e^2 = 0.3530
+p=1.500000: lower 0.712705 <= integral bound 0.800078 <= Lam 1.121554 <= exp. test function 1.157647 <= upper 2.687781;  (Lam/M-1)/e^2 = 0.4510
+log of lower bound at p=1.15: [0.00053010276677941111058114995254709753, 0.00053010276677941111058114995343456605]  at 1.2: [0.00630924905030520493117571064589757, 0.0063092490503052049311757106467357347]
+upper bound at p=1.09: [0.9877520877658954757208953613903576, 0.98775208776589547572089536139104786]

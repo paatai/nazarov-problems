@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+p=1.050 n=   50  min R_p over symmetric f = 1.0274758  (iterations 6984)
+p=1.050 n=  100  min R_p over symmetric f = 1.0015967  (iterations 10769)
+p=1.050 n=  200  min R_p over symmetric f = 0.9793859  (iterations 12103)
+p=1.050 n=  400  min R_p over symmetric f = 0.9613544  (iterations 13083)
+p=1.050 n=  800  min R_p over symmetric f = 0.9474035  (iterations 13727)
+p=1.050 n= 1600  min R_p over symmetric f = 0.9370569  (iterations 14130)
+p=1.100 n=  100  min R_p over symmetric f = 1.0342591  (iterations 11033)
+p=1.100 n=  400  min R_p over symmetric f = 1.0061489  (iterations 11639)
+p=1.100 n= 1600  min R_p over symmetric f = 0.9919935  (iterations 12778)
