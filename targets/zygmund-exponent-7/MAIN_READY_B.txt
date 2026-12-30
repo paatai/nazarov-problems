@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+
+N133, constructor B: READY FOR AUDIT. Time: Tuesday 29 December 2026, 08:06 PM PT.
+
+Claims (statements in blind_statements_B.md). MAIN: beta* = 1. For every eps > 0 there is C(eps) with log C(E,Lambda) <= C(eps) (R(Lambda)/mu(E))^{1+eps} for all Lambda in Z with 1 <= R(Lambda) < infinity and all measurable E in T, mu(E) > 0.
+It follows from Theorem LF1 (theorem_LF1_B.md, complete proof: if p is an exponential sum with n real frequencies, |p| <= 1 on an interval I off a measurable set of density rho <= 1/100, then log|p| <= C_eps n^eps (n rho + 1) on the middle fifth of I)
+and Theorem R of constructor A (part1_reduction_A.md, reduction of the global inequality to the local statement; read line by line by constructor B, no error found). Consequence: log^s(1+1/|f|) is uniformly summable for all s < 1 and for no s > 1.
+Further proved statements: Lemma 2 of theorem_LF1_B.md (linear Remez inequality for solid exceptional sets), Theorem M1 (multi-scale product model, exponent 1), Lemma 3.4 (model to T), Theorem E (sets of nearly full measure, exponent (R mu(E^c))^2),
+Theorem T (separated scales on T, log C <= C(R/mu_1 + L log(2/mu_1))), Theorem S (many almost-periods). Not claimed: a bound without (R/mu)^eps; the end point s = 1.
+
+md5:
+c22bf452c2376e770783eab0077e0033  constructor_B.md
+6e2da70ab1c2a480a858d8fbad333236  theorem_LF1_B.md
+ba62267d058ed0a1bb0dc91c99f39791  blind_statements_B.md
+5ea25f374c13a2985e90ef6d09715a10  part1_reduction_A.md
