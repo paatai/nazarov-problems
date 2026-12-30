@@ -76,3 +76,7 @@ No fatal issue, nothing "to be fixed". The six remarks:
 
 * Sheet N028: short items for B2, B3 and A5 (pairs in the integration package; group "now"). For A4 and A6 a second group of pairs is ready; it may be used only when a blind reconstruction of **both** texts says PROVED.
 * Paper: B2 and B3 are in `paper/sparse-information-loss-different-weights-2` ("Part II", draft, two paper audits pending). The existing papers are not changed. A5 is in no paper; if A4 and A6 are confirmed, A4–A6 together are material for a separate paper on L log L theorems in higher dimensions.
+
+## Recorded
+
+30 December 2026, 11:08 PT. Published in commit 5076e0d02 (10:49 PT). Entered: `problems.yaml` (N028; its target stays `sparse-information-loss-5B`), `catalog/openness/A2_weights.md` (P103-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N028 stays **solved**; no count changed. The texts A4 and A6 are not entered as results.

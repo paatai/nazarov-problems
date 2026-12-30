@@ -6,7 +6,7 @@ Curated by Paata Ivanisvili
 
 **Claim.** There is a uniformly perfect compact set K in the plane such that for every Leja sequence (x_k) of K, whatever the starting point and the choice of the maximum points, and for every A > 0 there are infinitely many n with min_{k<n}|w_n'(x_k)| <= n^{-A} max_K|w_n|; hence Lambda_n >= n^A/diam K for infinitely many n. K is totally disconnected.
 
-**Text.** `constructor_A2_up.md` (md5 17bed3ac62c782bebee8254feac3065b, the version that all readers had); corrections in `constructor_A2_up_errata.md`. The paper `paper/leja-superpolynomial-uniformly-perfect` contains the complete proof with these corrections (draft, its own two paper audits are pending).
+**Text.** `constructor_A2_up.md` (md5 17bed3ac62c782bebee8254feac3065b, the version that all readers had); corrections in `constructor_A2_up_errata.md`. The paper `paper/leja-superpolynomial-uniformly-perfect` contains the complete proof with these corrections (final, version 1.0, 30 December 2026: two independent paper audits, both ACCEPT WITH FIXES, no error in a proof, all fixes applied).
 
 ## Checks
 
