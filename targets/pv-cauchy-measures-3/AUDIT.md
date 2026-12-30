@@ -66,3 +66,5 @@ The sheet: new parts (A) = Theorem 1, Corollary 2, Theorem 6; (B) = Theorem 5; (
 
 - `paper/pv-cauchy-structure/main.tex`, l. 699 ("We do not have a description of the weights g …"): answered in the sense above. L. 138–140: for sets on a line the existence of complex solutions is in Clancey 1975 (credit). A short note is enough. *(Done on 22 December 2026: dated note at the end of Section 10; the credit to Widom and Clancey is in Section 1.3.)*
 - `targets/pv-cauchy-measures-2/AUDIT.md`, section "Recorded": "Open: a description of all weights g for a given rectifiable set E".
+
+**Added on 2026-12-30, 15:27 PT.** The approximation theorem of this folder (limits in total variation) is the first step in the proof of a parametrization of all finite complex solutions: Theorem 2 of the sheet N054 (`targets/cauchy-transform-zero-8/AUDIT.md`, `targets/cauchy-transform-zero-9/AUDIT.md`; for measures with atoms the equation itself remains at every atom).

@@ -51,7 +51,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 22 December 2026, 06:55 PT.
 
 - Title: "The structure of complex measures with vanishing principal-value Cauchy transform". 17 pages, `amsart`, 28 references.
-- Problem: N054 (partial; since 30 December 2026 all finite positive solutions are described, `targets/cauchy-transform-zero-7/AUDIT.md`, the complex ones are open; from 07:09 PT to 10:26 PT on that day the label was solved for finite positive measures); target `targets/pv-cauchy-measures-2`. The paper says in the introduction and in Section 10 what remains open (the weights for a given rectifiable set; the sets that carry positive solutions).
+- Problem: N054 (partial; since 30 December 2026 all finite positive solutions are described, `targets/cauchy-transform-zero-7/AUDIT.md`, the complex ones, too, `targets/cauchy-transform-zero-8/AUDIT.md`; with atoms the equation itself remains at every atom, and this is the reason for “partial”; from 07:09 PT to 10:26 PT on that day the label was solved for finite positive measures); target `targets/pv-cauchy-measures-2`. The paper says in the introduction and in Section 10 what remains open (the weights for a given rectifiable set; the sets that carry positive solutions).
 
 | File | md5 |
 |---|---|
@@ -105,3 +105,5 @@ F1, F2, F3 (credit): Section 1.3. F4 (atoms): Remark 10.2; Theorem 3 is stated f
 ## Earlier paper `paper/cauchy-pv-zero-density`
 
 It leaves the general complex case open in Section 1.4 (first sentence) and Section 11.2. This is now answered, and its Theorem 5 is contained in Theorem 1 here. Nothing was changed there; one sentence with a reference would be enough (for the coordinator to decide). *(Done on 22 December 2026, 19:35 PT: dated notes in the paper.)*
+
+**Added on 2026-12-30, 15:27 PT.** The complex measures, which this file called open until now, are described: Theorem 2 of the sheet N054 (`targets/cauchy-transform-zero-8/AUDIT.md`, `targets/cauchy-transform-zero-9/AUDIT.md`; for measures with atoms the equation itself remains at every atom). The paper itself is not changed; a dated note can follow when the papers with these proofs are final.
