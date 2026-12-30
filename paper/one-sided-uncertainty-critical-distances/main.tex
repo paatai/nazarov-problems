@@ -1,0 +1,872 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A one-sided uncertainty principle for decay in distribution, III: critical distances at many scales},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition*}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Rm}{\mathbb{R}_-}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\om}{\omega}
+\newcommand{\sm}{\setminus}
+\newcommand{\nm}[1]{\lVert#1\rVert}
+\newcommand{\nmo}[1]{\lVert#1\rVert_{1}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\dist}{dist}
+
+\begin{document}
+
+\title[A one-sided uncertainty principle, III]{A one-sided uncertainty principle for decay in distribution, III:\\ critical distances at many scales}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A38; Secondary 42B10, 41A17, 30H10}
+\keywords{Uncertainty principle, decay in distribution, Morgan's theorem, Gabor transform, phase plane, polynomial approximation}
+
+\begin{abstract}
+Let $f\in L^2(\R)$, $f\ne0$, and let $f$ and its Fourier transform have norm at most $e^{-M}$ on the half-line $(-\infty,0)$ outside of sets $E$ and $\Sigma$. In two earlier papers we proved that $(1+|E|)(1+|\Sigma|)$ is at least $c\log^2M$ for large $M$. For conditions on the whole line the bound is $cM$. We expect that $M$ is right also for the half-line. Here we show that a much smaller product is possible only if $E$ or $\Sigma$ contains pairs of points at a \emph{critical distance} at very many scales, that is, points $x,y$ for which $|x|\,|x-y|$ is about $M$. If $(1+|E|)(1+|\Sigma|)\le M^{1-\theta}$ with $\theta>0$, then for large $M$ there are at least $M^{\theta/4}/\log^2M$ integers $i$ such that $E$ or $\Sigma$ contains $x,y$ with $2^i\le|x|<2^{i+1}$ and $c\,M^{1-\theta/2}\le|x|\,|x-y|\le CM$. All other distances are harmless. The main step is a removal theorem. If there are no pairs with $\om\le|x|\,|x-y|\le CM$ far away from $0$, then the far parts of $E$ and $\Sigma$ can be deleted, and $M$ is replaced by $M-C\sqrt{\om M}$, for all dyadic scales together. In the proof an averaged energy density of $f$ in the phase plane is compared with polynomials at every dyadic scale. All errors are measured relative to the energy that is still there, and the energy decreases from scale to scale until it is of the order $e^{-2M}$. A second theorem of this kind allows intervals of any length, if they are separated and if the long ones have a small total length.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}
+Let $\hat f(\xi)=\int_\R f(x)e^{-2\pi ix\xi}\,dx$, $\Rm=(-\infty,0)$, let $|S|$ be the Lebesgue measure of $S\subset\R$, and let $\nm\cdot$ be the norm of $L^2(\R)$. A function $f\in L^2(\R)$ is small \emph{in distribution} on $\Rm$ if it is small outside of a set $E\subset\Rm$ of moderate measure. Nothing is said about the place and the shape of $E$. Nazarov proved an uncertainty principle for this kind of smallness on the whole line \cite[Theorem~2.2 and Corollary~2.3]{N93}: if $\nm f=1$, and if $f$ and $\hat f$ have norm at most $e^{-M}$ outside of sets $E,\Sigma\subset\R$, then
+\begin{equation}\label{eq:line}
+|E|\,|\Sigma|\ge cM-C .
+\end{equation}
+Then he asked: ``What happens if the condition of fast distribution decrease is one-sided (i.e., it holds only on one of the semiaxis)?'' \cite[end of Section~2.3]{N93}. For both functions on the half-line he proved that $f=0$ if $f$ and $\hat f$ vanish on $\Rm$ outside of sets of finite measure \cite[Section~2.5]{N93}.
+
+In this paper $f\in L^2(\R)$, $M>0$, and $E,\Sigma\subset\Rm$ are measurable sets with
+\begin{equation}\label{eq:hyp}
+\nm f\le1,\qquad\int_{\Rm\sm E}|f|^2\,dx\le e^{-2M},\qquad\int_{\Rm\sm\Sigma}|\hat f|^2\,d\xi\le e^{-2M}.
+\end{equation}
+We call them \emph{exceptional sets of $f$ for the level $M$}. The first quantitative theorems without a hypothesis on the exceptional sets are in the first two parts of this work \cite{OSU,OSU2}: for $f\ne0$ and all large $M$
+\begin{equation}\label{eq:log2}
+(1+|E|)(1+|\Sigma|)\ge c\log^2M
+\end{equation}
+with an absolute constant $c>0$ \cite[Theorem~1.2]{OSU2}. We expect that $\log^2M$ can be replaced by $M$ as in \eqref{eq:line}. The following questions are open (compare \cite[Section~1.3]{OSU2}, where (Q1) is asked only for measures that tend to infinity).
+\begin{enumerate}
+\item[(Q1)] Is $(1+|E|)(1+|\Sigma|)\ge cM$ for all $f\ne0$ and all $M\ge M(f)$, with an absolute constant $c>0$?
+\item[(Q2)] Let $|f|$ and $|\hat f|$ be majorized in distribution on $\Rm$ by $Ce^{-Bt^p}$ and $Ce^{-B't^{p'}}$, $\frac1p+\frac1{p'}=1$. Is $f=0$ if $B^{1/p}B'^{1/p'}$ is large in terms of $p$? This would be an analogue of Morgan's theorem \cite{Mor}.
+\item[(Q3)] The same with $Ce^{-\eps t^p}$ and $Ce^{-\eps t^q}$, $\eps>0$, $\frac1p+\frac1q<1$. Is $f=0$?
+\end{enumerate}
+In the case of (Q3) there are exceptional sets with $|E|\le CM^{1/p}$ and $|\Sigma|\le CM^{1/q}$ for every large $M$. So a bound $(1+|E|)(1+|\Sigma|)\ge M^{1-\eta}$ for every $\eta>0$ and large $M$ would answer it. The method of \cite{OSU,OSU2} loses a constant factor of $M$ again and again, and \eqref{eq:log2} is the limit of it. Here we show that these losses do not add up over the dyadic scales, unless the exceptional sets have a special local structure at very many scales.
+
+\subsection{Critical distances, and the removal theorem}
+Let $x,y$ be two points of $E$, or two points of $\Sigma$. It turns out that only those pairs matter for which $|x|\,|x-y|$ is of the order $M$ or slightly smaller. So at the distance $r=|x|$ from the origin the critical distances are of the order $M/r$. The first theorem says that the far parts of $E$ and $\Sigma$ can be deleted, if there are no such pairs far away from $0$.
+
+\begin{theorem}[removal of far parts]\label{t:A}
+There is an absolute constant $C_0\ge1$ with the following property. Let $M\ge C_0$, let $E,\Sigma$ be exceptional sets of $f$ for the level $M$, and let
+\begin{equation}\label{eq:par}
+\frac{\log^4M}M\le\om\le\frac M{C_0},\qquad k=(\om M)^{1/2},\qquad r_0\ge C_0M,\qquad R\ge C_0e^{M/k}r_0 .
+\end{equation}
+Suppose that neither $E$ nor $\Sigma$ contains points $x,y$ with
+\begin{equation}\label{eq:window}
+|x|>r_0\qquad\text{and}\qquad\om<|x|\,|x-y|<C_0M .
+\end{equation}
+Then there is $F\in L^2(\R)$ with $\nm F\le1$,
+\begin{equation}\label{eq:close}
+\nm{f-F}\le2\nm{f\one_{(-\infty,-R)}}+\nm{\hat f\one_{(-\infty,-R)}},
+\end{equation}
+and, with $E_0=E\cap(-2R,0)$ and $\Sigma_0=\Sigma\cap(-2R,0)$,
+\begin{equation}\label{eq:removed}
+\nm{F\one_{\Rm\sm E_0}}\le e^{-M+C_0k},\qquad\nm{\hat F\one_{\Rm\sm\Sigma_0}}\le e^{-M+C_0k}.
+\end{equation}
+\end{theorem}
+
+So $E_0$ and $\Sigma_0$ are exceptional sets of $F$ for the level $M-C_0k$. Nothing is assumed about $E$ and $\Sigma$ in $(-r_0,0)$, about their measures, about the number of their pieces, or about a relation between $E$ and $\Sigma$. On the left of $-r_0$ both sets may have clusters of any kind, with infinitely many pieces and with arbitrarily small gaps, as long as these gaps are not critical. The two sets may be changed on null sets. So it is enough that almost no pair in $E\times E$ satisfies \eqref{eq:window}, because then no pair of density points of $E$ does. An interval in $E$ at the distance $r\ge r_0$ from $0$ that is longer than $\om/r$ contains pairs as in \eqref{eq:window}. So all pieces of $E$ and $\Sigma$ on the left of $-r_0$ are short here. For long intervals see Theorem~\ref{t:B}.
+
+The most important case is $\om=\delta M$ with a small absolute constant $\delta$. Then $k=\delta^{1/2}M$, the loss is a small multiple of $M$, and $R$ is a constant multiple of $r_0$. But the loss in \eqref{eq:removed} is additive, and it is small if $\om$ is small. So the theorem can be applied many times. If $C_0k\ge M$, the theorem is trivial.
+
+\subsection{Uniqueness}
+Let $C_0$ be the number from Theorem~\ref{t:A}, and let $c_0\in(0,1)$ be another absolute constant, which will be chosen in Section~\ref{s:C}.
+
+\begin{definition*}
+Let $M>1$, $E,\Sigma\subset\Rm$, and let $n\ge0$ be an integer. An integer $i$ with $2^i\ge C_0M$ is \emph{$n$-critical} if there are $x,y\in E$ or $x,y\in\Sigma$ with
+\begin{equation}\label{eq:critical}
+2^i\le|x|<2^{i+1}\qquad\text{and}\qquad\frac{c_0M}{(n+1)^2}\le|x|\,|x-y|\le C_0M .
+\end{equation}
+\end{definition*}
+
+\begin{theorem}[uniqueness]\label{t:C}
+Let $f\in L^2(\R)$. Suppose that for a sequence $M\to\infty$ there are exceptional sets $E,\Sigma$ of $f$ for the level $M$ and an integer $n\ge0$ with the following two properties.
+\begin{enumerate}
+\item[(i)] All $n$-critical integers lie in a union of at most $n$ intervals of integers, and this union has $J$ elements.
+\item[(ii)] $(n+1)^2\bigl(J+(n+1)^2\bigr)(1+|E|)(1+|\Sigma|)\le M/\log^4M$.
+\end{enumerate}
+Then $f=0$.
+\end{theorem}
+
+For $n=0$ condition (i) says that there are no $0$-critical integers, and $J=0$. The intervals in (i) may contain integers that are not critical. So $J$ critical scales are harmless if $J(1+|E|)(1+|\Sigma|)$ is smaller than $M$ by a power of $\log M$ and if they form one group. If they form $n$ groups, then the condition is stronger by powers of $n+1$. Between the groups there may be any number of scales. The theorem gives the following statement about every function.
+
+\begin{corollary}\label{c:many}
+Let $f\in L^2(\R)$, $f\ne0$, $0<\theta<1$ and $0\le s<\theta$, and put $\mu=\min\bigl(\frac\theta4,\frac{\theta-s}3\bigr)$. There is $M(f,\theta,s)$ with the following property. Let $M\ge M(f,\theta,s)$, and let $E,\Sigma$ be exceptional sets of $f$ for the level $M$ with $(1+|E|)(1+|\Sigma|)\le M^{1-\theta}$. Then there are at least $M^\mu/\log^2M$ integers $i\ge M^s$ with mutual distances at least $M^s$, such that $E$ or $\Sigma$ contains points $x,y$ with
+\[2^i\le|x|<2^{i+1}\qquad\text{and}\qquad c_0M^{1-2\mu}\le|x|\,|x-y|\le C_0M .\]
+\end{corollary}
+
+For $s\le\frac\theta4$ we have $\mu=\frac\theta4$. So there are pairs of points at critical distances at no less than $M^{\theta/4}/\log^2M$ dyadic scales. For $s$ near $\theta$ we see that such pairs occur farther away than $2^{M^s}$. In particular this holds for (Q3), with every $\theta<1-\frac1p-\frac1q$: if there is a function $f\ne0$ as in (Q3), then for all large $M$ its exceptional sets have critical distances at a power of $M$ dyadic scales.
+
+Another case is that of \emph{critical chains}: suppose that $E$ and $\Sigma$ are contained in $(-X,0)$, $\log_2X\le M^K$, and have measure at most $K/i$ in the dyadic intervals $[-2^{i+1},-2^i]$, $i\ge1$, and at most $K$ in $(-2,0)$. Then their measures are at most $C_K\log M$. This is the simplest situation in which \eqref{eq:log2} could be sharp. By Corollary~\ref{c:many} it is possible only with critical distances at more than $M^s$ dyadic scales, for every $s<\frac14$ and all large $M$, and some of these scales are beyond $2^{M^s}$ for every $s<1$.
+
+\subsection{Long intervals}
+The second removal theorem allows long intervals, but not clusters.
+
+\begin{theorem}[removal of far parts, with long intervals]\label{t:B}
+There are absolute constants $\delta_1\in(0,1)$ and $C_1\ge1$ with the following property. Let $M\ge C_1$, $0<\lambda\le1$ and $R\ge C_1M/\lambda$, let $E,\Sigma$ be exceptional sets of $f$ for the level $M$, and suppose:
+\begin{enumerate}
+\item[(i)] $E\cap(-\infty,-\frac R4)$ is covered by intervals $J_n\subset\Rm$, and any two of them have a distance at least $\lambda$;
+\item[(ii)] for every $r\ge\frac R4$ the intervals $J_n$ that meet $[-2r,-r]$ and are longer than $\delta_1M/r$ have total length at most $\delta_1M/R$;
+\item[(iii)] $\Sigma\cap(-\infty,-\frac R4)$ is covered by intervals $J_n'$ with the same two properties.
+\end{enumerate}
+Then there is $F\in L^2(\R)$ with $\nm F\le1$ and \eqref{eq:close}, for which $E\cap(-2R,0)$ and $\Sigma\cap(-2R,0)$ are exceptional sets for the level $\frac25M$.
+\end{theorem}
+
+\begin{corollary}\label{c:long}
+Let $f\in L^2(\R)$ and $\kappa\ge1$. Suppose that for a sequence $M\to\infty$ there are $\lambda$, $R$, $E$ and $\Sigma$ that satisfy the hypotheses of Theorem~\ref{t:B}, with $R\le M^\kappa$ and
+\[\bigl(1+|E\cap(-2R,0)|\bigr)\bigl(1+|\Sigma\cap(-2R,0)|\bigr)\le M/\log^4M .\]
+Then $f=0$.
+\end{corollary}
+
+\subsection{Which sets are left}\label{ss:left}
+Neither (Q1) nor (Q2) nor (Q3) is answered for all exceptional sets. What is left are the functions for which, for all large $M$, there are too many critical scales to cover them as in Theorem~\ref{t:C}. By Corollary~\ref{c:many} there are at least $M^{\theta/4}/\log^2M$ of them, if the product is at most $M^{1-\theta}$. For such functions we know nothing better than \eqref{eq:log2}. A fixed distance $u$ is critical only at the scales $r$ between $cM^{1-\theta/2}/u$ and $CM/u$. So these sets must have new and smaller distances at very many scales. We do not know an example of a function with $(1+|E|)(1+|\Sigma|)$ much smaller than $M$, with or without critical distances. For exceptional sets without critical distances (Q1) and (Q2) are open, too, because of the logarithms in condition (ii) of Theorem~\ref{t:C}: products between $M/\log^4M$ and $cM$ are not excluded.
+
+\subsection{Ideas of the proofs}\label{ss:ideas}
+Let $Vf$ be the Gabor transform of $f$ with a Gaussian window, and let $S=|Vf|^2$. This is an energy density of $f$ in the phase plane. The Fourier transform of $S(x,\cdot)$ at the point $y$ is the integral of $f(t+y)\overline{f(t)}$ against the product of two windows near $x$. So it sees only pairs $t,t+y$ near $x$. Let $x\approx-r$ with $r\ge r_0$. We smooth $S$ with a kernel whose Fourier transform vanishes for $|y|\ge C_0M/(8r)$. Then only pairs in $E$ with $|y|<C_0M/(8r)$ are left, up to an error that comes from the noise $e^{-M}$ in \eqref{eq:hyp}. Since there are no pairs as in \eqref{eq:window}, they have $|y|<\om/r$. So the smoothed density is, as a function of $\xi$, band-limited to a very short interval, and for $|\xi|\le8r$ it is close to a polynomial of degree $N$, where $N$ is a large multiple of $k=(\om M)^{1/2}$. This uses only the exceptional set $E$ of $f$. In the same way $\Sigma$ shows that the density is close to such a polynomial in $x$, for $\xi\approx-r$ and $|x|\le8r$.
+
+Now consider the dyadic scales $r=2^jX_0$. For each of them there is one polynomial $P_j(x,\xi)$, of degree at most $N$ in each variable, which is close to the density. The polynomials of two neighbouring scales are compared on a rectangle where both approximations are valid. Hence $P_j-P_{j+1}$ is small there, and then also in the whole square $|x|,|\xi|\le2^{j+3}X_0$, with a loss of $e^{CN}$. The decisive point is that both polynomials are compared with the density itself. So the errors of the scales are added, and the loss occurs only once. As $\iint S\le1$, the polynomials tend to $0$ for $j\to\infty$. So all of them are small, and $f$ has almost no energy in the quadrant $x,\xi\le-X_0$. A difficulty is that the smoothing kernel depends on the scale. We choose kernels whose Fourier transform is equal to $1$ near $0$. Then the kernel of the scale $j$ reproduces the one of the scale $j+1$, and it does not change polynomials.
+
+If the errors are absolute, then an energy is known only up to $e^{-M}$, and a norm only up to $e^{-M/2}$. Then every application divides $M$ by a constant. In order to get the additive loss in Theorem~\ref{t:A} we measure all errors relative to the energy
+\[\cE(r)=\iint_{x\le-r,\ \xi\le-r}S\,dx\,d\xi\]
+that is still there. We show: if $\cE(r)\le e^{-2m}$, then $\cE(\frac52r)\le e^{-2m'}$ with $m'=\min(m+N,M-40N)$. We start with the trivial bound $\cE(r_0)\le1$, that is $m=0$. After $M/N$ steps the energy is as small as the noise allows. The polynomial approximation at $\xi\approx-r$ needs a bound for the density at all $x$, also at $x>0$, where nothing is known. Here the half-plane helps. The part of $\hat f$ that comes from $x\ge-2r$ is analytic in the lower half-plane, and far out on $\Rm$ it is small outside of $\Sigma$. The clusters of $\Sigma$ at the distance $r$ from $0$ have length at most $\om/r$. Seen from the depth $T/r$ they have harmonic measure about $\om/T$, so a factor $e^{CM\om/T}$ is lost. The way to this depth costs a factor $e^{CT}$. The best choice is $T=k$. This is the origin of the square root $k=(\om M)^{1/2}$.
+
+In the proof of Theorem~\ref{t:C} the groups of critical scales are removed one after the other, from the largest to the smallest scale. Between two groups we use Theorem~\ref{t:A} with $\om=c_0M/(n+1)^2$. Then the $n+1$ removals cost together at most $M/8$. About $C(n+1)$ scales next to each group are not removed by Theorem~\ref{t:A}, and we add them to the group. A group of $J$ critical scales is removed by another theorem (Theorem~\ref{t:T}). It costs a term of the order $J+(JabM^2)^{1/3}$, up to logarithms, where $a=1+|E|$ and $b=1+|\Sigma|$. It rests on a coefficient theorem for the Hardy space of the disc \cite[Corollary~B]{SHARP}. This is a consequence of \cite[Theorem~A]{SHARP}, which is the main tool for the case in which one of the two conditions holds on the whole line. The proof goes through the scales in the lower half-plane and moves down by a small amount at each scale. The mass of $\Sigma$, spread by the Poisson kernel, can be used up only once. This is why the main term of the loss grows only like $J^{1/3}$.
+
+For Theorem~\ref{t:B} the smoothing kernel is fixed, and the long intervals are avoided. At each scale the points that see a long interval form a set of small density, and polynomials are controlled by their values outside of such a set, by the inequality of Remez.
+
+\subsection{Related results}
+Besides \cite{OSU,OSU2} we know no quantitative theorem with two conditions in distribution on half-lines. If one of the two conditions holds on the whole line, then the answer to (Q1) is yes. For exceptional sets whose measures tend to infinity with $M$ this is \cite[Theorem~C]{SHARP}. In general let the condition on $f$ hold on the whole line, and let $(1+|E|)(1+|\Sigma|)\le cM$ for a sequence $M\to\infty$, with a small absolute constant $c$. Then Lemma~\ref{l:period} with $\xi_*=0$ and $\Xi=\Sigma$ gives $\hat f=0$ on $\Rm$, and with $\Xi=[\xi_0,\xi_0+1)$ it extends this from $(-\infty,\xi_0)$ to $(-\infty,\xi_0+1)$. So $f=0$. If one of the two exceptional sets is an interval $(-a,0)$, then the answer is yes, with a sharp constant, for exceptional sets whose measures tend to infinity with $M$ \cite{SOU}. The model for pointwise decay is Morgan's theorem \cite{Mor}. For pointwise decay on half-lines see Nazarov \cite[Section~2.3]{N93} and, with one of the two conditions in distribution, \cite{OSM}. A one-sided condition on $f$ alone gives information on the set where $\hat f\ne0$; see Malman \cite{Mal}. Exact versions of the rigidity that is behind Theorem~\ref{t:A} are known for measures with uniformly discrete support and spectrum \cite{LO}. In Section~\ref{s:rem} we discuss examples and open questions.
+
+Throughout the paper, $C,c>0$ are absolute constants which may change from line to line, unless they have an index. ``$M$ is large'' means $M\ge M_0$ with an absolute constant $M_0$. $\one_Y$ is the indicator function of $Y$ and also the multiplication by it, and $m(D)$ is the Fourier multiplier with the symbol $m$. We write $f^*=\overline{\hat f}$. Then $(f^*)^\wedge=\overline f$. So $E$ and $\Sigma$ are exceptional sets of $f$ if and only if $\Sigma$ and $E$ are exceptional sets of $f^*$, and all hypotheses are symmetric.
+
+\section{Tools}\label{s:tools}
+
+\subsection{The Gabor transform}
+Let $g(t)=2^{1/4}e^{-\pi t^2}$, so $\nm g=1$ and $\hat g=g$, and for $f\in L^2(\R)$ let
+\[Vf(x,\xi)=\int_\R f(t)g(t-x)e^{-2\pi it\xi}\,dt,\qquad S_f=|Vf|^2 .\]
+
+\begin{lemma}\label{l:gabor}
+\begin{enumerate}
+\item[(a)] $V$ is an isometry from $L^2(\R)$ into $L^2(\R^2)$. So $V^*V=1$ and $\nm{V^*}\le1$. Moreover $|Vf^*(\xi,x)|=|Vf(x,\xi)|$.
+\item[(b)] Let $u\in L^2(\R^2)$ vanish outside of $\{(x,\xi):x\in X\}$ and let $\dist(X,Y)\ge d$. Then $\nm{\one_YV^*u}\le e^{-\pi d^2}\nm u$. If $u$ vanishes outside of $\{(x,\xi):\xi\in X\}$, then $\nm{\one_Y(D)V^*u}\le e^{-\pi d^2}\nm u$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By Plancherel's theorem $\int|Vf(x,\xi)|^2d\xi=\int|f(t)|^2g(t-x)^2dt$; integrate in $x$. By Parseval's formula $|Vf(x,\xi)|=\bigl|\int\hat f(\eta)g(\eta-\xi)e^{2\pi ix\eta}d\eta\bigr|=|Vf^*(\xi,x)|$. (b) Let $v\in L^2(\R)$ vanish outside of $Y$. Then $|\langle V^*u,v\rangle|\le\nm u\bigl(\int_X\int|Vv|^2d\xi dx\bigr)^{1/2}$, and the last integral is $\int_Y|v(t)|^2\int_Xg(t-x)^2dx\,dt\le e^{-2\pi d^2}\nm v^2$. The second claim follows from the first one and (a).
+\end{proof}
+
+\subsection{Polynomials}
+Let $N\ge1$ be an integer, and let $\cP_N$ be the space of all polynomials of degree at most $N$ in one variable, with complex coefficients. For an interval $I$ let $c_I$ be its centre and $|I|$ its length.
+
+\begin{lemma}\label{l:poly}
+Let $I$ be a bounded interval, $G\subset I$ measurable, $|G|\ge\frac34|I|$ and $A\ge1$.
+\begin{enumerate}
+\item[(a)] For $p\in\cP_N$ and $|x-c_I|\le A|I|$ we have $|p(x)|\le\frac3{|I|}(44A)^N\int_G|p|$.
+\item[(b)] There is a linear map $\Pi_G:L^1(G)\to\cP_N$ with $\Pi_Gp=p$ for $p\in\cP_N$ and $\int_G|\Pi_Gu|\le9\cdot121^N\int_G|u|$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $s=\int_G|p|$ and $G'=\{x\in G:|p(x)|\le2s/|G|\}$. Then $|G'|\ge\frac12|G|\ge\frac38|I|$. By the inequality of Remez \cite[Section~5.1]{BE} (applied to the real part of $e^{i\alpha}p$ with a suitable $\alpha$), $\sup_I|p|\le T_N\bigl(\frac{2|I|}{|G'|}-1\bigr)\frac{2s}{|G|}\le11^N\frac{3s}{|I|}$, where $T_N$ is the Chebyshev polynomial and $T_N(u)\le(2u)^N$ for $u\ge1$. By Chebyshev's inequality $|p(x)|\le T_N(2A)\sup_I|p|\le(4A)^N\sup_I|p|$ for $|x-c_I|\le A|I|$.
+
+(b) Let $\Pi_G$ be the orthogonal projection of $L^2(G)$ onto $\cP_N$, with the kernel $\sum l_m(x)\overline{l_m(y)}$, where $(l_m)$ is an orthonormal basis. For $x\in I$ the sum $\sum|l_m(x)|^2$ is the maximum of $|p(x)|^2$ over all $p\in\cP_N$ with $\int_G|p|^2=1$. By (a) with $A=1$, in the form $\sup_I|p|\le\frac3{|I|}11^N\int_G|p|$, it is at most $\bigl(\frac3{|I|}11^N|G|^{1/2}\bigr)^2\le\frac9{|I|}121^N$. So the kernel is bounded by this number, and $\Pi_G$ extends to $L^1(G)$ with the norm at most $9\cdot121^N$.
+\end{proof}
+
+\begin{lemma}[Taylor polynomials]\label{l:taylor}
+There is an absolute constant $C_3\ge1$ with the following property. Let $X>0$, let $B\ge2$ and $N\ge C_3B$ be integers, and let $h\in L^1(\R)$ be continuous with $\hat h=0$ outside of $[-\frac BX,\frac BX]$. Let $p\in\cP_N$ be the Taylor polynomial of $h$ at $0$. Then
+\[\int_{|\xi|\le8X}|h-p|\,d\xi\le e^{-40N}\int_\R|h(\eta)|\exp\Bigl(-B\Bigl(1+\frac{|\eta|}X\Bigr)^{1/2}\Bigr)d\eta .\]
+\end{lemma}
+\begin{proof}
+Let $s(z)=\frac{\sin\pi z}{\pi z}$. Then $|s(u+iv)|\le e^{\pi|v|}\min(1,\frac1{\pi|u|})$ for $u,v\in\R$. For $i\ge B$ let $l_i=X(i/B)^2$, and let $q(z)=\prod_{i\ge B}s(z/l_i)$. Since $\sum_{i\ge B}\frac1{l_i}\le\frac{B^2}{X(B-1)}\le\frac{2B}X$, the product converges, and $q$ is the Fourier transform of a probability measure on $[-\frac BX,\frac BX]$. There are at least $B(|u|/X)^{1/2}-B$ numbers $i\ge B$ with $l_i\le|u|$. So for $|u|\ge X$ we have $|q(u+iv)|\le e^{2\pi B|v|/X}\pi^{B-B(|u|/X)^{1/2}}$, and hence for all $u$
+\[|q(u+iv)|\le\exp\Bigl(\frac{2\pi B|v|}X+3B-B\Bigl(1+\frac{|u|}X\Bigr)^{1/2}\Bigr).\]
+Let $b=\frac{2B}X$ and $\Phi(z)=q(z)\frac{\sin2\pi bz}{\pi z}$. The Fourier transform of $\Phi$ is the convolution of $\one_{[-b,b]}$ with a probability measure on $[-\frac BX,\frac BX]$. So it is $1$ on $[-\frac BX,\frac BX]$, and $h=h*\Phi$. Moreover $|\Phi(u+iv)|\le\frac{4B}X\exp\bigl(3B+\frac{6\pi B|v|}X-B(1+\frac{|u|}X)^{1/2}\bigr)$. The entire function $h(z)=\int h(\eta)\Phi(z-\eta)d\eta$ extends $h$. Let $K\ge16$ and let $H$ be the integral on the right side of the claim. For $|z|\le KX$ we have $(1+\frac{|\eta|}X)^{1/2}\le(1+\frac{|\operatorname{Re}z-\eta|}X)^{1/2}+K^{1/2}$, so
+\[\sup_{|z|\le KX}|h(z)|\le\frac{4B}X\,e^{(3+6\pi K+K^{1/2})B}\,H .\]
+By Cauchy's estimates $|h-p|\le2(8/K)^{N+1}\sup_{|z|\le KX}|h|$ on $[-8X,8X]$. So the left side of the claim is at most $128B\,(8/K)^{N+1}e^{(3+6\pi K+K^{1/2})B}H$. Take $K=8e^{41}$. If $N\ge C_3B$ with a large $C_3$, then this is at most $e^{-40N}H$.
+\end{proof}
+
+\subsection{Kernels}
+Let $\nu=\lceil M\rceil$ and $s(x)=\frac{\sin\pi x}{\pi x}$.
+
+\begin{lemma}\label{l:kernels}
+Let $M$ be large.
+\begin{enumerate}
+\item[(a)] There is $c_\nu\le3$ such that $k_+(x)=c_\nu\,s\bigl(\frac x{2\nu}\bigr)^{2\nu}$ has the integral $1$. Then $k_+\ge0$, $\hat k_+=0$ outside of $[-\frac12,\frac12]$ and $\int_{|x|\ge2\nu}k_+\le12e^{-2.28M}$.
+\item[(b)] Let $k_0(x)=\frac34s\bigl(\frac{3x}4\bigr)s\bigl(\frac x{4\nu}\bigr)^\nu$. Then $\hat k_0=1$ on $[-\frac14,\frac14]$, $\hat k_0=0$ outside of $[-\frac12,\frac12]$, and $\ell:=\nmo{k_0}\le2+\log4\nu$. If $V\ge100\nu$ and $1\le N\le\frac M{1000}$, then
+\[\int_{|v|\ge V}\Bigl(22\Bigl(1+\frac{|v|}V\Bigr)\Bigr)^N|k_0(v)|\,dv\le e^{-3.5M}.\]
+Moreover $\int v^qk_0(v)\,dv=0$ for $1\le q\le N$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $s(\frac x{2\nu})$ is the Fourier transform of $2\nu\one_{[-1/4\nu,1/4\nu]}$. So $\hat k_+/c_\nu$ is a $2\nu$-fold convolution of this function, and it vanishes outside of $[-\frac12,\frac12]$. For $|v|\le\frac1{2\sqrt\nu}$ we have $s(v)^{2\nu}\ge(1-\frac{\pi^2}{24\nu})^{2\nu}\ge1-\frac{\pi^2}{12}>0.17$. Hence $\int s(\frac x{2\nu})^{2\nu}dx\ge2\nu\cdot0.17\,\nu^{-1/2}\ge\frac13$. The tail is at most $4\nu c_\nu\int_1^\infty(\pi v)^{-2\nu}dv\le12\pi^{-2\nu}$.
+
+(b) $\hat k_0$ is the convolution of $\one_{[-3/8,3/8]}$ with the $\nu$-fold convolution of $4\nu\one_{[-1/8\nu,1/8\nu]}$, which is a probability density on $[-\frac18,\frac18]$. This gives the values of $\hat k_0$. We have $|k_0(x)|\le\min(\frac34,\frac1{\pi|x|})\min(1,(\frac{4\nu}{\pi|x|})^\nu)$, and this gives the bound for $\ell$. For $|v|\ge V$ the integrand is at most $44^N(\frac{|v|}V)^N\frac1{\pi|v|}(\frac{4\nu}{\pi V})^\nu(\frac V{|v|})^\nu$. So the integral is at most $44^N(\frac4{100\pi})^\nu\le e^{0.01M-4.3M}$. In particular $v^qk_0\in L^1(\R)$ for $q\le N$, and the last claim follows, because $\hat k_0$ is constant near $0$.
+\end{proof}
+
+\subsection{Cut-offs}
+\begin{lemma}[off-diagonal decay]\label{l:off}
+Let $\psi\in C_c^\infty(\R)$ be a probability density, $\tau\in\R$ and $\chi=\one_{(-\infty,\tau]}*\psi$. Let $Y_0,Y_1\subset\R$ be measurable, $|\xi-\eta|\ge d>0$ for $\xi\in Y_0$, $\eta\in Y_1$, and let $u\in L^2(\R)$ with $\hat u=0$ a.e.\ outside of $Y_1$. Then
+\[\nm{\one_{Y_0}(D)(\chi u)}\le\nm u\int_{|s|\ge d}\frac{|\hat\psi(s)|}{2\pi|s|}\,ds .\]
+The same bound holds for $\one_{Y_0}\,\chi(D)u$, if $u=0$ a.e.\ outside of $Y_1$.
+\end{lemma}
+\begin{proof}
+For $\epsilon>0$ let $\chi_\epsilon(x)=e^{\epsilon x}\chi(x)$. This function is in $L^1\cap L^2$. Integration by parts gives $\hat\chi_\epsilon(\xi)=(\epsilon-2\pi i\xi)^{-1}\int\psi(x-\tau)e^{\epsilon x-2\pi ix\xi}dx$. So $|\hat\chi_\epsilon(\xi)|\le C_{\psi,\tau}/|\xi|$ for $\epsilon\le1$, and $|\hat\chi_\epsilon(\xi)|\to|\hat\psi(\xi)|/(2\pi|\xi|)$ for $\epsilon\to0$, $\xi\ne0$; also $\hat\chi_\epsilon(\xi)$ itself has a limit. For $\xi\in Y_0$ we have $(\chi_\epsilon u)^\wedge(\xi)=\int_{Y_1}\hat\chi_\epsilon(\xi-\eta)\hat u(\eta)d\eta$, where $|\xi-\eta|\ge d$. Let $\epsilon\to0$ (dominated convergence, and $\chi_\epsilon u\to\chi u$ in $L^2$) and use Young's inequality. The second claim is the first one for the function $\overline{\hat u}$.
+\end{proof}
+
+We fix an even probability density $\phi_1\in C_c^\infty(\R)$ with support in $[-\frac1{128},\frac1{128}]$ and $|\hat\phi_1(s)|\le Ce^{-c|s|^{1/2}}$. For $R\ge1$ let
+\begin{equation}\label{eq:a}
+\phi(x)=\tfrac1R\phi_1\bigl(\tfrac xR\bigr),\qquad a=\one_{(-\infty,-3R/2]}*\phi .
+\end{equation}
+So $0\le a\le1$, $a=1$ on $(-\infty,-1.508R]$ and $a=0$ on $[-1.492R,\infty)$. As $\hat\phi(s)=\hat\phi_1(Rs)$, there is an absolute constant $C_2\ge1$ with
+\begin{equation}\label{eq:tail}
+\int_{|s|\ge R/10}\frac{|\hat\phi(s)|}{2\pi|s|}\,ds\le C\int_{R^2/10}^\infty e^{-cv^{1/2}}dv\le e^{-2M}\qquad\text{if }R\ge C_2M\text{ and $M$ is large}.
+\end{equation}
+
+\section{From the phase plane to the function \texorpdfstring{$F$}{F}}\label{s:phase}
+
+\begin{proposition}\label{p:phase}
+Let $C_2$ be as in \eqref{eq:tail}, $M$ large, $R\ge C_2M$, and let \eqref{eq:hyp} be true. Let $0<\eta\le1$ and
+\begin{equation}\label{eq:small}
+\iint_{x\le-\frac54R,\ |\xi|\le2R}S_f\,dx\,d\xi\le\eta^2,\qquad\iint_{\xi\le-\frac54R,\ |x|\le2R}S_f\,dx\,d\xi\le\eta^2 .
+\end{equation}
+Then $F=(1-a(D))[(1-a)f]$ satisfies $\nm F\le1$, \eqref{eq:close}, and
+\[\nm{F\one_{\Rm\sm E_0}}\le2(\eta+e^{-M}),\qquad\nm{\hat F\one_{\Rm\sm\Sigma_0}}\le2(\eta+e^{-M}).\]
+\end{proposition}
+\begin{proof}
+$\nm F\le1$ is clear, and $f-F=af+a(D)f-a(D)(af)$ with $a=0$ on $[-R,\infty)$ gives \eqref{eq:close}. We use $f=V^*Vf$, and we cut $Vf$ into three parts. In every step we have $e^{-\pi(R/10)^2}\le e^{-2M}$, and by \eqref{eq:tail} Lemma~\ref{l:off} gives the bound $e^{-2M}$ for $\chi=a$ if $d\ge R/10$.
+
+\emph{Step 1: $\nm{\one_{(-1.51R,0)}(D)(af)}\le\eta+3e^{-2M}$.} Write $f=f_1+h_1+h_2$ with the parts of $Vf$ on $\{x\le-\frac54R,|\xi|\le2R\}$, on $\{x>-\frac54R\}$ and on $\{x\le-\frac54R,|\xi|>2R\}$. Then $\nm{f_1}\le\eta$. The support of $a$ has distance at least $0.24R$ from $(-\frac54R,\infty)$, so $\nm{ah_1}\le e^{-2M}$ by Lemma~\ref{l:gabor}(b). Let $h''=\one_{(-7R/4,7R/4)}(D)h_2$ and $h'=h_2-h''$. By Lemma~\ref{l:gabor}(b) $\nm{h''}\le e^{-2M}$. The frequencies of $h'$ have distance at least $0.24R$ from $(-1.51R,0)$, so Lemma~\ref{l:off} gives $\nm{\one_{(-1.51R,0)}(D)(ah')}\le e^{-2M}$.
+
+\emph{Step 2: $\nm{\one_{(-7R/4,0)}\,a(D)[(1-a)f]}\le\eta+4e^{-2M}$.} Now we use the parts of $Vf$ on $\{\xi\le-\frac54R,|x|\le2R\}$, on $\{\xi>-\frac54R\}$ and on $\{\xi\le-\frac54R,|x|>2R\}$, $f=f_1+h_1+h_2$. Again $\nm{f_1}\le\eta$. Let $h''=\one_{(-\infty,-11R/8)}(D)h_1$ and $h'=h_1-h''$. Then $\nm{h''}\le e^{-2M}$. As $a(\xi)=0$ for $\xi\ge-\frac{11}8R$, we have $a(D)[(1-a)h']=-a(D)\one_{(-\infty,-1.49R)}(D)(ah')$, and this has norm at most $e^{-2M}$ by Lemma~\ref{l:off}. Let $k''=\one_{(-15R/8,15R/8)}h_2$ and $k'=h_2-k''$. Then $\nm{k''}\le e^{-2M}$. Since $1-a=0$ on $(-\infty,-1.508R]$ and $1-a=1$ on $(0,\infty)$, $(1-a)k'=\one_{[15R/8,\infty)}k'$. By the last claim of Lemma~\ref{l:off} $\nm{\one_{(-7R/4,0)}a(D)[(1-a)k']}\le e^{-2M}$.
+
+\emph{Step 3: $\nm{\one_{(-\infty,-7R/4]}\,a(D)[(1-a)f]}\le e^{-2M}$.} This follows from Lemma~\ref{l:off}, because $(1-a)f=0$ on $(-\infty,-1.508R]$.
+
+\emph{End.} $\hat F=(1-a)(\hat f-(af)^\wedge)$ vanishes on $(-\infty,-1.508R]$. On $(-1.51R,0)\sm\Sigma$ we have $|\hat F|\le|\hat f|+|(af)^\wedge|$, and Step~1 gives the bound for $\hat F$. On $\Rm$ we have $F=(1-a)f-a(D)[(1-a)f]$. The first term is $0$ on $(-\infty,-1.508R]$ and at most $|f|$ on $(-1.508R,0)\sm E$, so it has norm at most $e^{-M}$ on $\Rm\sm E_0$. The second one is estimated in Steps~2 and~3.
+\end{proof}
+
+\section{Positive frequencies}\label{s:pos}
+For $r>0$ let
+\[\cE(r)=\iint_{x\le-r,\ \xi\le-r}S_f\,dx\,d\xi .\]
+By Lemma~\ref{l:gabor}(a) this number is the same for $f^*$. The next proposition gives a bound for $S_f$ in regions that contain points with $x>0$. It uses that the half-line $\Rm$ is the boundary of a half-plane, and that $\Sigma$ is locally short.
+
+\begin{proposition}\label{p:pos}
+There is an absolute constant $C_4\ge C_2$ with the following property. Let $M$ be large, $0<\om\le M$, $r_0\ge C_4M$, and let \eqref{eq:hyp} be true. Suppose that $\Sigma$ contains no points $x,y$ with $|x|>r_0$ and $\om<|x|\,|x-y|<C_4M$. Let $r\ge r_0$, $0\le m\le M$, $\cE(r)\le e^{-2m}$ and $L\ge1$. Then
+\begin{equation}\label{eq:pos}
+\iint_{\xi\le-2r,\ x\le L|\xi|}S_f\,dx\,d\xi\le C\exp\bigl(-2m+10(\om ML)^{1/2}\bigr).
+\end{equation}
+If $E$ has this property in place of $\Sigma$, then \eqref{eq:pos} holds with $x$ and $\xi$ exchanged.
+\end{proposition}
+\begin{proof}
+The last claim is the first one for $f^*$. Let $a$ be the cut-off \eqref{eq:a} with $r$ in place of $R$, and $b=1-a$. So $af$ lives on $(-\infty,-1.49r]$ and $bf$ on $[-1.51r,\infty)$.
+
+\emph{Step 1: $af$.} We have $\nm{\one_{(-\infty,-1.2r)}(D)(af)}\le e^{-m}+3e^{-2M}$. To see this, write $f=V^*Vf$ and cut $Vf$ into the parts on $\{x\le-r,\xi\le-r\}$, on $\{x>-r\}$ and on $\{x\le-r,\xi>-r\}$; so $f=f_1+h_1+h_2$. Then $\nm{f_1}\le e^{-m}$. By Lemma~\ref{l:gabor}(b) $\nm{ah_1}\le e^{-\pi(0.4r)^2}\le e^{-2M}$, and $h_2$ has its frequencies in $[-1.1r,\infty)$, up to a part of norm $e^{-\pi(0.1r)^2}\le e^{-2M}$. By Lemma~\ref{l:off} and \eqref{eq:tail} the multiplication by $a$ moves frequencies by $\frac r{10}$ or more only with a norm $\le e^{-2M}$. This proves the claim. Since $|V(af)(\cdot,\xi)|^2$ has the integral $\int|(af)^\wedge(\eta)|^2g(\eta-\xi)^2d\eta$, we get
+\begin{equation}\label{eq:pos1}
+\int_{-\infty}^{-2r}\int_\R|V(af)(x,\xi)|^2dx\,d\xi\le\bigl(e^{-m}+3e^{-2M}\bigr)^2+e^{-2\pi(0.8r)^2}\le20\,e^{-2m}.
+\end{equation}
+
+\emph{Step 2: an analytic function.} Let $U=(-\infty,-1.2r)\sm\Sigma$. As $(bf)^\wedge=\hat f-(af)^\wedge$, we have $\nm{(bf)^\wedge\one_U}\le e^{-M}+e^{-m}+3e^{-2M}\le5e^{-m}$, and $\nm{(bf)^\wedge}\le1$. For $t>0$ let $(bf)^\wedge(\xi-it)=\int b(x)f(x)e^{-2\pi xt-2\pi ix\xi}dx$. The function $G(z)=e^{-3.02\pi irz}(bf)^\wedge(z)$ belongs to $H^2$ of the lower half-plane, and $|(bf)^\wedge(\xi-it)|=e^{3.02\pi rt}|G(\xi-it)|$. Let $\mu(\xi-it)$ be the Poisson integral of $\one_{\R\sm U}$ at the point $\xi-it$, and let $\Theta$ be an analytic function in the lower half-plane with $\log|\Theta|=m(1-\mu)$. Then $1\le|\Theta|\le e^m$, and on $\R$ we have $|\Theta|=e^m$ on $U$ and $|\Theta|=1$ outside of $U$. So $G\Theta\in H^2$ and $\nm{G\Theta}^2\le26$. Let $G_1(\eta)=\sup_{t>0}|(G\Theta)(\eta-it)|$ and $G_2(\eta)=\sup_{t>0}|G(\eta-it)|$. These functions are bounded by the Hardy--Littlewood maximal functions of the boundary values, so $\nm{G_1},\nm{G_2}\le C$. For all $\eta\in\R$ and $t>0$
+\begin{equation}\label{eq:pos2}
+|(bf)^\wedge(\eta-it)|\le e^{3.02\pi rt-m+m\mu(\eta-it)}G_1(\eta),\qquad|(bf)^\wedge(\eta-it)|\le e^{3.02\pi rt}G_2(\eta).
+\end{equation}
+
+\emph{Step 3: harmonic measure.} Let $\xi\le-2r$, $0<T\le M$, $t=T/|\xi|$ and $|\eta-\xi|\le\frac{|\xi|}{10}$. We claim
+\begin{equation}\label{eq:pos3}
+2m\,\mu(\eta-it)\le\frac{0.8\,\om M}T+\frac{320\,\om}{C_4}+1 .
+\end{equation}
+We have $|\eta|\ge1.8r$, so the distance of $\eta$ from $[-1.2r,\infty)$ is at least $\frac{|\eta|}3\ge0.3|\xi|$, and this half-line contributes at most $\frac t{0.3\pi|\xi|}\le\frac{1.1T}{\xi^2}$ to $\mu$. Since $T\le M$ and $|\xi|\ge2C_4M$, this gives at most $1$ in \eqref{eq:pos3}. Now cut $(-\infty,-1.2r)$ into consecutive intervals $I$. If $-v$ is the right end of $I$, then let $|I|=\frac{C_4M}{40v}$. So $|I|\le\frac1{48}$. If $\eta',\eta''\in\Sigma\cap I$, then $|\eta'|\ge1.2r>r_0$ and $|\eta'||\eta'-\eta''|\le2v|I|<C_4M$. By hypothesis $|\eta'||\eta'-\eta''|\le\om$. So
+\[|\Sigma\cap I|\le\frac\om v=\frac{40\,\om}{C_4M}|I| .\]
+Let $P_t$ be the Poisson kernel. If the distance of $\eta$ from $I$ is at least $|I|$, then $P_t(\eta-\cdot)$ varies on $I$ at most by the factor $4$. So all these $I$ together contribute at most $\frac{160\,\om}{C_4M}$ to $\mu$. The other intervals $I$ have $v\ge0.98|\eta|$, so $|I|\le\frac{C_4M}{39|\eta|}$, and they lie in an interval of length at most $\frac{4C_4M}{39|\eta|}$. Points $\eta',\eta''$ of $\Sigma$ in this interval have $|\eta'||\eta'-\eta''|<C_4M$, so this product is at most $\om$. Hence this part of $\Sigma$ has measure at most $\frac\om{0.98|\eta|}$, and it contributes at most $\frac\om{0.98|\eta|}\cdot\frac1{\pi t}\le\frac{0.4\,\om}T$ to $\mu$. This proves \eqref{eq:pos3}.
+
+\emph{Step 4: back to $S_f$.} For $t>0$ let $g_t(v)=e^{2\pi vt}g(v)$; so $|\hat g_t(\zeta)|^2=\sqrt2\,e^{2\pi t^2-2\pi\zeta^2}$. We have $V(bf)(x,\xi)=e^{2\pi xt}\int\bigl[b(y)f(y)e^{-2\pi yt}\bigr]g_t(y-x)e^{-2\pi iy\xi}dy$. By Plancherel's theorem in $x$
+\[\int_\R|V(bf)(x,\xi)|^2e^{-4\pi xt}dx=\sqrt2\,e^{2\pi t^2}\int_\R|(bf)^\wedge(\eta-it)|^2e^{-2\pi(\eta-\xi)^2}d\eta .\]
+Let $\xi\le-2r$ and $t=T/|\xi|$ with $0<T\le M$. Then $rt\le\frac T2$ and $t\le1$. For $|\eta-\xi|\le\frac{|\xi|}{10}$ we use the first bound in \eqref{eq:pos2} with \eqref{eq:pos3}. For the other $\eta$ we use the second bound and $e^{-2\pi(\eta-\xi)^2}\le e^{-\pi\xi^2/100}e^{-\pi(\eta-\xi)^2}$, where $e^{3.02\pi T-\pi\xi^2/100}\le e^{-2M}$, because $|\xi|\ge2C_4M$. We integrate over $\xi\le-2r$ and get
+\[\int_{-\infty}^{-2r}\int_\R|V(bf)(x,\xi)|^2e^{-4\pi xT/|\xi|}dx\,d\xi\le C\exp\Bigl(-2m+\frac{0.8\,\om M}T+\frac{320\,\om}{C_4}+9.5\,T\Bigr).\]
+If $x\le L|\xi|$, then $e^{-4\pi xT/|\xi|}\ge e^{-12.6LT}$. Let $T=\frac15(\om M/L)^{1/2}$. Then $T\le M$, and $\frac{0.8\om M}T+9.5T+12.6LT\le(4+1.9+2.6)(\om ML)^{1/2}$. Moreover $\frac{320\om}{C_4}\le(\om M)^{1/2}$, if $C_4\ge320$. With $S_f\le2|V(af)|^2+2|V(bf)|^2$ and \eqref{eq:pos1} the proposition follows.
+\end{proof}
+
+\section{The energy decreases from scale to scale: proof of Theorem~\texorpdfstring{\ref{t:A}}{1.1}}\label{s:gain}
+
+\subsection{Constants and scales}\label{ss:scales}
+Let $C_5=\max(2\cdot10^4,C_4)$. We may assume that $C_3$ is an integer and $C_3\ge2$. In this section we assume the hypotheses of Theorem~\ref{t:A} with a number $C_0\ge C_5$ that will be chosen at the end; in particular $M$ is large. Put $B=20\lceil k\rceil$ and $N=C_3B$. By \eqref{eq:par} $k\ge\log^2M$ and $k\le C_0^{-1/2}M$. So if $C_0$ is large, then
+\begin{equation}\label{eq:N}
+40k\le N\le\frac M{1000},\qquad2\om\le2k\le B,
+\end{equation}
+and every fixed power of $M$ is at most $e^{N/10}$, if $M$ is large enough.
+
+\begin{proposition}\label{p:gain}
+Let $r\ge r_0$, $0\le m\le M$ and $\cE(r)\le e^{-2m}$. Then $\cE(\frac52r)\le e^{-2m'}$ with $m'=\min(m+N,\,M-40N)$.
+\end{proposition}
+
+We fix $r$ and $m$. Put $V_0=\frac{C_5M}{160}$, so $V_0\ge100\nu$, and for $j=0,1,2,\dots$ and $q=1,2,3$
+\[X_j=2^j\cdot\tfrac52r,\qquad I_j=[-2X_j,-X_j],\qquad I_j^{(q)}=\bigl[-2X_j-\tfrac q{20}X_j,\,-X_j+\tfrac q{20}X_j\bigr],\qquad\lambda_j=\frac{C_5M}{4X_j}.\]
+Let $k_j(x)=\lambda_jk_0(\lambda_jx)$ and $\kappa_j(x)=\frac{\lambda_j}2k_+(\frac{\lambda_jx}2)$. Then $\hat k_j=1$ on $[-\frac14\lambda_j,\frac14\lambda_j]$ and $\hat k_j=0$ outside of $[-\frac12\lambda_j,\frac12\lambda_j]$. The first interval contains the supports of $\hat k_{j+1}$ and $\hat\kappa_j$. So
+\begin{equation}\label{eq:repro}
+k_j*k_{j+1}=k_{j+1},\qquad k_j*\kappa_j=\kappa_j .
+\end{equation}
+As $\frac{X_j}{20}\lambda_j=2V_0$ and $\frac{X_j}{20}\lambda_{j+1}=V_0$, Lemma~\ref{l:kernels} gives
+\begin{equation}\label{eq:ktail}
+\int_{|x|\ge X_j/20}|k_j|,\ \int_{|x|\ge X_j/20}|k_{j+1}|\ \le e^{-3.5M},\qquad\int_{|x|\ge X_j/40}\kappa_j\le12e^{-2.28M}.
+\end{equation}
+
+Let $S=S_f$, so $\iint S=\nm f^2\le1$. Let $Z_j$ be the \emph{cross} of all $(x,\xi)$ with $x\in I_j^{(3)}$ or $\xi\in I_j^{(3)}$. As $I_j^{(3)}=[-2.15X_j,-0.85X_j]$, every point lies in at most four of these crosses. Let
+\[S_j=S\one_{Z_j},\qquad\sigma_j=\iint S_j,\qquad\Psi_j=S_j*(k_j\otimes k_j).\]
+So $\sum_j\sigma_j\le4$ and $\nmo{\Psi_j}\le\ell^2\sigma_j$. (The crosses are used only to make the errors summable in $j$.) If we replace $f$ by $f^*$, then $x$ and $\xi$ are exchanged in $S$, $S_j$ and $\Psi_j$, by Lemma~\ref{l:gabor}(a), and $E$ and $\Sigma$ are exchanged. The number $\cE(r)$ does not change.
+
+\subsection{One polynomial in each variable}
+\begin{proposition}\label{p:onevar}
+For every $j\ge0$ there are measurable functions $p_j$ on $I_j^{(1)}\times\R$ and $q_j$ on $\R\times I_j^{(1)}$ such that $p_j(x,\cdot)\in\cP_N$ and $q_j(\cdot,\xi)\in\cP_N$ and
+\begin{equation}\label{eq:ej}
+e_j:=\int_{I_j^{(1)}}\int_{|\xi|\le8X_j}|\Psi_j-p_j|\,d\xi\,dx+\int_{I_j^{(1)}}\int_{|x|\le8X_j}|\Psi_j-q_j|\,dx\,d\xi
+\end{equation}
+satisfies $\sum_{j\ge0}e_j\le\eps_0:=e^{-2m-39N}+e^{-2M+41N}$.
+\end{proposition}
+\begin{proof}
+By the symmetry it is enough to construct $p_j$, with half of the bound.
+
+\emph{Step 1: a weight.} If $x\in I_j^{(2)}=[-2.1X_j,-0.9X_j]$, then $|x|\ge0.9\cdot\frac52r\ge2r$, and every $x$ lies in at most three of these intervals. The set $E$ contains no points as in \eqref{eq:window}. So Proposition~\ref{p:pos} with $x$ and $\xi$ exchanged and with $L/0.9$ in place of $L$ gives
+\begin{equation}\label{eq:w1}
+\sum_{j\ge0}\int_{I_j^{(2)}}\int_{\xi\le LX_j}S\,d\xi\,dx\le C\exp\bigl(-2m+11kL^{1/2}\bigr)\qquad(L\ge1).
+\end{equation}
+Let $w_j(\xi)=\exp\bigl(-B(1+|\xi|/X_j)^{1/2}\bigr)$. For $\xi\le X_j$ we have $w_j\le e^{-20k}$, and for $2^iX_j\le\xi\le2^{i+1}X_j$, $i\ge0$, we have $w_j\le\exp(-20k2^{i/2})$. We use \eqref{eq:w1} with $L=1$ and with $L=2^{i+1}$. As $11\sqrt2<16$, we get
+\begin{equation}\label{eq:w2}
+\sum_{j\ge0}\int_{I_j^{(2)}}\int_\R S\,w_j\,d\xi\,dx\le Ce^{-2m}\Bigl(e^{-9k}+\sum_{i\ge0}e^{-4k2^{i/2}}\Bigr)\le Ce^{-2m}.
+\end{equation}
+
+\emph{Step 2: localization.} Let $f_0=f\one_{E\cup[-r_0,\infty)}$ and $g_1=g\one_{[-M^{1/2},M^{1/2}]}$. Then $\nm{f-f_0}\le e^{-M}$ and $\nm{g-g_1}\le e^{-\pi M}$. For $z\in\R$ let $u_z(t)=f_0(t)g_1(t-z)$ and $S^\circ(z,\cdot)=|\hat u_z|^2$. As in Lemma~\ref{l:gabor}(a), $\iint S^\circ\le1$, and $S^\circ=|V^\circ|^2$ with $\iint|Vf-V^\circ|^2\le(\nm{f-f_0}+\nm{g-g_1})^2\le4e^{-2M}$. Since $\bigl||\alpha|^2-|\beta|^2\bigr|\le\tau|\alpha|^2+\frac2\tau|\alpha-\beta|^2$ for $0<\tau\le1$, we have
+\begin{equation}\label{eq:w3}
+|S-S^\circ|\le\tau S+\tfrac2\tau|Vf-V^\circ|^2\qquad(0<\tau\le1).
+\end{equation}
+Let $x\in I_j^{(1)}$. For $|x'|\le X_j/20$ we have $x-x'\in I_j^{(2)}$, so the whole line $\{x-x'\}\times\R$ lies in $Z_j$. We write $\Psi_j(x,\cdot)=h_x+r_x$ with
+\[h_x=\int_{|x'|\le X_j/20}k_j(x')\bigl[S^\circ(x-x',\cdot)*k_j\bigr]dx' .\]
+
+\emph{Step 3: the spectrum of $h_x$.} Let $z\in I_j^{(2)}$. The function $S^\circ(z,\cdot)*k_j$ has the inverse Fourier transform $\hat k_j(-y)\int u_z(t+y)\overline{u_z(t)}\,dt$ at the point $y$. This is $0$ for $|y|>\frac12\lambda_j$. Let $|y|\le\frac12\lambda_j$ and $u_z(t+y)\overline{u_z(t)}\ne0$. Then $t$ and $t+y$ are in $[z-M^{1/2},z+M^{1/2}]\subset[-2.15X_j,-0.85X_j]$, because $M^{1/2}\le0.05X_0$. This interval lies in $(-\infty,-r_0)$, since $0.85X_0>2r$. So $t,t+y\in E$ and $|t|>r_0$. Moreover $|t||y|\le2.15X_j\cdot\frac{C_5M}{8X_j}<C_5M$. So $|t||y|\le\om$ by hypothesis, and
+\[|y|\le\frac\om{0.85X_j}\le\frac{2\om}{X_j}\le\frac B{X_j}.\]
+So $\hat h_x=0$ outside of $[-\frac B{X_j},\frac B{X_j}]$. The function $h_x$ is continuous and in $L^1(\R)$.
+
+\emph{Step 4: Taylor polynomials.} If $|\xi-\zeta|\le X_j/20$, then $w_j(\xi)\le e^{B/40}w_j(\zeta)\le e^kw_j(\zeta)$, because $|(1+a)^{1/2}-(1+b)^{1/2}|\le\frac12|a-b|$ for $a,b\ge0$. For $|\xi-\zeta|\ge X_j/20$ we use \eqref{eq:ktail} and $w_j\le1$. So
+\[\int_{I_j^{(1)}}\int_\R|h_x|\,w_j\,d\xi\,dx\le\ell\int_{I_j^{(2)}}\int_\R S^\circ(z,\zeta)\bigl(\ell e^kw_j(\zeta)+e^{-3.5M}\bigr)d\zeta\,dz .\]
+By \eqref{eq:w3} with $\tau=1$ and \eqref{eq:w2} the sum over $j$ is at most $C\ell^2e^k(e^{-2m}+e^{-2M})\le C\ell^2e^{k-2m}$. Let $p_j(x,\cdot)\in\cP_N$ be the Taylor polynomial of $h_x$ at $0$. By Lemma~\ref{l:taylor} with $X=X_j$
+\begin{equation}\label{eq:w4}
+\sum_{j\ge0}\int_{I_j^{(1)}}\int_{|\xi|\le8X_j}|h_x-p_j(x,\cdot)|\,d\xi\,dx\le C\ell^2e^{k-2m-40N}.
+\end{equation}
+
+\emph{Step 5: the rest.} We have
+\[r_x=\int_{|x'|\le X_j/20}k_j(x')\bigl[(S-S^\circ)(x-x',\cdot)*k_j\bigr]dx'+\int_{|x'|>X_j/20}k_j(x')\bigl[S_j(x-x',\cdot)*k_j\bigr]dx' .\]
+By \eqref{eq:ktail} the second term contributes at most $\ell e^{-3.5M}\sigma_j$ to $e_j$. In the first term let $|\xi|\le8X_j$. The part of the second convolution with $|\zeta-\xi|>X_j/20$ contributes at most $\ell e^{-3.5M}\int_{I_j^{(2)}}\int(S+S^\circ)$. The other part sees only the points $(z,\zeta)$ with $z\in I_j^{(2)}$ and $|\zeta|\le8.05X_j$. By \eqref{eq:w1} with $L=8.05$ the sum over $j$ of the integrals of $S$ over these sets is at most $Ce^{-2m+32k}$. We use \eqref{eq:w3} with $\tau=e^{-40N-32k}$ and get for the sum over $j$ of these parts the bound
+\[C\ell^2\bigl(\tau e^{-2m+32k}+\tau^{-1}e^{-2M}\bigr)=C\ell^2\bigl(e^{-2m-40N}+e^{-2M+40N+32k}\bigr).\]
+Together with \eqref{eq:w4} we get $\sum_j\int_{I_j^{(1)}}\int_{|\xi|\le8X_j}|\Psi_j-p_j|\le C\ell^2(e^{k-2m-40N}+e^{-2M+40N+32k}+e^{-3.5M})$. By \eqref{eq:N}, and since every fixed multiple of $\ell^2$ is at most $e^{N/10}$ for large $M$, this is at most $\frac12\eps_0$.
+\end{proof}
+
+\subsection{One polynomial at each scale}
+Let $Q_j=I_j^{(1)}\times I_j^{(1)}$, let $\Pi$ be the map of Lemma~\ref{l:poly}(b) for $I=G=I_j^{(1)}$, and let $P_j=\Pi^x\Pi^\xi\Psi_j$ on $Q_j$, where $\Pi^x$ acts on the variable $x$ and $\Pi^\xi$ on $\xi$. So $P_j$ is a polynomial of degree at most $N$ in each variable. Since $\Pi^\xi p_j=p_j$, we have $\Psi_j-\Pi^\xi\Psi_j=(1-\Pi^\xi)(\Psi_j-p_j)$, and in the same way $\Psi_j-\Pi^x\Psi_j=(1-\Pi^x)(\Psi_j-q_j)$. With $\Psi_j-P_j=(\Psi_j-\Pi^x\Psi_j)+\Pi^x(\Psi_j-\Pi^\xi\Psi_j)$ and Lemma~\ref{l:poly}(b) we get
+\begin{equation}\label{eq:Pj1}
+\iint_{Q_j}|\Psi_j-P_j|\le100\cdot121^{2N}e_j .
+\end{equation}
+For fixed $x\in I_j^{(1)}$ the polynomial $p_j(x,\cdot)-P_j(x,\cdot)$ is small on $I_j^{(1)}$. Lemma~\ref{l:poly}(a) with $A=10$ carries this to $|\xi|\le8X_j$. The same argument works with $q_j$. With $\Gamma=5000\cdot440^N121^{2N}$ we get
+\begin{equation}\label{eq:Pj2}
+\int_{I_j^{(1)}}\int_{|\xi|\le8X_j}|\Psi_j-P_j|\,d\xi\,dx\le\Gamma e_j,\qquad\int_{I_j^{(1)}}\int_{|x|\le8X_j}|\Psi_j-P_j|\,dx\,d\xi\le\Gamma e_j .
+\end{equation}
+
+\subsection{Neighbouring scales}
+Let $D_j=I_{j+1}\times I_j$, that is, $x\in I_{j+1}=[-4X_j,-2X_j]$ and $\xi\in I_j$. Let $K_{j+1}=k_{j+1}\otimes k_{j+1}$ and $e_j'=e_j+e^{-2M}\sigma_j$.
+
+\begin{proposition}\label{p:neighbours}
+For every $j\ge0$ we have $\iint_{D_j}|P_j-P_{j+1}|\le2\ell^2\Gamma(e_j'+e_{j+1}')$.
+\end{proposition}
+\begin{proof}
+On $D_j$ we have $x\in I_{j+1}$ and $|\xi|\le8X_{j+1}$. So \eqref{eq:Pj2} for $j+1$ gives $\iint_{D_j}|\Psi_{j+1}-P_{j+1}|\le\Gamma e_{j+1}$. It remains to compare $\Psi_{j+1}$ and $P_j$. The last claim of Lemma~\ref{l:kernels} gives $P_j*K_{j+1}=P_j$, and \eqref{eq:repro} gives $S_j*K_{j+1}=\Psi_j*K_{j+1}$. Hence
+\begin{equation}\label{eq:compare}
+\Psi_{j+1}-P_j=(S_{j+1}-S_j)*K_{j+1}+(\Psi_j-P_j)*K_{j+1}.
+\end{equation}
+Let $(x,\xi)\in D_j$, and let $(x',\xi')$ be the variable of integration in the convolutions. We call it \emph{near} if $|x'|,|\xi'|\le X_j/20$, and \emph{far} otherwise.
+
+(a) \emph{First term.} If $(x',\xi')$ is near, then $x-x'\in I_{j+1}^{(1)}$ and $\xi-\xi'\in I_j^{(1)}$. So the point $(x-x',\xi-\xi')$ lies in $Z_{j+1}\cap Z_j$, where $S_{j+1}=S_j$, and there is no contribution. The contribution of the far points to the $L^1$ norm is at most $2\ell e^{-3.5M}(\sigma_j+\sigma_{j+1})$ by \eqref{eq:ktail}.
+
+(b) \emph{Second term, near points.} Here $\xi-\xi'\in I_j^{(1)}$ and $|x-x'|\le8X_j$. By the second part of \eqref{eq:Pj2} the contribution to the $L^1(D_j)$ norm is at most $\ell^2\Gamma e_j$.
+
+(c) \emph{Second term, far points.} The contribution of $\Psi_j$ is at most $2\ell e^{-3.5M}\nmo{\Psi_j}\le2\ell^3e^{-3.5M}\sigma_j$. For $P_j$ let $\mu_j=\sup_{I_j\times I_j}|P_j|$. By Chebyshev's inequality in each variable
+\[|P_j(z,\zeta)|\le\mu_j\Bigl(\frac{4|z|}{X_j}+6\Bigr)^N\Bigl(\frac{4|\zeta|}{X_j}+6\Bigr)^N\qquad(z,\zeta\in\R).\]
+For $z=x-x'$ with $|x|\le4X_j$ the first bracket is at most $22(1+|x'|/X_j)$, and the same is true for the second one. With $v=\lambda_{j+1}x'$ we have $|x'|/X_j=|v|/(20V_0)$. So Lemma~\ref{l:kernels}(b) gives
+\[\int_{|x'|\ge X_j/20}\Bigl(22\Bigl(1+\frac{|x'|}{X_j}\Bigr)\Bigr)^N|k_{j+1}(x')|\,dx'\le e^{-3.5M},\]
+and the integral over all $x'\in\R$ is at most $44^N\ell+1$. By Lemma~\ref{l:poly}(a) and \eqref{eq:Pj1}
+\begin{equation}\label{eq:mu}
+\mu_j\le9\cdot440^{2N}X_j^{-2}\iint_{Q_j}|P_j|\le9\cdot440^{2N}X_j^{-2}\bigl(\ell^2\sigma_j+100\cdot121^{2N}e_j\bigr).
+\end{equation}
+As $|D_j|=2X_j^2$, the contribution of $P_j$ is at most $4X_j^2\mu_j(44^N\ell+1)e^{-3.5M}\le e^{-3M}(\sigma_j+e_j)$ for large $M$, since $N\le\frac M{1000}$.
+
+The sum of all these terms is at most $2\ell^2\Gamma(e_j'+e_{j+1}')$.
+\end{proof}
+
+By Lemma~\ref{l:poly}(a) with $A=10$, applied to $I_{j+1}$ in the variable $x$ and to $I_j$ in the variable $\xi$, the proposition gives
+\begin{equation}\label{eq:diff}
+\sup_{|x|,|\xi|\le8X_j}|P_j-P_{j+1}|\le\Gamma'X_j^{-2}(e_j'+e_{j+1}'),\qquad\Gamma'=9\cdot440^{2N}\ell^2\Gamma .
+\end{equation}
+
+\subsection{Proof of Proposition~\texorpdfstring{\ref{p:gain}}{5.1}}
+Let $J\to\infty$. By Lemma~\ref{l:poly}(a), as in \eqref{eq:mu}, $\sup_{|x|,|\xi|\le8X_J}|P_J|$ is at most a number that does not depend on $J$, divided by $X_J^2$. So it tends to $0$. Hence $|P_i|\le\sum_{j\ge i}|P_j-P_{j+1}|$ on $\{|x|,|\xi|\le8X_i\}$, and by \eqref{eq:diff}
+\[\sum_{i\ge0}\iint_{|x|,|\xi|\le8X_i}|P_i|\le256\,\Gamma'\sum_{i\ge0}\sum_{j\ge i}4^{-(j-i)}(e_j'+e_{j+1}')\le700\,\Gamma'\sum_je_j'\le3500\,\Gamma'\eps_0 .\]
+Here we used $\sum_je_j'\le\eps_0+4e^{-2M}\le5\eps_0$. With \eqref{eq:Pj2} we get
+\begin{equation}\label{eq:Psismall}
+\sum_{i\ge0}\int_{I_i^{(1)}}\int_{|\xi|\le8X_i}|\Psi_i|\,d\xi\,dx\le3600\,\Gamma'\eps_0,
+\end{equation}
+and the same with $x$ and $\xi$ exchanged.
+
+Now we go back from $\Psi_i$ to $S$. Let $U_i=\{x\in I_i,\ |\xi|\le7X_i\}$, and let $U_i'$ be the set of the points with distance at most $X_i/40$ from $U_i$ in each variable. By \eqref{eq:repro} $S_i*(\kappa_i\otimes\kappa_i)=\Psi_i*(\kappa_i\otimes\kappa_i)$. Since $S_i,\kappa_i\ge0$ and $S_i=S$ on $U_i$, \eqref{eq:ktail} gives
+\[\frac12\iint_{U_i}S\le\iint_{U_i'}S_i*(\kappa_i\otimes\kappa_i)=\iint_{U_i'}\Psi_i*(\kappa_i\otimes\kappa_i)\le\int_{I_i^{(1)}}\int_{|\xi|\le8X_i}|\Psi_i|+24e^{-2.28M}\ell^2\sigma_i .\]
+We sum over $i$. As $\Gamma'\le C\ell^2\,440^{3N}121^{2N}\le C\ell^2e^{28N}$, the result is
+\[\sum_{i\ge0}\iint_{U_i}S\le C\ell^2e^{28N}\eps_0+C\ell^2e^{-2.28M}\le e^{-2m-10N}+e^{-2M+70N}\]
+for large $M$. The same is true with $x$ and $\xi$ exchanged. If $x,\xi\le-X_0$ and $|\xi|\le|x|$, then $x\in I_i$ for some $i$, and $|\xi|\le2X_i$; so $(x,\xi)\in U_i$. Hence $\cE(\frac52r)=\cE(X_0)\le2e^{-2m-10N}+2e^{-2M+70N}\le e^{-2m'}$. \qed
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{t:A}}{1.1}}
+We have $\cE(r_0)\le1$. We apply Proposition~\ref{p:gain} again and again, with $r=(\frac52)^ir_0$. This gives $\cE((\frac52)^ir_0)\le e^{-2m_i}$ with $m_0=0$ and $m_i=\min(iN,M-40N)$. Let $h=\lceil M/N\rceil$, $r_1=(\frac52)^hr_0$ and $m=M-40N$. Then $\cE(r_1)\le e^{-2m}$. Since $\log\frac52<1$ and $N\ge k$, we have $r_1\le\frac52e^{M/k}r_0$. Hence $2r_1\le\frac54R$, if $C_0\ge4$. If $\xi\le-\frac54R$ and $|x|\le2R$, then $\xi\le-2r_1$ and $x\le2|\xi|$. So Proposition~\ref{p:pos} with $r=r_1$ and $L=2$ gives
+\[\iint_{\xi\le-\frac54R,\ |x|\le2R}S\,dx\,d\xi\le C\exp(-2m+15k)=:\eta^2,\]
+and the same with $x$ and $\xi$ exchanged. Proposition~\ref{p:phase} gives \eqref{eq:close} and the bound $2(\eta+e^{-M})\le Ce^{-M+40N+8k}$ for the norms of $F$ and $\hat F$ in \eqref{eq:removed}. Here $N=20C_3\lceil k\rceil\le40C_3k$. So \eqref{eq:removed} holds if $C_0$ is large enough. \qed
+
+\section{Removal of a group of scales}\label{s:group}
+
+At a scale with critical distances Theorem~\ref{t:A} does not work. Here we remove the parts of $E$ and $\Sigma$ in $J$ neighbouring dyadic intervals in another way. Nothing is assumed about distances, but the measures of $E$ and $\Sigma$ enter.
+
+\begin{theorem}\label{t:T}
+There are absolute constants $c_6\in(0,1)$ and $C_6\ge1$ with the following property. Let $E,\Sigma$ be exceptional sets of $f$ for the level $M\ge C_6$, let $a=1+|E|$, $b=1+|\Sigma|$ and $Y\ge M$, let $J\ge1$ be an integer with $E,\Sigma\subset(-2^JY,0)$, and let
+\begin{equation}\label{eq:L}
+L=J\log M+\bigl(J\,ab\,M^2\log^2M\bigr)^{1/3}\le c_6M .
+\end{equation}
+There is a function $\beta:\R\to[0,1]$ with $\beta=1$ on $[-\frac Y2,\infty)$ and $\beta=0$ on $(-\infty,-Y]$, such that $E\cap(-Y,0)$ and $\Sigma\cap(-Y,0)$ are exceptional sets of $F=\beta(D)[\beta f]$ for the level $M-C_6L$.
+\end{theorem}
+
+It is clear that $\nm F\le1$. The proof has two parts. First we show that the far part of $f$, a sum of $J+2$ pieces that live in dyadic intervals, has a small Fourier transform on $\Rm$. For this we go through the pieces from the left to the right, and we move into the lower half-plane at the same time. Then we do the same for $\hat f$.
+
+\subsection{Tools}
+In this section $N_0\ge8$ is a large integer, $m$ is a number with
+\begin{equation}\label{eq:N0}
+8m\le N_0\le9m,\qquad\kappa=1+\log N_0,\qquad\lambda=\frac\pi{2e\kappa},\qquad\gamma=\frac\lambda{30}.
+\end{equation}
+
+\begin{lemma}[a cut-off]\label{l:theta}
+There is a non-increasing function $\theta\in C^1(\R)$ with $\theta=1$ on $(-\infty,-1]$ and $\theta=0$ on $[-\frac12,\infty)$, which depends only on $N_0$, and a non-increasing $\Omega:[0,\infty)\to(0,1]$ with
+\[\Omega(t)\le e^{1-\lambda t}\quad(t\le N_0/\lambda),\qquad\Omega(t)\le e^{-N_0}\Bigl(\frac{N_0}{\lambda t}\Bigr)^{N_0}\quad(t\ge N_0/\lambda),\]
+such that the following is true. For $X>0$ let $\theta_X(x)=\theta(x/X)$, $\chi_X=\theta_X-\theta_{4X}$ and $\chi_X^\circ=\theta_{X/2}-\theta_{4X}$. Then for $\im\zeta\ge0$
+\[|\hat\chi_X(\zeta)|\le4X\,\Omega(X|\zeta|),\qquad|\hat\chi_X^\circ(\zeta)|\le4X\,\Omega(\tfrac12X|\zeta|).\]
+\end{lemma}
+\begin{proof}
+Let $l_i=\frac1{2\kappa i}$ for $1\le i\le N_0$, so $\sum l_i\le\frac12$. Let $h$ be the convolution of the point mass at $-\frac12$ and of the uniform probability densities on $[-l_i,0]$, $1\le i\le N_0$. It is a continuous probability density with support in $[-1,-\frac12]$. Put $\theta(x)=\int_x^\infty h$. For $\im\zeta\ge0$ the transform of the uniform density on $[-l,0]$ is $\frac{e^{2\pi il\zeta}-1}{2\pi il\zeta}$, and it is bounded by $\min(1,\frac1{\pi l|\zeta|})$. Hence $|\hat h(\zeta)|\le\Omega(|\zeta|)$ with $\Omega(t)=\prod_i\min(1,\frac1{\pi l_it})$. Let $u=\lambda t$; then $\frac1{\pi l_it}=\frac i{eu}$. If $u\le N_0$, we keep the factors with $i\le u$, each at most $e^{-1}$, and get $\Omega(t)\le e^{1-u}$. If $u\ge N_0$, then $\Omega(t)\le\prod_{i\le N_0}\frac i{eu}\le(\frac{N_0}{eu})^{N_0}$. Integration by parts gives $2\pi i\zeta\,\hat\chi_X(\zeta)=\hat h(4X\zeta)-\hat h(X\zeta)$, so $|\hat\chi_X(\zeta)|\le\frac1{\pi|\zeta|}\Omega(X|\zeta|)$. This is enough for $X|\zeta|\ge1$. If $X|\zeta|<1$, then $\Omega(X|\zeta|)=1$, because $\pi l_1<1$, and $|\hat\chi_X(\zeta)|\le\int\chi_X\le4X$, because $\chi_X$ is supported in $[-4X,-\frac X2]$ and $|e^{-2\pi ix\zeta}|\le1$ there. The proof for $\chi_X^\circ$ is the same.
+\end{proof}
+
+For $\eta>0$ let $P_\eta(t)=\frac1\pi\frac\eta{\eta^2+t^2}$ and $P_\eta D=P_\eta*D$. If $g\in L^2(\R)$ vanishes on $(-\infty,-A)$, then $\hat g(\zeta)=\int g(x)e^{-2\pi ix\zeta}dx$ is analytic for $\im\zeta<0$, and $e^{-2\pi iA\zeta}\hat g(\zeta)$ belongs to $H^2$ of the lower half-plane.
+
+\begin{lemma}[Jensen's inequality]\label{l:jensen}
+Let $g\in L^2(\R)$ vanish on $(-\infty,-A)$, let $h\ge0$, and let $q\in L^1(\R)$ and $D\in L^1(\R)+L^\infty(\R)$ be non-negative with $|\hat g(t-ih)|^2\le q(t)e^{2D(t)}$ for a.e.\ $t$. Then for $\xi\in\R$ and $\eta>0$
+\[|\hat g(\xi-i(h+\eta))|^2\le e^{4\pi A\eta}\,P_\eta q(\xi)\,e^{2P_\eta D(\xi)} .\]
+If $W$ belongs to $H^2$ of the upper half-plane and $|W|^2\le qe^{2D}$ a.e.\ on $\R$, then $|W(x+iy)|^2\le P_yq(x)e^{2P_yD(x)}$.
+\end{lemma}
+\begin{proof}
+Let $g\ne0$ and $G(\zeta)=e^{-2\pi iA\zeta}\hat g(\zeta)$. Then $|G(t-ih)|^2=e^{-4\pi Ah}|\hat g(t-ih)|^2$. By Jensen's inequality for $H^2$ of the half-plane $\{\im\zeta<-h\}$ and by the concavity of the logarithm, $\log|G(\xi-i(h+\eta))|^2$ is at most
+\[\int P_\eta(\xi-t)\log|G(t-ih)|^2dt\le-4\pi Ah+\log P_\eta q(\xi)+2P_\eta D(\xi) .\]
+Multiply by $e^{4\pi A(h+\eta)}$. The second statement is proved in the same way.
+\end{proof}
+
+\begin{lemma}\label{l:poisson}
+Let $D\in L^1(\R)$, $D\ge0$, $0<\gamma'\le1$ and $\eta>0$. (a) If $|\xi'-\xi|\le\eta/\gamma'$, then $P_\eta D(\xi')\le\frac3{\gamma'}P_{\eta/\gamma'}D(\xi)$. (b) $y\mapsto\frac1yP_yD(\xi)$ is non-increasing and continuous on $(0,\infty)$. (c) $\int P_yD=\int D$.
+\end{lemma}
+\begin{proof}
+(a) Let $y=\eta/\gamma'$. For every $t$ we have $(\xi-t)^2\le2(\xi'-t)^2+2y^2$, so $y^2+(\xi-t)^2\le3y^2+2(\xi'-t)^2\le\frac3{\gamma'^2}(\eta^2+(\xi'-t)^2)$. Hence $P_\eta(\xi'-t)\le\frac3{\gamma'}P_y(\xi-t)$. (b) $\frac1yP_y(t)=\frac1{\pi(y^2+t^2)}$. (c) Fubini.
+\end{proof}
+
+The next lemma uses the following theorem \cite[Corollary~B]{SHARP}. \emph{There is an absolute constant $C_A\ge1$ such that the following is true. Let $h$ be in the Hardy space $H^2$ of the unit disc, $\nm h\le1$, let $l\ge0$ be an integer, and let at most $n'$ of the coefficients $\hat h(0),\dots,\hat h(l-1)$ be different from $0$. Let $G\subset\T$, $|G|\ge1-\beta'$ and $\int_G|h|^2\le\rho^2$ with $0<\rho\le1$. Then $|\hat h(l)|\le e^{C_A(n'+1)}\rho^{1-C_A\beta'}$.} Here $\T=\R/\Z$ has the measure $1$.
+
+\begin{lemma}[small at most frequencies implies small at all frequencies]\label{l:period}
+Let $P\in L^2(\R)$, $\nm P\le1$, let $E'\subset\R$, $|E'|\le\alpha$, $\alpha>0$, let $\xi_*\in\R$ and $\Xi\subset(-\infty,\xi_*)$, $|\Xi|\le y<\infty$. Suppose that $P\one_{\R\sm E'}$ and $\hat P\one_{(-\infty,\xi_*)\sm\Xi}$ have norm at most $\rho$, $0<\rho\le\frac12$. Let $0<\beta'\le\frac1{2C_A}$. Then
+\[\nm{\hat P\one_{(-\infty,\xi_*)}}\le\exp\Bigl(C\Bigl(1+\frac{\alpha y}{\beta'}\Bigr)\Bigr)\rho^{1-C_A\beta'} .\]
+\end{lemma}
+\begin{proof}
+Let $u$ be $P$ without its frequencies in $(-\infty,\xi_*)\sm\Xi$. Then $\nm u\le1$, $\hat u=0$ outside of $\Xi\cup[\xi_*,\infty)$, and $\nm{u\one_{\R\sm E'}}\le2\rho$. It is enough to show, with $n_0=16\alpha y/\beta'$,
+\begin{equation}\label{eq:period}
+\nm{\hat u\one_\Xi}\le2(n_0+1)^{1/2}e^{C_A(n_0+1)}(2\rho)^{1-C_A\beta'}.
+\end{equation}
+
+Let $v_0=\frac{\beta'}{2\alpha}$ and $v\in[v_0,2v_0]$. For a.e.\ $t\in[0,v)$ let $g_{v,t}\in L^2(\T)$ be the function with the Fourier coefficients $v^{1/2}\hat u(kv+t)$, $k\in\Z$. For Schwartz functions $u$ Poisson's formula gives $g_{v,t}(x)=v^{-1/2}\sum_{l\in\Z}u(\frac{x+l}v)e^{-2\pi i(x+l)t/v}$, and Parseval's formula in $t$ gives
+\[\int_0^v|g_{v,t}(x)|^2dt=\sum_{l\in\Z}\Bigl|u\Bigl(\frac{x+l}v\Bigr)\Bigr|^2\qquad\text{for a.e.\ }x .\]
+By continuity this is true for all $u\in L^2(\R)$. Let $E_v'$ be the set of all $x\in[0,1)$ with $\frac{x+l}v\in E'$ for some $l$. Then $|E_v'|\le v\alpha\le\beta'$. Let $N_{v,t}=\nm{g_{v,t}}^2$ and $R_{v,t}=\int_{\T\sm E_v'}|g_{v,t}|^2$. We get $\int_0^vN_{v,t}dt\le v$ and $\int_0^vR_{v,t}dt\le4v\rho^2$.
+
+For $\xi\in\Xi$ let $n_\xi(v)=\#\{k\ge1:\xi-kv\in\Xi\}$. Its mean over $v\in[v_0,2v_0]$ is
+\[\frac1{v_0}\int_\Xi\sum_{k\ge1,\ kv_0\le\xi-\zeta\le2kv_0}\frac1k\,d\zeta\le\frac{2y}{v_0}=\frac{4\alpha y}{\beta'}=\frac{n_0}4 ,\]
+because $\sum_{s/2\le k\le s}\frac1k\le2$ for $s\ge1$. So for every $\xi\in\Xi$ we have $n_\xi(v)\le n_0$ for a set of $v$ of measure at least $\frac34v_0$.
+
+Fix $v$. For a.e.\ $t$ the set $\{k:kv+t\in\Xi\}$ is finite, since $|\Xi|<\infty$. Let $k_1<k_2<\dots$ be its elements and let $j\le n_0+1$. The function $h=N_{v,t}^{-1/2}z^{-k_1}g_{v,t}$ belongs to $H^2$ of the disc, because all $k$ with $kv+t\in\Xi\cup[\xi_*,\infty)$ satisfy $k\ge k_1$. It has norm $1$, and at most $j-1$ of its coefficients with index less than $k_j-k_1$ are different from $0$. The quoted theorem with $G=\T\sm E_v'$ gives
+\[v|\hat u(k_jv+t)|^2\le e^{2C_Aj}R_{v,t}^{1-C_A\beta'}N_{v,t}^{C_A\beta'}.\]
+The point $\xi=k_jv+t$ has $n_\xi(v)=j-1$. We sum over $j\le n_0+1$, integrate over $t\in[0,v)$ and use H\"older's inequality:
+\[\int_\Xi\one_{\{n_\xi(v)\le n_0\}}v|\hat u(\xi)|^2d\xi\le(n_0+1)e^{2C_A(n_0+1)}v(2\rho)^{2(1-C_A\beta')}.\]
+Divide by $v$ and take the mean over $v$. The left side becomes at least $\frac34\nm{\hat u\one_\Xi}^2$. This proves \eqref{eq:period}.
+\end{proof}
+
+\subsection{One column}
+For $X>0$ we call $[-2X,-\frac X2]$ the \emph{column} at $X$. Let
+\[S_X=\frac{400\,\kappa m}X,\qquad R_X=\frac{N_0}{\lambda X} .\]
+As $N_0\le9m$, we have $R_X\le\frac{18e\,\kappa m}{\pi X}\le\frac1{24}S_X$. For $H\ge0$ and $P\in L^2(\R)$ with support in the column at $X$ let
+\begin{equation}\label{eq:PH}
+P^H(x)=e^{-4\pi XH-2\pi Hx}P(x),\qquad\text{so}\quad|P^H|\le|P|,\qquad\widehat{P^H}(\xi)=e^{-4\pi XH}\hat P(\xi-iH).
+\end{equation}
+
+\begin{lemma}[most frequencies]\label{l:col1}
+Let $X>0$, $H\ge0$, $4\pi XH\le\frac m{10}$, $e^{-m}\le\tau\le1$ and $1\le u\le\frac m5$. Let $g\in L^2(\R)$, $\nm g\le1$, $g=0$ on $(-\infty,-2X)$, and $P=\theta_Xg$. Let $q,D\in L^1(\R)$ be non-negative, $\int q\le\tau^2$, and
+\begin{equation}\label{eq:col1}
+|\hat g(\xi-iH)|^2\le q(\xi)e^{2D(\xi)}\qquad\text{for a.e.\ }\xi<-\tfrac14S_X .
+\end{equation}
+Put $\Xi=\{\xi<-\frac13S_X:3P_{u/(\gamma X)}D(\xi)>\gamma u\}$. Then $\int_{(-\infty,-S_X/3)\sm\Xi}|\hat P(\xi-iH)|^2d\xi\le(180\,\kappa e^{15u}\tau)^2$.
+\end{lemma}
+\begin{proof}
+\emph{A contour.} We have $\theta_{4X}=0$ on $[-2X,\infty)$, so $\theta_{4X}g=0$ and $P=\chi_Xg$. For $\epsilon>0$ the function $e^{-2\pi Hx}P$ is the product of $e^{2\pi\epsilon x}\chi_X$ and $e^{-2\pi(H+\epsilon)x}g$, which are in $L^2$. So for every $\xi\in\R$
+\[\hat P(\xi-iH)=\int_{\im\zeta=-H-\epsilon}\hat g(\zeta)\,\hat\chi_X(\xi-iH-\zeta)\,d\zeta .\]
+The integrand is analytic for $\im\zeta<0$. In every strip $-H-\eta_1\le\im\zeta\le-H-\epsilon$ the function $\hat g$ is bounded and $\hat\chi_X(\xi-iH-\zeta)=O(1/|\zeta|)$. So we may replace the line by the curve of all $\zeta=\xi+s-i(H+\eta(s))$, $s\in\R$, with
+\[\eta(s)=\frac uX+\gamma\min(|s|,R_X).\]
+There the second factor is $\hat\chi_X(-s+i\eta(s))$.
+
+\emph{The exponent on the whole line.} Let $q_1=q\one_{(-\infty,-S_X/4)}+e^{-2.2m}|\hat g(\cdot-iH)|^2\one_{[-S_X/4,\infty)}$ and $D_1=D+1.1m\,\one_{[-S_X/4,\infty)}$. Then $|\hat g(t-iH)|^2\le q_1(t)e^{2D_1(t)}$ for a.e.\ $t\in\R$, and $\int q_1\le\tau^2+e^{-2.2m+8\pi XH}\le2\tau^2$.
+
+\emph{Typical frequencies.} Let $y_0=\frac u{\gamma X}$, $\xi<-\frac13S_X$, $\xi\notin\Xi$, $|s|\le R_X$ and $\eta=\eta(s)$. Then $\eta/\gamma\ge y_0$ and $|s|\le\eta/\gamma$. By Lemma~\ref{l:poisson}(a) and (b)
+\[P_\eta D(\xi+s)\le\frac3\gamma P_{\eta/\gamma}D(\xi)\le\frac3\gamma\cdot\frac\eta{\gamma y_0}P_{y_0}D(\xi)\le\frac\eta{\gamma^2y_0}\,\gamma u=X\eta .\]
+Moreover $\xi+s$ has distance at least $\frac1{24}S_X$ from $[-\frac14S_X,\infty)$; so $1.1m\,P_\eta\one_{[-S_X/4,\infty)}(\xi+s)\le1.1m\frac{24\eta}{\pi S_X}\le\frac12X\eta$. Hence $P_\eta D_1(\xi+s)\le\frac32X\eta$, and Lemma~\ref{l:jensen} with $A=2X$ and $h=H$ gives
+\[|\hat g(\xi+s-i(H+\eta))|\le e^{4\pi X\eta+\frac32X\eta}Q_s(\xi)^{1/2}\le e^{15X\eta}Q_s(\xi)^{1/2},\qquad Q_s(\xi)=P_{\eta(s)}q_1(\xi+s).\]
+Here $\int_\R Q_s=\int q_1\le2\tau^2$ for every $s$, because $\eta(s)$ does not depend on $\xi$.
+
+\emph{The part $|s|\le R_X$.} There $15X\eta(s)=15u+\frac12\lambda X|s|$, and $|\hat\chi_X(-s+i\eta(s))|\le4Xe^{1-\lambda X|s|}$ by Lemma~\ref{l:theta}. As $|d\zeta|\le1.01\,ds$, Minkowski's inequality shows that the norm of this part in $L^2((-\infty,-\frac13S_X)\sm\Xi)$ is at most
+\[1.01\int_\R e^{15u+\frac12\lambda X|s|}\,4Xe^{1-\lambda X|s|}\,(2\tau^2)^{1/2}ds\le\frac{63}\lambda e^{15u}\tau\le110\,\kappa e^{15u}\tau .\]
+
+\emph{The part $|s|>R_X$.} There $\eta=\eta_1$ is constant, $X\eta_1=u+\frac{N_0}{30}$, and $\nm{\hat g(\cdot-i(H+\eta_1))}\le e^{4\pi X(H+\eta_1)}$. By Lemma~\ref{l:theta}
+\[\int_{|s|>R_X}|\hat\chi_X(-s+i\eta_1)|\,ds\le8X\int_{R_X}^\infty e^{-N_0}\Bigl(\frac{R_X}s\Bigr)^{N_0}ds=\frac{8N_0}{(N_0-1)\lambda}e^{-N_0}\le16\kappa e^{-N_0}.\]
+By Young's inequality the norm of this part in $L^2(\R)$ is at most $16\kappa\exp(\frac m{10}+4\pi u+\frac{4\pi}{30}N_0-N_0)\le16\kappa e^{-m}\le16\kappa\tau$, because $4\pi u\le2.6m$ and $(1-\frac{4\pi}{30})N_0\ge4.6m$. The sum of both parts is at most $180\kappa e^{15u}\tau$.
+\end{proof}
+
+\begin{lemma}[all frequencies]\label{l:col2}
+There is an absolute constant $C_7$ with the following property. Let the hypotheses of Lemma~\ref{l:col1} hold, and let $\tau\ge e^{4\pi XH-m}$. Let $E'\subset\R$, $|E'|\le\alpha$, $\alpha>0$, $\nm{P\one_{\R\sm E'}}\le e^{-m}$, let $|\Xi|\le y$ and $0<\beta'\le\frac1{2C_A}$, and let
+\[\Lambda=C_7\Bigl(1+\log\kappa+u+\beta'm+\frac{\alpha y}{\beta'}\Bigr).\]
+If $e^\Lambda\tau\le1$, then $\nm{\hat P(\cdot-iH)\one_{(-\infty,-S_X/3)}}\le e^\Lambda\tau$.
+\end{lemma}
+\begin{proof}
+$P=\theta_Xg$ is supported in the column at $X$, so \eqref{eq:PH} applies: $\nm{P^H}\le1$, and outside of $E'$ the norm of $P^H$ is at most $e^{-m}\le e^{-4\pi XH}\tau$. By Lemma~\ref{l:col1} the function $P^H$ satisfies the hypotheses of Lemma~\ref{l:period} with $\xi_*=-\frac13S_X$ and $\rho=180\kappa e^{15u-4\pi XH}\tau$; if $C_7$ is large, then $\rho\le\frac12$ because $e^\Lambda\tau\le1$. Since $\rho\ge e^{-m}$, we have $\rho^{-C_A\beta'}\le e^{C_A\beta'm}$. So Lemma~\ref{l:period} gives
+\[\nm{\widehat{P^H}\one_{(-\infty,-S_X/3)}}\le\exp\Bigl(C\Bigl(1+\frac{\alpha y}{\beta'}\Bigr)+C_A\beta'm\Bigr)\,180\kappa e^{15u}e^{-4\pi XH}\tau .\]
+Multiply by $e^{4\pi XH}$.
+\end{proof}
+
+\begin{lemma}[no frequencies near $0$]\label{l:col3}
+Let $X>0$, $Q\in L^2(\R)$, $\nm Q\le1$, $e^{-m}\le\tau\le1$, $E'\subset\R$, $|E'|\le a$, $\nm{Q\one_{\R\sm E'}}\le\tau$ and $\nm{\hat Q\one_{(-\infty,-S_X)}}\le\tau$. Then
+\[\nm{\hat Q\one_{(-\infty,2S_X)}}\le5\exp\Bigl(100\,m\Bigl(\frac{\kappa a}X\Bigr)^{1/2}\Bigr)\tau .\]
+\end{lemma}
+\begin{proof}
+Let $Q_+$ be the part of $Q$ with the frequencies in $[-S_X,\infty)$ and $W(x)=e^{2\pi iS_Xx}Q_+(x)$. Then $W$ belongs to $H^2$ of the upper half-plane, and the Fourier transform of $W(\cdot+iy)$ is $\hat W(\xi)e^{-2\pi\xi y}$. We have $\nm{Q-Q_+}\le\tau$, so $\int_{\R\sm E'}|W|^2\le4\tau^2$. We use Lemma~\ref{l:jensen} with $q=(\one_{\R\sm E'}+\tau^2\one_{E'})|W|^2$, $\int q\le5\tau^2$, and $D=\log\frac1\tau\,\one_{E'}\le m\one_{E'}$. As $P_y\one_{E'}\le\frac a{\pi y}$,
+\[\nm{W(\cdot+iy)}\le\bigl(5\tau^2e^{2ma/\pi y}\bigr)^{1/2},\qquad\nm{\hat W\one_{(0,3S_X)}}\le e^{6\pi S_Xy}\nm{W(\cdot+iy)} .\]
+Let $y=\bigl(\frac{aX}{2400\pi^2\kappa}\bigr)^{1/2}$. Then $6\pi S_Xy=\frac{ma}{\pi y}=m\bigl(\frac{2400\kappa a}X\bigr)^{1/2}\le50\,m\bigl(\frac{\kappa a}X\bigr)^{1/2}$. As $\hat Q_+(\xi)=\hat W(\xi+S_X)$, the claim follows.
+\end{proof}
+
+\begin{lemma}[return to the real axis]\label{l:col4}
+Let $P\in L^2(\R)$ be supported in the column at $X$, $\nm P\le1$, $H\ge0$, and $\nm{\widehat{P^H}\one_{(-\infty,2S_X)}}\le\rho$. Then $\nm{\hat P\one_{(-\infty,S_X)}}\le80\kappa\,e^{4\pi XH}(\rho+e^{-8m})$.
+\end{lemma}
+\begin{proof}
+We have $\chi_X^\circ=1$ on the column at $X$. Hence $P=e^{4\pi XH}(e^{2\pi Hx}\chi_X^\circ)P^H$, and
+\[\hat P(\xi)=e^{4\pi XH}\int\widehat{P^H}(\xi')\,\hat\chi_X^\circ(\xi-\xi'+iH)\,d\xi' .\]
+By Lemma~\ref{l:theta}
+\[\int_\R|\hat\chi_X^\circ(t+iH)|dt\le\frac{16e}\lambda+32\kappa e^{-N_0}\le80\kappa,\qquad\int_{|t|\ge S_X}|\hat\chi_X^\circ(t+iH)|dt\le32\kappa e^{-N_0},\]
+because $S_X\ge2R_X$. For $\xi<S_X$ we split the integral at $\xi'=2S_X$ and use Young's inequality for both parts.
+\end{proof}
+
+\subsection{All columns}
+\begin{proposition}\label{p:columns}
+There are absolute constants $c_8\in(0,1)$ and $C_8\ge1$ with the following property. Let $N_0\ge C_8$, let $m$ be as in \eqref{eq:N0}, let $E,\Sigma$ be exceptional sets of $f$ for the level $m$, $|E|\le a$, $|\Sigma|\le b$ with $a,b\ge1$, let $Y>0$, let $J\ge1$ be an integer, and $E\subset(-2^JY,0)$. Let $L_*=\kappa J+(\kappa^2J\,ab\,m^2)^{1/3}$. If $L_*\le c_8m$, then
+\[\nm{(\theta_Yf)^\wedge\one_{\Rm}}\le\exp\Bigl(-m+C_8\Bigl(L_*+m\Bigl(\frac{\kappa a}Y\Bigr)^{1/2}\Bigr)\Bigr).\]
+\end{proposition}
+
+For the proof let $X_i=2^iY$ and $P_i=(\theta_{X_i}-\theta_{2X_i})f$ for $0\le i\le J$. So $P_i$ is supported in the column at $X_i$, and $\theta_Yf=\sum_{i=0}^JP_i+\theta_{X_{J+1}}f$. The last function lives on $(-\infty,-2^JY]$, where $E$ has no points. Let $\mathcal I$ be the set of all $i\in\{0,\dots,J\}$ for which $E$ has positive measure in the column at $X_i$. If $\mathcal I'$ is a set of indices outside of $\mathcal I$, then
+\begin{equation}\label{eq:off}
+\Bigl\|\sum_{i\in\mathcal I'}P_i\Bigr\|\le e^{-m},\qquad\Bigl\|\sum_{i\in\mathcal I'}P_i+\theta_{X_{J+1}}f\Bigr\|\le e^{-m},
+\end{equation}
+because these functions are products of $f$ and a function with values in $[0,1]$ that vanishes a.e.\ on $E$. Let $i_1>i_2>\dots>i_p$ be the elements of $\mathcal I$, so $p\le J+1\le2J$. For $1\le k\le p$ let
+\[X_{(k)}=X_{i_k},\quad a_k=|E\cap[-2X_{(k)},-\tfrac12X_{(k)}]|,\quad g_{(k)}=(1-\theta_{2X_{(k)}})f,\quad P_{(k)}=\theta_{X_{(k)}}g_{(k)}=P_{i_k} .\]
+A point lies in at most two columns, up to a null set. So $\sum_ka_k\le2a$. Let
+\[\eps_1=\Bigl(\frac{\kappa^2J\,ab}m\Bigr)^{1/3},\qquad y_*=\frac{\kappa^2b}{\eps_1},\qquad\text{so}\quad\eps_1m\le L_*\le c_8m .\]
+We start with $H_0=0$, $D_0=m\one_\Sigma$, $\tau_0=4e^{-m}$, and define for $k=1,\dots,p$ successively
+\begin{gather*}
+u_k=\min\bigl\{u\ge1:\ \bigl|\{\xi\in\R:3P_{u/(\gamma X_{(k)})}D_{k-1}(\xi)>\gamma u\}\bigr|\le y_*\bigr\},\\
+y_k=\frac{u_k}{\gamma X_{(k)}},\qquad H_k=H_{k-1}+y_k,\qquad D_k=(P_{y_k}D_{k-1}-u_k)_+,\\
+\beta_k=\Bigl(\frac{a_ky_*}m\Bigr)^{1/2},\qquad\Lambda_k=C_7\bigl(1+\log\kappa+u_k+2(a_ky_*m)^{1/2}\bigr),\qquad\tau_k=4e^{\Lambda_k+7u_k/\gamma}\,\tau_{k-1} .
+\end{gather*}
+So $H_k$ is the depth in the lower half-plane that is reached after $k$ columns, and $D_k$ is what is left of the exponent that belongs to $\Sigma$.
+
+\begin{lemma}[bookkeeping]\label{l:book}
+The minimum in the definition of $u_k$ exists. If $c_8$ is small enough, then for $1\le k\le p$
+\begin{gather*}
+\log\frac{\tau_p}{\tau_0}\le CL_*\le\frac m{10},\qquad u_k\le\frac m5,\qquad\beta_k\le\frac1{2C_A},\qquad e^{\Lambda_k}\tau_{k-1}\le1,\\
+4\pi X_{(k)}H_{k-1}\le\log\frac{\tau_{k-1}}{\tau_0},\qquad\text{so}\quad\tau_{k-1}\ge e^{4\pi X_{(k)}H_{k-1}-m}\quad\text{and}\quad4\pi X_{(k)}H_{k-1}\le\frac m{10}.
+\end{gather*}
+\end{lemma}
+\begin{proof}
+With $y=u/(\gamma X_{(k)})$ the set in the definition is $A_u=\{\frac3yP_yD_{k-1}>\gamma^2X_{(k)}\}$. By Lemma~\ref{l:poisson}(b) the sets $A_u$ decrease when $u$ increases, and $\bigcup_{u>u'}A_u=A_{u'}$. By Lemma~\ref{l:poisson}(c) $|A_u|\le\frac3{\gamma u}\int D_{k-1}\to0$ for $u\to\infty$. So the minimum exists. If $u_k>1$, then $|A_u|>y_*$ for $1\le u<u_k$, and $\bigcap_{u<u_k}A_u\subset\{3P_{y_k}D_{k-1}\ge\gamma u_k\}$. So the last set has measure at least $y_*$, and since $\frac\gamma3\le1$,
+\[\int D_{k-1}-\int D_k=\int\bigl(P_{y_k}D_{k-1}-D_k\bigr)=\int\min(P_{y_k}D_{k-1},u_k)\ge\tfrac13\gamma u_ky_* .\]
+In every case $\int D_k\le\int D_{k-1}$. Hence $\sum_{u_k>1}\frac13\gamma u_ky_*\le\int D_0\le mb$, and
+\[\sum_{k\le p}u_k\le2J+\frac{3mb}{\gamma y_*}=2J+\frac{3\eps_1m}{\gamma\kappa^2} .\]
+As $\frac1\gamma\le C\kappa$, we get $\frac1\gamma\sum u_k\le C(\kappa J+\eps_1m)\le CL_*$. By the Cauchy--Schwarz inequality
+\[\sum_k(a_ky_*m)^{1/2}\le(2J\cdot2a\cdot y_*m)^{1/2}=2\Bigl(\frac{\kappa^2J\,ab\,m}{\eps_1}\Bigr)^{1/2}=2\eps_1m\le2L_* .\]
+Since also $p(1+\log\kappa)\le CL_*$, these two estimates give $\log\frac{\tau_p}{\tau_0}\le CL_*$. If $c_8$ is small, then this is at most $\frac m{10}$, and $u_k\le\frac m5$. Moreover $\beta_k\le(\frac{ay_*}m)^{1/2}=(\frac{\kappa^2ab}{\eps_1m})^{1/2}\le\eps_1\le c_8$. Since $X_{(k)}\le2^{-(k-j)}X_{(j)}$ for $j\le k$,
+\[4\pi X_{(k)}H_{k-1}=\sum_{j<k}\frac{4\pi X_{(k)}}{\gamma X_{(j)}}u_j\le\frac{2\pi}\gamma\sum_{j<k}u_j\le\log\frac{\tau_{k-1}}{\tau_0} .\]
+Finally $e^{\Lambda_k}\tau_{k-1}\le\tau_p\le4e^{-m+m/10}\le1$, and $\tau_0\ge e^{-m}$.
+\end{proof}
+
+\begin{lemma}\label{l:induction}
+Let $L_*\le c_8m$ with $c_8$ as in Lemma~\ref{l:book}. For $k=1,\dots,p$, with $X=X_{(k)}$ and $H=H_{k-1}$, the following is true.
+\begin{enumerate}
+\item[(a)] There is a non-negative $q_{k-1}\in L^1(\R)$ with $\int q_{k-1}\le\tau_{k-1}^2$ such that $|\hat g_{(k)}(\xi-iH)|^2\le q_{k-1}(\xi)e^{2D_{k-1}(\xi)}$ for a.e.\ $\xi<-\frac14S_X$.
+\item[(b)] $\nm{\hat P_{(k)}(\cdot-iH)\one_{(-\infty,-S_X/3)}}\le e^{\Lambda_k}\tau_{k-1}\le\tau_p$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{(a) for $k=1$.} By \eqref{eq:off} the function $\theta_{2X_{(1)}}f=\sum_{i>i_1}P_i+\theta_{X_{J+1}}f$ has norm at most $e^{-m}$. So $\nm{\hat g_{(1)}\one_{\Rm\sm\Sigma}}\le2e^{-m}$. The function $q_0=(\one_{\Rm\sm\Sigma}+e^{-2m}\one_\Sigma)|\hat g_{(1)}|^2$ has $\int q_0\le5e^{-2m}\le\tau_0^2$, and $|\hat g_{(1)}|^2=q_0e^{2D_0}$ on $\Rm$.
+
+\emph{(a) implies (b).} We use Lemma~\ref{l:col1} and Lemma~\ref{l:col2} with $g=g_{(k)}$, $P=P_{(k)}$, $u=u_k$, $D=D_{k-1}$, $\tau=\tau_{k-1}$, $E'=E\cap[-2X,-\frac X2]$, $\alpha=a_k$, $y=y_*$ and $\beta'=\beta_k$. By the choice of $u_k$ we have $|\Xi|\le y_*$, and $\beta_km=\frac{a_ky_*}{\beta_k}=(a_ky_*m)^{1/2}$, so $\Lambda=\Lambda_k$. The other hypotheses are in Lemma~\ref{l:book}.
+
+\emph{(a) for $k<p$ implies (a) for $k+1$.} Let $X^+=X_{(k+1)}\le\frac X2$ and $g^+=g_{(k+1)}$. The function $R=(\theta_{2X^+}-\theta_X)f=\sum_{i_{k+1}<i<i_k}P_i$ satisfies $\nm R\le e^{-m}$ by \eqref{eq:off}, it vanishes on $(-\infty,-X)$, and $g^+=g_{(k)}-P_{(k)}-R$. So $\nm{\hat R(\cdot-iH)}\le e^{2\pi XH-m}\le\tau_{k-1}$ by Lemma~\ref{l:book}. Hence for a.e.\ $\xi<-\frac13S_X$
+\[|\hat g^+(\xi-iH)|^2\le q'(\xi)e^{2D_{k-1}(\xi)},\qquad q'=3\bigl(q_{k-1}+|\hat P_{(k)}(\cdot-iH)|^2+|\hat R(\cdot-iH)|^2\bigr)\one_{(-\infty,-S_X/3)},\]
+and $\int q'\le3(1+e^{2\Lambda_k}+1)\tau_{k-1}^2\le9e^{2\Lambda_k}\tau_{k-1}^2$. Put $q''=q'+e^{-2.2m}|\hat g^+(\cdot-iH)|^2\one_{[-S_X/3,\infty)}$. As $g^+=0$ on $(-\infty,-2X^+)$ and $8\pi X^+H\le\frac m5$, we have $\int q''\le9e^{2\Lambda_k}\tau_{k-1}^2+e^{-2m}\le10e^{2\Lambda_k}\tau_{k-1}^2$. Lemma~\ref{l:jensen} with $A=2X^+$, $h=H$, $\eta=y_k$ gives for all $\xi$
+\[|\hat g^+(\xi-iH_k)|^2\le e^{8\pi X^+y_k}\,P_{y_k}q''(\xi)\,\exp\bigl(2P_{y_k}D_{k-1}(\xi)+2.2m\,P_{y_k}\one_{[-S_X/3,\infty)}(\xi)\bigr).\]
+Here $8\pi X^+y_k\le4\pi Xy_k=\frac{4\pi u_k}\gamma$, and $P_{y_k}D_{k-1}\le u_k+D_k$. If $\xi<-\frac12S_X$, then $P_{y_k}\one_{[-S_X/3,\infty)}(\xi)\le\frac{6y_k}{\pi S_X}$, and $2.2m\cdot\frac{6y_k}{\pi S_X}=\frac{13.2\,u_k}{400\pi\kappa\gamma}\le u_k$, because $\kappa\gamma=\frac\pi{60e}>0.019$. So for $\xi<-\frac12S_X$
+\[|\hat g^+(\xi-iH_k)|^2\le q_k(\xi)e^{2D_k(\xi)},\qquad q_k=e^{4\pi u_k/\gamma+3u_k}P_{y_k}q'',\qquad\int q_k\le10e^{2\Lambda_k+4\pi u_k/\gamma+3u_k}\tau_{k-1}^2\le\tau_k^2,\]
+since $4\pi+3\gamma\le14$. As $\frac14S_{X^+}\ge\frac12S_X$, this is (a) for $k+1$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:columns}]
+Let $Q=P_{(k)}$, $X=X_{(k)}$ and $H=H_{k-1}$. By \eqref{eq:PH} and Lemma~\ref{l:induction}(b) $\nm{\widehat{Q^H}\one_{(-\infty,-S_X)}}\le\tau_p$, and outside of $E$ the norm of $Q^H$ is at most $e^{-m}\le\tau_p$. Since $X\ge Y$, Lemma~\ref{l:col3} gives $\nm{\widehat{Q^H}\one_{(-\infty,2S_X)}}\le5e^{100m(\kappa a/Y)^{1/2}}\tau_p$. By Lemma~\ref{l:col4} and Lemma~\ref{l:book}
+\[\nm{\hat P_{(k)}\one_{\Rm}}\le80\kappa\,\frac{\tau_p}{\tau_0}\Bigl(5e^{100m(\kappa a/Y)^{1/2}}\tau_p+e^{-8m}\Bigr)\le\exp\Bigl(-m+C\Bigl(L_*+m\Bigl(\frac{\kappa a}Y\Bigr)^{1/2}\Bigr)\Bigr),\]
+because $\kappa\le e^{L_*}$. There are $p\le2J\le e^{L_*}$ such functions. By \eqref{eq:off} the other terms of $\theta_Yf$ have together a norm at most $e^{-m}$. This proves the proposition.
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{t:T}}{6.1}}
+Let $N_0=\lceil8M\rceil$, let $\theta$ be the function of Lemma~\ref{l:theta} and $\beta=1-\theta_Y$. Then $\kappa\le C\log M$, so the number $L_*$ of Proposition~\ref{p:columns} is at most $CL$ for all $m\le M$. We have $M(\frac{\kappa a}Y)^{1/2}\le(\kappa aM)^{1/2}\le CL$. Indeed $\kappa^{2/3}(aM^2)^{1/3}\le CL$ and $\kappa aM\le\kappa^{4/3}(aM^2)^{2/3}$, because $a\le M$ by \eqref{eq:L}; the same is true for $b$ in place of $a$.
+
+\emph{Step 1.} Let $G=\beta f=f-\theta_Yf$. Then $G=0$ on $(-\infty,-Y]$ and $|G|\le|f|$. By Proposition~\ref{p:columns} with $m=M$ we have $\nm{\hat G\one_{\Rm\sm\Sigma}}\le e^{-M}+e^{-M+CL}$. So $E\cap(-Y,0)$ and $\Sigma$ are exceptional sets of $G$ for the level $m'=M-CL$.
+
+\emph{Step 2.} If $c_6$ is small, then $8m'\le N_0\le9m'$. So we can apply Proposition~\ref{p:columns} with the same function $\theta$ and with $m'$ to $G^*=\overline{\hat G}$, for which $\Sigma$ and $E\cap(-Y,0)$ are exceptional sets. Since $(\theta_YG^*)^\wedge$ is the complex conjugate of $\theta_Y(D)G$, we get $\nm{\one_{\Rm}\,\theta_Y(D)G}\le e^{-m'+CL}\le e^{-M+CL}$.
+
+\emph{Step 3.} $F=\beta(D)G=G-\theta_Y(D)G$. By the first two steps $F$ has norm at most $e^{-M}+e^{-M+CL}$ on $\Rm\sm(E\cap(-Y,0))$. Moreover $\hat F=\beta\hat G$ vanishes on $(-\infty,-Y]$, and $|\hat F|\le|\hat G|$. So $\hat F$ has norm at most $e^{-m'}$ on $\Rm\sm(\Sigma\cap(-Y,0))$. This is the claim, if $C_6$ is large. \qed
+
+\section{Uniqueness: proofs of Theorem~\texorpdfstring{\ref{t:C}}{1.2} and of the corollaries}\label{s:C}
+
+\subsection{The last step}
+\begin{proposition}\label{p:last}
+Let $f\in L^2(\R)$. Suppose that for a sequence $M\to\infty$ there are $F\in L^2(\R)$, exceptional sets $E,\Sigma$ of $F$ for the level $M$, and an integer $J\ge1$ with $E\subset(-2^JM,0)$, such that $F\to f$ weakly in $L^2(\R)$ and
+\begin{equation}\label{eq:last}
+\frac{(J+\log M)\log^2M}M\,(1+|E|)(1+|\Sigma|)\to0 .
+\end{equation}
+Then $f=0$.
+\end{proposition}
+\begin{proof}
+Let $A\ge1$. We show $\hat f=0$ on $(-A,A)$. Let $M$ be a large number of the sequence, $a=1+|E|$ and $b=A(1+|\Sigma|)$, so $\frac bM\to0$. Let $\sigma=\frac1{2\pi}\arctan\frac16>0.026$, $\eps=10^{-3}$ and
+\[\eta=\frac b{\pi\sigma},\qquad X=\frac{\eps M}{2\pi\eta},\qquad l=\frac1\eta\Bigl(\frac{\eps M}\pi\Bigr)^{1/2},\qquad w(x)=\int_{-X}^X\frac1le^{-\pi(x-t)^2/l^2}dt .\]
+So $2\pi X\eta=\pi l^2\eta^2=\eps M$ and $\pi X^2/l^2=\frac{\eps M}4$. We have $0\le w\le1$. Since $\int_{|t|\ge R}\frac1le^{-\pi t^2/l^2}dt\le e^{-\pi R^2/l^2}$ for $R\ge0$, $w\ge1-e^{-\eps M/16}$ on $[-\frac X2,\frac X2]$ and $w\le e^{-\eps M/4}$ outside of $[-2X,2X]$. The Fourier transform of $w$ is the entire function $\hat w(\zeta)=e^{-\pi l^2\zeta^2}\int_{-X}^Xe^{-2\pi ix\zeta}dx$, and
+\begin{equation}\label{eq:w}
+|\hat w(t+i\eta)|\le2X\,e^{2\pi X\eta+\pi l^2\eta^2-\pi l^2t^2}=2X\,e^{2\eps M-\pi l^2t^2}\qquad(t\in\R).
+\end{equation}
+
+\emph{The far part.} Let $Y=4X=\frac{2\eps\sigma M}b$. We use Proposition~\ref{p:columns} for $F$ with $m=M$ and $N_0=\lceil8M\rceil$. We have $E\subset(-2^{J'}Y,0)$ with $J'\le J+C\log M$, because $\frac MY\le CM$. By \eqref{eq:last} the number $L_*$, with $J'$ in place of $J$, is at most $\frac M{C}$ with any given $C$, if $M$ is large enough. The same holds for $M(\frac{\kappa a}Y)^{1/2}=(\frac{\kappa abM}{2\eps\sigma})^{1/2}$. So for large $M$
+\[\nm{(\theta_YF)^\wedge\one_{\Rm}}\le e^{-0.95M},\qquad\nm{w\,\theta_YF}\le e^{-\eps M/4},\]
+where the second bound holds because $\theta_YF$ lives on $(-\infty,-\frac Y2]=(-\infty,-2X]$.
+
+\emph{The inner part.} Let $u=(1-\theta_Y)F$. Then $u=0$ on $(-\infty,-Y)$, and $\nm{\hat u\one_{\Rm\sm\Sigma}}\le e^{-M}+e^{-0.95M}\le e^{-0.9M}$. Let $p(x)=e^{-2\pi\eta x}u(x)$, so $\hat p(\xi)=\hat u(\xi-i\eta)$ and $\nm p\le e^{2\pi\eta Y}=e^{4\eps M}$. Let $\mathcal G=\Rm\sm\Sigma$. We apply Lemma~\ref{l:jensen} to $u$ with $A=Y$, $h=0$, $q=(\one_{\mathcal G}+e^{-1.8M}\one_{\R\sm\mathcal G})|\hat u|^2$ and $D=0.9M\,\one_{\R\sm\mathcal G}$; so $\int q\le2e^{-1.8M}$. For $\xi\le6\eta$
+\[P_\eta\one_{\Rm}(\xi)=\frac12-\frac1\pi\arctan\frac\xi\eta\ge\frac1\pi\arctan\frac16=2\sigma,\qquad P_\eta\one_\Sigma(\xi)\le\frac{|\Sigma|}{\pi\eta}\le\sigma .\]
+So $P_\eta D(\xi)\le0.9M(1-\sigma)$, and
+\[\nm{\hat p\,\one_{(-\infty,6\eta)}}\le e^{4\eps M}\bigl(2e^{-1.8M\sigma}\bigr)^{1/2}\le2e^{4\eps M-0.023M}.\]
+The Fourier transform of $w(x)e^{2\pi\eta x}$ is $\hat w(\cdot+i\eta)$. Hence $(wu)^\wedge(\xi)=\int\hat p(\xi')\,\hat w(\xi-\xi'+i\eta)\,d\xi'$. If $|\xi|\le3\eta$ and $\xi'>6\eta$, then $|\xi-\xi'|\ge3\eta$. So Young's inequality and \eqref{eq:w} give
+\[\nm{(wu)^\wedge\one_{(-3\eta,3\eta)}}\le\frac{2X}l\Bigl(2e^{4\eps M-0.023M+2\eps M}+e^{4\eps M+2\eps M-9\eps M}\Bigr)\le e^{-2\eps M}\]
+for large $M$, because $\frac{2X}l=(\frac{\eps M}\pi)^{1/2}$ and $9\pi l^2\eta^2=9\eps M$.
+
+\emph{Conclusion.} We have $wF=wu+w\,\theta_YF$ and $3\eta\ge b\ge A$. So $(wF)^\wedge\one_{(-A,A)}\to0$ in $L^2(\R)$. On the other hand $X=\frac{\eps\sigma M}{2b}\to\infty$. So $w\to1$ pointwise, $\langle wF,\varphi\rangle=\langle F,w\varphi\rangle\to\langle f,\varphi\rangle$ for every $\varphi\in L^2(\R)$, and $wF\to f$ weakly. Hence $\hat f=0$ on $(-A,A)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{t:C}}{1.2}}
+Put $c_0=\frac1{64C_0^2}$. Let $M$ be a large number of the sequence, $E,\Sigma,n,J$ as in the theorem, $a=1+|E|$ and $b=1+|\Sigma|$. By (ii) $(n+1)^4\le M$, $J\le M$ and $ab\le M/\log^4M$. Let
+\[\om=\frac{c_0M}{(n+1)^2}.\]
+We shall use Theorem~\ref{t:A} with this $\om$ for functions with a level $m\in[\frac M2,M]$. The conditions $\frac{\log^4m}m\le\om\le\frac m{C_0}$ hold, because $\om\ge c_0M^{1/2}$ and $c_0\le\frac1{2C_0}$. Let $k_m=(\om m)^{1/2}$. Then $C_0k_m\le C_0c_0^{1/2}\frac M{n+1}=\frac M{8(n+1)}$ and $\frac m{k_m}=(\frac m\om)^{1/2}\le8C_0(n+1)$. So there is an integer $h\le C(n+1)$ with $2^h\ge C_0e^{m/k_m}$ for all these $m$. Theorem~\ref{t:A} with $r_0=2^q$ and $R=2^{q+h}$ gives:
+\begin{itemize}
+\item[(A)] Let $m\in[\frac M2,M]$, $2^q\ge C_0M$, and let $E',\Sigma'$ be exceptional sets of $f'$ for the level $m$. If neither $E'$ nor $\Sigma'$ contains $x,y$ with $|x|\ge2^q$ and $\om\le|x||x-y|\le C_0M$, then there is $F'$, for which the parts of $E'$ and $\Sigma'$ in $(-2^{q+h+1},0)$ are exceptional sets for the level $m-\frac M{8(n+1)}$.
+\end{itemize}
+
+\emph{The groups.} We may assume that the intervals in (i) are disjoint. We replace each of them by the smallest interval of integers that contains its $n$-critical integers, and we omit it if there are none. So we get disjoint intervals $[p_l,q_l]$, $1\le l\le n'\le n$, with $p_l>q_{l+1}$, which contain all $n$-critical integers and have together at most $J$ elements. The numbers $p_l$ are $n$-critical, so $2^{p_l}\ge C_0M\ge M$.
+
+\emph{The process.} Let $F_0=f$, $m_0=M$, $p_0=\infty$. Let $1\le l\le n'$, and suppose that we have $F_{l-1}$ with exceptional sets for a level $m_{l-1}\in[\frac M2,M]$ that are contained in $E$, $\Sigma$ and in $(-2^{p_{l-1}},0)$. If $x$ is in one of these sets and $|x|\ge2^{q_l+1}$, then $2^i\le|x|<2^{i+1}$ with $q_l<i<p_{l-1}$, and $i$ is not $n$-critical. So we can use (A) with $q=q_l+1$. After this the sets are in $(-2^{q_l+h+2},0)$. Then we use Theorem~\ref{t:T} with $Y=2^{p_l}$ and $J_l=q_l-p_l+h+2$ in place of $J$. After this the sets are in $(-2^{p_l},0)$. The result is $F_l$. At the end let $i_0$ be the smallest integer with $2^{i_0}\ge C_0M$. The integers $i$ with $i_0\le i<p_{n'}$ are not $n$-critical. So we can use (A) with $q=i_0$. The result is a function $F$ with exceptional sets $E_*\subset E$ and $\Sigma_*\subset\Sigma$ in $(-2^{h+2}C_0M,0)$.
+
+\emph{The levels.} (A) is used at most $n+1$ times, and this costs at most $\frac M8$. We have
+\[\sum_lJ_l\le J+n(h+1)\le C\bigl(J+(n+1)^2\bigr).\]
+By Theorem~\ref{t:T} the $l$-th group costs $C_6L_l$ with $L_l\le J_l\log M+(J_l\,ab\,M^2\log^2M)^{1/3}$. By H\"older's inequality $\sum_{l\le n}J_l^{1/3}\le n^{2/3}(\sum J_l)^{1/3}$, and with (ii) we get
+\[\sum_lL_l\le C\log M\bigl(J+(n+1)^2\bigr)+C\Bigl(ab\,(n+1)^2\bigl(J+(n+1)^2\bigr)M^2\log^2M\Bigr)^{1/3}\le\frac{CM}{\log^3M}+\frac{CM}{(\log M)^{2/3}} .\]
+So for large $M$ the condition $L_l\le c_6m$ of Theorem~\ref{t:T} is satisfied each time, all groups together cost at most $\frac M8$, and all levels are at least $\frac M2$.
+
+\emph{The limit.} By Proposition~\ref{p:phase} and Theorem~\ref{t:T} $F$ is obtained from $f$ by at most $4n+2$ operators $T_1,T_2,\dots$. Each of them is the multiplication by a function $c$ or the multiplier $c(D)$, where $c:\R\to[0,1]$ and $c=1$ on $[-\frac M2,\infty)$. They are self-adjoint and have norm at most $1$. So for every Schwartz function $\varphi$
+\[|\langle F-f,\varphi\rangle|\le\sum_i\nm{(1-T_i)\varphi}\le(4n+2)\bigl(\nm{\varphi\one_{(-\infty,-M/2)}}+\nm{\hat\varphi\one_{(-\infty,-M/2)}}\bigr)\to0 ,\]
+since $n\le M^{1/4}$. As $\nm F\le1$, $F\to f$ weakly for $M\to\infty$ in the sequence.
+
+Now we use Proposition~\ref{p:last} for the functions $F$ with the levels $m_*\in[\frac M2,M]$. We have $E_*\subset(-2^{J_*}m_*,0)$ with $J_*\le C(n+1)$, and by (ii)
+\[\frac{(n+1+\log M)\log^2M}M\,ab\le\frac1{\log^2M}+\frac1{\log M}\to0 .\]
+Hence $f=0$. \qed
+
+\begin{remark}[sets of infinite measure]\label{r:inner}
+Theorem~\ref{t:A} needs no bound for the measures of $E$ and $\Sigma$, and in the proof of Theorem~\ref{t:C} it is used first. So in (ii) one can replace $|E|$ and $|\Sigma|$ by the measures of $E\cap(-\rho,0)$ and $\Sigma\cap(-\rho,0)$, where $\rho=2^{q_1+h+2}$ and $q_1$ is the largest $n$-critical integer. If there is no $n$-critical integer, then $\rho=2^{h+2}C_0M$. In particular, let $n=0$, and suppose that neither $E$ nor $\Sigma$ contains points $x,y$ with $|x|\ge C_0M$ and $c_0M\le|x||x-y|\le C_0M$. Then it is enough that $(1+|E_1|)(1+|\Sigma_1|)\le M/\log^4M$ for the parts $E_1,\Sigma_1$ of $E$ and $\Sigma$ in $(-CM,0)$, with an absolute constant $C$.
+\end{remark}
+
+\subsection{Proofs of the corollaries}
+\begin{proof}[Proof of Corollary~\ref{c:many}]
+We may assume $\nm f\le1$, because this is part of \eqref{eq:hyp}. Suppose that the corollary is false. Then there is a sequence $M\to\infty$ with exceptional sets $E,\Sigma$, $(1+|E|)(1+|\Sigma|)\le M^{1-\theta}$, for which there are no such integers. Let $\mathcal K$ be the set of all integers $i\ge M^s$ with $2^i\ge C_0M$ for which $E$ or $\Sigma$ contains $x,y$ as in the corollary. Let $i_1=\min\mathcal K$ and let $i_{j+1}$ be the smallest $i\in\mathcal K$ with $i\ge i_j+M^s$. This choice stops after $n_1$ steps, $0\le n_1<M^\mu/\log^2M$, and $\mathcal K$ is contained in the union of the $n_1$ intervals $[i_j,i_j+M^s)$. Let $n=n_1+1$. For large $M$ we have $(n+1)^2\le M^{2\mu}$, so $\frac{c_0M}{(n+1)^2}\ge c_0M^{1-2\mu}$. Hence every $n$-critical integer $i$ with $i\ge M^s$ belongs to $\mathcal K$. So all $n$-critical integers lie in the union of these intervals and of $[0,M^s)$, that is, in at most $n$ intervals with $J\le n(M^s+1)$ elements. As $n+1\le\frac{3M^\mu}{\log^2M}$ for large $M$, we get
+\[(n+1)^2\bigl(J+(n+1)^2\bigr)(1+|E|)(1+|\Sigma|)\le C\Bigl(\frac{M^{3\mu+s}}{\log^6M}+\frac{M^{4\mu}}{\log^8M}\Bigr)M^{1-\theta}\le\frac{CM}{\log^6M}\le\frac M{\log^4M} ,\]
+because $3\mu+s\le\theta$ and $4\mu\le\theta$. By Theorem~\ref{t:C} $f=0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:long}]
+Let $F$ be the function from Theorem~\ref{t:B}. By \eqref{eq:close} $F\to f$ in $L^2(\R)$, since $R\ge C_1M\to\infty$. The sets $E\cap(-2R,0)$ and $\Sigma\cap(-2R,0)$ are exceptional sets of $F$ for the level $\frac25M$, and $2R\le2M^\kappa\le2^J\cdot\frac25M$ with $J\le C_\kappa\log M$. So the hypotheses of Proposition~\ref{p:last} are satisfied, and $f=0$.
+\end{proof}
+
+\section{Long intervals: proof of Theorem~\texorpdfstring{\ref{t:B}}{1.4}}\label{s:B}
+
+In this section the smoothing kernel is the same at all scales, $N=\lfloor M/1000\rfloor$, and the errors are absolute. We need another version of Lemma~\ref{l:taylor}.
+
+\begin{lemma}[local Taylor polynomials]\label{l:taylor2}
+For every $A\ge1$ there are $\delta(A)\in(0,1)$ and $M(A)$ such that the following is true for $M\ge M(A)$. Let $L>0$, $c\in\R$, and let $h\in L^1(\R)$ be continuous with $\hat h=0$ outside of $[-b,b]$, $b\le2\delta(A)M/L$. Let $p\in\cP_N$ be the Taylor polynomial of $h$ at $c$. Then
+\[\int_{|\xi-c|\le AL}|h-p|\,d\xi\le e^{-1.9M}\int_\R|h(\eta)|\min\Bigl(1,\frac{L^2}{(\eta-c)^2}\Bigr)d\eta .\]
+\end{lemma}
+\begin{proof}
+Let $\Phi_0$ be a function with $\hat\Phi_0\in C_c^\infty(\R)$, $\hat\Phi_0=1$ on $[-1,1]$ and $\hat\Phi_0=0$ outside of $[-2,2]$. Two integrations by parts give $|\Phi_0^{(m)}(s)|\le C(m+1)^2(4\pi)^m(1+s^2)^{-1}$ for all $m\ge0$. Let $b'=\max(b,\frac1L)$ and $\Phi(s)=b'\Phi_0(b's)$. Then $h=h*\Phi$, so
+\[|h^{(N+1)}(t)|\le C(N+2)^2(4\pi b')^{N+1}\int|h(\eta)|\frac{b'}{1+b'^2(t-\eta)^2}\,d\eta .\]
+The integral of the last quotient over $|t-c|\le AL$ is at most $\pi$, and for $|\eta-c|\ge2AL$ it is at most $\frac{8AL}{b'(\eta-c)^2}\le\frac{8AL^2}{(\eta-c)^2}$. So it is at most $32A^2\min(1,L^2(\eta-c)^{-2})$ for all $\eta$. By Taylor's formula the left side of the claim is at most $\frac{(AL)^{N+1}}{(N+1)!}\int_{|t-c|\le AL}|h^{(N+1)}|$, hence at most
+\[CA^2(N+2)^2\frac{(4\pi ALb')^{N+1}}{(N+1)!}\int|h(\eta)|\min(1,L^2(\eta-c)^{-2})\,d\eta .\]
+Here $Lb'\le\max(2\delta(A)M,1)$ and $N+1>M/1000$. So the quotient is at most $\bigl(4000\pi eA\max(2\delta(A),\frac1M)\bigr)^{N+1}$. If $\delta(A)$ is small, for example $8000\pi eA\,\delta(A)=e^{-2000}$, and if $M$ is large, then this is at most $e^{-2000(N+1)}\le e^{-2M}$.
+\end{proof}
+
+
+\subsection{Set-up}
+Let $\delta_1=\delta(4)$ be the number from Lemma~\ref{l:taylor2} for $A=4$, and let $C_1\ge\max(2000,C_2)$ be so large that every $M\ge C_1$ is as large as we need. We assume the hypotheses of Theorem~\ref{t:B}. If $R>C_1M/\lambda$, then we replace $\lambda$ by the smaller number $C_1M/R$. So we may assume that
+\[R=C_1M/\lambda .\]
+Let $k_\lambda(x)=\lambda k_+(\lambda x)$ with $k_+$ from Lemma~\ref{l:kernels}(a). Then $k_\lambda\ge0$, $\int k_\lambda=1$, $\hat k_\lambda=0$ outside of $[-\frac\lambda2,\frac\lambda2]$, and $\int_{|x|\ge2\nu/\lambda}k_\lambda\le12e^{-2.28M}$. Let $S=S_f$ and $\Psi=S*(k_\lambda\otimes k_\lambda)$. So $\Psi\ge0$ and $\iint\Psi\le1$. Put
+\[w=M^{1/2}+\frac{2\nu}\lambda\le\frac{4M}\lambda\le\frac R{500}.\]
+
+\emph{Localization.} Let $f_0=f\one_Y$ with $Y=\bigcup J_n\cup[-\frac R4,\infty)$, $g_1=g\one_{[-M^{1/2},M^{1/2}]}$, $u_z(t)=f_0(t)g_1(t-z)$, and
+\[\Psi^{(1)}(x,\cdot)=\int_{|x'|\le2\nu/\lambda}k_\lambda(x')\bigl[|\hat u_{x-x'}|^2*k_\lambda\bigr]dx' .\]
+We have $\nm{f-f_0}\le e^{-M}$ and $\nm{g-g_1}\le e^{-\pi M}$. So the functions $Vf(z,\xi)$ and $\hat u_z(\xi)$ of $(z,\xi)$ have norm at most $1$ in $L^2(\R^2)$, and their difference has norm at most $2e^{-M}$. Hence $\iint\bigl|S(z,\xi)-|\hat u_z(\xi)|^2\bigr|dz\,d\xi\le4e^{-M}$, $\iint|\Psi-\Psi^{(1)}|\le4e^{-M}+12e^{-2.28M}\le5e^{-M}$ and $\iint\Psi^{(1)}\le1$. Moreover:
+\begin{equation}\label{eq:spec}
+\text{if $x\le-\tfrac R2$ and all $J_n$ that meet $[x-w,x+w]$ have length at most $l$, then $\Psi^{(1)}(x,\cdot)^\wedge=0$ outside of $[-l,l]$.}
+\end{equation}
+Indeed, for $|x'|\le2\nu/\lambda$ the function $u_{x-x'}$ lives on $[x-w,x+w]\cap\bigcup J_n$, since $x+w<-\frac R4$. The inverse Fourier transform of $|\hat u_z|^2*k_\lambda$ at $y$ is $\hat k_\lambda(-y)\int u_z(t+y)\overline{u_z(t)}\,dt$. It vanishes for $|y|>\frac\lambda2$. If $|y|\le\frac\lambda2$ and the integrand is not $0$, then $t$ and $t+y$ lie in the same interval $J_n$, because two different ones have a distance at least $\lambda$. This $J_n$ meets $[x-w,x+w]$, so $|y|\le l$.
+
+For $f^*$ in place of $f$ we get a function $\Psi^{(2)}$ with $\iint|\Psi-\Psi^{(2)}|\le5e^{-M}$ and $\iint\Psi^{(2)}\le1$, for which \eqref{eq:spec} holds with $x$ and $\xi$ exchanged and with $J_n'$ in place of $J_n$.
+
+\emph{Grid.} Let $L_i=2^iR$, $i\ge0$, and let $\cD_i$ be the set of the intervals $[-(m+1)L_i,-mL_i]$, $m=1,2,\dots$. For $I\in\cD_i$ let $I^\star=[c_I-4L_i,c_I+4L_i]$. The \emph{successor} $\tilde I\in\cD_{i+1}$ of $I\in\cD_i$ is the interval of $\cD_{i+1}$ that contains $I$, if there is one. This is the case for $m\ge2$. The successor of $[-2L_i,-L_i]$ is $[-4L_i,-2L_i]$. In all cases $|c_I-c_{\tilde I}|\le\frac32L_i$, hence
+\begin{equation}\label{eq:nested}
+I\subset\tilde I^\star,\qquad\tilde I\subset I^\star,\qquad I^\star\subset\tilde I^\star .
+\end{equation}
+Let $I_{(j)}$ be the $j$-th successor of $I$, $I_{(0)}=I$. An interval in $\cD_j$ is the $j$-th successor of at most $2\cdot2^j$ intervals of $\cD_0$. This is clear if it is not $[-2L_j,-L_j]$, because then only its dyadic parts occur. The predecessors of $[-2L_j,-L_j]$ in $\cD_{j-1}$ are its two halves and $[-2L_{j-1},-L_{j-1}]$, so its number is $2^j+2^{j-1}+\dots+1$.
+
+\emph{Good points.} For $I\in\cD_i$ let $G_I$ be the set of all $x\in I$ such that all $J_n$ that meet $[x-w,x+w]$ have length at most $2\delta_1M/L_i$, and let $G_I'$ be the same set for the intervals $J_n'$.
+
+\begin{lemma}\label{l:good}
+$|G_I|\ge\frac34|I|$ and $|G_I'|\ge\frac34|I|$ for all $I\in\cD_i$, $i\ge0$, and $G_I=G_I'=I$ if $i=0$.
+\end{lemma}
+\begin{proof}
+Let $I=[-(m+1)L,-mL]$, $L=L_i$, and $r=mL-w$. Then $r\ge\frac{99}{100}L\ge\frac R4$ and $I+[-w,w]\subset[-4r,-r]$. A $J_n$ that meets $I+[-w,w]$ and is longer than $2\delta_1M/L\ge\delta_1M/r$ is counted in (ii) of Theorem~\ref{t:B} for $r$ or for $2r$. So these $J_n$ have total length at most $2\delta_1M/R$, and there are fewer than $L/R$ of them. For $i=0$ there is none. For $i\ge1$ the set $I\sm G_I$ is covered by the sets $J_n+[-w,w]$ of these $J_n$, so $|I\sm G_I|\le\frac{2\delta_1M}R+2w\frac LR\le1+\frac L{250}\le\frac L4$.
+\end{proof}
+
+\subsection{One polynomial for each box}
+Let $B=I\times I'$ with $I,I'\in\cD_i$ and $L=L_i$. For $x\in G_I$ let $p_B(x,\cdot)\in\cP_N$ be the Taylor polynomial of $\Psi^{(1)}(x,\cdot)$ at $c_{I'}$, and for $\xi\in G_{I'}'$ let $q_B(\cdot,\xi)$ be the one of $\Psi^{(2)}(\cdot,\xi)$ at $c_I$. Let
+\[e(B)=\int_{G_I}\int_{I'^\star}|\Psi-p_B|\,d\xi\,dx+\int_{G_{I'}'}\int_{I^\star}|\Psi-q_B|\,dx\,d\xi .\]
+By \eqref{eq:spec} and Lemma~\ref{l:taylor2} with $A=4$ the first integral is at most
+\[\int_I\int_{I'^\star}|\Psi-\Psi^{(1)}|\,d\xi\,dx+e^{-1.9M}\int_I\int_\R\Psi^{(1)}(x,\eta)\min\Bigl(1,\frac{L^2}{(\eta-c_{I'})^2}\Bigr)d\eta\,dx .\]
+A point lies in at most $9$ of the intervals $I'^\star$, $I'\in\cD_i$, and the sum of the minima over all $I'\in\cD_i$ is at most $6$. Hence
+\begin{equation}\label{eq:eB}
+\sum_{B\in\cD_i\times\cD_i}e(B)\le2(45e^{-M}+6e^{-1.9M})\le100\,e^{-M}\qquad\text{for every }i\ge0 .
+\end{equation}
+
+Let $P_B=\Pi^x\Pi^\xi\Psi$ on $G_I\times G_{I'}'$, with the maps of Lemma~\ref{l:poly}(b) for $G_I\subset I$ and for $G_{I'}'\subset I'$. As in \eqref{eq:Pj1}, \eqref{eq:Pj2}, now with $A=4$ in Lemma~\ref{l:poly}(a), we get
+\begin{gather}
+\iint_{G_I\times G_{I'}'}|\Psi-P_B|\le100\cdot121^{2N}e(B),\label{eq:B1}\\
+\int_{G_I}\int_{I'^\star}|\Psi-P_B|\,d\xi\,dx+\int_{G_{I'}'}\int_{I^\star}|\Psi-P_B|\,dx\,d\xi\le\Gamma_1e(B),\qquad\Gamma_1=5000\cdot176^N121^{2N}.\label{eq:B2}
+\end{gather}
+
+\subsection{Chains of boxes}
+For $B=I\times I'$ let $\tilde B=\tilde I\times\tilde I'$ and $B_{(j)}=I_{(j)}\times I_{(j)}'$. We claim
+\begin{equation}\label{eq:B3}
+|P_B-P_{\tilde B}|\le\Gamma_2L_i^{-2}\bigl(e(B)+e(\tilde B)\bigr)\quad\text{on }I^\star\times I'^\star,\qquad\Gamma_2=5\cdot176^{2N}\Gamma_1 .
+\end{equation}
+On $G_{\tilde I}\times G_{I'}'$ both polynomials are close to $\Psi$. Since $I'\subset\tilde I'^\star$, the first integral in \eqref{eq:B2} for $\tilde B$ gives the bound $\Gamma_1e(\tilde B)$ for $|\Psi-P_{\tilde B}|$ there. Since $\tilde I\subset I^\star$, the second integral in \eqref{eq:B2} for $B$ gives the bound $\Gamma_1e(B)$ for $|\Psi-P_B|$. So the integral of $|P_B-P_{\tilde B}|$ over $G_{\tilde I}\times G_{I'}'$ is at most $\Gamma_1(e(B)+e(\tilde B))$. Now use Lemma~\ref{l:poly}(a) in $x$, for the interval $\tilde I$ of length $2L_i$, and in $\xi$, for $I'$, and $I^\star\subset\tilde I^\star$. This proves \eqref{eq:B3}.
+
+By \eqref{eq:B1} the integral of $|P_{B_{(j)}}|$ over its set of good points is at most $1+10^4\cdot121^{2N}e^{-M}$. So Lemma~\ref{l:poly}(a) gives $P_{B_{(j)}}\to0$ for $j\to\infty$, uniformly on $I^\star\times I'^\star\subset I_{(j)}^\star\times I_{(j)}'^\star$. Hence \eqref{eq:B3} gives
+\begin{equation}\label{eq:B4}
+|P_B|\le\Gamma_2\sum_{j\ge0}L_{i+j}^{-2}\bigl(e(B_{(j)})+e(B_{(j+1)})\bigr)\qquad\text{on }I^\star\times I'^\star .
+\end{equation}
+Again the errors are not accumulated along the chain, because every polynomial is compared with $\Psi$.
+
+\subsection{Conclusion}
+Let $I_0'=[-2R,-R]\in\cD_0$. Then $I_0'^\star=[-5.5R,2.5R]$, and the $j$-th successor of $I_0'$ is $[-2L_j,-L_j]$. By Lemma~\ref{l:good} all points of the intervals $I\in\cD_0$ are good. So \eqref{eq:B2} and \eqref{eq:B4} for the boxes $I\times I_0'$, $I\in\cD_0$, give
+\[\int_{x\le-R}\int_{I_0'^\star}\Psi\,d\xi\,dx\le\sum_{I\in\cD_0}\Bigl(\Gamma_1e(I\times I_0')+8R^2\sup_{I^\star\times I_0'^\star}|P_{I\times I_0'}|\Bigr).\]
+At most $2\cdot2^j$ intervals $I\in\cD_0$ have the same $j$-th successor. So by \eqref{eq:B4} and \eqref{eq:eB} the right side is at most
+\[100\,e^{-M}\Bigl(\Gamma_1+8\Gamma_2\sum_{j\ge0}4^{-j}(2\cdot2^j+2\cdot2^{j+1})\Bigr)\le10^4\,\Gamma_2e^{-M}\le e^{-0.95M},\]
+because $176^{3N}121^{2N}\le e^{0.03M}$. The interval $I_0'$ is fixed. Therefore only $2^{j+1}$ boxes flow into the same box after $j$ steps, the series converges, and the number of the scales plays no role. As $k_\lambda$ has mass at least $1-12e^{-2.28M}$ on $[-\frac R4,\frac R4]$ and $S,k_\lambda\ge0$, we get
+\[\iint_{x\le-\frac54R,\ |\xi|\le2R}S\le2\int_{x\le-R}\int_{I_0'^\star}\Psi\,d\xi\,dx\le2e^{-0.95M},\]
+and the same with $x$ and $\xi$ exchanged, by the symmetry. So \eqref{eq:small} is true with $\eta^2=2e^{-0.95M}$, and Proposition~\ref{p:phase} gives Theorem~\ref{t:B}. \qed
+
+
+\section{Remarks and open questions}\label{s:rem}
+
+\begin{remark}[some condition on short distances is necessary for the method]\label{r:comb}
+The main step in the proof of Theorem~\ref{t:A} is \eqref{eq:small}: beyond $R$, $f$ has almost no energy in the third quadrant of the phase plane. This step becomes false if $\om$ is a multiple of $M$ with a factor larger than $\frac1\pi$. We sketch the reason. Let $\mathcal H=\pi x^2-\frac1{4\pi}\frac{d^2}{dx^2}$ and
+\[f_1=(1+\mathcal H)^{-1}\sum_{n\in\Z}\delta_n=\int_0^\infty e^{-t}e^{-t\mathcal H}\Bigl(\sum_n\delta_n\Bigr)dt .\]
+By Mehler's formula $e^{-t\mathcal H}$ has the kernel $(\sinh t)^{-1/2}\exp\bigl(-\frac{\pi(x-y)^2}{\sinh t}-\pi(x^2+y^2)\tanh\frac t2\bigr)$. It follows that $f_1\in L^2(\R)$, $f_1\ne0$, $\hat f_1=f_1$, and that for every $\eta>0$ we have $|f_1(-n+\tau)|\le\frac{C_\eta}ne^{-(2\pi-\eta)n|\tau|}$ for $|\tau|\le\frac12$ and $n\ge n(\eta)$. So for all large $M$ the parts of $E$ and $\Sigma$ on the left of $-CM$ can be chosen as unions of intervals around the integers $-n$ of length at most $(1+\eta)\frac M{\pi n}$. If $x$ and $y$ lie in different intervals, then $|x-y|\ge\frac12$, and $|x||x-y|>C_0M$ for $|x|>2C_0M$. If they lie in the same interval, then $|x||x-y|\le(1+2\eta)\frac M\pi$. But near the points $(-n,-n')$ with $n,n'$ of the order $R$ the energy density of $f_1$ is of the order of a power of $R$. This is no counterexample to (Q1), because here $|E|$ and $|\Sigma|$ are of the order $M^2$. We do not know whether the upper end $C_0M$ in \eqref{eq:window} has the right order.
+\end{remark}
+
+\begin{remark}[the two removal theorems]
+Neither of Theorems~\ref{t:A} and~\ref{t:B} contains the other one. Intervals of length at most $\delta_1M/|x|$ with mutual distances at least $\lambda$ are allowed in both of them, if $\delta_1$ is small enough. In Theorem~\ref{t:A} there may be clusters of short pieces with arbitrarily small gaps, and the loss is additive. In Theorem~\ref{t:B} there may be long intervals with a total length up to $\delta_1M/R=(\delta_1/C_1)\lambda$ in every dyadic interval, if $R=C_1M/\lambda$, and $M$ is divided by a constant. In our proof of Theorem~\ref{t:A} the smoothing kernel at the scale $r$ has a width that is a constant fraction of $r$, and we could not avoid bad points.
+\end{remark}
+
+\begin{remark}[the exponent in Corollary~\ref{c:many}]
+Suppose that there are $n$ critical integers, far away from each other. Every removal by Theorem~\ref{t:A} costs about $(\om M)^{1/2}$. So we need $\om\approx M/n^2$. Theorem~\ref{t:A} leaves about $(M/\om)^{1/2}\approx n$ dyadic scales, although they are not critical, and Theorem~\ref{t:T} has to remove them together with the critical one. This costs $(n\,ab\,M^2)^{1/3}$ for each group, up to logarithms, and together it is less than $M$ only if $n^4ab$ is less than $M$. This is the origin of the exponent $\frac\theta4$. We do not think that it is the right one.
+\end{remark}
+
+\textbf{Open questions.} (Q1), (Q2) and (Q3) are open. By Corollary~\ref{c:many} a function that gives a negative answer to (Q3) must have critical distances in its exceptional sets, for all large $M$ and at a power of $M$ dyadic scales. The simplest case that we cannot exclude is a critical chain in which almost every scale $i\le M^2$ is critical. Then $|E|$ and $|\Sigma|$ may be of the order $\log M$, and \eqref{eq:log2} would be sharp. More generally, is there $\vartheta>0$ with $(1+|E|)(1+|\Sigma|)\ge M^\vartheta$ for all $f\ne0$, all large $M$ and all exceptional sets? At a scale with critical distances the energy density of $f$ is still close to a polynomial in each variable, but of a degree that may be a large multiple of $M$. Then the loss in the comparison of two scales is no longer small against $e^M$. Theorem~\ref{t:T} avoids this comparison, but it loses a part of $M$ for each scale.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+\bibitem{BE} P.~Borwein and T.~Erd\'elyi, \emph{Polynomials and polynomial inequalities}, Graduate Texts in Mathematics \textbf{161}, Springer, New York, 1995.
+\bibitem{LO} N.~Lev and A.~Olevskii, \emph{Quasicrystals and Poisson's summation formula}, Invent. Math. \textbf{200} (2015), no.~2, 585--606.
+\bibitem{Mal} B.~Malman, \emph{Spectral clumping for functions and distributions decreasing rapidly on a half-line}, Amer. J. Math., to appear; arXiv:2310.20188 (there with the title \emph{Spectral clumping for functions decreasing rapidly on a half-line}).
+\bibitem{Mor} G.~W.~Morgan, \emph{A note on Fourier transforms}, J. London Math. Soc. \textbf{9} (1934), no.~3, 187--192.
+\bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl. St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+\bibitem{OSM} Curated by Paata Ivanisvili, \emph{A sharp one-sided Morgan theorem with one condition in distribution}, companion paper, 2026.
+\bibitem{OSU} Curated by Paata Ivanisvili, \emph{A one-sided uncertainty principle for decay in distribution}, companion paper, 2026.
+\bibitem{OSU2} Curated by Paata Ivanisvili, \emph{A one-sided uncertainty principle for decay in distribution, II: induction over corners}, companion paper, 2026.
+\bibitem{SHARP} Curated by Paata Ivanisvili, \emph{The logarithm in Nazarov's semi-one-sided uniqueness theorem is superfluous}, companion paper, 2026.
+\bibitem{SOU} Curated by Paata Ivanisvili, \emph{Sharp constants in one-sided uncertainty principles}, companion paper, 2026.
+\end{thebibliography}
+
+\end{document}

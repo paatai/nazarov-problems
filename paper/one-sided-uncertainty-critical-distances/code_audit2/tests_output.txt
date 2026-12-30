@@ -1,0 +1,32 @@
+Curated by Paata Ivanisvili
+(1) Lemma 2.2, Section 5, Section 8: numerical factors (exponents per N, or numbers)
+  Remez: 2*(13/3)=8.667 <= 11;  log(440^3*121^2)=27.852 <= 28;  log(440^2*121^2*44)=25.55;  log(176^3*121^2)=25.103 <= 30
+  (5.10): 1+16*3/1.1*101=4408 <= 5000;  (5.13): 2*3/2*3=9 = 9;  256*4/3*2=682.7 <= 700;  (8.5): 1+24*201=4825 <= 5000;  (8.6): 4.5 <= 5
+  Prop 5.2: 11*sqrt(2)=15.556 < 16, 11*sqrt(8.05)=31.21 < 32, 10/sqrt(.9)=10.54 < 11
+(2) Lemma 2.4 (kernels)
+  M=20: c_nu=0.115 <= 3, l=2.005 <= 6.382, log(tail)/M <= -4.174 < -3.5, moments 0,1,2: 1.000000 1.7e-18 9.5e-19
+  M=60: c_nu=0.066 <= 3, l=2.229 <= 7.481, log(tail)/M <= -4.301 < -3.5, moments 0,1,2: 1.000000 -8.7e-19 6.8e-19
+  M=200: c_nu=0.036 <= 3, l=2.473 <= 8.685, log(tail)/M <= -4.345 < -3.5, moments 0,1,2: 1.000000 1.7e-18 -9.8e-19
+(3) Lemma 6.2 (cut-off), constants of Lemmas 6.6 and 6.9
+  N_0=8: bounds for Omega True, max |chi^|/(4 Omega) = 0.539 (c=1.0);  N_0=8: bounds for Omega True, max |chi^|/(4 Omega) = 0.629 (c=0.5); 16*int Omega/kappa <= 75.27 (80)
+  N_0=30: bounds for Omega True, max |chi^|/(4 Omega) = 0.544 (c=1.0);  N_0=30: bounds for Omega True, max |chi^|/(4 Omega) = 0.635 (c=0.5); 16*int Omega/kappa <= 75.26 (80)
+  N_0=200: bounds for Omega True, max |chi^|/(4 Omega) = 0.548 (c=1.0);  N_0=200: bounds for Omega True, max |chi^|/(4 Omega) = 0.639 (c=0.5); 16*int Omega/kappa <= 75.26 (80)
+  N_0=2000: bounds for Omega True, max |chi^|/(4 Omega) = 0.551 (c=1.0);  N_0=2000: bounds for Omega True, max |chi^|/(4 Omega) = 0.643 (c=0.5); 16*int Omega/kappa <= 75.26 (80)
+  1.01*4e*sqrt2*4*2e/pi = 107.5 <= 110; 8*8/7*2e/pi = 15.82 <= 16; 1-4pi/30 = 0.5811, *8 = 4.65 >= 4.6; 4pi/5 = 2.513 <= 2.6
+  R_X/S_X <= 0.0389 <= 1/24 = 0.0417; kappa*gamma = 0.01926 > 0.019; 13.2/(400 pi kappa gamma) = 0.545 <= 1; sqrt(2400) = 48.99
+(4) (4.4), harmonic measure: worst ratio [2M mu]/[0.8 omega M/T + 320 omega/C_4 + 1]
+  M=50 omega=50: 0.406 (<=1)
+  M=50 omega=5: 0.703 (<=1)
+  M=200 omega=1: 0.844 (<=1)
+  M=200 omega=200: 0.410 (<=1)
+(5) Plancherel identity in Step 4 of Proposition 4.1
+  xi=-0.7 t=0.3: 0.021072 = 0.021072
+  xi=-2.0 t=0.8: 6.096222 = 6.096222
+(6) Proposition 7.1: sigma=0.02628, 0.9 sigma=0.02366 >= 0.023, 6 eps-0.023=-0.017, -3 eps=-0.003, 3/(pi sigma)=36.3
+  1-w(X/2)=2.64e-02 <= e^{-eps M/16}=1.53e-01;  w(2X)=5.38e-05 <= e^{-eps M/4}=5.53e-04
+  |w^(0+i eta)|=9.0878e+24 <= 5.4527e+26 (quadrature error about 9e+09)
+  |w^(0+i eta)|=1.3520e+24 <= 8.3620e+25 (quadrature error about 9e+09)
+  |w^(1+i eta)|=4.4957e+21 <= 3.0158e+23 (quadrature error about 9e+09)
+  |w^(2+i eta)|=3.4106e+17 <= 2.5579e+19 (quadrature error about 9e+09)
+(7) Section 8: predecessors, multiplicities
+  number of j-th predecessors of [-2L_j,-L_j]: 2^{j+1}-1, of the others 2^j; max sum of minima 4.289 <= 6

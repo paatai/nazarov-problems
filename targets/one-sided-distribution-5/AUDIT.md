@@ -205,7 +205,7 @@ New as far as we can tell. The short searches of the auditor for the first three
 | `blind_reconstruction_5.md` | 190773b588894c13be3ead08bbd47bb0 | blind reconstruction, with a second proof of Theorem P |
 
 In the reports the texts are called `n130_C4_audit_version.md` and `n130_C5_audit_version.md`, and [3A] is `../one-sided-distribution-3/constructor_A.md`. [BR1], [BR2], [BR3], [BR4] are `blind_reconstruction_1.md` to `blind_reconstruction_4.md`. No programs were left by the readers (the auditor made a random test of the bookkeeping in Theorem Q and of two estimates of harmonic measure; they are described in his report).
-Paper: one paper for the third, the fourth and the fifth text is planned (decision of the coordinator); nothing is published yet.
+Paper: `paper/one-sided-uncertainty-critical-distances` (final, version 1.0, 23 pages) contains all five texts except Corollary G.
 
 ## Recorded (third, fourth and fifth text)
 
