@@ -1,0 +1,35 @@
+
+\begin{theorem}[non-existence]\label{thm:Y}
+Let $d\ge3$. There is a number $\eta=\eta(d)>0$ such that for $d-1-\eta<s<d-1$ the only nice reflectionless measure for the $s$-Riesz transform in $\R^d$ is $\mu=0$.
+\end{theorem}
+
+\begin{theorem}[maximum principle]\label{thm:mp}
+Let $d\ge3$ and $d-1-\eta(d)<s<d-1$. There is a constant $C$ that depends only on $d$ and $s$ such that
+\[
+\sup_{x\in\R^d}|K*\mu(x)|\le C\sup_{x\in\supp\mu}|K*\mu(x)|
+\]
+for every measure $\mu=\rho\,dx$ with a continuous function $\rho\ge0$ of compact support.
+\end{theorem}
+
+The number $\eta(d)$ comes from a compactness argument and is not explicit. For $s=d-1$ the first theorem is false, because multiples of the Hausdorff measure $\cH^{d-1}$ on hyperplanes are reflectionless. The second theorem is Conjecture~1.1 of Eiderman and Nazarov \cite{EN18} for these $s$; it follows from the first one by their argument. For $s=d-1$ it holds with $C=1$, but the best constant for $s<d-1$ tends to infinity as $s\uparrow d-1$ \cite[Theorem~B]{MP}. There is no contradiction: the density $|y|^{s-(d-1)}$ on a hyperplane has a field that is small on the hyperplane, but not zero.
+
+The next result concerns $s=d-1$. For this exponent let $F$ be the field of $\mu$, that is, the function $K*\mu$ renormalized in such a way that it vanishes on $\mu$; the precise definition is in Section~\ref{s:field}.
+
+\begin{theorem}[an attained supremum]\label{thm:max}
+Let $d\ge3$, and let $\mu\ne0$ be a nice reflectionless measure for the $(d-1)$-Riesz transform. If $|F|$ attains its supremum at a point that does not belong to $\supp\mu$, then $\mu=c\,\cH^{d-1}|_\Pi$ for a hyperplane $\Pi$ and a constant $c>0$.
+\end{theorem}
+
+Here no lower bound for the density is assumed. For Ahlfors--David regular measures the conclusion holds without the condition on $|F|$ \cite[Theorem~1]{Flat}.
+
+\subsection{What was known}
+The question of Jaye and Nazarov has a positive answer for $0<s<1$ and measures whose $s$-Riesz transform is bounded on $L^2(\mu)$ \cite{PT15}, for $1<s<\frac43+\eta_d$ \cite{CI}, for $s$ slightly larger than an integer $n$, $2\le n\le d-2$, under a condition on $(n,d)$ \cite{Z}, and for $d-1<s<d$ \cite[Proposition~3.3]{JN19}. So for $d=3$ and $s>1$ it is open now only for $\frac43+\eta_3\le s\le2-\eta(3)$. The maximum principle was known for the same non-integer $s$ (for $0<s<1$ see \cite{EN18}), for $s=1$ \cite[Theorem~F]{MP} and for $s=d-1$. The proofs for $1<s<d-1$ in \cite{CI,Z} use a positive quadratic form. The proof here is different and uses no such form.
+
+\subsection{Idea of the proof}
+Let $k=d-1$ and $s=k-\eps$. For a constant density on the hyperplane $\{h=0\}$ the field at the height $h$ is a multiple of $|h|^\eps\sgn(h)$ in the direction of the normal; so its length grows slowly with $|h|$. Suppose that there are reflectionless measures for $\eps=\eps_j\to0$. After a limit procedure we may assume that $|F|$ has the maximum $1$ and that it is attained at a point $p$ off the support. In the limit $\eps\to0$ the measure is flat by Theorem~\ref{thm:max}, and Harnack's inequality for the function $1-F\cdot F(p)$ shows that $\mu$ is close to a hyperplane at all scales between $\eps^{\theta_0}$ and $\eps^{-2\theta_0}$. Now consider the first order deviation. The tensor $F\otimes F-\frac12|F|^2I$ is divergence free up to an error of the order $\eps$, which can be computed. From this one gets differential inequalities in the direction of the normal that hold also across the support of $\mu$, whatever it looks like. They show that $r=\frac12(1-|F|^2)\ge0$ is of the order $\eps$ on both sides, and that the limit $\sr$ of $r/\eps$ satisfies
+\[
+\Delta(\sr+\log|h|)=-|D_yw|^2\le0\qquad\text{in }\R^d,
+\]
+where $w$ comes from the tangential part of $F$. A superharmonic function that is at least $\log|h|$ must be constant here. But then $\sr<0$ for large $|h|$, which is impossible. In short: the field of a nearly flat measure grows slowly with the distance, so it cannot have a maximum.
+
+\subsection{Conventions}
+Throughout $d\ge3$, $k=d-1$ and $s=k-\eps$ with $0\le\eps\le\frac12$; so $s\ge\frac32$. $C$ and $c$ denote positive constants that depend only on $d$, unless other parameters are named. $\omega_d$ is the surface measure of the unit sphere $S^{d-1}$, $\avint$ is a mean value, and $\cH^k$ is the Hausdorff measure. For a measure $\mu$ let $G=\supp\mu$.

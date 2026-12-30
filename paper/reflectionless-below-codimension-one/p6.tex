@@ -1,0 +1,36 @@
+As $\overline K_\varrho$ is odd and $\mean{X\cdot F}=0$ by \eqref{eq:refl},
+\[
+\int X\cdot\overline F_\varrho\,d\mu=\lim_{N\to\infty}\frac12\iint(\overline K_\varrho-K)(x-y)\cdot\bigl[X(x)\zeta_N(y)-X(y)\zeta_N(x)\bigr]d\mu(x)\,d\mu(y).
+\]
+The bracket is at most $C\nrm X\min\{1,|x-y|\}(e^{-|x|/2}+e^{-|y|/2})$. So by \eqref{eq:shell} the double integral is at most
+\[
+C\nrm X\int e^{-|x|/2}\Bigl[\int_{|x-y|<2\varrho}|x-y|^{1-s}\,d\mu(y)+\varrho^2\int_{|x-y|\ge2\varrho}|x-y|^{-s-1}\,d\mu(y)\Bigr]d\mu(x)\le C\varrho\nrm X .
+\]
+This is \eqref{eq:A}, and with \eqref{eq:polar} we get (i).
+
+\emph{Let $\eps=0$.} Let $F_\delta=F*\varpi_\delta$ and $\mu_\delta=\mu*\varpi_\delta$ with a radial mollifier $\varpi_\delta$ that is supported in $B(0,\delta)$. Then $\dv F_\delta=\omega_d\mu_\delta$ and $\cS(X)=-\lim_{\delta\to0}\omega_d\int X\cdot F_\delta\,\mu_\delta\,dx$. Here $\int X\cdot F_\delta\,\mu_\delta\,dx=\int X\cdot(F*\varpi_\delta*\varpi_\delta)\,d\mu+O(\delta)$, and $\varpi_\delta*\varpi_\delta$ is a mean of the uniform measures on the spheres of radii $\varrho\le2\delta$ about $0$. The proof of \eqref{eq:A} is valid for $\eps=0$, too, where $\overline K_\varrho(v)=K(v)$ for $|v|>\varrho$ and $\overline K_\varrho(v)=0$ for $|v|<\varrho$. So the integral is $O(\delta)$, and $\cS(X)=0$.
+
+(ii) By \eqref{eq:A} and \eqref{eq:shell}, applied to $\mu_j$, the parts with $\varrho<\tau$ and with $\varrho>\frac1\tau$ of $-\eps_j^{-1}\cS_j(X)=\int_0^\infty\varrho^{-1+\eps_j}A_j(\varrho)\,d\varrho$ are at most $C\tau$ times a constant that depends on $X$, uniformly in $j$. The remaining part is $\int X\cdot F_j(x)\int_{\tau<|x-y|<1/\tau}|x-y|^{-d+\eps_j}d\mu_j(y)\,dx$. It converges to the corresponding expression for the limit, which is $\int(X\cdot e)\sgn(h)\,\kappa_\tau(h)\,dx+O(\tau)$ with
+\[
+\kappa_\tau(h)=\frac2{\omega_d}\int_{\{y\in e^\perp:\,|y|^2+h^2>\tau^2\}}\frac{dy}{(|y|^2+h^2)^{d/2}} .
+\]
+This is an even function of $h$ with $0\le\kappa_\tau\le\frac C\tau$. For $|h|\ge\tau$ we have $\kappa_\tau(h)=\frac1{|h|}$, because $\int_{\R^{d-1}}|h|(|y|^2+h^2)^{-d/2}dy=\frac{\omega_d}2$ is the solid angle of a half-space. As $X$ is Lipschitz, the part with $|h|<\tau$ contributes $O(\tau)$. Let $\tau\to0$.
+\end{proof}
+
+\emph{Components.} Fix a unit vector $e$ and write $x=y+he$ with $y\perp e$. Put $F_e=F\cdot e$, $F_\perp=F-F_ee$ and
+\begin{equation}\label{eq:comp}
+r=\tfrac12(1-|F|^2),\qquad g=r+|F_\perp|^2,\qquad m=F_eF_\perp,\qquad N=F_\perp\otimes F_\perp+rI\ \text{ on }e^\perp .
+\end{equation}
+If $|F|\le1$, then $r,g\ge0$. We have
+\[
+F\otimes F-\tfrac12|F|^2I=\bigl(e\otimes e-\tfrac12I\bigr)+\bigl[-g\,e\otimes e+e\otimes m+m\otimes e+N\bigr],
+\]
+and the first tensor is constant. So for functions $\chi$ and constant vectors $b\perp e$
+\begin{gather}
+\cS(\chi e)=\int\bigl[-g\,\partial_h\chi+m\cdot\nabla_y\chi\bigr]dx,\qquad\cS(\chi b)=\int\bigl[(m\cdot b)\,\partial_h\chi+(Nb)\cdot\nabla_y\chi\bigr]dx,\label{eq:S1}\\
+\int\bigl[g\,\partial_h^2\chi+N:D_y^2\chi\bigr]dx=\cS(\nabla_y\chi)-\cS\bigl((\partial_h\chi)e\bigr).\label{eq:S2}
+\end{gather}
+Moreover $|F_\perp|^2\le g$, $|m|^2\le g$, $|N:D_y^2\chi|\le k\,|D_y^2\chi|\,g$ with the operator norm of $D^2_y\chi$, and $1-F_e^2=|F_\perp|^2+2r$. So $g\le1-F_e^2\le2g$, and
+\begin{equation}\label{eq:gq}
+\tfrac12q\le g\le2q\qquad\text{with }q=1-|F_e| .
+\end{equation}

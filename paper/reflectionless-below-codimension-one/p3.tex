@@ -1,0 +1,46 @@
+
+\section{The field}\label{s:field}
+
+We have $K=\nabla\Phi$ with $\Phi(v)=-\frac1{s-1}|v|^{1-s}$, and in the sense of distributions
+\begin{equation}\label{eq:divK}
+\dv K=\eps|v|^{-d+\eps}\quad(\eps>0),\qquad\dv K=\omega_d\delta_0\quad(\eps=0).
+\end{equation}
+For a $\cut$-nice measure $\mu$, $x\in\R^d$, $r>0$ and every Borel set $B$,
+\begin{equation}\label{eq:shell}
+\begin{gathered}
+\int_{|x-y|<r}|x-y|^{1-s}\,d\mu(y)\le C\cut r,\qquad\int_{|x-y|>r}|x-y|^{-s-1}\,d\mu(y)\le\frac{C\cut}r,\\
+\int_B|x-y|^{1-s}\,d\mu(y)\le C\cut^{1-\frac1s}\mu(B)^{\frac1s} .
+\end{gathered}
+\end{equation}
+For the last inequality split the integral at $|x-y|=(\mu(B)/\cut)^{1/s}$.
+
+Let $\zeta\in C_c^\infty(B(0,2))$ be radial, $0\le\zeta\le1$, $\zeta=1$ on $B(0,1)$, and $\zeta_N=\zeta(\cdot/N)$. For a Lipschitz function $\ph$ with compact support let
+\[
+I_N(\ph)=\frac12\iint K(x-y)\bigl[\ph(x)\zeta_N(y)-\ph(y)\zeta_N(x)\bigr]d\mu(x)\,d\mu(y).
+\]
+The integrand is $O(|x-y|^{1-s})$ near the diagonal. Let $\mu\ne0$ be nice. Fix a Lipschitz function $\ph_0\ge0$ with compact support and $\int\ph_0\,d\mu=1$, put $c_N=I_N(\ph_0)$, and define
+\begin{equation}\label{eq:F}
+F(x)=\lim_{N\to\infty}\Bigl[\int\zeta_N(y)K(x-y)\,d\mu(y)-c_N\Bigr],\qquad\mean{\ph F}=\lim_{N\to\infty}\Bigl[I_N(\ph)-c_N\int\ph\,d\mu\Bigr].
+\end{equation}
+For $N'>N$ large the difference of the brackets for $F$ is $\int(\zeta_{N'}-\zeta_N)(y)\int\ph_0(z)[K(x-y)-K(z-y)]\,d\mu(z)\,d\mu(y)=O(\frac1N)$, locally uniformly in $x$. So the first limit exists in $L^1_{\mathrm{loc}}(\R^d)$, $F$ is smooth off $G$, $\curl F=0$, and $F=\nabla u$ with $u\in W^{1,1}_{\mathrm{loc}}(\R^d)$. In the same way the second limit exists. The number $\mean{\ph F}$ is a regularized value of $\int\ph F\,d\mu$. For Lipschitz vector fields $X$ with components $X_i$ we write $\mean{X\cdot F}=\sum_ie_i\cdot\mean{X_iF}$.
+
+\emph{The reflectionless property.} If $\int\ph\,d\mu=0$, then $I_N(\ph)\to-\langle R(\ph\mu),1\rangle_\mu$. Moreover $\mean{\ph_0F}=0$ by definition. Hence
+\begin{equation}\label{eq:refl}
+\mu\text{ is reflectionless if and only if }\mean{\ph F}=0\text{ for all }\ph .
+\end{equation}
+In this case $F$ does not depend on the choice of $\ph_0$.
+
+\emph{Splitting.} Let $B=B(x_0,3t)$ and $\supp\ph\subset B(x_0,t)$. For $x\in B(x_0,2t)$ let $F^>(x)=F(x)-\int_BK(x-y)\,d\mu(y)$ be the field of the masses outside $B$. It is smooth, $|\nabla F^>(x)|\le C\int_{|y-x_0|\ge3t}|y-x_0|^{-s-1}d\mu(y)$, and
+\begin{equation}\label{eq:split}
+\mean{\ph F}=\int\ph F^>\,d\mu+\frac12\iint_{B\times B}K(x-y)(\ph(x)-\ph(y))\,d\mu(x)\,d\mu(y).
+\end{equation}
+
+\emph{Scaling.} If $\mu$ is reflectionless with the field $F$, then $\mu_{z,r}(A)=r^{-s}\mu(z+rA)$ is reflectionless with the field $F(z+r\,\cdot)$. The supremum of $|F|$ and the best constant in \eqref{eq:nice} do not change.
+
+\begin{lemma}\label{lem:upper}
+If $\mu\ne0$ is $\cut$-nice and reflectionless, then $|F|\le C\cut$ almost everywhere.
+\end{lemma}
+
+\begin{proof}
+Let $x$ be a point with $\int_{|x-y|<1}|x-y|^{-s}d\mu(y)<\infty$; almost every $x$ has this property. For $t>0$ we use \eqref{eq:refl} and \eqref{eq:split} with $x_0=x$ and a cut-off function $\ph$ with $\ph=1$ on $B(x,\frac t2)$ and $|\nabla\ph|\le\frac4t$. By \eqref{eq:shell}, $|F^>(x')-F^>(x)|\le C\cut$ on $B(x,t)$, and the double integral is at most $C\cut\,\mu(B(x,3t))$. So $|F^>(x)|\int\ph\,d\mu\le C\cut\,\mu(B(x,3t))$. Call $t$ \emph{doubling} if $0<\mu(B(x,3t))\le6^{2d}\mu(B(x,\frac t2))$. Then $|F^>(x)|\le C\cut$. Let $t_i=6^i$, $i\in\mathbb Z$; note that $3t_{i-1}=\frac12t_i$. By \eqref{eq:nice} there are doubling $t_i$ with arbitrarily large $i$. If there are doubling $t_i$ with $i\to-\infty$, then $|F(x)|\le\limsup(|F^>(x)|+\int_{B(x,3t_i)}|x-y|^{-s}d\mu)\le C\cut$ along these $t_i$. Otherwise let $t_{i_0}$ be the smallest doubling one. For $i<i_0$ we have $\mu(B(x,3t_{i-1}))\le6^{-2d}\mu(B(x,3t_i))$. Hence $\int_{B(x,3t_{i_0})}|x-y|^{-s}d\mu\le C\cut\sum_{j\ge0}6^{(s-2d)j}\le C\cut$, and again $|F(x)|\le C\cut$.
+\end{proof}

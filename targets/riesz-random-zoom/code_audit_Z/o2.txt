@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+angular integral, direct / closed: 2.6760625389 2.6760625389
+d=4 s=2.05 kappa=1.8 l=0 xi=0.05: quadrature (-143.03305 + 78.92509j), C_1 k_l (-143.03305 + 78.92509j)
+d=4 s=2.05 kappa=1.8 l=0 xi=1.0: quadrature (11.422334 + 18.778993j), C_1 k_l (11.422334 + 18.778993j)
+d=4 s=2.05 kappa=1.8 l=1 xi=1.0: quadrature (15.64675 + 7.4178682j), C_1 k_l (15.64675 + 7.4178682j)
+d=5 s=3.1 kappa=1.6 l=0 xi=0.3: quadrature (-25.155021 + 60.859979j), C_1 k_l (-25.155021 + 60.859979j)
+d=5 s=2.02 kappa=1.92 l=2 xi=0.7: quadrature (6.9354557 + 1.4537326j), C_1 k_l (6.9354557 + 1.4537326j)
+d=6 s=4.1 kappa=1.7 l=0 xi=0.1: quadrature (-123.76236 + 95.593944j), C_1 k_l (-123.76236 + 95.593944j)
+d=7 s=4.05 kappa=1.88 l=1 xi=2.0: quadrature (7.6183659 + 8.2721282j), C_1 k_l (7.6183659 + 8.2721282j)

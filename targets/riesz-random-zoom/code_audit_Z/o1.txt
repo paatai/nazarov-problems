@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+d=4 s=2.05 kappa=1.8: sum Q = 0.0010649955, first brace + right side = 0.0010649955, difference -1.8e-19
+d=5 s=3.1 kappa=1.6: sum Q = 0.3772476309, first brace + right side = 0.3772476309, difference -1.6e-16
+d=6 s=2.2 kappa=1.55: sum Q = 0.0005535210, first brace + right side = 0.0005535210, difference 4.1e-20
+d=4 s=2.3 kappa=1.3: sum Q = 0.1001818494, first brace + right side = 0.1001818494, difference -2.8e-17

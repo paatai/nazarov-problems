@@ -1,0 +1,72 @@
+% Curated by Paata Ivanisvili
+% AUDIT, BLIND: NOTHING IN THIS PAPER HAS PASSED THE CHECKS YET. Source: targets/riesz-random-zoom/constructor_Z2.md, md5 0e62e68ddcc9c24a559855532ca2d608.
+% Do not publish before the hostile audit and the blind reconstruction of Theorem Y are finished.
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reflectionless measures for Riesz transforms of codimension slightly larger than one},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cX}{X}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\vr}{\varrho}
+\newcommand{\cut}{\Lambda}
+\newcommand{\fl}{\mathfrak{F}}
+\newcommand{\sg}{\mathfrak{g}}
+\newcommand{\sr}{\mathfrak{r}}
+\newcommand{\sN}{\mathfrak{N}}
+\newcommand{\sm}{\mathfrak{m}}
+\newcommand{\sh}{\mathfrak{h}}
+\newcommand{\mean}[1]{\langle#1\rangle}
+\newcommand{\nrm}[1]{\|#1\|_*}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\pv}{p.v.}
+\def\avint{\mathop{\,\rlap{--}\!\!\int}\nolimits}
+
+\begin{document}
+
+\title[Reflectionless measures of codimension above one]{Reflectionless measures for Riesz transforms\\ of codimension slightly larger than one}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20, 28A75; Secondary 31B05, 35B53}
+\keywords{Reflectionless measure, Riesz transform, stress tensor, compactness, maximum principle}
+
+\begin{abstract}
+A measure $\mu$ on $\R^d$ with $\mu(B(x,r))\le Cr^s$ for all balls is reflectionless for the $s$-Riesz transform if, in a weak and renormalized sense, the $s$-Riesz transform of $\mu$ is constant on the support of $\mu$. Jaye and Nazarov asked whether for non-integer $s$ only the zero measure has this property. We prove that this is so in every dimension $d\ge3$ if $s<d-1$ is sufficiently close to $d-1$. By an argument of Eiderman and Nazarov the $s$-Riesz transform satisfies a maximum principle for the same $s$, although the best constant in it tends to infinity as $s$ increases to $d-1$. The proof is by compactness. If the statement fails for a sequence of exponents, then a normalized field attains its maximal length at a point, and the measure is close to a hyperplane around this point, at many scales. The stress tensor of the field is almost divergence free. This gives linear equations for the first order deviation from the hyperplane, and their solutions are not compatible with the maximality. For $s=d-1$ we also prove, without a lower bound for the density, that a reflectionless measure is flat if the length of its field attains its supremum off the support.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Results}
+Let $d\ge3$, $1<s<d$ and $K(v)=v|v|^{-s-1}$ for $v\in\R^d\setminus\{0\}$. A \emph{measure} is a nonnegative Borel measure on $\R^d$ that is finite on bounded sets, and $B(x,r)$ is an open ball. A measure $\mu$ is \emph{$\cut$-nice} (for the exponent $s$) if
+\begin{equation}\label{eq:nice}
+\mu(B(x,r))\le\cut r^s\qquad\text{for all }x\in\R^d\text{ and }r>0,
+\end{equation}
+and \emph{nice} if this holds for some $\cut<\infty$. A nice measure $\mu$ is \emph{reflectionless} for the $s$-Riesz transform if, for every real Lipschitz function $f$ with compact support and $\int f\,d\mu=0$, the vector
+\begin{equation}\label{eq:pairing}
+\begin{aligned}
+\langle R(f\mu),1\rangle_\mu={}&\frac12\iint K(x-y)\bigl[f(y)g(x)-f(x)g(y)\bigr]d\mu(x)\,d\mu(y)\\
+&+\int\bigl(1-g(x)\bigr)\int K(x-y)f(y)\,d\mu(y)\,d\mu(x)
+\end{aligned}
+\end{equation}
+is $0$. Here $g$ is any Lipschitz function with compact support and $g=1$ in a neighbourhood of $\supp f$; both integrals converge absolutely, and the vector does not depend on $g$ \cite[Section~2.3]{JN19}. Formally it is equal to $-\int f\,(K*\mu)\,d\mu$. Jaye and Nazarov, to whom the theory of these measures is due, asked whether for non-integer $s$ every reflectionless measure with \eqref{eq:nice} is zero \cite[Question~1.2(a)]{JN19}.
