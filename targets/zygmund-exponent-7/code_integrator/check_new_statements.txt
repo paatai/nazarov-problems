@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+R(Lambda) = 1 for the first 9 blocks, 127 elements
+Step 3 holds for the primes below 20000; |J_3| = 0.004786506511521919
+p = 3: max on J_p 0.00387, bound 0.2344
+p = 5: max on J_p 1.964e-5, bound 0.04096
+p = 7: max on J_p 8.229e-8, bound 0.006558
+p = 11: max on J_p 1.739e-12, bound 0.0001506
+p = 13: max on J_p 9.076e-15, bound 2.215e-5
+p = 17: max on J_p 1.897e-19, bound 4.64e-7
+n = 100: P(|Z| >= s) about 0.00000, bound 0.00800 < 1/n = 0.01000; n/s = 2.01
+n = 200: P(|Z| >= s) about 0.00000, bound 0.00400 < 1/n = 0.00500; n/s = 2.69
+all assertions hold

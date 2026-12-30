@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+Step 5: worst |U_k cap [p,p+d]| / bound(P3) = 0.990, worst |U_k| / bound = 0.999 (claims <= 1), violations of (P1): 0
+(d): points tested 185, errors 0, largest number of steps 1, largest dist(x,Q)/|Q| 47.7, types {'I': 153, 'II': 32}, steps histogram {0: 176, 1: 9}

@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -8,6 +9,9 @@
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
 \newtheorem*{theorem*}{Theorem}
+\newcommand{\sheetthm}{}
+\newtheorem*{thminner}{\sheetthm}
+\newenvironment{thm}[1]{\renewcommand{\sheetthm}{Theorem #1}\begin{thminner}}{\end{thminner}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -26,7 +30,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: lacunary spectra and quantitative uniqueness on the circle).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. Chapter~3, \S3.4, Corollary~3.7 and the remark after it; Chapter~4, \S4.3 (``The Mandelbrojt theorem'').\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: (a)~the power $2$ holds without loss, $C(E,\Lambda)\le\exp\{C\,R(\Lambda)^2/\mu(E)^2\}$ with an absolute constant $C$, and $4/p$ is admissible in place of $4/p+\varepsilon$ when the differences form a $\Lambda(p)$-set; (b)~the power $1$ of $1/\mu(E)$, up to logarithmic factors, holds for unions of $K$ arcs, for every measurable $E$ when $\Lambda$ lies in an interval of length $N$, and uniformly on periodic Swiss-cheese sets, while the exceptional subspace in Nazarov's scheme cannot be made smaller; (c)~a finite union of arcs $G$ in which every gap is longer than $\theta$ times the total length of the two arcs next to it ($0<\theta\le\frac1{16}$) can be enlarged to a set of measure at least $(1+\frac\theta2)\mu(G)$ at the cost of a factor $\exp\{C\,R(\Lambda)/\mu(G)\}$ in the integral of $|f|^2$; (d)~the power $1$, up to one logarithm, also holds for arcs with small periodic holes at any number of levels, and there is an equivalent form of the question in which only points of high density on both sides have to be filled (the proofs for~(d) were checked by a second reader, who had first found other proofs from the statements alone); (e)~the power $1$, up to one logarithm, holds for multi-scale dust, that is, for an arc from which at every scale $d_1>\dots>d_L$ at most one interval of length at most $\rho_jd_j$ is removed from each cell of length $d_j$, at arbitrary positions: for any number of scales with integer ratios $d_j/d_{j+1}$, if $\sum_j\rho_j$ is bounded and either all $\rho_j$ are smaller than an absolute constant, or $\rho_j\le\frac1{64}$ and all ratios are at least $8$, or $\rho_j\le\frac12$ and all ratios are at least $256$ (complete proof in the third paper quoted at the end of the section \emph{Our progress}, checked line by line in two independent paper audits; weaker forms, which had passed a hostile audit and further independent checks before, are stated in that section); whether $\beta^*<2$ remains open; papers on~(b) and~(e) final. Sharper form of the first two bounds in~(b), checked by a second reading and by an independent reconstruction: $\log C(E,\Lambda)\le C\,\frac{R(\Lambda)}{\mu(E)}\log(2K)$ for unions of at most $K$ arcs, and the same with $N$ in place of $K$ for every $E$ --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction, 29 December 2026) --- solved: \textbf{$\beta^*=1$}. There is an absolute constant $C$ such that $\log C(E,\Lambda)\le C\,\frac R{\mu(E)}\log^{20}\frac{2eR}{\mu(E)}$ for all $R\ge1$, all $\Lambda\subset\Z$ with $R(\Lambda)\le R$ and all measurable $E\subset\mathbb T$ with $\mu(E)>0$. The source has the power $2+\varepsilon$ of $1/\mu(E)$; the power $1$ cannot be lowered, not even for $R=1$ and arcs $E$. The second question is answered as well: in Corollary~3.7 the power $\frac12-\varepsilon$ of the logarithm can be replaced by every $s<1$, with a bound that depends only on $s$ and $R(\Lambda)$ if $\|f\|_2=1$, but not by $s=1$ (counterexample: one smooth function whose spectrum has pairwise distinct differences, problem N128). Open, but not part of the question: whether the logarithm in the first bound is needed, that is, whether $\log C(E,\Lambda)\le C(R)/\mu(E)$. The earlier partial results of this project (6 to 22 December 2026) are listed at the end. Complete proofs: see the section \emph{Our progress} below, paragraph \emph{Checks, credit, papers}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -50,15 +54,125 @@ The source shows $1\le\beta^*\le2$. Determine $\beta^*$; in particular, is $\bet
 \item \textbf{Upper bound $\beta^*\le2$.} \cite[Theorem~3.6]{N93}, with Corollary~3.7 ($s=\frac12-\varepsilon$) as a consequence. A logarithm in place of the $\varepsilon$ is in print since 2003: Kovrizhkin \cite[Lemma~1]{Kov} states $C(E,\Lambda)\le(CR/\mu(E))^{(CR/\mu(E))^2}$, $R=R(\Lambda)\ge1$, with an absolute constant $C$, also for real frequencies (with a sketch of the changes in Nazarov's proof).
 \item \textbf{Lower bound $\beta^*\ge1$.} Mandelbrojt's theorem \cite{Man}, as stated in \cite[\S4.3]{N93}: for $0<\sigma<1$, ``at most $\mathrm{const}\,N^\sigma$ elements of $\Lambda$ among every $N$ successive integers'' is equivalent to $\|f\|_2^2\le\exp\{\mathrm{const}\,|\mathfrak L|^{-\sigma/(1-\sigma)}\}\int_{\mathfrak L}|f|^2d\mu$ for arcs $\mathfrak L$. The random set $\{n:\xi_n=1\}$ with independent $\P(\xi_n=1)=n^{-1/2-\varepsilon}$ satisfies (3.1) and $\operatorname{card}(\Lambda\cap[0,N])\ge cN^{1/2-\varepsilon}$, which gives the lower bound $\exp\{B/\mu(E)^{1-\varepsilon}\}$ on arcs \cite[\S4.3]{N93}.
 \item \textbf{Subclasses.} Nazarov's unpublished 1995 preprint \cite{N95}: if $R(\Lambda)<\infty$ and $D\Lambda=\{\lambda-\lambda'\}$ is a $\Lambda(p)$-set, the exponent is $4/p+\varepsilon$ (the author notes that the power $-4/p-\varepsilon$ ``cannot be replaced by $-1/(2p-1)+\varepsilon$''); for Hadamard gaps $C(E,\Lambda)\le\exp\{B\log^{10}(2/\mu(E))\}$, where ``the power 10 isn't, of course, the best possible one, but it cannot be replaced by any number less than 2 even for arcs $E$''. Sartori \cite{Sar} gives a refereed proof of the bound $\exp(C/\mu(E)^{4/p+\varepsilon})$ under the hypothesis on $D\Lambda$ (Theorem~4.3 and Appendix~A of arXiv v3, integer $p>2$). For Hadamard gaps, also with real frequencies, a uniform theorem of another kind is older: by B.~S.~Tsirelson \cite{Tsi} (1975; abstract read) there are, for every set $A\subset[0,1]$ of positive measure, a number $\alpha>0$ and one function $F\ge0$ with $\int_0^1e^{\alpha F}<\infty$ such that $|f|\le F$ a.e.\ for all $f$ with the given spectrum and $|f|\le1$ a.e.\ on $A$. The abstract does not say how $\alpha$ and $F$ depend on the measure of $A$.
-\item \textbf{Best known results now.} $1\le\beta^*\le2$ for the whole Zygmund class, with the explicit bound of \cite{Kov}; $\beta\le4/p+\varepsilon$ when $D\Lambda$ is a $\Lambda(p)$-set; $\log^{10}$ for Hadamard gaps. No improvement of $\beta^*\le2$ was found. (Here: the logarithm in the first bound and the $\varepsilon$ in the second can be dropped, see the next section. Note of 22~December 2026: for Hadamard gaps $\log^{10}$ can be replaced by $\log^2$, for every measurable $E$ and with a constant that depends only on the ratio of the gaps; for the spectrum $\{2^k\}$ the power $2$ is optimal, even for arcs. See problem N080.)
+\item \textbf{Best published results.} $1\le\beta^*\le2$ for the whole Zygmund class, with the explicit bound of \cite{Kov}; $\beta\le4/p+\varepsilon$ when $D\Lambda$ is a $\Lambda(p)$-set; $\log^{10}$ for Hadamard gaps. No improvement of $\beta^*\le2$ was found in the literature. (Here: $\beta^*=1$, see the next section. For Hadamard gaps $\log^{10}$ can be replaced by $\log^2$, for every measurable $E$ and with a constant that depends only on the ratio of the gaps; for the spectrum $\{2^k\}$ the power $2$ is optimal, even for arcs. See problem N080.)
 \item \textbf{Most recent confirmation of openness.} No other paper states the problem (searches of December 2026). The latest related results concern subclasses: Sartori \cite{Sar} (2023), see above, and Saucedo and Tikhonov \cite[Theorem~1.4]{ST} (2026), who prove a Logvinenko--Sereda theorem on $\R$ for functions with spectrum in $\bigcup_k[\lambda_k,\lambda_k+1]$, $\lambda_k>0$, under a condition stronger than Zygmund's and without a stated dependence of the constant on the measure.
-\item \textbf{A related inequality} (29~December 2026). For functions with only $n$ negative frequencies and arbitrary nonnegative ones there is now an inequality of Tur\'an type that costs a constant factor for each negative frequency, wherever it lies (problem N134, Theorem~A); it gives no bound for $C(E,\Lambda)$, because the spectra considered here can be infinite in both directions.
+\item \textbf{Nazarov's theorem of 2000 for the whole circle.} If $p$ is a trigonometric polynomial with $n$ terms and $\mu(E)\ge\frac13$, then $\|p\|_{L^q(\mathbb T)}\le e^{A(n-1)\mu(\mathbb T\setminus E)}\|p\|_{L^q(E)}$ for $0\le q\le2$, with an absolute constant $A$ \cite{N00}. So for a set of small measure that is removed from the whole circle the loss is linear in the measure. The local form of such a law, on an interval and for real frequencies, is the main step of the answer below.
 \end{itemize}
 
-\section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+\section{Our progress}\label{sec:progress}
+verified (passed hostile audit and blind reconstruction, 29 December 2026) --- solved.
 
-\subsection*{The power $2$ without loss}
+\subsection*{The answers}
+\emph{First question: ``Determine $\beta^*$; in particular, is $\beta^*=1$?''} \textbf{Answer: yes, $\beta^*=1$.}
+\begin{thm}{1}
+There is an absolute constant $C$ such that for all $R\ge1$, all $\Lambda\subset\Z$ with $R(\Lambda)\le R$ and all measurable $E\subset\mathbb T$ with $\mu(E)>0$
+\begin{equation}\label{eq:one}
+\log C(E,\Lambda)\le C\,\frac{R}{\mu(E)}\,\log^{20}\frac{2eR}{\mu(E)} .
+\end{equation}
+On the other hand, for every prime $p\ge3$ there are a set $S_p\subset\Z$ with $R(S_p)=1$ and an arc $J_p$ with $\frac1{3\pi e^2p}\le\mu(J_p)\le\frac1{2\pi e^2p}$ and $\log C(J_p,S_p)\ge2p$.
+\end{thm}
+\noindent If $\beta>1$, then \eqref{eq:one} gives $\log C(E,\Lambda)\le B(R,\beta)\mu(E)^{-\beta}$, since $x^{\beta-1}\log^{20}\frac{2eR}x$ is bounded for $0<x\le1$; so $\beta^*\le1$. By the second part no $\beta<1$ is admissible, already for $R=1$ and arcs; so $\beta^*\ge1$. The theorem holds for the whole class (3.1), for all measurable sets $E$, and the dependence on $R$ is linear up to the logarithms. The number $20$ is not optimal.
+
+\medskip
+\emph{Second question: ``What is the optimal power $s$ in the uniform $\log^s(1+1/|f|)$-summability of Corollary~3.7?''} \textbf{Answer: every $s<1$ is possible, $s=1$ is not.}
+\begin{thm}{2}
+\begin{itemize}
+\item[(a)] Let $R\ge1$ and $0<s<1$. There is $A(R,s)<\infty$ such that $\int_{\mathbb T}\log^s\bigl(1+\frac1{|f|}\bigr)\,d\mu\le A(R,s)$ for all $f\in L^2(\mathbb T)$ with $\|f\|_2=1$ and $R(\operatorname{spec}f)\le R$. Moreover, $\mu\{|f|\le e^{-t}\}\le\frac{CR}t\log^{20}(2eRt^2)$ for all these $f$ and all $t\ge1$, where $C$ is absolute.
+\item[(b)] There is a function $f\in C^\infty(\mathbb T)$, $f\not\equiv0$, such that all differences of two different elements of $\operatorname{spec}f$ are distinct, that is, $R(\operatorname{spec}f)=1$, and $\int_{\mathbb T}\log\bigl(1+\frac1{|f|}\bigr)\,d\mu=\infty$. So for $s\ge1$ the integral of $\log^s(1+1/|f|)$ can be infinite, and there is no uniform bound, not even for $R=1$.
+\end{itemize}
+\end{thm}
+\noindent So Corollary~3.7 holds with $\log^{1-\varepsilon}$ in place of $\log^{\frac12-\varepsilon}$, and $1-\varepsilon$ cannot be replaced by $1$. Part (b) is the theorem on the sheet of problem N128 (Havin's question), with proof there. Part (a) also answers what was left open on that sheet, the powers $\frac12\le s<1$.
+
+\subsection*{The local theorem behind the answer}
+For an interval $W$ let $5W$ be the interval with the same centre and the length $5|W|$. Write $e(x)=e^{2\pi ix}$.
+\begin{thm}{3}
+There is an absolute constant $C$ with the following property. Let $p(x)=\sum_{j=1}^nc_je(\lambda_jx)$ with $c_j\in\C$ and real $\lambda_j$, let $W$ be a bounded interval, $0<\varrho\le\frac1{100}$, and let $H\subset5W$ be measurable with $|H|\le\varrho\,|5W|$. Then
+\begin{equation}\label{eq:local1}
+\sup_W|p|\le\exp\bigl\{C(n\varrho+1)\log^{17}(en)\bigr\}\sup_{5W\setminus H}|p| .
+\end{equation}
+The term $n\varrho$ is necessary: for all $n\ge3$ and $0<\varrho\le\frac1{100}$ there are such $p$, $W$, $H$ with $\sup_W|p|\ge\frac12e^{cn\varrho}\sup_{5W\setminus H}|p|$, $c>0$ absolute.
+\end{thm}
+\noindent Tur\'an's lemma in Nazarov's form \cite[Theorem~1.5]{N93} gives the factor $C^n$, whatever $\varrho$ is. The point is that a removed set of small density costs much less. Near the end points of $5W$ such an estimate is false: for polynomials of degree $n$ the loss there can be $e^{cn\sqrt\varrho}$. For trigonometric polynomials on the whole circle the law $e^{Cn\varrho}$, without logarithms, is Nazarov's theorem of 2000 \cite{N00}.
+
+\subsection*{Outline of the proof}
+The complete proof is in the texts named in the paragraph \emph{Checks, credit, papers}. $C$, $c$ are absolute constants, $|\cdot|$ is Lebesgue measure.
+
+\medskip
+\noindent\emph{1. The lower bound} (complete). Let $p\ge3$ be prime and $S_p=\{2pk+[k^2]_p:0\le k<p\}\subset[0,2p^2)$, where $[k^2]_p$ is the residue of $k^2$ modulo $p$ (Erd\H{o}s and Tur\'an \cite{ET}). If two sums of two elements of $S_p$ are equal, then so are the corresponding numbers $k+k'$, and $k^2+k'^2$ modulo $p$; so the pairs are equal, and $R(S_p)=1$. The $p-1$ equations $\sum_\lambda c_\lambda\lambda^j=0$, $0\le j\le p-2$, have a solution with $\sum|c_\lambda|^2=1$. All derivatives of order at most $p-2$ of $f=\sum_\lambda c_\lambda e(\lambda x)$ vanish at $0$; hence
+\[
+|f(x)|\le\sum_\lambda|c_\lambda|\frac{(2\pi\lambda|x|)^{p-1}}{(p-1)!}\le p^{1/2}\Bigl(\frac{4\pi e\,p^2|x|}{p-1}\Bigr)^{p-1}\le p^{1/2}e^{-(p-1)}\qquad\text{for }|x|\le\frac{p-1}{4\pi e^2p^2} .
+\]
+For this arc $J_p$ we get $C(J_p,S_p)\ge\bigl(|J_p|\,p\,e^{-2(p-1)}\bigr)^{-1}\ge2\pi e^{2p}$. (The same $f$ gives $\int_{\mathbb T}\log^s(1+1/|f|)\ge cp^{s-1}$; so for $s>1$ there is no uniform bound.)
+
+\medskip
+\noindent\emph{2. Theorem 3 implies \eqref{eq:one}.} Let $f$ be a trigonometric polynomial with spectrum in $\Lambda$. We raise a level $t$ step by step and look at the sets $\{|f|\le e^t\}$. Let $E=\{|f|\le1\}$ be one of them, $\nu=|E|$, $n=R/\nu$, $H=\mathbb T\setminus E$. We want to find $\varrho$ between $c/n$ and $\frac1{500}$ such that $|\{|f|\le e^g\}|\ge\bigl(1+\frac{c\varrho}{\log^2(en)}\bigr)\nu$ with $g\le C(n\varrho+1)\log^{17}(en)$. Since the measure is at most $1$, the prices $g$ of all steps then add up to $Cn\log^{20}(en)$.
+
+\emph{Exceptional directions} (Nazarov). For every set $E'$ there is a space $V$ of dimension at most $4R/|E'|$ with $\int_{E'}|g|^2\ge\frac12|E'|\,\|g\|^2$ for all $g\perp V$ with spectrum in $\Lambda$.
+
+\emph{Clean points.} For $z\in E$ let $r(z)$ be the largest radius such that the density of $H$ in $[z-r,z+r]$ is at most $\varepsilon=\frac c n$ for all $r\le r(z)$, and let $\sigma$ be a median of $r$ on $E$. Let $\mathcal N$ be the $\frac\sigma4$-neighbourhood of $\{z\in E:r(z)\ge\sigma\}$. Take $M=Cn$ random shifts $t_k\in[0,\frac\sigma4]$. A linear combination of the functions $f(\cdot+t_k)$ that is orthogonal to $V$ is small, and $V$ gives only $16n$ conditions. So most of the $f(\cdot+t_i)$ are combinations of the other ones, with coefficients whose squares have a sum at most $1$, up to an error of $L^2$ norm $Cn^{1/2}$. With positive probability all points that are used lie in $E$, and $\int_{\mathcal N}|f|^2\le Cn$ follows. No exponential factor occurs.
+
+\emph{Selection of the frequencies.} Let $m=[16n]$. The Gram determinants $D_l(s_1,\dots,s_l)$ of the functions $f(\cdot+s_i)$, $0\le s_i\le\frac\sigma{32}$, satisfy $D_{m+1}\le Cn^4\max D_m$. We take mean values over all $s_i$ and use the formulas of Cauchy--Binet and Andr\'eief: there are $m$ frequencies $\lambda_1^*,\dots,\lambda_m^*$ in $\Lambda$ such that on every window of length $\frac\sigma{32}$ the function $f$ is a combination of the $e(\lambda_i^*x)$, up to errors whose squares have the mean value $Cn^5$ over all windows.
+
+\emph{Windows.} Around the points with $r(z)\le\sigma$ one finds disjoint intervals $5W_i$ of total length at least $\frac{c\nu}{\log(en)}$ such that the density $\varrho_i$ of $H$ in $W_i$ is at least $\varepsilon$, and either it is at most $\frac1{1000}$ and at most doubles from $W_i$ to $5W_i$, or it is $\frac1{1000}$. On the windows with $\varrho_i\approx\varrho$ we apply Theorem~3 to the approximating sums of $m$ exponentials (in the second case Tur\'an's lemma is enough). So $|f|\le e^g$ on a fixed part of $H\cap\bigcup W_i$. This is the gain.
+
+\medskip
+\noindent\emph{3. Theorem 3, the upper bound.} Let $W=[-\frac12,\frac12]$, $|p|\le1$ on $5W\setminus H$, $\ell=\log n$ and $h=\ell^4$. We fix one \emph{typical point} $x\in W\setminus H$: the density of $H$ in every interval around $x$ is at most $C\varrho$, and the parts of $p$ considered below are not much smaller at $x$ than in the neighbourhood of $x$. Let $r_k\approx e^{-hk}$, and let $u_k$ be $\log^+$ of the supremum of $|p|$ on $[x-r_k,x+r_k]$. Then $u_0\ge\log\sup_W|p|$ for a suitable $r_0\ge1$, and $u_k\to0$. So we have to bound the sum of the losses $u_k-u_{k+1}$.
+
+For $i\ge0$ divide the frequencies into groups that are separated by gaps longer than $e^{h(i+1/2)}$. The part of $p$ that belongs to one group can be cut out of $p$ by a convolution on every interval that is much longer than $e^{-h(i+1/2)}$.
+
+\emph{A step with a large loss $X=u_k-u_{k+1}$.} By a pigeonhole argument there are $j\le\ell+2$ and $\tau\le X/3$ such that $M$ groups of index $k+j$ have parts of size at least $e^{u_k-\tau}$ near $x$, and at most $eM$ groups of index $k+j-1$ have parts of size at least $e^{u_k-\tau-X/(4\ell+8)}$. By Nazarov's uncertainty principle on the line \cite[Theorem~2.2]{N93}, $p$ is small on all intervals of length about $e^{-h(k+j)}$ in which $H$ has density at most $\frac c{M\ell}$. So the part $p_\gamma$ of each of the $M$ groups $\gamma$ is small off a set of density at most $CM\ell\varrho$, and this set consists of long intervals. For such exceptional sets there is an inequality of Remez type with a loss that is \emph{linear} in the product of the number of frequencies and the density: the trace of the reproducing kernel shows that there are few exceptional directions; so there is a linear relation of low order between translates of $p_\gamma$, and this difference equation can be solved from both sides. Here the largest subgroup of $\gamma$ that was already a group at the preceding scales counts only as an exponential times a polynomial of low degree, because $x$ is typical. If $\kappa(\gamma)$ is the number of the other frequencies of $\gamma$, one gets $X\le\ell^C(1+M\varrho\,\kappa(\gamma))$; for the group with the smallest $\kappa(\gamma)$ this is at most $\ell^C(1+\varrho\sum_\gamma\kappa(\gamma))$. A frequency is counted in this sum only if its group at least doubles, hence at most $C\ell^2$ times in all. So these losses have a sum of at most $C(n\varrho+1)\ell^{17}$.
+
+\emph{Steps with a small loss.} In such a step at least $\frac c{\varrho h}$ groups have parts of almost maximal size at $x$. As long as most of these groups do not merge with others, one of them survives, and its part has no zero near the typical point; so $u_k$ stays almost constant. Therefore a loss of this kind is paid by about $\frac c{\varrho h}$ gaps between frequencies, every gap is used at most four times, and there are at most $C(n\varrho+1)\ell^4$ losses of this kind.
+
+\medskip
+\noindent\emph{4. The term $n\varrho$ is necessary.} Let $T_d$ be the Chebyshev polynomial, $d=\lfloor\frac{n-1}2\rfloor$, $b=\frac52$, $a=\varrho b$, $H=[-a,a]$ and $P(y)=T_d\bigl(\frac{2y^2-a^2-b^2}{b^2-a^2}\bigr)$. Then $|P|\le1$ for $a\le|y|\le b$ and $|P(0)|=\cosh\bigl(2d\operatorname{arsinh}\frac a{\sqrt{b^2-a^2}}\bigr)>\frac12e^{cn\varrho}$. Polynomials of degree less than $n$ are locally uniform limits of sums of $n$ exponentials with real frequencies.
+
+\medskip
+\noindent\emph{5. Theorem 2(a)} (complete, from \eqref{eq:one}). Let $\|f\|_2=1$, $\Lambda=\operatorname{spec}f$, $t\ge1$ and $\mu_t=\mu\{|f|\le e^{-t}\}>0$. Then $1\le C(\{|f|\le e^{-t}\},\Lambda)\,e^{-2t}$, so $2t\le C\frac R{\mu_t}\log^{20}\frac{2eR}{\mu_t}$. If $\mu_t\ge t^{-2}$, this gives the bound for $\mu_t$; if $\mu_t<t^{-2}$, the bound is trivial. Since $\log(1+1/|f|)\le t+1$ where $|f|\ge e^{-t}$, the integral of $\log^s(1+1/|f|)$ is at most $2^s+\int_1^\infty s(t+1)^{s-1}\mu_t\,dt$, which is finite for $s<1$.
+
+\subsection*{Additions}
+\emph{One spectrum.} There is one fixed set $\Lambda$ with $R(\Lambda)=1$ for which the power $1$ is attained without any loss on a sequence of arcs $J$ with $\mu(J)\to0$: $\log C(J,\Lambda)\ge\frac{4}{3\pi e^2\mu(J)}$ for the arcs $J$ of length $\frac2{3\pi e^2p}$ and infinitely many primes $p$ (\texttt{paper/zygmund-exponent}, Proposition~6.3). The source has $1-\varepsilon$ here.
+
+\medskip
+\emph{Spectra whose differences form a $\Lambda(p)$-set} (found after the audit; one proof, so far read by one reader only).
+\begin{thm}{4}
+Let $p>2$, $K\ge1$, $R(\Lambda)\le R$ with $R\ge1$, and suppose that $\|g\|_p\le K\|g\|_2$ for all $g\in L^2(\mathbb T)$ with spectrum in $\{\lambda-\lambda':\lambda,\lambda'\in\Lambda,\ \lambda\ne\lambda'\}$. Then, with $n=RK^2\mu(E)^{-2/p}$ and a constant $C(p)$,
+\[
+\log C(E,\Lambda)\le C(p)\,n\log^{20}(2en)
+\]
+for all measurable $E\subset\mathbb T$ with $\mu(E)>0$.
+\end{thm}
+\noindent So the exponent $4/p+\varepsilon$ of \cite{N95} and \cite{Sar} can be replaced by $2/p+\varepsilon$. For $p\to2$ this is the exponent of Theorem~1. \emph{Proof.} The number $4R/|E'|$ of exceptional directions in step~2 of the outline is replaced by $4RK^2|E'|^{-2/p}$: the sum $\sum_{\lambda\ne\lambda'}|\hat\chi_{E'}(\lambda-\lambda')|^2$ is at most $R$ times the supremum of $|\int_{E'}g|^2$ over the $g$ with $\|g\|_2\le1$ and spectrum in the set of the differences, hence at most $RK^2|E'|^{2-2/p}$. In the rest of the proof $n=R/\nu$ is replaced by $n=RK^2\nu^{-2/p}$. The only other property of $n$ that is used is that $1/\nu$ is at most a power of $n$; this is still true, now with the exponent $p/2$. \hfill$\square$
+
+\subsection*{What remains open}
+The two questions of this sheet are answered. Not decided are: (i) whether the logarithm in \eqref{eq:one} is needed, that is, whether $\log C(E,\Lambda)\le C(R)/\mu(E)$; (ii) the exact range of the functions $\varphi$ for which $\int_{\mathbb T}\varphi(1/|f|)\,d\mu$ is finite for all these $f$: by Theorem~2(a) $\varphi(x)=\frac{\log x}{(\log\log x)^a}$ (for large $x$) is possible if $a>21$, and by the theorem of problem N128 $\varphi(x)=\frac{\log x}{\log\log\log x}$ is not; (iii) the powers of the logarithm in Theorem~3. There a logarithm is needed at least in the additive term: for $p(x)=\sum_{k\le n}e(N^kx)$ with a large integer $N$ and $\varrho=\frac1n$ one has $p(0)=n$, but $|p|\le C(n\log n)^{1/2}$ on $5W$ off a set of density at most $\varrho$, while $n\varrho+1=2$. This does not affect the version with the mean of $|p|^2$ over $W$, which is all that is used for Theorem~1.
+
+\subsection*{Earlier results of this project (6 to 22 December 2026)}
+These results were found before the answer. They passed a hostile audit and a blind reconstruction, or two independent paper audits. Theorem~1 contains~(a), and it contains the other bounds for $C(E,\Lambda)$ up to powers of the logarithm. For special sets and spectra some of them are sharper than \eqref{eq:one}. Let $R(\Lambda)\le R$, $R\ge1$, $\mu=\mu(E)>0$.
+\begin{itemize}
+\item[(a)] \emph{The power $2$ without loss.} $\log C(E,\Lambda)\le CR^2/\mu^2$, and $\log C(E,\Lambda)\le C(p)R^2K^4/\mu^{4/p}$ under the hypothesis of Theorem~4. Proof below.
+\item[(b)] \emph{Unions of arcs and bounded spectra.} $\log C(E,\Lambda)\le C\frac R\mu\log(2K)$ if $E$ is a union of at most $K$ arcs, and $\log C(E,\Lambda)\le C\frac R\mu\log(2N)$ for every $E$ if $\Lambda$ lies in an interval of length $N\ge1$. Proof below. For one arc this is Mandelbrojt's theorem, up to the dependence on $R$.
+\item[(c)] \emph{Explicit constants} (first paper below). Bounds of the form (b) with explicit constants and an additional $\log\frac{2R}\mu$; one step of Nazarov's method in terms of the finest scale of $E$; the power $1$, up to one logarithm, for periodic ``Swiss cheese'' sets with at most about $R/\mu$ levels of holes; and the fact that the exceptional subspace, of dimension about $4R/\mu$, in Nazarov's argument cannot be made smaller.
+\item[(d)] \emph{Holes at many scales} (third paper below). From an arc $I$ one removes, for $d_1>\dots>d_L$ with integer ratios $Q_j=d_j/d_{j+1}$, at most one interval of length at most $\rho_jd_j$ from every cell of length $d_j$, at arbitrary positions. If all $\rho_j$ are smaller than an absolute constant, or $\rho_j\le\frac1{64}$ and $Q_j\ge8$ for all $j$, or $\rho_j\le\frac12$ and $Q_j\ge256$ for all $j$, then $\log C(E,\Lambda)\le C\frac R\mu\bigl(1+\log\frac{2R}\mu\sum_j\rho_j\bigr)$, whatever the number of the scales is. The tool is a consequence of Tur\'an's lemma: in an approximate linear recurrence of order $n$ whose coefficient vector has norm $1$, the values at $N$ unknown positions are controlled by the other ones at the cost of a factor $(Cn)^{2N}$, wherever these positions lie.
+\item[(e)] \emph{A growth lemma.} Let $0<\theta\le\frac1{16}$, and let $G\ne\mathbb T$ be a finite union of closed arcs in which every gap is longer than $\theta$ times the total length of the two arcs next to it. Then there is a finite union of arcs $G_1\supset G$ with $\mu(G_1)\ge(1+\frac\theta2)\mu(G)$ and $\int_{G_1}|f|^2\le\exp\{CR/\mu(G)\}\int_G|f|^2$ for all $f$ with spectrum in $\Lambda$. Here one step has no logarithm.
+\item[(f)] \emph{Filling dense regions.} For $0<\eta<1$ and a finite union of closed arcs $F$ let $D_\eta F$ be the set of the $x$ for which there is $s\in(0,\frac12]$ such that both $[x-s,x]$ and $[x,x+s]$ meet the complement of $F$ in measure at most $\eta s$. For $\beta\ge1$ the bound $\log C(E,\Lambda)\le B_R\,\mu(E)^{-\beta}$ for all $E$ is equivalent to $\int_{D_\eta F}|f|^2\le\exp\{A_R\,\mu(F)^{-\beta}\}\int_F|f|^2$ for all $F$. With $\beta=1$ this is an equivalent form of the open point~(i) above.
+\end{itemize}
+The proofs of (e) and (f) are in the records \texttt{targets/\allowbreak zygmund-exponent-3/\allowbreak blind\_reconstruction\_A.md} and \texttt{targets/\allowbreak zygmund-exponent-3/\allowbreak second\_reading\_AB.md}. (Up to 29 December 2026 they were printed on this sheet.)
+
+\subsection*{Checks, credit, papers}
+\emph{How this was checked} (29 December 2026). \emph{Hostile audits.} There are three proofs of Theorem~3 by three constructors: version~A with $\log^{17}(en)$, as stated above, and versions~B and~C with $C_\varepsilon n^\varepsilon$ in place of $\log^{17}(en)$, which use only Tur\'an's lemma and also give $\beta^*=1$. Each of them passed a hostile audit, and so did the step from Theorem~3 to Theorem~1, Theorem~2(a) and the necessity of $n\varrho$. No gap was found. \emph{Blind reconstructions.} The step from Theorem~3 to Theorem~1, Theorem~2(a) and the necessity of $n\varrho$ were proved again by a reader who had seen only the statements and the older result~(a) below with its proof; his proof is different. The bound in Theorem~3 was proved again by a reader who had seen the statement and the statements of the key lemmas of versions~A and~B, but no proof. His proof is his own: it combines a duality lemma for exponential polynomials with Nazarov's uncertainty principle, and it gives $\log^{14}(en)$ in place of $\log^{17}(en)$; this improvement is not used here. The theorem in Theorem~2(b) was verified on the sheet of N128. Theorem~4 has one proof, which one reader has seen.
+
+\emph{Credit.} The scheme (few exceptional directions, linear relations between small shifts, growth of the set in small steps), Tur\'an's lemma for measurable sets and the uncertainty principle on the line are Nazarov's \cite{N93}. Gram determinants of shifts were used in the proof of (a) below. For the other half of the exponential systems, sums $\sum a_je^{\lambda_jt}$ with real $\lambda_j$, an inequality with the loss $e^{cns}$ for a removed set of measure $s$ is due to Borwein and Erd\'elyi \cite{BE}. The local theorem, Theorem~1 and Theorem~2(a) are new as far as we can tell (searches of 29 December 2026).
+
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+{\raggedright
+Audit record for the answer: \texttt{targets/zygmund-exponent-7/AUDIT.md}. Earlier results: \texttt{targets/hadamard-log-power/audit\_hostile\_A.md} (Section~7, Proposition~B) and \texttt{targets/hadamard-log-power/second\_check\_proposition\_B.md} for~(a); \texttt{targets/zygmund-special-classes/AUDIT.md} for~(b); \texttt{targets/zygmund-exponent/AUDIT.md} for~(c); \texttt{targets/zygmund-exponent-4/AUDIT.md} for~(d); \texttt{targets/zygmund-exponent-3/AUDIT.md} for~(e) and~(f).\\
+Complete proofs of the answer: \texttt{targets/zygmund-exponent-7/constructor\_A.md} with \texttt{constructor\_A\_errata.md}; the blind proof of Theorem~3: \texttt{targets/zygmund-exponent-7/blind\_\allowbreak reconstruction\_\allowbreak local.md}. A paper with complete proofs of Theorems~1, 2(a), 3 and~4, \emph{The exponent in Nazarov's quantitative Zygmund theorem} (\texttt{paper/zygmund-exponent-one}), is in preparation.\\
+Older papers: Curated by Paata Ivanisvili, \emph{On the optimal exponent in Nazarov's quantitative Zygmund theorem} (\texttt{paper/zygmund-exponent/main.pdf}, version~1.4, 18~pp.; paper final, passed two independent paper audits), written before the answer; second older paper: \emph{The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps} (\texttt{paper/rademacher-fourier-exponent-two/main.pdf}, version~2.0, 13~pp.; paper final); third paper: \emph{The quantitative Zygmund theorem for sets with holes at many scales} (\texttt{paper/zygmund-dust-sets/main.pdf}, 11~pp.; paper final, passed two independent paper audits). Theorem~2(b) is contained in Theorem~1 of \emph{Small values of functions with lacunary spectrum: two counterexamples} (\texttt{paper/log-integrability-spectra/main.pdf}, version~1.2, 19~pp.; paper final, passed two independent paper audits).\par}
+
+\subsection*{Proof of (a): the power $2$ without loss}
 \begin{theorem*}
 Let $\Lambda\subset\Z$ with $1\le R(\Lambda)<\infty$, and let $E\subset\mathbb T$ be measurable with $\mu(E)>0$. There is an absolute constant $C$ with
 \begin{equation}\label{eq:two}
@@ -71,7 +185,7 @@ C(E,\Lambda)\le\exp\Bigl\{\frac{C(p)\,R(\Lambda)^2K^4}{\mu(E)^{4/p}}\Bigr\}.
 Consequently, if $\operatorname{spec}f\subset\Lambda$ and $\|f\|_2=1$, then $\mu\{|f|<e^{-t}\}\le C\,R(\Lambda)\,t^{-1/2}$ for all $t>0$, and $\mu\{|f|<e^{-t}\}\le C(p)\,(R(\Lambda)K^2)^{p/2}\,t^{-p/4}$ in the second case.
 \end{theorem*}
 
-So $\beta=2$ is admissible in the definition of $\beta^*$, the $\varepsilon$ in \cite[Theorem~3.6]{N93} and in the exponent $4/p+\varepsilon$ of \cite{N95,Sar} can be dropped, and $\log(1+1/|f|)$ belongs to weak $L^{1/2}$, which is the endpoint of Corollary~3.7. The infimum $\beta^*$ is not changed: $1\le\beta^*\le2$.
+So the $\varepsilon$ in \cite[Theorem~3.6]{N93} and in the exponent $4/p+\varepsilon$ of \cite{N95,Sar} can be dropped. Theorem~1 is stronger, and so is Theorem~4 for the second bound; the proof is kept, because the proof of~(b) uses it and older papers of this project refer to it.
 
 \begin{proof}
 We write $|E|$ for $\mu(E)$, $\|\cdot\|$ for the norm of $L^2(\mathbb T)$, $L^2_\Lambda$ for the space of the $f\in L^2(\mathbb T)$ with $\operatorname{spec}f\subset\Lambda$, and $v_s=f(\cdot+s)$. Functions on $\mathbb T$ are $1$-periodic functions on $\R$. The letter $C>1$ stands for absolute constants. We use Nazarov's form of Tur\'an's lemma \cite[Theorem~1.5]{N93} in the following way: \emph{if $q$ is an exponential sum with at most $m$ real frequencies, $S$ is an interval, $G\subset S$ and $|G|\ge\frac14|S|$, then}
@@ -125,9 +239,9 @@ Let $\delta<1$; then $\omega(\delta)=\frac{|E|}{16n}$. Let $U$ be the union of a
 \emph{Step 4: the number of exceptional directions.} Let $R=R(\Lambda)$. In the basis of the exponentials the form $\int_{E'}|g|^2$ on $L^2_\Lambda$ has the matrix $(\widehat{\chi_{E'}}(\lambda-\lambda'))$ with the diagonal $|E'|$. The off-diagonal part has the squared Hilbert--Schmidt norm $H\le R\sum_{r}|\widehat{\chi_{E'}}(r)|^2$, where $r$ runs through the non-zero differences, so it has at most $4H/|E'|^2$ eigenvalues below $-\frac12|E'|$; let $V$ be spanned by the corresponding eigenvectors. Always $H\le R|E'|$, so $N(\nu)=4R/\nu$ is admissible, and \eqref{eq:general} gives \eqref{eq:two}, because $\log\frac2\nu\le\frac{2R}\nu$ and the sum is geometric. Under the second hypothesis the sum over $r$ is the supremum of $|\int_{E'}g|^2$ over the $g$ with $\|g\|_2\le1$ and spectrum in the set of these differences, hence at most $K^2|E'|^{2-2/p}$. So $N(\nu)=4RK^2\nu^{-2/p}$ is admissible, and \eqref{eq:general} gives \eqref{eq:lambdap}, because $\log\frac2\nu\le C(p)\nu^{-2/p}$. The last statement follows with $E=\{|f|<e^{-t}\}$, because then $1\le C(E,\Lambda)e^{-2t}$.
 \end{proof}
 
-\emph{Credit.} The scheme (a finite number of exceptional directions, linear combinations of shifts, growth of the set $E$ in small steps) is that of Nazarov's proof of \cite[Theorem~3.6]{N93}. There one step costs $\exp(O(n\log\frac n{\mu(E)}))$ with $n\asymp R/\mu(E)$, which gives the bound of \cite{Kov} with the logarithm. The new point is a step that costs only $C^n$. A different proof of the theorem follows from Proposition~4.3, Lemma~4.5 and Proposition~5.2 of the second paper quoted at the end of this section, with other parameters; the covering argument in Step~2 is taken from there. As far as we can tell, \eqref{eq:two} and \eqref{eq:lambdap} are new.
+\emph{Credit.} The scheme (a finite number of exceptional directions, linear combinations of shifts, growth of the set $E$ in small steps) is that of Nazarov's proof of \cite[Theorem~3.6]{N93}. There one step costs $\exp(O(n\log\frac n{\mu(E)}))$ with $n\asymp R/\mu(E)$, which gives the bound of \cite{Kov} with the logarithm. The new point is a step that costs only $C^n$. A different proof of the theorem follows from Proposition~4.3, Lemma~4.5 and Proposition~5.2 of the second older paper quoted at the end of this section, with other parameters; the covering argument in Step~2 is taken from there.
 
-\subsection*{Unions of arcs and bounded spectra: the power $1$ with one logarithm}
+\subsection*{Proof of (b): unions of arcs and bounded spectra}
 \begin{theorem*}
 Let $\Lambda\subset\Z$ with $1\le R(\Lambda)<\infty$, write $R=R(\Lambda)$, and let $E\subset\mathbb T$ be measurable with $\mu(E)>0$. There is an absolute constant $C$ such that the following holds.
 \begin{itemize}
@@ -138,7 +252,7 @@ Let $\Lambda\subset\Z$ with $1\le R(\Lambda)<\infty$, write $R=R(\Lambda)$, and 
 \item[(b)] If $\Lambda$ lies in an interval of length $N\ge1$, then $\log C(E,\Lambda)\le C\,\frac{R}{\mu(E)}\log(2N)$, without further conditions on $E$.
 \end{itemize}
 \end{theorem*}
-For $K=1$ and $R=1$ the order $1/\mu(E)$ is right, see item (5) of the last subsection.
+For $K=1$ and $R=1$ the order $1/\mu(E)$ is right, by the second part of Theorem~1.
 
 \begin{proof}
 We keep the notation of the previous proof and use its Steps 1, 2 and 4.
@@ -159,171 +273,9 @@ The set $F^+$ is $\mathbb T$ or a finite union of disjoint closed arcs of length
 (b) After multiplication by an exponential we have $\Lambda\subset[0,N]$. Let $f\in L^2_\Lambda$, $f\ne0$; then $|f|^2$ is a trigonometric polynomial of degree at most $N$. If it is constant, then $\|f\|^2=|E|^{-1}\int_E|f|^2$, and $\log\frac1{|E|}\le\frac R{|E|}$. Otherwise its level sets are finite, so there is $c$ such that $F=\{|f|^2\le c\}$ has measure $|E|$. Then $F\setminus E$ and $E\setminus F$ have the same measure, $|f|^2\le c$ on the first set and $|f|^2>c$ on the second; hence $\int_F|f|^2\le\int_E|f|^2$. As $|f|^2-c$ has at most $2N$ zeros, $F$ is a union of at most $N$ arcs and finitely many points. By (a), $\|f\|^2\le C(F,\Lambda)\int_F|f|^2\le C(F,\Lambda)\int_E|f|^2$ with $\log C(F,\Lambda)\le C\frac R{|E|}\log(2N)$. (The set $F$ depends on $f$; the bound does not.)
 \end{proof}
 
-\emph{Credit.} For one arc \eqref{eq:arcs} is classical up to the dependence on $R$ (Mandelbrojt's theorem \cite{Man}). With $\log(2K)+\log\frac{2R}{\mu(E)}$ in place of $\log(2K)$, and the same for $N$, the bounds are in item (3) of the last subsection, and the sublevel set in the proof of (b) is taken from there. The proof above was read line by line by a second reader. A second proof was found independently, from the statement alone; it uses equally spaced shifts and a difference equation in place of Step~1. As far as we can tell, (a) for $K\ge2$ and (b) are new.
+\emph{Credit.} For one arc \eqref{eq:arcs} is classical up to the dependence on $R$ (Mandelbrojt's theorem \cite{Man}). With $\log(2K)+\log\frac{2R}{\mu(E)}$ in place of $\log(2K)$, and the same for $N$, the bounds are in the first paper below, with explicit constants, and the sublevel set in the proof of (b) is taken from there. The proof above was read line by line by a second reader. A second proof was found independently, from the statement alone; it uses equally spaced shifts and a difference equation in place of Step~1. As far as we can tell, (a) for $K\ge2$ and (b) are new.
 
-\emph{The factor $\log(2K)$.} We do not know whether it is needed. For very large $K$ it is not of the right order: by \eqref{eq:two} and \eqref{eq:arcs}, $\log C(E,\Lambda)\le C\frac R{\mu(E)}\min\{\log(2K),\frac R{\mu(E)}\}$. On the other hand, if the bound $C\frac R{\mu(E)}$ holds for all finite unions of arcs, then it holds for all measurable sets: for a trigonometric polynomial $f$ replace $E$ by $\{|f|^2\le c\}$ as in the proof of (b), and use that these $f$ are dense in $L^2_\Lambda$. So if the factor can be dropped for all $K$, then $\beta^*=1$.
-
-\subsection*{Unions of arcs without thin gaps}
-Let $F\ne\mathbb T$ be a finite union of closed arcs of positive length. Its gaps are the components $g$ of $\mathbb T\setminus F$; the neighbours $c,c'$ of $g$ are the components of $F$ next to it ($c=c'$ if $F$ is one arc). For $\theta>0$ the gap $g$ is \emph{$\theta$-thin} if $|g|\le\theta(|c|+|c'|)$.
-\begin{theorem*}
-There is an absolute constant $C$ with the following property. Let $0<\theta\le\frac1{16}$, and let $G\ne\mathbb T$ be a finite union of closed arcs of positive length without $\theta$-thin gaps. Then there is a finite union of closed arcs $G_1\supset G$, depending only on $G$ and $\theta$, such that $|G_1|\ge(1+\frac\theta2)|G|$ and
-\begin{equation}\label{eq:growth}
-\int_{G_1}|f|^2\le\exp\Bigl\{\frac{C\,R(\Lambda)}{|G|}\Bigr\}\int_G|f|^2
-\end{equation}
-for every $\Lambda\subset\Z$ with $1\le R(\Lambda)<\infty$ and every $f\in L^2(\mathbb T)$ with $\operatorname{spec}f\subset\Lambda$.
-\end{theorem*}
-\begin{proof}
-We keep the notation and use Steps 1 and 4 of the proof of \eqref{eq:two}. Let $R=R(\Lambda)$. Let $t$ be the largest length of a component of $G$ for which the components of length at least $t$ have total length at least $\frac12|G|$. Then the components of length at most $t$ also have total length at least $\frac12|G|$. Put $\delta=\frac t8$.
-
-\emph{The set $G_1$.} Lengthen every component $c$ with $|c|\le t$ by $e_c=\frac\theta2|c|$ at both ends, and let $G_1$ be the union of the arcs obtained in this way and of the other components. A gap $g$ with neighbours $c,c'$ loses at most $\frac\theta2(|c|+|c'|)<\frac12|g|$. So the new arcs are disjoint, and $|G_1|\ge|G|+\theta\cdot\frac12|G|$.
-
-\emph{Relations between shifts.} Let $E'$ be the set of all $x$ with $x+[0,4\delta]\subset G$. It contains $[a,b-4\delta]$ for every component $[a,b]$ of length at least $t=8\delta$, so $|E'|\ge\frac14|G|$. By Step~4 there is a subspace $V\subset L^2_\Lambda$ with $\dim V\le\frac{4R}{|E'|}\le\frac{16R}{|G|}$ and $\int_{E'}|h|^2\ge\frac12|E'|\,\|h\|^2$ for all $h\in L^2_\Lambda$, $h\perp V$. Let $n=\lceil16R/|G|\rceil$ and $s_0,\dots,s_n\in[0,4\delta]$, and let $f\in L^2_\Lambda$, $f\ne0$, be defined and finite at every point. There is a unit vector $a\in\C^{n+1}$ for which $h=\sum_ka_kv_{s_k}$ is orthogonal to $V$, and
-\[
-\|h\|^2\le\frac2{|E'|}\int_{E'}|h|^2\le\frac8{|G|}\sum_{k=0}^n\int_{E'}|f(x+s_k)|^2dx\le\kappa^2:=\frac{8(n+1)}{|G|}\int_G|f|^2 .
-\]
-
-\emph{The estimate.} Let $c=[a,b]$ be a component with $|c|\le t$. Then $e_c\le4\theta\delta\le\frac\delta4$, and $m_c=\min\{|c|,\delta-e_c\}\ge e_c$. The arcs $[a-e_c,a+m_c]$ and $[b-m_c,b+e_c]$ have length at most $\delta$, at least half of each of them lies in $G$, they contain the two pieces that were added to $c$, and they lie in the lengthened component. So no point lies in three of these arcs (for all $c$ together), and \eqref{eq:local} with $F=G$ gives $\int_{G_1\setminus G}|f|^2\le C^n\bigl(\int_G|f|^2+\kappa^2\bigr)$. Since $n+1\le\frac{18R}{|G|}$ and $\frac1{|G|}\le\frac R{|G|}$, this proves \eqref{eq:growth}.
-\end{proof}
-
-\emph{Meaning.} If every set could be enlarged by a fixed proportion at a cost of this order, the costs of the successive steps would form a geometric series, and the exponent $1$ would follow. The theorem gives such a step for all finite unions of arcs without thin gaps, whatever the lengths of the arcs. So the step is in question only for sets with thin gaps. For general sets we do not know how to fill thin gaps at many scales with an exponent below~$2$; for holes in a multi-scale pattern see the next subsection.
-
-\emph{Thin gaps, known cases.} Let $\operatorname{cl}_\theta(F)$ be the set obtained from $F$ by adding the closures of all $\theta$-thin gaps and repeating this until no $\theta$-thin gap is left or the circle is reached. Since $\int_{\operatorname{cl}_\theta(F)}|f|^2\le\|f\|_2^2\le C(F,\Lambda)\int_F|f|^2$, the known bounds for $\log C(F,\Lambda)$ also bound the cost of filling: it is at most $CR^2/|F|^2$ by \eqref{eq:two}; at most $C\frac R{|F|}\log(2K)$ for unions of $K$ arcs by \eqref{eq:arcs}; and at most $C\frac R{|F|}\log\frac{2R}{|F|}$ for the following periodic sets, by item (4) of the last subsection. Take an arc that consists of $M\ge8$ cells of length $d_1$ ($1/d_1\in\N$, $Md_1\le1$); for $j=1,\dots,L$ remove from every cell of length $d_j=d_1Q^{1-j}$ its central part of length $\rho d_j$; let $F$ be the closure of the remaining set. The hypotheses are $L\le n$ and $\rho\le\frac1{n+1}$ with $n=[8R/|F|]$, $\rho Q\in4\N$, $(1-\rho)Q$ even, and $d_1<\frac12|F|$.
-
-\emph{Remark.} An inequality $\int_{\operatorname{cl}_\theta(F)}|f|^2\le\exp\{A_R|F|^{-\beta}\}\int_F|f|^2$ for \emph{all} finite unions of arcs $F$ is only another form of $\log C(E,\Lambda)\le A_R\,\mu(E)^{-\beta}$ for all measurable $E$, not a simpler problem. Indeed, one can add to $F$ a finite union of arcs of arbitrarily small measure in such a way that the closure becomes $\mathbb T$: take an arc whose complement is $\theta$-thin, remove its central part of relative length $\frac\theta{1+\theta}$, do the same with the two remaining arcs, and so on. The gaps of the last generation are $\theta$-thin, filling them gives the previous generation, and $\operatorname{cl}_\theta(F)$ increases with~$F$.
-
-\emph{Credit.} The enlargement of the set step by step, by means of relations between shifts, is Nazarov's \cite{N93}. There, in \cite{Kov} and in the proof of \eqref{eq:two}, one step enlarges an arbitrary set $E$ by a proportion of order $\mu(E)/R(\Lambda)$; here the proportion does not depend on $E$ and $\Lambda$, but thin gaps are excluded. The median length $t$ is an analogue of the median scale in the second paper quoted at the end of this section. The proof printed here comes from an independent reconstruction of the theorem. As far as we can tell, the theorem is new.
-
-\subsection*{Multi-scale dust: holes at arbitrary positions, any number of scales}
-\emph{Setting.} Let $d_1>\dots>d_L>0$ with $1/d_1\in\N$ and integer ratios $Q_j=d_j/d_{j+1}\ge2$. Let $I\subset\mathbb T$ be an arc that is a union of cells $[kd_1,(k+1)d_1)$. For $j=1,\dots,L$ remove from every cell $[kd_j,(k+1)d_j)\subset I$ at most one interval, a \emph{hole of scale $d_j$}, of length at most $\rho_jd_j$ and at an arbitrary position in the cell. Let $E$ be the remaining set, $\mu=\mu(E)>0$ and $A=|I|/\mu$.
-\begin{theorem*}
-There are absolute constants $c_0,C>0$ such that the following holds for all $R\ge1$ and all $\Lambda$ with $R(\Lambda)\le R$.
-\begin{itemize}
-\item[(a)] If $d_1\le\frac\mu4$, $\rho_j\le\frac1{64}$ for all $j$ and $Q_j\ge16A$ for all $j<L$, then
-\begin{equation}\label{eq:dusta}
-\log C(E,\Lambda)\le C\,\frac R\mu\Bigl(1+A\sum_{j\le L}\rho_j+A\sum_{j<L}\frac1{Q_j}\Bigr)\log\frac{2AR}\mu .
-\end{equation}
-\item[(b)] If $\rho_j\le\frac{c_0}A$ for all $j$, then, for all ratios $Q_j\ge2$,
-\begin{equation}\label{eq:dustb}
-\log C(E,\Lambda)\le C\,\frac R\mu\Bigl(1+A\sum_{j\le L}\rho_j\cdot\log\frac{2R}\mu\Bigr).
-\end{equation}
-\end{itemize}
-\end{theorem*}
-The number $L$ of scales does not occur. If $\sum_j\rho_j\le\frac12$, then $A\le2$. So in this case $\log C(E,\Lambda)\le C\frac R\mu\log\frac{2R}\mu$ holds if $\rho_j\le\frac{c_0}2$ for all $j$, and also if $d_1\le\frac\mu4$, $\rho_j\le\frac1{64}$, $Q_j\ge32$ and $\sum_{j<L}Q_j^{-1}\le1$, whatever the positions of the holes. The factor $\log(2K)$ of \eqref{eq:arcs} is replaced by $\log\frac{2R}\mu$; here $\log K$ is about $\sum_j\log Q_j$. If $E$ is sparse in $I$, that is, if $A$ is large, the theorem says less; for bounded $R$ and $|I|$ bounded from below it is not better than \eqref{eq:two}.
-
-\emph{Random positions.} The first paper quoted at the end of this section asks (Problem~8.4) whether $\log C(E,\Lambda)=o(n^2)$, $n\asymp R/\mu$, with high probability and uniformly in $Q$ and $\Lambda$, if there are $L\asymp n$ scales with a constant ratio $Q$ and in every cell a hole of relative size $\frac1{n+1}$ at an independent random position; a positive answer is necessary for $\beta^*<2$. The answer is yes, with $O(n\log n)$ in place of $o(n^2)$. Let $K\ge1$, $L\le Kn$, $\rho_j\le\frac1{n+1}$ and $1\le R\le Kn\mu$. Then
-\[
-\log C(E,\Lambda)\le CK^2A\,n\log(2Kn)
-\]
-for all positions of the holes, all ratios $Q_j\ge2$ and all $\Lambda$ with $R(\Lambda)\le R$. For $n+1\ge A/c_0$ this follows from \eqref{eq:dustb}, since $\sum_j\rho_j\le K$ and $\frac R\mu\le Kn$; otherwise it follows from \eqref{eq:two}. If the positions are independent and uniform in the cells and $n\ge63$, then $\mu\ge\frac12\,3^{-K}|I|$, that is, $A\le2\cdot3^K$, with probability at least $1-\frac{2\cdot9^K}{(n+1)^2}$. (In the mean, one scale takes away at most the proportion $\frac1n$ of what is left, and $(1-\frac1n)^n>\frac13$; since the cells of one scale are independent, the fluctuations have a second moment of at most $\frac{d_1|I|}{2(n+1)^2}$.) So the question is answered completely: with probability $1-O_K(n^{-2})$ we have $\log C(E,\Lambda)\le C_Kn\log n$, uniformly in the ratios and in $\Lambda$. This removes a possible obstacle to $\beta^*<2$; it does not prove $\beta^*<2$.
-
-\emph{Stronger form.} The third paper quoted at the end of this section contains, with a complete proof, a form of the theorem without the factors $A$ and without the terms $Q_j^{-1}$. Let $\mu_j$ be the measure of $I$ without the holes of the scales $d_1,\dots,d_j$. There are absolute constants $c_0,C>0$ such that, if
-\begin{itemize}
-\item[(i)] $\rho_j\le c_0$ for all $j$, or
-\item[(ii)] $\rho_j\le\frac1{64}$ for all $j$ and $Q_j\ge8$ for all $j<L$, or
-\item[(iii)] $\rho_j\le\frac12$ for all $j$ and $Q_j\ge256$ for all $j<L$,
-\end{itemize}
-then for all $R\ge1$ and all $\Lambda$ with $R(\Lambda)\le R$
-\begin{equation}\label{eq:duststrong}
-\log C(E,\Lambda)\le C\,R\Bigl(\frac1{|I|}+\log\frac{2R}\mu\sum_{j\le L}\frac{\rho_j}{\mu_j}\Bigr)\le C\,\frac R\mu\Bigl(1+\log\frac{2R}\mu\sum_{j\le L}\rho_j\Bigr).
-\end{equation}
-Two consequences are proved there. For $K\ge1$, $L\le Kn$, $\rho_j\le\frac1{n+1}$ and $1\le R\le Kn\mu$ we have $\log C(E,\Lambda)\le CK^2n\log(2Kn)$ for \emph{all} positions of the holes, so in Problem~8.4 nothing has to be assumed about the positions. And in the cases (ii) and (iii) we have $\log C(E,\Lambda)\le\frac C\kappa\,\frac R\mu\log\frac{2R}\mu$, whatever $\sum_j\rho_j$ is, if for all $j$ every cell of length $d_j$ that does not meet the holes of the larger scales contains a hole of length at least $\kappa\rho_jd_j$, $0<\kappa\le1$. As far as we can tell, these results are new.
-
-\emph{Filling gaps in an approximate recurrence.} The proofs use the following consequence of Tur\'an's lemma. Let $n\ge1$, $\sum_{k=0}^n|a_k|^2=1$ and $g_l=\sum_{k=0}^na_ku_{l+k}$ for a sequence $(u_l)_{l\in\Z}$. For every set $G$ of $N\ge1$ integers
-\begin{equation}\label{eq:fill}
-\sum_{l\in G}|u_l|^2\le(Cn)^{2N-1}\Bigl(\sum_l|g_l|^2+n\sum_{l\notin G}|u_l|^2\Bigr),
-\end{equation}
-where both sums on the right run only over the $l$ within distance $n$ of $G$. So the values at $N$ unknown positions are controlled at a cost that depends on their number, not on their arrangement.
-\begin{proof}
-Let $v_l=u_l$ for $l\in G$ and $v_l=0$ otherwise. The sum $\sum_ka_kv_{l+k}$ is $0$ if none of the numbers $l,\dots,l+n$ lies in $G$. Otherwise it differs from $g_l$ by $\sum_{k:\,l+k\notin G}a_ku_{l+k}$, whose square is at most $\sum_{k:\,l+k\notin G}|u_{l+k}|^2$. Let $V(\theta)=\sum_{m\in G}v_me^{2\pi im\theta}$ and $q(\theta)=\sum_ka_ke^{-2\pi ik\theta}$, and let $S$ be the bracket in \eqref{eq:fill} with $n+1$ in place of $n$. Parseval's formula gives $\int_0^1|q|^2|V|^2d\theta\le2S$. Since $\int_0^1|q|^2=1$ and $|q|^2\le n+1$, the set $B=\{|q|^2\ge\frac12\}$ has measure at least $\frac1{2(n+1)}$, and $\int_B|V|^2\le4S$. So $|V|^2\le\frac{8S}{|B|}\le16(n+1)S$ on a set $B'\subset B$ with $|B'|\ge\frac12|B|$. As $V$ has only $N$ frequencies, Tur\'an's lemma \cite[Theorem~1.4]{N93} gives $\sum_{m\in G}|v_m|\le\bigl(\frac{16e}{\pi|B'|}\bigr)^{N-1}\sup_{B'}|V|$, and \eqref{eq:fill} follows.
-\end{proof}
-
-\emph{Idea of the proof of the theorem} (the complete proofs are in the audit records quoted below). Let $n=\lfloor8R/\mu\rfloor$. In~(a) a scale with $\rho_j+Q_j^{-1}\ge\frac c{An}$ forms a batch of its own, and the other scales are grouped into batches of consecutive scales with $\sum(\rho_j+Q_j^{-1})\le\frac c{An}$; there are $O\bigl(1+An\sum_j(\rho_j+Q_j^{-1})\bigr)$ batches. A hole whose distance from a hole of a coarser batch is at most a quarter of the largest scale of its own batch is attached to it, and the clusters that arise in this way are filled from the finest batch to the coarsest. For a batch with largest scale $d$ the set that is already filled loses at most half of its measure under the shifts by $kt$, $0\le k\le n$, for any $t\le\frac d{CAn}$. So, as in Step~2 of the first proof, there is a unit vector $(a_k)$ for which $\sum_ka_kf(\cdot+kt)$ has a small norm. In a batch of small holes, for most steps $t$ between $\frac d{2CAn}$ and $\frac d{CAn}$ none of the points $x+lt$, $0<|l|\le n$, lies in an unfilled hole, and \eqref{eq:fill} with $N=1$ costs a power of $n$. In a batch of one scale the progression $x+\Z t$ meets a cluster in at most $N=CAn(\rho_j+Q_j^{-1})+2$ points, and \eqref{eq:fill} costs $(Cn)^{2N}$. An arc of measure at least $\frac\mu2$ is left, for which \eqref{eq:arcs} holds with $K=1$.
-
-For~(b) the scales are again grouped into batches, now of at most ten scales, or of more scales if their holes are very small. In the proof of~(a) a whole neighbourhood of a hole, of the length of the next scale, counts as unknown; this is where the terms $Q_j^{-1}$ come from. In~(b) only the finer holes that are really attached to a hole count, directly or through other holes, and a hole is attached only if its distance is at most $\varepsilon=\frac c A$ times the largest scale of its batch. If $d$ is the largest scale of the next batch, a hole has at most $2\bigl(\frac{\varepsilon d}{d_j}+2\bigr)$ attached holes of scale $d_j$ from this batch. It follows that all holes attached to a given one have total length at most $C\sum_{i\ge1}4^{-i}\sigma_i$ times $d$, where $\sigma_i$ is the sum of the $\rho_j$ over the $i$-th batch after it. So a batch costs a factor $(Cn)^{2N}$ with $N\le1+CAn\sum_{i\ge0}4^{-i}\sigma_i$, and the sum over all batches is at most $C\bigl(1+An\sum_j\rho_j\bigr)$, whatever the ratios.
-
-\emph{Credit.} The relation between the shifts and the filling step by step are Nazarov's \cite{N93}; batches of scales with small holes and the average over many steps were used before for periodic holes, see the next subsection. As far as we can tell, \eqref{eq:fill} and the theorem are new; \eqref{eq:fill} is a short consequence of known facts. \emph{Checks.} Part~(a) and \eqref{eq:fill} passed a hostile audit and an independent reconstruction from the statements alone, with a different proof of~(a). Part~(b) was found in the audit. A second reader found another proof before he read the first one, and then checked the first one line by line.
-
-\subsection*{Small periodic holes at many levels, and holes in dense regions}
-The proofs of the results of this subsection were checked line by line by a second reader, who had first found other proofs of both, from the statements alone.
-
-\emph{Periodic holes.} Let $n=[8R/\mu]$, and let the holes consist of whole cells of the next scale and have the same place in all cells of the same length, with a constant ratio $Q$, $\sum_j\rho_j\le1$, $\max_j\rho_j\le\frac{c}n$, $d_1\le c\mu$ and $Q\ge\frac{n^2}c$, where $c$ is a small absolute constant. In this case the bound $\log C(E,\Lambda)\le C\frac R\mu\log\frac{2R}\mu$ was found first, for any number of levels. It is contained in part~(b) of the theorem on multi-scale dust, since $A$ is bounded here. The proof is simpler: steps $t$ that are multiples of the scale below the finest one of a batch do not see the finer levels, which are periodic, so the set $E$ itself gives the relations between the shifts for every batch. Item~(4) of the last subsection allows larger holes, $\rho\le\frac1{n+1}$, for at most $n$ levels, and has explicit constants.
-
-\begin{theorem*}
-For a finite union of closed arcs $F$ and $0<\eta<1$ let $D_\eta F$ be the set of all $x\in\mathbb T$ for which there is $s\in(0,\frac12]$ with $|[x-s,x]\setminus F|\le\eta s$ and $|[x,x+s]\setminus F|\le\eta s$. Let $\beta\ge1$. There are constants $B_R$ $(R\ge1)$ with $\log C(E,\Lambda)\le B_R\,\mu(E)^{-\beta}$ whenever $R(\Lambda)\le R$ and $\mu(E)>0$, if and only if there are constants $A_R$ with
-\begin{equation}\label{eq:dense}
-\int_{D_\eta F}|f|^2\le\exp\bigl\{A_R|F|^{-\beta}\bigr\}\int_F|f|^2
-\end{equation}
-whenever $R(\Lambda)\le R$, $\operatorname{spec}f\subset\Lambda$ and $F$ is a finite union of closed arcs of positive length.
-\end{theorem*}
-So $\beta^*$ is also the optimal exponent for filling the points at which the set has density at least $1-\eta$ on both sides at a common scale; the other steps of the proof cost only a factor $\exp\{CR/|F|\}$. This is an equivalent form of the question, not a bound. By covering arguments $|D_\eta F\setminus F|\le\frac{2\eta}{1-2\eta}|F|$ for $\eta<\frac12$, and $|D_\eta(F\cup D)\setminus D_{2\eta}F|\le\frac4\eta|D|$ for every finite union of arcs $D$. So, unlike the closure $\operatorname{cl}_\theta(F)$ in the subsection on unions of arcs without thin gaps, $D_\eta F$ does not change much when a set of small measure is added.
-\begin{proof}
-One direction is clear, since $\int_{D_\eta F}|f|^2\le\|f\|_2^2$. Assume \eqref{eq:dense}; then $A_R\ge0$ may be assumed. Let $\gamma=\frac\eta{288}$, $R\ge R(\Lambda)$, $R\ge1$. By approximation (a measurable set by finite unions of arcs that cover it up to a set of small measure, $f$ by trigonometric polynomials) it is enough to bound $\|f\|_2^2$ by $\int_F|f|^2$ for finite unions of arcs $F\ne\mathbb T$, and for this it is enough to find a finite union of arcs $F_1\supset F$ with
-\[
-F_1=\mathbb T\ \text{ or }\ |F_1|\ge(1+\gamma)|F|,\qquad\int_{F_1}|f|^2\le\exp\Bigl\{A_R|F|^{-\beta}+\frac{CR}{|F|}\Bigr\}\int_F|f|^2 ;
-\]
-the iteration then costs at most $(A_R+CR)|F|^{-\beta}\sum_i(1+\gamma)^{-i}\le\frac{289}\eta(A_R+CR)|F|^{-\beta}$. Let $H$ be the closure of the interior of $F\cup D_\eta F$. By \eqref{eq:dense}, $\int_H|f|^2\le2\exp\{A_R|F|^{-\beta}\}\int_F|f|^2$. If $H=\mathbb T$ or $|H|\ge(1+\gamma)|F|$, let $F_1=H$. If $|F|\ge1-\frac\eta2$, then $s=\frac12$ shows that $H=\mathbb T$. So let $|F|<1-\frac\eta2$ and $|H\setminus F|<\gamma|F|$; then $1-|H|>\frac\eta2-\gamma$.
-
-Let $t$ be the median length of the components of $H$, as in the proof of the theorem on unions of arcs without thin gaps. Lengthen every component $c$ of $H$ with $|c|\le t$ by $\frac{|c|}{16}$ at both ends to an arc $\hat c$ (to $\mathbb T$, if $\frac98|c|\ge1$), and let $F_1$ be the union of $H$ and all $\hat c$. The paragraph on relations between shifts in that proof does not use that there are no thin gaps, so it holds for $H$; and \eqref{eq:local} with $F$ replaced by $H$, applied to the arcs of length $\frac{|c|}8\le\frac t8$ around the end points of these components, gives $\int_{F_1}|f|^2\le\exp\{\frac{CR}{|F|}\}\int_H|f|^2$ (finitely many arcs can be replaced by some of them with the same union, no point lying in three).
-
-It remains to show that $|F_1\setminus H|\ge\gamma|H|$. If some $\hat c=\mathbb T$, this holds because $1-|H|>\frac\eta2-\gamma>\gamma$. Otherwise suppose that $|F_1\setminus H|<\gamma|H|$. Choose some of the arcs $\hat c$ with the same union as all of them, no point lying in three. Their total length is at least $\frac12|H|$, and the total measure of the sets $\hat c\setminus F$ is at most $2|F_1\setminus F|<4\gamma|H|$. So $|\hat c\setminus F|\le8\gamma|\hat c|=9\gamma|c|$ for one of them, $c=[a,b]$. Let $s=\frac{|c|}{32}$ and let $x$ be a point of the gap of $H$ to the right of $c$ with $x\le b+s$. Then $[x-s,x+s]\subset\hat c$, and both halves of this arc meet the complement of $F$ in measure at most $9\gamma|c|=\eta s$. So $x\in D_\eta F$ for all these $x$, and they belong to $H$, a contradiction.
-\end{proof}
-
-\emph{Credit.} As far as we can tell, the theorem and the result on periodic holes are new. For periodic holes, the invariance of the finer levels under lattice shifts is used as in the paper on which the last subsection is based, and the average over many steps comes from the notes for that paper; new is that whole batches of levels are filled at once, at the cost of a power of~$n$.
-
-\subsection*{The power $1$ for classes of sets and spectra, with explicit constants}
-\begin{quote}
-\textbf{Answer (partial).} Let $R\ge1$ be an integer with $R(\Lambda)\le R$, let $E\subset\mathbb T$ be measurable with $0<\mu=\mu(E)<1$, and put
-$n=[8R/\mu]$, $E_t=\bigcap_{k=0}^n(E-kt)$ and $\tau_E=\sup\{\tau\in(0,1]:\mu(E_t)\ge\frac\mu2\text{ for all }t\in(0,\tau)\}$ (the finest scale of $E$
-seen by Nazarov's argument). The absolute constants are $A''=5.3\cdot10^6$ and $A_1=1024A''$.
-\begin{itemize}
-\item[(1)] \emph{Nazarov's periodic estimate.} Let $n\ge1$ and $0<\tau\le1$. If every family of $n+1$ shifts $f(\cdot+kt)$, $0\le k\le n$,
-$0<t<\tau$, of $f\in L^2(\mathbb T)$ has a normalized linear combination of norm at most $\kappa$, and $\int_G|f|^2\le\tilde\kappa^2$ on a set
-$G$ of measure $\gamma>0$, then $\|f\|_2^2\le(A''n^2/(\tau\gamma))^{2n}(\tilde\kappa^2+\kappa^2)$.
-\item[(2)] \emph{One step.} $\log C(E,\Lambda)\le2n\log\frac{A''n^2}{\tau_E\,\mu}+\log\bigl(1+\frac{4(n+1)}{\mu}\bigr)$.
-\item[(3)] \emph{Unions of arcs and spectra of bounded span} (the bounds in the theorem with \eqref{eq:arcs} are stronger, but the constant there is not explicit). If $E$ is a union of at most $K$ arcs, then
-\[
-\log C(E,\Lambda)\le\frac{16R}{\mu}\log\frac{A_1KR^3}{\mu^5}+\log\frac{A_1R}{\mu^2};
-\]
-if $\Lambda$ lies in an interval of length $N\ge1$, the same bound with $N$ in place of $K$ holds for every measurable $E$.
-\item[(4)] \emph{Periodic Swiss cheese.} If $E$ is an arc with $L\le n$ levels of periodic holes of relative size $\rho\le\frac1{n+1}$, the scales
-decreasing by a factor $Q$ (under the side conditions stated in the paper), then
-$\log C(E,\Lambda)\le\frac{30R}{\mu}\log\frac{5A_1R^3}{\mu^5}+\log\frac{18A_1R}{\mu^3}$, uniformly in $Q$. For these sets $\tau_E$ can be
-arbitrarily small at fixed $\mu$, so (2) gives nothing uniform there.
-\item[(5)] \emph{Lower bound and the exceptional subspace.} For the Erd\H{o}s--Tur\'an sets $S_p$, which are $B_2$ sets ($R(S_p)=1$), and arcs
-$J_p$ of length $\frac2{3\pi e^2p}$, $C(J_p,S_p)\ge\frac{3\pi}2e^{2p}$; hence the supremum of $C(E,\Lambda)$ over $R(\Lambda)\le1$ and $\mu(E)\ge m$ is
-at least $\exp(c_1/m)$ for $0<m\le\frac1{9\pi e^2}$, with $c_1=\frac2{3\pi e^2}$. On arcs $J$ of length $\mu=\frac1{12\pi ep}$ the compression of
-multiplication by $\chi_J$ to the functions with spectrum in $S_p$ has at least $\frac1{24\pi e\mu}$ eigenvalues $\le\frac\mu4$, so the
-exceptional subspace, of dimension about $4R/\mu$, in Nazarov's argument cannot be made smaller.
-\item[(6)] \emph{Implications.} Let $D_R(m)$ be the supremum of $C(E,\Lambda)$ over $R(\Lambda)\le R$ and $\mu(E)\ge m$. A doubling inequality
-$D_R(\mu)\le\exp\{A\frac R\mu\log\frac{AR}\mu\}D_R((1+c)\mu)$ for every $R$ would give $\beta^*=1$; a gain of measure $c\mu(\mu/R)^\alpha$ per step
-at cost $\exp\{A\frac R\mu\log\frac{AR}\mu\}$ would give $\beta^*\le1+\alpha$.
-\end{itemize}
-
-\emph{Proof in brief.} Nazarov's proof of \cite[Theorem~3.6]{N93} enlarges $E$ step by step: one step gains measure about $\mu^2/(32R)$ at a cost
-$\exp(O(n\log\frac n\mu))$, where $n=[8R/\mu]$ is the dimension of an exceptional subspace, and about $n$ steps are needed, which produces the
-power $2$ and a logarithm. Here the periodic estimate (1) is used once, at the scale $\tau_E$, instead of iterating; this gives (2). A union of $K$ arcs has
-$\tau_E\ge\mu/(2Kn)$, which gives (3) for arcs; for spectra in an interval of length $N$, a bathtub argument replaces $E$ by a sublevel set of
-$|f|^2$ of the same measure, which is a union of at most $N$ arcs. For the Swiss-cheese sets, lattice shifts leave the finer holes invariant, and
-the holes are filled from coarse to fine scales. The lower bound in (5) is elementary.
-
-\emph{Credit.} (1) is Nazarov's statement, in substance in \cite{N93}; what is new is a complete proof with an explicit constant. (2) is implicit in
-\cite{N93}. For a single arc the bound $\exp(B(R)/\mu)$, without the logarithm, is classical (Mandelbrojt's theorem \cite{Man}, which \cite{N95}
-calls the Mandelbrojt--Belov--Mikheev theorem), so arcs are known in a stronger form. As far as we can tell, the bounds for $K\ge2$ arcs, for spectra
-of bounded span and for the Swiss-cheese sets are new. The lower bound $\beta^*\ge1$ for $B_2$ spectra on arcs is partly known (it is Nazarov's
-sharpness remark); (5) gives it with $R=1$ and an explicit constant. That the exceptional subspace cannot be made smaller is an instance of a known
-phenomenon for concentration operators.
-
-\noindent\emph{Still open:} whether $\beta^*<2$, that is, whether the power $2$ in \eqref{eq:two} can be lowered for general sets; whether the factor $\log(2K)$ in \eqref{eq:arcs} is needed; the doubling lemma and the gain lemma of (6); the filling of thin gaps at many scales for general sets (for multi-scale dust \eqref{eq:duststrong} does not cover, for example, holes of relative size larger than $c_0$ together with ratios $Q_j<8$, or holes of relative size larger than $\frac1{64}$ together with ratios $Q_j<256$); and whether $\beta^*>1$.
-\end{quote}
-
-The proofs in this section were generated using Grok Bot using Grok Build.
-All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
-
-{\raggedright
-Audit records: \texttt{targets/hadamard-log-power/audit\_hostile\_A.md} (Section~7, Proposition~B) and \texttt{targets/hadamard-log-power/second\_check\_proposition\_B.md} for the power~$2$; \texttt{targets/zygmund-special-classes/AUDIT.md} for unions of arcs and bounded spectra; \texttt{targets/zygmund-exponent-3/AUDIT.md} for unions of arcs without thin gaps and for periodic holes and dense regions; \texttt{targets/zygmund-exponent-4/AUDIT.md} for multi-scale dust; \texttt{targets/zygmund-exponent/AUDIT.md} for the last subsection.\\
-Paper: Curated by Paata Ivanisvili, \emph{On the optimal exponent in Nazarov's quantitative Zygmund theorem} (\texttt{paper/zygmund-exponent/main.pdf}, version~1.4, 18~pp.; paper final, passed two independent paper audits; versions~1.2 to~1.4 add notes on the power~$2$ without loss, on \cite{Kov} and on Hadamard gaps).\\
-Paper used for the second proof: Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps} (\texttt{paper/rademacher-fourier-exponent-two/main.pdf}, version~2.0, 13~pp.; paper final).\\
-Third paper, on multi-scale dust: Curated by Paata Ivanisvili, \emph{The quantitative Zygmund theorem for sets with holes at many scales} (\texttt{paper/zygmund-dust-sets/main.pdf}, 11~pp.; paper final, passed two independent paper audits). It contains \eqref{eq:duststrong} and its two consequences, with complete proofs.\par}
+\emph{The factor $\log(2K)$.} We do not know whether it is needed. By \eqref{eq:one} and \eqref{eq:arcs} it can be replaced by $\min\{\log(2K),\log^{20}\frac{2eR}{\mu(E)}\}$. If the bound $C\frac R{\mu(E)}$ holds for all finite unions of arcs, then it holds for all measurable sets: for a trigonometric polynomial $f$ replace $E$ by $\{|f|^2\le c\}$ as in the proof of (b), and use that these $f$ are dense in $L^2_\Lambda$.
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
@@ -333,5 +285,9 @@ Third paper, on multi-scale dust: Curated by Paata Ivanisvili, \emph{The quantit
 \bibitem{Tsi} B.~S.~Tsirel'son, \emph{Some properties of lacunary series and Gaussian measures that are connected with uniform versions of the Egorov and Luzin properties}, Teor.\ Verojatnost.\ i Primenen.\ \textbf{20} (1975), no.~3, 664--667 (Russian); English transl.\ Theory Probab.\ Appl.\ \textbf{20} (1975), no.~3, 652--655, DOI 10.1137/1120074.
 \bibitem{ST} M.~Saucedo, S.~Tikhonov, \emph{A Logvinenko--Sereda theorem for lacunary spectra}, J.\ Geom.\ Anal.\ \textbf{36} (2026), no.~9, Paper No.~308, DOI 10.1007/s12220-026-02555-1; arXiv:2603.21950.
 \bibitem{Man} S.~Mandelbrojt, \emph{Quasianalytic classes of functions}, GIITL, Moscow--Leningrad, 1937 (Russian).
+\bibitem{N00} F.~L.~Nazarov, \emph{Complete version of Tur\'an's lemma for trigonometric polynomials on the unit circumference}, in: Complex Analysis, Operators, and Related Topics, Oper.\ Theory Adv.\ Appl.\ \textbf{113}, Birkh\"auser, Basel, 2000, 239--246, DOI 10.1007/978-3-0348-8378-8\_20.
+\bibitem{BE} P.~Borwein, T.~Erd\'elyi, \emph{Pointwise Remez- and Nikolskii-type inequalities for exponential sums}, Math.\ Ann.\ \textbf{316} (2000), 39--60, DOI 10.1007/s002080050003.
+\bibitem{ET} P.~Erd\H{o}s, P.~Tur\'an, \emph{On a problem of Sidon in additive number theory, and on some related problems}, J.\ London Math.\ Soc.\ \textbf{16} (1941), 212--215.
 \end{thebibliography}
 \end{document}
+

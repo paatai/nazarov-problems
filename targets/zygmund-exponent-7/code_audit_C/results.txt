@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Lemma 3: smallest mu 0.551 (claim >= 1/2), smallest fraction of good l 0.982 (claim >= 3/4), largest sum |c|^2 0.814 (claim <= 1)
+Lemma 5: largest log(bound of |u|/M) / (2m log(8N+8)) = 0.310 (claim <= 1)
+(c) volume sampling: largest best_error / ((k+1) tail) = 0.771 (claim <= 1)
+Prop. A => Theorem 1: violations of the density bound 0 (claim 0); max of [theta t0/4+(1-t0)^theta(1+6 eps)-(1-theta t0/2)]/(theta t0) = -0.1300 (claim <= 0)
+Lemma 4(ii): largest |g(t)|/(3 sqrt(D) M) = 0.333 (claim <= 1)
+Step 5: worst |U_k cap [p,p+d]| / bound(P3) = 0.990, worst |U_k| / bound = 0.999 (claims <= 1), violations of (P1): 0
+(d): points tested 1505, errors 0, largest number of steps 0, largest dist(x,Q)/|Q| 48.3
