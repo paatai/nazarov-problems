@@ -116,7 +116,7 @@ Recorded 29 December 2026, 18:28 PT, by the integrator.
 
 ## Verdict: VERIFIED (hostile audit and blind reconstruction passed) — closes item 3 above on the line
 
-Text: `constructor_A2.md`. Paper: `paper/multilinear-llogl/main.tex` (8 pages, draft). Let n = 1, m ≥ 2, f ≥ 0, and let R^{(1)} be the first component of the m-linear Riesz transform.
+Text: `constructor_A2.md`. Paper: `paper/multilinear-llogl/main.tex` (8 pages; final: version 1.0, 29 December 2026, 22:57 PT, two independent paper audits). Let n = 1, m ≥ 2, f ≥ 0, and let R^{(1)} be the first component of the m-linear Riesz transform.
 
 1. **m-linear L log L theorem.** ∫_I f log(e+f/⟨f⟩_I) ≤ C(m)(∫_I|R^{(1)}(f,…,f)|^{1/m}+∫_I f) for f supported in I.
 2. **Exact exponents for p < 2, n = 1.** The best exponent of [w] is max(1/(mp+p′), 1/(2mp+p−2)), the best power of N_2 is 1+max(1/(m−1+p′), 1/(2m)). Both upper bounds have no logarithm. With the first part all p > 1 are decided on the line.

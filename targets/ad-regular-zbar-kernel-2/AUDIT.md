@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `ad-regular-zbar-kernel-2` (N053, fourth pass; 22 December 2026, PT)
 
+**Dated note, 29 December 2026, 23:08 PT:** the question of problem N053 is answered; the answer is no: see `targets/ad-regular-zbar-4/AUDIT.md`. The results recorded here stay true.
+
 Problem N053 (P094-Q1; B. Jaye, F. Nazarov, IMRN 2018, §1): is there a one-dimensional AD-regular measure μ in the plane with purely unrectifiable support for which the singular integral T_K with kernel K(z) = z̄/z² is bounded on L²(μ)?
 Earlier passes (self-similar sets, Moran sets): `targets/ad-regular-zbar-kernel/AUDIT.md`, paper `paper/ad-regular-zbar-kernel/` (version 2, final).
 

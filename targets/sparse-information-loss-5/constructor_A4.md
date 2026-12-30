@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Role: constructor A, folder `targets/sparse-information-loss-5`. Continues `constructor_A.md` ([A]) and `constructor_A2.md` ([A2]).
 
-**Status (29 December 2026, 20:57 PT): Theorems 5, 6, Corollary 2, Proposition 5: [proved] (one step, Lemma 4, by exact computer arithmetic), not audited.** Open: the other pairs (n,m), n ≥ 2, for families that are not porous (Section 9).
+**Status (29 December 2026, 23:05 PT, not changed after this time): Theorems 5, 6, Corollary 2, Proposition 5: [proved] (one step, Lemma 4, by exact computer arithmetic), not audited.** Open: the other pairs (n,m), n ≥ 2, for families that are not porous (Section 9).
 
 ## 1. Claims
 
@@ -209,7 +209,7 @@ because 1−κ_0(mp−1) = p/(2mp+p−2) = pκ_0/2. So τ_1 ≤ CN[w]^{1/(2mp+p�
 1. Lemma 2: the formula for D²log u, the trace relation (c), and that only κ ≥ 0, 4+T−κ ≥ 0, 𝐃_{11} ≤ 2, 𝐒 ≥ ½|𝐩|² are used in (4.3). Test: f = sum of two Gaussians (`code_A/identity_check.py`).
 2. Lemma 3: signs. (`code_A/identity_check.py` compares both sides for random smooth U and n = 1, 2, 3.)
 3. (4.1), the formulas for a, b, e, d, and the bookkeeping from (4.2) to (4.3) (the terms −4cμκ, −2cνκ go into L).
-4. Lemma 4: an independent program for the 6 minors (Sturm sequences or interval arithmetic). Smallest margins: L near c = 0.9, ν near c = 0.95, the 4×4 minor near c = 0.9.
+4. Lemma 4: an independent program for the 6 minors (Sturm sequences or interval arithmetic). Smallest margins: L and ν near c = 0.9, the 4×4 minor. `code_A/cert22_indep.py` recomputes the matrices by differentiation of Φ, Ψ, h, without (4.1); smallest eigenvalue 0.227 at c ≈ 0.94. `code_A/cert22_test.py` tests (3.4) as a whole for random f (sums of Gaussians), random V, from the coordinate-free formula (3.2): the ratio I_t/(|F|^{−1/2}Q+t|F|^{−3/2}|DF|²) was ≥ 2.3 in 3000 samples (coefficients of size 1000).
 5. (3.5): I_s is affine in s; the role of Φ_P−h ≥ ε_0|F|^{q−1} (the lower side of Ω is t = ε, not t = 0).
 6. Proposition 4: boundary terms on ∂′Ω; all are ≤ C|F|^{1/m} because s(|DF|+Q) ≤ CP.
 7. (5.3), (5.4): here the curvature term |𝓜|²−2|𝓜F|²/|F|² (zero for n = 1) is estimated in absolute value by (3.7).

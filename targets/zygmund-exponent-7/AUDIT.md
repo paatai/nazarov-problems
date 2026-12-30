@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # AUDIT: target `zygmund-exponent-7` (problem N133, catalog id P005-Q4)
 
+**Dated note, 29 December 2026, 23:09 PT:** the paper `paper/zygmund-exponent-one` is final (version 1.2, 22:55 PT; two independent paper audits, by other readers than the integrator). It uses the blind reader's proof of the local estimate and has log^17 in place of log^20 in Theorem A and in Corollary D, and log^14 in the local estimate.
+
 All times are Pacific time, 29 December 2026. All checks were made by automated readers, not by human referees.
 
 ## 1. Result

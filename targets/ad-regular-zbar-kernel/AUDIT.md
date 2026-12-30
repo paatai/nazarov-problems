@@ -1,5 +1,7 @@
 # AUDIT — target ad-regular-zbar-kernel (P094-Q1 / N053)
 
+**Dated note, 29 December 2026, 23:08 PT:** the question of problem N053 is answered; the answer is no: see `targets/ad-regular-zbar-4/AUDIT.md`. The results recorded here stay true.
+
 Problem: is there a 1-dimensional AD-regular measure on ℂ with purely unrectifiable support for which the singular integral with kernel
 K(z) = z̄/z² is L²(μ)-bounded? (Jaye–Nazarov, IMRN 2018, §1.) Literature status: STILL OPEN (re-checked 2026-12-09).
 

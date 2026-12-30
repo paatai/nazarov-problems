@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # N053, statement (Q') of `ad-regular-zbar-kernel-3`: not decided. Exact obstruction and four facts
 
+**Dated note, 29 December 2026, 23:08 PT:** the question of problem N053 is answered; the answer is no: see `targets/ad-regular-zbar-4/AUDIT.md`. Statement (Q′), not decided here, is proved there. Facts (A) to (D) stay true.
+
 22 December 2026, Pacific time; started 09:13. **No proof that nu does not exist, and no construction. N053 stays open.** Notation of [K3] = `ad-regular-zbar-kernel-3/constructor_A.md`. The facts below are proved (short proofs in `SKETCH.md`) but unaudited; none of them settles (Q'). The stationary phase route of [K3, Section 7] was not used.
 
 **Setting.** L_s(z) = z - s conj z, |s| < 1. For a compact clopen piece F of E = supp nu and a loop Gamma in the complement of E around F let P_F(s;t) = int e^{t c} d zeta over L_s(Gamma), where c is the Cauchy transform of the image of nu under L_s. P_F is holomorphic in (s,t), |s| < 1, t in C.
