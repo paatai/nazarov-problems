@@ -1,0 +1,79 @@
+Curated by Paata Ivanisvili
+
+# AUDIT — target `dual-type-2` (problems N141, N142; finite-dimensional question FD-Q3), 30 December 2026, PT
+
+**Verdict: HALF OF THE BLIND CHECK IS PENDING. All statements passed the hostile audit. Theorem 1, Corollary 4 and Theorem 5, on which the sheets and the paper rest, also passed the blind reconstruction. FD-Q3 for all bodies, N141 and N142 stay OPEN; both labels stay `partial`.**
+
+## Statements
+
+X is a Banach space, x_j in X* satisfy Bessel's inequality (B) and the dual condition (D) with constant c. h_K is the dual norm of a body K in the Euclidean unit ball of R^m; tau is a type 2 constant.
+
+| Text (`constructor_A.md`) | Statement | Hostile audit | Blind reconstruction (level 1) |
+|---|---|---|---|
+| Theorem 1 (a) | finite systems, shifts z_j: bound 6724 tau c^-4 if span{x_j} has type 2; L(K) <= 6724 tau(h_K) d(K)^-4 | VALID | PROVED, constant 145 (144 for L(K)) |
+| Theorem 1 (b) | countable systems, solution in X: bound 9000 tau c^-4 if X* has type 2 | VALID | PROVED, constant 145 |
+| Theorem 2 | matrices with diagonal >= 1, l^2 bound, weights and shifts | VALID, NOT NEW: K. Ball 1991, Theorem 8 | pending |
+| Theorem 3 | operator l_2^n -> X_0 with diagonal >= 1 and norm <= 4 tau/c_1^2 | VALID | pending |
+| Corollary 4 | h_K an L^p norm, p >= 2: factor p^(1/2); 2N points: factor (2 ln 2N)^(1/2) | VALID | PROVED |
+| Theorem 5 (a), (b) | maps with bounded influences | VALID | PROVED; in (b) even 2/Gamma in place of 1/(6 Gamma) |
+| Theorem 6 | one coordinate at a time | VALID | pending |
+| Lemma 7 | ordering lemma | VALID | pending |
+| Section 3.5, Remark 4 | the hypothesis of Theorem 3 is needed | VALID; stronger form in the report | pending |
+| Lemma 1 | Gaussian lower bound from (B), (D) | VALID | proved again, constant c^2/6 |
+| Section 5 | conditional statements, numerical claims | conditional statements VALID; numerical claims not checked | not given to the reader |
+
+**Not proved, and not claimed:** FD-Q3 for all K, also for d(K) close to 1; N141; N142; the statements (T), (S_n), (E_n) of Section 5.
+
+## Files
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_A.md` | 8f06cc0fa060e89bdd48e1196d38b989 | text with dated notes |
+| `blind_statements_1.md` | a2a189ca6ab3c7b7c98cdce2311116a4 | statements for the blind reader, first file |
+| `blind_statements_all.md` | 236c9f4ada4cb030ea3f299810efb21b | all statements, written by the constructor |
+| `audit_hostile.md` | c7dd6bb88218c1e854705ef4f1e923ca | hostile audit |
+| `blind_reconstruction_1.md` | 400dcd11f57e0e3d7736529358acf2b2 | blind reconstruction, Statements 1, 4, 5 |
+| `remarks_other_line.md` | df1952342b04a805df2dfbe46872749f | two statements of another constructor, not audited |
+| `log.md` | 0a8ba9a70b2a2db29b70a9ba6797290f | log of the constructor |
+| `MAIN_READY.txt` | 367dac8c757b8a256194a4adea1e3f9e | note of the constructor |
+| `code/check_E4.py` | 9b383b47f8106749807966ce6682a661 | exact check for `remarks_other_line.md`, with output |
+| `code/check_single.py` | 882ec65b9fd59bd72a5e61f869264f03 | linear programs for Theorem 6, by the integrator, with output |
+
+Without the eleven notes in brackets `constructor_A.md` has exactly the audited md5 e2b7a8e85b697c944818a349c427f1d8.
+
+## Times (PT)
+
+Text frozen 10:19. Hostile audit 10:37 to 10:54. Blind reconstruction, first file (Statements 1, 4, 5) 10:44 to 11:00; second file (Statements 2, 3, 6, 7, 8) pending. Integration from 11:00.
+
+## Fixes of the hostile audit, and where they were carried out
+
+| Issue | Content | Where |
+|---|---|---|
+| 1 (credit) | Theorem 2 is Theorem 8 of K. Ball (Invent. Math. 104, 1991) in another normalisation. The idea to pass to infinite systems with uniformly small tails is in his Section 3 | notes in `constructor_A.md`; paper, Remark 6.1 and end of Section 4; sheet N141, credits. The integrator has read the theorem in the source |
+| 2 (comparison) | W. B. Johnson's remark has the hypothesis type 2 of X, not of X* | note; paper, Section 1.3; sheet N141, credits. The sentence on this remark that was already on the sheet is correct |
+| 3 (open remark closed) | nonreflexive spaces of type 2 do not embed into L^1(nu;E), E a UMD space | note; paper, Remark 1.1 (with a shorter proof by Rosenthal's lemma) |
+| 4 (addition) | complex scalars | note; paper, Section 5.2; sheets |
+| 5 (wording, stronger example) | no ellipsoid in CK, C < m^(1/2)/4, contains solutions for all a | note; paper, Proposition 5; sheet N141, (xxv) |
+| 6 (cosmetic) | which norm is an L^p norm; reference for p <= 2; KKM lemma; criterion (xiv); numerical statements | notes; sheet N141, credits. The numerical statements are not in the paper |
+
+**One more correction, by the integrator.** Section 5 of the text says that numerical experiments support the statement (E_n) with the ratio 1/2. Another constructor found an exact certificate that (E_4) is false. See `remarks_other_line.md`; the integrator ran the program. (E_n) was only used in a conditional statement, and nothing on the sheets or in the paper depends on it.
+
+## Sheets
+
+N141: new items (xxv) (type 2) and (xxvi) (bounded influences), header, open part, credits. N142: type 2 in item (xii), the remark on operators into a Hilbert space in item (vii), header, profile of a counterexample.
+
+## Paper
+
+`paper/coefficient-problem-type-2` (draft 1). It is a new paper, because all papers on N141 and N142 are final. For Theorem 1 it takes the proof of the blind reader, which is much shorter: one positive quadratic form in place of a linear operator, so that Bang's lemma for symmetric matrices is enough. Theorem 3 follows from the same form (Remark 6.1).
+
+**Differences from the audited text.** (1) *Infinite systems:* Theorem 1 of the paper assumes only that the closed span Z of the x_j has type 2, not all of X*. The proof (Proposition 4.1) is by the integrator, from ideas of both reports; no other reader has seen it. For z_j = 0 the statement also follows from the form on Z and from the criterion in the final paper `coefficient-problem-u` (Proposition 5.2). (2) The constant is 72 in place of 144, by the Cauchy-Schwarz inequality in the last step. (3) Corollary 2 (equivalence with the existence of an operator into a Hilbert space) and Theorem 3(a) (ellipsoids) are the form of the result that the hostile auditor recommended; the wording is by the integrator. (4) Theorem 6 of the paper has the constant 2/Gamma of the blind reader.
+
+**Independence.** The hostile report states that no other report on this target was read; the blind report states that only the file with the statements was read. The integrator wrote none of the three texts. All checks were made by automated readers, not by human referees.
+
+## Known and new
+
+Known: Theorem 2 (Ball); Lemma 1 (sheet N141, (xiii)); the bound of order p^2 in Corollary 4(a). Tools: Gaussian averages, duality, minimax, Bang's choice of signs, the lemma of Knaster, Kuratowski and Mazurkiewicz. New as far as we can tell: the other statements. The only literature search is a short one by the hostile auditor; he recommends to ask a specialist for operator ideals before novelty is claimed.
+
+## Status
+
+N141 `partial`, N142 `partial`, both unchanged. Next step for FD-Q3: bodies that contain no good ellipsoids and are not covered by the martingale criterion.

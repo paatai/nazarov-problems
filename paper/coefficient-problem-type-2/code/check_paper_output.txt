@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+ok   Lemma 2.1: min of (lower bound)/(claimed bound) = 1.0120 >= 1
+ok   constants: 72(pi/2)^4 = 438.34 < 439
+ok   Section 6.2: N(2N+1)/(6(N+1)) >= N/4 for N <= 10^4
+ok   Section 4: signs with errors in the second block, min |z_i+x_i(F)|/a_i = 1.510 >= 1
+ok   Theorem 6(a): min |v_i| e^r = 1.0001 >= 1
+ok   Theorem 6(b): min |v_i| Gamma/2 = 0.9895 >= 0.97 (eps = 0.98*2/Gamma, grid)
+all checks passed

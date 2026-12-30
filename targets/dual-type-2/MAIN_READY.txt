@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+
+MAIN_READY  fdq3-proof  2026-12-30 10:19 PT
+PARTIAL (complete proof): FD-Q3 without loss in m if h_K has type 2: L(K) <= 6724 tau(h_K) d(K)^{-4}; the same for infinite systems (N141, N142 positive for all real X with X* of type 2, bound 9000 tau c^{-4}). FD-Q3 for all K remains OPEN.
+Main tools: Theorem 2 (nonsymmetric Bang lemma with weights and shifts), Theorem 3 (operator l_2^n -> X_0 with diagonal >= 1). Also Theorem 5 (lifts with bounded influences) and Theorem 6 (one coordinate at a time), both for all K.
+
+md5 sums:
+e2b7a8e85b697c944818a349c427f1d8  constructor.md
+236c9f4ada4cb030ea3f299810efb21b  blind_statements.md
+(log.md is a running working log and is not part of the report.)
