@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+MAIN READY R10, constructor R, 30 December 2026, 10:20 PT. Frozen from now on; corrections only in ERRATA_R10.md.
+
+Result (computer-assisted): d = 3, there is eps_0 > 0 such that for |s-7/5| < eps_0 the only reflectionless mu >= 0 with mu(B(x,r)) <= r^s is 0. (With [CI]: also the maximum principle for these s.)
+
+md5:
+f92344fab2581644120324667c7377a3  constructor_R_NR1.md
+96d10ca934ae949ecb9a34155eb2ebd2  blind_statements_R10.md
+d51d7a58dc2b6d21bb629ecef30ae0d0  code_R_certificate/cert_s1400.txt
+bb9112cbdb96d1f4875c37c3ea700385  code_R_certificate/verify_M.cpp
+ad1c832770c3cf253726ffe5eb9932bc  code_R_certificate/verify_M_tests.cpp
+c5db4b4667f740b2388d21c2fa71bb6f  code_R_certificate/check_arb.py
+197fe3ea8360c313472ffb40651d6401  reduction_R9_S3.md
+
+What has to be checked
+1. constructor_R_NR1.md: Sections 2 to 5 (kernel, condition (M), local form, matrix inequality; all by hand), Section 6 (certificate, program), Section 7 (openness).
+2. reduction_R9_S3.md (by S3): Theorem R. The proof of Theorem 1 uses it. It has not been audited. One correction is needed: in the definition of MM the border for |x_1| between (I) and (IIa) must be R/16 (with |x_2| >= R/8 in both), see Lemma 2.1 of the text.
+3. The program: g++ -O2 -march=native -frounding-math -ffp-contract=off -std=c++17 -o verify_M verify_M.cpp ; ./verify_M cert_s1400.txt all 8 0.125 0.0625 80   (about 20 minutes on one processor; last line must be "VERIFIED ... failures 0"). Better: an independent program written from (4.3) alone (statement (B3) for the blind reader).
+Independent confirmation so far: H derived (2.4), (3.4), (4.3) (constructor_H_check_R10.md); S3 gave a second proof that the kernel satisfies (M) (Section 7 of reduction_R9_S3.md).

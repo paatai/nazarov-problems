@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili. ./verify_M cert_s1400.txt 3 8 0.125 0.0625 80
+region middle    cells 768 subcells 1078589 failures 0
+VERIFIED : cells 768 (with splits 18484), subcells 1078589, depth 9, failures 0

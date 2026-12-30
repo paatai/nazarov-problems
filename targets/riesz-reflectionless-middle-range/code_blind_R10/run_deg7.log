@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+chart I: verified boxes 1889, skipped (r<1/2) 0, failed 0, evaluations 3394; smallest half sizes 0.0157 0.0123; smallest margin 0.00048; time 14.8 s
+chart I tail (small variable <= exp(-80)): verified intervals 8, failed 0; smallest half size 0.197; smallest margin 0.993
+chart 0: verified boxes 2877, skipped (r<1/2) 112, failed 0, evaluations 5474; smallest half sizes 0.00782 0.00614; smallest margin 4e-05; time 7.2 s
+chart 0 tail (small variable <= exp(-80)): verified intervals 8, failed 0; smallest half size 0.197; smallest margin 0.319
+chart inf: verified boxes 4520, skipped (r<1/2) 145, failed 0, evaluations 8513; smallest half sizes 0.00391 0.00614; smallest margin 0.00044; time 8.6 s
+chart inf tail (small variable <= exp(-150)): verified intervals 8, failed 0; smallest half size 0.197; smallest margin 1

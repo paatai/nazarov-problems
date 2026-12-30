@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+
+# Errata and additions to MAIN_READY_R10 (constructor_R_NR1.md, reduction_R9_S3.md, blind_statements_R10.md)
+
+30 December 2026, 11:26 PT. Sources: hostile audit (n047_R10_audit_hostile.md), blind reconstruction (n047_R10_blind_reconstruction.md). Both confirm the result.
+
+1. *reduction_R9_S3.md, definition of MM (needed).* The three regions are: (I) |x_2| >= R/8 and |x_1| >= R/16; (IIa) |x_2| >= R/8 and |x_1| < R/16; (IIb) |x_2| < R/8. In the proof of (2.1), (2.2), region (IIa): "one has modulus R_1 < R/16, so its distance from the two others is at least R/16". In Lemma 3.2 (I): "B(0,2R) minus B(0,R/16)". S3 has corrected the file; the md5 in MAIN_READY_R10.txt belongs to the version before the correction.
+2. *constructor_R_NR1.md, Lemma 2.1, bounds for HH (cosmetic).* After "exchange the roles." add: "If m_1/16 <= m_2 <= m_1/2, then |x-y| >= m_1/2, and the first bound gives |HH(x,y)|, |HH(y,x)| <= C m_1^{-s-1-e}; so the second bound holds for all m_2 <= m_1/2."
+3. *constructor_R_NR1.md, 6.4, last sentence (cosmetic).* Replace by: "The smallest eigenvalues (not rigorous, fine grid) are 2.2e-4 in the x-end, 5.2e-5 in the 0-end (at |p| = 1/e), 9.3e-5 at infinity (at |p| = e), and 2.2e-6 for the unscaled matrix M in the middle region (at |p| = 2.75); the limit matrices at 0 and at infinity have 1.8e-4 and 1.5e-4."
+4. *constructor_R_NR1.md, end of 6.5 (addition).* "The compiler must not move floating point operations across a change of the rounding mode (the calls of exp, log, sqrt, sin, cos use volatile variables). An independent program of the auditor, which does not use the rounding mode, also gives 0 failures, and so does the program of the blind reader."
+5. *blind_statements_R10.md, (B2) (addition by the blind reader).* The hypothesis e+j_0 < s+1 is missing in the list (it makes h_0 decay at infinity). In constructor_R_NR1.md it follows from (H2): e+j_0 <= tau_1 < A-2s < 2 < s+1.
+6. *constructor_R_NR1.md, Section 7, Remark 1.* The fields must be changed with s near x (exponents of rho, and the terms of F_b with the leading power at x), otherwise the matrix inequality fails near x. This is what the text says ("the same functions with exponents depending on s, and one changed coefficient of F_b"); an explicit choice is in constructor_R_NR2.md, Section 2, another one in the blind reconstruction, 3.1. The proof of Theorem 1 uses only compactness and is not affected.
