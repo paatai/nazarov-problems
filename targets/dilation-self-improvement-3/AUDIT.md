@@ -63,4 +63,6 @@ The three readers who had voted 3 to 0 for "partial" on 29 December voted again 
 History of the label: partial on 29 December 2026; solved from 06:53 PT to 10:26 PT on 30 December for the derivation through discs, which did not need (1.1); set back to partial by the review of the pull request for exactly this reason; the present derivation gets the Brunn–Minkowski inequality from (1.1), and this removes the objection.
 
 ## Recorded
-@DATE@, @CLOCK@ PT, commit @COMMIT@. N104: **partial → solved**, the answer is yes; literature status UNCLEAR. Counts: 114 solved here (97 solved, 17 disproved), 41 partial, 82 solved in the literature, 0 open. All checks were made by automated readers, not by human referees.
+2026-12-30, 12:21 PT, commit d4d7849f9. N104: **partial → solved**, the answer is yes; literature status UNCLEAR. Counts: 114 solved here (97 solved, 17 disproved), 41 partial, 82 solved in the literature, 0 open. All checks were made by automated readers, not by human referees.
+
+Entered at 12:24 PT: `problems.yaml` (N104; its target is this folder now), `catalog/openness/D_convex.md` (P051-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. The label was not reviewed again; Paata Ivanisvili can still decide otherwise.
