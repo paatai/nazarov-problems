@@ -50,7 +50,7 @@ particular no body of revolution, is a counterexample. There is also no countere
 bounded degree. New on 29~December 2026: in every dimension $d\ge3$ the support function of a counterexample cannot extend holomorphically to a certain fixed, large complex
 neighbourhood of the sphere and be close to $1$ there; it is enough that $M_K$ and $P_K$ are constant on a non-empty open set of directions. New on 30~December 2026: the same holds for every fixed complex neighbourhood of the sphere, however small, for bodies with a rotational symmetry of sufficiently high order. For bodies near the ball that are only smooth, or real-analytic with a smaller complex
 neighbourhood and with few symmetries, the question is open. (4)~In every dimension $d\ge3$, in particular in $\R^3$, there are convex bodies, not balls, with constant projections whose maximal sections have one and the same smaller volume for all directions
-outside a set of positive but arbitrarily small measure. They are bodies of revolution, so by (2) this cannot hold for all directions, and they are not counterexamples. New on 30~December 2026: there are also smooth convex bodies, not balls and arbitrarily close to a ball, with constant projections $P_K\equiv c_2$ whose maximal sections are constant in \emph{all} directions up to an arbitrarily small fraction of the gap: $|M_K-c_1|\le\eta(c_2-c_1)$. So uniqueness of the ball, if it is true, is not stable in the uniform norm. See the section \emph{Our progress} below.
+outside a set of positive but arbitrarily small measure. They are bodies of revolution, so by (2) this cannot hold for all directions, and they are not counterexamples. New on 30~December 2026: there are also smooth convex bodies, not balls and arbitrarily close to a ball, with constant projections $P_K\equiv c_2$ whose maximal sections are constant in \emph{all} directions up to an arbitrarily small fraction of the gap: $|M_K-c_1|\le\eta(c_2-c_1)$. So the gap $c_2-\min M_K$ is not bounded by a multiple of the oscillation of $M_K$, not even near a ball. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -344,7 +344,7 @@ rotational symmetry of high order. (c) By (a) the constants $c_1$ and $c_2$ of a
 $h_K\in\mathcal W$, and constants $c_1<c_2$ such that
 \[P_K(u)=c_2\ \text{ for all }u\in S^{d-1},\qquad\|M_K-c_1\|_{C^\alpha(S^{d-1})}\le\eta\,(c_2-c_1).\]
 For $\alpha=0$: $|M_K(u)-c_1|\le\eta(c_2-c_1)$ for \emph{all} directions $u$. In (iv) $M_K=c_1$ holds exactly outside a small set of directions, but on this set $M_K-c_1$ is as large as $c_2-c_1$. So there is no bound of $c_2-\min M_K$ by a multiple of $\max M_K-\min M_K$ for the bodies near the ball with
-$P_K\equiv c_2$; a proof of uniqueness by an inequality of this kind has to use derivatives of $M_K$.
+$P_K\equiv c_2$; a proof of uniqueness by an inequality of this kind needs a stronger norm of $M_K$ (for H\"older norms the order $\frac{d-2}2$ at least) or an inequality that is not linear.
 
 \emph{Idea of the proof.} Let $\varphi$ be a Gaussian random spherical harmonic of odd degree $l$. For fixed $u$ the function $\partial_u\varphi$ on $C_u$ is a stationary Gaussian process with correlations on the scale $1/l$. So the fluctuations of $V_\varphi(u)$ are smaller than its mean value by the factor $l^{-(d-2)/2}$, and a
 union bound over a net of $O(l^{d-1})$ directions gives a $\varphi$ for which $V_\varphi$ is almost constant on the whole sphere. By Minkowski's theorem there are bodies with constant $P_K$ and $h_K=1+\varepsilon\varphi+O(\varepsilon^2)$, and for them $M_K=c_2-\frac12\varepsilon^2V_\varphi+O(\varepsilon^3)$. $\square$
@@ -369,7 +369,7 @@ above; it is shorter, it needs $P_K-M_K$ only near one orbit, and it was read ag
 
 \subsection*{What remains open}
 \noindent\emph{Still open:} the question itself. It is settled for bodies with a mirror hyperplane, see (i), and for bodies with the symmetries described in (v) and (ix). Near the ball it is settled also for real-analytic bodies whose support functions are close to $1$ on the large complex neighbourhood $Q_{\rho_d}$ of the sphere, see (vii), and, for every $\rho>0$, for bodies whose support functions are close to $1$ on $Q_\rho$ and that have a rotational symmetry of order at least $N_0(\rho,d)$, see (x). It is open for bodies that are only smooth, and for real-analytic bodies
-with few symmetries whose support functions extend only to a small complex neighbourhood. In (ix) the groups $Sp(3)$ and $F_4$ with $F\ne\{0\}$ are not covered. By (xi) no inequality between $c_2-\min M_K$ and the oscillation of $M_K$ in $C^\alpha$, $\alpha<\frac{d-2}2$, can prove uniqueness near the ball. The smallest missing step is the equation of second order.
+with few symmetries whose support functions extend only to a small complex neighbourhood. In (ix) the groups $Sp(3)$ and $F_4$ with $F\ne\{0\}$ are not covered. By (xi) no linear inequality $c_2-\min M_K\le C\,\|M_K-\min M_K\|_{C^\alpha}$, $\alpha<\frac{d-2}2$, can prove uniqueness near the ball. The smallest missing step is the equation of second order.
 
 \smallskip\noindent\emph{Lemma V.} If $\varphi$ is an odd function on $S^{d-1}$, $d\ge3$, and $V_\varphi$ is constant, then $\varphi$ is linear. The state of this statement on 30~December 2026:
 \begin{itemize}
@@ -400,7 +400,7 @@ Paper on Part~B, (vii), (viii): Curated by Paata Ivanisvili, \emph{Real-analytic
 Paper on Part~B, (ix): Curated by Paata Ivanisvili, \emph{Convex bodies with partial symmetries, constant maximal sections and constant projections}
 (\texttt{paper/constant-maximal-sections-symmetry/main.pdf}, 19~pp.; draft, paper audit pending).\\
 Paper on Part~B, (x)--(xii): Curated by Paata Ivanisvili, \emph{Constant maximal sections and constant projections: rotations of high order and almost counterexamples}
-(\texttt{paper/constant-maximal-sections-rotations/main.pdf}, 10~pp.; draft, paper audit pending).\par}
+(\texttt{paper/constant-maximal-sections-rotations/main.pdf}, 11~pp.; paper final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{ANRY23}
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit

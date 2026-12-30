@@ -43,9 +43,9 @@ F1, F2: `errata.md`; in the paper the steps do not occur. F3 (credit to Nazarov 
 
 ## Paper
 
-`paper/nodal-four-arms-projective/`, version 2.0 (20 pp., 30 December 2026, DRAFT, paper audits pending): Theorem 1.1 = Corollary A, also for the random plane wave; Corollary 1.2; Theorems 1.3, 1.4 = lower bounds for four arms; Theorem 1.5 (a) contains Theorem C with an explicit exponent, (b) contains Theorem B with better exponents.
+`paper/nodal-four-arms-projective/`, version 2.1 (20 pp., 30 December 2026, FINAL, passed two independent paper audits): Theorem 1.1 = Corollary A, also for the random plane wave; Corollary 1.2; Theorems 1.3, 1.4 = lower bounds for four arms; Theorem 1.5 (a) contains Theorem C with an explicit exponent, (b) contains Theorem B with better exponents.
 
-**The proof in Section 7 of the paper is not one of the two audited proofs.** It is a simplification by the integrator, built from both: the set-up is that of the blind reconstruction; new is that critical points with |f| ≤ s^{1.12} are put into the bad set. Their number is small compared with the number of contacts. So the faces next to them can be discarded, and near the other faces no critical value changes its sign except at the corners. The integrator has checked this proof twice; the paper auditors should read it with priority. The results themselves do not depend on it.
+**The proof in Section 7 of the paper is not one of the two audited proofs.** It is a simplification by the integrator, built from both: the set-up is that of the blind reconstruction; new is that critical points with |f| ≤ s^{1.12} are put into the bad set. Their number is small compared with the number of contacts. So the faces next to them can be discarded, and near the other faces no critical value changes its sign except at the corners. The integrator has checked this proof twice; both paper auditors derived it again step by step and found no gap. The results themselves do not depend on it.
 
 ## Known and new
 

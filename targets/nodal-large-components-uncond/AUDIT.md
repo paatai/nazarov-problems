@@ -43,12 +43,12 @@ Curated by Paata Ivanisvili
 | Issue 1 (non-degenerate zeros) | settled by Lemma 1.6 of the text |
 | Issue 2 (conditioning values up to 2λ) | in the text, 4.3 (ii) |
 | Issue 3 (credit to M. H. Freedman, Math. Res. Lett. 4 (1997), 889–894) | sheet N091, "Credit and checks"; paper, Sections 1.3 and 3.1; missing in the constructor's text |
-| Issue 4 (dependence of Theorem B on the upper bound) | sheet N091, after (8); paper, (1.2) and the sentence after it; above |
+| Issue 4 (dependence of Theorem B on the upper bound) | sheet N091, after (8); paper, version 1.0, (1.2) and the sentence after it (version 2 does not use the upper bound); above |
 | Older text, F1 (range of α) | sheet N091, first page and (8) |
 
 ## Paper
 
-`paper/nodal-four-arms-projective/`, version 2.0 (20 pp., 30 December 2026, DRAFT): Theorem 1.3 = Theorem A (c), Theorem 1.4 = Theorem A (a), (b). Theorem B and the Corollary are contained in Theorem 1.1 and Corollary 1.2, which are proved there without the upper bound for π₄, by the results of `targets/large-components-flips`. From the blind reconstruction: the exact count (n−1)(n+2), the path from f to −f, the non-degeneracy for two points. From the constructor: the loops on the projective plane, Sections 4 to 6. (Version 1.0, 15 pp., had the proof of Theorem B of this target as Section 7; it is replaced.) Details in STATUS.md and REVISIONS.md of the paper.
+`paper/nodal-four-arms-projective/`, version 2.1 (20 pp., 30 December 2026, FINAL, passed two independent paper audits): Theorem 1.3 = Theorem A (c), Theorem 1.4 = Theorem A (a), (b). Theorem B and the Corollary are contained in Theorem 1.1 and Corollary 1.2, which are proved there without the upper bound for π₄, by the results of `targets/large-components-flips`. From the blind reconstruction: the exact count (n−1)(n+2), the path from f to −f, the non-degeneracy for two points. From the constructor: the loops on the projective plane, Sections 4 to 6. (Version 1.0, 15 pp., had the proof of Theorem B of this target as Section 7; it is replaced.) Details in STATUS.md and REVISIONS.md of the paper.
 
 ## Known and new
 

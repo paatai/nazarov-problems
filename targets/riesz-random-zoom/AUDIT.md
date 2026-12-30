@@ -68,7 +68,7 @@ Credits found by the blind reader and checked in the source (arXiv:1409.8556): t
 
 ## Papers against the audited texts
 
-*Theorem Z:* `paper/reflectionless-near-integers` (draft of 9 pages at the time of this record; its two paper audits are merged by another reader): Theorem 1 = Theorem Z, Theorem 2 = Corollary Z′. The proof is the constructor's; it is shorter than the blind one, which is described in Remark 8.2. Lemma 5.1 (monotone quotient, quoted from `paper/riesz-square-function`, Lemma 4.2) has a short proof, taken from the blind reconstruction. Proposition 8.1 (for the integer exponent n, regularity at small scales implies μ = 0) is Section 3(f) of the hostile audit. It is also proved in Sections 4 to 6 of the blind reconstruction, by the other method.
+*Theorem Z:* `paper/reflectionless-near-integers` (version 1.1, 9 pages, final, two independent paper audits): Theorem 1 = Theorem Z, Theorem 2 = Corollary Z′. The proof is the constructor's; it is shorter than the blind one, which is described in Remark 8.2. Lemma 5.1 (monotone quotient, quoted from `paper/riesz-square-function`, Lemma 4.2) has a short proof, taken from the blind reconstruction. Proposition 8.1 (for the integer exponent n, regularity at small scales implies μ = 0) is Section 3(f) of the hostile audit. It is also proved in Sections 4 to 6 of the blind reconstruction, by the other method.
 
 *Theorem Y:* `paper/reflectionless-below-codimension-one` (draft, 11 pages, paper audit pending): Theorem 1 = Theorem Y, Theorem 2 = Corollary Y′, Theorem 3 = Proposition 6. The proof is the constructor's; no mathematical change. A table of the numbers is in its STATUS.md.
 

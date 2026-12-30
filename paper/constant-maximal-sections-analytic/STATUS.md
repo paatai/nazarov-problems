@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-**Dated notes of 30 December 2026, 01:48 PT; the paper stays FINAL.** Section 10, questions (1) and (3), refers to `paper/constant-maximal-sections-rotations` (Theorems 1.3 and 1.6; both passed a hostile audit and a blind reconstruction; the paper is a draft, paper audits pending), with one new reference. **The new sentences were not read by the paper auditors.** No theorem, proof or number of a statement changed. 19 pages as before (the last page is three lines longer); no errors, no undefined references, no overfull boxes. Exact text at the end of this file.
+**Dated notes of 30 December 2026, 01:48 PT; the paper stays FINAL.** Section 10, questions (1) and (3), refers to `paper/constant-maximal-sections-rotations` (Theorems 1.3 and 1.6; both passed a hostile audit and a blind reconstruction; the paper is final, two independent paper audits), with one new reference. **The new sentences were not read by the paper auditors.** No theorem, proof or number of a statement changed. 19 pages as before (the last page is three lines longer); no errors, no undefined references, no overfull boxes. Exact text at the end of this file.
 
 - **Title:** Real-analytic perturbations of the ball with constant maximal sections and constant projections. **Version:** 1.0, 29 December 2026, 21:06 PT (draft 1: 20:20 PT). **Pages:** 19, 20 references, `amsart`.
 - **Problem:** N110 (Bonnesen's question). **The question stays open**, also near the ball; the abstract, Sections 1.1, 1.2 (1) and 10 say so.
