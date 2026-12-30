@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
 \PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Reflectionless measures and the David-Semmes theorem in all dimensions},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\hypersetup{pdftitle={Reflectionless measures and the David-Semmes problem in all dimensions},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
 
 \newtheorem{theorem}{Theorem}
@@ -36,7 +36,7 @@
 
 \begin{document}
 
-\title[Reflectionless measures and the David--Semmes theorem]{Reflectionless measures and the David--Semmes theorem\\ in all dimensions}
+\title[Reflectionless measures and the David--Semmes problem]{Reflectionless measures and the David--Semmes problem\\ in all dimensions}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
 \subjclass[2020]{Primary 42B20, 28A75; Secondary 28A78, 49Q15}
@@ -61,17 +61,17 @@ R_{\mu,\delta}f(x)=\int_{|x-y|>\delta}K(x-y)f(y)\,d\mu(y),\qquad\delta>0,
 \]
 satisfy $\|R_{\mu,\delta}f\|_{L^2(\mu)}\le C_R\|f\|_{L^2(\mu)}$ for all $f\in L^2(\mu)$ and all $\delta>0$. The measure $\mu$ is \emph{uniformly $n$-rectifiable} if there are $\theta,M>0$ such that for all $x\in E$ and $0<r<\diam E$ there is an $M$-Lipschitz map $g$ from the ball $B^n(0,r)\subset\R^n$ to $\R^d$ with $\mu\bigl(B(x,r)\cap g(B^n(0,r))\bigr)\ge\theta r^n$.
 
-\begin{theorem}[known; see \cite{MMV96,NToV14,UR26}]\label{th:DS}
+\begin{theorem}[known; see \cite{MMV96,Far00,NToV14,UR26}]\label{th:DS}
 Let $1\le n<d$ be integers, and let $\mu$ be an $n$-AD-regular measure on $\R^d$ whose $n$-Riesz transform is bounded. Then $\mu$ is uniformly $n$-rectifiable. The numbers $\theta$ and $M$ can be chosen depending only on $n$, $d$, the constants $c_0,C_0$ in \eqref{eq:AD} and the constant $C_R$.
 \end{theorem}
 
-This answers a question of David and Semmes \cite{DS91,DS93}. The theorem was proved by Mattila, Melnikov and Verdera \cite{MMV96} for $n=1$, $d=2$, by Nazarov, Tolsa and Volberg \cite{NToV14} for $n=d-1$, and in the unrefereed preprint \cite{UR26} for $2\le n\le d-2$; the argument in \cite{UR26} works for all $1\le n<d$. For many pairs $(n,d)$, among them all pairs with $1<n<d\le59$, it also follows from \cite[Theorem~1.8(d)]{SF} and \cite{DS91}, by a different method.
+This answers a question of David and Semmes \cite{DS91,DS93}. Our proof gives no explicit values of $\theta$ and $M$, because it uses compactness several times. The theorem was proved by Mattila, Melnikov and Verdera \cite{MMV96} for $n=1$, $d=2$, by Farag \cite[Theorem~4]{Far00}, with the same method, for $n=1$ and all $d$, by Nazarov, Tolsa and Volberg \cite{NToV14} for $n=d-1$, and in the unrefereed preprint \cite{UR26} for $2\le n\le d-2$; the argument in \cite{UR26} works for all $1\le n<d$. For many pairs $(n,d)$, among them all pairs with $1<n<d\le59$, it also follows from \cite[Theorems~1.2 and~1.8(d)]{SF} and \cite{DS91}, by a different method.
 
-Jaye and Nazarov \cite{JN14} gave another proof for $n=1$, $d=2$. It uses measures for which the Cauchy transform is constant on the support in a weak sense. They wrote about higher dimensions:
+Jaye and Nazarov \cite{JN14} gave another proof for $n=1$, $d=2$. It uses measures for which the Cauchy transform is constant on the support in a weak sense. After a remark on the theorem of Mattila and Preiss, which generalizes a theorem of Mattila to higher dimensions, they wrote:
 \begin{quote}
 To find the analogous generalization of the proof we carry out here would answer a longstanding problem of David and Semmes [DS]. \cite[Section~1]{JN14}
 \end{quote}
-In this paper we carry out such a generalization for all $1\le n<d$.
+In this paper we carry out a generalization of this kind for all $1\le n<d$. It contains no analogue of the classification of the reflectionless measures, which is the key step in \cite{JN14}; two weaker properties of these measures take its place.
 
 \subsection{Reflectionless measures}\label{ss:refl}
 Let $\mu$ be $n$-AD-regular, and let $\varphi$ be a real-valued Lipschitz function on $\R^d$ with bounded support and $\int\varphi\,d\mu=0$. Choose a ball $B=B(a,\varrho)$ such that $\varphi=0$ outside $B(a,\varrho/2)$, and put
@@ -82,7 +82,7 @@ Both integrals converge absolutely, and the sum does not depend on $B$; see Sect
 
 For $0<c_0\le C_0$ let $\cR=\cR(n,d,c_0,C_0)$ be the set of all reflectionless measures $\mu\neq0$ on $\R^d$ that satisfy \eqref{eq:AD} for all $x\in\supp\mu$ and \emph{all} $r>0$. The supports of these measures are unbounded. We do not assume that the Riesz transform of $\mu\in\cR$ is bounded. A measure is \emph{flat} if it is equal to $c\,\cH^n\rest L$, where $L$ is an affine $n$-plane, $\cH^n\rest L$ is the Hausdorff measure on $L$, and $c>0$ is a constant. By symmetry every flat measure is reflectionless.
 
-For $n=1$, $d=2$ Jaye and Nazarov proved that all measures in $\cR$ with bounded Riesz transform are flat \cite[Proposition~8.5 of the arXiv version]{JN14}, and this is the key step of their proof of Theorem~\ref{th:DS}. For $n=d-1$ the same is proved in \cite[Theorem~1]{F}. For $2\le n\le d-2$ it is not known whether all measures in $\cR$ are flat \cite[Question~1.2(b)]{JN19}, \cite[Question~4.10]{Tol26}. If this is true for some $n$ and $d$, then Theorem~\ref{th:DS} follows for these $n$ and $d$ \cite[Proposition~3.1]{JN19}. We show that much less is enough.
+For $n=1$, $d=2$ Jaye and Nazarov proved that all measures in $\cR$ with bounded Riesz transform are flat \cite[Proposition~8.5 of the arXiv version]{JN14}, and this is the key step of their proof of Theorem~\ref{th:DS}. For $n=1$ and $d\ge3$ Tolsa states the same as known \cite[after Question~4.10]{Tol26}, with a reference to \cite{JN14}; the proof in \cite{JN14} is written for $d=2$. For $n=d-1$ all measures in $\cR$ are flat, also without the assumption that the Riesz transform is bounded \cite[Theorem~1]{F}. For $2\le n\le d-2$ it is not known whether all measures in $\cR$ are flat \cite[Question~1.2(b)]{JN19}, \cite[Question~4.10]{Tol26}. If this is true for some $n$ and $d$, then the conclusion of Theorem~\ref{th:DS} follows for these $n$ and $d$ and for measures that satisfy \eqref{eq:AD} for all $r>0$ \cite[Proposition~3.1]{JN19}. We show that much less is enough.
 
 \subsection{Results}\label{ss:results}
 Let $\mu$ be a measure, $E=\supp\mu$, $x\in E$ and $r>0$. We put
@@ -107,17 +107,17 @@ For $x\in E$ and $r>0$ let $\osc_\mu(x,r)$ be the supremum of $r^{-n}|\pair\varp
 \begin{enumerate}
 \item[1.] \emph{Large oscillation is rare} (Section~\ref{s:rare}). If the Riesz transform is bounded, then the cells around which the oscillation is larger than a given number satisfy a Carleson packing condition. The reason is that Lipschitz functions with mean zero that belong to different cells are almost orthogonal.
 \item[2.] \emph{Small oscillation} (Sections~\ref{s:F} and~\ref{s:persist}). If the oscillation of $\mu_j$ tends to $0$ on larger and larger balls, then the limits of $\mu_j$ lie in $\cR$. So (F1) and (F2) pass to measures with small oscillation. A ball in which the oscillation is small contains a flat ball of comparable size. And flatness at large scales persists at smaller scales, as long as the oscillation is small.
-\item[3.] \emph{Counting} (Section~\ref{s:count}). A cell $T$ with small oscillation contains a cell $F(T)$ of comparable size that lies in the middle of a very flat ball. If one goes from $F(T)$ to smaller cells, then all of them are flat, until one meets a cell with large oscillation. So the mass of the cells that are not flat decreases geometrically from generation to generation, as long as the oscillation is small. With step~1 it follows that the cells that are not flat satisfy a Carleson packing condition. This is the bilateral weak geometric lemma of David and Semmes, and it is equivalent to uniform rectifiability \cite{DS93}.
+\item[3.] \emph{Counting} (Section~\ref{s:count}). A cell $T$ with small oscillation contains a cell $F(T)$ of comparable size that lies in the middle of a very flat ball. If one goes from $F(T)$ to smaller cells, then all of them are flat, until one meets a cell with large oscillation. So, as long as the oscillation is small, the mass of the cells that are not flat decreases by a fixed factor in every block of $N$ generations, for a fixed number $N$. With step~1 it follows that the cells that are not flat satisfy a Carleson packing condition. This is the bilateral weak geometric lemma of David and Semmes, and it is equivalent to uniform rectifiability \cite{DS93}.
 \end{enumerate}
 
 \subsection{Comparison with the literature}\label{ss:lit}
 \emph{The scheme of Jaye and Nazarov.} In \cite{JN14}, where $n=1$ and $d=2$, the first step is the same. In the second step a square that is geometrically bad and has small oscillation leads, by a blow-up, to a measure in $\cR$ that is bad at the unit scale. By the classification there is no such measure. A geometric criterion for sets in the plane then gives uniform rectifiability. For all $1\le n<d$ the scheme was carried out in \cite[Proposition~3.1 and Section~7]{JN19}, for general singular integrals and under the assumption that all regular reflectionless measures are flat. The numbers $\osc_\mu(x,r)$ are, up to normalization, the Lipschitz oscillation coefficients of \cite[Section~4]{JN19}, and the geometric criterion there is the local convexity condition of David and Semmes. We replace the classification by (F1) and (F2), which are true for the Riesz transform for all $1\le n<d$, and the criterion by the bilateral weak geometric lemma. The counting is needed in addition, because (F2) speaks about measures that are almost flat at all large scales.
 
-\emph{Uniform measures and the preprint \cite{UR26}.} The plan ``flat balls in every ball, persistence of flatness, counting, bilateral weak geometric lemma'' is that of Tolsa's proof that uniform measures are uniformly rectifiable \cite[Sections~3 and~4]{Tol15}. There a theorem of Preiss has the role of (F2): a uniform measure is flat if it is flat at infinity. The preprint \cite{UR26} has the same plan for the Riesz transform. In it, persistence of flatness comes from a quantitative estimate for measures with small oscillation \cite[Proposition~6.3 and Theorem~6.4]{UR26}: the heights over a plane, divided by the flatness, converge to a solution of a linear equation. The proof of \cite[Theorem~3]{F} has the same mechanism, but for reflectionless measures only. Here the passage to small oscillation is made by compactness.
+\emph{Tolsa's theorem and the preprint \cite{UR26}.} The plan ``flat balls in every ball, persistence of flatness, counting, bilateral weak geometric lemma'' is that of Tolsa's proof that the weak constant density condition of David and Semmes implies uniform rectifiability \cite[Section~4]{Tol15}. There the limit measures are uniform measures. For $n=1$, $n=2$ and $n=d-1$ David and Semmes had used the classification of these measures. Tolsa replaced it, for all $n$, by two weaker properties: a uniform measure is almost flat somewhere in every ball, at a comparable scale \cite[Lemma~3.1]{Tol15}, and, by a theorem of Preiss, it is flat if it is almost flat at infinity \cite[Theorem~2.4(b)]{Tol15}. The properties (F1) and (F2) are the analogues for reflectionless measures. The preprint \cite{UR26} has the same plan for the Riesz transform: packing of the cells with large oscillation (Proposition~2.2 there), flat balls (Proposition~2.3), persistence of flatness (Theorem~6.4), and counting (Lemma~7.1 and Proposition~7.2). In it, persistence of flatness comes from a quantitative estimate for measures with small oscillation \cite[Proposition~6.3 and Theorem~6.4]{UR26}: the heights over a plane, divided by the flatness, converge to a solution of a linear equation. The proof of \cite[Theorem~3]{F} has the same mechanism, but for reflectionless measures only. Here the passage to small oscillation is made by compactness.
 
-\emph{Balls that touch the support.} The argument for (F1) is due to Vihtil\"a \cite{Vih96} and, in the form that is used here, to Nazarov, Tolsa and Volberg \cite[Sections~10 and~15]{NToV14}.
+\emph{Balls that touch the support.} The argument for (F1) is due to Vihtil\"a \cite{Vih96} and, in the form that is used here, to Nazarov, Tolsa and Volberg \cite[Sections~10 and~15]{NToV14}. In every codimension, with the same descent from dimension $k$ to dimension $k-1$, it was used by Tolsa for uniform measures \cite[Section~3.1]{Tol15} and in \cite[Lemma~2.4]{UR26}.
 
-\emph{What is new.} Theorem~\ref{th:DS} is known. New as far as we know is that the two properties in Theorem~\ref{th:F} can take the place of the classification in the scheme of Jaye and Nazarov, for all $1\le n<d$. The proof does not use the proofs in \cite{MMV96}, \cite{NToV14} or \cite{UR26}. We do not prove that all measures in $\cR$ are flat. For $2\le n\le d-2$ this remains open.
+\emph{What is new.} Theorem~\ref{th:DS} is known. New as far as we know is that the two properties in Theorem~\ref{th:F} can take the place of the classification in the scheme of Jaye and Nazarov, for all $1\le n<d$. For uniform measures the corresponding step is due to Tolsa \cite{Tol15}. The proof does not use the proofs of Theorem~\ref{th:DS} in \cite{MMV96,Far00,NToV14,UR26}; from \cite{UR26} we quote only a form of the criterion of David and Semmes, in Section~\ref{ss:end}. We do not prove that all measures in $\cR$ are flat. For $2\le n\le d-2$ this remains open.
 
 \section{Preliminaries}\label{s:prel}
 
@@ -324,21 +324,21 @@ In this proof $C(A)$ denotes constants that depend only on $A,n,d,c_0,C_0$. The 
 |\pair{\varphi_Q}|>\tau(A\ell(Q))^n .
 \end{equation}
 
-\emph{Localization.} Let $F=B(x_{Q_0},\varrho_0)$ with $\varrho_0=4(A+C_1)\ell(Q_0)$. Since $|x_Q-x_{Q_0}|\le C_1\ell(Q_0)$, all functions $\varphi_Q$ vanish outside $B(x_{Q_0},\varrho_0/4)$, and we may use the ball $F$ in \eqref{eq:pair}. Write $\pair{\varphi_Q}=I_Q+II_Q$ with the two integrals in \eqref{eq:pair}. If $x\notin F$, then $|x-x_Q|\ge\frac34\varrho_0\ge2A\ell(Q)$. By \eqref{eq:tail}, \eqref{eq:growth} and \eqref{eq:shells}
+\emph{Localization.} Let $B_0=B(x_{Q_0},\varrho_0)$ with $\varrho_0=4(A+C_1)\ell(Q_0)$. Since $|x_Q-x_{Q_0}|\le C_1\ell(Q_0)$, all functions $\varphi_Q$ vanish outside $B(x_{Q_0},\varrho_0/4)$, and we may use the ball $B_0$ in \eqref{eq:pair}. Write $\pair{\varphi_Q}=I_Q+II_Q$ with the two integrals in \eqref{eq:pair}. If $x\notin B_0$, then $|x-x_Q|\ge\frac34\varrho_0\ge2A\ell(Q)$. By \eqref{eq:tail}, \eqref{eq:growth} and \eqref{eq:shells}
 \[
 |II_Q|\le C(A\ell(Q))^{n+1}\int_{|x-x_Q|\ge\frac34\varrho_0}\frac{d\mu(x)}{|x-x_Q|^{n+1}}\le\frac{C(A\ell(Q))^{n+1}}{\varrho_0}\le C_2(A\ell(Q))^n\,\frac{\ell(Q)}{\ell(Q_0)},
 \]
 where $C_2$ is one of the constants $C$. Choose $m_0$ with $C_2\,4^{-m_0}\le\frac\tau2$. Then $|I_Q|\ge\frac\tau2(A\ell(Q))^n$ for all $Q\in\cQ$.
 
-The functions $R_{\mu,\delta}\mathbf 1_F$, $\delta>0$, are bounded in $L^2(\mu)$ by $C_R\,\mu(F)^{1/2}$. Take a sequence $\delta_i\to0$ for which they converge weakly in $L^2(\mu)$ to a function $g$. Then
+The functions $R_{\mu,\delta}\mathbf 1_{B_0}$, $\delta>0$, are bounded in $L^2(\mu)$ by $C_R\,\mu(B_0)^{1/2}$. Take a sequence $\delta_i\to0$ for which they converge weakly in $L^2(\mu)$ to a function $g$. Then
 \[
-\|g\|_{L^2(\mu)}^2\le C_R^2\,\mu(F)\le C(A)C_R^2\,\mu(Q_0).
+\|g\|_{L^2(\mu)}^2\le C_R^2\,\mu(B_0)\le C(A)C_R^2\,\mu(Q_0).
 \]
 Since $K$ is odd, we have for $\varphi=\varphi_Q$
 \[
-\int\varphi\,R_{\mu,\delta}\mathbf 1_F\,d\mu=\frac12\iint_{F\times F,\ |x-y|>\delta}K(x-y)\bigl(\varphi(x)-\varphi(y)\bigr)\,d\mu(y)\,d\mu(x).
+\int\varphi\,R_{\mu,\delta}\mathbf 1_{B_0}\,d\mu=\frac12\iint_{B_0\times B_0,\ |x-y|>\delta}K(x-y)\bigl(\varphi(x)-\varphi(y)\bigr)\,d\mu(y)\,d\mu(x).
 \]
-The integrand is at most $\Lip(\varphi)|x-y|^{1-n}$, which is integrable on $F\times F$. Let $\delta=\delta_i\to0$. The right hand side tends to $-I_Q$. So $I_Q=-\int\varphi_Q\,g\,d\mu$.
+The integrand is at most $\Lip(\varphi)|x-y|^{1-n}$, which is integrable on $B_0\times B_0$. Let $\delta=\delta_i\to0$. The right hand side tends to $-I_Q$. So $I_Q=-\int\varphi_Q\,g\,d\mu$.
 
 \emph{Almost orthogonality.} Let $\psi_Q=\ell(Q)^{-n/2}\varphi_Q$. By \eqref{eq:mass}, for every $Q\in\cQ$
 \[
@@ -356,7 +356,7 @@ For a given $Q$ there are at most $C(A)\max\{1,(\ell(Q)/\ell')^n\}$ cells $Q'$ w
 \[
 \sum_{Q'}|G(Q,Q')|\,\ell(Q')^{\frac n2}\le C(A)\,\ell(Q)^{\frac n2}\Bigl(\sum_{\ell'\le\ell(Q)}\frac{\ell'}{\ell(Q)}+\sum_{\ell'>\ell(Q)}\frac{\ell(Q)}{\ell'}\Bigr)\le C(A)\,\ell(Q)^{\frac n2},
 \]
-where $\ell'$ runs through powers of $4$. By Schur's test the matrix is bounded by $C(A)$.
+where $\ell'$ runs through powers of $4$. By Schur's test the matrix is bounded by $C(A)$. Altogether the lemma holds with $C_{\mathrm{bad}}=C(A)(1+m_0+C_R^2\tau^{-2})$.
 \end{proof}
 
 \section{Persistence of flatness}\label{s:persist}
@@ -472,7 +472,7 @@ Let $x_0\in E$ and $0<R<\diam E$. We claim that
 \begin{equation}\label{eq:carleson}
 \int_{E\cap B(x_0,R)}\int_0^R\mathbf 1_{\{b_\mu(x,r)>\eps\}}\,\frac{dr}r\,d\mu(x)\le C'_\eps R^n
 \end{equation}
-with a constant $C'_\eps$ that depends only on $\eps,n,d,c_0,C_0,C_R$. The set $\{b_\mu>\eps\}$ is relatively open in $E\times(0,\infty)$. Indeed, for a fixed plane the sum of the two suprema in \eqref{eq:b} is a lower semicontinuous function of the plane, of $x$ and of $r$, because the balls are open; and only planes with $\dist(x,P)\le2r$ matter in the infimum, which form a compact set.
+with a constant $C'_\eps$ that depends only on $\eps,n,d,c_0,C_0,C_R$. The set $\{b_\mu>\eps\}$ is relatively open in $E\times(0,\infty)$. Indeed, let $f(P,x,r)$ be the sum of the two suprema in \eqref{eq:b}. Since the balls are open, $f$ is a lower semicontinuous function of $(P,x,r)$. We have $f(P,x,r)\le2r$ for every plane $P$ through $x$, and $f(P,x,r)\ge\dist(x,P)$ for every $P$. So only planes with $\dist(x,P)\le2r$ matter in the infimum. As long as $(x,r)$ stays in a compact subset of $E\times(0,\infty)$, these planes lie in a compact set of planes. Hence $r\,b_\mu(x,r)=\inf_Pf(P,x,r)$ is a lower semicontinuous function of $(x,r)$.
 
 Let $k$ be the integer with $4^{-k-1}<R\le4^{-k}$. Then $4^{-k}<4\diam E$. By \eqref{eq:mass} and \eqref{eq:growth} at most $C$ cells $Q_0\in\cD_k$ meet $B(x_0,R)$, and $\mu(Q_0)\le CR^n$. Let $x\in E\cap B(x_0,R)$ and $0<r<R$ with $b_\mu(x,r)>\eps$. There is exactly one cell $Q$ with $x\in Q$ and $\frac14\ell(Q)<r\le\ell(Q)$. It is non-flat and is contained in a cell $Q_0\in\cD_k$ that meets $B(x_0,R)$. Since $\int_{\ell/4}^{\ell}\frac{dr}r=\log4$, the left hand side of \eqref{eq:carleson} is at most
 \[
@@ -480,7 +480,7 @@ Let $k$ be the integer with $4^{-k-1}<R\le4^{-k}$. Then $4^{-k}<4\diam E$. By \e
 \]
 
 \subsection{End of the proof of Theorem~\ref{th:DS}}\label{ss:end}
-By \eqref{eq:AD}, \eqref{eq:growth} and a standard density theorem \cite[Theorem~6.9]{Mat95} the measures $\mu$ and $\cH^n\rest E$ are comparable: $c\,\cH^n(E\cap A)\le\mu(A)\le C\,\cH^n(E\cap A)$ for all Borel sets $A$. So \eqref{eq:carleson} holds with $\cH^n\rest E$ in place of $\mu$, for every $\eps\in(0,1)$. This property of $E$ is the \emph{bilateral weak geometric lemma}. By a theorem of David and Semmes \cite[Part~I, Theorem~2.4]{DS93} an $n$-AD-regular set $E$ with this property is uniformly $n$-rectifiable, and $\theta$ and $M$ depend only on $n$, $d$, the constants of regularity and the constants in \eqref{eq:carleson}. The theorem is stated for radii less than $\diam E$, as we need it here, in \cite[Definitions~1.0.1--1.0.3 and Theorem~1.0.4]{BHS23}. Hence $\mu$ is uniformly $n$-rectifiable. This completes the proof of Theorem~\ref{th:DS}. \qed
+By \eqref{eq:AD}, \eqref{eq:growth} and a standard density theorem \cite[Theorem~6.9]{Mat95} the measures $\mu$ and $\cH^n\rest E$ are comparable: $c\,\cH^n(E\cap A)\le\mu(A)\le C\,\cH^n(E\cap A)$ for all Borel sets $A$. So \eqref{eq:carleson} holds with $\cH^n\rest E$ in place of $\mu$, for every $\eps\in(0,1)$. This property of $E$ is the \emph{bilateral weak geometric lemma}. By a theorem of David and Semmes \cite[Part~I, Theorem~2.4]{DS93} an $n$-AD-regular set $E$ with this property is uniformly $n$-rectifiable. The numbers $\theta$ and $M$ can be chosen depending only on $n$, $d$, the constants of regularity and the constants in \eqref{eq:carleson}. In this form, and for radii less than $\diam E$ as we need it here, the theorem is stated in \cite[Theorem~7.3]{UR26}, where it is derived from \cite{BHS23}. See also \cite[Definitions~1.0.1--1.0.3 and Theorem~1.0.4]{BHS23}, where the constants are not mentioned and the balls are closed. Closed balls make no difference: with them $b_\mu(x,r)$ is at most $2b_\mu(x,2r)$, and if $R\ge\frac12\diam E$, then the radii $r\ge\frac14\diam E$ contribute at most $\log4\cdot\mu(E)\le CR^n$ to the left hand side of \eqref{eq:carleson}. Hence $\mu$ is uniformly $n$-rectifiable. This completes the proof of Theorem~\ref{th:DS}. \qed
 
 \begin{remark}[bounded supports]\label{re:bounded}
 The theorem of David and Semmes is sometimes stated only for measures that satisfy \eqref{eq:AD} for all $r>0$, for example in \cite[Theorem~2.5]{Tol15}. The case $D=\diam E<\infty$ can be reduced to this one as follows. Let $a\in E$, let $P$ be an $n$-plane with $\dist(a,P)=2D$, and let $\nu=\mu+\cH^n\rest P$, so that $\supp\nu=E\cup P$. We have $D\le\dist(x,P)\le3D$ for $x\in E$.
@@ -493,7 +493,7 @@ Hence $\nu$ is uniformly $n$-rectifiable. If $x\in E$ and $0<r<D$, then $\nu=\mu
 \end{remark}
 
 \begin{remark}\label{re:where}
-The boundedness of the Riesz transform is used only in Lemma~\ref{le:rare}. The two properties of reflectionless measures are used only through Lemmas~\ref{le:flatball} and~\ref{le:persist}. If one knows for some $n$ and $d$ that all measures in $\cR$ are flat, then both lemmas follow from Lemmas~\ref{le:limit} and~\ref{le:b} at once, and the condition on the larger scales in Lemma~\ref{le:persist} can be omitted. Then every non-flat cell is bad, for a suitable choice of $A$ and $\tau$, and no counting is needed. This is the situation in \cite{JN14} and in \cite[Section~7]{JN19}.
+The boundedness of the Riesz transform is used only in Lemma~\ref{le:rare}. The two properties of reflectionless measures are used only through Lemmas~\ref{le:flatball} and~\ref{le:persist}. If one knows for some $n$ and $d$ that all measures in $\cR$ are flat, then both lemmas follow from Lemmas~\ref{le:limit} and~\ref{le:b} at once, and the condition on the larger scales in Lemma~\ref{le:persist} can be omitted. Then every non-flat cell is bad, for a suitable choice of $A$ and $\tau$, and no counting is needed. This is the situation in \cite[Section~7]{JN19} and, for measures with bounded Cauchy transform, in \cite{JN14}; this bound passes to the limits.
 \end{remark}
 
 \subsection*{Acknowledgments}
@@ -515,6 +515,9 @@ G.~David and S.~Semmes, \emph{Singular integrals and rectifiable sets in $\mathb
 
 \bibitem{DS93}
 G.~David and S.~Semmes, \emph{Analysis of and on uniformly rectifiable sets}, Mathematical Surveys and Monographs \textbf{38}, American Mathematical Society, Providence, RI, 1993.
+
+\bibitem{Far00}
+H.~M.~Farag, \emph{Curvatures of the Melnikov type, Hausdorff dimension, rectifiability, and singular integrals on $\mathbf R^n$}, Pacific J. Math. \textbf{196} (2000), no.~2, 317--339.
 
 \bibitem{F}
 Curated by Paata Ivanisvili, \emph{Ahlfors--David regular reflectionless measures of codimension one are flat}, companion paper, 2026 (\path{paper/flat-reflectionless-measures/main.pdf} in the same repository).
