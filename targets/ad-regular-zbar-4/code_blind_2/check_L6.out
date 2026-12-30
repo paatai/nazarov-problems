@@ -1,0 +1,15 @@
+gap 1.83  <n,S> = -0.379  max p on the polygon minus M0 = 0.009  I/leading term: r=20: 1.0091+0.0020j  r=60: 1.0030+0.0007j
+gap 0.76  <n,S> = -0.357  max p on the polygon minus M0 = 0.247  I/leading term: r=20: 1.0161+0.0003j  r=60: 1.0053+0.0001j
+gap 2.03  <n,S> = -0.252  max p on the polygon minus M0 = 0.170  I/leading term: r=20: 1.0095-0.0053j  r=60: 1.0031-0.0017j
+gap 2.21  <n,S> = -0.386  max p on the polygon minus M0 = 0.348  I/leading term: r=20: 0.9951-0.0089j  r=60: 0.9986-0.0035j
+gap 2.19  <n,S> = -0.210  max p on the polygon minus M0 = 0.135  I/leading term: r=20: 1.0057-0.0072j  r=60: 1.0019-0.0023j
+gap 5.61  <n,S> = -0.179  max p on the polygon minus M0 = 0.168  I/leading term: r=20: 1.0079+0.0006j  r=60: 1.0026+0.0002j
+gap 0.52  <n,S> = -0.470  max p on the polygon minus M0 = 0.005  I/leading term: r=20: 1.0132+0.0077j  r=60: 1.0043+0.0025j
+gap 1.24  <n,S> = -0.244  max p on the polygon minus M0 = 0.244  I/leading term: r=20: 1.0089+0.0060j  r=60: 1.0030+0.0020j
+gap 0.53  <n,S> = -0.429  max p on the polygon minus M0 = 0.340  I/leading term: r=20: 1.0223-0.0084j  r=60: 1.0071-0.0026j
+gap 1.88  <n,S> = -0.197  max p on the polygon minus M0 = 0.160  I/leading term: r=20: 1.0075+0.0049j  r=60: 1.0025+0.0016j
+gap 1.06  <n,S> = -0.438  max p on the polygon minus M0 = 0.288  I/leading term: r=20: 1.0128+0.0022j  r=60: 1.0042+0.0007j
+gap 0.91  <n,S> = -0.499  max p on the polygon minus M0 = 0.136  I/leading term: r=20: 1.0131+0.0013j  r=60: 1.0043+0.0004j
+gap 2.40  <n,S> = -0.300  max p on the polygon minus M0 = 0.000  I/leading term: r=20: 1.0132-0.0014j  r=60: 1.0043-0.0004j
+gap 3.01  <n,S> = -0.248  max p on the polygon minus M0 = 0.192  I/leading term: r=20: 1.0108-0.0032j  r=60: 1.0035-0.0010j
+gap 0.33  <n,S> = -0.612  max p on the polygon minus M0 = 0.266  I/leading term: r=20: 1.0095-0.0065j  r=60: 1.0031-0.0021j

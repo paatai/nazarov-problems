@@ -43,7 +43,7 @@ No fatal issue and no issue that must be fixed. Five editorial remarks with exac
 | ★ Steps 1(b), 2(b)–(d), 3 | exit time δ_j²/32; clock tends to ∞; the bad times have upper density < 1/q for each branch; bound of f^{(k)} at good points; a planar Brownian motion does not hit 0 at a positive time | correct |
 | (12) corollary | F and G are quoted as on the sheet; "not in a line" (F) against "pole ⇒ line" (G) and Theorem Y; words of the source in Section 6 | correct |
 
-**Numerical test** (`outputs.txt`; finitely many poles in the place of E, F = z and F = z³+z², b = one large circle, multiple precision). D_b^F e^{−tw_0} and ∫_0^εe^{−rx}dR^F with the integers (5.1) were compared at rε = 10 and rε = 25: random poles with positive weights, even functions C (two points ζ_1, ζ_2 with the same critical value), functions with a critical point of order 3 on top. NUMRESULT The sign (6.2): negative in all 142 random configurations (3 to 8 poles) that have a pass of positive height, largest value −0.0031.
+**Numerical test** (`outputs.txt`; finitely many poles in the place of E, F = z and F = z³+z², b = one large circle, multiple precision). D_b^F e^{−tw_0} and ∫_0^εe^{−rx}dR^F with the integers (5.1) were compared at rε = 10 and rε = 25: random poles with positive weights, even functions C (two points ζ_1, ζ_2 with the same critical value), functions with a critical point of order 3 on top. 12 configurations (4 of each kind), 24 comparisons for each value: the relative difference is at most 2e-05 at rε = 10 (e^{−rε} = 4.5e-5) and at most 4e-12 at rε = 25 (e^{−rε} = 1.4e-11). So (A) and the integers (5.1) are confirmed, signs included, also for equal critical values and for order 3. The sign (6.2): negative in all 142 random configurations (3 to 8 poles) that have a pass of positive height, largest value −0.0031.
 
 ## 3. The three points that decide the validity, with my own derivation
 
@@ -55,7 +55,9 @@ because ω^ih^i = max(h^i,0), and ω^{i+1}h^i = 0 or h^i. The sum over several �
 
 **3.3. The pass is above ∂P̃.** All depends on constants ρ, a in Section 2 that do not depend on z. If they failed, there would be z^{(k)} with ρ = a = k; these points may tend to E or to ∞, and r_k = δ(z^{(k)}) may tend to 0 or ∞. The normalised measures have supports through 0 and points ζ_k at distance 1; a limit ν′ is in 𝒦, has the same entire γ, so a purely unrectifiable support, and Section 1 holds for it. The two domains and the curve c_0 found for ν′ serve for all large k by (0.2). So the constants exist. That 0 ∈ supp ν′ and that supp ν′ has area 0 (used for "sup p = ∞ near every point of supp ν′") need the lower bound in the AD-regularity; this is the place where the proof does not apply to the example of Jaye and Nazarov, which is not AD-regular.
 
-## 4. Remarks (all editorial; the proof does not depend on them)
+## 4. List of issues
+
+Fatal: none. To be fixed: none. Cosmetic (the proof does not depend on them; E1 is recommended):
 
 **E1 (Section 0.2, the words of the source; please enter).** The source asks for the condition ‖T_μ(1)‖_{L^∞(ℂ∖supp μ)} < ∞, the corollary speaks of L²(μ). Add after the proof of the corollary:
 > *The words of the source.* Jaye and Nazarov ask for an AD-regular measure μ, "supported on an unrectifiable set for which the conclusion of Theorem 1.1 holds", that is, M := ‖T_μ(1)‖_{L^∞(ℂ∖supp μ)} < ∞. For AD-regular μ this implies that T_K is bounded on L²(μ). Let x ∈ E = supp μ, 0 < ε ≤ diam E, and let T_ε1(x) be the integral of K(x−y) over |x−y| > ε. For z ∈ B(x,ε/4) the integrals of K(x−y) and of K(z−y) over |x−y| > ε differ by at most C; the mean over z ∈ B(x,ε/4) of the integral of 1/|z−y| over |x−y| ≤ ε is at most C; and E has area 0. So |T_ε1(x)| ≤ M+C for all x and ε. As K is odd, the T(1) theorem gives the boundedness on L²(μ). By the corollary μ is uniformly rectifiable, hence rectifiable. So there is no example, whether "unrectifiable" means "not rectifiable" or "purely unrectifiable".
@@ -84,3 +86,4 @@ The status paragraph and the remarks that name readers should be removed in a pu
 
 **(2) Novelty and credit.** Short search (four queries). The question is quoted as open in the source (2013/2018). P. Mattila's survey (arXiv:2112.00540, Sections 10.5 and 11.3) still notes that the example of Jaye and Nazarov is not AD-regular. V. Chunaev, J. Mateu and X. Tolsa (arXiv:1803.02854) characterise uniform rectifiability by k_t for t ∈ (−∞,−√2)∪(−t_0,∞], 0 < t_0 < 3/4; this leaves out t = −3/4. B. Jaye and T. Merchán (arXiv:2103.01155, Theorem 1.5) need, besides the boundedness, that certain α-numbers tend to 0. I found no paper with the statement of the corollary, so it seems to be new. Credit: the scheme "limits that are reflectionless must be flat" is due to Jaye and Nazarov (J. Eur. Math. Soc. 2019); the use of e^{tC}, of the highest pass and of the conjugation in (B) seems to be new.
 
+End: Tue Dec 29, 11:02 PM Pacific, 2026. Curated by Paata Ivanisvili
