@@ -1,0 +1,10 @@
+m=0.20  max(RHS-LHS)=-1.6543  mass in B(y,1)=0.2000
+m=0.22  max(RHS-LHS)=-1.2215  mass in B(y,1)=0.2200
+m=0.25  max(RHS-LHS)=-0.6008  mass in B(y,1)=0.2500
+m=0.27  max(RHS-LHS)=-0.1880  mass in B(y,1)=0.2700
+m=0.28  max(RHS-LHS)=0.0197  mass in B(y,1)=0.2800
+m=0.30  max(RHS-LHS)=0.4411  mass in B(y,1)=0.2981
+finer grids for m = 0.25 (atoms cost self-energy, so the values increase with the refinement)
+60 105 max = -0.5260
+90 150 max = -0.4939
+130 220 max = -0.4810

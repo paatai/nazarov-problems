@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+(1) dimension k+1, k = floor(s)+1:  min over l, eta of (del cos phi + xi sin phi)/del  [needed >= 0.5];  max phi  [claimed <= 3 pi/4 = 2.356]
+   minimum 1.0000 at (s, del, l, eta) = (2.99, 0.2488, 13, 1e-06);  max phi = 2.0237
+(2) dimension d itself, s about d/2, del = 0.01:
+   d =  12, s =   5.5: min =     1.000 (l = 5, eta = 1e-06), max phi - pi = -1.159
+   d =  16, s =   7.5: min =     1.000 (l = 5, eta = 1e-06), max phi - pi = -0.612
+   d =  19, s =   9.0: min =     1.000 (l = 5, eta = 1e-06), max phi - pi = -0.199
+   d =  20, s =   9.5: min =     1.000 (l = 5, eta = 1e-06), max phi - pi = -0.061
+   d =  22, s =  12.0: min =  -182.473 (l = 0, eta = 3.72), max phi - pi = +0.267
+   d =  24, s =  13.0: min =  -421.580 (l = 0, eta = 4.66), max phi - pi = +0.538
+   d =  30, s =  16.0: min = -1350.225 (l = 0, eta = 8.36), max phi - pi = +1.357
+   d =  40, s =  21.0: min = -3310.109 (l = 0, eta = 17.8), max phi - pi = +2.727
+   d =  60, s =  31.0: min = -8764.482 (l = 0, eta = 45.5), max phi - pi = +5.476
+   d = 100, s =  51.0: min = -26074.328 (l = 0, eta = 132), max phi - pi = +10.983

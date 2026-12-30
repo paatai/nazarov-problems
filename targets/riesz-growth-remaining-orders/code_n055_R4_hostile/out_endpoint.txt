@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+d =  20: min over s, angle, L of 1+2 sum k(nL)/k(0) = +0.0026 at s = 10.0, angle 0.35, L = 0.10; finite combs J = 10, 100, 1000: +0.5885 +0.0623 +0.0085
+d =  30: min over s, angle, L of 1+2 sum k(nL)/k(0) = +0.0005 at s = 16.0, angle 0.45, L = 0.10; finite combs J = 10, 100, 1000: +0.6318 +0.0642 +0.0068
+d =  34: min over s, angle, L of 1+2 sum k(nL)/k(0) = -0.0140 at s = 22.1, angle 0.96, L = 0.70; finite combs J = 10, 100, 1000: +0.1994 +0.0073 -0.0119
+d =  36: min over s, angle, L of 1+2 sum k(nL)/k(0) = -0.1293 at s = 23.4, angle 1.01, L = 0.85; finite combs J = 10, 100, 1000: +0.0847 -0.1079 -0.1272
+d =  40: min over s, angle, L of 1+2 sum k(nL)/k(0) = -0.4770 at s = 26.0, angle 1.06, L = 1.00; finite combs J = 10, 100, 1000: -0.2159 -0.4508 -0.4743
+d =  60: min over s, angle, L of 1+2 sum k(nL)/k(0) = -8.0577 at s = 39.0, angle 1.16, L = 1.45; finite combs J = 10, 100, 1000: -6.7768 -7.9296 -8.0449
+d = 100: min over s, angle, L of 1+2 sum k(nL)/k(0) = -854.0719 at s = 65.0, angle 1.32, L = 2.35; finite combs J = 10, 100, 1000: -752.5796 -843.9227 -853.0570

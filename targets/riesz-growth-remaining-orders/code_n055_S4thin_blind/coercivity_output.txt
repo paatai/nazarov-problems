@@ -1,0 +1,6 @@
+g 0.2 kappa 0.01 {'one': 673.0269, 'two': 694.7183, 'plate': 628.0021, 'ripple': 622.6498, 'small+large': 764.9675}
+g 0.2 kappa 0.1 {'one': 640.7507, 'two': 663.8905, 'plate': 598.2611, 'ripple': 594.3334, 'small+large': 739.8752}
+g 0.5 kappa 0.01 {'one': 898.1473, 'two': 927.4919, 'plate': 845.0721, 'ripple': 839.9029, 'small+large': 1023.4667}
+g 0.5 kappa 0.1 {'one': 837.1449, 'two': 867.6196, 'plate': 787.1683, 'ripple': 783.5539, 'small+large': 968.5565}
+g 0.8 kappa 0.01 {'one': 2030.5202, 'two': 2099.387, 'plate': 1941.0025, 'ripple': 1938.4205, 'small+large': 2330.0914}
+g 0.8 kappa 0.1 {'one': 1864.4975, 'two': 1934.0614, 'plate': 1778.4839, 'ripple': 1777.7472, 'small+large': 2169.6008}

@@ -1,0 +1,12 @@
+s 6 theta_1 0.01 min of (lhs-rhs)/(|v|^2|x|_r^{-2m}) = 2.167335553480466e-09   (should be >= 0 up to rounding)
+s 7 theta_1 0.01 min of (lhs-rhs)/(|v|^2|x|_r^{-2m}) = 5.379543835485064e-09   (should be >= 0 up to rounding)
+s 9 theta_1 0.01 min of (lhs-rhs)/(|v|^2|x|_r^{-2m}) = 2.3316357375292165e-09   (should be >= 0 up to rounding)
+s 14 theta_1 0.0005 min of (lhs-rhs)/(|v|^2|x|_r^{-2m}) = 3.958449068618248e-10   (should be >= 0 up to rounding)
+6 g_s 3.103448275862069 kappa 4.0 beta 4.5 improved 3.0303030303030303
+7 g_s 3.5714285714285716 kappa 4.0 beta 5.0 improved 3.5714285714285716
+8 g_s 4.052631578947368 kappa 4.5 beta 5.75 improved 4.105769230769231
+9 g_s 4.54054054054054 kappa 5.0 beta 6.5 improved 4.634920634920635
+10 g_s 5.032258064516129 kappa 5.5 beta 7.25 improved 5.16
+11 g_s 5.526315789473684 kappa 6.0 beta 8.0 improved 5.681818181818182
+12 g_s 6.021897810218978 kappa 6.5 beta 8.75 improved 6.200980392156863
+s=6: 60/19, 78/25, 90/29 = 3.1578947368421053 3.12 3.103448275862069

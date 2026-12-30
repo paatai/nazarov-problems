@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+12 5.5 kappa_R 1.60  min J/h' = 10.1610 (one cluster 10.3247), negative cases 0
+12 7.5 kappa_R 1.60  min J/h' = 35.0482 (one cluster 35.3480), negative cases 0
+13 7.0 kappa_R 1.60  min J/h' = 26.4394 (one cluster 27.1835), negative cases 0
+14 8.0 kappa_R 1.60  min J/h' = 51.4135 (one cluster 52.4737), negative cases 0
+15 8.5 kappa_R 1.60  min J/h' = 73.9658 (one cluster 74.3322), negative cases 0
+15 6.2 kappa_R 1.60  min J/h' = 17.1666 (one cluster 17.2287), negative cases 0
+20 4.5 kappa_R 1.60  min J/h' = 5.8170 (one cluster 5.9343), negative cases 0
+20 5.0 kappa_R 1.60  min J/h' = 8.0854 (one cluster 8.2792), negative cases 0
+40 4.9 kappa_R 1.60  min J/h' = 8.0180 (one cluster 8.1881), negative cases 0
+40 5.0 kappa_R 1.60  min J/h' = 8.6214 (one cluster 8.7658), negative cases 0

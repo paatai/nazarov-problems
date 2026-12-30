@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+s = 5.5, zeta = 0.0625, C = 1e+03, iteration (4.9) converges for kappa = 2^-65536 (Lambda = 272)
+s = 5.5, zeta = 0.0625, C = 1e+03, iteration (5.8) converges for kappa = 2^-32768 (Lambda = 184)
+s = 5.5, zeta = 0.0625, C = 1e+08, iteration (4.9) converges for kappa = 2^-65536 (Lambda = 272)
+s = 5.5, zeta = 0.0625, C = 1e+08, iteration (5.8) converges for kappa = 2^-32768 (Lambda = 184)
+s = 5.5, zeta = 0.0050, C = 1e+03, iteration (4.9) converges for kappa = 2^-8388608 (Lambda = 3308)
+s = 5.5, zeta = 0.0050, C = 1e+03, iteration (5.8) converges for kappa = 2^-4194304 (Lambda = 2208)
+s = 5.5, zeta = 0.0050, C = 1e+08, iteration (4.9) converges for kappa = 2^-8388608 (Lambda = 3308)
+s = 5.5, zeta = 0.0050, C = 1e+08, iteration (5.8) converges for kappa = 2^-4194304 (Lambda = 2208)
+s = 10.5, zeta = 0.0100, C = 1e+03, iteration (4.9) converges for kappa = 2^-8388608 (Lambda = 3162)
+s = 10.5, zeta = 0.0100, C = 1e+03, iteration (5.8) converges for kappa = 2^-4194304 (Lambda = 2114)
+s = 10.5, zeta = 0.0100, C = 1e+08, iteration (4.9) converges for kappa = 2^-8388608 (Lambda = 3162)
+s = 10.5, zeta = 0.0100, C = 1e+08, iteration (5.8) converges for kappa = 2^-4194304 (Lambda = 2114)
+H9, s = 11/2: minimum of log M/log T = 89/28 = s/2+3/(2(s-2)), at a = T^-1, t = T^9/14, t^2/T = T^2/7
+H9, s = 13/2: minimum of log M/log T = 43/12 = s/2+3/(2(s-2)), at a = T^-1, t = T^11/18, t^2/T = T^2/9
+H9, s = 21/2: minimum of log M/log T = 369/68 = s/2+3/(2(s-2)), at a = T^-1, t = T^19/34, t^2/T = T^2/17
+H9, s = 41/2: minimum of log M/log T = 1529/148 = s/2+3/(2(s-2)), at a = T^-1, t = T^39/74, t^2/T = T^2/37
+exponents in 6.2 (second regime), 7.2 (energy bound), 4.3: fine for all gamma in (0,1)

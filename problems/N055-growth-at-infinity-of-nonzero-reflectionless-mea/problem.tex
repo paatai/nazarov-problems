@@ -36,7 +36,7 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583, DOI~10.4171/JEMS/844; arXiv:1507.08329; \S10 ``Behaviour at Infinity'', Question~10.4, p.~28 (context p.~25) \cite{JN19}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer to Question~10.4 is yes for every $s\in(1,d-1)$, integer or not, except for $s=3$, for the non-integer $s\in(4,d-3)$ if $d\ge12$, and for the integers $s\in(5,d-3)$ if $d\ge20$; for these it is open} \textbf{(30~December 2026).} In particular it is yes for all $s\ne3$ if $d\le11$, and for $s\le4$, $s\ne3$, in every dimension. (For $1<s<\frac43+\eta_d$, for $s$ slightly larger than an integer in the cases of Theorem~IV on the sheet of problem N052, and for $s$ slightly smaller than $d-1$, there is no nonzero measure of this kind.) Along a sequence of radii $R\to\infty$ the bound $\mu(B(0,R))\ge R^{s/2+\varepsilon}$ holds for every $s\in(1,d-1)$, integer or not, with some $\varepsilon=\varepsilon(s)>0$; for $s=2$ this is true for every $\varepsilon\le\frac13$. For all large $R$ and the orders that are left we have only smaller exponents: $\mu(B(0,R))\ge cR^b$ for $s=3$ with $b=\frac43$, and for the others with an explicit $b=b(s)>0$. Open: the exponent $\frac s2+\varepsilon$ for all large $R$ for the orders that are left; the strong form $\varepsilon=\frac s2$ --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- \textbf{solved: yes, for all $s\in(1,d-1)$, integer or not, with an $\varepsilon>0$ that depends only on $d$ and $s$. The strong form $\varepsilon=\frac s2$ (growth like $R^s$), in which the authors are especially interested, is open.} (30~December 2026.) So every nonzero $\Lambda$-nice reflectionless measure $\mu$ for the $s$-Riesz transform satisfies $\mu(B(0,R))\ge R^{\frac s2+\varepsilon}$ for all sufficiently large $R$, where $\varepsilon=\varepsilon(d,s)$ does not depend on $\mu$ and $\Lambda$; explicit exponents are in the table in the section \emph{Our progress} below. The label is a judgment: a panel of three readers voted 3 to 0 for it.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -45,8 +45,9 @@ The growth of a reflectionless measure at infinity is something we do not yet un
 
 [\dots]
 
-\textbf{Question 10.4.} Suppose that $\mu$ is a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform with $s\in(1,d-1)$. If $\mu\neq0$, does there exist $\varepsilon>0$ such that
-\[\mu(B(0,R))\geq R^{\frac{s}{2}+\varepsilon}\ \text{ for all sufficiently large } R>0?\]
+\textbf{Question 10.4.} \emph{Suppose that $\mu$ is a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform with $s\in(1,d-1)$. If $\mu\neq0$, does there exist $\varepsilon>0$ such that}
+\[\mu(B(0,R))\geq R^{\frac{s}{2}+\varepsilon}\ \textit{ for all sufficiently large } R>0?\]
+
 We would be especially interested if one could answer this question with $\varepsilon=\frac{s}{2}$.
 \end{quote}
 \noindent\hfill --- \cite[\S10, pp.~25 and 28]{JN19}
@@ -63,355 +64,113 @@ For integer $s$ the flat measures $c\,\mathcal H^s|_L$ are reflectionless and ha
 \item \emph{Lemma~10.1} \cite{JN19}: if $\mu$ is reflectionless for a CZO $T$, \emph{uniformly diffuse at infinity} (for every $\eta>0$ there is $\delta>0$ with $\frac{1}{\mu(B(0,R))}\iint_{x,y\in B(0,R),\,|x-y|<\delta R}\frac{d\mu(y)\,d\mu(x)}{R|x-y|^{s-1}}<\eta$ for all large $R$), and $\int(1+|x|)^{-s}\,d\mu(x)<\infty$, then $\langle T(\varphi\mu),1\rangle_\mu=0$ for \emph{all} $\varphi\in\operatorname{Lip}_0(\R^d)$, not only those of $\mu$-mean zero. Uniform diffuseness holds, e.g., under finite energy $\iint|x-y|^{1-s}d\mu\,d\mu<\infty$.
 \item \emph{Proposition~10.2} \cite{JN19}: for every $s\in(0,d)$, the only reflectionless measure for the $s$-Riesz transform with $\iint|x-y|^{1-s}\,d\mu(x)\,d\mu(y)<\infty$ is the zero measure (test Lemma~10.1 with $\varphi(x)=x_j$ and sum over $j$).
 \item \emph{Remark~10.3} \cite{JN19}: the arcsine measure $\frac1\pi(1-x_1^2)^{-1/2}\chi_{[-1,1]}(x_1)\,dm_1(x_1)$ on a line in $\R^2$ has vanishing principal-value $1$-Riesz transform on its support (recalled from \cite{MPoV08}) but is not reflectionless, by Proposition~10.2.
-\item \emph{What is known about growth:} beyond these remarks, the literature gives no power-type lower bound for $\mu(B(0,R))$ valid for all large $R$ for nonzero reflectionless measures when $1<s<d-1$ (for ours see the section \emph{Our progress}). For $s\in(d-1,d)$ all such measures vanish, and also for $s\in(0,1)$ if the $s$-Riesz transform is bounded on $L^2(\mu)$ (see problem N052, also for $1<s<\frac43+\eta_d$, for $s$ slightly larger than an integer and for $s$ slightly smaller than $d-1$).
+\item \emph{What is known about growth:} beyond these remarks, the literature gives no power-type lower bound for $\mu(B(0,R))$ valid for all large $R$ for nonzero reflectionless measures when $1<s<d-1$ (for ours see the section \emph{Our progress}). For $s\in(d-1,d)$ all such measures vanish, and also for $s\in(0,1)$ if the $s$-Riesz transform is bounded on $L^2(\mu)$ (see problem N052, also for $1<s<\frac43+\eta_d$, for $s$ slightly larger than an integer $n$ if the pair $(n,d)$ satisfies the condition of Theorem~IV there, for example if $2\le n\le d-2$ and $d\le11$, and for $s$ slightly smaller than $d-1$).
 \item \emph{Most recent confirmation of openness:} the source \cite{JN19} (2019) is the latest statement found; none of the 15 works citing \cite{JN19} addresses Question~10.4 (openness check, 2026-12-06), and new searches on 22 December 2026 found nothing on it.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+verified (passed hostile audit and blind reconstruction) --- solved, in the form with some $\varepsilon>0$ in which the question is asked. The strong form $\varepsilon=\frac s2$, in which the authors are especially interested, is open.
 
-\subsection*{All large radii}
-The results of this subsection were obtained on 30~December 2026. They concern Question~10.4 as it is printed, for all large $R$, and not only for a sequence of radii.
+\subsection*{Question 10.4: all large radii}
 
 \begin{theorem*}
-Let $d\ge3$, $1<s<d-1$ and $s\ne3$. Suppose that $s\le4$, or $s\ge d-3$, or $d\le11$, or that $s$ is an integer and $s=5$ or $d\le19$. There is $\varepsilon=\varepsilon(d,s)>0$ such that every $\Lambda$-nice reflectionless measure $\mu\ne0$ for the $s$-Riesz transform in $\R^d$ satisfies
+Let $d\ge3$ and $1<s<d-1$. There is $\varepsilon=\varepsilon(d,s)>0$ such that every $\Lambda$-nice reflectionless measure $\mu\ne0$ for the $s$-Riesz transform in $\R^d$ satisfies
 \[
 \lim_{R\to\infty}R^{-\frac s2-\varepsilon}\mu(B(0,R))=\infty .
 \]
 \end{theorem*}
-\noindent\emph{So for these $d$ and $s$, integer or not, the answer to Question~10.4 is yes.} In dimensions $d\le11$ the only order that is left is $s=3$. The radius from which on the bound holds depends on $\mu$. For $s\le\frac43$ there is no such $\mu$ (problem N052). For the other $s$ in the theorem $R^{-g}\mu(B(0,R))\to\infty$ holds for every $g<g_{\max}$, where
-\[
-g_{\max}=\frac{3s^2-4s+4}{6s-5}\ \ \bigl(\tfrac43<s<2\bigr),\qquad g_{\max}=\frac{s^2-2s+2}{2s-3}\ \ (2<s<3),
-\]
-\[
-g_{\max}=\frac{2s-1}3\ \ (s>3\text{ not an integer}),\qquad g_{\max}=\frac{2(s-1)}3\ \ (s\ge5\text{ an integer}),
-\]
-and $g_{\max}=1+\varepsilon(d)$ for $s=2$ and $g_{\max}=2+\varepsilon(d)$ for $s=4$, with numbers $\varepsilon(d)>0$ that are not explicit. For $s=3$, $d\ge5$, the same proof gives only $g_{\max}=\frac43+\varepsilon(d)$; this is less than $\frac s2=\frac32$, but more than the exponent $1$ that was known. (For $3<s<\frac{11}3$ and for $4<s<\frac{13}3$, if $d\le11$ or $s\ge d-3$, one can take the larger number $g_1(s)=\frac{3s+(s-1)u}{3+2u}$ with $u=3s-2\lceil s\rceil$; for $s<3$ this is the number above.)
+\noindent\emph{So the answer to Question~10.4 is yes for all $s\in(1,d-1)$, integer or not, and all $d\ge3$:} we have $\mu(B(0,R))\ge R^{\frac s2+\varepsilon}$ for all $R\ge R_0$. The number $\varepsilon$ depends only on $d$ and $s$, not on $\mu$ and $\Lambda$; the radius $R_0$ depends on $\mu$. The last sentence of the question asks for $\varepsilon=\frac s2$. \emph{This strong form stays open.}
+
+For $s\le\frac43$ there is no such $\mu$ (problem N052). For the other $s$ we have $R^{-g}\mu(B(0,R))\to\infty$ for every $g<g(s)$ with the numbers $g(s)>\frac s2$ in the table. ``I'' and ``II'' are the two papers with the proofs, which are named at the end of this section. The numbers $\varepsilon$ in the table are positive and not explicit.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{llll}
+\hline
+order $s$&$g(s)$, every dimension&larger number in some cases&proof\\
+\hline
+$\frac43<s<2$&$\frac{3s^2-4s+4}{6s-5}$&&I\\
+$s=2$&$1+\varepsilon$&&I\\
+$2<s<3$&$\frac{s^2-2s+2}{2s-3}$&&I\\
+$s=3$&$\frac{41}{27}=\frac32+\frac1{54}$&&II\\
+$3<s<5$, $s\ne4$&$\frac{2s-1}3$&&I, II\\
+$s=4$&$2+\varepsilon$&&I, II\\
+$s\ge5$, $s\in\Z$&$\frac s2+\frac3{s^2-7}$&$\frac{2(s-1)}3$ if $s\ge d-3$ or $d\le19$&II, I\\
+$s>5$, $s\notin\Z$&$\frac s2+\frac3{2(s-2)}$&$\frac{2s-1}3$ if $s\ge d-3$ or $d\le11$&II, I\\
+\hline
+\end{tabular}
+\end{center}
+\noindent (For $3<s<\frac{11}3$ and $4<s<\frac{13}3$, if $d\le11$ or $s\ge d-3$, one can take the larger number $\frac{3s+(s-1)u}{3+2u}$ with $u=3s-2\lceil s\rceil$; for $s<3$, $s\ne2$, this is the number in the table.) The numbers $g(s)$ are what the proofs give; we do not think that they are optimal.
 
 % CHECKS-BEGIN
-\noindent(Checks, 30~December 2026: every case of the theorem has passed a hostile audit and a blind reconstruction. For non-integer $s>\frac{13}3$ the blind reconstruction gives the answer yes with a smaller exponent, $g_1(s)$; the exponent $\frac{2s-1}3$ was derived again in both audits of the paper. The paper has passed two independent paper audits.)
+\noindent(\emph{How it was checked, 30~December 2026.} Every case of the theorem has passed a hostile audit and a blind reconstruction: a reader who had not seen the proof proved the statement again. In most cases this reader had only the statement. Only at level~2, that is, with the statements of the key lemmas given, but not their proofs, were reconstructed: the case $s=2$; the thinness in step~2 in high dimensions; and the case of the non-integer $s\in(5,d-3)$ with $d\ge20$. In this last case three readers proved the main step, the exclusion of planes in step~4; one of them had a hint for one lemma, the other two had none. The theorem on $\R^4$ for $s=3$ was proved by two readers, by one of them at level~2, and by the other one from the statement alone, but with a computer for one inequality. Two estimates of paper~I that are used for $s=3$ were proved again by a reader who had read paper~I before. The panel did not check the proofs again.)
 % CHECKS-END
 
-\medskip\noindent\emph{Main ideas of the proof.} Let $k=\lceil s\rceil$, $\theta(x,r)=r^{-s}\mu(B(x,r))$, and suppose that $\mu(B(0,T))\le C_*T^g$ for some large radius $T$. Nothing is assumed about other radii.
+\medskip\noindent\emph{Main ideas of the proof.} Let $k=\lfloor s\rfloor+1$ and $\theta(x,r)=r^{-s}\mu(B(x,r))$, let $0\in\operatorname{supp}\mu$, and suppose that $M=\mu(B(0,T))\le C_*T^g$ for some large radius $T$. Nothing is assumed about other radii.
 \begin{itemize}
-\item[1.] \emph{The density cannot grow too fast towards small scales.} There is a number $A<1$ such that for all points $x$ in question and $r\le R$ the density $\theta(x,r)$ is at most $C(R/r)^A$ times the density at the scale $R$, up to the influence of the part of $\mu$ far from $B(x,R)$, which is controlled. This comes from quadratic forms that are positive: for non-integer $s<3$ from the cubic identity of the first Theorem below; for $s=2$ from the square function in the subsection on $1<s\le3$; for $s>3$ from two forms together, one for the pair of kernels $x|x|^{-s-1}$ and $x|x|^{-s+b-1}$ with $0<b<2$, which controls the mean of the density over a ball, and Eilertsen's form with one fixed centre \cite{Eil01}, which controls the density at the centre. The conditions on $d$ come from here; for non-integer $s\in(4,d-3)$ and $d\ge12$ the bound for the mean that is available is too weak for step~4. At $x\in\operatorname{supp}\mu$ and $r=1$ this gives a lower bound for the density at the scale $R$. We use it at a scale $R$ that is much smaller than $T$.
-\item[2.] \emph{Inner cluster and far field.} Let $M=\mu(B(0,T))$ and $a=\int_{|y|\ge T/8}|y|^{-s-1}d\mu(y)\le C/T$. The charges at distance at least $T/8$ act near $0$ like the field $q+\mathbf Dx+O(a|x|^2/T)$ with $\mathbf D=\int_{|y|\ge T/8}|y|^{-s-1}\bigl(I-(s+1)\frac{yy^{\mathsf T}}{|y|^2}\bigr)d\mu(y)$. At the radius $t=(M/a)^{1/(s+1)}$ this field and the density have the same size. If $t$ is comparable with $T$, step~1 is enough.
-\item[3.] \emph{The cluster is thin.} On $\operatorname{supp}\mu$ near $0$ the total far field is at most $C\,at$: where it is stronger, it pushes the charges in one direction, and the density is too small to hold them. Let $s$ be not an integer. The sum of the $k+1$ smallest eigenvalues of $\mathbf D$ is at least $(k-s)a>0$. So there is a $k$-dimensional subspace $L$ such that the field expands in all directions orthogonal to $L$. The repulsion between the charges expands, too, and only the quadratic part of the field can hold a charge. Hence $\operatorname{supp}\mu\cap B(0,t)$ lies in the $\frac{Ct^2}T$-neighbourhood of $L$. One proves this with the test field $\Psi_+\nabla\Psi$, $\Psi(x)=|x_N-b_0|-\frac1T(C_1|x_L|^2+C_2t^2)$, where $x_L$ and $x_N$ are the components of $x$ in $L$ and $L^\perp$, and $b_0\in L^\perp$ is the point where the linear part of the field vanishes.
-\item[4.] \emph{A Liouville theorem on $\R^k$.} Between the scales $\frac{t^2}T$ and $t$ the measure looks like a measure on $\R^k$, $k-1<s\le k$. A measure $\nu$ on $\R^k$ whose Riesz transform vanishes on $\nu$ in the weak sense and whose density decreases like a power, $\nu(B(p,r))\le C\rho^{-\lambda}(\rho/r)^Ar^s$ for $|p|\le\rho$, $r\le\rho$, with some $\lambda>0$ and $A<1$, is zero, if it satisfies in addition an energy bound of the type of step~1. Formally, a component $v$ of $K*\nu$ satisfies $(-\Delta)^{(k+1-s)/2}v=c\,\partial\nu$ with a directional derivative of $\nu$ on the right, and $v=0$ on $\operatorname{supp}\nu$; so $|v|$ is subharmonic for this fractional Laplacian. It tends to $0$ in the mean at infinity, so $v=0$ and $\nu=0$. The regularity of $\nu$ that is needed comes from the identity in the first Theorem, first with exponents $\kappa$ below and then with exponents slightly above $2(k-s)$. The Liouville theorem shows that $\theta(0,\cdot)$ cannot be much larger at the scale $\frac{t^2}T$ than at the scale $t$, where it is $at$.
-\item[5.] \emph{The end for non-integer $s$.} Step~1 at the radius $\frac{t^2}T$ gives $c\le T^{o(1)}\,at\,(\frac{t^2}T)^A$. With $a\le C/T$ this is $M\ge T^{g(s,A)-o(1)}$ with $g(s,A)=\frac{s+A(s-1)}{1+2A}$, and $g(s,A)>\frac s2$ if $2A<s$. For $A=1$ it is $\frac{2s-1}3$.
-\item[6.] \emph{Integers $s=k$.} Then only the sum of the $k+2$ smallest eigenvalues of $\mathbf D$ is known to be positive, and the cluster is thin around a subspace of dimension $k+1$, in which the $(k+1)$-st eigenvalue $a_2\ge0$ may be small. If it is not too small, one repeats steps 3--5 inside this subspace, at a larger scale. If it is very small, the far field varies very little on the cluster, and step~1 at a suitable scale gives the exponent $\frac{2(s-A)}{2+A}$. For $A=1$ this is $\frac{2(s-1)}3$: more than $\frac s2$ for $s\ge5$, equal to it for $s=4$, and less for $s=3$; this is why $s=3$ is left. For $s=4$, and in a similar way for $s=2$, it decides that $A$ in step~1 is a little smaller than the number that the quadratic forms give directly.
+\item[1.] \emph{Inner cluster and far field.} Let $a=\int_{|y|\ge T/8}|y|^{-s-1}d\mu(y)\le C/T$. The charges at distance at least $T/8$ act near $0$ like the field $q+\mathbf Dx+O(a|x|^2/T)$ with $\mathbf D=\int_{|y|\ge T/8}|y|^{-s-1}\bigl(I-(s+1)\frac{yy^{\mathsf T}}{|y|^2}\bigr)d\mu(y)$. At the radius $t=(M/a)^{1/(s+1)}$ this field and the density of the cluster have the same size, about $at$. If $t$ is comparable with $T$, step~5 alone gives the result.
+\item[2.] \emph{The cluster is thin.} The sum of the $k+1$ smallest eigenvalues of $\mathbf D$ is at least $(k-s)a>0$. So there is a $k$-dimensional subspace such that the field expands in all directions orthogonal to it. The repulsion between the charges expands, too, and only the quadratic part of the field can hold a charge. Hence for $t\le r\ll T$ the set $\operatorname{supp}\mu\cap B(0,r)$ lies in the $T^{o(1)}\frac{r^2}T$-neighbourhood of a $k$-plane. For this one needs a bound for the potential $\int|x-y|^{1-s}d\mu(y)$. In high dimensions we prove it only in the mean: for a typical point, at almost every scale, the energy comes from pairs of points that are much closer to each other than to this point, and for such pairs the quadratic form with one fixed centre is positive in every dimension. If $s$ is an integer, then $k=s+1$, and $\mathbf D$ may be small on the $k$-plane. If it is not too small, the same argument inside the plane gives an $s$-plane, at a larger scale. If it is very small, the far field varies very little on the cluster, and the density can be estimated already at a larger scale; this is the worst case in step~6.
+\item[3.] \emph{The energy does not concentrate.} Between the scales $\frac{t^2}T$ and $t$ the measure looks like a measure on $\R^k$. Suppose that a fixed part of its energy sits at much smaller scales. A blow-up at the scale of concentration gives a nonzero measure on $\R^k$ whose Riesz transform vanishes on it and whose density is almost $O(1/r)$ at infinity. Positive quadratic forms in $\R^{k+1}$, where they are always available, exclude such measures. So nothing is lost if one passes to the limit at the scales between $\frac{t^2}T$ and $t$.
+\item[4.] \emph{Liouville theorems.} A measure $\nu$ on $\R^k$, $k-1<s\le k$, whose Riesz transform vanishes on $\nu$ in the weak sense and whose density tends to $0$ at infinity like a power, is zero, if it satisfies in addition an energy bound at small scales. Formally, a component $v$ of $K*\nu$ satisfies $(-\Delta)^{(k+1-s)/2}v=c\,\partial\nu$, and $v=0$ on $\operatorname{supp}\nu$; so $|v|$ is subharmonic for this fractional Laplacian, it tends to $0$ in the mean at infinity, and $v=0$. The energy bound follows from positive forms if $s<4$ or if $s$ is an integer. For the other $s$ one has to exclude that $\mu$ looks like a plane of dimension $\lfloor s\rfloor$ at some scale. Near such a plane the distances from the plane would improve from scale to scale, $\mu$ would stay close to such planes at smaller and smaller scales, and its density would tend to infinity; but $\mu$ is nice. For $s=3$ one needs also a theorem on $\R^4$: a measure whose $3$-Riesz transform vanishes on it and whose density is at most $Cr^{-3/4}$ at infinity is zero, if it satisfies in addition a mild condition at small scales. Its proof looks at the potential near a point where its growth is almost maximal, and ends with a computation for functions of one variable. The result of this step is that $\theta(0,\cdot)$ cannot grow, or not too fast, between the scales $t$ and $\frac{t^2}T$.
+\item[5.] \emph{A lower bound for the density.} Positive quadratic forms give $c\le h^A\,\mathcal E(h)$ for $h\ge1$, where $\mathcal E(h)$ is the density at $0$ at the scale $h$, together with the energy and the field at this scale. Here $A<1$ if $s\le5$, or $s\ge d-3$, or $d\le19$, and $A=\frac{s-3}2$ for $s>5$ in every dimension; the last number belongs to the test field $|x|^{-4}x$. We use this at $h=\frac{t^2}T$.
+\item[6.] \emph{The count.} For non-integer $s$ we get $c\le T^{o(1)}\,at\,(\frac{t^2}T)^A$. With $a\le C/T$ this is $M=at^{s+1}\ge T^{g-o(1)}$, $g=\frac{s+A(s-1)}{1+2A}$. For $A=1$ this is $\frac{2s-1}3$. For integers $s$ the worst case is that $\mathbf D$ is very small on the plane in step~2. Then the density is about $\frac{at_3^2}T$ at the scale $t_3=(t^{s+1}T)^{1/(s+2)}$, and between $t_3$ and $\frac{t^2}T$ it may grow, but not faster than $r^{-1}$, and for $s=3$ not faster than $r^{-3/4}$.
 \end{itemize}
 
-\noindent\emph{Novelty and credit.} The theorem is new as far as we can tell (searches on 29 and 30~December 2026). The cubic identity is that of the first Theorem below. The positivity of the form with one fixed centre is due to Eilertsen \cite{Eil01} for $s\le5$ and for $s\ge d-3$; for $d\le19$ it is proved in the paper on the second Theorem below. For nice measures, that is, for $A=0$, and non-integer $s$ the Liouville theorem of step~4 and the use of the maximum principle in its proof are due to Jaye and Nazarov: there is no nonzero nice reflectionless measure in $\R^k$ for $k-1<s<k$ \cite[Proposition~3.3]{JN19}.
+\noindent\emph{Novelty and credit.} The theorem is new as far as we can tell (searches on 29 and 30~December 2026). The question and the theory of reflectionless measures are due to Jaye and Nazarov \cite{JN18,JN19}; we use in particular their weak form of the equation and the fact that nonzero reflectionless measures have infinite energy. The positivity of the form with one fixed centre in the limiting case is a theorem of Eilertsen \cite{Eil01} for $s\le5$ and for $s\ge d-3$; he also showed that it fails for signed measures if $5<s<d-3$ and $d$ is large. For nice measures and non-integer $s$ the Liouville theorem on $\R^k$ and the use of the maximum principle in its proof are due to Jaye and Nazarov \cite[Proposition~3.3]{JN19}. That distances from a plane improve from scale to scale is a classical idea in the regularity theory of minimal surfaces. The other forms were found in the work on the problems N041 and N052.
 
-\subsection*{The first result, for all large radii and along a sequence of radii}
+\subsection*{Along a sequence of radii}
+The exponents that we know along some sequence of radii are larger than those in the table. These results are from 28 and 29~December 2026.
 
 \begin{theorem*}
-Let $s\in(1,d-1)$ be not an integer, let $k=\lceil s\rceil$, and suppose that $s\le3$, or $s\ge d-3$, or $d\le11$. Let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$. Then
+Let $d\ge3$, $1<s<d-1$, and let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$. Then $\displaystyle\limsup_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ in the following cases.
 \begin{itemize}
-\item[\textup{(a)}] $\displaystyle\lim_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ for every $g<\dfrac{2k}{3s+3-2k}$;
-\item[\textup{(b)}] $\displaystyle\limsup_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ for every $g\le\dfrac{2k}3$.
+\item[\textup{(a)}] $s\notin\Z$, $s\le3$ or $s\ge d-3$ or $d\le11$, and $g\le\frac23\lceil s\rceil$.
+\item[\textup{(b)}] $s\le3$, and $g\le\frac{2s}3$. For $s=2$ this gives radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{4/3}$.
+\item[\textup{(c)}] $s>2$, $s\le5$ or $s\ge d-3$ or $d\le19$, and $g<s-1$.
+\item[\textup{(d)}] $5<s<7$ and $g<\frac{s+3}2$, or $s\ge7$ and $g<\frac{3s-1}4$, in every dimension.
 \end{itemize}
 \end{theorem*}
-\noindent For $1<s<\frac43+\eta_d$, for $n<s<n+\eta(n,d)$ with the pairs $(n,d)$ of Theorem~IV on the sheet of problem N052, and for $d-1-\eta(d)<s<d-1$, the theorem is empty: by Theorems~I, IV and~V on that sheet there is no such $\mu$. (The positive numbers $\eta_d$, $\eta(n,d)$ and $\eta(d)$ are not explicit.) For $\frac43<s<2$ the exponents are $\frac4{3s-1}$ in (a) and $\frac43$ in (b). The exponents $g_{\max}$ above are larger than the one in (a). Theorems~II and~III on the sheet of problem N052 describe $\mu$ at small scales: for $\mu$-almost every $x$ we have $\mu(B(x,r))=o(r^t)$ as $r\to0$ for every $t<k$, and in the normalization $r^{-k}$ the measure approaches the set of multiples of $\mathcal H^k$ on $k$-planes (the multiple may tend to $0$).
-
-\begin{corollary*}
-Let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$, $d\ge3$.
-\begin{itemize}
-\item[\textup{(i)}] Suppose that $1<s<\frac{1+\sqrt{97}}6$, or $2<s<\frac{1+\sqrt{17}}2$, or $d\le11$ and $3<s<\frac{5+\sqrt{217}}6$, and that $s<d-1$. Then there is $\varepsilon>0$, depending only on $s$, with $\mu(B(0,R))\ge R^{s/2+\varepsilon}$ for all large $R$. So the answer to Question~10.4 is yes for these $s$.
-\item[\textup{(ii)}] For all $s$ in the Theorem there are $\varepsilon>0$, depending only on $s$, and radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{s/2+\varepsilon}$.
-\end{itemize}
-\end{corollary*}
-\noindent Indeed $\frac{2k}{3s+3-2k}>\frac s2$ if and only if $3s^2+(3-2k)s-4k<0$. For $k=2,3,4$ this gives the three intervals, and for $k\ge5$ no $s\in(k-1,k)$ satisfies it. Moreover $\frac{2k}3>\frac s2$ for all $s$, since $k>s$.
-
-\medskip\noindent\emph{Main ideas of the proof.} The method is explained in steps (i)--(vi) on the sheet of problem N052. It uses an identity for $\int(K*\rho)\cdot(K'*\rho)\,\rho\,dx$, where $K(x)=x|x|^{-s-1}$, $K'(x)=x|x|^{-s-\kappa-1}$ and $0<\kappa<2(k-s)$: this integral is an average of non-negative quadratic forms. Let $M(R)=\mu(B(0,R))$, let $\nu=\chi_R\mu$ with a smooth cut-off $\chi_R$ ($\chi_R=1$ on $B(0,R)$, $\chi_R=0$ off $B(0,2R)$), and let
+\noindent (a) uses an identity for $\int(K*\rho)\cdot(K'*\rho)\,\rho\,dx$ with $K(x)=x|x|^{-s-1}$ and $K'(x)=x|x|^{-s-\kappa-1}$, $0<\kappa<2(\lceil s\rceil-s)$, which is an average of nonnegative quadratic forms; see steps (i)--(vi) on the sheet of problem N052. (b) uses the same identity for a slightly negative $\kappa$ and the limit $\kappa\to0$; then no error from a mollification appears, and integers are admitted. (c) and (d) use a virial inequality: for $X_p(x)=|x-p|^{-\kappa}(x-p)$
 \[
-I(R)=\iint_0^\infty\Bigl(\frac{\nu(B(x,r))}{r^s}\Bigr)^2\frac{dr}{r^{1+\kappa}}\,d\nu(x) .
+Q_p(\nu)=\iint\bigl(X_p(x)-X_p(y)\bigr)\cdot K(x-y)\,d\nu(x)\,d\nu(y)\ge\eta\iint(|x-p||y-p|)^{-\kappa/2}|x-y|^{1-s}\,d\nu(x)\,d\nu(y)
 \]
-\begin{itemize}
-\item \emph{A lower and an upper bound.} Since $\mu\ne0$, we have $I(R)\ge c>0$ for all large $R$, with $c$ depending on $\mu$. On the other hand, the steps (i)--(v) on the sheet of problem N052 show that $I(R)$ is finite and at most $CM(2R)R^{-\kappa}$.
-\item \emph{Part (a).} If $M(2R)$ is much smaller than $R^s$, then the pairs of points at distance at least $\eta R$ contribute less to the bound. Splitting the scales at $\eta R$ and choosing $\eta$ optimally one gets
-\[
-0<c\le I(R)\le C\,M(2R)\,R^{-\kappa}a^{\frac{2-\kappa}{s+1}}\Bigl(1+\log\frac1a\Bigr)^2,\qquad a=\min\Bigl\{1,\frac{M(2R)}{R^s}\Bigr\} .
-\]
-If $M(2R_j)\le CR_j^g$ for some $R_j\to\infty$, this is impossible for $g<\frac{\kappa+2s}{s+3-\kappa}$. As $\kappa\to2(k-s)$ the last number tends to $\frac{2k}{3s+3-2k}$.
-\item \emph{Part (b), $g<\frac{2k}3$.} Suppose that $M(R)\le C_1R^g$ for all $R\ge1$, with $g<s$. Then $\int(1+|y|)^{-s}\,d\mu(y)<\infty$. So the Riesz transform of $\mu$ needs no renormalization at infinity, and it vanishes on $\mu$ in the weak sense. This improves the bound to
-\[
-I(R)\le C\eta^2I(4R)+C_\eta R^{3g-2s-\kappa}\qquad(R\ge1,\ 0<\eta\le1) .
-\]
-If $3g<2s+\kappa$, then iteration with a small fixed $\eta$ gives $I(R)\to0$, a contradiction. As $\kappa\to2(k-s)$ the condition becomes $g<\frac{2k}3$.
-\item \emph{Part (b), $g=\frac{2k}3$.} Let $M_*=\limsup_{R\to\infty}R^{-2k/3}M(R)$ and suppose that $M_*<\infty$. Let $\psi\in C_c^\infty(0,\infty)$ with $\int_0^\infty\psi(t)\,t^{k-1}dt=0$, and $U_r(x)=r^{-k}\int\psi\bigl(\frac{|y-x|}r\bigr)d\mu(y)$. For such square functions, in place of the densities in $I(R)$, the bounds stay finite as $\kappa\to2(k-s)$. For the growth exponent $\frac{2k}3$ they are invariant under scaling, and one gets
-\[
-\iint_0^\infty|U_r(x)|^2\,\frac{dr}r\,d\mu(x)\le C\,M_*^3 .
-\]
-Let $\Phi\ge0$ be a smooth function with compact support in $(0,\infty)$, $\Phi=1$ on $[1,2]$, and $\psi(t)=k\Phi(t)+t\Phi'(t)$. Then $U_r=-r\,\partial_rD_r$ with the densities $D_r(x)=r^{-k}\int\Phi\bigl(\frac{|y-x|}r\bigr)d\mu(y)$. Suppose that $M_*>0$. Then, for every ball $B$, there are arbitrarily large $R$ and sets $E\subset B(0,R)\setminus B$ with $\mu(E)\ge cR^{2k/3}$, $c>0$ independent of $B$ and $R$, such that for every $x\in E$ we have $D_r(x)\ge c\,(R/r)^{k-1}R^{-k/3}$ at some scale $r<R$, but $D_{C'R}(x)\le\frac c2R^{-k/3}$. Between these two scales the density drops, and by the Cauchy--Schwarz inequality this costs at least $c''R^{-2k/3}$ in $\int_0^\infty|U_r(x)|^2\frac{dr}r$. So every such set $E$ contributes at least a fixed positive amount to the double integral. This is impossible, since the integral is finite and $E$ can be chosen outside any ball. Hence $M_*=0$, so $U_r(x)=0$ for $\mu$-almost every $x$ and all $r$, and $\mu=0$ as in step (v) on the sheet of problem N052.
-\end{itemize}
-
-\noindent\emph{Novelty and credit.} The first Theorem and the Corollary are new as far as we can tell. The theory of reflectionless measures used in the proof is due to Jaye and Nazarov \cite{JN18,JN19}; further credits for the method are on the sheets of problems N052 and N041.
-
-\subsection*{Larger exponents along a sequence of radii, integers included}
-The following theorem was added on 29~December 2026. It concerns the version of Question~10.4 for a sequence of radii, not Question~10.4 itself.
+with $\eta>0$, for all finite measures $\nu$ with compact support off $p$. This holds for $\kappa\le4$, $\kappa<s-1$, also for signed measures, and for $\kappa=\frac{s+1}2$, $s\ge7$, for positive measures only, both in every dimension. For signed measures and $\kappa>4$ it fails if $d$ is large. That a form of this kind can be positive for functions of constant sign and indefinite in general was observed by Balodis and C\'ordoba \cite{BC07} for another kernel. In (c), $\kappa$ is close to $s-1$, and the form is that of \cite{Eil01}; new are its use for reflectionless measures and the range $d\le19$. (Checks: every part has passed a hostile audit; (a)--(c), and (d) for $g<\min\{4,s-1\}$ if $s<7$ and for $g<\frac{s+1}2$ if $s\ge7$, also a blind reconstruction. The larger exponents in (d) were derived again in both audits of the paper.)
 
 \begin{theorem*}
-Let $d\ge3$, $1<s<d-1$, and let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$. Then
-$\displaystyle\limsup_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$
-\begin{itemize}
-\item[\textup{(i)}] for every $g<s-1$, if $s\le5$, or $s\ge d-3$, or $d\le19$;
-\item[\textup{(ii)}] for every $g<4+\varepsilon$ with some $\varepsilon=\varepsilon(d,s)>0$, if $s>5$;
-\item[\textup{(iii)}] for every $g<\frac{s+1}2$, if $s\ge3$ and $s\ge d-7$.
-\end{itemize}
+Let $1<s<d$, and let $\mu\ne0$ be a reflectionless measure for the $s$-Riesz transform in $\R^d$, not necessarily nice. Then $\displaystyle\int\!\!\int_0^\infty\Bigl(\frac{\mu(B(x,r))}{r^s}\Bigr)^2\frac{dr}r\,d\mu(x)=\infty$.
 \end{theorem*}
-\noindent If $2<s\le8$, or if $s>2$ and $s\ge d-7$, or if $s>2$ and $d\le19$, then one of these exponents is larger than $\frac s2$. So there are $\varepsilon>0$ and radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{s/2+\varepsilon}$. This includes the integers $3\le s\le8$. For $s=2$ the exponents are those below $1=\frac s2$, and nothing follows (for $s=2$ see the theorem on $1<s\le3$ below). For non-integer $s\le\frac{11}3$ and for $4<s\le\frac{13}3$ the exponent $\frac{2k}3$ of the first Theorem is at least as good, where that theorem applies.
+\noindent As in \cite[\S2.3]{JN19} we assume that $|x-y|^{1-s}$ is locally integrable with respect to $\mu\times\mu$ and that $\int(1+|x|)^{-s-1}d\mu(x)<\infty$. So the Wolff energy is infinite. This complements \cite[Proposition~10.2]{JN19}, where the Riesz energy $\iint|x-y|^{1-s}d\mu\,d\mu$ is considered: at large scales the assumption of a finite Wolff energy is weaker, at small scales it is stronger.
 
-\medskip\noindent\emph{Outline of the proof.} Let $K(x)=x|x|^{-s-1}$, $0<\kappa<s-1$, $X_p(x)=|x-p|^{-\kappa}(x-p)$ and
-\[
-Q_p(\nu)=\iint\bigl(X_p(x)-X_p(y)\bigr)\cdot K(x-y)\,d\nu(x)\,d\nu(y) .
-\]
+\subsection*{Clusters, gaps, and bounds with uniform constants}
+These are our first results on the question. They hold for all $1<s<d$, integer or not. The complete statements and proofs are in the paper \emph{Power growth of reflectionless measures for Riesz transforms}. Let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure, and for $p\in\R^d$ and $t>0$ let $D(p,t)=\mu(\bar B(p,t))/t^s$ and $S(p,t)=\sup_{\tau\ge t}D(p,\tau)\le\Lambda$. We say that $\mu$ has a \emph{gap} between $\rho_1$ and $\rho_2$ around $p$ if $\mu(\{\rho_1<|x-p|<\rho_2\})=0$. Let $c_4=s(s+1)2^{2s+1}$.
 \begin{itemize}
-\item \emph{Positivity.} In the coordinates $\log|x-p|$ and $\frac{x-p}{|x-p|}$ the form $Q_p$ is diagonalized by the Fourier transform and by spherical harmonics. With Gamma functions one can compute the multipliers, and they are all positive if certain sums of arguments of Gamma functions are small enough. This is so if $\kappa\le4$, or $s\ge d-3$, or $\kappa\le s+18-d$, or if $s\ge d-7$ and $\kappa\le\frac{s+1}2$. The third case uses the positivity of a polynomial with integer coefficients, which was checked in exact arithmetic. The set of the pairs $(s,\kappa)$ for which all multipliers are positive is open; so for $s>5$ some $\kappa>4$ are allowed, too, and this gives (ii). In these cases there is $c=c(d,s,\kappa)>0$ such that for all $p\in\R^d$ and all finite nice measures $\nu$ with compact support
-\[
-Q_p(\nu)\ge c\,\sup_{t>0}\Bigl(\frac{\nu(B(p,t))}{t^\beta}\Bigr)^2,\qquad\beta=\frac{s-1+\kappa}2 .
-\]
-\item \emph{Localization.} Suppose that $\mu(B(0,R))\le C_1R^g$ for all $R\ge1$ with $g<\kappa$. Then $\langle R^s(f\mu),1\rangle_\mu=0$ for all Lipschitz functions $f$ with compact support \cite[Lemma~10.1]{JN19}. With the field $X_p$, cut off at the distance $\rho$ from $p$, one gets for $A(\rho)=\sup\{t^{-\beta}\mu(B(x,t)):|x|\le\rho,\ 0<t\le\rho\}$ and $\gamma=\frac{s-1-\kappa}2$
-\[
-A(\rho)^2\le C\rho^{g-\kappa}A(6\rho)^{\frac1{1+\gamma}}\qquad(\rho\ge1).
-\]
-If $\mu\ne0$, then $A(\rho)$ grows faster than every power of $\rho$. But $A(\rho)\le\Lambda\rho^{1+\gamma}$, a contradiction.
-\end{itemize}
-
-\noindent\emph{Novelty and credit.} In the limiting case $\kappa=s-1$ the positivity of $Q_0$ is a theorem of S.~Eilertsen \cite{Eil01} for $s\le5$ and for $s\ge d-3$: he proves that $-\int_{\R^n}((-\Delta)^\lambda u)(\nabla u\cdot x)|x|^{2\lambda-n}dx>0$ for real $u\in C_0^\infty(\R^n)$, $u\ne0$, if $\lambda\in(0,2]\cup[\frac n2-2,\frac n2)$, he shows that this fails for $\lambda\in(2+\varepsilon,\frac n2-2-\varepsilon)$ if $\varepsilon>0$ is given and $n$ is large, and he finds the exact condition in terms of Gamma functions. The diagonalization by spherical harmonics and by the Fourier transform in $\log|x|$ is also his method. Here $n=d$ and $\lambda=\frac{d+1-s}2$. New, as far as we can tell, are the use of this inequality for reflectionless measures, the localization, and the larger explicit ranges, among them $d\le19$. For $\kappa>4$ and signed measures $\nu$ the positivity fails if $d$ is large. For positive measures it holds for $\kappa=\frac{s+1}2$ in every dimension; see the next subsection.
-
-\subsection*{All dimensions: a virial inequality for positive measures, growth, and infinite Wolff energy}
-The two theorems of this subsection were added on 29~December 2026 (evening). The first one again concerns a sequence of radii, not Question~10.4 itself. It covers the range $8<s<d-7$, $d\ge23$, in which the second Theorem gave no exponent above $\frac s2$ for some $s$.
-
-\begin{theorem*}
-Let $d\ge3$ and $2<s<d$, and let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$. Then
-$\displaystyle\limsup_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ for every $g<g_s$, where
-\[
-g_s=s-1\ \text{ if }2<s\le5,\qquad g_s=\tfrac{s+3}2\ \text{ if }5<s<7,\qquad g_s=\tfrac{3s-1}4\ \text{ if }s\ge7 .
-\]
-\end{theorem*}
-\noindent Since $g_s>\frac s2$, there are for every $s>2$, integer or not, a number $\varepsilon>0$ that depends only on $s$ and radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{s/2+\varepsilon}$. (Checks: for all $g<\min\{4,s-1\}$ if $2<s<7$ and all $g<\frac{s+1}2$ if $s\ge7$, which is enough for the last sentence, the Theorem has passed a hostile audit and a blind reconstruction. The larger exponents for $s>5$ have passed the hostile audit and were derived again in both audits of the paper.) If $s\le5$, or $s\ge d-3$, or $d\le19$, then for $s<d-1$ part~(i) of the second Theorem is at least as good.
-
-\begin{theorem*}
-Let $1<s<d$, and let $\mu\ne0$ be a reflectionless measure for the $s$-Riesz transform in $\R^d$. Then
-\[
-\int\!\!\int_0^\infty\Bigl(\frac{\mu(B(x,r))}{r^s}\Bigr)^2\frac{dr}r\,d\mu(x)=\infty .
-\]
-\end{theorem*}
-\noindent Here $\mu$ need not be nice; as in \cite[\S2.3]{JN19} we assume only that $|x-y|^{1-s}$ is locally integrable with respect to $\mu\times\mu$ and that $\int(1+|x|)^{-s-1}d\mu(x)<\infty$. For a nice measure with $\mu(B(0,R))\approx R^g$ the behaviour at infinity makes the integral finite only if $g<\frac{2s}3$, while the Riesz energy $\iint|x-y|^{1-s}d\mu\,d\mu$ of \cite[Proposition~10.2]{JN19} is finite only if $g<\frac{s-1}2$; at small scales finite Wolff energy is the stronger condition. So the two results complement each other.
-For $s\notin\Z$ there is also a restriction on the density of a nice reflectionless measure: at all places and all scales, large or small, a ball $B(x,r)$, $x\in\operatorname{supp}\mu$, with $\mu(B(x,r))\ge\varepsilon_0r^s$ has a positive proportion, depending only on $s,d,\Lambda,\varepsilon_0$, of smaller balls $B(y,\rho)$ near it with $\mu(B(y,\rho))<\varepsilon_0\rho^s$ (a consequence of the theorem of Vihtil\"a; see problem N045 for the precise form).
-
-\medskip\noindent\emph{Outline of the proofs.} Let $K$, $X_p$ and $Q_p$ be as in the outline above.
-\begin{itemize}
-\item \emph{Positive measures.} Put $u=\log\frac{|x-p|}{|y-p|}$, and let $t$ be the cosine of the angle between $x-p$ and $y-p$. Up to powers of $|x-p|$ and $|y-p|$ the kernel of $Q_p$ is
-$2(2\cosh u-2t)^{-\frac{s+1}2}\bigl[\cosh((\tfrac\kappa2-1)u)-t\cosh(\tfrac\kappa2u)\bigr]$. For every even integer $j\ge2$ the bracket is at least $\frac1j\bigl(1-t^j\cosh(cu)\bigr)$, $c=\frac\kappa2-1+j$, because $t^l\cosh((\frac\kappa2-1+l)u)$ is convex in $l$ for $t>0$. For $\kappa=\frac{s+1}2$, $s\ge7$, and $j=2\lfloor\frac\kappa4\rfloor$ the kernel $(2\cosh u-2t)^{-\frac{s+1}2}\bigl(1-t^j\cosh(cu)\bigr)$ is positive definite in every dimension. A small perturbation of this argument gives, for all $d$ and all finite positive measures $\nu$ with compact support off $p$,
-\[
-Q_p(\nu)\ge\eta\iint(|x-p||y-p|)^{-\kappa/2}|x-y|^{1-s}\,d\nu(x)\,d\nu(y),\qquad\eta=\eta(s)>0 .
-\]
-For signed measures this is false if $s$ and $d$ are large.
-\item \emph{Growth.} The localization is as before. It gives an upper bound for the energy $E(R)=\iint_{B(0,R)^2}|x-y|^{1-s}d\mu\,d\mu$ if $\mu(B(0,R))\le C_1R^g$ for all $R\ge1$. For a lower bound one tests with the field $x-p$, cut off at the distance $r$. The kernel $|z|^{1-s}\bigl(\frac1{s-1}I-\frac{z\otimes z}{|z|^2}\bigr)$ is positive definite; therefore $r^{1-s}E(r)$ is almost non-decreasing, and $E(R)\ge cR^{s-1-\varepsilon}$ for every $\varepsilon>0$. The two bounds are incompatible if $g<\frac{s-1+\kappa}2$.
-\item \emph{Wolff energy.} If the integral is finite, then $\mu(B(p,R))=o(R^{2s/3})$, and the error of the cut-off at the distance $R$ tends to $0$ if $\kappa\ge1+\frac s3$. Such a $\kappa<s-1$ is admissible for every $s>3$. For $1<s\le3$ one uses the identity for $\int|R^s\mu|^2d\mu$ of problem N041, whose quadratic form is non-negative for these $s$ in every dimension.
-\end{itemize}
-
-\noindent\emph{Novelty and credit.} The inequality for positive measures, the second Theorem of this subsection for $1<s\le d-1$ and the first one for the part of $8<s<d-7$ that was open are new as far as we can tell. That a form with the Riesz transform and a radial weight can be positive for functions of constant sign and indefinite for general functions was observed by Balodis and C\'ordoba \cite{BC07} for another kernel. For $d-1<s<d$ there is no nonzero nice reflectionless measure \cite[Proposition~3.3]{JN19}. That $r^{1-s}E(r)$ is almost non-decreasing is a monotonicity formula of the kind that is known for stationary harmonic maps.
-
-\subsection*{The orders $1<s\le3$, in particular $s=2$}
-The two theorems of this subsection were added on 29~December 2026 (night). The first one again concerns a sequence of radii, not Question~10.4 itself. It settles the case $s=2$, $d\ge4$, which the theorems above leave open.
-
-\begin{theorem*}
-Let $1<s\le3$ and $d>s$, and let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$. Then
-\[
-\limsup_{R\to\infty}R^{-2s/3}\,\mu(B(0,R))=\infty .
-\]
-\end{theorem*}
-\noindent In other words, there is no nonzero measure of this kind with $\mu(B(0,R))\le CR^{2s/3}$ for all large $R$. For $s=2$ there are radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{4/3}$, in every dimension $d\ge3$. The exponent does not depend on $\mu$, $\Lambda$ or $d$. Together with the theorems above it follows that for every $s\in(1,d-1)$, integer or not, there are
-$\varepsilon>0$, depending only on $s$, and radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{s/2+\varepsilon}$. For non-integer $s<3$ the exponent $\frac{2\lceil s\rceil}3$ of the first Theorem is larger. For $s=3$ all exponents $g<2$ were known from the theorems above, and only the end point $g=2$ is new. So the main case is $s=2$.
-
-\medskip\noindent\emph{Why $s=2$ is different.} The first Theorem compares the Riesz transforms of the orders $s$ and $s+\kappa$, $0<\kappa<2(k-s)$, after a mollification of $\mu$. The gain comes from the distance of $s$ to the next integer $k$. For integer $s$ there is no such $\kappa$. Moreover $\mu$ can have a positive $s$-dimensional density, as on a plane, and then the error of the mollification does not tend to $0$.
-
-\medskip\noindent\emph{Outline of the proof.} Let $M(R)=\mu(B(0,R))$ and $g=\frac{2s}3$, and suppose that $M(R)\le C_1R^g$ for all $R\ge1$.
-\begin{itemize}
-\item[1.] \emph{The equation.} Since $g<s$, we have $\int(1+|y|)^{-s}d\mu(y)<\infty$, and the Riesz transform of $\mu$ needs no renormalization at infinity: $\iint K(x-y)\cdot(f(x)-f(y))\,d\mu(x)\,d\mu(y)=0$ for \emph{all} Lipschitz maps $f:\R^d\to\R^d$ with compact support \cite[Lemma~10.1]{JN19}. Let $\nu=\chi_R\mu$ with a smooth cut-off $\chi_R$. Then the Riesz transform of $\nu$ is on $\nu$, in the weak sense, the bounded function
-\[
-V(x)=\int K(x-y)\bigl(\chi_R(y)-\chi_R(x)\bigr)\,d\mu(y) .
-\]
-\item[2.] \emph{An inequality without an error term.} Let $\Phi\ge0$ be a smooth function with compact support in $(0,\infty)$, $\Phi=1$ on $[1,2]$, let $D_r(x)=r^{-s}\int\Phi\bigl(\frac{|y-x|}r\bigr)d\nu(y)$ be the density at the scale $r$, and $U_r=-r\,\partial_rD_r$. Then, with $C=C(d,s)$,
-\[
-\iint_0^\infty|U_r(x)|^2\,\frac{dr}r\,d\nu(x)\le C\int|V|^2\,d\nu .
-\]
-To prove this, one tests the equation with the field $K_\kappa*\nu$, $K_\kappa(x)=x|x|^{-s-\kappa-1}$, for a small \emph{negative} $\kappa$. Then all integrals converge absolutely, and no mollification is needed. The identity of step~(i) on the sheet of problem N052 has a version for these $\kappa$: up to the factor $1+\frac\kappa2$, the integral $\int V\cdot(K_\kappa*\nu)\,d\nu$ is the mean over $x$, with respect to $\nu$, of quadratic forms $Q_x$ that are diagonal in spherical harmonics and in the Fourier transform with respect to $\log|y-x|$. (One proves this for smooth densities; for fixed $\kappa<0$ the passage to $\nu$ is harmless.) For $s\le3$ all multipliers are non-negative, in every dimension $d$, if $|\kappa|$ is small enough (depending on $s$ and $d$), and the multiplier of the radial part is at least $c\min\{\xi^2,|\xi|^{-d}\}$. The radial part alone controls the square function. Finally let $\kappa\to0$. The functions $K_\kappa*\nu$ are bounded on $\nu$, uniformly in $\kappa$ (compare \cite[Lemma~7.1 of the arXiv version]{JN18}), and they converge to $V$ weakly in $L^2(\nu)$. Hence $\int V\cdot(K_\kappa*\nu)\,d\nu\to\int|V|^2d\nu$.
-\item[3.] \emph{Absorption.} The densities $D_r(x)$ need not tend to $0$ as $r\to0$. But $V$ contains them only with the factor $\frac rR$, and by the Cauchy--Schwarz inequality $D_r(x)\le D_R(x)+(\log\frac Rr)^{1/2}G_\nu(x)$, where $G_\nu(x)^2=\int_0^\infty|U_t(x)|^2\frac{dt}t$. With $\nu_R=\chi_R\mu$ and $F(R)=\int G_{\nu_R}^2d\nu_R$ one gets from step~2
-\[
-F(R)\le C_\eta R^{3g-2s}+C\eta^2\Bigl(1+\log\frac1\eta\Bigr)F(4R)\qquad(R\ge1,\ 0<\eta\le1).
-\]
-Since $F(R)\le CR^g$, iteration with a small fixed $\eta$ shows that $F(R)$ is bounded; for $g<\frac{2s}3$ it even tends to $0$.
-\item[4.] \emph{The end.} So $\iint_0^\infty|U_r|^2\frac{dr}r\,d\mu<\infty$. Since $D_r(x)\le\int_r^\infty|U_t(x)|\frac{dt}t$, one gets for every $T\ge2$ the bound $(R^{-g}M(R))^3\le C(T^{-2s}+T^{-2s/3})+o(1)$ as $R\to\infty$, where $C$ may depend on $\mu$; the term $o(1)$ is $C\log T$ times the part of the integral with $r\ge R/T$. Hence $M(R)=o(R^g)$, and step~3 gives $F(R)\to0$. So $U_r(x)=0$ for $\mu$-almost every $x$ and all $r$. This means that $D_r(x)$ does not depend on $r$. It tends to $0$ as $r\to\infty$, so it is $0$, and $\mu=0$, a contradiction.
-\end{itemize}
-
-\noindent\emph{Novelty and credit.} The theorem is new for $s=2$, and for $s=3$ at the end point, as far as we can tell. The method is that of the first Theorem: quadratic forms for two Riesz transforms, square functions, and iteration in $R$; the two facts on reflectionless measures in steps~1 and~2 are due to Jaye and Nazarov. For $\kappa=0$ the positivity in step~2 for $s\le3$ in every dimension is known from the work on problem N041. New is that the equation is tested with a field of slightly smaller order; this removes the error of the mollification, and the limit $\kappa\to0$ needs only weak convergence. A second proof, found independently, compares fields of the orders $s-a$ and $s-b$ with $a,b\to0^+$.
-
-\medskip\noindent\textbf{All large radii.} The inequality of step~2 also gives a bound for all large $R$, as in Question~10.4, but with an exponent below $\frac s2$.
-\begin{theorem*}
-Let $1<s\le3$ and $d>s$, and let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$. Then
-\[
-\lim_{R\to\infty}R^{-g}\mu(B(0,R))=\infty\qquad\text{for every }g<\frac{2s}{s+3} .
-\]
-\end{theorem*}
-\noindent For $s=2$ these are the exponents $g<\frac45$, for $s=3$ the exponents $g<1$. (The exponents at the beginning of this section are larger.) In these two cases the earlier results below give only $g<b_*(2)=\frac15$ and $g<b_*(3)\approx0.0105$. For non-integer $s<3$ part~(a) of the first Theorem is better; its exponent $\frac{2k}{3s+3-2k}$ becomes $\frac{2s}{s+3}$ for $k=s$. (Checks: this proof was found in the blind reconstruction of the preceding theorem, and a second reader derived every step of it again.)
-
-\medskip\noindent\emph{Outline of the proof.} If the theorem fails for some $g$, then there are arbitrarily large $R$ with $\mu(B(0,8R))\le C\mu(B(0,R))$ and $\mu(B(0,8R))\le CR^{g'}$, where $g'$ is slightly larger than $g$. For such an $R$ the Riesz transform of $\nu=\chi_R\mu$, renormalized at infinity, is on $\nu$ a bounded function $V$ with $|V(x)-V(x')|\le C\frac{|x-x'|}R\bigl(1+\log^+\frac R{|x-x'|}\bigr)$. Since $K$ is odd,
-\[
-\int|V|^2d\nu=\tfrac12\iint K(x-y)\cdot(V(x)-V(y))\,d\nu\,d\nu\le\frac CR\iint|x-y|^{1-s}\bigl(1+\log^+\tfrac R{|x-y|}\bigr)\,d\nu\,d\nu .
-\]
-Let $m=\nu(\R^d)$ and $\alpha=mR^{-s}$. The pairs with $|x-y|\ge\eta R$ contribute at most $C\eta^{1-s}\alpha m$, up to logarithms. For the other pairs one uses the densities and steps~2 and~3. With $\eta=\alpha^{1/(s+1)}$ this gives
-\[
-\iint_0^\infty|U_r(x)|^2\frac{dr}r\,d\nu(x)\le C\Bigl(1+\log\frac1\alpha\Bigr)^3\alpha^{\frac2{s+1}}\,m .
-\]
-If $g'<\frac{2s}{s+3}$, the right side tends to $0$ along these $R$, and $\mu=0$ follows as in step~4. This theorem, too, is new for $s=2$ and $s=3$, as far as we can tell.
-
-\medskip\noindent\textbf{Orders larger than three} (added on 30~December 2026). In both theorems of this subsection the condition $s\le3$ is used only for the positivity of the quadratic form. Let now $1<s<d$, and suppose that
-\[
-\Psi\Bigl(\frac s2\Bigr)+\Psi\Bigl(\frac{d-s}2\Bigr)<\Psi\Bigl(\frac32\Bigr)+\Psi\Bigl(\frac{d+1}2\Bigr),\qquad \Psi=\frac{\Gamma'}\Gamma .
-\]
-This is the case if $s\ge d-3$ or $d\le11$, and also if $s=4$ and $d\le15$. Then both theorems hold for the pair $(s,d)$. For $s>3$ the first one is contained in the results on all dimensions above. The second one is new, as far as we can tell, for the integers $4\le s\le d-2$ with this inequality. For example, for $s=4$ and $6\le d\le15$ we have $R^{-g}\mu(B(0,R))\to\infty$ for every $g<\frac87$, while the earlier results below give only $g<b_*(4)\approx0.0033$. The exponent $\frac{2s}{s+3}$ is smaller than $\frac s2$. (For $s\ne3$ the exponents at the beginning of this section are larger.) (Proof: Remark~6.1 of the paper \texttt{paper/\allowbreak reflectionless-growth-small-order/\allowbreak main.pdf}. Checks: both auditors of this paper derived the remark again, see \texttt{AUDIT\_paper\_1.md} and \texttt{AUDIT\_paper\_2.md} in the same folder; there is no blind reconstruction.)
-
-\subsection*{Earlier results, for all $1<s<d-1$}
-\begin{quote}
-\textbf{Every nonzero $\mu$ satisfies $\mu(B(0,R))\ge cR^b$ for all large $R$, with an exponent $0<b<\frac12$.} This holds for all $s\in(1,d-1)$, integer or not. For the $s$ in the first Theorem above the exponents there are larger; what the results below add for these $s$ is the uniform constant in (8)(iii) and the local information in (1)--(6). For a sequence of radii the second Theorem above gives larger exponents than (8)(i) for every $s\in(1,d-1)$. Let $\mu$ be a $\Lambda$-nice reflectionless measure for $R^s$, $1<s<d-1$; except for the second half of
-(3) and the example in (5), every statement of the first pass holds for all $1\le s<d$, and every statement of the second pass for all $1<s<d$. For
-$p\in\R^d$ and $t>0$ put $D(p,t)=\mu(\bar B(p,t))/t^s$, $S(p,t)=\sup_{\tau\ge t}D(p,\tau)\le\Lambda$ and
-$I_>(p,t)=\int_{\{|x-p|>t\}}|x-p|^{-s-1}\,d\mu(x)$. Say that $\mu$ has a \emph{gap} between $\rho_1$ and $\rho_2$ around $p$ if
-$\mu(\{\rho_1<|x-p|<\rho_2\})=0$, and put $c_4=s(s+1)2^{2s+1}$.
-
-\emph{First pass: isolated clusters and gaps.}
-\begin{itemize}
-\item[(1)] \emph{Matrix virial identity.} Let $\mu$ have a gap between $\rho_1$ and $\rho_2\ge2\rho_1$ around $p$, let $C=\bar B(p,\rho_1)$ with
-$\mu(C)>0$, and let $m$ be the barycentre of $\mu|_C$. Then
+\item[(1)] \emph{Matrix virial identity.} Let $\mu$ have a gap between $\rho_1$ and $\rho_2\ge2\rho_1$ around $p$, let $C=\bar B(p,\rho_1)$, $\mu(C)>0$, and let $m$ be the barycentre of $\mu|_C$. Then
 \[
 \iint_{C\times C}\frac{(x-y)(x-y)^{\mathsf T}}{|x-y|^{s+1}}\,d\mu(x)\,d\mu(y)=-2\int_CG(y)\,(y-m)^{\mathsf T}\,d\mu(y),
 \]
-where $G(y)=\int_{\{|x-p|\ge\rho_2\}}\bigl(K(y-x)-K(m-x)\bigr)\,d\mu(x)$: the energy tensor of the cluster $\mu|_C$ is balanced by the tidal field
-of the far mass. The trace of the left side is the energy
-$\iint_{C\times C}|x-y|^{1-s}\,d\mu\,d\mu$.
-\item[(2)] \emph{Isolated clusters are light.} In the situation of (1), $D(p,\rho_1)\le c_4(\rho_1/\rho_2)\,S(p,\rho_2)$; in particular
-$\mu(\bar B(p,\rho_1))\le c_4\Lambda\rho_1^{s+1}/\rho_2$.
-\item[(3)] \emph{Isolated clusters are nearly flat.} In the situation of (1), let $\lambda_1\ge\dots\ge\lambda_d\ge0$ be the eigenvalues of the
-covariance matrix $\int_C(y-m)(y-m)^{\mathsf T}\,d\mu(y)$. Then $\lambda_k\le c_5(s,k)(\rho_1/\rho_2)\,\rho_1^2\,\mu(C)$ for every integer $k$ with
-$s+1<k\le d$, where $c_5(s,k)$ depends only on $s$ and $k$. Hence, if $W$ is spanned by eigenvectors for $\lambda_1,\dots,\lambda_{\lfloor s\rfloor+1}$,
-then $\int_C\operatorname{dist}(y,m+W)^2\,d\mu(y)\le(d-\lfloor s\rfloor-1)\,c_5(s,\lfloor s\rfloor+2)\,(\rho_1/\rho_2)\,\rho_1^2\,\mu(C)$, while
-$\int_C|y-m|^2\,d\mu(y)\le\rho_1^2\mu(C)$: up to a relative error $O(\rho_1/\rho_2)$ the cluster lies near an affine plane of dimension
-$\lfloor s\rfloor+1$.
-\item[(4)] \emph{Empty annuli force density growth.} If $\mu(\bar B(p,\rho))>0$ and $\mu$ has a gap between $\rho$ and $\Gamma\rho$ around $p$,
-$\Gamma\ge2$, then $S(p,\Gamma\rho)\ge(\Gamma/c_4)\,D(p,\rho)$; in particular $\Gamma\le c_4\Lambda/D(p,\rho)$.
-\item[(5)] \emph{Lacunary thin shells are rigid.} Let $\beta\ge1$ and $\Theta>c_4\beta^s$, and let $0\le a_1\le b_1<a_2\le b_2<\cdots$ with
-$b_k\to\infty$, $b_k\le\beta a_k$ for $k\ge2$ and $a_{k+1}\ge\Theta b_k$ for $k\ge1$. If
-$\operatorname{supp}\mu\subset\bigcup_{k\ge1}\{a_k\le|x-p|\le b_k\}$, then $\mu=0$. Growth alone does not exclude such supports: for $\Theta>c_4$,
-weighted sums of the surface measures of the spheres $\{|x-p|=\Theta^k\}$ are $\Lambda'$-nice and can have any growth exponent in $(0,s]$; by (5)
-none of them is reflectionless.
-\item[(6)] \emph{Light annuli.} Let $\rho_2\ge8\rho$ and $D=D(p,\rho)>0$, and suppose that
-$\mu(\bar B(p,\rho_2/2)\setminus\bar B(p,\rho))\le\eta_0\,\mu(\bar B(p,\rho))$ with $\eta_0=2^{-s}/\bigl(9(s\Lambda/D+3)\bigr)$, a fraction of order
-$D/\Lambda$. Then $D(p,\rho)\le s(s+1)2^{2s+8}(\rho/\rho_2)\,S(p,\rho_2/2)$: the conclusion of (2) survives a light annulus.
-\item[(7)] \emph{Conditional growth along a sequence.} Suppose that a light-annulus lemma holds with a fixed fraction: there are $\eta\in(0,1]$ and
-$C_*<\infty$, depending only on $d$, $s$ and $\Lambda$, such that for every $\mu$ as above, every $p\in\R^d$, $\rho>0$ and $\lambda\ge8$,
-$\mu(\bar B(p,\lambda\rho/2)\setminus\bar B(p,\rho))\le\eta\,\mu(\bar B(p,\rho))$ implies $D(p,\rho)\le(C_*/\lambda)\,S(p,\lambda\rho/2)$ (by (2) and
-(6), this holds with $\eta=0$, and with $\eta=\eta_0$, which depends on $D$). Then for every $\mu\ne0$ and every $\lambda\ge8$ with $\lambda>C_*$,
-$\limsup_{R\to\infty}R^{-a_0}\mu(B(0,R))>0$, where $a_0=\log(1+\eta)/\log(\lambda/2)\le\frac12$. This is growth along a sequence of radii only, and
-with an exponent below the $s/2$ of Question~10.4. For $1<s<2$ the hypothesis is proved in (9) below, and (8) gives more.
+where $G(y)=\int_{\{|x-p|\ge\rho_2\}}\bigl(K(y-x)-K(m-x)\bigr)d\mu(x)$ is the tidal field of the far mass.
+\item[(2)] \emph{Isolated clusters are light and nearly flat.} In the situation of (1), $D(p,\rho_1)\le c_4\frac{\rho_1}{\rho_2}S(p,\rho_2)$, and there is an affine plane $W$ of dimension $\lfloor s\rfloor+1$ with $\int_C\operatorname{dist}(y,W)^2d\mu(y)\le C(d,s)\frac{\rho_1}{\rho_2}\,\rho_1^2\,\mu(C)$.
+\item[(3)] \emph{Empty annuli force the density to grow.} If $\mu(\bar B(p,\rho))>0$ and $\mu$ has a gap between $\rho$ and $\Gamma\rho$ around $p$, $\Gamma\ge2$, then $S(p,\Gamma\rho)\ge\frac{\Gamma}{c_4}D(p,\rho)$. So $\Gamma\le c_4\Lambda/D(p,\rho)$. If $\operatorname{supp}\mu\subset\bigcup_i\{a_i\le|x-p|\le b_i\}$ with $b_i\to\infty$, $b_i\le\beta a_i$ for $i\ge2$ and $a_{i+1}\ge\Theta b_i$, where $\Theta>c_4\beta^s$, then $\mu=0$. The conclusion of (2) on the density survives, with another constant, if the annulus is not empty but has at most a small multiple of $\frac{D(p,\rho)}\Lambda$ of the mass of $\bar B(p,\rho)$; for $1<s<2$ a fixed fraction, which depends only on $s$, is enough.
+\item[(4)] \emph{Uniform constants.} There is an explicit $b_*(s)>0$ such that $\mu(B(0,1))\ge1$ implies $\mu(B(0,R))\ge cR^b$ for all $R\ge1$ and $b<b_*(s)$, where $c>0$ depends only on $s$, $b$ and $\Lambda$, not on $d$. Here $b_*(s)=\frac{s-1}{s+3}$ for $1<s\le2$, and $b_*(s)$ is very small for $s>2$. These exponents are smaller than $\frac s2$; what the theorem at the beginning of this section does not give is the uniformity of $c$.
+\item[(5)] \emph{Density at large and small scales.} If $s\notin\Z$, then near every ball $B(x,r)$ with $x\in\operatorname{supp}\mu$ and $\mu(B(x,r))\ge\varepsilon_0r^s$ a positive proportion of the smaller balls has a density below $\varepsilon_0$; this is a consequence of the theorem of Vihtil\"a, see problem N045.
 \end{itemize}
+\noindent The identity (1) comes from testing the equation with the coordinates $x-m$, cut off in the gap, as in the proof of \cite[Proposition~10.2]{JN19}; the flatness in (2) comes from $\operatorname{tr}(\mathbf P\,DK(w))\ge(j-s-1)|w|^{-s-1}$ for every orthogonal projection $\mathbf P$ of rank $j$: in more than $s+1$ directions the far field pulls the cluster apart. The same mechanism is used in step~2 above. The paper contains also a bound for the energy of the pairs that are separated by a sphere, for most spheres of a family, and an alternative with a fixed exponent: either the mass of the balls around $p$ grows like a power, or the density increases. The older exponents for all large radii in our papers, $\frac{2k}{3s+3-2k}$ with $k=\lceil s\rceil$ for non-integer $s$ and $\frac{2s}{s+3}$ for $s\le3$, are smaller than those in the table and are not repeated here.
 
-\emph{Second pass: power growth.} Put
-\begin{gather*}
-a_*(s)=\min\Bigl\{\frac{s-1}2,\frac1s\Bigr\},\qquad b_*(s)=\frac{s-1}{s+3}\quad(1<s\le2),\\
-b_*(s)=\max_{0<a<1/s}\frac{a}{1+(s-a)\bigl(1+(2+a)\frac{s-2}{1-as}\bigr)}\quad(s>2),
-\end{gather*}
-so that $b_*(\frac32)=\frac19$, $b_*(2)=\frac15$, $b_*(\frac52)\approx0.025$, $b_*(3)\approx0.0105$, $b_*(4)\approx0.0033$, and
-$0<b_*(s)<a_*(s)\le\frac12<\frac s2$.
+\subsection*{What remains open}
 \begin{itemize}
-\item[(8)] \emph{Power growth.} Let $\mu\ne0$, $p\in\R^d$, $\rho_0>0$ and $M_0=\mu(\bar B(p,\rho_0))>0$.
-(i) For every $a\in(0,a_*(s))$ there are radii $t_i\to\infty$ with $\mu(\bar B(p,t_i))\ge(t_i/\rho_0)^aM_0$; in particular
-$\limsup_{R\to\infty}R^{-a}\mu(B(0,R))>0$.
-(ii) For every $b\in(0,b_*(s))$ there is $c>0$ with $\mu(\bar B(p,R))\ge cR^b$ for all $R\ge\rho_0$. If $1<s<2$, then
-$\mu(\bar B(p,R))\ge\bigl(D(p,\rho_0)/(\lambda\Lambda)\bigr)^b(R/\rho_0)^bM_0$ for all $R\ge\rho_0$, where $\lambda=\lambda(s,b)$ depends only on $s$
-and $b$.
-(iii) If $\mu(B(0,1))\ge1$, then $\mu(B(0,R))\ge cR^b$ for all $R\ge1$, with $c>0$ depending only on $s$, $b$ and $\Lambda$, not on $d$.
-\item[(9)] \emph{Light annuli with a fixed fraction, $1<s<2$.} Let $1<s<2$, $\lambda\ge16$ and
-$\eta_*=\min\bigl\{2^{-s}/14,\,\bigl(2^{-2-s}/(\frac14+6\cdot2^{-s}A_s)\bigr)^{1/2}\bigr\}$, with $A_s$ as in (10), so that
-$\eta_*(\frac32)\approx10^{-3}$. If $\mu(\bar B(p,\rho))>0$ and $\mu(\bar B(p,\lambda\rho/2)\setminus\bar B(p,\rho))\le\eta_*\,\mu(\bar B(p,\rho))$,
-then $I_>(p,\lambda\rho/2)\ge D(p,\rho)/(s2^{2s+3}\rho)$ and $D(p,\rho)\le(C_*/\lambda)\,S(p,\lambda\rho/2)$ with $C_*=s(s+1)2^{2s+4}$. The
-constants depend only on $s$, not on $d$ or $\Lambda$. For $s\ge2$ conclusions of the same form are proved only for fractions that depend on
-$D(p,\rho)/\Lambda$: of order $(1+\log_2(\Lambda/D(p,\rho)))^{-1/2}$ at $s=2$ and $(D(p,\rho)/\Lambda)^{(s-2)/s}$ for $s>2$.
-\item[(10)] \emph{Cut lemma.} Let $0<s<2$, $\beta=1-\frac s2$ and $A_s=1+2^{4+s}/\bigl((1-2^{-\beta})(1-2^{-\beta/2})^2\bigr)$ (so
-$A_{3/2}\approx4.1\cdot10^4$). For every finite measure $\nu$ on $\R^d$, with no density bound, every $p\in\R^d$ and every interval $[T_1,T_2]$ of
-length $L$, the cut energy $Y_\nu(t)=\iint_{\{|x-p|\le t<|y-p|\}}|x-y|^{-s}\,d\nu(x)\,d\nu(y)$ satisfies $Y_\nu(t)\le A_s\,\nu(\R^d)^2L^{-s}$ for
-all $t\in[T_1,T_2]$ outside a set of measure at most $L/2$. This fails for $s\ge2$. For $\Lambda$-nice $\nu$ it holds with a constant growing
-logarithmically in $\Lambda L^2/\nu(\R^d)$ at $s=2$, and with the bound $\asymp\nu(\R^d)^{s/(s-1)}\Lambda^{(s-2)/(s-1)}L^{-s/(s-1)}$ for $s>2$; these
-forms are sharp.
-\item[(11)] \emph{Dichotomy with a fixed exponent.} Let $0<a<a_*(s)$, $\rho>0$ and $\mu(\bar B(p,\rho))>0$. There is $\lambda$, depending only on $s$
-and $a$ if $s<2$, and in addition polynomially on $1+\log(\Lambda/D(p,\rho))$ if $s=2$ and on $\Lambda/D(p,\rho)$ if $s>2$, such that
-$\mu(\bar B(p,t))\ge(t/\rho)^a\mu(\bar B(p,\rho))$ for some $t\in[2\rho,\lambda\rho\Lambda/D(p,\rho)]$: either the mass grows at this rate before
-radius $\lambda\rho/2$, or the density exceeds $D(p,\rho)$ at some radius in $[\lambda\rho/2,\lambda\rho\Lambda/D(p,\rho)]$.
+\item The strong form $\varepsilon=\frac s2$, that is, $\mu(B(0,R))\ge cR^s$ for all large $R$, for every $s\in(1,d-1)$ for which there are nonzero $\Lambda$-nice reflectionless measures. For the integers $s$ the planes are examples of such measures. For the non-integer $s\ge\frac43+\eta_d$ that are not covered by Theorems~IV and~V on the sheet of problem N052 it is not known whether there are any.
+\item The best exponents, for all large radii and along a sequence of radii. For $s=2$ the second one is at least $\frac43$ and, because of the planes, at most $2$.
+\item A bound of the form $\mu(B(0,R))\ge cR^{\frac s2+\varepsilon}$ with $c>0$ depending only on $d$, $s$, $\Lambda$ and $\mu(B(0,1))$.
 \end{itemize}
-
-\emph{Proof in brief.} As in the proof of \cite[Proposition~10.2]{JN19}, the reflectionless property is tested against coordinate functions, and
-$(x-y)\cdot K(x-y)=|x-y|^{1-s}$ turns the result into an energy identity. A nonzero nice reflectionless measure has infinite energy, so the
-coordinates cannot be used globally; but a gap localizes them: $(x-m)_k\theta(x)$, with a Lipschitz cut-off $\theta$ equal to $1$ on $C$ and
-vanishing near $\{|x-p|\ge\rho_2\}$, is an admissible test function, and (1) follows. On $C$ the tidal field satisfies $|G(y)|\lesssim|y-m|\Lambda/\rho_2$,
-while the energy of $\mu|_C$ is at least $(2\rho_1)^{1-s}\mu(C)^2$; taking traces gives (2), and (4) and (5) follow from (2), applied to each gap. For
-(3), $G$ is linearized at $m$ and (1) is tested against positive semidefinite matrices; the key inequality is
-$\operatorname{tr}(\mathbf P\,DK(w))\ge(k-s-1)|w|^{-s-1}$ for every orthogonal projection $\mathbf P$ of rank $k$, a rank-$k$ form of
-$\operatorname{div}K(w)=(d-s-1)|w|^{-s-1}$: in more than $s+1$ directions the far field pulls the cluster apart. Without a gap the cut-off produces an
-error term, the cross energy between the inner ball and the annulus; it is controlled by the potential bound
-$\int_{\bar B(p,\rho_2/2)}|x-y|^{1-s}\,d\mu(y)\le s\Lambda\rho+\rho^{1-s}\mu(\bar B(p,\rho_2/2))$ for $\rho<|x-p|\le\rho_2/2$, which gives (6).
-(7) iterates the dichotomy: either the annulus is heavy, and the mass grows by the factor $1+\eta$, or it is light, and the density grows.
-In the second pass the coordinates are cut off by a radial profile $\psi(x)=|\mathcal G\cap(|x-p|,\infty)|/|\mathcal G|$ whose transition set
-$\mathcal G$ of radii is chosen by (10), so that the energy of the pairs separated by a sphere $\{|x-p|=t\}$, $t\in\mathcal G$, is controlled by the
-mass of the annulus alone; with $\mathcal G\subset[2\rho,4\rho]$ this removes the dependence on $D/\Lambda$ in (6) and gives (9). For (11) the transition
-set is placed far out, in $[\tau\rho,2\tau\rho]$ with $\lambda\asymp\tau^{2+a}$: if $\mu(\bar B(p,r))<(r/\rho)^a\mu(\bar B(p,\rho))$ for all
-$r\in[2\rho,\lambda\rho/2]$, the cut and cross energies are small compared with the self-energy of $\mu|_{\bar B(p,\rho)}$ (this needs $2a<s-1$; for
-$s>2$ the $\Lambda$-nice cut bound forces $\tau$ to be a power of $\Lambda/D(p,\rho)$, which needs $a<1/s$), so the virial identity gives
-$I_>(p,\lambda\rho/2)\gtrsim D(p,\rho)/(\tau^{2+a}\rho)$, and a layer-cake estimate shows that the density then exceeds $D(p,\rho)$ before radius
-$\lambda\rho\Lambda/D(p,\rho)$. Iterating (11) gives (8)(i); since $\Lambda/D(p,t_i)$ grows at most polynomially in $t_i$ along the sequence, the
-iteration also gives (8)(ii), at the price of the exponent $b=a/(1+s-a)$ for $s<2$.
-
-\emph{Credit.} That $\mu(\R^d)=\infty$ for $\mu\ne0$ is known; it follows at once from \cite[Proposition~10.2]{JN19}, whose proof (the
-trace identity for reflectionless measures of finite energy) is the model for (1). (1) for nice measures with a gap and a far field, which needs no
-energy assumption, and (2)--(5) are new as far as we can tell; they are short derivations from the virial mechanism of \cite[\S10]{JN19}, and the
-most original step is the rank-$k$ trace argument behind (3). (6) and (7) are routine. The closest related work we found, an unrefereed 2026
-preprint, states for integer dimensions that a reflectionless measure with finite energy in the directions orthogonal to a plane and with an
-\emph{assumed} lower growth bound lies in a translate of that plane; it assumes a growth bound of the kind asked for here rather than proving one,
-and we have not checked its proof. No work on Question~10.4 itself was found. In the second pass, (8), (9) and (11) are new as far as we can
-tell; (8) is the first power lower bound for nonzero reflectionless measures with $1<s<d-1$ that we know of. (10) is a routine maximal-function
-estimate; what is new is its use to choose the transition set. The constants are astronomically large but finite: for $s=\frac32$ and $a=0.2$,
-$\tau\approx10^{68}$ and $\lambda\approx10^{153}$.
-
-\emph{Limits of this method.} It stops at $a_*(s)\le\frac12$ along sequences and at $b_*(s)$ for all large $R$; an exponent above $s/2$ would follow from the
-dichotomy (11) for one $a>s/2$. The light-annulus lemma (9) is open for $s\ge2$ with a fraction independent of $D(p,\rho)/\Lambda$; there
-chains of dense balls along a ray (radial filaments) make the cut bounds of (10) sharp.
-\end{quote}
-
-\noindent\emph{What remains open.}
-\begin{itemize}
-\item An exponent above $\frac s2$ for all large $R$ for $s=3$, $d\ge5$; for non-integer $s\in(4,d-3)$, $d\ge12$; and for integers $s\in(5,d-3)$, $d\ge20$. For $s=3$ we have the exponent $\frac43$ and slightly more; the case that has to be improved is that the cluster of step~6 lies near a subspace of dimension four on which the far field is very weak. For non-integer $s\in(4,d-3)$ one has to exclude that $\mu$ looks like a plane of dimension $\lfloor s\rfloor$ at the scales between $\frac{t^2}T$ and $t$. For $5<s<d-3$ and large $d$ the form with one fixed centre is not positive for all $s$ (numerically it is positive for $d=20$ except for $s$ between about $10.6$ and $11.4$; for $d\to\infty$ the bad intervals exhaust $(5,\infty)$), and a different proof of step~1 is needed.
-\item The best exponent along a sequence of radii. For $s=2$ it is at least $\frac43$ and, because of the planes, at most $2$.
-\item The strong form $\mu(B(0,R))\ge cR^s$ for all large $R$, for every $s\in(1,d-1)$ for which nonzero $\Lambda$-nice reflectionless measures exist. For the non-integer $s\ge\frac43+\eta_d$ that are not covered by Theorems~IV and~V on the sheet of problem N052 it is not known whether there are any.
-\end{itemize}
-
 
 {\raggedright
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.\\
-Audit records: \texttt{targets/riesz-growth-all-radii/AUDIT.md} (all large radii; 30~December 2026), \texttt{targets/reflectionless-square-function/AUDIT.md} (first Theorem and Corollary), \texttt{targets/riesz-reflectionless-additions/AUDIT.md} (second Theorem, Part~B there: one audit and one independent reconstruction, 29~December 2026), \texttt{targets/riesz-all-dimensions-3/AUDIT.md} (the two theorems on all dimensions; 29~December 2026), \texttt{targets/riesz-all-dimensions/AUDIT.md} (light balls), \texttt{targets/riesz-s2-sequence/AUDIT.md} (the two theorems for $1<s\le3$; 29~December 2026; with two complete proofs of the first one), \texttt{targets/reflectionless-growth/AUDIT.md} (earlier results).\\
-Paper on all large radii: Curated by Paata Ivanisvili, \emph{Growth of reflectionless measures for Riesz transforms at all large radii} (\texttt{paper/\allowbreak reflectionless-growth-all-radii/\allowbreak main.pdf}, version~2, 38~pp.; paper final, passed two independent paper audits).\\
-Paper with the complete proofs of the first Theorem and the Corollary (Theorem~3 and Corollary~4 there): Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for $1<s\le\frac43$, and growth}
-(\texttt{paper/\allowbreak reflectionless-cubic-identity/\allowbreak main.pdf}, 25~pp.; paper final, passed two independent paper audits).\\
-Paper on the second Theorem and on the earlier results: Curated by Paata Ivanisvili, \emph{Power growth of reflectionless measures for Riesz transforms} (\texttt{paper/reflectionless-growth/main.pdf};
-version~3, 32~pp.; paper final, passed two independent paper audits; the second Theorem is Theorem~3 there, with the complete proof in the new Section~14). Version~2 (25~pp., both passes of the earlier results) superseded version~1, \emph{Isolated clusters and gaps in
-reflectionless measures for Riesz transforms} (13~pp., first pass).\\
-Paper on the two theorems on all dimensions: Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms in all dimensions: a virial inequality for positive measures, Wolff energy and growth}
-(\texttt{paper/\allowbreak reflectionless-all-dimensions/\allowbreak main.pdf}; paper final, passed two independent paper audits).\\
-Paper on the two theorems for $1<s\le3$: Curated by Paata Ivanisvili, \emph{Growth of reflectionless measures for Riesz transforms of order at most three}
-(\texttt{paper/\allowbreak reflectionless-growth-small-order/\allowbreak main.pdf}, 14~pp.; paper final, passed two independent paper audits).\par}
+Papers with the complete proofs, all curated by Paata Ivanisvili:\\
+\textbf{I.} \emph{Growth of reflectionless measures for Riesz transforms at all large radii} (\texttt{paper/\allowbreak reflectionless-growth-all-radii/\allowbreak main.pdf}, version~2, 38~pp.; paper final, passed two independent paper audits).\\
+\textbf{II.} \emph{Growth of reflectionless measures for Riesz transforms at all large radii, II: the remaining orders} (\texttt{paper/\allowbreak reflectionless-growth-remaining-orders/\allowbreak main.pdf}, 48~pp.; paper final, passed two independent paper audits).\\
+Sequences of radii: (a) \emph{Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for $1<s\le\frac43$, and growth} (\texttt{paper/\allowbreak reflectionless-cubic-identity/\allowbreak main.pdf}); (b) \emph{Growth of reflectionless measures for Riesz transforms of order at most three} (\texttt{paper/\allowbreak reflectionless-growth-small-order/\allowbreak main.pdf}); (c) and the earlier results \emph{Power growth of reflectionless measures for Riesz transforms} (\texttt{paper/\allowbreak reflectionless-growth/\allowbreak main.pdf}, version~3); (d) and the Wolff energy \emph{Reflectionless measures for Riesz transforms in all dimensions: a virial inequality for positive measures, Wolff energy and growth} (\texttt{paper/\allowbreak reflectionless-all-dimensions/\allowbreak main.pdf}). These four papers are final and have passed two independent paper audits each.\\
+Audit records: \texttt{targets/riesz-growth-all-radii/AUDIT.md} and \texttt{targets/riesz-growth-remaining-orders/AUDIT.md} (all large radii; 30~December 2026), \texttt{targets/reflectionless-square-function/AUDIT.md}, \texttt{targets/riesz-reflectionless-additions/AUDIT.md}, \texttt{targets/riesz-all-dimensions-3/AUDIT.md}, \texttt{targets/riesz-all-dimensions/AUDIT.md} and \texttt{targets/riesz-s2-sequence/AUDIT.md} (sequences of radii, Wolff energy; 29~December 2026), \texttt{targets/reflectionless-growth/AUDIT.md} (earlier results).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.

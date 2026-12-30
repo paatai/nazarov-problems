@@ -1,0 +1,22 @@
+PASS a^2 S(a,b) closed form for b<=1+a 
+PASS d/da at B=1 and B=(1+a)^-2 has positive coefficients (a**4 + 4*a**3 + 4*a**2 + 2*a + 4, 2*a**2 + 6*a + 4)
+PASS S(1,1)=37/16, dS/dB=11/4 11*B/4 - 7/16
+PASS series: phi(t)=1/2 sum_{j>=2}(j+1)t^(j+2) 
+PASS slope comparison 
+PASS pair inequality: discriminant 
+PASS 1 < z(1) < 1.02 [1.0174972390530572100847413617591036, 1.0174972390530572178909970036594686]
+PASS z(a_(i+1)) <= 0.6+0.9 a_i^2 on the grid of 200 (z is non-decreasing) smallest margin [0.052821367968260835418402065301170672, 0.052821367968260835418402065301170672]
+PASS coefficient of int a^(-11/4) D negative [-5.2447084437856879924096678365194045, -5.2447084437856879411811151865351438]
+PASS n in [1/5,1/4]: A(n)-3/2 <= 0.6920 < E >= 0.7500 (3/4) 
+PASS n in [3/20,1/5]: A(n)-3/2 <= 0.9233 < E >= 1.0820 (u=7/4) 
+PASS n in [1/10,3/20]: A(n)-3/2 <= 1.1512 < E >= 1.7457 (u=2) 
+PASS n in [0,1/10]: A(n)-3/2 <= 1.5973 < E >= 2.8277 (u=2) 
+PASS int psi_{1/4}'^2 = 3/16 3/16
+PASS L6(a) and L6(b) on 400000 samples min -1.69e-13 -4.44e-16
+PASS energy formula against quadrature 31.3542 31.3539
+PASS energy formula against quadrature 522.9764 522.7809
+PASS energy formula against quadrature 535.8707 535.8239
+PASS L8: RL <= A(n)-3/2-En and RL<0 on 60 random data min(bound-RL)=0.149, max RL=-13.722
+PASS identity (c) of L3 0.8448514895 0.8448514895
+PASS L7(d) on 3000 random point configurations min(rhs-lhs)=0.00e+00
+ALL PARTS: ALL PASS

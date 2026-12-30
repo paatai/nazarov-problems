@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+d =   7: min over s, l, xi of (left side)/(eta * energy multiplier) = 1.000588 at s = 6.00, l = 80, xi = 0.0001  (needed >= 1)
+d =   8: min over s, l, xi of (left side)/(eta * energy multiplier) = 1.000581 at s = 7.00, l = 80, xi = 0.0001  (needed >= 1)
+d =  10: min over s, l, xi of (left side)/(eta * energy multiplier) = 1.000709 at s = 8.50, l = 80, xi = 0.0001  (needed >= 1)
+d =  15: min over s, l, xi of (left side)/(eta * energy multiplier) = 1.000669 at s = 13.50, l = 80, xi = 0.0001  (needed >= 1)
+d =  20: min over s, l, xi of (left side)/(eta * energy multiplier) = 1.000632 at s = 18.50, l = 80, xi = 0.0001  (needed >= 1)
+d =  30: min over s, l, xi of (left side)/(eta * energy multiplier) = 1.000566 at s = 28.50, l = 80, xi = 0.000109  (needed >= 1)
+d =  50: min over s, l, xi of (left side)/(eta * energy multiplier) = 1.000462 at s = 48.50, l = 80, xi = 0.0001  (needed >= 1)
+d = 100: min over s, l, xi of (left side)/(eta * energy multiplier) = 1.000301 at s = 98.50, l = 80, xi = 0.0001  (needed >= 1)
+d = 300: min over s, l, xi of (left side)/(eta * energy multiplier) = 1.000095 at s = 298.50, l = 80, xi = 0.000326  (needed >= 1)

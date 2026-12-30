@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+s = 3.1 (1-gamma = 0.9)  7:yes 8:yes 10:yes 12:yes 14:yes 15:yes 20:yes 30:yes 50:yes 100:yes 200:yes
+s = 3.3 (1-gamma = 0.7)  7:yes 8:yes 10:yes 12:yes 14:yes 15:yes 20:yes 30:yes 50:yes 100:yes 200:yes
+s = 3.5 (1-gamma = 0.5)  7:yes 8:yes 10:yes 12:yes 14:yes 15:yes 20:yes 30:yes 50:yes 100:yes 200:yes
+s = 3.7 (1-gamma = 0.3)  7:yes 8:yes 10:yes 12:yes 14:yes 15:yes 20:yes 30:yes 50:yes 100:yes 200:yes
+s = 3.9 (1-gamma = 0.1)  7:yes 8:yes 10:yes 12:yes 14:yes 15:yes 20:yes 30:yes 50:yes 100:yes 200:yes
+s = 4.1 (1-gamma = 0.9)  7:yes 8:yes 10:yes 12:yes 14:yes 15:yes 20:yes 30:no 50:no 100:no 200:no
+s = 4.3 (1-gamma = 0.7)  7:yes 8:yes 10:yes 12:yes 14:yes 15:yes 20:yes 30:yes 50:no 100:no 200:no
+s = 4.5 (1-gamma = 0.5)  7:yes 8:yes 10:yes 12:yes 14:yes 15:yes 20:yes 30:yes 50:yes 100:no 200:no
+s = 4.7 (1-gamma = 0.3)  7:yes 8:yes 10:yes 12:yes 14:yes 15:yes 20:yes 30:yes 50:yes 100:yes 200:yes
+s = 4.9 (1-gamma = 0.1)  7:yes 8:yes 10:yes 12:yes 14:yes 15:yes 20:yes 30:yes 50:yes 100:yes 200:yes
+s = 5.3 (1-gamma = 0.7)  7:yes 8:yes 10:yes 12:yes 14:yes 15:yes
+s = 5.5 (1-gamma = 0.5)  7:yes 8:yes 10:yes 12:yes 14:yes 15:yes
+s = 5.7 (1-gamma = 0.3)  7:yes 8:yes 10:yes 12:yes 14:yes 15:yes
+s = 5.9 (1-gamma = 0.1)  7:yes 8:yes 10:yes 12:yes 14:yes 15:yes

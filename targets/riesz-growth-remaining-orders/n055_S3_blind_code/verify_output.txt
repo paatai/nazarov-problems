@@ -1,0 +1,9 @@
+# Curated by Paata Ivanisvili
+# output of verify.py and check_entries.py
+r -> 0, sigma <= 1e-05: verified, 400 intervals, lower bound of the two Schur complements 0.0250, 2 s
+r -> infinity, tau <= 1e-05: verified, 400 intervals, lower bound of the two Schur complements 0.0132, 1 s
+disc |y|<=0.0001: verified, 2000 intervals, first entry >= 0.01065, 1 s
+annulus 0.0001 <= |y| <= 0.15: verified, 2062 boxes tested, 0 skipped, smallest angular width 0.0785, 9 s
+1e-05 <= sigma <= 1/2: verified, 15191 boxes tested, 995 skipped, smallest angular width 0.0025, 45 s
+1e-05 <= tau <= 1/2: verified, 37043 boxes tested, 873 skipped, smallest angular width 0.0025, 111 s
+200 random points: largest relative difference between Cartesian and coded entries (and defects in the third direction): 1.4892e-16

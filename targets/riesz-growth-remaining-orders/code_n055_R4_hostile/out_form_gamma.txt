@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+s =  1.5, D =  3, del = 0.05, l = 0: form ratio 1.00000, energy ratio 1.00000, form/((del/(2(s-1))) energy) = 9.803
+s =  1.5, D =  3, del = 0.05, l = 1: form ratio 1.00000, energy ratio 1.00000, form/((del/(2(s-1))) energy) = 8.968
+s =  1.5, D =  3, del = 0.05, l = 2: form ratio 1.00000, energy ratio 1.00000, form/((del/(2(s-1))) energy) = 8.170
+s =  2.5, D =  4, del = 0.15, l = 0: form ratio 1.00000, energy ratio 1.00000, form/((del/(2(s-1))) energy) = 9.390
+s =  2.5, D =  4, del = 0.15, l = 1: form ratio 1.00000, energy ratio 1.00000, form/((del/(2(s-1))) energy) = 8.566
+s =  2.5, D =  4, del = 0.15, l = 2: form ratio 1.00000, energy ratio 1.00000, form/((del/(2(s-1))) energy) = 7.811
+s =  3.0, D =  5, del = 0.20, l = 0: form ratio 1.00000, energy ratio 1.00000, form/((del/(2(s-1))) energy) = 9.355
+s =  3.0, D =  5, del = 0.20, l = 1: form ratio 1.00000, energy ratio 1.00000, form/((del/(2(s-1))) energy) = 8.656
+s =  3.0, D =  5, del = 0.20, l = 2: form ratio 1.00000, energy ratio 1.00000, form/((del/(2(s-1))) energy) = 7.987
+s =  4.7, D =  6, del = 0.10, l = 0: form ratio 1.00000, energy ratio 1.00000, form/((del/(2(s-1))) energy) = 29.821
+s =  4.7, D =  6, del = 0.10, l = 1: form ratio 1.00000, energy ratio 1.00000, form/((del/(2(s-1))) energy) = 26.443
+s =  4.7, D =  6, del = 0.10, l = 2: form ratio 1.00000, energy ratio 1.00000, form/((del/(2(s-1))) energy) = 23.500
+s = 10.5, D = 12, del = 0.30, l = 0: form ratio 1.00000, energy ratio 1.00000, form/((del/(2(s-1))) energy) = 19.450
+s = 10.5, D = 12, del = 0.30, l = 1: form ratio 1.00000, energy ratio 1.00000, form/((del/(2(s-1))) energy) = 17.551
+s = 10.5, D = 12, del = 0.30, l = 2: form ratio 1.00000, energy ratio 1.00000, form/((del/(2(s-1))) energy) = 15.886

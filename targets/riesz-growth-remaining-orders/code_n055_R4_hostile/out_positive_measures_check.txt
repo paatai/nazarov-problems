@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+d = 20, s = 10, angle 0.75, L = 0.53: direct +0.002371, multipliers +0.002371
+d = 30, s = 15, angle 0.75, L = 0.53: direct +0.001931, multipliers +0.001931
+d = 36, s = 18, angle 0.75, L = 0.53: direct +0.000459, multipliers +0.000459
+d = 40, s = 20, angle 0.75, L = 0.53: direct -0.001420, multipliers -0.001420
+d = 40, s = 21, angle 0.75, L = 0.51: direct -0.001902, multipliers -0.001902
+d = 60, s = 30, angle 0.75, L = 0.65: direct -0.027361, multipliers -0.027361

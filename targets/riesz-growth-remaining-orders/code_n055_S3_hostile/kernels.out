@@ -1,0 +1,7 @@
+2.1(b): min of S - left side, relative: 2.364229581109018e-08
+6.4(b): min of S_o + l - left side, relative: 3.2239186436573806e-08
+a^2 S(a,b) non-decreasing in a: True
+a=0.05 convex in b^-2: True C1 jump small: 0.0004082249478187805
+a=0.30 convex in b^-2: True C1 jump small: 5.672070031437215e-06
+a=0.70 convex in b^-2: True C1 jump small: 4.5399798243028755e-07
+a=1.00 convex in b^-2: True C1 jump small: 1.3749999289158765e-07
