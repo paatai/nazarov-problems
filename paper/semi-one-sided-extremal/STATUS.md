@@ -4,6 +4,13 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+## Version 1.3 (19:40 PT, 29 December 2026): the abstract says that the question is answered; the paper stays FINAL
+
+In the abstract "this is open" is replaced: the question was open when the paper was written, it has been answered in the meantime (`paper/semi-one-sided-sharp`, Theorem C; problem N134), and the reader is referred to the dated note in Section 1.1. The next sentence says "the question" in place of "it".
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `26d136c94557047773b48da28cb17803`, `main.pdf` md5 `96f813d7d63506ba0d1f043e4b2d4bf1`, 14 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+The text before: `main.tex` md5 `0474791c0641d48d39053b7c0b2b54c4`, `main.pdf` md5 `6a47e95cd65c0e11885d9211b54dfd4f`. The record of that text follows.
+
 ## Version 1.2 (18:40 PT, 29 December 2026): the question of Nazarov is answered in a later paper; the paper stays FINAL
 
 One dated note in Section 1.1: the answer to Nazarov's question is yes (`paper/semi-one-sided-sharp`, Theorem C; problem N134), and the inequality (1.2) holds for all measures with absolute constants (Corollary D there). Conjecture 1 stays open. New reference [SHARP]. The words "this is open" in the abstract describe the state of 22 December 2026.

@@ -2,6 +2,29 @@ Curated by Paata Ivanisvili
 
 # REVISIONS — paper/semi-one-sided-extremal
 
+## Version 1.3 (19:40 PT, 29 December 2026): the abstract says that the question is answered; the paper stays FINAL
+
+1. `main.tex`, line 40 (version line; changed)
+   - Old:
+```
+\date{Version 1.2, 29 December 2026}
+```
+   - New:
+```
+\date{Version 1.3, 29 December 2026}
+```
+2. `main.tex`, line 46 (abstract; changed)
+   - Old:
+```
+and he remarked that the logarithm might be superfluous; this is open. We reduce it to one inequality
+```
+   - New:
+```
+and he remarked that the logarithm might be superfluous. This was open when the paper was written; in the meantime it has been proved in a companion paper, see the note in Section~1.1. We reduce the question to one inequality
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `26d136c94557047773b48da28cb17803`, `main.pdf` md5 `96f813d7d63506ba0d1f043e4b2d4bf1`, 14 pages.
+
 ## Version 1.2 (18:40 PT, 29 December 2026): the question of Nazarov is answered in a later paper; the paper stays FINAL
 
 1. `main.tex`, line 40 (version line; changed)

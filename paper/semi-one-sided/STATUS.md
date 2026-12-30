@@ -1,5 +1,12 @@
 Curated by Paata Ivanisvili
 
+## Version 4.3 (19:40 PT, 29 December 2026): the abstract says that Problem Q is answered; the paper stays FINAL
+
+In the abstract the sentence "Whether e^{Cab} suffices is open; we give a partial answer." is replaced: the question was open when the paper was written, a companion paper has shown in the meantime that e^{Cab} suffices (`paper/semi-one-sided-sharp`, Theorem C; problem N134), and the reader is referred to the dated note in Section 1.2. The number 4.3 is used in the records only; the paper has no version line.
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `6d448794259fbec441dcd4c29e0b8433`, `main.pdf` md5 `1d3811b169377c80fb490c598419a783`, 32 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+The text before: `main.tex` md5 `bbd33358215966c5f5e20b7c1ec81c56`, `main.pdf` md5 `eca9c17f25c6282fc69c01f2852760af`. The record of that text follows.
+
 ## Version 4.2 (18:40 PT, 29 December 2026): Problem Q is answered in a later paper; the paper stays FINAL
 
 Dated notes in Sections 1.2 and 13: Problem Q has an affirmative answer (`paper/semi-one-sided-sharp`, Theorem C; problem N134), and the inequality of Statement (L*) is proved there for all sets F whose measure is close to 1 (Corollary B). New reference [SHARP]. The number 4.2 is used in the records only; the paper has no version line. The sentences "is open" (abstract) and "remains open" (Section 13) describe the state of 22 December 2026.

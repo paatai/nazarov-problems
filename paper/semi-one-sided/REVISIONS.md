@@ -2,6 +2,20 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/semi-one-sided
 
+## Version 4.3 (19:40 PT, 29 December 2026): the abstract says that Problem Q is answered; the paper stays FINAL
+
+1. `main.tex`, line 63 (abstract; changed)
+   - Old:
+```
+Whether $e^{Cab}$ suffices is open; we give a partial answer.
+```
+   - New:
+```
+Whether $e^{Cab}$ suffices was open when this paper was written, and we give a partial answer; in the meantime a companion paper has shown that it does, see the note in Section~1.2.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `6d448794259fbec441dcd4c29e0b8433`, `main.pdf` md5 `1d3811b169377c80fb490c598419a783`, 32 pages.
+
 ## Version 4.2 (18:40 PT, 29 December 2026): Problem Q is answered in a later paper; the paper stays FINAL
 
 1. `main.tex`, line 107 (Section 1.2, after Problem Q; inserted)

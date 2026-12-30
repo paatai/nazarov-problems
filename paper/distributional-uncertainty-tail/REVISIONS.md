@@ -6,7 +6,22 @@ Curated by Paata Ivanisvili
 |---|---|---|
 | draft 1 (10 pages) | 12df677e896e23afa67562e8f088fed3 | read completely by both paper auditors (0 fatal, 0 major) |
 | **final** (11 pages) | 9bb102498eae6b6243084a1da123f452 | version of 22 December 2026 |
-| final, with notes of 29 December 2026 (12 pages) | 46754a0dfe9858689d2f6aba79cbe632 | this version; only the notes listed next are new |
+| final, with notes of 29 December 2026 (12 pages) | 46754a0dfe9858689d2f6aba79cbe632 | version of 18:40 PT; only the notes listed below are new |
+| final, with a changed sentence in the abstract, 29 December 2026, 19:40 PT (12 pages) | 4c460b3b85a12efa81fa228163cd5005 | this version |
+
+## Abstract of 29 December 2026, 19:40 PT
+
+1. `main.tex`, line 41 (abstract; changed)
+   - Old:
+```
+If both conditions are in distribution, the question remains open, and we obtain $4\pi^2$ and $\pi^2$ as lower bounds for $C$.
+```
+   - New:
+```
+If both conditions are in distribution, we obtain $4\pi^2$ and $\pi^2$ as lower bounds for $C$. Whether such constants exist was open in both cases when this paper was written; in the second case they exist by a later companion paper, and the first case is still open, see the note in Section~1.1.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `4c460b3b85a12efa81fa228163cd5005`, `main.pdf` md5 `9add8ef58d55188e68fffb3357aa1f60`, 12 pages.
 
 ## Notes of 29 December 2026, 18:40 PT: a later paper answers the second question
 
