@@ -8,7 +8,7 @@ Curated by Paata Ivanisvili
 
 ## Verdict
 
-**VERIFIED: hostile audit VALID, blind reconstruction PROVED at level 1, for all statements.** The paper `paper/riesz-comparable-balls` (draft) contains complete proofs of all three parts; the column "Where" below refers to its version 1.0, and a table for all statements is at the end of this file.
+**VERIFIED: hostile audit VALID, blind reconstruction PROVED at level 1, for all statements.** The paper `paper/riesz-comparable-balls` (final, version 1.1, two independent paper audits) contains complete proofs of all three parts; the column "Where" below refers to its version 1.0, whose numbers of sections, statements and formulas are the same in version 1.1, and a table for all statements is at the end of this file.
 
 | Statement | Hostile audit | Blind reconstruction (level 1) |
 |---|---|---|
@@ -215,9 +215,9 @@ The first sentences on Theorems 15 and 17 are the sharper form of Fix 5 of the a
 **Labels: N041, N045 and N050 stay partial.** All checks were made by automated readers.
 
 
-# The paper `paper/riesz-comparable-balls` (draft, version 1.0)
+# The paper `paper/riesz-comparable-balls` (final, version 1.1)
 
-*The Riesz transform of a measure whose balls have comparable masses*, 33 pages. It contains complete proofs of Parts 1–3 and combines the texts: one proof for all s in Sections 2–6, the best of the constructor's and the blind reader's arguments in the other sections. **It has not been audited yet**; its STATUS.md lists what differs from the sources and the points to attack.
+*The Riesz transform of a measure whose balls have comparable masses*, 34 pages. It contains complete proofs of Parts 1–3 and combines the texts: one proof for all s in Sections 2–6, the best of the constructor's and the blind reader's arguments in the other sections. **It passed two independent paper audits on 30 December 2026** (both ACCEPT WITH FIXES; no error in a proof; all fixes applied in version 1.1); its STATUS.md lists the fixes, what differs from the sources, and the points to attack that both auditors went through.
 
 | Paper | This target |
 |---|---|
