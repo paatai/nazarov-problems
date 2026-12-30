@@ -14,14 +14,14 @@ All checks were made by automated readers, not by human referees. K_s(v) = v|v|^
 | Statement | Constructor (constructor_A.md) | Hostile audit | Blind reader 2 (blind_reconstruction_2.md) | Third reading |
 |---|---|---|---|---|
 | Theorem T under (H): s ≤ 3, or s ≥ d−3, or d ≤ 11 | proved | VALID | proved | yes |
-| Theorem T for all real 1 < s ≤ d−2 | no | not examined (item 5 of its Section 7 notes a larger range) | **proved (Part A)** | yes, Part A line by line |
+| Theorem T for all real 1 < s ≤ d−2 | no | first audit: not examined. **Second audit (audit_hostile_T.md): the statement is true, the proof in Part A is VALID WITH FIXES** (three short fixes, below) | **proved (Part A)** | yes, Part A line by line |
 | Theorem T for integers 2 ≤ s ≤ d−2, no (H) | no | no | contained in Part A | also in `targets/riesz-random-zoom/blind_reconstruction_Z.md`, Sections 4 to 6 (another proof) |
 | Theorem M under (H) | proved | VALID WITH FIXES | proved (another proof) | yes |
 | (M1), C = C(s,d) | proved | VALID | proved | yes |
 | (M1) with one constant for all s in [n,n+η) | proved | VALID | not claimed | no |
 | (M2) | proved | VALID | proved | yes |
 
-So the general form of Theorem T has one proof (blind reader 2) and one further reading (the integrator). **A hostile audit of Part A has been requested.** The sheet uses the general form in Statement T only; Theorem M needs Theorem T only for s = n under the condition in 1.
+So the general form of Theorem T has one proof (blind reader 2), one hostile audit of this proof (30 December 2026, 04:42 to 04:55 PT) and one further reading (the integrator). The sheet uses the general form in Statement T; Theorem M needs Theorem T only for s = n under the condition in 1. The second audit also confirms that Parts B to E use the condition on (n,d) only in Lemma B1.
 
 ## Files
 
@@ -31,8 +31,9 @@ So the general form of Theorem T has one proof (blind reader 2) and one further 
 | `audit_hostile_A.md` | 96f2d39ddaae6d1f8e71da5588d2e36b | hostile audit, 29 December, 23:04 to 23:25 PT |
 | `blind_statements.md` | c10d5aee0f0ee796b938e261a551be85 | statements for the blind readers |
 | `blind_reconstruction_2.md` | 7021941ed8b23b3ce79429e9d043f69a | second proof, 30 December, 01:10 to 04:29 PT, level 1 |
+| `audit_hostile_T.md` | 98becb56065a86bc1ca77b67f934154e | hostile audit of Part A (Theorem T without (H)) |
 | `reading_integrator.md` | | third reading of the second proof |
-| `code_audit/`, `code_blind_2/` | | numerical controls; no proof uses them |
+| `code_audit/`, `code_audit_T/`, `code_blind_2/` | | numerical controls; no proof uses them |
 
 A first blind reader began on 29 December and did not finish; his report contains no proof.
 
@@ -49,6 +50,16 @@ A first blind reader began on 29 December and did not finish; his report contain
 
 `constructor_A.md` is not changed. Read it together with Section 7 of the audit.
 
+## Fixes of the hostile audit of Part A (second proof; complete text)
+
+They belong to `blind_reconstruction_2.md`, which is not changed. The paper contains them.
+
+1. *A7, Lemma A, the step dim L = m.* "We also require E[|Z|⁴+|m_t|⁴ | X = x_j] ≤ C/δ. Let G_j(x) = E[|Z−m_t|² | X = x]. Every sequence x_j in Y_j has a subsequence with G_j(x_j) → dim L ≤ m, so limsup_j sup_{Y_j} G_j ≤ m. The mean of G_j is D(t_j) → m, and ∫_{Y∖Y_j} G_j dμ_0 ≤ ω(δ) with ω(δ) → 0, because |m_t|² ≤ E[|Z|² | X_r] is uniformly integrable. Hence μ_0{x in Y_j: G_j(x) ≤ m−½} ≤ 2ω(δ)+o(1). We remove this set from Y_j; then dim L = m."
+2. *A8, A9: S is a set of real times and may contain no integer.* "By rescaling the limit, Lemma A holds for all times t_j with dist(t_j,S) ≤ 1; the integers i with S∩[i,i+1] not empty have density one."
+3. *(A9): the sums control only t ≤ t_j+2T_j−1.* "For t ≥ t_j+2T_j−1 (≥ 3t_j−1) use ψ(x,e^{−t}) ≤ Ce^{t/8}."
+
+Cosmetic: in A4 take t ≥ log(5N)+1, and in (c) only s > 0 is needed; in A9 choose Y ⊂ supp μ.
+
 ## Third reading of the second proof (integrator, 30 December 2026)
 
 All parts (A to E and P) were read line by line: no gap. Three places need a word more in a paper: in (A7) the error is C_{k,N}η+Ck³/N; in C5 one needs 2a_1 < d−s, which holds for small l_0; in P5 the tails of the heights are controlled by the definition of the optimal plane, and the measures are close to a flat one at each fixed scale. The integrator took no part in either proof. He is the author of `blind_reconstruction_Z.md`.
@@ -63,11 +74,3 @@ Known: 0 < s < 1 (Eiderman, Nazarov), s = 1 (`targets/riesz-reflectionless-addit
 - Non-integer s with 4/3+η_d ≤ s ≤ d−1−η(d) that are not close from above to an integer satisfying the condition.
 
 For d ≤ 11 all integer orders 1 ≤ s ≤ d−1 are settled. The problem stays partial.
-
-## Addition: hostile audit of Theorem T without (H)
-
-The audit of Part A that is called "requested" above is done (30 December 2026, 04:42 to 04:55 PT): `audit_hostile_T.md`, with the program in `code_audit_T/`. **Verdict: Theorem T is true as stated for every real 1 < s ≤ d−2; the proof is VALID WITH FIXES.** The three fixes are short, and their complete text is in Section 3 of the report: dim L = m in Lemma A (A7); times t_j at bounded distance from the set S (A8, A9); the range of the sums in (A9). A second result of the audit: in Parts B to E the condition (H) is needed only for Lemma B1, that is, for the positivity of the quadratic form at a = 0.
-
-## Recorded
-
-30 December 2026, 05:10 PT. Published in commit 6c9f31e88 (05:06 PT). Entered: `problems.yaml` (N047, N052), `catalog/openness/B_riesz.md` (P118-Q1, P092-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N047 and N052 stay **partial**, literature status unchanged; no count changed.
