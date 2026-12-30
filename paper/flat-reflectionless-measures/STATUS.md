@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**30 December 2026, 07:30 PT: citation of a withdrawn preprint deleted.** Section 1.3 cited arXiv:2503.23318 (L. Cheng, L. Wang, Proposition 6.11 of the first version) for the case of Theorem 4 in which u is constant on the support. The preprint was withdrawn on 16 May 2025, because its main result was known (Tavares and Terracini 2012; Tavares, Terracini and Verzini 2010; comment on the arXiv page). The sentence names only arXiv:2611.25345 (Lemma 2.11) now, next to Tavares and Terracini, and the entry in the references is deleted. No proof used the preprint; no theorem and no proof changed. `main.tex` md5 8d57882a64fc79c0c0715197e58ca449 (before: 8d0a4d5a75ab430a90ea8a75de503b1e), `main.pdf` 16 pages, 17 references.
+
 **30 December 2026, 07:01 PT: note on a later paper.** Dated notes in Sections 1.2 and 1.5: for n = d − 1 the question of Tolsa has a positive answer without a lower mass bound (`paper/reflectionless-codimension-one-growth`, version 1.0, draft of 30 December 2026). One reference added; no theorem and no proof changed. `main.tex` md5 8d0a4d5a75ab430a90ea8a75de503b1e (before: 78e1248686ea3304008118bb7c45750e), `main.pdf` 16 pages.
 
 - Title: "Ahlfors–David regular reflectionless measures of codimension one are flat". 16 pages, `amsart`, 17 references. Final version of 22 December 2026, 02:52 PT.
@@ -25,7 +27,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 - Same point in both audits: zero measure; null sets in Lemma 2.1; the case n = 1, d ≥ 3 (Section 1.3); hypotheses of Chen, Liu and Liu (both corrections); |∇u|² for n ≤ d − 2 (Section 1.5); list in Section 8.2; abstract (wording of audit 2).
 - Only audit 1: no mass near {|x − y| = ρ} (Lemma 3.4); credits in Sections 1.3 and 8.1; Section 8.3 is mentioned in Section 1.5; two unused macros.
 - Only audit 2: credit to Jaye and Nazarov, Part I, for Lemmas 2.1 and 2.2 and Proposition 4.1; range of the scales in Lemma 5.1(c); "we may assume that 0 ∈ H" in Section 8.3.
-- For Theorem 4 with u constant on the support the audits name two different preprints; both are cited.
+- For Theorem 4 with u constant on the support the audits name two different preprints; both are cited (since 30 December 2026 only one of them, because the other one is withdrawn, see above).
 - New citations compared with the sources: arXiv:1409.8556 (Section 3.8, Lemma 7.1, Corollaries 7.2 and 8.5), arXiv:2503.23318v1 (Proposition 6.11), arXiv:2611.25345v1 (Lemma 2.11), arXiv:2607.16457 (the sentence after Question 4.10), arXiv:2609.32179 (Definition 2.1, Theorems 1.2 and 1.3).
 
 ## Deviations from the audits

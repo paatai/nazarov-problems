@@ -59,3 +59,7 @@ The construction rests on Heilman and Ivanisvili (counterexamples for exponents 
 | `code_A/`, `code_audit_N/` | small numerical tests; no proof uses them; not run again by the integrator |
 
 All checks were made by automated readers, not by human referees.
+
+## Recorded
+
+30 December 2026, 07:32 PT. Published in commit a7633db24 (07:31 PT). Entered: `problems.yaml` (N213, `our_status`; its target stays `heat-smoothing-7Q`), `catalog/openness/G_prob_comb.md` (P125-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`. N213 stays **partial**, literature status PARTIALLY SOLVED; no count changed.
