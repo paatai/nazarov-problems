@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+s=2-0.0e+00: max D = 9.7468e-05 at |z|=2.8e-08, t=0.5007; value at infinity E|N|^-tau-1 = 0.00e+00; I = -0.03806
+s=2-3.0e-05: max D = 7.8187e-05 at |z|=2.9e-08, t=0.5058; value at infinity E|N|^-tau-1 = -1.74e-06; I = -0.03874
+s=2-1.0e-04: max D = 3.3559e-05 at |z|=2.9e-08, t=0.5185; value at infinity E|N|^-tau-1 = -5.79e-06; I = -0.04040
+s=2-1.5e-04: max D = 2.0054e-06 at |z|=4.1e-08, t=0.5283; value at infinity E|N|^-tau-1 = -8.69e-06; I = -0.04165
+s=2-3.0e-04: max D = -1.7370e-05 at |z|=3.1e-03, t=101844141959961612676749150126080.0000; value at infinity E|N|^-tau-1 = -1.74e-05; I = nan
+s=2+1.0e-04: max D on the grid = 9.2337e-05 at z=0.00, u=0.00, t=0.5000; flat bound m_tau-1 = 5.80e-06, largest D at z=5: 5.80e-06
+s=2+3.0e-04: max D on the grid = 8.3390e-05 at z=0.00, u=0.00, t=0.4667; flat bound m_tau-1 = 1.74e-05, largest D at z=5: 1.74e-05

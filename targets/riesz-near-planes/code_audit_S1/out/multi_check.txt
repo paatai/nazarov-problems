@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+1/p=5242879.9951 F in [0,1], share of 0<F<1: 0.974; max rho-1=0.00e+00 at t=1.0000
+t=1.00 own=-0.120078 other=0.120066 trace/c=-1.16e-05 (19 s)
+t=0.90 own=-0.148923 other=0.148864 trace/c=-5.88e-05 (20 s)
+t=1.10 own=-0.096969 other=0.096988 trace/c=1.92e-05 (20 s)

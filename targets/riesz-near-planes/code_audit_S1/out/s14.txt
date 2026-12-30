@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+s=14: one orthant weight e=6.103516e-06, p=32e, 1/p=5120.000; F in [0.0,1.0]; max rho(t)-1 on 40001 points in [1e-4,1e5]: -7.86e-09 at t=1.0001; E_mu|x|^2 = 14.000000
+distances {0: 1, 6: 7, 7: 16, 8: 7, 14: 1}
+own part per orthant distance: {0: np.float64(-0.3115649), 6: np.float64(7.7e-06), 7: np.float64(3.5e-06), 8: np.float64(1.7e-06), 14: np.float64(1e-07)}
+own=-0.31144 other=0.24401  tr I/c = -0.06744

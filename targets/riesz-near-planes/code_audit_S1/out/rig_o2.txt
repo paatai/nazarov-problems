@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+s=45 d=63 (all coordinate 5-planes of R^7, 9-fold product, q=14234/4000): a=0.466552 b=1.660226 g0=0.543951 theta=[0.99995538 +/- 6.24e-10] theta<=1: True
+   tr I/c in [-0.0033 +/- 3.64e-5]   NEGATIVE: True   (middle part [-0.00332 +/- 4.39e-6], |[0,v0]| <= 1.22e-05, |tail| <= 1.31e-36; 189 s)
+s=36 d=60 (all coordinate 3-planes of R^5, 12-fold product, q=11363/4000): a=0.543468 b=1.543857 g0=0.464185 theta=[0.99983399 +/- 1.84e-9] theta<=1: True
+   tr I/c in [-0.0019 +/- 3.36e-5]   NEGATIVE: True   (middle part [-0.00192 +/- 9.43e-6], |[0,v0]| <= 4.16e-06, |tail| <= 2.23e-29; 181 s)

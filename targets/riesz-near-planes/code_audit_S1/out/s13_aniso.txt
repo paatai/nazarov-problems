@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+per coordinate, one word at distance h: not flipped {np.int64(0): '-2.504e-02', np.int64(5): '-3.830e-07', np.int64(6): '-1.374e-07', np.int64(7): '-5.454e-08', np.int64(8): '-2.356e-08', np.int64(13): '0.000e+00'}  flipped {np.int64(5): '6.082e-06', np.int64(6): '2.148e-06', np.int64(7): '8.652e-07', np.int64(8): '3.853e-07', np.int64(13): '1.778e-08'}
+own diagonal by coordinate: [-0.0250127 -0.0250166 -0.0250166 -0.0250166 -0.0250166 -0.0250166
+ -0.0250166 -0.0250166 -0.0250166 -0.0250166 -0.0250166 -0.0250166
+ -0.0250166]
+sum own=-0.32521
+special coordinate(s): [0]
+M=2560 other=0.30815 trace=-0.01707; block entries N_sp=-0.0013092 N_ord=-0.0013131 a0=N_sp-N_ord=3.916e-06
+Q=8.877815 (Q/13=0.682909) A_in=0.023927

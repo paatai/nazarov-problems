@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+s=28 d=56 (j=2 m=2 n=14 q=6337/1000): a=0.307094 b=1.946052 g0=0.707124 theta=[0.99995228 +/- 2.24e-9] theta<=1: True
+   tr I/c in [-0.0003 +/- 4.68e-5]   NEGATIVE PROVED: True   (middle part [-0.0003 +/- 4.17e-5], |[0,v0]| <= 5.10e-06, |tail| <= 7.03e-22; 195 s)
+s=18 d=18432 (j=18 m=1024 n=1 q=11353/2000): a=0.333501 b=1.893117 g0=0.680414 theta=[0.99949716 +/- 3.82e-9] theta<=1: True
+   tr I/c in [-0.00025 +/- 6.57e-6]   NEGATIVE PROVED: True   (middle part [-0.000247 +/- 8.26e-7], |[0,v0]| <= 2.74e-06, |tail| <= 3.69e-14; 205 s)

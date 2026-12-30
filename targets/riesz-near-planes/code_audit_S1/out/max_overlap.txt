@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+38/57: all coordinate 2-planes of R^3, q=15777/4000, a=0.434206, b=1.712616, g0=0.577356, theta=0.9999807; side conditions True; sup over (0,1], 1<=m<=j-1: 0.86759 on 1058 intervals, below the last one 1.49e-09;  MAXIMUM CONDITION PROVED: True
+56/70: all coordinate 4-planes of R^5, q=21693/4000, a=0.344984, b=1.870937, g0=0.668752, theta=0.9999286; side conditions True; sup over (0,1], 1<=m<=j-1: 0.93280 on 1058 intervals, below the last one 4.01e-06;  MAXIMUM CONDITION PROVED: True
+45/63: all coordinate 5-planes of R^7, q=14234/4000, a=0.466552, b=1.660226, g0=0.543951, theta=0.9999554; side conditions True; sup over (0,1], 1<=m<=j-1: 0.81867 on 1058 intervals, below the last one 5.60e-10;  MAXIMUM CONDITION PROVED: True
+36/60: all coordinate 3-planes of R^5, q=11363/4000, a=0.543468, b=1.543857, g0=0.464185, theta=0.9998340; side conditions True; sup over (0,1], 1<=m<=j-1: 0.75305 on 1058 intervals, below the last one 7.86e-14;  MAXIMUM CONDITION PROVED: True

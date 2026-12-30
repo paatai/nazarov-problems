@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+s=38 d=57 (all coordinate 2-planes of R^3, 19-fold product, q=15777/4000): a=0.434206 b=1.712616 g0=0.577356 theta=[0.99998072 +/- 2.39e-9] theta<=1: True
+   tr I/c in [-0.0022 +/- 2.99e-5]   NEGATIVE: True   (middle part [-0.00218 +/- 8.48e-6], |[0,v0]| <= 1.36e-06, |tail| <= 1.21e-30; 190 s)
+s=56 d=70 (all coordinate 4-planes of R^5, 14-fold product, q=21693/4000): a=0.344984 b=1.870937 g0=0.668752 theta=[0.99992864 +/- 6.71e-10] theta<=1: True
+   tr I/c in [-0.0015 +/- 4.11e-5]   NEGATIVE: True   (middle part [-0.00147 +/- 7.19e-6], |[0,v0]| <= 3.85e-06, |tail| <= 7.08e-45; 199 s)

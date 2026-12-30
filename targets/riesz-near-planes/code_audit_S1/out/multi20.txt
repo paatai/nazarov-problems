@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+s=20 start 0 sum|V|=5.79e-08 V= [0. 0. 0.] rho at t:  [0.9836 1.     0.9861]

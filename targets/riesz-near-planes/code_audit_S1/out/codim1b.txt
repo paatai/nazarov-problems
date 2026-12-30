@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+k=4000 m=0.80 trace/c=-0.6597, trace/k=-1.649e-04, phase term of the x_1 entry: +-1.121e-02 (+ if a layer passes through the maximum point); alpha at sigma=+1: 1.105e-02
+k=10000 m=0.60 trace/c=-0.5863, trace/k=-5.863e-05, phase term of the x_1 entry: +-2.483e-04 (+ if a layer passes through the maximum point); alpha at sigma=+1: 1.896e-04
+k=10000 m=0.50 trace/c=-0.1170, trace/k=-1.170e-05, phase term of the x_1 entry: +-5.223e-06 (+ if a layer passes through the maximum point); alpha at sigma=+1: -6.479e-06
+k=20000 m=0.50 trace/c=-0.6082, trace/k=-3.041e-05, phase term of the x_1 entry: +-5.358e-06 (+ if a layer passes through the maximum point); alpha at sigma=+1: -2.505e-05
+k=40000 m=0.45 trace/c=-0.8480, trace/k=-2.120e-05, phase term of the x_1 entry: +-2.835e-07 (+ if a layer passes through the maximum point); alpha at sigma=+1: -2.092e-05

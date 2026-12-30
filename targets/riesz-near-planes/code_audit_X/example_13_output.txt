@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+sup H_1 = 0.7886, int eta^2 = 6.2644
+limit: sup Q = 0.01369 at tau = 0.1058
+L | S_L/L^2, |z|, t/L^2 at the maximum of q_L | lambda | max Psi, |z'|, t' | (|x-z'|^2/t')_max on supp eta
+(for L=3 the integral of H_L is 0.303 > 0: q_L is unbounded; L has to be large)
+5 | 0.02848 5.3e-08 0.2123 | 1.54505 | 2.091e-03 4.4e-08 4.1014 | 0.975
+    h=0.020: max Theta-1 = 8.3570e-07 = h^2*2.089e-03 at {(np.float64(0.0), np.float64(4.1))} I/h = -13.29903, first order -14.15950
+    h=0.005: max Theta-1 = 5.2283e-08 = h^2*2.091e-03 at {(np.float64(0.0), np.float64(4.1))} I/h = -13.94221, first order -14.15829
+8 | 0.01879 6.8e-09 0.1318 | 0.91455 | 7.895e-04 2.8e-08 7.0543 | 0.567
+    h=0.020: max Theta-1 = 3.1562e-07 = h^2*7.890e-04 at {(np.float64(0.0), np.float64(7.05))} I/h = -16.56728, first order -17.30083
+    h=0.005: max Theta-1 = 1.9737e-08 = h^2*7.895e-04 at {(np.float64(0.0), np.float64(7.05))} I/h = -17.11589, first order -17.30050
+16 | 0.01492 7.3e-08 0.1114 | 0.28795 | 7.042e-05 8.4e-08 24.4555 | 0.164

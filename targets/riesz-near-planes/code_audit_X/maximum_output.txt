@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+(1) examples of the text: a b g lambda h | max(Theta)-1, |z0|, t0 | number of different local maxima among the best 60 starts | max over u != 0, minus max | I at the maximum | first order
+0.2 0.6 1.2 4.5 0.02 | 1.5819e-05 5.6e-09 0.4994 | {(np.float64(0.0), np.float64(0.499))} | -2.7e-06 | -0.02493 | -0.0317
+0.2 0.6 1.2 4.5 0.05 | 9.7465e-05 1.0e-08 0.5007 | {(np.float64(0.0), np.float64(0.501))} | -1.6e-05 | -0.03806 | -0.0794
+0.15 1.2 1.5 3.2 0.1 | 4.9494e-04 5.3e-06 0.5421 | {(np.float64(0.0), np.float64(0.542))} | -3.5e-05 | -0.01300 | -0.1758
