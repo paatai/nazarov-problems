@@ -1,5 +1,11 @@
 Curated by Paata Ivanisvili
 
+## Version 2.1, revision 4 (12:33 PT, 30 December 2026): version 2 of the later paper; the paper stays FINAL
+
+The dated note at the end of Section 1.5 has one more sentence: version 2 of `paper/small-exceptional-sets` (final) has B(x) = C/log(1/x) with ε_n = 0, and B(x) = Cx^{1/21}(log(e/x))^{2/3} with ε_n = log(Cn). The reference [Iv3] names version 2; the version line is new. No theorem, proof or number of a statement changed. The new sentence was read by paper auditor 1 of that paper, who made this change. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `906655a43477e44ce8b68bf5d03a08e8`, `main.pdf` md5 `112edc1f7dd20aec900cbe3fb4705572`, 31 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+The text before: `main.tex` md5 `127110277dee031efd16d22e8e802e3c`, `main.pdf` md5 `98fa5c05a0fa94023bc22999e4f46e6a`. The record of that text follows.
+
 ## Version 2.1, revision 3 (18:47 PT, 29 December 2026): Problem Q is answered in a later paper; the paper stays FINAL
 
 Note: the question (Problem Q) has been answered: yes, for all pairs (P, E), with B(x) = C(log log(1/x))²/log(1/x) and ε_n = 0 (`paper/small-exceptional-sets`, Theorem 1.1; problem N234). A dated note at the end of Section 1.5 says so; new reference [Iv3]. In the abstract the sentence "The question remains open." is replaced by a reference to this note, and the last sentence now says what the results of this paper do not cover instead of what remains open. The sentences "Problem Q remains open" in Sections 1.5 and 12 describe the state of 22 December 2026. The rates of this paper for its special classes are better and are not superseded.

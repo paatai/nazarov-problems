@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+{0.5: np.float64(0.4053), 1: np.float64(0.4053), 2: np.float64(0.4053), 3: np.float64(0.258), 6: np.float64(0.0666)} (must be <= 1)

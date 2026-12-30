@@ -619,3 +619,33 @@ Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with a small exceptional set}
 ```
 
 No theorem, proof or number of a statement changed. `main.tex` md5 `127110277dee031efd16d22e8e802e3c`, `main.pdf` md5 `98fa5c05a0fa94023bc22999e4f46e6a`, 31 pages.
+
+## Version 2.1, revision 4 (30 December 2026, 12:33 PT): version 2 of the later paper
+
+1. `main.tex`, line 51
+   - Old:
+```
+\date{Version 2.1, revision 3, 29 December 2026}
+```
+   - New:
+```
+\date{Version 2.1, revision 4, 30 December 2026}
+```
+2. `main.tex`, line 202
+   - Old:
+```
+$x\le\frac1{10}$ and with $\eps_n=0$; see \cite[Theorem~1.1]{Iv3}. The better rates that the present paper proves for special classes are not contained in that result.
+```
+   - New:
+```
+$x\le\frac1{10}$ and with $\eps_n=0$; see \cite[Theorem~1.1]{Iv3}. (Version~2 of \cite{Iv3}, 30 December 2026: with $\eps_n=0$ one can take $B(x)=C/\log\frac1x$ for $x\le\frac1{10}$, and with $\eps_n=\log(Cn)$ even $B(x)=C\,x^{1/21}(\log\frac ex)^{2/3}$ for $x\le\frac12$; see \cite[Theorem~1.4, Corollary~1.5]{Iv3}.) The better rates that the present paper proves for special classes are not contained in these results.
+```
+3. `main.tex`, line 1247
+   - Old:
+```
+\emph{Tur\'an's lemma with a small exceptional set}, companion preprint, 2026.
+```
+   - New:
+```
+\emph{Tur\'an's lemma with a small exceptional set}, companion preprint, version~2, December 2026.
+```

@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+Lemma 9.2: largest value of log(error)-log(bound): -2.52 (must be <= 0)

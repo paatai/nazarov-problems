@@ -26,6 +26,27 @@ Curated by Paata Ivanisvili
 | Section 10.2 (old 9.2) | "which is better than Theorem 1.4"; the dated note on [ZO] is now part of the text, with one more sentence |
 | [ZO] | "companion preprint, version 1.2, December 2026" |
 
+### Version 2, final text (12:32 PT): the two paper audits of version 2 are merged
+
+| Fix (1.x = report 1, 2.x = report 2) | Place | Class |
+|---|---|---|
+| 1.1 relation to [ZO]: for log(en) ≤ x^(−3/49) a direct consequence of [ZO, Theorem 1.4] has a smaller coefficient of n; bound for sup_I\|P\| for all n, with proof | Section 1.1, after Theorem 1.4; Section 10.2; sheet N234, "A linear rate at the centre" | minor |
+| 2.1a, b, c credit and use of the Nikolskii-type inequality [Er, Theorem 2.3] (Kós, Denisov); why Corollary 2.2 is not sufficient in the proof of Theorem 1.4. The merger opened [Er]: the introduction speaks of the bound for \|f(0)\|, and the text says this now | Section 2.1; Section 1.1, after Corollary 1.5; Section 9.11 | minor |
+| 2.2 the last sentences describe both parts | abstract | cosmetic |
+| 2.3 "For all n this is Corollary 1.5" | Section 8, before Proposition 8.2 | cosmetic |
+| 1.3 reason for the terms with log(en) and n^(5/2) in (9.4) | Section 9.3 | cosmetic |
+| 1.4 letter λ in place of a in Lemma 9.2 (a is the index of P_a) | Lemma 9.2, proofs of Lemmas 9.5 and 9.6 | cosmetic |
+| 1.2 "For the sup norm" | Section 10.1 | cosmetic |
+| 2.4 the case \|X\| > 1/50 | Section 10.2; sheet | cosmetic |
+| optional 2.O1: n ≥ Cβ^(−1)log(e/β) is sufficient in Theorem 9.1 (also in the hostile audit of the target, addition 2′; derived again by the merger) | Remark 9.12(c) | optional |
+| optional 2.O2: Theorem 1.4 for the L^q norms, factor 4^(1/q)Cn (proof also in report 1, O1; derived again by the merger) | Remark 9.12(b) | optional |
+
+**Not applied:**
+- **1.O1** (L^q norms, fixed q < ∞: a power of x for ALL n ≥ 1, without an error term). Complete proof in `AUDIT_paper_v2_1.md`, ready to be inserted as Remark 9.12(d). Only auditor 1 has read it; by the rules a second reading is necessary.
+- 2.O3 (what Theorem 1.4 would give in Section 3 of `paper/zygmund-exponent-one`): not necessary, not checked.
+
+The exact old and new texts are in `code_audit_v2_1/merged_fixes.diff`. The version line of the paper stays "Version 2, 30 December 2026"; the draft with the same line has the md5 `612c07025260037f102de440acd9434b`.
+
 No other sentence, proof or constant of version 1 was changed. The exact differences are in `version1_to_version2.diff`.
 
 **Pages:** 27 (version 1: 18).

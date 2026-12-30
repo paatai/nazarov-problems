@@ -43,7 +43,7 @@ optimal order (Section~\ref{sec:prev}). If a term $o(n)$ is admitted, as in the 
 2026; before: $C(\log\log\frac1x)^2/\log\frac1x$ in both cases). The best power is open; $B(x)\ge2\sqrt x$ is necessary. The same holds for the
 $L^q$ norms, $0<q<\infty$, with a constant that depends on $q$ (with an absolute constant, if the norm over $I\setminus E$ is normalized). Items (i)--(viii) below contain earlier results
 with better rates for special classes: bounded spread of the frequencies, clusters of frequencies, few intervals, sets in the middle of $I$, sets with small
-neighbourhoods. The two papers on these classes are final. The paper on the general theorem passed two independent paper audits in version~1; the audits of the new section on the power rate (version~2) are pending --- see the section \emph{Our progress} below.
+neighbourhoods. The two papers on these classes are final, and so is the paper on the general theorem and the power rate (version~2; paper final, two independent paper audits for each version) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -211,7 +211,7 @@ $\sup_I|P|/\sup_{I\setminus E}|P|$ with $|E|\le x$.
 \begin{theorem*}
 There are absolute constants $c,C>0$ such that the following is true for all $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ with $c_k\in\C$ and $\rho_k\in\R$ and for all measurable $E\subset I$.
 
-(a) If $0<\beta\le\frac12$, $n\ge C\beta^{-8}$ and $|E|\le c\,\beta^{21}(\log\frac e\beta)^{-14}$, then $\ \sup_I|P|\le e^{5\beta n}\sup_{I\setminus E}|P|$.
+(a) If $0<\beta\le\frac12$, $n\ge C\beta^{-8}$ and $|E|\le c\,\beta^{21}(\log\frac e\beta)^{-14}$, then $\ \sup_I|P|\le e^{4\beta n}\sup_{I\setminus E}|P|$.
 
 (b) If $n\ge1$ and $|E|\le x\le\frac12$, then $\ \sup_I|P|\le C\,n\,\exp\bigl\{C\,x^{1/21}(\log\frac ex)^{2/3}\,n\bigr\}\sup_{I\setminus E}|P|$.
 
@@ -236,8 +236,8 @@ Theorem~1.4), and it costs a power of $\beta$ in the measure only once. This giv
 
 \medskip
 \noindent\emph{Checks.} Statement (a) and the bound for $B_\infty$ passed a hostile audit (30~December 2026, 9:30 AM PT; no gap found) and a blind reconstruction (30~December 2026, 11:15 AM PT; the blind reader was given the statements of the key lemmas, without
-proofs; an attempt without them was not completed). That (a) implies (b), and that the factor $(\log\log\frac1x)^2$ in the first theorem is not necessary, was found by the auditor and checked by one further reader. The paper contains a shortened form of the
-proof (version~2, Section~9); its two paper audits are pending.
+proofs; an attempt without them was not completed). That (a) implies (b), and that the factor $(\log\log\frac1x)^2$ in the first theorem is not necessary, was found by the auditor and checked by three further readers. The paper contains a shortened form of the
+proof (version~2, Section~9); the two auditors of the paper derived it again and found no gap.
 
 \noindent\emph{Known and new.} The proof uses Nazarov's theorem, the scheme with filters and levels of the first proof, and two inequalities from the work on problem N133 of this collection. New as far as we can tell: a bound by a power of
 $|E|$ for all measurable sets $E$ and all real frequencies (search of 30~December 2026).
@@ -343,7 +343,7 @@ $B(x)=Cx$; this is known for sets $X\subset[-\frac15,\frac15]$, by (vii).
 \begin{itemize}
 \item \emph{The right power of $x$.} For the upper limit $B_\infty(x)$ defined above we know $\log\frac{1+\sqrt x}{1-\sqrt x}\le B_\infty(x)\le C\,x^{1/21}(\log\frac ex)^{2/3}$ for $x\le\frac12$. Is $B_\infty(x)=O(\sqrt x)$? The exponent $\frac1{21}$ comes from
 the method. No sums are known for which the quotient grows faster than for Chebyshev polynomials. (For all $n$ at once, without an error term, the order of the best rate is known: it is $1/\log\frac1x$.)
-\item \emph{A linear rate at the centre.} Is $|f(0)|\le Cn^Ce^{C|X|n}\sup_{[-1,1]\setminus X}|f|$ for all $n$-term sums $f$ with real frequencies and all measurable $X\subset[-1,1]$ with $|X|\le\frac12$? By the argument of (viii)(c), with $\rho=|E|^{2/3}$, this would give $B_\infty(x)=O(x^{1/3})$, which is better than the power above. Up to powers of $\log(en)$ in the exponent the answer is yes: $|f(0)|\le\exp\{C(n|X|+1)\log^{14}(en)\}\sup_{[-1,1]\setminus X}|f|$ (problem N133; \texttt{paper/zygmund-exponent-one}, Theorem~1.4). Because of the logarithms this alone gives nothing for $B_\infty$; the proof of the power rate applies it to sums whose number of terms is bounded in terms of $\beta$.
+\item \emph{A linear rate at the centre.} Is $|f(0)|\le Cn^Ce^{C|X|n}\sup_{[-1,1]\setminus X}|f|$ for all $n$-term sums $f$ with real frequencies and all measurable $X\subset[-1,1]$ with $|X|\le\frac12$? By the argument of (viii)(c), with $\rho=|E|^{2/3}$, this would give $B_\infty(x)=O(x^{1/3})$, which is better than the power above. Up to powers of $\log(en)$ in the exponent the answer is yes: $|f(0)|\le\exp\{C(n|X|+1)\log^{14}(en)\}\sup_{[-1,1]\setminus X}|f|$ (problem N133; \texttt{paper/zygmund-exponent-one}, Theorem~1.4; for $|X|>\frac1{50}$ by Nazarov's theorem). It follows that $\sup_I|P|\le\exp\{C\,x^{1/3}(\log(en))^{14/3}n+C(\log(en))^{14}\}\sup_{I\setminus E}|P|$ for all $n\ge1$ and $|E|\le x\le\frac12$ (Section~10.2 of the paper); for $\log(en)\le x^{-3/49}$ the coefficient of $n$ is smaller than in the power rate above. Because of the logarithms this alone gives nothing for $B_\infty$; the proof of the power rate applies it to sums whose number of terms is bounded in terms of $\beta$.
 \item \emph{Complex exponents.} The proof of the theorem uses that the frequencies are real. Complex exponents $\lambda_k$, with the additional factor $e^{\max_k|\mathrm{Re}\,\lambda_k|}$, were not studied.
 \item The theorem says nothing about the best constant $A$ in Nazarov's lemma (problem N129).
 \end{itemize}
@@ -461,7 +461,7 @@ Audit records: \texttt{targets/small-exceptional-sets/AUDIT.md} (the theorem);\\
 \texttt{targets/halasz-gap-inequality/AUDIT.md} (item (vii));\\
 \texttt{targets/turan-small-sets-3/AUDIT.md} (item (viii)).\\
 Paper on the theorem: Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with a small exceptional set}
-(\texttt{paper/small-exceptional-sets/main.pdf}, version~2, 27~pp.; version~1, which does not contain the power rate, passed two independent paper audits; the audits of the new Section~9 of version~2 are pending). The two papers named next contain earlier results. That the question has a positive answer for their special classes is now a
+(\texttt{paper/small-exceptional-sets/main.pdf}, version~2, 27~pp.; paper final; versions~1 and~2 passed two independent paper audits each; the power rate is new in version~2). The two papers named next contain earlier results. That the question has a positive answer for their special classes is now a
 consequence of the theorem, but in large parts of these classes their rates are better and remain of interest.\\
 Paper: Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets: partial results on a question of Nazarov}
 (\texttt{paper/turan-small-sets/main.pdf}, version~2.1, 31~pp.; paper final; versions~1 and~2 passed two independent paper audits each; version~2 contains the second pass, item (v); in version~2.1 the results of item (vi) no longer depend on a hypothesis; items (vii) and (viii) are not proved in this paper, and a note in its Section~1.5 refers to (viii)).\\

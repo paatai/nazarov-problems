@@ -2,19 +2,23 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/small-exceptional-sets
 
-**Status: version 2, new section: draft (30 December 2026, 12:09 PT).** Version 1 is final (two independent paper audits); its record stands below, unchanged. Version 2 adds Section 9 (the power rate) with Theorem 1.4 and Corollary 1.5. Two paper audits of the new parts are pending. (Until then this file does not contain the word for a finished paper in capital letters, so the scripts list the paper as "in preparation".)
+**Status: FINAL (two independent paper audits for each of versions 1 and 2: ACCEPT WITH FIXES, all fixes applied)**
 
-*Turán's lemma with a small exceptional set*. Problem N234 (solved on 29 December 2026; version 2 improves the rate only). Targets: `targets/small-exceptional-sets`, `targets/small-exceptional-sets-2`.
+*Turán's lemma with a small exceptional set*. Version 2, 30 December 2026, 12:32 PT. Problem N234 (solved on 29 December 2026; version 2 improves the rate only). Targets: `targets/small-exceptional-sets`, `targets/small-exceptional-sets-2`. Merged by paper auditor 1 of version 2.
 
 | | |
 |---|---|
-| Pages | 27 (version 1: 18), 17 references, `amsart` |
-| `main.tex` | md5 `612c07025260037f102de440acd9434b`; base: version 1, md5 `e70763daad7cd56437f16b6c62642ae3` |
-| `main.pdf` | md5 `eb1152b28bd1045431003c7528b540f6` (contains a time stamp) |
-| Changes | `REVISIONS.md`, `version1_to_version2.diff` |
+| Pages | 27 (version 1: 18), 18 references, `amsart` |
+| `main.tex` | md5 `7038837801b46569f81a5dd123e3e705` (draft of version 2, the object of both audits: `612c07025260037f102de440acd9434b`; version 1: `e70763daad7cd56437f16b6c62642ae3`) |
+| `main.pdf` | md5 `f9d368d7a35dc52bb4ce5b4f9f322c59` (contains a time stamp) |
+| Audit 1 of version 2 | `AUDIT_paper_v2_1.md`, md5 `27b2931910ecb5c7d0221d3ea5a930ff`: 0 fatal, 0 major, 1 minor, 3 cosmetic; programs in `code_audit_v2_1/` |
+| Audit 2 of version 2 | `AUDIT_paper_v2_2.md`, md5 `ad64ffc2e65b334c3e056b5d920580e5`: 0 fatal, 0 major, 1 minor, 3 cosmetic |
+| Changes | `REVISIONS.md`; `version1_to_version2.diff` (version 1 against the final text); `code_audit_v2_1/merged_fixes.diff` (draft of version 2 against the final text) |
 | Program | `code/check_power_rate.py` and its output: all inequalities "for large Z" of Section 9; evidence only |
 
-Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no undefined references, no overfull boxes.
+Both auditors derived every line of Section 9 and of the proofs of Theorem 1.4 and Corollary 1.5 again. No theorem, proof or constant was wrong. No number of a statement or an equation changed.
+
+Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull boxes.
 
 ## New statements of version 2
 
@@ -22,7 +26,28 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 - **Corollary 1.5.** For all n ≥ 1 and |E| ≤ x ≤ 1/10 the exponent Cn/log(1/x) is possible, for the sup norm and (with C_q) for the L^q norms, 0 < q < ∞. For the sup norm this order is optimal by (1.6).
 - **Theorem 9.1.** sup_I|P| ≤ e^{4βn}·sup_{I∖E}|P| for 0 < β ≤ 1/2, n ≥ Cβ^{−8}, |E| ≤ cβ^{21}(log(e/β))^{−14}.
 
-Quoted for Section 9: Nazarov's Theorem 1.5 of 1993; Theorem 1.4 and Proposition 4.3 of `paper/zygmund-exponent-one` (N133, version 1.2, final); Erdélyi's Nikolskii inequality with the factor πn/2 (only for the small n in Theorem 1.4). There is no circle: the paper on N133 mentions this paper only in its introduction and in a remark on examples; its proofs do not use it.
+Quoted for Section 9: Nazarov's Theorem 1.5 of 1993; Theorem 1.4 and Proposition 4.3 of `paper/zygmund-exponent-one` (N133, version 1.2, final); the Nikolskii-type inequality [Er, Theorem 2.3] with the factor πn/2 (only for the small n in Theorem 1.4). There is no circle: the paper on N133 mentions this paper only in its introduction and in a remark on examples; its proofs do not use it.
+
+## Fixes of the two paper audits of version 2
+
+| Fix (1.x = report 1, 2.x = report 2) | Place | Class |
+|---|---|---|
+| 1.1 relation to [ZO]: for log(en) ≤ x^(−3/49) a direct consequence of [ZO, Theorem 1.4] has a smaller coefficient of n; bound for sup_I\|P\| for all n, with proof | Section 1.1, after Theorem 1.4; Section 10.2; sheet N234, "A linear rate at the centre" | minor |
+| 2.1a, b, c credit and use of the Nikolskii-type inequality [Er, Theorem 2.3] (Kós, Denisov); why Corollary 2.2 is not sufficient in the proof of Theorem 1.4. The merger opened [Er]: the introduction speaks of the bound for \|f(0)\|, and the text says this now | Section 2.1; Section 1.1, after Corollary 1.5; Section 9.11 | minor |
+| 2.2 the last sentences describe both parts | abstract | cosmetic |
+| 2.3 "For all n this is Corollary 1.5" | Section 8, before Proposition 8.2 | cosmetic |
+| 1.3 reason for the terms with log(en) and n^(5/2) in (9.4) | Section 9.3 | cosmetic |
+| 1.4 letter λ in place of a in Lemma 9.2 (a is the index of P_a) | Lemma 9.2, proofs of Lemmas 9.5 and 9.6 | cosmetic |
+| 1.2 "For the sup norm" | Section 10.1 | cosmetic |
+| 2.4 the case \|X\| > 1/50 | Section 10.2; sheet | cosmetic |
+| optional 2.O1: n ≥ Cβ^(−1)log(e/β) is sufficient in Theorem 9.1 (also in the hostile audit of the target, addition 2′; derived again by the merger) | Remark 9.12(c) | optional |
+| optional 2.O2: Theorem 1.4 for the L^q norms, factor 4^(1/q)Cn (proof also in report 1, O1; derived again by the merger) | Remark 9.12(b) | optional |
+
+**Not applied:**
+- **1.O1** (L^q norms, fixed q < ∞: a power of x for ALL n ≥ 1, without an error term). Complete proof in `AUDIT_paper_v2_1.md`, ready to be inserted as Remark 9.12(d). Only auditor 1 has read it; by the rules a second reading is necessary.
+- 2.O3 (what Theorem 1.4 would give in Section 3 of `paper/zygmund-exponent-one`): not necessary, not checked.
+
+# Record of the draft of version 2 (12:09 PT)
 
 ## Points for the two paper audits
 
@@ -58,6 +83,8 @@ Hs = hostile audit, Bs = blind reconstruction of the target `small-exceptional-s
 | Lemma 9.11 | constructor, Lemma 8 | Hs, Bs, I |
 | Theorem 1.4, Corollary 1.5, Remark 9.12 | Hs, Additions 1–3; proof of Corollary 1.5 changed by I | Hs, I |
 | Remark 9.13, Sections 1 and 10 (changes) | I | — |
+
+**Dated note, 30 December 2026.** Everything that is marked "I" or "Hs, I" in the last table has been derived again by both paper auditors of version 2.
 
 ---
 

@@ -8,10 +8,41 @@ Curated by Paata Ivanisvili
 
 | File | md5 |
 |---|---|
+| `main.tex` (version 1.2, revision 1) | `ce36806052a82e121a275c9201bba3f7` |
 | `main.tex` (version 1.2) | `2372de6a7cd35f1a8b329c0268a35b2c` |
 | audited version 1.1 | `677f24e87d07c48917a70844d8fa14c9` |
 | `AUDIT_paper_1.md` | `92869b33fdc7eeced68e2eaf38c3b967` |
 | `AUDIT_paper_2.md` | `e26d543af64c85b53eaed12bbd59a8a6` |
+
+**Revision 1 of version 1.2 (12:33 PT, 30 December 2026).** Three places that quote `paper/small-exceptional-sets` were adapted to its version 2 (final): the old Section 9.2 there is Section 10.2 now; one dated note in Section 1.4 on the power rate ([Iv5, Theorem 1.4]), whose proof uses Theorem 1.4 and Proposition 4.3 of this paper; the reference [Iv5]. The version line is new. No theorem, proof or number changed. The note was read by paper auditor 1 of `paper/small-exceptional-sets`, who made this change. `main.pdf` md5 `fd4df2a942bf63eb695e112165750d72`, 24 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes. Old and new texts:
+
+1. `main.tex`, line 44
+   - Old:
+```
+\date{Version 1.2, 29 December 2026}
+```
+   - New:
+```
+\date{Version 1.2, revision 1, 30 December 2026}
+```
+2. `main.tex`, line 171
+   - Old:
+```
+$\frac1n\le\varrho\le\log^{-15}(en)$, then Theorem~\ref{t:local} is better. Up to powers of $\log(en)$ in the exponent it also answers the question in \cite[Section~9.2]{Iv5} whether $|p(0)|\le Cn^Ce^{C|X|n}\sup_{[-1,1]\setminus
+```
+   - New:
+```
+$\frac1n\le\varrho\le\log^{-15}(en)$, then Theorem~\ref{t:local} is better. (Added on 30 December 2026: version~2 of \cite{Iv5} has, with the additional factor $Cn$, the exponent $C\varrho^{1/21}(\log\frac e\varrho)^{2/3}n$ \cite[Theorem~1.4]{Iv5}. Its proof uses Theorem~\ref{t:local} and Proposition~\ref{p:remez} below; the present paper does not use that result. For large $n$ and the $\varrho$ just named Theorem~\ref{t:local} is better than this bound, too.) Up to powers of $\log(en)$ in the exponent it also answers the question in \cite[Section~10.2]{Iv5} whether $|p(0)|\le Cn^Ce^{C|X|n}\sup_{[-1,1]\setminus
+```
+3. `main.tex`, line 1161
+   - Old:
+```
+Ivanisvili, \emph{Tur\'an's lemma with a small exceptional set}, preprint, 2026.
+```
+   - New:
+```
+Ivanisvili, \emph{Tur\'an's lemma with a small exceptional set}, companion preprint, version~2, December 2026.
+```
 
 Main results: Theorem 1.1, log C(E,Λ) ≤ C·(R/|E|)·log^17(2eR/|E|), so β* = 1; Theorem 1.3, small values and log^s for s < 1; Theorem 1.4, the local theorem with log^14(en); Theorem 1.5, exponent 2/q for differences forming a Λ(q)-set.
 

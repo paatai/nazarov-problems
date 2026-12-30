@@ -1,0 +1,27 @@
+Curated by Paata Ivanisvili
+ok   L9.5: L*2^l D M/theta << 2^l D M  X/Y = Z^-1 beta^4 L^-2
+ok   L9.5: L << D*M (M>=Z)  X/Y = Z^-1 beta^1 L^0
+ok   L9.6: theta << y  X/Y = Z^-1 beta^0 L^0
+ok   L9.6: eta <= 1/2  X/Y = Z^-3 beta^10 L^-7
+ok   L9.6: D M eta theta^2 << y  X/Y = Z^-1 beta^0 L^0
+ok   (9.14): rho/eta_1 small  X/Y = Z^-1 beta^0 L^0
+ok   L9.8: m log(A/eps) << kappa M  X/Y = Z^-1 beta^0 L^0
+ok   L9.8: kappa M large  X/Y = Z^-2 beta^4 L^-3
+ok   L9.9: D Sigma_* << M_+  X/Y = Z^-1 beta^0 L^0
+ok   L9.9: D M_+/theta << M_+  X/Y = Z^-1 beta^3 L^-2
+ok   L9.9: m eta_2 <= 1  X/Y = Z^-1 beta^0 L^0
+ok   L9.9: log^14 << l_* (powers of log Z are not counted)  X/Y = Z^-1 beta^1 L^14
+ok   P9.10: 8 l_* <= Gamma M_* (Gamma >= const)  X/Y = Z^-1 beta^4 L^-3
+ok   P9.10: l_* << sigma M_*  X/Y = Z^-1 beta^3 L^-3
+ok   P9.10: x_1 < eta_2 rho/8  X/Y = Z^-1 beta^0 L^0
+ok   L9.11: eta <= 1/2  X/Y = Z^-4 beta^12 L^-9
+ok   L9.11: eta theta^2/r << beta  X/Y = Z^-2 beta^1 L^-3
+ok   (9.4): M_+ <= C(Z) beta^-8:  X beta^8 = Z^3 beta^1 L^5
+ok   (9.4): D Sigma_* <= C(Z) beta^-8:  X beta^8 = Z^2 beta^1 L^5
+ok   (9.4): Gamma M_*/beta <= C(Z) beta^-8:  X beta^8 = Z^2 beta^2 L^4
+ok   (9.4): l_*/beta <= C(Z) beta^-8:  X beta^8 = Z^1 beta^6 L^0
+ok   (9.4): theta/beta <= C(Z) beta^-8:  X beta^8 = Z^1 beta^3 L^3
+all ok
+exponents of Q: {'delta_l<=': '-13/4', 'delta_2 (j=0)': '-5/4', 'delta_*': '-9/8', 'W delta (L9.5)': '-1/8', 'W delta_* (L9.6)': '-1/8', 'R/delta_2 (L9.6)': '-11/4', '(5/4) xi delta (L9.8)': '-1/4', 'd (L9.8)': '-15/8'} all negative: True
+identities: True
+x_1 = eta_2 rho / Z: True ; exponent of L in beta(x): 14/21 = 2/3

@@ -2,6 +2,36 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/turan-small-sets-2
 
+## Revision 4 (30 December 2026, 12:33 PT): version 2 of the later paper; the paper stays FINAL
+
+1. `main.tex`, line 35
+   - Old:
+```
+\date{Version 1, revision 3, 29 December 2026}
+```
+   - New:
+```
+\date{Version 1, revision 4, 30 December 2026}
+```
+2. `main.tex`, line 185
+   - Old:
+```
+$x\le\frac1{10}$ and with $\eps_n=0$; see \cite[Theorem~1.1]{Iv3}. The better rates that the present paper proves for special classes are not contained in that result.
+```
+   - New:
+```
+$x\le\frac1{10}$ and with $\eps_n=0$; see \cite[Theorem~1.1]{Iv3}. (Version~2 of \cite{Iv3}, 30 December 2026: with $\eps_n=0$ one can take $B(x)=C/\log\frac1x$ for $x\le\frac1{10}$, and with $\eps_n=\log(Cn)$ even $B(x)=C\,x^{1/21}(\log\frac ex)^{2/3}$ for $x\le\frac12$; see \cite[Theorem~1.4, Corollary~1.5]{Iv3}.) The better rates that the present paper proves for special classes are not contained in these results.
+```
+3. `main.tex`, line 623
+   - Old:
+```
+\emph{Tur\'an's lemma with a small exceptional set}, companion preprint, 2026.
+```
+   - New:
+```
+\emph{Tur\'an's lemma with a small exceptional set}, companion preprint, version~2, December 2026.
+```
+
 ## Revision 3 (29 December 2026, 18:40 PT): Problem Q is answered in a later paper; the paper stays FINAL
 
 1. `main.tex`, line 35 (version line; changed)
