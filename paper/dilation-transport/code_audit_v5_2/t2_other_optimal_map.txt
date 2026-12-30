@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Output of t2_other_optimal_map.py (run by the merger, 29 December 2026)
+delta 0.2 max( mes(B n [z,x]) - delta|x-z| ) = -2.45e-05  mu(A)=0.78663  phi=mu(C)^delta=0.81873
+delta 0.5 max( mes(B n [z,x]) - delta|x-z| ) = -5.55e-17  mu(A)=0.54881  phi=mu(C)^delta=0.60653
+delta 0.8 max( mes(B n [z,x]) - delta|x-z| ) = 0.00e+00  mu(A)=0.43171  phi=mu(C)^delta=0.44933

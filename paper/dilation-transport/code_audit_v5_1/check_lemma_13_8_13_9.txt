@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Output of check_lemma_13_8_13_9.py (run by the merger, 29 December 2026)
+tested cases (cases with more than about 2e5 periods are skipped): 188816
+largest |mes - a mes(J)|/sqrt(eps) in random tests: 0.7038 (Lemma 13.8 claims <= 5)

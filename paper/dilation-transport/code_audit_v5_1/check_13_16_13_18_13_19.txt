@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+Output of check_13_16_13_18_13_19.py (run by the merger, 29 December 2026)
+--- 13.18: LP over radial densities beta(rho), rho=|w|^2 in (s^2,1); constraints on initial pieces of [x,T_eta x], |x|=r0
+s=0.5 delta=0.5 eta=0.3  1-LP=0.55133  formula=0.55133  phi-2d(1-d)s(1-cos)=0.55133
+s=0.8 delta=0.3 eta=0.2  1-LP=0.87690  formula=0.87690  phi-2d(1-d)s(1-cos)=0.87690
+s=0.3 delta=0.7 eta=0.9  1-LP=0.21242  formula=0.21242  phi-2d(1-d)s(1-cos)=0.21242
+--- 13.16(b): worst value of mes(B cap [x,z])/|x-z| - delta over |x|<=s, s<r<=|x|/s
+max = -7.600e-04 (must be <= 0)
+--- 13.19: injectivity, monotonicity of g in lambda, value of the superposition
+a=0.7 delta=0.3 eps=0.2038  ok=True value=0.189416  1-exp(-delta a)=0.189416
+a=3.0 delta=0.8 eps=0.3712  ok=True value=0.909282  1-exp(-delta a)=0.909282
+a=0.1 delta=0.5 eps=0.0450  ok=True value=0.048771  1-exp(-delta a)=0.048771

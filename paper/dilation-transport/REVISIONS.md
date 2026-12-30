@@ -367,3 +367,27 @@ Curated by Paata Ivanisvili. Input: version 4 (`main.tex` md5 ed7e60a7cc77145d66
 4. One formula for the three extremal pairs: μ({h ≤ λ}) = M_κ(u,1;1−λ), u = μ(C).
 5. Corollary 1 of the target: the sentence "In particular, … needles which decompose μ" is left out; its content is in Section 13.4(a).
 6. The example E1 is stated for a plan and not for a pair (μ,C): for every pair the plan of Monge's map is sufficient, and its needles do not cross. (F2 of the audit says "for some pairs they must"; "for some sufficient plans" is meant and proved.)
+
+## Version 5, final (29 December 2026, 17:42 PT): fixes of the two paper audits
+
+Curated by Paata Ivanisvili. Input: `main.tex` md5 cbb6b07102099aa45d44afae49049a4a (49 pp.), `AUDIT_v5_1.md` (first auditor, issues 1–9; "A") and `AUDIT_v5_2.md` (second auditor, issues 1–7; "B"). Both: ACCEPT WITH FIXES, 0 fatal, 0 major; A: 4 minor and 5 cosmetic, B: 4 minor and 3 cosmetic. No equation, no proof step and no number has changed. 49 pp., abstract 1917 characters. The merger is the first auditor. Exact texts: `code_audit_v5_1/fixes.diff`.
+
+| Place | Audited draft | Final text | Nos. |
+|---|---|---|---|
+| Abstract | "true for Monge's map for the cost \|x−y\|"; "a proof that never mentions needles"; "In the strictly convex extremal cases" | "true for Monge's map, the optimal map for the cost \|x−y\| that is monotone on transport rays"; "a proof by transference plans that never mentions needles"; "In some strictly convex extremal cases"; seven shortenings without change of the content | B1, A1 = B2 |
+| Section 1.6, end | "In the extremal pairs (μ,C) that are strictly convex, the needles are those of localization" | "three classes of strictly convex extremal pairs … (§13.3). There the needles are the parts outside C of the needles of localization" | A1 = B2, A2 = B3 |
+| Problem 12.1 | "carry a superposition of needles, so for such a plan there is also a proof by needles; … the plan contains the needles" | "carry, up to closure, a superposition of needles whose cost is small enough"; the wider sense of "needle"; "the bound also follows by integration"; "the support of the plan contains the needles" | A3, B4, A1 |
+| Section 13, title and first paragraph | "in the strictly convex extremal cases"; "has to carry a superposition of needles" | "in strictly convex extremal cases"; "… whose cost is small enough"; "For three classes of strictly convex cases of equality …" with a reference to 13.3 | A1 = B2, A3 |
+| Section 13.1 | "for other families it does" | "for other families it can make a difference" | A6 |
+| Section 13.3, title and text | "so they are the needles of the localization argument" | "Three classes of …"; the segments of 𝒩 are the parts of these needles outside C; new paragraph: the list is not complete, example c·e^{t−V(y)} | A2 = B3, A1 = B2 |
+| after Theorem 13.4 | – | one sentence: why (1.4) is an equality for A₀ | A8 |
+| Corollary 13.6 | K not introduced | "There are a closed convex set K ⊂ ℝⁿ, …" | A5 = B5 |
+| Section 13.4(a) | "the density of A on the segments of a plan"; "So by Corollary 13.3 …" | "on the initial pieces of the segments"; the value; "Its existence is deduced from the bound"; "By Corollary 13.3 …" | A9, A3, B7 |
+| Section 13.4(c) | "then the needles are not forced" | "then the needles need not be forced" | A4 |
+| Remark 13.16 | "the equivalence of (i) and (ii) is true for closed families only" | "the implication from (i) to (ii) is in general false for families that are not closed" | A6 = B6 |
+| Proof of Proposition 13.17 | – | two short sentences: V(x) ∈ K; C is the disjoint union of N₀, S₁, S₂, S₃ and F | A7 |
+| Remark 13.19 | – | one half-sentence: 2ε < 1, and (v,λ) are coordinates on G | B(iv) |
+
+**Optional changes that were not made:** B(i), B(ii), B(iii), A(O1), A(O2); the reasons are in `STATUS.md`.
+
+**Sheet N105:** only the sentence on the paper audits.

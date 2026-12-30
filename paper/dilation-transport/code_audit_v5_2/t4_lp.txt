@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Output of t4_lp.py (run by the merger, 29 December 2026)
+delta 0.5 LP all: 0.812500 k1=0.812500 | LP without long (B2): 0.875000  k2=0.875000
+delta 0.2 LP all: 0.520000 k1=0.520000 | LP without long (B2): 0.680000  k2=0.680000
+delta 0.8 LP all: 0.970000 k1=0.970000 | LP without long (B2): 0.980000  k2=0.980000
+1D: sup of beta-mass, density part: 0.30000 (predicted delta=0.30); with an atom of mass 0.4 the sup is delta*(density mass)+atom, nu_0=atom

@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Output of lp_prop_13_17.py (run by the merger, 29 December 2026)
+delta=0.50  k1=0.812500  LP full=0.812500 | k2=0.875000  LP with vertical pieces up to c only=0.875000
+delta=0.20  k1=0.520000  LP full=0.520000 | k2=0.680000  LP with vertical pieces up to c only=0.680000
+delta=0.80  k1=0.970000  LP full=0.970000 | k2=0.980000  LP with vertical pieces up to c only=0.980000
+delta 0.05 signs at ends True True ell = 0.00084078794, k1 v1+delta v2-(1-phi) = 1.1768e-41
+delta 0.5 signs at ends True True ell = 0.013981572, k1 v1+delta v2-(1-phi) = -1.4282e-41
+delta 0.95 signs at ends True True ell = 0.024104975, k1 v1+delta v2-(1-phi) = 2.9282e-41

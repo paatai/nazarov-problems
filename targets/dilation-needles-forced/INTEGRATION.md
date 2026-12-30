@@ -54,7 +54,7 @@ Other fields: `target: dilation-needles-forced` (the older targets are named on 
 | `targets/dilation-needles-forced/INTEGRATION.md` | new (this file) |
 | `targets/dilation-needles-forced/code_integrator/check_section13.py`, `check_section13_output.txt` | new; numerical tests of the additions of the integrator, evidence only |
 | `paper/dilation-transport/main.tex`, `main.pdf` | version 5, 49 pages |
-| `paper/dilation-transport/STATUS.md` | rewritten for version 5 (draft, paper audit pending) |
+| `paper/dilation-transport/STATUS.md` | rewritten for version 5 (final since 29 December 2026, 17:41 PT: two independent paper audits) |
 | `paper/dilation-transport/STATUS_v4.md` | new; copy of the STATUS.md of version 4 |
 | `paper/dilation-transport/REVISIONS.md` | last section: version 5 |
 | `problems/N105-a-transport-proof-of-the-sharp-dilation-inequali/problem.tex`, `problem.pdf` | first lines; new part "Which segments suffice" with Theorems 4 and 5; "What remains open"; audit records; three references |
@@ -63,7 +63,7 @@ Not touched: `constructor_A.md`, `audit_hostile_A.md`, `blind_*`, `problems.yaml
 
 ## (d) What was not done, and open points
 
-1. The paper audit of Section 13 is pending. Points to attack: `paper/dilation-transport/STATUS.md`. Three things have only one check besides that of the integrator, or were completed by the integrator: Theorem 13.1 for measures without a density, Proposition 13.17 (needles that must cross), Proposition 13.18.
+1. The two paper audits of Section 13 were finished on 29 December 2026 (see `paper/dilation-transport/STATUS.md`). Points to attack: `paper/dilation-transport/STATUS.md`. Three things have only one check besides that of the integrator, or were completed by the integrator: Theorem 13.1 for measures without a density, Proposition 13.17 (needles that must cross), Proposition 13.18.
 2. Kellerer's paper was not opened in full text; the summary on the publisher's page and its use in *Fractional planks* (Section 2, Corollary 2.18 of Kellerer) were read. All other new references were opened in full text.
 3. The server of the Zapiski (pdmi.ras.ru) did not answer; the source was read in the PDF of the published text on Bobkov's page (pp. 54–78).
 4. Not in the paper: a sufficient *map* that avoids extremal needles when strict convexity fails (E3 of the hostile audit; Remark 13.19 has a family of segments), and the example which shows that the closure in 𝓕_γ is needed for unbounded K (7.2 of the blind reconstruction). They are side remarks.
