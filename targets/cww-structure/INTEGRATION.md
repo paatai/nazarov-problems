@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # INTEGRATION: N034, complete description of B on (1, √3)
 
-29 December 2026, 20:46 PT. Both checks have passed: hostile audit VALID WITH FIXES (all fixes are built into the paper), blind reconstruction (level 1) PROVED. Paper audit: pending. Whether the label is "solved" or "partial" is decided by the three new readers; both versions are given.
+29 December 2026, 20:46 PT. Both checks have passed: hostile audit VALID WITH FIXES (all fixes are built into the paper), blind reconstruction (level 1) PROVED. Paper audits: both done, the paper is final (version 1.1, 23:02 PT); the texts below that call it a draft were written before. Whether the label is "solved" or "partial" is decided by the three new readers; both versions are given.
 
 ## (a) `problems.yaml`, entry N034: new fields
 

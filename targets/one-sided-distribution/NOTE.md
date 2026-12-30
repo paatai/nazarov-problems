@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # N130 (wave 2): obstruction report for the doubly distributional problem
 
+**Dated note, 29 December 2026, 23:47 PT:** see also `targets/one-sided-distribution-4/AUDIT.md`: a uniqueness theorem with both conditions in distribution and only on a half-line, with one more exponential. This report stays correct for the questions (a) to (c) themselves.
+
 Constructor, wave 2; 00:48 PT, Tuesday 22 December 2026. Backup problem, attempted after N127 was blocked
 (`targets/lambda-p-log-integrability-2/NOTE.md`).
 **Status: OBSTRUCTION.** Questions (a)-(c) stay open; no new theorem is claimed. The verified results of

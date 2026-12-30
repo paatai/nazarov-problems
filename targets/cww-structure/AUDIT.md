@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT: complete description of the Bellman function B on (1, √3) (problem N034)
 
-**Verdict: verified (passed hostile audit and blind reconstruction).** Both checks were made on 29 December 2026 by automated readers. The paper `paper/cww-structure` is a DRAFT; its own audit is pending. It contains a proof that is put together from three proofs (constructor, hostile auditor, blind reader), with new programs; see section 4.
+**Verdict: verified (passed hostile audit and blind reconstruction).** Both checks were made on 29 December 2026 by automated readers. The paper `paper/cww-structure` is final (version 1.1, 29 December 2026, 23:02 PT; two independent paper audits). It contains a proof that is put together from three proofs (constructor, hostile auditor, blind reader), with new programs; see section 4.
 
 ## 1. What was claimed
 
