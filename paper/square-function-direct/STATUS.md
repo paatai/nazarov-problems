@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**2026-12-30, 00:56 PT: a dated note at the end of Section 8 ("The case s > 1"); the paper stays FINAL.** N058 is solved in the sense of the source since 29 December 2026 (`targets/riesz-implications-2/AUDIT.md`, paper `paper/square-function-sio-averages`); the note points to the proof for all pairs. No theorem, proof or number changed. 15 pages. `main.tex` md5 before: `9f276f10134c521d265dbf98b37691e7`, `main.pdf`: `8bb779497ba77f0421618e6dd282030c`; the new values are in the table below. Exact text: `REVISIONS.md`. The note was not read by the paper auditors.
+
 - **Title:** From a square function to singular integrals: a direct proof for kernels of dimension at most one. **Pages:** 15, 28 references, `amsart`. **Date:** 22 December 2026, 05:53 PT.
 - **Problem:** N058 (question of Jaye, Nazarov and Tolsa, 2018, arXiv:1612.04754, p. 6), partial: answered for 0 < s ≤ 1.
 - **Target:** `targets/square-function-sio-direct/` (part 1; see `AUDIT.md` there).
@@ -14,8 +16,8 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 | File | md5 |
 |---|---|
-| `main.tex` (768 lines) | 9f276f10134c521d265dbf98b37691e7 |
-| `main.pdf` (15 pages) | 8bb779497ba77f0421618e6dd282030c |
+| `main.tex` (770 lines) | 8769482bb2deb591159ae1dd8000bbb0 |
+| `main.pdf` (15 pages) | 9bb23080c483b43136be78f4e49549b4 |
 | `code_audit1/fixes.diff` | 6d47cabe84d2c476de4464674661484d |
 | `code_audit2/fixes.diff` | 6edab659b5dc04904419ee858c8ecc29 |
 | source: `constructor_A.md` | 2a324db27e595aea3e5e5bb5518179c6 |

@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 18, 29 December 2026, 17:44 PT).
 
+**2026-12-30, 01:00 PT (only here; `main.tex` is unchanged):** Section 1 ("Scope") and Section 24 ("Open problems and mixed configurations") say that a full description of the reflectionless measures is open, "even" and "also" for product measures. For product measures this is superseded: `paper/reflectionless-mass-structures` (draft, paper audit pending) describes all of them by their ordered masses (sheet N060, item (36); `targets/reflectionless-full-description/AUDIT.md`). For measures that are not products the question stays open.
+
 **Dated notes added.** 29 December 2026, 23:00 PT: one dated note after the problem "Beyond products" and one reference: the measure on two orthogonal hyperplanes (`paper/reflectionless-all-dimensions`, Theorem 1.6(b)) answers two of the open questions there for s = d−1+0.42505…. No theorem and no proof changed. 161 pages. Now `main.tex` md5 4e33c81b0af091a42b4030821cf279ae, `main.pdf` md5 a025c0c05e8dc9a7a4612675bc3ac337 (the values in the table below are those of the version before the notes).
 
 | | |

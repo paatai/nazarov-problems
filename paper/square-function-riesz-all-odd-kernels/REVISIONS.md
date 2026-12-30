@@ -62,3 +62,7 @@ Only these places differ from draft 1 (and two macros in the preamble, lines 35â
 3. *Sentence on the pairs without positive kernel (Section 1.8).* The text of audit 2 (m3) is used, with "for most of the other pairs we do not know" from audit 1.
 4. Where both audits propose nearly the same sentence (N056, [JNT18], Tolsa), the text of audit 1 is used.
 5. The kernel of order 13 and the 13 kernels of draft 1 are no longer needed and are not in the certificate file.
+
+## Dated note, 2026-12-30, 00:56 PT
+
+Inserted at the end of Section 1.8 ("What stays open"): `\emph{Note added on 30 December 2026.} For all pairs $(s,d)$, $0<s<d$, a proof of (iii)$\Rightarrow$(i) and of (ii)$\Rightarrow$(iii)$\Rightarrow$(i) that does not use the energies is now given in the companion paper \emph{From a square function to singular integrals: averages with cancellation in place of energies}. It uses Sections~8 and~9 of this paper, and it bounds the averages with cancellation by a compactness argument. For the pairs that are not listed in Theorem~\ref{thm:range} the following stays open: a proof without compactness, and whether the Riesz transform alone suffices.` From `main.tex` md5 41fc56decfdd8865c67984d182c8848b to 4917a1c361754a19cbe83146ff157b43. Nothing else changed.

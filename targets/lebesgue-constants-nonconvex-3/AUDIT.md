@@ -72,7 +72,7 @@ Paper: `paper/lebesgue-definable-sparse-lines/main.tex` (new; the three older pa
 
 ## Literature checked by the integrator (30 December 2026)
 
-Opened: Liflyand 2006 (Theorems 1.3, 4.2, 6.1, Section 6.2), Petridis (Theorem 1.2 and the question after it), Hanson (Theorems 1.2, 1.3), Bloom–Green (Lemmas 2.1, 2.2, Proposition 3.1), Burgin–Mao (cites Petridis and Hanson, no result on small rows), van den Dries–Miller (4.2, 4.4, 4.7, revised version of 2001), Brandolini 1990 and 1993 (excerpts). Bibliographic data: Crossref. Not opened: Podkorytov 1984 (quoted from Liflyand), Liflyand 1986/89, Wilkie, Stein. No earlier result with arbitrary additional small rows was found. New for the paper: Liflyand's question on intermediate growth, and Podkorytov's convex sets with the order lnᵖN, p > 2; by Corollary 1.3 they are not definable in any o-minimal structure.
+Opened: Liflyand 2006 (Theorems 1.3, 4.2, 6.1, Section 6.2), Petridis (Theorem 1.2 and the question after it), Hanson (Theorems 1.2, 1.3), Bloom–Green (Lemmas 2.1, 2.2, Proposition 3.1), Burgin–Mao (cites Petridis and Hanson, no result on small rows), van den Dries–Miller (4.2, 4.4, 4.7, revised version of 2001), Brandolini 1990 and 1993 (excerpts). Bibliographic data: Crossref. Not opened: Podkorytov 1984 (quoted from Liflyand), Liflyand 1986/89, Wilkie, Stein. No earlier result with arbitrary additional small rows was found. New for the paper: Liflyand's question on intermediate growth, and Podkorytov's convex sets with the order lnᵖN, p > 2; by Corollary 1.3 they are not definable in any o-minimal expansion of the real field.
 
 ## Not integrated
 

@@ -45,7 +45,7 @@ New `short_title`:
 | File | md5 |
 |---|---|
 | `problems/N223-…/problem.tex`, `problem.pdf` (24 pages) | a340e90027d68720fb55084937c37278, 5e831597fa4e86041e5004cb263e8145 |
-| `paper/lebesgue-definable-sparse-lines/main.tex`, `main.pdf` (13 pages), `STATUS.md` (new, DRAFT) | a2d2cbc834c02d2c6876a71b33a2d642, 4d5eb82bf60564b3bc4caa83260e8650, 771004fff66e93792ffef084dc994f41 |
+| `paper/lebesgue-definable-sparse-lines/main.tex`, `main.pdf` (13 pages), `STATUS.md` (new; final since 30 December 2026, 01:01 PT, two independent paper audits) | a2d2cbc834c02d2c6876a71b33a2d642, 4d5eb82bf60564b3bc4caa83260e8650, 771004fff66e93792ffef084dc994f41 |
 | `targets/lebesgue-constants-nonconvex-3/` (new): `AUDIT.md`, `INTEGRATION.md`, nine source files, `code_blind_A/`, `code_integrator/` | see `AUDIT.md` |
 
 No other file was changed. `SHEET_READY.txt` has the md5 of the base files.

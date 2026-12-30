@@ -48,3 +48,7 @@ A misprint in `AUDIT_paper_2.md`, Section 3, row "Lemma 5.3": the number (5.3) t
 ## Draft 1 (22 December 2026, 05:02 PT)
 
 First complete version; its sources are listed in `STATUS.md`.
+
+## Dated note, 2026-12-30, 00:56 PT
+
+Inserted at the end of Section 8 ("The case s > 1"): `\emph{Note added on 30 December 2026.} For $1<s<d$ see now the companion papers \emph{Square functions, Riesz transforms and all odd kernels of dimension greater than one} (direct proofs for many pairs) and \emph{From a square function to singular integrals: averages with cancellation in place of energies} (all pairs, by compactness).` From `main.tex` md5 9f276f10134c521d265dbf98b37691e7 to 8769482bb2deb591159ae1dd8000bbb0. Nothing else changed.

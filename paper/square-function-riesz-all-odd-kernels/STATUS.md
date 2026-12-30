@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**2026-12-30, 00:56 PT: a dated note at the end of Section 1.8 ("What stays open"); the paper stays FINAL.** N058 is solved in the sense of the source since 29 December 2026 (`targets/riesz-implications-2/AUDIT.md`, paper `paper/square-function-sio-averages`); the note points to the proof for all pairs. No theorem, proof or number changed. 30 pages. `main.tex` md5 before: `41fc56decfdd8865c67984d182c8848b`, `main.pdf`: `abd5a4734b45e8a885a577c6af599229`; the new values are in the table below. Exact text: `REVISIONS.md`. The note was not read by the paper auditors.
+
 - **Title:** Square functions, Riesz transforms and all odd kernels of dimension greater than one. **Pages:** 30, 31 references, `amsart`. **Date:** 22 December 2026, 09:53 PT.
 - **Problems:** N058 for s > 1 (partial); N037, N041, N045, N050 for all positive pairs (partial); N046 (solved in the literature; here an independent proof for the positive pairs). N056 is solved for all non-integer s in `paper/homogeneous-kernels-wolff-energy` [HKW]; this paper has the stronger statement (the Riesz kernel alone) for the positive pairs.
 - **Targets:** `targets/square-function-sio-direct/` (`AUDIT.md`, Parts 2–4) and `targets/riesz-null-forms-integer/` (`AUDIT.md`, Parts 1 and 2).
@@ -15,8 +17,8 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 | File | md5 |
 |---|---|
-| `main.tex` (1368 lines) | 41fc56decfdd8865c67984d182c8848b |
-| `main.pdf` (30 pages) | abd5a4734b45e8a885a577c6af599229 |
+| `main.tex` (1370 lines) | 4917a1c361754a19cbe83146ff157b43 |
+| `main.pdf` (30 pages) | fa237599c35d4ef1a871f6c42d29599d |
 | `anc/verify.py` (exact arithmetic, standard library, about 3 minutes) | 83eb772f6b2eed73ca64fe77dc54bb22 |
 | `anc/certificates.json` (8 positive kernels, 1 printed example, 2 dual certificates) | 886b85947481493bb7e63e960f8a10db |
 | `anc/verify.txt` (output: ALL CERTIFICATES VERIFIED) | 32fd4a60396eb4ce7b1d39aeb4b130cb |

@@ -6,7 +6,7 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/lattice-lebesgue, version 4
 
-**Dated note, 30 December 2026, 00:29 PT** (only here; `main.tex` is unchanged). Section 1.5, item 3, says that definable sets in structures that are not polynomially bounded are open. This is settled, with a constant that depends only on n; see the companion paper `lebesgue-definable-sparse-lines` (draft), Theorem 1.2. The question of a constant c(n) in place of c(W) has the answer yes for definable sets.
+**Dated note, 30 December 2026, 00:29 PT** (only here; `main.tex` is unchanged). Section 1.5, item 3, says that definable sets in structures that are not polynomially bounded are open. This is settled, with a constant that depends only on n; see the companion paper `lebesgue-definable-sparse-lines` (final since 30 December 2026), Theorem 1.2. The question of a constant c(n) in place of c(W) has the answer yes for definable sets.
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
