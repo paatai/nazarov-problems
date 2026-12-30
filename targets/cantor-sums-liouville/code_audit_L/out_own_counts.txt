@@ -1,0 +1,25 @@
+# Curated by Paata Ivanisvili
+# output of own_counts.py
+theta=phi^2 2.618033988750 (p,q)=(1,2) a=0.381966011 b=0.145898034 d_a+d_b=1.08031507 (2^(p+q)-1)r=1.021286
+   d_a+d_b>1 exactly: True ; not covered by Theorem 1: True ; a,b<1/2: True
+   n=1: words 8, N_n=7, theta^(npq)>=6.854102, N_n<theta^(npq): False, N_n r^n=1.021286, max |coordinate|<=6
+   n=2: words 64, N_n=49, theta^(npq)>=46.978714, N_n<theta^(npq): False, N_n r^n=1.043026, max |coordinate|<=42
+   n=3: words 512, N_n=327, theta^(npq)>=321.996894, N_n<theta^(npq): False, N_n r^n=1.015538, max |coordinate|<=288
+   n=4: words 4096, N_n=2145, theta^(npq)>=2206.999547, N_n<theta^(npq): True, N_n r^n=0.971908, max |coordinate|<=1974
+theta=2.5468 2.546818276884 (p,q)=(1,2) a=0.392646782 b=0.154171495 d_a+d_b=1.11218538 (2^(p+q)-1)r=1.079200
+   d_a+d_b>1 exactly: True ; not covered by Theorem 1: True ; a,b<1/2: True
+   n=1: words 8, N_n=7, theta^(npq)>=6.486283, N_n<theta^(npq): False, N_n r^n=1.079200, max |coordinate|<=2
+   n=2: words 64, N_n=49, theta^(npq)>=42.071872, N_n<theta^(npq): False, N_n r^n=1.164674, max |coordinate|<=10
+   n=3: words 512, N_n=311, theta^(npq)>=272.890079, N_n<theta^(npq): False, N_n r^n=1.139653, max |coordinate|<=66
+   n=4: words 4096, N_n=1921, theta^(npq)>=1770.042372, N_n<theta^(npq): False, N_n r^n=1.085285, max |coordinate|<=428
+   n=5: words 32768, N_n=11767, theta^(npq)>=11480.996342, N_n<theta^(npq): False, N_n r^n=1.024911, max |coordinate|<=2776
+   n=6: words 262144, N_n=71873, theta^(npq)>=74468.995246, N_n<theta^(npq): True, N_n r^n=0.965140, max |coordinate|<=18006
+theta=1.4656 1.465571231877 (p,q)=(3,4) a=0.317672196 b=0.216756572 d_a+d_b=1.05779216 (2^(p+q)-1)r=1.293363
+   d_a+d_b>1 exactly: True ; not covered by Theorem 1: True ; a,b<1/2: True
+   n=1: words 128, N_n=111, theta^(npq)>=98.193599, N_n<theta^(npq): False, N_n r^n=1.130420, max |coordinate|<=56
+   n=2: words 16384, N_n=9801, theta^(npq)>=9641.982887, N_n<theta^(npq): False, N_n r^n=1.016492, max |coordinate|<=5490
+   n=3: words 2097152, N_n=832499, theta^(npq)>=946781.001341, N_n<theta^(npq): True, N_n r^n=0.879294, max |coordinate|<=539084
+theta=phi 1.618033988750 (p,q)=(2,5) a=0.381966011 b=0.090169944 d_a+d_b=1.00829406 (2^(p+q)-1)r=1.032589
+   d_a+d_b>1 exactly: True ; not covered by Theorem 1: True ; a,b<1/2: True
+   n=1: words 128, N_n=123, theta^(npq)>=122.991869, N_n<theta^(npq): False, N_n r^n=1.000066, max |coordinate|<=110
+   n=2: words 16384, N_n=12249, theta^(npq)>=15126.999934, N_n<theta^(npq): True, N_n r^n=0.809744, max |coordinate|<=13530

@@ -1,0 +1,55 @@
+# Curated by Paata Ivanisvili
+(p,q)=(1,3) window theta in (2.0000,2.5198); 20 Pisot numbers deg<=4, |coef|<=4
+  theta=2.06599 P=[-1, -2, -1, -1, 1] a=0.4840 b=0.1134 d=1.2737 univ=False dim~1.0805 Nr^n=6.68
+  theta=2.10692 P=[-1, 0, 0, -2, 1] a=0.4746 b=0.1069 d=1.2402 univ=False dim~1.0420 Nr^n=4.3
+  theta=2.11769 P=[1, -1, 0, -2, 1] a=0.4722 b=0.1053 d=1.2317 univ=False dim~1.0516 Nr^n=4.39
+  theta=2.14790 P=[-1, -2, -1, 1] a=0.4656 b=0.1009 d=1.2089 univ=False dim~1.0046 Nr^n=2.23
+  theta=2.17872 P=[-1, 0, 2, -3, 1] a=0.4590 b=0.0967 d=1.1868 univ=False dim~1.1339 Nr^n=5.78
+  theta=2.20557 P=[-1, 0, -2, 1] a=0.4534 b=0.0932 d=1.1684 univ=False dim~1.0012 Nr^n=1.82
+  theta=2.24698 P=[1, -1, -2, 1] a=0.4450 b=0.0881 d=1.1416 univ=False dim~1.0242 Nr^n=2.48
+  theta=2.26953 P=[-2, -2, -1, 1] a=0.4406 b=0.0855 d=1.1277 univ=False dim~1.0364 Nr^n=2.07
+  theta=2.27745 P=[-1, -1, 0, -2, 1] a=0.4391 b=0.0847 d=1.1229 univ=False dim~1.0291 Nr^n=2.26
+  theta=2.31651 P=[-1, -2, -2, -1, 1] a=0.4317 b=0.0804 d=1.1002 univ=False dim~1.0008 Nr^n=1.49
+  theta=2.32472 P=[-1, 2, -3, 1] a=0.4302 b=0.0796 d=1.0955 univ=False dim~1.0272 Nr^n=1.88
+  theta=2.34859 P=[1, 0, -1, -2, 1] a=0.4258 b=0.0772 d=1.0824 univ=False dim~1.0071 Nr^n=1.54
+  theta=2.35930 P=[-2, 0, -2, 1] a=0.4239 b=0.0761 d=1.0767 univ=False dim~1.0142 Nr^n=1.42
+  theta=2.37313 P=[-2, 2, 1, -3, 1] a=0.4214 b=0.0748 d=1.0694 univ=False dim~1.0426 Nr^n=1.77
+  theta=2.41421 P=[-1, -2, 1] a=0.4142 b=0.0711 d=1.0486 univ=False dim~0.9817 Nr^n=0.918  <-- NULL
+  theta=2.44868 P=[1, -2, 2, -3, 1] a=0.4084 b=0.0681 d=1.0320 univ=False dim~0.9939 Nr^n=1.02  <-- NULL
+  theta=2.47098 P=[-1, 0, -1, -2, 1] a=0.4047 b=0.0663 d=1.0216 univ=True dim~0.9633 Nr^n=0.783  <-- NULL
+  theta=2.49670 P=[1, -1, -1, -2, 1] a=0.4005 b=0.0643 d=1.0101 univ=True dim~0.9492 Nr^n=0.631  <-- NULL
+  theta=2.50507 P=[-1, 1, 1, -3, 1] a=0.3992 b=0.0636 d=1.0064 univ=True dim~0.9653 Nr^n=0.696  <-- NULL
+  theta=2.51155 P=[-2, -3, -1, 1] a=0.3982 b=0.0631 d=1.0036 univ=True dim~0.9632 Nr^n=0.678  <-- NULL
+(p,q)=(2,5) window theta in (1.4142,1.6245); 2 Pisot numbers deg<=4, |coef|<=4
+  theta=1.46557 P=[-1, 0, -1, 1] a=0.4656 b=0.1479 d=1.2694 univ=False dim~1.0825 Nr^n=7.56
+  theta=1.61803 P=[-1, -1, 1] a=0.3820 b=0.0902 d=1.0083 univ=False dim~0.9471 Nr^n=0.628  <-- NULL
+(p,q)=(3,4) window theta in (1.2599,1.4983); 3 Pisot numbers deg<=4, |coef|<=4
+  theta=1.32472 P=[-1, -1, 0, 1] a=0.4302 b=0.3247 d=1.4379 univ=False dim~1.0142 Nr^n=7.29
+  theta=1.38028 P=[-1, 0, 0, -1, 1] a=0.3803 b=0.2755 d=1.2546 univ=False dim~1.1177 Nr^n=8.64
+  theta=1.46557 P=[-1, 0, -1, 1] a=0.3177 b=0.2168 d=1.0578 univ=False dim~0.9684 Nr^n=0.879  <-- NULL
+(p,q)=(3,5) window theta in (1.2599,1.4473); 2 Pisot numbers deg<=4, |coef|<=4
+  theta=1.32472 P=[-1, -1, 0, 1] a=0.4302 b=0.2451 d=1.3146 univ=False dim~1.0081 Nr^n=2.66
+  theta=1.38028 P=[-1, 0, 0, -1, 1] a=0.3803 b=0.1996 d=1.1471 univ=False dim~1.0940 Nr^n=5.94
+(p,q)=(4,5) window theta in (1.1892,1.3660); 1 Pisot numbers deg<=4, |coef|<=4
+  theta=1.32472 P=[-1, -1, 0, 1] a=0.3247 b=0.2451 d=1.1092 univ=False dim~1.0004 Nr^n=1.63
+(p,q)=(1,4) window theta in (2.0000,2.3784); 14 Pisot numbers deg<=4, |coef|<=4
+  theta=2.06599 P=[-1, -2, -1, -1, 1] a=0.4840 b=0.0549 d=1.1941 univ=False dim~1.0798 Nr^n=3.93
+  theta=2.10692 P=[-1, 0, 0, -2, 1] a=0.4746 b=0.0507 d=1.1626 univ=False dim~1.0273 Nr^n=2.85
+  theta=2.11769 P=[1, -1, 0, -2, 1] a=0.4722 b=0.0497 d=1.1547 univ=False dim~1.0584 Nr^n=3.75
+  theta=2.14790 P=[-1, -2, -1, 1] a=0.4656 b=0.0470 d=1.1333 univ=False dim~1.0117 Nr^n=2.11
+  theta=2.17872 P=[-1, 0, 2, -3, 1] a=0.4590 b=0.0444 d=1.1126 univ=False dim~1.0887 Nr^n=3.37
+  theta=2.20557 P=[-1, 0, -2, 1] a=0.4534 b=0.0423 d=1.0954 univ=False dim~0.9969 Nr^n=1.36  <-- NULL
+  theta=2.24698 P=[1, -1, -2, 1] a=0.4450 b=0.0392 d=1.0702 univ=False dim~1.0061 Nr^n=1.61
+  theta=2.26953 P=[-2, -2, -1, 1] a=0.4406 b=0.0377 d=1.0572 univ=False dim~1.0201 Nr^n=1.53
+  theta=2.27745 P=[-1, -1, 0, -2, 1] a=0.4391 b=0.0372 d=1.0527 univ=False dim~0.9861 Nr^n=1.11  <-- NULL
+  theta=2.31651 P=[-1, -2, -2, -1, 1] a=0.4317 b=0.0347 d=1.0314 univ=False dim~0.9786 Nr^n=0.94  <-- NULL
+  theta=2.32472 P=[-1, 2, -3, 1] a=0.4302 b=0.0342 d=1.0271 univ=False dim~0.9944 Nr^n=1.11  <-- NULL
+  theta=2.34859 P=[1, 0, -1, -2, 1] a=0.4258 b=0.0329 d=1.0148 univ=False dim~0.9852 Nr^n=0.974  <-- NULL
+  theta=2.35930 P=[-2, 0, -2, 1] a=0.4239 b=0.0323 d=1.0094 univ=False dim~0.9778 Nr^n=0.814  <-- NULL
+  theta=2.37313 P=[-2, 2, 1, -3, 1] a=0.4214 b=0.0315 d=1.0026 univ=True dim~0.9926 Nr^n=0.908  <-- NULL
+(p,q)=(2,7) window theta in (1.4142,1.5614); 1 Pisot numbers deg<=4, |coef|<=4
+  theta=1.46557 P=[-1, 0, -1, 1] a=0.4656 b=0.0689 d=1.1657 univ=False dim~1.0379 Nr^n=5.25
+(p,q)=(3,7) window theta in (1.2599,1.3911); 2 Pisot numbers deg<=4, |coef|<=4
+  theta=1.32472 P=[-1, -1, 0, 1] a=0.4302 b=0.1397 d=1.1738 univ=False dim~1.0499 Nr^n=3.09
+  theta=1.38028 P=[-1, 0, 0, -1, 1] a=0.3803 b=0.1048 d=1.0242 univ=False dim~1.0176 Nr^n=1.33
+DONE

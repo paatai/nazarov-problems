@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+MAIN READY: cantor-sums-liouville, constructor L, 29 December 2026, 21:16 PT
+Claims (complete proofs in constructor_L_final.md; Theorem 3 computer-assisted in exact integer arithmetic):
+(1) Universal resonance: for coprime p,q>=1 and 2^{-(p+q)}<=t^{pq}<1/(2^{p+q}-1), a=t^p and b=t^q satisfy d_a+d_b>=1 and Leb(C_a+C_b)=0 (lambda=1, commensurable logarithms).
+(2) Submultiplicative cylinder count: N_n<r^{-n} for one n implies Leb(C_a+C_b)=0; exact counts give null sums with d_a+d_b>1 beyond (1) for four Pisot pairs, e.g. (phi^{-2},phi^{-4}) with d_a+d_b=1.0803 and (theta^{-1},theta^{-2}), theta^3=2theta^2+theta+1, with d_a+d_b=1.1122.
+(3) Local finiteness: in compact subsets of {d_a+d_b>=1+eta} the null pairs of (1) and all pairs (theta^{-p},theta^{-q}), theta PV (exactly the commensurable pairs with 1/a,1/b both PV), lie on finitely many curves b=a^{q/p}; no limit of them has irrational log-ratio.
+(4) If log b/log a is irrational and d_a+d_b>1, then for every c>0 and all large real T, T(C_a+C_b)+Z meets every interval of length c (uses Salem's theorem and Theorem E of the N190 sheet). So the "gaps modulo 1" mechanism of all known null sums cannot occur at lambda=1.
+Meaning: the irrationality hypothesis in N190(a)/N189 is needed also for a≠b; a Liouville/Baire counterexample from these null pairs is impossible; no counterexample is claimed.
+md5:
+e950aa8e603741ede1db23e5867e56df  constructor_L_final.md
+6f191c878a45a1efc2cf644db2daeedf  blind_statements_L.md
+ddb83c151a236f7b6a317b5fd3daa811  code_L/count.py
+89610926f6d96cade940d420d7bb8543  code_L/verify.py
+03c5f08d1cc21f740127263988bb6f60  code_L/verify_output.txt
+01fc1ad94b7ed5e149c79f39ec18f1fe  code_L/scan.py
+12c5ae6f4b37c980277055ebd4f24f16  code_L/scan_out.txt
+
+Note of the integrator (29 December 2026, PT): (1) is due to B. Solomyak (1997), (2) uses a method of S. P. Lalley (1997), (4) follows from known theorems, and its last sentence holds only for irrational log b/log a. See the Appendix of constructor_L_final.md and AUDIT.md. The md5 of constructor_L_final.md above is that of the audited version, which is contained in the present file.
