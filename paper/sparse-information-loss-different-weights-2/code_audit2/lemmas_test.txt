@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Lemma 3.1: max sigma(n>j)/(theta_0^j sigma(V)) = 0.410 (<= 1)
+Lemma 3.2: max LHS/RHS for q = 2.5, 4, 8: {2.5: 1.065, 4: 1.135, 8: 1.164} (bounded)
+Lemma 3.3(a): max sigma(U_D)/sigma(R) = 0.000 (<= 1/2); max norm/||g||_q: {2.5: 1.089, 4: 1.075, 8: 1.081}
+Lemma 5.1: max packing/(1+log2 threshold) = 0.986 (bounded);  (5.2): max ratio = 1.000 (<= 1)

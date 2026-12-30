@@ -116,7 +116,7 @@ Let $\Lambda>1$, and let $\gamma_2$ be the infimum of the numbers $\gamma$ for w
 The two bounds agree in the following cases, for all $n\ge1$: if $m\ge5$; if $m=3$ and $q_1\le2+2/q_4$; if $m=4$ and $q_1\le3+2/q_5$; if $m=4$ and $\frac1{q_1}+\frac1{q_2}\ge\bigl(2+\frac1{q_5}\bigr)^{-1}$. For $m=3$ and $m=4$ they are different in all other cases, and for $m=2$ they are always different.
 \end{corollary}
 
-If $\pmin\le2$ and $m\ge3$, the exponent is $\gamma_2=1/(p\eps_1)$ with $\eps_1=m+2-2/\pmin$; this is \I{Corollary~4(b)}. In particular $\gamma_2=\frac1{mp+2}$ if $p\ge2$. The new cases are those with $\pmin>2$; then $p<2$. For $m=2$ and $n=1$ the left side of \eqref{e:gap} is the exact exponent \I{Theorem~3}; for $m=2$ and $n\ge2$ the exponent is not known.
+If $\pmin\le2$ and $m\ge3$, the exponent is $\gamma_2=1/(p\eps_1)$ with $\eps_1=m+2-2/\pmin$; this is \I{Corollary~4(b)}. In particular $\gamma_2=\frac1{mp+2}$ if $p\ge2$. The new cases are those with $\pmin>2$; then $p<2$. For $m=2$ and $n=1$ the left side of \eqref{e:gap} is the exact exponent \I{Theorem~3 and Corollary~4(b)}; for $m=2$ and $n\ge2$ the exponent is not known.
 
 \begin{theorem}[the power of the norm]\label{t:norm}
 Let $\fn=\min(\kappa_1,\dots,\kappa_{m-1},2m-1)$.
@@ -129,7 +129,7 @@ Let $\fn=\min(\kappa_1,\dots,\kappa_{m-1},2m-1)$.
 \[
 \|\cA_{\cS_J,m}\|\ge c\,N_2(\vw_J)^{1+1/\kappa_k}\bigl(\log(e+N_2(\vw_J))\bigr)^{-C}.
 \]
-\item[(c)] Let $n=1$, $m=2$ and $\pmin>2$. Then $\|\cA_{\cS,2}\|\le C\,N_2(\vw)^{1+1/(1+\pmin)}(\log(e+N_2(\vw)))^2$ for all $\vw$ and all $\Lambda$-Carleson families $\cS$.
+\item[(c)] \textup{(}Computer-assisted, see Remark~\ref{r:comp}.\textup{)} Let $n=1$, $m=2$ and $\pmin>2$. Then $\|\cA_{\cS,2}\|\le C\,N_2(\vw)^{1+1/(1+\pmin)}(\log(e+N_2(\vw)))^2$ for all $\vw$ and all $\Lambda$-Carleson families $\cS$.
 \end{enumerate}
 \end{theorem}
 
@@ -138,7 +138,7 @@ Let $\Lambda>1$, and let $\beta_2$ be the infimum of the numbers $\beta$ for whi
 \begin{enumerate}
 \item[(a)] If $\pmin\le2$, for instance if $p\ge2$, then $\beta_2=1+\frac1{m+1}$, for all $n\ge1$ and $m\ge2$.
 \item[(b)] If $m\ge3$, then $\beta_2=1+1/\min(\kappa_1,\dots,\kappa_{m-1})$, for all $n\ge1$ and all $p_1,\dots,p_m$ with $p>1$.
-\item[(c)] Let $m=2$ and $\pmin>2$. Then $1+\frac1{1+\pmin}\le\beta_2\le\frac43$. If $n=1$, then $\beta_2=1+\frac1{1+\pmin}$.
+\item[(c)] Let $m=2$ and $\pmin>2$. Then $1+\frac1{1+\pmin}\le\beta_2\le\frac43$. If $n=1$, then $\beta_2=1+\frac1{1+\pmin}$ \textup{(}computer-assisted\textup{)}.
 \end{enumerate}
 \end{corollary}
 
@@ -171,7 +171,7 @@ Section~\ref{s:used} lists what is used from Part~I. Theorem~\ref{t:char}(a) is 
 \section{What is used from Part~I}\label{s:used}
 
 \subsection{The symmetric form}\label{ss:sym}
-Put $M=m+1$, $p_M=p'$, $\sigma_M=v$, and $\beta_l=1-1/p_l$ for $1\le l\le M$. Then
+Put $M=m+1$, $p_M=p'$, $\sigma_M=v$, and $\beta_l=1-1/p_l$ for $1\le l\le M$. (For $l=2$ this is not the infimum $\beta_2$ of Corollary~\ref{c:norm}, and the numbers $\gamma_l(R)$ in Section~\ref{ss:stop} have nothing to do with $\gamma_2$ in Corollary~\ref{c:char}.) Then
 \begin{equation}\label{e:sum}
 \sum_{l=1}^M\frac1{p_l}=1,\qquad\sum_{l=1}^M\beta_l=m,\qquad\prod_{l=1}^M\sigma_l^{\beta_l}=1 .
 \end{equation}
@@ -189,7 +189,7 @@ N\ge c,\qquad\log(e+K)\le C\log(e+N).
 \end{equation}
 
 \subsection{Reduction to split cubes, and random signs}\label{ss:red}
-Let $\eps_1$ be the small number fixed in \I{Lemma~5.1}. A cube $R$ is \emph{split} if there is no cube $Q$ of side $\eps_1\ell(R)$ with $\sigma_l(R\cap Q)\ge\frac34\sigma_l(R)$ for all $l=1,\dots,M$. By \I{Lemma~5.1} it is enough to estimate $\sum_{R\in\cS}\lambda_R$ for bounded $f_l\ge0$ with bounded support and $\|f_l\|_{X_l}=1$, and for finite families $\cS$ of split cubes with $\int_Rf_l>0$ such that for each $R\in\cS$ the smaller cubes of $\cS$ in $R$ cover at most $\eta|R|$. The number $\eta\le\frac14$ is fixed and depends only on $n$ and the $p_l$. From now on $\cS$ and $f_l=g_l\sigma_l$ are of this kind. The sets $E_R=R\setminus\bigcup\{R'\in\cS:R'\subsetneq R\}$ are disjoint, and $|E_R|\ge\frac12|R|$.
+Let $\eps_*$ be the small number that is called $\eps_1$ in \I{Lemma~5.1}; here $\eps_1$ is the number in \eqref{e:exps}. A cube $R$ is \emph{split} if there is no cube $Q$ of side $\eps_*\ell(R)$ with $\sigma_l(R\cap Q)\ge\frac34\sigma_l(R)$ for all $l=1,\dots,M$. By \I{Lemma~5.1} it is enough to estimate $\sum_{R\in\cS}\lambda_R$ for bounded $f_l\ge0$ with bounded support and $\|f_l\|_{X_l}=1$, and for finite families $\cS$ of split cubes with $\int_Rf_l>0$ such that for each $R\in\cS$ the smaller cubes of $\cS$ in $R$ cover at most $\eta|R|$. The number $\eta\le\frac14$ is fixed and depends only on $n$ and the $p_l$. From now on $\cS$ and $f_l=g_l\sigma_l$ are of this kind. The sets $E_R=R\setminus\bigcup\{R'\in\cS:R'\subsetneq R\}$ are disjoint, and $|E_R|\ge\frac12|R|$.
 
 Two indices $k\ne k'$ \emph{see each other} in $R$ if there are a coordinate $j$, a sign $\vs$ and sets $U,U'\subset R$ with $\vs(y-z)_j\ge c_0\ell(R)$ for $y\in U$, $z\in U'$, and $\sigma_k(U)\ge c_0\sigma_k(R)$, $\sigma_{k'}(U')\ge c_0\sigma_{k'}(R)$. The number $c_0>0$ is fixed.
 
@@ -517,7 +517,7 @@ Let $I\ne\{1,\dots,M\}$. For cubes $E$ let
 \begin{equation}\label{e:Xi}
 \Xi(E)=\prod_{l\in\sC}\sigma_l(E)^{1/(Tp_l)} .
 \end{equation}
-The sum of the exponents is $1$. So by H\"older's inequality $\sum_j\Xi(E_j)\le\Xi(E)$ for disjoint cubes $E_j\subset E$. For a finite non-empty family $\cR\subset\cS$ let $Y=Y(\cR)$ be the largest of the numbers $\Xi(R_0)^{-1}\sum_{R\in\cR,\,R\subset R_0}\Xi(R)$, $R_0\in\cR$. So $Y\ge1$, and by H\"older's inequality and $\sigma_l(R)\le CK^{1/\beta_l}\sigma_l(E_R)$ we have $Y\le CK^C$.
+The sum of the exponents is $1$. So by H\"older's inequality $\sum_j\Xi(E_j)\le\Xi(E)$ for disjoint cubes $E_j\subset E$, and also for disjoint measurable sets $E_j\subset E$ if $\Xi(E_j)$ is defined in the same way. For a finite non-empty family $\cR\subset\cS$ let $Y=Y(\cR)$ be the largest of the numbers $\Xi(R_0)^{-1}\sum_{R\in\cR,\,R\subset R_0}\Xi(R)$, $R_0\in\cR$. So $Y\ge1$, and by H\"older's inequality and $\sigma_l(R)\le CK^{1/\beta_l}\sigma_l(E_R)$ we have $Y\le CK^C$.
 
 \emph{Decay.} Let $\cX\subset\cR$ and $R_0\in\cX$, and let $\Xi_g$ be the sum of $\Xi(R)$ over the $R\in\cX$, $R\subset R_0$, for which exactly $g$ cubes $R'\in\cX$ satisfy $R\subsetneq R'\subset R_0$. The numbers $\Xi_g$ decrease, $\Xi_0=\Xi(R_0)$, and $\sum_g\Xi_g\le Y\Xi(R_0)$. So $\Xi_G\le\frac12\Xi(R_0)$ for $G=\lceil2Y\rceil$. This holds for every $R_0\in\cX$, and by iteration
 \begin{equation}\label{e:decay}
@@ -624,7 +624,7 @@ CB^2+CBN(BN)^{1/(e'+2T-1)}=CB^2+CBN(BN)^{1/4} .
 \]
 Now $\pmin\le3$, because three numbers $1/p_l$ have the sum $1$. So $1+\pmin\le4$. By \eqref{e:I2} the sum over the levels of the bounds for the unbalanced intervals is at most $CB^2+CBN^{1+1/(1+\pmin)}$, and that for the intervals of the first kind at most $CBN$. We add everything with \eqref{e:star} and get $\sum_{R\in\cS}\lambda_R\le CB^2N^{1+1/(1+\pmin)}$. This proves Theorem~\ref{t:norm}(c).\qed
 \begin{remark}\label{r:comp}
-The construction of the sets $H_R$ for the balanced intervals of the second kind uses \I{Lemma~6.3}, whose proof contains three inequalities that are verified by a computation with interval arithmetic. All other results of the present paper do not depend on a computation.
+The construction of the sets $H_R$ for the balanced intervals of the second kind uses \I{Lemma~6.3}, whose proof contains three inequalities that are verified by a computation with interval arithmetic. So Theorem~\ref{t:norm}(c) and the value of $\beta_2$ for $n=1$ in Corollary~\ref{c:norm}(c) are computer-assisted. All other results of the present paper do not depend on a computation.
 \end{remark}
 
 \section{Proofs of the corollaries}\label{s:cor}
@@ -658,7 +658,7 @@ We use that $S_k\ge\frac k{m+1}$, since $S_k$ is the sum of the $k$ largest of $
 
 \section{What is not treated here}\label{s:open}
 \begin{enumerate}
-\item[1.] \emph{The exponent of $[\vw]$ for $m=2$, $n\ge2$,} and for $m=3,4$ in the cases that are not in Corollary~\ref{c:char}. We expect that the left side of \eqref{e:gap} is the true value. The loss comes from families in which only one function is spread. What is missing is the statement on vector fields that is described in \I{Section~8, item~1}. For $n=1$ and the index $i=M$ it is true for every $m$ \I{Lemma~6.2}; so for $n=1$ the number $2/q_{m+1}$ in $\fe$ can be replaced by $2/\max_{i\le m}p_i$.
+\item[1.] \emph{The exponent of $[\vw]$ for $m=2$, $n\ge2$,} and for $m=3,4$ in the cases that are not in Corollary~\ref{c:char}. We expect that the left side of \eqref{e:gap} is the true value. The loss comes from families in which only one function is spread. What is missing is the statement on vector fields that is described in \I{Section~8, item~1}. For $n=1$ and the index $i=M$ it is true for every $m$ \I{Lemma~6.2}; so for $n=1$ the number $2/q_{m+1}$ in $\fe$ can be replaced by $2/\max_{i\le m}p_i$. (For $i=M$ the proof of \I{(6.14)} gives the exponent $2m-1+2/p'$, which is larger than $2m-2+2/\max_{i\le m}p_i$, since $\max_{i\le m}p_i\ge mp>2$. The unbalanced intervals there lead to families with two spread functions, and for these the proof of Proposition~\ref{p:Ifam} gives the exponent $\min(\eps_1,\dots,\eps_{m-1})$.)
 \item[2.] \emph{The power of the norm for $m=2$, $n\ge2$ and $\pmin>2$.} It would follow from the same statement.
 \item[3.] \emph{Logarithms.} We do not know whether they are necessary.
 \item[4.] \emph{Target exponents $p\le1$}, matrix weights, and other families of kernels.

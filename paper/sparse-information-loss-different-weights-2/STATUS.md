@@ -2,49 +2,51 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/sparse-information-loss-different-weights-2
 
-**Status: DRAFT, paper audit pending** (version 0.1, 30 December 2026, 10:46 PT).
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 1.0, 30 December 2026, 11:35 PT).
 
-"Multilinear sparse operators and multilinear Riesz transforms with different weights, II: all components". 15 pages, 6 references, `amsart`. Problem N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14). It continues `paper/sparse-information-loss-different-weights` (Part I, final, not changed) and uses its lemmas by number. Record: `targets/sparse-information-loss-6/AUDIT.md`.
+"Multilinear sparse operators and multilinear Riesz transforms with different weights, II: all components". 15 pages, 6 references (4 published, 2 companion papers), `amsart`. Problem N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14). It continues `paper/sparse-information-loss-different-weights` (Part I, final, not changed; md5 of its `main.tex` 513f8e839c9961f21f94cf74cfc9e65b) and uses its lemmas by number. Record: `targets/sparse-information-loss-6/AUDIT.md`.
 
 | | |
 |---|---|
-| `main.tex` | md5 15a739288a4e776ce3d2450f600cd154 |
-| `main.pdf` | md5 a4260ecfcd54c79a48a6293b246c1e43 (contains a time stamp, changes with every build) |
-| sources | `constructor_B2.md` fc2e30835ea9d282f16297bebf7309fe, `constructor_B3.md` 7a4c5fadaa9c080f79bb0adaa8eed595 (in the exchange folder: `n028_B2_audit_version.md`, `n028_B3_audit_version.md`) |
-| hostile audit | `audit_hostile.md` (= `n028_more_audit_hostile.md`): Theorems 4, 5 and Corollary 1 of the sources VALID, nothing to be fixed |
-| blind reconstruction | `blind_reconstruction.md` (= `n028_more_blind_reconstruction.md`), Sections 1 to 7: all claims PROVED at level 1, with smaller powers of the logarithm |
+| `main.tex` | md5 48c77d4c9c9f5637147ef74f5198f24b |
+| `AUDIT_paper_1.md` | ACCEPT WITH FIXES (paper: 0 fatal, 0 major, 1 minor, 1 cosmetic; sheet: 1 cosmetic), md5 63d8fe2ff314ce12bdc7d24808f8df2f; its programs are printed in the report |
+| `AUDIT_paper_2.md` | ACCEPT WITH FIXES (paper: 0 fatal, 0 major, 1 minor, 3 cosmetic; sheet: 1 minor), md5 a60d904be8f7392cc201f9ac4a216590; programs in `code_audit2/` |
+| audited version | 0.1, md5 15a739288a4e776ce3d2450f600cd154 |
+| sources | `constructor_B2.md` (audited text fc2e30835ea9d282f16297bebf7309fe), `constructor_B3.md` (7a4c5fadaa9c080f79bb0adaa8eed595) |
+| hostile audit | of the constructor's proofs: all claims VALID, nothing to be fixed |
+| blind reconstruction | Sections 1 to 7: all claims PROVED at level 1, with smaller powers of the logarithm |
 
-Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no undefined references, no overfull boxes above 5 pt.
+**Checks.** Both paper auditors derived every statement and every proof again, line by line. This includes the printed proofs of Theorems 1(a), 3(a) and 3(c) and the smaller powers of the logarithm, which before had been read, besides their author, only by the integrator: VALID. Both compared all quotations from Part I with the source, and both tested the exponents in exact arithmetic (60000 random exponent vectors each) and the combinatorial lemmas on random dyadic trees. Theorem 3(c), and with it the value of β₂ for n = 1 in Corollary 4(c), is computer-assisted (Part I, Lemma 6.3); everything else is not.
+
+Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no undefined references, no overfull boxes. The numbers of all statements, equations and sections are those of version 0.1.
+
+## Fixes (merged by the integrator, who is not one of the auditors)
+
+"1-2" is issue 2 of audit 1; "O" marks an optional item.
+
+| Fix | Place |
+|---|---|
+| 1-1 = 2-1: "computer-assisted" in the statements (last sentence of the remark: text of audit 1) | Theorem 3(c), Corollary 4(c), Remark 5.6 |
+| 1-2: the exponent is exact by [I, Theorem 3 and Corollary 4(b)] | Section 1.3, after Corollary 2 |
+| 2-3: the small number of [I, Lemma 5.1] is called ε_*, because ε₁ is an exponent here | Section 2.2 |
+| 2-4: β_l, γ_l(R) for l = 2 are not the infima β₂, γ₂ | Section 2.1 |
+| 2-5: Hölder's inequality for Ξ also for disjoint measurable sets | Section 5.2 |
+| 1-O2 = 2-O1: why 2/q_{m+1} can be replaced by 2/max p_i for n = 1. Taken because both reports give the same reason; checked at [I, (6.13), (6.14)] | Section 7, item 1 |
+| 1-S1, 2-2 | sheet N028 (page 2, first paragraph; main steps of Theorem 13) |
+
+**Not applied** (optional items only): 1-O1, the comparison with one weight for p < 2 (only in one report, needs a new reference); 1-O3, the reminder |H_R| ≥ c|R| in Section 2.4 (only in one report; it stands in Section 1.4 and in Part I); 2-O2, the question of Lerner and Nazarov word by word (audit 1 finds the quotation in Part I sufficient); 2-O3, another letter for the index b of a node (only in one report).
 
 ## How often the statements were checked
 
-| Statement of the paper | Hostile audit (constructor's proof) | Blind reconstruction (own proof) | Printed proof |
+| Statement | Hostile audit (constructor's proof) | Blind reconstruction (own proof) | Printed proof, read by both paper auditors |
 |---|---|---|---|
-| Theorem 1(a), exponent | VALID, with log^m | PROVED, with the first power of the logarithm | blind reader, Sections 2, 3 |
-| Theorem 1(b) | VALID, with log^(-2) | PROVED, with log^(-3/2) | blind reader, Section 4 (the constructor's example in another notation) |
-| Corollary 2, m ≥ 5, m = 3, m = 4 | VALID | PROVED (for m = 4 with the condition 1/q₁+1/q₂ ≥ ½) | blind reader, Section 5; the weaker condition for m = 4: hostile auditor, Section 7, item 1 |
-| Corollary 2, "in all other cases different" | m = 3, 4: VALID | not a claim | auditor; m = 2: integrator (three lines) |
-| Theorem 3(a) | VALID, with log^(m+1) | PROVED, with log² | blind reader, Section 6 |
-| Theorem 3(b), Corollary 4 | VALID | PROVED | blind reader, Sections 4.8, 7 |
-| Theorem 3(c), n = 1, m = 2 | VALID; computer-assisted through Part I, Lemma 6.3 | PROVED, with the same lemma | blind reader, Section 7 |
+| Theorem 1(a) | VALID, with log^m | PROVED, one logarithm | blind reader |
+| Theorem 1(b) | VALID, with log^(-2) | PROVED, with log^(-3/2) | blind reader (the constructor's example in another notation) |
+| Corollary 2 | VALID (m ≥ 3) | PROVED (for m = 4 with 1/q₁+1/q₂ ≥ ½) | blind reader; the exact condition for m = 4: hostile auditor; m = 2: integrator |
+| Theorem 3(a) | VALID, with log^(m+1) | PROVED, with log² | blind reader |
+| Theorem 3(b), Corollary 4 | VALID | PROVED | blind reader |
+| Theorem 3(c) | VALID, with Part I, Lemma 6.3 | PROVED, with the same lemma | blind reader |
 
-So every exponent has two independent proofs. **The printed proofs of Theorems 1(a), 3(a), 3(c) and the smaller powers of the logarithm were read, besides their author, only by the integrator.**
+## Older record (version 0.1, 30 December 2026, 10:46 PT)
 
-## Integrator's checks
-
-Every printed step was derived again while writing. All identities and inequalities between the exponents were tested in exact arithmetic for 6000 random exponent vectors and all index sets (`targets/sparse-information-loss-6/code_integrator/exponents.py`); the proofs do not use this. Bibliographic data: DOI records of the five published references, opened on 30 December 2026.
-
-## Planned with the next version
-
-The words "computer-assisted" in Theorem 3(c) (issue 3 of the hostile audit; now only in Remark 5.6).
-
-## Points that a paper auditor should attack
-
-1. Section 2: do the statements agree with Part I (Lemmas 2.1, 2.2, 2.4, 3.4, 5.1, Section 5.3)? In the case (β) the sets H_R are contained in E_R.
-2. Lemma 3.1 and Lemma 3.2: the cubes F ∈ 𝒱_z in F₀ lie in children of F₀; π_i(R) ⊊ R₀.
-3. Lemma 3.3: the sets E′_R are disjoint; the count of the cubes with the same stopping cube; Hölder's inequality with the exponent 1/T.
-4. Proposition 3.5: e(I) ≥ 𝔢, also for |I| = 1.
-5. Section 4.4: which terms are local and which are separated; the factor with one χ less. Section 4.5: (d) the cancellation if several functions have the core; (f) the chain of nodes.
-6. Lemma 5.1: the number of the classes 𝒱_z. Lemma 5.2(b): the test on all generations at once; Carleson's theorem for p_i > 2.
-7. Lemma 5.5(b): the sum over the levels a. Section 5.4: Proposition 5.3 is used for the balanced intervals of the second kind of Part I.
-8. Section 6.2: the equivalences for m = 2, 3, 4.
+Written by the integrator, who derived every printed step again. Test of the exponents: `targets/sparse-information-loss-6/code_integrator/exponents.py`. Bibliographic data: DOI records of the four published references. Not opened in the two paper audits: the full texts of Burkholder, of Grafakos and Torres, and of Lerner, Ombrosi, Pérez, Torres and Trujillo-González; only standard facts are used.
