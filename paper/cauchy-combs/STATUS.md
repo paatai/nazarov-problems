@@ -1,9 +1,55 @@
 Curated by Paata Ivanisvili
 
-Status: DRAFT, paper audit pending
-Version 1, 30 December 2026, 05:33 PT, 40 pages. main.tex md5 65763f46494e2c04dd938d8aff08fa38, main.pdf md5 696d9acfd2e02d07a773665b003aab6b.
+# STATUS: paper/cauchy-combs, version 1.1 (problem N054)
 
-*Positive measures with vanishing Cauchy transform and folded combs.* Complete proofs of Theorem 1 of sheet N054 (version 3, stage 3) for all finite positive measures: atoms allowed, supports not compact. The case without atoms and with compact support (target -5) is Corollary 1.9.
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
+
+"Positive measures with vanishing Cauchy transform and folded combs". **Version 1.1**, 30 December 2026, 06:49 PT, 40 pages, amsart, 26 references, one figure. Complete proofs of Theorem 1 of sheet N054 (version 3, stage 3) for all finite positive measures: atoms allowed, supports not compact. The case without atoms and with compact support (target -5) is Corollary 1.9.
+
+| file | md5 |
+|---|---|
+| `main.tex` | 15403ecb392cc8fec87a4d1041db444e (version 1: 65763f46494e2c04dd938d8aff08fa38) |
+| `AUDIT_paper_1.md` | 3f795964324847aa2699e8fe37f45fda; programs in `code_audit1/` |
+| `AUDIT_paper_2.md` | 1155ce2c24c62bceb6d2b2b926a4f756 |
+
+Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no undefined references, no overfull boxes.
+
+## Result of the two audits
+
+Both auditors read the complete text line by line, independently: P1 (audit 1) in the order of the paper, P2 (audit 2) from Section 12 back to Section 1. **No fatal and no major issue.** All numbered statements of version 1 are true as printed; only in Proposition 12.1 the words "up to a common factor" needed the choice of the zeros of the lengths l. Both compared Theorem 1 (a)-(e) of the sheet with Theorems 1.4-1.7 and Proposition 1.8: same hypotheses, same conclusions. All eight "points to attack" of version 1 (Lemma 5.1; Lemma 3.9 and Proposition 4.4(v); Proposition 3.10; Lemmas 6.2-6.4 with (T0); Lemmas 7.1(b), 7.3(c); Lemmas 8.1, 8.3 and the end condition in 8.4; Proposition 9.4, Step 3; Section 10.3, Step 2, and Section 11, (E2), (E4)) were derived again by both and are complete.
+
+## The fixes and where they were made (exact texts: `REVISIONS.md`)
+
+| place | audit 1 | audit 2 | what |
+|---|---|---|---|
+| abstract | m2 | optional 1 | "we characterize the combs that occur" was too strong with atoms; the condition for a line is known in the literature for rectifiable domains only |
+| 1.6, Proposition 1.8(c) | c9 | | overfull line |
+| 1.7, Example (7) | m1 | | only pairings that preserve length |
+| 1.7, Example (10) | m4 | | reason for the existence of the lines |
+| 1.9 | m5, c11 | | "can be any full continuum" was false; origin of the folded comb |
+| 1.10, (Q4) | | I-2 | Theorem 1.1 of Tolsa instead of Theorem 1.3 |
+| Lemma 1.12, proof | c1 | I-7 | a sign; a letter |
+| Lemma 3.1, proof; (3.3) | c2 | I-7 | letters |
+| Lemma 3.9, proof | c3 | I-4 | one more condition on the level |
+| Proposition 4.4(iii) | c4 | | measurability by the graph |
+| 6.2 | | optional 2 | delta at most 1/10 |
+| Lemma 6.3, (T0) | c5 | | lines that end at atoms |
+| 7.1 | c6 | | normal component of the gradient |
+| 8.2 | m3 | | where the numbering of the points begins (needed in Lemma 8.3) |
+| 9.2 | c7 | I-5 | (C2), not (a) |
+| 9.4, end of the proof of Theorem 1.5(b) | | I-3 | the condition at the atoms |
+| 10.1, Corollary 1.9 | | I-1 | Z is bounded on {B<u<u_1} |
+| 12.2, Proposition 12.1 | c8 | I-6, optional 3 | zeros of l; the two notions of a finite comb agree |
+| 12.3, (C3) | | optional 5 | nested pairs |
+| references | c10 | | versions of [Arc] and [Glue] |
+
+Different texts for one place: 3.9 as in audit 1; (3.3), 9.2 and 12.1 as in audit 2. On I-3: in the author's version of [To] Theorem 1.3 is a statement on the restriction of the measure to the set where the condition holds, so the remark on the atoms is not needed for the quotation; it is correct and was added. Not carried out: optional 4 of audit 2 (a hypothesis in the proof of (11.1) can be dropped) and optional o1 of audit 1 (a wording after Theorem 1.7); both change nothing in the mathematics.
+
+Every changed place was read again in the compiled PDF.
+
+## Names in the sheet and in the paper
+
+(E1)-(E4) of the sheet are (E2)-(E5) of the paper; (E1) of the paper is the first half-sentence of the definition in the sheet. (T*) of the sheet is (T) of the paper.
 
 ## Sources
 
@@ -15,17 +61,17 @@ Version 1, 30 December 2026, 05:33 PT, 40 pages. main.tex md5 65763f46494e2c04dd
 
 ## Which proof is printed, and who has read it
 
-The mathematics of every theorem has one hostile audit and one blind reconstruction (AUDIT.md of -5 and -7). *The text of this paper has been read by nobody but its writer.* All corrections marked "paper" in the two AUDIT.md are carried out.
+The mathematics of every theorem has one hostile audit and one blind reconstruction (AUDIT.md of -5 and -7). All corrections marked "paper" in the two AUDIT.md are carried out. The last column lists what was new in version 1; P1 and P2 have read all of it.
 
-| section | from | new in this text, not read by anybody |
+| section | from | new in version 1, now read by P1 and P2 |
 |---|---|---|
-| 1.8, Lemma 1.12 | constructor A of -5, (Q4), with fix A-G1 | wording |
+| 1.10, Lemma 1.12 | constructor A of -5, (Q4), with fix A-G1 | wording |
 | 2 | A2, Lemma 0 | form of (a): the bound depends on the charge in a disc |
-| 3.1 to 3.5 | A2, Sections 2 and 3; Proposition 3.6: blind reader of B | Lemma 3.1; Lemma 3.9 as a separate lemma for every system of lines |
-| 3.6 | D, Section 6, in the form of the hostile audit of D (one crossing lemma) | wording |
+| 3.1 to 3.3 | A2, Sections 2 and 3; Proposition 3.6: blind reader of B | Lemma 3.1; Lemma 3.9 as a separate lemma for every system of lines |
+| 3.4 | D, Section 6, in the form of the hostile audit of D (one crossing lemma) | wording |
 | 4 | A2, Section 3, with fixes A-1, A-2 | steps (iv), (v) of Proposition 4.4: Lemma 3.9 is applied to both systems of lines |
-| 5 | blind reader of B, 4.2, 4.3; B2, Section 2; constructor A, 4.4, 4.5 | *Lemma 5.1 as one lemma with bounds on classes only; it is used in Sections 6 and 8* |
-| 6, 7 | constructor A, Sections 3 to 5; A2, Section 4, with A-3 to A-5 | (C3) to (C5) come from Section 3.6 and not from the lines of the approximating measures |
+| 5 | blind reader of B, 4.2, 4.3; B2, Section 2; constructor A, 4.4, 4.5 | Lemma 5.1 as one lemma with bounds on classes only; it is used in Sections 6 and 8 |
+| 6, 7 | constructor A, Sections 3 to 5; A2, Section 4, with A-3 to A-5 | (C3) to (C5) come from Section 3.4 and not from the lines of the approximating measures |
 | 8 | B2, Section 1; blind reader of B, 3.1 to 3.4, 4.1; B2, Section 2 | random points with folded atoms; Lemma 8.4 (normalization) uses Lemma 2.1 in place of Green functions |
 | 9 | constructor B, Sections 5 and 6; B2, 3.3; last step: hostile audit of B, 7.4 | wording |
 | 10 | D, Section 1; blind reader of D, Sections 4, 6, 8 | proof of Corollary 1.9 |
@@ -35,17 +81,8 @@ The mathematics of every theorem has one hostile audit and one blind reconstruct
 
 Not in the paper: Theorem E(c), (d) (energy) and Theorem F(c) to (e) of B2.
 
-## Points to attack
+## What it quotes, and what was opened
 
-1. Lemma 5.1: means over parts of classes; the passage to the limit in (E2) with changing classes.
-2. Lemma 3.9 and its use for a second system of lines in Proposition 4.4 (v).
-3. Proposition 3.10: the statement on crossing, and the limit t to s.
-4. Section 6: Lemma 6.2 (no alternation) with atoms; Lemma 6.3, (T0); Lemma 6.4, one subsequence for all levels.
-5. Lemma 7.1(b) and Lemma 7.3(c).
-6. Lemma 8.1 with remark (R); Lemma 8.3; the end condition for points outside of the atoms in Section 8.4.
-7. Proposition 9.4, Step 3 (no finite pole).
-8. Section 10.3, Step 2; Section 11, (E2) and (E4).
+From this project (all final): structure of the solutions (pv-cauchy-structure, Theorem 2; for positive measures Tolsa), points of zero density (cauchy-pv-zero-density, Theorem 1), examples without atoms (pv-cauchy-gluing, version 1.1, Theorems 1.3 and 1.5), and for measures on a line part (C)(b) of the sheet.
 
-## What it quotes from this project
-
-Structure of the solutions (pv-cauchy-structure, Theorem 2; for positive measures Tolsa), points of zero density (cauchy-pv-zero-density, Theorem 1), one example without atoms (pv-cauchy-gluing, Theorem 1.3, draft), and for measures on a line part (C)(b) of the sheet.
+Opened by the auditors: [MPV] (quotation of p. 306), [JN] (quotation of p. 4 of the arXiv version), [EY] (Theorem 5), [LR] (first pages), [To] (version on the page of the author, Theorems 1.1 and 1.3), and the project papers. Not opened: [AB], [BC], [Fal], [Fe], [Fu], [GR], [Hae], [He], [Hö], [JS], [MM], [NSV], [Ran], [Smi], [Sta]; the quoted facts agree with what both auditors know of them.
