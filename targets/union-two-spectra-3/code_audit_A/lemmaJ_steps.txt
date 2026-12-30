@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+violations: 0  smallest margin of the Step 1 bound (log scale): 67.19  smallest margin of Poisson-Jensen: 1.080  Step 2 assertions passed
+
+real	0m3.388s
+user	0m2.289s
+sys	0m0.287s

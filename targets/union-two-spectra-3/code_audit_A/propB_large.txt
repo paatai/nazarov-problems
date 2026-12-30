@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+p = 173
+ R(L1) <= 1:  same block True (5118032 differences), different blocks True
+ R(L2) <= 1:  same block True (5058864 differences), different blocks True
+ min entry * 130p = 1.036034 (claim >= 1 for p >= 172)   max entry * 16p = 0.994173 (claim <= 1)
+ top singular value of the blocks: min 0.025300 max 0.025565   1/140 = 0.007143   number of singular values >= 1/140: 172  (claim >= p-1 = 172)
+p = 251
+ R(L1) <= 1:  same block True (15687500 differences), different blocks True
+ R(L2) <= 1:  same block True (15562500 differences), different blocks True
+ min entry * 130p = 1.039812 (claim >= 1 for p >= 172)   max entry * 16p = 0.995994 (claim <= 1)
+ top singular value of the blocks: min 0.025472 max 0.025524   1/140 = 0.007143   number of singular values >= 1/140: 250  (claim >= p-1 = 250)

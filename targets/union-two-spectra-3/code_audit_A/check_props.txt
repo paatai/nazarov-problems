@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+tests: {'F1': 400, 'F2a': 400, 'F2b': 400, 'P3': 400, 'P3sharp': 400, 'P4': 2400, 'D_HS': 400, 'D': 1600}
+violations: {}
+smallest margin rhs-lhs: {'P3': 3.2616, 'P3sharp': 0.1485, 'P4': 1.4794, 'D': 0.1647, 'F1': 0.3631}
+Prop. C example p = 3: (1) True (2) True, N = 2
+Prop. C example p = 5: (1) True (2) True, N = 4
+Prop. C example p = 7: (1) True (2) True, N = 6
+Prop. C example p = 11: (1) True (2) True, N = 10
+
+real	0m13.601s
+user	0m13.311s
+sys	0m0.140s

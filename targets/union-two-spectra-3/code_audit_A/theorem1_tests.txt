@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+(A) largest deviation from the formula for E = {Kt in F}: 8.326672684688674e-16
+(B)  {'B1 violated': 0, 'B2 violated': 0, 'max M(k), k>0: 13': 13, 'max M(k), k>0: 2': 110, 'max M(k), k>0: 4': 21, 'max M(k), k>0: 10': 12, 'max M(k), k>0: 12': 7, 'max M(k), k>0: 3': 48, 'max M(k), k>0: 8': 10, 'max M(k), k>0: 9': 11, 'max M(k), k>0: 11': 7, 'max M(k), k>0: 5': 1}
+    smallest margins: B1 -0.000000  B2 0.3639
+    smallest mean of the N lowest eigenvalues, against beta(m) = m - sin(pi m)/pi:
+      kind 0 m = 0.2 : 0.0042   beta(m) = 0.0129
+      kind 0 m = 0.3 : 0.0674   beta(m) = 0.0425
+      kind 0 m = 0.4 : 0.0695   beta(m) = 0.0973
+      kind 0 m = 0.5 : 0.1582   beta(m) = 0.1817
+      kind 2 m = 0.2 : 0.0028   beta(m) = 0.0129
+      kind 2 m = 0.3 : 0.0903   beta(m) = 0.0425
+      kind 2 m = 0.4 : 0.0717   beta(m) = 0.0973
+      kind 2 m = 0.5 : 0.1331   beta(m) = 0.1817
+      kind 3 m = 0.2 : 0.0127   beta(m) = 0.0129
+      kind 3 m = 0.3 : 0.0597   beta(m) = 0.0425
+      kind 3 m = 0.4 : 0.0954   beta(m) = 0.0973
+      kind 3 m = 0.5 : 0.1410   beta(m) = 0.1817
+
+real	3m52.475s
+user	2m54.799s
+sys	0m56.773s

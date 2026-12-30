@@ -33,7 +33,9 @@ measure such a bound is proved if $\Lambda$ lies in $J$ translates of one spectr
 two lacunary sequences; for sets of integers that have boundedly many nonzero digits, of bounded size, with respect to a sequence of integers that grows fast
 enough, without any condition on $R(\Lambda)$; and, for every union, if $E$ is a union of at most $k$ arcs. New on 29~December 2026: such a bound holds for all
 sets $E$ of positive measure if both spectra have bounded Sidon constants (in the sense of harmonic analysis), and also if $R(\Lambda_1),R(\Lambda_2)\le R$
-and the $\Lambda(q)$-constants of $\Lambda_1\cup\Lambda_2$ are $O(q)$ (for unions of any bounded number of spectra this second statement contains the first one); and for every union if $E$ is not too rough, in a sense made precise in item (xiv). The smallest
+and the $\Lambda(q)$-constants of $\Lambda_1\cup\Lambda_2$ are $O(q)$ (for unions of any bounded number of spectra this second statement contains the first one); and for every union if $E$ is not too rough, in a sense made precise in item (xiv). Also new on 29~December 2026: let $M(k)$ be the number of representations $k=a-b$, $a\in\Lambda_1$, $b\in\Lambda_2$, and let
+$R(\Lambda_1),R(\Lambda_2)\le R$. The bound holds for all sets $E$ of positive measure if the $k<0$ with $M(k)>R$ lie in boundedly many dyadic intervals, without any condition on the $k>0$; for example if one spectrum lies to the
+left of the other. If $\min\{M(k),M(-k)\}\le R$ for all $k\ge1$, it holds for $\mu(E)>1/3$. For general pairs the threshold is still $1/2$. The smallest
 open case, two sets with $R\le1$ and sets $E$ with $\mu(E)\le1/2$, stays open. The weak and the strong form of the question are equivalent.
 See the section \emph{Our progress} below.
 
@@ -360,11 +362,111 @@ that the bound depends on $E$ only through $\mu(E)$. A preprint of Wang \cite{Wa
 and a theorem of Hare it gives a second proof of (xiii)(a). Items (xiii)(a) and (xiv) passed a hostile audit and a blind reconstruction. Item (xiii)(b) is a by-product of the blind reconstruction, with
 the same proof; (xv) was added when the paper was written. The paper is final; it passed two independent paper audits.
 
+\subsection*{All sets of positive measure: large multiplicities at few scales}
+For $\Lambda_1,\Lambda_2\subset\Z$ and $k\in\Z$ let $M(k)=\#\{(a,b)\in\Lambda_1\times\Lambda_2:a-b=k\}$. The difficulty of the question comes from the numbers $k$ with large
+$M(k)$. The hypotheses of the next results concern only the position of these $k$, not the size of $M(k)$. The numbers of theorems refer to the fourth paper quoted below.
+\begin{quote}
+\begin{itemize}
+\item[(xvi)] \emph{Few scales on one side of $0$} (Theorem~1.1). Let $J,R\in\N$, $D\in\N\cup\{0\}$. Let $\Lambda$ be contained in a union of $J$ sets from $\mathcal Z_R$, and let
+$\Lambda=\Lambda^{(1)}\cup\dots\cup\Lambda^{(J)}$ be a disjoint union such that for all $1\le i\le j\le J$ the integers $k<0$ which have more than $R$ representations
+$k=\lambda'-\lambda$, $\lambda\in\Lambda^{(i)}$, $\lambda'\in\Lambda^{(j)}$, lie in at most $D$ of the intervals $(-2^{s+1},-2^s]$, $s=0,1,\dots$. Then
+$C(E,\Lambda)\le G_{J,R,D}(\mu(E))$ for \emph{all} $E$ with $\mu(E)>0$. There is no condition on the numbers $k>0$. In particular, for
+$\Lambda_1,\Lambda_2\in\mathcal Z_R$ the constant $C(E,\Lambda_1\cup\Lambda_2)$ is bounded for all $E$ of positive measure by a function of $\mu(E)$ and the numbers named in each case:
+
+(a) if $\{k\ge1:M(-k)>R\}$ meets at most $D$ of the intervals $[2^s,2^{s+1})$ (bound in terms of $R$, $D$); the roles of $k$ and $-k$ can be exchanged;
+
+(b) if one spectrum lies to the left of the other, for example if $\Lambda_1\subset\N$ and $\Lambda_2\subset-\N$ ($D=0$; bound in terms of $R$). Similarly for $J$ consecutive
+blocks $\Lambda^{(1)}<\dots<\Lambda^{(J)}$ from $\mathcal Z_R$ (bound in terms of $J$, $R$);
+
+(c) if for some $L\ge1$ all \emph{nonzero} $k$ with $M(k)>R$ satisfy $\delta L\le|k|\le L$ (bound in terms of $R$, $\delta$);
+
+(d) if $\Lambda_1\cap\Lambda_2=\emptyset$ and there are $J\ge2$ and a set $\mathcal S$ of at most $D$ numbers $s$ with the following property: no sequence $\lambda_0<\dots<\lambda_J$ in
+$\Lambda_1\cup\Lambda_2$ exists in which any two consecutive elements form a pair $(a,b)\in\Lambda_1\times\Lambda_2$ with $M(a-b)>R$ and $|a-b|\notin\bigcup_{s\in\mathcal S}[2^s,2^{s+1})$
+(bound in terms of $J$, $R$, $D$).
+
+\item[(xvii)] \emph{The threshold $1/3$ for pairs without large multiplicity at both $k$ and $-k$} (Theorem~1.3). For $R\in\N$ and $m\in(\frac13,1]$ there is $H_R(m)<\infty$ such that
+$C(E,\Lambda_1\cup\Lambda_2)\le H_R(m)$ whenever $\mu(E)\ge m$, $\Lambda_1,\Lambda_2\in\mathcal Z_R$ and
+\[
+\min\{M(k),M(-k)\}\le R\qquad\text{for all }k\ge1 .
+\]
+The last condition holds, for example, if $a+a'=b+b'$ has no solution with $a,a'\in\Lambda_1$, $b,b'\in\Lambda_2$ (repetitions allowed). The proof uses
+this condition. For pairs that satisfy neither it nor the hypotheses of another item, the threshold is still $\frac12$.
+
+\item[(xviii)] \emph{What a counterexample would look like} (Propositions~6.1, 7.1 and~7.2). Let $\Lambda_1,\Lambda_2\in\mathcal Z_R$ be finite and disjoint, let
+$\gamma_1,\dots,\gamma_N\in L^2_{\Lambda_1\cup\Lambda_2}$ be orthonormal, $N\ge R$, $\varepsilon=\frac1N\sum_i\int_E|\gamma_i|^2d\mu$ and
+$g=\frac1N\sum_iP_{\Lambda_1}\gamma_i\,\overline{P_{\Lambda_2}\gamma_i}$. If the supremum of $C(E,\Lambda_1\cup\Lambda_2)$ over all $\Lambda_1,\Lambda_2\in\mathcal Z_R$ and all $E$ with $\mu(E)\ge m$ is infinite, then for every $m'<m$ there are such families with
+$\mu(E)=m'$, $N\to\infty$ and $\varepsilon\to0$. They have the following properties.
+
+(a) For all pairs $\mu(E)\le\frac13+\frac89\operatorname{Re}\int g^2d\mu+6\bigl(\varepsilon^{1/2}+(R/N)^{1/2}\bigr)$. Here $\int g^2d\mu=2\sum_{k\ge1}\hat g(k)\hat g(-k)$, and the numbers
+$k$ with $\min\{M(k),M(-k)\}\le R$ contribute at most $O((R/N)^{1/2})$ to this sum.
+
+(b) Let $m=\mu(E)\le\frac12$ and $\eta^2=1-2m+2\varepsilon+4(R/N)^{1/2}$. For $t\in\mathbb T$ let $s(t)$ be the measure of the set of all $x$ such that exactly one of the points $x$, $x+t$
+lies in $E$, and let $A_t$ be the matrix with the entries $\langle(P_{\Lambda_1}\gamma_i)(\cdot+t),P_{\Lambda_1}\gamma_j\rangle$. Then
+$\min\{s(t),1-s(t)\}\cdot\frac1N\|A_t\|_{\mathrm{tr}}\le\eta+(R/N)^{1/2}$, where $\|\cdot\|_{\mathrm{tr}}$ is the trace norm. So for $m$ close to $\frac12$ the functions
+$P_{\Lambda_1}\gamma_i$ are almost orthogonal to their translates by every $t$ for which $E$ and $E-t$ are neither almost equal nor almost complementary.
+
+(c) For every $m\in(0,1)$ there is $c(m)>0$ such that for all $\delta\in(0,1]$ the following holds if $\mu(E)\ge m$, $N$ is large and $\varepsilon$ is small in terms of $m,R,\delta$: if
+$L\ge1$ and $M(k)\le R$ for all $k<-L$, then $\sum_{-\delta L<k<0}|\hat g(k)|^2\ge c(m)$; the same is true for $0<k<\delta L$ if $M(k)\le R$ for all $k>L$. So a fixed part of the norm of $g$
+sits at frequencies that are arbitrarily small compared with the largest differences of large multiplicity.
+
+\item[(xix)] \emph{Small Fourier coefficients are not enough} (Theorem~8.1, Propositions~8.4 and~8.5). By (vi) the question is a uniform count of the singular values of the cross compression near
+$\mu(E)$. One could try to show that multipliers with small Fourier coefficients act almost compactly. This is false: for every $M\in\N$ there are a trigonometric polynomial
+$\Phi\colon\mathbb T\to[0,1]$ with $|\hat\Phi(r)|\le\frac1M$ for all $r\ne0$ and disjoint finite $\Lambda_1,\Lambda_2\in\mathcal Z_1$ such that $P_{\Lambda_2}\Phi|_{L^2_{\Lambda_1}}$ has at least $M$
+singular values $\ge\frac1{140}$. There are also orthonormal $\gamma_1,\dots,\gamma_N$ as in (xviii) with $R=1$, $N\ge M$, $|\hat g(r)|\le\frac1M$ for all $r$ and $\|g\|\ge\frac16$. So the
+arithmetic statement ``if all $|\hat g(r)|$ are small, then $\|g\|$ is small'', from which the count would follow, is false; other arithmetic statements are not excluded. The singular values found here are
+far below the level $\mu(E)$ that matters. Moreover, the pairs can be chosen such that one spectrum lies to the left of the other, and then (xvi)(b) gives a uniform bound. So this closes a method and is no evidence for a negative answer.
+
+\emph{What is missing, in an equivalent form:} for all $R$ and all $m\in(0,\frac12]$ there are $\delta>0$ and $N_0$ such that $\operatorname{Re}\int_Eg\,d\mu\ge-(1-\delta)\frac m2$ whenever $\mu(E)=m$,
+$N\ge N_0$, and $\Lambda_1,\Lambda_2\in\mathcal Z_R$, $\gamma_i$, $g$ are as in (xviii). The left side is always at least $-\frac m2-o(1)$ as $N\to\infty$.
+\end{itemize}
+\end{quote}
+
+\emph{Outline of the proofs.} \emph{Reduction.} In the proof of the theorem on sets of measure larger than $1-\frac1J$ this condition is used only in Step~2. So it is enough to show for each
+$m'\in(0,1)$ (for (xvii): $m'\in(\frac13,1)$) that there are $N\in\N$ and $\varepsilon_0>0$, depending only on $m'$ and the numbers named in the statement, such that $\frac1N\sum_{i\le N}\int_E|\gamma_i|^2d\mu>\varepsilon_0$
+for all finite $\Lambda$ as in the statement, all $E$ with $\mu(E)=m'$ and all orthonormal $\gamma_1,\dots,\gamma_N\in L^2_\Lambda$.
+
+\emph{One function for all bad directions.} Let $\Lambda=\Lambda_1\cup\Lambda_2$ with disjoint $\Lambda_j\in\mathcal Z_R$, let $\varepsilon=\frac1N\sum_i\int_E|\gamma_i|^2$ be small and $N$ large, and let $g$ be as in (xviii). The numbers
+$\rho(\lambda,\lambda')=\frac1N\sum_i\hat\gamma_i(\lambda)\overline{\hat\gamma_i(\lambda')}$ satisfy $\sum|\rho(\lambda,\lambda')|^2=\frac1N$. Since every $r\ne0$ is a difference in $\Lambda_j$ at most $R$ times, the functions
+$F_j=\frac1N\sum_i|P_{\Lambda_j}\gamma_i|^2$ differ from constants $p_j$, $p_1+p_2=1$, by at most $(R/N)^{1/2}$ in $L^2(\mathbb T)$. Hence $|g|\le\frac12(F_1+F_2)=\frac12+o(1)$, and $g=-\frac12+o(1)$ on $E$ in the $L^2$ sense. Moreover
+$\int g\,d\mu=0$, and the frequencies $k$ with $M(k)\le R$ contribute at most $(R/N)^{1/2}$ to $\|g\|$.
+
+\emph{Proof of} (xvi) \emph{for two spectra.} Let $H$ be $\frac12+g$ without the frequencies $k<0$ with $M(k)\le R$. Then $H$ is small on $E$, $\hat H(0)=\frac12$ and $\|H\|\le2$. If $D=0$, then $H$ is a polynomial in $e^{2\pi ix}$, and
+Jensen's inequality $\log\frac12\le\int\log|H|\,d\mu$ gives a contradiction. Let $D\ge1$ and let $(-2W,-W]$ be the lowest of the intervals that contain negative frequencies of $H$. For real $x$ the function
+$z\mapsto e^{4\pi iz}H(x+z/W)$ is bounded and analytic in the upper half-plane. By Fubini's theorem $E$ fills a fixed part of $[x-\frac1W,x+\frac1W]$ for many $x\in\mathbb T$. So the theorem on two constants shows that $H(x+(y+i)/W)$ is
+small for these $x$ and $|y|\le Y$, for every fixed $Y$. We take a smooth mean over $|y|\le Y$. It multiplies $\hat H(k)$ by a factor that is $1$ for $k=0$, at most $1$ for $k>0$, at most $e^{4\pi}$ for $-2W<k<0$, and tends to $0$
+for $-2W<k\le-W$ as $Y\to\infty$. This removes the lowest interval, keeps the constant term, and replaces $E$ by a set of measure at least $\frac12\mu(E)$. After $D$ steps we are in the case $D=0$. Neither the numbers $W$ nor the
+shape of $E$ enter the estimates. For $J$ sets one applies this to $\frac1N\sum_iP_j\gamma_i\,\overline{(P_1+\dots+P_j)\gamma_i}$, where $P_j$ is the projection onto $L^2_{\Lambda^{(j)}}$, for $j=J,J-1,\dots,1$; the constant term is
+$p_j=\frac1N\sum_i\|P_j\gamma_i\|^2$, so all $p_j$ are small, but their sum is $1$. In (d) let $\Lambda^{(j)}$ consist of all $\lambda$ for which the longest increasing sequence that ends at $\lambda$, and whose consecutive elements form pairs of the kind described there, has $j$ terms.
+
+\emph{Proof of} (xvii) \emph{and} (xviii)(a). Let $\Psi(z)=\frac13-\frac89\operatorname{Re}z+\frac89\operatorname{Re}z^2$. This function is harmonic, $\Psi(\frac12e^{i\theta})=\frac19(1-2\cos\theta)^2\ge0$ and $\Psi(-\frac12)=1$ (a Fej\'er
+kernel). So $\Psi(g)\ge-o(1)$, and $\mu(E)-o(1)\le\int_{\mathbb T}\Psi(g)\,d\mu=\frac13+\frac89\operatorname{Re}\int g^2d\mu$. If $\min\{M(k),M(-k)\}\le R$ for all $k\ge1$, then in every product
+$\hat g(k)\hat g(-k)$ one factor belongs to the part of $g$ with small multiplicities, and $\int g^2d\mu=o(1)$. On $\mathbb T\times\Z/3$ the number $\frac13$ is optimal: for infinite $\Gamma\in\mathcal Z_R$ the functions
+$h(x)(1-e^{2\pi iq/3})$, $h\in L^2_\Gamma$, $q\in\Z/3$, have their spectrum in $(\Gamma\times\{0\})\cup(\Gamma\times\{1\})$ and vanish on a set of measure $\frac13$. For spectra in $\Z$ we do not know whether $\frac13$ can be lowered.
+
+\emph{Ideas for} (xviii) \emph{and} (xix). In (xviii)(b) $P_{\Lambda_1}\gamma_i$ is compared with $(1-2\chi_E)P_{\Lambda_2}\gamma_i$, and (xviii)(c) uses the same smooth means as (xvi). The pairs in (xix) come from the sets
+$V_\lambda=\{(s,\lambda s,\lambda s^2)\}$ and $U_\lambda=\{(-t,\lambda t,\lambda t^2)\}$ in $\mathbb F_p^3$, $1\le\lambda<p$: for every $\lambda$ the map $(v,u)\mapsto v-u$ is a bijection of $V_\lambda\times U_\lambda$ onto the
+same set $\{(x,y,xy)\}$, while $V_\lambda-V_\lambda$ and $V_\mu-V_\mu$ have only $0$ in common for $\lambda\ne\mu$. One reads these sets in $\Z^3$ and maps them to $\Z$.
+
+\emph{Example.} For the pairs in (x) $M(k)\le1$ for all $k<0$, while $M(r_v)$ is the degree of $v$. So (xvi)(a) with $D=0$ gives one bound for all graphs without $4$-cycles; this is also contained in (xv), by another method.
+
+\emph{Credit.} The count of bad directions by Hilbert--Schmidt norms and the passage from this count to the inequality are Nazarov's \cite{N93}. Jensen's inequality for functions with semibounded spectrum and the theorem on two constants are
+standard. The closest older result known to us is a theorem of Fournier \cite[Theorem~6]{Fou73}: the part of a trigonometric polynomial with frequencies in a Hadamard lacunary sequence $n_k$, $k\ge K$, is controlled by the
+polynomial on $E$ if the other frequencies are $\le0$ and this other part is not larger in $L^2$; the number $K$ depends on $E$. As far as we can tell, (xvi) and (xvii) are new, also for $\Lambda_1\subset\N$, $\Lambda_2\subset-\N$.
+
 \subsection*{What remains open}
-The question itself for $\mu(E)\le1/2$, in both forms, which are equivalent by (i). The smallest open case is that of two $B_2$-sets, that is, of two sets with $R\le1$; the test case is, by
+For two spectra $\Lambda_1,\Lambda_2\in\mathcal Z_R$ \emph{without further hypotheses} the question is open, in both forms (they are equivalent by (i)), for sets with $\mu(E)\le1/2$. What is known depends on the pair and on $E$:
+\begin{itemize}
+\item all pairs: yes for $\mu(E)>\frac12$; open for $\mu(E)\le\frac12$;
+\item pairs with $\min\{M(k),M(-k)\}\le R$ for all $k\ge1$: yes for $\mu(E)>\frac13$ by (xvii); open for $\mu(E)\le\frac13$, unless one of the hypotheses in the next item holds;
+\item yes for all $E$ of positive measure: if the $k$ with $M(k)>R$ lie, on one side of $0$, in boundedly many dyadic intervals (xvi); for boundedly many translates of one spectrum (ii); for anchored
+pairs (iii); for frequencies with boundedly many digits with respect to a sequence that grows fast enough (xi); for bounded Sidon constants, and if the $\Lambda(q)$-constants are $O(q)$ (xiii);
+\item yes for all pairs, if $E$ belongs to a fixed class of sets that are not rough, for example if $E$ is a union of at most $k$ arcs (iv), (xiv).
+\end{itemize}
+The smallest open case is that of two $B_2$-sets, that is, of two sets with $R\le1$, and $\mu(E)\le\frac12$; the test case is, by
 (vii), the whole case of one $B_2$-set and one set with $R\le2$. Item (xiii) does not settle these cases, because the Sidon constants of $B_2$-sets are not bounded. Small numerical experiments
-in the test case do not point to a counterexample; they are evidence only. A counterexample, if there is one, needs sets $E$ with $\mu(E)\le1/2$. Moreover, let $\Lambda^{(n)}\in\mathcal U_R$ and $E_n$ be such that
-$\mu(E_n)\ge m>0$ and $C(E_n,\Lambda^{(n)})\to\infty$. Then the sets $E_n$ are rough: by (xiv) no subsequence of them lies in one class $\mathcal E(A)$; in particular, for every $k$ only finitely many of them are unions of at most $k$ arcs. By
+in the test case do not point to a counterexample; they are evidence only. A counterexample, if there is one, needs sets $E$ with $\mu(E)\le1/2$. Moreover, let $\Lambda^{(n)}=\Lambda^{(n)}_1\cup\Lambda^{(n)}_2\in\mathcal U_R$ and $E_n$ be such that
+$\mu(E_n)\ge m>0$ and $C(E_n,\Lambda^{(n)})\to\infty$, and let $M_n(k)$ be the numbers $M(k)$ for the pair $\Lambda^{(n)}_1$, $\Lambda^{(n)}_2$. By (xvi), for every $R'$ the number of dyadic intervals that contain some $k<0$ with $M_n(k)>R'$ tends to infinity,
+and so does the number of those that contain some $k>0$ with $M_n(k)>R'$. If $m>\frac13$, then by (xvii) for every $R'$ and all large $n$ there is some $k\ge1$ with $M_n(k)>R'$ and $M_n(-k)>R'$. The sets $E_n$ are rough: by (xiv) no subsequence of them lies in one class $\mathcal E(A)$; in particular, for every $k$ only finitely many of them are unions of at most $k$ arcs. By
 (xiii) the Sidon constants of $\Lambda^{(n)}$ tend to infinity, and so do the numbers $\sup_q\lambda_q(\Lambda^{(n)})/q$, where $\lambda_q(\Lambda)$ is the best constant in $\|f\|_{L^q}\le\lambda\|f\|$, $f\in L^2_\Lambda$, and
 the supremum is over the even integers $q$. By (xv) the pairs in (x) do not give a counterexample.
 
@@ -383,14 +485,17 @@ All checks of this project mentioned on this sheet were made by automated reader
 \texttt{targets/zygmund-union-2/AUDIT.md} (sets of measure larger than $1/2$, cube model);\\
 \texttt{targets/zygmund-union/AUDIT.md} (items (i)--(ix));\\
 \texttt{targets/union-two-spectra-2/AUDIT.md} (items (x)--(xii), second condition in the cube model);\\
-\texttt{targets/sidon-spectra-uniform/AUDIT.md} (items (xiii)--(xv)).\\
+\texttt{targets/sidon-spectra-uniform/AUDIT.md} (items (xiii)--(xv));\\
+\texttt{targets/union-two-spectra-3/AUDIT.md} (items (xvi)--(xix)).\\
 First paper: Curated by Paata Ivanisvili, \emph{On Nazarov's question about unions of two Zygmund spectra} (\texttt{paper/zygmund-union/main.pdf}, 22~pp.,
 version~2; paper final, passed two independent paper audits). It contains items (i)--(ix).\\
 Second paper: Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large sets, and sums with few digits}
 (\texttt{paper/zygmund-union-large-sets/main.pdf}, 18~pp.; paper final, passed two independent paper audits). It contains the results on sets of measure larger than $1/2$, with an explicit
 bound, and on the cube model, items (x)--(xii) with complete proofs, where in (xi)(b) the condition $N_{j+1}\ge(2D+2)N_j$ is not needed, and the theorem on sequences with $N_j\mid N_{j+1}$.\\
 Third paper: Curated by Paata Ivanisvili, \emph{A uniform Zygmund theorem for Sidon sets} (\texttt{paper/sidon-spectra-uniform/main.pdf}, 17~pp.; paper final, passed two independent paper audits). It contains items
-(xiii)--(xv) with complete proofs.
+(xiii)--(xv) with complete proofs.\\
+Fourth paper: Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large multiplicities at few scales}
+(\texttt{paper/zygmund-union-few-scales/main.pdf}; draft, paper audit pending). It contains items (xvi)--(xix) with complete proofs.
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
@@ -402,6 +507,7 @@ Third paper: Curated by Paata Ivanisvili, \emph{A uniform Zygmund theorem for Si
 \bibitem{Dec} M.~D\'echamps-Gondim, \emph{Ensembles de Sidon topologiques}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{22} (1972), no.~3, 51--79, DOI 10.5802/aif.424.
 \bibitem{Fav} S.~Yu.~Favorov, \emph{A generalized Kahane--Khinchin inequality}, Studia Math.\ \textbf{130} (1998), no.~2, 101--107, DOI 10.4064/sm-130-2-101-107.
 \bibitem{Fou} J.~J.~F.~Fournier, \emph{Uniformizable $\Lambda(2)$ sets and uniform integrability}, Colloq.\ Math.\ \textbf{51} (1987), 119--129, DOI 10.4064/cm-51-1-119-129.
+\bibitem{Fou73} J.~J.~F.~Fournier, \emph{Fourier coefficients after gaps}, J.\ Math.\ Anal.\ Appl.\ \textbf{42} (1973), 255--270, DOI 10.1016/0022-247X(73)90137-6.
 \bibitem{HJ} R.~A.~Horn, C.~R.~Johnson, \emph{Topics in Matrix Analysis}, Cambridge University Press, 1991.
 \bibitem{Kov} O.~Kovrizhkin, \emph{The uncertainty principle for relatively dense sets and lacunary spectra}, in: Harmonic Analysis at Mount Holyoke, Contemp.\ Math.\ \textbf{320} (2003), 249--257, DOI 10.1090/conm/320/05611; arXiv:math/0212129.
 \bibitem{Sar} A.~Sartori, \emph{Asymptotic nodal length and log-integrability of toral eigenfunctions}, Comm.\ Math.\ Phys.\ \textbf{402} (2023), no.~2, 1513--1549, DOI 10.1007/s00220-023-04752-3; arXiv:2101.06985.

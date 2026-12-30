@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+p =  3: sizes and order ok: True, R(L1) = R(L2) = 1: True, ||g||^2 = 0.1944 >= 1/32: True, max g^ <= 1/(2p): True
+p =  5: sizes and order ok: True, R(L1) = R(L2) = 1: True, ||g||^2 = 0.1600 >= 1/32: True, max g^ <= 1/(2p): True
+p =  7: sizes and order ok: True, R(L1) = R(L2) = 1: True, ||g||^2 = 0.1457 >= 1/32: True, max g^ <= 1/(2p): True
+p = 11: sizes and order ok: True, R(L1) = R(L2) = 1: True, ||g||^2 = 0.1245 >= 1/32: True, max g^ <= 1/(2p): True
+p = 13: sizes and order ok: True, R(L1) = R(L2) = 1: True, ||g||^2 = 0.1118 >= 1/32: True, max g^ <= 1/(2p): True
+p = 17: sizes and order ok: True, R(L1) = R(L2) = 1: True, ||g||^2 = 0.1025 >= 1/32: True, max g^ <= 1/(2p): True
+Fan's inequality and (8.2): see the proof; numerical size of the numbers tau = 2 int Phi_0 g for a random model:
+p =  31: mean |g|^2 = 0.092, mean 2 Phi_0 g = 0.082, share of |g| > 1/2: 0.043
+p =  61: mean |g|^2 = 0.080, mean 2 Phi_0 g = 0.082, share of |g| > 1/2: 0.018
+p = 127: mean |g|^2 = 0.080, mean 2 Phi_0 g = 0.079, share of |g| > 1/2: 0.000

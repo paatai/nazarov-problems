@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+f4206324055a483fe70ebc3070bb24f6  check_case_e.py
+16be3bd3f897f0c8148f20c480e839e5  check_props.py
+c5f06f32c837bac02ad27cdb2187b5fc  check_sec41.py
+564ab3b56e2c87231ace6505507ecc04  check_tools.py
+3a3164d6bfc93d20194d0d816c46ef06  lemmaJ_attack.py
+ec6fd74a13c7c46132ce408658981c41  lemmaJ_far.py
+fa2dc415f7ec84a499ec4989b6b143f5  lemmaJ_steps.py
+523a6684344776635224e178542716f2  propB_exact.py
+8233d59a2978a92f9703037a7cd4e40e  propB_large.py
+3e846460466ad94bc99f7cc90b360383  sets_S1.py
+cce92e54ab781ccda81f228bc6806d81  theorem1_tests.py
+bae6f93210ab2fe1015fda946e397bc5  check_case_e.txt
+d887c823f98d9dd682b58f50a07ffc91  check_props.txt
+8128f3e37701fe5c57b162150dd587fe  check_sec41.txt
+ab6746a32c57e4bb4e8f0d710180ab4c  lemmaJ_attack.txt
+d834d361addd218151acd57bf1d11f48  lemmaJ_far.txt
+c8586bbba95dc9ad7af580a8b8a83158  lemmaJ_steps.txt
+0db7240c98bcbf0b9ce05522c09c11ce  propB_exact.txt
+47275fd35fde548a03b040672521ae4a  propB_large.txt
+921e0b48d8fc3a822dd71c9722ec987d  sets_S1.txt
+822ee00ac10d1e94f7daa8be3c720418  theorem1_tests.txt

@@ -1,0 +1,60 @@
+Curated by Paata Ivanisvili
+p = 3  |L1| = 6 = p(p-1): True  |L2| = 4 = (p-1)^2: True  disjoint: True
+ min |N_l-N_m|/L = 900  min distance of two of them / L = 1800
+ R(L1) = 1  R(L2) = 1  (all pairs of the actual integers)
+ |w_l|^2 = 1  multiplicity of k inside one block <= 1  0 is a difference: False
+ number of k with D_k != 0: 8 <= 8p^2 = 72 : True  largest number of blocks sharing one k: 2 of 2
+ sum D_k^2 = 5/24 ~ 0.20833333333333334   >= 1/33: True   >= (p-1)^2/(32p^2): True
+ max D_k = 0.2041241452319315  <= 1/p: True   ||rho|| = 1/(p-1) = 0.5
+ M(k) > 1: 3 values k > 0 in 3 dyadic intervals, 3 values k < 0 in 3 dyadic intervals; max M = 2
+p = 5  |L1| = 20 = p(p-1): True  |L2| = 16 = (p-1)^2: True  disjoint: True
+ min |N_l-N_m|/L = 900  min distance of two of them / L = 900
+ R(L1) = 1  R(L2) = 1  (all pairs of the actual integers)
+ |w_l|^2 = 1  multiplicity of k inside one block <= 1  0 is a difference: False
+ number of k with D_k != 0: 37 <= 8p^2 = 200 : True  largest number of blocks sharing one k: 4 of 4
+ sum D_k^2 = 11/64 ~ 0.171875   >= 1/33: True   >= (p-1)^2/(32p^2): True
+ max D_k = 0.11180339887498948  <= 1/p: True   ||rho|| = 1/(p-1) = 0.25
+ M(k) > 1: 24 values k > 0 in 8 dyadic intervals, 24 values k < 0 in 8 dyadic intervals; max M = 4
+p = 7  |L1| = 42 = p(p-1): True  |L2| = 36 = (p-1)^2: True  disjoint: True
+ min |N_l-N_m|/L = 900  min distance of two of them / L = 900
+ R(L1) = 1  R(L2) = 1  (all pairs of the actual integers)
+ |w_l|^2 = 1  multiplicity of k inside one block <= 1  0 is a difference: False
+ number of k with D_k != 0: 97 <= 8p^2 = 392 : True  largest number of blocks sharing one k: 6 of 6
+ sum D_k^2 = 229/1512 ~ 0.15145502645502645   >= 1/33: True   >= (p-1)^2/(32p^2): True
+ max D_k = 0.07715167498104596  <= 1/p: True   ||rho|| = 1/(p-1) = 0.16666666666666666
+ M(k) > 1: 79 values k > 0 in 12 dyadic intervals, 79 values k < 0 in 12 dyadic intervals; max M = 6
+p = 11  |L1| = 110 = p(p-1): True  |L2| = 100 = (p-1)^2: True  disjoint: True
+ min |N_l-N_m|/L = 900  min distance of two of them / L = 900
+ R(L1) = 1  R(L2) = 1  (all pairs of the actual integers)
+ |w_l|^2 = 1  multiplicity of k inside one block <= 1  0 is a difference: False
+ number of k with D_k != 0: 323 <= 8p^2 = 968 : True  largest number of blocks sharing one k: 10 of 10
+ sum D_k^2 = 1413/11000 ~ 0.12845454545454546   >= 1/33: True   >= (p-1)^2/(32p^2): True
+ max D_k = 0.04767312946227961  <= 1/p: True   ||rho|| = 1/(p-1) = 0.1
+ M(k) > 1: 355 values k > 0 in 17 dyadic intervals, 355 values k < 0 in 17 dyadic intervals; max M = 10
+p = 13  |L1| = 156 = p(p-1): True  |L2| = 144 = (p-1)^2: True  disjoint: True
+ min |N_l-N_m|/L = 900  min distance of two of them / L = 900
+ R(L1) = 1  R(L2) = 1  (all pairs of the actual integers)
+ |w_l|^2 = 1  multiplicity of k inside one block <= 1  0 is a difference: False
+ number of k with D_k != 0: 544 <= 8p^2 = 1352 : True  largest number of blocks sharing one k: 12 of 12
+ sum D_k^2 = 2567/22464 ~ 0.11427172364672365   >= 1/33: True   >= (p-1)^2/(32p^2): True
+ max D_k = 0.04003203845127178  <= 1/p: True   ||rho|| = 1/(p-1) = 0.08333333333333333
+ M(k) > 1: 628 values k > 0 in 18 dyadic intervals, 628 values k < 0 in 18 dyadic intervals; max M = 12
+p = 31  |L1| = 930 = p(p-1): True  |L2| = 900 = (p-1)^2: True  disjoint: True
+ min |N_l-N_m|/L = 900  min distance of two of them / L = 900
+ R(L1) = 1  R(L2) = 1  (all pairs of the actual integers)
+ |w_l|^2 = 1  multiplicity of k inside one block <= 1  0 is a difference: False
+ number of k with D_k != 0: 4392 <= 8p^2 = 7688 : True  largest number of blocks sharing one k: 30 of 30
+ sum D_k^2 = 0.0945173237753883 ~ 0.0945173237753883   >= 1/33: True   >= (p-1)^2/(32p^2): True
+ max D_k = 0.016395645894598822  <= 1/p: True   ||rho|| = 1/(p-1) = 0.03333333333333333
+p = 71  |L1| = 4970 = p(p-1): True  |L2| = 4900 = (p-1)^2: True  disjoint: True
+ min |N_l-N_m|/L = 900  min distance of two of them / L = 900
+ |w_l|^2 = 1  multiplicity of k inside one block <= 1  0 is a difference: False
+ number of k with D_k != 0: 28223 <= 8p^2 = 40328 : True  largest number of blocks sharing one k: 70 of 70
+ sum D_k^2 = 0.08590149057610973 ~ 0.08590149057610973   >= 1/33: True   >= (p-1)^2/(32p^2): True
+ max D_k = 0.007092376954533025  <= 1/p: True   ||rho|| = 1/(p-1) = 0.014285714285714285
+p = 173  |L1| = 29756 = p(p-1): True  |L2| = 29584 = (p-1)^2: True  disjoint: True
+ min |N_l-N_m|/L = 900  min distance of two of them / L = 900
+ |w_l|^2 = 1  multiplicity of k inside one block <= 1  0 is a difference: False
+ number of k with D_k != 0: 202046 <= 8p^2 = 239432 : True  largest number of blocks sharing one k: 172 of 172
+ sum D_k^2 = 0.07712097581512255 ~ 0.07712097581512255   >= 1/33: True   >= (p-1)^2/(32p^2): True
+ max D_k = 0.002898562900940933  <= 1/p: True   ||rho|| = 1/(p-1) = 0.005813953488372093

@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+(e): number of levels {2: 222, 1: 148, 4: 13, 3: 14, 5: 1, 6: 1, 7: 1}  violations of '<= 4R': 0  largest multiplicity / R at non-exempt k < 0: 4
+(iii): disagreements between 'separated' and 'no relation of length <= 24': 0
+(v): q = 2: R(L1) = 1 R(L2) = 1 disjoint True  max M(k), k<0: 1  max M(k), k>0: 3 = q+1
+(v): q = 3: R(L1) = 1 R(L2) = 1 disjoint True  max M(k), k<0: 1  max M(k), k>0: 4 = q+1
+(v): q = 5: R(L1) = 1 R(L2) = 1 disjoint True  max M(k), k<0: 1  max M(k), k>0: 6 = q+1
+
+real	0m0.655s
+user	0m0.641s
+sys	0m0.012s

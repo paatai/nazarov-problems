@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+p = 31, 372^3 small cubes, mu(E) = 0.5000, largest nonconstant |chi_E^| = 0.00198 (1/(16p) = 0.00202), top singular value of the 30 blocks: min 0.0254 max 0.0257; claim min(m,1-m)/70 = 0.0071
+p = 31, 372^3 small cubes, mu(E) = 0.2499, largest nonconstant |chi_E^| = 0.00105 (1/(16p) = 0.00202), top singular value of the 30 blocks: min 0.0127 max 0.0128; claim min(m,1-m)/70 = 0.0036
+p = 47, 376^3 small cubes, mu(E) = 0.5000, largest nonconstant |chi_E^| = 0.00139 (1/(16p) = 0.00133), top singular value of the 46 blocks: min 0.0256 max 0.0258; claim min(m,1-m)/70 = 0.0071

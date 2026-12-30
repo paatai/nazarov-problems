@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+p =  7 m = 0.3: |f h^bar - phi| <= 6.8e-16, each value j != 0 taken 36 times (= (p-1)^2: True), mu(Z) = 0.210, |int_Z phi| = 0.1891, sin(pi m)/pi = 0.2575, max coefficient of 1_Z = 0.0385 (log p/p = 0.278), entry <1_Z f,h'> = 0.1537
+p =  7 m = 0.5: |f h^bar - phi| <= 6.8e-16, each value j != 0 taken 36 times (= (p-1)^2: True), mu(Z) = 0.315, |int_Z phi| = 0.2358, sin(pi m)/pi = 0.3183, max coefficient of 1_Z = 0.0525 (log p/p = 0.278), entry <1_Z f,h'> = 0.2144
+p = 13 m = 0.3: |f h^bar - phi| <= 9.0e-16, each value j != 0 taken 144 times (= (p-1)^2: True), mu(Z) = 0.197, |int_Z phi| = 0.1816, sin(pi m)/pi = 0.2575, max coefficient of 1_Z = 0.0172 (log p/p = 0.197), entry <1_Z f,h'> = 0.1578
+p = 13 m = 0.5: |f h^bar - phi| <= 9.0e-16, each value j != 0 taken 144 times (= (p-1)^2: True), mu(Z) = 0.393, |int_Z phi| = 0.2719, sin(pi m)/pi = 0.3183, max coefficient of 1_Z = 0.0328 (log p/p = 0.197), entry <1_Z f,h'> = 0.2553
+p = 31 m = 0.3: |f h^bar - phi| <= 2.4e-15, each value j != 0 taken 900 times (= (p-1)^2: True), mu(Z) = 0.272, |int_Z phi| = 0.2361, sin(pi m)/pi = 0.2575, max coefficient of 1_Z = 0.0091 (log p/p = 0.111), entry <1_Z f,h'> = 0.2236
+p = 31 m = 0.5: |f h^bar - phi| <= 2.4e-15, each value j != 0 taken 900 times (= (p-1)^2: True), mu(Z) = 0.453, |int_Z phi| = 0.2982, sin(pi m)/pi = 0.3183, max coefficient of 1_Z = 0.0151 (log p/p = 0.111), entry <1_Z f,h'> = 0.2894
+p = 61 m = 0.3: |f h^bar - phi| <= 2.6e-15, each value j != 0 taken 3600 times (= (p-1)^2: True), mu(Z) = 0.285, |int_Z phi| = 0.2464, sin(pi m)/pi = 0.2575, max coefficient of 1_Z = 0.0048 (log p/p = 0.067), entry <1_Z f,h'> = 0.2397
+p = 61 m = 0.5: |f h^bar - phi| <= 2.6e-15, each value j != 0 taken 3600 times (= (p-1)^2: True), mu(Z) = 0.476, |int_Z phi| = 0.3080, sin(pi m)/pi = 0.3183, max coefficient of 1_Z = 0.0079 (log p/p = 0.067), entry <1_Z f,h'> = 0.3032
