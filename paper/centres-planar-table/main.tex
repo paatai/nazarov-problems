@@ -1,0 +1,1338 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Seven sharp inequalities for the centres of a planar convex body},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=2em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\wb}{\overline w}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\prog}[1]{\texttt{#1}}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\arcosh}{arcosh}
+
+\begin{document}
+
+\title[Seven sharp inequalities for centres]{Seven sharp inequalities for\\ the centres of a planar convex body}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.0, 30 December 2026}
+
+\subjclass[2020]{Primary 52A40; Secondary 52A10, 52A38, 49K05, 65G30}
+\keywords{planar convex body, centroid, boundary centroid, Steiner point, circumcentre, mean width, diameter, circumradius, catenary, elastic curve}
+
+\begin{abstract}
+Let $g$, $b$, $s$ and $o$ be the centroid, the centroid of the boundary, the Steiner point and the circumcentre of a convex body $K$ in the plane, and let $R$, $\diam K$ and $\wb(K)$ be its circumradius, diameter and mean width. We prove seven sharp inequalities: for $|b-o|$ and for $|s-b|$ relative to each of the three sizes, and for $|g-o|$ relative to the mean width. In each of them the body of equality is unique up to similarity. Its boundary consists of a segment, an arc of the circumscribed circle and two arcs of catenaries (for $b$ and $o$), of a segment and an arc of a curve parallel to a catenary (for $s$ and $b$), or of three segments, an arc of the circumscribed circle and two arcs of elastic curves (for $g$ and $o$). Together with known results this completes the table of the sharp constants for the ten pairs that can be formed from these four centres and an incentre, and for four sizes, the three above and the width in the direction of the vector between the two centres. The proof for $g$ and $o$ contains a rigorous computation with three variables; the proof for $s$ and $b$ relative to the diameter contains a small computation with one variable.
+\end{abstract}
+
+\maketitle
+\section{Introduction}
+
+\subsection{The question}
+Croft, Falconer and Guy \cite[Problem A25]{CFG} asked how far apart the centroid of a convex body and the centroid of its boundary can be, relative to some natural linear size of the body. Nazarov, Ryabogin and Yaskin \cite{NRY} answered this question in the plane, for the width in a given direction, the diameter and the perimeter; for the width and the diameter in all dimensions see \cite{MRTY}. At the end of \cite{NRY} they write:
+\begin{quote}
+One can also consider other pairs of distinguished points and other notions of ``linear size'' of a convex body. [\dots] However, as far as we know, many natural questions in this area still remain open even in dimension $2$.
+\end{quote}
+The paper \cite{Five} treats five centres and four sizes in all dimensions. In the plane it leaves seven cases open. They are settled here.
+
+\subsection{Notation}
+A \emph{planar convex body} is a compact convex set $K\subset\R^2$ with interior points. Let $|K|$ be its area, $L(K)$ its perimeter, and $h_K(u)=\max_{x\in K}\ip xu$. We use the following points:
+\begin{itemize}
+\item the \emph{centroid} $g=|K|^{-1}\int_Kx\dd x$ and the \emph{boundary centroid} $b=L(K)^{-1}\int_{\partial K}x\dd\sigma$, where $\sigma$ is the arc length;
+\item the \emph{Steiner point} $s=\frac1\pi\int_{S^1}h_K(u)\,u\dd u$;
+\item the \emph{circumcentre} $o$, the centre of the smallest disc that contains $K$; its radius is the \emph{circumradius} $R=R(K)$;
+\item an \emph{incentre} $i$, the centre of a largest disc in $K$. It need not be unique. It occurs only in Table~\ref{tab}, whose entries hold for every incentre.
+\end{itemize}
+The mean width $\wb(K)$ is the mean of $w_K(u)=h_K(u)+h_K(-u)$ over all directions. By Cauchy's formula $\wb(K)=L(K)/\pi$. For a point $x$ of $K$ we often call $\ip x{e_2}$ its \emph{height}. Two bodies are \emph{similar} if one is the image of the other under a similarity; reflections are allowed.
+
+\subsection{Results}
+In the first theorem the optimal bodies are the following ones. For $0<k<1$ let $\eta\in(\frac k2,k)$ be the solution of
+\begin{equation}\label{e:eta0}
+1-\sqrt{1-\eta^2}=c\Bigl(\arcosh\frac kc-\arcosh\frac1\eta\Bigr),\qquad c=\eta(k-\eta);
+\end{equation}
+by Lemma~\ref{l:curve} there is exactly one. Let $K_k$ be the convex body, symmetric about the vertical axis, that is bounded from below by the diameter $[-1,1]\times\{0\}$ of the unit disc and on the right side by the arc from $(1,0)$ to the height $\eta$ of a catenary $k-y=c\cosh((x-x_0)/c)$, which touches the unit circle at the height $\eta$, and above $\eta$ by the unit circle.
+
+\begin{theorem}[boundary centroid and circumcentre]\label{t:bo}
+There is exactly one $k_R\in(0,0.78]$ such that $b(K_{k_R})=(0,k_R)$, and exactly one $k_w\in(k_R,0.78]$ such that $b(K_{k_w})=(0,\frac12k_w)$; $k_R=0.38900467\ldots$ and $k_w=0.77724677\ldots$. For every planar convex body $K$
+\begin{gather*}
+|b-o|\le k_R\,R,\qquad|b-o|\le\tfrac12k_R\diam K,\\
+|b-o|\le C_w\,\wb(K),\qquad C_w=\frac{\pi k_w}{2L(K_{k_w})}=0.23788257\ldots.
+\end{gather*}
+In the first two inequalities equality holds exactly for the bodies similar to $K_{k_R}$, in the third one exactly for the bodies similar to $K_{k_w}$.
+\end{theorem}
+
+For the second theorem let
+\[
+A(\varphi)=\int_0^\varphi\frac{d\theta}{\cos\theta}=\artanh(\sin\varphi),\qquad0\le\varphi<\tfrac\pi2.
+\]
+For $0<\varphi<\frac\pi2$ and $B>0$ let $K(\varphi,B)$ be the convex body that is bounded from below by a horizontal segment and from above by a convex arc whose radius of curvature at the point with the outer normal $(\sin\theta,\cos\theta)$ is $1+B/\cos^2\theta$, $|\theta|\le\varphi$. The arc is the outer parallel curve at distance $1$ of an arc of the catenary $y=-B\cosh(x/B)$, and the segment has the length $2\sin\varphi+2BA(\varphi)$.
+
+\begin{theorem}[Steiner point and boundary centroid]\label{t:sb}
+\emph{(a)} The equation $\varphi+2\sin\varphi+\cos\varphi\,A(\varphi)=\pi$ has exactly one solution $\varphi_w=0.90824286\ldots$ in $(0,\frac\pi2)$. For every planar convex body $K$
+\[
+|s-b|\le C_w'\,\wb(K),\qquad C_w'=\frac{(2-\cos\varphi_w)(\pi-\varphi_w)-3\sin\varphi_w}{4\pi}=0.05790233\ldots,
+\]
+with equality exactly for the bodies similar to $K(\varphi_w,\cos\varphi_w)$.
+
+\emph{(b)} For $0<\varphi<\frac\pi2$ put
+\begin{gather*}
+B(\varphi)=\frac{\pi-\varphi-\sin\varphi}{A(\varphi)+\tan\varphi},\qquad a(\varphi)=2\sin\varphi+2B(\varphi)A(\varphi),\\
+j(\varphi)=2B(\varphi)\bigl(A(\varphi)-\sin\varphi\bigr)+B(\varphi)^2\Bigl(\frac{\sin\varphi}{\cos^2\varphi}-A(\varphi)\Bigr).
+\end{gather*}
+The function $j/a$ has exactly one maximum point $\varphi_D=1.02531\ldots$ in $(0,\frac\pi2)$. For every planar convex body $K$
+\[
+|s-b|\le C_D\diam K,\qquad|s-b|\le2C_D\,R,\qquad C_D=\frac{j(\varphi_D)}{2\pi\,a(\varphi_D)}=0.0405778812\ldots.
+\]
+In both inequalities equality holds exactly for the bodies similar to $K(\varphi_D,B(\varphi_D))$.
+\end{theorem}
+
+In the third theorem the optimal body is given by three equations. For $G,\tau>0$ and $-\tau<\gamma_0<0$ let $y_1=\frac32G$, let $y_2=G+\tau+\sqrt{(G+\tau)^2-\frac34G^2+2\gamma_0}$ (if the root is real), and
+\begin{equation}\label{e:gam}
+\gamma(y)=\gamma_0\ \ (0\le y\le y_1),\qquad\gamma(y)=\gamma_0-\tfrac12\bigl[(y-G)^2-\tfrac14G^2\bigr]\ \ (y_1\le y\le y_2).
+\end{equation}
+Let $\xi(0)=1$, $\xi'(y)=\gamma(y)/\sqrt{\tau^2-\gamma(y)^2}$ for $0\le y\le y_2$, and $\xi(y)=\sqrt{1-y^2}$ for $y_2<y\le1$. Consider the set $K=\{(x,y):0\le y\le1,\ |x|\le\xi(y)\}$ and the conditions
+\begin{equation}\label{e:three}
+\xi(y_2)=\sqrt{1-y_2^2},\qquad g(K)=(0,G),\qquad\tau\,L(K)=G\,|K|.
+\end{equation}
+
+\begin{theorem}[centroid and circumcentre]\label{t:go}
+The equations \eqref{e:three} have a solution $(G_*,\tau_*,\gamma_*)$ with
+\[
+G_*=0.42665687\ldots,\qquad\tau_*=0.12385920\ldots,\qquad\gamma_*=-0.04999619\ldots,
+\]
+for which $K$ is a convex body $K_*$. For every planar convex body $K$
+\[
+|g-o|\le C_*\,\wb(K),\qquad C_*=\frac{\pi G_*}{L(K_*)}=0.26349020013\ldots,
+\]
+with equality exactly for the bodies similar to $K_*$.
+\end{theorem}
+
+The body $K_*$ is bounded by a diameter of the unit disc, by two segments from $(\pm1,0)$ to the height $\frac32G_*$, by two arcs on which the curvature at the height $y$ is $(y-G_*)/\tau_*$ (so they are arcs of elastic curves), and by an arc of the unit circle; except at $(\pm1,0)$ consecutive pieces have a common tangent. Its circumcentre is $0$.
+
+The constant $C_*$ is only slightly larger than $\frac\pi{12}=0.26179\ldots$, the value for thin isosceles triangles. So for a proof thin bodies have to be treated with care.
+
+In all seven inequalities the maximum is attained. The convex hulls of a diameter of the unit disc and a cap or an arc of its boundary, which are optimal for $g$, $o$ relative to $\diam K$ and $R$ (Eggleston \cite{Egg}, Dutkevich \cite{Dut}) and for $s$, $o$ relative to $\wb(K)$ \cite{Five}, are not optimal here.
+
+\subsection{The complete table for the plane}
+\begin{table}[ht]
+\renewcommand{\arraystretch}{1.3}
+\caption{Sharp constants for planar convex bodies. In the row of the points $x$, $y$ the entry $C$ of a column means $|\ip{x-y}u|\le C\,w_K(u)$, or $|x-y|\le C\diam K$, $|x-y|\le C\,\wb(K)$, $|x-y|\le CR$, for all $K$ (and all unit vectors $u$). An asterisk means that equality occurs.}\label{tab}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+points&$w_K(u)$&$\diam K$&$\wb(K)$&$R$\\\hline
+$g$, $b$&$\frac16$&$\frac16$&$\frac\pi{12}$&$\frac13$\\\hline
+$g$, $i$&$\frac12$&$\frac12$&$\frac\pi4$&$1$\\\hline
+$b$, $i$&$\frac12$&$\frac12$&$\frac\pi4$&$1$\\\hline
+$i$, $o$&$\frac12\,{}^*$&$\frac12$&$\frac\pi4$&$1$\\\hline
+$g$, $o$&$\frac12$&$0.21393\ldots\,{}^*$&$\mathbf{0.26349\ldots}\,{}^*$ (Theorem \ref{t:go})&$0.42787\ldots\,{}^*$\\\hline
+$b$, $o$&$\frac12$&$\mathbf{0.19450\ldots}\,{}^*$ (Theorem \ref{t:bo})&$\mathbf{0.23788\ldots}\,{}^*$ (Theorem \ref{t:bo})&$\mathbf{0.38900\ldots}\,{}^*$ (Theorem \ref{t:bo})\\\hline
+$s$, $g$&$\frac12$&$\frac16$&$\frac\pi{12}$&$\frac13$\\\hline
+$s$, $b$&$\frac12$&$\mathbf{0.04057\ldots}\,{}^*$ (Theorem \ref{t:sb})&$\mathbf{0.05790\ldots}\,{}^*$ (Theorem \ref{t:sb})&$\mathbf{0.08115\ldots}\,{}^*$ (Theorem \ref{t:sb})\\\hline
+$s$, $i$&$\frac12$&$\frac12$&$\frac\pi4$&$1$\\\hline
+$s$, $o$&$\frac12$&$\frac1{2\pi}\,{}^*$&$0.19451\ldots\,{}^*$&$\frac1\pi\,{}^*$\\\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab} contains the seven constants of this paper (in bold face) and the constants that were known. The first row is due to Nazarov, Ryabogin and Yaskin \cite{NRY}: the entry for $\wb(K)$ is their bound $|g-b|\le\frac1{12}L(K)$, and the entry for $R$ follows from the one for $\diam K$, because $\diam K\le2R$ and thin isosceles triangles are optimal. In the row $g$, $o$ the constant for the diameter was found by Eggleston \cite{Egg} (he prints $0.2140\ldots$; his equation gives $0.21393\ldots$), the one for $R$ by Dutkevich \cite{Dut} and again by Scott \cite{Sco}. The entries $\frac12$ for $s$, $b$ and $s$, $g$ in the first column are in \cite{Iva}, all other entries in \cite{Five}, where the reader also finds the optimal bodies and more on the literature. We do not know of any earlier result on the seven cases treated here.
+
+\subsection{Ideas of the proofs, and organization}
+Section~\ref{s:pre} collects some known facts. The other sections are independent of each other, except that Section~\ref{s:sbd} uses the elementary fact \eqref{e:mono-w} on the equation for $\varphi_w$; each of them has its own notation.
+
+\emph{Theorem \ref{t:bo}} (Section~\ref{s:bo}). Let $o=0$ and $R=1$. For every fixed $k\le0.78$ we find the maximum $m(k)$ of $\int_{\partial K}(y-k)\dd\sigma$. Above the level $k$ the circle is optimal. Below it one has to join a contact point of $K$ with the circumscribed circle to the level $k$ by a curve in the disc that is as short as possible for the weight $k-y$. This is an obstacle problem, and its solution is an arc of a catenary, followed by an arc of the circle. What remains is an elementary discussion of the position of two contact points. The bound for $R$ is $m(k)=0$, and the bound for $\wb(K)$ is the envelope of the inequalities for all $k$.
+
+\emph{Theorem \ref{t:sb}(a)} (Section~\ref{s:sbw}). Let $L(K)=2\pi$, let $N(\theta)$ be the length of the part of $\partial K$ whose normal angles lie between a fixed angle and $\theta$, and $M(\theta)=N(\theta)-\theta$. Then $2\pi\ip{b-s}{e_2}=-\frac12\int M(\theta)^2\cos\theta\dd\theta$. This functional is concave in $M$ on the upper normals and convex on the lower ones. We determine the maximizers: on the upper normals the first variation gives $M=B\tan\theta$, on the lower ones the second variation leaves only one edge.
+
+\emph{Theorem \ref{t:sb}(b)} (Section~\ref{s:sbd}). Here we do not use a maximizer. We cut $\partial K$ into an arc around the lowest point and the rest. On the rest the integrand is replaced by its pointwise maximum, with two multipliers for the condition that the curve is closed. On the arc the integral is a mean value over pairs of points, and it is compared with the distance of the two end points of the arc, which is at most $\diam K$.
+
+\emph{Theorem \ref{t:go}} (Section~\ref{s:go}). Let $o=0$, $R=1$ and $g=(0,G)$. For every $\tau>0$ an upper bound for $\int_K(y-G)\dd x\dd y-\tau L(K)=-\tau L(K)$ is a lower bound for the perimeter. We write $K$ as the region between two concave graphs over the vertical axis and use the inequality $\tau\sqrt{1+t^2}\ge\sqrt{\tau^2-\gamma^2}+\gamma t$, where the function $\gamma$, $|\gamma|\le\tau$, is at our disposal. Two contact points of $K$ that are not antipodal can be moved to antipodal ones. There remains an inequality with three real variables.
+
+Section~\ref{s:comp} describes the computations. All numbers in Sections~\ref{s:bo} and~\ref{s:sbw} can be checked by hand or with a pocket calculator, except the digits of the constants. The proofs of Theorems~\ref{t:sb}(b) and~\ref{t:go} use interval arithmetic. For these two theorems there are also second proofs by other methods, which start from a maximizer and its variations and have their own programs. They are not needed here and can be found in the material that belongs to \cite{N121}.
+
+\section{Known facts}\label{s:pre}
+Let $\DD$ be the closed unit disc with centre $0$, $S^1$ its boundary, and $e_1=(1,0)$, $e_2=(0,1)$. All our points are equivariant and all our sizes are homogeneous of degree $1$ under similarities. A segment counts as a degenerate convex set; its perimeter is twice its length, and $g=b=s=o$ is its midpoint.
+
+We use the following classical facts; see for example \cite{Sch}.
+\begin{itemize}
+\item[(Q1)] (Cauchy) $\wb(K)=L(K)/\pi$.
+\item[(Q2)] If $K\subset K'$ are convex, then $L(K)\le L(K')$; if $K\ne K'$ are convex bodies, then $L(K)<L(K')$. The same is true for the surface area of convex bodies in $\R^3$.
+\item[(Q3)] (Blaschke) Every sequence of non-empty compact convex subsets of $\DD$ has a subsequence that converges in the Hausdorff metric to a non-empty compact convex set. The functions $|K|$, $\int_Kx\dd x$, $L(K)$, and, on the sets with $L(K)>0$, also $b(K)$ and $s(K)$ are continuous.
+\item[(Q4)] (Jung) $\diam K\ge\sqrt3\,R(K)$.
+\end{itemize}
+
+\begin{lemma}\label{l:contact}
+If $o(K)=0$ and $R(K)=1$, then $0\in\conv(K\cap S^1)$. Conversely, if $K\subset\DD$ and $0\in\conv(K\cap S^1)$, then $o(K)=0$ and $R(K)=1$.
+\end{lemma}
+\begin{proof}
+Suppose that $0\notin\conv(K\cap S^1)$. Then there are a unit vector $e$ and $\delta>0$ with $\ip xe\ge\delta$ on $K\cap S^1$. The compact set $\{x\in K:\ip xe\le\frac\delta2\}$ does not meet $S^1$; so $|x|\le1-\eps$ on it for some $\eps>0$. Let $0<t<\min\{\eps,\delta\}$ and $x\in K$. If $\ip xe\ge\frac\delta2$, then $|x-te|^2\le1-t\delta+t^2<1$, otherwise $|x-te|\le1-\eps+t<1$. So $K$ lies in a disc with centre $te$ and a radius less than $1$, a contradiction. For the converse let $0=\sum\lambda_ip_i$ be a convex combination of points $p_i\in K\cap S^1$, and let $K\subset z+r\DD$, $r\le1$. Then $1+|z|^2=\sum\lambda_i|p_i-z|^2\le r^2\le1$; so $z=0$ and $r=1$.
+\end{proof}
+
+\begin{lemma}[Linhart \cite{Lin}, in the plane]\label{l:lin}
+$L(K)\ge4R(K)$.
+\end{lemma}
+\begin{proof}
+Let $o=0$, $R=1$. By Lemma~\ref{l:contact} and Carath\'eodory's theorem $0$ is a convex combination of at most three points of $K\cap S^1$. If two suffice, they are antipodal, and $L(K)\ge4$. Otherwise $0$ is an interior point of a triangle with vertices in $K\cap S^1$. Its angles $\alpha_i$ are less than $\frac\pi2$, and its perimeter is $2\sum\sin\alpha_i\ge2\sum\frac{2\alpha_i}\pi=4$.
+\end{proof}
+
+\begin{lemma}\label{l:steiner}
+Let $\nu(\theta)=(\cos\theta,\sin\theta)$. For almost every $\theta$ there is exactly one point $Z(\theta)\in K$ with $\ip{Z(\theta)}{\nu(\theta)}=h_K(\nu(\theta))$, and $\int_0^{2\pi}Z(\theta)\dd\theta=2\pi\,s(K)$.
+\end{lemma}
+\begin{proof}
+The function $h(\theta)=h_K(\nu(\theta))$ is Lipschitz, hence differentiable for almost every $\theta$. For such a $\theta$ let $z\in K$ and $\ip z{\nu(\theta)}=h(\theta)$. As $\ip z{\nu(\cdot)}\le h$ with equality at $\theta$, also $\ip z{\nu'(\theta)}=h'(\theta)$. So $z=h\nu+h'\nu'$ is unique. Integration by parts and $\nu''=-\nu$ give $\int h'\nu'\dd\theta=\int h\nu\dd\theta$, and $\int h\nu\dd\theta=\pi s(K)$.
+\end{proof}
+
+\section{The boundary centroid and the circumcentre}\label{s:bo}
+In this section $0<k<1$ and $\kappa=\arcsin k\in(0,\frac\pi2)$. Let
+\begin{equation}\label{e:U}
+U(k)=2\sqrt{1-k^2}-2k\arccos k ;
+\end{equation}
+this is the integral of $(y-k)\dd\sigma$ over the arc $\{(x,y)\in S^1:y\ge k\}$. Let $m(k)=\int_{\partial K_k}(y-k)\dd\sigma$. Most of the section is devoted to the following inequality.
+
+\begin{proposition}\label{p:mk}
+Let $0<k\le0.78$. Then $\int_{\partial K}(y-k)\dd\sigma\le m(k)$ for every planar convex body $K$ with $o(K)=0$ and $R(K)=1$, with equality only for $K=K_k$.
+\end{proposition}
+
+\subsection{The shortest curves}
+Let $-\kappa<\tau<\kappa$, $\varsigma=\sin\tau$ and $q(y)=\sqrt{1-y^2}$. If $\varsigma\le-\frac k2$, put $\eta=-\varsigma$. If $\varsigma>-\frac k2$, let $\eta=\eta(k,\tau)\in(\frac k2,k)$ be the solution of
+\begin{equation}\label{e:eta}
+\cos\tau-\sqrt{1-\eta^2}=\int_{-\varsigma}^\eta\frac{c\dd y}{\sqrt{(k-y)^2-c^2}},\qquad c=\eta(k-\eta).
+\end{equation}
+Let $x_\tau(y)=q(y)$ for $\eta\le y\le k$ and $x_\tau(y)=q(\eta)+\int_y^\eta c\,((k-t)^2-c^2)^{-1/2}\dd t$ for $-\varsigma\le y\le\eta$. The graph $\{(x_\tau(y),y)\}$ starts at the point $(\cos\tau,-\sin\tau)$ of $S^1$, follows the catenary $k-y=c\cosh((x-x_0)/c)$, which touches $S^1$ at the height $\eta$, and then follows $S^1$ up to the height $k$. The right side of \eqref{e:eta} is $c\,(\arcosh\frac{k+\varsigma}c-\arcosh\frac1\eta)$; so for $\tau=0$ we get \eqref{e:eta0}, and $x_0$ is the right side of the boundary of $K_k$ between the heights $0$ and $k$.
+By the choice of $c$ the function $x_\tau'$ is continuous at $\eta$, and $-x_\tau'$ is nondecreasing; so $x_\tau$ is concave, and $K_k$ is a convex body. It lies in the upper half of $\DD$ and contains $(\pm1,0)$. Hence $o(K_k)=0$, $R(K_k)=1$ and $\diam K_k=2$.
+
+Let $\cX(\tau)$ be the set of all absolutely continuous functions $x$ on $[-\varsigma,k]$ with $x(-\varsigma)=\cos\tau$ and $x\le q$, and let $\mathcal E(x)=\int_{-\varsigma}^k(k-y)\sqrt{1+x'(y)^2}\dd y$. The value $x(k)$ is free.
+
+\begin{lemma}\label{l:curve}
+If $-\frac k2<\varsigma<k$, then \eqref{e:eta} has exactly one solution $\eta\in(\frac k2,k)$. For all $\tau\in(-\kappa,\kappa)$ we have $x_\tau\in\cX(\tau)$ and $\mathcal E(x)\ge\mathcal E(x_\tau)$ for every $x\in\cX(\tau)$, with equality only for $x=x_\tau$.
+\end{lemma}
+\begin{proof}
+Let $\varsigma>-\frac k2$. For $\frac k2\le\eta<k$ let $\Phi(\eta)$ be the right side of \eqref{e:eta} minus the left side; note that $c<k-\eta$. As $c\,((k-\eta)^2-c^2)^{-1/2}=\eta(1-\eta^2)^{-1/2}$, two terms of $\Phi'$ cancel, and
+\[
+\Phi'(\eta)=(k-2\eta)\int_{-\varsigma}^\eta\frac{(k-y)^2\dd y}{((k-y)^2-c^2)^{3/2}}<0\qquad(\eta>\tfrac k2).
+\]
+If $\eta\to k$, then $c\to0$ and $\Phi(\eta)\to\sqrt{1-k^2}-\cos\tau<0$, because $|\varsigma|<k$. If $\eta=\frac k2$, then $c=\frac{k^2}4\ge y(k-y)$; so the integrand is $\tan\beta$ with $\sin\beta=\frac c{k-y}\ge y$, and it is at least $y(1-y^2)^{-1/2}$, with strict inequality for $y\ne\frac k2$. Hence $\Phi(\frac k2)>\int_{-\varsigma}^{k/2}y(1-y^2)^{-1/2}\dd y-\cos\tau+q(\frac k2)=0$. So $\Phi$ has exactly one zero, and it lies in $(\frac k2,k)$.
+
+\emph{$x_\tau\le q$.} On $[-\varsigma,\eta]$ we have $-x_\tau'=\tan\beta$ with $\sin\beta=\frac c{k-y}$, and $-q'=\tan\beta'$ with $\sin\beta'=y$. Since $c-y(k-y)=(y-\eta)(y-(k-\eta))$, we get $-x_\tau'<-q'$ on $(k-\eta,\eta)$ and $-x_\tau'>-q'$ for $y<k-\eta$. As $x_\tau(\eta)=q(\eta)$, $x_\tau<q$ on $[k-\eta,\eta)\cap[-\varsigma,\eta)$. Because of $x_\tau(-\varsigma)=q(-\varsigma)$ this implies $-\varsigma<k-\eta$, and $q-x_\tau$ increases on $[-\varsigma,k-\eta]$ from the value $0$. So $x_\tau\le q$.
+
+\emph{Minimality.} Let $p(y)=(k-y)\,x_\tau'(1+x_\tau'^2)^{-1/2}$. Then $p=-c$ on $[-\varsigma,\eta]$ and $p=-y(k-y)$ on $[\eta,k]$. So $p$ is continuous, $p(k)=0$, and $p'\ge0$ on $[\eta,k]$ since $\eta\ge\frac k2$. (If $\varsigma\le-\frac k2$, only the second formula occurs.) Let $x\in\cX(\tau)$, $\mathcal E(x)<\infty$ and $z=x-x_\tau$. Then $z(-\varsigma)=0$, $z\le0$ on $[\eta,k]$, and by the convexity of $t\mapsto\sqrt{1+t^2}$
+\[
+\mathcal E(x)-\mathcal E(x_\tau)\ge\int_{-\varsigma}^kp\,z'\dd y=-c\,z(\eta)-p(\eta)z(\eta)-\int_\eta^kp'z\dd y=-\int_\eta^kp'z\dd y\ge0 .
+\]
+As the convexity is strict, equality implies $x'=x_\tau'$ almost everywhere.
+\end{proof}
+
+Let $C(\tau)=\mathcal E(x_\tau)$, and let $\beta=\beta(\tau)\in[0,\frac\pi2)$ be the angle with $\sin\beta=\frac c{k+\varsigma}$, $c=\eta(k-\eta)$. So $(-\sin\beta,\cos\beta)$ is the direction of the curve $x_\tau$ at its starting point $(\cos\tau,-\sin\tau)$.
+
+\begin{lemma}\label{l:cprime}
+$C$ is continuously differentiable on $(-\kappa,\kappa)$, and $C'(\tau)=(k+\sin\tau)\cos(\tau+\beta(\tau))$. Moreover:
+\begin{itemize}
+\item[(i)] $0\le\tau+\beta\le\frac{\kappa+\tau}2<\kappa$; hence $(k+\sin\tau)\cos\frac{\kappa+\tau}2\le C'(\tau)\le k+\sin\tau$;
+\item[(ii)] if $k\le0.78$, then $C'$ is strictly increasing on $\{\tau\in(-\kappa,\kappa):|\sin\tau|\le0.3\}$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Let $\varsigma>-\frac k2$, $Q=\sqrt{(k+\varsigma)^2-c^2}=(k+\varsigma)\cos\beta$ and $I=\int_{-\varsigma}^\eta(k-y)^2((k-y)^2-c^2)^{-3/2}\dd y$. By the implicit function theorem $\eta$ is a $C^1$ function of $\tau$. If \eqref{e:eta} is differentiated, the terms with $\eta'$ cancel, and
+\begin{equation}\label{e:cI}
+c'(\tau)\,I=-\sin\tau-\tan\beta\cos\tau=-\frac{\sin(\tau+\beta)}{\cos\beta}.
+\end{equation}
+We have $C(\tau)=\int_{-\varsigma}^\eta(k-y)^2((k-y)^2-c^2)^{-1/2}\dd y+\int_\eta^k(k-y)(1-y^2)^{-1/2}\dd y$. Again the terms with $\eta'$ cancel, and with $c=(k+\varsigma)\sin\beta$
+\[
+C'(\tau)=\frac{(k+\varsigma)^2\cos\tau}Q+c\,c'I=(k+\varsigma)\,\frac{\cos\tau-\sin\beta\sin(\tau+\beta)}{\cos\beta}=(k+\varsigma)\cos(\tau+\beta).
+\]
+If $\varsigma<-\frac k2$, then $C(\tau)=\int_{-\varsigma}^k(k-y)(1-y^2)^{-1/2}\dd y$, so $C'=k+\varsigma$; and $c=-\varsigma(k+\varsigma)$, so $\beta=-\tau$. At $\varsigma=-\frac k2$ both formulas agree.
+
+(i) The curve $x_\tau$ stays in $\DD$; so $0\ge\ip{(\cos\tau,-\sin\tau)}{(-\sin\beta,\cos\beta)}=-\sin(\tau+\beta)$, and $\tau+\beta\ge0$. As $-x_\tau'$ is nondecreasing, $\tan\beta$ is at most the mean slope $\frac{\cos\tau-\cos\kappa}{\sin\kappa+\sin\tau}=\tan\frac{\kappa-\tau}2$.
+
+(ii) For $\varsigma<-\frac k2$ we have $C'=k+\varsigma$. Let $\varsigma>-\frac k2$ and $|\varsigma|\le0.3$. By (i) and \eqref{e:cI} $c'\le0$. As $C'=Q\cos\tau-c\sin\tau$ and $Q'=((k+\varsigma)\cos\tau-c\,c')/Q$,
+\[
+C''=-\varsigma\,Q+\frac{(k+\varsigma)\cos^2\tau}Q-c\cos\tau-c'\,\frac{\sin(\tau+\beta)}{\cos\beta}\ge-\varsigma_+(k+\varsigma_+)+(1-\varsigma^2)-\frac{k^2}4,
+\]
+since $Q\le k+\varsigma$ and $c\le\frac{k^2}4$. The right side is at least $-0.324+0.91-0.1521>0$. Finally $C'$ is continuous.
+\end{proof}
+
+\subsection{The contact points, and three simple facts}
+Let $K$ be a convex body with $o(K)=0$ and $R(K)=1$.
+
+\begin{lemma}\label{l:two}
+After a reflection in the vertical axis, if necessary, $K$ contains two points $P_1=(\cos\tau_1,-\sin\tau_1)$ and $P_2=(-\cos\tau_2,-\sin\tau_2)$ of $S^1$ with $|\tau_1|\le\tau_2\le\frac\pi2$. ($P_1=P_2=(0,-1)$ is possible.)
+\end{lemma}
+\begin{proof}
+Let $z=(0,-z_0)$ be the lowest point of the vertical axis in $\conv(K\cap S^1)$. By Lemma~\ref{l:contact} $z_0\ge0$. The point $z$ lies on a segment between two points of $K\cap S^1$, one with $x\ge0$ and one with $x\le0$; they have the form above with $|\tau_i|\le\frac\pi2$. (If $z\in S^1$, then $z=(0,-1)=P_1=P_2$.) Otherwise $\cos\tau_1+\cos\tau_2>0$, and the height of $z$ is $-\sin(\tau_1+\tau_2)/(\cos\tau_1+\cos\tau_2)\le0$; so $\tau_1+\tau_2\ge0$. By reflection we may assume $\tau_1\le\tau_2$.
+\end{proof}
+
+We fix such points and put $\varsigma_i=\sin\tau_i$, so $|\varsigma_1|\le\varsigma_2$; $\tau=\frac12(\tau_1+\tau_2)\in[0,\frac\pi2]$ and $\delta=\frac12(\tau_2-\tau_1)\in[0,\frac\pi2]$. Then
+\begin{equation}\label{e:P12}
+P_1-P_2=2\cos\tau\,(\cos\delta,\sin\delta),\qquad\varsigma_1+\varsigma_2=2\sin\tau\cos\delta,\qquad\delta\le\tfrac\pi2-\tau .
+\end{equation}
+Let $-h_-$ and $h_+$ be the smallest and the largest height of points of $K$, and write $K=\{(x,y):-h_-\le y\le h_+,\ -x_L(y)\le x\le x_R(y)\}$ with concave functions $x_L$, $x_R$. As $P_1,P_2\in S^1$, $x_R(-\varsigma_1)=\cos\tau_1$ and $x_L(-\varsigma_2)=\cos\tau_2$.
+
+\smallskip
+(F1) If $y>|\varsigma_1|$, then $x_R(y)\le\sqrt{1-y^2}<\cos\tau_1=x_R(-\varsigma_1)$. So all maximum points of $x_R$ are at most $|\varsigma_1|$, and in the same way all maximum points of $x_L$ are at most $\varsigma_2$.
+
+\smallskip
+(F2) Let $X$, $Y$ be points with heights at most $k$, let $n\perp Y-X$ be a unit vector with nonnegative second coordinate, and let the curve $\Gamma$ from $X$ to $Y$ lie in $\{z:\ip{z-X}n\le0\}$. Then $\int_\Gamma(k-y)_+\dd\sigma\ge\int_{[X,Y]}(k-y)\dd\sigma$. Indeed, the orthogonal projection onto the line $XY$ does not increase lengths, does not lower the points of $\Gamma$, and maps $\Gamma$ onto a set that contains $[X,Y]$.
+
+\smallskip
+(F3) Let $\Omega\subset\DD\cap\{y\ge k\}$ be a convex set of the form $\{(x,y):x\in J,\ k\le y\le f(x)\}$. Then the integral of $y-k$ over the part of $\partial\Omega$ in $\{y>k\}$ is at most $U(k)$. Indeed, rotate $\Omega$ about the line $y=k$ in $\R^3$. This gives a convex body, whose surface area is $2\pi$ times this integral, and it is contained in the convex body that arises in the same way from $\DD\cap\{y\ge k\}$. Use (Q2).
+
+\subsection{Three estimates}
+
+\begin{proposition}\label{p:abc}
+Let $0<k\le0.78$.
+\begin{itemize}
+\item[(A)] If $h_+\le k$, then $\int_{\partial K}(y-k)\dd\sigma\le-k^2-2k$.
+\item[(B)] If $h_+>k$ and $\varsigma_2\ge k$, then $\int_{\partial K}(y-k)\dd\sigma\le U(k)-\frac12(k+\varsigma_2)^2-V$ with
+\[
+V=\frac{2k\varsigma_2}{\sin\delta}\ \text{ if }\varsigma_1\le-k,\qquad V=2\cos\tau\,(k+\sin\tau\cos\delta)+\tfrac12(k+\varsigma_1)^2\ \text{ if }\varsigma_1>-k .
+\]
+In both cases $V\ge2k$; so the integral is at most $U(k)-2k-2k^2$.
+\item[(C)] If $h_+>k$ and $\varsigma_2<k$, then
+\[
+\int_{\partial K}(y-k)\dd\sigma\le\Pi(\tau_1,\tau_2):=U(k)-C(\tau_1)-C(\tau_2)-2\cos\tau\,(k+\sin\tau\cos\delta).
+\]
+\end{itemize}
+\end{proposition}
+\begin{proof}
+The arc of $\partial K$ from $P_2$ through the lowest points to $P_1$ lies below the line $P_2P_1$. Let $k'=\min\{k,h_+\}$. If $\varsigma_1\ge-k'$, then (F2) with $k'$ in the place of $k$ gives on this arc
+\begin{equation}\label{e:low}
+\int(k'-y)_+\dd\sigma\ge\Bigl(k'+\frac{\varsigma_1+\varsigma_2}2\Bigr)|P_1-P_2|=2\cos\tau\,(k'+\sin\tau\cos\delta).
+\end{equation}
+
+(A) Let $h=h_+\le k$; then $h\ge0$ and $-\varsigma_1\le h$. On the arcs of $\partial K$ from $P_i$ up to the height $h$ we have $\int(h-y)\dd\sigma\ge\int(h-y)\dd y=\frac12(h+\varsigma_i)^2$. Let $v=h+\sin\tau\cos\delta$. With \eqref{e:low} and $\frac12(a^2+b^2)\ge(\frac{a+b}2)^2$ we get
+\[
+\int_{\partial K}(h-y)\dd\sigma\ge2v\cos\tau+v^2 .
+\]
+By \eqref{e:P12} $\cos\delta\ge\sin\tau$; so $v\ge h+\sin^2\tau$ and $2v\cos\tau+v^2\ge h^2+2h(\sin^2\tau+\cos\tau)\ge h^2+2h$. By Lemma~\ref{l:lin} $\int_{\partial K}(k-y)\dd\sigma\ge h^2+2h+4(k-h)=4k-2h+h^2\ge2k+k^2$, because $h^2-2h$ decreases on $[0,1]$.
+
+(B), (C). Let $h_+>k$ and $\Omega=\{(x,y'):k\le y'\le y\text{ for some }(x,y)\in K\}$. This is a convex subset of $\DD\cap\{y\ge k\}$, so (F3) applies. If the largest maximum point $y_M$ of $x_R$ is greater than $k$, let $M=(x_R(y_M),y_M)$ and say that there is an \emph{overhang} on the right side; then $\partial\Omega$ contains the vertical segment under $M$. Otherwise $x_R$ is nonincreasing on $[k,h_+]$, and we put $y_M=k$, $M=(x_R(k),k)$. Define $y_{M'}$ and $M'$ on the left side in the same way. The part of $\partial K$ from $M$ over the top to $M'$ belongs to $\partial\Omega$. So
+\begin{equation}\label{e:VV}
+\int_{\partial K}(y-k)\dd\sigma\le U(k)-V_r-V_l,\qquad V_r=\int_{\Gamma_r}(k-y)\dd\sigma+\tfrac12(y_M-k)^2,\quad V_l=\int_{\Gamma_l}(k-y)\dd\sigma+\tfrac12(y_{M'}-k)^2,
+\end{equation}
+where $\Gamma_r$ is the arc of $\partial K$ from $P_2$ through the lowest points to $M$, and $\Gamma_l$ the arc from $P_2$ on the left side up to $M'$.
+
+\emph{Observation.} Let an arc of $\partial K$ be the graph of $x_R$ over $[y_1,y_M]$ with $y_1<k$, let $x_R$ be nondecreasing there if $y_M>k$, and let $y_M-k\le k-y_1$. Then
+\begin{equation}\label{e:obs}
+\int(k-y)\dd\sigma+\tfrac12(y_M-k)^2\ge\tfrac12(k-y_1)^2 .
+\end{equation}
+This is clear if $y_M=k$. If $y_M>k$, then $\varrho=\sqrt{1+x_R'^2}$ is nonincreasing, so $(k-y)(\varrho(y)-\varrho(k))\ge0$ and $\int(k-y)\varrho\dd y\ge\varrho(k)\cdot\frac12[(k-y_1)^2-(y_M-k)^2]\ge\frac12[(k-y_1)^2-(y_M-k)^2]$. The same is true for $x_L$.
+
+\emph{The left side.} By \eqref{e:obs} with $y_1=-\varsigma_2$ and (F1), which gives $y_{M'}\le\varsigma_2$ if $y_{M'}>k$, we have $V_l\ge\frac12(k+\varsigma_2)^2$ in all cases.
+
+\emph{The right side if $\varsigma_1>-k$.} Then $P_1\in\Gamma_r$ lies below the level $k$, and the arc from $P_2$ to $P_1$ lies in $\{y<k\}$; use \eqref{e:low} with $k'=k$. For the arc from $P_1$ to $M$ use \eqref{e:obs} with $y_1=-\varsigma_1$; if there is an overhang, then $k<y_M\le|\varsigma_1|$, so $\varsigma_1>k$ and $y_M-k<k+\varsigma_1$. Hence $V_r\ge V$.
+
+\emph{The right side if $\varsigma_1\le-k$.} Now $\varsigma_2\ge|\varsigma_1|\ge k$ and $\delta>0$. The segment $P_2P_1$ has a point $X$ at the height $k$, and $|P_2-X|=(k+\varsigma_2)/\sin\delta$. The point $Z=(x_R(k),k)$ is not to the left of $X$, so $\ell:=|P_2-Z|\ge|P_2-X|$. The arc of $\Gamma_r$ from $P_2$ to $Z$ lies below the line $P_2Z$, and by (F2) its contribution to $V_r$ is at least $\frac12(k+\varsigma_2)\ell$. Without an overhang $V_r\ge\frac{(k+\varsigma_2)^2}{2\sin\delta}\ge\frac{2k\varsigma_2}{\sin\delta}$. If there is an overhang, $x_R$ is nondecreasing on $[-\varsigma_2,y_M]$, and for $y>k$ its slope is at most $\frac{x_R(k)-x_R(-\varsigma_2)}{k+\varsigma_2}\le\frac{x_R(k)+\cos\tau_2}{k+\varsigma_2}$, because $P_2\in K$. So $d\sigma/dy\le\ell/(k+\varsigma_2)$ on the arc from $Z$ to $M$. As $k<y_M\le|\varsigma_1|\le\varsigma_2$ and $\ell\ge k+\varsigma_2$,
+\[
+V_r\ge\frac{(k+\varsigma_2)\ell}2-\Bigl(\frac\ell{k+\varsigma_2}-1\Bigr)\frac{(\varsigma_2-k)^2}2\ge\frac{\ell\,[(k+\varsigma_2)^2-(\varsigma_2-k)^2]}{2(k+\varsigma_2)}=\frac{2k\varsigma_2\,\ell}{k+\varsigma_2}\ge\frac{2k\varsigma_2}{\sin\delta}.
+\]
+This proves the first inequality in (B).
+
+\emph{$V\ge2k$ in \textup{(B)}.} If $\varsigma_1\le-k$, this follows from $\varsigma_2=\sin\tau_2\ge\sin\delta$. Let $\varsigma_1>-k$; then $V=(2k+\varsigma_1+\varsigma_2)\cos\tau+\frac12(k+\varsigma_1)^2$ and $\varsigma_2\ge k$.
+
+If $\varsigma_1\ge0$, then $\cos^2\tau=\frac12(1+\cos\tau_1\cos\tau_2-\varsigma_1\varsigma_2)\ge\frac12(1-\varsigma_1)$, so $\cos\tau\ge(1-\varsigma_1)/\sqrt2$ and
+\[
+V\ge\frac{(3k+\varsigma_1)(1-\varsigma_1)}{\sqrt2}+\frac{(k+\varsigma_1)^2}2 .
+\]
+This is a concave quadratic polynomial in $\varsigma_1$. Its values at $0$ and $1$ are $\frac{3k}{\sqrt2}+\frac{k^2}2>2k$ and $\frac12(1+k)^2\ge2k$.
+
+Let $\varsigma_1=-r$ with $0<r<k$. For fixed $\tau_1$ the derivative of $(2k+\varsigma_1+\varsigma_2)\cos\tau$ with respect to $\tau_2$ is $\cos\tau_2\cos\tau-\frac12(2k+\varsigma_1+\varsigma_2)\sin\tau$. It decreases on $[\kappa,\frac\pi2]$; so $V$ is a concave function of $\tau_2$, and it suffices to consider $\tau_2=\kappa$ and $\tau_2=\frac\pi2$.
+
+For $\tau_2=\kappa$ let $\rho=k-r$. Then $\kappa-|\tau_1|\le\rho/\sqrt{1-k^2}$ and $\cos\tau\ge1-\frac18(\kappa-|\tau_1|)^2$. As $(2k+\rho)\rho\le3k^2$,
+\[
+V-2k\ge(2k+\rho)\Bigl(1-\frac{\rho^2}{8(1-k^2)}\Bigr)-2k\ge\rho\Bigl(1-\frac{3k^2}{8(1-k^2)}\Bigr)\ge0\qquad\text{since }k^2\le0.6084<\tfrac8{11}.
+\]
+For $\tau_2=\frac\pi2$ we have $\cos\tau=\sqrt{(1+r)/2}$, and with $\phi(r)=2^{-1/2}(1+r)^{3/2}-2r$
+\[
+V-2k\ge\phi(r)-(k-r)\bigl(2-\sqrt2\sqrt{1+r}\bigr)\ge\phi(r)-0.586\,(k-r).
+\]
+On $[0,0.78]$ we have $\phi'(r)\le\frac3{2\sqrt2}\sqrt{1.78}-2<-0.584$; so $\phi(r)\ge\phi(k)+0.584(k-r)$, and $V-2k\ge\phi(k)-0.002\ge\phi(0.78)-0.002>0.11$. This completes the proof of (B), because $\frac12(k+\varsigma_2)^2\ge2k^2$.
+
+(C) As $|\varsigma_1|\le\varsigma_2<k$, there is no overhang by (F1). The arc of $\partial K$ from $P_1$ to $M$ is the graph of $x_R$ over $[-\varsigma_1,k]$, and $x_R\in\cX(\tau_1)$. By Lemma~\ref{l:curve} its contribution to $V_r$ is at least $C(\tau_1)$. On the left side we get $C(\tau_2)$, and \eqref{e:low} with $k'=k$ gives the last term.
+\end{proof}
+
+\subsection{The maximum of \texorpdfstring{$\Pi$}{Pi}}
+
+\begin{lemma}\label{l:pi}
+Let $0<k\le0.78$, $\tau_1+\tau_2\ge0$ and $|\sin\tau_i|<k$. Then $\Pi(\tau_1,\tau_2)\le\Pi(0,0)=m(k)$, with equality only for $\tau_1=\tau_2=0$. If $0.33\le k\le0.39$, then $\Pi(\tau_1,\tau_2)\le m(k)-1.6\,\tau$, $\tau=\frac12(\tau_1+\tau_2)$.
+\end{lemma}
+\begin{proof}
+By the definition of $K_k$ we have $m(k)=U(k)-2C(0)-2k=\Pi(0,0)$. Let $\tau_1=\tau-\delta$, $\tau_2=\tau+\delta$. We may assume $\delta\ge0$; then $\tau+\delta<\kappa$.
+
+\emph{First step: for fixed $\delta$ the function $\Pi$ decreases in $\tau$.} The last term of $\Pi$ is $-2k\cos\tau-\sin2\tau\cos\delta$. By Lemma~\ref{l:cprime}(i), with $u=\sin\tau\in[0,k)$,
+\begin{align*}
+-\partial_\tau\Pi&=C'(\tau_1)+C'(\tau_2)-2k\sin\tau+2\cos2\tau\cos\delta\\
+&\ge(2k+2\sin\tau\cos\delta)\cos\kappa-2k\sin\tau+2\cos2\tau\cos\delta\\
+&=2\cos\delta\,(1-2u^2+u\cos\kappa)+2k(\cos\kappa-u).
+\end{align*}
+If $u\le\cos\kappa$, this is at least $2\cos\delta\,(1-u^2)>0$. If $0.33\le k\le0.39$, then $u<k$, $\cos\delta\ge\cos\kappa>0.92$, and it is at least $2\cdot0.92\,(1-2\cdot0.1521)+2\cdot0.33\,(0.92-0.39)>1.6$. If $u>\cos\kappa$, then $k>\frac1{\sqrt2}$, $\cos\kappa>0.625$ and $\delta<\kappa-\tau<2\kappa-\frac\pi2$. So $\cos\delta>\sin2\kappa=2k\sqrt{1-k^2}>0.97$, $1-2u^2+u\cos\kappa\ge1-2k^2+k\sqrt{1-k^2}>0.27$ and $2k(u-\cos\kappa)\le2k(k-\sqrt{1-k^2})<0.25$; hence $-\partial_\tau\Pi>0.27$.
+
+\emph{Second step: $\Pi(-\delta,\delta)$ decreases strictly in $\delta\in[0,\kappa)$.} Its derivative is $C'(-\delta)-C'(\delta)$. For $0<\sin\delta\le0.3$ it is negative by Lemma~\ref{l:cprime}(ii). If $u'=\sin\delta>0.3$, then by Lemma~\ref{l:cprime}(i) $C'(\delta)-C'(-\delta)\ge(k+u')\cos\kappa-(k-u')=u'(1+\cos\kappa)-k(1-\cos\kappa)\ge0.3\cdot1.625-0.78\cdot0.375>0$.
+\end{proof}
+
+\subsection{Proof of Proposition \ref{p:mk}}
+By Proposition~\ref{p:abc} and Lemma~\ref{l:pi} it remains to see that the bounds in (A) and (B) are smaller than $m(k)=U(k)-2k-2C(0)$. The circular arc from $(1,0)$ to the height $k$ belongs to $\cX(0)$; so $C(0)\le\int_0^k(k-y)(1-y^2)^{-1/2}\dd y=k\kappa-1+\cos\kappa$.
+
+(B) The inequality $U(k)-2k-2k^2<m(k)$ means $C(0)<k^2$. Now $k\kappa-(1-\cos\kappa)<k^2$ is equivalent to $\kappa<\sin\kappa+\tan\frac\kappa2$, which is true because $\sin\kappa\ge\frac2\pi\kappa$ and $\tan\frac\kappa2>\frac\kappa2$.
+
+(A) The inequality $-k^2-2k<m(k)$ means $2C(0)<U(k)+k^2$. As $U(k)=2\cos\kappa-\pi k+2k\kappa$, we have $U(k)+k^2-2C(0)\ge2-\pi k+k^2>0.15$.
+
+So equality in Proposition~\ref{p:mk} is possible only in case (C) with $\tau_1=\tau_2=0$, and all steps of its proof are equalities: $x_R=x_L=x_0$ on $[0,k]$ by Lemma~\ref{l:curve}, the lower arc is the segment $[-1,1]\times\{0\}$, and $\Omega=\DD\cap\{y\ge k\}$ by (Q2) for bodies of revolution. Hence $K=K_k$.\qed
+
+\subsection{Proof of Theorem \ref{t:bo}: the circumradius}
+Let $0<k<k'\le0.78$. By Proposition~\ref{p:mk}
+\begin{equation}\label{e:mono}
+m(k)\ge\int_{\partial K_{k'}}(y-k)\dd\sigma=m(k')+(k'-k)L(K_{k'})>m(k'),
+\end{equation}
+and in the same way $m(k')\ge m(k)-(k'-k)L(K_k)$. So $m$ is continuous and strictly decreasing. The upper half of $\DD$ is not one of the bodies $K_k$; so it gives $m(k)>2-(\pi+2)k$, and $m(k)>0$ for $k\le\frac2{\pi+2}=0.38898\ldots$. Since $C(0)\ge\int_0^k(k-y)\dd y=\frac{k^2}2$, we have $m(0.39)\le U(0.39)-0.78-0.1521<0.9290-0.9321<0$. So $m$ has exactly one zero $k_R$ in $(0,0.78]$, and
+\begin{equation}\label{e:kR}
+0.38898<k_R<0.39 .
+\end{equation}
+The equation $m(k)=0$ means that $b(K_k)$ has the height $k$. By Proposition~\ref{p:mk} with $k=k_R$ the height of $b(K)$ is at most $k_R$ for every $K$ with $o=0$, $R=1$, with equality only for $K_{k_R}$. As $K$ may be rotated, this proves the first inequality of Theorem~\ref{t:bo} and its cases of equality.
+
+\subsection{Proof of Theorem \ref{t:bo}: the diameter}
+Let $o=0$, $R=1$, $D=\diam K$. If $D=2$, the claim is the one just proved, and $\diam K_{k_R}=2$. Let $D<2$ and $k=\frac12k_RD$. We show that $\int_{\partial K}(y-k)\dd\sigma<0$ in every position of $K$. By (Q4) and \eqref{e:kR} $k\ge\frac{\sqrt3}2k_R>0.3368$, and $k<0.39$. By \eqref{e:P12} $D\ge|P_1-P_2|=2\cos\tau$; so $\tau>0$ and $k\ge k_R\cos\tau$. We go through the cases of Proposition~\ref{p:abc}. Case (A) is clear.
+
+\emph{Case} (C). $K_k$ lies in a half-disc, so $L(K_k)\le2+\pi$, and
+\[
+m(k)=\int_{\partial K_k}(y-k_R)\dd\sigma+(k_R-k)L(K_k)\le(2+\pi)\,k_R(1-\cos\tau)\le5.142\cdot0.39\cdot\frac{\tau^2}2<1.003\,\tau^2 .
+\]
+By Lemma~\ref{l:pi} the integral is at most $1.003\,\tau^2-1.6\,\tau<0$, since $0<\tau\le\frac\pi2$.
+
+\emph{Case} (B). We have $U'(k)=-2\arccos k$, $\arccos0.3368<1.2273$, $U(0.3368)<1.0565$ and $U(k_R)\le U(0.3889)<0.9315$. Hence
+\[
+U(k)<1.0565\qquad\text{and}\qquad U(k)\le0.9315+2.4546\cdot0.39\,(1-\cos\tau)\le0.9315+0.9573\,(1-\cos\tau).
+\]
+\begin{itemize}
+\item[(i)] Let $\cos\tau\ge0.94$. Then $2k+2k^2\ge0.7778\cos\tau+0.3024\cos^2\tau>0.9315+0.9573\,(1-\cos\tau)$, because $0.3024\,t^2+1.7351\,t-1.8888>0$ for $t\ge0.94$. So $U(k)-2k-2k^2<0$.
+\item[(ii)] Let $\cos\tau<0.94$ and $\varsigma_1\le-k$. Then $\tau>0.348$ and $\tau_2=2\tau-\tau_1\ge2\tau+\arcsin k>0.696+0.343=1.039$; so $\varsigma_2>0.861$, and $V+\frac12(k+\varsigma_2)^2\ge2\cdot0.3368+\frac12(1.1978)^2>1.39>U(k)$.
+\item[(iii)] Let $\cos\tau<0.94$ and $\varsigma_1>-k$. With $v=k+\sin\tau\cos\delta$ we have $V+\frac12(k+\varsigma_2)^2\ge2v\cos\tau+v^2$. By \eqref{e:P12} $\cos\delta\ge\sin\tau$, and $\delta=\tau-\tau_1<\tau+\arcsin0.39<\tau+0.4007$. If $0.348<\tau\le0.6$, then $\cos\delta\ge\cos1.0007>0.539$ and $v>0.3368+0.341\cdot0.539>0.520$; so $2v\cos\tau+v^2>2\cdot0.520\cdot0.825+0.270>1.12$. If $\tau\ge0.6$ and $\sin^2\tau\le0.7$, then $v\ge0.3368+0.318$ and $\cos\tau\ge\sqrt{0.3}$; so $2v\cos\tau+v^2>0.717+0.428>1.14$. If $\sin^2\tau\ge0.7$, then $v^2>1.036^2>1.07$. In all cases the sum is greater than $U(k)$.
+\end{itemize}
+So the integral is negative in case (B), too. This proves the second inequality of Theorem~\ref{t:bo} with its cases of equality.
+
+\subsection{Proof of Theorem \ref{t:bo}: the mean width}
+The body $K_k$ depends continuously on $k$. Let $f(k)$ be the height of $b(K_k)$ minus $\frac k2$. Then $f(k_R)=\frac12k_R>0$, and $f(0.78)\le k_R-0.39<0$ by the bound for $R$. So there is $k_w\in(k_R,0.78)$ with $b(K_{k_w})=(0,\frac12k_w)$. Let $L_w=L(K_{k_w})$; then $m(k_w)=-\frac12k_wL_w$. Let $K$ be a convex body with $o=0$, $R=1$, and let $I=\int_{\partial K}y\dd\sigma$, $L=L(K)$. Proposition~\ref{p:mk} with $k=k_w$ gives
+\begin{equation}\label{e:env}
+\frac I{L^2}\le\frac{k_w}L-\frac{k_wL_w}{2L^2}=\frac{k_w}{2L_w}-\frac{k_wL_w}2\Bigl(\frac1L-\frac1{L_w}\Bigr)^2\le\frac{k_w}{2L_w},
+\end{equation}
+with equality only for $K=K_{k_w}$. The height of $b(K)$ is $\frac IL$, and $\frac IL\cdot\frac1{\wb(K)}=\frac{\pi I}{L^2}$ by (Q1). As $K$ may be rotated, this is the third inequality of Theorem~\ref{t:bo} with its cases of equality. If $k_w'\in(k_R,0.78]$ has the same property as $k_w$, then both $K_{k_w}$ and $K_{k_w'}$ maximize $I/L^2$; so $k_w'=k_w$. The digits of $k_R$, $k_w$ and $C_w$ are computed in Section~\ref{s:comp}. \qed
+
+\begin{remark}
+For every $k\in(k_R,0.78]$ we have $I/L^2\le k/L-|m(k)|/L^2\le k^2/(4|m(k)|)$. So $C_w$ is also the minimum of $\pi k^2/(4|m(k)|)$ over $k\in(k_R,0.78]$. The convex hulls of $(\pm1,0)$ and an arc of $S^1$ give only $0.388996\ldots$ for $R$ and $0.237793\ldots$ for the mean width.
+\end{remark}
+
+\section{The Steiner point and the boundary centroid: mean width}\label{s:sbw}
+In this section we prove Theorem~\ref{t:sb}(a). By (Q1) $\wb(K)=2$ if $L(K)=2\pi$. We normalize in this way.
+
+\subsection{The functional}
+Let $u(\theta)=(\sin\theta,\cos\theta)$; so $\theta$ is the angle from $e_2$, clockwise. For a compact convex set $K$ with $L(K)=2\pi$ (segments are allowed) let $S$ be its surface area measure on $\R/2\pi\mathbb Z$, that is, $S(E)$ is the length of the part of $\partial K$ with outer normals $u(\theta)$, $\theta\in E$. Then $\int\dd S=2\pi$ and $\int u\dd S=0$, and by Minkowski's theorem every measure $S\ge0$ with these two properties belongs to such a set $K$, which is unique up to a translation. We call these measures \emph{admissible}. Let $N$ be a nondecreasing function on $\R$ with $dN=S$, and $M(\theta)=N(\theta)-\theta$. So $M$ has the period $2\pi$ and is determined up to an additive constant. Put
+\[
+J(K)=J(S)=2\pi\,\ip{b(K)-s(K)}{e_2}.
+\]
+
+\begin{lemma}\label{l:J}
+$\int_0^{2\pi}M\sin\theta\dd\theta=\int_0^{2\pi}M\cos\theta\dd\theta=0$, and $J(K)=-\frac12\int_0^{2\pi}M(\theta)^2\cos\theta\dd\theta$ for every choice of the constant in $M$.
+\end{lemma}
+\begin{proof}
+As $\int\cos\theta\dd M=\int\cos\theta\dd S=0$ and $\int\sin\theta\dd M=0$, integration by parts gives the first claim. So the last integral does not depend on the constant. Both sides of the last claim are continuous in $K$; so let $K$ be a polygon. Let $y(\theta)$ be the height of the point of $K$ with the outer normal $u(\theta)$, if $\theta$ is not normal to an edge; for the other $\theta$ a bar denotes the mean of the two one-sided limits. If $\partial K$ is traversed clockwise, then $dy=-\sin\theta\dd N$. By Lemma~\ref{l:steiner} the height of $s(K)$ is the mean of $y(\theta)$ over $\theta$. So
+\[
+J=\int\bar y\dd N-\int_0^{2\pi}y\dd\theta=\int\bar y\dd M .
+\]
+From $0=\int d(yM)=\int\bar y\dd M+\int\bar M\dd y$ we get $J=\int\bar M\sin\theta\dd N=\int\bar M\sin\theta\dd M+\int_0^{2\pi}M\sin\theta\dd\theta=\frac12\int\sin\theta\dd(M^2)=-\frac12\int_0^{2\pi}M^2\cos\theta\dd\theta$.
+\end{proof}
+
+Put $\varphi_w$ and $K(\varphi,B)$ as in Section~1, $K_w=K(\varphi_w,\cos\varphi_w)$, and
+\[
+J_w=(2-\cos\varphi_w)(\pi-\varphi_w)-3\sin\varphi_w=0.72762\ldots .
+\]
+Theorem~\ref{t:sb}(a) says that $J(K)\le J_w$ if $L(K)=2\pi$, with equality only for the translates of $K_w$; indeed, $K$ may be rotated such that $b-s$ is a nonnegative multiple of $e_2$.
+
+\emph{Existence.} The compact convex sets $K$ with $0\in K$ and $L(K)=2\pi$ lie in a fixed disc; so by (Q3) $J$ has a maximum on them. We shall see in Section~\ref{ss:endsbw} that $J(K_w)=J_w>0.7276$. For segments $J=0$. \emph{From now on let $K$ be a maximizer of $J$ among all compact convex sets with $L(K)=2\pi$, and let $S$, $N$, $M$ belong to it.} Then $dM=S-d\theta$. Let $\mathcal U=(-\frac\pi2,\frac\pi2)$ be the set of the upper normals and $\mathcal D=(\frac\pi2,\frac{3\pi}2)$ the set of the lower normals; there we write $\theta=\pi+\psi$, $|\psi|<\frac\pi2$.
+
+\subsection{First-order conditions}
+For every admissible measure $S'$ with the function $M'$
+\begin{equation}\label{e:quad}
+J(S')=J(S)-\int M(M'-M)\cos\theta\dd\theta-\frac12\int(M'-M)^2\cos\theta\dd\theta .
+\end{equation}
+As $(1-t)S+tS'$ is admissible for $0\le t\le1$, $\int M(M'-M)\cos\theta\dd\theta\ge0$. Let $W(\theta)=\int_0^\theta M\cos\theta'\dd\theta'$; by Lemma~\ref{l:J} $W$ has the period $2\pi$. Integration by parts gives $\int M(M'-M)\cos\theta\dd\theta=-\int W\dd(S'-S)$. So $\int W\dd S'\le\int W\dd S=:2\pi m$ for all admissible $S'$.
+
+\begin{lemma}\label{l:sep}
+There are real numbers $\alpha,\beta,\gamma$ such that $\Delta(\theta):=\alpha+\beta\cos\theta+\gamma\sin\theta-W(\theta)\ge0$ for all $\theta$, and $\Delta=0$ on $\supp S$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal C\subset\R^3$ be the convex hull of the compact curve $(\sin\theta,\cos\theta,W(\theta))$. It contains $(0,0,m)$, but no point $(0,0,m')$ with $m'>m$. For $\eps>0$ there is a vector $c$ with $\ip cx<c_3(m+\eps)$ on $\mathcal C$. For $x=(0,0,m)$ this gives $c_3>0$, say $c_3=1$. So $W(\theta)+c_1\sin\theta+c_2\cos\theta<m+\eps$ for all $\theta$; in particular $c_1$, $c_2$ are bounded for $\eps\to0$. A limit gives $\Delta\ge0$ with $\alpha=m$. As $\int\Delta\dd S=0$, $\Delta=0$ on $\supp S$.
+\end{proof}
+
+If $M$ is replaced by $M+c$, then $W$ is replaced by $W+c\sin\theta$. So we can choose the constant in $M$ such that $\gamma=0$. Put $B=-\beta$. Then $\Delta=\alpha-B\cos\theta-W$ is Lipschitz, with the one-sided derivatives
+\begin{equation}\label{e:dD}
+\Delta'(\theta\pm)=B\sin\theta-M(\theta\pm)\cos\theta .
+\end{equation}
+Since $\int M(M'-M)\cos\theta\dd\theta=-\int W\dd(S'-S)=\int\Delta\dd S'$, \eqref{e:quad} becomes
+\begin{equation}\label{e:quad2}
+J(S')=J(S)-\int\Delta\dd S'-\frac12\int(M'-M)^2\cos\theta\dd\theta .
+\end{equation}
+Moreover $J(S)=-\frac12\int MW'\dd\theta=\frac12\int W\dd M=\frac12\int W\dd S-\frac12\int W\dd\theta$ and $W=\alpha-B\cos\theta-\Delta$. So
+\begin{equation}\label{e:2J}
+2J(K)=\int_0^{2\pi}\Delta(\theta)\dd\theta .
+\end{equation}
+In the last step it was only used that $\Delta=0$ on $\supp S$.
+
+\subsection{The structure of a maximizer}\label{ss:struct}
+\emph{(a) $S$ has no atoms in $\mathcal U$.} At an atom $\theta_0\in\mathcal U$ the function $\Delta$ has its minimum $0$, so $\Delta'(\theta_0-)\le0\le\Delta'(\theta_0+)$. But by \eqref{e:dD} $\Delta'(\theta_0+)-\Delta'(\theta_0-)=-S(\{\theta_0\})\cos\theta_0<0$. So $M$ is continuous and $\Delta$ is $C^1$ in $\mathcal U$, and $\Delta=\Delta'=0$, that is, $M=B\tan\theta$, on $\mathcal U\cap\supp S$. Moreover $S(\mathcal U)>0$; otherwise $\int\cos\theta\dd S=0$ implies $S(\mathcal D)=0$, and $K$ is a segment.
+
+\emph{(b) $\mathcal U\cap\supp S$ is an interval $I$, and $S=(1+B/\cos^2\theta)\dd\theta$ on $I$.} By (a) the set $\mathcal U\cap\supp S$ has no isolated points. Let $(\theta_a,\theta_b)$ be a gap, that is, $\theta_a,\theta_b\in\mathcal U\cap\supp S$ and $S=0$ between them. There $P=M-B\tan\theta$ satisfies $P'=-1-B/\cos^2\theta$, $P(\theta_a)=P(\theta_b)=0$ and $\int P\cos\theta\dd\theta=-\int\Delta'\dd\theta=0$. If $B\ge0$ or $B\le-1$, then $P$ is strictly monotone, which is impossible. Let $-1<B<0$. Then $P$ has a zero inside the gap, so $P'$ has at least two zeros there. As $P'=0$ only at $\pm\beta_0$, $\cos^2\beta_0=-B$, there is only one gap, and it contains $\pm\beta_0$. So an interval with the right end point $\theta_a$ belongs to $\supp S$. In it $M=B\tan\theta$, so $S=dM+d\theta=(1+B/\cos^2\theta)\dd\theta<0$, a contradiction. So there is no gap, and on $I$ we have $M=B\tan\theta$, $S=dM+d\theta$.
+
+\emph{(c) $\mathcal D\cap\supp S$ has at most three points.} Otherwise let $I_1,\dots,I_4\subset\mathcal D$ be disjoint open sets with $S(I_i)>0$, and choose $(x_i)\ne0$ such that $\eta=\sum x_i\,S|_{I_i}$ satisfies $\int\dd\eta=0$ and $\int u\dd\eta=0$; these are three linear conditions. For small $|t|$ the measures $S+t\eta$ are admissible, and their functions are $M+tM_\eta$ with $M_\eta=0$ outside $\mathcal D$. By \eqref{e:quad} $J(S+t\eta)=J(S)-t\int MM_\eta\cos\theta\dd\theta+\frac12t^2\int_{\mathcal D}M_\eta^2|\cos\theta|\dd\theta$, and this is greater than $J(S)$ for one sign of $t$.
+As $\int\cos\theta\dd S=0$, $S(\mathcal D)>0$. Let $\pi+\psi_1,\dots,\pi+\psi_r$ with $-\frac\pi2<\psi_1<\dots<\psi_r<\frac\pi2$, $1\le r\le3$, be the atoms of $S$ in $\mathcal D$, and $\ell_j$ their masses. They are the lengths of the lower edges of $K$.
+
+\emph{(d) The positions of the atoms.} For $|\psi|<\frac\pi2$ let $n(\psi)=M(\pi+\psi)+\psi$; this is a step function with the jumps $\ell_j$ at $\psi_j$. Let $\varkappa(\psi)=\psi+B\tan\psi$. Then \eqref{e:dD} reads
+\begin{equation}\label{e:low2}
+\frac d{d\psi}\Delta(\pi+\psi)=\cos\psi\,\bigl(n(\psi)-\varkappa(\psi)\bigr).
+\end{equation}
+We claim that
+\begin{equation}\label{e:pos}
+n(\psi_j\pm)=\varkappa(\psi_j)\pm\tfrac12\ell_j .
+\end{equation}
+Let $\theta_j=\pi+\psi_j$. For small $\eps\ne0$ move the atom from $\theta_j$ to $\theta_j+\eps$, and add a density of size $O(|\eps|)$ on a fixed compact interval inside $I$ on which $S$ has a positive density, such that the new measure $S_\eps$ is admissible; this is possible because $1$, $\sin$, $\cos$ are linearly independent on an interval. Then $M_\eps-M=\mp\ell_j+O(\eps)$ between $\theta_j$ and $\theta_j+\eps$, and it is $O(\eps)$ elsewhere. As $\Delta=0$ on $I$ and at the other atoms, \eqref{e:quad2} gives
+\[
+0\ge J(S_\eps)-J(S)=-\ell_j\,\Delta(\theta_j+\eps)+\tfrac12\ell_j^2\,|\eps|\cos\psi_j+O(\eps^2).
+\]
+So $\Delta'(\theta_j+)\ge\frac12\ell_j\cos\psi_j$ and $\Delta'(\theta_j-)\le-\frac12\ell_j\cos\psi_j$. By \eqref{e:dD} the difference of the two derivatives is $\ell_j\cos\psi_j$; so both inequalities are equalities, and \eqref{e:pos} follows from \eqref{e:low2}.
+
+\subsection{The multiplier \texorpdfstring{$B$}{B} is positive}\label{ss:Bpos}
+Suppose that $B\le0$, and let $\lambda=-B\ge0$. Let $\theta_1<\theta_2$ be the end points of $I$, $R_1$ the integral of $\Delta$ over $(\theta_2,\pi+\psi_1)$ and $R_2$ the integral over $(\pi+\psi_r,2\pi+\theta_1)$. By \eqref{e:2J}
+\begin{equation}\label{e:three-parts}
+2J(K)=R_1+R_2+\int_{\psi_1}^{\psi_r}\Delta(\pi+\psi)\dd\psi .
+\end{equation}
+
+\emph{Below.} Let $\Psi(\psi)=\frac\pi2-\psi\sin\psi-\cos\psi$; this is nonnegative on $[-\frac\pi2,\frac\pi2]$. Between two consecutive atoms \eqref{e:low2} gives $\Psi(\psi)-\Delta(\pi+\psi)=\mathrm{const}-n\sin\psi+\lambda\cos\psi$. This is a concave function of $\sin\psi$, and at the atoms it is equal to $\Psi\ge0$. So $\Delta(\pi+\psi)\le\Psi(\psi)$ on $[\psi_1,\psi_r]$.
+
+\emph{On the right side, if $\frac\pi2\in\supp S$.} Then $\Delta$ has a minimum at $\frac\pi2$, where it is differentiable with the derivative $B$; so $B=0$. If $\theta_2<\frac\pi2$, then $M=-(\theta-\theta_2)$ on $(\theta_2,\frac\pi2)$, so $\Delta'>0$ there and $\Delta(\frac\pi2)>0$, a contradiction. Hence $\theta_2=\frac\pi2$. As $\Delta(\frac\pi2)=0$, the argument with $\Psi$ works also on $(-\frac\pi2,\psi_1)$. In this case we count this interval to the lower part and put $R_1=0$.
+
+\emph{On the right side, if $\frac\pi2\notin\supp S$.} Then $S=0$ on $(\theta_2,\theta_3)$, $\theta_3=\pi+\psi_1$. Put $q=\theta_2$, $p=-\psi_1$ and $\chi=\theta_3-\theta_2=\pi-p-q>0$. We have $\chi<\pi$. Indeed, let $\chi\ge\pi$ and $v=u(\frac{\theta_2+\theta_3}2)$. Then $\ip{u(\theta)}v\le0$ on $\supp S$, and $\int\ip uv\dd S=0$; so $\supp S\subset\{\theta_2,\theta_3\}$, but $S$ has a density on $I$. As $M=B\tan q-t$ at $\theta=q+t$, integration of \eqref{e:dD} gives
+\begin{equation}\label{e:side}
+\Delta(q+t)=t\sin(q+t)+\cos(q+t)-\cos q+B\,\frac{1-\cos t}{\cos q},\qquad0\le t\le\chi .
+\end{equation}
+From $\Delta(\theta_3)=0$ and $B\le0$ we get $\chi\sin p\ge\cos p+\cos q>0$; so $p>0$. Let $\eps=\frac\pi2-p\in(0,\frac\pi2)$ and $T(\chi)=\frac{\chi-\sin\chi}{1-\cos\chi}$. As $q=\frac\pi2-(\chi-\eps)$, the equation $\Delta(\theta_3)=0$ becomes
+\begin{equation}\label{e:lam}
+\lambda=\sin(\chi-\eps)\,\bigl(T\cos\eps-\sin\eps\bigr);\qquad\text{in particular }\tan\eps\le T(\chi).
+\end{equation}
+Integration of \eqref{e:side} with this value of $B=-\lambda$ gives $R_1=A_1(\chi)\cos\eps+A_2(\chi)\sin\eps$ with
+\[
+A_1=2(1-\cos\chi)-\chi\sin\chi-T(\chi)(\chi-\sin\chi),\qquad A_2=\chi(2+\cos\chi)-3\sin\chi .
+\]
+Next we estimate the length of the first lower edge. By \eqref{e:pos} and $n(\psi_1-)=M(\theta_3-)+\psi_1=B\tan q-\chi-p$ we have $\frac12\ell_1=\varkappa(\psi_1)-n(\psi_1-)=\chi+\lambda(\tan p+\tan q)$. As $\sin\eps\,(\tan p+\tan q)=\frac{\cos(q-\eps)}{\cos q}=\frac{\sin\chi}{\sin(\chi-\eps)}$, the horizontal extent of this edge is
+\[
+\ell_1\cos p=2\chi\sin\eps+2\sin\chi\,(T\cos\eps-\sin\eps).
+\]
+It is at most $\int_{\mathcal D}|\cos\theta|\dd S=\int_{\mathcal U}\cos\theta\dd S=\int_I(\cos\theta-\frac\lambda{\cos\theta})\dd\theta\le1+\sin q=1+\cos(\chi-\eps)$. Hence
+\begin{equation}\label{e:X12}
+X_1\cos\eps+X_2\sin\eps\le1,\qquad X_1=2T\sin\chi-\cos\chi,\quad X_2=2\chi-3\sin\chi .
+\end{equation}
+
+\emph{We claim that $\chi<1.6$.} We have $T'=1-\frac{(\chi-\sin\chi)\sin\chi}{(1-\cos\chi)^2}\in(0,1)$ on $(0,\pi)$; positivity means $\chi\sin\chi<2-2\cos\chi$, that is, $\frac\chi2<\tan\frac\chi2$. Suppose that $\chi\ge1.6$. Then $X_2>0$ and $X_1>1$, because $2T\sin\chi>1+\cos\chi$ is equivalent to $2(\chi-\sin\chi)>\sin\chi$. So $X_1\cos\eps+X_2\sin\eps$ is a concave function of $\eps\in[0,\arctan T]$, and its minimum is attained at an end. For $\eps=0$ it is $X_1>1$. For $\tan\eps=T$ it is $Y/\sqrt{1+T^2}$ with $Y=T(2\chi-\sin\chi)-\cos\chi$. For $\chi=1.6$ we have $T=0.5833\ldots$ and $Y>1.31>1.16>\sqrt{1+T^2}$. For $\chi\ge1.6$ we have $Y'\ge T'(2\chi-\sin\chi)\ge2.2\,T'>(\sqrt{1+T^2})'$. So $Y>\sqrt{1+T^2}$, which contradicts \eqref{e:X12}.
+
+On $(0,1.6]$ we have $A_2'=2-2\cos\chi-\chi\sin\chi\ge0$ and $A_2''=\sin\chi-\chi\cos\chi\le\frac{\chi^3}3$; so $0\le A_2\le\frac{\chi^5}{60}$. Next, $A_1'=T^2\sin\chi-A_2\ge0$, because $A_2\ge0$ means $T\ge\frac\chi3$, and $\frac19\chi^2\sin\chi\ge\frac{\chi^5}{60}$ for $\chi\le1.6$. So with $\sin\eps\le\tan\eps\le T(\chi)$
+\[
+R_1\le A_1(1.6)+A_2(1.6)\,T(1.6)<0.109+0.155\cdot0.584<0.2 .
+\]
+By symmetry $R_2<0.2$ (or $R_2=0$). As $\int_{-\pi/2}^{\pi/2}\Psi\dd\psi=\frac{\pi^2}2-4<0.9349$, \eqref{e:three-parts} gives $2J(K)<1.335<2J_w$, a contradiction. \emph{So $B>0$.}
+
+\subsection{There is only one lower edge}
+As $B>0$, $\pm\frac\pi2\notin\supp S$; otherwise $\Delta$ has a minimum there, but $\Delta'(\pm\frac\pi2)=\pm B$. So $I\subset\mathcal U$ is compact, $I=[\theta_1,\theta_2]$, and $S=0$ between $\theta_2$ and $\pi+\psi_1$ and between $\pi+\psi_r$ and $2\pi+\theta_1$. From $M=B\tan\theta$ on $I$ we get
+\begin{equation}\label{e:ends}
+n(\psi_1-)=\varkappa(\theta_2)-\pi,\qquad n(\psi_r+)=\varkappa(\theta_1)+\pi .
+\end{equation}
+
+\begin{lemma}\label{l:one}
+$r=1$.
+\end{lemma}
+\begin{proof}
+Suppose $r\ge2$. Let $\psi_1<\psi_2$ be consecutive atoms with the masses $\ell_1$, $\ell_2$, and let $n$ be the value of $n(\cdot)$ between them. Put $\delta=\psi_2-\psi_1\in(0,\pi)$, $\bar\psi=\frac12(\psi_1+\psi_2)$, $\sigma=\delta-\sin\delta$, $T=\tan\frac\delta2$ and $\ell=\ell_1+\ell_2$. By \eqref{e:pos} $\frac12\ell_1=n-\varkappa(\psi_1)$ and $\frac12\ell_2=\varkappa(\psi_2)-n$; so, as $B>0$,
+\begin{equation}\label{e:long}
+\ell=2\bigl(\varkappa(\psi_2)-\varkappa(\psi_1)\bigr)\ge2\delta .
+\end{equation}
+For small $\omega$ we replace the two atoms by atoms with the masses $\ell_1+\omega$, $\ell_2-\omega$ at $\psi_1(\omega)$, $\psi_2(\omega)$, such that the vector sum of the two edges does not change; so the common vertex of the two edges moves on an ellipse. By the implicit function theorem this is possible with smooth functions $\psi_i(\omega)$, and the new measures are admissible. If $\ell_i$, $\psi_i$, $n$, $\delta$, \dots\ denote now the functions of $\omega$, differentiation of the constraint gives
+\begin{equation}\label{e:ell}
+\ell_1\psi_1'=\ell_2\psi_2'=T,\qquad\ell_1'=1,\quad\ell_2'=-1 ,
+\end{equation}
+and $\ell$ is constant. In $J=-\frac12\int M^2\cos\theta\dd\theta$ only $\frac12\int_{-\pi/2}^{\pi/2}(n(\psi)-\psi)^2\cos\psi\dd\psi$ changes, and there only $n'=1$ on $(\psi_1,\psi_2)$ and the jumps matter. With $k(\psi)=\psi\sin\psi+\cos\psi$, $k'=\psi\cos\psi$, we get
+\[
+J'=-\frac T2\bigl[\cos\psi_1(2n-\ell_1-2\psi_1)+\cos\psi_2(2n+\ell_2-2\psi_2)\bigr]+n(\sin\psi_2-\sin\psi_1)-k(\psi_2)+k(\psi_1).
+\]
+Since $T(\cos\psi_1+\cos\psi_2)=\sin\psi_2-\sin\psi_1$, the terms with $n$ cancel, and a short calculation gives $J'=\frac T2(\ell_1\cos\psi_1-\ell_2\cos\psi_2)-\sigma\sin\bar\psi/\cos\frac\delta2$, that is,
+\begin{equation}\label{e:J1}
+J'=\tfrac12(\ell_1-\ell_2)\cos\bar\psi\,\sin\tfrac\delta2+\tfrac12\,\ell\,\sin\bar\psi\,\frac{\sin^2(\delta/2)}{\cos(\delta/2)}-\frac{\sigma\sin\bar\psi}{\cos(\delta/2)} .
+\end{equation}
+By \eqref{e:ell} $\bar\psi'=\frac{T\ell}{2\ell_1\ell_2}$, $\delta'=\frac{T(\ell_1-\ell_2)}{\ell_1\ell_2}$ and $\sigma'=2\sin^2\frac\delta2\,\delta'$. We differentiate \eqref{e:J1} once more and use $\ell_1\ell_2+\frac14(\ell_1-\ell_2)^2=\frac14\ell^2$. The result is
+\begin{equation}\label{e:J2}
+\frac{4\ell_1\ell_2\cos(\delta/2)}T\,J''=\ell\,(\ell-2\sigma)\cos\bar\psi+(\ell_1-\ell_2)\,T\,(\ell-2\sigma-4\sin\delta)\sin\bar\psi .
+\end{equation}
+We show that the right side is positive for $\omega=0$. Let $\rho=\ell-2\delta\ge0$; so $\ell-2\sigma=\rho+2\sin\delta$. Let $\ell_0=\min\{\ell_1,\ell_2\}$; so $|\ell_1-\ell_2|=\ell-2\ell_0$. As $|\bar\psi|<\frac\pi2-\frac\delta2$, we have $T|\sin\bar\psi|<\cos\bar\psi$. So the right side is at least
+\[
+\cos\bar\psi\,\bigl[\ell(\rho+2\sin\delta)-(\ell-2\ell_0)\,|\rho-2\sin\delta|\bigr].
+\]
+If $\rho\ge2\sin\delta$, the bracket is $4\ell\sin\delta+2\ell_0(\rho-2\sin\delta)$; if $\rho<2\sin\delta$, it is $2\ell\rho+2\ell_0(2\sin\delta-\rho)$. Because of $\ell\ge2\ell_0$ it is at least $2\ell_0(\rho+2\sin\delta)>0$ in both cases. So $J''(0)>0$, and $J$ has no maximum at $\omega=0$, a contradiction.
+\end{proof}
+
+So $K$ has exactly one edge with a lower normal $u(\pi+\psi_0)$; let $\ell$ be its length.
+
+\subsection{Symmetry}
+By \eqref{e:pos} and \eqref{e:ends} $\varkappa(\psi_0)=\frac12(\varkappa(\theta_1)+\varkappa(\theta_2))=:t_0$. As $S=d\varkappa$ on $I$, the condition $\int u\dd S=0$ means
+\begin{equation}\label{e:close}
+\int_Iu(\theta)\dd\varkappa(\theta)=\ell\,u(\psi_0).
+\end{equation}
+Let $\vartheta:\R\to(-\frac\pi2,\frac\pi2)$ be the inverse function of $\varkappa$. It is odd and increasing, and it is strictly concave on $[0,\infty)$, because $\varkappa'=1+B/\cos^2$ increases on $[0,\frac\pi2)$; here $B>0$ is used. Let $\varkappa(\theta_1)=t_0-t_1$ and $\varkappa(\theta_2)=t_0+t_1$. Then \eqref{e:close} reads
+\[
+\int_0^{t_1}\bigl[u(\vartheta(t_0+t))+u(\vartheta(t_0-t))\bigr]\dd t=\ell\,u(\psi_0).
+\]
+By reflection we may assume $t_0\ge0$. Suppose that $t_0>0$. For $t>0$ we have
+\[
+0<\vartheta(t_0+t)+\vartheta(t_0-t)<2\vartheta(t_0).
+\]
+The first inequality holds because $|t_0-t|<t_0+t$. The second one is strict concavity if $t\le t_0$; if $t>t_0$, then $\vartheta(t+t_0)-\vartheta(t-t_0)\le\vartheta(2t_0)-\vartheta(0)<2\vartheta(t_0)$. So $u(\vartheta(t_0+t))+u(\vartheta(t_0-t))$ is a positive multiple of $u(\phi)$ with an angle $\phi\in(0,\vartheta(t_0))$, and so is the integral. Hence $0<\psi_0<\vartheta(t_0)$ and $\varkappa(\psi_0)<t_0$, a contradiction. So $t_0=0$, $\psi_0=0$ and $\theta_1=-\theta_2$.
+
+\subsection{End of the proof}\label{ss:endsbw}
+Let $\varphi=\theta_2=-\theta_1$. The formula \eqref{e:side} holds for every $B$. With $q=\varphi$, $p=0$, $\chi=\pi-\varphi$ the equation $\Delta(\pi)=0$ is $-1-\cos\varphi+B(1+\cos\varphi)/\cos\varphi=0$; so $B=\cos\varphi$. The upper arc has the length $2\varkappa(\varphi)=2(\varphi+\sin\varphi)$, and by \eqref{e:close} $\ell=\int_{-\varphi}^\varphi(\cos\theta+\frac B{\cos\theta})\dd\theta=2\sin\varphi+2\cos\varphi\,A(\varphi)$. The sum is $2\pi$, that is,
+\begin{equation}\label{e:phw}
+\varphi+2\sin\varphi+\cos\varphi\,A(\varphi)=\pi .
+\end{equation}
+The derivative of the left side is $2+2\cos\varphi-A(\varphi)\sin\varphi$. It decreases, is positive at $0$ and tends to $-\infty$ for $\varphi\to\frac\pi2$. The left side is $0$ at $0$ and tends to $2+\frac\pi2>\pi$ for $\varphi\to\frac\pi2$. So \eqref{e:phw} has exactly one solution, $\varphi=\varphi_w$, and
+\begin{equation}\label{e:mono-w}
+\varphi+2\sin\varphi+\cos\varphi\,A(\varphi)<\pi\ \text{ for }\ 0<\varphi<\varphi_w,\qquad>\pi\ \text{ for }\ \varphi_w<\varphi<\tfrac\pi2 .
+\end{equation}
+So a maximizer of $J$ is a translate of $K_w=K(\varphi_w,\cos\varphi_w)$.
+
+Conversely, consider $K_w$, and let $M=B\tan\theta$ on $[-\varphi_w,\varphi_w]$, $B=\cos\varphi_w$. Then $\Delta$, defined by $\Delta=0$ on $[-\varphi_w,\varphi_w]$ and \eqref{e:dD}, is given by \eqref{e:side} on $[\varphi_w,\pi]$, it is even, and it vanishes at $\pi$. So \eqref{e:2J} holds for $K_w$, and since $B/\cos\varphi_w=1$,
+\[
+J(K_w)=\int_0^{\pi-\varphi_w}\bigl[t\sin(\varphi_w+t)+\cos(\varphi_w+t)-\cos\varphi_w+1-\cos t\bigr]\dd t=(2-\cos\varphi_w)(\pi-\varphi_w)-3\sin\varphi_w=J_w .
+\]
+This was used in the existence part and in Section~\ref{ss:Bpos}; there $J_w>0.6675$ is sufficient. Hence $J(K)\le J_w$ for all $K$ with $L(K)=2\pi$, with equality only for the translates of $K_w$. Since $|s-b|=J/(2\pi)$ and $\wb=2$ in this normalization, Theorem~\ref{t:sb}(a) is proved with $C_w'=J_w/(4\pi)$.\qed
+
+\section{The Steiner point and the boundary centroid: diameter and circumradius}\label{s:sbd}
+In this section we prove Theorem~\ref{t:sb}(b). We normalize $K$ by $L(K)=1$; the letter $\phi$ denotes the angle of the tangent, and the parameter of the bodies in the theorem is called $\chi$.
+
+\subsection{The constants}
+Let $A=A(\chi)=\artanh(\sin\chi)$, so $A'=1/\cos\chi$. For $0<\chi<\frac\pi2$ we write
+\begin{equation}\label{e:kt}
+k(\chi)=B(\chi)=\frac{\pi-\chi-\sin\chi}{A+\tan\chi},\qquad t(\chi)=\frac{a(\chi)}{2\pi}=\frac{\sin\chi+kA}\pi=1-\frac{\chi+k\tan\chi}\pi,\qquad V(\chi)=\frac{j(\chi)}{2\pi};
+\end{equation}
+the third formula for $t$ follows from the definition of $k$. With
+\begin{equation}\label{e:Hk}
+H_k(\chi)=\tfrac12k^2\Bigl(\frac{\tan\chi}{\cos\chi}+A\Bigr)-\sin\chi
+\end{equation}
+we have $V=\frac1\pi H_k+(1-k)\,t$ for $k=k(\chi)$. Theorem~\ref{t:sb}(b) says that the best constants are $C_D=\frac\Gamma{2\pi}$ and $2C_D$, where $\Gamma$ is the maximum of $V/t$.
+
+\begin{lemma}\label{l:Vt}
+On $(0,\frac\pi2)$ the functions $k$ and $t$ are strictly decreasing, and $V>0$. Let $m=(1+\cos\chi)(1-\frac k{\cos\chi})$ and $\mathcal D=tm-V$. Then $(V/t)'=\mathcal D\,t'/t^2$. The function $V/t$ has exactly one maximum point $\chi_D$ in $(0,\frac\pi2)$, $1.02531<\chi_D<1.025314$, and $\Gamma_1<\Gamma<\Gamma_2$ with $\Gamma_1=0.254958347$, $\Gamma_2=0.2549583472$.
+\end{lemma}
+\begin{proof}
+The numerator of $k$ is positive and decreases, the denominator is positive and increases. Let $f=A/\tan\chi$. As $\sin\chi<\chi<A$, $f'=(\sin\chi-A)/\sin^2\chi<0$ and $f>\cos\chi$. So $k\tan\chi=\frac{\pi-\chi-\sin\chi}{1+f}$ has a derivative greater than $-\frac{1+\cos\chi}{1+f}>-1$, and $\pi t'=-1-(k\tan\chi)'<0$. We have $2\pi V=k^2(\frac{\sin\chi}{\cos^2\chi}-A)+2k(A-\sin\chi)>0$, because $(\frac{\sin\chi}{\cos^2\chi}-A)'=\frac{2\sin^2\chi}{\cos^3\chi}$.
+
+\emph{$V'=mt'$.} Consider $\pi V=\frac12k^2(\frac{\sin\chi}{\cos^2\chi}+A)-\sin\chi+(1-k)(\sin\chi+kA)$ as a function of two independent variables $\chi$, $k$. Its partial derivatives are
+\[
+\partial_\chi(\pi V)=\frac{k\sin^2\chi}{\cos\chi}\,\Lambda,\quad\Lambda=1+\frac k{\cos^2\chi},\qquad\partial_k(\pi V)=k\Bigl(\frac{\sin\chi}{\cos^2\chi}-A\Bigr)+A-\sin\chi .
+\]
+The relation $\chi+k\tan\chi+\sin\chi+kA=\pi$ gives $(1+\cos\chi)\Lambda+(A+\tan\chi)k'=0$, and $\pi t'=-\Lambda-k'\tan\chi$. If $k'$ is eliminated, both $(A+\tan\chi)\,\pi V'/\Lambda$ and $(A+\tan\chi)\,\pi mt'/\Lambda$ are equal to $(1+\cos\chi)(1-\frac k{\cos\chi})(\sin\chi-A)$. So $V'=mt'$ and $(V/t)'=(tm-V)t'/t^2$.
+
+\emph{The sign of $\mathcal D$.} By \eqref{e:mono-w} $k\ge\cos\chi$ for $\chi\le\varphi_w=0.908\ldots$; there $m\le0$ and $\mathcal D\le-V<0$. The following is proved by a program (Section~\ref{s:comp}):
+\begin{itemize}
+\item[(P2)] $\mathcal D<0$ on $[0.7,1.02531]$ and $\mathcal D>0$ on $[1.025314,1.2]$; $V/t<\Gamma_2$ on $[1.02531,1.025314]$, and $V/t>\Gamma_1$ for $\chi=1.02531212$.
+\end{itemize}
+Between $1.02531$ and $1.025314$ we have $\mathcal D'=t'm+tm'-V'=tm'$, and $m'>0$. Indeed, let $\nu=\pi-\chi-\sin\chi$ and $d=A\cos\chi+\sin\chi$, so $k/\cos\chi=\nu/d\in(0,1)$. On $[1.02,1.03]$ we have $\cos\chi>0.514$, $\sin\chi<0.858$ and $A<1.285$; so $d'=1+\cos\chi-A\sin\chi>0.41$, $d<d(1.03)<1.52$, $(\nu/d)'\le-(1+\cos\chi)/d$ and
+\[
+m'=-\sin\chi\,(1-\tfrac\nu d)-(1+\cos\chi)(\tfrac\nu d)'\ge-0.858+\frac{1.514^2}{1.52}>0.6 .
+\]
+So $\mathcal D$ has exactly one zero $\chi_D$ in $(0,1.2]$, and $V/t$ increases on $(0,\chi_D]$ and decreases on $[\chi_D,1.2]$. On $[1.2,\frac\pi2)$ we have $m>0.32$. Indeed, there $\nu$ decreases, and $d$ decreases, because $A\sin\chi>1.55>1+\cos\chi$. Hence
+\begin{align*}
+\nu/d&\le\nu(1.2)/d(1.4)<0.72,&m&\ge(1+\cos1.4)\cdot0.28>0.32&&\text{on }[1.2,1.4],\\
+\nu/d&\le\nu(1.4)/d(1.5)<0.62,&m&\ge0.38&&\text{on }[1.4,1.5],\\
+\nu/d&\le\nu(1.5)/\sin1.5<0.65,&m&\ge0.35&&\text{on }[1.5,\tfrac\pi2).
+\end{align*}
+If $\mathcal D$ had a zero in $(1.2,\frac\pi2)$, then for the first one, $\chi_1$, we would have $V/t=m>0.32$ at $\chi_1$; but $V/t$ decreases on $[\chi_D,\chi_1]$ and is less than $\Gamma_2$ at $\chi_1$. So $\mathcal D>0$ on $(\chi_D,\frac\pi2)$.
+\end{proof}
+
+Put $k_D=k(\chi_D)=0.4317\ldots$ and $t_D=t(\chi_D)=0.4471\ldots$. Let $K_D$ be the body $K(\chi_D,B(\chi_D))$, scaled by the factor $\frac1{2\pi}$. By \eqref{e:kt} its perimeter is $\frac1{2\pi}(2\chi_D+2k_D\tan\chi_D)+t_D=1$. So $\partial K_D$ consists of a horizontal chord of length $t_D$ and of an arc over it, on which the point with the tangent angle $\pi+\chi$ (counterclockwise, $|\chi|\le\chi_D$) has the arc length $\frac1{2\pi}(\chi+k_D\tan\chi)$ from the midpoint of the arc.
+
+\subsection{A formula for \texorpdfstring{$b-s$}{b-s}}
+Let $L(K)=1$, and let $z(\sigma)$, $\sigma\in\R$, be the parametrization of $\partial K$ by the arc length, counterclockwise, with period $1$. Let $\phi(\sigma)$ be the angle of the tangent. It exists outside a countable set, is nondecreasing, $\phi(\sigma+1)=\phi(\sigma)+2\pi$, and $z'=(\cos\phi,\sin\phi)$. Conversely, a closed curve with such a function $\phi$ whose jumps are less than $\pi$ is the boundary of a convex body.
+
+\begin{lemma}\label{l:phi}
+$2\pi\,\ip{b-s}{e_2}=\int_0^1(\phi(\sigma)-2\pi\sigma)\sin\phi(\sigma)\dd\sigma$. The right side does not change if a constant is added to $\sigma$ or a multiple of $2\pi$ to $\phi$.
+\end{lemma}
+\begin{proof}
+The outer normal at $z(\sigma)$ has the angle $\phi(\sigma)-\frac\pi2$. If we substitute $\theta=\phi-\frac\pi2$ in Lemma~\ref{l:steiner} (an edge is one value of $\theta$, a corner is an interval of $\theta$ on which $Z$ is constant), we get $2\pi s(K)=\int_{[0,1)}z\dd\phi$, a Stieltjes integral. Let $y=\ip z{e_2}$. Then
+\[
+2\pi\,\ip{b-s}{e_2}=\int_0^1y\dd(2\pi\sigma-\phi)=\bigl[y\,(2\pi\sigma-\phi)\bigr]_0^1-\int_0^1(2\pi\sigma-\phi)\,y'\dd\sigma .
+\]
+The boundary term is $0$, because $y$ and $2\pi\sigma-\phi$ have the period $1$, and $y'=\sin\phi$. The last statement holds because $\int_0^1\sin\phi\dd\sigma=0$.
+\end{proof}
+
+By rotation it suffices to show that for every $K$ with $L(K)=1$
+\begin{equation}\label{e:W}
+\mathcal W:=2\pi\,\ip{b-s}{e_2}\le\Gamma\diam K .
+\end{equation}
+
+\subsection{An arc around the lowest point}\label{ss:arc}
+All statements on $\phi$ are meant outside the countable exceptional set. Let $0\le q\le\frac\pi2$. A closed arc $D$ of $\partial K$ with the length $t=|D|>0$ is called \emph{$q$-admissible} if, with $\sigma=0$ in the middle of $D$ and a suitable choice of the multiple of $2\pi$, $-q\le\phi\le q$ on $D=[-\frac t2,\frac t2]$ and $q\le\phi\le2\pi-q$ on the rest $D^c=[\frac t2,1-\frac t2]$ of $\partial K$. On $D$ we write $\theta=\phi\in[-q,q]$ and $\varsigma=\sin\theta$. On $D^c$ let
+\[
+\chi=\phi-\pi\in[-(\pi-q),\pi-q],\qquad x=2\pi(\sigma-\tfrac12)\in[-X,X],\qquad X=\pi(1-t).
+\]
+Then $\phi-2\pi\sigma=\chi-x$ and $\sin\phi=-\sin\chi$ on $D^c$, and Lemma~\ref{l:phi} gives
+\begin{equation}\label{e:split}
+\mathcal W=\int_{D^c}(x-\chi)\sin\chi\dd\sigma+\int_D(\theta-2\pi\sigma)\sin\theta\dd\sigma .
+\end{equation}
+Since $\partial K$ is closed,
+\begin{equation}\label{e:closed}
+\int_{D^c}\cos\chi\dd\sigma=\int_D\cos\theta\dd\sigma,\qquad\int_{D^c}\sin\chi\dd\sigma=\int_D\sin\theta\dd\sigma .
+\end{equation}
+In the next three subsections $K$, $q$ and a $q$-admissible arc $D$ with $t\le\frac12$ are fixed, and $k\ge0$ is a parameter. Later we choose $k=k(\chi)$ with the function from \eqref{e:kt}.
+
+\subsection{The estimate on the rest}
+
+\begin{lemma}\label{l:Fk}
+For $k\ge0$ and $x\in\R$ let $F_k(x)=\max_{|\chi|\le\pi/2}[(x-\chi)\sin\chi-(1-k)\cos\chi]$. For $k>0$ the maximum is attained only at the solution $\chi_k(x)\in(-\frac\pi2,\frac\pi2)$ of $\chi+k\tan\chi=x$, and $F_k(x)=\frac k{\cos\chi_k}-\cos\chi_k$. For $k=0$ it is attained only at $\chi_0(x)=\min\{\max\{x,-\frac\pi2\},\frac\pi2\}$; $F_0(x)=-\cos x$ for $|x|\le\frac\pi2$ and $F_0(x)=|x|-\frac\pi2$ for $|x|\ge\frac\pi2$. In all cases $F_k$ is even, convex and $C^1$, $F_k'=\sin\chi_k$, and $\sin\chi_k$ is odd, nondecreasing, and concave on $[0,\infty)$.
+\end{lemma}
+\begin{proof}
+The derivative of the bracket with respect to $\chi$ is $\cos\chi\,(x-\chi-k\tan\chi)$. For $k>0$ it changes its sign once, from $+$ to $-$. At the maximum $x-\chi=k\tan\chi$, and the bracket is $\frac{k\sin^2\chi}{\cos\chi}-(1-k)\cos\chi=\frac k{\cos\chi}-\cos\chi$. For $k=0$ the claim is clear. The bracket is an affine function of $x$ for every $\chi$; so $F_k$ is convex, and since the maximum point is unique and continuous in $x$, $F_k$ is $C^1$ with $F_k'=\sin\chi_k$. It is even, because the bracket does not change under $(x,\chi)\mapsto(-x,-\chi)$. Let $k>0$, $x\ge0$ and $c=\cos\chi_k(x)$. Then $(\sin\chi_k)'=\frac{c^3}{c^2+k}$ increases with $c$, so it decreases in $x$. For $k=0$ see the formula for $\chi_0$.
+\end{proof}
+
+\begin{lemma}\label{l:big}
+Let $k\ge0$ and
+\begin{equation}\label{e:star}
+(1-k)\cos q\le(\tfrac\pi2-q)\sin q .
+\end{equation}
+Then $(x-\chi)\sin\chi-(1-k)\cos\chi\le F_k(x)$ for all $x\in\R$ and $|\chi|\le\pi-q$. For $\frac\pi2<|\chi|\le\pi-q$ equality holds for at most two values of $x$.
+\end{lemma}
+\begin{proof}
+For $|\chi|\le\frac\pi2$ this is the definition. By symmetry let $\chi=\pi-q'$, $q\le q'<\frac\pi2$. Then the left side is $(x-\pi+q')\sin q'+(1-k)\cos q'$. Let $h(x)$ be $F_k(x)$ minus this. It is convex, and $h'(x)=\sin\chi_k(x)-\sin q'$ vanishes only at $x=q'+k\tan q'$. There $F_k(x)=(x-q')\sin q'-(1-k)\cos q'$; so
+\[
+\min h=(\pi-2q')\sin q'-2(1-k)\cos q'=2\cos q'\bigl[(\tfrac\pi2-q')\tan q'-(1-k)\bigr].
+\]
+As $y/\tan y$ decreases on $(0,\frac\pi2]$, $(\frac\pi2-q')\tan q'$ increases strictly in $q'$. So by \eqref{e:star} $\min h\ge0$, and $\min h>0$ for $q'>q$. Hence equality is possible only for $q'=q$ and one $x$; the other sign of $\chi$ gives a second value.
+\end{proof}
+
+Put $S=\sin\chi_k(X)>0$ and $U_k(t)=\frac1{2\pi}\int_{-X}^XF_k(x)\dd x$ with $X=\pi(1-t)\ge\frac\pi2$, and let $\E$ be the mean value over $D$ with respect to $d\sigma/t$. We shall need the condition
+\begin{equation}\label{e:star2}
+\sin q\le S .
+\end{equation}
+
+\begin{lemma}\label{l:rest}
+Let \eqref{e:star} and \eqref{e:star2} hold. Then
+\begin{equation}\label{e:rest}
+\int_{D^c}(x-\chi)\sin\chi\dd\sigma\le U_k(t)+(1-k)\,t\,\E[\cos\theta]-\frac{\pi t^2}{2S}(\E\varsigma)^2 .
+\end{equation}
+Moreover $U_k(t)=\frac1\pi H_k(\chi_k(X))$ for $k>0$, and $U_0(t)=-\frac1\pi+\frac\pi2(\frac12-t)^2$.
+\end{lemma}
+\begin{proof}
+Let $\mu\in\R$. By Lemma~\ref{l:big} with $x+\mu$ in the place of $x$ we have on $D^c$
+\[
+(x-\chi)\sin\chi\le F_k(x+\mu)+(1-k)\cos\chi-\mu\sin\chi .
+\]
+Integrate this over $D^c$, where $d\sigma=\frac{dx}{2\pi}$, and use \eqref{e:closed}:
+\[
+\int_{D^c}(x-\chi)\sin\chi\dd\sigma\le\Phi(\mu)+(1-k)\,t\,\E[\cos\theta]-\mu t\,\E\varsigma,\qquad\Phi(\mu)=\frac1{2\pi}\int_{-X}^XF_k(x+\mu)\dd x .
+\]
+$\Phi$ is even, $\Phi(0)=U_k(t)$, and for $0\le\mu\le X$, since $\sin\chi_k$ is odd,
+\[
+\Phi'(\mu)=\frac{F_k(X+\mu)-F_k(\mu-X)}{2\pi}=\frac1{2\pi}\int_{\mu-X}^{\mu+X}\sin\chi_k(x)\dd x=\frac1{2\pi}\int_{X-\mu}^{X+\mu}\sin\chi_k(x)\dd x\le\frac{\mu S}\pi,
+\]
+because $\sin\chi_k$ is concave on $[0,\infty)$ and the last interval has the midpoint $X$. So $\Phi(\mu)\le U_k(t)+\frac{\mu^2S}{2\pi}$ for $|\mu|\le X$. Take $\mu=\pi t\,\E\varsigma/S$. This is allowed, because $|\E\varsigma|\le\sin q\le S$ and so $|\mu|\le\pi t\le\frac\pi2\le X$. This gives \eqref{e:rest}. For $k>0$ substitute $x=\chi+k\tan\chi$; then $(\frac k{\cos\chi}-\cos\chi)(1+\frac k{\cos^2\chi})=\frac{k^2}{\cos^3\chi}-\cos\chi$, and $\int_0^\chi\cos^{-3}=\frac12(\frac{\tan\chi}{\cos\chi}+A)$. So $\int_0^XF_k\dd x=H_k(\chi_k(X))$. For $k=0$ $\int_0^XF_0\dd x=-1+\frac12(X-\frac\pi2)^2$.
+\end{proof}
+
+\subsection{The estimate on the arc, and pairs of points}
+
+\begin{lemma}\label{l:arc}
+$\int_D(\theta-2\pi\sigma)\sin\theta\dd\sigma=t\,\E[\theta\sin\theta]-\frac\pi2t^2\,\E|\varsigma-\varsigma'|$, where $\varsigma$, $\varsigma'$ belong to two independent points of $D$.
+\end{lemma}
+\begin{proof}
+$\varsigma=\sin\theta$ is nondecreasing in $\sigma$. So $\iint_{D\times D}|\varsigma(\sigma)-\varsigma(\sigma')|\dd\sigma\dd\sigma'=2\int_D\varsigma(\sigma)[(\sigma+\frac t2)-(\frac t2-\sigma)]\dd\sigma=4\int_D\sigma\varsigma\dd\sigma$.
+\end{proof}
+
+\begin{lemma}\label{l:sum}
+Let \eqref{e:star} and \eqref{e:star2} hold. Put $P=\frac{\pi t}{2S}$, $\alpha=|\varsigma-\varsigma'|$, and $\ell(\theta)=\frac\theta{\sin\theta}-\frac{1-k}{1+\cos\theta}$ with $\ell(0)=\frac{1+k}2$. Then
+\begin{equation}\label{e:sum}
+\mathcal W\le U_k(t)+(1-k)\,t+t\sin^2q\,(\ell(q)-P)_++t\,\E\bigl[\tfrac12P\alpha^2-PS\alpha\bigr],
+\end{equation}
+and the last term is not positive.
+\end{lemma}
+\begin{proof}
+Add \eqref{e:rest} and Lemma~\ref{l:arc}. Since $\frac{\pi t^2}{2S}=tP$ and $\frac\pi2t^2=tPS$,
+\[
+\mathcal W\le U_k(t)+(1-k)\,t+t\,\bigl\{\E[\ell(\theta)\sin^2\theta]-P(\E\varsigma)^2-PS\,\E\alpha\bigr\};
+\]
+here we used $\theta\sin\theta-(1-k)(1-\cos\theta)=\ell(\theta)\sin^2\theta$. The function $\ell$ is even and nondecreasing on $(0,\frac\pi2]$. Indeed, $\frac k{1+\cos\theta}$ is nondecreasing, and the derivative of $\frac\theta{\sin\theta}-\frac1{1+\cos\theta}$ is $\frac{\cos\theta}{\sin^2\theta}(2\tan\frac\theta2-\theta)\ge0$. So $\ell(\theta)\sin^2\theta\le P\sin^2\theta+(\ell(q)-P)_+\sin^2q$ for $|\theta|\le q$. Since $\E\varsigma^2-(\E\varsigma)^2=\frac12\E\alpha^2$, \eqref{e:sum} follows. Finally $\alpha\le2\sin q\le2S$.
+\end{proof}
+
+\subsection{The diameter}
+
+\begin{lemma}\label{l:diam}
+Let \eqref{e:star} and \eqref{e:star2} hold, let $0\le\beta\le1$ and
+\begin{equation}\label{e:beta}
+\Gamma\beta\sin q\le P\,(S-\sin q).
+\end{equation}
+Then
+\begin{equation}\label{e:main5}
+\mathcal W-\Gamma\diam K\le U_k(t)+(1-k)\,t-\Gamma\Bigl[\frac{1-\beta}\pi+\beta t\Bigr]+t\sin^2q\,(\ell(q)-P)_+ .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By (Q1) $\diam K\ge\wb(K)=\frac1\pi$. The end points of $D$ have the distance $|\int_De^{i\theta}\dd\sigma|=t\,|\E e^{i\theta}|\ge t\,|\E e^{i\theta}|^2=t\,\E\cos(\theta-\theta')$, where $\theta$, $\theta'$ belong to two independent points of $D$. So $\diam K\ge\frac{1-\beta}\pi+\beta t\,\E\cos(\theta-\theta')$. With \eqref{e:sum} it remains to show that for $\theta,\theta'\in[-q,q]$
+\begin{equation}\label{e:pair}
+\mathcal M:=\tfrac12P\alpha^2-PS\alpha+\Gamma\beta\,(1-\cos(\theta-\theta'))\le0 .
+\end{equation}
+For $q=0$ this is clear. Let $q>0$, $\delta=\frac12|\theta-\theta'|$ and $\omega=\frac12|\theta+\theta'|$. Then $\omega+\delta\le q$, $\alpha=2\cos\omega\sin\delta$ and
+\[
+\mathcal M=2\sin\delta\,\bigl[P\cos^2\omega\sin\delta-PS\cos\omega+\Gamma\beta\sin\delta\bigr].
+\]
+For fixed $\delta$ the bracket is a convex function of $\cos\omega$, and $0\le\omega\le q-\delta$. So it suffices to consider $\omega=0$ and $\omega=q-\delta$. By \eqref{e:beta} $\Gamma\beta\le P(\frac S{\sin q}-1)$. For $\omega=0$ the bracket is at most $PS\frac{\sin\delta}{\sin q}-PS\le0$. For $\omega=q-\delta$ we have $\sin\delta=\sin q\cos\omega-\cos q\sin\omega$, so $\cos\omega-\frac{\sin\delta}{\sin q}=\cot q\sin\omega\ge0$, and the bracket is at most
+\[
+P\Bigl[(\cos^2\omega-1)\sin\delta-S\Bigl(\cos\omega-\frac{\sin\delta}{\sin q}\Bigr)\Bigr]=-P\,[\sin^2\omega\sin\delta+S\cot q\sin\omega]\le0 .\qedhere
+\]
+\end{proof}
+
+\subsection{The choice of the arc and of \texorpdfstring{$k$}{k}}\label{ss:path}
+\emph{(a) Which pairs $(t,q)$ occur.} Let $z_0$ be a lowest point of $K$, and let $\phi$ be normalized such that $-\pi\le\phi\le0$ before $z_0$ and $0\le\phi\le\pi$ after $z_0$. For $0\le q\le\frac\pi2$ the sets $\{|\phi|<q\}$ and $\{|\phi|\le q\}$ are arcs around $z_0$ (possibly empty or a point). Let $N(q-)$ and $N(q)$ be their lengths, $N(0-)=0$. The function $N$ is nondecreasing and right-continuous on $[0,\frac\pi2)$, $N(q-)$ is its limit from the left, $N(\frac\pi2)>0$, and $N(0)<\frac12$, because an edge is shorter than the rest of $\partial K$. \emph{If $t>0$ and $N(q-)\le t\le N(q)$, then there is a $q$-admissible arc of length $t$.} Indeed, $\{|\phi|\le q\}$ arises from $\{|\phi|<q\}$ by adding the edges with $\phi=\pm q$; so there is an arc $D\ni z_0$ of length $t$ between these two sets. After $D$ we have $\phi\ge0$ and $|\phi|\ge q$, so $\phi\ge q$, and in the same way $\phi\le-q$ before $D$.
+
+\emph{(b) A path.} Let $k_2=k(1.2)=0.2377\ldots$, $t_2=t(1.2)=0.4233\ldots$ and $q_2=0.746$. For $0<k<1$ let $q_{\min}(k)$ be the smallest $q\in[0,\frac\pi2]$ with \eqref{e:star}. As $(\frac\pi2-q)\tan q$ increases strictly from $0$ to $1$ on $[0,\frac\pi2)$, this is the solution of $(\frac\pi2-q)\tan q=1-k$, and \eqref{e:star} holds exactly for $q\ge q_{\min}(k)$. For $k\ge1$ let $q_{\min}(k)=0$. The function $q_{\min}$ is continuous and nonincreasing. We consider the following path in the $(t,q)$-plane, with a number $k$ at each of its points (where two pieces with different $k$ meet, either may be used):
+\begin{itemize}
+\item[I:] $t=0.372$, $q$ decreases from $\frac\pi2$ to $q_2$, $k=1-(\frac\pi2-q)\tan q$ ($k=0$ for $q=\frac\pi2$);
+\item[II:] $q=q_2$, $t$ increases from $0.372$ to $t_2$, $k=k_2$;
+\item[III:] $t=t_2$, $q$ decreases from $q_2$ to $q_{\min}(k_2)$, $k=k_2$;
+\item[IV:] $\chi$ decreases from $1.2$ to $0.7$, $t=t(\chi)$, $k=k(\chi)$, $q=q_{\min}(k(\chi))$;
+\item[V:] $q=0$, $t$ increases from $t(0.7)=0.4774\ldots$ to $\frac12$, $k=1$.
+\end{itemize}
+By Lemma~\ref{l:Vt} $t$ does not decrease and $q$ does not increase along the path. As $k(0.7)>1$ by (P1) below, $q=0$ at the end of IV. The condition \eqref{e:star} holds at every point of the path; for $q=q_2$, $k=k_2$ see (P1).
+
+\emph{(c) The point of $K$ on the path.} Let $N(\frac\pi2)>0.372$, and let $(t(r),q(r))$, $0\le r\le1$, run through the path from $(0.372,\frac\pi2)$ to $(\frac12,0)$. The set $\{r:t(r)<N(q(r))\}$ contains $0$. Let $r_0$ be its supremum, $t_0=t(r_0)$ and $q_0=q(r_0)$. There are $r_n\le r_0$ in this set with $r_n\to r_0$; then $q(r_n)\ge q_0$ and $q(r_n)\to q_0$, and since $N$ is right-continuous (for $q_0=\frac\pi2$ we have $q(r_n)=q_0$), $t_0\le N(q_0)$. In particular $r_0<1$, because $t(1)=\frac12>N(0)$. For $r>r_0$ we have $t(r)\ge N(q(r))$. If $q(r)=q_0$ for some $r>r_0$, then $q=q_0$ on $[r_0,r]$, and $r\downarrow r_0$ gives $t_0\ge N(q_0)$. Otherwise $q(r)<q_0$ for all $r>r_0$, and $r\downarrow r_0$ gives $t_0\ge N(q_0-)$. By (a) there is a $q_0$-admissible arc of length $t_0$. \emph{So for every $K$ with $N(\frac\pi2)>0.372$ there is a point $(t,q)$ of the path with a $q$-admissible arc $D$ of length $t\le\frac12$.} We use this arc and the number $k$ of this point.
+
+\emph{(d) Statements that are proved by a program.} See Section~\ref{s:comp}. Here $S$, $P$ and $\ell$ are formed with the given $t$, $q$, $k$.
+\begin{itemize}
+\item[(P1)] $0.475<t(0.7)<0.48$, $k(0.7)>1$, $0.423<t_2<0.424$. For every $\chi\in[0.7,1.2]$ there is a number $\hat q$ that satisfies \eqref{e:star} for $k=k(\chi)$ and, with $t=t(\chi)$, $S=\sin\chi$,
+\begin{equation}\label{e:hat}
+\hat q<\chi,\qquad\ell(\hat q)<P,\qquad\Gamma\sin\hat q<P\,(S-\sin\hat q).
+\end{equation}
+For $\chi=1.2$ the number $q_2$ satisfies \eqref{e:star} and \eqref{e:hat}.
+\item[(P3)] Let $t=0.372$, $q_2\le q\le1.5607$ and $k=1-(\frac\pi2-q)\tan q$. Then $q<\chi_k(X)$, and for some $\beta\in[0,1]$ with \eqref{e:beta} the right side of \eqref{e:main5} is negative.
+\item[(P4)] The same is true for $q=q_2$, $k=k_2$ and $0.372\le t\le t_2$.
+\item[(P5)] $1-(\frac\pi2-q)\tan q\le5\cdot10^{-5}$ for $1.5607\le q<\frac\pi2$; $\frac\pi2-1+5\cdot10^{-5}<0.186\,\pi$; $U_0(0.372)+0.372+10^{-4}<\frac\Gamma\pi$; $\frac\pi8-\frac1\pi<\frac\Gamma\pi$; $U_1(0.475)<0.475\,\Gamma$.
+\end{itemize}
+
+\subsection{Proof of the inequality}
+Let $L(K)=1$. We prove \eqref{e:W}, with strict inequality except possibly in one case.
+
+\emph{Case 1: $N(\frac\pi2)\le0.372$.} Take $q=\frac\pi2$, $D=\{|\phi|\le\frac\pi2\}$, $t=N(\frac\pi2)$ and $k=0$. Then \eqref{e:star} reads $0\le0$, $\chi_0(X)=\frac\pi2$ since $X\ge\frac\pi2$, $S=1$, $P=\frac{\pi t}2$ and $\ell(\frac\pi2)=\frac\pi2-1$. By \eqref{e:main5} with $\beta=0$
+\[
+\mathcal W-\Gamma\diam K\le U_0(t)+t+t\Bigl(\frac\pi2-1-\frac{\pi t}2\Bigr)_+-\frac\Gamma\pi,\qquad U_0(t)=-\frac1\pi+\frac\pi2\Bigl(\frac12-t\Bigr)^2 .
+\]
+If $t\le1-\frac2\pi$, then $U_0(t)+t+t(\frac\pi2-1-\frac{\pi t}2)=\frac\pi8-\frac1\pi<\frac\Gamma\pi$ by (P5). If $1-\frac2\pi<t\le0.372$, the positive part is $0$, and $U_0(t)+t$ has the derivative $1-\pi(\frac12-t)>0$; so $U_0(t)+t\le U_0(0.372)+0.372<\frac\Gamma\pi$ by (P5).
+
+\emph{Case 2: $N(\frac\pi2)>0.372$.} We use the point $(t,q)$, the arc $D$ and the number $k$ from Section~\ref{ss:path}(c).
+
+\emph{Piece \textup{I}, $q\ge1.5607$.} By (P5) $0\le k\le5\cdot10^{-5}$. For $q=\frac\pi2$ we have $k=0$ and $S=1$. For $q<\frac\pi2$ let $y=\frac\pi2-q$; then $k=1-y\cot y>0$ and
+\[
+q+k\tan q=\frac\pi2-y+(1-y\cot y)\cot y=\frac\pi2-\frac{y-\sin y\cos y}{\sin^2y}<\frac\pi2\le X ;
+\]
+so $q<\chi_k(X)$. Hence \eqref{e:star2} holds. The brackets in the definitions of $F_k$ and $F_0$ differ by $k\cos\chi\le k$; so $U_k(t)\le U_0(t)+k$. Moreover $\ell(q)\le\ell(\frac\pi2)=\frac\pi2-1+k<0.186\,\pi=\frac{\pi t}2\le P$. So \eqref{e:main5} with $\beta=0$ gives $\mathcal W-\Gamma\diam K\le U_0(0.372)+k+0.372-\frac\Gamma\pi<0$ by (P5).
+
+\emph{Piece \textup{I}, $q_2\le q\le1.5607$, and piece \textup{II}.} By (P3) and (P4) \eqref{e:star2} holds, and \eqref{e:main5} gives $\mathcal W<\Gamma\diam K$.
+
+\emph{Piece \textup{III}.} Here $t=t_2$, $k=k_2$ and $q\le q_2$. As $X=\pi(1-t(1.2))=1.2+k_2\tan1.2$, we have $\chi_k(X)=1.2$ and $S=\sin1.2$. By (P1) \eqref{e:hat} holds for $q_2$, and then for all smaller $q$, because $q$, $\ell(q)$ and $\Gamma\sin q-P(S-\sin q)$ are nondecreasing in $q$. So \eqref{e:star2} holds, $\beta=1$ is allowed in Lemma~\ref{l:diam}, $(\ell(q)-P)_+=0$, and by Lemma~\ref{l:rest} and Lemma~\ref{l:Vt}
+\[
+\mathcal W-\Gamma\diam K\le U_k(t)+(1-k)\,t-\Gamma t=V(1.2)-\Gamma\,t(1.2)<0 .
+\]
+
+\emph{Piece \textup{IV}.} Here $t=t(\chi)$, $k=k(\chi)$ and $q=q_{\min}(k)$. Again $X=\chi+k\tan\chi$, $\chi_k(X)=\chi$ and $S=\sin\chi$. The number $\hat q$ of (P1) satisfies \eqref{e:star}, so $q\le\hat q$, and \eqref{e:hat} holds for $q$ as well. As before, with $\beta=1$,
+\begin{equation}\label{e:IV}
+\mathcal W-\Gamma\diam K\le V(\chi)-\Gamma\,t(\chi)\le0,\qquad\text{and}\ <0\ \text{ for }\chi\ne\chi_D .
+\end{equation}
+
+\emph{Piece \textup{V}.} Here $q=0$, $k=1$ and $t>0.475$. The arc $D$ is a segment with $\theta=0$; so $\diam K\ge t$, and \eqref{e:sum} gives $\mathcal W\le U_1(t)$. By Lemma~\ref{l:Fk} $F_1\ge0$, so $U_1(t)$ decreases in $t$, and $\mathcal W\le U_1(0.475)<0.475\,\Gamma\le\Gamma\diam K$ by (P5).
+
+So \eqref{e:W} holds in all cases, and $|s-b|\le\frac\Gamma{2\pi}\diam K=C_D\diam K$ for every planar convex body. As $\diam K\le2R$, also $|s-b|\le2C_DR$.
+
+\subsection{The body \texorpdfstring{$K_D$}{K(D)}}
+
+\begin{lemma}\label{l:KD}
+$K_D$ lies in the disc of radius $\frac12t_D$ around the midpoint of its chord; so $\diam K_D=t_D=2R(K_D)$. Moreover $\mathcal W(K_D)=\Gamma\,t_D$.
+\end{lemma}
+\begin{proof}
+Let the midpoint of the chord be $0$ and $k=k_D$. On the arc $dz=-(\cos\chi,\sin\chi)\,(1+\frac k{\cos^2\chi})\frac{d\chi}{2\pi}$, and $z=(\mp\frac12t_D,0)$ for $\chi=\pm\chi_D$. Integration gives
+\[
+2\pi z(\chi)=\Bigl(-\sin\chi-kA(\chi),\ \frac k{\cos\chi_D}-\frac k{\cos\chi}+\cos\chi-\cos\chi_D\Bigr).
+\]
+So $\frac{d}{d\chi}|z|^2$ has the sign of
+\[
+\cos\chi\,(\sin\chi+kA)-\sin\chi\Bigl(\frac k{\cos\chi_D}-\frac k{\cos\chi}+\cos\chi-\cos\chi_D\Bigr)=\sin\chi\,\Bigl\{k\Bigl[\frac{A\cos\chi}{\sin\chi}+\frac1{\cos\chi}\Bigr]-\Bigl(\frac k{\cos\chi_D}-\cos\chi_D\Bigr)\Bigr\}.
+\]
+Let $0<\chi\le\chi_D$. As $A\ge\sin\chi$, $\{\dots\}$ is at least $k(\cos\chi+\frac1{\cos\chi})-0.314\ge2k_D-0.314>0$; here $\frac{k_D}{\cos\chi_D}-\cos\chi_D=0.3133\ldots$. So $|z|$ increases on $[0,\chi_D]$, and by symmetry $|z|\le\frac12t_D$ on the whole arc. The end points of the chord have the distance $t_D$.
+
+Take for $D$ the chord, so $\theta=0$. On the arc $x=\chi+k\tan\chi$ with $k=k_D$, so $\chi=\chi_k(x)$, and $X=\pi(1-t_D)$. By \eqref{e:split}, \eqref{e:closed} and Lemma~\ref{l:Fk}
+\[
+\mathcal W=\int_{D^c}[(x-\chi)\sin\chi-(1-k)\cos\chi]\dd\sigma+(1-k)\int_{D^c}\cos\chi\dd\sigma=U_k(t_D)+(1-k)\,t_D=V(\chi_D)=\Gamma t_D .\qedhere
+\]
+\end{proof}
+
+So both inequalities of Theorem~\ref{t:sb}(b) are equalities for $K_D$, and the constants cannot be improved.
+
+\subsection{All cases of equality}
+Let $|s-b|=C_D\diam K$. Scale and rotate $K$ such that $L(K)=1$ and $b-s$ is a positive multiple of $e_2$. Then $\mathcal W=\Gamma\diam K$, and by the proof above only piece IV with $\chi=\chi_D$ is possible. So there is a $q$-admissible arc $D$ of the length $t_D$, with $k=k_D$, $q=q_{\min}(k_D)$, $S=\sin\chi_D$ and $\beta=1$, and all estimates that lead to \eqref{e:IV} are equalities.
+
+\emph{1. $\theta$ is constant on $D$.} By \eqref{e:hat} $\Gamma\sin q<P(S-\sin q)$. If $\theta\ne\theta'$ (then $q>0$ and $\delta>0$), then in the proof of Lemma~\ref{l:diam} the bracket is negative for $\omega=0$ and for $\omega=q-\delta$, because now $\Gamma<P(\frac S{\sin q}-1)$; by convexity it is negative for all $\omega\in[0,q-\delta]$, and $\mathcal M<0$. So equality requires $\theta=\theta'$ for almost all pairs of points of $D$.
+
+\emph{2. $\theta=0$ on $D$.} Let $\theta=\theta_0$ on $D$. In the proof of Lemma~\ref{l:sum} the braces are equal to $(\ell(\theta_0)-P)\sin^2\theta_0$, and $\ell(\theta_0)\le\ell(q)<P$. In \eqref{e:IV} this term is estimated by $0$; so $\theta_0=0$, and $D$ is a horizontal segment.
+
+\emph{3. The arc.} Now $\varsigma=0$ on $D$, so $\mu=0$ in the proof of Lemma~\ref{l:rest}, and equality there means $(x-\chi)\sin\chi-(1-k)\cos\chi=F_k(x)$ for almost all points of $D^c$. By Lemma~\ref{l:big} the points with $|\chi|>\frac\pi2$ belong to at most two values of $x$; for the others $\chi=\chi_k(x)$ by Lemma~\ref{l:Fk}. So $\phi=\pi+\chi_k(x)$ for almost all $\sigma\in D^c$, $x=2\pi(\sigma-\frac12)$.
+
+By 2 and 3 $\partial K$ and $\partial K_D$ have the same tangent angle as a function of the arc length; so $K$ is a translate of $K_D$. If $|s-b|=2C_DR$, then equality holds in $|s-b|\le C_D\diam K\le2C_DR$; so $K$ is similar to $K_D$, too. This completes the proof of Theorem~\ref{t:sb}(b).\qed
+
+\section{The centroid and the circumcentre: mean width}\label{s:go}
+In this section we prove Theorem~\ref{t:go}. Points are written $(x,y)$. Let $m=G_*/L(K_*)$, so $C_*=\pi m$; the existence of the solution $(G_*,\tau_*,\gamma_*)$ of \eqref{e:three} is shown in Section~\ref{ss:kstar}. By (Q1) we have to prove that
+\begin{equation}\label{e:claim6}
+|g-o|\le m\,L(K),\qquad\text{with equality only for the bodies similar to }K_* .
+\end{equation}
+
+\subsection{Normalization and contact points}
+
+\begin{lemma}\label{l:A1}
+Let $h>0$, and let $\varphi$ be a nonincreasing function on $(0,h]$ such that $z\varphi(z)$ is bounded. Then $\int_0^h(z-\frac{2h}3)\,z\varphi(z)\dd z\le0$.
+\end{lemma}
+\begin{proof}
+$(z-\frac{2h}3)z$ is $\le0$ for $z\le\frac{2h}3$ and $\ge0$ afterwards; so $(z-\frac{2h}3)z\varphi(z)\le(z-\frac{2h}3)z\varphi(\frac{2h}3)$. The integral of the right side is $\varphi(\frac{2h}3)(\frac{h^3}3-\frac{h^3}3)=0$.
+\end{proof}
+
+\begin{corollary}[Minkowski, Radon]\label{c:MR}
+If the heights of a planar convex body fill the interval $[y_0,y_0+h]$, then its centroid has a height $\le y_0+\frac{2h}3$.
+\end{corollary}
+\begin{proof}
+Let $w(z)$ be the length of the section at the height $y_0+z$. As $w$ is concave and $\ge0$ on $[0,h]$, $w(z)/z$ does not increase. Use Lemma~\ref{l:A1} with $\varphi(z)=w(z)/z$.
+\end{proof}
+
+Let $K$ be a planar convex body. We may assume that $R(K)=1$, $o(K)=0$ and $g(K)=(0,G)$ with $G>0$. Let $L=L(K)$. We have to show that $G\le mL$. By Lemma~\ref{l:lin} $L\ge4$; so $G<4m$ implies $G<mL$. \emph{From now on let $G\ge4m=0.33548\ldots$.} In particular $3G>1$.
+
+\emph{Contact points.} Let $Q=\conv(K\cap S^1)$; by Lemma~\ref{l:contact} $0\in Q$. The point $-e_2$ is not in $K$: otherwise the heights of $K$ fill an interval $[-1,h_1]$ with $h_1\le1$, and Corollary~\ref{c:MR} gives $G\le\frac{2h_1-1}3\le\frac13<4m$. Let $t_0\in[0,1)$ be the largest number with $z_0:=-t_0e_2\in Q$. This is a boundary point, but not an extreme point of $Q$, because the extreme points of $Q$ lie in $K\cap S^1$. So $z_0$ lies between two extreme points $p\ne q$ of $Q$, which belong to $K\cap S^1$. The line $pq$ is not vertical, since otherwise $-e_2\in\{p,q\}$. Let $p$ be the point with the positive first coordinate. Then
+\[
+p=(\cos\psi,-\sin\psi),\qquad q=(-\cos\chi,\sin\chi),\qquad\psi,\chi\in(-\tfrac\pi2,\tfrac\pi2).
+\]
+The line $pq$ meets the vertical axis at the height $-\frac{\sin(\psi-\chi)}{\cos\psi+\cos\chi}=-t_0\le0$. So $\chi\le\psi$. The reflection $(x,y)\mapsto(-x,y)$ changes $(\psi,\chi)$ into $(-\chi,-\psi)$; so we may assume $\psi\ge-\chi$. Altogether $|\chi|\le\psi<\frac\pi2$. Put
+\[
+S=\sin\psi\in[0,1),\qquad c=\sin\chi\in[-S,S],\qquad n=\tfrac12(\psi-\chi)\in[0,\psi].
+\]
+The arc from $p$ to $q$ over the top has the length $\pi+2n$; so $|p-q|=2\cos n$. If the two points are antipodal, then $\chi=\psi$ and $n=0$.
+
+\emph{The top height.} Let $Y\le1$ be the largest and $y_0$ the smallest height of $K$. As $y_0\le-S$, Corollary~\ref{c:MR} gives $G\le\frac13(2Y+y_0)\le\frac13(2Y-S)$. So
+\begin{equation}\label{e:Y}
+Y\ge\tfrac12(3G+S),\qquad S\le2Y-3G\le2-3G .
+\end{equation}
+Since $3G>1>S$, this gives $Y>S\ge|c|$.
+
+\emph{Cutting along $pq$.} Let $H$ be the set of the points on or above the line $pq$, and $H^-$ the set of the points on or below it. For $G'>\frac13$, $\tau\ge0$ and a planar convex body $K'$ put
+\[
+\cJ_{G',\tau}(K')=\int_{K'}(y-G')\dd x\dd y-\tau L(K').
+\]
+Since $g(K)$ has the height $G$,
+\begin{equation}\label{e:JG}
+\cJ_{G,\tau}(K)=-\tau L(K)\qquad\text{for every }\tau\ge0 .
+\end{equation}
+
+\begin{lemma}\label{l:cut}
+Let $G'>\frac13$ and $\tau\ge0$. Then $K\cap H$ is a planar convex body that contains $p$ and $q$ and has the largest height $Y$, and $\cJ_{G',\tau}(K)\le\cJ_{G',\tau}(K\cap H)$. The inequality is strict if $K\not\subset H$.
+\end{lemma}
+\begin{proof}
+$\DD\cap H^-$ is bounded by $[p,q]$ and by the arc from $q$ over the bottom to $p$, on which the angle runs from $\pi-\chi\ge\frac\pi2$ to $2\pi-\psi\le2\pi$. So the heights in $\DD\cap H^-$ are at most $\max\{c,-S\}=c$. A point of $K$ of the height $Y>c$ lies therefore in $H$, and not on the line $pq$. So $K\cap H$ contains a triangle, and its largest height is $Y$. If $K\not\subset H$, then $K\cap H^-$ is a convex body. Its heights fill an interval $[y_1,c]$ with $y_1\le-S$, and by Corollary~\ref{c:MR} its centroid has a height $\le\frac{2c-S}3<\frac13<G'$. So $\int_{K\cap H^-}(y-G')<0$. Moreover $L(K\cap H)\le L(K)$.
+\end{proof}
+
+\emph{The classes $\cK(\chi)$.} Fix $\psi\in[0,\frac\pi2)$ and $Y\in(S,1]$. For $-\psi\le\chi\le\psi$ let $q_\chi=(-\cos\chi,\sin\chi)$, let $H_\chi$ be the set of the points on or above the line $pq_\chi$, and let $\cK(\chi)$ be the set of all compact convex sets $K'\subset\DD\cap H_\chi$ with $p,q_\chi\in K'$ and with the largest height $Y$. They contain a triangle; so they are convex bodies. For our $K$ we have $K\cap H\in\cK(\chi)$. A body in $\cK(\chi)$ need not have the circumradius $1$, and its centroid is arbitrary.
+
+\begin{lemma}\label{l:coord}
+Let $K'\in\cK(\chi)$, and put $\xi(y)=\max\{x:(x,y)\in K'\}$ for $-S\le y\le Y$ and $\eta(y)=-\min\{x:(x,y)\in K'\}$ for $c\le y\le Y$. Then $\xi$ and $\eta$ are concave and continuous, $\xi(-S)=\cos\psi$, $\eta(c)=\cos\chi$, $\xi(y),\eta(y)\le\sqrt{1-y^2}$, $\xi+\eta\ge0$, and
+\begin{multline*}
+\cJ_{G',\tau}(K')=\int_{-S}^Y\bigl[(y-G')\xi-\tau\sqrt{1+\xi'^2}\bigr]\dd y+\int_c^Y\bigl[(y-G')\eta-\tau\sqrt{1+\eta'^2}\bigr]\dd y\\
++P_\chi-2\tau\cos n-\tau\bigl(\xi(Y)+\eta(Y)\bigr),\qquad P_\chi=-\int_{-S}^c(y-G')\,x_\chi(y)\dd y,
+\end{multline*}
+where $x_\chi$ is linear with $x_\chi(-S)=\cos\psi$ and $x_\chi(c)=-\cos\chi$ ($P_\chi=0$ if $c=-S$). For $\chi=\psi$ we have $P_\psi=\frac23S^2\sqrt{1-S^2}$ and $\cos n=1$.
+\end{lemma}
+\begin{proof}
+The heights in $\DD\cap H_\chi$ are $\ge-S$. A concave function on a compact interval is lower semicontinuous, and $\xi$, $\eta$ are upper semicontinuous because $K'$ is closed; so they are continuous, and absolutely continuous. At the height $-S$ the points of $\DD$ have $x\le\cos\psi$, at the height $c$ they have $x\ge-\cos\chi$; and $p,q_\chi\in K'$. If $c>-S$, the line $pq_\chi$ has a negative slope, so $H_\chi$ is given by $x\ge x_\chi(y)$ at the heights $y\in[-S,c]$, and $[p,q_\chi]\subset K'$; so $x_\chi$ is the left boundary there. The remaining parts of $\partial K'$ are the chord $[p,q_\chi]$ of length $2\cos n$ and the horizontal segment of length $\xi(Y)+\eta(Y)$ at the height $Y$. For $\chi=\psi$ the line passes through $0$, $x_\psi(y)=-y\cos\psi/S$ if $S>0$, and $P_\psi=\frac{\cos\psi}S\int_{-S}^S(y^2-G'y)\dd y=\frac23S^2\cos\psi$.
+\end{proof}
+
+\subsection{The dual bound}
+
+\begin{lemma}[one side]\label{l:dual}
+Let $\frac13<G<1$, $\tau>0$, $-1<s<Y\le1$, $x_0=\sqrt{1-s^2}$ and $a=G-s$. Let $\xi$ be concave and continuous on $[s,Y]$ with $\xi(s)=x_0$ and $\xi(y)\le\sqrt{1-y^2}$. Put
+\begin{itemize}
+\item if $s<G$: $\rho=\frac a2$, $y_1=G+\rho=\frac{3G-s}2$, $E=-\frac38a^2x_0$, and assume $y_1\le Y$;
+\item if $s\ge G$: $\rho=s-G$, $y_1=s$, $E=0$.
+\end{itemize}
+Let $-\tau\le\gamma_0\le0$ and define $\gamma$ on $[s,Y]$ by $\gamma=\gamma_0$ on $[s,y_1]$, $\gamma(y)=\gamma_0-\frac12[(y-G)^2-\rho^2]$ on $[y_1,e]$ and $\gamma(y)=-\tau y$ on $[e,Y]$, where one of the following modes is chosen:
+\begin{itemize}
+\item[(F)] $e=Y$; allowed if $\gamma(Y)\ge-\tau$;
+\item[(C)] $e=y_2:=G+\tau+\sqrt{(G+\tau)^2-G^2+\rho^2+2\gamma_0}$; allowed if the root is real and $y_1\le y_2\le Y$;
+\item[(A)] $e=s$, so $\gamma(y)=-\tau y$ on $[s,Y]$, $\gamma_0:=-\tau s$ and $E=0$; allowed if $s\ge G+\tau$.
+\end{itemize}
+Then $\int_s^Y\bigl[(y-G)\xi-\tau\sqrt{1+\xi'^2}\bigr]\dd y\le\cB-\gamma(Y)\xi(Y)$ with
+\begin{equation}\label{e:B}
+\cB:=E+\gamma_0x_0-\int_s^Y\sqrt{\tau^2-\gamma^2}\dd y+\int_e^Y(y-G-\tau)\sqrt{1-y^2}\dd y .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{$\gamma$ is continuous, and $-\tau\le\gamma\le0$.} There is no jump at $y_1$, because $(y_1-G)^2=\rho^2$. On $[y_1,e]$ $\gamma$ decreases, since $y\ge G$. In mode (F) $\gamma(Y)\ge-\tau$ is assumed. In mode (C) the equation $\gamma_0-\frac12[(y-G)^2-\rho^2]=-\tau y$ is $z^2-2\tau z-(2G\tau+\rho^2+2\gamma_0)=0$ with $z=y-G$, and $y_2$ belongs to its larger root; so there is no jump at $y_2$, and $\gamma(y_2)=-\tau y_2\ge-\tau$.
+
+For real $t$ the Cauchy--Schwarz inequality for the vectors $(\sqrt{\tau^2-\gamma^2},\gamma)$ and $(1,t)$ gives
+\begin{equation}\label{e:CS}
+\tau\sqrt{1+t^2}\ge\sqrt{\tau^2-\gamma^2}+\gamma t;\qquad\text{if }|\gamma|<\tau,\text{ equality holds only for }t=\frac\gamma{\sqrt{\tau^2-\gamma^2}} .
+\end{equation}
+Put $t=\xi'(y)$ and integrate; $-\int_s^Y\gamma\xi'\dd y=-\gamma(Y)\xi(Y)+\gamma_0x_0+\int_s^Y\gamma'\xi\dd y$. So the left side of the claim is at most
+\[
+\int_s^Y(y-G+\gamma')\,\xi\dd y-\int_s^Y\sqrt{\tau^2-\gamma^2}\dd y+\gamma_0x_0-\gamma(Y)\xi(Y).
+\]
+It remains to estimate the first integral. On $[s,y_1]$ (only if $s<G$) $\gamma'=0$. Put $z=y-s$ and $h=y_1-s=\frac32a$, so $G-s=\frac{2h}3$. The function $(\xi(s+z)-x_0)/z$ does not increase, because $\xi$ is concave. By Lemma~\ref{l:A1} $\int_s^{y_1}(y-G)(\xi(y)-x_0)\dd y\le0$. So the part of $[s,y_1]$ is at most $x_0\int_s^{y_1}(y-G)\dd y=\frac12x_0(\rho^2-a^2)=E$. On $[y_1,e]$ we have $y-G+\gamma'=0$. On $[e,Y]$ $\gamma'=-\tau$ and $y-G-\tau\ge0$, because $y\ge y_2\ge G+\tau$ in mode (C) and $y\ge s\ge G+\tau$ in mode (A); so $\xi$ may be replaced by $\sqrt{1-y^2}$.
+\end{proof}
+
+\begin{lemma}[both sides, $\chi=\psi$]\label{l:both}
+Let $\frac13<G<1$, $\tau>0$, $S=\sin\psi<1$ and $\frac12(3G+S)\le Y\le1$. Let $\gamma_r$ and $\gamma_l$ be functions as in Lemma~\ref{l:dual} for $s=-S$ and for $s=S$, and $\cB_r$, $\cB_l$ the corresponding numbers. Then for every $K'\in\cK(\psi)$
+\[
+\cJ_{G,\tau}(K')+\frac{\tau G}m\le W:=\cB_r+\cB_l+|\gamma_r(Y)-\gamma_l(Y)|\sqrt{1-Y^2}+\tfrac23S^2\sqrt{1-S^2}-2\tau+\frac{\tau G}m .
+\]
+\end{lemma}
+\begin{proof}
+The condition $y_1\le Y$ holds on both sides, because $\frac{3G\mp S}2\le\frac{3G+S}2\le Y$, and $S<Y$. Apply Lemma~\ref{l:dual} to $\xi$ and $\eta$ of Lemma~\ref{l:coord} and add. It remains to estimate the end terms $E'=-(\gamma_r(Y)+\tau)\xi(Y)-(\gamma_l(Y)+\tau)\eta(Y)$. The coefficients $\gamma_r(Y)+\tau$ and $\gamma_l(Y)+\tau$ are $\ge0$. As $\xi(Y),\eta(Y)\le\sqrt{1-Y^2}$ and $\xi(Y)+\eta(Y)\ge0$, also $|\xi(Y)|,|\eta(Y)|\le\sqrt{1-Y^2}$. If $\gamma_r(Y)\ge\gamma_l(Y)$, then
+\[
+E'=-(\gamma_l(Y)+\tau)(\xi(Y)+\eta(Y))-(\gamma_r(Y)-\gamma_l(Y))\,\xi(Y)\le(\gamma_r(Y)-\gamma_l(Y))\sqrt{1-Y^2}.
+\]
+In the other case exchange the two sides.
+\end{proof}
+
+So if the body $K$ of the last subsection has $\chi=\psi$ and if $W<0$ for one choice of $\tau$, $\gamma_r$, $\gamma_l$, then $-\tau L=\cJ_{G,\tau}(K)\le\cJ_{G,\tau}(K\cap H)<-\tau G/m$, that is, $L>G/m$.
+
+\begin{lemma}[the case $\tau=0$]\label{l:tau0}
+For $G'>\frac13$ and $-1<s<1$ put
+\[
+\cR(s)=\begin{cases}-\frac38(G'-s)^2\sqrt{1-s^2}+\int_{(3G'-s)/2}^1(y-G')\sqrt{1-y^2}\dd y&\text{if }s<G',\\[2pt]\int_s^1(y-G')\sqrt{1-y^2}\dd y&\text{if }s\ge G'.\end{cases}
+\]
+If $K'\in\cK(\chi)$ and $Y\ge\frac12(3G'+S)$, then $\int_{K'}(y-G')\dd x\dd y\le\cR(-S)+\cR(c)+P_\chi$, where $P_\chi$ is formed with $G'$.
+\end{lemma}
+\begin{proof}
+In Lemma~\ref{l:coord} take $\tau=0$. For $s\in\{-S,c\}$ with $s<G'$ the point $y_1=\frac{3G'-s}2$ is $\le\frac{3G'+S}2\le Y$, and the last proof gives $\int_s^{y_1}(y-G')\xi\dd y\le-\frac38(G'-s)^2\sqrt{1-s^2}$. For $y\ge\max\{y_1,s\}\ge G'$ use $\xi\le\sqrt{1-y^2}$, and extend the integral to $1$.
+\end{proof}
+
+\subsection{The body \texorpdfstring{$K_*$}{K*}}\label{ss:kstar}
+\emph{How it is found} (this is not used in the proof). Suppose that $K$ maximizes $G/L$ and lies above the diameter $[-1,1]\times\{0\}$ of $\DD$. If a boundary arc is moved by a normal displacement $\nu$, then $\int_K(y-G)$ changes by $\int(y-G)\nu\dd\sigma$ and $L$ by $\int\kappa\nu\dd\sigma$, where $\kappa$ is the curvature. As $g(K)$ has the height $G$, $G/L$ is stationary only if $\int(y-G)\nu\dd\sigma=\tau\int\kappa\nu\dd\sigma$ with $\tau=G|K|/L$; this is the third equation in \eqref{e:three}. So $\kappa=(y-G)/\tau$ on an arc that can move freely. For $y<G$ this is impossible; there the boundary is a segment from $(\pm1,0)$. A rotation of the segment about $(\pm1,0)$ gives the condition $\int_0^{y_1}(y-G)\,y\dd y=0$, that is, $y_1=\frac32G$. With $\gamma=\tau\xi'/\sqrt{1+\xi'^2}$ the equation of the arc is $\gamma'=-(y-G)$. So we get the function $\gamma$ of \eqref{e:gam}, and it is an optimal choice in Lemma~\ref{l:dual}.
+
+\emph{The function $\cB_*$.} Let $\mathcal O$ be the open set of all $(G,\tau,\gamma_0)$ with $G,\tau>0$, $-\tau<\gamma_0<0$, a positive radicand of $y_2=G+\tau+\sqrt{(G+\tau)^2-\frac34G^2+2\gamma_0}$, and $y_1=\frac32G<y_2<1$. For these triples let $\gamma$ and $\xi$ be the functions of \eqref{e:gam}, $r_0=\sqrt{\tau^2-\gamma_0^2}$ and
+\[
+\cB_*(G,\tau,\gamma_0)=2\Bigl[\gamma_0-\tfrac38G^2-\tfrac32Gr_0-\int_{y_1}^{y_2}\sqrt{\tau^2-\gamma^2}\dd y+\int_{y_2}^1(y-G-2\tau)\sqrt{1-y^2}\dd y\Bigr]-2\tau .
+\]
+This is $2\cB-2\tau$ with the number $\cB$ of Lemma~\ref{l:dual} for $s=0$, $Y=1$ in mode (C), because $\sqrt{\tau^2-(\tau y)^2}=\tau\sqrt{1-y^2}$. Let $\kappa_0=\xi(y_2)-\sqrt{1-y_2^2}$, $\mathcal A=2\int_0^1\xi\dd y$ and $\Lambda=2+2\int_0^1\sqrt{1+\xi'^2}\dd y$.
+
+\begin{lemma}\label{l:Bstar}
+On $\mathcal O$ we have $\partial\cB_*/\partial\gamma_0=2\kappa_0$, $\partial\cB_*/\partial\tau=-\Lambda$ and $\partial\cB_*/\partial G=-\mathcal A+2(y_2-\frac34G)\kappa_0$. If $\kappa_0=0$, then $K=\{(x,y):0\le y\le1,|x|\le\xi(y)\}$ is a planar convex body, $\mathcal A=|K|$, $\Lambda=L(K)$ and $\cB_*=\cJ_{G,\tau}(K)$.
+\end{lemma}
+\begin{proof}
+Let $w=\sqrt{1-y_2^2}$ and $N_0=y_2-G-\tau>0$. The number $z=y_2-G$ is the larger root of $z^2-2\tau z-(2G\tau+\frac14G^2+2\gamma_0)=0$. So $\partial y_2/\partial\gamma_0=1/N_0$, $\partial y_2/\partial\tau=y_2/N_0$ and $\partial y_2/\partial G=(y_2-\frac34G)/N_0$. As $\gamma(y_2)=-\tau y_2$, the two terms of $\frac12\cB_*$ that come from the moving end $y_2$ add up to $-[\tau w+(y_2-G-2\tau)w]\,\partial y_2=-N_0w\,\partial y_2$. On $[0,y_2]$ we have $\xi'=\gamma/\sqrt{\tau^2-\gamma^2}$ and $\sqrt{1+\xi'^2}=\tau/\sqrt{\tau^2-\gamma^2}$. Hence
+\begin{align*}
+\tfrac12\partial_{\gamma_0}\cB_*&=1+\tfrac32G\frac{\gamma_0}{r_0}+\int_{y_1}^{y_2}\xi'\dd y-w=\xi(y_2)-w,\\
+\tfrac12\partial_\tau\cB_*&=-1-\int_0^{y_2}\sqrt{1+\xi'^2}\dd y-2\int_{y_2}^1\sqrt{1-y^2}\dd y-y_2w=-\tfrac12\Lambda,
+\end{align*}
+because $2\int_{y_2}^1\sqrt{1-y^2}\dd y+y_2w=\int_{y_2}^1(1-y^2)^{-1/2}\dd y$. On $[y_1,y_2]$ $\partial\gamma/\partial G=y-\frac34G$; the end $y_1=\frac32G$ gives $+\frac32r_0$, which cancels the derivative $-\frac32r_0$ of the third term. So
+\[
+\tfrac12\partial_G\cB_*=-\tfrac34G+\int_{y_1}^{y_2}\xi'\,(y-\tfrac34G)\dd y-\int_{y_2}^1\sqrt{1-y^2}\dd y-(y_2-\tfrac34G)\,w .
+\]
+By partial integration the first integral is $(y_2-\frac34G)\xi(y_2)-\frac34G\,\xi(y_1)-\int_{y_1}^{y_2}\xi\dd y$, and $\int_0^{y_1}\xi\dd y=\frac34G(1+\xi(y_1))$, since $\xi$ is linear on $[0,y_1]$. This gives the third formula.
+
+Let $\kappa_0=0$. On $[0,y_2]$ $\gamma$ does not increase, and $t\mapsto t/\sqrt{\tau^2-t^2}$ increases; so $\xi'$ does not increase, and $\xi'(y_2-)=-y_2/w$ is the slope of the circle at $y_2$. So $\xi$ is concave on $[0,1]$, $\xi(1)=0$, and $K$ is convex. All inequalities in the proof of Lemma~\ref{l:dual} are equalities for $\xi$ ($s=0$, $Y=1$): in \eqref{e:CS} because of $\xi'=\gamma/\sqrt{\tau^2-\gamma^2}$, also on $[y_2,1]$, and in the estimate of the first integral because $\xi$ is linear on $[0,y_1]$ and $\xi=\sqrt{1-y^2}$ on $[y_2,1]$. The end term is $0$. The formula of Lemma~\ref{l:coord} (with $\psi=\chi=0$, $Y=1$) holds for $K$ too; it only uses that $K$ lies between the graphs of $-\xi$ and $\xi$. So $\cB_*=2\cB-2\tau=\cJ_{G,\tau}(K)$.
+\end{proof}
+
+\emph{The system.} On $\mathcal O$ the equations \eqref{e:three} are equivalent to $F=0$ with
+\begin{equation}\label{e:F}
+F=\Bigl(\frac{\partial\cB_*}{\partial\gamma_0},\ \cB_*-\tau\frac{\partial\cB_*}{\partial\tau},\ \cB_*-G\frac{\partial\cB_*}{\partial G}\Bigr).
+\end{equation}
+Indeed, the first equation in \eqref{e:three} is $\kappa_0=0$, that is, $F_1=0$. If $\kappa_0=0$, then $\cB_*=\int_Ky-G|K|-\tau L(K)$ by Lemma~\ref{l:Bstar}; so $F_2=\int_Ky-G|K|$ and $F_3=\int_Ky-\tau L(K)$. As $K$ is symmetric, $F_2=0$ means $g(K)=(0,G)$, and then $F_3=0$ means $G|K|=\tau L(K)$. At a solution $\cB_*=-\tau L(K)$.
+
+\begin{itemize}
+\item[(R0)] There is a box $\mathcal X\subset\mathcal O$ with half-widths $10^{-15}$ and a centre near
+\[
+(0.42665687144034,\ 0.12385920269795,\ -0.04999619110195)
+\]
+in which $F$ has exactly one zero $(G_*,\tau_*,\gamma_*)$. At this point $m:=-G_*\tau_*/\cB_*$ satisfies $|\pi m-0.26349020013107|\le9\cdot10^{-15}$.
+\end{itemize}
+This is proved by a program with Krawczyk's test \cite{Kra,Moo}; see Section~\ref{s:comp}. The zero is the solution in Theorem~\ref{t:go}, and $m=G_*/L(K_*)$, since $\cB_*=-\tau_*L(K_*)$. We do not claim that \eqref{e:three} has no other solution.
+
+\begin{lemma}\label{l:Kstar}
+$o(K_*)=0$ and $R(K_*)=1$. So $|g(K_*)-o(K_*)|=G_*=m\,L(K_*)$, and there is equality in \eqref{e:claim6} for the bodies similar to $K_*$.
+\end{lemma}
+\begin{proof}
+Let $\xi_*$ be the function $\xi$ for $(G_*,\tau_*,\gamma_*)$ and $f_1(y)=\sqrt{1-y^2}-\xi_*(y)$ on $[0,y_2]$; so $f_1(0)=f_1(y_2)=0$. As $t\mapsto t/\sqrt{1-t^2}$ increases, $f_1'=-\frac y{\sqrt{1-y^2}}-\frac\gamma{\sqrt{\tau_*^2-\gamma^2}}$ has the sign of $f_2(y)=-\gamma(y)-\tau_*y$. We have $f_2(0)=-\gamma_*>0$. On $[0,y_1]$ $f_2$ is linear, and $f_2(y_1)=0.04999\ldots-0.12385\ldots\cdot0.63998\ldots<-0.029$. On $[y_1,y_2]$ $f_2$ is convex, $f_2(y_1)<0$ and $f_2(y_2)=0$; so $f_2<0$ on $[y_1,y_2)$. Hence $f_1$ first increases and then decreases, and $f_1\ge0$. So $K_*\subset\DD$. As $(\pm1,0)\in K_*$, Lemma~\ref{l:contact} gives $o(K_*)=0$ and $R(K_*)=1$. The rest follows from the definitions.
+\end{proof}
+
+\subsection{Reduction to antipodal contact points}
+
+\begin{lemma}\label{l:anti}
+Let $G'\ge4m$, $0\le\tau\le\frac12$, $0\le S=\sin\psi<1$ and $\frac12(3G'+S)\le Y\le1$. Let $-\psi\le\chi_0\le\psi$ and $\psi-\chi_0\le0.4$. Then $\cJ_{G',\tau}(K')\le\sup\{\cJ_{G',\tau}(K''):K''\in\cK(\psi)\}$ for every $K'\in\cK(\chi_0)$.
+\end{lemma}
+\begin{proof}
+Write $\cJ$ for $\cJ_{G',\tau}$. \emph{Step 1: polygons.} Every $K'\in\cK(\chi_0)$ is a limit of polygons in $\cK(\chi_0)$; take the convex hulls of finite subsets of $K'$ that contain $p$, $q_{\chi_0}$ and a highest point of $K'$. By (Q3) $\cJ$ is continuous. So let $K'$ be a polygon, and let $N$ be the number of its vertices. For $\chi\in[\chi_0,\psi]$ let $\cP(\chi)$ be the set of the polygons in $\cK(\chi)$ with at most $N$ vertices. It is not empty, because it contains the triangle with the vertices $p$, $q_\chi$, $(0,Y)$. If $P_j\in\cP(\chi_j)$ and $\chi_j\to\chi$, then by (Q3) a subsequence converges to a polygon in $\cP(\chi)$. So $V(\chi)=\max\{\cJ(P):P\in\cP(\chi)\}$ exists, and $V$ is upper semicontinuous on $[\chi_0,\psi]$.
+
+\emph{Step 2: a derivative.} Let $\chi\in[\chi_0,\psi)$, $P\in\cP(\chi)$ and $\cJ(P)=V(\chi)$. Write $q=q_\chi$, $c=\sin\chi$ and $n=\frac12(\psi-\chi)\le0.2$. The points $p$, $q$ are vertices of $P$, and $[p,q]$ is an edge, because $P\subset H_\chi$. Let $T=(T_1,T_2)$ be the other neighbour of $q$. For small $\delta>0$ let $P_\delta$ be the polygon that arises from $P$ if the vertex $q$ is replaced by $q'=q_{\chi+\delta}$. For small $\delta$ it is convex, its vertices lie in $\DD$ and on or above the line $pq'$, and its largest height is $Y$, because $q$ is lower than $Y$. So $P_\delta\in\cP(\chi+\delta)$ and $V(\chi+\delta)\ge\cJ(P_\delta)$.
+
+Let $v=(\sin\chi,\cos\chi)$ be the tangent vector of $S^1$ at $q$, so $q'=q+\delta v+O(\delta^2)$, and let $\zeta\in(0,\pi)$ be the angle between $v$ and $T-q$. The union of $P$ and the triangle $qq'T$ is the union of $P_\delta$ and the triangle $pqq'$. The angle between $v$ and $p-q$ is half of the arc from $q$ to $p$ over the top, that is, $\frac\pi2+n$. So the triangle $pqq'$ has the area $\delta\cos^2n+O(\delta^2)$ and a centroid of the height $\frac{2c-S}3+O(\delta)$. The triangle $qq'T$ has the area $\frac12|q-T|\,\delta\sin\zeta+O(\delta^2)$ and a centroid of the height $\frac{2c+T_2}3+O(\delta)$. As $|p-q_\chi|=2\cos\frac{\psi-\chi}2$, the perimeter changes by $\delta(\sin n-\cos\zeta)+O(\delta^2)$. So the right derivative of $\cJ(P_\delta)$ at $\delta=0$ is
+\begin{equation}\label{e:der}
+\mathcal D=\cos^2n\,\frac{3G'+S-2c}3+\tau(\cos\zeta-\sin n)-\frac12|q-T|\sin\zeta\,\Bigl(G'-\frac{2c+T_2}3\Bigr).
+\end{equation}
+
+\emph{Step 3: $\mathcal D>0$.} We use $\cos^2n\ge0.9604$, $\sin n\le0.1987$ and $G'\ge4m>0.3354$. Let $z$ be a vertex of $P$ of the height $Y$. We have $T_2>c$, because a vertex of a convex polygon that is not lower than its two neighbours is a highest point; $p$ has the height $-S\le c$, and $q$ is not a highest point.
+
+\emph{(i) The angle $\zeta$.} $P$ lies in the angle between the directions $T-q$ and $p-q$; so the angle between $v$ and $z-q$ is at least $\zeta$. Among the points of $\DD$ of the height $Y$ this angle is largest for $(\sqrt{1-Y^2},Y)$, and there it is half of the arc from $q$ over the top to this point. So $\zeta\le\frac12(\pi-\chi-\arcsin Y)$. As $Y>S\ge|c|$, $\arcsin Y>\psi\ge|\chi|$. Hence $\zeta<\frac\pi2$ and $\cos\zeta>0$; and if $\chi\ge0$, then $\zeta<\frac\pi2-\chi$ and $\cos\zeta>c$.
+
+\emph{(ii) $c\ge G'$.} The last term of \eqref{e:der} is $\ge0$, since $T_2>c\ge G'$. The second one is $\ge0$, since $\cos\zeta>c>0.3354>\sin n$. The first one is positive, since $3G'+S-2c\ge3G'-c>3G'-1>0$.
+
+\emph{(iii) $c<G'$.} Put $a=G'-c$ and $h=T_2-c>0$, and let $\eps$ be the angle between $T-q$ and $e_2$; so $|q-T|=h/\cos\eps$. The last term of \eqref{e:der} is at least $-\frac{h(a-h/3)_+}{2\cos\eps}\ge-\frac{3a^2}{8\cos\eps}$. We claim that $\frac1{\cos\eps}\le\frac2{Y-c}$. If $T$ is not to the left of $q$, then $z-q$ makes with $e_2$ an angle that is at least $\eps$ and less than $\frac\pi2$; so $\frac1{\cos\eps}\le\frac{|z-q|}{Y-c}\le\frac2{Y-c}$. If $T$ is to the left of $q$, then $v$ points to the left, too, that is, $\chi<0$, and $\eps\le|\chi|$. From $|\chi|\le\psi$ and $\psi+|\chi|=\psi-\chi\le0.4$ we get $|\chi|\le0.2$; so $\frac1{\cos\eps}<1.03$, while $\frac2{Y-c}\ge\frac2{1.2}$. This proves the claim. Put $D_1=3G'+S-2c$. Then $Y-c\ge\frac12D_1$, and
+\[
+\mathcal D\ge0.3201\,D_1-\frac{3a^2}{2D_1}-0.1987\,\tau .
+\]
+The right side increases with $D_1$. If $c\le0$, then $D_1=3a+S+c\ge3a$ and $a\ge G'$; so $\mathcal D\ge(0.9603-0.5)\,G'-0.1987\,\tau$. If $0<c<G'$, then $D_1\ge3G'-c$, and with $x=\frac c{G'}$ the first two terms are at least $G'k_1(x)$, $k_1(x)=0.3201(3-x)-1.5\frac{(1-x)^2}{3-x}$. As $(1-x)(5-x)=(3-x)^2-4$, $k_1'(x)=-0.3201+1.5(1-\frac4{(3-x)^2})$ decreases on $[0,1]$; so $k_1\ge\min\{k_1(0),k_1(1)\}=0.4603$. In both cases $\mathcal D\ge0.4603\cdot0.3354-0.1987\cdot0.5>0.05$.
+
+\emph{Step 4: conclusion.} By Steps 2 and 3, for every $\chi\in[\chi_0,\psi)$ we have $V(\chi+\delta)>V(\chi)$ for all small $\delta>0$. Let $\chi'$ be the supremum of the $\chi\in[\chi_0,\psi]$ with $V(\chi)\ge V(\chi_0)$. As $V$ is upper semicontinuous, $V(\chi')\ge V(\chi_0)$. If $\chi'<\psi$, this contradicts $V(\chi'+\delta)>V(\chi')$. So $\chi'=\psi$ and $\cJ(K')\le V(\chi_0)\le V(\psi)$.
+\end{proof}
+
+\subsection{The ranges \texorpdfstring{$n\ge0.2$ and $G\ge0.42788$}{n at least 0.2 and G at least 0.42788}}
+In the next two propositions $K$ is normalized as above, with $G\ge4m$. The following two statements are proved by programs; see Section~\ref{s:comp}.
+\begin{itemize}
+\item[(R1)] Let $\cR$ and $P_\chi$ be formed with $G'=4m$, and let $\Theta(\psi,n)=\cR(-S)+\cR(c)+P_\chi$ with $\chi=\psi-2n$, $S=\sin\psi$, $c=\sin\chi$. Then $\Theta<0$ for all $\psi\in[0.2,\frac\pi2]$, $n\in[0.2,\psi]$ with $\sin\psi\le2-12m$.
+\item[(R2)] Let $\cR$ be formed with $G'=G_0:=0.42788$, and let $\Omega(S)=\cR(-S)+\cR(S)+\frac23S^2\sqrt{1-S^2}$. Then $\Omega(S)<0$ for $0\le S\le2-3G_0=0.71636$.
+\end{itemize}
+
+\begin{proposition}\label{p:n}
+$n<0.2$.
+\end{proposition}
+\begin{proof}
+Suppose $n\ge0.2$ and put $G'=4m$. By \eqref{e:Y} $S\le2-3G\le2-12m$ and $Y\ge\frac12(3G'+S)$. Lemma~\ref{l:cut} with $\tau=0$ and Lemma~\ref{l:tau0} give $0\le(G-G')|K|=\int_K(y-G')\le\int_{K\cap H}(y-G')\le\Theta(\psi,n)$, against (R1).
+\end{proof}
+
+\begin{proposition}\label{p:G0}
+$G<G_0=0.42788$.
+\end{proposition}
+\begin{proof}
+Suppose $G\ge G_0$. By Proposition~\ref{p:n} $\psi-\chi<0.4$. By \eqref{e:Y} $S\le2-3G_0$ and $\frac12(3G_0+S)\le Y\le1$. Lemmas~\ref{l:cut} and~\ref{l:anti}, both with $\tau=0$ and $G'=G_0$, and Lemma~\ref{l:tau0} with $\chi=\psi$ give $0\le(G-G_0)|K|=\int_K(y-G_0)\le\Omega(S)$, against (R2).
+\end{proof}
+
+Proposition~\ref{p:G0} says that $|g-o|<0.42788\,R$ for every planar convex body. The best constant $0.42787\ldots$ is due to Dutkevich and Scott \cite{Dut,Sco}; we do not need it.
+
+\subsection{Two ranges that are done by hand}
+From now on $4m\le G<0.42788$ and $n<0.2$.
+
+\begin{lemma}\label{l:small}
+If $S\le0.05$, then $Y\ge1.83\,G-0.84\,S$.
+\end{lemma}
+\begin{proof}
+Let $w(y)$ be the length of the section of $K$ at the height $y$, and $z=(z_1,Y)\in K$ a highest point. The points of $[p,z]$ and of $[q,z]$ at the height $S$ have the first coordinates
+\[
+\cos\psi-(\cos\psi-z_1)\frac{2S}{Y+S}\qquad\text{and}\qquad-\cos\chi+(z_1+\cos\chi)\frac{S-c}{Y-c}.
+\]
+Both numbers $\cos\psi-z_1$ and $z_1+\cos\chi$ are at most $2$, their sum is at most $2$, and the two quotients lie in $[0,\frac{2S}{Y+S}]$, because $c\ge-S$. If one of the two numbers is negative, its correction helps. So in all cases $w(S)\ge\cos\psi+\cos\chi-\frac{4S}{Y+S}\ge2\sqrt{1-S^2}-\frac{4S}{Y+S}$. By \eqref{e:Y} $Y\ge\frac12(3\cdot0.3354+S)>0.503+\frac S2$. The last bound for $w(S)$ decreases in $S$, and for $S=0.05$ it is greater than $1.99-\frac{0.2}{0.578}>1.6$.
+
+Put $\kappa=0.5425$ and $v(t)=w(S+t(Y-S))$, $0\le t\le1$. So $v$ is concave, $0\le v\le2$ and $v(0)\ge1.6$. \emph{We claim that $\int_0^1(t-\kappa)v(t)\dd t\le0$.} Let $k=(v(\kappa)-1.6)/\kappa\le0.4/\kappa$. By concavity $v(t)\ge1.6+kt$ for $t\le\kappa$ and $v(t)\le1.6+kt$ for $t\ge\kappa$; so the integral is at most $\Psi_1=\int_0^1(t-\kappa)\min\{1.6+kt,2\}\dd t$. If $k\le0.4$, then $\Psi_1=1.6(\frac12-\kappa)+k(\frac13-\frac\kappa2)\le-0.068+0.4\cdot0.0621<0$. If $0.4<k\le0.4/\kappa$, put $t_0=0.4/k\in[\kappa,1)$; then
+\[
+\Psi_1=1-2\kappa-0.4\int_0^{t_0}\Bigl(1-\frac t{t_0}\Bigr)(t-\kappa)\dd t=-0.085+0.4\Bigl(\frac{\kappa t_0}2-\frac{t_0^2}6\Bigr)\le-0.085+0.4\cdot\frac{3\kappa^2}8<-0.04 .
+\]
+The part of $K$ below the height $S$ contributes at most $0$ to $\int_K(y-S)$. So $(G-S)|K|\le\int_S^Y(y-S)w\dd y=(Y-S)^2\int_0^1tv\dd t\le\kappa(Y-S)^2\int_0^1v\dd t\le\kappa(Y-S)|K|$, and $Y\ge S+\frac{G-S}\kappa\ge1.8433\,G-0.8434\,S\ge1.83\,G-0.84\,S$, because $0.0133\,G>0.0034\,S$.
+\end{proof}
+
+\begin{lemma}\label{l:near1}
+If $S\ge0.93$, then $L>G/m$.
+\end{lemma}
+\begin{proof}
+Let $S=\cos\beta$ and $Y=\cos\omega$. Since $Y>S$, $0\le\omega<\beta\le\arccos0.93<0.3764$. Let $z=(z_1,\cos\omega)\in K$ be a highest point, $|z_1|\le\sin\omega$. By (Q2) $L\ge|p-q|+|q-z|+|z-p|$.
+
+\emph{(a) $q$ may be replaced by $-p$.} For $\chi\le\chi'\le\psi$ let $f(\chi')=|p-q_{\chi'}|+|q_{\chi'}-z|$ and $n'=\frac12(\psi-\chi')$, and let $\zeta'$ be the angle between $(\sin\chi',\cos\chi')$ and $z-q_{\chi'}$. Then $f'(\chi')=\sin n'-\cos\zeta'$. As in part (i) of the proof of Lemma~\ref{l:anti} $\zeta'\le\frac12(\pi-\chi'-\arcsin Y)$, and here $\arcsin Y=\frac\pi2-\omega$ and $\chi'=\psi-2n'=\frac\pi2-\beta-2n'$. So $\zeta'\le n'+\frac{\beta+\omega}2<0.58$ and $\cos\zeta'>0.83>\sin0.2\ge\sin n'$. Hence $f$ decreases, and $f(\chi)\ge f(\psi)$. As $|p-q_\psi|=2$, we get $L\ge2+h(z_1)$ with $h(x)=|(x,\cos\omega)+p|+|(x,\cos\omega)-p|$, $p=(\sin\beta,-\cos\beta)$.
+
+\emph{(b) $z_1$ may be replaced by $-\sin\omega$.} The function $h$ is convex. At $x=-\sin\omega$ the two distances are $2\sin\frac{\beta-\omega}2$ and $2\cos\frac{\beta-\omega}2$, and
+\[
+h'(-\sin\omega)=\frac{\sin\beta-\sin\omega}{2\sin\frac{\beta-\omega}2}-\frac{\sin\beta+\sin\omega}{2\cos\frac{\beta-\omega}2}=\cos\frac{\beta+\omega}2-\sin\frac{\beta+\omega}2>0 .
+\]
+So $h$ increases on $[-\sin\omega,\sin\omega]$, and with $\theta=\frac12(\beta-\omega)$ we get $L\ge2+2\sin\theta+2\cos\theta$.
+
+\emph{(c) An elementary inequality.} By \eqref{e:Y} $3G\le2Y-S=2\cos\omega-\cos\beta$, and $\frac1{3m}=\frac\pi{3C_*}<3.9744$. So it suffices to show that
+\[
+\Delta_1:=2+2\sin\theta+2\cos\theta-3.9744\,(2\cos\omega-\cos\beta)>0\qquad\text{for }\omega,\theta\ge0,\ \omega+2\theta=\beta\le0.3764 .
+\]
+Use $\sin\theta\ge\theta-\frac{\theta^3}6$, $\cos\theta\ge1-\frac{\theta^2}2$, $\cos\omega\le1-\frac{\omega^2}2+\frac{\omega^4}{24}$, $\cos\beta\ge1-\frac{\beta^2}2$, $\frac{\omega^4}{12}\le0.00168$ and $\frac{\beta^2}2-\omega^2=4\theta^2-\frac12(\omega-2\theta)^2$. This gives
+\[
+\Delta_1\ge0.0189+2\theta-\theta^2-\tfrac{\theta^3}3-3.9744\,\bigl[4\theta^2-\tfrac12(\omega-2\theta)^2\bigr].
+\]
+For $\theta\le0.1$ drop the square: $\Delta_1\ge0.0189+2\theta-16.9\,\theta^2-\frac{\theta^3}3$. This is concave, $0.0189$ at $\theta=0$ and greater than $0.04$ at $\theta=0.1$. For $0.1\le\theta\le0.1882$ we have $\omega\le0.3764-2\theta<2\theta$; so $(\omega-2\theta)^2\ge(4\theta-0.3764)^2$ and $4\theta^2-\frac12(4\theta-0.3764)^2\le-4\theta^2+1.5056\,\theta-0.0708$. With $\frac{\theta^3}3<0.0023$ we get $\Delta_1\ge0.2979-3.984\,\theta+14.897\,\theta^2$. This is positive for all $\theta$, since $3.984^2<15.88<17.75<4\cdot14.897\cdot0.2979$.
+\end{proof}
+
+\subsection{The remaining range}\label{ss:range}
+What remains is
+\begin{equation}\label{e:range}
+4m\le G<G_0,\quad0\le S<0.93,\quad\tfrac12(3G+S)\le Y\le1,\quad n<0.2,\quad Y\ge1.83\,G-0.84\,S\ \text{ if }S\le0.05 .
+\end{equation}
+For these triples $(S,G,Y)$ we choose $\tau\in(0,0.4)$ and functions $\gamma_r$, $\gamma_l$ in Lemma~\ref{l:both} such that $W\le0$. For $4m\le G\le G_0$ let $\tau(G)=\tau_*-0.3\,(G-G_*)$, and for $0\le S\le0.305$
+\[
+y_2^\pm(S,G)=G+\tau+\sqrt{(G+\tau)^2-G^2+\tfrac14(G\pm S)^2+2(\gamma_*\pm0.02\,S)},\qquad\tau=\tau(G).
+\]
+Let $W(S,G,Y)$ be the number $W$ of Lemma~\ref{l:both} for $\tau=\tau(G)$ and mode (C) on both sides with $\gamma_0=\gamma_*+0.02\,S$ on the right side ($s=-S$) and $\gamma_0=\gamma_*-0.02\,S$ on the left side ($s=S$). The following statements are proved by a program (Section~\ref{s:comp}):
+\begin{itemize}
+\item[(R3)] $W_1(G):=W(0,G,1)$ satisfies $W_1''<-4.7$ on $[4m,G_0]$.
+\item[(R4)] $\frac1S\frac{\partial W(S,G,1)}{\partial S}\le-0.04$ for $0<S\le0.305$, $4m\le G\le G_0$.
+\item[(R5)] $y_2^+>G+2\tau$ and $y_2^\pm<1$ for $0\le S\le0.305$, $4m\le G\le G_0$, $\tau=\tau(G)$.
+\end{itemize}
+
+\begin{lemma}\label{l:center}
+Let $4m\le G\le G_0$, $0\le S\le0.3$ and $y_2^+(S,G)\le Y\le1$. Then the choice just described is admissible, and $W(S,G,Y)\le0$, with equality only for $S=0$, $G=G_*$, $Y=1$.
+\end{lemma}
+\begin{proof}
+\emph{(a) Admissibility.} We have $0.1234<\tau(G)<0.1513$ and $-0.0561<\gamma_0<-0.0439$; so $-\tau<\gamma_0<0$. The function $2G\tau(G)+\tau(G)^2$ is concave in $G$, so its minimum on $[4m,G_0]$ is attained at an end; the values there are greater than $0.1209$. Let $\rho=\frac12(G\pm S)$. As $(G+\tau)^2-G^2=2G\tau+\tau^2$, the radicand is at least $\rho^2+0.1209-0.1122>\rho^2$. So $y_2^\pm>G+\tau+\rho>G+\rho=y_1$. The radicand is larger for the upper sign; so $y_2^-\le y_2^+\le Y$.
+
+\emph{(b) The dependence on $Y$.} Both functions $\gamma_r$, $\gamma_l$ end with $-\tau y$; so $\gamma_r(Y)=\gamma_l(Y)$, and $Y$ enters only through the upper limits: $W(S,G,Y)=W(S,G,1)-2\int_Y^1(y-G-2\tau)\sqrt{1-y^2}\dd y$. By (R5) the integrand is positive for $y\ge y_2^+$, $y<1$. So $W(S,G,Y)\le W(S,G,1)$, with equality only for $Y=1$.
+
+\emph{(c) $S=0$.} We have $W_1(G)=\cB_*(G,\tau(G),\gamma_*)+\tau(G)G/m$. At $G_*$ $\cB_*=-\tau_*L(K_*)$ and $G_*/m=L(K_*)$; so $W_1(G_*)=0$. By Lemma~\ref{l:Bstar} with $\kappa_0=0$
+\[
+W_1'(G_*)=-|K_*|+0.3\,L(K_*)-\frac{0.3\,G_*}m+\frac{\tau_*}m=-|K_*|+\frac{\tau_*L(K_*)}{G_*}=0
+\]
+by \eqref{e:three}. So (R3) gives $W_1(G)<0$ for $G\ne G_*$.
+
+\emph{(d) $S>0$.} By (R4) $W(S,G,1)<W_1(G)\le0$ for $0<S\le0.3$.
+\end{proof}
+
+The rest of the range is covered by the following statement; its proof is a computation in interval arithmetic with three variables (Section~\ref{s:comp}).
+\begin{itemize}
+\item[(R6)] Let $0\le S\le0.93$, $4m\le G\le G_0$, $\frac12(3G+S)\le Y\le1$, and suppose that neither ($S\le0.05$ and $Y<1.83\,G-0.84\,S$) nor ($S\le0.3$ and $Y\ge y_2^+(S,G)$). Then there are $\tau\in(0,0.4)$ and functions $\gamma_r$, $\gamma_l$ as in Lemma~\ref{l:both} with $W<0$.
+\end{itemize}
+
+\subsection{End of the proof of Theorem \ref{t:go}}
+Let $K$ be normalized as above, with $G\ge4m$. By Propositions~\ref{p:n}, \ref{p:G0} and Lemmas~\ref{l:small}, \ref{l:near1} we may assume \eqref{e:range}. Choose $\tau$, $\gamma_r$, $\gamma_l$ for the triple $(S,G,Y)$ by Lemma~\ref{l:center} if $S\le0.3$ and $Y\ge y_2^+(S,G)$, and by (R6) otherwise. Then $0<\tau<0.4$ and $W\le0$. By \eqref{e:JG}, Lemma~\ref{l:cut}, Lemma~\ref{l:anti} (with $G'=G$, $\chi_0=\chi$ and $K'=K\cap H$) and Lemma~\ref{l:both}
+\begin{equation}\label{e:chain}
+-\tau L=\cJ_{G,\tau}(K)\le\cJ_{G,\tau}(K\cap H)\le\sup_{K''\in\cK(\psi)}\cJ_{G,\tau}(K'')\le W-\frac{\tau G}m\le-\frac{\tau G}m .
+\end{equation}
+So $L\ge G/m$, that is, $|g-o|=G\le m\,L(K)$.
+
+\emph{Equality.} Let $G=mL$. In the cases that were excluded the inequality is strict; so \eqref{e:chain} applies, and all its inequalities are equalities. In particular $W=0$. By Lemma~\ref{l:center} and (R6) $S=0$, $G=G_*$ and $Y=1$. Then $\psi=\chi=0$, $p=(1,0)$, $q=(-1,0)$, $H$ is the upper half-plane, $\tau=\tau_*$, and $\gamma_r=\gamma_l=\gamma$ with the function \eqref{e:gam} for $(G_*,\tau_*,\gamma_*)$, followed by $-\tau_*y$ on $[y_2,1]$. By Lemma~\ref{l:cut} $K\subset H$; so $K\in\cK(0)$, and Lemma~\ref{l:both} holds for $K'=K$ with equality. Therefore Lemma~\ref{l:dual} holds with equality for the two boundary functions $\xi$, $\eta$ of $K$. As $|\gamma|<\tau_*$ on $[0,1)$, equality in \eqref{e:CS} gives $\xi'=\gamma(\tau_*^2-\gamma^2)^{-1/2}$ for almost all $y\in[0,1]$. With $\xi(0)=1$ this means $\xi=\xi_*$ on $[0,y_2]$, and then $\xi=\sqrt{1-y^2}=\xi_*$ on $[y_2,1]$. In the same way $\eta=\xi_*$. So $K=K_*$. We used a rotation, a reflection and a scaling at the beginning. Hence equality holds only for the bodies similar to $K_*$, and by Lemma~\ref{l:Kstar} it holds for them.\qed
+
+\section{The computations}\label{s:comp}
+The programs and their outputs are in the folder \texttt{code} that belongs to this paper. They use two kinds of rigorous arithmetic. In \emph{ball arithmetic} (Arb \cite{Joh}, used through the Python package python-flint) every number is a ball that contains the exact value, and a comparison is accepted only if it holds for the whole balls. In \emph{interval arithmetic in double precision} (one C++ program) the ends are moved outwards by one unit in the last place after every operation; only the arccosine, which the C library does not round correctly, is moved outwards by $10^{-14}$. So we assume that the error of the library function is smaller than this. Floating point numbers without error bounds are used only to find starting values and free parameters; the programs check that each choice is admissible, and every admissible choice gives a true inequality. All programs together run in less than half a minute on one processor.
+
+\subsection{The constants of Theorems \ref{t:bo} and \ref{t:sb}(a)}
+\prog{enclose\_partI.py} evaluates $m(k)$ and $L(K_k)$ in ball arithmetic, with closed formulas and an enclosure of the solution $\eta$ of \eqref{e:eta0}, and finds the zeros by bisection. The result is
+\begin{align*}
+k_R&=0.38900467694047509259\ldots,&k_w&=0.77724677512827049370\ldots,&C_w&=0.23788257399577\ldots,\\
+\varphi_w&=0.90824286216434859637\ldots,&C_w'&=0.05790233889496523487\ldots .
+\end{align*}
+The proofs of the two theorems do not depend on this program.
+
+\subsection{The statements \textup{(P1)}--\textup{(P5)}}
+\prog{cert\_N121\_plane\_diam.py} uses ball arithmetic with $100$ bits. It works on intervals that are slightly larger than those in the text.
+
+(P1), (P2). By \eqref{e:kt} $\pi t=\mathcal N/\mathcal Q$ with $\mathcal N=\sin\chi\tan\chi+(\pi-\chi)A$ and $\mathcal Q=A+\tan\chi$. The range of $\chi$ is bisected until the required signs are certain; for (P1) a floating point number is taken for $\hat q$. In the inequality with $\Gamma$ the upper bound $\Gamma_2$ is used. For $\chi=1.02531212$ the quotient $V/t$ is $0.254958347144\ldots$; this gives $\Gamma>\Gamma_1$, and with $V/t<\Gamma_2$ on $[1.02531,1.025314]$ we get $C_D=0.0405778812\ldots$.
+
+(P3), (P4). $q$ (or $t$) runs through intervals that are bisected until the right side of \eqref{e:main5} is negative on the whole interval. $S=\sin\chi_k(X)$ is enclosed by the signs of $\chi+k\tan\chi-X$ at two points. The number $\beta$ is the lower end of an enclosure of $P(\frac S{\sin q}-1)/\Gamma_2$, cut off to $[0,1]$; as $\Gamma<\Gamma_2$, it satisfies \eqref{e:beta}. In the term $-\Gamma[\dots]$ and in (P5) $\Gamma$ is replaced by a lower bound. The program treats $983$ intervals for (P3) and $29$ for (P4), including those that were divided further. In (P5) $U_1(0.475)=0.11170134\ldots$ and $0.475\,\Gamma>0.1211$.
+
+\subsection{The statements \textup{(R0)}--\textup{(R5)}}
+\prog{cert\_N121\_centroid.py} and \prog{cert\_N121\_ds.py} use ball arithmetic with $80$ bits.
+
+(R0). The map $F$ of \eqref{e:F} is evaluated at the centre of $\mathcal X$ with a rigorous integrator. Its derivative is enclosed on $\mathcal X$ by sums over $400$ subintervals with balls that contain the integrands. Then Krawczyk's test is applied: if $x_0$ is the centre of a closed box $\mathcal X$, $M$ a matrix, and $F'(\mathcal X)$ an entrywise enclosure of the derivatives, and if $x_0-MF(x_0)+(I-MF'(\mathcal X))(\mathcal X-x_0)$ lies in the interior of $\mathcal X$, then $F$ has exactly one zero in $\mathcal X$ \cite{Kra,Moo}. On $\mathcal X$ we have $y_1=0.63998\ldots$ and $y_2=0.80848\ldots$.
+
+(R1), (R2). With $r=\sqrt{1-y^2}$ all integrals have closed forms,
+\begin{equation}\label{e:closedforms}
+\int_y^1\sqrt{1-t^2}\dd t=\tfrac12(\arccos y-yr),\qquad\int_y^1t\sqrt{1-t^2}\dd t=\tfrac13r^3,
+\end{equation}
+and $P_\chi$ is the integral of the product of two linear functions. For (R1) the square $0.2\le\psi,n\le1.5708$ is divided until $\Theta<0$ is certain on every box ($2097$ boxes, including those that were divided further); boxes with $n\ge\psi$ or $\sin\psi>2-12m$ are left out; if a box meets $c=G'$, both formulas for $\cR(c)$ are tested. In (R2) the margin is small at $S=0$: $\Omega(0)=-1.0008\ldots\cdot10^{-5}$. The program proves $\Omega''<-0.30$ on $[0,0.1]$; as $\Omega'(0)=0$, $\Omega<0$ there. On $[0.0999,0.71635]$ it proves $\Omega<-0.0016$ by the mean value form, and the last interval is treated separately.
+
+(R3)--(R5). For fixed $G$, $\tau$ and $s<G$ let $\cB(s,\gamma_0)$ be the number \eqref{e:B} in mode (C) with $Y=1$, $r_0=\sqrt{\tau^2-\gamma_0^2}$, $a=G-s$, $x_0=\sqrt{1-s^2}$, and
+\begin{align*}
+\mathcal N(s,\gamma_0)&=x_0+\frac{3a}2\,\frac{\gamma_0}{r_0}+\int_{y_1}^{y_2}\frac{\gamma\dd y}{\sqrt{\tau^2-\gamma^2}}-\sqrt{1-y_2^2},&\mathcal Q(s,\gamma_0)&=\int_{y_1}^{y_2}\frac{\tau^2\dd y}{(\tau^2-\gamma^2)^{3/2}}.
+\end{align*}
+As in the proof of Lemma~\ref{l:Bstar}, where now $\partial\gamma/\partial s=-\frac a4$ on $[y_1,y_2]$ and $\partial y_1/\partial s=-\frac12$, one finds
+\begin{align*}
+\partial_{\gamma_0}\cB&=\mathcal N,&\partial_s\cB&=-\frac{\gamma_0s}{x_0}+ax_0+\frac{3a^2}8\Bigl(\frac s{x_0}+\frac{\gamma_0}{r_0}\Bigr)+r_0-\frac a4\,\mathcal N,\\
+\partial_{\gamma_0}\mathcal N&=\frac{3a}2\,\frac{\tau^2}{r_0^3}+\mathcal Q,&\partial_s\mathcal N&=-\frac s{x_0}-\frac{\gamma_0}{r_0}-\frac a4\,\mathcal Q .
+\end{align*}
+Since $W(S,G,1)=\cB(-S,\gamma_*+0.02S)+\cB(S,\gamma_*-0.02S)+\frac23S^2\sqrt{1-S^2}-2\tau+\frac{\tau G}m$, this gives a formula for $\frac1S\frac{\partial W}{\partial S}$. It contains three quotients of the form $0/0$ at $S=0$. They are evaluated without division by a small number: with $\gamma_{r,l}=\gamma_*\pm0.02S$ and $r_{r,l}=\sqrt{\tau^2-\gamma_{r,l}^2}$ we have $\frac1S(r_l-r_r)=\frac{0.08\,\gamma_*}{r_l+r_r}$, and the difference quotients of $\gamma_0/r_0$ and of $\mathcal N$ are replaced by enclosures of the derivatives on the whole interval. As functions of $y$ the integrand of $\mathcal N$ is concave and the one of $\mathcal Q$ is convex, because $\gamma\le0$ is concave in $y$; so each integral lies between its trapezoidal and its midpoint sum. The rectangle of (R4) and (R5) is covered by $2867$ boxes in $(S,G)$; the largest upper bound for $\frac1S\frac{\partial W}{\partial S}$ is $-0.049$. In (R3) $40$ intervals suffice, and $W_1''\le-4.788$.
+
+\subsection{The statement \textup{(R6)}}
+\prog{cert\_N121\_centroid\_boxes.cpp} uses interval arithmetic in double precision. The variables are $S$, $u=1-\frac12(3G+S)\ge0$ and $\lambda\in[0,1]$ with $Y=1-u(1-\lambda)$; so $G=\frac13(2-S-2u)$, and $\lambda=0$, $1$ are the smallest and the largest $Y$. The range is divided into boxes. On every box $\tau$, the two numbers $\gamma_0$ and the two modes of Lemma~\ref{l:dual} are constant; they come from a search in floating point. The program then checks on the whole box that $0<\tau<0.4$, that the modes are admissible, and that $W<0$. The integrals $\int\sqrt{\tau^2-\gamma^2}\dd y$ are bounded from below by trapezoidal sums with six subintervals; this is correct, because on $[y_1,e]$ $\gamma\le0$ is a concave function of $y$, and $\gamma\mapsto\sqrt{\tau^2-\gamma^2}$ is increasing and concave for $-\tau\le\gamma\le0$. The other integrals have the closed forms \eqref{e:closedforms}. Without the term $|\gamma_r(Y)-\gamma_l(Y)|\sqrt{1-Y^2}$ the bound is a $C^1$ function of $(S,u,\lambda)$, and it is estimated by its value at the centre of the box and an enclosure of its gradient. In the remaining term the difference is enclosed in the same way, and $\sqrt{1-Y^2}$ is replaced by its value at the smallest $Y$ of the box. If a box meets $S=G$, both formulas for the left side ($s<G$ and $s\ge G$) are tested. A box is left out only if it lies completely in one of the two excluded sets or outside of $4m\le G\le G_0$. (In the direction of $S$ such a box may reach over the end $0.05$ or $0.3$ by less than $10^{-14}$; these points belong also to the next strip of boxes, which begins at this end.) All comparisons with $G$ and $Y$ have a margin of $10^{-9}$ on the safe side, and the boxes cover $G\ge4m-10^{-10}$, while $4m$ is known up to $10^{-11}$. The program treats $19386$ boxes; $10388$ of them form the cover, the others were divided further.
+
+\subsection{Tests}
+The following tests are not used in the proofs. For $K_D$, computed as a polygon with $8000$ vertices from the definitions of $s$, $b$ and the diameter (\prog{test\_bodies.py}), $|s-b|/\diam K=0.040577880$. Searches among convex hulls of finitely many points, without any assumption on the structure, came close to the seven constants and never above them.
+
+\section{Open questions}
+For the five points and the four sizes of Table~\ref{tab} nothing is open in the plane. In dimension $d\ge3$ a part of the corresponding table is open; see \cite{Five,N121}. For example, for $d\ge4$ the sharp constant in $|g-o|\le C\diam K$ is not known. Two questions on the plane remain.
+\begin{itemize}
+\item Is there a proof of Theorem~\ref{t:go} without a computation with several variables?
+\item Is there a simpler description of one of the constants $k_R$, $k_w$, $\varphi_w$, $\varphi_D$ and $C_*$ than the equations given here?
+\end{itemize}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{CFG}
+H.~T. Croft, K.~J. Falconer and R.~K. Guy, \emph{Unsolved Problems in Geometry}, Problem Books in Mathematics, Springer-Verlag, New York, 1991.
+
+\bibitem{Dut}
+Yu.~G. Dutkevich, \emph{Deviation of the centroid of a convex figure from the center of the circumscribed disk}, Mat. Zametki \textbf{19} (1976), no.~2, 161--164 (Russian); English transl., Math. Notes \textbf{19} (1976), no.~2, 97--99, DOI 10.1007/BF01098739.
+
+\bibitem{Egg}
+H.~G. Eggleston, \emph{The centroid and circumcentre of a plane convex set}, Compositio Math. \textbf{21} (1969), 125--136.
+
+\bibitem{Iva}
+Curated by Paata Ivanisvili, \emph{The Steiner point, the centroid and the boundary centroid of a convex body: sharp width bounds}, companion preprint, 2026.
+
+\bibitem{Five}
+Curated by Paata Ivanisvili, \emph{Sharp bounds for the distances between five centres of a convex body}, companion preprint, 2026.
+
+\bibitem{N121}
+Curated by Paata Ivanisvili, \emph{Other size functionals and other pairs of centres (Croft--Falconer--Guy A25 in general)}, problem sheet N121 of a collection of open problems found in the papers of F.~Nazarov, December 2026, with the folders \texttt{targets/centres-planar-table}, \texttt{targets/centres-table-complete} and \texttt{targets/centres-planar-mean-width}.
+
+\bibitem{Joh}
+F. Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), no.~8, 1281--1292, DOI 10.1109/TC.2017.2690633.
+
+\bibitem{Kra}
+R. Krawczyk, \emph{Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken}, Computing \textbf{4} (1969), no.~3, 187--201, DOI 10.1007/BF02234767.
+
+\bibitem{Lin}
+J. Linhart, \emph{Kantenl\"angensumme, mittlere Breite und Umkugelradius konvexer Polytope}, Arch. Math. (Basel) \textbf{29} (1977), 558--560, DOI 10.1007/BF01220452.
+
+\bibitem{Moo}
+R.~E. Moore, \emph{A test for existence of solutions to nonlinear systems}, SIAM J. Numer. Anal. \textbf{14} (1977), no.~4, 611--615, DOI 10.1137/0714040.
+
+\bibitem{MRTY}
+S. Myroshnychenko, D. Ryabogin, K. Tatarko and V. Yaskin, \emph{The sharp bound on the distance between the centers of mass of a convex body and its boundary}, preprint, arXiv:2611.11635 (2026).
+
+\bibitem{NRY}
+F. Nazarov, D. Ryabogin and V. Yaskin, \emph{On the maximal distance between the centers of mass of a planar convex body and its boundary}, Discrete Comput. Geom. \textbf{73} (2025), no.~4, 1016--1036, DOI 10.1007/s00454-024-00650-0; arXiv:2305.15646.
+
+\bibitem{Sch}
+R. Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd ed., Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014, DOI 10.1017/CBO9781139003858.
+
+\bibitem{Sco}
+P.~R. Scott, \emph{Centre of gravity and circumcentre of a convex body in the plane}, Quart. J. Math. Oxford Ser. (2) \textbf{40} (1989), 111--117, DOI 10.1093/qmath/40.1.111.
+
+\end{thebibliography}
+
+\end{document}

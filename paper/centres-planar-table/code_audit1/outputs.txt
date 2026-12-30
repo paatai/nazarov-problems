@@ -1,0 +1,60 @@
+Curated by Paata Ivanisvili
+
+Outputs of the programs of paper audit 1 (run again at the merge, 30 December 2026)
+
+== theorem1_constants.py
+kR 0.38900467694 kw 0.777246775128 Cw 0.237882573996
+U(.3368) 1.056457 U(.3889) 0.9314769 U(.39) 0.9289012 acos(.3368) 1.22728
+hulls: R 0.3889962  mean width 0.2377937
+['4.06e-5', '2.47e-32', '2.98e-6']
+
+== digits_section_7_1.py
+k_R  0.38900467694047509259332781
+k_w  0.7772467751282704937002669
+C_w  0.2378825739957766403242
+phi_w 0.90824286216434859637115015
+C_w' 0.057902338894965234878753621
+C(0) by quadrature minus closed form 1.2e-35 eta>k/2: True
+g,o mean width, best hull of diameter and cap: 0.263329
+
+== section4_formulas.py
+Lemma 4.1, max error: 9.18709552877317e-15 clockwise: True
+(4.14) max rel. error 5.12e-16  (4.15) 6.04e-15  J''<=0: 0  min rhs/(claimed lower bound) 1.00075
+
+== theorem2_constants.py
+phi_w 0.908242862164 J_w 0.72762225 C_w' 0.057902338895
+phi_D 1.025312118 C_D 0.04057788123052 B 0.43173848 a 2.8098159
+w |s-b|/wbar 0.05790234 |s-b|/length of the lower edge 0.040072883
+D |s-b|/wbar 0.05700819 |s-b|/length of the lower edge 0.040577881
+
+== KD_polygon.py
+4000 vertices: 0.0405778783 sum of exterior angles/2pi 1.000000
+4001 vertices: 0.0405778783 sum of exterior angles/2pi 1.000000
+
+== P1_P3_P4_grids.py
+P3 max of the right side ((np.float64(-0.0017331430884891391), np.float64(0.00011680956975552986)), np.float64(1.5607))
+P4 max ((np.float64(-0.001963346722701649), np.float64(0.9634700035544608)), np.float64(0.372))
+P1 smallest margin (np.float64(0.00772232888667837), np.float64(1.2))
+
+== P2_grid.py
+max D on [0.7,1.02531] -1.645e-6  min D on [1.025314,1.2] 1.461e-6  max V/t between 0.2549583471441  V/t(1.02531212) 0.2549583471441
+
+== theorem3_R1_R5.py
+G* 0.42665687144034 tau* 0.12385920269795 gamma* -0.04999619110195 C* 0.263490200131073 y1,y2 0.63998531 0.80848604 L 5.087028255 |K| 1.476772802
+R1 max Theta (np.float64(-0.014558759867248243), np.float64(1.457082728226838), np.float64(0.2))
+R2 max Omega (np.float64(-1.0008298869990107e-05), np.float64(0.0))
+R3 max W1'' -6.630200564905486  W1(G*) 0.0  max W1 -3.9000724316728963e-07
+R4 max W_S/S (np.float64(-0.09604518739524046), np.float64(0.305), np.float64(0.42788))
+R5 min y2+ -(G+2tau) 0.077848412149784  max y2 0.9605372316529339
+
+== R6_random_points.py
+250 points, largest min W: (np.float64(-0.008724102393910013), 0.8913857706100868, 0.3623782081863455, 0.9900256102562836)
+
+== search_hulls.cpp
+b,o/R     best 0.38756390  constant 0.38900468  quotient 0.996296 
+b,o/diam  best 0.19370561  constant 0.19450234  quotient 0.995904 
+b,o/w     best 0.23709097  constant 0.23788257  quotient 0.996672 
+s,b/w     best 0.05781415  constant 0.05790234  quotient 0.998477 
+s,b/diam  best 0.04048584  constant 0.04057788  quotient 0.997732 
+s,b/R     best 0.08096407  constant 0.08115576  quotient 0.997638 
+g,o/w     best 0.26244945  constant 0.26349020  quotient 0.996050 

@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+
+accepted 10388, divided 8998, smallest half-width in S 0.000313, reach over 0.05: -0.01, over 0.3: 5.05e-15, left out in the next strip: 0
+Parts 3, 4 on S in [0,0.93]: proved, 19386 boxes, 0 failures

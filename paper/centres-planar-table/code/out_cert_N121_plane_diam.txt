@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+
+Gamma >= [0.254958347144 +/- 1.02e-13]   C_D >= [0.0405778812305 +/- 2.32e-14]   C_D <= [0.0405778812394 +/- 1.97e-14]
+P1 proved, 63 intervals
+P1 at chi = 1.2 with q2 proved
+P2, D < 0 up to 1.02531 proved, 73 intervals
+P2, D > 0 from 1.025314 proved, 85 intervals
+P3, t = 0.372 proved, 983 intervals
+P4, q = q2, k = k(1.2) proved, 29 intervals
+P5, U_1(0.475) = [0.11170134 +/- 9.03e-10]   0.475*Gamma >= [0.12110521 +/- 4.90e-9]
+q2 = [0.74600000 +/- 3e-13]   k(1.2) = [0.23777415 +/- 3.40e-9]   t(1.2) = [0.42335263 +/- 4.97e-9]
+all parts proved

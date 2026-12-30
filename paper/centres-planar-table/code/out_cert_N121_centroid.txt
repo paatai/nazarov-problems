@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+Part 0: True  G* [0.426656871440 +/- 3.41e-13]  tau* [0.123859202698 +/- 4.78e-14]  g* [-0.0499961911020 +/- 4.87e-14]  C = [0.26349020013107 +/- 8.87e-15]
+Part 1: True 40 intervals, second derivative <= -4.788
+Part 2: True 2867 boxes, W_S/S <= -0.049
+Part 5: True 2097 boxes
+all parts proved

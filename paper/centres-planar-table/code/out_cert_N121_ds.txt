@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+Om(0) = [-1.0008299e-5 +/- 1.31e-13]  Om'(0) = [+/- 1.24e-23]  Om''(0) = [-0.323255 +/- 2.45e-7]
+Om''<0 on [0,.1]: True max -0.302
+Om<0 on [.0999,.71635]: True max -0.0016116668561337926
+last piece: upper bound [-0.049 +/- 1.76e-4] True
+all parts proved
