@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 2, 30 December 2026, 00:55 PT).
 
+**30 December 2026, 07:16 PT: note on a later paper.** Dated note in Section 5: the positive solutions are described by folded combs and conformal embeddings of them; for complex ones nothing changes (`paper/cauchy-combs`, Theorem 1.6, version 1.1, final). One reference added; no theorem and no proof changed. `main.tex` md5 c87d61502b4913ad3a8f5a67ca75dee2 (before: 5dc02be74da0a5cc054fc86e73e64686), `main.pdf` 10 pages.
+
 "Complex measures with vanishing Cauchy transform: a criterion, and the atoms of the solutions". 10 pages (version 1: 9), 15 references, `amsart`. Target: `targets/cauchy-transform-zero-3`. Merged by paper auditor 1. History: `REVISIONS.md`.
 
 | | |

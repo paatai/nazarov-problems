@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**30 December 2026, 07:16 PT: note on a later paper.** Dated note in Section 11.3: all positive solutions are described by folded combs and conformal embeddings of them; this is not a condition on a given set and a given weight (`paper/cauchy-combs`, Theorem 1.6, version 1.1, final). One reference added; no theorem and no proof changed. `main.tex` md5 6970d4baeaab718e3e74b2cddaeb1b50 (before: e37e78b21a82ef271b2b0ce6d8f4d45c), `main.pdf` 20 pages.
+
 **22 December 2026, 19:35 PT: outdated status sentences corrected.** Sections 1.4 and 11.2 now say, in dated notes, that the structure theorem holds for all complex measures without atoms (`paper/pv-cauchy-structure`, Theorem 1 and Corollary 1.1(a)). New reference [16]; the later references have moved by one. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. `main.tex` md5 `e37e78b21a82ef271b2b0ce6d8f4d45c`, `main.pdf` md5 `8b2404a567f3cd9a1286c8162f35c049`, 20 pages. The text before (commit 807d3bcb): `main.tex` md5 `53e35a025eb21bfa4fbf6594fbcc3894`, `main.pdf` md5 `9218e9526fd998a2cfe0b38429ce876a`. Other md5 sums and page numbers in this file are older.
 
 # STATUS — paper/cauchy-pv-zero-density

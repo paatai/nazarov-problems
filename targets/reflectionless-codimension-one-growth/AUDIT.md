@@ -42,3 +42,5 @@ Answered: Question 4.10 of Tolsa (ICM 2026) for n = d−1, for measures with pol
 30 December 2026, 06:26 PT. Published in commit 7045e242d (06:15 PT). Entered: `problems.yaml` (N052, N051), `catalog/openness/B_riesz.md` (P092-Q2, P091-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N052 stays **partial** (literature status PARTIALLY SOLVED), N051 stays **partial** (STILL OPEN); no count changed.
 
 30 December 2026, 07:01 PT. Paper with a complete proof (the second one): `paper/reflectionless-codimension-one-growth`, version 1.0, draft, 18 pages, commit 089e8096a (06:44 PT); its two paper audits are pending. It is in `papers` of N052 and N051. Item 6 of the hostile audit is done by a dated note in `paper/flat-reflectionless-measures`.
+
+30 December 2026, 07:26 PT. The paper is final (version 1.1, commit b594e1d04, 07:18 PT): two paper audits, no gap. The sheets N051 and N052 name it. Four more final papers that had called the case n = d − 1 open have a dated note since 07:07 PT.

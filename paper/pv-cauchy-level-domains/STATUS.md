@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**30 December 2026, 07:16 PT: note on a later paper.** Dated note in Section 1.6: the solutions, positive measures in this paper, are described by folded combs and conformal embeddings of them (`paper/cauchy-combs`, Theorem 1.6, version 1.1, final). One reference added; no theorem and no proof changed. `main.tex` md5 5b982ec9a59034e1da327be396be3b23 (before: b3288facb8063c72e279ca720c3ccbd6), `main.pdf` 15 pages.
+
 "A geometric criterion for positive measures with vanishing Cauchy transform". **Version 2**, 30 December 2026, 01:06 PT, 15 pages, amsart, 20 references. Target: `targets/cauchy-transform-zero-2`.
 
 | file | md5 |

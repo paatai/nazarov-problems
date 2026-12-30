@@ -29,3 +29,5 @@ New: `targets/reflectionless-codimension-one-growth/`. Changed: `problems/N051-*
 
 ## (g) Paper
 A paper with a complete proof is being written now (status DRAFT, then two paper audits). The sheets do not name it yet. `paper/flat-reflectionless-measures` has two outdated sentences (AUDIT.md, item 6).
+
+**Added on 30 December 2026, 07:26 PT.** The paper of part (g) is `paper/reflectionless-codimension-one-growth`, version 1.1, final after two paper audits. The sheets name it, and the two sentences of `paper/flat-reflectionless-measures` have dated notes.

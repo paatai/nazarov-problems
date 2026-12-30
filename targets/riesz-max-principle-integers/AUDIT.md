@@ -64,6 +64,8 @@ Cosmetic: in A4 take t ≥ log(5N)+1, and in (c) only s > 0 is needed; in A9 cho
 
 All parts (A to E and P) were read line by line: no gap. Three places need a word more in a paper: in (A7) the error is C_{k,N}η+Ck³/N; in C5 one needs 2a_1 < d−s, which holds for small l_0; in P5 the tails of the heights are controlled by the definition of the optimal plane, and the measures are close to a flat one at each fixed scale. The integrator took no part in either proof. He is the author of `blind_reconstruction_Z.md`.
 
+**Added on 30 December 2026, 07:26 PT.** Both paper auditors found, independently of each other, a gap in the second proof, Part C, C5, step (2): near the diagonal the kernel of the frozen weight w_i is not bounded by the weight w^. The lemma in C5 is false for a_1 > 1/2. Repair: the measures m_i are averaged over small dilations and rotations; see `paper/riesz-max-principle-integers`, version 1.1, Section 4.5. (C6), Theorem G and Theorem M are unchanged. Theorem T (Part A) and the first proof (`constructor_A.md`) are not affected. So "no gap" above is wrong for this step. `blind_reconstruction_2.md` is not changed.
+
 ## Known and new
 
 Known: 0 < s < 1 (Eiderman, Nazarov), s = 1 (`targets/riesz-reflectionless-additions`), n < s < n+η (`targets/riesz-random-zoom`), s = d−1. The blow-up scheme is due to Eiderman and Nazarov; reflectionless measures to Jaye and Nazarov. The first proof uses a theorem of Jaye, Nazarov and Tolsa (Adv. Math. 339 (2018)) and one of Edelen, Naber and Valtorta (Math. Z. 310 (2025)). New as far as we can tell: both theorems. V. Eiderman (abstract of a talk, 7 December 2026) calls the maximum principle an open problem in the general case; two searches of 29 December 2026 found nothing for integers 2 ≤ n ≤ d−2.
@@ -80,3 +82,5 @@ For d ≤ 11 all integer orders 1 ≤ s ≤ d−1 are settled. The problem stays
 30 December 2026, 05:10 PT. Published in commit 6c9f31e88 (05:06 PT). Entered: `problems.yaml` (N047, N052), `catalog/openness/B_riesz.md` (P118-Q1, P092-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N047 and N052 stay **partial**, literature status unchanged; no count changed.
 
 30 December 2026, 06:15 PT. The final package (paper `riesz-max-principle-integers`, this file, sheet N047) was published in commit 502ef3c31 (05:55 PT). Entered: `papers` of N047 and N052 and `target` of N047 in `problems.yaml`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`.
+
+30 December 2026, 07:26 PT. The paper `riesz-max-principle-integers` is final (version 1.1, commit 4b9a5a884, 07:23 PT). Entered: `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and the note on step (2) of C5 above. The sheet N052 names the paper (restriction (4)). `problems.yaml` does not change.

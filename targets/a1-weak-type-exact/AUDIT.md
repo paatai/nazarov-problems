@@ -108,3 +108,5 @@ Source (b): the passage with the two tasks is in the arXiv version (2016, §3.2,
 ## Recorded
 
 30 December 2026, 06:15 PT. Version 3 was published in the commits 951d48056 (05:55 PT) and 7bd5b954a. Entered: `problems.yaml` (N027), `catalog/openness/A2_weights.md` (P109-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. The three votes on version 3 are in `catalog/recheck/panel_N027_A.md`, `panel_N027_B.md`, `panel_N027_C.md`. N027 stays **partial**; no count changed.
+
+30 December 2026, 07:26 PT. The paper `a1-weak-type-exact` is final (version 1.0, commit d4e1f33bf, 07:18 PT). Both paper auditors derived again: Section 3 of the paper, Section 2.10, Lemma 7.7, Remark 2.15 and the step to all step weights in Theorem 1.11(a), where the proof gives the constant 66 in place of 486; both also checked the certificate theorem for the three upper bounds and read `verify.cpp` line by line. Entered: `problems.yaml` (N027), `catalog/openness/A2_weights.md` (P109-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`.

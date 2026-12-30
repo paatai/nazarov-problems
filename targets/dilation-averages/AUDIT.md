@@ -33,7 +33,7 @@ Curated by Paata Ivanisvili
 | F1 | Theorem 3 with several maps: an average for each single A only | text, Section 0; sheet; paper |
 | F2 | "yes" only in a formal sense; (1.1) can be left out; the theorem speaks about bounds, not about proofs | text, Sections 0, 6, 7, 10; sheet, statement of the result and list of what is open; paper, introduction |
 | F3 | Theorem 4 is the dual form of Fradelizi's proof (2009) for s ≤ 1/2 | text, Section 8; sheet; paper |
-| F4 | compactness of κ-concave measures: Borell 1974, not 1975; short proof | text, end of Section 5; paper |
+| F4 | compactness of κ-concave measures: Borell 1974, not 1975 (his Theorem 2.2 is stated for κ ≤ 0; the proof is the same for κ > 0); short proof | text, end of Section 5; paper |
 | C1–C7 | one slip, (1.5) defined, m = 0, order of cases, supremum not attained, one set of core points for all A, size of R | text; paper |
 
 ## Read by the integrator (third reader)
@@ -42,3 +42,5 @@ Whole text and both reports: no error found. D1 of the hostile audit was derived
 ## Recorded
 
 30 December 2026, 07:01 PT. Published in commit 0a5eb57bb (06:53 PT), with the draft paper `dilation-averages` and the three votes. Entered: `problems.yaml` (N104; its target is this folder now), `catalog/openness/D_convex.md` (P051-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in `STATUS.md` of the three older papers. N104: **partial → solved**, as a remark about a method (3 of 3; `catalog/recheck/panel_N104_v3_G.md` to `panel_N104_v3_I.md`); literature status UNCLEAR. Counts: 112 solved here (95 solved, 17 disproved), 43 partial, 82 solved in the literature, 0 open.
+
+30 December 2026, 07:26 PT. The paper `dilation-averages` is final (version 1.0, commit a59bcb0bb, 07:22 PT). Both paper auditors derived every proof again, also D1. Entered: `problems.yaml` (N104), `catalog/openness/D_convex.md` (P051-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, `STATUS.md` of the three older papers.
