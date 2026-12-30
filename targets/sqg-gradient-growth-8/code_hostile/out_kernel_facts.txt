@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+F1: max |K_s - difference quotient| / (1+K_s) = 7.4e-08, min K_s = 3.8e-05
+z = (0.050,0.050): int K_s = 1.0298, U_infinity.e = 1.1222, (lower bound 0.72 for U_R.e)
+z = (0.100,0.030): int K_s = 1.2892, U_infinity.e = 1.4098, (lower bound 0.72 for U_R.e)
+z = (0.020,0.110): int K_s = 1.5252, U_infinity.e = 1.6469, (lower bound 0.72 for U_R.e)
+z = (0.088,0.088): int K_s = 0.9633, U_infinity.e = 1.1222, (lower bound 0.72 for U_R.e)
+random D: largest quotient (1/2)DDK_s : (1/2) int D int_{Q_R}K_s = 0.537 (must be <= 1); D = 1 on the whole square: 0.528
+step 7: min over B of rho^2 V_1 = 0.541 (text: 0.17), |B|/rho^2 = 0.1963 (text: 0.19)
+shear of an arctan front: max over z, e of -e.d_e u divided by the largest gradient = 0.2500
