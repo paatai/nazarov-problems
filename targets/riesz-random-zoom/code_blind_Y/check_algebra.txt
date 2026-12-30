@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+div K - delta |v|^(-s-1) = 0
+Lap K_1 + (s+1) delta v_1 |v|^(-s-3) = 0
+T+ n - T- n - (kappa e - kappa^2 n/2) = Matrix([[0, 0, 0, 0]])
+0 0
+Lap W = 0  identity: 0
+d = 3  constant 1
+d = 4  constant 1
+d = 5  constant 1
+d = 7  constant 1

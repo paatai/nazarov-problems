@@ -1,0 +1,514 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reflectionless measures for Riesz transforms of codimension slightly larger than one},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cX}{X}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\vr}{\varrho}
+\newcommand{\cut}{\Lambda}
+\newcommand{\fl}{\mathfrak{F}}
+\newcommand{\sg}{\mathfrak{g}}
+\newcommand{\sr}{\mathfrak{r}}
+\newcommand{\sN}{\mathfrak{N}}
+\newcommand{\sm}{\mathfrak{m}}
+\newcommand{\sh}{\mathfrak{h}}
+\newcommand{\mean}[1]{\langle#1\rangle}
+\newcommand{\nrm}[1]{\|#1\|_*}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\pv}{p.v.}
+\def\avint{\mathop{\,\rlap{--}\!\!\int}\nolimits}
+
+\begin{document}
+
+\title[Reflectionless measures of codimension above one]{Reflectionless measures for Riesz transforms\\ of codimension slightly larger than one}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20, 28A75; Secondary 31B05, 35B53}
+\keywords{Reflectionless measure, Riesz transform, stress tensor, compactness, maximum principle}
+
+\begin{abstract}
+A measure $\mu$ on $\R^d$ with $\mu(B(x,r))\le Cr^s$ for all balls is reflectionless for the $s$-Riesz transform if, in a weak and renormalized sense, the $s$-Riesz transform of $\mu$ is constant on the support of $\mu$. Jaye and Nazarov asked whether for non-integer $s$ only the zero measure has this property. We prove that this is so in every dimension $d\ge3$ if $s<d-1$ is sufficiently close to $d-1$. By an argument of Eiderman and Nazarov the $s$-Riesz transform satisfies a maximum principle for the same $s$, although the best constant in it tends to infinity as $s$ increases to $d-1$. The proof is by compactness. If the statement fails for a sequence of exponents, then a normalized field attains its maximal length at a point, and the measure is close to a hyperplane around this point, at many scales. The stress tensor of the field is almost divergence free. This gives linear equations for the first order deviation from the hyperplane, and their solutions are not compatible with the maximality. For $s=d-1$ we also prove, without a lower bound for the density, that a reflectionless measure is flat if the length of its field attains its supremum off the support.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Results}
+Let $d\ge3$, $1<s<d$ and $K(v)=v|v|^{-s-1}$ for $v\in\R^d\setminus\{0\}$. A \emph{measure} is a nonnegative Borel measure on $\R^d$ that is finite on bounded sets, and $B(x,r)$ is an open ball. A measure $\mu$ is \emph{$\cut$-nice} (for the exponent $s$) if
+\begin{equation}\label{eq:nice}
+\mu(B(x,r))\le\cut r^s\qquad\text{for all }x\in\R^d\text{ and }r>0,
+\end{equation}
+and \emph{nice} if this holds for some $\cut<\infty$. A nice measure $\mu$ is \emph{reflectionless} for the $s$-Riesz transform if, for every real Lipschitz function $f$ with compact support and $\int f\,d\mu=0$, the vector
+\begin{equation}\label{eq:pairing}
+\begin{aligned}
+\langle R(f\mu),1\rangle_\mu={}&\frac12\iint K(x-y)\bigl[f(y)g(x)-f(x)g(y)\bigr]d\mu(x)\,d\mu(y)\\
+&+\int\bigl(1-g(x)\bigr)\int K(x-y)f(y)\,d\mu(y)\,d\mu(x)
+\end{aligned}
+\end{equation}
+is $0$. Here $g$ is any Lipschitz function with compact support and $g=1$ in a neighbourhood of $\supp f$; both integrals converge absolutely, and the vector does not depend on $g$ \cite[Section~2.3]{JN19}. Formally it is equal to $-\int f\,(K*\mu)\,d\mu$. Jaye and Nazarov, to whom the theory of these measures is due, asked whether for non-integer $s$ every reflectionless measure with \eqref{eq:nice} is zero \cite[Question~1.2(a)]{JN19}.
+
+\begin{theorem}[non-existence]\label{thm:Y}
+Let $d\ge3$. There is a number $\eta=\eta(d)>0$ such that for $d-1-\eta<s<d-1$ the only nice reflectionless measure for the $s$-Riesz transform in $\R^d$ is $\mu=0$.
+\end{theorem}
+
+\begin{theorem}[maximum principle]\label{thm:mp}
+Let $d\ge3$ and $d-1-\eta(d)<s<d-1$. There is a constant $C$ that depends only on $d$ and $s$ such that
+\[
+\sup_{x\in\R^d}|K*\mu(x)|\le C\sup_{x\in\supp\mu}|K*\mu(x)|
+\]
+for every measure $\mu=\rho\,dx$ with a continuous function $\rho\ge0$ of compact support. The smallest such $C$ is not bounded as $s\uparrow d-1$.
+\end{theorem}
+
+The number $\eta(d)$ comes from a compactness argument and is not explicit. For $s=d-1$ the first theorem is false, because multiples of the Hausdorff measure $\cH^{d-1}$ on hyperplanes are reflectionless. The second theorem is Conjecture~1.1 of Eiderman and Nazarov \cite{EN18} for these $s$; it follows from the first one by their argument. For $s=d-1$ it holds with $C=1$; that the best constant for $s<d-1$ tends to infinity as $s\uparrow d-1$ is \cite[Theorem~B]{MP}. There is no contradiction: the density $|y|^{s-(d-1)}$ on a hyperplane has a field that is small on the hyperplane, but not zero.
+
+The next result concerns $s=d-1$. For this exponent let $F$ be the field of $\mu$, that is, the function $K*\mu$ renormalized in such a way that it vanishes on $\mu$; the precise definition is in Section~\ref{s:field}.
+
+\begin{theorem}[an attained supremum]\label{thm:max}
+Let $d\ge3$, and let $\mu\ne0$ be a nice reflectionless measure for the $(d-1)$-Riesz transform. If $|F|$ attains its supremum over $\R^d$ at a point of $\R^d\setminus\supp\mu$, then $\mu=c\,\cH^{d-1}|_\Pi$ for a hyperplane $\Pi$ and a constant $c>0$.
+\end{theorem}
+
+Here no lower bound for the density is assumed. For Ahlfors--David regular measures the conclusion holds without the condition on $|F|$ \cite[Theorem~1]{Flat}. Tolsa asks whether for integers $2\le n\le d-1$ every reflectionless measure for the $n$-Riesz transform with $\mu(B(x,r))\le Cr^n$ is a multiple of $\cH^n$ on an $n$-plane \cite[Question~4.10]{Tol26}. Theorem~\ref{thm:max} is a partial answer for $n=d-1$.
+
+\subsection{What was known}
+The question of Jaye and Nazarov has a positive answer for $0<s<1$ \cite{PT15} (there the $s$-Riesz transform is assumed to be bounded on $L^2(\mu)$; for the measures considered here this follows from \cite[Lemma~7.1]{JN18} and the $T(1)$ theorem for non-homogeneous spaces \cite{NTV}), for $1<s<\frac43+\eta_d$ \cite{CI}, for $s$ slightly larger than an integer $n$, $2\le n\le d-2$, under a condition on $(n,d)$ \cite{Z}, and for $d-1<s<d$ \cite[Proposition~3.3]{JN19}. So for $d=3$ and $s>1$ it is open now only for $\frac43+\eta_3\le s\le2-\eta(3)$, and for $d\ge4$ only for non-integer $s$ between $\frac43+\eta_d$ and $d-1-\eta(d)$ that are not covered by \cite{Z}. The maximum principle was known for the same non-integer $s$ (for $0<s<1$ see \cite{EN18}, for $d-1<s<d$ see \cite{ENV14}), for $s=1$ \cite[Theorem~F]{MP} and for $s=d-1$ \cite[Section~1]{EN18}. The proofs for $1<s<d-1$ in \cite{CI,Z} use a positive quadratic form. The proof here is different and uses no such form.
+
+\subsection{Idea of the proof}
+Let $k=d-1$ and $s=k-\eps$. For a constant density on the hyperplane $\{h=0\}$ the field at the height $h$ is a multiple of $|h|^\eps\sgn(h)$ in the direction of the normal; so its length grows slowly with $|h|$. Suppose that there are reflectionless measures for $\eps=\eps_j\to0$. After a limit procedure we may assume that $|F|$ has the maximum $1$ and that it is attained at a point $p$ off the support. In the limit $\eps\to0$ the measure is flat by Theorem~\ref{thm:max}, and Harnack's inequality for the function $1-F\cdot F(p)$ shows that $\mu$ is close to a hyperplane at all scales between $\eps^{\theta_0}$ and $\eps^{-2\theta_0}$. Now consider the first order deviation. The tensor $F\otimes F-\frac12|F|^2I$ is divergence free up to an error of the order $\eps$, which can be computed. From this one gets differential inequalities in the direction of the normal that hold also across the support of $\mu$, whatever it looks like. They show that $r=\frac12(1-|F|^2)\ge0$ is of the order $\eps$ on both sides, and that the limit $\sr$ of $r/\eps$ satisfies
+\[
+\Delta(\sr+\log|h|)=-|D_yw|^2\le0\qquad\text{in }\R^d,
+\]
+where $w$ comes from the tangential part of $F$. A superharmonic function that is at least $\log|h|$ must be constant here. But then $\sr<0$ for large $|h|$, which is impossible. In short: the field of a nearly flat measure grows slowly with the distance, so it cannot have a maximum.
+
+\subsection{Conventions}
+Throughout $d\ge3$, $k=d-1$ and $s=k-\eps$ with $0\le\eps\le\frac12$; so $s\ge\frac32$. $C$ and $c$ denote positive constants that depend only on $d$, unless other parameters are named. $\omega_d$ is the surface measure of the unit sphere $S^{d-1}$, $\avint$ is a mean value, and $\cH^k$ is the Hausdorff measure. For a measure $\mu$ let $G=\supp\mu$.
+
+\section{The field}\label{s:field}
+
+We have $K=\nabla\Phi$ with $\Phi(v)=-\frac1{s-1}|v|^{1-s}$, and in the sense of distributions
+\begin{equation}\label{eq:divK}
+\dv K=\eps|v|^{-d+\eps}\quad(\eps>0),\qquad\dv K=\omega_d\delta_0\quad(\eps=0).
+\end{equation}
+For a $\cut$-nice measure $\mu$, $x\in\R^d$, $r>0$ and every Borel set $B$,
+\begin{equation}\label{eq:shell}
+\begin{gathered}
+\int_{|x-y|<r}|x-y|^{1-s}\,d\mu(y)\le C\cut r,\qquad\int_{|x-y|>r}|x-y|^{-s-1}\,d\mu(y)\le\frac{C\cut}r,\\
+\int_B|x-y|^{1-s}\,d\mu(y)\le C\cut^{1-\frac1s}\mu(B)^{\frac1s} .
+\end{gathered}
+\end{equation}
+For the last inequality split the integral at $|x-y|=(\mu(B)/\cut)^{1/s}$.
+
+Let $\zeta\in C_c^\infty(B(0,2))$ be radial, $0\le\zeta\le1$, $\zeta=1$ on $B(0,1)$, and $\zeta_N=\zeta(\cdot/N)$. For a Lipschitz function $\ph$ with compact support let
+\[
+I_N(\ph)=\frac12\iint K(x-y)\bigl[\ph(x)\zeta_N(y)-\ph(y)\zeta_N(x)\bigr]d\mu(x)\,d\mu(y).
+\]
+The integrand is $O(|x-y|^{1-s})$ near the diagonal. Let $\mu\ne0$ be nice. Fix a Lipschitz function $\ph_0\ge0$ with compact support and $\int\ph_0\,d\mu=1$, put $c_N=I_N(\ph_0)$, and define
+\begin{equation}\label{eq:F}
+F(x)=\lim_{N\to\infty}\Bigl[\int\zeta_N(y)K(x-y)\,d\mu(y)-c_N\Bigr],\qquad\mean{\ph F}=\lim_{N\to\infty}\Bigl[I_N(\ph)-c_N\int\ph\,d\mu\Bigr].
+\end{equation}
+For $N'>N$ large the difference of the brackets for $F$ is $\int(\zeta_{N'}-\zeta_N)(y)\int\ph_0(z)[K(x-y)-K(z-y)]\,d\mu(z)\,d\mu(y)=O(\frac1N)$, locally uniformly in $x$. So the first limit exists in $L^1_{\mathrm{loc}}(\R^d)$, $F$ is smooth off $G$, $\curl F=0$, and $F=\nabla u$ with $u\in W^{1,1}_{\mathrm{loc}}(\R^d)$. In the same way the second limit exists. The number $\mean{\ph F}$ is a regularized value of $\int\ph F\,d\mu$. For Lipschitz vector fields $X$ with components $X_i$ we write $\mean{X\cdot F}=\sum_ie_i\cdot\mean{X_iF}$.
+
+\emph{The reflectionless property.} If $\int\ph\,d\mu=0$, then $I_N(\ph)\to-\langle R(\ph\mu),1\rangle_\mu$. Moreover $\mean{\ph_0F}=0$ by definition. Hence
+\begin{equation}\label{eq:refl}
+\mu\text{ is reflectionless if and only if }\mean{\ph F}=0\text{ for all }\ph .
+\end{equation}
+In this case $F$ does not depend on the choice of $\ph_0$.
+
+\emph{Splitting.} Let $B=B(x_0,3t)$ and $\supp\ph\subset B(x_0,t)$. For $x\in B(x_0,2t)$ let $F^>(x)=F(x)-\int_BK(x-y)\,d\mu(y)$ be the field of the masses outside $B$. It is smooth, $|\nabla F^>(x)|\le C\int_{|y-x_0|\ge3t}|y-x_0|^{-s-1}d\mu(y)$, and
+\begin{equation}\label{eq:split}
+\mean{\ph F}=\int\ph F^>\,d\mu+\frac12\iint_{B\times B}K(x-y)(\ph(x)-\ph(y))\,d\mu(x)\,d\mu(y).
+\end{equation}
+
+\emph{Scaling.} If $\mu$ is reflectionless with the field $F$, then $\mu_{z,r}(A)=r^{-s}\mu(z+rA)$ is reflectionless with the field $F(z+r\,\cdot)$. The supremum of $|F|$ and the best constant in \eqref{eq:nice} do not change.
+
+For fixed $s$ the next lemma is \cite[Corollary~7.2]{JN18}. We give the proof, because we need a constant that does not depend on $s$.
+
+\begin{lemma}\label{lem:upper}
+If $\mu\ne0$ is $\cut$-nice and reflectionless, then $|F|\le C\cut$ almost everywhere.
+\end{lemma}
+
+\begin{proof}
+Let $x$ be a point with $\int_{|x-y|<1}|x-y|^{-s}d\mu(y)<\infty$; almost every $x$ has this property. For $t>0$ we use \eqref{eq:refl} and \eqref{eq:split} with $x_0=x$ and a cut-off function $\ph$ with $\ph=1$ on $B(x,\frac t2)$ and $|\nabla\ph|\le\frac4t$. By \eqref{eq:shell}, $|F^>(x')-F^>(x)|\le C\cut$ on $B(x,t)$, and the double integral is at most $C\cut\,\mu(B(x,3t))$. So $|F^>(x)|\int\ph\,d\mu\le C\cut\,\mu(B(x,3t))$. Call $t$ \emph{doubling} if $0<\mu(B(x,3t))\le6^{2d}\mu(B(x,\frac t2))$. Then $|F^>(x)|\le C\cut$. Let $t_i=6^i$, $i\in\mathbb Z$; note that $3t_{i-1}=\frac12t_i$. By \eqref{eq:nice} there are doubling $t_i$ with arbitrarily large $i$. If there are doubling $t_i$ with $i\to-\infty$, then $|F(x)|\le\limsup(|F^>(x)|+\int_{B(x,3t_i)}|x-y|^{-s}d\mu)\le C\cut$ along these $t_i$. Otherwise let $t_{i_0}$ be the smallest doubling one. For $i<i_0$ we have $\mu(B(x,3t_{i-1}))\le6^{-2d}\mu(B(x,3t_i))$. Hence $\int_{B(x,3t_{i_0})}|x-y|^{-s}d\mu\le C\cut\sum_{j\ge0}6^{(s-2d)j}\le C\cut$, and again $|F(x)|\le C\cut$.
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+There is a constant $C_0=C_0(d)\ge1$ with the following property. If $\mu\ne0$ is nice and reflectionless and $M=\operatorname{ess\,sup}|F|$, then $\mu(B(x,r))\le C_0Mr^s$ for all $x$ and $r$. In particular $M>0$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:upper}, $M<\infty$. Let $\xi$ be a cut-off function with $\xi=1$ on $B(x,2r)$, $\xi=0$ off $B(x,4r)$ and $|\nabla\xi|\le\frac1r$. Then $-\int F\cdot\nabla\xi\,dx=\int\xi\,d(\dv F)$, and by \eqref{eq:divK} $\dv F=\eps\int|\cdot-y|^{-d+\eps}d\mu(y)$ if $\eps>0$ and $\dv F=\omega_d\mu$ if $\eps=0$. For $\eps>0$ the right side is at least $\int_{B(x,r)}\int_{|v|<r}\eps|v|^{-d+\eps}dv\,d\mu(y)=\omega_dr^\eps\mu(B(x,r))$, and for $\eps=0$ this is also true. The left side is at most $CMr^{d-1}$, and $d-1-\eps=s$.
+\end{proof}
+
+If $\mu$ is multiplied by a positive number, then $F$ is multiplied by the same number. So we may always assume that
+\begin{equation}\label{eq:norm}
+\operatorname{ess\,sup}|F|=1;\qquad\text{then $\mu$ is $\cut_d$-nice with }\cut_d:=C_0(d).
+\end{equation}
+
+\section{No dust}\label{s:dust}
+
+The result of this section is a form of the Collapse Lemma of Jaye and Nazarov \cite[Proposition~6.1]{JN18}, and Corollary~\ref{cor:near} is their non-degeneracy property. The proof here is short, and the constants do not depend on $s$.
+
+For $z\in\R^d$ and $r>0$ let $F^>_{z,r}(x)=F(x)-\int_{B(z,3r)}K(x-y)\,d\mu(y)$, $x\in B(z,2r)$.
+
+\begin{lemma}\label{lem:dust}
+There are numbers $L\ge8$ and $\delta_0\in(0,\frac14)$, depending only on $d$, such that for every $\cut_d$-nice reflectionless measure $\mu\ne0$, every $z\in G$ and every $r>0$: if $\mu(B(z,Lr))\le\delta_0r^s$, then $|F^>_{z,r}|<\frac14$ on $B(z,r)$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $\mu(B(z,Lr))\le\delta_0r^s$ and that $v:=F^>_{z,r}(x_1)$ has $|v|\ge\frac14$ for some $x_1\in B(z,r)$. Let $z'\in G\cap B(z,\frac r2)$, $t_i=6^{-i-1}r$, $B_i=B(z',3t_i)$ and $M_i=\mu(B_i)$ for $i\ge0$. Then $B_0=B(z',\frac r2)\subset B(z,r)$ and $B(z',\frac12t_i)=B_{i+1}$. We show by induction that
+\begin{equation}\label{eq:decay}
+M_{i+1}\le6^{-2d}M_i\qquad\text{for all }i\ge0 .
+\end{equation}
+Let this be true for all smaller indices. Then $t_j^{-s}M_j\le C6^{(s-2d)j}r^{-s}M_0\le C6^{-dj}\delta_0$ for $j\le i$. For $x\in B(z',t_i)$, by the estimate for $\nabla F^>$ before \eqref{eq:split} (with the integral split at $|y-z|=Lr$) and by \eqref{eq:shell},
+\[
+|F^>_{z',t_i}(x)-v|\le|F^>_{z,r}(x)-F^>_{z,r}(x_1)|+\int_{B(z,3r)\setminus B_i}\frac{d\mu(y)}{|x-y|^s}\le C\Bigl(\delta_0+\frac1L\Bigr)\le\frac1{16},
+\]
+if first $L$ is large and then $\delta_0$ is small. Let $0\le\ph\le1$ be a cut-off function with $\ph=1$ on $B_{i+1}$, $\supp\ph\subset B(z',t_i)$ and $|\nabla\ph|\le\frac4{t_i}$. By \eqref{eq:refl}, \eqref{eq:split} and the last estimate in \eqref{eq:shell},
+\[
+\frac18M_{i+1}\le\Bigl|\int\ph F^>_{z',t_i}\,d\mu\Bigr|\le\frac2{t_i}\iint_{B_i\times B_i}|x-y|^{1-s}\,d\mu\,d\mu\le\frac C{t_i}M_i^{1+\frac1s}=C\bigl(t_i^{-s}M_i\bigr)^{\frac1s}M_i\le C\delta_0^{\frac1s}M_i\le6^{-2d}\cdot\frac18M_i
+\]
+for small $\delta_0$. This proves \eqref{eq:decay}. So $\mu(B(z',3t_i))\le6^{-2di}\mu(B(z,r))$ for all $z'\in G\cap B(z,\frac r2)$ and all $i$. The set $G\cap B(z,\frac r4)$ can be covered by $C6^{di}$ of these balls. Hence $\mu(B(z,\frac r4))\le C6^{-di}\mu(B(z,r))$ for all $i$, that is, $\mu(B(z,\frac r4))=0$. This contradicts $z\in G$.
+\end{proof}
+
+\begin{corollary}\label{cor:near}
+Let $\mu\ne0$ be $\cut_d$-nice and reflectionless. If $x\notin G$, $|F(x)|\ge\frac12$ and $\varrho=\dist(x,G)$, then $\mu(B(x,3L\varrho))\ge\delta_0\varrho^s$.
+\end{corollary}
+
+\begin{proof}
+Otherwise let $z\in G$ with $|z-x|=\varrho$ and $r=2\varrho$. Then $B(z,Lr)\subset B(x,3L\varrho)$, so $\mu(B(z,Lr))\le\delta_0r^s$, and $|F(x)-F^>_{z,r}(x)|\le\varrho^{-s}\mu(B(z,3r))\le\delta_0<\frac14$. So $|F^>_{z,r}(x)|\ge\frac14$ and $x\in B(z,r)$, in contradiction to Lemma~\ref{lem:dust}.
+\end{proof}
+
+\begin{corollary}\label{cor:onG}
+If $\mu\ne0$ is $\cut_d$-nice and reflectionless, then $|F|\le\frac12$ almost everywhere on $G$. So under \eqref{eq:norm} we have $\sup_{\R^d\setminus G}|F|=1$.
+\end{corollary}
+
+\begin{proof}
+Let $x\in G$ be a Lebesgue point of $F$ with $|F(x)|>\frac12$. The computation in the proof of Lemma~\ref{lem:lower}, with $F-F(x)$ in place of $F$, gives $\mu(B(x,r))\le Cr^{-1-\eps}\int_{B(x,4r)}|F-F(x)|\,dx'=o(r^s)$ as $r\to0$. So $\mu(B(x,Lr))\le\delta_0r^s$ for small $r$, and the mean value over $B(x,r)$ of $|\int_{B(x,3r)}K(\cdot-y)\,d\mu(y)|$ is at most $Cr^{-s}\mu(B(x,3r))\to0$. Hence $|F^>_{x,r}|>\frac14$ at some point of $B(x,r)$, in contradiction to Lemma~\ref{lem:dust}.
+\end{proof}
+
+\section{Limits}\label{s:limits}
+
+\begin{lemma}\label{lem:limit}
+Let $\eps_j\to\eps$ in $[0,\frac12]$ and $s_j=k-\eps_j$. Let $\mu_j\ne0$ be $\cut_d$-nice reflectionless measures for the exponents $s_j$, with supports $G_j$ and fields $F_j$, $|F_j|\le1$ almost everywhere. Suppose that $\mu_j\to\mu\ne0$ weakly, that is, on continuous functions with compact support. Then $\mu$ is $\cut_d$-nice and reflectionless for $s=k-\eps$, $F_j\to F$ in $L^1_{\mathrm{loc}}(\R^d)$, and $|F|\le1$ almost everywhere. Moreover, if $A\subset\R^d\setminus G$ is compact and $|F|>\frac12$ on $A$, then $A\cap G_j=\emptyset$ for large $j$, and $F_j\to F$ uniformly on $A$ together with all derivatives.
+\end{lemma}
+
+\begin{proof}
+Take $\ph_0$ with $\int\ph_0\,d\mu=1$, and for $\mu_j$ use $\ph_0/\int\ph_0\,d\mu_j$. The errors $O(\frac1N)$ in Section~\ref{s:field} are uniform in $j$. For fixed $N$ we have $\int\zeta_N(y)K_{s_j}(\cdot-y)\,d\mu_j(y)\to\int\zeta_N(y)K_s(\cdot-y)\,d\mu(y)$ in $L^1_{\mathrm{loc}}$, and the numbers $I_N(\ph)$ for $\mu_j$ converge to those for $\mu$; the parts near the diagonal are uniformly small by \eqref{eq:shell}. This proves the first part, and $\mu$ is reflectionless by \eqref{eq:refl}. For the second part suppose that there are $z_j\in A\cap G_j$ with $z_j\to z\in A$ along a subsequence. Choose $r>0$ such that $B(z,2Lr)\cap G=\emptyset$ and $|F|>\frac12$ on $B(z,2r)$. This is possible, because $F$ is continuous off $G$. Then $\mu_j(B(z_j,Lr))\to0$, so $|F^>_{z_j,r}|<\frac14$ on $B(z_j,r)$ by Lemma~\ref{lem:dust}, where $F^>_{z_j,r}$ is taken for $\mu_j$. But $F_j-F^>_{z_j,r}\to0$ in $L^1(B(z,\frac r2))$, and $F_j\to F$ there. This is a contradiction. The same is true for a compact neighbourhood of $A$. There $\dv F_j$ and $\curl F_j$ are smooth with uniform bounds, and convergence in $L^1$ implies the convergence of all derivatives in the interior.
+\end{proof}
+
+\section{The stress tensor}\label{s:stress}
+
+For a Lipschitz vector field $X$ on $\R^d$ let $\nrm X=\operatorname{ess\,sup}_xe^{|x|/2}(|X|+|DX|)$, and if this is finite, let
+\[
+\cS(X)=\int\bigl(F\otimes F-\tfrac12|F|^2I\bigr):DX\,dx,\qquad A:DX=\sum_{i,j}A_{ij}\partial_jX_i .
+\]
+The tensor in this integral is the stress--energy tensor of the potential $u$; for its use in problems with Riesz kernels see \cite[Section~6.1]{Ser24}.
+
+\begin{lemma}\label{lem:stress}
+Let $\mu\ne0$ be $\cut_d$-nice and reflectionless with $|F|\le1$ almost everywhere.
+\begin{enumerate}
+\item[(i)] $|\cS(X)|\le C\eps\nrm X$. In particular $\cS(X)=0$ if $\eps=0$.
+\item[(ii)] Let $\mu_j$ and $\eps_j$ be as in Lemma~\textup{\ref{lem:limit}} with $\eps_j>0$ and $\eps_j\to0$. Let $e$ be a unit vector and $h=x\cdot e$, and suppose that $\mu_j\to\frac2{\omega_d}\cH^k|_{\{h=0\}}$ weakly and $F_j\to\sgn(h)\,e$ in $L^1_{\mathrm{loc}}$. Then $\eps_j^{-1}\cS_j(X)\to-\pv\int(X\cdot e)\,h^{-1}dx$, where $\pv$ stands for $\lim_{\tau\to0}\int_{|h|>\tau}$ and $\cS_j$ belongs to $\mu_j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) \emph{Let $\eps>0$.} Then $\dv F=\eps V$ with $V(x)=\int|x-y|^{-d+\eps}d\mu(y)\in L^1_{\mathrm{loc}}$, and $\curl F=0$. For a smooth field $\tilde F$ without curl, $\sum_j\partial_j(\tilde F_i\tilde F_j-\frac12|\tilde F|^2\delta_{ij})=\tilde F_i\dv\tilde F$. We apply this to mollifications of $F$. They are bounded by $1$ and converge almost everywhere, and their divergences converge in $L^1_{\mathrm{loc}}$. So $\cS(X)=-\eps\int X\cdot F\,V\,dx$; the weight in $\nrm X$ allows us to pass from compact supports to general $X$. In polar coordinates around $y$,
+\begin{equation}\label{eq:polar}
+\cS(X)=-\eps\int_0^\infty\varrho^{-1+\eps}A(\varrho)\,d\varrho,\qquad A(\varrho)=\int\int_{S^{d-1}}(X\cdot F)(y+\varrho\omega)\,d\omega\,d\mu(y).
+\end{equation}
+By \eqref{eq:shell}, $\int_1^\infty\varrho^{-1+\eps}|A(\varrho)|\,d\varrho\le\int|X(x)|\int_{|x-y|>1}|x-y|^{-s-1}d\mu(y)\,dx\le C\nrm X$. We claim that
+\begin{equation}\label{eq:A}
+|A(\varrho)|\le C\varrho\nrm X\qquad\text{for almost every }\varrho<1 .
+\end{equation}
+Since $|X(y+\varrho\omega)-X(y)|\le C\varrho\nrm Xe^{-|y|/2}$ and $\int e^{-|y|/2}d\mu\le C$, we may replace $A(\varrho)$ by $\omega_d\int X\cdot\overline F_\varrho\,d\mu$ with $\overline F_\varrho(y)=\avint F(y+\varrho\omega)\,d\omega$; by Fubini's theorem, for almost every $\varrho$ this mean is defined for $\mu$-almost every $y$. This is the field with the kernel $\overline K_\varrho(v)=\avint K(v+\varrho\omega)\,d\omega$ in place of $K$ and with the same constants $c_N$. The kernel $\overline K_\varrho$ is odd. It is the gradient of the radial function $\overline\Phi_\varrho(v)=\avint\Phi(v+\varrho\omega)\,d\omega$, and by the divergence theorem
+\[
+0\le\partial_{|v|}\overline\Phi_\varrho(v)=\frac1{\omega_d|v|^{d-1}}\avint\int_{B(\varrho\omega,|v|)}\frac{\eps\,dv'}{|v'|^{d-\eps}}\,d\omega\le\frac1{\omega_d|v|^{d-1}}\int_{B(0,|v|)}\frac{\eps\,dv'}{|v'|^{d-\eps}}=|v|^{-s}.
+\]
+So $|\overline K_\varrho(v)|\le|v|^{-s}$, and $\overline K_\varrho$ is bounded near $0$. By Taylor's formula $|\overline K_\varrho(v)-K(v)|\le C\varrho^2|v|^{-s-2}$ for $|v|\ge2\varrho$.
+As $\overline K_\varrho$ is odd and $\mean{X\cdot F}=0$ by \eqref{eq:refl},
+\[
+\int X\cdot\overline F_\varrho\,d\mu=\lim_{N\to\infty}\frac12\iint(\overline K_\varrho-K)(x-y)\cdot\bigl[X(x)\zeta_N(y)-X(y)\zeta_N(x)\bigr]d\mu(x)\,d\mu(y).
+\]
+The bracket is at most $C\nrm X\min\{1,|x-y|\}(e^{-|x|/2}+e^{-|y|/2})$. So by \eqref{eq:shell} the double integral is at most
+\[
+C\nrm X\int e^{-|x|/2}\Bigl[\int_{|x-y|<2\varrho}|x-y|^{1-s}\,d\mu(y)+\varrho^2\int_{|x-y|\ge2\varrho}|x-y|^{-s-1}\,d\mu(y)\Bigr]d\mu(x)\le C\varrho\nrm X .
+\]
+This is \eqref{eq:A}, and with \eqref{eq:polar} we get (i).
+
+\emph{Let $\eps=0$.} Let $F_\delta=F*\varpi_\delta$ and $\mu_\delta=\mu*\varpi_\delta$ with a radial mollifier $\varpi_\delta$ that is supported in $B(0,\delta)$. Then $\dv F_\delta=\omega_d\mu_\delta$ and $\cS(X)=-\lim_{\delta\to0}\omega_d\int X\cdot F_\delta\,\mu_\delta\,dx$. Here $\int X\cdot F_\delta\,\mu_\delta\,dx=\int X\cdot(F*\varpi_\delta*\varpi_\delta)\,d\mu+O(\delta)$, and $\varpi_\delta*\varpi_\delta$ is a mean of the uniform measures on the spheres of radii $\varrho\le2\delta$ about $0$. The proof of \eqref{eq:A} is valid for $\eps=0$, too, where $\overline K_\varrho(v)=K(v)$ for $|v|>\varrho$ and $\overline K_\varrho(v)=0$ for $|v|<\varrho$. So the integral is $O(\delta)$, and $\cS(X)=0$.
+
+(ii) By \eqref{eq:A} and \eqref{eq:shell}, applied to $\mu_j$, the parts with $\varrho<\tau$ and with $\varrho>\frac1\tau$ of $-\eps_j^{-1}\cS_j(X)=\int_0^\infty\varrho^{-1+\eps_j}A_j(\varrho)\,d\varrho$ are at most $C\tau$ times a constant that depends on $X$, uniformly in $j$. The remaining part is $\int X\cdot F_j(x)\int_{\tau<|x-y|<1/\tau}|x-y|^{-d+\eps_j}d\mu_j(y)\,dx$. It converges to the corresponding expression for the limit, which is $\int(X\cdot e)\sgn(h)\,\kappa_\tau(h)\,dx+O(\tau)$ with
+\[
+\kappa_\tau(h)=\frac2{\omega_d}\int_{\{y\in e^\perp:\,|y|^2+h^2>\tau^2\}}\frac{dy}{(|y|^2+h^2)^{d/2}} .
+\]
+This is an even function of $h$ with $0\le\kappa_\tau\le\frac C\tau$. For $|h|\ge\tau$ we have $\kappa_\tau(h)=\frac1{|h|}$, because $\int_{\R^{d-1}}|h|(|y|^2+h^2)^{-d/2}dy=\frac{\omega_d}2$ is the solid angle of a half-space. As $X$ is Lipschitz, the part with $|h|<\tau$ contributes $O(\tau)$. Let $\tau\to0$.
+\end{proof}
+
+\emph{Components.} Fix a unit vector $e$ and write $x=y+he$ with $y\perp e$. Put $F_e=F\cdot e$, $F_\perp=F-F_ee$ and
+\begin{equation}\label{eq:comp}
+r=\tfrac12(1-|F|^2),\qquad g=r+|F_\perp|^2,\qquad m=F_eF_\perp,\qquad N=F_\perp\otimes F_\perp+rI\ \text{ on }e^\perp .
+\end{equation}
+If $|F|\le1$, then $r,g\ge0$. We have
+\[
+F\otimes F-\tfrac12|F|^2I=\bigl(e\otimes e-\tfrac12I\bigr)+\bigl[-g\,e\otimes e+e\otimes m+m\otimes e+N\bigr],
+\]
+and the first tensor is constant. So for functions $\chi$ and constant vectors $b\perp e$
+\begin{gather}
+\cS(\chi e)=\int\bigl[-g\,\partial_h\chi+m\cdot\nabla_y\chi\bigr]dx,\qquad\cS(\chi b)=\int\bigl[(m\cdot b)\,\partial_h\chi+(Nb)\cdot\nabla_y\chi\bigr]dx,\label{eq:S1}\\
+\int\bigl[g\,\partial_h^2\chi+N:D_y^2\chi\bigr]dx=\cS(\nabla_y\chi)-\cS\bigl((\partial_h\chi)e\bigr).\label{eq:S2}
+\end{gather}
+Moreover $|F_\perp|^2\le g$, $|m|^2\le g$, $|N:D_y^2\chi|\le k\,|D_y^2\chi|\,g$ with the operator norm of $D^2_y\chi$, and $1-F_e^2=|F_\perp|^2+2r$. So $g\le1-F_e^2\le2g$, and
+\begin{equation}\label{eq:gq}
+\tfrac12q\le g\le2q\qquad\text{with }q=1-|F_e| .
+\end{equation}
+
+\section{An attained supremum}\label{s:max}
+
+In this section $\eps=0$, so $s=k=d-1$. We prove Theorem~\ref{thm:max} in the following form. (Multiply $\mu$ by a constant and use \eqref{eq:norm}.)
+
+\begin{lemma}\label{lem:max}
+Let $\mu\ne0$ be reflectionless for $s=k$ and $\cut_d$-nice, let $|F|\le1$ almost everywhere, and suppose that $|F(p)|=1$ for some $p\notin G$. Let $e=F(p)$. Then there is a number $h_0<p\cdot e$ such that $\mu=\frac2{\omega_d}\cH^k|_\Pi$ with $\Pi=\{x\cdot e=h_0\}$, and $F=\sgn(x\cdot e-h_0)\,e$.
+\end{lemma}
+
+\begin{proof}
+Off $G$ we have $\dv F=0$ and $\curl F=0$, so $F$ is harmonic there. Let $O$ be the component of $\R^d\setminus G$ that contains $p$. Since $F\cdot e\le1$ with equality at $p$, we have $F=e$ on $O$.
+
+\emph{Step 1: $O+te\subset O$ for $t\ge0$.} Let $v=u-x\cdot e$, where $F=\nabla u$. Then $\partial_ev=F\cdot e-1\le0$ almost everywhere, $v$ is Lipschitz, and $\Delta v=\omega_d\mu\ge0$. Let $B\subset O$ be a ball; $v$ is equal to a constant $c_B$ on $B$. On the connected open set $B^+=\bigcup_{t\ge0}(B+te)$ we have $v\le c_B$, and $v$ is subharmonic. By the strong maximum principle $v=c_B$ on $B^+$. So $\mu(B^+)=0$ and $B^+\subset O$.
+
+\emph{Step 2: the nearest points of $G$ lie in the direction $-e$.} Let $x\in O$, $\varrho=\dist(x,G)<\infty$, $z\in G$ with $|z-x|=\varrho$, and $\omega=(z-x)/\varrho$. We show that $\omega=-e$. For $0<t<\varrho$ the point $z-t\omega\in B(x,\varrho)\subset O$ has the distance $t$ from $G$, and $|F|=1$ there. By Corollary~\ref{cor:near}
+\begin{equation}\label{eq:touch}
+\mu(B(z,4Lt))\ge\delta_0t^k .
+\end{equation}
+Let $\overline F_t(z)$ be the mean of $F$ over $\partial B(z,t)$. Since $\overline K_t(v)=K(v)$ for $|v|>t$ and $\overline K_t(v)=0$ for $|v|<t$, we have $\int_{t<|y-z|<\varrho'}K(z-y)\,d\mu(y)=\overline F_t(z)-\overline F_{\varrho'}(z)$ for almost all $t<\varrho'$. So these integrals are at most $2$ in modulus. For $y\in G$ we have $|y-x|\ge\varrho$, that is, $\omega\cdot(y-z)\ge-\frac{|y-z|^2}{2\varrho}$. With \eqref{eq:shell} it follows that
+\[
+\int_{B(z,\varrho/2)}|\omega\cdot(y-z)|\,|y-z|^{-k-1}\,d\mu(y)<\infty .
+\]
+So for every $R>0$ the integral of the same function over $B(z,Rt)$ tends to $0$ as $t\to0$; it is equal to $\int_{B(0,R)}|\omega\cdot y|\,|y|^{-k-1}d\mu_{z,t}(y)$. Hence, if $t_i\to0$ and $\mu_{z,t_i}\to\mu'$ weakly, then $\mu'$ is supported in the hyperplane $\omega^\perp$, and $\mu'\ne0$ by \eqref{eq:touch}. By \eqref{eq:nice}, $\mu'=f\,\cH^k|_{\omega^\perp}$ with a bounded function $f$. By Lemma~\ref{lem:limit} $\mu'$ is reflectionless with a field $F'$, $|F'|\le1$, and $F'=e$ on $\{x\cdot\omega<0\}$, because the balls $B(x,\varrho)$, rescaled at $z$, fill this half-space.
+Let $S_\omega$ be the reflection in $\omega^\perp$. For $y,z'\in\omega^\perp$ we have $\omega\cdot K(z'-y)=0$. So the constants $c_N$ for $\mu'$ are orthogonal to $\omega$, and $F'(S_\omega x)=S_\omega F'(x)$. Hence $F'=e-2(e\cdot\omega)\omega$ on $\{x\cdot\omega>0\}$, and $\omega_d\mu'=\dv F'=-2(e\cdot\omega)\,\cH^k|_{\omega^\perp}$. So $f$ is the positive constant $-2(e\cdot\omega)/\omega_d$. For a constant density $f$ the symmetric truncations of $K*\mu'$ converge to $\frac12\omega_df\sgn(x\cdot\omega)\,\omega$, so $F'=\frac12\omega_df\sgn(x\cdot\omega)\,\omega+b$ with a constant vector $b$, and $0=\mean{\ph F'}=b\int\ph\,d\mu'$ gives $b=0$. On $\{x\cdot\omega<0\}$ we get $e=-\frac12\omega_df\,\omega$. Hence $\omega=-e$.
+
+\emph{Step 3: $O$ is a half-space.} For $x\in O$ let $\varrho(x)=\dist(x,G)$. By Step~2, $x-\varrho(x)e\in G$. If $x,x+v\in O$ and $v\perp e$, then the point $x+v-\varrho(x+v)e\in G$ is not in $B(x,\varrho(x))$, so $\varrho(x)^2\le|v|^2+\varrho(x+v)^2$. By symmetry $|\varrho(x+v)^2-\varrho(x)^2|\le|v|^2$. We divide a segment into $n$ equal parts and let $n\to\infty$. So $\varrho$ is constant on horizontal segments in $O$; as $\varrho(x)>0$, such a segment never leaves $O$. Therefore $x+e^\perp\subset O$ and $x-\varrho(x)e+e^\perp\subset G$. With Step~1 it follows that $O=\{h>h_0\}$, $h=x\cdot e$, and $\Pi:=\{h=h_0\}\subset G$.
+
+\emph{Step 4: the other side.} We use \eqref{eq:comp}. For $h>h_0$ we have $r=0$, $F_\perp=0$, $g=0$ and $m=0$. Let $\ph(y)=\exp(-(1+|y|^2)^{1/2})$. Then $|\nabla\ph|\le\ph$ and $|D^2\ph|\le\ph$ in the operator norm. Let $g_\ph(h)=\int g(y+he)\ph(y)\,dy$, a bounded function on $\R$. By \eqref{eq:S2} with $\chi=\xi(h)\ph(y)$ and Lemma~\ref{lem:stress}(i), $\int g_\ph\xi''\,dh=-\int P\xi\,dh$ for all $\xi\in C_c^\infty(\R)$, where $|P|\le kg_\ph$. So $g_\ph\in W^{2,\infty}_{\mathrm{loc}}(\R)$, $|g_\ph''|\le kg_\ph$, and $g_\ph=0$ for $h>h_0$. By uniqueness for ordinary differential inequalities $g_\ph=0$ on $\R$. So $g=0$ almost everywhere, that is, $F=\pm e$ almost everywhere. Then $u$ depends only on $h$, $u'=\pm1$ and $u''=\omega_d\mu\ge0$. Since $u'=1$ for $h>h_0$ and $\Pi\subset G$, we have $u'=-1$ for $h<h_0$, and $\mu=\frac2{\omega_d}\cH^k|_\Pi$.
+\end{proof}
+
+\section{Extremal measures are flat at many scales}\label{s:scales}
+
+Suppose that Theorem~\ref{thm:Y} is false. Then there are $\eps_j\downarrow0$ and nice reflectionless measures $\mu_j\ne0$ for the exponents $s_j=k-\eps_j$. By \eqref{eq:norm} and Corollary~\ref{cor:onG} we may assume that $\mu_j$ is $\cut_d$-nice and $\sup_{\R^d\setminus G_j}|F_j|=1$.
+
+\emph{The supremum may be assumed to be attained, with $|F_j(0)|=1$ and $\dist(0,G_j)=1$.} Fix $j$, choose $x_i\notin G_j$ with $|F_j(x_i)|\to1$, and rescale: let $\mu^i=(\mu_j)_{x_i,\varrho_i}$ with $\varrho_i=\dist(x_i,G_j)$. By Corollary~\ref{cor:near}, $\mu^i(B(0,3L))\ge\delta_0$. A weak limit $\mu^\infty\ne0$ is reflectionless with $|F^\infty|\le1$ by Lemma~\ref{lem:limit}. Since $B(0,1)$ does not meet the supports of the $\mu^i$, the fields converge near $0$, and $|F^\infty(0)|=1$. As $\supp\mu^\infty\ne\emptyset$ and $\dist(0,\supp\mu^\infty)\ge1$, one more dilation gives the distance $1$. We take this measure as $\mu_j$.
+
+\emph{The limit.} By Corollary~\ref{cor:near}, $\mu_j(B(0,3L))\ge\delta_0$. After rotations we may assume that $F_j(0)=e$ for all $j$, and after passing to a subsequence that $\mu_j\to\mu_0\ne0$ weakly. By Lemmas~\ref{lem:limit} and~\ref{lem:max}, $\mu_0=\frac2{\omega_d}\cH^k|_\Pi$ with a hyperplane $\Pi\perp e$, and $F_j\to\pm e$. Let $z_j\in G_j$ with $|z_j|=1$. If a limit point of the $z_j$ were not in $\Pi$, then the limit field would have length $1$ near it, in contradiction to Lemma~\ref{lem:limit}. So $\dist(0,\Pi)\le1$. It is at least $1$, because $\mu_0(B(0,1))=0$. Hence $\Pi=\{x\cdot e=-1\}$ and $z_j\to-e$. \emph{From now on we translate everything by $e$.} So $p:=e$ is the point with $F_j(p)=e$, $\dist(p,G_j)=1$, and with $h=x\cdot e$ and $x=y+he$ we have
+\[
+\mu_j\to\fl:=\tfrac2{\omega_d}\cH^k|_{\{h=0\}},\qquad z_j\in G_j,\quad z_j\to0 .
+\]
+
+Let $\mathsf d$ be a metric for the weak convergence on the compact set of all $\cut_d$-nice measures with exponents in $[k-\frac12,k]$. There is $\eta_1=\eta_1(d)>0$ with the following property.
+\begin{equation}\label{eq:close}
+\begin{gathered}
+\text{\emph{If $\mu$ is reflectionless, $\cut_d$-nice, $|F|\le1$, with an exponent in $[k-\eta_1,k]$, and $\mathsf d(\mu,\fl)<\eta_1$,}}\\
+\text{\emph{then $\{|x|\le100,\ |h|\ge\tfrac1{100}\}$ contains no point of $\supp\mu$, and $|F-\sgn(h)e|\le\tfrac1{100}$ there.}}
+\end{gathered}
+\end{equation}
+Otherwise there would be a sequence that converges to $\fl$, in contradiction to Lemma~\ref{lem:limit}. We also take $\eta_1<\mathsf d(0,\fl)$.
+
+\emph{Harnack's inequality.} Let $q_j=1-F_j\cdot e\ge0$. Off $G_j$ we have $\Delta F_j=\nabla\dv F_j=\eps_j\nabla V_j$ with $|\nabla V_j(x)|\le C\int|x-y|^{-s_j-2}d\mu_j(y)\le C\dist(x,G_j)^{-2}$. So if $B(x,2\varrho)\cap G_j=\emptyset$, then $\sup_{B(x,\varrho)}q_j\le C_H(\inf_{B(x,\varrho)}q_j+\eps_j)$. Along a chain of $\nu$ such balls that starts at a point $x'$ we get
+\begin{equation}\label{eq:harnack}
+q_j\le C_H^\nu\bigl(q_j(x')+\nu\eps_j\bigr).\qquad\text{Note that }q_j(p)=0 .
+\end{equation}
+
+\begin{lemma}\label{lem:scales}
+There is $\theta_0=\theta_0(d)>0$ such that for every $\eta\in(0,\eta_1)$ and all $j\ge j_0(\eta)$
+\[
+\mathsf d\bigl((\mu_j)_{z,r},\fl\bigr)<\eta\qquad\text{for all }z\in G_j\text{ with }|z|\le\eps_j^{-\theta_0}\text{ and all }r\in[\eps_j^{\theta_0},\eps_j^{-2\theta_0}] .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $T_j=\eps_j^{-2\theta_0}$. The number $\theta_0$ is chosen small at the end, depending only on $d$.
+
+(a) \emph{The case $z=z_j$, $1\le r\le T_j$.} For $r$ in a bounded interval $[1,R]$ the claim is true for large $j$, because $z_j\to0$, $\mu_j\to\fl$, and $\fl_{0,r}=\fl$ up to the factor $r^{\eps_j}$. Let $R_j$ be the supremum of all $R\le T_j$ such that the claim holds for all $r\in[1,R]$; so $R_j\to\infty$. Suppose that $R_j<T_j$ for infinitely many $j$. Then $\mathsf d((\mu_j)_{z_j,R_j},\fl)=\eta$ by continuity in $r$. Let $\nu$ be a weak limit of these measures; $\nu\ne0$, since $\mathsf d(\nu,\fl)=\eta<\mathsf d(0,\fl)$. By \eqref{eq:close} the points $z_j+re$, $1\le r\le R_j$, can be joined to $p$ by a chain of at most $C(1+\log R_j)$ balls as in \eqref{eq:harnack} with radii comparable to $r$; note that $z_j+e\to p$, and that at the scale $r=1$ the measure is close to $\fl$. So $q_j(z_j+re)\le CR_j^{C_1}\eps_j\le C\eps_j^{1-2C_1\theta_0}\to0$ if $\theta_0$ is small. Near the points $te$, $0<t\le1$, the rescaled fields converge by \eqref{eq:close}. Hence the field of $\nu$ is equal to $e$ at these points, and by Lemma~\ref{lem:max}, $\nu=\frac2{\omega_d}\cH^k|_{\{h=h'\}}$ for some $h'$. If $h'\ne0$, then $\nu_{0,t}\to0$ as $t\to0$; but $\mathsf d(\nu_{0,t},\fl)\le\eta<\mathsf d(0,\fl)$ for $t\le1$. So $h'=0$ and $\nu=\fl$, in contradiction to $\mathsf d(\nu,\fl)=\eta$.
+
+(b) \emph{General $z$.} We have $|z-z_j|/T_j\to0$ uniformly in $z$. Part (a) holds for every positive number in place of $\eta$. So for every fixed $\beta\in(0,1)$ the supremum of $\mathsf d((\mu_j)_{z,r},\fl)$ over $|z|\le\eps_j^{-\theta_0}$ and $\beta T_j\le r\le T_j$ tends to $0$. If the claim fails for infinitely many $j$, choose a point $z=z_j'$ for which it fails, and let $r_j\in[\eps_j^{\theta_0},T_j]$ be the infimum of all $\varrho$ such that $\mathsf d((\mu_j)_{z_j',r},\fl)<\eta$ for all $r\in[\varrho,T_j]$. By continuity $\mathsf d((\mu_j)_{z_j',r_j},\fl)=\eta$, and $T_j/r_j\to\infty$. By (a) and by \eqref{eq:close} for the scales $r\ge r_j$ at $z_j'$, the points $z_j'+re$, $r_j\le r\le T_j$, can be joined to $p$ by a chain of at most $C(1+\log\frac{T_j}{r_j}+\log T_j)\le C(1+\theta_0\log\frac1{\eps_j})$ balls: from $p$ up to the height $T_j$, then to $z_j'+T_je$, then down. So $q_j(z_j'+r_je)\le C\eps_j^{1-C_1\theta_0}\to0$ for small $\theta_0$. As in (a), a weak limit $\nu$ of $(\mu_j)_{z_j',r_j}$ is equal to $\frac2{\omega_d}\cH^k|_{\{h=h'\}}$. The point $0$ belongs to the supports of the rescaled measures, so $0\in\supp\nu$ by Lemma~\ref{lem:limit}; otherwise the field of $\nu$ would have length $1$ near $0$. So $h'=0$ and $\nu=\fl$, a contradiction.
+\end{proof}
+
+\section{The deviation is of first order}\label{s:first}
+
+From now on $e$, $h$ and $y$ are as in Section~\ref{s:scales}, and $r_j,g_j,m_j,N_j$ are the quantities in \eqref{eq:comp} for $F_j$. We write $o(1)$ for quantities that tend to $0$ as $j\to\infty$, uniformly in the other variables. Note that $0\le g_j\le1$.
+
+\begin{lemma}\label{lem:ode}
+Let $y_0\in e^\perp$, $\ph(y)=\exp(-(1+|y-y_0|^2)^{1/2})$, $H\ge1$ and $\tau\ge1$. Then
+\[
+\int_{-H}^{\tau-1}\int g_j\ph\,dy\,dh\le Ce^{C(H+\tau)}\Bigl\{\int_{\tau-1}^\tau\int g_j\ph\,dy\,dh+\eps_j\Bigr\} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $t=h+H+1$, $\lambda=(2k)^{1/2}$ and $\xi(h)=t_+^3e^{\lambda t}\chi(h)$ with a smooth function $\chi$, $0\le\chi\le1$, $\chi=1$ for $h\le\tau-1$ and $\chi=0$ for $h\ge\tau$. We use \eqref{eq:S2} with $\xi(h)\ph(y)$ in place of $\chi$. By Lemma~\ref{lem:stress}(i), for the measure translated by $y_0$, the right side is at most $C\eps_je^{C(H+\tau)}$. On the left $|N_j:D^2\ph|\le kg_j\ph$, because $|D^2\ph|\le\ph$. For $h\le\tau-1$ we have $\xi''=(6t_++6\lambda t_+^2+\lambda^2t_+^3)e^{\lambda t}\ge2k\xi$. Hence
+\[
+k\int_{h\le\tau-1}\int g_j\ph\,\xi\,dy\,dh\le\int_{\tau-1}^\tau\int g_j\ph\,(|\xi''|+k\xi)\,dy\,dh+C\eps_je^{C(H+\tau)} .
+\]
+On $[-H,\tau-1]$ we have $t\ge1$ and $\xi\ge1$.
+\end{proof}
+
+Put $Y_j=4\log\frac1{\eps_j}$.
+
+\begin{lemma}\label{lem:first}
+\begin{enumerate}
+\item[(i)] $\sup\{|h(z)|:\ z\in G_j,\ |y(z)|\le3Y_j,\ |z|\le\eps_j^{-\theta_0}\}\to0$.
+\item[(ii)] For all $H$ and $R$ there is $C_{H,R}$ with $\int_{|h|\le H,\,|y|\le R}g_j\,dx\le C_{H,R}\,\eps_j$ for all $j\ge j(H,R)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:scales}, for every $\eta$, and Lemma~\ref{lem:limit} there are numbers $\eta_j\to0$ with the following property. For all $z\in G_j$ with $|z|\le\eps_j^{-\theta_0}$ and all $r\in[\frac12,\eps_j^{-\theta_0}]$ let $A_{z,r}=\{|x-z|\le100r,\ |h(x)-h(z)|\ge\eta_jr\}$. Then
+\begin{equation}\label{eq:flat}
+\begin{gathered}
+A_{z,r}\cap G_j=\emptyset\quad\text{and}\quad|F_j-\sgn(h-h(z))\,e|\le\eta_j\ \text{ on }A_{z,r};\\
+\text{every ball $B(x,\eta_jr)$ with $|x-z|\le100r$ and $h(x)=h(z)$ contains points of $G_j$.}
+\end{gathered}
+\end{equation}
+(For a fixed number in place of $\eta_j$ this is true for large $j$; the proof is by contradiction, as for \eqref{eq:close}. Then let this number tend to $0$ slowly.) We apply this at the point $z_j\to0$ with $r=\max\{\frac12,\frac1{100}|z-z_j|\}$ and get $|h(z)|\le C(\eta_jY_j+o(1))$ for $z\in G_j$ with $|y(z)|\le8Y_j$ and $|z|\le\eps_j^{-\theta_0}$. Let $\tau_j=2+C_2\eta_jY_j$ with $C_2$ so large that this bound is at most $\frac18\tau_j$ for large $j$. Then $e^{C\tau_j}=\eps_j^{-o(1)}$ for every constant $C$.
+
+\emph{Step 1.} For $|y|\le7Y_j$ and $\tau_j-1\le h\le4\tau_j$ the point $x=y+he$ has a distance of at least $c\tau_j$ from $G_j$, and it can be joined to $p$ by $C(1+\log(Y_j+\tau_j))$ balls as in \eqref{eq:harnack}: from $p$ up to the height $Y_j+\tau_j$, horizontally, and down. So $q_j(x)\le(Y_j+\tau_j)^C\eps_j=\eps_j^{1-o(1)}$. For $|y_0|\le4Y_j$ the part of $\int g_j\ph\,dy$ with $|y-y_0|>3Y_j$ is at most $Ce^{-2Y_j}\le\eps_j^2$. By \eqref{eq:gq} and Lemma~\ref{lem:ode} with $\tau=\tau_j$ and $H=4\tau_j$
+\begin{equation}\label{eq:strip}
+\int_{|h|\le4\tau_j}\int g_j\ph\,dy\,dh\le\eps_j^{1-o(1)}\qquad\text{for }|y_0|\le4Y_j .
+\end{equation}
+
+\emph{Step 2.} Let $|y(x)|\le3Y_j+1$, $|h(x)|\le3\tau_j$ and $\varrho=\dist(x,G_j)\ge\frac12$, and let $z\in G_j$ be a nearest point. By the last statement in \eqref{eq:flat} with $r=\varrho$, $|h(x)-h(z)|\ge(1-o(1))\varrho$. So by \eqref{eq:flat} $F_j$ is close to $\sigma e$ on $B(x,\frac14)$ with one sign $\sigma\in\{1,-1\}$. There $q=1-\sigma F_j\cdot e\ge0$ satisfies $|\Delta q|\le C\eps_j$. By the mean value property, \eqref{eq:gq} and \eqref{eq:strip} with $y_0=y(x)$, $q\le C(\int_{B(x,1/4)}q+\eps_j)\le\eps_j^{1-o(1)}$ on $B(x,\frac18)$. Hence also $|F_{j,\perp}|^2\le g_j\le\eps_j^{1-o(1)}$ at $x$.
+
+\emph{Step 3.} Let $F_j=\nabla u_j$, $h_*=2\tau_j$ and $a_\pm(y)=u_j(y\pm h_*e)$ for $|y|\le3Y_j$. By Step~2, $|\nabla_ya_\pm|\le\eps_j^{1/2-o(1)}$, so $a_\pm(y)=a_\pm(0)+o(1)$. Let $z=y+h(z)e\in G_j$ with $|y|\le3Y_j$ and $|z|\le\eps_j^{-\theta_0}$. By \eqref{eq:flat} with $r=1$ and $|F_j|\le1$, $u_j(z\pm e)=u_j(z)+1+o(1)$. The points $z\pm te$ with $1\le t\le\frac52\tau_j$ have a distance of at least $\frac12$ from $G_j$, by \eqref{eq:flat} with $r=t$. So by Step~2 $\pm\partial_hu_j=1+O(\eps_j^{1-o(1)})$ there, and $u_j(z\pm te)=u_j(z)+t+o(1)$. Hence
+\[
+a_+(y)=u_j(z)+h_*-h(z)+o(1),\qquad a_-(y)=u_j(z)+h_*+h(z)+o(1),
+\]
+and $h(z)=\frac12(a_-(0)-a_+(0))+o(1)$. For $z=z_j\to0$ the left side is $o(1)$. So $a_-(0)-a_+(0)=o(1)$, and this proves (i).
+
+\emph{Step 4.} By (i) and Lemma~\ref{lem:scales}, for $|y|\le2Y_j$ and $1\le h\le3Y_j$ the point $y+he$ has a distance of at least $ch$ from $G_j$ if $j$ is large. So for $|y|\le2Y_j$ and $1\le h\le H$ it can be joined to $p$ by $C_H(1+\log(1+|y|))$ balls as in \eqref{eq:harnack}: from $p$ up to the height $1+|y|$, horizontally, and down. Therefore $q_j\le C_H(1+|y|)^{C_H}\eps_j$ there. Let $y_0=0$. The part of $\int g_j\ph\,dy$ with $|y|>2Y_j$ is at most $\eps_j^2$. Hence $\int_1^H\int g_j\ph\,dy\,dh\le C_H\eps_j$, and by Lemma~\ref{lem:ode} with $\tau=2$ also $\int_{-H}^1\int g_j\ph\,dy\,dh\le C_H\eps_j$.
+\end{proof}
+
+\section{The end of the proof of Theorem~\ref{thm:Y}}\label{s:end}
+
+By Lemma~\ref{lem:first}(ii) we may pass to a subsequence such that, weakly as measures on $\R^d$, $g_j/\eps_j\to\sg\ge0$, $r_j/\eps_j\to\sr\ge0$ and $(N_j)_{ab}/\eps_j\to\sN_{ab}$, with $|\sN|\le C\sg$. Since $|m_j|^2\le g_j$, the functions $m_j/\sqrt{\eps_j}$ are bounded in $L^2_{\mathrm{loc}}$; let them converge weakly to $\sm$.
+
+(a) \emph{Off the hyperplane.} Let $A$ be a compact subset of $\{h>0\}$ or of $\{h<0\}$, $\sigma=\sgn h$ and $b_j=\sigma F_j$. For large $j$ the set $A$ has a neighbourhood with a fixed distance from $G_j$, $b_j\to e$ there, and $q=1-b_j\cdot e\ge0$ satisfies $\Delta q=O(\eps_j)$ and $\int q=O(\eps_j)$ by \eqref{eq:gq}. So $q=O(\eps_j)$ with all derivatives, and $|b_{j,\perp}|^2\le1-(b_j\cdot e)^2\le2q=O(\eps_j)$. Moreover $\Delta b_j=\sigma\eps_j\nabla V_j=O(\eps_j)$ with all derivatives. For a subsequence $q/\eps_j\to Q$ and $b_{j,\perp}/\sqrt{\eps_j}\to w$, locally uniformly on $\{h\ne0\}$ with all derivatives. From $\curl b_j=0$ we get $\partial_hb_{j,\perp}=-\nabla_yq=O(\eps_j)$; so $\partial_hw=0$, and $D_yw$ is symmetric. From $\dv b_j=\sigma\eps_jV_j$ we get $\dv_yb_{j,\perp}=\sigma\eps_jV_j+\partial_hq=O(\eps_j)$; so $\dv_yw=0$. Thus $w=w_\pm(y)$ on the two sides. Since $r_j=\frac12(1-|b_j|^2)=q-\frac12q^2-\frac12|b_{j,\perp}|^2$, on $\{h\ne0\}$
+\begin{equation}\label{eq:lim}
+\sr=Q-\tfrac12|w|^2\ge0,\qquad\sg=\sr+|w|^2,\qquad\sN=w\otimes w+\sr I,\qquad\sm=w .
+\end{equation}
+
+(b) \emph{No mass on $\{h=0\}$.} Divide \eqref{eq:S2} by $\eps_j$ and use Lemma~\ref{lem:stress}(ii); the field $\nabla_y\chi$ has no component in the direction $e$. For all $\chi\in C_c^\infty(\R^d)$
+\begin{equation}\label{eq:limeq}
+\int\partial_h^2\chi\,d\sg+\int D_y^2\chi:d\sN=\pv\int\partial_h\chi\,\frac{dx}h=-\int\log|h|\,\partial_h^2\chi\,dx .
+\end{equation}
+Take $\chi=\xi(h)\ph(y)$ with $\ph\ge0$, and let $\sg_\ph$ and $\sN_\ph$ be the images of $\ph\sg$ and of $D^2\ph:\sN$ under $x\mapsto h$. Then $\bigl(\sg_\ph+(\int\ph\,dy)\log|h|\,dh\bigr)''=-\sN_\ph$ is a locally finite measure. So $\sg_\ph+(\int\ph\,dy)\log|h|\,dh$ has a continuous density. In particular $\sg_\ph(\{0\})=0$ for all $\ph$, that is, $\sg(\{h=0\})=0$. Hence $\sr$ and $\sN$ have no mass on $\{h=0\}$ either, and \eqref{eq:lim} holds for these measures on $\R^d$, with densities in $L^1_{\mathrm{loc}}(\R^d)$.
+
+(c) \emph{$w$ is the same on both sides.} In the second equation in \eqref{eq:S1} the left side and the term with $N_j$ are $O(\eps_j)$. Dividing by $\sqrt{\eps_j}$ we get $\int(\sm\cdot b)\,\partial_h\chi\,dx=0$ for all $\chi$ and $b\perp e$. So $\partial_h\sm=0$ on $\R^d$, and $w_+=w_-=:w(y)$.
+
+\emph{The equation.} We insert \eqref{eq:lim} in \eqref{eq:limeq}. As $w$ does not depend on $h$, $\int|w|^2\partial_h^2\chi\,dx=0$, and also $\int\log|h|\,\Delta_y\chi\,dx=0$. So with $\sh=\sr+\log|h|\in L^1_{\mathrm{loc}}(\R^d)$
+\[
+\int\sh\,\Delta\chi\,dx=-\int\sum_{a,b}w_aw_b\,\partial_a\partial_b\chi\,dx=-\int|D_yw|^2\chi\,dx .
+\]
+Here we used $\sum_{a,b}\partial_a\partial_b(w_aw_b)=|D_yw|^2$, which follows from $\dv w=0$ and the symmetry of $D_yw$. So
+\begin{equation}\label{eq:final}
+\Delta\sh=-|D_yw(y)|^2\quad\text{in the sense of distributions on }\R^d,\qquad\sh\ge\log|h|\quad\text{almost everywhere.}
+\end{equation}
+In particular $\sh$ is smooth after a change on a null set.
+
+\emph{The contradiction.} The components of $w$ are harmonic on $\R^k$, so $f=|D_yw|^2$ is subharmonic on $\R^k$. Suppose that $f\not\equiv0$. Then there are $R_1,c_1>0$ such that the mean of $f$ over $\{|y|<R\}$ is at least $c_1$ for $R\ge R_1$. By \eqref{eq:final} and Green's formula the mean of $\sh$ over $\partial B(0,R)$ is
+\[
+\sh(0)-c_d\int_{B(0,R)}\bigl(|x|^{2-d}-R^{2-d}\bigr)f\,dx\le\sh(0)-cc_1R^2
+\]
+for large $R$. But it is at least the mean of $\log|h|$, which is at least $\log R-C$. This is impossible for large $R$. So $f\equiv0$, and $\sh$ is harmonic on $\R^d$. Its negative part satisfies $\avint_{B(0,R)}\sh^-\le\avint_{B(0,R)}(\log|h|)^-\le\frac CR$. Hence $\avint_{B(0,R)}|\sh|\le\sh(0)+C$ for $R\ge1$, and by the gradient estimate for harmonic functions $\sh$ is constant. This contradicts $\sh\ge\log|h|$ as $|h|\to\infty$. So Theorem~\ref{thm:Y} is proved. \qed
+
+\section{The maximum principle, and remarks}\label{s:mp}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:mp}}]
+This is the argument of Eiderman and Nazarov \cite[Section~2]{EN18}, with Theorem~\ref{thm:Y} in place of the theorem of Prat and Tolsa. Let $d-1-\eta(d)<s<d-1$; in this proof the constants may depend on $s$. For $\mu$ as in the theorem let $\theta^*_\mu=\sup_{x,r}r^{-s}\mu(B(x,r))$. By \cite[Theorem~E]{MP}, for $0<s<d-1$,
+\begin{equation}\label{eq:E}
+\sup_{\R^d}|K*\mu|\le\sup_{\supp\mu}|K*\mu|+C\theta^*_\mu,\qquad\theta^*_\mu\le C\sup_{\R^d}|K*\mu| .
+\end{equation}
+Suppose that there is no constant as in the theorem. Then there are measures $\mu_j$ with continuous densities of compact support, $\sup_{\R^d}|K*\mu_j|=1$ and $\sup_{\supp\mu_j}|K*\mu_j|\le\frac1j$. By \eqref{eq:E}, $c\le\theta^*_{\mu_j}\le C$ for large $j$. The maps $\mu\mapsto r^{-s}\mu(x+r\,\cdot)$ change $K*\mu$ only by a change of variables, so we may assume that $\mu_j(B(0,1))\ge\frac c2$. A subsequence converges weakly to a measure $\mu'$ with $\mu'(\overline{B(0,1)})\ge\frac c2$ and $\mu'(B(x,r))\le Cr^s$ for all balls. If $f$ has support in $B(0,T)$, Lipschitz constant at most $1$ and $\int f\,d\mu_j=0$, then, since $\mu_j$ has a bounded density with compact support, $|\langle R(f\mu_j),1\rangle_{\mu_j}|=|\int f\,(K*\mu_j)\,d\mu_j|\le\frac CjT^{s+1}$. By the convergence theorem of Jaye and Nazarov \cite[Section~8]{JN18}, in the form of \cite[Lemma~2.2]{CI}, the limit $\mu'$ is reflectionless for the $s$-Riesz transform. It is nice and not zero, in contradiction to Theorem~\ref{thm:Y}.
+\end{proof}
+
+\begin{remark}[the model]
+Let $\eps>0$, and let $\mu$ be a constant density on $\{h=0\}$. Its field is $F=c|h|^\eps\sgn(h)\,e$. For $c=1$ we get $r/\eps\to-\log|h|$ and $w=0$, so $\sr+\log|h|=0$. This is a solution of the equation in \eqref{eq:final}, but it violates $\sr\ge0$ for $|h|>1$. This is the reason for Theorem~\ref{thm:Y}: near a flat measure $|F|$ cannot have a maximum. (This $\mu$ satisfies \eqref{eq:nice} only for small balls.) The model also agrees with Lemma~\ref{lem:stress}(ii): for $c=1$, $\cS(X)=\frac12\int|h|^{2\eps}\partial_h(X\cdot e)\,dx=-\eps\int|h|^{2\eps-1}\sgn(h)\,X\cdot e\,dx$.
+\end{remark}
+
+\begin{remark}[other exponents]
+If $s$ is slightly smaller than an integer $n\le d-2$, then $\dv F$ is $d-1-s$ times a positive function, and $d-1-s$ is not small. The strong maximum principle for $|F|$ fails, and there is no analogue of Theorem~\ref{thm:max}. So the method is restricted to the exponents near $d-1$.
+\end{remark}
+
+\begin{remark}[sources of the tools]
+The field $F$, its boundedness, the convergence theorem and the Collapse Lemma are due to Jaye and Nazarov \cite{JN18}. The reduction of the maximum principle to reflectionless measures is due to Eiderman and Nazarov \cite{EN18}. For $s=d-1$ and Ahlfors--David regular measures the strong maximum principle for $|F|$ and the equation $\dv(F\otimes F-\frac12|F|^2I)=0$ were used in \cite{Flat}. In the plane Jaye and Nazarov \cite{JN14} worked with the resolvent identity for the Cauchy transform, which contains the same information as this equation, and with balls that touch the support. Such balls were used before by Vihtil\"a \cite{Vih96}. New as far as we can tell are Lemma~\ref{lem:stress} for $s<d-1$, Theorem~\ref{thm:max} without a lower bound for the density, the passage across the support by \eqref{eq:S2}, and Theorem~\ref{thm:Y}.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{CI}
+Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for $1<s\le\frac43$, and growth}, companion paper, 2026 (\path{paper/reflectionless-cubic-identity/main.pdf} in the same repository).
+
+\bibitem{Z}
+Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of dimension slightly larger than an integer}, companion paper, 2026 (\path{paper/reflectionless-near-integers/main.pdf} in the same repository).
+
+\bibitem{Flat}
+Curated by Paata Ivanisvili, \emph{Ahlfors--David regular reflectionless measures of codimension one are flat}, companion paper, 2026 (\path{paper/flat-reflectionless-measures/main.pdf} in the same repository).
+
+\bibitem{MP}
+Curated by Paata Ivanisvili, \emph{The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds}, companion paper, 2026 (\path{paper/riesz-max-principle/main.pdf} in the same repository).
+
+\bibitem{EN18}
+V.~Eiderman and F.~Nazarov, \emph{On the maximum principle for the Riesz transform}, in: 50 Years with Hardy Spaces, Oper. Theory Adv. Appl. \textbf{261}, Birkh\"auser, Cham, 2018, 257--266; arXiv:1701.04500.
+
+\bibitem{ENV14}
+V.~Eiderman, F.~Nazarov and A.~Volberg, \emph{The $s$-Riesz transform of an $s$-dimensional measure in $\R^2$ is unbounded for $1<s<2$}, J. Anal. Math. \textbf{122} (2014), 1--23; arXiv:1109.2260.
+
+\bibitem{JN14}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math. \textbf{2116}, Springer, Cham, 2014, 199--229; arXiv:1307.1156.
+
+\bibitem{JN18}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556. (Section and proposition numbers refer to the arXiv version.)
+
+\bibitem{JN19}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J. Eur. Math. Soc. \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
+
+\bibitem{NTV}
+F.~Nazarov, S.~Treil and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math. \textbf{190} (2003), no.~2, 151--239.
+
+\bibitem{PT15}
+L.~Prat and X.~Tolsa, \emph{Non-existence of reflectionless measures for the $s$-Riesz transform when $0<s<1$}, Ann. Acad. Sci. Fenn. Math. \textbf{40} (2015), 957--968; arXiv:1502.01483.
+
+\bibitem{Ser24}
+S.~Serfaty, \emph{Lectures on Coulomb and Riesz gases}, preprint, arXiv:2407.21194 (2024).
+
+\bibitem{Tol26}
+X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, Proc. Int. Congr. Math. 2026, Vol.~2, 313--340; arXiv:2607.16457.
+
+\bibitem{Vih96}
+M.~Vihtil\"a, \emph{The boundedness of Riesz $s$-transforms of measures in $\mathbf R^n$}, Proc. Amer. Math. Soc. \textbf{124} (1996), no.~12, 3797--3804.
+
+\end{thebibliography}
+
+\end{document}
