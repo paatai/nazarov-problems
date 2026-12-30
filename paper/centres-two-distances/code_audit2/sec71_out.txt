@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+3 terms 1 value 0.525736 par [0.5141 0.8007]
+3 terms 2 value 0.52738 par [0.5272 0.6262 0.3726]
+3 terms 3 value 0.527451 par [0.5278 0.6571 0.1497 0.219 ]
+3 terms 4 value 0.527465 par [ 0.5279  0.6475  0.3163 -0.2267  0.2997]
+3 wedge of Remark 4.1: 0.525731
+4 terms 1 value 0.642154 par [0.319  0.9671]
+4 terms 2 value 0.643007 par [0.3257 0.821  0.2206]
+4 terms 3 value 0.643051 par [0.326  0.8542 0.0564 0.1435]
+4 terms 4 value 0.643061 par [ 0.3261  0.8402  0.2035 -0.1927  0.2085]
+4 wedge of Remark 4.1: 0.642151
+5 terms 1 value 0.715727 par [0.2342 1.0652]
+5 terms 2 value 0.716231 par [0.2389 0.942  0.1638]
+5 terms 3 value 0.716259 par [0.2391 0.9777 0.0195 0.1165]
+5 terms 4 value 0.716266 par [ 0.2392  0.9593  0.1694 -0.1896  0.1782]
+5 wedge of Remark 4.1: 0.715709
+6 terms 1 value 0.765195 par [0.1862 1.1312]
+6 terms 2 value 0.765517 par [0.1897 1.0246 0.1327]
+6 terms 3 value 0.765536 par [ 0.1899  1.0622 -0.0015  0.102 ]
+6 terms 4 value 0.765541 par [ 0.19    1.0393  0.1564 -0.1944  0.1638]
+6 wedge of Remark 4.1: 0.765171

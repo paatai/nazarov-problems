@@ -1,6 +1,6 @@
 # Curated by Paata Ivanisvili
-# Explicit numbers in Section 2 (Lemmas 2.2 and 2.8) in ball arithmetic (python-flint).
-# Every line is a strict inequality that is decided by the balls.  Usage: python3 numbers.py
+# Explicit numbers in Section 2 (Lemmas 2.2, 2.7 and 2.8) in ball arithmetic (python-flint).
+# Every line is a strict inequality that is decided by the balls.  Usage: python3 section2_numbers.py
 from flint import arb, ctx
 ctx.prec = 128
 pi = arb.pi(); q = lambda a, b=1: arb(a)/arb(b); D = lambda s: arb(s)   # D('0.1789'): ball around the decimal number

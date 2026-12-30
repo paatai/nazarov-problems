@@ -14,11 +14,11 @@ Curated by Paata Ivanisvili
 | Theorem 4 | structure of the bodies with \|b−o\| = β_d R | VALID | PROVED, level 1 (Claim 4) |
 | Section 5 | numerical values, no proof (β₃ ≈ 0.527, …) | own optimisation 0.5268 for d = 3, in agreement | explicit bodies: 0.525 (d = 3), 0.642 (d = 4) |
 
-The exact constants stay open. All proofs are without a computer.
+The exact constants stay open. All proofs are without a computer, except that Theorem 3 for d = 4 uses Δ_3 = ½c_3 (target `centroid-circumcentre-diameter`, with a rigorous computation).
 
 ## A better upper bound
 
-After these checks the constructor found β_d < d/(d+1) for every d ≥ 2 (second text `constructor_A2.md`, md5 9a4303f6282060001a975897736a12bc, 04:22 PT, Theorem 5). It is stronger than Theorem 2 and than 1−1/(2d) for every d, and its proof has five lines (the field ½(1−|x|²)x in the divergence inequality). The integrator read and derived it; it is Theorem 2 of the paper and Theorem I(a) of the sheet, with the complete proof in both places. The hostile audit and the blind reconstruction of the second text started at 04:40 PT. Its Theorem 6 (the second term, β_d = 1−1/d−((9/8)^(1/3)+o(1))d^(−4/3)) is *not* on the sheet and not in the paper before these checks are finished.
+After these checks the constructor found β_d < d/(d+1) for every d ≥ 2 (second text, md5 9a4303f6282060001a975897736a12bc, 04:22 PT, Theorem 5; in the exchange folder `n121_BO2_audit_version.md`). It is stronger than Theorem 2 and than 1−1/(2d) for every d, and its proof has five lines (the field ½(1−|x|²)x in the divergence inequality). The integrator read and derived it; it is Theorem 2 of the paper and Theorem I(a) of the sheet, with the complete proof in both places. Both checks of the second text are finished (05:19 PT): Theorem 5 is VALID (hostile audit) and PROVED, level 1 (blind reconstruction), and so is its Theorem 6 (the second term, β_d = 1−1/d−((9/8)^(1/3)+o(1))d^(−4/3)). Theorem 6 is not in version 1.0 of the paper.
 
 ## Which proofs the paper uses
 
@@ -35,7 +35,7 @@ After these checks the constructor found β_d < d/(d+1) for every d ≥ 2 (secon
 | Theorem 4(c) | blind reader |
 | remark on spherical parts, ⟨x,v⟩ ≥ (d−1)β_d/d | hostile auditor, 7.4 |
 
-The two new variants have been read only by the integrator; they are the first points for the paper auditors. The proofs that were checked are in this folder.
+The two new variants were derived again in two independent paper audits (30 December 2026) and are correct. The older proofs are in this folder.
 
 ## Files
 

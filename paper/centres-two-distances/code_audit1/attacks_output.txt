@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Lemma 2.5, d=2: largest min over I of max(ratio S, ratio T) = 1.000000
+Lemma 2.5, d=3: largest min over I of max(ratio S, ratio T) = 1.000000
+Lemma 2.5, d=4: largest min over I of max(ratio S, ratio T) = 1.000000
+Lemma 2.5, d=5: largest min over I of max(ratio S, ratio T) = 1.000000
+Lemma 2.5, d=6: largest min over I of max(ratio S, ratio T) = 1.000000
+Lemma 2.5, d=7: largest min over I of max(ratio S, ratio T) = 1.000000
+formula (3.2), d=3: largest relative error (Monte Carlo) 0.0003 ; Lemma 3.1: smallest mean of div Y 4.4780 (>=0)
+(5.6) with h=0: smallest left side minus right side 5.06e-14

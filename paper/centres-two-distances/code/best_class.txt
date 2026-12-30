@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+d=3: wedge 0.525731 (formula 0.525731); best in the class 0.52746 at alpha=0.528, sin psi(0)=0.603, sin psi(alpha)=0.861
+d=4: wedge 0.642151 (formula 0.642151); best in the class 0.64306 at alpha=0.326, sin psi(0)=0.745, sin psi(alpha)=0.872
+d=5: wedge 0.715709 (formula 0.715709); best in the class 0.71627 at alpha=0.239, sin psi(0)=0.819, sin psi(alpha)=0.899
+d=6: wedge 0.765171 (formula 0.765171); best in the class 0.76554 at alpha=0.190, sin psi(0)=0.862, sin psi(alpha)=0.919

@@ -37,13 +37,13 @@
 
 \title[Two distances between centres of a convex body]{On two distances between centres of a convex body in every dimension}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Draft, version 0.1, \today}
+\date{Version 1.0, 30 December 2026}
 
 \subjclass[2020]{Primary 52A40; Secondary 52A20, 52A38}
 \keywords{convex body, Steiner point, incentre, boundary centroid, circumcentre, circumradius, diameter}
 
 \begin{abstract}
-Let $K$ be a convex body in $\R^d$, $d\ge3$, with circumradius $R$. We consider two pairs of centres of $K$. For the Steiner point $s$ and an incentre $i$ we determine the best constants in the inequalities $|s-i|\le C\,R$ and $|s-i|\le C\diam K$ in every dimension. They are equal to the best constants for the distance of the Steiner point from an arbitrary point of the body in dimension $d-1$. For the centroid $b$ of the boundary and the circumcentre $o$ we show that the best constant $\beta_d$ in $|b-o|\le\beta_dR$ satisfies $c_{d-1}<\beta_d<\frac d{d+1}$, where $c_n$ is the best constant for the centroid and the circumcentre in $\R^n$. So $d(1-\beta_d)\to1$ as $d\to\infty$. The constant $\beta_d$ is attained, and we describe the bodies for which this happens. The best constant for $b$, $o$ and the diameter is $\frac1{\sqrt2}\bigl(1-\frac4d\bigr)+O(d^{-3/2})$.
+Let $K$ be a convex body in $\R^d$, $d\ge3$, with circumradius $R$. We consider two pairs of centres of $K$. For the Steiner point $s$ and an incentre $i$ we determine the best constants in the inequalities $|s-i|\le C\,R$ and $|s-i|\le C\diam K$ in every dimension; for $d\le7$ they are in a companion paper. They are equal to the best constants for the distance of the Steiner point from an arbitrary point of the body in dimension $d-1$. For the centroid $b$ of the boundary and the circumcentre $o$ we show that the best constant $\beta_d$ in $|b-o|\le\beta_dR$ satisfies $c_{d-1}<\beta_d<\frac d{d+1}$, where $c_n$ is the best constant for the centroid and the circumcentre in $\R^n$. So $d(1-\beta_d)\to1$ as $d\to\infty$. The constant $\beta_d$ is attained, and we prove some properties of the bodies for which this happens. The best constant for $b$, $o$ and the diameter is $\frac1{\sqrt2}\bigl(1-\frac4d\bigr)+O(d^{-3/2})$.
 \end{abstract}
 
 \maketitle
@@ -67,7 +67,7 @@ By \cite[Theorem~4]{High} we have, for every convex body $K\subset\R^m$ and ever
 \begin{equation}\label{e:any}
 |s-x|\le\cE_m\,R\qquad\text{and}\qquad|s-x|\le\cE_m'\diam K ,
 \end{equation}
-and both constants are best possible. There is equality for the convex hull of $x$ and a suitable cap of a ball. For the circumradius and $m=2$ this is a theorem of Durocher and Kirkpatrick \cite{DK}. The numbers $\cE_m$ and $\cE_m'$ do not decrease in $m$, and they tend to $2$ and to $1$ \cite[Theorems~4 and~5(a)]{High}.
+and both constants are best possible. There is equality for the convex hull of $x$ and a suitable cap of a ball. For the circumradius and $m=2$ this is a theorem of Durocher and Kirkpatrick \cite{DK}; the value of $\cE_3$ was conjectured by Durocher, see \cite{High}. The numbers $\cE_m$ and $\cE_m'$ do not decrease in $m$, and they tend to $2$ and to $1$ \cite[Theorems~4 and~5(a)]{High}.
 
 \begin{theorem}\label{t:si}
 Let $d\ge3$. For every convex body $K\subset\R^d$ and every incentre $i$ of $K$
@@ -77,16 +77,16 @@ Let $d\ge3$. For every convex body $K\subset\R^d$ and every incentre $i$ of $K$
 Neither constant can be replaced by a smaller one.
 \end{theorem}
 
-The index is $d-1$, not $d$. That the constants cannot be smaller is \cite[Theorem~5(a)]{High}, and for $3\le d\le7$ the inequalities are \cite[Theorem~5(b)]{High}; there it is also conjectured that they hold for all $d$. What is new here is the proof of the inequalities for $d\ge8$. The first of these constants are
+The index is $d-1$, not $d$. That the constants cannot be smaller is \cite[Theorem~5(a)]{High}, and for $3\le d\le7$ the inequalities are \cite[Theorem~5(b)]{High}; there it is also conjectured that they hold for all $d$. What is new here is the proof of the inequalities for $d\ge8$. The first of these constants, for $d=8$, $9$, $10$, are
 \begin{align*}
 \cE_7&=1.4110\ldots,&\cE_8&=1.4448\ldots,&\cE_9&=1.4742\ldots,\\
 \cE_7'&=0.7770\ldots,&\cE_8'&=0.7936\ldots,&\cE_9'&=0.8075\ldots .
 \end{align*}
-In the plane the best constants are $1$ and $\frac12$ \cite{Five}. The bodies for which the suprema are approached are flat: the convex hull of a body $L$ in a hyperplane and of a small ball around a point $z\in L$, where $L$ and $z$ are extremal in \eqref{e:any} for $m=d-1$. For the width in a given direction and for the mean width the sharp constants for $s$ and $i$ are in \cite{Five}. So this pair of centres is now settled for all four sizes and all dimensions.
+In the plane the best constants are $1$ and $\frac12$ \cite{Five}. The bodies for which the suprema are approached are flat: the convex hull of a body $L$ in a hyperplane and of a small ball around a point $z\in L$, where $L$ and $z$ are extremal in \eqref{e:any} for $m=d-1$. For the width in a given direction and for the mean width the sharp constants for $s$ and $i$ are in \cite{Five}; for the mean width the inequality $|s-i|\le\wb(K)/(2\gamma_d)$, where $\gamma_d$ is the mean width of a segment of length $1$, follows from a theorem of McMullen \cite{McM}. So this pair of centres is now settled for all four sizes and all dimensions.
 
 
 \subsection{The boundary centroid and the circumcentre}
-For $n\ge2$ let $c_n$ be the only solution $\gamma\in(0,\frac n{n+1})$ of
+For $n\ge2$ let $c_n$ be the only solution $\gamma\in(0,\frac n{n+1})$ (see \cite[Section~6.1]{Five}) of
 \begin{equation}\label{e:cn}
 \int_\eta^1(t-\gamma)\,t^{n-2}\sqrt{1-t^2}\dd t=\frac{\eta^n}{(n-1)n(n+1)},\qquad\eta=\frac{n+1}n\,\gamma .
 \end{equation}
@@ -94,7 +94,7 @@ It is the sharp constant for the centroid and the circumcentre: we have
 \begin{equation}\label{e:gR}
 |g-o|\le c_nR
 \end{equation}
-for every convex body in $\R^n$, and $c_n$ is best possible. For $n=2$ this is due to Dutkevich \cite{Dut} and Scott \cite{Sco}, for $n\ge3$ see \cite[Theorem~2]{Five}. One finds $c_2=0.4278\ldots$, $c_3=0.5970\ldots$, $c_4=0.6896\ldots$, $c_5=0.7481\ldots$, and $c_n=1-\frac{1+o(1)}n$ as $n\to\infty$. Let $\Delta_n$ be the supremum of $|g-o|/\diam K$ over all convex bodies $K\subset\R^n$. Then $\Delta_n\ge\frac12c_n$; for $n=2$ Eggleston \cite{Egg} and for $n=3$ \cite{N121} proved $\Delta_n=\frac12c_n$, and $\Delta_n>\frac1{\sqrt2}\cdot\frac{n-1}{n+3}$ for $n\ge3$ \cite[Theorem~4]{Five}.
+for every convex body in $\R^n$, and $c_n$ is best possible. For $n=2$ this is due to Dutkevich \cite{Dut} and Scott \cite{Sco}, for $n\ge3$ see \cite[Theorem~2]{Five}. One finds $c_2=0.4278\ldots$, $c_3=0.5970\ldots$, $c_4=0.6896\ldots$, $c_5=0.7481\ldots$, and $c_n=1-\frac{1+o(1)}n$ as $n\to\infty$ \cite[Section~6.1]{Five}. Let $\Delta_n$ be the supremum of $|g-o|/\diam K$ over all convex bodies $K\subset\R^n$. Then $\Delta_n\ge\frac12c_n$, and $\Delta_n>\frac1{\sqrt2}\cdot\frac{n-1}{n+3}$ for $n\ge3$ \cite[Theorem~4]{Five}. Eggleston \cite{Egg} proved $\Delta_2=\frac12c_2$. We also have $\Delta_3=\frac12c_3$; the proof in \cite{N121} contains a rigorous computation. In this paper the value of $\Delta_3$ is used only in Theorem~\ref{t:D}(c) for $d=4$.
 
 Let $\beta_d$ and $\beta_d'$ be the suprema of $|b-o|/R$ and of $|b-o|/\diam K$ over all convex bodies $K\subset\R^d$. In the plane $\beta_2=0.3890\ldots$ and $\beta_2'=\frac12\beta_2$ \cite{Plane}.
 
@@ -106,7 +106,7 @@ c_{d-1}<\beta_d<\frac d{d+1},
 and there is a convex body $K\subset\R^d$ with $|b-o|=\beta_dR$. In particular $d(1-\beta_d)\to1$ as $d\to\infty$.
 \end{theorem}
 
-The bounds $c_{d-1}\le\beta_d\le1-\frac1{2d}$ are in \cite[Section~10]{Five}. For the centroid $g$ in place of $b$ the inequality $|g-o|\le\frac d{d+1}R$ is a consequence of the inequality of Minkowski and Radon. For $g$ and $o$ the situation is different: for $d\ge3$ the number $c_d$ is not attained, and it is approached by flat bodies \cite{Five}.
+The bounds $c_{d-1}\le\beta_d\le1-\frac1{2d}$ are in \cite[Section~10]{Five}, and the limits $\beta_d\to1$ and $\beta_d'\to\frac1{\sqrt2}$ for $d\to\infty$ are in \cite[Theorem~6(c)]{High}. With Linhart's inequality $R\le\wb(K)/(2\gamma_d)$ (see \cite[Section~1.4]{High}) the theorem gives $|b-o|<\frac d{2(d+1)\gamma_d}\,\wb(K)$ for the mean width $\wb(K)$. For the centroid $g$ in place of $b$ the inequality $|g-o|\le\frac d{d+1}R$ is a consequence of the inequality of Minkowski and Radon. For $g$ and $o$ the situation is different: for $d\ge3$ the number $c_d$ is not attained, and it is approached by flat bodies \cite{Five}.
 
 A \emph{contact point} is a point of $K$ whose distance from $o$ is $R$. The point $o$ is in the convex hull of the contact points.
 
@@ -118,9 +118,9 @@ A \emph{contact point} is a point of $K$ whose distance from $o$ is $R$. The poi
 \end{itemize}
 \end{theorem}
 
-For $g$ in place of $b$ the statements (a) and (b) are in \cite[Theorem~4]{Five}. By Jung's theorem $\beta_d'\le\sqrt{d/(2d+2)}\,\beta_d$ for every $d$.
+For $g$ in place of $b$ the statements (a) and (b) are in \cite[Theorem~4]{Five}. By Jung's theorem \cite{Jung} $\beta_d'\le\sqrt{d/(2d+2)}\,\beta_d$ for every $d$; so $\beta_d'<\frac1{\sqrt2}\bigl(\frac d{d+1}\bigr)^{3/2}$ for $d\ge3$ by Theorem~\ref{t:R}.
 
-The last theorem describes the bodies for which $\beta_d$ is attained. We call a contact point $p$ of $K$ \emph{superfluous} if $o$ is in the convex hull of the contact points of $K$ that are different from $p$.
+The last theorem contains some properties of the bodies for which $\beta_d$ is attained. We call a contact point $p$ of $K$ \emph{superfluous} if $o$ is in the convex hull of the contact points of $K$ that are different from $p$.
 
 \begin{theorem}\label{t:ext}
 Let $d\ge3$, and let $K\subset\R^d$ be a convex body with $o=0$, $R=1$ and $b=\beta_dv$, where $|v|=1$.
@@ -443,7 +443,7 @@ because $\frac12\gamma_dWF_{d-1}\le g_dF_{d-1}r=(1-A_d)r$ and $\frac12\gamma_dW\
 By \eqref{e:rs} and Lemma~\ref{l:num} $(A^2+T_d^2)\,r\le(A^2+T_d^2)(E_+-E)<2AE$. So $|s-i|<E$.\qed
 
 \begin{remark}
-The proof needs no computer; the explicit numbers in Lemmas \ref{l:loc} and~\ref{l:num} are elementary. They are checked again in ball arithmetic by the program \texttt{code/numbers.py}.
+The proof for $d\ge8$ needs no computer; the explicit numbers in Lemmas \ref{l:loc}, \ref{l:diff} and~\ref{l:num} are elementary. They are checked again in ball arithmetic by the program \texttt{code/section2\_numbers.py}. (For $3\le d\le7$ the proof in \cite{High} uses three digits of the numbers $\cE_m$ and $\cE_m'$, $2\le m\le7$.)
 \end{remark}
 
 
@@ -466,7 +466,7 @@ Let $\pi_K$ be the map that sends every point of $\R^d$ to the nearest point of 
 where $J_\eps$ is the Jacobian of $f_\eps$ and the error term is uniform. Let $\eps\to0$.
 \end{proof}
 
-For a smooth boundary the lemma follows from the divergence theorem on $\partial K$, since the mean curvature is nonnegative. We also use
+For a smooth boundary the lemma follows from the divergence theorem on $\partial K$, since the mean curvature is nonnegative. For polytopes and for the fields $(h_K(u)-\ip xu)(x-Nx)$, where $u$ is a unit vector and $N$ is a symmetric matrix with $NK\subset K$, the inequality is \cite[Lemma~2.3]{Five}. We also use
 \begin{equation}\label{e:xnu}
 \E\ip{x-p}\nu=\frac{d\,|K|}{|\partial K|}\le\bigl(\E|x-b|^2\bigr)^{1/2}\qquad(p\in\R^d).
 \end{equation}
@@ -485,7 +485,7 @@ Let $K=K_j$. For a unit vector $u$ let $P_uK$ be the orthogonal projection of $K
 \[
 \int_{\partial K}f\,|\ip\nu u|\dd S=\int_{P_uK}\bigl(f(y^+)+f(y^-)\bigr)\dd y .
 \]
-We integrate over $u$ with respect to $\sigma$. As $\int|\ip\nu u|\dd\sigma(u)=\gamma_d$, we get, for $f=1$ and for $f(x)=x$,
+We integrate over $u$ with respect to $\sigma$; this gives \cite[(2.6)]{Five}. As $\int|\ip\nu u|\dd\sigma(u)=\gamma_d$, we get, for $f=1$ and for $f(x)=x$,
 \begin{equation}\label{e:cauchy}
 b(K)=\int m(u)\,b_u\dd\sigma(u),\qquad b_u=\frac1{|P_uK|}\int_{P_uK}\frac{y^++y^-}2\dd y,\qquad m(u)=\frac{2\,|P_uK|}{\gamma_d|\partial K|},\qquad\int m\dd\sigma=1 .
 \end{equation}
@@ -519,7 +519,7 @@ Hence $(d+1)\,\E u\ge1-\varsigma$, and
 \[
 1-\beta^2=2\,\E u+\varsigma^2\ge\frac{2(1-\varsigma)}{d+1}+\varsigma^2\ge\frac2{d+1}-\frac1{(d+1)^2}=1-\frac{d^2}{(d+1)^2} .
 \]
-So $\beta\le\frac d{d+1}$. If there were equality, then $\varsigma=\frac1{d+1}$, and $\E\ip{x-b}\nu=\varsigma=(\E|x-b|^2)^{1/2}$ would give $|x-b|=\frac1{d+1}$ almost everywhere on $\partial K$. Then $K$ would be a ball of radius $\frac1{d+1}$, in contradiction to $R=1$. We have shown that $|b-o|<\frac d{d+1}R$ for every convex body. This proof is also valid for $d=2$. As $\beta_d$ is attained (see below), $\beta_d<\frac d{d+1}$.
+So $\beta\le\frac d{d+1}$. If there were equality, then $\varsigma=\frac1{d+1}$, and $\E\ip{x-b}\nu=\varsigma=(\E|x-b|^2)^{1/2}$ would give $|x-b|=\frac1{d+1}$ almost everywhere on $\partial K$. Then $K$ would be a ball of radius $\frac1{d+1}$, in contradiction to $R=1$. We have shown that $|b-o|<\frac d{d+1}R$ for every convex body. This proof is also valid for $d=2$. It uses only that $0\in K$ and that $K$ lies in the unit ball. So $|b-q|<\frac d{d+1}R'$ for every ball $B(q,R')$ that contains $K$ and has its centre $q$ in $K$; equality is impossible, because then (for $q=0$, $R'=1$) $K$ would be a ball with the centre $b$ and the radius $\frac1{d+1}<|b|$ and would not contain $0$. As $\beta_d$ is attained (see below), $\beta_d<\frac d{d+1}$.
 
 \subsection{The lower bound}\label{ss:wedge}
 Let $n=d-1\ge2$, $\gamma=c_n$, $\eta=\frac{n+1}n\gamma\in(0,1)$ and $q=\sqrt{1-\eta^2}$. Let
@@ -566,7 +566,7 @@ For angles $\eps$ that are not small and other values of $\eta$ the bodies $K_\e
 
 
 \section{The boundary centroid and the circumcentre: diameter}\label{s:D}
-In this section we prove Theorem~\ref{t:D}. The letter $C$ denotes positive absolute constants that may change from line to line.
+In this section we prove Theorem~\ref{t:D}. The proof of the upper bound in (a) and the proof of (b) follow the plan of \cite[Section~8]{Five}, where the same statements are proved for $g$ in place of $b$: contact points with weights, the inequality \eqref{e:N} (it is \cite[Lemma~8.4(b)]{Five}; we give another proof), contact points of small height, a field with quadratic weights, and one inequality for the means. Lemma~\ref{l:div} replaces \cite[Lemma~8.2]{Five}, which is the analogous inequality for the volume. The normalization of the weights and the pointwise inequality \eqref{e:point} are different here. The letter $C$ denotes positive absolute constants that may change from line to line.
 
 \subsection{The main inequality}
 \begin{proposition}\label{p:main}
@@ -709,7 +709,7 @@ By the inequality between the arithmetic and the geometric mean of the three num
 (b) Let $K_d$ be the given bodies, and let $o=0$, $R=1$. By (a) and its proof we have $1\le\delta\le12$ and $\xi<5$ for large $d$, where $\delta$ and $\xi$ depend on $d$. By \eqref{e:bD} and the assumption $\xi+\frac\delta2\le4+o(1)$, and so $\Theta(\delta)\le4+o(1)$ by \eqref{e:W}. The function $\Theta$ is continuous on $[1,12]$, and larger than $4$ except at $\delta=2$. Hence $\delta\to2$, and $\diam K_d=\sqrt2\,(1+\frac\delta d)^{1/2}=\sqrt2\,(1+\frac{1+o(1)}d)$. Now let $Z$ be a set of contact points with $0$ in its convex hull. Then $0=\sum_{j=1}^N\lambda_jp_j$ with $p_j\in Z$, $\lambda_j>0$ and $\sum_j\lambda_j=1$. The matrix $\sum_j\lambda_jp_jp_j^T$ has the trace $1$, its rank is at most $N$, and by \eqref{e:N} its eigenvalues are at most $\delta/d$. So $N\ge d/\delta=(\frac12-o(1))\,d$.\qed
 
 \subsection{Proof of Theorem~\ref{t:D}(c)}
-Let $d$ be $3$ or $4$. By \eqref{e:halfc} $\beta_d'>\frac12c_{d-1}$, and $\Delta_{d-1}=\frac12c_{d-1}$. Let $K_j$ be convex bodies with $o(K_j)=0$, $R(K_j)=1$ and $|b(K_j)|/\diam K_j\to\beta_d'$. As in Section~\ref{s:R} we may assume that $K_j\to L$ and $b(K_j)\to b_0$, where $o(L)=0$, $R(L)=1$ and $|b_0|=\beta_d'\diam L$. If the dimension of $L$ is less than $d$, Lemma~\ref{l:flat} gives $|b_0|\le\Delta_{d-1}\diam L=\frac12c_{d-1}\diam L$, a contradiction. So $L$ is a convex body, $b_0=b(L)$, and $\beta_d'$ is attained by $L$.\qed
+Let $d$ be $3$ or $4$. By \eqref{e:halfc} $\beta_d'>\frac12c_{d-1}$, and $\Delta_{d-1}=\frac12c_{d-1}$ by \cite{Egg} for $d=3$ and by \cite{N121} for $d=4$. Let $K_j$ be convex bodies with $o(K_j)=0$, $R(K_j)=1$ and $|b(K_j)|/\diam K_j\to\beta_d'$. As in Section~\ref{s:R} we may assume that $K_j\to L$ and $b(K_j)\to b_0$, where $o(L)=0$, $R(L)=1$ and $|b_0|=\beta_d'\diam L$. If the dimension of $L$ is less than $d$, Lemma~\ref{l:flat} gives $|b_0|\le\Delta_{d-1}\diam L=\frac12c_{d-1}\diam L$, a contradiction. So $L$ is a convex body, $b_0=b(L)$, and $\beta_d'$ is attained by $L$.\qed
 
 
 \section{The bodies for which \texorpdfstring{$\beta_d$}{beta(d)} is attained}\label{s:ext}
@@ -760,7 +760,7 @@ By Carath\'eodory's theorem $0=\sum_j\lambda_jp_j$ with at most $d+1$ contact po
 The set $K^-$ is a compact convex subset of $K$. So $h_{K^-}\le h_K$. Suppose that $h_{K^-}(n_0)<h_K(n_0)$ for some $n_0$ with $\ip{n_0}v<0$. By continuity both inequalities hold in a neighbourhood of $n_0$. The function $h_K$ is differentiable at almost every point. So there is a vector $n$ in this neighbourhood for which the maximum of $\ip xn$ on $K$ is attained only at one point $q$. This point is exposed, and it is not in $K^-$, because $\ip qn=h_K(n)>h_{K^-}(n)$. So $q_v<\beta$ and $q\notin P$, that is, $q$ is not a contact point or is a superfluous one. By (b) $n/|n|$ is the only outer unit normal at $q$ and $\ip nv>0$, a contradiction.\qed
 
 \begin{remark}
-Let $U$ be a relatively open subset of the unit sphere that is contained in $\partial K$. Then $\ip xv\ge\frac{d-1}d\beta_d$ for $x\in U$. To see this, choose a finite set $P_0$ of contact points with $0\in\conv P_0$, and move $U$ inwards with a small smooth normal velocity $f\ge0$ whose support is compact and contains no point of $P_0$. The new body is convex and satisfies \eqref{e:J0}. The derivative of $\mathcal J$ is $-\int_Uf\,\bigl[(d-1)(x_v-\beta)+x_v\bigr]\dd S$, and it is not positive.
+Let $U$ be a relatively open subset of the unit sphere that is contained in $\partial K$. Then $\ip xv\ge\frac{d-1}d\beta_d$ for $x\in U$. To see this, choose a finite set $P_0$ of contact points with $0\in\conv P_0$, and move $U$ inwards with a small smooth normal velocity $f\ge0$ whose support is compact and contains no point of $P_0$. The new body is convex and satisfies \eqref{e:J0}. The derivative of $\mathcal J$ is $-\int_Uf\,\bigl[(d-1)(x_v-\beta)+x_v\bigr]\dd S$, and it is not positive. This gives the inequality on $U\setminus P_0$, and by continuity on $U$.
 \end{remark}
 
 
@@ -770,14 +770,14 @@ We do not know $\beta_d$ for any $d\ge3$. This subsection reports on numerical e
 \[
 \conv\bigl(\{e,-e\}\cup\{x:|x|=1,\ \theta(x)\le\alpha,\ |x_e|\le\cos\psi(\theta(x))\}\bigr)
 \]
-with an angle $\alpha$ and a function $\psi$ on $[0,\alpha]$. Such a body has two antipodal contact points $\pm e$ and a part of the sphere around $v$ in its boundary, and two cones with the apices $\pm e$. The bodies $K_\eps$ in Section~\ref{ss:wedge} are of this kind, with a constant function $\sin\psi\equiv\eta$. The maxima over $\alpha$ and $\psi$ are approximately as follows.
+with an angle $\alpha$ and a function $\psi$ on $[0,\alpha]$. Such a body has two antipodal contact points $\pm e$ and a part of the sphere around $v$ in its boundary, and two cones with the apices $\pm e$. The bodies $K_\eps$ in Section~\ref{ss:wedge} are of this kind, with a constant function $\sin\psi\equiv\eta$. The maxima over $\alpha$ and $\psi$ are approximately as follows (program \texttt{code/best\_class.py}; floating-point arithmetic, $\psi$ an even polynomial of degree $6$).
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{c|cccc}
 $d$&$3$&$4$&$5$&$6$\\\hline
 lower bound from Remark~\ref{r:wedge}&$0.525$&$0.642$&$0.715$&$0.765$\\
 best value found&$0.527$&$0.643$&$0.716$&$0.765$\\
-upper bound $\frac d{d+1}$&$0.750$&$0.800$&$0.834$&$0.858$
+upper bound $\frac d{d+1}$&$0.75$&$0.8$&$0.833\ldots$&$0.857\ldots$
 \end{tabular}
 \end{center}
 For $d=3$ and $d=4$ the height of $b$ was also maximized over convex hulls of several hundred points of the ball, with prescribed contact points and without any assumption of symmetry. This gave bodies that are close to those above, and other sets of contact points gave smaller values. It suggests that $\beta_d$ is the maximum over this class. In the plane the situation is different: the extremal body for $\beta_2$ has two arcs of catenaries in the interior of the disc \cite{Plane}.
@@ -816,8 +816,14 @@ Curated by Paata Ivanisvili, \emph{Seven sharp inequalities for the centres of a
 \bibitem{High}
 Curated by Paata Ivanisvili, \emph{Sharp bounds for the distances between centres of a convex body in higher dimensions}, companion preprint, 2026.
 
+\bibitem{Jung}
+H.~W.~E. Jung, \emph{\"Uber die kleinste Kugel, die eine r\"aumliche Figur einschlie\ss t}, J. Reine Angew. Math. \textbf{123} (1901), 241--257, DOI 10.1515/crll.1901.123.241.
+
 \bibitem{N121}
-Curated by Paata Ivanisvili, \emph{Other size functionals and other pairs of centres (Croft--Falconer--Guy A25 in general)}, problem sheet N121 of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+Curated by Paata Ivanisvili, \emph{Other size functionals and other pairs of centres (Croft--Falconer--Guy A25 in general)}, problem sheet N121 of a collection of open problems found in the papers of F.~Nazarov, December 2026. The proof of $\Delta_3=\frac12c_3$ is in the folder \texttt{targets/centroid-circumcentre-diameter} of the collection.
+
+\bibitem{McM}
+P. McMullen, \emph{The Hausdorff distance between compact convex sets}, Mathematika \textbf{31} (1984), no.~1, 76--82, DOI 10.1112/S0025579300010676.
 
 \bibitem{MRTY}
 S. Myroshnychenko, D. Ryabogin, K. Tatarko and V. Yaskin, \emph{The sharp bound on the distance between the centers of mass of a convex body and its boundary}, preprint, arXiv:2611.11635 (2026).

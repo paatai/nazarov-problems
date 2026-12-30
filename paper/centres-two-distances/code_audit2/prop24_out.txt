@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+(1) Lemma 2.5: largest value of min_I max(width^2/S_d^2, distance^2/T_d^2) = 0.9557 (must be <= 1)
+(2) Lemma 3.1, squares of affine functions, 400 random polytopes: smallest mean of div_T Y = 0.1645537958921802
