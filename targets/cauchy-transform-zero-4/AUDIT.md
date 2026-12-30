@@ -91,7 +91,7 @@ Real-algebraic curves (`targets/pv-cauchy-measures-4/supplement_A.md`, Theorem 4
 
 ## Votes on the status
 
-30 December 2026, version 2 of the sheet (with (J), (L)(a) to (d) and (E)(d); the supplement was announced): three of three readers "partial" (`catalog/recheck/panel_N054_v2_A.md`, `_B.md`, `_C.md`). Since then the supplement has passed both checks. No panel has voted since.
+30 December 2026, version 2 of the sheet (with (J), (L)(a) to (d) and (E)(d); the supplement was announced): three of three readers "partial" (`catalog/recheck/panel_N054_v2_A.md`, `_B.md`, `_C.md`). Since then the supplement has passed both checks. No panel has voted since. *(Added later on 30 December 2026: the same three readers voted 3 of 3 for "solved, as an open-ended question, for finite positive measures" on version 3 of the sheet, see `targets/cauchy-transform-zero-7/AUDIT.md`.)*
 
 ## Paper audits and merger (30 December 2026)
 
