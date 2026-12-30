@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+
+gamma_8 in [0.291026181654,0.291026181654], theta in [0.048504363609,0.048504363609]
+region 1: 142706 boxes examined, 81593 verified, 0 outside of the domain, none open, smallest proved excess 1.40e-09
+region 2: 65084 boxes examined, 42782 verified, 0 outside of the domain, none open, smallest proved excess 7.48e-09

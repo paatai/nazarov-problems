@@ -1,0 +1,23 @@
+Curated by Paata Ivanisvili
+ok   1-theta > .95 for all d 0.95149564
+ok   gamma_d rho <= .4 0.35683878
+ok   bracket <= .5186, equal to 1/2+3/(2(d+1)^2) 0.51851852
+ok   1-mu^2 > .5186(1.9-mu) at mu=0 and .4 (concave) 0.014660000 0.062100000
+ok   nc >= 6.69 6.6964738
+ok   phi/sqrt(2 eps) >= .85 0.85048140
+ok   s >= .6 sqrt(eps) at eps=.0125 (sin x/x decreases) 0.60058852
+ok   .1035 s/(1+s) >= .058 sqrt(eps) 0.058196088
+ok   .058 >= .5 sqrt(.0125) 0.055901699
+ok   phi <= .37 0.18184162
+ok   gamma_d M <= .312 0.31095951
+ok   k_8 = 1.6, increasing 1.6000000
+ok   sigma(1.3) <= .585, decreasing 0.58482143
+ok   rho <= .67 0.66791667
+ok   (d+4)/(2n) <= .858 0.85714286
+ok   h >= .82 0.82258235
+ok   A_0 <= 1.05 1.0482848
+ok   2 rho sigma(1.3)/(2-1.3 rho) <= .695 0.69433127
+ok   1-f^n <= .072 rho 0.071785539
+ok   .072*.67 <= .049
+ok   G/rho >= 1.06 > .858 1.0637625
+ALL OK

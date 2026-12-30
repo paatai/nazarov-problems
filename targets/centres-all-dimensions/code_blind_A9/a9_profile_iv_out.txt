@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+d=8 s=1/10 gamma=153/100 dr in [0.483304144455,0.483304144455] E_n=2.5532305946: all rho>0, chi in [0,17.8726]: 302 rho-cells, 30438 cells (2257 not admissible), no exception, smallest accepted lower bound 1.33e-05
+d=9 s=1/5 gamma=153/100 dr in [0.700381429676,0.700381429676] E_n=2.7416246754: all rho>0, chi in [0,21.9330]: 302 rho-cells, 30200 cells (2065 not admissible), no exception, smallest accepted lower bound 0.0427

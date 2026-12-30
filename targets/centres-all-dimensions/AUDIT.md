@@ -15,6 +15,8 @@ Curated by Paata Ivanisvili
 | Theorem 5 | s and i for every d ≥ 8 | see `../centres-steiner-incentre-all-dimensions/AUDIT.md` | see there |
 | Theorem 6 (text T67) | d = 10, 11: \|b−o\| < ((d−2)/(2dγ_d)) w̄(K), sharp; so with Theorem B of `../centres-table-complete/HIGHER_2.md` for all d ≥ 10; computer-assisted | VALID (`audit_hostile_T67_BO2.md`, Section 3; two printed numbers corrected; the certificates were replaced by independent ones and verified in exact integer and interval arithmetic) | PROVED, level 1 (`blind_reconstruction_T67_BO2.md`, Section 5; another method; exact rational and interval arithmetic) |
 | Theorem 7 (text T67) | thin cones are not optimal: sup \|s−g\|/diam > (d−1)/(2(d+1)) for d ≥ 7, sup \|s−g\|/R > (d−1)/(d+1) for d ≥ 9, sup \|s−b\|/diam > (d−2)/(2d) for d ≥ 8, sup \|s−b\|/R > (d−2)/d for d ≥ 10 | VALID WITH FIXES (Section 4 there; one missing step, F5 in `ERRATA.md`) | PROVED, level 1 (Section 4 there; two polygons, exact rational arithmetic) |
+| Theorem 8 (text A9) | s and o: the constants α_d = sup \|s−o\|/R increase strictly with d and tend to 1; α_d is attained, and an extremal set contains a neighbourhood of the direction of s in the sphere; for d ≥ 3 the constants for w̄ and the diameter are larger than the values of the optimal planar bodies | VALID (`audit_hostile_A9.md`, Sections 1, 2) | PROVED, level 1 (Section 1) |
+| Theorem 9 (text A9) | \|b−o\| < ((d−2)/(2dγ_d)) w̄(K) for every d ≥ 8, sharp; new for d = 8, 9; one proof for all d ≥ 8, computer-assisted (four real variables) | VALID (Sections 3 to 7 there); the computation was replaced by an independent one with outward rounding (11 725 and 4 541 boxes) | PROVED, level 1, for all d ≥ 8: d ≥ 12 and d = 10, 11 in his earlier reports; d = 8, 9 in Sections 2 and 3 of `blind_reconstruction_A9.md` (another proof, with computations in interval arithmetic) |
 
 With Theorem A of `../centres-table-complete/HIGHER_1.md` (d = 3) Theorems 1 and 2 settle the entry s, b relative to the mean width for every d ≥ 3. On the sheet these results are Theorem F(a), Theorem G and Theorem H.
 
@@ -22,9 +24,12 @@ With Theorem A of `../centres-table-complete/HIGHER_1.md` (d = 3) Theorems 1 and
 
 | File | md5 | Content |
 |---|---|---|
-| `constructor_A.md` | a7a76fe910c1b47d078285c6f003de56 | the text (T67, 04:28 PT). Sections 1 to 5 are the same as in the version 98236fe787e3c3e0dee80ed09ffac719 (compared line by line by the auditor and by the integrator); Sections 6 and 7 are new. Theorems 1 and 2 are the same as in the audited version 210f01a83d02651a7319c37bd56b54f2, Theorem 3 as in the audited version 85a3d84f85a0d7c4b728606bafe0049c; Theorem 4 was new in the version 98236fe7… |
+| `constructor_A.md` | 48054fffaff5c2bbb653c78f2adf1c61 | the text (A9, 05:53 PT). Sections 1 to 7 are the same as in the version a7a76fe910c1b47d078285c6f003de56 (T67, 04:28 PT); Sections 8 and 9 are new. Sections 1 to 5 are the same as in the version 98236fe787e3c3e0dee80ed09ffac719 (compared line by line by the auditor and by the integrator); Sections 6 and 7 were new in the version T67. Theorems 1 and 2 are the same as in the audited version 210f01a83d02651a7319c37bd56b54f2, Theorem 3 as in the audited version 85a3d84f85a0d7c4b728606bafe0049c; Theorem 4 was new in the version 98236fe7… |
 | `blind_statements_A.md` | 1c2170fa18d66ede8b04525f2aa6c6e6 | the statements in the words of the author (Statements 1 to 7) |
-| `ERRATA.md` | e498119e8125a93d31b21cc2c3361b2b | corrections to Sections 6 and 7 of `constructor_A.md` |
+| `ERRATA.md` | a1a3169448cd70ced8c0ab027a6d8a0f | corrections to Sections 6 to 9 of `constructor_A.md` |
+| `blind_statements_A9.md` | b03839b3e7eeec1790821231bcecabf2 | input of the blind reader for Theorems 8 and 9 (no hint) |
+| `audit_hostile_A9.md` | e01c36a165d1caf4cc063f10bbdffd22 | hostile audit of Sections 8 and 9; programs with outputs in `code_audit_A9/` |
+| `blind_reconstruction_A9.md` | 6a00ef50bf93bcaace311998b4b8000a | blind reconstruction of Theorems 8 and 9; programs in `code_blind_A9/` |
 | `audit_hostile_T67_BO2.md` | d894bbbf31c43b56016d7a54c06831f0 | hostile audit of Sections 6, 7 of `constructor_A.md` and of the text BO2; programs in `code_audit_T67_BO2/` |
 | `blind_reconstruction_T67_BO2.md` | 3d3afa4d5621e20ecebc5a8ecbe69fdf | blind reconstruction, level 1, of the same statements; programs with outputs in `code_blind_T67_BO2/`. Its input were the Statements 6 and 7 in `blind_statements_A.md` and `../centres-boundary-circumcentre/blind_statements_A2.md` |
 | `audit_hostile.md` | 233484b1dcbd671fc6ab7de2017cd6b1 | hostile audit of Theorems 1 to 4 and, in Part 4, of `../centres-table-complete/HIGHER_1.md`, Theorem A; final 30 December, 02:57 PT; programs in `code_audit/` |
@@ -46,7 +51,7 @@ Section 5 of `constructor_A.md` (Theorem 5: s and i relative to R and to the dia
 
 ## Theorems 6 and 7 (text T67, both checks finished on 30 December 2026: hostile audit 05:19 PT, blind reconstruction 06:00 PT)
 
-- *Theorem 6 closes the entry b, o relative to the mean width for d = 10 and d = 11.* The entry stays open for 3 ≤ d ≤ 9. For d = 3 the constant is larger than the value 1/3 of thin cones; for 4 ≤ d ≤ 9 no counterexample to the value (d−2)/(2dγ_d) is known. The proof of the constructor uses a point of K without a loss and duality functions found by linear programming. The proof of the blind reader sharpens the one for d ≥ 12 and has only a computation in two parameters (about 20 seconds for each d). The integrator ran the programs of the blind reader and the verifier of the auditor again (see "Runs").
+- *Theorem 6 closes the entry b, o relative to the mean width for d = 10 and d = 11.* (Theorem 9 contains it; see below. After Theorem 6 alone the entry was open for 3 ≤ d ≤ 9.) For d = 3 the constant is larger than the value 1/3 of thin cones; for 4 ≤ d ≤ 9 no counterexample to the value (d−2)/(2dγ_d) is known. The proof of the constructor uses a point of K without a loss and duality functions found by linear programming. The proof of the blind reader sharpens the one for d ≥ 12 and has only a computation in two parameters (about 20 seconds for each d). The integrator ran the programs of the blind reader and the verifier of the auditor again (see "Runs").
 - *Theorem 7 gives no constant.* It shows that the values of thin cones are not the constants in the dimensions named. For smaller d no better bodies are known (numerical search of the constructor and of the auditor).
 - All corrections of the audit are in `ERRATA.md`; the text itself is not changed.
 - The two reports also treat the second text on b, o and R (BO2); see `../centres-boundary-circumcentre/AUDIT.md`.
@@ -54,9 +59,17 @@ Section 5 of `constructor_A.md` (Theorem 5: s and i relative to R and to the dia
 
 *Runs (integrator, 30 December 2026, 06:16 to 06:20 PT, one processor).* `code_blind_T67_BO2`: `s7_exact.py` and `s6_dual_exact.py`, all assertions hold; `s6_psi_iv.cpp`, 597 cells, no exception; `s6_profile_iv.cpp`, d = 10: 30566 cells, smallest accepted lower bound 1.82·10⁻⁵, d = 11: 30200 cells, 0.0276, no exception, about 20 seconds each. `code_audit_T67_BO2/verify_T6.cpp` with the certificate files: d = 10: 828 rectangles, d = 11: 182 rectangles, all verified, region covered. All results are the same as in the reports.
 
+## Theorems 8 and 9 (text A9)
+
+- *Theorem 9 closes the entry b, o relative to the mean width for d = 8 and d = 9*, and it gives one proof for all d ≥ 8, independent of Theorem 6 and of the proof for d ≥ 12 in `../centres-table-complete/HIGHER_2.md`. The entry stays open for 3 ≤ d ≤ 7; for d = 3 the constant is larger than the value of thin cones.
+- *The computation in Theorem 9* (an inequality in four real variables for d = 8) was made three times by three authors: `code/thm9_check.cpp` (constructor; double precision, margin 10⁻⁷; 73 320 and 21 033 boxes), `code_audit_A9/verify_T9.cpp` (auditor; outward rounding, trapezoidal rule), and `paper/centres-circumcentre-high-dimensions/code/four_variables.cpp` (integrator; outward rounding, Riemann sums; 81 593 and 42 782 boxes). No box is left open.
+- *The blind reader's proof for d = 8, 9 is different.* It extends his proof for d = 10, 11 (Theorem 6) by a mean width lemma whose duality functions depend on the height of the contact point, and it does not use the inequality in four variables. It needs three computations in interval arithmetic. The integrator ran them again with the same results (94, 88 and 44 cells; 30 438 cells for d = 8 and 30 200 cells for d = 9; no exception).
+- *Theorem 8 gives no constant.* The numbers α_3 ≥ .406 and .278 for the mean width in dimension three are numerical (constructor and auditor), not proved.
+- The integrator derived the proof of Theorem 9 again line by line, tested Proposition 9.2 on 400 random contact sets, and took the proof of Theorem 8 for the paper from the blind reconstruction, because it is shorter and gives the size of the spherical cap: all points of the sphere whose angle φ with the direction of s satisfies tan φ < (d∫₀^{π/2} sin^d ψ dψ)^(−1).
+
 ## What is not claimed
 
-The sharp constants for the entries marked "open" in Table 2 of the sheet; in particular b, o relative to the mean width for 3 ≤ d ≤ 9, and s, o.
+The sharp constants for the entries marked "open" in Table 2 of the sheet; in particular b, o relative to the mean width for 3 ≤ d ≤ 7, and s, o.
 
 ## Credits
 

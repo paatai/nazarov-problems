@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+(1) d=4, base radius 0.01: cone 0.49746, best profile found 0.49746; bound (d-2)/d = 0.50000
+(1) d=4, base radius 0.03: cone 0.49223, best profile found 0.49223; bound (d-2)/d = 0.50000
+(1) d=4, base radius 0.10: cone 0.47221, best profile found 0.47221; bound (d-2)/d = 0.50000
+(1) d=4, base radius 0.30: cone 0.40407, best profile found 0.40407; bound (d-2)/d = 0.50000
+(1) d=5, base radius 0.01: cone 0.59492, best profile found 0.59492; bound (d-2)/d = 0.60000
+(1) d=5, base radius 0.03: cone 0.58475, best profile found 0.58475; bound (d-2)/d = 0.60000
+(1) d=5, base radius 0.10: cone 0.54897, best profile found 0.54897; bound (d-2)/d = 0.60000
+(1) d=5, base radius 0.30: cone 0.44671, best profile found 0.44671; bound (d-2)/d = 0.60000
+(1) d=8, base radius 0.01: cone 0.73931, best profile found 0.73931; bound (d-2)/d = 0.75000
+(1) d=8, base radius 0.03: cone 0.71841, best profile found 0.71841; bound (d-2)/d = 0.75000
+(1) d=8, base radius 0.10: cone 0.64952, best profile found 0.64952; bound (d-2)/d = 0.75000
+(1) d=8, base radius 0.30: cone 0.48293, best profile found 0.48293; bound (d-2)/d = 0.75000
+(2) 1500 random contact sets in R^3, n=7: smallest M-bound = 0.0367
+(3) 600 random polytopes in R^3: smallest value of 1-mu^2-(2/(d+1))(1-b.p-mu)-|b|^2 = 0.3353

@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+n=2: 180 random planar configurations, min over random 0.01547; after local minimisation -0.000000 at c=1.000 t=1.000 y=0.000 m=0.000 (M=1.41421), tau=[-1. -0.  0.  0.], lam=[0.    0.5   0.243 0.257]
+n=7: 194 random planar configurations, min over random 0.02506; after local minimisation -0.000000 at c=1.000 t=1.000 y=0.000 m=0.000 (M=1.41421), tau=[-1.  0. -0. -1.], lam=[0.  0.5 0.5 0. ]
+n=1000: 186 random planar configurations, min over random 0.02820; after local minimisation 0.000000 at c=1.000 t=1.000 y=0.000 m=0.000 (M=1.41421), tau=[-1. -0. -0.  0.], lam=[0.    0.402 0.098 0.5  ]

@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+(N1) d=8: m in [0,0.55], rho in [0.750000,1]: 94 cells, 363916 interval evaluations, no exception, smallest gap t^2-Q = 0.00629
+(N1) d=9: m in [0,0.55], rho in [0.777778,1]: 88 cells, 349926 interval evaluations, no exception, smallest gap t^2-Q = 0.0995
+(N2) gamma=1.53: m in [0.55,0.988]: 44 cells, 21934 interval evaluations, no exception, smallest gap 0.000523

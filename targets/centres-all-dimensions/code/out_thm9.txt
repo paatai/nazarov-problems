@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+gamma_8 = 0.2910261817 <= 0.2910262000
+region 1: 128640 boxes examined, 73320 verified, 0 open, smallest excess 1.11e-07
+region 2: 34066 boxes examined, 21033 verified, 0 open, smallest excess 2.12e-07
+it 96 d=5 k=2 t=0.025 y=0.025 m/mm=1.00 c=0.728: M=1.1130(+-0.0037) J=1.1178 diff -0.0048
+minimum of the two differences in (9.3): 2.973e-01 4.413e-01
+
+d=4 factor 1.370: 91798 boxes examined, 55899 verified, 0 open; so |b-o| < 0.6850 * W/(2 gamma_d); thin cones give 0.5000
+d=5 factor 1.180: 61806 boxes examined, 40903 verified, 0 open; so |b-o| < 0.7080 * W/(2 gamma_d); thin cones give 0.6000
+d=6 factor 1.100: 21374 boxes examined, 20687 verified, 0 open; so |b-o| < 0.7333 * W/(2 gamma_d); thin cones give 0.6667
+d=7 factor 1.070: 20772 boxes examined, 20386 verified, 0 open; so |b-o| < 0.7643 * W/(2 gamma_d); thin cones give 0.7143

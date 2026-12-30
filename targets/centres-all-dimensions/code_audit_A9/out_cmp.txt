@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+(1) tables of sin, cos, cell length and theta_8 are correct enclosures: True
+(2) definition minus lower bound, 400 points: J in [2.8e-11, 1.4e-04], A in [4.5e-06, 2.3e-05], D in [3.0e-11, 1.1e-04]; upper bound minus right side: region 1 [1.1e-15, 2.1e-07], region 2 [-0.0e+00, 8.9e-16]
+(3) region 1: smallest reserve found 0.00559 at (c,t,y,h) = (0.9971, 0.8958, 0.8228, 0.6192)
+(3) region 2: smallest reserve found 0.01665 at (c,t,y,h) = (1.0, 0.9304, 0.8551, 0.5556)
+(4) right sides raised by 0.003, smallest box 2e-5: exit code 0; region 1: 48878 boxes examined, 24951 verified, 0 outside of the region, 0 open, smallest proved excess 7.370e-08 | region 2: 10268 boxes examined, 5646 verified, 0 outside of the region, 0 open, smallest proved excess 1.352e-06
+(4) right sides raised by 0.0075, smallest box 2e-3: exit code 1; region 1: 198116 boxes examined, 76038 verified, 0 outside of the region, 23532 open, smallest proved excess 8.667e-09 | region 2: 16948 boxes examined, 8972 verified, 0 outside of the region, 14 open, smallest proved excess 9.001e-09
+(4) right sides raised by 0.02, smallest box 4e-3: exit code 1; region 1: 840612 boxes examined, 194592 verified, 0 outside of the region, 226226 open, smallest proved excess 2.914e-08 | region 2: 109652 boxes examined, 33978 verified, 0 outside of the region, 21360 open, smallest proved excess 3.440e-08

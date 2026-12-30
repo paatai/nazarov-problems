@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+3000 random points: left side not increasing or right side not decreasing in d: 0 cases
+d=6: smallest reserve found: region 1: -0.0869 at (0.987, 0.001, 0.416, 0.599);  region 2: -0.0166 at (1.0, 0.9, 0.839, 0.649)
+d=7: smallest reserve found: region 1: -0.0233 at (0.99, 0.003, 0.399, 0.486);  region 2: 0.0033 at (1.0, 0.9, 0.82, 0.596)
+d=8: smallest reserve found: region 1: 0.0181 at (0.992, 0.005, 0.483, 0.849);  region 2: 0.0131 at (1.0, 0.91, 0.836, 0.596)
+d=9: smallest reserve found: region 1: 0.0178 at (0.998, 0.9, 0.824, 0.606);  region 2: 0.0189 at (1.0, 0.987, 0.949, 0.399)
+d=10: smallest reserve found: region 1: 0.0264 at (1.0, 0.9, 0.822, 0.6);  region 2: 0.0187 at (1.0, 0.987, 0.941, 0.329)
+d=12: smallest reserve found: region 1: 0.0387 at (0.996, 0.9, 0.818, 0.589);  region 2: 0.0339 at (1.0, 0.923, 0.844, 0.561)
+d=20: smallest reserve found: region 1: 0.0606 at (0.987, 0.9, 0.806, 0.558);  region 2: 0.0296 at (0.99, 0.987, 0.944, 0.285)
+d=100: smallest reserve found: region 1: 0.0934 at (1.0, 0.887, 0.721, 0.607);  region 2: 0.0252 at (1.0, 0.987, 0.935, 0.296)
+d=1000000: smallest reserve found: region 1: 0.1294 at (1.0, 0.792, 0.803, 0.464);  region 2: 0.0387 at (1.0, 0.985, 0.911, 0.149)

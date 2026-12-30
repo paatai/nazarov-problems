@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+500 random boxes, 11000 points: min of (definition - lower bound) = 1.20e-09, min of (upper bound - right side) = 0.00e+00; both must be >= 0 up to the error of the quadrature (1e-7)

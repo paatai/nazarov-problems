@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+
+trapezoid: diam = 1, s_L >= 0.547422, g_5 = 765/4558 = 0.167837, s_L-g_5-3/8 >= 0.004585
+hexagon: vertices on the unit circle, s_L >= 1.065102, g_7 = 0.263497, s_L-g_7-4/5 >= 0.001606
+ALL TRUE

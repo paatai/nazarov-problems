@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+
+verify_T9 (outward rounding):
+t = 0: 4000 intervals of c, smallest proved excess 1.8276e-02
+region 1: 22426 boxes examined, 11725 verified, 0 outside of the region, 0 open, smallest proved excess 6.735e-07
+region 2: 8058 boxes examined, 4541 verified, 0 outside of the region, 0 open, smallest proved excess 2.002e-06
+
+verify_T9 with .003 added to the right sides:
+t = 0: 4000 intervals of c, smallest proved excess 1.5276e-02
+region 1: 48878 boxes examined, 24951 verified, 0 outside of the region, 0 open, smallest proved excess 7.370e-08
+region 2: 10268 boxes examined, 5646 verified, 0 outside of the region, 0 open, smallest proved excess 1.352e-06
+
+other compiler setting (-O0):
+t = 0: 4000 intervals of c, smallest proved excess 1.8276e-02
+region 1: 22426 boxes examined, 11725 verified, 0 outside of the region, 0 open, smallest proved excess 6.735e-07
+region 2: 8058 boxes examined, 4541 verified, 0 outside of the region, 0 open, smallest proved excess 2.002e-06

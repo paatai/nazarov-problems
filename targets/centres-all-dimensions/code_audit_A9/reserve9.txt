@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+region 1, 0.00 <= t <= 0.3000: smallest reserve found 0.01806 at (c,t,y,h) = (0.9919, 0.0072, 0.3851, 0.627)
+region 1, 0.30 <= t <= 0.8000: smallest reserve found 0.01443 at (c,t,y,h) = (1.0, 0.8, 0.7583, 0.7542)
+region 1, 0.80 <= t <= 0.9000: smallest reserve found 0.00506 at (c,t,y,h) = (1.0, 0.899, 0.8295, 0.6252)
+region 2, 0.90 <= t <= 0.9200: smallest reserve found 0.01192 at (c,t,y,h) = (1.0, 0.9041, 0.8302, 0.6066)
+region 2, 0.92 <= t <= 0.9600: smallest reserve found 0.01730 at (c,t,y,h) = (1.0, 0.92, 0.8639, 0.6391)
+region 2, 0.96 <= t <= 0.9875: smallest reserve found 0.01637 at (c,t,y,h) = (1.0, 0.9867, 0.9382, 0.3484)

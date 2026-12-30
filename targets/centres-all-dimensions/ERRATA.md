@@ -12,3 +12,17 @@ The text itself is not changed, so that the md5 sum of the audited version stays
 - *F6 (Section 7, "As in the proof of Theorem 4(d)").* Add: "Here f is Lipschitz too: at a point of a level curve {f = t} with the outer normal u, |∇f| = 1/(h_L(u)−h_{I₀}(u)), and in the interior of L only normals occur for which h_L(u)−h_{I₀}(u) is at least 1−2a (diameter) or 1−a (circumradius)." In 4(d) itself the error O(ε²) should be O(ε); the limit does not change.
 
 The blind reconstruction (`blind_reconstruction_T67_BO2.md`) proves Theorem 7 with two polygons and exact rational arithmetic; F5 and F6 are not needed there.
+
+# Corrections to Sections 8 and 9 (from the hostile audit `audit_hostile_A9.md`)
+
+There is no gap and no false statement. The auditor's proposals:
+
+- *G1 (Section 8, Conventions).* "Let P ⊂ K∩∂B be a finite set and λ_p > 0 (p ∈ P) numbers with Σλ_p = 1, Σλ_p p = 0." The step "N ⊥ P" needs positive weights.
+- *G3 (Lemma 9.1, approximation).* Take smooth K_i with K ⊂ K_i ⊂ (1+1/i)B, K_i → K, and u_i = ½((1+1/i)²−|x|²) ≥ 0 on K_i; p̄ ∈ K_i; the surface measures together with the normals converge weakly.
+- **G4 (Section 9.3, (9.4) for t = 0).** D is not defined for t = 0: read A instead of max(A,D). On the boxes that contain t = 0 only A is used; the same boxes are verified. In closed form the left side at t = 0 is ½(1+√(1+c²)), and it exceeds the right side of (9.5) by at least .018.
+- *G5 (Proposition 9.2).* V_κ = θ(1−κy)(1+κt) ≥ 0. So the two terms cross at most once (x* = ∞ is allowed); this is used in the formula for ψ′.
+- *G6 (Remark 9.5.1).* The numbers 1.159 and 1.207 are for d = 8 and c = 1; for d → ∞ the difference seems to disappear (numerical observation).
+- **G7 (Section 9.3, Verification).** The sentence on the monotonicity of the integrands is not correct for κθcosφ+√(…). Read: "Each integrand is a maximum of sums of terms that are monotone in φ; on a cell each term is replaced by its smaller end value, and the parameters by their worst values in the box." Independent programs with outward rounding (the auditor's and the integrator's) confirm both inequalities.
+- *G2, G8, G9* are optional remarks. G2 (|s−o| ≤ 𝓔̂_d R) is already on the sheet (Theorem H(a)).
+
+The paper `centres-circumcentre-high-dimensions` has G4, G5 and G7; G1 and G3 are not needed there, because Theorem 8 is proved as in the blind reconstruction and the divergence inequality is used for all convex bodies.

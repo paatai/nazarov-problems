@@ -470,3 +470,111 @@ As 3M>AH, r_k decreases and tends to H. The Steiner point of L has the height s=
 
 *Remark.* For smaller d no body is known with a larger quotient than thin cones (numerical search among such bodies: the difference is −.014 for d=6 relative to the diameter, −.012 for d=8 relative to R). We conjecture that thin cones are optimal for s,g if d≤6 (diameter; for d=2 this is a theorem of the paper) and for s,b if d≤7. For large d the exact constants belong to free boundary problems; no closed formula is to be expected.
 
+
+## 8. The Steiner point and the circumcentre: the constants increase with the dimension
+
+By Theorem 4 the trivial bounds are not reached for the pair s, o. In the plane the exact constants are 1/π (R), 1/(2π) (diameter), both for half-discs, and ϰ=.194512… (mean width) (theorem of the paper). For d≥2 let
+
+A_d=sup|s−o|/R, A'_d=sup|s−o|/diam, Ā_d=sup|s−o|/(w̄/(2γ_d)) (convex bodies in ℝ^d).
+
+So A_2=1/π, A'_2=1/(2π), Ā_2=2γ_2ϰ=4ϰ/π=.24766…
+
+**Theorem 8.** (a) A_2<A_3<A_4<…, and A_d→1. For d≥2 A_d is attained. If |s−o|=A_dR, o=0, R=1 and e=s/|s|, then K contains a neighbourhood of e in the unit sphere.
+(b) Ā_d>Ā_2 for every d≥3.
+(c) A'_d≥½A_d>1/(2π) for every d≥3.
+
+So the planar constants, and in general the constants of the dimension d−1, are not the constants of the dimension d for R; the optimal bodies are neither polytopes nor limits of cones, nor contained in a hyperplane. They are solutions of a free boundary problem: the boundary of the set K∩S^{d−1} near e is not known. We do not expect a closed formula.
+
+*Conventions.* All compact convex sets with more than one point are admitted. s, o, R and w̄/(2γ_d) of a set do not depend on the dimension of the space in which it lies (3.2). So A_d≤A_{d+1}, Ā_d≤Ā_{d+1}. Let o=0, R=1; this means K⊂B and 0∈conv(K∩∂B); let P⊂K∩∂B be a finite set with 0∈conv P. For a unit vector e, s(K)·e=E[h_K(G)G_e], and h_K≥0.
+
+*Proof of (a).* The sets with o=0, R=1 form a compact set, and s is continuous. So A_d is attained. A_d≤σ_d<1, and A_d→1 by Theorem 4(d).
+
+Let D≥2, let K⊂ℝ^D be a set with |s(K)|=A_D and e=s/|s|. If K'⊃K, K'⊂B, then o(K')=0, R(K')=1, so
+
+(8.1) E[(h_{K'}−h_K)(G)G_e]=s(K')·e−s(K)·e≤0.
+
+*Step 1: e∈K.* Let K'=conv(K∪{e}). Then h_{K'}−h_K=(G_e−h_K(G))_+, which is 0 for G_e≤0. If e∉K, then h_K(e)<1, and the left side of (8.1) is positive.
+
+For G∈ℝ^D write G=G_ee+G'', G''⊥e. Let N={w∈e^⊥: h_K(w)=0}. This is a closed convex cone, and N⊥P (from w·p≤0 for p∈P and 0∈conv P with positive weights).
+
+*Step 2: if N={0}, then K contains the cap C_δ={x∈S^{D−1}: ∠(x,e)≤δ} for some δ>0.* There is r>0 with h_K(w)≥r|w| for w⊥e. As every point of K has a height ≤1 in the direction e, h_K(u)≥max(0, r|u''|−|u_e|) for all u. Let 0<δ with tanδ+sinδ<r, and let y∈C_δ, y∉K. If y·u>h_K(u) and u_e≤0, then 0<y·u≤sinδ|u''|−cosδ|u_e|, so |u_e|<tanδ|u''| and h_K(u)≥(r−tanδ)|u''|≥sinδ|u''|≥y·u, a contradiction. So for K'=conv(K∪{y}) the function h_{K'}−h_K=(y·G−h_K(G))_+ vanishes for G_e≤0, and it is not identically 0. This contradicts (8.1).
+
+*Step 3: N={0}.* Suppose N≠{0}, V=span N. V is orthogonal to e and P. Let K̄=∫gK dμ(g) be the Minkowski mean over the orthogonal group O(V) (which acts trivially on V^⊥). K̄⊂B contains P and, as s is linear, s(K̄)·e=A_D. So K̄ is a maximal set, too.
+ Let N≠V. Then h_{K̄}(w)=∫h_K(g^{−1}w)dμ>0 for all w∈e^⊥∖{0}: for w∉V this follows from w∉N and from gw∉V; for w∈V∖{0} the sphere {gw} is not contained in N, because otherwise V⊂N. By Steps 1 and 2 K̄ contains a cap C_δ. A point x of K̄ with |x|=1 is a mean of points of gK⊂B, so x∈gK for almost all g and, by continuity, for all g. Take a unit vector w∈N; the point cosδe+sinδw is in K̄, so it is in K, and h_K(w)≥sinδ, a contradiction.
+ So N=V, h_K(±w)=0 for w∈V, and K⊂V^⊥. In V^⊥≅ℝ^d, d<D, K is a maximal set as well (A_d≤A_D), and now the cone N formed in V^⊥ is {0}. d≥2, because for d=1 K is a segment and s=o. By Step 2 K contains a cap C_δ of the unit sphere of V^⊥; let δ be so small that tanδ+sinδ<r. Let f∈V be a unit vector, 0<τ<1, and
+ K_τ=conv(K∪{cosτx+sinτf: x∈C_δ})⊂B.
+ h_{K_τ}−h_K=(Δ_τ)_+, Δ_τ=cosτ·max_{x∈C_δ}(x·G)+sinτG_f−h_K(G). If the direction of the projection Ĝ of G to V^⊥ is in C_δ, then h_K(G)=|Ĝ| and Δ_τ=sinτG_f−(1−cosτ)|Ĝ|; so for τ→0 this part of E[(Δ_τ)_+G_e]/τ tends to E[(G_f)_+G_e; Ĝ/|Ĝ|∈C_δ]>0. The other G with G_e≥0 contribute ≥0. If G_e<0 and the component of Ĝ orthogonal to e is not 0, then max_{C_δ}x·G<h_K(G) by the estimate of Step 2, so Δ_τ<0 for small τ; as (Δ_τ)_+≤τ(|G_f|+|Ĝ|), this part of E[(Δ_τ)_+G_e]/τ tends to 0 by dominated convergence. So E[(Δ_τ)_+G_e]>0 for small τ, in contradiction to (8.1).
+
+So N={0}, and by Step 2 K contains a cap. In particular K is not contained in a hyperplane. Hence A_{D−1}<A_D: otherwise a maximal set of ℝ^{D−1} would be a maximal set in ℝ^D that lies in a hyperplane. ∎
+
+*Proof of (b).* It is enough to show Ā_3>Ā_2. Let K be the planar optimal body: the convex hull of ±p and of the arc of the angular distance ≤T=π/2−α_0 from e (e⊥p). Let λ=Ā_2√(π/2)<.32. As w̄/(2γ_d)=√(π/2)E h_K(G), the functional F(K)=E[h_K(G)(G_e−λ)] is 0 for this K, and Ā_3>Ā_2 follows from F(K')>0 for one K'⊂ℝ³ with o=0, R=1. Let f be the unit vector orthogonal to the plane and K_τ=conv(K∪{cosτx+sinτf: x in the arc}). As above, F(K_τ)/τ tends to E[(G_f)_+(G_e−λ); the support point of K in the direction Ĝ is on the arc]. These directions Ĝ are those with an angle ≤T'=(T+π/2)/2 to e (T' is the direction of the outer normal of the edge between p and the end of the arc). So the limit is E(G_f)_+·(1/2π)[2sinT'·√(π/2)−2T'λ], which is positive because sinT'/T'≥2/π>.32. ∎
+
+*Proof of (c).* diam K≤2R. ∎
+
+*Numerical values* (not proved; code/thm8_numbers.py): for d=3 bodies conv({±p}∪C), C⊂S² bounded by a smooth curve around e, give A_3≥.406 (planar value .318; upper bound σ_3=.8927 of Theorem 4) and Ā_3≥.278 (planar value .248).
+
+## 9. The boundary centroid and the circumcentre relative to the mean width: all dimensions d ≥ 8
+
+**Theorem 9.** Let d≥8. For every convex body K⊂ℝ^d: |c(∂K)−o(K)|<((d−2)/(2dγ_d))w̄(K), and the constant is best possible.
+
+This contains Theorem 6 (d=10, 11) and Theorem B of HIGHER_2.md (d≥12); the proof is new and does not use them. (d=3: false; d=4,…,7: open.) The last step is a computation of three seconds for a problem with four real variables, one for all d≥8.
+
+*Notation as in 6.1:* o=0, R=1, n=d−1, M=w̄/(2γ_d)>1, ρ=(d/(d−2))|b|, contact points p_j with weights λ_j, Q=|K|/|∂K|, μ:=dQ; p̄, z=d b−e_{p̄}, v=z/|z|, ζ=|z|/(d−2), τ_j=p_j·v, −t=min τ_j=p̄·v, q=(z−p̄)/n∈K, |e_{p̄}|≤μ. *Suppose M≤ρ.* Put
+ c=q·v=((d−2)ζ+t)/n≤1, ε=1−t. As in 6.1 with ϑ=γ_d/(d−2):
+(9.1) ρ≤ζ+μ/(d−2), μ≤γ_dM, 1−ϑ≤ζ≤1+ε/(d−2), ρ≤ζ/(1−ϑ).
+
+### 9.1 A second upper bound for |b|
+
+**Lemma 9.1.** |b|²≤1−μ²−(2/(d+1))[1−(1+1/d)μ+((d−2)/d)ζt].
+*Proof.* Let u(x)=½(1−|x|²)≥0 on K, and let K first be smooth. E_S denotes the mean over ∂K. For the field X=u(x)(x−p̄) the tangential divergence has the mean E_S[H X·ν]≥0 (H≥0 the sum of the principal curvatures, (x−p̄)·ν≥0), and it is nu−x·(x−p̄)+(x·ν)((x−p̄)·ν). With |x|²=1−2u this gives (n+2)E_Su≥1−b·p̄−E_S[(x·ν)((x−p̄)·ν)]. Here 0≤x·ν≤1 and E_S[(x−p̄)·ν]=μ. So (d+1)E_Su≥1−b·p̄−μ; by approximation for all K. Next 1−2E_Su=E_S|x|²=|b|²+E_S|x−b|²≥|b|²+μ², because μ=E_S[x·ν]=E_S[(x−b)·ν]≤E_S|x−b|. Finally d b·p̄=(z+e_{p̄})·p̄≤−(d−2)ζt+μ. ∎
+(The use of the field u(x)(x−Y) is due to the second text on the pair b, o relative to R, folder centres-boundary-circumcentre.)
+
+### 9.2 A lower bound for M by second moments of the contact points
+
+Put p_j'=p_j−τ_jv, θ=Σλ_jτ_j², y=θ/t (t>0), m₁=Σλ_jτ_jp_j', m=|m₁|, u₁=m₁/m. As (τ_j+t)(1−τ_j)≥0 and Σλ_jτ_j=0, 0≤y≤1. For 0≤κ≤1 let R_κ²=1−θ+κθ(y−t)−κ²m², V_κ=θ−κθ(y−t)−κ²θ², and (x)₊=max(x,0)
+
+ J_κ=½∫_0^{π/2}max(t cosφ, κθcosφ+√(R_κ²sin²φ−V_κcos²φ)₊)dφ,
+ A=½∫_0^{π/2}max(c cosφ, √(sin²φ−θ)₊)dφ,
+ D=½∫_0^{π/2}max(c cosφ, √((m²/θ)sin²φ−θcos²φ)₊, ½[(c+y)cosφ+(m/t−√(1−t²)/n)sinφ])dφ.
+
+**Proposition 9.2.** m≤t√(1−y²), and M≥max_κJ_κ+max(A,D). For t=0: M≥½(1+√(1+c²)).
+
+*Proof.* Let G be a standard Gaussian vector, τ=G·v, G'=G−τv, G*=τv−G' (reflection in the axis v). As h_K(G)+h_K(−G) is even and G* has the law of G,
+(9.2) M=√(π/2)E[½(h_K(G)+h_K(G*))+½(h_K(−G)+h_K(−G*)); τ>0].
+Let a_j=p_j'·G', c_j=τ_jτ; so p_j·G=c_j+a_j, p_j·G*=c_j−a_j, Σλ_ja_j=Σλ_jc_j=0.
+*(i) The points −G, −G*.* Let β=max_j(−p_j·G), β*=max_j(−p_j·G*), S=β+β*, δ=½(β*−β). Then −β−c_j≤a_j≤β*+c_j, that is |a_j−δ|≤S/2+c_j for all j. For j with τ_j=−t this gives S/2≥tτ. Let λ'_j=λ_j(1−κτ_j)≥0; Σλ'_j=1. Let ā, c̄, Var' be formed with λ'. The mean of (S/2+c_j)²≥(a_j−δ)² is (S/2+c̄)²+Var'(c)≥(ā−δ)²+Var'(a). Since c̄=−κθτ and S/2+c̄≥(t−κθ)τ≥0,
+(9.3) S/2≥max(tτ, κθτ+√(Var'(a)−Var'(c))₊).
+Here Var'(a)=G'·CG' with a positive semidefinite matrix C on v^⊥ of trace Σλ'_j(1−τ_j²)−κ²m²=1−θ+κs₃−κ²m², and Var'(c)=(θ−κs₃−κ²θ²)τ², s₃=Σλ_jτ_j³. From Σλ_j(τ_j+t)(τ_j−y)²≥0 we get s₃≥θ(y−t). So tr C≥R_κ², Var'(c)≤V_κτ².
+ For fixed G' the integral over τ>0 of the right side of (9.3) (with Var'(c) replaced by V_κτ²) against the normal density ϕ is a function ψ(B) of B=G'·CG'. The second term is the larger one for τ<x*√B with a constant x*; so ψ'(B)=½∫_0^{x*√B}(B−V_κτ²)^{−1/2}ϕ(τ)dτ=½∫_0^{x*}(1−V_κx²)^{−1/2}ϕ(√B x)dx, which decreases in B. Hence ψ is increasing and concave, and C↦Eψ(G'·CG') is concave on the compact convex set {C≥0, tr C=const}; its minimum is attained at an extreme point C=tr(C)·f⊗f, |f|=1. Then G'·CG'=tr(C)g² with a standard normal g, and in polar coordinates of (τ,g) the expectation √(π/2)E[·;τ>0] is ½∫_0^{π/2}. So the second half of (9.2) is ≥J_κ.
+*(ii) The points G, G*: the bound A.* Let α=max_jp_j·G, α*=max_jp_j·G*, s=q·G, s*=q·G*; s+s*=2cτ. ½(h_K(G)+h_K(G*))≥½(max(α,s)+max(α*,s*)). As in (i) with κ=0, |a_j−δ'|≤½(α+α*)−c_j, and (½(α+α*))²≥Σλ_ja_j²−Σλ_jc_j²=G'·T'G'−θτ², where T'=Σλ_jp_j'⊗p_j' has the trace 1−θ. So the first half of (9.2) is at least √(π/2)E[max(cτ,√(G'·T'G'−θτ²)₊);τ>0], and by the same concavity argument this is ≥A.
+*(iii) The bound D.* The matrix Σλ_jp_j⊗p_j is positive semidefinite and has the blocks θ, m₁, T'; so T'≥m₁⊗m₁/θ and G'·T'G'≥(m²/θ)g₁², g₁=u₁·G'. The numbers λ_j(1+τ_j/t)≥0 have the sum 1; so α≥Σλ_j(1+τ_j/t)(c_j+a_j)=yτ+(m/t)g₁, α*≥yτ−(m/t)g₁. (By the same weights applied to p_j': m₁/t=Σλ_j(1+τ_j/t)p_j', |p_j'|=√(1−τ_j²), and the concavity of √(1−τ²) gives m/t≤√(1−y²).) For g₁≥0 use ½(α+s*), for g₁<0 ½(α*+s). As q'=q−cv=−p̄'/n, both are ≥½[(c+y)τ+(m/t)|g₁|+sgn(g₁)p̄'·G'/n]. The part of p̄'·G' orthogonal to u₁ is independent of (τ,g₁) and has the mean 0; by Jensen's inequality for the maximum it can be omitted; the rest is ≥−√(1−t²)|g₁|, since |p̄'|²≤1−t². So the first half of (9.2) is ≥D.
+For t=0 all τ_j=0: S/2≥√(G'·T'G'), and the bound is J_0+A for θ=0. ∎
+
+### 9.3 The case t≤0.9
+
+(9.4) *Let 0≤t≤.9. Then max_κJ_κ+max(A,D)>ρ.* This contradicts M≤ρ.
+
+*Reduction to d=8.* We regard c, t, y, h=m/(t√(1−y²)) as the variables. Only the term √(1−t²)/n in D depends on d, and D increases with d. By (9.1) ζ≥1−ϑ>.95>t, so c>t and c=1−(1+γ_d−t)/n+((d−2)/n)(ζ−1+ϑ)≥c₀(t):=1−(1+γ_8−t)/7 for d≥8. ζ=c+(c−t)/(d−2) decreases in d for given (c,t). By (9.1) and Lemma 9.1, with (d−2)ζ=nc−t,
+(9.5) ρ≤min{ζ/(1−ϑ), max_{0≤μ≤.4}min(ζ+μ/(d−2), N_d)}, N_d²=(d/(d−2))²[1−μ²−(2/(d+1))X_d], X_d=1−(1+1/d)μ+(nc−t)t/d.
+(μ≤γ_dρ≤.4.) X_d increases in d and X_d≤1.9−μ. Hence the derivative of N_d² with respect to d is at most (4d/(d−2)³)·{−(1−μ²)+X_d[2/(d+1)+d(d−2)/(2(d+1)²)]}; the last bracket is ≤.5186 for d≥8, and 1−μ²>.5186(1.9−μ) for 0≤μ≤.4. So the right side of (9.5) decreases in d for fixed (c,t). Therefore it is enough to verify, for d=8 and all c₀(t)≤c≤1, 0≤t≤.9, 0≤y≤1, 0≤h≤1, that max_κJ_κ+max(A,D) is larger than the right side of (9.5).
+ *Verification* (code/thm9_check.cpp): branch and bound in the four variables, κ∈{0,.2,…,1}. All integrands are maxima of functions that increase in sinφ, decrease in cosφ, or conversely; so lower Riemann sums with 720 cells and the worst parameter values on a box give lower bounds. 73 320 boxes, none left open; required excess 10^{−7} (double precision). On a fine grid the smallest excess is about .006 (at t=.9, c=1).
+
+### 9.4 The case t≥0.9
+
+(9.6) *For .9≤t≤1: M−ζ≥2ε/(d−2). Hence μ≥(d−2)(ρ−ζ)≥(d−2)(M−ζ)≥2ε.*
+For t≤.9875 this follows from max_κJ_κ+max(A,D)>c+(c−t)₊/(d−2)+2ε/(d−2); again d=8 is the worst case, and the program verifies it (21 033 boxes). For t≥.9875 we use the proof of Lemma 6.2: M−ζ≥.1035s/(1+s)−ε/(d−2) with s=sin(φ/2), φ≥∠(v,e)−arcsin(√(1−t²)/(nc)), ∠(v,e)≥√(2ε), nc≥7c₀≥6.69. So φ≥.85√(2ε), s≥.6√ε, .1035s/(1+s)≥.058√ε≥.5ε≥3ε/(d−2) for ε≤.0125. (The condition φ≤.37 of that proof is satisfied.) For ε=0: M>1≥ζ.
+
+Now let p₀ be a contact point with p₀·v=−t, e=−p₀, and let K_y={x∈K: x·e=1−y}, b̄(y), p(y), v(y), ϱ(y), ϱ, k be as in 6.4. We know: ϱ(y) is concave, nv≤pϱ(y), ϱ(y)≤b̄(y), μ=dQ≤(d/n)ϱ.
+(1) M≥1−y/2+kb̄(y) and M≤ζ+μ/(d−2)≤1+(ε+μ)/(d−2). So kϱ(y)≤1.5μ/(d−2)+y/2, and for y=ϱx: ϱ(y)≤ϱσ(x), σ(x)=(3d/(2n(d−2))+x/2)/k. For d=8 k=1.6000…, σ(1.3)≤.585; σ(1.3) decreases in d. For y at the maximum of ϱ(y): ϱ≤(1+(ε+μ)/(d−2))/k≤.67 (ε≤.1, μ≤γ_dM≤.312).
+(2) Let h=h_K(e). For 0≤s≤2 let Φ(s)=(|∂(K∩{x·e≤1−s})|/|∂K|)^{1/n}; Φ is concave, Φ(0)=1, and 1−b·e=∫_0^2Φ^n−Q. With f=Φ(s₀), 0<s₀<2, ∫_0^2Φ^n≥2/d+𝒢, 𝒢=(1/d)[s₀(1+f+…+f^{n−1})−2(1−f^n)] ([H, 2.4]).
+(3) (d−2)ζt=z·e=d b·e−e_{p̄}·e≤d−2−d𝒢+2μ, and (d−2)ζ≥(d−2)M−μ≥d−2−μ. So d𝒢≤(d−2)ε+3μ≤½(d+4)μ, 𝒢≤((d+4)/(2n))ϱ≤.858ϱ.
+(4) Let s₀=1.3ϱ≤.871. h≥q·e≥((d−2)ζt+2t²−1)/n≥.82, because the contact points p_i with p_i·v=−t satisfy p_i·p₀≥2t²−1. As in [H, (2.12)]: |∂K|(1−f^n)≤∫_0^{s₀}[A₀p+2nv/(2−y)]dy, A₀²=1+(1−h)/(1+h)≤1.05². For y≤s₀: 2nv/(2−y)≤2ϱσ(1.3)p/(2−1.3ϱ)≤.695p. With p(y)≤p_maxσ(y/ϱ)^{n−1}, ∫_0^{1.3}σ^{n−1}dx≤(2k/n)σ(1.3)^n and |∂K|≥∫p≥p_max(1+h)/n≥1.82p_max/n:
+ 1−f^n≤1.745·(2k/1.82)σ(1.3)^nϱ≤.072ϱ≤.049 (d=8; for larger d kσ(1.3)^n is smaller).
+ So 𝒢≥(ϱ/d)[1.3·.951n−.144]≥1.06ϱ for d≥8. This contradicts (3). ∎
+
+*Sharpness:* thin cones, [H, 2.8].
+
+### 9.5 Remarks
+
+1. For t=0 Proposition 9.2 is sharp: ½(1+√(1+c²)) is the value for conv{p,−p,cv}, p⊥v. So for a contact set in v^⊥ the antipodal pairs are the worst case. The linear method of Lemma 6.1 gives less (1.159 instead of 1.207 for c=1).
+2. For d=7 the same estimates miss the goal by about .02 for small t and by about .01 for t≥.2. For d≤6 the upper bounds for |b| in (9.1) and Lemma 9.1 are too weak.

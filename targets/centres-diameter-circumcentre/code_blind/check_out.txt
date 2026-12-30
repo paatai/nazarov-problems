@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+
+bounds of Cor. 3 and the family T_c, d = 3
+ m=1: (b) 0.2722, T_0 0.2946, best T_c 0.2986 (c=0.500), (c) 0.3333; E q_m = 0.1668, m/(2(m+2)) = 0.1667
+ m=2: (b) 0.2500, T_0 0.2526, best T_c 0.2526 (c=0.000), (c) 0.2887; E q_m = 0.2497, m/(2(m+2)) = 0.2500
+ h_{1,3} on a grid: 0.2985, so c_3 = 0.5971
+Theorem 1, d = 3: largest <g,v>/diam in 6000 random polytopes 0.2598; upper bound for h*_3: max(h_{1,3}, bound (c) for m = 2) = 0.2985
+Theorem 2, d = 3, m = 2: <g,v> = 0.2527 (quotient of T_c 0.2526), diam = 1.000000, circumradius 0.577350
