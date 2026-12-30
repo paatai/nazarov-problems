@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+Output of adelta_check.py, 30 December 2026, 10:52 PT (A = averaged density, normalized so that a flat plane has density 1; the largest value is over 260 local searches)
+
+python3 adelta_check.py 15 3 0.9 0.3
+m=15 F=3 (s,d)=(30,90) delta=0.90 a=0.30 b=1.960770: t*=1.52900 A(0,t*)=266.49854098, largest value found 266.49854098 at |w|=0.0000 t=1.52900
+   nodes 12/20, step 0.04, 40 scales: I/|I| = 0.953556
+   nodes 16/26, step 0.02, 60 scales: I/|I| = 0.953628
+
+python3 adelta_check.py 15 3 0.9 0.4
+m=15 F=3 (s,d)=(30,90) delta=0.90 a=0.40 b=1.770680: t*=1.50933 A(0,t*)=2.49676096, largest value found 2.49676096 at |w|=0.0000 t=1.50933
+   nodes 12/20, step 0.04, 40 scales: I/|I| = -0.035302
+   nodes 16/26, step 0.02, 60 scales: I/|I| = -0.035295
+
+For a=0.5 the maximum is not at the centre (A(0,t*)=0.009, on the faces A=1).
