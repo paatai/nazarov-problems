@@ -61,7 +61,7 @@
 
 \title[Power-law local asymmetry of eigenfunctions]{Power-law local asymmetry of Laplace eigenfunctions\\ on smooth manifolds of dimension at least three}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 2, 29 December 2026}
+\date{Version 3, 29 December 2026}
 
 \subjclass[2020]{Primary 58J50; Secondary 35B05, 35J15, 35P20, 58C40}
 \keywords{Laplace eigenfunctions, positivity set, local asymmetry, smooth metrics, nodal sets, complex waves, small-ball estimates}
@@ -1354,7 +1354,7 @@ In this appendix $c,C>0$ depend only on $(M,g)$, unless we say something else, a
 \begin{equation}\label{eq:small}
 \Vol_g(\{f>0\}\cap B_g(y,R))\ge c\,(\log\lambda)^{-n-1}\lambda^{-(n-2)/4}R^n\qquad\text{if }f(y)\ge0\text{ and }0<R\le\eps_0\lambda^{-1/2}.
 \end{equation}
-This is enough. Let $D$ have the radius $\varrho$ and let $f(p)>0$, $p\in\frac12D$. There is $C_1\ge1$ such that every ball of radius $C_1\lambda^{-1/2}$ contains a zero of $f$. If $\varrho\le8C_1\lambda^{-1/2}$, we use \eqref{eq:small} for $y=p$ and $R=\min(\frac12\varrho,\eps_0\lambda^{-1/2})$. If $\varrho>8C_1\lambda^{-1/2}$, then $D$ contains at least $c(\varrho\sqrt\lambda)^n$ disjoint balls $B_g(y_i,\eps_0\lambda^{-1/2})$ with $f(y_i)=0$, and we add up \eqref{eq:small}. (For $\alpha_n$ one needs also $1\le\lambda<3$; replace $g$ by $\frac13g$.)
+This is enough. Let $D$ have the radius $\varrho$ and let $f(p)>0$, $p\in\frac12D$. There is $C_1\ge1$ such that every ball of radius $C_1\lambda^{-1/2}$ contains a zero of $f$, because its first Dirichlet eigenvalue is smaller than $\lambda$. If $\varrho\le8C_1\lambda^{-1/2}$, we use \eqref{eq:small} for $y=p$ and $R=\min(\frac12\varrho,\eps_0\lambda^{-1/2})$. If $\varrho>8C_1\lambda^{-1/2}$, then $D$ contains at least $c(\varrho\sqrt\lambda)^n$ disjoint balls $B_g(y_i,\eps_0\lambda^{-1/2})$ with $f(y_i)=0$, and we add up \eqref{eq:small}. (For $\alpha_n$ one needs also $1\le\lambda<3$; replace $g$ by $\frac13g$.)
 
 Let $y$, $R$ be as in \eqref{eq:small}. In normal coordinates about $y$ put $F(X)=f(\exp_y(RX))$ and $h_{ij}(X)=g_{ij}(RX)$ for $|X|<4$. Then
 \[
@@ -1367,7 +1367,7 @@ From now on gradients, distances, measures, the balls $B_s(z)$ and the spheres $
 H=\int_{S_s(z)}F^2,\qquad I=\int_{S_s(z)}FF_\nu=\int_{B_s(z)}\bigl(|\nabla F|^2-\kappa F^2\bigr),\\
 \mathsf m=\frac{sI}H,\qquad T=\tfrac12\log H,\qquad\mathsf v=\frac1H\int_{S_s(z)}\Bigl(F_\nu-\frac IHF\Bigr)^2 .
 \end{gather*}
-These are functions of $z$ and $s$; a prime denotes $\partial_s$. We claim that $\mathsf m\ge-\frac14$, that $H$ increases with $s$, and that
+These are functions of $z$ and $s$; a prime denotes $\partial_s$. Here $H>0$: if $F=0$ on $S_s(z)$, then $F=0$ in $B_s(z)$, because $\kappa$ is smaller than the first Dirichlet eigenvalue of $B_s(z)$, and this contradicts unique continuation \cite{Ar}. We claim that $\mathsf m\ge-\frac14$, that $H$ increases with $s$, and that
 \begin{equation}\label{eq:freq}
 T'=\frac1s\Bigl(\mathsf m+\frac{n-1}2\Bigr)+O(\kappa s),\qquad\mathsf m'=2s\,\mathsf v+O(\kappa s)(1+\mathsf m).
 \end{equation}
@@ -1437,7 +1437,7 @@ By \eqref{eq:sup}, $T(z,\frac34)\le T(0,1)+C$ and $T(z,\frac58)\ge T(0,\frac14)-
 \[
 C\bigl(1+\mathsf m(z,\tfrac14)\bigr)\ge T(z,\tfrac14)-T(z,2^{-8})\ge T(0,2^{-4})-T(0,2^{-6})-C\ge c\bigl(1+\mathsf m(0,b)\bigr)-C\ge\tfrac cAN-C ,
 \]
-and the rest follows from \eqref{eq:mono}. By \eqref{eq:mono} and \eqref{eq:centresgrowth}, $\int_{3/8}^{1/2}\mathsf v(z,s)\,ds\le CN$ for $|z|\le2^{-8}$. So there are $K$, depending only on $(M,g)$, and a radius $r\in[\frac38,\frac12]$ such that the set $\mathcal Z=\{z:|z|\le2^{-8},\ \mathsf v(z,r)\le KN\}$ has measure at least $c$. For $z\in\mathcal Z$ let $E_z=E_{z,r}$ be the set of Lemma~\ref{lem:onesphere}. Then $|E_z|\ge c\beta$, and
+and the rest follows from \eqref{eq:mono}. By \eqref{eq:mono} and \eqref{eq:centresgrowth}, $\int_{3/8}^{1/2}\mathsf v(z,s)\,ds\le CN$ for $|z|\le2^{-8}$. So there are $K$, depending only on $(M,g)$, and a radius $r\in[\frac38,\frac12]$ such that the set $\mathcal Z=\{z:|z|\le2^{-8},\ \mathsf v(z,r)\le KN\}$ has measure at least $c$. We take $K$ so large that also $1+\mathsf m(z,r)\le KN$ for $|z|\le2^{-8}$ and $R\le K/N$; this is possible by \eqref{eq:centresgrowth} and because $N\le C\sqrt\lambda$. For $z\in\mathcal Z$ let $E_z=E_{z,r}$ be the set of Lemma~\ref{lem:onesphere}. Then $|E_z|\ge c\beta$, and
 \begin{equation}\label{eq:decay}
 |F(x')|\le N^CF(x)\exp\bigl(-cN(r-\dist(x',z))\bigr)\qquad\text{if }z\in\mathcal Z,\ x\in E_z,\ r-\tfrac1{10}\le\dist(x',z)\le r .
 \end{equation}
@@ -1457,7 +1457,7 @@ Here $\mu(\omega)=\mu_{w,\eta}(\omega)$ is the measure of the set $\mathcal H(\o
 \begin{equation}\label{eq:weak}
 \bigl|\{\omega\in\Sn^{n-1}:\mu(\omega)\ge t\}\bigr|\le\frac Ct\Bigl(\frac\epsilon\eta\Bigr)^{n-1}\qquad(t>0).
 \end{equation}
-It is enough to consider the set $\Omega$ of all such $\omega$ in a cap $U$ of diameter at most $\frac12$, if it is not empty. Put $x(\omega)=w+r\sqrt{1-\eta^2}\,\omega$. For $\omega\in\Omega$ the point $x(\omega)$ lies in some $E_z$ with $z\in\mathcal Z$, so $F(x(\omega))$ is bounded from below by a positive number that does not depend on $\omega$. Hence there is $\omega_1\in\Omega$ with $F(x(\omega_1))\le2F(x(\omega))$ for all $\omega\in\Omega$. Let $\omega\in\Omega$ and $e\in\mathcal H(\omega_1)$. Then $z^\pm\in\mathcal Z$ and $x(\omega_1)\in E_{z^\pm}$, and
+It is enough to consider the set $\Omega$ of all such $\omega$ in a cap $U$ of diameter at most $\frac12$, if it is not empty. Put $x(\omega)=w+r\sqrt{1-\eta^2}\,\omega$. For $\omega\in\Omega$ the point $x(\omega)$ lies in some $E_z$ with $z\in\mathcal Z$, so $F(x(\omega))$ is bounded from below by a positive number that does not depend on $\omega$, because $T(\cdot,r)$ is continuous. Hence there is $\omega_1\in\Omega$ with $F(x(\omega_1))\le2F(x(\omega))$ for all $\omega\in\Omega$. Let $\omega\in\Omega$ and $e\in\mathcal H(\omega_1)$. Then $z^\pm\in\mathcal Z$ and $x(\omega_1)\in E_{z^\pm}$, and
 \[
 |x(\omega)-z^\pm|^2=r^2\bigl(1\mp2\eta\sqrt{1-\eta^2}\,\langle\omega,e\rangle\bigr)+O(N^{-2}).
 \]

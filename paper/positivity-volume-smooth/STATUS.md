@@ -1,17 +1,18 @@
 Curated by Paata Ivanisvili
 
-Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied). One addition is newer than the audits: Appendix A (three pages, Theorem A.1) was written at the merge and has to be read once by a fresh reader. No other section uses it.
+Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied; Appendix A, which was written at the merge, was read afterwards by auditor 1: ACCEPT WITH FIXES, four added half-sentences, all applied).
 
 # STATUS: Power-law local asymmetry of Laplace eigenfunctions on smooth manifolds of dimension at least three (problem N084, part (b))
 
-Version 2, 29 December 2026, 20:21 PT. 35 pages, `amsart`, 27 references. Problem N084 (P034-Q4), Nazarov, Polterovich and Sodin, Amer. J. Math. 127 (2005), Section 7.4, eigenfunctions in dimension n ≥ 3, smooth metrics.
+Version 3, 29 December 2026, 20:40 PT. 35 pages, `amsart`, 27 references. Problem N084 (P034-Q4), Nazarov, Polterovich and Sodin, Amer. J. Math. 127 (2005), Section 7.4, eigenfunctions in dimension n ≥ 3, smooth metrics.
 
-`main.tex` md5 ad581c7565ade3fb949efa194c9976ae; `main.pdf` md5 bcc1c75d0ac4bf61c9849d834ac9507e (changes with every build). Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, warnings, undefined references, overfull or underfull boxes.
+`main.tex` md5 e744c308104e3825051c7bc7d3692b8d; `main.pdf` md5 e25dbfc2cc307fa3cd65f80a70a3277c (changes with every build). Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, warnings, undefined references, overfull or underfull boxes.
 
 | Report | md5 | Verdict |
 |---|---|---|
 | `AUDIT_paper_1.md` | bbf6345ade051adda16e41b5f9436896 | ACCEPT WITH FIXES: 0 fatal, 0 major, 4 minor, 2 cosmetic |
 | `AUDIT_paper_2.md` | e104da4f5f51afb92887b38c95043d21 | ACCEPT WITH FIXES: 0 fatal, 0 major, 3 minor, 5 cosmetic |
+| `appendixA_reading.md` (Appendix A of version 2, main.tex md5 ad581c7565ade3fb949efa194c9976ae) | @@MD5@@ | ACCEPT WITH FIXES: 0 fatal, 0 major, 2 minor, 2 cosmetic |
 
 Both auditors derived all proofs of Sections 4 to 17 again. No proof, no constant and no number of a theorem, lemma or equation was changed by the merge.
 
@@ -20,16 +21,16 @@ Both auditors derived all proofs of Sections 4 to 17 again. No proof, no constan
 * **Theorem 1.1.** n ≥ 3. There is c = c(n) > 0 such that every C^∞ neighbourhood of the round metric on S^n contains a smooth metric with eigenfunctions f_j, eigenvalues λ_j → ∞, and metric balls D_j centred at zeros of f_j, with radii ϱ_j, ϱ_j√λ_j → 1/128, such that Vol({f_j>0}∩D_j) ≤ λ_j^{−c}Vol(D_j) for all j.
 * **Corollary 1.2.** α_2 = 0 (Nazarov, Polterovich, Sodin) and 0 < c(n) ≤ α_n ≤ (n−1)/2 for n ≥ 3 (upper bound: Mangoubi).
 * **Theorem 4.2** (Part 1): stratified profiles. **Proposition 11.1** (Part 2): one step of the construction. Section 17: one metric. Section 18: doubling exponents, open questions.
-* **Theorem A.1** (Appendix A, new in version 2). For every closed connected smooth (M,g), n ≥ 3, the fraction is at least a(log λ)^{−n−1}λ^{−(n−2)/4}. Hence α_n ≤ (n−2)/4.
+* **Theorem A.1** (Appendix A, written in version 2, read and slightly completed in version 3). For every closed connected smooth (M,g), n ≥ 3, the fraction is at least a(log λ)^{−n−1}λ^{−(n−2)/4}. Hence α_n ≤ (n−2)/4.
 
-## Appendix A: where it comes from, and what a reader should check
+## Appendix A: where it comes from, and what was checked
 
 The statement is Theorem 4 of the sheet N084. It passed a hostile audit and a blind reconstruction (`targets/centres-revolution-positivity`, Part C, claim C2; the blind proof has the power n of the logarithm). Those proofs need about six pages in the style of the paper. The appendix has the same plan and two shorter steps, which are **not** in the audited texts:
 
 1. **Step 3.** The concentration of f on a sphere in a band of degrees of width N^{1/2} is derived from Rellich's identity (A.3) and from Dirichlet's principle, used twice. The audited proofs compare the Dirichlet-to-Neumann operator with the square root of the Laplacian.
 2. **Step 5.** The double counting uses pairs of centres z^± with a common midpoint and the Cauchy–Schwarz inequality; the audited proofs use the convex hull of all directions and its centroid. The price is one more power of log λ (n+1 instead of n). It plays no role for the exponent.
 
-To be checked first: (A.2), (A.3) with their error terms; the two inequalities from Dirichlet's principle; (A.8) and the order of the constants C_2, K; (A.9); the change of variables before (A.10); the choice of ω_1 and the slab in (A.11). Sanity tests: `code_audit2/appendix_A_frequency.py`, `appendix_A_pairs.py`, `appendix_A_double_counting.py` ((A.11) for sums of exponentials, n = 3, N up to 160: the constant stays between 8 and 11).
+Reading of 29 December 2026 (auditor 1, `appendixA_reading.md`): every step was derived again, among them (A.2), (A.3) with their error terms, the two inequalities from Dirichlet's principle, (A.8) and the order of the constants C_2, K, (A.9), the change of variables before (A.10), the choice of ω_1 and the slab in (A.11). All are correct; the theorem and all numbered formulas are unchanged. Added in version 3: H > 0 (Step 1), the choice of K (Step 4), the reason for a zero in every ball of radius C_1λ^{−1/2} (reduction), the continuity of T(·,r) (Step 5). Sanity tests: `code_audit2/appendix_A_frequency.py`, `appendix_A_pairs.py`, `appendix_A_double_counting.py` ((A.11) for sums of exponentials, n = 3, N up to 160: the constant stays between 8 and 11).
 
 ## Fixes of the two audits
 
