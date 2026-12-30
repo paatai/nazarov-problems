@@ -1,0 +1,58 @@
+Curated by Paata Ivanisvili
+wave 8 8 4 1 0.02 60 0.1 3 start (start 0 centre, 1 outermost layer, 2 random, 3 layer 1)
+--- start 0
+p=8 P0=8 X=2.000 M=4 kappa=1: clusters 33, min/max harmonic measure 3.26e-03 8.37e-02 (centre 6.04e-03), N=18425 leaves, log N=9.82, max beta=30.8
+second visit 1 at t=18369: layer 0 site 3; unvisited per layer (centre,0,1,..): 0 0 0 8 48
+second visit 9 at t=18425: layer 1 site 3; unvisited per layer (centre,0,1,..): 0 0 0 0 8
+second visit 17 at t=18441: layer 2 site 0; unvisited per layer (centre,0,1,..): 0 0 0 0 0
+second visit 25 at t=18449: layer 3 site 0; unvisited per layer (centre,0,1,..): 0 0 0 0 0
+second visit 32 at t=18456: layer 3 site 4; unvisited per layer (centre,0,1,..): 0 0 0 0 0
+==> n=18456, order as planned: YES; log(max|w_n|/|w_n'(x_k)|), nodes of the centre: -5.25 to -4.86; prediction kappa(M-1)+g0+log|u_S|+log(2 theta s_0/D_0) = -4.96; without the scale term log(s_0/D_0): 6.13
+--- start 1
+p=8 P0=8 X=2.000 M=4 kappa=1: clusters 33, min/max harmonic measure 3.26e-03 8.37e-02 (centre 6.04e-03), N=18425 leaves, log N=9.82, max beta=30.8
+second visit 1 at t=18369: layer 0 site 3; unvisited per layer (centre,0,1,..): 0 0 0 8 48
+second visit 9 at t=18425: layer 1 site 3; unvisited per layer (centre,0,1,..): 0 0 0 0 8
+second visit 17 at t=18441: layer 2 site 0; unvisited per layer (centre,0,1,..): 0 0 0 0 0
+second visit 25 at t=18449: layer 3 site 2; unvisited per layer (centre,0,1,..): 0 0 0 0 0
+second visit 32 at t=18456: layer 3 site 5; unvisited per layer (centre,0,1,..): 0 0 0 0 0
+==> n=18456, order as planned: YES; log(max|w_n|/|w_n'(x_k)|), nodes of the centre: -5.23 to -4.84; prediction kappa(M-1)+g0+log|u_S|+log(2 theta s_0/D_0) = -4.94; without the scale term log(s_0/D_0): 6.15
+--- start 2
+p=8 P0=8 X=2.000 M=4 kappa=1: clusters 33, min/max harmonic measure 3.26e-03 8.37e-02 (centre 6.04e-03), N=18425 leaves, log N=9.82, max beta=30.8
+second visit 1 at t=18369: layer 0 site 3; unvisited per layer (centre,0,1,..): 0 0 0 8 48
+second visit 9 at t=18425: layer 1 site 3; unvisited per layer (centre,0,1,..): 0 0 0 0 8
+second visit 17 at t=18441: layer 2 site 0; unvisited per layer (centre,0,1,..): 0 0 0 0 0
+second visit 25 at t=18449: layer 3 site 2; unvisited per layer (centre,0,1,..): 0 0 0 0 0
+second visit 32 at t=18456: layer 3 site 5; unvisited per layer (centre,0,1,..): 0 0 0 0 0
+==> n=18456, order as planned: YES; log(max|w_n|/|w_n'(x_k)|), nodes of the centre: -5.23 to -4.84; prediction kappa(M-1)+g0+log|u_S|+log(2 theta s_0/D_0) = -4.94; without the scale term log(s_0/D_0): 6.15
+--- start 3
+p=8 P0=8 X=2.000 M=4 kappa=1: clusters 33, min/max harmonic measure 3.26e-03 8.37e-02 (centre 6.04e-03), N=18425 leaves, log N=9.82, max beta=30.8
+second visit 1 at t=18369: layer 0 site 4; unvisited per layer (centre,0,1,..): 0 0 0 8 48
+second visit 9 at t=18425: layer 1 site 4; unvisited per layer (centre,0,1,..): 0 0 0 0 8
+second visit 17 at t=18441: layer 2 site 7; unvisited per layer (centre,0,1,..): 0 0 0 0 0
+second visit 25 at t=18449: layer 3 site 7; unvisited per layer (centre,0,1,..): 0 0 0 0 0
+second visit 32 at t=18456: layer 3 site 3; unvisited per layer (centre,0,1,..): 0 0 0 0 0
+==> n=18456, order as planned: YES; log(max|w_n|/|w_n'(x_k)|), nodes of the centre: -5.26 to -4.86; prediction kappa(M-1)+g0+log|u_S|+log(2 theta s_0/D_0) = -4.96; without the scale term log(s_0/D_0): 6.13
+
+wave 8 6 M 1 0.02 60 0.1 3 2
+--- M=2, random start
+p=8 P0=6 X=1.750 M=2 kappa=1: clusters 17, min/max harmonic measure 3.47e-02 8.35e-02 (centre 4.90e-02), N=1729 leaves, log N=7.46, max beta=3.7
+second visit 1 at t=1729: layer 0 site 1; unvisited per layer (centre,0,1,..): 0 0 0
+second visit 9 at t=1737: layer 1 site 1; unvisited per layer (centre,0,1,..): 0 0 0
+second visit 16 at t=1744: layer 1 site 2; unvisited per layer (centre,0,1,..): 0 0 0
+==> n=1744, order as planned: YES; log(max|w_n|/|w_n'(x_k)|), nodes of the centre: -5.28 to -5.05; prediction kappa(M-1)+g0+log|u_S|+log(2 theta s_0/D_0) = -5.02; without the scale term log(s_0/D_0): 4.02
+--- M=3, random start
+p=8 P0=6 X=1.750 M=3 kappa=1: clusters 25, min/max harmonic measure 1.21e-02 8.01e-02 (centre 1.97e-02), N=4955 leaves, log N=8.51, max beta=11.9
+second visit 1 at t=4955: layer 0 site 0; unvisited per layer (centre,0,1,..): 0 0 0 0
+second visit 9 at t=4963: layer 1 site 7; unvisited per layer (centre,0,1,..): 0 0 0 0
+second visit 17 at t=4971: layer 2 site 4; unvisited per layer (centre,0,1,..): 0 0 0 0
+second visit 24 at t=4978: layer 2 site 3; unvisited per layer (centre,0,1,..): 0 0 0 0
+==> n=4978, order as planned: YES; log(max|w_n|/|w_n'(x_k)|), nodes of the centre: -5.07 to -4.77; prediction kappa(M-1)+g0+log|u_S|+log(2 theta s_0/D_0) = -4.73; without the scale term log(s_0/D_0): 4.99
+--- M=5, random start
+p=8 P0=6 X=1.750 M=5 kappa=1: clusters 41, min/max harmonic measure 1.58e-03 7.94e-02 (centre 3.46e-03), N=38068 leaves, log N=10.55, max beta=41.4
+second visit 1 at t=37952: layer 0 site 3; unvisited per layer (centre,0,1,..): 0 0 0 2 26 88
+second visit 9 at t=38052: layer 1 site 3; unvisited per layer (centre,0,1,..): 0 0 0 0 0 24
+second visit 17 at t=38084: layer 2 site 0; unvisited per layer (centre,0,1,..): 0 0 0 0 0 0
+second visit 25 at t=38092: layer 3 site 0; unvisited per layer (centre,0,1,..): 0 0 0 0 0 0
+second visit 33 at t=38100: layer 4 site 6; unvisited per layer (centre,0,1,..): 0 0 0 0 0 0
+second visit 40 at t=38107: layer 4 site 5; unvisited per layer (centre,0,1,..): 0 0 0 0 0 0
+==> n=38107, order as planned: YES; log(max|w_n|/|w_n'(x_k)|), nodes of the centre: -4.56 to -4.12; prediction kappa(M-1)+g0+log|u_S|+log(2 theta s_0/D_0) = -4.14; without the scale term log(s_0/D_0): 7.06

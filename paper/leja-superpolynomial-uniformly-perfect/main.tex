@@ -1,0 +1,1275 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{array,booktabs}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={A uniformly perfect plane set whose Leja points have Lebesgue constants of superpolynomial growth},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\Iout}{\mathcal{I}_{\mathrm{out}}}
+\newcommand{\gD}{\mathfrak{g}}
+\newcommand{\rh}{\hat r}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\capa}{\operatorname{cap}}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\Dc}{\overline{D}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+
+\begin{document}
+
+\title[Leja points with superpolynomial Lebesgue constants]{A uniformly perfect plane set whose Leja points have\\ Lebesgue constants of superpolynomial growth}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 41A05; Secondary 30C85, 31A15, 41A10}
+\keywords{Leja points, Lebesgue constants, Lagrange interpolation, uniformly perfect sets, harmonic measure, greedy sequences}
+
+\begin{abstract}
+Let $\Lambda_n$ be the Lebesgue constant of Lagrange interpolation at the first $n$ points of a Leja sequence of a compact set $K$. Andrievskii and Nazarov proved for sets on the real line that $\Lambda_n$ grows subexponentially if $K$ is regular, and at most polynomially if $K$ is uniformly perfect. They wrote that it is unclear how to generalize their technique to the complex setting. In the plane the first statement remains true by a theorem of Totik. We show that the second one does not: there is a uniformly perfect compact set $K\subset\C$ such that, for every Leja sequence of $K$ and every $A>0$, $\Lambda_n\ge n^A$ for infinitely many $n$. More precisely, if $w_n$ is the monic polynomial with zeros at the first $n$ points $x_0,\dots,x_{n-1}$, then $\min_{k<n}\abs{w_n'(x_k)}\le n^{-A}\max_K\abs{w_n}$ for infinitely many $n$. So there is no substitute for the Key Lemma of Andrievskii and Nazarov that would give polynomial bounds for all uniformly perfect plane sets. The set $K$ is totally disconnected. It is a limit of finite unions of small arcs, which are arranged in concentric layers around a centre. All layers have a gap in the same direction, and because of this corridor the harmonic measure of the centre is not very small. In its last phase the greedy choice of the points runs through the layers from the inside to the outside, and in each layer the maximum of $\abs{w_n}$ grows by a fixed factor relative to the values of $\abs{w_n'}$ at the points in the centre.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}\label{ss:question}
+Let $K\subset\C$ be an infinite compact set and $\norm f=\max_K\abs f$. For points $x_0,x_1,\dots$ of $K$ let $w_0=1$ and $w_t(z)=\prod_{l<t}(z-x_l)$ for $t\ge1$. The sequence $(x_t)_{t\ge0}$ is a \emph{Leja sequence} of $K$ if $x_0\in K$ is arbitrary and
+\begin{equation}\label{leja}
+\abs{w_t(x_t)}=\norm{w_t}\qquad(t\ge1).
+\end{equation}
+So the points are chosen by a greedy rule. The rule determines $x_t$ only up to the choice of a maximum point, and we do not make any assumption on this choice. The fundamental Lagrange polynomials for the nodes $x_0,\dots,x_{n-1}$ and the Lebesgue constant are
+\[
+L_{k,n}(z)=\frac{w_n(z)}{(z-x_k)\,w_n'(x_k)}\quad(0\le k<n),\qquad\Lambda_n=\max_{z\in K}\sum_{k<n}\abs{L_{k,n}(z)} .
+\]
+$\Lambda_n$ is the norm of the interpolation operator $f\mapsto\sum_{k<n}f(x_k)L_{k,n}$ on $C(K)$.
+
+A compact set $K$ with more than one point is \emph{uniformly perfect with constant} $\kappa\in(0,1)$ if for all $z\in K$ and $0<r\le\diam K$ there is a point $z'\in K$ with $\kappa r\le\abs{z-z'}\le r$. It is \emph{uniformly perfect} if this holds for some $\kappa>0$.
+
+Let $K\subset\R$. Andrievskii and Nazarov \cite{AN} proved that for every Leja sequence of $K$ the growth of $\Lambda_n$ is subexponential if $K$ is regular, that is, if the Green function of its complement is continuous, and that it is at most polynomial if $K$ is uniformly perfect. Their main tool is a Key Lemma on products of distances between points of the line. They write \cite[Section~2]{AN}:
+\begin{quote}
+The disadvantage of our technique is that it is unclear how to generalize it to the complex setting. The main obstacle is that the Key Lemma (Lemma~2) fails for complex points and we do not know a good substitute for it.
+\end{quote}
+This is not a conjecture. It leads to the question whether the two statements hold for sets in the plane. The first one does: by a theorem of Totik \cite{To} the growth of $\Lambda_n$ is subexponential for every compact set $K\subset\C$ of positive capacity. The second part of the question, whether $\Lambda_n$ grows at most polynomially for every uniformly perfect set $K\subset\C$, was stated as an open question in \cite{PS} and \cite{PG}. The answer is no.
+
+\subsection{Results}\label{ss:results}
+
+\begin{theorem}\label{t:main}
+There is a uniformly perfect compact set $K\subset\C$ with the following property. For every Leja sequence $(x_t)$ of $K$ and every $A>0$ there are infinitely many $n$ with
+\begin{equation}\label{main}
+\min_{0\le k<n}\abs{w_n'(x_k)}\le n^{-A}\,\norm{w_n},\qquad\text{and hence}\qquad\Lambda_n\ge\frac{n^A}{\diam K} .
+\end{equation}
+\end{theorem}
+
+So $\Lambda_n$ is not bounded by any power of $n$. The set $K$ does not depend on $A$, and the statement holds for every starting point $x_0$ and for every choice of the maximum points in \eqref{leja}. The second inequality follows from the first one: if $x_n$ is the next Leja point, then $\abs{L_{k,n}(x_n)}=\norm{w_n}/(\abs{x_n-x_k}\abs{w_n'(x_k)})$.
+
+Theorem~\ref{t:main} is a consequence of a statement on finite unions of arcs, which contains the main part of the proof.
+
+\begin{theorem}\label{t:finite}
+There are absolute constants $C_1,p_0$ and $\kappa_0\in(0,1)$ with the following property. Let $p\ge p_0$ be an even integer, and let $M$ be an integer that is large enough depending on $p$. Then there are a finite union $K$ of pairwise disjoint analytic arcs, which is uniformly perfect with constant $\kappa_0$, and an integer $n$ with
+\begin{equation}\label{fin1}
+\log n\le C_1\frac M{\sqrt p}+6\log M ,
+\end{equation}
+such that for every Leja sequence $(x_t)$ of $K$ there is $k<n$ with
+\begin{equation}\label{fin2}
+\abs{w_n'(x_k)}\le e^{-M}\norm{w_n} .
+\end{equation}
+\end{theorem}
+
+For large $M$ the right side of \eqref{fin2} is at most $n^{-c\sqrt p}\norm{w_n}$ with $c=1/(2C_1)$. So the exponent in a polynomial bound cannot be controlled by the constant of uniform perfectness.
+
+\emph{Two consequences.} (a) For regular $K\subset\R$ and all $d>0$ the main theorem of \cite{AN} is the bound $\Lambda_n\le2n\bigl[\frac{\diam K}d\,e^{nG(d)}\bigr]^{9/8}$, where $G(d)$ is the maximum of the Green function of $K$ at the points with distance at most $2d$ from $K$. For the set $K$ of Theorem~\ref{t:main} there is no bound of this form, whatever the exponent and the constant are, also if they may depend on $K$. Since $K$ is uniformly perfect, $G(d)\le Cd^b$ with some $b>0$, see \cite[pp.~562--563]{CT}, and with $d=n^{-1/b}$ such a bound would give a power of $n$.
+
+(b) The Key Lemma of \cite{AN} is a bound by a power of $D/\delta$ for a certain quotient $I(x_0,\dots,x_q)$ of products of distances, if the points $x_1,\dots,x_q$ have distances at most $D$ from $x_0$, and $x_1,\dots,x_{q-1}$ have distances at least $\delta$ from $x_0$. It is applied to pieces of Leja sequences by means of the inequality $\abs{L_{k,n}(x)}\le I(x_k,\dots,x_{n-1},x)$, $x\in K\setminus\{x_k\}$, which holds in the plane, too. The points $x_0,\dots,x_n$ of a Leja sequence of a uniformly perfect set have mutual distances at least $cn^{-C}$, see \cite[Section~2.3]{PS}. So by Theorem~\ref{t:main} there is no such bound for the pieces $x_k,\dots,x_n$ of the Leja sequences of our set $K$, also with constants that depend on $K$. In this sense there is no substitute for the Key Lemma that is valid for all uniformly perfect plane sets.
+
+\subsection{Comparison with earlier results}\label{ss:comparison}
+\emph{Upper bounds for general sets.} Totik \cite[Theorem~1]{To} proved that $\Lambda_n^{1/n}\to1$ for every Leja sequence of every compact set of positive capacity. For many sets this was proved before by Taylor and Totik \cite{TT}. For every uniformly perfect set $K\subset\C$ we have $\Lambda_n\le\exp(C\log^4n)$ by \cite[Corollary~5]{PS}. So for the set in Theorem~\ref{t:main} the growth of $\Lambda_n$ lies between the powers of $n$ and $\exp(C\log^4n)$.
+
+\emph{Polynomial growth.} It is known that $\Lambda_n$ grows at most polynomially for the Leja sequences of the following uniformly perfect sets $K$. Here the outer boundary of $K$ is the boundary of the unbounded component of $\C\setminus K$.
+\begin{itemize}[leftmargin=*]
+\item $K\subset\R$, see \cite{AN}, and \cite{Po} for better exponents; $K$ contained in a circle \cite{PC}.
+\item The outer boundary of $K$ is contained in a finite plane graph with edges of class $C^4$ and without cusps, or in a finite union of disjoint curves and arcs of class $C^{1,\alpha}$ \cite[Theorems~1 and~2]{PG}. This includes all polygons and all finite unions of line segments. For curves with convex corners see also \cite{PS}, and for the closed disc \cite{Ou,PL}.
+\item $K$ is uniformly disconnected, that is, $K$ is the image of the middle-third Cantor set under a quasiconformal map of the plane \cite[Theorem~3]{PG}.
+\end{itemize}
+Theorem~\ref{t:main} does not contradict these results, because their constants depend on the set. Every set $K$ in Theorem~\ref{t:finite} is a finite union of disjoint analytic arcs. So for each of these sets $\Lambda_n$ does grow at most polynomially. Theorem~\ref{t:finite} says that the exponents are not bounded if $p\to\infty$, although all these sets are uniformly perfect with the same constant $\kappa_0$. The set in Theorem~\ref{t:main} contains structures of this kind for a sequence $p\to\infty$, on smaller and smaller scales. It is not contained in a finite graph, and it is not uniformly disconnected: a layer of $p$ groups of arcs, whose neighbours have a distance of about $1/p$ times the diameter of the layer, cannot be separated into parts at a distance larger than $C/p$ times this diameter.
+
+\emph{Lower bounds.} Pouchol \cite[Theorem~1.1]{Po} proved $\limsup_n\Lambda_n(W_n(K)/n)^{1/2}\ge2^{-1/2}$ for every compact set of positive capacity, where $W_n(K)$ is the Widom factor of $K$. As far as we know, Theorems~\ref{t:main} and~\ref{t:finite} are new, and no Leja sequence of a uniformly perfect set with superpolynomial Lebesgue constants was known before.
+
+\subsection{The mechanism}\label{ss:mech}
+Let $W_t=-\log\abs{w_t}$ be the logarithmic potential of the first $t$ points. By \eqref{leja} the next point $x_t$ is a point of $K$ where $W_t$ is minimal. We call $-\log\norm{w_t}=\min_KW_t$ the \emph{level} at the time $t$. If a point $x_t$ is placed near $c$, then $W_t$ changes at $z$ by $\log\frac1{\abs{z-c}}$. We are interested only in differences of values of $W_t$. So we may subtract $\log\frac1{\abs c}$; then nothing changes at the point $0$, which will be the centre of our construction, and the change at $z$ is
+\begin{equation}\label{change}
+-\log\Bigl|1-\frac zc\Bigr| .
+\end{equation}
+This is close to $0$ if $\abs z$ is much smaller than $\abs c$, and it is negative if $\abs z>2\abs c$. So relative to the centre a new point lowers the potential outside, and this makes it possible that the level falls relative to the centre.
+
+\emph{The outward wave.} Consider $M$ concentric layers with the numbers $\lambda=0,\dots,M-1$ and the radii $r_\lambda=X^{\lambda-M}$, where $X>1$. Each layer consists of $p$ points, the \emph{sites}. Suppose that at some time the potential at the sites is arranged as follows: if all sites in the layers $0,\dots,\lambda-1$ get one more point, then the potential at the sites of layer $\lambda$ falls, by \eqref{change}, to the value $-2\lambda$ relative to the centre. If this can be done such that no site is visited too early, then from this time on the greedy rule visits the sites in the order of the layers, from the inside to the outside, and at the end the centre lies about $2M$ above the level. This means that $\abs{w_n'}$ at the points near the centre is about $e^{-2M}\norm{w_n}$. The sites of a later layer have to stay above the level while the sites of layer $\lambda$ get their new points one after the other, in an order that we do not control. This is the content of Lemma~\ref{l:gain}: if $S$ is an arbitrary part of a layer that has been visited, then the rest of the layer still pushes all later layers down by an amount $\Delta$ that is larger than $2$, relative to the lowest site of the rest. It suffices that $X=1+B/p$ with a constant $B=B(\Delta)$.
+
+\emph{The corridor.} A potential with prescribed values at the sites is produced by a large number of points, which are placed before. There must be such points at every site, also in the centre. Their distribution is close to the equilibrium measure, so their total number is about $1/\omega$, where $\omega$ is the harmonic measure of the centre from $\infty$. If the layers were complete circles, $\omega$ would be about $e^{-cM}$ with a constant $c$ that depends on $\Delta$, and then $\log n$ and the height $2M$ of the centre would be of the same order. But a layer may have a gap of the relative width $p^{-1/2}$ without destroying the wave. We put the gaps of all layers in the same direction. Then a Brownian motion can use this corridor on its way to the centre. The corridor has the width $p^{-1/2}$ and, in logarithmic scale, the length $M\log X\approx BM/p$. So $\omega$ is about $\exp(-CBM/\sqrt p)$, and for large $p$ this is much larger than $e^{-M}$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0,line cap=round,>=stealth]
+% (a) layers with a common gap
+\begin{scope}
+\fill[black!9] (0,0) -- (-28.6:3.35) arc[start angle=-28.6,end angle=28.6,radius=3.35] -- cycle;
+\foreach \r in {0.720,0.900,1.125,1.406,1.758,2.197,2.747}{
+  \draw[black!35,very thin] (28.6:\r) arc[start angle=28.6,end angle=331.4,radius=\r];
+  \foreach \a in {30.7,44.0,62.6,83.0,104.1,125.6,147.3,169.1,190.9,212.7,234.4,255.9,277.0,297.4,316.0,329.3}{\fill (\a:\r) circle[radius=0.75pt];}
+}
+\fill[white] (0,0) circle[radius=0.13]; \draw (0,0) circle[radius=0.13]; 
+\draw[->,densely dashed] (3.75,0.25) .. controls (2.7,-0.35) and (2.2,0.45) .. (1.5,0.02) .. controls (1.0,-0.2) and (0.6,0.15) .. (0.17,0.01);
+\draw[->,thick] (135:0.62) -- (135:3.05);
+\node[font=\small] at (135:3.35) {wave};
+\node[font=\small,anchor=west] at (2.35,-0.75) {corridor};
+\node[font=\small] at (0,-3.35) {(a)};
+\end{scope}
+% (b) the clusters at one site
+\begin{scope}[shift={(5.6,0.9)}]
+\draw[black!35] (0.95,0) circle[radius=1.5];
+\foreach \x in {0,0.28,1.75,2.03}{\draw (\x,0) circle[radius=0.085];}
+\fill (0,0) circle[radius=0.085];
+\node[font=\footnotesize,anchor=north] at (0,-0.12) {$I_c$};
+\node[font=\footnotesize,anchor=south] at (0,0.1) {$c$};
+\node[font=\small] at (0.95,-2.0) {(b)};
+\end{scope}
+% (c) the leaves of one cluster
+\begin{scope}[shift={(10.6,0.9)}]
+\draw[black!35] (0,0) circle[radius=1.5];
+\foreach \a in {0,15,...,345}{\draw[thick] (\a:1.02) -- (\a:1.13);}
+\draw[<->,very thin] (0,0) -- (52.5:1.075); \node[font=\footnotesize] at (0.18,0.55) {$s_I$};
+\fill (0,0) circle[radius=0.5pt]; \node[font=\footnotesize,anchor=north] at (0,0) {$c_I$};
+\node[font=\small] at (0,-2.0) {(c)};
+\end{scope}
+\end{tikzpicture}
+\caption{(a)~The layers of sites with the common gap (corridor), here for $p=16$. The radii grow by the factor $X$ from layer to layer. A Brownian motion can reach the centre through the corridor (dashed). The second points are placed from the inside to the outside. (b)~Enlargement of one site $c$: the main cluster $I_c$ and the other clusters of its tree. (c)~Enlargement of one cluster: the leaves are short radial arcs that are placed at equal distances, up to a small distortion, on a curve that is close to a circle.}\label{f:layers}
+\end{figure}
+
+\emph{The set.} The set $K$ in Theorem~\ref{t:finite} consists of about $1/\omega$ short arcs, the \emph{leaves}. They are arranged in \emph{clusters}: there are several clusters near every site and one in the centre (Figure~\ref{f:layers}). In a first phase each leaf gets one point. After this phase the potential at the leaves has the values that are needed for the wave. Such a set can be written down explicitly. The leaves are placed at the zeros of a polynomial $w=Q-\sum_IL_I$. Here the zeros of $Q$ lie inside the clusters and are distributed like the equilibrium measure, and the polynomials $L_I$ prescribe the value of the potential at each cluster $I$ (Section~\ref{s:set}). The greedy rule may place the point of a leaf anywhere in this leaf; the set is constructed such that this changes the potential at the other leaves only by a bounded amount.
+
+\emph{Why the greedy rule follows this plan.} The rule could place a second point in a leaf before the first phase is complete. To exclude this we consider the potential $u$ of the leaves that have not been visited yet. This is an unknown function, but it is superharmonic, and it is harmonic away from these leaves. When a second point is placed in a leaf, the greedy rule gives one-sided bounds for $u$ at all leaves. With Harnack's inequality and the maximum principle we conclude that all leaves have been visited in a large number of layers around the present one, and that $u$ is almost constant there. Therefore the second point lies where the prescribed potential is lowest, and this is a site as in the plan (Proposition~\ref{p:order}). For this argument the number $M$ of layers has to be large compared with all other parameters.
+
+\emph{One set for all exponents.} Theorem~\ref{t:main} follows by approximation. We replace a small part of a finite union of arcs by a small copy of a set as in Theorem~\ref{t:finite} with a larger number $p$, and the other parts of the arcs by clusters of leaves. The first $n$ steps of the greedy process depend continuously on the set, in the sense of Lemma~\ref{l:stable}, if the next changes are small enough. The limit of these sets in the Hausdorff metric is the set $K$ of Theorem~\ref{t:main}.
+
+\subsection{The order of the constants}\label{ss:constants}
+The proof uses several parameters, and each of them is chosen depending on the earlier ones. Table~\ref{tab} lists them in the order of their choice.
+
+\begin{table}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+constant & meaning & depends on & used for\\
+\midrule
+$\varepsilon_0$ & size of a cluster divided by its distance from the other clusters & absolute & Section~\ref{s:set}: $\mu_I\ge0$, $\Xi_I$ univalent; Lemma~\ref{l:pot}\\
+$\theta$ & length of a leaf divided by the distance of neighbouring leaves (up to a factor) & $\varepsilon_0$ & Step 1 of Proposition~\ref{p:order}: $\log\frac1\theta$ is larger than the errors in \eqref{v4} and \eqref{loc}\\
+$\Delta$ & gain of a layer & $\varepsilon_0$ & Step 6: $\Delta/2$ is larger than the errors in \eqref{last}\\
+$B$ & ratio of the radii of consecutive layers: $X=1+B/p$ & $\Delta$ & Lemma~\ref{l:gain}\\
+$p$ & number of sites in a layer; the gap has the size $\alpha=2p^{-1/2}$ & $B$; arbitrary even number $\ge p_0$ & the exponent in Theorem~\ref{t:finite} is of the order $\sqrt p$\\
+$G$ & number of generations of the tree of clusters at a site & $p$, $\Delta$, $\varepsilon_0$ & Lemma~\ref{l:levels}(a), \eqref{osc2}, Lemma~\ref{l:pot}\\
+$\Iout$ & clusters outside the layers & all constants above & only for the proof of Theorem~\ref{t:main}\\
+$k_0$ & a second point is never placed more than $k_0$ layers too far outside & $p$, $G$, $\Iout$ & Step 4\\
+$k_1$ & number of layers that are certainly full when a second point is placed & $k_0$, $p$, $G$, $\Iout$ & Step 6\\
+$M$ & number of layers & all constants above; $M\to\infty$ & Lemma~\ref{l:Q}, Step 5, Section~\ref{s:depth}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The constants in the order of their choice.}\label{tab}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{10.9cm}l@{}}
+\toprule
+symbol & meaning & defined in\\
+\midrule
+$\cL_\lambda$, $r_\lambda$, $d(c)$ & sites of the layer $\lambda$, their distance $X^{\lambda-M}$ from the centre, spacing of the sites near $c$ & Section~\ref{s:sites}\\
+$I$, $c_I$, $s_I$, $\lambda(I)$ & cluster, its centre, its radius, the number of its layer ($-1$ for the centre, $M$ for outer clusters) & Section~\ref{ss:clusters}\\
+$I_c$, $I_0$ & main cluster of the site $c$, central cluster & Section~\ref{ss:clusters}\\
+$R_I=s_I/(4\varepsilon_0)$ & radius of the disc around $c_I$ that contains no other cluster & \eqref{disj}\\
+$(\lambda,S)$, $\cV$ & state: the sites in $\cV=\cL_0\cup\dots\cup\cL_{\lambda-1}\cup S$ have got their second point & Section~\ref{ss:levels}\\
+$\Pi$, $y(\lambda,S)$ & influence of the second points; level in the state $(\lambda,S)$ & Section~\ref{ss:levels}\\
+$\beta_I$, $\Upsilon_I$ & prescribed potential of the first points at $I$; height of $I$ above the level & \eqref{beta1}, \eqref{beta2}, \eqref{ups}\\
+$N_I$, $\delta_I=s_I/N_I$ & number of leaves in $I$; distance of neighbouring leaves divided by about $2\pi$ & \eqref{NI}, Section~\ref{ss:leaves}\\
+$\ell_I$, $\tau_I$ & potential at the points of $I$ in a state; correction for the positions of the points & \eqref{ell}, \eqref{tau}\\
+$\sigma$, $v$ & set of unvisited leaves; their potential plus a constant & Section~\ref{ss:return}\\
+$\rh_\mu$, $\cU_\mu$ & radius of the circle between the layers $\mu$ and $\mu+1$; disc of this radius without discs around the clusters & Section~\ref{ss:harnack}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The main notation.}\label{tabnot}
+\end{table}
+
+Table~\ref{tabnot} contains the main notation of Sections~\ref{s:sites}--\ref{s:depth}.
+
+The letters $C_a,c_a>0$ denote constants that may depend on $\varepsilon_0$ but on nothing else; so they do not depend on $\theta$, $\Delta$, $p$, $G$, $\Iout$ and $M$. The letters $C_p,c_p>0$ denote constants that may depend on $p$ and on $\varepsilon_0,\theta,\Delta,B$, but not on $G$, $\Iout$ and $M$. The letters $C,c>0$ denote constants that may depend on everything except $M$. All these constants may change from line to line. In Section~\ref{s:layers} the constants are absolute.
+
+$D(z,r)$ and $\Dc(z,r)$ are the open and the closed disc, and $a^+=\max(a,0)$. We use Harnack's inequality in the following form: if $h\ge0$ is harmonic in $D(z_0,R)$ and $\abs{z-z_0}\le\rho<R$, then $\frac{R-\rho}{R+\rho}h(z_0)\le h(z)\le\frac{R+\rho}{R-\rho}h(z_0)$.
+
+\section{Layers with a gap}\label{s:layers}
+
+In this section $C\ge1$ and $\gamma_0\in(0,1)$ are absolute constants; the letter $c$ denotes points.
+
+\begin{lemma}\label{l:sep}
+Let $\cR\subset\C$ be a finite nonempty set, and let $d_c>0$ $(c\in\cR)$ be numbers with $\abs{c-c'}\ge\max(d_c,d_{c'})$ for $c\ne c'$. Let $v(z)=\prod_{c\in\cR}(z-c)$ and $a=\min_{c\in\cR}d_c\abs{v'(c)}$. Then $\abs{v(z)}\ge a/12$ for all $z$ outside the discs $D(c,d_c/4)$, $c\in\cR$.
+\end{lemma}
+\begin{proof}
+The closed discs $\Dc(c,d_c/4)$ are disjoint. Let $V=\log\abs v$. Let $V_0$ be the minimum of $V$ on the union of the circles $\partial D(c,d_c/4)$. It is attained at a point $z_1\in\partial D(c_*,d/4)$, where $c_*\in\cR$ and $d=d_{c_*}$. Outside the discs $V$ is harmonic, and it tends to $+\infty$ at $\infty$. So $V\ge V_0$ outside the discs by the minimum principle, and we have to show that $V_0\ge\log(a/12)$.
+
+If $c\in\cR$, $c\ne c_*$ and $\abs{z-c_*}<\frac34d$, then $\abs{z-c}>\max(d,d_c)-\frac34d\ge\frac14d_c$. So the disc $D(c_*,\frac34d)$ meets none of the other discs. Hence $h=V-\log\abs{z-c_*}$ is harmonic in $D(c_*,\frac34d)$. For $\frac14d\le\abs{z-c_*}<\frac34d$ we have $h\ge V_0-\log(\frac34d)$, because $V\ge V_0$ there. By the minimum principle this holds in the whole disc $D(c_*,\frac34d)$. So the function
+\[
+H=h-V_0+\log(\tfrac34d)
+\]
+is harmonic and nonnegative in $D(c_*,\frac34d)$. We have $H(z_1)=\log3$ and $H(c_*)=\log\abs{v'(c_*)}+\log(\frac34d)-V_0\ge\log(\frac34a)-V_0$. The distance $\abs{z_1-c_*}$ is one third of the radius. So Harnack's inequality gives $H(c_*)\le2H(z_1)=2\log3$, that is, $V_0\ge\log(a/12)$.
+\end{proof}
+
+\begin{lemma}\label{l:growth}
+Suppose in addition that $\cR\subset\{\abs z=1\}$ and that $d_c\le d$ for all $c\in\cR$. If $\abs\zeta=1$ and $d\le t\le1$, then
+\[
+\abs{v((1+t)\zeta)}\ge\frac a{12}\Bigl(\frac td\Bigr)^{\gamma_0}
+\]
+with an absolute constant $\gamma_0\in(0,1)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{l:sep} the function $U=\log\abs v-\log(a/12)$ is nonnegative outside the discs $D(c,d_c/4)$. In particular, $U$ is harmonic and nonnegative in $\{\abs z>1+\frac d4\}$. For $c,c'\in\cR$ and $s>0$
+\[
+\abs{(1+s)c-c'}^2=s^2+(1+s)\abs{c-c'}^2\ge\abs{c-c'}^2 .
+\]
+Therefore $\abs{v((1+s)c)}\ge s\abs{v'(c)}\ge as/d$ and
+\begin{equation}\label{radial}
+U((1+s)c)\ge\log\frac sd\qquad(c\in\cR,\ s>0).
+\end{equation}
+Let $c$ be the point of $\cR$ that is closest to $\zeta$, and let $\rho=\abs{\zeta-c}\le2$.
+
+Let $\rho\le2t$. The points $(1+t)\zeta$ and $(1+t)c$ lie on the circle $\abs z=1+t$, and their distance is at most $4t$. All discs of radius $\frac34t$ about points of this circle lie in $\{\abs z>1+\frac d4\}$. So we can go from one point to the other with a bounded number of applications of Harnack's inequality in such discs, and \eqref{radial} gives $U((1+t)\zeta)\ge C^{-1}U((1+t)c)\ge C^{-1}\log\frac td$.
+
+Let $\rho>2t$. If $\abs{z-\zeta}<\frac34\rho$, then $\abs{z-c'}>\frac14\rho\ge\frac14d_{c'}$ for all $c'\in\cR$, because $\rho>2t\ge2d$. So $U$ is harmonic and nonnegative in $D(\zeta,\frac34\rho)$. The points $(1+t)\zeta$ and $(1+\frac\rho2)\zeta$ have distances at most $\frac\rho2$ from $\zeta$, and Harnack's inequality gives $U((1+t)\zeta)\ge C^{-1}U((1+\frac\rho2)\zeta)$. From $(1+\frac\rho2)\zeta$ we go to $(1+\rho)\zeta$ on a radius and then to $(1+\rho)c$ on a circle. This path has a length of at most $C\rho$, and all discs of radius $\frac\rho4$ about its points lie in $\{\abs z>1+\frac\rho4\}\subset\{\abs z>1+\frac d4\}$. So a bounded number of applications of Harnack's inequality and \eqref{radial} give $U((1+t)\zeta)\ge C^{-1}U((1+\rho)c)\ge C^{-1}\log\frac\rho d\ge C^{-1}\log\frac td$.
+\end{proof}
+
+\subsection*{The nodes of a layer}
+Let $p\ge2$ be even, $0<\alpha<1$ and $b=\cos\frac\alpha2$. For $0\le r<p$ let $\vartheta_r=\frac{\pi}{p}(r+\frac12)$, and let $t_r\in(\alpha,2\pi-\alpha)$ be defined by
+\begin{equation}\label{tr}
+\cos\frac{t_r}2=b\cos\vartheta_r .
+\end{equation}
+Let $\cL=\{e^{it_r}:0\le r<p\}$ and $P(z)=\prod_{r<p}(z-e^{it_r})$. All points of $\cL$ lie on the arc $\{e^{it}:\alpha<t<2\pi-\alpha\}$, and they are distributed like the equilibrium measure of this arc. The map $t\mapsto\cos\frac t2$ transforms them into Chebyshev nodes. For $c=e^{it_r}$ let
+\begin{equation}\label{dr}
+d_c=\frac{\sin\vartheta_r}{p\,\sin(t_r/2)} .
+\end{equation}
+
+\begin{lemma}\label{l:nodes}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\abs{P(e^{it})}=2b^p\,\bigl|T_p\bigl(\tfrac1b\cos\tfrac t2\bigr)\bigr|$ for $t\in\R$, where $T_p$ is the Chebyshev polynomial of degree $p$.
+\item $\frac1{p^2}\le d_c\le\frac1p$ and $d_c\abs{P'(c)}=b^{p-1}$ for all $c\in\cL$.
+\item $\abs{c-c'}\ge\max(d_c,d_{c'})$ for all $c\ne c'$ in $\cL$.
+\item If $c,c'\in\cL$ are neighbours, that is, $c=e^{it_r}$ and $c'=e^{it_{r+1}}$, then $\abs{c-c'}\le6\pi\min(d_c,d_{c'})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By \eqref{tr}, $\cos\frac{t_{p-1-r}}2=-\cos\frac{t_r}2$, so $t_{p-1-r}=2\pi-t_r$. With $x=\cos\frac t2$ and $x_r=\cos\frac{t_r}2$,
+\[
+\abs{e^{it}-e^{it_r}}\,\abs{e^{it}-e^{it_{p-1-r}}}=4\,\Bigl|\sin\frac{t-t_r}2\,\sin\frac{t+t_r}2\Bigr|=2\,\abs{\cos t_r-\cos t}=4\,\abs{x^2-x_r^2} .
+\]
+We multiply over $r<p/2$. Since $x_{p-1-r}=-x_r$, this gives $\abs{P(e^{it})}=2^p\prod_{r<p}\abs{x-b\cos\vartheta_r}=2^pb^p\,2^{1-p}\,\abs{T_p(x/b)}$.
+
+(b) The derivative of $P(e^{it})$ with respect to $t$ has the modulus $\abs{P'(e^{it})}$. So $\abs{P'(e^{it_r})}$ is the modulus of the derivative of $2b^pT_p(\frac1b\cos\frac t2)$ at the zero $t_r$, and this is $b^{p-1}\abs{T_p'(\cos\vartheta_r)}\sin\frac{t_r}2$. Since $\abs{T_p'(\cos\vartheta_r)}=p/\sin\vartheta_r$, the identity follows. By \eqref{tr}, $\sin^2\frac{t_r}2=1-b^2\cos^2\vartheta_r\ge\sin^2\vartheta_r$, so $d_c\le\frac1p$. And $d_c\ge\frac1p\sin\vartheta_r\ge\frac1p\sin\frac\pi{2p}\ge\frac1{p^2}$.
+
+For (c) and (d) let $\psi(\vartheta)=b\sin\vartheta\,(1-b^2\cos^2\vartheta)^{-1/2}$. This is the derivative of $\frac t2=\arccos(b\cos\vartheta)$ with respect to $\vartheta$, and $d_c=\psi(\vartheta_r)/(bp)$ for $c=e^{it_r}$. The function $\psi$ is increasing on $(0,\frac\pi2]$ and symmetric with respect to $\frac\pi2$, and $\psi(\vartheta)/\sin\vartheta$ is decreasing on $(0,\frac\pi2]$. We claim that for $0\le r<p-1$
+\begin{equation}\label{psi}
+\tfrac13\max\bigl(\psi(\vartheta_r),\psi(\vartheta_{r+1})\bigr)\le\psi\le3\min\bigl(\psi(\vartheta_r),\psi(\vartheta_{r+1})\bigr)\qquad\text{on }[\vartheta_r,\vartheta_{r+1}] .
+\end{equation}
+If $\vartheta_{r+1}\le\frac\pi2$, this holds because $\psi$ is increasing there and $\psi(\vartheta_{r+1})/\psi(\vartheta_r)\le\sin\vartheta_{r+1}/\sin\vartheta_r\le\vartheta_{r+1}/\vartheta_r\le3$. If $\vartheta_r\ge\frac\pi2$, it follows by symmetry. The only other interval is $[\vartheta_{p/2-1},\vartheta_{p/2}]$. It is symmetric with respect to $\frac\pi2$, the minimum of $\psi$ is attained at its ends, and the maximum is $\psi(\frac\pi2)=b$. The value at the ends is at least $b\sin\vartheta_{p/2}=b\cos\frac\pi{2p}\ge\frac b{\sqrt2}$. This proves \eqref{psi}. The intervals have the length $\frac\pi p$, so integration gives for $c=e^{it_r}$ and $c'=e^{it_{r+1}}$
+\begin{equation}\label{step}
+\frac{\pi b}3\max(d_c,d_{c'})\le\frac{t_{r+1}-t_r}2\le3\pi b\min(d_c,d_{c'}) .
+\end{equation}
+The upper bound gives (d). For (c) let $c=e^{it_r}$, $c'=e^{it_l}$ with $r<l$, and $\varphi=\frac12(t_l-t_r)\in(0,\pi)$. Then $\abs{c-c'}=2\sin\varphi\ge\frac4\pi\min(\varphi,\pi-\varphi)$. The interval $[\vartheta_r,\vartheta_l]$ contains $[\vartheta_r,\vartheta_{r+1}]$ and $[\vartheta_{l-1},\vartheta_l]$. So $\varphi\ge\frac{\pi b}3\max(d_c,d_{c'})$ by \eqref{step}, and $\frac4\pi\varphi\ge\frac{4b}3\max(d_c,d_{c'})\ge\max(d_c,d_{c'})$, since $b\ge\cos\frac12>\frac34$. By \eqref{tr}, $\frac{t_r}2\ge\min(\vartheta_r,\frac\pi2)\ge\frac\pi{2p}$, and by symmetry $\pi-\frac{t_l}2\ge\frac\pi{2p}$. So $\pi-\varphi\ge\frac\pi p$ and $\frac4\pi(\pi-\varphi)\ge\frac4p\ge\max(d_c,d_{c'})$.
+\end{proof}
+
+\subsection*{The gain of a layer}
+Let $S$ be a proper subset of $\cL$, the empty set is allowed, and let $\cR=\cL\setminus S$. We put
+\[
+u_S(z)=\prod_{c\in S}(z-c),\qquad v_S(z)=\prod_{c\in\cR}(z-c),\qquad u_Sv_S=P .
+\]
+The set $S$ stands for the sites that have got their second point. The following lemma compares the lowest site of the rest $\cR$, that is, the site where $\abs{u_S}$ is maximal, with an arbitrary point outside. It holds for all sets $S$, so we need no information on the order of the visits.
+
+\begin{lemma}\label{l:gain}
+For every $\Delta\ge1$ there is a number $B_0=B_0(\Delta)\ge1$ with the following property. Let $p\ge B_0$ be even, $0<\alpha<1$ and $p\alpha^2\le4$. Then for every proper subset $S$ of $\cL$ and all $z\in\C$ with $\abs z\ge1+B_0/p$
+\begin{equation}\label{gain}
+\max_{c\in\cR}\abs{u_S(c)}\cdot\abs{v_S(z)}\ge e^\Delta .
+\end{equation}
+In particular, $\abs{P(z)}\ge e^\Delta$ for these $z$. Moreover, for $c\in S$ and $u_S^{(c)}(z)=u_S(z)/(z-c)$
+\begin{equation}\label{gain2}
+d_c\,\abs{u_S^{(c)}(c)}\le12\max_{c'\in\cR}\abs{u_S(c')} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $a=\min_{c\in\cR}d_c\abs{v_S'(c)}$, and let $c_*\in\cR$ be a point where this minimum is attained. Since $v_S(c_*)=0$, we have $P'(c_*)=u_S(c_*)v_S'(c_*)$. So Lemma~\ref{l:nodes}(b) gives
+\begin{equation}\label{low}
+\max_\cR\abs{u_S}\ge\abs{u_S(c_*)}=\frac{\abs{P'(c_*)}}{\abs{v_S'(c_*)}}=\frac{b^{p-1}}a .
+\end{equation}
+The set $\cR$ with the numbers $d_c$ satisfies the hypotheses of Lemmas~\ref{l:sep} and~\ref{l:growth} with $d=\frac1p$, by Lemma~\ref{l:nodes}. Let $z=\rho\zeta$ with $\abs\zeta=1$ and $\rho\ge1+B_0/p$. For $c\in\cR$ the distance $\abs{\rho\zeta-c}$ increases with $\rho\ge1$. So we may assume $\rho=1+B_0/p\le2$. Then $\abs{v_S(z)}\ge\frac a{12}B_0^{\gamma_0}$ by Lemma~\ref{l:growth}. We multiply this by \eqref{low}. Since $b\ge1-\frac{\alpha^2}8$, we have $b^p\ge1-\frac{p\alpha^2}8\ge\frac12$. So the left side of \eqref{gain} is at least $\frac1{24}B_0^{\gamma_0}$, and this is at least $e^\Delta$ if $B_0$ is large enough. For $S=\emptyset$ we have $u_S=1$ and $v_S=P$.
+
+For $c\in S$ we have $P'(c)=u_S^{(c)}(c)\,v_S(c)$, so $d_c\abs{u_S^{(c)}(c)}=b^{p-1}/\abs{v_S(c)}$. The point $c$ does not lie in the discs $D(c',d_{c'}/4)$, $c'\in\cR$. So $\abs{v_S(c)}\ge a/12$ by Lemma~\ref{l:sep}, and \eqref{gain2} follows from \eqref{low}.
+\end{proof}
+
+\begin{remark}
+In numerical experiments with $p=32,64,128$ and $B_0=2,4,8,16$ the smallest value of the left side of \eqref{gain}, found by a search over $S$, was about $0.6\,B_0$. So the exponent $\gamma_0$ of Lemma~\ref{l:growth} seems to be $1$ in practice.
+\end{remark}
+
+\section{Sites, clusters and levels}\label{s:sites}
+
+From now on $\Delta\ge10$, $B=2B_0(\Delta)$ with $B_0$ from Lemma~\ref{l:gain}, $p\ge B$ is an even number,
+\[
+\alpha=\frac2{\sqrt p},\qquad X=1+\frac Bp\in(1,2] ,
+\]
+and $M\ge1$ is an integer. $B$ is large, so $\alpha<1$. The set $\cL$ and the numbers $d_c$ are those of Section~\ref{s:layers}.
+
+\subsection{Sites}
+For $0\le\lambda<M$ let $r_\lambda=X^{\lambda-M}$ and $\cL_\lambda=r_\lambda\cL$. The points of $\cL_\lambda$ are the \emph{sites} of the layer $\lambda$. For $c\in\cL_\lambda$ let $d(c)=r_\lambda d_{c/r_\lambda}$. By Lemma~\ref{l:nodes}
+\begin{equation}\label{dc}
+\frac{r_\lambda}{p^2}\le d(c)\le\frac{r_\lambda}p\qquad(c\in\cL_\lambda),\qquad\abs{c-c'}\ge\max(d(c),d(c'))
+\end{equation}
+for all pairs $c\ne c'$ of sites. If $c\in\cL_\lambda$, $c'\in\cL_{\lambda'}$ with $\lambda<\lambda'$, the last inequality holds because $\abs{c-c'}\ge r_{\lambda'}-r_{\lambda'-1}=r_{\lambda'}\frac B{p+B}\ge\frac{r_{\lambda'}}p$. Let
+\[
+P_\lambda(z)=\prod_{c\in\cL_\lambda}\Bigl(1-\frac zc\Bigr),\qquad u_S(z)=\prod_{c\in S}\Bigl(1-\frac zc\Bigr)\quad(S\subset\cL_\lambda) .
+\]
+Since $\abs c=r_\lambda$ for $c\in\cL_\lambda$, we have $\abs{P_\lambda(z)}=\abs{P(z/r_\lambda)}$, and $\abs{u_S(z)}$ is the function of Section~\ref{s:layers} for the set $S/r_\lambda$ at the point $z/r_\lambda$. So Lemma~\ref{l:gain} says: for every proper subset $S$ of $\cL_\lambda$ and $\abs z\ge(1+\frac B{2p})r_\lambda$
+\begin{equation}\label{gainl}
+\log\abs{P_\lambda(z)}\ge\Delta,\qquad\max_{c\in\cL_\lambda\setminus S}\log\abs{u_S(c)}+\log\abs{u_{\cL_\lambda\setminus S}(z)}\ge\Delta .
+\end{equation}
+
+\subsection{Clusters}\label{ss:clusters}
+Let $G\ge1$ be an integer and
+\[
+\cT=\Bigl\{\sum_{i=1}^G8^{-i}\eta_i:\eta_i\in\{0,1\}\Bigr\}\subset[0,\tfrac17] .
+\]
+If the $i$-th digit is the first one in which two points of $\cT$ differ, then their distance lies in $[\frac67\,8^{-i},\frac87\,8^{-i}]$. A \emph{cluster} $I$ has a \emph{centre} $c_I$, a \emph{radius} $s_I>0$ and a number $\lambda(I)\in\{-1,0,\dots,M\}$, the number of its layer. The set $\cI$ of clusters consists of the following three parts.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For every site $c$ and every $q\in\cT$ there is a cluster with $c_I=c+\frac1{10}d(c)\,q$ and $s_I=\frac{\varepsilon_0}{10}\,8^{-G}d(c)$. These $2^G$ clusters form the \emph{tree} of $c$. The cluster with $q=0$ is the \emph{main cluster} $I_c$ of $c$. We put $\lambda(I)=\lambda$ if $c\in\cL_\lambda$.
+\item The \emph{central cluster} $I_0$ has the centre $0$ and the radius $\varepsilon_0r_0$, and $\lambda(I_0)=-1$.
+\item $\Iout$ is a finite set of \emph{outer clusters}, with $\lambda(I)=M$. For the proof of Theorem~\ref{t:finite} it is empty. In general it is chosen before $M$. We assume that $\abs{c_I}\ge2$ and $s_I\le\frac{\varepsilon_0}{100p}$ for $I\in\Iout$, that \eqref{sep} below holds for all pairs with $I\in\Iout$, and that
+\begin{equation}\label{outer}
+\sum_{I'\in\Iout,\,I'\ne I}\frac{s_{I'}}{\abs{c_I-c_{I'}}}\le1\qquad\text{for all }I\in\cI .
+\end{equation}
+\end{enumerate}
+In the first phase every cluster gets a large number of points. The second points will be placed only in the main clusters. The other clusters of a tree serve to make the set uniformly perfect on the scales between $s_I$ and $d(c)$.
+
+There are at most $CM$ clusters. For all pairs $I\ne I'$
+\begin{equation}\label{sep}
+\abs{c_I-c_{I'}}\ge\frac34\cdot\frac{\max(s_I,s_{I'})}{\varepsilon_0} .
+\end{equation}
+In one tree the distance of the centres is at least $\frac67\,8^{-G}\frac{d(c)}{10}=\frac67\,\frac{s_I}{\varepsilon_0}$. The centres in the tree of $c$ have a distance of at most $\frac1{70}d(c)$ from $c$, and $s_I/\varepsilon_0\le\frac1{80}d(c)$. So \eqref{sep} follows from \eqref{dc} if $I,I'$ belong to different trees. For $I'=I_0$ we use $s_{I_0}/\varepsilon_0=r_0$ and $\abs{c_I}\ge r_0(1-\frac1{70p})$.
+
+Let $R_I=\frac{s_I}{4\varepsilon_0}$. By \eqref{sep}, $\abs{c_I-c_{I'}}\ge3\max(R_I,R_{I'})$. So
+\begin{equation}\label{disj}
+D(c_I,2R_I)\cap D(c_{I'},R_{I'})=\emptyset\qquad(I\ne I') .
+\end{equation}
+In particular, the discs $D(c_I,R_I)$ are pairwise disjoint, and $D(c_I,2R_I)$ contains no site different from $c_I$, because every site is the centre of a cluster.
+
+\subsection{States and levels}\label{ss:levels}
+A \emph{state} is a pair $(\lambda,S)$ with $0\le\lambda<M$ and a proper subset $S$ of $\cL_\lambda$. It describes the situation in which exactly the sites in
+\[
+\cV=\cV(\lambda,S)=\cL_0\cup\dots\cup\cL_{\lambda-1}\cup S
+\]
+have got their second point. Let
+\[
+\Pi(z)=\Pi_{(\lambda,S)}(z)=\sum_{c\in\cV}\log\Bigl|1-\frac zc\Bigr| ,\qquad y(\lambda,S)=-2\lambda-\max_{c\in\cL_\lambda\setminus S}\log\abs{u_S(c)} ,
+\]
+and for $c\in\cV$ let $\Pi^{(c)}$ be the sum $\Pi$ without the term of $c$. By \eqref{change} the second points at the sites of $\cV$ change the potential at $z$ by about $-\Pi(z)$, relative to the centre. The number $y(\lambda,S)$ will be the level in this state.
+
+The potential of the points of the first phase will have the value $\beta_I$ near the cluster $I$, up to a constant that is the same for all clusters. We choose these values as follows. For the main cluster of a site $c\in\cL_\lambda$ let
+\begin{equation}\label{beta1}
+\beta_{I_c}=-2\lambda+\sum_{\lambda'<\lambda}\log\abs{P_{\lambda'}(c)} .
+\end{equation}
+So when all layers $\lambda'<\lambda$ have got their second points, the potential at $c$ is about $-2\lambda$, as in Section~\ref{ss:mech}. For every other cluster $I$ let
+\begin{equation}\label{beta2}
+\beta_I=\Delta_I+\max_{(\lambda,S)}\bigl(y(\lambda,S)+\Pi_{(\lambda,S)}(c_I)+\abs{\lambda-\lambda(I)}\bigr) ,
+\end{equation}
+where the maximum is taken over all states. Here $\Delta_I=\Delta$ if $I\ne I_0$, and
+\[
+\Delta_{I_0}=\Delta+C_*,\qquad C_*=\sup\{\abs{\Pi_{(\lambda,S)}(z)}:\abs z\le2\varepsilon_0r_0,\ (\lambda,S)\text{ a state}\} .
+\]
+The number $C_*$ is bounded by a constant $C_p$: if $\varepsilon_0\le\frac14$ and $c\in\cL_\lambda$, then $\abs{z/c}\le2\varepsilon_0X^{-\lambda}\le\frac12$, so that $\abs{\log\abs{1-z/c}}\le4\varepsilon_0X^{-\lambda}$, and the sum of $4p\,\varepsilon_0X^{-\lambda}$ over $\lambda\ge0$ is at most $8p^2$.
+
+For a state $(\lambda,S)$ and a cluster $I$ we define the \emph{excess}
+\begin{equation}\label{ups}
+\Upsilon_I=
+\begin{cases}
+\beta_{I_c}+\log\dfrac{\abs c}{3s_{I_c}}-\Pi^{(c)}(c)-y(\lambda,S)&\text{if }I=I_c\text{ with }c\in\cV,\\[1.2ex]
+\beta_I-\Pi(c_I)-y(\lambda,S)&\text{otherwise}.
+\end{cases}
+\end{equation}
+This is, approximately, the height of the cluster $I$ above the level in the state $(\lambda,S)$. In the first case the second point lies in the cluster itself, and its contribution at the points of the cluster is at least $\log\frac{\abs c}{3s_{I_c}}$.
+
+The next lemma says that in every state the main cluster of the lowest site of $\cL_\lambda\setminus S$ has the excess $0$, that all clusters other than the main clusters of $\cL_\lambda\setminus S$ are higher by a fixed amount, and how the excess grows with the distance from the layer $\lambda$. Let
+\[
+a=p\log X\in[\tfrac B2,B] .
+\]
+
+\begin{lemma}\label{l:levels}
+Let $G$ be large enough, depending on $p,\Delta$ and $\varepsilon_0$. Then for every state $(\lambda,S)$ and every cluster $I$, with $k=\lambda(I)-\lambda$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item If $I=I_c$ with $c\in\cL_\lambda\setminus S$, then $\Upsilon_I=\max_{\cL_\lambda\setminus S}\log\abs{u_S}-\log\abs{u_S(c)}\ge0$, and equality holds for at least one $c\in\cL_\lambda\setminus S$. For all other clusters $\Upsilon_I\ge\frac\Delta2-1+\abs k$.
+\item $\bigl|\Upsilon_I-\frac a2k^2\bigr|\le C(1+k)$ if $k\ge0$, and $\bigl|\Upsilon_I-2\abs k\bigr|\le C$ if $k<0$.
+\item $\abs{\beta_I}\le CM^2$, $\beta_{I_0}\ge C_*$ and $\abs{y(\lambda,S)+2\lambda}\le C$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Bounds for single layers.} Let $I$ be a cluster and $\Lambda=\lambda(I)$. We compare the contributions of the layers $\nu$ to $\Pi(c_I)$.
+
+(1) \emph{Layers $\nu<\Lambda$.} Let $0\le\nu<\min(\Lambda,M)$ and $i=\Lambda-\nu\ge1$. If $\Lambda<M$, then $\abs{\abs{c_I}-r_\Lambda}\le\frac1{70p}r_\Lambda$. If $\Lambda=M$, then $2\le\abs{c_I}\le C$ and $r_\nu=X^{-i}$. In both cases
+\begin{equation}\label{ratio}
+\abs{c_I}\ge\Bigl(1+\frac B{2p}\Bigr)r_\nu\qquad\text{and}\qquad\Bigl|\log\frac{\abs{c_I}}{r_\nu}-i\log X\Bigr|\le C .
+\end{equation}
+For $c\in\cL_\nu$ we have $\log\abs{1-c_I/c}=\log\frac{\abs{c_I}}{r_\nu}+\log\abs{1-c/c_I}$, and the last term is bounded by a constant $C_p$, because $\abs{c/c_I}\le(1+\frac B{2p})^{-1}$. We take the sum over the $p$ sites in $\cL_\nu$, or over a subset $S$ of $\cL_\nu$. Since $a=p\log X$, this gives
+\begin{equation}\label{lay1}
+\bigl|\log\abs{P_\nu(c_I)}-a\,i\bigr|\le C,\qquad-C\le\log\abs{u_S(c_I)}\le\log\abs{P_\nu(c_I)}+C\quad(S\subset\cL_\nu) .
+\end{equation}
+Here the lower bound for $\log\abs{u_S}$ holds because $\log\frac{\abs{c_I}}{r_\nu}>0$, and the upper bound is the lower bound for the set $\cL_\nu\setminus S$. By \eqref{ratio} and \eqref{gainl} we also have $\log\abs{P_\nu(c_I)}\ge\Delta$.
+
+(2) \emph{Layers $\nu\ge\Lambda$.} The sum of $\bigl|\log\abs{1-c_I/c}\bigr|$ over all sites $c\ne c_I$ in the layers $\nu\ge\Lambda$ is at most $C$. For $\Lambda=-1$ all terms are $0$, and for $\Lambda=M$ there are no such layers. Let $0\le\Lambda<M$. If $c\in\cL_\nu$ with $\nu>\Lambda$, then $\abs{c_I/c}\le(1+\frac1{70p})X^{\Lambda-\nu}\le(1+\frac B{2p})^{-1}$, so the term is at most $C_pX^{\Lambda-\nu}$, and the sum over these $c$ is at most $C_p$. If $c\in\cL_\Lambda$ and $c\ne c_I$, then $\abs{1-c_I/c}=\abs{c-c_I}/\abs c$ lies between $C^{-1}$ and $3$ by \eqref{sep}, and there are $p$ such sites.
+
+If $c_I$ is itself a site, then the constants in (1) and (2) depend only on $p$ and not on $G$, because $\abs{c-c_I}\ge\abs c/(2p^2)$ by \eqref{dc}.
+
+(3) For $c\in\cL_\lambda\setminus S$ we have $p^{-2p}\le\abs{u_S(c)}\le2^p$ by \eqref{dc}. So $\abs{y(\lambda,S)+2\lambda}\le C_p$.
+
+\smallskip
+\emph{Proof of} (a). Let $c\in\cL_{\lambda'}$ and $I=I_c$. If $\lambda'=\lambda$ and $c\notin S$, then the layers $\nu<\lambda$ cancel in $\beta_{I_c}-\Pi(c)$, and $\beta_{I_c}-\Pi(c)=-2\lambda-\log\abs{u_S(c)}$. This gives the first statement. Let $\lambda'>\lambda$. Then
+\begin{equation}\label{outmain}
+\beta_{I_c}-\Pi(c)=-2\lambda'+\log\abs{u_{\cL_\lambda\setminus S}(c)}+\sum_{\lambda<\nu<\lambda'}\log\abs{P_\nu(c)} .
+\end{equation}
+By \eqref{gainl} the first logarithm is at least $\Delta-\max_{\cL_\lambda\setminus S}\log\abs{u_S}$, and each term of the sum is at least $\Delta$. So the right side is at least $y(\lambda,S)+(\Delta-2)(\lambda'-\lambda)$, and $\Upsilon_{I_c}\ge(\Delta-2)k\ge\frac\Delta2-1+k$, since $k\ge1$ and $\Delta\ge10$.
+
+Let $c\in\cV$. If $\lambda'=\lambda$, then $c\in S$ and
+\[
+\beta_{I_c}-\Pi^{(c)}(c)-y(\lambda,S)=\max_{\cL_\lambda\setminus S}\log\abs{u_S}-\log\abs{u_{S\setminus\{c\}}(c)}\ge-\log(12p^2)
+\]
+by \eqref{gain2} and \eqref{dc}. If $\lambda'<\lambda$, then
+\begin{multline}\label{inmain}
+\beta_{I_c}-\Pi^{(c)}(c)-y(\lambda,S)=2(\lambda-\lambda')-\log\abs{u_{\cL_{\lambda'}\setminus\{c\}}(c)}\\
+-\sum_{\lambda'<\nu<\lambda}\log\abs{P_\nu(c)}-\log\abs{u_S(c)}+\max_{\cL_\lambda\setminus S}\log\abs{u_S} .
+\end{multline}
+By (2) and (3) this is $2(\lambda-\lambda')$ up to an error of at most $C_p$, where $C_p$ does not depend on $G$. On the other hand, $s_{I_c}=\frac{\varepsilon_0}{10}8^{-G}d(c)\le\frac{\varepsilon_0}{10}8^{-G}\abs c$, so $\log\frac{\abs c}{3s_{I_c}}\ge G$. Hence $\Upsilon_{I_c}\ge2\abs k+G-C_p$ in both cases, and this is at least $\frac\Delta2-1+\abs k$ if $G$ is large.
+
+For all other clusters $\Upsilon_I\ge\Delta_I+\abs{\lambda-\lambda(I)}\ge\Delta+\abs k$ by \eqref{beta2}, since the state $(\lambda,S)$ takes part in the maximum.
+
+\smallskip
+\emph{Proof of} (b) \emph{for main clusters.} Let $I=I_c$ with $c\in\cL_{\lambda'}$, so $k=\lambda'-\lambda$. If $k\le0$ and $c\in\cV$, then \eqref{inmain} and the formula before it show that $\Upsilon_{I_c}=2\abs k+O(C)$, because $\log\frac{\abs c}{3s_{I_c}}\le C$. If $k=0$ and $c\notin S$, then $0\le\Upsilon_{I_c}\le C$ by (a) and (3). If $k\ge1$, then we use \eqref{outmain}. By \eqref{lay1} its first logarithm lies between $-C$ and $ak+C$, and the sum is $\sum_{i=1}^{k-1}ai+O(Ck)$. So $\Upsilon_{I_c}=\frac a2k^2+O(C(1+k))$.
+
+\smallskip
+\emph{Proof of} (b) \emph{for the other clusters.} Let $I$ be a cluster that is not a main cluster, $\Lambda=\lambda(I)$, and
+\[
+T=\sum_{0\le\nu<\min(\Lambda,M)}\log\abs{P_\nu(c_I)} ,\qquad\cM(\lambda',S')=y(\lambda',S')+\Pi_{(\lambda',S')}(c_I)
+\]
+for states $(\lambda',S')$. By (3), (2) and \eqref{lay1}
+\begin{align}
+\cM(\lambda',S')&=T-2\lambda'+O(C)&&\text{if }\lambda'\ge\Lambda,\label{Mout}\\
+\cM(\lambda',S')&=-2\lambda'+\sum_{\nu<\lambda'}\log\abs{P_\nu(c_I)}+\log\abs{u_{S'}(c_I)}+O(C)&&\text{if }\lambda'<\Lambda.\label{Min}
+\end{align}
+We claim that the maximum in \eqref{beta2} is $T-2\Lambda+O(C)$. For $\lambda'\ge\Lambda$ we have $\cM(\lambda',S')+\abs{\lambda'-\Lambda}=T-2\Lambda-(\lambda'-\Lambda)+O(C)\le T-2\Lambda+C$. Let $\lambda'<\Lambda$. We estimate $\log\abs{u_{S'}}$ in \eqref{Min} by \eqref{lay1}, and we use that $\log\abs{P_\nu(c_I)}\ge\Delta$ for $\lambda'<\nu<\min(\Lambda,M)$. Then
+\begin{align*}
+\cM(\lambda',S')+\abs{\lambda'-\Lambda}&\le T-2\Lambda+3(\Lambda-\lambda')-\sum_{\lambda'<\nu<\min(\Lambda,M)}\log\abs{P_\nu(c_I)}+C\\
+&\le T-2\Lambda+3(\Lambda-\lambda')-\Delta(\Lambda-\lambda'-1)+C\le T-2\Lambda+C ,
+\end{align*}
+since $\Delta\ge3$. For the lower bound in the claim we take the state $(\Lambda,\emptyset)$ if $0\le\Lambda<M$, the state $(0,\emptyset)$ if $\Lambda=-1$, and $(M-1,\emptyset)$ if $\Lambda=M$. In the last case we use $\log\abs{P_{M-1}(c_I)}\le C$, which is \eqref{lay1} with $i=1$. This proves the claim, and so
+\begin{equation}\label{upsother}
+\beta_I=T-2\Lambda+O(C),\qquad\Upsilon_I=T-2\Lambda-\cM(\lambda,S)+O(C) .
+\end{equation}
+If $k<0$, then $\lambda>\Lambda$ and \eqref{Mout} gives $\Upsilon_I=2(\lambda-\Lambda)+O(C)=2\abs k+O(C)$. If $k=0$, it gives $\Upsilon_I=O(C)$. If $k\ge1$, then \eqref{Min} gives
+\[
+\Upsilon_I=-2k+\sum_{\lambda\le\nu<\min(\Lambda,M)}\log\abs{P_\nu(c_I)}-\log\abs{u_S(c_I)}+O(C) .
+\]
+By \eqref{lay1} the term with $\nu=\lambda$ and $\log\abs{u_S(c_I)}$ together lie between $-C$ and $ak+C$, and the other terms of the sum give $\sum_{i=1}^{k-1}ai+O(Ck)$. So $\Upsilon_I=\frac a2k^2+O(C(1+k))$.
+
+\smallskip
+\emph{Proof of} (c). By \eqref{lay1}, $\abs T\le CM^2$, and the sum in \eqref{beta1} has the same bound. So $\abs{\beta_I}\le CM^2$ by \eqref{beta1} and \eqref{upsother}. We have $y(0,\emptyset)=0$ and $\Pi_{(0,\emptyset)}=0$. So \eqref{beta2} with this state gives $\beta_{I_0}\ge\Delta_{I_0}\ge C_*$. The last claim is (3).
+\end{proof}
+
+We note two consequences of (b). Let $(\lambda,S)$ be a state. If $I$ and $I'$ are clusters with $\lambda(I)\ge\lambda$ and $\lambda(I')\ge\lambda-1$, then with $k=\lambda(I)-\lambda$
+\begin{equation}\label{upscomp}
+\Upsilon_{I'}\le\Upsilon_I+C(1+k)\bigl(1+(\lambda(I')-\lambda(I))^+\bigr)^2 .
+\end{equation}
+For $\lambda(I')=\lambda(I)+e$ with $e\ge0$ this holds since $\frac a2(k+e)^2-\frac a2k^2\le C(1+k)(1+e)^2$, and for $e<0$ and $\lambda(I')\ge\lambda$ since $\frac a2(k+e)^2\le\frac a2k^2$. If $\lambda(I')=\lambda-1$, then $\Upsilon_{I'}\le C$ and $\Upsilon_I\ge0$. Moreover, for all clusters
+\begin{equation}\label{upsup}
+\Upsilon_I\le C(1+\abs k)^2\qquad\text{and}\qquad\Upsilon_I\ge\tfrac a2k^2-C(1+k)\quad\text{if }k\ge0 .
+\end{equation}
+
+\section{The set}\label{s:set}
+
+In this section $M$ is large enough, depending on all other constants. Let $B_I=\Dc(c_I,s_I)$ and $\cD=\bigcup_{I\in\cI}B_I$. Let $\gD$ be the Green function of $\C\setminus\cD$ with pole at $\infty$, and let $\omega_I$ be the harmonic measure of $\partial B_I$ from $\infty$. This is the mass that the equilibrium measure $\omega$ of $\cD$ gives to $\partial B_I$. We put
+\begin{equation}\label{NI}
+N_0=\frac{M^4}{\min_I\omega_I},\qquad N_I=\lceil N_0\omega_I\rceil\ge M^4,\qquad N=\sum_IN_I\le2N_0 .
+\end{equation}
+The last inequality holds for large $M$, because there are at most $CM$ clusters. The number $N_I$ will be the number of leaves in the cluster $I$. Near $B_I$ we use the coordinate
+\[
+\zeta=\frac{z-c_I}{s_I} .
+\]
+Let $\mathsf R=\frac1{2\varepsilon_0}$. Then $\{\abs\zeta<\mathsf R\}=D(c_I,2R_I)$, and by \eqref{disj} this disc does not meet the other discs $B_{I'}$.
+
+\subsection{A polynomial with prescribed numbers of zeros}\label{ss:Q}
+$\gD$ is harmonic for $1<\abs\zeta<\mathsf R$ and vanishes on $\abs\zeta=1$. By reflection it extends to a harmonic function for $\mathsf R^{-1}<\abs\zeta<\mathsf R$, which we also denote by $\gD$. The flux of $\nabla\gD$ through $\partial B_I$ is $2\pi\omega_I$. So
+\begin{equation}\label{expand}
+\gD=\omega_I\log\abs\zeta+\sum_{k\ge1}\Re\bigl(a_k\zeta^k-\bar a_k\zeta^{-k}\bigr)\qquad(\mathsf R^{-1}<\abs\zeta<\mathsf R)
+\end{equation}
+with complex numbers $a_k$ that depend on $I$. On the circle $\abs\zeta=\rho\in(1,\mathsf R)$ the function $\gD$ is nonnegative and has the mean $\omega_I\log\rho$. Therefore its Fourier coefficients satisfy $\abs{a_k}(\rho^k-\rho^{-k})\le2\omega_I\log\rho$. We let $\rho\to\mathsf R$ and get, for small $\varepsilon_0$,
+\begin{equation}\label{ak}
+\abs{a_k}\le4\,\omega_I\,\mathsf R^{-k}\log\mathsf R\qquad(k\ge1) .
+\end{equation}
+This has two consequences. First, with $\varepsilon_1=C_a\varepsilon_0\log\frac1{\varepsilon_0}$
+\begin{equation}\label{gnear}
+\Bigl|\frac{\gD}{\omega_I}-\log\abs\zeta\Bigr|\le\varepsilon_1\qquad\text{if }\tfrac34\le\abs\zeta\le2 .
+\end{equation}
+Second,
+\begin{equation}\label{gfar}
+\gD\ge\omega_I\qquad\text{if }\tfrac{\mathsf R}{32}\le\abs\zeta\le\tfrac{\mathsf R}{16} .
+\end{equation}
+Indeed, the sum in \eqref{expand} is there at most $4\omega_I\log\mathsf R\,\sum_k\bigl(16^{-k}+(32/\mathsf R)^k\mathsf R^{-k}\bigr)\le0.3\,\omega_I\log\mathsf R$, and $\log\frac{\mathsf R}{32}\ge0.3\log\mathsf R+1$, if $\varepsilon_0$ is small.
+
+\begin{lemma}\label{l:Q}
+Let $\varepsilon_0$ be small and $M$ large. There is a polynomial $Q$ of degree $N$ that has $N_I$ simple zeros on each circle $\abs{z-c_I}=\frac12s_I$ and no other zeros, and there is a number $\mathcal E\in[1,CM^2]$ such that
+\begin{equation}\label{Q}
+N_0\gD-3\mathcal E\le\log\abs Q\le N_0\gD-\mathcal E
+\end{equation}
+for all $z$ with $\abs z\le2+\max_{I}\abs{c_I}$ and $\abs{z-c_I}\ge\frac34s_I$ for all $I$.
+\end{lemma}
+\begin{proof}
+Let $p_I(z)=\int_{\partial B_I}\log\abs{z-\xi}\,d\omega(\xi)$. Then $\gD=\sum_Ip_I-\log\capa\cD$ outside $\cD$. The sum of the $p_{I'}$ with $I'\ne I$ is harmonic for $\abs\zeta<\mathsf R$. So the negative powers in \eqref{expand} come from $p_I$ alone, and for $\abs\zeta>1$
+\begin{equation}\label{pI}
+p_I(z)=\omega_I\log\abs{z-c_I}-\sum_{k\ge1}\Re(\bar a_k\zeta^{-k}) .
+\end{equation}
+We move the measure to the smaller circle. Let $\mu_I$ be the measure on the circle $\zeta=\frac12e^{i\varphi}$ with
+\[
+d\mu_I=\frac1{2\pi}\Bigl(\omega_I+\sum_{k\ge1}2k\,2^k\,\Re(a_ke^{ik\varphi})\Bigr)d\varphi .
+\]
+By \eqref{ak}, $\sum_k2k2^k\abs{a_k}\le\frac12\omega_I$ for small $\varepsilon_0$. So $\mu_I$ is a positive measure with the mass $\omega_I$. For $\abs\zeta>\frac12$ we have $\log\abs{\zeta-\frac12e^{i\varphi}}=\log\abs\zeta-\sum_k\frac1k2^{-k}\Re(e^{ik\varphi}\zeta^{-k})$. We integrate this against $\mu_I$. Since $\frac1{2\pi}\int_0^{2\pi}\Re(a e^{ik\varphi})\Re(be^{ik\varphi})\,d\varphi=\frac12\Re(\bar ab)$, the potential $\tilde p_I(z)=\int\log\abs{z-\xi}\,d\mu_I(\xi)$ is equal to the right side of \eqref{pI} for all $\abs\zeta>\frac12$. So $\tilde p_I=p_I$ outside $B_I$, and by harmonic continuation
+\begin{equation}\label{ptilde}
+\sum_I\tilde p_I=\gD+\log\capa\cD\qquad\text{if }\abs{z-c_I}\ge\tfrac34s_I\text{ for all }I .
+\end{equation}
+Now we discretize. We divide the circle $\abs{z-c_I}=\frac12s_I$ into $N_I$ arcs of equal $\mu_I$-measure and choose a point $\xi_{I,l}$ in the interior of each arc. If $\abs{z-c_I}\ge\frac34s_I$, then the function $\xi\mapsto\log\abs{z-\xi}$ has a total variation of at most $4\pi$ on this circle, because its derivative with respect to $\varphi$ is at most $\frac12/\frac14=2$. So
+\[
+\Bigl|\sum_l\log\abs{z-\xi_{I,l}}-\frac{N_I}{\omega_I}\tilde p_I(z)\Bigr|\le4\pi .
+\]
+Moreover, $\abs{N_I-N_0\omega_I}\le1$. For $\abs z\le2+\max\abs{c_I}$ the number $\tilde p_I(z)/\omega_I$ is a mean value of $\log\abs{z-\xi}$ with $\frac14s_I\le\abs{z-\xi}\le C$, so its modulus is at most $C+\log\frac1{s_I}\le CM$. We take the sum over the at most $CM$ clusters and use \eqref{ptilde}:
+\[
+\sum_{I,l}\log\abs{z-\xi_{I,l}}=N_0\bigl(\gD+\log\capa\cD\bigr)+O(CM^2) .
+\]
+Let $\mathcal E\ge1$ be a bound for the error. Then $Q(z)=(\capa\cD)^{-N_0}e^{-2\mathcal E}\prod_{I,l}(z-\xi_{I,l})$ has the required properties.
+\end{proof}
+
+\subsection{A polynomial with prescribed potential at the clusters}\label{ss:w}
+For every cluster $I$ we prescribe in $D(c_I,R_I)$ the function
+\begin{equation}\label{chi}
+\chi_I(z)=e^{-\beta_I}\prod_{0\le\nu<\min(\lambda(I),M)}\frac{P_\nu(c_I)}{P_\nu(z)} .
+\end{equation}
+Roughly speaking, $-\log\abs{\chi_I}$ will be the potential of the points of the first phase near $I$. At $c_I$ it has the value $\beta_I$. The product compensates the variation of $\Pi$ in the cluster that comes from the complete layers $\nu<\lambda(I)$. By \eqref{disj} no site of these layers lies in $D(c_I,2R_I)$. So $\chi_I$ is analytic and has no zeros in $D(c_I,R_I)$, and each of the at most $pM$ quotients $\abs{(z-c)/(c_I-c)}$ lies between $\frac12$ and $\frac32$. With Lemma~\ref{l:levels}(c) this gives
+\begin{equation}\label{chib}
+\bigl|\log\abs{\chi_I}\bigr|\le CM^2\qquad\text{in }D(c_I,R_I) .
+\end{equation}
+
+Let $\Gamma_I$ be one of the circles $\abs\zeta=\frac{\mathsf R}{32}$ and $\abs\zeta=\frac{\mathsf R}{16}$, that is, $\abs{z-c_I}=\frac1{16}R_I$ or $\abs{z-c_I}=\frac18R_I$. By \eqref{gfar} and \eqref{Q} we have on both circles
+\begin{equation}\label{Qbig}
+\abs Q\ge\exp(N_0\omega_I-3\mathcal E)\ge e^{M^4/2} .
+\end{equation}
+Let
+\begin{equation}\label{w}
+L_I(z)=\frac1{2\pi i}\oint_{\Gamma_I}\frac{\chi_I(\xi)}{Q(\xi)}\cdot\frac{Q(\xi)-Q(z)}{\xi-z}\,d\xi ,\qquad w=Q-\sum_{I\in\cI}L_I .
+\end{equation}
+The second quotient is a polynomial in $z$ of degree $N-1$. So $L_I$ is a polynomial of degree at most $N-1$, and $w$ has the degree $N$. $Q$ has no zeros between the two circles, so $L_I$ does not depend on the choice of $\Gamma_I$. Let
+\[
+J_I(z)=\frac1{2\pi i}\oint_{\Gamma_I}\frac{\chi_I(\xi)}{Q(\xi)(\xi-z)}\,d\xi .
+\]
+By Cauchy's formula, $L_I(z)=\chi_I(z)-Q(z)J_I(z)$ if $z$ lies inside $\Gamma_I$, and $L_I(z)=-Q(z)J_I(z)$ if $z$ lies outside. Given $z$, we choose for every $I$ one of the two circles such that $\dist(z,\Gamma_I)\ge\frac{\mathsf R}{64}s_I$. Then $\abs{J_I(z)}\le4\max\abs{\chi_I}\,e^{-M^4/2}$ by \eqref{Qbig}. So \eqref{chib} shows that $\cJ=\sum_IJ_I$ satisfies $\abs{\cJ(z)}\le e^{-M^3}$, and
+\begin{equation}\label{w1}
+w=\begin{cases}(1+\cJ)\,Q-\chi_I&\text{if $z$ lies inside $\Gamma_I$},\\(1+\cJ)\,Q&\text{if $z$ lies outside all circles $\Gamma_I$}.\end{cases}
+\end{equation}
+If $\abs\zeta<\frac{\mathsf R}{32}$ for one cluster $I$, then we can take the larger circle for every cluster. So $\cJ$ is an analytic function in this disc.
+
+\begin{lemma}\label{l:zeros}
+Let $\varepsilon_0$ be small and $M$ large. For every cluster $I$ there is an analytic function $\Xi_I$ in $\{\frac12<\abs\zeta<\frac{\mathsf R}{32}\}$ with
+\begin{equation}\label{w2}
+w=\chi_I\cdot\bigl(\Xi_I^{N_I}-1\bigr)
+\end{equation}
+and
+\begin{equation}\label{bilip}
+\abs{\Xi_I(z)-\Xi_I(z')}=\bigl(1+O(C_a\varepsilon_1)\bigr)\,\frac{\abs{z-z'}}{s_I}\qquad\text{if }0.8\le\frac{\abs{z-c_I}}{s_I},\frac{\abs{z'-c_I}}{s_I}\le1.9 .
+\end{equation}
+$\Xi_I$ is injective in $\{0.8\le\abs\zeta\le1.9\}$, and the image of this annulus contains $\{0.9\le\abs\xi\le1.7\}$. The zeros of $w$ are the $N$ different points
+\[
+x_{I,l}=\Xi_I^{-1}\bigl(e^{2\pi il/N_I}\bigr)\qquad(I\in\cI,\ 0\le l<N_I) .
+\]
+\end{lemma}
+\begin{proof}
+\emph{Definition of $\Xi_I$.} $Q$ has $N_I$ zeros in $\{\abs\zeta\le\frac12\}$ and no zeros in $\{\frac12<\abs\zeta<\frac{\mathsf R}{32}\}$. So there is an analytic function $\Phi$ in this annulus with $\Phi^{N_I}=Q$, and its winding number about $0$ on the circles around $c_I$ is $1$. The function $(1+\cJ)/\chi_I$ is analytic and has no zeros in the disc $\{\abs\zeta<\frac{\mathsf R}{32}\}$, so it has an analytic root of order $N_I$ there. Let $\Xi_I$ be the product of this root and $\Phi$. Then $\Xi_I^{N_I}=(1+\cJ)Q/\chi_I$, and \eqref{w2} follows from \eqref{w1}.
+
+\emph{Estimates.} By \eqref{NI} the quotient $N_0\omega_I/N_I$ lies between $1-M^{-4}$ and $1$. So \eqref{Q}, \eqref{gnear} and \eqref{chib} give for $\frac34\le\abs\zeta\le2$ and large $M$
+\begin{equation}\label{xinear}
+\Bigl|\log\frac{\abs{\Xi_I}}{\abs\zeta}\Bigr|\le\Bigl|\frac{N_0\gD}{N_I}-\log\abs\zeta\Bigr|+\frac{3\mathcal E+CM^2}{N_I}\le2\varepsilon_1 .
+\end{equation}
+The function $\Xi_I/\zeta$ has the winding number $0$. So $\psi=\log(\Xi_I/\zeta)$ is a single-valued analytic function in $\{\frac34<\abs\zeta<2\}$, and $\abs{\Re\psi}\le2\varepsilon_1$. It follows that $\abs{\psi'(\zeta)}\le C_a\varepsilon_1$ for $0.8\le\abs\zeta\le1.9$. Two points $\zeta,\zeta'$ of this annulus can be joined in the annulus by a path of length at most $C_a\abs{\zeta-\zeta'}$. So $\abs{\psi(\zeta)-\psi(\zeta')}\le C_a\varepsilon_1\abs{\zeta-\zeta'}$, and
+\[
+\bigl|\zeta e^{\psi(\zeta)}-\zeta'e^{\psi(\zeta')}\bigr|=\bigl|e^{\psi(\zeta)}\bigr|\cdot\bigl|(\zeta-\zeta')+\zeta'\bigl(1-e^{\psi(\zeta')-\psi(\zeta)}\bigr)\bigr|=\bigl(1+O(C_a\varepsilon_1)\bigr)\abs{\zeta-\zeta'} .
+\]
+This is \eqref{bilip}. So $\Xi_I$ is injective in the annulus. By \eqref{xinear}, $\abs{\Xi_I}<0.9$ on $\abs\zeta=0.8$ and $\abs{\Xi_I}>1.7$ on $\abs\zeta=1.9$. As the winding number is $1$, every $\xi$ with $0.9\le\abs\xi\le1.7$ is a value of $\Xi_I$ in the annulus.
+
+\emph{Zeros.} The points $x_{I,l}$ are $N$ different zeros of $w$ by \eqref{w2}. Since $w$ has the degree $N$, there are no other zeros.
+\end{proof}
+
+\subsection{The leaves}\label{ss:leaves}
+Let $\theta\in(0,\frac1{100})$. For $I\in\cI$ and $0\le l<N_I$ let
+\begin{equation}\label{leaf}
+E_{I,l}=\Xi_I^{-1}\Bigl(\Bigl\{\rho\,e^{2\pi il/N_I}:\abs{\rho-1}\le\frac\theta{N_I}\Bigr\}\Bigr),\qquad K=\bigcup_{I\in\cI}\ \bigcup_{0\le l<N_I}E_{I,l} .
+\end{equation}
+The sets $E_{I,l}$ are the \emph{leaves}. They are short analytic arcs. We write $i=(I,l)$ and $i\in I$, and $x_i$, $E_i$ for $x_{I,l}$, $E_{I,l}$. Let
+\[
+\delta_I=\frac{s_I}{N_I} .
+\]
+If $\varepsilon_0$ is small, \eqref{bilip} gives the following facts, where $\abs{l-l'}$ is the cyclic distance of $l$ and $l'$ modulo $N_I$:
+\begin{align}
+&1.9\,\theta\,\delta_I\le\diam E_i\le2.1\,\theta\,\delta_I\quad(i\in I),\label{lf1}\\
+&\abs{x_{I,l}-x_{I,l'}}\ge3.9\,\delta_I\,\abs{l-l'},\label{lf2}\\
+&\text{every point of the curve }\{\abs{\Xi_I}=1\}\text{ has a distance of at most }3.3\,\delta_I\text{ from some }x_i,\ i\in I .\label{lf3}
+\end{align}
+For \eqref{lf2} we use $\abs{e^{2\pi il/N_I}-e^{2\pi il'/N_I}}\ge4\abs{l-l'}/N_I$. In particular, the leaves are pairwise disjoint. All points $x_i$ with $i\in I$ satisfy $\abs{x_i-c_I}\le1.1\,s_I$, and $D(x_i,3\delta_I)\subset D(c_I,2s_I)$.
+
+\subsection{Level functions}\label{ss:ell}
+Let $(\lambda,S)$ be a state and $\cV=\cV(\lambda,S)$. For a cluster $I$ and $z\in D(c_I,R_I)$ let
+\begin{equation}\label{ell}
+\ell_I(z)=
+\begin{cases}
+-\log\abs{\chi_I(z)}+\log\dfrac{\abs c}{3s_{I_c}}-\Pi^{(c)}(z)&\text{if }I=I_c\text{ with }c\in\cV,\\[1.2ex]
+-\log\abs{\chi_I(z)}-\Pi(z)&\text{otherwise}.
+\end{cases}
+\end{equation}
+This function describes the potential at the points of $I$ in the state $(\lambda,S)$. By \eqref{chi} and \eqref{ups} its value at the centre is
+\begin{equation}\label{ellc}
+\ell_I(c_I)=y(\lambda,S)+\Upsilon_I .
+\end{equation}
+It is harmonic in $D(c_I,R_I)$, because $D(c_I,2R_I)$ contains no site different from $c_I$. The next lemma says that $\ell_I$ is almost constant on the cluster.
+
+\begin{lemma}\label{l:osc}
+Let $G$ be large enough, depending on $p$. Let $k=\lambda(I)-\lambda$. Then
+\begin{align}
+&\abs{\ell_I(z)-\ell_I(c_I)}\le C(1+k^+)&&\text{if }\abs{z-c_I}\le\tfrac12R_I,\label{osc1}\\
+&\abs{\ell_I(z)-\ell_I(c_I)}\le C_a+\tfrac18k^+&&\text{if }\abs{z-c_I}\le2s_I\text{ and }I\ne I_0,\label{osc2}\\
+&\ell_{I_0}(z)\ge y(\lambda,S)+\Delta+\abs k&&\text{if }\abs z\le2s_{I_0}\text{ and }I=I_0.\label{osc3}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $I=I_0$ we have $\chi_{I_0}=e^{-\beta_{I_0}}$ and $\Pi(0)=0$. So \eqref{osc3} follows from \eqref{beta2} and the definition of $\Delta_{I_0}$.
+
+By \eqref{chi}, $\ell_I(z)-\ell_I(c_I)$ is the difference of
+\[
+\sum_{\nu<\min(\lambda(I),M)}\log\Bigl|\frac{P_\nu(z)}{P_\nu(c_I)}\Bigr|\qquad\text{and}\qquad\sum_{c\in\cV,\,c\ne c_I}\log\Bigl|\frac{z-c}{c_I-c}\Bigr| .
+\]
+The complete layers $\nu<\min(\lambda,\lambda(I))$ occur in both sums and cancel. What remains is a sum of terms $\pm\log\abs{\frac{z-c}{c_I-c}}$ over certain sites $c\ne c_I$, each of which occurs at most once. They lie in the layers $\nu$ with $\lambda\le\nu<\lambda(I)$, if $k>0$, or in layers $\nu\ge\lambda(I)$. Since $\abs{z-c_I}\le\frac12R_I$ and $\abs{c-c_I}\ge2R_I$ by \eqref{disj}, each term is at most $2\abs{z-c_I}/\abs{c-c_I}$ in modulus.
+
+Let first $I$ belong to the tree of a site $c_0\in\cL_{\lambda(I)}$. Then $\abs{c-c_I}\ge C_p^{-1}\max(r_\nu,r_{\lambda(I)})$ for all sites $c\ne c_0$ in $\cL_\nu$, by \eqref{dc}. If $c_I\ne c_0$, then $\abs{c_0-c_I}\ge\frac34\frac{s_I}{\varepsilon_0}=3R_I$ by \eqref{sep}. So the term of $c_0$ is at most $1$. The other terms have a sum of at most
+\[
+C_p\abs{z-c_I}\Bigl(\,\sum_{\lambda\le\nu<\lambda(I)}\frac1{r_{\lambda(I)}}+\sum_{\nu\ge\lambda(I)}\frac1{r_\nu}\Bigr)\le C_p\,\frac{\abs{z-c_I}}{r_{\lambda(I)}}\,(1+k^+) .
+\]
+Here $\abs{z-c_I}\le\frac12R_I\le r_{\lambda(I)}$ gives \eqref{osc1}. If $\abs{z-c_I}\le2s_I$, then $\abs{z-c_I}/r_{\lambda(I)}\le8^{-G}$, and the sum is at most $C_p8^{-G}(1+k^+)\le\frac18(1+k^+)$ if $G$ is large. This gives \eqref{osc2}.
+
+For $I=I_0$ only layers $\nu\ge0$ occur, with $\abs{c-c_I}=r_\nu$, and $\abs z\le\frac12R_{I_0}\le r_0$. So the sum of the terms is at most $C$, and \eqref{osc1} holds. If $I$ is an outer cluster, then only the layers $\lambda\le\nu<M$ occur, there are $k$ of them, and $\abs{c-c_I}\ge1$. By assumption $s_I\le\frac{\varepsilon_0}{100p}$, so $R_I\le\frac1{400p}$, and the $p$ terms of one layer have a sum of at most $\frac18$. This gives \eqref{osc1} and \eqref{osc2}.
+\end{proof}
+
+\subsection{The potential of the points of the first phase}\label{ss:pot}
+Suppose that every leaf $E_i$ contains exactly one point $x_i'$ of the first phase, and that the main clusters of the sites $c\in\cV$ contain a second point $y_c$ each. The following lemma describes the potential of all these points near a leaf $i$. The point $x_i'$ itself has to be treated separately. The potential of the others is $\ell_I(z)$, plus the number $\log\delta_I$, which comes from the density of the points in the cluster $I$, plus a number $\tau_I$, up to a bounded error. The number $\tau_I$ takes into account that $x_i'$ need not be the point $x_i$, and that $y_c$ is not exactly $c$. We have no control over $\tau_I$, but it changes slowly with $I$. It is important that the errors are bounded by constants $C_a$, which do not depend on $\theta$ and $\Delta$.
+
+\begin{lemma}\label{l:pot}
+Let $G$ be large enough, depending on $p$. Let $x_i'\in E_i$ be arbitrary points for all leaves $i$, let $(\lambda,S)$ be a state, and for every $c\in\cV$ let $y_c$ be a point of a leaf of the cluster $I_c$. Let
+\begin{equation}\label{F}
+F(z)=-\log\abs{w(z)}+\sum_i\log\frac{\abs{z-x_i}}{\abs{z-x_i'}}+\sum_{c\in\cV}\log\frac{\abs c}{\abs{z-y_c}} .
+\end{equation}
+Then there are real numbers $\tau_I$, $I\in\cI$, with
+\begin{equation}\label{tau}
+\abs{\tau_I-\tau_{I'}}\le C_a+\tfrac14\abs{\lambda(I)-\lambda(I')}\qquad(I,I'\in\cI) ,
+\end{equation}
+such that for every cluster $I$, every leaf $i\in I$ and all $z\in D(x_i,\delta_I)$
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\bigl|F(z)+\log\abs{z-x_i'}-\ell_I(z)-\log\delta_I-\tau_I\bigr|\le C_a$, if $I\ne I_c$ for all $c\in\cV$;
+\item $F(z)+\log\abs{z-x_i'}\ge\ell_I(z)+\log\delta_I+\tau_I-C_a$, if $I=I_c$ with $c\in\cV$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $i=(I,l_0)$ and $z\in D(x_i,\delta_I)$. For clusters $I'\ne I$ and sites $c\in\cV$ with $c\ne c_I$ we put
+\[
+f_{I'}(z)=\sum_{i'\in I'}\log\frac{\abs{z-x_{i'}}}{\abs{z-x_{i'}'}},\qquad f_c^*(z)=\log\frac{\abs{z-c}}{\abs{z-y_c}} .
+\]
+In \eqref{F} the factor $z-x_i$ of $w$ cancels with the term of $i$. So
+\begin{multline}\label{split}
+F(z)+\log\abs{z-x_i'}=-\log\Bigl|\frac{w(z)}{z-x_i}\Bigr|+\sum_{i'\in I,\,i'\ne i}\log\frac{\abs{z-x_{i'}}}{\abs{z-x_{i'}'}}+\sum_{I'\ne I}f_{I'}(z)\\
++\sum_{c\in\cV,\,c\ne c_I}\Bigl(f_c^*(z)-\log\Bigl|1-\frac zc\Bigr|\Bigr)+T(z),
+\end{multline}
+where $T(z)=\log\frac{\abs c}{\abs{z-y_c}}$ if $I=I_c$ with $c\in\cV$, and $T(z)=0$ otherwise.
+
+\emph{The main term.} Let $\Xi_I(z)=e^{2\pi il_0/N_I}(1+\eta)$. By \eqref{bilip}, $\abs\eta=(1+O(C_a\varepsilon_1))\abs{z-x_i}/s_I\le1.1/N_I$. Let $u=N_I\log(1+\eta)$. Then $\abs u\le1.2$ and $\abs u=(1+O(1/N_I))N_I\abs\eta$. For $\abs u\le1.2$ the number $\abs{e^u-1}/\abs u$ lies between two positive absolute constants, because $\abs{e^u-1-u}\le e^{\abs u}-1-\abs u\le0.94\abs u$. So
+\[
+\Bigl|\frac{\Xi_I(z)^{N_I}-1}{z-x_i}\Bigr|=\frac{\abs{e^u-1}}{\abs{z-x_i}}
+\]
+is equal to $N_I/s_I=1/\delta_I$ up to a factor between two positive constants $C_a^{-1}$ and $C_a$. By \eqref{w2}
+\begin{equation}\label{pmain}
+-\log\Bigl|\frac{w(z)}{z-x_i}\Bigr|=-\log\abs{\chi_I(z)}+\log\delta_I+O(C_a) .
+\end{equation}
+
+\emph{The other leaves of $I$.} We show that their sum in \eqref{split} is at most $C_a\theta$ in modulus. Let $\xi=\Xi_I(z)$, $\xi_l=e^{2\pi il/N_I}$ and $\Xi_I(x_{I,l}')=\rho_l\xi_l$ with $\abs{\rho_l-1}\le\theta/N_I$. The function
+\[
+v\mapsto\log\Bigl|\frac{z-\Xi_I^{-1}(v)}{\xi-v}\Bigr|
+\]
+is harmonic in $\{0.9<\abs v<1.7\}$, with a removable singularity at $v=\xi$, and by \eqref{bilip} it differs from $\log s_I$ by at most $C_a$. So its gradient is at most $C_a$ on $\{0.95\le\abs v\le1.05\}$, and its values at $\xi_l$ and $\rho_l\xi_l$ differ by at most $C_a\theta/N_I$. The sum of these differences over $l$ is at most $C_a\theta$. It remains to compare $\abs{\xi-\xi_l}$ with $\abs{\xi-\rho_l\xi_l}$ for $l\ne l_0$. Let $v=\xi/\xi_l$ and $m=\abs{l-l_0}$, the cyclic distance. For $\rho$ between $1$ and $\rho_l$
+\[
+\frac d{d\rho}\log\abs{\xi-\rho\,\xi_l}=\frac{\rho-\Re v}{\abs{v-\rho}^2},\qquad\rho-\Re v=\tfrac12\abs{1-v}^2+\tfrac12(1-\abs v^2)+(\rho-1) .
+\]
+Here $\bigl|\abs v-1\bigr|\le\abs\eta\le1.1/N_I$ and $\abs{1-v}=\abs{\xi_l-\xi}\ge(4m-1.1)/N_I\ge2.9\,m/N_I$. So $\abs{v-\rho}\ge\frac12\abs{1-v}$, and the derivative is at most $C_a(1+N_I/m^2)$ in modulus. We multiply this by $\theta/N_I$ and take the sum over $l\ne l_0$. Each value $m\ge1$ occurs at most twice. So the sum is at most $C_a\theta$.
+
+\emph{The other clusters.} Let $I'\ne I$ and $\abs{z'-c_I}\le2s_I$. If $\varepsilon_0$ is small, then by \eqref{sep} all points $x\in D(c_{I'},2s_{I'})$ satisfy $\abs{z'-x}\ge\frac12\abs{c_I-c_{I'}}$. In particular, this holds for $x_{i'}$ and $x_{i'}'$, $i'\in I'$, and $\abs{x_{i'}-x_{i'}'}\le2.1\,\theta\,\delta_{I'}$. The cluster $I'$ has $N_{I'}=s_{I'}/\delta_{I'}$ leaves. Therefore
+\begin{equation}\label{fI}
+\abs{f_{I'}(z')}\le C_a\,\frac{s_{I'}}{\abs{c_I-c_{I'}}},\qquad\abs{\nabla f_{I'}(z')}\le C_a\,\frac{s_{I'}}{\abs{c_I-c_{I'}}^2} .
+\end{equation}
+If $c\in\cV$, $c\ne c_I$, then $\abs{y_c-c}\le2s_{I_c}$, and $f_c^*$ satisfies \eqref{fI} with $I'=I_c$.
+
+We need two sums. Let $c_0$ be the site to whose tree $I$ belongs, if there is one. \emph{First}, for $0\le\nu<M$ the clusters $I'$ in the trees of the sites $c\in\cL_\nu$, $c\ne c_0$, satisfy
+\begin{equation}\label{sumlayer}
+\sum_{I'}\frac{s_{I'}}{\abs{c_I-c_{I'}}}\le C_p4^{-G}\min\Bigl(1,\frac{r_\nu}{\abs{c_I}}\Bigr),
+\end{equation}
+where the minimum is $1$ if $c_I=0$. Indeed, there are $p\,2^G$ of these clusters at most, their radii are at most $8^{-G}r_\nu$, and $\abs{c_I-c_{I'}}\ge C_p^{-1}\max(r_\nu,\abs{c_I})$. \emph{Second},
+\begin{equation}\label{sumsq}
+\sum_{I'\ne I}\frac{s_{I'}s_I}{\abs{c_I-c_{I'}}^2}\le C_a ,
+\end{equation}
+if $G$ is large. By \eqref{sep}, $s_I/\abs{c_I-c_{I'}}\le2\varepsilon_0$ and $s_{I'}/\abs{c_I-c_{I'}}\le2\varepsilon_0$. So the outer clusters contribute at most $2\varepsilon_0$ by \eqref{outer}, and the central cluster at most $4\varepsilon_0^2$. In the tree of $c_0$ there are, for $0\le j<G$, at most $2^j$ clusters $I'$ with $\abs{c_I-c_{I'}}\ge\frac67\,8^j\frac{s_I}{\varepsilon_0}$ whose centre differs from $c_I$ first in the digit with the number $G-j$, and $\sum_j2^j8^{-2j}<2$. For the other trees we multiply \eqref{sumlayer} by $s_I/\abs{c_I-c_{I'}}\le C_p\min(1,s_I/r_\nu)$. The sum over $\nu$ is at most $C_p4^{-G}$: for $r_\nu\le\abs{c_I}$ we use the factor $r_\nu/\abs{c_I}$ and for the other $\nu$ the factor $s_I/r_\nu$, where $s_I\le\max(\abs{c_I},r_0)$, and both give convergent geometric series. This proves \eqref{sumsq}.
+
+\emph{Definition of $\tau_I$ and proof of} (a), (b). Let
+\[
+\tau_I=\sum_{I'\ne I}f_{I'}(c_I)+\sum_{c\in\cV,\,c\ne c_I}f_c^*(c_I) .
+\]
+By \eqref{fI} and \eqref{sumsq}, the sum of all $f_{I'}(z)$ and $f_c^*(z)$ in \eqref{split} differs from $\tau_I$ by at most $C_a$, because $\abs{z-c_I}\le2s_I$. If $I\ne I_c$ for all $c\in\cV$, then \eqref{split} and \eqref{pmain} give
+\[
+F(z)+\log\abs{z-x_i'}=-\log\abs{\chi_I(z)}-\Pi(z)+\log\delta_I+\tau_I+O(C_a) ,
+\]
+and this is (a). If $I=I_c$ with $c\in\cV$, then $\Pi$ is replaced by $\Pi^{(c)}$, and there is the additional term $T(z)$. Since $\abs{z-y_c}\le\abs{z-c}+\abs{y_c-c}\le3s_I$, we have $T(z)\ge\log\frac{\abs c}{3s_I}$, and this gives (b).
+
+\emph{The differences of the $\tau_I$.} Let $I,I'$ be two clusters and $\Lambda=\lambda(I)\le\Lambda'=\lambda(I')$. We estimate the parts of $\tau_I$ and $\tau_{I'}$. The clusters in the tree to which $I$ belongs contribute at most $C_a\sum_j2^j8^{-j}\le C_a$ to $\tau_I$, by \eqref{fI}. The central cluster and the outer clusters contribute at most $C_a$ by \eqref{sep} and \eqref{outer}. The same is true for $I'$. For the other trees we use \eqref{sumlayer}. All layers $\nu\le\Lambda'$ together contribute at most
+\[
+C_p4^{-G}\sum_{\nu\le\Lambda'}\min\Bigl(1,\frac{r_\nu}{\abs{c_I}}\Bigr)\le C_p4^{-G}\bigl(1+\Lambda'-\Lambda\bigr)
+\]
+to $\tau_I$, and at most $C_p4^{-G}$ to $\tau_{I'}$. Let $\nu>\Lambda'$. The contribution of the layer $\nu$ to $\tau_I$ is the value at $c_I$ of the sum of the functions $f_{I''}$ and $f_c^*$ for the trees and sites of this layer, and its contribution to $\tau_{I'}$ is the value of the same function at $c_{I'}$. Both points lie in the disc $\abs{z'}\le(1+\frac1{70p})r_{\Lambda'}$. The points of this disc have distances of at least $C_p^{-1}r_\nu$ from the leaves and sites of the layer $\nu$. So, as in \eqref{fI} and \eqref{sumlayer}, the gradient of the function is at most $C_p4^{-G}/r_\nu$ in the disc, and the two values differ by at most $C_p4^{-G}r_{\Lambda'}/r_\nu=C_p4^{-G}X^{\Lambda'-\nu}$. The sum over $\nu>\Lambda'$ is at most $C_p4^{-G}$. (If $\Lambda'=-1$, then $I=I'=I_0$ and nothing is to be proved.) Altogether
+\[
+\abs{\tau_I-\tau_{I'}}\le C_a+C_p4^{-G}(1+\Lambda'-\Lambda)\le C_a+\tfrac14\abs{\lambda(I)-\lambda(I')}
+\]
+if $G$ is large.
+\end{proof}
+
+Now $\varepsilon_0$ is fixed so small that all statements of Section~\ref{s:set} hold, and $G$ is fixed so large, depending on $p$, that Lemmas~\ref{l:levels}, \ref{l:osc} and~\ref{l:pot} hold.
+
+\section{The Leja sequences of the set}\label{s:order}
+
+In this section $K$ is the set \eqref{leaf}. The numbers $\theta$, $\Delta$ and $M$ are still to be fixed. We show that every Leja sequence of $K$ follows the plan of Section~\ref{ss:mech}.
+
+\subsection{Harnack chains}\label{ss:harnack}
+Let $r_{-1}=r_0/X$,
+\[
+\rh_\mu=r_\mu X^{1/2}\quad(-1\le\mu\le M-1),\qquad\rh_M=\infty .
+\]
+Then $D(c_I,R_I)\subset\{\abs z<\rh_\mu\}$ if $\lambda(I)\le\mu$, and $D(c_I,R_I)\subset\{\abs z>\rh_\mu\}$ if $\lambda(I)\ge\mu+1$. This holds because $X^{1/2}\ge1+\frac{2B}{5p}$, and because every point $z$ in the disc $D(c_I,R_I)$ of a cluster of a layer $\lambda$ with $0\le\lambda<M$ satisfies $\bigl|\abs z-r_\lambda\bigr|\le\frac{r_\lambda}{50p}$; for the central cluster and the outer clusters it is clear. We shall use Harnack's inequality for positive harmonic functions in the domains
+\begin{equation}\label{U}
+\cU_\mu=\{\abs z<\rh_\mu\}\setminus\bigcup_{I\in\cI}\Dc(c_I,\tfrac14R_I)\qquad(-1\le\mu\le M) ,
+\end{equation}
+always in the following form.
+
+\begin{lemma}\label{l:harnack}
+For every integer $m\ge1$ there is a constant $A_m$, which depends on $m$, $p$, $G$, $\varepsilon_0$, $B$ and $\Iout$, but not on $M$ and $\mu$, with the following property. Let $M\ge m$, let $-1\le\mu\le M$, and let $h\ge0$ be harmonic in $\cU_\mu$. Let $z$ and $z'$ be two points, each of which lies on one of the circles
+\[
+\partial D(c_I,\tfrac12R_I)\ \text{ with }\ \mu-m\le\lambda(I)\le\mu,\qquad\{\abs z=\rh_\nu\}\ \text{ with }\ \max(\mu-m,-1)\le\nu\le\mu-1 .
+\]
+Then $h(z)\le A_mh(z')$.
+\end{lemma}
+\begin{proof}
+Let $V$ be the set of all $z\in\cU_\mu$ with $\abs z>\rh_{\mu-m-1}$; if $\mu-m-1<-1$, let $V=\cU_\mu$. This is an open annulus or disc (or the exterior of a disc or the plane, if $\mu=M$), from which finitely many pairwise disjoint closed discs in its interior have been removed. So $V$ is connected. The circles in the lemma form a compact set $F\subset V$. By Harnack's theorem there is a constant $A$ that depends only on $V$ and $F$, such that $h(z)\le A\,h(z')$ for all $z,z'\in F$ and all harmonic $h\ge0$ in $V$. It remains to see that there are only finitely many pairs $(V,F)$ up to similarity, if $m$ is fixed. The layers and their trees are obtained from each other by multiplication by powers of $X$. If $\mu<M$ and $\mu-m-1\ge-1$, then $r_\mu^{-1}V$ and $r_\mu^{-1}F$ do not depend on $\mu$ and $M$. If $\mu<M$ and $\mu-m-1<-1$, they depend only on $\mu\in\{-1,\dots,m-1\}$. If $\mu=M$, then $V$ and $F$ contain only the layers $M-m,\dots,M-1$ and the outer clusters (and the central cluster if $M=m$), and they do not depend on $M$ for $M>m$.
+\end{proof}
+
+\subsection{The order of the points}
+Let $(x_t)_{t\ge0}$ be a Leja sequence of $K$. We say that the leaf $i$ is \emph{visited} at the time $t$ if $x_t\in E_i$. The time $t$ is a \emph{return} if the leaf that is visited at the time $t$ has been visited before.
+
+\begin{proposition}\label{p:order}
+Let $\theta$ be small, let $\Delta$ be large depending on $\varepsilon_0$, and let $M$ be large depending on all other constants. Then for every Leja sequence $(x_t)$ of $K$ the following is true.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item The first $pM$ returns take place in the main clusters, exactly one in each of them, layer after layer: for $0\le\lambda<M$ the returns with the numbers $p\lambda+1,\dots,p\lambda+p$ take place in the clusters $I_c$ with $c\in\cL_\lambda$.
+\item When one of these returns takes place in the layer $\lambda$, all leaves of all clusters $I$ with $\lambda(I)\le\lambda+1$ have been visited before.
+\end{enumerate}
+\end{proposition}
+
+By (b), when the returns in the last layer $\lambda=M-1$ take place, all leaves of $K$ have been visited.
+
+The order of the returns inside a layer is not determined, and we do not need it. The proof is by induction on the number of returns. It occupies the rest of this section.
+
+\emph{Outline of the proof.} Suppose that the next return takes place at the point $z_0$ of the cluster $I^*$, and let $\lambda$ be the layer in which it should take place. Let $v$ be the potential of the leaves that have not been visited yet, plus a constant. By the greedy rule $v\le F$ on $K$, where $F$ is the function \eqref{F}, and $v=F$ at $z_0$. Step~1 transfers this equality, as an inequality, from the leaf of $z_0$ to a circle around $I^*$. By Step~2 every cluster that has not got its second point bounds $v$ from above on the circle around it. In Step~3 these bounds are combined, and we get a bound for $v$ that grows quadratically with the number of layers outside the layer $\lambda$. Step~4 shows that $I^*$ does not lie far outside the layer $\lambda$, because there the prescribed levels are too high. By Step~5 an unvisited leaf in one of the layers up to $\lambda+k_1$ would make $v$ much smaller on the circle around $I^*$ than it is. So these layers have been visited completely. Then $v$ is harmonic in a large disc and therefore almost constant in a smaller one, and Step~6 concludes that the return takes place where the prescribed level is lowest.
+
+\subsection{The situation at a return}\label{ss:return}
+Suppose that $\nu_0<pM$ returns have taken place, as described in Proposition~\ref{p:order}. Let $\nu_0=p\lambda+\abs S$, where $(\lambda,S)$ is a state and $\cV=\cV(\lambda,S)$ is the set of the sites whose main clusters have got their second point. For $c\in\cV$ let $y_c$ be this second point. The next return exists, because there are only $N$ leaves. Let $t$ be its time, $z_0=x_t$, and let $i_0$ be the leaf and $I^*$ the cluster that contain $z_0$. We have to show that $I^*=I_c$ for some $c\in\cL_\lambda\setminus S$, and that (b) holds. All statements below refer to this time $t$.
+
+Let $\sigma$ be the set of the leaves that have not been visited before the time $t$. By the induction hypothesis
+\begin{equation}\label{v1}
+\lambda(I)\ge\lambda-1\ \text{ if }\ \sigma\cap I\ne\emptyset,\qquad\sigma\cap I_c=\emptyset\ \text{ if }\ c\in\cV .
+\end{equation}
+For $\nu_0=0$ this is trivial. If $\nu_0>0$, then the last return took place in the layer $\lambda$ or $\lambda-1$, and by (b) all leaves of the layers up to $\lambda$ had been visited before.
+
+For $i\notin\sigma$ let $x_i'\in E_i$ be the first point in $E_i$. For $i\in\sigma$ let $x_i'=x_i$. With these points and the points $y_c$ let $F$ be the function \eqref{F}, let $\tau_I$ be the numbers of Lemma~\ref{l:pot}, and
+\[
+\ell_I^*=\ell_I+\tau_I .
+\]
+Let $u(z)=\sum_{i\in\sigma}\log\frac1{\abs{z-x_i}}$ be the potential of the unvisited leaves. The points $x_0,\dots,x_{t-1}$ are the points $x_i'$ with $i\notin\sigma$ and the points $y_c$. So $-\log\abs{w_t}=F-u+\text{const}$. By \eqref{leja} the function $F-u$ attains its minimum on $K$ at $z_0$. Let $\bar y=(F-u)(z_0)$ be the minimum and
+\[
+v=u+\bar y .
+\]
+So $v\le F$ on $K$, with equality at $z_0$. The function $v$ is superharmonic in $\C$ and harmonic outside the points $x_i$, $i\in\sigma$. If $\sigma\ne\emptyset$, then $v\to-\infty$ at $\infty$. If $\sigma=\emptyset$, then $v$ is constant. For $i\in\sigma$ let $v^{(i)}(z)=v(z)+\log\abs{z-x_i}$; this function is superharmonic in $\C$ and harmonic near $x_i$. Lemma~\ref{l:pot} turns the inequality $v\le F$ into bounds for $v$ at the leaves. The constants $C_a$ in \eqref{v2}--\eqref{v4} do not depend on $\theta$.
+
+\emph{Unvisited leaves.} If $i\in\sigma\cap I$, then
+\begin{equation}\label{v2}
+v^{(i)}(x_i)\le\ell_I^*(x_i)+\log\delta_I+C_a .
+\end{equation}
+Indeed, $x_i'=x_i$, and $I\ne I_c$ for $c\in\cV$ by \eqref{v1}. We have $v^{(i)}\le F+\log\abs{\cdot-x_i}$ on $K$ near $x_i$, and Lemma~\ref{l:pot}(a) gives \eqref{v2}.
+
+\emph{Visited leaves.} If $i\in I\setminus\sigma$ and $I\ne I_c$ for all $c\in\cV$, then there is a point $z_i\in E_i$ with
+\begin{equation}\label{v3}
+v(z_i)\le\ell_I^*(z_i)+\log\frac1\theta+C_a .
+\end{equation}
+By \eqref{lf1} we can take $z_i\in E_i$ with $\abs{z_i-x_i'}\ge0.9\,\theta\,\delta_I$. Then \eqref{v3} follows from $v(z_i)\le F(z_i)$ and Lemma~\ref{l:pot}(a).
+
+\emph{The point $z_0$.} We have
+\begin{equation}\label{v4}
+v(z_0)\ge\ell_{I^*}^*(z_0)+\log\frac1\theta-C_a .
+\end{equation}
+Indeed, $v(z_0)=F(z_0)$. The leaf $i_0$ has been visited, and $\abs{z_0-x_{i_0}'}\le2.1\,\theta\,\delta_{I^*}$. So \eqref{v4} follows from the lower bounds in Lemma~\ref{l:pot}(a) and (b).
+
+So at the place $z_0$ of the return the unknown function $v$ is large, compared with the prescribed level $\ell^*$, by the amount $\log\frac1\theta$, and at every other visited leaf $v$ exceeds $\ell^*$ at most by the same amount. Let
+\[
+\cG=\C\setminus\bigcup_{I\in\cI}\ \bigcup_{i\in\sigma\cap I}D(x_i,\delta_I) .
+\]
+The discs $D(x_i,\delta_I)$, $i\in\sigma\cap I$, lie in $D(c_I,2s_I)\subset D(c_I,\frac14R_I)$ if $\varepsilon_0\le\frac1{32}$. So $v$ is harmonic in a neighbourhood of $\cG$, and $\cU_\mu\subset\cG$ for all $\mu$.
+
+\subsection{Step 1: a local maximum principle}
+We claim that for every cluster $I$ and all $z\in\cG\cap D(c_I,\frac12R_I)$
+\begin{equation}\label{loc}
+v(z)-\ell_I^*(z)\le\max\Bigl(C_a,\ \max_{\partial D(c_I,\frac12R_I)}(v-\ell_I^*)\Bigr),
+\end{equation}
+where $C_a$ does not depend on $\theta$.
+
+If $\sigma\cap I=\emptyset$, then $v-\ell_I^*$ is harmonic in $D(c_I,R_I)$, and \eqref{loc} is the maximum principle. Let $\sigma\cap I\ne\emptyset$ and $V=\ell_I^*-v$. Let $m_1$ be the minimum of $V$ on $\partial D(c_I,\frac12R_I)$, and $V_0$ the minimum of $V$ on the union of the circles $\partial D(x_i,\delta_I)$, $i\in\sigma\cap I$. In $\cG\cap D(c_I,\frac12R_I)$ the function $V$ is harmonic, so $V\ge\min(V_0,m_1)$ there. If $V_0\ge m_1$, this is \eqref{loc}. Let $V_0<m_1$, and let $V_0$ be attained at $z_1\in\partial D(x_i,\delta_I)$. The positive function is
+\[
+h(z)=V(z)-\log\abs{z-x_i}-V_0+\log(\tfrac52\delta_I)\qquad\text{in the disc }D(x_i,\tfrac52\delta_I) .
+\]
+By \eqref{lf2} this disc meets none of the other discs $D(x_{i'},\delta_I)$, and it lies in $D(c_I,\frac12R_I)$. So $V\ge V_0$ and $h\ge0$ for $\delta_I\le\abs{z-x_i}<\frac52\delta_I$. The function $h$ is harmonic in the whole disc, because $v+\log\abs{z-x_i}$ is harmonic near $x_i$. By the minimum principle $h\ge0$ in the disc. We have $h(z_1)=\log\frac52$, and \eqref{v2} gives
+\[
+h(x_i)=\ell_I^*(x_i)-v^{(i)}(x_i)-V_0+\log(\tfrac52\delta_I)\ge-V_0-C_a .
+\]
+Harnack's inequality in $D(x_i,\frac52\delta_I)$ gives $h(x_i)\le\frac73h(z_1)$. So $-V_0\le C_a$. Since $V\ge V_0$ in $\cG\cap D(c_I,\frac12R_I)$, this proves \eqref{loc}.
+
+\emph{Choice of $\theta$.} We fix $\theta$ so small that $\log\frac1\theta$ is larger than the sum of the constants $C_a$ in \eqref{v4} and \eqref{loc}. The point $z_0$ lies in a visited leaf. So $z_0\in\cG\cap D(c_{I^*},\frac12R_{I^*})$ by \eqref{lf1} and \eqref{lf2}. By \eqref{v4}, $v(z_0)-\ell_{I^*}^*(z_0)$ is larger than the constant $C_a$ in \eqref{loc}, and it is positive. So the second number in the maximum in \eqref{loc} is positive, and there is a point $z_b$ with
+\begin{equation}\label{zb}
+z_b\in\partial D(c_{I^*},\tfrac12R_{I^*}),\qquad v(z_b)\ge\ell_{I^*}^*(z_b) .
+\end{equation}
+This is the only information about $z_0$ that we use in Steps 2 to 5. From now on the constants $C_a,c_a$ may depend on $\theta$ as well, until Step 6.
+
+\subsection{Step 2: the influence of one cluster}
+Let $y=y(\lambda,S)$. Let $I$ be a cluster with $I\ne I_c$ for all $c\in\cV$, and let $k=\lambda(I)-\lambda$. Let $H$ be a number with $v\le H$ on $\cG\cap D(c_I,R_I)$. We claim that
+\begin{equation}\label{infl}
+H-v\ge c_a\bigl(H-y-\Upsilon_I-\tau_I-C(1+k^+)\bigr)^+-1\qquad\text{on }\partial D(c_I,\tfrac12R_I) .
+\end{equation}
+So if an upper bound $H$ of $v$ near the cluster $I$ is much larger than the prescribed level of the cluster, then $v$ is much smaller than $H$ on the circle around the cluster.
+
+The positive function is $h=H-v$, and it is considered in $\cG\cap D(c_I,R_I)$, that is, in the disc $D(c_I,R_I)$ without the discs $D(x_i,\delta_I)$, $i\in\sigma\cap I$. Let
+\[
+A=H-\max_{\Dc(c_I,2s_I)}\ell_I^*-\log\frac1\theta-C_a
+\]
+with a sufficiently large constant $C_a$. By \eqref{osc1} and \eqref{ellc}, $A\ge H-y-\Upsilon_I-\tau_I-C(1+k^+)$. Since $h\ge0$, there is nothing to prove if $A\le0$. Let $A>0$.
+
+\emph{Visited leaves.} Let $i\in I\setminus\sigma$. The disc $D(x_i,\frac52\delta_I)$ lies in $\cG\cap D(c_I,R_I)$ by \eqref{lf2}. So $h$ is harmonic and nonnegative in this disc. By \eqref{v3} there is a point $z_i\in E_i$ with $h(z_i)\ge A$, and $\abs{z_i-x_i}\le2.1\,\theta\,\delta_I$. Harnack's inequality gives $h\ge c_aA$ on $\partial D(x_i,\delta_I)$.
+
+\emph{Unvisited leaves.} Let $i\in\sigma\cap I$. The function $h-\log\abs{z-x_i}+\log(\frac52\delta_I)$ is harmonic in $D(x_i,\frac52\delta_I)$. It is nonnegative for $\delta_I\le\abs{z-x_i}<\frac52\delta_I$, because this set lies in $\cG$, so it is nonnegative in the whole disc. Its value at $x_i$ is $H-v^{(i)}(x_i)+\log(\frac52\delta_I)\ge A$ by \eqref{v2}. So it is at least $c_aA$ on $\partial D(x_i,\delta_I)$, and there $h\ge c_aA-\log\frac52\ge c_aA-1$.
+
+\emph{Conclusion.} Let $z\in\partial D(c_I,\frac12R_I)$. A Brownian motion that starts at $z$ hits the closed curve $\{\abs{\Xi_I}=1\}$ around $c_I$ before it leaves $D(c_I,R_I)$ with a probability of at least $c_a$, because the curve surrounds the disc $D(c_I,\frac12s_I)$ and $R_I/s_I$ depends only on $\varepsilon_0$. From a point of this curve it hits one of the discs $D(x_i,\delta_I)$, $i\in I$, with a probability of at least $c_a$ before it leaves $D(c_I,R_I)$, by \eqref{lf3}. On the way $h$ is harmonic and nonnegative. On the boundaries of the discs $D(x_i,\delta_I)$ we have $h\ge(c_aA-1)^+$. So $h(z)\ge c_a(c_aA-1)^+\ge c_aA-1$ with a smaller constant $c_a$. This proves \eqref{infl}.
+
+\subsection{Step 3: growth of the function \texorpdfstring{$v$}{v}}
+In this step let $\sigma\ne\emptyset$. For $-1\le\mu\le M$ let
+\[
+\bar v_\mu=\max\{v(z):z\in\cG,\ \abs z\le\rh_\mu\} .
+\]
+Let $I_*=I_{c_*}$ be a main cluster with $c_*\in\cL_\lambda\setminus S$ and $\Upsilon_{I_*}=0$. It exists by Lemma~\ref{l:levels}(a). Let $\tau_*=\tau_{I_*}$ and $k^*=\lambda(I^*)-\lambda$. We claim that
+\begin{align}
+\bar v_\mu&\le y+\tau_*+C(2+\mu-\lambda)^2&&\text{for }\lambda-1\le\mu\le M,\label{gr1}\\
+\bar v_\mu&\le y+\Upsilon_{I^*}+\tau_{I^*}+C(1+k^*)&&\text{for }\mu=\min(\lambda(I^*)+1,M),\text{ if }k^*\ge0.\label{gr2}
+\end{align}
+
+\emph{A recursion.} For $\lambda-1\le\mu\le M$ let
+\[
+b_\mu=y+\max\{\Upsilon_I+\tau_I:\lambda-1\le\lambda(I)\le\mu\}+C_2\bigl(1+(\mu-\lambda)^+\bigr)
+\]
+with a large constant $C_2$ that does not depend on $M$. We show that $\bar v_M\le b_M$ and that there is a constant $c\in(0,1)$ with
+\begin{equation}\label{rec}
+\bar v_\mu\le\max\bigl(b_\mu,\ (1-c)\,\bar v_{\mu+1}+c\,b_{\mu+1}+1\bigr)\qquad(\lambda-1\le\mu<M) .
+\end{equation}
+The function $v$ is harmonic in the interior of $\cG$, and $v\to-\infty$ at $\infty$. So the maximum $\bar v_\mu$ is attained at a point $z_2$ that lies on a circle $\partial D(x_i,\delta_I)$ with $i\in\sigma\cap I$ and $\lambda(I)\le\mu$, or on the circle $\abs z=\rh_\mu$; the second case is possible only for $\mu<M$.
+
+\emph{First case:} $z_2\in\partial D(x_i,\delta_I)$ with $i\in\sigma\cap I$. By \eqref{v1}, $\lambda(I)\ge\lambda-1$ and $I\ne I_c$ for $c\in\cV$. Let $k=\lambda(I)-\lambda$. We apply \eqref{loc} at $z_2$. If the maximum in \eqref{loc} is $C_a$, then \eqref{osc1} and \eqref{ellc} give $\bar v_\mu\le\ell_I^*(z_2)+C_a\le y+\Upsilon_I+\tau_I+C(1+k^+)\le b_\mu$. Otherwise there is a point $z_3\in\partial D(c_I,\frac12R_I)$ with $v(z_3)-\ell_I^*(z_3)\ge v(z_2)-\ell_I^*(z_2)$, and \eqref{osc1} gives $v(z_3)\ge\bar v_\mu-C(1+k^+)$. We have $D(c_I,R_I)\subset\{\abs z<\rh_\mu\}$. So we may use \eqref{infl} with $H=\bar v_\mu$ at the point $z_3$:
+\[
+C(1+k^+)\ge\bar v_\mu-v(z_3)\ge c_a\bigl(\bar v_\mu-y-\Upsilon_I-\tau_I-C(1+k^+)\bigr)^+-1 .
+\]
+It follows again that $\bar v_\mu\le y+\Upsilon_I+\tau_I+C(1+k^+)\le b_\mu$, if $C_2$ is large.
+
+\emph{Second case:} $\mu<M$ and $\abs{z_2}=\rh_\mu$. Let $I$ be a cluster with $\lambda(I)=\min(\mu+1,M-1)$ that is not a main cluster. Then $\lambda(I)\ge\lambda$. The positive function is $h=\bar v_{\mu+1}-v$. It is harmonic and nonnegative in the domain $\cU_{\mu+1}$, where all discs $\Dc(c_{I'},\frac14R_{I'})$ are removed. By \eqref{infl} with $H=\bar v_{\mu+1}$ we have $h\ge c_a(\bar v_{\mu+1}-b_{\mu+1})^+-1$ on $\partial D(c_I,\frac12R_I)$. We apply Lemma~\ref{l:harnack} in $\cU_{\mu+1}$ with $m=1$ to the points of this circle and the point $z_2$ on $\abs z=\rh_\mu$. This gives
+\[
+\bar v_{\mu+1}-\bar v_\mu=h(z_2)\ge c\,(\bar v_{\mu+1}-b_{\mu+1})^+-1,
+\]
+where $c$ depends on $A_1$ and $c_a$, but not on $M$ and $\mu$. This is \eqref{rec}. The first case with $\mu=M$ is the statement $\bar v_M\le b_M$.
+
+\emph{Iteration.} Let $\beta\in\R$ and let $q$ be a nonnegative and nondecreasing function on $\{\mu_0,\mu_0+1,\dots\}$ with $b_\mu\le\beta+q(\mu)$ for $\mu_0\le\mu\le M$, where $\mu_0\ge\lambda-1$. Then \eqref{rec} gives $(\bar v_\mu-\beta)^+\le(1-c)(\bar v_{\mu+1}-\beta)^++2q(\mu+1)+1$, and by induction, starting with $\bar v_M\le b_M$,
+\begin{equation}\label{iter}
+(\bar v_\mu-\beta)^+\le\sum_{j\ge0}(1-c)^j\bigl(2q(\mu+j+1)+1\bigr)\qquad(\mu_0\le\mu\le M) .
+\end{equation}
+For \eqref{gr1} let $\beta=y+\tau_*$ and $\mu_0=\lambda-1$. By \eqref{upsup} and \eqref{tau} we can take $q(\mu)=C(2+\mu-\lambda)^2$. The sum in \eqref{iter} is at most $C(2+\mu-\lambda)^2$, because $3+\mu-\lambda+j\le(2+\mu-\lambda)(2+j)$. For \eqref{gr2} let $\beta=y+\Upsilon_{I^*}+\tau_{I^*}$ and $\mu_0=\lambda(I^*)$. By \eqref{upscomp} and \eqref{tau} we can take $q(\mu)=C(1+k^*)(1+\mu-\lambda(I^*))^2$, and for $\mu\le\lambda(I^*)+1$ the sum is at most $C(1+k^*)$.
+
+\subsection{Step 4: the return is not far outside}
+We claim that there is a constant $k_0$, which depends on $p$, $G$, $\Iout$ and the constants chosen before, but not on $M$, $\lambda$ and the sequence, with
+\begin{equation}\label{k0}
+k^*=\lambda(I^*)-\lambda<k_0 .
+\end{equation}
+We may assume that $k^*\ge1$. By \eqref{zb}, \eqref{osc1} and \eqref{ellc}
+\begin{equation}\label{zb2}
+v(z_b)\ge y+\Upsilon_{I^*}+\tau_{I^*}-C(1+k^*) .
+\end{equation}
+By \eqref{upsup} and \eqref{tau} this implies
+\begin{equation}\label{zb3}
+v(z_b)\ge y+\tau_*+\tfrac a2k^{*2}-C(1+k^*) .
+\end{equation}
+
+If $\sigma=\emptyset$, then $v$ is constant. The cluster $I_*$ is not one of the clusters $I_c$, $c\in\cV$. So \eqref{v3} for a leaf of $I_*$ and \eqref{osc1} give $v\le y+\tau_*+C$. With \eqref{zb3} we see that $k^*$ is bounded.
+
+Let $\sigma\ne\emptyset$. Let $\mu=\min(\lambda(I^*)+1,M)$, $H=\bar v_\mu$ and $h=H-v$. This function is harmonic and nonnegative in the domain $\cU_\mu$, where all discs $\Dc(c_I,\frac14R_I)$ are removed, and it is subharmonic in the whole plane. Let $E=(H-y-\tau_*-C)^+$ with a large constant $C$. We go from the cluster $I_*$ in the layer $\lambda$ to the cluster $I^*$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item By \eqref{infl} for the cluster $I_*$, with $\Upsilon_{I_*}=0$ and $k=0$, we have $h\ge c_aE-1$ on $\partial D(c_*,\frac12R_{I_*})$.
+\item We have $\lambda+1\le\mu$, so $h$ is harmonic and nonnegative in $\cU_{\lambda+1}\subset\cU_\mu$. Lemma~\ref{l:harnack} in $\cU_{\lambda+1}$ with $m=1$ gives $h\ge cE-1$ on the circle $\abs z=\rh_\lambda$.
+\item Since $h$ is subharmonic in $\C$, its mean value over the circle $\abs z=r$ is a nondecreasing function of $r$. We have $\lambda\le\lambda(I^*)-1$. So the mean value over $\abs z=\rh_{\lambda(I^*)-1}$ is at least $cE-1$. Here we do not lose a constant, however large $k^*$ is.
+\item By Lemma~\ref{l:harnack} in $\cU_{\lambda(I^*)}\subset\cU_\mu$ with $m=1$, the values of $h$ on $\partial D(c_{I^*},\frac12R_{I^*})$ are at least $A_1^{-1}$ times the maximum of $h$ on the circle $\abs z=\rh_{\lambda(I^*)-1}$. So
+\begin{equation}\label{far}
+h\ge cE-1\qquad\text{on }\partial D(c_{I^*},\tfrac12R_{I^*}) ,
+\end{equation}
+where $c$ depends only on $A_1$ and $c_a$, and not on $k^*$ and $M$.
+\end{enumerate}
+We compare this with the value of $h$ at $z_b$. By \eqref{gr2} and \eqref{zb2}, $h(z_b)=\bar v_\mu-v(z_b)\le C(1+k^*)$. On the other hand, $H\ge v(z_b)$ and \eqref{zb3} give $E\ge\frac a2k^{*2}-C(1+k^*)$. So \eqref{far} gives $h(z_b)\ge c\,k^{*2}-C(1+k^*)$. Both together show that $k^*$ is bounded.
+
+\subsection{Step 5: exhaustion}
+We claim: for every integer $k_1\ge k_0+1$ there is a number $M_1(k_1)$, which depends also on $p$, $G$, $\Iout$ and the constants chosen before, such that for $M\ge M_1(k_1)$ all leaves of all clusters $I$ with $\lambda(I)\le\lambda+k_1$ have been visited before the time $t$.
+
+Suppose that this is false. Then by \eqref{v1} there is an unvisited leaf $i\in\sigma\cap I_1$ with $\lambda-1\le\lambda(I_1)\le\lambda+k_1$. In this step $C(k_1)$ and $c(k_1)>0$ denote constants that may also depend on $k_1$. Let
+\[
+\mu=\min(\lambda+k_1+1,M),\qquad H=y+\tau_*+C(3+k_1)^2,\qquad h=H-v,
+\]
+where $C$ is the constant of \eqref{gr1}. By \eqref{gr1} we have $\bar v_\mu\le H$. So $h$ is harmonic and nonnegative in $\cU_\mu$.
+
+\emph{Near $I_1$ the function $h$ is large.} By \eqref{v2}, \eqref{osc1}, \eqref{upsup} and \eqref{tau},
+\[
+v^{(i)}(x_i)\le y+\tau_*+C(k_1)+\log s_{I_1}-\log N_{I_1} .
+\]
+The function $v^{(i)}$ is superharmonic, so its mean value over the circle $\abs{z-x_i}=\frac12R_{I_1}$ is at most $v^{(i)}(x_i)$. On this circle $v=v^{(i)}+\log\frac2{R_{I_1}}$. Since $N_{I_1}\ge M^4$ and $s_{I_1}/R_{I_1}=4\varepsilon_0$, the mean value of $v$ over this circle is at most $y+\tau_*+C(k_1)-4\log M$, and the mean value of $h$ is at least $4\log M-C(k_1)$. The circle lies in the annulus $\{\frac14R_{I_1}<\abs{z-c_{I_1}}<R_{I_1}\}$, where $h$ is harmonic and nonnegative. By Harnack's inequality in this annulus, with a constant that depends only on $\varepsilon_0$,
+\begin{equation}\label{ex1}
+h\ge c_a\bigl(4\log M-C(k_1)\bigr)\qquad\text{on }\partial D(c_{I_1},\tfrac12R_{I_1}) .
+\end{equation}
+
+\emph{From $I_1$ to $z_b$.} We use Lemma~\ref{l:harnack} in $\cU_\mu$ with $m=k_1+4$ for the function $h$. It applies to the circles of all clusters $I$ with $\lambda-3\le\lambda(I)\le\min(\lambda+k_1,M)$ and to the circles $\abs z=\rh_\nu$ with $\max(\lambda-3,-1)\le\nu\le\mu-1$. The constant is $A_{k_1+4}$.
+
+If $\lambda(I^*)\ge\lambda-3$, then $z_b$ lies on one of these circles, because $\lambda(I^*)<\lambda+k_0<\lambda+k_1$. So \eqref{ex1} gives $h(z_b)\ge c(k_1)(4\log M-C(k_1))$.
+
+If $\lambda(I^*)\le\lambda-4$, then we go from $\partial D(c_{I_1},\frac12R_{I_1})$ to the circle $\abs z=\rh_{\lambda-3}$ with Lemma~\ref{l:harnack}. By \eqref{v1} there are no unvisited leaves in the disc $\abs z<\rh_{\lambda-2}$. So $h$ is harmonic and nonnegative in this whole disc; no discs are removed. The point $z_b$ lies in $\abs z<\rh_{\lambda-3}=X^{-1}\rh_{\lambda-2}$. Harnack's inequality in the disc $\abs z<\rh_{\lambda-2}$, with a constant that depends only on $X$, gives the same bound $h(z_b)\ge c(k_1)(4\log M-C(k_1))$.
+
+\emph{Upper bound at $z_b$.} By \eqref{zb}, \eqref{osc1}, \eqref{ellc} and $k^*<k_0$ we have $v(z_b)\ge y+\Upsilon_{I^*}+\tau_{I^*}-C$, where $C$ may depend on $k_0$. By Lemma~\ref{l:levels}(a), $\Upsilon_{I^*}\ge\abs{k^*}-C$, and $\tau_{I^*}\ge\tau_*-C_a-\frac14\abs{k^*}$ by \eqref{tau}. So
+\begin{equation}\label{ex2}
+v(z_b)\ge y+\tau_*-C ,
+\end{equation}
+also if $I^*$ lies far inside. Hence $h(z_b)\le C(3+k_1)^2+C$. For large $M$ this contradicts the lower bound for $h(z_b)$. This proves the claim.
+
+\subsection{Step 6: the place of the return}
+Here the constants $C_a$ do not depend on $\theta$ again; they are those of \eqref{v3}, \eqref{v4}, \eqref{osc2} and \eqref{tau}.
+
+\emph{Choice of $k_1$.} Let $k_1\ge k_0+1$ and $M\ge M_1(k_1)$. We show that for a suitable $k_1$, which does not depend on $M$ and $\lambda$,
+\begin{equation}\label{flat}
+\abs{v(z)-v(z')}\le1\qquad\text{if }\abs z,\abs{z'}\le\rh_{\lambda+k_0},
+\end{equation}
+where $\rh_\nu=\infty$ for $\nu\ge M$. If $\lambda+k_1\ge M$, then all leaves have been visited by Step 5. So $v$ is constant and \eqref{flat} is trivial; the same is true if $\sigma=\emptyset$. Let $\sigma\ne\emptyset$, $\lambda+k_1<M$ and $\rho=\rh_{\lambda+k_1}$. By Step 5, $v$ is harmonic in the disc $D(0,\rho)$. Let $h=H-v$ with the number $H$ of Step 5. This function is harmonic and nonnegative in $D(0,\rho)$, and $h(z_b)\le C(3+k_1)^2$ by \eqref{ex2}. We have $\abs{z_b}<\rh_{\lambda+k_0}=X^{-(k_1-k_0)}\rho$. Let $k_1$ be so large that $X^{-(k_1-k_0)}\le\frac14$. Harnack's inequality in $D(0,\rho)$ gives $h\le9h(z_b)$ in $D(0,\frac12\rho)$. So $\abs{\nabla v}=\abs{\nabla h}\le C(3+k_1)^2/\rho$ in $D(0,\frac14\rho)$, and for $\abs z,\abs{z'}\le\rh_{\lambda+k_0}$
+\[
+\abs{v(z)-v(z')}\le C(3+k_1)^2\,X^{-(k_1-k_0)} ,
+\]
+where $C$ does not depend on $k_1$. This is at most $1$ if $k_1$ is large. We fix such a number $k_1$, and we assume that $M\ge M_1(k_1)$.
+
+\emph{Comparison of $z_0$ with the lowest cluster.} By Step 5 the leaves of $I_*$ have been visited. Let $z_*$ be the point in \eqref{v3} for a leaf of $I_*$. Since $\Upsilon_{I_*}=0$ and $\lambda(I_*)=\lambda$, \eqref{osc2} gives
+\[
+v(z_*)\le y+\tau_*+\log\frac1\theta+C_a .
+\]
+Suppose that $I^*$ is not one of the clusters $I_c$ with $c\in\cL_\lambda\setminus S$. Then $\Upsilon_{I^*}\ge\frac\Delta2-1+\abs{k^*}$ by Lemma~\ref{l:levels}(a). With \eqref{osc2} for $I^*\ne I_0$, and with \eqref{osc3} for $I^*=I_0$, we get $\ell_{I^*}(z_0)\ge y+\frac\Delta2+\frac78\abs{k^*}-C_a$. So \eqref{v4} gives
+\[
+v(z_0)\ge y+\tau_{I^*}+\frac\Delta2+\frac78\abs{k^*}+\log\frac1\theta-C_a .
+\]
+Both points $z_0$ and $z_*$ lie in $\abs z\le\rh_{\lambda+k_0}$, because $\lambda(I^*)<\lambda+k_0$. So \eqref{flat} and \eqref{tau} give
+\begin{equation}\label{last}
+\frac\Delta2+\frac78\abs{k^*}\le\tau_*-\tau_{I^*}+C_a\le C_a+\frac14\abs{k^*} .
+\end{equation}
+The numbers $\log\frac1\theta$ have cancelled. We choose $\Delta$ larger than twice the constant $C_a$ in \eqref{last}, which depends only on $\varepsilon_0$. Then \eqref{last} is impossible. So $I^*=I_c$ with a site $c\in\cL_\lambda\setminus S$. This is statement (a) of Proposition~\ref{p:order} for the return number $\nu_0+1$, and (b) follows from Step 5, because $k_1\ge1$. The induction is complete, and Proposition~\ref{p:order} is proved.\qed
+
+\section{Proof of Theorem~\ref{t:finite}}\label{s:depth}
+
+\subsection{The number of leaves}
+The gaps of all layers have the same direction. So a Brownian motion can reach the centre through the corridor $\abs{\arg z}<\frac\alpha2$.
+
+\begin{lemma}\label{l:hm}
+There is an absolute constant $C_1$ such that $\min_I\omega_I\ge C^{-1}\exp(-C_1M/\sqrt p)$. So for large $M$
+\begin{equation}\label{Nbound}
+N\le\exp\Bigl(C_1\frac M{\sqrt p}+5\log M\Bigr) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Note that $\varepsilon_0$, $\theta$, $\Delta$ and $B$ are absolute constants now. The region $W=\{\abs{\arg z}<\frac\alpha2,\ \frac12r_0<\abs z<1.95\}$ contains no point of $\cD$. Indeed, the sites $c$ satisfy $\alpha<\arg c<2\pi-\alpha$. The clusters in the tree of $c\in\cL_\lambda$ lie in $D(c,\frac{r_\lambda}{50p})$, so the arguments of their points differ from $\arg c$ by at most $\frac1{25p}<\frac\alpha2=p^{-1/2}$. The central cluster lies in $\abs z\le\varepsilon_0r_0$ and the outer clusters lie in $\abs z>1.95$.
+
+\emph{From $\infty$ into the corridor.} All clusters except the outer ones lie in $\abs z\le1$. The probability that a Brownian motion from $\infty$ hits the arc $\{1.9\,e^{i\varphi}:\abs\varphi\le\frac\alpha4\}$ before it hits $\cD$ is at least the probability that it does so before it hits $\Dc(0,1)$ or an outer cluster. This is a positive number that does not depend on $M$. So it is at least $C^{-1}$.
+
+\emph{Through the corridor.} Let $-1\le\mu\le M-1$. In the coordinate $\log z$ the region $W$ is a rectangle of the width $\alpha$. We start at a point with $\abs z=1.9$, $\abs{\arg z}\le\frac\alpha4$, and we want to reach the arc $\{\abs z=\rh_\mu,\abs{\arg z}\le\frac\alpha4\}$ before we leave $W$. In the coordinate $\log z$ this is a distance of $\log\frac{1.9}{\rh_\mu}\le M\log X+1$. We divide it into $m\le\frac1\alpha(M\log X+1)+1$ equal parts of a length of at most $\alpha$. A Brownian motion that starts at a point $x+iy$ with $\abs y\le\frac\alpha4$ hits the segment $\{x-s+iy':\abs{y'}\le\frac\alpha4\}$, $0<s\le\alpha$, before it leaves the rectangle $(x-2\alpha,x+\alpha)\times(-\frac\alpha2,\frac\alpha2)$ with a probability of at least $c_4$, where $c_4>0$ is an absolute constant, by scaling. All these rectangles lie in the image of $W$, because $p\ge B$ is large, so that $\alpha$ is small, and because $\rh_\mu\ge\rh_{-1}\ge\frac7{10}r_0$. So by the strong Markov property we reach the arc on $\abs z=\rh_\mu$ with a probability of at least $c_4^m$. We have $\log X\le\frac Bp$ and $\frac1\alpha=\frac{\sqrt p}2$. So this probability is at least $C^{-1}\exp(-C_1M/\sqrt p)$ with $C_1=\frac B2\log\frac1{c_4}$.
+
+\emph{From the corridor to a cluster.} Let $I$ be a cluster with $\mu=\lambda(I)\le M-1$. Let $h(z)$ be the harmonic measure of $\partial B_I$ at $z$ with respect to $\C\setminus\cD$. The function $h$ is positive and harmonic in $\C\setminus\cD$, in particular in $\cU_{\mu+1}$. On $\partial D(c_I,\frac12R_I)$ it is at least the probability that a Brownian motion hits $B_I$ before it leaves $D(c_I,R_I)$, and this is $\log2/\log\frac{R_I}{s_I}=c_a$. So $h\ge A_1^{-1}c_a$ on the circle $\abs z=\rh_\mu$, by Lemma~\ref{l:harnack} in $\cU_{\mu+1}$ with $m=1$. Together with the first two parts this gives the lower bound for $\omega_I$. For an outer cluster $\omega_I\ge C^{-1}$: if we replace all discs $B_{I'}$ with $\lambda(I')<M$ by the disc $\Dc(0,1)$, which contains them, then $\omega_I$ does not increase, and the new number does not depend on $M$.
+
+By \eqref{NI}, $N\le2N_0=2M^4/\min_I\omega_I$, and this gives \eqref{Nbound} for large $M$.
+\end{proof}
+
+\subsection{The depth of the centre}
+\begin{proposition}\label{p:depth}
+Let $p$ be so large that $C_1/\sqrt p\le\frac18$ and $B/p\le\frac18$, and let $M$ be large depending on $p$, $G$, $\Iout$. Let $(x_t)$ be a Leja sequence of $K$, and let $n$ be the time of the return with the number $pM$. Then $n=N+pM-1$,
+\[
+\log n\le C_1\frac M{\sqrt p}+6\log M ,
+\]
+and every leaf of the central cluster contains a point $x_k$, $k<n$, with $\abs{w_n'(x_k)}\le e^{-M}\norm{w_n}$.
+\end{proposition}
+\begin{proof}
+We use Proposition~\ref{p:order} and the notation of Section~\ref{ss:return} for the time $t=n$. Then $\lambda=M-1$ and $\abs S=p-1$. By Proposition~\ref{p:order}(b) all leaves have been visited before the time $n$. So the points $x_0,\dots,x_{n-1}$ belong to $N$ first visits and $pM-1$ returns, and $n=N+pM-1\le2N$. The bound for $\log n$ follows from \eqref{Nbound}.
+
+Since $\sigma=\emptyset$, we have $u=0$ and $v=\bar y$ is constant. There is a number $\gamma$ with $-\log\abs{w_n}=F+\gamma$, and then $-\log\norm{w_n}=\bar y+\gamma$. By \eqref{v3} for a leaf of $I_*$, \eqref{osc1} and Lemma~\ref{l:levels}(c)
+\begin{equation}\label{lowlevel}
+\bar y\le y(M-1,S)+\tau_*+C\le-2M+\tau_*+C .
+\end{equation}
+Let $i\in I_0$ be a leaf of the central cluster, and let $x_k=x_i'$ be the first point in $E_i$. Then $k<n$. We use Lemma~\ref{l:pot}(a) for the cluster $I_0$ and let $z\to x_k$:
+\[
+-\log\abs{w_n'(x_k)}-\gamma=\lim_{z\to x_k}\bigl(F(z)+\log\abs{z-x_i'}\bigr)\ge\ell_{I_0}(x_k)+\log\delta_{I_0}+\tau_{I_0}-C .
+\]
+Here $\ell_{I_0}(x_k)=\beta_{I_0}-\Pi(x_k)\ge\beta_{I_0}-C_*\ge0$ by Lemma~\ref{l:levels}(c). With \eqref{lowlevel} we get
+\[
+\log\frac{\norm{w_n}}{\abs{w_n'(x_k)}}\ge2M-(\tau_*-\tau_{I_0})-\log\frac1{\delta_{I_0}}-C .
+\]
+By \eqref{tau}, $\tau_*-\tau_{I_0}\le C_a+\frac14M$. Moreover, $\delta_{I_0}=\varepsilon_0r_0/N_{I_0}$ and $r_0=X^{-M}$. So
+\[
+\log\frac1{\delta_{I_0}}\le\log N+M\log X+C\le\Bigl(\frac M8+5\log M\Bigr)+\frac M8+C .
+\]
+Hence $\log(\norm{w_n}/\abs{w_n'(x_k)})\ge2M-\frac M4-\frac M4-5\log M-C\ge M$ for large $M$.
+\end{proof}
+
+\subsection{Uniform perfectness}
+\begin{lemma}\label{l:up}
+Let $\Iout=\emptyset$. Then $K$ is uniformly perfect with a constant $\kappa_0>0$ that depends only on $\varepsilon_0$ and $\theta$.
+\end{lemma}
+\begin{proof}
+In this proof $C_a$ may depend on $\theta$. Let $z\in K$. It suffices to find points of $K$ whose distances from $z$ form a sequence that begins with arbitrarily small numbers and ends with a number $\ge C_a^{-1}\diam K$, such that each distance is at most $C_a$ times the preceding one. Let $z\in E_i$, $i\in I$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \emph{Up to $0.9\,\theta\,\delta_I$:} the points of the arc $E_i$, by \eqref{lf1}.
+\item \emph{Up to $1.8\,s_I$:} the leaves of $I$. The next leaf has a distance of at most $7\delta_I$, and the distances grow in steps of at most $7\delta_I$.
+\item \emph{Up to $d(c)/100$, if $I$ belongs to the tree of a site $c$:} we change one digit of the point of $\cT$ that belongs to $I$, first the last digit, then the last but one, and so on. The centres of these clusters have distances from $c_I$ between $\frac67$ and $\frac87$ times $8^{-j}\frac{d(c)}{10}$, $j=G,G-1,\dots,1$. The first of these numbers is at most $\frac87\frac{s_I}{\varepsilon_0}$.
+\item \emph{Up to $C_a^{-1}r_\lambda$, if $c\in\cL_\lambda$:} the main clusters of the sites of the same layer. Let $c=r_\lambda e^{it_r}$. If $t_r\le\pi$, then we take the sites $r_\lambda e^{it_{r+1}},r_\lambda e^{it_{r+2}},\dots$ one after the other, as long as $t_{r+j}-t_r\le\pi$; if $t_r>\pi$, then we go in the other direction. The distances from $c$ increase. The first one is at most $6\pi d(c)$, by Lemma~\ref{l:nodes}(d). By Lemma~\ref{l:nodes}(c), (d) each step is at most $6\pi$ times the preceding step, and the preceding step is at most $C_a$ times the distance that has been reached. The last distance is at least $C_a^{-1}r_\lambda$, because the gap of the layer is small.
+\item \emph{Up to $C_a^{-1}\diam K$:} in every layer $\lambda'>\lambda$ we take the main cluster that is farthest from $z$. Its distance from $z$ lies between $C_a^{-1}r_{\lambda'}$ and $3r_{\lambda'}$, and $r_{\lambda'+1}/r_{\lambda'}=X\le2$.
+\end{enumerate}
+For $z$ in the central cluster, (iii) and (iv) are not needed, because the layer $0$ has the distance $r_0=s_{I_0}/\varepsilon_0$ from the centre. All constants $C_a$ in this list depend only on $\varepsilon_0$ and $\theta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:finite}]
+Let $\Iout=\emptyset$, and let $K$ be the set \eqref{leaf}. It is a finite union of disjoint analytic arcs, and it is uniformly perfect with the constant $\kappa_0$ by Lemma~\ref{l:up}. The numbers $\varepsilon_0,\theta,\Delta,B$ are absolute constants. So $\kappa_0$, $C_1$ and the lower bound $p_0$ for $p$ are absolute. The other claims are Proposition~\ref{p:depth}. The number $n=N+pM-1$ does not depend on the Leja sequence.
+\end{proof}
+
+\section{Proof of Theorem~\ref{t:main}}\label{s:proofmain}
+
+We construct a sequence of finite unions of arcs. In each step a small part of the set is replaced by a small copy of a set as in Theorem~\ref{t:finite}, with a larger exponent, and the remaining parts of the arcs are replaced by clusters of leaves. These are the outer clusters of Section~\ref{ss:clusters}.
+
+An \emph{arc} is an analytic arc $\gamma([0,1])$, where $\gamma$ is analytic and injective in a neighbourhood of $[0,1]$ and $\gamma'\ne0$. So an arc has a tangent at every point, and it has more than one point.
+
+\begin{lemma}\label{l:onestep}
+Let $K'$ be a finite union of pairwise disjoint arcs that is uniformly perfect with the constant $\kappa'$. Let $A\ge1$, and let $\eta>0$ be small enough, depending on $K'$. Then there are a finite union $K''$ of pairwise disjoint arcs and an integer $n\ge A$ with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item The Hausdorff distance of $K'$ and $K''$ is at most $\eta$.
+\item Every Leja sequence $(x_t)$ of $K''$ satisfies $\min_{k<n}\abs{w_n'(x_k)}\le n^{-A}\norm{w_n}_{K''}$.
+\item $K''$ is uniformly perfect with the constant $\min\bigl(\kappa_1,(1-\eta)\kappa'\bigr)$, where $\kappa_1\in(0,1)$ is an absolute constant.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{The set $K''$.} Let $x'$ be a point of $K'$ that is not an end point of one of the arcs. We may assume $x'=0$. If $\eta$ is small, depending on $K'$, then for every $z\in K'$ the set $K'\cap\Dc(z,5\eta)$ is a part of one arc of $K'$; this part is connected, its tangent direction changes by less than $\frac1{100}$, and at least one of its two ends lies on the circle $\abs{z'-z}=5\eta$. For $z=0$ both ends lie on this circle. Let
+\[
+\rho=\frac{\kappa'\eta^2}{100} .
+\]
+Let $p\ge p_0$ be an even number with $\sqrt p\ge4C_1A$ that satisfies the conditions of Proposition~\ref{p:depth}. Let $\delta=\frac1{100p}$. In the coordinate $z/\rho$ let $\cN$ be a maximal $\delta$-separated subset of $(\rho^{-1}K')\cap\{\abs z\ge\frac52\}$, that is, different points of $\cN$ have distances of at least $\delta$, and every point of $\rho^{-1}K'$ with $\abs z\ge\frac52$ has a distance smaller than $\delta$ from $\cN$. We define the outer clusters as trees about the points of $\cN$. For $b\in\cN$ and
+\[
+q\in\cT'=\Bigl\{\sum_{i=1}^{G'}8^{-i}\eta_i:\eta_i\in\{0,1\}\Bigr\}
+\]
+let there be an outer cluster with the centre $b+\frac\delta{10}q$ and the radius $\frac{\varepsilon_0}{10}8^{-G'}\delta$. The number $G'$ will be chosen depending on $\cN$.
+
+We verify the assumptions in Section~\ref{ss:clusters}. The centres satisfy $\abs{c_I}\ge\frac52-\frac\delta{70}\ge2$, and $s_I\le\frac{\varepsilon_0}{100p}$. The inequality \eqref{sep} holds in one tree as in Section~\ref{ss:clusters}. For different points of $\cN$ it holds since $\delta-\frac{2\delta}{70}\ge\frac34\cdot\frac\delta{10}$, and for an outer cluster and a cluster in $\abs z<1$ since their centres have a distance larger than $1$, while $s_{I'}/\varepsilon_0\le1$ for all clusters. For \eqref{outer} we split the sum. The clusters in the tree of $I$ contribute at most $2\varepsilon_0\sum_j2^j8^{-j}\le\frac12$. For all other outer clusters $\abs{c_I-c_{I'}}\ge\frac\delta2$, their number is at most $2^{G'}$ times the number of points of $\cN$, and their radii are at most $8^{-G'}\delta$. So their contribution is at most $\frac12$ if $G'$ is large.
+
+So the set $\Iout$ is fixed; it depends on $K'$, $\eta$ and $p$. For large $M$ let $K_1$ be the set \eqref{leaf} with these outer clusters, and
+\[
+K''=\rho K_1 .
+\]
+This is a finite union of pairwise disjoint arcs. The number $M$ will be chosen at the end.
+
+(a) The clusters in the tree of $b\in\cN$ lie in $D(b,\delta)$. All other points of $K_1$ lie in $D(0,1)$. The points of $\rho^{-1}K'$ with $\abs z<\frac52$ have a distance of at most $\frac72$ from these points, and $0\in\rho^{-1}K'$. So the Hausdorff distance of $\rho^{-1}K'$ and $K_1$ is at most $\frac72$, and the Hausdorff distance of $K'$ and $K''$ is at most $4\rho\le\eta$.
+
+(b) If $(x_t)$ is a Leja sequence of $K''$, then $(x_t/\rho)$ is a Leja sequence of $K_1$, and the quotient $\abs{w_n'(x_k)}/\norm{w_n}$ for $K''$ is $\rho^{-1}$ times the corresponding quotient for $K_1$. So Proposition~\ref{p:depth} gives a number $n$, which depends only on $K_1$, such that every Leja sequence of $K''$ satisfies
+\[
+\min_{k<n}\abs{w_n'(x_k)}\le\rho^{-1}e^{-M}\norm{w_n},\qquad A\log n\le\frac{AC_1}{\sqrt p}M+6A\log M\le\frac M4+6A\log M .
+\]
+The numbers $\rho$ and $A$ are fixed. So for large $M$ we have $\rho^{-1}e^{-M}\le n^{-A}$, and $n\ge N\ge M^4\ge A$. We fix such a number $M$.
+
+(c) Let $z\in K''$ and $0<r\le\diam K''$.
+
+\emph{Large $r$.} Let $r\ge\eta$. By (a) and its proof there are a point $z_1\in K'$ with $\abs{z-z_1}\le4\rho$ and, for $r'=r-8\rho\le\diam K'$, points $z_1'\in K'$ with $\kappa'r'\le\abs{z_1-z_1'}\le r'$ and $z'\in K''$ with $\abs{z'-z_1'}\le4\rho$. Then $\abs{z-z'}\le r$ and
+\[
+\abs{z-z'}\ge\kappa'r'-8\rho\ge\kappa'r-16\rho\ge(1-\eta)\kappa'r ,
+\]
+because $16\rho\le\kappa'\eta^2\le\eta\kappa'r$.
+
+\emph{Small $r$.} Let $r<\eta$. As in the proof of Lemma~\ref{l:up} it suffices to find points of $K''$ whose distances from $z$ increase from arbitrarily small numbers to a number $\ge\frac12\eta$, and each distance is at most $C_a$ times the preceding one. Here $C_a$ depends only on $\varepsilon_0$ and $\theta$, so it is an absolute constant. We use the coordinate $z/\rho$. So we have to reach the distance $\frac12\eta/\rho$ from a point $z\in K_1$.
+
+Let $\abs z<1$. The points (i)--(v) in the proof of Lemma~\ref{l:up} lead to distances that are bounded from below by $C_a^{-1}$. The part of $\rho^{-1}K'$ in $\Dc(0,5\eta/\rho)$ is an almost straight arc through $0$ with both ends on the circle. So for every $s\in[3,4\eta/\rho]$ it contains a point $z'$ with $\abs{z'}=s$. There is a point of $\cN$ at a distance smaller than $\delta$ from $z'$, and there are leaves at a distance of at most $\delta$ from this point. We take $s=3,6,12,\dots$ as long as $s\le4\eta/\rho$.
+
+Let $z$ belong to a cluster in the tree of $b\in\cN$. The points (i)--(iii) in the proof of Lemma~\ref{l:up}, with $\delta$ and $G'$ in place of $d(c)$ and $G$, lead to a distance of at least $\delta/100$. Then we follow $\rho^{-1}K'$ from $b$ up to the distance $\frac32\eta/\rho$, and we take leaves close to the points $z'$ on this way with $\abs{z'-b}=3\delta,6\delta,12\delta,\dots$. As before there are such leaves at a distance of at most $2\delta$ from $z'$, provided that $\abs{z'}\ge\frac52$. We have to choose the direction such that this is true.
+\begin{itemize}[leftmargin=*]
+\item If $\abs b>2\eta/\rho$, then every direction in which the arc is long enough can be used, because $\abs{z'}\ge\abs b-\frac32\eta/\rho\ge\frac12\eta/\rho\ge\frac52$.
+\item If $\abs b\le2\eta/\rho$, then $b$ lies in the almost straight arc $\rho^{-1}K'\cap\Dc(0,5\eta/\rho)$. We move away from $0$ on this arc. Then $\abs{z'}$ increases, so $\abs{z'}\ge\abs b\ge\frac52$. The end of the arc has the distance $5\eta/\rho$ from $0$, and therefore a distance of at least $3\eta/\rho$ from $b$.
+\end{itemize}
+This proves (c).
+\end{proof}
+
+\begin{lemma}\label{l:stable}
+Let $K'$ be an infinite compact set, $n\ge1$ and $\varkappa>0$, and suppose that every Leja sequence of $K'$ satisfies $\min_{k<n}\abs{w_n'(x_k)}\le\varkappa\norm{w_n}_{K'}$. Then there is $\eta'>0$ such that for every infinite compact set $\tilde K$ whose Hausdorff distance from $K'$ is at most $\eta'$, every Leja sequence of $\tilde K$ satisfies $\min_{k<n}\abs{w_n'(x_k)}\le2\varkappa\norm{w_n}_{\tilde K}$.
+\end{lemma}
+\begin{proof}
+Otherwise there are sets $\tilde K_\nu$ that converge to $K'$ in the Hausdorff metric, and Leja sequences $(x_{t,\nu})_t$ of $\tilde K_\nu$ with $\min_{k<n}\abs{w_{n,\nu}'(x_{k,\nu})}>2\varkappa\norm{w_{n,\nu}}_{\tilde K_\nu}$, where $w_{t,\nu}(z)=\prod_{l<t}(z-x_{l,\nu})$. We pass to a subsequence such that $x_{t,\nu}\to x_t$ for all $t\le n$. Then $x_t\in K'$, and the polynomials $w_{t,\nu}$ converge to $w_t$, uniformly on bounded sets. Hence $\norm{w_{t,\nu}}_{\tilde K_\nu}\to\norm{w_t}_{K'}$, and $\abs{w_{t,\nu}(x_{t,\nu})}=\norm{w_{t,\nu}}_{\tilde K_\nu}$ gives $\abs{w_t(x_t)}=\norm{w_t}_{K'}$ for $1\le t\le n$. So $x_0,\dots,x_n$ are the first points of a Leja sequence of $K'$. In the limit we get $\min_{k<n}\abs{w_n'(x_k)}\ge2\varkappa\norm{w_n}_{K'}$, and $\norm{w_n}_{K'}>0$ because $K'$ is infinite. This contradicts the assumption.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+\emph{Construction.} Let $K^{(0)}=[0,1]$, which is uniformly perfect with the constant $\frac12$. Suppose that $K^{(j)}$ is a finite union of pairwise disjoint arcs, and if $j\ge1$, suppose that there is an integer $n_j\ge j$ such that
+\begin{equation}\label{step1}
+\min_{k<n_j}\abs{w_{n_j}'(x_k)}\le n_j^{-j}\,\norm{w_{n_j}}_{K^{(j)}}\qquad\text{for every Leja sequence of }K^{(j)} .
+\end{equation}
+We choose $\eta_{j+1}\in(0,2^{-j-2}]$ with $\eta_{j+1}\le\frac14\eta_j$ if $j\ge1$, so small that Lemma~\ref{l:onestep} can be applied to $K'=K^{(j)}$ with $\eta=\eta_{j+1}$, and such that for $j\ge1$ the conclusion of Lemma~\ref{l:stable} holds for $K'=K^{(j)}$, $n=n_j$, $\varkappa=n_j^{-j}$ with $\eta'=2\eta_{j+1}$. Let $K^{(j+1)}$ and $n_{j+1}$ be the set $K''$ and the number $n$ of Lemma~\ref{l:onestep} for $A=j+1$ and $\eta=\eta_{j+1}$.
+
+\emph{The limit.} The Hausdorff distance of $K^{(j)}$ and $K^{(j+1)}$ is at most $\eta_{j+1}$, and $\sum_j\eta_j<\infty$. So the sets $K^{(j)}$ converge in the Hausdorff metric to a compact set $K$, and the distance of $K$ from $K^{(j)}$ is at most $\sum_{i>j}\eta_i\le2\eta_{j+1}$. By Lemma~\ref{l:onestep}(c) and induction, all $K^{(j)}$ are uniformly perfect with the constant
+\[
+\kappa=\min\bigl(\kappa_1,\tfrac12\bigr)\prod_{i\ge1}(1-\eta_i)>0 .
+\]
+This passes to the limit. Let $z\in K$ and $0<r\le\diam K$. We choose $z_j\in K^{(j)}$ with $z_j\to z$, and for $r_j=\min(r,\diam K^{(j)})\to r$ points $z_j'\in K^{(j)}$ with $\kappa r_j\le\abs{z_j-z_j'}\le r_j$. Every limit point $z'$ of the sequence $(z_j')$ lies in $K$ and satisfies $\kappa r\le\abs{z-z'}\le r$. So $K$ is uniformly perfect with the constant $\kappa$, and it is infinite.
+
+\emph{The Leja sequences of $K$.} Let $j\ge1$. By Lemma~\ref{l:stable} and the choice of $\eta_{j+1}$, every Leja sequence $(x_t)$ of $K$ satisfies
+\[
+\min_{k<n_j}\abs{w_{n_j}'(x_k)}\le2n_j^{-j}\,\norm{w_{n_j}}_K .
+\]
+Let $A>0$. For $j\ge A+1$ and $n_j\ge2$ the right side is at most $n_j^{-A}\norm{w_{n_j}}_K$. Since $n_j\ge j$, this gives infinitely many $n$. The lower bound for $\Lambda_n$ was derived after Theorem~\ref{t:main}.
+\end{proof}
+
+\begin{remark}\label{r:cantor}
+(a) The constant $\kappa$ in this proof is bounded from below by an absolute constant, since $\eta_i\le2^{-i-1}$. (b) The set $K$ is a Cantor set. It has no isolated points. By the choice of $\eta$ in the proof of Lemma~\ref{l:onestep}, the $2\eta_{j+1}$-neighbourhoods of the arcs of $K^{(j)}$ are pairwise disjoint, and $K$ lies in their union. The diameters of these arcs are at most $\eta_j$ for $j\ge1$. So every connected component of $K$ is a point. (c) In the construction we can start with any finite union $K^{(0)}$ of disjoint arcs. So the sets with the property of Theorem~\ref{t:main} can be found arbitrarily close to $K^{(0)}$ in the Hausdorff metric.
+\end{remark}
+
+\section{A numerical illustration}\label{s:num}
+
+The proof needs a large gain $\Delta$, many sites $p$ and very many layers. So the sets of Theorem~\ref{t:finite} cannot be reached by a computation. But the mechanism can be seen in small models. This section is only an illustration, and no part of the proof uses it.
+
+We take $M$ layers of $p$ sites as in Section~\ref{s:sites}, with a ratio $X$ of the radii that is not close to $1$. In \eqref{beta1} the number $2$ is replaced by a smaller \emph{descent} $d$ per layer. The gain of a layer, that is, the logarithm of the minimum of the left side of \eqref{gain} over all $S$ and all $z$ with $\abs z=X$, is found by a complete search over $S$ and over a grid of points $z$. For the wave the gain has to be larger than $d$; the difference is the \emph{margin}. The clusters are the main clusters and the central cluster, in some runs also one further cluster at each site. The zeros of $Q$ are placed at the centres of the clusters, and the leaves are found by solving $Q=\chi_I$ near $c_I$ with Newton's method. The set $K$ is replaced by the end points of the leaves with $\theta=0.05$. Then the greedy process \eqref{leja} is carried out for the first $N+pM$ steps in floating point arithmetic.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}rrrrrrrll@{}}
+\toprule
+$p$ & $M$ & $X$ & gain & $d$ & clusters & $N$ & unvisited leaves at the first return & order\\
+\midrule
+4 & 9 & 2.00 & 1.01 & 0.4 & 37 & 33790 & 0, 0, 0, 2, 10, 24, 50, 102, 212 & as predicted\\
+4 & 8 & 2.00 & 1.01 & 0.6 & 65 & 75981 & 0, 0, 0, 2, 12, 34, 80, 194 & as predicted\\
+6 & 6 & 1.80 & 1.15 & 0.6 & 73 & 50299 & 0, 0, 2, 14, 52, 150 & as predicted\\
+16 & 5 & 1.50 & 1.61 & 0.6 & 81 & 47332 & 0, 2, 38, 152, 530 & as predicted\\
+16 & 4 & 1.50 & 1.61 & 1.2 & 65 & 14333 & 0, 0, 18, 114 & as predicted\\
+16 & 6 & 1.25 & 0.91 & 0.6 & 97 & 38712 & 0, 0, 4, 36, 110, 308 & one site late\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Six runs of the greedy process. The eighth column gives the numbers of unvisited leaves in the layers $0,1,\dots,M-1$ at the time of the first return.}\label{tabnum}
+\end{table}
+
+Table~\ref{tabnum} shows six of $22$ runs. In $18$ runs the first $pM$ returns took place in the main clusters, exactly one in each of them, in the order of the layers. This includes all $14$ runs with $p\le8$. In the runs of the table all leaves of the layer $0$ had been visited at the first return, and almost all leaves of the next layers, while there were still unvisited leaves in the outer layers. This is the situation of Step~5. In the four other runs, with $p=12$ or $p=16$, the margin was only $0.31$ or $0.37$, and the order was not exactly the predicted one. In the run in the last line of the table, the only one of them that we looked at in detail, one site close to the gap got its second point after the first two sites of the next layer. The proof avoids this with a large margin.
+
+In these models $p$ is so small that the depth of the centre is still smaller than $\log N$. So they show the mechanism, but not a large exponent. The programs are contained in the folder \texttt{code} that belongs to this paper.
+
+\section{Remarks and open questions}\label{s:open}
+
+\subsection{Where the gap is used}
+Lemma~\ref{l:gain} needs $p\alpha^2\le4$. If $\alpha$ is much larger, then the factor $b^{p-1}$ in \eqref{low} is small and destroys the gain. If $\alpha$ is smaller, then the corridor is narrower than necessary. With complete circles of sites instead of arcs the proof would give sets with $\log n\le CM$ and a depth of at least $M$, that is, an exponent that is bounded in terms of the constant of uniform perfectness. So it is the common gap that makes the exponents unbounded.
+
+\subsection{An explicit rate for a larger class of sets}\label{ss:rate}
+The construction gives no explicit rate in Theorem~\ref{t:main}, because the numbers $M_1(k_1)$ and $n_j$ are not estimated. For the larger class of compact sets with a H\"older continuous Green function there is a different mechanism with an explicit rate. We mention it without proof. Our proof has not been checked independently yet, and nothing in this paper depends on it. There are a compact set $K$, the union of the closed unit disc and of countably many closed discs that accumulate only at the point $1$, with a H\"older continuous Green function, and a Leja sequence of $K$ with $\Lambda_n\ge\frac13\exp\bigl(c(\log n/\log\log n)^{3/2}\bigr)$ for infinitely many $n$. There the rings of sites need no gap. The discs of $K$ are extremely small compared with their mutual distances, so that a point in one of them raises the potential there above the level for the rest of the process. For the same reason these sets are not uniformly perfect.
+
+\subsection{What stays open}\label{ss:open}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{Connected sets.} Is $\Lambda_n$ bounded by a power of $n$ for the Leja sequences of every continuum $K\subset\C$? This is known if the outer boundary is contained in a finite plane graph with smooth edges and without cusps, and for finite unions of disjoint $C^{1,\alpha}$ curves and arcs \cite{PG}. It is open for quasicircles, for Lipschitz graphs and for curves with a cusp. Our construction does not apply to connected sets. It uses that a visited leaf lies higher than the neighbouring free places by the amount $\log\frac1\theta$, see \eqref{v4}, and that nothing of $K$ lies between two neighbouring leaves. In a connected set there are always points of $K$ at the distance of neighbouring points $x_i$, where the potential is lower.
+\item \emph{The largest possible growth.} For every uniformly perfect $K$ we have $\Lambda_n\le\exp(C\log^4n)$ \cite{PS}. By Theorem~\ref{t:main} this cannot be replaced by a power of $n$. What is the largest possible growth between these bounds? Is there a uniformly perfect set and $\varepsilon>0$ with $\Lambda_n\ge\exp((\log n)^{1+\varepsilon})$ for infinitely many $n$? Theorem~\ref{t:main} gives no rate, and it gives a lower bound only for infinitely many $n$. Is there a uniformly perfect set with $\Lambda_n\ge n^A$ for every $A$ and all $n\ge n_0(A)$?
+\item \emph{A geometric condition.} Which uniformly perfect sets have polynomial growth? Uniformly disconnected sets have it \cite{PG}, and the set of Theorem~\ref{t:main} does not. Is there a geometric condition on $K$ that is equivalent to polynomial growth of $\Lambda_n$?
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AN} V. Andrievskii, F. Nazarov, \emph{A simple upper bound for Lebesgue constants associated with Leja points on the real line}, J. Approx. Theory \textbf{275} (2022), Art.~105699; arXiv:2111.04607.
+
+\bibitem{CT} L. Carleson, V. Totik, \emph{H\"older continuity of Green's functions}, Acta Sci. Math. (Szeged) \textbf{70} (2004), 557--608.
+
+\bibitem{PC} Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on circles and discs via a M\"obius transfer}, preprint, 2026.
+
+\bibitem{PL} Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: the disc, convex arcs and general compact sets}, preprint, 2026.
+
+\bibitem{PS} Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: sets with corners and uniformly perfect sets}, preprint, 2026.
+
+\bibitem{PG} Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on plane graphs, smooth curves and Cantor sets}, preprint, 2026.
+
+\bibitem{Ou} M. Ouna\"ies, \emph{A sharp bound on the Lebesgue constant for Leja points in the unit disk}, J. Approx. Theory \textbf{213} (2017), 70--77; arXiv:1607.02006.
+
+\bibitem{Po} C. Pouchol, \emph{Lebesgue constants of Leja sequences: a universal lower bound and improved upper bounds on the real line}, arXiv:2607.01836v2 (2026).
+
+\bibitem{TT} R. Taylor, V. Totik, \emph{Lebesgue constants for Leja points}, IMA J. Numer. Anal. \textbf{30} (2010), 462--486.
+
+\bibitem{To} V. Totik, \emph{The Lebesgue constants for Leja points are subexponential}, J. Approx. Theory \textbf{287} (2023), Art.~105863.
+
+\end{thebibliography}
+
+\end{document}

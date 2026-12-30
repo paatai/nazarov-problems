@@ -1,0 +1,56 @@
+Curated by Paata Ivanisvili
+stress cases: wave p P0 M kappa 0.02 50 0.1 3 2
+--- 16 10 4 1.4
+p=16 P0=10 X=1.625 M=4 kappa=1.4: clusters 65, min/max harmonic measure 1.03e-03 4.51e-02 (centre 2.14e-03), N=48774 leaves, log N=10.79, max beta=43.6
+leaf circles: |z-c_I|/s_I between 0.835 and 0.999; 243870 candidate points
+second visit 1 at t=48548: layer 0 site 7; unvisited per layer (centre,0,1,..): 0 0 0 36 190; mean of h_t = 7.65
+second visit 17 at t=48758: layer 1 site 7; unvisited per layer (centre,0,1,..): 0 0 0 0 32; mean of h_t = 8.58
+second visit 33 at t=48806: layer 2 site 0; unvisited per layer (centre,0,1,..): 0 0 0 0 0; mean of h_t = 3.42
+second visit 49 at t=48822: layer 3 site 14; unvisited per layer (centre,0,1,..): 0 0 0 0 0; mean of h_t = 0.32
+second visit 64 at t=48837: layer 3 site 8; unvisited per layer (centre,0,1,..): 0 0 0 0 0; mean of h_t = 5.50
+==> n=48837, order as planned: YES; log(max|w_n|/|w_n'(x_k)|), nodes of the centre: -2.65 to -2.22; prediction kappa(M-1)+g0+log|u_S|+log(2 theta s_0/D_0) = -2.20; without the scale term log(s_0/D_0): 7.87
+mean of beta over the equilibrium measure: 34.72; largest mean of h_t over all t: 11.68 at t=48717; (log t)^2 = 116.6
+--- 32 12 3 1.5
+p=32 P0=12 X=1.375 M=3 kappa=1.5: clusters 97, min/max harmonic measure 1.48e-03 2.40e-02 (centre 2.69e-03), N=33877 leaves, log N=10.43, max beta=29.4
+leaf circles: |z-c_I|/s_I between 0.856 and 0.998; 169385 candidate points
+second visit 1 at t=33749: layer 0 site 16; unvisited per layer (centre,0,1,..): 0 0 0 128; mean of h_t = 8.65
+second visit 33 at t=33909: layer 1 site 31; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 5.26
+second visit 65 at t=33941: layer 2 site 27; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 0.04
+second visit 96 at t=33972: layer 2 site 20; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 6.21
+==> n=33972, order as planned: YES; log(max|w_n|/|w_n'(x_k)|), nodes of the centre: -2.01 to -1.60; prediction kappa(M-1)+g0+log|u_S|+log(2 theta s_0/D_0) = -1.60; without the scale term log(s_0/D_0): 7.37
+mean of beta over the equilibrium measure: 22.37; largest mean of h_t over all t: 11.59 at t=33746; (log t)^2 = 108.9
+
+negative control: wave 8 6 3 kappa 0.02 60 0.1 3 2
+--- control: p=8 P0=6 M=3, g = log P0 - 1/2 = 1.3, kappa=1.3
+p=8 P0=6 X=1.750 M=3 kappa=1.3: clusters 25, min/max harmonic measure 1.21e-02 8.01e-02 (centre 1.97e-02), N=4955 leaves, log N=8.51, max beta=11.3
+second visit 1 at t=4955: layer 0 site 0; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 5.89
+second visit 9 at t=4963: layer 1 site 7; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 1.04
+second visit 17 at t=4971: layer 2 site 4; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 0.75
+second visit 24 at t=4978: layer 2 site 3; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 4.75
+==> n=4978, order as planned: YES; log(max|w_n|/|w_n'(x_k)|), nodes of the centre: -4.47 to -4.17; prediction kappa(M-1)+g0+log|u_S|+log(2 theta s_0/D_0) = -4.13; without the scale term log(s_0/D_0): 5.59
+--- control: p=8 P0=6 M=3, g = log P0 - 1/2 = 1.3, kappa=2.5
+p=8 P0=6 X=1.750 M=3 kappa=2.5: clusters 25, min/max harmonic measure 1.21e-02 8.01e-02 (centre 1.97e-02), N=4955 leaves, log N=8.51, max beta=8.9
+second visit 1 at t=4955: layer 0 site 0; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 4.09
+second visit 6 at t=4960: layer 1 site 4  <-- NOT IN THE PLANNED ORDER; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 1.51
+second visit 7 at t=4961: layer 1 site 1  <-- NOT IN THE PLANNED ORDER; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 1.50
+second visit 8 at t=4962: layer 1 site 6  <-- NOT IN THE PLANNED ORDER; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 1.93
+second visit 9 at t=4963: layer 1 site 3; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 0.89
+second visit 14 at t=4968: layer 2 site 4  <-- NOT IN THE PLANNED ORDER; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 0.49
+second visit 15 at t=4969: layer 2 site 0  <-- NOT IN THE PLANNED ORDER; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 1.07
+second visit 16 at t=4970: layer 2 site 6  <-- NOT IN THE PLANNED ORDER; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 1.87
+second visit 17 at t=4971: layer 2 site 2; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 2.33
+second visit 22 at t=4976: layer 0 site 6  <-- NOT IN THE PLANNED ORDER; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 2.00
+second visit 23 at t=4977: layer 0 site 1  <-- NOT IN THE PLANNED ORDER; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 1.59
+--- control: p=8 P0=6 M=3, g = log P0 - 1/2 = 1.3, kappa=4
+p=8 P0=6 X=1.750 M=3 kappa=4: clusters 25, min/max harmonic measure 1.21e-02 8.01e-02 (centre 1.97e-02), N=4955 leaves, log N=8.51, max beta=5.9
+second visit 1 at t=4955: layer 0 site 0; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 1.84
+second visit 2 at t=4956: layer 1 site 4  <-- NOT IN THE PLANNED ORDER; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 1.97
+second visit 3 at t=4957: layer 1 site 6  <-- NOT IN THE PLANNED ORDER; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 1.71
+second visit 4 at t=4958: layer 1 site 2  <-- NOT IN THE PLANNED ORDER; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 2.02
+second visit 5 at t=4959: layer 1 site 5  <-- NOT IN THE PLANNED ORDER; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 1.14
+second visit 6 at t=4960: layer 1 site 1  <-- NOT IN THE PLANNED ORDER; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 1.48
+second visit 7 at t=4961: layer 1 site 7  <-- NOT IN THE PLANNED ORDER; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 1.29
+second visit 8 at t=4962: layer 1 site 3  <-- NOT IN THE PLANNED ORDER; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 1.67
+second visit 9 at t=4963: layer 1 site 0; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 0.89
+second visit 10 at t=4964: layer 2 site 4  <-- NOT IN THE PLANNED ORDER; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 0.14
+second visit 11 at t=4965: layer 0 site 7  <-- NOT IN THE PLANNED ORDER; unvisited per layer (centre,0,1,..): 0 0 0 0; mean of h_t = 0.50

@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+P0=4 p=16: log 1/omega(centre) for M=2,4,6: 3.82 5.32 6.64 -> cost per layer 0.659 (bound (pi/2)P0/sqrt p = 1.571); smallest omega at M=6: 7.57; full rings: cost per layer 0.913
+P0=4 p=64: log 1/omega(centre) for M=2,4,6: 5.16 6.55 7.56 -> cost per layer 0.503 (bound (pi/2)P0/sqrt p = 0.785); smallest omega at M=6: 9.07; full rings: cost per layer 0.952
+P0=4 p=256: log 1/omega(centre) for M=2,4,6: 6.52 7.77 8.47 -> cost per layer 0.353 (bound (pi/2)P0/sqrt p = 0.393); smallest omega at M=6: 10.51; full rings: cost per layer 0.962
+P0=8 p=16: log 1/omega(centre) for M=2,4,6: 4.05 6.11 8.03 -> cost per layer 0.958 (bound (pi/2)P0/sqrt p = 3.142); smallest omega at M=6: 8.97; full rings: cost per layer 1.211
+P0=8 p=64: log 1/omega(centre) for M=2,4,6: 5.42 7.34 8.83 -> cost per layer 0.745 (bound (pi/2)P0/sqrt p = 1.571); smallest omega at M=6: 10.67; full rings: cost per layer 1.295
+P0=8 p=256: log 1/omega(centre) for M=2,4,6: 6.77 8.38 9.32 -> cost per layer 0.469 (bound (pi/2)P0/sqrt p = 0.785); smallest omega at M=6: 12.17; full rings: cost per layer 1.321

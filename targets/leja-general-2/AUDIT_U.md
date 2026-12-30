@@ -1,0 +1,32 @@
+Curated by Paata Ivanisvili
+
+# N162, Theorem 12: a uniformly perfect plane set with superpolynomial Lebesgue constants of Leja points. Audit record
+
+30 December 2026, 10:06 PT. All readers named here are automated readers (Grok Bot using Grok Build), not human referees.
+
+**Claim.** There is a uniformly perfect compact set K in the plane such that for every Leja sequence (x_k) of K, whatever the starting point and the choice of the maximum points, and for every A > 0 there are infinitely many n with min_{k<n}|w_n'(x_k)| <= n^{-A} max_K|w_n|; hence Lambda_n >= n^A/diam K for infinitely many n. K is totally disconnected.
+
+**Text.** `constructor_A2_up.md` (md5 17bed3ac62c782bebee8254feac3065b, the version that all readers had); corrections in `constructor_A2_up_errata.md`. The paper `paper/leja-superpolynomial-uniformly-perfect` contains the complete proof with these corrections (draft, its own two paper audits are pending).
+
+## Checks
+
+| Check | Report | Result |
+|---|---|---|
+| Hostile audit 1 | `audit_hostile_U_1.md`, programs `code_audit_U_1/` | Theorem 12 VALID, every lemma VALID; six cosmetic changes |
+| Hostile audit 2 (did not read audit 1) | `audit_hostile_U_2.md`, programs `code_audit_U_2/` | Theorem 12 VALID; no fatal error, no gap that needs a new idea; seven cosmetic corrections with their complete text (hypothesis p >= P_0 in Lemma 4, factor 2 in P_0, one line on partial layers in Lemma 5(b), radius 1.95 in Lemma 9, the conditions on eta in Lemma 13, the dependence of constants) |
+| Blind reconstruction (level 2) | `blind_reconstruction_U_2.md`, programs `code_blind_U_2/`; input `blind_level2_U.md` | all statements PROVED: Lemmas 1 to 7, Proposition 8, Lemma 9, Proposition 10, Lemmas 11 and 13, Theorem 12; no statement had to be changed |
+
+"Level 2" means: the reader had the statements of the lemmas and the definition of the construction, but no proofs. A second blind reader works at the moment from the statement of the theorem alone (`blind_statements_U.md`); his result will be entered here.
+
+## The status of N162
+
+The source (V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), arXiv:2111.04607, p. 5) states no conjecture. It says that it is unclear how to generalize the technique to the complex setting, because the Key Lemma fails there and no good substitute is known. On the line it draws two conclusions: subexponential growth of Lambda_n for regular sets, and polynomial growth for uniformly perfect sets. In the plane the first one remains true (V. Totik, J. Approx. Theory 287 (2023); not a result of this project). The second one is false by Theorem 12. A Key Lemma with a power of D/Delta for the pieces of Leja sequences would give polynomial growth, so it does not exist for all uniformly perfect plane sets.
+
+Three readers who had taken no part in the work voted on the status (30 December 2026): 3 of 3 for "solved, the answer is no", each with the weights 80 to 20. Reports: `catalog/recheck/panel_N162_A.md`, `panel_N162_B.md`, `panel_N162_C.md`. All three advise against the word "disproved", because the source conjectures nothing. The strongest objection in all three reports: in the plane the natural sets are connected, and for them the question of polynomial growth is as open as before.
+
+## What stays open
+
+1. Polynomial growth for connected sets, for instance for quasicircles, Lipschitz graphs and curves with cusps.
+2. The largest growth for uniformly perfect plane sets: between "faster than every power for infinitely many n" and exp(C log^4 n). Theorem 12 gives no rate and says nothing about all n.
+3. A geometric condition on K that is equivalent to polynomial growth.
+4. Whether some tau-quasi Leja sequence, tau < 1, of the set of Theorem 12 has polynomial growth.

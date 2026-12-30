@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+p=16 P0=12 (g=1.98) M=4: min over later layers of Upsilon-(g-2)k = 0.03 (claim >= 0); visited main clusters: min Upsilon-|k| = 11.31; max Upsilon/(1+|k|)^2 = 20.16; min over k >= 8 of Upsilon/k^2 = 9000000000.00
+p=16 P0=12 (g=1.98) M=8: min over later layers of Upsilon-(g-2)k = 0.03 (claim >= 0); visited main clusters: min Upsilon-|k| = 11.21; max Upsilon/(1+|k|)^2 = 20.16; min over k >= 8 of Upsilon/k^2 = 5.42
+p=16 P0=12 (g=1.98) M=16: min over later layers of Upsilon-(g-2)k = 0.03 (claim >= 0); visited main clusters: min Upsilon-|k| = 11.31; max Upsilon/(1+|k|)^2 = 20.16; min over k >= 8 of Upsilon/k^2 = 3.76
+p=32 P0=16 (g=2.27) M=4: min over later layers of Upsilon-(g-2)k = 0.01 (claim >= 0); visited main clusters: min Upsilon-|k| = 11.34; max Upsilon/(1+|k|)^2 = 29.59; min over k >= 8 of Upsilon/k^2 = 9000000000.00
+p=32 P0=16 (g=2.27) M=8: min over later layers of Upsilon-(g-2)k = 0.01 (claim >= 0); visited main clusters: min Upsilon-|k| = 11.34; max Upsilon/(1+|k|)^2 = 29.59; min over k >= 8 of Upsilon/k^2 = 8.77
+p=32 P0=16 (g=2.27) M=16: min over later layers of Upsilon-(g-2)k = 0.01 (claim >= 0); visited main clusters: min Upsilon-|k| = 11.34; max Upsilon/(1+|k|)^2 = 29.59; min over k >= 8 of Upsilon/k^2 = 5.50

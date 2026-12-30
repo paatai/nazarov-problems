@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+p=16 M=4 X=1.5 passive=0: gain 1.606, descent 1.2; clusters 65, N=14333, D by layer [59, 25, 62, 189, 615]; balance of the N first nodes: spread 0.176
+  unvisited leaves by layer at the first second visit in each layer: [[0, 0, 0, 18, 114], [0, 0, 0, 0, 16], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
+  the first 64 second visits are in the main clusters, layer after layer: True; n=14396; log(||w_n||/|w_n'(x_k)|)+log(D_0/s_0) for the centre: 5.42...6.49
+p=16 M=6 X=1.25 passive=0: gain 0.913, descent 0.6; clusters 97, N=38712, D by layer [92, 31, 50, 104, 237, 567, 1423]; balance of the N first nodes: spread 0.083
+  unvisited leaves by layer at the first second visit in each layer: [[0, 0, 0, 4, 36, 110, 308], [0, 0, 0, 0, 0, 34, 114], [0, 0, 0, 0, 0, 0, 32], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0]]
+  the first 96 second visits are in the main clusters, layer after layer: False; n=38807; log(||w_n||/|w_n'(x_k)|)+log(D_0/s_0) for the centre: 4.35...6.15
+p=4 M=9 X=2.0 passive=0: gain 1.014, descent 0.4; clusters 37, N=33790, D by layer [74, 25, 43, 78, 147, 280, 537, 1042, 2059, 4216]; balance of the N first nodes: spread 0.023
+  unvisited leaves by layer at the first second visit in each layer: [[0, 0, 0, 0, 2, 10, 24, 50, 102, 212], [0, 0, 0, 0, 0, 2, 10, 24, 52, 108], [0, 0, 0, 0, 0, 0, 2, 10, 26, 54], [0, 0, 0, 0, 0, 0, 0, 0, 8, 22], [0, 0, 0, 0, 0, 0, 0, 0, 0, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+  the first 36 second visits are in the main clusters, layer after layer: True; n=33825; log(||w_n||/|w_n'(x_k)|)+log(D_0/s_0) for the centre: 3.56...4.44
+p=16 M=5 X=1.5 passive=0: gain 1.606, descent 0.6; clusters 81, N=47332, D by layer [72, 29, 68, 200, 624, 2031]; balance of the N first nodes: spread 0.060
+  unvisited leaves by layer at the first second visit in each layer: [[0, 0, 2, 38, 152, 530], [0, 0, 0, 0, 18, 114], [0, 0, 0, 0, 0, 16], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
+  the first 80 second visits are in the main clusters, layer after layer: True; n=47411; log(||w_n||/|w_n'(x_k)|)+log(D_0/s_0) for the centre: 4.05...5.12
+p=6 M=6 X=1.8 passive=1: gain 1.145, descent 0.6; clusters 73, N=50299, D by layer [135, 33, 65, 152, 375, 957, 2596]; balance of the N first nodes: spread 0.164
+  unvisited leaves by layer at the first second visit in each layer: [[0, 0, 0, 2, 14, 52, 150], [0, 0, 0, 0, 0, 14, 50], [0, 0, 0, 0, 0, 0, 12], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0]]
+  the first 36 second visits are in the main clusters, layer after layer: True; n=50334; log(||w_n||/|w_n'(x_k)|)+log(D_0/s_0) for the centre: 3.77...5.07
+p=4 M=8 X=2.0 passive=1: gain 1.014, descent 0.6; clusters 65, N=75981, D by layer [129, 29, 52, 106, 220, 468, 1014, 2258, 5331]; balance of the N first nodes: spread 0.155
+  unvisited leaves by layer at the first second visit in each layer: [[0, 0, 0, 0, 2, 12, 34, 80, 194], [0, 0, 0, 0, 0, 2, 14, 36, 92], [0, 0, 0, 0, 0, 0, 2, 14, 38], [0, 0, 0, 0, 0, 0, 0, 2, 14], [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0]]
+  the first 32 second visits are in the main clusters, layer after layer: True; n=76012; log(||w_n||/|w_n'(x_k)|)+log(D_0/s_0) for the centre: 4.65...5.68
