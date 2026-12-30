@@ -1,0 +1,898 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A C1 version of the factorization of Nazarov, Polterovich and Sodin},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\dv}{div}
+
+\begin{document}
+
+\title[A $C^1$ version of the factorization of Nazarov, Polterovich and Sodin]{A $C^1$ version of the factorization of\\ Nazarov, Polterovich and Sodin}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 35J10; Secondary 30C62, 35B05, 58J50}
+\keywords{Schr\"odinger equation, nodal sets, quasiconformal maps, bi-Lipschitz maps, Beltrami equation, Laplace eigenfunctions}
+
+\begin{abstract}
+Let $q$ be a real bounded potential in the unit disc with small supremum norm. We show that every real solution $F\not\equiv0$ of $\Delta F+qF=0$ has the form $F=\varphi\cdot(U\circ h)$, where $U$ is harmonic, $h$ is a $C^{1,1/8}$ diffeomorphism of the closed disc onto itself with $h(0)=0$ and $\|Dh-I\|\le C\|q\|_\infty$, and $\varphi$ is a positive H\"older continuous function with $|\varphi-1|\le C\|q\|_\infty$ that is equal to $1$ on the nodal set of $F$. The constants are absolute; they do not depend on the growth or on the zeros of $F$. Nazarov, Polterovich and Sodin proved such a factorization with a quasiconformal map $h$ and asked whether $h$ can be chosen $C^1$-smooth or Lipschitz with a controlled differential; so the answer is yes. The proof uses a separate factor in every nodal domain and a power of its conformal radius as a barrier. In general $\varphi$ depends on $F$ and does not solve the equation. In the second part of the paper we study factors $\varphi$ that are positive solutions of the same equation. If $\varphi$ is given before $F$, then neither $\|Dh\|$ nor $\|Dh^{-1}\|$ can be bounded independently of $F$, for $K$-quasiconformal maps $h$ with any fixed $K$. If $\varphi$ is chosen after $F$, then for small $q$ the constants must be at least $1+c\|q\|_\infty\log(1/\|q\|_\infty)$, and no constant exists if the smallness of $q$ is measured in the conformally invariant norm $\sup(1-|z|^2)^2|q(z)|$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $\D$ be the unit disc, let $q$ be a real function in $\D$, $\|q\|=\sup_{\D}|q|$, and consider real solutions of
+\begin{equation}\label{eq:S}
+\Delta F+qF=0\qquad\text{in }\D .
+\end{equation}
+In isothermal coordinates, on discs whose radius is comparable with the wavelength, the equation for Laplace eigenfunctions on a surface takes this form with a small potential. Nazarov, Polterovich and Sodin \cite{NPS} used the following reduction to harmonic functions. If $q$ is smooth and $\|q\|$ is small, then \eqref{eq:S} has a positive solution $\varphi$ with $1-c_1\|q\|\le\varphi\le1$ \cite[Lemma~3.3]{NPS}, and for every solution $F\not\equiv0$ there are a harmonic function $U\colon\D\to\R$ and a $K$-quasiconformal homeomorphism $h\colon\D\to\D$, $h(0)=0$, such that
+\begin{equation}\label{eq:fact}
+F=\varphi\cdot(U\circ h),\qquad K\le1+c_2\|q\|
+\end{equation}
+\cite[Lemma~3.4]{NPS}. A quasiconformal map is only H\"older continuous, and it can distort areas. In Section~7.1 of their paper (``Quasi-conformal or $C^1$-smooth?'') they write:
+\begin{quote}
+Recall that the lemma states that, for any solution $F$ to the Schr\"odinger equation $\Delta F+qF=0$ in the disc $\D$ with small smooth potential $q$, there exist a harmonic function $U\colon\D\to\R$, a positive function $\varphi$, and a quasi-conformal homeomorphism $h$ of $\D$ such that $F=\varphi\cdot(U\circ h)$. It remains unclear to us whether $h$ can be chosen to be $C^1$-smooth (or Lipschitz) with controlled differential: $\|dh\|,\|dh^{-1}\|\le C(\|q\|)$.
+\end{quote}
+This is the text of the second arXiv version. In the first arXiv version the bounds $0<C^{-1}(\epsilon)\le\varphi\le C(\epsilon)$ for $\|q\|\le\epsilon$ are part of the statement. The answer is yes.
+
+\subsection{Results}
+For $q\in L^\infty(\D)$ let $\|q\|$ be the essential supremum of $|q|$. A solution of \eqref{eq:S} is a function $F\in L^1_{\rm loc}(\D)$ that satisfies the equation in the sense of distributions; then $F\in W^{2,p}_{\rm loc}(\D)$ for all $p<\infty$. For smooth $q$ these are the classical solutions. $Dh$ is the differential of $h$, and $I$ is the identity matrix.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $\eps_0>0$ and $C$ with the following property. Let $q\in L^\infty(\D)$ be real, $\|q\|\le\eps_0$, and let $F\not\equiv0$ be a real solution of \eqref{eq:S}. Then there are a harmonic function $U\colon\D\to\R$, a $C^1$ diffeomorphism $h$ of $\overline{\D}$ onto $\overline{\D}$ with $h(0)=0$, and a positive continuous function $\varphi$ on $\overline{\D}$ such that $F=\varphi\cdot(U\circ h)$ in $\D$ and
+\begin{equation}\label{eq:main}
+\|Dh-I\|_{C^{1/8}(\overline{\D})}\le C\|q\|,\qquad\|\varphi-1\|_{C^{1/8}(\overline{\D})}\le C\|q\|.
+\end{equation}
+Moreover, $\varphi=1$ on the nodal set $\{F=0\}$ and on $\partial\D$.
+\end{theorem}
+In particular $\|Dh\|,\|Dh^{-1}\|\le1+C'\|q\|$, and $h$ is $(1+C'\|q\|)$-bi-Lipschitz. The order of the choices is that of the question: $q$ and $F$ are given, and $U$, $\varphi$, $h$ are found. The constants do not depend on $F$: there is no assumption on its growth, on its doubling exponents or on the number of its zeros, and $F$ may be unbounded in $\D$. Smoothness of $q$ is not needed.
+
+
+\subsection{Consequences}
+Because $h$ is close to the identity in $C^1$, statements on zeros and signs of harmonic functions pass to $F$ with a loss of absolute constants only. The nodal set of $F$ is the image of the nodal set of a harmonic function in $\D$ under a $C^{1,1/8}$ diffeomorphism of the closed disc that is close to the identity. The consequence that is named in \cite{NPS} concerns areas. For a closed disc $D$ let $\frac12D$ be the concentric disc of half the radius, let $\beta(D,f)=\log(\max_D|f|/\max_{\frac12D}|f|)$, and let $\beta^*(F)=\max\{3,\sup_{D\subset\D}\beta(D,F)\}$.
+\begin{corollary}\label{cor:area}
+There is an absolute constant $c>0$ such that $\operatorname{Area}\{z\in\D:F(z)>0\}\ge c/\log\beta^*(F)$ for all $q$ and $F$ as in Theorem~\ref{thm:main} with $F(0)=0$.
+\end{corollary}
+\begin{proof}
+We may assume $\beta^*(F)<\infty$. By \cite[Theorem~2.2]{NPS} there is $c_0>0$ such that $\operatorname{Area}\{U>0\}\ge c_0/\log\max\{3,\beta(\D,U)\}$ for every harmonic $U\not\equiv0$ in $\D$ with $U(0)=0$. Let $\eps_0$ be so small that $\frac12\le\varphi\le2$, $|h(z)|\le2|z|$, and the Jacobian of $h^{-1}$ is at least $\frac12$. For the function $U$ of Theorem~\ref{thm:main} we have $U(0)=0$ and $\{F>0\}=h^{-1}(\{U>0\})$, so $\operatorname{Area}\{F>0\}\ge\frac12\operatorname{Area}\{U>0\}$. Moreover $\frac12|F|\le|U\circ h|\le2|F|$ and $h(\frac14\D)\subset\frac12\D$. Hence $\beta(\D,U)\le\log4+\log\bigl(\sup_{\D}|F|/\max_{\frac14\D}|F|\bigr)\le\log4+2\sup_{D\subset\D}\beta(D,F)$.
+\end{proof}
+This is \cite[Theorem~3.2]{NPS} without the factor $\sqrt{\log\log\beta^*(F)}$. By \cite[Section~5]{NPS} it follows that for an eigenfunction $f_\lambda$ on a compact surface the set $\{f_\lambda>0\}$ occupies at least the part $a/\log\lambda$ of every disc whose half it meets; this order is sharp \cite[Theorem~1.5]{NPS}. These area estimates were proved before in \cite{Iv1}, by a different method that does not use a map $h$.
+
+\subsection{The role of the factor}\label{ss:role}
+In \cite[Lemma~3.4]{NPS} the factor is a positive \emph{solution} of \eqref{eq:S}, which is constructed from $q$ alone, before $F$ is given. In the question only positivity of $\varphi$ and, in the first version, two-sided bounds are named, and $\varphi$ comes after $F$. This freedom is necessary, as the second part of the paper shows. If $\varphi$ is a positive solution that is fixed before $F$ and is not constant in $\frac12\D$, then for every $L$ there is a solution $F$ for which no homeomorphism $h$ with $F=\varphi\cdot(U\circ h)$, $U$ harmonic, is $L$-bi-Lipschitz in $\frac12\D$; and for quasiconformal $h$ each of the two bounds $\|Dh\|\le L$, $\|Dh^{-1}\|\le L$ fails separately (Theorem~\ref{thm:onesided}). If $\varphi$ may be chosen after $F$, but only among the positive solutions of \eqref{eq:S}, then constants $1+c\|q\|\log(1/\|q\|)$ are impossible (Theorem~\ref{thm:log}). So the function $\varphi$ of Theorem~\ref{thm:main} is not a solution in general. Whether some constant $C(\|q\|)$ is possible in this case is open; the answer is no if $\|q\|$ is replaced by the conformally invariant norm (Theorem~\ref{thm:inv}). Section~\ref{sec:solutions} contains further results of this kind.
+
+\subsection{Related work}
+The factorization $u=U\circ h$ with a quasiconformal $h$ holds for all solutions of planar equations $\dv(A\nabla u)=0$ with bounded measurable elliptic coefficients; see Alessandrini and Magnanini \cite{AM94} and \cite[Theorem~16.2.1]{AIM}. If $\det A$ is constant and $A$ is H\"older continuous, then one bi-Lipschitz map, the isothermal coordinates, serves all solutions $u$ \cite[Section~6]{CZZ25}; for $A=\varphi^2I$ this case is trivial. The quasiconformal factorization is an important tool for the growth and the zeros of solutions of Schr\"odinger equations in the plane, see \cite{LMNN25,LM19}. For large potentials the logarithmic loss that it causes is sharp \cite{KX26}. For one fixed positive solution $\varphi$ the particular map of \cite{NPS} is not uniformly Lipschitz \cite{Iv0}. We do not know of an earlier result on a Lipschitz or $C^1$ version of \eqref{eq:fact}.
+
+
+\subsection{The proof}
+Because \eqref{eq:S} has a positive solution, every nodal domain $\Omega$ of $F$ is simply connected. Let $R$ be its conformal radius. We look for $P=(1+\psi)F$ with $\psi=0$ on $\partial\Omega$ such that
+\[
+\Delta P=\dv(\beta\psi\nabla F),
+\]
+where $0\le\beta\le2$ is a cut-off function that vanishes where $|\nabla F|$ is small compared with $|F|/R$. This is a \emph{linear} equation for $\psi$ in $\Omega$, whose lower order coefficients are small in the scale $R$. By Liouville's equation $\Delta\log R=-4R^{-2}$ and the estimate $|\nabla R|\le4$, the function $R^{1/8}$ satisfies $\Delta(R^{1/8})\le-\frac14R^{1/8-2}$. So it is a barrier, and $|\psi|\le8\|q\|R^{1/8}$. The equation for $P$ is equivalent to a Beltrami equation, whose coefficient $\mu$ satisfies $|\mu|\le16\|q\|R^{1/8}$. Hence $\mu$ is H\"older continuous in the whole disc and vanishes on the nodal set, and the classical theory gives $h\in C^{1,1/8}$. The complete proof is in Section~\ref{sec:short}. A different approach is described in Section~\ref{sec:second}.
+
+In the second part of the paper (Sections~\ref{sec:solutions}--\ref{sec:last}) the factor is a positive solution of \eqref{eq:S}. The results are stated in Section~\ref{sec:solutions}; Sections~\ref{sec:onesided} and~\ref{sec:log} begin with the ideas of the two longest proofs. This part does not depend on Sections~\ref{sec:short} and~\ref{sec:second}, except for one classical estimate in the proof of Lemma~\ref{lem:map}.
+
+\subsection{Conventions}
+$D(z,r)$ is the open disc with centre $z$ and radius $r$, and $dA$ is the area measure. Vectors are identified with complex numbers; then $\dv b=2\re\partial_zb$, $\nabla w=2\partial_{\bar z}w$ and $\Delta=4\partial_z\partial_{\bar z}$ for real $w$. $C,c>0$ are absolute constants, unless something else is said; they may change from line to line. All functions $F,q,\varphi,U,u$ are real.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:short}
+
+Throughout this section $\alpha=\frac18$, and $C,c>0$ are absolute constants. The idea: in every nodal domain $\Omega$ of $F$ we multiply $F$ by its own factor $1+\psi$, which is equal to $1$ on $\partial\Omega$. The factor solves a linear equation in $\Omega$, and a power of the conformal radius of $\Omega$ is a barrier for it. Hence the Beltrami coefficient of $h$ is H\"older continuous and vanishes on the nodal set.
+
+\subsection{Conformal radius}
+For a simply connected domain $\Omega\subsetneq\C$ and $z\in\Omega$ let $R_\Omega(z)=|g'(0)|$, where $g\colon\D\to\Omega$ is conformal and $g(0)=z$. For a fixed conformal map $g\colon\D\to\Omega$ this means
+\begin{equation}\label{eq:confrad}
+R_\Omega(g(w))=(1-|w|^2)\,|g'(w)|,\qquad w\in\D .
+\end{equation}
+
+\begin{lemma}\label{lem:R}
+Let $R=R_\Omega$. {\rm(a)} $\dist(z,\partial\Omega)\le R(z)\le4\dist(z,\partial\Omega)$; if $\Omega\subset\Omega'$, then $R_\Omega\le R_{\Omega'}$. {\rm(b)} $|\nabla R|\le4$ and $\Delta\log R=-4R^{-2}$. Therefore
+\begin{equation}\label{eq:barrier}
+\Delta(R^\alpha)\le-\tfrac14R^{\alpha-2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+(a) is the lemma of Schwarz and Koebe's theorem. (b) By \eqref{eq:confrad} and $\Delta\log(1-|w|^2)=-4(1-|w|^2)^{-2}$ we have $\Delta\log R=-4R^{-2}$. Moreover
+\[
+|\nabla R|=2|\partial_zR|=\Bigl|(1-|w|^2)\frac{g''(w)}{g'(w)}-2\bar w\Bigr|\le4
+\]
+by the classical coefficient estimate for univalent functions. So $\Delta(R^\alpha)=R^{\alpha-2}(\alpha^2|\nabla R|^2-4\alpha)\le R^{\alpha-2}(16\alpha^2-4\alpha)=-\frac14R^{\alpha-2}$.
+\end{proof}
+
+\subsection{A positive solution and the similarity principle}
+For small $\|q\|$ there is a solution $\varphi_0$ of $\Delta\varphi_0+q\varphi_0=0$ in $\D$ with
+\begin{equation}\label{eq:phi0}
+|\varphi_0-1|\le C\|q\|\le\tfrac1{10},\qquad|\nabla\varphi_0|\le C\|q\| ,
+\end{equation}
+as in \cite[Lemma~3.3]{NPS}: if $\mathbb G$ is the Green operator of $-\Delta$ in $\D$, then $\|\mathbb Gv\|_{C^1}\le C\|v\|_\infty$, and $\varphi_0=\sum_{k\ge0}(\mathbb Gq)^k1$. The function $u=F/\varphi_0$ satisfies
+\begin{equation}\label{eq:u}
+\dv(\varphi_0^2\nabla u)=0 .
+\end{equation}
+So $u$ satisfies the maximum principle and the minimum principle.
+
+\begin{lemma}\label{lem:sim}
+There is a holomorphic function $g$ in $\D$ such that $\varphi_0u_z=e^sg$ with a continuous function $s$, $|s|\le C\|q\|$. In particular $|g|\le|\nabla u|\le3|g|$ if $\|q\|$ is small.
+\end{lemma}
+\begin{proof}
+Let $\Phi=\varphi_0u_z$. By \eqref{eq:u}, $\varphi_0u_{z\bar z}=-(\varphi_0)_zu_{\bar z}-(\varphi_0)_{\bar z}u_z$. So $\Phi_{\bar z}=-(\varphi_0)_zu_{\bar z}=-\varphi_0^{-1}(\varphi_0)_z\overline\Phi$. Hence $\Phi_{\bar z}=a\Phi$ with a bounded function $a$, $|a|\le C\|q\|$. Let $s$ be the Cauchy transform of $a\mathbf 1_{\D}$; then $s_{\bar z}=a$ in $\D$, $|s|\le2\|a\|_\infty$, and $(e^{-s}\Phi)_{\bar z}=0$. This is the similarity principle of Bers and Vekua. Finally $|\nabla u|=2|u_z|=2e^{\re s}|g|/\varphi_0$.
+\end{proof}
+
+\subsection{Nodal domains}
+Let $\cN=\{F=0\}$ and $Z=\{F=0,\ \nabla F=0\}$. If $\cN\ne\varnothing$, then $u$ is not constant, so $g\not\equiv0$; since $g=0$ on $Z$, the set $Z$ is discrete and closed in $\D$. A \emph{nodal domain} is a component of $\D\setminus\cN$.
+
+\begin{lemma}\label{lem:sc}
+Every nodal domain $\Omega$ is simply connected.
+\end{lemma}
+\begin{proof}
+Let $F>0$ in $\Omega$. If $\Omega$ is not simply connected, there is a Jordan curve $\gamma\subset\Omega$ whose interior $G$ contains a point outside of $\Omega$; $G\subset\D$. By the minimum principle $u\ge\min_\gamma u>0$ in $G$. So $\overline G$ is a connected subset of $\D\setminus\cN$ that meets $\Omega$, and therefore $\overline G\subset\Omega$, a contradiction.
+\end{proof}
+
+In the rest of the section $R(z)=R_\Omega(z)$ if $z$ belongs to the nodal domain $\Omega$, and $R=0$ on $\cN\cup\partial\D$. By Lemma~\ref{lem:R}(a), $R(z)\le1-|z|^2\le1$ and $R(z)\le4\dist(z,\cN\cup\partial\D)$; so $R$ is continuous on $\overline{\D}$.
+
+\begin{lemma}\label{lem:scale}
+Let $\|q\|$ be small, and let $F>0$ in the nodal domain $\Omega$. For $z\in\Omega$ and $w,w'\in D(z,\frac1{16}R(z))$
+\begin{equation}\label{eq:harnack}
+C^{-1}F(z)\le F(w)\le CF(z),\quad |\nabla F(w)|\le\frac{CF(z)}{R(z)},\quad |\nabla F(w)-\nabla F(w')|\le\frac{CF(z)}{R(z)}\Bigl(\frac{|w-w'|}{R(z)}\Bigr)^{1/2}.
+\end{equation}
+The function $T=R|g|/u$ in $\Omega$ is locally Lipschitz, and
+\begin{equation}\label{eq:T}
+T\le C,\qquad|\nabla T|\le C/R\ \text{ a.e.},\qquad|\nabla\log F|\le3T/R+C\|q\| .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$D(z,\frac14R(z))\subset\Omega$ by Lemma~\ref{lem:R}(a), and $|\Delta F|\le F$. After rescaling, \eqref{eq:harnack} is Harnack's inequality together with interior $W^{2,p}$ estimates. The same estimates hold for $u=F/\varphi_0$, so $|g|\le|\nabla u|\le Cu/R$, and by Cauchy's estimate $|g'|\le Cu/R^2$. With $|\nabla R|\le4$ this gives the first two bounds in \eqref{eq:T}. The last one follows from $\nabla\log F=\nabla\log u+\nabla\log\varphi_0$ and Lemma~\ref{lem:sim}.
+\end{proof}
+The function $T$ measures $|\nabla\log F|$ in the scale $R$. We use $g$ instead of $\nabla F$ in its definition, because $\nabla F$ need not be Lipschitz if $q$ is only bounded.
+
+\subsection{The multiplier}\label{ss:mult}
+Let $C_1\ge1$ be a constant for which $|\nabla T|\le C_1/R$ and $|\nabla\log F|\le3T/R+C_1\|q\|$. Let $\delta_0=\frac1{100}$, let $0<\delta_1<\delta_0$, and put in every nodal domain
+\[
+\beta=2\min\Bigl\{1,\Bigl(\frac{\log(T/\delta_1)}{\log(\delta_0/\delta_1)}\Bigr)_+\Bigr\},
+\]
+where $\beta=0$ if $T=0$. So $\beta=0$ where $T\le\delta_1$, and $\beta=2$ where $T\ge\delta_0$. We fix $\delta_1$ so small that $8C_1/\log(\delta_0/\delta_1)\le\frac1{32}$. Then let $\eps_0$ be so small that the statements above hold for $\|q\|\le\eps_0$, and $C_1\eps_0\le\delta_1$, $(2C_1+1)\eps_0\le\frac1{32}$; further conditions on $\eps_0$ will follow. The function $\beta$ is locally Lipschitz.
+
+\begin{proposition}\label{prop:psi}
+Let $\|q\|\le\varepsilon_0$, and let $F>0$ in the nodal domain $\Omega$. There is $\psi\in W^{2,p}_{\rm loc}(\Omega)$, $p<\infty$, such that
+\begin{equation}\label{eq:divE}
+\Delta\bigl((1+\psi)F\bigr)=\operatorname{div}(\beta\psi\nabla F)\quad\text{a.e.\ in }\Omega ,
+\end{equation}
+\begin{equation}\label{eq:psi}
+|\psi|\le8\|q\|R^\alpha,\quad |\nabla\psi(w)|\le C\|q\|R(z)^{\alpha-1},\quad |\nabla\psi(w)-\nabla\psi(w')|\le C\|q\|R(z)^{\alpha-3/2}|w-w'|^{1/2}
+\end{equation}
+for $z\in\Omega$ and $w,w'\in D(z,\frac1{32}R(z))$.
+\end{proposition}
+\begin{proof}
+Since $\Delta F=-qF$, equation \eqref{eq:divE} divided by $F$ is
+\begin{equation}\label{eq:L}
+\cL\psi:=\Delta\psi+b\cdot\nabla\psi-k\psi=q,\qquad b=(2-\beta)\nabla\log F,\quad k=\nabla\beta\cdot\nabla\log F+(1-\beta)q .
+\end{equation}
+\emph{The coefficients are small in the scale $R$.} Where $b\ne0$ we have $T<\delta_0$, so $|b|\le2(3\delta_0/R+C_1\|q\|)\le(6\delta_0+2C_1\eps_0)/R$, because $R\le1$. Almost everywhere on $\{\nabla\beta\ne0\}$ we have $\delta_1<T<\delta_0$ and $C_1\|q\|\le\delta_1\le T/R$, so $|\nabla\log F|\le4T/R$ and
+\begin{equation}\label{eq:logcut}
+|\nabla\beta\cdot\nabla\log F|\le\frac{2|\nabla T|}{T\log(\delta_0/\delta_1)}\cdot\frac{4T}R\le\frac{8C_1}{\log(\delta_0/\delta_1)}\,R^{-2}\le\tfrac1{32}R^{-2}.
+\end{equation}
+The factor $T$ cancels; this is the reason for the logarithmic cut-off. Moreover $|(1-\beta)q|\le\eps_0R^{-2}$.
+
+\emph{The barrier.} By \eqref{eq:barrier} and $|\nabla(R^\alpha)|=\alpha R^{\alpha-1}|\nabla R|\le\frac12R^{\alpha-1}$
+\begin{equation}\label{eq:LR}
+\cL(R^\alpha)\le R^{\alpha-2}\bigl(-\tfrac14+3\delta_0+C_1\eps_0+\tfrac1{32}+\eps_0\bigr)\le-\tfrac18R^{\alpha-2}.
+\end{equation}
+\emph{Existence.} Write $\psi=R^\alpha\chi$. Then $\cL\psi=q$ becomes $\Delta\chi+\tilde b\cdot\nabla\chi-\tilde k\chi=qR^{-\alpha}$ with $\tilde b=b+2\alpha\nabla\log R$ and $\tilde k=-R^{-\alpha}\cL(R^\alpha)\ge\frac18R^{-2}$. Let $\Omega_n=g(D(0,1-\frac1n))$ with a conformal map $g\colon\D\to\Omega$. In $\Omega_n$ the coefficients are bounded and $\tilde k>0$; so there is a unique solution $\chi_n\in W^{2,p}(\Omega_n)$ with $\chi_n=0$ on $\partial\Omega_n$ \cite[Theorem~9.15]{GT}. Since $|q|R^{-\alpha}\le\|q\|R^{-2}\le8\|q\|\tilde k$, the maximum principle, applied to $8\|q\|\pm\chi_n$, gives $|\chi_n|\le8\|q\|$. So $\psi_n=R^\alpha\chi_n$ satisfies $\cL\psi_n=q$ and $|\psi_n|\le8\|q\|R^\alpha$ in $\Omega_n$. In a disc $D(z,\frac1{16}R(z))$, rescaled to unit size, the coefficients of $\cL$ are bounded by $C$ and the right side is bounded by $R(z)^2\|q\|\le\|q\|R(z)^\alpha$. Interior $W^{2,p}$ estimates give the bounds \eqref{eq:psi} for $\psi_n$, uniformly in $n$. A subsequence converges in $C^1_{\rm loc}(\Omega)$ to a solution $\psi$ with the same bounds.
+\end{proof}
+
+If $F<0$ in $\Omega$, we apply the proposition to $-F$. In this way $\psi$ and $\beta$ are defined in $\D\setminus\cN$. Put $\psi=0$ on $\cN\cup\partial\D$ and
+\[
+P=(1+\psi)F,\qquad E=\beta\psi\nabla F\ \text{ in }\D\setminus\cN,\qquad P=0,\ E=0\ \text{ on }\cN .
+\]
+
+\begin{lemma}\label{lem:across}
+$P\in C^1(\D\setminus Z)$, $E$ is continuous in $\D\setminus Z$, and $\Delta P=\operatorname{div}E$ in $\mathcal D'(\D\setminus Z)$.
+\end{lemma}
+\begin{proof}
+Off $\cN$ this is \eqref{eq:divE}. Let $\zeta_0\in\cN\setminus Z$. In a small disc $D$ about $\zeta_0$ the set $\cN\cap D$ is a $C^1$ arc that separates $D$ into two parts, and $|F|\le C_D\dist(\cdot,\cN)\le C_DR$ in $D$, with $C_D$ depending on $D$ and $F$. By \eqref{eq:psi}, $\psi\to0$, $E\to0$ and $|F\nabla\psi|\le C_D\|q\|R^{\alpha}\to0$ at $\cN\cap D$. So $\nabla P=(1+\psi)\nabla F+F\nabla\psi$ extends continuously to $D$ by $\nabla F$ on $\cN\cap D$, and $P\in C^1(D)$. The continuous field $\nabla P-E$ is divergence free on both sides of the arc; by Green's formula it is divergence free in $D$.
+\end{proof}
+
+\subsection{The Beltrami coefficient}
+We identify vectors with complex numbers. Let $X=2\nabla P-E$ and define
+\[
+\mu=E/\overline X\ \text{ where }E\ne0,\qquad \mu=0\ \text{ elsewhere in }\overline{\D}.
+\]
+
+\begin{lemma}\label{lem:mu}
+If $\varepsilon_0$ is small enough, then $|\mu|\le16\|q\|R^\alpha$, and $\mu\in C^{\alpha}(\overline{\D})$ with $\|\mu\|_{C^\alpha(\overline{\D})}\le C\|q\|$. In particular $\mu=0$ on $\cN\cup\partial\D$.
+\end{lemma}
+\begin{proof}
+Let $\Omega$ be a nodal domain, $F>0$ in $\Omega$. \emph{Where $T\ge\frac12\delta_1$, $\nabla F$ is not small:} $F_z=\varphi_0u_z+u(\varphi_0)_z=e^sg+u(\varphi_0)_z$ and $u=R|g|/T\le2|g|/\delta_1$; so for small $\eps_0$
+\begin{equation}\label{eq:lower}
+|\nabla F|\ge|g|=\frac{Tu}R\ge\frac{\delta_1}4\,\frac FR\qquad\text{where }T\ge\tfrac12\delta_1 .
+\end{equation}
+We have $X-2\nabla F=(2-\beta)\psi\nabla F+2F\nabla\psi$, so by \eqref{eq:psi} and \eqref{eq:lower}
+\begin{equation}\label{eq:X}
+|X-2\nabla F|\le\Bigl(16+\frac{C}{\delta_1}\Bigr)\|q\|\,|\nabla F|\le|\nabla F|\qquad\text{where }T\ge\tfrac12\delta_1 .
+\end{equation}
+If $\beta(z)\ne0$, then $T(z)>\delta_1$. So $|X|\ge|\nabla F|$ and $|\mu|\le\beta|\psi|\le16\|q\|R^\alpha$ at $z$. By \eqref{eq:T} there is an absolute constant $c'\in(0,\frac1{100})$ such that $T\ge\frac12\delta_1$ in $D(z,c'R(z))$ whenever $\beta(z)\ne0$. In this disc $\mu=E/\overline X$, $|X|\ge|\nabla F|\ge cF(z)/R(z)$, and by \eqref{eq:harnack}, \eqref{eq:psi} and $|\nabla\beta|\le C/R$ the oscillation of $E$ and of $X$ on pairs of points at distance $s$ is at most $C\|q\|R(z)^{\alpha}\frac{F(z)}{R(z)}(s/R(z))^{1/2}$, respectively $C\frac{F(z)}{R(z)}(s/R(z))^{1/2}$. Hence
+\[
+|\mu(z)-\mu(z')|\le C\|q\|R(z)^\alpha\Bigl(\frac{|z-z'|}{R(z)}\Bigr)^{1/2}\le C\|q\|\,|z-z'|^\alpha\qquad\text{if }z\in\Omega,\ |z-z'|\le\tfrac12c'R(z);
+\]
+this is trivial if $\beta(z)=\beta(z')=0$, and otherwise we exchange $z$ and $z'$ if necessary. Now let $z,z'\in\overline{\D}$ with $R(z)\ge R(z')$ and $|z-z'|>\frac12c'R(z)$. Then $|\mu(z)|+|\mu(z')|\le32\|q\|R(z)^\alpha\le C\|q\||z-z'|^\alpha$.
+\end{proof}
+
+\begin{lemma}\label{lem:map}
+Let $0<\alpha<1$. There are $\kappa_0>0$ and $C$, depending on $\alpha$ only, such that for every $\mu\in C^\alpha(\overline{\D})$ with $\mu=0$ on $\partial\D$ and $\kappa:=\|\mu\|_{C^\alpha(\overline{\D})}\le\kappa_0$ there is a homeomorphism $h$ of $\overline{\D}$ onto $\overline{\D}$ with $h(0)=0$, $h\in C^{1,\alpha}(\overline{\D})$, $h_{\bar z}=\mu h_z$ and $\|Dh-I\|_{C^\alpha(\overline{\D})}\le C\kappa$.
+\end{lemma}
+\begin{proof}
+For $|z|>1$ put $\mu(z)=(z/\bar z)^2\,\overline{\mu(1/\bar z)}$. Since $\mu=0$ on $\partial\D$, the extended function has $C^\alpha$ norm at most $C\kappa$ in $D(0,4)$. Let $h$ be the quasiconformal homeomorphism of the sphere with coefficient $\mu$ that fixes $0,1,\infty$. The map $1/\overline{h(1/\bar z)}$ has the same coefficient and the same fixed points, so it is equal to $h$. Therefore $|h|=1$ on $\partial\D$ and $h(\D)=\D$. Moreover $|h(z)-z|\le C\kappa$ for $|z|\le4$: the normalized solution $h_\lambda$ for the coefficient $\lambda\mu/(2\|\mu\|_\infty)$ depends holomorphically on $\lambda\in\D$ \cite[Chapter~V]{Ahl} and omits the values $0,1$ for $z\ne0,1$; apply the lemma of Schwarz and Pick in $\C\setminus\{0,1\}$.
+
+Let $\xi\in C_c^\infty(D(0,4))$, $\xi=1$ on $D(0,3)$. The Beurling transform $\mathcal B$ is bounded from $\{\omega\in C^\alpha(\C):\omega=0\text{ off }D(0,4)\}$ to $C^\alpha(\C)$. So for small $\kappa$ the equation $\omega=\xi\mu(1+\mathcal B\omega)$ has a solution with $\|\omega\|_{C^\alpha}\le C\kappa$, and the principal solution $g(z)=z+O(1/z)$ of $g_{\bar z}=\xi\mu g_z$, for which $g_{\bar z}=\omega$ and $g_z=1+\mathcal B\omega$, satisfies $\|Dg-I\|_{C^\alpha(\C)}+\sup|g(z)-z|\le C\kappa$. In $D(0,3)$ the maps $h$ and $g$ have the same coefficient. So $h=M\circ g$ there, with a conformal map $M$ of $g(D(0,3))\supset D(0,\frac52)$, and $|M(w)-w|\le C\kappa$ in $D(0,\frac52)$. By Cauchy's estimates $|M'-1|+|M''|\le C\kappa$ in $D(0,2)\supset g(\overline{\D})$. Since $Dh=M'(g)Dg$, the lemma follows.
+\end{proof}
+
+\subsection{End of the proof}
+Let $\varepsilon_0$ also be so small that Lemma~\ref{lem:map} applies to the function $\mu$ of Lemma~\ref{lem:mu}, and let $h$ be the map of Lemma~\ref{lem:map}. Then $h(\D)=\D$, $h(0)=0$ and $\|Dh-I\|_{C^\alpha(\overline{\D})}\le C\|q\|$; for small $\varepsilon_0$ the map $h$ is a $C^1$ diffeomorphism.
+
+Let $D\subset\D\setminus Z$ be a disc. By Lemma~\ref{lem:across} the continuous field $\nabla P-E$ is divergence free in $D$. So there is $\tilde P\in C^1(D)$ with $(\tilde P_y,-\tilde P_x)=\nabla P-E$. For $w=P+i\tilde P$ a direct computation gives
+\[
+w_z=\tfrac12\,\overline{(2\nabla P-E)}=\tfrac12\overline X,\qquad w_{\bar z}=\tfrac12E .
+\]
+Hence $w_{\bar z}=\mu w_z$ in $D$. As $h$ is a $C^1$ diffeomorphism with $h_{\bar z}=\mu h_z$, the chain rule shows that $w\circ h^{-1}$ is holomorphic in $h(D)$. So the function $U:=P\circ h^{-1}$, which is defined and continuous in $\D$, is harmonic in $\D\setminus h(Z)$. The set $h(Z)$ is discrete and closed in $\D$; so $U$ is harmonic in $\D$.
+
+Finally let $\varphi=1/(1+\psi)$. By \eqref{eq:psi}, $|\varphi-1|\le2|\psi|\le16\|q\|R^\alpha$. In particular $\varphi$ is continuous on $\overline{\D}$ and $\varphi=1$ on $\cN\cup\partial\D$; as in the proof of Lemma~\ref{lem:mu}, \eqref{eq:psi} gives $\|\varphi-1\|_{C^\alpha(\overline{\D})}\le C\|q\|$. We have $F=\varphi P=\varphi\cdot(U\circ h)$. \qed
+
+\begin{remark}\label{rem:nps}
+Where $\beta=2$, equation \eqref{eq:L} says that $1-\psi$ solves the original equation $\Delta(1-\psi)+q(1-\psi)=0$. So near the nodal set, and wherever $|\nabla F|$ is not small compared with $|F|/R$, the construction is that of \cite{NPS}, but with a positive solution that depends on the nodal domain and is equal to $1$ on its boundary. The choice of one solution for the whole disc is what makes the map of \cite{NPS} non-Lipschitz: its Beltrami coefficient does not vanish on the nodal set. Near the critical points of $F$ inside a nodal domain $\beta=0$, $\mu=0$, and $P=(1+\psi)F$ is harmonic there.
+\end{remark}
+
+\begin{remark}
+The function $\psi$ is defined by a linear equation in each nodal domain, and the domains do not interact: $\nabla\psi$ may jump at the nodal set, but only the products $F\nabla\psi$ and $\psi\nabla F$ enter, and both vanish there. No bound for the number of critical points of $F$ in a disc $D(z,R(z))$ is needed. The exponent $\frac18$ may be replaced by any $\alpha\in(0,\frac14)$. All constants could be computed; we do not do this.
+\end{remark}
+
+\section{A second approach}\label{sec:second}
+
+Theorem~\ref{thm:main}, with $h\in C^1(\D)$ and with the bounds for $\|Dh-I\|_\infty$ and $\|\varphi-1\|_\infty$, has another proof, which was found first. It is much longer. We describe its idea, because it does not use nodal domains, their topology or the conformal radius: it works at the scale at which $F$ itself is simple. The complete text of the second proof is the file \texttt{constructor\_C.md} in the folder \texttt{targets/bilipschitz-factorization-literal} of the repository that contains this paper; it is not used here.
+
+\emph{An exact equation.} Write $f=2\partial_zF$. Let $h$ be a quasiconformal homeomorphism with $h_{\bar z}=\mu h_z$, let $G$ be real and $p=2\partial_zG$. Then $G\circ h^{-1}$ is harmonic if and only if
+\begin{equation}\label{eq:exact}
+\Delta G=4\re\partial_z\frac{\mu p-|\mu|^2\bar p}{1-|\mu|^2} .
+\end{equation}
+For $G=(1+\psi)F$ this is the equation
+\begin{equation}\label{eq:nonlin}
+\Delta(\psi F)-4\re\partial_z(\mu f)=qF+(\text{terms that are at least quadratic in }\mu,\psi,\nabla\psi)
+\end{equation}
+for $\psi$ and $\mu$. In Section~\ref{sec:short} we have chosen $\mu$ as a function of $\psi$ in such a way that \eqref{eq:exact} becomes linear in $\psi$. Here $\psi$ and $\mu$ are independent unknowns, and \eqref{eq:nonlin} is solved by Banach's fixed point theorem.
+
+\emph{Cells and a weighted norm.} The disc is covered by discs $D_x=D(z_x,d_x)$ of slowly varying size, on which $F$ is almost constant or almost linear; $d_x$ is comparable with the largest radius $\rho$ for which $\sup_{D(z,2\rho)}|F|\le4(|F(z)|+\rho|\nabla F(z)|)$, regularized to a Lipschitz function of $z$. Let $e_x$ be the scaled $C^{1,1/2}\times C^{1/2}$ norm of $(\psi,\mu)$ on $D_x$. The norm is
+\[
+\sup_{z\in\C}\sum_xe_x\Bigl(\frac{d_x}{d_x+|z-z_x|}\Bigr)^{1/6}.
+\]
+It is an $\ell^1$ norm in $x$ with a weight that decays slowly. Quadratic terms are harmless in it, and it controls the Beurling transform of $\mu$ in $L^\infty$, because the kernel of this transform decays like $|z|^{-2}$. So $h$ is Lipschitz, although $\mu$ need not be uniformly continuous.
+
+\emph{The linear problem.} One has to solve $\Delta(\psi F)-4\re\partial_z(\mu f)=\rho$ with a constant that does not depend on $F$. A source $\rho$ in one cell $Q$ is moved to other cells. If $F$ is almost constant in a large neighbourhood $T$ of $Q$, one takes $\mu=0$ and Green's potential $\psi F$ of $\rho$ in $T$, cut off near $\partial T$. Otherwise $\nabla F$ is bounded below on a connected network of small discs in $T$, by compactness, and the source is transported with a flow $-\mu f$ in this network. In both cases the new sources at $\partial T$ are controlled by the harmonic measure of $T$ seen from $Q$. The set where $|F|$ is much larger than in $Q$ is close to $Q$, and it is connected with the unit circle by the maximum principle. So Beurling's projection theorem shows that far cells get little, and a suitable choice of $T$ makes the weighted strength of the sources decrease by the factor $\frac12$ in every step. The sum over all steps is a bounded linear operator.
+
+A variant of this argument replaces the fixed point theorem by a path: $q$ is switched off linearly in time, and $h$ is the composition of the flows of vector fields $V_t$ that are given by the linear problem.
+
+\section{Solutions as factors: results}\label{sec:solutions}
+
+In the rest of the paper the factor $\varphi$ is a positive \emph{solution} of the equation of $F$, as in \cite[Lemma~3.4]{NPS}. All potentials in this part are smooth. A homeomorphism $h$ of a plane domain onto a plane domain is \emph{$K$-quasiconformal} ($K$-qc) if $h\in W^{1,2}_{\rm loc}$ and $|Dh|^2\le K|\det Dh|$ a.e.; here $|\cdot|$ is the operator norm, and both orientations are allowed. $h$ is \emph{$L$-bi-Lipschitz} on $E$ if $L^{-1}|z_1-z_2|\le|h(z_1)-h(z_2)|\le L|z_1-z_2|$ for $z_1,z_2\in E$. We write $F=\varphi\cdot(U\circ h)$, $U$ harmonic, if $(F/\varphi)\circ h^{-1}$ is harmonic.
+
+\subsection{The factor is given before \texorpdfstring{$F$}{F}}
+\begin{theorem}\label{thm:onesided}
+Let $q\in C^\infty(\overline{\D})$, let $\varphi>0$ be a solution of $\Delta\varphi+q\varphi=0$ in $\D$ that is not constant in $\frac12\D$, and let $1\le K<\infty$, $L<\infty$. There is a solution $F$ of $\Delta F+qF=0$ in $\D$ such that every $K$-quasiconformal homeomorphism $h$ of $\D$ onto $\D$ with $h(0)=0$ and $F=\varphi\cdot(U\circ h)$, $U$ harmonic, satisfies
+\[
+\operatorname*{ess\,sup}_{\frac12\D}|Dh|>L\qquad\text{and}\qquad\operatorname*{ess\,sup}_{h(\frac12\D)}|D(h^{-1})|>L .
+\]
+The same $F$ can be chosen such that no $L$-bi-Lipschitz homeomorphism $h$ of $\frac12\D$ onto a plane domain satisfies $F=\varphi\cdot(U\circ h)$ in $\frac12\D$ with $U$ harmonic.
+\end{theorem}
+If $q\not\equiv0$ in $\frac12\D$, then no positive solution is constant in $\frac12\D$, and the theorem applies to all of them, in particular to the function $\varphi$ of \cite[Lemma~3.3]{NPS}. So for the factorization of \cite[Lemma~3.4]{NPS} with this $\varphi$ neither of the two bounds $\|Dh\|\le C$, $\|Dh^{-1}\|\le C$ can hold with a constant that is independent of $F$, not even with a constant that depends on $q$ and $\varphi$. By compactness, for given $K$ and $L$ finitely many $F$ exclude every positive solution $\varphi$ (Corollary~\ref{cor:finite}).
+
+\subsection{The factor is chosen after \texorpdfstring{$F$}{F}}
+The following results are negative results for one $F$ against all positive solutions $\varphi$.
+\begin{theorem}\label{thm:log}
+Let $q_0\in C^\infty(\overline{\D})$ be real, $q_0\not\equiv0$ in $\frac12\D$. There are $c,\lambda_0>0$, depending on $q_0$ only, such that for every real $\lambda$ with $0<|\lambda|\le\lambda_0$ there is one solution $F$ of $\Delta F+\lambda q_0F=0$ in $\D$ with the following properties, where $\kappa=c|\lambda|\log(1/|\lambda|)$.
+
+{\rm(a)} If $\varphi$ is any positive solution of $\Delta\varphi+\lambda q_0\varphi=0$ in $\D$ and $h$ is a homeomorphism of $\frac12\D$ onto a plane domain for which $(F/\varphi)\circ h^{-1}$ is harmonic, then $h$ is not $(1+\kappa)$-bi-Lipschitz.
+
+{\rm(b)} If $\varphi$ is any positive solution in $\D$ and $h$ is a $(1+\kappa)$-quasiconformal homeomorphism of $\D$ onto $\D$ with $h(0)=0$ and $F=\varphi\cdot(U\circ h)$, $U$ harmonic, then $\operatorname{ess\,sup}_{\frac12\D}|Dh|>1+\kappa$ and $\operatorname{ess\,sup}_{h(\frac12\D)}|D(h^{-1})|>1+\kappa$.
+\end{theorem}
+So if every $F$ has a factorization with a positive solution $\varphi$ and with $\|Dh\|,\|Dh^{-1}\|\le C(\|q\|)$, then $C(t)\ge1+ct\log(1/t)$ for small $t$. Theorem~\ref{thm:main} has $1+Ct$; so its factor cannot be a solution in general. \emph{It is open whether for every $F$ there are a positive solution $\varphi$ and a map $h$ with $\|Dh\|,\|Dh^{-1}\|\le C(\|q\|)$ for some function $C(\cdot)$, if $\|q\|$ is small.} The next theorem gives a negative answer if the smallness of $q$ is measured in the conformally invariant norm $\sup(1-|z|^2)^2|q(z)|$.
+\begin{theorem}\label{thm:inv}
+Let $0<\eps<\frac14$. {\rm(a)} There are a real radial $q\in C^\infty(\D)$ with $\sup_{\D}(1-|z|^2)^2|q(z)|\le\eps$ and $(1-|z|^2)^2q(z)\to0$ as $|z|\to1$, a radial solution $\varphi_0$ of $\Delta\varphi_0+q\varphi_0=0$ in $\D$ with $|\varphi_0-1|\le\eps$, and one solution $F$ of $\Delta F+qF=0$ in $\D$ such that for every solution $\varphi$ with $0<\inf\varphi\le\sup\varphi<\infty$ and every quasiconformal homeomorphism $h$ of $\D$ onto $\D$ with $F=\varphi\cdot(U\circ h)$, $U$ harmonic, both $Dh$ and $D(h^{-1})$ are unbounded in $\D$. For no such $\varphi$ is there a bi-Lipschitz homeomorphism $h$ of $\D$ onto a plane domain with $F=\varphi\cdot(U\circ h)$.
+
+{\rm(b)} Let $K,L,C<\infty$. There are such $q,\varphi_0$ with $q\in C_c^\infty(\D)$ and one solution $F$ such that for every solution $\varphi$ with $C^{-1}\le\varphi\le C$ and every $K$-quasiconformal homeomorphism $h$ of $\D$ onto $\D$ with $h(0)=0$ and $F=\varphi\cdot(U\circ h)$, $U$ harmonic, $\operatorname{ess\,sup}_{\D}|Dh|>L$ and $\operatorname{ess\,sup}_{\D}|D(h^{-1})|>L$.
+\end{theorem}
+With $\varphi_0$ the map of \cite{NPS} is $(1+C\eps)$-qc. So the quantity that controls its dilatation does not control the differential of any admissible map.
+
+\begin{theorem}\label{thm:cat}
+Let $q\in C^\infty(\overline{\D})$ be real, let ${\rm Sol}$ be the space of all solutions of $\Delta F+qF=0$ in $\D$ with locally uniform convergence, and let $1<C<\infty$ be such that the set $\mathcal P_C=\{\varphi\in{\rm Sol}:C^{-1}\le\varphi\le C\}$ has more than one element.
+
+{\rm(a)} There is a dense $G_\delta$ subset $\mathcal F$ of ${\rm Sol}$ such that for every $F\in\mathcal F$ there is a dense $G_\delta$ subset $\mathcal P(F)$ of $\mathcal P_C$ with the property: if $\varphi\in\mathcal P(F)$ and $h$ is a quasiconformal homeomorphism of $\D$ onto a plane domain with $F=\varphi\cdot(U\circ h)$, $U$ harmonic, then $Dh$ and $D(h^{-1})$ are unbounded.
+
+{\rm(b)} If $\varphi\in\mathcal P_C$ is fixed and not constant in any annulus $\{1-\epsilon<|z|<1\}$, then the set of the $F\in{\rm Sol}$ for which this conclusion holds for $\varphi$ and all $h$ is a dense $G_\delta$.
+\end{theorem}
+For $\varphi\in\mathcal P_C$ the map of \cite{NPS} exists and is $C^2$-qc for every $F$, so the statement is not empty. (For the set of all positive solutions with $\varphi(0)=1$ it would be: for generic $F$ and generic $\varphi$ in that set there is no quasiconformal $h$ at all, because $\varphi$ may vanish on an arc of the circle.)
+
+The last two results show what happens for large potentials, and for the particular map of \cite{NPS}. For a solution $\varphi$ with $C^{-1}\le\varphi\le C$ and $u=F/\varphi$ let $h_\varphi$ be the homeomorphism of $\D$ onto $\D$ with $h_\varphi(0)=0$ and
+\begin{equation}\label{eq:nps}
+(h_\varphi)_{\bar z}=\mu_\varphi(h_\varphi)_z,\qquad\mu_\varphi=\frac{1-\varphi^2}{1+\varphi^2}\cdot\frac{\overline{u_z}}{u_z};
+\end{equation}
+it is unique up to a rotation, and it is the map in the proof of \cite[Lemma~3.4]{NPS}.
+\begin{theorem}\label{thm:large}
+For every $K<\infty$ there is $N_0$ such that for $N\ge N_0$, $q\equiv-N^2$ and $F(x+iy)=\sinh(Nx)$ there are no positive solution $\varphi$ of $\Delta\varphi+q\varphi=0$ in $\D$ and no $K$-quasiconformal homeomorphism $h$ of $\frac12\D$ onto a plane domain for which $(F/\varphi)\circ h^{-1}$ is harmonic.
+\end{theorem}
+\begin{theorem}\label{thm:npsmap}
+Let $q\in C^\infty(\overline{\D})$ be real, $q\not\equiv0$ in $\frac12\D$, $1<C<\infty$ and $L<\infty$. There is one solution $F$ of $\Delta F+qF=0$ in $\D$ such that $\operatorname{ess\,sup}_{\frac12\D}|Dh_\varphi|>L$ and $\operatorname{ess\,sup}_{h_\varphi(\frac12\D)}|D(h_\varphi^{-1})|>L$ for every solution $\varphi$ with $C^{-1}\le\varphi\le C$ in $\D$.
+\end{theorem}
+So for large $\|q\|$ already the dilatation of $h$ has to be large if $\varphi$ is a solution. Theorem~\ref{thm:npsmap} says that the map of \cite{NPS} cannot be used for a Lipschitz version, whatever solution $\varphi$ one takes after $F$. For $\varphi$ given before $F$ this was shown in \cite{Iv0}.
+
+\subsection{Standard facts}\label{ss:std}
+We use the following facts without further reference.
+
+(1) \emph{Compactness.} Let $B$ be a domain and $a\ne b$ points of $B$. The $K$-qc embeddings $h$ of $B$ into $\C$ with $h(a)=0$, $|h(b)|=1$ form a compact family with respect to locally uniform convergence, and $h_n\to h$ implies $h_n^{-1}\to h^{-1}$ locally uniformly in $h(B)$ \cite[Chapter~II, \S5]{LV}. A one-sided bound passes to the limit: $|Dh|\le L$ a.e.\ in an open set $D$ means that $h$ is $L$-Lipschitz on every disc in $D$, and $|D(h^{-1})|\le L$ a.e.\ in $h(D)$ means that $h^{-1}$ is $L$-Lipschitz on every disc in $h(D)$. If $u_n\to u$ locally uniformly in $G$ and $u_n\circ h_n^{-1}$ is harmonic in $h_n(G)$, then $u\circ h^{-1}$ is harmonic in $h(G)$.
+
+(2) \emph{Orientation.} If $h$ reverses the orientation, we replace it by $\overline h$. So all maps $h$ below preserve the orientation.
+
+(3) \emph{Approximation} (Lax \cite{Lax}, Malgrange \cite{Mal}). Let $q\in C^\infty(B)$, $B$ a disc, let $\mathsf K\subset B$ be compact and $B\setminus\mathsf K$ connected. Then every solution of $\Delta F+qF=0$ in a neighbourhood of $\mathsf K$ is a limit, uniformly on $\mathsf K$, of solutions in $B$. By interior estimates one also has convergence of the derivatives in the interior of $\mathsf K$.
+
+(4) \emph{The equation of $u=F/\varphi$.} Let $l=\log\varphi$. Then $\Delta F+qF=0$ is equivalent to $\dv(\varphi^2\nabla u)=0$, to $\Delta u=-2\nabla l\cdot\nabla u$, and for $w=2\partial_zu$ to
+\begin{equation}\label{eq:w}
+w_{\bar z}=-(l_{\bar z}w+l_z\overline w).
+\end{equation}
+Conversely, a solution $w$ of \eqref{eq:w} in a simply connected domain is $2\partial_zu$ for such a real $u$, because $w_{\bar z}$ is real.
+
+\section{One Lipschitz bound is impossible if the factor is given first}\label{sec:onesided}
+
+\subsection{The local theorem}
+We prove the following local and stable form of Theorem~\ref{thm:onesided}. It is also used in Section~\ref{sec:catinv}.
+\begin{theorem}\label{thm:local}
+Let $B$ be a disc with centre $p_0$, let $p_1\in B\setminus\{p_0\}$, let $D$ be a disc with $\overline D\subset B$, let $q\in C^\infty(B)$, and let $\varphi>0$ be a solution of $\Delta\varphi+q\varphi=0$ in $B$ that is not constant in $D$. Let $K\ge1$, $L<\infty$, and let $\mathcal H_K$ be the set of the $K$-qc embeddings $h$ of $B$ into $\C$ with $h(p_0)=0$ and $|h(p_1)|=1$. There are a compact set $\mathsf K\subset D$ for which $B\setminus\mathsf K$ is connected, a solution $F_{\mathsf K}$ of $\Delta F+qF=0$ near $\mathsf K$, and $\delta>0$ such that: if $v\in C(\mathsf K)$ satisfies $|v-F_{\mathsf K}/\varphi|\le\delta$ on $\mathsf K$, $h\in\mathcal H_K$, and $v\circ h^{-1}$ is harmonic in the interior of $h(\mathsf K)$, then $\operatorname{ess\,sup}_D|Dh|>L$ and $\operatorname{ess\,sup}_{h(D)}|D(h^{-1})|>L$.
+\end{theorem}
+
+\emph{Idea.} Let $u=F/\varphi=U\circ h$ with $U$ harmonic. The flux of $\nabla U$ through every closed curve is zero, but the flux of $\nabla u$ through $\partial G$ is $\int_G\Delta u=-2\int_G\nabla\log\varphi\cdot\nabla u$. We take $u$ and $G$ for which this number is negative, and change $\partial G$ and $u$ at very small scales near $\partial G$. In the conformal coordinate of $h(G)$ the angle $\theta_1$ of $\nabla U$ relative to the boundary and $\log|\nabla U|$ are harmonic functions. At the boundary points where $u$ is almost constant along $\partial G$, $U$ is almost constant along $h(\partial G)$, and the two angles agree. At the other points $|\nabla u|$ is extremely small or extremely large, and one of the two Lipschitz bounds gives the same for $|\nabla U|$. So a combination of $\theta_1$ with a small multiple of $\log|\nabla U|$ is bounded at the boundary by the angle of $\nabla u$. By the maximum principle $\nabla U$ is not turned in the direction that would increase the flux. This is a contradiction.
+
+\subsection{Oscillating structures}
+For a smooth $2\pi$-periodic function $v$ on $\R$ let $\langle v\rangle$ be its mean, $\mathsf Pv$ its Poisson extension to the half plane $\{y>0\}$, and $\mathsf B(v)=\sup_{y>0}y|\nabla\mathsf Pv(x+iy)|$.
+\begin{lemma}[a lacunary walk]\label{lem:walk}
+Let $\vartheta\in C^\infty(\C)$ have bounded derivatives, $0\le\vartheta\le1$, $|\nabla\vartheta|\le1$; let $\ell\colon\C\to\R$ be smooth with bounded derivatives of all orders $\ge1$; let $T_0\ge1$, $s\in(0,1)$, $n\le T_0/s^2$ and $e>0$. Put $\gamma_0=0$ and $\gamma_j(x)=\gamma_{j-1}(x)+s\,\vartheta(\gamma_{j-1}(x))e^{iN_jx}$. One can choose $N_1,\dots,N_n\in\mathbb N$ successively such that for all $m\le n$
+
+{\rm(a)} $\mathsf B(\ell(\gamma_m))\le C\,{\rm Lip}(\ell)\,e^{T_0/2}s+e$ with an absolute constant $C$;
+
+{\rm(b)} $|\langle|\gamma_m|^2\rangle-\langle|\gamma_{m-1}|^2\rangle-s^2\langle\vartheta(\gamma_{m-1})^2\rangle|\le e/n$;
+
+{\rm(c)} $\gamma_m=\tilde g_m+r_m$, where $\tilde g_m$ has only frequencies $\ge1$ and the absolute values of the Fourier coefficients of $r_m$ have a sum $\le e$.
+\end{lemma}
+\begin{proof}
+(b) The difference is $2s\re\langle\bar\gamma_{m-1}\vartheta(\gamma_{m-1})e^{iN_mx}\rangle$, which tends to $0$ as $N_m\to\infty$. (c) The coefficients of $\vartheta(\gamma_{j-1})e^{iN_jx}$ at frequencies $\le0$ are those of the smooth function $\vartheta(\gamma_{j-1})$ at frequencies $\le-N_j$; their sum tends to $0$ as $N_j\to\infty$.
+
+(a) Fix $m$. Let $\ell_m=\ell$ and $\ell_{j-1}(v)=\frac1{2\pi}\int_0^{2\pi}\ell_j(v+s\vartheta(v)e^{it})\,dt$. \emph{We have ${\rm Lip}(\ell_j)\le{\rm Lip}(\ell)e^{T_0/2}$.} Let $X,X'$ start at $v,v'$ at time $j$ and move by the rule $X\mapsto X+s\vartheta(X)e^{it}$ with the same independent uniform angles $t$. Since $e^{it}$ has mean $0$, $\mathbb E|X-X'|^2$ grows in each step at most by the factor $1+s^2$. So $\mathbb E|X_m-X'_m|\le e^{T_0/2}|v-v'|$, and $\ell_j(v)=\mathbb E\,\ell(X_m)$. Now
+\[
+\ell(\gamma_m)=\ell_0(0)+\sum_{j\le m}E_j(x,N_jx),\qquad E_j(x,t)=\ell_j\bigl(\gamma_{j-1}(x)+s\vartheta(\gamma_{j-1}(x))e^{it}\bigr)-\ell_{j-1}(\gamma_{j-1}(x)).
+\]
+$E_j$ is smooth and periodic in both variables, has mean $0$ in $t$, and $|\partial_tE_j|\le a:=s\,{\rm Lip}(\ell)e^{T_0/2}$.
+
+\emph{Claim.} For a fixed function $E$ of this kind, as $N\to\infty$: (1) $\mathsf B(E(x,Nx))\le Ca+o(1)$; (2) $\sup_{y\ge y_0}y|\nabla\mathsf P[E(x,Nx)]|\to0$ for every $y_0>0$. Write $E=\sum_{k,\,l\ne0}e_{kl}e^{ikx+ilt}$ with rapidly decreasing coefficients. The terms with $|k|>N/2$ contribute at most the sum of their coefficients. For $|k|\le N/2$ we have $|k+lN|\ge N/2$, which gives (2). For (1) compare $e^{-|k+lN|y}$ with $e^{-|l|Ny}$; the difference is at most $|k|ye^{-Ny/2}$. So $y|\nabla\mathsf P[E(x,Nx)]|\le\upsilon|\nabla_{t,\upsilon}G(x,t,\upsilon)|+O(1/N)$ at $t=Nx$, $\upsilon=Ny$, where $G(x,\cdot)$ is the Poisson extension of $E(x,\cdot)$; and $\upsilon|\nabla G|\le C\sup_t|E(x,t)|\le Ca$.
+
+Choose $y_1>y_2>\dots$ and $N_j$ alternately: $y_j$ so small that the terms with index $<j$ contribute at most $e/4$ to $y|\nabla|$ for $y\le y_j$, then $N_j$ so large that the $j$-th term contributes at most $e2^{-j-2}$ for $y\ge y_j$ and (1) holds with the error $e/4$. At each height at most one term is not small, and (a) follows. There are finitely many $m$, so one choice serves all.
+\end{proof}
+
+\begin{lemma}[structures]\label{lem:struct}
+Let $\theta_0\in(-\frac\pi2,\frac\pi2)$, $\eta\in(0,1)$, $A\ge0$, $\varsigma,\sigma\in\{1,-1\}$. There are $\eta_2>0$ and $C_1\ge0$, which depend only on $\eta$, $A$ and a positive lower bound for $\frac\pi2-|\theta_0|$, and for every $M\ge1$ there are functions $G,B$, holomorphic in a neighbourhood of $\overline{\D}$, with $G(0)=B(0)=0$, such that with $T=\theta_0+\operatorname{Im}G$
+
+{\rm(S1)} $|T|\le\frac\pi2-\eta_2$ and $-\sigma\re G\le C_1$ on $\overline{\D}$;
+
+{\rm(S2)} $\sup_{y>0}y|b'(x+iy)|\le\frac1{16}$ for $b(z)=B(e^{iz})$;
+
+{\rm(S3)} $\varsigma T+A\cos T\le\varsigma\theta_0+3\eta-\sigma M^{-1}\re B$ on $\partial\D$.
+\end{lemma}
+\begin{proof}
+Let first $\sigma=-1$. Let $\eta'=\eta/(4+4A)$, let $0<\nu\le\eta'/24$ with $2\nu<\frac\pi2-|\theta_0|$, and
+\[
+W=\{v\in\C:\re v<C_1-1,\ |\theta_0+\operatorname{Im}v|<\tfrac\pi2-\nu\}.
+\]
+Let $d(v)$ be the distance of $v$ to $\C\setminus W$, and let $\vartheta$ be the function $\min(1,(d-\frac\nu2)_+)$, mollified at the scale $\frac\nu2$. Then $|\nabla\vartheta|\le1$, $0\le\vartheta\le\min(1,d)$ and $\vartheta\ge\min(1,d)-\nu$. So the walk of Lemma~\ref{lem:walk} stays in $W$. The number $e$ of that lemma is chosen very small at the end.
+
+\emph{Stopping.} By (c), $\langle|\tilde g_m|^2\rangle=2\langle(\operatorname{Im}\tilde g_m)^2\rangle\le30$, because $\langle\tilde g_m^2\rangle=0$ and $|\operatorname{Im}\tilde g_m|\le\pi+e$. So by (b) $s^2\sum_{m<n}\langle\vartheta(\gamma_m)^2\rangle\le40$, and with $n=\lfloor T_0/s^2\rfloor$ there is $m<n$ with $\langle\vartheta(\gamma_m)^2\rangle\le80/T_0$. Let $\gamma=\gamma_m$ and $T_0=640/(\nu^2\eta')$. Then $\vartheta(\gamma)>\nu$ only on a set of relative measure at most $\eta'/8$. Elsewhere $d(\gamma)\le2\nu$. So there, with $\theta=\theta_0+\operatorname{Im}\gamma$, either $\cos\theta\le3\nu$ or $\re\gamma\ge C_1-2$. In the second case we use $\langle e^{\re\tilde g_m}\cos(\theta_0+\operatorname{Im}\tilde g_m)\rangle=\re\langle e^{i\theta_0+\tilde g_m}\rangle=\cos\theta_0\le1$: the mean of $\cos\theta$ over the set $\{\re\gamma\ge C_1-2\}$ is at most $2e^{2-C_1}$. Hence
+\begin{equation}\label{eq:meancos}
+\langle\cos\theta\rangle\le\tfrac18\eta'+3\nu+2e^{2-C_1}\le\tfrac12\eta'
+\end{equation}
+if $C_1$ is large, depending on $\eta'$ only.
+
+\emph{The functions.} Let $\ell(v)=\varsigma(\theta_0+\operatorname{Im}v)+A\cos(\theta_0+\operatorname{Im}v)$ and $\Upsilon=\mathsf P[\ell(\gamma)]$. Let $b_1$ be holomorphic in $\{y>0\}$ with limit $0$ at $i\infty$ and $\re b_1=M(\Upsilon-\langle\Upsilon\rangle)$. By Lemma~\ref{lem:walk}(a), $\sup y|b_1'|\le M(C(1+A)e^{T_0/2}s+e)\le\frac1{16}$, if $s$ and then $e$ are small; $T_0$ does not depend on $M$. Since $\langle\operatorname{Im}\tilde g_m\rangle=0$, \eqref{eq:meancos} gives $\langle\Upsilon\rangle\le\varsigma\theta_0+e+A\langle\cos\theta\rangle\le\varsigma\theta_0+2\eta$. On $\R$ we have $\ell(\gamma)=\langle\Upsilon\rangle+M^{-1}\re b_1$. Let $\kappa'>0$ be tiny and let $G(e^{iz})=\tilde g_m(z+i\kappa')$, $B(e^{iz})=b_1(z+i\kappa')$. These functions are holomorphic in $|w|<e^{\kappa'}$. The last identity gives (S3) for $\sigma=-1$, up to errors that are small with $e$ and $\kappa'$. (S1) holds on $\partial\D$ with $\eta_2=\frac\nu2$, and in $\D$ by the maximum principle.
+
+For $\sigma=1$ let $(G_-,B_-)$ be the functions for $\sigma=-1$ and the parameters $-\theta_0,-\varsigma$, and put $G=-G_-$, $B=-B_-$. Then $T=-(-\theta_0+\operatorname{Im}G_-)=-T_-$ and $-\re G=\re G_-\le C_1$, and $\varsigma T+A\cos T=(-\varsigma)T_-+A\cos T_-\le(-\varsigma)(-\theta_0)+3\eta+M^{-1}\re B_-=\varsigma\theta_0+3\eta-M^{-1}\re B$.
+\end{proof}
+The essential point is that $M$ can be large although $C_1$ and $\eta_2$ do not depend on $M$ and $\sup y|b'|$ is small. For later use we note that (S3) gives on $\partial\D$, hence in $\overline{\D}$,
+\begin{equation}\label{eq:Bbound}
+\sigma M^{-1}\re B\le\varsigma\theta_0+3\eta-\varsigma T-A\cos T\le\pi+3\eta .
+\end{equation}
+
+
+\subsection{The angle at the boundary}
+Let $\mathbb S=\{\varpi\in\C:0<\operatorname{Im}\varpi<\pi\}$. All arguments in the next lemma are taken in $(-\frac\pi2,\frac\pi2)$.
+\begin{lemma}\label{lem:angle}
+For $K\ge1$ and $\eta>0$ there is $A=A(K,\eta)$ with the following property. Let $\mathsf Q\subset\{y>0\}$ be a bounded Jordan domain that coincides with $\{y>0\}$ near an open interval $J\subset\R$, let $\mathsf Z\colon\overline{\mathsf Q}\to\C$ be continuous and injective, conformal in $\mathsf Q$ and $C^1$ on $\mathsf Q\cup J$ with $\mathsf Z'\ne0$ on $J$, let $h$ be a $K$-qc embedding of a neighbourhood of $\mathsf Z(\overline{\mathsf Q})$ into $\C$, and let $U$ be harmonic in $\Omega_1=h(\mathsf Z(\mathsf Q))$, where $\mathbf u=U\circ h\circ\mathsf Z\in C^1(\mathsf Q\cup J)$ and $\mathbf f=2\partial_z\mathbf u$ satisfies $\re\mathbf f>0$ on $J$. Let $Y\colon\mathbb S\to\Omega_1$ be conformal such that $\chi=Y^{-1}\circ h\circ\mathsf Z$ extends to a homeomorphism of $\mathsf Q\cup J$ into $\mathbb S\cup\R$ that maps $J$ into $\R$, and suppose that $f_1=2\partial_\varpi(U\circ Y)$ satisfies $\re f_1>0$ in $\mathbb S$. Then for every $x_0\in J$
+\[
+\limsup_{\mathsf Q\ni z\to x_0}\bigl|\arg f_1(\chi(z))-\arg\mathbf f(x_0)\bigr|\le\eta+A\cos\arg\mathbf f(x_0).
+\]
+\end{lemma}
+\begin{proof}
+The left side is at most $\pi$. So it is enough to show that it is $\le\eta$ if $\cos\arg\mathbf f(x_0)$ is small enough, depending on $K$ and $\eta$. Otherwise there are data as above, numbered by $k$, and points $x_k\in J_k$ with $\cos\arg\mathbf f_k(x_k)\to0$, such that $|\arg f_{1,k}(\chi_k(z))-\arg\mathbf f_k(x_k)|>\eta$ for points $z$ arbitrarily close to $x_k$. We may assume $\arg\mathbf f_k(x_k)\to-\frac\pi2$; the other case is the same with other signs. After a rotation $\mathsf Z_k'(x_k)=:m_k>0$. For fixed $k$ all functions are $C^1$ up to $J_k$, and $\mathsf Z_k$ is injective on $\overline{\mathsf Q}_k$. So we can choose $z_k=x_k'+iy_k$ of this kind so close to $x_k$ that, with $\mathsf B_k=\{|\zeta|\le k,\operatorname{Im}\zeta\ge0\}$,
+
+(i) $x_k'+y_k\mathsf B_k\subset\mathsf Q_k\cup J_k$, and on $\mathsf B_k$ the functions $\hat{\mathsf Z}_k(\zeta)=(\mathsf Z_k(x_k'+y_k\zeta)-\mathsf Z_k(x_k'))/(m_ky_k)$ and $\hat{\mathbf u}_k(\zeta)=(\mathbf u_k(x_k'+y_k\zeta)-\mathbf u_k(x_k'))/(|\mathbf f_k(x_k)|y_k)$ are $\frac1k$-close in $C^1$ to $\zeta$ and to $\re(e^{i\arg\mathbf f_k(x_k)}\zeta)$;
+
+(ii) the points of $\mathsf Z_k(\overline{\mathsf Q}_k)$ outside $\mathsf Z_k(x_k'+y_k\mathsf B_k)$ have distance $\ge\frac12km_ky_k$ from $\mathsf Z_k(x_k')$, and $h_k$ is defined in the disc with this centre and radius $km_ky_k$;
+
+(iii) $t_k:=\operatorname{Im}\chi_k(z_k)\le\frac1k$.
+
+\emph{The limit of $h_k$.} Let $\hat h_k(\zeta)=\bigl(h_k(\mathsf Z_k(x_k')+m_ky_k\zeta)-h_k(\mathsf Z_k(x_k'))\bigr)/\rho_k$, $|\zeta|<k$, with $\rho_k>0$ such that $|\hat h_k(1)|=1$. For a subsequence $\hat h_k\to\hat h$ locally uniformly, where $\hat h$ is a $K$-qc homeomorphism of $\C$. Let $\hat\Omega=\hat h(\{y>0\})$; its boundary $\hat h(\R)$ together with $\infty$ is a Jordan curve on the sphere. Let $\hat\Omega_k=\rho_k^{-1}(\Omega_{1,k}-h_k(\mathsf Z_k(x_k')))$. By (i) and (ii), compact subsets of $\hat\Omega$ lie in $\hat\Omega_k$ for large $k$, and every point of $\hat h(\R)$ is a limit of points of $\partial\hat\Omega_k$. So $\hat\Omega$ is the kernel of $(\hat\Omega_k)$, and of each of its subsequences, with respect to $\hat h(i)$.
+
+\emph{The limit of $Y_k$.} Let $s_k=\re\chi_k(z_k)$ and $\hat Y_k(\zeta)=\rho_k^{-1}\bigl(Y_k(s_k+t_k\zeta)-h_k(\mathsf Z_k(x_k'))\bigr)$, a conformal map of the strip $\{0<\operatorname{Im}\zeta<\pi/t_k\}$ onto $\hat\Omega_k$ with $\hat Y_k(i)=\hat h_k(\hat{\mathsf Z}_k(i))\to\hat h(i)$. These strips exhaust the half plane. By Koebe's theorem and Carath\'eodory's kernel theorem $\hat Y_k\to\hat Y$ locally uniformly in $\{y>0\}$ for a subsequence, where $\hat Y$ is a conformal map of $\{y>0\}$ onto $\hat\Omega$; it extends to a homeomorphism of the closures on the sphere.
+
+\emph{The limit of $U_k$.} The functions $\hat{\mathbf U}_k(\zeta)=\bigl(U_k(Y_k(s_k+t_k\zeta))-\mathbf u_k(x_k')\bigr)/(|\mathbf f_k(x_k)|y_k)=\hat{\mathbf u}_k\circ(\hat h_k\circ\hat{\mathsf Z}_k)^{-1}\circ\hat Y_k(\zeta)$ converge locally uniformly in $\{y>0\}$ to $\hat{\mathbf U}=\hat U\circ\hat Y$, where $\hat U\circ\hat h(\zeta)=\re(-i\zeta)=\operatorname{Im}\zeta$. So $\hat{\mathbf U}$ is a positive harmonic function in the half plane with the boundary value $0$ at all points of $\R\cup\{\infty\}$ except the point $\omega^*$ that corresponds to $\infty\in\partial\hat\Omega$. By Herglotz' theorem $\hat{\mathbf U}=cy$ if $\omega^*=\infty$, and $\hat{\mathbf U}=cy/((x-\omega^*)^2+y^2)$ if $\omega^*\in\R$, with $c>0$. Since $\re f_{1,k}>0$, we have $\partial_x\hat{\mathbf U}\ge0$; so the second case is impossible. Hence $2\partial_\zeta\hat{\mathbf U}_k(i)\to-ic$. This number is a positive multiple of $f_{1,k}(\chi_k(z_k))$. So $\arg f_{1,k}(\chi_k(z_k))\to-\frac\pi2$, which contradicts the choice of $z_k$.
+\end{proof}
+Note that $A$ depends on $K$ and $\eta$ only, and that no Lipschitz property of $h$ is used.
+
+
+\subsection{The model on one disc}\label{ss:model}
+Let $\varphi$ and $D$ be as in Theorem~\ref{thm:local}, $l=\log\varphi$. We construct $\mathsf K$ and $F_{\mathsf K}$ near a point $z_0\in D$ with $\nabla l(z_0)\ne0$. After a rotation of the plane $\nabla l(z_0)$ is a positive number. For small $r$ let $u_0$ be the solution of $\Delta u_0+2\nabla l\cdot\nabla u_0=0$ in $D(z_0,2r)$ with $u_0(z)=r^{-1}\re(z-z_0)$ on the boundary, and $\hat u_0(w)=u_0(z_0+rw)$ for $|w|<2$. As $r\to0$, $\hat u_0\to\re w$ in $C^2(\{|w|\le\frac32\})$. We fix $r$ so small that $\overline D(z_0,2r)\subset D$, that $\nabla\hat u_0\ne0$ for $|w|\le\frac32$, that $\hat u_0$ has exactly two critical points on $\T=\partial\D$, the minimum $\zeta_-$ and the maximum $\zeta_+$, that $12\,r\sup_D|l_z|\le1$, and that
+\begin{equation}\label{eq:deficit}
+2\mathfrak d:=-\int_{\T}\partial_\rho\hat u_0\,d\theta=-\int_{\D}\Delta\hat u_0\,dA=2r\int_{\D}\nabla l(z_0+rw)\cdot\nabla\hat u_0(w)\,dA>0 .
+\end{equation}
+Here $w=\rho e^{i\theta}$. Let $\hat F_0(w)=2iw\,\partial_w\hat u_0=\partial_\theta\hat u_0+i\rho\,\partial_\rho\hat u_0$. Let $\mathcal A_+$ and $\mathcal A_-$ be the open arcs of $\T\setminus\{\zeta_\pm\}$ on which $\partial_\theta\hat u_0>0$, respectively $<0$. On $\mathcal A_s$, $s=\pm1$, we write
+\[
+s\hat F_0=|\hat F_0|e^{i\theta_0},\qquad\theta_0\in(-\tfrac\pi2,\tfrac\pi2),\qquad\text{so}\qquad\partial_\rho\hat u_0=\tan\theta_0\cdot\partial_\theta\hat u_0 .
+\]
+For numbers $c_-<c_+$ close to the minimum and to the maximum of $\hat u_0$ on $\T$ let $\mathcal Q=\{w\in\D:c_-<\hat u_0(w)<c_+\}$. This is a Jordan domain bounded by two arcs $\mathcal A_s'\subset\mathcal A_s$ and by two arcs $\Gamma_\pm\subset\{\hat u_0=c_\pm\}$, whose lengths tend to $0$ as $c_\pm$ tend to the extrema. By \eqref{eq:deficit} we can fix $c_\pm$ such that
+\begin{equation}\label{eq:fluxneg}
+\int_{\mathcal A_+'\cup\mathcal A_-'}\partial_\rho\hat u_0\,d\theta+K\int_{\Gamma_-\cup\Gamma_+}|\nabla\hat u_0||dw|\le-\mathfrak d .
+\end{equation}
+Let $\mathcal A_s''\subset\mathcal A_s$ be slightly larger compact arcs, $\mathcal A_s'\subset\operatorname{int}\mathcal A_s''$, and let $\omega_*>0$ be such that $|\theta_0|\le\frac\pi2-\omega_*$ on $\mathcal A_\pm''$.
+
+\subsection{The construction for given \texorpdfstring{$\eta$}{eta} and \texorpdfstring{$M$}{M}}\label{ss:constr}
+Let $\sigma\in\{1,-1\}$, $\eta\in(0,\frac1{10})$ and $M\ge1$. Let $A=A(K,\eta)$ be given by Lemma~\ref{lem:angle}, and $\eta_2,C_1$ by Lemma~\ref{lem:struct} for $\eta$, $A$ and the lower bound $\omega_*$. Let $\omega_0>0$ satisfy $2(1+A)\omega_0\le\eta$ and $\omega_0\le\frac12\min(\eta_2,\omega_*)$. Choose finitely many disjoint closed arcs $I_i$ in the interior of $\mathcal A'_{s_i}$, $s_i\in\{1,-1\}$, functions $\chi_i\in C_c^\infty(\mathcal A''_{s_i};[0,1])$ with disjoint supports and $\chi_i=1$ on $I_i$, and numbers $\theta_i$ with $|\theta_i|\le\frac\pi2-\omega_*$ and $|\theta_0-\theta_i|\le\omega_0$ on $\supp\chi_i$. The complement of $\bigcup I_i$ in $\mathcal A'_+\cup\mathcal A'_-$ consists of finitely many arcs, the \emph{gaps}, which can be taken as small as we like after their number is fixed. Let $(G_i,B_i)$ be the functions of Lemma~\ref{lem:struct} for $\theta_i,\eta,A,\varsigma=s_i,\sigma,M$.
+
+\begin{lemma}\label{lem:transplant}
+{\rm(a)} There are $\mathfrak g_n,\mathfrak b_n\in C^\infty(\overline{\D})$, holomorphic in $\D$ and zero at $0$, such that, as $n\to\infty$, $\mathfrak g_n(w)-\sum_i\chi_i(\frac w{|w|})G_i(w^n)\to0$ and $\mathfrak b_n(w)-\sum_i\chi_i(\frac w{|w|})B_i(w^n)\to0$ uniformly on $\overline{\D}$, and $(1-|w|^2)|\mathfrak b_n'(w)|\le\frac14$ in $\D$ for large $n$.
+{\rm(b)} Let $\Psi_n(w)=z_0+r\int_0^we^{\mathfrak b_n}$. For large $n$, $\Psi_n$ is injective on $\overline{\D}$, and $\Psi_n\to z_0+rw$ uniformly on $\overline{\D}$.
+{\rm(c)} For large $n$ there is a real solution $u_n$ of $\dv(\varphi^2\nabla u_n)=0$ in $G_n:=\Psi_n(\D)$ such that $\hat u_n=u_n\circ\Psi_n$ belongs to $C^1(\overline{\D})$, $\hat u_n\to\hat u_0$ uniformly on $\overline{\D}$, and $\partial_w\hat u_n=\partial_w\hat u_0\cdot e^{\mathfrak g_n}(1+o(1))$ uniformly on $\overline{\D}$.
+\end{lemma}
+\begin{proof}
+(a) Let $G_i(w)=\sum_{k\ge1}\gamma_{i,k}w^k$, and let $\hat\chi_i(j)$ be the Fourier coefficients of $\chi_i$. Put $\mathfrak g_n(w)=\sum_{i,k}\gamma_{i,k}\sum_{j>-kn/2}\hat\chi_i(j)w^{j+kn}$, and define $\mathfrak b_n$ in the same way. For $|w|=t$ and $w=te^{i\theta}$
+\[
+\Bigl|\chi_i(e^{i\theta})w^{kn}-\sum_{j>-kn/2}\hat\chi_i(j)w^{j+kn}\Bigr|\le\sum_{j\le-kn/2}|\hat\chi_i(j)|+\sum_{j>-kn/2}|\hat\chi_i(j)|\,|t^{kn}-t^{kn+j}|\le\frac{C(\chi_i)}{kn},
+\]
+because $|t^{kn}-t^{kn+j}|\le|j|(1-t)t^{kn/2}\le2|j|/(kn)$. This gives the first two statements. In the same way one sees that $(1-|w|^2)\mathfrak b_n'(w)$ differs from $\sum_i\chi_i(\frac w{|w|})(1-|w|^2)\frac d{dw}B_i(w^n)$ by $O(1/n)$. With $b_i(z)=B_i(e^{iz})$ and $w=e^{iz}$, $y=\operatorname{Im}z$, the last derivative is $nb_i'(nz)/(iw)$, and $(1-|w|^2)/|w|=2\sinh y$. By (S2), $2\sinh(y)\,n|b_i'(nz)|\le\frac{\sinh y}{8y}<\frac15$ for $y\le1$; and for $y\ge1$ the left side tends to $0$ as $n\to\infty$.
+
+(b) By Becker's criterion \cite{Bec} $\Psi_n$ is univalent in $\D$ and has a quasiconformal extension to $\C$. Since $\mathfrak b_n$ is bounded uniformly in $n$ and $\mathfrak b_n\to0$ locally uniformly in $\D$, $|\Psi_n(w)-z_0-rw|\le r\int_0^1|e^{\mathfrak b_n(tw)}-1|\,dt\to0$ uniformly.
+
+(c) Let $w_0=2\partial_zu_0$. The function $e_n=\exp((\mathfrak g_n-\mathfrak b_n)\circ\Psi_n^{-1})$ is holomorphic in $G_n$ and bounded from above and below, uniformly in $n$, and $e_n\to1$ in $L^4(G_n)$. We look for a solution of \eqref{eq:w} of the form $w_n=w_0e_ne^{\varrho}$. By \eqref{eq:w} for $w_0$ this means $\varrho_{\bar z}=l_z\frac{\overline{w_0}}{w_0}\bigl(1-\frac{\overline{e_n}}{e_n}e^{\bar\varrho-\varrho}\bigr)$. Let $\mathcal Tv(z)=\frac1\pi\int\frac{v(\zeta)}{z-\zeta}dA(\zeta)$. It is sufficient that
+\[
+\varrho=\mathcal T\Bigl[\mathbf 1_{G_n}l_z\frac{\overline{w_0}}{w_0}\Bigl(1-\frac{\overline{e_n}}{e_n}e^{\bar\varrho-\varrho}\Bigr)\Bigr].
+\]
+As $\bar\varrho-\varrho$ is imaginary, $|e^{\bar\varrho_1-\varrho_1}-e^{\bar\varrho_2-\varrho_2}|\le2|\varrho_1-\varrho_2|$; and $\|\mathcal T[\mathbf 1_{G_n}v]\|_\infty\le3r\|v\|_\infty$. By the choice of $r$ the right side is a contraction of $L^\infty$ with constant $\frac12$. Its fixed point satisfies $\|\varrho_n\|_\infty\le C\|1-\overline{e_n}/e_n\|_{L^4(G_n)}\to0$, and it is continuous on $\overline{G_n}$. So $w_n=w_0e_n(1+o(1))$ uniformly, and $w_n=2\partial_zu_n$ with a real solution $u_n$, normalized by $u_n(z_0)=u_0(z_0)$. Then $2\partial_w\hat u_n=w_n(\Psi_n)\Psi_n'=r\,w_0(\Psi_n)e^{\mathfrak g_n}(1+o(1))=2\partial_w\hat u_0\,e^{\mathfrak g_n}(1+o(1))$ uniformly on $\overline{\D}$. These functions are bounded and tend to $2\partial_w\hat u_0$ locally uniformly in $\D$; so $\hat u_n\to\hat u_0$ uniformly on $\overline{\D}$.
+\end{proof}
+
+\emph{The quadrilaterals.} For large $n$ let $\mathcal Q_n=\{w\in\D:c_-<\hat u_n(w)<c_+\}$. We claim that $\mathcal Q_n$ is a Jordan domain bounded by two arcs $\mathcal A'_{s,n}\subset\T$ with $s\,\partial_\theta\hat u_n>0$ and by two arcs $\Gamma_{\pm,n}$ on which $\hat u_n=c_\pm$, and that $\partial\mathcal Q_n\to\partial\mathcal Q$ as parametrized curves. Let $w$ be close to $\T$ with $w/|w|\in\mathcal A_s''$. If $\frac w{|w|}\in\supp\chi_i$, then up to a small error the angle $\arg(2siw\,\partial_w\hat u_n)$ is
+\begin{equation}\label{eq:angle}
+\theta_0+\chi_i\operatorname{Im}G_i(w^n)=\chi_i\bigl(\theta_i+\operatorname{Im}G_i(w^n)\bigr)+(1-\chi_i)\theta_i+(\theta_0-\theta_i),
+\end{equation}
+where $\chi_i$ and $\theta_0$ are taken at $\frac w{|w|}$. Its modulus is at most $\frac\pi2-\min(\eta_2,\omega_*)+\omega_0<\frac\pi2$; where all $\chi_i$ vanish, it is close to $\theta_0$. So $s\,\partial_\theta\hat u_n>0$ in a fixed neighbourhood of $\mathcal A_s''$ in $\overline{\D}$, for all large $n$. There the level curves of $\hat u_n$ are graphs over the radius; in compact subsets of $\D$ we have $\hat u_n\to\hat u_0$ in $C^1$, and $\nabla\hat u_0\ne0$. This proves the claim.
+
+
+\subsection{The comparison}\label{ss:compare}
+Let $h\in\mathcal H_K$ be such that $U=u_n\circ h^{-1}$ is harmonic in $h(G_n)$ and
+\begin{equation}\label{eq:type}
+|D(h^{-1})|\le L\ \text{ a.e.\ in }h(D)\ \text{ if }\sigma=-1,\qquad|Dh|\le L\ \text{ a.e.\ in }D\ \text{ if }\sigma=1 .
+\end{equation}
+Let $\Omega_1=h(\Psi_n(\mathcal Q_n))$, and let $Y\colon\mathbb S\to\Omega_1$ be the conformal map for which $\Phi=Y^{-1}\circ h\circ\Psi_n$, extended to the closures, maps the midpoints of $\Gamma_{-,n}$ and $\Gamma_{+,n}$ to $-\infty$ and $+\infty$ and a fixed interior point of $\mathcal A'_+$ to $0$. Then $\Phi$ maps $\mathcal A'_{+,n}$ into $\R$, $\mathcal A'_{-,n}$ into $\R+i\pi$, and $\mathbf U=U\circ Y$ is nondecreasing in $x=\re\varpi$ on both lines and not constant. So for $t>0$ the bounded harmonic function $\mathbf U(\varpi+t)-\mathbf U(\varpi)$ is $\ge0$ on $\partial\mathbb S$, hence in $\mathbb S$. Therefore $f_1=2\partial_\varpi\mathbf U$ satisfies $\re f_1=\partial_x\mathbf U>0$ in $\mathbb S$, and
+\[
+\theta_1=\arg f_1\in(-\tfrac\pi2,\tfrac\pi2)\qquad\text{and}\qquad H=-\log|\nabla U\circ Y|=-\log|f_1/Y'|
+\]
+are harmonic functions in $\mathbb S$. For $s=\pm1$ let $V_s=s\theta_1+\sigma M^{-1}H$.
+
+\begin{lemma}\label{lem:Vs}
+There is a constant $C_L$, which depends on $L$, $\hat u_0$ and $r$ only, such that for $M\ge C_1+C_L$ and $n\ge n_0$, where $n_0$ depends on the construction but not on $h$,
+\[
+V_s\le7\ \text{ in }\mathbb S,\qquad\limsup_{\varpi\to\Phi(x)}V_s(\varpi)\le s\theta_0(x)+7\eta+\frac{C_1+C_L}M\quad\text{for }x\in\bigcup_{s_i=s}\operatorname{int}I_i .
+\]
+\end{lemma}
+\begin{proof}
+If $\sigma=-1$, then $|\nabla U|\circ h\le L|\nabla u_n|$; if $\sigma=1$, then $|\nabla u_n|\le L|\nabla U|\circ h$ (compare increments near one point). In both cases $\sigma H\circ\Phi\le\log L-\sigma\log(|\nabla u_n|\circ\Psi_n)$ in $\mathcal Q_n$. By Lemma~\ref{lem:transplant}(c), $|\nabla u_n|\circ\Psi_n=2|\partial_w\hat u_n|/|\Psi_n'|=r^{-1}|\nabla\hat u_0|e^{\re(\mathfrak g_n-\mathfrak b_n)}(1+o(1))$. Hence in $\mathcal Q_n$
+\begin{equation}\label{eq:sigmaH}
+\sigma H\circ\Phi\le C_L-\sigma\re\mathfrak g_n+\sigma\re\mathfrak b_n,
+\end{equation}
+where $C_L$ absorbs the terms $o(1)$. By Lemma~\ref{lem:transplant}(a), (S1) and \eqref{eq:Bbound}, $-\sigma\re\mathfrak g_n\le C_1+o(1)$ and $\sigma M^{-1}\re\mathfrak b_n\le\pi+3\eta+o(1)$ in $\overline{\D}$. So $V_s\circ\Phi\le\frac\pi2+\frac{C_1+C_L}M+\pi+3\eta+o(1)\le7$.
+
+Let $x\in\operatorname{int}I_i$ and $s_i=s$; for large $n$, $I_i\subset\mathcal A'_{s,n}$. Let first $s=1$, and let $\mathfrak m$ be a M\"obius map of $\{y>0\}$ onto $\D$ with $\mathfrak m(\infty)=\zeta_+$. We apply Lemma~\ref{lem:angle} to $\mathsf Z=\Psi_n\circ\mathfrak m$, $\mathsf Q=\mathfrak m^{-1}(\mathcal Q_n)$ and an interval $J$ about $\mathfrak m^{-1}(x)$. On $\R$ we have $\mathfrak m'=i\,\mathfrak m\,|\mathfrak m'|$, so $\mathbf f=2\partial_z(\hat u_n\circ\mathfrak m)$ is there a positive multiple of $2iw\,\partial_w\hat u_n$ at $w=\mathfrak m(z)$. If $s=-1$, we take $\mathfrak m(\infty)=\zeta_-$, replace $u_n,U$ by $-u_n,-U$ and $Y$ by $Y(i\pi-\varpi)$; this replaces $f_1$ by $f_1(i\pi-\varpi)$, and $\mathbf f$ is a positive multiple of $-2iw\,\partial_w\hat u_n$. In both cases, by \eqref{eq:angle}, the argument of $\mathbf f$ at the point $x$ differs at most by $\omega_0+o(1)$ from $T_i:=\theta_i+\operatorname{Im}G_i(x^n)$. So
+\[
+\limsup_{\varpi\to\Phi(x)}s\theta_1(\varpi)\le sT_i+A\cos T_i+\eta+(1+A)(\omega_0+o(1))\le sT_i+A\cos T_i+2\eta .
+\]
+On the other hand, by \eqref{eq:sigmaH}, $\limsup\sigma M^{-1}H\le\frac{C_1+C_L}M+\sigma M^{-1}\re B_i(x^n)+o(1)$. We add the two inequalities and use (S3): the terms with $\re B_i$ cancel, and the sum is at most $s\theta_i+5\eta+\frac{C_1+C_L}M+o(1)$, where $|\theta_i-\theta_0(x)|\le\omega_0\le\eta$.
+\end{proof}
+
+\subsection{The limit}\label{ss:limit}
+\begin{proposition}\label{prop:type}
+For each $\sigma\in\{1,-1\}$ there are $\eta,M,n$ and a choice in Section~\ref{ss:constr} such that no $h\in\mathcal H_K$ with \eqref{eq:type} makes $u_n\circ h^{-1}$ harmonic in $h(G_n)$.
+\end{proposition}
+\begin{proof}
+Suppose that this is false for some $\sigma$. We take $\eta_j\to0$, then $M_j\to\infty$ with $C_1(\eta_j)/M_j\to0$, then the arcs $I_i$ and $\chi_i$, then $n_j$ large. The gaps are chosen so small that for every map $h$ as above their images under $\Phi$ have together harmonic measure at most $1/j$ in $\mathbb S$, seen from any point $p$ with $|\re p|\le j$, $\frac1j\le\operatorname{Im}p\le\pi-\frac1j$; this includes the parts of $\mathcal A'_{s,n}$ near its end points that are not covered by the $I_i$. This is possible: if $\kappa_n\colon\mathcal Q_n\to\mathbb S$ is the conformal map with the same normalization as $\Phi$, then $\kappa_n$ converges uniformly, and $\Phi\circ\kappa_n^{-1}$ belongs to the compact family of the $K$-qc homeomorphisms of $\mathbb S$ that fix $-\infty,0,+\infty$; so small arcs of $\partial\mathbb S$ have uniformly small images, and the number of the gaps is fixed before their size.
+
+Let $h_j$ be maps that violate the assertion. For a subsequence $h_j\to h\in\mathcal H_K$. Then $\Psi_{n_j}\to z_0+r\,\cdot$ and $\hat u_{n_j}\to\hat u_0$ uniformly, $\partial\mathcal Q_{n_j}\to\partial\mathcal Q$, and by the theorem of Rad\'o $Y_j\to Y$ and $\Phi_j\to\Phi$ uniformly on the closures, where $Y$ is a conformal map of $\mathbb S$ onto $h(z_0+r\mathcal Q)$ and $\Phi=Y^{-1}\circ h\circ(z_0+r\,\cdot)$. The function $U=u_0\circ h^{-1}$ is harmonic in $h(z_0+r\mathcal Q)$, and $\mathbf U_j\to\mathbf U=U\circ Y=\hat u_0\circ\Phi^{-1}$ uniformly. As in Section~\ref{ss:compare}, $f_1=2\partial_\varpi\mathbf U$ has positive real part; let $\theta_1=\arg f_1$. For fixed $p\in\mathbb S$, $H_j(p)$ converges to a finite number, so $M_j^{-1}H_j(p)\to0$ and $V_{s,j}(p)\to s\theta_1(p)$. A harmonic function that is bounded above is at most the Poisson integral of its upper boundary limits. So Lemma~\ref{lem:Vs} and the choice of the gaps give, with the harmonic measure $\omega_p$ of $\mathbb S$ at $p$,
+\begin{equation}\label{eq:limitineq}
+s\theta_1(p)\le\int_{\Phi(\mathcal A_s')}s\,\theta_0\circ\Phi^{-1}\,d\omega_p+7\,\omega_p\bigl(\partial\mathbb S\setminus\Phi(\mathcal A_s')\bigr)\qquad(p\in\mathbb S,\ s=\pm1).
+\end{equation}
+Since $\theta_0\circ\Phi^{-1}$ is continuous on $\Phi(\mathcal A'_s)$, this implies
+\begin{equation}\label{eq:angleineq}
+\limsup_{p\to\xi}s\theta_1(p)\le s\,\theta_0(\Phi^{-1}(\xi))\qquad\text{for }\xi\text{ in the interior of }\Phi(\mathcal A_s'),\ s=\pm1 .
+\end{equation}
+
+\emph{The flux.} Let $V$ be a conjugate function of $U$ in $h(z_0+r\mathcal Q)$, $\hat v=V\circ h\circ(z_0+r\,\cdot)$ and $\mathbf V=V\circ Y$. Since $(U+iV)\circ h$ is $K$-quasiregular, $|\nabla\hat v|\le K|\nabla\hat u_0|$ a.e.\ in $\mathcal Q$. So $\hat v$ extends continuously to $\overline{\mathcal Q}$, and its variation on $\Gamma_\pm$ is at most $K\int_{\Gamma_\pm}|\nabla\hat u_0||dw|$. We claim that
+\begin{equation}\label{eq:fluxarc}
+\int_{\mathcal A'_s}d\hat v\le\int_{\mathcal A'_s}\partial_\rho\hat u_0\,d\theta\qquad(s=\pm1),
+\end{equation}
+where $\mathcal A'_s$ is oriented counterclockwise. Then $0=\int_{\partial\mathcal Q}d\hat v\le-\mathfrak d$ by \eqref{eq:fluxneg}, a contradiction.
+
+Let $s=1$ and let $[a,b]$ be a compact interval in the interior of $\Phi(\mathcal A'_+)\subset\R$. As $f_1=\partial_x\mathbf U-i\partial_y\mathbf U$, we have $\partial_x\mathbf V=\operatorname{Im}f_1=\tan\theta_1\,\partial_x\mathbf U$. Let $e>0$ be small. By \eqref{eq:angleineq} and compactness $\theta_1(x+iy)\le\theta_0(\Phi^{-1}(x))+e<\frac\pi2$ for $x\in[a,b]$ and small $y>0$, so
+\[
+\mathbf V(b+iy)-\mathbf V(a+iy)\le\int_a^b\tan\bigl(\theta_0(\Phi^{-1}(x))+e\bigr)\,\partial_x\mathbf U(x+iy)\,dx .
+\]
+$\mathbf U$ is continuous on $\overline{\mathbb S}$ and increasing in $x$. So the measures $\partial_x\mathbf U(x+iy)dx$ converge weakly to $d\mathbf U$ as $y\to0$. Let $y\to0$ and then $e\to0$: the increment of $\hat v$ over the arc $\Phi^{-1}([a,b])$ is at most $\int\tan\theta_0\,d\hat u_0=\int\partial_\rho\hat u_0\,d\theta$ over this arc. Now exhaust $\mathcal A_+'$. If $s=-1$, then $\Phi(\mathcal A'_-)\subset\R+i\pi$, \eqref{eq:angleineq} says that $\theta_1$ is asymptotically at least $\theta_0\circ\Phi^{-1}$, and in the same way $\mathbf V(b+i\pi)-\mathbf V(a+i\pi)\ge\int_a^b\tan\theta_0(\Phi^{-1}(x+i\pi))\,d\mathbf U(x+i\pi)$. The counterclockwise orientation of $\mathcal A_-'$ corresponds to decreasing $x$. This gives \eqref{eq:fluxarc} for $s=-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Choose two points $z^{(1)}\ne z^{(-1)}$ in $D$ with $\nabla l\ne0$ and small $r$, so that the discs $D(z^{(\sigma)},2r)$ are disjoint. Proposition~\ref{prop:type} at $z_0=z^{(\sigma)}$ gives a Jordan domain $G^{(\sigma)}$ and a solution $u^{(\sigma)}$ in it. Let $\mathsf K^{(\sigma)}_j\subset G^{(\sigma)}$ be closed Jordan domains that exhaust $G^{(\sigma)}$. \emph{For large $j$ and small $\delta$ there are no $h\in\mathcal H_K$ with \eqref{eq:type} and no $v\in C(\mathsf K^{(\sigma)}_j)$ with $|v-u^{(\sigma)}|\le\delta$ such that $v\circ h^{-1}$ is harmonic in the interior of $h(\mathsf K_j^{(\sigma)})$.} Otherwise there are such $h_j,v_j$ for $\delta=1/j$; for a subsequence $h_j\to h\in\mathcal H_K$, $h$ satisfies \eqref{eq:type}, and $u^{(\sigma)}\circ h^{-1}$ is harmonic in $h(G^{(\sigma)})$. With these $j$ and $\delta$ let $\mathsf K=\mathsf K_j^{(1)}\cup\mathsf K_j^{(-1)}$ and $F_{\mathsf K}=\varphi u^{(\sigma)}$ near $\mathsf K_j^{(\sigma)}$. If one of the two bounds holds for $h$ and $v$ as in the theorem, we have a contradiction at the corresponding place.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:onesided}]
+Let $D$ be a disc with $\overline D\subset\frac12\D$ in which $\varphi$ is not constant. By compactness there is $c_K\in(0,1)$ with $c_K\le|h(\frac14)|\le1$ for all $K$-qc homeomorphisms $h$ of $\D$ onto $\D$ with $h(0)=0$. We apply Theorem~\ref{thm:local} in $B=\frac12\D$ with $p_0=0$, $p_1=\frac14$, the constants $\max(K,L^2)$ and $\max(L/c_K,4L^2)$ in place of $K$ and $L$. By approximation there is a solution $F$ in $\D$ with $|F-F_{\mathsf K}|\le\delta\min_{\mathsf K}\varphi$ on $\mathsf K$. If $h$ is $K$-qc of $\D$ onto $\D$, $h(0)=0$ and $F=\varphi\cdot(U\circ h)$, then $\tilde h=h/|h(\frac14)|$ belongs to $\mathcal H_{\max(K,L^2)}$, so $\operatorname{ess\,sup}_D|D\tilde h|>L/c_K$ and $\operatorname{ess\,sup}|D(\tilde h^{-1})|>L/c_K$ on $\tilde h(D)$. As $|D\tilde h|=|Dh|/|h(\frac14)|$ and $|D(\tilde h^{-1})|$ is $|h(\frac14)|$ times $|D(h^{-1})|$ at the corresponding point, both assertions follow. If $h$ is $L$-bi-Lipschitz on $\frac12\D$, it is $L^2$-qc, and $\tilde h=(h-h(0))/|h(\frac14)-h(0)|$ satisfies $|D\tilde h|\le4L^2$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:finite}
+Let $q\in C^\infty(\overline{\D})$, $q\not\equiv0$ in $\frac12\D$, and $K,L<\infty$. There are finitely many solutions $F_1,\dots,F_m$ such that for every positive solution $\varphi$ in $\D$ the conclusions of Theorem~\ref{thm:onesided} hold with $F=F_j$ for some $j$.
+\end{corollary}
+\begin{proof}
+We may assume $\varphi(0)=1$. The set of these $\varphi$ is compact by Harnack's inequality, and none of them is constant in $\frac12\D$. The solution $F$ constructed for one $\varphi$ also works for all $\varphi'$ in a neighbourhood of $\varphi$, because $|F/\varphi'-F_{\mathsf K}/\varphi|\le\delta$ still holds on $\mathsf K$ if we start with $\frac\delta2$.
+\end{proof}
+
+\section{Category, and potentials that are small in the scale-invariant norm}\label{sec:catinv}
+
+\subsection{Proof of Theorem~\ref{thm:cat}}
+For $N\in\mathbb N$ let $\mathcal H_N$ be the compact set of the $N$-qc embeddings $h$ of $\D$ into $\C$ with $h(0)=0$, $|h(\frac12)|=1$, and let $\mathcal G_N$ be the set of the pairs $(F,\varphi)\in{\rm Sol}\times\mathcal P_C$ for which there is no $h\in\mathcal H_N$ such that $(F/\varphi)\circ h^{-1}$ is harmonic and [$|Dh|\le N$ a.e.\ in $\D$ or $|D(h^{-1})|\le N$ a.e.\ in $h(\D)$]. ${\rm Sol}$ is a complete separable metrizable space, and $\mathcal P_C$ is compact and metrizable. $\mathcal G_N$ is open by compactness (Section~\ref{ss:std}). By normalization, $(F,\varphi)\in\bigcap_N\mathcal G_N$ if and only if $Dh$ and $D(h^{-1})$ are unbounded for every quasiconformal $h$ with $F=\varphi\cdot(U\circ h)$.
+
+\emph{Density for fixed $\varphi$.} Let $\varphi\in\mathcal P_C$ be not constant in any annulus $\{1-\epsilon<|z|<1\}$, and let $F_0\in{\rm Sol}$, $\rho<1$, $e>0$, $N\in\mathbb N$. There is a disc $D$ with $\overline D\subset\{\rho<|z|<1\}$ in which $\varphi$ is not constant. Let $\mathsf K,F_{\mathsf K},\delta$ be given by Theorem~\ref{thm:local} for $B=\D$, $p_0=0$, $p_1=\frac12$, $K=L=N$. The complement of $\rho\overline{\D}\cup\mathsf K$ in $\D$ is connected. So there is $F\in{\rm Sol}$ with $|F-F_0|\le e$ on $\rho\overline{\D}$ and $|F-F_{\mathsf K}|\le\delta\min\varphi$ on $\mathsf K$. Then $(F,\varphi)\in\mathcal G_N$. By Baire's theorem this proves (b).
+
+\emph{The functions $\varphi$ that are not constant near $\T$ are dense in $\mathcal P_C$.} Let $\varphi_1\in\mathcal P_C$ be equal to a constant $a$ near $\T$. Let $G=\varphi_1v$, where $\dv(\varphi_1^2\nabla v)=0$ in $\D$ and $v=\re z$ on $\T$; $G$ is a bounded solution that is not constant near $\T$. Let $\varphi_2\in\mathcal P_C$, $\varphi_2\ne\varphi_1$. If $\varphi_2$ is not constant near $\T$, then neither is $(1-t)\varphi_1+t\varphi_2\in\mathcal P_C$ for $0<t<1$; let $t\to0$. If $\varphi_2=b$ near $\T$, then $b\varphi_1-a\varphi_2$ vanishes near $\T$, so $\varphi_2=\frac ba\varphi_1$ by unique continuation, and $b\ne a$. For $t$ strictly between $1$ and $\frac ba$ we have $C^{-1}<\inf t\varphi_1\le\sup t\varphi_1<C$, so $t\varphi_1+sG\in\mathcal P_C$ for small $s\ne0$; let $t\to1$, $s\to0$.
+
+So $\mathcal G_N$ is open and dense in ${\rm Sol}\times\mathcal P_C$, and $\bigcap_N\mathcal G_N$ is a dense $G_\delta$. By the theorem of Kuratowski and Ulam \cite{KU} there is a dense $G_\delta$ set $\mathcal F\subset{\rm Sol}$ such that for $F\in\mathcal F$ the section $\mathcal P(F)=\{\varphi:(F,\varphi)\in\bigcap_N\mathcal G_N\}$, a $G_\delta$, is dense in $\mathcal P_C$. This is (a).\qed
+
+\begin{remark}
+If $\mathcal P_C$ is replaced by the set $\mathcal P_1$ of all positive solutions with $\varphi(0)=1$, then for generic pairs $(F,\varphi)$ there is no quasiconformal $h$ with $F=\varphi\cdot(U\circ h)$ at all. We only indicate the proof. Consider the pair $F=x$, $\varphi=y$ in the half plane: on $\mathsf Q_n=\{0<x<4,\frac1n<y<4\}$ the function $u=x/y$ is positive, it is $\ge\frac n2$ on the part $\{\frac12<x<3\}$ of the lower side, and $u(1+i)=1$. If $u=U\circ h$ with a $K$-qc map $h$ and $U$ harmonic, then $1\ge\frac n2c_K$, where $c_K>0$ is a lower bound for the harmonic measure of the image of this part; so $n\le2/c_K$, and the same argument applies to functions that are uniformly close to $u$. Now the functions $\varphi\in\mathcal P_1$ that vanish on an arc of $\T$ are dense in $\mathcal P_1$ (or $\mathcal P_1$ has only one element, which vanishes on $\T$); near an interior point of such an arc $\varphi$ is close to a multiple of $y$ after rescaling, and by approximation $F$ can be made close to $x$ there.
+\end{remark}
+
+
+\subsection{Proof of Theorem~\ref{thm:inv}: the potential}\label{ss:pot}
+We use the coordinate $\zeta=x+iy$ with $z=e^{i\zeta}$, $y=\log(1/|z|)$. Functions on $\D\setminus\{0\}$ become $2\pi$-periodic in $x$, and $\Delta_zv+qv=0$ becomes $\Delta_\zeta v+|z|^2qv=0$. Fix $\kappa\in C_c^\infty((1,2);[0,1])$, $\kappa\not\equiv0$, and for numbers $\eps_k\ge0$ let
+\[
+\varphi_0(z)=1+\sum_{k\ge1}\eps_k\,\kappa(2^ky),\qquad q=-\Delta\varphi_0/\varphi_0 .
+\]
+The supports of the terms are disjoint. Since $(1-|z|^2)^2|z|^{-2}=4\sinh^2y$, we have $(1-|z|^2)^2|q|\le4\sinh^2y\cdot\eps_k4^k|\kappa''(2^ky)|\le C_\kappa\eps_k$ for $1<2^ky<2$. We take $\eps_k\le\eps/(1+C_\kappa)$. Then $q$ is real, radial and smooth in $\D$, $\sup(1-|z|^2)^2|q|\le\eps$, $1\le\varphi_0\le1+\eps$; if $\eps_k\to0$, then $(1-|z|^2)^2q\to0$ at $\T$; if only finitely many $\eps_k$ are different from $0$, then $q\in C_c^\infty(\D)$.
+
+\emph{Boxes.} Let $p^*=\frac32i$, $b^*=p^*+\frac58$, $\mathfrak B=D(p^*,\frac54)$ and $\mathfrak D=D(p^*,\frac12)\subset\{1<y<2\}$. For $k\ge1$ and $0\le j<2^k$ let
+\[
+E_{k,j}(\zeta)=\exp\bigl(i2^{-k}(\zeta+2\pi j)\bigr).
+\]
+For fixed $k$ the sets $E_{k,j}(\mathfrak B)$ are disjoint, $E_{k,j}$ is injective on $\mathfrak B$, and $2^{-k-2}\le|E_{k,j}'|\le2^{-k}$ there. On $\mathfrak D$ we have \emph{exactly} $\varphi_0\circ E_{k,j}=\varphi^{(\eps_k)}$, where $\varphi^{(e)}(\zeta)=1+e\,\kappa(y)$ solves $\Delta\varphi^{(e)}+q^{(e)}\varphi^{(e)}=0$ with $q^{(e)}=-e\,\kappa''(y)/\varphi^{(e)}$.
+
+\emph{Local structures.} For $e\in(0,\frac14)$ and $m\in\mathbb N$, $\varphi^{(e)}$ is not constant in $\mathfrak D$. Let $\mathsf K^{(e,m)}\subset\mathfrak D$, $F^{(e,m)}$ and $\delta(e,m)\in(0,1)$ be given by Theorem~\ref{thm:local} for $B=\mathfrak B$, $D=\mathfrak D$, $p_0=p^*$, $p_1=b^*$, $\varphi^{(e)}$ and $K=L=m$. Put $\gamma(e,m)=\delta(e,m)/\bigl(8+8\max|F^{(e,m)}|\bigr)$.
+
+\emph{The solution.} Let numbers $m_k\in\mathbb N$ be given for all $k$ with $\eps_k>0$. For these $k$ and all $j$ let $\mathsf K_{k,j}=E_{k,j}(\mathsf K^{(\eps_k,m_k)})$. There is a solution $F$ of $\Delta F+qF=0$ in $\D$ with
+\begin{equation}\label{eq:Fboxes}
+|F\circ E_{k,j}-F^{(\eps_k,m_k)}|\le\tfrac14\delta(\eps_k,m_k)\ \text{ on }\mathsf K^{(\eps_k,m_k)}\quad\text{for all these $k$ and all $j$.}
+\end{equation}
+Indeed, $\mathsf K_{k,j}$ lies in $\{2^{-k}<y<2^{1-k}\}$, the closed disc $\{y\ge2^{1-k}\}$ contains all $\mathsf K_{k',j}$ with $k'<k$, and the union of this disc and of the sets $\mathsf K_{k,j}$, $0\le j<2^k$, has a connected complement in $\D$. So $F$ is obtained as a limit of solutions $F_k$ in $\D$, where $F_k-F_{k-1}$ is very small on $\{y\ge2^{1-k}\}$ and $F_k$ is close to $F^{(\eps_k,m_k)}\circ E_{k,j}^{-1}$ on $\mathsf K_{k,j}$. (Here $q$ is smooth in $\D$ but not up to $\T$; this is sufficient for the approximation theorem of Section~\ref{ss:std}.)
+
+\subsection{Most boxes do not see the difference between \texorpdfstring{$\varphi$}{phi} and \texorpdfstring{$\varphi_0$}{phi0}}
+\begin{lemma}\label{lem:energy}
+Let $\varphi$ be a positive solution in $\D$, $v=\log(\varphi/\varphi_0)$ and $|v|\le\mathsf b$. Then $\int_{\D}(1-|z|)|\nabla v|^2dA\le40\,\mathsf b$. Let $a_{k,j}=\sup_{\mathfrak D}|v\circ E_{k,j}-v(E_{k,j}(p^*))|$. There is an absolute constant $C_2$ with
+\begin{equation}\label{eq:square}
+\sum_{k\ge1}2^{-k}\sum_{0\le j<2^k}a_{k,j}^2\le C_2\,\mathsf b .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The function $\Theta=\varphi/\varphi_0$ satisfies $\dv(\varphi_0^2\nabla\Theta)=\varphi_0\Delta\varphi-\varphi\Delta\varphi_0=0$. So $\dv(\varphi_0^2\nabla v)=-\varphi_0^2|\nabla v|^2$. Let $\mathsf m(\rho)$ be the mean of $v$ over $|z|=\rho$. As $\varphi_0$ is radial, integration over $|z|<\rho$ gives $2\pi\rho\,\varphi_0(\rho)^2\mathsf m'(\rho)=-\int_{|z|<\rho}\varphi_0^2|\nabla v|^2dA$. Since $1\le\varphi_0\le\frac54$, $-\mathsf m'(\rho)\ge\frac1{4\pi}\int_{|z|<\rho}|\nabla v|^2dA$. Integrate over $0<\rho<1$ and use $\mathsf m(0)-\mathsf m(\rho)\le2\mathsf b$.
+
+In $\mathfrak B$ the function $\Theta\circ E_{k,j}>0$ solves an equation $\dv(\hat\varphi^2\nabla\cdot)=0$, where $\hat\varphi=\varphi_0\circ E_{k,j}$ and its derivatives are bounded by absolute constants. By Harnack's inequality and interior estimates $a_{k,j}^2\le C\int_{\mathfrak B}|\nabla(v\circ E_{k,j})|^2=C\int_{E_{k,j}(\mathfrak B)}|\nabla v|^2$. On $E_{k,j}(\mathfrak B)$ we have $1-|z|\ge c2^{-k}$, and a point lies in at most four of these sets. So \eqref{eq:square} follows.
+\end{proof}
+
+\begin{lemma}\label{lem:stretch}
+For $K,L\ge1$ there are $S\ge1$ and $c_3>0$ with the following property. Let $h$ be a $K$-qc homeomorphism of $\D$ onto $\D$ with $h(0)=0$, and let $|Dh|\le L$ a.e.\ in $\D$ or $|D(h^{-1})|\le L$ a.e.\ in $\D$. Put $\rho_{k,j}=|h(E_{k,j}(b^*))-h(E_{k,j}(p^*))|$. Then for every $k\ge1$ at least $c_32^k$ of the indices $j$ satisfy $2^{-k}/S\le\rho_{k,j}\le S2^{-k}$.
+\end{lemma}
+\begin{proof}
+By reflection $h$ extends to a $K$-qc homeomorphism of $\C$ that fixes $0$ and $\infty$; so it is quasisymmetric, with a distortion function that depends on $K$ only. The arcs $\{e^{ix}:|x-2\pi j2^{-k}|\le\pi2^{-k}\}$, $0\le j<2^k$, cover $\T$ without overlap. The end points of such an arc and the points $E_{k,j}(p^*),E_{k,j}(b^*)$ have mutual distances comparable with $2^{-k}$. So $\rho_{k,j}$ is comparable with the length of the image of the arc, with constants that depend on $K$, and $C_K^{-1}\le\sum_j\rho_{k,j}\le C_K$. We have $|E_{k,j}(b^*)-E_{k,j}(p^*)|\in[c2^{-k},2^{-k}]$. If $|Dh|\le L$, then $\rho_{k,j}\le L2^{-k}$ for all $j$, so $C_K^{-1}\le L2^{-k}\#\{j:\rho_{k,j}\ge2^{-k}/S\}+1/S$, and for $S=\max(L,2C_K)$ this gives at least $2^k/(2C_KL)$ indices. If $|D(h^{-1})|\le L$, then $\rho_{k,j}\ge c2^{-k}/L$ for all $j$, and $\#\{j:\rho_{k,j}>S2^{-k}\}\le C_K2^k/S\le2^{k-1}$ for $S\ge\max(2C_K,L/c)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:inv}: conclusion}
+(a) For $m\in\mathbb N$ let $e_m=\eps/((1+C_\kappa)m)$ and let $n_m$ be an integer with $n_m\ge m/\gamma(e_m,m)^2$. Let $\mathcal K_1,\mathcal K_2,\dots$ be consecutive blocks of integers that cover $\mathbb N$, with $\#\mathcal K_m=n_m$, and put $\eps_k=e_m$, $m_k=m$ for $k\in\mathcal K_m$. Then $\eps_k\to0$. Let $\varphi_0,q$ and $F$ be as in Section~\ref{ss:pot}.
+
+Let $\varphi$ be a solution with $0<\inf\varphi\le\sup\varphi<\infty$, let $h$ be a $K$-qc homeomorphism of $\D$ onto $\D$ with $F=\varphi\cdot(U\circ h)$, and suppose that $|Dh|\le L$ or $|D(h^{-1})|\le L$ a.e.\ in $\D$ with some $L<\infty$. We compose $h$ with an automorphism of $\D$ and may assume that $h(0)=0$; this changes $L$ by a finite factor. Let $\mathsf b=\sup|\log(\varphi/\varphi_0)|$ and let $S,c_3$ be given by Lemma~\ref{lem:stretch}. Choose $m\ge\max(K,4LS)$ so large that $C_2\mathsf b/m<c_3$. By \eqref{eq:square} there is $k\in\mathcal K_m$ with $2^{-k}\sum_ja_{k,j}^2\le C_2\mathsf b/n_m$. So $a_{k,j}>\gamma(e_m,m)$ for at most $2^kC_2\mathsf b/(n_m\gamma(e_m,m)^2)<c_32^k$ of the $j$. Hence there is $j$ with $a_{k,j}\le\gamma:=\gamma(e_m,m)$ and $2^{-k}/S\le\rho_{k,j}\le S2^{-k}$. For this $k$ and $j$ let
+\[
+\hat h=\frac{h\circ E_{k,j}-h(E_{k,j}(p^*))}{\rho_{k,j}},\qquad\hat v=\frac{\varphi}{\varphi_0}(E_{k,j}(p^*))\cdot\frac F\varphi\circ E_{k,j}.
+\]
+$\hat h$ is an $m$-qc embedding of $\mathfrak B$ with $\hat h(p^*)=0$ and $|\hat h(b^*)|=1$, and $\hat v\circ\hat h^{-1}$ is harmonic. In $\mathfrak B$ we have $|D\hat h|\le L2^{-k}/\rho_{k,j}\le LS\le m$, or $|D(\hat h^{-1})|\le L\rho_{k,j}2^{k+2}\le4LS\le m$. On $\mathsf K^{(e_m,m)}$ we have $\varphi_0\circ E_{k,j}=\varphi^{(e_m)}\ge1$, and by \eqref{eq:Fboxes}
+\[
+\Bigl|\hat v-\frac{F^{(e_m,m)}}{\varphi^{(e_m)}}\Bigr|\le|F\circ E_{k,j}|\,(e^{\gamma}-1)+\bigl|F\circ E_{k,j}-F^{(e_m,m)}\bigr|\le2\gamma\bigl(\max|F^{(e_m,m)}|+1\bigr)+\tfrac14\delta(e_m,m)\le\delta(e_m,m).
+\]
+This contradicts Theorem~\ref{thm:local}. If $h$ is an $L$-bi-Lipschitz homeomorphism of $\D$ onto any plane domain, then it is $L^2$-qc, all quotients $\rho_{k,j}/2^{-k}$ lie in a fixed compact interval, and the same argument, without Lemma~\ref{lem:stretch}, gives a contradiction.
+
+(b) Let $\mathsf b=1+\log C$, let $S,c_3$ be given by Lemma~\ref{lem:stretch} for $(K,L)$, and choose $m\ge\max(K,4LS)$ with $C_2\mathsf b/m<c_3$. Take $\eps_k=e_m$, $m_k=m$ for the $n_m$ indices $k=1,\dots,n_m$ and $\eps_k=0$ for $k>n_m$. Then $q\in C_c^\infty(\D)$, and $|\log(\varphi/\varphi_0)|\le\mathsf b$ for all $\varphi$ with $C^{-1}\le\varphi\le C$. The rest of the argument is the same.\qed
+
+\section{The lower bound \texorpdfstring{$1+c\|q\|\log(1/\|q\|)$}{with the logarithm}}\label{sec:log}
+
+In this section we prove Theorem~\ref{thm:log}. \emph{Idea.} To first order in $h-{\rm id}$ the condition that $u\circ h^{-1}$ is harmonic is a linear equation for the Beltrami coefficient of $h$. We test it with functions $\psi,\Theta$ that are adapted to a rough domain and gain a factor $\Lambda\approx\log(1/|\lambda|)$ over the trivial estimate. If $\varphi$ is changed, then the complex gradient of $u=F/\varphi$ changes only by $O(|a|r)$ at a place of radius $r$, $a=\nabla\log\varphi$, because $F$ is of size $r$ there; this error is multiplied by a power of $e^{\Lambda}$. So one place serves all $\varphi$ with $|a|$ of a given size, as long as $e^{\Lambda}$ is a small power of $1/|a|$. A large rotation of $Dh$ at small scales enters only quadratically.
+
+\subsection{Riesz products}
+Let $0<a\le\frac12$, $\Lambda=\frac1{4a}\ge\frac12$, $n=\lceil40a^{-2}\log(1/a)\rceil$ (so $n\ge110$), $X=\lceil e^{C_3n}\rceil$ with a large absolute constant $C_3$, $N_j=X^j$ for $j\le n$, $\nu_j(\theta)=\prod_{i\le j}(1+a\cos N_i\theta)$, and let $P_j$ be the Poisson extension of $\nu_j$ to $\D$.
+\begin{lemma}\label{lem:riesz}
+{\rm(i)} $\nu_n>0$, the mean of $\nu_n$ is $1$, and $|k|\ge N_1$ for all frequencies $k\ne0$ of $\nu_n$. {\rm(ii)} $(1-|z|^2)|\nabla P_n(z)|\le5a\,P_n(z)$ in $\D$. {\rm(iii)} The mean of $\nu_n^{1/2}$ is at most $(1-\frac{a^2}{20})^n\le a^2$. {\rm(iv)} $\sum_k|\hat\nu_n(k)|\le(\frac32)^n$, and $|k|\le2N_n$ for all frequencies.
+\end{lemma}
+\begin{proof}
+(i) and (iv) are clear. (ii) Let $N=N_{j+1}$, $d=N_1+\dots+N_j\le2N/X$ and $m_j=(\frac32)^j\ge\max\nu_j$; note $\min\nu_j\ge2^{-j}$. We have $P_{j+1}=P_j+a\re\beta$ with $\beta(z)=\sum_{|k|\le d}\hat\nu_j(k)z^{N+k}$. Let $z=re^{i\theta}$. From $|r^{N+k}-r^N|\le|k|(1-r)r^{N-d}$, $\sup(1-r)r^m\le\frac1m$ and $\sup(1-r)^2r^m\le\frac4{m^2}$ we get
+\[
+|\beta-r^Ne^{iN\theta}\nu_j(\theta)|\le\frac{Cm_jd}N,\qquad(1-r^2)|\beta'|\le(1-r^2)Nr^{N-1}\nu_j(\theta)+\frac{Cm_jd}N,\qquad(1-r^2)Nr^{N-1}\le2 .
+\]
+Let $\kappa_j=\sup(1-|z|^2)|\nabla P_j|/P_j$ and $H=20(j+1)$. If $N(1-r)\ge H$, then $r^N\le e^{-H}$ and $(1-r^2)Nr^{N-1}\le2eHe^{-H}$; since $P_j\ge2^{-j}$, the quotient for $P_{j+1}$ is at most $(\kappa_j+\epsilon)/(1-\epsilon)$ with $\epsilon=Ca3^j(He^{-H}+\frac1X)\le a2^{-j-4}$. If $N(1-r)\le H$, then $|P_j(z)-\nu_j(\theta)|+(1-r^2)|\nabla P_j(z)|\le Cm_jdH/N$, so the quotient is at most $(2a+\epsilon)/(1-a-\epsilon)$ with $\epsilon=C3^jH/X\le a2^{-j-6}$; this is $\le4a+a2^{-j-1}$. Hence $\kappa_{j+1}\le\max(\kappa_j,4a)+a2^{-j-1}$, and $\kappa_n\le5a$.
+
+(iii) Write $(1+a\cos t)^{1/2}=\sum c_me^{imt}$; then $c_0\le1-\frac{a^2}{16}$ and $\sum|c_m|\le C$. So, with $\langle\cdot\rangle$ for the mean, $\langle\nu_{j+1}^{1/2}\rangle\le c_0\langle\nu_j^{1/2}\rangle+C\sup_{m\ne0}|(\nu_j^{1/2})^\wedge(mN)|$, and the last term is at most $C\sup|(\nu_j^{1/2})'|/N\le C2^{j/2}m_jd/N\le C3^j/X\le\frac{a^2}{80}2^{-j/2}\le\frac{a^2}{80}\langle\nu_j^{1/2}\rangle$. Finally $(1-\frac{a^2}{20})^n\le e^{-2\log(1/a)}$.
+\end{proof}
+
+\subsection{The dual functions}
+Let $\mathsf H(z)=1+2\sum_{k\ge1}\hat\nu_n(k)z^k$, so $\re\mathsf H=P_n$ and $|\mathsf H'|=|\nabla P_n|$, and $S=e^{-\mathsf H}$. Then $|S|=e^{-P_n}<1$ and
+\begin{equation}\label{eq:Sprime}
+(1-|z|^2)|S'|\le5aP_ne^{-P_n}\le2a .
+\end{equation}
+Let $b(z)=-\Lambda\int_0^zwS'(w)\,dw$ and $\mathsf Z(z)=\int_0^ze^b$. By \eqref{eq:Sprime}, $(1-|z|^2)|z\mathsf Z''/\mathsf Z'|\le\frac12$, so $\mathsf Z$ is univalent in $\D$ by Becker's criterion \cite{Bec}; $|b|\le\frac14\log\frac1{1-|z|^2}$, so $|\mathsf Z'|\le(1-|z|^2)^{-1/4}$ and $\Omega:=\mathsf Z(\D)\subset\{|\zeta|<\frac43\}$; and $b=-\Lambda(zS-\int_0^zS)$, so $|b|\le2\Lambda$ and $e^{-2\Lambda}\le|\mathsf Z'|\le e^{2\Lambda}$. Let $f_0=(S/\mathsf Z')\circ\mathsf Z^{-1}$, a holomorphic function in $\Omega$.
+
+Let $\chi\in C^\infty([0,1])$ be constant near $0$, with $\chi(\varrho)=\log\frac1\varrho$ for $\varrho\ge\frac12$, and such that $\chi'(\varrho)=-m(\varrho)/\varrho$ with a nondecreasing function $m$; then $\Delta\chi(|z|)\le0$. Let $t=N_n^{-1}e^{-6n}$, and let $\beta=\beta(|z|)$ be smooth and nonincreasing in $|z|$, $\beta=1$ for $|z|\le1-2t$, $\beta=0$ for $|z|\ge1-t$, $|\nabla\beta|\le\frac2t$. Put
+\[
+\Psi=\beta\Lambda P_n,\qquad\Xi(z)=-\int_{|z|}^1\chi'(\varrho)\beta(\varrho)\,d\varrho,\qquad\psi_0=\Psi\circ\mathsf Z^{-1},\quad\Theta_0=\Xi\circ\mathsf Z^{-1}\in C_c^\infty(\Omega).
+\]
+\begin{lemma}\label{lem:dual}
+Let $s_0=\frac1{40}te^{-2\Lambda}$, and for a function $e\ge0$ on $\Omega$, extended by $0$, let $e^*(\zeta)=\sup_{|\zeta_1-\zeta|\le s_0}e(\zeta_1)$. With absolute constants $C$:
+
+{\rm(i)} $\int_\Omega|\Delta\Theta_0|\,dA+\int_\Omega|f_0\partial_\zeta\psi_0-\partial_\zeta^2\Theta_0|\,dA\le C$;
+
+{\rm(ii)} $|\int_\Omega f_0\psi_0\,dA-\pi\Lambda/e|\le\Lambda/100$ and $\int_\Omega(|f_0|+1)|\psi_0|\,dA\le C\Lambda$;
+
+{\rm(iii)} $\int_\Omega|f_0\partial_\zeta\psi_0|\,dA\le C\Lambda^6$ and $\int_\Omega|\partial_\zeta\psi_0|\,dA\le Ce^{2\Lambda}\Lambda^6$;
+
+{\rm(iv)} $\log(1/s_0)\le C\Lambda^5$, $\int|\Delta\Theta_0|^*\le C$, $\int|f_0\partial_\zeta\psi_0-\partial^2_\zeta\Theta_0|^*\le C\Lambda$, and the integrals of $|f_0\partial_\zeta\psi_0|^*$ and of $|\partial_\zeta\psi_0|^*$ satisfy the bounds in {\rm(iii)};
+
+{\rm(v)} $f_0=2\partial_\zeta\mathcal U_0$ in $\Omega$ with a harmonic function $\mathcal U_0$, $|\mathcal U_0|\le1$;
+
+{\rm(vi)} $\Delta\Theta_0=\nu_+-\nu_-$ with $\nu_\pm\ge0$, $\int\nu_+=\int\nu_-=2\pi$, and $\nu_-$ is a bounded function (with an absolute bound) with support in $\{|\zeta|\le1\}$.
+\end{lemma}
+\begin{proof}
+With $\zeta=\mathsf Z(z)$ we have $(\partial_\zeta^2\Theta_0\circ\mathsf Z)\mathsf Z'^2=\Xi_{zz}-b'\Xi_z$, $((f_0\partial_\zeta\psi_0)\circ\mathsf Z)\mathsf Z'^2=S\Psi_z$ and $(\Delta\Theta_0\circ\mathsf Z)|\mathsf Z'|^2=\Delta\Xi$.
+
+(i) Let $\Psi_1=\Lambda P_n=-\Lambda\log|S|$. For $|z|\ge\frac12$ and $\chi=\log\frac1{|z|}$ we have $S\partial_z\Psi_1=-\frac12\Lambda S'$, $\chi_z=-\frac1{2z}$, $\chi_{zz}=\frac1{2z^2}$ and $b'\chi_z=\frac12\Lambda S'$. So
+\begin{equation}\label{eq:cancel}
+S\partial_z\Psi_1-\chi_{zz}+b'\chi_z=-\frac1{2z^2}:
+\end{equation}
+\emph{the terms with $S'$ cancel.} For $|z|\le\frac12$ we have $\Lambda|S'|\le1$, and the left side is bounded by $C$. Since $\Xi_z=\beta\chi_z$,
+\begin{equation}\label{eq:dualmain}
+S\Psi_z-\Xi_{zz}+b'\Xi_z=\beta(S\partial_z\Psi_1-\chi_{zz}+b'\chi_z)+\beta_z(S\Psi_1-\chi_z),\qquad\Delta\Xi=\beta\Delta\chi+\nabla\beta\cdot\nabla\chi .
+\end{equation}
+$\int|\nabla\beta|\le C$, $|\chi_z|\le1$ near $\T$, and $\Delta\chi=0$ for $|z|\ge\frac12$. So the two integrals in (i) are at most $C+C\sup_{1-2t\le\varrho\le1-t}\int_0^{2\pi}\Lambda P_n(\varrho e^{i\theta})^{1/2}d\theta$, because $|S|P_n=P_ne^{-P_n}\le P_n^{1/2}$. By Lemma~\ref{lem:riesz}(iv), $|P_n(\varrho e^{i\theta})-\nu_n(\theta)|\le4tN_n(\frac32)^n\le e^{-4n}$, and by (iii) of that lemma the last term is at most $C\Lambda(a^2+e^{-2n})\le C$.
+
+(ii) $\int f_0\psi_0dA=\int_{\D}S\,\overline{\mathsf Z'}\,\Psi\,dA$. For $|z|\le1-e^{-n}$ we have $|\mathsf H-1|\le2(\frac32)^n(1-e^{-n})^{N_1}\le e^{-n}$. So $S=e^{-1}+O(e^{-n})$, $P_n=1+O(e^{-n})$ and $b=O(\Lambda e^{-n})$ there, and this part of the integral is $\Lambda(\pi/e+O(e^{-n/2}))$. The rest is at most $\Lambda\int_{1-e^{-n}<|z|<1}(1-|z|^2)^{-1/4}dA\le C\Lambda e^{-3n/4}$. Next, $\int|f_0\psi_0|\le\Lambda\int P_ne^{-P_n}|\mathsf Z'|\le C\Lambda$ and $\int|\psi_0|\le\Lambda\int P_n(1-|z|^2)^{-1/2}dA\le C\Lambda$, because the mean of $P_n$ over circles is $1$.
+
+(iii) For $|z|\le1-t$, $|S\Psi_z|\le C\Lambda/(1-|z|^2)$ by \eqref{eq:Sprime} and $|S|P_n\le1$. So $\int|f_0\partial_\zeta\psi_0|=\int|S\Psi_z|\le C\Lambda\log\frac1t$. And $\int|\partial_\zeta\psi_0|=\int|\Psi_z||\mathsf Z'|\le e^{2\Lambda}\int_{|z|\le1-t}\bigl(\frac{5a\Lambda P_n}{1-|z|^2}+\Lambda|\nabla\beta|P_n\bigr)dA\le Ce^{2\Lambda}\Lambda\log\frac1t$. Finally $\log\frac1t=n\log X+6n\le Cn^2\le C\Lambda^4(1+|\log\Lambda|)^2\le C\Lambda^5$.
+
+(iv) Let $\zeta=\mathsf Z(z)$, $|z|\le1-t$. By Koebe's theorem $\dist(\zeta,\partial\Omega)\ge\frac14(1-|z|^2)|\mathsf Z'(z)|\ge\frac14te^{-2\Lambda}=10s_0$. So the points $\zeta_1=\mathsf Z(z_1)$ with $|\zeta_1-\zeta|\le s_0$ have bounded hyperbolic distance from $\zeta$, and $1-|z_1|^2$, $|\mathsf Z'(z_1)|$, $P_n(z_1)$ are comparable with $1-|z|^2$, $|\mathsf Z'(z)|$, $P_n(z)$. So the pointwise bounds used in (iii), the bound $|\Delta\Xi|\le C\mathbf 1_{|z|\le1/2}+\frac Ct\mathbf 1_{1-2t\le|z|\le1-t}$, and the bound $C+\frac{C(1+\Lambda)}t\mathbf 1_{1-2t\le|z|\le1-t}$ for \eqref{eq:dualmain} hold for the maximal functions on a slightly larger set, with other constants.
+
+(v) $\mathcal U_0=\re\int f_0d\zeta$, and in the coordinate $z$ this is $\re\int_0^zS$. (vi) $\Delta\Xi=\beta\Delta\chi+\beta'\chi'$, where $\beta'\chi'\ge0$, $\int\beta'\chi'dA=2\pi$, $\Delta\chi\le0$, and $\int\Delta\Xi=0$. On $\{|z|\le\frac12\}$, $|\mathsf Z|\le1$ and $|\mathsf Z'|$ is bounded below.
+\end{proof}
+
+
+\subsection{Maps that are almost isometries or almost conformal}
+In the next two lemmas $0<\kappa\le\frac12$, and $h$ preserves the orientation and is of one of the following types: ($\alpha$) $D(z_c,4r)\subset\frac12\D$, and $h$ is a $(1+\kappa)$-bi-Lipschitz map of $D(z_c,4r)$ into $\C$; let $\ell(s)=1+\log\frac rs$; ($\beta$) $D(z_c,4r)\subset\frac12\D$, and $h$ is a $(1+\kappa)$-qc homeomorphism of $\D$ onto $\D$ with $h(0)=0$; let $\ell(s)=1+\log\frac1s$. In both cases the Beltrami coefficient $\mu=h_{\bar z}/h_z$ satisfies $|\mu|\le\kappa$.
+\begin{lemma}\label{lem:avg}
+There are absolute constants $\kappa_0>0$ and $C$ such that after a rotation of the image plane
+\[
+\frac1{|D(z,s)|}\int_{D(z,s)}|h_z-1|^2dA\le C\kappa^2\ell(s)^2\qquad\text{for }z\in D(z_c,2r),\ 0<s\le r,
+\]
+where in the case {\rm($\beta$)} we assume $\kappa\,\ell(s)\le\kappa_0$. Consequently, for every bounded Borel function $e\ge0$ that vanishes outside $D(z_c,\frac32r)$, with $e^*(z)=\sup_{D(z,s)}e$ and $p=1,2$, $\int|h_z-1|^pe\,dA\le C\kappa^p\ell(s)^p\int e^*dA$.
+\end{lemma}
+\begin{proof}
+($\alpha$) The singular values of $Dh$ lie in $[(1+\kappa)^{-1},1+\kappa]$ and $\det Dh>0$ a.e. By the rigidity theorem of Friesecke, James and M\"uller \cite[Theorem~3.1]{FJM} there are rotations $R_{z,\varrho}$ such that the mean of $|Dh-R_{z,\varrho}|^2$ over $D(z,\varrho)$ is at most $C\kappa^2$ for all $D(z,\varrho)\subset D(z_c,4r)$; the constant is scale invariant. So $|R_{z,\varrho}-R_{z,2\varrho}|\le C\kappa$ and $|R_{z,r}-R_{z_c,4r}|\le C\kappa$. Rotate the image plane so that $R_{z_c,4r}=I$. Then $|R_{z,s}-I|\le C\kappa\ell(s)$.
+
+($\beta$) Extend $h$ by reflection to a $(1+\kappa)$-qc homeomorphism of $\C$ that fixes $0$ and $\infty$. The $(1+\kappa)$-qc homeomorphisms $H$ of $\C$ that fix $0,1,\infty$ satisfy $|H(w)-w|\le C\kappa$ for $|w|\le4$ (see the proof of Lemma~\ref{lem:map}). After normalization this gives for every $D(z,2s)$ an affine map $\mathsf A(w)=a_{z,s}w+b_{z,s}$ with $|h-\mathsf A|\le C\kappa|a_{z,s}|s$ on $D(z,2s)$, and $|h(w)-w|\le C\kappa$ on $\D$ after a rotation. So $|a_{z,s}/a_{z,2s}-1|\le C\kappa$ and $|a_{z,s}-1|\le C\kappa\ell(s)\le1$ if $\kappa_0$ is small. Let $f$ be the principal solution for the coefficient $\mu\mathbf 1_{D(z,2s)}$. As the Beurling transform is an isometry of $L^2$, $\|f_z-1\|_{L^2}\le C\kappa s$, and $|f(w)-w|\le C\kappa s$. We have $h=\mathsf G\circ f$ with $\mathsf G$ conformal in $f(D(z,2s))$ and $|\mathsf G-\mathsf A|\le C\kappa|a_{z,s}|s$ there; by Cauchy's inequality $|\mathsf G'-a_{z,s}|\le C\kappa|a_{z,s}|$ on $f(D(z,s))$. Since $h_z=\mathsf G'(f)f_z$, the mean of $|h_z-a_{z,s}|^2$ over $D(z,s)$ is at most $C\kappa^2$.
+
+The last statement follows from $e(w)\le e^*(z)$ for $|z-w|<s$ and Fubini's theorem (for $s\in[\frac r2,r]$ use $\frac s2$ in place of $s$).
+\end{proof}
+
+\begin{lemma}\label{lem:test}
+Let $h$ be as in Lemma~\ref{lem:avg} (after the rotation), let $u$ be real and $C^2$ in $D(z_c,\frac32r)$, let $u\circ h^{-1}$ be harmonic in $h(D(z_c,\frac32r))$, and $f_u=2u_z$. Let $\psi,\Theta\in C_c^\infty(D(z_c,\frac32r))$ be real, $m_0>0$, and $E=m_0^{-1}f_u\psi_z-\Theta_{zz}$. Then for $0<s\le r$ (with $\kappa\ell(s)\le\kappa_0$ in the case {\rm($\beta$)})
+\begin{equation}\label{eq:test}
+\Bigl|\int\Delta u\,\psi\,dA+m_0\int\re(h_z-1)\Delta\Theta\,dA\Bigr|\le Cm_0\Bigl\{\kappa\int|E|+\kappa^2\ell(s)^2\int\bigl(|E|^*+|m_0^{-1}f_u\psi_z|^*\bigr)\Bigr\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Harmonicity of $u\circ h^{-1}$, tested with $\psi\circ h^{-1}$, gives $\int\mathsf A\nabla u\cdot\nabla\psi=0$ with $\mathsf A=\det(Dh)(Dh)^{-1}(Dh)^{-T}$. As a map of complex numbers $\mathsf Av=(1-|\mu|^2)^{-1}((1+|\mu|^2)v-2\mu\bar v)$. So $|\mathsf A\nabla u-\nabla u+2\mu\overline{\nabla u}|\le4\kappa^2|\nabla u|$. With $\nabla u=\overline{f_u}$ and $v\cdot\nabla\psi=2\re(v\psi_z)$
+\[
+\Bigl|\int\Delta u\,\psi+4\re\int\mu f_u\psi_z\Bigr|=\Bigl|\int\nabla u\cdot\nabla\psi-4\re\int\mu f_u\psi_z\Bigr|\le8\kappa^2\int|f_u\psi_z|.
+\]
+Next $\mu=h_{\bar z}+\mu(1-h_z)$, so by Lemma~\ref{lem:avg} $|\int\mu f_u\psi_z-\int h_{\bar z}f_u\psi_z|\le C\kappa^2\ell(s)\int|f_u\psi_z|^*$. Finally $f_u\psi_z=m_0(\Theta_{zz}+E)$. By two integrations by parts
+\[
+\int h_{\bar z}\Theta_{zz}=\int h_z\Theta_{z\bar z}=\tfrac14\int(h_z-1)\Delta\Theta,
+\]
+and $|h_{\bar z}|\le\kappa|h_z|\le\kappa+\kappa|h_z-1|$, so $|\int h_{\bar z}E|\le\kappa\int|E|+C\kappa^2\ell(s)\int|E|^*$.
+\end{proof}
+
+
+\subsection{Where a positive solution is visibly not constant}
+From now on $C,c>0$ depend on $q_0$ only, and $0<|\lambda|\le1$. Fix $\varrho_0\in(0,\frac12)$ with $q_0\not\equiv0$ in $\varrho_0\D$ and put $\varrho_m=\frac12-(\frac12-\varrho_0)2^{-m}$ for $m\ge0$ and $\gamma_0=\frac12-\varrho_0$.
+\begin{lemma}\label{lem:grad}
+There are $a_0,c_4\in(0,1)$ and $C_5$ such that for every solution $\varphi>0$ of $\Delta\varphi+\lambda q_0\varphi=0$ in $\D$ with $\varphi(0)=1$ we have $C_5^{-1}\le\varphi\le C_5$ on $\frac12\D$, and there are $m\ge0$, a point $z_1$ with $|z_1|\le\varrho_0$ if $m=0$ and $|z_1|=\varrho_m$ if $m\ge1$, and a number $\mathsf a$ with $4^ma_0|\lambda|\le\mathsf a\le C_5$, $|\nabla\varphi(z_1)|\ge\frac12\mathsf a$, and
+\[
+|\nabla\varphi|\le C_5\mathsf a,\qquad|\nabla\varphi-\nabla\varphi(z_1)|\le C_52^m\mathsf a|z-z_1|\qquad\text{for }|z-z_1|\le c_42^{-m}.
+\]
+\end{lemma}
+\begin{proof}
+The bounds for $\varphi$, and $|\nabla\varphi|\le C_5$ on $\frac12\D$, follow from Harnack's inequality and interior estimates. Let $\mathsf M(\varrho)=\max_{|z|\le\varrho}|\nabla\varphi|$. \emph{Lower bound:} let $\xi\in C_c^\infty(\varrho_0\D)$ be real with $\int q_0\xi=1$. Then $\int\nabla\varphi\cdot\nabla\xi=\lambda\int q_0\varphi\xi=\lambda(1+\int q_0(\varphi-1)\xi)$ and $|\varphi-1|\le\mathsf M(\varrho_0)$ on $\varrho_0\D$. So $\mathsf M(\varrho_0)\ge a_0|\lambda|$.
+
+Let $G_0$ be a large constant. If $\mathsf M(\varrho_1)\le G_0\mathsf M(\varrho_0)$, let $m=0$, $\mathsf a=\mathsf M(\varrho_0)$, and let $z_1\in\varrho_0\overline{\D}$ with $|\nabla\varphi(z_1)|=\mathsf a$. Otherwise let $m\ge1$ be the least number with $\mathsf M(\varrho_{m+1})\le4\mathsf M(\varrho_m)$; it exists because $\mathsf M\le C_5$. Put $\mathsf a=\mathsf M(\varrho_m)$. Then $\mathsf a\ge4^{m-1}G_0a_0|\lambda|\ge4^ma_0|\lambda|$. The function $\gamma=2\varphi_z$ satisfies $|\gamma_{\bar z}|=\frac12|\lambda q_0\varphi|\le C|\lambda|$. So in $\varrho_m\D$ it is the sum of a holomorphic function and of a function bounded by $C|\lambda|\le C(G_0a_0)^{-1}\mathsf a\le\mathsf a/10$, if $G_0$ is large. By the maximum principle there is $z_1$ with $|z_1|=\varrho_m$ and $|\nabla\varphi(z_1)|\ge\mathsf a/2$. In both cases $|\gamma|\le(G_0+4)\mathsf a$ in $\varrho_{m+1}\D\supset D(z_1,\gamma_02^{-m-1})$, and the $C^1$ norm of $\gamma_{\bar z}$ is at most $C|\lambda|\le C\mathsf a$. Interior estimates give $|D\gamma|\le C2^m\mathsf a$ in $D(z_1,\gamma_02^{-m-2})$.
+\end{proof}
+
+\subsection{The places and the solution \texorpdfstring{$F$}{F}}\label{ss:places}
+For $m=0$ let $\{p_{0,k}\}$ be a finite subset of $\varrho_0\overline{\D}$, for $m\ge1$ let $\{p_{m,k}\}$ be a finite subset of the circle $|z|=\varrho_m$, such that every point of $\varrho_0\overline{\D}$, respectively of this circle, has distance at most $c_52^{-m}$ from one of the points, and such that the discs $D(p_{m,k},c_62^{-m})$ are pairwise disjoint for all $(m,k)$ and contained in $\frac12\D$; here $c_5,c_6\le\frac12c_4$ are small constants with $C_5(c_5+c_6)\le\frac18$. Let
+\[
+\mathsf a_\nu=2^\nu a_0|\lambda|\ \ (\nu=0,1,\dots,\ \mathsf a_\nu\le C_5),\qquad\Lambda_\nu=\max\bigl(\tfrac12,\tfrac1{64}\log\tfrac1{\mathsf a_\nu}\bigr),\qquad\text{so }e^{2\Lambda_\nu}\le\max(e,\mathsf a_\nu^{-1/32}).
+\]
+For all $(m,k)$, all $\nu\ge2m$ with $\mathsf a_\nu\le C_5$, and $\omega\in\{0,\frac\pi2,\pi,\frac{3\pi}2\}$ choose a disc $D(z_c,4r)\subset D(p_{m,k},c_62^{-m})$, all these discs disjoint, with
+\begin{equation}\label{eq:radius}
+r=r_\nu=r_*2^{-\nu/2},\qquad\text{so }\ \mathsf a_\nu r_\nu=a_0r_*|\lambda|2^{\nu/2}\ \text{ and }\ 2^mr_\nu\le r_*,
+\end{equation}
+where $r_*\in(0,1)$ is a small constant. This is possible for $r_*\le cc_6$, because $\sum_{\nu\ge2m}r_\nu\le4r_*2^{-m}$. We call these finitely many discs \emph{places}. In the place $D(z_c,4r)$ let $\Omega,f_0,\psi_0,\Theta_0,\mathcal U_0$ be the objects of Lemma~\ref{lem:dual} for $\Lambda=\Lambda_\nu$, and with $\zeta'=e^{-i\omega}(\zeta-z_c)/r$ put
+\[
+f(\zeta)=e^{-i\omega}f_0(\zeta'),\quad\psi(\zeta)=\psi_0(\zeta'),\quad\Theta(\zeta)=r\Theta_0(\zeta'),\quad\mathcal U(\zeta)=r\,\mathcal U_0(\zeta')\qquad\text{on }\Omega'=z_c+re^{i\omega}\Omega\subset D(z_c,\tfrac32r).
+\]
+So $f=2\partial_\zeta\mathcal U$, $|\mathcal U|\le r$ and $f\psi_\zeta-\Theta_{\zeta\zeta}=r^{-1}e^{-2i\omega}(f_0\partial\psi_0-\partial^2\Theta_0)(\zeta')$. Let $w$ solve $\Delta w+\lambda q_0w=-\lambda q_0\mathcal U\mathbf 1_{\Omega'}$ in $D(z_c,2r)$, $w=0$ on the boundary. Then $|w|+r|\nabla w|\le C|\lambda|r^3$, and $\mathcal U+w$ solves $\Delta F+\lambda q_0F=0$ in $\Omega'$. The supports of all $\psi,\Theta$ lie in the union $\mathsf K$ of finitely many disjoint closed Jordan domains $z_c+re^{i\omega}\mathsf Z(\{|z|\le1-t\})$. So there is a solution $F$ in $\D$ with
+\begin{equation}\label{eq:Fplace}
+|F|\le2r,\qquad|2F_z-f|\le C|\lambda|r^2\qquad\text{on the part of $\mathsf K$ in each place.}
+\end{equation}
+\textbf{This is the solution $F$ of Theorem~\ref{thm:log}.} It depends on $q_0$ and $\lambda$ only.
+
+
+\subsection{End of the proof of Theorem~\ref{thm:log}}
+Let $\varphi>0$ be a solution of $\Delta\varphi+\lambda q_0\varphi=0$ in $\D$; we may assume $\varphi(0)=1$. Let $h$ be as in (a) or (b), and suppose that the assertion is false for $h$ with $\kappa=c|\lambda|\log(1/|\lambda|)$, where $c\le1$ is chosen at the end. We may assume that $h$ preserves the orientation.
+
+\emph{The choice of the place.} Take $m,z_1,\mathsf a$ from Lemma~\ref{lem:grad}, $p_{m,k}$ with $|z_1-p_{m,k}|\le c_52^{-m}$, and $\nu$ with $\mathsf a_\nu\le\mathsf a<2\mathsf a_\nu$; then $\nu\ge2m$. Let $\omega$ be one of the four directions with $|\re(\nabla\varphi(z_1)e^{-i\omega})|\ge|\nabla\varphi(z_1)|/\sqrt2$; there are two such directions for which this real part has different signs. We work in the place $(m,k,\nu,\omega)$ and write $r,\Lambda,z_c,\dots$. There $|\nabla\varphi-\nabla\varphi(z_1)|\le\frac18\mathsf a\le\frac14|\nabla\varphi(z_1)|$.
+
+\emph{The function $u=F/\varphi$.} Let $m_0=1/\varphi(z_c)$. By \eqref{eq:Fplace}, $|\nabla\varphi|\le C\mathsf a$ and $|\lambda|\le\mathsf a/a_0$ we have on the supports of $\psi$ and $\Theta$
+\begin{equation}\label{eq:e1}
+f_u=2u_z=\varphi^{-1}(2F_z-2F\partial_z\log\varphi)=m_0(f+e_1),\qquad|e_1|\le C\mathsf ar(1+|f|).
+\end{equation}
+Moreover $\Delta u=-2\nabla\log\varphi\cdot\nabla u=-2\re(\nabla\log\varphi\cdot f_u)$ (product of complex numbers), and $|\nabla\log\varphi(z)-\nabla\log\varphi(z_c)|\le C2^m\mathsf ar\le Cr_*\mathsf a$.
+
+\emph{Lower bound.} By Lemma~\ref{lem:dual}(ii), $\int f\psi\,dA=r^2e^{-i\omega}\int f_0\psi_0=r^2\Lambda e^{-i\omega}(\frac\pi e+\frac\vartheta{100})$ with $|\vartheta|\le1$, and $\int(|f|+1)|\psi|\le Cr^2\Lambda$. Since $|\re(\nabla\varphi(z_c)e^{-i\omega})|\ge0.45|\nabla\varphi(z_1)|$ and $|\nabla\varphi(z_c)|\le1.25|\nabla\varphi(z_1)|$, we have $|\re(\nabla\varphi(z_c)\int f\psi)|\ge\frac15r^2\Lambda\mathsf a$. So
+\begin{equation}\label{eq:lowerlog}
+\Bigl|\int\Delta u\,\psi\,dA\Bigr|\ge2m_0\Bigl(\frac{r^2\Lambda\mathsf a}{5C_5}-Cr_*\mathsf ar^2\Lambda-C\mathsf a\cdot\mathsf ar\cdot r^2\Lambda\Bigr)\ge c_7m_0\,\mathsf ar^2\Lambda,
+\end{equation}
+if $r_*$ is small enough. This fixes $r_*$. The sign of $\int\Delta u\psi$ can be prescribed by the choice of $\omega$.
+
+\emph{Upper bound.} Let $s=s_0r$ with $s_0$ from Lemma~\ref{lem:dual}, so $\ell(s)\le C(\Lambda^5+\log\frac1r)$, which is at most a power of $\log(1/|\lambda|)$; so $\kappa\,\ell(s)\le\kappa_0$ for small $|\lambda|$. We apply Lemma~\ref{lem:test} with $E=m_0^{-1}f_u\psi_z-\Theta_{zz}=(f\psi_z-\Theta_{zz})+e_1\psi_z$. By scaling $\int|f\psi_z-\Theta_{zz}|\le Cr$, and by \eqref{eq:e1} and Lemma~\ref{lem:dual}(iii)
+\[
+\int|e_1\psi_z|\le C\mathsf ar\cdot r\Bigl(\int|\partial\psi_0|+\int|f_0\partial\psi_0|\Bigr)\le C\mathsf ae^{2\Lambda}\Lambda^6r^2\le Cr^2,
+\]
+because $\mathsf a<2\mathsf a_\nu$ and $\mathsf a_\nu e^{2\Lambda_\nu}\Lambda_\nu^6$ is bounded. So $\int|E|\le Cr$. In the same way Lemma~\ref{lem:dual}(iv) bounds the integrals of the maximal functions in \eqref{eq:test} by $Cr\Lambda^6$. Since $\kappa(\log\frac1{|\lambda|})^{C}\le1$ for small $|\lambda|$, the right side of \eqref{eq:test} is at most $Cm_0\kappa r$:
+\begin{equation}\label{eq:mainlog}
+\Bigl|\int\Delta u\,\psi\,dA+m_0\int\re(h_z-1)\Delta\Theta\,dA\Bigr|\le Cm_0\kappa r .
+\end{equation}
+
+\emph{The term with $\Delta\Theta$, case} (a). Now $|h_z|$ is the mean of the singular values of $Dh$, so $||h_z|^2-1|\le4\kappa$, and $|\re(h_z-1)|\le\frac12|h_z-1|^2+\frac12||h_z|^2-1|$. By Lemma~\ref{lem:avg} and Lemma~\ref{lem:dual}(iv), $|\int\re(h_z-1)\Delta\Theta|\le2\kappa\int|\Delta\Theta|+C\kappa^2\ell(s)^2\int|\Delta\Theta|^*\le C\kappa r$. With \eqref{eq:lowerlog} we get $\mathsf ar\Lambda\le C\kappa$.
+
+\emph{Case} (b). By Lemma~\ref{lem:dual}(vi) and scaling, $\Delta\Theta=\nu_+-\nu_-$ with $\nu_\pm\ge0$, $\int\nu_\pm=2\pi r$, and $\nu_-\le C/r$ with support in $D(z_c,r)$. So by Lemma~\ref{lem:avg} with $s=r$, $\int|h_z-1|\nu_-\le C\kappa r\,\ell(r)$. If $|Dh|\le1+\kappa$ a.e.\ in $\frac12\D$, then $\re(h_z-1)\le|h_z|-1\le\kappa$, and
+\[
+\int\re(h_z-1)\Delta\Theta\le2\pi\kappa r+C\kappa r\,\ell(r).
+\]
+We choose $\omega$ such that $\int\Delta u\psi<0$. Then \eqref{eq:lowerlog} and \eqref{eq:mainlog} give $\mathsf ar\Lambda\le C\kappa\,\ell(r)$. If $|D(h^{-1})|\le1+\kappa$ a.e.\ in $h(\frac12\D)$, then the smaller singular value $|h_z|-|h_{\bar z}|$ of $Dh$ is at least $(1+\kappa)^{-1}$, so $|h_z|\ge1-\kappa$ and $\re(h_z-1)\ge-\kappa-C|h_z-1|^2$, because $|\zeta|-\re\zeta\le C|\zeta-1|^2$ for complex $\zeta$. By Lemma~\ref{lem:avg} the quadratic term contributes at most $C\kappa^2\ell(s)^2\int|\Delta\Theta|^*\le\kappa r$. So $\int\re(h_z-1)\Delta\Theta\ge-C\kappa r\,\ell(r)$. We choose $\omega$ such that $\int\Delta u\psi>0$ and get $\mathsf ar\Lambda\le C\kappa\,\ell(r)$ again.
+
+\emph{Conclusion.} In all cases, by \eqref{eq:radius} and $\ell(r_\nu)\le C(1+\nu)$,
+\[
+\kappa\ \ge\ \frac{c\,\mathsf a_\nu r_\nu\Lambda_\nu}{1+\nu}\ \ge\ c\,|\lambda|\,\frac{2^{\nu/2}\Lambda_\nu}{1+\nu}.
+\]
+If $\mathsf a_\nu\le|\lambda|^{1/2}$, then $\Lambda_\nu\ge\frac1{128}\log(1/|\lambda|)$, and $2^{\nu/2}/(1+\nu)$ is bounded below. If $\mathsf a_\nu>|\lambda|^{1/2}$, then $2^{\nu/2}\ge|\lambda|^{-1/4}$ and $1+\nu\le C\log(1/|\lambda|)$. In both cases $\kappa\ge c_8|\lambda|\log(1/|\lambda|)$ for small $|\lambda|$, with $c_8>0$ depending on $q_0$ only. For $c<\min(1,c_8)$ this is a contradiction.\qed
+
+\begin{remark}
+(1) The order $|\lambda|\log(1/|\lambda|)$ is the limit of this method: a place of radius $r$ with gain $\Lambda$ excludes only $\kappa\le c\,\mathsf ar\Lambda$, and it is robust only for $e^{C\Lambda}\le1/\mathsf a$. (2) The functions $\psi_0,\Theta_0,f_0$ also give a linear counterpart of Theorem~\ref{thm:onesided}, where the factor is prescribed and only a displacement field $V$ is free: \emph{there is no constant $C$ such that for every polynomial $f$ and every measurable real $\rho$ with $|\rho|\le|f|$ in $\D$ there is $V\in W^{1,1}_{\rm loc}(\D)$ with $4\re\partial_z(V_{\bar z}f)=\rho$ and $\|V_{\bar z}\|_\infty+\|\re V_z\|_\infty\le C$.} Indeed, for $\rho=|f|\operatorname{sgn}\psi$ one would have
+\[
+\int|f\psi|=\int\rho\psi=-4\re\int V_{\bar z}(f\psi_z-\Theta_{zz})-\int\re V_z\,\Delta\Theta\le4C\Bigl(\int|f\psi_z-\Theta_{zz}|+\int|\Delta\Theta|\Bigr)
+\]
+for all real $\psi,\Theta\in C_c^\infty(\D)$, which contradicts Lemma~\ref{lem:dual}(i), (ii) for large $\Lambda$, after scaling and approximation of $f_0$ by polynomials.
+\end{remark}
+
+\section{Large potentials, and the map of Nazarov, Polterovich and Sodin}\label{sec:last}
+
+\subsection{Proof of Theorem~\ref{thm:large}}
+Suppose that the theorem is false for some $K$. Then there are $N_i\to\infty$, positive solutions $\varphi_i$ of $\Delta\varphi_i=N_i^2\varphi_i$ in $\D$, and $K$-qc homeomorphisms $h_i$ of $\frac12\D$ onto plane domains such that $(\sinh(N_ix)/\varphi_i)\circ h_i^{-1}$ is harmonic. Put $\hat\varphi_i(z)=\varphi_i(z/N_i)/\varphi_i(0)$ and $\hat h_i(z)=(h_i(z/N_i)-h_i(0))/|h_i(1/N_i)-h_i(0)|$. By Harnack's inequality and by compactness there is a limit $(\varphi,h)$ for a subsequence: $\varphi>0$ and $\Delta\varphi=\varphi$ in $\R^2$, $h$ is a $K$-qc homeomorphism of $\C$ onto $\C$ with $h(0)=0$, and $U=u\circ h^{-1}$ is harmonic in $\C$, where $u=\sinh x/\varphi$.
+
+\emph{$U$ is affine.} Let $\gamma=h(\{x=0\})$ and $\Omega_+=h(\{x>0\})$. Then $U>0$ in $\Omega_+$, $U<0$ in $\C\setminus\overline{\Omega_+}$, and $U=0$ on $\gamma$. As $\gamma\cup\{\infty\}$ is a quasicircle, a conformal map $Y$ of $\{y>0\}$ onto $\Omega_+$ with $Y(\infty)=\infty$ extends to a quasiconformal map of the plane, and $|Y(z)|\ge c|z|^{c}$ for large $|z|$. The positive harmonic function $U\circ Y$ vanishes on $\R$, so $U\circ Y=cy$, and $U(w)=c\operatorname{Im}Y^{-1}(w)\le C(1+|w|)^{C}$ in $\Omega_+$. The same holds for $-U$ in the other domain. So $U$ is a harmonic polynomial of some degree $d\ge1$. Outside a large disc its zero set consists of $2d$ arcs that tend to $\infty$; it is equal to $\gamma$, which has two ends. So $d=1$, $\gamma$ is a line, and $|U(w)|=c_0\dist(w,\gamma)$ with $c_0>0$.
+
+\emph{$\varphi$ depends on $x$ only.} $h$ is quasisymmetric. The point $iy$ is the point of $\{x=0\}$ nearest to $z=x+iy$, so $\dist(h(z),\gamma)\ge c|h(z)-h(iy)|\ge c(1+|z|)^{-C}$ for $|x|\ge1$. Since $\varphi=|\sinh x|/|u|$ and $|u(z)|=c_0\dist(h(z),\gamma)$,
+\begin{equation}\label{eq:growth}
+\varphi(z)\le Ce^{|x|}(1+|z|)^C\qquad\text{for }|x|\ge1 .
+\end{equation}
+By the representation theorem for positive solutions of $\Delta\varphi=\varphi$ \cite{CL} there is a finite positive measure $m$ on the unit circle with $\varphi(z)=\int e^{z\cdot\xi}dm(\xi)$. Let $\xi_0\in\supp m$, $\xi_0\ne\pm e_1$, $e_1=(1,0)$. For $\rho>0$ and $R>0$ we have $\varphi(R\xi_0)\ge m(D(\xi_0,\rho))e^{R(1-\rho^2/2)}$, because $\xi_0\cdot\xi=1-\frac12|\xi-\xi_0|^2$. On the other hand \eqref{eq:growth} gives $\varphi(R\xi_0)\le Ce^{R|\xi_0\cdot e_1|}(1+R)^C$ (if $\xi_0\cdot e_1=0$, use \eqref{eq:growth} at $R\xi_0+e_1$ and Harnack's inequality). For small $\rho$ and large $R$ this is a contradiction. So $\varphi=ae^x+be^{-x}$ with $a,b\ge0$, and one of these numbers, say $a$, is positive. Then $0<u(x,0)\le\frac1{2a}$ for $x>0$. But $|u(x,0)|=c_0\dist(h(x),\gamma)\ge c|h(x)-h(0)|\to\infty$ as $x\to\infty$, a contradiction.\qed
+
+\begin{remark}
+The hypothesis of quasiconformality cannot be omitted if only one Lipschitz bound is required: for $\varphi=\cosh(Nx)$, $h(x,y)=(N^{-1}\tanh(Nx),y)$ and $U(w)=N\re w$ we have $\sinh(Nx)=\varphi\cdot(U\circ h)$ and $|Dh|\le1$.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:npsmap}}
+$\mathcal P_C=\{\varphi:C^{-1}\le\varphi\le C\}$ is compact, $|\mu_\varphi|\le(C^2-1)/(C^2+1)$, and $h_\varphi$ is $C^2$-qc. Let $m_\varphi=(1-\varphi^2)/(1+\varphi^2)$. No $\varphi\in\mathcal P_C$ is identically $1$ in $\frac12\D$, because $q\not\equiv0$ there. So there are $c>0$ and finitely many points of $\frac12\D$ such that $|m_\varphi|\ge2c$ at one of them, for every $\varphi\in\mathcal P_C$. By equicontinuity we find a finite set of disjoint discs $D(p_j^i,\rho)\subset\frac12\D$, $i=1,2$, such that for every $\varphi\in\mathcal P_C$ there is $j$ for which $|m_\varphi|\ge c$ and $m_\varphi$ has the same constant sign on $D(p_j^1,\rho)$ and on $D(p_j^2,\rho)$. Let $\rho$ be so small that $\Delta+q$ has no Dirichlet eigenvalue $0$ in these discs.
+
+\emph{The solutions $F_n$.} Let $p=p_j^i$. In $D(p,\rho)$ let $\mathcal E=\log|z-p|+w$ if $i=1$, and $\mathcal E=\arg(z-p)+w$ with $\arg\in(0,2\pi)$ if $i=2$, where $w=0$ on the boundary and $\Delta w+qw=-q\log|z-p|$, respectively $-q\arg(z-p)$. The right sides are in $L^4$, so $w\in C^1$. So $\mathcal E$ solves the equation in $D(p,\rho)\setminus\{p\}$, respectively in the slit disc, and
+\begin{equation}\label{eq:model}
+2\partial_z\mathcal E=\frac{\epsilon_i}{z-p}+O(1),\quad\epsilon_1=1,\ \epsilon_2=-i,\qquad|\mathcal E|\le C\Bigl(1+\log^+\frac1{|z-p|}\Bigr).
+\end{equation}
+Let $\mathsf K_n$ be the union over $i,j$ of the closed sectors $\{p+te^{i\theta}:\frac\rho n\le t\le\rho(1-\frac1n),\ \frac1n\le\theta\le2\pi-\frac1n\}$, $n\ge3$. It has a connected complement. By approximation there are solutions $F_n$ in $\D$ with $|F_n-\mathcal E|+|\nabla(F_n-\mathcal E)|\le\frac1n$ on $\mathsf K_n$. \emph{We claim that $F_n$ has the asserted property for large $n$.}
+
+Otherwise there are, for infinitely many $n$, functions $\varphi_n\in\mathcal P_C$ such that the map $h_n=h_{\varphi_n}$ for $F_n$ satisfies one of the two one-sided bounds with $L$, always the same one. For a subsequence the index $j$ from the choice of the points is constant, $\varphi_n\to\varphi\in\mathcal P_C$ in $C^1$ on compact subsets of $\D$, and $h_n\to h$, a $C^2$-qc homeomorphism of $\D$ onto $\D$ with the same one-sided bound in $\frac12\D$. Let $p=p_j^i$, $i=1$ or $2$, and $u=\mathcal E/\varphi$. Then $\nabla(F_n/\varphi_n)\to\nabla u$ a.e.\ in $D(p,\rho)$, and by \eqref{eq:model}
+\[
+2u_z=\varphi^{-1}(2\partial_z\mathcal E-2\mathcal E\,\partial_z\log\varphi)=\frac{\epsilon_i}{\varphi(p)(z-p)}\Bigl(1+O\Bigl(|z-p|\log\frac1{|z-p|}\Bigr)\Bigr)\qquad(z\to p).
+\]
+So near $p$ the coefficients $\mu_{\varphi_n}$ converge a.e.\ to
+\[
+\mu(z)=\alpha\,\frac{z-p}{\overline{z-p}}+O(|z-p|^{1/2}),\qquad\alpha=m_\varphi(p)\frac{\overline{\epsilon_i}}{\epsilon_i}=(-1)^{i-1}m_\varphi(p),
+\]
+and $\mu$ is the Beltrami coefficient of $h$ near $p$ \cite[Chapter~IV, \S5.6]{LV}. Let $\beta=(1+\alpha)/(1-\alpha)\in(0,\infty)$. The Beltrami coefficient of $\mathsf r(\zeta)=\zeta|\zeta|^{\beta-1}$ is $\alpha\zeta/\bar\zeta$. Write $h(z)=\mathsf g(\mathsf r(z-p))$ near $p$. Then $\mathsf g$ is quasiconformal near $0$ with a coefficient of size $O(|w|^{1/(2\beta)})$, so $\int|\mu_{\mathsf g}(w)||w|^{-2}dA(w)<\infty$ near $0$. By the theorem of Teichm\"uller, Wittich and Belinskii \cite[Chapter~V, \S6]{LV} $\mathsf g$ is conformal at $0$, so
+\[
+|h(z)-h(p)|=(c'+o(1))|z-p|^\beta\quad(z\to p),\qquad c'>0 .
+\]
+For one of the two points $p_j^1,p_j^2$ we have $\alpha<0$ and $\beta<1$, for the other one $\alpha>0$ and $\beta>1$. At the first point $h$ is not Lipschitz, at the second one $h^{-1}$ is not Lipschitz. This contradicts the one-sided bound.\qed
+
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+\bibitem{Ahl} L.~V.~Ahlfors, \emph{Lectures on quasiconformal mappings}, Van Nostrand, Toronto, 1966.
+\bibitem{AM94} G.~Alessandrini and R.~Magnanini, \emph{Elliptic equations in divergence form, geometric critical points of solutions, and Stekloff eigenfunctions}, SIAM J. Math. Anal. \textbf{25} (1994), no.~5, 1259--1268.
+\bibitem{AIM} K.~Astala, T.~Iwaniec and G.~Martin, \emph{Elliptic partial differential equations and quasiconformal mappings in the plane}, Princeton Mathematical Series, vol.~48, Princeton University Press, 2009.
+\bibitem{Bec} J.~Becker, \emph{L\"ownersche Differentialgleichung und quasikonform fortsetzbare schlichte Funktionen}, J. Reine Angew. Math. \textbf{255} (1972), 23--43.
+\bibitem{CL} L.~A.~Caffarelli and W.~Littman, \emph{Representation formulas for solutions to $\Delta u-u=0$ in $\mathbb R^n$}, Studies in partial differential equations, MAA Stud. Math., vol.~23, Math. Assoc. America, Washington, DC, 1982, pp.~249--263.
+\bibitem{CZZ25} Y.~Cai, J.~Zhu and J.~Zhuge, \emph{Quantitative unique continuation for Neumann problem in planar $C^{1,\alpha}$ domains}, preprint, arXiv:2512.07297 (2025).
+\bibitem{FJM} G.~Friesecke, R.~D.~James and S.~M\"uller, \emph{A theorem on geometric rigidity and the derivation of nonlinear plate theory from three-dimensional elasticity}, Comm. Pure Appl. Math. \textbf{55} (2002), no.~11, 1461--1506.
+\bibitem{GT} D.~Gilbarg and N.~S.~Trudinger, \emph{Elliptic partial differential equations of second order}, reprint of the 1998 edition, Classics in Mathematics, Springer-Verlag, Berlin, 2001.
+\bibitem{Iv0} Curated by Paata Ivanisvili, \emph{The quasiconformal factorization of Nazarov--Polterovich--Sodin is not uniformly Lipschitz}, preprint, 2026.
+\bibitem{Iv1} Curated by Paata Ivanisvili, \emph{The sharp local asymmetry bound for Laplace eigenfunctions on smooth surfaces}, preprint, 2026.
+\bibitem{KX26} I.~Kukavica and Q.~Xu, \emph{The sharp logarithmic loss in vanishing order for real planar Schr\"odinger equations}, preprint, arXiv:2611.33801 (2026).
+\bibitem{KU} C.~Kuratowski and S.~Ulam, \emph{Quelques propri\'et\'es topologiques du produit combinatoire}, Fund. Math. \textbf{19} (1932), 247--251.
+\bibitem{Lax} P.~D.~Lax, \emph{A stability theorem for solutions of abstract differential equations, and its application to the study of the local behavior of solutions of elliptic equations}, Comm. Pure Appl. Math. \textbf{9} (1956), 747--766.
+\bibitem{LV} O.~Lehto and K.~I.~Virtanen, \emph{Quasiconformal mappings in the plane}, 2nd ed., Springer-Verlag, New York--Heidelberg, 1973.
+\bibitem{LM19} A.~Logunov and E.~Malinnikova, \emph{Review of Yau's conjecture on zero sets of Laplace eigenfunctions}, Current Developments in Mathematics \textbf{2018} (2018), 179--212; arXiv:1908.01639.
+\bibitem{LMNN25} A.~Logunov, E.~Malinnikova, N.~Nadirashvili and F.~Nazarov, \emph{The Landis conjecture on exponential decay}, Invent. Math. \textbf{241} (2025), no.~2, 465--508; arXiv:2007.07034.
+\bibitem{Mal} B.~Malgrange, \emph{Existence et approximation des solutions des \'equations aux d\'eriv\'ees partielles et des \'equations de convolution}, Ann. Inst. Fourier (Grenoble) \textbf{6} (1956), 271--355.
+\bibitem{NPS} F.~Nazarov, L.~Polterovich and M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions}, Amer. J. Math. \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412. Theorem and section numbers follow the second arXiv version.
+\end{thebibliography}
+
+\end{document}

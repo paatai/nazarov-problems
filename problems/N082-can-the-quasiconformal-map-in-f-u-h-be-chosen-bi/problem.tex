@@ -136,6 +136,8 @@ F=\varphi\cdot(U\circ h),\qquad \|dh-I\|\le C\|q\|,\qquad|\varphi-1|\le C\|q\|\q
 \]
 In particular $\|dh\|,\|dh^{-1}\|\le1+C'\|q\|$, and $h$ is $(1+C'\|q\|)$-bi-Lipschitz.
 \end{theorem*}
+\noindent The third proof below gives more: $h$ is a $C^{1,1/8}$ diffeomorphism of the closed disc, $\|dh-I\|_{C^{1/8}(\overline{\mathbb D})}+\|\varphi-1\|_{C^{1/8}(\overline{\mathbb D})}\le C\|q\|$, and $\varphi=1$ on the nodal set of $F$ and on the circle.
+In this form it is Theorem~1.1 of the paper named at the end of this sheet, with a complete proof of four pages.
 
 \noindent\textbf{Comparison with the printed text.}
 
@@ -188,15 +190,25 @@ $z_0$, $dh$ is continuous there, and $U$ extends harmonically. \hfill$\square$
 \smallskip\noindent\textbf{The second proof} solves the linear problem in a similar way (sources are moved to the boundary of a region with weights given by harmonic measure, and weights $\Phi_x$ with an exponent below $\frac14$), with $\psi$ and a displacement field $V$, $V_{\bar z}=\mu$, as unknowns. Instead of a fixed point argument it uses a path:
 $q$ is switched off, $q_t=(1-t)q$, and $h$ is the composition of the flows of the fields $V_t$. It gives $h\in C^{1,\alpha}(\overline{\mathbb D})$ with an absolute $\alpha>0$.
 
-\smallskip\noindent\textbf{A third, much shorter proof} was found by the reader who reconstructs the statement without knowing the proofs. In every nodal domain $\Omega$ of $F$ one uses a factor $1+\psi$ with $\psi=0$ on $\partial\Omega$; it solves a linear equation, and the power $R^{1/8}$ of the conformal radius $R$ of $\Omega$ is
-a barrier, since $\Delta(R^{1/8})\le-\frac14R^{1/8-2}$. Then $\mu$ is H\"older continuous and vanishes on the nodal set. The complete text is the blind reconstruction (\texttt{targets/\allowbreak bilipschitz-factorization-literal/\allowbreak blind\_reconstruction\_C.md}).
+\smallskip\noindent\textbf{The third proof} (nodal domains and conformal radius) is much shorter. It was found by the reader who reconstructed the statement without knowing the other proofs. Let $\varphi_0$ be a positive solution close to $1$ and $u=F/\varphi_0$.
+
+\emph{(i) Barrier.} By the maximum principle for $u$ every nodal domain $\Omega$ of $F$ is simply connected. Let $R\le1$ be its conformal radius. Then $|\nabla R|\le4$ and $\Delta\log R=-4R^{-2}$, so $\Delta(R^{1/8})\le-\frac14R^{1/8-2}$.
+
+\emph{(ii) The multiplier.} By the similarity principle $2u_z$ is, up to a factor close to a constant, a holomorphic function $g$. Let $T=R|g|/|u|$, and let $\beta$ be a cut-off function of $\log T$ with $\beta=0$ where $T\le\delta_1$ and $\beta=2$ where $T\ge\delta_0$. In $\Omega$ one solves
+$\Delta((1+\psi)F)=\operatorname{div}(\beta\psi\nabla F)$. After division by $F$ this is a \emph{linear} equation $\Delta\psi+(2-\beta)\nabla\log F\cdot\nabla\psi-(\nabla\beta\cdot\nabla\log F+(1-\beta)q)\psi=q$, whose lower order coefficients are small in the scale $R$: $|\nabla\log F|$ is small
+compared with $1/R$ where $\beta\ne2$, and in $\nabla\beta\cdot\nabla\log F$ the factor $T$ cancels, because the cut-off is logarithmic. So $R^{1/8}$ is a barrier, and $|\psi|\le8\|q\|R^{1/8}$.
+
+\emph{(iii) Gluing.} Let $P=(1+\psi)F$ and $E=\beta\psi\nabla F$ in all nodal domains. Both $E$ and $F\nabla\psi$ vanish at the nodal set, so $P\in C^1$ and $\Delta P=\operatorname{div}E$ across the nodal set, off the discrete set $Z$. Hence $P$ is the real part of a function $w$ with $w_{\bar z}=\mu w_z$,
+$\mu=E/\overline{(2\nabla P-E)}$ (vectors as complex numbers). Where $E\ne0$ the gradient of $F$ is at least $c|F|/R$; so $|\mu|\le16\|q\|R^{1/8}$, and $\mu$ is H\"older continuous in the closed disc and vanishes on the nodal set and on the circle.
+
+\emph{(iv) The map.} By the classical theory of the Beltrami equation the solution $h$ of $h_{\bar z}=\mu h_z$ is in $C^{1,1/8}(\overline{\mathbb D})$, $P\circ h^{-1}$ is harmonic, and $\varphi=1/(1+\psi)$. \hfill$\square$
 
 \smallskip\noindent\textbf{The application named in the source.} Let $F(0)=0$. Then $U(0)=0$, $\{F>0\}=h^{-1}(\{U>0\})$, and the Jacobian of $h^{-1}$ is close to $1$. So the area estimate for harmonic functions \cite[Theorem~2.2]{NPS} gives
 $\operatorname{Area}\{F>0\}\ge c/\log\beta^*(F)$, that is \cite[Theorem~3.2]{NPS} without the factor $\sqrt{\log\log\beta^*(F)}$, and \cite[\S5]{NPS} then gives Theorem~1.4 with $a/\log\lambda$, as the source says. (This estimate had been proved before by another method; see problem N081.)
 Moreover, the nodal set of $F$ is the image of the nodal set of a harmonic function in $\mathbb D$ under a $C^1$ diffeomorphism that is $C^1$-close to the identity.
 
 \smallskip\noindent\textbf{How it was checked.} The first and the second proof were written separately, and each was read line by line by a separate hostile reader, who derived every step again, tried to refute the theorem (explicit examples, linear programs for the linearized problem) and found no gap. The integrator read
-the first proof once more. The two proofs are not independent in every respect: the first one was written after reading a working plan of the second one for the linear problem (Step~4). The exact equation, the norm, the fixed point argument and the construction of $h$ in the first proof are its own. The blind reconstruction (by a reader who knew only the statement) was finished on 29~December 2026; it gave the third proof. The constants of the first two proofs are absolute but not explicit, because one step uses compactness.
+the first proof once more. The two proofs are not independent in every respect: the first one was written after reading a working plan of the second one for the linear problem (Step~4). The exact equation, the norm, the fixed point argument and the construction of $h$ in the first proof are its own. The blind reconstruction (by a reader who knew only the statement) was finished on 29~December 2026; it gave the third proof, which was found independently of the other two. The integrator read it line by line and wrote it again for the paper, with some steps replaced by shorter ones; this new text has not yet been audited. The constants of the first two proofs are absolute but not explicit, because one step uses compactness.
 
 \smallskip\noindent\textbf{Credits for Theorem~P.} The question and the factorization with a quasiconformal $h$ are from \cite{NPS}; the factorization $u=U\circ h$ is older, see \cite{AM94} and \cite[Theorem~16.2.1]{AIM}. Tools: Beurling's projection theorem \cite[Theorem~III.9.2]{GM}, the measurable Riemann mapping theorem and regularity
 for the Beltrami equation \cite{AIM}, Bogovskii's operator, expansions at zeros \cite{HW}. The conditioned weights in the second proof are close to the estimate of Cranston and McConnell \cite{CM83} for the lifetime of conditioned Brownian motion. Bi-Lipschitz solutions of Beltrami equations under other conditions on $\mu$ are
@@ -253,7 +265,7 @@ Let $q\not\equiv0$ in $\frac12\mathbb D$, $1<C<\infty$, $L<\infty$. There is one
 $\|dh_\varphi\|_{L^\infty(\frac12\mathbb D)}>L$ and $\|dh_\varphi^{-1}\|_{L^\infty(h_\varphi(\frac12\mathbb D))}>L$.
 \end{theorem*}
 
-\noindent(A9) says nothing about small $\|q\|$. The auditor added that the same is true for $K$-quasiconformal $h$, for every $K$ and $N\ge N_0(K)$ (one reader only): so for large potentials already the dilatation has to be large.
+\noindent(A9) says nothing about small $\|q\|$. The auditor found that the same is true for $K$-quasiconformal $h$, for every $K$ and $N\ge N_0(K)$: so for large potentials already the dilatation has to be large. A complete proof is in the paper (Theorem~4.5 there); this stronger form has had no separate check so far.
 
 \medskip\noindent\textbf{What is answered and what is not answered in version (S).}
 \begin{itemize}
@@ -288,7 +300,7 @@ Friesecke, James and M\"uller \cite{FJM02}.
 \smallskip\noindent\emph{How {\rm(A1)--(A4)} were checked.} One reader checked the first proof line by line and tried to refute the statements. Another reader, who knew only the statements, found complete proofs of all of them by the method described here. The first proof
 is different: the smallest change of the flux that can be forced is a subharmonic function of $F_0$, and a construction with Riesz products shows that it is zero.
 
-\smallskip\noindent\emph{How (A5)--(A10) were checked.} One hostile reader derived every step again (one missing term in the proof of (A6)(b) was added). Another reader, who knew only the statements, found complete proofs of all of them.
+\smallskip\noindent\emph{How (A5)--(A10) were checked.} One hostile reader derived every step again (one missing term in the proof of (A6)(b) was added). Another reader, who knew only the statements, found complete proofs of all of them. Complete proofs of (A5)--(A10), which contain (A1) and (A2), are in Sections~4--8 of the paper on Theorem~P.
 
 \smallskip\noindent\emph{Credits for Part~A.} The question and the factorization with the function $\varphi$ are from \cite{NPS}; see also \cite{AM94}. The tools are classical. (A1)--(A10) are new as far as we can tell (searches of 22 and 29~December 2026, not exhaustive).
 
@@ -330,7 +342,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 
 {\raggedright
 Audit records: \texttt{targets/bilipschitz-factorization-literal/AUDIT.md} (Theorem~P), \texttt{targets/bilipschitz-factorization-3/} (Theorems A5--A10 and the second proof of Theorem~P), \texttt{targets/bilipschitz-factorization-2/AUDIT.md} (A1--A4), \texttt{targets/bilipschitz-factorization/AUDIT.md} (Part~B).\\
-Paper on Theorem~P: Curated by Paata Ivanisvili, \emph{A $C^1$ version of the factorization of Nazarov, Polterovich and Sodin} (\texttt{paper/bilipschitz-factorization-perturbative/main.pdf}, in preparation, 29~December 2026).\\
+Paper on Theorem~P and on version~(S): Curated by Paata Ivanisvili, \emph{A $C^1$ version of the factorization of Nazarov, Polterovich and Sodin} (\texttt{paper/bilipschitz-factorization-perturbative/main.pdf}, 22~pp., 29~December 2026; draft, paper audit pending). It contains Theorem~P with the third proof (Theorem~1.1), a sketch of the first two proofs, and (A5)--(A10) with complete proofs (Theorems~4.1--4.6).\\
 Paper on Part~B: Curated by Paata Ivanisvili, \emph{The quasiconformal factorization of Nazarov--Polterovich--Sodin is not uniformly Lipschitz}
 (\texttt{paper/bilipschitz-factorization/main.pdf}, version~2.2, 20~pp.; paper final, passed two independent paper audits for each of versions~1 and~2; version~2 contains the second pass, item (5), and version~2.2 adds notes on later results).\par}
 
