@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Target neighbour-tail-order-3 (N066, Question 12.4), constructor A. Ready for the checks: Wednesday 30 December 2026, 01:16 PT.
+PARTIAL RESULT. The question is NOT answered, and the bound P{N_z >= N} <= Ce^{-cN} is NOT improved.
+Claims. (A) For cells at distance >= R(D,K) that are (D,K)-regular, the probability that each contains a T-thin saddle with a near-connection inside a disc of radius D is at most (Ce^{-cT})^m: a near-connection of bounded length costs e^{-cT}, also jointly. (B) For the neighbours that are joined to B_z through such saddles in regular cells, P{N_z^{D,K} >= N} <= C exp(-cN^{7/5}), for all fixed D, K. (C) Without any regularity: for all D, A, theta the probability that N_z >= N and at least theta N of the N saddles are thin with a near-connection inside D(s,D) is at most C(D,theta,A)e^{-AN}. So if the bound e^{-cN} has the right order, then for all fixed D and theta the typical configuration has at least (3/4-theta)N thin saddles s both of whose near-connections leave D(s,D).
+Not audited. Constants from compactness, not explicit. Long near-connections: open (constructor_A.md, Section 10; log_A.md, Steps 11-15, heuristic).
+md5 constructor_A.md 9a558745ec701703ac7cf18a360610b1
+md5 blind_statements_A.md 91db53f937183992dcbe885fbd4e31ac

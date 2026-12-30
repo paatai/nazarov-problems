@@ -36,7 +36,7 @@ Geom.\ Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654; D
 Section~12.3 ``Statistics of the basins'', Question~12.4 (p.~52 of the arXiv v3 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial:
-$e^{-CN^{7/5}}\le\P\{N_z\ge N\}\le Ce^{-cN}$ for all $N\ge1$, with absolute constants $C,c>0$ (both bounds are new, December 2026); the order of decay is open.
+$e^{-CN^{7/5}}\le\P\{N_z\ge N\}\le Ce^{-cN}$ for all $N\ge1$, with absolute constants $C,c>0$ (both bounds are new, December 2026); the order of decay is open. New on 30~December 2026, without a change of these bounds: $N$ neighbours force about $N$ exponentially thin saddles, outside an event of probability $e^{-N^{7/5}}$, and thin saddles with a near-connection of bounded length to another saddle cost a factor $Ce^{-2T}$ each, jointly, in regular cells. One estimate, for near-connections of arbitrary length, is missing for the order $e^{-cN^{7/5}}$.
 A paper with the earlier, weaker bounds $e^{-\frac12N^2\log N-4N^2}$ ($N\ge100$) and $Ce^{-c\sqrt N(\log N)^{3/2}}$ is final (passed two independent paper audits). See the section \emph{Our progress} below.
 
 \section{Statement}
@@ -91,7 +91,7 @@ verified (passed hostile audit and blind reconstruction)
 Hence $cN-O(1)\le-\log\P\{N_z\ge N\}\le CN^{7/5}$. The constants are not explicit, and $C$ is very large. An older lower bound is explicit, but weaker for large $N$:
 $\P\{N_z\ge N\}\ge\exp(-\frac12N^2\log N-4N^2)$ for $N\ge100$. (The upper bound replaces $C\exp(-c\sqrt N(\log N)^{3/2})$, proved earlier by the project.)
 
-\textbf{Open:} the order of decay asked for in Question~12.4. No superlinear lower bound for $-\log\P\{N_z\ge N\}$ is known, so the power of $N$ in the exponent is only known to lie between $1$ and $7/5$.
+\textbf{Open:} the order of decay asked for in Question~12.4. No superlinear lower bound for $-\log\P\{N_z\ge N\}$ is known, so the power of $N$ in the exponent is only known to lie between $1$ and $7/5$. The single estimate that is missing for the exponent $7/5$ is \eqref{missing} below.
 \end{quote}
 Mechanism (for $z=0$; the law of $N_z$ does not depend on $z$).
 
@@ -152,26 +152,69 @@ $T=N^{2/5}$, $N$ large: $D(a_z,R)$ meets at most $N/2$ of the squares $m+[0,1)^2
 dimension $d\ge3$ the analogous probabilities were found, up to $R^{o(1)}$ in the exponent, by Chatterjee, Peled, Peres and Romik \cite[Theorem~1.2]{CPPR10}. New as far as we can tell: the bounds in this uniform form (in substance,
 the lower bound for $1<T\le R$ and the range of $T$ close to $R^2/\log R$), and the result on $X_z$.
 
+\subsection*{What a basin with $N$ neighbours forces (30~December 2026)}
+These results do not change the bounds above. They show that a proof of the exponent $\frac75$ needs only one more estimate, and they prove this estimate for a part of the configurations. Complete proofs: \texttt{paper/near-saddle-connections}. State of the checks: at the end of this subsection.
+
+\emph{Notation.} $D(w,r)$ is a disc, $|\cdot|$ the area, $\P^*$ the outer probability; $B(e)$ is the basin of the zero $e$, $a_z$ the zero with $z\in B(a_z)$, and $T(w)$ the time that the gradient curve needs from $w\in B(e)$ to $e$. A saddle $s$ is \emph{joined} to the zeros at which its two descending separatrices end. If $N_z\ge N$, then there are different zeros $b_1,\dots,b_N\ne a_z$ and saddles $s_1,\dots,s_N$ such that $s_k$ is joined to $a_z$ and to $b_k$. Let $s$ be joined to $e$. The pair $(s,e)$ is \emph{$T$-thin} if $T(w)\ge T$ for all $w\in B(e)\cap D(s,1)$, $w\ne e$. Then $|B(e)\cap D(s,1)|\le\pi e^{-2T}$, although $s$ is on the boundary of $B(e)$.
+
+\textbf{(U) Many neighbours force thin saddles.} \emph{There are absolute constants $C_0\ge1$, $c_0\in(0,1)$ such that for $N\ge C_0$, $1\le Y\le c_0N$ and $T=c_0(N/Y)^{2/3}$ the following holds outside an event of outer probability at most $C_0e^{-NY}$: if $N_z\ge N$, then for every choice of $b_k,s_k$ as above all $s_k$ lie in $D(z,N^2)$, and for at least $\frac34N$ of the $k$ there is $e_k\in\{a_z,b_k\}$ such that $(s_k,e_k)$ is $T$-thin.}
+
+For $Y=N^{2/5}$ the exceptional probability is $C_0e^{-N^{7/5}}$ and $T=c_0N^{2/5}$. Let $\mathcal T(m,T)$ be the event that there are $m$ saddles, each joined to $a_0$ and to another zero, that form a $T$-thin pair with one of these two zeros. By (U) the estimate
+\begin{equation}\label{missing}
+\P^*(\mathcal T(m,T))\le Ce^{-cmT}\qquad\text{for all }m\ge C\text{ and }C\le T\le m
+\end{equation}
+would give $\P\{N_z\ge N\}\le Ce^{-cN^{7/5}}$, that is, the order of decay. With $T^\gamma$ in place of $T$, $0<\gamma\le1$, one gets $\P\{N_z\ge N\}\le C\exp(-cN^p)$ with $p=1+\frac{2\gamma}{3+2\gamma}$. No such estimate with $\gamma>0$ is known.
+
+\emph{Near-connections.} Let $(s,e)$ be thin and $\delta$ the separatrix from $s$ to $e$. On both sides of $\delta$, extremely close to it, there are boundary curves of $B(e)$, and they end at other, lower saddles. Precisely: an \emph{admissible arc} is an arc $J\subset D(s,1)$ of a level curve of $U$, without critical points, with a point $y$ of $\delta$ in its interior, such that both components of $J\setminus\{y\}$ contain points outside $B(e)$. The gradient curves through the two ends of the component of $J\cap B(e)$ that contains $y$ end at saddles below $y$; these two curves are the \emph{near-connections} at $J$. The pair $(s,e)$ is \emph{$D$-short} if for every admissible arc $J$ at least one of the two near-connections at $J$ is contained in $D(s,D)$ (also if there is no admissible arc).
+
+\emph{Regular cells.} For $w\in\Z[i]$ let $S_w=w+[-\frac12,\frac12)^2$ and $F(\zeta)=f(w+\zeta)e^{-\zeta\bar w-|w|^2/2}$. Let $D,K\ge2$. The cell $S_w$ is \emph{$(D,K)$-regular} if $|F|\le K$ for $|\zeta|<4D$ and, for $|\zeta|\le3D$, $|F|+|F'|\ge\frac1K$ and $\max(|G|,|J|)\ge\frac1K$, where $G=F'-\bar\zeta F$ and $J=|F''-\bar\zeta F'|^2-|F|^2$ is the Jacobian of $G$. Almost surely every cell is $(D,K)$-regular for some $K$.
+
+\textbf{Theorem A (price of short near-connections).} \emph{For all $D,K\ge2$ there are $C,R<\infty$ such that for all $T\ge1$, $m\ge1$ and $w_1,\dots,w_m\in\Z[i]$ with mutual distances at least $R$: the outer probability that every cell $S_{w_j}$ is $(D,K)$-regular and contains a saddle $s$ with a $T$-thin and $D$-short pair $(s,e)$ is at most $(Ce^{-2T})^m$.} (The distance $R$ does not depend on $T$.)
+
+\textbf{Theorem B.} \emph{Let $N_z^{D,K}$ be the largest $n$ for which there are different zeros $b_1,\dots,b_n\ne a_z$ and saddles $s_1,\dots,s_n$ in $(D,K)$-regular cells such that $s_k$ is joined to $a_z$ and to $b_k$, and $(s_k,a_z)$, $(s_k,b_k)$ are $D$-short. Then $\P^*\{N_z^{D,K}\ge N\}\le C\exp(-cN^{7/5})$ for $N\ge1$, with $C,c>0$ depending on $D,K$.} (It uses (U).)
+
+\textbf{Theorem C.} \emph{For all $D\ge2$, $A\ge1$, $\theta\in(0,1]$ there is $C$ such that for all $N\ge1$, with $T=c_0(N/A)^{2/3}$: the outer probability that $N_z\ge N$ and that for some choice of $b_k,s_k$ at least $\theta N$ of the $k$ have an $e\in\{a_z,b_k\}$ such that $(s_k,e)$ is $T$-thin and $D$-short is at most $Ce^{-AN}$.} No regularity is assumed. The proof uses the following fact, which is contained in the proof of the theorem on chains (\texttt{paper/allocation-tails}, Section~3). \textbf{(V)} \emph{For every $A$ there is an odd $R_1$ such that, outside an event of outer probability at most $C(A)e^{-AN}$, $N\ge50$, the union of the closed curves from $z$ to $a_z$, from $s_k$ to $a_z$ and from $s_k$ to $b_k$ meets fewer than $N$ of the squares $z+R_1(u+[-\frac12,\frac12)^2)$, $u\in\Z[i]$, for any choice of the $s_k$.}
+
+\textbf{Consequence.} \emph{Suppose that $\P\{N_z\ge N\}\ge e^{-AN}$ for infinitely many $N$. Then for all $D$ and $\theta>0$, given $N_z\ge N$ for such an $N$, the following holds with a probability that tends to $1$: for every choice of the $s_k$ at least $(\frac34-\theta)N$ of them have a pair $(s_k,e_k)$ that is $T$-thin, $T=c_0(N/(A+1))^{2/3}$, and not $D$-short.} So if $e^{-cN}$ is the right order, then this is due to near-connections that leave every fixed disc around their saddle.
+
+\textbf{Two estimates for cells.} \emph{For $D\ge2$ there are $C_D,c_D>0$ such that for all $K\ge2$ and different $w_1,\dots,w_m\in\Z[i]$ the probability that no $S_{w_j}$ is $(D,K)$-regular is at most $(C_DK^{-c_D})^m$. If $\nu_w$ is the number of critical points of $U$ in $S_w$, then for every $\beta>0$ there is $C_\beta$ with $\E\exp(\beta\sum_{j\le m}\nu_{w_j})\le C_\beta^m$ for all $m$ and all different $w_1,\dots,w_m$.}
+
+\emph{Proof of (U), in outline.} Let $z=0$, $a=a_0$. Outside events of probability at most $Ce^{-cN^2}$ all $s_k,b_k$ lie in $D(0,N^2)$, by the theorem on long gradient curves \cite[Theorem~1.4]{NSV07}, and at most $\frac14N$ of the $b_k$ lie within distance $r_0=\frac1{40}\sqrt N$ of $a$, by Jensen's formula and \cite[Lemma~4.2]{NSV07}. For the other $k$ one of the zeros $e\in\{a,b_k\}$ has a distance of at least $\frac12r_0$ from $s_k$. Let $w\in B(e)\cap D(s_k,1)$ and $M=C_1N^{1/3}Y^{2/3}$. Outside an event of probability $e^{-NY}$ no curve of diameter $\frac18r_0$ in $D(0,N^2)$ lies in $\{U<-M\}$ \cite[Theorem~4.3]{NSV07}. So the gradient curve from $w$ to $e$ runs at least the distance $\frac14r_0$ before $U$ falls below $-M$. As $U\le M$ at $w$ (outside an event of probability $e^{-N^2}$), the Cauchy--Schwarz inequality gives $(\frac14r_0)^2\le2Mt$ for the time $t$ that it needs for this. Hence $T(w)\ge r_0^2/(32M)\ge c_0(N/Y)^{2/3}$.
+
+\emph{Proof of Theorem A, in outline.} The added field of $F\mapsto F+v\phi$ is $-v\,\overline{(\phi/F)'}$ to first order. Along a gradient curve $\gamma$ with tangents $\tau$ it points to the left if $v\operatorname{Im}(\tau(\phi/F)')>0$. As $\gamma$ is an arc, polynomials are dense in the continuous functions on it (Lavrentiev); so there is a polynomial $\phi$ with $\operatorname{Im}(\tau(\phi/F)')\ge\frac12$ along the whole curve, also at the saddles that it passes. If $v$ grows, the descending separatrix of $s$ moves to the left with a speed bounded below, and the near-connection, which ends at the other saddle, is pushed to the right of its old position. This gives a comparison lemma: \emph{if $F$ and $F+v\phi+g$ both have a near-connection of precision $\eta$ close to $\gamma$, then $|v|\le C\max(\eta,\|g\|)$.} The precision of a $T$-thin and $D$-short pair is $Ce^{-2T}$, because the flow expands areas by the factor $e^{2t}$. The set of all regular $F$ with a saddle and a descending curve in $D(s,D)$ is compact, so finitely many $\phi$ suffice. For $m$ cells write $f=\sum_jt_je_j+f^\circ$, where $e_j$ is $\phi_j$ moved to the cell $S_{w_j}$ and $t\in\R^m$ is Gaussian, independent of $f^\circ$. The influence of $t_i$, $i\ne j$, on the cell $S_{w_j}$ is a small multiple of $|t_i|$ if the distances are at least $R(D,K)$. By the comparison lemma, applied in the cell $j$ for which $|t_j-t_j'|$ is largest, all $t\in\R^m$ for which all $m$ near-connections occur lie in a cube of side $Ce^{-2T}$. This has a probability of at most $(Ce^{-2T})^m$.
+
+\emph{Proof of Theorems B and C, in outline.} For B take $Y=N^{2/5}$ in (U). A regular cell contains boundedly many saddles, so there are $m\ge cN$ regular cells at mutual distances at least $R$ to which Theorem~A applies, with $T=c_0N^{2/5}$; there are only $(CN^4)^m$ choices for them. For C one uses (V): all $s_k$ lie in one of at most $e^{CN}$ sets of $CN$ cells. By the two estimates for cells the thin and short pairs occupy at least $cN$ regular cells, outside an event of probability $e^{-(A+1)N}$, and $e^{-2Tm}$ beats $e^{CN}$, since $T\to\infty$. The estimate for irregular cells is a small ball estimate for $f,f',f''$ at the points of a net. For the critical points in a cell one compares $f$ with its Taylor polynomial $P$ of degree $d$ and uses the theorem of Khavinson and Neumann \cite{KN06}: the equation $\bar\zeta=P'(\zeta)/P(\zeta)$ has at most $5d-5$ solutions.
+
+\textbf{What is still open.} The question asks for the order of decay of $\P\{N_z>N\}$; it is not answered. The bounds $e^{-CN^{7/5}}$ and $Ce^{-cN}$ are the best ones that are known, and not even $-\frac1N\log\P\{N_z\ge N\}\to\infty$ is proved. The single missing estimate for the order $N^{7/5}$ is \eqref{missing}. Theorem~A proves it for thin pairs in $(D,K)$-regular cells with a near-connection in $D(s,D)$, where $D$ and $K$ are fixed. Open are (i)~near-connections of unbounded length: the constants of Theorem~A come from a compactness argument and are not controlled as $D\to\infty$; (ii)~short near-connections in cells of low regularity, where only the bound $C_Ae^{-AN}$ of Theorem~C is available, because the constant and the distance $R$ in Theorem~A depend on $K$. An estimate for the long near-connections alone, even with a small power $T^\gamma$ in place of $T$, would show together with Theorem~C that $-\frac1N\log\P\{N_z\ge N\}\to\infty$.
+
+\emph{Credit.} Used in the proofs: the estimates of Nazarov, Sodin and Volberg for the size of $U$, for long and for deep gradient curves, and their argument with length, time and area \cite{NSV07}; the theorem of Khavinson and Neumann on the equation $\bar z=r(z)$ for rational functions $r$ \cite{KN06}; Lavrentiev's theorem on polynomial approximation (a case of Mergelyan's theorem, \cite[Theorem~20.5]{Rud87}). The first variation of the distance of two separatrices (a Melnikov integral), and the fact that it does not vanish along an exact connection, are in \texttt{paper/gef-basins}. New as far as we can tell: (U), Theorems~A, B, C and the two estimates for cells; a short search (30~December 2026) found nothing on joint probabilities of near-connections of saddles for Gaussian fields.
+
+\emph{State of the checks.} Theorems~A, B, C and the two estimates for cells passed a hostile audit (valid; two small fixes, in the hypothesis of (V) and in the description of the status of (U), are built in) and a blind reconstruction (all proved from the statements alone; there with the factor $e^{-2T}$ in Theorem~A, which is the version printed here). In the blind reconstruction (U) and (V) were allowed as known. (U) was checked line by line in the hostile audit and by the integrator, and (V) in the same way; they had no blind reconstruction. The paper is a draft; its two paper audits are pending.
+
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 \noindent Audit records: \texttt{targets/neighbour-tail-lower/AUDIT.md} for the lower bound $e^{-CN^{7/5}}$;\\
 \texttt{targets/basin-counts-chains/AUDIT.md} for the upper bound;\\
 \texttt{targets/basin-tails/AUDIT.md} for the explicit lower bound and the earlier upper bound;\\
-\texttt{targets/basin-far-area/AUDIT.md} for the remark on the sampled version.\\
+\texttt{targets/basin-far-area/AUDIT.md} for the remark on the sampled version;\\
+\texttt{targets/neighbour-tail-order-3/AUDIT.md} for the results of 30~December 2026.\\
 Paper (explicit lower bound and earlier upper bound): Curated by Paata Ivanisvili, \emph{Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire
 function potential} (\texttt{paper/basin-tails/main.pdf}, version~1.2, 14~pp.; paper final, passed two independent paper audits; versions~1.1 and~1.2 add notes on the two better bounds above, which are proved in the next paper).\\
 Paper (both bounds of the partial answer, and the remark on the sampled version): Curated by Paata Ivanisvili, \emph{Tail estimates for the basins of the gradient flow
-of a Gaussian entire function} (\texttt{paper/allocation-tails/main.pdf}, 29~pp.; paper final, passed two independent paper audits).
+of a Gaussian entire function} (\texttt{paper/allocation-tails/main.pdf}, 29~pp.; paper final, passed two independent paper audits).\\
+Paper (thin saddles and near-connections): Curated by Paata Ivanisvili, \emph{Near-connections of saddles and the number of neighbouring basins of a Gaussian entire function} (\texttt{paper/near-saddle-connections/main.pdf}, version~1.0, 14~pp.; draft, paper audits pending).
 
 \begin{thebibliography}{99}
 \bibitem{Ab22} L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier Anal.\
 Appl.\ \textbf{28} (2022); DOI 10.1007/s00041-022-09979-7; arXiv:2210.06721.
 \bibitem{CPPR10} S.~Chatterjee, R.~Peled, Y.~Peres and D.~Romik, \emph{Phase transitions in gravitational allocation}, Geom.\ Funct.\ Anal.\
 \textbf{20} (2010), no.~4, 870--917; DOI 10.1007/s00039-010-0090-7; arXiv:0903.4647.
+\bibitem{KN06} D.~Khavinson and G.~Neumann, \emph{On the number of zeros of certain rational harmonic functions}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{134} (2006), no.~4, 1077--1085; DOI 10.1090/S0002-9939-05-08058-5; arXiv:math/0401188.
 \bibitem{Kr06} M.~Krishnapur, \emph{Overcrowding estimates for zeroes of planar and hyperbolic Gaussian analytic functions},
 J.\ Stat.\ Phys.\ \textbf{124} (2006), 1399--1423; arXiv:math/0510588.
 \bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\
 Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
+\bibitem{Rud87} W.~Rudin, \emph{Real and complex analysis}, 3rd~ed., McGraw-Hill, New York, 1987.
 \end{thebibliography}
 \end{document}

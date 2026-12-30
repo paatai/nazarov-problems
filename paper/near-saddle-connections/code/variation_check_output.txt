@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+comparison of finite differences with the integrals in 26 cases: largest relative error (i) 3.3e-07, (ii) 6.5e-07

@@ -1,0 +1,609 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Near-connections of saddles and the number of neighbouring basins of a Gaussian entire function},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\dist}{dist}
+
+\begin{document}
+
+\title[Near-connections of saddles and neighbouring basins]{Near-connections of saddles and the number\\ of neighbouring basins of a Gaussian entire function}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60G15; Secondary 30B20, 30D20, 37C10, 60G60}
+\keywords{Gaussian entire function, gradient flow, saddle connection, gravitational allocation, tail probabilities}
+
+\begin{abstract}
+Let $f$ be the Gaussian entire function and $U=\log\abs f-\frac12\abs z^2$. The gradient flow of $U$ divides the plane into basins of area $\pi$, one for each zero. Nazarov, Sodin and Volberg asked for the order of decay of the probability that the basin of a given point has more than $N$ neighbours. It is known that this probability lies between $e^{-CN^{7/5}}$ and $Ce^{-cN}$. We do not close this gap; we study what a basin with $N$ neighbours forces. Outside an event of probability $e^{-N^{7/5}}$, at least $\frac34N$ of the saddles that separate the basin from its neighbours are \emph{thin}: one of the two basins at the saddle has area at most $\pi e^{-cN^{2/5}}$ in the unit disc around the saddle. A thin saddle comes with a near-connection, that is, a gradient curve which passes the saddle at an exponentially small distance and ends at another saddle. We prove that near-connections of bounded length and precision $e^{-2T}$ in $m$ distant cells of the plane occur with probability at most $(Ce^{-2T})^m$, if $f$ is regular in these cells in a quantitative sense. It follows that the number of neighbours that come from short near-connections in regular cells has a tail of at most $Ce^{-cN^{7/5}}$, and that a proportion of $N$ short near-connections has a probability of at most $C_Ae^{-AN}$ for every $A$. So if the bound $e^{-cN}$ had the right order, it would come from long near-connections. The proof uses a perturbation of $f$ that turns the gradient field to the same side along a whole gradient curve.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{Basins and neighbours}\label{s:basins}
+Let $\xi_0,\xi_1,\dots$ be independent standard complex Gaussian variables, with the density $\pi^{-1}e^{-\abs u^2}$, and let
+\[
+f(z)=\sum_{k\ge0}\xi_k\frac{z^k}{\sqrt{k!}},\qquad U(z)=\log\abs{f(z)}-\tfrac12\abs z^2,\qquad X=-\nabla U .
+\]
+The random function $f$ is the \emph{Gaussian entire function}; $\cZ_f$ is its set of zeros. Gradient curves are the trajectories of $\dot z=X(z)$ in $\C\setminus\cZ_f$; $U$ decreases along them. The basin $B(e)$ of a zero $e$ consists of $e$ and of all points whose gradient curve ends at $e$. Nazarov, Sodin and Volberg \cite{NSV07} proved that almost surely the basins are bounded, have the area $\pi$, and cover the plane up to a set of measure zero. Let $a_z$ be the zero whose basin contains the point $z$, and let $N_z$ be the number of the basins that have a common boundary curve with $B(a_z)$. The law of $N_z$ does not depend on $z$. In \cite[Question~12.4]{NSV07} the authors ask for the order of decay of $\PP\{N_z>N\}$ as $N\to\infty$. The best known bounds are
+\begin{equation}\label{known}
+\exp\bigl(-CN^{7/5}\bigr)\le\PP\{N_z\ge N\}\le Ce^{-cN}\qquad(N\ge1)
+\end{equation}
+with absolute constants $C,c>0$ \cite[Theorem~2]{AT}. This paper does not improve \eqref{known}. We show what $N$ neighbours force, and we give the price of one part of it.
+
+\subsection{Thin saddles}\label{s:thinintro}
+We use the following facts, which hold almost surely (see Section~\ref{s:as}). The critical points of $U$ are nondegenerate; they are saddles and local maxima. From each saddle $s$ start two gradient curves, the \emph{descending separatrices} of $s$, and each of them ends at a zero. Two gradient curves end at $s$; followed upwards from $s$ they are called the \emph{ascending separatrices} of $s$. Two basins $B(a)$, $B(b)$ are neighbours if and only if there is a saddle that is \emph{joined} to $a$ and to $b$, that is, one of its descending separatrices ends at $a$ and the other one at $b$. So if $N_z\ge N$, then there are different zeros $b_1,\dots,b_N\ne a_z$ and saddles $s_1,\dots,s_N$ such that
+\begin{equation}\label{choice}
+s_k\text{ is joined to }a_z\text{ and to }b_k\qquad(1\le k\le N).
+\end{equation}
+For $w\in B(e)\setminus\{e\}$ let $T(w)$ be the time that the gradient curve needs from $w$ to $e$. We write $D(w,r)$ for the open disc, $\abs A$ for the area of a set $A$, and $\PP^*$ for the outer probability.
+
+\begin{definition}\label{d:thin}
+Let $e$ be the end of a descending separatrix of the saddle $s$, and $T>0$. The pair $(s,e)$ is \emph{$T$-thin} if $T(w)\ge T$ for all $w\in B(e)\cap D(s,1)$, $w\ne e$.
+\end{definition}
+
+The flow expands areas by the factor $e^{2t}$ in the time $t$. So the points of $B(e)$ with $T(w)\ge T$ have the total area $\pi e^{-2T}$, and if $(s,e)$ is $T$-thin, then the basin $B(e)$ covers at most the area $\pi e^{-2T}$ of the disc $D(s,1)$, although $s$ lies on its boundary.
+
+\begin{theorem}\label{t:thin}
+There are absolute constants $C_0\ge1$ and $c_0\in(0,1)$ such that the following holds for all $z\in\C$, $N\ge C_0$ and $1\le Y\le c_0N$. Put $T=c_0(N/Y)^{2/3}$. Outside an event of outer probability at most $C_0e^{-NY}$: if $N_z\ge N$, then for every choice of zeros $b_k$ and saddles $s_k$ as in \eqref{choice} all $s_k$ lie in $D(z,N^2)$, and for at least $\frac34N$ of the $k$ there is $e_k\in\{a_z,b_k\}$ such that $(s_k,e_k)$ is $T$-thin.
+\end{theorem}
+
+For $Y=N^{2/5}$ the exceptional probability is $C_0\exp(-N^{7/5})$ and the precision is $e^{-2T}=\exp(-2c_0N^{2/5})$. So all mechanisms other than thin saddles cost at least $N^{7/5}$ in the exponent, and a basin with $N$ neighbours that is cheaper needs about $N$ exponentially thin saddles. The next statement makes this precise. For $m,T\ge1$ let $\mathcal T(m,T)$ be the event that there are $m$ different saddles $s$, each joined to $a_0$ and to another zero, such that $(s,e)$ is $T$-thin for one of these two zeros $e$.
+
+\begin{proposition}\label{p:red}
+Let $\gamma\in(0,1]$ and suppose that there are $C,c>0$ with
+\begin{equation}\label{hyp}
+\PP^*(\mathcal T(m,T))\le Ce^{-cmT^\gamma}\qquad\text{for all }m\ge C\text{ and }C\le T\le m .
+\end{equation}
+Then there are $C',c'>0$ with $\PP\{N_z\ge N\}\le C'\exp(-c'N^p)$ for all $N\ge1$, where $p=1+\frac{2\gamma}{3+2\gamma}>1$. For $\gamma=1$ this is $p=\frac75$, the exponent of the lower bound in \eqref{known}.
+\end{proposition}
+
+No estimate \eqref{hyp} with $\gamma>0$ is known. By \eqref{known} it cannot hold with $\gamma>1$. We prove such estimates with $\gamma=1$ for a part of the thin saddles.
+
+\subsection{Near-connections}\label{s:nearintro}
+Let $e$ be the end of a descending separatrix $\delta$ of a saddle $s$. Since $s$ is on the boundary of $B(e)$ and $B(e)$ is very narrow near $s$ if $(s,e)$ is thin, there are boundary curves of $B(e)$ on both sides of $\delta$, very close to $\delta$. They end at other, lower saddles. We call them near-connections.
+
+\begin{definition}\label{d:short}
+An \emph{admissible arc} for $(s,e)$ is an arc $J\subset D(s,1)$ of a level curve of $U$, without critical points of $U$, with a point $y$ of $\delta$ in its interior, such that both components of $J\setminus\{y\}$ contain points outside $B(e)$. Let $I$ be the component of $J\cap B(e)$ that contains $y$. Its two end points $b^+,b^-$ are on the boundary of $B(e)$, and almost surely the gradient curves through $b^\pm$ end at saddles $p^\pm$ with $U(p^\pm)<U(y)$. The parts of these curves from $b^\pm$ to $p^\pm$ are the \emph{near-connections} of $(s,e)$ at $J$.
+
+Let $D\ge2$. The pair $(s,e)$ is \emph{$D$-short} if for every admissible arc $J$ at least one of the two near-connections at $J$ is contained in $D(s,D)$. (If there is no admissible arc, then $(s,e)$ is $D$-short.)
+\end{definition}
+
+For $w\in\Z[i]$ let $S_w=w+[-\frac12,\frac12)^2$, a \emph{unit cell}, and
+\begin{equation}\label{fw}
+f_w(\zeta)=f(w+\zeta)\,e^{-\zeta\ov w-\abs w^2/2},\qquad\text{so}\quad \log\abs{f_w(\zeta)}-\tfrac12\abs\zeta^2=U(w+\zeta).
+\end{equation}
+For a holomorphic function $F$ let
+\begin{equation}\label{GJ}
+G_F(\zeta)=F'(\zeta)-\ov\zeta F(\zeta),\qquad J_F(\zeta)=\abs{F''(\zeta)-\ov\zeta F'(\zeta)}^2-\abs{F(\zeta)}^2 .
+\end{equation}
+For $F=f_w$ the critical points of $U$ correspond to the zeros of $G_F$, and $J_F$ is the Jacobian of $G_F$.
+
+\begin{definition}\label{d:reg}
+Let $D,K\ge2$, and let $\cF=\cF(D,K)$ be the set of all holomorphic functions $F$ in $\abs\zeta<4D$ with $\abs F\le K$ there and
+\begin{equation}\label{reg}
+\abs F+\abs{F'}\ge\frac1K\quad\text{and}\quad\max(\abs{G_F},\abs{J_F})\ge\frac1K\qquad\text{for }\abs\zeta\le3D .
+\end{equation}
+The cell $S_w$ is \emph{$(D,K)$-regular} if $f_w\in\cF(D,K)$.
+\end{definition}
+
+Almost surely every cell is $(D,K)$-regular for some $K$, since zeros are simple and critical points are nondegenerate. Our main result is a joint estimate for the thin saddles with short near-connections.
+
+\begin{theorem}\label{t:price}
+For all $D,K\ge2$ there are $C<\infty$ and $R<\infty$ such that for all $T\ge1$, $m\ge1$ and all $w_1,\dots,w_m\in\Z[i]$ with mutual distances at least $R$: the outer probability that every cell $S_{w_j}$ is $(D,K)$-regular and contains a saddle $s$ with a $T$-thin and $D$-short pair $(s,e)$ is at most $(Ce^{-2T})^m$.
+\end{theorem}
+
+The distance $R$ depends only on $D$ and $K$, not on $T$ and $m$. This is essential: events of precision $e^{-2T}$ are independent only at distances of order $\sqrt T$. The next two theorems apply the estimate to $N_z$.
+
+\begin{theorem}\label{t:tame}
+Let $N_z^{D,K}$ be the largest $n$ for which there are different zeros $b_1,\dots,b_n\ne a_z$ and saddles $s_1,\dots,s_n$ in $(D,K)$-regular cells such that $s_k$ is joined to $a_z$ and to $b_k$, and $(s_k,a_z)$, $(s_k,b_k)$ are $D$-short. Then
+\[
+\PP^*\{N_z^{D,K}\ge N\}\le C\exp(-cN^{7/5})\qquad(N\ge1),
+\]
+where $C,c>0$ depend on $D$ and $K$.
+\end{theorem}
+
+\begin{theorem}\label{t:never}
+For all $D\ge2$, $A\ge1$ and $\theta\in(0,1]$ there is $C=C(D,A,\theta)$ such that for all $z\in\C$ and $N\ge1$, with $T=c_0(N/A)^{2/3}$ and $c_0$ from Theorem~\textup{\ref{t:thin}}: the outer probability that $N_z\ge N$ and that for some choice of $b_k$, $s_k$ as in \eqref{choice} at least $\theta N$ of the $k$ have an $e\in\{a_z,b_k\}$ such that $(s_k,e)$ is $T$-thin and $D$-short is at most $Ce^{-AN}$.
+\end{theorem}
+
+Here no regularity is assumed. Together with Theorem~\ref{t:thin} this describes what a cheap configuration must look like, if there is one.
+
+\begin{corollary}\label{c:cheap}
+Let $A\ge1$, and let $\mathcal N$ be an infinite set of integers $N$ with $\PP\{N_z\ge N\}\ge e^{-AN}$. Put $T=c_0(N/(A+1))^{2/3}$. Then for all $D\ge2$ and $\theta>0$ the conditional probability, given $N_z\ge N$, of the following tends to $1$ as $N\to\infty$ in $\mathcal N$: for every choice \eqref{choice} there are at least $(\frac34-\theta)N$ indices $k$ with a pair $(s_k,e_k)$, $e_k\in\{a_z,b_k\}$, that is $T$-thin and not $D$-short. \textup{(}The probability of the complement is meant as an outer probability.\textup{)}
+\end{corollary}
+
+So if $e^{-cN}$ is the right order in \eqref{known}, then in a typical basin with $N$ neighbours almost $\frac34N$ of the saddles have, for some admissible arc, two near-connections of precision $\exp(-cN^{2/3})$ that both leave the disc of radius $D$ around the saddle, for every fixed $D$.
+
+\subsection{What is missing for Question 12.4}\label{s:open}
+By Proposition~\ref{p:red} the order $N^{7/5}$ would follow from one estimate, namely \eqref{hyp} with $\gamma=1$; it is enough to have it for $T=c_0N^{2/5}$ and $m=\lceil\frac34N\rceil$. Any $\gamma>0$ would give a power of $N$ larger than $1$. Theorem~\ref{t:price} proves this estimate for saddles in $(D,K)$-regular cells with a near-connection inside $D(s,D)$, with fixed $D$ and $K$. The constants in our proof come from a compactness argument and are not controlled as $D\to\infty$ or $K\to\infty$. So two things are open: near-connections of unbounded length, and, for the exact power, short near-connections in cells of low regularity, where we have only Theorem~\ref{t:never}. If the estimate were known for all long near-connections with any $\gamma>0$, then Theorem~\ref{t:never} would give $-\log\PP\{N_z\ge N\}\ge AN$ for every $A$ and all large $N$; this is not known, either.
+
+\subsection{Known results and credits}\label{s:credits}
+The bounds \eqref{known} are from \cite{AT}; earlier, weaker bounds are in \cite{BT}. We found no other results on the tails of $N_z$. In the proof of Theorem~\ref{t:thin} we use the estimates of Nazarov, Sodin and Volberg for the maximum of $U$, for long gradient curves and for long curves on which $U$ is very negative \cite[Lemmas~4.1, 4.2, Theorems~1.4, 4.3]{NSV07}. The argument that a long gradient curve with a bounded drop of $U$ needs a long time, and that points with a long travel time have a small area, is also from \cite[Section~8]{NSV07}. The description of neighbours by saddles, and the fact that almost surely there are no gradient curves from saddle to saddle, are from \cite{GB}. The proof of the latter in \cite{GB} contains the first variation of the separation of two separatrices along a connection (a Melnikov integral), and the remark that it does not vanish for a suitable polynomial perturbation. Theorem~\ref{t:price} is a quantitative and joint version of this fact. We found nothing of this kind in the literature on Gaussian fields. Two auxiliary results may be of independent interest: the number of critical points of $U$ in unit cells has all exponential moments, also jointly for many cells (Proposition~\ref{p:crit}), and cells of low regularity are rare (Proposition~\ref{p:irreg}). The first one uses the theorem of Khavinson and Neumann \cite{KN06} on the number of solutions of $\ov z=r(z)$ for rational functions $r$.
+
+\subsection{Idea of the proof of Theorem~\ref{t:price}}\label{s:idea}
+Let $F=f_w$ for one of the cells. Replace $F$ by $F+v\phi$ with a small real number $v$ and a polynomial $\phi$. To first order this adds $-v\,\ov{(\phi/F)'}$ to the field $X$. Along a given gradient curve $\gamma$ with unit tangents $\tau$ this vector points to the left of $\gamma$ if $v\im(\tau(\phi/F)')>0$. Since $\gamma$ is an arc, polynomials are dense in the continuous functions on it, by a theorem of Lavrentiev. So we can choose $\phi$ such that the added vectors point to the left \emph{along the whole curve}, also if $\gamma$ passes through several saddles. Then the separatrix that starts at the saddle $s$ moves to the left, and the separatrix that ends at the saddle at the end of the near-connection, followed upwards, moves to the right, both with a speed that is bounded below. So for given other data the near-connection has the precision $\eta$ only for $v$ in an interval of length $O(\eta)$. For $m$ cells with perturbations $\phi_j$ and parameters $v_j$ the influence of $v_i$, $i\ne j$, on the $j$-th cell is a Gaussian tail in the distance of the cells. In the comparison lemma (Lemma~\ref{l:comp}) it has to be small only compared with $v_j$, by a constant factor, and not compared with $\eta$. This is why the distance $R$ does not depend on $T$. The set of all $v\in\R^m$ for which all $m$ near-connections have the precision $\eta$ is contained in a cube of side $O(\eta)$. As the space of all regular functions with a saddle and a descending curve of bounded length is compact, finitely many polynomials $\phi$ suffice.
+
+\subsection{Organization and conventions}
+Section~\ref{s:prel} contains the facts that we quote and two Gaussian estimates. Theorem~\ref{t:thin} and Proposition~\ref{p:red} are proved in Section~\ref{s:thin}. Sections~\ref{s:reg}--\ref{s:price} contain the proof of Theorem~\ref{t:price}, Section~\ref{s:cells} the two results on cells, and Section~\ref{s:final} the proofs of Theorems~\ref{t:tame}, \ref{t:never} and Corollary~\ref{c:cheap}. Constants $C,c>0$ may change from line to line; they are absolute, if nothing else is said. For $a,b\in\C$ let $a\wedge b=\im(\ov ab)$. This is positive if $b$ points to the left of $a$.
+
+\section{Preliminaries}\label{s:prel}
+
+\subsection{The field}\label{s:field}
+For a holomorphic function $F\not\equiv0$ let $U_F=\log\abs F-\frac12\abs\zeta^2$ and, off the zeros of $F$,
+\begin{equation}\label{X}
+X_F=-\nabla U_F=\zeta-\ov{F'/F}=-\ov{G_F/F},\qquad\operatorname{div}X_F=2 .
+\end{equation}
+If $F$ has only simple zeros, then the critical points of $U_F$ are the zeros of $G_F$. At a critical point $q$ the Hessian of $U_F$ has the trace $-2$ and the determinant $-J_F(q)/\abs{F(q)}^2$, because $X_F=-\ov{G_F/F}$. So $q$ is a saddle if $J_F(q)>0$ and a local maximum if $J_F(q)<0$. At a saddle $DX_F$ has the eigenvalues
+\begin{equation}\label{eig}
+\lambda>0\text{ and }-\mu<0,\qquad\lambda=\mu+2,\qquad\lambda\mu=J_F(q)/\abs{F(q)}^2,
+\end{equation}
+with orthogonal eigenvectors. For $w\in\C$ we define $f_w$ by \eqref{fw} and let $\xi^{(w)}_k$ be its coefficients, $f_w(\zeta)=\sum_k\xi_k^{(w)}\zeta^k/\sqrt{k!}$. The function $f_w$ has the same law as $f$ \cite[Lemma~2.6]{NSV07}. If $F=f_w$ and $a=w+\zeta$, then $F(\zeta+x)=\vartheta f_a(x)\exp(x\ov\zeta+\frac12\abs\zeta^2)$ with $\abs\vartheta=1$. Comparing the coefficients of $1,x,x^2$ we get, with the common factor $\vartheta'=\vartheta e^{\abs\zeta^2/2}$,
+\begin{equation}\label{coef}
+F(\zeta)=\vartheta'\xi_0^{(a)},\qquad G_F(\zeta)=\vartheta'\xi_1^{(a)},\qquad F''(\zeta)-\ov\zeta F'(\zeta)=\vartheta'\bigl(\sqrt2\,\xi_2^{(a)}+\ov\zeta\,\xi_1^{(a)}\bigr).
+\end{equation}
+
+\subsection{Almost sure properties}\label{s:as}
+There is a set of functions $f$ that contains a Borel set of full measure, such that all its members have the following properties. From now on $f$ is always in this set.
+\begin{enumerate}
+\item[(E1)] All zeros of $f$ are simple. All critical points of $U$ are nondegenerate, and they do not accumulate in $\C$ \cite[Lemma~7.2]{NSV07}, \cite[Lemma~2.5]{GB}. All Taylor polynomials of all functions $f_w$, $w\in\Z[i]$, have the full degree and simple zeros.
+\item[(E2)] Every basin is bounded and has the area $\pi$ \cite[Theorem~1.2]{NSV07}; every gradient curve is bounded \cite[Proposition~4.1]{GB}.
+\item[(E3)] There is no gradient curve from a saddle to a saddle. Every descending separatrix ends at a zero. A point that lies in no basin and is not a critical point lies on an ascending separatrix of a saddle \cite[Theorem~3.1, Proposition~4.1]{GB}.
+\item[(E4)] $N_z$ is the number of all zeros $b\ne a_z$ such that some saddle is joined to $a_z$ and to $b$ \cite[Lemma~7.3]{GB}.
+\end{enumerate}
+The end points $b^\pm$ in Definition~\ref{d:short} are boundary points of the open set $B(e)$. So they lie in no basin and are not critical points, and by (E3) the gradient curves through them end at saddles.
+
+\begin{lemma}\label{l:area}
+For every zero $e$ and $t\ge0$ the set $\{w\in B(e)\setminus\{e\}:T(w)\ge t\}$ has the area $\pi e^{-2t}$.
+\end{lemma}
+
+\begin{proof}
+Followed backwards from a point $w\in B(e)\setminus\{e\}$, the gradient curve stays in the bounded set $B(e)$, and $U\ge U(w)$ on it. So it stays in a compact subset of $\C\setminus\cZ_f$ and exists for all negative times. Hence the flow $\Phi^t$ of $X$ maps $\{T>t\}$ bijectively onto $B(e)\setminus\{e\}$. As $\operatorname{div}X=2$, its Jacobian is $e^{2t}$. So $\{T>t\}$ has the area $\pi e^{-2t}$. Let $t'\uparrow t$.
+\end{proof}
+
+\subsection{Gaussian estimates}\label{s:gauss}
+By \cite[Lemma~3.1]{NSV07}, in the form \cite[(2.4)]{AT},
+\begin{equation}\label{cov}
+\bigl|\EE\,\xi_j^{(a)}\ov{\xi_k^{(b)}}\bigr|\le5^{(j+k)/2}e^{-\abs{a-b}^2/4}\qquad(a\ne b).
+\end{equation}
+
+\begin{lemma}\label{l:dens}
+For every $n\ge0$ there is $R_n$ such that for all $z_1,\dots,z_m\in\C$ with mutual distances at least $R_n$ the vector $(\xi_k^{(z_j)})_{j\le m,k\le n}$ has a density at most $\prod_{j,k}\frac2\pi e^{-\frac23\abs{u_{jk}}^2}$. Hence, for Borel sets $A_j\subset\C^{n+1}$,
+\[
+\PP\bigl\{(\xi_k^{(z_j)})_{k\le n}\in A_j\text{ for all }j\bigr\}\le\prod_{j\le m}\Bigl(3^{n+1}\,\PP\bigl\{\sqrt{3/2}\,g\in A_j\bigr\}\Bigr),
+\]
+where $g$ is a standard complex Gaussian vector in $\C^{n+1}$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{cov} the covariance matrix $\Gamma$ of the vector satisfies $\norm{\Gamma-1}\le\frac12$ if $R_n$ is large. So $\Gamma^{-1}\ge\frac23$ and $\det\Gamma\ge2^{-m(n+1)}$, which gives the first claim. The density of $\sqrt{3/2}\,g_1$ is $\frac2{3\pi}e^{-\frac23\abs u^2}$.
+\end{proof}
+
+\begin{lemma}\label{l:large}
+For every $r\ge1$ there are $A_r,L_r<\infty$ such that for every finite set $W\subset\Z[i]$ and $t\ge0$
+\[
+\PP\Bigl\{\sum_{w\in W}\sup_{\abs\zeta<r}\abs{f_w}^2\ge\bigl(A_r\abs W^{1/2}+t\bigr)^2\Bigr\}\le e^{-t^2/L_r^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+For an entire function $g=\sum_ka_kz^k/\sqrt{k!}$ let $\Phi(g)=(\sum_{w\in W}\sup_{\abs\zeta<r}\abs{g_w}^2)^{1/2}$, with $g_w$ as in \eqref{fw}, and $\norm g_2^2=\sum_k\abs{a_k}^2=\frac1\pi\int\abs g^2e^{-\abs z^2}$. Let $\norm g_2<\infty$. For $\abs\zeta<r$ and $a=w+\zeta$ we have $\abs{g_w(\zeta)}^2=e^{\abs\zeta^2}\abs{g_a(0)}^2$, and by the mean value property $\abs{g_a(0)}^2\le\frac1\pi\int_{\abs x<1}\abs{g_a(x)}^2\le\frac e\pi\int_{D(a,1)}\abs g^2e^{-\abs z^2}$. Since every point lies in at most $C(r+2)^2$ of the discs $D(w,r+1)$, $w\in\Z[i]$, we get $\Phi(g)\le L_r\norm g_2$ with some $L_r$. So $\Phi$ is a seminorm and a Lipschitz function of the coefficients with the constant $L_r$. Let $A_r^2=\EE\sup_{\abs\zeta<r}\abs{f_w}^2<\infty$, which does not depend on $w$; then $\EE\Phi(f)\le A_r\abs W^{1/2}$. The claim for the partial sums of the series of $f$, whose mean values of $\Phi$ are not larger, is the Gaussian concentration inequality \cite[Theorem~5.6]{BLM13}; the real and imaginary parts of the $\xi_k$ have the variance $\frac12$. Let the number of terms tend to infinity.
+\end{proof}
+
+We call a set of points \emph{$R$-separated} if their mutual distances are at least $R$. For an integer $q\ge R$ the points of $\Z[i]$ that are congruent modulo $q$ in both coordinates are $R$-separated. So $\Z[i]$ is the union of $q^2$ $R$-separated classes, and every finite set $W\subset\Z[i]$ contains an $R$-separated subset with at least $\abs W/q^2$ elements.
+
+\subsection{Estimates of Nazarov, Sodin and Volberg}\label{s:nsv}
+We use the following four statements; $\varrho,M>0$ are real numbers, and $Q(w,s)$ is the square with the centre $w$ and the side $2s$.
+\begin{enumerate}
+\item[(N1)] $\PP\{\max_{\abs z\le\varrho}U>M\}\le C\varrho^2\exp(-ce^{2M})$ for $\varrho\ge1$ \cite[Lemma~4.1]{NSV07}.
+\item[(N2)] $\PP\{\max_{\abs z\le\varrho}\abs f\le e^{-3\varrho^2}\}<e^{-8\varrho^4}$ for $\varrho\ge1$ \cite[Lemma~4.2]{NSV07}.
+\item[(N3)] For every $\beta>0$ there is $c(\beta)>0$ such that for all sufficiently large $\varrho$ and all $M$ with $\log^2\varrho\le M\le\varrho^2$ the outer probability that there is a curve $\gamma\subset D(0,\varrho^4)$ with diameter at least $\beta\varrho$ and $\max_\gamma U<-M$ is at most $\exp(-c(\beta)\varrho M^{3/2})$ \cite[Theorem~4.3]{NSV07}.
+\item[(N4)] For $R\ge1$ the outer probability that some gradient curve joins $\partial Q(0,R)$ with $\partial Q(0,2R)$ is at most $C\exp(-cR(\log R)^{3/2})$ \cite[Theorem~1.4]{NSV07}.
+\end{enumerate}
+
+\subsection{Chains of gradient curves}\label{s:chains}
+Let $b_k,s_k$, $1\le k\le n$, be as in \eqref{choice}, and let $\Gamma$ be the union of the closures of the gradient curve from $z$ to $a_z$ and of all descending separatrices of $s_1,\dots,s_n$. This set is compact and connected, and it contains $z$ and all $s_k$. For an odd integer $R_1$ the squares $z+R_1u+[-\frac{R_1}2,\frac{R_1}2)^2$, $u\in\Z[i]$, are called the $R_1$-cells.
+
+\begin{proposition}\label{p:chains}
+For every $A\ge1$ there are an odd integer $R_1$ and $C<\infty$ such that for all $z\in\C$ and $N\ge50$, outside an event of outer probability at most $Ce^{-AN}$, the set $\Gamma$ meets fewer than $N$ of the $R_1$-cells, for every $n$ and every choice \eqref{choice}.
+\end{proposition}
+
+\begin{proof}
+This is contained in the proof of \cite[Theorem~3.1]{AT}; we show how. By stationarity let $z=0$. Every point of $\Gamma$ is joined to $o=a_0$ by at most two pieces of gradient curves. So $\Gamma$ has the properties (K1) and (K3) of that theorem. Let $R_1\ge101$ be an odd integer with $\eps=64(\log R_1)/R_1\le\frac12$, and let $\mathcal U\subset\Z[i]$ be the set of all $u$ whose $R_1$-cell meets $\Gamma$. This set contains $0$, and it is connected if $u$ and $u'$ are called adjacent when $\max(\abs{\re(u-u')},\abs{\im(u-u')})=1$. Steps~2 and~3 of the proof in \cite{AT} do not use the assumption (K2) on the zeros. Step~2 says that all $u\in\mathcal U$, up to at most $25$, are ``slow'' or ``high''. By Step~3, for a fixed connected set $\mathcal U\ni0$ with $n'\ge50$ elements the probability that at least $n'-25$ of them are slow or high is at most $2^{n'}(\beta_1^{n'/100}+\beta_2^{n'/100})$ if $\beta_1,\beta_2\le1$, where
+\[
+\beta_1=(4R_1+3)^2e^{1-\lambda_0e^{-4}(\log R_1)^2},\qquad \beta_2=(4R_1+1)^2e^{6P}\bigl(C_2\eps^{1/4}\bigr)^{P_1},\qquad P=\lceil R_1/2\rceil,\ P_1=\lceil R_1/1600\rceil,
+\]
+with absolute constants $\lambda_0,C_2>0$. Here $\log\beta_1=-\lambda_0e^{-4}(\log R_1)^2+O(\log R_1)$ and $\log\beta_2\le CR_1-cR_1\log R_1$, so $\beta_1,\beta_2\to0$ as $R_1\to\infty$. There are at most $e^{5n'}$ connected sets with $n'$ elements that contain $0$. We choose $R_1$ such that $\beta_1,\beta_2\le e^{-100(A+7)}$. Then the outer probability that $\abs{\mathcal U}\ge N$ is at most $\sum_{n'\ge N}e^{5n'}2^{n'+1}e^{-(A+7)n'}\le Ce^{-AN}$.
+\end{proof}
+
+\section{Many neighbours force thin saddles}\label{s:thin}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:thin}}]
+By stationarity let $z=0$, and let $a=a_0$. Let $c(\beta)$ be as in (N3), and put
+\[
+r_0=\tfrac1{40}\sqrt N,\qquad\beta=\tfrac1{320},\qquad M=C_1N^{1/3}Y^{2/3},\quad C_1=c(\beta)^{-2/3} .
+\]
+So $\beta\sqrt N=\frac18r_0$. We may assume $c(\beta)\le1$, so that $C_1\ge1$, and we require $c_0\le C_1^{-3/2}$. Then $\log^2\sqrt N\le M\le N$ for large $N$ and $1\le Y\le c_0N$. Here and below $N\ge C_0$ is large.
+
+\emph{Exceptional events.} We use four of them.
+\begin{enumerate}
+\item[$\Omega_1$:] for one of the numbers $R'=R,2R,4R,8R$, where $R=N^2/64$, some gradient curve joins $\partial Q(0,R')$ with $\partial Q(0,2R')$. By (N4), $\PP^*(\Omega_1)\le Ce^{-cN^2}$.
+\item[$\Omega_2$:] $\max_{\abs z\le N^2}U>M$. By (N1), $\PP(\Omega_2)\le CN^4\exp(-ce^{2M})\le Ce^{-N^2}$, because $M\ge N^{1/3}$.
+\item[$\Omega_3$:] some disc $D(w,r_0)$ with $\abs w\le N^2$ contains at least $\frac14N$ zeros. We show $\PP(\Omega_3)\le Ce^{-cN^2}$. Every such disc is contained in one of at most $CN^3$ discs of radius $\varrho=2r_0=\frac1{20}\sqrt N$, and by stationarity it suffices to consider $D(0,\varrho)$. Suppose that it contains $n\ge\frac14N$ zeros. We divide $f$ by the Blaschke product of the disc $D(0,6\varrho)$ with these zeros. In $D(0,\varrho)$ each of its factors has modulus at most $\frac{6\varrho\cdot2\varrho}{36\varrho^2-\varrho^2}=\frac{12}{35}<e^{-1}$. So $\max_{\abs z\le\varrho}\abs f\le e^{-N/4}\max_{\abs z\le6\varrho}\abs f$. By (N1), outside an event of probability at most $CN\exp(-ce^{N/8})$, the last maximum is at most $\exp(18\varrho^2+\frac1{16}N)$, and $18\varrho^2=0.045N<\frac1{16}N$. Then $\max_{\abs z\le\varrho}\abs f\le e^{-N/8}\le e^{-3\varrho^2}$, and by (N2) this has a probability of at most $e^{-8\varrho^4}=e^{-cN^2}$.
+\item[$\Omega_4$:] there is a curve $\gamma\subset D(0,N^2)$ with diameter at least $\beta\sqrt N$ and $\max_\gamma U<-M$. By (N3) with $\varrho=\sqrt N$, $\PP^*(\Omega_4)\le\exp(-c(\beta)N^{1/2}M^{3/2})=e^{-NY}$.
+\end{enumerate}
+Since $NY\le c_0N^2$, the union of these events has an outer probability of at most $C_0e^{-NY}$, if $c_0$ is small.
+
+\emph{Positions.} From now on we are outside these events. Let $N_0\ge N$, and let $b_k,s_k$ be as in \eqref{choice}. The gradient curve from $0$ to $a$ starts in $Q(0,R)$; so $a\in Q(0,2R)$. The separatrix from $s_k$ to $a$ ends in $Q(0,2R)$; so $s_k\in Q(0,4R)\subset D(0,N^2)$. The separatrix from $s_k$ to $b_k$ starts in $Q(0,4R)$; so $b_k\in Q(0,8R)$. If $e\in\{a,b_k\}$ and $w\in B(e)\cap D(s_k,1)$, then $w\in Q(0,8R)$, and the gradient curve from $w$ to $e$ lies in $Q(0,16R)=Q(0,\frac14N^2)\subset D(0,N^2)$.
+
+\emph{Travel times.} Outside $\Omega_3$ at most $\frac14N$ of the different zeros $b_k$ lie in $D(a,r_0)$. Let $k$ be one of the other indices; there are at least $\frac34N$ of them. Then $\abs{b_k-a}\ge r_0$, so $\abs{s_k-e}\ge\frac12r_0$ for some $e=e_k\in\{a,b_k\}$. Let $w\in B(e)\cap D(s_k,1)$, $w\ne e$, and let $\gamma$ be the gradient curve from $w$ to $e$. We have $\abs{w-e}\ge\frac12r_0-1\ge\frac38r_0$. As $U\to-\infty$ at $e$, there is a first point $q$ on $\gamma$ with $U(q)\le-M$. After $q$ we have $U<-M$ on $\gamma$. Outside $\Omega_4$ every compact arc of $\gamma$ after $q$ has a diameter less than $\beta\sqrt N=\frac18r_0$, so $\abs{q-e}\le\frac18r_0$ and $\abs{w-q}\ge\frac14r_0$. In particular $q\ne w$ and $U(q)=-M$. Outside $\Omega_2$ we have $U(w)\le M$. Let $t$ be the time from $w$ to $q$. Then
+\[
+\tfrac14r_0\le\int_0^t\abs X\,dt'\le\Bigl(t\int_0^t\abs X^2dt'\Bigr)^{1/2}=\bigl(t\,(U(w)-U(q))\bigr)^{1/2}\le(2Mt)^{1/2}.
+\]
+Hence $T(w)>t\ge\frac{r_0^2}{32M}=\frac1{51200\,C_1}(N/Y)^{2/3}\ge c_0(N/Y)^{2/3}=T$, if $c_0\le1/(51200C_1)$. So $(s_k,e_k)$ is $T$-thin. The exceptional events do not depend on the choice of the $b_k$ and $s_k$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\textup{\ref{p:red}}]
+Let $Y=N^{2\gamma/(3+2\gamma)}$ and $m=\lceil\frac34N\rceil$. Then $T=c_0(N/Y)^{2/3}=c_0N^{2/(3+2\gamma)}$, and $C\le T\le m$, $1\le Y\le c_0N$ for large $N$. By Theorem~\ref{t:thin} and \eqref{hyp}, $\PP\{N_z\ge N\}\le C_0e^{-NY}+Ce^{-cmT^\gamma}$. Here $NY=N^p$, and $NT^\gamma=c_0^\gamma N^{1+2\gamma/(3+2\gamma)}=c_0^\gamma N^p$. For bounded $N$ we enlarge the constant.
+\end{proof}
+
+\section{Regular functions and descending arcs}\label{s:reg}
+In Sections~\ref{s:reg}--\ref{s:price} the numbers $D,K\ge2$ are fixed, $\cF=\cF(D,K)$, and the constants $C,c>0$ depend on $D$ and $K$.
+
+\subsection{Compactness}\label{s:compact}
+For $F$ holomorphic in $\abs\zeta<4D$ let $\norm F=\max_{\abs\zeta\le7D/2}\abs{F(\zeta)}$. By Montel's theorem every sequence in $\cF$ has a subsequence that converges locally uniformly in $\abs\zeta<4D$, with all derivatives, and the limit is in $\cF$, because the conditions in Definition~\ref{d:reg} are closed. So $\cF$ is compact with respect to $\norm\cdot$.
+
+Let $F\in\cF$ and let $q$, $\abs q\le3D$, be a zero of $G_F$. Then $F'(q)=\ov qF(q)$, and \eqref{reg} gives $\abs{F(q)}\ge c$ and $\abs{J_F(q)}\ge\frac1K$. So $q$ is a nondegenerate critical point of $U_F$, a saddle or a maximum, and at a saddle $\lambda\mu\ge c$ in \eqref{eig}, hence $\mu\ge c$ and $\lambda\ge2+c$. The differential of $G_F$ at $q$ is $h\mapsto\alpha h+\beta\ov h$ with $\abs\alpha^2-\abs\beta^2=J_F(q)$ and $\abs\alpha,\abs\beta\le C$; so $\abs{\alpha h+\beta\ov h}\ge\bigl|\abs\alpha-\abs\beta\bigr|\abs h\ge c\abs h$. As the second derivatives of $G_F$ are bounded in $\abs\zeta\le3D$, different zeros of $G_F$ in this disc have a distance of at least $c$. Hence there is a number $N_1=N_1(D,K)$ such that $U_F$ has at most $N_1$ critical points in $\abs\zeta\le3D$. If $F_n\to F$ in $\cF$, then the critical points of $U_{F_n}$ converge to those of $U_F$, and saddles converge to saddles.
+
+\subsection{Limits of descending arcs}\label{s:arcs}
+\begin{definition}\label{d:arc}
+A \emph{descending arc} of $F$ is an oriented compact arc that consists of finitely many pieces of trajectories of $X_F$, with the direction of the flow, which are joined at saddles of $U_F$.
+\end{definition}
+
+So $U_F$ decreases strictly along a descending arc. At a saddle in its interior the arc arrives with a unit tangent $\tau_-$, an eigenvector of $DX_F$ for $-\mu$, and leaves with a unit tangent $\tau_+$, an eigenvector for $\lambda$. So $\tau_+=\pm i\tau_-$.
+
+\begin{lemma}\label{l:limit}
+Let $F_n\to F$ in $\cF$, let $H$ be a compact subset of $\{\abs\zeta\le3D\}$, and let $\beta_n\subset H$ be descending arcs of $F_n$ that start at $x_n$ and end at a saddle $p_n$. Suppose that $x_n\to x$, $p_n\to p\ne x$, and that $x$ is a saddle or not a critical point of $U_F$. Then $p$ is a saddle of $U_F$, and a subsequence of $\beta_n$ converges in the Hausdorff metric to a descending arc of $F$ in $H$ from $x$ to $p$.
+\end{lemma}
+
+\begin{proof}
+By Section~\ref{s:compact} $p$ is a saddle. On $\beta_n$ we have $U_{F_n}\ge U_{F_n}(p_n)\ge-C$. So $\abs{F_n}\ge c$ on $\beta_n$, and near these arcs the fields $X_{F_n}$ converge to $X_F$ with all derivatives. Let $\beta$ be the limit of a subsequence in the Hausdorff metric. This is a compact connected set that contains $x$ and $p$.
+
+\emph{$U_F$ is injective on $\beta$.} Let $z\ne z'$ be points of $\beta$ with $U_F(z)=U_F(z')$, and let $z_n\to z$, $z'_n\to z'$, $z_n,z_n'\in\beta_n$. Choose $r<\frac12\abs{z-z'}$ such that the annulus $\frac r2\le\abs{\cdot-z}\le r$ contains no critical point of $U_F$. For large $n$ the part of $\beta_n$ between $z_n$ and $z_n'$ crosses this annulus, and there $\abs{\nabla U_{F_n}}\ge c'>0$ on it. So $\abs{U_{F_n}(z_n)-U_{F_n}(z_n')}\ge\frac12c'r$, a contradiction.
+
+Hence $U_F$ is a homeomorphism of $\beta$ onto the interval $[U_F(p),U_F(x)]$, and $\beta$ is an arc from $x$ to $p$. Let $z\in\beta$ be different from $x,p$ and not a critical point, and let $z_n\in\beta_n$, $z_n\to z$. Then $\beta_n$ contains the trajectory of $X_{F_n}$ through $z_n$ for the times $\abs t\le t_1$, where $t_1>0$ does not depend on $n$. So $\beta$ contains the trajectory of $X_F$ through $z$ for $\abs t\le t_1$. Thus $\beta$ without the finitely many critical points consists of trajectories. A critical point $z\ne x$ on $\beta$ is a limit of points of $\beta$ with larger values of $U_F$. So it is not a maximum, and it is a saddle.
+\end{proof}
+
+\subsection{Thin and short pairs}\label{s:ts}
+By the compactness of the set of all pairs $(F,s)$, where $F\in\cF$ and $s$, $\abs s\le1$, is a saddle of $U_F$, and by the theorem on local stable and unstable manifolds \cite[Theorem~2.4]{GB}, there is $r_1=r_1(D,K)\in(0,\frac19)$ such that for all these pairs: $s$ is the only critical point in $D(s,4r_1)$; $\abs F\ge c$ there; $\abs{X_F}\ge c$ for $\frac12r_1\le\abs{\zeta-s}\le3r_1$; and each of the two descending separatrices of $s$ crosses each circle $\abs{\zeta-s}=r$, $r\le3r_1$, exactly once before it leaves $D(s,3r_1)$.
+
+\begin{lemma}\label{l:thinshort}
+There are $T_0$ and $C$, depending on $D,K$, with the following property. Let $S_w$ be a $(D,K)$-regular cell, $s\in S_w$ a saddle of $U$, $\delta$ a descending separatrix of $s$ with the end $e$, and let $(s,e)$ be $T$-thin and $D$-short with $T\ge T_0$. Let $y$ be the first point of $\delta$ with $\abs{y-s}=r_1$. Then there is a point $b$ with $\abs{b-y}\le Ce^{-2T}$ whose gradient curve ends at a saddle $p$ with $U(p)<U(y)$, and the part of this curve from $b$ to $p$ is contained in $D(s,D)$.
+\end{lemma}
+
+\begin{proof}
+We use the coordinate $\zeta=\cdot-w$ and $F=f_w\in\cF$. Let $J_y$ be the arc of the level curve of $U$ through $y$ that consists of two halves of length $\ell=\ell(D,K)$ that start at $y$. If $\ell$ is small, then $J_y$ lies in $\frac12r_1<\abs{\cdot-s}<2r_1$, contains no critical points and meets $\delta$ only in $y$. Let $\Phi^t$ be the flow of $X$, and let $I'$ be an arc in $J_y\cap B(e)$. For a small number $t_1=t_1(D,K)$ the set $\{\Phi^t(x):x\in I',\,0<t<t_1\}$ is contained in $B(e)\cap D(s,1)$. As a gradient curve meets a level curve at most once and $\Phi^t$ has the Jacobian $e^{2t}$, the area of this set is
+\[
+\int_{I'}\int_0^{t_1}\abs{X(x)}e^{2t}\,dt\,\abs{dx}\ge c\abs{I'},
+\]
+where $\abs{I'}$ is the length of $I'$. Since $(s,e)$ is $T$-thin, the area is at most $\pi e^{-2T}$ by Lemma~\ref{l:area}. So $\abs{I'}\le Ce^{-2T}$, and for $T\ge T_0$ neither half of $J_y$ is contained in $B(e)$. Hence $J_y$ is an admissible arc for $(s,e)$, and the end points $b^\pm$ of the component of $J_y\cap B(e)$ that contains $y$ satisfy $\abs{b^\pm-y}\le Ce^{-2T}$. As $(s,e)$ is $D$-short, the near-connection from one of the two points $b^\pm$ is contained in $D(s,D)$; let $b$ be this point.
+\end{proof}
+
+\section{Perturbations that turn the field to one side}\label{s:turn}
+
+\subsection{The perturbation}
+Let $\cY$ be the set of all triples $(F,s,\gamma)$, where $F\in\cF$, $s$ is a saddle of $U_F$ in the closed square $[-\frac12,\frac12]^2$, and $\gamma$ is a descending arc of $F$ from $s$ to another saddle that is contained in the closed disc of radius $D$ around $s$. This disc is contained in $\abs\zeta\le D+1<3D$. With the metric $\norm{F-F'}+\abs{s-s'}+\dist_H(\gamma,\gamma')$, where $\dist_H$ is the Hausdorff distance, $\cY$ is compact by Lemma~\ref{l:limit}, because different saddles have a distance of at least $c$.
+
+By a \emph{one-sided tangent} of a descending arc at a point $\zeta$ we mean a unit tangent $\tau$ at $\zeta$ of one of the two parts of the arc before and after $\zeta$, in the direction of the flow.
+
+\begin{lemma}\label{l:phi}
+For every $(F_0,s_0,\gamma_0)\in\cY$ there is a polynomial $\phi_0$ such that
+\begin{equation}\label{phi0}
+\im\bigl(\tau\,(\phi_0/F_0)'(\zeta)\bigr)\ge\tfrac12\qquad\text{for all $\zeta\in\gamma_0$ and all one-sided tangents $\tau$ of $\gamma_0$ at $\zeta$.}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first find a continuous function $g$ on $\gamma_0$ with $\abs g=1$ and $\im(\tau g)\ge0.7$ for all one-sided tangents. Away from the saddles in the interior of $\gamma_0$ we take $g=i\ov\tau$; then $\im(\tau g)=1$. At such a saddle $q$ let $g=i\ov\omega$ with $\omega=(\tau_-+\tau_+)/\sqrt2$. As $\tau_+=\pm i\tau_-$, we have $\abs\omega=1$ and $\im(\tau_\pm g)=\re(\tau_\pm\ov\omega)=1/\sqrt2$. On short pieces of $\gamma_0$ before and after $q$ we turn $g$ continuously by the angle $\frac\pi4$ from one value to the other one.
+
+Since $\gamma_0$ is an arc, $\C\setminus\gamma_0$ is connected and $\gamma_0$ has no interior points. By Lavrentiev's theorem, a special case of Mergelyan's theorem \cite[Theorem~20.5]{Rud87}, there is a polynomial $h$ with $\abs{h-g}\le0.1$ on $\gamma_0$. Let $\Psi$ be a polynomial with $\Psi'=h$. The Taylor polynomials $\phi$ of $F_0\Psi$ at $0$ converge to $F_0\Psi$, with their derivatives, uniformly on $\abs\zeta\le3D$, and $F_0\ne0$ on $\gamma_0$. So $(\phi/F_0)'\to\Psi'=h$ uniformly on $\gamma_0$. We take for $\phi_0$ such a polynomial of high degree.
+\end{proof}
+
+\subsection{Sections, and the direction of nearby arcs}\label{s:sections}
+Fix $(F_0,s_0,\gamma_0)\in\cY$ and $\phi_0$ as in Lemma~\ref{l:phi}. Let $q_0=s_0,q_1,\dots,q_k$, $k\ge1$, be the saddles on $\gamma_0$ in their order. Let $y_0$ be the first point of $\gamma_0$ with $\abs{y_0-q_0}=\frac32r_1$, and let $y_1$ be a point of $\gamma_0$ before $q_k$ and close to $q_k$. Let $\Sigma_0$ and $\Sigma_1$ be short closed segments with the midpoints $y_0,y_1$ that are orthogonal to $\gamma_0$. They are disjoint and meet $\gamma_0$ only in their midpoints.
+
+For small $\rho>0$ let $\mathcal N_\rho$ be the closed $\rho$-neighbourhood of $\gamma_0$, and let $\mathcal U_\rho$ be the convex set of all holomorphic functions $F$ in $\abs\zeta<4D$ with $\norm{F-F_0}\le\rho$; they need not belong to $\cF$. By Section~\ref{s:compact} and the theorem on stable and unstable manifolds with parameters \cite[Theorem~2.4]{GB} the following holds for small $\rho$ and all $F\in\mathcal U_\rho$. We have $\abs F\ge c$ on $\mathcal N_\rho$. The critical points of $U_F$ in $\mathcal N_\rho$ are saddles $q_i(F)$ close to $q_i$, $0\le i\le k$. The descending separatrix of $q_0(F)$ that is close to $\gamma_0$ meets $\Sigma_0$ for the first time in a point $a(F)$; let $\delta_F$ be its part from $q_0(F)$ to $a(F)$. The ascending separatrix of $q_k(F)$ that is close to $\gamma_0$ meets $\Sigma_1$ in a point $z(F)$; let $\sigma_F$ be its part from $z(F)$ to $q_k(F)$. All these objects depend continuously on $F$, the arcs in the sense of $C^1$, and they are $C^1$ functions of $\theta$ along segments $\theta\mapsto F+\theta g$ in $\mathcal U_\rho$. The field $X_F$ crosses $\Sigma_0$ and $\Sigma_1$ only in the direction of $\gamma_0$.
+
+Let $\cB_\rho(F)$ be the set of all descending arcs of $F$ from a point $x\in\Sigma_0$ to $q_k(F)$ that are contained in $\mathcal N_\rho$. If $\rho$ is small, each of them ends with $\sigma_F$. Indeed, it arrives at $q_k(F)$ along one of the two ascending separatrices of $q_k(F)$, and the one that does not contain $\sigma_F$, followed upwards, leaves $\mathcal N_\rho$ close to $q_k$, because it starts at $q_k(F)$ in the direction opposite to $\gamma_0$.
+
+\begin{lemma}\label{l:dir}
+If $\rho$ is small, then for all $F\in\mathcal U_\rho$, $\beta\in\cB_\rho(F)$, all points $\zeta$ of $\beta$, $\delta_F$ or $\sigma_F$ and all one-sided tangents $\tau$ of this arc at $\zeta$
+\begin{equation}\label{dir}
+\im\bigl(\tau\,(\phi_0/F)'(\zeta)\bigr)\ge\tfrac14 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Otherwise there are $\rho_n\to0$, $F_n\in\mathcal U_{\rho_n}$, and points $\zeta_n$ with one-sided tangents $\tau_n$ on arcs $\beta_n$, $\delta_{F_n}$ or $\sigma_{F_n}$ such that $\im(\tau_n(\phi_0/F_n)'(\zeta_n))<\frac14$. We may assume $\zeta_n\to\zeta\in\gamma_0$ and $\tau_n\to\tau$. Then $(\phi_0/F_n)'(\zeta_n)\to Q=(\phi_0/F_0)'(\zeta)$. We show $\im(\tau Q)\ge\frac12$, which is a contradiction.
+
+If $\zeta$ is not a critical point, then $\tau_n=X_{F_n}(\zeta_n)/\abs{X_{F_n}(\zeta_n)}$ tends to the tangent of $\gamma_0$ at $\zeta$, and \eqref{phi0} applies.
+
+Let $\zeta=q_k$. Then for large $n$ the points $\zeta_n$ lie on $\sigma_{F_n}$, and $\tau$ is the tangent of $\gamma_0$ at its end point $q_k$. Let $\zeta=q_0$. An arc in $\cB_\rho(F_n)$ starts on $\Sigma_0$, and $U_{F_n}$ decreases along it, so it does not come close to $q_0$. Hence the $\zeta_n$ lie on $\delta_{F_n}$, and $\tau$ is the tangent of $\gamma_0$ at $q_0$. In both cases \eqref{phi0} applies.
+
+Let $\zeta=q_i$ with $0<i<k$, and let $\tau_\pm$ be the one-sided tangents of $\gamma_0$ at $q_i$. Then $\zeta_n\in\beta_n$. We use orthogonal coordinates $(x,y)$ with the origin $q_i(F_n)$ and with axes in the directions of the eigenvectors of $DX_{F_n}(q_i(F_n))$, chosen such that $\tau_-=(-1,0)$ and $\tau_+=(0,-1)$ in the limit $n\to\infty$. Then $X_{F_n}=(-\mu x,\lambda y)+O(x^2+y^2)$ uniformly in $n$, with $\mu,\lambda$ depending on $n$. (The orientation of these coordinates is not important.) In a small disc $V$ around $q_i(F_n)$, of fixed radius, the stable curve $\{y=O(x^2)\}$ and the unstable curve $\{x=O(y^2)\}$ of $q_i(F_n)$ bound four sectors, and a trajectory stays in its sector as long as it is in $V$. The arc $\beta_n\subset\mathcal N_{\rho_n}$ enters $V$ near the branch $x>0$ of the stable curve, and it leaves $V$ near the branch $y<0$ of the unstable curve, once for all, because $U_{F_n}$ decreases along it. So in $V$ it lies in the closed sector between these two branches, or it consists of these two branches. In this sector $x\ge-C\abs\zeta^2$ and $y\le C\abs\zeta^2$. Since $\abs{X_{F_n}}\ge c\abs\zeta$ in $V$, we get
+\[
+\frac{X_{F_n}}{\abs{X_{F_n}}}=-(\alpha,\beta')+O(\abs\zeta)\qquad\text{with }\alpha,\beta'\ge0,\ \alpha^2+\beta'^2=1 .
+\]
+Hence $\tau=\alpha\tau_-+\beta'\tau_+$ with such numbers $\alpha,\beta'$, and $\im(\tau Q)=\alpha\im(\tau_-Q)+\beta'\im(\tau_+Q)\ge\frac12(\alpha+\beta')\ge\frac12$.
+\end{proof}
+
+\subsection{The comparison lemma}\label{s:comp}
+\begin{lemma}\label{l:comp}
+Let $(F_0,s_0,\gamma_0)$, $\phi_0$, $\Sigma_0$, $\Sigma_1$ be as above. There are $\rho,c_1,c_2>0$, which depend on these data, such that the following holds for all $\eta>0$. Let $F,F'\in\mathcal U_\rho$ with $F'=F+v\phi_0+g$, $v\in\R$, and let $\beta\in\cB_\rho(F)$, $\beta'\in\cB_\rho(F')$ start in the points $x,x'\in\Sigma_0$. If $\abs{x-a(F)}\le\eta$ and $\abs{x'-a(F')}\le\eta$, then
+\begin{equation}\label{comp}
+\abs v\le\max\Bigl(\frac{2\eta}{c_1},\ \frac{\norm g}{c_2}\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+``Left'' and ``right'' are meant for a walk along $\gamma_0$ from $q_0$ to $q_k$. Let $\norm g\le c_2\abs v$ and $v\ne0$; otherwise there is nothing to prove. Exchanging $F$ and $F'$, which changes the signs of $v$ and $g$, we may assume $v>0$. For $0\le\theta\le1$ let $F_\theta=F+\theta(F'-F)\in\mathcal U_\rho$. The derivative of $X_{F_\theta}=\zeta-\ov{(F_\theta'/F_\theta)}$ with respect to $\theta$ is $-\ov{Q_\theta}$ with
+\[
+Q_\theta=\Bigl(\frac{F'-F}{F_\theta}\Bigr)'=v\Bigl(\frac{\phi_0}{F_\theta}\Bigr)'+\Bigl(\frac g{F_\theta}\Bigr)' .
+\]
+On $\mathcal N_\rho$ we have $\abs{(g/F_\theta)'}\le C\norm g$, and $(\phi_0/F_\theta)'$ differs from $(\phi_0/F)'$ by $O(\rho)$. Let $\bar Q=\int_0^1Q_\theta\,d\theta$; so $X_{F'}-X_F=-\ov{\bar Q}$. By Lemma~\ref{l:dir}, if $c_2$ and $\rho$ are small,
+\begin{equation}\label{pos}
+\im(\tau Q_\theta)\ge\tfrac18v\ \text{ for the tangents $\tau$ of $\delta_{F_\theta}$ and $\sigma_{F_\theta}$},\qquad \im(\tau\bar Q)\ge\tfrac18v\ \text{ for those of $\beta$.}
+\end{equation}
+Note that $X\wedge(-\ov Q)=\im(XQ)$. So \eqref{pos} says that the added vectors point to the left of the arcs.
+
+\emph{(i) The point $a(F')$ lies to the left of $a(F)$ on $\Sigma_0$, at a distance of at least $c_1v$.} Let $z_\theta(t)$, $t\le0$, be the trajectory of $X=X_{F_\theta}$ on $\delta_{F_\theta}$ with $z_\theta(0)=a(F_\theta)$, let $V=\partial_\theta z_\theta$ and $\omega=X\wedge V$. From $\dot V=DX\,V-\ov{Q_\theta}$, $\dot X=DX\,X$ and $\operatorname{tr}DX=2$ we get
+\begin{equation}\label{omega}
+\dot\omega=2\omega+\im(XQ_\theta).
+\end{equation}
+As $t\to-\infty$, $V$ stays bounded, because the unstable manifold depends smoothly on $\theta$, and $\abs X=O(e^{\lambda t})$ with $\lambda=\mu+2>2$. So $e^{-2t}\omega(t)\to0$, and
+\[
+\omega(0)=\int_{-\infty}^0e^{-2t}\im(XQ_\theta)\,dt\ge\frac v8\int_{-\infty}^0\abs X\,dt\ge cv ,
+\]
+since the length of $\delta_{F_\theta}$ is at least $r_1$. The vector $V(0)=\partial_\theta a(F_\theta)$ is parallel to $\Sigma_0$; so it points to the left and has a length of at least $c_1v$.
+
+\emph{(ii) The point $z(F')$ lies strictly to the right of $z(F)$ on $\Sigma_1$.} In the same way let $z_\theta(t)$, $t\ge0$, be the trajectory on $\sigma_{F_\theta}$ with $z_\theta(0)=z(F_\theta)$. Now $V$ is bounded and $X\to0$ as $t\to\infty$; so $e^{-2t}\omega(t)\to0$ and $\omega(0)=-\int_0^\infty e^{-2t}\im(XQ_\theta)\,dt<0$.
+
+\emph{(iii) The point $x'$ lies strictly to the right of $x$ on $\Sigma_0$.} By the Schoenflies theorem there is an orientation preserving homeomorphism $H$ of the plane that maps $\gamma_0$ onto $[0,1]$. If $\Sigma_0,\Sigma_1$ are short, their images meet the real axis only in $H(y_0)<H(y_1)$, and the two halves of each image lie on different sides of it. So for small $\kappa$ the strip $\abs{\im H}\le\kappa$ contains subarcs of $\Sigma_0$ and $\Sigma_1$ through $y_0$ and $y_1$ that join its two sides. Let $\mathcal Q$ be the closed Jordan domain between them in the strip. We take $\rho$ so small that $\mathcal N_\rho\subset\{\abs{\im H}<\frac12\kappa\}$ and that $\mathcal N_\rho$ meets $\Sigma_0$ and $\Sigma_1$ only in these subarcs. An arc in $\cB_\rho(F)$ or $\cB_\rho(F')$ starts on $\Sigma_0$, enters $\mathcal Q$, cannot cross $\Sigma_0$ again, and reaches $\Sigma_1$ in $z(F)$ or $z(F')$; up to there it lies in the interior of $\mathcal Q$, except for its ends. So $\beta$ divides $\mathcal Q$ into a left part $\mathcal Q_l$ and a right part.
+
+At every point $\zeta$ of $\beta$ between $x$ and $z(F)$ the vector $X_{F'}(\zeta)$ is not $0$ and points into $\mathcal Q_l$. If $\zeta$ is not a saddle of $U_F$, this follows from $X_F\wedge X_{F'}=\im(X_F\bar Q)>0$. If $\zeta$ is a saddle of $U_F$, then $X_{F'}(\zeta)=-\ov{\bar Q(\zeta)}$ and $\tau_\pm\wedge X_{F'}(\zeta)=\im(\tau_\pm\bar Q(\zeta))>0$. So this vector lies to the left of both tangents of $\beta$ at $\zeta$, that is, inside the angle of $\mathcal Q_l$ at the corner $\zeta$ of $\beta$.
+
+Suppose that $x'$ does not lie strictly to the right of $x$. Then $x'$ is in the closure of $\mathcal Q_l$, and by (ii) $z(F')$ is not. Let $\zeta$ be the last point of $\beta'$ before $z(F')$ that is in the closure of $\mathcal Q_l$. Then $\zeta\in\beta$. Since $X_{F'}(\zeta)\ne0$, $\zeta$ is not a saddle of $U_{F'}$, and $\beta'$ leaves $\zeta$ in the direction of $X_{F'}(\zeta)$, that is, into $\mathcal Q_l$. This contradicts the choice of $\zeta$.
+
+\emph{Conclusion.} Let $l$ be the coordinate on $\Sigma_0$ that measures the length and increases to the right. By (i) and (iii)
+\[
+l(x')-l(a(F'))>l(x)-l(a(F))+c_1v\ge-\eta+c_1v .
+\]
+The left side is at most $\eta$. So $v<2\eta/c_1$.
+\end{proof}
+
+The lemma does not use that the near-connections $\beta$, $\beta'$ are related to each other: they may pass the inner saddles $q_i(F)$ on different sides or at different distances.
+
+\section{Proof of Theorem~\ref{t:price}}\label{s:price}
+
+\subsection{Finitely many closed sets}\label{s:finite}
+For every element $(F_0,s_0,\gamma_0)$ of $\cY$ we fix $\phi_0$, $\Sigma_0$, $\Sigma_1$ and $\rho,c_1,c_2$ as in Lemma~\ref{l:comp}. Let $\mathcal V(F_0,s_0,\gamma_0)$ be the set of all triples $(F,s,\gamma)$, where $F\in\cF$, $\abs s\le1$ and $\gamma$ is a compact subset of $\abs\zeta\le3D$, with
+\[
+\norm{F-F_0}<\rho,\qquad\abs{s-s_0}<\rho',\qquad\dist_H(\gamma,\gamma_0)<\rho'.
+\]
+Here $\rho'\le\frac12\rho$ is a small number that is chosen in the proof of Lemma~\ref{l:cover}. As $\cY$ is compact, it is covered by finitely many of these open sets, $\mathcal V_1,\dots,\mathcal V_L$. We write $F_\alpha$, $\gamma_\alpha$, $\phi_\alpha$, $\Sigma_{0,\alpha}$, $\rho_\alpha$, $a_\alpha(F)$, $\cB_\alpha(F)$ for the data that belong to $\mathcal V_\alpha$, and $c_1,c_2$ for the smallest of the constants. For $\eta>0$ let $\mathcal E_\alpha(\eta)$ be the set of all $F\in\cF$ with $\norm{F-F_\alpha}\le\rho_\alpha$ for which there is an arc in $\cB_\alpha(F)$ whose starting point $x$ satisfies $\abs{x-a_\alpha(F)}\le\eta$.
+
+The set $\mathcal E_\alpha(\eta)$ is closed in $\cF$. Indeed, let $F_n\to F$ and let $\beta_n\in\cB_\alpha(F_n)$ start in $x_n$. By Lemma~\ref{l:limit} a subsequence of $\beta_n$ converges to a descending arc of $F$ in the closed set $\mathcal N_{\rho_\alpha}$, which starts in $\lim x_n\in\Sigma_{0,\alpha}$ and ends in $\lim q_k(F_n)=q_k(F)$. So $\{f_w\in\mathcal E_\alpha(\eta)\}$ is an event.
+
+\begin{lemma}\label{l:cover}
+There are $T_1$ and $C$, depending on $D$ and $K$, such that in the situation of Lemma~\textup{\ref{l:thinshort}} with $T\ge T_1$ the function $f_w$ belongs to $\mathcal E_\alpha(Ce^{-2T})$ for some $\alpha\in\{1,\dots,L\}$.
+\end{lemma}
+
+\begin{proof}
+Use the notation of Lemma~\ref{l:thinshort} in the coordinate $\zeta=\cdot-w$, and $F=f_w$. Let $\gamma$ be the union of the part of $\delta$ from $s$ to $y$, of the segment $[y,b]$, and of the gradient curve from $b$ to $p$ with its end point.
+
+\emph{For large $T$ the triple $(F,s,\gamma)$ belongs to some $\mathcal V_\alpha$.} Otherwise there are such triples $(F_n,s_n,\gamma_n)$ with $T_n\to\infty$ which are in none of these sets. After passing to a subsequence, $F_n\to F$ in $\cF$, $s_n\to s$, a saddle of $U_F$ in $[-\frac12,\frac12]^2$, and $y_n,b_n\to y$. By the continuity of the unstable manifold the parts of $\delta_n$ from $s_n$ to $y_n$ converge to the part of a descending separatrix of $s$ from $s$ to $y$. The point $y$ is not critical, and $\abs{p_n-y_n}\ge c$. So by Lemma~\ref{l:limit} the curves from $b_n$ to $p_n$ converge, for a subsequence, to a descending arc of $F$ from $y$ to a saddle $p\ne s$. Hence $\gamma_n$ converges to a descending arc $\gamma$ from $s$ to $p$ in the closed disc of radius $D$ around $s$, and $(F,s,\gamma)\in\cY$. This is a contradiction, since the union of the $\mathcal V_\alpha$ is an open neighbourhood of $\cY$.
+
+\emph{Conclusion.} Let $(F,s,\gamma)\in\mathcal V_\alpha$. If $\rho'$ is small, depending on $\alpha$, then $s=q_0(F)$, and the part of $\delta$ up to its first point on $\Sigma_{0,\alpha}$ is $\delta_F$. Moreover $p=q_k(F)$: the saddle $p$ is one of the $q_i(F)$, $\gamma$ has points close to the end of $\gamma_\alpha$, and $U_F(p)$ is the smallest value of $U_F$ on $\gamma$. Since $\abs{y-s}=r_1$ and $\Sigma_{0,\alpha}$ passes at a distance of about $\frac32r_1$ from $s$, the gradient curve through $b$ meets $\Sigma_{0,\alpha}$ after a bounded time in a point $x$ with $\abs{x-a_\alpha(F)}\le C\abs{b-y}\le Ce^{-2T}$. The part of this curve from $x$ to $p$ is contained in the $\rho'$-neighbourhood of $\gamma_\alpha$; so it belongs to $\cB_\alpha(F)$.
+\end{proof}
+
+\subsection{The product bound}\label{s:product}
+Every $\phi_\alpha$ is a polynomial, $\phi_\alpha=\sum_{k\le n_0}b_k^\alpha\zeta^k/\sqrt{k!}\ne0$, with $n_0$ depending on $D,K$. Let $w_1,\dots,w_m\in\Z[i]$ be $R$-separated, and fix labels $\alpha_1,\dots,\alpha_m\in\{1,\dots,L\}$. Let $e_j$ be the entire function with $(e_j)_{w_j}=\phi_{\alpha_j}$ in the notation \eqref{fw}. In the Fock space with the norm $\norm g_2^2=\frac1\pi\int\abs g^2e^{-\abs z^2}$ it has the norm $\norm{e_j}_2=\norm{b^{\alpha_j}}_2\in[c,C]$. For $\abs\zeta\le\frac72D$ and $u=w_l+\zeta-w_j$
+\[
+\abs{(e_j)_{w_l}(\zeta)}=e^{\abs\zeta^2/2}\,\abs{\phi_{\alpha_j}(u)}\,e^{-\abs u^2/2}.
+\]
+So $\norm{(e_j)_{w_l}}\le\kappa(\abs{w_j-w_l})$ with a function $\kappa(t)=C(1+t)^{n_0}\exp(-\frac12(t-4D)_+^2)$ that depends only on $D$ and $K$. We choose $R=R(D,K)$ so large that for all $R$-separated points
+\begin{equation}\label{small}
+\sum_{j\ne l}\kappa(\abs{w_j-w_l})\le\tfrac12c_2\qquad(1\le l\le m),
+\end{equation}
+and that the $e_j$ are linearly independent over $\R$; the second property follows for large $R$ from the decay of the scalar products $\langle e_i,e_j\rangle$, as in \eqref{cov}.
+
+Let $\langle f,e_j\rangle=\sum_{k\le n_0}\xi_k^{(w_j)}\ov{b_k^{\alpha_j}}$, and let $t\in\R^m$ be the vector of the coefficients of the orthogonal projection of $f$ to the real span of $e_1,\dots,e_m$ with respect to $\re\langle\cdot,\cdot\rangle$. So
+\[
+f=\sum_jt_je_j+f^\circ,\qquad t=\mathcal M^{-1}\bigl(\re\langle f,e_j\rangle\bigr)_j,\qquad\mathcal M=\bigl(\re\langle e_i,e_j\rangle\bigr)_{i,j}.
+\]
+The vector $(\re\langle f,e_j\rangle)_j$ is Gaussian with the covariance matrix $\frac12\mathcal M$. Hence $t$ and $f^\circ$ are independent, and $t$ is a Gaussian vector with the covariance matrix $\frac12\mathcal M^{-1}$ and a density at most $\pi^{-m/2}(\det\mathcal M)^{1/2}\le\prod_j\norm{e_j}_2\le C^m$, by Hadamard's inequality.
+
+Let $\eta>0$ and fix $f^\circ$. Let $\mathcal S$ be the set of all $t\in\R^m$ with $f_{w_j}\in\mathcal E_{\alpha_j}(\eta)$ for all $j$. It is closed. Let $t,t'\in\mathcal S$, and let $F_j,F_j'$ be the corresponding functions $f_{w_j}$. Then $F_j'=F_j+(t_j'-t_j)\phi_{\alpha_j}+g_j$ with
+\[
+\norm{g_j}\le\sum_{i\ne j}\abs{t_i'-t_i}\,\kappa(\abs{w_i-w_j})\le\tfrac12c_2\abs{t'-t}_\infty .
+\]
+By Lemma~\ref{l:comp}, $\abs{t_j'-t_j}\le\max(2\eta/c_1,\frac12\abs{t'-t}_\infty)$ for every $j$. Hence $\abs{t'-t}_\infty\le2\eta/c_1$. So $\mathcal S$ is contained in a cube of side $2\eta/c_1$, and
+\begin{equation}\label{prod}
+\PP\bigl\{f_{w_j}\in\mathcal E_{\alpha_j}(\eta)\text{ for all }j\le m\bigr\}\le(C\eta)^m .
+\end{equation}
+
+\begin{proof}[End of the proof of Theorem~\textup{\ref{t:price}}]
+Let $T\ge\max(T_0,T_1)$. By Lemma~\ref{l:cover} the event in Theorem~\ref{t:price} is contained in the union, over the $L^m$ choices of labels, of the events in \eqref{prod} with $\eta=Ce^{-2T}$. So its outer probability is at most $(CLe^{-2T})^m$. For $1\le T<\max(T_0,T_1)$ the bound is trivial if the constant is large.
+\end{proof}
+
+\begin{remark}\label{r:const}
+The numbers $c_1$, $c_2$ and $L$ come from compactness, and we have no bound for them in terms of $D$ and $K$. For $m=1$ and fixed $D,K$ the order $e^{-2T}$ is natural: the distance between a separatrix and a near-connection is a random variable with a bounded density.
+\end{remark}
+
+\section{Two estimates for unit cells}\label{s:cells}
+
+\subsection{Cells of low regularity}
+\begin{proposition}\label{p:irreg}
+For every $D\ge2$ there are $C_D,c_D>0$ such that for all $K\ge2$, $m\ge1$ and all different $w_1,\dots,w_m\in\Z[i]$
+\[
+\PP\{\text{no }S_{w_j}\text{ is }(D,K)\text{-regular}\}\le(C_DK^{-c_D})^m .
+\]
+\end{proposition}
+
+\begin{proof}
+Constants $C,c>0$ depend on $D$. It is enough to consider $K\ge K_0(D)$. Let $M=K^{1/20}$ and $F=f_w$. If $S_w$ is not $(D,K)$-regular, then one of the following holds:
+\begin{enumerate}
+\item[(a)] $\sup_{\abs\zeta<4D}\abs F>M$;
+\item[(b)] not (a), and $\abs F+\abs{F'}<\frac1K$ at some point with $\abs\zeta\le3D$;
+\item[(c)] not (a), and $\abs{G_F}<\frac1K$, $\abs{J_F}<\frac1K$ at some point with $\abs\zeta\le3D$.
+\end{enumerate}
+\emph{Discretization.} Suppose that (a) does not hold. By Cauchy's estimates the derivatives of $F$ up to the order $3$ are at most $CM$ in $\abs\zeta\le3D$. Let $E$ be a $\frac1K$-net of this disc with at most $CK^2$ points. In the cases (b), (c) let $\zeta_0\in E$ have a distance of at most $\frac1K$ from the point in question. In the case (b) $\abs F,\abs{G_F}\le CM/K$ at $\zeta_0$. In the case (c) $\abs{G_F}\le CM/K$ and $\abs{J_F}\le CM^2/K$ at $\zeta_0$. By \eqref{coef} we get for the variables $\xi_k=\xi_k^{(w+\zeta_0)}$
+\begin{equation}\label{bc}
+\abs{\xi_0},\abs{\xi_1}\le\frac{CM}K,\qquad\text{or}\qquad \abs{\xi_1}\le\frac{CM}K\ \text{ and }\ \bigl|2\abs{\xi_2}^2-\abs{\xi_0}^2\bigr|\le\frac{CM^2}K .
+\end{equation}
+If the $\xi_k$ are replaced by $\sqrt{3/2}\,g_k$ with independent standard complex Gaussian $g_k$, these events have probabilities at most $C(M/K)^4$ and $C(M/K)^2M^2/K$, because $\abs{g_0}^2$ has a bounded density and is independent of $g_1,g_2$. Both numbers are at most $CM^4K^{-3}$.
+
+\emph{Separated points.} Let $w_1,\dots,w_n$ be $(R_2+6D)$-separated, with $R_2$ from Lemma~\ref{l:dens}. For a set $B$ of indices, Lemma~\ref{l:dens} and a union bound over the points $\zeta_0$ for each $j\in B$ show that (b) or (c) holds for all $j\in B$ with a probability of at most $(CK^2\cdot M^4K^{-3})^{\abs B}=(CK^{-4/5})^{\abs B}$. By Lemma~\ref{l:large} with $r=4D$, (a) holds for all $j$ in a set $A$ of indices with a probability of at most $\exp(-cM^2\abs A)\le(CK^{-4/5})^{\abs A}$, if $K_0$ is large. If all $n$ cells are not regular, then for some $A$ the indices in $A$ satisfy (a) and the others (b) or (c), and one of the two sets has at least $\frac n2$ elements. So
+\[
+\PP\{\text{no }S_{w_j},\ j\le n,\text{ is }(D,K)\text{-regular}\}\le2^{n+1}(CK^{-4/5})^{n/2}\le(CK^{-2/5})^n .
+\]
+\emph{General points.} Let $q\ge R_2+6D$ be an integer. Then $w_1,\dots,w_m$ contain a $(R_2+6D)$-separated subset with $n\ge m/q^2$ elements, and the claim follows with $c_D=2/(5q^2)$; if $CK^{-2/5}>1$, it is trivial for a large $C_D$.
+\end{proof}
+
+\subsection{The number of critical points in a cell}
+For $w\in\Z[i]$ let $\nu_w$ be the number of critical points of $U$ in $S_w$.
+
+\begin{proposition}\label{p:crit}
+For every $\beta>0$ there is $C_\beta$ such that $\EE\exp\bigl(\beta\sum_{j\le m}\nu_{w_j}\bigr)\le C_\beta^m$ for all $m\ge1$ and all different $w_1,\dots,w_m\in\Z[i]$.
+\end{proposition}
+
+The deterministic part of the proof is the following lemma. Let $S=[-\frac12,\frac12)^2$.
+
+\begin{lemma}\label{l:count}
+There is an absolute constant $c_3\in(0,1)$ with the following property. Let $r\ge4$, $M\ge1$, let $F$ be holomorphic with $\abs F\le M$ in $\abs\zeta<r$, let $d\ge2$, and suppose that the Taylor polynomial $P$ of $F$ at $0$ of degree $d$ has the exact degree $d$ and simple zeros. Let $0<\kappa\le1$ and
+\begin{equation}\label{epsd}
+8M(d+2)\Bigl(\frac2r\Bigr)^{d+1}<\frac{c_3\kappa^2}{M^3}.
+\end{equation}
+If $\abs{J_F}\ge\kappa$ at all zeros of $G_F$ in $S$, then $G_F$ has at most $5d-5$ zeros in $S$.
+\end{lemma}
+
+\begin{proof}
+By Cauchy's estimates the derivatives of $F$ up to the order $3$ are at most $6M$ in $\abs\zeta\le2$, and the Taylor coefficients of order $k$ are at most $Mr^{-k}$. So for $\abs\zeta\le2$ we have $\abs{F-P}\le2M(2/r)^{d+1}$ and $\abs{F'-P'}\le M(d+2)(2/r)^{d+1}$. Hence $\abs{G_F-G_P}\le\eps$, where $\eps$ is the left side of \eqref{epsd}.
+
+Let $p\in S$ be a zero of $G_F$. The differential of $G_F$ at $p$ is $h\mapsto\alpha h+\beta\ov h$ with $\alpha=F''(p)-\ov pF'(p)$ and $\beta=-F(p)$. So it stretches every vector at least by the factor $\bigl|\abs\alpha-\abs\beta\bigr|=\abs{J_F(p)}/(\abs\alpha+\abs\beta)\ge\kappa/(20M)$. The second derivatives of $G_F$ are at most $CM$. So there is $\rho=c\kappa/M^2\le\frac12$ with $\abs{G_F(p+h)}\ge\frac{\kappa\abs h}{40M}$ for $\abs h\le\rho$. Hence $p$ is the only zero in $D(p,\rho)$, the discs $D(p,\frac12\rho)$ of different zeros $p\in S$ are disjoint, and $\abs{G_F}\ge c_3\kappa^2/M^3>\eps$ on $\abs h=\frac12\rho$; this defines $c_3$. So the functions $G_F+\theta(G_P-G_F)$, $0\le\theta\le1$, have no zeros on this circle. The degree of $G_F$ on it is the sign of $J_F(p)$. Therefore $G_P$ has a zero in $D(p,\frac12\rho)$. Thus $G_F$ has at most as many zeros in $S$ as $G_P$ has in $\C$.
+
+At a zero $\zeta$ of $G_P=P'-\ov\zeta P$ we have $P(\zeta)\ne0$; otherwise $P'(\zeta)=0$, too, but the zeros of $P$ are simple. So $\ov\zeta=P'(\zeta)/P(\zeta)$. The polynomials $P'$ and $P$ are relatively prime and the larger degree is $d$. By the theorem of Khavinson and Neumann \cite[Theorem~1]{KN06} this equation has at most $5d-5$ solutions.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\textup{\ref{p:crit}}]
+Let $R_0=R_2+2$ with $R_2$ from Lemma~\ref{l:dens}. We first show: \emph{for every $b>0$ there is $C'_b$ such that for all $R_0$-separated $w_1,\dots,w_m\in\Z[i]$ and all integers $n_j\ge0$}
+\begin{equation}\label{tailnu}
+\PP\{\nu_{w_j}\ge n_j\text{ for all }j\le m\}\le\prod_{j\le m}C'_be^{-2bn_j}.
+\end{equation}
+Fix $b$; constants $C$ may depend on $b$. We choose in this order $r=\max(4,2e^{60b})$; then $B\ge\max(1,2A_r)$ with $B^2\ge16bL_r^2$, where $A_r,L_r$ are from Lemma~\ref{l:large}; and then a large integer $n_*=n_*(b)$. For $n_j\ge n_*$ let $M_j=Bn_j^{1/2}$, $d_j=\lfloor n_j/5\rfloor$, and let $\kappa_j>0$ be defined by
+\[
+\frac{c_3\kappa_j^2}{M_j^3}=16M_j(d_j+2)\Bigl(\frac2r\Bigr)^{d_j+1}.
+\]
+As $d_j+1>\frac15n_j$, we have $\kappa_j\le Cn_j^{3/2}(2/r)^{n_j/10}\le1$ for large $n_*$.
+
+Suppose that $\nu_{w_j}\ge n_j\ge n_*$, and let $F=f_{w_j}$. By (E1) Lemma~\ref{l:count} can be applied, and $5d_j-5<n_j$. So one of the following holds:
+\begin{enumerate}
+\item[(a)] $\sup_{\abs\zeta<r}\abs F>M_j$;
+\item[(b)] not (a), and $G_F$ has a zero $p\in S$ with $\abs{J_F(p)}<\kappa_j$.
+\end{enumerate}
+In the case (b) let $\zeta_0$ be a point with $\abs{\zeta_0-p}\le h_j=\kappa_j/M_j^2$ in an $h_j$-net $E_j$ of the closure of $S$ with at most $Ch_j^{-2}$ points. Then $\abs{G_F(\zeta_0)}\le CM_jh_j=C\kappa_j/M_j$ and $\abs{J_F(\zeta_0)}\le\kappa_j+CM_j^2h_j\le C\kappa_j$, and by \eqref{coef}, as in \eqref{bc}, $\abs{\xi_1}\le C\kappa_j/M_j$ and $\bigl|2\abs{\xi_2}^2-\abs{\xi_0}^2\bigr|\le C\kappa_j$ for $\xi_k=\xi_k^{(w_j+\zeta_0)}$. By Lemma~\ref{l:dens} and a union bound over the nets, (b) holds for all $j$ in a set $B'$ of indices with a probability of at most
+\[
+\prod_{j\in B'}C\,\frac{M_j^4}{\kappa_j^2}\Bigl(\frac{\kappa_j}{M_j}\Bigr)^2\kappa_j=\prod_{j\in B'}CM_j^2\kappa_j .
+\]
+By Lemma~\ref{l:large}, since $M_j\ge2A_r$, (a) holds for all $j$ in a set $A$ of indices with a probability of at most $\exp(-\sum_{j\in A}M_j^2/(4L_r^2))$.
+
+Let $I$ be the set of all $j$ with $n_j\ge n_*$. We sum over the subsets $A$ of $I$ and use $\PP(\mathcal X\cap\mathcal Y)\le(\PP(\mathcal X)\PP(\mathcal Y))^{1/2}$:
+\[
+\PP\{\nu_{w_j}\ge n_j\text{ for all }j\}\le\sum_{A\subset I}\ \prod_{j\in A}\exp\Bigl(-\frac{B^2n_j}{8L_r^2}\Bigr)\prod_{j\in I\setminus A}\bigl(CM_j^2\kappa_j\bigr)^{1/2}.
+\]
+The first factors are at most $e^{-2bn_j}$. The second ones are at most $Cn_j^{5/4}(2/r)^{n_j/20}\le Cn_j^{5/4}e^{-3bn_j}\le C''e^{-2bn_j}$ with some $C''\ge1$. So the sum is at most $\prod_{j\in I}2C''e^{-2bn_j}$. For $j\notin I$ we use $1\le e^{2bn_*}e^{-2bn_j}$. This proves \eqref{tailnu}.
+
+By \eqref{tailnu}, for $R_0$-separated points $\EE\exp(b\sum_j\nu_{w_j})\le\sum_{(n_j)}\prod_jC'_be^{-bn_j}=\bigl(C'_b/(1-e^{-b})\bigr)^m$. In general the points $w_j$ belong to at most $q^2$ classes that are $R_0$-separated, where $q\ge R_0$ is a fixed integer. By H\"older's inequality with $q^2$ factors the proposition follows from the special case with $b=\beta q^2$.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{t:tame} and~\ref{t:never}}\label{s:final}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:tame}}]
+Constants depend on $D$ and $K$. It is enough to consider large $N$. Let $Y=N^{2/5}$ and $T=c_0(N/Y)^{2/3}=c_0N^{2/5}$. Let $N_z^{D,K}\ge N$, and let $b_k,s_k$, $k\le N$, be as in the definition of this number. As $N_z\ge N$, Theorem~\ref{t:thin} applies: outside an event of outer probability at most $C_0e^{-N^{7/5}}$ all $s_k$ lie in $D(z,N^2)$, and for at least $\frac34N$ of the $k$ there is $e_k\in\{a_z,b_k\}$ such that $(s_k,e_k)$ is $T$-thin. This pair is $D$-short, and $s_k$ lies in a $(D,K)$-regular cell. A regular cell contains at most $N_1$ critical points (Section~\ref{s:compact}). So there are at least $\frac{3N}{4N_1}$ different regular cells $S_w$ with $\abs{w-z}\le N^2+1$ that contain a saddle with a $T$-thin and $D$-short pair. With $R$ from Theorem~\ref{t:price} we can choose $m=\lceil cN\rceil$ of them whose points $w$ are $R$-separated. There are at most $(CN^4)^m$ choices of such points. By Theorem~\ref{t:price}
+\[
+\PP^*\{N_z^{D,K}\ge N\}\le C_0e^{-N^{7/5}}+(CN^4)^m(Ce^{-2T})^m\le C\exp(-cN^{7/5}),
+\]
+because $mT\ge cN^{7/5}$ and $\log N$ is small compared with $T$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:never}}]
+Fix $D,A,\theta$. The constants are chosen in the following order: $R_1$ from Proposition~\ref{p:chains} for $A'=A+1$; then $\beta$; then $\varrho$; then $K$; then $R$ from Theorem~\ref{t:price} for $D,K$; then $N_0$. Only $N\ge N_0\ge50$ have to be considered.
+
+\emph{The places.} Outside an event of outer probability at most $Ce^{-A'N}$ the conclusion of Proposition~\ref{p:chains} holds. Let $N_z\ge N$, and let $b_k,s_k$, $k\le N$, be as in \eqref{choice}. The set $V$ of all $u\in\Z[i]$ for which $\Gamma$ meets the $R_1$-cell of $u$ contains $0$, is connected (see the proof of Proposition~\ref{p:chains}) and has fewer than $N$ elements. So there are at most $e^{5N}N$ possible sets $V$. For given $V$ let $W(V)$ be the set of all $w\in\Z[i]$ such that $S_w$ meets one of these $R_1$-cells; then $\abs{W(V)}\le(R_1+2)^2N$. Hence the number of pairs $(V,W')$ with $W'\subset W(V)$ is at most $e^{C_2N}$, where $C_2$ depends only on $A$. All $s_k$ lie in cells $S_w$ with $w\in W(V)$.
+
+\emph{Two more exceptional events.} (1) Let $\beta=2(A'+C_2+1)/\theta$, and choose $\varrho\in(0,1]$ with $\varrho\log C_\beta\le1$, where $C_\beta\ge1$ is from Proposition~\ref{p:crit}. For a fixed set $W'$ with $\abs{W'}\le\varrho N$ this proposition and Chebyshev's inequality give
+\[
+\PP\Bigl\{\sum_{w\in W'}\nu_w\ge\tfrac12\theta N\Bigr\}\le C_\beta^{\varrho N}e^{-\beta\theta N/2}\le e^{N-(A'+C_2+1)N}.
+\]
+So outside an event of probability at most $e^{-A'N}$ the following holds: for all $V$ and all $W'\subset W(V)$ with $\abs{W'}\le\varrho N$ the cells of $W'$ contain fewer than $\frac12\theta N$ critical points.
+
+(2) By Proposition~\ref{p:irreg} we can choose $K$, depending on $D,A,\varrho$, such that for every $W'$ with $\abs{W'}\ge\varrho N$ no cell of $W'$ is $(D,K)$-regular with a probability of at most $(C_DK^{-c_D})^{\varrho N}\le e^{-(A'+C_2)N}$. So outside an event of probability at most $e^{-A'N}$ for all $V$ the set $W(V)$ has fewer than $\varrho N$ cells that are not $(D,K)$-regular.
+
+\emph{Counting.} Suppose that the event in the theorem occurs, but none of the three exceptional events. Let $\mathcal K$ be the set of the at least $\theta N$ indices $k$ for which there is an $e\in\{a_z,b_k\}$ such that $(s_k,e)$ is $T$-thin and $D$-short. The saddles $s_k$ are different. By (2) and (1), fewer than $\frac12\theta N$ of the $s_k$, $k\in\mathcal K$, lie in cells that are not regular. So at least $\frac12\theta N$ of them lie in regular cells of $W(V)$, and by (1) these are more than $\varrho N$ different cells. With $q=\lceil R\rceil$ there are $m=\lceil\varrho N/q^2\rceil$ of these cells whose points $w$ are $R$-separated. By Theorem~\ref{t:price} and a union bound over $V$ and the set of these $m$ cells, this has an outer probability of at most
+\[
+e^{C_2N}(Ce^{-2T})^m\le\exp\Bigl(C_2N-\frac{\varrho N}{q^2}(2T-C)\Bigr)\qquad\text{if }2T\ge C .
+\]
+Since $T=c_0(N/A)^{2/3}\to\infty$ and $C_2,\varrho,q,C$ do not depend on $N$, this is at most $e^{-A'N}$ for $N\ge N_0$. Altogether the outer probability in the theorem is at most $Ce^{-A'N}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{c:cheap}}]
+Let $N\in\mathcal N$ be large; then $1\le A+1\le c_0N$. We may assume $\theta\le\frac34$. By Theorem~\ref{t:thin} with $Y=A+1$, outside an event of outer probability at most $C_0e^{-(A+1)N}$, $N_z\ge N$ implies for every choice \eqref{choice} that at least $\frac34N$ of the $k$ have an $e_k\in\{a_z,b_k\}$ such that $(s_k,e_k)$ is $T$-thin. By Theorem~\ref{t:never} with $A+1$ in place of $A$, outside an event of outer probability at most $Ce^{-(A+1)N}$, for every choice fewer than $\theta N$ of these pairs are $D$-short. We divide by $\PP\{N_z\ge N\}\ge e^{-AN}$: given $N_z\ge N$, the exceptional events have a conditional outer probability of at most $Ce^{-N}$.
+\end{proof}
+
+\section*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{BLM13} S.~Boucheron, G.~Lugosi, P.~Massart, \emph{Concentration inequalities. A nonasymptotic theory of independence}, Oxford University Press, Oxford, 2013, doi:10.1093/acprof:oso/9780199535255.001.0001.
+\bibitem{GB} Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of the Gaussian entire function potential}, preprint, 2026.
+\bibitem{BT} Curated by Paata Ivanisvili, \emph{Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential}, preprint, 2026.
+\bibitem{AT} Curated by Paata Ivanisvili, \emph{Tail estimates for the basins of the gradient flow of a Gaussian entire function}, preprint, 2026.
+\bibitem{KN06} D.~Khavinson, G.~Neumann, \emph{On the number of zeros of certain rational harmonic functions}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{134} (2006), no.~4, 1077--1085, doi:10.1090/S0002-9939-05-08058-5, arXiv:math/0401188.
+\bibitem{NSV07} F.~Nazarov, M.~Sodin, A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\ Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935, doi:10.1007/s00039-007-0613-z; theorem numbers as in arXiv:math/0510654v3.
+\bibitem{Rud87} W.~Rudin, \emph{Real and complex analysis}, third edition, McGraw-Hill, New York, 1987.
+\end{thebibliography}
+
+\end{document}
