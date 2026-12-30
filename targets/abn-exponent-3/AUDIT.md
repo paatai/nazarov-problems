@@ -26,7 +26,7 @@ Text: `constructor_A.md`, md5 204960d71172b278ae9ba6470fc83860. T = |S||Σ′|; 
 | `blind_reconstruction_A.md` | 81e0d8fd3e4d0be334f9a753488cf526 | blind reconstruction, level 1 (00:51–01:09 PT) |
 | `code_A/`, `code_audit_A/`, `code_blind_A/` | | programs, evidence only |
 
-## Which proof is printed (paper `paper/abn-short-intervals`, version 1.0; notation there: E for S)
+## Which proof is printed (paper `paper/abn-short-intervals`, versions 1.0 and 1.1, with the same numbers; notation there: E for S)
 
 | Statement | Proof in the paper | Source |
 |---|---|---|
