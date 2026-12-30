@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+kappa 0.200 h 0.100 N 51: min margins 1.02e-03 0.00e+00 0.00e+00 0.00e+00 ; max(y+ - y-) 0.0040 ; last positive diagonal point: y- 2.000, y 2.000 ; y+ > h^2: 1.875
+kappa 0.200 h 0.050 N 129: min margins 3.14e-04 0.00e+00 0.00e+00 0.00e+00 ; max(y+ - y-) 0.0017 ; last positive diagonal point: y- 2.000, y 2.000 ; y+ > h^2: 1.875
+kappa 0.750 h 0.050 N 176: min margins 2.98e-04 0.00e+00 0.00e+00 0.00e+00 ; max(y+ - y-) 0.0200 ; last positive diagonal point: y- 2.333, y 2.500 ; y+ > h^2: 2.500

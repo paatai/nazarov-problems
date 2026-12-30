@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Q=3.0000 n=165 N=195 levels=92 B=11.453125 delta=1.29700e-04 eps=7.629e-06
+hull in p lowers the file values by at most 2.18e-07; eta*max(xi)/eps=0.630 (<1)
+(K0)-(K5): 0 failures; smallest slack (K1) 1.52e-12 (K3) 8.55e-08 (K4) 1.39e-05; largest slope of Phi in q 2.003381
+outer nodes: largest interpolation error of the extension 6.859e-04
+(K6): 1068483 boxes, 444631 by contact; vertices: 26116 by contact, 616919 by numbers; smallest slack 0.00e+00, smallest (sqrt r0+sqrt r1)^2-E 9.77e-08; failures so far 0
+BOUND: c1=7.67187500, p_k=2.5177e-04, theta=0.073958, delta=1.29700e-04  ==>  C(3.0000) <= 7.711651
+ALL CONDITIONS VERIFIED (0 failures) in exact rational arithmetic

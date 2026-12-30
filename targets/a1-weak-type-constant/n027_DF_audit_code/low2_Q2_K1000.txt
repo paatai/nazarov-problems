@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+grid points 402  anchors on the grid: True
+n 402 K 1000 sweeps 104581 last positive diagonal point 4.57144
+own values: min slack in (3) 7.216e-08, violated anchors 0 of 104, c = 4.5716772555
+own value minus certificate value: min 5.771e-13 max 9.469e-12

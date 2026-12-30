@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+rtest4 on certificate A (Q = 2), 1500000 random points, seed 7 (raw data before the final shift; evidence, not part of the proof)
+concavity of W_k     min slack -6.7e-16
+jump (K6)            min slack -3.3e-16
+splitting, w_i<=Q    min slack  1.7e-10
+splitting, w_1>Q     min slack  3.6e-08
+obstacle             min slack  1.4e-08

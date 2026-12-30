@@ -1,0 +1,24 @@
+Curated by Paata Ivanisvili
+lower Q=2 K=80 n=480 B=12 sweeps=1960 first zero on the diagonal near 4.5250  D: 2.0000 1.2061 0.6731 0.2982 0.0595 -0.0000 -0.0000 -0.0000 -0.0000 -0.0000 -0.0000 -0.0000 -0.0000 
+upper Q=2 K=80 n=480 B=12 sweeps=1972 first zero on the diagonal near 12.0250  D: 2.0000 1.2081 0.6786 0.3080 0.0757 0.0125 0.0125 0.0125 0.0125 0.0125 0.0125 0.0125 0.0125 
+
+real	1m18.270s
+user	1m6.423s
+sys	0m0.938s
+largest upper-lower on the plane, p=0: 0.02325665114989021  C (lower recursion) about 4.525
+(1): min over c of D_lower - bound (C=4.56): -1.4784884296112638e-05  at c = 4.525
+   c/C=0.252 D in [1.11359,1.11606] bound 0.24782
+   c/C=0.499 D in [0.55600,0.56258] bound 0.08624
+   c/C=0.800 D in [0.12705,0.14072] bound 0.01109
+   c/C=0.899 D in [0.04362,0.06099] bound 0.00268
+   c/C=0.948 D in [0.01415,0.03209] bound 0.00068
+(8) min slack: -0.0031102291928051377 1.9184407046290985e-06
+step1 min slack 0.000016  cases 200000
+e4 min slack 0.002383  cases 155341
+e5 min slack 0.002360  cases 139831
+e6 min slack 0.004980  cases 157658
+e7 min slack 0.005505  cases 83692
+VL min slack 0.000785  cases 154665
+(9) min slack 9.421890171182334e-07
+cases 1061344 rho in (0,1): True True  min lam'-lam 3.40e-07  min of convexity slack -1.05e-15
+L/A - lower bound: min 0.00000, cases 99569

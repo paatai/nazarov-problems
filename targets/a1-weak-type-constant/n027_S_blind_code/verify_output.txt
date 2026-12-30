@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+Output of: gn2 2 14 160 60 -1 600 ; gn2 2 14 320 60 -1 1200 ; verify.py N g.bin 14 (d = 1, Q = 2)
+grid N=160, vertex C ~ 4.550
+supermodularity: min 3.2e-04
+monotone along diagonals: min 0.0e+00  D convex: min 0.0e+00
+p/zeta nonincreasing: max increase -1.2e-03  p nondecreasing: min 9.0e-04
+affine in a on [C,b]: max error 8.4e-15
+ray-convexity on multiples of grid points: min second difference -3.38e-14 at z= (0.5249999999999999, 1.4)
+grid N=320, vertex C ~ 4.594
+supermodularity: min 7.9e-05
+monotone along diagonals: min 0.0e+00  D convex: min -8.2e-05
+p/zeta nonincreasing: max increase -6.8e-04  p nondecreasing: min 4.5e-04
+affine in a on [C,b]: max error 1.8e-14
+ray-convexity on multiples of grid points: min second difference -8.24e-05 at z= (0.04375, 0.04375)

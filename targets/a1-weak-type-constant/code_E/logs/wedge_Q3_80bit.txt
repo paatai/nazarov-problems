@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Q=3.0000 n=458 N=484 levels=221 B=11.279297 delta=5.23842e-06 eps=2.384e-07 wedge from c=7.55078125 (index 385)
+hull in p lowers the file values by at most 2.26e-07; eta*max(xi)/eps=0.582 (<1)
+(K7) checked: 0 failures so far, smallest E_j 5.25e-08
+(K0)-(K5): 0 failures; smallest slack (K1) 3.39e-13 (K3) 1.30e-09 (K4) 3.74e-07; largest slope of Phi in q 2.000229
+outer nodes: largest interpolation error of the extension 8.804e-04
+(K6): 38645023 boxes, 22160436 by contact; vertices: 345061 by contact, 16436109 by numbers; smallest slack 2.49e-09, smallest (sqrt r0+sqrt r1)^2-E 7.69e-10; failures so far 0
+BOUND: c1=7.52148438, p_k=1.2670e-05, theta=0.026532, delta=5.23842e-06  ==>  C(3.0000) <= 7.526565
+ALL CONDITIONS VERIFIED (0 failures)

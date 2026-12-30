@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Q=2, C=4.560: min over c of U(c,c,Q)/[(Q/2)(1-sqrt(c/C))^2] = 2.00 (must be >= 1)
+(4): 43695 points, 1 negative with every 4th level (min -8.02e-04); the 400 smallest margins with all levels: min = 1.64e-03
+V<=L in the quadrant: 43695 points, 0 negative with every 4th level (min 1.79e-03); the 400 smallest margins with all levels: min = 1.79e-03
+(5): min(right-left) = 1.04e-02;  (7): min(L-left) = 2.43e-02  (5761 splittings that leave the quadrant)
+Q=1.2, C=2.470: min over c of U(c,c,Q)/[(Q/2)(1-sqrt(c/C))^2] = 2.00 (must be >= 1)
+(4): 34571 points, 0 negative with every 4th level (min 7.87e-04); the 400 smallest margins with all levels: min = 9.31e-04
+V<=L in the quadrant: 34492 points, 0 negative with every 4th level (min 2.84e-04); the 400 smallest margins with all levels: min = 2.84e-04
+(5): min(right-left) = 3.36e-03;  (7): min(L-left) = 6.00e-03  (3834 splittings that leave the quadrant)

@@ -1,0 +1,30 @@
+Curated by Paata Ivanisvili
+== upper 2 20 0.1 20 0 4.4
+Q=2 L=20 h=0.1 P=20 cbar=0 b*=4.4 : C_1 <= b*, iterations 190, last change 9.9e-14, fh(2Q,b*)=0.00e+00, K0=0.014329, fh(3,3)=0.189631
+   at b = b*: slope in a at 2Q- is 4.784e-02, needed 1.827e-03
+   largest violation: concavity/boundary 8.9e-14, gluing at a=2Q 1.8e-16, X-table 3.6e-15, jumps 0.0e+00
+== upper 2 12 0.05 20 4.4 4.2
+Q=2 L=12 h=0.05 P=20 cbar=4.4 b*=4.2 : C_1 <= b*, iterations 267, last change 9.5e-14, fh(2Q,b*)=0.00e+00, K0=0.013141, fh(3,3)=0.183744
+   at b = b*: slope in a at 2Q- is 1.785e-02, needed 9.267e-04
+   largest violation: concavity/boundary 9.0e-14, gluing at a=2Q 3.1e-16, X-table 1.8e-15, jumps 0.0e+00
+== upper 2 12 0.05 20 4.2 4.15
+Q=2 L=12 h=0.05 P=20 cbar=4.2 b*=4.15 : C_1 <= b*, iterations 287, last change 9.8e-14, fh(2Q,b*)=0.00e+00, K0=0.013421, fh(3,3)=0.183581
+   at b = b*: slope in a at 2Q- is 9.804e-03, needed 1.017e-03
+   largest violation: concavity/boundary 9.4e-14, gluing at a=2Q 2.1e-16, X-table 1.8e-15, jumps 0.0e+00
+== upper 2 9 0.025 20 4.15 4.125
+Q=2 L=9 h=0.025 P=20 cbar=4.15 b*=4.125 : C_1 <= b*, iterations 414, last change 9.7e-14, fh(2Q,b*)=0.00e+00, K0=0.015096, fh(3,3)=0.182276
+   at b = b*: slope in a at 2Q- is 3.679e-03, needed 2.787e-04
+   largest violation: concavity/boundary 9.4e-14, gluing at a=2Q 1.8e-16, X-table 1.8e-15, jumps 0.0e+00
+== upper 2 9 0.02 20 4.125 4.1
+Q=2 L=9 h=0.02 P=20 cbar=4.125 b*=4.1 : C_1 <= b*, iterations 467, last change 9.9e-14, fh(2Q,b*)=0.00e+00, K0=0.014882, fh(3,3)=0.181655
+   at b = b*: slope in a at 2Q- is 1.591e-04, needed 1.366e-04
+   largest violation: concavity/boundary 9.7e-14, gluing at a=2Q 2.7e-16, X-table 1.3e-15, jumps 0.0e+00
+== lower 2 6 120 80
+h_0(2,2)=0.58578644
+lower bound for G_1 n=1 last positive c=4.100 sqrt-extrapolated zero=4.1337  g(2,2)=0.639979 g(3,3)=0.217674 g(2,3)=0.365898
+  G_1(4.0000,4.0000) >= 3.254e-03
+  G_1(4.0500,4.0500) >= 1.264e-03
+  G_1(4.1000,4.1000) >= 1.791e-04
+  G_1(4.1500,4.1500) >= 0.000e+00
+  G_1(4.2000,4.2000) >= 0.000e+00
+  G_1(4.2500,4.2500) >= 0.000e+00
