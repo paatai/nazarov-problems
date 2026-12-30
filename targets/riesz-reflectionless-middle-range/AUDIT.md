@@ -181,3 +181,7 @@ Text R11 ready: 11:53. Hostile audit: 11:59 to 13:23. Blind reconstruction: 12:0
 ## Status
 
 N052 and N047: `partial`, unchanged. For d = 3 the open range is now 7/5 + ε₀ ≤ s ≤ 2 − η(3). Two further texts of the constructor have no hostile audit and no blind reconstruction yet, and they are not a part of this record: R12 (up to s = 1.45, with another kind of certificate; delivered at 13:11 PT) and R13 (up to s = 1.471; delivered at 13:35 PT).
+
+## Recorded (Part II)
+
+14:34 PT, 30 December 2026. Part II was published in commit 9d5132c28 (14:32 PT), with the draft paper `reflectionless-middle-range`. Entered: `problems.yaml` (N052, N047), `catalog/openness/B_riesz.md` (P092-Q2, P118-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in `STATUS.md` of `reflectionless-below-codimension-one`, `reflectionless-near-integers`, `riesz-max-principle` and `riesz-max-principle-integers`. N052 and N047 stay **partial**; no count changed.

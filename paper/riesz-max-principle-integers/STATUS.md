@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 14:32 PT: note on a later paper; this paper stays FINAL, `main.tex` and `main.pdf` are unchanged.** For d = 3 Question 1.2(a) of Jaye and Nazarov is now answered with yes for all 1 < s < 7/5 + ε₀, with some ε₀ > 0 that is not explicit (computer-assisted; `paper/reflectionless-middle-range`, draft of 30 December 2026; `targets/riesz-reflectionless-middle-range/AUDIT.md`, Part II; sheet N052, Theorem VI). So the maximum principle of Eiderman and Nazarov holds for d = 3 and 1 ≤ s < 7/5 + ε₀ (sheet N047, fifth Theorem). The list of the known cases in the introduction of this paper is longer by this interval.
+
 *The maximum principle for Riesz transforms of integer order*. Version 1.1, 30 December 2026, 07:05 PT. Problems N047 (stays partial) and N052, part (a) (one restriction).
 
 | | |

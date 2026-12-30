@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 14:32 PT: note on a later paper; this paper stays FINAL, `main.tex` and `main.pdf` are unchanged.** For d = 3 Question 1.2(a) of Jaye and Nazarov is now answered with yes for all 1 < s < 7/5 + ε₀, with some ε₀ > 0 that is not explicit (computer-assisted; `paper/reflectionless-middle-range`, draft of 30 December 2026; `targets/riesz-reflectionless-middle-range/AUDIT.md`, Part II; sheet N052, Theorem VI). The list of the open non-integer s in this paper is shorter for d = 3 by this interval; for d ≥ 4 nothing changes.
+
 "Reflectionless measures for Riesz transforms of dimension slightly larger than an integer". **Version 1.1**, built 30 December 2026, 02:18 PT (audited draft: version 1, 30 December 2026, 01:30 PT). This file: 30 December 2026, 02:19 PT. Problems N052, part (a), and N047; both stay partial.
 
 | | |
