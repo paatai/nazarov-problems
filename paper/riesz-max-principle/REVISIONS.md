@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/riesz-max-principle
 
 ## Revision 1 (2026-12-08, about 02:25 UTC), after paper audits 1 and 2 (both PASS WITH FIXES)
@@ -41,3 +43,23 @@ Reason: the David–Semmes problem N046 is solved in the literature; N045 is sol
 5. Version line "Version 1.1, 22 December 2026" on the first page.
 
 md5: `main.tex` d45f5bf1b5b4b7c8e22a0d8bcdee7516, `main.pdf` 2b86d6793a4ac13b2aa06b28746adb2b. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 2 (15:05 PT, 29 December 2026): the maximum principle for s = 1 in every dimension
+
+Reason: target `riesz-reflectionless-additions`, Part A (hostile audit and blind reconstruction passed; `targets/riesz-reflectionless-additions/AUDIT.md`). All numbers of theorems, equations, problems and sections of version 1.1 are unchanged (checked with the label files of both versions: 57 old labels, no change).
+
+New:
+1. **Theorem F** in Section 1.3 (the case s = 1: density bound, C*(d,1) < ∞ for every d ≥ 2, and the same constant for all measures with ν(B(x,r)) ≤ Λr^β, β > 1), with one paragraph after it.
+2. **Section 9**, "The case s = 1 in every dimension" (Theorem 9.1, Lemmas 9.4, 9.6, 9.12, 9.15, 9.19, 9.20, Corollary 9.22, Remarks 9.11, 9.23, 9.24, credits). The proof is that of `blind_reconstruction_AD.md`, Sections 1 to 5, with the sign convention of the paper (Rμ(x) = ∫K(y−x)dμ(y)); the inequality (Q) used there is Theorem E(a) of the paper.
+3. Reference [MPV11] (Mateu, Prat, Verdera).
+
+Changed (sentences that said that s = 1 is open, or that named what is missing for s = 1):
+- Date line: "Version 2, 29 December 2026".
+- Abstract: the sentences on what is known and open; the last sentences on the missing lemmas.
+- Section 1.2: the two sentences after Problem 1 (Problem 1 is answered for s = 1; the lowest dimension).
+- Section 1.4: first paragraph; "As far as we can tell …" names Theorem F; the organization sentence.
+- End of Section 7: "For s = 1 there are no counterexample sequences at all".
+- Section 8, first paragraph; Section 8.1, the sentence on (C_s) for s ≥ 1; Section 8.2, a paragraph before Problem 3, the heading of Problem 3 ("answered") and the paragraph after Proposition 8.2; Question 5 (the constant is finite); the Summary.
+
+No old theorem, proof or constant changed. The title is unchanged, because other documents cite it. Acknowledgment sentence unchanged.
+Before: `main.tex` md5 7d603df298ad6d7356640daa99275472 (17 pages). After: `main.tex` md5 cec4b378bf8aadfec83c9de70b6df3ba, 22 pages. Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode`, three runs, no warnings, no undefined references, no overfull or underfull boxes. No git command that writes was run.

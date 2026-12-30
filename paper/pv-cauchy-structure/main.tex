@@ -40,12 +40,13 @@
 
 \title[Complex measures with vanishing Cauchy transform]{The structure of complex measures with\\ vanishing principal-value Cauchy transform}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 2, 29 December 2026}
 
 \subjclass[2020]{Primary 42B20, 30E20; Secondary 28A75, 28A78, 31A15}
 \keywords{Cauchy transform, principal value, maximal Cauchy transform, rectifiability, linear density, $T1$ theorem, Menger curvature, critical measure}
 
 \begin{abstract}
-Let $\nu$ be a finite complex Borel measure in the plane whose Cauchy transform, understood in the principal value sense, vanishes $|\nu|$-almost everywhere. We prove that $\nu$ is the sum of countably many point masses and of a measure that is absolutely continuous with respect to arc length on countably many rectifiable curves. For positive measures and for complex measures of finite upper linear density this was proved in an earlier paper. The new step is the following: at $|\nu|$-almost every point at which the maximal Cauchy transform of a complex measure $\nu$ is finite, $\nu$ has an atom or finite upper linear density. For positive measures this is a theorem of Tolsa, for which we obtain a different proof. As a consequence, Tolsa's structure theorem for measures with finite maximal Cauchy transform holds for complex measures. We also show that a measure $\nu$ without atoms has vanishing principal values if and only if it is absolutely continuous with respect to length on a countably rectifiable set and the square of its Cauchy transform has an approximate limit at almost every point of this set. Finally, a Borel set carries a non-zero measure of this kind without atoms if and only if it is not purely unrectifiable. The examples are explicit: if $E$ is a bounded set of positive length on a line or on a Lipschitz graph with small constant, then $2\sinh\bigl(\frac12\int_E\frac{dw}{z-w}\bigr)$ is the Cauchy transform of such a measure. For $E\subset\R$ these measures are positive, and some of them are not critical, in the sense of Mart\'inez-Finkelshtein and Rakhmanov, with respect to any compact polar set. The proof of the density statement combines the $T1$ theorem of Nazarov, Treil and Volberg with the non-negativity of a symmetrized truncated kernel.
+Let $\nu$ be a finite complex Borel measure in the plane whose Cauchy transform, understood in the principal value sense, vanishes $|\nu|$-almost everywhere. We prove that $\nu$ is the sum of countably many point masses and of a measure that is absolutely continuous with respect to arc length on countably many rectifiable curves. For positive measures and for complex measures of finite upper linear density this was proved in an earlier paper. The new step is the following: at $|\nu|$-almost every point at which the maximal Cauchy transform of a complex measure $\nu$ is finite, $\nu$ has an atom or finite upper linear density. For positive measures this is a theorem of Tolsa, for which we obtain a different proof. As a consequence, Tolsa's structure theorem for measures with finite maximal Cauchy transform holds for complex measures. We also show that a measure $\nu$ without atoms has vanishing principal values if and only if it is absolutely continuous with respect to length on a countably rectifiable set and the square of its Cauchy transform has an approximate limit at almost every point of this set. Finally, a Borel set carries a non-zero measure of this kind without atoms if and only if it is not purely unrectifiable. The examples are explicit: if $E$ is a bounded set of positive length on a line or on a Lipschitz graph with small constant, then $2\sinh\bigl(\frac12\int_E\frac{dw}{z-w}\bigr)$ is the Cauchy transform of such a measure. For $E\subset\R$ these measures are positive, and some of them are not critical, in the sense of Mart\'inez-Finkelshtein and Rakhmanov, with respect to any compact polar set. For measures with atoms $m_j\delta_{z_j}$ and an integrable maximal Cauchy transform we show, by the method of Melnikov, Poltoratski and Volberg, that the principal values vanish if and only if the square of the Cauchy transform is $\sum_jm_j^2(z-z_j)^{-2}$ almost everywhere. The proof of the density statement combines the $T1$ theorem of Nazarov, Treil and Volberg with the non-negativity of a symmetrized truncated kernel.
 \end{abstract}
 
 \maketitle
@@ -129,6 +130,8 @@ Let $E\subset\R$ be a compact set of positive length that contains no interval. 
 \end{corollary}
 
 Such solutions were given before by Koide in an unrefereed preprint \cite{Ko} of 5~December 2026 and by V\'azquez Velasco in two unrefereed texts \cite{Vaz1,Vaz2}, which are public since 17~December 2026. Their measures are different from $\nu_E$; in \cite{Ko} and \cite{Vaz2} there are examples whose support is an interval.
+
+\emph{Solutions with atoms.} Let $\nu$ have the masses $m_j$ at the points $z_j$, and suppose that $C(\nu)$ exists $|\nu|$-almost everywhere and that $C_*\nu\in L^1(|\nu|)$. Then $\nu$ is a solution if and only if $(\cC\nu(z))^2=\sum_jm_j^2(z-z_j)^{-2}$ for $A$-almost every $z$. In this case $\nu(\C)^2=\sum_jm_j^2$, and if $\nu$ is positive, then it is $0$ or a point mass (Proposition~\ref{prop:atoms}). This is what the proof of \cite[Theorem~2.2]{MPV} gives if atoms are allowed; for positive measures the last statement is in essence \cite[Theorem~2.6]{MPV}. It does not cover the solutions with atoms for which $C_*\nu$ is not integrable.
 
 \subsection{Earlier work}
 \emph{Positive measures.} Mattila \cite{Ma1} proved that a positive measure $\mu$ is carried by countably many rectifiable curves if $C(\mu)$ exists and $\liminf_{r\to0}\mu(B(z,r))/r>0$ $\mu$-almost everywhere. Tolsa \cite{To1,To2} removed the density assumption. His theorem \cite[Theorem~1.1]{To2} is Theorem~\ref{thm:structure} for positive measures and for the set of points at which $C_*\mu<\infty$; it says moreover that $\mu^\circ$ is a countable sum of measures of finite Menger curvature (see Remark~\ref{rem:curvature}). In \cite[Theorem~1.3]{To2} the condition $C_*\mu<\infty$ is replaced by $C_r\mu(z)=o(\mu(B(z,r))/r)$.
@@ -700,6 +703,67 @@ We do not have a description of the weights $g$ for a given countably $1$-rectif
 
 \emph{Note added on 22 December 2026.} Partial answers are now in \cite{N054}. Let $E$ be a countably $1$-rectifiable Borel set with $\cH(E)<\infty$ and let $g\in L^1(\cH|_E)$. Then $C(g\,\cH|_E)=0$ almost everywhere on $E$ if and only if $g\,\cH|_E$ is a limit, in total variation, of explicit algebraic solutions without atoms on finite unions $\gamma^n$ of $C^1$ arcs with $\cH(E\,\triangle\,\gamma^n)\to0$. This is an approximation theorem and gives no parametrization of the weights; a parametrization is known only on a line and on a Lipschitz graph. In the space of non-empty compact sets with the Hausdorff metric, the sets that carry a non-zero positive solution without atoms form an analytic family that is not a Borel set. So these sets cannot be described by a condition that is built by countably many operations.
 
+\section{Solutions with atoms and an integrable maximal function}\label{s:atoms}
+
+Let $\nu$ be a finite complex Borel measure with the atoms $z_1,z_2,\dots$, finitely or countably many, and let $m_j=\nu(\{z_j\})\ne0$; so $\sum_j|m_j|\le|\nu|(\C)$. The number $C_r\nu(z_j)$ does not see the mass $m_j$, because $C_r\nu(z)$ is an integral over $\{|w-z|>r\}$. Melnikov, Poltoratski and Volberg \cite[Theorem~2.2]{MPV} proved that $(\cC\nu)^2=2\,\cC(C(\nu)\,\nu)$ $A$-almost everywhere if $\nu$ has no atoms, $C(\nu)$ exists $|\nu|$-almost everywhere and $C_*\nu\in L^1(|\nu|)$. Their proof uses only once that there are no atoms. If atoms are allowed, it gives the following.
+
+\begin{proposition}\label{prop:atoms}
+Suppose that $C(\nu)(z)$ exists for $|\nu|$-almost every $z$ and that $C_*\nu\in L^1(|\nu|)$.
+\begin{enumerate}
+\item[(a)] For $A$-almost every $z\in\C$,
+\begin{equation}\label{eq:atomsquare}
+(\cC\nu(z))^2=\sum_j\frac{m_j^2}{(z-z_j)^2}+2\,\cC\bigl(C(\nu)\,\nu\bigr)(z).
+\end{equation}
+\item[(b)] The measure $\nu$ is a solution if and only if $(\cC\nu(z))^2=\sum_jm_j^2(z-z_j)^{-2}$ for $A$-almost every $z$.
+\item[(c)] If $\nu$ is a solution, then $\nu(\C)^2=\sum_jm_j^2$.
+\item[(d)] If $\nu$ is a positive solution, then $\nu=0$ or $\nu$ is a point mass.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) For every $w$ we have $\int_{B(0,R)}|z-w|^{-1}dA(z)\le\int_{B(0,R)}|z|^{-1}dA(z)=2\pi R$. We apply this to the finite measures $|\nu|$ and $C_*\nu\,|\nu|$ and see that for $A$-almost every $z$
+\begin{equation}\label{eq:atomsgood}
+\int\frac{d|\nu|(w)}{|z-w|}<\infty,\qquad\int\frac{C_*\nu(w)}{|z-w|}\,d|\nu|(w)<\infty .
+\end{equation}
+Fix such a $z$; it is not an atom. For $r>0$ let
+\[
+J_r=\iint_{|w-\zeta|>r}\frac{d\nu(w)\,d\nu(\zeta)}{(z-w)(z-\zeta)} .
+\]
+The integrand is integrable with respect to $|\nu|\times|\nu|$. So $J_r$ tends, as $r\to0$, to the integral over $\{w\ne\zeta\}$, which is $(\cC\nu(z))^2$ minus the integral over the diagonal. The latter is $\int(z-w)^{-2}\nu(\{w\})\,d\nu(w)=\sum_jm_j^2(z-z_j)^{-2}$. On the other hand, for $w\ne\zeta$
+\[
+\frac1{(z-w)(z-\zeta)}=\Bigl(\frac1{z-w}-\frac1{z-\zeta}\Bigr)\frac1{w-\zeta} .
+\]
+On $\{|w-\zeta|>r\}$ each of the two terms on the right is integrable, because $|w-\zeta|^{-1}\le r^{-1}$. By Fubini's theorem $J_r=2\int C_r\nu(w)(z-w)^{-1}d\nu(w)$. As $r\to0$, this tends to $2\int C(\nu)(w)(z-w)^{-1}d\nu(w)$ by dominated convergence and \eqref{eq:atomsgood}.
+
+(b) $C(\nu)\,\nu$ is a finite measure. A finite measure is $0$ if and only if its Cauchy transform is $0$ $A$-almost everywhere. So (b) follows from (a).
+
+(c) Let $\langle\,\cdot\,\rangle_R$ be the mean over $\{R<|z|<2R\}$ with respect to $A$, and let $k_R(w)=\langle|w/(z-w)|\rangle_R$. We have $k_R(w)\le2|w|/R$ for $|w|\le R/2$, $k_R(w)\le2$ for $|w|\ge4R$, and $k_R(w)\le4R\cdot4\pi R/(3\pi R^2)$ in between. So $k_R\le6$, and $k_R(w)\to0$ as $R\to\infty$ for every $w$. As $\frac z{z-w}-1=\frac w{z-w}$,
+\[
+\langle|z\,\cC\nu(z)-\nu(\C)|\rangle_R\le\int k_R\,d|\nu|\longrightarrow0\qquad(R\to\infty).
+\]
+As $\frac{z^2}{(z-w)^2}-1=u(2+u)$ with $u=\frac w{z-w}$ and $|u(2+u)|^{1/2}\le\sqrt2\,|u|^{1/2}+|u|$,
+\[
+\Bigl\langle\Bigl|\sum_jm_j^2\Bigl(\frac{z^2}{(z-z_j)^2}-1\Bigr)\Bigr|^{1/2}\Bigr\rangle_R\le\sum_j|m_j|\bigl(\sqrt2\,k_R(z_j)^{1/2}+k_R(z_j)\bigr)\longrightarrow0 .
+\]
+Hence there are points $z\to\infty$ at which the formula in (b) holds, $z\,\cC\nu(z)\to\nu(\C)$ and $z^2\sum_jm_j^2(z-z_j)^{-2}\to\sum_jm_j^2$. This proves (c).
+
+(d) Here $m_j>0$, and $\sum_jm_j^2\le(\sum_jm_j)^2\le\nu(\C)^2=\sum_jm_j^2$. So both inequalities are equalities. The first one says that there is at most one atom, and the second one that $\nu$ has no other part.
+\end{proof}
+
+\begin{remark}\label{rem:atomscredit}
+\emph{Credit.} If $\nu$ has no atoms, (a) is \cite[Theorem~2.2]{MPV} and (b) contains the uniqueness theorem \cite[Theorem~2.1]{MPV}. If $\nu$ consists of finitely many atoms, (c) says that $\sum_{i<j}m_im_j=0$; this is the classical necessary condition for stationary point vortices \cite[Lemma~1.2.1]{ON}. Part (d) is known in essence. By \cite[Theorem~2.6]{MPV}, a positive measure $\mu$ on $\R^n$ is $0$ if $K^\mu=0$ $\mu$-almost everywhere and $K^\mu_*\in L^1(\mu)$ for a real odd kernel $K$ that is positive on the half-space $\{x_1>0\}$. The proof begins with a hyperplane $\{x_1=c\}$ that splits $\mu$, so measures carried by one such hyperplane, for example point masses, have to be excluded. With this correction the theorem, applied to the kernels $\re(e^{i\alpha}/z)$ for all $\alpha$, gives (d).
+\end{remark}
+
+\begin{remark}\label{rem:atomsscope}
+(a) The integrability of $C_*\nu$ cannot be dropped. The measure in Remark~\ref{rem:atoms} is a positive solution of mass $1$ with an atom of mass $e/(ab)<1$. At the end points of the intervals both its density and $C_*\nu$ grow like the inverse square root of the distance, and $C_*\nu$ is not integrable. By (d), $C_*\nu\notin L^1(\nu)$ for every positive solution $\nu\ne0$ that is not a point mass, with or without atoms.
+
+(b) The atoms determine $(\cC\nu)^2$ but not $\nu$. Let $\nu=\delta_0+\frac1{\pi i}\frac{dw}w$ on a positively oriented circle that does not surround $0$. Its Cauchy transform is $1/z$ outside the circle and $-1/z$ inside. So $\nu$ is a solution by Proposition~\ref{prop:atoms}(b), and it has the same atoms as $\delta_0$.
+
+(c) There are solutions of the kind considered here with real densities. For $\nu=\delta_1+\delta_{-1}-\frac{\sqrt2}\pi\frac{\sqrt{1-t^2}}{1+t^2}\,dt$ on the segment $\{it:-1\le t\le1\}$ we have $\cC\nu(z)=\sqrt2\,\frac{\sqrt{z^2+1}}{z^2-1}$ and $(\cC\nu)^2=(z-1)^{-2}+(z+1)^{-2}$, and $\nu(\C)^2=2$.
+
+(d) For measures without atoms for which $C_*\nu$ is integrable only off a finite set see \cite[Theorem~7]{CPV}. We do not have a description of the solutions with atoms for which $C_*\nu$ is not integrable.
+\end{remark}
+
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
@@ -770,6 +834,9 @@ F.~Nazarov, S.~Treil and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous s
 
 \bibitem{NVY}
 F.~Nazarov, A.~Volberg and P.~Yuditskii, \emph{Reflectionless measures with a point mass and singular continuous component}, preprint, arXiv:0711.0948.
+
+\bibitem{ON}
+K.~A.~O'Neil, \emph{Stationary configurations of point vortices}, Trans. Amer. Math. Soc. \textbf{302} (1987), no.~2, 383--425.
 
 \bibitem{PR}
 A.~Poltoratski and C.~Remling, \emph{Reflectionless Herglotz functions and generalized Lyapunov exponents}, preprint, arXiv:0805.4439.

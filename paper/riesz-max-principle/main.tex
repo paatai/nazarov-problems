@@ -35,13 +35,13 @@
 
 \title[Maximum principle for Riesz transforms below codimension one]{The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.1, 22 December 2026}
+\date{Version 2, 29 December 2026}
 
 \subjclass[2020]{Primary 42B20; Secondary 31B15, 28A75}
 \keywords{Riesz transform, maximum principle, Riesz potentials, extension identity, reflectionless measures}
 
 \begin{abstract}
-For a positive measure $\mu$ on $\R^d$ with compact support and continuous density, and $0<s<d$, let $R^s\mu(x)=\int(y-x)|y-x|^{-s-1}\dd\mu(y)$. Eiderman and Nazarov considered the conjecture that $\sup_{\R^d}|R^s\mu|\le C\sup_{\supp\mu}|R^s\mu|$ with $C=C(d,s)$. It is known for $0<s<1$, for $d-1\le s<d$ and, by a later companion paper, for $1<s<\frac43+\eta_d$ with some $\eta_d>0$ that is not explicit. It is open for $s=1$ and for $\frac43+\eta_d\le s<d-1$. This paper does not settle it for any $s\in[1,d-1)$. Our results are partial and concern the size of the best constant $C^*(d,s)$ and special classes of measures. (1) For measures with continuous density on an $m$-plane in $\R^d$, where $2\le m<d$, and $m-1\le s<m$, the best constant is $\rho_m(s)=\Gamma(\frac{m-s}2)\Gamma(\frac{m+1}2)/(\Gamma(\frac m2)\Gamma(\frac{m+1-s}2))$; it is a supremum that is not attained, and the upper bound also holds for signed densities. In $\R^3$ at $s=1$ it equals $\pi/2$. (2) For every integer $1\le m\le d-1$ and every $0<s<m$, $C^*(d,s)\ge(1+\rho_m(s)^2)^{1/2}>\rho_m(s)$. Hence $C^*(d,s)\to\infty$ as $s$ increases to any integer $m\le d-1$; in particular any admissible constant in the theorem of Eiderman and Nazarov for $0<s<1$ is at least of order $(1-s)^{-1}$, and $C^*(d,s)\to\infty$ as $s\uparrow d-1$, although $C^*(d,s)=1$ for $d-1\le s<d$. In $\R^3$, $C^*(3,1)\ge(1+\pi^2/4)^{1/2}>1.8620$. (3) For $s=1$ and measures with continuous density on a round sphere in $\R^3$ the inequality holds with $C=19.2$. (4) For $0<s<d-1$ the conjecture is equivalent to the density bound $\sup_{x,r}\mu(B(x,r))r^{-s}\le C'\sup_{\supp\mu}|R^s\mu|$, with explicit constants in both directions. We formulate two missing lemmas. Together with a compactness step that is not verified in this paper for $s\ge1$ (for $1<s<d-1$ a variant of it has been proved since) and, for $s=1$, the flatness of $1$-reflectionless measures in $\R^3$, which we do not know, positive answers to them would settle the case $d=3$.
+For a positive measure $\mu$ on $\R^d$ with compact support and continuous density, and $0<s<d$, let $R^s\mu(x)=\int(y-x)|y-x|^{-s-1}\dd\mu(y)$. Eiderman and Nazarov considered the conjecture that $\sup_{\R^d}|R^s\mu|\le C\sup_{\supp\mu}|R^s\mu|$ with $C=C(d,s)$. It is known for $0<s<1$, for $d-1\le s<d$ and, by a companion paper, for $1<s<\frac43+\eta_d$ with some $\eta_d>0$ that is not explicit. We prove it for $s=1$ in every dimension $d$; this is new for $d\ge3$, and the constant is not explicit. The proof excludes lines as limits of measures with a small field on their supports, and it does not use a classification of reflectionless measures. The conjecture remains open for $\frac43+\eta_d\le s<d-1$. The other results concern the size of the best constant $C^*(d,s)$ and special classes of measures. (1) For measures with continuous density on an $m$-plane in $\R^d$, where $2\le m<d$, and $m-1\le s<m$, the best constant is $\rho_m(s)=\Gamma(\frac{m-s}2)\Gamma(\frac{m+1}2)/(\Gamma(\frac m2)\Gamma(\frac{m+1-s}2))$; it is a supremum that is not attained, and the upper bound also holds for signed densities. In $\R^3$ at $s=1$ it equals $\pi/2$. (2) For every integer $1\le m\le d-1$ and every $0<s<m$, $C^*(d,s)\ge(1+\rho_m(s)^2)^{1/2}>\rho_m(s)$. Hence $C^*(d,s)\to\infty$ as $s$ increases to any integer $m\le d-1$; in particular any admissible constant in the theorem of Eiderman and Nazarov for $0<s<1$ is at least of order $(1-s)^{-1}$, and $C^*(d,s)\to\infty$ as $s\uparrow d-1$, although $C^*(d,s)=1$ for $d-1\le s<d$. In $\R^3$, $C^*(3,1)\ge(1+\pi^2/4)^{1/2}>1.8620$. (3) For $s=1$ and measures with continuous density on a round sphere in $\R^3$ the inequality holds with $C=19.2$. (4) For $0<s<d-1$ the conjecture is equivalent to the density bound $\sup_{x,r}\mu(B(x,r))r^{-s}\le C'\sup_{\supp\mu}|R^s\mu|$, with explicit constants in both directions. We formulate the lemma on reflectionless measures that is missing for the remaining non-integer $s$.
 \end{abstract}
 
 \maketitle
@@ -88,7 +88,7 @@ We say that $\MP(d,s)$ holds if $\Cst(d,s)<\infty$. Balls $B(x,r)$ are open.
 Let $d\ge3$ and $1\le s<d-1$. Is $\Cst(d,s)<\infty$?
 \end{problem}
 
-Problem~\ref{prob:main} is Conjecture~1.1 of \cite{EN18} in the range that was open when this paper was written; for the present state see Section~\ref{ss:scope}. Jaye's formulation uses $s\in(1,d-1)$ and smooth densities; replacing continuous by smooth densities does not change $\Cst(d,s)$ (Remark~\ref{rem:smooth}). By Corollary~\ref{cor:hered}, $\Cst(m,s)\le\Cst(d,s)$ for $s<m\le d$, so a negative answer in $\R^3$ for some $s\in[1,2)$ gives a negative answer in every $\R^d$, $d\ge3$, for the same $s$. The case of the lowest dimension is $d=3$, $1\le s<2$.
+Problem~\ref{prob:main} is Conjecture~1.1 of \cite{EN18} in the range that was open when version~1 of this paper was written. For $s=1$ the answer is yes, by Theorem~\ref{thm:F} below; for the present state see Section~\ref{ss:scope}. Jaye's formulation uses $s\in(1,d-1)$ and smooth densities; replacing continuous by smooth densities does not change $\Cst(d,s)$ (Remark~\ref{rem:smooth}). By Corollary~\ref{cor:hered}, $\Cst(m,s)\le\Cst(d,s)$ for $s<m\le d$, so a negative answer in $\R^3$ for some $s\in(1,2)$ would give a negative answer in every $\R^d$, $d\ge3$, for the same $s$. The case of the lowest dimension is $d=3$.
 
 \subsection{Results}
 Let
@@ -137,16 +137,26 @@ Moreover, the normal component of $R^1\mu$ on $S$ is constant, the suprema of $|
 \noindent\textup{(c)} Consequently, for $0<s<d-1$, $\MP(d,s)$ holds if and only if there is $C'<\infty$ with $\theta_\mu\le C'\sup_{\supp\mu}|R^s\mu|$ for all $\mu\in\cA_d$; the best such $C'$ is at most $c_2\Cst(d,s)$, and $\Cst(d,s)\le1+C_1C'$.
 \end{thmL}
 
+\begin{thmL}{F}[the case $s=1$]\label{thm:F}
+Let $d\ge2$. There is a constant $C=C(d)$ such that $\theta_\mu\le C\sup_{\supp\mu}|R^1\mu|$ for all $\mu\in\cA_d$ (here $\theta_\mu$ is taken for $s=1$). Consequently $\Cst(d,1)<\infty$, that is, the maximum principle \textup{(f2)} holds for $s=1$ in every dimension. Moreover,
+\[
+\sup_{\R^d}|R^1\nu|\le\Cst(d,1)\sup_{\supp\nu}|R^1\nu|
+\]
+for every finite positive Borel measure $\nu$ on $\R^d$ with compact support that satisfies $\nu(B(x,r))\le\Lambda r^\beta$ for all balls, with some $\Lambda<\infty$ and some $\beta>1$. This includes all measures with a bounded density on a round $m$-sphere or on a compact part of an $m$-plane, $m\ge2$.
+\end{thmL}
+
+For $d=2$ Theorem~\ref{thm:F} is classical, with $\Cst(2,1)=1$, because then $s=1=d-1$. For $d\ge3$ it answers Problem~\ref{prob:main} for $s=1$. The proof is by contradiction and gives no value of the constant; by Theorem~\ref{thm:C}, $\Cst(d,1)\ge(1+\pi^2/4)^{1/2}$ for $d\ge3$. It is given in Section~\ref{sec:s1}, which can be read independently of Sections~\ref{sec:planar}--\ref{sec:sphere}.
+
 Theorem~\ref{thm:B} and the planar class interact as follows. By Theorem~\ref{thm:A}, in $\R^3$ every measure with continuous density on a plane satisfies the maximum principle for every $s\in[1,2)$, with the exact constant $\rho_2(s)$; by Theorem~\ref{thm:B} the same profiles force $\Cst(3,s)\ge\rho_2(s)\gtrsim(2-s)^{-1}$. So no argument can give a constant that stays bounded as $s\uparrow d-1$, for instance a perturbation of the harmonic case $s=d-1$. By Theorem~\ref{thm:C} the planar profiles are not extremal. In Section~\ref{sec:density} we also record two elementary constraints on counterexample sequences (Lemma~\ref{lem:farfield} and Proposition~\ref{prop:cluster}).
 
 \subsection{Scope and credit}\label{ss:scope}
-This paper gives partial results on Problem~\ref{prob:main} only; it does not show $\Cst(3,s)<\infty$ for any $s\in[1,2)$. In the later companion paper \cite[Theorem~2]{RM} it is proved that $\MP(d,s)$ holds for all $d\ge3$ and $1<s<\frac43+\eta_d$, where $\eta_d>0$ is not explicit. Problem~\ref{prob:main} remains open for $s=1$ and for $\frac43+\eta_d\le s<d-1$. Section~\ref{sec:open} states two missing lemmas: for non-integer $s$, the non-existence of nonzero reflectionless measures with growth, and for $s=1$ a stability statement for lines. Either would give $\MP(3,s)$ only together with a compactness step that is not verified in this paper for $s\ge1$ (for $1<s<d-1$ see the remark after $(\mathrm C_s)$ in Section~\ref{sec:open}), and for $s=1$ also with the flatness of $1$-reflectionless measures in $\R^3$, which we do not know.
+Theorem~\ref{thm:F} settles Problem~\ref{prob:main} for $s=1$ and all $d\ge3$. In the companion paper \cite[Theorem~2]{RM} it is proved that $\MP(d,s)$ holds for all $d\ge3$ and $1<s<\frac43+\eta_d$, where $\eta_d>0$ is not explicit. Problem~\ref{prob:main} remains open for $\frac43+\eta_d\le s<d-1$. In this range the results of this paper are partial; in particular, they do not show $\Cst(3,s)<\infty$ for any $s\in[\frac43+\eta_3,2)$. Section~\ref{sec:open} states the lemma that is missing for non-integer $s$ in this range: the non-existence of nonzero reflectionless measures with growth (for the compactness step that leads from this lemma to $\MP(d,s)$ see the remark after $(\mathrm C_s)$ there). Version~1 of this paper named a second missing lemma, for $s=1$: a stability statement for lines. It is now proved (Corollary~\ref{cor:ML1}), and it is one of the two steps in the proof of Theorem~\ref{thm:F}. The other inputs that version~1 named for $s=1$, among them the flatness of $1$-reflectionless measures, are not needed.
 
-As far as we can tell, Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:C} are new. Their ingredients are classical: the in-plane maximum principle for $m-1<s<m$ is the result of Eiderman, Nazarov and Volberg \cite{ENV14} (see \cite[\S1]{EN18}), for which Proposition~\ref{prop:inplane} gives a short proof, and the kernel $P_t$ of Section~\ref{sec:planar} is the Poisson kernel of the Caffarelli--Silvestre extension \cite{CS07}. We found no discussion of the size of $C(d,s)$ in \cite{EN18}, \cite{JNV13}, \cite{NToV14}, \cite{JN18} or \cite{Jay17}. In Theorem~\ref{thm:D} the constancy of the normal component is elementary and classical; we did not find the maximum principle on spheres in the literature. Theorem~\ref{thm:E} is known in essence: (a) is a Cotlar-type inequality, which \cite[proof of Theorem~2.3]{EN18} states with an unspecified constant in front of $\sup_{\supp\mu}|R^s\mu|$, referring to \cite[Theorem~7.1]{NTV98} for a more general result, and (b) is one half of the two-sided flux estimate \cite[Lemma~2.2]{EN18}. The coefficient $1$ in (a) and the explicit constants are a routine variant. The identity $\int|R^1\mu|^2\dd\mu=c^2(\mu)/6$ used in Section~\ref{sec:open} is known \cite{Mel95,MV95,Far00}.
+As far as we can tell, Theorem~\ref{thm:F} for $d\ge3$ and Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:C} are new. For the sources of the proof of Theorem~\ref{thm:F} see the end of Section~\ref{sec:s1}. The ingredients of the other three are classical: the in-plane maximum principle for $m-1<s<m$ is the result of Eiderman, Nazarov and Volberg \cite{ENV14} (see \cite[\S1]{EN18}), for which Proposition~\ref{prop:inplane} gives a short proof, and the kernel $P_t$ of Section~\ref{sec:planar} is the Poisson kernel of the Caffarelli--Silvestre extension \cite{CS07}. We found no discussion of the size of $C(d,s)$ in \cite{EN18}, \cite{JNV13}, \cite{NToV14}, \cite{JN18} or \cite{Jay17}. In Theorem~\ref{thm:D} the constancy of the normal component is elementary and classical; we did not find the maximum principle on spheres in the literature. Theorem~\ref{thm:E} is known in essence: (a) is a Cotlar-type inequality, which \cite[proof of Theorem~2.3]{EN18} states with an unspecified constant in front of $\sup_{\supp\mu}|R^s\mu|$, referring to \cite[Theorem~7.1]{NTV98} for a more general result, and (b) is one half of the two-sided flux estimate \cite[Lemma~2.2]{EN18}. The coefficient $1$ in (a) and the explicit constants are a routine variant. The identity $\int|R^1\mu|^2\dd\mu=c^2(\mu)/6$ used in Sections~\ref{sec:open} and~\ref{sec:s1} is known \cite{Mel95,MV95,Far00}.
 
 \emph{Numerical checks.} Appendix~\ref{app:num} reports numerical computations. They are evidence only; no proof depends on them. The script \texttt{code/check\_constants.py}, which accompanies the source of this paper, recomputes the closed-form constants and the decimal values quoted in the text (decimal lower bounds are rounded down).
 
-\emph{Organization.} Section~\ref{sec:known} lists the known results and the preliminaries. Section~\ref{sec:planar} proves the representation formula for planar measures and Theorem~\ref{thm:A} except sharpness. Section~\ref{sec:lower} proves sharpness and Theorem~\ref{thm:B}, Section~\ref{sec:curv} Theorem~\ref{thm:C}, Section~\ref{sec:sphere} Theorem~\ref{thm:D}, and Section~\ref{sec:density} Theorem~\ref{thm:E}. Section~\ref{sec:open} contains the open problems.
+\emph{Organization.} Section~\ref{sec:known} lists the known results and the preliminaries. Section~\ref{sec:planar} proves the representation formula for planar measures and Theorem~\ref{thm:A} except sharpness. Section~\ref{sec:lower} proves sharpness and Theorem~\ref{thm:B}, Section~\ref{sec:curv} Theorem~\ref{thm:C}, Section~\ref{sec:sphere} Theorem~\ref{thm:D}, and Section~\ref{sec:density} Theorem~\ref{thm:E}. Section~\ref{sec:open} contains the open problems, and Section~\ref{sec:s1} the proof of Theorem~\ref{thm:F}.
 
 \section{Known results and preliminaries}\label{sec:known}
 
@@ -611,11 +621,11 @@ Consequently, in a counterexample sequence, if $\mu_n(B(x_n,\rho_n))\ge c\rho_n^
 Let $\mu_{\mathrm{in}}=\mu|_{B(x,\rho)}$ and $\mu_{\mathrm{far}}=\mu-\mu_{\mathrm{in}}$, which is carried by $\{|y-x|\ge\Lambda\rho\}$; we may assume $\mu_{\mathrm{in}}\ne0$. For $z\in\overline{B(x,\rho)}$ and $|y-x|\ge\Lambda\rho\ge2|z-x|$, Lemma~\ref{lem:kernel}(a),(b) give $|R^s\mu_{\mathrm{far}}(z)-R^s\mu_{\mathrm{far}}(x)|\le C_K\rho(s+1)\theta/(\Lambda\rho)$. Apply Lemma~\ref{lem:twopoint} to $\nu=\mu_{\mathrm{in}}$, whose support has diameter at most $2\rho$, with $V=R^s\mu_{\mathrm{far}}(x)$: some $z\in\supp\mu_{\mathrm{in}}\subset\supp\mu$ has $|R^s\mu_{\mathrm{in}}(z)+V|\ge\mu(B(x,\rho))/(4(2\rho)^s)$. Then $|R^s\mu(z)|\ge2^{-s-2}\mu(B(x,\rho))\rho^{-s}-C_K(s+1)\theta/\Lambda$. For the consequence, an empty annulus with $\Lambda\ge\Lambda_0$ would give $A_n\ge2^{-s-2}c-2^{-s-3}c=2^{-s-3}c$.
 \end{proof}
 
-So a counterexample sequence must carry its mass at scales much smaller than its diameter (Lemma~\ref{lem:farfield}), and it cannot contain a dense cluster separated from the rest of the support by an empty annulus of large ratio (Proposition~\ref{prop:cluster}). In $\R^3$ the maximum principle holds, with constants independent of the measure, for measures with continuous density on a plane (Theorem~\ref{thm:A}), on a round sphere when $s=1$ (Theorem~\ref{thm:D}), and for radial densities (K4); counterexamples must be sought outside these classes.
+So a counterexample sequence must carry its mass at scales much smaller than its diameter (Lemma~\ref{lem:farfield}), and it cannot contain a dense cluster separated from the rest of the support by an empty annulus of large ratio (Proposition~\ref{prop:cluster}). In $\R^3$ the maximum principle holds, with constants independent of the measure, for measures with continuous density on a plane (Theorem~\ref{thm:A}), on a round sphere when $s=1$ (Theorem~\ref{thm:D}), and for radial densities (K4); counterexamples must be sought outside these classes. For $s=1$ there are no counterexample sequences at all, by Theorem~\ref{thm:F}.
 
 \section{Open problems and missing lemmas}\label{sec:open}
 
-Problem~\ref{prob:main} remains open for $s=1$ and for $\frac43+\eta_d\le s<d-1$; for $1<s<\frac43+\eta_d$, with some $\eta_d>0$, the maximum principle is proved in the companion paper \cite[Theorem~2]{RM}. The results of this paper are partial. For $d=3$ and $1\le s<2$ they are: the maximum principle holds on the classes listed at the end of Section~\ref{sec:density}; any admissible constant is at least $(1+\rho_2(s)^2)^{1/2}$; and $\MP(3,s)$ is equivalent to the density bound $\theta_\mu\le C'\sup_{\supp\mu}|R^s\mu|$ on $\cA_3$. They do not show $\Cst(3,s)<\infty$ for a single $s\in[1,2)$. Below we isolate what is missing.
+Problem~\ref{prob:main} remains open for $\frac43+\eta_d\le s<d-1$. For $s=1$ it is solved by Theorem~\ref{thm:F}, and for $1<s<\frac43+\eta_d$, with some $\eta_d>0$, the maximum principle is proved in the companion paper \cite[Theorem~2]{RM}. In the open range the results of this paper are partial. For $d=3$ they are: the maximum principle holds on the classes listed at the end of Section~\ref{sec:density}; any admissible constant is at least $(1+\rho_2(s)^2)^{1/2}$; and $\MP(3,s)$ is equivalent to the density bound $\theta_\mu\le C'\sup_{\supp\mu}|R^s\mu|$ on $\cA_3$. They do not show $\Cst(3,s)<\infty$ for a single $s\in[\frac43+\eta_3,2)$. Below we isolate what is missing for non-integer $s$, and we discuss the case $s=1$ and its missing lemma, which is now proved. For the integers $2\le s\le d-2$ we know no reduction to a simpler statement: $s$-planes are reflectionless, and there is no curvature with a sign (Remark~\ref{rem:s1only}).
 
 \subsection{Non-integer \texorpdfstring{$s$}{s}: reflectionless measures}
 Following \cite[proof of Theorem~2.3]{EN18}, which follows \cite{JN18}, a positive measure $\nu$ without point masses is called \emph{$s$-reflectionless} if $R^s_\nu$ is bounded on $L^2(\nu)$ and $\langle R^s(\psi\nu),1\rangle_\nu=0$ for every Lipschitz compactly supported $\psi$ with $\int\psi\dd\nu=0$, where the pairing is defined as in \cite[\S2]{EN18}. Consider the following compactness statement.
@@ -623,7 +633,7 @@ Following \cite[proof of Theorem~2.3]{EN18}, which follows \cite{JN18}, a positi
 \begin{enumerate}
 \item[$(\mathrm C_s)$] If $\MP(d,s)$ fails, there is a nonzero $s$-reflectionless measure $\nu$ in $\R^d$ with $\nu(B(x,r))\le Cr^s$ for all $x$ and $r$.
 \end{enumerate}
-For $0<s<1$ this is what the proof of \cite[Theorem~2.3]{EN18} establishes. Its ingredients are the flux estimate (K7), a Cotlar-type inequality \cite[Theorem~7.1]{NTV98} (compare Theorem~\ref{thm:E}(a)), the weak-limit lemma \cite[Lemma~8.4]{JN18}, a bound for maximal truncated Riesz transforms \cite[Lemma~2]{Vih96}, and the non-homogeneous $T1$ theorem \cite{NTV03}. The contradiction then comes from \cite[Theorem~1.1]{PT15}, which excludes nonzero reflectionless measures with growth $Cr^s$ for $0<s<1$. Eiderman and Nazarov remark that the proof of \cite{PT15} ``contains estimates of an analog of the Melnikov's curvature of a measure. This is the obstacle to extent the result to $s\ge1$.'' Our reading of the outline of \cite{EN18} is that $s<1$ is used only through \cite{PT15}. This is an inference: we have not re-verified the hypotheses of \cite[Lemma~8.4]{JN18} and of \cite[Lemma~2]{Vih96} for $s\ge1$. So $(\mathrm C_s)$ for $s\ge1$ is conditional. For $1<s<d-1$ the following variant has been proved since \cite{N047}: if $\MP(d,s)$ fails, there is a nonzero measure $\nu$ with $\nu(B(x,r))\le Cr^s$ that is reflectionless in the weak sense of \cite{JN18}; the boundedness of $R^s_\nu$ on $L^2(\nu)$ is not part of the statement.
+For $0<s<1$ this is what the proof of \cite[Theorem~2.3]{EN18} establishes. Its ingredients are the flux estimate (K7), a Cotlar-type inequality \cite[Theorem~7.1]{NTV98} (compare Theorem~\ref{thm:E}(a)), the weak-limit lemma \cite[Lemma~8.4]{JN18}, a bound for maximal truncated Riesz transforms \cite[Lemma~2]{Vih96}, and the non-homogeneous $T1$ theorem \cite{NTV03}. The contradiction then comes from \cite[Theorem~1.1]{PT15}, which excludes nonzero reflectionless measures with growth $Cr^s$ for $0<s<1$. Eiderman and Nazarov remark that the proof of \cite{PT15} ``contains estimates of an analog of the Melnikov's curvature of a measure. This is the obstacle to extent the result to $s\ge1$.'' Our reading of the outline of \cite{EN18} is that $s<1$ is used only through \cite{PT15}. This is an inference: we have not re-verified the hypotheses of \cite[Lemma~8.4]{JN18} and of \cite[Lemma~2]{Vih96} for $s\ge1$. So we do not claim $(\mathrm C_s)$ for $s\ge1$. For $s=1$ it is void, because $\MP(d,1)$ holds. For $1<s<d-1$ the following variant has been proved since \cite{N047}: if $\MP(d,s)$ fails, there is a nonzero measure $\nu$ with $\nu(B(x,r))\le Cr^s$ that is reflectionless in the weak sense of \cite{JN18}; the boundedness of $R^s_\nu$ on $L^2(\nu)$ is not part of the statement.
 
 \begin{problem}[missing lemma $(\mathrm{ML}_s)$]\label{prob:MLs}
 Let $d\ge3$ and let $s\in(1,d-1)$ be non-integer; the main case is $d=3$, $1<s<2$. Is every $s$-reflectionless measure $\nu$ in $\R^d$ with $\nu(B(x,r))\le Cr^s$ equal to zero?
@@ -638,7 +648,9 @@ For integer $s$ the answer to the question in Problem~\ref{prob:MLs} is negative
 \end{equation}
 where $c(x,y,z)$ is the reciprocal of the circumradius of $x,y,z$ ($0$ for collinear points). It is the untruncated form of the identity of Melnikov \cite{Mel95} and Melnikov--Verdera \cite{MV95}; in $\R^d$ see \cite{Far00}. It follows by symmetrizing $\iiint K(y-x)\cdot K(z-x)\dd\mu^3$ over the six permutations of $(x,y,z)$, since three points span a plane; for $\mu\in\cA_d$ all integrals converge absolutely, so no truncation is needed. Consequently $c^2(\mu)\le6A^2\mu(\R^d)$ with $A=\sup_{\supp\mu}|R^1\mu|$, and every counterexample sequence \eqref{eq:cexseq} for $s=1$ satisfies $c^2(\mu_n)=o(\mu_n(\R^d))$.
 
-\begin{problem}[missing lemma $(\mathrm{ML}_1)$: stability of lines]\label{prob:ML1}
+The following question was open in version~1 of this paper. The answer is yes, for every $d\ge2$: see Corollary~\ref{cor:ML1}. For $d=3$ this also follows from Theorem~\ref{thm:F} and Proposition~\ref{prop:MPimpliesML1}.
+
+\begin{problem}[lemma $(\mathrm{ML}_1)$: stability of lines; answered]\label{prob:ML1}
 Is there $\eps_0>0$ such that no $\mu\in\cA_3$ with $\theta_\mu\le1$ satisfies both
 \begin{enumerate}
 \item[(i)] $|R^1\mu|\le\eps_0$ on $\supp\mu$, and
@@ -654,7 +666,7 @@ If $\MP(3,1)$ holds, then Problem~\ref{prob:ML1} has a positive answer.
 Let $\eps_0\le\frac1{40}$ and suppose $\mu$ satisfies (ii). The function $\varphi(x)=(1-|x|)_+$ is $1$-Lipschitz, supported in $\overline{B(0,1)}\subset B(0,1/\eps_0)$, and $\int_L\varphi\dd H^1=1$. Hence $\mu(B(0,1))\ge\int\varphi\dd\mu\ge\lambda-\eps_0\ge\frac1{10}$, so $\theta_\mu\ge\frac1{10}$. By Lemma~\ref{lem:flux} and $\MP(3,1)$, $\frac1{10}\le c_2\Cst(3,1)\sup_{\supp\mu}|R^1\mu|$ with $c_2=c_2(3,1)=12$. So (i) fails if also $\eps_0<(120\,\Cst(3,1))^{-1}$.
 \end{proof}
 
-Conversely, a positive answer to Problem~\ref{prob:ML1} would imply $\MP(3,1)$ under two further inputs. The first is the compactness step behind $(\mathrm C_1)$ in the form in which \cite[proof of Theorem~2.3]{EN18} proves it for $0<s<1$: if $(\mu_n)$ is a counterexample sequence \eqref{eq:cexseq} with $s=1$ and $\mu_n(B(x_n,r_n))\ge\frac12r_n$, then every weak limit of the measures $\nu_n=r_n^{-1}\mu_n(x_n+r_n\,\cdot\,)$ is $1$-reflectionless. This is stronger than $(\mathrm C_1)$ as stated, which only asserts that some nonzero reflectionless measure exists. The second is that every $1$-reflectionless measure in $\R^3$ with linear growth is a multiple of $H^1$ on a line. Then each such limit is $\lambda H^1|_L$ with $\frac14\le\lambda\le\frac12$ and $L\cap\overline{B(0,1)}\ne\emptyset$, and after a translation the measures $\nu_n$ violate Problem~\ref{prob:ML1} for large $n$. This is a sketch, not a proof, and we have verified neither input. For the Cauchy transform in the plane the flatness of reflectionless measures is a theorem of Jaye and Nazarov (see \cite[\S4]{Tol26}); we do not know a reference in $\R^3$. Modulo these inputs, $\MP(3,1)$ says that a line is not a limit of measures with continuous density whose field is small on their support.
+Conversely, version~1 described a way from Problem~\ref{prob:ML1} to $\MP(3,1)$ with two further inputs. The first is the compactness step behind $(\mathrm C_1)$ in the form in which \cite[proof of Theorem~2.3]{EN18} proves it for $0<s<1$: if $(\mu_n)$ is a counterexample sequence \eqref{eq:cexseq} with $s=1$ and $\mu_n(B(x_n,r_n))\ge\frac12r_n$, then every weak limit of the measures $\nu_n=r_n^{-1}\mu_n(x_n+r_n\,\cdot\,)$ is $1$-reflectionless. The second is that every $1$-reflectionless measure in $\R^3$ with linear growth is a multiple of $H^1$ on a line. (For the Cauchy transform in the plane the flatness of reflectionless measures is a theorem of Jaye and Nazarov, see \cite[\S4]{Tol26}; we do not know a reference in $\R^3$.) The proof of Theorem~\ref{thm:F} in Section~\ref{sec:s1} needs neither of the two. It uses the stability of lines, in the form that no weak limit $\nu\ne0$ of such measures $\nu_n$ is carried by a line, and it combines this with a bound for the curvature of $\nu$ at $\nu$-almost every point. The bound forces the blow-downs of $\nu$ onto lines, whatever $\nu$ is. So $\MP(3,1)$ says exactly that a line is not a limit of measures with continuous density whose field is small on their support.
 
 \subsection{Questions about the constant}
 By Theorems~\ref{thm:B} and~\ref{thm:C}, $\liminf_{s\uparrow2}(2-s)\Cst(3,s)\ge1$.
@@ -664,7 +676,7 @@ Is $(2-s)\Cst(3,s)$ bounded as $s\uparrow2$? A positive answer requires, in part
 \end{question}
 
 \begin{question}\label{q:boost}
-Is $\Cst(3,1)>(1+\pi^2/4)^{1/2}$? Does the construction of Theorem~\ref{thm:C} work with the round sphere replaced by an arbitrary compact $C^2$ surface carrying a positive measure whose field at the point $p$ is normal to the surface and of maximal length on the support?
+Is $\Cst(3,1)>(1+\pi^2/4)^{1/2}$? (By Theorem~\ref{thm:F}, $\Cst(3,1)$ is finite.) Does the construction of Theorem~\ref{thm:C} work with the round sphere replaced by an arbitrary compact $C^2$ surface carrying a positive measure whose field at the point $p$ is normal to the surface and of maximal length on the support?
 \end{question}
 
 \begin{question}\label{q:sphere}
@@ -673,7 +685,247 @@ For $1<s<2$, does the maximum principle hold with a constant independent of the 
 
 The answer to Question~\ref{q:sphere} is yes \cite[item~(F)]{N047}.
 
-\emph{Summary.} The question of Eiderman and Nazarov is open for $s=1$ and for $\frac43+\eta_d\le s<d-1$; for $1<s<\frac43+\eta_d$ see \cite[Theorem~2]{RM}. This paper does not settle it for any $s\in[1,d-1)$. What we prove is partial: the exact constant $\rho_m(s)$ on planes, the lower bounds $\Cst(d,s)\ge(1+\rho_m(s)^2)^{1/2}$ with blow-up at the integers, the maximum principle on round spheres at $s=1$ with constant $19.2$, and the equivalence with the density bound.
+\emph{Summary.} The maximum principle holds for $0<s\le1$, for $1<s<\frac43+\eta_d$ \cite[Theorem~2]{RM} and for $d-1\le s<d$. The question of Eiderman and Nazarov is open for $\frac43+\eta_d\le s<d-1$, and this paper does not settle it for any $s$ in this range. What we prove is: the maximum principle for $s=1$ in every dimension, the exact constant $\rho_m(s)$ on planes, the lower bounds $\Cst(d,s)\ge(1+\rho_m(s)^2)^{1/2}$ with blow-up at the integers, the constant $19.2$ on round spheres in $\R^3$ at $s=1$, and the equivalence with the density bound.
+
+\section{The case \texorpdfstring{$s=1$}{s=1} in every dimension}\label{sec:s1}
+
+In this section $s=1$, $K(x)=x/|x|^2$ and $R=R^1$, so that $R\sigma(x)=\int K(y-x)\dd\sigma(y)$. We prove the following density bound. By Theorem~\ref{thm:E}(a) it implies the maximum principle for $s=1$; see the proof of Theorem~\ref{thm:F} in Section~\ref{ss:s1proof}.
+
+\begin{theorem}\label{thm:s1}
+Let $d\ge2$. There is a constant $C=C(d)$ such that $\theta_\mu\le C\sup_{\supp\mu}|R\mu|$ for all $\mu\in\cA_d$.
+\end{theorem}
+
+For $d=2$ this is classical, with $C=1$: Gauss's theorem gives $2\pi\mu(B(x,r))=\big|\int_{\partial B(x,r)}R\mu\cdot\mathbf n\dd\sigma\big|\le2\pi r\sup_{\R^2}|R\mu|$, and $\sup_{\R^2}|R\mu|=\sup_{\supp\mu}|R\mu|$ by (K1). The proof below covers all $d\ge2$. It is by contradiction and compactness, as the proof of \cite[Theorem~2.3]{EN18} for $0<s<1$, and it gives no value of $C$.
+
+\emph{Idea of the proof.} If the theorem fails, then suitable rescaled measures $\mu_j$ with $\sup_{\supp\mu_j}|R\mu_j|\to0$ have a weak limit $\nu\ne0$. Two facts show that this is impossible.
+\begin{enumerate}
+\item[(1)] \emph{$\nu$ is not carried by a line} (Lemma~\ref{lem:noline}). For a measure with a bounded density at most one half of the energy $\int|R(\varphi\mu)|^2\varphi\dd\mu$ lies in any one direction, because the symmetrization of each component of the kernel $K$ is nonnegative \cite[Lemma~1]{MPV11}. If $\nu$ were carried by a line, then all the energy would lie in the direction of this line. So the energy would be $0$, and this contradicts a virial identity.
+\item[(2)] \emph{The Menger curvature of $\nu$ is bounded at $\nu$-almost every point} (Lemma~\ref{lem:ptcurv}). For reflectionless measures and $0<s<1$ a bound of this kind is the main lemma of Prat and Tolsa \cite[Main Lemma~3.1]{PT15}. It follows that each blow-down of $\nu$ at such a point is carried by a line. This contradicts (1), because the blow-downs are again limits of the same kind.
+\end{enumerate}
+
+We use that $K(y-x)\cdot(y-x)=1$ for $x\ne y$, that $K(x/r)=rK(x)$ for $r>0$, and that
+\begin{equation}\label{eq:Kdiff}
+|K(a)-K(b)|=\frac{|a-b|}{|a|\,|b|}\qquad(a,b\in\R^d\setminus\{0\});
+\end{equation}
+for the last identity square both sides. If a positive measure $\sigma$ on $\R^d$ satisfies $\sigma(B(x,r))\le r$ for all $x$ and $r$, then this bound holds for closed balls, too, $\sigma$ has no atoms, and
+\begin{equation}\label{eq:tail2}
+\int_{\{|y-p|\ge t\}}\frac{\dd\sigma(y)}{|y-p|^2}=\int_t^\infty\frac2{u^3}\,\sigma(\{t\le|y-p|\le u\})\dd u\le\frac2t\qquad(p\in\R^d,\ t>0).
+\end{equation}
+
+\subsection{Symmetrization}
+For distinct points $x,y,z\in\R^d$ let $c(x,y,z)$ be the reciprocal of the radius of the circle through $x,y,z$, with $c(x,y,z)=0$ if the points are collinear; put $c(x,y,z)=0$ if two of the points coincide. If $\ell_{yz}$ is the line through $y$ and $z$, then $c(x,y,z)=2\dist(x,\ell_{yz})/(|x-y||x-z|)$. So $c^2$ is continuous on the open set of all triples of distinct points, and it is lower semicontinuous on $(\R^d)^3$. Let $P=P(x,y,z)$ be a two-dimensional linear subspace of $\R^d$ that contains $y-x$ and $z-x$, and let $\pi_P$ be the orthogonal projection onto $P$. We write $\sum_{\mathrm{cyc}}$ for the sum over the three choices $(x;y,z)$, $(y;z,x)$, $(z;x,y)$ of the base point and of the two other points.
+
+\begin{lemma}\label{lem:symm}
+For distinct points $x,y,z\in\R^d$ and every $e\in\R^d$,
+\[
+\sum_{\mathrm{cyc}}K(y-x)\cdot K(z-x)=\tfrac12\,c(x,y,z)^2,\qquad
+\sum_{\mathrm{cyc}}\big(e\cdot K(y-x)\big)\big(e\cdot K(z-x)\big)=\tfrac14\,|\pi_Pe|^2\,c(x,y,z)^2.
+\]
+\end{lemma}
+
+The first identity is due to Melnikov \cite{Mel95}. For the coordinate vectors $e$ the second one is contained in \cite[Lemma~1 and its proof]{MPV11}; the authors add that the control of the symmetrization of one component by those of the others was known to S.~Semmes. We include the short proof.
+
+\begin{proof}
+Let $\alpha,\beta,\gamma$ be the angles of the triangle at $x,y,z$ and $r$ the radius of the circle. The first sum is $(|y-z|\cos\alpha+|z-x|\cos\beta+|x-y|\cos\gamma)/(|x-y||y-z||z-x|)$. As $|y-z|=2r\sin\alpha$, and so on, the numerator is $r(\sin2\alpha+\sin2\beta+\sin2\gamma)=4r\sin\alpha\sin\beta\sin\gamma$ and the denominator is $8r^3\sin\alpha\sin\beta\sin\gamma$. The quotient is $1/(2r^2)$. For collinear points with the coordinates $u,v,w$ on their line the sum is
+\begin{equation}\label{eq:parfrac}
+\frac1{(v-u)(w-u)}+\frac1{(w-v)(u-v)}+\frac1{(u-w)(v-w)}=0 .
+\end{equation}
+For the second identity note that $K(y-x)\in P$, so $e\cdot K(y-x)=\pi_Pe\cdot K(y-x)$. Let $\pi_Pe=|\pi_Pe|\,u$ with a unit vector $u\in P$, and identify $P$ with $\mathbb C$ such that $u=1$. Then $K(\zeta)=1/\bar\zeta$ and $u\cdot K(\zeta)=\operatorname{Re}(1/\zeta)$. For complex numbers, $\operatorname{Re}a\,\operatorname{Re}b=\frac12\operatorname{Re}(ab)+\frac12\operatorname{Re}(a\bar b)$. We take $a=1/(y-x)$ and $b=1/(z-x)$. Then $\sum_{\mathrm{cyc}}ab=0$ by \eqref{eq:parfrac}, now for complex numbers, and $\operatorname{Re}(a\bar b)=K(y-x)\cdot K(z-x)$. So the second sum is $|\pi_Pe|^2\cdot\frac12\cdot\frac12c(x,y,z)^2$.
+\end{proof}
+
+\begin{lemma}[energy identities]\label{lem:energy}
+Let $\mu\in\cA_d$ and let $f,\varphi\ge0$ be bounded Borel functions on $\R^d$. All integrals below converge absolutely, and with $c=c(x,y,z)$
+\begin{align}
+\int\big(e\cdot R(\varphi\mu)\big)^2\varphi\dd\mu&\le\frac12\int|R(\varphi\mu)|^2\varphi\dd\mu\qquad\text{for every unit vector }e\in\R^d,\label{eq:half}\\
+\frac12\iiint c^2f(x)\varphi(y)\varphi(z)\dd\mu(x)\dd\mu(y)\dd\mu(z)&=\int|R(\varphi\mu)|^2f\dd\mu+2\int R(f\mu)\cdot R(\varphi\mu)\,\varphi\dd\mu,\label{eq:local}\\
+\int R(f\mu)\varphi\dd\mu&=-\int R(\varphi\mu)f\dd\mu,\qquad\text{in particular}\quad\int R(\varphi\mu)\varphi\dd\mu=0,\label{eq:odd}\\
+\int x\cdot R(\varphi\mu)(x)\,\varphi(x)\dd\mu(x)&=-\frac12\Big(\int\varphi\dd\mu\Big)^2.\label{eq:virial}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The density of $\mu$ is bounded and has compact support, and $d\ge2$. So $\sup_x\int|x-y|^{-1}\dd\mu(y)<\infty$, Fubini's theorem applies, and the triples and pairs with two equal points form null sets. The left side of \eqref{eq:half} is the integral of $(e\cdot K(y-x))(e\cdot K(z-x))$ against $\varphi(x)\varphi(y)\varphi(z)\dd\mu(x)\dd\mu(y)\dd\mu(z)$. We average over the three cyclic permutations of the variables and use Lemma~\ref{lem:symm}. This gives
+\[
+\int\big(e\cdot R(\varphi\mu)\big)^2\varphi\dd\mu=\frac1{12}\iiint|\pi_Pe|^2c^2\varphi\varphi\varphi\dd\mu^3,\qquad
+\int|R(\varphi\mu)|^2\varphi\dd\mu=\frac16\iiint c^2\varphi\varphi\varphi\dd\mu^3,
+\]
+and \eqref{eq:half} follows from $|\pi_Pe|\le1$. For \eqref{eq:local} multiply the first identity of Lemma~\ref{lem:symm} by $f(x)\varphi(y)\varphi(z)$ and integrate. The base point $x$ gives $\int|R(\varphi\mu)|^2f\dd\mu$, and each of the base points $y$ and $z$ gives $\int R(f\mu)\cdot R(\varphi\mu)\varphi\dd\mu$. The identity \eqref{eq:odd} holds because $K$ is odd. Finally, the left side of \eqref{eq:virial} is $\iint x\cdot K(y-x)\varphi(x)\varphi(y)\dd\mu(x)\dd\mu(y)$. Interchange $x$ and $y$, take the mean of both expressions, and use $(x-y)\cdot K(y-x)=-1$.
+\end{proof}
+
+\begin{remark}\label{rem:halfline}
+The inequality \eqref{eq:half} is the heart of the argument. It fails for principal values with respect to length measure on a line: there $\int(R(\varphi\mu))^2\varphi\dd\mu=\frac{\pi^2}3\int\varphi^3\dd t>0$ by Tricomi's identity, and the direction $e$ of the line carries all the energy. The bounded density excludes the contribution of the diagonal $y=z$, which produces this term.
+\end{remark}
+
+\subsection{Uniform bounds}
+Let $C_1=C_1(d,1)$ be the constant of Theorem~\ref{thm:E}(a) and put $c_3=C_1+13$. For $\rho>0$ let $\chi_\rho(y)=\min\{1,(2-|y|/\rho)_+\}$. This function is $1$ on $\overline{B(0,\rho)}$ and $0$ off $B(0,2\rho)$, and it has the Lipschitz constant $1/\rho$. For $\mu\in\cA_d$ the field of the far part of $\mu$ is
+\[
+T_\rho=T_\rho^\mu=R\big((1-\chi_\rho)\mu\big)=R\mu-R(\chi_\rho\mu).
+\]
+
+\begin{lemma}\label{lem:unif}
+Let $\mu\in\cA_d$ with $\theta_\mu\le1$ and $\sup_{\supp\mu}|R\mu|\le1$, let $\rho>0$ and $|x|\le\rho/2$.
+\begin{enumerate}
+\item[(a)] $|T_\rho(x)-T_\rho(0)|\le4|x|/\rho$ and $|T_\rho(x)|\le c_3$.
+\item[(b)] Let $\varphi\ge0$ be a Lipschitz function with $\varphi=0$ off $B(0,\rho/2)$, and let $b_\varphi$ be the maximum of its Lipschitz constant and of $2\|\varphi\|_\infty/\rho$. Then
+\begin{equation}\label{eq:split}
+R(\varphi\mu)(x)=\int k_\varphi(x,y)\dd\mu(y)+\varphi(x)R\mu(x)-\varphi(x)T_\rho(x),\qquad k_\varphi(x,y)=\big(\varphi(y)-\varphi(x)\chi_\rho(y)\big)K(y-x),
+\end{equation}
+where $|k_\varphi|\le b_\varphi$ and $k_\varphi(x,y)=0$ for $|y|\ge2\rho$. Hence $|R(\varphi\mu)(x)|\le2\rho\,b_\varphi+\|\varphi\|_\infty(|R\mu(x)|+c_3)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $|y|\ge\rho$, then $|y-x|\ge|y|/2$. By \eqref{eq:Kdiff} and \eqref{eq:tail2},
+\[
+|T_\rho(x)-T_\rho(0)|\le\int_{\{|y|\ge\rho\}}\frac{|x|}{|y-x|\,|y|}\dd\mu(y)\le2|x|\cdot\frac2\rho=\frac{4|x|}\rho\le2 .
+\]
+By Theorem~\ref{thm:E}(a), $|R\mu|\le1+C_1$ on $\R^d$. Let $\langle\cdot\rangle$ denote the mean over $B(0,\rho/2)$ with respect to $m_d$. For every $y$ we have $\langle|\cdot-y|^{-1}\rangle\le\langle|\cdot|^{-1}\rangle=\frac{2d}{(d-1)\rho}\le\frac4\rho$, so $\langle|R(\chi_\rho\mu)|\rangle\le\frac4\rho\mu(B(0,2\rho))\le8$. Hence $|T_\rho(0)|\le\langle|T_\rho|\rangle+2\le(1+C_1)+8+2$ and $|T_\rho(x)|\le C_1+13$.
+
+(b) The integral of $k_\varphi(x,\cdot)$ is $R(\varphi\mu)(x)-\varphi(x)R(\chi_\rho\mu)(x)$, and $R(\chi_\rho\mu)=R\mu-T_\rho$. This is \eqref{eq:split}. If $|y|\le\rho$, then $\chi_\rho(y)=1$ and $|k_\varphi(x,y)|=|\varphi(y)-\varphi(x)|/|y-x|$. If $\rho\le|y|\le2\rho$, then $\varphi(y)=0$ and $|y-x|\ge\rho/2$, so $|k_\varphi(x,y)|\le2\|\varphi\|_\infty/\rho$. The last bound follows from (a) and $\mu(B(0,2\rho))\le2\rho$.
+\end{proof}
+
+\subsection{Limit measures}
+\begin{definition}\label{def:limit}
+A positive Borel measure $\nu$ on $\R^d$ is a \emph{limit measure} if there are measures $\mu_j\in\cA_d$ with $\theta_{\mu_j}\le1$ and $\eps_j:=\sup_{\supp\mu_j}|R\mu_j|\to0$ such that $\mu_j\to\nu$ weakly, that is, $\int g\dd\mu_j\to\int g\dd\nu$ for every $g\in C_c(\R^d)$.
+\end{definition}
+
+We use the following facts.
+\begin{enumerate}
+\item[(L1)] $\nu(B(x,r))\le\liminf_j\mu_j(B(x,r))\le r$ for all $x\in\R^d$ and $r>0$. So \eqref{eq:tail2} holds for $\sigma=\nu$, and $\nu$ has no atoms.
+\item[(L2)] Every sequence $\mu_j\in\cA_d$ with $\theta_{\mu_j}\le1$ and $\eps_j\to0$ has a weakly convergent subsequence. The weak topology is metrizable on the set of all measures $\sigma$ with $\sigma(B(0,n))\le n$ for $n=1,2,\dots$. Hence every weak limit of limit measures is a limit measure (take a diagonal sequence).
+\item[(L3)] For $x_0\in\R^d$, $r>0$ and a measure $\sigma$ let $\sigma^{x_0,r}(E)=r^{-1}\sigma(x_0+rE)$. If $\mu\in\cA_d$, then $\mu^{x_0,r}\in\cA_d$, and $R\mu^{x_0,r}(x)=R\mu(x_0+rx)$ because $K(x/r)=rK(x)$. So $\mu$ and $\mu^{x_0,r}$ have the same $\theta$ and the same supremum of the field on the support. If $\nu$ is a limit measure, then so is $\nu^{x_0,r}$.
+\item[(L4)] If $\sigma_j\to\sigma$ weakly and $h\ge0$ is lower semicontinuous on $(\R^d)^k$, then $\int h\dd\sigma^{\otimes k}\le\liminf_j\int h\dd\sigma_j^{\otimes k}$. Indeed, the product measures converge weakly, and $h$ is the limit of an increasing sequence of nonnegative functions in $C_c((\R^d)^k)$.
+\end{enumerate}
+
+\begin{lemma}[passage to the limit]\label{lem:limit}
+Let $\nu$ be a limit measure with $\mu_j$ as in Definition~\textup{\ref{def:limit}}, let $\rho>0$, and let $\varphi\ge0$ be a Lipschitz function with $\varphi=0$ off $B(0,\rho/2)$. After passing to a subsequence there is a continuous function $g:\overline{B(0,\rho/2)}\to\R^d$ such that
+\begin{equation}\label{eq:unifconv}
+\sup\big\{|R(\varphi\mu_j)(x)-g(x)|:\ x\in\supp\mu_j,\ |x|\le\rho/2\big\}\longrightarrow0 .
+\end{equation}
+There is a vector $\tau\in\R^d$ such that for $|x|\le\rho/2$
+\begin{equation}\label{eq:glimit}
+g(x)=\int k_\varphi(x,y)\dd\nu(y)-\varphi(x)T(x),\qquad T(x)=\tau+\int\big(1-\chi_\rho(y)\big)\big(K(y-x)-K(y)\big)\dd\nu(y).
+\end{equation}
+Moreover, for every unit vector $e$,
+\begin{equation}\label{eq:limitids}
+\int(e\cdot g)^2\varphi\dd\nu\le\frac12\int|g|^2\varphi\dd\nu,\qquad\int g\,\varphi\dd\nu=0,\qquad\int x\cdot g(x)\,\varphi(x)\dd\nu(x)=-\frac12\Big(\int\varphi\dd\nu\Big)^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use \eqref{eq:split} for $\mu_j$ and may assume $\eps_j\le1$. The term $\varphi R\mu_j$ tends to $0$ uniformly on $\supp\mu_j$. This is the only place where the smallness of the field is used, and it is used only on the support.
+
+We need one remark. (U) If $X\subset\R^d$ is compact and $k\in C(X\times\R^d)$ vanishes for $|y|\ge n$, then $\int k(x,y)\dd\mu_j(y)\to\int k(x,y)\dd\nu(y)$ uniformly in $x\in X$, because these functions converge pointwise and are equicontinuous; note that $\mu_j(\overline{B(0,n)})\le n$.
+
+\emph{Far field.} By Lemma~\ref{lem:unif}(a) we may assume that $T^{\mu_j}_\rho(0)\to\tau$. Let $X=\overline{B(0,\rho/2)}$. The integrand of
+\[
+T^{\mu_j}_\rho(x)-T^{\mu_j}_\rho(0)=\int\big(1-\chi_\rho(y)\big)\big(K(y-x)-K(y)\big)\dd\mu_j(y)
+\]
+is continuous on $X\times\R^d$ and at most $2|x|/|y|^2$. By \eqref{eq:tail2} the part $|y|\ge n$ contributes at most $4|x|/n\le2\rho/n$, for all $j$ and also for $\nu$. With a continuous cut-off at $|y|\sim n$ and (U) we get $T^{\mu_j}_\rho\to T$ uniformly on $X$.
+
+\emph{Near field.} The kernel $k_\varphi$ is bounded by $b_\varphi$, it is continuous off the diagonal, and it vanishes for $|y|\ge2\rho$. For $\eta>0$ we multiply it by $\min\{1,(|x-y|/\eta-1)_+\}$. For the product (U) applies, and the error is at most $b_\varphi\,\sigma(\overline{B(x,2\eta)})\le2\eta\,b_\varphi$, for $\sigma=\mu_j$ and for $\sigma=\nu$. So $\int k_\varphi(\cdot,y)\dd\mu_j(y)\to\int k_\varphi(\cdot,y)\dd\nu(y)$ uniformly on $X$, and the limit is continuous. This proves \eqref{eq:unifconv} and \eqref{eq:glimit}.
+
+Finally, the functions $(e\cdot g)^2\varphi$, $|g|^2\varphi$, $g\varphi$ and $x\cdot g(x)\varphi(x)$, extended by $0$, are continuous with compact support, and $R(\varphi\mu_j)-g\to0$ uniformly on $\supp\mu_j\cap\supp\varphi$. So \eqref{eq:half}, \eqref{eq:odd} and \eqref{eq:virial} for $\mu_j$ give \eqref{eq:limitids} in the limit.
+\end{proof}
+
+\begin{lemma}[no limit measure lives on a line]\label{lem:noline}
+If a limit measure $\nu$ is carried by a line $\ell$, then $\nu=0$.
+\end{lemma}
+
+\begin{proof}
+Let $e_1$ be a unit vector parallel to $\ell$ and suppose that $\nu\ne0$. Choose $\rho>0$ and a Lipschitz function $\varphi\ge0$ with $\varphi=0$ off $B(0,\rho/2)$ and $\int\varphi\dd\nu>0$; then also $\int\varphi^2\dd\nu>0$. Let $g$ and $T$ be as in Lemma~\ref{lem:limit} and let $x,x'\in\ell\cap\overline{B(0,\rho/2)}$. For $y\in\ell$ the vectors $K(y-x)$ and $K(y-x')$ are parallel to $e_1$. As $\nu$ is carried by $\ell$, the vectors $\int k_\varphi(x,y)\dd\nu(y)$ and $T(x)-T(x')$ are parallel to $e_1$. So the component of $T$ orthogonal to $e_1$ is a constant vector $\tau'$ on $\ell\cap\overline{B(0,\rho/2)}$, and by \eqref{eq:glimit} the component of $g$ orthogonal to $e_1$ is $-\varphi\tau'$ there. The second identity in \eqref{eq:limitids} gives $\tau'\int\varphi^2\dd\nu=0$, so $\tau'=0$ and $g=(e_1\cdot g)e_1$ on $\ell\cap\overline{B(0,\rho/2)}$. Now the first relation in \eqref{eq:limitids} with $e=e_1$ reads $\int|g|^2\varphi\dd\nu\le\frac12\int|g|^2\varphi\dd\nu<\infty$. So $g=0$ at $\varphi\nu$-almost every point, and the third relation gives $\int\varphi\dd\nu=0$, a contradiction.
+\end{proof}
+
+\subsection{The curvature of a limit measure}
+
+\begin{lemma}\label{lem:ptcurv}
+There is a constant $C_2=C_2(d)$ such that for every limit measure $\nu$
+\[
+\kappa_\nu(x):=\iint c(x,y,z)^2\dd\nu(y)\dd\nu(z)\le C_2\,\theta_\infty\quad\text{for $\nu$-almost every }x,\qquad\theta_\infty:=\liminf_{N\to\infty}\frac{\nu(\overline{B(0,N)})}N\le1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $r>0$, a Lipschitz function $f\ge0$ with $f=0$ off $B(0,r)$, and $N\ge8r$. Let $\varphi=\varphi_N=\chi_{N/2}$; so $\varphi=1$ on $\overline{B(0,N/2)}$, $\varphi=0$ off $B(0,N)$, and $\varphi$ has the Lipschitz constant $2/N$. Let $\mu=\mu_j$ be one of the measures in Definition~\ref{def:limit} with $\eps=\eps_j\le1$, and put
+\[
+G=R(\varphi\mu),\qquad a=\int f\dd\mu,\qquad t=-T^\mu_{N/2}(0)\in\R^d .
+\]
+Then $|t|\le c_3$ by Lemma~\ref{lem:unif}(a). For $y\in\supp\mu$ we have $|R\mu(y)|\le\eps$, and therefore
+\begin{enumerate}
+\item[(i)] $|G(y)-t|\le\eps+8|y|/N$ if $|y|\le N/4$, because $G=R\mu-T_{N/2}$ and by Lemma~\ref{lem:unif}(a) with $\rho=N/2$;
+\item[(ii)] $|G(y)|\le c_3+9$ if $|y|\le N$, by Lemma~\ref{lem:unif}(b) with $\rho=2N$ and $b_\varphi=2/N$;
+\item[(iii)] $|R(f\mu)(y)|\le C_f$ if $|y|\le2r$, with a number $C_f$ that does not depend on $j$ and $N$, by Lemma~\ref{lem:unif}(b) with $\rho=4r$ and with $f$ in place of $\varphi$; and $|R(f\mu)(y)|\le\int f(x)|x-y|^{-1}\dd\mu(x)\le2a/|y|$ if $|y|\ge2r$.
+\end{enumerate}
+By \eqref{eq:local}, $\frac12\iiint c^2f(x)\varphi(y)\varphi(z)\dd\mu^3=I_1+I_2$ with $I_1=\int|G|^2f\dd\mu$ and $I_2=2\int R(f\mu)\cdot G\,\varphi\dd\mu$.
+
+\emph{The term $I_1$.} On $\supp f\cap\supp\mu$ we have $|G-t|\le\kappa:=\eps+8r/N\le2$ by (i), so $|G|^2\le|t|^2+2|t|\kappa+\kappa^2$ and $I_1\le|t|^2a+(2c_3+2)\kappa a$.
+
+\emph{The term $I_2$.} Write $G=t+(G-t)$. By \eqref{eq:odd},
+\[
+2t\cdot\int R(f\mu)\varphi\dd\mu=-2t\cdot\int f\,G\dd\mu\le-2|t|^2a+2c_3\kappa a .
+\]
+By (i), (ii) and (iii) the remaining part $2\int R(f\mu)\cdot(G-t)\varphi\dd\mu$ is at most the sum of
+\begin{align*}
+&2C_f\Big(\eps+\frac{16r}N\Big)\mu(B(0,2r))\le4rC_f\Big(\eps+\frac{16r}N\Big)&&(|y|<2r),\\
+&2\int_{\{2r\le|y|\le N/4\}}\frac{2a}{|y|}\Big(\eps+\frac{8|y|}N\Big)\dd\mu(y)\le\frac{\eps aN}{2r}+\frac{32a}N\,\mu(\overline{B(0,N)})&&(2r\le|y|\le N/4),\\
+&2\cdot\frac{8a}N\,(2c_3+9)\,\mu(\overline{B(0,N)})&&(N/4<|y|<N).
+\end{align*}
+
+\emph{The sum.} The terms with $|t|^2$ add up to $-|t|^2a\le0$; so the unknown far field disappears. With $C_2=64+32(2c_3+9)$, $a_j=\int f\dd\mu_j$, and for all large $j$ we obtain
+\begin{equation}\label{eq:curvj}
+\frac12\iiint c^2f(x)\varphi_N(y)\varphi_N(z)\dd\mu_j^3\le\frac{C_2}2\,a_j\,\frac{\mu_j(\overline{B(0,N)})}N+E_j,
+\end{equation}
+where $E_j=(4c_3+2)(\eps_j+\frac{8r}N)a_j+4rC_f(\eps_j+\frac{16r}N)+\frac{\eps_ja_jN}{2r}$. Let $j\to\infty$ with fixed $f$ and $N$. Then $a_j\to\int f\dd\nu$, $\limsup_j\mu_j(\overline{B(0,N)})\le\nu(\overline{B(0,N)})$ and $\limsup_jE_j\le C(f)/N$. The left side is treated by (L4), since $c^2$ and hence $c^2f(x)\varphi_N(y)\varphi_N(z)$ is lower semicontinuous. So
+\[
+\frac12\iiint c^2f(x)\varphi_N(y)\varphi_N(z)\dd\nu^3\le\frac{C_2}2\,\frac{\nu(\overline{B(0,N)})}N\int f\dd\nu+\frac{C(f)}N .
+\]
+As $N\uparrow\infty$ we have $\varphi_N\uparrow1$. We let $N\to\infty$ along a sequence with $\nu(\overline{B(0,N)})/N\to\theta_\infty$ and get $\int\kappa_\nu f\dd\nu\le C_2\theta_\infty\int f\dd\nu$. This holds for all Lipschitz functions $f\ge0$ with compact support, which proves the lemma.
+\end{proof}
+
+\subsection{Proof of Theorems~\ref{thm:s1} and~\ref{thm:F}}\label{ss:s1proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:s1}]
+Suppose that the theorem is false for some $d$. Then for every $j$ there is $\mu_j\in\cA_d$ with $\theta_{\mu_j}>j\sup_{\supp\mu_j}|R\mu_j|$. We multiply $\mu_j$ by a constant such that $\theta_{\mu_j}=1$. There is a ball with $\mu_j(B(x_j,r_j))\ge\frac12r_j$, and we replace $\mu_j$ by $\mu_j^{x_j,r_j}$, see (L3). Now $\theta_{\mu_j}=1$, $\sup_{\supp\mu_j}|R\mu_j|<1/j$ and $\mu_j(B(0,1))\ge\frac12$. By (L2) a subsequence converges weakly to a limit measure $\nu$, and $\nu(\overline{B(0,1)})\ge\frac12$, so $\nu\ne0$. Let $\theta_\infty$ and $\kappa_\nu$ be as in Lemma~\ref{lem:ptcurv}, and choose a point $x_0\in\supp\nu$ with $\kappa_\nu(x_0)\le C_2\theta_\infty$.
+
+\emph{Case $\theta_\infty=0$.} Then $c(x_0,y,z)=0$ for $\nu\otimes\nu$-almost every $(y,z)$. The set $U$ of all $(y,z)$ for which $y-x_0$ and $z-x_0$ are linearly independent is open, and $c(x_0,\cdot,\cdot)>0$ on $U$. So $(\nu\otimes\nu)(U)=0$, and $U$ does not meet $\supp\nu\times\supp\nu$. As $\nu$ has no atoms, $\supp\nu$ contains a point $y_0\ne x_0$. Hence $\supp\nu$ is contained in the line through $x_0$ and $y_0$. By Lemma~\ref{lem:noline}, $\nu=0$, a contradiction.
+
+\emph{Case $\theta_\infty>0$.} For $N>0$ let $\nu_N=\nu^{x_0,N}$, which is a limit measure by (L3). If $N\ge|x_0|$ is large, then $\nu_N(\overline{B(0,2)})=\nu(\overline{B(x_0,2N)})/N\ge\nu(\overline{B(0,N)})/N\ge\frac12\theta_\infty$. By compactness and (L2) there are $N_i\to\infty$ such that $\nu_{N_i}$ converges weakly to a limit measure $\nu_\infty$, and $\nu_\infty(\overline{B(0,2)})\ge\frac12\theta_\infty>0$. Let $\delta>0$. Since $c(0,y/N,z/N)=Nc(0,y,z)$ and $\nu_N\otimes\nu_N$ carries the factor $N^{-2}$,
+\[
+\iint_{\{|y|,|z|>\delta\}}c(0,y,z)^2\dd\nu_N(y)\dd\nu_N(z)=\iint_{\{|y-x_0|,|z-x_0|>\delta N\}}c(x_0,y,z)^2\dd\nu(y)\dd\nu(z)\longrightarrow0
+\]
+as $N\to\infty$, because $\kappa_\nu(x_0)<\infty$. By (L4) the double integral on the left with $\nu_\infty$ in place of $\nu_N$ is $0$ for every $\delta>0$. As in the first case, with $0$ in place of $x_0$, it follows that $\supp\nu_\infty$ is contained in a line through $0$. By Lemma~\ref{lem:noline}, $\nu_\infty=0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+The density bound is Theorem~\ref{thm:s1}. With Theorem~\ref{thm:E}(a) it gives $\sup_{\R^d}|R\mu|\le(1+C_1C)\sup_{\supp\mu}|R\mu|$ for all $\mu\in\cA_d$, so $\Cst(d,1)\le1+C_1C<\infty$. Now let $\nu\ne0$ be a finite positive measure with compact support and $\nu(B(x,r))\le\Lambda r^\beta$ for all balls, where $\beta>1$; here $\beta\le d$, because $\nu\ne0$. Then $\nu$ has no atoms, so $\diam\supp\nu>0$, and $\sup_{\supp\nu}|R\nu|>0$ by Lemma~\ref{lem:cont} and Lemma~\ref{lem:twopoint}. Lemma~\ref{lem:thick} gives $\sup_{\R^d}|R\nu|\le\Cst(d,1)\sup_{\supp\nu}|R\nu|$.
+\end{proof}
+
+\subsection{Problem~\ref{prob:ML1}, and remarks}\label{ss:s1remarks}
+
+\begin{corollary}[stability of lines]\label{cor:ML1}
+Let $d\ge2$. There is $\eps_0=\eps_0(d)>0$ such that no $\mu\in\cA_d$ with $\theta_\mu\le1$ satisfies both conditions \textup{(i)} and \textup{(ii)} in Problem~\textup{\ref{prob:ML1}}. In particular, the answer to Problem~\textup{\ref{prob:ML1}} is positive.
+\end{corollary}
+
+\begin{proof}
+Let $\eps_0\le\frac1{40}$ and suppose that $\mu$ satisfies (ii). As in the proof of Proposition~\ref{prop:MPimpliesML1}, $\theta_\mu\ge\mu(B(0,1))\ge\frac1{10}$. By Theorem~\ref{thm:s1}, $\sup_{\supp\mu}|R\mu|\ge\frac1{10C}$. So (i) fails if also $\eps_0<\frac1{10C}$.
+\end{proof}
+
+Lemma~\ref{lem:noline} contains this statement in the language of weak limits, and it is a step of the proof of Theorem~\ref{thm:s1}. So the lemma $(\mathrm{ML}_1)$ is not only answered, it is also used. The two further inputs that Section~\ref{sec:open} names for the way from $(\mathrm{ML}_1)$ to the maximum principle are not needed. We do not show that limit measures are reflectionless, and we do not use that $1$-reflectionless measures are flat. Lemma~\ref{lem:ptcurv} and the blow-down take their place: they produce a limit measure on a line from every nonzero limit measure.
+
+\begin{remark}[where $s=1$ is used]\label{rem:s1only}
+For $s\ne1$ Lemma~\ref{lem:symm} has no analogue. Let $K_s(x)=x|x|^{-s-1}$, let $e$ be a unit vector, and consider the points $0,e,2e$. The sum of the products $(e\cdot K_s(y-x))(e\cdot K_s(z-x))$ over the three base points is $2^{1-s}-1$. This is positive for $s<1$. So collinear points have positive energy, and \eqref{eq:half} fails for thin tubes around a segment. For $s>1$ the sum is negative, whereas it is positive for the vector kernel and an equilateral triangle; so there is no curvature with a sign. In addition, $\Cst(d,s)\to\infty$ as $s\uparrow1$ by Theorem~\ref{thm:B}, while $\Cst(d,1)<\infty$. The best constant is therefore not continuous from the left at $s=1$, just as at $s=d-1$, and Theorem~\ref{thm:F} cannot be obtained as a limit of the results for $s<1$.
+\end{remark}
+
+\begin{remark}[the role of the bounded density]\label{rem:lines}
+On a line, with length measure and principal values, Theorem~\ref{thm:s1} is false. For $0<\eps<1$ let $\varrho(t)=(1-\eps\log^+|t|)_+$. Then $\int_{-1}^1\varrho\dd t=2$. On the other hand, an integration by parts gives
+\[
+\Big|\mathrm{p.v.}\!\int_{\R}\frac{\varrho(u)}{u-t}\dd u\Big|=\Big|\int_0^\infty\varrho'(u)\log\Big|\frac{t-u}{t+u}\Big|\dd u\Big|\le\eps\int_0^\infty\Big|\log\Big|\frac{t-u}{t+u}\Big|\Big|\frac{\dd u}u=\frac{\pi^2}2\,\eps .
+\]
+So one cannot exclude a line as a limit by saying that its field is not small in the sense of principal values. In the proof of Lemma~\ref{lem:noline} the inequality \eqref{eq:half}, which holds for bounded densities in $\R^d$ and not for the length measure, is carried to the limit.
+\end{remark}
+
+\emph{Credit.} The scheme of the proof (rescaling at a dense ball, compactness, contradiction) is that of Eiderman and Nazarov \cite[proof of Theorem~2.3]{EN18}. Lemma~\ref{lem:symm} is known, see the remarks after it. Lemma~\ref{lem:ptcurv} is modelled on \cite[Main Lemma~3.1]{PT15}; there the measure is reflectionless, its Riesz transform is bounded on $L^2$, and $0<s<1$. As far as we can tell, Lemma~\ref{lem:noline}, Lemma~\ref{lem:ptcurv} for $s=1$, and Theorems~\ref{thm:s1} and~\ref{thm:F} for $d\ge3$ are new.
+
 
 \appendix
 \section{Numerical evidence}\label{app:num}
@@ -738,6 +990,9 @@ B.~Jaye, F.~Nazarov and A.~Volberg, \emph{The fractional Riesz transform and an 
 
 \bibitem[Mel95]{Mel95}
 M.~S.~Mel'nikov, \emph{Analytic capacity: discrete approach and curvature of measure}, Sb. Math. \textbf{186} (1995), no.~6, 827--846, \href{https://doi.org/10.1070/SM1995v186n06ABEH000045}{doi:10.1070/SM1995v186n06ABEH000045}.
+
+\bibitem[MPV11]{MPV11}
+J.~Mateu, L.~Prat and J.~Verdera, \emph{Capacities associated with scalar signed Riesz kernels, and analytic capacity}, Indiana Univ. Math. J. \textbf{60} (2011), no.~4, 1319--1362, \href{https://doi.org/10.1512/iumj.2011.60.4355}{doi:10.1512/iumj.2011.60.4355}; arXiv:1004.2170.
 
 \bibitem[MV95]{MV95}
 M.~Melnikov and J.~Verdera, \emph{A geometric proof of the $L^2$ boundedness of the Cauchy integral on Lipschitz graphs}, Internat. Math. Res. Notices 1995, no.~7, 325--331, \href{https://doi.org/10.1155/S1073792895000249}{doi:10.1155/S1073792895000249}.

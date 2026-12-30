@@ -1,3 +1,38 @@
+Curated by Paata Ivanisvili
+
+**Status: DRAFT, paper audit pending** (version 3, 29 December 2026, 15:30 PT; the versions before were FINAL, their records follow below).
+
+| | |
+|---|---|
+| Version | 3: new Theorem 3 and new Section 14, exponents above s/2 along a sequence of radii (problem N055) |
+| Pages | 31 (version 2: 25) |
+| `main.tex` | md5 8cbb27892ded559bc9a118406006597e |
+| `main.pdf` | md5 c705b3afef36bae12e035fbb161a1d93 |
+| Sources | `targets/riesz-reflectionless-additions/`: `constructor_A.md` (a926d7b889a00a9a312260ff7bddbf7b), `audit_hostile_BC.md` (a0788939b3ee42bf7ff7804a84029cf6), `blind_reconstruction_BC.md` (b1f6173301ac9c9ddf108ca370b605bc); verdicts in `AUDIT.md` there |
+| Changes | `REVISIONS.md`, section "Version 3" |
+
+**What is new.** Theorem 3: for a nonzero nice reflectionless μ and 1 < s < d−1, limsup R^{−g}μ(B(0,R)) = ∞ for every g < s−1 if s ≤ 5 or s ≥ d−3 or d ≤ 19, for every g < 4 if s ≥ 5, and for every g < (s+1)/2 if s ≥ max(3, d−7). This is the bound of Question 10.4 along a sequence of radii for 2 < s < 8, for s > 2 with s ≥ d−7, and for s > 2 with d ≤ 19. It does not answer Question 10.4 (all large R).
+
+**Credit (mandatory, from the hostile audit).** The positivity of the quadratic form in the limiting case κ = s−1 is a theorem of S. Eilertsen, J. Funct. Anal. 185 (2001), 342–366: his inequality (6) = (41), for λ in (0,2] ∪ [n/2−2, n/2), and the exact condition in the remark at the end of Section 5. The integrator read these places in a machine-read full text of the article (the PDF at the publisher could not be opened); the number of the theorem in Section 5 was not legible, so the paper cites the formula numbers.
+
+**Which proof.** A combination. The multipliers (Lemma 14.12) and the inequalities for the arguments of Gamma functions (Lemmas 14.4 to 14.7) are those of the blind reader (exponents κ < s−1, no logarithm needed). The localization and the iteration (Section 14.3) are those of the constructor (Theorem A′, Steps 2 to 4), with the fixes B-1, B-3, B-4 of the audit. New in the integration, so to be checked with care: in Proposition 14.9 only the term l = 0 is kept, and it is compared with the kernel (|x||y|)^{−b}(|x|+|y|)^{1−s}; this replaces the spherical mean of the constructor and the full coercivity estimate of the blind reader.
+
+**Points that a paper auditor should attack.**
+1. Lemma 14.7: the polynomial (script `code/gamma_phase_exact.py`, exact arithmetic) and the formula for p₀.
+2. Lemma 14.4(c), (d): monotonicity of Θ in σ and b, the comparison with σ+b = 19/2.
+3. Lemma 14.12: the formula for the Riesz potential of |y|^{w−d}Y, the integration by parts at v = 0 (it uses s < d−1).
+4. Proposition 14.9: signs, the lower bound for l = 0, the passage to general ν.
+5. Section 14.3, Step 1: the field χ²X_p is singular at p if κ > 1; dominated convergence.
+6. Section 14.3, Step 2: the three ranges, and the power A(6ρ)^{1/(1+γ)}.
+7. **Remark 14.23** (every g < min{s−1, s+18−d}, for all d) was stated and proved by the blind reader only and re-derived by the integrator; the hostile audit did not see it. It is not used for the sheet as a theorem.
+8. Remark 14.22(b): the sentence on d ≤ 37 is numerical evidence only.
+9. The quotation from [Eil] (symbols converted from a machine-read text).
+10. The sentences on what is open in the abstract and in Sections 1.7 and 13.
+
+---
+
+Record of the earlier versions:
+
 # Status — paper/reflectionless-growth
 
 **22 December 2026, 15:15 PT: outdated status sentences corrected.** Abstract, Sections 1.3, 1.4, 1.7 and 13 (Question 10.4 is answered for s in three intervals; both questions of the problem on larger exponents for most non-integer s); reference [Iva]; standard acknowledgment sentence. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 a6b5e4cc68ab8900a2a4a52286ed3897, `main.pdf` md5 10e73da216f9291d2362bf82cb93b6a6, 25 pages (other md5 sums in this file are older).

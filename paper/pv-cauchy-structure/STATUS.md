@@ -1,5 +1,33 @@
 Curated by Paata Ivanisvili
 
+**Status: DRAFT, paper audit pending** (version 2, 29 December 2026, 16:02 PT; the version before was FINAL, its record follows below).
+
+| | |
+|---|---|
+| Version | 2: new Section 11, solutions with atoms and an integrable maximal function (problem N054) |
+| Pages | 19 (before: 17) |
+| `main.tex` | md5 54b051e2e02a2a1e91cace6691cfb0c3 |
+| `main.pdf` | md5 a7be78efc6f5eb43e2d62817631f830c |
+| Sources | `targets/riesz-reflectionless-additions/`: `constructor_A.md` (a926d7b889a00a9a312260ff7bddbf7b), `audit_hostile_AD.md` (5c8a2034024fef560a3a2fc1261e2d48), `blind_reconstruction_AD.md` (eccb53e39c33c8e76d9447ef18129733); verdicts in `AUDIT.md` there |
+| Changes | `REVISIONS.md`, section "Version 2" |
+
+**What is new.** Proposition 11.1: if C(ν) exists |ν|-a.e. and C_*ν ∈ L¹(|ν|), then (𝒞ν)² = Σ m_j²(z−z_j)^{−2} + 2𝒞(C(ν)ν) a.e.; so ν is a solution if and only if (𝒞ν)² = Σ m_j²(z−z_j)^{−2} a.e.; then ν(ℂ)² = Σ m_j², and a positive solution is 0 or a point mass. Compact support is not needed.
+
+**Credit (mandatory, from the hostile audit).** The proof is that of Melnikov, Poltoratski and Volberg, arXiv:0704.0621, Theorem 2.2, with atoms allowed; the statement on positive measures is in essence their Theorem 2.6 (with a correction for measures carried by a hyperplane). Both are quoted in the text and in Remark 11.2. The texts were opened by the integrator.
+
+**Which proof.** That of the blind reader (Sections 7 and 8), in the notation of the paper.
+
+**Points that a paper auditor should attack.**
+1. Proposition 11.1(a), (b) in the general form (C(ν) not assumed to be 0; the equivalence). It is the auditor's optional strengthening S2 (Section 9 of the hostile audit); the blind reader proved the direction from solution to formula. The integrator re-derived it.
+2. Proposition 11.1(c) without compact support: the means over annuli.
+3. Remark 11.2: the correction to Theorem 2.6 of Melnikov, Poltoratski and Volberg.
+4. Remark 11.3: the three examples.
+5. Why this paper and not `paper/cauchy-pv-zero-density`: Theorem 1 and Remark 10.2 here already treat solutions with atoms, and the example of Remark 10.2 shows that the integrability is needed.
+
+---
+
+Record of the earlier version:
+
 **22 December 2026, 19:37 PT: a missing credit and a note on the open questions.** (1) Section 1.3 now says that for bounded sets of positive length on a line the existence of non-zero complex solutions without atoms was known: H. Widom, Trans. Amer. Math. Soc. 97 (1960), 131–160, and K. F. Clancey, Trans. Amer. Math. Soc. 212 (1975), 347–354, Theorem 1. So Theorem 4(c) is new only for sets that are not contained in a line, and the paper says so. The credit was asked for in `targets/pv-cauchy-measures-3/audit_hostile_A.md`, F4; the sheet N054 has had it since then. (2) A dated note at the end of Section 10 states what is known now on the two open questions (sheet N054, parts (A)–(E)): an approximation theorem for the densities on a given rectifiable set, and the set of the compact sets that carry positive solutions is analytic and not Borel. New references [2], [19], [33]; the other numbers have moved, so [28], [29] in the entry below are now [30], [31]. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `8144e7a3c30b6ed319921bf1c224a300`, `main.pdf` md5 `94317f82cade6575f0f411af92821969`, 17 pages. The text before (commit 807d3bcb): `main.tex` md5 `0d2c61d0ac926ec28a315c8ef37b4276`, `main.pdf` md5 `baaa540f183a5f056dd9a0f96eff4e74`. Other md5 sums and page numbers in this file are older.
 
 **22 December 2026, 16:56 PT: credit to earlier texts.** The paragraph after Corollary 1.2 now says that solutions with this property were given before by A. Koide (unrefereed preprint, 5 December 2026) and by A. Vázquez Velasco (two unrefereed texts, pushed on 17 December 2026, 20:12 PT, commits 0c58188e0 and 768b6b6e4). New references [28], [29]. The corollary was never called new here. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 0d2c61d0ac926ec28a315c8ef37b4276 (798 lines), `main.pdf` md5 baaa540f183a5f056dd9a0f96eff4e74 (17 pages, 30 references). The numbers in the text below belong to the version of 06:55 PT. Exact texts: `REVISIONS.md`, last section.

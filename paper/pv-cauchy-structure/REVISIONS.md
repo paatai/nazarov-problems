@@ -87,3 +87,18 @@ H.~Widom, \emph{Singular integral equations in $L_p$}, Trans. Amer. Math. Soc. \
 ```
 
 No theorem, proof or number of a statement changed. `main.tex` md5 `8144e7a3c30b6ed319921bf1c224a300`, `main.pdf` md5 `94317f82cade6575f0f411af92821969`, 17 pages.
+
+## Version 2 (16:02 PT, 29 December 2026): solutions with atoms and an integrable maximal function
+
+Reason: target `riesz-reflectionless-additions`, Part D (hostile audit and blind reconstruction passed; `targets/riesz-reflectionless-additions/AUDIT.md`). All numbers of the older theorems, formulas and sections are unchanged (checked with the label files of both versions: 61 old labels, no change).
+
+New:
+1. **Section 11**, "Solutions with atoms and an integrable maximal function": Proposition 11.1, Remarks 11.2 (credit) and 11.3 (scope and examples).
+2. Reference to O'Neil (1987); the later references have moved by one ([23] and higher).
+
+Changed:
+- Date line "Version 2, 29 December 2026" (the earlier versions had no date line).
+- Abstract: one sentence. Section 1.2: one paragraph at the end ("Solutions with atoms").
+
+No old theorem, proof or constant changed. Title and acknowledgment unchanged.
+Before: `main.tex` md5 8144e7a3c30b6ed319921bf1c224a300 (17 pages). After: `main.tex` md5 54b051e2e02a2a1e91cace6691cfb0c3, 19 pages. Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode`, three runs, no warnings, no undefined references, no overfull or underfull boxes. No git command that writes was run.

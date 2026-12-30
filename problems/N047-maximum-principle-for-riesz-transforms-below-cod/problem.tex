@@ -38,7 +38,7 @@
 (3) B.~Jaye, F.~Nazarov, A.~Volberg, St.~Petersburg Math.~J.\ \textbf{24} (2013), 903--938, DOI~10.1090/S1061-0022-2013-01272-6; arXiv:1204.2135; Introduction, p.~3 (with Proposition~6.8) \cite{JNV13}.
 (4) Attribution: B.~Jaye (joint work with F.~Nazarov), talk abstract \emph{Reflectionless measures and the $s$-Riesz transform}, Oberwolfach Report 34/2017, Question \cite{Jay17}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the maximum principle holds for $1<s<\frac43$ in every dimension $d\ge3$}, and also for $\frac43\le s<\frac43+\eta_d$ with some $\eta_d>0$ that is not explicit. It is open for $s=1$ and for the other $s\in(1,d-1)$. The best constant $C^*(d,s)$ satisfies
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the maximum principle holds for $1\le s<\frac43$ in every dimension $d\ge3$}, and also for $\frac43\le s<\frac43+\eta_d$ with some $\eta_d>0$ that is not explicit. It is open for $\frac43+\eta_d\le s<d-1$. The best constant $C^*(d,s)$ satisfies
 $C^*(d,s)\ge(1+\rho_m(s)^2)^{1/2}$ for every integer $1\le m\le d-1$ and $0<s<m$, where $\rho_m(s)$ is an explicit ratio of Gamma functions that
 tends to $\infty$ as $s\uparrow m$ (so $C^*(3,1)>1.8620$, and the constant of Eiderman--Nazarov for $0<s<1$ blows up as $s\uparrow1$), and
 $\rho_m(s)$ is the sharp constant for measures on $m$-planes when $m-1\le s<m$; the maximum principle holds for measures $f\,d\sigma$ on round
@@ -73,7 +73,7 @@ Let $1\le s<d-1$. Is there $C=C(d,s)$ such that $\sup_{\R^d}|R^s\mu|\le C\sup_{\
 \begin{itemize}
 \item \emph{$s=d-1$:} each component of $R^s\mu$ is harmonic off $\operatorname{supp}\mu$, so the inequality holds componentwise with $C=1$ \cite[\S1]{EN18}.
 \item \emph{$d-1<s<d$:} Eiderman--Nazarov--Volberg \cite{ENV14} (for $\rho\in C^\infty$), componentwise with $C=1$, via a formula recovering $\rho$ from the potential $U^s_\mu=\frac1{s-1}\int|y-x|^{1-s}d\mu(y)$; this method fails for $s<d-1$. The more general principle used in \cite[Proposition~6.8]{JNV13} (taken from \cite{ENV14}) is also proved only for $s\in(d-1,d)$.
-\item \emph{$0<s<1$:} proved by Eiderman--Nazarov \cite[Theorem~2.3]{EN18}, by a compactness (blow-up) argument and Cotlar's inequality: a failing sequence would produce a nonzero reflectionless measure $\nu$ with $\nu(B(x,r))\le Cr^s$, which does not exist for $0<s<1$ by Prat--Tolsa \cite{PT15}. The same argument shows that, for non-integer $s\in(1,d-1)$, the conjecture would follow from the non-existence of such reflectionless measures (problem N052(a)). For $1<s<\frac43+\eta_d$ this non-existence is now proved; see the section \emph{Our progress}.
+\item \emph{$0<s<1$:} proved by Eiderman--Nazarov \cite[Theorem~2.3]{EN18}, by a compactness (blow-up) argument and Cotlar's inequality: a failing sequence would produce a nonzero reflectionless measure $\nu$ with $\nu(B(x,r))\le Cr^s$, which does not exist for $0<s<1$ by Prat--Tolsa \cite{PT15}. The same argument shows that, for non-integer $s\in(1,d-1)$, the conjecture would follow from the non-existence of such reflectionless measures (problem N052(a)). For $1<s<\frac43+\eta_d$ this non-existence is now proved; see the section \emph{Our progress}, also for the case $s=1$, in which such measures exist and another argument is needed.
 \item \emph{Radial densities:} the conjecture holds for $d\mu=h(|x|)\,dm_d(x)$ and all $s\in(0,d)$ \cite[Proposition~3.1]{EN18}.
 \item \emph{Counterexamples to stronger versions:} for $0<s<d-1$ the inequality fails for each individual component of $R^s\mu$, even with an arbitrarily large constant \cite[Proposition~2.1]{EN18}; it fails for signed measures, even radial ones with $C^\infty$ density ($d=5$, $s=2$; \cite[\S4]{EN18}), which disproves Conjecture~7.3 of the survey \cite{VE13}, where it was formulated for signed measures.
 \item \emph{David--Semmes motivation of (2):} for AD-regular measures the David--Semmes problem in codimension $>1$ is solved without a maximum principle (preprint of 2026, see problem N046). This does not settle the maximum principle itself. For measures with vanishing lower density the unboundedness of the Riesz transform, for which the principle was to be used, is now proved without it in the cases listed on the sheets N045 and N050 (results of this project); the other cases are open.
@@ -99,10 +99,36 @@ Suppose that there is no such constant $C$ for some $s$. By scaling there are me
 \]
 A subsequence converges weakly to a measure $\nu\ne0$ with $\nu(B(x,r))\le c_2r^s$. Let $f$ have Lipschitz constant less than $1$, support in $B(0,R)$ and $\int f\,d\nu_n=0$. Then $|f|\le R$. The pairing $\langle R(f\nu_n),1\rangle_{\nu_n}$ in the definition of reflectionless measures equals $\int f\,R^s\nu_n\,d\nu_n$ up to the sign, so its modulus is at most $\frac1n\,c_2R^{s+1}$. As this holds for every $R$, the convergence theorem of Jaye and Nazarov \cite[Lemma~8.4 of the arXiv version]{JN18} shows that $\nu$ is reflectionless for the $s$-Riesz transform. So $\nu=0$, a contradiction. \hfill$\square$
 
-\medskip\noindent The proof shows more generally, for each $s\in(1,d-1)$: if the only reflectionless measure for the $s$-Riesz transform with $\nu(B(x,r))\le Cr^s$ is $\nu=0$, then the maximum principle holds for this $s$. For $s=1$, and for every integer $s$, this cannot be used, because $s$-planes carry nonzero reflectionless measures.
+\medskip\noindent The proof shows more generally, for each $s\in(1,d-1)$: if the only reflectionless measure for the $s$-Riesz transform with $\nu(B(x,r))\le Cr^s$ is $\nu=0$, then the maximum principle holds for this $s$. For integer $s$ this cannot be used, because $s$-planes carry nonzero reflectionless measures. For $s=1$ see the next theorem.
 
 \medskip\noindent\emph{Novelty and credit.} The theorem is new as far as we can tell. The reduction to reflectionless measures is due to Eiderman and Nazarov, and the convergence theorem to Jaye and Nazarov. The new part is Theorem~I on the sheet of problem N052, where the proof is outlined.
 
+\medskip\noindent\textbf{The case $s=1$.} The following theorem was added on 29~December 2026.
+
+\begin{theorem*}
+Let $d\ge2$. There is a constant $C=C(d)$ such that
+\[
+\theta_\mu:=\sup_{x\in\R^d,\,r>0}\frac{\mu(B(x,r))}r\le C\sup_{\operatorname{supp}\mu}|R^1\mu|,\qquad\text{and hence}\qquad
+\sup_{\R^d}|R^1\mu|\le C'\sup_{\operatorname{supp}\mu}|R^1\mu|,
+\]
+for all $\mu=\rho\,dm_d$, where $\rho\ge0$ is continuous with compact support.
+\end{theorem*}
+\noindent So Conjecture~1.1 of \cite{EN18} is true for $s=1$ in every dimension. For $d=2$ this is the known case $s=d-1$. The constant is not explicit. The second inequality holds with the same constant for every finite measure $\nu\ge0$ with compact support that satisfies $\nu(B(x,r))\le\Lambda r^\beta$ for all balls with some $\beta>1$, for instance for all measures with a bounded density on a round $m$-sphere, $m\ge2$.
+
+\medskip\noindent\emph{Outline of the proof.} By (E) below the second inequality follows from the first one. Suppose that the first one is false. As in \cite[proof of Theorem~2.3]{EN18} there are measures $\mu_j$ of the given form with $\theta_{\mu_j}\le1$, $\mu_j(B(0,1))\ge\frac12$ and $\sup_{\operatorname{supp}\mu_j}|R^1\mu_j|\to0$ that converge weakly to a measure $\nu\ne0$. Let $c(x,y,z)$ be the inverse of the radius of the circle through $x,y,z$.
+\begin{itemize}
+\item \emph{$\nu$ is not carried by a line.} For the kernel $K(x)=x/|x|^2$, a unit vector $e$ and three points let $P$ be the plane of the triangle and $\pi_P$ the orthogonal projection onto $P$. The sum of $(e\cdot K(y-x))(e\cdot K(z-x))$ over the three choices of the base point is $\frac14|\pi_Pe|^2c(x,y,z)^2$, and the sum of $K(y-x)\cdot K(z-x)$ is $\frac12c(x,y,z)^2$ (\cite[Lemma~1]{MPV11}; the second identity is Melnikov's). So for every $\mu$ as in the theorem and every Lipschitz function $\varphi\ge0$ with compact support
+\[
+\int(e\cdot R^1(\varphi\mu))^2\varphi\,d\mu\le\frac12\int|R^1(\varphi\mu)|^2\varphi\,d\mu .
+\]
+The fields $R^1(\varphi\mu_j)$ converge uniformly on $\operatorname{supp}\mu_j$ to a continuous function $g$, and the inequality passes to the limit. If $\nu$ were carried by a line with the direction $e$, then the part of $g$ orthogonal to the line would be a multiple of $\varphi$ on the line, and it would be $0$ because $\int g\varphi\,d\nu=0$. So $g$ would be parallel to $e$, and the inequality would give $g=0$ $\varphi\nu$-a.e. This contradicts $\int x\cdot g(x)\varphi(x)\,d\nu(x)=-\frac12(\int\varphi\,d\nu)^2$.
+\item \emph{The curvature of $\nu$ is bounded at almost every point.} There is $C_2=C_2(d)$ with $\iint c(x,y,z)^2\,d\nu(y)\,d\nu(z)\le C_2$ for $\nu$-almost every $x$. For reflectionless measures and $s<1$ such a bound is the main lemma of \cite{PT15}. One tests a localized form of Melnikov's identity with $\mu_j$; the unknown constant field of the far mass enters only through $-|t|^2\le0$.
+\item \emph{End.} If $\liminf_{R\to\infty}\nu(B(0,R))/R=0$, the bound for the curvature is $0$, and $\nu$ is carried by a line. Otherwise some blow-down of $\nu$ at a point with finite curvature is a non-zero measure of the same kind, and by scaling its curvature at $0$ vanishes; so it is carried by a line through~$0$. Both are impossible.
+\end{itemize}
+
+\noindent\emph{Novelty and credit.} For $d\ge3$ the theorem is new as far as we can tell. The scheme (blow-up and compactness) is that of Eiderman and Nazarov. The positivity of the symmetrized scalar kernels is due to Mateu, Prat and Verdera \cite{MPV11}, who write that the control of one component by the others was known to S.~Semmes. New are the exclusion of lines and the version of the curvature bound for $s=1$. A description of all $1$-reflectionless measures is not needed.
+
+\pagebreak[3]
 \medskip\noindent\textbf{Bounds for the best constant, and special classes of measures.}
 \begin{quote}
 Let $C^*(d,s)\in[1,\infty]$ be the best constant in the problem, that is, the supremum of
@@ -139,7 +165,7 @@ $\sup_S|R^s\mu|\le\sqrt3\,\Lambda$. The order $(m-s)^{-1}$ is sharp: for every $
 $(1+\rho_m(s)^2)^{1/2}$ (a uniformly charged sphere plus a rescaled planar profile carried by the sphere near a pole), so for $m-1\le s<m$ it is of
 exact order $(m-s)^{-1}$ as $s\uparrow m$. With (D) and \cite[Theorem~2.3]{EN18} (transferred to $f\,d\sigma$ by thickening), round spheres in $\R^3$
 satisfy the maximum principle for every $0<s<2$. For $m\ge3$ and $1<s<m-1$ the same conclusion on round $m$-spheres would follow from
-$C^*(m,s)<\infty$; by the Theorem above this is the case for $1<s<\frac43+\eta_m$.
+$C^*(m,s)<\infty$; by the first Theorem above this is the case for $1<s<\frac43+\eta_m$. For $s=1$ round $m$-spheres, $m\ge2$, are covered by the second Theorem.
 \end{itemize}
 
 \emph{Proof in brief.} For a planar measure, the field at a point off the plane is an average, against a positive kernel (the Poisson kernel of the
@@ -165,10 +191,10 @@ Saff \cite[Theorem~5]{BDS14}; it contains the statement $\sup_SU=\sup_{\operator
 
 \noindent\emph{What remains open.}
 \begin{itemize}
-\item The problem itself for $s=1$ and for $\frac43+\eta_d\le s<d-1$. For $d=3$ this means $s=1$ and $\frac43+\eta_3\le s<2$.
+\item The problem itself for $\frac43+\eta_d\le s<d-1$. For $d=3$ this means $\frac43+\eta_3\le s<2$.
 \item For non-integer $s$ in this range it would be enough to show that every reflectionless measure $\nu$ for the $s$-Riesz transform with $\nu(B(x,r))\le Cr^s$ is zero (problem N052(a)). What is known about such measures at small scales and at infinity is on the sheets of problems N052 (Theorems~II and~III) and N055.
-\item For $s=1$ the compactness argument leads to a $1$-reflectionless measure, which may be flat. In $\R^3$ one would need a stability statement for lines and the flatness of $1$-reflectionless measures.
-\item Whether $(2-s)\,C^*(3,s)$ stays bounded as $s\uparrow2$; whether $C^*(3,1)>(1+\pi^2/4)^{1/2}$; and the maximum principle on round $m$-spheres, $m\ge3$, for $s=1$ and for $\frac43+\eta_m\le s<m-1$.
+\item For the integers $2\le s\le d-2$ neither argument applies: $s$-planes carry reflectionless measures, and the symmetrized kernel takes both signs.
+\item Whether $(2-s)\,C^*(3,s)$ stays bounded as $s\uparrow2$; whether $C^*(3,1)$, which is finite by the second Theorem, is larger than $(1+\pi^2/4)^{1/2}$; and the maximum principle on round $m$-spheres, $m\ge3$, for $\frac43+\eta_m\le s<m-1$.
 \end{itemize}
 
 
@@ -176,15 +202,16 @@ Saff \cite[Theorem~5]{BDS14}; it contains the statement $\sup_SU=\sup_{\operator
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-Audit records: \texttt{targets/reflectionless-square-function/AUDIT.md} (Theorem), \texttt{targets/riesz-max-principle/AUDIT.md} ((A)--(E)), \texttt{targets/riesz-sphere/AUDIT.md} ((F)).\\
-Paper with the complete proof of the Theorem (Theorem~2 there): Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for $1<s\le\frac43$, and growth}
+Audit records: \texttt{targets/reflectionless-square-function/AUDIT.md} (first Theorem), \texttt{targets/riesz-reflectionless-additions/AUDIT.md} (the case $s=1$, Part~A there: one audit and one independent reconstruction, 29~December 2026), \texttt{targets/riesz-max-principle/AUDIT.md} ((A)--(E)), \texttt{targets/riesz-sphere/AUDIT.md} ((F)).\\
+Paper with the complete proof of the first Theorem (Theorem~2 there): Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for $1<s\le\frac43$, and growth}
 (\texttt{paper/\allowbreak reflectionless-cubic-identity/\allowbreak main.pdf}, 25~pp.; paper final, passed two independent paper audits).\\
-Paper on the best constant: Curated by Paata Ivanisvili, \emph{The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds} (\texttt{paper/riesz-max-principle/main.pdf}, version~1.1, 17~pp.; paper final, passed two independent paper audits; it covers (A)--(E) and does not contain the Theorem).\par}
+Paper on the best constant: Curated by Paata Ivanisvili, \emph{The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds} (\texttt{paper/riesz-max-principle/main.pdf}, version~2, 22~pp.; it covers (A)--(E) and, in the new Section~9, contains the complete proof of the theorem for $s=1$, Theorem~F and Theorem~9.1 there. The older parts passed two independent paper audits; the paper audit of Section~9 is pending. The first Theorem is not in this paper).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{BDS14} J.~S.~Brauchart, P.~D.~Dragnev, E.~B.~Saff, \emph{Riesz external field problems on the hypersphere and optimal point separation}, Potential Anal.\ \textbf{41} (2014), 647--678; arXiv:1310.2765.
 \bibitem{EN18} V.~Eiderman, F.~Nazarov, \emph{On the maximum principle for the Riesz transform}, in: 50 Years with Hardy Spaces, Oper.\ Theory Adv.\ Appl.\ \textbf{261}, Birkh\"auser, Cham, 2018, 257--266; arXiv:1701.04500.
 \bibitem{JN18} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J.\ Anal.\ Math.\ \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+\bibitem{MPV11} J.~Mateu, L.~Prat, J.~Verdera, \emph{Capacities associated with scalar signed Riesz kernels, and analytic capacity}, Indiana Univ.\ Math.\ J.\ \textbf{60} (2011), no.~4, 1319--1362. DOI~10.1512/iumj.2011.60.4355; arXiv:1004.2170.
 \bibitem{NToV14} F.~Nazarov, X.~Tolsa, A.~Volberg, \emph{On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension~1}, Acta Math.\ \textbf{213} (2014), no.~2, 237--321; arXiv:1212.5229.
 \bibitem{JNV13} B.~Jaye, F.~Nazarov, A.~Volberg, \emph{The fractional Riesz transform and an exponential potential}, St.~Petersburg Math.~J.\ \textbf{24} (2013), no.~6, 903--938; arXiv:1204.2135.
 \bibitem{Jay17} B.~Jaye, \emph{Reflectionless measures and the $s$-Riesz transform} (joint work with F.~Nazarov), talk abstract, Oberwolfach Report 34/2017, workshop ``Real Analysis, Harmonic Analysis and Applications'' (2017).

@@ -1,5 +1,34 @@
 Curated by Paata Ivanisvili
 
+**Status: DRAFT, paper audit pending** (version 2, 29 December 2026, 15:05 PT; the versions before were FINAL, their records follow below).
+
+| | |
+|---|---|
+| Version | 2: new Theorem F and new Section 9, the maximum principle for s = 1 in every dimension (problem N047) |
+| Pages | 22 (version 1.1: 17) |
+| `main.tex` | md5 cec4b378bf8aadfec83c9de70b6df3ba |
+| `main.pdf` | md5 24f5d4f4c26351f6b95c15d2a344e3b4 |
+| Sources | `targets/riesz-reflectionless-additions/`: `constructor_A.md` (a926d7b889a00a9a312260ff7bddbf7b), `audit_hostile_AD.md` (5c8a2034024fef560a3a2fc1261e2d48), `blind_reconstruction_AD.md` (eccb53e39c33c8e76d9447ef18129733); verdicts in `AUDIT.md` there |
+| Changes | `REVISIONS.md`, section "Version 2" |
+
+**What is new.** Theorem F: θ_μ ≤ C(d) sup_{supp μ}|R¹μ| for all μ = ρ dm_d with ρ ≥ 0 continuous and compactly supported; so C*(d,1) < ∞ for every d ≥ 2, and the same constant serves for all measures with ν(B(x,r)) ≤ Λr^β, β > 1 (round m-spheres, m-planes, m ≥ 2). For d = 2 it is classical. The constant is not explicit. Problem 1 is solved for s = 1, Problem 3 (stability of lines) is answered (Corollary 9.22). Open: 4/3+η_d ≤ s < d−1.
+
+**Which proof.** That of the blind reader (Sections 1 to 5 of the reconstruction). It is shorter than the constructor's: a line is excluded by the virial identity (9.10) instead of a principal value computation, no blow-up on the line is needed, and the bound for the curvature is linear in the density at infinity. The integrator re-derived every step while writing.
+
+**Points that a paper auditor should attack.**
+1. Lemma 9.4, second identity (every direction e, not only coordinate vectors), and the factor ½ in (9.7).
+2. Lemma 9.15: uniform convergence of R(φμ_j) on supp μ_j, in particular the far field (mass may escape to infinity; only the constant vector τ feels it).
+3. Lemma 9.19: the line need not pass through 0; the component of g orthogonal to the line.
+4. Lemma 9.20: the bookkeeping of the terms with |t|² (they add up to −|t|²a) and the three ranges of |y|; the order of the limits j → ∞, then N → ∞.
+5. Proof of Theorem 9.1: both cases for θ_∞; scaling of c²; lower semicontinuity of c² on triples with coinciding points.
+6. Proof of Theorem F, last part: Lemmas 2.2, 2.3 and 7.3 for measures with growth exponent β > 1.
+7. Remarks 9.23 and 9.24 (elementary computations; not used in the proofs).
+8. The changed sentences in the abstract and in Sections 1.2, 1.4, 7 and 8: is the open range stated correctly everywhere?
+
+---
+
+Record of the earlier versions:
+
 **22 December 2026, 15:15 PT: outdated status sentences corrected.** Abstract, Sections 1.2, 1.4 and 8 (the maximum principle holds for 1 < s < 4/3 + η_d; variant of the compactness step for 1 < s < d − 1; Question 6 is answered); references [Iva], [N047]; 17 pages instead of 16. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 7d603df298ad6d7356640daa99275472, `main.pdf` md5 20f9516aed3584f884d30f8c132451fa, 17 pages (other md5 sums in this file are older).
 
 ## Version 1.1 (00:27 PT, 22 December 2026): one passage on the state of two related questions; the paper stays FINAL

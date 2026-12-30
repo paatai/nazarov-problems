@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/reflectionless-growth
 
 ## Revision 1
@@ -105,3 +107,22 @@ warnings, no undefined references or citations and no over- or underfull boxes; 
 - The PDF metadata are unchanged: Title, Author "Curated by Paata Ivanisvili", and empty Creator and Producer.
 - The author line and the acknowledgment line are unchanged.
 - The build was done in /tmp, and there are no auxiliary files in this directory. `code/` is unchanged.
+
+## Version 3 (15:30 PT, 29 December 2026): larger exponents along a sequence of radii
+
+Reason: target `riesz-reflectionless-additions`, Part B (hostile audit and blind reconstruction passed; `targets/riesz-reflectionless-additions/AUDIT.md`). All numbers of the older theorems, equations, problems and sections are unchanged (checked with the label files of both versions: 91 old labels, no change).
+
+New:
+1. **Theorem 3** in Section 1.4 with the paragraph after it.
+2. **Section 14**, "Larger exponents along a sequence of radii": Proposition 14.3, Lemmas 14.4, 14.6, 14.7, Proposition 14.9, Lemma 14.12, Remarks 14.21 to 14.23, and the credits (paragraph "What is known").
+3. References [Ang], [CWY], [Eil].
+4. `code/gamma_phase_exact.py` with its output (exact arithmetic for Lemma 14.7).
+
+Changed sentences:
+- Date line "Version 3, 29 December 2026" (the earlier versions had no date line).
+- Abstract: the sentence on sequences of radii, the statement of what is answered, one sentence on the method and on Eilertsen's theorem.
+- Section 1.1, last paragraph; Section 1.3, last sentence; Section 1.6, credits: one sentence on Theorem 3; Section 1.7: what is proved and open along a sequence of radii; Section 1.8: one sentence.
+- Section 13: first paragraph; the paragraph after Problem 2 (its first question is answered for all s, its second question for more s).
+
+No old theorem, proof or constant changed. Title and acknowledgment unchanged.
+Before: `main.tex` md5 a6b5e4cc68ab8900a2a4a52286ed3897 (25 pages). After: `main.tex` md5 8cbb27892ded559bc9a118406006597e, 31 pages. Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode`, no warnings, no undefined references, no overfull or underfull boxes. No git command that writes was run.

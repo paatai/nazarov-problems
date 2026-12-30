@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/reflectionless-products
 
 ## Revision 1
@@ -74,3 +76,21 @@ Applied with the auditors' exact texts:
 - Audit 2 Fix 1 (§1.7, l. 282): the first-pass verification sentence now has two qualifications (Theorem D(iii): the reconstruction proved only a dimension bound; Corollary E: our formulation, at the audit's request).
 No other change. Clean build, 30 pp.
 
+
+## Version 18 (16:03 PT, 29 December 2026): measures with a continuous field
+
+Reason: target `riesz-reflectionless-additions`, Part C (hostile audit and blind reconstruction passed, with one correction of the statement; `targets/riesz-reflectionless-additions/AUDIT.md`). All numbers of the older theorems, formulas, problems and sections are unchanged (checked with the label files of both versions: 416 old labels, no change). (The records of versions 3 to 17 are in `STATUS.md`.)
+
+New:
+1. **Theorem CF** in Section 1.10, after the paragraph on Section 23, with one paragraph before and one after it.
+2. **Section 25**, "Measures with a continuous field": Lemma 25.2, Proposition 25.3, Lemmas 25.4 to 25.6 and 25.11, the proof of Theorem CF, Remark 25.13, credits.
+3. References [BnB], [CRS], [CSi], [CSS].
+
+Changed:
+- Date line "Version 18, 29 December 2026" (the earlier versions had no date line).
+- Abstract: the last sentence is new. To make room on page 1, remarks on the history of the versions were removed ("which settles … the growth conjecture of the second version", "which answers a question of the third version", "which answers the question of the first version", "Earlier versions proved these statements under …", "which refutes a structure statement of the earlier versions"); no mathematical statement of the abstract was dropped.
+- Section 1.12 (Scope): one sentence added, one changed. Section 1.13 (Verification): new paragraph "Results added in version 18"; the paragraph "Markers" names Section 25 and versions 4 to 18. Section 1.14 (Organization): one sentence.
+- Section 24.1, after the problem "Beyond products": one sentence.
+
+No old theorem, proof or constant changed. Title and acknowledgment unchanged.
+Before: `main.tex` md5 2b5f02bc96f4b23c9fe9e4fd338a6836 (154 pages). After: `main.tex` md5 72c813efac3df81a655f9b9836b45ca6, 160 pages. Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode`, no warnings, no undefined references, no overfull or underfull boxes. No git command that writes was run.

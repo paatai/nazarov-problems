@@ -1,3 +1,36 @@
+Curated by Paata Ivanisvili
+
+**Status: DRAFT, paper audit pending** (version 18, 29 December 2026, 16:03 PT; version 17 was FINAL, its record follows below).
+
+| | |
+|---|---|
+| Version | 18: new Theorem CF and new Section 25, measures with a continuous field (problem N060) |
+| Pages | 160 (version 17: 154). New pages: 18 to 19 (Theorem CF), 154 to 159 (Section 25) |
+| `main.tex` | md5 72c813efac3df81a655f9b9836b45ca6 |
+| `main.pdf` | md5 42d952ec3f15b37bad73937cc2fd2765 |
+| Sources | `targets/riesz-reflectionless-additions/`: `constructor_A.md` (a926d7b889a00a9a312260ff7bddbf7b), `audit_hostile_BC.md` (a0788939b3ee42bf7ff7804a84029cf6), `blind_reconstruction_BC.md` (b1f6173301ac9c9ddf108ca370b605bc); verdicts in `AUDIT.md` there |
+| Changes | `REVISIONS.md`, section "Version 18" |
+
+**What is new.** Theorem CF. Let d−1 < s < d, and let μ ≠ 0 be a *locally finite* measure with ∫_{|x|≥1}|x|^{−s−1}dμ < ∞ whose renormalized field is continuous and constant on supp μ. (i) If the field is bounded, then μ = c·m_d. (ii) Under the growth condition (G) for the α-stable process, α = d+1−s, μ = c·m_d or μ is the image of c·(x_d)_+^{(s−d+1)/2}dx under a rigid motion. (iii) The same, with a rotation, if μ is homogeneous; (G) is not needed. By Proposition 25.3 every reflectionless measure with a continuous field satisfies the hypotheses.
+
+**Correction built in.** The blind statement had "nice" (μ(B(x,r)) ≤ Λr^s for all balls), which makes the theorem empty by Jaye and Nazarov (II, Proposition 3.3). The paper says "locally finite" and explains the difference after the theorem.
+
+**Which proof.** That of the blind reader (Sections C.1 to C.6 of the reconstruction). It is self-contained up to four facts quoted from Bogdan, Kulczycki and Kwaśnicki (2008): the Poisson kernel and the composition rule for harmonic measures, Harnack's inequality (Lemma 3) and the uniform boundary Harnack principle (Theorem 1 in the form (44)); their Lemma 8, which the constructor used, is not needed. The step on the line does not use the results of the paper on the line, so the audit's fix C-2 is built in. The audit's fixes C-1, C-3 and C-5 are built in; the second proof for bounded fields without continuity (C-4) is not used and nothing is claimed about discontinuous fields.
+
+**Points that a paper auditor should attack.**
+1. Proposition 25.3 (marked ‡): the formula ⟨R(fμ),1⟩ = −∫fF dμ by mollification. Written by the integrator; the audit has the argument only for product measures.
+2. Lemma 25.4: weak convergence of harmonic measures for the exhaustion of Ω_r by compactly contained open sets; irregular boundary points.
+3. Lemma 25.5: the use of the boundary Harnack principle for D = Ω ∩ B_r, also in dimension one with 1 < α < 2; the constant must not depend on r.
+4. Lemma 25.6: (c) the shape of the support; (e) homogeneity excludes δ₀ and δ₀′.
+5. Proof of (ii): monotone limits; Harnack's inequality for disconnected Ω_r.
+6. Proof of (iii): Step 1 (homogeneity of the renormalized field), (2a) no flux through Ω, (2b) finite energy of V^±, Lemma 25.11 (spectral gap λ₁ = d+1−α), the sign argument with w⁺ − qw⁻.
+7. Credits: Caffarelli, Ros-Oton and Serra, Theorem 4.1, and Caffarelli, Salsa and Silvestre, Section 5, were opened by the integrator (arXiv versions); the article of Bañuelos and Bogdan could not be opened (data from Crossref).
+8. The abstract was shortened (list in `REVISIONS.md`).
+
+---
+
+Record of the earlier versions:
+
 ## Version 17: FINAL (2026-12-11 17:55 UTC) — drafted in `v17_draft/`, both v17 auditors confirmed revision 1 (PASS, PASS), then copied into place
 
 Audit 1 (`AUDIT_paper_1_v17.md`): PASS (no fix), revision 1 PASS. Audit 2 (`AUDIT_paper_2_v17.md`): PASS WITH FIXES (one wording fix: only the parts of the steps giving
