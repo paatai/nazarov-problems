@@ -1,0 +1,8 @@
+trial 0: beta=0.25 n=21 M=21.0 logcost=7.467 ratio=0.178 (trivial bound l-M=63.0)
+trial 3: beta=0.05 n=6 M=24.0 logcost=9.056 ratio=0.302 (trivial bound l-M=456.0)
+trial 5: beta=0.05 n=9 M=36.0 logcost=26.547 ratio=0.590 (trivial bound l-M=684.0)
+trial 7: beta=0.05 n=7 M=14.0 logcost=14.779 ratio=0.704 (trivial bound l-M=266.0)
+trial 27: beta=0.02 n=3 M=3.0 logcost=4.404 ratio=0.734 (trivial bound l-M=147.0)
+trial 49: beta=0.02 n=9 M=9.0 logcost=13.930 ratio=0.774 (trivial bound l-M=441.0)
+trial 62: beta=0.02 n=7 M=7.0 logcost=12.196 ratio=0.871 (trivial bound l-M=343.0)
+largest ratio 0.8711265019489673

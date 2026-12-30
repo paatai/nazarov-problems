@@ -1,0 +1,25 @@
+l=6 arc 1/4; K=1..8; k0=0                    n=  8 M=  1.5 int log+|f|=  1.63 leak=6e-14 blocks=[6, 2, 0] Lemma1: 0.56,0.49(<=4)  c1_eff=  0.61  E_eff= -0.50  C1_eff=  0.69 max log|a|/(n+int)=0.53
+l=6 arc 1/4; K=1..8; k0=8                    n=  8 M=  1.5 int log+|f|=  1.50 leak=1e-14 blocks=[6, 2, 0] Lemma1: 0.56,0.49(<=4)  c1_eff=  0.53  E_eff= -0.56  C1_eff=  0.72 max log|a|/(n+int)=0.46
+l=6 arc 1/4; K=2^i, i<9; k0=0                n=  9 M=  1.5 int log+|f|=  1.62 leak=7e-14 blocks=[2, 2, 2, 2, 1, 0] Lemma1: 0.49,0.33(<=4)  c1_eff=  0.48  E_eff= -0.68  C1_eff= -0.74 max log|a|/(n+int)=0.33
+l=6 arc 1/4; K=2^i, i<9; k0=256              n=  9 M=  1.5 int log+|f|=  0.28 leak=5e-15 blocks=[2, 2, 2, 2, 1, 0] Lemma1: 0.49,0.33(<=4)  c1_eff=  0.28  E_eff= -1.39  C1_eff=  0.08 max log|a|/(n+int)=0.02
+l=6 arc 1/4; K=33..40; k0=0                  n=  8 M=  1.5 int log+|f|=  1.52 leak=4e-14 blocks=[8, 0, 0, 0] Lemma1: 0.32,0.32(<=4)  c1_eff=  0.22  E_eff= -1.30  C1_eff= -0.05 max log|a|/(n+int)=0.16
+l=6 arc 1/4; K=33..40; k0=40                 n=  8 M=  1.5 int log+|f|=  0.99 leak=6e-14 blocks=[8, 0, 0, 0] Lemma1: 0.32,0.32(<=4)  c1_eff=  0.17  E_eff= -1.02  C1_eff=  0.16 max log|a|/(n+int)=0.14
+l=6 arc 1/4; K=4^i+{0,1,2}; k0=0             n= 12 M=  1.5 int log+|f|=  1.57 leak=4e-14 blocks=[3, 3, 3, 3, 0, 0] Lemma1: 0.29,0.23(<=4)  c1_eff=  0.27  E_eff= -0.79  C1_eff= -0.90 max log|a|/(n+int)=0.12
+l=6 arc 1/4; K=4^i+{0,1,2}; k0=258           n= 12 M=  1.5 int log+|f|=  0.39 leak=1e-14 blocks=[3, 3, 3, 3, 0, 0] Lemma1: 0.29,0.23(<=4)  c1_eff=  0.11  E_eff= -1.08  C1_eff=  0.09 max log|a|/(n+int)=0.02
+l=6 arc 1/4; K=5*{1..6}; k0=0                n=  6 M=  1.5 int log+|f|=  1.55 leak=4e-14 blocks=[4, 2, 0, 0] Lemma1: 0.54,0.45(<=4)  c1_eff=  0.46  E_eff= -1.81  C1_eff= -0.39 max log|a|/(n+int)=0.20
+l=6 arc 1/4; K=5*{1..6}; k0=30               n=  6 M=  1.5 int log+|f|=  0.74 leak=4e-15 blocks=[4, 2, 0, 0] Lemma1: 0.54,0.45(<=4)  c1_eff=  0.33  E_eff= -1.40  C1_eff=  0.04 max log|a|/(n+int)=0.03
+l=6 arc 1/4; K=4^i, 3*4^i; k0=0              n= 10 M=  1.5 int log+|f|=  1.62 leak=6e-14 blocks=[1, 2, 2, 2, 2, 1] Lemma1: 0.20,0.23(<=4)  c1_eff=  0.25  E_eff= -0.89  C1_eff= -1.52 max log|a|/(n+int)=0.26
+l=6 arc 1/4; K=4^i, 3*4^i; k0=768            n= 10 M=  1.5 int log+|f|=  0.16 leak=5e-15 blocks=[1, 2, 2, 2, 2, 1] Lemma1: 0.20,0.23(<=4)  c1_eff= -0.33  E_eff= -1.59  C1_eff=  0.08 max log|a|/(n+int)=0.02
+l=6 arc 1/16; K=1..8; k0=0                   n=  8 M=  0.4 int log+|f|=  0.49 leak=1e-14 blocks=[6, 2, 0] Lemma1: 0.56,0.49(<=4)  c1_eff=  0.70  E_eff= -0.71  C1_eff=  0.26 max log|a|/(n+int)=0.26
+l=6 arc 1/16; K=1..8; k0=8                   n=  8 M=  0.4 int log+|f|=  0.38 leak=5e-15 blocks=[6, 2, 0] Lemma1: 0.56,0.49(<=4)  c1_eff=  0.64  E_eff= -0.76  C1_eff=  0.18 max log|a|/(n+int)=0.20
+l=6 arc 1/16; K=2^i, i<9; k0=0               n=  9 M=  0.4 int log+|f|=  0.47 leak=8e-15 blocks=[2, 2, 2, 2, 1, 0] Lemma1: 0.49,0.33(<=4)  c1_eff=  0.49  E_eff= -0.80  C1_eff= -2.46 max log|a|/(n+int)=0.10
+l=6 arc 1/16; K=2^i, i<9; k0=256             n=  9 M=  0.4 int log+|f|=  0.10 leak=2e-15 blocks=[2, 2, 2, 2, 1, 0] Lemma1: 0.49,0.33(<=4)  c1_eff=  0.27  E_eff= -1.42  C1_eff=  0.02 max log|a|/(n+int)=0.00
+l=6 arc 1/16; K=33..40; k0=0                 n=  8 M=  0.4 int log+|f|=  0.38 leak=5e-15 blocks=[8, 0, 0, 0] Lemma1: 0.32,0.32(<=4)  c1_eff=  0.30  E_eff= -1.34  C1_eff= -0.44 max log|a|/(n+int)=0.04
+l=6 arc 1/16; K=33..40; k0=40                n=  8 M=  0.4 int log+|f|=  0.32 leak=1e-15 blocks=[8, 0, 0, 0] Lemma1: 0.32,0.32(<=4)  c1_eff=  0.17  E_eff= -0.89  C1_eff=  0.01 max log|a|/(n+int)=0.01
+l=6 arc 1/16; K=4^i+{0,1,2}; k0=0            n= 12 M=  0.4 int log+|f|=  0.41 leak=5e-15 blocks=[3, 3, 3, 3, 0, 0] Lemma1: 0.29,0.23(<=4)  c1_eff=  0.28  E_eff= -0.84  C1_eff= -2.21 max log|a|/(n+int)=0.03
+l=6 arc 1/16; K=4^i+{0,1,2}; k0=258          n= 12 M=  0.4 int log+|f|=  0.14 leak=2e-15 blocks=[3, 3, 3, 3, 0, 0] Lemma1: 0.29,0.23(<=4)  c1_eff=  0.09  E_eff= -1.19  C1_eff=  0.02 max log|a|/(n+int)=0.00
+l=6 arc 1/16; K=5*{1..6}; k0=0               n=  6 M=  0.4 int log+|f|=  0.40 leak=5e-15 blocks=[4, 2, 0, 0] Lemma1: 0.54,0.45(<=4)  c1_eff=  0.55  E_eff= -1.68  C1_eff= -0.76 max log|a|/(n+int)=0.06
+l=6 arc 1/16; K=5*{1..6}; k0=30              n=  6 M=  0.4 int log+|f|=  0.27 leak=1e-15 blocks=[4, 2, 0, 0] Lemma1: 0.54,0.45(<=4)  c1_eff=  0.33  E_eff= -1.19  C1_eff=  0.01 max log|a|/(n+int)=0.01
+l=6 arc 1/16; K=4^i, 3*4^i; k0=0             n= 10 M=  0.4 int log+|f|=  0.46 leak=6e-15 blocks=[1, 2, 2, 2, 2, 1] Lemma1: 0.20,0.23(<=4)  c1_eff=  0.27  E_eff= -0.85  C1_eff= -4.71 max log|a|/(n+int)=0.07
+l=6 arc 1/16; K=4^i, 3*4^i; k0=768           n= 10 M=  0.4 int log+|f|=  0.04 leak=1e-15 blocks=[1, 2, 2, 2, 2, 1] Lemma1: 0.20,0.23(<=4)  c1_eff= -0.35  E_eff= -1.79  C1_eff=  0.02 max log|a|/(n+int)=0.00
+l=6 arc 1/64; K=1..8; k0=0                   n=  8 M=  0.1 int log+|f|=  0.17 leak=2e-15 blocks=[6, 2, 0] Lemma1: 0.56,0.49(<=4)  c1_eff=  0.34  E_eff= -0.98  C1_eff= -0.12 max log|a|/(n+int)=0.04

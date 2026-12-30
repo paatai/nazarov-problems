@@ -1,0 +1,65 @@
+constant c used in place of C_1 = 101500: 0.0
+l=16 arc 1/8; K=2^i, i<10; k0=0                      n= 10 int=  2.10 blocks=[2, 2, 2, 2, 2] viol=    0.00  sum l/(n+int)= 1.37  sum Lambda/int= 5.47  dichotomy=ok
+l=16 arc 1/8; K=2^i, i<10; k0=512                    n= 10 int=  1.28 blocks=[2, 2, 2, 2, 2] viol=    0.00  sum l/(n+int)= 1.14  sum Lambda/int= 5.50  dichotomy=ok
+l=16 multi 2^i, 1/4; K=2^i, i<10; k0=0               n= 10 int=  3.94 blocks=[2, 2, 2, 2, 2] viol=    0.00  sum l/(n+int)= 1.70  sum Lambda/int= 4.00  dichotomy=ok
+l=16 multi 2^i, 1/4; K=2^i, i<10; k0=512             n= 10 int=  2.62 blocks=[2, 2, 2, 2, 2] viol=    0.00  sum l/(n+int)= 1.46  sum Lambda/int= 3.99  dichotomy=ok
+l=16 multi 4^i, 1/8; K=2^i, i<10; k0=0               n= 10 int=  2.04 blocks=[2, 2, 2, 2, 2] viol=    0.00  sum l/(n+int)= 1.33  sum Lambda/int= 3.92  dichotomy=ok
+l=16 multi 4^i, 1/8; K=2^i, i<10; k0=512             n= 10 int=  1.20 blocks=[2, 2, 2, 2, 2] viol=    0.00  sum l/(n+int)= 1.13  sum Lambda/int= 3.89  dichotomy=ok
+l=16 arc 1/64; K=2^i, i<10; k0=0                     n= 10 int=  0.36 blocks=[2, 2, 2, 2, 2] viol=    0.00  sum l/(n+int)= 0.97  sum Lambda/int= 5.97  dichotomy=ok
+l=16 arc 1/64; K=2^i, i<10; k0=512                   n= 10 int=  0.17 blocks=[2, 2, 2, 2, 2] viol=    0.00  sum l/(n+int)= 0.98  sum Lambda/int= 5.56  dichotomy=ok
+l=8 arc 1/8; K=2^i, i<10; k0=0                       n= 10 int=  1.13 blocks=[2, 2, 2, 2, 2] viol=    0.00  sum l/(n+int)= 1.10  sum Lambda/int= 5.47  dichotomy=ok
+l=8 arc 1/8; K=2^i, i<10; k0=512                     n= 10 int=  0.21 blocks=[2, 2, 2, 2, 2] viol=    0.00  sum l/(n+int)= 0.98  sum Lambda/int= 3.82  dichotomy=ok
+l=8 multi 2^i, 1/4; K=2^i, i<10; k0=0                n= 10 int=  2.01 blocks=[2, 2, 2, 2, 2] viol=    0.00  sum l/(n+int)= 1.34  sum Lambda/int= 4.00  dichotomy=ok
+l=8 multi 2^i, 1/4; K=2^i, i<10; k0=512              n= 10 int=  0.93 blocks=[2, 2, 2, 2, 2] viol=    0.00  sum l/(n+int)= 1.07  sum Lambda/int= 3.99  dichotomy=ok
+l=8 multi 4^i, 1/8; K=2^i, i<10; k0=0                n= 10 int=  1.08 blocks=[2, 2, 2, 2, 2] viol=    0.00  sum l/(n+int)= 1.11  sum Lambda/int= 3.95  dichotomy=ok
+l=8 multi 4^i, 1/8; K=2^i, i<10; k0=512              n= 10 int=  0.39 blocks=[2, 2, 2, 2, 2] viol=    0.00  sum l/(n+int)= 0.96  sum Lambda/int= 3.90  dichotomy=ok
+l=8 arc 1/64; K=2^i, i<10; k0=0                      n= 10 int=  0.22 blocks=[2, 2, 2, 2, 2] viol=    0.00  sum l/(n+int)= 0.98  sum Lambda/int= 4.84  dichotomy=ok
+l=8 arc 1/64; K=2^i, i<10; k0=512                    n= 10 int=  0.05 blocks=[2, 2, 2, 2, 2] viol=    0.00  sum l/(n+int)= 0.99  sum Lambda/int= 3.69  dichotomy=ok
+l=16 arc 1/8; K=4^i+{0,1,2}; k0=0                    n= 12 int=  2.08 blocks=[3, 3, 3, 3] viol=    0.00  sum l/(n+int)= 1.22  sum Lambda/int= 4.66  dichotomy=ok
+l=16 arc 1/8; K=4^i+{0,1,2}; k0=258                  n= 12 int=  1.45 blocks=[3, 3, 3, 3] viol=    0.00  sum l/(n+int)= 1.09  sum Lambda/int= 4.80  dichotomy=ok
+l=16 multi 2^i, 1/4; K=4^i+{0,1,2}; k0=0             n= 12 int=  4.02 blocks=[3, 3, 3, 3] viol=    0.00  sum l/(n+int)= 1.54  sum Lambda/int= 3.91  dichotomy=ok
+l=16 multi 2^i, 1/4; K=4^i+{0,1,2}; k0=258           n= 12 int=  2.90 blocks=[3, 3, 3, 3] viol=    0.00  sum l/(n+int)= 1.38  sum Lambda/int= 3.99  dichotomy=ok
+l=16 multi 4^i, 1/8; K=4^i+{0,1,2}; k0=0             n= 12 int=  2.05 blocks=[3, 3, 3, 3] viol=    0.00  sum l/(n+int)= 1.21  sum Lambda/int= 3.93  dichotomy=ok
+l=16 multi 4^i, 1/8; K=4^i+{0,1,2}; k0=258           n= 12 int=  1.50 blocks=[3, 3, 3, 3] viol=    0.00  sum l/(n+int)= 1.11  sum Lambda/int= 3.96  dichotomy=ok
+l=16 arc 1/64; K=4^i+{0,1,2}; k0=0                   n= 12 int=  0.29 blocks=[3, 3, 3, 3] viol=    0.00  sum l/(n+int)= 0.98  sum Lambda/int= 4.73  dichotomy=ok
+l=16 arc 1/64; K=4^i+{0,1,2}; k0=258                 n= 12 int=  0.20 blocks=[3, 3, 3, 3] viol=    0.00  sum l/(n+int)= 0.98  sum Lambda/int= 4.45  dichotomy=ok
+l=8 arc 1/8; K=4^i+{0,1,2}; k0=0                     n= 12 int=  1.05 blocks=[3, 3, 3, 3] viol=    0.00  sum l/(n+int)= 1.00  sum Lambda/int= 4.94  dichotomy=ok
+l=8 arc 1/8; K=4^i+{0,1,2}; k0=258                   n= 12 int=  0.49 blocks=[3, 3, 3, 3] viol=    0.00  sum l/(n+int)= 0.96  sum Lambda/int= 3.80  dichotomy=ok
+l=8 multi 2^i, 1/4; K=4^i+{0,1,2}; k0=0              n= 12 int=  2.04 blocks=[3, 3, 3, 3] viol=    0.00  sum l/(n+int)= 1.21  sum Lambda/int= 3.91  dichotomy=ok
+l=8 multi 2^i, 1/4; K=4^i+{0,1,2}; k0=258            n= 12 int=  1.31 blocks=[3, 3, 3, 3] viol=    0.00  sum l/(n+int)= 1.07  sum Lambda/int= 3.98  dichotomy=ok
+l=8 multi 4^i, 1/8; K=4^i+{0,1,2}; k0=0              n= 12 int=  1.04 blocks=[3, 3, 3, 3] viol=    0.00  sum l/(n+int)= 1.00  sum Lambda/int= 3.94  dichotomy=ok
+l=8 multi 4^i, 1/8; K=4^i+{0,1,2}; k0=258            n= 12 int=  0.62 blocks=[3, 3, 3, 3] viol=    0.00  sum l/(n+int)= 0.95  sum Lambda/int= 3.95  dichotomy=ok
+l=8 arc 1/64; K=4^i+{0,1,2}; k0=0                    n= 12 int=  0.18 blocks=[3, 3, 3, 3] viol=    0.00  sum l/(n+int)= 0.99  sum Lambda/int= 4.03  dichotomy=ok
+l=8 arc 1/64; K=4^i+{0,1,2}; k0=258                  n= 12 int=  0.07 blocks=[3, 3, 3, 3] viol=    0.00  sum l/(n+int)= 0.99  sum Lambda/int= 3.73  dichotomy=ok
+l=16 arc 1/8; K=4^i, 3*4^i; k0=0                     n= 10 int=  2.12 blocks=[1, 2, 2, 2, 2, 1] viol=    0.00  sum l/(n+int)= 1.48  sum Lambda/int= 5.77  dichotomy=ok
+l=16 arc 1/8; K=4^i, 3*4^i; k0=768                   n= 10 int=  1.07 blocks=[1, 2, 2, 2, 2, 1] viol=    0.00  sum l/(n+int)= 1.18  sum Lambda/int= 5.64  dichotomy=ok
+l=16 multi 2^i, 1/4; K=4^i, 3*4^i; k0=0              n= 10 int=  3.96 blocks=[1, 2, 2, 2, 2, 1] viol=    0.00  sum l/(n+int)= 1.77  sum Lambda/int= 3.98  dichotomy=ok
+l=16 multi 2^i, 1/4; K=4^i, 3*4^i; k0=768            n= 10 int=  2.34 blocks=[1, 2, 2, 2, 2, 1] viol=    0.00  sum l/(n+int)= 1.49  sum Lambda/int= 3.99  dichotomy=ok
+l=16 multi 4^i, 1/8; K=4^i, 3*4^i; k0=0              n= 10 int=  2.04 blocks=[1, 2, 2, 2, 2, 1] viol=    0.00  sum l/(n+int)= 1.41  sum Lambda/int= 3.93  dichotomy=ok
+l=16 multi 4^i, 1/8; K=4^i, 3*4^i; k0=768            n= 10 int=  1.00 blocks=[1, 2, 2, 2, 2, 1] viol=    0.00  sum l/(n+int)= 1.17  sum Lambda/int= 3.98  dichotomy=ok
+l=16 arc 1/64; K=4^i, 3*4^i; k0=0                    n= 10 int=  0.35 blocks=[1, 2, 2, 2, 2, 1] viol=    0.00  sum l/(n+int)= 1.06  sum Lambda/int= 6.42  dichotomy=ok
+l=16 arc 1/64; K=4^i, 3*4^i; k0=768                  n= 10 int=  0.15 blocks=[1, 2, 2, 2, 2, 1] viol=    0.00  sum l/(n+int)= 1.08  sum Lambda/int= 5.84  dichotomy=ok
+l=8 arc 1/8; K=4^i, 3*4^i; k0=0                      n= 10 int=  1.13 blocks=[1, 2, 2, 2, 2, 1] viol=    0.00  sum l/(n+int)= 1.19  sum Lambda/int= 5.67  dichotomy=ok
+l=8 arc 1/8; K=4^i, 3*4^i; k0=768                    n= 10 int=  0.11 blocks=[1, 2, 2, 2, 2, 1] viol=    0.00  sum l/(n+int)= 1.09  sum Lambda/int= 3.84  dichotomy=ok
+l=8 multi 2^i, 1/4; K=4^i, 3*4^i; k0=0               n= 10 int=  2.00 blocks=[1, 2, 2, 2, 2, 1] viol=    0.00  sum l/(n+int)= 1.42  sum Lambda/int= 4.00  dichotomy=ok
+l=8 multi 2^i, 1/4; K=4^i, 3*4^i; k0=768             n= 10 int=  0.62 blocks=[1, 2, 2, 2, 2, 1] viol=    0.00  sum l/(n+int)= 1.08  sum Lambda/int= 3.97  dichotomy=ok
+l=8 multi 4^i, 1/8; K=4^i, 3*4^i; k0=0               n= 10 int=  1.07 blocks=[1, 2, 2, 2, 2, 1] viol=    0.00  sum l/(n+int)= 1.19  sum Lambda/int= 3.97  dichotomy=ok
+l=8 multi 4^i, 1/8; K=4^i, 3*4^i; k0=768             n= 10 int=  0.29 blocks=[1, 2, 2, 2, 2, 1] viol=    0.00  sum l/(n+int)= 1.07  sum Lambda/int= 3.91  dichotomy=ok
+l=8 arc 1/64; K=4^i, 3*4^i; k0=0                     n= 10 int=  0.22 blocks=[1, 2, 2, 2, 2, 1] viol=    0.00  sum l/(n+int)= 1.08  sum Lambda/int= 5.06  dichotomy=ok
+l=8 arc 1/64; K=4^i, 3*4^i; k0=768                   n= 10 int=  0.03 blocks=[1, 2, 2, 2, 2, 1] viol=    0.00  sum l/(n+int)= 1.10  sum Lambda/int= 3.68  dichotomy=ok
+l=16 arc 1/8; K=1..8; k0=0                           n=  8 int=  2.11 blocks=[6, 2] viol=    0.00  sum l/(n+int)= 1.03  sum Lambda/int= 3.98  dichotomy=ok
+l=16 arc 1/8; K=1..8; k0=8                           n=  8 int=  2.00 blocks=[6, 2] viol=    0.00  sum l/(n+int)= 0.99  sum Lambda/int= 3.97  dichotomy=ok
+l=16 multi 2^i, 1/4; K=1..8; k0=0                    n=  8 int=  3.54 blocks=[6, 2] viol=    0.00  sum l/(n+int)= 1.39  sum Lambda/int= 3.98  dichotomy=ok
+l=16 multi 2^i, 1/4; K=1..8; k0=8                    n=  8 int=  4.00 blocks=[6, 2] viol=    0.00  sum l/(n+int)= 1.47  sum Lambda/int= 3.91  dichotomy=ok
+l=16 multi 4^i, 1/8; K=1..8; k0=0                    n=  8 int=  1.95 blocks=[6, 2] viol=    0.00  sum l/(n+int)= 0.98  sum Lambda/int= 3.95  dichotomy=ok
+l=16 multi 4^i, 1/8; K=1..8; k0=8                    n=  8 int=  2.00 blocks=[6, 2] viol=    0.00  sum l/(n+int)= 1.00  sum Lambda/int= 3.99  dichotomy=ok
+l=16 arc 1/64; K=1..8; k0=0                          n=  8 int=  0.36 blocks=[6, 2] viol=    0.00  sum l/(n+int)= 0.96  sum Lambda/int= 3.87  dichotomy=ok
+l=16 arc 1/64; K=1..8; k0=8                          n=  8 int=  0.25 blocks=[6, 2] viol=    0.00  sum l/(n+int)= 0.97  sum Lambda/int= 3.93  dichotomy=ok
+l=8 arc 1/8; K=1..8; k0=0                            n=  8 int=  1.12 blocks=[6, 2] viol=    0.00  sum l/(n+int)= 0.88  sum Lambda/int= 3.98  dichotomy=ok
+l=8 arc 1/8; K=1..8; k0=8                            n=  8 int=  1.00 blocks=[6, 2] viol=    0.00  sum l/(n+int)= 0.89  sum Lambda/int= 3.97  dichotomy=ok
+l=8 multi 2^i, 1/4; K=1..8; k0=0                     n=  8 int=  1.91 blocks=[6, 2] viol=    0.00  sum l/(n+int)= 0.97  sum Lambda/int= 4.00  dichotomy=ok
+l=8 multi 2^i, 1/4; K=1..8; k0=8                     n=  8 int=  2.00 blocks=[6, 2] viol=    0.00  sum l/(n+int)= 0.98  sum Lambda/int= 3.91  dichotomy=ok
+l=8 multi 4^i, 1/8; K=1..8; k0=0                     n=  8 int=  1.01 blocks=[6, 2] viol=    0.00  sum l/(n+int)= 0.89  sum Lambda/int= 3.98  dichotomy=ok
+l=8 multi 4^i, 1/8; K=1..8; k0=8                     n=  8 int=  1.00 blocks=[6, 2] viol=    0.00  sum l/(n+int)= 0.89  sum Lambda/int= 3.99  dichotomy=ok
+l=8 arc 1/64; K=1..8; k0=0                           n=  8 int=  0.22 blocks=[6, 2] viol=    0.00  sum l/(n+int)= 0.97  sum Lambda/int= 3.86  dichotomy=ok
+l=8 arc 1/64; K=1..8; k0=8                           n=  8 int=  0.13 blocks=[6, 2] viol=    0.00  sum l/(n+int)= 0.98  sum Lambda/int= 3.91  dichotomy=ok

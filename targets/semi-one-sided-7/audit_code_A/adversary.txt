@@ -1,0 +1,17 @@
+run    1 n=2 M=2: start   0.003 -> log cost   2.5407  reference log D(M,n)   2.5407  diff +0.0000  (log cost)/(n+M)=0.635  K=[1, 2]  atoms=1
+run    2 n=2 M=5: start   1.736 -> log cost   4.1082  reference log D(M,n)   4.1082  diff +0.0000  (log cost)/(n+M)=0.587  K=[1, 2]  atoms=1
+run    3 n=4 M=2: start   0.006 -> log cost   4.2111  reference log D(M,n)   4.3576  diff -0.1466  (log cost)/(n+M)=0.702  K=[4, 8, 12, 16]  atoms=35
+run    4 n=4 M=4: start   0.606 -> log cost   6.3190  reference log D(M,n)   6.3190  diff +0.0000  (log cost)/(n+M)=0.790  K=[1, 2, 3, 4]  atoms=1
+run    5 n=6 M=3: start   0.031 -> log cost   7.3251  reference log D(M,n)   7.3251  diff +0.0000  (log cost)/(n+M)=0.814  K=[1, 2, 3, 4, 5, 6]  atoms=1
+run    6 n=6 M=6: start   0.156 -> log cost  10.2234  reference log D(M,n)  10.2234  diff -0.0000  (log cost)/(n+M)=0.852  K=[1, 2, 3, 4, 5, 6]  atoms=1
+run    7 n=8 M=4: start   0.005 -> log cost  10.3469  reference log D(M,n)  10.3469  diff -0.0000  (log cost)/(n+M)=0.862  K=[1, 2, 3, 4, 5, 6, 7, 8]  atoms=1
+run    8 n=3 M=8: start   0.035 -> log cost   6.8727  reference log D(M,n)   6.8727  diff +0.0000  (log cost)/(n+M)=0.625  K=[1, 2, 3]  atoms=1
+run   11 n=4 M=2: start   0.000 -> log cost   4.3576  reference log D(M,n)   4.3576  diff +0.0000  (log cost)/(n+M)=0.726  K=[1, 2, 3, 4]  atoms=1
+run   17 n=2 M=2: start   0.005 -> log cost   2.5407  reference log D(M,n)   2.5407  diff +0.0000  (log cost)/(n+M)=0.635  K=[1, 2]  atoms=1
+run   21 n=6 M=3: start   0.221 -> log cost   7.3251  reference log D(M,n)   7.3251  diff +0.0000  (log cost)/(n+M)=0.814  K=[1, 2, 3, 4, 5, 6]  atoms=1
+run   22 n=6 M=6: start   2.205 -> log cost  10.2234  reference log D(M,n)  10.2234  diff +0.0000  (log cost)/(n+M)=0.852  K=[1, 2, 3, 4, 5, 6]  atoms=1
+run   23 n=8 M=4: start   0.007 -> log cost  10.3469  reference log D(M,n)  10.3469  diff +0.0000  (log cost)/(n+M)=0.862  K=[1, 2, 3, 4, 5, 6, 7, 8]  atoms=1
+run   26 n=2 M=5: start   0.020 -> log cost   4.1082  reference log D(M,n)   4.1082  diff +0.0000  (log cost)/(n+M)=0.587  K=[1, 2]  atoms=1
+run   35 n=4 M=2: start   0.001 -> log cost   4.3576  reference log D(M,n)   4.3576  diff +0.0000  (log cost)/(n+M)=0.726  K=[1, 2, 3, 4]  atoms=1
+run   61 n=6 M=3: start   0.012 -> log cost   7.3251  reference log D(M,n)   7.3251  diff +0.0000  (log cost)/(n+M)=0.814  K=[1, 2, 3, 4, 5, 6]  atoms=1
+runs 83 largest log cost - log D(M,n): 3.552713678800501e-15

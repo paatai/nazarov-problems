@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+N134, target semi-one-sided-7. Claim: YES, the factor log ab in Nazarov's Theorem 2.4 (1993) is superfluous (Theorem C), from a head lemma with a bound exp(C_A(n + int log+|f|)) (Theorem A), Corollaries B, D, E.
+Tue Dec 29 04:05:17 PM PST 2026
+9caeda4cb7d8e2bb286d7161f1771861  constructor_A.md
+02574dcd19a35e633eb6e520b88ef1a9  blind_statements_A.md

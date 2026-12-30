@@ -1,0 +1,1 @@
+Cantor set (base 4, digits 0,2, depth 6), K=2^i            n= 10 M=  20.00 max_k log sup|f^(-k)| =   29.624 (k=    0)  log cost=   9.624  ratio sup/(n+M)=0.987  cost/(n+M)=0.321

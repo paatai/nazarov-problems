@@ -1,0 +1,3 @@
+z^-512 (G - forbidden Taylor terms), G outer l=10 |E|=0.1, K=[512] n=    1 int log+|f|=   3.434  max log|f^(-k)|=   3.157  R=0.712
+z^-512 (G - forbidden Taylor terms), G outer l=10 |E|=0.1, K=[512, 256] n=    2 int log+|f|=   3.863  max log|f^(-k)|=   3.472  R=0.592
+z^-512 (G - forbidden Taylor terms), G outer l=10 |E|=0.1, K=[512, 256, 128] n=    3 int log+|f|=   4.221  max log|f^(-k)|=   3.758  R=0.520

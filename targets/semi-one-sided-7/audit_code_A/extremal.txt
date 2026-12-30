@@ -1,0 +1,43 @@
+--- point mass, block K = {1..n} (conjectured extremal case)
+point mass, K={1..n}                                       n=  4 M=   4.00 max_k log sup|f^(-k)| =   10.319 (k=    0)  log cost=   6.319  ratio sup/(n+M)=1.290  cost/(n+M)=0.790
+point mass, K={1..n}                                       n=  8 M=   8.00 max_k log sup|f^(-k)| =   22.182 (k=    0)  log cost=  14.182  ratio sup/(n+M)=1.386  cost/(n+M)=0.886
+point mass, K={1..n}                                       n= 16 M=  16.00 max_k log sup|f^(-k)| =   46.235 (k=    0)  log cost=  30.235  ratio sup/(n+M)=1.445  cost/(n+M)=0.945
+point mass, K={1..n}                                       n=  8 M=  16.00 max_k log sup|f^(-k)| =   34.600 (k=    0)  log cost=  18.600  ratio sup/(n+M)=1.442  cost/(n+M)=0.775
+point mass, K={1..n}                                       n= 16 M=  32.00 max_k log sup|f^(-k)| =   70.989 (k=    0)  log cost=  38.989  ratio sup/(n+M)=1.479  cost/(n+M)=0.812
+point mass, K={1..n}                                       n= 32 M=  32.00 max_k log sup|f^(-k)| =   94.676 (k=    0)  log cost=  62.676  ratio sup/(n+M)=1.479  cost/(n+M)=0.979
+--- clusters K = {k+1..k+n}
+point mass, cluster k=1                                    n= 10 M=  10.00 max_k log sup|f^(-k)| =   25.279 (k=    0)  log cost=  15.279  ratio sup/(n+M)=1.264  cost/(n+M)=0.764
+arc of length 1/k, cluster k=1                             n= 10 M=  10.00 max_k log sup|f^(-k)| =   18.976 (k=    3)  log cost=   8.810  ratio sup/(n+M)=0.949  cost/(n+M)=0.440
+point mass, cluster k=10                                   n= 10 M=  10.00 max_k log sup|f^(-k)| =   10.858 (k=    0)  log cost=   0.858  ratio sup/(n+M)=0.543  cost/(n+M)=0.043
+arc of length 1/k, cluster k=10                            n= 10 M=  10.00 max_k log sup|f^(-k)| =   10.843 (k=    0)  log cost=   0.843  ratio sup/(n+M)=0.542  cost/(n+M)=0.042
+point mass, cluster k=100                                  n= 10 M=  10.00 max_k log sup|f^(-k)| =   10.012 (k=    0)  log cost=   0.012  ratio sup/(n+M)=0.501  cost/(n+M)=0.001
+arc of length 1/k, cluster k=100                           n= 10 M=  10.00 max_k log sup|f^(-k)| =   10.012 (k=    0)  log cost=   0.012  ratio sup/(n+M)=0.501  cost/(n+M)=0.001
+point mass, cluster k=1000                                 n= 10 M=  10.00 max_k log sup|f^(-k)| =   10.000 (k=    0)  log cost=   0.000  ratio sup/(n+M)=0.500  cost/(n+M)=0.000
+arc of length 1/k, cluster k=1000                          n= 10 M=  10.00 max_k log sup|f^(-k)| =   10.000 (k=    0)  log cost=   0.000  ratio sup/(n+M)=0.500  cost/(n+M)=0.000
+--- lacunary K = {2^i}, and K = {3^i}
+point mass, K=2^i                                          n=  4 M=   2.00 max_k log sup|f^(-k)| =    4.917 (k=    0)  log cost=   2.917  ratio sup/(n+M)=0.820  cost/(n+M)=0.486
+Cantor set (base 4, digits 0,1, depth 6), K=2^i            n=  4 M=   2.00 max_k log sup|f^(-k)| =    3.847 (k=    0)  log cost=   1.847  ratio sup/(n+M)=0.641  cost/(n+M)=0.308
+Cantor set (base 4, digits 0,2, depth 6), K=2^i            n=  4 M=   2.00 max_k log sup|f^(-k)| =    3.781 (k=    0)  log cost=   1.781  ratio sup/(n+M)=0.630  cost/(n+M)=0.297
+point mass, K=2^i                                          n=  4 M=   4.00 max_k log sup|f^(-k)| =    8.677 (k=    0)  log cost=   4.677  ratio sup/(n+M)=1.085  cost/(n+M)=0.585
+Cantor set (base 4, digits 0,1, depth 6), K=2^i            n=  4 M=   4.00 max_k log sup|f^(-k)| =    7.336 (k=    0)  log cost=   3.336  ratio sup/(n+M)=0.917  cost/(n+M)=0.417
+Cantor set (base 4, digits 0,2, depth 6), K=2^i            n=  4 M=   4.00 max_k log sup|f^(-k)| =    7.308 (k=    0)  log cost=   3.308  ratio sup/(n+M)=0.914  cost/(n+M)=0.414
+point mass, K=2^i                                          n=  4 M=   8.00 max_k log sup|f^(-k)| =   14.913 (k=    0)  log cost=   6.913  ratio sup/(n+M)=1.243  cost/(n+M)=0.576
+Cantor set (base 4, digits 0,1, depth 6), K=2^i            n=  4 M=   8.00 max_k log sup|f^(-k)| =   13.633 (k=    0)  log cost=   5.633  ratio sup/(n+M)=1.136  cost/(n+M)=0.469
+Cantor set (base 4, digits 0,2, depth 6), K=2^i            n=  4 M=   8.00 max_k log sup|f^(-k)| =   13.201 (k=    0)  log cost=   5.201  ratio sup/(n+M)=1.100  cost/(n+M)=0.433
+point mass, K=2^i                                          n=  7 M=   3.50 max_k log sup|f^(-k)| =    7.850 (k=    0)  log cost=   4.350  ratio sup/(n+M)=0.748  cost/(n+M)=0.414
+Cantor set (base 4, digits 0,1, depth 6), K=2^i            n=  7 M=   3.50 max_k log sup|f^(-k)| =    6.492 (k=    0)  log cost=   2.992  ratio sup/(n+M)=0.618  cost/(n+M)=0.285
+Cantor set (base 4, digits 0,2, depth 6), K=2^i            n=  7 M=   3.50 max_k log sup|f^(-k)| =    6.491 (k=    0)  log cost=   2.991  ratio sup/(n+M)=0.618  cost/(n+M)=0.285
+point mass, K=2^i                                          n=  7 M=   7.00 max_k log sup|f^(-k)| =   13.374 (k=    0)  log cost=   6.374  ratio sup/(n+M)=0.955  cost/(n+M)=0.455
+Cantor set (base 4, digits 0,1, depth 6), K=2^i            n=  7 M=   7.00 max_k log sup|f^(-k)| =   12.192 (k=    0)  log cost=   5.192  ratio sup/(n+M)=0.871  cost/(n+M)=0.371
+Cantor set (base 4, digits 0,2, depth 6), K=2^i            n=  7 M=   7.00 max_k log sup|f^(-k)| =   12.192 (k=    0)  log cost=   5.192  ratio sup/(n+M)=0.871  cost/(n+M)=0.371
+point mass, K=2^i                                          n=  7 M=  14.00 max_k log sup|f^(-k)| =   23.253 (k=    0)  log cost=   9.253  ratio sup/(n+M)=1.107  cost/(n+M)=0.441
+Cantor set (base 4, digits 0,1, depth 6), K=2^i            n=  7 M=  14.00 max_k log sup|f^(-k)| =   21.805 (k=    0)  log cost=   7.805  ratio sup/(n+M)=1.038  cost/(n+M)=0.372
+Cantor set (base 4, digits 0,2, depth 6), K=2^i            n=  7 M=  14.00 max_k log sup|f^(-k)| =   21.796 (k=    0)  log cost=   7.796  ratio sup/(n+M)=1.038  cost/(n+M)=0.371
+point mass, K=2^i                                          n= 10 M=   5.00 max_k log sup|f^(-k)| =   10.197 (k=    0)  log cost=   5.197  ratio sup/(n+M)=0.680  cost/(n+M)=0.346
+Cantor set (base 4, digits 0,1, depth 6), K=2^i            n= 10 M=   5.00 max_k log sup|f^(-k)| =    9.026 (k=    0)  log cost=   4.026  ratio sup/(n+M)=0.602  cost/(n+M)=0.268
+Cantor set (base 4, digits 0,2, depth 6), K=2^i            n= 10 M=   5.00 max_k log sup|f^(-k)| =    9.026 (k=    0)  log cost=   4.026  ratio sup/(n+M)=0.602  cost/(n+M)=0.268
+point mass, K=2^i                                          n= 10 M=  10.00 max_k log sup|f^(-k)| =   17.851 (k=    0)  log cost=   7.851  ratio sup/(n+M)=0.893  cost/(n+M)=0.393
+Cantor set (base 4, digits 0,1, depth 6), K=2^i            n= 10 M=  10.00 max_k log sup|f^(-k)| =   16.505 (k=    0)  log cost=   6.505  ratio sup/(n+M)=0.825  cost/(n+M)=0.325
+Cantor set (base 4, digits 0,2, depth 6), K=2^i            n= 10 M=  10.00 max_k log sup|f^(-k)| =   16.504 (k=    0)  log cost=   6.504  ratio sup/(n+M)=0.825  cost/(n+M)=0.325
+point mass, K=2^i                                          n= 10 M=  20.00 max_k log sup|f^(-k)| =   30.872 (k=    0)  log cost=  10.872  ratio sup/(n+M)=1.029  cost/(n+M)=0.362
+Cantor set (base 4, digits 0,1, depth 6), K=2^i            n= 10 M=  20.00 max_k log sup|f^(-k)| =   29.624 (k=    0)  log cost=   9.624  ratio sup/(n+M)=0.987  cost/(n+M)=0.321

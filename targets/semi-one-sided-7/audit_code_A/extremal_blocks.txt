@@ -1,0 +1,49 @@
+--- blocks in many scales: K = U {4^i .. 4^i + w - 1}
+scales=1 w=2 Cantor (4, [0, 1])                            n=  2 M=   2.00 max_k log sup|f^(-k)| =    2.040 (k=    0)  log cost=   0.040  ratio sup/(n+M)=0.510  cost/(n+M)=0.010
+scales=1 w=2 Cantor (4, [0, 2])                            n=  2 M=   2.00 max_k log sup|f^(-k)| =    2.496 (k=    0)  log cost=   0.496  ratio sup/(n+M)=0.624  cost/(n+M)=0.124
+scales=1 w=2 Cantor (4, [0])                               n=  2 M=   2.00 max_k log sup|f^(-k)| =    2.119 (k=    0)  log cost=   0.119  ratio sup/(n+M)=0.530  cost/(n+M)=0.030
+scales=1 w=2 Cantor (8, [0, 1])                            n=  2 M=   2.00 max_k log sup|f^(-k)| =    2.148 (k=    0)  log cost=   0.148  ratio sup/(n+M)=0.537  cost/(n+M)=0.037
+scales=1 w=3 Cantor (4, [0, 1])                            n=  3 M=   3.00 max_k log sup|f^(-k)| =    3.752 (k=    0)  log cost=   0.752  ratio sup/(n+M)=0.625  cost/(n+M)=0.125
+scales=1 w=3 Cantor (4, [0, 2])                            n=  3 M=   3.00 max_k log sup|f^(-k)| =    4.640 (k=    0)  log cost=   1.640  ratio sup/(n+M)=0.773  cost/(n+M)=0.273
+scales=1 w=3 Cantor (4, [0])                               n=  3 M=   3.00 max_k log sup|f^(-k)| =    3.103 (k=    0)  log cost=   0.103  ratio sup/(n+M)=0.517  cost/(n+M)=0.017
+scales=1 w=3 Cantor (8, [0, 1])                            n=  3 M=   3.00 max_k log sup|f^(-k)| =    3.151 (k=    0)  log cost=   0.151  ratio sup/(n+M)=0.525  cost/(n+M)=0.025
+scales=1 w=4 Cantor (4, [0, 1])                            n=  4 M=   4.00 max_k log sup|f^(-k)| =    5.996 (k=    0)  log cost=   1.996  ratio sup/(n+M)=0.750  cost/(n+M)=0.250
+scales=1 w=4 Cantor (4, [0, 2])                            n=  4 M=   4.00 max_k log sup|f^(-k)| =    6.018 (k=    0)  log cost=   2.018  ratio sup/(n+M)=0.752  cost/(n+M)=0.252
+scales=1 w=4 Cantor (4, [0])                               n=  4 M=   4.00 max_k log sup|f^(-k)| =    5.030 (k=    0)  log cost=   1.030  ratio sup/(n+M)=0.629  cost/(n+M)=0.129
+scales=1 w=4 Cantor (8, [0, 1])                            n=  4 M=   4.00 max_k log sup|f^(-k)| =    5.228 (k=    0)  log cost=   1.228  ratio sup/(n+M)=0.654  cost/(n+M)=0.154
+scales=2 w=2 Cantor (4, [0, 1])                            n=  4 M=   4.00 max_k log sup|f^(-k)| =    4.758 (k=    0)  log cost=   0.758  ratio sup/(n+M)=0.595  cost/(n+M)=0.095
+scales=2 w=2 Cantor (4, [0, 2])                            n=  4 M=   4.00 max_k log sup|f^(-k)| =    5.104 (k=    0)  log cost=   1.104  ratio sup/(n+M)=0.638  cost/(n+M)=0.138
+scales=2 w=2 Cantor (4, [0])                               n=  4 M=   4.00 max_k log sup|f^(-k)| =    4.190 (k=    0)  log cost=   0.190  ratio sup/(n+M)=0.524  cost/(n+M)=0.024
+scales=2 w=2 Cantor (8, [0, 1])                            n=  4 M=   4.00 max_k log sup|f^(-k)| =    4.329 (k=    0)  log cost=   0.329  ratio sup/(n+M)=0.541  cost/(n+M)=0.041
+scales=2 w=3 Cantor (4, [0, 1])                            n=  6 M=   6.00 max_k log sup|f^(-k)| =    8.100 (k=    0)  log cost=   2.100  ratio sup/(n+M)=0.675  cost/(n+M)=0.175
+scales=2 w=3 Cantor (4, [0, 2])                            n=  6 M=   6.00 max_k log sup|f^(-k)| =    9.083 (k=    0)  log cost=   3.083  ratio sup/(n+M)=0.757  cost/(n+M)=0.257
+scales=2 w=3 Cantor (4, [0])                               n=  6 M=   6.00 max_k log sup|f^(-k)| =    7.953 (k=    0)  log cost=   1.953  ratio sup/(n+M)=0.663  cost/(n+M)=0.163
+scales=2 w=3 Cantor (8, [0, 1])                            n=  6 M=   6.00 max_k log sup|f^(-k)| =    8.019 (k=    0)  log cost=   2.019  ratio sup/(n+M)=0.668  cost/(n+M)=0.168
+scales=2 w=4 Cantor (4, [0, 1])                            n=  8 M=   8.00 max_k log sup|f^(-k)| =   11.818 (k=    0)  log cost=   3.818  ratio sup/(n+M)=0.739  cost/(n+M)=0.239
+scales=2 w=4 Cantor (4, [0, 2])                            n=  8 M=   8.00 max_k log sup|f^(-k)| =   11.987 (k=    0)  log cost=   3.987  ratio sup/(n+M)=0.749  cost/(n+M)=0.249
+scales=2 w=4 Cantor (4, [0])                               n=  8 M=   8.00 max_k log sup|f^(-k)| =   11.976 (k=    0)  log cost=   3.976  ratio sup/(n+M)=0.748  cost/(n+M)=0.248
+scales=2 w=4 Cantor (8, [0, 1])                            n=  8 M=   8.00 max_k log sup|f^(-k)| =   12.033 (k=    0)  log cost=   4.033  ratio sup/(n+M)=0.752  cost/(n+M)=0.252
+scales=3 w=2 Cantor (4, [0, 1])                            n=  6 M=   6.00 max_k log sup|f^(-k)| =    7.377 (k=    0)  log cost=   1.377  ratio sup/(n+M)=0.615  cost/(n+M)=0.115
+scales=3 w=2 Cantor (4, [0, 2])                            n=  6 M=   6.00 max_k log sup|f^(-k)| =    7.473 (k=    0)  log cost=   1.473  ratio sup/(n+M)=0.623  cost/(n+M)=0.123
+scales=3 w=2 Cantor (4, [0])                               n=  6 M=   6.00 max_k log sup|f^(-k)| =    7.184 (k=    0)  log cost=   1.184  ratio sup/(n+M)=0.599  cost/(n+M)=0.099
+scales=3 w=2 Cantor (8, [0, 1])                            n=  6 M=   6.00 max_k log sup|f^(-k)| =    7.237 (k=    0)  log cost=   1.237  ratio sup/(n+M)=0.603  cost/(n+M)=0.103
+scales=3 w=3 Cantor (4, [0, 1])                            n=  9 M=   9.00 max_k log sup|f^(-k)| =   12.184 (k=    0)  log cost=   3.184  ratio sup/(n+M)=0.677  cost/(n+M)=0.177
+scales=3 w=3 Cantor (4, [0, 2])                            n=  9 M=   9.00 max_k log sup|f^(-k)| =   13.386 (k=    0)  log cost=   4.386  ratio sup/(n+M)=0.744  cost/(n+M)=0.244
+scales=3 w=3 Cantor (4, [0])                               n=  9 M=   9.00 max_k log sup|f^(-k)| =   12.462 (k=    0)  log cost=   3.462  ratio sup/(n+M)=0.692  cost/(n+M)=0.192
+scales=3 w=3 Cantor (8, [0, 1])                            n=  9 M=   9.00 max_k log sup|f^(-k)| =   12.307 (k=    0)  log cost=   3.307  ratio sup/(n+M)=0.684  cost/(n+M)=0.184
+scales=3 w=4 Cantor (4, [0, 1])                            n= 12 M=  12.00 max_k log sup|f^(-k)| =   17.656 (k=    0)  log cost=   5.656  ratio sup/(n+M)=0.736  cost/(n+M)=0.236
+scales=3 w=4 Cantor (4, [0, 2])                            n= 12 M=  12.00 max_k log sup|f^(-k)| =   17.410 (k=    0)  log cost=   5.410  ratio sup/(n+M)=0.725  cost/(n+M)=0.225
+scales=3 w=4 Cantor (4, [0])                               n= 12 M=  12.00 max_k log sup|f^(-k)| =   18.012 (k=    0)  log cost=   6.012  ratio sup/(n+M)=0.751  cost/(n+M)=0.251
+scales=3 w=4 Cantor (8, [0, 1])                            n= 12 M=  12.00 max_k log sup|f^(-k)| =   17.675 (k=    0)  log cost=   5.675  ratio sup/(n+M)=0.736  cost/(n+M)=0.236
+scales=4 w=2 Cantor (4, [0, 1])                            n=  8 M=   8.00 max_k log sup|f^(-k)| =    9.899 (k=    0)  log cost=   1.899  ratio sup/(n+M)=0.619  cost/(n+M)=0.119
+scales=4 w=2 Cantor (4, [0, 2])                            n=  8 M=   8.00 max_k log sup|f^(-k)| =    9.858 (k=    0)  log cost=   1.858  ratio sup/(n+M)=0.616  cost/(n+M)=0.116
+scales=4 w=2 Cantor (4, [0])                               n=  8 M=   8.00 max_k log sup|f^(-k)| =    9.960 (k=    0)  log cost=   1.960  ratio sup/(n+M)=0.623  cost/(n+M)=0.123
+scales=4 w=2 Cantor (8, [0, 1])                            n=  8 M=   8.00 max_k log sup|f^(-k)| =    9.941 (k=    0)  log cost=   1.941  ratio sup/(n+M)=0.621  cost/(n+M)=0.121
+scales=4 w=3 Cantor (4, [0, 1])                            n= 12 M=  12.00 max_k log sup|f^(-k)| =   15.971 (k=    0)  log cost=   3.971  ratio sup/(n+M)=0.665  cost/(n+M)=0.165
+scales=4 w=3 Cantor (4, [0, 2])                            n= 12 M=  12.00 max_k log sup|f^(-k)| =   17.411 (k=    0)  log cost=   5.411  ratio sup/(n+M)=0.725  cost/(n+M)=0.225
+scales=4 w=3 Cantor (4, [0])                               n= 12 M=  12.00 max_k log sup|f^(-k)| =   16.447 (k=    0)  log cost=   4.447  ratio sup/(n+M)=0.685  cost/(n+M)=0.185
+scales=4 w=3 Cantor (8, [0, 1])                            n= 12 M=  12.00 max_k log sup|f^(-k)| =   16.289 (k=    0)  log cost=   4.289  ratio sup/(n+M)=0.679  cost/(n+M)=0.179
+scales=4 w=4 Cantor (4, [0, 1])                            n= 16 M=  16.00 max_k log sup|f^(-k)| =   23.596 (k=    0)  log cost=   7.596  ratio sup/(n+M)=0.737  cost/(n+M)=0.237
+scales=4 w=4 Cantor (4, [0, 2])                            n= 16 M=  16.00 max_k log sup|f^(-k)| =   22.468 (k=    0)  log cost=   6.468  ratio sup/(n+M)=0.702  cost/(n+M)=0.202
+scales=4 w=4 Cantor (4, [0])                               n= 16 M=  16.00 max_k log sup|f^(-k)| =   23.719 (k=    0)  log cost=   7.719  ratio sup/(n+M)=0.741  cost/(n+M)=0.241
+scales=4 w=4 Cantor (8, [0, 1])                            n= 16 M=  16.00 max_k log sup|f^(-k)| =   23.748 (k=    0)  log cost=   7.748  ratio sup/(n+M)=0.742  cost/(n+M)=0.242

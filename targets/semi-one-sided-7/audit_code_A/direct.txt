@@ -1,0 +1,73 @@
+(1 - 1/z)^1                                                        n=    1 int log+|f|=   0.323  max log|f^(-k)|=   0.000  R=0.000
+(1 - 1/z)^5                                                        n=    5 int log+|f|=   1.615  max log|f^(-k)|=   2.303  R=0.348
+(1 - 1/z)^10                                                       n=   10 int log+|f|=   3.231  max log|f^(-k)|=   5.529  R=0.418
+(1 - 1/z)^20                                                       n=   20 int log+|f|=   6.461  max log|f^(-k)|=  12.127  R=0.458
+(1 - 1/z)^40                                                       n=   37 int log+|f|=  12.923  max log|f^(-k)|=  25.649  R=0.514
+prod_(k<= 3) (1 - z^-k)                                            n=    5 int log+|f|=   0.648  max log|f^(-k)|=   0.000  R=0.000
+prod_(k<= 6) (1 - z^-k)                                            n=   13 int log+|f|=   0.957  max log|f^(-k)|=   0.693  R=0.050
+prod_(k<= 10) (1 - z^-k)                                           n=   35 int log+|f|=   1.151  max log|f^(-k)|=   1.099  R=0.030
+prod_(k<= 20) (1 - z^-k)                                           n=  160 int log+|f|=   1.452  max log|f^(-k)|=   2.079  R=0.013
+prod_(i<3) (1 - z^(-2^i))                                          n=    7 int log+|f|=   0.708  max log|f^(-k)|=   0.000  R=0.000
+prod_(i<6) (1 - z^(-2^i))                                          n=   63 int log+|f|=   1.128  max log|f^(-k)|=   0.000  R=0.000
+prod_(i<10) (1 - z^(-2^i))                                         n= 1023 int log+|f|=   1.576  max log|f^(-k)|=   0.000  R=0.000
+prod_(i<=3) (1 - z^(-4^i))^3                                       n=   63 int log+|f|=   1.902  max log|f^(-k)|=   3.296  R=0.051
+prod_(i<=4) (1 - z^(-4^i))^2                                       n=   80 int log+|f|=   1.508  max log|f^(-k)|=   2.773  R=0.034
+prod_(i<=2) (1 - z^(-4^i))^6                                       n=   30 int log+|f|=   2.903  max log|f^(-k)|=   5.991  R=0.182
+prod_(i<=6) (1 - z^(-4^i))^1                                       n=   63 int log+|f|=   0.955  max log|f^(-k)|=   0.000  R=0.000
+(1 - 1/z)^3 * outer(l=5, |E|=0.1, arc)                             n=    3 int log+|f|=   1.117  max log|f^(-k)|=   1.236  R=0.300
+sum_(i<=3) z^(-2^i) * outer(l=5, |E|=0.1, arc)                     n=    8 int log+|f|=   1.062  max log|f^(-k)|=   2.414  R=0.266
+(1 - 1/z)^3 * outer(l=5, |E|=0.1, comb16)                          n=    3 int log+|f|=   1.384  max log|f^(-k)|=   1.599  R=0.365
+sum_(i<=3) z^(-2^i) * outer(l=5, |E|=0.1, comb16)                  n=    4 int log+|f|=   1.057  max log|f^(-k)|=   0.500  R=0.099
+(1 - 1/z)^8 * outer(l=5, |E|=0.1, arc)                             n=    8 int log+|f|=   2.592  max log|f^(-k)|=   4.229  R=0.399
+sum_(i<=8) z^(-2^i) * outer(l=5, |E|=0.1, arc)                     n=  256 int log+|f|=   1.387  max log|f^(-k)|=   2.553  R=0.010
+(1 - 1/z)^8 * outer(l=5, |E|=0.1, comb16)                          n=    8 int log+|f|=   2.960  max log|f^(-k)|=   4.749  R=0.433
+sum_(i<=8) z^(-2^i) * outer(l=5, |E|=0.1, comb16)                  n=   20 int log+|f|=   1.388  max log|f^(-k)|=   2.023  R=0.095
+(1 - 1/z)^3 * outer(l=15, |E|=0.1, arc)                            n=    3 int log+|f|=   2.024  max log|f^(-k)|=   2.445  R=0.487
+sum_(i<=3) z^(-2^i) * outer(l=15, |E|=0.1, arc)                    n=    8 int log+|f|=   2.062  max log|f^(-k)|=   6.967  R=0.692
+(1 - 1/z)^3 * outer(l=15, |E|=0.1, comb16)                         n=    3 int log+|f|=   2.323  max log|f^(-k)|=   2.600  R=0.489
+sum_(i<=3) z^(-2^i) * outer(l=15, |E|=0.1, comb16)                 n=    4 int log+|f|=   2.054  max log|f^(-k)|=   1.501  R=0.248
+(1 - 1/z)^8 * outer(l=15, |E|=0.1, arc)                            n=    8 int log+|f|=   3.098  max log|f^(-k)|=   4.237  R=0.382
+sum_(i<=8) z^(-2^i) * outer(l=15, |E|=0.1, arc)                    n=  256 int log+|f|=   2.386  max log|f^(-k)|=  12.271  R=0.047
+(1 - 1/z)^8 * outer(l=15, |E|=0.1, comb16)                         n=    8 int log+|f|=   3.845  max log|f^(-k)|=   5.750  R=0.485
+sum_(i<=8) z^(-2^i) * outer(l=15, |E|=0.1, comb16)                 n=   20 int log+|f|=   2.386  max log|f^(-k)|=   9.338  R=0.417
+(1 - 1/z)^3 * outer(l=15, |E|=0.02, arc)                           n=    3 int log+|f|=   1.082  max log|f^(-k)|=   1.177  R=0.288
+sum_(i<=3) z^(-2^i) * outer(l=15, |E|=0.02, arc)                   n=    8 int log+|f|=   0.862  max log|f^(-k)|=   1.962  R=0.221
+(1 - 1/z)^3 * outer(l=15, |E|=0.02, comb16)                        n=    3 int log+|f|=   1.228  max log|f^(-k)|=   1.399  R=0.331
+sum_(i<=3) z^(-2^i) * outer(l=15, |E|=0.02, comb16)                n=    4 int log+|f|=   0.858  max log|f^(-k)|=   0.300  R=0.062
+(1 - 1/z)^8 * outer(l=15, |E|=0.02, arc)                           n=    8 int log+|f|=   2.585  max log|f^(-k)|=   4.242  R=0.401
+sum_(i<=8) z^(-2^i) * outer(l=15, |E|=0.02, arc)                   n=  256 int log+|f|=   1.193  max log|f^(-k)|=  10.514  R=0.041
+(1 - 1/z)^8 * outer(l=15, |E|=0.02, comb16)                        n=    8 int log+|f|=   2.825  max log|f^(-k)|=   4.549  R=0.420
+sum_(i<=8) z^(-2^i) * outer(l=15, |E|=0.02, comb16)                n=   20 int log+|f|=   1.191  max log|f^(-k)|=   2.769  R=0.131
+(1 - 1/z)^3 * outer(l=25, |E|=0.02, arc)                           n=    3 int log+|f|=   1.272  max log|f^(-k)|=   1.195  R=0.280
+sum_(i<=3) z^(-2^i) * outer(l=25, |E|=0.02, arc)                   n=    5 int log+|f|=   1.062  max log|f^(-k)|=   3.195  R=0.527
+(1 - 1/z)^3 * outer(l=25, |E|=0.02, comb16)                        n=    3 int log+|f|=   1.414  max log|f^(-k)|=   1.599  R=0.362
+sum_(i<=3) z^(-2^i) * outer(l=25, |E|=0.02, comb16)                n=    4 int log+|f|=   1.057  max log|f^(-k)|=   0.500  R=0.099
+(1 - 1/z)^8 * outer(l=25, |E|=0.02, arc)                           n=    8 int log+|f|=   2.641  max log|f^(-k)|=   4.231  R=0.398
+sum_(i<=8) z^(-2^i) * outer(l=25, |E|=0.02, arc)                   n=  253 int log+|f|=   1.393  max log|f^(-k)|=  20.055  R=0.079
+(1 - 1/z)^8 * outer(l=25, |E|=0.02, comb16)                        n=    8 int log+|f|=   3.004  max log|f^(-k)|=   4.749  R=0.432
+sum_(i<=8) z^(-2^i) * outer(l=25, |E|=0.02, comb16)                n=   20 int log+|f|=   1.390  max log|f^(-k)|=   4.530  R=0.212
+z^-1 exp(-5 z)                                                     n=    1 int log+|f|=   1.592  max log|f^(-k)|=   1.609  R=0.621
+z^-2 exp(-5 z)                                                     n=    2 int log+|f|=   1.592  max log|f^(-k)|=   2.526  R=0.703
+z^-5 exp(-5 z)                                                     n=    5 int log+|f|=   1.592  max log|f^(-k)|=   3.260  R=0.495
+z^-3 exp(-10 z)                                                    n=    3 int log+|f|=   3.183  max log|f^(-k)|=   5.116  R=0.827
+z^-5 exp(-10 z)                                                    n=    5 int log+|f|=   3.183  max log|f^(-k)|=   6.725  R=0.822
+z^-10 exp(-10 z)                                                   n=   10 int log+|f|=   3.183  max log|f^(-k)|=   7.921  R=0.601
+z^-6 exp(-20 z)                                                    n=    6 int log+|f|=   6.366  max log|f^(-k)|=  11.395  R=0.921
+z^-10 exp(-20 z)                                                   n=   10 int log+|f|=   6.366  max log|f^(-k)|=  14.853  R=0.908
+z^-20 exp(-20 z)                                                   n=   20 int log+|f|=   6.366  max log|f^(-k)|=  17.579  R=0.667
+z^-8 (G - forbidden Taylor terms), G outer l=10 |E|=0.1, K=[8]     n=    1 int log+|f|=   5.004  max log|f^(-k)|=   4.893  R=0.815
+z^-8 (G - forbidden Taylor terms), G outer l=10 |E|=0.1, K=[8, 4]  n=    2 int log+|f|=   5.015  max log|f^(-k)|=   4.893  R=0.698
+z^-8 (G - forbidden Taylor terms), G outer l=10 |E|=0.1, K=[8, 4, 2] n=    3 int log+|f|=   5.049  max log|f^(-k)|=   4.893  R=0.608
+z^-8 (G - forbidden Taylor terms), G outer l=10 |E|=0.1, K=[5, 6, 7, 8] n=    4 int log+|f|=   5.015  max log|f^(-k)|=   4.893  R=0.543
+z^-8 (G - forbidden Taylor terms), G outer l=15 |E|=0.1, K=[8]     n=    1 int log+|f|=   7.239  max log|f^(-k)|=   6.933  R=0.841
+z^-8 (G - forbidden Taylor terms), G outer l=15 |E|=0.1, K=[8, 4]  n=    2 int log+|f|=   7.248  max log|f^(-k)|=   6.933  R=0.750
+z^-8 (G - forbidden Taylor terms), G outer l=15 |E|=0.1, K=[8, 4, 2] n=    3 int log+|f|=   7.282  max log|f^(-k)|=   6.933  R=0.674
+z^-8 (G - forbidden Taylor terms), G outer l=15 |E|=0.1, K=[5, 6, 7, 8] n=    4 int log+|f|=   7.245  max log|f^(-k)|=   6.933  R=0.617
+z^-64 (G - forbidden Taylor terms), G outer l=10 |E|=0.1, K=[64]   n=    1 int log+|f|=   5.489  max log|f^(-k)|=   5.488  R=0.846
+z^-64 (G - forbidden Taylor terms), G outer l=10 |E|=0.1, K=[64, 32] n=    2 int log+|f|=   6.907  max log|f^(-k)|=   6.716  R=0.754
+z^-64 (G - forbidden Taylor terms), G outer l=10 |E|=0.1, K=[64, 32, 16] n=    3 int log+|f|=   6.909  max log|f^(-k)|=   6.716  R=0.678
+z^-64 (G - forbidden Taylor terms), G outer l=10 |E|=0.1, K=[61, 62, 63, 64] n=    4 int log+|f|=   5.489  max log|f^(-k)|=   5.488  R=0.578
+z^-64 (G - forbidden Taylor terms), G outer l=15 |E|=0.1, K=[64]   n=    1 int log+|f|=  10.412  max log|f^(-k)|=  10.405  R=0.912
+z^-64 (G - forbidden Taylor terms), G outer l=15 |E|=0.1, K=[64, 32] n=    2 int log+|f|=  12.307  max log|f^(-k)|=  12.147  R=0.849
+z^-64 (G - forbidden Taylor terms), G outer l=15 |E|=0.1, K=[64, 32, 16] n=    3 int log+|f|=  12.310  max log|f^(-k)|=  12.147  R=0.793
+z^-64 (G - forbidden Taylor terms), G outer l=15 |E|=0.1, K=[61, 62, 63, 64] n=    4 int log+|f|=  10.412  max log|f^(-k)|=  10.405  R=0.722

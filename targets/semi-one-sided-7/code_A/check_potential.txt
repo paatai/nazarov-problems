@@ -1,0 +1,3 @@
+eps2=0.0081: steps=28, failures of the dichotomy=0, largest (sum of Lambda_j)/mean(D_0) = 5.95
+eps2=0.0500: steps=48, failures of the dichotomy=0, largest (sum of Lambda_j)/mean(D_0) = 10.08
+eps2=0.3000: steps=47, failures of the dichotomy=0, largest (sum of Lambda_j)/mean(D_0) = 6.43

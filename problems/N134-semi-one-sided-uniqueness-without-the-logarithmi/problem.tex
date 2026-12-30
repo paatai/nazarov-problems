@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -25,7 +26,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: uncertainty principles for decay in distribution).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. End of Chapter~2, \S2.3 (``The Morgan theorem''), Theorem~2.4 and the remark after it.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the logarithm is not needed when the large values of $\hat f$ on $\R_-$ lie, up to their $L^2$ tail, in a window of length $O(b)$ (in particular for decreasing pointwise majorants of $|\hat f|$ on $\R_-$) or in boundedly many scales, it can be replaced by $\log\log ab$ when they stay polynomially close to the origin, and Theorem~2.4 holds with every constant $C>64$; no constant $C\le\pi$ can work, and the general question reduces to an explicit Tur\'an-type lemma for $H^2$; second pass (verified): this lemma holds for every pattern of low coefficients when the small set contains an arc or a periodic comb of arcs, so the logarithm is also not needed when the large values of $f$ lie, up to an $L^2$-small error, in boundedly many intervals (in particular for pointwise majorants of $|f|$ decreasing in $|x-x_0|$); third pass (verified): the lemma also holds, for every small set, when the low coefficients lie at distances $k_1<\dots<k_n$ from the top one such that $\gcd(k_{j+1},\dots,k_n)$ never divides $k_j$, in particular for the lacunary pattern $k_j=2^j$; this settles no new case of the question; fourth pass (verified): for small sets of measure close to $1$ the lemma holds for all low coefficients at lacunary distances, with any ratio $\theta>1$, so the logarithm is also not needed when the large values of $\hat f$ on $\R_-$ outside a window lie in short intervals (of length at most $c/a$) at lacunary distances from the origin, in any number of scales; fifth pass (verified): the question would have a positive answer if one explicit inequality for an extremal problem on the circle were true (item~(9) below); a sharp form of this inequality is a conjecture, and no new case of the question is settled by this reduction; sixth pass (verified): for small sets of measure close to $1$ the lemma also holds when the low coefficients form clusters of bounded width at lacunary distances from the top one, with a bound that does not depend on the number of clusters (item~(10) below); seventh pass (verified): for every set of low coefficients the largest value in the extremal problem of item~(9) is given exactly by an integral that contains only the extremal measures, so a bound for these measures would be enough (item~(11) below); eighth pass (verified): for point masses the conjecture of item~(9) is true for every set of low coefficients, because of a new inequality for Laguerre polynomials with gaps (item~(12) below), and this gives no new case of the question; ninth pass (verified): the same for equal point masses at the $N$th roots of a number, and a further sufficient condition, which is open (item~(13) below); the general question remains open; paper final, version~4, items (0)--(8) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction, 29 December 2026) --- solved: \textbf{yes}, the logarithmic factor is superfluous. There is an absolute constant $C$ such that $\varliminf_{a,b\to+\infty}e^{Cab}\bigl(\int_a^{+\infty}\Phi^2+\int_b^{+\infty}\Psi^2\bigr)=0$ implies $f\equiv0$ for all $f$, $\Phi$ and $\Psi$ as in Theorem~2.4. This follows from an inequality on the circle: if $f\in L^2(\mathbb T)$ has at most $n$ negative frequencies, then $|\hat f(-k)|\le\exp\bigl(C_A(n+\int_{\mathbb T}\log^+|f|)\bigr)$ for all $k\ge0$, where $C_A$ is absolute and does not depend on the position of the frequencies. The constant in the proof is very large; every admissible $C$ is at least $\pi^2$. The earlier partial results of this project (7 to 22 December 2026) are kept below as items (0)--(13). Paper with two proofs: draft of 29 December 2026, paper audit pending --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -51,19 +52,138 @@ then $f\equiv0$? More modestly: can $e^{(1+\varepsilon)ab\log ab}$ be replaced b
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \textbf{In the source.} Theorem~2.4 with $e^{97ab\log ab}$; the author states (without proof) that $97$ can be replaced by $1+\varepsilon$ \cite[\S2.3]{N93}. The two-sided analogue is \cite[Corollary~2.3]{N93}: if $\Phi,\Psi$ majorize $|f|,|\hat f|$ on all of $\R$, then $\int_a^\infty\Phi^2+\int_b^\infty\Psi^2\ge\frac1{130}e^{-66ab}\|f\|_2^2$, whence the majorants cannot decay like $e^{-Bx^p}$, $e^{-B'x^{p'}}$ ($\frac1p+\frac1{p'}=1$) with $B^{1/p}B'^{1/p'}>33$.
-\item \textbf{What the logarithm costs.} Theorem~2.4 still shows that $\Phi=O(e^{-\varepsilon x^p})$ and $\Psi=O(e^{-\varepsilon x^q})$ with $\frac1p+\frac1q<1$ force $f\equiv0$ (the ``intermediate statement'' of N130). An exponent $Cab$ would give, exactly as after Corollary~2.3, the Morgan-type statement for conjugate exponents $p,p'$ with $B^{1/p}B'^{1/p'}$ large.
-\item \textbf{Origin of the logarithm.} The proof rests on \cite[Lemma~2.5]{N93}: if $f(z)=c_0z^{m_0}+c_1z^{m_1}+\dots\in H^2(\mathbb D)$, $\|f\|_{H^2}\le1$, and the geometric mean $G(f)=\exp\int_{\mathbb T}\log|f|\,d\mu$ satisfies $G(f)\le G\le1$, then $|c_n|\le e^n(1+\log\frac1G)^nG$. Already for $n=1$ the factor $1+\log\frac1G$ cannot be replaced by a constant (an example is in the paper named at the end of Section~\ref{sec:progress}); a bound of the form in item (4) below, without a logarithm, is not excluded by this.
+\item \textbf{What the logarithm costs.} Theorem~2.4 still shows that $\Phi=O(e^{-\varepsilon x^p})$ and $\Psi=O(e^{-\varepsilon x^q})$ with $\frac1p+\frac1q<1$ force $f\equiv0$ (the ``intermediate statement'' of N130). An exponent $Cab$ gives, exactly as after Corollary~2.3, the Morgan-type statement for conjugate exponents $p,p'$ with $B^{1/p}B'^{1/p'}$ large; see Section~\ref{sec:progress}.
+\item \textbf{Origin of the logarithm.} The proof rests on \cite[Lemma~2.5]{N93}: if $f(z)=c_0z^{m_0}+c_1z^{m_1}+\dots\in H^2(\mathbb D)$, $\|f\|_{H^2}\le1$, and the geometric mean $G(f)=\exp\int_{\mathbb T}\log|f|\,d\mu$ satisfies $G(f)\le G\le1$, then $|c_n|\le e^n(1+\log\frac1G)^nG$. Already for $n=1$ the factor $1+\log\frac1G$ cannot be replaced by a constant (an example is in the paper named at the end of Section~\ref{sec:progress}); a bound of the form in item (4) below, without a logarithm, is not excluded by this, and for sets of measure close to $1$ it is true (consequence (i) in Section~\ref{sec:progress}).
 \item \textbf{Heads in one block: concentration at low degrees.} Suppose that in item (4) below the nonzero coefficients $\hat h(j)$, $j<N$, lie in a block of $k$ positions next to $N$. Then $h=z^{N-k}g$ with $g\in H^2$, and the first $k+1$ coefficients $c_j$ of $g$ satisfy $\bigl(\sum_{j\le k}|c_j|^2\bigr)^{1/2}\ge|\hat h(N)|$. Beauzamy and Enflo \cite{BE} (1985; quoted from \cite{Bea92,Bea95}) introduced this condition under the name \emph{concentration at low degrees} and proved a generalized Jensen inequality for polynomials. In the form of Beauzamy \cite[Lemma~3.2]{Bea92} (1992): if $\|g\|_2=1$ and $\bigl(\sum_{j\le k}|c_j|^2\bigr)^{1/2}\ge d$, then $\int_{\mathbb T}\log|g|\,d\mu\ge2\log(3^{-k}d)-1$. If $\|g\|_\infty=1$, then $\int_{\mathbb T}\log|g|\,d\mu\ge\frac{1+r}{1-r}\log(r^kd)$ for $0<r<1$ \cite[Corollary~2]{Bea95} (1995; it follows from a sharp inequality). With Jensen's inequality for the integral over $F$ the first estimate gives $|\hat h(N)|\le2\cdot3^k\rho^{|F|/2}$, that is, the inequality of item (4) for heads in one block. These papers do not treat heads with gaps.
 \item \textbf{Related theory.} The pointwise one-sided theory (Morgan's theorem, part (B) \cite{Mor}, \cite[\S2.3]{N93}; Bonami--Demange \cite{BD}; Demange \cite{Dem}) relies on analytic continuation and does not cover majorants in distribution.
 \item \textbf{A related uniqueness question.} Kozma and Olevskii \cite[end of \S4]{KO} call $\Lambda\subset\Z$ a \emph{Privalov spectrum} if $\sum_{n\in\Lambda}c(n)e^{int}=0$ for all $t$ in a set of positive measure implies that all $c(n)$ vanish. They show by a translation that $\{-2^n:n\ge1\}\cup\Z^+$ is one, and they ask: ``how sparse must $Q$ be in order to ensure that $-Q\cup\Z^+$ is a Privalov spectrum? This problem was considered by F.~Nazarov in the early 90s in an unpublished work (private communication).'' It is a qualitative relative of the lemma in item (4) below; we found no later work on it. The version for functions instead of convergent series asks: if $f\in L^2(\mathbb T)$, $\hat f(-m)=0$ for all $m\ge1$, $m\notin Q$, and $f=0$ on a set of positive measure, is $f=0$? In other words, can a power series with the frequencies $Q$ have a pseudocontinuation through a set of positive measure? The answer is yes ($f=0$) if every element of $Q$ divides the next one (J\"oricke \cite[Theorem~1]{Joe}, by rotations; for $Q=\{2^n\}$ the rotation is already in Douglas, Shapiro and Shields \cite[Theorem~2.5.1]{DSS}), and if $Q$ has density zero and $f$ vanishes on an interval (Anderson and Clunie \cite[Theorem~3]{AC}). For lacunary $Q$ see also item (8).
-\item \textbf{Most recent confirmation of openness.} No paper states the problem and no citing work addressing Theorem~2.4 was found (openness check of 6 December 2026). Best known: $e^{(1+\varepsilon)ab\log ab}$ (as stated in \cite{N93}); two-sided analogue $e^{66ab}$.
+\item \textbf{Most recent confirmation of openness.} No paper states the problem and no citing work addressing Theorem~2.4 was found (openness check of 6 December 2026; further searches on 29 December 2026). Best known before the answer in Section~\ref{sec:progress}: $e^{(1+\varepsilon)ab\log ab}$ (as stated in \cite{N93}); two-sided analogue $e^{66ab}$.
 \end{itemize}
 
 \section{Our progress}\label{sec:progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+verified (passed hostile audit and blind reconstruction, 29 December 2026) --- solved: yes.
 
 \begin{quote}
-\textbf{Answer (partial).} Throughout, $\Phi$ majorizes the distribution of $|f|$ on $\R$, $\Phi_a^2=\int_a^{+\infty}\Phi^2$,
+\textbf{Answer: yes.} For $f\in L^2(\R)$ let $\alpha_f(a)=\inf_{|E|\le a}\int_{\R\setminus E}|f|^2$ and
+$\beta_f(b)=\inf\{\int_{\R_-\setminus\Sigma}|\hat f|^2:\Sigma\subset\R_-,\ |\Sigma|\le b\}$. If $\Phi$ and $\Psi$ majorize the distributions of $|f|$ on
+$\R$ and of $|\hat f|$ on $\R_-$, then $\alpha_f(a)\le\int_a^\infty\Phi^2$ and $\beta_f(b)\le\int_b^\infty\Psi^2$, with equality for the decreasing
+rearrangements.
+
+\smallskip
+\textbf{Theorem C.} \emph{There is an absolute constant $C$ such that $f\equiv0$ for every $f\in L^2(\R)$ with
+$\liminf_{a,b\to\infty}e^{Cab}(\alpha_f(a)+\beta_f(b))=0$. Consequently \cite[Theorem~2.4]{N93} holds with $e^{Cab}$ in place of $e^{97ab\log ab}$.}
+
+\smallskip
+So the logarithmic factor is superfluous. In particular, Theorem~2.4 holds with every positive constant in place of $97$, which contains the statement about
+$1+\varepsilon$ in the source. The proof gives a constant of the size $10^{25}$; no attempt was made to make it small. Every admissible constant is at least $\pi^2$
+(see the remark after item (13)). As after \cite[Corollary~2.3]{N93} one obtains a statement of Morgan type: if $\Phi(x)=O(e^{-Bx^p})$,
+$\Psi(x)=O(e^{-B'x^{p'}})$, $\frac1p+\frac1{p'}=1$, and $B^{1/p}B'^{1/p'}$ is larger than an absolute constant, then $f\equiv0$.
+
+The theorem follows from an inequality on the circle. Let $\mathbb T=\R/2\pi\Z$ with the normalized Lebesgue measure.
+
+\smallskip
+\textbf{Theorem A.} \emph{There is an absolute constant $C_A\ge1$ such that for every finite set $K$ of positive integers with $n$ elements and every
+$f\in L^2(\mathbb T)$ with $\hat f(-k)=0$ for all integers $k\ge1$, $k\notin K$,}
+\[
+|\hat f(-k)|\le\exp\Bigl(C_A\Bigl(n+\int_{\mathbb T}\log^+|f|\Bigr)\Bigr)\qquad\text{for all integers }k\ge0 .
+\]
+
+\smallskip
+\emph{Consequences.} (i) Let $h\in H^2(\mathbb D)$, $\|h\|_2\le1$, let at most $n$ of the coefficients $\hat h(k)$, $0\le k<N$, be different from $0$, and let
+$\int_F|h|^2\le\rho^2$, $0<\rho\le1$, on a set $F\subset\mathbb T$ with $|F|\ge1-\beta$. Then $|\hat h(N)|\le e^{C_A(n+1)}\rho^{1-C_A\beta}$. This is the
+inequality of the missing lemma in item (4) below for sets $F$ of measure close to $1$, and by (7)(c) this is what the question needs.
+
+(ii) In the notation of item (9), $\mathrm{cost}_\mu(K)\le\exp(C_A(|K|+\mu(\mathbb T)+1))$ for all finite positive measures $\mu$ and all $K$. So the
+hypothesis in (9)(a) holds for every $\beta<1/(C_A+1)$.
+
+(iii) Let $f\in L^2(\mathbb T)$ vanish on a set of measure at least $1-\beta$, $C_A\beta<1$, let $\gamma=C_A/(1-C_A\beta)$, and let $q_1<q_2<\dots$ be
+infinitely many positive integers that contain all integers $q\ge1$ with $\hat f(-q)\ne0$. If
+$\liminf_{l\to\infty}e^{\gamma l}\bigl(\sum_{i>l}|\hat f(-q_i)|^2\bigr)^{1/2}=0$, then $f=0$. So the negative coefficients of a nonzero function that vanishes on
+a large set cannot decrease faster than exponentially in the \emph{number} of the coefficient, wherever the negative frequencies lie.
+
+\smallskip
+\emph{Proof of Theorem A.} (The paper contains the details, and a second proof.) Let $c_k=\hat f(-k)$. The terms $c_kz^{-k}$ are subtracted from $f$, beginning
+with the largest $k$, and one follows $V(t)=\int_{\mathbb T}(\log|f|-t)^+$ with a threshold $t$. If $m$ terms with $|c_k|\le e^t$ are subtracted, then $V(t)$
+increases at most by $\log(m+1)$. If a coefficient is much larger than $e^t$, then the threshold must be raised, and this is paid by a decrease of $V$:
+
+\emph{One step.} There is an absolute constant $c_2\in(0,1)$ such that for every $f\ne0$ as in the theorem with $K\ne\emptyset$ there are $N'\ge0$, $0<\rho\le1$ and $t\ge0$
+with the following properties. Let $m$ be the number of the $k\in K$ with $k>N'$, let $F=f-\sum_{k\in K,\,k>N'}c_kz^{-k}$, and let $f_1(z)=F(\rho z)$ (Laurent series).
+Then $m\ge1$, $|c_k|\le e^t$ for all $k\in K$ with $k>N'$, and
+\[
+\int_{\mathbb T}(\log|f_1|-t)^+\le\int_{\mathbb T}\log^+|f|-c_2t+2m. \tag{A.1}
+\]
+By induction on $n$ this gives $\log|c_k|\le\frac1{c_2}\bigl(\int_{\mathbb T}\log^+|f|+2n\bigr)$ for all $k\ge0$. For $n=0$ this is Jensen's inequality. For $n\ge1$ the function
+$e^{-t}f_1$ has at most $n-m$ negative frequencies, and its coefficients at $-k$, $k\le N'$, are at least $e^{-t}|c_k|$ in absolute value. For $k>N'$ we have
+$\log|c_k|\le t$, and $c_2t\le\int_{\mathbb T}\log^+|f|+2m$ by (A.1).
+
+\emph{The choice in the step.} Let $q$ be a large absolute constant, $N_i=q^{-i}\max K$, let $\theta_i$ be the maximum of $0$ and of the numbers $\log|c_k|$ with $k\in K$, $k>N_i$, and
+$d_i=\theta_{i+1}-\theta_i$. Choose $j$ such that $2^{-j}d_j$ is maximal, and let $N=N_j$, $N'=N_{j+3}$, $\theta=\theta_j$, $\theta'=\theta_{j+3}$, $D_0=d_j$ and
+$D=\theta'-\theta$. Then $\theta\le D_0\le D\le\theta'\le8D_0$. Let $g$ be $f$ without the terms with $k>N$, let $F$ be as above, and let $v\ge v'$ be the harmonic
+extensions of $(\log|f|-\theta)^+$ and $(\log|f|-\theta')^+$ to $\mathbb D$. Since $|g|\le|f|+me^\theta$ and $|F|\le|f|+me^{\theta'}$ on $\mathbb T$, Jensen's inequality
+gives for $0<|z|<1$
+\[
+\log\frac{|g(z)|}{m+1}\le\theta+v(z)+N\log\frac1{|z|},\qquad\log\frac{|F(z)|}{m+1}\le\theta'+v'(z)+N'\log\frac1{|z|}. \tag{A.2}
+\]
+
+\emph{Main lemma.} There are absolute constants $c_1>0$ and $C'$ such that, if $D_0>C'm$, then $v\ge c_1D_0$ on more than three quarters of the circle $|z|=\rho=e^{-8qD/N}$.
+Suppose that $v(\rho e^{ix_0/N})<c_1D_0$ for all $e^{ix_0/N}$ in a set $E\subset\mathbb T$ with $|E|\ge\frac14$. Write $z=e^{i\zeta/N}$, $\zeta=x+iy$. Then
+$z^{-k}=e^{-i\kappa\zeta}$ with $\kappa=k/N$, and $|z|=\rho$ is the line $y=Y=8qD$. Let $y_0=\frac D{128}$. By Harnack's inequality $v\le\frac14D_0$ in the rectangle
+$|x-x_0|\le\frac92Y$, $\frac12y_0\le y\le\frac32Y$. The product $\mathcal Q$ of the operators $i\frac d{d\zeta}-\frac kN$ over all $k\in K$ with $N'<k\le N$ annihilates $g-F$. So
+$\Phi:=\mathcal Qg=\mathcal QF$. By Cauchy's estimates on discs of radius $\frac12y_0>m$ these operators cost at most a factor $2^m$. With $A_0=\theta+2m+\frac38D_0$ we
+obtain from (A.2) that $|\Phi|\le e^{A_0}$ on the side $y=y_0$ of the rectangle $|x-x_0|\le4Y$, $y_0\le y\le Y$ (use $g$), and $|\Phi|\le e^{A_0+D}$ in the whole
+rectangle (use $F$, for which $N\log\frac1{|z|}$ is replaced by $q^{-3}y$). By the two constants theorem $|\Phi(x_0+iy)|\le e^{A_0+y/(4q)}$ for $y_0\le y\le Y$. On this segment
+the operators are $\frac d{dy}-\frac kN$. We solve the differential equations from $y=Y$ down to $y=y_0$, one for each $k$ with $\frac kN>\frac1{2q}$. Each of them costs a factor
+$8q$, and the contribution of the values at $y=Y$, which are at most $e^{A_0+D}$, is multiplied by at most $e^{-D}$. So the terms of $g-F$ with $\frac kN>\frac1{2q}$, multiplied by the
+constants that come from the operators with $\frac kN\le\frac1{2q}$, have at $x_0+iy_0$ a sum of modulus at most $3(8q)^me^{A_0+D_0/100}$. This holds for all
+$e^{ix_0/N}\in E$. By Nazarov's form of Tur\'an's lemma for measurable sets \cite[Theorem~1.4]{N93} all coefficients of this trigonometric polynomial are at most $C^me^{A_0+D_0/100}$.
+But there is $k_0\in K$ with $\frac1q<\frac{k_0}N\le1$ and $|c_{k_0}|=e^{\theta+D_0}$, and the constant that belongs to it is at least $(2q)^{-m}$. Hence $D_0\le C''m+\frac25D_0$, which is
+false if $D_0>C'm$.
+
+\emph{End of the proof.} If $D_0\le C'm$, or if $\int_{\mathbb T}(v-v')\ge\frac18c_1D_0$, we take $\rho=1$ and $t=\theta'\le8D_0$; then (A.1) follows from
+$(\log|F|-\theta')^+\le\log(m+1)+v'$ on $\mathbb T$. Otherwise $v'\ge\frac12c_1D_0$ on more than half of the circle $|z|=\rho$, by the lemma and Chebyshev's inequality for $v-v'$. We
+take this $\rho$ and $t=\theta'+\frac12c_1D_0\le9D_0$. As $N'\log\frac1\rho=8Dq^{-2}\le\frac18c_1D_0$, (A.2) gives
+\[
+\int_{\mathbb T}(\log|f_1|-t)^+\le m+\tfrac18c_1D_0+\int_{\mathbb T}\bigl(v'(\rho z)-\tfrac12c_1D_0\bigr)^+\le m+\tfrac18c_1D_0+\int_{\mathbb T}v'-\tfrac14c_1D_0 ,
+\]
+and this is (A.1) with $c_2=c_1/72$.
+
+\smallskip
+\emph{From the circle to the line.} Let $\|f\|_2=1$, $|E|\le a$, $\Sigma\subset\R_-$, $|\Sigma|\le b$ and
+$\int_{\R\setminus E}|f|^2+\int_{\R_-\setminus\Sigma}|\hat f|^2\le\varepsilon^2\le1$, and let $P=2C_Aa$. For $0\le s<\frac1P$ the function
+$\sum_{k\in\Z}f(x+kP)e^{-2\pi is(x+kP)}$ on $\R/P\Z$ has the Fourier coefficients $\frac1P\hat f(s+\frac jP)$, $j\in\Z$. (This periodization is used in the proof of the theorem of
+Benedicks \cite{Ben}; Nazarov uses a random dilation.) We omit the coefficients with $j<0$ and $s+\frac jP\notin\Sigma$. By averaging over $s$ one sees that for at least a quarter of all
+$s$ the remaining function $\psi_s$ has at most $4Pb$ negative frequencies, that $\|\psi_s\|_2^2\le\frac4P$, and that the norm of $\psi_s$ outside of the image of $E$ is at most
+$\sigma=(8\varepsilon^2/P)^{1/2}$. This image has the normalized measure at most $\frac aP=\frac1{2C_A}$. So $\int\log^+(|\psi_s|/\sigma)\le1+\frac1{2C_A}\log\frac1\varepsilon$, and
+Theorem~A for $\psi_s/\sigma$ and $k=0$ gives
+\[
+|\hat f(s)|\le4(C_Aa)^{1/2}e^{C_A}e^{8C_A^2ab}\varepsilon^{1/2}\qquad\text{for these }s .
+\]
+The same holds for the functions $e^{-2\pi i\xi_0x}f$, with $b+|\xi_0|$ in place of $b$. Under the hypothesis of Theorem~C with $C>32C_A^2$ this shows that $\hat f$ tends to $0$ on a part
+of relative size at least $\frac14$ of the intervals $[\xi_0,\xi_0+\frac1P)$, where $P\to\infty$. So $\hat f=0$ at every Lebesgue point, and $f\equiv0$.
+
+(i) follows from Theorem~A for $\rho^{-1}z^{-N}h$, because $\int\log^+(|h|/\rho)\le1+\beta\log\frac1\rho$. (ii) If $w$ is the component of $1$ that is orthogonal to the functions $C_k$, $k\in K$, in
+the proof of (9)(e), then $\mathrm{cost}_\mu(K)=1/\|w\|_2$, and for bounded densities $\bar w=-\delta_\mu f$ with a function $f$ that has negative frequencies only in $-K$ and $\hat f(0)=-1$;
+apply Theorem~A to $f/\|w\|_2$. (iii) Apply Theorem~A to $f$ without the terms with $i>l$, divided by the norm of the omitted part.
+
+\emph{Second proof of Theorem A.} The first proof that was found is different; it is the one that the hostile audit has checked, and it is printed in the appendix of the paper. There the coefficients of the
+highest block are bounded by a comparison of the growth of neighbouring blocks on lines inside the disc, at typical points of these lines; the influence of the lower blocks is controlled by a geometric
+progression; and the losses in all steps are paid by a potential, which consists of the mean of the majorant of $\log|f|$ and of a weighted supremum of its typical values.
+
+\emph{Novelty and credit.} Theorems~A and~C and the consequences (i)--(iii) are new as far as we can tell (searches up to 29 December 2026). The passage from the line to the circle, Tur\'an's lemma
+for measurable sets and the idea to pay a constant factor for each low coefficient are due to Nazarov \cite{N93}. For low coefficients in one block next to $N$ see the item on Beauzamy and Enflo in
+Section~\ref{sec:prev}. For (iii) compare the theorem of Volberg on functions whose negative coefficients decrease fast in terms of the frequency \cite{VJ}.
+
+\noindent\emph{Still open} (not part of the question): the best constant $C$; it is at least $\pi^2$. The missing lemma (4) for all sets $F$ with $|F|\ge\frac12$ and arbitrary heads. The
+sharp conjecture in (9)(b). The case in which both conditions are on half-lines (problem N130).
+\end{quote}
+
+\subsection*{Earlier partial results}
+\noindent verified (passed hostile audit and blind reconstruction), 7 to 22 December 2026. These results were obtained before the question was answered, and they are kept because parts of them are
+not contained in the theorems above. Items (1)--(3) and (6) are special cases of the question; apart from the values of the constants they are now contained in Theorem~C. Item (8)(b) is not contained in it, because the number and the total length of the short intervals in (8)(b) are not bounded. The items on
+the lemma in (4) and on the extremal problem in (9) are independent of it. The question no longer depends on any of the conditions that are called open below.
+
+\begin{quote}
+\textbf{Notation.} Throughout, $\Phi$ majorizes the distribution of $|f|$ on $\R$, $\Phi_a^2=\int_a^{+\infty}\Phi^2$,
 $\Psi_b^2=\int_b^{+\infty}\Psi^2$ and $\tau(\Lambda)=\int_{-\infty}^{-\Lambda}|\hat f|^2$. Let $\alpha_f(a)=\inf_{|E|\le a}\int_{\R\setminus E}|f|^2$ and
 $\beta_f(b)=\inf\{\int_{\R_-\setminus\Sigma}|\hat f|^2:\Sigma\subset\R_-,\ |\Sigma|\le b\}$; the hypothesis of the problem depends only on these
 functions, and the problem is equivalent to asking whether $\liminf_{a,b\to\infty}e^{Cab}(\alpha_f(a)+\beta_f(b))=0$ forces $f\equiv0$.
@@ -75,7 +195,7 @@ $f\equiv0$. Consequently, if $\Psi\colon(0,\infty)\to[0,\infty]$ is decreasing w
 $\liminf_{a,b\to\infty}e^{Cab}(\Phi_a^2+\Psi_b^2)=0$ for some $C>48\log2$, then $f\equiv0$: for pointwise majorants of $\hat f$ the logarithm can be
 removed. More generally, if $\tau(\kappa b)\le K\beta_f(b)$ for all large $b$, the condition
 $\liminf_{a,b\to\infty}e^{Cab}(\alpha_f(a)+\beta_f(b))=0$ with $C>48\kappa\log2$ forces $f\equiv0$.
-\item[(2)] \emph{The far part.} \cite[Theorem~2.4]{N93} holds with every constant $C>64$ in place of $97$; the logarithm is paid only for the part of
+\item[(2)] \emph{The far part.} \cite[Theorem~2.4]{N93} holds with every constant $C>64$ in place of $97$; in this argument the logarithm is paid only for the part of
 the large values of $\hat f$ on $\R_-$ that lies far from the origin.
 \item[(3)] \emph{Several scales.} Suppose there are $a_k,b_k\to\infty$ and measurable $\Sigma_k\subset\R_-$ with $|\Sigma_k|\le b_k$. If
 $\Sigma_k\subset[-b_k(a_kb_k)^K,0)$ for some $K\ge0$ and
@@ -88,7 +208,7 @@ whenever $h\in H^2(\mathbb D)$, $\|h\|_2\le1$, at most $n\ge1$ of the Taylor coe
 $\int_F|h|^2\le\rho^2$ ($0<\rho\le1$) on a set $F\subset\mathbb T$ with $|F|\ge\frac12$. Then the problem has a positive answer, with every constant
 larger than $32\log C/\vartheta$. Calling the set of $k<N$ with $\hat h(k)\ne0$ the head, this statement holds for fixed $n$ (by
 \cite[Lemma~2.5]{N93}), for heads in one block next to $N$, for heads in boundedly many distance scales, and, by (5), for every head when $F$
-contains a comb or an arc of length bounded below; for other sets $F$ see (7) and (8).
+contains a comb or an arc of length bounded below; for other sets $F$ see (7) and (8). (29 December 2026: by (i) above it holds for every head if $|F|\ge1-1/(2C_A)$, with $C=e^{2C_A}$ and $\vartheta=\frac12$.)
 \item[(5)] \emph{Arcs and combs} (second pass). Let $h$, $n$, $N$ and $\rho$ be as in (4), with any head, and let $\int_F|h|^2\le\rho^2$. If $F$
 contains, up to a null set, a comb $A_{M,\alpha}=\{e^{2\pi is}:\cos2\pi(Ms-\alpha)>0\}$ ($M$ equally spaced arcs of length $\frac1{2M}$; for $M=1$ an
 arc of length $\frac12$), then $|\hat h(N)|\le\sqrt2\cdot51200^n\rho^{1/32}$, independently of $M$. If $F$ contains an arc of length $\ell\in(0,1]$,
@@ -121,7 +241,7 @@ $R(\frac32)=3$. Let $h$, $N$ and $\rho$ be as in (4), $\int_F|h|^2\le\rho^2$, an
 $|\hat h(N)|\le\sqrt2\,\rho^{\nu-R(\theta)(1-\nu)}$, with no dependence on $n$. So the inequality in (4) holds for all heads that are lacunary with a fixed
 ratio, without arithmetic conditions, when $|F|>R(\theta)/(R(\theta)+1)$. For $k_j=\lfloor(3/2)^j\rfloor$ it holds when $|F|>\frac45$.
 
-(b) \emph{A new case of the problem.} Let $R=R(\theta)$, $0<c<\frac1{4(R+3)}$ and $C>16(R+3)\log2$. Let $f\in L^2(\R)$, let $a_k,\Lambda_k\to\infty$, and let
+(b) \emph{A special case of the problem.} Let $R=R(\theta)$, $0<c<\frac1{4(R+3)}$ and $C>16(R+3)\log2$. Let $f\in L^2(\R)$, let $a_k,\Lambda_k\to\infty$, and let
 $\Sigma_k$ be the union of $[-\Lambda_k,0)$ and of finitely or infinitely many intervals $[-t_i-\ell_i,-t_i]$, $i\ge1$ (they may depend on $k$), with
 $t_1\ge0$, $0\le\ell_i\le c/a_k$ and $t_{i+1}\ge\theta(t_i+\ell_i)$. If
 \[
@@ -144,14 +264,14 @@ Taylor coefficient $0$ at every $k\in K$. The minimizer $v_{\mu,K}$ is unique, a
 \]
 for all measures $\mu=l\chi_E\,d\sigma$, $l>0$, $|E|=\beta$ ($\sigma$ is the normalized Lebesgue measure on $\mathbb T$), and for all $K$. Then
 $|\hat h(N)|\le\sqrt2\,c_0e^{Bn}\rho^{1-\beta-A\beta}$ for all $h$, $n$, $N$ and $\rho$ as in (4) and all $F$ with $|F|\ge1-\beta$. So the problem has a positive
-answer, with every constant larger than $4\log(\sqrt2\,c_0e^B)/(\beta(1-\beta-A\beta))$.
+answer, with every constant larger than $4\log(\sqrt2\,c_0e^B)/(\beta(1-\beta-A\beta))$. (29 December 2026: by (ii) above the hypothesis is satisfied if $\beta$ is small.)
 
 (b) \emph{A sharp form of the inequality.} For $M\ge0$ let $\exp\frac{2Mz}{1-z}=\sum_{q\ge0}E_q(M)z^q$, and let
 $D(M,n)=\bigl(\sum_{q=0}^nE_q(M)^2\bigr)^{1/2}$. We conjecture that
 \[
 \mathrm{cost}_\mu(K)\le D(\mu(\mathbb T),|K|)\qquad\text{for all }\mu\text{ and }K .
 \]
-This is open. It would give a positive answer to the problem with every constant larger than $48\log(4\sqrt2)\approx83.2$. It holds for $K=\{1,\dots,n\}$ and for
+This is open. It would give Theorem~C with every constant larger than $48\log(4\sqrt2)\approx83.2$. It holds for $K=\{1,\dots,n\}$ and for
 $K=\{2\}$, and for point masses $\mu$, and equal masses at the $N$th roots of a number, it holds for every $K$ (items (12), (13)). There is equality for $K=\{d,2d,\dots,nd\}$ and every measure with equal masses at the $d$ points $\zeta$ with $\zeta^d=w$, $|w|=1$ (for $d=1$ these
 are the point masses). For $K=\{k\}$ the conjecture says that
 \[
@@ -189,7 +309,7 @@ point masses and $K=\{1,\dots,n\}$ this is an equality. But it is false, already
 with $588$ atoms, $\frac1M\int|v_{\mu,K}|^2d\mu=90.06\dots$ and $S^2=81$. The bound $\max_{\mathbb T}|v_{\mu,K}|\le S$ also fails for some $\mu$. (The conjecture itself holds in
 these examples.) So an argument of this kind has to use special measures, for instance those with the largest cost, as in (d).
 
-\emph{Limits.} No new case of the problem follows from (9). The conjecture in (b) is open, and so is the weaker inequality in (a), for every $\beta$.
+\emph{Limits.} The conjecture in (b) is open. The weaker inequality in (a) is known for small $\beta$, by (ii) above.
 \item[(10)] \emph{Clusters of low coefficients} (sixth pass). Let $h$, $N$ and $\rho$ be as in (4), $\int_F|h|^2\le\rho^2$, $|F|\ge\nu$ with $0<\nu<1$, and let $\theta>1$ and
 $R=R(\theta)$ be as in (8). Suppose that the head is contained in $\{N-k:k\in K_1\cup\dots\cup K_q\}$ with nonempty sets $K_j\subset\{1,\dots,N\}$ such that
 $\min K_{j+1}\ge\theta\max K_j$ for $j<q$.
@@ -201,8 +321,8 @@ is (8)(a). If all sets $K_j-\min K_j$ are contained in one finite set $W$, then 
 (b) If $\max K_j-\min K_j>w$ for some of the sets $K_j$, then the bound in (a) holds with an additional factor $2^{\max K_j-\min K_j}\rho^{-3(1-\nu)}$ for each of them.
 
 \emph{Limits.} The exponent in (a) contains the factor $w+1$. A bound that depends only on $\rho$ and tends to $0$ with $\rho$ cannot hold uniformly in $w$ (Section~12 of the
-paper named below); a bound $C^n\rho^\vartheta$ with constants independent of $w$ is not excluded. So (10) does not reach spectral sets with intervals much longer than $1/a$
-in each of many scales.
+paper named below); a bound $C^n\rho^\vartheta$ with constants independent of $w$ is not excluded by this, and by (i) above such a bound is true for
+sets $F$ of measure close to $1$.
 \item[(11)] \emph{The largest cost as an integral} (seventh pass). In the notation of (9) let $K\ne\emptyset$ and $N=\max K$. For $t>0$ let $U_K(t)$ be the largest value of
 $\max_{\mathbb T}|v_{\mu,K}|^2/\|v_{\mu,K}\|_2^2$ among the measures $\mu$ of mass $t$ with the largest cost for $K$.
 
@@ -212,8 +332,8 @@ $\max_{\mathbb T}|v_{\mu,K}|^2/\|v_{\mu,K}\|_2^2$ among the measures $\mu$ of ma
 \]
 Every measure of positive mass with the largest cost is a sum of at most $N$ point masses, placed at points where $|v_{\mu,K}|$ is maximal.
 
-(b) So the problem has a positive answer if there are $C\ge1$ and $0<\varepsilon\le1$ such that $U_K(t)\le C\bigl(1+(|K|/t)^{1-\varepsilon}\bigr)$ for all $K$ and almost all
-$t>0$. This is open. For the sets $K=\{1,\dots,n\}$ it is true with $\varepsilon=\frac12$.
+(b) So (9)(a) applies if there are $C\ge1$ and $0<\varepsilon\le1$ such that $U_K(t)\le C\bigl(1+(|K|/t)^{1-\varepsilon}\bigr)$ for all $K$ and almost all
+$t>0$. This is open. By (a) and by (ii) above, the mean value of $U_K$ over $[0,M]$ is at most $C(1+|K|/M)$ with an absolute constant $C$. For the sets $K=\{1,\dots,n\}$ it is true with $\varepsilon=\frac12$.
 
 (c) For every finite positive measure $\mu$ and $v=v_{\mu,K}$,
 \[
@@ -226,7 +346,7 @@ $|K|$, and it is not enough.
 $|p(\zeta)|^2\le\|p\|_2^2$, then the conjecture in (9)(b) holds for $K=\{k\}$. This condition is satisfied for $k\le2$, and for all $k$ by the point masses. For $k\ge3$ it is open. For sets $K$ with more
 elements the corresponding inequality $\min|v_{\mu,K}|^2\le\Psi_{|K|}(\|v_{\mu,K}\|_2^2)$ on the support, with $\Psi_n$ as in (9)(d), is false for some measures, for instance if $K=\{2,3\}$.
 
-\emph{Limits.} No new case of the problem follows from (11).
+\emph{Limits.} The conditions in (b) and in (d) are open, except in the cases that are named.
 \item[(12)] \emph{Point masses, and Laguerre polynomials with gaps} (eighth pass). Let $L_m$ be the Laguerre polynomials with $L_m(0)=1$. For $a\ge0$ let
 $\langle f,g\rangle_a=\int_a^\infty f(s)g(s)e^{-(s-a)}ds$ and $\|f\|_a^2=\langle f,f\rangle_a$.
 
@@ -244,7 +364,7 @@ increases.
 
 (c) The conjecture in (9)(b) holds for every point mass $\mu$ and every $K$. If $\mu\ne0$, there is equality exactly for $K=\{1,\dots,|K|\}$.
 
-\emph{Limits.} No new case of the problem follows from (12): the measures in (9)(a) are absolutely continuous, and the proof does not extend to several atoms as it stands, except as in (13)(b).
+\emph{Limits.} The measures in (9)(a) are absolutely continuous, and the proof of (12) does not extend to several atoms as it stands, except as in (13)(b).
 \item[(13)] \emph{Sums of Laguerre polynomials, several atoms, and a path bound} (ninth pass). Let $\|\cdot\|_a$ be as in (12), let $\exp\frac{cw}{1-w}=\sum\varphi_q(c)w^q$, and let $\mathcal T_n(c)$ be the lower
 triangular $n\times n$ matrix with the entries $\varphi_{i-m}(c)$, $m\le i$. For $0<\beta\le\frac12$ let $\mathcal E_\beta$ be the set of the measures $\beta^{-1}\chi_E\,d\sigma$, $|E|=\beta$.
 
@@ -255,15 +375,14 @@ $\|Q\|_a\le\|\mathcal T_n(b-a)\|\,\|Q\|_b\le L_{n-1}(a-b)\,\|Q\|_b$ for $0\le a<
 
 (c) Let $\bar\mu$ be a probability measure on $\mathbb T$, $M>0$ and $K=\{k_1<\dots<k_n\}\ne\emptyset$. For $0\le t\le M$ let $C_k(t)=\sum_{i\le k}\overline{\hat\delta_{t\bar\mu}(k-i)}\,z^i$, let $e_0,\dots,e_n$ be the
 orthonormalization of $1,C_{k_1}(t),\dots,C_{k_n}(t)$ in $H^2$, and $G_{ii}(t)=\int|e_i|^2d\bar\mu$. Let $\mathcal P$ be the supremum of $\int_0^MG_{i(t)i(t)}(t)\,dt$ over the nondecreasing step functions
-$i\colon[0,M]\to\{0,\dots,n\}$. Then $\int_0^tG_{ii}\le t$ for all $i$ and $t$, and $\mathrm{cost}_{M\bar\mu}(K)\le(1+\frac2\varepsilon)^ne^{(1+\varepsilon)\mathcal P-M}$ for all $\varepsilon>0$. So the problem has a positive answer
+$i\colon[0,M]\to\{0,\dots,n\}$. Then $\int_0^tG_{ii}\le t$ for all $i$ and $t$, and $\mathrm{cost}_{M\bar\mu}(K)\le(1+\frac2\varepsilon)^ne^{(1+\varepsilon)\mathcal P-M}$ for all $\varepsilon>0$. So (9)(a) applies
 if for one $\beta$ there are $C<1/\beta$ and $C'$ with $\mathcal P\le CM+C'|K|$ for all $\bar\mu\in\mathcal E_\beta$, $M$ and $K$. (The bound $\mathcal P\le M/\beta$ is trivial.)
 
 (d) Let $T_t$ be the linear map on polynomials with $T_tz^k=C_k(t)$. Let $0\le A<\frac1\beta-1$, $B\ge0$, $c\ge1$, and suppose that $\|T_tg\|_2\le c\,e^{Bn+AM}\|T_Mg\|_2$ for all
 $\bar\mu\in\mathcal E_\beta$, $0\le t\le M$, $n\ge1$ and all polynomials $g$ with at most $n$ nonzero coefficients. Then for every $A_1\in(A,\frac1\beta-1)$ there is $c_1$, depending only on $\beta,c,A,A_1$, with
 $\mathrm{cost}_{M\bar\mu}(K)\le c_1e^{B|K|+A_1M}$ for all $\bar\mu\in\mathcal E_\beta$, $M>0$, $K\ne\emptyset$. So (9)(a) applies.
 
-\emph{Limits.} No new case of the problem follows from (13), and the problem itself stays open. The conditions in (c) and (d) are not known for any $\beta$; the one in (d), already for $t=0$, is a reformulation
-of the inequality in (9)(a).
+\emph{Limits.} The condition in (c) is not known for any $\beta$. The condition in (d) is for $t=0$ a reformulation of the inequality in (9)(a), which is now known for small $\beta$; for $0<t<M$ it is open.
 \end{itemize}
 The verified statements carry the constants above. The paper (version~4) also proves, outside the verified record but with complete proofs
 checked by both paper audits, that $48\log2$ can be lowered to $32$ in (1) and $64$ to $16$ in (2), that (5) holds with the bounds
@@ -592,27 +711,25 @@ Hummel, Scheinberg and Zalcman \cite{HSZ}, and for general holomorphic functiona
 (12) is new as far as we can tell; (12.5) is of the type of Nicholson's formula for Bessel functions, and equivalent product formulas for Whittaker functions are known (Erd\'elyi 1938; compare Volkmer \cite{Vol}).
 (13) is new as far as we can tell; without gaps the first inequality in (a) is elementary. For exponential sums $F(u)=\sum_{j\le n}v_je^{i\lambda_ju}$ with any real $\lambda_j$ R.~Zhang \cite{ZhR} proved the sharp
 inequality $|F(-r)|^2\le\sum_{m<n}L_m(-r)^2\int_0^\infty|F(u)|^2e^{-u}du$, $r\ge0$; (13)(a) is an analogue for Laguerre polynomials with gaps.
-No published improvement of the logarithmic factor is known.
+No published improvement of the logarithmic factor was known before Theorem~C.
 
-\noindent\emph{Still open:} the problem itself; the missing lemma (4) when $F$ contains neither a comb nor an arc of length bounded below and the
-head is spread over many scales, except for the heads in (7) and, for $|F|$ close to $1$, in (8) and (10). The open case that matters for the problem is that of heads with
-many terms in each of many scales. They arise when the far part of the spectral set contains, at many different scales, intervals
-that are much longer than $1/a$, or several short intervals far from each other. For the sets $K$ of the distances of such heads from $N$ the inequality
-$\mathrm{cost}_\mu(K)\le c_0e^{B|K|+A\mu(\mathbb T)}$ in (9)(a) is not known. By (11)(b) a bound for the measures with the largest cost would be enough, and by (13)(c) a bound for the path integral $\mathcal P$. The conjecture in (9)(b) is open already for sets $K$ with one element (for general measures). Also open: lacunary heads with a small ratio, such as
-$k_j=\lfloor(3/2)^j\rfloor$, when $\frac12\le|F|\le\frac34$ (no weight continuous on the closed disc helps when the interior of $\mathbb T\setminus F$ is dense, e.g.\ for nowhere dense
-$F$); Nazarov's claim that Theorem~2.4 holds with every constant $C>1$; and the removal of the
-factor $\log\log ab$ in (3).
+\noindent\emph{Open points of these items} (the question does not depend on them): the missing lemma (4) for $|F|\ge\frac12$, when $|F|$ is not close to $1$, $F$ contains neither a comb nor an arc of length
+bounded below, and the head is spread over many scales and is not of the kind in (7); the conjecture in (9)(b), already for sets $K$ with one element (for general measures); the conditions in (11)(b),
+(11)(d), (13)(c) and (13)(d); lacunary heads with a small ratio, such as $k_j=\lfloor(3/2)^j\rfloor$, when $\frac12\le|F|\le\frac34$ (no weight continuous on the closed disc helps when the interior of
+$\mathbb T\setminus F$ is dense, e.g.\ for nowhere dense $F$).
 \end{quote}
 
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 {\raggedright
-Audit records: \texttt{targets/semi-one-sided/AUDIT.md} for (0)--(6), \texttt{targets/semi-one-sided-2/AUDIT.md} for (7), \texttt{targets/semi-one-sided-4/AUDIT.md} for (8), \texttt{targets/semi-one-sided-5/AUDIT.md} for (9), \texttt{targets/semi-one-sided-6/AUDIT.md} for (10), \texttt{targets/semi-one-sided-maximizers/AUDIT.md} for (11), \texttt{targets/laguerre-gaps/AUDIT.md} for (12) and (13).\\
-Papers: Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem} (\texttt{paper/semi-one-sided/main.pdf}, version~4, 32~pp.; paper final, passed two independent paper audits). It contains (0)--(8), and two extensions of (8): the uniqueness theorem in (c) holds for every set of positive measure, and for $k_j=\lfloor(3/2)^j\rfloor$ the inequality in (4) holds already when $|F|>\frac34$. Curated by Paata Ivanisvili, \emph{An extremal problem for functions without zeros and Nazarov's semi-one-sided uniqueness theorem} (\texttt{paper/semi-one-sided-extremal/main.pdf}, 14~pp.; paper final, passed two independent paper audits). It contains (9)--(11).\par}
+Audit records: \texttt{targets/semi-one-sided-7/AUDIT.md} for Theorems~A and~C and the consequences (i)--(iii), \texttt{targets/semi-one-sided/AUDIT.md} for (0)--(6), \texttt{targets/semi-one-sided-2/AUDIT.md} for (7), \texttt{targets/semi-one-sided-4/AUDIT.md} for (8), \texttt{targets/semi-one-sided-5/AUDIT.md} for (9), \texttt{targets/semi-one-sided-6/AUDIT.md} for (10), \texttt{targets/semi-one-sided-maximizers/AUDIT.md} for (11), \texttt{targets/laguerre-gaps/AUDIT.md} for (12) and (13).\\
+Papers: Curated by Paata Ivanisvili, \emph{The logarithm in Nazarov's semi-one-sided uniqueness theorem is superfluous} (\texttt{paper/semi-one-sided-sharp/main.pdf}; draft, paper audit pending). It contains Theorems~A and~C and the consequences (i)--(iii), with two proofs of Theorem~A. Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem} (\texttt{paper/semi-one-sided/main.pdf}, version~4, 32~pp.; paper final, passed two independent paper audits). It contains (0)--(8), and two extensions of (8): the uniqueness theorem in (c) holds for every set of positive measure, and for $k_j=\lfloor(3/2)^j\rfloor$ the inequality in (4) holds already when $|F|>\frac34$. Curated by Paata Ivanisvili, \emph{An extremal problem for functions without zeros and Nazarov's semi-one-sided uniqueness theorem} (\texttt{paper/semi-one-sided-extremal/main.pdf}, 14~pp.; paper final, passed two independent paper audits). It contains (9)--(11).\par}
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
+\bibitem{Ben} M.~Benedicks, \emph{On Fourier transforms of functions supported on sets of finite Lebesgue measure}, J.\ Math.\ Anal.\ Appl.\ \textbf{106} (1985), no.~1, 180--183, DOI 10.1016/0022-247X(85)90140-4.
+\bibitem{VJ} A.~L.~Vol$'$berg, B.~J\"oricke, \emph{Summability of the logarithm of an almost analytic function and a generalization of the Levinson--Cartwright theorem}, Mat.\ Sb.\ (N.S.) \textbf{130(172)} (1986), no.~3, 335--348 (Russian); English transl.\ Math.\ USSR-Sb.\ \textbf{58} (1987), no.~2, 337--349, DOI 10.1070/SM1987v058n02ABEH003107.
 \bibitem{Mor} G.~W.~Morgan, \emph{A note on Fourier transforms}, J.\ London Math.\ Soc.\ \textbf{9} (1934), no.~3, 187--192, DOI 10.1112/jlms/s1-9.3.187.
 \bibitem{BD} A.~Bonami, B.~Demange, \emph{A survey on uncertainty principles related to quadratic forms}, Collect.\ Math.\ \textbf{2006}, Vol.\ Extra, 1--36.
 \bibitem{Dem} B.~Demange, \emph{Uncertainty principles associated to non-degenerate quadratic forms}, M\'em.\ Soc.\ Math.\ Fr.\ (N.S.) \textbf{119} (2009), DOI 10.24033/msmf.431.
