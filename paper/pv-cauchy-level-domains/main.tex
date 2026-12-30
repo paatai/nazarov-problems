@@ -1,0 +1,703 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A geometric criterion for positive measures with vanishing Cauchy transform},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\cH}{\mathcal{H}^1}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sd}{\mathbin{\triangle}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\capa}{cap}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title[Measures with vanishing Cauchy transform]{A geometric criterion for positive measures\\ with vanishing Cauchy transform}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 30E20; Secondary 28A75, 31A15, 42B20}
+\keywords{Cauchy transform, principal value, logarithmic potential, level domain, conformal centre, rectifiability, equilibrium of point charges}
+
+\begin{abstract}
+Let $\nu$ be a finite positive Borel measure in the plane. We show that the principal value of its Cauchy transform vanishes $\nu$-almost everywhere if and only if the level domains of the logarithmic potential of $\nu$ have two geometric properties: at $\nu$-almost every point without mass the small level domains are asymptotically symmetric about the point, and every atom is asymptotically the conformal centre of its cell. No regularity of $\nu$ is assumed. The first property characterizes the zeros of the principal value at $\nu$-almost every point without mass, for every $\nu$. If the field at an atom converges absolutely, then the second property can also be expressed by the symmetry of the level domains, with an explicit constant. We show moreover that a sequence of positive numbers is the sequence of the masses of a purely atomic measure of this kind if and only if it has one element or is infinite and summable, and that every finite system of positive point masses can be completed by an arbitrarily small density. For measures on a line we give a formula for all solutions, with or without atoms.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+In this paper a \emph{measure} is a finite positive Borel measure on $\C$, if nothing else is said. For a measure $\nu$, $x\in\C$ and $r>0$ let
+\[
+C_r\nu(x)=\int_{|w-x|>r}\frac{d\nu(w)}{x-w},\qquad C(\nu)(x)=\lim_{r\to0}C_r\nu(x),
+\]
+where the principal value $C(\nu)(x)$ is defined at the points at which the limit exists. We call $\nu$ a \emph{solution} if $C(\nu)(x)$ exists and equals $0$ for $\nu$-almost every $x$. So a point mass is a solution, and for a measure with atoms the equation has to hold at every atom. In physical terms, a system of positive charges with the distribution $\nu$ is in equilibrium. Jaye and Nazarov \cite[Section~1.2]{JN} write:
+\begin{quote}
+The description of finite measures $\nu$ on $\C$ for which the corresponding Cauchy transform $C(\nu)$ (understood in the principal value sense) vanishes $\nu$-almost everywhere has also attracted the attention of many authors. The full characterization of them is still unknown, though partial progress has been made by Tolsa and Verdera \cite{TV}, and Melnikov, Poltoratski, and Volberg \cite{MPV}.
+\end{quote}
+A measure is non-negative there, and atoms are not excluded. We give a criterion for all these measures. It is formulated with the logarithmic potential, and it contains no hypothesis on $\nu$.
+
+\subsection{The criterion}\label{ss:criterion}
+$B(x,r)$ is the closed disc, $|A|$ is the area of a set $A\subset\C$ or the length of a set $A\subset\R$, and $\cH$ is the one-dimensional Hausdorff measure. For a measure $\nu\ne0$ let
+\[
+U(z)=\int\bigl(\log|z-w|-\log^+|w|\bigr)\,d\nu(w)\in[-\infty,\infty)
+\]
+be its logarithmic potential. $U$ is subharmonic, $\Delta U=2\pi\nu$, and $2\partial U(z)=\int\frac{d\nu(w)}{z-w}$ almost everywhere. For $U(x)<t$ the \emph{level domain} $D_t(x)$ is the component of the open set $\{U<t\}$ that contains $x$. It is bounded and simply connected (Lemma~\ref{lem:level}). Let
+\[
+h_t(x)=\dist(x,\C\setminus D_t(x)).
+\]
+If $x\in\supp\nu$, then $h_t(x)\to0$ as $t\downarrow U(x)$. For a set $D$ let $2x-D=\{2x-y:y\in D\}$ be its reflection in $x$.
+
+\begin{definition}\label{def:balanced}
+Let $x\in\supp\nu$ and $\nu(\{x\})=0$. We say that $\nu$ is \emph{balanced at $x$} if for every $L\ge1$
+\[
+\bigl|\bigl(D_t(x)\sd(2x-D_t(x))\bigr)\cap B(x,Lh_t(x))\bigr|=o\bigl(h_t(x)^2\bigr)\qquad(t\downarrow U(x)).
+\]
+\end{definition}
+
+So at the scale of their inner radius the small level domains of a balanced point are almost symmetric about the point. At an atom we use conformal maps. Let $D\ne\C$ be a simply connected domain, $z\in D$, and let $f$ map the unit disc $\D$ conformally onto $D$ with $f(0)=z$ and $f'(0)>0$. Put
+\[
+\kappa(D,z)=\frac{f''(0)}{2f'(0)^2}.
+\]
+If $\varrho(\zeta)$ is the inner radius of $D$ at $\zeta$, then $\kappa(D,z)=\partial\log\varrho(z)$ with $\partial=\frac12(\partial_1-i\partial_2)$. So $\kappa(D,z)=0$ if and only if $z$ is a critical point of the inner radius. Then $z$ is called a \emph{conformal centre} of $D$; see Haegi \cite{Ha} and Ogawa \cite{Og}.
+
+Let $z$ be an atom of $\nu$. For $r>0$ let $\nu_r$ be $\nu$ without the charge in $\{0<|w-z|\le r\}$. A \emph{cell} of $z$ for $\nu_r$ is a level domain of $z$ for the measure $\nu_r$ whose closure is contained in $\{|w-z|<r\}$. The number $\kappa_r(z)=\kappa(D,z)$ is the same for all cells $D$ of $z$ for $\nu_r$ (Lemma~\ref{lem:atom}). If $z$ is an isolated point of $\supp\nu$ and $r$ is small, then $\nu_r=\nu$, and the cells are the level domains $D_t(z)$ for small $t$.
+
+\begin{theorem}\label{thm:main}
+A measure $\nu\ne0$ is a solution if and only if
+\begin{enumerate}
+\item[(S)] $\nu$ is balanced at $\nu$-almost every point without mass, and
+\item[(K)] $\kappa_r(z)\to0$ as $r\to0$ for every atom $z$ of $\nu$.
+\end{enumerate}
+\end{theorem}
+
+This follows from the next theorem, which treats the two kinds of points separately.
+
+\begin{theorem}\label{thm:parts}
+Let $\nu\ne0$ be a measure.
+\begin{enumerate}
+\item[(a)] For $\nu$-almost every point $x$ with $\nu(\{x\})=0$ we have $C(\nu)(x)=0$ if and only if $\nu$ is balanced at $x$. At $\nu$-almost every point $x$ without mass at which these two conditions hold there is a line $\ell$ through $0$ such that the sets $h_t(x)^{-1}(D_t(x)-x)$ converge to the strip $\{y:\dist(y,\ell)<1\}$ as $t\downarrow U(x)$, locally in area.
+\item[(b)] Let $z$ be an atom of $\nu$. Then $\kappa_r(z)=-C_r\nu(z)/\nu(\{z\})$ for every $r>0$. So $C(\nu)(z)=0$ if and only if $\kappa_r(z)\to0$ as $r\to0$.
+\end{enumerate}
+\end{theorem}
+
+No hypothesis on $\nu$ is needed, and nothing is assumed in (S) and (K) about the existence of $C(\nu)$. If $\nu$ is a solution, then $\nu$ is a sum of point masses and of a density on countably many rectifiable curves; this is known \cite{S}. Here the rectifiability is a consequence of the symmetry of the level domains.
+
+\subsection{Atoms and the level domains of \texorpdfstring{$U$}{U}}\label{ss:atoms}
+If the field at an atom converges absolutely, then the condition at the atom can be seen at the level domains of $U$ itself. The symmetry has to be better there than at the other points.
+
+\begin{theorem}\label{thm:eight}
+Let $z$ be an atom of $\nu$, $m=\nu(\{z\})$, and suppose that $\int_{w\ne z}\frac{d\nu(w)}{|w-z|}<\infty$. Let $|D_t(z)|=\pi r_t^2$. There is a set $T\subset\R$ with $|T\cap[-s-1,-s]|\to0$ as $s\to\infty$ such that
+\[
+\frac{|D_t(z)\sd(2z-D_t(z))|}{r_t^3}\longrightarrow\frac{8\,|C(\nu)(z)|}m\qquad(t\to-\infty,\ t\notin T).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:law}
+Suppose that $\int_{w\ne z}\frac{d\nu(w)}{|w-z|}<\infty$ for every atom $z$ of $\nu$. For $x\in\supp\nu$, $t>U(x)$ and $L\ge1$ let
+\[
+a_L(x,t)=h_t(x)^{-2}\,\bigl|\bigl(D_t(x)\sd(2x-D_t(x))\bigr)\cap B(x,Lh_t(x))\bigr| .
+\]
+Then $\nu$ is a solution if and only if for $\nu$-almost every $x$ and every $L\ge1$
+\[
+\Bigl(1+\frac{\nu(B(x,h_t(x)))}{h_t(x)}\Bigr)\,a_L(x,t)\longrightarrow0\qquad(t\downarrow U(x)),
+\]
+where at the atoms $t$ avoids a set $T$ as in Theorem~\textup{\ref{thm:eight}}.
+\end{corollary}
+
+So one law holds for the points of a density and for the atoms: the asymmetry of the level domains times the density of the charge tends to $0$. There are solutions with an atom at which the integral diverges (Remark~\ref{rem:divergent}). For such an atom we have only the condition (K).
+
+\subsection{Which atoms occur?}\label{ss:which}
+\begin{theorem}\label{thm:masses}
+A finite or infinite sequence of positive numbers $m_j$ with $\sum_jm_j<\infty$ is the sequence of the masses of a solution $\sum_jm_j\delta_{x_j}$ with distinct points $x_j\in\C$ if and only if it has one element or is infinite. In the infinite case one can choose $x_j\in(-1,1)$ such that every $x_j$ is an isolated point of the support.
+\end{theorem}
+
+\begin{theorem}\label{thm:completion}
+Let $z_1,\dots,z_J\in\C$ be distinct, $m_1,\dots,m_J>0$ and $\eps>0$. There is a measure $\beta$ without atoms, of mass less than $\eps$, carried by $3J$ analytic arcs in the $\eps$-neighbourhood of $\{z_1,\dots,z_J\}$, such that $\sum_jm_j\delta_{z_j}+\beta$ is a solution.
+\end{theorem}
+
+By Theorem~\ref{thm:completion} every measure $\sum_jm_j\delta_{z_j}$ is a limit of solutions in total variation. Therefore the atoms of a solution cannot be characterized by an approximation theorem, and a small density can restore the equilibrium of every finite system of charges.
+
+\subsection{Measures on a line}\label{ss:line}
+For disjoint Borel sets $E,F\subset\R$ let $\xi=\frac12\mathbf 1_E+\mathbf 1_F$, and for $x\in\R$ let
+\[
+\varphi_x=\xi-\mathbf 1_{(x,\infty)},\qquad\Lambda(x)=\int_\R\frac{|\varphi_x(t)|}{|t-x|}\,dt\in[0,\infty] .
+\]
+
+\begin{theorem}\label{thm:line}
+Let $\nu$ be a measure on $\R$ and $m=\nu(\R)>0$. Then $\nu$ is a solution if and only if there are disjoint Borel sets $E,F\subset\R$ such that
+\begin{enumerate}
+\item[(i)] $\displaystyle\int_{|t|>1}|\xi(t)-\mathbf 1_{(0,\infty)}(t)|\,\frac{dt}{|t|}<\infty$;
+\item[(ii)] $\nu=g\,dx+\sum_{x\in Z}me^{-\Lambda(x)}\delta_x$, where $Z=\{x:\Lambda(x)<\infty\}$, $g=0$ off $E$ and
+\[
+g(x)=\frac m{\pi|x|}\exp\Bigl(\mathrm{p.v.}\!\int_\R\frac{\xi(t)-\mathbf 1_{(0,\infty)}(t)}{t-x}\,dt\Bigr)\qquad\text{for almost every }x\in E;
+\]
+\item[(iii)] $\displaystyle\int_Eg\,dx+\sum_{x\in Z}me^{-\Lambda(x)}=m$;
+\item[(iv)] $C(\nu)(x)=0$ for every $x\in Z$.
+\end{enumerate}
+The sets $E,F$ are determined by $\nu$ up to null sets. For all $m>0$ and all $E,F$ with \textup{(i)} the left side of \textup{(iii)} is at most $m$. If $x\in Z$, then $\int_{w\ne x}\frac{d\nu(w)}{|w-x|}<\infty$ if and only if $\int_\R\frac{|\varphi_x(t)|}{(t-x)^2}\,dt<\infty$, and in this case \textup{(iv)} at $x$ is equivalent to
+\begin{equation}\label{eq:balance}
+\int_{-\infty}^x\frac{\xi(t)}{(x-t)^2}\,dt=\int_x^\infty\frac{1-\xi(t)}{(t-x)^2}\,dt .
+\end{equation}
+\end{theorem}
+
+So a solution on a line whose atoms are isolated is given by its mass and by two sets that satisfy explicit integral conditions. For measures without atoms ($Z=\varnothing$) the formula is the usual exponential representation \cite{AD} of a reflectionless function.
+
+\subsection{What the criterion says, and what it does not say}\label{ss:says}
+Theorem~\ref{thm:main} is a criterion through the potential of $\nu$. It is a test for a given measure, and not a list of the solutions.
+
+\emph{Points without mass.} The condition (S) speaks only about the shape of small domains, and nothing is assumed about $\nu$. That $\nu$ is carried there by a rectifiable set, that its density is finite and that the principal value exists are conclusions. This is the content of the theorem. If one knows already that $\nu$ is a density $g$ on a rectifiable set, then (S) is close to the equation. At almost every point $x$ of this set $C(\nu)(x)$ exists \cite{MM}, and the computation of $v_r$ in Section~\ref{s:necessary}, in which the term $\Re(y\,C_{Rr}\nu(x))$ now stays, shows that
+\[
+\frac{U(x+ry)-U(x)}r\longrightarrow\pi g(x)\dist(y,\ell)+\Re\bigl(y\,C(\nu)(x)\bigr)\quad\text{in }L^1_{\mathrm{loc}}(\C)\text{ as }r\to0,
+\]
+where $\ell$ is the line through $0$ in the direction of the tangent at $x$. So (S) says that the linear term vanishes. By Theorem~\ref{thm:quoted} all solutions without atoms are such densities.
+
+\emph{Atoms.} By Theorem~\ref{thm:parts}(b) the condition (K) at $z$ is the equation $C(\nu)(z)=0$, written as a property of a conformal map. In particular, for a purely atomic measure Theorem~\ref{thm:main} says no more than the definition, and then the information is in Theorems~\ref{thm:masses} and~\ref{thm:line}.
+
+We do not know a parametrization of the solutions off a line. The criterion does not tell which sets carry a solution, and we do not know this even for finite unions of real-analytic arcs. The proof uses that $U$ is subharmonic, and so it does not apply to complex measures. For them there is a criterion of a different kind, through the square of the Cauchy transform; see \cite{S} for densities on rectifiable sets and \cite{A} for all finite complex measures.
+
+\subsection{Comparison with the literature}\label{ss:literature}
+\emph{Uniqueness and examples.} Tolsa and Verdera \cite{TV} proved that $C(\nu)=0$ $\nu$-a.e.\ implies $\nu=0$ if $\nu$ is absolutely continuous with respect to area, or if $\nu$ has linear growth and finite Menger curvature. Melnikov, Poltoratski and Volberg \cite{MPV} proved the same for measures without atoms whose maximal Cauchy transform is integrable, and they found many solutions without atoms on the line, for example $\frac1\pi(1-x^2)^{-1/2}\,dx$ on $(-1,1)$. For absolutely continuous measures on the line they give a criterion in terms of a comb-like domain if the boundary of this domain is rectifiable. About atoms they write: ``Examples of infinite discrete measures with vanishing Cauchy transforms can also be constructed with little effort.'' Theorem~\ref{thm:masses} says which masses occur.
+
+\emph{Structure.} That every solution is a sum of point masses and of a density on rectifiable curves is proved in \cite{Z,S}. For measures the main part of this is a theorem of Tolsa \cite{To}. We use these results in the form of Theorem~\ref{thm:quoted} below. They are applied to measures of which we know only that they are balanced; it is the main step of this paper to show that such measures satisfy the hypotheses.
+
+\emph{Finitely many charges.} A finite system of more than one positive point mass is never in equilibrium; for complex masses $\sum_{j<k}m_jm_k=0$ is necessary (O'Neil \cite{ON}). To maximize the energy of ordered charges on an interval is an idea of Stieltjes \cite{St}.
+
+\emph{Conformal centres.} The function $\varrho$ and its critical points were studied by Haegi \cite{Ha}; see Bandle and Flucher \cite{BF} for the harmonic radius and its critical points. That the regular part of the Green function has a critical point where a point charge is in equilibrium is well known. New is the use for measures with infinitely many atoms and with a density, where the cell of an atom has to be defined with a truncation.
+
+\subsection{Plan of the paper}
+Section~\ref{s:level} contains lemmas on level domains and the classification of the subharmonic functions whose level domains are symmetric. Section~\ref{s:atoms} treats the atoms. In Sections~\ref{s:necessary} and~\ref{s:sufficient} we prove Theorem~\ref{thm:parts}(a); the second of these sections is the main part of the paper. Theorems~\ref{thm:eight}, \ref{thm:masses}, \ref{thm:completion} and~\ref{thm:line} are proved in Sections~\ref{s:eight} to~\ref{s:line}. The letters $C$, $C'$ denote constants that may change from line to line.
+
+\section{Level domains}\label{s:level}
+
+\subsection{Quoted results}\label{ss:quoted}
+For a measure $\nu$ let $X(\nu)$ be the set of all $x\in\C$ for which there is $M<\infty$ with
+\begin{equation}\label{eq:tame}
+|C_r\nu(x)|\le M+o\Bigl(\frac{\nu(B(x,r))}r\Bigr)\qquad(r\to0).
+\end{equation}
+
+\begin{theorem}\label{thm:quoted}
+Let $\nu$ be a measure.
+\begin{enumerate}
+\item[(a)] The restriction of $\nu$ to $X(\nu)$ is a countable sum $\sum_ja_j\delta_{z_j}+\sum_ig_i\,\cH|_{\Gamma_i}+\mu^\circ$ with $a_j>0$, curves $\Gamma_i$ of finite length, functions $0\le g_i\in L^1(\cH|_{\Gamma_i})$, and a measure $\mu^\circ$ such that $\nu(B(x,r))/r\to0$ as $r\to0$ for $\mu^\circ$-almost every $x$.
+\item[(b)] The set of all $x$ with $\nu(B(x,r))/r\to0$ as $r\to0$ and $C(\nu)(x)=0$ has $\nu$-measure zero.
+\end{enumerate}
+\end{theorem}
+
+Part (a) is \cite[Theorem~2]{S}; for measures it is due to Tolsa \cite[Theorems~1.1 and~1.3]{To}. Part (b) is \cite[Theorem~1]{Z}.
+
+We use the following form of Hartogs' lemma \cite[Theorem~4.1.9]{Ho}. If subharmonic functions $u_k$ converge in $L^1_{\mathrm{loc}}$ to a subharmonic function $u$ and $Q$ is a compact set, then
+\begin{equation}\label{eq:hartogs}
+\limsup_{k\to\infty}\max_Qu_k\le\max_Qu .
+\end{equation}
+
+\subsection{Elementary properties}\label{ss:elementary}
+Let $\nu\ne0$ be a measure with potential $U$.
+
+\begin{lemma}\label{lem:level}
+\begin{enumerate}
+\item[(a)] Every level domain $D_t(x)$ is bounded and simply connected.
+\item[(b)] If $x\in\supp\nu$, then $h_t(x)>0$ for $t>U(x)$, and $h_t(x)\to0$ as $t\downarrow U(x)$.
+\item[(c)] For fixed $x$ the sets $D_t(x)$ increase with $t$, and $D_t(x)=\bigcup_{t'<t}D_{t'}(x)$.
+\item[(d)] The set $\{(x,y,t):U(x)<t,\ y\in D_t(x)\}$ is open.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $|z|=R\ge4$. The integrand $\log|z-w|-\log^+|w|$ is at least $\frac12\log R-1$ if $|w|\le\sqrt R$, at least $-\log3$ if $\sqrt R<|w|\le\frac R2$ or $|w|\ge\frac{3R}2$, and at least $\log\frac{||w|-R|}{2R}$ if $\frac R2<|w|<\frac{3R}2$. The mean value of the last bound over $R\in[\varrho,2\varrho]$ (with $0$ in its place for the other values of $|w|$) is at least $-C$ for every $w$. So there is $R\in[\varrho,2\varrho]$ with
+\[
+\min_{|z|=R}U\ge(\tfrac12\log R-1)\,\nu(B(0,\sqrt R))-C\nu(\C),
+\]
+and the right side tends to $\infty$ with $\varrho$. A connected subset of $\{U<t\}$ does not meet the circles on which $U\ge t$. So $D_t(x)$ is bounded. If $J\subset D_t(x)$ is a Jordan curve, then $U<t$ inside $J$ by the maximum principle. So the inside of $J$ belongs to $D_t(x)$.
+
+(b) The set $D_t(x)$ is open. Suppose that $h_t(x)\ge h_0>0$ for all $t>U(x)$. Then $U\le U(x)$ in the open disc of radius $h_0$ about $x$. So $U(x)>-\infty$, $U$ is constant in this disc by the maximum principle, and $\nu$ vanishes there. This contradicts $x\in\supp\nu$.
+
+(c), (d) Let $y\in D_t(x)$. Join $x$ and $y$ by a compact path in $D_t(x)$. Since $U$ is upper semicontinuous, there is $t'<t$ such that $U<t'$ in a neighbourhood of this path.
+\end{proof}
+
+\subsection{Uniformity}\label{ss:uniform}
+Let $\mathcal B$ be the set of all points at which $\nu$ is balanced. For $x\in\supp\nu$, $t>U(x)$ and $L\in\N$ let $a_L(x,t)$ be as in Corollary~\ref{cor:law}.
+
+\begin{lemma}\label{lem:uniform}
+$\mathcal B$ is a Borel set. For every $\eps>0$ there are a compact set $F\subset\mathcal B$ with $\nu(\mathcal B\setminus F)<\eps$ and functions $\delta_L$ with $\delta_L(\eta)\to0$ as $\eta\to0$ such that
+\[
+a_L(x,t)\le\delta_L(\eta)\qquad\text{for all }L\in\N,\ x\in F\text{ and }t>U(x)\text{ with }h_t(x)\le\eta .
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:level}(d) and a compactness argument, $h_t(x)$ is a lower semicontinuous function of $(x,t)$, and $a_L$ is a Borel function by Fubini's theorem. For fixed $x$, $h_t(x)$ is increasing in $t$, and $h_t(x)$ and $a_L(x,t)$ are continuous from the left in $t$, by Lemma~\ref{lem:level}(c). Therefore the function
+\[
+s_L(x,\eta)=\sup\{a_L(x,t):t>U(x),\ h_t(x)\le\eta\}
+\]
+does not change if only rational $t$ are admitted, and it is a Borel function of $x$. By Lemma~\ref{lem:level}(b) we have $t\downarrow U(x)$ if and only if $h_t(x)\to0$. So a point $x\in\supp\nu$ without mass belongs to $\mathcal B$ if and only if $s_L(x,\eta)\to0$ as $\eta\to0$ for all $L\in\N$. Hence $\mathcal B$ is a Borel set, and Egorov's theorem gives $F$.
+\end{proof}
+
+\begin{lemma}\label{lem:limits}
+Let $F$ be as in Lemma~\textup{\ref{lem:uniform}}. Let $x_k\in\C$, $r_k\to0$, $N_k>0$ and $a_k\in\R$ be such that the functions $u_k(y)=(U(x_k+r_ky)-a_k)/N_k$ converge in $L^1_{\mathrm{loc}}(\C)$ to a subharmonic function $u$ that is not constant. Let $p$ be the limit of a sequence $p_k=(x_k'-x_k)/r_k$ with $x_k'\in F$, let $s>u(p)$, and let $D$ be the component of $\{u<s\}$ that contains $p$. Then $2p-D=D$.
+\end{lemma}
+
+\begin{proof}
+Let $Q\subset D$ be compact and connected with $p$ in its interior. By \eqref{eq:hartogs} $u_k<s$ on $Q$ for all large $k$. Let $t_k=a_k+sN_k$. The connected set $x_k+r_kQ$ contains $x_k'$ and lies in $\{U<t_k\}$. So
+\[
+Q\subset D^k:=\frac{D_{t_k}(x_k')-x_k}{r_k}\subset\{u_k<s\} .
+\]
+Let $h^k=h_{t_k}(x_k')/r_k=\dist(p_k,\C\setminus D^k)$. These numbers are bounded from below by a positive constant. They are also bounded from above. Otherwise $u_k<s$ on discs that exhaust $\C$, for a subsequence. Then $u\le s$, and $u$ is constant by Liouville's theorem. So $h_{t_k}(x_k')\to0$, and Lemma~\ref{lem:uniform} gives $|(D^k\sd(2p_k-D^k))\cap B(p_k,Lh^k)|\to0$ for every $L\in\N$. For a large $L$ this implies $|(2p_k-Q)\setminus D^k|\to0$. Since $u_k<s$ on $D^k$ and $u_k\to u$ in $L^1_{\mathrm{loc}}$, it follows that $u\le s$ almost everywhere on $2p-Q$, and everywhere in the interior of $2p-Q$. We exhaust $D$ by such sets $Q$. So $u\le s$ on the domain $2p-D$, which contains $p$. Since $u(p)<s$, the maximum principle gives $u<s$ on $2p-D$. Therefore $2p-D\subset D$, and a reflection gives $D\subset2p-D$.
+\end{proof}
+
+\subsection{Functions with symmetric level domains}\label{ss:classification}
+Let $u$ be a subharmonic function on $\C$ that is not constant. For $u(p)<s$ let $D_s(u;p)$ be the component of $\{u<s\}$ that contains $p$. As in Lemma~\ref{lem:level}(a) it is simply connected, and it is not $\C$ by Liouville's theorem. Let $R_p(y)=2p-y$.
+
+\begin{lemma}\label{lem:classification}
+Let $\Delta u=2\pi\mu$, and let $S\ne\varnothing$ be a closed set with $\supp\mu\subset S$ such that $R_pD_s(u;p)=D_s(u;p)$ for all $p\in S$ and all $s>u(p)$. Then $u\circ R_p=u$ for all $p\in S$. Let $S'\supset S$ be the set of all $p\in\C$ with $u\circ R_p=u$. After a rigid motion $S'=\{0\}$, or $S'=l\Z$ with some $l>0$, or $S'=\R$. In the last case $u(y)=c|\Im y|+c'$ with $c>0$, and $\mu=\frac c\pi\cH|_\R$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: $S$ lies on a line.} If $p,q\in S$ and $s>\max_{[p,q]}u$, then $D=D_s(u;p)=D_s(u;q)$ is invariant under $R_p$ and $R_q$, and so under the translation by $2(q-p)$. Suppose that $p,q,q'\in S$ are not on a line. For large $s$ the set $D=D_s(u;p)$ is invariant under the translations by $v=2(q-p)$ and $w=2(q'-p)$. Join $p$ with $p+v$ and with $p+w$ by paths in $D$. We go along $n$ translates of the first path, then along $n$ translates of the second one, and back in the same way. This is a closed curve in $D$ that stays within a distance $C$ of the boundary of a parallelogram with the sides $nv$ and $nw$, and $C$ does not depend on $n$. It has the winding number $\pm1$ about all points of the parallelogram whose distance from the boundary is larger than $C$. Since $D$ is simply connected, these points belong to $D$. By periodicity $D=\C$, a contradiction.
+
+\emph{Step 2: $u\circ R_p=u$ for $p\in S$.} If $S=\{p\}$ let $\Sigma=\{p\}$, and otherwise let $\Sigma$ be the line that contains $S$. Let $\tilde u=u\circ R_p$. Both functions are harmonic off $\Sigma$, and $D_s(\tilde u;p)=R_pD_s(u;p)=D_s(u;p)=:D_s$ for $s>u(p)$. Fix $s_0>u(p)$, and if $S\ne\{p\}$, let also $s_0>\max_{[p,q]}u$ for some $q\in S\setminus\{p\}$. Then $\Sigma\subset D_{s_0}$; if $\Sigma$ is a line, this follows from the invariance under $R_p$ and $R_q$. Let $z_0\in\partial D_{s_0}$. Then $z_0\notin\Sigma$, and $u(z_0)=\tilde u(z_0)=s_0$. Let $\Omega$ be the component of $\C\setminus\Sigma$ that contains $z_0$. If $u$ were constant on $\Omega$, then for $s>s_0$ the domain $D_s$ would contain $\Omega$, $R_p\Omega$ and $\Sigma$, that is, $D_s=\C$, a contradiction. The same is true for $\tilde u$. So the critical points of $u$ and $\tilde u$ in $\Omega$ are isolated. On the other hand $z_0$ is not an isolated point of $\partial D_{s_0}$, because $D_{s_0}$ is simply connected. Hence there is $z_1\in\Omega\cap\partial D_{s_0}$ with $\nabla u(z_1)\ne0$ and $\nabla\tilde u(z_1)\ne0$.
+
+Let $v$ be a harmonic conjugate of $u$ near $z_1$, and let $V=\{|u-s_0|<\delta,\ |v-v(z_1)|<\delta\}$ be a small curvilinear square about $z_1$. For $s_0\le s<s_0+\delta$ the set $\{u<s\}\cap V$ is connected, and it meets $D_{s_0}$. So it is equal to $D_s\cap V$. It follows that $\{u>s_0\}\cap V=V\setminus\overline{D_{s_0}}$, and that $u(y)=\inf\{s>s_0:y\in D_s\}$ for all $y$ in this set. The same holds for $\tilde u$ in a square $\tilde V$, with the same sets $D_s$. So $u=\tilde u$ on the non-empty open set $(V\cap\tilde V)\setminus\overline{D_{s_0}}$, and therefore on $\Omega$. If $\Sigma=\{p\}$, this is the assertion. If $\Sigma$ is a line, then $R_p\Omega$ is the other half-plane, and for $y\in R_p\Omega$ we have $u(y)=\tilde u(R_py)=u(R_py)=\tilde u(y)$. So $u=\tilde u$ almost everywhere, and hence everywhere.
+
+\emph{Step 3: the set $S'$.} The set $S'$ is closed. If $p,q\in S'$, then $2p-q\in S'$, because $R_{2p-q}=R_pR_qR_p$. The set $S'$ satisfies the hypotheses on $S$. So it lies on a line by Step 1, and we may assume $0\in S'\subset\R$. If $p\ne q$ are in $S'$, then $p+\Z(q-p)\subset S'$. If there are such pairs with an arbitrarily small distance, then $S'=\R$. Otherwise $S'$ is discrete. If it has more than one point, then it is periodic, there is a smallest distance $l$ of two points, and $S'=l\Z$. If $S'=\R$, then $u$ is invariant under all real translations and under $y\mapsto-y$. So $u$ is a function of $|\Im y|$ that is harmonic off $\R$, that is, $u(y)=c|\Im y|+c'$. Since $u$ is subharmonic and not constant, $c>0$. The formula for $\mu$ is clear.
+\end{proof}
+
+\section{Atoms: proof of Theorem \texorpdfstring{\ref{thm:parts}}{1.3}(b)}\label{s:atoms}
+\begin{lemma}\label{lem:atom}
+Let $z$ be an atom of $\nu$, $m=\nu(\{z\})$ and $r>0$. The measure $\nu_r$ has cells of $z$. If $D$ is one of them, then $\kappa(D,z)=-C_r\nu(z)/m$.
+\end{lemma}
+
+\begin{proof}
+Let $U_r$ be the potential of $\nu_r$. In $\{|y-z|<r\}$ we have $U_r(y)=m\log|y-z|+a(y)$ with a harmonic function $a$, and $2\partial a(z)=C_r\nu(z)$. If $t$ is smaller than the minimum of $U_r$ on the circle $|y-z|=\frac r2$, then the level domain of $z$ at the level $t$ lies inside this circle. So there are cells. Let $D$ be a cell at the level $t$, and let $f:\D\to D$ be conformal with $f(0)=z$ and $f'(0)>0$. The function $U_r$ is continuous near $\partial D$, and $U_r=t$ on $\partial D$. So $U_r-t$ and $m\log|f^{-1}|$ are harmonic in $D\setminus\{z\}$, they have the boundary value $0$, and their difference is bounded near $z$. Hence $U_r-t=m\log|f^{-1}|$. Let $H$ be holomorphic near $z$ with $\Re H=a-t$ and $\Im H(z)=0$. Then $H'(z)=2\partial a(z)=C_r\nu(z)$, and $f^{-1}(y)=(y-z)e^{H(y)/m}$ near $z$. With $\varrho=e^{-H(z)/m}$ this gives
+\[
+f^{-1}(y)=\frac{y-z}\varrho\Bigl(1+\frac{H'(z)}m(y-z)+\dots\Bigr),\qquad f(\zeta)=z+\varrho\,\zeta-\frac{H'(z)}m\,\varrho^2\zeta^2+\dots .
+\]
+So $\kappa(D,z)=f''(0)/(2f'(0)^2)=-H'(z)/m=-C_r\nu(z)/m$.
+\end{proof}
+
+This proves Theorem~\ref{thm:parts}(b). Theorem~\ref{thm:main} follows from both parts of Theorem~\ref{thm:parts}, because $\nu$ has at most countably many atoms and each of them has positive measure.
+
+\section{The equation implies the symmetry}\label{s:necessary}
+In this section we prove one half of Theorem~\ref{thm:parts}(a): \emph{at $\nu$-almost every $x$ with $\nu(\{x\})=0$ and $C(\nu)(x)=0$ the measure $\nu$ is balanced, and the rescaled level domains converge to a strip.}
+
+Let $\mathcal Z$ be the set of these points $x$. For $x\in\mathcal Z$ we have $|C_r\nu(x)|\le1$ for small $r$, so $\mathcal Z\subset X(\nu)$. We use the decomposition in Theorem~\ref{thm:quoted}(a) and put $\sigma=\sum_ig_i\cH|_{\Gamma_i}$. By Theorem~\ref{thm:quoted}(b) we have $\mu^\circ(\mathcal Z)=0$, and therefore $\nu|_{\mathcal Z}\le\sigma$. We write $\sigma=g\,\cH|_E$ with $g>0$ on a countably rectifiable Borel set $E$.
+
+\emph{The measure near a point.} The measure $\nu-\sigma$ is singular with respect to $\sigma$. This is clear for the atoms and for the part of $\nu$ outside $X(\nu)$. For $\mu^\circ$ it follows because $\nu(B(x,r))/r\to0$ at $\mu^\circ$-almost every $x$, while $\liminf_{r\to0}\nu(B(x,r))/r\ge\liminf_{r\to0}\sigma(B(x,r))/r>0$ at $\sigma$-almost every $x$. By the usual density theorems \cite[Theorem~6.9 and Chapter~16]{Ma}, for $\sigma$-almost every $x$ the following holds: $\nu(B(x,r))\le Mr$ for all $r>0$ with some $M<\infty$; and there is a line $\ell$ through $0$ such that the measures $\nu_{x,r}(G)=\nu(x+rG)/r$ converge vaguely to $g(x)\cH|_\ell$ as $r\to0$. We fix such a point $x\in\mathcal Z$ and write $g=g(x)$. Then $U(x)>-\infty$, because $\int_0^1\nu(B(x,\varrho))\frac{d\varrho}\varrho<\infty$ and $\nu(\{x\})=0$.
+
+\emph{The potential near the point.} For $r>0$ let
+\[
+v_r(y)=\frac{U(x+ry)-U(x)}r=\int\log\Bigl|1-\frac yw\Bigr|\,d\nu_{x,r}(w),\qquad v(y)=\pi g\,\dist(y,\ell).
+\]
+We claim that $v_r\to v$ in $L^1_{\mathrm{loc}}(\C)$ as $r\to0$. Let $|y|\le\frac R2$. The part $|w|>R$ of the integral is
+\[
+-\Re\Bigl(y\int_{|w|>R}\frac{d\nu_{x,r}(w)}w\Bigr)+O\Bigl(\frac{|y|^2}R\Bigr)=\Re\bigl(y\,C_{Rr}\nu(x)\bigr)+O\Bigl(\frac{|y|^2}R\Bigr),
+\]
+and $C_{Rr}\nu(x)\to0$ as $r\to0$. In the part $|w|\le R$ the functions $\int_{|w|\le R}\log|y-w|\,d\nu_{x,r}(w)$ converge in $L^1_{\mathrm{loc}}$ to the corresponding integral for $g\cH|_\ell$, and the numbers $\int_{|w|\le R}\log|w|\,d\nu_{x,r}(w)$ converge as well, because $\int_{|w|\le\delta}\bigl|\log|w|\bigr|\,d\nu_{x,r}(w)\le CM\delta\log\frac1\delta$ for small $\delta$. If $\tau$ is a unit vector on $\ell$, then
+\[
+\lim_{R\to\infty}\int_{-R}^R\log\Bigl|1-\frac y{s\tau}\Bigr|\,ds=\pi\dist(y,\ell)
+\]
+locally uniformly in $y$. This proves the claim.
+
+\emph{The level domains.} Let $t=U(x)+r$, and let $D^r=r^{-1}(D_t(x)-x)$. This is the component of $\{v_r<1\}$ that contains $0$. Let $P=\{v<1\}$, a strip with the axis $\ell$ and the half width $b=\frac1{\pi g}$. If $Q\subset P$ is compact, connected and contains $0$, then $Q\subset D^r$ for all small $r$, by \eqref{eq:hartogs}. On the other hand, for $\eta>0$ and $R>0$ the set $D^r\cap\{v>1+\eta\}\cap B(0,R)$ is contained in $\{|v_r-v|>\eta\}\cap B(0,R)$, and the area of this set tends to $0$. Therefore
+\[
+|(D^r\sd P)\cap B(0,R)|\to0\qquad(r\to0)\text{ for every }R.
+\]
+We have $h_t(x)/r\ge(1-\eta)b$ for small $r$, by the first statement. If $h_t(x)/r>(1+2\eta)b$, then $D^r$ contains a disc about $0$ in which $\{v>1+\eta\}$ has a fixed positive area; this is impossible for small $r$. So $h_t(x)/r\to b$, and $h_t(x)^{-1}(D_t(x)-x)$ converges to $\{\dist(y,\ell)<1\}$, locally in area. Since a strip is symmetric about the points of its axis, $\nu$ is balanced at $x$.\qed
+
+\section{The symmetry implies the equation}\label{s:sufficient}
+In this section we prove the other half of Theorem~\ref{thm:parts}(a): \emph{$C(\nu)(x)=0$ for $\nu$-almost every $x\in\mathcal B$.} The main step is the following proposition.
+
+\begin{proposition}\label{prop:flat}
+For $\nu$-almost every $x\in\mathcal B$
+\begin{equation}\label{eq:flat}
+|C_r\nu(x)|=o\Bigl(\frac{\nu(B(x,r))}r\Bigr)\qquad(r\to0).
+\end{equation}
+\end{proposition}
+
+\emph{Proof of the assertion from Proposition~\textup{\ref{prop:flat}}.} By \eqref{eq:flat} $\nu$-almost every point of $\mathcal B$ belongs to $X(\nu)$. By Theorem~\ref{thm:quoted}(a), and since the points of $\mathcal B$ are not atoms, $\nu|_{\mathcal B}\le\sum_ig_i\cH|_{\Gamma_i}+\mu^\circ$. At $\mu^\circ$-almost every $x\in\mathcal B$ we have $\nu(B(x,r))/r\to0$, and so $C(\nu)(x)=0$ by \eqref{eq:flat}. By Theorem~\ref{thm:quoted}(b) these points form a $\nu$-null set. At $\cH$-almost every point of $\Gamma_i$ the upper density $\limsup_{r\to0}\nu(B(x,r))/r$ is finite, and \eqref{eq:flat} gives $C_r\nu(x)\to0$.\qed
+
+\smallskip
+The rest of the section is the proof of Proposition~\ref{prop:flat}. The idea is this. We rescale $\nu$ at a point of $\mathcal B$ and at a scale at which $\nu$ does not grow too fast outside the disc. By Lemmas~\ref{lem:limits} and~\ref{lem:classification} the limit is a multiple of $\delta_0$, or a measure on a lattice in a line, or a multiple of the length on a line. We show that at almost every point only the last case occurs. Then the same is true at all smaller scales.
+
+\subsection{Rescaling}\label{ss:rescaling}
+For $x\in\C$ and $r>0$ let $Q_r\nu(x)=\int_{|w-x|>r}\frac{d\nu(w)}{(w-x)^2}$ and
+\[
+N(x,r)=\max\bigl\{\nu(B(x,r)),\ r|C_r\nu(x)|,\ r^2|Q_r\nu(x)|\bigr\} .
+\]
+Let $K\ge1$. We call $r$ a \emph{$K$-doubling radius at $x$} if $\nu(B(x,r))>0$ and $\nu(B(x,2^jr))\le K2^{5j/2}\nu(B(x,r))$ for all integers $j\ge0$. The exponent $\frac52$ is larger than $2$, so that there are many such radii (Lemma~\ref{lem:good}), and it is smaller than $3$, so that the terms of order at least $3$ of the potential converge. The terms of order $1$ and $2$ are controlled by $N(x,r)$.
+
+\begin{lemma}\label{lem:compact}
+Let $K$ be fixed, let $r_k\to0$ be $K$-doubling radii at points $x_k$, and let $N_k=N(x_k,r_k)$. There are $a_k\in\R$ such that for a subsequence
+\[
+u_k(y)=\frac{U(x_k+r_ky)-a_k}{N_k}\to u\ \text{ in }L^1_{\mathrm{loc}}(\C),\qquad\nu_k(G)=\frac{\nu(x_k+r_kG)}{N_k}\to\mu\ \text{ vaguely},
+\]
+where $u$ is subharmonic and not constant, and $\Delta u=2\pi\mu$. If $\mu=0$, then $u$ is a harmonic polynomial of degree at most $2$.
+\end{lemma}
+
+\begin{proof}
+For $R\ge1$ we have $\nu_k(B(0,R))\le CKR^{5/2}$, and therefore $\int_{|w|>R}|w|^{-3}d\nu_k(w)\le CKR^{-1/2}$. With a suitable $a_k$
+\[
+u_k(y)=\int_{|w|\le1}\log|y-w|\,d\nu_k(w)+\int_{|w|>1}\log\Bigl|1-\frac yw\Bigr|\,d\nu_k(w) .
+\]
+For $|y|\le\frac R2$ the part $|w|>R$ of the second integral is
+\begin{equation}\label{eq:tail}
+-\Re(y\beta_k^R)-\tfrac12\Re(y^2\gamma_k^R)+O\bigl(K|y|^3R^{-1/2}\bigr),\qquad\beta_k^R=\int_{|w|>R}\frac{d\nu_k(w)}w,\quad\gamma_k^R=\int_{|w|>R}\frac{d\nu_k(w)}{w^2}.
+\end{equation}
+We have $\beta_k^1=-r_kC_{r_k}\nu(x_k)/N_k$ and $\gamma_k^1=r_k^2Q_{r_k}\nu(x_k)/N_k$. So $|\beta_k^1|,|\gamma_k^1|\le1$, and $|\beta_k^R|,|\gamma_k^R|\le C(R,K)$. We pass to a subsequence such that $\nu_k\to\mu$ vaguely, and such that $\beta_k^R$ and $\gamma_k^R$ converge for a sequence of radii $R\to\infty$ with $\mu(\partial B(0,R))=0$. For these $R$ the integrals of $\log|y-w|-\log^+|w|$ over $|w|\le R$ converge in $L^1_{\mathrm{loc}}$. So $(u_k)$ is a Cauchy sequence in $L^1(B(0,\varrho))$ for every $\varrho$. The limit $u$ is subharmonic, and $\Delta u=2\pi\mu$.
+
+If $\mu=0$, then \eqref{eq:tail} shows that $u$ is harmonic, and that the derivatives of $u$ of order at least $3$ at $0$ are $O(R^{-1/2})$ for every $R$. So $u$ is a polynomial of degree at most $2$.
+
+If $\mu\ne0$, then $u$ is not constant. Let $\mu=0$. Then $\nu_k(B(0,1))\to0$, and so one of the numbers $|\beta_k^1|$, $|\gamma_k^1|$ is equal to $1$ for infinitely many $k$. On $|y|<1$ the function $u_k$ is the sum of a potential that tends to $0$ in $L^1$ and of the harmonic function $\int_{|w|>1}\log|1-\frac yw|\,d\nu_k(w)=-\Re(y\beta_k^1)-\frac12\Re(y^2\gamma_k^1)-\dots$. So $u$ has a derivative of order $1$ or $2$ at $0$ that is not $0$.
+\end{proof}
+
+\begin{lemma}\label{lem:good}
+Let $F\subset\supp\nu$ be compact and $K=\nu(\C)/\inf_{x\in F}\nu(B(x,1))$. For $\nu$-almost every $x\in F$ there are arbitrarily small $K$-doubling radii at $x$.
+\end{lemma}
+
+\begin{proof}
+The infimum is positive, because $B(y,1)\supset B(x,\frac12)$ if $|x-y|\le\frac12$. For $\nu$-almost every $x$ we have $\limsup_{r\to0}\nu(B(x,r))/r^2>0$. So the numbers $b_i=2^{5i/2}\nu(B(x,2^{-i}))$, $i\ge0$, are not bounded, and $b_i=\max_{i'\le i}b_{i'}$ for infinitely many $i$. Let $i$ have this property, and let $r=2^{-i}$. For $0\le j\le i$ the inequality $b_{i-j}\le b_i$ says $\nu(B(x,2^jr))\le2^{5j/2}\nu(B(x,r))$. For $j>i$ we have $\nu(\C)\le K\nu(B(x,1))=Kb_0\le Kb_i\le K2^{5j/2}\nu(B(x,r))$.
+\end{proof}
+
+\subsection{The sets \texorpdfstring{$F_i$}{Fi} and the types of limits}\label{ss:types}
+Let $\eps>0$, and let $F_0\subset\mathcal B$ be the compact set of Lemma~\ref{lem:uniform}. By the density theorem and Egorov's theorem there are compact sets $F_0\supset F_1\supset F_2\supset F_3$ with $\nu(F_i\setminus F_{i+1})<\eps$ and
+\begin{equation}\label{eq:density}
+\sup_{x\in F_{i+1}}\frac{\nu(B(x,r)\setminus F_i)}{\nu(B(x,r))}\to0\qquad(r\to0,\ i=0,1,2).
+\end{equation}
+
+\begin{lemma}\label{lem:types}
+Let $K$ be fixed, and let $r_k\to0$ be $K$-doubling radii at points $x_k\in F_1$. After passing to a subsequence and after a rotation the following holds. The measures $\lambda_k(G)=\nu(x_k+r_kG)/\nu(B(x_k,r_k))$ converge vaguely to a measure $\lambda$ with $\lambda(B(0,1))\ge1$, and one of three cases occurs.
+\begin{enumerate}
+\item[(A)] $\lambda=\lambda_0\delta_0$.
+\item[(B)] $\supp\lambda\subset l\Z$ with some $l>0$, and $\lambda$ is invariant under the translation by $2l$.
+\item[(C)] $\lambda=\frac12\cH|_\R$. Then $\nu(B(x_k,\varrho r_k))/\nu(B(x_k,r_k))\to\varrho$ for every $\varrho>0$, and $r_k|C_{r_k}\nu(x_k)|=o\bigl(\nu(B(x_k,r_k))\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use Lemma~\ref{lem:compact} and its notation. After passing to a subsequence we may assume in addition that $\lambda_k\to\lambda$ vaguely, that $\nu(B(x_k,r_k))/N_k\to c\in[0,1]$, and that the sets $(F_0-x_k)/r_k$ converge to a closed set $S$, locally in the sense of Hausdorff. Then $\mu=c\lambda$, $\lambda(B(0,1))\ge1$ and $0\in S$. By \eqref{eq:density} and the doubling property $\lambda_k(B(0,R)\setminus(F_0-x_k)/r_k)\to0$ for every $R$. So $\supp\lambda\subset S$. By Lemma~\ref{lem:limits} the function $u$ and the set $S$ satisfy the hypotheses of Lemma~\ref{lem:classification}. Since $0\in S\subset S'$, the set $S'$ is $\{0\}$, or $l\Z$, or $\R$, after a rotation.
+
+If $S'=\{0\}$, then $S=\{0\}$, and we have case (A).
+
+\emph{If $S'\ne\{0\}$, then $c>0$.} This is clear if $\mu\ne0$, in particular if $S'=\R$. Let $\mu=0$. By Lemma~\ref{lem:compact} $u$ is a polynomial of degree at most $2$, and it is even, because $0\in S'$. So $u(y)=\Re(\gamma y^2)+\mathrm{const}$ with $\gamma\ne0$. This function is not invariant under a translation, but for $S'=l\Z$ the function $u$ is invariant under the translation by $2l$. This is a contradiction.
+
+If $S'=l\Z$, then $\lambda=\mu/c$ is invariant under the translation by $2l$, because $u$ is, and $\supp\lambda\subset S\subset l\Z$. This is case (B). If $S'=\R$, then $\lambda=\mu/c$ is a multiple of $\cH|_\R$. Since $\lambda$ does not charge the unit circle, $\lambda(B(0,1))=1$. This gives $\lambda=\frac12\cH|_\R$ and the first statement in (C). The harmonic functions $\int_{|w|>1}\log|1-\frac yw|\,d\nu_k(w)$ converge on $|y|<1$ to a function that is even, because $u$ and $\mu|_{B(0,1)}$ are even. So the gradients of these functions at $0$ tend to $0$, that is, $\beta_k^1=-r_kC_{r_k}\nu(x_k)/N_k\to0$. Since $c>0$, this is the second statement in (C).
+\end{proof}
+
+\subsection{No isolated clusters}\label{ss:clusters}
+\begin{lemma}\label{lem:clusters}
+Let $K$ be fixed. There are no sequences $x_k\in F_2$, $\varrho_k\to0$ and $\delta_k\to0$ such that $\varrho_k$ is a $K$-doubling radius at $x_k$ and
+\[
+\nu(B(x_k,\varrho_k)\setminus B(x_k,\delta_k\varrho_k))\le\delta_k\,\nu(B(x_k,\varrho_k)).
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose that there are such sequences. Let $m_k=\nu(B(x_k,\varrho_k))$ and $Q_k=F_1\cap B(x_k,\delta_k\varrho_k)$. By \eqref{eq:density} $\nu(Q_k)\ge(1-o(1))m_k>0$, and since $F_1$ contains no atom, $Q_k$ is infinite. Let $\theta=\frac1{100}$,
+\[
+q(x,r)=\frac{\nu(B(x,8r))}{\nu(B(x,r/8))},\qquad r_k^*=\sup\{r\in(0,\tfrac{\varrho_k}{20}]:q(x,r)\ge1+\theta\text{ for some }x\in Q_k\}.
+\]
+
+\emph{$r_k^*>0$ for large $k$.} Suppose that $q(x,r)<1+\theta$ for all $x\in Q_k$ and all $r\le\frac{\varrho_k}{20}$. Let $x\ne x'$ be in $Q_k$ and $d'=|x-x'|\le2\delta_k\varrho_k$. The discs $B(x,\frac{d'}8)$ and $B(x',\frac{d'}8)$ are disjoint subsets of $B(x,8d')$, and $B(x,\frac{d'}8)\subset B(x',8d')$. So
+\[
+\nu(B(x,8d'))\ge\frac{\nu(B(x,8d'))+\nu(B(x',8d'))}{1+\theta}\ge\Bigl(\frac1{1+\theta}+\frac1{(1+\theta)^2}\Bigr)\nu(B(x,8d'))>\nu(B(x,8d')),
+\]
+a contradiction.
+
+\emph{$r_k^*/\varrho_k\to0$.} Let $0<\vartheta<\frac1{20}$, $\vartheta\varrho_k\le r\le\frac{\varrho_k}{20}$ and $x\in Q_k$. For large $k$ we have $B(x_k,\delta_k\varrho_k)\subset B(x,\frac r8)$ and $B(x,8r)\subset B(x_k,\varrho_k)$. So $q(x,r)\le(1-\delta_k)^{-1}<1+\theta$, and $r_k^*\le\vartheta\varrho_k$.
+
+\emph{A new scale.} Choose $x_k'\in Q_k$ and $\tilde r_k\in[\frac12r_k^*,r_k^*]$ with $q(x_k',\tilde r_k)\ge1+\theta$, and let $r_k=16\tilde r_k$. If $r_k<s\le0.4\varrho_k$, then $r_k^*<\frac s8\le\frac{\varrho_k}{20}$, and so $\nu(B(x_k',s))\le(1+\theta)\nu(B(x_k',\frac s{64}))$. We iterate this inequality and get
+\begin{equation}\label{eq:slow}
+\nu(B(x_k',Rr_k))\le2R^\theta\,\nu(B(x_k',r_k))\qquad(R\ge1,\ Rr_k\le0.4\varrho_k).
+\end{equation}
+For $s\ge0.4\varrho_k$ we have $\nu(B(x_k',s))\le\nu(B(x_k,2s))\le CK(\frac s{\varrho_k})^{5/2}m_k$. By \eqref{eq:slow} $m_k\le2\nu(B(x_k',0.4\varrho_k))\le4(\frac{\varrho_k}{r_k})^\theta\nu(B(x_k',r_k))$. Therefore $\nu(B(x_k',s))\le CK(\frac s{r_k})^{5/2}\nu(B(x_k',r_k))$. So $r_k$ is a $K'$-doubling radius at $x_k'\in F_1$, with a number $K'$ that does not depend on $k$.
+
+\emph{The contradiction.} We apply Lemma~\ref{lem:types} to $x_k'$ and $r_k$. By \eqref{eq:slow} the limit $\lambda$ satisfies $\lambda(B(0,R))\le2R^\theta$ for all $R\ge1$. This excludes case (C), and also case (B), in which $\lambda(B(0,R))\ge c'R$ with $c'>0$ for large $R$. In case (A) we have
+\[
+q(x_k',\tilde r_k)=\frac{\lambda_k(B(0,1/2))}{\lambda_k(B(0,1/128))}\longrightarrow1,
+\]
+which contradicts $q(x_k',\tilde r_k)\ge1+\theta$.
+\end{proof}
+
+\begin{lemma}\label{lem:onlyC}
+Let $K$ be fixed, and let $r_k\to0$ be $K$-doubling radii at points $x_k\in F_3$. Then only case \textup{(C)} of Lemma~\textup{\ref{lem:types}} occurs.
+\end{lemma}
+
+\begin{proof}
+In case (A) $\nu(B(x_k,r_k)\setminus B(x_k,\delta r_k))=o(\nu(B(x_k,r_k)))$ for every $\delta>0$, for a subsequence. This contradicts Lemma~\ref{lem:clusters} with $\varrho_k=r_k$. In case (B) there is $a\in l\Z$ with $|a|\le1$ and $\lambda(\{a\})>0$. By \eqref{eq:density} there are points $x_k'\in F_2$ with $(x_k'-x_k)/r_k\to a$. Let $\varrho_k=\frac l2r_k$. In the disc $B(a,0.9l)$ the measure $\lambda$ has only the mass at $a$. So $\nu(B(x_k',\varrho_k)\setminus B(x_k',\delta\varrho_k))=o(\nu(B(x_k',\varrho_k)))$ for every $\delta>0$. Moreover $\nu(B(x_k',\varrho_k))\ge\frac12\lambda(\{a\})\,\nu(B(x_k,r_k))$ for large $k$, and therefore $\varrho_k$ is a $K'$-doubling radius at $x_k'$, where $K'$ does not depend on $k$. This contradicts Lemma~\ref{lem:clusters}.
+\end{proof}
+
+\subsection{All small scales: proof of Proposition \texorpdfstring{\ref{prop:flat}}{5.1}}\label{ss:allscales}
+By Lemmas~\ref{lem:types} and~\ref{lem:onlyC} and a compactness argument, for all $K$ and $\eta>0$ there is $r_0>0$ such that for every $x\in F_3$ and every $K$-doubling radius $r<r_0$ at $x$
+\begin{equation}\label{eq:flatness}
+\Bigl|\frac{\nu(B(x,r/2))}{\nu(B(x,r))}-\frac12\Bigr|\le\eta\qquad\text{and}\qquad r|C_r\nu(x)|\le\eta\,\nu(B(x,r)).
+\end{equation}
+Let $K$ be the number of Lemma~\ref{lem:good} for the set $F_0$, and let $r_0$ belong to $3K$ and $\eta=\frac1{100}$. By Lemma~\ref{lem:good}, for $\nu$-almost every $x\in F_3$ there is a $K$-doubling radius $r<r_0$ at $x$. Then $\nu(B(x,\frac r2))\ge0.49\,\nu(B(x,r))$, and for $j\ge1$
+\[
+\nu(B(x,2^{j-1}r))\le K2^{5(j-1)/2}\nu(B(x,r))\le K2^{5j/2}\,\frac{2^{-5/2}}{0.49}\,\nu(B(x,\tfrac r2))\le K2^{5j/2}\nu(B(x,\tfrac r2)).
+\]
+So $\frac r2$ is a $K$-doubling radius at $x$, with the same $K$. By induction all radii $2^{-i}r$, $i\ge0$, are $K$-doubling. If $2^{-i-1}r<r'\le2^{-i}r$, then $\nu(B(x,2^jr'))\le K2^{5j/2}\nu(B(x,2^{-i}r))\le3K2^{5j/2}\nu(B(x,r'))$. Hence all radii $r'\le r$ are $3K$-doubling at $x$. Now we apply \eqref{eq:flatness} with $3K$ in place of $K$ and with arbitrary $\eta>0$, and we get $r'|C_{r'}\nu(x)|=o(\nu(B(x,r')))$ as $r'\to0$. This is \eqref{eq:flat} for $\nu$-almost every $x\in F_3$. Since $\nu(\mathcal B\setminus F_3)<4\eps$ and $\eps$ is arbitrary, Proposition~\ref{prop:flat} is proved.\qed
+
+\begin{remark}\label{rem:scales}
+The proof gives more: at $\nu$-almost every balanced point $x$ the measures $\nu(x+r\,\cdot)/\nu(B(x,r))$ converge, for a suitable rotation that may depend on $r$, to $\frac12\cH|_\R$. By Theorem~\ref{thm:parts}(a) the density of $\nu$ is finite and positive at almost every such point.
+\end{remark}
+
+\section{The level domains at an atom}\label{s:eight}
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:eight}}{1.4}}
+A translation changes $U$ only by a constant. So we may assume that $z=0$. Let $c=C(\nu)(0)=-\int_{w\ne0}\frac{d\nu(w)}w$ and $U_0=\int_{w\ne0}(\log|w|-\log^+|w|)\,d\nu(w)$. The integrals converge absolutely, because $\log^+\frac1{|w|}\le\frac1{|w|}$. With $q(\zeta)=\log|1-\zeta|+\Re\zeta$ we have
+\[
+U(y)=\phi(y)+H(y),\qquad\phi(y)=m\log|y|+U_0+\Re(cy),\qquad H(y)=\int_{w\ne0}q\Bigl(\frac yw\Bigr)\,d\nu(w).
+\]
+For $\varrho>0$ let
+\[
+\omega(\varrho)=\int_{0<|w|<4\varrho}\frac{d\nu(w)}{|w|}+\int_{|w|\ge4\varrho}\frac\varrho{|w|}\,\frac{d\nu(w)}{|w|} .
+\]
+Then $\omega(\varrho)\to0$ as $\varrho\to0$ by dominated convergence. Since $q(\zeta)\le2|\zeta|$ for all $\zeta$ and $|q(\zeta)|\le C|\zeta|^2$ for $|\zeta|\le\frac12$, we have
+\begin{equation}\label{eq:Habove}
+H(y)\le C\varrho\,\omega(\varrho)\ \text{ for }|y|\le2\varrho,\qquad\int_{|y|\le2\varrho}|H|\,dA\le C\varrho^3\omega(\varrho).
+\end{equation}
+For the second estimate one uses that $\int_{|y|\le2\varrho}|q(\frac yw)|\,dA(y)$ is at most $\frac{C\varrho^3}{|w|}$ if $|w|<4\varrho$, and at most $\frac{C\varrho^4}{|w|^2}$ if $|w|\ge4\varrho$.
+
+For $t\in\R$ let $\varrho=\varrho(t)=e^{(t-U_0)/m}$, and let $\Phi_t=\{y:|y|<2\varrho,\ \phi(y)<t\}$. For small $\varrho$ this set is star-shaped about $0$. Its boundary is the curve
+\begin{equation}\label{eq:boundary}
+|y|=\varrho\Bigl(1-\frac\varrho m\Re(ce^{i\alpha})+O(\varrho^2)\Bigr),\qquad\alpha=\arg y .
+\end{equation}
+
+\emph{A lower bound for $D_t=D_t(0)$.} By \eqref{eq:Habove} the function $U$ is smaller than $t$ on the set $\{|y|<2\varrho,\ \phi(y)<t-C\varrho\,\omega(\varrho)\}$. This set is star-shaped about $0$. So it is contained in $D_t$, and
+\begin{equation}\label{eq:lower}
+|\Phi_t\setminus D_t|\le C'\varrho^3\omega(\varrho).
+\end{equation}
+
+\emph{$D_t\subset B(0,2\varrho)$ for small $\varrho$.} Otherwise $D_t$ contains a continuum $K$ in $\{\frac32\varrho\le|y|\le2\varrho\}$ that joins the two circles. On $K$ we have $\phi\ge t+m\log1.4$ for small $\varrho$ and $U<t$, so $-H\ge m\log1.4$. On the other hand, for $|y|\le2\varrho$
+\[
+-H(y)\le\int_{0<|w|<4\varrho}\log\frac{8\varrho}{|y-w|}\,d\nu(w)+C\omega(\varrho),
+\]
+because $-q(\frac yw)=\log\frac{|w|}{|w-y|}-\Re\frac yw\le\log\frac{8\varrho}{|w-y|}+\frac{2\varrho}{|w|}$ for $|w|<4\varrho$. Let $\tau$ be the equilibrium measure of $K$. The capacity of a continuum is at least a quarter of its diameter \cite[Theorem~5.3.2]{Ra}, so $\capa K\ge\frac\varrho8$. We integrate with respect to $\tau$ and use $\int\log\frac1{|y-w|}\,d\tau(y)\le\log\frac1{\capa K}$. This gives
+\[
+m\log1.4\le\nu(\{0<|w|<4\varrho\})\log64+C\omega(\varrho)\le C\omega(\varrho),
+\]
+because $\nu(\{0<|w|<4\varrho\})\le4\varrho\,\omega(\varrho)$. This is false for small $\varrho$.
+
+\emph{An upper bound for most levels.} For a fixed $y$ the set of all $t$ for which $y$ belongs to exactly one of the sets $\{U<t\}$ and $\{\phi<t\}$ is an interval of length $|H(y)|$. By Fubini's theorem and \eqref{eq:Habove}, with $\varrho_s=\varrho(-s)$,
+\[
+\int_{-s-1}^{-s}\bigl|\bigl(\{U<t\}\sd\{\phi<t\}\bigr)\cap B(0,2\varrho(t))\bigr|\,dt\le\int_{|y|\le2\varrho_s}|H|\,dA=o(\varrho_s^3)\qquad(s\to\infty).
+\]
+By Chebyshev's inequality there is a set $T\subset\R$ with $|T\cap[-s-1,-s]|\to0$ such that the integrand is $o(\varrho(t)^3)$ as $t\to-\infty$, $t\notin T$; note that $\varrho_s\le e^{1/m}\varrho(t)$. Since $D_t\subset\{U<t\}\cap B(0,2\varrho)$, we get $|D_t\setminus\Phi_t|=o(\varrho^3)$, and with \eqref{eq:lower}
+\begin{equation}\label{eq:close}
+|D_t\sd\Phi_t|=o(\varrho^3)\qquad(t\to-\infty,\ t\notin T).
+\end{equation}
+
+\emph{Conclusion.} By \eqref{eq:close} and \eqref{eq:boundary} $|D_t|=\pi\varrho^2(1+o(1))$, that is, $r_t/\varrho\to1$. If $|y|=\varrho(\alpha)$ is the curve \eqref{eq:boundary}, then
+\[
+|\Phi_t\sd(-\Phi_t)|=\frac12\int_0^{2\pi}|\varrho(\alpha)^2-\varrho(\alpha+\pi)^2|\,d\alpha=\frac{2\varrho^3}m\int_0^{2\pi}|\Re(ce^{i\alpha})|\,d\alpha+O(\varrho^4)=\frac{8|c|}m\,\varrho^3+O(\varrho^4).
+\]
+Together with \eqref{eq:close} this proves the theorem.\qed
+
+\subsection{Proof of Corollary \texorpdfstring{\ref{cor:law}}{1.5}}
+\emph{Points without mass.} If $\nu$ is a solution, then at $\nu$-almost every such $x$ the measure $\nu$ is balanced by Theorem~\ref{thm:parts}(a), and $\nu(B(x,r))/r$ is bounded by Section~\ref{s:necessary}. So the product in the corollary tends to $0$. Conversely, if it tends to $0$, then $a_L(x,t)\to0$ for all $L$, that is, $\nu$ is balanced at $x$.
+
+\emph{Atoms.} Let $z=0$ be an atom, $m=\nu(\{0\})$, and let $t\to-\infty$, $t\notin T$. By the preceding proof $D_t$ contains a disc about $0$ of radius $\varrho(1-o(1))$, $D_t\subset B(0,2\varrho)$ and $|D_t|=\pi\varrho^2(1+o(1))$. So $h_t(0)/\varrho\to1$, $\nu(B(0,h_t))/h_t=(m+o(1))/\varrho$, and for $L\ge3$ the disc $B(0,Lh_t)$ contains $D_t$ and $-D_t$. By Theorem~\ref{thm:eight} the product in the corollary tends to
+\[
+\frac m\varrho\cdot\frac1{\varrho^2}\cdot\frac{8|C(\nu)(0)|}m\,\varrho^3=8\,|C(\nu)(0)| .
+\]
+For $1\le L<3$ we have $a_L\le a_3$. So the condition at $0$ holds for all $L$ if and only if $C(\nu)(0)=0$.\qed
+
+\section{Which atoms occur?}\label{s:masses}
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:masses}}{1.6}}
+For distinct points $x_j$ let $C_j=\sum_{k\ne j}\frac{m_k}{x_j-x_k}$. One point mass is a solution. If there are finitely many, but at least two atoms, and if $C_j=0$ for all $j$, then
+\[
+0=\sum_jm_jx_jC_j=\sum_{j<k}m_jm_k\frac{x_j-x_k}{x_j-x_k}=\sum_{j<k}m_jm_k>0,
+\]
+a contradiction.
+
+Now let the sequence $m_1,m_2,\dots$ be infinite, and let $m=\sum_jm_j$. We consider the order
+\[
+\dots,\ 5,\ 3,\ 1,\ 2,\ 4,\ 6,\ \dots
+\]
+of the indices. For $n\ge3$ we maximize the energy $\sum_{j<k\le n}m_jm_k\log|x_j-x_k|$ over all $x_1,\dots,x_n\in[-1,1]$ that lie on the line in this order. There is a maximum, and its points $x_j=x_j^{(n)}$ are distinct. The two extreme points are $-1$ and $1$, because the energy increases if the configuration is stretched. They have the indices $n-1$ and $n$. All other points can be moved freely in a small interval. So $C_j=0$ for $j\le n-2$, where $C_j$ is computed with the $n$ points.
+
+Let $f$ be the number $m_jC_j$ for the extreme point $x_j=1$. Since $\sum_jm_jC_j=0$, this number is $-f$ for the other extreme point. Therefore
+\[
+2f=\sum_jm_jx_jC_j=\sum_{j<k\le n}m_jm_k\le\frac{m^2}2 .
+\]
+Consider two neighbours $x_a<x_b$, and let $G$ be the set of the indices of all points that lie to the right of $x_a$. If we add $m_jC_j$ over $j\in G$, then the terms with both indices in $G$ cancel, and we get
+\[
+f=\sum_{j\in G}m_jC_j=\sum_{j\in G,\ i\notin G}\frac{m_im_j}{x_j-x_i}\ge\frac{m_am_b}{x_b-x_a} .
+\]
+So neighbours have a distance of at least $4m_am_b/m^2$. For every $j$ the neighbours of $j$ in our order are the same for all large $n$. Hence there are numbers $d_j>0$ such that $|x_j^{(n)}-x_k^{(n)}|\ge d_j$ for all $k\ne j$ and all large $n$. We pass to a subsequence such that $x_j^{(n)}\to x_j$ for every $j$. Then $|x_j-x_k|\ge d_j$ for all $k\ne j$, the order is preserved, and $x_j\in(-1,1)$, because on both sides of $x_j$ there are other points of the limit. By dominated convergence, with the bounds $m_k/d_j$, we have $C_j=0$ for all $j$. So $\sum_jm_j\delta_{x_j}$ is a solution, and every $x_j$ is isolated in its support.\qed
+
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:completion}}{1.7}}
+Let $c_j=\sum_{i\ne j}\frac{m_i}{z_j-z_i}$ and $\omega=e^{2\pi i/3}$. For small $\varrho>0$ let $p_{jq}=z_j+\varrho\omega^q$, $q=0,1,2$. We number these points as $p_1,\dots,p_{3J}$.
+
+\emph{Three small charges around each atom.} For $a\in\R^{3J}$ the charges $a_{iq}$ at the points $p_{iq}$ have at $z_j$ the field
+\[
+(\Lambda a)_j=\sum_{i,q}\frac{a_{iq}}{z_j-p_{iq}}=-\frac1\varrho\sum_{q=0}^2a_{jq}\omega^{-q}+O\Bigl(\sum_{i,q}|a_{iq}|\Bigr).
+\]
+The numbers $\omega^{-q}$ span $\C$ over $\R$, and their sum is $0$. Therefore, for small $\varrho$, the real-linear map $\Lambda:\R^{3J}\to\C^J$ is onto, and the equation $\Lambda a=-(c_j)_j$ has a solution $a^0$ with $a^0_{jq}=\varrho(M+b_{jq})$ and $|b_{jq}|\le\frac M2$, where $M$ is a large constant that does not depend on $\varrho$. So $a^0_{jq}>0$ and $\sum a^0_{jq}=O(\varrho)$. We fix $\varrho$ such that $\sum a^0_{jq}<\frac\eps2$ and $2\varrho<\eps$.
+
+\emph{Short arcs in place of the charges.} For small $\lambda>0$ let
+\[
+\rho_\lambda(z)=\prod_{k=1}^{3J}\bigl((z-p_k)^2-\lambda^2\bigr)^{1/2},
+\]
+holomorphic off the segments $[p_k-\lambda,p_k+\lambda]$ and asymptotic to $z^{3J}$ at $\infty$. Consider the functions $F=R/\rho_\lambda$ with $R=P+\sum_j\frac{A_j}{z-z_j}$, where $P$ is a polynomial of degree less than $3J$ and $A_j\in\C$. The residues of $F$ at the points $z_j$ and the numbers $a_k=\frac1{2\pi i}\oint F\,dz$ over fixed small circles about the points $p_k$ are $4J$ linear functions of the $4J$ coefficients in $(P,A)$, and they are analytic in $\lambda^2$. For $\lambda=0$ the function $F$ is rational with simple poles at the $z_j$ and $p_k$ and vanishes at $\infty$. So it is determined by these numbers, and they are arbitrary. Hence for small $\lambda$ there is exactly one such function $F=F_{\lambda,a}$ with the residues $m_j$ at $z_j$ and the given numbers $a_k$, and it depends analytically on $(\lambda^2,a)$.
+
+\emph{Positivity.} Let $a\in\R^{3J}$ be near $a^0$. Near $p_k$ we have $F=G_k(z)\,((z-p_k)^2-\lambda^2)^{-1/2}$ with a holomorphic function $G_k$, and $G_k\to a_k$ uniformly on $\{|z-p_k|\le2\lambda\}$ as $\lambda\to0$. We put $z=p_k+\lambda\cos w$. The continuation of $F\,dz$ from one side of the cut is $i\,G_k(p_k+\lambda\cos w)\,dw$ or its negative. The function
+\[
+I(w)=\frac1{a_k}\int_0^wG_k(p_k+\lambda\cos w')\,dw'
+\]
+is odd and close to $w$ for $|\Im w|\le1$, $|\Re w|\le4$, and $I(\pi)=\pi$, because $a_k$ is the integral of $F$ around the cut. So $\{w:I(w)\in[0,\pi]\}$ is an analytic arc from $0$ to $\pi$ near the segment $[0,\pi]$. Its image $\gamma_k$ under $w\mapsto p_k+\lambda\cos w$ is a simple analytic arc from $p_k+\lambda$ to $p_k-\lambda$ close to the segment. We replace the segments by the arcs $\gamma_k$ as cuts of $\rho_\lambda$. On the two sides of $\gamma_k$ the values of $F\,dz$ are $\pm i\,a_k\,dI$ with $dI>0$. By Cauchy's formula $F_{\lambda,a}$ is the Cauchy transform $\int\frac{d\nu(w)}{z-w}$ of the measure
+\[
+\nu_{\lambda,a}=\sum_jm_j\delta_{z_j}+\beta_{\lambda,a},\qquad\beta_{\lambda,a}=\frac{a_k}\pi\,dI\ \text{ on }\gamma_k ,
+\]
+and $\beta_{\lambda,a}$ is positive with the mass $a_k$ on $\gamma_k$. The principal value of the Cauchy transform at an inner point of $\gamma_k$ is the mean of the two boundary values of $F_{\lambda,a}$, that is, $0$.
+
+\emph{The equations at the atoms.} The principal value $C(\nu_{\lambda,a})(z_j)$ is the constant term $e_j(\lambda^2,a)$ of the Laurent expansion of $F_{\lambda,a}$ at $z_j$. It is analytic near $(0,a^0)$, and $e_j(0,a)=c_j+(\Lambda a)_j$. So $e(0,a^0)=0$, and the derivative $\Lambda$ of $e(0,\cdot)$ is onto. By the implicit function theorem there are $a(\lambda)\to a^0$ with $e(\lambda^2,a(\lambda))=0$ for all small $\lambda$. For small $\lambda$ all $a_k(\lambda)$ are positive, and $\beta=\beta_{\lambda,a(\lambda)}$ has the required properties.\qed
+
+\section{Measures on a line}\label{s:line}
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:line}}{1.8}}
+Let $\nu$ be a measure on $\R$, $m=\nu(\R)>0$, and $\mathcal F(z)=\int\frac{d\nu(t)}{t-z}$ for $\Im z>0$. Then $\Im\mathcal F>0$. For almost every $x\in\R$ the limit $\mathcal F(x+i0)$ exists and is not $0$, and
+\begin{equation}\label{eq:boundaryvalue}
+\mathcal F(x+i0)=-C(\nu)(x)+i\pi g(x),
+\end{equation}
+where $g$ is the density of the absolutely continuous part of $\nu$. Let $\xi=\frac1\pi\arg\mathcal F(\cdot+i0)\in[0,1]$ and $\xi_0=\mathbf 1_{(0,\infty)}$.
+
+\emph{The representation.} We claim that $\int_{|t|>1}|\xi-\xi_0|\frac{dt}{|t|}<\infty$ and that for every $x\in\R$
+\begin{equation}\label{eq:exprep}
+\mathcal F(z)=-\frac mz\exp\int_\R\frac{\xi(t)-\xi_0(t)}{t-z}\,dt=-\frac m{z-x}\exp\int_\R\frac{\varphi_x(t)}{t-z}\,dt,\qquad\varphi_x=\xi-\mathbf 1_{(x,\infty)} .
+\end{equation}
+The function $\log\mathcal F$ has an imaginary part between $0$ and $\pi$. So $\log\mathcal F(z)=c_0+\int\xi(t)\bigl(\frac1{t-z}-\frac t{1+t^2}\bigr)dt$ with $c_0\in\R$. For $-\frac mz$ the same formula holds with $\log m$ and $\xi_0$. We have $-z\mathcal F(z)/m\to1$ for $z=iy$, $y\to\infty$. The real part of the logarithm of this quotient is
+\[
+c_0-\log m+\int|\xi-\xi_0|\,|t|\,\frac{y^2-1}{(1+t^2)(t^2+y^2)}\,dt,
+\]
+because $(\xi-\xi_0)(t)\,t\le0$. By monotone convergence $\int|\xi-\xi_0|\frac{|t|}{1+t^2}\,dt=\log m-c_0<\infty$. This proves the claim and the first formula. The second one follows from $\int\frac{\mathbf 1_{(x,\infty)}(t)-\xi_0(t)}{t-z}\,dt=\log\frac z{z-x}$.
+
+\emph{The converse.} Let $\xi:\R\to[0,1]$ be measurable with $\int_{|t|>1}|\xi-\xi_0|\frac{dt}{|t|}<\infty$, and let $m>0$. Then \eqref{eq:exprep} defines a function $\mathcal F$ with $0\le\arg\mathcal F\le\pi$ and $-z\mathcal F(z)\to m$ for $z=iy$, $y\to\infty$. So $\mathcal F(z)=\int\frac{d\nu_*(t)}{t-z}$ with a measure $\nu_*$ on $\R$ of mass $m$, and $\xi=\frac1\pi\arg\mathcal F(\cdot+i0)$ almost everywhere.
+
+\emph{Density and atoms.} By \eqref{eq:exprep} $|\mathcal F(x+i0)|=\frac m{|x|}\exp\bigl(\mathrm{p.v.}\!\int\frac{\xi-\xi_0}{t-x}\,dt\bigr)$ for almost every $x$, and the density is $\frac1\pi|\mathcal F(x+i0)|\sin(\pi\xi(x))$. The mass at $x$ is
+\begin{equation}\label{eq:mass}
+\lim_{y\downarrow0}y\,|\mathcal F(x+iy)|=\lim_{y\downarrow0}m\exp\Bigl(-\int\frac{|\varphi_x(t)|\,|t-x|}{(t-x)^2+y^2}\,dt\Bigr)=me^{-\Lambda(x)}
+\end{equation}
+for every $x\in\R$, because $\varphi_x(t)(t-x)\le0$ and by monotone convergence.
+
+\emph{The equivalence.} Let $\nu$ be a solution. By Theorem~\ref{thm:quoted} it has no singular part except for the atoms. For almost every $x$ with $g(x)>0$ we have $C(\nu)(x)=0$, and so $\xi(x)=\frac12$ by \eqref{eq:boundaryvalue}. For almost every $x$ with $g(x)=0$ the number $\mathcal F(x+i0)$ is real and not $0$, and $\xi(x)\in\{0,1\}$. So $\xi=\frac12\mathbf 1_E+\mathbf 1_F$ almost everywhere with $E=\{\xi=\frac12\}$ and $F=\{\xi=1\}$, and (i) to (iv) hold. Conversely let $E,F$ satisfy (i) to (iv), and let $\nu_*$ be the measure that belongs to $\xi$ and $m$. By the formulas for its density and its atoms, $\nu_*-\nu$ is a singular measure without atoms, for the measure $\nu$ in (ii). So the left side of (iii) is at most $m$ for all $E,F$ with (i), and (iii) gives $\nu=\nu_*$. On $E$ we have $\xi=\frac12$, hence $C(\nu)=-\Re\mathcal F(\cdot+i0)=0$ almost everywhere. Together with (iv) this shows that $\nu$ is a solution. The sets $E,F$ are determined by $\xi$, that is, by $\nu$.
+
+\emph{The balance at an atom.} Let $x\in Z$. We may assume $x=0$. Let $m_0=\nu(\{0\})=me^{-\Lambda(0)}$, $\nu'=\nu-m_0\delta_0$ and $\varphi=\varphi_0$. For $0<y\le1$ let $G(y)=\int\frac{d\nu'(t)}{iy-t}$ and
+\[
+\varrho(y)+i\psi(y)=\int\frac{\varphi(t)}{t-iy}\,dt+\Lambda(0),\qquad\varrho(y)=\int\frac{|\varphi(t)|\,y^2}{|t|\,(t^2+y^2)}\,dt\ge0 .
+\]
+By \eqref{eq:exprep} $m_0+iy\,G(y)=m_0e^{\varrho(y)+i\psi(y)}$. We compare the real parts. With $P(y)=\int\frac{y\,d\nu'(t)}{t^2+y^2}$ this gives
+\begin{equation}\label{eq:real}
+yP(y)=m_0\bigl(e^{\varrho(y)}\cos\psi(y)-1\bigr).
+\end{equation}
+By Fubini's theorem
+\[
+\int_0^1P(y)\,\frac{dy}y=\int\frac{\arctan(1/|t|)}{|t|}\,d\nu'(t),\qquad\int_0^1\varrho(y)\,\frac{dy}{y^2}=\int\frac{|\varphi(t)|\arctan(1/|t|)}{t^2}\,dt .
+\]
+So the left integrals are finite if and only if $\int\frac{d\nu'(t)}{|t|}<\infty$ and $\int\frac{|\varphi(t)|}{t^2}\,dt<\infty$, respectively.
+
+Suppose that $\int|\varphi|\frac{dt}{t^2}<\infty$. Then $\varrho$ is bounded, and $yP\le m_0(e^\varrho-1)\le C\varrho$ by \eqref{eq:real}. Hence $\int_0^1P\frac{dy}y\le C\int_0^1\varrho\frac{dy}{y^2}<\infty$. Conversely suppose that $\int\frac{d\nu'(t)}{|t|}<\infty$. Then $G$ is bounded, so $|e^{\varrho+i\psi}-1|\le Cy$, and $\varrho+|\psi|\le Cy$ for small $y$. Since $e^\varrho\cos\psi\ge1+\varrho-\psi^2$ for small $y$, \eqref{eq:real} gives $\varrho\le yP/m_0+Cy^2$. Hence $\int_0^1\varrho\frac{dy}{y^2}<\infty$.
+
+In this case let $J=\int\frac{\varphi(t)}{t^2}\,dt$. Since $\Lambda(0)=-\int\frac{\varphi(t)}t\,dt$, we have
+\[
+\varrho(y)+i\psi(y)=\int\varphi(t)\Bigl(\frac1{t-iy}-\frac1t\Bigr)dt=iy\,(J+o(1))\qquad(y\to0),
+\]
+and therefore $G(y)\to m_0J$. On the other hand $G(y)\to-\int\frac{d\nu'(t)}t=C(\nu)(0)$ by dominated convergence. So $C(\nu)(0)=m_0J$. The condition $J=0$ is \eqref{eq:balance} for $x=0$.\qed
+
+\subsection{Examples}\label{ss:examples}
+\begin{remark}\label{rem:oneatom}
+Let $0<e<a^2<b^2$. The solution with the Cauchy transform $\frac{z^2-e}{z\,((z^2-a^2)(z^2-b^2))^{1/2}}$ has the atom $\frac e{ab}\delta_0$ and a density on $[-b,-a]\cup[a,b]$. It belongs to $E=[-b,-a]\cup[a,b]$ and $F=(-a,-\sqrt e)\cup(0,\sqrt e)\cup(b,\infty)$. At the atom $\xi$ jumps from $0$ to $1$. Condition \eqref{eq:balance} at $0$ holds by symmetry.
+\end{remark}
+
+\begin{remark}\label{rem:divergent}
+There are solutions with an atom at which the field does not converge absolutely. Let $m=1$,
+\[
+E=\bigcup_{k=1}^\infty\Bigl(\bigl[2^{-k},2^{-k}(1+k^{-2})\bigr]\cup\bigl[-2^{-k}(1+k^{-2}),-2^{-k}\bigr]\Bigr),\qquad F=(0,\infty)\setminus E .
+\]
+Then $|\varphi_0|=\frac12\mathbf 1_E$, so
+\[
+\Lambda(0)=\sum_{k\ge1}\log(1+k^{-2})=\log\frac{\sinh\pi}\pi<\infty,\qquad\int\frac{|\varphi_0(t)|}{t^2}\,dt=\sum_{k\ge1}\frac{2^k}{1+k^2}=\infty .
+\]
+Let $\nu$ be the measure of mass $1$ that belongs to $\xi=\frac12\mathbf 1_E+\mathbf 1_F$ by \eqref{eq:exprep}. Off the point $0$ the set $E$ is locally a finite union of intervals, and $\xi$ does not jump from $0$ to $1$ at any point $x\ne0$. So $\nu$ is absolutely continuous there, and (iii) holds. The function $\varphi_0$ is odd, so $\nu$ is even and $C(\nu)(0)=0$. Hence $\nu$ is a solution. It has the atom $\frac\pi{\sinh\pi}\delta_0$, and $\int_{w\ne0}\frac{d\nu(w)}{|w|}=\infty$ by Theorem~\ref{thm:line}.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{MPV}
+
+\bibitem[A]{A}
+Curated by Paata Ivanisvili, \emph{Complex measures with vanishing Cauchy transform: a criterion, and the atoms of the solutions}, companion preprint, 2026.
+
+\bibitem[AD]{AD}
+N.~Aronszajn and W.~F.~Donoghue, \emph{On exponential representations of analytic functions in the upper half-plane with positive imaginary part}, J. Analyse Math. \textbf{5} (1957), 321--388.
+
+\bibitem[BF]{BF}
+C.~Bandle and M.~Flucher, \emph{Harmonic radius and concentration of energy; hyperbolic radius and Liouville's equations $\Delta U=e^U$ and $\Delta U=U^{(n+2)/(n-2)}$}, SIAM Rev. \textbf{38} (1996), no.~2, 191--238.
+
+\bibitem[Ha]{Ha}
+H.~R.~Haegi, \emph{Extremalprobleme und Ungleichungen konformer Gebietsgr\"o\ss en}, Compositio Math. \textbf{8} (1951), 81--111.
+
+\bibitem[H\"o]{Ho}
+L.~H\"ormander, \emph{The Analysis of Linear Partial Differential Operators~I}, 2nd ed., Grundlehren der mathematischen Wissenschaften \textbf{256}, Springer, Berlin, 1990.
+
+\bibitem[JN]{JN}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators~I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+
+\bibitem[Ma]{Ma}
+P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Studies in Advanced Mathematics \textbf{44}, Cambridge University Press, Cambridge, 1995.
+
+\bibitem[MM]{MM}
+P.~Mattila and M.~S.~Melnikov, \emph{Existence and weak-type inequalities for Cauchy integrals of general measures on rectifiable curves and sets}, Proc. Amer. Math. Soc. \textbf{120} (1994), no.~1, 143--149.
+
+\bibitem[MPV]{MPV}
+M.~Melnikov, A.~Poltoratski and A.~Volberg, \emph{Uniqueness theorems for Cauchy integrals}, Publ. Mat. \textbf{52} (2008), no.~2, 289--314; arXiv:0704.0621.
+
+\bibitem[Og]{Og}
+S.~Ogawa, \emph{On functions convex in the unit circle}, Bull. Nara Gakugei Univ. \textbf{6} (1957), no.~2, 17--32.
+
+\bibitem[ON]{ON}
+K.~A.~O'Neil, \emph{Stationary configurations of point vortices}, Trans. Amer. Math. Soc. \textbf{302} (1987), no.~2, 383--425.
+
+\bibitem[Ra]{Ra}
+T.~Ransford, \emph{Potential Theory in the Complex Plane}, London Mathematical Society Student Texts \textbf{28}, Cambridge University Press, Cambridge, 1995.
+
+\bibitem[S]{S}
+Curated by Paata Ivanisvili, \emph{The structure of complex measures with vanishing principal-value Cauchy transform}, companion preprint, version~2, 2026.
+
+\bibitem[St]{St}
+T.~J.~Stieltjes, \emph{Sur certains polyn\^omes qui v\'erifient une \'equation diff\'erentielle lin\'eaire du second ordre et sur la th\'eorie des fonctions de Lam\'e}, Acta Math. \textbf{6} (1885), 321--326.
+
+\bibitem[To]{To}
+X.~Tolsa, \emph{Growth estimates for Cauchy integrals of measures and rectifiability}, Geom. Funct. Anal. \textbf{17} (2007), no.~2, 605--643.
+
+\bibitem[TV]{TV}
+X.~Tolsa and J.~Verdera, \emph{May the Cauchy transform of a non-trivial finite measure vanish on the support of the measure?}, Ann. Acad. Sci. Fenn. Math. \textbf{31} (2006), no.~2, 479--494.
+
+\bibitem[Z]{Z}
+Curated by Paata Ivanisvili, \emph{Measures in the plane with vanishing principal-value Cauchy transform}, companion preprint, 2026.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+cluster 0  max |d/D-1| = 0.0049962  relative residuals of the equations j=0..J-1: 4.9225e-42
+cluster 1  max |d/D-1| = 0.0049962  relative residuals of the equations j=0..J-1: 3.539e-39

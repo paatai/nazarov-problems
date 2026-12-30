@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+mu = 0.7  max|field| = 9.682678848994769e-16  smallest distance = 0.4439594576084623
+mu = (-2+1j)  max|field| = 2.7755575615628914e-16  smallest distance = 2.608418597022604
+mu = 3.1j  max|field| = 8.355534721610419e-17  smallest distance = 3.965088585342002
+mu = 1.001  max|field| = 3.06111178766429e-13  smallest distance = 0.0017320508075686861
+three random points: max|field| = 1.5700924586837752e-16

@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+r=0.050  asym/r_t^3=4.57268  8|c|/m=4.57334   kappa=0.09381-0.56392i  -c/m=0.09381-0.56392i
+r=0.010  asym/r_t^3=4.57332  8|c|/m=4.57334   kappa=0.09381-0.56392i  -c/m=0.09381-0.56392i
+r=0.002  asym/r_t^3=4.57334  8|c|/m=4.57334   kappa=0.09381-0.56392i  -c/m=0.09381-0.56392i
+level s=1e-01  arcsine: 1.0271   circle: 18.0485
+level s=1e-02  arcsine: 0.0970   circle: 16.6463
+level s=1e-03  arcsine: 0.0000   circle: 16.5030

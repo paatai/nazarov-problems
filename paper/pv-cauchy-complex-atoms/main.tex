@@ -1,0 +1,436 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Complex measures with vanishing Cauchy transform: a criterion, and the atoms of the solutions},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\cH}{\mathcal{H}^1}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Res}{Res}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title[Complex measures with vanishing Cauchy transform]{Complex measures with vanishing Cauchy transform:\\ a criterion, and the atoms of the solutions}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 30E20; Secondary 28A75, 42B20, 76B47}
+\keywords{Cauchy transform, principal value, complex measures, atoms, rectifiability, quadratic differential, stationary point vortices}
+
+\begin{abstract}
+Let $\nu$ be a finite complex Borel measure in the plane. We show that the principal value of its Cauchy transform vanishes $|\nu|$-almost everywhere if and only if two local conditions hold for the square of the Cauchy transform: at almost every point without mass the square has an approximate limit while the Cauchy transform itself has none, and at every atom the residue of the square of the truncated transform tends to $0$. No structure of $\nu$ is assumed. At the atoms the condition is the equation itself. We then study which atoms occur. Every infinite summable family of non-zero complex numbers is the family of the masses of a purely atomic measure with this property. On every Borel set that is not purely unrectifiable the masses can be prescribed arbitrarily, if a small density on the set is added. For finite families the question belongs to the theory of stationary point vortices; we complete the known results for four complex masses. A Borel set carries only the trivial measures with this property, zero and point masses, if and only if it has at most two points.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+For a finite complex Borel measure $\nu$ on $\C$, $x\in\C$ and $r>0$ let
+\[
+C_r\nu(x)=\int_{|w-x|>r}\frac{d\nu(w)}{x-w},\qquad C(\nu)(x)=\lim_{r\to0}C_r\nu(x),
+\]
+where the principal value $C(\nu)(x)$ is defined at the points at which the limit exists. We call $\nu$ a \emph{solution} if $C(\nu)(x)$ exists and equals $0$ for $|\nu|$-almost every $x$. So $0$ and the point masses are solutions, and at an atom of a solution the equation has to hold. For positive measures Jaye and Nazarov \cite[Section~1.2]{JN} write that ``the full characterization of them is still unknown''. Melnikov, Poltoratski and Volberg \cite{MPV} consider complex measures without atoms; they write that a full description of the solutions among them ``remains an open problem''. For positive measures a criterion in terms of the logarithmic potential is proved in the companion paper \cite{L}. Here we treat all complex measures, with or without atoms.
+
+For a real measure $\nu$ the complex conjugate of $\frac1{2\pi i}\int\frac{d\nu(w)}{z-w}$ is the velocity field of an ideal fluid with the vorticity $\nu$. So for a solution every point vortex, and every point of every vortex sheet, is at rest.
+
+\subsection{The criterion}\label{ss:criterion}
+$B(x,r)$ is the closed disc, and $|A|$ is the area of a set $A\subset\C$. The Cauchy transform $\cC\nu(z)=\int\frac{d\nu(w)}{z-w}$ exists for almost every $z$ with respect to area, and it is locally integrable. A measurable function $h$ has the \emph{approximate limit} $h_0\in\C$ at $x$ if
+\[
+|\{z\in B(x,r):|h(z)-h_0|>\eta\}|=o(r^2)\qquad(r\to0)
+\]
+for every $\eta>0$. For an atom $z$ of $\nu$ and $r>0$ let $\nu_r$ be $\nu$ without its part on $\{0<|w-z|\le r\}$. Then $(\cC\nu_r)^2$ is meromorphic near $z$.
+
+\begin{theorem}\label{thm:criterion}
+Let $\nu$ be a finite complex measure.
+\begin{enumerate}
+\item[(a)] $\nu$ is a solution if and only if
+\begin{enumerate}
+\item[(Q1)] at $|\nu|$-almost every $x$ with $\nu(\{x\})=0$ the function $(\cC\nu)^2$ has an approximate limit in $\C$, while $\cC\nu$ has none, and
+\item[(Q2)] for every atom $z$ of $\nu$ the residue of $(\cC\nu_r)^2$ at $z$ tends to $0$ as $r\to0$.
+\end{enumerate}
+\item[(b)] We have $C(\nu)=0$ $|\nu|$-almost everywhere on $\{x:\nu(\{x\})=0\}$ if and only if \textup{(Q1)} holds. The residue in \textup{(Q2)} is $2\,\nu(\{z\})\,C_r\nu(z)$.
+\item[(c)] Let $\nu(\{x\})=0$, let $x\in\supp|\nu|$ be a Lebesgue point of $\frac{d\nu}{d|\nu|}$ with respect to $|\nu|$, and suppose that $(\cC\nu)^2$ has an approximate limit in $\C$ at $x$ and that $\cC\nu$ has none. Then $C(\nu)(x)=0$, and $\frac1{2r}|\nu|(B(x,r))$ has a positive finite limit as $r\to0$.
+\end{enumerate}
+\end{theorem}
+
+\emph{What the criterion says.} It is a local condition on the quadratic differential $(\cC\nu)^2dz^2$. If $\nu$ is a density on a smooth curve, then $\cC\nu$ has boundary values from both sides of the curve, and $C(\nu)$ is their mean. So in this case (Q1) says that the two boundary values are opposite, and this is close to the equation. The content of the theorem is that nothing is assumed about $\nu$. The existence of the principal value, a positive finite density and the rectifiability of the part of $\nu$ without atoms are conclusions; for the last one see Remark~\ref{rem:rectifiable}. For measures of the form $g\,\cH|_E$ with a rectifiable set $E$ the criterion was proved in \cite[Theorem~3]{S}.
+
+(Q2) is the equation at the atoms, multiplied by a constant. For a purely atomic measure the theorem says no more than the definition. If the field at an atom converges absolutely, then no truncation is necessary.
+
+\begin{remark}\label{rem:expansion}
+Let $z$ be an atom, $m=\nu(\{z\})$, and $\int_{w\ne z}\frac{d|\nu|(w)}{|w-z|}<\infty$. Then the function $(w-z)\bigl((\cC\nu(w))^2-\frac{m^2}{(w-z)^2}\bigr)$ of $w$ has the approximate limit $2m\,C(\nu)(z)$ at $z$.
+\end{remark}
+
+\subsection{Which atoms occur?}\label{ss:which}
+In this section a \emph{family of masses} is a finite or countable family $\mathfrak m=(m_j)_{j\in J}$ of non-zero complex numbers with $J\ne\varnothing$ and $\sum_j|m_j|<\infty$. We say that $\mathfrak m$ \emph{has an equilibrium} if there are distinct points $z_j\in\C$, $j\in J$, such that $\sum_jm_j\delta_{z_j}$ is a solution. For a finite set $I\subset J$ let
+\[
+\sigma(I)=\sum_{\{i,j\}\subset I,\ i\ne j}m_im_j .
+\]
+
+\begin{theorem}\label{thm:masses}
+Let $\mathfrak m=(m_j)_{j\in J}$ be a family of masses.
+\begin{enumerate}
+\item[(a)] If $J$ is infinite, then $\mathfrak m$ has an equilibrium.
+\item[(b)] If $|J|=1$, then $\mathfrak m$ has an equilibrium, and if $|J|=2$, it has none. Let $|J|\ge3$. If $\mathfrak m$ has an equilibrium, then $\sigma(J)=0$. If $\sigma(J)=0$ and $\sigma(I)\ne0$ for all $I\subset J$ with $2\le|I|<|J|$, then $\mathfrak m$ has an equilibrium \textup{(}O'Neil \textup{\cite{ON})}.
+\item[(c)] If $|J|=3$, then $\mathfrak m$ has an equilibrium if and only if $\sigma(J)=0$. If $|J|=4$, then $\mathfrak m$ has an equilibrium if and only if $\sigma(J)=0$ and $\mathfrak m$ is not, up to the order and a common factor, the family $1,1,\omega,\omega^2$ with $\omega=e^{2\pi i/3}$.
+\end{enumerate}
+\end{theorem}
+
+New are part (a) and, in part (c), the families of four masses with $\sigma(I)=0$ for a set $I$ of three indices; such families are never real.
+
+\begin{theorem}\label{thm:sets}
+Let $E\subset\C$ be a Borel set that is not purely unrectifiable, that is, $\cH(E\cap\Gamma)>0$ for some curve $\Gamma$ of finite length. Let $\mathfrak m=(m_j)_{j\in J}$ be a family of masses and $\eps>0$. There are distinct points $z_j\in E$ and a complex measure $\beta$ without atoms, carried by $E$ and of total variation less than $\eps$, such that $\sum_jm_j\delta_{z_j}+\beta$ is a solution.
+\end{theorem}
+
+So on such a set the atoms can have arbitrary masses. If $E$ is purely unrectifiable, then every solution carried by $E$ is purely atomic; this follows from the structure theorem for solutions \cite{S}, see Theorem~\ref{thm:quoted} below. Together these facts tell when the equation is satisfied only by the trivial solutions.
+
+\begin{corollary}\label{cor:uniqueness}
+Let $E\subset\C$ be a Borel set.
+\begin{enumerate}
+\item[(a)] Every solution without atoms that is carried by $E$ is $0$ if and only if $E$ is purely unrectifiable.
+\item[(b)] Every solution that is carried by $E$ is $0$ or a point mass if and only if $E$ has at most two points.
+\item[(c)] Let $\mathfrak m$ be a family of masses. There is no solution that is carried by $E$ and whose atoms have exactly the masses $\mathfrak m$ if and only if $E$ is purely unrectifiable and there are no distinct points $z_j\in E$ for which $\sum_jm_j\delta_{z_j}$ is a solution.
+\end{enumerate}
+\end{corollary}
+
+Part (a) is \cite[Theorem~4]{S}. In part (c) the second condition is again the equation, now for a purely atomic measure.
+
+\subsection{Comparison with the literature}\label{ss:literature}
+\emph{Structure of the solutions.} Every solution is a sum of point masses and of a density on countably many rectifiable curves. For positive measures this is a consequence of a theorem of Tolsa \cite{To}; for complex measures see \cite{Z,S}. We use this result only in one direction of Theorem~\ref{thm:criterion}. In the proof of the other direction a function with a constant square is written with the indicator function of a set, and the gradient of this function has a constant direction. The use of sets of finite perimeter for the equation $C(\nu)=0$ is due to Melnikov, Poltoratski and Volberg \cite[Section~3]{MPV}.
+
+\emph{Finitely many atoms.} The solutions with finitely many atoms are the equilibria of point vortices with complex circulations. The necessary condition $\sigma(J)=0$ is \cite[Lemma~1.2.1]{ON}. O'Neil proved that for $|J|\ge3$ and for all masses with $\sigma(J)=0$ outside a subvariety of codimension one there are exactly $(|J|-2)!$ equilibria up to maps $z\mapsto az+b$ \cite[Theorem~5.1.1]{ON}, and his proof gives an equilibrium for all masses as in Theorem~\ref{thm:masses}(b). For four real masses with $\sigma(J)=0$ he found exactly two equilibria \cite[Theorem~8.1.1]{ON}; see also Hampton and Moeckel \cite{HM}. That every configuration of an odd number of points is an equilibrium for suitable complex circulations was shown by Newton and Ostrovskyi \cite{NO}. For the masses $\pm1$, and for the masses $-1$ and $2$, all finite equilibria are known; see the survey \cite{LY}.
+
+\emph{Infinitely many atoms.} Melnikov, Poltoratski and Volberg write in the introduction of \cite{MPV}: ``Examples of infinite discrete measures with vanishing Cauchy transforms can also be constructed with little effort.'' New in Theorem~\ref{thm:masses}(a) is that all summable families of masses occur. For positive masses this was proved in \cite{L} by a different method, with isolated atoms on a line.
+
+\subsection{Quoted results}\label{ss:quoted}
+\begin{theorem}\label{thm:quoted}
+Let $\nu$ be a finite complex measure.
+\begin{enumerate}
+\item[(a)] The restriction of $|\nu|$ to the set of all $x$ at which $C(\nu)(x)$ exists is a countable sum $\sum_ja_j\delta_{z_j}+\sum_ig_i\,\cH|_{\Gamma_i}+\mu^\circ$ with $a_j>0$, curves $\Gamma_i$ of finite length, functions $0\le g_i\in L^1(\cH|_{\Gamma_i})$, and a measure $\mu^\circ$ such that $|\nu|(B(x,r))/r\to0$ as $r\to0$ for $\mu^\circ$-almost every $x$.
+\item[(b)] The set of all $x$ with $|\nu|(B(x,r))/r\to0$ as $r\to0$ and $C(\nu)(x)=0$ has $|\nu|$-measure zero.
+\end{enumerate}
+\end{theorem}
+
+Part (a) is contained in \cite[Theorem~2]{S}, and part (b) is \cite[Theorem~1]{Z}. We write $dw$ for the complex line element on an oriented curve. The letter $C$ also denotes constants that may change from line to line.
+
+\section{Proof of the criterion}\label{s:criterion}
+
+\subsection{Atoms}\label{ss:atoms}
+Let $z$ be an atom of $\nu$, $m=\nu(\{z\})$ and $r>0$. For $0<|w-z|<r$ we have $\cC\nu_r(w)=\frac m{w-z}+g(w)$ with the function $g(w)=\int_{|\zeta-z|>r}\frac{d\nu(\zeta)}{w-\zeta}$, which is holomorphic in $\{|w-z|<r\}$, and $g(z)=C_r\nu(z)$. So the residue of $(\cC\nu_r)^2$ at $z$ is $2m\,C_r\nu(z)$. This is the second statement in Theorem~\ref{thm:criterion}(b). Since $\nu$ has at most countably many atoms and each of them has positive measure for $|\nu|$, part (a) of the theorem follows from part (b).
+
+\emph{Proof of Remark~\textup{\ref{rem:expansion}}.} Let $\nu'=\nu-m\delta_z$. Then $\cC\nu'(z+ry)\to C(\nu)(z)$ in $L^1(B(0,1))$ as $r\to0$. For the part of $\nu'$ on $\{|w-z|>2r\}$ this follows by dominated convergence, uniformly in $y$. The other part contributes at most $\frac Cr|\nu'|(B(z,2r))\le2C\int_{0<|w-z|\le2r}\frac{d|\nu|(w)}{|w-z|}\to0$ to the norm. Moreover $(w-z)\bigl((\cC\nu)^2-\frac{m^2}{(w-z)^2}\bigr)=2m\,\cC\nu'+(w-z)(\cC\nu')^2$.\qed
+
+\subsection{Rescaling}\label{ss:rescaling}
+Fix a point $x$ with $\nu(\{x\})=0$. For $r>0$ let
+\[
+T_r=\frac{|\nu|(B(x,r))}r,\qquad\nu^{(r)}(G)=\frac{\nu(x+rG)}r,\qquad F_r(y)=\cC\nu(x+ry).
+\]
+Then $F_r(y)=\int\frac{d\nu^{(r)}(u)}{y-u}$ and $\bar\partial F_r=\pi\nu^{(r)}$ in the sense of distributions, and $|\nu^{(r)}|(B(0,R))=R\,T_{Rr}$.
+
+\begin{lemma}\label{lem:compact}
+Let $r_k\to0$ and $t_k>0$ be such that $|\nu^{(r_k)}|(B(0,R))\le MRt_k$ for all $R\ge1$ and all $k$, with a constant $M$. Let the functions $F_{r_k}/t_k$ be bounded in measure on $B(0,1)$, uniformly in $k$. For a subsequence the measures $\nu^{(r_k)}/t_k$ converge weakly to a measure $\lambda$, and $F_{r_k}/t_k$ converges in $L^1_{\mathrm{loc}}(\C)$ to a function $F$ with $\bar\partial F=\pi\lambda$.
+\end{lemma}
+
+\begin{proof}
+Weak convergence is meant for continuous test functions with compact support. For $|y|\le R$ and $R'\ge2R+1$ we have $\frac1{y-u}=-\frac1u+O(\frac R{|u|^2})$ if $|u|>R'$. The integral of $|u|^{-2}$ over $\{|u|>R'\}$ with respect to $|\nu^{(r_k)}|/t_k$ is at most $\frac{CM}{R'}$. So on $B(0,R)$ the function $F_{r_k}/t_k$ is the sum of the Cauchy transform of the restriction of $\nu^{(r_k)}/t_k$ to $B(0,R')$, of a constant $c_k(R')$, and of an error $O(\frac{RM}{R'})$. For a subsequence the first functions converge in $L^1(B(0,R))$, because the measures converge weakly and $\frac1y$ is locally integrable; one takes $R'$ such that the limit of the total variations does not charge the circle $|u|=R'$. Since $F_{r_k}/t_k$ is bounded in measure on $B(0,1)$, the constants $c_k(R')$ are bounded. A diagonal sequence converges in $L^1_{\mathrm{loc}}$. The equation for the limit is clear.
+\end{proof}
+
+Let $f=\frac{d\nu}{d|\nu|}$; so $|f|=1$. If $x$ is a Lebesgue point of $f$ with respect to $|\nu|$, and if $|\nu^{(r_k)}|/t_k$ converges weakly to a positive measure $\mu$, then $\nu^{(r_k)}/t_k$ converges weakly to $f(x)\mu$.
+
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:criterion}}{1.1}(c)}
+Let $x$ be as in part (c), and let $L\in\C$ be the approximate limit of $(\cC\nu)^2$ at $x$. So for every $R$
+\begin{equation}\label{eq:square}
+F_r^2\to L\quad\text{in measure on }B(0,R)\text{ as }r\to0 .
+\end{equation}
+
+\emph{Step 1: $T_r$ is bounded.} Suppose that this is not true. For large $A$ let $r_A$ be the largest $r$ with $T_r\ge A$. It exists, because $T_r\le\frac{\|\nu\|}r$, and because $|\nu|(B(x,r))$ is continuous from the right and increasing in $r$. We have $T_{r_A}=A$, $T_r<A$ for $r>r_A$, and $r_A\to0$ as $A\to\infty$. By \eqref{eq:square} $F_{r_A}/A\to0$ in measure on every disc. We apply Lemma~\ref{lem:compact} to a sequence $A_k\to\infty$ with $t_k=A_k$ and $M=1$. For a subsequence $|\nu^{(r_k)}|/t_k$ converges weakly to a measure $\mu$ with $\mu(B(0,1))\ge1$, and $F_{r_k}/t_k$ converges to a function $F$ with $\bar\partial F=\pi f(x)\mu$. But $F=0$, a contradiction.
+
+\emph{Step 2: the limits.} Let $r_k\to0$. By Step 1 and \eqref{eq:square} we can apply Lemma~\ref{lem:compact} with $t_k=1$. For a subsequence $|\nu^{(r_k)}|\to\mu$ and $F_{r_k}\to h$ in $L^1_{\mathrm{loc}}$, where $h^2=L$ almost everywhere and $\bar\partial h=\pi f(x)\mu$. If $L=0$, then $h=0$ for every such sequence, and $\cC\nu$ has the approximate limit $0$ at $x$, which is excluded. So $L=q^2$ with $q\ne0$, and $h=qs$ with a function $s$ that takes only the values $\pm1$. The gradient of $s$, written as a complex number, is $2\bar\partial s=\frac{2\pi f(x)}q\mu$. This is the product of the unit vector $e=\frac{f(x)|q|}q$ and of the positive measure $\frac{2\pi}{|q|}\mu$. So $s$ depends only on $\langle y,e\rangle$ and is non-decreasing in this variable. Let $\kappa=\frac{|q|}\pi$. It follows that either $s$ is constant and $\mu=0$, or
+\begin{equation}\label{eq:line}
+s(y)=\operatorname{sgn}(\langle y,e\rangle-c_0)\quad\text{and}\quad\mu=\kappa\,\cH|_\ell,\qquad\ell=\{\langle y,e\rangle=c_0\},
+\end{equation}
+with some $c_0\in\R$. The numbers $e$ and $\kappa$ do not depend on the sequence $(r_k)$.
+
+\emph{Step 3: $\liminf_{r\to0}T_r>0$, and $c_0=0$.} Suppose first that $T_r\to0$ as $r\to0$. Then $\mu=0$ for every sequence, so all limits $h$ are constant, equal to $q$ or to $-q$. The function
+\[
+a(r)=\frac1\pi\bigl|\bigl\{y\in B(0,1):\Re\tfrac{F_r(y)}q>0\bigr\}\bigr|
+\]
+is continuous in $r>0$, and all its limit points for $r\to0$ are $0$ or $1$. So it converges, and $\cC\nu$ has the approximate limit $q$ or $-q$ at $x$, which is excluded.
+
+Hence there are $c>0$ and $r_k\to0$ with $T_{r_k}\ge c$. Let $\mu$ be a limit for this sequence. Then $\mu(B(0,1))\ge c$, so we have \eqref{eq:line} with $|c_0|\le1$, and the mass of the open disc of radius $2$ is $2\kappa(4-c_0^2)^{1/2}\ge2\sqrt3\,\kappa$. Therefore
+\begin{equation}\label{eq:double}
+T_{2r_k}=\tfrac12|\nu^{(r_k)}|(B(0,2))\ge\kappa\qquad\text{for large }k .
+\end{equation}
+In particular there are arbitrarily small $r$ with $T_r\ge\kappa$. Suppose that $T_{\tau_k}\to0$ for a sequence $\tau_k\to0$. Let $\varrho_k$ be the largest $r\le\tau_k$ with $T_r\ge\frac\kappa2$; it exists as in Step 1, and $\varrho_k<\tau_k$ for large $k$. As in \eqref{eq:double}, $T_{2\varrho_k}\ge\kappa$ for large $k$, after passing to a subsequence. By the choice of $\varrho_k$ we get $2\varrho_k>\tau_k$. So
+\[
+|\nu|(B(x,\tau_k))\ge|\nu|(B(x,\varrho_k))\ge\tfrac\kappa2\varrho_k\ge\tfrac\kappa4\tau_k ,
+\]
+which contradicts $T_{\tau_k}\to0$. So $T_r\ge m_0>0$ for all small $r$. Every limit satisfies $\mu(B(0,R))\ge m_0R$ for all $R>0$. Hence we have \eqref{eq:line} for every sequence, and $0\in\ell$, that is, $c_0=0$.
+
+\emph{Step 4: the end of the proof.} By Steps 2 and 3 all sequences $r_k\to0$ have the same limits. So, as $r\to0$, $|\nu^{(r)}|$ converges weakly to $\mu=\kappa\,\cH|_\ell$ with the line $\ell=\{\langle y,e\rangle=0\}$, $\nu^{(r)}$ converges weakly to $f(x)\mu$, and $F_r\to h$ in $L^1(B(0,1))$ with $h(y)=q\operatorname{sgn}\langle y,e\rangle$. In particular $T_r=|\nu^{(r)}|(B(0,1))\to2\kappa$. The mean value of $\frac1{y-u}$ over $|y|\le1$ is $-\bar u$ if $|u|\le1$, and $-\frac1u$ if $|u|>1$. Therefore
+\[
+\frac1\pi\int_{B(0,1)}F_r\,dA=-\int_{|u|\le1}\bar u\,d\nu^{(r)}(u)-\int_{|u|>1}\frac{d\nu^{(r)}(u)}u=-\int_{|u|\le1}\bar u\,d\nu^{(r)}(u)+C_r\nu(x).
+\]
+As $r\to0$, the left side tends to $\frac1\pi\int_{B(0,1)}h\,dA=0$, and the first integral on the right side tends to $f(x)\int_{|u|\le1}\bar u\,d\mu(u)=0$, because $\mu$ is symmetric about $0$ and does not charge the unit circle. So $C_r\nu(x)\to0$. This proves part (c).
+
+\begin{remark}\label{rem:rectifiable}
+By part (c) the measure $|\nu|$ has a positive finite density at $|\nu|$-almost every point at which the hypotheses of (c) hold. By a theorem of Besicovitch, Moore and Preiss \cite{Pr} the restriction of $|\nu|$ to the set of these points is carried by countably many curves of finite length. This does not use Theorem~\ref{thm:quoted}.
+\end{remark}
+
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:criterion}}{1.1}(b)}
+Let $\mathcal N=\{x:\nu(\{x\})=0\}$. Almost every point is a Lebesgue point of $f$ for $|\nu|$. So (Q1) implies $C(\nu)=0$ $|\nu|$-almost everywhere on $\mathcal N$ by part (c).
+
+Conversely let $C(\nu)=0$ $|\nu|$-almost everywhere on $\mathcal N$. By Theorem~\ref{thm:quoted} the restriction of $\nu$ to $\mathcal N$ is of the form $g\,\cH|_E$ with a countably rectifiable Borel set $E$, $g\in L^1(\cH|_E)$ and $g\ne0$ on $E$. The rest of $\nu$ is purely atomic, hence singular with respect to $\cH|_E$. By the usual density theorems \cite[Theorem~6.9 and Chapter~16]{Ma} the following holds for $\cH$-almost every $x\in E$: $T_r$ is bounded, and there is a unit vector $\tau$ such that $\nu^{(r)}$ converges weakly to $g(x)\,\cH|_{\R\tau}$ as $r\to0$. We may also assume $C_r\nu(x)\to0$. For $|y|\le R\le\frac{R'}2$ the part $|u|>R'$ of $F_r(y)=\int\frac{d\nu^{(r)}(u)}{y-u}$ is $C_{R'r}\nu(x)+O(\frac R{R'})$. Hence
+\[
+F_r(y)\longrightarrow\lim_{R'\to\infty}g(x)\int_{-R'}^{R'}\frac{ds}{y-s\tau}=\mp\frac{i\pi g(x)}\tau
+\]
+in $L^1_{\mathrm{loc}}$, with the sign $-$ on the left side of the line $\R\tau$ and the sign $+$ on the right side. So $(\cC\nu)^2$ has the approximate limit $-\pi^2g(x)^2\tau^{-2}$ at $x$, and $\cC\nu$ has none. This is (Q1).\qed
+
+\section{Purely atomic solutions}\label{s:masses}
+
+\subsection{Infinite families: proof of Theorem \texorpdfstring{\ref{thm:masses}}{1.3}(a)}
+Let $J=\N$. We place the masses one after the other. Let $w_n$ be the position and $M_n$ the mass that is placed in step $n$. For $i\le n$ let
+\[
+e_n(i)=\sum_{l\le n,\ l\ne i}\frac{M_l}{w_i-w_l}
+\]
+be the field at $w_i$ after step $n$. We fix a sequence $(i(n))_{n\ge2}$ with $i(n)<n$ in which every $i\in\N$ occurs for infinitely many even $n$.
+
+\emph{Odd steps, and step $n=2$.} We take the unused mass with the smallest index and place it so far away from the other points that $|M_n|\le2^{-n}|w_l-w_n|$ for all $l<n$.
+
+\emph{Even steps $n\ge4$.} Let $i=i(n)$ and $e=e_{n-1}(i)$. If $e=0$, we proceed as in an odd step. Let $e\ne0$. The masses tend to $0$. So there is an unused mass $M_n$ such that the number $\zeta=\frac{M_n}e$ satisfies
+\[
+|\zeta|\le2^{-n}\min_{l<k<n}|w_l-w_k|,\qquad|M_n|\le2^{-n-1}|w_l-w_i|\quad(l<n,\ l\ne i).
+\]
+We place it at $w_n=w_i+\zeta$, and we call it a \emph{correction} of $i$. Then $\frac{M_n}{w_i-w_n}=-e$, so $e_n(i)=0$. For $l<n$, $l\ne i$, we have $|w_l-w_n|\ge\frac12|w_l-w_i|$ and therefore $|M_n|\le2^{-n}|w_l-w_n|$.
+
+All masses are used, because the odd steps always take the smallest unused index. The points $w_n$ are distinct. Let $\nu=\sum_nM_n\delta_{w_n}$, and fix $i$. By construction every atom $w_n$ with $n>i$ that is not a correction of $i$ satisfies
+\begin{equation}\label{eq:small}
+\Bigl|\frac{M_n}{w_i-w_n}\Bigr|\le2^{-n}.
+\end{equation}
+
+\emph{Case 1: $i$ is corrected in infinitely many steps $n_1<n_2<\dots$.} Let $d_k=|w_{n_k}-w_i|$. By the choice of $\zeta$ the numbers $d_k$ decrease to $0$, and all points $w_l$ with $l<n_k$, $l\ne i$, have a distance larger than $d_k$ from $w_i$. Let $d_{k+1}\le r<d_k$. The sum $C_r\nu(w_i)$ contains all atoms $w_l\ne w_i$ with $l\le n_k$, and their contribution is $e_{n_k}(i)=0$. It does not contain the later corrections of $i$, because their distances from $w_i$ are at most $d_{k+1}\le r$. The contribution of the other later atoms is at most $\sum_{n>n_k}2^{-n}=2^{-n_k}$ by \eqref{eq:small}. So $|C_r\nu(w_i)|\le2^{-n_k}$, and $C(\nu)(w_i)=0$.
+
+\emph{Case 2: $i$ is corrected only finitely often.} By \eqref{eq:small} the series $\sum_{n\ne i}\frac{M_n}{w_i-w_n}$ converges absolutely, and its sum is $\lim_{n\to\infty}e_n(i)$. For all large even $n$ with $i(n)=i$ there is no correction, that is, $e_{n-1}(i)=0$. There are infinitely many such $n$. So $C(\nu)(w_i)=0$.
+
+Hence $\nu$ is a solution, and its masses are the given ones.\qed
+
+\subsection{Finite families: proof of Theorem \texorpdfstring{\ref{thm:masses}}{1.3}(b)}
+For distinct points $z_j$, $j\in J$, let $C_j=\sum_{k\ne j}\frac{m_k}{z_j-z_k}$. If $|J|=2$, then $C_1=\frac{m_2}{z_1-z_2}\ne0$. For $|J|\ge2$ we have
+\begin{equation}\label{eq:sigma}
+\sum_jm_jz_jC_j=\sum_{\{j,k\}\subset J}m_jm_k\frac{z_j-z_k}{z_j-z_k}=\sigma(J).
+\end{equation}
+So $\sigma(J)=0$ if $C_j=0$ for all $j$.
+
+Now let $n=|J|\ge3$, $\sigma(J)=0$, and $\sigma(I)\ne0$ for $2\le|I|<n$. The set $V=\{\sigma=0\}\subset\C^n$ is an irreducible quadric. By \cite[Theorem~5.1.1]{ON} all families of masses in $V$ outside a subvariety of smaller dimension have equilibria. So there are families $\mathfrak m^{(t)}\to\mathfrak m$ in $V$ with equilibria $z^{(t)}$. We may assume that $z_1^{(t)}=0$, that $\max_j|z_j^{(t)}|=1$, and that $z^{(t)}\to z$. Suppose that the points $z_j$ are not distinct. Then there is $p\in\C$ such that the set $I=\{j:z_j=p\}$ has at least two elements, and $|I|<n$. We multiply the equations for $j\in I$ by $m_j^{(t)}(z_j^{(t)}-p)$ and add them. As in \eqref{eq:sigma} we get
+\[
+0=\sigma^{(t)}(I)+\sum_{j\in I,\ k\notin I}m_j^{(t)}m_k^{(t)}\,\frac{z_j^{(t)}-p}{z_j^{(t)}-z_k^{(t)}} .
+\]
+The last sum tends to $0$. So $\sigma(I)=0$, a contradiction. Hence the points $z_j$ are distinct, and by continuity $C_j=0$ for all $j$. (This compactness argument is O'Neil's, see \cite[Lemma~3.2.2]{ON}.)\qed
+
+\subsection{Three and four atoms: proof of Theorem \texorpdfstring{\ref{thm:masses}}{1.3}(c)}
+If $|J|=3$ and $\sigma(J)=0$, then $\sigma(I)=m_im_j\ne0$ for $|I|=2$, and part (b) applies. An equilibrium is $0$, $1$, $\frac{m_1}{m_1+m_2}$, with the masses $m_1,m_2,m_3$ in this order.
+
+Let $|J|=4$ and $\sigma(J)=0$. If $\sigma(I)\ne0$ for all sets $I$ of three indices, we apply part (b). Let $\sigma(\{1,2,3\})=0$. Then $0=\sigma(J)=m_4(m_1+m_2+m_3)$, so $m_1+m_2+m_3=0$, and $m_1,m_2,m_3$ are the roots of a polynomial $t^3-c$. Up to the order and a common factor the masses are
+\[
+a_1=1,\quad a_2=\omega,\quad a_3=\omega^2,\quad d\ne0 .
+\]
+Suppose that they have an equilibrium. We may assume that the mass $d$ is at $z_4=0$, and we put $u_i=\frac1{z_i}$ for $i\le3$. The equation at $z_4$ is $\sum_ia_iu_i=0$. Since $\sum_ia_i=\sum_ia_i^2=0$, the solutions of this equation are $u_i=\alpha+\beta a_i$ with $\alpha,\beta\in\C$, and $\beta\ne0$ because the points are distinct. We multiply the equation at $z_i$ by $z_i$. Because $\frac{z_i}{z_i-z_k}=\frac{u_k}{u_k-u_i}$, it becomes
+\[
+0=d+\sum_{k\le3,\ k\ne i}\frac{a_ku_k}{u_k-u_i}=d-a_i+u_i\sum_{k\le3,\ k\ne i}\frac{a_k}{u_k-u_i}=d-a_i+\frac{u_i}\beta\sum_{k\le3,\ k\ne i}\frac{a_k}{a_k-a_i} .
+\]
+The last sum is $2+a_i\sum_{k\ne i}\frac1{a_k-a_i}=2-1=1$; with $P(t)=t^3-1$ one uses $\sum_{k\ne i}\frac1{a_i-a_k}=\frac{P''(a_i)}{2P'(a_i)}=\frac1{a_i}$. So $u_i=\beta(a_i-d)$ for $i\le3$. Conversely the points $z_i=\frac1{\beta(a_i-d)}$ and $z_4=0$ satisfy all equations; for the equation at $z_4$ one uses again $\sum a_i=\sum a_i^2=0$. They exist if and only if $d\notin\{1,\omega,\omega^2\}$. If $d\in\{1,\omega,\omega^2\}$, then the family is $1,1,\omega,\omega^2$ up to the order and a common factor.\qed
+
+\section{Prescribed masses on a given set}\label{s:sets}
+In this section we prove Theorem~\ref{thm:sets} and Corollary~\ref{cor:uniqueness}. The idea is this. Near each point $z_j$ we choose a very small set $A_j\subset E$, and we look for the Cauchy transform of the solution as the product of $\sum_j\frac{m_j}{z-z_j}$, with slightly changed masses, and of functions that are close to $1$ off $A_j$ and change their sign across $A_j$. The residues and the equations at the points $z_j$ are then a system for the parameters of these functions, and we solve it with a fixed point theorem.
+
+\subsection{Functions that change the sign across a set}\label{ss:sign}
+\begin{lemma}\label{lem:sign}
+There are absolute constants $\eta_0>0$ and $C$ with the following property. Let $\gamma=\{t+i\phi(t):t\in\R\}$, where $\phi$ is a Lipschitz function with constant at most $\eta_0$, oriented from left to right. Let $A\subset\gamma$ be compact, $l=\cH(A)>0$, and $b(z)=\int_A\frac{dw}{z-w}$.
+\begin{enumerate}
+\item[(a)] At $\cH$-almost every $x\in A$ the function $b$ has the non-tangential boundary values $b_\pm(x)=b_0(x)\mp i\pi$ from above and from below, where $b_0$ is the principal value, and $\int_Ae^{\frac58|b_0|}\,d\cH\le Cl$.
+\item[(b)] Let $g_0$ be holomorphic in an open set $\mathcal O\supset A$, let $\lambda\in\C$ and $\Psi=g_0\bigl(\cosh\frac b2+\lambda\sinh\frac b2\bigr)$. Then $\Psi_+=-\Psi_-$ almost everywhere on $A$, the function $g=\frac i\pi\Psi_+$ is integrable on $A$, and $\Psi-\int_A\frac{g(w)\,dw}{z-w}$ extends to a holomorphic function in $\mathcal O$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $z(t)=t+i\phi(t)$, $A'=\{t:z(t)\in A\}$, and for functions $G$ on $\R$ let $HG(x)=\mathrm{p.v.}\!\int\frac{G(t)\,dt}{x-t}$ and $T_\gamma G(x)=\mathrm{p.v.}\!\int\frac{G(t)\,dt}{z(x)-z(t)}$. By a theorem of Calder\'on \cite{Ca} the norm of $T_\gamma-H$ on $L^2(\R)$ is at most $C\eta_0$ if $\eta_0$ is small, and the size and smoothness constants of its kernel are at most $C\eta_0$. So by the theory of Calder\'on and Zygmund the norm on $L^p$ is at most $C\eta_0p$ for $p\ge2$, and the boundary values exist and are given by Plemelj's formula. We have $b_0(z(x))=T_\gamma(z'\mathbf 1_{A'})(x)=H\mathbf 1_{A'}(x)+R(x)$ with $R=iH(\phi'\mathbf 1_{A'})+(T_\gamma-H)(z'\mathbf 1_{A'})$. Hence $\int|R|^k\,dx\le(C\eta_0k)^k|A'|$ for $k\ge2$, and $\int_{A'}e^{10|R|}\,dx\le C|A'|$ if $\eta_0$ is small. By a formula of Stein and Weiss \cite{SW} $|\{|H\mathbf 1_{A'}|>y\}|=\frac{2|A'|}{\sinh y}$ for $y>0$. So $\int_{A'}e^{\frac34|H\mathbf 1_{A'}|}\,dx\le C|A'|$. H\"older's inequality with the exponents $\frac65$ and $6$ gives the estimate.
+
+(b) We have $\cosh\frac{b_\pm}2=\mp i\sinh\frac{b_0}2$ and $\sinh\frac{b_\pm}2=\mp i\cosh\frac{b_0}2$. So $\Psi_+=-\Psi_-$, and $g\in L^{5/4}(A)$ by (a). Let $A_n\subset\gamma\cap\mathcal O$ be finite unions of closed arcs that decrease to $A$, and let $b_n$, $\Psi_n$, $g_n$ be the corresponding functions. The functions $e^{\pm b_n/2}$ have only singularities of the type of an inverse square root at the end points of the arcs. The Cauchy integral $\int_{A_n}\frac{g_n(w)\,dw}{z-w}$ jumps across $A_n$ by $-2\pi ig_n=2\Psi_{n,+}$, like $\Psi_n$. So for a cycle $\Gamma\subset\mathcal O\setminus A_1$ around $A_1$ and for $z\notin A_n$ inside $\Gamma$
+\[
+\Psi_n(z)=\frac1{2\pi i}\int_\Gamma\frac{\Psi_n(w)}{w-z}\,dw+\int_{A_n}\frac{g_n(w)\,dw}{z-w} .
+\]
+Let $n\to\infty$. Then $b_n\to b$ uniformly on $\Gamma$, and $b_{n,0}\to b_0$ in $L^2$, hence almost everywhere for a subsequence. The functions $g_n\mathbf 1_{A_n}$ are bounded in $L^{5/4}$ by (a), and $\cH(A_n\setminus A)\to0$. So they converge to $g\mathbf 1_A$ in $L^1$. The formula holds in the limit, and its first term is holomorphic inside $\Gamma$.
+\end{proof}
+
+\subsection{Choice of the points and of the sets}\label{ss:choice}
+Almost all of a curve of finite length is contained in countably many rotated Lipschitz graphs with constant at most $\eta_0$. A rotation of the plane maps solutions to solutions. So we may assume that there are $\gamma$ as in Lemma~\ref{lem:sign} and a compact set $E_0\subset E\cap\gamma$ with $\cH(E_0)>0$. Let $E_1$ be the set of all $x\in E_0$ with $\cH(E_0\cap B(x,r))>0$ for all $r>0$; it has full measure in $E_0$. Let $J=\{1,\dots,n\}$ or $J=\N$, and choose distinct points $z_j\in E_1$, $j\in J$. If $J$ is infinite, let $z_j\to z_\infty\in E_1$ with $z_j\ne z_\infty$. Put
+\[
+r_j=\min\{1,\inf_{i\ne j}|z_j-z_i|\}>0,\qquad G_j=\frac1{|m_j|}\sum_{i\ne j}\frac{|m_i|}{|z_j-z_i|}<\infty,\qquad U_j=2G_j+1 .
+\]
+Let $k_0>0$ be a small absolute constant and $\tau_j=k_02^{-j}\min\{1,\frac\eps{1+\sum_i|m_i|}\}$. For each $j$ we choose $s_j\le\frac{r_j}{16}$ with
+\begin{equation}\label{eq:sj}
+U_j^2s_j\le\tau_jr_j^2
+\end{equation}
+such that $E_0$ has positive length in the annulus $\{\frac{s_j}2\le|w-z_j|\le2s_j\}$, and then a compact subset $A_j$ of $E_0$ in this annulus with $\diam A_j\le k_0s_j$ and $0<l_j:=\cH(A_j)\le\tau_js_j^2$. Let $b_j(z)=\int_{A_j}\frac{dw}{z-w}$. Since the direction of $dw$ and the argument of $z_j-w$ are almost constant on $A_j$, we have
+\begin{equation}\label{eq:derivative}
+|b_j'(z_j)|=\Bigl|\int_{A_j}\frac{dw}{(z_j-w)^2}\Bigr|\ge\frac{l_j}{8s_j^2} .
+\end{equation}
+
+\subsection{The equations}\label{ss:equations}
+For complex numbers $\mu_j$, $u_j$ with $|\mu_j|\le\frac14$ and $|u_j|\le U_j$ let
+\[
+\tilde m_j=m_j(1+\mu_j),\quad\lambda_j=\frac{2u_j}{b_j'(z_j)},\quad\Phi_j=\cosh\frac{b_j}2+\lambda_j\sinh\frac{b_j}2,\quad P=\prod_j\Phi_j,\quad F(z)=P(z)\sum_j\frac{\tilde m_j}{z-z_j} .
+\]
+By \eqref{eq:derivative} $|\lambda_j|\le16U_js_j^2/l_j$. The function $F$ has at $z_j$ the residue $m_j$ and the constant term $0$ if and only if
+\begin{equation}\label{eq:system}
+\tilde m_jP(z_j)=m_j,\qquad\frac{P'(z_j)}{P(z_j)}+\frac1{\tilde m_j}\sum_{i\ne j}\frac{\tilde m_i}{z_j-z_i}=0 .
+\end{equation}
+
+\begin{lemma}\label{lem:system}
+If $k_0$ is small, then the system \eqref{eq:system} has a solution with $|\mu_j|\le\frac14$ and $|u_j|\le U_j$ for all $j\in J$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal X$ be the set of all sequences $(\mu_j,u_j)_{j\in J}$ with these bounds, a compact convex set in a product of planes. Let $R_j=\frac{P'(z_j)}{P(z_j)}-u_j$. We define a map $(\mu,u)\mapsto(\mu',u')$ by
+\[
+1+\mu_j'=\frac1{P(z_j)},\qquad u_j'=-\frac1{m_j(1+\mu_j)}\sum_{i\ne j}\frac{m_i(1+\mu_i)}{z_j-z_i}-R_j .
+\]
+Its fixed points are the solutions of \eqref{eq:system}. We claim that on $\mathcal X$
+\begin{equation}\label{eq:claim}
+|P(z_j)-1|\le\tfrac15,\qquad|R_j|\le1,
+\end{equation}
+and that all products and sums converge uniformly. Then $|\mu_j'|\le\frac14$ and $|u_j'|\le\frac43\cdot\frac54G_j+1\le U_j$. So the map is continuous for the product topology and maps $\mathcal X$ into itself, and by Tychonoff's fixed point theorem it has a fixed point.
+
+To prove \eqref{eq:claim} we use $|b_c(z)|\le\frac{l_c}{\dist(z,A_c)}$ and $|b_c'(z)|\le\frac{l_c}{\dist(z,A_c)^2}$. Note that $U_c\ge1$ and $r_c,\tau_c\le1$.
+
+(i) If $\dist(z,A_c)\ge\frac{s_c}2$, then $|b_c(z)|\le\frac{2l_c}{s_c}\le1$, and by \eqref{eq:sj}
+\begin{equation}\label{eq:phi}
+|\Phi_c(z)-1|\le|b_c|^2+|\lambda_c||b_c|\le\frac{4l_c^2}{s_c^2}+32U_cs_c\le36\tau_c .
+\end{equation}
+This applies to $z=z_j$ for all $c$. Since $\sum_c\tau_c\le k_0$, we get $|P(z_j)-1|\le e^{36k_0}-1\le\frac15$.
+
+(ii) Let $c\ne j$. Then $\dist(z_j,A_c)\ge\frac{r_c}2$, and
+\[
+|\Phi_c'(z_j)|\le\frac12|b_c'(z_j)|(1+2|\lambda_c|)\le\frac{2l_c}{r_c^2}+\frac{64U_cs_c^2}{r_c^2}\le66\tau_c .
+\]
+Since $|\Phi_c(z_j)|\ge\frac12$, the sum of $|\Phi_c'(z_j)/\Phi_c(z_j)|$ over $c\ne j$ is at most $132k_0$.
+
+(iii) Let $c=j$. By the definition of $\lambda_j$ we have $\Phi_j'(z_j)=\frac12b_j'\sinh\frac{b_j}2+u_j\cosh\frac{b_j}2$ at $z_j$, and so
+\[
+\Bigl|\frac{\Phi_j'(z_j)}{\Phi_j(z_j)}-u_j\Bigr|=\Bigl|\frac{\frac12b_j'-u_j\lambda_j}{\Phi_j}\sinh\frac{b_j}2\Bigr|\le\frac{8l_j^2}{s_j^3}+64U_j^2s_j\le72\tau_j .
+\]
+So $|R_j|\le204k_0\le1$. The estimates show also the uniform convergence.
+\end{proof}
+
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:sets}}{1.4}}
+We fix a solution of \eqref{eq:system}. For $j\in J$ let $F=F^{(j)}\Phi_j$; the function $F^{(j)}$ is holomorphic near $A_j$. For $N\in J$ let $F_N=F_N^{(j)}\Phi_j$, $j\le N$, be the function that is defined like $F$ with the indices $i,c\le N$ only, with the same numbers $\tilde m_i$ and $\lambda_c$, and let $P_N=\prod_{c\le N}\Phi_c$.
+
+\emph{Bounds on $A_j$.} Let $z\in A_j$. For $c\ne j$ we have $\dist(z,A_c)\ge\frac34|z_j-z_c|\ge\frac{s_c}2$. So by \eqref{eq:phi} all partial products of $\prod_{c\ne j}\Phi_c(z)$ are at most $2$ in modulus. Moreover $\sum_i\frac{|\tilde m_i|}{|z-z_i|}\le\frac54\bigl(\frac{2|m_j|}{s_j}+2|m_j|G_j\bigr)\le\frac{5|m_j|}{s_j}$, because $G_js_j\le1$. Hence $|F_N^{(j)}|,|F^{(j)}|\le\frac{10|m_j|}{s_j}$ on $A_j$, and $F_N^{(j)}\to F^{(j)}$ uniformly on $A_j$ if $J$ is infinite. By Lemma~\ref{lem:sign}(a) $\int_{A_j}|\Phi_{j,+}|\,d\cH\le C(1+|\lambda_j|)l_j\le C(l_j+U_js_j^2)$.
+
+\emph{Finitely many factors.} Let $\beta_j^N=\frac i\pi F_{N,+}\,dw|_{A_j}$ for $j\le N$, and
+\[
+\nu_N=\sum_{j\le N}\bigl(\tilde m_jP_N(z_j)\,\delta_{z_j}+\beta_j^N\bigr) .
+\]
+By Lemma~\ref{lem:sign}(b), applied near each $A_j$, and since $F_N$ has at $z_j$ a simple pole with the residue $\tilde m_jP_N(z_j)$, the function $F_N-\cC\nu_N$ is entire. It vanishes at $\infty$. So $F_N=\cC\nu_N$.
+
+\emph{The limit.} If $J$ is finite, let $N=|J|$, $\nu=\nu_N$ and $\beta_j=\beta_j^N$. Let $J=\N$. By \eqref{eq:system} $\tilde m_jP_N(z_j)\to m_j$ as $N\to\infty$, and these numbers are at most $2|m_j|$ in modulus. By the bounds above and \eqref{eq:sj}
+\begin{equation}\label{eq:beta}
+\|\beta_j^N\|\le\frac{10|m_j|}{\pi s_j}\,C(l_j+U_js_j^2)\le C|m_j|\tau_j ,
+\end{equation}
+and $\beta_j^N$ converges in total variation to $\beta_j=\frac i\pi F_+\,dw|_{A_j}$. So $\nu_N$ converges in total variation to $\nu=\sum_jm_j\delta_{z_j}+\beta$ with $\beta=\sum_j\beta_j$. Then $\cC\nu_N\to\cC\nu$ in $L^1_{\mathrm{loc}}$, while $F_N\to F$ locally uniformly off the closed null set $\mathcal E=\{z_\infty\}\cup\bigcup_j(\{z_j\}\cup A_j)$. Hence $F=\cC\nu$ off $\mathcal E$. In both cases $\|\beta\|\le C\sum_j|m_j|\tau_j\le Ck_0\eps<\eps$ if $k_0$ is small.
+
+\emph{$\nu$ is a solution.} The measure $\nu-m_j\delta_{z_j}$ lives at a positive distance from $z_j$. So $C(\nu)(z_j)$ is the constant term of $F$ at $z_j$, which is $0$ by \eqref{eq:system}. The measure $\nu-\beta_j$ lives at a positive distance from $A_j$. So by Plemelj's formula for $\beta_j$ the principal value $C(\nu)(x)$ exists for almost every $x\in A_j$, and it is equal to $\frac12(F_+(x)+F_-(x))=\frac12F^{(j)}(x)(\Phi_{j,+}(x)+\Phi_{j,-}(x))=0$. Finally $\beta$ has no atoms and is carried by $\bigcup_jA_j\subset E$.\qed
+
+\subsection{Proof of Corollary \texorpdfstring{\ref{cor:uniqueness}}{1.5}}
+(a) is \cite[Theorem~4]{S}.
+
+(b) If $E$ has at most two points, then a solution on $E$ is $0$ or a point mass, because two atoms are never in equilibrium by Theorem~\ref{thm:masses}(b). If $z_1,z_2,z_3$ are three points of $E$, let
+\[
+m_1=\frac1{z_2-z_3},\qquad m_2=\frac1{z_3-z_1},\qquad m_3=\frac1{z_1-z_2} .
+\]
+Then $\frac{m_2}{z_1-z_2}+\frac{m_3}{z_1-z_3}=0$, and the other two equations follow by cyclic permutation. So $\sum_jm_j\delta_{z_j}$ is a solution with three atoms.
+
+(c) If $E$ is not purely unrectifiable, then Theorem~\ref{thm:sets} gives a solution that is carried by $E$ and has exactly the masses $\mathfrak m$. Let $E$ be purely unrectifiable, and let $\nu$ be a solution carried by $E$. By Theorem~\ref{thm:quoted} $\nu$ is the sum of its atoms and of a density on countably many curves of finite length; the latter is $0$, because it is carried by $E$. So $\nu=\sum_jm_j\delta_{z_j}$ with $z_j\in E$, and such a solution with the masses $\mathfrak m$ exists if and only if there are points as in the statement.\qed
+
+\section{What remains open}\label{s:open}
+\emph{Finite families of masses.} Let $|J|\ge5$, $\sigma(J)=0$, and $\sigma(I)=0$ for a set $I\subset J$ with $2<|I|<|J|$. We do not know which of these families have an equilibrium.
+
+\emph{A description of the solutions.} Theorem~\ref{thm:criterion} is a test for a given measure and not a list of the solutions. The solutions without atoms are limits in total variation of explicit algebraic ones, but we do not know a parametrization, except on a line and on a Lipschitz graph; see the problem sheet \cite{N054}.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{MPV}
+
+\bibitem[Ca]{Ca}
+A.~P.~Calder\'on, \emph{Cauchy integrals on Lipschitz curves and related operators}, Proc. Nat. Acad. Sci. U.S.A. \textbf{74} (1977), no.~4, 1324--1327.
+
+\bibitem[HM]{HM}
+M.~Hampton and R.~Moeckel, \emph{Finiteness of stationary configurations of the four-vortex problem}, Trans. Amer. Math. Soc. \textbf{361} (2009), no.~3, 1317--1332.
+
+\bibitem[JN]{JN}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators~I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+
+\bibitem[L]{L}
+Curated by Paata Ivanisvili, \emph{A geometric criterion for positive measures with vanishing Cauchy transform}, companion preprint, 2026.
+
+\bibitem[LY]{LY}
+I.~Loutsenko and O.~Yermolayeva, \emph{Vortices and factorization}, preprint, arXiv:2403.07537 (2024).
+
+\bibitem[Ma]{Ma}
+P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Studies in Advanced Mathematics \textbf{44}, Cambridge University Press, Cambridge, 1995.
+
+\bibitem[MPV]{MPV}
+M.~Melnikov, A.~Poltoratski and A.~Volberg, \emph{Uniqueness theorems for Cauchy integrals}, Publ. Mat. \textbf{52} (2008), no.~2, 289--314; arXiv:0704.0621.
+
+\bibitem[N054]{N054}
+Curated by Paata Ivanisvili, \emph{Measures in $\C$ whose principal-value Cauchy transform vanishes a.e.\ on the measure}, problem sheet N054 of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[NO]{NO}
+P.~K.~Newton and V.~Ostrovskyi, \emph{Stationary equilibrium singularity distributions in the plane}, Nonlinearity \textbf{25} (2012), no.~2, 495--511; arXiv:1006.0543.
+
+\bibitem[ON]{ON}
+K.~A.~O'Neil, \emph{Stationary configurations of point vortices}, Trans. Amer. Math. Soc. \textbf{302} (1987), no.~2, 383--425.
+
+\bibitem[Pr]{Pr}
+D.~Preiss, \emph{Geometry of measures in $\mathbf R^n$: distribution, rectifiability, and densities}, Ann. of Math. (2) \textbf{125} (1987), no.~3, 537--643.
+
+\bibitem[S]{S}
+Curated by Paata Ivanisvili, \emph{The structure of complex measures with vanishing principal-value Cauchy transform}, companion preprint, version~2, 2026.
+
+\bibitem[SW]{SW}
+E.~M.~Stein and G.~Weiss, \emph{An extension of a theorem of Marcinkiewicz and some of its applications}, J. Math. Mech. \textbf{8} (1959), no.~2, 263--284.
+
+\bibitem[To]{To}
+X.~Tolsa, \emph{Growth estimates for Cauchy integrals of measures and rectifiability}, Geom. Funct. Anal. \textbf{17} (2007), no.~2, 605--643.
+
+\bibitem[Z]{Z}
+Curated by Paata Ivanisvili, \emph{Measures in the plane with vanishing principal-value Cauchy transform}, companion preprint, 2026.
+
+\end{thebibliography}
+
+\end{document}
