@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+P1 cells [(3, 0), (3, 1), (5, 4)], delta 0.8, volume: primal 0.831198, dual 0.831198, bound 1-Phi_{1/2} = 0.885374
+P1 cells [(1, 4), (5, 1)], delta 0.5, random w: primal 0.719946, dual 0.719946
+P1 cells [(6, 0)], delta 0.8, volume: primal 0.911067, dual 0.911067, bound 1-Phi_{1/2} = 0.921600
+P1 cells [(6, 9), (9, 2)], delta 0.2, random w: primal 0.385680, dual 0.385680
+P1 cells [(9, 2)], delta 0.2, volume: primal 0.313195, dual 0.313195, bound 1-Phi_{1/2} = 0.327600
+P1 cells [(0, 5), (4, 6), (9, 6)], delta 0.2, random w: primal 0.310967, dual 0.310967
+P2 r = 0.0160: volume of K\A = 0.8106 (LP 0.8312), largest excess over delta: 0.0302 for |J| >= 0.5, 0.0302 for all J
+P2 r = 0.0080: volume of K\A = 0.8250 (LP 0.8312), largest excess over delta: 0.0550 for |J| >= 0.5, 0.0802 for all J
+P2 r = 0.0040: volume of K\A = 0.8266 (LP 0.8312), largest excess over delta: 0.0547 for |J| >= 0.5, 0.0917 for all J
+P2 r = 0.0020: volume of K\A = 0.8296 (LP 0.8312), largest excess over delta: 0.0280 for |J| >= 0.5, 0.0535 for all J
+P2 r = 0.0010: volume of K\A = 0.8277 (LP 0.8312), largest excess over delta: 0.0295 for |J| >= 0.5, 0.0507 for all J
+P3 R =   100: area outside the core 2.2, b_R = 1069.0, area/sqrt(R) = 0.22; sum p_i mu_i = 0.375 <= bound of (7) with this area 0.5144
+P3 R =   400: area outside the core 8.9, b_R = 2133.9, area/sqrt(R) = 0.44; sum p_i mu_i = 0.375 <= bound of (7) with this area 0.5049
+P3 R =  1600: area outside the core 17.8, b_R = 4265.8, area/sqrt(R) = 0.44; sum p_i mu_i = 0.375 <= bound of (7) with this area 0.5017

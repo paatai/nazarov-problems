@@ -1,0 +1,6 @@
+# Curated by Paata Ivanisvili
+mean of |E_i|: 0.5709  delta = 0.6
+R=     50: violations     2, of these outside of the exceptional set 0, max depth of a violation 0.17 (3/delta=5.0), max distance to an end point ray 3.1 (l=16.7); bound (7): 3.8972
+R=    500: violations     1, of these outside of the exceptional set 0, max depth of a violation 0.04 (3/delta=5.0), max distance to an end point ray 8.7 (l=52.7); bound (7): 1.4045
+R=   5000: violations     2, of these outside of the exceptional set 0, max depth of a violation 0.03 (3/delta=5.0), max distance to an end point ray 32.6 (l=166.7); bound (7): 0.8506
+R=  50000: violations     1, of these outside of the exceptional set 0, max depth of a violation 0.03 (3/delta=5.0), max distance to an end point ray 33.6 (l=527.0); bound (7): 0.6791

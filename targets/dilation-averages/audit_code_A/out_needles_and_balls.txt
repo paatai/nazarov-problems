@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+(A) 120 needles: max(LP-certificate) = 2.55e-15, max(certificate-bound) = -2.03e-06 (both must be <= 0 up to the grid), min(bound-LP) = 0.0000, max(certificate-LP) = 0.0016
+(C) 120 densities on a line that need not be monotone, kappa in {0, 1/4, 1/3, 1/2}: max(LP-bound) = 2.22e-16 (must be <= 0), smallest and largest w(C): 0.0000, 1.0000
+(B) concentric ball C = {r <= 0.4}, N = 40: LP value, exact 1-u^n, u = 1-delta+0.4 delta
+   n = 2, delta = 0.50: 0.510000, 0.510000
+   n = 3, delta = 0.50: 0.657000, 0.657000
+   n = 3, delta = 0.25: 0.385875, 0.385875
+   n = 5, delta = 0.75: 0.949672, 0.949672
+    random shells: LP value <= bound 1-Phi_{1/n}(w(C))
+   n = 2, delta = 0.10, C shells [(27, 29), (9, 12)], w(C) = 0.1094: 0.0958 <= 0.1294 ok
+   n = 2, delta = 0.80, C shells [(31, 36)], w(C) = 0.2094: 0.6340 <= 0.6796 ok
+   n = 2, delta = 0.10, C shells [(27, 32), (34, 37)], w(C) = 0.3175: 0.0686 <= 0.0854 ok
+   n = 2, delta = 0.95, C shells [(25, 27)], w(C) = 0.0650: 0.8931 <= 0.9146 ok
+   n = 3, delta = 0.10, C shells [(27, 30)], w(C) = 0.1143: 0.1039 <= 0.1466 ok
+   n = 3, delta = 0.80, C shells [(19, 23)], w(C) = 0.0829: 0.7979 <= 0.8346 ok
+   n = 3, delta = 0.80, C shells [(23, 29), (18, 21)], w(C) = 0.2445: 0.6344 <= 0.6566 ok
+   n = 3, delta = 0.40, C shells [(13, 17)], w(C) = 0.0424: 0.5570 <= 0.5956 ok
+   n = 5, delta = 0.95, C shells [(24, 30)], w(C) = 0.1595: 0.8154 <= 0.8220 ok
+   n = 5, delta = 0.80, C shells [(32, 38), (12, 15)], w(C) = 0.4511: 0.4414 <= 0.4655 ok
+   n = 5, delta = 0.95, C shells [(32, 35)], w(C) = 0.1852: 0.7790 <= 0.7954 ok
+   n = 5, delta = 0.40, C shells [(9, 11)], w(C) = 0.0010: 0.8193 <= 0.8315 ok

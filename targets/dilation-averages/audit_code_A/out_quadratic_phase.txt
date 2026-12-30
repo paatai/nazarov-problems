@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+j =    100: largest |mu_J(G)-mu_J(g)| = 0.2246, times j^(1/2): 2.005
+j =   1000: largest |mu_J(G)-mu_J(g)| = 0.1215, times j^(1/2): 3.327
+j =  10000: largest |mu_J(G)-mu_J(g)| = 0.0224, times j^(1/2): 5.098
+j =  30000: largest |mu_J(G)-mu_J(g)| = 0.0193, times j^(1/2): 2.232

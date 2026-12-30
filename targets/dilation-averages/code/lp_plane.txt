@@ -1,0 +1,16 @@
+# Curated by Paata Ivanisvili
+M=12 corner square  delta=0.3 |C|=0.174  LP=0.3188  1-Phi=0.3194  delta(1-|C|)=0.2479 constraints=6912 rounds=2 max.viol=5.9e-15 1s
+M=12 corner square  delta=0.6 |C|=0.174  LP=0.5764  1-Phi=0.5775  delta(1-|C|)=0.4958 constraints=6912 rounds=3 max.viol=3.3e-16 1s
+M=12 centred disc   delta=0.3 |C|=0.306  LP=0.2250  1-Phi=0.2503  delta(1-|C|)=0.2083 constraints=21504 rounds=4 max.viol=2.4e-10 2s
+M=12 centred disc   delta=0.6 |C|=0.306  LP=0.4389  1-Phi=0.4647  delta(1-|C|)=0.4167 constraints=21504 rounds=4 max.viol=2.1e-10 2s
+M=12 strip          delta=0.3 |C|=0.250  LP=0.2250  1-Phi=0.2775  delta(1-|C|)=0.2250 constraints=9216 rounds=5 max.viol=2.2e-09 4s
+M=12 strip          delta=0.6 |C|=0.250  LP=0.4500  1-Phi=0.5100  delta(1-|C|)=0.4500 constraints=9216 rounds=4 max.viol=3.5e-09 4s
+M=12 two pieces     delta=0.3 |C|=0.201  LP=0.2396  1-Phi=0.3034  delta(1-|C|)=0.2396 constraints=9984 rounds=4 max.viol=9.3e-08 1s
+M=12 two pieces     delta=0.6 |C|=0.201  LP=0.4792  1-Phi=0.5521  delta(1-|C|)=0.4792 constraints=9984 rounds=6 max.viol=8.7e-08 2s
+M=12 side piece     delta=0.3 |C|=0.111  LP=0.3083  1-Phi=0.3600  delta(1-|C|)=0.2667 constraints=7680 rounds=4 max.viol=4.8e-11 1s
+M=12 side piece     delta=0.6 |C|=0.111  LP=0.5889  1-Phi=0.6400  delta(1-|C|)=0.5333 constraints=7680 rounds=4 max.viol=1.4e-09 1s
+M=20 corner square  delta=0.3 |C|=0.160  LP=0.3270  1-Phi=0.3276  delta(1-|C|)=0.2520 constraints=28800 rounds=4 max.viol=3.9e-16 4s
+M=20 corner square  delta=0.6 |C|=0.160  LP=0.5900  1-Phi=0.5904  delta(1-|C|)=0.5040 constraints=28800 rounds=2 max.viol=5.2e-11 3s
+M=20 centred disc   delta=0.3 |C|=0.280  LP=0.2480  1-Phi=0.2626  delta(1-|C|)=0.2160 constraints=84480 rounds=6 max.viol=8.0e-08 11s
+M=20 centred disc   delta=0.6 |C|=0.280  LP=0.4680  1-Phi=0.4852  delta(1-|C|)=0.4320 constraints=84480 rounds=10 max.viol=9.2e-08 12s
+(run for M=20 stopped after four cases)

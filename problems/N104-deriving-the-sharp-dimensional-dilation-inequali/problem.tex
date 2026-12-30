@@ -38,21 +38,22 @@ Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. J. Math. Sci
 826--839, DOI 10.1007/s10958-008-9100-9; no arXiv version. Location: \S1 (Introduction), pp.~54--55 of the Zapiski
 version, the sentence after (1.3) \cite{BN07}.\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partially solved: for $n=1$ the answer is yes; for $n\ge2$ it is no for a precise class of derivations, and derivations outside of this class are not excluded.
-Both inequalities are theorems, so the question is about a method.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: a remark about a method, answered in a precise sense and not by a bare ``yes'' or ``no''. One can go from (1.1) to (1.3), for all convex bodies in all dimensions, already from (1.1) for discs in the plane. But (1.1) then gives no more than the definition of $A_\delta$, averaged over segments, and it can be left out of the proof; the exponent $1/n$ comes from a statement about $K$ and a part $C$ of $A_\delta$ that is proved with the Brunn--Minkowski inequality. This is no accident: every bound $|K\setminus A|\le c$ that holds for all $A$ with $C\subset A_\delta$ follows from such an average and from $C\subset A$. The source asks no precise question, so the label is a judgment; three independent readers voted for it (3 of 3).
 
 \smallskip\noindent
-\emph{For $n=1$} a change of scale leads from (1.1) to (1.3).
+Bobkov and Nazarov write about the way from the dimension-free inequality (1.1) to the sharp inequality (1.3): ``it is not clear whether one can go in the opposit direction''. Both inequalities are theorems, so the question is about a method. The results on this sheet are the following.
 
 \smallskip\noindent
-\emph{For $n\ge2$} we take a sector $K$ of a ball and a smaller sector $C$, and we ask for derivations of (1.3) for all $A$ with $C\subset A_\delta$; since (1.3) is claimed for all sets, one such pair is enough. We allow applications of (1.1), or of its form (1.2)
-for log-concave measures, to other convex sets and measures in any dimension, to preimages of $A$ under affine maps, with sets added outside of $K$, and with other values of $\delta$; the definition of $A_\delta$ may be used to find points of the new cores. A finite family of such applications that is fixed before $A$ is never enough, even
-if several affine copies of $A$ are used in one application (Theorem~B). Applications with one copy of $A$, also infinitely many, and also if they are chosen after $A$ as in the step that works for the Brunn--Minkowski inequality, are enough only if, on a given ball, some of them look like measures
-near a segment, or if values of $\delta$ close to $0$ are used and a part of the outside of $K$ is left out (Theorem~A(b)). Applications to segments are enough (Theorem~A(a)), and then one segment that is chosen after $A$ suffices; this is in essence the known proof by localization.
+\emph{A derivation exists.} The inequality (1.3), for all convex bodies in all dimensions, follows from (1.1), even from (1.1) for discs in the plane (Theorem~\ref{t:main}). One fixes a compact part $C$ of $A_\delta$. Then there are maps from large discs to $K$, which depend only on $K$, $C$ and $\delta$, such that (1.1), applied to preimages of $A$ (slightly changed, with a disc added), gives (1.3) in the limit, together with $C\subset A$ and Theorem~\ref{t:pair}.
 
 \smallskip\noindent
-\emph{What is not covered:} cores that are chosen after $A$ (one set of core points has to serve for all $A$ with $C\subset A_\delta$; for cores that depend on $A$ the method fails), sets that are built from $A$ in another way (for example unions of preimages, or preimages under maps that are not affine),
-and applications with several copies of $A$ in infinite families or chosen after $A$. If the core points may be chosen after $A$ and a map that is not affine is allowed, then (1.3) can be derived for this pair, by the insertion of a ball at the apex of $K$. The full list and this derivation are in Section~\ref{sec:prog}. Earlier results on this sheet: the formal properties of $A\mapsto A_\delta$ alone do not suffice (Theorem~\ref{t:sharp}), and one further property suffices for a whole class of operations (Theorem~\ref{t:impl}).
+\emph{What (1.1) contributes to it, and what not.} In this derivation (1.1) gives only an average of the definition of $A_\delta$ over segments that start in $C$. This average is also an immediate consequence of the definition. So (1.1) can be left out of the proof. The exponent $1/n$ does not come from (1.1). It comes from a statement about $K$ and $C$ alone, in which $A$ does not occur (Theorem~\ref{t:pair}); this statement is proved with the Brunn--Minkowski inequality and a decomposition into segments, as in the known proofs of (1.3).
+
+\smallskip\noindent
+\emph{Every bound of this kind is an average of the definition.} Let $C$ be a compact subset of $K$. Every bound $|K\setminus A|\le c$ that holds for all $A$ with $C\subset A_\delta$ follows from one average of the definition over segments that start in $C$ and from $C\subset A$ (Theorem~\ref{t:dual}). So (1.1) is never needed for a bound of this kind. This is a statement about the bounds, not about the possible ways to prove them.
+
+\smallskip\noindent
+\emph{Earlier results} are in Section~\ref{sec:old}: formal properties of the operation $A\mapsto A_\delta$ do not suffice for a derivation; applications of (1.1) through affine maps do not suffice for $n\ge2$, unless some of them are close to segments (the precise statement is there); for $n=1$ a change of scale suffices. What is answered and what is not is said at the end of Section~\ref{sec:old}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -98,9 +99,8 @@ Brunn--Minkowski inequality $|\lambda X+(1-\lambda)Y|^{1/n}\ge\lambda|X|^{1/n}+(
 multiplicative form $|\lambda X+(1-\lambda)Y|\ge|X|^{\lambda}|Y|^{1-\lambda}$ by homogeneity?
 \end{question*}
 This question is narrower than the printed words, which do not say which ways from (1.1) to (1.3) are meant.
-The main obstruction is that $A_\delta$ is determined by $A$, so there is no obvious free scaling parameter
-playing the role of the rescaling of $X$ and $Y$ in the Brunn--Minkowski argument. (For $n=1$ the length of an inserted interval can play this role,
-see Section~\ref{sec:prog}.)
+The main difficulty is that $A_\delta$ is determined by $A$, so there is no obvious free scaling parameter
+playing the role of the rescaling of $X$ and $Y$ in the Brunn--Minkowski argument. In Theorem~\ref{t:main} the radius $R$ of a disc is such a parameter. But as $R\to\infty$ it only turns the bound $1-(1-X)^\delta$, which (1.1) gives, into $\delta X$; the exponent $1/n$ does not come from it.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -117,239 +117,210 @@ For $\kappa=1/n$ and $\mu$ the normalized Lebesgue measure on $K$ this is (1.3);
 (1.2). A functional form (Theorem~1.2 of \cite{BN07}) holds as well. The proof combines the Lov\'asz--Simonovits
 localization lemma \cite{LS93} with a modification of the one-dimensional argument of \cite{NSV02}.
 \item \textbf{Independent proof.} M.~Fradelizi \cite{Fra09} obtained the same sharp inequalities for $s$-concave
-measures, also by localization.
+measures, also by localization. For $s\le\frac12$ his proof \cite[Section~4]{Fra09} reduces them, with the theorem of Fradelizi and Gu\'edon \cite{FG04}, to measures with a monotone density on segments. Theorem~\ref{t:pair} below is the dual form of this proof.
 \item \textbf{Extensions.} Klartag's needle decomposition \cite{Kla17} gives the dilation inequality on weighted
 Riemannian manifolds with non-negative weighted Ricci curvature; Tsuji \cite{Tsu21} extends the sharp dilation
 inequalities to lower curvature bounds $\mathrm{Ric}_N\ge K$, and Tsuji \cite{Tsu24} studies analytic aspects of the
 dilation inequality for symmetric convex sets. None of these papers discusses deriving (1.3) from (1.1).
-\item \textbf{Why UNCLEAR.} The question is methodological. For the one operation $A\mapsto A_\delta$ it has no definite yes/no content, because both inequalities are
-proved; Theorems~A and~B and Theorem~\ref{t:impl} are precise versions of it. No later paper that we found discusses such a derivation: the titles of the works citing
-\cite{BN07} and \cite{Fra09} (about 20 and 34, last search in December 2026) were scanned, and \cite{Tsu21,Tsu24} were read.
-\item \textbf{Most recent confirmation of openness:} none found; nobody has restated the question.
+\item \textbf{The content of the question.} The question is about a method. Both inequalities are proved, and the word ``derive'' has no canonical meaning. Theorems~\ref{t:main} and~\ref{t:dual} are precise statements about it. No later paper that we found discusses such a derivation: the titles of the works citing
+\cite{BN07} and \cite{Fra09} (about 20 and 34, last search in December 2026) were scanned, and \cite{Tsu21,Tsu24} were read. A search on 30~December 2026 for a dual form of the dilation inequality (duality, minimax, linear programming, certificate) found none.
+\item \textbf{Later mentions of the question:} none found.
 \end{itemize}
 
-\section{Our progress}\label{sec:prog}
-verified (passed hostile audit and blind reconstruction). Theorems~A and~B are the main results: for $n\ge2$ applications of (1.1) and (1.2) to other bodies and measures through affine maps, within the classes described below, do not give (1.3), unless they are degenerate, for example close to segments. For $n=1$ there is a derivation by a change of scale.
-Theorems~\ref{t:pairs} and \ref{t:sharp} are an obstruction for arguments that use only formal properties of the core, Theorem~\ref{t:ext} gives a sufficient property, and Theorem~\ref{t:impl} is the implication from (1.1) to (1.3) for all operations with this property. Results on special classes of derivations follow at the end.
-
-\medskip
-Fix $\delta\in(0,1)$. We call $A_\delta$ the \emph{core} of $A$ in $K$, and we write (LC) for the inequality $\nu(A)\ge\nu(A_\delta)^\delta$ for all log-concave probability measures
-$\nu$ on open convex sets $K$, in all dimensions. Volume is one of these measures, so (LC) contains (1.1).
-
-\subsection*{\texorpdfstring{$n\ge2$}{n>=2}: through affine maps, other bodies do not help unless they look like segments}
-\emph{The pair.} Let $n\ge1$, $0<s<1$, $u=1-\delta+\delta s$, $0<\theta_0<\pi/2$, and
-\begin{gather*}
-K=\{x\in\R^n:|x|\le1,\ x_1\ge|x|\cos\theta_0\},\qquad C=\{x\in K:|x|\le s\},\\
-A_0=\{x\in K:|x|<u\},\qquad B_0=K\setminus A_0 .
-\end{gather*}
-Let $\mathcal A$ be the family of all Borel sets $A$ with $C\subset A\subset K$ and $|[x,y]\setminus A|\le\delta|x-y|$ for all $x\in C$, $y\in K$. This means $C\subset A_\delta$. The norm is convex, so $A_0\in\mathcal A$. For this pair (1.3) says
-\begin{equation}\label{e:goal}
-|K\setminus A|\le|B_0|\qquad\text{for all }A\in\mathcal A,
+\section{The results}\label{sec:prog}
+Verified (passed hostile audit and blind reconstruction). The step from functions to sets in the proof of Theorem~\ref{t:dual} is a second proof that was found in the audit.
+\subsection*{Notation}
+Let $0<\delta<1$, let $K\subset\R^n$ be a compact convex body, and let $C\subset K$ be compact and not empty. Let $\mathcal A(C)$ be the set of all Borel sets $A\subset K$ with $C\subset A_\delta$. For $J=(x,y)\in C\times K$ let $\mu_J$ be the uniform probability measure on the segment $[x,y]$ (a point mass if $x=y$). A segment that contains $x$ is the union of two segments with the end point $x$. So
+\begin{equation}\label{e:def}
+A\in\mathcal A(C)\quad\Longleftrightarrow\quad\mu_J(K\setminus A)\le\delta\ \text{ for all }J\in C\times K .
 \end{equation}
-and this is sharp.
-
-\emph{Applications of the dimension-free inequality.} An \emph{instance} consists of an open convex set $K'\subset\R^N$ (any $N\ge1$) with a log-concave probability measure $\mu'$; an affine map $P:\R^N\to\R^n$; a Borel set $D'\subset K'$ that does not meet $P^{-1}(K\setminus C)$ (added points);
-a number $\delta'\in(0,1)$; and a Borel set $C'\subset K'$ that lies in the core, with the parameter $\delta'$, of $A'=(K'\cap P^{-1}(A))\cup D'$ for \emph{every} $A\in\mathcal A$. Let $\nu=P_*\mu'$, $M'=K'\setminus(P^{-1}(K)\cup D')$ and $\beta=1-\mu'(C')^{\delta'}-\mu'(M')$. Then (1.2) for $\mu'$, $A'$, $\delta'$ says
-\begin{equation}\label{e:inst}
-\nu(K\setminus A)\le\beta\qquad\text{for all }A\in\mathcal A .
+(For $x=y$ the condition says $x\in A$.) This is the definition of $A_\delta$. Let $m$ be a finite measure on $C\times K$ with the total mass $|m|$, and let $\lambda_m(E)=\int\mu_J(E)\,dm(J)$. Integration of \eqref{e:def} gives
+\begin{equation}\label{e:avg}
+\lambda_m(K\setminus A)\le\delta\,|m|\qquad\text{for all }A\in\mathcal A(C).
 \end{equation}
-The instance is \emph{full} if $M'=\emptyset$, i.e.\ if everything outside of $K$ is added. Let $T$ be a closed ball in $\Omega=\{x\in\operatorname{int}K:s<|x|<u\}$. An instance is \emph{$w$-degenerate on $T$} if $\nu(T\setminus L^w)<w\,\nu(T)$ for some line $L$ with the open $w$-neighbourhood $L^w$,
-or if it is not full and $\delta'<w$.
-
-\begin{theoremA}
-\textup{(a)} The instances with $N=1$, $K'=(-R,1)$, uniform $\mu'$, $P(t)=t\omega$ \textup{(}$|\omega|=1$, $\omega\in K$\textup{)}, $\delta'=\delta$, $D'=C'=(-R,s]$ give \eqref{e:goal} as $R\to\infty$. \textup{(b)} Let $n\ge2$. For every $w>0$ there is $\varepsilon>0$ such that for every $x\in T$ the set
-$A_1=A_0\setminus(T\cap B(x,\varepsilon))$ satisfies $\nu(K\setminus A_1)\le\beta$ for \emph{all} instances that are not $w$-degenerate on $T$. But $|K\setminus A_1|>|B_0|$.
-\end{theoremA}
-So these instances do not even exclude the set $A_1$, however many of them one uses and however one combines them. In (a) the conclusion of (1.1) is $|\{t\in(0,1):t\omega\notin A\}|\le\delta(1-s)$. This is the definition of $\mathcal A$ for $x=s\omega$, $y=\omega$; the exponent $1/n$ comes from the integration over $\omega$.
-
-\emph{Several copies of $A$.} Let now $P_1,\dots,P_m:\R^N\to\R^n$ be affine and $M'\subset K'$ relatively closed. For $B\subset K$ let $Q(B)=M'\cup\bigcup_j(K'\cap P_j^{-1}(B))$, let $A'=K'\setminus Q(K\setminus A)$, and let $C'$ lie in the core of $A'$, with the parameter $\delta'$, for every $A\in\mathcal A$. Then (1.2) says
-$\mu'(Q(K\setminus A))\le\beta^\circ=1-\mu'(C')^{\delta'}$ for all $A\in\mathcal A$.
-\begin{theoremB}
-Let $n\ge2$. For every finite family of such applications \textup{(}any $N$, $m$, $\mu'$, $\delta'$\textup{)} and almost every $x\in\Omega$ there is $\varepsilon>0$ such that $A_1=A_0\setminus B(x,\varepsilon)$ satisfies $\mu'(Q(K\setminus A_1))\le\beta^\circ$ for all members of the family. But $|K\setminus A_1|>|B_0|$.
-\end{theoremB}
-The same holds for finite families of instances \eqref{e:inst}, and if a fixed closed set is added to $A'$, also over $K\setminus C$. For $n=1$ Theorem~B is false: $K'=(-\infty,1)$, $\mu'=e^{t-1}dt$, $D'=C'=(-\infty,s]$, $\delta'=\delta$ is one instance with $\nu(B_0)=\beta$, and $\nu$ has a positive density.
-
-\smallskip\noindent\emph{Outline of the proofs.} \emph{Test sets.} For $x\in\Omega$ let $\hat x=ux/|x|$. For $\rho>0$ there is $\varepsilon>0$ such that the complement of $(B_0\setminus B(\hat x,\rho))\cup B(x,\varepsilon)$ still belongs to $\mathcal A$ (compactness; equality in the triangle inequality occurs only on rays from $0$).
-
-\smallskip\noindent\emph{Theorem~A(b).} It is enough to find $\eta>0$ with $\beta\ge\nu(B_0)+\eta\,\nu(T)$ for all instances that are not $w$-degenerate: by Borell's theorem \cite{Bor75} the normalized measure $\nu$ on $T$ cannot concentrate at a point, so $\nu(T\cap B(x,\varepsilon))\le\eta\,\nu(T)$ for small $\varepsilon$. Suppose that the gap $\beta-\nu(B_0)$ is small
-compared with $\nu(T)$.
-
-(i)~\emph{$\delta'$ bounded from below.} Decompose $\mu'$ into needles with the same share of $C'$ \cite{KLS95,Kla17}. A needle on a line that misses $0$ does not see the removed part of the test set, so its mass on $T$ is bounded by a multiple of its gap. On the other needles let $\varphi$ be the density. On an interval without points of $C'$ and of the complement of $A'_0$ we replace $\varphi$ by
-the exponential function with the same boundary values, normalize, and apply (1.2) again. This gives $\lambda(J_2)\le\sqrt{\lambda(J_1)\lambda(J_3)}+\mathrm{gap}/\delta'$ for intervals $J_1,J_2,J_3$ of equal length with equidistant centres. We sum over the needles. In the limit the measure $\nu$, normalized on $T$, satisfies
-$\nu(S_2)\le\sqrt{\nu(S_1)\nu(S_3)}$ for three pieces of a thin cone with the vertex $0$. But a log-concave density on a space of dimension $m\ge2$ gets the factor $z^{m-1}$ in such cones, and $z_2^2>z_1z_3$ for $z_2=\frac12(z_1+z_3)$. This is a contradiction.
-
-(ii)~\emph{$\delta'\to0$, full instances.} Now the points of $C'$ have a distance of at least the order $1/\delta'$ from $T$. If one could add the ball $B(x,\varepsilon)$ to $B_0$ for many $x\in T$ without losing the core points $C'$, the gap would not be small. So for many $x$ there is a core point $c$ for which the core condition is almost sharp on a segment through $x$. By the test
-sets this segment is almost radial. But seen from $c$, $B_0$ is a curved shell: among the parallel lines that meet $\{|x|<u\}$ those that miss $0$ cross it in longer segments. For two such points $x$ with different directions this gives a contradiction.
-
-\smallskip\noindent\emph{Theorem~B.} If there is equality for $A_0$, all needles are tight and, by the test sets, radial in every copy that is visible over $\Omega$. A decomposition into planes parallel to a suitable direction reduces the claim to dimension two, where the argument in (i) applies.
-
-\smallskip\noindent\emph{What is covered and what is not.} Covered are all dimensions $N$, all log-concave measures, restrictions, enlargements, liftings, all $\delta'$ (with the exception in the definition of $w$-degenerate), instances with one copy of $A$ that are chosen after $A$ (Theorem~A(b)), and products of instances. Theorem~B is about families that are fixed before $A$: if $|K\setminus A|>|B_0|$, then one instance of Theorem~A(a), with $\omega$ and $R$ that depend on $A$, already gives a contradiction. The definition of $A_\delta$ may be used on all segments, but only to find points
-of $C'$ for all $A\in\mathcal A$ at the same time. Not covered are:
-\begin{itemize}
-\item \emph{cores that depend on $A$}, i.e.\ derivations that use for each $A$ another set $C'(A)$ in the core of $A'$. For such data the bound $\beta\ge\nu(B_0)+\eta\,\nu(T)$ is false; the paper has an example. (With the whole core of $A'$ the conclusion is an inequality between two unknown numbers, which holds for every Borel set, also for $A_1$.)
-\item \emph{sets $A'$ that are built in other ways}: unions of several preimages, sets derived from $A$ such as $A_{\delta_1}$, preimages under maps that are not affine (for one such map see the next paragraph), and, in infinite families, fixed sets that are added over $K\setminus C$;
-\item \emph{infinite families with several copies of $A$} (other than products) and instances of this kind that are chosen after $A$, and infinite families with $\delta'\to0$ that are not full;
-\item derivations that use the definition of $A_\delta$ outside of (1.1) and (1.2). The known proofs of (1.3) are of this kind.
-\end{itemize}
-\smallskip\noindent\emph{A map that is not affine: the insertion of a ball.} Let $\Gamma=\{x\in\R^n:x_1\ge|x|\cos\theta_0\}$ and $A\in\mathcal A$. For $R\ge1$ take $K_R=\{x\in\Gamma:|x|<1+R\}$ and remove from it all $x$ with $|x|>s+R$ and $(|x|-R)x/|x|\in F$, where $F$ is a finite union of small cubes that approximates $K\setminus A$. If $R$ is large, depending on $A$, then the points with $|x|\le s+R$ lie in the core of the new set, with a parameter close to $\delta$. So (1.1) gives in the limit $R\to\infty$ that the mean value over the unit vectors $\omega\in K$ of $|\{r\in(0,1):r\omega\notin A\}|$ is at most $\delta(1-s)$, and \eqref{e:goal} follows by Jensen's inequality. For $n=1$ this is the insertion of a long interval. The core points are known only after $A$ has been chosen, and the map is not affine, so this does not contradict Theorems~A and~B. As for segments, (1.1) says here no more than the definition of the core, averaged over the directions $\omega$. The proof is in the paper (Remark~6.1).
-As far as we can tell, Theorems~A(b) and~B are new. The tools are known: needles \cite{LS93,KLS95,Kla17}, Borell's theorem, and the one-dimensional case of (1.2).
-
-\subsection*{One pair of sets}
-\begin{theorem}\label{t:pairs}
-Let $n\ge1$. \textup{(a)} For all $u\in(0,1)$ and $\varepsilon>0$ there are Borel sets $D\subset A\subset(0,1)^n$ with $|D|=u$ and $|A|\le u^\delta+\varepsilon$ such that
-$\nu(A)\ge\nu(D)^\delta$ for \emph{every} log-concave probability measure $\nu$ on $(0,1)^n$. \textup{(b)} For every bounded open convex set $K\subset\R^n$ and every $\eta>0$ there are
-Borel sets $D\subset A\subset K$ with $|D|>0$ and $|A|\le\eta|K|$ such that $\nu(A)\ge\nu(D)^\delta$ for every log-concave probability measure $\nu$ on $K$.
-\end{theorem}
-So the inequalities (LC) for one pair $(A,A_\delta)$, for all log-concave measures on $K$ together, imply no better lower bound for $|A|$ in terms of $|A_\delta|$ and $|K|$ than (1.1). With
-$D$ in the place of $A_\delta$, (1.3) would give $|A|\ge(\delta u^{1/n}+1-\delta)^n>u^\delta$ in (a) and $|A|\ge(1-\delta)^n|K|$ in (b).
-
-\subsection*{Formal properties of the core are not enough}
-For an open convex set $K\subset\R^n$ and a Borel set $A\subset K$ let $A^\sharp$ be the set of all $x\in A$ such that
+We call \eqref{e:avg} an \emph{average of the definition} over segments that start in $C$. For a finite measure $w$ on $K$ put
 \[
-\nu([y,x)\setminus A)+\nu([x,z])^\delta\le1
+\Lambda_w(m)=\delta\,|m|+(w-\lambda_m)_+(K\setminus C),
 \]
-for all $y,z\in K$ with $x\in[y,z]$ and all log-concave probability measures $\nu$ on the segment $[y,z]$.
-\begin{theorem}\label{t:sharp}
-\textup{(a)} $A_\delta\subset A^\sharp\subset A$, and $A^\sharp$ is universally measurable. \textup{(b)} Like $A\mapsto A_\delta$, the operation $A\mapsto A^\sharp$ commutes with affine bijections and is
-monotone in $A$; $A^\sharp\cap K'\subset(A\cap K')^\sharp$, computed in $K'$, for open convex $K'\subset K$ (restrictions); and
-$\tilde K\cap P^{-1}(A^\sharp)\subset(\tilde K\cap P^{-1}(A))^\sharp$, computed in $\tilde K$, for open convex $\tilde K\subset\R^N$ and affine $P$ with $P(\tilde K)\subset K$ (liftings).
-\textup{(c)} $\nu(A)\ge\nu(A^\sharp)^\delta$ for every log-concave probability measure $\nu$ on $K$, in all dimensions. \textup{(d)} The sets of Theorem~\ref{t:pairs} can be chosen with $D\subset A^\sharp$.
-\end{theorem}
-Hence (1.3) cannot be derived from (1.1) or (LC) by an argument that uses about $A\mapsto A_\delta$ only the properties in (a)--(c), whatever bodies, sets, measures and dimensions it uses and
-however it combines the inequalities: the same argument would apply to $A\mapsto A^\sharp$, for which (1.3) is false in every dimension. The same holds for the inequality (1.5) with any
-$\kappa\in(0,1]$. This excludes a class of arguments. It is not a negative answer to the question, because an argument may also use the definition of the core. Such arguments are the subject of Theorems~A and~B.
-
-\subsection*{A property that is sufficient}
-The core has the following \emph{extension property}.
-\begin{itemize}
-\item[(E)] If $K=(y,z)$ is an interval, $x\in A_\delta$ and $[x,z)\subset A$, then for every $z'>z$ all points of $[x,z')$ belong to $(A\cup[z,z'))_\delta$, computed in $(y,z')$. The mirror image holds as well.
-\end{itemize}
-\begin{theorem}\label{t:ext}
-Let $A\mapsto A^\flat\subset A$ be an operation, defined for open convex sets in all dimensions, with measurable values, that is monotone and compatible with restrictions and liftings as in
-Theorem~\ref{t:sharp}\,\textup{(b)}. Suppose that on bounded intervals $K$ it has the property \textup{(E)}, with $\flat$ in the place of $\delta$, and satisfies $|A|\ge|A^\flat|^\delta|K|^{1-\delta}$. Then $A^\flat\subset A_\delta$ always.
-\end{theorem}
-So $A\mapsto A_\delta$ is the largest operation with these properties. In this sense adding (E) to the properties in Theorem~\ref{t:sharp} is sufficient: every such operation satisfies (LC), and (1.3) if
-$|A^\flat|>0$, because $A_\delta$ does. If (1.3) for $A_\delta$ is quoted here from \cite{BN07}, this is not a derivation of (1.3) from (1.1). Theorem~\ref{t:impl} below is the same implication with a proof that does not quote (1.3).
-
-The operation $A\mapsto A^\sharp$ does not have (E). More precisely, if $x\in A^\sharp$ and $[x,z)\subset A$, then $[x,z)\subset A^\sharp$; what fails is that $x$ stays in the set when the interval is
-prolonged by points of $A$.
-
-\subsection*{The implication from (1.1) to (1.3)}
-\begin{theorem}\label{t:impl}
-Let $A\mapsto A^\flat$ be an operation as in Theorem~\ref{t:ext}: monotone, compatible with restrictions and liftings, with the property \textup{(E)} on bounded intervals, and with
-$|A|\ge|A^\flat|^\delta|K|^{1-\delta}$ for all bounded open intervals $K$ and Borel sets $A\subset K$. Then in every dimension $n\ge1$
-\[
-|A|^{1/n}\ge\delta\,|A^\flat|^{1/n}+(1-\delta)\,|K|^{1/n}
-\]
-for all bounded open convex sets $K\subset\R^n$ and all Borel sets $A\subset K$ with $|A^\flat|>0$. None of the four assumptions can be dropped.
-\end{theorem}
-The operation $A\mapsto A_\delta$ satisfies the four assumptions.
-
-\smallskip\noindent\emph{What this says, and what it does not say.} For $A\mapsto A_\delta$ alone both (1.1) and (1.3) are theorems, so for this operation the implication has no content of its own. The point of
-Theorem~\ref{t:impl} is the implication for a class of operations; $A\mapsto A_\delta$ is its largest member (Theorem~\ref{t:ext}). As a statement Theorem~\ref{t:impl} is not stronger than (1.3) for $A_\delta$: together with
-Theorem~\ref{t:ext} the result of \cite{BN07,Fra09} gives it at once. New are only the proof, which starts from (1.1) for intervals and does not quote (1.3), and the example at the end for monotonicity; that (E) cannot be dropped is Theorem~\ref{t:sharp}. For
-$A^\flat=A_\delta$ Step~1 below gives back the definition of $A_\delta$. Steps~2 and~3 do not use (1.1); in a slightly different form they are Fradelizi's proof of (1.3) by localization \cite[Section~4]{Fra09}. The exponent
-$1/n$ comes from the Brunn--Minkowski inequality in Step~3, and not from the change of scale in Step~1. So for $A\mapsto A_\delta$ and $n\ge2$ this is not a passage from (1.1) to (1.3) like the one between the two forms of the
-Brunn--Minkowski inequality.
-
-\smallskip\noindent\emph{Proof.} Let $\Phi(v)=(\delta v^{1/n}+1-\delta)^n$ for $0\le v\le1$. The claim is $|A|/|K|\ge\Phi(|A^\flat|/|K|)$.
-
-\emph{Step 1: a change of scale.} We show that for all $x\in A^\flat$ and $y\in K$
-\begin{equation}\label{e:seg}
-|[x,y]\setminus A|\le\delta\,|x-y| .
+where $\sigma_+$ is the positive part of a signed measure $\sigma$. If $A\in\mathcal A(C)$, then $C\subset A$, so $K\setminus A\subset K\setminus C$, and \eqref{e:avg} gives
+\begin{equation}\label{e:easy}
+w(K\setminus A)\le\lambda_m(K\setminus A)+(w-\lambda_m)_+(K\setminus A)\le\Lambda_w(m).
 \end{equation}
-Let $h=|x-y|>0$ and $P(t)=y+t(x-y)/h$. For small $\varepsilon>0$ the map $P$ sends $(0,h+\varepsilon)$ into $K$. So $h$ belongs to the $\flat$-set of $(0,h+\varepsilon)\cap P^{-1}(A)$ and, by monotonicity, to that of the
-union $A_1$ of this set and $[h,h+\varepsilon)$. By (E), for every $R>h+\varepsilon$ all points of $[h,R)$ belong to the $\flat$-set of $A_1\cup[h+\varepsilon,R)$ in $(0,R)$. The complement of this set in $(0,R)$ has the length
-$|[x,y]\setminus A|$. Hence (1.1) gives $|[x,y]\setminus A|\le R-(R-h)^\delta R^{1-\delta}=R\bigl(1-(1-\frac hR)^\delta\bigr)$, and this tends to $\delta h$ as $R\to\infty$.
+So every $m$ gives one bound for all $A\in\mathcal A(C)$. It uses an average of the definition and $C\subset A$.
 
-\emph{Step 2: weights on an interval.} Let $J=(\alpha,\beta)$ be a bounded interval, $\ell>0$ an affine function on $J$, and $V$ the measure with the density $\ell^{n-1}$, normalized so that $V(J)=1$. Let $D\subset A\subset J$ be
-Borel sets with $V(D)>0$ that satisfy \eqref{e:seg} for all $x\in D$ and $y\in J$. We claim that $V(A)\ge\Phi(V(D))$. After a reflection $\ell$ is nonincreasing. The function $N(t)=V((t,\beta))$ has a concave $n$-th root,
-because $N$ is a multiple of $\ell^n-\ell(\beta)^n$ and $\lambda\mapsto(\lambda^n-c^n)^{1/n}$ is concave and increasing for $\lambda\ge c\ge0$ (if $\ell$ is constant, $N$ is a multiple of $\beta-t$). By continuity \eqref{e:seg} holds for all $x$ in the closure $F$ of
-$D$ in $J$, so $|F\setminus A|=0$ by Lebesgue's density theorem. Let $(a,b)$ be a component of $J\setminus F$ with $a\in F$. Then $|(a,t)\setminus A|\le\delta(t-a)$ for $a<t<b$. The density of $V$ is nonincreasing, so on $(a,b)$
-it is a mixture of indicator functions of intervals $(a,t)$, and we get $V((a,b)\setminus A)\le\delta V((a,b))$. There is at most one other component, $(\alpha,b)$ with $b=\min F$. For it
-$|(\alpha,b)\setminus A|\le\delta(b-\alpha)$, and since the density is nonincreasing, $V((\alpha,b)\setminus A)\le V((\alpha,\alpha+\delta(b-\alpha)))=1-N(\delta b+(1-\delta)\alpha)$. If this component does not exist, put $b=\alpha$. Let
-$Y=N(b)^{1/n}$ and $Z=V(D)^{1/n}$; then $Z\le Y\le1$. The components with $a\in F$ have together the mass $N(b)-V(F)\le Y^n-Z^n$. We add the bounds and use the concavity of $N^{1/n}$:
+\subsection*{The derivation}
+\begin{theorem}\label{t:main}
+Suppose that (1.1) holds for discs in the plane, for all their Borel subsets and all parameters in $(0,1)$. Then (1.3) holds for all convex bodies $K\subset\R^n$, $n\ge1$, all $\delta\in(0,1)$ and all Borel sets $A\subset K$ with $|A_\delta|>0$.
+\end{theorem}
+Both inequalities are known. The content of the theorem is its proof, which has two parts. The first part is a statement about $K$ and $C$ alone.
+\begin{theorem}\label{t:pair}
+Let $|C|>0$, and let $w$ be the normalized volume on $K$. There is a measure $m$ on $C\times K$, which depends only on $K$, $C$ and $\delta$, with
+\begin{equation}\label{e:pair}
+\delta\,|m|+(w-\lambda_m)_+(K\setminus C)\le1-\bigl(\delta\,w(C)^{1/n}+1-\delta\bigr)^n .
+\end{equation}
+\end{theorem}
+The second part says that (1.1) for discs returns every average of the definition. For $\rho>0$ let $D_\rho=\{z\in\R^2:|z|\le\rho\}$.
+\begin{theorem}\label{t:discs}
+\textup{(a)} Let $J_i=(x_i,y_i)\in C\times K$, $p_i>0$, $1\le i\le k$, $\sum p_i=1$. Divide the unit circle into half-open arcs $L_1,\dots,L_k$ of the lengths $2\pi p_i$. For $R\ge1$ let $T_R:D_{R+1}\setminus D_R\to K$ be the map $T_R(z)=x_i+(|z|-R)(y_i-x_i)$ for $z/|z|\in L_i$, and for $A\in\mathcal A(C)$ let $A'_R=D_R\cup T_R^{-1}(A)$. Then \textup{(1.1)} for $D_{R+1}$, $A'_R$ and $\delta$ gives
 \[
-1-V(A)\le1-N(\delta b+(1-\delta)\alpha)+\delta(Y^n-Z^n)\le1-(\delta Y+1-\delta)^n+\delta Y^n-\delta Z^n .
+\sum_ip_i\,\mu_{J_i}(K\setminus A)\le\delta\,(1+\varepsilon_R),\qquad\varepsilon_R\to0\quad(R\to\infty),
 \]
-The function $r\mapsto(\delta r+1-\delta)^n-\delta r^n$ is nondecreasing on $[0,1]$. So we may replace $Y$ by $Z$, and $V(A)\ge(\delta Z+1-\delta)^n=\Phi(V(D))$.
+where $\varepsilon_R$ depends only on $k$, $\delta$ and $R$. \textup{(b)} Let $m\ne0$ be a finite measure on $C\times K$. There are discs $D_{R_j+1}$ and maps $T_j$ as in \textup{(a)}, which depend only on $m$, such that for every $A\in\mathcal A(C)$ the inequality \eqref{e:avg} is obtained in the limit $j\to\infty$ from \textup{(1.1)} for these discs, the preimages under $T_j$ of slightly changed sets $\tilde A$, and parameters slightly larger than $\delta$.
+\end{theorem}
 
-\emph{Step 3: localization.} For $n=1$ the claim follows from Steps~1 and~2 with $\ell=1$, if $D\subset A^\flat$ is a Borel set of full measure in $A^\flat$. Let $n\ge2$, let $\mu$ be the normalized volume on $K$, and suppose that $\mu(A)<\Phi(\mu(A^\flat))$. By regularity there are a compact set $D\subset A^\flat$ and an
-open set $U$ with $A\subset U\subset K$ such that $w=\mu(D)>0$ and $\mu(U)<\Phi(w)$. The measure $\mu$ is $\frac1n$-concave by the Brunn--Minkowski inequality. We use the localization theorem of Fradelizi and Gu\'edon \cite[Theorem~2]{FG04} for
-$\frac1n$-concave probability measures $\nu$ on the closure of $K$ with the constraint $\int(\mathbf 1_D-w)\,d\nu\ge0$ and the functional $\nu\mapsto-\nu(U)$; both are upper semicontinuous, because $D$ is compact and $U$ is open. It gives a measure $\nu$ with
-$\nu(U)\le\mu(U)<\Phi(w)\le1$ that is either a point mass at a point of $D$, or lives on a segment $[a,b]$, has there a density $\ell^{n-1}$ with an affine function $\ell>0$ on $(a,b)$, and satisfies $\nu(D)=w$. The first case is impossible, because $D\subset U$. In the
-second case $[a,b]$ contains a point of the open convex set $K$, and $a,b$ lie in its closure; so $(a,b)\subset K$. By \eqref{e:seg}, applied in $K$, the sets $D\cap(a,b)$ and $A\cap(a,b)$ satisfy the assumptions of Step~2, and $\nu$ has no atoms. Hence
-$\nu(U)\ge\nu(A)\ge\Phi(w)$, a contradiction.
+\noindent\emph{Proof of Theorem~\ref{t:main}.} The set $A_\delta$ is measurable, because $A\setminus A_\delta$ is the projection of a Borel set. Let $C\subset A_\delta$ be compact with $|C|>0$; so $A\in\mathcal A(C)$. Take $m$ from Theorem~\ref{t:pair}. By Theorem~\ref{t:discs}\,(b), (1.1) for discs gives $\lambda_m(K\setminus A)\le\delta|m|$. With \eqref{e:easy} and \eqref{e:pair} we get
+\[
+\frac{|K\setminus A|}{|K|}\le\Lambda_w(m)\le1-\Bigl(\delta\Bigl(\frac{|C|}{|K|}\Bigr)^{1/n}+1-\delta\Bigr)^n,
+\]
+that is, $|A|^{1/n}\ge\delta|C|^{1/n}+(1-\delta)|K|^{1/n}$. Now let $|C|\to|A_\delta|$.\hfill$\square$
 
-\emph{The assumptions are needed.} Without the inequality on intervals: $A^\flat=A$. Without the compatibility with affine maps: $A^\flat=A_\delta$ for $n=1$ and $A^\flat=A$ for $n\ge2$. Without (E): the operation $\sharp$ of Theorem~\ref{t:sharp}. Without
-monotonicity: let $A^\flat=A^\sharp$ if every line $L$ that meets $K$ satisfies $L\cap K\subset A$ or $L\cap A$ has empty interior in $L$, and let $A^\flat=A_\delta$ otherwise. If $A\subset(0,1)^n$ violates (1.3) for $\sharp$, then the set of all points of $A$
-without a rational coordinate violates (1.3) for $\flat$.\hfill$\square$
+\smallskip\noindent\emph{What (1.1) does in this proof.} It is used once, for the inequality $\lambda_m(K\setminus A)\le\delta|m|$. But this is \eqref{e:avg}, which follows at once from the definition of $A_\delta$. So the proof remains complete if one leaves out Theorem~\ref{t:discs} and (1.1). The exponent $1/n$ comes from Theorem~\ref{t:pair}, that is, from the Brunn--Minkowski inequality and the reduction to segments (localization \cite{LS93,KLS95,FG04}) of the known proofs \cite{BN07,Fra09}.
 
-\subsection*{The case $n=1$}
-Here (1.3) for $A_\delta$ says that $|K\setminus A|\le\delta|K\setminus A_\delta|$ if $A_\delta\ne\emptyset$. It can be derived from (1.1) by a change of scale. Cut the interval $K$ at a point $x_0\in A_\delta$ and insert an
-interval of length $R$ that belongs to the new set. Then the inserted points and the (shifted) points of $A_\delta$ belong to the new core: if a segment $\Delta$ contains such a point, then the part of $\Delta$ outside
-the new set is the part outside $A$ of a segment of $K$ that is not longer than $\Delta$ and contains a point of $A_\delta$. So (1.1) for the new set gives
+\subsection*{Every bound of this kind is an average of the definition}
+\begin{theorem}\label{t:dual}
+For every finite measure $w$ on $K$
+\[
+\sup\{w(K\setminus A):A\in\mathcal A(C)\}=\min_m\Lambda_w(m),
+\]
+where $m$ runs through all finite measures on $C\times K$; the minimum is attained. So for $c\ge0$ the following are equivalent: \textup{(i)} $w(K\setminus A)\le c$ for all $A\in\mathcal A(C)$; \textup{(ii)} there is a measure $m$ on $C\times K$ with $\delta|m|+(w-\lambda_m)_+(K\setminus C)\le c$.
+\end{theorem}
+So every true bound of the form (i), however it is proved, follows from one average of the definition over segments that start in $C$ and from $C\subset A$, by \eqref{e:easy}. For $w$ the volume and $c=|K|-(\delta|C|^{1/n}+(1-\delta)|K|^{1/n})^n$ the bound (i) is (1.3) with $C$ in the place of $A_\delta$. So (1.3) for all bodies and sets is equivalent to Theorem~\ref{t:pair} for all pairs $(K,C)$, a family of statements in which no set $A$ occurs.
+
+\smallskip\noindent\emph{Consequences for applications of \textup{(1.1)} and \textup{(1.2)}.} Take any application of (1.2) to a log-concave probability measure $\mu'$ on a convex set $K'$ in any dimension and to a set $A'$ whose complement is the preimage of $K\setminus A$ under a Borel map $T$ from a part of $K'$ to $K$ (points may be added to $A'$ or left out). If the measure of the core of $A'$ has a lower bound that is the same for all $A\in\mathcal A(C)$, then the result is a bound $\nu(K\setminus A)\le\beta$ for all $A\in\mathcal A(C)$, with a fixed measure $\nu$, the image of $\mu'$ under $T$, and a fixed number $\beta$.
+By Theorem~\ref{t:dual} it follows from an average of the definition and from $C\subset A$. The core points may depend on $A$, and $T$ need not be affine. If several maps are used in one application, then the result is a bound $q(K\setminus A)\le\beta$ with a set function $q$ that is not additive; then for each single $A$ it follows from an average, which depends on $A$. Conversely, by Theorem~\ref{t:discs}, every average \eqref{e:avg} is a result of (1.1) for discs in the plane. So for bounds of the form (i) the inequality (1.1) for discs, the inequality (1.2) for all log-concave measures in all dimensions, and the definition of $A_\delta$ have the same strength.
+
+\smallskip\noindent\emph{What this says, and what it does not say.} Theorem~\ref{t:dual} is about bounds, not about proofs. It does not say that a proof of (1.3) that uses (1.1) must look like the one above, and it excludes no way from (1.1) to (1.3). It says that (1.1) is never needed for a bound of the form (i).
+
+\subsection*{Proof of Theorem~\ref{t:dual}}
+The inequality ``$\le$'' is \eqref{e:easy}. Put $S=C\times K$.
+
+\smallskip\noindent\emph{Step 1: duality for functions.} Let $\mathcal G$ be the set of all continuous $g:K\to[0,1]$ that vanish in a neighbourhood of $C$, and let $v$ be the supremum of $\int g\,dw$ over all $g\in\mathcal G$ with $\int g\,d\mu_J\le\delta$ for all $J\in S$. We show that $\Lambda_w(m)\le v$ for some $m$. Let $b=w(K)/\delta$, and let $\mathcal M$ be the set of all measures $m$ on $S$ with $|m|\le b$. It is convex and weak* compact. For $g\in\mathcal G$, $m\in\mathcal M$ let
+\[
+L(g,m)=\int g\,dw+\int_S\Bigl(\delta-\int g\,d\mu_J\Bigr)dm(J)=\delta\,|m|+\int g\,d(w-\lambda_m).
+\]
+$L$ is affine in $g$, and it is affine and weak* continuous in $m$, because $J\mapsto\int g\,d\mu_J$ is continuous. By the minimax theorem of Kneser and Fan \cite{Kne52,Fan53}, $\min_m\sup_gL(g,m)=\sup_g\min_mL(g,m)$. On the left side $\sup_gL(g,m)=\Lambda_w(m)$, because finite measures are regular and $K\setminus C$ is relatively open. For the right side let $g\in\mathcal G$ and $r=\max(1,\max_J\int g\,d\mu_J/\delta)$. Then $\min_mL(g,m)=\int g\,dw-b\delta(r-1)$, and $\int g\,dw\le rv$, because $g/r$ is admitted in the definition of $v$. As $b\delta=w(K)\ge v$, we get $\min_mL(g,m)\le rv-(r-1)w(K)\le v$. So $\Lambda_w(m)\le v$ for some $m\in\mathcal M$.
+
+\smallskip\noindent\emph{Step 2: from functions to sets.} Let $g$ be admitted in the definition of $v$, let $0<\varepsilon<1$, $g'=(1-\varepsilon)g$, and let $2d>0$ be the distance of the support of $g$ from $C$. Let $\{\cdot\}$ be the fractional part. For $j\ge1$ and $\theta\in[0,1)$ put
+\[
+G_\theta=\bigl\{x\in K:\{j|x|^2+\theta\}<g'(x)\bigr\},\qquad A=K\setminus G_\theta .
+\]
+Then $C\subset A$. We show that for large $j$ the inequality $\mu_J(G_\theta)\le\delta$ holds for all $J\in S$ and all $\theta$. Let $J=(x,y)$. If $|x-y|\le d$, then $g'=0$ on $[x,y]$. Let $|x-y|>d$. Then $\varphi(t)=j|x+t(y-x)|^2+\theta$ is a quadratic polynomial with the leading coefficient $a=j|x-y|^2>jd^2$.
+
+\emph{Claim. If $a\ge1$, then for every interval $I\subset[0,1]$ and $\lambda\in[0,1]$ the length of $\{t\in I:\{\varphi(t)\}<\lambda\}$ differs from $\lambda|I|$ by at most $7a^{-1/3}$.} The set where $|\varphi'|<a^{2/3}$ is an interval of length at most $a^{-1/3}$. The rest of $I$ consists of at most two intervals, on which $\varphi$ is monotone. While $\varphi$ runs there from one integer to the next one, $t$ runs through an interval of length at most $a^{-2/3}$, so $\varphi'$ changes by at most $2a^{1/3}$, and the quotient of the largest and the smallest value of $|\varphi'|$ is at most $1+2a^{-1/3}$. So the share of $\{\varphi\}<\lambda$ in this interval differs from $\lambda$ by at most $2a^{-1/3}$. There remain at most four incomplete intervals, each of length at most $a^{-2/3}$. This proves the claim.
+
+Divide $[0,1]$ into $N$ equal intervals, and let $\omega_N$ be the largest oscillation of $g'$ on subsets of $K$ of diameter at most $\operatorname{diam}(K)/N$. The claim, with $\lambda=\max g'$ on each piece of $[x,y]$, gives
+\[
+\mu_J(G_\theta)\le\int g'\,d\mu_J+\omega_N+7N(jd^2)^{-1/3}\le(1-\varepsilon)\delta+\omega_N+7N(jd^2)^{-1/3}.
+\]
+Choose first $N$ and then $j$ so large that the right side is at most $\delta$. Then $A\in\mathcal A(C)$ for all $\theta$, by \eqref{e:def}. By Fubini's theorem $\int_0^1w(G_\theta)\,d\theta=\int g'\,dw$. So $w(K\setminus A)\ge(1-\varepsilon)\int g\,dw$ for some $\theta$. Hence the supremum in the theorem is at least $v\ge\Lambda_w(m)$, with $m$ from Step~1.\hfill$\square$
+
+\subsection*{Proof of Theorem~\ref{t:pair}}
+We prove more. For $\kappa\le1$ and $0<r\le1$ let $\Phi_\kappa(r)=(\delta r^\kappa+1-\delta)^{1/\kappa}$, $\Phi_0(r)=r^\delta$. \emph{Let $-\infty<\kappa\le\frac12$, or $n=\kappa=1$, and let $w$ be a $\kappa$-concave probability measure on $K$ with $w(C)>0$. Then there is a measure $m$ on $C\times K$ with $\Lambda_w(m)\le1-\Phi_\kappa(w(C))$.} By the Brunn--Minkowski inequality the normalized volume is $\frac1n$-concave. The proof is the dual form of Fradelizi's proof of (1.5) for $\kappa\le\frac12$ \cite[Section~4]{Fra09}: he, too, reduces the inequality with the theorem of \cite{FG04} to measures with a monotone density on segments, and estimates the first gap by $\kappa$-concavity and the other gaps by an integration by parts. New is only that the estimate is written as a measure $m$ that does not depend on $A$.
+
+Let $\Psi(w)=\min_m\Lambda_w(m)$. By the proof of Theorem~\ref{t:dual}, $\Psi(w)$ is the supremum of $\int g\,dw$ over all admitted $g$, that is, all $g\in\mathcal G$ with $\int g\,d\mu_J\le\delta$ for all $J\in S$.
+
+\smallskip\noindent\emph{Step 1: a segment.} Let $\nu$ be a $\kappa$-concave probability measure on a segment in $K$, with a monotone density with respect to length, and let $Z=\nu(C)>0$. Let $u\in[0,l]$ be the length parameter on the segment, chosen such that the density $\psi(u)$ is nonincreasing. Put $N(u)=\nu((u,l])$, let $F$ be the part of $C$ on the segment, $u_0=\min F$ and $Y=N(u_0)$. We choose $m$ in two parts.
+
+\emph{Gaps after $u_0$.} Let $(c,c')$ be a component of $[0,l]\setminus F$ with $c\in F$. There $\psi$ is nonincreasing, so it is a mixture of indicator functions of intervals $(c,h)$. So the restriction of $\nu$ to $(c,c')$ is a mixture of measures $\mu_J$ with segments $J=[c,h]$ that start in $C$. We take it as a part of $\lambda_m$. For all these gaps together this part of $m$ has the mass $Y-Z$.
+
+\emph{The gap before $u_0$.} If $u_0>0$, let $m$ have in addition the mass $u_0\psi(\delta u_0)$ at the segment from $u_0\in F$ to $0$. It gives $\lambda_m$ the constant density $\psi(\delta u_0)$ on $[0,u_0]$. As $\psi$ is nonincreasing,
+\[
+\delta u_0\psi(\delta u_0)+\int_0^{u_0}\bigl(\psi(u)-\psi(\delta u_0)\bigr)_+du=\int_0^{\delta u_0}\psi(u)\,du=1-N(\delta u_0).
+\]
+Together $\Lambda_\nu(m)\le1-N(\delta u_0)+\delta(Y-Z)$. As $(\delta u_0,l]=\delta(u_0,l]+(1-\delta)(0,l]$ and $\nu$ is $\kappa$-concave, $N(\delta u_0)\ge\Phi_\kappa(Y)$. The function $\Phi_\kappa$ is concave with $\Phi_\kappa'(1)=\delta$. So $\Phi_\kappa(r)-\delta r$ is nondecreasing on $(0,1]$, and
+\[
+\Psi(\nu)\le1-\Phi_\kappa(Y)+\delta Y-\delta Z\le1-\Phi_\kappa(Z).
+\]
+If $u_0=0$, then $Y=1$, and $\Lambda_\nu(m)=\delta(1-Z)\le1-\Phi_\kappa(Z)$ for the same reason.
+
+\smallskip\noindent\emph{Step 2: decomposition into segments.} Let $z=w(C)$. If $z=1$, take $m=0$. Let $z<1$. If $n=\kappa=1$, then $w$ is the uniform measure on a segment, and Step~1 applies. Let $\kappa\le\frac12$, and let $\mathcal P$ be the set of all $\kappa$-concave probability measures $\nu$ on $K$ with $\nu(C)\ge z$. It is weak* compact, because the $\kappa$-concave probability measures on $K$ form a weak* compact set \cite{Bor74} and $\nu\mapsto\nu(C)$ is upper semicontinuous. By Choquet's theorem $w=\int\nu\,dP(\nu)$ with a probability measure $P$ on the extreme points of the closed convex hull of $\mathcal P$. By Milman's theorem these belong to $\mathcal P$, so they are extreme points of the convex hull of $\mathcal P$. By the theorem of Fradelizi and Gu\'edon \cite[Theorem~1]{FG04} each of them is a point mass at a point of $C$ or a $\kappa$-concave measure on a segment with a monotone density and $\nu(C)=z$. For an admitted $g$ we have $\int g\,d\nu=0$ in the first case and $\int g\,d\nu\le\Psi(\nu)\le1-\Phi_\kappa(z)$ in the second case. We integrate over $P$ and get $\int g\,dw\le1-\Phi_\kappa(z)$ for all admitted $g$. So $\Psi(w)\le1-\Phi_\kappa(z)$.\hfill$\square$
+
+\smallskip\noindent\emph{Example.} Let $\Gamma$ be a convex cone with the vertex $0$, $K=\{x\in\Gamma:|x|\le1\}$, $C=\{x\in\Gamma:|x|\le s\}$, $0<s<1$, $u=1-\delta+\delta s$, and let $w$ be the volume, not normalized. Then $m=\int(1-s)u^{n-1}\delta_{(s\omega,\omega)}\,d\omega$, over the unit vectors $\omega\in\Gamma$, gives $\Lambda_w(m)=|\{x\in K:|x|\ge u\}|$. This is (1.3) for this pair, with equality for $A=\{x\in K:|x|<u\}$. Only the radial segments from $s\omega$ to $\omega$ are used.
+
+\subsection*{Proof of Theorem~\ref{t:discs}}
+\emph{Part \textup{(a)}.} We look for core points of $A'_R$ in $D_R$. Let $z\in D_R$, $e\in D_{R+1}$, $|e|>R$. Let $e_0$ be the last point of $[z,e]$ in $D_R$, $s=|z-e_0|$, $t=|e-e_0|>0$ and $v=(e-e_0)/t$. The function $\varrho(\tau)=|e_0+\tau v|-R$ is convex, $\varrho(0)=0$ and $0<\varrho\le1$ on $(0,t]$; so it is strictly increasing. Let $\sigma=\langle v,e_0\rangle/R\ge0$. From $|e_0+tv|\le R+1$ and $|e_0-sv|=|z|$ we get
+\begin{equation}\label{e:chord}
+t^2+2Rt\sigma\le2R+1,\qquad 2Rs\sigma=s^2+R^2-|z|^2\ge R(R-|z|).
+\end{equation}
+
+(i) \emph{If $|z|\le R-3/\delta$, then $|[z,e]\setminus A'_R|\le\delta|z-e|$.} By \eqref{e:chord} $s\sigma\ge3/(2\delta)$ and $t\sigma\le3/2$. So $t\le\delta s$, and only the part from $e_0$ to $e$ can lie outside of $A'_R$.
+
+(ii) \emph{If all points $e_0+\tau v$, $0<\tau\le t$, have their directions in one arc $L_i$, then $|[z,e]\setminus A'_R|\le\delta|z-e|$.} Let $E=\{r\in(0,1]:x_i+r(y_i-x_i)\notin A\}$. By \eqref{e:def}, for the segments from $x_i$ to $x_i+h(y_i-x_i)$, we have $|E\cap(0,h]|\le\delta h$ for $0<h\le1$. The inverse function $\tau(\varrho)$ is concave, so its derivative $\tau'$ is nonincreasing, and the sets $\{\tau'>\lambda\}$ are intervals with the left end point $0$. Hence
+\[
+|[z,e]\setminus A'_R|=\int_E\tau'(r)\,dr=\int_0^\infty|E\cap\{\tau'>\lambda\}|\,d\lambda\le\delta\int_0^\infty|\{\tau'>\lambda\}|\,d\lambda=\delta t .
+\]
+
+(iii) \emph{The other points.} Suppose that $|[z,e]\setminus A'_R|>\delta|z-e|$ for some $e$. Then $|z|>R-3/\delta$ by (i). By (ii) there is a point $p\in[e_0,e]$ on the ray through an end point of one of the arcs. Moreover $t>\delta(s+t)$, and $t^2\le2R+1$ by \eqref{e:chord}. So $|z-p|\le s+t<\delta^{-1}(2R+1)^{1/2}$. Hence $z$ lies in the set $Q_R$ of all points with $R-3/\delta<|z|\le R$ that have a distance less than $\delta^{-1}(2R+1)^{1/2}$ from one of the $k$ segments of length $1$ in $D_{R+1}\setminus D_R$ on the rays through the end points of the arcs. This set does not depend on $A$, and for $R\to\infty$ its area is $O(k\delta^{-2}R^{1/2})=o(R)$.
+
+So all points of $D_R\setminus Q_R$ belong to the core of $A'_R$, for all $A\in\mathcal A(C)$ at the same time. Let $X=1-|D_R\setminus Q_R|/|D_{R+1}|$. Then $X\,|D_{R+1}|=\pi(2R+1)+o(R)$ and $X\to0$. By (1.1) and in polar coordinates
+\[
+2\pi R\sum_ip_i\,\mu_{J_i}(K\setminus A)\le|D_{R+1}\setminus A'_R|\le|D_{R+1}|\bigl(1-(1-X)^\delta\bigr)\le|D_{R+1}|\,\frac{\delta X}{1-X}=2\pi R\,\delta\,(1+o(1)).
+\]
+
+\emph{Part \textup{(b)}.} Let $|m|=1$. Choose probability measures $m_j$ on $C\times K$ with $k_j<\infty$ atoms that converge weakly to $m$, and radii $R_j$ with $k_jR_j^{-1/2}\to0$. By the proof of (a), $\varepsilon_{R_j}\to0$ for every fixed parameter in $(0,1)$. Let $T_j$ be the map in (a) for $m_j$ and $R_j$. Let $A\in\mathcal A(C)$ and $0<\varepsilon<1-\delta$. Choose a compact set $F\subset K\setminus A$ with $\lambda_m(F)\ge\lambda_m(K\setminus A)-\varepsilon$, and let $F_\eta$ be the set of all points of $K$ at a distance at most $\eta$ from $F$. For $\eta\to0$ these compact sets decrease to $F$, and $\mu_J(F)\le\delta$ for all $J\in C\times K$. As $J\mapsto\mu_J(F_\eta)$ is upper semicontinuous on the compact set $C\times K$, there is an $\eta>0$ with $\mu_J(F_\eta)<\delta+\varepsilon$ for all $J$. So $\tilde A=K\setminus F_\eta$ satisfies \eqref{e:def} with $\delta+\varepsilon$ in the place of $\delta$, and (a) with this parameter gives $\lambda_{m_j}(F_\eta)\le(\delta+\varepsilon)(1+o(1))$ as $j\to\infty$. The measures $\lambda_{m_j}$ converge weakly to $\lambda_m$, and the interior of $F_\eta$ in $K$ contains $F$. Hence $\lambda_m(K\setminus A)-\varepsilon\le\lambda_m(F)\le\liminf_j\lambda_{m_j}(F_\eta)\le\delta+\varepsilon$. Let $\varepsilon\to0$.\hfill$\square$
+
+\smallskip\noindent\emph{Remark.} If all segments $J_i$ are radial segments of a cone, then (a) is the insertion of a ball at the apex of the cone, in the plane instead of $\R^n$. For $n=1$ and one segment one may insert an interval; see Section~\ref{sec:old}.
+
+\section{Earlier results, and what remains open}\label{sec:old}
+The results of this section were found before the theorems of Section~\ref{sec:prog}. The papers named at the end contain complete proofs. We write (LC) for the inequality $\nu(A)\ge\nu(A_\delta)^\delta$ for all log-concave probability measures $\nu$ on open convex sets, in all dimensions; it contains (1.1).
+
+\subsection*{\texorpdfstring{$n=1$}{n=1}: a change of scale}
+Here (1.3) says that $|K\setminus A|\le\delta|K\setminus A_\delta|$ if $A_\delta\ne\emptyset$. Cut the interval $K$ at a point of $A_\delta$ and insert an interval of length $R$ that belongs to the new set. The inserted points and the points of $A_\delta$ belong to the new core. So (1.1) gives
 \[
 |K\setminus A|\le(|K|+R)\Bigl(1-\Bigl(1-\frac{|K\setminus A_\delta|}{|K|+R}\Bigr)^\delta\Bigr)\longrightarrow\delta\,|K\setminus A_\delta|\qquad(R\to\infty).
 \]
-For $n=1$, however, (1.3) is elementary: it also follows directly from the definition. If $x\in A_\delta$, then $|\Delta\setminus A|\le\delta|\Delta|$ for every segment $\Delta\subset K$ with the end point $x$. By
-continuity this holds for all $x$ in the closure $F$ of $A_\delta$ in $K$. So $|F\setminus A|=0$ by Lebesgue's density theorem, and $|J\setminus A|\le\delta|J|$ for every component $J$ of $K\setminus F$; sum over $J$.
+This inequality also follows directly from the definition.
 
-\subsection*{Ideas of the proofs}
-\emph{Theorems~\ref{t:pairs} and \ref{t:sharp}.} Let $n=1$ and $D=(0,u)$. If $T$ has the law Beta$(\delta,1-\delta)$, then $\E[(Ta+(1-T)b)^{-1}]=a^{-\delta}b^{-(1-\delta)}$ for $a,b>0$. For a log-concave function
-$f$ on $(0,1)$ the function $h(x)=x/\int_0^xf$ is convex; this is a case of a theorem of Ball \cite{Bal88,Kla06}. Let $X=Tu+1-T$ and $\alpha(r)=u^\delta\,\E[X^{-1}\mathbf 1_{\{X>r\}}]$. Then $\alpha=1$ on
-$(0,u)$, $\int_0^1\alpha=u^\delta$, and
-\[
-\int_0^1\alpha f=u^\delta\,\E\Bigl[\frac1{h(X)}\Bigr]\ge u^\delta h(u)^{-\delta}h(1)^{-(1-\delta)}=\Bigl(\int_0^uf\Bigr)^{\delta}\Bigl(\int_0^1f\Bigr)^{1-\delta}.
-\]
-A set $A$ is obtained from $\alpha$, taken for a slightly smaller $\delta$, by cutting $(u,1)$ into intervals that accumulate at $u$ and removing from each of them a right part of the proportion $1-\alpha$. A projection to a
-line gives the sets in $\R^n$. For (c) in dimension one we consider the relatively closed set $D_*$ of all $x\in K$ that satisfy the condition in the definition of $A^\sharp$. Every component $J$ of $K\setminus D_*$ satisfies
-$\nu(J\setminus A)\le1-(1-\nu(J))^\delta$: apply the condition at the end points of $J$, after a cut of $J$ in the ratio of the masses on its two sides. The function $v\mapsto1-(1-v)^\delta$ is
-superadditive, so we can sum over $J$. The localization theorem \cite{FG04} gives $n\ge2$.
+\subsection*{\texorpdfstring{$n\ge2$}{n>=2}: affine maps do not suffice, unless they look like segments}
+Let $0<s<1$, $u=1-\delta+\delta s$, $0<\theta_0<\pi/2$, $K=\{x\in\R^n:|x|\le1,\ x_1\ge|x|\cos\theta_0\}$, $C=\{x\in K:|x|\le s\}$, $A_0=\{x\in K:|x|<u\}$, $B_0=K\setminus A_0$ and $\mathcal A=\mathcal A(C)$. For this pair (1.3) says that $|K\setminus A|\le|B_0|$ for all $A\in\mathcal A$, and this is sharp.
 
-\emph{Theorem~\ref{t:ext}.} By Step~1 of the proof of Theorem~\ref{t:impl}, a point $x\in A^\flat$ satisfies \eqref{e:seg} for all $y\in K$. A segment that contains $x$ is the union of two segments with the end point $x$. So $x\in A_\delta$.
+An \emph{instance} consists of a log-concave probability measure $\mu'$ on an open convex set $K'\subset\R^N$ (any $N\ge1$), an affine map $P:\R^N\to\R^n$, a Borel set $D'\subset K'$ that does not meet $P^{-1}(K\setminus C)$ (added points), a number $\delta'\in(0,1)$, and a Borel set $C'\subset K'$ that lies in the core, with the parameter $\delta'$, of $A'=(K'\cap P^{-1}(A))\cup D'$ for every $A\in\mathcal A$. Let $\nu=P_*\mu'$, $M'=K'\setminus(P^{-1}(K)\cup D')$ and $\beta=1-\mu'(C')^{\delta'}-\mu'(M')$. Then (1.2) says $\nu(K\setminus A)\le\beta$ for all $A\in\mathcal A$. Let $T$ be a closed ball in $\Omega=\{x\in\operatorname{int}K:s<|x|<u\}$. The instance is \emph{$w$-degenerate on $T$} if $\nu(T\setminus L^w)<w\,\nu(T)$ for the open $w$-neighbourhood $L^w$ of some line $L$, or if $M'\ne\emptyset$ and $\delta'<w$.
+\begin{theoremA}
+\textup{(a)} The instances on the intervals $(-R,1)$ with $P(t)=t\omega$, $|\omega|=1$, $\omega\in K$, uniform $\mu'$, $\delta'=\delta$ and $D'=C'=(-R,s]$ give $|K\setminus A|\le|B_0|$ as $R\to\infty$. \textup{(b)} Let $n\ge2$. For every $w>0$ there is $\varepsilon>0$ such that for every $x\in T$ the set $A_1=A_0\setminus(T\cap B(x,\varepsilon))$ satisfies $\nu(K\setminus A_1)\le\beta$ for all instances that are not $w$-degenerate on $T$. But $|K\setminus A_1|>|B_0|$.
+\end{theoremA}
+\begin{theoremB}
+Let $n\ge2$. For every finite family of such applications, also with several affine copies of $A$ in one application, there is a set $A_1$ with $|K\setminus A_1|>|B_0|$ that satisfies the conclusions of all members of the family.
+\end{theoremB}
+So applications of (1.1) and (1.2) through affine maps, with one copy of $A$ in each of them and with core points that serve for all $A\in\mathcal A$, give (1.3) for this pair only if some of them look like segments (or use $\delta'$ close to $0$ and leave out a part of the outside of $K$). This does not contradict Theorem~\ref{t:main}: the maps $T_R$ in Theorem~\ref{t:discs} are not affine, and one needs a limit of infinitely many applications. Theorem~A(a) is an average of the definition over radial segments, as in the example after the proof of Theorem~\ref{t:pair}.
 
-As far as we can tell, Theorems~\ref{t:pairs}--\ref{t:ext} are new. For Theorem~\ref{t:impl} see the paragraph after it. The reduction to dimension one by localization goes back to Lov\'asz and Simonovits \cite{LS93} and Kannan, Lov\'asz and Simonovits
-\cite{KLS95}; for (1.3) it was carried out in \cite{BN07} and, with the theorem of \cite{FG04}, in \cite{Fra09}. The summation over the gaps is in \cite{NSV02}, \cite[Section~4]{BN07} and \cite[Section~4]{Fra09}. A second proof of Theorem~\ref{t:impl}, found
-independently in the blind reconstruction, uses the lemma of \cite{LS93,KLS95} for two integrals instead of \cite{FG04}.
-
-\subsection*{Earlier results on special classes of derivations}
-Write $(K_\kappa)$ for $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$ ($\kappa$-concave $\mu$); (1.3) is $(K_{1/n})$ for normalized volume on a convex body in $\R^n$.
+\subsection*{Formal properties of the core do not suffice}
 \begin{itemize}
-\item[(i)] \emph{Liftings.} Applying (LC) to $\tilde K\cap P^{-1}(A)$, for a convex $\tilde K\subset\R^{n+m}$ projecting onto $K$, is the same as applying it to the
-marginal of the lifted measure (the lifting identity is known \cite{BM16}); hence the sharp inequality in all dimensions is equivalent to $(K_{1/N})$
-for all $1/N$-concave measures, and liftings never change $\kappa$.
-\item[(ii)] \emph{A Jensen barrier.} Every derivation that averages instances of (LC) over log-concave pieces of $\mu$ gives at most $\mu(A)\ge\mu(A_\delta)^\delta$, by Jensen's inequality; so no such
-derivation yields $(K_\kappa)$ for any $\kappa>0$. For volume, Theorem~\ref{t:pairs} removes the restriction to averages.
-\item[(iii)] For $\kappa<0$ the gamma mixture $V^{-(m+1)}=\Gamma(m+1)^{-1}\int_0^\infty s^me^{-sV}\,ds$, $m=-1/\kappa$, is lossless at the extremal model,
-but the natural mixture lemma that would turn it into a derivation of $(K_\kappa)$ from (LC) is false: for $m=1$, $V(x)=1+|x|$, $\delta=\frac12$ the
-two sides are $\sqrt2(\pi+2)/8<10/11$. A monotone variant also fails in a high-precision numerical example.
-\item[(iv)] \emph{Certificates on a gap, $\kappa>0$.} The one-dimensional argument needs analytic input only on one boundary gap.
-There, the largest class of linear certificates built from (LC) --- an arbitrary decomposition of $\mu$, chosen after seeing $\mu$, into
-log-concave pieces (each bounded by (LC)), a part with nondecreasing density on the gap and a neutral part --- does not reach $(K_\kappa)$ at the
-extremal model for any $\kappa\in(0,1)$; the optimum is attained, so no limit of certificates works either. As far as we can tell this is new.
-\item[(v)] \emph{Certificates on a gap, $\kappa<0$.} Such certificates reach the target in many cases: a transport decomposition (for tails $G$
-with $(G^{\kappa})'$ log-concave), a lemma combining a monotone part with a remainder, level-splitting certificates, all two-piece profiles on the
-line, and a reduction from intervals to half-lines, which settles the counterexamples to the mixture lemma in (iii). One explicit conjecture
-(``some level splitting always works'', supported by about 2000 numerical configurations) would give the derivation of $(K_\kappa)$, $n=1$.
+\item[(i)] \emph{One pair of sets.} For all $n\ge1$, $u\in(0,1)$ and $\varepsilon>0$ there are Borel sets $D\subset A\subset(0,1)^n$ with $|D|=u$ and $|A|\le u^\delta+\varepsilon$ such that $\nu(A)\ge\nu(D)^\delta$ for \emph{every} log-concave probability measure $\nu$ on $(0,1)^n$. So the inequalities (LC) for one pair $(A,A_\delta)$ imply no better bound for $|A|$ than (1.1).
+\item[(ii)] \emph{An operation with the formal properties of the core.} For an open convex set $K$ and a Borel set $A\subset K$ let $A^\sharp$ be the set of all $x\in A$ with $\nu([y,x)\setminus A)+\nu([x,z])^\delta\le1$ for all $y,z\in K$ with $x\in[y,z]$ and all log-concave probability measures $\nu$ on $[y,z]$. Like $A\mapsto A_\delta$ this operation is monotone and compatible with affine bijections, with restrictions to smaller convex sets and with affine liftings, and it satisfies (LC). But (1.3) with $A^\sharp$ in the place of $A_\delta$ is false in every dimension. So a derivation has to use more about $A_\delta$ than these properties. The proof of Theorem~\ref{t:main} does: it uses the definition in order to find core points.
+\item[(iii)] \emph{One more property suffices.} The core has the extension property: if $K=(y,z)$ is an interval, $x\in A_\delta$ and $[x,z)\subset A$, then for every $z'>z$ all points of $[x,z')$ belong to $(A\cup[z,z'))_\delta$, computed in $(y,z')$; the mirror image holds as well. Every operation that is monotone, compatible with restrictions and liftings, has the extension property and satisfies (1.1) on intervals also satisfies (1.3) in all dimensions, and $A\mapsto A_\delta$ is the largest one. None of these assumptions can be dropped. Here, too, (1.1) only returns the definition of the core, and the exponent $1/n$ comes from localization.
 \end{itemize}
 
-\subsection*{What remains open}
+\subsection*{Special classes of derivations}
+Write $(K_\kappa)$ for the inequality (1.5) for $\kappa$-concave measures.
 \begin{itemize}
-\item For $n\ge2$: derivations of (1.3) from (1.1) or (LC) that are not covered by Theorems~A and~B, in particular with cores that depend on $A$, with sets that are built from $A$ in other ways, or with several copies of $A$, in infinite families or in applications that are chosen after $A$. For them the question is open. The insertion of a ball (see above) is of this kind; it gives (1.3) for the pair of Theorems~A and~B, and for other pairs we do not know such a construction. (The argument is by a reader of the second status vote of 30~December 2026, \texttt{catalog/recheck/panel\_N104\_H.md}; it was checked by one further reader.) By Theorem~\ref{t:sharp} such a derivation must use more about the core than its formal properties. Theorem~\ref{t:impl} is not of this kind: for $A_\delta$ its proof uses (1.1) only to recover the definition of the core.
-\item For $\kappa<0$: the conjecture in (v), which would give a derivation of $(K_\kappa)$ from (LC) for $n=1$. Theorems~\ref{t:pairs} and \ref{t:sharp} say nothing about $\kappa<0$.
+\item[(iv)] Liftings of $K$ to convex sets in higher dimensions never change $\kappa$ (the lifting identity is known \cite{BM16}). A derivation that averages instances of (LC) over log-concave pieces of $\mu$ gives at most $\mu(A)\ge\mu(A_\delta)^\delta$, by Jensen's inequality.
+\item[(v)] On one boundary gap in dimension one, decompositions of $\mu$ into log-concave pieces, a part with nondecreasing density and a neutral part do not reach $(K_\kappa)$ for any $\kappa\in(0,1)$. For $\kappa<0$ they do in many cases. A conjecture, supported by about $2000$ numerical configurations, says that for $\kappa<0$ a splitting by levels always works.
 \end{itemize}
 
-Audit records: \texttt{targets/dilation-self-improvement-2/AUDIT.md} (Theorems~A and~B),\\
-\texttt{targets/dilation-self-improvement/AUDIT.md} (Theorem~\ref{t:impl}),\\
-\texttt{targets/dilation-from-dimension-free-2/AUDIT.md} (Theorems~\ref{t:pairs}--\ref{t:ext}),\\
-\texttt{targets/dilation-lifting/AUDIT.md} (earlier results).\\
+\subsection*{What is answered, and what remains open}
+Theorems~A and~B leave open the derivations outside of their class: with maps that are not affine, with core points that depend on $A$, with several copies of $A$, with infinite families, and with choices that are made after $A$.
+\begin{itemize}
+\item \emph{Answered: is there such a derivation of \textup{(1.3)} for all convex bodies?} Yes, Theorem~\ref{t:main}. It uses maps that are not affine and a limit. The maps, and even the core points, are fixed before $A$ is chosen.
+\item \emph{Answered: what can \textup{(1.1)} and \textup{(1.2)} give in such derivations?} For bounds $w(K\setminus A)\le c$ that hold for all $A\in\mathcal A(C)$ they give the averages of the definition, together with $C\subset A$, and nothing else (Theorem~\ref{t:dual}).
+\item \emph{Answered for $\kappa\le\frac12$: other measures.} The inequality $(K_\kappa)$, also for $\kappa<0$, follows from (1.1) for discs in the same way, with the measure $m$ from the proof of Theorem~\ref{t:pair}. For $\frac12<\kappa<1$ only measures on a line occur. A suitable $m$ exists for them, too, by Theorem~\ref{t:dual} and (1.5), but we have not written down a proof that does not quote (1.5).
+\item \emph{A wish without a precise form, and not a part of the source:} for $n\ge2$, a derivation in which \textup{(1.1)} cannot be replaced by the definition of $A_\delta$, or in which the exponent $1/n$ comes from a change of scale, as for the Brunn--Minkowski inequality, without localization or another proof of Theorem~\ref{t:pair}. Theorem~\ref{t:dual} is about bounds and not about proofs, so it does not exclude such a derivation, and we do not know whether there is one. For affine maps, the change of scale with which the source compares, Theorems~A and~B and the case $n=1$ give the answer.
+\item \emph{Not answered:} the conjecture in (v). It is no longer needed for a derivation of $(K_\kappa)$ with $\kappa<0$, but as a statement about decompositions of $\mu$ it is open.
+\end{itemize}
+
+
+Audit records: \texttt{targets/dilation-averages/AUDIT.md} (Theorems~\ref{t:main}--\ref{t:dual}),\\
+\texttt{targets/dilation-self-improvement-2/AUDIT.md} (Theorems~A and~B),\\
+\texttt{targets/dilation-self-improvement/AUDIT.md} (item (iii)),\\
+\texttt{targets/dilation-from-dimension-free-2/AUDIT.md} (items (i) to (iii)),\\
+\texttt{targets/dilation-lifting/AUDIT.md} (items (iv) and (v)).\\
+Paper with complete proofs of Theorems~\ref{t:main}--\ref{t:dual}: Curated by Paata Ivanisvili, \emph{From the dimension-free dilation inequality to the sharp one: duality and averages over segments} (draft, paper audit pending);\\
+\texttt{paper/dilation-averages/main.pdf}.\\
 Paper with complete proofs of Theorems~A and~B: Curated by Paata Ivanisvili, \emph{On deriving the sharp dilation inequality from the dimension-free one: through affine maps, other bodies do not help unless they look like segments} (version~1.1, 12~pp.; paper final, passed two independent paper audits);\\
 \texttt{paper/dilation-only-segments/main.pdf}.\\
-Paper with complete proofs of Theorems~\ref{t:pairs}--\ref{t:ext} and of the case $n=1$: Curated by Paata Ivanisvili, \emph{From the dimension-free dilation inequality to the sharp one: an
-obstruction and a sufficient property} (version~1.1, 13~pp.; paper final, passed two independent paper audits; it contains Theorem~\ref{t:impl} as well);\\
+Paper with complete proofs of items (i) to (iii) and of the case $n=1$: Curated by Paata Ivanisvili, \emph{From the dimension-free dilation inequality to the sharp one: an
+obstruction and a sufficient property} (version~1.1, 13~pp.; paper final, passed two independent paper audits);\\
 \texttt{paper/dilation-from-dimension-free/main.pdf}.\\
-Paper on the earlier results: Curated by Paata Ivanisvili, \emph{Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and
+Paper on items (iv) and (v): Curated by Paata Ivanisvili, \emph{Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and
 gap certificates}, 21~pp.\ (paper final, passed two independent paper audits); \\
 \texttt{paper/dilation-lifting/main.pdf}.
 
@@ -357,19 +328,19 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 \begin{thebibliography}{NSV02}
-\bibitem[Bal88]{Bal88} K.~Ball, \emph{Logarithmically concave functions and sections of convex sets in $\R^n$}, Studia Math.\ \textbf{88} (1988), 69--84 (even functions).
 \bibitem[BM16]{BM16} S.~G.~Bobkov, J.~Melbourne, \emph{Hyperbolic measures on infinite dimensional spaces}, Probab.\ Surv.\ \textbf{13} (2016),
 57--88, Lemma~A.3.
 \bibitem[BN07]{BN07} S.~G.~Bobkov, F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of
 convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. J. Math. Sci. (N.Y.) \textbf{152}
 (2008), no.~6, 826--839, DOI 10.1007/s10958-008-9100-9.
-\bibitem[Bor75]{Bor75} C.~Borell, \emph{Convex set functions in $d$-space}, Period.\ Math.\ Hungar.\ \textbf{6} (1975), no.~2, 111--136.
+\bibitem[Bor74]{Bor74} C.~Borell, \emph{Convex measures on locally convex spaces}, Ark.\ Mat.\ \textbf{12} (1974), 239--252, Theorem~2.2 (quoted here from \cite{FG04}).
+\bibitem[Fan53]{Fan53} K.~Fan, \emph{Minimax theorems}, Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{39} (1953), 42--47.
 \bibitem[FG04]{FG04} M.~Fradelizi, O.~Gu\'edon, \emph{The extreme points of subsets of $s$-concave probabilities and a geometric localization theorem}, Discrete
 Comput.\ Geom.\ \textbf{31} (2004), no.~2, 327--335.
 \bibitem[Fra09]{Fra09} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets
 and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090, DOI 10.1214/EJP.v14-695.
 \bibitem[KLS95]{KLS95} R.~Kannan, L.~Lov\'asz, M.~Simonovits, \emph{Isoperimetric problems for convex bodies and a localization lemma}, Discrete Comput.\ Geom.\ \textbf{13} (1995), no.~3--4, 541--559.
-\bibitem[Kla06]{Kla06} B.~Klartag, \emph{On convex perturbations with a bounded isotropic constant}, Geom.\ Funct.\ Anal.\ \textbf{16} (2006), 1274--1290 (functions that are not even).
+\bibitem[Kne52]{Kne52} H.~Kneser, \emph{Sur un th\'eor\`eme fondamental de la th\'eorie des jeux}, C.~R.\ Acad.\ Sci.\ Paris \textbf{234} (1952), 2418--2420.
 \bibitem[Kla17]{Kla17} B.~Klartag, \emph{Needle decompositions in Riemannian geometry}, Mem. Amer. Math. Soc.
 \textbf{249} (2017), no.~1180, DOI 10.1090/memo/1180; arXiv:1408.6322.
 \bibitem[LS93]{LS93} L.~Lov\'asz, M.~Simonovits, \emph{Random walks in a convex body and an improved volume algorithm},
