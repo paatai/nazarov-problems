@@ -56,3 +56,5 @@ Sheet N129: Section 3.3, item (j); Section 3.4; Section 3.5 (table and short pro
 ## Recorded
 
 30 December 2026, 10:59 PT. This folder was published in commit c88f35cd7 (10:39 PT). Entered: `problems.yaml` (N129), `catalog/openness/E1_uncertainty.md` (P004-Q5), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N129 stays **partial**, literature status STILL OPEN; no count changed.
+
+Added at 12:42 PT: Section 12 of the paper is final since commit 1a1aed1d1 (12:40 PT). Both paper auditors derived S1 to S4 again, also S2 for unions with different periods. Entered: `problems.yaml` (N129), `catalog/openness/E1_uncertainty.md` (P004-Q5), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N129 stays **partial**; no count changed.

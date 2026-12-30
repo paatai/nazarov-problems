@@ -61,6 +61,8 @@ Two remarks of the blind reader are not carried out because no statement needs t
 Short search of the hostile auditor on 30 December 2026: no quantitative theorem with two conditions on half-lines outside of this project. New as far as we can tell. To be credited: the question and the theorem on sets of finite measure (F. L. Nazarov 1993); the corner induction and the question of critical chains (`one-sided-distribution-4B`); the theorem on few dyadic intervals (`one-sided-distribution-3`); N134. The auditor compares the method with the rigidity of crystalline measures (N. Lev, A. Olevskii 2015, 2017).
 
 ## 6. Paper: not now
+*(Out of date since 12:33 PT, 30 December 2026: `paper/one-sided-uncertainty-critical-distances`, final, contains all five texts except Corollary G.)*
+
 No section in an existing paper: Theorem I needs the theorem on few dyadic intervals, which is in no paper, and Corollary G needs the corner induction of `paper/one-sided-uncertainty-square-root`; the two final papers on two conditions in distribution are complete in themselves. The constructor is still working on clusters. If this work ends without a stronger theorem, one new paper is the right form (third part of the series, about 20 pages by my estimate): Theorem H (self-contained), the theorem on few dyadic intervals in the form proved by the blind reader of `one-sided-distribution-3`, Theorem I, Corollary G.
 
 ## 7. Files
@@ -210,3 +212,5 @@ Paper: `paper/one-sided-uncertainty-critical-distances` (final, version 1.0, 23 
 ## Recorded (third, fourth and fifth text)
 
 30 December 2026, 11:41 PT. The third text (Section 8) was published in commit b7457d953 (11:20 PT), the fourth and the fifth text (Section 9) in commit 7d1c342ae (11:37 PT). Entered: `problems.yaml` (N130; its target stays `one-sided-distribution-4B`), `catalog/openness/E1_uncertainty.md` (P004-Q6, two lines), `catalog/recheck/LOG.md` and `PROGRESS.md` (two entries each), `STATE.md`, and dated notes in `../one-sided-distribution-4B/AUDIT.md` and `paper/one-sided-uncertainty-square-root/STATUS.md`. N130 stays **partial**, literature status STILL OPEN; no count changed.
+
+Added at 12:42 PT: the paper `one-sided-uncertainty-critical-distances` is final since commit a62359632 (12:33 PT; version 1.0, two independent paper audits). It proves the additions D1 (no condition on X) and R+ of the auditor and the smaller window, which the blind reader of the third text had found; so both paper auditors have checked these three points, too. Step T still has no independent second proof. Entered: `problems.yaml` (N130), `catalog/openness/E1_uncertainty.md` (P004-Q6), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N130 stays **partial**; no count changed.

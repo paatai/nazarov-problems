@@ -51,7 +51,7 @@ Neither report found a gap or a wrong inequality. Level 2 means that the blind r
 | 4. The exponent 1/17 in place of 1/21 (needs a stronger form of the Remez inequality for thin sets) | not used, not checked by a second reader |
 | Point B: with an elementary inequality in place of the local theorem of N133 the exponent is 1/28 | not used, not checked by a second reader |
 
-So additions 1, 2 and 3 have been read by two people (the auditor, who found them, and the integrator). The two audits of the paper will be the third and the fourth reading.
+So additions 1, 2 and 3 have been read by two people (the auditor, who found them, and the integrator). The two audits of the paper (30 December 2026) were the third and the fourth reading; no gap was found.
 
 ## Where the new section of the paper differs from the audited text
 
@@ -92,3 +92,5 @@ The powers 21, 14 and 8 are the result of the bookkeeping; nobody tried to impro
 ## Recorded
 
 30 December 2026, 12:20 PT. Published in commit 598a0bada (12:14 PT). Entered: `problems.yaml` (N234: `our_status`, `short_title`, one keyword; its target stays `small-exceptional-sets`, and its date stays the time of the solution), `catalog/openness/W001_unsolved_page.md` (W001-Q6), `catalog/openness/E1_uncertainty.md` (P017), `../small-exceptional-sets/AUDIT.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N234 stays **solved**; no count changed.
+
+Added at 12:42 PT: version 2 of the paper is final since commit a0a675238 (12:35 PT; two independent paper audits, both with every line of Section 9 derived again). Entered: `problems.yaml` (N234, state of the paper), `catalog/openness/W001_unsolved_page.md` (W001-Q6), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N234 stays **solved**; no count changed.
