@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+beta=2.5000 gamma=5.0000 lambda=1.0000 d=0 n=12 r=2 m=0.020: {'blocks': 6, 'integers': 119209, 'automatic': 2, 'words': 762, 'steps': 417548, 'max_paid': 6}
+beta=2.5000 gamma=5.0000 lambda=1.4142 d=3 n=12 r=2 m=0.010: {'blocks': 6, 'integers': 119209, 'automatic': 5, 'words': 18, 'steps': 102586, 'max_paid': 6}
+beta=2.5000 gamma=5.0000 lambda=1.0000 d=7 n=12 r=3 m=0.030: {'blocks': 4, 'integers': 119209, 'automatic': 2, 'words': 60, 'steps': 227798, 'max_paid': 4}
+beta=2.4142 gamma=5.0000 lambda=0.7000 d=2 n=12 r=2 m=0.010: {'blocks': 6, 'integers': 78403, 'automatic': 4, 'words': 58, 'steps': 136256, 'max_paid': 6}
+beta=2.3333 gamma=9.0000 lambda=1.0000 d=5 n=12 r=2 m=0.010: {'blocks': 6, 'integers': 52089, 'automatic': 2, 'words': 964, 'steps': 167244, 'max_paid': 6}
+beta=3.0000 gamma=3.7321 lambda=3.1416 d=1 n=10 r=2 m=0.020: {'blocks': 5, 'integers': 118099, 'automatic': 5, 'words': 3, 'steps': 0, 'max_paid': 5}
+beta=3.0000 gamma=4.0000 lambda=1.0000 d=0 n=10 r=1 m=0.020: {'blocks': 10, 'integers': 118099, 'automatic': 9, 'words': 15, 'steps': 65610, 'max_paid': 10}
+beta=3.0000 gamma=4.0000 lambda=1.0000 d=0 n=10 r=2 m=0.020: {'blocks': 5, 'integers': 118099, 'automatic': 5, 'words': 3, 'steps': 0, 'max_paid': 5}
+beta=4.4142 gamma=5.0000 lambda=1.0000 d=4 n=7 r=1 m=0.020: {'blocks': 7, 'integers': 65313, 'automatic': 7, 'words': 3, 'steps': 0, 'max_paid': 7}
+beta=2.5000 gamma=5.0000 lambda=1.0000 d=0 n=12 r=1 m=0.001: {'blocks': 12, 'integers': 119209, 'automatic': 3, 'words': 31251, 'steps': 694956, 'max_paid': 12}
+all assertions passed: claim M>m, stage in D(s,U), sum of M <= 2E, number of paid blocks, decoder = encoder, q_a within 2/3, last integer = z, prefix-free

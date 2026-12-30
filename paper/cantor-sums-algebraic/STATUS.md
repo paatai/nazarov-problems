@@ -2,19 +2,54 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/cantor-sums-algebraic
 
-Status: DRAFT, paper audit pending
+Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-Version 0.1, 29 December 2026, 20:23 PT. "Sums of two central Cantor sets with algebraic ratios". 26 pages, 18 references, `amsart`. Problems N189 and N190 (F. Nazarov, Y. Peres, P. Shmerkin, arXiv:0905.3850, Sections 4 and 5; Y. Peres, P. Shmerkin). Both sheets keep the header "partial". Target: `targets/cantor-sums-algebraic`.
+Version 1.0, 29 December 2026, 21:13 PT. "Sums of two central Cantor sets with algebraic ratios". 27 pages, 20 references, `amsart`. Problems N189 and N190 (F. Nazarov, Y. Peres, P. Shmerkin, arXiv:0905.3850, Sections 4 and 5; Y. Peres, P. Shmerkin). Both sheets keep the header "partial". Target: `targets/cantor-sums-algebraic`.
 
 | File | md5 |
 |---|---|
-| `main.tex` (1270 lines) | `1c2e47a92d2391ba98064d3d59bd438e` |
-| `main.pdf` (contains a time stamp, changes with every build) | `e2a542bf63fc3888905ba1d0b41cc081` |
-| `code/check_identities.py` (sanity checks only, not used in the proofs; output in `code/check_identities_output.txt`) | `ed389d78ff0326447e9fea55980971ab` |
+| `main.tex` (1276 lines) | `4f03eab9a501fdea5284e27e055977bc` |
+| `main.pdf` (contains a time stamp, changes with every build) | `7c027219ecbe0182407852e5f9bc3402` |
+| `AUDIT_paper_1.md` (ACCEPT WITH FIXES: 0 fatal, 0 major, 7 minor, 2 cosmetic; programs in `code_audit1/`) | `5a66796f7dff8345edc7a6853326505b` |
+| `AUDIT_paper_2.md` (ACCEPT WITH FIXES: 0 fatal, 0 major, 3 minor, 2 cosmetic; programs in `code_audit2/`) | `d8d84c3bc0bbe63b55276d959fa70939` |
+| audited version (0.1, 29 December 2026, 20:23 PT), `main.tex` | `1c2e47a92d2391ba98064d3d59bd438e` |
+| `code/check_identities.py` (unchanged; sanity checks only, not used in the proofs; output in `code/check_identities_output.txt`) | `ed389d78ff0326447e9fea55980971ab` |
 
-Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs outside the repository; no undefined references, no overfull boxes. No git command that writes was run.
+Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, four runs outside the repository; no undefined references, no overfull boxes. The numbers of all statements, sections and equations are those of version 0.1 (comparison of the label files, 111 labels). No proof is changed. No git command that writes was run.
 
 `code/pressure.cpp` computes the sums Z_{0,n,τ} for five pairs and n ≤ 16 (output in `code/pressure_output.txt`): no growth is visible. This is an illustration only.
+
+## Fixes of the two audits
+
+"1.n" is issue n of audit 1, "2.n" is issue n of audit 2. Lines are those of the new `main.tex` or of the sheet.
+
+| Fix | Where | What |
+|---|---|---|
+| 1.1 | line 86 (p. 1) | what [PS] and [NPS] say about λ = 1: conjecture and two verbatim quotations |
+| 2.2a (also answers 1.2) | line 88 (p. 1) | which set E is meant (the one in the proof of [Sh, Theorem 1.3]); reciprocals of integers named |
+| 2.5 | line 101 (p. 2) | hypotheses on the dimension and on log b/log a added |
+| 2.3a | line 101 (p. 2) | open pairs for the measure of C_a + C_b: thickness line and Pourbarat's neighbourhood taken out |
+| 1.3 | line 103 (p. 2) | null sets for (1/3, 1/4): credit to [H1], [H4] |
+| 1.5 | line 123, Remark 1.3 (p. 2) | [H3, Section 4.2] also uses a second place |
+| 1.8 = 2.4a, 2.4b | lines 136, 137, table (p. 3) | which numbers are Pisot numbers (text of audit 2) |
+| 1.4 | lines 146, 151 (p. 3) | [H1] treats sets of ordinary digits, not arbitrary digits |
+| 2.1a, 2.1b, 2.1c | lines 150, 152 (p. 3), line 365 (p. 8) | the device of the recurrence is credited to Bufetov–Solomyak and Varjú–Yu |
+| 2.1d, 2.1e | lines 1217, 1271 (pp. 26, 27) | references [BS], [VY] |
+| 1.6 | line 155 (p. 3) | almost every λ: classical projection theorem; the dimension of the exceptional set: [ShS] |
+| 2.3b | line 1204, open question 1 (p. 26) | the case near Pourbarat's pair added |
+| 1.7 | sheet N189, lines 69, 122 | as 1.4 |
+| 1.9 | sheet N189, line 72 | as 2.2a |
+| 2.1f, 2.1g | sheet N189, lines 124, 298, 299 | as 2.1a, with the two references |
+| 2.2b | sheet N189, line 266 | which set E is meant |
+| 2.3c, 2.3d | sheet N190, lines 307, 311 | as 2.3a |
+
+Decisions of the merger:
+
+- **Integers in E.** Audit 1 proposed "integers ≥ 3", audit 2 "integers ≥ 2". With the definition of E in the proof ([Iv, (5.1)], sheet N189, subsection A) the number 1/2 belongs to E: take t = 1, then all numbers 2^n are integers. So "≥ 2" is correct for this set and is used in the paper and on the sheet (line 72). The remark in audit 1 that 2 is excluded concerns the statement of the theorem, not this set.
+- The locators in the new references were compared with the arXiv sources: Proposition 5.5 of arXiv:1305.7373 (integer recurrence, growth at a second conjugate) and Lemma 3.1 of arXiv:2004.09358 (all algebraic numbers), with the bibliographic data of the journals.
+- Fix 2.1f: "are older" is changed to "is older" (grammar).
+
+Not applied, because they are optional and stand in one report only. Audit 1, Section 4: items 1–5 (Pisot's argument after Lemma 3.4; B. Solomyak 1997 for almost every pair; the computable number outside E of [Iv]; further papers on one series; the letter q in Theorem EF). Audit 2, "Optional improvements": items 1–5 (Salem's first problem and transcendental elements of E; Nguyen's theorem at algebraic λ; the example in the header of N189; a control for `code/pressure.cpp`; uniformity in λ under (NP)).
 
 ## Results
 
@@ -22,7 +57,7 @@ Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, thre
 - **Theorem 1.2.** The same for the law of X + λY, X = Σω_jβ^{-j}, Y = Σω'_kγ^{-k}, under (Alg) or (NP): the Fourier transform is in L^{p_*} with p_* < 2 that depends only on β and γ.
 - Remark 1.4: table of examples. Remark 11.1: what is needed from λ in the case (Alg). Remark 11.2: the exponents. Section 11: open questions.
 
-What remains open for λ = 1: pairs in the exceptional set E × E of Shmerkin's theorem of which at least one number is transcendental.
+What remains open for λ = 1: absolute continuity for the pairs in the exceptional set E × E of Shmerkin's theorem of which at least one number is transcendental; positive measure of C_a + C_b for those of these pairs with (1/a − 2)(1/b − 2) > 1 that lie outside a neighbourhood of a pair of Pourbarat.
 
 ## Sources (md5)
 
@@ -53,9 +88,11 @@ The scheme is his (integer bases, algebraic λ). The preprint is unrefereed; the
 | Section 8 | 6.6–6.8 | deterministic, shorter |
 | Section 9 | Section 7 | window of stages; Lemma 9.7 new, two endings |
 
+"New" in this table means new with respect to [H1]. For one series the recurrence of the minimal polynomial, Lemma 3.4 (i), (ii) and the idea of (iv) are older: Bufetov and Solomyak (Adv. Math. 2014), Varjú and Yu (Anal. PDE 2022); the paper says so since version 1.0 (fix 2.1).
+
 Credits that the hostile audit asked for: C1 (reserved digits, [H3, Lemma 7.1]) is no longer needed, because the paper uses no digit blocks; [H3] and the two papers of Cheng, Fang, Ma and Zhang are named for the device of the recurrence. C2: [H3] is named for the condition M(θ) > θ (Remark 1.3). C3: pairs with integer powers, for example (√10, 3), at every real λ are credited to [H2] (Section 1.3 and Remark 1.4). C4: all locators in [H1] are those of the PDF of commit c0dc6d1b50.
 
-## Points that a paper auditor should attack
+## Points that a paper auditor should attack (list of the draft; both auditors went through it)
 
 1. **Lemma 5.3** (Subspace Theorem). Is the exceptional set of d really independent of the pair of witnesses? The profile (n, the case, the position of x, the rounded numbers r_iv) must determine all data of Theorem EF. The case n = 2 (splitting of a term). The set S contains the places where q_β, q_γ are not units. The order C_6, C_7, then C_Υ, then C_5.
 2. **Quotation of Theorem EF**: hypothesis (3.1), forms, the description of T by disjoint subsums.
