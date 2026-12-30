@@ -45,7 +45,7 @@
 \keywords{Sparse operators, multilinear singular integrals, multilinear Riesz transforms, $A_p$ weights, sharp exponents}
 
 \begin{abstract}
-Let $\AS$ be the $m$-linear sparse operators, $m\ge2$, and let $R_j^{(i)}$, $1\le i\le m$, $1\le j\le n$, be the components of the $m$-linear Riesz transforms on $\R^n$. We consider all these operators from $L^{mp}(w)\times\dots\times L^{mp}(w)$ to $L^p(w)$, where $1<p<\infty$ and $w\in A_{mp}$, and we ask how much larger than the norms of the operators $R_j^{(i)}$ the norm of a sparse operator can be. Let $N$ be the larger one of the norms of $R_1^{(1)}$ and $R_1^{(2)}$. We prove that $\|\AS\|\le C[w]_{A_{mp}}^{\gamma}N$ with $\gamma=1/(mp+\min(1,p-1))$, and that $\|\AS\|\le CN^{1+1/m}\log(e+N)$. For $n\ge2$ the exponents $\gamma$ and $1+\frac1m$ cannot be lowered, even if $N$ is replaced by the largest norm of $R_1^{(1)},\dots,R_1^{(m)}$. If $N$ is the largest norm of all components $R_j^{(i)}$ and $p\ge2$, then the best exponents are $1/(mp+2)$ and $1+\frac1{m+1}$. So for $p=2$ the largest losses are $[w]_{A_{2m}}^{1/(2m+1)}$ and $[w]_{A_{2m}}^{1/(2m+2)}$. For all components and $p<2$ we have bounds from both sides, and they agree if $mp\ge2+\frac p{p-1}$. The lower bounds are proved for finite families of homogeneous kernels with a common zero or a common symmetry. The question goes back to Lerner and Nazarov, who asked how much information is lost if multilinear Calder\'on--Zygmund operators are replaced by sparse operators.
+Let $\AS$ be the $m$-linear sparse operators, $m\ge2$, and let $R_j^{(i)}$, $1\le i\le m$, $1\le j\le n$, be the components of the $m$-linear Riesz transforms on $\R^n$. We consider all these operators from $L^{mp}(w)\times\dots\times L^{mp}(w)$ to $L^p(w)$, where $1<p<\infty$ and $w\in A_{mp}$, and we ask how much larger than the norms of the operators $R_j^{(i)}$ the norm of a sparse operator can be. Let $N$ be the larger one of the norms of $R_1^{(1)}$ and $R_1^{(2)}$. We prove that $\|\AS\|\le C[w]_{A_{mp}}^{\gamma}N$ with $\gamma=1/(mp+\min(1,p-1))$, and that $\|\AS\|\le CN^{1+1/m}\log(e+N)$. For $n\ge2$ the exponents $\gamma$ and $1+\frac1m$ cannot be lowered, even if $N$ is replaced by the largest norm of $R_1^{(1)},\dots,R_1^{(m)}$. If $N$ is the largest norm of all components $R_j^{(i)}$ and $p\ge2$, then the best exponents are $1/(mp+2)$ and $1+\frac1{m+1}$. So for $p=2$ the best exponents of $[w]_{A_{2m}}$ are $\frac1{2m+1}$ and $\frac1{2m+2}$. For all components and $p<2$ we have bounds from both sides, and they agree if $mp\ge2+\frac p{p-1}$. The lower bounds are proved for finite families of homogeneous kernels with a common zero or a common symmetry. The question goes back to Lerner and Nazarov, who asked how much information is lost if multilinear Calder\'on--Zygmund operators are replaced by sparse operators.
 \end{abstract}
 
 \maketitle
@@ -117,10 +117,10 @@ Let $\gamma_1=\dfrac1{mp+\min(1,p-1)}$, and let $N(w)=\max\bigl(\|R_1^{(1)}\|_w,
 \end{enumerate}
 \end{theorem}
 
-For $p=2$ the exponent is $\gamma_1=\frac1{2m+1}$. By symmetry $R_1^{(1)}$ and $R_1^{(2)}$ can be replaced by any two components $R_j^{(i)}$ and $R_j^{(i')}$ with the same direction $j$ and $i\ne i'$. The second theorem concerns all components together. For $n=1$ it is stronger than Theorem~\ref{t:two}.
+For $p=2$ the exponent is $\gamma_1=\frac1{2m+1}$. By symmetry $R_1^{(1)}$ and $R_1^{(2)}$ can be replaced by any two components $R_j^{(i)}$ and $R_j^{(i')}$ with the same direction $j$ and $i\ne i'$. The second theorem concerns all components together. For $n=1$ it is stronger than Theorem~\ref{t:two}, since only the norms of $R_1^{(1)}$ and $R_1^{(2)}$ are needed then (Remark~\ref{r:few}).
 
 \begin{theorem}\label{t:all}
-Let $s=\max(2,p')$. For every $w\in A_{mp}$ and every $\Lambda$-Carleson family $\cS$ the following holds with $N_2=N_2(w)$.
+Let $s=\max(2,p')$. In \textup{(a)} and \textup{(b)} let $w\in A_{mp}$, let $\cS$ be a $\Lambda$-Carleson family, and let $N_2=N_2(w)$.
 \begin{enumerate}
 \item[(a)] If $p\ge2$, then $\|\AS\|_w\le C\,[w]^{1/(mp+2)}N_2$ and $\|\AS\|_w\le C\,N_2^{1+1/(m+1)}$.
 \item[(b)] If $p<2$, then $\|\AS\|_w\le C\,[w]^{\gamma}N_2$ and $\|\AS\|_w\le C\,N_2^{\beta}$, where
@@ -151,7 +151,7 @@ Let $T_1,\dots,T_M$ be $m$-linear Calder\'on--Zygmund operators in the sense of 
 \]
 \item[(b)] Suppose that there is a unit vector $u$ with $K_i(s_1u,\dots,s_mu)=0$ for all $i$ and all $s_1,\dots,s_m>0$. Then there are such $w_k$ and $\cS_k$ with the exponent $\frac1{mp+1}$ in place of $\frac1{mp+p-1}$.
 \item[(c)] Suppose that there is a unit vector $e$ with $K_i(-e,\dots,-e)=-K_i(e,\dots,e)$ for all $i$; for instance, let all $K_i$ be odd. Then the first statement of Theorem~\ref{t:all}$($c$)$ holds with $N(w_J)$ in place of $N_2(w_J)$.
-\item[(d)] Let $p\le2$, and suppose that there is a unit vector $e$ with $K_i(-\vs_1e,\dots,-\vs_me)=-K_i(\vs_1e,\dots,\vs_me)$ for all $i$ and all signs $\vs_1,\dots,\vs_m\in\{1,-1\}$; for instance, let all $K_i$ be odd. Then the second statement of Theorem~\ref{t:all}$($c$)$ holds with $N(w_J)$ in place of $N_2(w_J)$.
+\item[(d)] Let $p\le2$, and suppose that there is a unit vector $e$ with $K_i(-\vs_1e,\dots,-\vs_me)=-K_i(\vs_1e,\dots,\vs_me)$ for all $i$ and all signs $\vs_1,\dots,\vs_m\in\{1,-1\}$; for instance, let all $K_i$ be odd. Then there are weights $w_J\in A_{mp}$ with $[w_J]\to\infty$ and $2$-Carleson families $\cS_J$ that satisfy the last two inequalities of Theorem~\ref{t:all}$($c$)$ with $N(w_J)$ in place of $N_2(w_J)$.
 \end{enumerate}
 \end{theorem}
 
@@ -173,11 +173,11 @@ for all $w\in A_{mp}$ and all $\Lambda$-Carleson families $\cS$.
 \end{align*}
 So $\gamma(\cT)=\frac1{mp+p'}$ if $mp\ge2+p'$, and $\beta(\cT)=1+\frac1{m-1+p'}$ if $m\ge p'$.
 \end{enumerate}
-The infimum $\gamma(\cT)$ in \textup{(a)}, and all infima in \textup{(b)}, are attained.
+The infimum $\gamma(\cT)$ in \textup{(a)}, all infima in \textup{(b)}, and the infima in the last sentence of \textup{(c)} are attained.
 \end{corollary}
 
 For $p=2$ the exponents are as follows.
-\begin{center}
+\[
 \begin{tabular}{lcc}
 \hline
 $p=2$, $m\ge2$ & exponent of $[w]_{A_{2m}}$ & power of the norm\rule[-1.2ex]{0pt}{3.6ex}\\
@@ -186,31 +186,31 @@ $R_1^{(1)},\dots,R_1^{(m)}$, $n\ge2$ & $\frac1{2m+1}$ & $1+\frac1m$\rule{0pt}{2.
 all components $R_j^{(i)}$, $n\ge1$ & $\frac1{2m+2}$ & $1+\frac1{m+1}$\rule[-1.4ex]{0pt}{4ex}\\
 \hline
 \end{tabular}
-\end{center}
-For $m=1$ the same formulas give $\frac13$, $2$ and $\frac14$, $\frac32$. These are the known values for finite families of linear operators that characterize $H^1$, in the first case if the kernels have common zeros and the set of these zeros has measure zero, in the second case if there are no common zeros \cite[Corollary~3]{OW}. For one Riesz transform in dimension $n\ge2$, which does not characterize $H^1$, the best exponent of $[w]_{A_2}$ is $\frac12$. For $m\ge2$ there is no such third case in Theorem~\ref{t:two}: two components in one direction do as well as a family that characterizes $H^1$ does for $m=1$.
+\]
+For $m=1$ the same formulas give $\frac13$, $2$ and $\frac14$, $\frac32$. These are the known values for finite families of linear operators that characterize $H^1$, in the first case if the kernels have common zeros and the set of these zeros has measure zero, in the second case if there are no common zeros \cite[Theorems~1 and~2, Corollary~3]{OW}. For one Riesz transform in dimension $n\ge2$, which does not characterize $H^1$, the best exponent of $[w]_{A_2}$ is $\frac12$. For $m\ge2$ there is no such third case in Theorem~\ref{t:two}: two components in one direction do as well as a family that characterizes $H^1$ does for $m=1$.
 
 \subsection{Comparison with the literature}\label{ss:known}
-\emph{Bounds in terms of the weight.} For multiple weights $\vec w=(w_1,\dots,w_m)$ and $\frac1p=\frac1{p_1}+\dots+\frac1{p_m}$ let $[\vec w]$ be the joint characteristic. In our case, $w_1=\dots=w_m=w$ and $p_1=\dots=p_m=mp$, it is equal to $[w]_{A_{mp}}$. Li, Moen and Sun \cite[Theorems~1.4 and~3.2]{LMS} proved that $\|\AS\|\le C[\vec w]^{\max(1,p_1'/p,\dots,p_m'/p)}$, and that for $p\ge1$ this power is the best one also for the $m$-linear Riesz transforms (the examples are written out for $m=2$). Earlier results of this kind are due to Dami\'an, Lerner and P\'erez \cite{DLP}, and for Calder\'on--Zygmund operators and $p<1$ see \cite[Theorem~17.1]{LN} and \cite[Theorem~B]{CAR}. In our case the power is $\max(1,\frac m{mp-1})$. So the best power of the characteristic is the same for the sparse operators and for the $m$-linear Riesz transforms. This does not contradict our theorems. We compare the norms of the operators for the same weight, and for some weights both norms are much smaller than the bound. Mixed bounds with $A_\infty$ constants go back to Hyt\"onen and P\'erez \cite{HP} and to Hyt\"onen and Lacey \cite{HL} for $m=1$; for $m\ge2$ they were proved by Li and Sun \cite[Theorem~1.1]{LS}, by Dami\'an, Hormozi and Li \cite[Section~4]{DHL} and by Zorin-Kranich \cite{ZK}. All these results bound the operators by numbers that are computed from the weight. We do not know any earlier result that bounds the operators $\AS$, $m\ge2$, by the norms of given $m$-linear singular integrals with an explicit dependence on the weight.
+\emph{Bounds in terms of the weight.} For multiple weights $\vec w=(w_1,\dots,w_m)$ and $\frac1p=\frac1{p_1}+\dots+\frac1{p_m}$ let $[\vec w]$ be the joint characteristic. In our case, $w_1=\dots=w_m=w$ and $p_1=\dots=p_m=mp$, it is equal to $[w]_{A_{mp}}$. Li, Moen and Sun \cite[Theorems~1.4 and~3.2]{LMS} proved that $\|\AS\|\le C[\vec w]^{\max(1,p_1'/p,\dots,p_m'/p)}$, and that for $p\ge1$ this power is the best one also for the $m$-linear Riesz transforms (the examples are written out for $m=2$). Earlier results of this kind are due to Dami\'an, Lerner and P\'erez \cite{DLP}, and for Calder\'on--Zygmund operators and $p<1$ see \cite[Theorem~17.1]{LN} and \cite[Theorem~B]{CAR}. In our case the power is $\max(1,\frac m{mp-1})$. The weights $|x|^{\eps-n}$ and $|x|^{(n-\eps)(mp-1)}$, $\eps\to0$, show that it is the best one for equal weights, too, both for the sparse operators and for the $m$-linear Riesz transforms; take $f_i=\one_V$ and $f_i=\sigma\one_V$, respectively, where $V$ is the set of all $y$ with $|y|\le1$ and $y_1\le-\frac12|y|$. This does not contradict our theorems. We compare the norms of the operators for the same weight, and for some weights both norms are much smaller than the bound. Mixed bounds with $A_\infty$ constants go back to Hyt\"onen and P\'erez \cite{HP} and to Hyt\"onen and Lacey \cite{HL} for $m=1$; for $m\ge2$ they were proved by Li and Sun \cite[Theorem~1.1]{LS}, by Dami\'an, Hormozi and Li \cite[Section~4]{DHL} and by Zorin-Kranich \cite{ZK}. All these results bound the operators by numbers that are computed from the weight. Together with a lower bound for the norm of a singular integral they give a bound by a power of this norm. For instance, the bounds in \cite{LMS} and in \cite[Theorem~6.13]{KN} (see below) give $\|\AS\|_w\le C\,\|T\|_w^{2p\max(1,m/(mp-1))}$ for one non-degenerate $m$-linear operator $T$; for $p=2$ this is the power $4$. Apart from such combinations, from the proof in \cite{Cao} (see below) and from \cite{ML}, we do not know any earlier result that bounds the operators $\AS$, $m\ge2$, by the norms of given $m$-linear singular integrals.
 
-\emph{Necessary conditions on the weight.} Lerner, Ombrosi, P\'erez, Torres and Trujillo-Gonz\'alez \cite[Theorem~3.11]{LOPTT} proved that the boundedness of all $m$-linear Riesz transforms implies that $[\vec w]<\infty$. Meskhi \cite[Theorem~3.2, Corollary~3.4]{Mes} gave a lower bound for the essential norm, and hence for the norm, of the sum of the $m$-linear Riesz transforms by products of averages over two small neighbouring cubes. Kakaroumpas and Nieraeth \cite[Theorem~6.13, Example~6.19]{KN} proved a quantitative bound, also for matrix weights. For one weight and for a non-degenerate $m$-linear operator $T$, for instance $T=\sum_iR_1^{(i)}$, it says that $[w]\le C\|T\|_w^{2p}$. We shall use that $[w]\le C\|R_1^{(1)}\|_w^{p(m+1)/m}$ (Lemma~\ref{l:char}) and $[w]\le CN_2(w)^p$ (Lemma~\ref{l:split}).
+\emph{Necessary conditions on the weight.} Lerner, Ombrosi, P\'erez, Torres and Trujillo-Gonz\'alez \cite[Theorem~3.11]{LOPTT} proved that the boundedness of all $m$-linear Riesz transforms implies that $[\vec w]<\infty$. Meskhi \cite[Theorem~3.2, Corollary~3.4]{Mes} gave a lower bound for the essential norm, and hence for the norm, of the sum of the $m$-linear Riesz transforms by products of averages over two small neighbouring cubes. Kakaroumpas and Nieraeth \cite[Theorem~6.13, Example~6.19]{KN} proved a quantitative bound, also for matrix weights. For one weight and for a non-degenerate $m$-linear operator $T$, for instance $T=\sum_iR_1^{(i)}$ (in \cite[Example~6.19]{KN} with $\sum_i|x-y_i|$ in place of the Euclidean norm), it says that $[w]\le C\|T\|_w^{2p}$. We shall use that $[w]\le C\|R_1^{(1)}\|_w^{p(m+1)/m}$ (Lemma~\ref{l:char}) and $[w]\le CN_2(w)^p$ (Lemma~\ref{l:split}).
 
-\emph{Qualitative equivalence.} The sparse operators are uniformly bounded if and only if all components $R_j^{(i)}$ are bounded. This is true even for products of Banach function spaces, by a recent theorem of Cao \cite[Theorem~1.4]{Cao} (a preprint), which gives no relation between the bounds. For $m=1$ and one non-degenerate operator $T$ on a Banach function space, Nieraeth \cite[Theorem~A]{Nie} states the bound $\|\cA_{\cS,1}\|\le C\|T\|^2$; see also the discussion in \cite[Section~1.5]{OW}.
+\emph{Qualitative equivalence.} The sparse operators are uniformly bounded if and only if all components $R_j^{(i)}$ are bounded. This is true even for products of Banach function spaces, by a recent theorem of Cao \cite[Theorem~1.4]{Cao} (a preprint). No relation between the bounds is stated there. But the proof \cite[Lemmas~5.8, 5.12, 5.16 and (5.27)]{Cao} uses only the components $R_1^{(1)},\dots,R_1^{(m)}$, and if one keeps track of its constants, one obtains in our case $\|\AS\|_w\le C\,N_1(w)^{6m/(m-1)}$; compare the power $1+\frac1m$ in Theorem~\ref{t:two}(b). For $m=1$ and one non-degenerate operator $T$ on a Banach function space, Nieraeth \cite[Theorem~A]{Nie} states the bound $\|\cA_{\cS,1}\|\le C\|T\|^2$; see also the discussion in \cite[Section~1.5]{OW}.
 
-\emph{This project.} The case $m=1$ is treated in \cite{SIL,OW}. For $m\ge2$ the report \cite{ML} contains the case in which some of the functions carry no weight; then the loss is much smaller. For the family in Corollary~\ref{c:exp}(a) it was known from \cite{ML} that $\frac1{(m+1)p-1}\le\gamma(\cT)\le\frac1{mp-1}$. The lower bound is the case (a) of Theorem~\ref{t:gen}; we give another proof here. The other results of the present paper are new as far as we know.
+\emph{This project.} The case $m=1$ is treated in \cite{SIL,OW}. For $m\ge2$ the report \cite{ML} contains the case in which some of the functions carry no weight; then the loss is much smaller. For the family in Corollary~\ref{c:exp}(a) it was known from \cite[Theorem~3]{ML} that $\frac1{(m+1)p-1}\le\gamma(\cT)\le\frac1{mp-1}$ and $1+\frac1m\le\beta(\cT)\le1+\frac{p(m+1)}{m(mp-1)}$. Both inequalities of Theorem~\ref{t:gen}(a), and Lemma~\ref{l:char} with the larger one of the norms of $R_1^{(1)}$ and $R_1^{(2)}$, are contained there; we give other proofs here. The other results of the present paper are new as far as we know.
 
 \subsection{Ideas of the proofs}\label{ss:ideas}
 \emph{Upper bounds.} We divide $\cS$ into the levels $\cS_a$ of the cubes $R$ with $\av wR\av\sigma R^{r-1}\approx2^a$. On one level the averages of $\sigma$ and of $w$ determine each other up to constant factors. A stopping time argument reduces the estimate to two sums, a \emph{direct} one, which contains only $\sigma$, and a \emph{dual} one, $\sum_P\av fP^m\int_Pgw$ over a family of cubes in which the $\sigma$-masses decay geometrically. The dual sum is estimated with two ideas.
 
 (1)~\emph{H\"older's inequality on a hidden set.} Suppose that $F_P\subset P$ are disjoint sets with $|F_P|\ge c|P|$. By H\"older's inequality $w(F_P)$ and $\sigma(F_P)$ cannot both be small in comparison with $w(P)$ and $\sigma(P)$. If one of the operators sees $F_P$ from the part of $P$ where $\sigma$ has its mass, then $w(F_P)$ is small, with a bound that depends on the norm $N$. So $\sigma(F_P)$ is not too small. The positions of the masses of $w$ and $\sigma$ in $P$ do not matter.
 
-(2)~\emph{Two random signs.} The operator $R_1^{(1)}-R_1^{(2)}$ has the kernel $(y_2-y_1)_1|(x-y_1,\dots,x-y_m)|^{-mn-1}$. Its sign does not depend on $x$. We test it with $\sum_P\eps_Pu_P$ and $\sum_P\eps_Pv_P$ in place of $f_1$ and $f_2$, with the same random signs, where $u_P$ lives on $F_P$ and $v_P$ on a heavy part of $\sigma$ in $P$. Then all terms of the mean value are nonnegative. So there is no cancellation between the scales, and this is the reason why for $m\ge2$ two components are enough.
+(2)~\emph{Two random signs.} The operator $R_1^{(1)}-R_1^{(2)}$ has the kernel $(y_2-y_1)_1|(x-y_1,\dots,x-y_m)|^{-mn-1}$. Its sign does not depend on $x$. We test it with $\sum_P\eps_Pu_P$ and $\sum_P\eps_Pv_P$ in place of $f_1$ and $f_2$, with the same random signs, where $u_P$ lives on $F_P$ and $v_P$ on a heavy part of $\sigma$ in $P$. (For functions without weight this was done in \cite[Theorem~1]{ML}.) Then all terms of the mean value are nonnegative. So there is no cancellation between the scales, and this is the reason why for $m\ge2$ two components are enough.
 
-In the direct sum the critical cubes are those in which the masses of $w$ and $\sigma$ lie in one thin slab orthogonal to the first axis. Then the kernel of $R_1^{(1)}$ has different signs on the two sides of the slab. The part of $R_1^{(1)}(\sigma\one_Q,\dots,\sigma\one_Q)$ that comes from far away is almost constant near the cube, so $|R_1^{(1)}(\sigma\one_Q,\dots,\sigma\one_Q)|$ is large at least on one side.
+In the direct sum the critical cubes are those in which the masses of $w$ and $\sigma$ lie in one slab orthogonal to the first axis. Then the kernel of $R_1^{(1)}$ has different signs on the two sides of the slab. The part of $R_1^{(1)}(\sigma\one_Q,\dots,\sigma\one_Q)$ that comes from far away is almost constant near the cube, so $|R_1^{(1)}(\sigma\one_Q,\dots,\sigma\one_Q)|$ is large at least on one side. (For $m=1$ and one Riesz transform such cubes are treated in \cite[Section~9]{OW}, by a compactness argument.)
 
-\emph{Lower bounds.} For kernels with a common zero one of the weights $w$, $\sigma$ has a core with $k$ dyadic annuli of equal mass around it, and the other one has high peaks in a direction in which the kernels vanish. For odd kernels the core is a symmetric Cantor measure with $J$ levels, and the peaks sit at its centres of symmetry. Seen from a peak, the two halves of the core cancel each other. Only a martingale with $J$ steps can break the symmetry, and this costs a power of $J$.
+\emph{Lower bounds.} For kernels with a common zero one of the weights $w$, $\sigma$ has a core with $k$ dyadic annuli of equal mass around it, and the other one has high peaks in a direction in which the kernels vanish. For odd kernels the core is a symmetric Cantor measure with $J$ levels, and the peaks sit at its centres of symmetry. Seen from a peak, the two halves of the core cancel each other. Only a martingale with $J$ steps can break the symmetry, and this costs a power of $J$. Both constructions are $m$-linear versions of examples for $m=1$, see \cite[Sections~7 and~10]{OW} and \cite[Theorem~6]{SIL}. The idea to put mass at the zeros of the Hilbert transform of a Cantor measure is due to Lacey, Sawyer and Uriarte-Tuero \cite{LSU} and to Reguera and Scurry \cite{RS}.
 
 \subsection{Organization}\label{ss:org}
-Section~\ref{s:prel} contains the tests with random signs. In Section~\ref{s:red} we reduce the upper bounds to the direct and the dual sum. In Section~\ref{s:dual} we estimate the dual sum by two components. The upper bounds of Theorem~\ref{t:all} are proved in Section~\ref{s:all}, those of Theorem~\ref{t:two} in Section~\ref{s:direct}. Theorem~\ref{t:gen}(a), (b) is proved in Section~\ref{s:zero}, Theorem~\ref{t:gen}(c), (d) in Section~\ref{s:odd}. The proof of Corollary~\ref{c:exp} is in Section~\ref{ss:cor}. Section~\ref{s:open} is a list of open questions.
+Section~\ref{s:prel} contains the tests with random signs. In Section~\ref{s:red} we reduce the upper bounds to the direct and the dual sum. In Section~\ref{s:dual} we estimate the dual sum by two components. The upper bounds of Theorem~\ref{t:all} are proved in Section~\ref{s:all}, those of Theorem~\ref{t:two} in Section~\ref{s:direct}. Theorem~\ref{t:gen}(a), (b) is proved in Section~\ref{s:zero}, Theorem~\ref{t:gen}(c), (d) in Section~\ref{s:odd}. The proof of Corollary~\ref{c:exp} is in Section~\ref{ss:cor}. Section~\ref{s:open} lists questions that are not treated here.
 
 \section{Preliminaries}\label{s:prel}
 
@@ -457,7 +457,7 @@ So $D_a\le C(N\tau^{-1/r}+2^a\tau^{1/p'})$. If $2^a\le N$ let $\tau=1$. If $2^a>
 
 \section{All components: the upper bounds in Theorem \ref{t:all}}\label{s:all}
 
-In this section $N=N_2(w)$. We can now use all directions, and every cube contains a smaller one in which the masses of $w$ and $\sigma$ are separated in one of them.
+In this section $N=N_2(w)$. We can now use all directions, and every cube contains a smaller one in which the masses of $w$ and $\sigma$ are separated in one of them. The first part of the next lemma is Step~1 in the proof of \cite[Lemma~4.2]{OW}; we repeat the short argument.
 
 \begin{lemma}\label{l:split}
 For every cube $R$ there are an integer $k(R)\ge0$, a cube $R^\sharp\subset R$ of side $4^{-k(R)}\ell(R)$, cubes $q(R),q'(R)\subset R^\sharp$ of side $\frac1{32}\ell(R^\sharp)$, and an index $j(R)\in\{1,\dots,n\}$ such that
@@ -596,7 +596,7 @@ We used only the $n+1$ operators $R_1^{(1)},\dots,R_n^{(1)}$ and $R_1^{(2)}$. So
 
 \section{Two components: the upper bounds in Theorem \ref{t:two}}\label{s:direct}
 
-In this section $N=\max(\|R_1^{(1)}\|_w,\|R_1^{(2)}\|_w)$. The dual sums were estimated in Proposition~\ref{p:dual}. For the direct part we use only the operator $R_1^{(1)}$. A new difficulty comes from the cubes in which the masses of $w$ and $\sigma$ lie in one thin slab orthogonal to the first axis.
+In this section $N=\max(\|R_1^{(1)}\|_w,\|R_1^{(2)}\|_w)$. The dual sums were estimated in Proposition~\ref{p:dual}. For the direct part we use only the operator $R_1^{(1)}$. A new difficulty comes from the cubes in which the masses of $w$ and $\sigma$ lie in one slab orthogonal to the first axis.
 
 Let $X$ be the supremum of the numbers
 \begin{equation}\label{e:X}
@@ -752,7 +752,7 @@ because $\vartheta<\frac1m$ and $N\ge c$. So \eqref{e:Xsum} gives $X\le CL_0N^{p
 \end{proof}
 
 \begin{remark}\label{r:m1}
-The assumption $m\ge2$ is used in three places: in Lemma~\ref{l:tests}(b), where two of the functions $f_1,\dots,f_m$ carry the random signs and $g$ is free; in the choice of $b_T$ in the proof of \eqref{e:D4}; and in $\vartheta\le\theta$. For $m=1$ and one Riesz transform in dimension $n\ge2$ the analogue of Theorem~\ref{t:two}(a) is false, since then the best exponent is $\frac12\max(1,\frac1{p-1})$ \cite[Corollary~3]{OW}.
+The assumption $m\ge2$ is used in the following places: in Lemma~\ref{l:tests}(b), where two of the functions $f_1,\dots,f_m$ carry the random signs and $g$ is free; in the choice of $b_T$ in the proof of \eqref{e:D4}; in $\vartheta\le\theta$; and, in the form $mp>2$, in $\vartheta<\frac1m$ and in the norm of $L^{r/2}(\sigma)$ in Step~4 of the proof of Proposition~\ref{p:dirtwo}. For $m=1$ and one Riesz transform in dimension $n\ge2$ the analogue of Theorem~\ref{t:two}(a) is false, since then the best exponent is $\frac12\max(1,\frac1{p-1})$ \cite[Corollary~3]{OW}.
 \end{remark}
 
 \begin{remark}\label{r:logone}
@@ -1024,7 +1024,7 @@ For $x\in B_I$, $|I|=k$, let $\Gamma_I(x)=\Gamma(16(x-c_I)/\ell_k)$. This functi
 \[
 \sum_{I':D_{I'}\subsetneq D_I}|Q_{I'}|\le\sum_{i\ge1}2^i3^n\lambda^{in}\ell_{|I|}^n\le|Q_I| .
 \]
-Hence for every $\iota$ the set $\cS^\iota$ of the cubes $Q_I$ that belong to $\cD^\iota$ is $2$-Carleson: for $Q\in\cD^\iota$ add over the maximal words $I$ with $Q_I\subset Q$.
+Hence for every $\iota$ the set $\cS^\iota$ of the cubes $Q_I$ that belong to $\cD^\iota$ is $2$-Carleson: for $Q\in\cD^\iota$ add over those words $I$ with $Q_I\subset Q$, $Q_I\in\cD^\iota$, for which $D_I$ is maximal.
 
 \subsection{The core for \texorpdfstring{$w$}{w}, the peaks for \texorpdfstring{$\sigma$}{sigma}: proof of Theorem \ref{t:gen}(c)}\label{ss:ex2}
 Let $1<p<\infty$, $s=\max(2,p')$ and
@@ -1260,16 +1260,16 @@ Altogether $\|T(f_1,\dots,f_m)\|_{L^p(w)}^p\le C(JL)^r=C(JL)^{mp}$. This complet
 \subsection{Proof of Theorems \ref{t:two}(c), \ref{t:all}(c) and of Corollary \ref{c:exp}}\label{ss:cor}
 Let $n\ge2$, and let $e_2$ be the second unit vector. The kernels of $R_1^{(1)},\dots,R_1^{(m)}$ vanish at all points $(s_1e_2,\dots,s_me_2)$. So Theorem~\ref{t:two}(c) follows from Theorem~\ref{t:gen}(a) if $p\le2$ and from Theorem~\ref{t:gen}(b) if $p\ge2$. The kernels of all $R_j^{(i)}$ are odd. So Theorem~\ref{t:all}(c) follows from Theorem~\ref{t:gen}(c), (d).
 
-The upper bounds for $\gamma(\cT)$ and $\beta(\cT)$ in Corollary~\ref{c:exp} are contained in Theorem~\ref{t:two}(a), (b) and Theorem~\ref{t:all}(a), (b); since all norms in question are at least $c$ by Lemma~\ref{l:char}, a logarithm of the norm is smaller than a multiple of any positive power of it. For the lower bounds let first $\Lambda\ge2$. We compare the asserted inequalities with the lower bounds for the weights $w_k$ or $w_J$. For $\gamma(\cT)$ it is enough that $[w_k]\to\infty$. For $\beta(\cT)$ we need in addition that the norms $\max_{T\in\cT}\|T\|_{w_k}$ tend to infinity. This is true. Otherwise they would be bounded for infinitely many $k$, and by the upper bounds that we have just used the norms of the sparse operators would be bounded, too; but these norms are at least $c[w_k]^{\gamma}$ with some $\gamma>0$, up to a logarithm.
+The upper bounds for $\gamma(\cT)$ and $\beta(\cT)$ in Corollary~\ref{c:exp} are contained in Theorem~\ref{t:two}(a), (b) and Theorem~\ref{t:all}(a), (b); since all norms in question are at least $c$ by Lemma~\ref{l:char}, a logarithm of the norm is smaller than a multiple of any positive power of it. For the lower bounds let first $\Lambda\ge2$. We compare the asserted inequalities with the lower bounds for the weights $w_k$ or $w_J$. For $\gamma(\cT)$ it is enough that $[w_k]\to\infty$. For $\beta(\cT)$ we need in addition that the norms $\max_{T\in\cT}\|T\|_{w_k}$ tend to infinity. This follows from $[w_k]\to\infty$ and Lemma~\ref{l:char}, because $R_1^{(1)}\in\cT$.
 
 Let $1<\Lambda<2$. Choose an integer $t\ge2$ with $1+\frac1t\le\Lambda$. By \cite[Lemma~6.6]{LN} a $2$-Carleson family $\cS$ is a union of $t$ families that are $\Lambda$-Carleson, and for one of them the norm of the sparse operator is at least $\frac1t\|\AS\|$. So all lower bounds hold for $\Lambda$-Carleson families, with other constants.\qed
 
 For $\Lambda=1$ the cubes of $\cS$ are disjoint, and $\|\AS\|_w=\sup_{R\in\cS}\alpha_R^{1/p}\le[w]^{1/p}$. So $\|\AS\|_w\le CN_2(w)$ by Lemma~\ref{l:split}, and $\|\AS\|_w\le C[w]^{1/(mp+p)}\|R_1^{(1)}\|_w$ by Lemma~\ref{l:char}. These exponents of $[w]$ are smaller than those in Corollary~\ref{c:exp}.
 
-\section{What remains open}\label{s:open}
+\section{What is not treated here}\label{s:open}
 
 \begin{enumerate}
-\item[1.] \emph{All components for $p<2$.} If $p<2$ and $mp<2+p'$, for instance for $m=2$ and all $p<2$, we do not know the best exponent of $[w]$ for the family of all components. The best power of the norm is not known if $p<2$ and $m<p'$. In both cases Corollary~\ref{c:exp}(c) gives bounds from both sides. We expect that the lower bounds are the true values; for $m=1$ this is so \cite[Corollary~3]{OW}. The upper bounds come from Proposition~\ref{p:dirall}. They could be improved if the numbers $\kappa_a$ in \eqref{e:kappa} satisfied
+\item[1.] \emph{All components for $p<2$.} If $p<2$ and $mp<2+p'$, for instance for $m=2$ and all $p<2$, the best exponent of $[w]$ for the family of all components is not determined here, and neither is the best power of the norm if $p<2$ and $m<p'$. In both cases Corollary~\ref{c:exp}(c) gives bounds from both sides. We expect that the lower bounds are the true values; for $m=1$ this is so \cite[Corollary~3]{OW}. The upper bounds come from Proposition~\ref{p:dirall}. They could be improved if the numbers $\kappa_a$ in \eqref{e:kappa} satisfied
 \begin{equation}\label{e:pack}
 \kappa_a\le C\,N_2(w)^{1/m},
 \end{equation}
@@ -1277,11 +1277,11 @@ at least after a restriction to suitable cubes. Indeed, $(2^a\kappa_a)^{1/p}\le 
 \begin{equation}\label{e:H1m}
 \int_QMf\,dx\le C\sum_{j=1}^n\int_{2Q}\bigl|R_j^{(1)}(f,\dots,f)\bigr|^{1/m}dx+C\int_Qf\,dx
 \end{equation}
-for all cubes $Q$ and all bounded functions $f\ge0$ that vanish outside $Q$, where $M$ is the maximal function. With $f=\sigma\one_Q$ and H\"older's inequality this would give \eqref{e:pack} for the cubes with $\sigma(2Q)\le C\sigma(Q)$. We have neither a proof of \eqref{e:H1m} nor a counterexample.
+for all cubes $Q$ and all bounded functions $f\ge0$ that vanish outside $Q$, where $M$ is the maximal function. With $f=\sigma\one_Q$ and H\"older's inequality this would give \eqref{e:pack} for the cubes with $\sigma(2Q)\le C\sigma(Q)$. The inequality \eqref{e:H1m} is not treated here.
 \item[2.] \emph{Logarithms.} We do not know whether the logarithm in Theorem~\ref{t:two}(b) is necessary, and whether the logarithms in the lower bounds of Theorem~\ref{t:all}(c) can be omitted. They have no influence on the exponents.
-\item[3.] \emph{One component.} What is the largest loss against the single operator $R_1^{(1)}$ for $m\ge2$? In the proof of Theorem~\ref{t:two} the direct part needs only this operator, but the dual sum is estimated with the two operators $R_1^{(1)}$ and $R_1^{(2)}$. For $m=1$ one Riesz transform in dimension $n\ge2$ loses more than a family that characterizes $H^1$.
+\item[3.] \emph{One component.} What is the largest loss against the single operator $R_1^{(1)}$ for $m\ge2$? A first upper bound follows from \cite{LMS} and Lemma~\ref{l:char}: $\|\AS\|_w\le C\,[w]^{\delta}\,\|R_1^{(1)}\|_w$ with $\delta=\max(1,\frac m{mp-1})-\frac m{p(m+1)}$; for $p=2$ this is $\frac{m+2}{2m+2}$. In the proof of Theorem~\ref{t:two} the direct part needs only this operator, but the dual sum is estimated with the two operators $R_1^{(1)}$ and $R_1^{(2)}$. For $m=1$ one Riesz transform in dimension $n\ge2$ loses more than a family that characterizes $H^1$.
 \item[4.] \emph{Other families of kernels.} For finite families of homogeneous kernels we have only the lower bounds in Theorem~\ref{t:gen}. Upper bounds for general families, as in \cite{OW} for $m=1$, are not known. In particular let $p>2$, and let the kernels vanish at $(u,\dots,u)$, but not at all points $(s_1u,\dots,s_mu)$. If they have no symmetry as in Theorem~\ref{t:gen}(c), then we only know that the exponent of $[w]$ is at least $\frac1{mp+p-1}$.
-\item[5.] \emph{Different weights.} The natural weights for $m\ge2$ are the multiple weights $(w_1,\dots,w_m)$ of \cite{LOPTT} with exponents $p_1,\dots,p_m$, as in \cite[Theorem~17.1]{LN}. With which power of the joint characteristic $[\vec w]$ do the sparse operators exceed the operators $R_j^{(i)}$? Our proofs of the upper bounds use in \eqref{e:Phi} and in Lemma~\ref{l:dual} that all functions carry the same weight. The lower bounds, applied to equal weights, are also lower bounds for the general problem with $p_1=\dots=p_m$.
+\item[5.] \emph{Different weights.} The natural weights for $m\ge2$ are the multiple weights $(w_1,\dots,w_m)$ of \cite{LOPTT} with exponents $p_1,\dots,p_m$, as in \cite[Theorem~17.1]{LN}. With which power of the joint characteristic $[\vec w]$ do the sparse operators exceed the operators $R_j^{(i)}$? This is not treated here: our proofs of the upper bounds use in \eqref{e:Phi} and in Lemma~\ref{l:dual} that all functions carry the same weight. The lower bounds, applied to equal weights, are also lower bounds for the general problem with $p_1=\dots=p_m$.
 \item[6.] \emph{Other exponents.} We assumed $p>1$ in order to use duality. The multilinear theory also contains the target exponents $\frac1m<p\le1$. If some of the functions carry no weight, the loss is of a different kind; see \cite{ML}.
 \end{enumerate}
 
@@ -1324,11 +1324,15 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem{LMS} K.~Li, K.~Moen and W.~Sun, \emph{The sharp weighted bound for multilinear maximal functions and Calder\'on--Zygmund operators}, J.\ Fourier Anal.\ Appl.\ \textbf{20} (2014), no.~4, 751--765; numbering of arXiv:1212.1054v4.
 
+\bibitem{LSU} M.~T. Lacey, E.~T. Sawyer and I.~Uriarte-Tuero, \emph{A two weight inequality for the Hilbert transform assuming an energy hypothesis}, J.\ Funct.\ Anal.\ \textbf{263} (2012), no.~2, 305--363.
+
 \bibitem{LS} K.~Li and W.~Sun, \emph{Weak and strong type weighted estimates for multilinear Calder\'on--Zygmund operators}, Adv.\ Math.\ \textbf{254} (2014), 736--771; numbering of arXiv:1212.4011v2.
 
 \bibitem{Mes} A.~Meskhi, \emph{Essential norm estimates for multilinear singular and fractional integrals}, Comment.\ Math.\ \textbf{59} (2019), no.~1--2, 81--93.
 
 \bibitem{Nie} Z.~Nieraeth, \emph{The Muckenhoupt condition}, J.\ Funct.\ Anal.\ \textbf{290} (2026), no.~1, 111209; numbering of arXiv:2405.20907v3.
+
+\bibitem{RS} M.~C. Reguera and J.~Scurry, \emph{On joint estimates for maximal functions and singular integrals on weighted spaces}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{141} (2013), no.~5, 1705--1717.
 
 \bibitem{ZK} P.~Zorin-Kranich, \emph{$A_p$--$A_\infty$ estimates for multilinear maximal and sparse operators}, J.\ Anal.\ Math.\ \textbf{138} (2019), no.~2, 871--889.
 

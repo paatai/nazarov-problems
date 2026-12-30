@@ -1,0 +1,142 @@
+Curated by Paata Ivanisvili
+
+Outputs of the programs of paper audit 2 (evidence only; no proof uses them).
+
+== exponents.py
+checked 3822 pairs; failures: 0
+
+== tight.py
+failures: 0
+
+== scan.py
+checked 79800 violations 0 cases where another height is better 0
+
+== tree_masses.py
+ex  m  p    J   L  [w]/pred  ext/pred  peak/pred  sparse/pred   w(D0)  sigma(D0)
+(c) 2  2.0    4   8     0.504       4.47       3.65      0.148       9.82       2.97
+(c) 2  2.0   16  16     0.155      0.687        2.3      0.147       10.5       9.91
+(c) 2  2.0   64  24    0.0579      0.144       1.29      0.116       10.6       32.5
+(c) 2  2.0  256  32     0.181      0.239       5.66      0.245       10.7        209
+(c) 2  1.5    4   8     0.504        5.2      0.565      0.075       9.83       2.56
+(c) 2  1.5   16  16     0.318       1.89      0.724      0.118       10.5       11.2
+(c) 2  1.5   64  24     0.236      0.797       0.85      0.138       10.6       46.7
+(c) 2  1.5  256  32     0.199      0.423      0.924      0.148       10.7        198
+(c) 3  2.0    4   8     0.373       7.84       28.8     0.0648       9.82       2.39
+(c) 3  2.0   16  16    0.0716      0.569       20.8     0.0689       10.5        5.9
+(c) 3  2.0   64  24    0.0201     0.0714       12.5      0.056       10.6         15
+(c) 3  2.0  256  32    0.0073      0.015       6.84      0.042       10.7       39.3
+(c) 2  1.2    4   8      1.06       8.21      0.925      0.138       9.83       3.61
+(c) 2  1.2   16  16      1.25          6       1.56        0.3       10.5       25.4
+(c) 2  1.2   64  24     0.728        3.5      0.896      0.199       10.6       91.3
+(c) 2  1.2  256  32     0.924       2.75       1.52      0.315       10.7        530
+(c) 2  3.0    4   8     0.373       7.84       28.8      0.147       9.82       2.39
+(c) 2  3.0   16  16    0.0716      0.569       20.8      0.165       10.5        5.9
+(c) 2  3.0   64  24    0.0201     0.0714       12.5      0.146       10.6         15
+(c) 2  3.0  256  32    0.0073      0.015       6.84      0.121       10.7       39.3
+(c) 3  5.0    4   8     0.111        129   8.56e+05     0.0636       9.82       1.95
+(c) 3  5.0   16  16   0.00238      0.299   1.15e+06     0.0843       10.5        3.6
+(c) 3  5.0   64  24   0.00018    0.00351   9.29e+05     0.0848       10.6       7.15
+(c) 3  5.0  256  32  3.16e-05   0.000169   5.88e+05     0.0783       10.7         15
+(d) 2  2.0    4   8      3.29        244      0.618       1.26    0.00344       9.85
+(d) 2  2.0   16  16      4.22       76.3      0.667       1.57    0.00367       10.5
+(d) 2  2.0   64  24      4.58       23.3      0.707       1.66    0.00381       10.6
+(d) 2  2.0  256  32      4.71       9.46      0.723       1.69    0.00387       10.7
+(d) 2  1.5    4   8      2.14       36.6       0.87       1.02     0.0221       9.84
+(d) 2  1.5   16  16      1.68       15.4      0.642          1     0.0153       10.5
+(d) 2  1.5   64  24      2.45       7.44      0.983       1.38     0.0217       10.6
+(d) 2  1.5  256  32      1.76       3.54      0.709       1.12     0.0155       10.7
+(d) 3  2.0    4   8      16.6   2.36e+04      0.682       2.78   0.000179       9.86
+(d) 3  2.0   16  16      27.3   7.97e+03      0.748       3.69   0.000215       10.5
+(d) 3  2.0   64  24      31.7   2.15e+03      0.805       3.97   0.000234       10.6
+(d) 3  2.0  256  32      33.4        575       0.83       4.06   0.000241       10.7
+(d) 2  1.2    4   8       1.7       12.4       1.12      0.822     0.0692       9.84
+(d) 2  1.2   16  16      1.51        6.6       1.03      0.938     0.0565       10.5
+(d) 2  1.2   64  24      1.31       3.56      0.941      0.902     0.0479       10.6
+(d) 2  1.2  256  32      1.14       2.12      0.844       0.83     0.0413       10.7
+
+== tree_large.py
+3 2.0 J=2^8 L=32 sup alpha/pred 4.567e-03  w(D0) 6.67  sigma(D0)^{r-1}/pred 6.848e-04  sigma(B0)^{r-1}/pred 4.437e-04
+3 2.0 J=2^10 L=40 sup alpha/pred 1.936e-03  w(D0) 6.69  sigma(D0)^{r-1}/pred 2.894e-04  sigma(B0)^{r-1}/pred 2.323e-04
+3 2.0 J=2^12 L=48 sup alpha/pred 2.730e-02  w(D0) 6.7  sigma(D0)^{r-1}/pred 4.073e-03  sigma(B0)^{r-1}/pred 3.853e-03
+3 2.0 J=2^14 L=56 sup alpha/pred 1.338e-02  w(D0) 6.71  sigma(D0)^{r-1}/pred 1.993e-03  sigma(B0)^{r-1}/pred 1.939e-03
+3 2.0 J=2^16 L=64 sup alpha/pred 6.627e-03  w(D0) 6.72  sigma(D0)^{r-1}/pred 9.860e-04  sigma(B0)^{r-1}/pred 9.724e-04
+3 2.0 J=2^18 L=72 sup alpha/pred 3.299e-03  w(D0) 6.73  sigma(D0)^{r-1}/pred 4.904e-04  sigma(B0)^{r-1}/pred 4.870e-04
+3 2.0 J=2^20 L=80 sup alpha/pred 1.646e-03  w(D0) 6.73  sigma(D0)^{r-1}/pred 2.446e-04  sigma(B0)^{r-1}/pred 2.437e-04
+2 3.0 J=2^8 L=32 sup alpha/pred 4.567e-03  w(D0) 6.67  sigma(D0)^{r-1}/pred 6.848e-04  sigma(B0)^{r-1}/pred 4.437e-04
+2 3.0 J=2^10 L=40 sup alpha/pred 1.936e-03  w(D0) 6.69  sigma(D0)^{r-1}/pred 2.894e-04  sigma(B0)^{r-1}/pred 2.323e-04
+2 3.0 J=2^12 L=48 sup alpha/pred 2.730e-02  w(D0) 6.7  sigma(D0)^{r-1}/pred 4.073e-03  sigma(B0)^{r-1}/pred 3.853e-03
+2 3.0 J=2^14 L=56 sup alpha/pred 1.338e-02  w(D0) 6.71  sigma(D0)^{r-1}/pred 1.993e-03  sigma(B0)^{r-1}/pred 1.939e-03
+2 3.0 J=2^16 L=64 sup alpha/pred 6.627e-03  w(D0) 6.72  sigma(D0)^{r-1}/pred 9.860e-04  sigma(B0)^{r-1}/pred 9.724e-04
+2 3.0 J=2^18 L=72 sup alpha/pred 3.299e-03  w(D0) 6.73  sigma(D0)^{r-1}/pred 4.904e-04  sigma(B0)^{r-1}/pred 4.870e-04
+2 3.0 J=2^20 L=80 sup alpha/pred 1.646e-03  w(D0) 6.73  sigma(D0)^{r-1}/pred 2.446e-04  sigma(B0)^{r-1}/pred 2.437e-04
+2 2.0 J=2^8 L=32 sup alpha/pred 1.133e-01  w(D0) 6.67  sigma(D0)^{r-1}/pred 1.699e-02  sigma(B0)^{r-1}/pred 1.511e-02
+2 2.0 J=2^10 L=40 sup alpha/pred 5.448e-02  w(D0) 6.69  sigma(D0)^{r-1}/pred 8.142e-03  sigma(B0)^{r-1}/pred 7.676e-03
+2 2.0 J=2^12 L=48 sup alpha/pred 2.672e-02  w(D0) 6.7  sigma(D0)^{r-1}/pred 3.986e-03  sigma(B0)^{r-1}/pred 3.870e-03
+2 2.0 J=2^14 L=56 sup alpha/pred 1.054e-01  w(D0) 6.71  sigma(D0)^{r-1}/pred 1.569e-02  sigma(B0)^{r-1}/pred 1.558e-02
+2 2.0 J=2^16 L=64 sup alpha/pred 5.261e-02  w(D0) 6.72  sigma(D0)^{r-1}/pred 7.827e-03  sigma(B0)^{r-1}/pred 7.799e-03
+2 2.0 J=2^18 L=72 sup alpha/pred 2.630e-02  w(D0) 6.73  sigma(D0)^{r-1}/pred 3.909e-03  sigma(B0)^{r-1}/pred 3.902e-03
+2 2.0 J=2^20 L=80 sup alpha/pred 1.052e-01  w(D0) 6.73  sigma(D0)^{r-1}/pred 1.562e-02  sigma(B0)^{r-1}/pred 1.561e-02
+3 1.5 J=2^8 L=32 sup alpha/pred 7.881e-02  w(D0) 6.67  sigma(D0)^{r-1}/pred 1.182e-02  sigma(B0)^{r-1}/pred 6.799e-03
+3 1.5 J=2^10 L=40 sup alpha/pred 9.121e-02  w(D0) 6.69  sigma(D0)^{r-1}/pred 1.363e-02  sigma(B0)^{r-1}/pred 1.028e-02
+3 1.5 J=2^12 L=48 sup alpha/pred 1.164e-01  w(D0) 6.7  sigma(D0)^{r-1}/pred 1.735e-02  sigma(B0)^{r-1}/pred 1.505e-02
+3 1.5 J=2^14 L=56 sup alpha/pred 1.457e-02  w(D0) 6.71  sigma(D0)^{r-1}/pred 2.169e-03  sigma(B0)^{r-1}/pred 1.881e-03
+3 1.5 J=2^16 L=64 sup alpha/pred 1.955e-02  w(D0) 6.72  sigma(D0)^{r-1}/pred 2.909e-03  sigma(B0)^{r-1}/pred 2.708e-03
+3 1.5 J=2^18 L=72 sup alpha/pred 2.695e-02  w(D0) 6.73  sigma(D0)^{r-1}/pred 4.007e-03  sigma(B0)^{r-1}/pred 3.866e-03
+3 1.5 J=2^20 L=80 sup alpha/pred 3.765e-02  w(D0) 6.73  sigma(D0)^{r-1}/pred 5.592e-03  sigma(B0)^{r-1}/pred 5.493e-03
+
+== zero_n1.cpp (arguments: k kernel case p grid range)
+case b ker 2 p 2.00 k   4 grid  108  norm       6.53  norm/k^2   0.4081  norm/k^3   0.1020
+case b ker 1 p 2.00 k   4 grid  108  norm      83.57  norm/k^2   5.2230  norm/k^3   1.3058
+case b ker 2 p 2.00 k   8 grid  180  norm      22.63  norm/k^2   0.3536  norm/k^3   0.0442
+case b ker 1 p 2.00 k   8 grid  180  norm      546.3  norm/k^2   8.5354  norm/k^3   1.0669
+case b ker 2 p 2.00 k  16 grid  324  norm      83.96  norm/k^2   0.3280  norm/k^3   0.0205
+case b ker 1 p 2.00 k  16 grid  324  norm       4008  norm/k^2  15.6562  norm/k^3   0.9785
+case a ker 0 p 2.00 k  32 grid  612  norm      480.1  norm/k^2   0.4689  norm/k^3   0.0147
+case a ker 1 p 2.00 k  32 grid  612  norm       9201  norm/k^2   8.9850  norm/k^3   0.2808
+case b ker 2 p 2.00 k  32 grid  612  norm      323.1  norm/k^2   0.3155  norm/k^3   0.0099
+
+== cantor_n1.cpp (arguments: example p J L kernel cells iterations)
+ex c p 2.00 J 2 L 4 ker 0 cells   56 i0 5  norm      29.56  norm/N_*   5.2257  norm/A_*   3.6951
+ex c p 2.00 J 2 L 4 ker 1 cells   56 i0 5  norm      45.83  norm/N_*   8.1009  norm/A_*   5.7282
+ex c p 1.50 J 2 L 4 ker 0 cells   56 i0 5  norm       37.9  norm/N_*   5.9696  norm/A_*   4.7381
+ex c p 1.50 J 2 L 4 ker 1 cells   56 i0 5  norm       56.8  norm/N_*   8.9447  norm/A_*   7.0994
+ex c p 3.00 J 2 L 4 ker 0 cells   56 i0 5  norm      31.14  norm/N_*   6.9351  norm/A_*   4.9039
+ex c p 3.00 J 2 L 4 ker 1 cells   56 i0 5  norm      38.68  norm/N_*   8.6158  norm/A_*   6.0923
+ex d p 1.50 J 2 L 4 ker 0 cells   56 i0 5  norm      265.8  norm/N_*   4.1537  norm/A_*   7.4010
+ex d p 1.50 J 2 L 4 ker 1 cells   56 i0 5  norm      332.8  norm/N_*   5.1993  norm/A_*   9.2641
+ex d p 2.00 J 2 L 4 ker 0 cells   56 i0 5  norm      428.9  norm/N_*   6.7012  norm/A_*   9.4769
+ex d p 2.00 J 2 L 4 ker 1 cells   56 i0 5  norm      493.9  norm/N_*   7.7180  norm/A_*  10.9149
+ex c p 2.00 J 3 L 4 ker 0 cells  126 i0 6  norm      71.71  norm/N_*   6.9004  norm/A_*   3.9839
+ex c p 2.00 J 3 L 4 ker 1 cells  126 i0 6  norm      108.7  norm/N_*  10.4581  norm/A_*   6.0380
+ex c p 1.50 J 3 L 4 ker 0 cells  120 i0 5  norm       60.7  norm/N_*   5.5675  norm/A_*   3.8603
+ex c p 1.50 J 3 L 4 ker 1 cells  120 i0 5  norm      91.29  norm/N_*   8.3733  norm/A_*   5.8057
+ex c p 3.00 J 3 L 4 ker 0 cells  120 i0 5  norm      44.96  norm/N_*   5.4502  norm/A_*   3.1467
+ex c p 3.00 J 3 L 4 ker 1 cells  120 i0 5  norm      59.76  norm/N_*   7.2453  norm/A_*   4.1831
+ex d p 1.50 J 3 L 4 ker 0 cells  126 i0 6  norm      523.4  norm/N_*   3.6348  norm/A_*   5.2880
+ex d p 1.50 J 3 L 4 ker 1 cells  126 i0 6  norm      868.3  norm/N_*   6.0295  norm/A_*   8.7719
+ex d p 2.00 J 3 L 4 ker 0 cells  126 i0 6  norm      852.2  norm/N_*   5.9182  norm/A_*   6.8338
+ex d p 2.00 J 3 L 4 ker 1 cells  126 i0 6  norm       1212  norm/N_*   8.4189  norm/A_*   9.7213
+ex c p 2.00 J 4 L 4 ker 0 cells  262 i0 6  norm      94.03  norm/N_*   5.8769  norm/A_*   2.9384
+ex c p 2.00 J 4 L 4 ker 1 cells  262 i0 6  norm      152.3  norm/N_*   9.5178  norm/A_*   4.7589
+ex c p 1.50 J 4 L 4 ker 0 cells  248 i0 5  norm      83.08  norm/N_*   5.1923  norm/A_*   3.2710
+ex c p 1.50 J 4 L 4 ker 1 cells  248 i0 5  norm      125.8  norm/N_*   7.8616  norm/A_*   4.9525
+ex c p 3.00 J 4 L 4 ker 0 cells  262 i0 6  norm      79.49  norm/N_*   6.2592  norm/A_*   3.1296
+ex c p 3.00 J 4 L 4 ker 1 cells  262 i0 6  norm      124.8  norm/N_*   9.8298  norm/A_*   4.9149
+ex d p 1.50 J 4 L 4 ker 0 cells  262 i0 6  norm      855.5  norm/N_*   3.3416  norm/A_*   4.2102
+ex d p 1.50 J 4 L 4 ker 1 cells  262 i0 6  norm       1542  norm/N_*   6.0220  norm/A_*   7.5872
+ex d p 2.00 J 4 L 4 ker 0 cells  262 i0 6  norm       1385  norm/N_*   5.4118  norm/A_*   5.4118
+ex d p 2.00 J 4 L 4 ker 1 cells  262 i0 6  norm       2124  norm/N_*   8.2988  norm/A_*   8.2988
+ex c p 2.00 J 5 L 4 ker 0 cells  534 i0 6  norm        116  norm/N_*   5.1876  norm/A_*   2.3200
+ex c p 2.00 J 5 L 4 ker 1 cells  534 i0 6  norm      195.8  norm/N_*   8.7571  norm/A_*   3.9163
+ex c p 1.50 J 5 L 4 ker 0 cells  534 i0 6  norm      149.5  norm/N_*   6.9389  norm/A_*   4.0579
+ex c p 1.50 J 5 L 4 ker 1 cells  534 i0 6  norm      243.9  norm/N_*  11.3196  norm/A_*   6.6198
+ex c p 3.00 J 5 L 4 ker 0 cells  534 i0 6  norm      102.2  norm/N_*   5.7598  norm/A_*   2.5759
+ex c p 3.00 J 5 L 4 ker 1 cells  534 i0 6  norm      160.5  norm/N_*   9.0462  norm/A_*   4.0456
+ex d p 1.50 J 5 L 4 ker 0 cells  534 i0 6  norm       1260  norm/N_*   3.1511  norm/A_*   3.5510
+ex d p 1.50 J 5 L 4 ker 1 cells  534 i0 6  norm       2407  norm/N_*   6.0168  norm/A_*   6.7803
+ex d p 2.00 J 5 L 4 ker 0 cells  564 i0 7  norm       2022  norm/N_*   5.0553  norm/A_*   4.5216
+ex d p 2.00 J 5 L 4 ker 1 cells  564 i0 7  norm       4275  norm/N_*  10.6879  norm/A_*   9.5596
+ex c p 2.00 J 6 L 4 ker 0 cells 1078 i0 6  norm      137.9  norm/N_*   4.6922  norm/A_*   1.9156
+ex c p 2.00 J 6 L 4 ker 1 cells 1078 i0 6  norm      239.3  norm/N_*   8.1409  norm/A_*   3.3235
+ex d p 1.50 J 6 L 4 ker 0 cells 1078 i0 6  norm       1739  norm/N_*   3.0198  norm/A_*   3.1065
+ex d p 1.50 J 6 L 4 ker 1 cells 1078 i0 6  norm       3463  norm/N_*   6.0128  norm/A_*   6.1855

@@ -2,67 +2,71 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/sparse-information-loss-multilinear
 
-Status: DRAFT, paper audit pending
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 1.0, 29 December 2026, 20:00 PT).
 
-Version 1.0 (draft), 29 December 2026, 18:28 PT. "Multilinear sparse operators and multilinear Riesz transforms on a weighted space". 28 pages, 21 references, `amsart`.
+"Multilinear sparse operators and multilinear Riesz transforms on a weighted space". 29 pages (draft: 28), 23 references (draft: 21), `amsart`. Problem N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14), partial: m ≥ 2, all functions carry the same weight. Target: `targets/sparse-information-loss-5/` (record: `AUDIT.md` there).
 
-- **Problem:** N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14), partial: the case m ≥ 2, all functions carry the same weight.
-- **Target:** `targets/sparse-information-loss-5/` (record: `AUDIT.md` there).
-- **Why a new paper:** the results stand on their own, and the complete proofs need about 23 pages. The two older papers on N028 (`paper/sparse-information-loss`, `paper/sparse-loss-one-weight`) treat m = 1; they are final and were not changed.
-
-## Files
-
-| file | md5 |
+| | |
 |---|---|
-| `main.tex` | 55b6d389a9a1c0b09b2bf111725dbe59 |
-| `main.pdf` | 5f24f8fae30d4eb336b593f36882bc87 (changes with every build) |
+| `main.tex` | md5 a7fe03fe42e3dea4f53a186463b12eaf (audited draft: 55b6d389a9a1c0b09b2bf111725dbe59) |
+| `main.pdf` | md5 506eb16bb6b654d4b7bc569bc74f4e41 (changes with every build) |
+| Audit 1 | `AUDIT_paper_1.md`, md5 e89e27d527ed5adb15d21c48932db42e: ACCEPT WITH FIXES (0 fatal, 0 major, 8 minor, 7 cosmetic, 2 optional) |
+| Audit 2 | `AUDIT_paper_2.md`, md5 bdea735189de65fa7ea78ba4b5d3b734: ACCEPT WITH FIXES (0 fatal, 0 major, 6 minor in the paper and 6 on the sheet, 7 cosmetic, 5 optional); programs in `code_audit2/` (evidence only) |
 
-Build: pdfTeX, three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed. No proof uses a computation. (Exact checks of the exponents and a numerical check of the weights in Section 7, evidence only: `targets/sparse-information-loss-5/code_integrator/`.)
+Build: pdfTeX, four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no warnings, no undefined references, no overfull or underfull boxes. The numbers of all theorems, lemmas, equations and sections are the same as in the draft (139 labels compared); the numbers in the bibliography have changed ([LSU], [RS] are new). No estimate, exponent or constant was changed. No proof uses a computation.
 
-## Sources
+## Fixes of the two audits (merged by paper auditor 2)
 
-| file in `targets/sparse-information-loss-5/` | md5 |
-|---|---|
-| `constructor_A.md` (audited text) | 8bf0e039801f336754077cead527b6a8 |
-| `audit_hostile_A.md` | bd38e01e3fa5c4b05c7d6af9202eb411 |
-| `blind_reconstruction_A.md` (final version, 16:53 PT) | c139ea7a4c7c4ad454117146a6d98906 |
-| `blind_statements_A.md` | 7866bbb4bc4a528dc5cfde777f0cf2c4 |
+| Item | Place | What was done |
+|---|---|---|
+| A1 M6 (minor) | Theorem 2, first sentence | the quantifier "for every w" now belongs to (a), (b) only |
+| A1 C7 (cosmetic) | Theorem 3(d) | the assertion is written out, so that it covers p = 2 |
+| A1 M7 = A2 M5 (minor) | abstract | "best exponents" in place of "largest losses" (for all components the lower bound has a logarithm); text of audit 1 |
+| A1 M1 = A2 M3 (minor) | Section 1.4, "Qualitative equivalence" | the proof of Cao's theorem gives the power 6m/(m−1) of N_1(w); both auditors found this independently; text of audit 1 |
+| A1 M2, A2 M1 (minor) | Section 1.4, end of "Bounds in terms of the weight" | the bound that follows from [LMS] and [KN]; [ML] and the proof in [Cao] are named as earlier results; text of audit 1 |
+| A1 M3 = A2 M2 (minor) | the same paragraph | the best power for equal weights is justified: weights of audit 1 with its test functions |
+| A1 M4, A2 M1 (minor) | Section 1.4, "This project" | what [ML, Theorem 3] contains; text of audit 1 |
+| A1 M4 (minor) | Section 1.5, idea (2) | [ML, Theorem 1] used two random signs before |
+| A2 M4 (minor) | Section 1.5 (two places), first lines of Section 5, bibliography | credits: the examples and the slab argument for m = 1 [OW], [SIL]; Lacey–Sawyer–Uriarte-Tuero, Reguera–Scurry; Lemma 5.1 repeats a step of [OW, Lemma 4.2] |
+| A1 M5 = A2 C2 | Section 1.3, after the table | [OW, Theorems 1 and 2, Corollary 3] |
+| A1 C1 = A2 C1 | Section 1.3, before Theorem 2 | reference to Remark 5.5; text of audit 1 |
+| A1 C2 = A2 M6 | Remark 6.2 | all places where m ≥ 2 is used; text of audit 1 |
+| A1 C3 | Section 1.4, "Necessary conditions" | the denominator in [KN, Example 6.19] |
+| A1 C4 = A2 C6 | Corollary 4, last sentence | the infima in the last sentence of (c) are attained, too; text of audit 1 |
+| A1 C5 = A2 C7 | Section 1.3, table | the table is a display and stays with its sentence |
+| A2 C3 | Section 8.2, "The cubes" | "words I for which D_I is maximal" |
+| A2 C4 | Section 1.5; first lines of Section 6 | "slab" in place of "thin slab" |
+| A2 C5 | Section 8.5 | the norms tend to infinity by Lemma 2.3 |
+| A1 O1 (optional) | Section 9, item 3 | applied: a first upper bound against one component. The proof is one line ([LMS] and Lemma 2.3); auditor 2 checked it in the merge |
+| A1 M7, M8, C6; A2 S1–S6 | sheet N028 | all applied, see `CHANGES.md` |
 
-Not used: `constructor_A2.md`, `constructor_B.md` (work in progress, not checked).
+**Not applied (optional only):** A1 O2 (a heuristic model for (9.2), not a proof); A2, optional list, 1–5 (remarks on style and tightness; not needed).
 
-## Statements, sources of the proofs, checks
+## Wording of the points that are not treated here
 
-C = constructor, H = hostile audit, B = blind reconstruction (level 1, own complete proofs), I = integrator (writer of the paper, third reader). "Claim" is the numbering of `blind_statements_A.md`.
+Two further texts on N028 were being checked when this version was made: all components for p < 2 (`targets/sparse-information-loss-5/constructor_A2.md`) and different weights (`targets/sparse-information-loss-5B/`). They are not part of this paper and get their own integration. The sentences that called these points open now say that they are not treated (or not determined) here, so they stay correct in every case: Section 1.6, last sentence; title of Section 9 (before: "What remains open"); Section 9, item 1 (best exponent and best power for p < 2; inequality (9.2)) and item 5 (different weights); on the sheet: item (5) of the header, title and two items of the list at the end of Section 3. If the texts are verified, a reference can be added at these places.
 
-| paper | claim | proof in the paper | read by |
-|---|---|---|---|
-| Theorem 1(a) | 1 | B, Part II, simplified (one argument for all p in the case of the non-slab cubes) | statement: C, H, B; this text: I |
-| **Theorem 1(b), with log(e+N)** | 3 (there with log²) | B, II.4 | **B and I only** (with the square of the logarithm: C, H, B) |
-| Theorem 1(c) | 2 | from Theorem 3(a), (b) | C, H, B, I |
-| Theorem 2(a), first inequality | 4(a) | C, Lemma 5, with B, Lemma 2 and (4.8), (4.9): new combination | statement: C, H, B; this text: I |
-| **Theorem 2(a), second inequality for p > 2, without a logarithm** | 4(b) (there with a logarithm) | the same; B, end of IV.3 | **B and I only** (with the logarithm, and p = 2: C, H, B) |
-| Theorem 2(b), first inequality | 4(a) | C, Lemma 5 and Proposition 4(b), with B | statement: C, H, B; this text: I |
-| **Theorem 2(b), second inequality** (power of the norm, p < 2) | not in the claims; remark at the end of Section 4 of C | short proof by I: the two bounds in (5.2) | C (remark), H (read as part of the text), I |
-| **Theorem 2(c), first inequality, with (log)^{−1/(mp+s)}** | 4(c) (there with (log)^{−1}) | C, Section 7, with a finer count of the nodes (Lemma 8.1) | **B (own proof) and I only** |
-| Theorem 2(c), second and third inequality | 4(c), 4(d) | C, Section 7 | C, H, B, I |
-| **Theorem 2(c), fourth inequality** (1 + 1/(2m)) | not in the claims; one line in 7.8 of C | the same | C, H (as part of the text), I |
-| **Theorem 3(a)** (one common zero (u,…,u), exponent 1/(mp+p−1)) | not in the claims in this form | B, Part III, type P | known from part 4 of the target (`targets/sparse-information-loss-4`, Theorem 3(b), audited there); this proof: B and I |
-| Theorem 3(b) | 5(a) | B, Part III, type D | C (other weight), H, B, I |
-| Theorem 3(c), (d) | 5(b), 5(c) | C, Section 7 | C, H, B, I |
-| Corollary 4 | "Consequences" | Section 8.5 | C, H, B, I |
+## Statements, sources of the proofs, readers
 
-So the following statements have been read by two people only: the first power of the logarithm in Theorem 1(b); the missing logarithm in Theorem 2(a) for p > 2; the power of the logarithm in the first inequality of Theorem 2(c). The second inequality in Theorem 2(b) and the fourth one in Theorem 2(c) were not among the claims given to the blind reader.
+C = constructor, H = hostile audit, B = blind reconstruction (level 1, own complete proofs), I = integrator, P1, P2 = paper auditors (both derived every proof again). All statements were found correct by P1 and P2; only the wording of Theorem 2 (quantifier) and of Theorem 3(d) (case p = 2) was repaired.
 
-## Points that a paper auditor should attack first
+| statement | proof in the paper from | read by |
+|---|---|---|
+| Theorem 1(a); Theorem 1(c) | B, Part II; Theorem 3(a), (b) | C, H, B, I, P1, P2 |
+| Theorem 1(b), first power of the logarithm | B, II.4 | B, I, P1, P2 (with the square of the logarithm also C, H) |
+| Theorem 2(a), first inequality; 2(b), first inequality | C, Lemma 5, with B, Lemma 2: new combination | C, H, B (statement); I, P1, P2 (this text) |
+| Theorem 2(a), second inequality for p > 2, no logarithm | the same; B, end of IV.3 | B, I, P1, P2 |
+| Theorem 2(b), second inequality | I: the two bounds in (5.2) | C (remark), H, I, P1, P2 |
+| Theorem 2(c), first inequality, (log)^{−1/(mp+s)} | C, Section 7, with Lemma 8.1 | B, I, P1, P2 |
+| Theorem 2(c), other inequalities | C, Section 7 | C, H, I, P1, P2; the second and third one also B |
+| Theorem 3(a) | B, Part III, type P (statement known from `targets/sparse-information-loss-4`, Theorem 3(b)) | B, I, P1, P2 |
+| Theorem 3(b), (c), (d); Corollary 4 | B, Part III; C, Section 7; Section 8.5 | C, H, B, I, P1, P2 |
 
-1. **Section 5 is a new combination** of the two sources (cubes that split, from C; levels, dual sum and Carleson condition for w, from B). Only the writer has read it in this form. Critical: Lemma 5.2 with a general function h; Proposition 5.3 (the averages ⟨σ⟩_T grow geometrically on the cubes with the same k(T)); Proposition 5.4, Step 1 (p' ≤ 2) and Step 3 (Jensen, p ≥ 2).
-2. Lemma 2.1(b): the same signs on two inputs; the sign of the kernel of R_1^{(1)} − R_1^{(2)} does not depend on x; the terms are nonnegative for all x, also far from the cube.
-3. Lemma 3.1: the two families of stopping cubes; the sums over the classes of ⟨σ⟩_R converge in both cases (r > m).
-4. Lemma 4.1 and Proposition 4.2: F_P lies in P_* ∩ E_P; the powers of N.
-5. Proposition 6.1, Step 3: the left-right argument (6.9); the constants C_2(λ), ε_0(λ) and that (6.8) does not depend on λ; F_T may lie outside Q, see (6.12); m ≥ 2 in the choice of b_T.
-6. Proposition 6.1, Step 4: the trivial bound κ_a ≤ C2^{a/(r−1)} is enough for all p (B distinguishes p ≥ 2 and p < 2).
-7. Absorption of X in Section 6: X < ∞; the order of the constants C_1, C_3, C_4, λ_a.
-8. Section 7: (7.7) for the two cases; the scales ρ ≤ c_3|x|, where (7.6) is used; all powers of k.
-9. Section 8: the profile of the peaks (exponent n+1 and δ^{−1} ≈ χ^{r'}, resp. J^{p/2}; C uses n+1/2) and the peak nodes; Lemma 8.1, where the factor t_ν replaces JL nodes by J; (8.10).
-10. Section 8.3, main terms: (8.13) holds for w and not only for ω. Section 8.4, main terms: the product U_1⋯U_m does not occur.
-11. The comparison with the literature in Section 1.4 (statements and numbers were compared with the arXiv versions or the open full texts, see `AUDIT.md` of the target).
+---
+
+## Record of the draft (29 December 2026, 18:28 PT; shortened)
+
+- `main.tex` md5 55b6d389a9a1c0b09b2bf111725dbe59, 28 pages, 21 references. Written by the integrator of the target from `constructor_A.md` (md5 8bf0e039801f336754077cead527b6a8), `audit_hostile_A.md` (bd38e01e3fa5c4b05c7d6af9202eb411), `blind_reconstruction_A.md` (c139ea7a4c7c4ad454117146a6d98906), `blind_statements_A.md` (7866bbb4bc4a528dc5cfde777f0cf2c4). Not used: `constructor_A2.md`, `constructor_B.md`.
+- Why a new paper: the results stand on their own, and the complete proofs need about 23 pages. The older papers on N028 (`paper/sparse-information-loss`, `paper/sparse-loss-one-weight`) treat m = 1; they are final and were not changed.
+- The draft named eleven points for the auditors (new combination in Section 5; signs in Lemma 2.1(b); two families of stopping cubes; hidden sets F_P; the left-right argument (6.9) and the constants that depend on λ; trivial bound for κ_a; absorption of X; scales in Section 7; peak nodes and Lemma 8.1; main terms in Sections 8.3 and 8.4; Section 1.4). Both auditors examined all of them; only Section 1.4 needed changes.
+- Evidence (no proof uses it): `targets/sparse-information-loss-5/code_integrator/`.
