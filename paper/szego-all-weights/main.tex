@@ -122,7 +122,7 @@ So the first condition in \eqref{eq:rec} is \eqref{eq:r2} with a nonlinear corre
 For $s$ in a neighbourhood of $s^0$ the functional $F^0$ has exactly one minimizer among the probability measures on $[-2,2]$ with the first coefficients $s$. Let $\Pb_A(s)$ be the next two entries of its Jacobi matrix. If $p_n\to1$, $q_n\to0$ and $\sum_n|(q_{n+k},p_{n+k+1})-\Pb_A(s_n)|^2<\infty$, then $\Lambda_A(J)<\infty$.
 \end{theorem}
 
-If $A(2)A(-2)\ne0$, then $\Pb_A=\Psi_A$ near $s^0$, and the condition is also necessary. If $A(2)A(-2)=0$, we do not know whether it is.
+If $A(2)A(-2)\ne0$, then $\Pb_A=\Psi_A$ near $s^0$, and the condition is also necessary. If $A(2)A(-2)=0$, we know this only for $A_*=(2\mp x)^2$ (Section~\ref{s:open}, item~2).
 
 \subsection{Weights with an \texorpdfstring{$\ell^r$}{l-r} condition}\label{ss:class}
 \begin{theorem}\label{thm:class}
@@ -170,14 +170,14 @@ The map that sends $B$ to the first $L$ Schur parameters of $B/A_B$ is a homeomo
 \end{equation}
 \end{theorem}
 
-For $W=\prod_k(1-\cos(\theta-\theta_k))^{m_k}$ and $L=\sum_km_k$ the linear part of $\alpha_{n+L}-\Psi_W(\alpha_n,\dots,\alpha_{n+L-1})$ is $\prod_k(S-e^{-i\theta_k})^{m_k}\alpha$ (Proposition~\ref{prop:circlelinear}). This is the quadratic condition in Simon's conjecture. For $W=1-\cos\theta$ one finds $\Psi_W(a)=a/(1+|a|)$, and \eqref{eq:circle} is equivalent to Simon's conditions $(S-1)\alpha\in\ell^2$ and $\alpha\in\ell^4$ (Section~\ref{ss:circleexample}).
+The first statement is known; see Section~\ref{ss:literature}. For $W=\prod_k(1-\cos(\theta-\theta_k))^{m_k}$ and $L=\sum_km_k$ the linear part of $\alpha_{n+L}-\Psi_W(\alpha_n,\dots,\alpha_{n+L-1})$ is $\prod_k(S-e^{-i\theta_k})^{m_k}\alpha$ (Proposition~\ref{prop:circlelinear}). This is the quadratic condition in Simon's conjecture. For $W=1-\cos\theta$ one finds $\Psi_W(a)=a/(1+|a|)$, and \eqref{eq:circle} is equivalent to Simon's conditions $(S-1)\alpha\in\ell^2$ and $\alpha\in\ell^4$ (Section~\ref{ss:circleexample}).
 
 \subsection{Comparison with the literature}\label{ss:literature}
 \emph{Explicit conditions.} Without a priori assumptions on the coefficients, conditions for $\Lambda_A(J)<\infty$ were proved for $A=1$ \cite{KS}, $A=x^2$ (Laptev, Naboko and Safronov \cite[Theorem~1.2]{LNS}), the squares of the Chebyshev polynomials of the second kind \cite[Theorem~6.4]{NPVY}, and $A=(4-x^2)^2$ with compact $J-J_0$ (Kupin \cite[Theorem~0.1]{Ku04}). They all have the form \eqref{eq:lr}, with $r=4$ if $A$ is not constant. The papers \cite{I,II,III} treat the cases (b) and (c) of Theorem~\ref{thm:class}, and all weights with $A(\pm2)\ne0$ whose zeros in $(-2,2)$ have multiplicity at most $4$. In the last case $\ddj$ has to be corrected in \eqref{eq:r2} by an explicit quadratic term. That \eqref{eq:lr} is false for certain weights is shown in \cite[Theorem~2, Proposition~7.3]{I} and \cite[Theorem~1.4, Proposition~11.2]{III}. For the case (d) and for most weights with zeros of high multiplicity no such condition was known. Yuditskii wrote in 2015 about the results of \cite{NPVY} that ``only for a very special family (related to Chebyshev polynomials of an arbitrary degree $n$)'' they ``were able to convert the result'' to ``explicit relations on the coefficients'', and that ``[o]therwise, each particular case becomes a reason for an interesting research'' \cite[Section~1.2]{Yu}. In this sense our Theorem~\ref{thm:main} is not explicit, except for special weights.
 
-\emph{Local densities.} For every $A$ there is a continuous nonnegative function of finitely many neighbouring coefficients whose sum over all shifts is finite if and only if $\Lambda_A(J)<\infty$. This is due to Nazarov, Peherstorfer, Volberg and Yuditskii \cite[Lemma~3.1, Corollaries~3.3 and~3.4]{NPVY}; the proof is by duality, and the function is not computed. In the introduction of the printed version (we quote the page proofs) they write: ``This positive function hides the sum rules! But we use only its existence rather than how it looks like to prove our trace formula and orthogonal polynomial asymptotics.'' On the circle the same was done by Denisov and Kupin \cite[Lemma~2.2, Theorem~2.3]{DK}. Conditions in which a series of explicit terms of both signs has to converge are in Golinskii and Zlato\v{s} \cite[Theorem~3.3]{GZ} and, by large deviations, in Breuer, Simon and Zeitouni \cite[Theorem~3.5]{BSZ} and Gamboa, Nagel and Rouault \cite{GNR,GNR25}. New in Theorems~\ref{thm:main} and~\ref{thm:circle} is how such a function looks like, up to constant factors: it is comparable to the square of the distance to a recursion, plus the term with $g_A$ on the line, and the recursion is described.
+\emph{Local densities.} For every $A$ there is a continuous nonnegative function of finitely many neighbouring coefficients such that for all $J$ with $p_n\to1$ and $q_n\to0$ its sum over all shifts is finite if and only if $\Lambda_A(J)<\infty$. This is due to Nazarov, Peherstorfer, Volberg and Yuditskii \cite[Lemma~3.1, Corollaries~3.3 and~3.4]{NPVY}; the proof is by duality, and the function is not computed. In the introduction of the printed version (we quote the page proofs) they write: ``This positive function hides the sum rules! But we use only its existence rather than how it looks like to prove our trace formula and orthogonal polynomial asymptotics.'' On the circle the same was done by Denisov and Kupin \cite[Lemma~2.2, Theorem~2.3]{DK}. Conditions in which a series of explicit terms of both signs has to converge are in Golinskii and Zlato\v{s} \cite[Theorem~3.3]{GZ} and, by large deviations, in Breuer, Simon and Zeitouni \cite[Theorem~3.5]{BSZ} and Gamboa, Nagel and Rouault \cite{GNR,GNR25}. New in Theorems~\ref{thm:main} and~\ref{thm:circle} is what such a function looks like, up to constant factors: it is comparable to the square of the distance to a recursion, plus the term with $g_A$ on the line, and the recursion is described.
 
-\emph{Minimizers.} Weighted entropies with given moments or Taylor coefficients, and their minimizers, are well known in systems theory. The functions $B/A_B$ occur in Byrnes, Georgiou and Lindquist \cite{BGeL}. The dual problem, which is a concave maximization over nonnegative polynomials, is due to Byrnes, Gusev and Lindquist \cite{BGuL}; see also Byrnes and Lindquist \cite{BL} for general moment problems. For moment problems on compact sets Karlsson, Lindquist and Ringh \cite[Theorems~5.1 and~5.2]{KLR} proved that there are minimizers of the form \eqref{eq:sigmas}, with a singular part on the zeros of the polynomial in the denominator. So Theorem~\ref{thm:min} is a variant of known results; we give a complete proof, because we need the uniqueness and the continuity. If $W>0$ on the circle, the measures with the Schur functions $B/A_B$ are the rational extensions of bounded degree of a finite covariance sequence, with prescribed zeros. That there is exactly one for given data was conjectured, and in part proved, by Georgiou \cite{Ge}, and it was proved by Byrnes, Lindquist, Gusev and Matveev \cite{BLGM}. The recursion $a_{n+L}=\Psi_W(a_n,\dots,a_{n+L-1})$ is then the restriction of a fast filtering algorithm, which was studied as a nonlinear dynamical system in \cite{BLM,BLGM}, to the leaf with the given zeros. So for $W>0$ the first statement of Theorem~\ref{thm:circle} and the recursion are essentially known. New are the relation to $\int W\log w\,dm$ and the case in which $W$ has zeros on the circle. In Theorem~\ref{thm:min} the weight lives on $[-2,2]$, but the measures live on $\R$. Therefore the polynomials $\rho_s$ are nonnegative on $\R$, and point masses outside $[-2,2]$ can occur.
+\emph{Minimizers.} Weighted entropies with given moments or Taylor coefficients, and their minimizers, are well known in systems theory. The functions $B/A_B$ and their extremal property (Lemma~\ref{lem:minC}) are, for all $W$, in Byrnes, Georgiou, Lindquist and Megretski \cite[Theorems~1 and~5]{BGLM}; in the equivalent form $(A_B+zB)/(A_B-zB)$, with positive real part, they occur already in Byrnes, Georgiou and Lindquist \cite{BGeL}. The dual problem, which is a concave maximization over nonnegative polynomials, is due to Byrnes, Gusev and Lindquist \cite{BGuL}; see also Byrnes and Lindquist \cite{BL} for general moment problems. For moment problems on compact sets Karlsson, Lindquist and Ringh \cite[Theorems~5.1 and~5.2]{KLR} proved that there are minimizers of the form \eqref{eq:sigmas}, with a singular part on the zeros of the polynomial in the denominator. So Theorem~\ref{thm:min} is a variant of known results; we give a complete proof, because we need the uniqueness and the continuity. On the circle, the measures with the Schur functions $B/A_B$ are the rational extensions of bounded degree of a finite covariance sequence, with prescribed zeros. Georgiou proved in his thesis \cite[Theorem~(7.1)]{Ge83} that for given data and every $W$ there is at least one, and he conjectured that there is only one \cite[Conjecture~(7.7)]{Ge83}; see also \cite{Ge}. The uniqueness was proved by Byrnes, Lindquist, Gusev and Matveev \cite{BLGM} for $W>0$, and by Georgiou \cite{Ge99} also if $W$ has zeros on the circle; the theorem is stated for Schur functions, with its history, in \cite[Theorem~1 and Remark~1]{Ge01}. That the extension depends continuously on the data is contained in \cite[Theorem~18]{BGLM}. So the first statement of Theorem~\ref{thm:circle} is known for all $W$. (Apply these theorems to $z$ times the Schur function; in \cite{BGLM} take the inner function $z^{L+1}$.) If $W>0$, the recursion $a_{n+L}=\Psi_W(a_n,\dots,a_{n+L-1})$ is the restriction of a fast filtering algorithm, which was studied as a nonlinear dynamical system in \cite{BLM,BLGM}, to the leaf with the given zeros. New is the equivalence \eqref{eq:circle}, that is, the relation of the recursion to $\int W\log w\,dm$. In Theorem~\ref{thm:min} the weight lives on $[-2,2]$, but the measures live on $\R$. Therefore the polynomials $\rho_s$ are nonnegative on $\R$, and point masses outside $[-2,2]$ can occur.
 
 \emph{The circle.} Simon's conjecture was disproved by Lukic \cite{Lu13}, who proposed a modified condition. It is true if all critical points have multiplicity at most $2$ \cite{II}, and false in general \cite{Yan26,I}. For one critical point of any order Simon's conjecture is true \cite{III}; the history is described in \cite{II,III}. Theorem~\ref{thm:circle} holds for all $W$, but it is less explicit.
 
@@ -647,7 +647,7 @@ Along a subsequence $g_n\to g$ weakly in $L^2(\sigma_0)$, so $\vartheta(Bh)=\int
 Since $b_{2k}=1$, the numbers $x_{2k+1}:=\vartheta(P_{2k+1})$ and $x_{2k+2}:=\vartheta(P_{2k+2})$ are determined by $x_1,\dots,x_{2k}$. So they do not depend on the subsequence, and $\eps_n^{-1}\int P_{2k+i}\,d\sigma_n\to x_{2k+i}$ for the whole sequence, $i=1,2$. Let $y_n\in\R^2$ be the entries $\ddj_{2k+1},\ddj_{2k+2}$ of $J_{s_n}$. Then $y_n\to0$, because $\Psi_A$ is continuous, and by \eqref{eq:firstorder} $y_n=\eps_n(x_{2k+1},x_{2k+2})+o(\eps_n)+O(\eps_n^2+|y_n|^2)$. Hence $y_n=\eps_n(x_{2k+1},x_{2k+2})+o(\eps_n)$. Every sequence $s_n\to s^0$ has a subsequence as in the set-up. So $\Psi_A$ is differentiable at $s^0$, and its derivative is the continuation of $(x_1,\dots,x_{2k})$ by the recursion $\sum_ib_ix_{i+l}=0$, $l=1,2$. This is the theorem.\qed
 
 \begin{remark}
-If $A(\pm2)\ne0$, there is another proof: for $s$ near $s^0$ the function $(m_s+\zeta)/(m_s+1/\zeta)$, where $m_s$ is the $m$-function of $J_s$, is a quotient of two polynomials in $\zeta$ after the cancellation of common zeros, and its denominator tends to $2b(\zeta)(1-\zeta^2)$. This is the way in which the recursion appears on the circle in Proposition~\ref{prop:circlelinear}.
+If $A(\pm2)\ne0$, there is another proof: for $s$ near $s^0$ the function $(m_s+\zeta)/(m_s+1/\zeta)$, where $m_s$ is the $m$-function of $J_s$, is a quotient of two polynomials in $\zeta$ after the cancellation of common zeros, and its denominator, suitably normalized, tends to $b(\zeta)(1-\zeta^2)$. This is the way in which the recursion appears on the circle in Proposition~\ref{prop:circlelinear}.
 \end{remark}
 
 \subsection{The weight \texorpdfstring{$x^2$}{x2}}\label{ss:x2}
@@ -739,6 +739,8 @@ The bounded analytic function $\log(1+\bar\alpha_nzf_{n+1})=\sum_{j\ge1}l_jz^j$ 
 
 \subsection{The minimizers}
 For a polynomial $B$ of degree at most $L-1$ let $A_B$ be as in \eqref{eq:AB}; it exists by the theorem of Fej\'er and Riesz. Put $f_B=B/A_B$.
+
+Lemmas~\ref{lem:minC} and~\ref{lem:homeo} are essentially contained in \cite[Theorems~1, 5 and~18]{BGLM}; we give short proofs.
 
 \begin{lemma}\label{lem:minC}
 $f_B$ is a Schur function, $\cE(f_B)<\infty$, and for every Schur function $g$ with $g-f_B=O(z^L)$ at $z=0$
@@ -941,7 +943,7 @@ Y_{n-1}=\Bigl(I-t\,\mathsf K(tn)-t\sum_{\omega'}e^{i\omega'n}\mathsf K_{\omega'}
 
 \emph{Step 2: averaging.} Let $\mathsf G_n=I+t\sum_{\omega'}(1-e^{-i\omega'})^{-1}e^{i\omega'n}\mathsf K_{\omega'}(tn)$. Then $\mathsf G_n-\mathsf G_{n-1}=t\sum_{\omega'}e^{i\omega'n}\mathsf K_{\omega'}(tn)+O(t^2)$, and so $\tilde Y_n=\mathsf G_n^{-1}Y_n$ satisfies $\tilde Y_{n-1}=(I-t\,\mathsf K(tn)+O(t^2))\tilde Y_n$. Away from the support of $x^t$ we have $\mathsf G_n=I$. There are $O(1/t)$ factors different from $I$. So by Euler's method $\tilde Y_n$ converges, uniformly for $|\xi|\le\Xi$, to the solution $(\mathsf A,\mathsf B)^T$ of $Y'=\mathsf K(X)Y$ with $Y=(1,0)^T$ for large $X$. To the left of the support $A_n=\fra_{x^t}(e^{-i\varphi})$.
 
-\emph{Step 3: gauge transformation.} Put $\mathsf A=e^{-ic_\theta F}\mathsf a$, $\mathsf B=e^{ic_\theta F}\mathsf b$ and $\tilde q=-ie^{-i\theta}\zeta(2X)e^{2ic_\theta F(X)}/\sin\theta$. Then $\mathsf a'=\tilde qe^{2i\xi X}\mathsf b$ and $\mathsf b'=\overline{\tilde q}\,e^{-2i\xi X}\mathsf a$. This is the system in (F5) with the potential $-\overline{\tilde q}$ and the parameter $-2\xi$. By the symmetries in (F5) the modulus of $\mathsf A$ near $-\infty$ is $|a(-2\xi;-\overline{\tilde q})|=|a(2\xi;\tilde q)|=|a(2\xi;q_*)|$. This proves (a).
+\emph{Step 3: gauge transformation.} Put $\mathsf A=e^{-ic_\theta F}\mathsf a$, $\mathsf B=e^{ic_\theta F}\mathsf b$ and $\tilde q=-ie^{-i\theta}\zeta(2X)e^{2ic_\theta F(X)}/\sin\theta$. Then $\mathsf a'=\tilde qe^{2i\xi X}\mathsf b$ and $\mathsf b'=\overline{\tilde q}\,e^{-2i\xi X}\mathsf a$. For large $X$ we have $\mathsf a=e^{ic_\theta F(\infty)}$ and $\mathsf b=0$. Up to this constant factor of modulus $1$, this is the solution of the system in (F5) with the potential $-\overline{\tilde q}$ and the parameter $-2\xi$. By the symmetries in (F5) the modulus of $\mathsf A$ near $-\infty$ is $|a(-2\xi;-\overline{\tilde q})|=|a(2\xi;\tilde q)|=|a(2\xi;q_*)|$. This proves (a).
 
 \emph{Step 4.} By \eqref{eq:HA} $H_A(x^t)$ is at least the integral of $\frac12W_A\log|\fra_{x^t}|^2$ over the two arcs $|\varphi\mp\theta|\le t\Xi$, and $|\fra(\bar z)|=|\fra(z)|$. For $\varphi=\theta+t\xi$ we have $W_A(\varphi)=t^{2m}(w_*\xi^{2m}+O(t))$ with $w_*>0$ and $dm=t\,d\xi/2\pi$. So by (a) the left side of \eqref{eq:wavelow} is at least $c\int_{-\Xi}^\Xi\xi^{2m}\log|a(2\xi;q_*)|^2d\xi$. Let $\Xi\to\infty$, substitute $2\xi$, and use \eqref{eq:coercive}.
 \end{proof}
@@ -1039,7 +1041,7 @@ Let $N_6(x)=\norm{(S-1)^4x}_2^2+\norm x_6^6$.
 \subsection{Symbols and slowly varying sequences}\label{ss:symbols}
 By \eqref{eq:forms} $H_s(x)$ is the integral of $\sigma_s(\varphi)\prod_{i\le s}\hat x(\varphi_i)$ over $\{\sum\varphi_i\equiv0\}$ plus the integral of $\sigma_s'(\varphi)\prod\hat x(\varphi_i)$ over $\{\sum\varphi_i\equiv\pi\}$ (modulo $2\pi$), with trigonometric polynomials $\sigma_s$ and $\sigma'_s$, which we choose symmetric. Let $\Pi=\{\xi\in\R^s:\sum\xi_i=0\}$, and let $\sigma_{s,d}$ be the homogeneous part of degree $d$ of the Taylor series of $\sigma_s$ at $0$ on $\Pi$. We use the following facts from \cite{III}.
 
-(F6) \cite[Lemma~4.2]{III} Let $v^t_j=t^2u^t(tj)$, where $u^t\in C_c^\infty(\R;\R)$ depends smoothly on $t\in[0,t_0]$ and all supports are in one compact set. Then for every $d_0$
+(F6) \cite[Lemma~4.2 and its proof]{III} Let $v^t_j=t^2u^t(tj)$, where $u^t\in C_c^\infty(\R;\R)$ depends smoothly on $t\in[0,t_0]$ and all supports are in one compact set. Then for every $d_0$
 \[
 H_s(v^t)=\sum_{d=0}^{d_0}t^{2s-1+d}\,\mathcal B_{s,d}(u^t)+O(t^{2s+d_0}),\qquad\mathcal B_{s,d}(u)=(2\pi)^{1-s}\int_\Pi\sigma_{s,d}(\xi)\prod_i\hat u(\xi_i)\,d\xi .
 \]
@@ -1151,9 +1153,19 @@ The multiplicity $4$ is a borderline. A slowly varying $\ddj$ acts at the other 
 
 2. \emph{The second series.} Let $A(2)A(-2)=0$. Is the condition of Theorem~\ref{thm:one} necessary? Equivalently, can one omit the condition $\sum_ng_A(s_n)<\infty$ in Theorem~\ref{thm:main} if $\Psi_A$ is replaced by $\Pb_A$? The cost $D^\bullet$ in Section~\ref{s:one} can be negative, so our proof does not decide this.
 
-3. \emph{Weights that change their sign.} Kupin \cite[Section~6.2]{Ku05} asks for necessary and sufficient conditions for the weights $(4-x^2)^{m-1/2}$. For odd $m$ and all $J\in\cJ$ they are given in \cite[Theorem~1.2]{III}. For even $m$ the polynomial $A=(4-x^2)^{m-1}$ is negative outside $[-2,2]$, and the eigenvalues enter with the opposite sign. If the spectrum of $J$ is $[-2,2]$, Theorem~\ref{thm:circle} applies (Remark~\ref{rem:geronimus}). For other $J$ the question is open.
+For $A_*=(2-x)^2$, and by symmetry for $A_*=(2+x)^2$, the answer is yes. Indeed, if $\Lambda_A(J)<\infty$, then $\ddj\in\ell^4$ \cite[Theorem~1(b)]{I}. So by Theorem~\ref{thm:main} it is enough to show that
+\begin{equation}\label{eq:twopsi}
+|\Psi_A(s)-\Pb_A(s)|\le C\eps^2,\qquad\eps=|s-s^0|\to0 .
+\end{equation}
+If $\sigma_s$ is carried by $[-2,2]$, then $\sigma_s=\sigma^\bullet_s$. Otherwise, with $t=2-x$, we have $\rho_s=r(t+h)^2$, $h>0$, and $\sigma_s$ has a mass $\tau>0$ at $t=-h$. Let $\rho^\bullet_s=r^\bullet(t^2+Pt+Q)$. The identity in \eqref{eq:dual} holds for $\sigma=\sigma_s$ and $\rho=\rho^\bullet_s$ too, and $F^0(\sigma_s)=V(s)\le V^\bullet(s)=\Phi_s(\rho^\bullet_s)$. So $\rho_s^\bullet\le0$ at $t=-h$, that is, $Q\le Ph-h^2$. Hence $P\ge h$ and $0\le Q\le\frac14P^2$. Let $e_j$ be the integral of $t^j$ with respect to $\sigma_s$; for $j\le2$ it is the same for $\sigma^\bullet_s$. Integrate $\rho_s/(t+h)=r(t+h)$ with respect to $\sigma_s$ and $t$ with respect to $\sigma_s^\bullet$. The point masses are at $t=-h$ and at $t=0$ and do not contribute. Since $\int t^{-1}d\sigma_0=1$, we get
+\[
+r(e_1+h)=\int\frac{t^2\,d\sigma_0}{t+h}=2-h+O(h^2),\qquad r^\bullet e_1=\int\frac{t^3\,d\sigma_0}{t^2+Pt+Q}=2-P+O(P^2) .
+\]
+Moreover $r(e_2+2he_1+h^2)=r^\bullet(e_2+Pe_1+Q)=\nu_0=5$. Division gives $2h=2(e_2-5)-5(e_1-2)+O(\eps h+h^2)$ and $P=2(e_2-5)-5(e_1-2)+O(\eps P+P^2)$. So $h$ and $P$ are $O(\eps)$, and $P-2h$, $Q$ and $h^2$ are $O(\eps^2)$. By Proposition~\ref{prop:algebraic}(a), which holds for $\sigma^\bullet_s$ as well, the next two moments of $\sigma_s$ and of $\sigma_s^\bullet$ are given by the same formulas with $(2h,h^2)$ and with $(P,Q)$. This proves \eqref{eq:twopsi}. For other weights we do not have such an estimate.
 
-4. \emph{Decompositions on the circle.} For which $W$ is the condition \eqref{eq:circle} equivalent to the condition of Lukic \cite{Lu13}, that is, to a decomposition of $\alpha$ into sequences $\beta^{(k)}$ with $(S-e^{-i\theta_k})^{m_k}\beta^{(k)}\in\ell^2$ and $\beta^{(k)}\in\ell^{2m_k+2}$? This is known if all $m_k\le2$ \cite{II}, and for equal multiplicities $m\ge3$ it holds if and only if the $e^{i\theta_k}$ are the vertices of a regular polygon \cite{III}.
+3. \emph{Weights that change their sign.} Kupin \cite[Section~6.2]{Ku05} asks for necessary and sufficient conditions for the weights $(4-x^2)^{m-1/2}$. For odd $m$ and all $J\in\cJ$ they are given in \cite[Theorem~1.2]{III}. For even $m$ the polynomial $A=(4-x^2)^{m-1}$ is negative outside $[-2,2]$, and the eigenvalues enter with the opposite sign; for $m=2$ there are partial results of Zlato\v{s} \cite{Zl}. If the spectrum of $J$ is $[-2,2]$, Theorem~\ref{thm:circle} applies (Remark~\ref{rem:geronimus}). For other $J$ the question is open.
+
+4. \emph{Decompositions on the circle.} For which $W$ is the condition \eqref{eq:circle} equivalent to the condition of Lukic \cite{Lu13}, that is, to a decomposition of $\alpha$ into sequences $\beta^{(k)}$ with $(S-e^{-i\theta_k})^{m_k}\beta^{(k)}\in\ell^2$ and $\beta^{(k)}\in\ell^{2m_k+2}$? This is known if all $m_k\le2$ \cite{II}, and for equal multiplicities $m\ge3$ it holds if and only if the $e^{i\theta_k}$ are the vertices of a regular polygon \cite{III}; here one point and two opposite points count as regular polygons.
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -1168,6 +1180,9 @@ J.~Breuer, B.~Simon and O.~Zeitouni, \emph{Large deviations and the Lukic conjec
 
 \bibitem{BGeL}
 C.~I.~Byrnes, T.~T.~Georgiou and A.~Lindquist, \emph{A generalized entropy criterion for Nevanlinna--Pick interpolation with degree constraint}, IEEE Trans. Automat. Control \textbf{46} (2001), no.~6, 822--839.
+
+\bibitem{BGLM}
+C.~I.~Byrnes, T.~T.~Georgiou, A.~Lindquist and A.~Megretski, \emph{Generalized interpolation in $H^\infty$ with a complexity constraint}, Trans. Amer. Math. Soc. \textbf{358} (2006), no.~3, 965--987.
 
 \bibitem{BGuL}
 C.~I.~Byrnes, S.~V.~Gusev and A.~Lindquist, \emph{From finite covariance windows to modeling filters: a convex optimization approach}, SIAM Rev. \textbf{43} (2001), no.~4, 645--675.
@@ -1193,8 +1208,17 @@ F.~Gamboa, J.~Nagel and A.~Rouault, \emph{Sum rules via large deviations: extens
 \bibitem{GNR25}
 F.~Gamboa, J.~Nagel and A.~Rouault, \emph{Sum rules via large deviations: polynomial potentials and multi-cut regime on the unit circle}, preprint, 2025, arXiv:2509.23814.
 
+\bibitem{Ge83}
+T.~T.~Georgiou, \emph{Partial realization of covariance sequences}, Ph.D. thesis, Center for Mathematical System Theory, University of Florida, Gainesville, 1983.
+
 \bibitem{Ge}
 T.~T.~Georgiou, \emph{Realization of power spectra from partial covariance sequences}, IEEE Trans. Acoust. Speech Signal Process. \textbf{35} (1987), no.~4, 438--449.
+
+\bibitem{Ge99}
+T.~T.~Georgiou, \emph{The interpolation problem with a degree constraint}, IEEE Trans. Automat. Control \textbf{44} (1999), no.~3, 631--635.
+
+\bibitem{Ge01}
+T.~T.~Georgiou, \emph{Analytic interpolation and the degree constraint}, Int. J. Appl. Math. Comput. Sci. \textbf{11} (2001), no.~1, 271--279.
 
 \bibitem{GZ}
 L.~Golinskii and A.~Zlato\v{s}, \emph{Coefficients of orthogonal polynomials on the unit circle and higher-order Szeg\H{o} theorems}, Constr. Approx. \textbf{26} (2007), no.~3, 361--382; arXiv:math/0509192.
@@ -1247,6 +1271,8 @@ J.~Yan, \emph{A mixed-resonance counterexample to the Lukic conjecture}, unrefer
 \bibitem{Yu}
 P.~Yuditskii, \emph{Killip--Simon problem and Jacobi flow on GMP matrices}, Adv. Math. \textbf{323} (2018), 811--865; arXiv:1505.00972.
 
+\bibitem{Zl}
+A.~Zlato\v{s}, \emph{Sum rules for Jacobi matrices and divergent Lieb--Thirring sums}, J. Funct. Anal. \textbf{225} (2005), no.~2, 371--382; arXiv:math-ph/0406007.
 \end{thebibliography}
 
 \end{document}

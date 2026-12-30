@@ -1,0 +1,6 @@
+== A=(x-1)^4, k=2, b=['1.0', '-2.0', '3.0', '-2.0', '1.0']
+  linear part, defect/|s-s0| for |s-s0|=1e-2..1e-5: ['0.37', '0.121', '0.0386', '0.0122']
+  linear part, defect/|s-s0| for |s-s0|=1e-2..1e-5: ['0.264', '0.0795', '0.0247', '0.00777']
+  linear part, defect/|s-s0| for |s-s0|=1e-2..1e-5: ['0.0471', '0.0128', '0.00383', '0.00119']
+  linear part, defect/|s-s0| for |s-s0|=1e-2..1e-5: ['0.192', '0.0638', '0.0205', '0.00652']
+  Prop 4.5, 24 random (s,u) (0 failed solves), 0 point masses: min D=4.98e-21, min D/(|u-Psi|^2+g(s'))=0.262, min D/g(s')=-, max (D-g(s))/|u-Psi|^2=5.137   [464 s]

@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+angle 0.3: errors/R^3 = -0.139859 -0.828129, lambda_2 > 0: True
+angle 0.9: errors/R^3 = -0.265882 0.081781, lambda_2 > 0: True
+angle 1.5: errors/R^3 = -0.257646 0.611587, lambda_2 > 0: True
+angle 2.2: errors/R^3 = -0.0664482 0.441946, lambda_2 > 0: True
+angle 2.9: errors/R^3 = 0.0521733 0.0425244, lambda_2 > 0: True
+largest |error|/R^3: 0.828129

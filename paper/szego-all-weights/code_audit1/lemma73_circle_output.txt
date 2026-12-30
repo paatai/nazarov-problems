@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+(1-cos t)(1-cos(t-pi/2))   |a|<=0.05: D/|x-Psi|^2 in [0.2682, 1.4205], unsolved 0
+(1-cos t)(1-cos(t-pi/2))   |a|<=0.50: D/|x-Psi|^2 in [0.3649, 1.6925], unsolved 0
+(1-cos t)(1-cos(t-pi/2))   |a|<=0.90: D/|x-Psi|^2 in [0.4316, 7.6766], unsolved 0
+(1-cos t)^2                |a|<=0.05: D/|x-Psi|^2 in [0.3045, 2.0858], unsolved 0
+(1-cos t)^2                |a|<=0.50: D/|x-Psi|^2 in [0.3996, 2.3097], unsolved 0
+(1-cos t)^2                |a|<=0.90: D/|x-Psi|^2 in [0.6333, 11.2642], unsolved 0
+(1-cos t)^2(1+cos t)       |a|<=0.05: D/|x-Psi|^2 in [0.1518, 0.4659], unsolved 0
+(1-cos t)^2(1+cos t)       |a|<=0.50: D/|x-Psi|^2 in [0.2288, 1.2535], unsolved 0
+(1-cos t)^2(1+cos t)       |a|<=0.90: D/|x-Psi|^2 in [0.3188, 1.0547], unsolved 0

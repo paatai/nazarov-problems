@@ -1,0 +1,14 @@
+== A=x^2, k=1, b=['1.0', '0.0', '1.0']
+  linear part, defect/|s-s0| for |s-s0|=1e-2..1e-5: ['0.00493', '0.000495', '4.96e-5', '4.96e-6']
+  linear part, defect/|s-s0| for |s-s0|=1e-2..1e-5: ['0.0034', '0.000342', '3.42e-5', '3.42e-6']
+  linear part, defect/|s-s0| for |s-s0|=1e-2..1e-5: ['0.00597', '0.000602', '6.03e-5', '6.03e-6']
+  linear part, defect/|s-s0| for |s-s0|=1e-2..1e-5: ['0.00496', '0.000498', '4.98e-5', '4.98e-6']
+  Prop 6.3: R=1e-2  errors/R^3: -0.2369 -0.3276
+  Prop 6.3: R=1e-3  errors/R^3: -0.2386 -0.3292
+  Prop 6.3: R=1e-2  errors/R^3: 0.2655 0.1191
+  Prop 6.3: R=1e-3  errors/R^3: 0.267 0.1214
+  Prop 6.3: R=1e-2  errors/R^3: 0.06043 0.0671
+  Prop 6.3: R=1e-3  errors/R^3: 0.06015 0.067
+  Prop 6.3: R=1e-2  errors/R^3: -0.007285 0.345
+  Prop 6.3: R=1e-3  errors/R^3: -0.007553 0.3459
+  Prop 4.5, 60 random (s,u) (0 failed solves), 0 point masses: min D=1.47e-19, min D/(|u-Psi|^2+g(s'))=0.5125, min D/g(s')=-, max (D-g(s))/|u-Psi|^2=2.023   [106 s]

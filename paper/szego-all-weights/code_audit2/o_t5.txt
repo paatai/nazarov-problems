@@ -1,0 +1,1 @@
+20 random (W,B), W with L zeros on the circle: ||T||<1 always, max error of |a|^2-|b|^2=W and of b=Ta: 9.3e-14

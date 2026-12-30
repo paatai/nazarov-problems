@@ -1,0 +1,5 @@
+x^2        max |moment of sigma_s - prescribed moment| = 9.66e-30, point masses 0
+(2-x)^2    max |moment of sigma_s - prescribed moment| = 5.13e-30, point masses 1
+(4-x^2)^2  max |moment of sigma_s - prescribed moment| = 3.06e-29, point masses 3
+(x-1)^4    max |moment of sigma_s - prescribed moment| = 3.88e-26, point masses 0
+

@@ -1,0 +1,5 @@
+x^2        Lambda(J)=0.76861949  T=-1.0865218  Lambda(J1)=1.8551413   max |Lambda(J)-T-Lambda(J1)| over 4 matrices: 1.36e-20, 3 with eigenvalues
+(2-x)^2    Lambda(J)=2.2637647  T=0.66109274  Lambda(J1)=1.6026719   max |Lambda(J)-T-Lambda(J1)| over 4 matrices: 4.74e-20, 4 with eigenvalues
+(4-x^2)^2  Lambda(J)=2.1083634  T=-2.3682508  Lambda(J1)=4.4766142   max |Lambda(J)-T-Lambda(J1)| over 4 matrices: 9.76e-19, 4 with eigenvalues
+(x-1)^4    Lambda(J)=-3.678482  T=-7.7927362  Lambda(J1)=4.1142543   max |Lambda(J)-T-Lambda(J1)| over 4 matrices: 4.64e-11, 4 with eigenvalues
+(2-x)^4    Lambda(J)=33.196566  T=6.5158326  Lambda(J1)=26.680733   max |Lambda(J)-T-Lambda(J1)| over 4 matrices: 3.33e-18, 3 with eigenvalues

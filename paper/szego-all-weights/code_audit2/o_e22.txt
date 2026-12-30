@@ -1,0 +1,6 @@
+== A=(4-x^2)^2, k=2, b=['1.0', '0.0', '-2.0', '0.0', '1.0']
+  linear part, defect/|s-s0| for |s-s0|=1e-2..1e-5: ['0.125', '0.0581', '0.0276', '0.013']
+  linear part, defect/|s-s0| for |s-s0|=1e-2..1e-5: ['0.236', '0.0969', '0.0423', '0.0191']
+  linear part, defect/|s-s0| for |s-s0|=1e-2..1e-5: ['0.355', '0.163', '0.0753', '0.0349']
+  linear part, defect/|s-s0| for |s-s0|=1e-2..1e-5: ['0.074', '0.0285', '0.0118', '0.00516']
+  Prop 4.5, 16 random (s,u) (0 failed solves), 18 point masses: min D=1.55e-16, min D/(|u-Psi|^2+g(s'))=0.8506, min D/g(s')=1.248, max (D-g(s))/|u-Psi|^2=4.252   [142 s]

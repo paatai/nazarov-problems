@@ -1,0 +1,5 @@
+A=(2-x)^2: 51 tests (9 failed), kinds {'mass': 26, 'free': 25}: max D^b/|u-Psi^b|^2 = 5.226, min = -1.406e+7, D^b<0 in 13 cases; max |Psi-Psi^b|/|s-s0|^2 = 17.61
+  [mass] (e3-e3^b)/(-h^2-3h tau) = 0.93388;  tau=0.01 h=0.01: solver b-2=0.01, |Psi-Psi^b|^2/g_A = 8.109, |Psi-Psi^b|/(h^2+h tau) = 3.405
+  [mass] (e3-e3^b)/(-h^2-3h tau) = 1.0009;  tau=0.01 h=0.001: solver b-2=0.001, |Psi-Psi^b|^2/g_A = 175.1, |Psi-Psi^b|/(h^2+h tau) = 5.114
+  [mass] (e3-e3^b)/(-h^2-3h tau) = 1.0005;  tau=0.01 h=0.0001: solver b-2=0.0001, |Psi-Psi^b|^2/g_A = 5208.0, |Psi-Psi^b|/(h^2+h tau) = 5.402
+  [mass] (e3-e3^b)/(-h^2-3h tau) = 1.0001;  tau=0.01 h=1.0e-5: solver b-2=1.0e-5, |Psi-Psi^b|^2/g_A = 1.635e+5, |Psi-Psi^b|/(h^2+h tau) = 5.431

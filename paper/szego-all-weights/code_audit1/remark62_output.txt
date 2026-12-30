@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+lambda (0.02+0.03j) | common zeros: [0.0099+0.9851j 0.0099-0.9851j] | reduced denominator, monic (descending): [ 1.        0.0197    0.013131  0.0203   -1.030455] | b(z)(1-z^2) = -(z^4-1) -> monic z^4 - 1
+lambda (0.002+0.003j) | common zeros: [0.001+0.9985j 0.001-0.9985j] | reduced denominator, monic (descending): [ 1.        0.001997  0.001331  0.002003 -1.003005] | b(z)(1-z^2) = -(z^4-1) -> monic z^4 - 1
