@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+L=3 lambda_L=7.0686  L^1.5*sqrt(4pi)=18.4199  error 3.2e-15
+L=5 lambda_L=20.8621  L^1.5*sqrt(4pi)=39.6333  error 2.9e-14
+L=9 lambda_L=61.8932  L^1.5*sqrt(4pi)=95.7125  error 1.4e-13
+L=15 lambda_L=149.2421  L^1.5*sqrt(4pi)=205.9405  error 3.3e-13
+L=3  min over 20 random p of osc V_p/(sup|p_L|)^2 = 8.054
+L=5  min over 20 random p of osc V_p/(sup|p_L|)^2 = 27.327
+L=7  min over 20 random p of osc V_p/(sup|p_L|)^2 = 39.489
+L=9  min over 20 random p of osc V_p/(sup|p_L|)^2 = 127.625

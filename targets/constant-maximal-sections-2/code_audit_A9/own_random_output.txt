@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+m=4: max quotient 0.3895 ; m=8: max quotient 0.3622 ; violations of Lemma 30: 0
+(3.1): 1.0873 <= 1.1948, 1.3011 <= 1.7356 ; tau0^2 int z^11/int z^12 <= 0.0107 (bound 0.0331)

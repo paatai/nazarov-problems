@@ -1,8 +1,8 @@
 Curated by Paata Ivanisvili
 
-# AUDIT — target `constant-maximal-sections-2` (problem N110; Part I: 29 December 2026, Part II: 30 December 2026, PT)
+# AUDIT — target `constant-maximal-sections-2` (problem N110; Part I: 29 December 2026, Parts II and III: 30 December 2026, PT)
 
-Part I is about the texts A and A2 (real-analytic bodies near the ball), Part II about A3, A4, A5, A6. Part I is unchanged except for this line.
+Part I is about the texts A and A2 (real-analytic bodies near the ball), Part II about A3, A4, A5, A6, Part III about A7 to A11. Parts I and II are unchanged except for this line. (Since Part III the exception Sp(3), F₄ with F ≠ 0 in Part II is settled.)
 
 **Subject.** Bonnesen's question (Problem 1 of the survey of Alfonseca, Nazarov, Ryabogin and Yaskin, 2023; Nazarov, Ryabogin and Zvavitch 2013): is a convex body in ℝ^d, d ≥ 3, with constant maximal sections M_K and constant projections P_K a ball? Known near the ball before this target, for d = 3: the second-order equation V_φ = const, and rigidity for support functions of bounded degree (target `bonnesen-constant-sections`).
 
@@ -142,3 +142,84 @@ New as far as we can tell (30 December 2026: three searches for A5, one short se
 ## Status of N110
 
 `partial`, unchanged. Open: general bodies, also smooth bodies near the ball; the smallest missing step is Lemma V.
+
+---
+
+# Part III: texts A7, A8, A9, A10, A11 (30 December 2026, PT)
+
+**Verdict (30 December 2026): VERIFIED (hostile audit and blind reconstruction passed for all statements); the question of the source stays OPEN.** Theorem 47 is a conditional theorem; its hypothesis is not known.
+
+## Statements
+
+Notation as in Part II; κ_L = min{osc V_p : p ∈ 𝒪_L real, sup abs(p) = 1}; ρ_* = supremum of the ρ > 0 for which there is a real odd nonlinear function, holomorphic on Q_ρ, with constant V.
+
+| Text | Statement | Hostile audit | Blind reconstruction (level 1) |
+|---|---|---|---|
+| A7, Theorem 33 | for every d ≥ 3, c > 0, ε > 0 uncountably many odd Lipschitz functions with abs(φ) ≤ ε and V_φ = c almost everywhere, common Lipschitz constant | VALID | PROVED, same method, other lemmas; Lipschitz constant 3((d−1)c/abs(C_u))^{1/2} |
+| A7, Theorem 34 | d = 3: finitely many Fourier modes, twofold axis, C¹: V_φ constant on a great circle ⇒ φ linear | VALID | PROVED |
+| A8, Theorem 32 (a), (b), (c) | osc V_p ≥ C_d^{-1}L^{-C_d}(sup abs(p_L))² for the component of degree L; consequences for C¹ solutions and for bodies near the ball | VALID | PROVED; nothing from A2 is used |
+| A9, Theorem 39 | Sp(3) (dim E = 14) and F₄ (dim E = 26) acting on a subspace E: P_K, M_K constant on S(E) ⇒ K is O(E)-invariant; constant on S^{d−1} ⇒ ball | VALID, given `maximal-sections-cartan`, A to A5 | PROVED, given the formulas for F = {0} of the same folder; other constants (12.42 in place of 13.6, needed: < 14) |
+| A9, Corollary 40 | the result on orbits of codimension ≤ 1 in S(E), dim E ≥ 3, without exceptions | VALID | PROVED |
+| A9, Proposition 41 | P_K constant ⇒ exactly one largest section in every direction, position continuous and odd | VALID | PROVED (also for d = 2) |
+| A10, Theorem 43 | ρ_* ≤ liminf(−log κ_L/L) ≤ limsup(−log κ_L/L) ≤ 2ρ_* | VALID, given A2 | PROVED, with a new proof of the main estimate (Proposition A there: blow-up at a point of maximum modulus); from A2 only κ_L > 0 and ρ_* < ∞ are used |
+| A10, Theorem 44, Corollary 45 | a priori bound for solutions on Q_ρ; distance of C¹ solutions to 𝒪_L | VALID | PROVED |
+| A11, Theorem 47 | *if* κ_L ≥ c₀L^{-C₀} for all L, then the ball is locally unique in C^k, k = k(C₀,d) | VALID as a conditional theorem | PROVED, conditional as stated; other choice of k |
+| A11, Proposition 48 | κ_L → 0 | VALID | PROVED, by a simpler choice of the waves (phases ⟨θ,e⟩, away from the great circle) |
+
+**Not proved, and not claimed:** the hypothesis of Theorem 47; Lemma V for smooth functions or for real-analytic functions with small ρ; solutions of class C¹ or C^{1,1}; Remark 2 of A11 (a sketch, not checked, not on the sheet); anything new about the existence of counterexamples.
+
+## Files
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_A7.md` | 436fd99956258b68854988bd7ffe2e30 | Lipschitz solutions; a rigid class (with dated notes) |
+| `constructor_A8.md` | 4d805a9372752fbea671ec02851c4e88 | component of the highest degree (with dated notes) |
+| `constructor_A9.md` | ea1a1b9202eef9c7489d051a2e6dd6e1 | Sp(3), F₄ on a subspace; one largest section (with dated notes) |
+| `constructor_A10.md` | 492ecf71f376c1fb835b02701ffa0225 | equivalence for real-analytic functions (with dated notes) |
+| `constructor_A11.md` | 0bf3f9139905c057b75c0f740e7a1a71 | conditional result for smooth bodies (with dated notes) |
+| `blind_statements_A7.md` | 612a942164b625ac439eea279f7be833 | statements for the blind reader |
+| `blind_statements_A8.md` | 405c4a3d49bdf0664885b95833a42191 | statements for the blind reader |
+| `blind_statements_A9.md` | 7e318d61aa338c6ab9713cd453b48e50 | statements for the blind reader |
+| `blind_statements_A10.md` | fe45fabd8bd8f9240727350765686a06 | statements for the blind reader |
+| `blind_statements_A11.md` | b46b0a01ff4b75804d5241fb6bad4bd0 | statements for the blind reader |
+| `audit_hostile_A7.md` | f9ee12b8731e2caa7b7af4287e54c236 | hostile audit, programs `code_audit_A7/` |
+| `audit_hostile_A8.md` | d2df9a6bd776302d459c3f5d5a5668d3 | hostile audit, programs `code_audit_A8/` |
+| `audit_hostile_A9.md` | 350de28bdd6d5464c47fef9e77a17d77 | hostile audit, programs `code_audit_A9/` |
+| `audit_hostile_A10.md` | 3baa5b21fae965251624a35543c84149 | hostile audit |
+| `audit_hostile_A11.md` | 538cf5689d937464d7dd3291885fe25e | hostile audit |
+| `blind_reconstruction_A7_A8.md` | 56c6ec44cb61aebe2dddee440b2381de | blind reconstruction of A7 and A8, programs `code_blind_A7/` |
+| `blind_reconstruction_A9_A10_A11.md` | ab481232b4744223336d5cb193e4d00b | blind reconstruction of A9, A10, A11, programs `code_blind_A9/` |
+| `code_A/r26_slices.py` | 92ed26e49565d684e8d57dd28c226f8b | exact computation for Theorem 39, dim E = 26 |
+| `code_A/r26_slices.out` | 460dbadd9f3ed77bf9291b4cd0d0b787 | its output |
+
+The audited texts are the versions without the dated notes: A7 f9c2f6dff1344a0ee27df2f9a2e9e738, A8 0c6737e417440fd50d915f664e596980, A9 736215d8ac0943f7cb22b193d9151971, A10 a251fb03d36b06586e2c29cf3d2a0c20, A11 cae29faf4551a1b61f0b9f7afa6aede6. Except for the notes in brackets the files here are identical with them. In the programs of the readers only spaces around the sign for the matrix product were added.
+
+## Times (PT, 30 December 2026)
+
+Texts in the shared folder: before 2:19. Hostile audit: statements of A7 and A8 tested from 1:41, before the texts were read; texts frozen at 2:19; reports finished at 2:22 (A7, A8), 2:26 (A9), 2:27 (A10), 2:28 (A11). Blind reconstruction of A7 and A8: 1:41 to 2:19; of A9 to A11: from 2:19 to 2:39. Integration: from 2:29.
+
+## Fixes of the audits, and where they were carried out
+
+| Fix | Content | Where |
+|---|---|---|
+| A7, issue 1 | "not of class C^{1,1}, the class of convex bodies": first half not proved, second half not exact | notes in `constructor_A7.md`; sheet, (xiii) |
+| A7, issues 2, 3 | remark on C^{1,α} omitted; uncountably many solutions with abs(φ) ≤ ε | notes in `constructor_A7.md` |
+| A8, issue 1; A11, issue 1 | C² norm in place of C¹² (improvement) | notes in `constructor_A8.md`, `constructor_A11.md` |
+| A9, issues 1, 2 | number of variables; hyperplanes through p | notes in `constructor_A9.md` |
+| A10, issues 1, 2 | case ρ_* = 0; wording of Remark 1 | notes in `constructor_A10.md` |
+| A11, issue 2 | order of the constants | note in `constructor_A11.md` |
+
+## Two points that both readers stress
+
+1. *A7.* The relaxation "V_φ < c" is not sufficient. The relaxed equation contains a positive tensor field, and a wave changes this tensor by a term of order zero that contains the mean value of ∂_uφ over C_u. Both readers tested this numerically: without the mean value the error does not tend to 0.
+2. *A9.* For F₄ the convexity of K in the directions of F is needed (Borell's inequality for √z on the convex set Ω). For families of slices that do not come from a convex body the final inequality is false (blind reader, numerically: factor 50).
+
+**Independence.** The hostile auditor of A7 to A11 is the integrator, and he was also the hostile auditor of A5. The blind reconstructions are by one other reader, who wrote both reports. All checks were made by automated readers.
+
+## Known and new
+
+New as far as we can tell (30 December 2026). Credits: differential inclusions with Baire's theorem (Dacorogna and Marcellini 1997; for the Euler equations De Lellis and Székelyhidi 2009), Borell's inequality (1973), the Funk transform, Brunn–Minkowski with the case of equality, Cauchy's formula.
+
+## Status of N110
+
+`partial`, unchanged. Open: general bodies, also smooth bodies near the ball. For these the smallest missing step is the inequality κ_L ≥ c₀L^{-C₀}.

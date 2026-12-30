@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+S density: 3168*eta**4*z**9 + 11286*eta**2*z**10/5 + 421*z**11 
+J density: 2112*eta**5*z**9 + 8712*eta**3*z**10/5 + 386*eta*z**11
+int eta^2 rho <= 55.7233 int z^12, theta=191131/5776120=0.033090 gamma1=92/77 gamma2=1.73561
+coefficients G2 [Fraction(-315, 1), Fraction(26334, 1), Fraction(36960, 1)] rest 2036.0, rest of second derivative 4511.3
+coefficients G3 [Fraction(1365, 4), Fraction(46431, 2), Fraction(-1419880, 1)] rest 15062.4
+best constants: |G2|<=6.505 S, |psi2''|<=11.464 S, |G3|<=43.586 S (text: 6.6, 11.5, 47)
+total with the constants of the text: 13.5818 (T0 2.6077, T1 15.4061)
+total with best constants: 13.4283

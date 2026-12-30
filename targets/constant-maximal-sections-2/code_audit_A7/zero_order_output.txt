@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+lambda=12 sup|F|=1.1346 sup|S psi|=1.1149  sup|R^-1F| on patch=0.9417  sup|pred|=0.6535  sup|diff|=0.9580
+lambda=24 sup|F|=0.7807 sup|S psi|=1.1302  sup|R^-1F| on patch=0.6399  sup|pred|=0.6585  sup|diff|=0.5518
+lambda=48 sup|F|=0.5490 sup|S psi|=1.0001  sup|R^-1F| on patch=0.6910  sup|pred|=0.6973  sup|diff|=0.2876

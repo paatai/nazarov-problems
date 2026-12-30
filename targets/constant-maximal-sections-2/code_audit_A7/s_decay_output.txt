@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+lambda=48 sup|S psi|=0.9895  times sqrt(lambda)=6.86 ; wave with phase theta_1 at u=e_1: 6.283
+lambda=96 sup|S psi|=0.7250  times sqrt(lambda)=7.10 ; wave with phase theta_1 at u=e_1: 6.283
+lambda=192 sup|S psi|=0.4793  times sqrt(lambda)=6.64 ; wave with phase theta_1 at u=e_1: 6.283
+lambda=384 sup|S psi|=0.3370  times sqrt(lambda)=6.60 ; wave with phase theta_1 at u=e_1: 6.283
+lambda=768 sup|S psi|=0.2354  times sqrt(lambda)=6.52 ; wave with phase theta_1 at u=e_1: 6.283
