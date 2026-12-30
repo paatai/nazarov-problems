@@ -1,0 +1,12 @@
+Theorem 1: p=3 D=2 n=4 R(A)=R(B)=1 max r(d)=2 common sums of two different elements 6/6 ||a^2-b^2||^2=2/n: True
+Theorem 1: p=3 D=3 n=13 R(A)=R(B)=1 max r(d)=2 common sums of two different elements 78/78 ||a^2-b^2||^2=2/n: True
+Theorem 1: p=5 D=2 n=12 R(A)=R(B)=2 max r(d)=3 common sums of two different elements 66/66 ||a^2-b^2||^2=2/n: True
+Theorem 1: p=7 D=2 n=24 R(A)=R(B)=3 max r(d)=4 common sums of two different elements 276/276 ||a^2-b^2||^2=2/n: True
+A4, Prop. 2: p=7 |J|=3 mu(E)=0.4373 p*max|E^|=0.5102 (<=1) values over the 6 classes: min Re 0.2879 max Re 0.2879, sin(pi m)/pi=0.3103 (m=|J|/p)
+A4, Prop. 2: p=13 |J|=3 mu(E)=0.2676 p*max|E^|=0.7101 (<=1) values over the 12 classes: min Re 0.2301 max Re 0.2301, sin(pi m)/pi=0.2111 (m=|J|/p)
+A4, Prop. 2: p=13 |J|=5 mu(E)=0.3987 p*max|E^|=0.5680 (<=1) values over the 12 classes: min Re 0.2898 max Re 0.2898, sin(pi m)/pi=0.2976 (m=|J|/p)
+A4, Prop. 2: p=31 |J|=7 mu(E)=0.2427 p*max|E^|=0.7492 (<=1) values over the 30 classes: min Re 0.2157 max Re 0.2157, sin(pi m)/pi=0.2073 (m=|J|/p)
+A4, Prop. 2: p=31 |J|=3 mu(E)=0.1218 p*max|E^|=0.8741 (<=1) values over the 30 classes: min Re 0.1165 max Re 0.1165, sin(pi m)/pi=0.0953 (m=|J|/p)
+Prop. 3: example with r(1)=6, r(-1)=6 of n=12: common share 0.5455 (n/2 squared over the pairs: 0.5455)
+Prop. 4: largest value of the left side divided by 12(eps+1/n)n^2 diam^2: 0.041
+Prop. 2: 24 greedy steps, sizes 26 and 25, all conditions hold after every step
