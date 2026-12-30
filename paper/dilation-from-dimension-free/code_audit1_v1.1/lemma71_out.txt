@@ -1,0 +1,2 @@
+Lemma 7.1: 260 cases, smallest V(A) - (delta V(D)^(1/n) + 1 - delta)^n = -2.22e-16
+Remark 7.4: min of (1-t)^d - (1 - d t - (1-d) t^2): ['0.0e+00', '0.0e+00', '0.0e+00', '0.0e+00', '0.0e+00']

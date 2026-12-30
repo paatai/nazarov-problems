@@ -6,7 +6,9 @@ Curated by Paata Ivanisvili
 |---|---|---|
 | draft 1, first form | d50bbea706641136df1bf9b151f9fef4 | the version announced for the audits; replaced at 05:53 PT |
 | draft 1 | 9796681a3834044759782e6331dcbc8d | adds Remark 6.2 and one sentence in Section 1.4 that refers to it; read completely by both paper auditors (0 fatal, 0 major) |
-| **final** | f161e92aab79110cdac5b593064abed9 | this version (06:59 PT, 22 December 2026) |
+| **1.0, final** | f161e92aab79110cdac5b593064abed9 | 06:59 PT, 22 December 2026 |
+| 1.1, draft | d40664d063a7a4eba59505930c5a2699 | 21:36 PT, 29 December 2026; additions read by both auditors of version 1.1 |
+| **1.1, final** | 245b622e1932af6b1fb7d9856a2ac65b | 23:10 PT, 29 December 2026 |
 
 ## Changes against draft 1
 
@@ -37,3 +39,21 @@ No theorem, proof or constant changed. There are no optional additions.
 | Section 1.4, second paragraph of "The sufficient property" | three new sentences on Section 7 after "which we quote." |
 | Section 7 | new: Lemma 7.1, Theorem 7.2, Proposition 7.3, Remark 7.4, equation (7.1) |
 | References | two new entries, [KLS] and [LS]; volume, issue and pages compared with the Crossref records |
+
+# Version 1.1 (final, 23:10 PT, 29 December 2026): changes against the draft of version 1.1 (`main.tex` d40664d063a7a4eba59505930c5a2699)
+
+`main.tex` of the final version 1.1: 245b622e1932af6b1fb7d9856a2ac65b. A1 = `AUDIT_paper_v1.1_1.md`, A2 = `AUDIT_paper_v1.1_2.md`; O = optional. These are all changes. No number of a statement, equation or section changed.
+
+| Place | Change | A1 | A2 | Text used |
+|---|---|---|---|---|
+| Section 1.4 | "we prove (1.3) for the operation without quoting this theorem" instead of "a proof of the second statement"; the second statement of Theorem 1.4 also contains (1.2), which is quoted from Nazarov, Sodin and Volberg | F2 | 1 | A1, "this theorem" for "it" |
+| Section 7, first paragraph | the same correction | F2 | 1 | A1 |
+| Section 7, after the display | "with a slightly different summation in dimension one": the two cases are Fradelizi's as well | - | 2 | A2 |
+| Section 7.2 | the case s = 0 of the localization theorem | C1 | - | A1 |
+| Theorem 7.2, head | references to the theorems of Bobkov-Nazarov and Fradelizi | C2 | - | A1 |
+| Section 7.2, last paragraph | credit: Bobkov and Nazarov, Section 3, for the reduction to dimension one; Case 1 is in both papers. The sentence on the lemma for two integrals is replaced, because an open set in the place of A is not enough by itself | F1 | 3 | A1 |
+| Proposition 7.3 | "for all n, K and A as in Definition 1.2"; (1.3) is false for every n >= 1 in all four cases | - | 4, O1 | A2 |
+| Proof of Proposition 7.3, without (P) | new example for n = 1 (the old one, the core for n = 1, says nothing there) | - | O1 | A2; the two properties are written out, and one sentence on measurability is added |
+| Proof of Proposition 7.3, (P) without (M) | the last step: a line on which P is not constant is mapped onto a line | C4 | - | A1 |
+| Remark 7.4 | C = 1 - delta, with the reason; "for cores of almost full measure" | C3 | O2 | A1 |
+
