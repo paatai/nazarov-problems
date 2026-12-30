@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 *Note of the integrator, 30 December 2026:* the text is that of the constructor, written before the checks were finished. The state of the checks of [A], [B], [B2] is in `AUDIT.md`. "Theorem t:uncond" is Theorem 2 of the sheet; [A], Theorems 2 and 1 are Theorem 5(i), (ii) there, [B], Theorem B1 is Theorem 6, [B2], Theorem B4 is Theorem 7.
 
+*Added on 30 December 2026 with the texts B4 and B5:* two points of the last paragraph are settled in the negative. (b) For one Riesz transform and p ≠ 2 tests on polynomials of any fixed degree times indicators do not suffice. (c) If a homogeneous kernel has a zero of infinite order with a regular behaviour, tests on polynomials do not suffice, for no p. So for these cases a criterion, if there is one, needs other test functions. Zeros of finite order on one side only (p = 2) stay open. See `AUDIT.md` and Theorem 9 of the sheet.
+
 [A] = constructor_A.md, [B] = constructor_B.md, [B2] = constructor_B2.md. "Sheet" = problems/N017-…/problem.tex. Status 30 December 2026; [A] and [B] are checked by independent readers at the moment, [B2] is new.
 
 **Text.** Let σ, w be positive locally finite measures on ℝⁿ (for weights: σ = u^{1−p′}dx, w = v dx), 1 < p < ∞, and let k be a smooth Calderón–Zygmund kernel, |D_x^jk|+|D_y^jk| ≤ C_j|x−y|^{−n−j}; bounded means: bounded uniformly for the smooth truncations. The question of the sources (a real variable necessary and sufficient condition for T: L^p(σ) → L^p(w)) is answered in the following cases.

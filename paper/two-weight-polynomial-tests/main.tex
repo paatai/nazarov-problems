@@ -1,0 +1,325 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two-weight inequalities for homogeneous kernels: when tests on polynomials are not enough},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\bignorm}[1]{\Bigl\lVert #1\Bigr\rVert}
+
+\title[When tests on polynomials are not enough]{Two-weight inequalities for homogeneous kernels:\\ when tests on polynomials are not enough}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 42B20; Secondary 42B25, 03C64}
+\keywords{Two-weight inequality, singular integral, Riesz transform, testing conditions, quadratic tests, polynomial tests}
+
+\begin{document}
+\begin{abstract}
+Let $T$ be a singular integral operator on $\R^n$, $n\ge2$, with the kernel $\Omega(\frac{x-y}{|x-y|})|x-y|^{-n}$, and let $\sigma,w$ be arbitrary measures. Suppose that $T$ and its adjoint satisfy the quadratic tests on all functions $q\one_Q$, where $Q$ is a cube and $q$ is a polynomial of degree at most $D$. Is $T$ then bounded from $L^p(\sigma)$ to $L^p(w)$? The answer is known to be positive for smooth $\Omega$ without zeros, already with $D=0$, and for the Riesz transforms of every order if $p=2$. We show that the answer depends on the zeros of $\Omega$ and on $p$. It is negative for all $D$ and all $p$ if $\Omega$ has a zero of infinite order with a regular behaviour, and it is negative for all $D$ if $\Omega$ has a zero of order $m$ and one of the numbers $m(p-1)$, $m/(p-1)$ is not an integer. So for each single Riesz transform, of any order, tests on polynomials are sufficient for $p=2$ and for no other $p$. If $p$ is irrational and $\Omega$ is real-analytic, they are sufficient if and only if $\Omega$ has no zeros. For $p=2$ and even or odd functions $\Omega$ on the circle with regular zeros they are sufficient if and only if all zeros have finite order.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+\subsection{The question}\label{ss:question}
+Let $n\ge2$, $1<p<\infty$, $\frac1p+\frac1{p'}=1$. Let $\Omega\colon S^{n-1}\to\R$ be continuous, $\Omega\not\equiv0$, and
+\begin{equation}\label{eq:k}
+k(x,y)=\Omega\Bigl(\frac{x-y}{|x-y|}\Bigr)|x-y|^{-n},\qquad x\ne y .
+\end{equation}
+Let $\sigma,w$ be positive locally finite Borel measures on $\R^n$. No other hypothesis on $\sigma$ and $w$ is made. Fix a nondecreasing function $\chi\in C^\infty(\R)$ with $\chi=0$ on $(-\infty,1]$ and $\chi=1$ on $[2,\infty)$. For $0<a<b<\infty$ let
+$k_{a,b}(x,y)=\chi(\frac{|x-y|}a)\chi(\frac b{|x-y|})k(x,y)$ and
+\[
+T_{a,b}f(x)=\int k_{a,b}(x,y)f(y)\,d\sigma(y),\qquad T^*_{a,b}g(y)=\int k_{a,b}(x,y)g(x)\,dw(x).
+\]
+We say that \emph{$T$ is bounded} for $(\sigma,w,p)$ if $\sup_{0<a<b<\infty}\norm{T_{a,b}}_{L^p(\sigma)\to L^p(w)}<\infty$. A \emph{cube} is a product of $n$ bounded intervals of the same length.
+\begin{definition}\label{def:tests}
+Let $D\ge0$ be an integer. The \emph{tests of degree $D$} hold for $(\sigma,w,p)$ if there is a constant $C$ such that for all $0<a<b<\infty$, all finite families of cubes $Q_l$ and all polynomials $q_l$ of degree at most $D$, in $n$ variables and with complex coefficients,
+\begin{equation}\label{eq:tests}
+\begin{aligned}
+\bignorm{\Bigl(\sum_l|T_{a,b}(q_l\one_{Q_l})|^2\Bigr)^{1/2}}_{L^p(w)}&\le C\,\bignorm{\Bigl(\sum_l|q_l|^2\one_{Q_l}\Bigr)^{1/2}}_{L^p(\sigma)},\\
+\bignorm{\Bigl(\sum_l|T_{a,b}^*(q_l\one_{Q_l})|^2\Bigr)^{1/2}}_{L^{p'}(\sigma)}&\le C\,\bignorm{\Bigl(\sum_l|q_l|^2\one_{Q_l}\Bigr)^{1/2}}_{L^{p'}(w)}.
+\end{aligned}
+\end{equation}
+We say that \emph{tests on polynomials decide} for $(\Omega,p)$ if there is a $D$ with the following property: for all $\sigma,w$ for which the tests of degree $D$ hold, $T$ is bounded for $(\sigma,w,p)$.
+\end{definition}
+The tests are necessary for the boundedness, by the theorem of Marcinkiewicz and Zygmund. For $p=2$ it is enough to test one cube and one polynomial at a time. Two positive results are known.
+\begin{enumerate}
+\item[(P1)] If $\Omega\in C^\infty(S^{n-1})$ has no zeros, then tests on polynomials decide for $(\Omega,p)$ for all $1<p<\infty$, and $D=0$, that is tests on indicators of cubes, is enough \cite[Theorem~1.1]{IT}. This is also true for vector-valued $\Omega$, for example for the vector of the Riesz transforms.
+\item[(P2)] Let $p=2$ and $\Omega=\Omega_m\Omega'$, where $\Omega_m\not\equiv0$ is the restriction of a homogeneous polynomial of degree $m\ge1$ and $\Omega'\in C^\infty(S^{n-1})$ has no zeros. Then tests on polynomials decide for $(\Omega,2)$, and $D=n+2m$ is enough \cite[Corollary~1.6]{IT}. This covers the Riesz transforms of every order, and for $n=2$ all even and all odd functions $\Omega\in C^\infty(S^1)$ whose zeros have finite order.
+\end{enumerate}
+In this paper we study what happens if $\Omega$ has other zeros, and if $p\ne2$ in (P2).
+
+\subsection{Results}\label{ss:results}
+We look at the zeros of $\Omega$ along great circles. For orthonormal vectors $\theta_0,e\in\R^n$ and $t>0$ let
+\[
+\Omega_{\theta_0,e}(t)=\Omega(\cos t\,\theta_0+\sin t\,e).
+\]
+These are the values of $\Omega$ on one side of the point $\theta_0$ on a great circle.
+\begin{definition}\label{def:zeros}
+(M) Let $m>0$ be a real number. $\Omega$ has a \emph{zero of order $m$} if there are orthonormal vectors $\theta_0,e$ and constants $C_1\ge1$, $t_0>0$ with
+\[
+C_1^{-1}t^m\le|\Omega_{\theta_0,e}(t)|\le C_1t^m,\qquad 0<t<t_0 .
+\]
+(F) $\Omega$ has a \emph{regular flat zero} if there are orthonormal vectors $\theta_0,e$, constants $C_1,t_0>0$ and a concave function $f$ on $(0,t_0)$ with
+\[
+\bigl|\log|\Omega_{\theta_0,e}(t)|-f(t)\bigr|\le C_1\quad(0<t<t_0),\qquad\frac{f(t)}{\log(1/t)}\to-\infty\quad(t\to0).
+\]
+\end{definition}
+In the case (F) we have $\Omega_{\theta_0,e}(t)=O(t^N)$ for all $N$. Examples are $\Omega_{\theta_0,e}(t)=\exp(-t^{-\alpha})$ with $\alpha>0$, and $\exp(-(\log\frac1t)^2)$. Only one side of $\theta_0$ on one great circle is considered; $\Omega$ may vanish on an open set. A smooth function may have zeros of different orders in different directions.
+\begin{theorem}[flat zeros]\label{thm:flat}
+Let $\Omega$ have a regular flat zero, and let $1<p<\infty$. Then tests on polynomials do not decide for $(\Omega,p)$. More precisely, there is one pair $\sigma,w$ such that for every $D$ the tests of degree $D$ hold for $(\sigma,w,p)$, with constants that depend on $D$, but $T$ is not bounded for $(\sigma,w,p)$.
+\end{theorem}
+\begin{theorem}[zeros of finite order]\label{thm:finite}
+Let $\Omega$ have a zero of order $m$, and let $1<p<\infty$ be such that at least one of the numbers $m(p-1)$, $\frac m{p-1}$ is not an integer. Then the conclusion of Theorem~\textup{\ref{thm:flat}} holds for $(\Omega,p)$.
+\end{theorem}
+In both theorems $\sigma$ and $w$ are locally finite sums of point masses, without common points. The tests hold also for the operator with the kernel $|k|$, and cubes can be replaced by arbitrary convex sets (Remark~\ref{rem:more}).
+
+For $p=2$ and an integer $m$ Theorem~\ref{thm:finite} says nothing, in agreement with (P2). For $m=1$ it covers all $p\ne2$, because $p-1$ and $\frac1{p-1}$ are both integers only for $p=2$. This gives the following result. By a Riesz transform of order $m\ge1$ we mean an operator with the kernel $Y(x-y)|x-y|^{-n-m}$, where $Y\not\equiv0$ is a homogeneous harmonic polynomial of degree $m$ with real coefficients. For $m=1$ these are the operators $\sum_ic_iR_i$, $c\in\R^n\setminus\{0\}$.
+\begin{corollary}[Riesz transforms]\label{cor:riesz}
+Let $T$ be one Riesz transform of some order $m\ge1$, that is $\Omega=Y|_{S^{n-1}}$. Tests on polynomials decide for $(\Omega,p)$ if and only if $p=2$.
+\end{corollary}
+So for one Riesz transform the exponents $p=2$ and $p\ne2$ behave differently. For the \emph{vector} of the Riesz transforms this is not the case, by (P1). For $p=2$ and $m=1$ tests on polynomials of degree at most $n+2$ are enough \cite[Corollary~1.5]{IT}. The next proposition says that linear functions cannot be omitted, not even for one of the two operators.
+\begin{proposition}\label{prop:linear}
+Let $n\ge2$, $p=2$ and $k(x,y)=(x_1-y_1)|x-y|^{-n-1}$. There are $\sigma,w$ and constants $C,C_0,C_1,\dots$ such that for all cubes $Q$, all $0<a<b<\infty$, all $D\ge0$ and all polynomials $q$ of degree at most $D$
+\[
+\norm{T_{a,b}(q\one_Q)}_{L^2(w)}\le C_D\norm{q\one_Q}_{L^2(\sigma)},\qquad\norm{T^*_{a,b}\one_Q}_{L^2(\sigma)}\le C\norm{\one_Q}_{L^2(w)},
+\]
+but $T$ is not bounded for $(\sigma,w,2)$.
+\end{proposition}
+In some classes of functions $\Omega$ we get a complete answer to the question for which $\Omega$ tests on polynomials decide.
+\begin{corollary}[two dichotomies]\label{cor:dich}
+\textup{(a)} Let $p=2$, $n=2$. Let $\Omega\in C^\infty(S^1)$, $\Omega\not\equiv0$, be even or odd, and suppose that $\Omega$ has a regular flat zero if it has a zero of infinite order. Then tests on polynomials decide for $(\Omega,2)$ if and only if $\Omega$ has no zero of infinite order.
+
+\textup{(b)} Let $n\ge2$, let $p$ be irrational, and let $\Omega\not\equiv0$ be real-analytic. Then tests on polynomials decide for $(\Omega,p)$ if and only if $\Omega$ has no zeros; and then tests on indicators of cubes are enough.
+\end{corollary}
+The regularity condition in (a) is weak. It is satisfied for all $\Omega$ that are definable in the structure $\R_{\mathrm{an},\exp}$, for example for all functions that are given by one formula with algebraic operations, $\exp$, $\log$ and restrictions of real-analytic functions to compact intervals; see Lemma~\ref{lem:omin}. In (b) the condition on $p$ can be weakened: it is enough that $p\ne2$ and that some zero of $\Omega$ has on some great circle an order $m$ for which $m(p-1)$ and $\frac m{p-1}$ are not both integers.
+
+\subsection{The idea}\label{ss:idea}
+Cancellation plays no role. We choose finite sets of points $x_j$ and $y_i$ on which the kernel has one sign and is, up to constants, a product $h_ju_i$. For such a kernel the norm is $\norm{h}_{L^p(w)}\norm{u}_{L^{p'}(\sigma)}$ up to constants, and the extremal functions are $u^{p'-1}$ for $T$ and $h^{p-1}$ for $T^*$. If $u$ is a power of a coordinate, then $u^{p'-1}$ is a power too, and if its exponent is not an integer, then it is not a polynomial. If $\Omega$ has a flat zero, then $u$ can be chosen as an exponential function. We choose the masses such that all points contribute equally to the norms. Then every polynomial of a given degree has a substantial part of its norm only on a bounded number of points, and it does not see the norm of the operator.
+
+\subsection{What was known}\label{ss:known}
+For $p\ne2$ tests on one cube at a time are not sufficient, neither for the Hilbert transform nor for the Riesz transforms with two doubling measures \cite{ALSU25,ALSU26}; therefore we use quadratic tests, which were introduced by Vuorinen \cite{V16,V17}. In our examples the quadratic tests hold. For kernels that are not homogeneous it is known that no criterion with tests on polynomials times indicators can hold for all smooth kernels \cite[Theorem~1.4]{GK}; the kernel there is constructed for this purpose. If one of the measures $\sigma,w$ is doubling, then quadratic tests on indicators are sufficient for all smooth $\Omega\not\equiv0$ and all $1<p<\infty$, whatever the zeros of $\Omega$ are \cite[Corollary~1.2]{DC}. So a counterexample needs two measures that are not doubling. For $p=2$ and one Riesz transform it was known that tests on indicators for both operators are not sufficient \cite[Proposition~12.4]{IT}. Tests on polynomials appear also in \cite{RSW,Sa19}.
+
+If the quadratic $A_p$ condition of \cite[Section~1.2]{IT} holds, then for smooth $\Omega$ tests on indicators are sufficient \cite[Theorem~1.2]{IT}. So this condition fails in our examples. It cannot be added as a hypothesis in a characterization, because it is not necessary if $\Omega$ has a zero $\theta_0$: let $\sigma$ and $w$ be the length on the half-lines $\{-t\theta_0:t>0\}$ and $\{t\theta_0:t>0\}$. Then $T=0$, but the condition fails for small cubes with the centre $0$.
+
+\subsection{What remains open}\label{ss:open}
+\emph{Other test functions.} Our theorems say only that polynomials of bounded degree are not the right test functions if $\Omega$ has a flat zero, or for one Riesz transform if $p\ne2$. In all examples the norm is seen by the functions $\one_Q(y)|k(x_0,y)|^{p'-2}k(x_0,y)$, $x_0\notin2Q$, for $T$, and by the corresponding functions for $T^*$. For one Riesz transform and points $x_0$ far away from $Q$ they are close to multiples of $|y_1-c|^{p'-2}(y_1-c)\one_Q$. For $p=2$ and $k(x,y)=Y(x-y)|x-y|^{-n-m}$ they are close to polynomials times $\one_Q$. We do not know whether tests on such functions are sufficient.
+
+\emph{Zeros that are not covered.} For $p=2$ we do not know the answer if $\Omega$ is smooth and has a zero $\theta_0$ of finite order such that $-\theta_0$ is not a zero, for example for $\Omega(\theta)=1-\theta_1$, and for zeros of infinite order that are not regular. For $n\ge3$ and $p=2$ smooth functions with zeros of finite order need not be of the form in (P2). For $p\ne2$ we do not know the answer if $m(p-1)$ and $\frac m{p-1}$ are integers for all orders $m$ that occur, for example for $\Omega(\theta)=\theta_1^2$ and $p=3$.
+
+\section{The building block}\label{sec:block}
+\begin{lemma}\label{lem:exp}
+Let $\Lambda\subset\R\setminus\{0\}$ be finite, $D\ge0$, and let $\cV$ be the space of all sequences on $\Z$ that are linear combinations of the sequences $i\mapsto i^se^{\lambda i}$, $\lambda\in\Lambda$, $0\le s\le D$. There is a constant $C=C(\Lambda,D)$ such that for all $v\in\cV$ and all finite intervals $I\subset\Z$
+\[
+\sum_{i\in I}|v_i|\le C\Bigl(\sum_{i\in I}|v_i|^2\Bigr)^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+Let $d=\dim\cV$. The elements of $\cV$ satisfy a linear recursion of order $d$ with constant coefficients, whose last coefficient is not $0$. So $v\in\cV$ is determined by its values at $d$ consecutive integers. Moreover $\cV$ is invariant under shifts. Write $v=v^++v^-$, where $v^+$ contains the terms with $\lambda>0$ and $v^-$ those with $\lambda<0$, and let $0<\delta<\min_\Lambda|\lambda|$. All norms on $\cV$ are equivalent. So, first for $a=0$, $b=0$ and then by a shift for all $a,b\in\Z$, with a constant that does not depend on $a,b$,
+\[
+|v^+_i|\le Ce^{-\delta(b-i)}\max_{b-d<l\le b}|v_l|\quad(i\le b),\qquad|v^-_i|\le Ce^{-\delta(i-a)}\max_{a\le l<a+d}|v_l|\quad(i\ge a).
+\]
+Let $I=\{a,\dots,b\}$. If $I$ has at most $d$ elements, we use the Cauchy--Schwarz inequality. Otherwise both maxima are at most $\max_I|v|$, and we sum the two inequalities over $i\in I$.
+\end{proof}
+The condition $0\notin\Lambda$ is essential: for $v\equiv1$ the inequality fails. In the applications the constant sequence belongs to the extremal function of the operator.
+
+\begin{lemma}[the block]\label{lem:block}
+Let $1<p<\infty$ and let $K\ge1$ be an integer. If $p\ge2$, let $K_1=K$, $K_2=\lceil K^{p/2}\rceil$; if $p<2$, let $K_2=K$, $K_1=\lceil K^{p'/2}\rceil$. Let $y_1,\dots,y_{K_1}$ and $x_1,\dots,x_{K_2}$ be points on two lines in $\R^n$, in monotone order on each line, and all different. Let $u_i,h_j>0$. Suppose that there are $c_2\in(0,1]$ and a sign $\eps_0\in\{1,-1\}$ with
+\begin{equation}\label{eq:rank1}
+c_2\,h_ju_i\le\eps_0\,k(x_j,y_i)\le c_2^{-1}h_ju_i\qquad\text{for all }i,j,
+\end{equation}
+and that for every $D\ge0$ there is a constant $C_D$ such that
+\begin{equation}\label{eq:l1l2}
+\sum_{i\in I}|v_i|\le C_D\Bigl(\sum_{i\in I}|v_i|^2\Bigr)^{1/2}\quad\text{for }v_i=u_i^{1-p'}q(y_i)\text{ and for }v_i=h_i^{1-p}q(x_i),
+\end{equation}
+for all polynomials $q$ of degree at most $D$ and all intervals $I$ of indices. Then there are numbers $s,r>0$ with the following properties. Let
+\[
+\sigma=\sum_{i=1}^{K_1}s\,u_i^{-p'}\delta_{y_i},\qquad w=\sum_{j=1}^{K_2}r\,h_j^{-p}\delta_{x_j}.
+\]
+\begin{enumerate}
+\item[(i)] For every kernel $\widetilde k$ with $|\widetilde k|\le|k|$ the inequalities \eqref{eq:tests} hold for the operator with the kernel $\widetilde k$ and its adjoint, for all $D$, with constants that depend only on $p$, $c_2$ and $C_D$.
+\item[(ii)] The operator $T$ with the kernel $k$ satisfies $\norm{T}_{L^p(\sigma)\to L^p(w)}\ge c_2K^{1/2}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The operator $T^*$ has the kernel $k(x,y)$ as a function of $(y,x)$. If we replace $(T,p,\sigma,w,u,h,s,r)$ by $(T^*,p',w,\sigma,h,u,r,s)$, then the assumptions and the claims do not change; for (ii) note that $\norm{T^*}=\norm{T}$. So let $p\ge2$. We take $s=1/K$ and $r=1$. A cube meets each line in an interval (or not at all). We use the identities
+\[
+(1-p')p=-p',\qquad(1-p)p'=-p.
+\]
+
+\emph{The first inequality in \eqref{eq:tests}.} Let $f_l=q_l\one_{Q_l}$ and $H_i^2=\sum_l|f_l(y_i)|^2$. By \eqref{eq:rank1}
+\[
+|\widetilde Tf_l(x_j)|\le c_2^{-1}h_j\sum_iu_i\cdot s\,u_i^{-p'}|f_l(y_i)|=c_2^{-1}h_j\,s\sum_{i\colon y_i\in Q_l}u_i^{1-p'}|q_l(y_i)| .
+\]
+By \eqref{eq:l1l2} the square of the last sum is at most $C_D^2\sum_iu_i^{2(1-p')}|f_l(y_i)|^2$. We sum over $l$ and get $\sum_l|\widetilde Tf_l(x_j)|^2\le C\,h_j^2s^2\sum_i(u_i^{1-p'}H_i)^2$. As $\sum_jr\,h_j^{-p}h_j^p=K_2$, the left side of the first inequality in \eqref{eq:tests} is at most
+\[
+CK_2^{1/p}s\Bigl(\sum_i(u_i^{1-p'}H_i)^2\Bigr)^{1/2}\le CK_2^{1/p}s\,K^{\frac12-\frac1p}\Bigl(\sum_iu_i^{-p'}H_i^p\Bigr)^{1/p}=CK_2^{1/p}s^{1-\frac1p}K^{\frac12-\frac1p}\bignorm{\Bigl(\sum_l|f_l|^2\Bigr)^{1/2}}_{L^p(\sigma)},
+\]
+by H\"older's inequality for sums of $K$ terms. Here $K_2^{1/p}s^{1-1/p}K^{1/2-1/p}=K_2^{1/p}K^{-1/2}\le2^{1/p}$.
+
+\emph{The second inequality.} Let $g_l=q_l\one_{Q_l}$ and $G_j^2=\sum_l|g_l(x_j)|^2$. In the same way $\sum_l|\widetilde T^*g_l(y_i)|^2\le C\,u_i^2\sum_j(h_j^{1-p}G_j)^2$. We have $\sum_is\,u_i^{-p'}u_i^{p'}=1$. Since $p'\le2$, the left side of the second inequality is at most
+\[
+C\Bigl(\sum_j(h_j^{1-p}G_j)^2\Bigr)^{1/2}\le C\Bigl(\sum_j(h_j^{1-p}G_j)^{p'}\Bigr)^{1/p'}=C\Bigl(\sum_jh_j^{-p}G_j^{p'}\Bigr)^{1/p'}=C\,\bignorm{\Bigl(\sum_l|g_l|^2\Bigr)^{1/2}}_{L^{p'}(w)}.
+\]
+
+\emph{The norm.} Let $f(y_i)=u_i^{p'-1}$. Then $\norm{f}_{L^p(\sigma)}^p=\sum_is\,u_i^{-p'}u_i^{p'}=1$, and $|Tf(x_j)|\ge c_2h_j\sum_is\,u_i^{-p'}u_i^{p'}=c_2h_j$. So $\norm{Tf}_{L^p(w)}\ge c_2K_2^{1/p}\ge c_2K^{1/2}$.
+\end{proof}
+
+\begin{lemma}[superposition]\label{lem:super}
+Let $1<p<\infty$. Suppose that for every $\nu=1,2,\dots$ there are points and numbers as in Lemma~\ref{lem:block} with $K=4^\nu$, where $c_2$ and all constants $C_D$ do not depend on $\nu$. Then there are measures $\sigma,w$, locally finite sums of point masses without common points, such that the tests of degree $D$ hold for $(\sigma,w,p)$ for every $D$, but $T$ is not bounded for $(\sigma,w,p)$.
+\end{lemma}
+\begin{proof}
+Let $\sigma^\nu,w^\nu$ be the measures in Lemma~\ref{lem:block} for $K=4^\nu$, translated by a vector $z_\nu$. We have $k(x+z,y+z)=k(x,y)$, and the classes of cubes and of polynomials of degree at most $D$ are invariant under translations. So the claims of Lemma~\ref{lem:block} hold for $\sigma^\nu,w^\nu$, with constants that do not depend on $\nu$. The total masses do not depend on $z_\nu$. We choose $z_1,z_2,\dots$ one after the other such that every bounded set meets only finitely many of the translated configurations, and with $|z_\nu|\to\infty$ so fast that the distances $D_{\nu\mu}$ of the finite sets that carry $\sigma^\nu+w^\nu$ and $\sigma^\mu+w^\mu$ satisfy
+\begin{equation}\label{eq:far}
+D_{\nu\mu}\ge1\quad(\nu\ne\mu),\qquad\sum_{\nu\ne\mu}D_{\nu\mu}^{-n}\,\sigma^\nu(\R^n)^{1/p'}\,w^\mu(\R^n)^{1/p}\le1 .
+\end{equation}
+Let $\sigma=\sum_\nu\sigma^\nu$ and $w=\sum_\nu w^\nu$. These measures are locally finite and have no common points.
+
+Let $\widetilde T$ be an operator with a kernel $\widetilde k$, $|\widetilde k|\le|k|$, for example $T_{a,b}$. We write $\widetilde T=S+S'$, where the kernel of $S$ is $\widetilde k(x,y)$ if $x$ and $y$ belong to the same configuration, and $0$ otherwise. As $|k(x,y)|\le\norm{\Omega}_\infty|x-y|^{-n}$, H\"older's inequality and \eqref{eq:far} show that the positive operator $P$ with the kernel $|k(x,y)|$, for $x$ and $y$ in different configurations, has the norm at most $\norm\Omega_\infty$ from $L^p(\sigma)$ to $L^p(w)$. By Minkowski's inequality $(\sum_l|S'f_l|^2)^{1/2}\le P\bigl((\sum_l|f_l|^2)^{1/2}\bigr)$. So \eqref{eq:tests} holds for $S'$, and in the same way for its adjoint. The operator $S$ is the direct sum of operators to which Lemma~\ref{lem:block}(i) applies. For the first inequality we take $p$-th powers and sum over $\nu$; for the second one $p'$-th powers. So the tests of degree $D$ hold for all $D$.
+
+Finally fix $\nu$. If $a$ is small enough and $b$ is large enough, then $k_{a,b}=k$ for all pairs of points of the $\nu$-th configuration. So $\norm{T_{a,b}}_{L^p(\sigma)\to L^p(w)}\ge\norm T_{L^p(\sigma^\nu)\to L^p(w^\nu)}\ge c_22^\nu$. Hence $T$ is not bounded for $(\sigma,w,p)$.
+\end{proof}
+\begin{remark}\label{rem:more}
+The proof shows more. The tests hold for all operators with kernels $\widetilde k$, $|\widetilde k|\le|k|$, with the same constants; in particular for the positive operator with the kernel $|k|$, which is not bounded either. About the cubes we used only that a cube meets a line in an interval. So the tests hold for all functions $q\one_E$ with $E$ convex, or with $E$ a union of at most $N$ convex sets; then the constants depend also on $N$.
+\end{remark}
+
+\section{Zeros of finite order}\label{sec:finite}
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+We may assume that $\frac m{p-1}=m(p'-1)$ is not an integer. Indeed, the kernel of $T^*_{a,b}$, as a function of $(y,x)$, is the kernel of the form considered here with $\widetilde\Omega(\theta)=\Omega(-\theta)$ in place of $\Omega$. As $\widetilde\Omega_{-\theta_0,-e}=\Omega_{\theta_0,e}$, the function $\widetilde\Omega$ has a zero of order $m$. The tests and the boundedness for $(\sigma,w,p)$ and $T$ are the same as for $(w,\sigma,p')$ and $T^*$. If $p$ is replaced by $p'$, then $p'-1=\frac1{p-1}$ is replaced by $p-1$.
+
+Let $\theta_0,e,C_1,t_0$ be as in (M); we may assume $t_0\le\frac\pi4$. Choose an integer $i_0\ge0$ with $2^{-i_0}\le\tan t_0$. For $i,j\ge1$ let
+\[
+y_i=-2^{-i_0-i}e,\qquad x_j=2^j\theta_0,\qquad u_i=2^{-im},\qquad h_j=2^{-i_0m}2^{-j(n+m)} .
+\]
+These points lie on two lines, in monotone order, and all points are different. We have
+\[
+x_j-y_i=2^j(\theta_0+\tau e),\qquad\tau=2^{-i_0-i-j}.
+\]
+So $2^j\le|x_j-y_i|\le2^{j+1}$, and $x_j-y_i$ has the direction $\cos t\,\theta_0+\sin t\,e$ with $t=\arctan\tau\in[\frac\tau2,\tau]$, $t<t_0$. The function $\Omega_{\theta_0,e}$ is continuous and has no zero in $(0,t_0)$, so it has one sign there. By (M) $|k(x_j,y_i)|$ is comparable to $\tau^m2^{-jn}=h_ju_i$. This is \eqref{eq:rank1}, with a constant $c_2$ that depends only on $m,n,C_1$. It remains to check \eqref{eq:l1l2}. If $q$ is a polynomial of degree at most $D$, then
+\[
+u_i^{1-p'}q(y_i)=2^{im(p'-1)}q(-2^{-i_0-i}e)
+\]
+is a linear combination of the sequences $2^{i(m(p'-1)-l)}$, $0\le l\le D$, and these exponents are not $0$, because $m(p'-1)$ is not an integer. And $h_j^{1-p}q(x_j)$ is a linear combination of the sequences $2^{j((n+m)(p-1)+l)}$, $0\le l\le D$, whose exponents are positive. So Lemma~\ref{lem:exp} gives \eqref{eq:l1l2}, with constants $C_D$ that do not depend on the number of points. Now we apply Lemma~\ref{lem:super}.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{cor:riesz}]
+For $p=2$ the assertion is (P2) with $\Omega'=1$. Let $p\ne2$. We show that $\Omega=Y|_{S^{n-1}}$ has a zero of order $1$; then Theorem~\ref{thm:finite} applies, since $p-1$ and $\frac1{p-1}$ are not both integers. The mean value of $Y$ over $S^{n-1}$ is $Y(0)=0$, and $S^{n-1}$ is connected. So $U=\{Y>0\}$ is a nonempty open cone, and its boundary contains a point $\zeta\ne0$. Let $z\in U$ with $|z-\zeta|<\frac14|\zeta|$, and let $B(z,r)$ be the largest open ball with the centre $z$ that is contained in $U$. Then $r\le|z-\zeta|$, and there is a point $x_0\in\partial U$ with $|x_0-z|=r$. We have $|x_0-\zeta|<\frac12|\zeta|$, so $x_0\ne0$. The function $Y$ is harmonic and positive in $B(z,r)$ and $Y(x_0)=0$. By Hopf's lemma $\nabla Y(x_0)\ne0$. By Euler's identity $x_0\cdot\nabla Y(x_0)=mY(x_0)=0$. Let $\theta_0=x_0/|x_0|$ and $e=\nabla Y(x_0)/|\nabla Y(x_0)|$. These vectors are orthonormal, $\Omega_{\theta_0,e}(0)=0$, and the derivative of $\Omega_{\theta_0,e}$ at $t=0$ is $e\cdot\nabla Y(\theta_0)>0$, because $\nabla Y$ is homogeneous of degree $m-1$. So $\Omega$ has a zero of order $1$.
+\end{proof}
+
+\section{Zeros of infinite order}\label{sec:flat}
+The following lemma says that a concave function that tends to $-\infty$ faster than every multiple of $\log\frac1z$ is on suitable intervals close to an affine function, although it grows by an arbitrarily large amount there.
+\begin{lemma}\label{lem:concave}
+Let $f$ be a concave function on $(0,\eta_0)$ with $f(z)/\log\frac1z\to-\infty$ for $z\to0$. For all $\kappa\ge2$ and $\eta>0$ there are $z_0\in(0,\eta)$ and $\lambda>0$ with $z_0+\frac\kappa\lambda<\min(\eta,\eta_0)$ and
+\begin{equation}\label{eq:affine}
+f(z_0)+\lambda\zeta-1\le f(z_0+\zeta)\le f(z_0)+\lambda\zeta\qquad\text{for }0\le\zeta\le\frac\kappa\lambda .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $f'$ be the right derivative of $f$; it does not increase. Since $f(z)\to-\infty$ for $z\to0$, $f'$ is positive near $0$. We make $\eta$ smaller, so that $\eta<\eta_0$, $\eta\le1$, and $f'>0$ on $(0,\eta)$. Let $g=1/f'$ on $(0,\eta)$. This is a positive function that does not decrease. Let $z\in(0,\eta)$ be such that $z+\kappa g(z)<\eta$, and put $z_0=z$, $\lambda=f'(z)=1/g(z)$. By concavity
+\[
+f(z)+\zeta f'\Bigl(z+\frac\kappa\lambda\Bigr)\le f(z+\zeta)\le f(z)+\lambda\zeta,\qquad0\le\zeta\le\frac\kappa\lambda .
+\]
+If $f'(z+\frac\kappa\lambda)\ge(1-\frac1\kappa)\lambda$, then \eqref{eq:affine} follows. Suppose that this is never the case. This means
+\begin{equation}\label{eq:growth}
+g(z+\kappa g(z))>\rho\,g(z),\quad\rho=\frac\kappa{\kappa-1},\qquad\text{for all }z\in(0,\eta)\text{ with }z+\kappa g(z)<\eta .
+\end{equation}
+Let $z_0\in(0,\eta)$ be arbitrary and define $z_{i+1}=z_i+\kappa g(z_i)$ as long as this number is smaller than $\eta$. The steps are at least $\kappa g(z_0)>0$, so there is a last point $z_I$. By \eqref{eq:growth} $g(z_l)\le\rho^{-(i-l)}g(z_i)$ for $l\le i\le I$, and therefore
+\[
+z_i-z_0=\kappa\sum_{l<i}g(z_l)\le\frac\kappa{\rho-1}\,g(z_i)=\kappa(\kappa-1)\,g(z_i),\qquad i\le I .
+\]
+Every $z\in[z_0,\eta)$ lies in an interval $[z_i,z_i+\kappa g(z_i))$ with $i\le I$. So $z-z_0\le\kappa^2g(z_i)\le\kappa^2g(z)$. Now let $z_0\to0$. We obtain $z\le\kappa^2g(z)$, that is $f'(z)\le\kappa^2/z$, for all $z\in(0,\eta)$. Hence $f(z)\ge f(\frac\eta2)-\kappa^2\log\frac\eta{2z}$ for $z<\frac\eta2$. This contradicts the assumption $f(z)/\log\frac1z\to-\infty$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:flat}]
+Let $\theta_0,e,C_1,t_0,f$ be as in (F), $t_0\le\frac\pi4$. Let $\widetilde f(z)=f(\arctan z)$, $0<z<\tan t_0$. The function $f$ is concave and tends to $-\infty$ at $0$, so it is increasing near $0$; the function $\arctan$ is concave on $(0,\infty)$. So $\widetilde f$ is concave on some interval $(0,\eta_0)$, $\eta_0\le\tan t_0$, and $\widetilde f(z)/\log\frac1z\to-\infty$ for $z\to0$. For $v=\theta_0+ze$, $0<z<\eta_0$, we have $1\le|v|\le\sqrt2$, and $v/|v|=\cos t\,\theta_0+\sin t\,e$ with $t=\arctan z$. So
+\begin{equation}\label{eq:kflat}
+\Bigl|\Omega\Bigl(\frac v{|v|}\Bigr)\Bigr||v|^{-n}=e^{\widetilde f(z)+\vartheta(z)},\qquad|\vartheta(z)|\le C_1+n,
+\end{equation}
+and $\Omega(v/|v|)$ has one sign for these $v$, because $\Omega_{\theta_0,e}$ is continuous without zeros on $(0,t_0)$.
+
+Let $K\ge1$, let $K_1,K_2$ be as in Lemma~\ref{lem:block}, and let $z_0,\lambda$ be the numbers in Lemma~\ref{lem:concave} for the function $\widetilde f$, $\kappa=K_1+K_2$ and $\eta=\eta_0$. For $1\le i\le K_1$, $1\le j\le K_2$ let
+\[
+y_i=-\frac i\lambda\,e,\qquad x_j=\theta_0+\Bigl(z_0+\frac j\lambda\Bigr)e,\qquad u_i=e^i,\qquad h_j=e^{\widetilde f(z_0)+j}.
+\]
+The points $y_i$ and $x_j$ lie on two parallel lines. We have $x_j-y_i=\theta_0+(z_0+\frac{i+j}\lambda)e$ and $i+j\le\kappa$. So \eqref{eq:affine} and \eqref{eq:kflat} give \eqref{eq:rank1}, with a constant $c_2$ that depends only on $C_1$ and $n$. If $q$ is a polynomial of degree at most $D$, then
+\[
+u_i^{1-p'}q(y_i)=e^{-(p'-1)i}\,q_1(i),\qquad h_j^{1-p}q(x_j)=e^{-(p-1)\widetilde f(z_0)}\,e^{-(p-1)j}\,q_2(j)
+\]
+with polynomials $q_1,q_2$ of one variable of degree at most $D$. Lemma~\ref{lem:exp} with $\Lambda=\{-(p'-1)\}$ and with $\Lambda=\{-(p-1)\}$ gives \eqref{eq:l1l2}, with constants $C_D$ that depend only on $D$ and $p$. Now we apply Lemma~\ref{lem:super}.
+\end{proof}
+
+\section{The two dichotomies}\label{sec:dich}
+\begin{proof}[Proof of Corollary~\ref{cor:dich}]
+(a) If $\Omega$ has no zeros, use (P1). Suppose that $\Omega$ has zeros and that all of them have finite order. Then there are finitely many zeros. As $\Omega$ is even or odd, they come in pairs $\pm\theta_i$ with equal orders $m_i$. Let $L_i\not\equiv0$ be a linear form with $L_i(\theta_i)=0$. Then $\Omega=\bigl(\prod_iL_i^{m_i}\bigr)\Omega'$ on $S^1$ with a function $\Omega'\in C^\infty(S^1)$ without zeros, and (P2) applies. If $\Omega$ has a zero of infinite order, then it has a regular flat zero by assumption, and Theorem~\ref{thm:flat} applies.
+
+(b) If $\Omega$ has no zeros, use (P1). Let $\Omega(\theta_0)=0$. As $\Omega\not\equiv0$ is analytic, it does not vanish on any nonempty open set, so there is $\theta_1\ne\pm\theta_0$ with $\Omega(\theta_1)\ne0$. Choose $e\perp\theta_0$, $|e|=1$, such that $\theta_1=\cos t_1\,\theta_0+\sin t_1\,e$ with $0<t_1<\pi$. The function $\Omega_{\theta_0,e}$ is real-analytic on $\R$, it vanishes at $0$, and it is not identically $0$. So $\Omega_{\theta_0,e}(t)=ct^m(1+O(t))$ for $t\to0$ with $c\ne0$ and an integer $m\ge1$. As $p$ is irrational, $m(p-1)$ is not an integer, and Theorem~\ref{thm:finite} applies.
+\end{proof}
+The next lemma shows that the assumption in (a) is weak. The structure $\R_{\mathrm{an},\exp}$ consists of all sets and functions that can be defined by first-order formulas from the field operations, the order, the restrictions of real-analytic functions to compact boxes, and $\exp$. It contains, for example, $\log$ and all compositions of the functions named here. It is o-minimal \cite{DM}: every definable subset of $\R$ is a finite union of points and intervals.
+\begin{lemma}\label{lem:omin}
+Let $\Omega\in C^\infty(S^1)$, $\Omega\not\equiv0$, be definable in $\R_{\mathrm{an},\exp}$. If $\Omega$ has a zero of infinite order, then it has a regular flat zero.
+\end{lemma}
+\begin{proof}
+The zero set of $\Omega$ is a finite union of points and closed arcs, and it is not all of $S^1$. If the given zero of infinite order is isolated, we call it $\theta_0$; otherwise it belongs to an arc of zeros, and $\theta_0$ is an end point of this arc. In both cases all derivatives of $\Omega$ vanish at $\theta_0$, and there is a unit vector $e\perp\theta_0$ with $\Omega_{\theta_0,e}\ne0$ on some interval $(0,t_0)$. The function $f=\log|\Omega_{\theta_0,e}|$ is definable on $(0,t_0)$. In an o-minimal structure a definable function of one variable is twice differentiable outside of a finite set, and its second derivative is definable; so, if $t_0$ is small enough, $f''$ exists on $(0,t_0)$ and does not change sign. We have $f(t)\to-\infty$ for $t\to0$. If $f''\ge0$, then $f$ is convex and hence bounded from below on $(0,t_0)$, a contradiction. So $f''\le0$, and $f$ is concave. For every $N$ we have $|\Omega_{\theta_0,e}(t)|\le C_Nt^N$ and therefore $\limsup_{t\to0}f(t)/\log\frac1t\le-N$. This is (F).
+\end{proof}
+By a theorem of Speissegger \cite{Sp} every o-minimal expansion of the field of real numbers has an o-minimal expansion, its Pfaffian closure, in which $\exp$ and $\arctan$ are definable, and hence $\log$ and the restrictions of $\sin$ and $\cos$ to bounded intervals. So the lemma holds for all functions that are definable in any o-minimal expansion of the real field. It does not hold for all formulas with analytic functions: $e^{-1/t^2}\sin\frac1t$ has infinitely many sign changes near $0$.
+
+\section{One Riesz transform and $p=2$}\label{sec:linear}
+\begin{proof}[Proof of Proposition~\ref{prop:linear}]
+Let $N=n+1$, let $e_1,e_2$ be the first two unit vectors of $\R^n$, let $K\ge1$ be an integer, and
+\[
+\sigma=\sum_{j=1}^KK^{-1}4^{jN}\delta_{2^je_2},\qquad w=\sum_{i=1}^K4^i\delta_{2^{-i}e_1}.
+\]
+For $x=2^{-i}e_1$, $y=2^je_2$ we have $k(x,y)=2^{-i}(4^{-i}+4^j)^{-N/2}$, and so
+\[
+c\,2^{-i}2^{-jN}\le k(x,y)\le2^{-i}2^{-jN},\qquad c=(17/16)^{-N/2}.
+\]
+Let $\widetilde T$ be an operator with a kernel $\widetilde k$, $|\widetilde k|\le|k|$. Let $Q$ be a cube, and let $J$, $I$ be the intervals of all $j$ and all $i$ with $2^je_2\in Q$ and $2^{-i}e_1\in Q$.
+
+\emph{Tests for $\widetilde T$.} Let $q$ be a polynomial of degree at most $D$. By Lemma~\ref{lem:exp}, with the exponents $(N+l)\log2$, $0\le l\le D$,
+\[
+|\widetilde T(q\one_Q)(2^{-i}e_1)|\le2^{-i}K^{-1}\sum_{j\in J}2^{jN}|q(2^je_2)|\le C_D2^{-i}K^{-1}\Bigl(\sum_{j\in J}4^{jN}|q(2^je_2)|^2\Bigr)^{1/2}=C_D2^{-i}K^{-1/2}\norm{q\one_Q}_{L^2(\sigma)} .
+\]
+As $\sum_i4^i4^{-i}=K$, this gives $\norm{\widetilde T(q\one_Q)}_{L^2(w)}\le C_D\norm{q\one_Q}_{L^2(\sigma)}$.
+
+\emph{Tests for $\widetilde T^*$.} We have $|\widetilde T^*\one_Q(2^je_2)|\le2^{-jN}\sum_{i\in I}2^{-i}4^i\le2\cdot2^{-jN}2^{\max I}$. As $\sum_jK^{-1}4^{jN}4^{-jN}=1$, the norm satisfies $\norm{\widetilde T^*\one_Q}_{L^2(\sigma)}^2\le4\cdot4^{\max I}\le4w(Q)$.
+
+\emph{The norm.} Let $g(x)=x_1$. Then $\norm g_{L^2(w)}^2=\sum_i4^i4^{-i}=K$ and $T^*g(2^je_2)\ge c\,2^{-jN}\sum_i2^{-i}2^{-i}4^i=cK2^{-jN}$. So $\norm{T^*g}_{L^2(\sigma)}\ge cK=cK^{1/2}\norm g_{L^2(w)}$, and $\norm{T}_{L^2(\sigma)\to L^2(w)}\ge cK^{1/2}$.
+
+Now we take these measures for $K=4^\nu$, $\nu=1,2,\dots$, translate them, and add them as in the proof of Lemma~\ref{lem:super}, with $p=2$. The translated measures satisfy the tests with the same constants, because the class of polynomials of degree at most $D$ and the class of constant functions are invariant under translations.
+\end{proof}
+The function $g$ in this proof is linear. By symmetry (exchange $\sigma$ and $w$) there is also an example in which the tests on all polynomials hold for $T^*$, and the tests on indicators hold for $T$. So for one Riesz transform and $p=2$ linear functions are needed for both operators.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\begin{thebibliography}{ALSU25}
+\bibitem[ALSU25]{ALSU25} M.~Alexis, J.~L. Luna-Garcia, E.~T. Sawyer, and I.~Uriarte-Tuero, \emph{The $T1$ theorem for the Hilbert transform fails when $p\neq2$}, J. Anal. Math. \textbf{156} (2025), 27--33, \doi{10.1007/s11854-025-0373-4}; arXiv:2301.10046.
+\bibitem[ALSU26]{ALSU26} M.~Alexis, J.~L. Luna-Garcia, E.~Sawyer, and I.~Uriarte-Tuero, \emph{The scalar $T1$ theorem for pairs of doubling measures fails for Riesz transforms when $p$ not $2$}, J. Lond. Math. Soc. (2) \textbf{113} (2026), no.~1, e70385, \doi{10.1112/jlms.70385}; arXiv:2308.15739.
+\bibitem[DC]{DC} Curated by Paata Ivanisvili, \emph{Two weights for Calder\'on--Zygmund operators: one doubling measure, and the condition of Cotlar and Sadosky}, unrefereed preprint, December 2026.
+\bibitem[DM]{DM} L.~van den Dries and C.~Miller, \emph{On the real exponential field with restricted analytic functions}, Israel J. Math. \textbf{85} (1994), 19--56, \doi{10.1007/BF02758635}.
+\bibitem[GK]{GK} Curated by Paata Ivanisvili, \emph{Two-weight inequalities for Calder\'on--Zygmund operators with general kernels}, unrefereed preprint, December 2026.
+\bibitem[IT]{IT} Curated by Paata Ivanisvili, \emph{Two-weight inequalities for Calder\'on--Zygmund operators: quadratic tests on indicators in all dimensions}, unrefereed preprint, December 2026.
+\bibitem[RSW]{RSW} R.~Rahm, E.~T. Sawyer, and B.~D. Wick, \emph{Weighted Alpert wavelets}, J. Fourier Anal. Appl. \textbf{27} (2021), Paper No.~1, \doi{10.1007/s00041-020-09784-0}; arXiv:1808.01223.
+\bibitem[Sa19]{Sa19} E.~T. Sawyer, \emph{$T1$ testing implies $Tp$ polynomial testing: optimal cancellation conditions for CZO's}, preprint (2019), arXiv:1907.10734.
+\bibitem[Sp]{Sp} P.~Speissegger, \emph{The Pfaffian closure of an o-minimal structure}, J. Reine Angew. Math. \textbf{508} (1999), 189--211, \doi{10.1515/crll.1999.508.189}.
+\bibitem[V16]{V16} E.~Vuorinen, \emph{$L^p(\mu)\to L^q(\nu)$ characterization for well localized operators}, J. Fourier Anal. Appl. \textbf{22} (2016), no.~5, 1059--1075, \doi{10.1007/s00041-015-9453-7}; arXiv:1412.2127.
+\bibitem[V17]{V17} E.~Vuorinen, \emph{Two-weight $L^p$-inequalities for dyadic shifts and the dyadic square function}, Studia Math. \textbf{237} (2017), no.~1, 25--56, \doi{10.4064/sm8288-9-2016}; arXiv:1504.05759.
+\end{thebibliography}
+
+\end{document}

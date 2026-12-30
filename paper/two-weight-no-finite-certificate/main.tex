@@ -1,0 +1,317 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The condition of Cotlar and Sadosky in higher dimensions: finitely many auxiliary operators do not help},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\supp}{supp}
+
+\title[The condition of Cotlar and Sadosky in higher dimensions]{The condition of Cotlar and Sadosky in higher dimensions:\\ finitely many auxiliary operators do not help}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 42B20; Secondary 42B15, 47B35}
+\keywords{Two-weight inequality, Helson--Szeg\H{o} theorem, Cotlar--Sadosky theorem, Riesz transform, multiplier operator}
+
+\begin{document}
+\begin{abstract}
+The theorem of Cotlar and Sadosky characterizes the weights $u,v$ for which the Hilbert transform $H$ is bounded from $L^2(u)$ to $L^2(v)$: there is a matrix function $N$ such that $\int\langle NF,F\rangle\,dx=0$ for $F=(f,Hf)$ and all $f$, and $\mathrm{diag}(Cu,-v)+N\ge0$ almost everywhere. We show that on $\R^n$, $n\ge2$, no condition of this form characterizes the two-weight inequality, for no operator $T$ with a smooth homogeneous symbol that is not constant. This remains true if the vector $F$ may contain, besides $f$ and $Tf$, the images of $f$ under any finite number of other homogeneous multiplier operators. Indeed, for the $A_2$ weights $u=v=|x|^{-a}$ with $n-2<a<n$, $a>0$, there is no such $N$; for $n\ge3$ this range of $a$ cannot be extended to $a<n-2$. The known form of the criterion for $p\ne2$, a family of such conditions, is excluded in the same way. We also show, for operators such as one Riesz transform and for every $0<p<\infty$, that no local expression $\Phi(x,f(x),Tf(x))$, quadratic or not, whose integral is zero for all $f$ can prove a weighted inequality with a weight $v\ne0$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+\subsection{The question}\label{ss:question}
+Let $H$ be the Hilbert transform on $\R$. The theorem of Cotlar and Sadosky \cite{CS1}, written for real functions, says the following \cite[Section~1.3]{DC}. For weights $u,v\ge0$ with $\int(u+v)(1+x^2)^{-1}dx<\infty$ the inequality $\int|Hf|^2v\,dx\le C\int|f|^2u\,dx$ holds for all $f$ if and only if there is a function $N$ with values in the real symmetric $2\times2$ matrices such that
+\[
+\int\ip{N(x)F(x)}{F(x)}\,dx=0\quad\text{for }F=(f,Hf)\text{ and all }f,\qquad\diag(Cu,-v)+N\ge0\quad\text{a.e.,}
+\]
+with some constant $C$. It is obvious that the second condition is sufficient. Nazarov, Treil and Volberg write in \cite[Section~8]{NTV99} about the theory of Cotlar and Sadosky: ``it seems impossible to provide in their frame the treatment of general Calder\'on--Zygmund operator between two weighted spaces.'' In \cite{NTV08} they recall the criterion and add: ``No generalization of this condition to other Calder\'on--Zygmund operators is known.'' In \cite{DC} it was shown that for one multiplier operator, for the vector of the Riesz transforms and for some other systems on $\R^n$, $n\ge2$, conditions of this form hold only for trivial pairs of weights. But for $n\ge3$ and the system of all Riesz transforms of order two they are not trivial \cite[Proposition~6.1]{DC}. This suggests to admit more operators in the vector $F$, as many as one likes. In this paper we show that this does not lead to a criterion. So for one natural interpretation of the words ``in their frame'' the impossibility is a theorem.
+
+We consider operators $T_j$ on $\R^n$ with $\widehat{T_jf}=m_j\widehat f$, where $m_j$ is bounded, measurable and homogeneous of degree $0$, and $m_j(-\xi)=\overline{m_j(\xi)}$; so $T_jf$ is real for real $f$. We call them \emph{homogeneous multiplier operators}. The following definition uses only a small set of functions $f$.
+\begin{definition}\label{def:cert}
+Let $T=T_1,T_2,\dots,T_M$ be homogeneous multiplier operators. Let $V\subset S^{n-1}$ be an open set with $V\cap(-V)=\emptyset$, on which $m_1,\dots,m_M$ are of class $C^\infty$. Let $\cS_V$ be the set of all real Schwartz functions $f$ such that $\widehat f\in C_c^\infty(\R^n\setminus\{0\})$ is supported in the cone $\{r\omega:r>0,\ \omega\in V\cup(-V)\}$. For $f\in\cS_V$ let $F=(f,T_1f,\dots,T_Mf)$. A \emph{certificate} for $T$ and the weights $u,v\ge0$, \emph{with the auxiliary operators $T_2,\dots,T_M$}, is a measurable function $N$ with values in the real symmetric $(M+1)\times(M+1)$ matrices such that $\int|N(x)|(1+|x|)^{-L}dx<\infty$ for some $L$, and
+\begin{align}
+&\int\ip{N(x)F(x)}{F(x)}\,dx=0\qquad\text{for all }f\in\cS_V,\label{eq:a}\\
+&\diag(Cu,-v,0,\dots,0)+N\ge0\qquad\text{a.e., for some constant }C.\label{eq:b}
+\end{align}
+\end{definition}
+For $f\in\cS_V$ all components of $F$ are Schwartz functions. If there is a certificate, then $\int|Tf|^2v\,dx\le C\int|f|^2u\,dx$ for all $f\in\cS_V$. In \eqref{eq:b} nothing is required of the auxiliary operators. If one asks for \eqref{eq:a} for more functions $f$, or for \eqref{eq:b} with $\diag(Cu,-v,\dots,-v)$, then one gets a stronger condition, which is excluded, too, whenever Definition~\ref{def:cert} is excluded.
+
+\subsection{Results}\label{ss:results}
+Let $n\ge2$. For a two-dimensional subspace $\Pi\subset\R^n$ we write $x=(x',x'')$ with $x'\in\Pi$, $x''\in\Pi^\perp$. For $n=2$ integrals over $\Pi^\perp$ have to be omitted.
+\begin{theorem}\label{thm:finite}
+Let $n\ge2$ and let $T,T_2,\dots,T_M$ and $V$ be as in Definition~\textup{\ref{def:cert}}; the number $M$ is arbitrary. Let $\omega_0\in V$, and let $\Pi\ni\omega_0$ be a two-dimensional subspace such that the derivative of $m_1$ along the circle $\Pi\cap S^{n-1}$ at the point $\omega_0$ is not $0$. Suppose that $\int_{\R^n}u(x)(1+|x'|)^{-L}dx<\infty$ for some $L$, and that there is a certificate for $T$ and $u,v$ with the auxiliary operators $T_2,\dots,T_M$. Then there is a polynomial $P$ on $\Pi$ such that
+\begin{equation}\label{eq:planes}
+\int_{\Pi^\perp}v(x',x'')\,dx''\le P(x')\qquad\text{for almost all }x'\in\Pi .
+\end{equation}
+For $n=2$ this says $v\le P$ a.e.
+\end{theorem}
+\begin{corollary}\label{cor:nocriterion}
+Let $n\ge2$ and let $T$ have a symbol $m_1\in C^\infty(S^{n-1})$ that is not constant. Let $T_2,\dots,T_M$ be any finite number of homogeneous multiplier operators, each of them with a symbol that is smooth on some open dense subset of $S^{n-1}$. Let $u=v=|x|^{-a}$ with $n-2<a<n$, $a>0$. Then $T$ is bounded on $L^2(u)$. But if $V$ is a set as in Definition~\textup{\ref{def:cert}} on which $m_1$ is not locally constant, then there is no certificate for $T$ and $u,v$ with the auxiliary operators $T_2,\dots,T_M$. Such sets $V$ exist.
+\end{corollary}
+So for no such operator $T$ on $\R^n$, $n\ge2$, the existence of a certificate with a given finite set of auxiliary operators is a criterion for the two-weight inequality, not even for one weight $u=v$ and for $A_2$ weights. The weights in the corollary do not depend on the auxiliary operators. Auxiliary operators can be, for example, the Riesz transforms of all orders up to a given one, directional Hilbert transforms, and projections onto finitely many cones in the frequency space. In the other direction, for $n\ge3$ and $-n<a<n-2$ the weights $u=v=|x|^{-a}$ have a certificate for each $T=R_jR_k$, if all other products of two Riesz transforms are admitted as auxiliary operators \cite[Proposition~6.1 and Remark~6.2]{DC}. So the lower bound $n-2$ in the corollary is sharp, and certificates can be useful as sufficient conditions. Theorem~\ref{thm:finite} says how far they can reach: the integrals of $v$ over the $(n-2)$-planes orthogonal to $\Pi$ have to be locally bounded.
+
+\begin{remark}\label{rem:gradient}
+(a) The condition on the derivative of $m_1$ is essential. Let $n=2$, let $T=H_1H_2$ be the product of the Hilbert transforms in the two variables, whose symbol $-\operatorname{sgn}\xi_1\operatorname{sgn}\xi_2$ is locally constant, and let $u=v=w(x)=|x_1|^{-1/2}$. The one-dimensional theorem gives a function $N_1(x_1)$ with $\int\ip{N_1G}G\,dx_1=0$ for $G=(g,H_1g)$ and $\diag(C_1w,-w)+N_1\ge0$. We apply this to $g=H_2f(\cdot,x_2)$, and we use $\int w\,((H_2f)^2-f^2)\,dx=0$. It follows that the quadratic form
+\[
+\ip{N_1(H_2f,Tf)}{(H_2f,Tf)}+C_1w\,\bigl((H_2f)^2-f^2\bigr)
+\]
+in $(f,Tf,H_2f)$ is a certificate for $T$ and $w,w$ with the auxiliary operator $H_2$, although $w$ is not bounded near $\{x_1=0\}$. This agrees with the theorem of Cotlar and Sadosky for the product Hilbert transform \cite{CS90}.
+
+(b) \emph{Complex operators.} Let $T$ have a bounded homogeneous symbol $m$ that does not satisfy $m(-\xi)=\overline{m(\xi)}$, for example the Beurling--Ahlfors transform. Then $T=T_r+iT_i$ with the operators $T_r,T_i$ with the symbols $\frac12(m(\xi)+\overline{m(-\xi)})$ and $\frac1{2i}(m(\xi)-\overline{m(-\xi)})$, which are real. A certificate for $\int|Tf|^2v\,dx\le C\int|f|^2u\,dx$ and real functions $f$ has $\diag(Cu,-v,-v,0,\dots,0)$ in \eqref{eq:b}. It is a certificate for $T_r$ with the auxiliary operator $T_i$, and vice versa. So Theorem~\ref{thm:finite} applies, if $m$ is smooth near $\pm\omega_0$ and its derivative along $\Pi\cap S^{n-1}$ at $\omega_0$ is not $0$.
+\end{remark}
+
+The next theorem concerns one operator without auxiliary operators, but all exponents $p$ and all local expressions in $f$ and $Tf$, not only quadratic ones. Let $\cS_0$ be the set of all real Schwartz functions $f$ with $\widehat f\in C_c^\infty(\R^n\setminus\{0\})$.
+\begin{theorem}\label{thm:local}
+Let $n\ge2$, let $T$ have a symbol $m\in C^\infty(S^{n-1})$ that is not constant, and suppose that the set $\Gamma=m(S^{n-1})\subset\C$ is not contained in a circle with the centre on the real axis; for example, let $T$ be one Riesz transform. Let $0<p<\infty$, let $u,v\ge0$ be measurable and finite, and let $\Phi\colon\R^n\times\R^2\to\R$ be measurable in $x$ and continuous in $z\in\R^2$, with
+\begin{equation}\label{eq:growth}
+|\Phi(x,z)|\le c(x)\bigl(|z|^\kappa+|z|^L\bigr),\qquad\int c(x)(1+|x|)^{-L}dx<\infty,
+\end{equation}
+for some numbers $0<\kappa<L$. Suppose that
+\begin{align}
+&\int\Phi\bigl(x,f(x),Tf(x)\bigr)\,dx=0\qquad\text{for all }f\in\cS_0,\label{eq:a2}\\
+&u(x)|s|^p-v(x)|t|^p+\Phi(x,s,t)\ge0\qquad\text{for a.e. }x\text{ and all }s,t\in\R.\label{eq:b2}
+\end{align}
+Then $v=0$ a.e.
+\end{theorem}
+For $p=2$ and $\Phi(x,z)=\ip{N(x)z}z$ this is contained in \cite[Theorem~1.5]{DC}. The condition on $\Gamma$ cannot be omitted: if $\Gamma$ lies on the circle $|z-s_0|=\varrho$, $s_0\in\R$, for example if $|m|$ is constant, then $\int(|Tf-s_0f|^2-\varrho^2|f|^2)\,dx=0$ for all $f$, and for $p=2$ this gives a certificate for all weights with $v\le b\le Cu$, $b$ constant \cite[Theorem~1.5(iii)]{DC}.
+
+For the Hilbert transform and $p\ne2$ the known form of the criterion is not one local expression, but a family of quadratic certificates; see \cite{CS83} and \cite[Section~8]{Sad08}. For $p>2$ it can be written in the form of the next theorem. This form is excluded, too.
+\begin{theorem}\label{thm:lp}
+Let $n\ge2$, $p>2$ and $q=\frac p{p-2}$. Let $T$, $V$, $\omega_0$ and $\Pi$ be as in Theorem~\textup{\ref{thm:finite}}. Let $u,v\ge0$ be measurable and finite, and $\int u(x)(1+|x'|)^{-L}dx<\infty$ for some $L$. Suppose that for every function $g\ge0$ with $\int g^qv\,dx\le1$ there are a function $h\ge0$ with $\int h^qu\,dx\le1$ and a certificate for $T$ and the weights $hu,gv$, with a finite number of auxiliary operators whose symbols are smooth on $V$. The auxiliary operators, their number and the constant $C$ may depend on $g$. Then $v=0$ a.e.
+\end{theorem}
+If the constant $C$ does not depend on $g$, then the condition in the theorem implies $\int|Tf|^pv\,dx\le C^{p/2}\int|f|^pu\,dx$ for $f\in\cS_V$: we have
+\[
+\int|Tf|^2gv\,dx\le C\int|f|^2hu\,dx\le C\Bigl(\int|f|^pu\,dx\Bigr)^{2/p}\Bigl(\int h^qu\,dx\Bigr)^{1/q},
+\]
+and we take the supremum over $g$. For the Hilbert transform the condition is also necessary, if the weights satisfy the integrability condition in Section~\ref{ss:question}; this follows from the factorization theorem of Maurey and Rubio de Francia \cite[Chapter~VI]{GCRF} and the case $p=2$. For $n\ge2$ it is not satisfied for any $v\ne0$, if $u$ is as in the theorem; for example not for $u=v=|x|^{-a}$, $n-2<a<n$, although $T$ is bounded on $L^p(u)$ if its symbol is smooth. For $p<2$ one can apply the theorem to the adjoint operator and the exponent $p'$.
+
+\subsection{Why the line is different}\label{ss:why}
+On the line the sphere $S^0$ has only two points. If $n\ge2$, there is a direction along the sphere in which $m_1$ is not constant. We compare the values of a certificate on the vectors $(1,m_1(\omega),\dots,m_M(\omega))$ for neighbouring points $\omega$ of a circle. The first component is constant. So the derivative along the circle is a vector $c=(0,c_1,\dots,c_M)$ with $c_1\ne0$. If we test \eqref{eq:b} with this vector, then $u$ disappears and $v$ remains. The identity \eqref{eq:a} implies that $\sum_{j,k}N_{jk}(x)c_j\overline{c_k}$ is a polynomial in $x$; hence $v$ is bounded by a polynomial. This argument works in the plane. For $n\ge3$ we integrate over the $(n-2)$-planes orthogonal to $\Pi$, and here the condition $a>n-2$ comes from.
+
+\subsection{What was known}\label{ss:known}
+Cotlar and Sadosky call it ``the most important question'' to extend their results on one measure to $L^p$ and $\R^n$ \cite[Section~5, remark~(e)]{CS75}. Cruz-Uribe and P\'erez write in the introduction of \cite{CP}, without proof, that the results of Cotlar and Sadosky ``do not extend to higher dimensions or more general operators''. For the product Hilbert transform on the bidimensional torus there is an analogue of the criterion \cite{CS90}; its symbol is locally constant where it is smooth, so our theorems do not apply. We know of no theorem, except those in \cite{DC}, that excludes conditions of this form. In \cite{DC} all annihilators, that is all $N$ with \eqref{eq:a}, were determined for one operator, for the vector of the Riesz transforms, and for systems with real-analytic symbols in the plane, where they are polynomials. For general systems with $n\ge3$ this is not true, and we do not determine them.
+
+\subsection{What is not excluded}\label{ss:not}
+We do not say that there is no criterion of another kind. Not excluded are: local expressions $\Phi(x,f,Tf)$ that do not satisfy a growth condition like \eqref{eq:growth}; local expressions $\Phi(x,f,Tf,T_2f,\dots)$ that are not quadratic and contain auxiliary operators; infinitely many auxiliary operators; auxiliary operators whose symbols are not smooth on any open set where the symbol of $T$ is not constant. If one asks in \eqref{eq:a2} only for ``$\le0$'' in place of ``$=0$'', then the condition says nothing new: with $\Phi=v|t|^p-u|s|^p$ it is the weighted inequality itself. Characterizations by tests are a different matter; see \cite{IT,DC} and the literature there.
+
+\section{Proof of Theorem \ref{thm:finite}}\label{sec:finite}
+Let $N$ be a certificate as in the theorem. We write $m_0=1$, $\mu=(m_0,m_1,\dots,m_M)$, and number the rows and columns of matrices by $0,1,\dots,M$. We write $|A|$ for the operator norm of a matrix $A$.
+
+\subsection{Reduction to linearly independent symbols}\label{ss:indep}
+The functions $1,m_1$ are linearly independent over $\R$ on $V$, because $m_1$ is not constant near $\omega_0$. We choose a maximal subset of $\{1,m_1,\dots,m_M\}$ that contains $1$ and $m_1$ and is linearly independent over $\R$ on $V$. The other functions are linear combinations of the chosen ones on $V$, with real coefficients, and by $m_j(-\omega)=\overline{m_j(\omega)}$ the same relations hold on $-V$. So $F=A\widetilde F$ for $f\in\cS_V$, where $\widetilde F$ is the vector of the chosen components and $A$ is a constant real matrix. The matrix function $\widetilde N=A^{\mathsf T}NA$ satisfies \eqref{eq:a} for $\widetilde F$. The rows of $A$ with the numbers $0$ and $1$ are unit vectors. So \eqref{eq:b}, multiplied by $A^{\mathsf T}$ and $A$, is \eqref{eq:b} for $\widetilde N$. Therefore we may assume that $1,m_1,\dots,m_M$ are linearly independent over $\R$ on $V$.
+
+Then for every $x\in\R^n$ the vectors $F(x)$, $f\in\cS_V$, span $\R^{M+1}$. Indeed,
+\[
+F(x)=c\,\re\int e^{ix\cdot\xi}\mu(\xi)\widehat f(\xi)\,d\xi,
+\]
+where we integrate over the cone over $V$ and $\widehat f$ is there an arbitrary function in $C_c^\infty$. If a vector $\alpha\in\R^{M+1}$ is orthogonal to all $F(x)$, then $\sum_j\alpha_jm_j=0$ on $V$, and so $\alpha=0$.
+
+\subsection{An a priori bound}\label{ss:apriori}
+By compactness there are finitely many functions $f^{(i)}\in\cS_V$ with vectors $F^{(i)}$ such that the matrix function
+\[
+G=\sum_iF^{(i)}(F^{(i)})^{\mathsf T}
+\]
+satisfies $G(x)\ge1$, the unit matrix, for $|x|\le1$. The set $\cS_V$ and the operators $T_j$ are invariant under translations and dilations. So \eqref{eq:a} gives $\int\tr\bigl(N(x)G(\frac{x-z}r)\bigr)dx=0$ for all $z\in\R^n$ and $r>0$. Let $\mathsf P=\diag(Cu,-v,0,\dots,0)+N\ge0$. We obtain
+\[
+\int\tr\Bigl(\mathsf P(x)\,G\Bigl(\frac{x-z}r\Bigr)\Bigr)dx+\int v(x)\,G_{11}\Bigl(\frac{x-z}r\Bigr)dx=C\int u(x)\,G_{00}\Bigl(\frac{x-z}r\Bigr)dx .
+\]
+Both terms on the left are nonnegative. For $|x-z|\le r$ we have $\tr(\mathsf PG)\ge\tr\mathsf P$ and $G_{11}\ge1$. Moreover $|N|\le\tr\mathsf P+Cu+v$, and $G_{00}$ decreases rapidly. So for every $A$ there is a constant $C_A$ such that for all $z$ and $r$
+\begin{equation}\label{eq:apriori}
+\int_{|x-z|\le r}(|N|+v)\,dx\le C_A\int u(x)\Bigl(1+\frac{|x-z|}r\Bigr)^{-A}dx .
+\end{equation}
+We take $r=\sqrt n$ and $z\in\Z^n$, where the coordinates are chosen such that $\Pi=\R^2\times\{0\}$. We multiply \eqref{eq:apriori} by $(1+|z'|)^{-L}$ and sum over all $z$. For $A>L+n$ this gives
+\begin{equation}\label{eq:slab}
+\int_{\R^n}(|N(x)|+v(x))(1+|x'|)^{-L}dx\le C\int_{\R^n}u(x)(1+|x'|)^{-L}dx<\infty .
+\end{equation}
+\begin{remark}\label{rem:integrable}
+Suppose that $\int u(x)(1+|x|)^{-L}dx<\infty$ for some $L$. Then the condition $\int|N|(1+|x|)^{-L}dx<\infty$ in Definition~\ref{def:cert} can be replaced by the condition that $\ip{NF}F$ is integrable for all $f\in\cS_V$, without which \eqref{eq:a} has no meaning. Indeed, $\tr(NG)=\sum_i\ip{NF^{(i)}}{F^{(i)}}$ is then integrable with the integral $0$, and \eqref{eq:apriori} shows that $|N|$ has polynomial growth in the mean.
+\end{remark}
+
+\subsection{Restriction to the plane \texorpdfstring{$\Pi$}{Pi}}\label{ss:restriction}
+By \eqref{eq:slab} the integrals
+\[
+N_\Pi(x')=\int_{\Pi^\perp}N(x',x'')\,dx'',\quad u_\Pi(x')=\int_{\Pi^\perp}u(x',x'')\,dx'',\quad v_\Pi(x')=\int_{\Pi^\perp}v(x',x'')\,dx''
+\]
+exist for almost all $x'\in\Pi$, and $\int_\Pi(|N_\Pi|+u_\Pi+v_\Pi)(1+|x'|)^{-L}dx'<\infty$. We integrate \eqref{eq:b} over $x''$ and get
+\begin{equation}\label{eq:bPi}
+\diag(Cu_\Pi,-v_\Pi,0,\dots,0)+N_\Pi\ge0\qquad\text{a.e. on }\Pi .
+\end{equation}
+Let $V_\Pi=V\cap\Pi$, an open subset of the circle $\Pi\cap S^{n-1}$ that contains $\omega_0$, and let $T_j^\Pi$ be the operators on $\Pi=\R^2$ with the symbols $m_j|_\Pi$. We claim that
+\begin{equation}\label{eq:aPi}
+\int_\Pi\ip{N_\Pi F_2}{F_2}\,dx'=0\qquad\text{for }F_2=(f_2,T_1^\Pi f_2,\dots,T_M^\Pi f_2),\ f_2\in\cS_{V_\Pi}(\R^2).
+\end{equation}
+For $n=2$ there is nothing to prove. Let $n\ge3$, let $\chi$ be a real Schwartz function on $\Pi^\perp=\R^{n-2}$ with $\widehat\chi\in C_c^\infty$ and $\chi(0)=1$, and $f(x)=f_2(x')\chi(x''/R)$, $R\ge1$. On the support of $\widehat f$ we have $\xi'\in\supp\widehat f_2$ and $|\xi''|\le C/R$. So for large $R$ this support is contained in the cone over $V\cup(-V)$, and near it $m_j(\xi',\xi'')-m_j(\xi',0)=\sum_l\xi''_l\,g_{jl}(\xi',\xi'')$ with smooth functions $g_{jl}$. Therefore
+\[
+T_jf(x)=(T_j^\Pi f_2)(x')\,\chi(x''/R)+R^{-1}E_{j,R}(x',x''/R),
+\]
+where the functions $E_{j,R}$ are bounded in the Schwartz space, uniformly in $R$. By \eqref{eq:a} and \eqref{eq:slab}
+\[
+0=\int\ip{NF}F\,dx=\int\ip{N(x)F_2(x')}{F_2(x')}\,\chi(x''/R)^2\,dx+O(R^{-1}).
+\]
+For $R\to\infty$ the right-hand side tends to the left-hand side of \eqref{eq:aPi}, by \eqref{eq:slab} and dominated convergence.
+
+\subsection{The plane}\label{ss:plane}
+Now we work on $\Pi=\R^2$. We choose coordinates and an open interval $I$ such that $\omega(\varphi)=(\cos\varphi,\sin\varphi)\in V_\Pi$ for $\varphi\in I$ and $\omega(\varphi_0)=\omega_0$ for some $\varphi_0\in I$. Let $\tau(\varphi)=\omega'(\varphi)$, and write $\mu(\varphi)=\mu(\omega(\varphi))\in\C^{M+1}$. Derivatives with respect to $\varphi$ are denoted by $'$.
+\begin{lemma}\label{lem:poly}
+For every $\varphi\in I$ the function $A_\varphi(x')=\sum_{j,k=0}^M(N_\Pi)_{jk}(x')\,m_j'(\varphi)\,\overline{m_k'(\varphi)}$ is a polynomial in $x'$.
+\end{lemma}
+\begin{proof}
+By polarization and complexification \eqref{eq:aPi} gives $\sum_{j,k}\int(N_\Pi)_{jk}\,T^\Pi_jf\,\overline{T^\Pi_kg}\,dx'=0$ for all complex Schwartz functions $f,g$ whose Fourier transforms belong to $C_c^\infty$ and are supported in the cone $\Lambda=\{r\omega(\varphi):r>0,\varphi\in I\}$. For $a,b\in\C^{M+1}$ let
+\[
+B_\eta(a,b)=\sum_{j,k}\widehat{(N_\Pi)_{jk}}(\eta)\,a_j\overline{b_k},
+\]
+a distribution in $\eta\in\R^2$. In terms of the Fourier transforms the identity says that $B_\eta(\mu(\xi),\mu(\xi+\eta))=0$ as a distribution on the open set of all $(\xi,\eta)$ with $\xi\in\Lambda$ and $\xi+\eta\in\Lambda$. The functions $m_j(\xi)\overline{m_k(\xi+\eta)}$ are smooth there, and the distributions $\widehat{(N_\Pi)_{jk}}$ depend only on $\eta$. So the identity holds for every fixed $\xi\in\Lambda$, as an identity of distributions in $\eta\in\Lambda-\xi$.
+
+Let $\varphi\in I$, $\eta_0\ne0$ and $\xi=\lambda\omega(\varphi)$ with $\lambda\to\infty$. For $\eta$ near $\eta_0$ the vector $\xi+\eta$ has the angle $\varphi+\delta$ with
+\[
+\delta=\delta(\lambda,\eta)=\lambda^{-1}\,\eta\cdot\tau(\varphi)+O(\lambda^{-2}),
+\]
+where the error term is estimated in $C^\infty$ as a function of $\eta$. By Taylor's formula, with $\mu,\mu',\mu''$ taken at $\varphi$,
+\[
+0=B_\eta(\mu,\mu)+\delta\,B_\eta(\mu,\mu')+\tfrac12\delta^2B_\eta(\mu,\mu'')+O(\lambda^{-3})\qquad\text{near }\eta_0 .
+\]
+For $\lambda\to\infty$ we get $B_\eta(\mu,\mu)=0$ near $\eta_0$. Then we multiply by $\lambda$ and by $\lambda^2$ and get $B_\eta(\mu,\mu')=0$ and $B_\eta(\mu,\mu'')=0$ on the set $\{\eta\cdot\tau(\varphi)\ne0\}$. This holds for all $\varphi\in I$. We differentiate the relation $B_\eta(\mu(\varphi),\mu'(\varphi))=0$ with respect to $\varphi$, locally in $\eta$; this is possible, because $\eta\cdot\tau(\varphi)\ne0$ is an open condition on $(\eta,\varphi)$. The result is $B_\eta(\mu',\mu')+B_\eta(\mu,\mu'')=0$, and hence
+\begin{equation}\label{eq:mumu}
+B_\eta\bigl(\mu'(\varphi),\mu'(\varphi)\bigr)=0\qquad\text{on }\{\eta:\eta\cdot\tau(\varphi)\ne0\},\quad\varphi\in I .
+\end{equation}
+
+We show that $B_\eta(\mu'(\varphi),\mu'(\varphi))=0$ near every $\eta_0\ne0$. By \eqref{eq:mumu} we may assume $\eta_0\cdot\tau(\varphi)=0$. For $\psi\ne\varphi$ near $\varphi$ we have $\eta_0\cdot\tau(\psi)\ne0$, so $B_\eta(\mu'(\psi),\mu'(\psi))=0$ in a neighbourhood of $\eta_0$ that depends on $\psi$. The matrices $\mu'(\psi)\,\overline{\mu'(\psi)}^{\mathsf T}$, $\psi\ne\varphi$ near $\varphi$, span a finite-dimensional space. It is closed, so by continuity it contains $\mu'(\varphi)\,\overline{\mu'(\varphi)}^{\mathsf T}$, which is therefore a linear combination of finitely many of these matrices. So $B_\eta(\mu'(\varphi),\mu'(\varphi))=0$ in the intersection of finitely many neighbourhoods of $\eta_0$.
+
+Hence the Fourier transform of $A_\varphi$, which is $B_\eta(\mu'(\varphi),\mu'(\varphi))$, is supported in $\{0\}$, and $A_\varphi$ is a polynomial.
+\end{proof}
+
+\subsection{End of the proof}\label{ss:end}
+The matrix in \eqref{eq:bPi} is real, symmetric and nonnegative. We apply it to the vector $c=\overline{\mu'(\varphi_0)}\in\C^{M+1}$. As $m_0=1$, we have $c_0=0$; and $c_1=\overline{m_1'(\varphi_0)}\ne0$ by the choice of $\Pi$. So
+\[
+0\le\ip{\bigl(\diag(Cu_\Pi,-v_\Pi,0,\dots,0)+N_\Pi\bigr)c}c=-v_\Pi(x')\,|m_1'(\varphi_0)|^2+A_{\varphi_0}(x')\qquad\text{for a.e. }x'\in\Pi .
+\]
+By Lemma~\ref{lem:poly} this is \eqref{eq:planes} with $P=|m_1'(\varphi_0)|^{-2}A_{\varphi_0}$. \qed
+\begin{proof}[Proof of Corollary~\ref{cor:nocriterion}]
+The weight $|x|^{-a}$, $0<a<n$, belongs to $A_2$, and $T$ is bounded on $L^2(u)$ for all $u\in A_2$ \cite{CF}. Let $V$ be as in Definition~\ref{def:cert} and let $m_1$ be not locally constant on $V$. Then there are $\omega_0\in V$ and $\Pi\ni\omega_0$ as in Theorem~\ref{thm:finite}. For $n\ge3$ and $n-2<a<n$ we have
+\[
+\int_{\Pi^\perp}|x|^{-a}\,dx''=c\,|x'|^{n-2-a},\qquad c\in(0,\infty).
+\]
+As $n-2-a>-2$, the condition $\int u(x)(1+|x'|)^{-L}dx<\infty$ holds for large $L$. So, if there was a certificate, then $c|x'|^{n-2-a}\le P(x')$ for almost all $x'$, with a polynomial $P$. This is false near $x'=0$, because $n-2-a<0$. For $n=2$ the argument is the same with $u=v=|x|^{-a}$, $0<a<2$.
+
+Sets $V$ of this kind exist: the open set where the gradient of $m_1$ along the sphere is not $0$ is not empty, and the intersection of finitely many open dense sets is open and dense.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:lp}]
+Let $g$ and $h$ be as in the theorem. By H\"older's inequality with the exponents $q$ and $\frac p2$
+\[
+\int hu\,(1+|x'|)^{-L'}dx\le\Bigl(\int h^qu\,dx\Bigr)^{1/q}\Bigl(\int u\,(1+|x'|)^{-L'p/2}dx\Bigr)^{2/p}<\infty,\qquad L'\ge\frac{2L}p .
+\]
+So Theorem~\ref{thm:finite} can be applied to the weights $hu$ and $gv$. It says that $\int_{\Pi^\perp}(gv)(x',x'')\,dx''$ is bounded by a polynomial in $x'$, for every admissible $g$. Suppose that $v\ne0$ on a set of positive measure. As $v$ is finite, there are $c\in(0,1)$ and a bounded Borel set $E$ of positive measure with $c\le v\le c^{-1}$ on $E$. By Fubini's theorem we may assume, with a smaller $c$, that there is a bounded Borel set $E'\subset\Pi$ of positive measure such that $E_{x'}=\{x'':(x',x'')\in E\}$ satisfies $|E_{x'}|\ge c$ for all $x'\in E'$. Let $g(x)=\alpha(x')$ if $x\in E$ and $x'\in E'$, and $g(x)=0$ otherwise, where $\alpha\ge0$ belongs to $L^q(E')$, is not essentially bounded, and has a small norm. Then $\int g^qv\,dx\le1$, but
+\[
+\int_{\Pi^\perp}(gv)(x',x'')\,dx''\ge c^2\alpha(x')\qquad(x'\in E')
+\]
+is not essentially bounded on the bounded set $E'$. This is a contradiction. For $n=2$ take $E'=E$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:local}}\label{sec:local}
+\subsection{Oscillating functions}\label{ss:osc}
+Let $K\ge1$, $\omega_1,\dots,\omega_K\in S^{n-1}$, not necessarily different, and $s_1,\dots,s_K\in\R$. We choose $\varrho_1,\dots,\varrho_K>0$ such that $\sum_lk_l\varrho_l\omega_l\ne0$ for all $k\in\Z^K\setminus\{0\}$; this holds for almost all $(\varrho_1,\dots,\varrho_K)$. Let $\theta_1,\dots,\theta_K$ be independent random variables that are uniformly distributed on $[0,2\pi]$, and
+\[
+\zeta=\sum_{l=1}^Ks_l\bigl(\cos\theta_l,\ \re(m(\omega_l)e^{i\theta_l})\bigr)\in\R^2,\qquad\Psi(x,r)=\EE\,\Phi(x,r\zeta),\quad r\in\R .
+\]
+\begin{lemma}\label{lem:osc}
+For almost every $x$ we have $\EE\,\Phi(x,\zeta)=0$ for all $K$, $\omega_l$, $s_l$.
+\end{lemma}
+\begin{proof}
+Let first $\chi$ be a real Schwartz function with $\widehat\chi\in C_c^\infty$, and
+\[
+f_\lambda(x)=\chi(x)\sum_ls_l\cos(\lambda\varrho_l\omega_l\cdot x),\qquad\lambda\to\infty .
+\]
+For large $\lambda$ we have $f_\lambda\in\cS_0$. As $m$ is smooth and homogeneous of degree $0$, $m(\lambda\varrho_l\omega_l+\xi)=m(\omega_l)+O(\lambda^{-1})$ in $C^\infty$ on $\supp\widehat\chi$. Hence
+\[
+Tf_\lambda(x)=\chi(x)\sum_ls_l\re\bigl(m(\omega_l)e^{i\lambda\varrho_l\omega_l\cdot x}\bigr)+\lambda^{-1}E_\lambda(x),\qquad|E_\lambda(x)|\le C_B(1+|x|)^{-B}\text{ for all }B .
+\]
+Let $g(x,\theta)=\Phi\bigl(x,\chi(x)\sum_ls_l(\cos\theta_l,\re(m(\omega_l)e^{i\theta_l}))\bigr)$ for $\theta\in\T^K=(\R/2\pi\Z)^K$. By \eqref{eq:growth} the functions $\Phi(x,f_\lambda,Tf_\lambda)$ have a common integrable majorant. So we may omit the term $\lambda^{-1}E_\lambda$ in the limit, by continuity of $\Phi$ in $z$ and dominated convergence, and \eqref{eq:a2} gives
+\[
+\int g(x,\lambda\varrho_1\omega_1\cdot x,\dots,\lambda\varrho_K\omega_K\cdot x)\,dx\to0\qquad(\lambda\to\infty).
+\]
+On the other hand this integral tends to $\int\EE\,g(x,\theta)\,dx=\int\Psi(x,\chi(x))\,dx$. Indeed, $g$ is measurable in $x$ and continuous in $\theta$, and $\sup_\theta|g(x,\theta)|$ is integrable. So $g$ can be approximated in the norm $\int\sup_\theta|\cdot|\,dx$ by trigonometric polynomials in $\theta$ with coefficients in $L^1(dx)$, and for these the assertion is the Riemann--Lebesgue lemma, by the choice of the numbers $\varrho_l$. We have shown
+\begin{equation}\label{eq:Psi}
+\int\Psi(x,\chi(x))\,dx=0 .
+\end{equation}
+As $\Psi$ is continuous in $r$ and $|\Psi(x,r)|\le C\,c(x)(|r|^\kappa+|r|^L)$, this extends by approximation in the Schwartz space to all $\chi\in C_c^\infty(\R^n)$, and then to all bounded measurable functions $\chi$ with compact support. Take $\chi=\one_E$. As $\Psi(x,0)=0$, we get $\int_E\Psi(x,1)\,dx=0$ for all bounded Borel sets $E$, that is $\EE\,\Phi(x,\zeta)=0$ for almost all $x$. The exceptional set depends on $K,\omega_l,s_l$. We take the union of these sets for all $K$, all $\omega_l$ from a countable dense subset of $S^{n-1}$ and all rational $s_l$. Outside of this null set the assertion holds for all parameters, by continuity.
+\end{proof}
+
+\subsection{Gaussian vectors}\label{ss:gauss}
+For $\omega\in S^{n-1}$ let
+\[
+Q(\omega)=\begin{pmatrix}1&\re m(\omega)\\\re m(\omega)&|m(\omega)|^2\end{pmatrix},
+\]
+and let $\cQ$ be the convex cone generated by all $Q(\omega)$. Then for almost every $x$
+\begin{equation}\label{eq:gauss}
+\EE\,\Phi(x,g_\Sigma)=0\qquad\text{for all }\Sigma\in\cQ,
+\end{equation}
+where $g_\Sigma$ is a centred Gaussian vector in $\R^2$ with the covariance matrix $\Sigma$. To see this, let $\Sigma=\frac12\sum_ls_l^2Q(\omega_l)$. We apply Lemma~\ref{lem:osc} to the family that contains each pair $(\omega_l,s_l/\sqrt R)$ exactly $R$ times. The covariance matrix of $(\cos\theta,\re(m(\omega)e^{i\theta}))$ is $\frac12Q(\omega)$. So for $R\to\infty$ the random vectors converge in distribution to $g_\Sigma$, by the central limit theorem, and their moments are bounded. As $\Phi(x,\cdot)$ is continuous with polynomial growth, the expectations converge.
+
+\subsection{End of the proof}\label{ss:endlocal}
+We fix a point $x$ outside of the exceptional null sets.
+
+\emph{Case 1: $\Gamma$ is not contained in a line $\re z=s_0$.} By assumption it is not contained in a circle with the centre on the real axis either. So there is no relation $\alpha+2\beta\re z+\gamma|z|^2=0$ on $\Gamma$ with real coefficients that are not all $0$; note that $\Gamma$ has more than one point. This means that the matrices $Q(\omega)$ span the space of all symmetric $2\times2$ matrices. Hence $\cQ$ has interior points, and these are positive definite matrices. By \eqref{eq:gauss}
+\[
+\int_{\R^2}\Phi(x,z)\,e^{-\frac12\ip{Hz}z}\,dz=0
+\]
+for all $H$ in a nonempty open set of positive definite matrices, and so for all positive definite $H$, because the left-hand side is real-analytic in $H$. This is the Laplace transform of the image of the measure $\Phi(x,z)\,dz$ under the map $z\mapsto zz^{\mathsf T}$. By uniqueness this image is $0$, that is $\Phi(x,z)+\Phi(x,-z)=0$ for all $z$. We add \eqref{eq:b2} for $(s,t)$ and for $(-s,-t)$ and get $u(x)|s|^p-v(x)|t|^p\ge0$ for all $s,t$. With $s=0$ it follows that $v(x)=0$.
+
+\emph{Case 2: $\Gamma$ is contained in the line $\re z=s_0$.} Then $T-s_0$ has the symbol $iq$ with a real continuous function $q$ on $S^{n-1}$. We have $q(-\omega)=-q(\omega)$, and $q\not\equiv0$, because $m$ is not constant. As $S^{n-1}$ is connected, $q$ has a zero. So $q^2$ takes all values in an interval $[0,q_1]$ with $q_1>0$. Let $\widetilde\Phi(s,t)=\Phi(x,s,s_0s+t)$. If $g_\Sigma=(g_1,g_2)$ is as in \eqref{eq:gauss} with $\Sigma\in\cQ$, then $(g_1,g_2-s_0g_1)$ has the covariance matrix $\diag(\alpha^2,\beta^2)$, and all pairs with $0<\beta^2<q_1\alpha^2$ occur. So
+\[
+\int_{\R^2}\widetilde\Phi(s,t)\,e^{-h_1s^2-h_2t^2}\,ds\,dt=0
+\]
+for all $(h_1,h_2)$ in a nonempty open subset of $(0,\infty)^2$, and as before for all $h_1,h_2>0$. By the uniqueness of the Laplace transform, now for the map $(s,t)\mapsto(s^2,t^2)$, the sum of $\widetilde\Phi(\pm s,\pm t)$ over the four choices of the signs is $0$ for all $s,t$. We take \eqref{eq:b2} at the four points $(\pm s,\pm s_0s\pm't)$, where the signs $\pm$ and $\pm'$ are independent, and add. This gives
+\[
+4u(x)|s|^p-2v(x)|s_0s+t|^p-2v(x)|s_0s-t|^p\ge0 .
+\]
+With $s=0$ and $t=1$ we get $v(x)=0$. \qed
+\begin{remark}
+The proof works also if $u(x)|s|^p$ and $v(x)|t|^p$ are replaced by functions $A(x,s)\ge0$ and $B(x,t)\ge0$ that are measurable in $x$, continuous and even in $s$ and $t$, and $A(x,0)=0$. The conclusion is then $B=0$. For the Hilbert transform we have $\Gamma=\{i,-i\}$, and $\cQ$ contains only the multiples of the unit matrix. Then every $\Phi$ whose mean values over all circles around $0$ vanish satisfies \eqref{eq:gauss}. This leaves room for the theorem of Cotlar and Sadosky.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\begin{thebibliography}{NTV08}
+\bibitem[CF]{CF} R.~R.~Coifman and C.~Fefferman, \emph{Weighted norm inequalities for maximal functions and singular integrals}, Studia Math. \textbf{51} (1974), no.~3, 241--250, \doi{10.4064/sm-51-3-241-250}.
+\bibitem[CP]{CP} D.~Cruz-Uribe and C.~P\'erez, \emph{On the two-weight problem for singular integral operators}, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{1} (2002), no.~4, 821--849.
+\bibitem[CS]{CS1} M.~Cotlar and C.~Sadosky, \emph{On the Helson--Szeg\H{o} theorem and a related class of modified Toeplitz kernels}, in: Harmonic Analysis in Euclidean Spaces, Part~1, Proc. Sympos. Pure Math., vol.~35, Amer. Math. Soc., Providence, RI, 1979, pp.~383--407.
+\bibitem[CS75]{CS75} M.~Cotlar and C.~Sadosky, \emph{A moment theory approach to the Riesz theorem on the conjugate function with general measures}, Studia Math. \textbf{53} (1975), no.~1, 75--101, \doi{10.4064/sm-53-1-75-101}.
+\bibitem[CS83]{CS83} M.~Cotlar and C.~Sadosky, \emph{On some $L^p$ versions of the Helson--Szeg\H{o} theorem}, in: Conference on Harmonic Analysis in Honor of Antoni Zygmund (Chicago, 1981), vol.~I, Wadsworth Math. Ser., Wadsworth, Belmont, CA, 1983, pp.~306--317.
+\bibitem[CS90]{CS90} M.~Cotlar and C.~Sadosky, \emph{The Helson--Szeg\H{o} theorem in $L^p$ of the bidimensional torus}, in: Harmonic Analysis and Partial Differential Equations, Contemp. Math., vol.~107, Amer. Math. Soc., Providence, RI, 1990, pp.~19--37, \doi{10.1090/conm/107/1066468}.
+\bibitem[DC]{DC} Curated by Paata Ivanisvili, \emph{Two weights for Calder\'on--Zygmund operators: one doubling measure, and the condition of Cotlar and Sadosky}, unrefereed preprint, December 2026.
+\bibitem[GR]{GCRF} J.~Garc\'ia-Cuerva and J.~L. Rubio de Francia, \emph{Weighted norm inequalities and related topics}, North-Holland Math. Stud., vol. 116, North-Holland, Amsterdam, 1985.
+\bibitem[IT]{IT} Curated by Paata Ivanisvili, \emph{Two-weight inequalities for Calder\'on--Zygmund operators: quadratic tests on indicators in all dimensions}, unrefereed preprint, December 2026.
+\bibitem[NTV99]{NTV99} F.~Nazarov, S.~Treil, and A.~Volberg, \emph{Bellman functions and two weight inequalities for Haar multipliers}, arXiv:math/9711209v1 (1997); published in J. Amer. Math. Soc. \textbf{12} (1999), no.~4, 909--928, \doi{10.1090/S0894-0347-99-00310-0} (section number as in the arXiv version).
+\bibitem[NTV08]{NTV08} F.~Nazarov, S.~Treil, and A.~Volberg, \emph{Two weight inequalities for individual Haar multipliers and other well localized operators}, Math. Res. Lett. \textbf{15} (2008), no.~3, 583--597, \doi{10.4310/MRL.2008.v15.n3.a16}; arXiv:math/0702758.
+\bibitem[S08]{Sad08} C.~Sadosky, \emph{The Hilbert transform and scattering}, Rev. Un. Mat. Argentina \textbf{49} (2008), no.~2, 133--142.
+\end{thebibliography}
+
+\end{document}
