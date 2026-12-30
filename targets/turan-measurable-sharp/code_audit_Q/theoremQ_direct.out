@@ -1,0 +1,44 @@
+max of R_Q (Theorem Q; must be <=0, -log 2 = -0.6931 is attained in the limit h->0) and of R_U (Theorem U; <=0)
+  N= 1 h|I|<1         R_Q=-0.6670  R_U=0.0291
+  N= 1 h|I|<2pi       R_Q=-0.7274  R_U=-0.0274
+  N= 1 some h|I|>2pi  R_Q=-1.1759  R_U=-0.5106
+  N= 2 h|I|<1         R_Q=-0.6989  R_U=-0.0247
+  N= 2 h|I|<2pi       R_Q=-0.8123  R_U=-0.2369
+  N= 2 some h|I|>2pi  R_Q=-1.6397  R_U=-1.3957
+  N= 3 h|I|<1         R_Q=-0.8210  R_U=-0.0961
+  N= 3 h|I|<2pi       R_Q=-1.0490  R_U=-0.7219
+  N= 3 some h|I|>2pi  R_Q=-2.2118  R_U=-1.9360
+  N= 4 h|I|<1         R_Q=-1.1804  R_U=-0.9242
+  N= 4 h|I|<2pi       R_Q=-1.4748  R_U=-1.3891
+  N= 4 some h|I|>2pi  R_Q=-3.0020  R_U=-3.2003
+  N= 6 h|I|<1         R_Q=-1.5067  R_U=-1.0862
+  N= 6 h|I|<2pi       R_Q=-2.2640  R_U=-2.2079
+  N= 6 some h|I|>2pi  R_Q=-3.9225  R_U=-3.5928
+  N= 8 h|I|<1         R_Q=-2.9817  R_U=-2.8663
+  N= 8 h|I|<2pi       R_Q=-3.1947  R_U=-2.6739
+  N= 8 some h|I|>2pi  R_Q=-4.2326  R_U=-4.1755
+  N=12 h|I|<1         R_Q=-4.0798  R_U=-3.8981
+  N=12 h|I|<2pi       R_Q=-6.7897  R_U=-7.2285
+  N=12 some h|I|>2pi  R_Q=-7.3526  R_U=-7.7398
+max of R_Q (Theorem Q; must be <=0, -log 2 = -0.6931 is attained in the limit h->0) and of R_U (Theorem U; <=0)
+  N= 1 h|I|<1         R_Q=-0.6667  R_U=0.0575
+  N= 1 h|I|<2pi       R_Q=-0.7383  R_U=-0.0757
+  N= 1 some h|I|>2pi  R_Q=-1.1701  R_U=-0.5179
+  N= 2 h|I|<1         R_Q=-0.6956  R_U=-0.0176
+  N= 2 h|I|<2pi       R_Q=-0.8271  R_U=-0.2797
+  N= 2 some h|I|>2pi  R_Q=-1.6625  R_U=-1.3984
+  N= 3 h|I|<1         R_Q=-0.8365  R_U=-0.3121
+  N= 3 h|I|<2pi       R_Q=-1.3413  R_U=-1.2971
+  N= 3 some h|I|>2pi  R_Q=-2.2858  R_U=-1.8264
+  N= 4 h|I|<1         R_Q=-1.0120  R_U=-0.5363
+  N= 4 h|I|<2pi       R_Q=-1.5114  R_U=-1.4630
+  N= 4 some h|I|>2pi  R_Q=-2.7446  R_U=-2.8780
+  N= 6 h|I|<1         R_Q=-2.0562  R_U=-1.6585
+  N= 6 h|I|<2pi       R_Q=-2.8931  R_U=-2.6521
+  N= 6 some h|I|>2pi  R_Q=-3.8165  R_U=-4.0234
+  N= 8 h|I|<1         R_Q=-2.3408  R_U=-2.7104
+  N= 8 h|I|<2pi       R_Q=-5.2846  R_U=-5.6309
+  N= 8 some h|I|>2pi  R_Q=-5.2244  R_U=-4.9254
+  N=12 h|I|<1         R_Q=-5.7113  R_U=-6.0033
+  N=12 h|I|<2pi       R_Q=-6.5804  R_U=-6.8258
+  N=12 some h|I|>2pi  R_Q=-8.0902  R_U=-8.2342

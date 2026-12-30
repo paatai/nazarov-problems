@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+(a) violations 0 min 8.285833065675707e-12
+(b) violations 0 min 2.567572890410652e-12
+(c) min of N log(4|I|/|E|)+int log|p| dmu - log sup = 0.184609925183357
+(d) min of 2r/r0-m(r) (grid 5e-6): 0.0019600000000000043

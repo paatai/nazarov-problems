@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+min slack per factor (1),(2),(3),(4): [0.05141, 0.24822, 0.30328, 0.663]

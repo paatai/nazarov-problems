@@ -1,0 +1,569 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Turan's lemma for measurable sets: arithmetic progressions and products},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+
+\begin{document}
+
+\title[Tur\'an's lemma: progressions and products]{Tur\'an's lemma for measurable sets:\\ arithmetic progressions and products}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A05; Secondary 26D05, 41A17, 41A44}
+\keywords{Tur\'an's lemma, Remez inequality, exponential sums, trigonometric polynomials, arithmetic progressions, arcsine law, geometric mean}
+
+\begin{abstract}
+Let $p$ be a sum of $n$ exponentials whose real frequencies belong to an arithmetic progression with $n$ terms, let $I$ be an interval of any length, and let $E\subset I$ be a measurable set of positive measure. We prove that $\sup_I|p|\le\frac12(4|I|/|E|)^{n-1}\sup_E|p|$. For every $n$ the number $\frac12\cdot4^{n-1}$ is best possible; it is the same as for algebraic polynomials of degree $n-1$. For products of $N$ factors $a_k+b_ke^{ih_kt}$ with arbitrary real $h_k$ we prove $\sup_I|p|\le(4|I|/|E|)^N\sup_E|p|$, and here $4$ is the best absolute constant. On the right side the supremum can be replaced by the exponential of a mean value of $\log|p|$ over $E$ with respect to a measure that is built from arcsine laws. For the uniform distribution on $E$ the best constant is $2e$ in place of $4$. The proofs are short and elementary. They use the concavity of the sine, Chebyshev's theorem on monic polynomials, and a property of the arcsine law.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+Let $p(t)=\sum_{j=1}^nc_je^{i\lambda_jt}$ be a sum of $n\ge2$ exponentials with real frequencies $\lambda_j$ and complex coefficients. Tur\'an's lemma \cite{Tu} in the form of Nazarov \cite[Theorem~1.5]{N2} says that
+\begin{equation}\label{eq:nazarov}
+\sup_I|p|\le\Bigl(\frac{A\,|I|}{|E|}\Bigr)^{n-1}\sup_E|p|
+\end{equation}
+for all bounded intervals $I$ and all measurable sets $E\subset I$ with $|E|>0$, where $A$ is an absolute constant and $|\cdot|$ denotes the Lebesgue measure. Nazarov has $A=316$. The best constant is not known; Nazarov \cite{N1} remarks that it is unknown even if $E$ is an interval. For algebraic polynomials of degree $n-1$ in place of $p$ the inequality is true with $A=4$, and with no smaller absolute constant. This follows from the inequality of Remez \cite{Re}. If $E$ is an interval, then $A=4$ is possible also for exponential sums \cite[Theorem~1.3]{L2}. For measurable sets and $n=2$ the best constant is $2$ \cite[Corollary~1.7]{L2}, but for $n\ge3$ it is not known whether one can take $A=4$.
+
+Polynomials are limits of exponential sums whose frequencies tend to one point. For intervals $E$ they are the extremal case. For measurable sets there is a second phenomenon, resonance. If $E$ is a periodic set with a small period $d$, then sums with frequencies in $(2\pi/d)\Z$ can be much larger on $I$, in comparison with their supremum on $E$, than polynomials of the same order. In this paper we show that the inequality with $A=4$ is true for all sums of this type, and we determine the best constant for every $n$.
+
+\subsection{Results}\label{ss:results}
+\begin{theorem}\label{thm:progression}
+Let $N\ge1$, $a\in\R$, $h>0$, let $P$ be an algebraic polynomial of degree at most $N$ with complex coefficients, and let $p(t)=e^{iat}P(e^{iht})$. Then
+\begin{equation}\label{eq:main}
+\sup_I|p|\le\frac12\Bigl(\frac{4|I|}{|E|}\Bigr)^N\sup_E|p|
+\end{equation}
+for all bounded intervals $I$ and all measurable sets $E\subset I$ with $|E|>0$. If $p\not\equiv0$, then the inequality is strict. For every $N$ the number $\frac12\cdot4^N$ cannot be replaced by a smaller one, even if only intervals $E$ are admitted.
+\end{theorem}
+
+There is no condition on the length of $I$ and the period $2\pi/h$ of $|p|$. The theorem concerns sums of $n=N+1$ exponentials whose frequencies belong to $\{a,a+h,\dots,a+Nh\}$. So for these sums the best constant in \eqref{eq:nazarov} is
+\[
+A=4\cdot2^{-1/(n-1)},
+\]
+for intervals $E$ as well as for measurable sets $E$. This is the same value as for algebraic polynomials of degree $n-1$ (Section~\ref{s:sharp}).
+
+The other results are about products of factors with two terms, which may have different steps.
+
+\begin{theorem}\label{thm:products}
+Let $N\ge1$ and
+\begin{equation}\label{eq:product}
+p(t)=\prod_{k=1}^N\bigl(a_k+b_ke^{ih_kt}\bigr),\qquad a_k,b_k\in\C,\quad h_k\in\R .
+\end{equation}
+Let $I$ be a bounded interval, and let $E\subset I$ be a measurable set with $|E|>0$.
+\begin{enumerate}
+\item[(a)] We have $\displaystyle\sup_I|p|\le\Bigl(\frac{4|I|}{|E|}\Bigr)^N\sup_E|p|$.
+\item[(b)] If $|h_k|\le2\pi/|I|$ for all $k$, then \eqref{eq:main} holds, and the inequality is strict if $p\not\equiv0$.
+\end{enumerate}
+\end{theorem}
+
+Such a product can have $2^N$ different frequencies, but the exponent is only $N$. If all $h_k$ are equal to $h$, then $p$ is a sum as in Theorem~\ref{thm:progression}. So $4$ is the best absolute constant in part~(a), and the factor $\frac12$ in part~(b) is best possible for every $N$. We do not know whether this factor can be added in part~(a).
+
+Part (a) is a consequence of a stronger inequality, in which the supremum over $E$ is replaced by a logarithmic mean. For $\beta>0$ let
+\begin{equation}\label{eq:arcsine}
+\omega_\beta(v)=\frac1{\pi\sqrt{v(\beta-v)}}\qquad(0<v<\beta),
+\end{equation}
+the density of the arcsine law of the interval $[0,\beta]$. For a bounded measurable set $F\subset\R$ with $|F|=\beta>0$ let $\mu_F$ be the image of this law under the monotone measure preserving map of $[0,\beta]$ onto $F$. In other words, $\mu_F$ is the probability measure on $F$ with
+\begin{equation}\label{eq:muF}
+d\mu_F(t)=\omega_\beta\bigl(|F\cap(-\infty,t)|\bigr)\,dt .
+\end{equation}
+
+\begin{theorem}\label{thm:logmean}
+\begin{enumerate}
+\item[(a)] Let $p\not\equiv0$ be a product as in \eqref{eq:product} with arbitrary $h_k\in\R$, let $I$ be a compact interval, let $t_0\in I$ be a point with $|p(t_0)|=\max_I|p|$, and let $E\subset I$ be a measurable set with $|E|>0$. Let $E_-$ and $E_+$ be the parts of $E$ on the left and on the right side of $t_0$, and let $\mu=\frac{|E_-|}{|E|}\mu_{E_-}+\frac{|E_+|}{|E|}\mu_{E_+}$ \textup{(}a term with $|E_\pm|=0$ is omitted\textup{)}. Then
+\begin{equation}\label{eq:logmean}
+\log\max_I|p|\le N\log\frac{4|I|}{|E|}+\int_E\log|p|\,d\mu .
+\end{equation}
+\item[(b)] For algebraic polynomials $p\not\equiv0$ of degree at most $N$ the inequality \eqref{eq:logmean} is true with $\mu_E$ in place of $\mu$. For the products in part \textup{(a)} this is false: for $N=1$, $p(t)=\sin\pi t$, $I=[0,1]$ and $E=[0,\frac\delta2]\cup[1-\frac\delta2,1]$, the left side minus the right side, with $\mu_E$ in place of $\mu$, is equal to
+\[
+\frac{4G}\pi-\log\pi+r(\delta),\qquad0<r(\delta)\le\delta^2,
+\]
+for every $\delta\in(0,1)$. Here $G=\sum_{k\ge0}(-1)^k(2k+1)^{-2}=0.9159\ldots$ is Catalan's constant, and $\frac{4G}\pi-\log\pi=0.0215\ldots$
+\end{enumerate}
+\end{theorem}
+
+The function $\sin\pi t$ is a product \eqref{eq:product} with $N=1$ and $h_1=2\pi$, multiplied by a factor of constant modulus. The measure $\mu_E$ is the simplest candidate for an inequality of this type, because it depends only on $E$. The example shows that one has to take the maximum point into account.
+
+For the uniform distribution on $E$ the best constant is $2e=5.43\ldots$ instead of $4$.
+
+\begin{proposition}\label{thm:geometric}
+Let $p\not\equiv0$, $I$ and $E$ be as in Theorem~\textup{\ref{thm:products}}. Then
+\begin{equation}\label{eq:geometric}
+\sup_I|p|\le\Bigl(\frac{2e\,|I|}{|E|}\Bigr)^N\exp\Bigl(\frac1{|E|}\int_E\log|p(t)|\,dt\Bigr).
+\end{equation}
+For every $N$ the number $2e$ cannot be replaced by a smaller one.
+\end{proposition}
+
+\subsection{Comparison with the literature}\label{ss:literature}
+\emph{Polynomials.} The inequality of Remez \cite{Re} says that $\sup_I|q|\le T_N(\frac{2|I|}{|E|}-1)\sup_E|q|$ for polynomials $q$ of degree at most $N$, where $T_N$ is the Chebyshev polynomial. It is stronger than \eqref{eq:main}, because $T_N(2r-1)\le\frac12(4r)^N$ for $r\ge1$. We do not know whether it is true also for the sums in Theorem~\ref{thm:progression}; see Section~\ref{s:open}.
+
+\emph{One period.} Let $|I|=2\pi/h$. Then Theorem~\ref{thm:progression} is a statement about algebraic polynomials on the unit circle, and more is known. Let $|P|\le1$ on a set of arguments of measure $b$, $0<b<2\pi$. Nazarov \cite[Theorem~1.4]{N2} proved that the sum of the moduli of the coefficients of $P$ is at most $(32e/b)^N$. For the maximum of $|P|$ on the circle Andrievskii \cite[(1.8)]{An} has the bound $\cot^N(b/8)$, Ganzburg \cite[Theorem~1]{Ga} has $\frac12(2/\sin\frac b4)^N$ for even $N$, and Tikhonov and Yuditskii \cite[Theorem~1.2]{TY} found the best possible bound, $T_N(1/\sin\frac b4)$; for trigonometric polynomials this had been conjectured by Erd\'elyi, see \cite{TY}. This number is at most $\frac12(2/\sin\frac b4)^N\le\frac12(4\pi/b)^N$. So if $I$ is one period, then $4$ in \eqref{eq:main} can be replaced by $2$, and for $|E|/|I|\to0$ even by $4/\pi$. We did not find in the literature an inequality with an explicit good constant for intervals $I$ that are shorter or longer than the period. For long intervals such an inequality follows from the results on the circle, see Remark~\ref{rem:long}. The case of short intervals seems to be new, and so do the results on products. For products with $N$ factors and general steps, inequality \eqref{eq:nazarov} would give the exponent $2^N-1$ in place of $N$.
+
+
+\emph{General frequencies.} For arbitrary real frequencies Nazarov's constant $316$ is the best one in the literature that we know. Friedland \cite{Fr} gave a new proof of \eqref{eq:nazarov} with an unspecified constant, in which $\sup_E|p|$ is replaced by the geometric mean of $|p|$ over $E$. He writes: ``No sharpness is claimed for the absolute constant in the algebraic base.'' For intervals $E$ the constant $4$ and an exact $L^2$ inequality are proved in \cite{L2}, where also the case of measurable sets and $n=2$ is settled: then $\sup_I|p|\le(\frac{2|I|}{|E|}-1)\sup_E|p|$.
+
+\subsection{Idea of the proof}\label{ss:idea}
+Let $h_k\in(0,2\pi/|I|]$ for all $k$, and let $t_0\in I$ be a maximum point of $|p|$. Each factor $f$ of $p$ is small only near the points where $|f|$ has its minimum over $\R$. These points form a progression with a difference $d\ge|I|$. By the concavity of the sine, the quotient $|f(t)/f(t_0)|$ is at least the minimum of $1$ and of the quotient of the distances of $t$ and $t_0$ from this progression. We glue the end points of $I$ together, and we cut the resulting circle at $t_0$. In the new coordinate $c(t)\in[0,|I|]$ the estimate has the simple form
+\[
+|f(t)|\ge|f(t_0)|\,\frac{|c(t)-\chi|}{|I|}
+\]
+with some $\chi\in[0,|I|]$. (With the usual coordinate $t$ in place of $c(t)$ this would be false. For example, $f$ can vanish at both end points of $I$.) The product of these inequalities compares $p$ with an algebraic polynomial in the variable $c(t)$, and all its zeros are real. Now we close the gaps of $E$, that is, we replace $c(t)$ by the measure of the part of $E$ that comes before $t$. This decreases all distances, and by Chebyshev's theorem a monic polynomial of degree $N$ cannot be small on an interval of length $|E|$. If all $h_k$ are equal and $I$ is longer than the period $d$, then we use in addition that $|p|$ is periodic.
+
+If the steps are arbitrary, then a factor can have many minimum points in $I$. In this case we divide $I$ at $t_0$, and on each side we estimate the mean value of $\log|f/f(t_0)|$ with respect to the arcsine law of the corresponding part of $E$. Several minimum points are less dangerous than one, because then their distances are small in comparison with $|I|$. The main tool is an exact formula for the arcsine law, Lemma~\ref{lem:arcsine}(a), which comes from the harmonic measure of a half-plane.
+
+\section{Polynomials and arcsine laws}\label{s:tools}
+
+For a bounded measurable set $E\subset\R$ of positive measure we call
+\[
+u_E(y)=|E\cap(-\infty,y)|\qquad(y\in\R)
+\]
+the \emph{counting function} of $E$. It is nondecreasing, and it satisfies
+\begin{equation}\label{eq:lipschitz}
+|u_E(y)-u_E(y')|\le|y-y'|\qquad(y,y'\in\R).
+\end{equation}
+
+\begin{lemma}\label{lem:counting}
+Let $\beta=|E|$. The function $u_E$ maps the Lebesgue measure on $E$ to the Lebesgue measure on $[0,\beta]$, that is, $\int_E\Phi(u_E(y))\,dy=\int_0^\beta\Phi(v)\,dv$ for all Borel functions $\Phi\ge0$ on $[0,\beta]$. In particular, if $\Phi$ is continuous on $[0,\beta]$ and $\Phi(u_E(y))\le C$ for almost all $y\in E$, then $\Phi\le C$ on $[0,\beta]$.
+\end{lemma}
+
+\begin{proof}
+Let $0<v\le\beta$. Since $u_E$ is continuous, nondecreasing, $0$ on the far left and $\beta$ on the far right, there is a smallest $y$ with $u_E(y)=v$, and $\{u_E<v\}=(-\infty,y)$. So the measure of $\{x\in E\colon u_E(x)<v\}$ is $u_E(y)=v$. This proves the first statement, because the intervals $[0,v)$ determine the measure. In the second statement the open subset $\{\Phi>C\}$ of $[0,\beta]$ has measure $0$, so it is empty.
+\end{proof}
+
+We use two classical facts. The first one is Chebyshev's theorem: if $Q$ is a monic polynomial of degree $N\ge1$ with real coefficients and $\beta>0$, then
+\begin{equation}\label{eq:chebyshev}
+\max_{[0,\beta]}|Q|\ge2\Bigl(\frac\beta4\Bigr)^N,
+\end{equation}
+with equality only for $Q(v)=2(\frac\beta4)^NT_N(\frac{2v}\beta-1)$. The second one is that the logarithmic potential of the arcsine law is constant on the interval:
+\begin{equation}\label{eq:potential}
+\int_0^\beta\log|v-\tau|\,\omega_\beta(v)\,dv=\log\frac\beta4\qquad(0\le\tau\le\beta).
+\end{equation}
+
+\begin{lemma}\label{lem:key}
+Let $E\subset\R$ be bounded and measurable, $|E|=\beta>0$, $N\ge1$, $\chi_1,\dots,\chi_N\in\R$ and $\tau_k=u_E(\chi_k)$. Then $|y-\chi_k|\ge|u_E(y)-\tau_k|$ for all $y$ and $k$, and
+\begin{align}
+\label{eq:keysup}
+\esssup_{y\in E}\ \prod_{k=1}^N|u_E(y)-\tau_k|&\ge2\Bigl(\frac\beta4\Bigr)^N,\\
+\label{eq:keylog}
+\int_E\,\sum_{k=1}^N\log|u_E(y)-\tau_k|\;\omega_\beta(u_E(y))\,dy&=N\log\frac\beta4 .
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The first statement is \eqref{eq:lipschitz}. By Lemma~\ref{lem:counting} the left side of \eqref{eq:keysup} is the maximum of the monic polynomial $\prod_k|v-\tau_k|$ over $[0,\beta]$, and the left side of \eqref{eq:keylog} is $\sum_k\int_0^\beta\log|v-\tau_k|\,\omega_\beta(v)\,dv$. Since $\tau_k\in[0,\beta]$, the assertions follow from \eqref{eq:chebyshev} and \eqref{eq:potential}.
+\end{proof}
+
+\section{One factor}\label{s:onefactor}
+
+Let $f(t)=a+be^{iht}$ with $a,b\in\C\setminus\{0\}$ and $h>0$, and let $d=2\pi/h$. We write $-a/b=re^{i\phi}$ with $r>0$. Then
+\begin{equation}\label{eq:modulus}
+|f(t)|^2=|b|^2\Bigl((1-r)^2+4r\sin^2\frac{ht-\phi}2\Bigr).
+\end{equation}
+So $|f|$ takes its minimum over $\R$ exactly at the points of the set $Z=\{t\colon ht-\phi\in2\pi\Z\}$, an arithmetic progression with difference $d$. Let $\rho(t)=\dist(t,Z)\in[0,\frac d2]$.
+
+\begin{lemma}\label{lem:distance}
+Let $f(t_0)\ne0$. If $\rho(t)\ge\rho(t_0)$, then $|f(t)|\ge|f(t_0)|$. If $\rho(t)<\rho(t_0)$, then
+\begin{equation}\label{eq:distance}
+\Bigl|\frac{f(t)}{f(t_0)}\Bigr|\ge\frac{\sin(\pi\rho(t)/d)}{\sin(\pi\rho(t_0)/d)}\ge\frac{\rho(t)}{\rho(t_0)},
+\end{equation}
+and the second inequality is strict if $\rho(t)>0$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:modulus}, $|f(t)|^2=|b|^2\bigl((1-r)^2+4r\,S(t)^2\bigr)$ with $S(t)=\sin(\pi\rho(t)/d)$. This is an increasing function of $\rho(t)\in[0,\frac d2]$. Let $\rho(t)<\rho(t_0)$ and $\lambda=S(t)/S(t_0)<1$. Since $(1-r)^2\ge\lambda^2(1-r)^2$, we get $|f(t)|^2\ge\lambda^2|f(t_0)|^2$. This is the first inequality in \eqref{eq:distance}. The second one holds because the sine is concave on $[0,\frac\pi2]$ and vanishes at $0$; it is strict for $\rho(t)>0$, because the sine is strictly concave.
+\end{proof}
+
+Now let $I=[\alpha,\alpha+L]$ and $t_0\in I$. We glue the end points of $I$ together and cut the circle at $t_0$. So for $t\in I\setminus\{t_0\}$ let
+\begin{equation}\label{eq:cut}
+c(t)=\begin{cases}t-t_0&\text{if }t>t_0,\\t-t_0+L&\text{if }t<t_0.\end{cases}
+\end{equation}
+Then $0\le c(t)\le L$, and $c(\alpha)=c(\alpha+L)=\alpha+L-t_0$ if $t_0$ is an interior point. The map $c$ is a translation on each of the two parts of $I\setminus\{t_0\}$, and it is injective apart from the end points of $I$. So $|c(E)|=|E|$ for measurable sets $E\subset I\setminus\{t_0\}$. The reflection $t\mapsto-t$ of $I$ and $t_0$ changes $c(t)$ into $L-c(t)$.
+
+\begin{lemma}\label{lem:cut}
+Let $f$, $d$ be as above or let $f$ be a constant, let $L\le d$ (no condition if $f$ is constant), and let $f(t_0)\ne0$. There is $\chi\in[0,L]$ such that
+\begin{equation}\label{eq:cutbound}
+|f(t)|\ge|f(t_0)|\,\frac{|c(t)-\chi|}L\qquad(t\in I\setminus\{t_0\}).
+\end{equation}
+If $f$ is not constant, then this inequality is strict for all $t$ with $0<|c(t)-\chi|<L$. If $L=d$, then we even have
+\begin{equation}\label{eq:cutperiod}
+|f(t)|\ge|f(t_0)|\min\Bigl\{1,\frac{2|c(t)-\chi|}L\Bigr\}\qquad(t\in I\setminus\{t_0\}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $f$ is constant or $\rho(t_0)=0$, then $|f(t)|\ge|f(t_0)|$ for all $t$, and every $\chi\in[0,L]$ has the required properties. Let $f$ be not constant and $r_0=\rho(t_0)>0$. We show that there is $\chi\in[0,L]$ with
+\begin{equation}\label{eq:geometry}
+\rho(t)\ge r_0\qquad\text{or}\qquad\frac{\rho(t)}{r_0}\ge\frac{|c(t)-\chi|}L
+\end{equation}
+for every $t\in I\setminus\{t_0\}$. By Lemma~\ref{lem:distance} this implies \eqref{eq:cutbound}, and also the strict inequality: if $\rho(t)\ge r_0$, then $|f(t)|\ge|f(t_0)|$, and if $\rho(t)<r_0$ and $c(t)\ne\chi$, then $\rho(t)>0$ and the second inequality in \eqref{eq:distance} is strict.
+
+\emph{Case 1: $I$ contains a point $x\in Z$.} Then $x\ne t_0$. By reflection we may assume that $x<t_0$. Let $\ell=t_0-x$ and $\chi=c(x)=L-\ell$. We have $r_0\le\ell\le L\le d$, and $r_0\le d-\ell$, because $x+d\in Z$.
+
+Let $t<t_0$. Then $|c(t)-\chi|=|t-x|\le L$. The points of $Z\setminus\{x\}$ have at least the distance $d-|t-x|$ from $t$. This number is at least $r_0$: if $t\ge x$, then $|t-x|\le\ell$ and $d-\ell\ge r_0$; if $t<x$, then $|t-x|\le L-\ell\le d-\ell$. So $\rho(t)\ge r_0$ or $\rho(t)=|t-x|$. Since $r_0\le L$, we have \eqref{eq:geometry}.
+
+Let $t>t_0$. Then $\chi-c(t)=L-(t-x)=:e$ and $0\le e\le L$. The point $t$ lies between $x$ and $x+d$. Its distance from $x$ is greater than $\ell\ge r_0$, and its distance from $x+d$ is $d-(t-x)\ge e$. So $\rho(t)\ge r_0$ or $\rho(t)\ge e$, and \eqref{eq:geometry} follows again from $r_0\le L$.
+
+If $L=d$, then $I$ contains a point of $Z$, so that we are in Case~1. We have seen that $\rho(t)\ge r_0$ or $\rho(t)\ge|c(t)-\chi|$ for every $t$. Since $r_0\le\frac d2=\frac L2$, Lemma~\ref{lem:distance} gives \eqref{eq:cutperiod}.
+
+\emph{Case 2: $I$ contains no point of $Z$.} Then $x_-<\alpha$ and $\alpha+L<x_+$ for two consecutive points $x_-,x_+$ of $Z$. Let $\chi=\alpha+L-t_0$. Let $t>t_0$. Then $|c(t)-\chi|=\alpha+L-t$. The distance of $t$ from $x_-$ is greater than $t_0-x_-\ge r_0$. Moreover $r_0\le x_+-t_0$, and therefore
+\[
+\frac{x_+-t}{r_0}\ge\frac{x_+-t}{x_+-t_0}\ge\frac{\alpha+L-t}{\alpha+L-t_0}\ge\frac{\alpha+L-t}L ,
+\]
+because the quotient $(y-t)/(y-t_0)$ is a nondecreasing function of $y>t_0$. This is \eqref{eq:geometry}. For $t<t_0$ we have $|c(t)-\chi|=t-\alpha$, and the proof is the same, with $x_-$ and $x_+$ interchanged.
+\end{proof}
+
+\section{Proof of the inequality \texorpdfstring{\eqref{eq:main}}{(1.2)}}\label{s:proofs}
+
+Since $p$ is continuous, we may assume that the interval $I$ is closed. Let $I=[\alpha,\alpha+L]$, $\beta=|E|$, and let $t_0\in I$ be a point with $|p(t_0)|=\max_I|p|=:M_0$. We may assume that $M_0>0$ and $t_0\notin E$.
+
+\begin{proof}[Proof of \eqref{eq:main} in Theorem \ref{thm:products}\textup{(b)}]
+We apply Lemma~\ref{lem:cut} to every factor $f_k(t)=a_k+b_ke^{ih_kt}$. If $a_kb_kh_k=0$, then $|f_k|$ is constant. Otherwise we may assume that $h_k>0$, because we may replace $f_k$ by its complex conjugate; the period $2\pi/h_k$ is at least $L$. The coordinate $c(t)$ depends only on $I$ and $t_0$, and not on $k$. So there are $\chi_1,\dots,\chi_N\in[0,L]$ with
+\begin{equation}\label{eq:comparison}
+|p(t)|\ge\frac{M_0}{L^N}\prod_{k=1}^N|c(t)-\chi_k|\qquad(t\in I\setminus\{t_0\}).
+\end{equation}
+Let $E'=c(E)\subset[0,L]$, so that $|E'|=\beta$, and let $\tau_k=u_{E'}(\chi_k)$. By Lemma~\ref{lem:key} for the set $E'$ we have $|c(t)-\chi_k|\ge|u_{E'}(c(t))-\tau_k|$ for $t\in E$, and
+\begin{equation}\label{eq:conclusion}
+\sup_E|p|\ge\frac{M_0}{L^N}\,\esssup_{y\in E'}\prod_{k=1}^N|u_{E'}(y)-\tau_k|\ge\frac{M_0}{L^N}\cdot2\Bigl(\frac\beta4\Bigr)^N .
+\end{equation}
+This is \eqref{eq:main}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:main} in Theorem \ref{thm:progression}]
+A polynomial $P\not\equiv0$ of degree at most $N$ is a product of $N$ factors $a_k+b_kw$ with $a_k,b_k\in\C$; some of them can be constant. So $|p|$ is the modulus of a product as in \eqref{eq:product} with $h_k=h$ for all $k$. Let $d=2\pi/h$. If $L\le d$, then \eqref{eq:main} is contained in Theorem~\ref{thm:products}(b).
+
+Let $L>d$, and let $K=\lceil L/d\rceil\ge2$. The interval $I$ is covered by $K$ intervals of length $d$, and one of them, say $I_1$, satisfies $|E\cap I_1|\ge\beta/K$. The function $|p(t)|=|P(e^{iht})|$ has the period $d$. So
+\[
+M_1:=\max_{I_1}|p|=\max_\R|p|\ge M_0 .
+\]
+Let $\beta_1=\min\{\frac\beta K,\frac d2\}$, and let $E_1$ be a measurable subset of $E\cap I_1$ with $|E_1|=\beta_1$. Let $t_1\in I_1$ be a maximum point of $|p|$; we may assume that $t_1\notin E_1$. Now we use \eqref{eq:cutperiod} for the interval $I_1$, the point $t_1$ and all factors. With the coordinate $c$ that belongs to $I_1$ and $t_1$, with $E_1'=c(E_1)$ and $\tau_k=u_{E_1'}(\chi_k)\in[0,\beta_1]$ we get
+\[
+|p(t)|\ge M_1\prod_{k=1}^N\min\Bigl\{1,\frac{2|c(t)-\chi_k|}d\Bigr\}\ge M_1\prod_{k=1}^N\frac{2|u_{E_1'}(c(t))-\tau_k|}d\qquad(t\in E_1),
+\]
+because $|u_{E_1'}(c(t))-\tau_k|\le\beta_1\le\frac d2$. So \eqref{eq:keysup} gives $\sup_E|p|\ge M_1(\frac2d)^N\cdot2(\frac{\beta_1}4)^N$, that is,
+\begin{equation}\label{eq:longintervals}
+\max_\R|p|\le\frac12\Bigl(\frac{2d}{\beta_1}\Bigr)^N\sup_E|p| .
+\end{equation}
+Finally $2d/\beta_1=\max\{2dK/\beta,4\}$. We have $4\le4L/\beta$, and $2dK\le4d(K-1)<4L$, because $K\ge2$ and $K-1<L/d$. This proves \eqref{eq:main}.
+\end{proof}
+
+\begin{remark}[long intervals]\label{rem:long}
+If $L$ is not small in comparison with the period $d$, then the constant $4$ can be improved. By \eqref{eq:longintervals}, whose proof is valid also for $L=d$ and $K=1$, for $L\ge d$ and $\beta\le\frac{Kd}2$ it can be replaced by $2dK/L$, and this number tends to $2$ as $L/d\to\infty$. The theorem of Tikhonov and Yuditskii gives more. Let $E^*$ be the set of the numbers $ht$ modulo $2\pi$ with $t\in E$, and let $b=|E^*|$ and $K=\lceil L/d\rceil$. Then $b\ge2\pi\beta/(Kd)$, as in the proof above, and
+\[
+\max_\R|p|\le T_N\Bigl(\frac1{\sin(b/4)}\Bigr)\sup_E|p|\le\frac12\Bigl(\frac2{\sin(b/4)}\Bigr)^N\sup_E|p| ,
+\]
+because $T_N(1/\sin x)=\frac12(\cot^N\frac x2+\tan^N\frac x2)\le\frac12(\cot\frac x2+\tan\frac x2)^N$ and $\cot\frac x2+\tan\frac x2=2/\sin x$. Let $v=\pi\beta/(2Kd)\le\frac b4$ and $v_0=\pi L/(2Kd)\le\frac\pi2$. Since $v/\sin v$ is an increasing function on $(0,\frac\pi2]$, we have $2/\sin\frac b4\le2/\sin v\le\frac{2L}\beta/\sin v_0$. If $L\ge\frac d2$, then $v_0\ge\frac\pi4$: this is clear for $K=1$, and for $K\ge2$ we have $L>(K-1)d\ge\frac K2d$. So
+\[
+\max_\R|p|\le\frac12\Bigl(\frac{2\sqrt2\,|I|}{|E|}\Bigr)^N\sup_E|p|\qquad\text{if }|I|\ge\frac\pi h .
+\]
+Hence the constant $4$ is needed only for intervals that are shorter than one half of the period.
+\end{remark}
+
+\section{The best constant, and strict inequality}\label{s:sharp}
+
+\subsection{The best constant}\label{ss:best}
+Let $N\ge1$, and suppose that \eqref{eq:main} is true with a number $C$ in place of $\frac12\cdot4^N$ for all $p$ as in Theorem~\ref{thm:progression} and all intervals $E\subset I$ with $|E|>0$. We show that $C\ge\frac12\cdot4^N$.
+
+Let $I=[0,1]$, $0<\eps<1$ and $E=[0,\eps]$. The polynomial $q(t)=T_N(\frac{2t}\eps-1)$ has the form $q(t)=\kappa\prod_{k=1}^N(t-x_k)$ with $\kappa>0$ and $x_k\in(0,\eps)$. For $h>0$ let
+\[
+p_h(t)=\kappa\prod_{k=1}^N\frac{e^{iht}-e^{ihx_k}}{ih} .
+\]
+Then $p_h(t)=P_h(e^{iht})$ with a polynomial $P_h$ of degree $N$. For $t,x\in[0,1]$ the difference of $(e^{iht}-e^{ihx})/(ih)$ and $t-x$ is the integral of $e^{ihy}-1$ over an interval of length at most $1$, so its modulus is at most $h$. Therefore $p_h\to q$ uniformly on $[0,1]$ as $h\to0$, and we get
+\[
+T_N\Bigl(\frac2\eps-1\Bigr)=q(1)\le C\eps^{-N}\max_{[0,\eps]}|q|=C\eps^{-N}.
+\]
+The leading coefficient of $T_N$ is $2^{N-1}$. So $\eps^NT_N(\frac2\eps-1)\to2^{N-1}\cdot2^N=\frac12\cdot4^N$ as $\eps\to0$, and $C\ge\frac12\cdot4^N$. By a change of scale the same is true if $h>0$ is fixed and only $|I|\to0$. This argument also shows that $\frac12\cdot4^N$ is best possible for algebraic polynomials.
+
+The functions $p_h$ are products as in Theorem~\ref{thm:products}(b). So $\frac12\cdot4^N$ is best possible there, too, and in part (a) no absolute constant smaller than $4$ is possible, because $(\frac12)^{1/N}\to1$ as $N\to\infty$.
+
+\subsection{Strict inequality}\label{ss:strict}
+Let $p\not\equiv0$. Then $p$ has only finitely many zeros in $I$, and $\sup_E|p|>0$. We show that there is no equality in \eqref{eq:main}.
+
+\emph{Long intervals.} Let $L>d$ in the proof of Theorem~\ref{thm:progression}. If $\beta<L$, then $2d/\beta_1<4L/\beta$, and \eqref{eq:longintervals} gives the strict inequality. If $\beta=L$, then $E$ is dense in $I$, and $\sup_I|p|=\sup_E|p|<\frac12\cdot4^N\sup_E|p|$.
+
+\emph{Products.} Let $p$ be as in Theorem~\ref{thm:products}(b); this contains the case $L\le d$ of Theorem~\ref{thm:progression}. We use the notation of Section~\ref{s:proofs} and write $u=u_{E'}$. Suppose that there is equality in \eqref{eq:main}. Then there is equality everywhere in \eqref{eq:conclusion}. By the statement on equality in \eqref{eq:chebyshev},
+\[
+\prod_{k=1}^N(v-\tau_k)=2\Bigl(\frac\beta4\Bigr)^NT_N\Bigl(\frac{2v}\beta-1\Bigr).
+\]
+The modulus of this polynomial takes its maximum $C_0:=2(\frac\beta4)^N$ over $[0,\beta]$ at the end points $v=0$ and $v=\beta$. Let $v$ be one of them. By Lemma~\ref{lem:counting} the set $u(E')$ is dense in $[0,\beta]$, so there are points $t_j\in E$ with $u(c(t_j))\to v$. We may assume that $c(t_j)\to\eta$ and $t_j\to t^*\in I$. Then $u(\eta)=v$, and by \eqref{eq:comparison}
+\[
+\sup_E|p|\ge|p(t^*)|\ge\frac{M_0}{L^N}\prod_{k=1}^N|\eta-\chi_k|\ge\frac{M_0}{L^N}\prod_{k=1}^N|v-\tau_k|=\frac{M_0}{L^N}\,C_0=\sup_E|p|>0 .
+\]
+So there is equality everywhere, and since \eqref{eq:comparison} is the product of the inequalities \eqref{eq:cutbound} for the factors $f_k$, we have
+\begin{equation}\label{eq:equality}
+|f_k(t^*)|=|f_k(t_0)|\,\frac{|\eta-\chi_k|}L\ne0\qquad(k=1,\dots,N).
+\end{equation}
+We claim that $|\eta-\chi_k|=L$ for all $k$. This is clear if $f_k$ is constant or if $t^*=t_0$. Otherwise $\eta=c(t^*)$, and the claim follows from the statement on strict inequality in Lemma~\ref{lem:cut}. Since $\eta$ and $\chi_1$ belong to $[0,L]$, we get $\{\eta,\chi_1\}=\{0,L\}$. So $\eta=L-\chi_1$ is the same number for $v=0$ and for $v=\beta$. This is a contradiction, because $u(\eta)=v$.\qed
+
+\section{Products with arbitrary steps}\label{s:arbitrary}
+
+In this section we prove Theorem~\ref{thm:logmean}(a) and Theorem~\ref{thm:products}(a).
+
+\subsection{Two properties of the arcsine law}\label{ss:arcsine}
+Let $\omega(A)=\int_A\omega_1(v)\,dv$ be the arcsine law of $[0,1]$. If $v=\sin^2\frac\sigma2$ with $0<\sigma<\pi$, then $d\omega=\frac1\pi\,d\sigma$ and $\sqrt{v(1-v)}=\frac12\sin\sigma$.
+
+\begin{lemma}\label{lem:arcsine}
+\begin{enumerate}
+\item[(a)] If $0\le\tau\le1$ and $R>0$, then $\omega\bigl\{v:|v-\tau|<R\sqrt{v(1-v)}\bigr\}=\frac2\pi\arctan R$.
+\item[(b)] If $v_1,\dots,v_m\in[0,1]$, $K_1,\dots,K_m\ge0$ and $\kappa=K_1+\dots+K_m$, then
+\begin{equation}\label{eq:maxlog}
+\int\max_j\log^+\frac{K_j}{|v-v_j|}\,d\omega(v)\le\Bigl(\frac{32\,\kappa}{\pi e}\Bigr)^{1/2}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $S$ be a random variable with the Cauchy law $\frac{dx}{\pi(1+x^2)}$. Under the law $\omega$ the variable $s=\tan\frac\sigma2$ is distributed like $|S|$. We have $v=\frac{s^2}{1+s^2}$, and therefore
+\[
+\frac{v-\tau}{\sqrt{v(1-v)}}=g(s),\qquad g(z)=(1-\tau)z-\frac\tau z .
+\]
+The function $g$ is real on $\R$, it maps the upper half-plane into itself, and $g(i)=i$. The Cauchy law is the harmonic measure of the upper half-plane at the point $i$. If $\Phi$ is bounded and harmonic in the half-plane and continuous up to $\R\cup\{\infty\}$, then $\Phi\circ g$ is a bounded harmonic function, and so $\mathbb E\,\Phi(g(S))=\Phi(g(i))=\Phi(i)=\mathbb E\,\Phi(S)$. Hence $g(S)$ is distributed like $S$. Since $g$ is odd, $|g(|S|)|=|g(S)|$ is distributed like $|S|$. This is (a).
+
+(b) Let $M(v)=\max_jK_j\sqrt{v(1-v)}/|v-v_j|$, let $D$ be the set of all $v$ with $\max_jK_j/|v-v_j|>1$, and let $W=\omega(D)$. We may assume that $W>0$. The integrals below exist, because $M(v)>\sqrt{v(1-v)}$ on $D$. By (a), $\omega\{M>y\}\le\sum_j\frac2\pi\arctan\frac{K_j}y\le\frac Ay$ with $A=\frac{2\kappa}\pi$. So
+\[
+\int_D\log M\,d\omega\le W\log\frac AW+\int\log^+\frac{MW}A\,d\omega\le W\log\frac AW+\int_{A/W}^\infty\frac A{y^2}\,dy=W\log\frac AW+W .
+\]
+In the variable $\sigma$ the set $D$ has the measure $\pi W$. The function $\log\frac2{\sin\sigma}$ is symmetric about $\frac\pi2$ and decreases on $(0,\frac\pi2]$, and $\sin W\alpha\ge W\sin\alpha$ for $0\le\alpha\le\frac\pi2$. Therefore
+\[
+\int_D\log\frac1{\sqrt{v(1-v)}}\,d\omega\le\frac2\pi\int_0^{\pi W/2}\log\frac2{\sin\sigma}\,d\sigma\le W\int_0^1\log\frac2{W\sin(\pi x/2)}\,dx=W\log\frac4W .
+\]
+The left side of \eqref{eq:maxlog} is the sum of these two integrals over $D$. So it is at most $W\log\frac{4eA}{W^2}$. The maximum of this function of $W>0$ is $\frac2e\,(4eA)^{1/2}=\bigl(\frac{32\,\kappa}{\pi e}\bigr)^{1/2}$.
+\end{proof}
+
+\subsection{Reduction to one factor}\label{ss:reduction}
+
+\begin{lemma}\label{lem:endpoint}
+Let $J$ be a compact interval, let $t_0$ be an end point of $J$, let $F\subset J$ be a measurable set with $|F|>0$, and let $f(t)=a+be^{iht}$ with $a,b\in\C$, $h\in\R$ and $f(t_0)\ne0$. Then
+\begin{equation}\label{eq:star}
+\int_F\log\Bigl|\frac f{f(t_0)}\Bigr|\,d\mu_F\ge\log\frac{|F|}{4|J|} .
+\end{equation}
+\end{lemma}
+
+We prove this lemma in Sections \ref{ss:preparations} and \ref{ss:several}. First we show that it implies the theorems.
+
+\begin{proof}[Proof of Theorems \ref{thm:logmean}\textup{(a)} and \ref{thm:products}\textup{(a)}]
+Let $I$, $t_0$, $E_\pm$ and $\mu$ be as in Theorem~\ref{thm:logmean}(a). The point $t_0$ divides $I$ into two intervals $I_-$ and $I_+$; one of them can be a point. Let $L=|I|$, $\beta=|E|$, $L_\pm=|I_\pm|$ and $q_\pm=|E_\pm|/\beta$. We have $f(t_0)\ne0$ for every factor $f$ of $p$. So Lemma~\ref{lem:endpoint} and the concavity of the logarithm give
+\[
+\int_E\log\Bigl|\frac f{f(t_0)}\Bigr|\,d\mu\ge\sum_\pm q_\pm\log\frac{q_\pm\beta}{4L_\pm}=\log\frac\beta{4L}-\sum_\pm q_\pm\log\frac{L_\pm}{q_\pm L}\ge\log\frac\beta{4L}-\log\sum_\pm\frac{L_\pm}L\ge\log\frac\beta{4L},
+\]
+where only the signs with $q_\pm>0$ occur in the sums. The measure $\mu$ is the same for all factors. So we can add these inequalities, and we get \eqref{eq:logmean}.
+
+If $p\not\equiv0$, then Theorem~\ref{thm:products}(a) for the closure of $I$ follows from \eqref{eq:logmean}, because $\mu$ is a probability measure on $E$. For $p\equiv0$ there is nothing to prove.
+\end{proof}
+
+\subsection{Proof of Lemma \ref{lem:endpoint}: preparations and the case of one minimum point}\label{ss:preparations}
+The two sides of \eqref{eq:star} do not change under affine changes of the variable; if the orientation is reversed, one uses $\omega_\beta(v)=\omega_\beta(\beta-v)$. So let $J=[0,1]$ and $t_0=1$. Let $\beta=|F|\le1$ and $V(t)=u_F(t)/\beta$. By \eqref{eq:muF} and Lemma~\ref{lem:counting}, $\mu_F$ is a probability measure on $F$, and its image under $V$ is the arcsine law $\omega$ of $[0,1]$.
+
+Let $g=|f/f(1)|$. If $|f|$ is constant, then \eqref{eq:star} is clear. Otherwise we may assume that $h>0$, and we use the notation $d$, $Z$, $\rho$ of Section~\ref{s:onefactor}. Let $r_0=\rho(1)\le\frac d2$. If $r_0=0$, then $g\ge1$, and \eqref{eq:star} is clear. Let $r_0>0$. By Lemma~\ref{lem:distance},
+\begin{equation}\label{eq:gbound}
+g(t)\ge1\ \text{ if }\rho(t)\ge r_0,\qquad g(t)\ge\frac{\sin(\pi\rho(t)/d)}{\sin(\pi r_0/d)}\ge\frac{\rho(t)}{r_0}\ \text{ if }\rho(t)<r_0 .
+\end{equation}
+
+Let $x_1<\dots<x_m$ be the points $x\in Z$ for which $W_x=(x-r_0,x+r_0)$ contains a point of $[0,1]$. Since $2r_0\le d$, these intervals are disjoint, and $\rho(t)=|t-x|$ on $W_x$. So $g\ge1$ on $[0,1]\setminus\bigcup_jW_{x_j}$. All points $x\in Z$ satisfy $|x-1|\ge r_0$, and therefore $x_m\le1-r_0$. Moreover $x_1>-r_0$. Let $q=\max\{0,-x_1\}\in[0,r_0)$. Since $x_m-x_1=(m-1)d$, we get
+\begin{equation}\label{eq:count}
+(m-1)d+r_0\le1+q,\qquad\text{and so}\qquad(2m-1)r_0\le1+q .
+\end{equation}
+Only $x_1$ can be negative. Let $v_j=V(\max\{x_j,0\})$. By \eqref{eq:lipschitz}, for $t\in[0,1]$,
+\begin{equation}\label{eq:Vbound}
+|t-x_j|\ge\beta|V(t)-v_j|\ \text{ if }x_j\ge0;\qquad v_1=0\ \text{ and }\ t\ge\beta V(t)\ \text{ if }x_1<0 .
+\end{equation}
+
+If $m=0$, then $g\ge1$ on $[0,1]$. Let $m=1$. We claim that $g(t)\ge\beta|V(t)-v_1|$ for all $t\in F$. This is clear if $g(t)\ge1$. Otherwise $t\in W_{x_1}$, and $r_0\le1+q$ by \eqref{eq:count}. If $x_1\ge0$, then $q=0$ and $g(t)\ge|t-x_1|\ge\beta|V(t)-v_1|$. If $x_1=-q<0$, then $g(t)\ge\frac{t+q}{1+q}\ge t\ge\beta V(t)$. By the claim and by \eqref{eq:potential} for the arcsine law of $[0,1]$, $\int_F\log g\,d\mu_F\ge\log\beta+\log\frac14$. This is \eqref{eq:star}.
+
+\subsection{Several minimum points}\label{ss:several}
+Let $m\ge2$. Since $\sum_{k\ge1}k^{-2}=\frac{\pi^2}6$, we have
+\[
+x\cot x=1-2\sum_{k\ge1}\frac{x^2}{k^2\pi^2-x^2}\le1-\frac{x^2}3\qquad(0<x<\pi).
+\]
+Let $Q(y)=1-\frac{\pi^2y^2}{3d^2}$ for $0<y\le r_0$. This function decreases, $Q(0+)=1$, and $Q(r_0)>0$ because $r_0\le\frac d2$. So there is a probability measure $\lambda$ on $(0,r_0]$ with $\lambda([y,r_0])=Q(y)$. For $0<\delta<r_0$ we get
+\[
+\log\frac{\sin(\pi r_0/d)}{\sin(\pi\delta/d)}=\int_\delta^{r_0}\frac\pi d\cot\frac{\pi y}d\,dy\le\int_\delta^{r_0}Q(y)\,\frac{dy}y=\int\log^+\frac K\delta\,d\lambda(K).
+\]
+Together with \eqref{eq:gbound} this gives (the left side is at most $0$ if $t$ is not in one of the intervals $W_{x_j}$)
+\begin{equation}\label{eq:average}
+\log\frac1{g(t)}\le\int\max_j\log^+\frac K{|t-x_j|}\,d\lambda(K)\qquad(t\in[0,1]\setminus Z).
+\end{equation}
+
+We fix $K\in(0,r_0]$. Let $K_j=K$ if $x_j\ge0$, and let $K_1=\max\{K-q,0\}$ if $x_1<0$. We claim that
+\begin{equation}\label{eq:shift}
+\log^+\frac K{|t-x_j|}\le\log\frac1\beta+\log^+\frac{K_j}{|V(t)-v_j|}
+\end{equation}
+for all $j$ and almost all $t\in F$. If $x_j\ge0$, then this follows from \eqref{eq:Vbound} and $\beta\le1$. Let $x_1=-q<0$. The left side for $j=1$ is $0$ unless $t+q<K$. If $t+q<K$, then $(K-q)(t+q)-Kt=q(K-q-t)\ge0$, and so $\frac K{t+q}\le\frac{K-q}t\le\frac{K_1}{\beta V(t)}$. This proves \eqref{eq:shift}.
+
+Let $\kappa(K)=\sum_jK_j$. From \eqref{eq:average}, \eqref{eq:shift} and Lemma~\ref{lem:arcsine}(b) we get
+\begin{equation}\label{eq:afterlemma}
+\int_F\log\frac1g\,d\mu_F\le\log\frac1\beta+\int\Bigl(\frac{32\,\kappa(K)}{\pi e}\Bigr)^{1/2}d\lambda(K).
+\end{equation}
+
+\emph{We have $\kappa(K)\le\frac{mK}{1+q}$.} This is clear if $q=0$. If $0<q\le K$, then $\kappa(K)=mK-q$, and $mK\le(2m-1)r_0\le1+q$ by \eqref{eq:count}; so $(mK-q)(1+q)-mK=q(mK-1-q)\le0$. If $q>K$, then $\kappa(K)=(m-1)K$, and \eqref{eq:count} gives $(2m-1)q<1+q$, that is, $(m-1)q<\frac12$; so $(m-1)(1+q)<m$.
+
+Let $\zeta=r_0/d\in(0,\frac12]$. By \eqref{eq:count} we have $d\,(m-1+\zeta)\le1+q$, and therefore
+\[
+\frac{m\,r_0}{1+q}\le\frac{m\zeta}{m-1+\zeta}\le\frac{2\zeta}{1+\zeta},\qquad\int\sqrt K\,d\lambda(K)=\int_0^{r_0}\frac{Q(y)}{2\sqrt y}\,dy=\sqrt{r_0}\,\Bigl(1-\frac{\pi^2\zeta^2}{15}\Bigr).
+\]
+So the last integral in \eqref{eq:afterlemma} is at most
+\begin{equation}\label{eq:final}
+\Bigl(\frac{16}{\pi e}\Bigr)^{1/2}\Bigl(\frac{4\zeta}{1+\zeta}\Bigr)^{1/2}\Bigl(1-\frac{\pi^2\zeta^2}{15}\Bigr).
+\end{equation}
+Let $w=0.65\,\zeta^2$. Since $\frac{\pi^2}{15}>0.65$ and $(1-w)(1+w)\le1$, the product of the last two factors in \eqref{eq:final} is at most $\bigl(\frac{4\zeta}{(1+\zeta)(1+w)^2}\bigr)^{1/2}$. The function $G(\zeta)=(1+\zeta)(1+0.65\,\zeta^2)^2-4\zeta$ is convex on $[0,\frac12]$, $G(\frac12)>0.02$ and $G'(\frac12)<-0.3$. So $G$ decreases on this interval, and $G>0$. Hence \eqref{eq:final} is smaller than $\bigl(\frac{16}{\pi e}\bigr)^{1/2}$. Finally $\pi e>8.5$ and $\frac{16}{8.5}<1.89<(\log4)^2$. So the right side of \eqref{eq:afterlemma} is at most $\log\frac1\beta+\log4$. This is \eqref{eq:star}, and the proof of Lemma~\ref{lem:endpoint} is complete.\qed
+
+\section{Logarithmic means: proof of Theorem \ref{thm:logmean}\textup{(b)}}\label{s:logmean}
+
+We begin with polynomials.
+
+\begin{proof}[Polynomials]
+Let $p(t)=\kappa\prod_{k=1}^m(t-z_k)$ with $1\le m\le N$, $\kappa\ne0$ and $z_k\in\C$ (for constant $p$ the assertion is clear), and let $t_0$ be a maximum point of $|p|$ on $I=[\alpha,\alpha+L]$. For each $k$ let $\chi_k$ be the point of $I$ that is closest to $z_k$. Then
+\begin{equation}\label{eq:linearbound}
+|t-z_k|\ge|t_0-z_k|\,\frac{|t-\chi_k|}L\qquad(t\in I).
+\end{equation}
+Indeed, let $z_k=\xi+i\zeta$. If $|t-\xi|\ge|t_0-\xi|$, then $|t-z_k|\ge|t_0-z_k|$. Otherwise let $\lambda=|t-\xi|/|t_0-\xi|<1$. Then $|t-z_k|^2=(t-\xi)^2+\zeta^2\ge\lambda^2|t_0-z_k|^2$. If $\xi\in I$, then $\chi_k=\xi$ and $\lambda\ge|t-\chi_k|/L$. If $\xi>\alpha+L$, then $\chi_k=\alpha+L$, $t>t_0$ and $\lambda\ge(\chi_k-t)/(\chi_k-t_0)\ge|t-\chi_k|/L$; the case $\xi<\alpha$ is symmetric. Let $M_0=\max_I|p|$, $\beta=|E|$ and $\tau_k=u_E(\chi_k)$. The product of the inequalities \eqref{eq:linearbound} and Lemma~\ref{lem:key} give $|p(t)|\ge M_0L^{-m}\prod_k|u_E(t)-\tau_k|$ for $t\in E$. We take the logarithm and integrate with respect to $\mu_E$. By \eqref{eq:keylog} we get $\int_E\log|p|\,d\mu_E\ge\log M_0-m\log\frac{4L}\beta$. Since $4L/\beta>1$ and $m\le N$, this is the assertion.
+\end{proof}
+
+\begin{proof}[The example]
+Let $p(t)=\sin\pi t$ and $E=[0,\frac\delta2]\cup[1-\frac\delta2,1]$. Then $\max_I|p|=1$ and $\beta=\delta$. For $t\in E$ let $v=|E\cap(-\infty,t)|$. Then $v=t$ if $t\le\frac\delta2$, and $v=t-1+\delta$ if $t\ge1-\frac\delta2$. So $|p(t)|=\sin(\pi v)$ for $v\le\frac\delta2$ and $|p(t)|=\sin(\pi(\delta-v))$ for $v\ge\frac\delta2$. By symmetry and with $v=\delta\sin^2\frac\sigma2$, so that $\omega_\delta(v)\,dv=\frac1\pi\,d\sigma$, we get
+\[
+\int_E\log|p|\,d\mu_E=2\int_0^{\delta/2}\log\sin(\pi v)\,\omega_\delta(v)\,dv=\frac2\pi\int_0^{\pi/2}\log\sin\Bigl(\pi\delta\sin^2\frac\sigma2\Bigr)\,d\sigma .
+\]
+For $0<y<\frac\pi2$ let $\gamma(y)=\log\frac y{\sin y}$. From $1-\frac{y^2}6\le\frac{\sin y}y<1$ and $\frac{y^2}6<0.42$ we get
+\[
+0<\gamma(y)\le\frac{y^2/6}{1-y^2/6}\le0.3\,y^2 .
+\]
+In the integral $y=\pi\delta\sin^2\frac\sigma2\le\frac{\pi\delta}2$. Therefore the integral is equal to
+\[
+\log(\pi\delta)+\frac4\pi\int_0^{\pi/2}\log\sin\frac\sigma2\,d\sigma-r(\delta),\qquad0<r(\delta)=\frac2\pi\int_0^{\pi/2}\gamma\Bigl(\pi\delta\sin^2\frac\sigma2\Bigr)d\sigma\le0.3\Bigl(\frac{\pi\delta}2\Bigr)^2\le\delta^2 .
+\]
+The series $\log(2\sin\theta)=-\sum_{j\ge1}\frac1j\cos2j\theta$ converges in $L^2(0,\pi)$. Integration over $[0,\frac\pi4]$ gives
+\[
+\int_0^{\pi/4}\log(2\sin\theta)\,d\theta=-\frac12\sum_{j\ge1}\frac{\sin(j\pi/2)}{j^2}=-\frac G2 .
+\]
+So $\frac4\pi\int_0^{\pi/2}\log\sin\frac\sigma2\,d\sigma=\frac8\pi\int_0^{\pi/4}\log\sin\theta\,d\theta=-\log4-\frac{4G}\pi$. The left side minus the right side of \eqref{eq:logmean}, with $\mu_E$ in place of $\mu$, is
+\[
+0-\log\frac4\delta-\log(\pi\delta)+\log4+\frac{4G}\pi+r(\delta)=\frac{4G}\pi-\log\pi+r(\delta) .
+\]
+Finally $G>0.9159$, because $G$ is greater than the sum of the terms with $k<50$ of its alternating series, and $\pi<3.1416$, $\log\pi<1.1448$. So $\frac{4G}\pi-\log\pi>1.1661-1.1448>0.02$.
+\end{proof}
+
+\begin{remark}\label{rem:cyclic}
+Let $|h_k|\le2\pi/|I|$ for all $k$. Then there is a second inequality of the form \eqref{eq:logmean}, with a simpler proof. Let $c$ be the coordinate \eqref{eq:cut} for the maximum point $t_0$, and let $E'=c(E)$ and $\beta=|E|$. Then
+\begin{equation}\label{eq:cyclic}
+\log\max_I|p|\le N\log\frac{4|I|}{|E|}+\int_E\log|p(t)|\,\omega_\beta\bigl(u_{E'}(c(t))\bigr)\,dt .
+\end{equation}
+This follows from \eqref{eq:comparison} and \eqref{eq:keylog} for the set $E'$ in the same way as for polynomials. The measure in \eqref{eq:cyclic} is the arcsine law of $E$ with respect to the order in which one meets the points of $E$ on the way from $t_0$ to the right end point of $I$ and then from the left end point to $t_0$. In the example above the set $E'$ is an interval.
+\end{remark}
+
+\section{Geometric means: proof of Proposition \ref{thm:geometric}}\label{s:geometric}
+
+\begin{proof}[Proof of \eqref{eq:geometric}]
+We may assume that $I=[\alpha,\alpha+L]$ is closed. Let $|E|=\beta$ and $|p(t_0)|=\max_I|p|>0$. It is enough to prove for every factor $f(t)=a_k+b_ke^{ih_kt}$ that
+\begin{equation}\label{eq:factormean}
+\frac1\beta\int_E\log\Bigl|\frac{f(t)}{f(t_0)}\Bigr|\,dt\ge-\log\frac{2eL}\beta ,
+\end{equation}
+because the sum of these inequalities is \eqref{eq:geometric}. If $|f|$ is constant, then \eqref{eq:factormean} is clear, since $2eL/\beta>1$. Otherwise we may assume that $h_k>0$; if not, we replace $f$ by its complex conjugate. We use the notation of Section~\ref{s:onefactor}, and we may assume that $r_0=\rho(t_0)>0$, since otherwise $|f(t)|\ge|f(t_0)|$ for all $t$. By Lemma~\ref{lem:distance},
+\[
+\log\Bigl|\frac{f(t)}{f(t_0)}\Bigr|\ge\min\Bigl\{0,\log\frac{\rho(t)}{r_0}\Bigr\}=-\int_0^{r_0}\mathbf 1_{\{\rho(t)<r\}}\,\frac{dr}r .
+\]
+Let $m(r)=|\{t\in I\colon\rho(t)<r\}|$. We claim that
+\begin{equation}\label{eq:mr}
+m(r)\le\frac{2Lr}{r_0}\qquad(0<r\le r_0).
+\end{equation}
+Then Fubini's theorem shows that the left side of \eqref{eq:factormean} is at least
+\[
+-\frac1\beta\int_0^{r_0}\min\Bigl\{\beta,\frac{2Lr}{r_0}\Bigr\}\,\frac{dr}r=-1-\log\frac{2L}\beta ,
+\]
+where the integral was divided at the point $r=\beta r_0/(2L)<r_0$. This is \eqref{eq:factormean}.
+
+To prove \eqref{eq:mr}, let $J_x(r)=(x-r,x+r)\cap I$ for $x\in Z$. Since $2r_0\le d$, the intervals $J_x(r_0)$, $x\in Z$, are disjoint, and $m(r)=\sum_x|J_x(r)|$. So it is enough to show that $|J_x(r)|\le\frac{2r}{r_0}|J_x(r_0)|$ if $J_x(r)\ne\emptyset$. By reflection let $x<t_0$; then $x+r_0\le t_0$, so that $x+r_0\in I$ or $x+r_0<\alpha$, and the second case is impossible because $J_x(r)\ne\emptyset$. If $x\ge\alpha$, then $|J_x(r_0)|\ge r_0$ and $|J_x(r)|\le2r$. If $x<\alpha$, then $q:=|J_x(r_0)|=x+r_0-\alpha\le r_0$, and $|J_x(r)|=q-(r_0-r)\le\frac r{r_0}q$. This proves \eqref{eq:mr}.
+\end{proof}
+
+\begin{proof}[The constant $2e$ is best possible]
+Let $I=[0,1]$, $0<\beta<1$, $E=[0,\beta]$ and $p=f^N$ with $f(t)=(e^{iht}-e^{ih\beta/2})/(ih)$, $0<h\le\pi$. As $h\to0$, $f(t)$ tends to $t-\frac\beta2$ uniformly on $I$. By \eqref{eq:sinebound} below, $|f(t)|=\frac2h|\sin\frac{h(t-\beta/2)}2|\ge\frac2\pi|t-\frac\beta2|$. So the dominated convergence theorem gives
+\[
+\frac1\beta\int_E\log|f(t)|\,dt\to\frac1\beta\int_0^\beta\log\Bigl|t-\frac\beta2\Bigr|\,dt=\log\frac\beta2-1 .
+\]
+Hence the quotient of $\sup_I|p|$ and of the geometric mean of $|p|$ over $E$ tends to $\bigl((1-\frac\beta2)\frac{2e}\beta\bigr)^N$. If \eqref{eq:geometric} holds with a number $A$ in place of $2e$, then $A\ge2e(1-\frac\beta2)$ for all $\beta\in(0,1)$, and so $A\ge2e$. Here we have used
+\begin{equation}\label{eq:sinebound}
+|\sin y|\ge\frac2\pi|y|\qquad\Bigl(|y|\le\frac\pi2\Bigr).\qedhere
+\end{equation}
+\end{proof}
+
+\section{What remains open}\label{s:open}
+
+\emph{General frequencies.} We do not know whether \eqref{eq:nazarov} is true with $A=4$ for all sums with $n\ge3$ real frequencies and all measurable sets. The method of this paper needs that the sum is a product of $n-1$ factors with two terms. The following proposition describes sums for which the best constant is attained, if there are such sums. For $N\ge1$ let $A_N$ be the smallest number $A$ for which \eqref{eq:nazarov} is true with $n=N+1$ for all sums with $N+1$ real frequencies, all $I$ and all $E$. It exists by Nazarov's theorem, and $A_N\ge4\cdot2^{-1/N}$.
+
+\begin{proposition}\label{prop:extremal}
+Let $p$ be a sum with $N+1$ real frequencies, let $I=[0,T]$, let $E\subset I$ be measurable, and suppose that $\sup_I|p|=|p(0)|=1$ and $|E|=A_NTs$ with $s=\sup_E|p|^{1/N}>0$. Then $\inf E>0$, $|p(t)|\le(1-\frac tT)^N$ for all $t<\inf E$, the derivative of $\log|p|$ at $0$ is $-\frac NT$, and $|p|<1$ on $(0,T)$.
+\end{proposition}
+
+\begin{proof}
+Since $|E|\le T$ and $A_N\ge4\cdot2^{-1/N}\ge2$, we have $s\le\frac12$. So $|p|>s^N$ near $0$, and $\inf E>0$. By the definition of $A_N$, $|F|\sup_J|p|^{1/N}\le A_N|J|\sup_F|p|^{1/N}$ for bounded intervals $J$ and measurable sets $F\subset J$ with $|F|>0$. For $t<\inf E$, $J=[t,T]$ and $F=E$ this gives the estimate of $|p(t)|$. So the function $\log|p(t)|-N\log(1-\frac tT)$ is at most $0$ near $0$, and it vanishes at $0$. Therefore its derivative at $0$ is $0$. This is the statement on $\log|p|$.
+
+Suppose that $|p(t_1)|=1$ for some $t_1\in(0,T)$, and let $E_1=E\cap[0,t_1]$ and $E_2=E\cap[t_1,T]$. The supremum of $|p|$ over $[0,t_1]$ and over $[t_1,T]$ is $1$. So $|E_1|\le A_Nt_1s$ and $|E_2|\le A_N(T-t_1)s$. The sum of the right sides is $|E|$, and so there is equality in both. Hence $|E_1|=A_Nt_1s>0$, and by the inequality at the beginning of the proof the supremum of $|p|^{1/N}$ over $E_1$ is $s$. So $p$, $[0,t_1]$ and $E_1$ satisfy the assumptions of the proposition with $t_1$ in place of $T$. By the statement on $\log|p|$ for this interval, the derivative of $\log|p|$ at $0$ is $-\frac N{t_1}$, which is different from $-\frac NT$, a contradiction.
+\end{proof}
+
+So, if the best constant is attained, then the extremal sum leaves its maximum point exactly as the polynomial $(1-\frac tT)^N$ does. The assumption that $|p|$ has its maximum at an end point of $I$ is no restriction. If $|p|$ had its maximum at an interior point $x$ of $I$, then as in the last part of the proof there would be equality on both parts of $I$, and the proposition, applied to $[x,T]$ and after a reflection to $[0,x]$, would give the values $-\frac N{T-x}$ and $\frac Nx$ for the derivative of $\log|p|$ at $x$.
+
+\emph{The factor $\frac12$.} We do not know whether \eqref{eq:main} is true for products with arbitrary steps, that is, whether the factor $\frac12$ can be added in Theorem~\ref{thm:products}(a). By Theorem~\ref{thm:progression} this is true if all steps are equal.
+
+\emph{The bound of Remez.} Let $r=|I|/|E|$. Is it true that
+\begin{equation}\label{eq:remez}
+\sup_I|p|\le T_N(2r-1)\,\sup_E|p|
+\end{equation}
+for the sums in Theorem~\ref{thm:progression}? This would contain the inequality of Remez and \eqref{eq:main}. For $N=1$ the answer is yes \cite[Corollary~1.7]{L2}. If $|I|$ is a multiple of the period $2\pi/h$, then the answer is also yes. Indeed, in this case the number $b$ in Remark~\ref{rem:long} satisfies $\frac b4\ge\frac\pi{2r}$, and $1/\sin\frac\pi{2r}\le2r-1$, because $\sin\frac{\pi x}2$ is concave and $\frac x{2-x}$ is convex on $[0,1]$ and both functions have the values $0$ and $1$ at the end points. For general real frequencies \eqref{eq:remez} is false for every $N\ge2$, even for intervals $E$ \cite[Proposition~H]{L1}.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{TY}
+
+\bibitem[An]{An}
+V.~V.~Andrievskii, \emph{A note on a Remez-type inequality for trigonometric polynomials}, J. Approx. Theory \textbf{116} (2002), no.~2, 416--424.
+
+\bibitem[Fr]{Fr}
+O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov inequality}, preprint, arXiv:2606.24823 (2026).
+
+\bibitem[Ga]{Ga}
+M.~I.~Ganzburg, \emph{On a Remez-type inequality for trigonometric polynomials}, J. Approx. Theory \textbf{164} (2012), no.~9, 1233--1237.
+
+\bibitem[L1]{L1}
+Curated by Paata Ivanisvili, \emph{On the sharp constant in Tur\'an's lemma for exponential sums}, companion preprint, version~1.1, 2026.
+
+\bibitem[L2]{L2}
+Curated by Paata Ivanisvili, \emph{The exact $L^2$ form of Tur\'an's lemma and the constant $4$}, companion preprint, version~1, 2026.
+
+\bibitem[Na1]{N1}
+F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap. Nauchn. Sem. POMI \textbf{201} (1992), 117--123 (Russian); English transl., J. Math. Sci. (N.Y.) \textbf{78} (1996), no.~2, 195--198.
+
+\bibitem[Na2]{N2}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem[Re]{Re}
+E.~J.~Remez, \emph{Sur une propri\'et\'e extr\'emale des polyn\^omes de Tchebychef}, Commun. Inst. Sci. Math. M\'ec. Univ. Kharkoff Soc. Math. Kharkoff (4) \textbf{13} (1936), no.~1, 93--95.
+
+\bibitem[TY]{TY}
+S.~Tikhonov and P.~Yuditskii, \emph{Sharp Remez inequality}, Constr. Approx. \textbf{52} (2020), no.~2, 233--246; arXiv:1809.09726.
+
+\bibitem[Tu]{Tu}
+P.~Tur\'an, \emph{Eine neue Methode in der Analysis und deren Anwendungen}, Akad\'emiai Kiad\'o, Budapest, 1953.
+
+\end{thebibliography}
+
+\end{document}

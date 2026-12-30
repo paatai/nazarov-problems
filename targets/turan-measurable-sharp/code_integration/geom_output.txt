@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+min slack (a),(b),(c): [np.float64(-5.10702591327572e-15), np.float64(-3.299582829185965e-13), np.float64(4.5510950563709685e-10)]

@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+(A) max of eta+X found: (np.float64(1.3751416170243647), 2, 0.442, 0, array([0., 1.]))  log 4 = 1.3862943611198906
+(B) identity error 0.00016590955526801787  Lemma 8 min slack -0.00014491704801189442
+(C) N 1 max of (1/N) log(ratio/(4/|E|)^N) = -0.6903 |E| 0.01 h [0.3]
+(C) N 2 max of (1/N) log(ratio/(4/|E|)^N) = -0.5492 |E| 0.225 h [0.62 0.84]
+(C) N 3 max of (1/N) log(ratio/(4/|E|)^N) = -0.5367 |E| 0.329 h [1.97 1.29 1.28]
+(C) N 5 max of (1/N) log(ratio/(4/|E|)^N) = -0.7717 |E| 0.851 h [ 8.92 22.41  2.55  0.83  3.18]
+(C) N 8 max of (1/N) log(ratio/(4/|E|)^N) = -0.8259 |E| 0.646 h [23.22  2.49  1.39 38.98  9.26  1.02  2.24  2.34]

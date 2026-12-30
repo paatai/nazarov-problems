@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+1 coefficients of -f'(1-s) in s all >=0: True value at d=1: 4 min on grid 4
+2 coefficients of -f'(1-s) in s all >=0: True value at d=1: 36 min on grid 36
+3 coefficients of -f'(1-s) in s all >=0: True value at d=1: 144 min on grid 144
+4 coefficients of -f'(1-s) in s all >=0: True value at d=1: 400 min on grid 400
+5 coefficients of -f'(1-s) in s all >=0: True value at d=1: 900 min on grid 900
+6 coefficients of -f'(1-s) in s all >=0: True value at d=1: 1764 min on grid 1764
+7 coefficients of -f'(1-s) in s all >=0: True value at d=1: 3136 min on grid 3136
+8 coefficients of -f'(1-s) in s all >=0: True value at d=1: 5184 min on grid 5184
