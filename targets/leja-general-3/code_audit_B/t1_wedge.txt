@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+alpha=0.35 kappas=(8.98,0.53) p=9.48 c*=0.0171: (4.4) error/(P/c*) = 2.8e-04;  c*|A0[chi q]|/P <= 2.72;  A0[chi S]/P in [-0.32,12.15]
+alpha=1.20 kappas=(2.62,0.62) p=3.12 c*=0.0466: (4.4) error/(P/c*) = 2.1e-04;  c*|A0[chi q]|/P <= 2.71;  A0[chi S]/P in [-0.39,4.08]
+alpha=1.57 kappas=(2.00,0.67) p=2.50 c*=0.0500: (4.4) error/(P/c*) = 2.1e-04;  c*|A0[chi q]|/P <= 2.71;  A0[chi S]/P in [-0.45,3.47]
+alpha=2.50 kappas=(1.26,0.83) p=2.50 c*=0.0500: (4.4) error/(P/c*) = 2.1e-04;  c*|A0[chi q]|/P <= 2.71;  A0[chi S]/P in [-0.43,2.53]
+alpha=3.80 kappas=(0.83,1.27) p=2.50 c*=0.0500: (4.4) error/(P/c*) = 2.1e-04;  c*|A0[chi q]|/P <= 2.71;  A0[chi S]/P in [-0.43,2.53]
+alpha=5.00 kappas=(0.63,2.45) p=2.95 c*=0.0479: (4.4) error/(P/c*) = 2.1e-04;  c*|A0[chi q]|/P <= 2.71;  A0[chi S]/P in [-0.41,3.90]
+alpha=5.90 kappas=(0.53,8.20) p=8.70 c*=0.0187: (4.4) error/(P/c*) = 2.8e-04;  c*|A0[chi q]|/P <= 2.72;  A0[chi S]/P in [-0.33,9.60]

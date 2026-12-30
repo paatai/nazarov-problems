@@ -1,0 +1,37 @@
+Curated by Paata Ivanisvili
+line, ratio 1/4, s = 0.2, ell = 0.0:   entries: sum of the positive parts / largest t/r with a positive value / number of them
+  m = 3,    8 points, min J = 3.78:  random 3.24/0.5/2; lexicographic 3.28/0.5/2; near first 3.09/1.8/3; far first 0.16/1.0/1; Leja 2.63/1.0/2;
+  m = 4,   16 points, min J = 3.68:  random 6.22/1.9/4; lexicographic 4.47/1.9/5; near first 6.08/1.9/5; far first 0.35/1.0/3; Leja 5.49/1.9/4;
+  m = 5,   32 points, min J = 3.65:  random 2.92/2.1/4; lexicographic 9.06/2.1/7; near first 8.66/2.1/7; far first 0.34/1.0/3; Leja 7.32/2.1/7;
+  m = 6,   64 points, min J = 3.64:  random 10.60/2.2/8; lexicographic 8.85/4.1/9; near first 10.77/4.3/10; far first 0.09/1.0/2; Leja 9.64/4.1/9;
+  m = 7,  128 points, min J = 3.63:  random 5.82/4.5/11; lexicographic 13.91/4.7/12; near first 13.78/4.5/13; far first 0.18/1.0/2; Leja 12.30/4.5/12;
+  m = 8,  256 points, min J = 3.63:  random 18.40/4.5/19; lexicographic 17.95/4.5/19; near first 17.83/4.5/18; far first 0.19/1.0/4; Leja 12.22/4.5/17;
+line, ratio 1/4, s = 0.2, ell = 1.0:   entries: sum of the positive parts / largest t/r with a positive value / number of them
+  m = 3,    8 points, min J = 3.78:  random 0.33/1.0/2; lexicographic 4.19/0.5/2; near first 4.09/2.2/3; far first 0.00/0.0/0; Leja 2.46/1.0/2;
+  m = 4,   16 points, min J = 3.68:  random 5.08/2.2/5; lexicographic 4.48/2.2/5; near first 7.44/2.2/5; far first 0.32/1.0/2; Leja 6.49/4.7/5;
+  m = 5,   32 points, min J = 3.65:  random 6.72/4.7/8; lexicographic 11.23/4.7/8; near first 10.32/4.7/8; far first 0.33/1.0/2; Leja 9.61/4.7/7;
+  m = 6,   64 points, min J = 3.64:  random 11.24/4.7/11; lexicographic 9.50/4.7/9; near first 13.88/4.1/10; far first 0.15/1.0/2; Leja 13.07/4.7/9;
+  m = 7,  128 points, min J = 3.63:  random 12.16/4.5/15; lexicographic 17.48/4.6/17; near first 19.22/4.5/15; far first 0.83/1.0/6; Leja 16.23/4.5/15;
+  m = 8,  256 points, min J = 3.63:  random 19.50/4.7/22; lexicographic 18.41/8.7/21; near first 22.57/7.7/20; far first 0.75/1.0/6; Leja 18.32/8.7/19;
+line, ratio 1/3, s = 0.2, ell = 0.0:   entries: sum of the positive parts / largest t/r with a positive value / number of them
+  m = 3,    8 points, min J = 3.83:  random 2.90/2.4/3; lexicographic 2.71/2.4/3; near first 2.39/2.4/3; far first 0.41/1.0/1; Leja 1.49/0.6/1;
+  m = 4,   16 points, min J = 3.70:  random 4.62/2.5/4; lexicographic 1.03/1.0/3; near first 3.79/2.5/4; far first 0.41/1.0/1; Leja 4.27/0.6/3;
+  m = 5,   32 points, min J = 3.66:  random 5.56/4.4/8; lexicographic 6.62/1.9/7; near first 7.36/4.4/9; far first 0.46/1.0/4; Leja 5.49/4.4/8;
+  m = 6,   64 points, min J = 3.64:  random 6.45/5.1/10; lexicographic 8.82/4.2/9; near first 8.04/4.2/10; far first 0.28/1.0/1; Leja 6.41/4.2/7;
+  m = 7,  128 points, min J = 3.64:  random 7.98/4.8/13; lexicographic 12.93/4.8/14; near first 12.13/4.8/15; far first 0.46/1.0/5; Leja 5.86/4.3/9;
+  m = 8,  256 points, min J = 3.63:  random 12.13/9.3/17; lexicographic 13.16/9.3/14; near first 13.06/5.1/16; far first 0.47/1.0/3; Leja 11.88/9.3/12;
+line, ratio 1/3, s = 0.2, ell = 1.0:   entries: sum of the positive parts / largest t/r with a positive value / number of them
+  m = 3,    8 points, min J = 3.83:  random 1.27/2.0/3; lexicographic 4.50/2.4/3; near first 4.05/2.4/3; far first 0.80/1.0/1; Leja 2.07/1.0/2;
+  m = 4,   16 points, min J = 3.70:  random 4.34/4.3/6; lexicographic 5.96/4.3/6; near first 7.07/4.3/7; far first 0.51/1.0/2; Leja 4.77/4.3/5;
+  m = 5,   32 points, min J = 3.66:  random 9.17/4.7/8; lexicographic 7.61/2.4/7; near first 9.41/4.7/9; far first 0.86/1.0/2; Leja 5.73/4.7/6;
+  m = 6,   64 points, min J = 3.64:  random 10.89/5.1/11; lexicographic 11.99/5.1/11; near first 11.71/4.2/10; far first 0.51/1.0/2; Leja 8.42/4.2/9;
+  m = 7,  128 points, min J = 3.64:  random 11.20/9.2/14; lexicographic 15.38/9.2/13; near first 13.84/5.0/16; far first 0.08/1.0/1; Leja 10.91/2.4/9;
+  m = 8,  256 points, min J = 3.63:  random 18.78/8.7/21; lexicographic 18.87/8.4/22; near first 18.95/9.6/24; far first 0.55/1.0/4; Leja 11.70/8.4/21;
+four corners, ratio 0.20, s = 0.05, ell = 0.0:   entries: sum of the positive parts / largest t/r with a positive value / number of them
+  m = 2,   16 points, min J = 3.25:  random 2.64/1.0/3; lexicographic 2.87/1.0/4; near first 2.87/1.0/4; far first 0.49/1.0/2; Leja 2.52/1.0/4;
+  m = 3,   64 points, min J = 3.24:  random 7.28/30.7/14; lexicographic 7.68/4.0/13; near first 8.59/4.0/17; far first 0.57/1.0/5; Leja 2.03/4.0/11;
+  m = 4,  256 points, min J = 3.24:  random 10.51/46.4/35; lexicographic 11.00/46.4/37; near first 14.36/23.8/29; far first 0.57/1.0/7; Leja 8.42/46.4/28;
+four corners, ratio 0.20, s = 0.05, ell = 1.0:   entries: sum of the positive parts / largest t/r with a positive value / number of them
+  m = 2,   16 points, min J = 3.25:  random 4.65/4.0/6; lexicographic 4.36/4.0/6; near first 4.83/1.0/5; far first 1.12/1.0/2; Leja 4.17/4.0/5;
+  m = 3,   64 points, min J = 3.24:  random 8.32/4.0/17; lexicographic 10.33/4.0/16; near first 12.63/4.0/17; far first 1.27/4.0/6; Leja 3.21/4.0/14;
+  m = 4,  256 points, min J = 3.24:  random 13.59/29.8/23; lexicographic 11.58/7.7/24; near first 18.24/29.8/33; far first 1.17/1.0/4; Leja 13.94/7.7/21;

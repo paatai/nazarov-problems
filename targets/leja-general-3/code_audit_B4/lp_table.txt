@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+d = 1/4, 1/16, 1/64, 1/256
+square (convex corner)             z at distance d from the corner, rho=d/4: 0.745 0.703 0.696 0.689 | z = corner, rho=d: 0.900 0.900 0.900 0.900
+triangle, corner of 11 degrees     z at distance d from the corner, rho=d/4: 0.731 0.731 0.731 0.731 | z = corner, rho=d: 0.900 0.900 0.900 0.900
+two segments, angle 60 degrees     z at distance d from the corner, rho=d/4: 0.675 0.647 0.640 0.640 | z = corner, rho=d: 0.900 0.900 0.900 0.900
+L-shape, re-entrant corner         z at distance d from the corner, rho=d/4: 0.190 0.070 0.028 0.007 | z = corner, rho=d: 0.035 0.000 0.000 0.000
+T, z on the bar                    z at distance d from the corner, rho=d/4: 0.745 0.703 0.696 0.689 | z = corner, rho=d: 0.724 0.724 0.717 0.717
+T, z on the stem                   z at distance d from the corner, rho=d/4: 0.281 0.077 0.021 0.000 | z = corner, rho=d: 0.724 0.724 0.717 0.717
+cross                              z at distance d from the corner, rho=d/4: 0.281 0.077 0.021 0.000 | z = corner, rho=d: 0.225 0.120 0.070 0.049
+5-star                             z at distance d from the corner, rho=d/4: 0.141 0.014 0.000 0.000 | z = corner, rho=d: 0.127 0.042 0.014 0.007
+circle with a gap of the fraction eta of its length, z = centre, rho = 1/2:
+  eta=0.4: e_max=0.4289, 3 eta^2=0.4800
+  eta=0.3: e_max=0.2408, 3 eta^2=0.2700
+  eta=0.2: e_max=0.1107, 3 eta^2=0.1200
+  eta=0.1: e_max=0.0281, 3 eta^2=0.0300
+  eta=0.05: e_max=0.0070, 3 eta^2=0.0075

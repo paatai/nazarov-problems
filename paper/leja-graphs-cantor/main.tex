@@ -1,0 +1,1328 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Polynomial Lebesgue constants for Leja points on plane graphs, smooth curves and Cantor sets},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Chat}{\widehat{\mathbb{C}}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Dc}{\overline{D}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\capa}{\operatorname{cap}}
+\newcommand{\co}{\operatorname{cost}}
+\newcommand{\fl}{\operatorname{flux}}
+\renewcommand{\Re}{\operatorname{Re}}
+
+\begin{document}
+
+\title[Leja points on graphs, curves and Cantor sets]{Polynomial Lebesgue constants for Leja points\\ on plane graphs, smooth curves and Cantor sets}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 41A05; Secondary 30C85, 31A15, 31C25, 60J76}
+\keywords{Leja points, Lebesgue constants, Lagrange interpolation, harmonic measure, hitting distributions, jump processes, uniformly perfect sets, Cantor sets, plane graphs, polygons}
+
+\begin{abstract}
+Let $\Lambda_n$ be the Lebesgue constant of Lagrange interpolation at the first $n$ points of a Leja sequence of a compact set $K\subset\C$. We prove that $\Lambda_n$ grows at most polynomially in $n$ in the following three cases: the outer boundary of $K$ is contained in a finite plane graph with edges of class $C^4$ and without cusps, for instance in the boundary of a polygon with re-entrant corners or in the letter~T; it is contained in a finite union of disjoint curves and arcs of class $C^{1,\alpha}$; $K$ is a uniformly perfect and uniformly disconnected set, that is, the image of the middle-third Cantor set under a quasiconformal map of the plane. In the first two cases we assume that the Green function of $K$ is H\"older continuous, which is true if $K$ is uniformly perfect. The same is true for the more general $\tau$-Leja sequences whose points lie on the outer boundary. For the proof we construct Markov processes $Z$ on these sets for which $\log\abs{Z_t-X}$ is a supermartingale up to the time when $Z$ hits $X$, for every point $X$ of the set (for graphs, with an exception near the vertices). The hitting distributions of $Z$ on the sets of later Leja points replace the Key Lemma of Andrievskii and Nazarov, which is restricted to the real line. For smooth curves and for Cantor sets they also give an extension of this lemma.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Leja points and Lebesgue constants}\label{s:i1}
+Let $K\subset\C$ be an infinite compact set and $\norm f=\max_K\abs f$. For points $x_0,x_1,\dots$ of $K$ let $w_0=1$ and $w_m(z)=\prod_{j<m}(z-x_j)$ for $m\ge1$. Let $0<\tau\le1$. The sequence $(x_j)_{j\ge0}$ is a \emph{$\tau$-Leja sequence} of $K$ if $x_0\in K$ and
+\begin{equation}\label{leja}
+\abs{w_j(x_j)}\ge\tau\norm{w_j}\qquad(j\ge1).
+\end{equation}
+For $\tau=1$ it is a \emph{Leja sequence}. The points $x_j$ are pairwise distinct. The fundamental Lagrange polynomials for the nodes $x_0,\dots,x_{n-1}$ and the Lebesgue constant are
+\[
+L_{k,n}(z)=\frac{w_n(z)}{(z-x_k)\,w_n'(x_k)}\quad(0\le k<n),\qquad\Lambda_n=\max_{z\in K}\sum_{k<n}\abs{L_{k,n}(z)} ,
+\]
+and $\Lambda_n$ is the norm of the interpolation operator $f\mapsto\sum_{k<n}f(x_k)L_{k,n}$ on $C(K)$.
+
+Andrievskii and Nazarov \cite{AN} proved that $\Lambda_n$ grows at most polynomially for all $\tau$-Leja sequences of a uniformly perfect set $K\subset\R$. Their Key Lemma compares the distances of a point of the line from the nodes. It fails for complex points, and they write that they do not know a good substitute for it \cite[Section~2]{AN}. In this paper we use hitting distributions of Markov processes as a substitute.
+
+\subsection{Results}\label{s:res}
+Let $\Omega_K$ be the unbounded component of $\C\setminus K$. The \emph{outer boundary} of $K$ is $\partial\Omega_K$. If $K$ has positive capacity, let $g_K$ be the Green function of $\Omega_K$ with pole at $\infty$, extended by $0$ to $\C$. We assume in the first two theorems that there are constants $A\ge1$ and $0<b\le1$ with
+\begin{equation}\label{hold}
+g_K(z)\le A\dist(z,K)^b\qquad\text{if }\dist(z,K)\le1 .
+\end{equation}
+A compact set $F$ with more than one point is \emph{uniformly perfect} if there is $c>0$ such that $F$ meets $\{cr\le\abs{z-a}\le r\}$ for all $a\in F$ and $0<r\le\diam F$. If $K$ or its outer boundary is uniformly perfect, then \eqref{hold} holds; see \cite[pp.~562--563]{CT} and \cite[Section~2.2]{PS}.
+
+A \emph{$C^4$ graph} is a finite union of arcs $\gamma([0,l])$, the \emph{edges}, where $\gamma$ is injective, parametrized by arc length and of class $C^4$ on the closed interval $[0,l]$, such that every common point of two different edges is an end point of both of them, and such that the edges that end at a common point have different tangent directions there. The end points of the edges are the \emph{vertices}. A vertex can be a free end, a point on a smooth curve, a corner with any angle in $(0,2\pi)$ or a branch point. Cusps are excluded. For example, every finite union of line segments is a $C^4$ graph: we divide the segments at their common points.
+
+\begin{theorem}\label{t:graph}
+Let $K$ be a compact set with \eqref{hold} whose outer boundary is contained in a $C^4$ graph. Let $0<\tau\le1$. There is a constant $C$ such that
+\begin{equation}\label{main}
+\Lambda_n\le C\,n^C,\qquad\abs{w_n'(x_k)}\ge C^{-1}n^{-C}\norm{w_n}\quad(0\le k<n),\qquad\norm{w_n}\le C\,n^C(\capa K)^n
+\end{equation}
+for all $n\ge2$ and for all $\tau$-Leja sequences $(x_j)$ of $K$ such that $x_j$ lies on the outer boundary of $K$ for $j\ge1$.
+\end{theorem}
+
+So the theorem applies to all polygons, for instance to an L-shaped polygon, to the letter~T, to crosses and stars, to all domains with a piecewise $C^4$ boundary without cusps, and to all uniformly perfect subsets of such sets.
+
+\begin{theorem}\label{t:smooth}
+Let $K$ be a compact set with \eqref{hold} whose outer boundary is contained in a finite union of pairwise disjoint Jordan curves and Jordan arcs of class $C^{1,\alpha}$, $0<\alpha<1$. Then the conclusion of Theorem~\textup{\ref{t:graph}} holds for $K$.
+\end{theorem}
+
+In both theorems, the starting point $x_0\in K$ is arbitrary. For $\tau=1$ the points $x_j$, $j\ge1$, always lie on the outer boundary, by the maximum principle.
+
+A compact set $K$ is \emph{uniformly disconnected} if there is $c>0$ such that for all $z\in K$ and $0<r\le\diam K$ there is a relatively clopen set $Q\subset K$ with $z\in Q$, $\diam Q\le r$ and $\dist(Q,K\setminus Q)\ge c\,r$; see \cite{DS}. By a theorem of MacManus \cite[Theorem~3]{MM}, the compact plane sets that are uniformly perfect and uniformly disconnected are exactly the images of the middle-third Cantor set under quasiconformal maps of the plane. Examples are all self-similar Cantor sets with the strong separation condition, for instance the four-corner Cantor sets with any ratio smaller than $\frac12$. Their dimensions can be arbitrarily close to $2$.
+
+\begin{theorem}\label{t:cantor}
+Let $K\subset\C$ be compact, uniformly perfect and uniformly disconnected, and let $0<\tau\le1$. There is a constant $C$ such that \eqref{main} holds for all $n\ge2$ and for all $\tau$-Leja sequences of $K$.
+\end{theorem}
+
+We do not give explicit values of the exponents. In all cases we prove a stronger local statement: if $\Gamma$ is the set in question and $y\in\Gamma$, then $\prod_{1\le i<n}\abs{y-x_i}$ is at least $\norm{w_n}$ times a fixed power of $\frac1n\min\{1,\abs{y-x_1},\dots,\abs{y-x_{n-1}}\}$; see Theorem~\ref{t:H} and \eqref{prod}.
+
+Our method also gives an extension of the Key Lemma of \cite{AN} itself, which is a bound for a certain quotient $I_\tau(x_0,\dots,x_q)$ of products of distances. For arbitrary points of the plane it is false. By Corollary~\ref{c:key} it is true, with other constants, for arbitrary points of a finite union of pairwise disjoint Jordan curves and arcs of class $C^{1,\alpha}$, none of which lies inside one of the curves, and for arbitrary points of a uniformly perfect and uniformly disconnected set.
+
+\subsection{Comparison with earlier results}\label{s:comp}
+\emph{General sets.} Totik \cite{To} proved that $\Lambda_n^{1/n}\to1$ for $\tau$-Leja sequences of every compact set of positive capacity; for $\tau=1$ and many sets this is due to Taylor and Totik \cite{TT}. For all uniformly perfect sets $K\subset\C$ it was proved in \cite{PS} that $\Lambda_n\le\exp(C\log^4n)$.
+
+\emph{Polynomial growth.} On the real line there are explicit exponents, see \cite{AN} and Pouchol \cite{Po}. In the plane, polynomial growth was known for the following sets: circles and compact sets between a circle and its disc \cite{PC,PL}, where the points may lie inside the disc; convex arcs whose chord directions lie in an angle of size $\frac\pi4$ \cite{PL}; and compact sets with \eqref{hold} whose outer boundary $F$ is contained in a finite union of disjoint piecewise $C^{1,1}$ Jordan curves and arcs without cusps, where the corners of those curves that are contained in $F$ have to be convex \cite[Theorem~1]{PS}. For Leja sequences of the closed disc that start on the circle, $\Lambda_n\le n$ by a theorem of Ouna\"ies \cite{Ou}.
+
+So Theorem~\ref{t:graph} is new for curves with a re-entrant corner and for all sets with branch points. The simplest examples, the boundary of an L-shaped polygon and the letter~T, were stated as open cases in \cite{PS}. The method of \cite{PS} uses for each point $y$ a fixed reference measure, and it is shown there that a measure of this kind does not exist at a re-entrant corner. Theorem~\ref{t:smooth} was known for $C^{1,1}$ curves and arcs, and it is new for curves that are only of class $C^{1,\alpha}$ with $\alpha<1$. The extension of the Key Lemma was known for points of a circle \cite{PC} and for points of a convex arc whose chord directions lie in an angle of size $\frac\pi4$ \cite{PL}. Corollary~\ref{c:key} answers the question in \cite[Problem~10.3]{PC}, for analytic Jordan curves and arcs, and the question in \cite[Problem~10.2]{PC} for two circles that lie outside each other. Theorem~\ref{t:cantor} was known for uniformly perfect subsets of the curves mentioned above. In general, a uniformly perfect and uniformly disconnected set is contained in a quasicircle, but not in a curve of finite length. Our results do not contain the theorem in \cite{PS} about curves with convex corners and sides that are only of class $C^{1,1}$, and the theorems in \cite{PL,PS} about points inside a disc or inside a convex polygon.
+
+\subsection{Ideas of the proofs}\label{s:ideas}
+Let $h_m=\log\norm{w_m}-\log\abs{w_m}$ on $K$. Then $h_m\ge0$, and $h_m(x_m)\le\log\frac1\tau$ for $m\ge1$. We want to bound $h_n(y)$. As in \cite{AN}, we split off the factors $z-x_i$ of $w_n$ one after the other, from the last one to the first one, and compare $\log\abs{w_i(y)}$ with the values of $\log\abs{w_i}$ at reference points. Our reference points for the node $x_i$ are later nodes, and their weights are the hitting probabilities of a Markov process $Z$ that starts at $y$. If $F$ is the set of reference points and $T_F$ is the time when $Z$ hits $F$, then the loss at the node $X=x_i$ is
+\begin{equation}\label{costintro}
+\E_y\log\abs{Z_{T_F}-X}-\log\abs{y-X} .
+\end{equation}
+If this \emph{cost} is positive, we add $X$ to the set $F$; this has an additional price of at most $\log\frac1\tau$. If the cost is not positive, we do not change $F$. If all costs that occur are bounded and if the added nodes are not too dense, then only $O(\log n)$ nodes are added, and $h_n(y)=O(\log n)$. We formulate this as a \emph{hitting property} of the set, which does not contain the numbers $n$ and $\tau$ (Section~\ref{s:red}). On the real line we can take the Brownian motion. Its hitting distribution on $F$ lives on the two neighbours of $y$ in $F$; these are the reference points of \cite{AN}.
+
+In general, let $L$ be the generator of the trace of the planar Brownian motion on the outer boundary $\Gamma$, up to the sign. For $X\in\Gamma$ the harmonic extension of $\log\abs{\cdot-X}$ to the unbounded component of the complement is $\log\abs{\cdot-X}-g$, where $g$ is the Green function. So $\log\abs{Z_t-X}$ is a supermartingale for this process, for all $X$ at the same time. But the process does not hit points. We change its kernel in three different ways.
+
+\emph{Smooth curves.} The drift of $\log\abs{Z_t-X}$ is at most a negative constant. We add a small multiple of a kernel of the form $\abs{z-w}^{-1-\beta}$ with $\beta>1$. The new process hits points, and near $X$ the new drift has the right sign (Section~\ref{s:curves}).
+
+\emph{Cantor sets.} Here the planar Brownian motion defines a pure jump process on $K$. With respect to the equilibrium measure we have exactly $L\log\abs{\cdot-X}=1-\delta_X$. We show that $-L^{1+s}$ is the generator of a Markov process if $s>0$ is small. This process hits points, and
+\[
+-L^{1+s}\log\abs{\cdot-X}=L^s\delta_X=-k_X<0\quad\text{outside }X,
+\]
+where $k_X$ is the jump kernel of the generator $-L^s$ (Section~\ref{s:cantor}).
+
+\emph{Plane graphs.} At a re-entrant corner or at a branch point the harmonic measure can be small, and the drift of the trace is too weak. We use a diffusion along the edges together with jumps. The diffusion gives a good sign for the points $X$ near $z$ on the edge of $z$, and it can give a wrong sign for points on other edges. We compensate the wrong signs exactly by an additional kernel, which is obtained by applying $L$ to a suitable function. The gain that remains is concentrated on the edge of $z$. This is less than the hitting property, and the sum of the costs has to be estimated in a different way (Section~\ref{s:graphs}).
+
+\subsection{Open questions}\label{s:open}
+(a) Does $\Lambda_n$ grow at most polynomially for every uniformly perfect set $K\subset\C$? The best bound that we know is $\exp(C\log^4n)$ \cite{PS}. We do not know the answer for quasicircles, for Lipschitz graphs, and for piecewise smooth curves with a cusp. (b) Which sets have the hitting property? (c) Do the results hold for $\tau$-Leja sequences with points inside the outer boundary? This is known for the disc \cite{PL} and for convex polygons \cite{PS}. (d) What are the right exponents?
+\section{Hitting distributions as reference measures}\label{s:red}
+
+\subsection{Notation}\label{s:not}
+$D(a,r)$ and $\Dc(a,r)$ are the open and the closed disc, $\ell=\log\frac1\tau$, $\norm\cdot$ is the maximum norm on $K$, and
+\begin{equation}\label{fX}
+f_X(z)=\log\abs{z-X}\qquad(X,z\in\C).
+\end{equation}
+For an open set $W\subset\Chat$ with nonpolar complement, $G_W(\cdot,q)$ is the Green function with pole $q$, normalized by $G_W(\zeta,q)=-\log\abs{\zeta-q}+O(1)$ as $\zeta\to q\ne\infty$ and $G_W(\zeta,\infty)=\log\abs\zeta+O(1)$ as $\zeta\to\infty$, and $\omega_q^W$ is the harmonic measure at $q\in W$, that is, the law of the point at which a Brownian motion that starts at $q$ leaves $W$.
+
+In this section $K$ is a compact set with \eqref{hold}, $\Gamma$ is a compact set that contains the outer boundary of $K$, $\diam(K\cup\Gamma)\le1$, and $(x_j)$ is a $\tau$-Leja sequence of $K$ with $x_j\in\Gamma$ for $j\ge1$. The point $x_0\in K$ is arbitrary. By the Bernstein--Walsh inequality $\abs{p}\le\norm p\,e^{m\,g_K}$ on $\C$ for all polynomials $p$ of degree at most $m$. So for all $m\ge0$
+\begin{equation}\label{h}
+h_m:=\log\norm{w_m}+m\,g_K-\log\abs{w_m}\ge0\quad\text{on }\C,\qquad h_m(x_m)\le\ell\quad(m\ge1).
+\end{equation}
+
+\begin{lemma}\label{l:sep}
+Let $n\ge1$ and $0<\eta\le\frac12$ be such that $n\,g_K(z)\le1$ if $\dist(z,K)\le2\eta$. Let $0\le m\le n$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\abs{w_m}\le e\norm{w_m}$ on $\{\dist(\cdot,K)\le2\eta\}$.
+\item Let $x\in K$ and $\abs{w_m(x)}\ge\sigma\norm{w_m}$ with $0<\sigma\le1$. Then $\abs{x-x_i}\ge\sigma\eta/e$ for $i<m$, and $\abs{w_m(z)}\ge\frac\sigma2\norm{w_m}$ if $\abs{z-x}\le\frac{\sigma\eta}{2e}$.
+\end{enumerate}
+In particular, $\abs{x_i-x_k}\ge\tau\eta/e$ for $0\le i<k\le n$.
+\end{lemma}
+\begin{proof}
+(a) is the Bernstein--Walsh inequality. By (a) and Cauchy's estimate $\abs{w_m'}\le\frac e\eta\norm{w_m}$ on $\{\dist(\cdot,K)\le\eta\}$. Integration along the segments $[x,z]$ and, if $\abs{x-x_i}\le\eta$, $[x,x_i]$ gives (b), since $w_m(x_i)=0$. The last claim is (b) for $m=k$, $x=x_k$ and $\sigma=\tau$.
+\end{proof}
+
+By \eqref{hold} we can take $\eta=c\,n^{-1/b}$ with some $c>0$ that depends on $A$ and $b$. So the nodes $x_0,\dots,x_n$ have mutual distances at least $c\,\tau\,n^{-1/b}$.
+
+\subsection{The reduction}\label{s:reduc}
+Let $Z=(Z_t)_{t\ge0}$ be a strong Markov process with values in $\Gamma$ and with right-continuous paths. $\P_y$ and $\E_y$ refer to the process that starts at $y$. Let $T_b=\inf\{t\ge0:Z_t=b\}$ be the hitting time of $b\in\Gamma$, and $T_F=\min_{b\in F}T_b$ for finite sets $F\subset\Gamma$. For $F\ne\emptyset$, $X\in\Gamma\setminus F$ and $y\in\Gamma\setminus\{X\}$ we define the \emph{cost} of $X$ by
+\begin{equation}\label{cost}
+\co_F(X,y)=\E_y f_X(Z_{T_F})-f_X(y),
+\end{equation}
+provided that $T_F<\infty$ almost surely.
+
+\begin{lemma}\label{l:red}
+Let $N\ge1$, let $y$ and $M$ be points of $\Gamma$ that are different from $x_1,\dots,x_{N-1}$, and let $S\subset\{1,\dots,N-1\}$. Let $F_N=\{M\}$ and, for $i=N-1,\dots,1$,
+\[
+F_i=F_{i+1}\cup\{x_i\}\ \text{ if }i\in S,\qquad F_i=F_{i+1}\ \text{ if }i\notin S .
+\]
+Suppose that $Z$, started at $y$, hits every point of $F_1$ almost surely. Then
+\begin{equation}\label{red}
+\log\norm{w_N}-\sum_{1\le i<N}\log\abs{y-x_i}\le h_N(M)+\sum_{1\le i<N}\co_{F_{i+1}}(x_i,y)+\ell\sum_{i\in S}\P_y(T_{x_i}<T_{F_{i+1}}) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We may assume that $M\ne x_0$, since $h_N(x_0)=\infty$. Let $\pi_i$ be the law of $Z_{T_{F_i}}$ under $\P_y$. This is a probability measure on $F_i\subset\{M,x_i,\dots,x_{N-1}\}$, and $h_i$ is finite on this set. Since $g_K\ge0$, we have $h_{i+1}-h_i\ge\log\norm{w_{i+1}}-\log\norm{w_i}-f_{x_i}$. We integrate this over $\pi_{i+1}$ and use \eqref{cost}:
+\[
+\log\norm{w_{i+1}}-\log\norm{w_i}-f_{x_i}(y)\le\int(h_{i+1}-h_i)\,d\pi_{i+1}+\co_{F_{i+1}}(x_i,y) .
+\]
+Summation over $1\le i<N$ gives
+\[
+\log\frac{\norm{w_N}}{\norm{w_1}}-\sum_{1\le i<N}\log\abs{y-x_i}\le\int h_N\,d\pi_N-\int h_1\,d\pi_1+\sum_{1\le i<N}\Bigl(\int h_i\,d(\pi_i-\pi_{i+1})+\co_{F_{i+1}}(x_i,y)\Bigr).
+\]
+Here $\pi_N$ is the unit mass at $M$, $h_1\ge0$, and $\norm{w_1}\le1$. If $i\notin S$, then $\pi_i=\pi_{i+1}$. Let $i\in S$. Then $T_{F_i}=\min(T_{F_{i+1}},T_{x_i})$. So $\pi_i(\{b\})\le\pi_{i+1}(\{b\})$ for $b\in F_{i+1}$, and $\pi_i(\{x_i\})=\P_y(T_{x_i}<T_{F_{i+1}})$. As $h_i\ge0$ and $h_i(x_i)\le\ell$, the integral of $h_i$ over $\pi_i-\pi_{i+1}$ is at most $\ell\,\P_y(T_{x_i}<T_{F_{i+1}})$.
+\end{proof}
+
+So the later nodes are the reference points for the node $x_i$. The condition \eqref{leja} is used only through \eqref{h} and Lemma~\ref{l:sep}.
+
+\begin{lemma}\label{l:count}
+Let $y,M,x_1,\dots,x_{N-1}$ be points of $\C$ with $y\ne x_i$ for all $i$, let $S\subset\{1,\dots,N-1\}$, and let the sets $F_i$ be defined as in Lemma~\textup{\ref{l:red}}. Suppose that $\abs{y-M}\le1$ and that $t_i:=\abs{y-x_i}\le1$ for $i\in S$. Let $r_i=\dist(x_i,F_{i+1})$ for $i\in S$, $D=\min\{1,\min_{i\in S}t_i\}$ and $C'\ge1$. Then
+\[
+\sum_{i\in S,\ t_i\le C'r_i}\Bigl(1+\log^+\frac{r_i}{t_i}\Bigr)\le C\Bigl(1+\log\frac1D\Bigr) ,
+\]
+where $C$ depends only on $C'$.
+\end{lemma}
+\begin{proof}
+Let $S'$ be the set of all $i\in S$ with $t_i\le C'r_i$. Let $i<k$ be in $S'$. Then $x_k\in F_{i+1}$, and so $\abs{x_i-x_k}\ge r_i\ge t_i/C'$. Hence, for every $m\ge0$, the points $x_i$ with $i\in S'$ and $2^{-m-1}<t_i\le2^{-m}$ have mutual distances at least $2^{-m-1}/C'$, and their number is at most $(1+4C')^2$. Since $D\le t_i\le1$, $S'$ has at most $(1+4C')^2(1+\log_2\frac1D)$ elements.
+
+Let $R_i=\dist(y,F_i)$. Then $R_1\le R_2\le\dots\le R_N\le1$, and $R_1\ge\min\{D,R_N\}$. If $i\in S$ and $r_i>2t_i$, then $R_{i+1}\ge r_i-t_i>\frac12r_i>t_i$, so that $R_i=t_i$ and $\log\frac{r_i}{t_i}\le\log2+\log\frac{R_{i+1}}{R_i}$. If this happens for some $i$, then $R_N>0$. Therefore the sum of $\log^+\frac{r_i}{t_i}$ over $i\in S'$ is at most $\abs{S'}\log2+\log\frac1D$.
+\end{proof}
+
+\subsection{The hitting property}\label{s:H}
+
+\begin{definition}\label{d:H}
+A compact set $\Gamma\subset\C$ has the \emph{hitting property} if there are a number $C_0\ge1$ and a strong Markov process $Z$ on $\Gamma$ with right-continuous paths such that $T_b<\infty$ almost surely under $\P_y$ for all $y,b\in\Gamma$, and such that for all nonempty finite sets $F\subset\Gamma$, all $X\in\Gamma\setminus F$ and all $y\in\Gamma\setminus\{X\}$
+\begin{align}
+\E_y\log\abs{Z_{T_F}-X}&\le\log\abs{y-X}&&\text{if }C_0\dist(X,F)\le\abs{y-X},\label{H1}\\
+\E_y\log\abs{Z_{T_F}-X}&\le\log\max\{\abs{y-X},\dist(X,F)\}+C_0&&\text{in all cases}.\label{H2}
+\end{align}
+\end{definition}
+
+\begin{theorem}\label{t:H}
+Suppose that $\Gamma$ has the hitting property. Let $n\ge1$, $y\in\Gamma\setminus\{x_1,\dots,x_{n-1}\}$ and $D=\min\{1,\abs{y-x_1},\dots,\abs{y-x_{n-1}}\}$. Then
+\[
+\prod_{1\le i<n}\abs{y-x_i}\ge\Bigl(\frac D2\Bigr)^{C(1+\ell)}\norm{w_n} ,
+\]
+where $C$ depends only on the constant $C_0$ of $\Gamma$.
+\end{theorem}
+\begin{proof}
+By the maximum principle there is a point $M$ on the outer boundary of $K$ with $\abs{w_n(M)}=\norm{w_n}$. If $y=M$, the product is at least $\abs{w_n(M)}$, because $\abs{M-x_0}\le1$. Let $y\ne M$. We define $S$ and the sets $F_i$ of Lemma~\ref{l:red} recursively, for $i=n-1,\dots,1$, by the rule
+\[
+i\in S\quad\Longleftrightarrow\quad c_i:=\co_{F_{i+1}}(x_i,y)>0 .
+\]
+Let $t_i$ and $r_i$ be as in Lemma~\ref{l:count}. By \eqref{H1} and \eqref{H2}
+\[
+t_i<C_0r_i,\qquad c_i\le C_0+\log^+\frac{r_i}{t_i}\qquad(i\in S).
+\]
+We have $h_n(M)=0$ and $c_i\le0$ for $i\notin S$. So by Lemma~\ref{l:red} and Lemma~\ref{l:count} with $C'=C_0$
+\[
+\log\norm{w_n}-\sum_{1\le i<n}\log\abs{y-x_i}\le\sum_{i\in S}\Bigl(C_0+\ell+\log^+\frac{r_i}{t_i}\Bigr)\le C(1+\ell)\log\frac2D .\qedhere
+\]
+\end{proof}
+
+\subsection{From products to Lebesgue constants}\label{s:end}
+
+\begin{lemma}\label{l:end}
+Let $\Gamma$ be uniformly perfect, and suppose that there is $A_1\ge1$ such that for all $n\ge2$ and $y\in\Gamma\setminus\{x_1,\dots,x_{n-1}\}$
+\begin{equation}\label{prod}
+\prod_{1\le i<n}\abs{y-x_i}\ge\Bigl(\frac{D_n(y)}n\Bigr)^{A_1}\norm{w_n},\qquad D_n(y)=\min\{1,\abs{y-x_1},\dots,\abs{y-x_{n-1}}\}.
+\end{equation}
+Then \eqref{main} holds for all $n\ge2$ with a constant $C$ that depends only on $A_1$, $\tau$, $K$ and $\Gamma$.
+\end{lemma}
+\begin{proof}
+Let $\eta=c\,n^{-1/b}$ be as in Lemma~\ref{l:sep} and $\delta=\tau\eta/e$. The nodes $x_0,\dots,x_n$ have mutual distances at least $\delta$.
+
+\emph{The case $k\ge1$.} Let $\varepsilon=\delta/(2n)$. There is $y\in\Gamma$ with $c\,\varepsilon\le\abs{y-x_k}\le\varepsilon$. For $i\ne k$ we have $\abs{y-x_i}\le(1+\frac1{2n})\abs{x_k-x_i}$ and $\abs{y-x_i}\ge\frac\delta2\ge\varepsilon$. So $D_n(y)\ge c\,\varepsilon$ and
+\[
+\Bigl(\frac{c\,\varepsilon}n\Bigr)^{A_1}\norm{w_n}\le\prod_{1\le i<n}\abs{y-x_i}\le2\varepsilon\prod_{1\le i<n,\,i\ne k}\abs{x_k-x_i}\le\frac{\abs{w_n'(x_k)}}{\abs{x_k-x_0}}\le\frac{\abs{w_n'(x_k)}}\delta .
+\]
+
+\emph{The case $k=0$.} We have $\abs{w_n'(x_0)}=\prod_{1\le i<n}\abs{x_0-x_i}$. If $x_0\in\Gamma$, we use \eqref{prod} for $y=x_0$ and $D_n(x_0)\ge\delta$. Let $x_0\notin\Gamma$. Then $x_0$ lies in a bounded component $W$ of $\C\setminus\Gamma$, because $\Gamma$ contains the outer boundary of $K$. Let $\omega=\omega_{x_0}^W$. All points of $\Gamma$ are regular for the Dirichlet problem, and so $\int\log\abs{\zeta-X}\,d\omega(\zeta)=\log\abs{x_0-X}$ for $X\in\Gamma$. Therefore
+\[
+\log\abs{w_n'(x_0)}=\int\sum_{1\le i<n}\log\abs{\zeta-x_i}\,d\omega(\zeta)\ge\log\norm{w_n}-A_1\int\log\frac n{D_n(\zeta)}\,d\omega(\zeta).
+\]
+Since $\Gamma$ is uniformly perfect, there are $C,\beta>0$ with $\omega(D(X,s))\le C(s/\abs{x_0-X})^\beta$ for $X\in\Gamma$ and $s>0$: a Brownian motion that starts at $x_0$ crosses each of the annuli $\{2^ks<\abs{\zeta-X}<2^{k+1}s\}$ with $2^{k+1}s\le\abs{x_0-X}$ without meeting $\Gamma$ with a probability at most $1-c$. Hence $\omega(\{D_n<s\})\le Cn(s/\delta)^\beta$, and the last integral is at most $C\log(n/\delta)$.
+
+\emph{The Lebesgue constant.} We have $\abs{w_n/(\cdot-x_k)}\le\frac e\eta\norm{w_n}$ on $K$: this is clear outside $D(x_k,\eta)$, and in $D(x_k,\eta)$ it follows from Lemma~\ref{l:sep}(a) and the maximum principle. So $\Lambda_n\le n\,\frac e\eta\max_{k<n}\norm{w_n}/\abs{w_n'(x_k)}$.
+
+\emph{The norm.} Let $\mu_K$ be the equilibrium measure of $K$. It lives on the outer boundary of $K$, and $\int\log\abs{y-x}\,d\mu_K(y)=\log\capa K$ for $x\in K$, because $K$ is regular by \eqref{hold}. We integrate the logarithm of \eqref{prod} and get
+\[
+(n-1)\log\capa K=\int\sum_{1\le i<n}\log\abs{y-x_i}\,d\mu_K(y)\ge\log\norm{w_n}-A_1\int\log\frac n{D_n(y)}\,d\mu_K(y).
+\]
+For $x\in K$ and $0<s\le\frac12$ the mean value of $g_K$ on $\{\abs{z-x}=2s\}$ is $\int_0^{2s}\mu_K(D(x,t))\frac{dt}t\ge\mu_K(D(x,s))\log2$. So $\mu_K(D(x,s))\le Cs^b$ by \eqref{hold}, $\mu_K(\{D_n<s\})\le Cns^b$, and the last integral is at most $C\log n$.
+\end{proof}
+
+Theorem~\ref{t:H} gives \eqref{prod} with $A_1=C(1+\ell)$. So we have proved the following criterion.
+
+\begin{corollary}\label{c:H}
+Let $K$ be a compact set with \eqref{hold} whose outer boundary is contained in a uniformly perfect compact set $\Gamma$ with the hitting property. Then \eqref{main} holds for all $n\ge2$ and for all $\tau$-Leja sequences $(x_j)$ of $K$ with $x_j\in\Gamma$ for $j\ge1$, where $C$ depends only on $K$, $\Gamma$ and $\tau$.
+\end{corollary}
+
+The assumption $\diam(K\cup\Gamma)\le1$ is not needed here, since dilations preserve $\tau$-Leja sequences and the numbers $\Lambda_n$, they change the quotients $\abs{w_n'(x_k)}/\norm{w_n}$ by a constant factor, and they do not change $\norm{w_n}/(\capa K)^n$.
+
+\subsection{A supermartingale condition}\label{s:Se}
+The hitting property follows from the following condition: there is $\varepsilon\in(0,1]$ such that for all $X\in\Gamma$ and $y\in\Gamma\setminus\{X\}$
+\begin{equation}\label{Se}
+\E_y\abs{Z_S-X}^\varepsilon\le\abs{y-X}^\varepsilon\qquad\text{for all stopping times }S\le T_X .
+\end{equation}
+
+\begin{proposition}\label{p:Se}
+Let $Z$ be a strong Markov process on $\Gamma$ with right-continuous paths such that $T_b<\infty$ almost surely under $\P_y$ for all $y,b\in\Gamma$, and such that \eqref{Se} holds. Then $\Gamma$ has the hitting property, with a constant $C_0$ that depends only on $\varepsilon$.
+\end{proposition}
+\begin{proof}
+Let $F$, $X$ and $y$ be as in Definition~\ref{d:H}, $T=T_F$ and $r=\dist(X,F)=\abs{X-p}$ with $p\in F$. Since $T\le T_p$, \eqref{Se} for the point $p$ gives $\E_w\abs{Z_T-p}^\varepsilon\le\abs{w-p}^\varepsilon$ for all $w\in\Gamma$. As $\varepsilon\le1$, we get $\E_w\abs{Z_T-X}^\varepsilon\le(\abs{w-X}+r)^\varepsilon+r^\varepsilon\le3\max\{\abs{w-X},r\}^\varepsilon$, and by Jensen's inequality
+\begin{equation}\label{Se1}
+\E_wf_X(Z_T)\le\log\max\{\abs{w-X},r\}+\frac{\log3}\varepsilon\qquad(w\in\Gamma).
+\end{equation}
+This is \eqref{H2}. Let $t=\abs{y-X}\ge r$, let $\sigma$ be the first time with $\abs{Z_\sigma-X}\le r$, and let $a=\P_y(\sigma<T)$. By the strong Markov property and \eqref{Se1}, the contribution of $\{\sigma<T\}$ to $\E_yf_X(Z_T)$ is at most $a(\log r+\frac{\log3}\varepsilon)$. The time $S=\min\{\sigma,T\}$ is at most $T_X$. So $\E_y[\abs{Z_T-X}^\varepsilon;\,\sigma\ge T]\le t^\varepsilon$, and by Jensen's inequality on this event
+\[
+\E_y[f_X(Z_T);\,\sigma\ge T]\le(1-a)\log t+\frac{1-a}\varepsilon\log\frac1{1-a}\le(1-a)\log t+\frac a\varepsilon .
+\]
+Together, $\E_yf_X(Z_T)\le\log t+a\bigl(\frac{1+\log3}\varepsilon-\log\frac tr\bigr)$. This is at most $\log t$ if $t\ge C_0r$ with $C_0=\exp\frac{1+\log3}\varepsilon$.
+\end{proof}
+
+\begin{remark}\label{r:line}
+Condition \eqref{Se} holds with $\varepsilon=1$ for the Brownian motion on a line segment with reflection at the end points: up to the time $T_X$ the process stays on one side of $X$, and the reflection only decreases $\abs{Z_t-X}$. It also holds with $\varepsilon=1$ for the Brownian motion on a circle, since $\abs{e^{i\vartheta}-1}=2\sin\frac\vartheta2$ is concave on $[0,2\pi]$. So Corollary~\ref{c:H} and Proposition~\ref{p:Se} contain the theorem of Andrievskii and Nazarov for sets on the real line, without their explicit exponents, and its analogue for sets on a circle.
+\end{remark}
+
+\subsection{The Key Lemma}\label{s:key}
+For $q\ge1$ and points $x_0,\dots,x_q$ of the plane with $x_j\ne x_0$ for $j\ge1$, Andrievskii and Nazarov \cite{AN} consider the quotient
+\begin{equation}\label{Itau}
+I_\tau(x_0,\dots,x_q)=\min_{0=n_0<n_1<\dots<n_m=q}\ \tau^{-m}\,\frac{\prod_{l=0}^{m-1}\prod_{n_l\le j<n_{l+1}}\abs{x_{n_{l+1}}-x_j}}{\prod_{j=1}^q\abs{x_0-x_j}} .
+\end{equation}
+Their Key Lemma is a bound for $I_\tau$ by a power of $D/\Delta$, where $\Delta\le\abs{x_j-x_0}\le D$ for the points on the real line. It fails for points of the closed unit disc \cite{PC}. It holds, with other constants, on all sets with the hitting property.
+
+\begin{corollary}\label{c:key}
+Let $\Gamma$ be a compact set without isolated points that has the hitting property. There is a constant $C$, depending only on the constant $C_0$ of $\Gamma$, such that
+\[
+I_\tau(x_0,\dots,x_q)\le\Bigl(\frac{eD}\Delta\Bigr)^{C(1+\log\frac1\tau)}
+\]
+for all $0<\tau\le1$, $q\ge1$, $0<\Delta\le D$ and all pairwise distinct points $x_0,\dots,x_q\in\Gamma$ with $\abs{x_j-x_0}\le D$ for $1\le j\le q$ and $\abs{x_j-x_0}\ge\Delta$ for $1\le j<q$.
+\end{corollary}
+\begin{proof}
+The hitting property is invariant under dilations, with the same constant $C_0$. So we may assume that $D=1$. We define $S\subset\{1,\dots,q-1\}$ and the sets $F_i$ as in the proof of Theorem~\ref{t:H}, for $N=q$, $y=x_0$ and $M=x_q$. Let $Z$ start at $x_0$, and let $\rho_j=Z_{T_{F_{j+1}}}$ for $0\le j<q$. For $1\le i<q$, $\rho_{i-1}$ is equal to $\rho_i$ or to $x_i$, and the second case is possible only for $i\in S$. Let $n_1<\dots<n_m=q$ be the indices $i<q$ with $\rho_{i-1}=x_i$, together with $q$, and $n_0=0$. Then $\rho_j=x_{n_{l+1}}$ for $n_l\le j<n_{l+1}$. So for every path of $Z$
+\[
+\log I_\tau(x_0,\dots,x_q)\le m\,\ell+\log\frac{\abs{\rho_0-x_0}}{\abs{x_q-x_0}}+\sum_{1\le j<q}\log\frac{\abs{\rho_j-x_j}}{\abs{x_0-x_j}} .
+\]
+We take the expectation. Since $m\le1+\abs S$, the right side is at most
+\[
+\ell+\E_{x_0}\log\frac{\abs{\rho_0-x_0}}{\abs{x_q-x_0}}+\sum_{i\in S}\Bigl(C_0+\ell+\log^+\frac{r_i}{t_i}\Bigr),
+\]
+and the last sum is at most $C(1+\ell)\log\frac e\Delta$ by Lemma~\ref{l:count} with $C'=C_0$. Let $h=\abs{x_q-x_0}$. If $h\ge\Delta$, the expectation is at most $\log\frac1\Delta$. Let $h<\Delta$. There is a point $X\in\Gamma$ with $0<\abs{X-x_0}\le\frac h2$. All points of $F_1$ have a distance at least $\frac h2$ from $X$, and $\abs{X-x_q}\le\frac{3h}2$. So $\abs{\rho_0-x_0}\le2\abs{\rho_0-X}$, and \eqref{H2} gives $\E_{x_0}\log\abs{\rho_0-x_0}\le\log(3h)+C_0$.
+\end{proof}
+
+The points $x_1,\dots,x_q$ do not have to be separated from each other. As in \cite{AN}, polynomial bounds for $\Lambda_n$ can also be derived from this corollary.
+
+\section{Smooth curves}\label{s:curves}
+
+\begin{theorem}\label{t:C1a}
+Let $\Gamma$ be a finite union of pairwise disjoint Jordan curves of class $C^{1,\alpha}$, $0<\alpha<1$, none of which lies inside another one. Then there are $\varepsilon\in(0,1]$ and a process $Z$ on $\Gamma$ as in Proposition~\textup{\ref{p:Se}}. In particular, $\Gamma$ has the hitting property.
+\end{theorem}
+
+Theorem~\ref{t:smooth} follows from this and Corollary~\ref{c:H}. To see this, let the outer boundary $F$ of $K$ be contained in a finite union of pairwise disjoint curves and arcs of class $C^{1,\alpha}$. We omit the components of this union that do not meet $F$. If one of the remaining curves is not contained in $F$, we remove a small open arc of it that does not meet $F$. Now the inside of every remaining curve does not meet $F$. Finally, every $C^{1,\alpha}$ arc is a part of a $C^{1,\alpha}$ Jordan curve in a small neighbourhood of the arc. So $F$ is contained in a set $\Gamma$ as in Theorem~\ref{t:C1a}, and $\Gamma$ is uniformly perfect.
+
+In this section $C$ and $c$ denote positive constants that depend only on $\Gamma$ and $\alpha$ and on the numbers that are fixed below. Let $\Omega$ be the unbounded component of $\C\setminus\Gamma$, and let $g$ be its Green function with pole at $\infty$. The other components of $\C\setminus\Gamma$ are the interiors of the curves, and all points of $\Gamma$ lie on $\partial\Omega$. We use the arc length $\abs{dw}$ on $\Gamma$. If $z$ and $w$ are on the same curve, let $\abs{z-w}_\Gamma$ be the length of the shorter arc between them; it is comparable to $\abs{z-w}$.
+
+\subsection{The generator}\label{s:genC}
+For functions $f$ on $\Gamma$ let $Hf$ be the bounded harmonic extension to $\C\setminus\Gamma$, and let $A_1f(z)$ be the sum of the two normal derivatives of $Hf$ at $z\in\Gamma$, both in the direction from $\Gamma$ into the complement. Then $A_1f(z)=\mathrm{p.v.}\int_\Gamma(f(w)-f(z))\,k_1(z,w)\,\abs{dw}$ with $k_1=\sum_D\frac1{2\pi}\partial_n\partial_{n'}G_D$, where we sum over the components $D$ whose boundary contains $z$ and $w$. This holds for all bounded $f$ that are of class $C^{1,\alpha'}$ near $z$ for some $\alpha'>0$, and also if $f$ has integrable singularities at other points. By the theorem of Kellogg and Warschawski \cite[Section~3.3]{PomB}, conformal maps of the components are of class $C^{1,\alpha}$ up to the boundary, with a derivative different from $0$. It follows that $k_1$ is symmetric and continuous outside the diagonal, that $k_1\ge c$, and that
+\begin{equation}\label{k1}
+k_1(z,w)=\frac2{\pi\abs{z-w}^2}\bigl(1+O(\abs{z-w}^\alpha)\bigr)\qquad\text{as }\abs{z-w}\to0 .
+\end{equation}
+If $\Gamma$ has several components, we compare $\Omega$ with the exterior of one curve; the difference of the kernels on this curve is bounded. For $X\in\Gamma$ the extension of $f_X$ is $f_X$ inside the curves and $f_X-g$ in $\Omega$. The normal derivatives of $f_X$ on the two sides cancel, and Hopf's lemma gives
+\begin{equation}\label{A1f}
+A_1f_X(z)=-\partial_ng(z)\le-c\qquad(z,X\in\Gamma,\ z\ne X).
+\end{equation}
+
+We fix $\beta$ with $1<\beta<1+\alpha$ and a small number $l_0>0$, and we put
+\[
+k_2(z,w)=\abs{z-w}_\Gamma^{-1-\beta}\ \text{ if $z,w$ are on the same curve and }\abs{z-w}_\Gamma<l_0,\qquad k_2(z,w)=0\ \text{ otherwise},
+\]
+and $A_2f(z)=\mathrm{p.v.}\int_\Gamma(f(w)-f(z))\,k_2(z,w)\,\abs{dw}$.
+
+\begin{lemma}\label{l:A2}
+There are $c_1,c>0$ such that $A_2f_X(z)\le-c\,\abs{z-X}^{-\beta}$ if $0<\abs{z-X}\le c_1$, and $\abs{A_2f_X(z)}\le C$ if $\abs{z-X}>c_1$.
+\end{lemma}
+\begin{proof}
+On the real line we have for $s\ne0$
+\begin{equation}\label{line}
+\mathrm{p.v.}\int_\R\log\Bigl|\frac ts\Bigr|\,\frac{dt}{\abs{t-s}^{1+\beta}}=-\frac{c_\beta}{\abs s^\beta},\qquad c_\beta=\int_0^1\log\frac1t\,\bigl(1-t^{\beta-1}\bigr)\bigl((1-t)^{-1-\beta}+(1+t)^{-1-\beta}\bigr)\,dt>0 .
+\end{equation}
+Indeed, let $s=1$ and substitute $t\mapsto1/t$ in the part $\abs t>1$. The integral for $c_\beta$ converges because $\beta<2$.
+
+Let $X=\gamma(0)$ and $z=\gamma(s)$, where $\gamma$ is the parametrization of the curve by the arc length and $\abs s$ is small. Then $\log\abs{\gamma(t)-X}=\log\abs t+h(t)$ with $h=\log\abs q$ and $q(t)=\int_0^1\gamma'(ut)\,du$. We have $q'(t)=(\gamma'(t)-q(t))/t$. This gives for small $\abs t$
+\[
+\abs{h(t)}\le C\abs t^\alpha,\qquad\abs{h'(t)-h'(t')}\le C\abs t^{-1}\abs{t-t'}^\alpha\quad\text{if }\abs{t-t'}\le\tfrac12\abs t .
+\]
+Hence the contribution of $h$ to $A_2f_X(z)$ is at most
+\[
+C\abs s^{-1}\int_0^{\abs s/2}u^{\alpha-\beta}\,du+C\int_{\abs s/2}^{l_0}u^{\alpha-1-\beta}\,du\le C\abs s^{\alpha-\beta}
+\]
+in absolute value, where we used $\alpha<\beta<1+\alpha$. The contribution of $\log\abs t$ is given by \eqref{line} up to an error $O(1+\log\frac1{\abs s})$, which comes from the restriction to $\abs{t-s}<l_0$. So $A_2f_X(z)\le-c_\beta\abs s^{-\beta}+C\abs s^{\alpha-\beta}+C(1+\log\frac1{\abs s})$, and this proves the first claim. If $\abs{z-X}>c_1$, then $f_X$ is of class $C^{1,\alpha}$ in a neighbourhood of $z$ of fixed size, with uniform bounds, and it has at most a logarithmic singularity at $X$. This gives the second claim.
+\end{proof}
+
+Let $k=k_1+\varkappa k_2$ and $A=A_1+\varkappa A_2$ with a number $\varkappa\in(0,1)$.
+
+\begin{lemma}\label{l:AC}
+If $\varkappa>0$ is small enough, depending only on $\Gamma$, $\alpha$ and $\beta$, there are constants $c_2>0$ and $\varepsilon\in(0,\frac12]$ such that for all $z,w,X\in\Gamma$ with $z\ne w$ and $z\ne X$
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $k(z,w)\asymp\abs{z-w}^{-1-\beta}$,
+\item $Af_X(z)\le-c_2\abs{z-X}^{-\beta}$,
+\item $Av_X(z)\le0$ for the function $v_X=\abs{\cdot-X}^\varepsilon$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Near the diagonal this follows from \eqref{k1} and $\beta>1$, and elsewhere from $k_1\ge c$. (b) By \eqref{A1f} and Lemma~\ref{l:A2}, $Af_X(z)\le-c+C\varkappa$ if $\abs{z-X}>c_1$, and $Af_X(z)\le-c-c\,\varkappa\abs{z-X}^{-\beta}$ otherwise. (c) Now $\varkappa$ is fixed. Let $r=\abs{z-X}$ and $l=f_X-f_X(z)$. We have $e^x-1\le x+x^2(1+e^x)$ for $x\in\R$, and so
+\[
+Av_X(z)=r^\varepsilon\,\mathrm{p.v.}\!\int_\Gamma(e^{\varepsilon l(w)}-1)\,k(z,w)\,\abs{dw}\le r^\varepsilon\Bigl(\varepsilon\,Af_X(z)+\varepsilon^2\int_\Gamma l^2(1+e^{\varepsilon l})\,k(z,w)\,\abs{dw}\Bigr).
+\]
+For $\abs{w-z}\le\frac r2$ we have $\abs l\le2\abs{w-z}/r$, for $\abs{w-z}>\frac r2$ we have $l\le\log(3\abs{w-z}/r)$, and $l<0$ only if $\abs{w-X}<r$. With (a) it follows that the last integral is at most $Cr^{-\beta}$ for all $\varepsilon\le\frac12$; near $X$ we use that $\int_{\abs{w-X}<r}\log^2\frac r{\abs{w-X}}\,\abs{dw}\le Cr$. By (b), $Av_X(z)\le\varepsilon r^{\varepsilon-\beta}(-c_2+C\varepsilon)\le0$ for small $\varepsilon$.
+\end{proof}
+
+\subsection{The process}\label{s:procC}
+Let $k$, $A$ and $\varepsilon$ be as in Lemma~\ref{l:AC}, and let
+\[
+\cE(f,\varphi)=\frac12\int_\Gamma\int_\Gamma(f(z)-f(w))(\varphi(z)-\varphi(w))\,k(z,w)\,\abs{dz}\,\abs{dw},\qquad\cF=\{f\in L^2(\Gamma):\cE(f,f)<\infty\}.
+\]
+$\Gamma$ is a closed set of dimension $1$ in the sense of \cite{CK}, and $k$ is comparable to $\abs{z-w}^{-1-\beta}$ with $1<\beta<2$. By a theorem of Chen and Kumagai \cite[Theorem~1.1]{CK}, $(\cE,\cF)$ is a regular Dirichlet form on $L^2(\Gamma)$ whose symmetric Hunt process $Z$ can start at every point of $\Gamma$ and has a continuous transition density $q_t(z,w)$ that is comparable to $\min\{t^{-1/\beta},t\,\abs{z-w}^{-1-\beta}\}$ for $0<t\le1$. Since $\cE(1,\cdot)=0$, $Z$ is conservative.
+
+\begin{lemma}\label{l:hitC}
+Let $X\in\Gamma$. Let $\sigma_h$ be the hitting time of $\Gamma\cap\Dc(X,h)$. Then $\sigma_h\uparrow T_X$ as $h\downarrow0$, $\P_z$-almost surely for all $z\in\Gamma$, and $T_X<\infty$ $\P_z$-almost surely.
+\end{lemma}
+\begin{proof}
+We may assume that $z\ne X$. The function $u(z,w)=\int_0^\infty e^{-t}q_t(z,w)\,dt$ is continuous and positive on $\Gamma\times\Gamma$, because $\beta>1$. Let $B_h=\Gamma\cap\Dc(X,h)$. By the strong Markov property $\int_{B_h}u(z,w)\abs{dw}=\E_z[e^{-\sigma_h}\int_{B_h}u(Z_{\sigma_h},w)\abs{dw}]$. We divide by the supremum of $\int_{B_h}u(z',w)\abs{dw}$ over $z'\in B_h$ and let $h\to0$. The limit $\sigma_0$ of $\sigma_h$ satisfies $\E_ze^{-\sigma_0}\ge u(z,X)/u(X,X)\ge c$. We have $\sigma_0\le T_X$. On $\{\sigma_0<\infty\}$, $Z_{\sigma_0}=\lim Z_{\sigma_h}=X$ by the quasi-left-continuity of $Z$. So $\sigma_0=T_X$, and $\E_ze^{-T_X}\ge c$ for all $z\in\Gamma$. Hence there are $t_0,c'>0$ with $\P_z(T_X\le t_0)\ge c'$ for all $z$, and by the Markov property $\P_z(T_X>mt_0)\le(1-c')^m$ for $m\ge1$.
+\end{proof}
+
+\begin{lemma}\label{l:dyn}
+Let $f\in C^{1,\alpha}(\Gamma)$. Then $Af$ is continuous, and $f(Z_t)-\int_0^tAf(Z_u)\,du$ is a martingale under $\P_z$ for every $z\in\Gamma$.
+\end{lemma}
+\begin{proof}
+Let $A^hf(z)$ be the integral of $(f(w)-f(z))k(z,w)$ over all $w$ with $\abs{z-w}_\Gamma>h$ or on another curve. The odd main terms cancel, and by \eqref{k1} the part $h'<\abs{z-w}_\Gamma<h$ contributes at most $C(h^{1+\alpha-\beta}+h^\alpha)$. So $A^hf\to Af$ uniformly, and $Af$ is continuous. By the symmetry of $k$, $-\int\varphi\,A^hf\,\abs{dz}\to\cE(f,\varphi)$ for all Lipschitz continuous $\varphi$, and these functions are dense in $\cF$. So $f$ is in the domain of the generator of $Z$ in $L^2(\Gamma)$, and the generator maps $f$ to $Af$. If $(Q_t)$ is the semigroup of $Z$, then $Q_tf=f+\int_0^tQ_uAf\,du$ almost everywhere, and everywhere, because both sides are continuous. The Markov property gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:C1a}}]
+By Lemma~\ref{l:hitC}, $Z$ hits all points. Let $X\in\Gamma$, $z\in\Gamma\setminus\{X\}$, and let $S\le T_X$ be a stopping time. For $0<h<\abs{z-X}$ let $v_h(w)=\abs{w-X}^\varepsilon\chi(\abs{w-X}/h)$, where $\chi$ is smooth and nondecreasing, $\chi=0$ on $[0,\frac12]$ and $\chi=1$ on $[1,\infty)$. Then $v_h\in C^{1,\alpha}(\Gamma)$, $v_h\le v_X$ on $\Gamma$, and $v_h=v_X$ outside $D(X,h)$. So by Lemma~\ref{l:AC}(c), $Av_h(z')\le Av_X(z')\le0$ if $\abs{z'-X}\ge h$. Lemma~\ref{l:dyn} and optional stopping at $\min\{S,\sigma_h,t\}$, $t\to\infty$, give $\E_zv_h(Z_{S\wedge\sigma_h})\le v_h(z)=\abs{z-X}^\varepsilon$, and hence
+\[
+\E_z[\abs{Z_S-X}^\varepsilon;\,S<\sigma_h]\le\abs{z-X}^\varepsilon .
+\]
+For $h\to0$ the events $\{S<\sigma_h\}$ increase to $\{S<T_X\}$ by Lemma~\ref{l:hitC}, and on $\{S=T_X\}$ we have $\abs{Z_S-X}=0$. This proves \eqref{Se}.
+\end{proof}
+
+\section{Uniformly disconnected sets}\label{s:cantor}
+
+In this section we prove the following theorem.
+
+\begin{theorem}\label{t:UD}
+Every uniformly perfect and uniformly disconnected compact set $K\subset\C$ has the hitting property.
+\end{theorem}
+
+Theorem~\ref{t:cantor} follows from this and Corollary~\ref{c:H} with $\Gamma=K$. By scaling we may assume that $\diam K=1$. $C$ and $c$ denote positive constants that depend only on $K$ and may change from line to line, and $u\asymp v$ means $cv\le u\le Cv$. Let $\widehat\Omega=\Chat\setminus K$. This is a domain, since $K$ is totally disconnected. We write $G=G_{\widehat\Omega}$, $g=G(\cdot,\infty)$, and $\omega_q$ for the harmonic measure of $\widehat\Omega$ at $q$. Then $\mu=\omega_\infty$ is the equilibrium measure of $K$. All points of $K$ are regular. Hence
+\begin{equation}\label{omlog}
+\int\log\abs{x-V}\,d\omega_q(x)=\log\abs{q-V}-g(q)\qquad(V\in K,\ q\in\C\setminus K),\qquad\int\log\abs{x-V}\,d\mu(x)=\log\capa K .
+\end{equation}
+
+\subsection{The tree of pieces}\label{s:tree}
+Let $c_0\in(0,\frac14]$ be such that for all $z\in K$ and $0<r\le1$ there is a relatively clopen set $Q\subset K$ with $z\in Q$, $\diam Q\le r$ and $\dist(Q,K\setminus Q)\ge c_0r$. Let $r_j=2^{-j}$ and $\delta_j=c_0r_j$ for all integers $j\ge j_0$, where $j_0<0$ is the largest integer with $\delta_{j_0}>1$. Two points of $K$ are in the same \emph{class of level $j$} if there is a finite chain of points of $K$ from one to the other with steps smaller than $\delta_j$. A chain of this kind cannot leave the clopen set $Q$ that belongs to $z$ and $r=r_j\le1$. So the classes of level $j$ have diameter at most $r_j$ (this is trivial if $r_j>1$), their mutual distances are at least $\delta_j$, and there are finitely many of them. $K$ is the only class of level $j_0$.
+
+For a class $Q$ of level $j$ let $N_Q=\{q:\dist(q,Q)<\frac12\delta_j\}$. This open set is connected. Let $U_Q$ be the union of $N_Q$ and the bounded components of $\C\setminus N_Q$. This is a bounded simply connected domain, $\diam U_Q\le2r_j$, and $\partial U_Q$ is connected. Since $\partial U_Q\subset\partial N_Q$, the points of $\partial U_Q$ have distance $\frac12\delta_j$ from $Q$ and at least $\frac12\delta_j$ from the other classes of level $j$. Two sets $U_Q$, $U_{Q'}$ of the same level are disjoint or nested. Indeed, $N_Q\cap N_{Q'}=\emptyset$. If $N_{Q'}$ lies in a bounded component of $\C\setminus N_Q$, then $U_{Q'}\subset U_Q$, and similarly with $Q$ and $Q'$ exchanged. Otherwise $N_Q$ and $N_{Q'}$ lie in the unbounded components of $\C\setminus N_{Q'}$ and $\C\setminus N_Q$. Then for every bounded component $B$ of $\C\setminus N_Q$ the set $N_Q\cup B$ is connected and does not meet $N_{Q'}$, so it lies in the unbounded component of $\C\setminus N_{Q'}$, that is, outside $U_{Q'}$.
+
+The \emph{pieces of level $j$} are the sets $P=K\cap U_Q$ for the maximal sets $U_Q$ of level $j$. We write $U_P=U_Q$. The pieces of level $j$ form a finite partition $\cP_j$ of $K$ into clopen sets. If $Q\subset Q^\sharp$ are classes of the levels $j+1$ and $j$, then $U_Q\subset U_{Q^\sharp}$. So $\cP_{j+1}$ is a refinement of $\cP_j$, and we can speak of the children, the parent and the descendants of a piece. A piece is always considered together with its level. Let $P^{(j)}(z)$ be the piece of level $j$ that contains $z$. For a piece $P$ of level $j$ let
+\[
+A_P=\overline{U_P}\setminus\bigcup U_{P'}\qquad(\text{union over the children }P'\text{ of }P).
+\]
+
+\begin{lemma}\label{l:tree}
+Let $P$ be a piece of level $j$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $U_P\cap K=P$, $\diam U_P\le2r_j$, $\partial U_P$ is connected, and $\dist(q,K)=\frac12\delta_j$ for $q\in\partial U_P$.
+\item Points of $K$ in different pieces of level $j$ have distance at least $\delta_j$. So for $R\ge1$ every disc of radius $Rr_j$ meets at most $C_R$ pieces of level $j$, and every piece has at most $C$ children.
+\item $\diam P\ge c\,r_j$. So a set is a piece of at most $C$ levels.
+\item $A_P$ is compact and connected, it contains $\partial U_P$ and $\partial U_{P'}$ for all children $P'$ of $P$, and $\dist(q,K)\ge\frac14\delta_j$ for $q\in A_P$. If $u>0$ is harmonic in $\{\dist(\cdot,A_P)<\frac18\delta_j\}$, then $u(q)\le C\,u(q')$ for $q,q'\in A_P$.
+\item There is $\beta_1>0$, depending only on $K$, such that the number of pieces of level $j$ is at most $C\,2^{(2-\beta_1)j}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) was shown above. (b) Every class of level $j$ lies in one piece of level $j$, and different classes have distance at least $\delta_j$.
+
+(c) Let $z\in P$. Since $K$ is uniformly perfect, there is a point $w\in K$ with $c\,\delta_j\le\abs{w-z}<\delta_j$ (or $c\le\abs{w-z}\le1$, if $\delta_j>1$). It is in the class of $z$, and so $w\in P$. If $P$ is a piece of the levels $j<i$, then $c\,r_j\le\diam P\le2r_i$ by (a).
+
+(d) If $P'$ and $P''$ are different children of $P$, the open sets $U_{P'}$, $U_{P''}$ are disjoint, and so $\partial U_{P'}\cap U_{P''}=\emptyset$. Hence $\partial U_{P'}\subset A_P$, and $\partial U_P\subset A_P$ by (a). A point $q$ with $\dist(q,K)<\frac12\delta_{j+1}=\frac14\delta_j$ lies in $U_{P''}$ for a piece $P''$ of level $j+1$. If $P''$ is a child of $P$, then $q\notin A_P$. If $P''$ is a child of another piece $\widetilde P$ of level $j$, then $q\in U_{\widetilde P}$, and $U_{\widetilde P}\cap\overline{U_P}=\emptyset$. This proves the bound for the distance.
+
+Suppose that $A_P$ is the union of disjoint closed sets $A$, $B$ with $\partial U_P\subset A$. Each set $\partial U_{P'}$ is connected and lies in $A$ or in $B$; we add $U_{P'}$ to this set. In this way we get a partition of the connected set $\overline{U_P}$ into two closed sets. So $B=\emptyset$. Finally, $A_P$ is covered by at most $C$ discs of radius $\frac1{32}\delta_j$ with centres in $A_P$. Since $A_P$ is connected, any two of them are joined by a chain, and Harnack's inequality can be applied in each disc.
+
+(e) If $z\in K$ and $P=P^{(i)}(z)$, then the points of $\partial U_P$ have a distance at most $2r_i$ from $z$ and the distance $\frac12\delta_i$ from $K$. So $K$ is porous, and there is $\beta_1>0$ such that the area of $\{\dist(\cdot,K)<r\}$ is at most $Cr^{\beta_1}$ for $0<r\le1$. By (b), the discs of radius $\frac12\delta_j$ about one point of each piece of level $j$ are disjoint.
+\end{proof}
+
+The sets $A_P$ and $A_{P'}$ have $\partial U_{P'}$ in common if $P'$ is a child of $P$. So Harnack's inequality in (d) can be continued through a bounded number of levels.
+
+\subsection{Potential theory on the tree}\label{s:pot}
+By a theorem of Pommerenke \cite{Pom}, $\capa(K\cap\Dc(z,r))\ge c\,r$ for $z\in K$ and $0<r\le1$. Hence a Brownian motion that starts at a point $q$ with $\abs{q-z}\le r$ meets $K\cap\Dc(z,r)$ before it leaves $D(z,2r)$ with a probability at least $c$.
+
+\begin{lemma}\label{l:hm}
+Let $P$ be a piece of level $j$, and let $A_P^*$ be the union of the sets $A_{P''}$ for $P''=P$ and for the descendants $P''$ of $P$ that are one or two levels below $P$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\omega_q(P')\ge c$ for $q\in A_P$ and every child $P'$ of $P$.
+\item For $a>0$ there are $C(a),c(a)>0$ with $c(a)\le G(q,q')\le C(a)$ for all $q,q'\in A_P^*$ with $\abs{q-q'}\ge a\,r_j$.
+\item $g(q)\asymp\mu(P)$ for $q\in A_P$, and $\mu(P')\ge c\,\mu(P)$ for every child $P'$ of $P$.
+\item There is $\theta<1$, depending only on $K$, such that $\mu(P_1)\le C\theta^k\mu(P)$ if $P_1$ is a descendant $k$ levels below $P$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $z\in P'$. Since $\partial U_{P^{(i)}(z)}\subset\Dc(z,2r_i)$, we find $q'\in\partial U_{P^{(i)}(z)}$ with $\abs{q'-z}\le\frac12\delta_{j+2}$ for some $i\in[j+1,j+C]$. A Brownian motion from $q'$ meets $K\cap\Dc(z,\frac12\delta_{j+2})$ before it leaves $D(z,\delta_{j+2})$ with a probability at least $c$, and $K\cap D(z,\delta_{j+2})\subset P'$ by Lemma~\ref{l:tree}(b). So $\omega_{q'}(P')\ge c$. The function $q\mapsto\omega_q(P')$ is positive and harmonic in $\widehat\Omega$, and Harnack's inequality gives the claim.
+
+(b) Let $z\in P$ and $E=K\cap\Dc(z,\min\{1,r_j\})$. Then $\capa E\ge c\,r_j$, and
+\[
+G(q,q')\le G_{\Chat\setminus E}(q,q')=\log\frac1{\abs{q-q'}}+\int\log\abs{x-q'}\,d\omega_q^{\Chat\setminus E}(x)+\int\log\abs{x-q}\,d\mu_E(x)+\log\frac1{\capa E},
+\]
+where $\mu_E$ is the equilibrium measure of $E$. The right side is at most $C(a)$, since all points lie in $D(z,Cr_j)$. For the lower bound, note that $G(\cdot,q')\ge\log2$ in the disc $\Dc(q',\frac12\dist(q',K))$. The set $A_P^*$ is connected, and its distance from $K$ is at least $c\,r_j$. So $q$ can be joined to this disc by a chain of at most $C$ discs of radius $c\,r_j$ whose doubles do not meet $K\cup\{q'\}$.
+
+(c) If $P=K$, then $g\asymp1$ on $A_P$ by compactness. Let $P\ne K$, and let $P^+$ be the parent of $P$. Let $\sigma$ be the time when the Brownian motion $B$ that starts at $\infty$ meets $\partial U_{P^+}$, and let $h$ be the probability that this happens before $B$ meets $K$. All paths from $\infty$ to $P^+$ meet $\partial U_{P^+}$. So $\mu(P^+)\le h$, and $\mu(P)=\E[\omega_{B_\sigma}(P);\,B\text{ meets }\partial U_{P^+}\text{ before }K]\asymp h$ by (a), applied to $P^+$. This gives the second claim. In the same way $g(q)=G(\infty,q)=\E[G(B_\sigma,q);\,B\text{ meets }\partial U_{P^+}\text{ before }K]$ for $q\in\partial U_P$. The distance of $\partial U_P$ from $\partial U_{P^+}$ is at least $\frac14\delta_{j-1}$ by Lemma~\ref{l:tree}(a). So $g(q)\asymp h\asymp\mu(P)$ by (b), applied to $P^+$, and Harnack's inequality gives $g\asymp\mu(P)$ on $A_P$.
+
+(d) By Lemma~\ref{l:tree}(a), (c) there is $k_0\le C$ such that $P$ has at least two disjoint descendants $k_0$ levels below $P$. By (c) each of them has a measure at least $c\,\mu(P)$ and hence at most $(1-c)\mu(P)$.
+\end{proof}
+
+\begin{lemma}\label{l:rho}
+For $z\ne w$ in $K$ let $j(z,w)$ be the largest $j$ with $P^{(j)}(z)=P^{(j)}(w)$, and let $\rho(z,w)$ be the $\mu$-measure of this piece $P^{(j(z,w))}(z)$; let $\rho(z,z)=0$. Then $\rho$ is an ultrametric on $K$ with the following properties, where $B(z,r)=\{w\in K:\rho(z,w)\le r\}$ and $e(z,r)=\diam B(z,r)$ for $0<r\le1$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $B(z,r)$ is a piece, and $c\,r\le\mu(B(z,r))\le r$.
+\item $\abs{z-w}\asymp r_{j(z,w)}\asymp e(z,\rho(z,w))$ for $z\ne w$.
+\item $e(z,r)\le C(r/r')^C\,e(z,r')$ for $0<r'\le r\le1$.
+\item $\mu(D(z,h))\le C\,h^c$ and $\mu(P^{(j)}(z))\ge c\,C^{-j}$ for $z\in K$, $0<h\le1$ and $j\ge0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We have $j(z,u)\ge m:=\min\{j(z,w),j(w,u)\}$. So $\rho(z,u)$ is at most the measure of the common piece of level $m$ of the three points, and this is $\rho(z,w)$ or $\rho(w,u)$. (a) By Lemma~\ref{l:hm}(d) there is a smallest $i$ with $\mu(P^{(i)}(z))\le r$, and $B(z,r)=P^{(i)}(z)$. If $i>j_0$, then $\mu(P^{(i)}(z))\ge c\,\mu(P^{(i-1)}(z))\ge c\,r$ by Lemma~\ref{l:hm}(c), and if $i=j_0$, the measure is $1$. (b) By Lemma~\ref{l:tree}(a), (b), $\delta_{j+1}\le\abs{z-w}\le2r_j$ for $j=j(z,w)$. Moreover $B(z,\rho(z,w))\supset P^{(j)}(z)$ is a piece with the measure of $P^{(j)}(z)$. As all pieces have positive measure, the two sets are equal, and their diameter is comparable to $r_j$. (c) Let $B(z,r)$ and $B(z,r')$ be pieces of the levels $i$ and $i+k$. Then $c\,r'\le\mu(B(z,r'))\le C\theta^k\mu(B(z,r))\le C\theta^kr$ by Lemma~\ref{l:hm}(d). So $2^k\le C(r/r')^C$, and $e(z,r)\le2r_i\le C2^ke(z,r')$. (d) If $\delta_{j+1}\le h<\delta_j$, then $K\cap D(z,h)\subset P^{(j)}(z)$. Now use Lemma~\ref{l:hm}(c), (d).
+\end{proof}
+
+By (b) and (c), $\rho$ is comparable with $\mu(D(z,\abs{z-w}))$, but we do not need this. By (a), $(K,\rho,\mu)$ is an Ahlfors regular space of dimension $1$.
+
+\begin{lemma}\label{l:ratio}
+Let $P$ be a piece, and let $u,v$ be positive harmonic functions in $U_P\setminus P$ that are continuous on $U_P$ with the value $0$ on $P$. Then $u/v$ extends to a continuous function on $U_P$. Let $P=P_0\supset P_1\supset P_2\supset\dots$, where $P_{k+1}$ is a child of $P_k$, and let $m_k$ and $M_k$ be the infimum and the supremum of $u/v$ on $U_{P_k}\setminus P_k$. Then $M_1\le C\,m_1$ and $M_k-m_k\le\kappa^{k-1}M_1$ for $k\ge1$, with $\kappa<1$ depending only on $K$.
+\end{lemma}
+\begin{proof}
+Let $q\in\partial U_{P_1}$. By Harnack's inequality in Lemma~\ref{l:tree}(d), $u\le C\,u(q)$ and $v\ge c\,v(q)$ on $\partial U_{P_1}$. By the maximum principle $u\le C\frac{u(q)}{v(q)}v$ in $U_{P_1}\setminus P_1$, and in the same way $u\ge c\,\frac{u(q)}{v(q)}v$. So $M_1\le C\,m_1$. For $k\ge1$ we apply this to the functions $u-m_kv$ and $M_kv-u$ in $U_{P_k}\setminus P_k$ (if one of them vanishes identically, there is nothing to prove). We get $M_{k+1}-m_k\le C(m_{k+1}-m_k)$ and $M_k-m_{k+1}\le C(M_k-M_{k+1})$, and the sum of the two inequalities is $M_{k+1}-m_{k+1}\le\frac{C-1}{C+1}(M_k-m_k)$.
+\end{proof}
+
+\emph{Flux.} Let $A\subset K$ be clopen, and let $u$ be harmonic in $W\setminus A$ for an open set $W$ with $W\cap K=A$. We put
+\[
+\fl_A(u)=\frac1{2\pi}\int_{\partial W'}\partial_nu\,ds ,
+\]
+where $W'$ is open with a smooth boundary, $A\subset W'$, $\overline{W'}\subset W$, and $n$ is the outer normal of $W'$. This does not depend on $W'$. If $u\ge0$ is continuous on $W$ and $u=0$ on $A$, then $u$ is subharmonic, and $\fl_A(u)=\nu_u(A)$, where $2\pi\nu_u=\Delta u$ is the Riesz measure of $u$. It lives on $A$. In particular $\nu_g=\mu$, and $\nu_{G(q,\cdot)}=\omega_q$ for $q\in\widehat\Omega$. If $u$ is as in Lemma~\ref{l:ratio}, then
+\begin{equation}\label{nuu}
+d\nu_u=\frac ug\,d\mu\quad\text{on }P .
+\end{equation}
+Indeed, for $\varepsilon>0$ every point of $P$ lies in a descendant $P'$ of $P$ such that, with some number $\lambda$, $\abs{u-\lambda g}\le\varepsilon g$ in $U_{P'}$. Then $\varepsilon g\pm(u-\lambda g)$ are subharmonic in $U_{P'}$, and so $\abs{\nu_u(P'')-\lambda\mu(P'')}\le\varepsilon\mu(P'')$ for all pieces $P''\subset P'$.
+
+\subsection{The kernel}\label{s:kernel}
+For $q\in\widehat\Omega$ and $w\in K$ the limit $p_q(w)=\lim_{q'\to w}G(q,q')/g(q')$ exists by Lemma~\ref{l:ratio}, and $d\omega_q=p_q\,d\mu$ by \eqref{nuu}. For $z\ne w$ in $K$ let
+\begin{equation}\label{J1}
+J_1(z,w)=\lim_{q\to z,\,q'\to w}\frac{G(q,q')}{g(q)\,g(q')}\qquad(q,q'\in\C\setminus K).
+\end{equation}
+
+\begin{lemma}\label{l:J1}
+The limit exists, and $J_1$ is symmetric and continuous on $\{(z,w)\in K^2:z\ne w\}$. We have $J_1(z,w)\asymp\rho(z,w)^{-2}$, and there is $\beta\in(0,\frac12]$, depending only on $K$, with
+\begin{equation}\label{J1H}
+\abs{J_1(z,w)-J_1(z',w)}\le C\rho(z,w)^{-2}\Bigl(\frac{\rho(z,z')}{\rho(z,w)}\Bigr)^\beta\qquad\text{if }\rho(z,z')<\rho(z,w).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $P$ be the smallest common piece of $z$ and $w$, that is, the piece of level $j=j(z,w)$. Let $P_z\ne P_w$ be the children of $P$ that contain $z$ and $w$, and let $P'_z$, $P'_w$ be the children of $P_z$, $P_w$ that contain $z$, $w$. Let $\mathcal R(q,q')$ be the quotient in \eqref{J1} for $q\in U_{P_z}\setminus P_z$ and $q'\in U_{P_w}\setminus P_w$. Fix $q_0\in\partial U_{P'_z}$ and $q_0'\in\partial U_{P'_w}$. Then $\abs{q_0-q_0'}\ge\frac14\delta_{j+1}$, because the segment $[q_0,q_0']$ meets $\partial U_{P_z}$. So $G(q_0,q_0')\asymp1$ and $g(q_0)\asymp g(q_0')\asymp\mu(P)$ by Lemma~\ref{l:hm}, and $\mathcal R(q_0,q_0')\asymp\mu(P)^{-2}=\rho(z,w)^{-2}$. We apply Lemma~\ref{l:ratio} to $G(\cdot,q')$ and $g$ in $U_{P_z}$, and to $G(q,\cdot)$ and $g$ in $U_{P_w}$. It follows that $\mathcal R\asymp\rho(z,w)^{-2}$ on $U_{P'_z}\times U_{P'_w}$, and that the oscillation of $\mathcal R$ on $U_{P''_z}\times U_{P''_w}$ is at most $C\kappa^k\rho(z,w)^{-2}$ if $P''_z\ni z$ and $P''_w\ni w$ are $k$ levels below $P_z$ and $P_w$. This proves the first two claims. If $\rho(z,z')<\rho(z,w)$, then $j(z,z')>j$, and $z,z'$ lie in the same piece $k=j(z,z')-j-1$ levels below $P_z$. So the left side of \eqref{J1H} is at most $C\kappa^k\rho(z,w)^{-2}$. By Lemma~\ref{l:hm}(c), $\rho(z,z')\ge c_1^{k+1}\rho(z,w)$ with some $c_1\in(0,1)$. So $\kappa^k\le C(\rho(z,z')/\rho(z,w))^\beta$, if $\beta$ is small enough.
+\end{proof}
+
+For $f\in C(K)$ let $Hf(q)=\int f\,d\omega_q$ be the harmonic extension of $f$ to $\widehat\Omega$.
+
+\begin{lemma}\label{l:flux}
+Let $f\in C(K)$, and let $A\subset K$ be clopen. Then
+\[
+\int_A\int_{K\setminus A}J_1(z,w)\bigl(f(z)-f(w)\bigr)\,d\mu(w)\,d\mu(z)=-\fl_A(Hf).
+\]
+\end{lemma}
+\begin{proof}
+We may assume that $f\ge0$. Let $u=H(f1_{K\setminus A})$. If $q\to z\in A$, then $p_q(w)/g(q)\to J_1(z,w)$ uniformly for $w\in K\setminus A$, by the proof of Lemma~\ref{l:J1}. So $u(q)/g(q)\to\int_{K\setminus A}J_1(z,w)f(w)\,d\mu(w)$, and \eqref{nuu} gives $\fl_A(u)=\int_A\int_{K\setminus A}J_1(z,w)f(w)\,d\mu(w)\,d\mu(z)$. We exchange $A$ and $K\setminus A$: for $v=H(f1_A)$ we get $\fl_{K\setminus A}(v)=\int_A\int_{K\setminus A}J_1(z,w)f(z)\,d\mu(w)\,d\mu(z)$. As $v$ is harmonic in $\widehat\Omega$, also at $\infty$, we have $\fl_A(v)=-\fl_{K\setminus A}(v)$. Now $Hf=u+v$.
+\end{proof}
+
+\subsection{The critical form}\label{s:crit}
+Let $\cS$ be the space of the locally constant functions on $K$, and let
+\[
+\cE_1(f,\varphi)=\frac12\iint J_1(z,w)\bigl(f(z)-f(w)\bigr)\bigl(\varphi(z)-\varphi(w)\bigr)\,d\mu(z)\,d\mu(w),\qquad\cF_1=\{f\in L^2(\mu):\cE_1(f,f)<\infty\}.
+\]
+$\cF_1$ is a Hilbert space with the norm $(\cE_1(f,f)+\norm f_{L^2(\mu)}^2)^{1/2}$, and $\cS\subset\cF_1$. The space $\cS$ is dense in $\cF_1$. To see this, let $f_i$ be the function that is on each piece of level $i$ the mean value of $f\in\cF_1$. The function $\rho$ is constant on $P\times P'$ for different pieces $P,P'$ of the same level, and $J_1\asymp\rho^{-2}$. So $\cE_1(f_i,f_i)\le C\cE_1(f,f)$. Since $f_i\to f$ in $L^2(\mu)$, suitable convex combinations of the $f_i$ converge to $f$ in $\cF_1$. Moreover, $\cS$ is dense in $C(K)$. Hence $(\cE_1,\cF_1)$ is a regular Dirichlet form on $L^2(\mu)$, and $\cE_1(1,\cdot)=0$. Let $L\ge0$ be its self-adjoint operator, that is, $\cE_1(f,\varphi)=(Lf,\varphi)$, let $P_t=e^{-tL}$, and let $Y$ be the corresponding symmetric Hunt process. It is a pure jump process with the jump kernel $J_1(z,w)\,d\mu(w)$.
+
+(One can show that $(\cE_1,\cF_1)$ is the trace on $K$ of the Dirichlet form of the planar Brownian motion, and then Lemma~\ref{l:flux} is a form of the Doob--Na\"im formula. A theory of such traces, with estimates for the heat kernel, was developed for uniform domains in general spaces by Kajino and Murugan \cite{KM}. We do not use these facts.)
+
+By Lemma~\ref{l:rho}(a) and Lemma~\ref{l:J1}, $(K,\rho,\mu)$ is a compact ultrametric space with $\mu(B(z,r))\asymp r$, and $J_1\asymp\rho^{-(1+1)}$. By a theorem of Bendikov, Grigor'yan, Hu and Hu \cite[Corollary~2.13(c)]{BGHH}, $P_t$ has a density $p_t(z,w)$ with respect to $\mu$ that is continuous on $(0,\infty)\times K\times K$, and
+\begin{equation}\label{hk1}
+p_t(z,w)\le C\min\Bigl\{\frac1t,\frac t{\rho(z,w)^2}\Bigr\}\quad(0<t\le1),\qquad p_t(z,w)\le C\quad(t\ge1).
+\end{equation}
+
+\begin{lemma}\label{l:onejump}
+If $0<t\le\rho=\rho(z,w)$, then $\abs{p_t(z,w)-t\,J_1(z,w)}\le C\,t^{1+\beta}\rho^{-2-\beta}$.
+\end{lemma}
+\begin{proof}
+Let $B=\{\rho(z,\cdot)<\rho(z,w)\}$. This set is clopen, $w\notin B$, and the points of $B$ have distance at least $\rho$ from the points of $K\setminus B$. Let $\sigma$ be the exit time of $Y$ from $B$. The rate at which $Y$ jumps from a point of $B$ to $K\setminus B$ is at most $C/\rho$, so that $\P_z(\sigma\le u)\le Cu/\rho$. The strong Markov property and the L\'evy system of $Y$ give, for $\mu$-almost all $w$,
+\[
+p_t(z,w)=\E_z\int_0^{t\wedge\sigma}\Theta_{t-u}(Y_u)\,du,\qquad\Theta_r(z')=\int_{K\setminus B}J_1(z',v)\,p_r(v,w)\,d\mu(v).
+\]
+Let $0<r\le t$ and $z'\in B$. Then $\rho(z',w)=\rho$ and $\rho(z',v)\ge\rho$ for $v\notin B$. Since $\int_Kp_r(v,w)\,d\mu(v)=1$, \eqref{J1H} and \eqref{hk1} give
+\[
+\abs{\Theta_r(z')-J_1(z',w)}\le\frac C{\rho^2}\int_{\rho(v,w)<\rho}\Bigl(\frac{\rho(v,w)}\rho\Bigr)^\beta p_r(v,w)\,d\mu(v)+\frac C{\rho^2}\int_{\rho(v,w)\ge\rho}p_r(v,w)\,d\mu(v)\le\frac C{\rho^2}\Bigl(\frac r\rho\Bigr)^\beta .
+\]
+By \eqref{J1H} also $\abs{J_1(z',w)-J_1(z,w)}\le C\rho^{-2}(\rho(z,z')/\rho)^\beta$, and $\E_z[\rho(z,Y_u)^\beta]\le Cu^\beta$ by \eqref{hk1}. Therefore $p_t(z,w)=\int_0^t\bigl(J_1(z,w)\,\P_z(\sigma>u)+O(\rho^{-2}(t/\rho)^\beta)\bigr)du$, and the claim follows for almost all $w$. Both sides are continuous.
+\end{proof}
+
+\begin{lemma}\label{l:energy}
+There is $s_1\in(0,\frac12)$ such that for all Lipschitz continuous functions $f$ on $K$ and $0\le s\le s_1$
+\[
+\iint\rho(z,w)^{-2-s}\abs{f(z)-f(w)}^2\,d\mu(z)\,d\mu(w)\le C\sup_{z\ne w}\frac{\abs{f(z)-f(w)}^2}{\abs{z-w}^2}.
+\]
+\end{lemma}
+\begin{proof}
+Let the supremum be $1$. The part of the integral over the pairs with $j(z,w)=j$ is at most $\sum_{P\in\cP_j}\mu(P)^2\mu(P)^{-2-s}(2r_j)^2$. By Lemma~\ref{l:rho}(d) and Lemma~\ref{l:tree}(e) this is at most $C\,2^{-\beta_1j}C_2^{sj}$ for $j\ge0$, and it is at most $C$ for the finitely many $j<0$. The sum over $j$ converges if $C_2^{s_1}\le2^{\beta_1/2}$.
+\end{proof}
+
+The next lemma is the exact identity on which the proof rests. In the limit $P\to\{X\}$ it says that $L\log\abs{\cdot-X}=1-\delta_X$, where $\delta_X$ is the point mass at $X$: away from $X$ the function $\log\abs{Y_t-X}$ has the constant drift $-1$.
+
+\begin{lemma}\label{l:exact}
+For a piece $P$ let $\eta_P=1_P/\mu(P)$ and $u_P(z)=\int\log\abs{z-V}\,\eta_P(V)\,d\mu(V)$ for $z\in K$. Then $u_P$ is Lipschitz continuous on $K$, it lies in the domain of $L$, and $Lu_P=1-\eta_P$.
+\end{lemma}
+\begin{proof}
+Outside $P$, $u_P$ is the restriction of a smooth function. On $P$ we have $\mu(P)u_P=\log\capa K-\int_{K\setminus P}\log\abs{\cdot-V}\,d\mu(V)$ by \eqref{omlog}, and this is smooth near $P$. Since $\dist(P,K\setminus P)>0$, $u_P$ is Lipschitz continuous, and $u_P\in\cF_1$ by Lemma~\ref{l:energy}. By \eqref{omlog}
+\[
+Hu_P(q)=\int\log\abs{q-V}\,\eta_P(V)\,d\mu(V)-g(q)\qquad(q\in\C\setminus K).
+\]
+Let $A\subset K$ be clopen. Then $\fl_A(\log\abs{\cdot-V})=1_A(V)$ and $\fl_A(g)=\mu(A)$. So Lemma~\ref{l:flux} gives
+\[
+\cE_1(u_P,1_A)=\int_A\int_{K\setminus A}J_1(z,w)(u_P(z)-u_P(w))\,d\mu(w)\,d\mu(z)=-\fl_A(Hu_P)=\mu(A)-\int_A\eta_P\,d\mu .
+\]
+Hence $\cE_1(u_P,\varphi)=\int(1-\eta_P)\varphi\,d\mu$ for $\varphi\in\cS$, and by density for all $\varphi\in\cF_1$.
+\end{proof}
+
+\subsection{The process}\label{s:Z}
+For $0<s<\frac12$ let $\gamma_s=\Gamma(-1-s)=\frac{\Gamma(1-s)}{s(1+s)}>0$ and $\gamma_s'=\abs{\Gamma(-s)}$, where $\Gamma(\cdot)$ is the Gamma function. For $\lambda\ge0$
+\begin{equation}\label{powers}
+\lambda^{1+s}=\frac1{\gamma_s}\int_0^\infty\bigl(e^{-t\lambda}-1+t\lambda\bigr)\frac{dt}{t^{2+s}},\qquad\lambda^s=\frac1{\gamma_s'}\int_0^\infty\bigl(1-e^{-t\lambda}\bigr)\frac{dt}{t^{1+s}} .
+\end{equation}
+For $z\ne w$ and $z\ne X$ we define
+\begin{equation}\label{Js}
+J(z,w)=\frac1{\gamma_s}\int_0^\infty\bigl(t\,J_1(z,w)-p_t(z,w)\bigr)\frac{dt}{t^{2+s}},\qquad k_X(z)=\frac1{\gamma_s'}\int_0^\infty p_t(z,X)\frac{dt}{t^{1+s}} .
+\end{equation}
+
+\begin{lemma}\label{l:Js}
+There is $s\in(0,s_1]$ such that $J(z,w)\asymp\rho(z,w)^{-2-s}$ for $z\ne w$ and $k_X(z)\asymp\rho(z,X)^{-1-s}$ for $z\ne X$. Moreover, the first integral in \eqref{Js} converges absolutely, with the bound $C\rho(z,w)^{-2-s}$ for the integral of the absolute value. $J$ is symmetric, and $J$ and $(z,X)\mapsto k_X(z)$ are continuous outside the diagonal.
+\end{lemma}
+\begin{proof}
+Let $\rho=\rho(z,w)\le1$. We have $\int_\rho^\infty tJ_1\,t^{-2-s}dt=\frac1s\rho^{-s}J_1(z,w)\asymp\frac1s\rho^{-2-s}$. By \eqref{hk1}, $\int_\rho^\infty p_t\,t^{-2-s}dt\le C\rho^{-2-s}$. By Lemma~\ref{l:onejump}, $\int_0^\rho\abs{tJ_1-p_t}\,t^{-2-s}dt\le C\rho^{-2-\beta}\int_0^\rho t^{\beta-1-s}dt\le C\rho^{-2-s}$ if $s\le\frac\beta2$. The constants in the last two bounds do not depend on $s$. So for small $s$ the first integral dominates, and $\gamma_sJ\asymp\frac1s\rho^{-2-s}$. Now fix such an $s$. Let $\rho=\rho(z,X)$. By \eqref{hk1} the integral for $k_X(z)$ is at most $C\bigl(\int_0^\rho t^{-s}\rho^{-2}dt+\int_\rho^1t^{-2-s}dt+1\bigr)\le C\rho^{-1-s}$. By Lemma~\ref{l:onejump}, $p_t(z,X)\ge\frac12tJ_1(z,X)\ge c\,t\rho^{-2}$ for $t\le c\rho$, and this gives the lower bound. The continuity follows by dominated convergence.
+\end{proof}
+
+From now on $s$ is the number in Lemma~\ref{l:Js}. Since $s$ depends only on $K$, the constants $C$ and $c$ may depend on $s$. Let $\cE$ and $\cF$ be defined as $\cE_1$ and $\cF_1$, with $J$ in place of $J_1$. As in Section~\ref{s:crit}, $(\cE,\cF)$ is a regular Dirichlet form on $L^2(\mu)$, $\cS$ is dense in $\cF$, and $\cE(1,\cdot)=0$. Clearly $\cF\subset\cF_1$. Since $J\asymp\rho^{-(1+(1+s))}$, \cite[Corollary~2.13(c)]{BGHH} applies again: the semigroup $(Q_t)$ of $(\cE,\cF)$ has a continuous density. So the corresponding symmetric Hunt process $Z=(Z_t)$ is defined for every starting point $z\in K$. It is conservative, and it is a pure jump process with the jump kernel $J(z,w)\,d\mu(w)$. For the general theory of these processes see \cite{FOT}; we use in particular the L\'evy system: the expected number of jumps of $Z$ before a stopping time $T$ from $z'$ to $w$ with $(z',w)\in E$ is $\E_z\int_0^T\int1_E(Z_t,w)J(Z_t,w)\,d\mu(w)\,dt$.
+
+\begin{lemma}\label{l:cont}
+After a change on a null set, every $f\in\cF$ is continuous on $K$, and
+\[
+\abs{f(z)-f(w)}\le C\rho(z,w)^{s/2}\,\cE(f,f)^{1/2}\qquad(z,w\in K).
+\]
+\end{lemma}
+\begin{proof}
+Let $r=\rho(z,w)$, and let $m_i$ be the mean value of $f$ on $B_i=B(z,2^{-i}r)$. On $B_i\times B_i$ we have $J\ge c(2^{-i}r)^{-2-s}$. So by Lemma~\ref{l:rho}(a), $\abs{m_i-m_{i+1}}^2\le C(2^{-i}r)^{-2}\iint_{B_i\times B_i}\abs{f(x)-f(x')}^2d\mu\,d\mu\le C(2^{-i}r)^s\cE(f,f)$. Sum over $i\ge0$, for $z$ and for $w$, and note that $B(z,r)=B(w,r)$.
+\end{proof}
+
+So all points have positive capacity with respect to $(\cE,\cF)$. We show that the generator of $Z$ is $-L^{1+s}$.
+
+\begin{lemma}\label{l:gen}
+\textup{(a)} If $f,\varphi\in\cF$, then $f$ and $\varphi$ lie in the domain of $L^{(1+s)/2}$, and $(L^{(1+s)/2}f,L^{(1+s)/2}\varphi)=\cE(f,\varphi)$.
+
+\textup{(b)} Let $P$ be a piece, and let $u_P$, $\eta_P$ be as in Lemma~\textup{\ref{l:exact}}. Then $\psi_P=L^s\eta_P$ is a continuous function on $K$, $\psi_P(z)=-\mu(P)^{-1}\int_Pk_V(z)\,d\mu(V)$ for $z\notin P$, and $u_P(Z_t)-\int_0^t\psi_P(Z_u)\,du$ is a martingale for every starting point.
+\end{lemma}
+\begin{proof}
+(a) Let $\varphi=f$. We have $(f,f)-(P_tf,f)=\frac12\iint p_t(z,w)(f(z)-f(w))^2d\mu\,d\mu$. By \eqref{powers} and the spectral theorem
+\begin{align*}
+\norm{L^{(1+s)/2}f}^2_{L^2(\mu)}&=\frac1{\gamma_s}\int_0^\infty\bigl((P_tf,f)-(f,f)+t\,\cE_1(f,f)\bigr)\frac{dt}{t^{2+s}}\\
+&=\frac1{2\gamma_s}\int_0^\infty\iint(tJ_1-p_t)(f(z)-f(w))^2\,d\mu\,d\mu\,\frac{dt}{t^{2+s}},
+\end{align*}
+and this is $\cE(f,f)$ by Fubini's theorem, which can be applied because of the bound for the integral of the absolute value in Lemma~\ref{l:Js}. The general case follows by polarization.
+
+(b) By Lemma~\ref{l:energy} and Lemma~\ref{l:exact}, $u_P\in\cF$, and $Lu_P=1-\eta_P$. As $\eta_P\in\cS\subset\cF$ is in the domain of $L^{(1+s)/2}$, it is in the domain of $L^s$. Since $L^s1=0$, $u_P$ is in the domain of $L^{1+s}$, and $L^{1+s}u_P=-\psi_P$. By (a), $\cE(u_P,\varphi)=-(\psi_P,\varphi)$ for all $\varphi\in\cF$. So $u_P$ is in the domain of the generator of $Z$, which maps it to $\psi_P$. By \eqref{powers},
+\[
+\psi_P=\frac1{\gamma_s'}\int_0^\infty(\eta_P-P_t\eta_P)\frac{dt}{t^{1+s}} .
+\]
+Since $\eta_P$ is locally constant, \eqref{hk1} gives $\abs{\eta_P-P_t\eta_P}\le C_P\min\{1,t\}$ on $K$. So $\psi_P$ is continuous. The formula for $z\notin P$ follows from $\eta_P(z)=0$ and \eqref{Js}. We have $Q_tu_P-u_P=\int_0^tQ_u\psi_P\,du$ in $L^2(\mu)$, and everywhere on $K$, since both sides are continuous. The Markov property gives the last claim.
+\end{proof}
+
+\begin{lemma}\label{l:drift}
+Let $X\in K$, $0<r<1$, $B=B(X,r)$, $z\in K\setminus B$, and let $\sigma$ be the entrance time of $Z$ into $B$. Under $\P_z$, the process $f_X(Z_{t\wedge\sigma})+\int_0^{t\wedge\sigma}k_X(Z_u)\,du$, $t\ge0$, is a martingale.
+\end{lemma}
+\begin{proof}
+Let $P$ be a piece with $X\in P\subset B$. By Lemma~\ref{l:gen}(b) and optional stopping,
+\[
+\E_zu_P(Z_{t\wedge\sigma})+\E_z\int_0^{t\wedge\sigma}\frac1{\mu(P)}\int_Pk_V(Z_u)\,d\mu(V)\,du=u_P(z).
+\]
+Let $P$ shrink to $X$. Outside $B$ the functions $u_P$ and $\mu(P)^{-1}\int_Pk_V\,d\mu(V)$ converge uniformly to $f_X$ and $k_X$. On $\{\sigma\le t\}$ the process enters $B$ by a jump, since $B$ is clopen. For $v\notin B$ and $x\in B$ we have $J(v,x)\le Cr^{-2-s}$. So by the L\'evy system the law of $Z_\sigma$ on $\{\sigma\le t\}$ has a bounded density with respect to $\mu$ on $B$. By Lemma~\ref{l:rho}(d), $\int\log^2\abs{x-V}\,d\mu(x)$ is bounded for $V\in K$, and so $u_P\to f_X$ in $L^1(B,\mu)$. In the limit we get $\E_zf_X(Z_{t\wedge\sigma})+\E_z\int_0^{t\wedge\sigma}k_X(Z_u)\,du=f_X(z)$ for all $z\notin B$ and $t\ge0$. The Markov property gives the claim.
+\end{proof}
+
+\subsection{Entrance and hitting probabilities}\label{s:hitZ}
+In the next lemma $X\in K$, $0<r<1$, $B=B(X,r)$, and $\sigma$ is the entrance time into $B$. $F\subset K$ is finite and not empty. Note that $\rho(v,x)=\rho(v,X)>r$ for $v\notin B$ and $x\in B$.
+
+\begin{lemma}\label{l:facts}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\P_z(Z_\sigma\in B',\,\sigma<T_F)\le\frac Cr\,\mu(B')\,\P_z(\sigma<T_F)$ for $z\notin B$ and Borel sets $B'\subset B$.
+\item $\E_z\int_0^{\sigma\wedge T_F}k_X(Z_u)\,du\ge c_2\,\P_z(\sigma<T_F)$ for $z\notin B$, with some $c_2>0$ depending only on $K$.
+\item Let $b,z\in K$ and $\rho(z,b)\le v\le1$. The probability that $Z$, started at $z$, leaves $B(b,v)$ before it hits $b$ is at most $C(\rho(z,b)/v)^{s/2}$. Moreover, $\E_zT_b\le C$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $Z$ enters $B$ by a jump. By Lemma~\ref{l:Js}, $J(v,x)\asymp\rho(v,X)^{-2-s}$ for all $v\notin B$ and $x\in B$. The set $F$ is not hit at the time $\sigma$, because $\mu(F)=0$. So by the L\'evy system
+\[
+\P_z(Z_\sigma\in B',\,\sigma<T_F)=\E_z\int_0^{\sigma\wedge T_F}\int_{B'}J(Z_u,x)\,d\mu(x)\,du\le C\,\frac{\mu(B')}{\mu(B)}\,\E_z\int_0^{\sigma\wedge T_F}\int_BJ(Z_u,x)\,d\mu(x)\,du ,
+\]
+and the last expectation is $\P_z(\sigma<T_F)$. (b) For $v\notin B$ we have $\int_BJ(v,x)\,d\mu(x)\le Cr\rho(v,X)^{-2-s}\le C\rho(v,X)^{-1-s}\le Ck_X(v)$. Use the L\'evy system again.
+
+(c) Let $h(z)$ be this probability, and $h=1$ outside $B(b,v)$. If $B(b,v)=K$, then $h=0$. Otherwise $h$ is the function with the smallest energy $\cE(f,f)$ among all $f\in\cF$ with $f(b)=0$ and $f=1$ outside $B(b,v)$; see \cite[Chapter~4]{FOT}. The function $1-1_{B(b,v)}$ is admissible, and its energy is at most $Cv\cdot v^{-1-s}$. So $\cE(h,h)\le Cv^{-s}$, and Lemma~\ref{l:cont} gives $h(z)=h(z)-h(b)\le C(\rho(z,b)/v)^{s/2}$. For $f\in\cF$ with $f(b)=0$ we have $\sup\abs f^2\le C\cE(f,f)$ by Lemma~\ref{l:cont}. Hence there is $f\in\cF$ with $f(b)=0$ and $\cE(f,\varphi)=\int\varphi\,d\mu$ for all $\varphi\in\cF$ with $\varphi(b)=0$, and this is the function $f(z)=\E_zT_b$. So $\cE(f,f)=\int f\,d\mu\le C\cE(f,f)^{1/2}$, and $f\le C$.
+\end{proof}
+
+\subsection{The cost of a node}\label{s:cost}
+Let $X\in K$, and let $F\subset K$ be finite and nonempty with $X\notin F$. For $z\ne X$ let $c(z)=\co_F(X,z)=\E_zf_X(Z_{T_F})-f_X(z)$. Let $0<r<\rho(z,X)$, and let $\sigma$ be the entrance time into $B(X,r)$. Then
+\begin{equation}\label{costrec}
+c(z)=-\E_z\int_0^{\sigma\wedge T_F}k_X(Z_u)\,du+\E_z[c(Z_\sigma);\,\sigma<T_F].
+\end{equation}
+Indeed, stop the martingale of Lemma~\ref{l:drift} at $T_F$ and let $t\to\infty$. This is possible, since $f_X$ and $k_X$ are bounded outside $B(X,r)$, $\E_zT_F\le C$, and the law of $Z_\sigma$ on $\{\sigma<T_F\}$ has a bounded density by Lemma~\ref{l:facts}(a). So $\E_zf_X(Z_{\sigma\wedge T_F})=f_X(z)-\E_z\int_0^{\sigma\wedge T_F}k_X(Z_u)\,du$, and by the strong Markov property $\E_zf_X(Z_{T_F})=\E_zf_X(Z_{\sigma\wedge T_F})+\E_z[c(Z_\sigma);\sigma<T_F]$.
+
+Let $e(r)=e(X,r)$ be the diameter of $B(X,r)$. By Lemma~\ref{l:rho}, $\abs{z-X}\asymp e(\rho(z,X))$, and $e(r)\le C(r/r')^Ce(r')$ for $0<r'\le r\le1$.
+
+\begin{lemma}\label{l:cost1}
+$c(z)\le C+\log^+\dfrac{\dist(X,F)}{\abs{z-X}}$ and $c(z)\le C+C\log^+\dfrac{\rho(X,F)}{\rho(X,z)}$, where $\rho(X,F)=\min_{b\in F}\rho(X,b)$.
+\end{lemma}
+\begin{proof}
+Let $v=\rho(z,X)$, let $b\in F$ with $\rho(X,b)=\rho(X,F)$, and let $R=\max\{v,\rho(X,b)\}$. We use \eqref{costrec} with $r=\frac v2$. The first term is not positive. Let $z'\in B(X,r)$. Then $\rho(z',b)\le R$. For $i\ge0$ the balls $B(b,2^iR)$ and $B(X,2^iR)$ are equal. By Lemma~\ref{l:facts}(c), $Z$, started at $z'$, leaves this ball before it hits $b$ with a probability at most $C2^{-is/2}$; if $2^iR\ge1$, the probability is $0$. If it does not leave the ball, then $\abs{Z_{T_F}-X}\le e(2^iR)\le C2^{Ci}e(R)$. So $\E_{z'}f_X(Z_{T_F})\le\log e(R)+C$. By Lemma~\ref{l:facts}(a), the law $\lambda$ of $Z_\sigma$ under the condition $\sigma<T_F$ has a density at most $\frac Cr$ with respect to $\mu$. So $\lambda(\{2^{-i-1}r<\rho(\cdot,X)\le2^{-i}r\})\le C2^{-i}$, and on this set $\abs{\cdot-X}\ge c\,2^{-Ci}e(v)$. Hence $-\int f_X\,d\lambda\le-\log e(v)+C$. Together,
+\[
+c(z)\le\P_z(\sigma<T_F)\Bigl(\log\frac{e(R)}{e(v)}+C\Bigr).
+\]
+The logarithm is $0$ if $R=v$. If $R=\rho(X,F)>v$, it is at most $C+C\log\frac Rv$, and it is at most $C+\log\frac{\dist(X,F)}{\abs{z-X}}$, because $\abs{X-b'}\ge c\,e(\rho(X,b'))\ge c\,e(R)$ for all $b'\in F$.
+\end{proof}
+
+\begin{lemma}\label{l:cost2}
+There is $c_3\in(0,1)$, depending only on $K$, such that $c(z)\le0$ if $\rho(X,F)\le c_3\,\rho(X,z)$.
+\end{lemma}
+\begin{proof}
+Let $u=\rho(X,F)$, and let $a(v)$ be the supremum of $c(z)^+$ over all $z$ with $\rho(z,X)=v$; let $a(v)=0$ if there is no such $z$. By Lemma~\ref{l:cost1}
+\begin{equation}\label{av1}
+a(v)\le C_5\Bigl(1+\log^+\frac uv\Bigr)\qquad(0<v\le1).
+\end{equation}
+Let $v\ge2u$ and $\rho(z,X)=v$. We use \eqref{costrec} with $r=\frac v2\ge u$, and $\lambda$ as in the last proof. By Lemma~\ref{l:facts}(b), $c(z)\le\P_z(\sigma<T_F)\bigl(-c_2+\int c^+d\lambda\bigr)$. For $0<\vartheta<1$, Lemma~\ref{l:facts}(a) and \eqref{av1} give
+\[
+\int c^+d\lambda\le\sup_{\vartheta r<v'\le r}a(v')+\frac Cr\int_{B(X,\vartheta r)}C_5\Bigl(1+\log\frac r{\rho(x,X)}\Bigr)d\mu(x)\le\sup_{\vartheta r<v'\le r}a(v')+C_6\vartheta\Bigl(1+\log\frac1\vartheta\Bigr).
+\]
+We fix $\vartheta$ such that the last term is at most $\frac12c_2$, and put $\vartheta_1=\frac\vartheta2$. Then
+\begin{equation}\label{av2}
+a(v)\le\Bigl(\sup_{\vartheta_1 v\le v'\le v/2}a(v')-\frac{c_2}2\Bigr)^+\qquad(2u\le v\le1).
+\end{equation}
+By \eqref{av1}, $a\le C_7:=C_5(1+\log\frac1\vartheta_1)$ on $[\vartheta_1 u,1]$. By induction on $m\ge1$, \eqref{av2} gives
+\[
+a(v)\le\Bigl(C_7-\frac{m\,c_2}2\Bigr)^+\qquad\text{for }2\vartheta_1^{-(m-1)}u\le v\le1 .
+\]
+For $m\ge2C_7/c_2$ this is $0$, and the claim holds with $c_3=\frac12\vartheta_1^{m-1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:UD}}]
+By Lemma~\ref{l:facts}(c), $Z$ hits every point of $K$ almost surely, for every starting point. Lemma~\ref{l:cost1} is \eqref{H2}. Let $p\in F$ be a point with $\abs{X-p}=\dist(X,F)$, and suppose that $\abs{y-X}\ge C_0\abs{X-p}$. If $\rho(X,y)\le\rho(X,p)$, then $\abs{y-X}\le C e(\rho(X,y))\le C e(\rho(X,p))\le C\abs{X-p}$, which is impossible for large $C_0$. So $\rho(X,p)<\rho(X,y)$, and Lemma~\ref{l:rho}(b), (c) gives $C_0\le\abs{y-X}/\abs{X-p}\le C(\rho(X,y)/\rho(X,p))^C$. For large $C_0$ this implies $\rho(X,F)\le\rho(X,p)\le c_3\,\rho(X,y)$. Now \eqref{H1} follows from Lemma~\ref{l:cost2}.
+\end{proof}
+
+\begin{remark}\label{r:powers}
+If $L_0$ is an isotropic Laplacian on an ultrametric space, then $-L_0^\alpha$ generates a Markov semigroup for every $\alpha>0$, by a theorem of Bendikov, Grigor'yan, Pittet and Woess \cite[Theorem~3.1]{BGPW}. Our operator $L$ is not isotropic with respect to $\rho$, but it has the same order as an isotropic operator, and Lemma~\ref{l:Js} shows that $-L^{1+s}$ is the generator of a Markov process at least for small $s>0$. The process $Y$ itself is not good enough: its order is $1$, and it does not hit points. The formula $-L^{1+s}\log\abs{\cdot-X}=-k_X<0$ is a formal consequence of $L\log\abs{\cdot-X}=1-\delta_X$, $L^s1=0$ and $L^s\delta_X=-k_X$ outside $X$.
+\end{remark}
+
+\section{Plane graphs}\label{s:graphs}
+
+In this section we prove Theorem~\ref{t:graph}.
+
+\subsection{First reductions}\label{s:g1}
+
+\begin{lemma}\label{l:gr}
+Let the outer boundary of $K$ be contained in a $C^4$ graph. Then it is contained in a $C^4$ graph $\Gamma$ such that every point of $\Gamma$ lies on the boundary of the unbounded component $\Omega$ of $\C\setminus\Gamma$.
+\end{lemma}
+\begin{proof}
+Let the outer boundary $F$ be contained in the $C^4$ graph $\Gamma_0$, and let $\Omega_K$ be the unbounded component of $\C\setminus K$. The components of $\C\setminus\Gamma_0$, the faces of $\Gamma_0$, are connected and do not meet $F=\partial\Omega_K$. So each of them is contained in $\Omega_K$ or disjoint from it. The set $\Omega_K$ without the vertices of $\Gamma_0$ is connected. Hence we can join the finitely many faces in $\Omega_K$ to each other through finitely many points of $\Omega_K$ that are interior points of edges. We remove from $\Gamma_0$ a small open arc about each of these points, with closure in $\Omega_K$. Let $\Omega_1$ be the unbounded component of the complement of the new graph. It contains all faces of $\Gamma_0$ in $\Omega_K$. Let $\Gamma$ be the union of all closed edges of the new graph that have $\Omega_1$ on at least one side. Then $\partial\Omega_1\subset\Gamma$ and $\Omega_1\cap\Gamma=\emptyset$. So $\Omega_1$ is the unbounded component of $\C\setminus\Gamma$, and every point of $\Gamma$ lies on its boundary. If $x\in F$, then $x$ lies in the closure of a face in $\Omega_K$. This face is on one side of an edge that contains $x$; if $x$ is a vertex, it contains one of the sectors at $x$. So $x\in\Gamma$.
+\end{proof}
+
+From now on $\Gamma$ is as in Lemma~\ref{l:gr}, and $\diam(K\cup\Gamma)\le1$. Let $V$ be the set of vertices of $\Gamma$ and
+\[
+d(z)=\dist(z,V)\qquad(z\in\Gamma).
+\]
+$C$ and $c$ denote positive constants that depend only on $\Gamma$ and, from Section~\ref{s:nodes} on, on $\ell$, and $u\asymp v$ means $cv\le u\le Cv$. On $\Gamma$ we use the arc length, written as $\abs{dw}$. The distance of two points of one edge is comparable to the length of the arc between them. The graph $\Gamma$ is uniformly perfect. We shall prove the following statement in Sections~\ref{s:kerG}--\ref{s:sum}.
+
+\begin{proposition}\label{p:G}
+There is $\delta_0>0$, depending only on $\Gamma$, with the following property. Let $0<\delta\le\delta_0$, $N\ge1$ and $x_1,\dots,x_{N-1},M,y\in\Gamma$. Suppose that all these points have distance at least $8\delta$ from $V$, and that their mutual distances are at least $8\delta$, except possibly for $\abs{y-M}$. Then there is a strong Markov process $Z$ on $\Gamma$ with right-continuous paths which hits, started at $y$, each of the points $x_1,\dots,x_{N-1},M$ almost surely and which has the following property. Let $F_N=\{M\}$ and, for $i=N-1,\dots,1$, let $F_i=F_{i+1}\cup\{x_i\}$ if $\co_{F_{i+1}}(x_i,y)>0$ and $F_i=F_{i+1}$ otherwise. Let $S$ be the set of all $i<N$ with $F_i\ne F_{i+1}$. Then
+\[
+\sum_{i\in S}\bigl(\co_{F_{i+1}}(x_i,y)+\ell\,\P_y(T_{x_i}<T_{F_{i+1}})\bigr)\le C\log\frac1\delta .
+\]
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:graph}} by means of Proposition~\textup{\ref{p:G}}]
+By scaling we may assume that $\diam(K\cup\Gamma)\le1$. We show \eqref{prod}. Then Lemma~\ref{l:end} gives the theorem. Let $n\ge2$ and $y\in\Gamma\setminus\{x_1,\dots,x_{n-1}\}$, let $\eta=c\,n^{-1/b}$ be as in Lemma~\ref{l:sep}, and let $M$ be a point of the outer boundary of $K$ with $\abs{w_n(M)}=\norm{w_n}$. By Lemma~\ref{l:sep} the points $x_1,\dots,x_{n-1},M$ have mutual distances at least $\tau\eta/e$. Let
+\[
+\delta'=\frac c{n}\min\Bigl\{\frac{\tau\eta}e,D_n(y)\Bigr\},\qquad\delta=c_4\delta',
+\]
+with small constants $c,c_4$ that depend only on $\Gamma$. In particular $\delta\le\delta_0$. There are points $y',M'\in\Gamma$ with $\abs{y-y'}\le\delta'$ and $\abs{M-M'}\le\delta'$ whose distance from $V$ is at least $8\delta$. We have $\abs{y'-x_i}\le(1+\frac1n)\abs{y-x_i}$ for $1\le i<n$. By Lemma~\ref{l:sep}(b) with $x=M$, $\abs{w_n(M')}\ge\frac12\norm{w_n}$, and so $h_n(M')\le1+\log2$. At most $\abs V$ of the points $x_1,\dots,x_{n-1}$ have a distance less than $8\delta$ from $V$. We call their indices exceptional.
+
+Let $Z$ be the process of Proposition~\ref{p:G} for the nonexceptional nodes $x_i$, $1\le i<n$ (in the same order), and for the points $M'$ and $y'$. We use Lemma~\ref{l:red} for $N=n$, $y'$, $M'$ and the set $S$ of the nonexceptional $i$ with positive cost. For an exceptional index $i$ the cost of $x_i$ is at most $-\log\abs{y'-x_i}\le C\log\frac1\delta$, because the diameter of $\Gamma$ is at most $1$. So
+\[
+\log\norm{w_n}-\sum_{1\le i<n}\log\abs{y-x_i}\le1+\log\norm{w_n}-\sum_{1\le i<n}\log\abs{y'-x_i}\le C\log\frac1\delta\le C'\log\frac n{D_n(y)},
+\]
+where $C'$ depends also on $\tau$ and on the constants in \eqref{hold}. This is \eqref{prod}.
+\end{proof}
+
+\subsection{The trace of the Brownian motion on $\Gamma$}\label{s:kerG}
+Every point $z\in\Gamma\setminus V$ has two \emph{sides}. Each of them faces a component of $\Chat\setminus\Gamma$, and by Lemma~\ref{l:gr} at least one of them faces $\Omega$, or more precisely $\Omega\cup\{\infty\}$, which we also denote by $\Omega$. All points of $\Gamma$ are regular for the Dirichlet problem. For a bounded Borel function $f$ on $\Gamma$ let $Hf$ be the harmonic extension of $f$ to all components of $\Chat\setminus\Gamma$. If $f$ is of class $C^2$ near $z\in\Gamma\setminus V$, let $A_0f(z)$ be the sum of the two normal derivatives of $Hf$ at $z$, both in the direction from $\Gamma$ into the component. Then
+\begin{equation}\label{A0}
+A_0f(z)=\mathrm{p.v.}\!\int_\Gamma(f(w)-f(z))\,P(z,w)\,\abs{dw},\qquad P=\sum P_{\sigma\sigma'},\qquad P_{\sigma\sigma'}(z,w)=\frac1{2\pi}\,\partial_n\partial_{n'}G_D(z,w)>0 .
+\end{equation}
+The sum is over all pairs $(\sigma,\sigma')$ of a side of $z$ and a side of $w$ that face the same component $D$. Since both $z$ and $w$ have a side that faces $\Omega$, $P(z,w)>0$ for all $z\ne w$ in $\Gamma\setminus V$. $P$ is symmetric. For a half-plane $P_{\sigma\sigma'}(z,w)=\frac1{\pi\abs{z-w}^2}$. The operator $A_0$ is the generator of the trace of the planar Brownian motion on $\Gamma$. Let $g$ be the Green function of $\Omega$ with pole at $\infty$, $\mu$ the equilibrium measure of $\Gamma$, and $\mu'$ its density with respect to the arc length. Then $2\pi\mu'(z)$ is the sum of $\partial_ng(z)$ over the sides of $z$ that face $\Omega$.
+
+\begin{lemma}\label{l:A0}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $A_0f_X(z)=-2\pi\mu'(z)$ for $X\in\Gamma$ and $z\in\Gamma\setminus(V\cup\{X\})$.
+\item Let $R$ be a continuous function on $\Gamma$ that is of class $C^2$ on every closed edge, and let $\psi=\frac1{2\pi}A_0R$. Then $\psi$ is integrable, $\int_\Gamma\psi\,\abs{dw}=0$, and $\int_\Gamma f_X\psi\,\abs{dw}=R(X)-\int R\,d\mu$ for $X\in\Gamma$.
+\item Let $z\in\Gamma\setminus V$, and let $r>0$ be smaller than the distance of $z$ from $V$ and from the other edges. Let $\Gamma'=\Gamma\setminus D(z,r)$ and $J_r=\Gamma\cap D(z,r)$, and let $\omega$ and $G'$ be the harmonic measure at $z$ and the Green function of $\Chat\setminus\Gamma'$. If $f$ is continuous on $\Gamma$ and of class $C^2$ on $\overline{J_r}$, then $\int f\,d\omega-f(z)=\frac1{2\pi}\int_{J_r}G'(z,s)\,A_0f(s)\,\abs{ds}$.
+\end{enumerate}
+\end{lemma}
+
+We prove this lemma after the next one. First we describe $\Gamma$ near its vertices. Let $r_0\in(0,\frac1{16}]$ be so small that the discs $D(v,8r_0)$, $v\in V$, are disjoint, that every edge has length at least $32r_0$, and that for every $v\in V$ the set $\Gamma\cap D(v,8r_0)$ is the union of $k(v)\ge1$ arcs that start at $v$, the \emph{rays} at $v$. If $\gamma$ is the parametrization of a ray by the arc length $t$, then
+\begin{equation}\label{ray}
+\gamma(t)=v+te^{i\theta}(1+O(t)),\qquad\gamma'(t)=e^{i\theta}(1+O(t)),\qquad\gamma''(t)=O(1),
+\end{equation}
+and different rays at $v$ have different directions $e^{i\theta}$. The components of $D(v,8r_0)\setminus\Gamma$ are the \emph{sectors} at $v$. Let $\alpha_W\in(0,2\pi]$ be the angle of the sector $W$ at $v$, and $\kappa_W=\pi/\alpha_W\ge\frac12$. We have $\alpha_W=2\pi$ if and only if $v$ is a free end. Let $\kappa_{\min}\ge\frac12$ and $\kappa_{\max}$ be the smallest and the largest number $\kappa_W$. Two rays are \emph{adjacent} if they border a common sector.
+
+\begin{lemma}\label{l:conf}
+If $r_0$ is small enough, then for every sector $W$ at a vertex $v$ there is a conformal map $\Phi$ of $W$ onto the half-disc $\{\abs\zeta<1,\ \operatorname{Im}\zeta>0\}$ that maps the two sides of $W$ into the diameter, with $\Phi(v)=0$ and
+\begin{equation}\label{Phi}
+\abs{\Phi'(w)}\asymp\abs{w-v}^{\kappa_W-1},\qquad\abs{\Phi(w)}\asymp\abs{w-v}^{\kappa_W}\qquad(w\in\overline W,\ 0<\abs{w-v}\le4r_0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $v=0$ and $\kappa=\kappa_W$. If $r_0$ is small, a branch of $p(w)=w^\kappa$ is defined and injective on $W$. Let $\gamma$ be one side of $W$, as in \eqref{ray}, and let $u=t^\kappa$. The derivative of $p(\gamma(t))$ with respect to $u$ is $p'(\gamma(t))\gamma'(t)/(\kappa t^{\kappa-1})=e^{i\kappa\theta}(1+O(u^{1/\kappa}))$, and the second derivative is $O(u^{1/\kappa-1})$. So the first derivative is H\"older continuous with the exponent $\min\{1,1/\kappa\}$. Since $\kappa\alpha_W=\pi$, the images of the two sides of $W$ have opposite directions at $0$, and together they form an arc whose tangent is H\"older continuous. Let $\varphi$ be the conformal map of $p(W)$ onto the half-disc with $\varphi(0)=0$ that maps the image of $\partial W\cap\{\abs w=8r_0\}$ onto the half-circle. By the local form of the theorem of Kellogg and Warschawski \cite[Section~3.3]{PomB}, $\abs{\varphi'}\asymp1$ on $p(W\cap D(0,4r_0))$, up to the boundary. Put $\Phi=\varphi\circ p$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\textup{\ref{l:A0}}]
+(a) $Hf_X$ is $f_X$ in the bounded components of $\C\setminus\Gamma$ and $f_X-g$ in $\Omega$. The normal derivatives of $f_X$ on the two sides of $z$ cancel.
+
+(b) Let $v\in V$, and assume that $R(v)=0$, so that $\abs{R(X)}\le C\abs{X-v}$. Let $w$ be a point in a sector $W$ at $v$ with $\abs{w-v}=\varrho$, and $\kappa=\kappa_W$. By \eqref{Phi} the harmonic measure of $\{X\in\Gamma:\abs{X-v}\ge t\}$ at $w$ is at most $C(\varrho/t)^\kappa$ for $\varrho\le t\le4r_0$. So $\abs{HR(w)}\le C(\varrho^\kappa+\varrho\log\frac1\varrho)$, and Schauder's estimate, applied in $\{\frac\varrho2<\abs{\cdot-v}<2\varrho\}$ after scaling, gives $\abs{\nabla HR(w)}\le C(\varrho^{\kappa-1}+\log\frac1\varrho)$. Since $\kappa\ge\frac12$, $\psi$ is integrable, and the flux of $\nabla HR$ through small circles about $v$ tends to $0$. So the continuous function $HR$ on $\Chat$ has the distributional Laplacian $2\pi\psi\,\abs{dw}$ on $\C$. It is bounded near $\infty$, and hence $\int\psi\,\abs{dw}=0$. Then $HR-\int_\Gamma\log\abs{\cdot-w}\,\psi(w)\abs{dw}$ is a bounded harmonic function on $\C$, that is, the constant $HR(\infty)=\int R\,d\mu$.
+
+(c) Let $u$ be the harmonic extension of $f|_{\Gamma'}$ to $\Chat\setminus\Gamma'$. Then $u-Hf$ vanishes on $\Gamma'$, and its Laplacian is $-A_0f\,\abs{ds}$ on $J_r$. So $u-Hf=\frac1{2\pi}\int_{J_r}G'(\cdot,s)A_0f(s)\,\abs{ds}$. At $z$ this is the claim.
+\end{proof}
+
+For a side $\sigma$ of $z\in\Gamma\setminus V$ let $m_\sigma(z)=\abs{z-v}^{\kappa_W-1}$ if $\abs{z-v}<r_0$ for some $v\in V$ and $\sigma$ faces the sector $W$ at $v$, and $m_\sigma(z)=1$ if $d(z)\ge r_0$. For $\kappa,a,b>0$ let
+\[
+K_\kappa(a,b)=\frac{(ab)^{\kappa-1}}{(a^\kappa+b^\kappa)^2}.
+\]
+
+\begin{lemma}\label{l:ker}
+If $r_0$ is small enough, the following holds for all $z,w\in\Gamma\setminus V$ with $z\ne w$, all sides $\sigma$ of $z$ and $\sigma'$ of $w$ that face the same component $D$, and all $v\in V$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $W$ be a sector at $v$, $0<r\le8r_0$, and let $u>0$ be harmonic in $W\cap D(v,r)$ with boundary values $0$ on the sides of $W$. There is a number $A>0$ with $\partial_nu(X)\asymp A\abs{X-v}^{\kappa_W-1}$ for all $X$ on the sides of $W$ with $\abs{X-v}\le\frac r2$.
+\item There is $c_G\in(0,\frac14)$, depending only on $\Gamma$, such that $\Gamma\cap D(z,2c_Gd(z))$ lies in the edge of $z$, and such that the following holds for $0<r\le2c_Gd(z)$. Let $u>0$ be harmonic on one side of $\Gamma$ in $D(z,r)$ with boundary values $0$ on $\Gamma\cap D(z,r)$. Then $\partial_nu(z')\asymp\partial_nu(z)$ and $\bigl|\frac{d^k}{ds^k}\partial_nu(z')\bigr|\le Cr^{-k}\,\partial_nu(z)$ for $z'\in\Gamma\cap D(z,\frac r2)$ and $k=1,2$, where $s$ is the arc length.
+\item Let $a=\abs{z-v}\le4r_0$ and $b=\abs{w-v}\le4r_0$, and suppose that $\sigma$ and $\sigma'$ face the same sector $W$ at $v$. Let $\kappa=\kappa_W$. If $\sigma$ and $\sigma'$ are on the same side of the same ray, then $P_{\sigma\sigma'}(z,w)\asymp(ab)^{\kappa-1}/(a^\kappa-b^\kappa)^2$. Otherwise $P_{\sigma\sigma'}(z,w)\asymp K_\kappa(a,b)$.
+\item In all cases that are not contained in \textup{(c)} for any vertex, $P_{\sigma\sigma'}(z,w)\asymp m_\sigma(z)\,m_{\sigma'}(w)$, where we assume in addition that $\abs{z-w}\ge\frac14r_0$ if $\sigma$ and $\sigma'$ are on the same side of the same edge.
+\item $\mu'(z)$ is comparable to the sum of $m_\sigma(z)$ over the sides $\sigma$ of $z$ that face $\Omega$. In particular, $\mu'>0$.
+\item $\bigl|P(z,w)-\frac2{\pi\abs{z-w}^2}\bigr|\le C\,d(z)^{-2}$ if $\abs{z-w}\le c_Gd(z)$.
+\item For Borel sets $B\subset\Gamma$ let $P(z,B)=\int_BP(z,w)\,\abs{dw}$. Let $0<s\le1\le u$. Then
+\begin{align*}
+P(z,\{\abs{\cdot-v}\le s/u\})&\le Cu^{-\kappa_{\min}}P(z,\{\abs{\cdot-v}\le s\})&&\text{if }\abs{z-v}\ge2s,\\
+P(z,\{\abs{\cdot-v}\ge us\})&\le Cu^{-\kappa_{\min}}P(z,\{\abs{\cdot-v}\ge s\})&&\text{if }\abs{z-v}\le\tfrac s2 .
+\end{align*}
+Moreover, $P(z,\{\abs{\cdot-z}\ge a\,d(z)\})\le C(a)/d(z)$ for $a>0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By \eqref{Phi} it is enough to prove this for $u\circ\Phi^{-1}$, which is positive and harmonic in a half-disc of radius comparable to $r^{\kappa_W}$ with boundary values $0$ on the diameter. By the Poisson formula, its normal derivatives at the points of the diameter with $\abs\zeta\le cr^{\kappa_W}$ are comparable to each other. This gives (a) for $\abs{X-v}\le c'r$. For $c'r\le\abs{X-v}\le\frac r2$ apply (b) a bounded number of times.
+
+(b) The first claim is clear. After scaling by $\frac1r$ the arc $\Gamma\cap D(z,r)$ is close to a segment in $C^4$. The claims follow from Harnack's inequality, Hopf's lemma and Schauder's estimates up to the boundary.
+
+(c) Let $\Phi$ be the map of Lemma~\ref{l:conf}. It is real and monotone on each side of $W$. For two points of the same side of $W$, integration of \eqref{Phi} along this side gives $\abs{\Phi(z)-\Phi(w)}\asymp\abs{a^\kappa-b^\kappa}$. For points of different sides $\Phi$ has different signs, and so $\abs{\Phi(z)-\Phi(w)}\asymp a^\kappa+b^\kappa$. The kernel $\frac1{2\pi}\partial_n\partial_{n'}G$ of the half-disc at two points $x,x'\in(-1,1)$ is $\frac{(1-x^2)(1-x'^2)}{\pi(x-x')^2(1-xx')^2}$, and $\abs{\Phi}\le1-c$ on $\overline W\cap D(v,4r_0)$. So the kernel $P^W$ of $W$ has the claimed size. Since $G_W\le G_D$, this is a lower bound for $P_{\sigma\sigma'}$. For the upper bound we write
+\[
+G_D(\zeta,\zeta')=G_W(\zeta,\zeta')+\int G_D(\xi,\zeta')\,d\omega_\zeta^W(\xi)\qquad(\zeta,\zeta'\in W),
+\]
+where we integrate over $\partial W\cap\{\abs{\xi-v}=8r_0\}$. We take the normal derivatives at $z$ and $w$ and apply (a) in both variables. The contribution of the integral is at most $C(ab)^{\kappa-1}\le CK_\kappa(a,b)$.
+
+(d) Suppose that $\abs{z-v'}<r_0$ for a vertex $v'$, and that $\sigma$ faces the sector $W$ at $v'$. For $\zeta'$ near $w$ on the side $\sigma'$, the function $G_D(\cdot,\zeta')$ is positive and harmonic in $W\cap D(v',4r_0)$. By (a), its normal derivative at $z$ is comparable to $m_\sigma(z)$ times its normal derivative at the point of the same side with distance $r_0$ from $v'$. The same argument applies to $w$. So we may assume that $d(z)\ge r_0$ and $d(w)\ge r_0$, and then the claim follows from the continuity and the positivity of $P_{\sigma\sigma'}$ by compactness. (e) is proved in the same way, with $g$ in place of $G_D(\cdot,\zeta')$.
+
+(f) Let $\sigma$ be a side of $z$, and let $D'$ be a subdomain of $D$ of size comparable to $d(z)$ whose boundary is of class $C^{3,1/2}$ on this scale and contains the arc of $\Gamma$ of length $\frac32c_Gd(z)$ on both sides of $z$. Let $h$ be the boundary function, in terms of the arc length, of a conformal map of $D'$ onto a half-plane. The kernel of $D'$ is
+\[
+\frac{h'(s)h'(t)}{\pi(h(s)-h(t))^2}=\frac1{\pi(s-t)^2}+O(d(z)^{-2}),
+\]
+by Taylor's formula, since $h$ is of class $C^3$ on the scale $d(z)$. As in (c), the difference between the kernels of $D'$ and $D$ at points of the side $\sigma$ is $O(d(z)^{-2})$. If two different sides of the edge of $z$ face the same component, the corresponding part of $P(z,w)$ is $O(d(z)^{-2})$ by (c) and (d). Finally, $(s-t)^{-2}=\abs{z-w}^{-2}+O(1)$ for the points $z$ and $w$ with the parameters $s$ and $t$. In particular, $P(z,w)$ has no term of the form $c/(s-t)$, so that the principal value with respect to the arc length in \eqref{A0} is the right one also on curved edges.
+
+(g) Let $\abs{z-v}\ge2s$. We may assume that $s\le r_0$, since the case $s>r_0$ follows from the case $s=r_0$ with another constant. For $b=\abs{w-v}\le s$ every term $P_{\sigma\sigma'}(z,w)$ is by (c) and (d) comparable to $b^{\kappa-1}$ times a factor that does not depend on $w$; here $\kappa$ is the number $\kappa_W$ of the sector that $\sigma'$ faces. Integration over $b\le s/u$ and $b\le s$ gives the first inequality. Let $a=\abs{z-v}\le\frac s2$. We may assume that $us\le1$, because $\diam\Gamma\le1$. Then $u\le1/r_0$ if $s>r_0$, and so we may assume that $s\le r_0$. Let $\sigma$ be a side of $z$, let $W$ be the sector that it faces, and $\kappa=\kappa_W$. By (c), the terms with $\sigma$ contribute at least $c\,a^{\kappa-1}s^{-\kappa}$ to $P(z,\{\abs{\cdot-v}\ge s\})$, and by (c) and (d) they contribute at most $Ca^{\kappa-1}((us)^{-\kappa}+1)\le Ca^{\kappa-1}(us)^{-\kappa}$ to $P(z,\{\abs{\cdot-v}\ge us\})$. This gives the second inequality. The last claim follows in the same way.
+\end{proof}
+
+\subsection{The compensating kernel}\label{s:psi}
+For $z=\gamma(s_z)\in\Gamma\setminus V$, where $\gamma$ is the parametrization of the edge $e(z)$ of $z$ by the arc length, let
+\begin{equation}\label{qz}
+q_z(X)=-\frac{d^2}{ds^2}\Bigl|_{s=s_z}\log\abs{\gamma(s)-X}=\Re\Bigl[\frac{\gamma'(s_z)^2}{(z-X)^2}-\frac{\gamma''(s_z)}{z-X}\Bigr]\qquad(X\ne z).
+\end{equation}
+As a function of $X$ this is harmonic in $\Chat\setminus\{z\}$. There is a function $N$ of class $C^2$ on $[0,l]^2$ with $\log\abs{\gamma(s)-\gamma(t)}=\log\abs{s-t}+N(s,t)$, because $\int_0^1\gamma'(t+\vartheta(s-t))\,d\vartheta$ is of class $C^3$ and does not vanish. Hence
+\begin{equation}\label{qedge}
+q_z(\gamma(s_z+t))=t^{-2}+O(1),\qquad\abs{q_z(X)}\le Cd(z)^{-2}\quad\text{if }\abs{X-z}\ge c_Gd(z).
+\end{equation}
+A diffusion along the edge gives the good sign $-q_z(X)<0$ for the points $X$ near $z$ on the same edge. But $q_z(X)$ can be negative for points $X$ on other edges. In this section we construct a kernel that compensates these terms exactly.
+
+We fix numbers $m_1,p>2+\kappa_{\max}$ with $m_1\ge3$, a smooth function $\phi>0$ on $(0,\infty)$ with $\phi(x)=x^{m_1}$ for $x\le\frac12$ and $\phi(x)=x^{-p}$ for $x\ge2$, and a smooth function $\eta_0$ with $0\le\eta_0\le1$, $\eta_0=1$ on $[0,1]$ and $\eta_0=0$ on $[2,\infty)$. For $z\in\Gamma\setminus V$ let the \emph{slack function} $\Sigma_z\ge0$ on $\Gamma$ be defined as follows. We put $\Sigma_z=0$ on $\Gamma\setminus e(z)$. If $d(z)=\abs{z-v}<r_0$ with $v\in V$, then
+\[
+\Sigma_z(X)=d(z)^{-2}\,\phi\Bigl(\frac{\abs{X-v}}{d(z)}\Bigr)\,\eta_0\Bigl(\frac{\abs{X-v}}{r_0}\Bigr)\qquad(X\in e(z)).
+\]
+If $d(z)\ge r_0$, then $\Sigma_z$ is on $e(z)$ a fixed function that depends only on the edge, is of class $C^2$ and positive inside the edge, and equals $\abs{X-v}^{m_1}$ near its end points $v$.
+
+Let $0<c_*<\frac18c_G$, and let $\chi_0$ be a smooth function on $[0,\infty)$ with $\chi_0=0$ on $[0,\frac12c_*]$, $\chi_0=1$ on $[c_*,\infty)$ and $0\le\chi_0'\le3/c_*$. For $z=\gamma(s_z)$ let $\chi_z(\gamma(s))=\chi_0(\abs{s-s_z}/d(z))$ on $e(z)$ and $\chi_z=1$ on $\Gamma\setminus e(z)$. For $0<c_1<1$ we define
+\begin{equation}\label{Rz}
+R_z=\chi_z\,(q_z-c_1\Sigma_z)-\frac{a_z}{d(z)^2}\,(1-\chi_z),\qquad\int R_z\,d\mu=0,\qquad\psi_z=\frac1{2\pi}A_0R_z ,
+\end{equation}
+where the second equation defines the number $a_z$. The kernel $\psi_z$ is the compensating kernel.
+
+\begin{lemma}\label{l:slack}
+We have $\int\Sigma_z\,d\mu\le C\mu'(z)/d(z)$ and $\abs{A_0[\chi_z\Sigma_z](w)}\le\frac C{d(z)}P(z,w)$ for $z,w\in\Gamma\setminus V$ with $\abs{z-w}\ge2c_*d(z)$. Here $C$ may depend on $c_*$.
+\end{lemma}
+\begin{proof}
+Let $d=d(z)<r_0$ and $d=\abs{z-v}$. (If $d\ge r_0$, the proof is the same with $d$ replaced by $1$ and with both end points of $e(z)$.) Let $x=\abs{X-v}$ for $X\in e(z)$. For $0<\kappa\le\kappa_{\max}$ and $b>0$
+\begin{equation}\label{s1}
+\int_0^\infty d^{-2}\phi\Bigl(\frac xd\Bigr)x^{\kappa-1}\,dx\le Cd^{-1}\cdot d^{\kappa-1},\qquad\int_0^\infty d^{-2}\phi\Bigl(\frac xd\Bigr)K_\kappa(x,b)\,dx\le Cd^{-1}K_\kappa(d,b).
+\end{equation}
+The first inequality holds since $p>\kappa$. In the second one we may assume that $d=1$, because $K_\kappa$ is homogeneous of degree $-2$. If $b\le1$, the parts $x\le b$, $b\le x\le1$ and $x\ge1$ of the integral are at most $Cb^{m_1-1}$, $Cb^{\kappa-1}$ and $Cb^{\kappa-1}$, and $K_\kappa(1,b)\asymp b^{\kappa-1}$. If $b\ge1$, the parts $x\le b$ and $x\ge b$ are at most $Cb^{-\kappa-1}$ and $Cb^{-p-1}$, and $K_\kappa(1,b)\asymp b^{-\kappa-1}$. The first claim of the lemma follows from the first inequality and Lemma~\ref{l:ker}(e), since $z$ and the points $X\in e(z)$ near $v$ have the same sides.
+
+\emph{The case $w\notin e(z)$.} Then $0\le A_0[\chi_z\Sigma_z](w)\le\int_{e(z)}\Sigma_z(X)P(X,w)\,\abs{dX}$. We consider each pair $(\sigma,\sigma')$ of a side $\sigma$ of $e(z)$ and a side $\sigma'$ of $w$ separately. By Lemma~\ref{l:ker}(c), (d), $P_{\sigma\sigma'}(X,w)$ is comparable to $K_\kappa(x,\abs{w-v})$ or to $m_\sigma(X)m_{\sigma'}(w)$ for all $X$ with $\Sigma_z(X)\ne0$. So \eqref{s1} gives $\int\Sigma_zP_{\sigma\sigma'}(\cdot,w)\,\abs{dX}\le\frac CdP_{\sigma\sigma'}(z,w)$.
+
+\emph{The case $w\in e(z)$.} Let $b=\abs{w-v}$. If $b\ge4r_0$, then $\Sigma_z$ vanishes near $w$, and we argue as before. Let $b<4r_0$ and $\widehat\Sigma=d^{-2}\phi(b/d)$. For $k\le2$ the $k$-th derivatives of $\chi_z\Sigma_z$ along $e(z)$ in $D(w,\frac b4)$ are at most $Cb^{-k}\widehat\Sigma$; note that $b\asymp d$ if $\chi_z$ is not constant there, because $\abs{z-w}\ge2c_*d$. By Lemma~\ref{l:ker}(f), the part of the integral in \eqref{A0} for $A_0[\chi_z\Sigma_z](w)$ over $\Gamma\cap D(w,\frac b4)$ is at most $C\widehat\Sigma/b$ in absolute value. The part over the complement is at least $-\widehat\Sigma\,P(w,\{\abs{\cdot-w}\ge\frac b4\})\ge-C\widehat\Sigma/b$. It is at most the integral of $\Sigma_z(X)P(X,w)$ over $\abs{X-w}\ge\frac b4$. There the kernel in Lemma~\ref{l:ker}(c) for two points on the same side of the same ray is comparable to $K_\kappa(x,b)$ as well. So \eqref{s1} gives the upper bound $\frac CdP(z,w)$ as before. Finally, we have $\widehat\Sigma/b\le\frac CdK_\kappa(d,b)\le\frac CdP(z,w)$ for the number $\kappa$ of a sector at $e(z)$. Indeed, for $b\le d$ the left side is $C d^{-3}(b/d)^{m_1-1}$ at most, and $\frac1dK_\kappa(d,b)\asymp d^{-3}(b/d)^{\kappa-1}$. For $b\ge d$ the two sides are comparable to $d^{p-2}b^{-p-1}$ and $d^{\kappa-2}b^{-\kappa-1}$.
+\end{proof}
+
+\begin{lemma}\label{l:psi}
+If first $c_*$ and then $c_1$ are chosen small enough, depending only on $\Gamma$, then for all $z\in\Gamma\setminus V$, with $d=d(z)$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\frac1{2c_*^2}\le a_z\le\frac5{c_*^2}$.
+\item $\int_\Gamma f_X\psi_z\,\abs{dw}=R_z(X)$ for $X\in\Gamma$, and $\int_\Gamma\psi_z\,\abs{dw}=0$.
+\item $\psi_z(w)\ge c\,d^{-3}$ for $w\in\Gamma$ with $\abs{w-z}\le\frac14c_*d$.
+\item There is $C_1$ with $\abs{\psi_z(w)}\le\frac{C_1}dP(z,w)$ for $w\in\Gamma\setminus V$, $w\ne z$, and $\abs{\psi_z(w)}\le C_1d^{-3}$ if $\abs{w-z}\le2c_*d$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+On each closed edge different from $e(z)$ we have $R_z=q_z$. On $e(z)$ the function $\Sigma_z$ is of class $C^2$ and vanishes at the end points. So $R_z$ is continuous on $\Gamma$ and of class $C^2$ on every closed edge, and (b) follows from Lemma~\ref{l:A0}(b).
+
+\emph{Two identities.} Let $\varphi$ be of class $C^2$ on $[-c_*d,c_*d]$, let $\varphi^*(t)=(1-\chi_0(\abs t/d))\varphi(t)$, and
+\[
+\cL[\varphi]=\int\log\abs t\,(\varphi^*)''(t)\,dt+\int\frac{\partial^2N}{\partial s^2}(s_z,s_z+t)\,\varphi^*(t)\,dt .
+\]
+This is the second derivative at $s=0$ of $\int\log\abs{\gamma(s_z+s)-\gamma(s_z+t)}\,\varphi^*(t)\,dt$. For all $s$ near $0$ we have $\int\log\abs{X-\gamma(s_z+s)}\,d\mu(X)=\log\capa\Gamma$. We write $\mu=(1-\chi_z)\mu+\chi_z\mu$, where $z$ is fixed, and differentiate twice with respect to $s$. By \eqref{qz} this gives
+\begin{equation}\label{id1}
+\int\chi_zq_z\,d\mu=\cL[\mu'(\gamma(s_z+\cdot))].
+\end{equation}
+Let $w'$ be a point of a component $D$ of $\Chat\setminus\Gamma$. For $\zeta\in\Gamma$ we have $\int\log\abs{X-\zeta}\,d\omega_{w'}^D(X)=\log\abs{w'-\zeta}$, minus $g(w')$ if $D=\Omega$. In the same way as before we get $H[\chi_zq_z](w')=q_z(w')+\cL[\varphi_{w'}]$, where $\varphi_{w'}(t)$ is the density of $\omega_{w'}^D$ at $\gamma(s_z+t)$. Let $w'$ tend to a point $w\in\Gamma\setminus V$ with $\abs{w-z}\ge2c_*d$. We take the normal derivatives on both sides of $w$ and add them. Those of $q_z$ cancel, because $q_z$ is harmonic near $w$. Hence
+\begin{equation}\label{id2}
+A_0[\chi_zq_z](w)=\cL[P(w,\gamma(s_z+\cdot))]\qquad(\abs{w-z}\ge2c_*d).
+\end{equation}
+
+\emph{The size of $\cL$.} Integration by parts gives $\int\log\abs t\,\frac{d^2}{dt^2}(1-\chi_0(\abs t/d))\,dt=\frac{m_0}d$ with $m_0=2\int\chi_0'(r)\frac{dr}r\in[\frac2{c_*},\frac4{c_*}]$. If $\varphi(t)=t$, the first integral in the definition of $\cL[\varphi]$ is $0$, since the integrand is odd. If $\varphi(t)=t^2e(t)$ with a bounded function $e$, it is $-\int(1-\chi_0(\abs t/d))e(t)\,dt$. So by Taylor's formula
+\begin{equation}\label{Lest}
+\Bigl|\cL[\varphi]-\frac{m_0}d\,\varphi(0)\Bigr|\le c_*d\sup\abs{\varphi''}+Cc_*d\sup\abs\varphi ,
+\end{equation}
+where the suprema are over $\abs t\le c_*d$, and $C$ does not depend on $c_*$.
+
+(a) Near $z$, $2\pi\mu'$ is a sum of normal derivatives of the positive harmonic function $g$, and $g=0$ on $\Gamma$. By Lemma~\ref{l:ker}(b) with $r=c_Gd$, the second derivative of $\mu'$ on $\Gamma\cap D(z,c_*d)$ is at most $Cd^{-2}\mu'(z)$. So $\int\chi_zq_z\,d\mu=\frac{\mu'(z)}d(m_0+O(c_*))$ by \eqref{id1} and \eqref{Lest}. In the same way $\int(1-\chi_z)\,d\mu=d\,\mu'(z)\,m_0'(1+O(c_*))$ with $m_0'=2\int_0^\infty(1-\chi_0(r))\,dr\in[c_*,2c_*]$. Now \eqref{Rz} and Lemma~\ref{l:slack} give
+\[
+a_z=\frac{d^2\int\chi_z(q_z-c_1\Sigma_z)\,d\mu}{\int(1-\chi_z)\,d\mu}=\frac{m_0}{m_0'}(1+O(c_*))+O\Bigl(\frac{C(c_*)c_1}{c_*}\Bigr),
+\]
+and $m_0/m_0'\in[c_*^{-2},4c_*^{-2}]$. We choose $c_*$ and then $c_1$ small.
+
+(c) By \eqref{qedge}, $q_z\ge-Cd^{-2}$ on $\{\chi_z>0\}$, where $C$ does not depend on $c_*$. By (a) this is at least $-\frac14a_zd^{-2}$ if $c_*$ is small, and $c_1\Sigma_z\le Cc_1d^{-2}\le\frac14a_zd^{-2}$. Hence
+\[
+R_z+a_zd^{-2}=\chi_z\,(q_z+a_zd^{-2}-c_1\Sigma_z)\ge\frac{a_z}{2d^2}\chi_z\ge0\quad\text{on }\Gamma .
+\]
+The left side vanishes at the points of $e(z)$ with an arc length distance at most $\frac12c_*d$ from $z$. So for $\abs{w-z}\le\frac14c_*d$
+\[
+\psi_z(w)=\frac1{2\pi}\int_\Gamma\bigl(R_z(X)+a_zd^{-2}\bigr)P(w,X)\,\abs{dX}\ge\frac{a_z}{4\pi d^2}\int_\Gamma\chi_z(X)P(w,X)\,\abs{dX}\ge c\,d^{-3} .
+\]
+
+(d) Let $\abs{w-z}\ge2c_*d$. Near $z$, $P(w,\cdot)$ is a sum of normal derivatives of functions that are positive and harmonic on one side of $\Gamma$ in $D(z,2c_*d)$ and vanish on $\Gamma$. By \eqref{id2}, \eqref{Lest} and Lemma~\ref{l:ker}(b) with $r=2c_*d$, $\abs{A_0[\chi_zq_z](w)}\le\frac CdP(w,z)$. Moreover, $A_0[1-\chi_z](w)=\int(1-\chi_z(X))P(w,X)\,\abs{dX}\le Cd\,P(w,z)$. With Lemma~\ref{l:slack} and (a) we get the first estimate in (d). Let $0<\abs{w-z}\le2c_*d$. Then $\abs{R_z}\le Cd^{-2}$ on $\Gamma$, and the derivatives of $R_z$ of order $k\le2$ along $e(z)$ near $w$ are at most $Cd^{-2-k}$. So $\abs{\psi_z(w)}\le Cd^{-3}$ by Lemma~\ref{l:ker}(f), (g), while $P(z,w)\ge c\,d^{-2}$.
+\end{proof}
+
+From now on $c_*$ and $c_1$ are fixed as in Lemma~\ref{l:psi}. By \eqref{qedge} we may assume in addition that $c_*$ is so small that $q_z(X)\ge\frac12\abs{X-z}^{-2}$ if $\chi_z(X)<1$.
+
+\subsection{The generator}\label{s:gen}
+Let $\varepsilon,\varrho_0\in(0,1)$. For $z\in\Gamma\setminus V$ let $\varrho=\varrho_0d(z)$, and for $1\le u\le2$ let $\omega_z^u$ be the harmonic measure of $\Chat\setminus(\Gamma\setminus D(z,u\varrho))$ at $z$. For functions $f$ on $\Gamma$ we define
+\begin{equation}\label{Agen}
+\cA f(z)=\varepsilon d(z)f''(z)+\frac1\varrho\int_1^2\Bigl(\int f\,d\omega_z^u-f(z)\Bigr)du+\varepsilon d(z)\int_\Gamma f\psi_z\,\abs{dw},
+\end{equation}
+where $f''$ is the second derivative with respect to the arc length. For $z,X\in\Gamma$ and $z\notin V$, $X\ne z$, let
+\begin{equation}\label{sz}
+s_z(X)=(1-\chi_z(X))\,\abs{X-z}^{-2}+\chi_z(X)\,\Sigma_z(X)\ge0 .
+\end{equation}
+
+\begin{lemma}\label{l:G}
+Let first $\varepsilon$ and then $\varrho_0$ be small enough, depending only on $\Gamma$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\cA f(z)=\varepsilon d(z)f''(z)+\int_\Gamma(f(w)-f(z))J(z,w)\,\abs{dw}$ with $J\asymp\widetilde P$, where $\widetilde P(z,w)=P(z,w)$ if $\abs{w-z}\ge\frac14c_*d(z)$ and $\widetilde P(z,w)=d(z)^{-2}$ if $\abs{w-z}<\frac14c_*d(z)$. In particular, $J>0$ and $\int_\Gamma J(z,w)\,\abs{dw}\le C/d(z)$.
+\item There is $c_2>0$ with
+\begin{equation}\label{G}
+\cA f_X(z)\le-c_2\,d(z)\,s_z(X)\qquad(z\in\Gamma\setminus V,\ X\in\Gamma,\ X\ne z).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $d=d(z)$, $r=u\varrho$, $J_r=\Gamma\cap D(z,r)$ and $\Gamma'=\Gamma\setminus D(z,r)$, let $G'$ be the Green function of $\Chat\setminus\Gamma'$, and let $k_u$ be the density of $\omega_z^u$.
+
+(a) Lemma~\ref{l:A0}(c) for functions $f$ that vanish near $\overline{J_r}$ gives
+\begin{equation}\label{ku}
+k_u(w)=\frac1{2\pi}\int_{J_r}G'(z,s)\,P(s,w)\,\abs{ds}\qquad(w\in\Gamma').
+\end{equation}
+Since $D(z,r)\cap\Gamma'=\emptyset$, $G'(z,s)\ge\log\frac r{\abs{s-z}}$, and so $\int_{J_r}G'(z,s)\,\abs{ds}\ge2r$. As $\Gamma'$ contains two arcs of diameter at least $r$ that begin at distance $r$ from $z$, $G'(z,s)\le C(1+\log\frac r{\abs{s-z}})$, and $G'(z,s)\le C(1-\frac{\abs{s-z}}r)^{1/2}$ for $\abs{s-z}\ge\frac r2$. Let $\abs{w-z}\ge\frac14c_*d$. By Lemma~\ref{l:ker}(b), $P(s,w)=P(z,w)(1+O(\varrho_0))$ for $s\in J_r$, and hence $\frac\varrho4P(z,w)\le k_u(w)\le C\varrho P(z,w)$. If $r<\abs{w-z}<\frac14c_*d$, then \eqref{ku} and Lemma~\ref{l:ker}(f) give $k_u(w)\le Cr^{-1}+Cr^{-1/2}(\abs{w-z}-r)^{-1/2}$, and so $\int_1^2k_u(w)\,du\le C/\varrho$, where $k_u(w)=0$ for $u\varrho>\abs{w-z}$. Since $\int\psi_z\abs{dw}=0$, the representation in (a) holds with
+\[
+J(z,w)=\frac1\varrho\int_1^2k_u(w)\,du+\varepsilon d\,\psi_z(w).
+\]
+If $\abs{w-z}\ge\frac14c_*d$, then $J\ge\frac14P-\varepsilon C_1P\ge\frac18P$ for $\varepsilon\le\frac1{8C_1}$, by Lemma~\ref{l:psi}(d), and $J\le CP$. If $\abs{w-z}<\frac14c_*d$, then $J\ge\varepsilon d\,\psi_z(w)\ge c\,\varepsilon d^{-2}$ and $J\le C\varrho^{-2}+Cd^{-2}$ by Lemma~\ref{l:psi}(c), (d). The bound for the integral of $J$ follows from Lemma~\ref{l:ker}(g).
+
+(b) By \eqref{qz} and Lemma~\ref{l:psi}(b), the first and the third term in \eqref{Agen} for $f=f_X$ have the sum
+\begin{equation}\label{onethree}
+\varepsilon d\,(R_z-q_z)(X)=-\varepsilon d\Bigl[(1-\chi_z)\bigl(q_z+a_zd^{-2}\bigr)+c_1\chi_z\Sigma_z\Bigr](X).
+\end{equation}
+Where $\chi_z(X)<1$, we have $q_z(X)\ge\frac12\abs{X-z}^{-2}$. So the sum is at most $-\frac{\varepsilon c_1}2d\,s_z(X)$. If $\abs{X-z}\ge2\varrho$, then $X\in\Gamma'$ for all $u\in[1,2]$, and $\int f_X\,d\omega_z^u-f_X(z)$ is $-G'(z,\infty)\le0$. This proves \eqref{G} for these $X$. Let $\abs{X-z}<2\varrho$. We have $\int f_X\,d\omega_z^u-f_X(z)\le G'(z,X)$ if $X\notin\Gamma'$, and $\le0$ if $X\in\Gamma'$. So the second term in \eqref{Agen} is at most $\frac C\varrho(1+\log^+\frac\varrho{\abs{X-z}})$. If $\varrho_0$ is small, then $\chi_z(X)=0$, and \eqref{onethree} is at most $-\frac\varepsilon2d\abs{X-z}^{-2}=-\frac\varepsilon{2\varrho_0}\cdot\frac1\varrho\bigl(\frac\varrho{\abs{X-z}}\bigr)^2$. Here $\frac\varrho{\abs{X-z}}>\frac12$. So for $\varrho_0\le c\,\varepsilon$ the sum of all terms is at most $-\frac\varepsilon4d\abs{X-z}^{-2}$.
+\end{proof}
+
+From now on $\varepsilon$ and $\varrho_0$ are fixed as in Lemma~\ref{l:G}.
+
+\subsection{The process}\label{s:procG}
+Let $0<\delta\le\delta_0$, where $\delta_0\le\frac1{100}r_0$ is a small constant that depends only on $\Gamma$, and let $\Gamma_\delta=\{z\in\Gamma:d(z)>\delta\}$. The process $Z$ has its values in $\Gamma_\delta$. It is a diffusion along the edges with the generator $f\mapsto\varepsilon d(z)f''(z)$, and it jumps from $z$ to $w$ with the intensity $J(z,w)\,\abs{dw}$. If $Z$ would come to a point $z$ with $\abs{z-v}\le\delta$ for some $v\in V$, continuously or by a jump, then it is moved at once to a random point with the law $e_z$, the harmonic measure of $\Chat\setminus(\Gamma\setminus D(v,2\delta))$ at $z$. This is repeated if the new point has again a distance at most $\delta$ from $V$; if $\delta_0$ is small, the probability of this is at most $\frac12$ by Beurling's estimate \cite[Corollary~III.9.3]{GM}. We call these moves \emph{re-entrances at $v$} and count them among the jumps of $Z$. On $\Gamma_\delta$ the coefficients of $Z$ are bounded from above and from below. So $Z$ is a well-defined strong Markov process with right-continuous paths, and it hits every given point of $\Gamma_\delta$ in finite time almost surely. For $v\in V$ let
+\[
+\Lambda_v(z)=\log\abs{z-v}\qquad(z\in\Gamma\setminus\{v\}).
+\]
+
+\begin{lemma}\label{l:SM}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item If $X\in\Gamma$ and $d(X)\ge2\delta$, then $f_X(Z_t)$ is a supermartingale up to the entrance into any neighbourhood of $X$. The expected change of $f_X(Z)$ between two stopping times before this entrance is at most $-c_2\E\int d(Z_t)s_{Z_t}(X)\,dt$, where the integral is over the time between them.
+\item If $v\in V$, then $\Lambda_v(Z_t)$ is a supermartingale up to the first re-entrance at $v$, where the value at this time is taken at the point from which the re-entrance starts.
+\item Let $v\in V$ and $z\in\Gamma$ with $\abs{z-v}\le\delta$. For every ray $e$ at $v$ let $z_e$ be the point of $e$ with $\abs{z_e-v}=\delta$. The density of $e_z$ at $w\in\Gamma$ with $\abs{w-v}\ge3\delta$ is comparable to $\delta\sum_eP(z_e,w)$. Moreover, $e_z(\{w\in e:2\delta\le\abs{w-v}\le\frac52\delta\})\ge c$ for every ray $e$ at $v$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $v\in V$ let $U=\Chat\setminus(\Gamma\setminus D(v,2\delta))$. A re-entrance from $z$ at $v$ changes the mean of $f_X$ for $X\in\Gamma\setminus D(v,2\delta)$ by $-G_U(z,\infty)\le0$. This and \eqref{G} give (a) and (b), since \eqref{G} holds for $X=v$, too. (c) As in Lemma~\ref{l:A0}(c) and \eqref{ku}, the density of $e_z$ at $w$ is $\frac1{2\pi}\int_{\Gamma\cap D(v,2\delta)}G_U(z,s)P(s,w)\,\abs{ds}$; the vertex $v$ causes no additional term by the estimate for the gradient in the proof of Lemma~\ref{l:A0}(b). By Lemma~\ref{l:ker}(a), (b), $P_{\sigma\sigma'}(s,w)\asymp(\abs{s-v}/\delta)^{\kappa_W-1}P_{\sigma\sigma'}(z_e,w)$ for $s\in e$, $\abs{s-v}<2\delta$, if the side $\sigma$ of $e$ faces the sector $W$ at $v$. We have $G_U(z,s)\ge c$ for $\abs{s-v}\le\frac32\delta$, and $G_U(z,s)\le C(1+\log^+\frac\delta{\abs{s-z}})$. Since $\kappa_W\ge\frac12$, integration gives the first claim. The second one follows by scaling.
+\end{proof}
+
+In the next lemma a jump is a jump with the intensity $J$, or a re-entrance, or a jump with the intensity $J$ to a point $z$ with $d(z)\le\delta$ together with the re-entrances that follow it at once.
+
+\begin{lemma}\label{l:shoot}
+Let $v\in V$, $s\ge\delta$ and $u\ge1$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Suppose that $Z$ jumps from $\{\abs{\cdot-v}\le s\}$ into $\{\abs{\cdot-v}>s\}$. Given this event and the past, the probability that $\abs{Z-v}>us$ after the jump is at most $Cu^{-\kappa_{\min}}$.
+\item Suppose that $Z$ jumps from $\{\abs{\cdot-v}>s\}$ into $\{\abs{\cdot-v}\le s\}$. Given this event and the past, the probability that $\abs{Z-v}\le s/u$ after the jump is at most $Cu^{-\kappa_{\min}}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $z$ be the position before the jump, and consider first the jumps with the intensity $J$. If $\abs{z-v}\le\frac s2$ in (a) or $\abs{z-v}\ge2s$ in (b), the claims are Lemma~\ref{l:ker}(g), since $J\asymp P$ for these jumps. Otherwise we compare the two events with the jumps into $\{\abs{\cdot-v}\ge2\abs{z-v}\}$ and into $\{\abs{\cdot-v}\le\frac12\abs{z-v}\}$. For a re-entrance at $v$ or at another vertex we use the density in Lemma~\ref{l:SM}(c) and apply Lemma~\ref{l:ker}(g) to each of the terms $P(z_e,\cdot)$. Now consider a jump together with the re-entrances that follow it. In (a) we combine the two estimates. In (b) we may assume that $\frac su\ge\delta$, since otherwise the event is empty, and that $s\ge3\delta$, since otherwise $u\le3$. The probability that the first jump goes into $D(v,\delta)$ is at most $Cu^{-\kappa_{\min}}$ times the probability that it goes into $\{\abs{\cdot-v}\le s\}$, and after a re-entrance at $v$ we have $\abs{Z-v}\le s$ with a probability at least $c$.
+\end{proof}
+
+\begin{lemma}\label{l:moves}
+There are $M_0>8$ and $c>0$, depending only on $\Gamma$, such that the following holds for $v\in V$, $z\in\Gamma_\delta$ and $s=\abs{z-v}\le r_0$. Let $\theta$ be the first time when $\abs{Z-v}\notin[s/M_0,M_0s]$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $e$ be a ray at $v$, and let $\max\{\frac s8,8\delta\}\le s'\le\min\{8s,4r_0\}$. There is an event of probability at least $c$ under $\P_z$ on which $Z$ jumps before the times $\theta$ and $s$ to a point $w\in e$ with $\frac{s'}2\le\abs{w-v}\le s'$, such that the law of $w$ on this event has a density with respect to the arc length that is comparable to $\frac1s$ on this arc.
+\item Let $w\in e$, where $e$ is a ray at $v$, and $4\delta\le\abs{w-v}\le4r_0$. The process that starts at $w$ passes through all points $w'\in e$ with $\abs{w'-w}\le\frac14\abs{w-v}$ before its first jump with a probability at least $c$. With a probability at least $\frac12$ it neither jumps nor leaves this set before the time $c\abs{w-v}$.
+\item Let $b\in\Gamma$ be a point with $\frac s8\le\abs{b-v}\le8s$ and $d(b)\ge8\delta$. Then $\P_z(T_b<\theta)\ge c$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+On the ray $e$ the coefficient $\varepsilon d(\cdot)$ of the diffusion is comparable to $\abs{\cdot-v}$, and the total rate of the jumps from $z$ is at most $C/d(z)$ by Lemma~\ref{l:G}(a). So (b) follows by scaling. If $z'$ and $w$ lie on adjacent rays at $v$, or on the same ray with $\abs{z'-w}\ge c\,s$, and if their distances from $v$ are comparable to $s$, then $J(z',w)\ge c\,s^{-2}$ by Lemma~\ref{l:ker}(c), (f), and $J(z',w)\le Cs^{-2}$. Hence $Z$ can go from ray to ray, at distances from $v$ that are comparable to $s$, with at most $k(v)+1$ jumps, each of them with a probability at least $c$ before a time $c's$. If $s$ is close to $\delta$, the first of these jumps can be a re-entrance; see Lemma~\ref{l:SM}(c). This proves (a). If $\abs{b-v}\le4r_0$, (c) follows from (a), with $s'$ close to $\abs{b-v}$, and from (b). For the remaining points $b$ we use a bounded number of additional steps of the same kind on the scale $r_0$.
+\end{proof}
+
+\subsection{The first nodes on their scale}\label{s:nodes}
+From now on the constants $C$ and $c$ may also depend on $\ell$.
+
+\begin{lemma}\label{l:level}
+Let $v\in V$, let $F\subset\{d\ge8\delta\}$ be finite, let $b\in F$ with $\abs{b-v}\le r_0$, and let $o=\Lambda_v(b)$. Then for all $z\in\Gamma_\delta$
+\[
+\E_z\bigl(\Lambda_v(Z_{T_F})-o\bigr)^+\le(\Lambda_v(z)-o)^++C .
+\]
+\end{lemma}
+\begin{proof}
+Let $\Lambda=\Lambda_v$ and $T=T_F$. We have $\Lambda\le0$ on $\Gamma$. So the claim is trivial if $o\ge\log r_0-C$, and we may assume that $o$ is smaller. By Lemma~\ref{l:shoot}, if $Z$ jumps over the level $o$ or the level $o+1$ (in one of the two directions), then the distance of $\Lambda(Z)$ from this level after the jump has a conditional mean at most $C$. The laws of the jumps have densities, and so $Z$ does not come to a point of $F$ by a jump.
+
+\emph{From above.} Suppose that $\Lambda(z)>o$, and let $\tau_0$ be the first time with $\Lambda(Z)\le o$. If $Z$ jumps at this time to a point $z'$ with $\abs{z'-v}\le\delta$, then a re-entrance follows; in this step we stop before it, and $Z_{\tau_0}=z'$. Up to $\tau_0$, $\Lambda(Z)$ is a supermartingale by Lemma~\ref{l:SM}(b). Hence
+\begin{equation}\label{above}
+\E_z[(\Lambda(Z_T)-o);\,T<\tau_0]\le\Lambda(z)-o+\E_z[(o-\Lambda(Z_{\tau_0}))^+;\,\tau_0\le T]\le\Lambda(z)-o+C .
+\end{equation}
+
+\emph{Crossings.} Let $\tau_0$ be as before, with $\tau_0=0$ if $\Lambda(z)\le o$. For $k\ge0$ let $\sigma_k\ge\tau_k$ be the first time after $\tau_k$ with $\Lambda(Z)\ge o+1$; this can be the time of a re-entrance that follows immediately. Let $\tau_{k+1}$ be the first time after $\sigma_k$ with $\Lambda(Z)\le o$, and let $n_c$ be the number of all $k\ge0$ with $\sigma_k<T$. If $\tau_k\le T\le\sigma_k$, then $\Lambda(Z_T)\le o+1$. If $\sigma_k<T<\tau_{k+1}$, we apply \eqref{above} with the starting point $Z_{\sigma_k}$; the mean of $\Lambda(Z_{\sigma_k})-o$, given the past before $\sigma_k$ and $\sigma_k<T$, is at most $C$. Therefore
+\[
+\E_z(\Lambda(Z_T)-o)^+\le(\Lambda(z)-o)^++C+C\,\E_zn_c .
+\]
+Suppose that $\sigma_k<T$. With a conditional probability at least $\frac12$ we have $\Lambda(Z_{\sigma_k})\le o+C$. From there $Z$ reaches with a probability at least $c$, by a bounded number of jumps as in the proof of Lemma~\ref{l:moves}(a) and without leaving $\{\Lambda>o\}$, a point $w$ on the ray of $b$ with $o+\frac1{16}\le\Lambda(w)\le o+\frac18$. Then $Z$ passes through $b$ before its next jump with a probability at least $c$, by Lemma~\ref{l:moves}(b). In this case $T\le\tau_{k+1}$. So $\P_z(n_c>k+1\mid n_c>k)\le1-c$, and $\E_zn_c\le C$.
+\end{proof}
+
+We now fix $y$, $M$, $x_1,\dots,x_{N-1}$, the sets $F_i$ and the set $S$ as in Proposition~\ref{p:G}. For $i\in S$ we write
+\[
+T=T_{F_{i+1}},\qquad c_i=\co_{F_{i+1}}(x_i,y)>0,\qquad p_i=\P_y(T_{x_i}<T_{F_{i+1}}),\qquad\xi_i=\dist(x_i,F_{i+1}) .
+\]
+We have $\xi_i\ge8\delta$ and $\abs{x_i-y}\ge8\delta$. If $i<k$ are in $S$, then $x_k\in F_{i+1}$, and so $\abs{x_i-x_k}\ge\xi_i$. Let $\eta\in(0,1)$ be a small constant that will be chosen in Section~\ref{s:close}, depending only on $\Gamma$. We call $x_i$ a \emph{first node} if $\xi_i>\eta\,d(x_i)$.
+
+\begin{lemma}\label{l:first}
+The sum of $c_i+\ell p_i$ over all $i\in S$ such that $x_i$ is a first node is at most $C\log\frac1\delta$.
+\end{lemma}
+\begin{proof}
+Let $x_i$ and $x_k$, $i<k$, be first nodes on the same ray at $v$ with distances from $v$ in $[t,2t]$, $t\le4r_0$. Then $\abs{x_i-x_k}\ge\xi_i\ge\eta t$. So there are at most $C$ first nodes for each ray and each dyadic value of $t\ge4\delta$, and at most $C$ first nodes with $d(x_i)\ge\frac12r_0$. Hence there are at most $C\log\frac1\delta$ first nodes, and the terms $\ell p_i$ cause no problem.
+
+\emph{The terms near $y$.} Let $x_i$ be a first node, $X=x_i$, $d_X=d(X)$, let $v$ be the vertex next to $X$ and $\Lambda=\Lambda_v$, so that $\Lambda(X)=\log d_X$. We have
+\begin{equation}\label{neary}
+f_X(y)\ge\max\{\Lambda(y),\log d_X\}-C-B_i,\qquad B_i=\log^+\frac{d_X}{\abs{y-X}} .
+\end{equation}
+Indeed, if $\abs{y-X}\ge\frac12d_X$, then $\abs{y-v}\le\abs{y-X}+d_X\le3\abs{y-X}$, and if $\abs{y-X}<\frac12d_X$, then the maximum is at most $\log d_X+1$. The sum of $B_i$ over the first nodes is at most $C\log\frac1\delta$: if $\abs{y-X}\ge\xi_i$, then $B_i\le\log\frac1\eta$, and if $\abs{y-X}<\xi_i$, then $B_i\le\log\frac1\eta+\log\frac{\xi_i}{\abs{y-X}}$, and we apply Lemma~\ref{l:count} with $C'=1$ and $D\ge8\delta$. If $d_X\ge\frac12r_0$, then $c_i\le-f_X(y)\le C+B_i$, because $f_X\le0$ on $\Gamma$.
+
+\emph{First nodes with $d_X<\frac12r_0$.} Let $l_X=\log d_X=\Lambda(X)$ and $\Lambda_0=\Lambda(y)$. Since $\abs{Z_T-X}\le\abs{Z_T-v}+d_X$, \eqref{neary} gives
+\begin{equation}\label{cimax}
+c_i\le\E_y\max\{\Lambda(Z_T),l_X\}-\max\{\Lambda_0,l_X\}+C+B_i .
+\end{equation}
+Let $O_i$ be the set of all numbers $\Lambda(b)$ with $b\in F_{i+1}$ and $\abs{b-v}\le r_0$. Let $o_i^-=\max\{o\in O_i:o\le\Lambda_0\}$ and $o_i^+=\min\{o\in O_i:o\ge\Lambda_0\}$, where $o_i^-=-\infty$ and $o_i^+=0$ if there is no such number. As functions of $i$, $o_i^-$ is nonincreasing and $o_i^+$ is nondecreasing, and all finite values are in $[\log(8\delta),0]$. By Lemma~\ref{l:level},
+\begin{equation}\label{lev}
+\E_y(\Lambda(Z_T)-o)^+\le(\Lambda_0-o)^++C\qquad(o\in O_i\cup\{0\}).
+\end{equation}
+For every $o\le l_X$ we have $\max\{\Lambda(Z_T),l_X\}\le l_X+(\Lambda(Z_T)-o)^+$, and for every $o\ge l_X$ we have $\max\{\Lambda(Z_T),l_X\}\le o+(\Lambda(Z_T)-o)^+$. We use this for the following numbers $o$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item If $\Lambda_0\le l_X\le o_i^+$, let $o=o_i^+$. We get $c_i\le(o_i^+-l_X)+C+B_i$. In this case $o_{i-1}^+=l_X$.
+\item If $\Lambda_0\le o_i^+<l_X$, let $o=o_i^+$. We get $c_i\le C+B_i$.
+\item If $-\infty<o_i^-\le l_X<\Lambda_0$, let $o=o_i^-$. We get $c_i\le l_X+(\Lambda_0-o_i^-)-\Lambda_0+C+B_i=(l_X-o_i^-)+C+B_i$. In this case $o_{i-1}^-=l_X$.
+\item If $l_X<o_i^-\le\Lambda_0$, let $o=o_i^-$. We get $c_i\le o_i^-+(\Lambda_0-o_i^-)-\Lambda_0+C+B_i=C+B_i$.
+\item If $l_X<\Lambda_0$ and $o_i^-=-\infty$, then $c_i\le-\Lambda_0+C+B_i\le\log\frac1\delta+C+B_i$. For each $v\in V$ this happens at most once, since $o_{i-1}^-\ge l_X>-\infty$ afterwards.
+\end{enumerate}
+In (1) and (3), $o_{i-1}^\pm=l_X$ holds since $i\in S$ and hence $x_i\in F_i$. So the sum of the terms $o_i^+-l_X=o_i^+-o_{i-1}^+$ in (1) is at most $\log\frac1\delta$ for every $v$, and the same is true for the terms $l_X-o_i^-=o_{i-1}^--o_i^-$ in (3).
+\end{proof}
+
+\subsection{Nodes that are close to later nodes}\label{s:close}
+Let $i\in S$, and suppose that $x_i$ is not a first node. Then $\xi_i\le\eta\,d(x_i)$, and a point of $F_{i+1}$ next to $x_i$ lies on the edge of $x_i$. We write $X=x_i$ and $d_X=d(X)$, and we use the arc length $w$ on this edge as a coordinate, with $w=0$ at $X$. In this section and in the next one we identify the points of the edge near $X$ with their coordinates. Then $\log\abs{w-X}=\log\abs w+O(w^2)$. We redefine $\xi_i$ as the smallest arc length distance from $X$ to a point of $F_{i+1}$ on the edge, and we choose the orientation such that $-\xi_i\in F_{i+1}$. This changes $\xi_i$ only by a factor $1+O(\xi_i^2)$, and all previous statements hold with other constants. Let $c_3,\eta_1\in(0,1)$ be small constants, which are chosen in this order and depend only on $\Gamma$, and let $\eta=\frac12\eta_1c_3$. If $F_{i+1}$ has points in $(0,c_3d_X)$, let $g_i$ be the smallest of them; otherwise let $g_i=c_3d_X$. So $g_i\ge\xi_i$. Let
+\[
+I_i=(-\xi_i,g_i),\qquad\lambda_i=\xi_i+g_i\le2c_3d_X .
+\]
+The node $x_i$ is \emph{creeping} if $\xi_i\le\eta_1g_i$ and \emph{splitting} if $\xi_i>\eta_1g_i$. If $x_i$ is splitting, then $g_i<\xi_i/\eta_1<c_3d_X$. So both end points of $I_i$ belong to $F_{i+1}$, and $\lambda_i\le\frac2{\eta_1}\xi_i$.
+
+\emph{Excursions.} We omit the index $i$ for a moment. For $w\in I$, $w\ne0$, let $\theta$ be the first time when $Z$ leaves $I$ or jumps, and
+\[
+\zeta(w)=\E_wf_X(Z_\theta)-f_X(w).
+\]
+Before $\theta$, $Z$ is a diffusion in $I$ without drift, with a coefficient comparable to $d_X$, and it is killed by jumps at a rate at most $C/d_X$. So the probability of a jump at $\theta$ is
+\[
+\P_w(\text{jump})\le\frac{C(w+\xi)(g-w)}{d_X^2}\le Cc_3^2\,\frac{w+\xi}g\cdot\frac{g-w}{g+\xi},\qquad\text{and }\ \P_w(Z_\theta=-\xi)\ge\frac{g-w}{g+\xi}-\P_w(\text{jump}).
+\]
+Given a jump, the mean of $\log^+(\abs{Z_\theta-X}/g)$ is at most $C\log\frac{2d_X}g$, by Lemma~\ref{l:G}(a). Since $\P_w(\text{jump})\le Cg^2/d_X^2$ and $g\le c_3d_X$, the contribution of these jumps is at most $Cc_3$. Hence
+\begin{equation}\label{zeta}
+\zeta(w)\le\log\frac g{\abs w}-\Bigl(1-Cc_3^2\,\frac{w+\xi}g\Bigr)\frac{g-w}{g+\xi}\log\frac g\xi+Cc_3 .
+\end{equation}
+For $0<w<g$ the right side is at most
+\begin{equation}\label{zconv}
+-\log\frac w\xi+(1+Cc_3^2)\,\frac{w+\xi}g\,\log\frac g\xi+Cc_3 ,
+\end{equation}
+which is a convex function of $w$. We fix $c_3$ such that $Cc_3^2\le\frac14$ in \eqref{zeta} and \eqref{zconv}, and such that $c_3$ is small enough for the further conditions below that involve only $\Gamma$.
+
+\begin{lemma}\label{l:zeta}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\zeta(w)\le C+\log^+\frac\xi{\abs w}$ for all $w\in I\setminus\{0\}$, where $C$ does not depend on $\eta_1$.
+\item There is a number $C'\ge1$ that does not depend on $\eta_1$ such that, for small $\eta_1$, $\xi\le\eta_1g$ implies $\zeta(w)\le-1$ for $C'\xi\le w\le\frac g2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If $w\ge\frac g2$, we drop the negative term in \eqref{zeta}. If $w<0$, then $\frac{g-w}{g+\xi}\ge1-\frac\xi g$ and $w+\xi\le\xi$, and \eqref{zeta} gives $\zeta(w)\le\log\frac\xi{\abs w}+\frac{2\xi}g\log\frac g\xi+C$. If $0<w\le\xi$, the second term in \eqref{zconv} is at most $\frac{5\xi}{2g}\log\frac g\xi\le C$. If $\xi\le w\le\frac g2$, we use the convexity of \eqref{zconv}: its value is at most $C$ at $w=\xi$, and at $w=\frac g2$ it is at most $\log2-\log\frac g\xi+\frac54(\frac12+\frac\xi g)\log\frac g\xi+C\le C$.
+
+(b) At $w=C'\xi$ the value of \eqref{zconv} is at most $-\log C'+\frac54(C'+1)\eta_1\log\frac1{\eta_1}+C$, and at $w=\frac g2$ it is at most $-\frac38\log\frac1{\eta_1}+C$ by the last calculation. We choose $C'$ large and then $\eta_1$ small, and use the convexity.
+\end{proof}
+
+We fix $\eta_1$ such that (b) holds and such that $\frac1{\eta_1}$ is large enough for the proof of Lemma~\ref{l:creep}.
+
+\emph{The density of the entrance points.} Let $T^*$ be one of the times $T_{F_{i+1}}$ and $T_{F_i}$. Let $\nu$ be the density of the expected occupation time, $\nu(z)\,\abs{dz}=\E_y\int_0^{T^*}1\{Z_t\in dz\}\,dt$. The points of $\{d\ge4\delta\}$ to which $Z$ jumps before the time $T^*$ have a density $a(w)$, that is, $\int_Ba(w)\abs{dw}$ is the expected number of jumps into $B$. We claim that
+\begin{equation}\label{entr}
+a(w)\asymp\int_\Gamma\nu(z)\,\widetilde P(z,w)\,\abs{dz}\quad(d(w)\ge4\delta),\qquad\sup_Ia\le C\inf_Ia .
+\end{equation}
+By Lemma~\ref{l:G}(a) this is clear for the jumps with the intensity $J$. Let $n_v$ be the expected number of re-entrances at $v$ before $T^*$. By Lemma~\ref{l:SM}(c) and scaling, for every ray $e$ at $v$, $Z$ comes at a re-entrance with a probability at least $c$ into $\{z\in e:\delta<\abs{z-v}<3\delta\}$ and stays there for a time at least $c\,\delta$. There are no points of $F_i$ in this set. So $n_v\delta\le C\int_{z\in e,\,\abs{z-v}<3\delta}\nu(z)\,\abs{dz}$ for every ray $e$ at $v$. The density of the re-entrances at a point $w$ with $\abs{w-v}\ge4\delta$ is by Lemma~\ref{l:SM}(c) at most $C\,n_v\,\delta\sum_eP(z_e,w)\le C\int_{\abs{z-v}<3\delta}\nu(z)\widetilde P(z,w)\,\abs{dz}$, because $P(z_e,w)\asymp\widetilde P(z,w)$ for $z\in e$ with $\delta<\abs{z-v}<3\delta$. This proves the first part of \eqref{entr}. The second part holds, since for every $z$ the function $\widetilde P(z,\cdot)$ is constant on $I$ up to a factor $C$ if $c_3$ is small: this follows from Lemma~\ref{l:ker}(b) if $\abs{z-X}\ge4c_3d_X$, and otherwise $\widetilde P(z,\cdot)=d(z)^{-2}$ on $I$.
+
+\begin{lemma}[Creeping nodes]\label{l:creep}
+Let $i\in S$, and let $x_i$ be creeping. Then $\abs{y-x_i}\le C\xi_i$ and $c_i\le C+\log^+\dfrac{\xi_i}{\abs{y-x_i}}$.
+\end{lemma}
+\begin{proof}
+Let $T^*=T=T_{F_{i+1}}$. We consider the excursions that begin when $Z$ enters $(-\xi,\frac g2]$, or at the time $0$ if $y$ is in this set, and that end when $Z$ leaves $I$ or jumps. Let $w_1,w_2,\dots$ be their starting points before the time $T$. Outside of the excursions $f_X(Z)$ is a supermartingale by Lemma~\ref{l:SM}(a). So $c_i\le\E_y\sum_k\zeta(w_k)$. Without a jump $Z$ can enter $(-\xi,\frac g2]$ only at the point $\frac g2$, because it is stopped at $-\xi\in F_{i+1}$, and $\zeta(\frac g2)\le-1$. By Lemma~\ref{l:zeta} and \eqref{entr}, the excursions that begin with a jump contribute at most
+\[
+\int_{-\xi}^{g/2}\zeta(w)\,a(w)\,dw\le\sup_Ia\int_{-\xi}^{C'\xi}\Bigl(C+\log^+\frac\xi{\abs w}\Bigr)dw-\Bigl(\frac g2-C'\xi\Bigr)\inf_Ia\le\Bigl(C\xi-\frac g2\Bigr)\inf_Ia\le0 ,
+\]
+if $\frac1{\eta_1}$ is large. If $y\in[C'\xi,\frac g2]$, the excursion that begins at $y$ contributes at most $-1$. As $c_i>0$, we have $y\in(-\xi,C'\xi)$, and $c_i\le\zeta(y)$. Now use Lemma~\ref{l:zeta}(a).
+\end{proof}
+
+\begin{lemma}[Splitting nodes]\label{l:split}
+Let $i\in S$, and let $x_i$ be splitting. Then
+\[
+c_i+\ell p_i\le\E_y\int_0^{T_{F_i}}1\{Z_t\notin I_i\}\Bigl(C\lambda_i\widetilde P(Z_t,x_i)-c_2\,d(Z_t)\,s_{Z_t}(x_i)\Bigr)dt+1\{y\in I_i\}\Bigl(C+\log^+\frac{\xi_i}{\abs{y-x_i}}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $T=T_{F_{i+1}}$ and $\lambda=\lambda_i$. Now the excursions begin when $Z$ enters $I$, which is only possible by a jump, or at the time $0$ if $y\in I$. Let $T^*=T$ in \eqref{entr}. By Lemma~\ref{l:SM}(a), Lemma~\ref{l:zeta}(a) and $\int_I(C+\log^+\frac\xi{\abs w})dw\le C\lambda$,
+\[
+c_i\le C\lambda\sup_Ia+1\{y\in I\}\Bigl(C+\log^+\frac\xi{\abs{y-X}}\Bigr)-c_2\,\E_y\int_0^T1\{Z_t\notin I\}\,d(Z_t)\,s_{Z_t}(X)\,dt .
+\]
+$Z$ hits $X$ only after it has entered $I$. So $p_i\le\lambda\sup_Ia+1\{y\in I\}$. By \eqref{entr}, $\lambda\sup_Ia\le C\lambda\int\nu(z)\widetilde P(z,X)\abs{dz}$. On $I$ we have $\widetilde P(\cdot,X)\asymp d_X^{-2}$, and every stay of $Z$ in $I$ has a mean length at most $C\lambda^2/d_X$. Hence the part of $C\lambda\int\nu(z)\widetilde P(z,X)\abs{dz}$ that belongs to $z\in I$ is at most $C\lambda d_X^{-2}\frac{\lambda^2}{d_X}(\lambda\sup_Ia+1\{y\in I\})$, and this is at most $\frac12\lambda\sup_Ia+C\,1\{y\in I\}$, since $\lambda\le2c_3d_X$ and $c_3$ is small. We get
+\begin{equation}\label{supa}
+\lambda\sup_Ia\le C\lambda\,\E_y\int_0^{T^*}1\{Z_t\notin I\}\,\widetilde P(Z_t,X)\,dt+C\,1\{y\in I\} .
+\end{equation}
+This proves the lemma with $T$ in place of $T'=T_{F_i}$. It remains to show that
+\begin{equation}\label{TT}
+\lambda\,\E_y\int_{T'}^T1\{Z_t\notin I\}\,\widetilde P(Z_t,X)\,dt\le C\lambda\,\E_y\int_0^{T'}1\{Z_t\notin I\}\,\widetilde P(Z_t,X)\,dt+C\,1\{y\in I\} .
+\end{equation}
+If $T'<T$, then $Z_{T'}=X$. Each time when $Z$ is in $I$, it hits an end point of $I$, and hence $F_{i+1}$, before its next jump with a probability at least $\frac12$, since $c_3$ is small. So, starting at $X$, the mean number of jumps into $I$ before the time $T$ is at most $2$. Since $\lambda\widetilde P(z,X)\le C\int_IJ(z,w)\,\abs{dw}$ for $z\notin I$, the left side of \eqref{TT} is at most $C\,\P_y(T'<T)=Cp_i$. Finally, $p_i$ is at most the mean number of entrances into $I$ before $T'$, and by \eqref{supa} with $T^*=T'$ this is bounded by the right side of \eqref{TT}.
+\end{proof}
+
+If $y\in I_i$ in Lemma~\ref{l:split}, then $\abs{y-x_i}\le\lambda_i\le\frac2{\eta_1}\xi_i$. By Lemma~\ref{l:count} with $C'$ depending on $\eta_1$ and with $D\ge8\delta$, the sum of the costs of the creeping nodes and the sum of the last terms in Lemma~\ref{l:split} are at most $C\log\frac1\delta$. The terms $\ell p_i$ of the creeping nodes are harmless for the same reason. It remains to estimate the integrals in Lemma~\ref{l:split}.
+
+\subsection{Summation over the splitting nodes}\label{s:sum}
+We divide $\{z\in\Gamma:d(z)\ge8\delta\}$ into regions. For $v\in V$, a ray $e$ at $v$ and $t=2^{-k}r_0$ with $k\ge0$ and $t\ge8\delta$ let
+\[
+\cR(v,e,t)=\{w\in e:\tfrac t2\le\abs{w-v}\le t\}.
+\]
+The points of $\Gamma$ that are not in one of these sets have $d\ge\frac12r_0$, and we divide this part of $\Gamma$ into at most $C$ \emph{large} regions of diameter at most $\frac1{16}r_0$, for which we put $t=r_0$. There are at most $C\log\frac1\delta$ regions, and every node $x_i$ lies in one of them. For a large region let $N_y(\cR)=0$. For $\cR=\cR(v,e,t)$ let
+\[
+N_y(\cR)=\min\Bigl\{\Bigl|\log_2\frac{\abs{y-v}}t\Bigr|,\ \log_2\frac{r_0}t\Bigr\}\ge0 .
+\]
+Since $e^{-\beta\min\{a,b\}}\le e^{-\beta a}+e^{-\beta b}$, geometric series give
+\begin{equation}\label{regions}
+\sum_{\cR}e^{-\beta N_y(\cR)}\le C(\beta)\qquad(\beta>0).
+\end{equation}
+
+\begin{lemma}\label{l:sum}
+There are $\beta,c'>0$, depending only on $\Gamma$ and $\ell$, such that for every splitting node $x_i$, $i\in S$, in a region $\cR$ with $2^{-n-1}<\lambda_i/t\le2^{-n}$, $n\ge0$,
+\[
+\E_y\int_0^{T_{F_i}}1\{Z_t\notin I_i\}\Bigl(C\lambda_i\widetilde P(Z_t,x_i)-c_2\,d(Z_t)\,s_{Z_t}(x_i)\Bigr)dt\le C\,2^{-n}\bigl(e^{-c'n}+e^{-\beta N_y(\cR)}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}[Proof of Proposition~\textup{\ref{p:G}} by means of Lemma~\textup{\ref{l:sum}}]
+The first nodes are treated in Lemma~\ref{l:first}, and the creeping nodes and the last terms in Lemma~\ref{l:split} above. Let $\cR$ be a region and $n\ge0$. If $i<k$ are in $S$, and if $x_i$ and $x_k$ are splitting nodes in $\cR$ with $\lambda_i/t$ and $\lambda_k/t$ in $(2^{-n-1},2^{-n}]$, then $\abs{x_i-x_k}\ge c\,\xi_i\ge c\,\eta_1\lambda_i\ge c\,2^{-n}t$. So there are at most $C2^n$ such nodes in $\cR$, and by Lemma~\ref{l:sum} their total contribution is at most $C(e^{-c'n}+e^{-\beta N_y(\cR)})$. Since $\lambda_i\ge\xi_i\ge c\,\delta$, only $n\le C\log\frac1\delta$ occur. So the sum over $n$ is at most $C+C\log\frac1\delta\,e^{-\beta N_y(\cR)}$. By \eqref{regions}, the sum of this over the at most $C\log\frac1\delta$ regions is at most $C\log\frac1\delta$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\textup{\ref{l:sum}}]
+We write $X=x_i$, $\lambda=\lambda_i$, $I=I_i$ and $T=T_{F_i}$. Note that $X$ and the end points of $I$ belong to $F_i$. Let $U$ be the set of all points $w$ of the edge of $X$ with $\abs{w-X}\le\frac t{16}$, and let
+\[
+\pi=\P_y(Z\text{ jumps into }U\text{ before the time }T).
+\]
+Since $d_X\asymp t$, Lemma~\ref{l:ker}(b), (f) and Lemma~\ref{l:G}(a) give $\lambda\widetilde P(z,X)\le C\frac\lambda t\int_UJ(z,w)\,\abs{dw}$ for all $z\in\Gamma_\delta$. After a jump into $U$ the process hits $X$ before its next jump with a probability at least $c$, by Lemma~\ref{l:moves}(b) (or by the same argument, if $\cR$ is large). So the mean number of jumps into $U$ before $T$ is at most $C\pi$, and the positive part of the integral in the lemma has a mean at most $C2^{-n}\pi$. For a large region this proves the lemma, since $N_y(\cR)=0$ and $\pi\le1$. So let $\cR=\cR(v,e,t)$. For $m\ge0$ with $2^mt\le r_0$ let
+\[
+\cW_m=\{z\in\Gamma:2^{-m}t\le\abs{z-v}\le2^mt\},\qquad\gamma(m)=\E_y\int_0^T1\{Z_u\in e\cap\cW_m,\ Z_u\notin I\}\,\abs{Z_u-v}^{-1}du .
+\]
+If $z\in e\cap\cW_m$, then $d(z)=\abs{z-v}$, and $d(z)s_z(X)\ge c\,d(z)^{-1}2^{-qm}$ with $q=\max\{p,m_1\}$. Indeed, either $\chi_z(X)<\frac12$ and $s_z(X)\ge\frac12\abs{X-z}^{-2}\ge c\,d(z)^{-2}$, or $s_z(X)\ge\frac12\Sigma_z(X)=\frac12d(z)^{-2}\phi(\abs{X-v}/\abs{z-v})$, because $\abs{X-v}\le t\le r_0$. Hence the integral in the lemma is at most
+\begin{equation}\label{balance}
+C_8\,2^{-n}\pi-c_8\,2^{-qm}\gamma(m)\qquad\text{for all }m\ge0\text{ with }2^mt\le r_0 .
+\end{equation}
+
+\emph{Claim.} There are $\beta_0>0$ and $m_*\in\mathbb N$, depending only on $\Gamma$ and $\ell$, such that
+\begin{equation}\label{claim}
+\pi\le C\bigl(e^{-\beta_0m}+\gamma(m+m_*)\bigr)\qquad\text{for all integers }m\ge0\text{ with }m+m_*\le N_y(\cR).
+\end{equation}
+
+\emph{The claim implies the lemma.} Let $n_0$ be a large constant, and let $m$ be the largest integer with $m+m_*\le\min\{\frac n{4q},N_y(\cR)\}$. If $n\le n_0$ or $m<0$, then $e^{-c'n}+e^{-\beta N_y(\cR)}\ge c$, and we use $\pi\le1$. Otherwise, \eqref{claim} and \eqref{balance} with $m+m_*$ in place of $m$ give the upper bound
+\[
+C2^{-n}e^{-\beta_0m}+\bigl(C2^{-n}-c_8\,2^{-q(m+m_*)}\bigr)\gamma(m+m_*)\le C2^{-n}e^{-\beta_0m},
+\]
+since $q(m+m_*)\le\frac n4$ and $n>n_0$. Moreover, $m\ge\min\{\frac n{4q},N_y(\cR)\}-m_*-1$.
+
+\emph{Proof of the claim.} We may assume that $m$ is larger than a given constant, since $\pi\le1$. Then $U\subset\cW_{m-2}$. Since $m\le N_y(\cR)$, $y$ is not in the interior of $\cW_m$. Let $M_1\ge M_0$ and $c_9>0$ be constants, and let $m_*$ be such that $2^{m_*}\ge M_1$. We follow the path of $Z$ up to the time $T$ and define times $0=\theta_0\le\theta_1\le\dots$ as follows. If $Z_{\theta_j}\notin\cW_m$, let $\theta_{j+1}$ be the time of the next entrance into $\cW_m$. If $Z_{\theta_j}\in\cW_m$ and $s=\abs{Z_{\theta_j}-v}$, let $\theta_{j+1}$ be the first time after $\theta_j$ at which $\abs{Z-v}\notin[s/M_1,M_1s]$, or at which $Z$ has spent the time $c_9s$ in $e\setminus I$ since the time $\theta_j$. In the second case we say that a \emph{good event} has occurred. In all cases we stop at the time $T$. A jump and the re-entrances that follow it at once are regarded as one jump here.
+
+\emph{\textup{(1)} If $M_1$ is large and $c_9$ is small, there is $c>0$ such that, given the past and $Z_{\theta_j}\in\cW_m$, a good event or the time $T$ occurs in the step from $\theta_j$ to $\theta_{j+1}$ with a probability at least $c$.} Let $s=\abs{Z_{\theta_j}-v}$. By Lemma~\ref{l:moves}(a), $Z$ jumps with a probability at least $c$, before it leaves $\{s/M_0\le\abs{\cdot-v}\le M_0s\}$, to a point $w\in e$ with $\abs{w-v}\asymp s$, and the law of $w$ on this event has a density comparable to $\frac1s$. If $\abs{w-v}\asymp s$ and $w\in I$, then $s\asymp t$, and $\lambda\le2c_3d_X\le2c_3t$. So, for small $c_3$, $w$ is not in $I$ with a conditional probability at least $\frac12$. By Lemma~\ref{l:moves}(b), with a probability at least $\frac12$, $Z$ stays near $w$ on $e$ for the time $c_9s$ without a jump, unless it hits $F_i$ before. In this time it cannot enter $I$ before $T$, since the end points of $I$ belong to $F_i$.
+
+\emph{\textup{(2)} Tails.} Let $\Lambda=\log_2(\abs{\cdot-v}/t)$. If $Z_{\theta_j}\in\cW_m$, let $\Delta_{j+1}=\abs{\Lambda(Z_{\theta_{j+1}})-\Lambda(Z_{\theta_j})}$. If $Z$ enters $\cW_m$ at the time $\theta_j$, let $\Delta_j^0=m-\abs{\Lambda(Z_{\theta_j})}\ge0$ be the depth of the entrance point. By Lemma~\ref{l:shoot} there are $C$ and $c>0$ such that, given the past, the probabilities of $\{\Delta_{j+1}>a\}$ and $\{\Delta_j^0>a\}$ are at most $Ce^{-ca}$ for all $a\ge0$.
+
+\emph{\textup{(3)} Attempts.} An \emph{attempt} begins at a time $\theta_j$ with $Z_{\theta_j}\in\cW_m$ such that $j=0$ or $Z_{\theta_{j-1}}\notin\cW_m$. It ends at the first later time $\theta_k$ with $Z_{\theta_k}\notin\cW_m$, or already before this at the time $T$, at a good event or at a jump into $U$. If $Z$ comes into $\cW_m$ by a jump into $U$, the attempt ends at once. By (1), every attempt ends with $T$, a good event or a jump into $U$ with a conditional probability at least $c$. So the mean number of attempts before the first of these three events is at most $C$.
+
+Consider an attempt that begins at $\theta_j$, and let $D_k$ be the event that its first $k$ steps are completed without $T$, a good event or a jump into $U$, and that it has not ended before. By (1), (2) and the Cauchy--Schwarz inequality, for small $\beta_0>0$,
+\[
+\E\bigl[1_{D_{k+1}}e^{\beta_0\Delta_{j+k+1}}\bigm|\text{past of }\theta_{j+k}\bigr]\le(1-c)^{1/2}\bigl(\E\bigl[e^{2\beta_0\Delta_{j+k+1}}\bigm|\text{past of }\theta_{j+k}\bigr]\bigr)^{1/2}\le1-\frac c4\qquad\text{on }D_k .
+\]
+So the mean of $1_{D_k}\exp(\beta_0(\Delta_j^0+\Delta_{j+1}+\dots+\Delta_{j+k}))$ is at most $C(1-\frac c4)^k$, where $\Delta_j^0=0$ if $j=0$. If the attempt ends in the step $k+1$ by a jump into $U$, then either this jump ends the step, or it goes from a point $Z_u$ with $\abs{Z_u-v}\in[s/M_1,M_1s]$ to a point of this band. In both cases $\Delta_j^0+\Delta_{j+1}+\dots+\Delta_{j+k}+\Delta^*\ge m-C$, where $\Delta^*$ is the change of $\Lambda$ from $\theta_{j+k}$ to the time after the jump, and $\Delta^*$ has an exponential tail as in (2). Therefore an attempt ends by a jump into $U$ with a probability at most $\sum_{k\ge0}Ce^{-\beta_0m}(1-\frac c4)^k\le Ce^{-\beta_0m}$. An attempt that ends at once has a depth $\Delta_j^0\ge m-C$, and the same bound holds. We conclude that
+\[
+\pi\le C\,e^{-\beta_0m}+\P_y(\text{a good event occurs before }T).
+\]
+Different good events belong to disjoint time intervals, and each of them contributes at least $c_9/M_1$ to the integral $\int_0^T1\{Z_u\in e\cap\cW_{m+m_*},Z_u\notin I\}\abs{Z_u-v}^{-1}du$. So the last probability is at most $C\gamma(m+m_*)$. This proves \eqref{claim}.
+\end{proof}
+
+\subsection{The supermartingale condition fails at re-entrant corners}\label{s:limit}
+The proof for graphs is longer than the proofs for smooth curves and Cantor sets. The following proposition shows that Proposition~\ref{p:Se} cannot be used here.
+
+\begin{proposition}\label{p:limit}
+Let $\Gamma$ be a simple closed polygon whose exterior angle at one corner is $\alpha<\pi$. Let $Z$ be a process on $\Gamma$ with right-continuous paths such that $T_b<\infty$ almost surely for all $b\in\Gamma$ and all starting points. Then \eqref{Se} does not hold for any $\varepsilon\in(0,1]$.
+\end{proposition}
+\begin{proof}
+Let the corner be $0$, and suppose that \eqref{Se} holds. $C$ and $c$ may depend on $\Gamma$ and $\varepsilon$. For small $\varrho>0$ let $S$ be the first time with $\abs{Z_S}\ge\varrho$, and let $\lambda$ be the law of $Z_S$ under $\P_0$. We have $S\le T_X$ for all $X\in\Gamma$ with $\abs X\ge\varrho$. Let $l_X(w)=\log\abs{w-X}-\log\abs X$ and $V(X)=-\int l_X\,d\lambda$. By \eqref{Se}, $\int e^{\varepsilon l_X}\,d\lambda\le1$ if $\abs X\ge\varrho$. As $e^x\ge1+x+\frac13\min\{x^2,\abs x\}$, we get
+\begin{equation}\label{V1}
+V(X)\ge\frac\varepsilon3\int\min\{l_X^2,\abs{l_X}\}\,d\lambda\ge0\qquad(X\in\Gamma,\ \abs X\ge\varrho).
+\end{equation}
+
+\emph{The average of $V$.} The potential of the equilibrium measure $\mu$ is constant on $\Gamma$. So $\int V\,d\mu=0$, and
+\[
+\int_{\abs X\ge\varrho}V\,d\mu=\int d\lambda(w)\int_{\abs X<\varrho}l_X(w)\,d\mu(X)\le\int_{\abs X<\varrho}\Bigl(\log2+\int\log\frac{\abs w}\varrho\,d\lambda(w)+\log\frac\varrho{\abs X}\Bigr)d\mu(X).
+\]
+Choose $X_1\in\Gamma$ with $\abs{X_1}=\varrho$. By \eqref{Se}, $\int\abs w^\varepsilon d\lambda\le\int\abs{w-X_1}^\varepsilon d\lambda+\varrho^\varepsilon\le2\varrho^\varepsilon$, and so $\int\log\frac{\abs w}\varrho\,d\lambda\le C$ by Jensen's inequality. The density of $\mu$ at $X$ near $0$ is comparable to $\abs X^{\pi/\alpha-1}$ by Lemma~\ref{l:ker}(e). Hence
+\begin{equation}\label{V2}
+\int_{\abs X\ge\varrho}V\,d\mu\le C\varrho^{\pi/\alpha} .
+\end{equation}
+
+\emph{Far jumps are necessary.} We may assume that the two sides at $0$ have the directions $e^{\pm i\alpha/2}$. The negative real axis starts inside the polygon and leaves it at a point $X_0\in\Gamma$. Let $J\subset\Gamma$ be a small arc that contains $X_0$, with $\abs{\arg(-X)}\le\frac{\pi-\alpha}4$ for $X\in J$. There is $c_0>0$ such that every $w\in\Gamma$ with $\abs w\le c_0$ lies on one of the two sides at $0$. The angle between $w$ and $X\in J$ at $0$ is at least $\frac\pi2+\frac{\pi-\alpha}4$, and so $l_X(w)\ge c\abs w$. For $\abs w>c_0$ the mean of $l_X(w)$ over $X\in J$ with respect to $\mu$ is at least $-C$. Let $q=\lambda(\{\abs w>c_0\})$. Since $V\ge0$ on $J$, integration over $J$ gives $0\le-c\varrho(1-q)+Cq$, that is, $q\ge c\varrho$.
+
+\emph{Conclusion.} If $w\in\Gamma$ and $\abs w>c_0$, then $\int_{\abs X\ge\varrho}\min\{l_X(w)^2,\abs{l_X(w)}\}\,d\mu(X)\ge c$, because $l_X(w)=0$ only for $X$ on one line, and $\mu$ does not live on a line. So by \eqref{V1} the left side of \eqref{V2} is at least $c\,q\ge c\varrho$. As $\frac\pi\alpha>1$, this is a contradiction for small $\varrho$.
+\end{proof}
+
+We do not know whether polygons with re-entrant corners have the hitting property.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AN} V. Andrievskii, F. Nazarov, \emph{A simple upper bound for Lebesgue constants associated with Leja points on the real line}, J. Approx. Theory \textbf{275} (2022), Art.~105699; arXiv:2111.04607.
+
+\bibitem{BGHH} A. Bendikov, A. Grigor'yan, E. Hu, J. Hu, \emph{Heat kernels and non-local Dirichlet forms on ultrametric spaces}, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{22} (2021), 399--461.
+
+\bibitem{BGPW} A. Bendikov, A. Grigor'yan, C. Pittet, W. Woess, \emph{Isotropic Markov semigroups on ultra-metric spaces}, Russian Math. Surveys \textbf{69} (2014), 589--680; arXiv:1304.6271.
+
+\bibitem{CT} L. Carleson, V. Totik, \emph{H\"older continuity of Green's functions}, Acta Sci. Math. (Szeged) \textbf{70} (2004), 557--608.
+
+\bibitem{CK} Z.-Q. Chen, T. Kumagai, \emph{Heat kernel estimates for stable-like processes on $d$-sets}, Stochastic Process. Appl. \textbf{108} (2003), 27--62.
+
+\bibitem{DS} G. David, S. Semmes, \emph{Fractured fractals and broken dreams: self-similar geometry through metric and measure}, Oxford Lecture Series in Mathematics and its Applications \textbf{7}, Oxford University Press, New York, 1997.
+
+\bibitem{FOT} M. Fukushima, Y. Oshima, M. Takeda, \emph{Dirichlet forms and symmetric Markov processes}, 2nd ed., de Gruyter Studies in Mathematics \textbf{19}, Walter de Gruyter, Berlin, 2011.
+
+\bibitem{GM} J. B. Garnett, D. E. Marshall, \emph{Harmonic measure}, New Mathematical Monographs \textbf{2}, Cambridge University Press, Cambridge, 2005.
+
+\bibitem{PC} Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on circles and discs via a M\"obius transfer}, preprint, 2026.
+
+\bibitem{PL} Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: the disc, convex arcs and general compact sets}, preprint, 2026.
+
+\bibitem{PS} Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: sets with corners and uniformly perfect sets}, preprint, 2026.
+
+\bibitem{KM} N. Kajino, M. Murugan, \emph{Heat kernel estimates for boundary traces of reflected diffusions on uniform domains}, arXiv:2312.08546 (2023).
+
+\bibitem{MM} P. MacManus, \emph{Catching sets with quasicircles}, Rev. Mat. Iberoamericana \textbf{15} (1999), 267--277.
+
+\bibitem{Ou} M. Ouna\"ies, \emph{A sharp bound on the Lebesgue constant for Leja points in the unit disk}, J. Approx. Theory \textbf{213} (2017), 70--77; arXiv:1607.02006.
+
+\bibitem{Pom} Ch. Pommerenke, \emph{Uniformly perfect sets and the Poincar\'e metric}, Arch. Math. (Basel) \textbf{32} (1979), 192--199.
+
+\bibitem{PomB} Ch. Pommerenke, \emph{Boundary behaviour of conformal maps}, Grundlehren der mathematischen Wissenschaften \textbf{299}, Springer, Berlin, 1992.
+
+\bibitem{Po} C. Pouchol, \emph{Lebesgue constants of Leja sequences: a universal lower bound and improved upper bounds on the real line}, arXiv:2607.01836v2 (2026).
+
+\bibitem{TT} R. Taylor, V. Totik, \emph{Lebesgue constants for Leja points}, IMA J. Numer. Anal. \textbf{30} (2010), 462--486.
+
+\bibitem{To} V. Totik, \emph{The Lebesgue constants for Leja points are subexponential}, J. Approx. Theory \textbf{287} (2023), Art.~105863.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,25 @@
+Curated by Paata Ivanisvili
+phi_1 x_z=   5e-02 curvature=  0.00: N"(0) d/phi =   5.525 (m_0 = 5.421), sup|q_z - t^-2| = 0.01, phi'/phi =    0.48, phi"/phi =       -6.0
+phi_1 x_z=   1e-02 curvature=  0.00: N"(0) d/phi =   5.631 (m_0 = 5.421), sup|q_z - t^-2| = 0.20, phi'/phi =    0.95, phi"/phi =      -28.4
+phi_1 x_z=   1e-03 curvature=  0.00: N"(0) d/phi =   5.679 (m_0 = 5.421), sup|q_z - t^-2| = 0.31, phi'/phi =    1.63, phi"/phi =     -293.8
+phi_1 x_z=   1e-04 curvature=  0.00: N"(0) d/phi =   5.687 (m_0 = 5.421), sup|q_z - t^-2| = 0.35, phi'/phi =    2.31, phi"/phi =    -2986.3
+phi_1 x_z=   1e-05 curvature=  0.00: N"(0) d/phi =   5.688 (m_0 = 5.421), sup|q_z - t^-2| = 0.36, phi'/phi =    3.00, phi"/phi =   -29975.9
+phi_1 x_z=   1e-06 curvature=  0.00: N"(0) d/phi =   5.688 (m_0 = 5.421), sup|q_z - t^-2| = 0.37, phi'/phi =    3.69, phi"/phi =  -299962.7
+phi_1 x_z=  -1e-06 curvature=  0.94: N"(0) d/phi =   5.090 (m_0 = 5.421), sup|q_z - t^-2| = 0.09, phi'/phi =    3.69, phi"/phi =   300036.6
+phi_1 x_z=  -1e-05 curvature=  0.94: N"(0) d/phi =   5.090 (m_0 = 5.421), sup|q_z - t^-2| = 0.09, phi'/phi =    3.00, phi"/phi =    30023.2
+phi_1 x_z=  -1e-04 curvature=  0.94: N"(0) d/phi =   5.092 (m_0 = 5.421), sup|q_z - t^-2| = 0.12, phi'/phi =    2.31, phi"/phi =     3012.8
+phi_1 x_z=  -1e-03 curvature=  0.94: N"(0) d/phi =   5.103 (m_0 = 5.421), sup|q_z - t^-2| = 0.12, phi'/phi =    1.62, phi"/phi =      305.2
+phi_1 x_z=  -1e-02 curvature=  0.91: N"(0) d/phi =   5.172 (m_0 = 5.421), sup|q_z - t^-2| = 0.11, phi'/phi =    0.92, phi"/phi =       30.6
+phi_1 x_z=  -5e-02 curvature=  0.85: N"(0) d/phi =   5.324 (m_0 = 5.421), sup|q_z - t^-2| = 0.08, phi'/phi =    0.46, phi"/phi =        5.2
+phi_2 x_z=   5e-02 curvature=  0.00: N"(0) d/phi =   2.580 (m_0 = 5.421), sup|q_z - t^-2| = 0.01, phi'/phi =   10.87, phi"/phi =      171.0
+phi_2 x_z=   1e-02 curvature=  0.00: N"(0) d/phi =   3.576 (m_0 = 5.421), sup|q_z - t^-2| = 0.20, phi'/phi =    9.39, phi"/phi =      102.6
+phi_2 x_z=   1e-03 curvature=  0.00: N"(0) d/phi =   3.748 (m_0 = 5.421), sup|q_z - t^-2| = 0.31, phi'/phi =    9.68, phi"/phi =     -157.3
+phi_2 x_z=   1e-04 curvature=  0.00: N"(0) d/phi =   3.767 (m_0 = 5.421), sup|q_z - t^-2| = 0.35, phi'/phi =   10.32, phi"/phi =    -2834.6
+phi_2 x_z=   1e-05 curvature=  0.00: N"(0) d/phi =   3.769 (m_0 = 5.421), sup|q_z - t^-2| = 0.36, phi'/phi =   11.00, phi"/phi =   -29807.8
+phi_2 x_z=   1e-06 curvature=  0.00: N"(0) d/phi =   3.769 (m_0 = 5.421), sup|q_z - t^-2| = 0.37, phi'/phi =   11.69, phi"/phi =  -299778.1
+phi_2 x_z=  -1e-06 curvature=  0.94: N"(0) d/phi =   3.172 (m_0 = 5.421), sup|q_z - t^-2| = 0.09, phi'/phi =   11.69, phi"/phi =   300221.2
+phi_2 x_z=  -1e-05 curvature=  0.94: N"(0) d/phi =   3.173 (m_0 = 5.421), sup|q_z - t^-2| = 0.09, phi'/phi =   11.00, phi"/phi =    30191.3
+phi_2 x_z=  -1e-04 curvature=  0.94: N"(0) d/phi =   3.176 (m_0 = 5.421), sup|q_z - t^-2| = 0.12, phi'/phi =   10.31, phi"/phi =     3164.1
+phi_2 x_z=  -1e-03 curvature=  0.94: N"(0) d/phi =   3.206 (m_0 = 5.421), sup|q_z - t^-2| = 0.12, phi'/phi =    9.57, phi"/phi =      438.7
+phi_2 x_z=  -1e-02 curvature=  0.91: N"(0) d/phi =   3.458 (m_0 = 5.421), sup|q_z - t^-2| = 0.11, phi'/phi =    8.52, phi"/phi =      138.1
+phi_2 x_z=  -5e-02 curvature=  0.85: N"(0) d/phi =   4.193 (m_0 = 5.421), sup|q_z - t^-2| = 0.08, phi'/phi =    6.87, phi"/phi =       75.8

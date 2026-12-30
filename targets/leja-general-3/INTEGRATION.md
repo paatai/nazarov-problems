@@ -1,0 +1,51 @@
+Curated by Paata Ivanisvili
+
+# INTEGRATION: target leja-general-3 (problem N162), 30 December 2026, 04:09 PT
+
+N162 stays **partial**; literature_status stays PARTIALLY SOLVED; no count changes. Publish `with_B2/problems`, `with_B2/paper` and `targets/`. (`without_B2/` is the older version and is superseded; `work/` contains building parts. Neither is for the repository.)
+
+## State of the checks
+
+| On the sheet, item (b) | Hostile audit | Blind reconstruction |
+|---|---|---|
+| (1) outer boundary in a finite union of line segments (all polygons, letter T, crosses, polygonal graphs) | VALID WITH FIXES, built in | PROVED: main claim **level 2**, operator level 1. (Polygons without branch points: also level 1) |
+| (2) outer boundary in disjoint C^{1,a} curves and arcs | VALID | PROVED, level 1 |
+| (3) all uniformly perfect, uniformly disconnected K | VALID WITH FIXES | PROVED, level 1 |
+| (i) curved C^4 edges in (1), marked "hostile audit only" | VALID WITH FIXES, built in | **none**: the blind statements exclude curved sides |
+| (ii) Key Lemma (Corollary 6 of the paper), marked "not independently checked" | none | none |
+
+The paper states its Theorem 1 for C^4 graphs, because its proof is written for them; STATUS.md tells the paper auditors that curved edges and Corollary 6 need their special attention. After two positive paper audits the marks (i) and (ii) on the sheet can be removed.
+
+## (a) problems.yaml, entry N162
+
+Take `with_B2/N162_fields.yaml`: our_status, papers, short_title, keywords change. `target` stays leja-general-2, because the audit record of the results (1), (2) of the old text is there. No other field changes.
+
+## (b) catalog/openness/E2_approx_fourier.md, one line at the end of the block P129-Q1
+
+- 2026-12-30, __:__ PT (project result, `targets/leja-general-3/AUDIT.md`): status word unchanged, PARTIALLY SOLVED. Polynomial growth of Λ_n for all τ-Leja sequences, 0 < τ ≤ 1, with x_j on the outer boundary F for j ≥ 1 (automatic for τ = 1), if (1) F is contained in a finite union of line segments, for instance for an L-shaped polygon, the letter T and every polygonal graph, or (2) F is contained in a finite union of disjoint C^{1,α} curves and arcs, in both cases with a Hölder continuous Green function; and (3) for all uniformly perfect and uniformly disconnected K, that is, all quasiconformal images of the middle-third Cantor set. Hostile audit (VALID or VALID WITH FIXES) and blind reconstruction for each case, of level 2 for the main claim in (1), of level 1 for (2) and (3). Method: hitting distributions of Markov processes as reference measures. With one check only: (1) for plane graphs with C^4 edges and without cusps. Open: general uniformly perfect K, already quasicircles, Lipschitz graphs and cusps. The lines above that call re-entrant corners and the letter T open are older.
+
+## (c) catalog/recheck/LOG.md, one entry
+
+- 2026-12-30, __:__ PT: **N162 (stays partial): polynomial Lebesgue constants for Leja points on all finite unions of segments, on C^(1,α) curves and on Cantor sets.** `targets/leja-general-3/`. *Checks:* hostile audit and blind reconstruction for each of the three cases; for the main claim on unions of segments the blind reconstruction is of level 2 (the reader received the statements of the key lemmas, without proofs), for the others of level 1. *New paper:* `leja-graphs-cantor` (30 pages, draft, two paper audits pending). *Settled:* the L-shaped polygon and the letter T, which the sheet named as the simplest open cases. *Fewer checks, marked on the sheet:* curved C^4 edges (hostile audit only); the Key Lemma of the source on curves and Cantor sets (not independently checked). *Open:* polynomial growth for general uniformly perfect K, already for quasicircles and cusps.
+
+## (d) PROGRESS.md, one line
+
+- 2026-12-30 __:__ PT — **N162 (stays partial): Leja points on every finite union of line segments (all polygons, the letter T), on C^(1,α) curves and on all quasiconformal Cantor sets have polynomial Lebesgue constants.** New substitute for the Key Lemma: hitting distributions of Markov processes for which log|Z_t − X| is a supermartingale for all X. Hostile audits and blind reconstructions (level 2 for the segments, level 1 for the rest). Paper `leja-graphs-cantor`, draft; package `integration/n162B`.
+
+## (e) STATE.md, one clause for the list of new partial results of the fourth run
+
+`targets/leja-general-3` (N162): polynomial growth of the Lebesgue constants of Leja points for all finite unions of segments, C^(1,α) curves and all uniformly perfect, uniformly disconnected sets; paper `leja-graphs-cantor`, draft (two paper audits pending). The list "Partial, still open in part" does not change.
+
+## (f) Dated notes in earlier papers (proposal; not carried out)
+
+`paper/leja-planar-sets`, open question (a): polygons with a re-entrant corner and the letter T are settled in `leja-graphs-cantor`. `paper/leja-complex`, Problems 10.2 and 10.3: wait until Corollary 6 has been checked.
+
+## (g) Paper audits
+
+Two auditors who did not write a hostile audit of this target. First points: STATUS.md of the paper.
+
+## (h) Open points
+
+- The remark of the hostile auditor that C^{1,1} edges are enough in (1) is not used.
+- The blind report of B2 contains a simpler explicit operator for straight edges (its Section 1). It could replace a part of Section 5 in a later version, if curved edges are not needed.
+- Sheet base: md5 f03953336da0d26beb7b1bf37b708bc2, commit 93936b192 of the branch (fetched for reading at 30 December 2026, 04:09 PT); the entry N162 of problems.yaml is the one from which the fields file was made.

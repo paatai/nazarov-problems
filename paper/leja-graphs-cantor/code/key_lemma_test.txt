@@ -1,0 +1,41 @@
+Curated by Paata Ivanisvili
+ellipse, bit reversal              q=   32 log(eD/Delta)=  5.20  logI_1=  -0.25 ratio -0.05 | tau=0.3:    1.62 ratio  0.31
+ellipse, random order              q=   32 log(eD/Delta)=  5.20  logI_1=  -6.24 ratio -1.20 | tau=0.3:    0.29 ratio  0.06
+ellipse, far points first          q=   32 log(eD/Delta)=  5.20  logI_1= -35.56 ratio -6.83 | tau=0.3:  -20.04 ratio -3.85
+two circles, one after the other   q=   64 log(eD/Delta)=  4.42  logI_1= -18.25 ratio -4.13 | tau=0.3:  -14.76 ratio -3.34
+two circles, random                q=   64 log(eD/Delta)=  4.42  logI_1= -11.42 ratio -2.58 | tau=0.3:    0.84 ratio  0.19
+two circles, alternating           q=   64 log(eD/Delta)=  4.42  logI_1=   0.56 ratio  0.13 | tau=0.3:    1.77 ratio  0.40
+ellipse, bit reversal              q=  128 log(eD/Delta)=  6.60  logI_1=  -0.20 ratio -0.03 | tau=0.3:    1.65 ratio  0.25
+ellipse, random order              q=  128 log(eD/Delta)=  6.60  logI_1= -61.04 ratio -9.24 | tau=0.3:  -29.55 ratio -4.48
+ellipse, far points first          q=  128 log(eD/Delta)=  6.60  logI_1=-239.02 ratio -36.20 | tau=0.3: -178.48 ratio -27.03
+two circles, one after the other   q=  256 log(eD/Delta)=  5.81  logI_1= -83.42 ratio -14.37 | tau=0.3:  -79.91 ratio -13.76
+two circles, random                q=  256 log(eD/Delta)=  5.81  logI_1= -77.75 ratio -13.39 | tau=0.3:  -27.90 ratio -4.81
+two circles, alternating           q=  256 log(eD/Delta)=  5.81  logI_1=   0.48 ratio  0.08 | tau=0.3:    1.68 ratio  0.29
+ellipse, bit reversal              q=  512 log(eD/Delta)=  7.99  logI_1=  -0.19 ratio -0.02 | tau=0.3:    1.66 ratio  0.21
+ellipse, random order              q=  512 log(eD/Delta)=  7.99  logI_1=-318.74 ratio -39.89 | tau=0.3: -205.42 ratio -25.71
+ellipse, far points first          q=  512 log(eD/Delta)=  7.99  logI_1=-1320.45 ratio -165.25 | tau=0.3: -1077.25 ratio -134.81
+two circles, one after the other   q= 1024 log(eD/Delta)=  7.19  logI_1=-348.20 ratio -48.41 | tau=0.3: -344.69 ratio -47.93
+two circles, random                q= 1024 log(eD/Delta)=  7.19  logI_1=-421.54 ratio -58.61 | tau=0.3: -216.34 ratio -30.08
+two circles, alternating           q= 1024 log(eD/Delta)=  7.19  logI_1=   0.46 ratio  0.06 | tau=0.3:    1.66 ratio  0.23
+ellipse, bit reversal              q= 2048 log(eD/Delta)=  9.38  logI_1=  -0.19 ratio -0.02 | tau=0.3:    1.66 ratio  0.18
+ellipse, random order              q= 2048 log(eD/Delta)=  9.38  logI_1=-1322.21 ratio -141.01 | tau=0.3: -873.57 ratio -93.16
+ellipse, far points first          q= 2048 log(eD/Delta)=  9.38  logI_1=-6712.69 ratio -715.87 | tau=0.3: -5740.99 ratio -612.24
+two circles, one after the other   q= 4096 log(eD/Delta)=  8.58  logI_1=-1411.49 ratio -164.54 | tau=0.3: -1407.98 ratio -164.13
+two circles, random                q= 4096 log(eD/Delta)=  8.58  logI_1=-1599.75 ratio -186.48 | tau=0.3: -826.48 ratio -96.34
+two circles, alternating           q= 4096 log(eD/Delta)=  8.58  logI_1=   0.45 ratio  0.05 | tau=0.3:    1.66 ratio  0.19
+four-corner Cantor 0.3, natural    q=   63 log(eD/Delta)=  4.08  logI_1= -19.08 ratio -4.67 | tau=0.3:  -16.05 ratio -3.93
+four-corner Cantor 0.3, random     q=   63 log(eD/Delta)=  4.08  logI_1= -35.97 ratio -8.81 | tau=0.3:  -20.56 ratio -5.03
+four-corner Cantor 0.3, far first  q=   63 log(eD/Delta)=  4.08  logI_1= -73.39 ratio -17.97 | tau=0.3:  -57.26 ratio -14.02
+four-corner Cantor 0.3, natural    q=  255 log(eD/Delta)=  5.31  logI_1= -81.34 ratio -15.33 | tau=0.3:  -76.91 ratio -14.49
+four-corner Cantor 0.3, random     q=  255 log(eD/Delta)=  5.31  logI_1=-179.61 ratio -33.84 | tau=0.3: -133.09 ratio -25.08
+four-corner Cantor 0.3, far first  q=  255 log(eD/Delta)=  5.31  logI_1=-445.46 ratio -83.94 | tau=0.3: -386.80 ratio -72.88
+four-corner Cantor 0.3, natural    q= 1023 log(eD/Delta)=  6.52  logI_1=-334.48 ratio -51.33 | tau=0.3: -328.51 ratio -50.41
+four-corner Cantor 0.3, random     q= 1023 log(eD/Delta)=  6.52  logI_1=-751.40 ratio -115.30 | tau=0.3: -551.50 ratio -84.63
+four-corner Cantor 0.3, far first  q= 1023 log(eD/Delta)=  6.52  logI_1=-2273.38 ratio -348.85 | tau=0.3: -2040.20 ratio -313.07
+four-corner Cantor 0.3, natural    q= 4095 log(eD/Delta)=  7.72  logI_1=-1349.46 ratio -174.75 | tau=0.3: -1342.61 ratio -173.86
+four-corner Cantor 0.3, random     q= 4095 log(eD/Delta)=  7.72  logI_1=-3110.62 ratio -402.81 | tau=0.3: -2335.71 ratio -302.46
+four-corner Cantor 0.3, far first  q= 4095 log(eD/Delta)=  7.72  logI_1=-10938.23 ratio -1416.43 | tau=0.3: -10103.40 ratio -1308.33
+CONTROL disc stack p=L=3           q=   24 log(eD/Delta)=  3.20  logI_1=   5.43 ratio  1.70 | tau=0.3:    9.04 ratio  2.83
+CONTROL disc stack p=L=4           q=   64 log(eD/Delta)=  4.30  logI_1=   9.87 ratio  2.30 | tau=0.3:   14.69 ratio  3.42
+CONTROL disc stack p=L=5           q=  160 log(eD/Delta)=  5.39  logI_1=  15.71 ratio  2.91 | tau=0.3:   21.73 ratio  4.03
+CONTROL disc stack p=L=6           q=  384 log(eD/Delta)=  6.49  logI_1=  22.93 ratio  3.53 | tau=0.3:   30.15 ratio  4.64

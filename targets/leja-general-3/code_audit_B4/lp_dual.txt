@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+T, stem, d=1/64    e=0.2: optimum = 2.10e-03; on 27634 points w: min of (p_nu(w)-p_nu(z)) = 1.59e-03
+L-shape, d=1/64    e=0.2: optimum = 7.81e-04; on 27470 points w: min of (p_nu(w)-p_nu(z)) = 5.77e-04
+L-shape, z=corner  e=0.1: optimum = 5.45e-03; on 17056 points w: min of (p_nu(w)-p_nu(z)) = 5.45e-03
+5-star, d=1/16     e=0.1: optimum = 8.69e-04; on 31570 points w: min of (p_nu(w)-p_nu(z)) = 6.84e-04
+L-shape, z=corner  e=0.02: optimum = 3.48e-04; on 21648 points w: min of (p_nu(w)-p_nu(z)) = 3.45e-04

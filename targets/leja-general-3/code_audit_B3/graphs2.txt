@@ -1,0 +1,23 @@
+Curated by Paata Ivanisvili
+(A) the cross, exact gluing on the circle
+   n =    32, states   16: largest admissible s in the grid: 0.15; worst pair for the next s: legs 2, 0
+   n =    64, states   32: largest admissible s in the grid: 0.05; worst pair for the next s: legs 0, 2
+   n =   128, states   64: largest admissible s in the grid: 0.01; worst pair for the next s: legs 3, 1
+   n =   256, states  128: largest admissible s in the grid: 0.003; worst pair for the next s: legs 3, 1
+   n =   512, states  256: largest admissible s in the grid: 0.0003; worst pair for the next s: legs 1, 3
+   n =  1024, states  512: largest admissible s in the grid: 0.0001; worst pair for the next s: legs 3, 1
+(B) local models
+   h=0.25 segment (pi, pi): K=4: 0.25 (legs 0,1);  K=8: 0.25 (legs 0,1);  K=16: 0.25 (legs 1,0)
+   h=0.25 corner 90 degrees: K=4: 0.2 (legs 0,1);  K=8: 0.15 (legs 0,1);  K=16: 0.15 (legs 0,1)
+   h=0.25 corner 30 degrees: K=4: 0.04 (legs 1,0);  K=8: 0.04 (legs 1,0);  K=16: 0.04 (legs 0,1)
+   h=0.25 three legs at 120 degrees: K=4: 0.2 (legs 1,2);  K=8: 0.15 (legs 0,2);  K=16: 0.08 (legs 1,0)
+   h=0.25 letter T (pi/2, pi/2, pi): K=4: 0.025 (legs 1,2);  K=8: 0.001 (legs 0,1);  K=16: 0.0003 (legs 0,1)
+   h=0.25 cross: K=4: 0 (legs 3,1);  K=8: 0 (legs 0,2);  K=16: 0 (legs 3,1)
+   h=0.25 five legs: K=4: 0 (legs 4,2);  K=8: 0 (legs 3,0);  K=16: 0 (legs 3,0)
+   h=0.12 segment (pi, pi): K=4: 0.2 (legs 0,1);  K=8: 0.2 (legs 1,0);  K=16: 0.2 (legs 0,1)
+   h=0.12 corner 90 degrees: K=4: 0.15 (legs 0,1);  K=8: 0.15 (legs 1,0);  K=16: 0.15 (legs 1,0)
+   h=0.12 corner 30 degrees: K=4: 0.03 (legs 1,0);  K=8: 0.03 (legs 0,1);  K=16: 0.03 (legs 1,0)
+   h=0.12 three legs at 120 degrees: K=4: 0.2 (legs 2,0);  K=8: 0.12 (legs 0,1);  K=16: 0.1 (legs 1,0)
+   h=0.12 letter T (pi/2, pi/2, pi): K=4: 0.025 (legs 2,1);  K=8: 0.001 (legs 1,0);  K=16: 0.0003 (legs 2,1)
+   h=0.12 cross: K=4: 0 (legs 1,3);  K=8: 0 (legs 3,1);  K=16: 0 (legs 0,2)
+   h=0.12 five legs: K=4: 0 (legs 3,0);  K=8: 0 (legs 4,1);  K=16: 0 (legs 2,4)

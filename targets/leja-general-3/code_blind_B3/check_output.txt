@@ -1,0 +1,26 @@
+Curated by Paata Ivanisvili
+Output of check.py
+lam=0.30 n=1024 min mu=1.00e-05 max mu=1.10e-02
+   s=0.05  J_s d^(2+s) in [-10.997, 7791.961]
+   s=0.10  J_s d^(2+s) in [-47.049, 10787.975]
+   s=0.20  J_s d^(2+s) in [-483.163, 20655.174]
+   s=0.40  J_s d^(2+s) in [-8534.344, 75541.398]
+   s=0.70  J_s d^(2+s) in [-156042.230, 528173.403]
+   positive costs: min d(X,F)/d(X,y) = 0.0007, max cost/(1+log+) = 2.117
+lam=0.20 n=1024 min mu=1.34e-04 max mu=4.93e-03
+   s=0.05  J_s d^(2+s) in [0.113, 61.617]
+   s=0.10  J_s d^(2+s) in [0.084, 74.916]
+   s=0.20  J_s d^(2+s) in [-0.244, 110.932]
+   s=0.40  J_s d^(2+s) in [-17.083, 245.361]
+   s=0.70  J_s d^(2+s) in [-195.335, 828.021]
+   positive costs: min d(X,F)/d(X,y) = 0.0157, max cost/(1+log+) = 2.168
+lam=0.10 n=1024 min mu=4.91e-04 max mu=2.00e-03
+   s=0.05  J_s d^(2+s) in [0.311, 3.825]
+   s=0.10  J_s d^(2+s) in [0.289, 4.207]
+   s=0.20  J_s d^(2+s) in [0.237, 5.105]
+   s=0.40  J_s d^(2+s) in [0.095, 7.726]
+   s=0.70  J_s d^(2+s) in [-0.742, 15.619]
+   positive costs: min d(X,F)/d(X,y) = 0.0428, max cost/(1+log+) = 2.564
+Leja, lam=0.45: max h_N/(1+log 1/dist): N=10: 0.95, N=50: 1.67, N=200: 1.29, N=500: 1.35, N=1000: 1.08, N=1500: 0.93
+Leja, lam=0.30: max h_N/(1+log 1/dist): N=10: 0.82, N=50: 0.87, N=200: 0.89, N=500: 0.91, N=1000: 0.84, N=1500: 0.88
+Leja, lam=0.10: max h_N/(1+log 1/dist): N=10: 0.91, N=50: 0.90, N=200: 0.80, N=500: 0.73, N=1000: 0.77, N=1500: 0.75

@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+curved 4-star max     tau=1: max_j D(j,n), n=60,120,240,480:  -0.99  -1.48  -0.77  -1.43 | /log n: -0.24 -0.31 -0.14 -0.23
+curved 4-star random  tau=0.1: max_j D(j,n), n=60,120,240,480:   0.88  -1.21   2.02   2.04 | /log n:  0.21 -0.25  0.37  0.33
+curved 4-star close   tau=0.5: max_j D(j,n), n=60,120,240,480:   0.40  -0.09   1.02   0.93 | /log n:  0.10 -0.02  0.19  0.15
+curved 4-star close   tau=0.1: max_j D(j,n), n=60,120,240,480:   3.45   3.84   3.05   2.74 | /log n:  0.84  0.80  0.56  0.44
+curved 4-star close   tau=0.02: max_j D(j,n), n=60,120,240,480:   8.31   5.00   7.04   4.44 | /log n:  2.03  1.05  1.28  0.72
+moon          max     tau=1: max_j D(j,n), n=60,120,240,480:  -0.42  -0.62  -0.31  -1.35 | /log n: -0.10 -0.13 -0.06 -0.22
+moon          random  tau=0.1: max_j D(j,n), n=60,120,240,480:   1.23   1.72   0.78   1.23 | /log n:  0.30  0.36  0.14  0.20
+moon          close   tau=0.5: max_j D(j,n), n=60,120,240,480:  -0.69   0.61  -0.58  -1.57 | /log n: -0.17  0.13 -0.11 -0.25
+moon          close   tau=0.1: max_j D(j,n), n=60,120,240,480:   3.58   0.65  -2.01   0.65 | /log n:  0.87  0.14 -0.37  0.11
+moon          close   tau=0.02: max_j D(j,n), n=60,120,240,480:  -0.08   2.29   1.19   5.30 | /log n: -0.02  0.48  0.22  0.86
+two discs     max     tau=1: max_j D(j,n), n=60,120,240,480:  -0.49  -1.22  -0.38  -0.68 | /log n: -0.12 -0.25 -0.07 -0.11
+two discs     random  tau=0.1: max_j D(j,n), n=60,120,240,480:   1.38   1.02   1.77   1.11 | /log n:  0.34  0.21  0.32  0.18
+two discs     close   tau=0.5: max_j D(j,n), n=60,120,240,480:   1.50  -1.31   0.97   0.07 | /log n:  0.37 -0.27  0.18  0.01
+two discs     close   tau=0.1: max_j D(j,n), n=60,120,240,480:   3.96   1.45   4.19   2.58 | /log n:  0.97  0.30  0.76  0.42
+two discs     close   tau=0.02: max_j D(j,n), n=60,120,240,480:   7.13   6.55   5.89   5.95 | /log n:  1.74  1.37  1.08  0.96

@@ -30,6 +30,8 @@
 (\ref{it:corners})~Polynomial growth of $\Lambda_n$ for all sets whose outer boundary is a finite union of disjoint piecewise $C^{1,1}$ Jordan curves with convex corners and
 piecewise $C^{1,1}$ arcs without cusps, or a uniformly perfect subset of such a union; this includes the boundary of a square, all convex polygons, all polygonal arcs and all smooth
 curves and arcs; the points $x_j$, $j\ge1$, have to lie on the outer boundary, which is automatic for Leja sequences; if this boundary consists of convex polygons and polygonal arcs, they may also lie inside the polygons;
+(\ref{it:hit})~polynomial growth of $\Lambda_n$ also for all sets whose outer boundary lies in a finite union of line segments, for instance for polygons with re-entrant corners and for the letter~T, for curves and arcs of class $C^{1,\alpha}$, and for all uniformly perfect and uniformly disconnected sets, that is,
+for all images of the middle-third Cantor set under quasiconformal maps of the plane;
 (\ref{it:general})~$\Lambda_n\le\exp(C\log^4n)$ for all $\tau$-Leja sequences of every uniformly perfect $K\subset\C$, and a rate for every regular compact set with a constant that
 depends only on $\tau$;
 (\ref{it:convex})~a Key Lemma for points on convex arcs of turning at most $\pi/4$, with any number of corners;
@@ -39,7 +41,7 @@ $\tau\in(0,1]$ and every starting point, with an exponent that depends only on $
 Lagrange polynomials;
 (\ref{it:circ})~the bound of \cite{AN}, with twice the exponent, on every regular compact subset of a circle;
 (\ref{it:key})~the natural planar substitute for the Key Lemma, a Key Lemma for mutually separated points, is false on the closed disc.
-All new as far as we can tell. Open: polynomial growth for general uniformly perfect $K\subset\C$, for instance for an L-shaped polygon or for the letter~T.
+All new as far as we can tell. Open: polynomial growth for general uniformly perfect $K\subset\C$, for instance for quasicircles or for curves with cusps.
 See the section \emph{Our progress} below.
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -69,7 +71,7 @@ Extend these bounds to compact sets $K\subset\C$: for Leja and $\tau$-quasi Leja
 \item \emph{Sets with corners.} For Leja sequences we found only the subexponential bounds above in the literature. For other interpolation points (adjusted Fej\'er points) on an arc that consists of two segments, Chui and Zhong \cite{CZ} report numerical values of the Lebesgue constant of order $\log^2n$, without proof.
 \item \emph{The nodal polynomials.} Let $w_n(z)=\prod_{j<n}(z-x_j)$. If the Green function of $K$ is H\"older continuous, as it is for every uniformly perfect $K$ \cite[pp.~562--563]{CT}, then for Leja sequences $\|w_n\|_K\le(\operatorname{cap}K)^n\exp(C\sqrt n\log n)$, and $|w_n|$ has two-sided bounds of the same precision where $g>1/n$ (Pritsker \cite[Theorem~2.2 and Corollary~2.3]{Pr}, by an equidistribution theorem for points of small discrete energy). On the circle the averages of $\log\|w_n\|$ over $n\le N$ are $O(\log N)$ (Steinerberger \cite{St}). On quasiconformal curves and arcs G\"otz \cite{Goe} estimates the discrepancy of Leja points.
 \item \emph{Real line, improved.} Pouchol \cite{Po} (2026) lowers the Key Lemma exponent from $9/8$ to $\gamma^\star\approx0.6304$ and localizes the separation argument, obtaining $\Lambda_n=O(n^{1+\gamma^\star})$ for finite unions of intervals (previously $O(n^{13/4})$). He also proves, for every nonpolar compact $K\subset\C$, $\limsup_{n\to\infty}\Lambda_n\sqrt{W_n(K)/n}\ge1/\sqrt2$, where $W_n(K)$ is the Chebyshev--Widom factor.
-\item \emph{What remains in the literature} (as of 29 December 2026). The subexponential growth for regular $K$ is settled by \cite{To}. In the literature we found no result on the following points: polynomial growth of $\Lambda_n$ for uniformly perfect $K\subset\C$ that are not contained in a line, other than the disk with $\tau=1$ and a starting point on the circle; any rate for general uniformly perfect or regular $K\subset\C$; a substitute for the Key Lemma for complex points. The next section settles the first point if the outer boundary is a finite union of disjoint piecewise smooth curves and arcs without cusps and re-entrant corners, or a uniformly perfect subset of such curves, and it gives the rate $\exp(C\log^4n)$ for all uniformly perfect $K$.
+\item \emph{What remains in the literature} (as of 29 December 2026). The subexponential growth for regular $K$ is settled by \cite{To}. In the literature we found no result on the following points: polynomial growth of $\Lambda_n$ for uniformly perfect $K\subset\C$ that are not contained in a line, other than the disk with $\tau=1$ and a starting point on the circle; any rate for general uniformly perfect or regular $K\subset\C$; a substitute for the Key Lemma for complex points. The next section settles the first point if the outer boundary is a finite union of disjoint piecewise smooth curves and arcs without cusps and re-entrant corners, or a uniformly perfect subset of such curves; if it is contained in a finite union of disjoint curves and arcs of class $C^{1,\alpha}$; if it is contained in a finite union of line segments; and if $K$ is a uniformly perfect and uniformly disconnected set. It gives the rate $\exp(C\log^4n)$ for all uniformly perfect $K$.
 \item \emph{Most recent confirmation of openness.} Pouchol \cite{Po}: ``since our approach is grounded in the estimate \dots\ of [AN] which crucially requires $K\subset\R$, an extension to more general regular compact sets $K\subset\C$ requires significantly new ideas.''
 \end{itemize}
 
@@ -99,6 +101,27 @@ polygon; of every polygonal arc, in particular of every bent segment $[e^{i\beta
 curves and arcs, such as ellipses, finite unions of disjoint discs and smooth arcs; of half-discs and lenses; and of every uniformly perfect subset of the boundary of a convex polygon or of a
 polygonal arc, for example of four Cantor sets on the sides of a square. For these $K$ this is the polynomial growth asked for in the Problem. The exponent is not explicit; it has the form
 $C(K,\Gamma)(1+\log\frac1\tau)^2$. The substitute for the Key Lemma is a comparison of $|w_m(y)|$ with a geometric mean of $|w_m|$ over a measure on $\Gamma$; see the proof below.
+\item\label{it:hit} \textbf{Finite unions of segments, $C^{1,\alpha}$ curves, Cantor sets.} \emph{Let $F$ be the outer boundary of $K$, and suppose that one of the following conditions holds.}
+\begin{itemize}
+\item[(1)] \emph{$F$ is contained in a finite union $\Gamma$ of line segments. So corners with arbitrary angles, free ends and branch points are allowed.}
+\item[(2)] \emph{$F$ is contained in a finite union $\Gamma$ of pairwise disjoint Jordan curves and Jordan arcs of class $C^{1,\alpha}$, $0<\alpha<1$.}
+\item[(3)] \emph{$K$ is uniformly perfect and uniformly disconnected. The second condition means that for some $c>0$ and for all $z\in K$ and $0<r\le\operatorname{diam}K$ there is a relatively clopen set $Q\subset K$ with $z\in Q$,
+$\operatorname{diam}Q\le r$ and $\operatorname{dist}(Q,K\setminus Q)\ge c\,r$.}
+\end{itemize}
+\emph{In \textup{(1)} and \textup{(2)} suppose also that $g(z)\le A\operatorname{dist}(z,K)^b$ for $\operatorname{dist}(z,K)\le1$, which holds if $F$ is uniformly perfect, and that $x_j\in F$ for all $j\ge1$, which is automatic for $\tau=1$. Then
+there is $C$, depending only on $K$, $\Gamma$ and $\tau$, such that for all $n\ge2$ and $0\le k<n$}
+\[
+\Lambda_n\le Cn^C,\qquad|w_n'(x_k)|\ge\frac{\|w_n\|_K}{Cn^C},\qquad\|w_n\|_K\le Cn^C(\operatorname{cap}K)^n .
+\]
+So $\Lambda_n$ grows at most polynomially for the Leja sequences, with any starting point, of every polygon, for instance of an L-shaped polygon, of the letter~T, of crosses and stars, of every other polygonal graph, and of every set $K$ in (3). By a theorem of MacManus \cite[Theorem~3]{MM} the sets in (3) are
+exactly the images of the middle-third Cantor set under quasiconformal maps of the plane; examples are the four-corner Cantor sets with any ratio smaller than $\frac12$, whose dimensions can be arbitrarily close to $2$. For these $K$ this is the polynomial
+growth asked for in the Problem. Compared with (\ref{it:corners}), new are in (1) the closed polygons with a re-entrant corner and all sets with a branch point, in (2) the curves that are not of class $C^{1,1}$, and in (3) the sets that are not contained in curves as in (\ref{it:corners}).
+No exponent is computed. The substitute for the Key Lemma are the hitting distributions of a Markov process on $\Gamma$ (in (3) on $K$); see the proof below. 
+
+\textbf{Two further statements with fewer checks.} (i)~\emph{Curved edges} (hostile audit only; not part of the blind reconstruction). The same is true if in (1) $\Gamma$ is a finite plane graph with $C^4$ edges and without cusps: a finite union of $C^4$ arcs such that every common point of two arcs is
+an end point of both, and such that arcs that end at a common point have different tangent directions there.
+(ii)~\emph{Key Lemma} (\textbf{not independently checked}: found when the paper was written, so far with one reader and a numerical test). For the sets in (3), and for $\Gamma$ in (2) if no component of $\Gamma$ lies inside one of the curves, the method also gives the Key Lemma itself: for pairwise distinct points $x_0,\dots,x_q$ of $\Gamma$ with
+$|x_j-x_0|\le D$ for $1\le j\le q$ and $|x_j-x_0|\ge\Delta$ for $1\le j<q$, $I_\tau(x_0,\dots,x_q)\le(eD/\Delta)^{C(1+\log(1/\tau))}$ with $C=C(\Gamma)$ (\texttt{paper/\allowbreak leja-graphs-cantor}, Corollary~6).
 \item\label{it:general} \textbf{All regular sets, all uniformly perfect sets.} \emph{For every $\tau\in(0,1]$ there is a constant $C$, depending only on $\tau$, such that the following holds for every
 regular compact $K\subset\C$ with $\operatorname{diam}K=1$, every $\tau$-Leja sequence of $K$ \textup{(}the points may lie anywhere in $K$\textup{)}, all $n\ge2$ and all $\delta\in(0,1]$ with
 $nG(\delta)\le1$. Let $l=\log\frac{en}\delta$. Then for all $0\le k<n$}
@@ -154,7 +177,7 @@ these bounds are better than what follows from (\ref{it:general}). They do not b
 \emph{where $C_\tau$ depends only on $\tau$.} For $K\subset\R$ this is the bound of \cite{AN}, with $\kappa$ in place of $2\kappa$. If $K$ contains no pair of antipodal points, $2\kappa$ can be replaced by $\kappa$, with a constant that depends also on $K$. This is a second proof of polynomial growth on circles, arcs, finite unions of arcs and all uniformly perfect
 subsets of circles, which is also contained in (\ref{it:corners}); for Leja sequences on an arc shorter than a semicircle it gives $\Lambda_n=O(n^{13/4})$.
 \item\label{it:key} \textbf{No Key Lemma for separated points of the plane.} \emph{For every $\tau\in(0,1]$, $A\ge0$ and $C>0$ there are points $y_0,\dots,y_q$ of the closed unit disc with mutual distances
-at least $\Delta$ and with $|y_j-y_0|\le D$ for all $j$ such that $I_\tau(y_0,\dots,y_q)>C(D/\Delta)^A$.} So a proof for general $K$ that bounds $I_\tau$, as in \cite{AN}, has to use more than the separation of the nodes. The proofs of (\ref{it:corners}), (\ref{it:general}) and (\ref{it:disc}) do not bound $I_\tau$; their reference points are not only nodes.
+at least $\Delta$ and with $|y_j-y_0|\le D$ for all $j$ such that $I_\tau(y_0,\dots,y_q)>C(D/\Delta)^A$.} So a proof for general $K$ that bounds $I_\tau$, as in \cite{AN}, has to use more than the separation of the nodes. The proofs of (\ref{it:corners}), (\ref{it:general}) and (\ref{it:disc}) do not bound $I_\tau$; their reference points are not only nodes. The proof of (\ref{it:hit}) uses only later nodes as reference points, but it needs the geometry of the set.
 \end{enumerate}
 
 \textbf{Earlier results of this project that are contained in (\ref{it:corners}) and (\ref{it:general}).} (i)~For $C^\infty$ outer boundaries, polynomial growth was proved before in a different way:
@@ -335,6 +358,34 @@ where it serves for a lower bound of $\Lambda_n$; for Leja sequences of the disc
 value at $\infty$ is $\beta_n$. So Harnack's inequality (Siciak \cite[(2.12)]{Si}) gives $\log|w_n|=n(g+\log c)+O(\log^2n)$ uniformly on compact subsets of $\Omega$, and hence
 $\sum_{j<n}x_j^m=n\int t^m\,d\mu(t)+O(\log^2n)$ for every fixed $m\ge1$. With the error $O(\sqrt n\,\log n)$ this is due to Pritsker \cite[Theorem~2.2, Corollaries~2.3 and~2.5]{Pr}.
 
+\textbf{Proof of (\ref{it:hit}), outline} (complete proof: \texttt{paper/\allowbreak leja-graphs-cantor}). \emph{Reduction.} Let $\Gamma=K$ in (3), $\ell=\log\frac1\tau$, $f_X(z)=\log|z-X|$ and $h_m=\log\|w_m\|_K-\log|w_m|$ on $K$. Then $h_m\ge0$, and $h_m(x_m)\le\ell$ for $m\ge1$. Let $Z$ be
+a strong Markov process on $\Gamma$ that starts at $y\in\Gamma$ and hits points, and let $T_F$ be the time when it hits the finite set $F$. Let $F_n=\{M\}$, where $|w_n(M)|=\|w_n\|_K$. We go down from $i=n-1$ to $i=1$. If the \emph{cost}
+$c_i=\E f_{x_i}(Z_{T_{F_{i+1}}})-f_{x_i}(y)$ of the node $x_i$ is positive, let $F_i=F_{i+1}\cup\{x_i\}$, otherwise let $F_i=F_{i+1}$. If one integrates $h_{i+1}-h_i$ with respect to the law of $Z_{T_{F_{i+1}}}$ and sums over $i$, one gets
+\[
+\log\|w_n\|_K-\sum_{1\le i<n}\log|y-x_i|\le\sum_{i:\,c_i>0}(c_i+\ell).
+\]
+We say that $\Gamma$ has the \emph{hitting property} if there are $Z$ and $C_0$ such that for all $X,y\in\Gamma$ and all finite $F\subset\Gamma$ with $X\notin F$, $X\ne y$: $\E_yf_X(Z_{T_F})\le\log|y-X|$ if $C_0\operatorname{dist}(X,F)\le|y-X|$, and in all cases
+$\E_yf_X(Z_{T_F})\le\log\max\{|y-X|,\operatorname{dist}(X,F)\}+C_0$. Then every node $x_i$ with $c_i>0$ has at least the distance $|y-x_i|/C_0$ from $F_{i+1}$. So, by packing, there are at most $C\log(e/\Delta)$ of these nodes, where $\Delta$ is the smallest
+distance of $y$ from the nodes, and the logarithms in their costs telescope. Hence the sum is at most $C(1+\ell)\log(e/\Delta)$. All claims follow from this, since the nodes have mutual distances at least $c\,n^{-C}$.
+
+\emph{Curves.} Let $A_1f$ be the sum of the two normal derivatives on $\Gamma$ of the harmonic extension of $f$ to $\C\setminus\Gamma$; $A_1$ generates the trace of the Brownian motion on $\Gamma$. For $X\in\Gamma$ the extension of $f_X$ is $f_X-g_\Gamma$ outside and $f_X$ inside
+the curves. So $A_1f_X=-\partial_ng_\Gamma\le-c<0$ off $X$, for all $X\in\Gamma$ at the same time. This process does not hit points. Let $A_2$ have the jump kernel $|z-w|^{-1-\beta}$ near the diagonal, with $1<\beta<1+\alpha$. For small $\varkappa>0$ the process with the
+generator $A_1+\varkappa A_2$ hits points, and for small $\varepsilon>0$ and all $X$ the process $|Z_t-X|^\varepsilon$ is a supermartingale up to the time when $Z$ hits $X$. By Jensen's inequality this implies the hitting property.
+
+\emph{Cantor sets.} Let $\mu$ be the equilibrium measure of $K$ and $L$ the Dirichlet-to-Neumann operator of $\C\setminus K$ with respect to $\mu$. With the right normalization $Lf_X=1-\delta_X$ for all $X\in K$. For $z\ne w$ let $\rho(z,w)$ be the $\mu$-measure of the smallest piece of $K$ that contains $z$ and $w$,
+in a suitable tree of clopen pieces. This is an ultrametric, $\mu$ is regular of dimension $1$ for $\rho$, and $-L$ has a jump kernel comparable to $\rho^{-2}$. If $s>0$ is small, $-L^{1+s}$ is again the generator of a Markov process, with a jump kernel comparable to $\rho^{-2-s}$. This process
+hits points, and $-L^{1+s}f_X=-k_X<0$ off $X$, where $k_X(z)\asymp\rho(z,X)^{-1-s}$ is the jump kernel of $-L^s$. This drift is strong enough for the hitting property.
+
+\emph{Finite unions of segments.} At a re-entrant corner the condition that $|Z_t-X|^\varepsilon$ is a supermartingale for all $X$ cannot be satisfied by any process, for any $\varepsilon\in(0,1]$ (\texttt{paper/\allowbreak leja-graphs-cantor}, Proposition~5.18). Let $d(z)$ be the distance of $z$ from the vertices. We use a diffusion along the edges
+with the generator $\varepsilon d(z)f''$ together with jumps of size about $d(z)$ and larger. We have $f_X''(z)=-|z-X|^{-2}$ if $X$ is on the edge of $z$, but for points $X$ on other edges $f_X''(z)=-q_z(X)$ with $q_z(X)=\operatorname{Re}\bigl(t^2/(z-X)^2\bigr)$, $t$ the direction of the edge of $z$, can be positive. As $q_z$ is harmonic off $z$,
+the normal derivatives of its extension cancel on $\Gamma$, and this gives a kernel $\psi_z$ with $\int f_X\psi_z=q_z(X)$ for all $X\in\Gamma$ that are not close to $z$, up to a term with a good sign, and with $|\psi_z|\le\frac C{d(z)}P(z,\cdot)$, where $P$ is the jump kernel of $A_1$. So $\varepsilon d(z)\psi_z$ compensates the wrong signs exactly, and additional jumps with a kernel
+comparable to $P$ make the sum positive. The resulting generator $\mathcal A$ satisfies $\mathcal Af_X\le0$ off $X$ for all $X\in\Gamma$, with an additional gain for $X$ on the edge of $z$. Now nodes that lie between two close later nodes can have small positive costs at all distances from $y$. A summation over the dyadic regions at the vertices
+shows that the sum of all costs is still $O(\log n)$. A second proof, with an explicit positive kernel in place of $\psi_z$ and with other estimates, is in \texttt{targets/\allowbreak leja-general-3/\allowbreak blind\_reconstruction\_B2.md}. (For $C^4$ edges one takes
+$q_z(X)=-\frac{d^2}{ds^2}\log|\gamma(s)-X|$, where $\gamma$ parametrizes the edge of $z$ by arc length; this is harmonic in $X$, too.)
+
+\emph{Credit.} The estimates for the heat kernels are from \cite{CK,BGHH}. Traces of reflected diffusions on the boundaries of uniform domains, with estimates for their heat kernels, were studied before in much greater generality in \cite{KM}, and on ultrametric spaces all positive powers of isotropic Laplacians generate Markov processes \cite{BGPW}.
+We did not find polynomial bounds for the Lebesgue constants of Leja sequences on the sets in (1)--(3) in the literature, apart from the cases named above.
+
 \textbf{Proof of (\ref{it:circ}): M\"obius transfer.} The ratio $I_\tau(y_0,\dots,y_q)$ of \cite{AN} changes under a M\"obius map $\varphi$ by the factor
 $\prod_{i\ge1}(|\varphi'(y_0)|/|\varphi'(y_i)|)^{e_i/2}$ with integers $e_i\ge0$, $\sum e_i=q-1$. For points on a circle, putting the pole at the antipode
 of $y_0$ maps the circle to a line and the factor is at most $1$, so the real Key Lemma of \cite{AN} applies. If the nodes can come close to this antipode, the pole is moved to a
@@ -378,22 +429,23 @@ polynomial in $D/\Delta$. The ingredients are classical: the bit-reversal Leja s
 (\cite{CP}; \cite[Theorem~2.2]{Ch}), and the quotient $I_\tau$ of \cite{AN}. A second proof, with golden-ratio rotations on the circles in place of
 binary blocks, works under the Sudler-product hypothesis used above.
 
-\textbf{Still open.} Polynomial growth of $\Lambda_n$ for general uniformly perfect $K\subset\mathbb C$, where (\ref{it:general}) gives $\exp(C\log^4n)$. The simplest open cases are polygons with a
-re-entrant corner (interior angle larger than $\pi$), for instance an L-shaped polygon, outer boundaries with cusps, and sets with branch points, for instance the letter~T. At a re-entrant corner $v$ the method of
-(\ref{it:corners}) fails: the density of the equilibrium measure $\mu$ of the polygon near $v$ is comparable to $|x-v|^{\kappa-1}$ with some $\kappa>1$, and $\mu$ has a constant potential on the polygon; so for every probability measure on the polygon
+\textbf{Still open.} Polynomial growth of $\Lambda_n$ for general uniformly perfect $K\subset\mathbb C$, where (\ref{it:general}) gives $\exp(C\log^4n)$. The simplest open cases are piecewise smooth curves with cusps, Lipschitz graphs and quasicircles. (For curved edges that meet at re-entrant corners or branch points see statement (i) in (\ref{it:hit}), which has only one of the two checks.)
+At a re-entrant corner $v$ (interior angle larger than $\pi$) the method of
+(\ref{it:corners}) fails, and this is why (\ref{it:hit}) uses a process in place of a fixed measure: the density of the equilibrium measure $\mu$ of the polygon near $v$ is comparable to $|x-v|^{\kappa-1}$ with some $\kappa>1$, and $\mu$ has a constant potential on the polygon; so for every probability measure on the polygon
 the costs with respect to the base point $v$ have the mean $0$ over $\mu$, and they cannot be at most $-c\,\varepsilon/|x-v|$ outside a gap of size $\varepsilon$ if $\varepsilon$ is small.
 This is a limit of the method and says nothing about $\Lambda_n$. For $K$ as in (\ref{it:norms}) polynomial growth of $\Lambda_n$ is equivalent to $|w_n'(x_k)|\ge n^{-C}\|w_n\|_K$ for all $n\ge2$ and
 $k<n$, and it implies $\|w_n\|_K\le c^nn^C$ for $n\ge2$; for general $K$ neither is known. For curved outer boundaries other than circles, polynomial growth for $\tau$-Leja sequences ($\tau<1$) with points inside the outer
-boundary is open, too. No explicit exponent is known in (\ref{it:corners}), and the bound with $\operatorname{diam}(K)\,e^{nG(\delta)}/\delta$ of the Problem is verified only for the sets in (\ref{it:convex}), (\ref{it:disc}) and
-(\ref{it:circ}); for the sets in (\ref{it:corners}) it is stated and proved in \texttt{paper/\allowbreak leja-planar-sets} (Proposition~6.3); this proposition was not part of the hostile audit and of the blind reconstruction, it was checked in the paper audits. A Key Lemma for mutually separated points is proved here on lines, on circles and on convex arcs of turning at most $\pi/4$, and it is false on the disc; it is open on two circles and on general
-analytic curves. Restricted to the configurations generated by $\tau$-Leja sequences, it is open for $\tau=1$, and for $\tau<1$ with constants depending on $K$; the results above do not decide it, because the reference points in
-their proofs are not only nodes.
+boundary is open, too. No explicit exponent is known in (\ref{it:corners}) and (\ref{it:hit}), and the bound with $\operatorname{diam}(K)\,e^{nG(\delta)}/\delta$ of the Problem is verified only for the sets in (\ref{it:convex}), (\ref{it:disc}) and
+(\ref{it:circ}); for the sets in (\ref{it:corners}) it is stated and proved in \texttt{paper/\allowbreak leja-planar-sets} (Proposition~6.3); this proposition was not part of the hostile audit and of the blind reconstruction, it was checked in the paper audits. A Key Lemma for mutually separated points is proved here on lines, on circles and on convex arcs of turning at most $\pi/4$, and it is false on the disc; for two circles and for general
+analytic curves see statement (ii) in (\ref{it:hit}), which is not independently checked. Restricted to the configurations generated by $\tau$-Leja sequences, it is open for $\tau=1$, and for $\tau<1$ with constants depending on $K$; the checked results above do not decide it for other sets than those just named, because in the proofs of (\ref{it:corners}), (\ref{it:general}) and (\ref{it:disc}) the reference points
+are not only nodes.
 \end{quote}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 \noindent Audit records: \texttt{targets/leja-general-2/AUDIT.md} (results (\ref{it:corners}) and (\ref{it:general}));\\
+\texttt{targets/leja-general-3/AUDIT.md} (result (\ref{it:hit}));\\
 \texttt{targets/leja-complex-3/AUDIT.md} (results (\ref{it:convex}) and (\ref{it:norms}));\\
 \texttt{targets/leja-complex-2/AUDIT.md} (results (\ref{it:disc}) and (\ref{it:norms}));\\
 \texttt{targets/leja-complex/AUDIT.md} and \texttt{paper/leja-complex/} (results (\ref{it:circ}) and (\ref{it:key}));\\
@@ -402,6 +454,10 @@ Paper on (\ref{it:corners}) and (\ref{it:general}), with complete proofs: Curate
 (\texttt{paper/\allowbreak leja-planar-sets/\allowbreak main.pdf}, 23~pp.; paper final, passed two independent paper audits). The hostile audit and the blind reconstruction confirmed all statements of (\ref{it:corners}) and (\ref{it:general}). The hostile audit read a proof of
 (\ref{it:general}) with $l^8$ and $\log^8n$ in place of $l^4$ and $\log^4n$; the exponent $4$ and its proof are from the blind reconstruction, and they were checked in the paper audits. The window estimate \eqref{eq:window} was checked by the hostile auditor as a step of the proof; it was not among the statements for the blind reader. The construction of the measure $\lambda$
 in the proof of (\ref{it:corners}) is new in the paper and was checked in the paper audits; the audited texts of the target contain two other constructions of measures with the same properties.\\
+Paper on (\ref{it:hit}), with complete proofs: Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on plane graphs, smooth curves and Cantor sets}
+(\texttt{paper/\allowbreak leja-graphs-cantor/\allowbreak main.pdf}, 30~pp.; draft, paper audit pending). For each of the cases (1), (2), (3) a hostile audit confirmed a proof of the constructor (for (1) and (3) with corrections, which are built in), and a blind reader proved the statement.
+In the cases (2) and (3) this was done from the statement alone (level~1). In the case (1) the blind reader proved the existence of the operator $\mathcal A$ at level~1, but was stuck with the main statement; after receiving the statements of the key lemmas, without proofs, the reader proved these lemmas, in a slightly different form, and the main statement (level~2).
+For polygons and polygonal arcs without branch points there is also a hostile audit and a blind reconstruction of level~1. The blind readers assumed that $x_0$, too, lies on the outer boundary; the extension to all $x_0\in K$ is from the hostile audits and is proved in the paper (Lemma~2.5). For the statements (i) and (ii) at the end of (\ref{it:hit}) see there.\\
 Paper on (\ref{it:convex}), (\ref{it:disc}) and (\ref{it:norms}), with complete proofs: Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: the disc, convex arcs and
 general compact sets} (\texttt{paper/\allowbreak leja-plane/\allowbreak main.pdf}, 15~pp.; paper final, passed two independent paper audits).\\
 Paper on sets with doubling equilibrium measure: Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points on polygons and on sets with doubling equilibrium measure}
@@ -410,7 +466,7 @@ Paper on sets with doubling equilibrium measure: Curated by Paata Ivanisvili, \e
 Paper on (\ref{it:circ}) and (\ref{it:key}): Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on circles and discs via a M\"obius transfer}
 (\texttt{paper/\allowbreak leja-complex/\allowbreak main.pdf}, version~3.5, 21~pp.; paper final, passed four independent paper audits). Problem~10.4 and the second question
 of Problem~10.5 there are answered (positively) by (\ref{it:disc}) and its proof. Problem~10.3 there, a Key Lemma for separated points on analytic curves, is answered positively by (\ref{it:convex}) for analytic
-convex arcs of turning at most $\pi/4$, and stays open for other curves.
+convex arcs of turning at most $\pi/4$. For other analytic Jordan curves and arcs, and for Problem~10.2 there (two circles, if they lie outside each other), a positive answer would follow from statement (ii) in (\ref{it:hit}), which is not independently checked.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
@@ -425,6 +481,11 @@ convex arcs of turning at most $\pi/4$, and stays open for other curves.
 \bibitem{St} S.~Steinerberger, \emph{Polynomials with zeros on the unit circle: regularity of Leja sequences}, Mathematika \textbf{67} (2021), 553--568; arXiv:2006.10708.
 \bibitem{Goe} M.~G\"otz, \emph{On the distribution of Leja--G\'orski points}, J.\ Comput.\ Anal.\ Appl.\ \textbf{3} (2001), 223--241.
 \bibitem{CT} L.~Carleson, V.~Totik, \emph{H\"older continuity of Green's functions}, Acta Sci.\ Math.\ (Szeged) \textbf{70} (2004), 557--608.
+\bibitem{MM} P.~MacManus, \emph{Catching sets with quasicircles}, Rev.\ Mat.\ Iberoamericana \textbf{15} (1999), 267--277.
+\bibitem{CK} Z.-Q.~Chen, T.~Kumagai, \emph{Heat kernel estimates for stable-like processes on $d$-sets}, Stochastic Process.\ Appl.\ \textbf{108} (2003), 27--62.
+\bibitem{BGHH} A.~Bendikov, A.~Grigor'yan, E.~Hu, J.~Hu, \emph{Heat kernels and non-local Dirichlet forms on ultrametric spaces}, Ann.\ Sc.\ Norm.\ Super.\ Pisa Cl.\ Sci.\ (5) \textbf{22} (2021), 399--461.
+\bibitem{BGPW} A.~Bendikov, A.~Grigor'yan, C.~Pittet, W.~Woess, \emph{Isotropic Markov semigroups on ultra-metric spaces}, Russian Math.\ Surveys \textbf{69} (2014), 589--680; arXiv:1304.6271.
+\bibitem{KM} N.~Kajino, M.~Murugan, \emph{Heat kernel estimates for boundary traces of reflected diffusions on uniform domains}, arXiv:2312.08546 (2023).
 \bibitem{To} V.~Totik, \emph{The Lebesgue constants for Leja points are subexponential}, J.\ Approx.\ Theory \textbf{287} (2023), 105863.
 \bibitem{CP} J.-P.~Calvi, V.~M.~Phung, \emph{On the Lebesgue constant of Leja sequences for the unit disk and its applications to multivariate interpolation}, J.\ Approx.\ Theory \textbf{163} (2011), 608--622.
 \bibitem{Ch} A.~Chkifa, \emph{New bounds on the Lebesgue constants of Leja sequences on the unit disc and on $\Re$-Leja sequences}, in: Curves and Surfaces, Lecture Notes in Comput.\ Sci.\ \textbf{9213} (2015), 109--128; arXiv:1503.01731.

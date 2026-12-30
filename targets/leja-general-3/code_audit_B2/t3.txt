@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+T, bar                 d=0.048 curvature*d=0.06: (6.6) relative error 9.1e-04 (27 points), c_*d|A0[chi q]|/P <= 2.71, d A0[chi S]/P in [-0.02,0.10]
+T, stem                d=0.048 curvature*d=0.06: (6.6) relative error 9.1e-04 (27 points), c_*d|A0[chi q]|/P <= 2.71, d A0[chi S]/P in [-0.02,0.12]
+cross                  d=0.048 curvature*d=0.06: (6.6) relative error 9.1e-04 (27 points), c_*d|A0[chi q]|/P <= 2.71, d A0[chi S]/P in [-0.02,0.12]
+corner 5.2 (re-entrant) d=0.048 curvature*d=0.06: (6.6) relative error 9.1e-04 (18 points), c_*d|A0[chi q]|/P <= 2.71, d A0[chi S]/P in [-0.01,0.04]
+corner 0.6 (sharp)     d=0.050 curvature*d=0.09: (6.6) relative error 9.1e-04 (18 points), c_*d|A0[chi q]|/P <= 2.72, d A0[chi S]/P in [-0.00,0.01]
+T, bar                 d=0.313 curvature*d=0.40: (6.6) relative error 9.3e-04 (27 points), c_*d|A0[chi q]|/P <= 2.71, d A0[chi S]/P in [-0.01,0.29]
+T, stem                d=0.312 curvature*d=0.39: (6.6) relative error 9.3e-04 (27 points), c_*d|A0[chi q]|/P <= 2.71, d A0[chi S]/P in [-0.02,0.29]
+cross                  d=0.313 curvature*d=0.40: (6.6) relative error 9.3e-04 (27 points), c_*d|A0[chi q]|/P <= 2.71, d A0[chi S]/P in [-0.02,0.29]
+corner 5.2 (re-entrant) d=0.313 curvature*d=0.40: (6.6) relative error 9.2e-04 (18 points), c_*d|A0[chi q]|/P <= 2.72, d A0[chi S]/P in [-0.01,0.10]
+corner 0.6 (sharp)     d=0.357 curvature*d=0.63: (6.6) relative error 9.1e-04 (18 points), c_*d|A0[chi q]|/P <= 2.72, d A0[chi S]/P in [-0.00,0.03]

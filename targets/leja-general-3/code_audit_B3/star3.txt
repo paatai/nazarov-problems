@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+K =  4 scales, 9 cells per leg: critical s = 0.2827, K s = 1.131; prediction 0.3333; first negative entry: different legs; 0 s
+K =  8 scales, 17 cells per leg: critical s = 0.1608, K s = 1.287; prediction 0.1667; first negative entry: different legs; 0 s
+K = 16 scales, 33 cells per leg: critical s = 0.0819, K s = 1.310; prediction 0.0833; first negative entry: different legs; 2 s
+K = 24 scales, 49 cells per leg: critical s = 0.0546, K s = 1.310; prediction 0.0556; first negative entry: different legs; 6 s
