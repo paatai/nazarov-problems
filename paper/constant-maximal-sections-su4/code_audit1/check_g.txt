@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+(3.6): 0
+Q1: 0
+(3.8): 0
+J parts: 187*sqrt(2)/315 -64/63 + 53*sqrt(2)/63  J = 64/63 - 26*sqrt(2)/105 0.6656868004282495
+largest value of (g(nu)-<nu,grad g(x)>)/|nu|: -2.73e-04 (must be <= 0); smallest quotient with 1-cos: 0.2416
+mean of g over S(E), Monte Carlo: 0.68641 +- 0.00031; |e|^2 mean 1.0000
+mean of g by quadrature: 0.68632; int Pi*U*: 0.018381, paper 3*I10*J/84 = 0.018381

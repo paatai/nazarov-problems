@@ -4,6 +4,7 @@
 import itertools
 import sympy as sp
 
+print('Curated by Paata Ivanisvili')
 X, Y, Z, s, S, gam, p = sp.symbols('X Y Z s S gamma p')
 R = sp.Rational
 ok = lambda name, e: print(f'{name}: {"ok" if sp.simplify(sp.expand(e)) == 0 else "FALSE"}')

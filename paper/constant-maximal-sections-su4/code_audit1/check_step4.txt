@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+a, b, c = 7 26/11 2 | l_0(f_0)/(sqrt2 F_0) = 24 | l_0(f_0-f_tau)-sqrt2 Psi_tau: 0
+a, b, c = 35/2 12/5 4/9 | l_0(f_0)/(sqrt2 F_0) = 24 | l_0(f_0-f_tau)-sqrt2 Psi_tau: 0
+a, b, c = 14 6/7 27/2 | l_0(f_0)/(sqrt2 F_0) = 24 | l_0(f_0-f_tau)-sqrt2 Psi_tau: 0
+a, b, c = 8 36/7 2/5 | l_0(f_0)/(sqrt2 F_0) = 24 | l_0(f_0-f_tau)-sqrt2 Psi_tau: 0

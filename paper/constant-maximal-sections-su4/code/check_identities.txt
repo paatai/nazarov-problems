@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+(2.1) trace: ok
+(2.1) norm: ok
+(2.2): ok
+pi is harmonic: ok
+(3.6): ok
+(3.7): ok
+(3.8): ok
+integral over zeta: ok
+J1: ok
+J2: ok
+J = 64/63 - 26*sqrt(2)/105 = 0.665686800428
+(d^2+1)(d^2+9)(d^2+25) sin^5: ok
+remark (1), sum: ok
+remark (1), gamma = 2/5: ok
+remark (1), largest gamma with positive mean value: 4.8288184
