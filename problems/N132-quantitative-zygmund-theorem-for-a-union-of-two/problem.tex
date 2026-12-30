@@ -8,6 +8,9 @@
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
 \newtheorem*{theorem*}{Theorem}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -28,19 +31,13 @@
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: for two spectra the answer is yes for all sets $E$
 with $\mu(E)>1/2$. More generally, if $\Lambda$ lies in a union of $J$ spectra $\Gamma_j$ with $R(\Gamma_j)\le R$, then $C(E,\Lambda)$ is bounded by a
-function of $J$, $R$ and $\mu(E)$ for all $E$ with $\mu(E)>1-1/J$. The case $\mu(E)\le1/2$ of the question is open. For all sets $E$ of positive
-measure such a bound is proved if $\Lambda$ lies in $J$ translates of one spectrum, uniformly in the translations; for anchored unions, including any
-two lacunary sequences; for sets of integers that have boundedly many nonzero digits, of bounded size, with respect to a sequence of integers that grows fast
-enough, without any condition on $R(\Lambda)$; and, for every union, if $E$ is a union of at most $k$ arcs. New on 29~December 2026: such a bound holds for all
-sets $E$ of positive measure if both spectra have bounded Sidon constants (in the sense of harmonic analysis), and also if $R(\Lambda_1),R(\Lambda_2)\le R$
-and the $\Lambda(q)$-constants of $\Lambda_1\cup\Lambda_2$ are $O(q)$ (for unions of any bounded number of spectra this second statement contains the first one); and for every union if $E$ is not too rough, in a sense made precise in item (xiv). Also new on 29~December 2026: let $M(k)$ be the number of representations $k=a-b$, $a\in\Lambda_1$, $b\in\Lambda_2$, and let
-$R(\Lambda_1),R(\Lambda_2)\le R$. The bound holds for all sets $E$ of positive measure if the $k<0$ with $M(k)>R$ lie in boundedly many dyadic intervals, without any condition on the $k>0$; for example if one spectrum lies to the
-left of the other. If $\min\{M(k),M(-k)\}\le R$ for all $k\ge1$, it holds for $\mu(E)>1/3$. New on 30~December 2026: for disjoint $\Lambda_1$, $\Lambda_2$ with $R(\Lambda_1),R(\Lambda_2)\le R$ the bound holds for all sets $E$ of positive measure if no finite parts of
-$\Lambda_1$ and $\Lambda_2$ form a large \emph{grid}, that is, if the numbers $k$ with many, but not extremely many, representations $k=a-b$ carry only a small part of the largest possible sum of squares; it is enough to know this on one side of $0$, outside boundedly many dyadic intervals, and
-after a division into boundedly many pieces (item (xx)). This contains the case in which the pairs $(a,b)$ with popular differences form a sparse graph. The bound also holds for clusters of consecutive blocks, alternately from $\Lambda_1$ and $\Lambda_2$, of any number and any lengths, if the popular differences come
-only from neighbouring blocks of one cluster (item (xxii)). These results have hypotheses on the pair; for general pairs the threshold is still $1/2$. The smallest
-open case, two sets with $R\le1$ and sets $E$ with $\mu(E)\le1/2$, stays open. The weak and the strong form of the question are equivalent.
-See the section \emph{Our progress} below.
+function of $J$, $R$ and $\mu(E)$ for all $E$ with $\mu(E)>1-1/J$. The case $\mu(E)\le1/2$ of the question is open for general pairs, already for two sets with $R\le1$. For \emph{all} sets $E$ of positive
+measure there are bounds under hypotheses on the pair. The difficulty comes from the numbers $k$ with many representations $k=a-b$, $a\in\Lambda_1$, $b\in\Lambda_2$ (\emph{popular differences}). Main positive result, new on 30~December 2026 (Theorem~A below): if $\Lambda$ is a union
+of $J$ sets with $R\le R_0$, a bound holds for all $E$ of positive measure as soon as, after the removal of pairs that form a graph of bounded density, the popular differences lie in a member of a family of sets for which such a bound is already known, for example in a set with bounded
+$R$. This contains the bounds for translates of one spectrum (uniformly in the translations), for anchored unions, including any two lacunary sequences, and for unions built from graphs without $4$-cycles. There are similar theorems without a condition on $R$ for the single sets and for unions of any number
+of clusters (Theorems~B, C). Bounds for all $E$ of positive measure also hold if $R(\Lambda_1),R(\Lambda_2)\le R$ and the popular differences, on one side of $0$, lie in boundedly many dyadic intervals (item (xvi)) or form no large \emph{grids}, that is, carry only a part of the largest possible sum of squares that tends to $0$ as the bound for ``many'' grows (item (xx)), or come only from neighbouring blocks of clusters of
+consecutive blocks (item (xxii)); if both spectra have bounded Sidon constants (item (xiii)); for integers with boundedly many digits with respect to a sequence that grows fast enough (item (xi)); and for every union if $E$ is a union of at most $k$ arcs or, more generally, not too rough (items (iv), (xiv)). If no
+$k\ge1$ is popular together with $-k$, a bound holds for $\mu(E)>1/3$ (item (xvii)). The weak and the strong form of the question are equivalent. What a counterexample must look like is described at the end of the section \emph{Our progress}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -181,6 +178,66 @@ $\int_S|g|^2\le J(1-m'+\eta)\|g\|^2$ in Step~2 is a case of the inequality $\|A\
 \cite[Corollary~3.5$'$]{N93} in place of Steps~3 and~4 and gives a smaller bound: its logarithm is at most a power of $JR/(\mu(E)-1+\frac1J)$, up to an
 absolute factor. Both bounds tend to infinity as $\mu(E)$ decreases to $1-\frac1J$; for $J\ge2$ we do not know how the best bound behaves there.
 
+\subsection*{All sets of positive measure: the main theorem}
+\emph{Definitions.} For $R\in\N$ let $\mathcal Z_R=\{\Lambda\subset\Z:R(\Lambda)\le R\}$. We call a family $\mathcal M$ of subsets of $\Z$ \emph{uniform} if there is a function $\Phi\colon(0,1]\to[1,\infty)$ such that
+$C(E,\Gamma)\le\Phi(\mu(E))$ for all $\Gamma\in\mathcal M$ and all $E$ with $\mu(E)>0$. For example, $\{\{0\}\}$ is uniform, and by Nazarov's theorem $\mathcal Z_R$ is uniform. The strong form of the question asks whether the unions $\Lambda_1\cup\Lambda_2$ with
+$\Lambda_1,\Lambda_2\in\mathcal Z_R$ form a uniform family. If $\Lambda=\Lambda^{(1)}\cup\dots\cup\Lambda^{(J)}$ is a disjoint union (some of the sets may be empty), then a \emph{mixed pair} is a set $\{\lambda,\lambda'\}$ with $\lambda\in\Lambda^{(i)}$,
+$\lambda'\in\Lambda^{(j)}$, $i\ne j$. The numbers of theorems in this subsection refer to the sixth paper quoted below.
+\begin{theoremA}
+Let $\mathcal M$ be a uniform family and $J,R,T,d\in\N$. The disjoint unions $\Lambda=\Lambda^{(1)}\cup\dots\cup\Lambda^{(J)}$ of sets $\Lambda^{(j)}\in\mathcal Z_R$ with the following property form a uniform family. There are a set $\Gamma\in\mathcal M$ and a set
+$\mathcal P$ of mixed pairs \textup(the \emph{special pairs}\textup) such that
+\begin{itemize}
+\item[\textup{(a)}] every finite set $A\subset\Lambda$ contains at most $d\cdot\#A$ pairs of $\mathcal P$;
+\item[\textup{(b)}] for all $i\ne j$, every $r\in\Z\setminus\Gamma$ has at most $T$ representations $r=\lambda-\lambda'$ with $\lambda\in\Lambda^{(i)}$, $\lambda'\in\Lambda^{(j)}$ and $\{\lambda,\lambda'\}\notin\mathcal P$.
+\end{itemize}
+If $J=2$, it is enough to assume \textup{(b)} for $(i,j)=(1,2)$.
+\end{theoremA}
+This is Theorem~1.2. In words: differences with many representations do no harm if, after the removal of pairs that form a graph of bounded density, they lie in a set for which the inequality is already known. Nothing is assumed about the differences of the special
+pairs, and nothing about the number of representations of the $r\in\Gamma$. For $\Lambda_1,\Lambda_2\subset\Z$ let $M(k)=\#\{(a,b)\in\Lambda_1\times\Lambda_2:a-b=k\}$ and $\mathcal K_T=\{k\ne0:M(k)>T\}$. Special cases for $\Lambda_1,\Lambda_2\in\mathcal Z_R$ and \emph{all}
+sets $E$ of positive measure are:
+\begin{itemize}
+\item ($\mathcal M=\{\{0\}\}$, Corollary~1.3) if every $a\in\Lambda_1$ has at most $d$ partners $b\in\Lambda_2$, $b\ne a$, with $a-b\in\mathcal K_T$, then $C(E,\Lambda_1\cup\Lambda_2)$ is bounded by a function of $R,T,d$ and $\mu(E)$;
+\item ($\mathcal P=\emptyset$, Corollary~1.4) if $\mathcal K_T$ is contained in a member of a uniform family $\mathcal M$, then $C(E,\Lambda_1\cup\Lambda_2)$ is bounded by a function of $R,T,\mathcal M$ and $\mu(E)$; in particular by a function of $R,T,R'$ and $\mu(E)$ if
+$R(\mathcal K_T)\le R'$. There is no condition on the size of $M$, on the signs of the $k\in\mathcal K_T$ or on the number of their scales.
+\end{itemize}
+\begin{theoremB}
+Let $\mathcal M$ be a uniform family and $J,T\in\N$. The disjoint unions $\Lambda=\Lambda^{(1)}\cup\dots\cup\Lambda^{(J)}\subset\Z$ with the following property form a uniform family: for every $j\le J$ there is $\Gamma_j\in\mathcal M$ that contains $0$ and all $k\ne0$
+which for some $i\le j$ have more than $T$ representations $k=\lambda'-\lambda$, $\lambda'\in\Lambda^{(j)}$, $\lambda\in\Lambda^{(i)}$.
+\end{theoremB}
+\begin{theoremC}
+Let $\mathcal M$ be a uniform family and $K\in\N$. The disjoint unions of any number of sets $C_\alpha$ \textup(clusters\textup), each of which is contained in a translate of a member of $\mathcal M$, such that every $r\ne0$ has at most $K$ representations
+$r=\lambda-\lambda'$ with $\lambda,\lambda'$ in two different clusters, form a uniform family.
+\end{theoremC}
+These are Theorems~1.5 and~1.7. In Theorem~B there is no condition on the numbers $R(\Lambda^{(j)})$, which may be infinite. For $J=1$, $T=R$, $\mathcal M=\{\{0\}\}$ it is Nazarov's theorem, with a short proof that gives no explicit bound. Theorem~C shows, for example,
+that a uniform family remains uniform if at most $n$ points are added to each member. The families that Theorems~A, B and~C produce can be used as $\mathcal M$ again. Families that are known to be uniform are $\mathcal Z_R$ and, with fixed values of the parameters named there, those in the
+items (ii), (iii), (xi), (xiii), (xvi) and (xx)--(xxii) below.
+
+\emph{Relation to the numbered items.} Theorem~A contains (ii) (special pairs $\gamma+s_i$, $\gamma+s_j$; $d=J$, $T=R$), (iii) (special pairs $\varphi(\lambda')$, $\lambda'$; $d=1$, $T=K$) and the first statement of (xv) (special pairs $r_u+r_v$, $r_v$; $d=2$, $T=1$). Theorem~C and
+(xvi)(b) give (xxi)(b). For \emph{two} spectra and $\mathcal M=\{\{0\}\}$ Theorem~A is contained in (xxi)(a), which was found at the same time and is stronger: it needs the condition only on one side of $0$ and after a division into boundedly many pieces. New in Theorem~A are the case
+$J\ge3$ and the family $\mathcal M$. Conversely, Theorem~A with $\mathcal M=\mathcal Z_{R'}$ and fixed parameters does not contain (xvi) and (xx) (Proposition~8.1: explicit pairs in $\mathcal Z_1$, built from the $2\times2$ matrices over $\mathbb F_p$). The condition $R(\mathcal K_T)\le R'$ does not
+exclude large grids: for every prime power $q\ge3$ there are disjoint $A,B\in\mathcal Z_3$ with $n\ge\frac14q^2$, $n=\max\{\#A,\#B\}$, such that $R(\mathcal K_1)\le3$ and the $k$ with $\frac{q+1}8\le M(k)\le q+1$ contribute at least $\frac1{64}n^2$ to $\sum_kM(k)^2$ (Proposition~8.2; $A$ comes
+from a subplane of order $q$ and $B$ from a line of the projective plane over the field with $q^2$ elements, in the cyclic group of Singer). We do not know whether (xx)(c) or (xxii) contain the case $R(\mathcal K_T)\le R'$.
+
+\emph{Outline of the proofs.} (1) \emph{Reduction} (Lemma~2.1). Let $\mathcal L$ be a family that contains with a set all its subsets. It is uniform if for every $m\in(0,1)$ there are $N\in\N$ and $\varepsilon>0$ such that $\frac1N\sum_{l\le N}\int_E|\gamma_l|^2d\mu>\varepsilon$ for
+all finite $\Lambda\in\mathcal L$, all $E$ with $\mu(E)\ge m$ and all orthonormal $\gamma_1,\dots,\gamma_N\in L^2_\Lambda$. This is Nazarov's scheme: if only few orthonormal functions can be small on $E$, then the translates of a function that is small on $E$ are almost linearly
+dependent, and this enlarges $E$. A compactness argument replaces the explicit steps, and random translations give the start (sets of measure close to $1$) without a condition on $R$.
+
+(2) \emph{Averages.} Let $\rho(\lambda,\lambda')=\frac1N\sum_l\hat\gamma_l(\lambda)\overline{\hat\gamma_l(\lambda')}$. Then $\sum|\rho(\lambda,\lambda')|^2=\frac1N$. So in averages of products of parts of the $\gamma_l$ the frequencies with at most $T$ representations have a norm of at
+most $(T/N)^{1/2}$. \emph{Theorem~B} for $J=1$: the density $\varrho=\frac1N\sum_l|\gamma_l|^2$ has the mean value $1$, is small on $E$, and up to a small error its spectrum lies in $\Gamma_1$. As $\Gamma_1\in\mathcal M$, it is small in $L^2(\mathbb T)$, a contradiction. For $J>1$ one applies this
+to $\frac1N\sum_lP_j\gamma_l\,\overline{(P_1+\dots+P_j)\gamma_l}$, $j=J,\dots,1$, where $P_j$ is the projection onto $L^2_{\Lambda^{(j)}}$. \emph{Theorem~C}: up to an error of norm $(K/N)^{1/2}$ the density is the sum of the densities of the clusters, and these are estimated by the uniform family.
+
+(3) \emph{The density is not close to a polynomial with few frequencies} (Proposition~5.1). For unions of $J$ sets from $\mathcal Z_R$ there is $\eta_0(J,m)>0$ such that, if $\int_E\varrho\,d\mu\le\eta_0$ and $N$ is large in terms of $J,R,m,L$, then $\sum_{r\notin S\cup\{0\}}|\hat\varrho(r)|^2\ge\eta_0^2$
+for every set $S$ of $L$ integers. Otherwise let $h$ be the part of $\varrho$ with the frequencies in $S\cup(-S)\cup\{0\}$, and $\varphi=\psi(h)$ with a polynomial $\psi$ that is concentrated near $0$. This function has a bounded number of frequencies. After the removal of a bounded number of points of $\Lambda$ it
+connects only points in clusters of at most $J$ elements. For these the inequality is known, and $\int\varphi\varrho\,d\mu$ is bounded from below; but $\varrho$ is small where $\varphi$ is large.
+
+(4) \emph{Theorem~A.} By Hall's theorem every special pair can be assigned to one of its points such that no point receives more than $d$ pairs. For $r\ne r'$ at most $R$ points $\lambda$ satisfy $\lambda+r,\lambda+r'\in\Lambda^{(j)}$. It follows that the special pairs contribute to $\varrho$, up to a small error,
+only a polynomial $h$ with a bounded number of frequencies. So $\varrho=h+W+z$ with $W\in L^2_\Gamma$ and small $\|z\|$. There is a set of translations $t$, of a measure bounded from below, that almost fix $h$. For many pairs $t,t_*$ of them $W(\cdot+t)-W(\cdot+t_*)$ is small on a set of measure
+$\frac12m^2$, and so in $L^2(\mathbb T)$, because $\Gamma\in\mathcal M$. An average over $t$ shows that $W$ has only a bounded number of essential frequencies. This contradicts (3). If $J=2$ and (b) is known for $(1,2)$ only, one uses $\frac1N\sum_lP_1\gamma_l\overline{\gamma_l}$ in place of $\varrho$. \hfill$\square$
+
+\emph{Credit and state of the checks.} The scheme in (1) and the count for one spectrum are Nazarov's \cite{N93}; the averages were used in (xvi) and (xx) before. As far as we can tell, Theorems~A (for $J\ge3$ or $\mathcal M\ne\{\{0\}\}$), B and~C and the proof of Nazarov's theorem without
+explicit bound are new. A hostile audit found all three theorems, their special cases and Proposition~5.1 valid, and a blind reader proved them again by other methods without seeing the proofs. Propositions~8.1 and~8.2 have one proof, by the writer of the paper; the second one was tested by
+computer for $q=3,4,5$. No bound is explicit.
+
 \subsection*{A cube model}
 Let $n\ge2$, $0<\kappa\le1$, and let $\Lambda_1,\Lambda_2\subset\{0,\dots,n-1\}^r$ with $R(\Lambda_1),R(\Lambda_2)\le R$ (differences in $\Z^r$). Suppose that any
 two distinct points of $\Lambda_1\cup\Lambda_2$ differ in at least $\kappa r$ coordinates. Then, with respect to the Haar probability measure $\P$ on
@@ -200,21 +257,15 @@ unions in this model whose constants on sets $E$ with $\P(E)\ge p$ are unbounded
 
 \subsection*{All sets of positive measure: special unions, special sets, reformulations}
 \begin{quote}
-For $R\in\N$ let $\mathcal Z_R=\{\Lambda\subset\Z:R(\Lambda)\le R\}$, $\mathcal U_R=\{\Lambda_1\cup\Lambda_2:\Lambda_1,\Lambda_2\in\mathcal Z_R\}$
+For $R\in\N$ let $\mathcal Z_R$ be as above, $\mathcal U_R=\{\Lambda_1\cup\Lambda_2:\Lambda_1,\Lambda_2\in\mathcal Z_R\}$
 and $\Phi_R(m)=\sup\{C(E,\Lambda):\Lambda\in\mathcal U_R,\ \mu(E)\ge m\}$; the strong form asks whether $\Phi_R(m)<\infty$ for all $R$ and
-all $m\in(0,1]$. By the theorem above this is true for $m>\frac12$. The numbers of theorems refer to the paper quoted at the end of this section.
+all $m\in(0,1]$. By the first theorem of this section this is true for $m>\frac12$. The numbers of theorems refer to the first paper quoted at the end of this section.
 \begin{itemize}
 \item[(i)] \emph{The two forms are equivalent} (Theorem~1.1 of the paper). If $\Phi_R(m_0)=\infty$ for some $m_0\in(0,1)$, then there is a
 single pair $\Lambda_1,\Lambda_2\in\mathcal Z_R$ with $\sup\{C(E,\Lambda_1\cup\Lambda_2):\mu(E)=m_0\}=\infty$.
-\item[(ii)] \emph{Translates of one spectrum} (Theorem~1.2). If $\Gamma\in\mathcal Z_R$, $s_1,\dots,s_J\in\Z$ and
-$\Lambda\subset\bigcup_{j=1}^J(\Gamma+s_j)$, then $C(E,\Lambda)\le F_{R,J}(\mu(E))$, uniformly in the shifts. In particular
-$C(E,\Lambda_1\cup\Lambda_2)\le F_{R,2}(\mu(E))$ whenever $\Lambda_1\in\mathcal Z_R$ and $\Lambda_2\subset\Lambda_1+r$, uniformly in $r$. For each
-fixed $r$ this case was known, with a constant depending on $r$; the new point is the uniformity in the shifts.
-\item[(iii)] \emph{Anchored unions} (Theorem~1.3 and Corollary~1.4). A bound $G_{R,K}(\mu(E))$ holds for disjoint
-$\Lambda_1,\Lambda_2\in\mathcal Z_R$ that admit a map $\varphi\colon\Lambda_2\to\Lambda_1$ with
-$\sup_{r\in\Z}\#\{(\lambda,\lambda')\in\Lambda_1\times\Lambda_2:\lambda-\lambda'=r,\ \varphi(\lambda')\ne\lambda\}\le K$. In particular, for
-$q_0>1$ there is $H_{q_0}$ with $C(E,\Lambda_1\cup\Lambda_2)\le H_{q_0}(\mu(E))$ whenever $\Lambda_1,\Lambda_2\subset\N$ are lacunary with ratio at
-least $q_0$.
+\item[(ii)] \emph{Translates of one spectrum} (Theorem~1.2; now a special case of Theorems~A and~C). If $\Gamma\in\mathcal Z_R$ and $\Lambda\subset\bigcup_{j=1}^J(\Gamma+s_j)$, then $C(E,\Lambda)\le F_{R,J}(\mu(E))$, uniformly in $s_1,\dots,s_J\in\Z$. (For $\Lambda_2\subset\Lambda_1+r$ with a fixed $r$ a bound that depends on $r$ was known before; the uniformity in the shifts was new.)
+\item[(iii)] \emph{Anchored unions} (Theorem~1.3; now a special case of Theorems~A and~C). $C(E,\Lambda_1\cup\Lambda_2)\le G_{R,K}(\mu(E))$ for disjoint $\Lambda_1,\Lambda_2\in\mathcal Z_R$ with a map $\varphi\colon\Lambda_2\to\Lambda_1$ such that every $r\in\Z$ has at
+most $K$ representations $r=\lambda-\lambda'$, $\lambda\in\Lambda_1$, $\lambda'\in\Lambda_2$, $\varphi(\lambda')\ne\lambda$; for example for any two lacunary sequences in $\N$ with ratios at least $q_0>1$ (Corollary~1.4; bound in terms of $q_0$).
 \item[(iv)] \emph{Sets of bounded complexity} (Theorem~1.5). $C(E,\Lambda_1\cup\Lambda_2)\le F^{\mathrm{arc}}_{R,k}(\mu(E))$ for all
 $\Lambda_1,\Lambda_2\in\mathcal Z_R$, all $D\in\N$ and all sets $E=\{x\in\mathbb T:Dx\in F\}$, where $F$ is a union of at most $k$ closed arcs
 with $\mu(F)>0$.
@@ -261,7 +312,7 @@ Then $\Lambda_1\cap\Lambda_2=\emptyset$ and $R(\Lambda_1),R(\Lambda_2)\le1$. If 
 every $r\ne0$ has at most $K$ representations $r=\lambda-\lambda'$ with $\lambda,\lambda'$ in different sets $C_\alpha$, then $A\le R'+2K$.
 
 The incidence graph of the points and lines of the projective plane over a field with $q$ elements has no $4$-cycle, and $A=q+1$. So no numbers $R'$, $K$ work for all
-pairs of $B_2$-sets, and the method of (ii) and (iii), which splits the spectrum into such clusters, does not extend to all unions.
+pairs of $B_2$-sets, and the first proof of (ii) and (iii), which splits the spectrum into such clusters, does not extend to all unions. (A bound for these pairs is in (xv).)
 \item[(xi)] \emph{Sums with few digits.} Let $s\in\Z$ and $\Lambda\subset s+\Sigma_{d,D}(N)$. There is no hypothesis on $R(\Lambda)$.
 
 (a) For every $m\in(0,1]$ there are $Q\in\N$ and $F<\infty$, depending only on $d$, $D$ and $m$, such that $C(E,\Lambda)\le F$ if $\mu(E)\ge m$ and $N_{j+1}\ge QN_j$ for
@@ -339,8 +390,7 @@ with $\mu(E)>0$.
 $C(E,\Lambda_1\cup\dots\cup\Lambda_k)\le F(\mu(E))$ for all $\Lambda_1,\dots,\Lambda_k\in\mathcal Z_R$ and all $E\in\mathcal E(A)$ with $\mu(E)>0$. One class $\mathcal E(A)$ contains
 all Boolean combinations of at most $n$ sets $\{x:Dx\in I\}$ with $D\in\N$ and arcs $I$; this contains (iv). Another one contains all sets $\{\operatorname{Re}g>s\}$, where $s\in\R$ and
 $g$ is a trigonometric polynomial whose spectrum has Sidon constant at most $S$.
-\item[(xv)] \emph{The unions in \textup{(x)}} (Corollary~1.5). There is one function $F$ with $C(E,\Lambda_1\cup\Lambda_2)\le F(\mu(E))$ for all pairs in (x), for all finite graphs
-$\mathcal G$ without $4$-cycles and all measurable $E$ with $\mu(E)>0$; it is enough that the numbers $r_v$ grow by factors of at least $3$. More generally, $\Lambda_1,\dots,\Lambda_k\in\mathcal Z_R$ can be
+\item[(xv)] \emph{The unions in \textup{(x)}} (Corollary~1.5). One function $F$ serves for all pairs in (x), also if the numbers $r_v$ grow only by factors of at least $3$; now a special case of Theorem~A. More generally, $\Lambda_1,\dots,\Lambda_k\in\mathcal Z_R$ can be
 any sets of numbers $\pm N_i$ and $\pm N_i\pm N_j$, $i\ne j$, where $N_{j+1}\ge3N_j$ for all $j$; then $F$ depends on $k$ and $R$.
 \end{itemize}
 \end{quote}
@@ -366,8 +416,7 @@ and a theorem of Hare it gives a second proof of (xiii)(a). Items (xiii)(a) and 
 the same proof; (xv) was added when the paper was written. The paper is final; it passed two independent paper audits.
 
 \subsection*{All sets of positive measure: large multiplicities at few scales}
-For $\Lambda_1,\Lambda_2\subset\Z$ and $k\in\Z$ let $M(k)=\#\{(a,b)\in\Lambda_1\times\Lambda_2:a-b=k\}$. The difficulty of the question comes from the numbers $k$ with large
-$M(k)$. The hypotheses of the next results concern only the position of these $k$, not the size of $M(k)$. The numbers of theorems refer to the fourth paper quoted below.
+Let $M(k)$ be as in the special cases of Theorem~A. The hypotheses of the next results concern only the position of the numbers $k$ with large $M(k)$, not the size of $M(k)$. The numbers of theorems refer to the fourth paper quoted below.
 \begin{quote}
 \begin{itemize}
 \item[(xvi)] \emph{Few scales on one side of $0$} (Theorem~1.1). Let $J,R\in\N$, $D\in\N\cup\{0\}$. Let $\Lambda$ be contained in a union of $J$ sets from $\mathcal Z_R$, and let
@@ -476,15 +525,15 @@ $\mu(E)\ge m$ if $(A,B)$ satisfies $\mathbf E(\Z,K,\varepsilon_0)$ for \emph{one
 $\mathbf E(\{r<0:|r|\notin\mathcal I_K\},K,\varepsilon(K))$. Then $C(E,A\cup B)\le F(\mu(E))$ for \emph{all} $E$ with $\mu(E)>0$, where $F$ depends only on $R$, $D_0$ and the function $\varepsilon(\cdot)$. The same holds with $r>0$ in place of
 $r<0$. There is no condition on the differences on the other side of $0$.
 
-(c) Let $A\cup B=C_1\cup\dots\cup C_J$ be a partition such that every $C_j$ is contained in $A$ or in $B$, and let $D_j$ be the union of all $C_i$ with $i>j$ that lie in the other one of the two sets than $C_j$. If every pair
+(c) Let $A\cup B=C_1\cup\dots\cup C_J$ be a disjoint union, where some of the sets may be empty, such that every $C_j$ is contained in $A$ or in $B$, and let $D_j$ be the union of all $C_i$ with $i>j$ that lie in the other one of the two sets than $C_j$ (and $D_j=\emptyset$ if $C_j=\emptyset$). If every pair
 $(C_j,D_j)$ satisfies the hypothesis of (b) on one side of $0$, which may depend on $j$, with the same $D_0$ and $\varepsilon(\cdot)$, then $C(E,A\cup B)\le F(\mu(E))$ for all $E$ with $\mu(E)>0$, where $F$ depends only on $R$, $D_0$, $\varepsilon(\cdot)$ and $J$.
 
 \item[(xxi)] \emph{Consequences} (Corollaries~1.3--1.5). In (a) and (b) the bound is $C(E,A\cup B)\le F(\mu(E))$ for all $E$ with $\mu(E)>0$, where $F$ depends only on the numbers named.
 
 (a) \emph{Popular pairs form a sparse graph.} Let $C_j,D_j$ be as in (xx)(c). For every $j$ let there be a sign $\sigma_j$ and a set $\mathcal P_j\subset C_j\times D_j$ such that $\#(\mathcal P_j\cap(C'\times D'))\le Q(\#C'+\#D')$ for all finite
-$C'\subset C_j$, $D'\subset D_j$, and every $r$ with $\sigma_jr>0$ has at most $K$ representations $r=c-d$ with $(c,d)\in(C_j\times D_j)\setminus\mathcal P_j$ (bound in terms of $R,K,Q,J$).
+$C'\subset C_j$, $D'\subset D_j$, and every $r$ with $\sigma_jr>0$ has at most $K$ representations $r=c-d$ with $(c,d)\in(C_j\times D_j)\setminus\mathcal P_j$ (bound in terms of $R,K,Q,J$). For unions of more than two spectra see Theorem~A.
 
-(b) \emph{Clusters.} Let $A\cup B$ be a disjoint union of finite sets $\Lambda_y$, any number of them, each of which consists of at most $J$ consecutive blocks, alternately contained in $A$ and in $B$. Let every $r$ have at most $K$ representations
+(b) \emph{Clusters.} Let $A\cup B$ be a disjoint union of finite sets $\Lambda_y$, any number of them, each of which consists of at most $J$ consecutive nonempty blocks, alternately contained in $A$ and in $B$. Let every $r$ have at most $K$ representations
 $r=a-b$ with $a\in A$, $b\in B$ in different sets $\Lambda_y$ (bound in terms of $R,K,J$). Inside the sets $\Lambda_y$ the multiplicities are arbitrary.
 
 (c) \emph{Few common differences.} Let $m\in(0,1)$, $n_0\in\N$ and $\varepsilon_0=\varepsilon_0(R,m)$. If for all finite $A'\subset A$, $B'\subset B$ with $n=\max\{\#A',\#B'\}\ge n_0$ at most $\frac{\varepsilon_0}{2R^2}n^2$ integers $k\ne0$ are differences in $A'$ and
@@ -502,10 +551,10 @@ $\mathbf E(\{r:\sigma r>0,\ |r|\notin\mathcal I\},K,c)$ for any union $\mathcal 
 \end{itemize}
 \end{quote}
 
-\emph{Relation to the earlier items} (Propositions~7.1 and~7.2). For two spectra (xx)(c) contains (xvi). The anchored pairs in (iii) and the case of two translates in (ii) are special cases of (xvi) already: for (iii) one takes the three sets $\{b\in\Lambda_2:b<\varphi(b)\}$, $\Lambda_1$, $\{b\in\Lambda_2:b>\varphi(b)\}$ in this order and $D=0$, for two translates $D=1$. For more than two spectra (xx) does not replace (ii) and (xvi), and we do not claim that it contains (xi), (xiii) or (xiv).
+\emph{Relation to the earlier items} (Propositions~7.1 and~7.2). For two spectra (xx)(c) contains (xvi). Items (iii) and (ii) are special cases of (xvi) already: for (iii) one takes the three sets $\{b\in\Lambda_2:b<\varphi(b)\}$, $\Lambda_1$, $\{b\in\Lambda_2:b>\varphi(b)\}$ in this order and $D=0$; for (ii) one divides $\Lambda$ into disjoint sets $\Lambda^{(j)}\subset\Gamma+s_j$, $1\le j\le J$, and takes $D=1$, because for given $i,j$ only $k=s_j-s_i$ can have more than $R$ representations. For spectra that are not unions of two sets from $\mathcal Z_R$ (xx) does not replace (ii) and (xvi), and we do not claim that it contains (xi), (xiii) or (xiv).
 There are pairs for which only the new items give a bound for all sets of positive measure. For $z=(s,t)\in\{1,\dots,V\}^2$ let $x_1(z)<\dots<x_L(z)$ be integers with $x_{i+1}(z)-x_i(z)=r_i(s)$ for odd $i$ and $=r_i(t)$ for even $i$; let $A$ consist of the numbers
 $x_i(z)$ with odd $i$ and $B$ of those with even $i$. For a generic choice of the integers $x_1(z)$ and $r_i(v)$, with $r_{i+1}(v')\ge50\,r_i(v)$, we have $R(A)=R(B)=1$; the differences of neighbours have $V$ representations, and all other differences $a-b$ have
-only one. Both (xxi)(a) and (xxii) give one bound for all $L$ and $V$. But for given values of the parameters in (ii), (iii), (xi), (xiii) and (xvi) the hypotheses of these items are not satisfied if first $L$ and then $V$ is large, and (xvii) gives a bound only for $\mu(E)>\frac13$.
+only one. Both (xxi)(a) and (xxii) give one bound for all $L$ and $V$. But for given values of the parameters in (ii), (iii), (xi) (with $Q\ge2D+2$ in (xi)(a)), (xiii) and (xvi) the hypotheses of these items are not satisfied if first $L$ and then $V$ is large, and (xvii) gives a bound only for $\mu(E)>\frac13$.
 Item (xxii) does not follow from the statement of (xx): Section~8 of the text in the target folder describes chains of $L$ blocks, built from sets in $\mathbb F_p^4$, with $R\le6$ and $K=4$ in (xxii) for all $p$ and $L$, for which the hypotheses of (xx)(b), (c) do not hold with fixed data. This example
 was checked by the hostile auditor, who corrected a constant; it is not in the paper.
 
@@ -532,30 +581,40 @@ $e^{i\vartheta}U+V+o(1)$. As $\vartheta$ is arbitrary, $|U|+|V|\le\frac12+o(1)$.
 Jensen's inequality.
 
 \emph{Credit and state of the checks.} The reduction to $\gamma_1,\dots,\gamma_N$ is Nazarov's \cite{N93}; the function $g$ and the version of Jensen's inequality are those of (xvi). As far as we can tell, (xx)--(xxiii) are new. A hostile audit found (xx), (xxi)(a), (b) and (xxii) valid, and a blind
-reader proved them again without seeing the proofs. For (xxi)(c), (xxiii) and the comparison with the earlier items there is one proof, which was checked by the auditor and by the writer of the paper; the generic choice in the example was checked by the writer only, also by computer in small cases.
+reader proved them again without seeing the proofs. For (xxi)(c), (xxiii) and the comparison with the earlier items there is one proof, which was checked by the auditor and by the writer of the paper; the generic choice in the example was checked by the writer, also by computer in small cases. Both paper auditors derived all these statements again, with own computer checks of the example.
 
 \subsection*{What remains open}
-For two spectra $\Lambda_1,\Lambda_2\in\mathcal Z_R$ \emph{without further hypotheses} the question is open, in both forms (they are equivalent by (i)), for sets with $\mu(E)\le1/2$. What is known depends on the pair and on $E$:
+For two spectra $\Lambda_1,\Lambda_2\in\mathcal Z_R$ \emph{without further hypotheses} the question is open, in both forms (they are equivalent by (i)), for sets with $\mu(E)\le1/2$. The smallest open case is that of two $B_2$-sets, that is, of two sets with $R\le1$, and
+$\mu(E)\le\frac12$. What is known depends on the pair and on $E$:
 \begin{itemize}
-\item all pairs: yes for $\mu(E)>\frac12$; open for $\mu(E)\le\frac12$;
+\item all pairs: yes for $\mu(E)>\frac12$ (first theorem of this section); open for $\mu(E)\le\frac12$;
 \item pairs with $\min\{M(k),M(-k)\}\le R$ for all $k\ge1$: yes for $\mu(E)>\frac13$ by (xvii); open for $\mu(E)\le\frac13$, unless one of the hypotheses in the next item holds;
-\item yes for all $E$ of positive measure: if the $k$ with $M(k)>R$ lie, on one side of $0$, in boundedly many dyadic intervals (xvi); if the popular differences have small energy in the sense of (xx), in particular if the
-pairs with popular differences form a sparse graph, and for clusters with boundedly many blocks (xxi); for chains of blocks with popular differences only between neighbouring blocks (xxii); for boundedly many translates of one spectrum (ii); for anchored
-pairs (iii); for frequencies with boundedly many digits with respect to a sequence that grows fast enough (xi); for bounded Sidon constants, and if the $\Lambda(q)$-constants are $O(q)$ (xiii);
+\item yes for all $E$ of positive measure, if one of the following holds with fixed values of the parameters: after the removal of special pairs of bounded density the popular differences lie in a member of a uniform family (Theorem~A); the popular differences lie, on one side of $0$, in boundedly
+many dyadic intervals (xvi), or they form no large grids there in the sense of (xx)(b), also after a division into boundedly many pieces (xx)(c), (xxi); they come only from neighbouring blocks of clusters of consecutive blocks (xxii); the spectrum consists of numbers with boundedly many digits with respect to a sequence that
+grows fast enough (xi); the Sidon constants are bounded or the $\Lambda(q)$-constants are $O(q)$ (xiii);
 \item yes for all pairs, if $E$ belongs to a fixed class of sets that are not rough, for example if $E$ is a union of at most $k$ arcs (iv), (xiv).
 \end{itemize}
-The smallest open case is that of two $B_2$-sets, that is, of two sets with $R\le1$, and $\mu(E)\le\frac12$; the test case is, by
-(vii), the whole case of one $B_2$-set and one set with $R\le2$. Item (xiii) does not settle these cases, because the Sidon constants of $B_2$-sets are not bounded. Small numerical experiments
-in the test case do not point to a counterexample; they are evidence only. A counterexample, if there is one, needs sets $E$ with $\mu(E)\le1/2$. Moreover, let $\Lambda^{(n)}=\Lambda^{(n)}_1\cup\Lambda^{(n)}_2\in\mathcal U_R$ and $E_n$ be such that
-$\mu(E_n)\ge m>0$ and $C(E_n,\Lambda^{(n)})\to\infty$, and let $M_n(k)$ be the numbers $M(k)$ for the pair $\Lambda^{(n)}_1$, $\Lambda^{(n)}_2$. By (xvi), for every $R'$ the number of dyadic intervals that contain some $k<0$ with $M_n(k)>R'$ tends to infinity,
-and so does the number of those that contain some $k>0$ with $M_n(k)>R'$. If $m>\frac13$, then by (xvii) for every $R'$ and all large $n$ there is some $k\ge1$ with $M_n(k)>R'$ and $M_n(-k)>R'$. The sets $E_n$ are rough: by (xiv) no subsequence of them lies in one class $\mathcal E(A)$; in particular, for every $k$ only finitely many of them are unions of at most $k$ arcs. By
-(xiii) the Sidon constants of $\Lambda^{(n)}$ tend to infinity, and so do the numbers $\sup_q\lambda_q(\Lambda^{(n)})/q$, where $\lambda_q(\Lambda)$ is the best constant in $\|f\|_{L^q}\le\lambda\|f\|$, $f\in L^2_\Lambda$, and
-the supremum is over the even integers $q$. By (xv) the pairs in (x) do not give a counterexample.
 
-By (xxiii) the pairs in a counterexample contain grids of all orders $K$, on both sides of $0$, and outside any bounded number of dyadic intervals. Grids exist: for every odd prime $p$ there are disjoint $A,B\in\mathcal Z_1$ with $n=p(p-1)$ elements each such that
-$p^2(p-1)$ of the pairs $(a,b)$ have their differences in a set of at most $8p^2$ integers, all with fewer than $p$ representations (fourth paper, Section~8). They contribute at least $\frac18n^2$ to $\sum_r\nu_r(A,B)^2$. In this example $A$ lies to the right of $B$, so (xvi)(b) gives a uniform bound.
-What remains for $\mu(E)\le\frac12$ are families of pairs that contain grids of all orders on both sides of $0$ and at an unbounded number of scales, and that satisfy the hypotheses of none of the items above. So (xx)--(xxiii) do not settle the question of Nazarov: each of
-these results has a hypothesis on the pairs $(a,b)$ with popular differences, and for general pairs the question is open already for $R=1$.
+\emph{What a counterexample must look like.} If the answer is negative, then there are $R\in\N$, $m>0$, finite disjoint sets $\Lambda^{(n)}_1,\Lambda^{(n)}_2\in\mathcal Z_R$ and sets $E_n$ with $\mu(E_n)\ge m$ such that $C(E_n,\Lambda^{(n)})\to\infty$ for
+$\Lambda^{(n)}=\Lambda^{(n)}_1\cup\Lambda^{(n)}_2$. Let $M_n(k)$ and $\mathcal K_T^{(n)}$ be the numbers $M(k)$ and the sets $\mathcal K_T$ for this pair. Every sequence of this kind has \emph{all} of the following properties.
+\begin{itemize}
+\item[(1)] \emph{Measure:} $\limsup\mu(E_n)\le\frac12$.
+\item[(2)] \emph{The popular differences are rich} (Theorem~A; Corollary~1.9 of the sixth paper). Let $\mathcal M$ be a uniform family and $T,d\in\N$. We remove from $\Lambda^{(n)}_1\times\Lambda^{(n)}_2$ any set $\mathcal P$ such that every finite set $A\subset\Z$ contains both elements of at most $d\cdot\#A$ pairs of $\mathcal P$. For all large $n$ the
+$k\ne0$ that still have more than $T$ representations $k=a-b$ are not contained in a member of $\mathcal M$. In particular, for every $T$: $R(\mathcal K_T^{(n)})\to\infty$; for every $d$ and all large $n$ some finite set $A$ contains more than $d\cdot\#A$ pairs $(a,b)$ with $a-b\in\mathcal K_T^{(n)}$; and
+for given $J,R',S$ and all large $n$ the set $\mathcal K_T^{(n)}$ is contained neither in $J$ translates of a set from $\mathcal Z_{R'}$ nor in a set with Sidon constant at most $S$.
+\item[(3)] \emph{Both sides of $0$, many scales, grids of all orders} (xvi), (xx), (xxii), (xxiii). For every $T$ the number of dyadic intervals that contain some $k<0$ with $M_n(k)>T$ tends to infinity, and so does the number of those that contain some $k>0$ with $M_n(k)>T$. The pairs contain grids of all orders
+$K$, on both sides of $0$, and outside any bounded number of dyadic intervals, in the sense of (xxiii). For fixed parameters the hypotheses of (xx)(c) and of (xxii) hold only for finitely many $n$.
+\item[(4)] \emph{Opposite differences} (xvii). If $m>\frac13$, then for every $T$ and all large $n$ there is some $k\ge1$ with $M_n(k)>T$ and $M_n(-k)>T$.
+\item[(5)] \emph{The sets $E_n$ are rough} (xiv). No subsequence of them lies in one class $\mathcal E(A)$; in particular, for every $k$ only finitely many of them are unions of at most $k$ arcs.
+\item[(6)] \emph{Large constants} (xiii). The Sidon constants of $\Lambda^{(n)}$ tend to infinity, and so do the numbers $\sup_q\lambda_q(\Lambda^{(n)})/q$, where $\lambda_q(\Lambda)$ is the best constant in $\|f\|_{L^q}\le\lambda\|f\|$, $f\in L^2_\Lambda$, and the supremum is over the even integers $q$.
+\item[(7)] \emph{Many bad functions} (xviii). For all $m'<m$, $N\in\N$ and $\varepsilon>0$ there are $n$, a set $E$ with $\mu(E)=m'$ and orthonormal $\gamma_1,\dots,\gamma_N\in L^2_{\Lambda^{(n)}}$ with $\frac1N\sum_i\int_E|\gamma_i|^2d\mu\le\varepsilon$. These families have the properties in (xviii).
+\end{itemize}
+These conditions are necessary. They are not known to be sufficient, and they are no evidence for a negative answer. Unbounded multiplicities alone are harmless. In each of the following families of pairs from $\mathcal Z_3$ the numbers $M(k)$ are not bounded, and still there is one bound for all $E$ of positive measure:
+the pairs in (x), by Theorem~A or (xv); the pairs of Proposition~8.1 of the sixth paper, by (xx)(b), and those of its Proposition~8.2, which contain grids, by Theorem~A; and, for every odd prime $p$, disjoint $A,B\in\mathcal Z_1$ with $n=p(p-1)$ elements each such that $p^2(p-1)$ of the pairs $(a,b)$ have their differences in a set of at most $8p^2$
+integers, all with fewer than $p$ representations (fourth paper, Section~8). The last ones contribute at least $\frac18n^2$ to $\sum_r\nu_r(A,B)^2$, but $A$ lies to the right of $B$, so (xvi)(b) gives a uniform bound.
+
+The test case is, by (vii), the whole case of one $B_2$-set and one set with $R\le2$. Item (xiii) does not settle these cases, because the Sidon constants of $B_2$-sets are not bounded. Small numerical experiments in the test case do not point to a counterexample; they are evidence only.
+So the results of this section do not settle the question of Nazarov: apart from the first theorem each of them has a hypothesis on the pair or on $E$, and for general pairs the question is open for $\mu(E)\le\frac12$ already for $R=1$.
 
 In (xi)(a) the ratio $Q$ depends on $m$. This is not necessary if every $N_j$ divides $N_{j+1}$ and $N_{j+1}\ge(2D+2)N_j$, for example for $N_j=10^j$ and $D\le4$: then
 $C(E,\Lambda)$, $\Lambda\subset s+\Sigma_{d,D}(N)$, has a bound that depends only on $d$, $D$ and $\mu(E)$; it is not explicit. This is Theorem~5 of the second paper named below, with a
@@ -574,7 +633,8 @@ All checks of this project mentioned on this sheet were made by automated reader
 \texttt{targets/union-two-spectra-2/AUDIT.md} (items (x)--(xii), second condition in the cube model);\\
 \texttt{targets/sidon-spectra-uniform/AUDIT.md} (items (xiii)--(xv));\\
 \texttt{targets/union-two-spectra-3/AUDIT.md} (items (xvi)--(xix));\\
-\texttt{targets/union-two-spectra-popular/AUDIT.md} (items (xx)--(xxiii)).\\
+\texttt{targets/union-two-spectra-popular/AUDIT.md} (items (xx)--(xxiii));\\
+\texttt{targets/union-two-spectra-5/AUDIT.md} (Theorems~A, B and~C, necessary condition (2) for a counterexample).\\
 First paper: Curated by Paata Ivanisvili, \emph{On Nazarov's question about unions of two Zygmund spectra} (\texttt{paper/zygmund-union/main.pdf}, 22~pp.,
 version~2; paper final, passed two independent paper audits). It contains items (i)--(ix).\\
 Second paper: Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large sets, and sums with few digits}
@@ -585,7 +645,9 @@ Third paper: Curated by Paata Ivanisvili, \emph{A uniform Zygmund theorem for Si
 Fourth paper: Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large multiplicities at few scales}
 (\texttt{paper/zygmund-union-few-scales/main.pdf}; paper final, passed two independent paper audits). It contains items (xvi)--(xix) with complete proofs.\\
 Fifth paper: Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of two spectra: popular differences}
-(\texttt{paper/zygmund-union-popular-differences/main.pdf}, 13~pp.; version~1.0, paper audits pending). It contains items (xx)--(xxiii) and the comparison with the earlier items with complete proofs.
+(\texttt{paper/zygmund-union-popular-differences/main.pdf}, 14~pp.; paper final, passed two independent paper audits). It contains items (xx)--(xxiii) and the comparison with the earlier items with complete proofs.\\
+Sixth paper: Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: uniform families and a transfer principle}
+(\texttt{paper/zygmund-union-transfer/main.pdf}, 15~pp.; version~1.0, paper audits pending). It contains Theorems~A, B and~C with complete proofs, their special cases, and the comparison with the numbered items.
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.

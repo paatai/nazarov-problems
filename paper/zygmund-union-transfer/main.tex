@@ -1,0 +1,647 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Zygmund's inequality for unions of spectra: uniform families and a transfer principle},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\BB}{\mathbb{B}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\br}{\varrho}
+\DeclareMathOperator{\dist}{dist}
+
+\begin{document}
+
+\title[Uniform families and a transfer principle]{Zygmund's inequality for unions of spectra:\\ uniform families and a transfer principle}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A55; Secondary 42A05, 11B30, 43A46}
+\keywords{Zygmund's theorem, lacunary series, uncertainty principle, $B_2$-sets, popular differences}
+
+\begin{abstract}
+For a set $\Lambda$ of integers let $R(\Lambda)$ be the largest number of representations of a nonzero integer as a difference of two elements of $\Lambda$. By a theorem of Nazarov the constant in Zygmund's inequality $\|f\|_2^2\le C\int_E|f|^2$, for functions $f$ on the circle with spectrum in $\Lambda$, can be bounded in terms of $R(\Lambda)$ and the measure of $E$. He asked whether the same is true for a union of two such sets. We call a family of sets of integers uniform if there is a bound that depends only on the measure of $E$ and holds for all sets of the family and all $E$ of positive measure. We prove that the unions of $J$ sets with $R\le R_0$ form a uniform family if, after the removal of pairs that form a graph of bounded density, all differences of elements of different sets that have many representations lie in a member of a given uniform family, for example in a set with bounded $R$. There are similar statements without a condition on $R$ for the single sets, and for unions of arbitrarily many clusters. The proofs are short and include a new proof of the theorem for one set, without an explicit bound. For general unions of two sets and sets $E$ of measure at most $\frac12$ the question remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+Let $\T=\R/\Z$ with normalized Lebesgue measure $\mu$, let $e_k(x)=e^{2\pi ikx}$, and let $\|\cdot\|$ be the norm of $L^2(\T)$. For $\Lambda\subset\Z$ let $L^2_\Lambda$ be the space of all $f\in L^2(\T)$ with $\hat f(k)=0$ for $k\notin\Lambda$. For a measurable set $E\subset\T$ with $\mu(E)>0$ let $C(E,\Lambda)\in[1,\infty]$ be the best constant in
+\begin{equation}\label{eq:C}
+\|f\|^2\le C(E,\Lambda)\int_E|f|^2\,d\mu\qquad(f\in L^2_\Lambda),
+\end{equation}
+and let
+\[
+R(\Lambda)=\sup_{r\ne0}\#\{(\lambda,\lambda')\in\Lambda\times\Lambda:\lambda-\lambda'=r\},\qquad\cZ_R=\{\Lambda\subset\Z:R(\Lambda)\le R\}.
+\]
+Zygmund proved that $C(E,\Lambda)<\infty$ for all $E$ of positive measure if $R(\Lambda)<\infty$ \cite{Zy,Zyg}. Nazarov \cite[Theorem~3.6]{N93} showed that $C(E,\Lambda)$ is bounded by a function of $R(\Lambda)$ and $\mu(E)$. In \cite[\S3.4, after Corollary~3.7]{N93} he writes that it remains unclear ``whether the estimate of the constant $C(E,\Lambda)$ depending only on the measure of $E$ is possible if $\Lambda$ is a union of two spectra, each of them satisfying (3.1)'', that is, each of them with $R<\infty$. For $\mu(E)>\frac12$ the answer is yes, with a bound in terms of $\mu(E)$ and of a number $R$ for which both spectra belong to $\cZ_R$ \cite[Theorem~1]{Iv2}. For $\mu(E)\le\frac12$ the question is open.
+
+The proofs for one spectrum use that every $r\ne0$ has few representations as a difference. For $\Lambda=\Lambda_1\cup\Lambda_2$ the number
+\begin{equation}\label{eq:M}
+M(k)=\#\{(a,b)\in\Lambda_1\times\Lambda_2:a-b=k\}
+\end{equation}
+is not bounded in terms of $R(\Lambda_1)$ and $R(\Lambda_2)$. The numbers $k$ with large $M(k)$ are called \emph{popular differences}. In this paper we show that popular differences do no harm in two cases: if few pairs $(a,b)$ take part in them, and if the popular differences themselves form a set for which the inequality is already known. The second case is a principle by which known results can be transferred to larger classes of sets.
+
+\subsection{Results}\label{ss:results}
+\begin{definition}\label{def:uniform}
+A family $\cM$ of subsets of $\Z$ is \emph{uniform} if for every $m\in(0,1]$ there is a number $c\in(0,1]$ with
+\begin{equation}\label{eq:cM}
+\int_E|f|^2\,d\mu\ge c\,\|f\|^2\qquad\text{for all $\Gamma\in\cM$, all $f\in L^2_\Gamma$ and all $E$ with $\mu(E)\ge m$.}
+\end{equation}
+The largest number $c\in(0,1]$ with this property is denoted by $c_\cM(m)$.
+\end{definition}
+
+So $C(E,\Gamma)\le1/c_\cM(\mu(E))$ for all $\Gamma\in\cM$ and all $E$ of positive measure. Conversely, if there is a finite function $\Phi$ on $(0,1]$ with $C(E,\Gamma)\le\Phi(\mu(E))$ for all these $\Gamma$ and $E$, then $\cM$ is uniform, because every set of measure at least $m$ has a subset of measure $m$. The family $\{\{0\}\}$ is uniform with $c(m)=m$. Nazarov's theorem says that $\cZ_R$ is uniform for every $R$, and his question is whether the unions of two sets from $\cZ_R$ form a uniform family.
+
+Let $\Lambda=\Lambda^{(1)}\cup\dots\cup\Lambda^{(J)}$ be a disjoint union; here and below some of the sets may be empty. A \emph{mixed pair} is a set $\{\lambda,\lambda'\}$ with $\lambda\in\Lambda^{(i)}$, $\lambda'\in\Lambda^{(j)}$ and $i\ne j$. Our main result is the following.
+
+\begin{theorem}\label{thm:main}
+Let $\cM$ be a uniform family and $J,R,T,d\in\N$. Let $\cL_*$ be the family of all disjoint unions $\Lambda=\Lambda^{(1)}\cup\dots\cup\Lambda^{(J)}$ of sets $\Lambda^{(j)}\in\cZ_R$ for which there are a set $\Gamma\in\cM$ and a set $\cP$ of mixed pairs such that
+\begin{enumerate}
+\item[(a)] every finite set $A\subset\Lambda$ contains at most $d\cdot\#A$ pairs of $\cP$;
+\item[(b)] for all $i\ne j$, every $r\in\Z\setminus\Gamma$ has at most $T$ representations $r=\lambda-\lambda'$ with $\lambda\in\Lambda^{(i)}$, $\lambda'\in\Lambda^{(j)}$ and $\{\lambda,\lambda'\}\notin\cP$.
+\end{enumerate}
+Then $\cL_*$ is uniform. If $J=2$, it is enough to assume \textup{(b)} for $(i,j)=(1,2)$.
+\end{theorem}
+
+We call the pairs in $\cP$ \emph{special}. By (a) they form a graph of bounded density; nothing is assumed about their differences. On the other hand, nothing is assumed about the number of representations of the $r\in\Gamma$. The two extreme cases are as follows. The first one is $\cM=\{\{0\}\}$.
+
+\begin{corollary}\label{cor:special}
+Let $J,R,T,d\in\N$.
+\begin{enumerate}
+\item[(a)] The family of all disjoint unions $\Lambda=\Lambda^{(1)}\cup\dots\cup\Lambda^{(J)}$ of sets $\Lambda^{(j)}\in\cZ_R$ with the following property is uniform: there is a set $\cP$ of mixed pairs with \textup{(a)} of Theorem~\ref{thm:main} such that for all $i\ne j$ every $r\in\Z$ has at most $T$ representations $r=\lambda-\lambda'$ with $\lambda\in\Lambda^{(i)}$, $\lambda'\in\Lambda^{(j)}$ and $\{\lambda,\lambda'\}\notin\cP$.
+\item[(b)] Let $\Lambda_1,\Lambda_2\in\cZ_R$, and suppose that for every $a\in\Lambda_1$ there are at most $d$ elements $b\ne a$ of $\Lambda_2$ with $M(a-b)>T$. Then $C(E,\Lambda_1\cup\Lambda_2)\le\Phi(\mu(E))$ for all $E$ with $\mu(E)>0$, where $\Phi$ depends only on $R,T,d$.
+\end{enumerate}
+\end{corollary}
+
+In (b) an element $b\in\Lambda_2$ may have any number of partners $a$, and by symmetry the condition can be imposed on the elements of $\Lambda_2$ instead. In the second extreme case there are no special pairs.
+
+\begin{corollary}\label{cor:popular}
+\begin{enumerate}
+\item[(a)] Let $\Lambda_1,\Lambda_2\in\cZ_R$, $T\in\N$ and $\cK_T=\{k\ne0:M(k)>T\}$. If $\cK_T$ is contained in a member of a uniform family $\cM$, then $C(E,\Lambda_1\cup\Lambda_2)\le\Phi(\mu(E))$ for all $E$ with $\mu(E)>0$, where $\Phi$ depends only on $R$, $T$ and the function $c_\cM$. In particular, this holds with a function $\Phi$ that depends only on $R,T,R'$ if $R(\cK_T)\le R'$.
+\item[(b)] For $T\in\N$ let $\partial_T\Lambda$ be the set consisting of $0$ and of all $r\ne0$ with more than $T$ representations $r=\lambda-\lambda'$, $\lambda,\lambda'\in\Lambda$. If $\partial_{T_s}\cdots\partial_{T_1}\Lambda$ is contained in a member of a uniform family $\cM$, then $C(E,\Lambda)\le\Phi(\mu(E))$ for all $E$ with $\mu(E)>0$, where $\Phi$ depends only on $T_1,\dots,T_s$ and the function $c_\cM$.
+\end{enumerate}
+\end{corollary}
+
+In Theorem~\ref{thm:main} the single sets belong to $\cZ_R$. The next theorem has no such condition; instead the sets are ordered, and $\Gamma_j$ also controls the differences inside $\Lambda^{(j)}$.
+
+\begin{theorem}\label{thm:transfer}
+Let $\cM$ be a uniform family and $J,T\in\N$. Let $\cL(\cM,J,T)$ be the family of all disjoint unions $\Lambda=\Lambda^{(1)}\cup\dots\cup\Lambda^{(J)}$ of subsets of $\Z$ with the following property: for every $j\le J$ there is a set $\Gamma_j\in\cM$ that contains $0$ and all $k\ne0$ which for some $i\le j$ have more than $T$ representations $k=\lambda'-\lambda$ with $\lambda'\in\Lambda^{(j)}$ and $\lambda\in\Lambda^{(i)}$. Then $\cL(\cM,J,T)$ is uniform.
+\end{theorem}
+
+For $J=1$, $T=R$ and $\cM=\{\{0\}\}$ this is Nazarov's theorem in a form without explicit constants.
+
+\begin{corollary}[Nazarov {\cite[Theorem~3.6]{N93}}]\label{cor:naz}
+The family $\cZ_R$ is uniform for every $R\in\N$.
+\end{corollary}
+
+In the third theorem the number of sets is not bounded.
+
+\begin{theorem}\label{thm:clusters}
+Let $\cM$ be a uniform family and $K\in\N$. Let $\cC(\cM,K)$ be the family of all $\Lambda\subset\Z$ that are disjoint unions of sets $C_\alpha$, $\alpha\in I$ \textup(clusters\textup), with an arbitrary index set $I$, such that
+\begin{enumerate}
+\item[(a)] every $C_\alpha$ is contained in a translate $s_\alpha+\Gamma_\alpha$ of a set $\Gamma_\alpha\in\cM$;
+\item[(b)] every $r\ne0$ has at most $K$ representations $r=\lambda-\lambda'$ with $\lambda,\lambda'\in\Lambda$ in two different clusters.
+\end{enumerate}
+Then $\cC(\cM,K)$ is uniform.
+\end{theorem}
+
+The families $\cL_*$, $\cL(\cM,J,T)$ and $\cC(\cM,K)$ can be used as $\cM$ again, so the theorems can be combined and repeated in any order. In all three theorems the bound that we get depends on $\cM$ only through the function $c_\cM$ (Remark~\ref{rem:dependence}). We do not compute it; the proofs use compactness in one step. Here are some consequences. Parts (a) and (b) are known, and so is (d) for lacunary numbers $r_v$; see Section~\ref{ss:known}.
+
+\begin{corollary}\label{cor:cases}
+Let $R,J,K_0,n\in\N$. The following families are uniform.
+\begin{enumerate}
+\item[(a)] All subsets of unions $\bigcup_{j\le J}(\Gamma+s_j)$ with $\Gamma\in\cZ_R$, $s_1,\dots,s_J\in\Z$.
+\item[(b)] All unions $\Lambda_1\cup\Lambda_2$ of disjoint sets $\Lambda_1,\Lambda_2\in\cZ_R$ for which there is a map $\varphi\colon\Lambda_2\to\Lambda_1$ such that every $r\in\Z$ has at most $K_0$ representations $r=\lambda-\lambda'$ with $\lambda\in\Lambda_1$, $\lambda'\in\Lambda_2$ and $\varphi(\lambda')\ne\lambda$.
+\item[(c)] All unions $\Lambda\cup F$ with $\Lambda\in\cM$, $F\subset\Z$ and $\#F\le n$, if $\cM$ is uniform.
+\item[(d)] All unions $\{r_u+r_v:uv\in\cE\}\cup\{r_v:v\in V\}$, where $(V,\cE)$ is a finite or infinite simple graph without $4$-cycles and $r_v$, $v\in V$, are distinct nonzero integers with the property \eqref{eq:U}.
+\end{enumerate}
+\end{corollary}
+
+The property in (d) is that certain sums determine their terms:
+\begin{equation}\label{eq:U}
+\sum_{v\in P}r_v-\sum_{v\in Q}r_v=\sum_{v\in P'}r_v-\sum_{v\in Q'}r_v\quad\Longrightarrow\quad P=P'\ \text{ and }\ Q=Q'
+\end{equation}
+for all sets $P,Q,P',Q'\subset V$ with at most two elements, $P\cap Q=P'\cap Q'=\emptyset$ and $\#P-\#Q=\#P'-\#Q'$. It holds if $r_v>0$ and these numbers, in increasing order, grow at each step by a factor of at least $3$, and also if all sums of four of the numbers $r_v$, repetitions allowed, are different up to the order of the terms (Section~\ref{ss:cases}). In the second case the numbers may have arbitrary signs, and no growth is needed.
+
+The results say what a sequence of counterexamples to a uniform bound must look like.
+
+\begin{corollary}\label{cor:counter}
+Let $R\in\N$, $m\in(0,1)$, $\Lambda_1^{(n)},\Lambda_2^{(n)}\in\cZ_R$ and $\mu(E_n)\ge m$ for $n\in\N$, and suppose that $C(E_n,\Lambda_1^{(n)}\cup\Lambda_2^{(n)})\to\infty$. Let $\cM$ be a uniform family and $T,d\in\N$. Then for all sufficiently large $n$ the following holds: if $\cP\subset\Lambda_1^{(n)}\times\Lambda_2^{(n)}$ is a set of pairs such that every finite set $A\subset\Z$ contains both elements of at most $d\cdot\#A$ of them, then the set of all $k\ne0$ with more than $T$ representations $k=a-b$, $(a,b)\in(\Lambda_1^{(n)}\times\Lambda_2^{(n)})\setminus\cP$, is not contained in a member of $\cM$.
+
+In particular, for every $T$ the sets $\cK_T^{(n)}$ of Corollary~\ref{cor:popular} satisfy $R(\cK_T^{(n)})\to\infty$, and for all $T,d$ and all large $n$ there is a finite set $A$ that contains both elements of more than $d\cdot\#A$ pairs $(a,b)\in\Lambda_1^{(n)}\times\Lambda_2^{(n)}$ with $a-b\in\cK_T^{(n)}$.
+\end{corollary}
+
+\subsection{What was known, and what is new}\label{ss:known}
+If $\Lambda$ is a finite union of sets with $R<\infty$, then $C(E,\Lambda)$ is finite for every single set $E$ of positive measure. This follows from Mikheev's theorem \cite{Mik} on $\Lambda(p)$-sets, $p>2$; for sums of a bounded number of terms of a lacunary sequence it is due to Bonami \cite[Chapter~IV, Theorem~5]{Bon}, without a condition on $R$. The constants in these proofs depend on $E$ itself. Here we are interested in bounds that depend on $E$ only through $\mu(E)$. The following families were known to be uniform; the numbers and sequences named here are fixed in each case.
+\begin{enumerate}
+\item[(i)] $\cZ_R$, by Nazarov's theorem, which gives an explicit bound \cite[Theorem~3.6]{N93}.
+\item[(ii)] The families in Corollary~\ref{cor:cases}(a) and (b) \cite[Theorems~1.2, 1.3]{Iv1}.
+\item[(iii)] Translates of sets of integers with boundedly many nonzero digits, of bounded size, for a sequence that grows fast enough, or whose terms divide the next ones with large ratios \cite[Theorems~4, 5]{Iv2}.
+\item[(iv)] Unions of $k$ sets with Sidon constants at most $S$, and unions $\Lambda$ of $k$ sets from $\cZ_R$ such that $\|f\|_q\le aq\|f\|$ for all $f\in L^2_\Lambda$ and all even $q$ \cite[Theorems~1.1, 1.2]{Iv3}. The second class contains the unions in Corollary~\ref{cor:cases}(d) if the numbers $r_v$ form a dissociate set \cite[Corollary~1.5]{Iv3}.
+\item[(v)] Unions of two sets from $\cZ_R$ for which the $k<0$ with $M(k)>R$ lie in at most $D$ dyadic intervals, a similar class of unions of $J$ sets, and unions of at most $J$ nonempty sets from $\cZ_R$ each of which lies to the left of the next one \cite[Theorem~1.1, Corollary~1.2]{Iv4}.
+\item[(vi)] Unions of two sets from $\cZ_R$ whose popular differences contain, on one side of $0$, no large grids, and unions that consist of clusters of consecutive blocks with popular differences only between neighbouring blocks \cite[Theorems~1.2, 1.6]{Iv5}.
+\end{enumerate}
+Each of these families can be used as $\cM$ in our theorems. There are also bounds for all unions of $J$ sets from $\cZ_R$ if $\mu(E)>1-\frac1J$ \cite[Theorem~1]{Iv2}. We know of no other uniform bounds for unions of spectra.
+
+For \emph{two} spectra Corollary~\ref{cor:special} is contained in \cite[Corollary~1.3]{Iv5}, which was found at the same time and is stronger: there the condition is needed only for the differences on one side of $0$, and only after a partition into a bounded number of pieces. It also contains Corollary~\ref{cor:cases}(d). New are the case $J\ge3$ of Corollary~\ref{cor:special}, the uniform family $\cM$ in Theorem~\ref{thm:main}, Theorem~\ref{thm:transfer}, in which $R(\Lambda^{(j)})=\infty$ is allowed, and Theorem~\ref{thm:clusters}. For example, \cite[Corollary~1.4]{Iv5} on clusters of at most $J$ blocks follows from Theorem~\ref{thm:clusters} and (v). The proof of Corollary~\ref{cor:naz} is also new as far as we can tell; it gives no explicit bound.
+
+On the other hand, our theorems with a family $\cM=\cZ_{R'}$ and fixed parameters do not contain the results in (v) and (vi) (Proposition~\ref{prop:notin}). Conversely, the condition $R(\cK_T)\le R'$ of Corollary~\ref{cor:popular}(a) does not exclude large grids. In Proposition~\ref{prop:baer} we describe pairs with $R(\Lambda_1),R(\Lambda_2)\le3$ and $R(\cK_1)\le3$ whose popular differences form grids of the largest possible order of size. So the condition in \cite[Theorem~1.2(a)]{Iv5}, for small $\eps_0$, is not satisfied for them. We do not know whether part (c) of that theorem, which allows a partition into pieces, or \cite[Theorem~1.6]{Iv5} contains Corollary~\ref{cor:popular}(a) for $\cM=\cZ_{R'}$.
+
+\subsection{Ideas of the proofs}\label{ss:ideas}
+By an argument of Nazarov it is enough to bound the number of orthonormal functions $\gamma_1,\dots,\gamma_N\in L^2_\Lambda$ that are small on one set $E$ (Lemma~\ref{lem:red}). As in \cite{Iv4,Iv5} we replace them by averages of products such as
+\[
+\br=\frac1N\sum_{l=1}^N|\gamma_l|^2=\sum_{\lambda,\lambda'\in\Lambda}\rho(\lambda,\lambda')\,e_{\lambda-\lambda'},\qquad\rho(\lambda,\lambda')=\frac1N\sum_{l=1}^N\hat\gamma_l(\lambda)\overline{\hat\gamma_l(\lambda')} .
+\]
+Since $\sum|\rho|^2=\frac1N$, the differences with few representations are negligible if $N$ is large. So $\br$ is small on $E$, has the mean value $1$, and only its popular frequencies matter.
+
+\emph{Theorem~\ref{thm:transfer}.} Let $J=1$. Up to a small error $\br$ has its spectrum in $\Gamma_1$. Since $\Gamma_1$ belongs to a uniform family and $\br$ is small on $E$, it is small in $L^2(\T)$, which contradicts its mean value $1$. For $J>1$ we apply this to $\Lambda^{(J)},\Lambda^{(J-1)},\dots$ one after the other.
+
+\emph{Theorem~\ref{thm:main}.} The proof rests on two facts. First, $\br$ cannot be close in $L^2(\T)$ to a polynomial $h$ with a bounded number of frequencies (Proposition~\ref{prop:density}). To see this we take a function $\varphi=\psi(h)$ that is large only where $\br$ is small. It also has a bounded number of frequencies, and so, apart from a bounded number of points, it couples only points of $\Lambda$ in clusters of at most $J$ points. For such clusters the inequality is known, and we get a lower bound for $\int\varphi\br$ that contradicts the smallness of $\br$ where $\varphi$ is large. Second, $\br$ is close to such a polynomial. The special pairs contribute only at a bounded number of frequencies, up to a small error, because sets of points that are shifted by different numbers $r$ into the same $\Lambda^{(j)}$ have at most $R$ common points (Lemma~\ref{lem:special}). For the frequencies in $\Gamma$ we compare $\br$ with its translates $\br(\cdot+t)$, where $t$ is chosen such that the bounded number of frequencies from the special pairs almost does not change. The difference of two translates is small on a set of positive measure, and up to small errors its spectrum lies in $\Gamma$. As $\Gamma$ belongs to a uniform family, the difference is small in $L^2(\T)$. An average over $t$ then shows that only a bounded number of frequencies in $\Gamma$ matters.
+
+\subsection{What remains open}\label{ss:open}
+For general pairs $\Lambda_1,\Lambda_2\in\cZ_R$ and $\mu(E)\le\frac12$ the question of Nazarov is open, already for $R=1$. By Corollary~\ref{cor:counter} the popular differences of a sequence of counterexamples have to be rich, even after the removal of a set of pairs of bounded density: they are not contained in the members of any uniform family. More necessary conditions are in \cite[Theorem~1.3]{Iv4} and \cite[Corollary~1.8]{Iv5}.
+
+\subsection*{Conventions}
+$\N=\{1,2,\dots\}$. Sets and functions are measurable, $\hat f(k)=\int_\T fe_{-k}\,d\mu$, and an empty sum is $0$. For $S\subset\Z$ let $P_S$ be the orthogonal projection of $L^2(\T)$ onto $L^2_S$. For $t\in\T$ and a set $E$ let $E-t=\{x:x+t\in E\}$, and for a function $f$ let $f_t(x)=f(x+t)$. Integrals without a domain are over $\T$.
+
+\section{From many functions to one function}\label{s:red}
+A family $\cL$ of subsets of $\Z$ is \emph{hereditary} if it contains with a set all its subsets.
+
+\begin{lemma}\label{lem:red}
+Let $\cL$ be a hereditary family of subsets of $\Z$. Suppose that for every $m\in(0,1)$ there are $N=N(m)\in\N$ and $\eps=\eps(m)>0$ such that
+\begin{equation}\label{eq:many}
+\frac1N\sum_{l=1}^N\int_E|\gamma_l|^2\,d\mu>\eps
+\end{equation}
+for all finite $\Lambda\in\cL$, all $E$ with $\mu(E)\ge m$ and all orthonormal $\gamma_1,\dots,\gamma_N\in L^2_\Lambda$. Then $\cL$ is uniform.
+\end{lemma}
+
+The idea is that of Nazarov's proof of \cite[Theorem~3.6]{N93}: if a function is small on $E$, then its translates are small on translates of $E$; since only few orthogonal functions can be small, the translates are almost linearly dependent, and this enlarges $E$. Explicit versions are in \cite[Sections~3.1--3.4]{N93} and \cite[Sections~2.2, 2.3]{Iv2}. The compactness argument in Step~2 is from \cite[Lemma~2.2]{Iv4}, where a uniform bound for sets $E$ of measure close to $1$ was an additional hypothesis. Step~1 shows that this hypothesis is not needed. We use this for sets with $R(\Lambda)=\infty$.
+
+\begin{proof}
+We may assume that $\cL\ne\emptyset$. For $0\ne f\in L^2_\Lambda$ let $f_n$ be the part of $f$ with frequencies in $[-n,n]$. Then $\|f_n\|\to\|f\|$ and $\int_E|f_n|^2\to\int_E|f|^2$. As $\cL$ is hereditary, it is enough to consider finite sets $\Lambda\in\cL$.
+
+For $m\in(0,1)$ let $d(m)$ be the largest integer $d\ge0$ with the following property: for every $\eps'>0$ there are a finite set $\Lambda\in\cL$, a set $E$ with $\mu(E)\ge m$ and a subspace $V\subset L^2_\Lambda$ with $\dim V=d$ and $\int_E|v|^2\le\eps'\|v\|^2$ for all $v\in V$. By \eqref{eq:many} $d(m)\le N(m)-1$. The function $d$ is nonincreasing. If $d(m)=0$, then for some $\eps'>0$ we have $\int_E|f|^2>\eps'\|f\|^2$ for all finite $\Lambda\in\cL$, all $E$ with $\mu(E)\ge m$ and all $f\ne0$ in $L^2_\Lambda$. For $m=1$ the inequality \eqref{eq:cM} holds with $c=1$. So we have to show that $d=0$ on $(0,1)$.
+
+\emph{Step 1: $d(m)=0$ if $m$ is close to $1$.} Otherwise there are, for every $n\in\N$, a finite set $\Lambda_n\in\cL$, a function $f_n\in L^2_{\Lambda_n}$ with $\|f_n\|=1$ and a set $E_n$ such that $F_n=\T\setminus E_n$ has measure $\sigma_n\le\frac1n$ and $\int_{E_n}|f_n|^2\le\frac1n$. Let $N=N(\frac12)$ and $\psi_n(s)=\int_{F_n-s}|f_n|^2\,d\mu$. By Fubini's theorem $\int\psi_n=\sigma_n$, so $\psi_n\le\sigma_n^{1/2}$ outside a set of measure at most $\sigma_n^{1/2}$. If $t_1,\dots,t_N$ are independent and uniformly distributed on $\T$, then so is $t_i-t_j$ for $i\ne j$. Hence for $N^2\sigma_n^{1/2}<1$ there are $t_1,\dots,t_N\in\T$ with $\psi_n(t_i-t_j)\le\sigma_n^{1/2}$ for all $i\ne j$. Let $f_{n,j}(x)=f_n(x+t_j)$. This function belongs to $L^2_{\Lambda_n}$, and $\int_{E_n-t_j}|f_{n,j}|^2=\int_{E_n}|f_n|^2\le\frac1n$. For $i\ne j$ we split $\T$ into $E_n-t_i$ and $F_n-t_i$ and get
+\[
+|\langle f_{n,i},f_{n,j}\rangle|\le n^{-1/2}+\Bigl(\int_{F_n-t_i}|f_n(x+t_j)|^2\,d\mu(x)\Bigr)^{1/2}=n^{-1/2}+\psi_n(t_i-t_j)^{1/2}\longrightarrow0 .
+\]
+So the Gram matrix of $f_{n,1},\dots,f_{n,N}$ tends to the unit matrix. For large $n$ the Gram--Schmidt process gives orthonormal functions $\gamma_1,\dots,\gamma_N\in L^2_{\Lambda_n}$ that are linear combinations of the $f_{n,j}$ with bounded coefficients. The set $E^*=\bigcap_j(E_n-t_j)$ has measure at least $1-N\sigma_n\ge\frac12$ for large $n$, and $\int_{E^*}|f_{n,j}|^2\le\frac1n$ for all $j$. So $\frac1N\sum_l\int_{E^*}|\gamma_l|^2\to0$ as $n\to\infty$. This contradicts \eqref{eq:many} with $m=\frac12$.
+
+\emph{Step 2: gain of measure.} Suppose that $d$ is not $0$ on $(0,1)$, and let $b=\sup\{m:d(m)\ge1\}$. By Step~1 we have $0<b<1$, and $d=0$ on $(b,1)$. As $d$ is nonincreasing and has integer values, there are $a\in(0,b)$ and $d_0\ge1$ with $d=d_0$ on $(a,b)$. Put $c=\frac{a+b}2$ and $\delta=\min\{\frac{b-a}4,\frac{b-b^2}2\}>0$. We choose $m_n\in(a,b)$ with $m_n\to b$, finite sets $\Lambda_n\in\cL$, sets $E_n$ with $\mu(E_n)\ge m_n$ and subspaces $V_n\subset L^2_{\Lambda_n}$ with $\dim V_n=d_0$ and $\int_{E_n}|v|^2\le\frac1n\|v\|^2$ for $v\in V_n$. Then $\mu(E_n)\to b$. Otherwise $\mu(E_n)\ge b+\kappa$ for some $\kappa\in(0,1-b)$ and infinitely many $n$, and $d(b+\kappa)\ge d_0$, which is false.
+
+The function $t\mapsto\mu(E_n\cap(E_n-t))$ is continuous on $\T$, has the value $\mu(E_n)$ at $t=0$ and the mean value $\mu(E_n)^2$. For large $n$ we have $\delta<\mu(E_n)-\mu(E_n)^2$. So there is $t_n$ such that $E_n'=E_n\cap(E_n-t_n)$ has the measure $\mu(E_n)-\delta$, which is larger than $c$ for large $n$. Let $V_n'=\{v(\cdot+t_n):v\in V_n\}\subset L^2_{\Lambda_n}$. Then $\int_{E_n-t_n}|w|^2\le\frac1n\|w\|^2$ for $w\in V_n'$.
+
+Let $\kappa_n=\max\{\dist(w,V_n):w\in V_n',\ \|w\|=1\}$. We claim that $\kappa_n\to0$. If not, there are $\kappa>0$ and infinitely many $n$ with elements $w_n\in V_n'$, $\|w_n\|=1$, $\dist(w_n,V_n)\ge\kappa$. For $u=v+zw_n$, $v\in V_n$, $z\in\C$, we get $|z|\kappa\le\|u\|$ and $\|v\|\le(1+\frac1\kappa)\|u\|$, hence
+\[
+\Bigl(\int_{E_n'}|u|^2\Bigr)^{1/2}\le n^{-1/2}(\|v\|+|z|)\le n^{-1/2}\bigl(1+\tfrac2\kappa\bigr)\|u\| .
+\]
+The spaces $V_n\oplus\C w_n$ have dimension $d_0+1$, so $d(c)\ge d_0+1$. But $c\in(a,b)$, a contradiction.
+
+Let $\kappa_n<1$. For $w\in V_n'$ the projection of $w$ onto $V_n$ has a norm of at least $(1-\kappa_n)\|w\|$. So it maps $V_n'$ injectively into $V_n$, and onto $V_n$, because the dimensions are equal. Hence every $v\in V_n$ with $\|v\|=1$ is the projection of some $w\in V_n'$ with $\|w\|\le\frac1{1-\kappa_n}$ and $\|v-w\|\le\frac{\kappa_n}{1-\kappa_n}$, and
+\[
+\Bigl(\int_{E_n-t_n}|v|^2\Bigr)^{1/2}\le\frac{\kappa_n+n^{-1/2}}{1-\kappa_n}\longrightarrow0 .
+\]
+So the elements of $V_n$ of norm $1$ are uniformly small on $E_n\cup(E_n-t_n)$. The measure of this set is $2\mu(E_n)-\mu(E_n')=\mu(E_n)+\delta$, which is larger than $b'=b+\frac\delta2$ for large $n$. Hence $d(b')\ge d_0\ge1$, although $b<b'<1$. This contradiction proves the lemma.
+\end{proof}
+
+We also need the inequality for a uniform family in a form with the norm of $L^1(E)$.
+
+\begin{lemma}\label{lem:L1}
+Let $\cM$ be a uniform family, $\Gamma\in\cM$, $A\in L^2_\Gamma$, $0<m\le1$, $\mu(E)\ge m$ and $\int_E|A|\,d\mu\le\sigma$. Then
+\[
+\|A\|\le\frac{2\sigma}m\,c_\cM(m/2)^{-1/2}.
+\]
+\end{lemma}
+\begin{proof}
+Let $E'=\{x\in E:|A(x)|\le2\sigma/m\}$. By Chebyshev's inequality $\mu(E\setminus E')\le\frac m2$, so $\mu(E')\ge\frac m2$ and $c_\cM(\frac m2)\|A\|^2\le\int_{E'}|A|^2\,d\mu\le4\sigma^2/m^2$.
+\end{proof}
+
+\begin{remark}\label{rem:dependence}
+The bounds in our theorems depend on $\cM$ only through the function $c_\cM$. To see this, let $\cM$ be a uniform family. The function $c_\cM$ is nondecreasing. Let $\cM^*$ be the family of all $\Gamma\subset\Z$ with $\int_E|f|^2\,d\mu\ge c_\cM(\mu(E))\|f\|^2$ for all $f\in L^2_\Gamma$ and all $E$ of positive measure. Then $\cM\subset\cM^*$, and $\cM^*$ is uniform with $c_{\cM^*}=c_\cM$. The family $\cM^*$ is determined by $c_\cM$, and so are the families that the theorems produce from $\cM^*$ and the given parameters. These families contain the ones that are produced from $\cM$.
+\end{remark}
+
+\section{Averages over orthonormal functions}\label{s:av}
+\subsection{Notation}\label{ss:av}
+Let $\Lambda\subset\Z$ be finite and let $\gamma_1,\dots,\gamma_N\in L^2_\Lambda$ be orthonormal. We put
+\begin{equation}\label{eq:rho}
+\rho(\lambda,\lambda')=\frac1N\sum_{l=1}^N\hat\gamma_l(\lambda)\overline{\hat\gamma_l(\lambda')},\qquad\rho_\lambda=\rho(\lambda,\lambda)\qquad(\lambda,\lambda'\in\Lambda).
+\end{equation}
+This matrix is $\frac1N$ times an orthogonal projection of rank $N$. Hence
+\begin{equation}\label{eq:rho2}
+\sum_{\lambda\in\Lambda}\rho_\lambda=1,\qquad0\le\rho_\lambda\le\frac1N,\qquad|\rho(\lambda,\lambda')|^2\le\rho_\lambda\rho_{\lambda'},\qquad\sum_{\lambda,\lambda'\in\Lambda}|\rho(\lambda,\lambda')|^2=\frac1N .
+\end{equation}
+For $A,B\subset\Lambda$ we have
+\begin{equation}\label{eq:gAB}
+\frac1N\sum_{l=1}^NP_A\gamma_l\,\overline{P_B\gamma_l}=\sum_{a\in A,\,b\in B}\rho(a,b)\,e_{a-b} .
+\end{equation}
+
+\begin{lemma}\label{lem:sparse}
+Let $\cP'\subset\Lambda\times\Lambda$, let $Q\in\N$, and let $X$ be a set of integers each of which has at most $Q$ representations $r=\lambda-\lambda'$ with $(\lambda,\lambda')\in\cP'$. Let $w(r)$ be the sum of $\rho(\lambda,\lambda')$ over these pairs. Then $\sum_{r\in X}|w(r)|^2\le Q/N$.
+\end{lemma}
+\begin{proof}
+By the Cauchy--Schwarz inequality $|w(r)|^2$ is at most $Q$ times the sum of $|\rho(\lambda,\lambda')|^2$ over the pairs for $r$. We sum over $r$ and use \eqref{eq:rho2}.
+\end{proof}
+
+For one spectrum this is Nazarov's count \cite{N93}; compare \cite[Lemma~3.1]{Iv4}.
+
+\subsection{Proof of Theorem~\ref{thm:transfer}}\label{ss:transfer}
+The family $\cL=\cL(\cM,J,T)$ is hereditary, because the numbers of representations do not increase if we pass to subsets of the $\Lambda^{(i)}$. We verify the hypothesis of Lemma~\ref{lem:red}. Let $m\in(0,1)$, let $\Lambda\in\cL$ be finite with $\Lambda^{(j)}$ and $\Gamma_j$ as in the theorem, let $\mu(E)\ge m$, let $\gamma_1,\dots,\gamma_N\in L^2_\Lambda$ be orthonormal, and
+\[
+\eps=\frac1N\sum_l\int_E|\gamma_l|^2\,d\mu .
+\]
+Let $P_j=P_{\Lambda^{(j)}}$, $S_j=P_1+\dots+P_j$ and $p_j=\frac1N\sum_l\|P_j\gamma_l\|^2$, so that $p_1+\dots+p_J=1$. By \eqref{eq:gAB}
+\[
+H_j=\frac1N\sum_lP_j\gamma_l\,\overline{S_j\gamma_l}=\sum_{i\le j}\ \sum_{\lambda'\in\Lambda^{(j)},\,\lambda\in\Lambda^{(i)}}\rho(\lambda',\lambda)\,e_{\lambda'-\lambda} .
+\]
+The sets $\Lambda^{(i)}$ are disjoint, so $\hat H_j(0)=\sum_{\lambda\in\Lambda^{(j)}}\rho_\lambda=p_j$. Write $H_j=A_j+B_j$, where $A_j$ contains the frequencies $k\in\Gamma_j$ and $B_j$ the others. Every $k\notin\Gamma_j$ is different from $0$ and has at most $jT$ representations in the sum for $H_j$. So $\|B_j\|^2\le JT/N$ by Lemma~\ref{lem:sparse}. Moreover $A_j\in L^2_{\Gamma_j}$ and $\hat A_j(0)=p_j$, because $0\in\Gamma_j$.
+
+On $E$ the functions $H_j$ are small if the numbers $p_i$, $i>j$, are small. Indeed, $S_j\gamma_l=\gamma_l-\sum_{i>j}P_i\gamma_l$. By the Cauchy--Schwarz inequality and the triangle inequality in $L^2(E;\C^N)$
+\[
+\int_E|H_j|\,d\mu\le p_j^{1/2}\Bigl(\frac1N\sum_l\int_E|S_j\gamma_l|^2\,d\mu\Bigr)^{1/2}\le\eps^{1/2}+\sum_{i>j}p_i^{1/2} .
+\]
+Let $s=\eps^{1/2}+(JT/N)^{1/2}$ and $K=\frac2mc_\cM(m/2)^{-1/2}$. Then $\int_E|A_j|\,d\mu\le s+\sum_{i>j}p_i^{1/2}$, and Lemma~\ref{lem:L1} gives
+\begin{equation}\label{eq:step}
+p_j=|\hat A_j(0)|\le\|A_j\|\le K\Bigl(s+\sum_{i>j}p_i^{1/2}\Bigr)\qquad(j=J,J-1,\dots,1).
+\end{equation}
+Let $\omega_J(s)=Ks$ and $\omega_j(s)=K\bigl(s+\sum_{i>j}\omega_i(s)^{1/2}\bigr)$ for $j<J$. These functions depend only on $K$ and $J$, they are continuous and increasing in $s\ge0$, and they vanish at $s=0$. By \eqref{eq:step} $p_j\le\omega_j(s)$ for all $j$. We choose $s_*=s_*(K,J)>0$ with $\sum_j\omega_j(s_*)<1$. As $\sum_jp_j=1$, we have $s>s_*$. If $N$ is so large that $(JT/N)^{1/2}\le\frac12s_*$, it follows that $\eps>\frac14s_*^2$. This is \eqref{eq:many}, with $N(m)$ and $\eps(m)=\frac14s_*^2$ depending only on $J$, $T$, $m$ and $c_\cM(m/2)$. By Lemma~\ref{lem:red} $\cL$ is uniform.\qed
+
+\begin{proof}[Proof of Corollary~\ref{cor:naz}]
+Let $J=1$, $T=R$ and $\cM=\{\{0\}\}$. If $R(\Lambda)\le R$, then no $k\ne0$ has more than $R$ representations as a difference of two elements of $\Lambda$. So we can take $\Gamma_1=\{0\}$.
+\end{proof}
+
+In this case \eqref{eq:step} is one inequality: $1\le(2/m)^{3/2}\bigl(\eps^{1/2}+(R/N)^{1/2}\bigr)$.
+
+\section{Clusters}\label{s:clusters}
+\begin{proof}[Proof of Theorem~\ref{thm:clusters}]
+The family $\cC(\cM,K)$ is hereditary. Let $m\in(0,1)$, let $\Lambda\in\cC(\cM,K)$ be finite with clusters $C_\alpha\subset s_\alpha+\Gamma_\alpha$, let $\mu(E)\ge m$ and let $\gamma_1,\dots,\gamma_N\in L^2_\Lambda$ be orthonormal. Let $P_\alpha=P_{C_\alpha}$. By \eqref{eq:gAB}
+\[
+\frac1N\sum_l|\gamma_l|^2=D+W,\qquad D=\frac1N\sum_l\sum_\alpha|P_\alpha\gamma_l|^2,\qquad W=\sum\rho(\lambda,\lambda')\,e_{\lambda-\lambda'},
+\]
+where the last sum is over all pairs with $\lambda,\lambda'$ in two different clusters. For these pairs $\lambda-\lambda'\ne0$, so $\|W\|^2\le K/N$ by (b) and Lemma~\ref{lem:sparse}. The function $e_{-s_\alpha}P_\alpha\gamma_l$ belongs to $L^2_{\Gamma_\alpha}$ and has the same modulus as $P_\alpha\gamma_l$. So $\int_E|P_\alpha\gamma_l|^2\,d\mu\ge c_\cM(m)\|P_\alpha\gamma_l\|^2$. Since $\sum_\alpha\|P_\alpha\gamma_l\|^2=1$, we get
+\[
+\frac1N\sum_l\int_E|\gamma_l|^2\,d\mu\ge\int_ED\,d\mu-\|W\|\ge c_\cM(m)-(K/N)^{1/2}\ge\tfrac12c_\cM(m)\qquad\text{if }N\ge4K/c_\cM(m)^2 .
+\]
+This is \eqref{eq:many} with $\eps(m)=\frac13c_\cM(m)$, and Lemma~\ref{lem:red} applies.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cases}\textup{(a)--(c)}]
+(a) Let $\Lambda\subset\bigcup_{j\le J}(\Gamma+s_j)$. For $\lambda\in\Lambda$ choose $j(\lambda)$ such that $\gamma(\lambda)=\lambda-s_{j(\lambda)}\in\Gamma$. The clusters are the sets $C_\gamma=\{\lambda:\gamma(\lambda)=\gamma\}$, $\gamma\in\Gamma$. They have at most $J$ elements, so they belong to $\cZ_{J^2}$, which is a uniform family by Corollary~\ref{cor:naz}. If $\lambda-\lambda'=r$, $\gamma(\lambda)\ne\gamma(\lambda')$, $j(\lambda)=i$ and $j(\lambda')=j$, then $\gamma(\lambda)-\gamma(\lambda')=r-s_i+s_j$ is not $0$ and has at most $R$ representations as a difference of two elements of $\Gamma$. So Theorem~\ref{thm:clusters} applies with $\cM=\cZ_{J^2}$ and $K=J^2R$.
+
+(b) The clusters are $C_\lambda=\{\lambda\}\cup\varphi^{-1}(\lambda)$, $\lambda\in\Lambda_1$. We have $R(C_\lambda)\le R+2$, because $\lambda$ takes part in at most two representations of a number $r\ne0$. Let $\lambda,\lambda'$ be in different clusters and $\lambda-\lambda'=r$. There are at most $R$ such pairs in $\Lambda_1\times\Lambda_1$, at most $R$ in $\Lambda_2\times\Lambda_2$, at most $K_0$ in $\Lambda_1\times\Lambda_2$, and at most $K_0$ in $\Lambda_2\times\Lambda_1$, because then $-r=\lambda'-\lambda$. So Theorem~\ref{thm:clusters} applies with $\cM=\cZ_{R+2}$ and $K=2R+2K_0$.
+
+(c) The clusters are $\Lambda\setminus F$ and the sets $\{f\}$, $f\in F$. If $\lambda-\lambda'=r\ne0$ with $\lambda,\lambda'$ in different clusters, then $\lambda\in F$ or $\lambda'\in F$. So there are at most $2n$ such pairs, and Theorem~\ref{thm:clusters} applies with the uniform family $\cM\cup\{\{0\}\}$ and $K=2n$.
+\end{proof}
+
+\section{The density is not close to a polynomial with few frequencies}\label{s:density}
+\begin{proposition}\label{prop:density}
+Let $J\in\N$, $m\in(0,1)$, $c=c_{\cZ_{J^2}}(m/2)$ and $\eta_0=cm/128$. For all $R,L\in\N$ there is a number $N_0=N_0(J,R,m,L)$ with the following property. Let $\Lambda$ be a finite union of $J$ sets from $\cZ_R$, let $\gamma_1,\dots,\gamma_N\in L^2_\Lambda$ be orthonormal, $N\ge N_0$, $\mu(E)\ge m$, and suppose that $\br=\frac1N\sum_l|\gamma_l|^2$ satisfies $\int_E\br\,d\mu\le\eta_0$. Then
+\begin{equation}\label{eq:density}
+\sum_{r\notin S\cup\{0\}}|\hat\br(r)|^2\ge\eta_0^2\qquad\text{for every }S\subset\Z\setminus\{0\}\text{ with }\#S\le L .
+\end{equation}
+\end{proposition}
+
+The number $c$ is positive by Corollary~\ref{cor:naz}. It is important that $\eta_0$ does not depend on $L$.
+
+\begin{proof}
+Let $\Lambda=\Lambda^{(1)}\cup\dots\cup\Lambda^{(J)}$ be a disjoint union with $\Lambda^{(j)}\in\cZ_R$. Suppose that \eqref{eq:density} fails for $S$. Then it fails for $S\cup(-S)$. So we may assume $S=-S$ and $\#S\le2L$. Let
+\[
+h=1+\sum_{r\in S}\hat\br(r)\,e_r .
+\]
+Since $\int\br=1$ and $\br\ge0$, we have $|\hat\br(r)|\le1$, so $h$ is a real function with $|h|\le M_1:=1+2L$, and $\|\br-h\|<\eta_0$.
+
+\emph{A function that lives where $h$ is small.} Let $t=c/16$ and $\psi_0(s)=\max\{0,1-|s|/t\}$. By Weierstrass' theorem there is a real polynomial $\psi$ that depends only on $c$ and $M_1$ such that $|\psi-\psi_0|\le c/64$ on $[-M_1,M_1]$. Let $\varphi=\psi(h)+c/64$. Then
+\begin{equation}\label{eq:phi}
+\psi_0(h)\le\varphi\le\psi_0(h)+\frac c{32}\le2 ,
+\end{equation}
+and $\varphi$ is a trigonometric polynomial with frequencies in the set $S'$ of all sums of at most $\deg\psi$ elements of $S$, where $0\in S'$ is the empty sum. We have $S'=-S'$ and $\#S'\le L':=(2L+1)^{\deg\psi}$.
+
+\emph{Upper bound.} If $\psi_0(h)>0$, then $|h|<t$ and $\br\le t+|\br-h|$. By \eqref{eq:phi}
+\begin{equation}\label{eq:up}
+\int\varphi\br\,d\mu\le t+\eta_0+\frac c{32}=\frac{3c}{32}+\eta_0 .
+\end{equation}
+
+\emph{$\varphi$ is large on a part of $E$.} We have $\int_E|h|\le\int_E\br+\|\br-h\|\le2\eta_0$. Let $E''=\{x\in E:|h(x)|\le t/2\}$. By Chebyshev's inequality $\mu(E\setminus E'')\le4\eta_0/t=m/2$. So $\mu(E'')\ge m/2$, and $\varphi\ge\psi_0(h)\ge\frac12$ on $E''$.
+
+\emph{$\varphi$ couples only small clusters.} Let $S^{(J)}$ be the set of all sums of at most $J$ elements of $S'$; it has at most $(L'+1)^J$ elements. We remove from $\Lambda$ both points of all pairs $\lambda\ne\lambda'$ that lie in one set $\Lambda^{(j)}$ and satisfy $\lambda-\lambda'\in S^{(J)}$. These are at most $q_0:=2JR(L'+1)^J$ points. Let $\Lambda^\circ$ be the rest. We join two points of $\Lambda^\circ$ if their difference belongs to $S'$. Every connected component of this graph has at most $J$ points. Otherwise there is a connected set of $J+1$ points. Two of them lie in one set $\Lambda^{(j)}$, and they are joined by a path of at most $J$ steps in this set, so their difference belongs to $S^{(J)}$. But such points were removed.
+
+Write $\gamma_l=\gamma_l^\circ+\gamma_l^\times$, where $\gamma_l^\circ$ has the frequencies in $\Lambda^\circ$ and $\gamma_l^\times$ the removed ones. If $\lambda,\lambda'\in\Lambda^\circ$ lie in different components, then $\int\varphi\,e_\lambda\overline{e_{\lambda'}}=\hat\varphi(\lambda'-\lambda)=0$. The components $\kappa$ have at most $J$ points, so they belong to $\cZ_{J^2}$. With $\varphi\ge0$ we obtain
+\[
+\int\varphi|\gamma_l^\circ|^2\,d\mu=\sum_\kappa\int\varphi|P_\kappa\gamma_l|^2\,d\mu\ge\frac12\sum_\kappa\int_{E''}|P_\kappa\gamma_l|^2\,d\mu\ge\frac c2\|\gamma_l^\circ\|^2 .
+\]
+By \eqref{eq:rho2} $\frac1N\sum_l\|\gamma_l^\times\|^2\le q_0/N$. We use $|u+v|^2\ge\frac12|u|^2-|v|^2$ and $0\le\varphi\le2$:
+\[
+\int\varphi\br\,d\mu\ge\frac1{2N}\sum_l\int\varphi|\gamma_l^\circ|^2\,d\mu-\frac1N\sum_l\int\varphi|\gamma_l^\times|^2\,d\mu\ge\frac c4\Bigl(1-\frac{q_0}N\Bigr)-\frac{2q_0}N\ge\frac c4-\frac{3q_0}N .
+\]
+With \eqref{eq:up} and $\eta_0\le c/128$ this gives $\frac{3q_0}N\ge\frac c4-\frac{3c}{32}-\frac c{128}=\frac{19c}{128}$. This is false for $N\ge N_0:=96q_0/c$.
+\end{proof}
+
+\section{Proof of the main theorem}\label{s:main}
+\subsection{Special pairs}\label{ss:special}
+\begin{lemma}\label{lem:special}
+Let $J,R,d\in\N$ and $0<\eps_1<1$. Let $\Lambda=\Lambda^{(1)}\cup\dots\cup\Lambda^{(J)}$ be a finite disjoint union of sets from $\cZ_R$, and let $\cP$ be a set of mixed pairs such that every $A\subset\Lambda$ contains at most $d\cdot\#A$ pairs of $\cP$. Let $\gamma_1,\dots,\gamma_N\in L^2_\Lambda$ be orthonormal, $N\ge\lceil2/\eps_1\rceil^2R$. Let $\cP'\subset\Lambda\times\Lambda$ be a set of pairs $(\lambda,\lambda')$ with $\{\lambda,\lambda'\}\in\cP$, and let $w(r)$ be the sum of $\rho(\lambda,\lambda')$ over all $(\lambda,\lambda')\in\cP'$ with $\lambda-\lambda'=r$. Then
+\[
+\sum_{r\in\Z}|w(r)|^2\le4Jd,
+\]
+and there is a set $S=-S\subset\Z\setminus\{0\}$ with $\#S\le2J\lceil2/\eps_1\rceil$ such that
+\[
+\sum_{r\notin S}|w(r)|^2\le4Jd\,\eps_1 .
+\]
+\end{lemma}
+\begin{proof}
+\emph{Assignment.} We assign every pair of $\cP$ to one of its two points such that every point receives at most $d$ pairs. This is possible by Hall's theorem, applied to the pairs and to $d$ copies of every point: if $A$ is the set of the points of the pairs in a set $\cP_1\subset\cP$, then $\#\cP_1\le d\cdot\#A$ by hypothesis.
+
+\emph{Large sets.} For $Y\subset\Lambda$ let $\rho(Y)=\sum_{\lambda\in Y}\rho_\lambda$. For $r\ne0$ and $j\le J$ let $Y_r^j=\{\lambda\in\Lambda:\lambda+r\in\Lambda^{(j)}\}$. If $r\ne r'$ and $\lambda\in Y_r^j\cap Y_{r'}^j$, then $r-r'=(\lambda+r)-(\lambda+r')$ is a difference of two elements of $\Lambda^{(j)}$. Hence $\#(Y_r^j\cap Y_{r'}^j)\le R$. Let $I=\lceil2/\eps_1\rceil$. For every $j$ there are fewer than $I$ numbers $r$ with $\rho(Y_r^j)>\eps_1$. Otherwise we take $I$ of them, and Bonferroni's inequality and $\rho_\lambda\le\frac1N$ give
+\[
+1\ge\rho\Bigl(\bigcup_rY_r^j\Bigr)\ge I\eps_1-\frac{I^2}2\cdot\frac RN\ge2-\frac12 .
+\]
+Let $S$ be the set of all $r\ne0$ such that $\rho(Y_r^j)>\eps_1$ or $\rho(Y_{-r}^j)>\eps_1$ for some $j$. Then $S=-S$ and $\#S\le2JI$.
+
+\emph{Small sets.} Let $r\ne0$ and let $y$ be the maximum of all $\rho(Y_r^j)$ and $\rho(Y_{-r}^j)$, $j\le J$. We divide the pairs $(\lambda,\lambda')\in\cP'$ with $\lambda-\lambda'=r$ into $2J$ classes, according to the question which of the two points is the assigned one, and to the set $\Lambda^{(j)}$ that contains the assigned point. If this is $\lambda\in\Lambda^{(j)}$, then $\lambda'\in Y_r^j$; if it is $\lambda'\in\Lambda^{(j)}$, then $\lambda\in Y_{-r}^j$. By $|\rho(\lambda,\lambda')|\le(\rho_\lambda\rho_{\lambda'})^{1/2}$ and the Cauchy--Schwarz inequality the contribution of one class to $w(r)$ is at most $(o\,y)^{1/2}$ in absolute value, where $o$ is the sum of $\rho$ over the assigned points of the pairs in the class. Hence $|w(r)|^2\le2J\,y\,o(r)$, where $o(r)$ is the sum of $\rho$ over the assigned points of all pairs $(\lambda,\lambda')\in\cP'$ with $\lambda-\lambda'=r$. A pair in $\cP$ occurs for at most two numbers $\pm r$, and every point receives at most $d$ pairs. So $\sum_ro(r)\le2d\sum_\lambda\rho_\lambda=2d$. We have $y\le1$ for all $r$, and $y\le\eps_1$ for $r\notin S$. Since $w(0)=0$, both inequalities follow.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}\label{ss:proofmain}
+The family $\cL_*$ is hereditary; for a subset of $\Lambda$ we keep $\Gamma$ and the pairs of $\cP$ in this subset. Fix $m\in(0,1)$, and let $\eta_0$ be as in Proposition~\ref{prop:density}. Let $\Lambda\in\cL_*$ be finite, with $\Lambda^{(j)}$, $\Gamma$ and $\cP$ as in the theorem, let $\mu(E)\ge m$, let $\gamma_1,\dots,\gamma_N\in L^2_\Lambda$ be orthonormal, $\br=\frac1N\sum_l|\gamma_l|^2$ and $\eps=\int_E\br\,d\mu$. We show that there are $N(m)$ and $\eps(m)>0$, depending only on $J,R,T,d,m$ and $c_\cM$, such that $\eps>\eps(m)$ if $N=N(m)$. Then Lemma~\ref{lem:red} applies.
+
+\emph{Decomposition.} Let $\cK$ be the set of all $r\ne0$ that for some $i\ne j$ have more than $T$ representations as in (b). By (b) $\cK\subset\Gamma$. For $r\ne0$ we have $\hat\br(r)=\sum_{\lambda-\lambda'=r}\rho(\lambda,\lambda')$, and we write
+\begin{equation}\label{eq:decomp}
+\hat\br(r)=u(r)+v(r)+w(r)+g(r) .
+\end{equation}
+Here $u(r)$ is the sum over the pairs $(\lambda,\lambda')$ in one set $\Lambda^{(j)}$, and $w(r)$ the sum over the pairs with $\{\lambda,\lambda'\}\in\cP$. The sum over the other pairs is $v(r)$ if $r\notin\cK$, and $g(r)$ if $r\in\cK$; we put $g(r)=0$ for $r\notin\cK$ and $v(r)=0$ for $r\in\cK$. By Lemma~\ref{lem:sparse}
+\[
+\sum_{r\ne0}|u(r)|^2\le\frac{JR}N,\qquad\sum_{r\ne0}|v(r)|^2\le\frac{J^2T}N .
+\]
+Let $0<\eps_1<1$ and $N\ge\lceil2/\eps_1\rceil^2R$, let $S$ be the set of Lemma~\ref{lem:special} for $w$, and $L=2J\lceil2/\eps_1\rceil$, so that $\#S\le L$. We put
+\[
+h=1+\sum_{r\in S}w(r)\,e_r,\qquad W=\sum_{r\in\cK}g(r)\,e_r\in L^2_\Gamma,\qquad\br=h+W+z .
+\]
+By Lemma~\ref{lem:special} $\|h\|\le B:=1+(4Jd)^{1/2}$ and
+\begin{equation}\label{eq:z}
+\|z\|\le\sigma_1:=\Bigl(\frac{JR}N\Bigr)^{1/2}+J\Bigl(\frac TN\Bigr)^{1/2}+2(Jd\,\eps_1)^{1/2} .
+\end{equation}
+
+\emph{Translations that almost fix $h$.} Let $q\in\N$. We divide $\T$ into at most $q^L$ sets according to the integer parts of $q\{rt\}$, $r\in S$, where $\{\cdot\}$ is the fractional part. One of these sets, $\BB$, has measure at least $q^{-L}$. For $t,t'\in\BB$ and $r\in S$ we have $|e_r(t)-e_r(t')|\le2\pi/q$. Hence $\|h_t-h_{t'}\|\le2\pi B/q$.
+
+The mean value of $\mu((E-t)\cap(E-t'))$ over $(t,t')\in\BB\times\BB$ is
+\[
+\int_\T\Bigl(\frac1{\mu(\BB)}\int_\BB\one_E(x+t)\,d\mu(t)\Bigr)^2d\mu(x)\ge\mu(E)^2\ge m^2 .
+\]
+So there is $t_*\in\BB$ for which the mean value over $t\in\BB$ of $\mu((E-t)\cap(E-t_*))$ is at least $m^2$. The set
+\[
+\BB'=\bigl\{t\in\BB:\mu\bigl((E-t)\cap(E-t_*)\bigr)\ge\tfrac12m^2\bigr\}\quad\text{then satisfies}\quad\mu(\BB')\ge\tfrac12m^2\mu(\BB)\ge\tfrac12m^2q^{-L} .
+\]
+
+\emph{Use of the uniform family.} Let $t\in\BB'$ and $E_t=(E-t)\cap(E-t_*)$. We have $\int_{E_t}\br_t\,d\mu\le\int_E\br\,d\mu=\eps$, and the same holds for $\br_{t_*}$. Since $W_t-W_{t_*}=(\br_t-\br_{t_*})-(h_t-h_{t_*})-(z_t-z_{t_*})$,
+\begin{equation}\label{eq:sigma2}
+\int_{E_t}|W_t-W_{t_*}|\,d\mu\le\sigma_2:=2\eps+\frac{2\pi B}q+2\sigma_1 .
+\end{equation}
+The function $W_t-W_{t_*}$ belongs to $L^2_\Gamma$. By Lemma~\ref{lem:L1} with $\frac12m^2$ in place of $m$
+\begin{equation}\label{eq:zeta}
+\|W_t-W_{t_*}\|\le\zeta:=\frac{4\sigma_2}{m^2}\,c_\cM(m^2/4)^{-1/2}\qquad(t\in\BB').
+\end{equation}
+
+\emph{$W$ has few essential frequencies.} Let $\chi(k)=\mu(\BB')^{-1}\int_{\BB'}e_k(t)\,d\mu(t)$. By \eqref{eq:zeta} $\sum_k|g(k)|^2|e_k(t)-e_k(t_*)|^2\le\zeta^2$ for all $t\in\BB'$. We take the mean value over $t\in\BB'$ and get
+\[
+\sum_{k\in\Z}|g(k)|^2\,|\chi(k)-e_k(t_*)|^2\le\zeta^2 .
+\]
+If $|\chi(k)|\le\frac12$, then $|\chi(k)-e_k(t_*)|\ge\frac12$. So the sum of $|g(k)|^2$ over these $k$ is at most $4\zeta^2$. By Parseval's formula $\sum_k|\chi(k)|^2=1/\mu(\BB')\le2q^L/m^2$. So the set $S_2=\{k\ne0:|\chi(k)|>\frac12\}$ has at most $L_2:=\lfloor8q^L/m^2\rfloor$ elements.
+
+\emph{Conclusion.} Let $S_3=S\cup S_2$. If $r\notin S_3\cup\{0\}$, then $\hat\br(r)=\hat z(r)+g(r)$ and $|\chi(r)|\le\frac12$. Hence
+\begin{equation}\label{eq:concl}
+\Bigl(\sum_{r\notin S_3\cup\{0\}}|\hat\br(r)|^2\Bigr)^{1/2}\le\sigma_1+2\zeta,\qquad\#S_3\le L+L_2 .
+\end{equation}
+With $c_1=c_\cM(m^2/4)$ the right side is
+\begin{equation}\label{eq:choice}
+\sigma_1+2\zeta=\Bigl(1+\frac{16}{m^2c_1^{1/2}}\Bigr)\sigma_1+\frac8{m^2c_1^{1/2}}\Bigl(2\eps+\frac{2\pi B}q\Bigr) .
+\end{equation}
+
+\emph{Choice of the parameters.} First we choose $\eps_1$ and then $q$ such that the terms with $\eps_1$ and with $1/q$ in \eqref{eq:choice} are together less than $\eta_0/3$. Now $L$ and $L_2$ are fixed. Then we choose $N=N(m)$ with $N\ge\lceil2/\eps_1\rceil^2R$ and $N\ge N_0(J,R,m,L+L_2)$, so large that the terms with $N^{-1/2}$ are together less than $\eta_0/3$. Finally let $\eps(m)\in(0,\eta_0]$ be so small that the term with $\eps$ is less than $\eta_0/3$ for $\eps\le\eps(m)$. If $\eps\le\eps(m)$, then \eqref{eq:concl} contradicts Proposition~\ref{prop:density}, applied with $S_3$ and $L+L_2$. So $\eps>\eps(m)$.\qed
+
+\subsection{The case $J=2$}\label{ss:two}
+Now let $J=2$ and suppose that (b) holds only for $(i,j)=(1,2)$. Then $\Gamma$ contains the exceptional numbers $r=\lambda-\lambda'$ with $\lambda\in\Lambda^{(1)}$ and $\lambda'\in\Lambda^{(2)}$, but not necessarily the numbers $-r$. We repeat the proof with the function
+\[
+H=\frac1N\sum_lP_1\gamma_l\,\overline{\gamma_l}=\frac1N\sum_l|P_1\gamma_l|^2+G,\qquad G=\frac1N\sum_lP_1\gamma_l\,\overline{P_2\gamma_l},
+\]
+in place of $\br$, where $P_j=P_{\Lambda^{(j)}}$. By the Cauchy--Schwarz inequality $\int_E|H|\,d\mu\le\eps^{1/2}$. For $r\ne0$ we write again $\hat H(r)=u(r)+v(r)+w(r)+g(r)$. Here $u(r)$ is the sum of $\rho(\lambda,\lambda')$ over the pairs in $\Lambda^{(1)}\times\Lambda^{(1)}$ with $\lambda-\lambda'=r$, and $v,w,g$ come from the pairs in $\Lambda^{(1)}\times\Lambda^{(2)}$ in the same way as before, with the set $\cK_+\subset\Gamma$ of all $r\ne0$ that have more than $T$ representations as in (b) for $(i,j)=(1,2)$. The estimates for $u$, $v$ and $w$ remain true; Lemma~\ref{lem:special} was formulated for sets $\cP'$ of ordered pairs for this reason. The constant term of $h$ is now $\hat H(0)=\frac1N\sum_l\|P_1\gamma_l\|^2\le1$, so $\|h\|\le B$ as before. The function $W=\sum_{r\in\cK_+}g(r)e_r$ belongs to $L^2_\Gamma$. In \eqref{eq:sigma2} the number $2\eps$ has to be replaced by $2\eps^{1/2}$. No other step uses that $\br\ge0$ or that $\cK=-\cK$. So we get, instead of \eqref{eq:concl}, a set $S_3$ with $\#S_3\le L+L_2$ and
+\[
+\Bigl(\sum_{r\notin S_3\cup\{0\}}|\hat H(r)|^2\Bigr)^{1/2}\le\sigma_1+2\zeta .
+\]
+We return to $\br=\frac1N\sum_l|P_1\gamma_l|^2+\frac1N\sum_l|P_2\gamma_l|^2+G+\overline G$. For $r\ne0$ this gives
+\[
+\hat\br(r)=u'(r)+\hat G(r)+\overline{\hat G(-r)},\qquad\hat G(r)=\hat H(r)-u(r),
+\]
+where $u'(r)$ is the sum over the pairs in one of the two sets. By Lemma~\ref{lem:sparse} $\sum_{r\ne0}|u'(r)|^2\le2R/N$ and $\sum_{r\ne0}|u(r)|^2\le R/N$. Hence
+\[
+\Bigl(\sum_{r\notin S_3\cup(-S_3)\cup\{0\}}|\hat\br(r)|^2\Bigr)^{1/2}\le2(\sigma_1+2\zeta)+4\Bigl(\frac RN\Bigr)^{1/2} .
+\]
+We choose the parameters in the same order as before, now such that the right side is less than $\eta_0$ for $N=N(m)$ and $\eps\le\eps(m)$, with $N(m)\ge N_0(2,R,m,2(L+L_2))$. If $\eps\le\eps(m)$, this contradicts Proposition~\ref{prop:density}. This completes the proof of Theorem~\ref{thm:main}.\qed
+
+\section{Proofs of the corollaries}\label{s:cor}
+\subsection{Corollaries~\ref{cor:special}, \ref{cor:popular} and~\ref{cor:counter}}\label{ss:cor}
+We use the following remark. Let $\Lambda_1,\Lambda_2\subset\Z$ and $\Lambda_2'=\Lambda_2\setminus\Lambda_1$. Then $\Lambda_1\cup\Lambda_2=\Lambda_1\cup\Lambda_2'$ is a disjoint union, $R(\Lambda_2')\le R(\Lambda_2)$, and the numbers $M(k)$ do not increase if $\Lambda_2$ is replaced by $\Lambda_2'$. So in statements on two spectra we may assume that they are disjoint; then $M(0)=0$, and the mixed pairs are the sets $\{a,b\}$ with $(a,b)\in\Lambda_1\times\Lambda_2$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:special}]
+Part (a) is Theorem~\ref{thm:main} for the uniform family $\{\{0\}\}$; for mixed pairs the number $r=0$ has no representation. For (b) let $\Lambda_1\cap\Lambda_2=\emptyset$, and let $\cP$ be the set of all $\{a,b\}$ with $a\in\Lambda_1$, $b\in\Lambda_2$ and $M(a-b)>T$. By hypothesis every finite set $A$ contains at most $d\cdot\#(A\cap\Lambda_1)$ of these pairs. If $r=a-b$ has a representation with $\{a,b\}\notin\cP$, then $M(r)\le T$. So (b) of Theorem~\ref{thm:main} holds for $(i,j)=(1,2)$ and $\Gamma=\{0\}$, and for $J=2$ this is enough.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:popular}]
+(a) We may assume $\Lambda_1\cap\Lambda_2=\emptyset$; the set $\cK_T$ does not increase. Let $\cP=\emptyset$ and let $\Gamma\in\cM$ contain $\cK_T$. If $r\notin\Gamma$, then $M(r)\le T$. So (b) of Theorem~\ref{thm:main} holds for $(i,j)=(1,2)$, and the bound follows for $J=2$, $d=1$ and Remark~\ref{rem:dependence}. If $R(\cK_T)\le R'$, we take $\cM=\cZ_{R'}$, which is uniform by Corollary~\ref{cor:naz}.
+
+(b) Let $\cM_s=\cM$ and $\cM_{i-1}=\cL(\cM_i,1,T_i)$ for $i=s,\dots,1$. By Theorem~\ref{thm:transfer} all these families are uniform. Let $\Lambda_0=\Lambda$ and $\Lambda_i=\partial_{T_i}\Lambda_{i-1}$. By hypothesis $\Lambda_s$ is contained in a member $\Gamma$ of $\cM_s$. This set contains $0$ and all $k\ne0$ with more than $T_s$ representations as a difference of two elements of $\Lambda_{s-1}$, so $\Lambda_{s-1}\in\cM_{s-1}$. In the same way $\Lambda_i\in\cM_i$ implies $\Lambda_{i-1}\in\cM_{i-1}$. Hence $\Lambda\in\cM_0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:counter}]
+Suppose that the first statement is false. Then there are infinitely many $n$ and sets $\cP_n$ of pairs as in the corollary such that the set $X_n$ of all $k\ne0$ with more than $T$ representations by pairs outside $\cP_n$ is contained in a member of $\cM$. If we replace $\Lambda_2^{(n)}$ by $\Lambda_2^{(n)}\setminus\Lambda_1^{(n)}$ and omit the pairs that disappear, then the condition on $\cP_n$ remains true and $X_n$ does not increase. By Theorem~\ref{thm:main} with $J=2$ all these unions $\Lambda_1^{(n)}\cup\Lambda_2^{(n)}$ belong to one uniform family, and the numbers $C(E_n,\Lambda_1^{(n)}\cup\Lambda_2^{(n)})$ are bounded for these $n$, a contradiction.
+
+If $R(\cK_T^{(n)})\le R'$ for infinitely many $n$, then the first statement is false for $\cP=\emptyset$ and $\cM=\cZ_{R'}$. Now let $\cP_n$ be the set of all $(a,b)\in\Lambda_1^{(n)}\times\Lambda_2^{(n)}$ with $a-b\in\cK_T^{(n)}$. A number $k\ne0$ with more than $T$ representations belongs to $\cK_T^{(n)}$, so none of its representations is by a pair outside $\cP_n$. Hence $X_n=\emptyset$, which is contained in the member $\{0\}$ of $\{\{0\}\}$. So for large $n$ the set $\cP_n$ violates the condition on finite sets $A$.
+\end{proof}
+
+\subsection{Unions along graphs}\label{ss:cases}
+We first show that \eqref{eq:U} holds in the two cases named after Corollary~\ref{cor:cases}. Suppose that the two sums in \eqref{eq:U} are equal. In both cases we show that
+\begin{equation}\label{eq:multi}
+\one_P+\one_{Q'}=\one_{P'}+\one_Q .
+\end{equation}
+This implies $P=P'$ and $Q=Q'$. Indeed, if $v\in P$, then $v\notin Q$, so the left side of \eqref{eq:multi} is at least $1$ at $v$ and $v\in P'$. In the same way $P'\subset P$, and then $\one_Q=\one_{Q'}$.
+
+If $r_1<r_2<\cdots$ are positive with $r_{i+1}\ge3r_i$, then we have $\sum_ik_ir_i=0$ with $k=\one_P-\one_Q-\one_{P'}+\one_{Q'}$ and $|k_i|\le2$. If $k\ne0$ and $i$ is the largest index with $k_i\ne0$, then $r_i\le2\sum_{j<i}r_j<2r_i\sum_{\nu\ge1}3^{-\nu}=r_i$, a contradiction. So $k=0$. If all sums of four numbers $r_v$ are different up to the order of the terms, then we write the equation in \eqref{eq:U} as $\sum_Pr_v+\sum_{Q'}r_v=\sum_{P'}r_v+\sum_Qr_v$. By $\#P-\#Q=\#P'-\#Q'$ both sides have the same number of terms, which is at most $4$. We add the same terms on both sides until there are four and get \eqref{eq:multi}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:cases}\textup{(d)}]
+Let $\Lambda_1=\{r_u+r_v:uv\in\cE\}$ and $\Lambda_2=\{r_v:v\in V\}$. By \eqref{eq:U} a number $r_a-r_b\ne0$ determines $a$ and $b$, so $R(\Lambda_2)\le1$. A number in $\Lambda_1$ determines its edge. Let $e\ne f$ be edges and let $k$ be the difference of their numbers. By \eqref{eq:U} $k$ determines the sets $P=e\setminus f$ and $Q=f\setminus e$, which have the same number of elements. If this number is $2$, then $e=P$ and $f=Q$. If it is $1$, then $P=\{a\}$, $Q=\{c\}$, and the common vertex of $e$ and $f$ is a common neighbour of $a$ and $c$. There is only one, because the graph has no $4$-cycle. So $R(\Lambda_1)\le1$.
+
+Let $x=r_u+r_v\in\Lambda_1$ and $y=r_w\in\Lambda_2$ with $w\notin\{u,v\}$. By \eqref{eq:U} with $\#P=2$ and $\#Q=1$ no other pair $(x',y')$ of this kind has $x'-y'=x-y$, and by \eqref{eq:U} with $\#P=2$, $\#Q=1$, $\#P'=1$, $\#Q'=0$ the number $x-y$ is not one of the $r_{v'}$. If $w'\in\{u',v'\}$, then $r_{u'}+r_{v'}-r_{w'}$ is one of these numbers. Hence $M(x-y)=1$. So each $x=r_u+r_v$ has at most the two partners $r_u,r_v$ with $M>1$, and Corollary~\ref{cor:special}(b) applies with $R=T=1$ and $d=2$.
+\end{proof}
+
+In this example $M(r_v)$ is at least the degree of $v$, so $M$ is not bounded.
+
+\section{Comparison and examples}\label{s:examples}
+\subsection{What is not contained}\label{ss:notin}
+\begin{proposition}\label{prop:notin}
+For every prime $p$ there are disjoint finite sets $\Lambda_1,\Lambda_2\subset\Z$ with $R(\Lambda_1),R(\Lambda_2)\le1$ such that the following holds.
+\begin{enumerate}
+\item[(a)] For given $J,R,T,d,R'\in\N$ and all sufficiently large $p$ the set $\Lambda_1\cup\Lambda_2$ does not belong to the family $\cL_*$ of Theorem~\ref{thm:main} for $\cM=\cZ_{R'}$, also not if for $J=2$ condition \textup{(b)} is required only for $(i,j)=(1,2)$.
+\item[(b)] There is one function $\Phi$ with $C(E,\Lambda_1\cup\Lambda_2)\le\Phi(\mu(E))$ for all $p$ and all $E$ with $\mu(E)>0$. Indeed, all these pairs satisfy the hypothesis of \cite[Theorem~1.2(b)]{Iv5} on both sides of $0$ with $R=1$, $D_0=0$ and $\eps(K)=5K^{-1/2}$. They can be chosen such that $b<a$ for all $a\in\Lambda_1$, $b\in\Lambda_2$, and then \cite[Corollary~1.2(b)]{Iv4} applies too.
+\end{enumerate}
+\end{proposition}
+
+So Theorem~\ref{thm:main} with $\cM=\cZ_{R'}$ and fixed parameters does not contain the results in (v) and (vi) of Section~\ref{ss:known}.
+
+\begin{proof}
+Let $V$ be the space of $2\times2$ matrices over the field $\F_p$ with $p$ elements. For $a\in\F_p^2\setminus\{0\}$ let $\mathbf L_a$ be the set of the cosets of the subspace $\{ay^{\mathsf T}:y\in\F_p^2\}$ of $V$, and for $b\in\F_p^2\setminus\{0\}$ let $\mathbf H_b$ be the set of the cosets of $\{yb^{\mathsf T}:y\in\F_p^2\}$. These subspaces have dimension $2$. They depend only on the lines spanned by $a$ and $b$, so there are $p+1$ subspaces of each kind. Let $\mathbf L$ be the union of the $\mathbf L_a$ and $\mathbf H$ the union of the $\mathbf H_b$. Then $\#\mathbf L=\#\mathbf H=p^2(p+1)$, and every point $x\in V$ lies in $p+1$ sets from $\mathbf L$ and in $p+1$ sets from $\mathbf H$. Two different sets from $\mathbf L$ have at most one common point, because different subspaces of the first kind intersect only in $0$. The same holds for $\mathbf H$. If $L\in\mathbf L_a$ and $H\in\mathbf H_b$ intersect, then $L\cap H$ is a coset of the line spanned by $ab^{\mathsf T}$ and has $p$ points. Let $\mathbf I$ be the set of the pairs $(L,H)\in\mathbf L\times\mathbf H$ with $L\cap H\ne\emptyset$. If we count the triples $(x,L,H)$ with $x\in L\cap H$ in two ways, we get $\#\mathbf I=p^3(p+1)^2$.
+
+We choose integers $r_x$ ($x\in V$), $s_L$ ($L\in\mathbf L$) and $t_H$ ($H\in\mathbf H$) such that every linear combination of them with coefficients in $\{-1,0,1\}$ determines its coefficients. As in Section~\ref{ss:cases} we can take positive numbers that, in any order that we like, grow at each step by a factor of at least $3$. Let
+\[
+\Lambda_1=\{r_x+s_L:x\in L\},\qquad\Lambda_2=\{r_x+t_H:x\in H\} .
+\]
+If the $s_L$ come last in the order, then every $s_L$ is larger than every $r_x+t_H$, so $b<a$ for $a\in\Lambda_1$, $b\in\Lambda_2$. In any case $\Lambda_1\cap\Lambda_2=\emptyset$ and $\#\Lambda_1=\#\Lambda_2=p^4(p+1)$. A difference $k\ne0$ of two elements of $\Lambda_1$ has the form $r_x-r_y+s_L-s_{L'}$. If $x\ne y$ and $L\ne L'$, then $k$ determines $x,y,L,L'$. If $L=L'$, then $k$ determines $x,y$, and $L$ is the only set in $\mathbf L$ that contains both. If $x=y$, then $k$ determines $L,L'$, and $x$ is their only common point. So $R(\Lambda_1)\le1$, and in the same way $R(\Lambda_2)\le1$. For $k=(r_x+s_L)-(r_y+t_H)$ with $x\ne y$ we have $M(k)=1$. For $x=y$ we get $k=s_L-t_H$ with $(L,H)\in\mathbf I$, and $M(k)=\#(L\cap H)=p$.
+
+(a) Suppose that $\Lambda_1\cup\Lambda_2$ is a disjoint union of sets $\Lambda^{(1)},\dots,\Lambda^{(J)}\in\cZ_R$ with $\cP$ and $\Gamma\in\cZ_{R'}$ as in Theorem~\ref{thm:main}. Let $(L,H)\in\mathbf I$ and $k=s_L-t_H$. Of the $p$ pairs $(a,b)\in\Lambda_1\times\Lambda_2$ with $a-b=k$ at most $JR$ lie in one of the sets $\Lambda^{(j)}$. If $k\notin\Gamma$ and $-k\notin\Gamma$, then at most $J^2T$ of the others are not special, also under the weaker condition for $J=2$. So if $p\ge2(JR+J^2T)$, at least $p/2$ of the $p$ pairs are special. There are at most $2d\,p^4(p+1)$ special pairs. Hence this happens for at most $4d\,p^3(p+1)$ pairs $(L,H)$, and this is at most $\frac12\#\mathbf I$ if $p+1\ge8d$. So for one sign $\sigma\in\{1,-1\}$ there is a set $\mathbf I'\subset\mathbf I$ of at least $\frac14p^3(p+1)^2$ pairs $(L,H)$ with $\sigma(s_L-t_H)\in\Gamma$. Let $n_H$ be the number of $L$ with $(L,H)\in\mathbf I'$. By the Cauchy--Schwarz inequality
+\[
+\sum_Hn_H(n_H-1)\ge\frac{(\#\mathbf I')^2}{\#\mathbf H}-\#\mathbf I'\ge\frac{p^4(p+1)^3}{16}-p^3(p+1)^2\ge\frac{p^4(p+1)^3}{32}
+\]
+for large $p$. There are fewer than $p^4(p+1)^2$ pairs $L\ne L'$. So for some $L\ne L'$ there are at least $(p+1)/32$ sets $H$ with $(L,H),(L',H)\in\mathbf I'$. For each of them $\sigma(s_L-s_{L'})=\sigma(s_L-t_H)-\sigma(s_{L'}-t_H)$ is a representation of one number as a difference of two elements of $\Gamma$. Hence $R'\ge R(\Gamma)\ge(p+1)/32$, which is false for large $p$.
+
+(b) Let $A'\subset\Lambda_1$, $B'\subset\Lambda_2$, $n=\max\{\#A',\#B'\}$, $K\ge2$, and let $\nu_r$ be the number of representations $r=a-b$ with $a\in A'$, $b\in B'$. We show that the sum of $\nu_r^2$ over all $r$ with $K\le\nu_r\le n/K$ is at most $5K^{-1/2}n^2$. Only numbers $r=s_L-t_H$ occur. Let $A'_L=\{x:r_x+s_L\in A'\}$ and $B'_H=\{x:r_x+t_H\in B'\}$, so that $\nu(L,H):=\nu_r=\#(A'_L\cap B'_H)$. For fixed $L$ two points of $A'_L$ lie in at most one common $H$. So the sum of $\nu(L,H)^2\le2\nu(L,H)(\nu(L,H)-1)$ over all $H$ with $\nu(L,H)\ge2$ is at most $2(\#A'_L)^2$. The same holds with $L$ and $H$ exchanged. Let $\delta=K^{-1/2}$. As $\sum_L\#A'_L\le n$, the $L$ with $\#A'_L\le\delta n$ contribute at most $2\delta n^2$, and so do the $H$ with $\#B'_H\le\delta n$. There remain at most $\delta^{-2}=K$ pairs $(L,H)$, and they contribute at most $K(n/K)^2\le K^{-1/2}n^2$.
+\end{proof}
+
+\subsection{Popular differences that form large grids}\label{ss:baer}
+The condition $R(\cK_T)\le R'$ in Corollary~\ref{cor:popular}(a) does not exclude large grids. For finite $A,B\subset\Z$ let $M(k)=\#\{(a,b)\in A\times B:a-b=k\}$. If $R(A),R(B)\le R$ and $n=\max\{\#A,\#B\}$, then $\sum_kM(k)^2\le(R+1)n^2$ \cite[(1.3)]{Iv5}. In the following pairs a fixed part of this bound comes from popular differences, and nevertheless these differences form a set with $R\le3$.
+
+\begin{proposition}\label{prop:baer}
+Let $q\ge3$ be a power of a prime. There are disjoint finite sets $A,B\subset\Z$ with $R(A)\le3$, $R(B)\le1$ and $n=\max\{\#A,\#B\}\ge\frac14q^2$ such that $\cK_1=\{k\ne0:M(k)>1\}$ satisfies $R(\cK_1)\le3$ and
+\begin{equation}\label{eq:grid}
+\sum_{(q+1)/8\le M(k)\le q+1}M(k)^2\ge\frac{n^2}{64} .
+\end{equation}
+\end{proposition}
+
+By Corollary~\ref{cor:popular}(a) with $R=R'=3$ and $T=1$ there is one function $\Phi$ with $C(E,A\cup B)\le\Phi(\mu(E))$ for all these pairs and all $E$ of positive measure. On the other hand, \eqref{eq:grid} shows that for given $K\ge2$ and $\eps<\frac1{64}$ the energy condition in \cite[Theorem~1.2(a)]{Iv5} fails if $q+1\ge8K$; note that $n/K\ge q+1$ in this case. We do not know whether \cite[Theorem~1.2(c)]{Iv5}, in which a partition of $A\cup B$ is allowed and only one side of $0$ matters, or \cite[Theorem~1.6]{Iv5} gives a uniform bound for all these pairs. If $A$ is translated so far that it lies to the right of $B$, then this is the case, because all differences $a-b$ are positive.
+
+The pairs come from projective planes. Let $F$ be the field with $q^2$ elements, $\mathbb K\supset F$ the field with $q^6$ elements, and let $G=\mathbb K^\times/F^\times$. This is a cyclic group of order $N=q^4+q^2+1$; its elements $[x]$, $x\in\mathbb K^\times$, are the points of the projective plane over $F$. By Singer's theorem \cite{Si} a line in this plane is a set $B_G\subset G$ such that every element $\ne1$ of $G$ has exactly one representation as a quotient of two elements of $B_G$. For $A_G$ we take a subplane of order $q$. The following lemma gives a subplane in which each quotient has at most three representations. An $\F_q$-subspace of $\mathbb K$ with the property \eqref{eq:sidon} is called a \emph{Sidon space} \cite{BSZ}. The construction is due to Roth, Raviv and Tamo \cite[Construction~15, Theorem~16]{RRT}; we give the proof for our case.
+
+\begin{lemma}\label{lem:sidon}
+There is an $\F_q$-subspace $U\subset\mathbb K$ of dimension $3$ with
+\begin{equation}\label{eq:sidon}
+\dim_{\F_q}(U\cap cU)\le1\qquad\text{for all }c\in\mathbb K\setminus\F_q .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\mathbb K_3\subset\mathbb K$ be the field with $q^3$ elements. Since $q\ge3$, there is $c_0\in\mathbb K_3^\times$ with norm $c_0^{q^2+q+1}\ne1$ over $\F_q$. A polynomial $X^2+bX+c_0$ with $b\in\mathbb K_3$ is reducible over $\mathbb K_3$ only if $b=-(t+c_0/t)$ with $t\in\mathbb K_3^\times$. These are fewer than $q^3$ numbers $b$. So we can choose $b$ such that the polynomial is irreducible, and then it has a root $g\in\mathbb K\setminus\mathbb K_3$. Let $U=\{u+u^qg:u\in\mathbb K_3\}$. For $u,v\in\mathbb K_3$ and $p=uv$ we have
+\begin{equation}\label{eq:product}
+(u+u^qg)(v+v^qg)=p-c_0p^q+(uv^q+u^qv-bp^q)g .
+\end{equation}
+The $\F_q$-linear map $p\mapsto p-c_0p^q$ on $\mathbb K_3$ is injective, because $p=c_0p^q\ne0$ implies $c_0=p^{1-q}$ and $c_0^{q^2+q+1}=p^{1-q^3}=1$. So the product \eqref{eq:product} determines $p$ and $uv^q+u^qv$. If $p\ne0$, it determines $u^{q-1}+v^{q-1}=(uv^q+u^qv)/p$ and $u^{q-1}v^{q-1}=p^{q-1}$, hence the set $\{u^{q-1},v^{q-1}\}$, and this determines $u$ and $v$ up to their order and up to factors in $\F_q^\times$. We have shown: if $xy'=x'y\ne0$ with $x,y,x',y'\in U$, then $x'\in\F_q^\times x$ or $x'\in\F_q^\times y'$.
+
+Suppose that $U\cap cU$ contains two linearly independent elements $x=cx'$ and $y=cy'$ with $x',y'\in U$. Then $xy'=cx'y'=x'y$. If $x'\in\F_q^\times x$, then $c\in\F_q$. If $x'\in\F_q^\times y'$, then $x\in\F_q^\times y$, a contradiction. This proves \eqref{eq:sidon}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:baer}]
+For a subset $X$ of $G$ let $R(X)$ be the largest number of representations of an element of $G\setminus\{1\}$ as a quotient of two elements of $X$. Let $\operatorname{Tr}\colon\mathbb K\to F$ be the trace.
+
+\emph{Step 1: subplanes.} Let $U\subset\mathbb K$ be an $\F_q$-subspace of dimension $3$ with \eqref{eq:sidon}. It is not contained in an $F$-subspace $Y$ of dimension $2$. Otherwise $U$ and $cU$, $c\in F\setminus\F_q$, have dimension $3$ and lie in $Y$, which has dimension $4$ over $\F_q$, so $\dim(U\cap cU)\ge2$. Hence a basis of $U$ over $\F_q$ is a basis of $\mathbb K$ over $F$. Let $\tau\colon\mathbb K\to\mathbb K$ be the additive map that raises the coordinates with respect to this basis to the power $q$. Then $\tau(\lambda x)=\lambda^q\tau(x)$ for $\lambda\in F$, and $\tau(x)=x$ exactly for $x\in U$. Let $[U]=\{[u]:0\ne u\in U\}\subset G$. If $u,\lambda u\in U\setminus\{0\}$ with $\lambda\in F$, then $\lambda u=\tau(\lambda u)=\lambda^qu$ and $\lambda\in\F_q$. So $\#[U]=(q^3-1)/(q-1)=q^2+q+1$.
+
+We claim that $R([U])\le3$. Suppose that $c\in\mathbb K\setminus F$ and that there are four different points $[u_1],\dots,[u_4]\in[U]$ with $[cu_i]\in[U]$, say $cu_i=\lambda_iu_i'$ with $\lambda_i\in F^\times$ and $u_i'\in U$. The map $\theta(x)=c^{-1}\tau(c\,\tau^{-1}(x))$ is linear over $F$, and $\theta(u_i)=c^{-1}\tau(\lambda_iu_i')=c^{-1}\lambda_i^qu_i'=\lambda_i^{q-1}u_i$. So the $u_i$ are eigenvectors of $\theta$, and no two of them are proportional over $F$. As $\dim_F\mathbb K=3$, two of the four eigenvalues are equal, say $\lambda_1^{q-1}=\lambda_2^{q-1}$. Then $\lambda_2/\lambda_1\in\F_q$. For $c_1=c/\lambda_1$ the elements $c_1u_1=u_1'$ and $c_1u_2=(\lambda_2/\lambda_1)u_2'$ belong to $U$, and they are linearly independent. So $\dim(U\cap c_1U)\ge2$ and $c_1\in\F_q$ by \eqref{eq:sidon}, hence $c\in F$, a contradiction.
+
+\emph{Step 2: a line.} Let $B_G=\{[x]:x\ne0,\ \operatorname{Tr}(x)=0\}$. This set has $(q^4-1)/(q^2-1)=q^2+1$ elements. If $c\in\mathbb K\setminus F$, then $\operatorname{Tr}(x)=0$ and $\operatorname{Tr}(cx)=0$ are two independent linear conditions on $x$ over $F$, so there is exactly one $[x]\in B_G$ with $[cx]\in B_G$. Hence $R(B_G)=1$.
+
+\emph{Step 3: multiplicities.} Let $U$ be the space of Lemma~\ref{lem:sidon}, $A_G=[U]$, and for $g\in G$ let $M_G(g)=\#\{(a,b)\in A_G\times B_G:a=gb\}$. Let $g=[h^{-1}]$. Then $M_G(g)$ is the number of all $[u]\in A_G$ with $\operatorname{Tr}(hu)=0$. The map $\ell_h\colon U\to F$, $\ell_h(u)=\operatorname{Tr}(hu)$, is linear over $\F_q$ and not $0$, because $U$ spans $\mathbb K$ over $F$. Since $\dim_{\F_q}U=3$ and $\dim_{\F_q}F=2$, its kernel has dimension $1$ or $2$, and $M_G(g)\in\{1,q+1\}$. Let $\cK_G=\{g:M_G(g)=q+1\}$. From
+\[
+(q^2+q+1)(q^2+1)=\sum_{g\in G}M_G(g)=N+q\cdot\#\cK_G\qquad\text{and}\qquad N=(q^2+q+1)(q^2-q+1)
+\]
+we get $\#\cK_G=q^2+q+1$.
+
+\emph{Step 4: $R(\cK_G)\le3$.} Let $U^*=\{h\in\mathbb K:\operatorname{Tr}(hu)\in\F_q\text{ for all }u\in U\}$. By duality, this is an $\F_q$-space of dimension $3$, and $U=\{x:\operatorname{Tr}(hx)\in\F_q\text{ for all }h\in U^*\}$. If the kernel of $\ell_h$ has dimension $2$, then $\ell_h(U)=\lambda\F_q$ with some $\lambda\in F^\times$, so $h\in\lambda U^*$. Hence $\cK_G\subset\{g:g^{-1}\in[U^*]\}$ and $R(\cK_G)\le R([U^*])$. By Step~1 it is enough to show \eqref{eq:sidon} for $U^*$. Let $c\in\mathbb K^\times$, and let $h_1,h_2\in U^*$ be linearly independent with $ch_1,ch_2\in U^*$. We complete them to a basis $h_1,h_2,h_3$ of $U^*$. For $u\in U$ we have $\operatorname{Tr}(h_icu)\in\F_q$ for $i=1,2$. So $cu\in U$ is equivalent to $\operatorname{Tr}(h_3cu)\in\F_q$, and this is one linear condition over $\F_q$. Hence $\dim\{u\in U:cu\in U\}\ge2$, and $c\in\F_q$ by \eqref{eq:sidon} for $U$.
+
+\emph{Step 5: integers.} We identify $G$ with $\Z/N\Z$ and represent its elements by the integers in $[0,N)$. We divide $[0,N)$ into two intervals with at most $\frac{N+1}2$ integers each. There are $\#\cK_G\cdot(q+1)$ pairs $(a,b)\in A_G\times B_G$ with $a-b\in\cK_G$. So we can choose two of the intervals, $I$ and $I'$, such that $A=A_G\cap I$ and $B=B_G\cap I'$ contain at least a quarter of these pairs. The integers $a-b$ with $a\in A$, $b\in B$ lie in an interval with at most $N$ integers, so different ones are different modulo $N$. It follows that $R(A)\le R(A_G)\le3$, $R(B)\le1$, that $M(k)\le M_G(k)$, and that the set $\{k:M(k)>1\}$ lies in $\cK_G$ modulo $N$ and satisfies $R(\{k:M(k)>1\})\le R(\cK_G)\le3$. All this remains true if $A$ is translated by an integer. So we may assume that $A\cap B=\emptyset$; then $M(0)=0$.
+
+Let $n_0=q^2+q+1$, so that $n\le n_0=\#\cK_G$. Let $X$ be the set of the integers $k$ that belong to $\cK_G$ modulo $N$ and satisfy $M(k)\ge1$. It has at most $n_0$ elements, and $\sum_{k\in X}M(k)\ge\frac14n_0(q+1)$. The $k\in X$ with $M(k)<\frac{q+1}8$ contribute less than $\frac18n_0(q+1)$ to this sum. So the sum of $M(k)$ over the other $k\in X$ is at least $\frac18n_0(q+1)$, and by the Cauchy--Schwarz inequality the sum of their squares is at least $\frac1{64}n_0(q+1)^2\ge\frac1{64}n^2$. This is \eqref{eq:grid}. Finally, let $a=[u]\in A_G$, $u\in U$. If $a\in gB_G$ and $g\in\cK_G$, then $g^{-1}=[h]$ with $h\in U^*$ and $\operatorname{Tr}(hu)=0$. The map $h\mapsto\operatorname{Tr}(hu)$ from $U^*$ to $\F_q$ is linear and not $0$, so there are $q+1$ such $g$. Hence every $a\in A$ belongs to at most $q+1$ of the pairs, and $n\ge\#A\ge\frac14n_0\ge\frac14q^2$.
+\end{proof}
+
+\subsection{An example with three spectra}\label{ss:three}
+Let $r_v$, $v\in V$, be distinct nonzero integers with the property \eqref{eq:U} for all sets $P,Q,P',Q'$ with at most \emph{three} elements. As in Section~\ref{ss:cases} it holds for positive numbers that grow at each step by a factor of at least $3$, and also if all sums of six of the numbers $r_v$ are different up to the order of the terms. Let $\mathcal S$ be a set of three-element subsets of $V$ any two of which have at most one common element. We call $\{u,v\}$ an edge if $u\ne v$ and $u,v$ belong to one $\tau\in\mathcal S$, and we suppose that any two different elements of $V$ have at most $R$ common neighbours in the graph of the edges. Let
+\[
+\Lambda_1=\{r_v:v\in V\},\qquad\Lambda_2=\{r_u+r_v:\{u,v\}\text{ is an edge}\},\qquad\Lambda_3=\{r_u+r_v+r_w:\{u,v,w\}\in\mathcal S\} .
+\]
+\emph{Then $C(E,\Lambda_1\cup\Lambda_2\cup\Lambda_3)\le\Phi(\mu(E))$ for all $E$ with $\mu(E)>0$, where $\Phi$ depends only on $R$.} We may omit from $\Lambda_2$ the elements of $\Lambda_1$ and from $\Lambda_3$ those of $\Lambda_1\cup\Lambda_2$, and we may assume $R\ge1$. Then we apply Corollary~\ref{cor:special}(a) with $J=3$, $T=1$ and $d=3$. A special pair consists of the number of an edge and the number of one of its two points, or of the number of a set in $\mathcal S$ and the number of one of the three edges in it. So every element of $\Lambda_2$ gives at most two special pairs and every element of $\Lambda_3$ at most three, and a finite set $A$ contains at most $3\cdot\#A$ of them.
+
+It remains to count representations. Let $k$ be the difference of the numbers of two different sets $e,f$, each of them a point, an edge or an element of $\mathcal S$. The number $k$ and the difference $\#e-\#f$ determine the sets $P=e\setminus f$ and $Q=f\setminus e$ by \eqref{eq:U}. If $e\cap f=\emptyset$, then $e=P$ and $f=Q$. If $e\in\mathcal S$ and $\#P=2$, then $P$ determines $e$, and $e\cap f$ consists of the third element of $e$, so $f$ is determined as well. The same holds with $e$ and $f$ exchanged. There remain the following cases. If $e,f\in\mathcal S$, then $\#P=\#Q\ge2$, and this case is settled. If $e$ and $f$ are edges with a common element, then this element is a common neighbour of the element of $P$ and the element of $Q$, and there are at most $R$ possibilities. If $e\in\mathcal S$ and $f\subset e$ is an edge, or if $e$ is an edge and $f\subset e$ is a point, the pair is special. Hence $R(\Lambda_1)\le1$, $R(\Lambda_2)\le R$, $R(\Lambda_3)\le1$, and every $k$ has at most one representation by pairs that are not special as a difference of an element of $\Lambda_i$ and an element of $\Lambda_j$, $i\ne j$.
+
+Here $r_w$ has as many representations as a difference of an element of $\Lambda_3$ and an element of $\Lambda_2$ as there are sets in $\mathcal S$ that contain $w$. There is no bound for this number.
+
+\subsection{Explicit bounds}\label{ss:explicit}
+The only step of the proofs that is not explicit is the compactness argument in Lemma~\ref{lem:red}. For unions of a bounded number of sets from $\cZ_R$ a version of this lemma with explicit bounds is in \cite[Sections~2.2, 2.3]{Iv2}. With it the bounds in Theorem~\ref{thm:main} can in principle be computed if $c_\cM$ is known. We have not done this.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{RRT}
+
+\bibitem[BSZ]{BSZ}
+C.~Bachoc, O.~Serra and G.~Z\'emor, \emph{An analogue of Vosper's theorem for extension fields}, Math. Proc. Cambridge Philos. Soc. \textbf{163} (2017), no.~3, 423--452; arXiv:1501.00602.
+
+\bibitem[Bo]{Bon}
+A.~Bonami, \emph{\'Etude des coefficients de Fourier des fonctions de $L^p(G)$}, Ann. Inst. Fourier (Grenoble) \textbf{20} (1970), no.~2, 335--402.
+
+\bibitem[Iv1]{Iv1}
+Curated by Paata Ivanisvili, \emph{On Nazarov's question about unions of two Zygmund spectra}, companion preprint, version~2, 2026.
+
+\bibitem[Iv2]{Iv2}
+Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large sets, and sums with few digits}, companion preprint, 2026.
+
+\bibitem[Iv3]{Iv3}
+Curated by Paata Ivanisvili, \emph{A uniform Zygmund theorem for Sidon sets}, companion preprint, 2026.
+
+\bibitem[Iv4]{Iv4}
+Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large multiplicities at few scales}, companion preprint, 2026.
+
+\bibitem[Iv5]{Iv5}
+Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of two spectra: popular differences}, companion preprint, 2026.
+
+\bibitem[Mi]{Mik}
+I.~M.~Mikheev, \emph{On lacunary series}, Mat. Sb. (N.S.) \textbf{98(140)} (1975), no.~4, 538--563 (Russian); English transl., Math. USSR-Sb. \textbf{27} (1975), no.~4, 481--502.
+
+\bibitem[Na]{N93}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem[RRT]{RRT}
+R.~M.~Roth, N.~Raviv and I.~Tamo, \emph{Construction of Sidon spaces with applications to coding}, IEEE Trans. Inform. Theory \textbf{64} (2018), no.~6, 4412--4422; arXiv:1705.04560.
+
+\bibitem[Si]{Si}
+J.~Singer, \emph{A theorem in finite projective geometry and some applications to number theory}, Trans. Amer. Math. Soc. \textbf{43} (1938), no.~3, 377--385.
+
+\bibitem[Zy1]{Zy}
+A.~Zygmund, \emph{On a theorem of Hadamard}, Ann. Soc. Polon. Math. \textbf{21} (1948), 52--69.
+
+\bibitem[Zy2]{Zyg}
+A.~Zygmund, \emph{Trigonometric Series}, Vols.~I, II, 2nd ed., Cambridge University Press, New York, 1959.
+
+\end{thebibliography}
+
+\end{document}
