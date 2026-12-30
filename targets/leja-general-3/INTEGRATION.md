@@ -49,3 +49,34 @@ Two auditors who did not write a hostile audit of this target. First points: STA
 - The remark of the hostile auditor that C^{1,1} edges are enough in (1) is not used.
 - The blind report of B2 contains a simpler explicit operator for straight edges (its Section 1). It could replace a part of Section 5 in a later version, if curved edges are not needed.
 - Sheet base: md5 f03953336da0d26beb7b1bf37b708bc2, commit 93936b192 of the branch (fetched for reading at 30 December 2026, 04:09 PT); the entry N162 of problems.yaml is the one from which the fields file was made.
+
+
+---
+
+# Second part: texts B5 and B6 (30 December 2026, PT)
+
+Record: `AUDIT.md`, Sections 8 to 12. No label and no count changes through this part. Nothing from it is in a paper.
+
+## State of the checks
+
+| On the sheet | Hostile audit | Blind reconstruction |
+|---|---|---|
+| (b), paragraph "Points on all segments, small gaps" | VALID WITH FIXES, carried out | PROVED, **level 2** |
+| (h), paragraph "The size of I_tau in the plane, and a limit of the method" | VALID (for greedy chains and weights) | PROVED, level 1 (for greedy chains and weights). The form with I_tau was written by the integrator and has no other reader |
+| (j), criterion "no crowds" | VALID WITH FIXES, carried out (one real gap in the audited text) | PROVED, level 1, by another argument |
+| (j), chain inequality; circle, tau = 1 | VALID | PROVED, level 1 |
+| (j), tau-Leja sequence of the circle with crowds | found by the hostile auditor | no; read by the integrator |
+
+The letter (i) is left out on the sheet, because (i), (ii) are used for parts of other results.
+
+## Where the texts go
+
+- `problems.yaml`, N162: one passage in `our_status` and three keywords. `target`, `papers`, `progress`, `result`, `literature_status` do not change.
+- `catalog/openness/E2_approx_fourier.md`, block P129-Q1: one new last line. `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`: one entry each.
+- Dated notes in `paper/leja-graphs-cantor/STATUS.md`, `paper/leja-complex/STATUS.md`, `paper/leja-doubling/STATUS.md`.
+
+## Open points
+
+1. The translation of Theorems 2 and 3 of B5 into bounds for I_tau (`constructor_B5_v2.md`, Section 7) needs one more reader before it goes into a paper. The same holds for Propositions X and Y in the hostile report on B6.
+2. For quasicircles and tau = 1: does every Leja sequence have no crowds? For all tau: an average version with an almost linear dependence on the crowd constant.
+3. A paper: Theorem 1 of B5 fits into a later version of `leja-graphs-cantor`; the rest would be a short paper on the Key Lemma in the plane.

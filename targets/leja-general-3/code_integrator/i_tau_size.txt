@@ -1,0 +1,5 @@
+R= 4 q=   88 D/Delta=   6.8  log I_1=   8.84  log I_1/(D/Delta)=1.300  the same points in random order:  -18.63   max(log|w_k|-h-g_k) at 600 points: 0.0e+00
+R= 8 q=  344 D/Delta=  16.3  log I_1=  18.14  log I_1/(D/Delta)=1.113  the same points in random order:  -59.53   max(log|w_k|-h-g_k) at 600 points: 4.4e-16
+R=12 q=  856 D/Delta=  27.2  log I_1=  28.24  log I_1/(D/Delta)=1.040  the same points in random order: -134.77   max(log|w_k|-h-g_k) at 600 points: 0.0e+00
+R=16 q= 1368 D/Delta=  36.2  log I_1=  36.97  log I_1/(D/Delta)=1.021  the same points in random order: -231.73   max(log|w_k|-h-g_k) at 600 points: 0.0e+00
+R=20 q= 2392 D/Delta=  47.9  log I_1=  47.56  log I_1/(D/Delta)=0.992  the same points in random order: -434.21   max(log|w_k|-h-g_k) at 600 points: 0.0e+00

@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+rings R=2              m=192: Delta =    9.01 <= sum of (5.1) =   22.51 <= (5.3)   135.07 <= Theorem 3    590.8; sum p_l^2 = 0.683 <= 3.714; p in [7.8e-03,1.00]
+rings R=3              m=448: Delta =   13.87 <= sum of (5.1) =   43.66 <= (5.3)   215.62 <= Theorem 3   1026.2; sum p_l^2 = 0.718 <= 3.703; p in [3.9e-03,1.00]
+random points 0        m=288: Delta =  -36.44 <= sum of (5.1) =   24.17 <= (5.3)   127.12 <= Theorem 3    764.5; sum p_l^2 = 0.749 <= 3.687; p in [8.7e-06,1.00]
+random points 1        m=288: Delta =  -42.82 <= sum of (5.1) =   23.97 <= (5.3)   123.93 <= Theorem 3    761.2; sum p_l^2 = 0.751 <= 3.676; p in [1.1e-05,1.00]
+random points 2        m=287: Delta =  -46.13 <= sum of (5.1) =   20.88 <= (5.3)   117.26 <= Theorem 3    742.2; sum p_l^2 = 0.753 <= 3.620; p in [1.0e-05,1.00]

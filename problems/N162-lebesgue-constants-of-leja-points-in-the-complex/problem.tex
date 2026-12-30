@@ -131,7 +131,7 @@ The Main Theorem follows from the finite version. In a finite union of arcs one 
 \emph{Credit.} New as far as we can tell. We found no example of a Leja sequence with superpolynomial Lebesgue constants on a uniformly perfect set in the literature, and no statement that contradicts the theorem (searches of 30 December 2026).
 
 \subsection*{What is true: positive results}
-The following results are older than the Main Theorem. Complete proofs are in the papers named with each result; here we give the statements and the ideas.
+The following results do not depend on the Main Theorem. Complete proofs are in the papers named with each result; here we give the statements and the ideas.
 Let $K\subset\C$ be compact, $\tau\in(0,1]$, let $(x_j)$ be a $\tau$-Leja sequence of $K$ with an arbitrary starting point $x_0\in K$, and $w_m(z)=\prod_{j<m}(z-x_j)$.
 \begin{enumerate}\renewcommand{\theenumi}{\alph{enumi}}\renewcommand{\labelenumi}{\textbf{(\theenumi)}}\setlength{\itemsep}{3pt}
 \item\label{it:corners} \textbf{Piecewise smooth outer boundaries, corners allowed.} \emph{Let $\Gamma\subset\C$ be a finite union of pairwise disjoint Jordan curves and Jordan arcs, each of
@@ -172,6 +172,13 @@ No exponent is computed.
 an end point of both, and such that arcs that end at a common point have different tangent directions there.
 (ii)~\emph{Key Lemma} (found when the paper was written; the proof was derived again in both paper audits; there was no earlier audit and no blind reconstruction). For the sets in (3), and for $\Gamma$ in (2) if no component of $\Gamma$ lies inside one of the curves, the method also gives the Key Lemma itself: for pairwise distinct points $x_0,\dots,x_q$ of $\Gamma$ with
 $|x_j-x_0|\le D$ for $1\le j\le q$ and $|x_j-x_0|\ge\Delta$ for $1\le j<q$, $I_\tau(x_0,\dots,x_q)\le(eD/\Delta)^{C(1+\log(1/\tau))}$ with $C=C(\Gamma)$ (\texttt{paper/\allowbreak leja-graphs-cantor}, Corollary~6).
+
+\textbf{Points on all segments, small gaps} (not in a paper). In (1) the points need not lie on the outer boundary, and the constant does not depend on gaps in $K$. \emph{Let $\Gamma$ be a finite union of line segments and $\tau\in(0,1]$. There is $C=C(\Gamma,\tau)$ such that for every compact $K\subset\Gamma$, every $\tau$-Leja sequence of $K$ and $0\le j<N$}
+\[
+\log\frac{\|w_N\|_K}{|w_N'(x_j)|}\le C\log\frac1\delta,
+\]
+\emph{if $x_0,\dots,x_N$ have mutual distances at least $\delta$, $0<\delta\le\frac12$. So $\Lambda_n\le C'n^{C'}$ for uniformly perfect $K\subset\Gamma$, where $C'$ depends only on $\Gamma$, $\tau$, $\operatorname{diam}K$ and the constant of uniform perfectness of $K$.} For example, let $K$ consist of the boundary of a square without an open interval of length $\varepsilon$ on one side, and of a segment inside the square. Then $C'$ does not depend on $\varepsilon$.
+\emph{Proof.} The process for (1) is constructed on all of $\Gamma$. If $z$ lies on a segment that does not face the unbounded component of $\C\setminus\Gamma$, then the equilibrium measure of $\Gamma$ has no mass near $z$ and a constant potential on this segment. So the mean of the second derivative of $\log|z-X|$ along the segment over this measure is $0$, and additional jumps from $z$ can compensate its wrong signs as before. The set $K$ enters only through $\delta$.
 \item\label{it:general} \textbf{All regular sets, all uniformly perfect sets.} \emph{For every $\tau\in(0,1]$ there is a constant $C$, depending only on $\tau$, such that the following holds for every
 regular compact $K\subset\C$ with $\operatorname{diam}K=1$, every $\tau$-Leja sequence of $K$ \textup{(}the points may lie anywhere in $K$\textup{)}, all $n\ge2$ and all $\delta\in(0,1]$ with
 $nG(\delta)\le1$. Let $l=\log\frac{en}\delta$. Then for all $0\le k<n$}
@@ -228,6 +235,46 @@ these bounds are better than what follows from (\ref{it:general}). They do not b
 subsets of circles, which is also contained in (\ref{it:corners}); for Leja sequences on an arc shorter than a semicircle it gives $\Lambda_n=O(n^{13/4})$.
 \item\label{it:key} \textbf{No Key Lemma for separated points of the plane.} \emph{For every $\tau\in(0,1]$, $A\ge0$ and $C>0$ there are points $y_0,\dots,y_q$ of the closed unit disc with mutual distances
 at least $\Delta$ and with $|y_j-y_0|\le D$ for all $j$ such that $I_\tau(y_0,\dots,y_q)>C(D/\Delta)^A$.} So a proof of polynomial growth for a class of sets $K$ that bounds $I_\tau$, as in \cite{AN}, has to use more than the separation of the nodes. The proofs of (\ref{it:corners}), (\ref{it:general}) and (\ref{it:disc}) do not bound $I_\tau$; their reference points are not only nodes. The proof of (\ref{it:hit}) uses only later nodes as reference points, but it needs the geometry of the set.
+
+\textbf{The size of $I_\tau$ in the plane, and a limit of the method} (not in a paper). (1)~\emph{Let $y_0,\dots,y_q$ have mutual distances at least $\Delta$, and let $|y_j-y_0|\le D$ for all $j$. Then}
+\[
+\log I_\tau(y_0,\dots,y_q)\le C\Bigl(1+\log\frac1\tau\Bigr)\frac D\Delta\log\frac{eD}\Delta
+\]
+\emph{with an absolute constant $C$. For arbitrarily large $D/\Delta$ there are such points with $\log I_1\ge c\,D/\Delta$, $c>0$ absolute.} There is also a continuum $K_\circ$, equal to its outer boundary and with length at most $Cr$ in every disc of radius $r$, that contains such points with $\log I_1\ge c\log^2(D/\Delta)$, for arbitrarily large $D/\Delta$.
+(2)~\emph{Let $y_0,\dots,y_q$ be distinct and $u_k(z)=\prod_{j<k}(z-y_j)$. There is a continuous $h\ge0$ on $\C$ with $h(y_0)=0$ such that for every compact $K$ that contains the points}
+\[
+\begin{gathered}
+e^{-h(y_k)}|u_k(y_k)|=\max_Ke^{-h}|u_k|\quad(0\le k\le q),\\
+\max_Ke^{-h}|u_q|=|y_q-y_0|\,I_1(y_0,\dots,y_q)\,|u_q'(y_0)| .
+\end{gathered}
+\]
+So with the weight $e^{-h}$ the points are a Leja sequence, and a large $I_1$ means a large loss at its first point. In \cite{AN} and in the proof of (\ref{it:hit}) the points $x_0,\dots,x_{j-1}$ act on the later ones only through $h_j=\log\|w_j\|_K-\log|w_j|$, and only $h_j\ge0$ on $K$ and $h_j(x_j)\le\log\frac1\tau$ are used. Such a proof cannot give polynomial growth for $K_\circ$; it has to use more about the earlier points. This is a limit of the method. It says nothing about $\Lambda_n$ for sequences without a weight.
+\emph{Proof, outline.} (2)~Let $g_k$ be the minimum of $\sum_i\sum_{n_i\le j<n_{i+1}}\log|y_{n_{i+1}}-y_j|$ over all $0=n_0<n_1<\dots<n_m=k$, and $h=\max_{0\le k\le q}(\log|u_k|-g_k)$. Since $g_k\le g_i+\sum_{i\le j<k}\log|y_k-y_j|$ for $i<k$, we have $h(y_k)=\log|u_k(y_k)|-g_k$.
+(1)~\emph{Examples:} $y_0=0$, then on the circles $|z|=1,2,\dots,R$, from the inside to the outside, between $64s$ and $128s$ points on the circle $|z|=s$, in bit-reversal order. If $\zeta_0,\dots,\zeta_{2^p-1}$ are such points on the unit circle and $b$ is the binary digit sum, then $\prod_{j<m}|\zeta_m-\zeta_j|=2^{b(m)}$, and $\prod_{m\le j<2^p}|z-\zeta_j|\ge c\,2^{p-b(m)}/s$ for $|z|\ge1+\frac1s$. It follows that every circle except the last one costs at least $1$, for every choice of the $n_i$; so $\log I_1\ge R-1-\log R$. For $K_\circ$ one takes circles of radii $2^{-s}$ with small gaps, joined by a segment.
+\emph{Upper bound:} a Brownian motion from $y_0$ chooses the $n_i$: $y_{n_{i+1}}$ is the first of the points with an index larger than $n_i$ whose disc of radius $\Delta/(4q)$ it meets. Let $p_l$ be the probability that $l$ is chosen. Then the mean of the cost is at most $C(1+\log\frac1\tau+\log\frac{eD}\Delta)(1+\sum_{l<q}p_l)$. A Green energy decreases by at least $p_l^2\log q$ when the point $y_l$ is left; so $\sum_{l<q}p_l^2\log q\le C\log\frac{eD}\Delta$. Finally $q\le C(D/\Delta)^2$.
+\setcounter{enumi}{9}% the letter (i) is left out: it is used for parts of other results
+\item\label{it:crowds} \textbf{Crowds among the last points: a sufficient condition} (not in a paper). \emph{Let $K$ be uniformly perfect with $\operatorname{diam}K\le1$, let $x_j\in\Gamma=\operatorname{supp}\mu$ for all $j\ge0$, where $\mu$ is the equilibrium measure of $K$, and let $\mu$ be doubling: $\mu(B(y,2r))\le C_d\,\mu(B(y,r))$ for $y\in\Gamma$ and $0<r\le1$. Suppose that the sequence has \textup{no crowds up to $N$}: for $1\le T\le N$ every disc $B$ with centre on $\Gamma$ contains at most $A_0(1+T\mu(B))$ of the $T$ points $x_{N-T+1},\dots,x_N$. Then}
+\[
+\log\frac{\|w_N\|_K}{|w_N'(x_j)|}\le C\bigl(1+\log(N-j)\bigr)\qquad(0\le j<N),
+\]
+\emph{where $C$ depends only on $A_0$, $\tau$, $C_d$ and the constant of uniform perfectness. So $\Lambda_N\le C'N^{C'}$ for all $N$ if $A_0$ does not depend on $N$.} For instance, $\mu$ is doubling if $K$ is a quasicircle. Large holes among the last points are allowed.
+
+\emph{What the condition can do.} It is sufficient, but not necessary, and we know no new set $K$ for which it settles the question. It holds for every Leja sequence of the circle ($\tau=1$, $A_0=4$) by the structure of these sequences \cite{BCC}. But for some $\tau<1$ there is a $\tau$-Leja sequence of the circle that has, for every $m\ge1$, $2m$ consecutive points in an arc $B$ with $\mu(B)\le\frac1{2m}$, although $\Lambda_n$ grows at most polynomially there by (\ref{it:disc}). Open: does the condition hold for all Leja sequences ($\tau=1$) of a given quasicircle?
+For the set $K$ of the Main Theorem both conditions fail: its equilibrium measure is not doubling, and the last points of its Leja sequences come in crowds. Whether a doubling equilibrium measure alone implies polynomial growth is open.
+
+\emph{The chain inequality.} The proof uses an inequality for all $\tau$-Leja sequences with distinct points of every compact $K$ with $\operatorname{diam}K\le1$. Fix a number $\Theta\ge400$. Let $b<N$ and $E=\{x_{b+1},\dots,x_N\}$. A set $\emptyset\ne Q\subset E$ is \emph{isolated} if its distance from the other points of $E\cup\{x_b\}$ is at least $20\,\Theta\operatorname{diam}Q$. The maximal isolated sets form a partition of $E$. For $x$ in such a maximal set $Q$ let $\Theta\,d(x)$ be the distance of $Q$ from the other points of $E\cup\{x_b\}$.
+Let $S_Q$ and $S_Q'$ be the circles of radius $d$ and $4d$ about the point of $Q$ with the largest index. Run a planar Brownian motion from $x_b$. Each time when it goes from a circle $S_Q$ to $S_Q'$, its hitting law on $S_Q'$ has a density between $\frac35$ and $\frac53$; stop it there with probability $\frac35$, in such a way that the law of the point $V$ where it is stopped is uniform on $S_Q'$. Let $x_a$ be the centre of the circle on which $V$ lies; this defines a random index $a>b$. We have
+$\E\log|V-x|=\log|x_b-x|+L_b(x)-\gamma_b$ for all $x\in\C$, where $L_b\ge0$ is the occupation density of the motion and $\gamma_b\ge0$ is a number.
+\emph{Let $\Phi_b=\log\|w_N\|_K-\log\|w_b\|_K-\sum_{b<i<N}\log|x_b-x_i|$ and $\Phi_N=0$. Then}
+\begin{equation}\label{eq:chain}
+\Phi_b\le\log\tfrac1\tau+\tfrac52-(N-b-1)\,\gamma_b+\E\,\Phi_a+\E\Bigl[\log^+\frac{|x_a-x_b|}{4d(x_a)}\,;\,a<N\Bigr] .
+\end{equation}
+Moreover $\log(\|w_N\|_K/|w_N'(x_j)|)\le\Phi_j+\log\frac1\tau$. So this quantity is at most the mean of the sum of the costs along the chain $j\to a\to\cdots\to N$. Each jump costs a bounded amount and the logarithm in \eqref{eq:chain}; the other points cost nothing, and $\gamma_b$ is a gain.
+
+\emph{Proof, outline.} Since the law on $S_Q'$ is exactly uniform, $\E[\log|x_a-x|;x_a\ne x]\le\log|x_b-x|-\gamma_b+\P(x_a=x)(\frac52-\log4d(x))$ for $x\in E$; so \eqref{eq:chain} follows from $\log|w_a(x_a)|\ge\log\|w_a\|_K-\log\frac1\tau$.
+Now let $\mu$ be doubling. The potential of $\mu$ is constant on $\Gamma$; therefore $\gamma_b\ge\frac12\int L_b\,d\mu$ if $\Theta$ is large. Consider the jumps with $T/2<N-b\le T$. Let $r$ be the distance of $x_b$ from the points $x_i$ with $N-i\le T/2$, and $A=T\mu(B(x_b,r))$. On the way to a distance of about $r$ the gain, the sum of the numbers $(N-b)\gamma_b$, is at least $cA$. The mean number of jumps on this way is only $C((1+A)\log(2+A))^{1/2}$, because there are at most $A_0(1+A)$ points, and because at every point a Green energy decreases by at least the square of the probability of the visit. So the case of large $A$ costs nothing. For bounded $A$ the chain comes to a point $x_i$ with $N-i\le T/2$ after boundedly many jumps with probability at least $c$. Hence all jumps with $T/2<N-b\le T$ together cost $O(1)$, and there are $O(1+\log(N-j))$ values $T=2^k$.
+
+\emph{Credit.} New as far as we can tell. The change of the reference point is from \cite{AN}, random reference points and their mean cost on the line are from \cite[Section~3.1]{Po}. New are the uniform stopping near isolated groups of points, the gain $\gamma_b$, the energy bound for the number of jumps, and a condition on the last points only.
 % ROOM-B56-ITEMS (new items after (h), parts 5 and 6b of targets/leja-general-3: insert before this line)
 \end{enumerate}
 
@@ -273,7 +320,7 @@ With $L>A$ and $p\to\infty$ this violates every bound $C(D/\Delta)^A$. For $\tau
 
 \subsection*{Open questions}
 \begin{enumerate}\setlength{\itemsep}{2pt}
-\item[1.] \emph{Connected sets.} Does $\Lambda_n$ grow at most polynomially for every continuum $K\subset\C$? The simplest open cases are quasicircles, Lipschitz graphs and piecewise smooth curves with cusps. The construction of the Main Theorem does not apply to connected sets. It needs gaps of $K$ between neighbouring leaves, so that a leaf with one point is higher than its surroundings in $K$.
+\item[1.] \emph{Connected sets.} Does $\Lambda_n$ grow at most polynomially for every continuum $K\subset\C$? The simplest open cases are quasicircles, Lipschitz graphs and piecewise smooth curves with cusps. For quasicircles (\ref{it:crowds}) gives a sufficient condition. The construction of the Main Theorem does not apply to connected sets. It needs gaps of $K$ between neighbouring leaves, so that a leaf with one point is higher than its surroundings in $K$.
 \item[2.] \emph{The largest possible growth} for uniformly perfect sets $K\subset\C$. It is larger than every power of $n$ for some $K$ and infinitely many $n$, and at most $\exp(C\log^4n)$ for every $K$. The proof of the Main Theorem gives no rate, and nothing for all large $n$.
 \item[3.] \emph{A geometric condition} on uniformly perfect sets $K$ that is equivalent to polynomial growth of $\Lambda_n$.
 % ROOM-B56-OPEN (changes or additions to the open questions: insert before this line)
@@ -292,7 +339,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 
 \noindent Audit records: \texttt{targets/leja-general-2/AUDIT\_U.md} (Main Theorem and its finite version);\\
 \texttt{targets/leja-general-2/AUDIT.md} (results (\ref{it:corners}) and (\ref{it:general}));\\
-\texttt{targets/leja-general-3/AUDIT.md} (result (\ref{it:hit}));\\
+\texttt{targets/leja-general-3/AUDIT.md} (results (\ref{it:hit}) and (\ref{it:crowds}), and the second part of (\ref{it:key}));\\
 \texttt{targets/leja-complex-3/AUDIT.md} (results (\ref{it:convex}) and (\ref{it:norms}));\\
 \texttt{targets/leja-complex-2/AUDIT.md} (results (\ref{it:disc}) and (\ref{it:norms}));\\
 \texttt{targets/leja-complex/AUDIT.md} and \texttt{paper/leja-complex/} (results (\ref{it:circ}) and (\ref{it:key}));\\
@@ -308,6 +355,7 @@ Paper on (\ref{it:hit}), with complete proofs: Curated by Paata Ivanisvili, \emp
 (\texttt{paper/\allowbreak leja-graphs-cantor/\allowbreak main.pdf}, 30~pp.; paper final, passed two independent paper audits). For each of the cases (1), (2), (3) a hostile audit confirmed a proof of the constructor (for (1) and (3) with corrections, which are built in), and a blind reader proved the statement.
 In the cases (2) and (3) this was done from the statement alone (level~1). In the case (1) the blind reader proved the existence of the generator of the process at level~1, but was stuck with the main statement; after receiving the statements of the key lemmas, without proofs, the reader proved these lemmas, in a slightly different form, and the main statement (level~2).
 For polygons and polygonal arcs without branch points there is also a hostile audit and a blind reconstruction of level~1. The blind readers assumed that $x_0$, too, lies on the outer boundary; the extension to all $x_0\in K$ is from the hostile audits and is proved in the paper (Lemma~2.5). For the statements (i) and (ii) at the end of (\ref{it:hit}) see there.\\
+Not in a paper: the paragraph on points on all segments in (\ref{it:hit}), the paragraph on the size of $I_\tau$ in (\ref{it:key}), and (\ref{it:crowds}). Complete proofs: \texttt{constructor\_B5\_v2.md} and \texttt{constructor\_B6\_v2.md} in \texttt{targets/\allowbreak leja-general-3}; checks: \texttt{AUDIT.md} there, Sections 8 to 12. Every statement passed a hostile audit; the first one and the criterion in (\ref{it:crowds}) needed corrections, which are carried out. The blind readers proved all of them: the first one after they had received the statements of the key lemmas (level~2), the others from the statements alone (level~1). There are three exceptions. The bounds for $\log I_\tau$ were checked in an equivalent form; the translation into $I_\tau$ has one reader. The $\tau$-Leja sequence of the circle with crowds was found by the hostile auditor and was checked by one more reader. The remark in (\ref{it:crowds}) on the set of the Main Theorem has one reader; proof: \texttt{note\_main\_theorem\_set.md} there.\\
 Paper on (\ref{it:convex}), (\ref{it:disc}) and (\ref{it:norms}), with complete proofs: Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: the disc, convex arcs and
 general compact sets} (\texttt{paper/\allowbreak leja-plane/\allowbreak main.pdf}, 15~pp.; paper final, passed two independent paper audits).\\
 Paper on sets with doubling equilibrium measure: Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points on polygons and on sets with doubling equilibrium measure}

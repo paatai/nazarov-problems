@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+(a) rings |z| = s = 1..R, n_s = power of 2 in [64s,128s):
+R=2 N=192 (96R^2=384), min distance 0.0981 (>= 0.0312), min D(path) = 9.01 (claim >= 1.0, proof gives >= 1), Theorem 3 bound 591; h: min, h(x_0), violation, equality error = (0.0, 0.0, 1.4e-14, 8.5e-14)
+R=3 N=448 (96R^2=864), min distance 0.0736 (>= 0.0312), min D(path) = 13.87 (claim >= 1.5, proof gives >= 2), Theorem 3 bound 1026; h: min, h(x_0), violation, equality error = (0.0, 0.0, 3.6e-15, 5.1e-13)
+R=4 N=704 (96R^2=1536), min distance 0.0736 (>= 0.0312), min D(path) = 18.31 (claim >= 2.0, proof gives >= 3), Theorem 3 bound 1357; h: min, h(x_0), violation, equality error = (0.0, 0.0, 3.6e-15, 5.1e-13)
+R=5 N=1216 (96R^2=2400), min distance 0.0614 (>= 0.0312), min D(path) = 23.17 (claim >= 2.5, proof gives >= 4), Theorem 3 bound 1906; h: min, h(x_0), violation, equality error = (0.0, 0.0, 3.6e-15, 1.7e-12)
+R=6 N=1728 (96R^2=3456), min distance 0.0614 (>= 0.0312), min D(path) = 27.80 (claim >= 3.0, proof gives >= 5), Theorem 3 bound 2349; h: min, h(x_0), violation, equality error = None
+R=7 N=2240 (96R^2=4704), min distance 0.0614 (>= 0.0312), min D(path) = 32.24 (claim >= 3.5, proof gives >= 6), Theorem 3 bound 2743; h: min, h(x_0), violation, equality error = None
+(b) rings 2^-s, s = 2p..p+1, n = 2^p points each:
+p=3 N=24: min D(path) =     2.08, /p^2 = 0.231, lower bound of the proof    -5.39, min distance*N^3 = 165.3, points in K_o: True
+p=4 N=64: min D(path) =     5.55, /p^2 = 0.347, lower bound of the proof    -5.31, min distance*N^3 = 399.5, points in K_o: True
+p=5 N=160: min D(path) =    10.40, /p^2 = 0.416, lower bound of the proof    -3.84, min distance*N^3 = 784.1, points in K_o: True
+p=6 N=384: min D(path) =    16.64, /p^2 = 0.462, lower bound of the proof    -0.99, min distance*N^3 = 1356.6, points in K_o: True
+p=7 N=896: min D(path) =    24.26, /p^2 = 0.495, lower bound of the proof     3.25, min distance*N^3 = 2154.9, points in K_o: True
+p=8 N=2048: min D(path) =    33.27, /p^2 = 0.520, lower bound of the proof     8.87, min distance*N^3 = 3216.9, points in K_o: True
+p=9 N=4608: min D(path) =    43.67, /p^2 = 0.539, lower bound of the proof    15.88, min distance*N^3 = 4580.4, points in K_o: True
+Lemma 1(b): smallest value of |P_m| s/2^b(m-1) = 1.000 (claim: >= 0.068)

@@ -74,3 +74,78 @@ Polynomial growth for all uniformly perfect sets; quasicircles; Lipschitz graphs
 **Added on 30 December 2026, 06:15 PT.** Both paper auditors derived Corollary 6 and all proofs for C⁴ edges again, independently of each other (`AUDIT_paper_1.md` and `AUDIT_paper_2.md` in `paper/leja-graphs-cantor`): VALID. There is no blind reconstruction of these two parts. So the words "one reader" and "not independently checked" in Section 5, no. 3, and the second readers that Section 6 asks for are out of date. The paper is final (version 1.1, commit bd726cb61). It follows that Problem 10.3 of `paper/leja-complex` has the answer yes, and Problem 10.2 has the answer yes if the two circles lie outside each other; for two nested circles it is open.
 
 **Added on 30 December 2026, 10:09 PT.** The general question for uniformly perfect K has the answer no (`targets/leja-general-2/constructor_A2_up.md`, Theorem 12). Record: `targets/leja-general-2/AUDIT_U.md`. For connected K it is open.
+
+---
+
+# Second part (30 December 2026, PT): the texts B5 and B6 of constructor B
+
+This part changes no label and no count. Names: ell = log(1/tau); (NC) = "no crowds", see Theorem 1 of B6; I_tau = the quotient in the Key Lemma of the source.
+
+## 8. Which statement has which check
+
+**B5** (`constructor_B5.md`): sets with small gaps; the limit of all methods that use only the external field of the earlier nodes. **B6** (`constructor_B6.md`): a chain inequality for all tau-Leja sequences in the plane, and a criterion.
+
+| Statement | Hostile audit | Blind reconstruction | Sheet |
+|---|---|---|---|
+| B5, Theorem 1: nodes anywhere on a finite union of segments, loss <= C(Gamma,ell) log(1/delta), constants independent of gaps in K | VALID WITH FIXES (repairs of `constructor_B2.md`, one line on bounded faces) | PROVED at **level 2**: the reader received the statements of the key lemmas (`blind_level2_B5.md`); the proof does not use `constructor_B2.md`. The reduction of the second half (uniformly perfect K, the example K_delta) is level 1 | (b), paragraph "Points on all segments, small gaps" |
+| B5, Theorem 2(a), (b): weighted sequences with loss exp(-c N^{1/2}) in a disc, exp(-c log^2 N) on an Ahlfors regular continuum | VALID | PROVED, level 1; simpler points for (a) (N <= 8R^2+1, distances >= 1/4) | (h), second part |
+| B5, Theorem 3: every greedy chain in the plane loses at most C(A)(1+ell) m^{1/2} log m | VALID | PROVED, level 1 | (h), second part, in terms of I_tau |
+| B5, Proposition 4: bounded stage increments give the polynomial bound | VALID | PROVED, level 1 | not on the sheet |
+| B6, Theorem 1: uniformly perfect K, doubling equilibrium measure and (NC) give the polynomial bound | VALID WITH FIXES; one real gap in Lemma 5(i), closed by another definition of a "long step" | PROVED, level 1, with another argument (discs of radius about rho_T, excursions); that proof does not have the gap | (j) |
+| B6, Theorem 2: chain inequality with the gain (N-b-1) gamma_b, no hypothesis on K or on the sequence | VALID | PROVED, level 1; the lemma on the landing point in a stronger form. Remark of the reader: as a mere statement of existence this lemma is weak, so the inequality has to be read with the construction | (j), with the construction |
+| B6, Proposition 3: (NC) for the circle, tau = 1, A_0 = 4 | VALID | PROVED, level 1 | (j) |
+
+Found during the checks:
+
+| Statement | Written by | Other readers |
+|---|---|---|
+| Proposition X: for some tau_0 < 1 a tau_0-Leja sequence of the circle with 2q consecutive nodes in an arc of measure <= 1/(2q), for every q (`audit_hostile_B6.md`, 7.1 to 7.5) | hostile auditor | the integrator read the proof line by line and tested the construction for q = 1, 2, 3 with an own program (`code_integrator/check_prop_X.py`). No error found |
+| Proposition Y: for tau = 1 the constant in (NC) is not controlled by the doubling constant and the constant of uniform perfectness (same report, 7.7), and the quantitative form 7.8 | hostile auditor | none |
+| Blockwise form of Theorem 1 of B6 (R1), and polynomial constants in place of Lemma 6 (R2) | hostile auditor | R1: integrator. R2: none (read, not checked) |
+| Section 7 of `constructor_B5_v2.md`: Theorems 2 and 3 of B5 in terms of I_tau; for separated points of the plane log I_tau <= C(1+ell)(D/Delta) log(eD/Delta), and log I_1 >= c D/Delta occurs | integrator | none. The statements for weights and chains are checked, the translation is not. Test: `code_integrator/i_tau_size.py` (log I_1 about D/Delta for up to 2392 points) |
+
+## 9. Files of the second part
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_B5.md` | 9d8ac50042abfcac0ed6fd4baf1af0a5 | audited text, unchanged |
+| `constructor_B5_v2.md` | 0418bc3c9c7a1ae9a5c394c7f1fec732 | version 2 with all corrections, without the unchecked parts; new Section 7 |
+| `constructor_B6.md` | b4b566b435a406bfebe606c769f2b6b5 | audited text (its second version), unchanged |
+| `constructor_B6_v2.md` | ab640d5e3d01d0012b7c63f1b586422a | version 2 with all corrections |
+| `blind_statements_B5.md`, `blind_level2_B5.md`, `blind_statements_B6.md` | c0942314..., 13ab11ed..., 65cc4fff... | what the blind readers received |
+| `audit_hostile_B5.md`, `audit_hostile_B6.md` | 1df17c10..., 7a9792a9... | hostile audits |
+| `blind_reconstruction_B5.md`, `blind_reconstruction_B6.md` | 02ad0acf..., e7813933... | blind reconstructions |
+| `code_B/` (gap_test, qstar_rings, ring64, ring_lemma, tails, chain_test, chain_jumps) | - | programs of the constructor (evidence only) |
+| `code_audit_B5/`, `code_blind_B5/` | - | programs of the hostile auditor and of the blind reader for B5. The programs of the auditor of B6 were not handed over |
+| `code_integrator/` | - | check_prop_X, i_tau_size, with output (evidence only) |
+
+A first version of the text B6 (md5 d698b2ec52551a4292dade40ff495d97, with a second hypothesis on holes) was replaced by the constructor before it was reported. The blind reader proved its statement, too (appendix of the report).
+
+## 10. Points of the hostile audits and where they are carried out
+
+| Point | Carried out |
+|---|---|
+| B5, Fix 1 (three local repairs of `constructor_B2.md`), Fix 2 (Lemma 5(g), bounded faces) | version 2, end of Section 3. The printed proof in `paper/leja-graphs-cantor` has the three repairs of Fix 1 already |
+| B5, Fix 3 (status lines) | version 2, head, ledger, Section 3 |
+| B5, Fixes 4, 5, 6 (h is continuous; sequences are finite; finite energies; the example K_delta) | version 2, after Theorem 2, 4.1, Section 5, Section 3 |
+| B6, Issue 1 (the motion can leave B(Z,R*) without landing and come back) | version 2, definition of a long step in Lemma 5 and the text on the energy; Section 9, no. 1 |
+| B6, Issues 2a, 2b, 3, 4 | version 2, Lemma 5(i), Lemma 4, (H) |
+| B6, Issue 5 (a segment is not an example of a uniform complement) | version 2, Section 1; the sheet names only quasicircles |
+| B6, Issue 6 (dependence on A_0), R1, R2 | version 2, 5.2 |
+| B6, Issue 7 (what (NC) can do) | version 2, head, Section 1 "Meaning", Section 8; sheet (j), "What the condition can do" |
+
+## 11. Not checked, and left out in the versions 2
+
+B5: Sections 6.2 to 6.4 (attempts for quasicircles; nested rings in a reduced model), 7, 8, 11, and the programs that belong to them (well4.c, well6.c, anneal_k.c). B6: Section 8, items 2 and 3 (disconnected sets in a reduced model; how crowds could be controlled), Section 10, and two_comp.c, two_crowd.c. These parts are sketches and heuristics. Do not quote them. Exact Leja sequences of two circles do not show the effect of the reduced model in B6 (hostile report on B6, Section 4).
+The version of B5, Theorem 1, for C^4 arcs (circle with a gap) was checked less carefully and has no blind reconstruction.
+
+## 12. What the second part says about the problem
+
+- *New positive statement:* for compact subsets of finite unions of segments the nodes may lie on all segments, and the constants do not see gaps in K.
+- *Why the method stops:* the proofs that use the earlier nodes only through h_j = log max|w_j| - log|w_j| >= 0 on K and h_j(x_j) <= ell cannot give the polynomial bound for the continuum K_o of Theorem 2(b). For separated points of the plane the quotient I_tau can be as large as exp(c D/Delta), and never larger than exp(C(1+ell)(D/Delta) log(eD/Delta)).
+- *A tool:* the chain inequality. It holds for all tau-Leja sequences, loses O(1) and a logarithm for each jump, and has a gain from holes.
+- *A criterion:* under a doubling equilibrium measure, for instance on quasicircles, "no crowds" implies polynomial growth. It is sufficient, not necessary, and settles no new set K. For quasicircles and tau = 1 it is open whether it always holds. An improvement would need a version on average over the dyadic lengths of the tail, with an almost linear dependence on A_0 (hostile report on B6, 7.8).
+- This part does not decide for which other sets K the growth is polynomial.
+- *Relation to the counterexample of the same day.* For general uniformly perfect sets polynomial growth is false (`../leja-general-2/AUDIT_U.md`, Theorem 12; published at 10:05 PT). So "Polynomial growth for all uniformly perfect sets" in Section 6 is answered: no. The set there has no doubling equilibrium measure, and the last points of its Leja sequences come in crowds; so there is no contradiction to Theorem 1 of B6, and the two conditions cannot both be dropped there. Proof: `note_main_theorem_set.md` (one reader). The texts B5 and B6 were written before the counterexample was known to their author; their remarks on the general case, and those in the reports, ("open", "the reduced model supports the polynomial bound" in B5, Sections 6.4 and 7) are superseded.
+
+**Integrator (third reader):** read both texts and the four reports completely; no error found beyond the points in Section 10. Not contained in a paper.

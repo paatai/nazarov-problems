@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+(A) minimum over all paths of D, divided by log(1/delta), for chains on Gamma with an arbitrary external field; x_0 on the inner edge I; equilibrium points in van der Corput order
+n=32: outer only 2.99/3.6 = 0.823, outer, then inner -2.21/6.9 = -0.322, inner, then outer 2.39/6.9 = 0.348, dyadic layers -2.21/6.9 = -0.322
+n=64: outer only 3.78/4.7 = 0.810, outer, then inner -3.21/8.3 = -0.388, inner, then outer 1.99/8.3 = 0.241, dyadic layers -3.21/8.3 = -0.388
+n=128: outer only 4.50/5.7 = 0.789, outer, then inner -4.76/9.7 = -0.493, inner, then outer 1.09/9.7 = 0.112, dyadic layers -4.76/9.7 = -0.493
+n=256: outer only 5.18/6.7 = 0.767, outer, then inner -6.61/11.0 = -0.599, inner, then outer -0.10/11.0 = -0.009, dyadic layers -6.61/11.0 = -0.599
+n=512: outer only 5.80/7.8 = 0.745, outer, then inner -10.24/12.4 = -0.824, inner, then outer -3.10/12.4 = -0.249, dyadic layers -10.24/12.4 = -0.824
+n=1024: outer only 6.09/8.8 = 0.689, outer, then inner -17.81/13.8 = -1.289, inner, then outer -10.39/13.8 = -0.752, dyadic layers -17.81/13.8 = -1.289
+n=2048: outer only 5.58/9.9 = 0.566, outer, then inner -32.73/15.2 = -2.153, inner, then outer -25.81/15.2 = -1.698, dyadic layers -32.82/15.2 = -2.159
+    sparse shells: m points of I (random places) at distances ~ 2^-s from x_0, s = S..1, inner shells first; best of 200 random choices of D/log(1/delta):
+    m=1: S=5: -0.080, S=10: 0.017, S=20: 0.029, S=40: 0.001
+    m=2: S=5: -0.219, S=10: -0.300, S=20: -0.809, S=40: -1.138
+    m=3: S=5: -0.867, S=10: -1.541, S=20: -1.983, S=40: -2.535
+    m=4: S=5: -1.821, S=10: -2.554, S=20: -3.834, S=40: -4.215
+    the same with full rings in the plane, 2^p points on |z| = 2^-s, s = 2p..p+1 (Theorem 2(b)): D/log(1/delta) = 0.03 (p=3), 0.44 (p=4), 0.81 (p=5), 1.18 (p=6), 1.53 (p=7), 1.88 (p=8), 2.22 (p=9)
+(B) max over j and all n <= N of D(j,n)/log n and of log(||w_n||/|w_n'(x_j)|)/log n, N = 300, tau-Leja sequences on K_delta = square without a gap + I
+gap 0.3: max: 0.50/0.50 (inner nodes 3);  random: 0.66/0.66 (inner nodes 3);  gap: 0.55/0.74 (inner nodes 2);  near x_0: 1.41/1.41 (inner nodes 5);  inner: 0.44/0.44 (inner nodes 5)
+gap 0.03: max: 0.52/0.52 (inner nodes 2);  random: 0.93/0.93 (inner nodes 2);  gap: 0.58/0.91 (inner nodes 0);  near x_0: 1.28/1.28 (inner nodes 4);  inner: 0.55/0.55 (inner nodes 3)
+gap 0.003: max: 0.52/0.52 (inner nodes 2);  random: 0.74/0.74 (inner nodes 1);  gap: 0.79/0.79 (inner nodes 0);  near x_0: 1.28/1.28 (inner nodes 4);  inner: 0.53/0.53 (inner nodes 3)
+gap 0.0003: max: 0.54/0.54 (inner nodes 2);  random: 0.87/0.87 (inner nodes 1);  gap: 0.66/0.74 (inner nodes 0);  near x_0: 1.28/1.28 (inner nodes 4);  inner: 0.55/0.55 (inner nodes 3)
