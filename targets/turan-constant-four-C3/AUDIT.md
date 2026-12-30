@@ -40,7 +40,7 @@ The form of Theorem 4 without changes of the list and without the property (P) i
 
 ## The sheet
 
-N129, Section 3.2, item (b) (Theorem 5); Section 3.3, item (k) (Theorem 4 with F1, together with Theorem T for small sets). No paper yet.
+N129, Section 3.2, item (b) (Theorem 5); Section 3.3, item (k) (Theorem 4 with F1, together with Theorem T for small sets). Paper: `paper/turan-canonical-mean`, version 1.0, final (Theorem 5: Section 7; Lemma 2, Theorems 3 and 4: Section 8); both paper auditors have derived these proofs.
 
 ## Recorded
 

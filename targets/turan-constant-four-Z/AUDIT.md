@@ -39,7 +39,7 @@ No step had to be changed. The hostile report covers also the second version of 
 
 ## The sheet
 
-The sheet N129 of 06:34 PT printed Theorem Z with 1/200, which both checks cover. Now item (a) of Section 3.2 is Theorem T (`../turan-constant-four-T`): constant 4 without a factor for |E| ≤ δ₀|I|. From the present target the sheet uses the key lemma and the removal step (Section 3.5, short proofs). Theorem Z itself, with the gain for the part of the list outside m_*, is only in this folder. No paper yet.
+The sheet N129 of 06:34 PT printed Theorem Z with 1/200, which both checks cover. Now item (a) of Section 3.2 is Theorem T (`../turan-constant-four-T`): constant 4 without a factor for |E| ≤ δ₀|I|. From the present target the sheet uses the key lemma and the removal step (Section 3.5, short proofs). Theorem Z itself, with the gain for the part of the list outside m_*, is in this folder and, with the gain 1/100, in Remark 6.7 of `paper/turan-canonical-mean` (version 1.0, final; the key lemma is Lemma 2.3 there, the removal step Proposition 3.4).
 
 `code_constructor/`, `code_audit/`, `code_blind/`: the programs of the three readers; numerical tests, no part of a proof.
 

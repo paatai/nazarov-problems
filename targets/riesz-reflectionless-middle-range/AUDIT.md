@@ -92,3 +92,7 @@ Text R10 ready: 10:20. Hostile audit: 10:37 to 11:20. Blind reconstruction of Th
 ## Status
 
 N052 and N047: `partial`, unchanged. Part II of this record (all s with 1 < s ≤ 7/5 in ℝ³, text R11) follows when its checks are finished.
+
+## Recorded (Part I)
+
+30 December 2026, 11:50 PT. Published in commit 0cd3f8770 (11:47 PT). Entered: `problems.yaml` (N052, N047; the targets of both entries are unchanged), `catalog/openness/B_riesz.md` (P092-Q2, P118-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N052 and N047 stay **partial**; no count changed.

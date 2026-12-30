@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # N125: the stable non-vanishing hypothesis for HCIZ integrals — obstruction note (constructor A)
 
+**Update, 30 December 2026: (H) is proved.** Theorem Q of `../turan-constant-four-T` (hostile audit VALID; blind reconstruction PROVED, with another proof) is Theorem 4.1 of `paper/turan-canonical-mean` (final, two paper audits): a sum of n exponentials with complex frequencies of modulus at most σ has at most n−1 zeros in every open disc of radius κ(n−1)/σ, κ > 0 absolute. The proof does not use the cumulant bound of Section 3 below; it uses the Borel transform, Laplace's method and the logarithmic convexity of domains of power series. The rest of this note is the state of 22 December.
+
 Written 00:40–01:20 PT, 22 December 2026. **Outcome: no theorem; no counterexample.** This note records what was checked, why the
 methods of `targets/halasz-gap-inequality/` (gap inequality, interpolation at Chebyshev points) and of `targets/turan-small-sets/`
 (vector zero-counting lemma) do not give the hypothesis, the smallest missing lemma, and numerical evidence.

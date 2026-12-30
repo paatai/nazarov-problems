@@ -40,7 +40,7 @@ New as far as the hostile auditor and the integrator could see (short searches, 
 
 ## The sheet
 
-N129, Section 3.3: item (f), and the last sentence of the theorem (additional frequencies). No paper yet.
+N129, Section 3.3: item (f), and the last sentence of the theorem (additional frequencies). Paper: Section 11 of `paper/turan-measurable-progressions`, version 2, final.
 
 ## Recorded
 

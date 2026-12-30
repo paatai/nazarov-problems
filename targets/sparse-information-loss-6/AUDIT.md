@@ -61,21 +61,21 @@ No fatal issue, nothing "to be fixed". The six remarks:
 |---|---|---|
 | 1 | B2, m = 4: the condition can be made exact | `constructor_B2.md`, Corollary 1(ii) and Section 4; paper, Corollary 2 and Section 6.2; sheet, Theorem 13(d) |
 | 2 | B2: ε_m does not occur in 𝔢, so the bounds differ outside of the condition | `constructor_B2.md`, Theorem 4(a), Corollary 1(iii); paper, Corollary 2; sheet |
-| 3 | B3, Theorem 5(d): "computer-assisted" belongs into the statement | `constructor_B3.md`; paper: only in Remark 5.6 (to be put into Theorem 3(c) with the next version); sheet, Theorem 13(e) |
+| 3 | B3, Theorem 5(d): "computer-assisted" belongs into the statement | `constructor_B3.md`; paper, Theorem 3(c), Corollary 4(c) and Remark 5.6; sheet, Theorem 13(e) |
 | 4 | A6, Lemma 4: the certificate is the corrected one | `constructor_A6.md`, Lemma 4 |
 | 5 | A4, Section 9: remark on n = 4, 5, 7 not reliable | `erratum_A4.md`; `constructor_A6.md`, Section 5 |
 | 6 | credit: Lerner, arXiv:1910.07245, Lemma 2.4 (m = 1). *The integrator read the statement at the source* | `constructor_A5.md`, `constructor_A6.md`, `erratum_A4.md`; sheet, credit paragraph and list of references |
 
 ## What the integrator has checked
 
-* **Different weights.** The proofs of the blind reader were derived again line by line while the paper was written. No gap was found. The exponents were tested in exact arithmetic for 6000 random exponent vectors and all index sets (`code_integrator/exponents.py`): e(I) ≥ 𝔢, κ(I) ≥ 𝔫, the equivalences for m = 2, 3, 4 and all m ≥ 5, and the table for p_1 = … = p_m = p′.
+* **Different weights.** The proofs of the blind reader were derived again line by line while the paper was written. No gap was found. Both paper auditors derived them again, too: VALID. The exponents were tested in exact arithmetic for 6000 random exponent vectors and all index sets (`code_integrator/exponents.py`): e(I) ≥ 𝔢, κ(I) ≥ 𝔫, the equivalences for m = 2, 3, 4 and all m ≥ 5, and the table for p_1 = … = p_m = p′.
 * **A6, A4.** The constructor's program for the certificate of A6 and the auditor's programs for A4 and A6 were run once more on another machine, with the result "verified" (`code_integrator/certificates.log`). The texts A4, A5 and A6 were *not* derived again by the integrator.
 * **Not checked:** the errata program (not received).
 
 ## Where the results are recorded
 
 * Sheet N028: short items for B2, B3 and A5 (pairs in the integration package; group "now"). For A4 and A6 a second group of pairs is ready; it may be used only when a blind reconstruction of **both** texts says PROVED.
-* Paper: B2 and B3 are in `paper/sparse-information-loss-different-weights-2` ("Part II", draft, two paper audits pending). The existing papers are not changed. A5 is in no paper; if A4 and A6 are confirmed, A4–A6 together are material for a separate paper on L log L theorems in higher dimensions.
+* Paper: B2 and B3 are in `paper/sparse-information-loss-different-weights-2` ("Part II", 15 pages, final, passed two independent paper audits on 30 December 2026). The existing papers are not changed. A5 is in no paper; if A4 and A6 are confirmed, A4–A6 together are material for a separate paper on L log L theorems in higher dimensions.
 
 ## Recorded
 

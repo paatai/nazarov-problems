@@ -76,6 +76,10 @@ Proposed: **partial**, unchanged. Questions (a), (b), (c) are open.
 
 *(Note of 30 December 2026, 10:06 PT: the question of critical dense chains in Section 9 of `constructor_B.md` is answered for exceptional sets without clusters: such chains do not exist if the pieces have mutual distances at least M^{−ε(K)}. For these sets the loss does not add up over the dyadic scales. `../one-sided-distribution-5/AUDIT.md`.)*
 
+*(Second note of 30 December 2026, 11:20 PT: clusters are harmless, too, except at critical distances, δM < |x||x−y| < M³. For all large M critical chains must have such pairs with |x| ≥ exp(M^t), for every t < 1/2. Same file, Section 8.)*
+
+*(Third note of 30 December 2026, 11:37 PT: critical pairs at few scales are harmless, too. For all large M critical chains must have critical pairs at no less than M^s different dyadic scales, for every s < 1/4. Same file, Section 9.)*
+
 Written by the integrator, 30 December 2026, 01:08 PT.
 
 ## 9. Second hostile audit and second blind reconstruction (added 30 December 2026, 03:58 PT)

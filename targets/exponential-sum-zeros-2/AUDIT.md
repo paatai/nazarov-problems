@@ -55,7 +55,7 @@ Curated by Paata Ivanisvili
 - The tools are classical. The use of two radii, one for the frequencies and one for the zeros, was not found in the literature.
 
 ## 5. What stays open
-Nothing of Problem 1. Not claimed: the best constant, and the stronger hypothesis (H): at most n−1 zeros in every disc of radius εn (stable non-vanishing of the HCIZ integral; see `targets/hciz-stable-nonvanishing/NOTE.md`).
+Nothing of Problem 1. Not claimed: the best constant, and the stronger hypothesis (H): at most n−1 zeros in every disc of radius εn (stable non-vanishing of the HCIZ integral; see `targets/hciz-stable-nonvanishing/NOTE.md`). **Since 30 December 2026 (H) is proved:** `../turan-constant-four-T`, Theorem Q, and `paper/turan-canonical-mean`, Theorem 4.1.
 
 ## 6. Papers and older texts
 - `paper/exponential-polynomial-zeros` (draft 1, 05:52 PT) contains the theorem and its consequences.

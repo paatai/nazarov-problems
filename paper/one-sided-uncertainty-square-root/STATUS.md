@@ -16,7 +16,7 @@ Version 1.0, 30 December 2026, 01:49 PT. "A one-sided uncertainty principle for 
 
 Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, no overfull boxes.
 
-*Later result (30 December 2026, 10:06 PT; not in the paper):* for exceptional sets whose far parts have no clusters and little mass in long intervals the product (1+A)(1+B) is at least M/log⁵M in place of c·log²M (sheet N130, Theorem I; `targets/one-sided-distribution-5/AUDIT.md`). For general sets log²M is still the best bound.
+*Later result (30 December 2026, 10:06 PT; not in the paper):* for exceptional sets whose far parts have no clusters and little mass in long intervals the product (1+A)(1+B) is at least M/log⁵M in place of c·log²M (sheet N130, Theorem I; `targets/one-sided-distribution-5/AUDIT.md`). For general sets log²M is still the best bound. *(Addition, 11:20 PT: clusters are allowed, except at critical distances, δM < |x||x−y| < M³; sheet N130, Theorem K and Corollary M.)* *(Addition, 11:37 PT: critical distances are allowed at a number of scales that is a small power of M; sheet N130, Theorem Q and Corollary R.)*
 
 ## Fixes (exact texts in `REVISIONS.md`)
 

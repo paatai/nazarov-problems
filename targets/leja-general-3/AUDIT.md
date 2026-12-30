@@ -208,3 +208,7 @@ From the second part the paper contains Theorems 2 and 3 of B5 and their form fo
 - Open: whether the factor log(1/delta_n) is needed; connected sets.
 
 **Integrator (third reader):** read the text and both reports completely and derived every step again when writing the paper; no error found.
+
+## Recorded (third part)
+
+30 December 2026, 11:41 PT. Published in commit 1eafa9aae (11:32 PT). Entered: `problems.yaml` (N162; its target stays `leja-general-2`, and its date stays the time of the solution), `catalog/openness/E2_approx_fourier.md` (P129-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, one dated sentence in `../leja-general-2/AUDIT_U.md` and in `../leja-general-2/AUDIT.md`. N162 stays **solved**, the answer is no; no count changed.

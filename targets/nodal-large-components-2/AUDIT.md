@@ -123,3 +123,7 @@ Short searches by the constructor and by both hostile auditors (30 December 2026
 ## 8. Times (Pacific time, 30 December 2026)
 
 Constructor: Parts A to C frozen at 03:50, Parts D to G in the morning, errata before 09:00. Hostile audits: ABC 09:01 to 09:43; DEFG 09:02 to 09:41. Blind readers: DEFG 09:02 to 09:52; ABC 09:02 to 10:55, corrected for odd n at 11:03. Integration: 10:09 to 11:21 (paper I 10:29, paper II 11:06).
+
+## 9. Recorded
+
+30 December 2026, 11:41 PT. Published in commit cf9640b52 (11:31 PT). Entered: `problems.yaml` (N091, its target is this folder now; N096, N088, N225 with their old targets), `catalog/openness/C2_nodal.md` (P067-Q18, P127-Q1, P040-Q2 / P067-Q16), `catalog/openness/ATT_attributed.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. All four problems stay **partial**; no count changed.

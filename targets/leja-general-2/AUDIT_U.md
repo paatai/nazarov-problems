@@ -27,7 +27,7 @@ Three readers who had taken no part in the work voted on the status (30 December
 ## What stays open
 
 1. Polynomial growth for connected sets, for instance for quasicircles, Lipschitz graphs and curves with cusps.
-2. The largest growth for uniformly perfect plane sets: between "faster than every power for infinitely many n" and exp(C log^4 n). Theorem 12 gives no rate and says nothing about all n.
+2. The largest growth for uniformly perfect plane sets: between "faster than every power for infinitely many n" and exp(C log^4 n). Theorem 12 gives no rate and says nothing about all n. (Note of 30 December 2026, 11:32 PT: the upper bound is exp(C log^3 n loglog n) now, `../leja-general-3/AUDIT.md`, third part. This gap is a question of our own, not of the source.)
 3. A geometric condition on K that is equivalent to polynomial growth.
 4. Whether some tau-quasi Leja sequence, tau < 1, of the set of Theorem 12 has polynomial growth.
 

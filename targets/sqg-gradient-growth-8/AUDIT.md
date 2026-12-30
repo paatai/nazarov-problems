@@ -83,3 +83,5 @@ He read the audited text, both reports, both proofs of Theorems B and D, and Lem
 ## Recorded
 
 30 December 2026, 09:45 PT. Published in commit 58a752daf (09:37 PT). Entered: `problems.yaml` (N165; its target stays `sqg-gradient-growth-7`, because the bound for G comes from there), `catalog/openness/F_operators_pde.md` (P039-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in `paper/sqg-gradient-growth-2` (Remark 8.1) and `targets/sqg-gradient-growth-7/INTEGRATION.md`. N165 stays **partial**, literature status PARTIALLY SOLVED; no count changed.
+
+Theorem H for every β < 1 (`AUDIT_Hplus.md`): published in commit 62cf844aa (11:37 PT), entered at 11:41 PT in `problems.yaml` (N165, one passage), `catalog/openness/F_operators_pde.md` (P039-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. No new bound for G; no label and no count changed.

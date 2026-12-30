@@ -31,7 +31,7 @@ In B Theorem 1 of `two-weight-general-kernels/constructor_S.md` (matrix measures
 
 *Paper audits* (30 December, 08:45–09:28 PT): `AUDIT_paper_1.md` and `AUDIT_paper_2.md` in `paper/two-weight-indicator-tests`, both ACCEPT WITH FIXES, no fatal or major issue; every step of every proof was derived again. The paper is final (version 1.0).
 
-*Second paper* (paper II, `paper/two-weight-doubling-cotlar-sadosky`: B2 and CS). Draft; the two paper audits are not finished. The integrator derived again all steps of B2 and CS, of R2, and of both parts about the operators R_jR_k (09:50–10:20 PT); no error found.
+*Second paper* (paper II, `paper/two-weight-doubling-cotlar-sadosky`: B2 and CS). Final since 11:37 PT on 30 December 2026 (version 1.0; two independent paper audits, ACCEPT WITH FIXES each). The integrator derived again all steps of B2 and CS, of R2, and of both parts about the operators R_jR_k (09:50–10:20 PT); no error found.
 
 ## Fixes and where they are carried out
 | Item | Class | Paper | Sheet |
@@ -99,3 +99,5 @@ Not decided here. `QUESTION.md` compares the printed questions with the results.
 ## Recorded
 
 30 December 2026, 10:59 PT. Published in commit 5e4da5c36 (10:42 PT). Entered: `problems.yaml` (N017; its target is this folder now), `catalog/openness/A1_bellman.md` (P043-Q1, P077-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N017 stays **partial**, literature status PARTIALLY SOLVED; no count changed.
+
+Added at 11:41 PT: the second paper is final since commit c515c254e (11:37 PT). Two phrases on the condition of Cotlar and Sadosky are corrected on the sheet, in `problems.yaml` and, with a date, in `catalog/openness/A1_bellman.md`: the symbol must not be constant, and the Haar multipliers are those with coefficients ±1 whose signs change infinitely often at almost every point.

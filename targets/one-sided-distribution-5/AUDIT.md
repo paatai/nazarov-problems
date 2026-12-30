@@ -206,3 +206,7 @@ New as far as we can tell. The short searches of the auditor for the first three
 
 In the reports the texts are called `n130_C4_audit_version.md` and `n130_C5_audit_version.md`, and [3A] is `../one-sided-distribution-3/constructor_A.md`. [BR1], [BR2], [BR3], [BR4] are `blind_reconstruction_1.md` to `blind_reconstruction_4.md`. No programs were left by the readers (the auditor made a random test of the bookkeeping in Theorem Q and of two estimates of harmonic measure; they are described in his report).
 Paper: one paper for the third, the fourth and the fifth text is planned (decision of the coordinator); nothing is published yet.
+
+## Recorded (third, fourth and fifth text)
+
+30 December 2026, 11:41 PT. The third text (Section 8) was published in commit b7457d953 (11:20 PT), the fourth and the fifth text (Section 9) in commit 7d1c342ae (11:37 PT). Entered: `problems.yaml` (N130; its target stays `one-sided-distribution-4B`), `catalog/openness/E1_uncertainty.md` (P004-Q6, two lines), `catalog/recheck/LOG.md` and `PROGRESS.md` (two entries each), `STATE.md`, and dated notes in `../one-sided-distribution-4B/AUDIT.md` and `paper/one-sided-uncertainty-square-root/STATUS.md`. N130 stays **partial**, literature status STILL OPEN; no count changed.

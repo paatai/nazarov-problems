@@ -51,7 +51,7 @@ The pairs {5j, 5j+ε} with |I| = 1 were on the list of open examples of the thir
 
 ## Sheet and paper
 
-Sheet N129: Section 3.3, item (j); Section 3.4; Section 3.5 (table and short proofs). Paper: Section 12 of `paper/turan-measurable-progressions`, version 2 (draft, not yet in the repository; two paper audits are running): S1 with multiplicities, S2, S3, S4. S5 and S6 are tools for a proof in the middle range; they are not used in a paper.
+Sheet N129: Section 3.3, item (j); Section 3.4; Section 3.5 (table and short proofs). Paper: Section 12 of `paper/turan-measurable-progressions`, version 2.1 (draft, not yet in the repository; no paper auditor has read this section): S1 with multiplicities, S2, S3, S4. S5 and S6 are tools for a proof in the middle range; they are not used in a paper.
 
 ## Recorded
 

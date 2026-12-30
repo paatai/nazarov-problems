@@ -34,16 +34,16 @@ No step had to be changed. The blind reader took two facts from the sheet withou
 
 ## Credits added by the integrator
 
-*Theorem Q.* **As a statement it is not new.** By the formula of Harish-Chandra, Itzykson and Zuber it is equivalent to the non-vanishing of ∫_{U(N)} exp(zN tr(AUBU*)) dU for |z| ≤ ε, all N and all A, B with eigenvalues of modulus at most 1. This is Theorem 1.2 in a preprint of J. Novak, arXiv:2203.10746 (2022), which supersedes arXiv:2006.04304 (Corollary 4.5 there, for large N). We did not check his proof; the two proofs in this folder do not use it. For discs of radius c/σ "at most m zeros" is classical: Tijdeman (Indag. Math. 33 (1971), 1–7, Theorem 2), Hayman (Pacific J. Math. 44 (1973), 117–137, Theorem 7: radius 0.025/σ; read in the original), Voorhoeve (1/(8σ), as quoted by van der Poorten, L'Enseignement Math. 23 (1977)). The sheet names Novak, Hayman and Tijdeman.
+*Theorem Q.* **Corrected on 30 December 2026 after the paper audits:** Theorem Q answers the question that `paper/exponential-polynomial-zeros` (Section 4.1) and the sheet N125 called open (hypothesis (H), see `../hciz-stable-nonvanishing/NOTE.md`). By the formula of Harish-Chandra, Itzykson and Zuber it is equivalent to the non-vanishing of ∫_{U(N)} exp(zN tr(AUBU*)) dU for |z| ≤ ε, all N and all A, B with eigenvalues of modulus at most 1. This is Theorem 1.2 in a preprint of J. Novak, arXiv:2203.10746 (2022), which supersedes arXiv:2006.04304 (Corollary 4.5 there, for large N). The bounds that his proof needs are proved there for the Taylor coefficients of order at most N (Theorem 4.9); for larger orders a mechanism is described (Section 4.7), and we could not complete this step. The two proofs in this folder do not use it. For discs of radius c/σ "at most m zeros" is classical: Tijdeman (Indag. Math. 33 (1971), 1–7, Theorem 2), Hayman (Pacific J. Math. 44 (1973), 117–137, Theorem 7: radius 0.025/σ; read in the original), Voorhoeve (1/(8σ), as quoted by van der Poorten, L'Enseignement Math. 23 (1977)). The sheet names Novak, Hayman and Tijdeman.
 *Theorems S and T.* The proof of Theorem S follows constructor C's proof for small gaps (`../turan-constant-four-C2/constructor_C2b.md`, Section C) with the disc of Theorem Q in place of a strip. The canonical measure is from the same line. We found neither theorem in the literature.
 
 ## What is left: `consequence.md`
 
-The integrator's theorem on the open range (Theorem R). It corrects the first formulation of this consequence in two points: K in place of 3, and the canonical mean, or blocks, in place of the supremum. It has one reader so far, the integrator, and was not part of the two checks.
+The integrator's theorem on the open range (Theorem R). It corrects the first formulation of this consequence in two points: K in place of 3, and the canonical mean, or blocks, in place of the supremum. It was not part of the two checks. It is Theorem 1.4 of `paper/turan-canonical-mean`; both paper auditors have derived it.
 
 ## The sheet
 
-N129, Section 3.2, item (a) for small sets; Section 3.3, item (d); Section 3.4 (what is still open; its last two sentences use `consequence.md`); short proofs in Section 3.5. No paper yet. `code_constructor/`, `code_audit/`, `code_integration/`: programs, no part of a proof.
+N129, Section 3.2, item (a) for small sets; Section 3.3, item (d); Section 3.4 (what is still open; its last two sentences use `consequence.md`); short proofs in Section 3.5. Paper: `paper/turan-canonical-mean`, version 1.0, final (Theorem Q: Section 4; Theorem S: Section 5; Theorem T: Section 6, by a third proof; Theorem R: Section 9). `code_constructor/`, `code_audit/`, `code_integration/`: programs, no part of a proof.
 
 ## Recorded
 
