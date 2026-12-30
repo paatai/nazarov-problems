@@ -1,0 +1,554 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Turan's lemma for measurable sets: dense sets and widely spread frequencies},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HL}{H_\Lambda}
+\newcommand{\cP}{\mathcal{P}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator*{\essinf}{ess\,inf}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+
+\begin{document}
+
+\title[Tur\'an's lemma: dense sets and spread frequencies]{Tur\'an's lemma for measurable sets:\\ dense sets and widely spread frequencies}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 42A05, 26D05; Secondary 30C15, 41A17}
+\keywords{Tur\'an's lemma, exponential sums, Remez inequality, thick sets}
+
+\begin{abstract}
+Let $p$ be a sum of $n$ exponentials with real frequencies, and let $E$ be a measurable subset of an interval $I$. By a theorem of Nazarov, $\sup_I|p|\le(A|I|/|E|)^{n-1}\sup_E|p|$ with an absolute constant $A$. It is not known whether $A$ can be replaced by $4$, up to a factor $e^{o(n)}$. We prove this in three cases. (1) The set $E$ has relative density at least $\theta|E|/|I|$, with a fixed $\theta>\frac12$, in all subintervals of $I$ of length at least $r|I|$. Here $r>0$ is small and depends on $\theta$ and on a lower bound for $|E|/|I|$ only. There is no condition on the frequencies, and every constant larger than $2/\theta$ is sufficient. (2) At most $\theta n$ frequencies lie in one interval of length $Kn/|I|$, with absolute constants $\theta>0$ and $K$. There is no condition on $E$ in this case. With other values of $\theta$ and $K$ every constant larger than $2$ is sufficient. (3) $E$ is a union of two intervals and $|E|\ge\frac34|I|$. In the first two cases the frequencies are removed one after another. We compute the exact average cost of one step.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and results}
+
+\subsection{The question}
+Let $\Lambda=(\lambda_1,\dots,\lambda_n)$ be a list of real numbers. Let $\HL$ be the span of the functions $x^re^{i\lambda x}$, where $\lambda$ occurs in $\Lambda$ and $0\le r<$ multiplicity of $\lambda$. For $n$ different numbers these are the sums $p(x)=\sum_{j=1}^nb_je^{i\lambda_jx}$, and for $\lambda_1=\dots=\lambda_n=0$ the polynomials of degree at most $n-1$. Nazarov \cite{Na} extended Tur\'an's lemma \cite{Tu} to measurable sets: there is an absolute constant $A$ such that
+\begin{equation}\label{eq:nazarov}
+\sup_I|p|\le\Bigl(\frac{A|I|}{|E|}\Bigr)^{n-1}\sup_E|p|\qquad(p\in\HL)
+\end{equation}
+for all $n$, all lists $\Lambda$, all bounded intervals $I$ and all measurable sets $E\subset I$ with $|E|>0$. The inequality of Remez \cite{Re} gives $A=4$ for polynomials, and $4$ is best possible for them if $|E|/|I|\to0$ and $n\to\infty$. We ask whether for all lists
+\begin{equation}\label{eq:T4}
+\sup_I|p|\le e^{o(n)}\Bigl(\frac{4|I|}{|E|}\Bigr)^{n-1}\sup_E|p|\qquad(p\in\HL),
+\end{equation}
+where $o(n)$ does not depend on $\Lambda$ and $E$ if $|E|/|I|$ is bounded from below. This is not known. It is true if $E$ is an interval \cite{L1}. For general sets the best known constant in \eqref{eq:nazarov} is $21$ \cite{L3}. In the companion paper \cite{L4} the inequality \eqref{eq:T4} is proved for several classes of lists. Here we consider conditions on the set $E$, and lists with a large spread.
+
+\subsection{Results}
+For $0<\delta\le1$ let
+\begin{equation}\label{eq:beta}
+\beta(\delta)=\frac1\delta\int_0^\delta\log\frac1{\sin(\pi v/2)}\,dv .
+\end{equation}
+This function is decreasing, $\beta(1)=\log2$, and $\beta(\delta)\le\log\frac2\delta$ for all $\delta$ (Section~\ref{ss:beta}).
+
+\begin{theorem}\label{thm:dense}
+Let $0<\delta\le1$ and $b>\beta(\delta)$, for example $b>\log\frac2\delta$. There is a number $r=r(\delta,b)>0$ with the following property. Let $I$ be a bounded interval, and let $E\subset I$ be a measurable set with
+\begin{equation}\label{eq:dense}
+|E\cap J|\ge\delta|J|\qquad\text{for every interval }J\subset I\text{ with }|J|\ge r|I| .
+\end{equation}
+Then $\sup_I|p|\le e^{b(n-1)}\sup_E|p|$ for all $n\ge1$, all lists $\Lambda$ with $n$ elements and all $p\in\HL$.
+\end{theorem}
+
+\begin{corollary}\label{cor:theta}
+Let $0<\delta_0\le1$, $0<\theta\le1$ and $A>2/\theta$. There is a number $r_0=r_0(\delta_0,\theta,A)>0$ with the following property. If $E\subset I$ is measurable, $|E|\ge\delta_0|I|$ and
+\[
+\frac{|E\cap J|}{|J|}\ge\theta\,\frac{|E|}{|I|}\qquad\text{for every interval }J\subset I\text{ with }|J|\ge r_0|I|,
+\]
+then $\sup_I|p|\le(A|I|/|E|)^{n-1}\sup_E|p|$ for all $n$, all $\Lambda$ and all $p\in\HL$. If $\theta>\frac12$, then $A=4$ is admitted.
+\end{corollary}
+
+For the second theorem the set $E$ is arbitrary. The elements of $\Lambda$ are counted with multiplicity.
+
+\begin{theorem}\label{thm:spread}
+Let $A>2$. There are numbers $\theta>0$ and $K$, which depend only on $A$, with the following property. Let $\Lambda$ be a list of $n$ real numbers such that every interval of length $Kn/|I|$ contains at most $\theta n$ of them. Then
+\[
+\sup_I|p|\le\Bigl(\frac{A|I|}{|E|}\Bigr)^{n-1}\sup_E|p|
+\]
+for all measurable $E\subset I$ with $|E|>0$ and all $p\in\HL$.
+\end{theorem}
+
+For $A=4$ this is \eqref{eq:T4} without a factor, for all ratios $|E|/|I|$.
+
+\begin{theorem}\label{thm:two}
+Let $E\subset I$ be the union of at most two intervals, and let $|E|\ge\frac34|I|$. Then
+\begin{equation}\label{eq:two}
+\sup_I|p|\le n^2\Bigl(\frac{3.65\,|I|}{|E|}\Bigr)^{n-1}\sup_E|p|
+\end{equation}
+for all $n$, all $\Lambda$ and all $p\in\HL$. So \eqref{eq:T4} is true for these sets, without a factor if $n\ge103$.
+\end{theorem}
+
+The last theorem compares exponential sums with polynomials on the same set $E$, for arbitrary measurable $E$. A comparison without a weight is false: for some fixed sets $E$ and some lists, $\sup_I|p|/\sup_E|p|$ is larger, by a factor $e^{cn}$, than for all polynomials of degree $n-1$ \cite[Section~10]{L4}. Let $\cP_{n-1}$ be the space of polynomials of degree at most $n-1$. For a measurable set $E\subset(0,1]$ with $|E|>0$ and $y\in\R$ let
+\[
+K_\Lambda(y;E)=\sup\Bigl\{|p(y)|\,\colon\ p\in\HL,\ \int_E|p|^2\,dt\le1\Bigr\}.
+\]
+
+\begin{theorem}\label{thm:onesided}
+Let $W\colon[0,1]\to[1,\infty)$ be a nonincreasing function with $W(y)\ge K_\Lambda(y;E)$ for almost all $y\notin E$ between $\essinf E$ and $\esssup E$. Then
+\[
+K_\Lambda(0;E)\le\sqrt2\,\sup\Bigl\{|q(0)|\,\colon\ q\in\cP_{n-1},\ \int_E|q|^2\,W^{-2}\,dt\le1\Bigr\}.
+\]
+\end{theorem}
+
+\subsection{Limits of the results}\label{ss:limits}
+(a) If $E$ satisfies \eqref{eq:dense} with $r\le1$, then every interval $G\subset I\setminus E$ has length at most $(1-\delta)r|I|$. Indeed, \eqref{eq:dense} excludes $|G|\ge r|I|$, and an interval $J$ of length $r|I|$ with $G\subset J\subset I$ satisfies $|G|\le|J\setminus E|\le(1-\delta)|J|$. The number $r(\delta,b)$ in our proof is very small. Examples for the theorem are periodic sets with a small period, and fat Cantor sets whose gaps are all short. Sets that live on one scale, for example unions of a few long intervals, are not covered by Theorem~\ref{thm:dense}. For them \eqref{eq:T4} is open if both the set and the list are general. For $|E|/|I|\to0$ and for $|E|/|I|\to1$ see \cite{R} and \cite{S}.
+
+(b) The order $1/\delta$ of the base $e^b$ in Theorem~\ref{thm:dense} is right. Let $I=[0,1]$, and let $I\setminus E$ consist of the intervals of length $(1-\delta)/M$ with the centres $(k+\frac12)/M$, $0\le k<M$. Then \eqref{eq:dense} is true with $\delta-\eta$ in place of $\delta$ if $M\ge M(\eta,r)$. For $\Lambda=2\pi M\cdot\{0,1,\dots,N\}$, $N=n-1$, the space $\HL$ contains the function $p$ with $p(x)=e^{iNt/2}\,T_N\bigl(\cos\frac t2/\sin\frac{\pi\delta}2\bigr)$, $t=2\pi Mx-\pi$, where $T_N$ is the Chebyshev polynomial. We have $|p|\le1$ on $E$, and
+\[
+|p(\tfrac1{2M})|=T_N\bigl(1/\sin\tfrac{\pi\delta}2\bigr)\ge\tfrac12\bigl(\cot\tfrac{\pi\delta}4\bigr)^{n-1},\qquad \cot\tfrac{\pi\delta}4\ge\tfrac4{\pi\delta}-\tfrac{\pi\delta}{4}.
+\]
+This is the extremal case for one progression on a full period \cite{TY}. We do not know the best base in Theorem~\ref{thm:dense} for $r\to0$. It is between $\cot\frac{\pi\delta}4$ and $e^{\beta(\delta)}$.
+
+\subsection{Relation to the literature}
+The removal of one extreme frequency by the operator $q\mapsto q'-i\lambda q$ goes back to Nazarov's proof \cite{Na}. Friedland \cite{Fr} removes one of the two farthest frequencies and carries out the induction with geometric means over the original set. This is also our scheme. New are the exact mean cost of one step for a large spread (Lemma~\ref{lem:cost}), and the use of many scales at the same time in the proof of Theorem~\ref{thm:dense}. Kovrijkine \cite{Ko} proved inequalities for sets that are dense in all intervals of a fixed length and for functions whose spectrum lies in $n$ intervals; there the base of the exponential constant is not specified. For densities close to $1$ a stronger form of Theorem~\ref{thm:dense} is contained in \cite{S}: if $|E|/|I|\to1$, then the base tends to $1$. For intervals the exact constant in the $L^2$ form of \eqref{eq:nazarov} was found in \cite{L1}; Theorems~\ref{thm:two} and \ref{thm:onesided} are consequences of that paper.
+
+\subsection{The idea of the proof}
+Let $q$ be a sum of $m+1$ exponentials with spread $S$, that is, the difference of the largest and the smallest frequency is $S$. We compare $\log|q(0)|$ with the mean of $\log|q|$ over a part $E\cap[0,s]$ of the set. If $\lambda$ is a suitable extreme frequency, then $q_1=q'-i\lambda q$ has one frequency less and $|q_1(0)|\ge\frac S2|q(0)|$. So one step costs the mean of $\log|2q_1/(Sq)|$. After a reflection of the zeros the function $q_1/(Sq)$ is replaced by an analytic function in a half-plane with real part larger than $\frac12$. If $Ss/m$ is large, then this function is almost $1$ at the distance $s$ from the real line, and harmonic majorants give the mean cost $\beta(\delta)$ for sets of density $\delta$. The worst case is $q(t)=1-e^{iSt}$. If $Ss/m$ is small, then $q$ behaves on $[0,s]$ like a polynomial. For a polynomial with zeros $z_k$ the difference between $\log|q(0)|$ and the mean of $\log|q|$ over $[0,s]$ is a sum of terms $k(z_k/s)$, where $\int_0^\infty\max(k(sw),0)\,\frac{ds}s$ is bounded. So this difference is small for most scales $s$. In the intermediate range of $Ss/m$ one step has a bounded cost. The sequence of the steps does not depend on $s$, and the intermediate ranges of different scales are disjoint. So there is one scale for which the intermediate range contains few steps.
+
+\subsection{The function \texorpdfstring{$\beta$}{beta}}\label{ss:beta}
+The integrand in \eqref{eq:beta} is decreasing, so $\beta$ is decreasing. The value $\beta(1)=\log2$ is Euler's integral. Let $f(\delta)=\delta\log\frac2\delta-\delta\beta(\delta)$. Then $f(0+)=f(1)=0$ and $f'(\delta)=\log\frac{2\sin(\pi\delta/2)}{e\,\delta}$ is decreasing. So $f$ is concave and $f\ge0$. This proves $\beta(\delta)\le\log\frac2\delta$. For $\delta\to0$ we have $\beta(\delta)=\log\frac{2e}{\pi\delta}+o(1)$, and $\frac{2e}\pi=1.73\ldots$
+
+\begin{proof}[Proof of Corollary~\ref{cor:theta}]
+Let $\sigma=(A\theta/2)^{1/2}>1$ and $\delta_k=\theta\delta_0\sigma^k$ for all $k\ge0$ with $\delta_k\le1$. Let $r_0$ be the smallest of the finitely many numbers $r(\delta_k,\log\frac{2\sigma}{\delta_k})$. Let $\delta=\theta|E|/|I|$, and let $k$ be the largest index with $\delta_k\le\delta$. Then $\delta<\sigma\delta_k$, or $k$ is the last index and $\delta\le1<\sigma\delta_k$. By Theorem~\ref{thm:dense} for $\delta_k$, the inequality is true with the base $\frac{2\sigma}{\delta_k}\le\frac{2\sigma^2}\delta=\frac{A|I|}{|E|}$.
+\end{proof}
+
+\section{Removal of one frequency}\label{s:step}
+\subsection{Conventions}
+An \emph{exponential sum of order} $m\ge0$ is a function $q(z)=\sum_{j=0}^mc_je^{i\lambda_jz}$ with different real numbers $\lambda_j$ and with $c_j\in\C\setminus\{0\}$. Its \emph{spread} is $S(q)=\max_j\lambda_j-\min_j\lambda_j$. We use Nazarov's theorem \eqref{eq:nazarov} with some absolute constant $A\ge2$ in the following form. If $q$ has order $m$ and $J$ is a bounded interval, then for $\tau>0$
+\begin{equation}\label{eq:weak}
+\bigl|\{t\in J\,\colon\ |q(t)|<e^{-\tau m}\max_J|q|\}\bigr|\le Ae^{-\tau}|J| .
+\end{equation}
+Let $P_y(t)=\frac1\pi\,\frac{y}{t^2+y^2}$ be the Poisson kernel, $y>0$.
+
+\begin{lemma}\label{lem:meanosc}
+There is an absolute constant $C_1$ such that for every exponential sum $q$ of order $m\ge1$, for $x\in\R$, $y>0$ and $\ell_0=\max_{[x-y,x+y]}\log|q|$
+\[
+\int_\R P_y(x-t)\,\bigl|\log|q(t)|-\ell_0\bigr|\,dt\le C_1m .
+\]
+\end{lemma}
+\begin{proof}
+Let $J_k=[x-2^ky,x+2^ky]$ and $\ell_k=\max_{J_k}\log|q|$ for $k\ge0$. By \eqref{eq:weak} the mean of $\ell_k-\log|q|$ over $J_k$ is at most $m\int_0^\infty\min(1,Ae^{-\tau})\,d\tau=m(1+\log A)$. By \eqref{eq:nazarov} for $J_0\subset J_k$ we have $0\le\ell_k-\ell_0\le m(\log A+k\log2)$. So the mean of $|\log|q|-\ell_0|$ over $J_k$ is at most $m(1+2\log A+k\log2)$. On $J_0$, and on $J_k\setminus J_{k-1}$ for $k\ge1$, we have $P_y(x-t)\le4^{1-k}/(\pi y)$. The integral is therefore at most
+\[
+\sum_{k\ge0}\frac{4^{1-k}}{\pi y}\,2^{k+1}y\,m(1+2\log A+k\log2)=\frac{8m}\pi\sum_{k\ge0}2^{-k}(1+2\log A+k\log2)=:C_1m.\qedhere
+\]
+\end{proof}
+
+\subsection{Reflection of the zeros}
+Let $m\ge1$ and
+\begin{equation}\label{eq:Q}
+Q(z)=\sum_{j=0}^mc_je^{i\mu_jz},\qquad 0=\mu_0<\mu_1<\dots<\mu_m=S,\quad c_j\ne0 .
+\end{equation}
+
+\begin{lemma}\label{lem:V}
+Suppose that all $\mu_j$ are integer multiples of a number $d>0$. There is a function $V$ that is meromorphic in $\C$, has the period $2\pi/d$, is analytic with $\re V>\frac12$ in the half-plane $\{\im z<0\}$, and has the following properties.
+\begin{enumerate}
+\item[(a)] For all real $t$ outside a discrete set, $\re V(t)\ge\frac12$ and $|Q'(t)|\le S|Q(t)||V(t)|$.
+\item[(b)] $|V(x-iy)-1|\le C_1m/(Sy)$ for all $x\in\R$ and $y>0$.
+\item[(c)] For every $\eps>0$ the closure of $V(\{\im z\le-\eps\})$ is a compact subset of $\{\re\zeta>\frac12\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We have $Q(z)=P(e^{idz})$ with a polynomial $P$ of degree $N=S/d$, $P(0)\ne0$. Let $w_1,\dots,w_N$ be its zeros. Let $w_k^*=w_k$ if $|w_k|\le1$, and $w_k^*=1/\overline{w_k}$ if $|w_k|>1$. We define
+\[
+Z(w)=\sum_{k=1}^N\frac w{w-w_k},\qquad Z^*(w)=\sum_{k=1}^N\frac w{w-w_k^*},\qquad V(z)=\frac1N\,Z^*(e^{idz}).
+\]
+Then $Q'(z)/Q(z)=id\,Z(e^{idz})$. We use the formula
+\begin{equation}\label{eq:realpart}
+\frac w{w-a}=\frac12+\frac{|w|^2-|a|^2-2i\im(w\bar a)}{2|w-a|^2} .
+\end{equation}
+If $|w|=1<|w_k|$, then $|w-w_k^*|=|w-w_k|/|w_k|$. By \eqref{eq:realpart} the terms of $Z$ and $Z^*$ then have the same imaginary part, and their real parts are $\frac12\mp\frac{|w_k|^2-1}{2|w-w_k|^2}$. So for $|w|=1$ we have $\im Z^*=\im Z$ and $\re Z^*\ge\max(\frac N2,|\re Z|)$. This proves (a), because $|Q'/(SQ)|=|Z|/N$.
+
+For $|w|>1$ every term of $Z^*$ has a real part larger than $\frac12$ by \eqref{eq:realpart}, and $Z^*(w)\to N$ for $w\to\infty$. For $\im z\le-\eps$ the point $e^{idz}$ lies in the compact subset $\{|w|\ge e^{d\eps}\}$ of the sphere. This proves $\re V>\frac12$ and (c).
+
+It remains to prove (b). Let $c=\log\bigl(|c_m|\prod_k\max(1,|w_k|)\bigr)$ and $u(w)=c+\sum_k\log|1-w_k^*/w|$. This function is harmonic for $1<|w|\le\infty$, it is the Poisson integral of its boundary values, and $u=\log|P|$ on $|w|=1$. So $u(e^{id(x-iy)})=\int P_y(x-t)\log|Q(t)|\,dt$. On the other hand, $u(e^{idz})$ is the real part of an analytic function in $\{\im z<0\}$ with the derivative
+\[
+id\sum_k\frac{w_k^*}{w-w_k^*}=id\,(Z^*(w)-N),\qquad w=e^{idz}.
+\]
+The gradient of $P_y(x-t)$ with respect to $(x,y)$ has the length $P_y(x-t)/y$, and its integral over $t$ is $0$. So for $\ell_0$ as in Lemma~\ref{lem:meanosc}
+\[
+d\,|Z^*(w)-N|\le\frac1y\int P_y(x-t)\,\bigl|\log|Q(t)|-\ell_0\bigr|\,dt\le\frac{C_1m}y,\qquad w=e^{id(x-iy)}.
+\]
+We divide by $dN=S$.
+\end{proof}
+
+\subsection{The cost of one step}
+\begin{lemma}\label{lem:cost}
+Let $Q$ be as in \eqref{eq:Q}, with arbitrary real $\mu_j$. Let $0<\delta\le1$, and let $w\colon[0,1]\to[0,\frac1\delta]$ be measurable with $\int_0^1w\,dt\le1$. Let
+\[
+\mathcal I=\int_0^1\Bigl(\log\frac{|Q'(t)|}{S|Q(t)|}+\log2\Bigr)w(t)\,dt .
+\]
+\begin{enumerate}
+\item[(a)] $\mathcal I\le\dfrac{5\pi}{4\delta}\Bigl(\log2+\log\bigl(1+\dfrac{C_1m}S\bigr)\Bigr)$.
+\item[(b)] For every $\eta>0$ there is a number $K_0=K_0(\eta)$, which does not depend on $\delta$, such that $\mathcal I\le\beta(\delta)+\eta$ if $S\ge K_0m$.
+\item[(c)] Let $J$ be a bounded interval, $B>0$, and let $w\colon J\to[0,B]$ be measurable. If $\eta>0$ and $S|J|\ge K_0(\eta)\,m$, then
+\[
+\int_J\Bigl(\log\frac{|Q'(t)|}{S|Q(t)|}+\log2\Bigr)w(t)\,dt\le(\log2+\eta)\,B|J| .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Commensurable frequencies.} Let $V$ be the function of Lemma~\ref{lem:V}, and let $h(t)=\log|2V(t)|$. By (a) of that lemma $h\ge0$ and $\mathcal I\le\int_0^1hw\,dt$. Let $H$ be a nonnegative continuous function in $\{\re\zeta\ge1\}$ that is harmonic in the interior. Then
+\begin{equation}\label{eq:maj}
+\int_\R P_y(x-t)\,H(2V(t))\,dt\le H(2V(x-iy))\qquad(x\in\R,\ y>0).
+\end{equation}
+Indeed, for $\eps>0$ the function $z\mapsto H(2V(z-i\eps))$ is bounded and continuous in $\{\im z\le0\}$ and harmonic in the interior, by (c) of Lemma~\ref{lem:V}. So it is the Poisson integral of its boundary values. For $\eps\to0$ we obtain \eqref{eq:maj} from Fatou's lemma.
+
+(a) We have $w(t)\le\frac1\delta\le\frac{5\pi}{4\delta}P_1(\frac12-t)$ on $[0,1]$. We apply \eqref{eq:maj} to $H(\zeta)=\log|\zeta|$, $x=\frac12$, $y=1$, and use $|V(\frac12-i)|\le1+C_1m/S$.
+
+(b) Let $T=\log\frac1{\sin(\pi\delta/2)}\ge0$, and let $H$ be the Poisson integral in $\{\re\zeta>1\}$ of the function $1+i\xi\mapsto(\log|1+i\xi|-T)^+$. The function $\log|\zeta|$ is the Poisson integral of its values on $\re\zeta=1$. So $H\ge0$ and $H(\zeta)\ge\log|\zeta|-T$. Therefore $h\le T+H(2V)$ on the real line, and
+\begin{equation}\label{eq:bath}
+\int_0^1hw\,dt\le T+\frac1\delta\int_0^1H(2V(t))\,dt .
+\end{equation}
+Let $0<\kappa\le1$ and $y=\kappa^2$. For $t\in[0,1]$ we have $\int_{-\kappa}^{1+\kappa}P_y(x-t)\,dx\ge1-\frac2\pi\arctan\frac y\kappa\ge1-\frac{2\kappa}\pi$. So by \eqref{eq:maj}
+\[
+\int_0^1H(2V(t))\,dt\le\frac{1+2\kappa}{1-2\kappa/\pi}\,\max_{x\in\R}H(2V(x-i\kappa^2)).
+\]
+Let $\rho=2C_1m/(S\kappa^2)$, and suppose that $\rho<1$. By (b) of Lemma~\ref{lem:V} the points $2V(x-i\kappa^2)$ lie in the disc $|\zeta-2|\le\rho$. The disc $|\zeta-2|<1$ lies in $\{\re\zeta>1\}$, and Harnack's inequality gives $H(\zeta)\le\frac{1+\rho}{1-\rho}H(2)$ for $|\zeta-2|\le\rho$. With $\xi=\tan\varphi$ and $\varphi=\frac\pi2(1-v)$ we obtain
+\[
+H(2)=\frac1\pi\int_\R\frac{(\log|1+i\xi|-T)^+}{1+\xi^2}\,d\xi=\int_0^1\Bigl(\log\frac1{\sin(\pi v/2)}-T\Bigr)^+dv=\delta\,(\beta(\delta)-T).
+\]
+Let $M=\frac{(1+2\kappa)(1+\rho)}{(1-2\kappa/\pi)(1-\rho)}$. We have shown that $\int_0^1hw\,dt\le T+M(\beta(\delta)-T)=\beta(\delta)+(M-1)(\beta(\delta)-T)$. The function $\frac{\sin x}x$ is decreasing on $(0,\frac\pi2]$. So $\sin\frac{\pi\delta}2/\sin\frac{\pi v}2\le\frac\delta v$ for $0<v\le\delta$, and
+\[
+\beta(\delta)-T=\frac1\delta\int_0^\delta\log\frac{\sin(\pi\delta/2)}{\sin(\pi v/2)}\,dv\le\frac1\delta\int_0^\delta\log\frac\delta v\,dv=1 .
+\]
+Hence $\mathcal I\le\beta(\delta)+M-1$. We choose first $\kappa$ small, and then $K_0$ so large that $\rho$ is small for $S\ge K_0m$. Then $M-1\le\eta$.
+
+\emph{Arbitrary frequencies.} Let $N_\nu\to\infty$ be integers, and choose different $\mu_j^{(\nu)}\in\frac S{N_\nu}\Z$ with $\mu_0^{(\nu)}=0$, $\mu_m^{(\nu)}=S$ and $\mu_j^{(\nu)}\to\mu_j$. Let $Q_\nu=\sum_jc_je^{i\mu_j^{(\nu)}z}$. Then $Q_\nu\to Q$ and $Q_\nu'\to Q'$ uniformly on $[0,1]$. By \eqref{eq:weak} the functions $\log|Q_\nu|$ and $\log|Q_\nu'|$ are bounded in $L^2(0,1)$. They converge outside the finitely many zeros of $QQ'$, so they converge in $L^1(0,1)$. The estimates for $Q_\nu$ have constants that do not depend on $\nu$, and $w$ is bounded. So they are true for $Q$.
+
+(c) We substitute $t=\alpha+|J|\tau$, where $\alpha$ is the left end point of $J$. The function $\tau\mapsto Q(\alpha+|J|\tau)$ is of the form \eqref{eq:Q} with the frequencies $|J|\mu_j$, and $|Q'/(SQ)|$ is invariant. So (c) follows from (b) for $\delta=1$ and the weight $w/B$.
+\end{proof}
+
+\begin{remark}\label{rem:sharp}
+The bound (b) is sharp. For $Q(t)=1-e^{iSt}$ we have $\frac{2|Q'(t)|}{S|Q(t)|}=\frac1{|\sin(St/2)|}$. For $S\to\infty$ these values are distributed on $[0,1]$ like $1/\sin(\pi v/2)$, $0<v<1$. So the supremum of $\mathcal I$ over all $w$ tends to $\beta(\delta)$.
+\end{remark}
+
+For a probability measure $\mu$ on $\R$ with bounded density and compact support, for $x_0\in\R$ and an exponential sum $q$ with $q(x_0)\ne0$ let
+\begin{equation}\label{eq:D}
+D_\mu(q)=\log|q(x_0)|-\int\log|q|\,d\mu .
+\end{equation}
+The point $x_0$ will be fixed. If $q$ has order $0$, then $D_\mu(q)=0$.
+
+\begin{lemma}\label{lem:onestep}
+Let $q$ be an exponential sum of order $m\ge1$ with $q(x_0)\ne0$, let $S$ be its spread, and let $\lambda_-<\lambda_+$ be the extreme frequencies. For one of the two choices $\lambda\in\{\lambda_-,\lambda_+\}$ the function $q_1=q'-i\lambda q$ satisfies $|q_1(x_0)|\ge\frac S2|q(x_0)|$. This $q_1$ is an exponential sum of order $m-1$; its frequencies are those of $q$ without $\lambda$. For every $\mu$ as above
+\begin{equation}\label{eq:onestep}
+D_\mu(q)\le D_\mu(q_1)+\int\Bigl(\log\frac{|q_1|}{S|q|}+\log2\Bigr)d\mu .
+\end{equation}
+Moreover, there is a function $Q$ as in \eqref{eq:Q}, with the same $m$ and $S$, such that $|Q|=|q|$ and $|Q'|=|q_1|$ on $\R$.
+\end{lemma}
+\begin{proof}
+Let $q_\pm=q'-i\lambda_\pm q$. Then $q_--q_+=iSq$. So $S|q(x_0)|\le|q_-(x_0)|+|q_+(x_0)|$, and one of the two numbers on the right is at least $\frac S2|q(x_0)|$. The coefficient of $q_\pm$ at a frequency $\nu$ is $i(\nu-\lambda_\pm)$ times that of $q$. So exactly one frequency is lost. We add the inequality $\log|q(x_0)|\le\log|q_1(x_0)|+\log2-\log S$ and the identity $-\int\log|q|\,d\mu=-\int\log|q_1|\,d\mu+\int\log|q_1/q|\,d\mu$, and obtain \eqref{eq:onestep}.
+
+If $\lambda=\lambda_-$, let $Q(z)=e^{-i\lambda_-z}q(z)$. If $\lambda=\lambda_+$ and $q(z)=\sum_jc_je^{i\lambda_jz}$, let $Q(z)=\sum_j\overline{c_j}\,e^{i(\lambda_+-\lambda_j)z}$. For real $t$ this is the complex conjugate of $e^{-i\lambda_+t}q(t)$. In both cases $|Q|=|q|$ and $|Q'|=|q_1|$ on $\R$.
+\end{proof}
+
+It is important that the choice of $\lambda$ depends on the values at the point $x_0$ only, and not on $\mu$.
+
+\section{Small spread}\label{s:small}
+The first lemma is due to Langer; see \cite{Na}. We include the proof.
+
+\begin{lemma}\label{lem:langer}
+An exponential sum $q$ of order $m$ and spread $S$ has at most $m+S(b-a)/(2\pi)$ zeros in the strip $\{a<\re z<b\}$, counted with multiplicity.
+\end{lemma}
+\begin{proof}
+Let $x$ be real such that $q$ has no zero on the line $\re z=x$. We claim that the argument of $q$ changes by at most $\pi m$ along this line. For real $\vartheta$ the function
+\[
+y\mapsto\im\bigl(e^{-i\vartheta}q(x+iy)\bigr)=\sum_j\im\bigl(e^{-i\vartheta}c_je^{i\lambda_jx}\bigr)e^{-\lambda_jy}
+\]
+has at most $m$ real zeros, or it vanishes identically, because it is a real sum of at most $m+1$ real exponentials. In the second case the argument is constant. If the change of the argument were larger than $\pi m$, then for all $\vartheta$ in some open interval there would be at least $m+1$ zeros. This proves the claim.
+
+Let $a<a'<b'<b$, such that $q$ has no zeros on the lines $\re z=a'$ and $\re z=b'$. For $\im z\to\infty$ the function $q(z)e^{-i\lambda_-z}$ tends to a constant $\ne0$, uniformly for $a'\le\re z\le b'$, and for $\im z\to-\infty$ the same is true for $q(z)e^{-i\lambda_+z}$. So the argument principle in the rectangles $[a',b']\times[-Y,Y]$, $Y\to\infty$, gives $2\pi N\le(\lambda_+-\lambda_-)(b'-a')+2\pi m$ for the number $N$ of zeros between the two lines. We let $a'\to a$ and $b'\to b$.
+\end{proof}
+
+\begin{lemma}\label{lem:growth}
+Let $q$ have order $m$ and frequencies in $[-\frac S2,\frac S2]$. Let $\ell=\max_{[0,1]}\log|q|$. Then for $z=x+iy$
+\[
+\log|q(z)|\le\ell+\tfrac S2|y|+m\bigl(1+\log A+\log(1+|x|)+\log(1+|y|)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+For $y=0$ this follows from \eqref{eq:nazarov} for $E=[0,1]$ and the smallest interval that contains $[0,1]$ and $x$; the summand $1$ is not needed. Let $y>0$. The function $q(z)e^{iSz/2}$ is bounded and analytic in the upper half-plane, so $\log|q(x+iy)|\le\frac S2y+\int P_y(x-t)\log|q(t)|\,dt$. We insert the bound for real $t$ and use $1+|t|\le(1+|x|)(1+|t-x|)$ and
+\[
+\int P_y(u)\log(1+|u|)\,du\le\log(1+y)+\frac1\pi\int_\R\frac{\log(1+|v|)}{1+v^2}\,dv\le\log(1+y)+1 .
+\]
+The case $y<0$ is symmetric.
+\end{proof}
+
+For $z\in\C\setminus\{0\}$ let
+\[
+k(z)=\log|z|-\int_0^1\log|t-z|\,dt,\qquad k^+=\max(k,0).
+\]
+
+\begin{lemma}\label{lem:k}
+For $|\zeta|=1$ we have $\int_0^\infty k^+(s\zeta)\,\frac{ds}s\le4$.
+\end{lemma}
+\begin{proof}
+We have $\int_0^1\log|t-z|\,dt\ge\int_0^1\log|t-\re z|\,dt\ge2\int_0^{1/2}\log u\,du=-1-\log2$. So $k(z)\le\log(2e|z|)$. For $|z|\ge2$ and $u=1/|z|$ we have
+\[
+k(z)=-\int_0^1\log|1-t/z|\,dt\le-\int_0^1\log(1-tu)\,dt\le\int_0^1(tu+t^2u^2)\,dt=\tfrac u2+\tfrac{u^2}3\le u .
+\]
+So the integral is at most $\int_{1/(2e)}^2\log(2es)\,\frac{ds}s+\int_2^\infty\frac{ds}{s^2}=\frac12(\log4e)^2+\frac12<4$.
+\end{proof}
+
+Let $0<\delta\le1$, $0<h\le\frac14$ and $s>0$. A probability measure $\mu$ on $[0,s]$ is called \emph{admissible} for $\delta$, $h$ and $s$ if it has a density with values in $[0,\frac1{\delta s}]$, and if $[0,s]$ is a union of nonoverlapping intervals $J_i$ with $|J_i|\le hs$ and $\mu(J_i)=|J_i|/s$.
+
+\begin{lemma}\label{lem:cells}
+If $\mu$ is admissible for $\delta$, $h$ and $s=1$, then for all $z\in\C$
+\[
+\Bigl|\int\log|t-z|\,d\mu(t)-\int_0^1\log|t-z|\,dt\Bigr|\le\omega(h):=h^{1/2}+\frac{8h^{1/2}}\delta\Bigl(1+\log\frac1{2h^{1/2}}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+If $\dist(z,J_i)\ge h^{1/2}$, then $\log|t-z|$ varies on $J_i$ by at most $|J_i|h^{-1/2}\le h^{1/2}$. Since $\mu(J_i)=|J_i|$, the integrals over $J_i$ differ by at most $h^{1/2}|J_i|$. On the other intervals $|t-z|\le h^{1/2}+h\le2h^{1/2}\le1$, so $\bigl|\log|t-z|\bigr|\le\log\frac1{|t-\re z|}$. The contribution of these intervals is at most
+\[
+\Bigl(\frac1\delta+1\Bigr)\int_{|u|<2h^{1/2}}\log\frac1{|u|}\,du=\Bigl(\frac1\delta+1\Bigr)4h^{1/2}\Bigl(1+\log\frac1{2h^{1/2}}\Bigr).\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:small}
+For $0<\delta\le1$ and $\gamma>0$ there are $R\ge2$ and $\eps',h\in(0,\frac14]$ with the following property. Let $q$ be an exponential sum of order $m\ge1$ with $q(0)\ne0$, and let $s>0$ be such that $S(q)s\le\eps'm$. Then $q$ has at most $2m$ zeros in the strip $\Pi_s=\{|\re z-\frac s2|<(R+1)s\}$. If $\mu$ is admissible for $\delta$, $h$ and $s$, then \eqref{eq:D} for $x_0=0$ satisfies
+\begin{equation}\label{eq:small}
+D_\mu(q)\le\gamma m+\sum_{z_k\in\Pi_s}k^+(z_k/s),
+\end{equation}
+where $z_k$ are the zeros of $q$, repeated according to multiplicity.
+\end{proposition}
+\begin{proof}
+By a dilation we may assume $s=1$. A factor $e^{-i\nu t}$ does not change $D_\mu(q)$. So we may assume that the frequencies of $q$ are in $[-\frac S2,\frac S2]$. Let $z_1,\dots,z_N$ be the zeros of $q$ in $\Pi=\Pi_1$. By Lemma~\ref{lem:langer} we have $N\le m+S(R+1)/\pi$. So $N\le2m$ if $\eps'(R+1)\le\pi$.
+
+The function $u(z)=\log|q(z)|-\sum_{k\le N}\log|z-z_k|$ is harmonic in $\Pi$. Let $\ell=\max_{[0,1]}\log|q|=\log|q(t_0)|$ with $t_0\in[0,1]$. The closed disc with centre $t_0$ and radius $R$ lies in $\Pi$. Let $\sigma$ be the normalised arc length on its boundary. We have $\int\log|q|\,d\sigma\ge\ell$. So Lemma~\ref{lem:growth}, for $|x|\le R+1$ and $|y|\le R$, gives
+\[
+\int\bigl|\log|q|-\ell\bigr|\,d\sigma\le2\int(\log|q|-\ell)^+\,d\sigma\le SR+2m\bigl(1+\log A+2\log(R+2)\bigr).
+\]
+Let $e_k=\int\log|z-z_k|\,d\sigma(z)=\log\max(R,|z_k-t_0|)$. On the circle $\log|z-z_k|\le e_k+\log2$, and therefore $\int\bigl|\log|z-z_k|-e_k\bigr|\,d\sigma\le2\log2$. For $c=\ell-\sum_ke_k$ we obtain
+\[
+\int|u-c|\,d\sigma\le X:=SR+2m\bigl(1+\log A+2\log(R+2)\bigr)+4m\log2 .
+\]
+The gradient of the Poisson kernel of the disc is at most $2R/(R-1)^2\le8/R$ at the points whose distance from $t_0$ is at most $1$. So $|\nabla u|\le8X/R$ on $[0,1]$, and $|u(0)-u(t)|\le8X/R$ for $0\le t\le1$. Since $q(0)\ne0$, all $z_k\ne0$. By Lemma~\ref{lem:cells}
+\begin{align*}
+D_\mu(q)&=\sum_{k\le N}\Bigl(\log|z_k|-\int\log|t-z_k|\,d\mu(t)\Bigr)+u(0)-\int u\,d\mu\\
+&\le\sum_{k\le N}k(z_k)+2m\,\omega(h)+\frac{8X}R .
+\end{align*}
+Here $8X/R\le8\eps'm+\frac{16m}R\bigl(1+\log A+2\log(R+2)+2\log2\bigr)$. We choose first $R$ large, then $\eps'$ and $h$ small, such that $2\omega(h)+8X/(Rm)\le\gamma$ and $\eps'(R+1)\le\pi$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:dense}}\label{s:dense}
+\subsection{Constants and scales}
+Let $0<\delta\le1$ and $b>\beta(\delta)$. We choose the following numbers in this order. They depend only on $\delta$ and $b$.
+\begin{enumerate}
+\item[(1)] $\gamma=(b-\beta(\delta))/5>0$.
+\item[(2)] $K=\max(1,K_0(\gamma))$ with $K_0$ from Lemma~\ref{lem:cost}(b).
+\item[(3)] $R$, $\eps'$ and $h$ from Proposition~\ref{prop:small} for $\delta$ and $\gamma$.
+\item[(4)] $L=8/\gamma$ and $\eps=\eps'e^{-L}$. So $\eps<K$.
+\item[(5)] $C_2=\frac{5\pi}{4\delta}\bigl(\log2+\log(1+C_1/\eps)\bigr)$, the bound in Lemma~\ref{lem:cost}(a) for $S\ge\eps m$.
+\item[(6)] An integer $G\ge C_2/\gamma$, and the numbers $\sigma_j=e^{-L}(\eps/K)^{j-1}$ for $j=1,\dots,G$.
+\item[(7)] $r=h\sigma_G/4$.
+\end{enumerate}
+The scales $s$ in the proof belong to one of the blocks $U_j=[\sigma_j,e^L\sigma_j]\subset(0,1]$.
+
+\subsection{Reductions}
+Let $E\subset I$ satisfy \eqref{eq:dense}. It is sufficient to consider lists of different numbers. For other lists every $p\in\HL$ is the limit, uniformly on $I$, of functions $p_\nu\in H_{\Lambda_\nu}$, where $\Lambda_\nu$ consists of $n$ different numbers, and the constant does not depend on the list. We may also assume that $I$ is closed and that $p$ is an exponential sum of order $m$ with $1\le m\le n-1$; for $m=0$ the function $|p|$ is constant. Let $|p|$ have its maximum on $I$ at $x_0$. One of the two parts of $I$ on both sides of $x_0$ has a length $\ge|I|/2$. After a translation, a reflection and a dilation we may assume that $x_0=0$ and $[0,1]\subset I$, $|I|\le2$. Then \eqref{eq:dense} gives
+\begin{equation}\label{eq:dense2}
+|E\cap J|\ge\delta|J|\qquad\text{for every interval }J\subset[0,1]\text{ with }|J|\ge2r .
+\end{equation}
+
+\subsection{The measures}
+Let $M$ be the smallest integer with $M\ge1/h$. For $s\in[\sigma_G,1]$ we divide $[0,s]$ into $M$ intervals $J_i(s)$ of length $s/M$. We have $s/M\le hs$ and $s/M\ge\frac{hs}{1+h}\ge\frac{h\sigma_G}2=2r$. Let $\mu_s$ be the measure with the density $\frac{|J_i(s)|}{s\,|E\cap J_i(s)|}$ on $E\cap J_i(s)$, for $i=1,\dots,M$, and $0$ outside $E$. By \eqref{eq:dense2} this density is at most $\frac1{\delta s}$. So $\mu_s$ is a probability measure on $E\cap[0,s]$, and it is admissible for $\delta$, $h$ and $s$. For every exponential sum $q$ the integral $\int\log|q|\,d\mu_s$ is a continuous function of $s$. We write $D_s=D_{\mu_s}$ in \eqref{eq:D}, with $x_0=0$. If we find an $s$ with
+\begin{equation}\label{eq:goal}
+D_s(p)\le bm,
+\end{equation}
+then $\log|p(0)|\le bm+\int\log|p|\,d\mu_s\le bm+\log\sup_E|p|$, and the theorem is proved.
+
+\subsection{One sequence of steps for all scales}
+Let $q_0=p$. If $q_i$ has order $m-i\ge1$, let $q_{i+1}$ be the function $(q_i)_1$ of Lemma~\ref{lem:onestep} for $x_0=0$. Let $S_i$ be the spread of $q_i$. Then $S_0\ge S_1\ge\dots\ge S_m=0$. This sequence does not depend on $s$. By Lemma~\ref{lem:onestep} and Lemma~\ref{lem:cost}, after the dilation $t=s\tau$, we have for $0\le i<m$
+\begin{equation}\label{eq:costs}
+D_s(q_i)\le D_s(q_{i+1})+
+\begin{cases}
+\beta(\delta)+\gamma&\text{if }S_is\ge K(m-i),\\
+C_2&\text{if }S_is\ge\eps(m-i).
+\end{cases}
+\end{equation}
+
+\subsection{The choice of the block}
+For $j=1,\dots,G$ let
+\begin{align*}
+a_j&=\min\{i\in\{0,\dots,m\}\,\colon\ S_i\sigma_j\le K(m-i)\},\\
+e_j&=\min\{i\in\{0,\dots,m\}\,\colon\ S_i\sigma_j\le\eps(m-i)\}.
+\end{align*}
+The index $i=m$ is always admitted, because $S_m=0$. We have $a_j\le e_j$, because $\eps<K$. Since $\sigma_{j+1}=\frac\eps K\sigma_j$, the condition for $e_{j+1}$ is the same as the condition for $a_j$. So $e_{j+1}=a_j$, and the sets $\{i\colon a_j\le i<e_j\}$, $j=1,\dots,G$, are disjoint subsets of $\{0,\dots,m-1\}$. Hence there is an index $j$ with
+\[
+e_j-a_j\le\frac mG\le\frac{\gamma m}{C_2}.
+\]
+We fix this $j$ and write $\sigma=\sigma_j$, $U=U_j$, $a=a_j$, $e=e_j$. Let $s\in U$. For $i<a$ we have $S_is\ge S_i\sigma>K(m-i)$, and for $a\le i<e$ we have $S_is\ge S_i\sigma>\eps(m-i)$. We add the inequalities \eqref{eq:costs} for $i=0,\dots,e-1$ and obtain
+\begin{equation}\label{eq:sum}
+D_s(p)\le a(\beta(\delta)+\gamma)+\gamma m+D_s(q_e)\qquad(s\in U).
+\end{equation}
+
+\subsection{The mean over the block}
+We claim that
+\begin{equation}\label{eq:mean}
+\frac1L\int_UD_s(q_e)\,\frac{ds}s\le2\gamma(m-e).
+\end{equation}
+If $e=m$, then $D_s(q_e)=0$. Let $e<m$, and let $m'=m-e$ be the order of $q_e$. For all $s\in U$ we have $S_es\le e^LS_e\sigma\le e^L\eps m'=\eps'm'$. So Proposition~\ref{prop:small} gives
+\[
+D_s(q_e)\le\gamma m'+\sum_{z_k\in\Pi_s}k^+(z_k/s)\qquad(s\in U).
+\]
+The strips $\Pi_s$ increase with $s$. So all zeros that occur here lie in the largest strip $\Pi_{e^L\sigma}$, and there are at most $2m'$ of them. We integrate over $U$. By Lemma~\ref{lem:k}, with $\zeta=z_k/|z_k|$ and the substitution $s\mapsto|z_k|/s$, every zero contributes at most $4$. So the left side of \eqref{eq:mean} is at most $\gamma m'+8m'/L=2\gamma m'$.
+
+By \eqref{eq:sum} and \eqref{eq:mean} the mean of $D_s(p)$ over $U$ with respect to $\frac{ds}{Ls}$ is at most
+\[
+a(\beta(\delta)+\gamma)+\gamma m+2\gamma m\le(\beta(\delta)+4\gamma)m\le bm .
+\]
+So \eqref{eq:goal} is true for at least one $s\in U$. This completes the proof of Theorem~\ref{thm:dense}. \qed
+
+\begin{remark}
+One scale is not sufficient in this proof. For $E=[0,1]$, $s=1$ and the polynomial $q(z)=(z-x)^m$ with $\frac12<x<1$, a limit of exponential sums, the difference \eqref{eq:D} is $k(x)m$ with $k(x)=1+(1-x)\log\frac x{1-x}$. The maximum of this function is $1.27\ldots$, and $\beta(1)=\log2$ is smaller.
+\end{remark}
+
+\section{Lists with a large spread}\label{s:spread}
+\subsection{Proof of Theorem~\ref{thm:spread}}
+To avoid two meanings of $A$, we write $A_1\ge2$ for the absolute constant in \eqref{eq:weak}. For $A>2$ let $\eta=\frac12\log\frac A2$, let $\theta\in(0,1]$ be such that $\theta(1+\log\frac{A_1}2)\le\eta$, and let $K=K_0(\eta)$ be the number in Lemma~\ref{lem:cost}(b).
+
+Suppose first that $\Lambda$ consists of different numbers. By a dilation we may assume $|I|=1$. Let $\delta=|E|\in(0,1]$, and let $\mu$ be the uniform probability measure on $E$. Its density is at most $\frac1\delta$. We may assume that $p$ is an exponential sum of order $m$ with $1\le m\le n-1$. Let $x_0$ be a point of the closure of $I$ in which $|p|$ is maximal. We define $q_0=p$, $q_1$, $q_2$, \dots\ as in Section~\ref{s:dense}, with this $x_0$. Let $i$ be the first index with $S_i<K(m-i)$ or $i=m$. By \eqref{eq:onestep} and Lemma~\ref{lem:cost}(b)
+\begin{equation}\label{eq:spreadsteps}
+D_\mu(p)\le i\,(\beta(\delta)+\eta)+D_\mu(q_i)\le i\Bigl(\log\frac2\delta+\eta\Bigr)+D_\mu(q_i).
+\end{equation}
+If $i=m$, then $D_\mu(q_i)=0$. Let $i<m$ and $m'=m-i$. The $m'+1$ frequencies of $q_i$ lie in an interval of length smaller than $Km'\le Kn$. By hypothesis $m'+1\le\theta n$, so $m'\le\theta(n-1)$. By \eqref{eq:weak} for $J=I$ the mean of $\max_I\log|q_i|-\log|q_i|$ over $E$ is at most
+\[
+m'\int_0^\infty\min\Bigl(1,\frac{A_1}\delta e^{-\tau}\Bigr)d\tau=m'\Bigl(1+\log\frac{A_1}\delta\Bigr)=m'\Bigl(\log\frac2\delta+1+\log\frac{A_1}2\Bigr).
+\]
+So $D_\mu(q_i)$ has the same bound, and in all cases
+\[
+D_\mu(p)\le(n-1)\Bigl(\log\frac2\delta+\eta+\theta\bigl(1+\log\tfrac{A_1}2\bigr)\Bigr)\le(n-1)\Bigl(\log\frac2\delta+2\eta\Bigr)=(n-1)\log\frac A\delta .
+\]
+Since $\int\log|p|\,d\mu\le\log\sup_E|p|$, this proves the theorem for different frequencies.
+
+Let now $\Lambda$ be a list with multiplicities, and suppose that every interval of length $2Kn/|I|$ contains at most $\theta n$ elements. Every $p\in\HL$ is the limit, uniformly on $I$, of functions $p_\nu\in H_{\Lambda_\nu}$, where the lists $\Lambda_\nu$ have $n$ different elements and converge to $\Lambda$. For large $\nu$ every interval of length $Kn/|I|$ contains at most $\theta n$ elements of $\Lambda_\nu$. So the inequality is true for $p_\nu$, and for $p$. This proves the theorem with $2K$ in place of $K$. \qed
+
+\begin{remark}
+So for lists with a large spread the constant $4$ is not the natural one. By Remark~\ref{rem:sharp} the cost $\beta(\delta)$ of one step is exact, but we do not know whether these costs can occur in all steps at the same time. For one progression with a large step the constant is smaller, see (b) in Section~\ref{ss:limits}.
+\end{remark}
+
+\subsection{Finite unions of intervals}
+For special measures $\mu$ the cost of one step is smaller than $\beta(\delta)$.
+
+\begin{proposition}\label{prop:unions}
+Let $E$ be a finite union of closed bounded intervals, let $\mu=w\,dt$ be a probability measure on $E$ with a density $w$ that is continuous on $E$, let $x_0\in\R$ and $\eta>0$. There is a number $K=K(\mu,\eta)$ such that for every exponential sum $q$ of order $m\ge1$ with $S(q)\ge Km$ and $q(x_0)\ne0$ the function $q_1$ of Lemma~\ref{lem:onestep} satisfies
+\[
+D_\mu(q)\le D_\mu(q_1)+\log2+\eta .
+\]
+\end{proposition}
+\begin{proof}
+Let $\eta'>0$ be such that $(1+\eta')(\log2+\eta')\le\log2+\eta$. Up to finitely many points $E$ is a union of nonoverlapping intervals $J_1,\dots,J_l$ of positive length such that $\sum_iB_i|J_i|\le1+\eta'$ for $B_i=\sup_{J_i}w$. If $S(q)\min_i|J_i|\ge K_0(\eta')m$, then Lemma~\ref{lem:cost}(c) for the intervals $J_i$ and the function $Q$ of Lemma~\ref{lem:onestep} shows that the integral in \eqref{eq:onestep} is at most $\sum_i(\log2+\eta')B_i|J_i|\le\log2+\eta$.
+\end{proof}
+
+\begin{corollary}\label{cor:reduction}
+Let $E$, $\mu$, $x_0$ and $\eta$ be as in Proposition~\ref{prop:unions}, let $K=K(\mu,\eta)$ and $c\ge\log2+\eta$. Suppose that there are numbers $\omega(m)\ge0$ such that
+\begin{equation}\label{eq:reduction}
+D_\mu(q)\le cm+\omega(m)
+\end{equation}
+for all $m\ge1$ and all exponential sums $q$ of order $m$ with $S(q)\le Km$ and $q(x_0)\ne0$. Then $D_\mu(q)\le cm+\max_{k\le m}\omega(k)$ for all exponential sums $q$ of order $m\ge1$ with $q(x_0)\ne0$, without a condition on the spread. If $\omega(m)=o(m)$, then this maximum is $o(m)$.
+\end{corollary}
+\begin{proof}
+We apply Proposition~\ref{prop:unions} as long as the current sum has an order $k\ge1$ and a spread larger than $Kk$. Every step lowers the order by one and costs at most $\log2+\eta\le c$. After $i$ steps the order is $0$, and then $D_\mu=0$, or \eqref{eq:reduction} is applicable for the order $m-i$. The last statement is clear.
+\end{proof}
+
+So for a fixed finite union of intervals a large spread is not the difficulty in \eqref{eq:T4}. It would be sufficient to have the inequality in the stronger form \eqref{eq:reduction}, with $c=\log(4|I|/|E|)$ and a measure $\mu$ with a continuous density, for lists whose spread is $O(n/|I|)$. We do not know such an inequality. Already for polynomials it depends on $\mu$. For the uniform measure on a short interval $E$ the constant $4$ has to be replaced by $2e$, as the powers of $z-a$ show, where $a$ is the centre of $E$.
+
+\section{Comparison with polynomials}\label{s:polynomials}
+Theorem~1.2 of \cite{L1} says the following. If $\Lambda$ is a list of $n$ real numbers, $p\in\HL$ and $b>0$, then there is a polynomial $q\in\cP_{n-1}$ with $q(0)=p(0)$ and
+\begin{equation}\label{eq:onepoly}
+\int_0^b|q|^2\varrho\,dt\le\int_0^b|p|^2\varrho\,dt\qquad\text{for every nondecreasing }\varrho\colon(0,b)\to[0,\infty).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:onesided}]
+Let $a=\essinf E$, $b=\esssup E$ and $G=(a,b)\setminus E$. Let $\varrho=W^{-2}$ on $(a,b)$ and $\varrho=0$ on $(0,a]$. Since $W$ is nonincreasing and $W\ge1$, the function $\varrho$ is nondecreasing on $(0,b)$ and $0\le\varrho\le1$. Let $p\in\HL$ with $\int_E|p|^2\,dt\le1$. For almost all $y\in G$ we have $|p(y)|\le K_\Lambda(y;E)\le W(y)$. Hence
+\[
+\int_0^b|p|^2\varrho\,dt\le\int_E|p|^2\,dt+\int_G|p|^2W^{-2}\,dt\le1+|G|\le2 .
+\]
+The polynomial $q$ in \eqref{eq:onepoly} satisfies $q(0)=p(0)$ and $\int_E|q|^2W^{-2}\,dt\le\int_0^b|q|^2\varrho\,dt\le2$. We divide $q$ by $\sqrt2$.
+\end{proof}
+
+The proof gives the constant $(1+|G|)^{1/2}$. It is $1$ if $E$ is an interval.
+
+For $x\ge0$ let $\varrho_0(x)=(\sqrt{1+x}+\sqrt x)^2$. By \cite[Corollary~1.4(b)]{L1}, and by approximation for lists with multiplicities, we have for all $p\in\HL$, for an interval $J$ of positive length and $y\in\R$
+\begin{equation}\label{eq:interval}
+|p(y)|\le n\,\varrho_0\Bigl(\frac{\dist(y,J)}{|J|}\Bigr)^{n-1}\sup_J|p| .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Let $|I|=1$ and $e=|E|\ge\frac34$. We may assume that $E$ is closed, and that $E$ is an interval or the union of two disjoint intervals $J_1$, $J_2$ of positive length. Let $g\ge0$ be the length of the gap between them, and let $C$ be the smallest interval that contains $E$. So $|C|=e+g\le1$.
+
+Let $y$ be a point of the gap, and $d_i=\dist(y,J_i)$. Then $d_1+d_2=g$ and $|J_1|+|J_2|=e$. So $d_i/|J_i|\le g/e$ for $i=1$ or $i=2$, and \eqref{eq:interval} for this $J_i$ gives
+\[
+\sup_C|p|\le n\,\varrho_0(g/e)^{n-1}\sup_E|p| .
+\]
+Let $y\in I\setminus C$ and $\alpha=\dist(y,C)$. Then $\alpha+|C|\le1$. We apply \eqref{eq:interval} to $C$ and obtain
+\[
+|p(y)|\le n^2\bigl(\varrho_0(\alpha/|C|)\,\varrho_0(g/e)\bigr)^{n-1}\sup_E|p| .
+\]
+It remains to prove $\varrho_0(\alpha/|C|)\varrho_0(g/e)\le3.65/e$ for $\alpha\ge0$. The left side is equal to
+\[
+\frac1e\Bigl(\bigl(\sqrt{|C|+\alpha}+\sqrt\alpha\bigr)\bigl(1+\sqrt{g/|C|}\,\bigr)\Bigr)^2\le\frac1e\Bigl(\bigl(1+\sqrt\alpha\bigr)\bigl(1+\sqrt{g/|C|}\,\bigr)\Bigr)^2 .
+\]
+From $e\ge\frac34$ and $|C|\le1-\alpha$ we obtain $\alpha\le\frac14$ and $g/|C|=1-e/|C|\le\frac{1/4-\alpha}{1-\alpha}\le\frac43\bigl(\frac14-\alpha\bigr)$. Let $u=\sqrt\alpha$ and $v=\bigl(\frac43(\frac14-\alpha)\bigr)^{1/2}$, so that $u^2+\frac34v^2=\frac14$. Then $u+v\le\bigl(1+\frac43\bigr)^{1/2}\cdot\frac12=\sqrt{7/12}$ and $uv=\frac2{\sqrt3}\,u\cdot\frac{\sqrt3}2v\le\frac1{\sqrt3}\cdot\frac14$. So $(1+u)(1+v)\le1+0.764+0.145<1.91$, and $1.91^2<3.65$. This proves \eqref{eq:two}. We have $n^2(3.65/4)^{n-1}\le1$ for $n\ge103$.
+\end{proof}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{L4}
+
+\bibitem[Fr]{Fr}
+O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov inequality}, preprint, arXiv:2606.24823 (2026).
+
+\bibitem[Ko]{Ko}
+O.~Kovrijkine, \emph{Some results related to the Logvinenko--Sereda theorem}, Proc. Amer. Math. Soc. \textbf{129} (2001), no.~10, 3037--3047.
+
+\bibitem[L1]{L1}
+Curated by Paata Ivanisvili, \emph{The exact $L^2$ form of Tur\'an's lemma and the constant $4$}, companion preprint, version~1, 2026.
+
+\bibitem[L3]{L3}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma for measurable sets: frequencies without large gaps}, companion preprint, version~1.1, 2026.
+
+\bibitem[L4]{L4}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma for measurable sets: clustered frequencies and blocks of a progression}, companion preprint, version~1, 2026.
+
+\bibitem[Na]{Na}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem[Re]{Re}
+E.~J.~Remez, \emph{Sur une propri\'et\'e extr\'emale des polyn\^omes de Tchebychef}, Commun. Inst. Sci. Math. M\'ec. Univ. Kharkoff Soc. Math. Kharkoff (4) \textbf{13} (1936), no.~1, 93--95.
+
+\bibitem[Rep]{R}
+Curated by Paata Ivanisvili, \emph{The constant $4$ is right for sets of small relative measure}, report, 2026; the complete proof is in the file \path{targets/turan-measurable-sharp/constructor_A.md} of the repository that contains this paper.
+
+\bibitem[S]{S}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with a small exceptional set}, companion preprint, version~1, 2026.
+
+\bibitem[Tu]{Tu}
+P.~Tur\'an, \emph{Eine neue Methode in der Analysis und deren Anwendungen}, Akad\'emiai Kiad\'o, Budapest, 1953.
+
+\bibitem[TY]{TY}
+S.~Tikhonov and P.~Yuditskii, \emph{Sharp Remez inequality}, Constr. Approx. \textbf{52} (2020), no.~2, 233--246.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,932 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Turan's lemma for measurable sets: clustered frequencies and blocks of a progression},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HL}{H_\Lambda}
+\newcommand{\VdM}{\Delta}
+\newcommand{\ot}{\otimes}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Wr}{Wr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\capa}{cap}
+
+\begin{document}
+
+\title[Tur\'an's lemma: clusters and blocks]{Tur\'an's lemma for measurable sets:\\ clustered frequencies and blocks of a progression}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A05; Secondary 26D05, 30C15, 34C10, 41A17, 82B23}
+\keywords{Tur\'an's lemma, Remez inequality, exponential sums, Wronskian, unitary integral, Gaudin model, disconjugacy}
+
+\begin{abstract}
+Let $p$ be a sum of $n$ exponentials with real frequencies, repeated frequencies being allowed, let $I$ be an interval, and let $E\subset I$ be a measurable set with $|E|\ge\delta_0|I|$. For algebraic polynomials of degree $n-1$ one has $\sup_I|p|\le(4|I|/|E|)^{n-1}\sup_E|p|$, and $4$ is the best constant. For arbitrary real frequencies this is known with $21$ in place of $4$. We prove the inequality with the constant $4$ for large $n$ if there are at most $\kappa n$ different frequencies and they lie in an interval of length $O(n/|I|)$; here finitely many groups of frequencies of small diameter may be counted as single frequencies. We also prove it if there are at most $cn^{1/3}$ different frequencies at arbitrary distances. Up to a factor $e^{o(n)}$ it is true if the frequencies are, with few exceptions, the union of $o(n/\log n)$ blocks of one arithmetic progression, also if the period of the progression is shorter than $I$. If the list of the frequencies is symmetric and no real sum has more than $n-1$ zeros on an interval slightly longer than $I$, then the inequality holds for every $n$. The first three results follow from a bound for the determinants $\det(f_i(x_j))$ of the space spanned by the components of $p$ in terms of the zeros of its Wronskian. We derive it from theorems of Mukhin, Tarasov and Varchenko and of Karp, Mukhin and Tarasov by means of an integral over the unitary group. The last result is proved by moving zeros.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+Let $\Lambda=(\lambda_1,\dots,\lambda_n)$ be a list of real numbers, in which repetitions are allowed. By $\HL$ we denote the $n$-dimensional space spanned by the functions $x^re^{i\lambda x}$, where $\lambda$ is a member of $\Lambda$ and $r\ge0$ is an integer smaller than its multiplicity. If the $\lambda_j$ are different, then $\HL$ consists of the sums $\sum_jc_je^{i\lambda_jx}$; if all $\lambda_j$ are $0$, it consists of the polynomials of degree at most $n-1$. The difference between the largest and the smallest element of $\Lambda$ is called the \emph{spread} of $\Lambda$. Let $I$ be a bounded interval and $E\subset I$ a measurable set of positive Lebesgue measure $|E|$. Nazarov \cite[Theorem~1.5]{Na} proved that
+\begin{equation}\label{eq:nazarov}
+\sup_I|p|\le\Bigl(\frac{A\,|I|}{|E|}\Bigr)^{n-1}\sup_E|p|\qquad(p\in\HL)
+\end{equation}
+with $A=316$; for intervals $E$ this is Tur\'an's lemma \cite{Tu}. By \cite[Theorem~1.4]{L3} one can take $A=21$. For polynomials the inequality holds with $A=4$, by the inequality of Remez \cite{Re}, and no smaller absolute constant is possible. It is not known whether $A=4$ is possible for all lists. In this paper we study for which lists of frequencies
+\begin{equation}\label{eq:T4}
+\sup_I|p|\le\Bigl(\frac{4\,|I|}{|E|}\Bigr)^{n-1}e^{o(n)}\sup_E|p|\qquad(p\in\HL)
+\end{equation}
+as $n\to\infty$, or the same inequality without the factor $e^{o(n)}$. If \eqref{eq:T4} were true for all lists, uniformly for $|E|\ge\delta_0|I|$ and every fixed $\delta_0>0$, then the constant $A_n$ of \eqref{eq:nazarov} for a given $n$ would satisfy $\limsup_nA_n=4$; see Section~\ref{ss:open}.
+
+The inequality with the constant $4$ and without an additional factor is known if $E$ is an interval \cite[Theorem~1.3]{L1}, and if $\Lambda$ is an arithmetic progression with $n$ terms \cite[Theorem~1.1]{L2}. By \cite[Theorem~1.1 and Corollary~1.3]{L3}, \eqref{eq:T4} is true if the gaps of $\Lambda$ that are longer than $2.19/|I|$ have the total length $o(n/|I|)$. So the open lists have many large gaps. A typical case consists of clusters of frequencies.
+
+\subsection{Results}\label{ss:results}
+Our first inequality holds for all $n$ and all sets $E$. It is useful if the number of different frequencies is small compared with $n$.
+
+\begin{theorem}\label{thm:few}
+Let $\Lambda$ be a list of $n$ real numbers with at most $k$ different elements, $1\le k\le n/16$, and with spread at most $sn/|I|$, $s\ge0$. Then for all measurable sets $E\subset I$ with $|E|>0$ and all $p\in\HL$
+\begin{equation}\label{eq:few}
+\sup_I|p|\le\Bigl(\frac{4|I|}{|E|}\Bigr)^{n-1}\exp\Bigl\{3\sqrt{kn}+3k\log\frac{16\,(s+4)\,n\,|I|}{k\,|E|}\Bigr\}\sup_E|p| .
+\end{equation}
+\end{theorem}
+
+So \eqref{eq:T4} holds, uniformly in $E$ and in the positions of the frequencies, if $k=o(n)$, $k\log(2+s)=o(n)$ and $k\log(|I|/|E|)=o(n)$. If $|E|/|I|$ is bounded from below, then for large $n$ no additional factor is needed. This is so even for a small positive proportion of different frequencies, and groups of small diameter count as one frequency.
+
+\begin{theorem}\label{thm:bounded}
+For all $s_0>0$ and $\delta_0\in(0,1)$ there is a number $\kappa_0>0$, and for every integer $K\ge0$ there are $\kappa_1>0$ and $n_0$, such that the following is true for $n\ge n_0$. Let $\Lambda$ be a list of $n$ real numbers with spread at most $s_0n/|I|$ that is the union of lists $\Lambda_0,\Lambda_1,\dots,\Lambda_K$, where $\Lambda_0$ has at most $\kappa_0n$ different elements and each of the lists $\Lambda_1,\dots,\Lambda_K$ lies in an interval of length $\kappa_1n/|I|$. Then
+\begin{equation}\label{eq:bounded}
+\sup_I|p|\le e^{-cn}\Bigl(\frac{4|I|}{|E|}\Bigr)^{n-1}\sup_E|p|,\qquad c=\frac{\delta_0^2}{128000},
+\end{equation}
+for all measurable $E\subset I$ with $|E|\ge\delta_0|I|$ and all $p\in\HL$.
+\end{theorem}
+
+In particular \eqref{eq:bounded} holds if $\Lambda$ has at most $\kappa_0n$ different elements. Nothing is assumed about the fine structure of the groups $\Lambda_1,\dots,\Lambda_K$, and $\kappa_0$ does not depend on their number. The following consequence describes the lists by their limit distributions.
+
+\begin{corollary}\label{cor:atomic}
+Let $\Lambda_n$, $n\to\infty$, be lists of $n$ real numbers with spread at most $s_0n/|I|$, and let $\mu_n=\frac1n\sum_{\lambda\in\Lambda_n}\delta_{(\lambda-\min\Lambda_n)|I|/n}$. If every weak limit of a subsequence of $(\mu_n)$ is a purely atomic measure, then for every $\delta_0\in(0,1)$ there is $n_0$ such that \eqref{eq:bounded} holds for $\Lambda=\Lambda_n$, $n\ge n_0$.
+\end{corollary}
+
+If the number of different frequencies is much smaller, then no condition on the spread is necessary.
+
+\begin{theorem}\label{thm:anyspread}
+For every $\delta_0\in(0,1)$ there are $c_1>0$ and $n_0$ such that \eqref{eq:bounded} holds for all $n\ge n_0$, all lists $\Lambda$ of $n$ real numbers with at most $c_1n^{1/3}$ different elements, all measurable $E\subset I$ with $|E|\ge\delta_0|I|$ and all $p\in\HL$.
+\end{theorem}
+
+In these theorems most frequencies are repeated or lie in small groups. The next theorem concerns lists of different frequencies with large gaps. A \emph{block} is a set $\{a,a+1,\dots,a+l\}$ of consecutive integers, $l\ge0$.
+
+\begin{theorem}\label{thm:blocks}
+Let $h>0$ and $\gamma\in\R$, let $A\subset\Z$ be the union of $k\ge1$ disjoint blocks, and let $N$ be the number of elements of $A$. Let $\Lambda$ be a list of $n$ real numbers, all but $m_0$ of which are different elements of $\gamma+hA$, and suppose that $\Lambda$ and $\gamma+hA$ lie in an interval of length $S$. Then for all measurable $E\subset I$ with $|E|>0$ and all $p\in\HL$
+\begin{equation}\label{eq:blocks}
+\sup_I|p|\le\Bigl(\frac{4|I|}{|E|}\Bigr)^{N-k}\Bigl(\frac{15\,(N+n+S|I|)\,|I|}{|E|}\Bigr)^{4\kappa}\sup_E|p|,\qquad\kappa=\begin{cases}k-1&\text{if }m_0=0,\\k+m_0&\text{if }m_0\ge1.\end{cases}
+\end{equation}
+If $m_0=0$, then $n$ can be omitted in the second factor, and if in addition $h|I|>\frac52$, then $\sup_I|p|$ can be replaced by $\sup_\R|p|$.
+\end{theorem}
+
+There is no condition on $h|I|$. So the period $2\pi/h$ of the progression may be shorter than $I$. For $k=1$ and $m_0=0$ the inequality is \eqref{eq:nazarov} with $A=4$ for progressions, which is known. For $h\to0$ the blocks become points with multiplicities.
+
+\begin{corollary}\label{cor:blocks}
+Let $\delta_0>0$ be fixed. The inequality \eqref{eq:T4} holds uniformly for $|E|\ge\delta_0|I|$ for all lists with spread at most $n^{O(1)}/|I|$ that become the union of $o(n/\log n)$ blocks of one arithmetic progression if at most $o(n)$ elements are added and at most $o(n/\log n)$ elements are removed.
+\end{corollary}
+
+The last theorem holds for every $n$. For $r\ge1$ let
+\[
+c_n(r)=\Bigl(\sum_{k=0}^{n-1}(2k+1)P_k(2r-1)^2\Bigr)^{1/2},\qquad\rho(r)=2r-1+2\sqrt{r^2-r},
+\]
+where $P_k$ are the Legendre polynomials. The function $c_n$ is increasing. By \cite[Theorem~1.3 and its proof]{L1} we have for intervals $J\subset I$, $|J|>0$, and all lists $\Lambda$ of $n\ge2$ real numbers
+\begin{equation}\label{eq:interval}
+\sup_I|p|\le c_n\Bigl(\frac{|I|}{|J|}\Bigr)\sup_J|p|\quad(p\in\HL),\qquad c_n(r)\le\min\bigl\{n\,\rho(r)^{n-1},\,\bigl(\tfrac{49}{60}\bigr)^{1/2}(4r)^{n-1}\bigr\}.
+\end{equation}
+
+\begin{theorem}\label{thm:symmetric}
+Let $n\ge2$, and let $\lambda_1\le\dots\le\lambda_n$ be a list $\Lambda$ with $\lambda_j+\lambda_{n+1-j}=2\omega$ for all $j$. Suppose that for some $\eps>0$ no function $q\not\equiv0$ in $e^{-i\omega x}\HL$ that is real on $\R$ has more than $n-1$ zeros, counted with multiplicities, in an open interval of length $|I|+\eps$. Then for all measurable $E\subset I$ with $|E|>0$ and all $p\in\HL$
+\begin{equation}\label{eq:symmetric}
+\sup_I|p|\le c_n\Bigl(\frac{|I|}{|E|}\Bigr)\sup_E|p|\le\Bigl(\frac{4|I|}{|E|}\Bigr)^{n-1}\sup_E|p| .
+\end{equation}
+The assumption is satisfied if $\Lambda$ is, as a list, the union of finitely many arithmetic progressions, each of them symmetric about $\omega$, with steps smaller than $2\pi/|I|$. It is also satisfied if the $\lambda_j$ are different and all gaps are smaller than $\pi/|I|$.
+\end{theorem}
+
+For example, $\Lambda$ may be a progression with step smaller than $2\pi/|I|$ in which every element is repeated $k$ times. For different frequencies with gaps at most $\pi/|I|$ the theorem is \cite[Theorem~1.2]{L3}. The Chebyshev polynomials show that the factor in front of $\sup_E|p|$ in \eqref{eq:symmetric} cannot be smaller than $T_{n-1}(2r-1)\ge\frac12\rho(r)^{n-1}$, $r=|I|/|E|$, if all lists of the theorem are admitted. So the factor $c_n(r)$ is best possible up to a factor $2n$.
+
+\subsection{Which lists remain open}\label{ss:open}
+Let $\delta_0>0$ be fixed and $|E|\ge\delta_0|I|$. By the results above and by \cite{L3,L5}, \eqref{eq:T4} is known for sequences of lists of the following kinds.
+\begin{enumerate}
+\item[(i)] There are few different frequencies, up to finitely many small groups: the lists of Theorems~\ref{thm:bounded} and~\ref{thm:anyspread}, and the lists with $k=o(n)$ different elements and $k\log(2+s)=o(n)$ in Theorem~\ref{thm:few}.
+\item[(ii)] The lists of Corollary~\ref{cor:blocks}: few blocks of one progression, with few exceptions.
+\item[(iii)] There are no large gaps: the gaps longer than $2.19/|I|$ have the total length $o(n/|I|)$.
+\item[(iv)] The symmetric lists of Theorem~\ref{thm:symmetric}.
+\item[(v)] The lists without a large concentration: at most $\theta n$ elements lie in one interval of length $Kn/|I|$, where $\theta>0$ and $K$ are absolute constants \cite[Theorem~1.3]{L5}.
+\end{enumerate}
+The theorems do not allow mixtures of these kinds. For lists with spread $O(n/|I|)$ the following remains. The limit distributions of Corollary~\ref{cor:atomic} have a continuous part, there are more than $\kappa_0n$ different frequencies, and this remains true if finitely many small groups are replaced by points. The large gaps have a total length of at least $cn/|I|$, and the list is not contained in few blocks of one progression. Simple examples with $|I|=1$ and $|E|=\frac12$ are
+\begin{enumerate}
+\item[(a)] $\lambda_j=3j+\eps_j$, $1\le j\le n$, with independent random $\eps_j\in[-\frac1{100},\frac1{100}]$;
+\item[(b)] the number $0$, repeated $n/2$ times, together with the block $\{n+1,\dots,n+n/2\}$;
+\item[(c)] the numbers $3j$, $1\le j\le\frac32n$, without a random third of them.
+\end{enumerate}
+In (b) each of the two parts alone is covered by the theorems, but the union is not. For arbitrary lists the best constant that we know is $21$. The paper \cite{L5} contains also results for all lists under conditions on the set $E$.
+
+For small ratios $|E|/|I|$ more is known: for every $\eta>0$ there is $\delta_0>0$ such that \eqref{eq:nazarov} holds with $A=4+\eta$ for all $n$, all lists and all $E\subset I$ with $0<|E|\le\delta_0|I|$ \cite[Theorem~A]{R}. So if \eqref{eq:T4} holds for all lists, uniformly for $|E|\ge\delta_0|I|$ and every $\delta_0>0$, then $\limsup_nA_n=4$.
+
+\subsection{Comparison with the literature}\label{ss:literature}
+\emph{The constant.} For measurable sets and arbitrary frequencies Nazarov's constant is $316$ \cite[Theorem~1.5]{Na}. Friedland \cite[Theorem~1.2]{Fr} has a new proof, also with a geometric mean on the right side, with a constant that is not specified. The constant $21$ is from \cite{L3}. For one arithmetic progression and one period the best inequality is due to Tikhonov and Yuditskii \cite[Theorem~1.2]{TY}. We found no inequality with the constant $4$ for repeated or clustered frequencies or for several blocks of a progression.
+
+\emph{Determinants.} Let $V$ be spanned by $k$ functions $P_j(z)e^{i\mu_jz}$ with polynomials $P_j$ and different real $\mu_j$. In Theorem~\ref{thm:W} we bound $|\det(f_i(x_j))|$, where $f_1,\dots,f_k$ is a basis of $V$ and the points $x_j$ are real, by the Vandermonde determinant of the $x_j$ and the zeros of the Wronskian. The operators behind the proof, the higher Gaudin Hamiltonians, were introduced by Alexandrov, Leurent, Tsuboi and Zabrodin \cite{ALTZ}. Karp, Mukhin and Tarasov \cite{KMT} proved, with results of \cite{MTV}, that their eigenvalues are the Pl\"ucker coordinates of $V$; for spaces of polynomials see Karp and Purbhoo \cite{KP}. New here are the representation \eqref{eq:Wstar} of the determinant by an integral over the unitary group and the bound that follows from it. A related qualitative statement is the disconjugacy theorem \cite[Theorem~1.9]{KP}: if all zeros of the Wronskian of a real space of polynomials of dimension $k$ are real, then no element of the space has $k$ zeros on an interval without such zeros. A bound of the form $|\det(f_i(x_j))|\le\frac{|\prod_{i<j}(x_j-x_i)|}{0!1!\cdots(k-1)!}\sup|\Wr(f_1,\dots,f_k)|$ was suggested for general smooth functions by D.~Serre (MathOverflow, question 277771, 2017). In this generality it is false. For $f_1=\cosh$, $f_2=\sinh$ the Wronskian is $1$ and the determinant is $\sinh(x_2-x_1)$. For real $\mu_j$ and constant $P_j$ it is true.
+
+\emph{Zeros.} The assumption of Theorem~\ref{thm:symmetric} says that $|I|$ is smaller than the critical length of a real space of exponential sums. Critical lengths are studied by Troch \cite{Tr} and by Carnicer, Mainar and Pe\~na \cite{CMP}; for disconjugacy in general see Coppel \cite{Co}. The comparison of $E$ with an interval by moving zeros is classical for polynomials, see \cite[Section~2]{NSV}. In \cite{L3} it was used for lists with small gaps.
+
+\subsection{Ideas of the proofs}\label{ss:ideas}
+Let $p=\sum_{j=1}^kP_j(x)e^{i\mu_jx}$ with different $\mu_j$ and $d=\sum_j\deg P_j$, so that $d+k\le n$. Let $b$ be a maximum point of $|p|$ on $I$. If $k=1$, then $|p(b)/p(a)|=\prod_s|b-t_s|/|a-t_s|$ with the zeros $t_s$ of $P_1$, and P\'olya's inequality for the set where a monic polynomial is small gives a point $a\in E$ for which this is at most $(4|I|/|E|)^d$. For $k\ge2$ the zeros of $p$ itself are of no use, because they can move in a complicated way if $k$ large terms cancel. We use instead the $d$ zeros $t_s$ of the Wronskian of the $k$ functions $P_je^{i\mu_jx}$. By Cramer's rule $p(b)=\sum_{l<k}p^{(l)}(a)D_l/\Wr(a)$ with certain determinants $D_l$. The bound of Theorem~\ref{thm:W} and its derivative version, Lemma~\ref{lem:J}, show that $|D_l/\Wr(a)|$ is at most $\prod_s\max(1,|b-t_s|/|a-t_s|)$ times a factor that is small on the exponential scale if $k=o(n)$. The derivatives $p^{(l)}(a)$ are harmless for most $a\in E$, because $|p|$ does not grow much from $a$ to nearby complex points. So again P\'olya's inequality gives the constant $4$.
+
+Theorem~\ref{thm:bounded} follows because P\'olya's inequality is not sharp in our situation (Lemma~\ref{lem:room}), and because the frequencies of a small group can be moved to one point at the cost of a few additional repetitions (Lemma~\ref{lem:replace}). In Theorem~\ref{thm:anyspread} the frequencies are divided into groups that are far from each other compared with their diameters. On short intervals the sum of the groups behaves like a sum of $k$ exponentials, so every group is bounded on most of $E$. For Theorem~\ref{thm:blocks} we write $p(x)=P(e^{ihx})$ with a polynomial $P$ that has $k$ blocks of coefficients, and use the determinant inequality for spaces of polynomials at points of the unit circle. Here no derivatives are needed. We compare $P(\beta)$ with the values of $P$ at $k$ points of $E$ near a good point. In Theorem~\ref{thm:symmetric} we show that for an extremal function $q$ the set where $|q|\le1$ is an interval; otherwise a gap of this set could be closed by moving some of the zeros of $q$.
+
+The sections can be read independently, except that Sections~\ref{s:transition}--\ref{s:anyspread} use Theorem~\ref{thm:W}, Section~\ref{s:blocks} uses Proposition~\ref{prop:complex} and Lemma~\ref{lem:doubling}, and Section~\ref{s:symmetric} uses only \eqref{eq:interval}.
+
+\section{A determinant inequality}\label{s:determinant}
+For $x=(x_1,\dots,x_k)\in\C^k$ let $\VdM(x)=\prod_{i<j}(x_j-x_i)$. Matrices act on $\C^k$ with the standard inner product, $\|\cdot\|$ is the operator norm, and $dU$ is the Haar probability measure of the unitary group $U(k)$.
+
+\begin{theorem}\label{thm:W}
+Let $\mu_1,\dots,\mu_k$ be different real numbers, let $P_1,\dots,P_k\ne0$ be polynomials with complex coefficients, $d=\sum_j\deg P_j$, and let $V$ be the span of the functions $P_j(z)e^{i\mu_jz}$. Then $\dim V=k$, and there are $t_1,\dots,t_d\in\C$ such that for every basis $f_1,\dots,f_k$ of $V$
+\begin{equation}\label{eq:wronskian}
+\Wr(f_1,\dots,f_k)(z)=C\,e^{i(\mu_1+\dots+\mu_k)z}\prod_{s=1}^d(z-t_s),\qquad C\ne0 .
+\end{equation}
+If the basis is normalized by $C=1$, then for all \emph{real} $x_1,\dots,x_k$
+\begin{equation}\label{eq:W}
+\bigl|\det\bigl(f_i(x_j)\bigr)_{i,j=1}^k\bigr|\le\frac{|\VdM(x)|}{0!\,1!\cdots(k-1)!}\,\prod_{s=1}^d\,\max_{1\le l\le k}|x_l-t_s| .
+\end{equation}
+\end{theorem}
+
+For $k=1$ there is equality in \eqref{eq:W}. The numbers $t_s$ are arbitrary complex numbers. The proof occupies Sections~\ref{ss:quoted} and~\ref{ss:formula}.
+
+\subsection{The Wronskian and the quoted theorems}\label{ss:quoted}
+Let $D=\frac d{dz}$. We have $(P_je^{i\mu_jz})^{(l)}=e^{i\mu_jz}(D+i\mu_j)^lP_j$, and $(D+i\mu_j)^lP_j$ is $(i\mu_j)^lP_j$ plus terms of degree less than $\deg P_j$. So the Wronskian of the functions $P_je^{i\mu_jz}$ is $e^{i(\mu_1+\dots+\mu_k)z}g(z)$ with a polynomial $g$, and the coefficient of $z^d$ in $g$ is the product of the leading coefficients of the $P_j$ and of $\det((i\mu_j)^l)_{0\le l<k,\,1\le j\le k}\ne0$. This proves \eqref{eq:wronskian}. A change of the basis multiplies the Wronskian by a constant.
+
+Let $h=\diag(i\mu_1,\dots,i\mu_k)$. For a partition $\lambda=(\lambda_1\ge\dots\ge\lambda_k\ge0)$ let $s_\lambda$ be the Schur polynomial, let $s_\lambda(H)$ be its value at the eigenvalues of a $k\times k$ matrix $H$, and let $l_i=\lambda_i+k-i$. For a function $F$ of $H$ with values in $\End((\C^k)^{\ot d})$ let
+\[
+(\partial_sF)(H)=\sum_{i,j=1}^k\frac{d}{d\eps}\Big|_{\eps=0}F(H+\eps E_{ji})\,E_{ij}^{(s)}\qquad(1\le s\le d),
+\]
+where $E_{ij}$ are the matrix units and $E_{ij}^{(s)}$ acts in the $s$-th tensor factor. The \emph{higher Gaudin Hamiltonians} of \cite{ALTZ,KMT} are the operators
+\[
+T_\lambda(t)=(t-t_1+\partial_1)\cdots(t-t_d+\partial_d)\,s_\lambda(H)\big|_{H=h}\in\End\bigl((\C^k)^{\ot d}\bigr),\qquad t\in\C,
+\]
+and $T_\lambda(t)=s_\lambda(h)$ if $d=0$. For a basis $f_1,\dots,f_k$ of $V$ the \emph{Pl\"ucker coordinates} of $V$ at $t$ are
+\[
+\pi_\lambda(t)=\det\bigl(f_j^{(\lambda_{k+1-r}+r-1)}(t)\bigr)_{r,j=1}^k ;\qquad\pi_0(t)=\Wr(f_1,\dots,f_k)(t).
+\]
+We use the following result of Mukhin, Tarasov and Varchenko \cite[Theorem~7.1]{MTV} and of Karp, Mukhin and Tarasov \cite[Theorems~2.5 and~4.1]{KMT}. \emph{Suppose that $t_1,\dots,t_d$ are different. Then there is a unit vector $w\in(\C^k)^{\ot d}$ that is an eigenvector of all operators $T_\lambda(t)$, such that for every $t\in\C$ the eigenvalues are the numbers $\pi_\lambda(t)$, up to a factor that does not depend on $\lambda$.} In \cite{KMT} this is stated for arbitrary complex numbers $i\mu_j$ and $t_s$; in \cite{MTV} the numbers $i\mu_j$ have to be different, as they are here.
+
+\subsection{An integral over the unitary group}\label{ss:formula}
+Let $X=\diag(x_1,\dots,x_k)$ with $x\in\C^k$, and put
+\begin{equation}\label{eq:RX}
+R(X)=\int_{U(k)}e^{\tr(hUXU^*)}\bigotimes_{s=1}^d\bigl(UXU^*-t_s\bigr)\,dU\in\End\bigl((\C^k)^{\ot d}\bigr).
+\end{equation}
+
+\begin{proposition}\label{prop:formula}
+Let $f_1,\dots,f_k$ be the normalized basis of Theorem~\ref{thm:W}. There is a unit vector $w\in(\C^k)^{\ot d}$ such that for all $x\in\C^k$
+\begin{equation}\label{eq:Wstar}
+R(X)w=\varphi(X)w,\qquad\det\bigl(f_i(x_j)\bigr)_{i,j=1}^k=\frac{\VdM(x)}{0!\,1!\cdots(k-1)!}\,\varphi(X).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Suppose first that $t_1,\dots,t_d$ are different, and let $w$ be the vector of the quoted theorem. Fix $t\in\C\setminus\{t_1,\dots,t_d\}$, and let $y_j=x_j-t$, $Y=\diag(y_1,\dots,y_k)$.
+
+\emph{Expansion of the determinant.} We insert Taylor's formula $f_i(x_j)=\sum_mf_i^{(m)}(t)y_j^m/m!$ and use the Cauchy--Binet formula. The minors of the matrix $(y_j^m)$ are $\det(y_j^{\lambda_{k+1-r}+r-1})_{r,j}=s_\lambda(y)\VdM(y)$. Since $\VdM(y)=\VdM(x)$, we get
+\begin{equation}\label{eq:expansion}
+\det\bigl(f_i(x_j)\bigr)=\VdM(x)\sum_\lambda\frac{\pi_\lambda(t)\,s_\lambda(y)}{l_1!\cdots l_k!} .
+\end{equation}
+Let $T_\lambda(t)w=\vartheta_\lambda w$. We have $T_0(t)=\prod_s(t-t_s)\ne0$ and $\pi_0(t)=e^{it\sum_j\mu_j}\prod_s(t-t_s)$. So the common factor in the quoted theorem is known, and
+\begin{equation}\label{eq:eigenvalues}
+\pi_\lambda(t)=e^{it\sum_j\mu_j}\,\vartheta_\lambda\qquad\text{for all }\lambda .
+\end{equation}
+
+\emph{The integral of Harish-Chandra, Itzykson and Zuber \cite{HC,IZ}.} For $k\times k$ matrices $H$ we have
+\begin{equation}\label{eq:HCIZ}
+\sum_\lambda\frac{s_\lambda(H)\,s_\lambda(y)}{l_1!\cdots l_k!}=\frac1{0!\,1!\cdots(k-1)!}\int_{U(k)}e^{\tr(HUYU^*)}\,dU .
+\end{equation}
+Indeed, $e^{\tr M}=\sum_\lambda\frac{f^\lambda}{|\lambda|!}s_\lambda(M)$ by the formula of Frobenius, where $f^\lambda$ is the dimension of the representation $\lambda$ of the symmetric group; by Schur's lemma $\int s_\lambda(HUYU^*)\,dU=s_\lambda(H)s_\lambda(y)/s_\lambda(1^k)$; and $\frac{f^\lambda}{|\lambda|!}=\frac{\prod_{i<j}(l_i-l_j)}{l_1!\cdots l_k!}$, $s_\lambda(1^k)=\frac{\prod_{i<j}(l_i-l_j)}{0!\,1!\cdots(k-1)!}$. The coefficients of $s_\lambda$ are nonnegative, so $|s_\lambda(M)|\le s_\lambda(1^k)\|M\|^{|\lambda|}$, and $\sum_\lambda\frac{f^\lambda}{|\lambda|!}s_\lambda(1^k)r^{|\lambda|}=e^{kr}$. Therefore the series converges locally uniformly in $H\in\C^{k\times k}$ and can be differentiated term by term.
+
+\emph{Summation.} Let $M$ be a fixed matrix. Since $\tr(E_{ji}M)=M_{ij}$, we have $\partial_se^{\tr(HM)}B=e^{\tr(HM)}M^{(s)}B$ if $B$ acts as the identity in the $s$-th factor. Hence $(t-t_1+\partial_1)\cdots(t-t_d+\partial_d)e^{\tr(HM)}=e^{\tr(HM)}\bigotimes_s(t-t_s+M)$. We apply this under the integral in \eqref{eq:HCIZ} with $M=UYU^*=UXU^*-t$ and put $H=h$. Since $\tr h=i\sum_j\mu_j$, this gives
+\begin{equation}\label{eq:sumT}
+\sum_\lambda\frac{T_\lambda(t)\,s_\lambda(y)}{l_1!\cdots l_k!}=\frac{e^{-it\sum_j\mu_j}}{0!\,1!\cdots(k-1)!}\,R(X) .
+\end{equation}
+We apply both sides to $w$. By \eqref{eq:eigenvalues} and \eqref{eq:expansion} the vector $w$ is an eigenvector of $R(X)$, and its eigenvalue $\varphi(X)$ satisfies \eqref{eq:Wstar}.
+
+\emph{Coinciding zeros.} Let the $P_j$ be arbitrary. We may assume that they are monic. For fixed $\mu_j$ and fixed degrees the discriminant of $\prod_s(z-t_s)$ is a polynomial in the coefficients of the $P_j$. It is not identically zero. To see this let $P_j(z)=\prod_i(z-R\xi_{ji})$ with $d$ different numbers $\xi_{ji}$. In the formula for the polynomial $g$ of Section~\ref{ss:quoted} every derivative of a $P_j$ loses a factor of the order $R$, so $R^{-d}g(R\zeta)$ converges to a constant times $\prod_{j,i}(\zeta-\xi_{ji})$ as $R\to\infty$, and for large $R$ the zeros of $g$ are different. So $V$ is the limit of spaces $V_\nu$ with the same $\mu_j$ and the same degrees for which the numbers $t_s$ are different, and the normalized bases and the $t_s$ converge. Let $w_\nu$ be the corresponding unit vectors. We pass to a subsequence with $w_\nu\to w$, and \eqref{eq:Wstar} follows in the limit, for all $x\in\C^k$ with the same $w$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \textup{\ref{thm:W}}]
+Let $x_1,\dots,x_k$ be real. For every unitary $U$ the matrix $UXU^*$ is self-adjoint, so $\tr(hUXU^*)$ is purely imaginary, because the numbers $\mu_j$ are real. The matrix $UXU^*-t_s=U(X-t_s)U^*$ is normal, and its norm is $\max_l|x_l-t_s|$. The norm of a tensor product is the product of the norms. Hence $|\varphi(X)|\le\|R(X)\|\le\prod_s\max_l|x_l-t_s|$, and \eqref{eq:Wstar} gives \eqref{eq:W}.
+\end{proof}
+
+The reality of the $\mu_j$ and of the $x_l$ is used only once, in $|e^{\tr(hUXU^*)}|=1$. For real exponents in place of $i\mu_j$ the theorem is false, as the example of $\cosh$ and $\sinh$ in Section~\ref{ss:literature} shows. If all exponents are $0$, then this factor is $1$ also for complex points, and we have the following version for polynomials.
+
+\begin{proposition}\label{prop:complex}
+Let $V$ be a $k$-dimensional space of polynomials with the basis $f_1,\dots,f_k$, and let $\Wr(f_1,\dots,f_k)(z)=\kappa\prod_{s=1}^d(z-\tau_s)$, $\kappa\ne0$. Then for all $x_1,\dots,x_k\in\C$
+\begin{equation}\label{eq:complex}
+\bigl|\det\bigl(f_i(x_j)\bigr)_{i,j=1}^k\bigr|\le\frac{|\kappa|\,|\VdM(x)|}{0!\,1!\cdots(k-1)!}\,\prod_{s=1}^d\,\max_{1\le l\le k}|x_l-\tau_s| .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+If the basis is changed, then both sides are multiplied by the same number. So we may assume that the $f_j$ are monic of degrees $n_1<\dots<n_k$. Then $\kappa=\prod_{i<j}(n_j-n_i)$ and $d=\sum_jn_j-\frac{k(k-1)}2$.
+
+For $\eps>0$ let $f_j^\eps(z)=f_j(z)e^{i\eps jz}$. By Section~\ref{ss:quoted} the Wronskian of these functions is $e^{i\eps(1+\dots+k)z}g_\eps(z)$ with a polynomial $g_\eps$ of degree $d'=\sum_jn_j$, and the coefficients of $g_\eps$ converge to those of $g_0(z)=\kappa\prod_s(z-\tau_s)$ as $\eps\to0$. We write $g_\eps(z)=C_\eps\prod_{s=1}^{d'}(z-t_s)$, where the $t_s$ depend on $\eps$. By the theorem of Hurwitz they can be numbered such that $t_s\to\tau_s$ for $s\le d$ and $|t_s|\to\infty$ for $s>d$. If $g_0(z_0)\ne0$, then $g_\eps(z_0)\to g_0(z_0)$ gives $|C_\eps|\prod_{s>d}|z_0-t_s|\to|\kappa|$. For every fixed $x$ and $s>d$ we have $|x-t_s|/|z_0-t_s|\to1$. Therefore
+\begin{equation}\label{eq:limitconst}
+|C_\eps|\prod_{s=d+1}^{d'}\max_l|x_l-t_s|\to|\kappa|\qquad(\eps\to0).
+\end{equation}
+We apply Proposition~\ref{prop:formula} to the space spanned by the $f_j^\eps$; the normalized basis is obtained if one of the functions is divided by $C_\eps$. Here $h=i\eps\diag(1,\dots,k)$. The matrix $X=\diag(x_1,\dots,x_k)$ is normal also for complex $x_l$, so $\|UXU^*-t_s\|=\max_l|x_l-t_s|$, and $|\tr(hUXU^*)|\le\eps k^2\max_l|x_l|$. Hence
+\[
+\bigl|\det\bigl(f_i^\eps(x_j)\bigr)\bigr|\le\frac{|C_\eps|\,|\VdM(x)|}{0!\,1!\cdots(k-1)!}\,e^{\eps k^2\max_l|x_l|}\,\prod_{s=1}^{d'}\max_l|x_l-t_s| .
+\]
+For $\eps\to0$ this is \eqref{eq:complex}, by \eqref{eq:limitconst}.
+\end{proof}
+
+For spaces of polynomials the analogue of Proposition~\ref{prop:formula} without the exponential factor also follows from \cite[Theorem~1.3]{KP} or from \cite[Theorem~4.1]{KMT} with $h=0$.
+
+\section{The transition from one point to another}\label{s:transition}
+Let $V$, $d$ and $t_1,\dots,t_d$ be as in Theorem~\ref{thm:W}, $k\ge2$, and let $f_1,\dots,f_k$ be a normalized basis. Let $a\ne b$ be real numbers and $\beta=b-a$. For $0\le l\le k-1$ let $D_l$ be the determinant of the $k\times k$ matrix with the rows $(f_1^{(j)}(a),\dots,f_k^{(j)}(a))$, $0\le j\le k-1$, in which the row with $j=l$ is replaced by $(f_1(b),\dots,f_k(b))$. Put
+\[
+m_s=\max\{|a-t_s|,|b-t_s|\}\ge\tfrac12|\beta|>0,\qquad\mu_*=\max_j|\mu_j|,\qquad L=\mu_*+\sum_{s=1}^d\frac1{m_s}+\frac{k-1}{|\beta|} .
+\]
+
+\begin{lemma}\label{lem:J}
+For $0\le l\le k-1$ we have $\displaystyle l!\,(k-1-l)!\,|D_l|\le|\beta|^{k-1}L^{k-1-l}\prod_{s=1}^dm_s$.
+\end{lemma}
+
+\begin{proof}
+Let $m=k-1$, $r=k-1-l$ and $\sigma=\sum_s1/m_s$. For $y\in\C^m$ let $\varphi(y)$ be the number $\varphi(X)$ of \eqref{eq:Wstar} for $X=\diag(a+y_1,\dots,a+y_m,b)$. It is an entire symmetric function of $y$, so it has an expansion in Schur polynomials of $y$. Let $\varphi_j$ be the coefficient of $s_{(1^j)}(y)$, where $(1^j)$ is the partition with $j$ parts $1$, and let $e_j=s_{(1^j)}$ be the elementary symmetric polynomials.
+
+\emph{Step 1: $D_l$ is a Schur coefficient.} By \eqref{eq:Wstar} with $x_j=a+y_j$, $j\le m$, and $x_k=b$ the determinant with the rows $f(a+y_1),\dots,f(a+y_m),f(b)$, $f=(f_1,\dots,f_k)$, is
+\[
+\frac{\VdM(y)}{0!\,1!\cdots(k-1)!}\,\prod_{j=1}^m(\beta-y_j)\,\varphi(y) .
+\]
+If we expand the first $m$ rows at $a$ as in \eqref{eq:expansion}, then the same determinant is $\VdM(y)\sum_\nu s_\nu(y)B_\nu/\prod_i(\nu_i+m-i)!$, where $\nu$ runs over the partitions with at most $m$ parts and $B_\nu$ is the determinant with the rows $f^{(\nu_i+m-i)}(a)$, $i=m,\dots,1$, and $f(b)$. For $\nu=(1^r)$ the numbers $\nu_i+m-i$ are $0,1,\dots,k-1$ without $l$. So $B_\nu=\pm D_l$, and the denominator is $0!\,1!\cdots(k-1)!/l!$. We compare the coefficients of $s_{(1^r)}$ and get that $\pm l!\,D_l$ is the coefficient of $s_{(1^r)}$ in $\prod_j(\beta-y_j)\,\varphi(y)=\sum_p(-1)^p\beta^{m-p}e_p(y)\varphi(y)$. By Pieri's rule $s_{(1^r)}$ occurs in $e_ps_\nu$ only for $\nu=(1^{r-p})$, and then once. Hence
+\begin{equation}\label{eq:pieri}
+l!\,|D_l|\le\sum_{p=0}^r|\beta|^{k-1-p}\,|\varphi_{r-p}| .
+\end{equation}
+
+\emph{Step 2.} We claim that
+\begin{equation}\label{eq:schurcoeff}
+|\varphi_j|\le\frac{(\mu_*+\sigma)^j}{j!}\,\prod_{s=1}^dm_s\qquad(0\le j\le m).
+\end{equation}
+This proves the lemma: since $\frac{r!}{(r-p)!}=\binom rpp!\le\binom rpr^p$, \eqref{eq:pieri} gives
+\[
+r!\,l!\,|D_l|\le|\beta|^{k-1}\prod_sm_s\sum_{p=0}^r\binom rp\Bigl(\frac r{|\beta|}\Bigr)^p(\mu_*+\sigma)^{r-p}=|\beta|^{k-1}\Bigl(\mu_*+\sigma+\frac r{|\beta|}\Bigr)^r\prod_sm_s,
+\]
+and $r\le k-1$.
+
+\emph{Step 3: proof of \eqref{eq:schurcoeff}.} For $U\in U(k)$ let $v$ be its last column, $M_0=a+\beta vv^*$, and let $\iota\colon\C^m\to\C^k$ be the isometry onto $v^\perp$ given by the first $m$ columns. Then $UXU^*=M_0+\iota\diag(y)\iota^*$. In \eqref{eq:RX} we replace $U$ by $U\diag(Q,1)$ with $Q\in U(m)$ and take the mean over $Q$. This does not change $v$, and $\iota$ becomes $\iota Q$. So
+\[
+\begin{gathered}
+\varphi(y)=\int_{U(k)}\int_{U(m)}G_U\bigl(Q\diag(y)Q^*\bigr)\,dQ\,dU,\\
+G_U(A)=e^{\tr(hM_0)}e^{\tr(hN)}\Bigl\langle\bigotimes_s(M_0-t_s+N)w,w\Bigr\rangle,\qquad N=\iota A\iota^* .
+\end{gathered}
+\]
+The part of $G_U(A)$ of degree $j$ in $A$ is
+\[
+e^{\tr(hM_0)}\sum_{q}\frac{(\tr hN)^{j-q}}{(j-q)!}\sum_{|J|=q}\Bigl\langle\bigl(N^{\ot q}\bigr)_J\ot\bigotimes_{s\notin J}(M_0-t_s)\,w,w\Bigr\rangle ,
+\]
+where $J\subset\{1,\dots,d\}$ and the index $J$ says in which factors $N^{\ot q}$ acts. Here $(\tr hN)^{j-q}N^{\ot q}=\Tr_{>q}\bigl[(1^{\ot q}\ot h^{\ot(j-q)})\,\iota^{\ot j}A^{\ot j}(\iota^*)^{\ot j}\bigr]$, and $\Tr_{>q}$ is the partial trace over the factors $q+1,\dots,j$. So this part is $\ell_U(A^{\ot j})$ with a linear form $\ell_U$ on $\End((\C^m)^{\ot j})$.
+
+(i) The mean of $(Q\diag(y)Q^*)^{\ot j}$ over $Q$ commutes with all $Q^{\ot j}$ and with the permutations of the factors. By Schur--Weyl duality it is $\sum_{|\nu|=j}\frac{s_\nu(y)}{s_\nu(1^m)}\Pi_\nu$ with the isotypic projections $\Pi_\nu$. For $\nu=(1^j)$ this is the projection onto the antisymmetric tensors, and $s_{(1^j)}(1^m)=\binom mj$. Hence $\varphi_j=\binom mj^{-1}\int_{U(k)}\ell_U(\Pi_{(1^j)})\,dU$.
+
+(ii) Let $A_j=\iota^{\ot j}\Pi_{(1^j)}(\iota^*)^{\ot j}$. This is the orthogonal projection of $(\C^k)^{\ot j}$ onto the antisymmetric tensors over $v^\perp$, that is, $A_j=\frac1{j!}\sum_\pi\sgn(\pi)\,\pi\,\varpi^{\ot j}$ with the projection $\varpi$ onto $v^\perp$, $\tr\varpi=m$. In the partial trace over the last factor the permutations with $\pi(j)=j$ give the factor $m$. The others give permutations of $j-1$ elements with the opposite sign, each of them $j-1$ times. So $\Tr_{>j-1}A_j=\frac{m-j+1}jA_{j-1}$, and by iteration $\Tr_{>q}A_j=\binom mj\binom mq^{-1}A_q$.
+
+(iii) Let $H_1,H_2$ be finite dimensional Hilbert spaces, let $A\ge0$ be an operator on $H_1\ot H_2$ and $B$ an operator on $H_2$. Then $\|\Tr_2[(1\ot B)A]\|\le\|B\|\,\|\Tr_2A\|$. Indeed, let $x,y,e\in H_1$ be unit vectors. Then $\langle\Tr_2[(1\ot B)A]y,x\rangle=\Tr\bigl[A^{1/2}(yx^*\ot B)A^{1/2}\bigr]=\Tr\bigl[A^{1/2}(ye^*\ot B)\cdot(ex^*\ot1)A^{1/2}\bigr]$, and by the Cauchy--Schwarz inequality for the Hilbert--Schmidt norm this is at most $\bigl(\Tr[A(yy^*\ot BB^*)]\bigr)^{1/2}\bigl(\Tr[A(xx^*\ot1)]\bigr)^{1/2}\le\|B\|\,\|\Tr_2A\|$.
+
+(iv) The matrix $M_0$ is self-adjoint and has the eigenvalues $a$ and $b$. So $|e^{\tr(hM_0)}|=1$ and $\|M_0-t_s\|=m_s$. By (ii), (iii) and $\|h\|=\mu_*$ the operator $\Tr_{>q}[(1^{\ot q}\ot h^{\ot(j-q)})A_j]$ has the norm at most $\mu_*^{j-q}\binom mj\binom mq^{-1}\le\mu_*^{j-q}\binom mj$. With (i) and with the elementary symmetric polynomial $e_q$ of the numbers $1/m_s$, which is at most $\sigma^q/q!$, we get
+\[
+|\varphi_j|\le\sum_{q=0}^j\frac{\mu_*^{j-q}}{(j-q)!}\sum_{|J|=q}\prod_{s\notin J}m_s=\prod_sm_s\sum_{q=0}^j\frac{\mu_*^{j-q}}{(j-q)!}\,e_q\Bigl(\frac1{m_1},\dots,\frac1{m_d}\Bigr)\le\frac{(\mu_*+\sigma)^j}{j!}\prod_sm_s .
+\]
+This is \eqref{eq:schurcoeff}.
+\end{proof}
+
+In the following we say that $q$ \emph{has $k$ different frequencies and $\nu$ terms} if $q(x)=\sum_{j=1}^kP_j(x)e^{i\mu_jx}$ with different real numbers $\mu_j$ and polynomials $P_j\ne0$, and $\nu=\sum_j(1+\deg P_j)$. The numbers $t_1,\dots,t_d$ of Theorem~\ref{thm:W} for the space $V$ spanned by the $P_je^{i\mu_jz}$ are called the \emph{numbers $t_s$ of $q$}; here $d=\nu-k$. If $q\in\HL$, then $k$ is at most the number of different elements of $\Lambda$, and $\nu\le n$.
+
+\begin{proposition}\label{prop:transition}
+Let $q$ have $k\ge2$ different frequencies $\mu_j$ and $\nu$ terms, let $|\mu_j|\le S/2$ for all $j$, and let $t_1,\dots,t_d$ be the numbers $t_s$ of $q$. Let $a\ne b$ be real, $|a-b|\le1$, $a\notin\{t_1,\dots,t_d\}$ and $0<\varrho\le1$. Then
+\[
+|q(b)|\le\max_{|z-a|\le\varrho}|q(z)|\cdot\Bigl(\frac{e\,(S+4\nu)}{(k-1)\varrho}\Bigr)^{k-1}\prod_{s=1}^d\max\Bigl\{1,\frac{|b-t_s|}{|a-t_s|}\Bigr\} .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $f_1,\dots,f_k$ be a normalized basis of $V$ and $\mathcal W=\Wr(f_1,\dots,f_k)(a)$, so $|\mathcal W|=\prod_s|a-t_s|\ne0$. By Cramer's rule the vector $(f_i(b))_i$ is the combination of the vectors $(f_i^{(l)}(a))_i$ with the coefficients $D_l/\mathcal W$, $0\le l\le k-1$. So $q(b)=\sum_lq^{(l)}(a)D_l/\mathcal W$. Let $\mathcal M=\max_{|z-a|\le\varrho}|q(z)|$. Cauchy's estimates give $|q^{(l)}(a)|\le l!\,\varrho^{-l}\mathcal M$. We have $m_s/|a-t_s|=\max\{1,|b-t_s|/|a-t_s|\}$. By Lemma~\ref{lem:J} and since $|\beta|\le1$ and $\varrho\le1$,
+\[
+|q(b)|\le\mathcal M\prod_s\frac{m_s}{|a-t_s|}\sum_{l=0}^{k-1}\frac{|\beta|^{k-1}L^{k-1-l}}{\varrho^l\,(k-1-l)!}\le\mathcal M\,\varrho^{-(k-1)}\prod_s\frac{m_s}{|a-t_s|}\sum_{r=0}^{k-1}\frac{(|\beta|L)^r}{r!} .
+\]
+Since $m_s\ge|\beta|/2$, we have $|\beta|L\le\frac S2+2d+k-1\le S+4\nu=:x$. Let $m=k-1$; then $m\le x$. For $r\le m$ we have $x^r\le(x/m)^mm^r$, so $\sum_{r\le m}x^r/r!\le(x/m)^me^m$.
+\end{proof}
+
+\section{Good points}\label{s:good}
+\subsection{Products}
+Let $I$ be a bounded interval, let $b$ be a point of its closure, and let $t_1,\dots,t_d\in\C$. For $A\ge1$ let
+\begin{equation}\label{eq:XA}
+X(A)=\Bigl\{a\in I:\prod_{s=1}^d\max\Bigl\{1,\frac{|b-t_s|}{|a-t_s|}\Bigr\}>A^d\Bigr\} ;
+\end{equation}
+this set is empty if $d=0$. P\'olya's inequality \cite{Po} says that $|\{a\in\R:|Q(a)|<c^d\}|\le4\cdot2^{-1/d}c$ for monic polynomials $Q$ of degree $d\ge1$ and $c>0$.
+
+\begin{lemma}\label{lem:room}
+Let $d\ge1$ and $A\ge1$.
+\begin{enumerate}
+\item[(a)] $|X(A)|\le4\cdot2^{-1/d}\,|I|/A$.
+\item[(b)] If $0<\delta_0<1$ and $A\le4/\delta_0$, then $|X(A)|\le(1-c_0)\,4|I|/A$ with $c_0=\delta_0^2/2000$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We may assume that $\bar I=[0,1]$. For $t\in\C$ let $t^*$ be the point of $[0,1]$ next to $\re t$. For $a\ne t,t^*$ we have
+\begin{equation}\label{eq:project}
+\max\Bigl\{1,\frac{|b-t|}{|a-t|}\Bigr\}\le\max\Bigl\{1,\frac{|b-t^*|}{|a-t^*|}\Bigr\} .
+\end{equation}
+To see this let $|b-t|>|a-t|$ and $u=\re t$. A fraction larger than $1$ increases if the same positive number is subtracted from numerator and denominator. So $|b-t|/|a-t|\le|b-u|/|a-u|$. If $u<0$, then $b>a$ and $\frac{b-u}{a-u}=1+\frac{b-a}{a-u}\le\frac ba$; the case $u>1$ is symmetric. By \eqref{eq:project} we may assume that $t_s\in[0,1]$ for all $s$.
+
+(a) We have $\max\{1,|b-t_s|/|a-t_s|\}\le1/|a-t_s|$. So $\prod_s|a-t_s|<A^{-d}$ on $X(A)$, and we apply P\'olya's inequality.
+
+(b) Let $r(t)=\min\{t,1-t\}$, $\theta=\frac1d\sum_sr(t_s)$ and $\theta_0=\delta_0^2/1000$. For $a,b,t\in[0,1]$ both $|a-t|$ and $|b-t|$ are at most $1-r(t)$. So $\prod_s|a-t_s|<A^{-d}\prod_s(1-r(t_s))$ on $X(A)$, and P\'olya's inequality gives $|X(A)|\le\frac4Ae^{-\theta}$. If $\theta\ge\theta_0$, then $e^{-\theta}\le1-\frac{\theta_0}2=1-c_0$, and (b) is proved.
+
+Let $\theta<\theta_0$. Then most of the $t_s$ are close to $0$ or $1$. Let $\tau=\delta_0/40$, and let $N_0$, $N_1$, $N_2$ be the sets of all $s$ with $t_s\le\tau$, with $t_s\ge1-\tau$, and of the others. As $r(t_s)>\tau$ for $s\in N_2$, this set has at most $d\theta_0/\tau$ elements. Let $Y(a)=\frac1d\sum_{s\in N_2}\log\frac1{|a-t_s|}\ge0$. Since $\int_0^1\log\frac1{|a-t|}da\le1+\log2$, we have $|\{Y>\frac12\}|\le2(1+\log2)\theta_0/\tau\le0.136\,\delta_0$. Now let $a\in X(A)$, $2\tau<a<1-2\tau$ and $Y(a)\le\frac12$. Then $a\ne b$. Let $a<b$. For $s\in N_1$ the point $t_s$ is closer to $b$ than to $a$, because $\frac{a+b}2<1-\tau$, and the factor in \eqref{eq:XA} is $1$. For $s\in N_0$ the factor is at most $b/(a-\tau)$, a number larger than $1$. For $s\in N_2$ it is at most $1/|a-t_s|$. Hence $\log A<\log\frac b{a-\tau}+\frac12$, that is, $a<\tau+be^{1/2}/A$. If $a>b$, then by symmetry $1-a<\tau+(1-b)e^{1/2}/A$. Altogether
+\[
+|X(A)|\le0.136\,\delta_0+4\tau+\frac{e^{1/2}}A=0.236\,\delta_0+\frac{e^{1/2}}A\le\frac4A\Bigl(0.236+\frac{e^{1/2}}4\Bigr)<0.65\cdot\frac4A,
+\]
+because $\delta_0\le4/A$. This is less than $(1-c_0)\frac4A$.
+\end{proof}
+
+\subsection{Growth}
+In this section $|I|=1$, the center of $I$ is $0$, and $q\not\equiv0$ is a sum with $\nu$ terms whose frequencies lie in $[-\frac S2,\frac S2]$; the number $S\ge0$ may be larger than the spread. There is no condition on the number of different frequencies.
+
+\begin{lemma}\label{lem:growth}
+$|q(z)|\le e^{S|\im z|/2}\bigl(8(1+|z|)\bigr)^{\nu-1}\sup_I|q|$ for all $z\in\C$.
+\end{lemma}
+
+\begin{proof}
+Let $\sup_I|q|=1$. For real $x$ with $|x|\ge\frac12$ we have $I\subset[-|x|,|x|]$, and \eqref{eq:interval} gives $|q(x)|\le(8|x|)^{\nu-1}$. Let $\im z\ge0$ and $G(z)=q(z)e^{iSz/2}(z+i)^{-(\nu-1)}$. The frequencies of $qe^{iSz/2}$ are nonnegative, and its polynomial coefficients have degree at most $\nu-1$. So $G$ is bounded in the closed upper half-plane. On the real line $|G|\le8^{\nu-1}$: for $|x|\ge\frac12$ because $|x|\le|x+i|$, and for $|x|\le\frac12$ because $|q(x)|\le1\le|x+i|$. By the Phragm\'en--Lindel\"of principle $|G|\le8^{\nu-1}$ in the half-plane, so $|q(z)|\le e^{S\im z/2}(8|z+i|)^{\nu-1}$. For $\im z<0$ consider $\overline{q(\bar z)}$.
+\end{proof}
+
+\begin{lemma}\label{lem:doubling}
+Let $0<\varrho\le\frac14$, and for $a\in I$ let $g(a)=\max_{|z-a|\le\varrho}\log|q(z)|-\log|q(a)|\in[0,\infty]$. Then
+\begin{equation}\label{eq:doubling}
+\int_Ig(a)\,da\le102\,(S+\nu)\,\varrho\log\frac e\varrho .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\sup_I|q|=1=|q(x_0)|$ with $x_0\in\bar I$, and let $D(r)$ be the disc with the center $x_0$ and the radius $r$. By Lemma~\ref{lem:growth} $\log|q|\le\Theta:=\frac94S+(\nu-1)\log44$ on $D(4)$. Let $z_1,\dots,z_m$ be the zeros of $q$ in $D(2)$. Jensen's formula in $D(4)$ and $\log|q(x_0)|=0$ give $m\log2\le\Theta$. Let $B(z)=\prod_j(z-z_j)$ and $H=\log|q/B|$. On the circle $|z-x_0|=4$ we have $|B|\ge2^m\ge1$, so $H\le\Theta$ in $D(4)$ by the maximum principle. In $D(2)$ the function $\Theta-H$ is harmonic and nonnegative, and at $x_0$ it is at most $\Theta+m\log2\le2\Theta$. By Harnack's inequality it is at most $\frac{26}3\Theta$ on $D(\frac54)$. The gradient of a nonnegative harmonic function $u$ in a disc of radius $\frac34$ is at most $\frac83u$ at the center. So $|\nabla H|\le23.2\,\Theta$ on $D(\frac54)$. For $a\in I$ and $|z-a|\le\varrho$ the segment from $a$ to $z$ lies in the closure of $D(\frac54)$, and therefore
+\[
+\log|q(z)|-\log|q(a)|\le\sum_{j=1}^m\log\Bigl(1+\frac\varrho{|a-z_j|}\Bigr)+23.2\,\Theta\varrho .
+\]
+Moreover $\int_I\log\bigl(1+\frac\varrho{|a-z_j|}\bigr)da\le2\int_0^1\log\bigl(1+\frac\varrho t\bigr)dt=2\bigl[(1+\varrho)\log(1+\varrho)+\varrho\log\frac1\varrho\bigr]\le\frac52\varrho\log\frac e\varrho$. With $m\le\Theta/\log2$ we get $\int_Ig\le\bigl(\frac{2.5}{\log2}+23.2\bigr)\Theta\varrho\log\frac e\varrho\le26.9\,\Theta\varrho\log\frac e\varrho$, and $\Theta\le3.79(S+\nu)$.
+\end{proof}
+
+\subsection{The basic inequality}
+\begin{proposition}\label{prop:basic}
+Let $q$ be as above, let $k$ be the number of its different frequencies, let $E\subset I$ be measurable, let $|q(b)|=\sup_I|q|$ with $b\in\bar I$, and let $X(A)$ be the set \eqref{eq:XA} for the numbers $t_s$ of $q$ and some $A\ge1$.
+\begin{enumerate}
+\item[(a)] If $k=1$ and $|X(A)|<|E|$, then $\sup_I|q|\le A^{\nu-1}\sup_E|q|$.
+\item[(b)] Let $k\ge2$, $0<\varrho\le\frac14$ and $w>0$, and let $g$ be the function of Lemma \textup{\ref{lem:doubling}}. If $|X(A)|+|\{a\in I:g(a)\ge w\}|<|E|$, then
+\begin{equation}\label{eq:basic}
+\sup_I|q|\le A^{\nu-k}\,e^w\Bigl(\frac{e\,(S+4\nu)}{(k-1)\varrho}\Bigr)^{k-1}\sup_E|q| .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+There is $a\in E\setminus X(A)$, in case (b) with $g(a)<w$, such that $a\ne b$ and $a\notin\{t_1,\dots,t_d\}$. If $k=1$, then $q=P_1e^{i\mu_1x}$, the $t_s$ are the $\nu-1$ zeros of $P_1$, and $|q(b)|=|q(a)|\prod_s|b-t_s|/|a-t_s|\le A^{\nu-1}|q(a)|$. If $k\ge2$, then we use Proposition~\ref{prop:transition} and $\max_{|z-a|\le\varrho}|q(z)|\le e^w|q(a)|$.
+\end{proof}
+
+A translation of the variable and the multiplication of $q$ by $e^{-i\omega x}$, $\omega\in\R$, do not change the assumptions on $E$ and $|q|$; the numbers $t_s$ are only translated. So the normalization of $I$ and of the frequencies is no restriction if $S$ is at least the spread of $q$.
+
+\section{Few different frequencies: proof of Theorem \texorpdfstring{\ref{thm:few}}{1.1}}\label{s:few}
+We may assume that $|I|=1$; let $\delta=|E|$. Let $0\ne q\in\HL$ have $k'$ different frequencies and $\nu$ terms. Then $k'\le k$, $\nu\le n$, and the spread of $q$ is at most $S:=sn$. If $k'=1$, then Lemma~\ref{lem:room}(a) and Proposition~\ref{prop:basic}(a) with $A=4/\delta$ give $\sup_I|q|\le(4/\delta)^{\nu-1}\sup_E|q|$, because $2^{-1/d}<1$. Let $k'\ge2$, and put
+\[
+\begin{gathered}
+B=\frac{(s+4)n}{k\delta}\ge64,\qquad\eta=2\sqrt{\frac kn}\le\frac12,\qquad\varrho=c\,B^{-7/4}\quad\text{with }c=0.0019,\\
+A=\frac4{(1-\eta)\delta},\qquad w=\frac{102\,(S+\nu)\varrho\log\frac e\varrho}{\eta\delta}.
+\end{gathered}
+\]
+By Lemma~\ref{lem:room}(a) $|X(A)|<(1-\eta)\delta$ (also if $d=0$), and by Lemma~\ref{lem:doubling} and Chebyshev's inequality $|\{g\ge w\}|\le\eta\delta$. So \eqref{eq:basic} holds with $k'$ in place of $k$. We estimate the logarithms of its factors.
+
+(1) $(\nu-k')\log\frac4\delta\le(n-1)\log\frac4\delta$, and $(\nu-k')\log\frac1{1-\eta}\le2\eta n\log2<3\sqrt{kn}$, because $-\log(1-x)\le2x\log2$ for $0\le x\le\frac12$.
+
+(2) Since $\log B\le\frac4eB^{1/4}$, we have $\log\frac e\varrho=1+\log\frac1c+\frac74\log B\le(3.58+\log\frac1c)B^{1/4}$, and $c(3.58+\log\frac1c)\le\frac2{102}$. So $102\,\varrho\log\frac e\varrho\le2B^{-3/2}\le2\bigl(\frac kn\bigr)^{3/2}\frac\delta{s+1}$, and $S+\nu\le(s+1)n$ gives $w\le k$.
+
+(3) The function $x\mapsto x\log\frac{eY}x$ is increasing on $(0,Y]$. We use it with $Y=(s+4)n/\varrho\ge(S+4\nu)/\varrho$ and $k'-1<k\le Y$. The logarithm of the last factor in \eqref{eq:basic} is at most $k\log\frac{e(s+4)n}{k\varrho}\le k\log\bigl(\frac ec\,B^{11/4}\bigr)$.
+
+The sum of the bounds in (2) and (3) is at most $k\log\bigl(\frac{e^2}c\,B^3\bigr)\le3k\log(16B)$, because $e^2/c<16^3$. This proves \eqref{eq:few}.\qed
+
+\section{Bounded spread: proof of Theorem \texorpdfstring{\ref{thm:bounded}}{1.2}}\label{s:bounded}
+\subsection{A small proportion of different frequencies}
+The following proposition contains the case $K=0$ of the theorem. The constant $4$ is obtained without an additional factor, because Lemma~\ref{lem:room} saves more than the factors of Proposition~\ref{prop:basic} cost.
+
+\begin{proposition}\label{prop:proportion}
+Let $s_0>0$, $0<\delta_0<1$ and $c_0=\delta_0^2/2000$. There are $\kappa_*\in(0,1]$ and $n_*$, depending on $s_0$ and $\delta_0$, such that for $n\ge n_*$, for all lists $\Lambda$ of $n$ real numbers with spread at most $s_0n/|I|$ and at most $\kappa_*n$ different elements, for $|E|\ge\delta_0|I|$ and $q\in\HL$
+\[
+\sup_I|q|\le e^{-c_0n/16}\Bigl(\frac{4|I|}{|E|}\Bigr)^{n-1}\sup_E|q| .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $|I|=1$, $\delta=|E|$, $\eta=c_0/2$. We choose $\varrho\in(0,\frac14]$ such that $204\,(s_0+1)\varrho\log\frac e\varrho\le\frac{c_0}{16}\eta\delta_0$, and then $\kappa_*\in(0,1]$ such that $\kappa_*\log\frac{e(s_0+4)}{\kappa_*\varrho}\le\frac{c_0}{16}$. Let $0\ne q\in\HL$ have $k$ different frequencies and $\nu$ terms, so $k\le\kappa_*n$ and $\nu\le n$, and let $S=s_0n$, $d=\nu-k$. Put
+\[
+A=\frac{4(1-c_0)}{(1-\eta)\delta},\qquad w=\frac{204\,(S+\nu)\varrho\log\frac e\varrho}{\eta\delta}\le\frac{c_0n}{16} .
+\]
+We have $1<4(1-c_0)\le A\le\frac4\delta\le\frac4{\delta_0}$. So Lemma~\ref{lem:room}(b) gives $|X(A)|\le(1-c_0)\frac4A=(1-\eta)\delta$, and $|\{g\ge w\}|\le\frac12\eta\delta$ by Lemma~\ref{lem:doubling}. Hence Proposition~\ref{prop:basic} applies. The last factor in \eqref{eq:basic} is at most $e^{c_0n/16}$ by the choice of $\kappa_*$ and the monotonicity used in Section~\ref{s:few}, (3).
+
+It remains to estimate $A^d$. We have $(1-c_0)/(1-\frac{c_0}2)\le1-\frac{c_0}2\le e^{-c_0/2}$. If $d\ge\frac n2$, then $A^d\le(\frac4\delta)^de^{-c_0d/2}\le(\frac4\delta)^{n-1}e^{-c_0n/4}$. If $d<\frac n2$, then $A^d\le(\frac4\delta)^{n/2}\le(\frac4\delta)^{n-1}4^{1-n/2}\le4e^{-c_0n/4}(\frac4\delta)^{n-1}$. In both cases
+\begin{equation}\label{eq:Ad}
+A^d\le4\,e^{-c_0n/4}\Bigl(\frac4\delta\Bigr)^{n-1} .
+\end{equation}
+Together $\sup_I|q|\le4e^{-c_0n/8}(\frac4\delta)^{n-1}\sup_E|q|$, and $4\le e^{c_0n/16}$ for large $n$. For $k=1$ the bound \eqref{eq:Ad} alone is sufficient.
+\end{proof}
+
+\subsection{Replacing a group by one point}
+For $c\in\R$ let $\{c\}^N$ be the list with $N$ elements that are all equal to $c$. Unions are unions of lists.
+
+\begin{lemma}\label{lem:replace}
+Let $I=[-\frac12,\frac12]$, $s_0\ge0$, $n\ge1$, $R\ge1$ and $\kappa>0$. Let $\Lambda'$ and $\Gamma$ be lists of real numbers in $[-\frac{s_0n}2,\frac{s_0n}2]$ with $n'\ge1$ and $m$ elements, $n'+m\le2n$, let $\Lambda'\subset[c-\frac{\kappa n}2,c+\frac{\kappa n}2]$ with $c\in\R$, and let $N\ge n'$ be an integer. For every $q\in H_{\Lambda'\cup\Gamma}$ there is $\tilde q\in H_{\{c\}^N\cup\Gamma}$ with
+\[
+\sup_I|q-\tilde q|\le e^{(12+2s_0)n}\,e^{\kappa nR/2}\,(2R)^{-(N-n')}\,\sup_I|q| .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $D=\frac d{dz}$ and $T=\prod_{\gamma\in\Gamma}(D-i\gamma)$. The space $\HL$ is the kernel of $\prod_{\lambda\in\Lambda}(D-i\lambda)$, so $Tq\in H_{\Lambda'}$.
+
+\emph{Size of $Tq$.} Let $M_1=\max_{|z|\le3/2}|q|$. By Lemma~\ref{lem:growth} with $S=s_0n$ we have $M_1\le e^{3s_0n/4}20^{2n-1}\sup_I|q|$. For $x\in I$ and $j\le2n$ Cauchy's estimate gives $|q^{(j)}(x)|\le j!M_1\le(2n)^jM_1$. The coefficient of $D^j$ in $T$ is at most $\binom mj(\frac{s_0n}2)^{m-j}$ in absolute value. So $\sup_I|Tq|\le\bigl((\frac{s_0}2+2)n\bigr)^mM_1$.
+
+\emph{Taylor polynomial.} The function $G(z)=e^{-icz}Tq(z)$ has at most $n'$ terms with frequencies in $[-\frac{\kappa n}2,\frac{\kappa n}2]$. By Lemma~\ref{lem:growth} $\max_{|z|\le R}|G|\le e^{\kappa nR/2}(8(1+R))^{n'-1}\sup_I|G|$. Let $\tilde G$ be the Taylor polynomial of $G$ at $0$ of degree at most $N-1$. For $|x|\le\frac12$ we have, since $1+R\le2R$ and $n'\le2n$,
+\[
+|G(x)-\tilde G(x)|\le\sum_{j\ge N}(2R)^{-j}\max_{|z|=R}|G|\le2\,(2R)^{-N}\max_{|z|=R}|G|\le2\cdot8^{2n}\,e^{\kappa nR/2}(2R)^{-(N-n')}\sup_I|Tq| .
+\]
+
+\emph{Inversion of $T$.} For $\gamma\in\R$ let $(S_\gamma f)(x)=\int_0^xe^{i\gamma(x-t)}f(t)\,dt$. Then $(D-i\gamma)S_\gamma f=f$, and $|S_{\gamma_1}\cdots S_{\gamma_m}f(x)|\le\frac{|x|^m}{m!}\max_{[0,x]}|f|$. Let $u=S_{\gamma_1}\cdots S_{\gamma_m}(Tq-e^{icz}\tilde G)$ with the elements $\gamma_1,\dots,\gamma_m$ of $\Gamma$, and $\tilde q=q-u$. Then $T\tilde q=e^{icz}\tilde G$, so $(D-ic)^NT\tilde q=0$ and $\tilde q\in H_{\{c\}^N\cup\Gamma}$. Moreover $\sup_I|q-\tilde q|=\sup_I|u|\le\frac1{2^mm!}\sup_I|G-\tilde G|$.
+
+\emph{Constants.} We collect the factors and use $n^m/m!\le e^n$ and $\bigl(\frac{s_0}4+1\bigr)^m\le e^{s_0n/2}$. The product of the constants is at most $e^n\cdot e^{s_0n/2}\cdot2\cdot8^{2n}\cdot e^{3s_0n/4}\cdot20^{2n-1}\le e^{(12+2s_0)n}$, because $1+\log64+\log400<12$.
+\end{proof}
+
+\subsection{End of the proof}
+\begin{proof}[Proof of Theorem \textup{\ref{thm:bounded}}]
+Let $s_0,\delta_0$ be given. Let $c_0,\kappa_*,n_*$ be as in Proposition~\ref{prop:proportion}, $l_0=\log\frac4{\delta_0}$, and put $\kappa_0=\kappa_*/2$. For $K=0$ the theorem is contained in Proposition~\ref{prop:proportion}. Let $K\ge1$. We put
+\[
+\theta=\min\Bigl\{\frac12,\frac{c_0}{64\,l_0}\Bigr\},\qquad R=\frac12\exp\Bigl(\frac{(14+2s_0+l_0)K}\theta\Bigr),\qquad\kappa_1=\frac2R .
+\]
+By scaling, translation and multiplication by an exponential we may assume that $I=[-\frac12,\frac12]$ and that $\Lambda\subset[-\frac{s_0n}2,\frac{s_0n}2]$. We omit empty lists $\Lambda_j$. For $j\ge1$ let $c_j$ be the midpoint of the smallest interval that contains $\Lambda_j$, let $n_j$ be the number of elements of $\Lambda_j$ and $N_j=n_j+\lceil\theta n/K\rceil$. Let $0\ne q\in\HL$. We replace one after the other the lists $\Lambda_1,\dots,\Lambda_K$ by $\{c_1\}^{N_1},\dots,\{c_K\}^{N_K}$ and apply Lemma~\ref{lem:replace} each time with $\kappa=\kappa_1$, where $\Gamma$ is the union of the other lists. All lists have at most $(1+\theta)n+K\le2n$ elements if $n\ge2K$. By the choice of $R$ every step changes the function by at most
+\[
+e^{(12+2s_0)n}\,e^n\,(2R)^{-\theta n/K}=e^{-(l_0+1)n}
+\]
+times its supremum over $I$. If $Ke^{-(l_0+1)n}\le1$, then all these suprema are at most $e\sup_I|q|$, and for the last function $\tilde q$ we get
+\begin{equation}\label{eq:qtilde}
+\sup_I|q-\tilde q|\le eK\,e^{-(l_0+1)n}\sup_I|q| .
+\end{equation}
+The function $\tilde q$ belongs to $H_{\tilde\Lambda}$ for the list $\tilde\Lambda=\Lambda_0\cup\{c_1\}^{N_1}\cup\dots\cup\{c_K\}^{N_K}$ with $\tilde n$ elements, $n\le\tilde n\le(1+\theta)n+K$. Its spread is at most $s_0n\le s_0\tilde n$, and it has at most $\kappa_0n+K\le\kappa_*\tilde n$ different elements if $n\ge2K/\kappa_*$. Let $\delta=|E|\ge\delta_0$. By Proposition~\ref{prop:proportion}
+\[
+\sup_I|\tilde q|\le e^{-c_0\tilde n/16}\Bigl(\frac4\delta\Bigr)^{\tilde n-1}\sup_E|\tilde q|\le P\sup_E|\tilde q|,\qquad P=e^{-c_0n/16+(\theta n+K)l_0}\Bigl(\frac4\delta\Bigr)^{n-1}\le e^{-c_0n/32}\Bigl(\frac4\delta\Bigr)^{n-1},
+\]
+if $Kl_0\le\frac{c_0n}{64}$. Since $P\le e^{l_0n}$, \eqref{eq:qtilde} gives
+\[
+\sup_I|q|\le P\sup_E|q|+(P+1)\,eK\,e^{-(l_0+1)n}\sup_I|q|\le P\sup_E|q|+2eK\,e^{-n}\sup_I|q| .
+\]
+If $4eKe^{-n}\le1$, then the last term is at most $\frac12\sup_I|q|$, so $\sup_I|q|\le2P\sup_E|q|$, and $2\le e^{c_0n/64}$ for large $n$. Hence \eqref{eq:bounded} holds with $e^{-c_0n/64}$, and $\frac{c_0}{64}=\frac{\delta_0^2}{128000}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \textup{\ref{cor:atomic}}]
+Suppose that for some $\delta_0$ the inequality \eqref{eq:bounded} fails for $\Lambda=\Lambda_n$ and infinitely many $n$. We pass to a subsequence of these $n$ for which $\mu_n$ converges weakly to a probability measure $\mu$ on $[0,s_0]$. By assumption $\mu$ is purely atomic. Let $\kappa_0$ be the number of Theorem~\ref{thm:bounded}. We choose $K$ atoms of $\mu$ with total mass larger than $1-\kappa_0$, and then $\kappa_1$ for this $K$. The union of the open intervals of length $\kappa_1$ with these atoms as centers has $\mu_n$-measure larger than $1-\kappa_0$ for large $n$. So all but at most $\kappa_0n$ elements of $\Lambda_n$ lie in $K$ intervals of length $\kappa_1n/|I|$. We take the exceptional elements as $\Lambda_0$, and Theorem~\ref{thm:bounded} gives a contradiction.
+\end{proof}
+
+\section{Arbitrary spread: proof of Theorem \texorpdfstring{\ref{thm:anyspread}}{1.4}}\label{s:anyspread}
+In this section $C$ denotes absolute constants that may change from line to line. Let $0<\delta_0<1$, let $c_0=\delta_0^2/8000$, which is the constant of Lemma~\ref{lem:room}(b) for $\delta_0/2$ in place of $\delta_0$, and let $\eta=c_0/8$. Let $I=[0,1)$, $\delta=|E|\ge\delta_0$, and let $0\ne q\in\HL$ have $k$ different frequencies, $\sup_E|q|=1$. If $k=1$, then $q$ belongs to $H_{\{\mu\}^n}$ for a real number $\mu$, and Proposition~\ref{prop:proportion} is sufficient. Let $k\ge2$. We put
+\[
+T=16k\Bigl(\frac{1264}{\eta\delta_0}\Bigr)^{k-1},\qquad R=\Bigl(\frac{4896\,k^3\,T\,n}{\eta\delta_0}\Bigr)^2 .
+\]
+
+\subsection{Groups of frequencies}
+The $k$ intervals $(nR^i,nR^{i+1}]$, $0\le i<k$, are disjoint, and there are only $k-1$ gaps between neighbouring frequencies of $q$. So for some $i$ no gap lies in $(nR^i,nR^{i+1}]$. Let $G=nR^i$; then $n\le G\le nR^{k-1}$. We divide the frequencies at all gaps larger than $RG$. We get groups $g=1,\dots,m$, $m\le k$, with spreads $S_g$ and midpoints $\omega_g$. All gaps inside the groups are at most $G$. So $\sum_gS_g\le(k-1)G$, and $|\omega_g-\omega_{g'}|>RG$ for $g\ne g'$. We write
+\[
+q(x)=\sum_{g=1}^me^{i\omega_gx}Q_g(x) ,
+\]
+where $Q_g\ne0$ has frequencies in $[-\frac{S_g}2,\frac{S_g}2]$, $k_g$ of them are different, and $\nu_g$ terms; $\sum_g\nu_g\le n$.
+
+\subsection{All groups are bounded on most of \texorpdfstring{$E$}{E}}
+Let $Z=\frac{408\,kG}{\eta\delta_0}$ and $\varrho=\frac1{2Z\log Z}$. Since $Z\ge816$, we have $2e\log Z\le Z$, hence $\log\frac e\varrho\le2\log Z$ and $\varrho\log\frac e\varrho\le\frac1Z$. Let $g_g(a)=\max_{|z-a|\le\varrho}\log|Q_g(z)|-\log|Q_g(a)|$, and let $I'$ be the set of all $a\in I$ with $g_g(a)<1$ for all $g$. By Lemma~\ref{lem:doubling}
+\begin{equation}\label{eq:Iprime}
+|I\setminus I'|\le\sum_g\int_Ig_g\le102\,\bigl((k-1)G+n\bigr)\varrho\log\frac e\varrho\le\frac{102\,kG}Z=\frac{\eta\delta_0}4 .
+\end{equation}
+Let $\tau=\varrho/T$. We divide $I$ into $\lceil1/\tau\rceil$ intervals $J$ of equal length; so $\frac\tau2\le|J|\le\tau$. We call $J$ good if the set $F_J=E\cap I'\cap J$ has a measure of at least $\frac\eta4\delta|J|$. Let $E^*$ be the union of the good intervals. By \eqref{eq:Iprime}
+\begin{equation}\label{eq:Estar}
+|E^*|\ge|E\cap I'|-\frac\eta4\delta\ge\Bigl(1-\frac\eta2\Bigr)\delta .
+\end{equation}
+
+\emph{Claim: $|Q_g|\le T$ on $E^*$ for all $g$.} Let $J$ be good, $a\in F_J$ and $M=\max_g|Q_g(a)|$. For $|z-a|\le\varrho$ we have $|Q_g(z)|\le e|Q_g(a)|$. So by the lemma of Schwarz
+\begin{equation}\label{eq:schwarz}
+|Q_g(x)-Q_g(a)|\le(e+1)\frac{|x-a|}\varrho|Q_g(a)|\le\frac4T\,M\qquad(x\in J).
+\end{equation}
+Let $P(x)=\sum_gQ_g(a)e^{i\omega_gx}$. By \eqref{eq:schwarz} $|q-P|\le\frac{4k}TM$ on $J$. Since $\bigl|\int_Je^{i(\omega_g-\omega_{g'})x}dx\bigr|\le\frac2{RG}$ for $g\ne g'$ and $(\sum_g|Q_g(a)|)^2\le k\sum_g|Q_g(a)|^2$,
+\[
+\int_J|P|^2\,dx\ge\Bigl(|J|-\frac{2k}{RG}\Bigr)\sum_g|Q_g(a)|^2\ge\frac{|J|}4M^2 ,
+\]
+if $RG\tau\ge6k$. We check this inequality at the end. So $\sup_J|P|\ge\frac12M$. Nazarov's inequality \eqref{eq:nazarov} for $P$, a sum of at most $k$ exponentials, with $A=316$ and the set $F_J\subset J$ gives $\sup_{F_J}|P|\ge\bigl(\frac{\eta\delta_0}{1264}\bigr)^{k-1}\frac M2=\frac{8k}TM$. Hence $1\ge\sup_{F_J}|q|\ge\frac{4k}TM$, that is, $M\le\frac T{4k}$. By \eqref{eq:schwarz} $|Q_g|\le(1+\frac4T)M\le2M\le T$ on $J$. This is the claim.
+
+\emph{The size of $R$.} Let $Y=\sqrt R$. We have $\log Z=\log\frac{408k}{\eta\delta_0}+\log G\le\log Y+(k-1)\log R\le2k\log Y\le kY$, because $408kn/(\eta\delta_0)\le Y$ and $2\log Y\le Y$. Therefore
+\[
+RG\tau=\frac{RG}{2TZ\log Z}=\frac{\eta\delta_0R}{816\,kT\log Z}\ge\frac{\eta\delta_0Y}{816\,k^2T}=6kn\ge6k .
+\]
+Moreover, since $\eta\delta_0=\delta_0^3/64000$ and $k\le n$,
+\begin{equation}\label{eq:logR}
+\log T\le Ck\log\frac2{\delta_0},\qquad\log R\le C\Bigl(\log n+k\log\frac2{\delta_0}\Bigr).
+\end{equation}
+
+\subsection{End of the proof}
+We apply Proposition~\ref{prop:basic} to $Q_g$ and the set $E^*$ with $S=S_g$, the same $\varrho$, $w=1$ and
+\[
+A=\frac{4(1-c_0)}{(1-\eta)|E^*|} .
+\]
+By \eqref{eq:Estar} $|E^*|\ge\delta_0/2$. So $1\le A\le\frac4{|E^*|}\le\frac4{\delta_0/2}$, and Lemma~\ref{lem:room}(b) for $\delta_0/2$ gives $|X(A)|\le(1-\eta)|E^*|$. By \eqref{eq:Iprime} $|\{g_g\ge1\}|\le\frac{\eta\delta_0}4\le\frac\eta2|E^*|$. So the proposition can be used. We have $S_g+4\nu_g\le kG+4n\le3kG$. By the monotonicity of $x\mapsto x\log\frac{eY}x$ the last factor in \eqref{eq:basic} is at most $(3eG/\varrho)^k$. By \eqref{eq:logR}
+\[
+k\log\frac{3eG}\varrho=k\log(6e\,GZ\log Z)\le Ck\Bigl(\log G+\log\frac{2k}{\delta_0}\Bigr)\le Ck\Bigl(k\log R+\log n+\log\frac2{\delta_0}\Bigr)\le C\Bigl(k^2\log n+k^3\log\frac2{\delta_0}\Bigr).
+\]
+With \eqref{eq:Estar} we have $A\le\frac4\delta\cdot\frac{1-c_0}{(1-\eta)(1-\eta/2)}\le\frac4\delta\bigl(1-\frac{c_0}2\bigr)$, because $(1-\eta)(1-\frac\eta2)\ge1-\frac{3c_0}{16}$ and $(1-\frac{c_0}2)(1-\frac{3c_0}{16})\ge1-c_0$. So \eqref{eq:Ad} holds for the present $A$ and $c_0$ and all $d\le n-1$. Since $|Q_g|\le T$ on $E^*$, we get for every $g$, also if $k_g=1$,
+\[
+\sup_I|Q_g|\le4e\,T\,e^{-c_0n/4}\Bigl(\frac4\delta\Bigr)^{n-1}\exp\Bigl\{C\Bigl(k^2\log n+k^3\log\frac2{\delta_0}\Bigr)\Bigr\} .
+\]
+We add these inequalities over the at most $k$ groups. If $k\le c_1n^{1/3}$ and $c_1$ is sufficiently small, depending on $\delta_0$, then the total factor $4ekT\exp\{\cdots\}$ is at most $e^{c_0n/8}$ for large $n$. So $\sup_I|q|\le e^{-c_0n/8}(4/\delta)^{n-1}$, and $\frac{c_0}8=\frac{\delta_0^2}{64000}$.\qed
+
+\section{Blocks of one progression: proof of Theorem \texorpdfstring{\ref{thm:blocks}}{1.5}}\label{s:blocks}
+Let $\T=\{z\in\C:|z|=1\}$. In this section $P(w)=\sum_jc_jw^j$ is a polynomial, and $p(x)=P(e^{ihx})$.
+
+\subsection{The Wronskian of the blocks}
+Let $A_1,\dots,A_k$ be disjoint blocks of nonnegative integers, numbered from the left to the right, and let $F_j(w)=\sum_{i\in A_j}c_iw^i$ be polynomials with $F_j\not\equiv0$.
+
+\begin{lemma}\label{lem:blockW}
+Let $m_j$ and $M_j$ be the smallest and the largest exponent that occurs in $F_j$. Then
+\[
+\Wr(F_1,\dots,F_k)(w)=\kappa\,w^{N_0}\prod_{s=1}^d(w-\tau_s),\qquad\kappa\ne0,\quad\tau_s\ne0,\quad N_0=\sum_jm_j-\frac{k(k-1)}2,\quad d=\sum_j(M_j-m_j).
+\]
+\end{lemma}
+
+\begin{proof}
+The Wronskian of $w^{e_1},\dots,w^{e_k}$ is $\prod_{i<j}(e_j-e_i)\,w^{\sum_je_j-k(k-1)/2}$. Since $m_1<\dots<m_k$, the terms of lowest order of the $F_j$ give the term of lowest order of the Wronskian, with the exponent $N_0$ and a coefficient different from $0$. In the same way the term of highest degree has the exponent $\sum_jM_j-\frac{k(k-1)}2$.
+\end{proof}
+
+\begin{proposition}\label{prop:nodes}
+Let $k\ge2$, let $\alpha,\beta,w_1,\dots,w_k\in\T$ with $\alpha\notin\{\tau_1,\dots,\tau_d\}$ and different $w_l$, and let $\eps>0$ with
+\[
+|w_l-\alpha|\le\eps\quad(1\le l\le k),\qquad\eps\Bigl(N_0+\sum_{s=1}^d\frac1{|\alpha-\tau_s|}\Bigr)\le\frac18 .
+\]
+Then for $P=F_1+\dots+F_k$
+\begin{equation}\label{eq:nodesP}
+|P(\beta)|\le1.81\,\max_l|P(w_l)|\,\sum_{l=1}^k\prod_{j\ne l}\frac{|\beta-w_j|}{|w_l-w_j|}\,\prod_{s=1}^d\max\Bigl\{1,\frac{|\beta-\tau_s|}{|\alpha-\tau_s|}\Bigr\} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The function
+\[
+G(x)=\frac{0!\,1!\cdots(k-1)!}{\kappa\,\VdM(x)}\det\bigl(F_i(x_j)\bigr)_{i,j=1}^k
+\]
+is a symmetric polynomial in $x_1,\dots,x_k$. In the following products $\tau$ runs through the $N_0+d$ zeros of the Wronskian. By Proposition~\ref{prop:complex} and continuity
+\begin{equation}\label{eq:Gbound}
+|G(x)|\le\prod_\tau\max_l|x_l-\tau|\qquad(x\in\C^k),
+\end{equation}
+and Taylor's formula shows that $G(\alpha,\dots,\alpha)=\Wr(F_1,\dots,F_k)(\alpha)/\kappa=\prod_\tau(\alpha-\tau)$.
+
+\emph{A lower bound.} For $\zeta\in\C$ let $\varphi(\zeta)=G(\alpha+\zeta(w_1-\alpha),\dots,\alpha+\zeta(w_k-\alpha))$. This is a polynomial in $\zeta$. The points in the argument need not belong to $\T$. By \eqref{eq:Gbound} and the assumption, where the zero $\tau=0$ contributes $1/|\alpha|=1$,
+\[
+|\varphi(\zeta)|\le\prod_\tau\bigl(|\alpha-\tau|+|\zeta|\eps\bigr)\le|\varphi(0)|\,e^{|\zeta|/8} .
+\]
+Cauchy's estimate on the circle $|\zeta|=8m$ shows that the coefficient of $\zeta^m$ in $\varphi$ is at most $|\varphi(0)|\bigl(\frac e{8m}\bigr)^m$, $m\ge1$. The sum of these bounds is less than $0.371\,|\varphi(0)|$. So $|G(w_1,\dots,w_k)|=|\varphi(1)|\ge0.629\prod_s|\alpha-\tau_s|$.
+
+\emph{Upper bounds.} Let $w^{(l)}$ be the point $(w_1,\dots,w_k)$ with $\beta$ in place of $w_l$. All coordinates have modulus $1$, so in \eqref{eq:Gbound} the factors with $\tau=0$ are $1$. Hence
+\[
+|G(w^{(l)})|\le\prod_{s=1}^d\max\{|\beta-\tau_s|,|\alpha-\tau_s|+\eps\}\le e^{1/8}\prod_{s=1}^d\max\{|\beta-\tau_s|,|\alpha-\tau_s|\} .
+\]
+
+By Cramer's rule $P(\beta)=\sum_lP(w_l)\det(F_i(w^{(l)}_j))/\det(F_i(w_j))$. The quotient of the determinants is $G(w^{(l)})\VdM(w^{(l)})/(G(w)\VdM(w))$, and $e^{1/8}/0.629<1.81$.
+\end{proof}
+
+\subsection{Products on the circle}
+The following two lemmas replace Lemma~\ref{lem:room}(a). In both of them we use that for $\tau=r\tau'$ with $r>0$, $|\tau'|=1$, and $\beta,z\in\T$, $z\ne\tau'$,
+\begin{equation}\label{eq:radial}
+\max\Bigl\{1,\frac{|\beta-\tau|}{|z-\tau|}\Bigr\}\le\max\Bigl\{1,\frac{|\beta-\tau'|}{|z-\tau'|}\Bigr\} .
+\end{equation}
+This follows from $|z-\tau|^2=(1-r)^2+r|z-\tau'|^2$ and from $\frac{x+y}{x+y'}\le\max\{1,\frac y{y'}\}$ for $x,y\ge0$, $y'>0$.
+
+\begin{lemma}\label{lem:arcs}
+Let $I$ be a bounded interval, $h>0$, $h|I|\le\pi$, let $\beta=e^{ihb}$ with $b\in\bar I$, let $\tau_1,\dots,\tau_d\in\C\setminus\{0\}$, $d\ge1$, and $B>0$. Then
+\[
+\Bigl|\Bigl\{x\in I:\prod_{s=1}^d\max\Bigl\{1,\frac{|\beta-\tau_s|}{|e^{ihx}-\tau_s|}\Bigr\}>B^d\Bigr\}\Bigr|\le4\cdot2^{-1/d}\,\frac{|I|}B .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\bar I=[0,1]$ and $\chi=\frac h2\le\frac\pi2$. By \eqref{eq:radial} we may assume that $|\tau_s|=1$. We show that for every $\tau\in\T$ there is a point $y^*\in[0,1]$ with
+\begin{equation}\label{eq:realpoint}
+\max\Bigl\{1,\frac{|\beta-\tau|}{|e^{ihx}-\tau|}\Bigr\}\le\frac1{|x-y^*|}
+\end{equation}
+for all $x\in[0,1]$ for which both sides are defined. Then $\prod_s|x-y_s^*|<B^{-d}$ on the set of the lemma, and P\'olya's inequality gives the claim.
+
+Let $\tau=e^{ihy}$, where $y\in\R$ is determined up to multiples of $\pi/\chi$, and let $f(x)=|\sin(\chi(x-y))|=\frac12|e^{ihx}-\tau|$. If we can choose $y\in[0,1]$, then we take $y^*=y$. By the concavity of the sine on $[0,\chi]$ we have $f(x)\ge|x-y|\sin\chi\ge|x-y|f(b)$. If this is not possible, then $f$ has no zero in $[0,1]$, and it is concave there. Let $x_m$ be a maximum point of $f$ on $[0,1]$ and $g=f/f(x_m)$. Then $g(0)+g(1)\ge1$. This is clear if $x_m\in\{0,1\}$. Otherwise $g(x)=\cos(\chi(x-x_m))$ and $g(0)+g(1)=2\cos\frac\chi2\cos(\chi(x_m-\frac12))\ge2\cos^2\frac\chi2\ge1$. We put $y^*=g(0)$. The convex function $|x-y^*|$ is at most $g(x)$ for $x=0$ and for $x=1$, and $g$ is concave. So $|x-y^*|\le g(x)\le f(x)/f(b)$ on $[0,1]$, and $|x-y^*|\le1$.
+\end{proof}
+
+\begin{lemma}\label{lem:circle}
+Let $\beta\in\T$, $\tau_1,\dots,\tau_d\in\C\setminus\{0\}$, $d\ge1$, and $B\ge2$. Then
+\[
+\Bigl|\Bigl\{u\in[0,2\pi):\prod_{s=1}^d\max\Bigl\{1,\frac{|\beta-\tau_s|}{|e^{iu}-\tau_s|}\Bigr\}>B^d\Bigr\}\Bigr|\le4\arcsin\frac2B .
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:radial} we may assume that $|\tau_s|=1$. Each factor is at most $2/|e^{iu}-\tau_s|$. So $z=e^{iu}$ belongs to $K=\{z\in\T:|Q(z)|\le c^d\}$ with $Q(z)=\prod_s(z-\tau_s)$ and $c=\frac2B\le1$. The set $\{z\in\C:|Q(z)|\le c^d\}$ has the logarithmic capacity $c$, because its Green function with the pole at $\infty$ is $\frac1d\log(|Q|/c^d)$. Hence $\capa K\le c$. A closed subset of $\T$ of the arc length $a$ has the capacity at least $\sin\frac a4$. This is classical, see \cite[Theorem~5.3.2]{Ra} and \cite[Example~III.1.2]{GM}; it also follows from the theorem that circular symmetrization does not increase the capacity. So $\sin\frac{|K|}4\le c$.
+\end{proof}
+
+\subsection{Lists inside the blocks}\label{ss:inside}
+In this section we prove Theorem~\ref{thm:blocks} for $m_0=0$, with $N+S|I|$ in place of $N+n+S|I|$. We may assume that $|I|=1$, $\gamma=0$, and that $A$ consists of nonnegative integers. Then $p(x)=P(e^{ihx})$ with $P(w)=\sum_{i\in A}c_iw^i$, and $h(\max A-\min A)\le S$. Let $p\ne0$, $\delta=|E|$, $M=\sup_E|p|$ and $B=\frac4\delta$. Lengths of subsets of $\T$ are arc lengths. We consider two cases at the same time.
+
+\emph{Case 1: $h\le\frac52$.} Let $\beta=e^{ihb}$ with $b\in\bar I$ and $|p(b)|=\sup_I|p|$, let $\mathcal U=\{e^{ihx}:x\in I\}$, an arc of the length $\Upsilon=h$, and let $E'$ be the image of $E$ under $x\mapsto e^{ihx}$. So $|E'|=h\delta$.
+
+\emph{Case 2: $h>\frac52$.} Let $\beta\in\T$ with $|P(\beta)|=\max_\T|P|=\sup_\R|p|$, let $\mathcal U=\T$, $\Upsilon=2\pi$, and let $E'$ again be the image of $E$. Every point of $\T$ has at most $\lceil h/2\pi\rceil$ preimages in $I$, up to the end points. So $|E'|\ge h\delta/\lceil h/2\pi\rceil$. This is $h\delta$ if $h\le2\pi$, and it is at least $h\delta/(1+\frac h{2\pi})\ge\pi\delta$ if $h>2\pi$. Hence $|E'|\ge\frac52\delta$.
+
+In both cases $|P|\le M$ on $E'$. For $\tau_1,\dots,\tau_d\in\C\setminus\{0\}$ let $D=\max\{d,1\}$ and
+\[
+\mathcal X=\Bigl\{z\in\mathcal U:\prod_{s=1}^d\max\Bigl\{1,\frac{|\beta-\tau_s|}{|z-\tau_s|}\Bigr\}>B^d\Bigr\},\qquad\gamma_0=\begin{cases}h\delta/(2D)&\text{in Case 1},\\0.4\,\delta&\text{in Case 2}.\end{cases}
+\]
+Then
+\begin{equation}\label{eq:gamma}
+|E'\setminus\mathcal X|\ge\gamma_0 .
+\end{equation}
+In Case~1 this follows from Lemma~\ref{lem:arcs}, which gives $|\mathcal X|\le h\delta2^{-1/d}$, and from $1-2^{-1/d}\ge\frac1{2d}$. In Case~2 we have $|\mathcal X|\le4\arcsin\frac\delta2\le\frac{2\pi}3\delta$ by Lemma~\ref{lem:circle} and the convexity of the arcsine on $[0,\frac12]$, and $\frac52-\frac{2\pi}3>0.4$.
+
+Let $A_1,\dots,A_k$ be the blocks and $F_j(w)=\sum_{i\in A_j}c_iw^i$. Let $k'$ be the number of the $j$ with $F_j\not\equiv0$.
+
+\emph{One block, $k'=1$.} Then $P(w)=w^mP_1(w)$ with $P_1(0)\ne0$ and $d=\deg P_1\le|A_j|-1\le N-k$. We take the zeros of $P_1$ as $\tau_1,\dots,\tau_d$ and a point $z\in E'\setminus\mathcal X$ with $P(z)\ne0$. Then $|P(\beta)|=|P(z)|\prod_s\frac{|\beta-\tau_s|}{|z-\tau_s|}\le B^dM\le(\frac4\delta)^{N-k}M$. This is stronger than the assertion.
+
+\emph{Several blocks, $k'\ge2$.} We omit the $F_j$ that are $0$ and divide $P$ by a power of $w$, so that the smallest exponent is $m_1=0$. Then all exponents are at most $S/h$. Let $\kappa,N_0,d,\tau_1,\dots,\tau_d$ be as in Lemma~\ref{lem:blockW} for the $k'$ remaining polynomials. We have $d\le\sum(|A_j|-1)\le N-k$, where the sum is over these $j$, so $D\le N-1$, and $N_0\le(k'-1)S/h$.
+
+\emph{A good point $\alpha$.} Let $\tau_s=r_se^{i\theta_s}$, $r_s>0$, and for $z=e^{iu}$ let $v_s(z)\in[0,\pi]$ be the distance of $u$ and $\theta_s$ modulo $2\pi$. Then $|z-\tau_s|\ge v_s(z)/\pi$, because the distance of $z$ from the ray through $\tau_s$ is $\sin v_s$ if $v_s\le\frac\pi2$ and $1$ otherwise. Let $\sigma=\gamma_0/(8D)$ and $Z_1=\{z\in\mathcal U:v_s(z)\le\sigma\text{ for some }s\}$. So $|Z_1|\le2d\sigma\le\frac{\gamma_0}4$, and
+\[
+\int_{\mathcal U\setminus Z_1}\sum_{s=1}^d\frac1{|z-\tau_s|}\,|dz|\le2\pi d\int_\sigma^{\sigma+\Upsilon/2}\frac{dv}v=2\pi d\log\Bigl(1+\frac{4D\Upsilon}{\gamma_0}\Bigr) .
+\]
+Let $\mathcal L=\frac{8\pi D}{\gamma_0}\log\bigl(1+\frac{4D\Upsilon}{\gamma_0}\bigr)$, and let $Z_2$ be the set of all $z\in\mathcal U\setminus Z_1$ with $\sum_s1/|z-\tau_s|>\mathcal L$. Then $|Z_2|\le\frac{\gamma_0}4$. By \eqref{eq:gamma} the set $E''=E'\setminus(\mathcal X\cup Z_1\cup Z_2)$ has at least the measure $\frac{\gamma_0}2$.
+
+\emph{The points $w_l$.} Let $\eps=\frac1{8(N_0+\mathcal L)}$. Since $\gamma_0\le\frac\Upsilon2$, we have $\mathcal L\ge\frac{8\pi\log9}{\gamma_0}$ and $\eps\le\frac{\gamma_0}{400}\le\frac\Upsilon{800}<0.01$. We divide $\mathcal U$ into $\lceil\Upsilon/\eps\rceil$ arcs of equal length; it is at most $\eps$ and at least $0.998\,\eps$. For one of these arcs, $J$, we have $|E''\cap J|\ge0.499\,\gamma_0\eps/\Upsilon$. Let $K_0\subset E''\cap J$ be a compact set with $g:=|K_0|\ge0.498\,\gamma_0\eps/\Upsilon$, and choose $\alpha\in K_0$. For $e^{iu}\in J$ let $\psi(u)$ be the measure of the part of $K_0$ with angles at most $u$. Then $|\psi(u)-\psi(u')|\le|u-u'|$, and every number in $[0,g]$ is a value of $\psi$ at an angle of a point of $K_0$. So there are points $w_l=e^{iu_l}\in K_0$, $1\le l\le k'$, with
+\[
+\psi(u_l)=y_l:=\frac g2\Bigl(1-\cos\frac{\pi(l-1)}{k'-1}\Bigr) .
+\]
+We have $|w_l-\alpha|\le\eps$, $|P(w_l)|\le M$ and $|w_l-w_j|=2\sin\frac{|u_l-u_j|}2\ge0.999\,|y_l-y_j|$. At the points $y_l$ the Chebyshev polynomial $T_{k'-1}(\frac{2y}g-1)$ has the values $\pm1$ with alternating signs. So all terms of its divided difference at these points have the same sign. The divided difference is the leading coefficient, and therefore
+\begin{equation}\label{eq:chebyshev}
+\sum_{l=1}^{k'}\prod_{j\ne l}\frac1{|y_l-y_j|}=\frac12\Bigl(\frac4g\Bigr)^{k'-1} .
+\end{equation}
+Let $\Upsilon'=h$ in Case~1 and $\Upsilon'=2$ in Case~2; then $|\beta-w_j|\le\Upsilon'$. Since $\alpha\notin Z_1\cup Z_2$, the assumption of Proposition~\ref{prop:nodes} is satisfied, and since $\alpha\notin\mathcal X$, the last product in \eqref{eq:nodesP} is at most $B^d$. With \eqref{eq:chebyshev} we get
+\begin{equation}\label{eq:R0}
+|P(\beta)|\le\frac{1.81}2\,\Bigl(\frac{4\Upsilon'}{0.999\,g}\Bigr)^{k'-1}B^dM\le B^d\,\mathcal R^{k'-1}M,\qquad\mathcal R=64.4\,\frac{\Upsilon'\Upsilon(N_0+\mathcal L)}{\gamma_0} .
+\end{equation}
+
+\emph{The size of $\mathcal R$.} It remains to show that $\mathcal R\le\bigl(15(N+S)/\delta\bigr)^4$. We use $\log t\le t/e$, $1\le D\le N-1$ and $\delta\le1$.
+
+In Case~1 $1+\frac{4D\Upsilon}{\gamma_0}=1+\frac{8D^2}\delta\le\frac{9D^2}\delta$, and the logarithm of this is at most $\log9+\frac{2D}e+\frac1{e\delta}\le3.31\frac D\delta$. So $h\mathcal L\le16\pi\cdot3.31\,\frac{D^3}{\delta^2}\le166.5\,\frac{D^3}{\delta^2}$. With $hN_0\le(k'-1)S\le NS$ and $D\le N$
+\[
+\mathcal R=128.8\,\frac D\delta\,(hN_0+h\mathcal L)\le128.8\,\frac{N^2S}\delta+21450\,\frac{N^4}{\delta^3}\le\frac{21460\,(N+S)^4}{\delta^3},
+\]
+because $N^2S\le\frac4{27}(N+S)^3\le\frac2{27}(N+S)^4$.
+
+In Case~2 $1+\frac{4D\Upsilon}{\gamma_0}=1+\frac{20\pi D}\delta\le\frac{64D}\delta$, and the logarithm is at most $\log64+\frac De+\frac1{e\delta}\le4.90\frac D\delta$. So $\mathcal L\le308\,\frac{D^2}{\delta^2}$, and $N_0\le\frac{(k'-1)S}h\le0.4\,NS$. Hence
+\[
+\mathcal R=64.4\cdot\frac{4\pi(N_0+\mathcal L)}{0.4\,\delta}\le\frac{2024}\delta\Bigl(0.4\,NS+\frac{308\,D^2}{\delta^2}\Bigr)\le\frac{39100\,(N+S)^4}{\delta^3},
+\]
+because $NS\le\frac14(N+S)^2\le\frac1{16}(N+S)^4$ and $D^2\le(N-1)^2\le\frac1{16}N^4$.
+
+Since $15^4=50625$, the claim is proved in both cases. By \eqref{eq:R0}, $B^d\le(\frac4\delta)^{N-k}$ and $k'\le k$,
+\begin{equation}\label{eq:insidefinal}
+|P(\beta)|\le\Bigl(\frac4\delta\Bigr)^{N-k}\Bigl(\frac{15(N+S)}\delta\Bigr)^{4(k-1)}M .
+\end{equation}
+In Case~1 the left side is $\sup_I|p|$, in Case~2 it is $\sup_\R|p|$.\qed
+
+\subsection{Exceptional frequencies}
+In this section we prove Theorem~\ref{thm:blocks} for $m_0\ge1$. We may assume that $I=[-\frac12,\frac12]$ and that $\Lambda$ lies in $[-\frac S2,\frac S2]$. Let $\Lambda=\Lambda_A\cup\Gamma$, where $\Lambda_A$ consists of different elements of $\gamma+hA$ and $\Gamma=\{\gamma_1,\dots,\gamma_m\}$, $m=m_0\le n$. Let $0\ne p\in\HL$, $\delta=|E|$, $M=\sup_E|p|$ and $W=N+n+S\ge2$. The idea is to remove the elements of $\Gamma$ with the operators $D-i\gamma_j$, $D=\frac d{dx}$, to use the result of Section~\ref{ss:inside}, and to integrate back.
+
+\emph{Good points.} Let $Q=\frac{204\,N(S+n)}\delta$ and $\varrho=\frac1{2Q\log(eQ)}<\frac14$. Since $2\log(eQ)\le eQ$, we have $\log\frac e\varrho\le2\log(eQ)$ and $\varrho\log\frac e\varrho\le\frac1Q$. By Lemma~\ref{lem:doubling} and Chebyshev's inequality the set $E'$ of all $a\in E$ with $\max_{|z-a|\le\varrho}|p(z)|\le e|p(a)|$ satisfies
+\[
+|E'|\ge\delta-\frac{102(S+n)}Q=\Bigl(1-\frac1{2N}\Bigr)\delta .
+\]
+By Cauchy's estimates $|p^{(j)}(a)|\le e\,j!\,\varrho^{-j}M$ for $a\in E'$ and $j\ge0$. Let $L_1=\frac S2+\frac m\varrho$. For every list $\Gamma'$ of $j\le m$ elements of $\Gamma$ and $a\in E'$
+\begin{equation}\label{eq:Gammaprime}
+\Bigl|\prod_{\gamma\in\Gamma'}(D-i\gamma)\,p(a)\Bigr|\le\sum_{i=0}^j\binom ji\Bigl(\frac S2\Bigr)^{j-i}e\,i!\,\varrho^{-i}M\le e\Bigl(\frac S2+\frac j\varrho\Bigr)^jM\le eL_1^mM ,
+\end{equation}
+because $i!\le j^i$ and $L_1\ge1$. From $\log t\le\frac2e\sqrt t$ we get $\frac1\varrho\le2.43\,Q^{3/2}$. Since $N(S+n)\le\frac{W^2}4$, we have $Q\le\frac{51W^2}\delta$ and $\frac1\varrho\le\frac{886\,W^3}{\delta^{3/2}}$. With $m\le W$ and $\frac S2\le\frac{W^4}{16}$ this gives
+\begin{equation}\label{eq:L1}
+L_1\le\frac{887\,W^4}{\delta^{3/2}}\le\Bigl(\frac{15W}\delta\Bigr)^4 .
+\end{equation}
+
+\emph{Removal.} Let $q_0=p$ and $q_j=(D-i\gamma_j)q_{j-1}$, $1\le j\le m$. Then $f=q_m$ belongs to $H_{\Lambda_A}$, so it is a sum of exponentials with different frequencies in $\gamma+hA$. By \eqref{eq:Gammaprime} $\sup_{E'}|f|\le eL_1^mM$. We apply \eqref{eq:insidefinal} to $f$ and $E'$. Since $N-k+4(k-1)\le4N$ and $(1-\frac1{2N})^{-4N}\le16$,
+\[
+\sup_I|f|\le16\,\Bigl(\frac4\delta\Bigr)^{N-k}\Bigl(\frac{15(N+S)}\delta\Bigr)^{4(k-1)}eL_1^mM .
+\]
+
+\emph{Integration.} Let $x_0\in E'$. From $q_{j-1}(x)=e^{i\gamma_j(x-x_0)}q_{j-1}(x_0)+\int_{x_0}^xe^{i\gamma_j(x-t)}q_j(t)\,dt$ we get by iteration for $x\in I$, since $|x-x_0|\le1$, and with \eqref{eq:Gammaprime}
+\[
+|p(x)|\le\sum_{j=0}^{m-1}\frac{|q_j(x_0)|}{j!}+\frac{\sup_I|f|}{m!}\le e^2L_1^mM+\sup_I|f|\le51\,\Bigl(\frac4\delta\Bigr)^{N-k}\Bigl(\frac{15(N+S)}\delta\Bigr)^{4(k-1)}L_1^mM .
+\]
+We have $51\le(15W/\delta)^4$. With \eqref{eq:L1} the right side is at most $(\frac4\delta)^{N-k}(\frac{15W}\delta)^{4(k-1)+4+4m}M$. This is \eqref{eq:blocks}.\qed
+
+\begin{proof}[Proof of Corollary \textup{\ref{cor:blocks}}]
+Let $|I|=1$. By assumption all but $m_0=o(n/\log n)$ elements of $\Lambda$ are different elements of $\gamma+hA$, where $A$ is the union of $k=o(n/\log n)$ blocks and has $N\le n+o(n)$ elements, and $S=n^{O(1)}$. The added elements can be taken in the smallest interval that contains $\Lambda$. The second factor in \eqref{eq:blocks} is $\exp\{O((k+m_0)\log(n/\delta_0))\}=e^{o(n)}$, and $(4/\delta)^{N-k}\le(4/\delta)^{n-1}(4/\delta_0)^{o(n)}$.
+\end{proof}
+
+\begin{remark}\label{rem:onlyone}
+A missing element of a block costs one factor $4|I|/|E|$, because it can be added to the list. An interruption of a block or an arbitrary additional frequency costs a power of $n$. For the method it is essential that all blocks belong to one progression. If $h|I|$ is large, then $|p|$ can have wells that are repeated with the period $2\pi/h$, and \eqref{eq:nodesP} takes this into account, because $|\alpha-\tau_s|$ depends only on $e^{iha}$.
+\end{remark}
+
+\section{Symmetric lists: proof of Theorem \texorpdfstring{\ref{thm:symmetric}}{1.7}}\label{s:symmetric}
+\subsection{Reduction to an extremal problem}
+After multiplication by $e^{-i\omega x}$ we may assume that $\omega=0$, that is, $\Lambda=-\Lambda$. Then $\HL$ is invariant under complex conjugation, translations, the reflection $x\mapsto-x$ and differentiation. Let $\mathcal V$ be the real vector space of all functions in $\HL$ that are real on $\R$; its dimension is $n$. Zeros are counted with multiplicities.
+
+Let $0\ne p\in\HL$, $M=\sup_E|p|>0$ and $|p(b)|=\sup_I|p|$ with $b\in\bar I$. For a suitable $\phi\in\R$ the function $q_1=\frac1M\re(e^{-i\phi}p)$ belongs to $\mathcal V$ and satisfies $|q_1|\le1$ on $E$ and $q_1(b)=|p(b)|/M$. The point $b$ divides $I$ into at most two intervals, and for one of them, $I'$, we have $|E\cap I'|/|I'|\ge|E|/|I|$. By a reflection we may assume that $\bar I'=[b-l,b]$, $0<l\le|I|$. Since $c_n$ is increasing, it is enough to prove the following statement for $0<\delta\le l$.
+\begin{equation}\label{eq:claimD}
+\text{If }q\in\mathcal V\text{ and }\bigl|\{x\in[b-l,b]:|q(x)|\le1\}\bigr|\ge\delta,\text{ then }q(b)\le c_n(l/\delta).
+\end{equation}
+
+Let $J_0=(b-l-\frac\eps2,b+\frac\eps2)$ with the number $\eps$ of the theorem. By assumption every $q\ne0$ in $\mathcal V$ has at most $n-1$ zeros in $J_0$. This has the following consequence.
+\begin{enumerate}
+\item[(H)] If $n-1$ points of $J_0$ are given, repetitions allowed, then there is $q\ne0$ in $\mathcal V$ that vanishes at these points with the corresponding multiplicities. It is unique up to a factor, and it has no other zeros in $J_0$.
+\end{enumerate}
+Indeed, these are $n-1$ linear equations in a space of dimension $n$. If there were two independent solutions, then a combination of them would have one more zero.
+
+Let $\mathcal Q$ be the set of all $q\in\mathcal V$ that satisfy the assumption in \eqref{eq:claimD}. It is closed: if $q_m\to q$, then $\{|q_m|\le1\}\subset\{|q|\le1+\eta\}$ on $[b-l,b]$ for large $m$, and we let $\eta\to0$. It is bounded: otherwise there would be $q_m\in\mathcal Q$ with $\|q_m\|\to\infty$ and $q_m/\|q_m\|\to q_0\ne0$, and then $|\{q_0=0\}|\ge\delta$, which is impossible for an analytic function $q_0\ne0$. So $\mathcal Q$ is compact. Let $q_*\in\mathcal Q$ with $q_*(b)=K:=\max\{q(b):q\in\mathcal Q\}$. If $K\le1$, then \eqref{eq:claimD} is true, because $c_n\ge1$. Let $K>1$, and let
+\[
+E_*=\{x\in[b-l,b]:|q_*(x)|\le1\},\qquad A_*=\{x\in E_*:|q_*(x)|=1\} .
+\]
+The set $E_*$ is compact, $|E_*|\ge\delta$ and $b\notin E_*$. The set $A_*$ is finite.
+
+\subsection{Properties of the extremal function}
+\begin{enumerate}
+\item[(a)] \emph{If $q\in\mathcal V$ and $|q|<1$ on a compact set $E_1\subset[b-l,b]$ with $|E_1|\ge\delta$, then $q(b)<K$.} For some $\eta>0$ the function $q/(1-\eta)$ belongs to $\mathcal Q$.
+\item[(b)] $q_*'(b)\ge0$. Otherwise $q_*(b-s)>K$ for small $s>0$. The function $q_*(x-s)$ is at most $1$ in absolute value on $E_*+s$, and this set lies in $[b-l,b]$ for small $s$. So $q_*(x-s)$ belongs to $\mathcal Q$, a contradiction.
+\item[(c)] \emph{There are points $x_1<\dots<x_n$ in $E_*$ with $q_*(x_j)=(-1)^{n-j}$. So $q_*$ has exactly $n-1$ zeros $z_1<\dots<z_{n-1}$ in $J_0$; they are simple, and $z_j\in(x_j,x_{j+1})$.}
+\end{enumerate}
+
+\emph{Proof of} (c). We go from $b$ to the left. Let $y_1$ be the first point of $A_*$ with $q_*=1$, let $y_2$ be the next one with $q_*=-1$, then $y_3$ the next one with $q_*=1$, and so on as long as possible. We get $y_1>\dots>y_r$, $r\ge1$, and the points of $A_*$ in $(y_{i+1},y_i]$, and those to the left of $y_r$ for $i=r$, have the value $q_*=(-1)^{i-1}$. There is no point of $A_*$ to the right of $y_1$, because $q_*(b)>1$. Suppose that $r\le n-1$. We choose $s_1>\dots>s_r$ in $(b-l,b)$ such that $s_i>y_i$ and no point of $A_*$ lies in $(y_i,s_i]$. By (H) there is $u\in\mathcal V$ whose zeros in $J_0$ are the simple zeros $s_1,\dots,s_r$ and one point of $(b,b+\frac\eps2)$ with the multiplicity $n-1-r$; let $u(b)>0$. On $(s_{i+1},s_i)$ the function $u$ has the sign $(-1)^i$. So $uq_*<0$ on $A_*$. Hence $|q_*+\eta u|<1$ on $E_*$ for small $\eta>0$, and $(q_*+\eta u)(b)>K$. This contradicts (a). So $r\ge n$, and we take $x_j=y_{n+1-j}$. The last statement follows because $q_*$ has at most $n-1$ zeros in $J_0$.\qed
+
+\subsection{Moving one zero}
+Let $e_1,\dots,e_n$ be a basis of $\mathcal V$. For a set $Z=\{\zeta_1<\dots<\zeta_{n-1}\}\subset J_0$ let $q_Z(x)$ be the determinant with the rows $(e_i(\zeta_1))_i,\dots,(e_i(\zeta_{n-1}))_i,(e_i(x))_i$. By (H) $q_Z$ is, up to a factor, the only element of $\mathcal V$ that vanishes on $Z$, and its only zeros in $J_0$ are the simple zeros $\zeta_j$. It is a smooth function of $Z$ and $x$. For $x,b\notin Z$ let $\Psi(x;Z)=\log|q_Z(x)/q_Z(b)|$.
+
+\begin{lemma}\label{lem:move}
+\begin{enumerate}
+\item[(a)] $\displaystyle\frac\partial{\partial x}\log|q_Z(x)|+\sum_{j=1}^{n-1}\frac{\partial\Psi}{\partial\zeta_j}(x;Z)=\frac{q_Z'(b)}{q_Z(b)}$ for $x\in J_0\setminus Z$.
+\item[(b)] If $x<b$ and $\zeta_j<b$, then $\frac{\partial\Psi}{\partial\zeta_j}(x;Z)$ has the sign of $\zeta_j-x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $\mathcal V$ is invariant under translations, $q_{Z+s}(x+s)$ is a multiple of $q_Z(x)$, with a factor that does not depend on $x$. So $\Psi(x+s;Z+s)=\log|q_Z(x)|-\log|q_Z(b-s)|$. We differentiate at $s=0$.
+
+(b) Let $\zeta=\zeta_j$ and $Z'=Z\setminus\{\zeta\}$. By (H) the space of all $q\in\mathcal V$ that vanish on $Z'$ has the dimension $2$. Let $u,v$ be a basis, $[x,y]=u(x)v(y)-v(x)u(y)$ and $[\zeta',y]=u'(\zeta)v(y)-v'(\zeta)u(y)$. Then $q_Z$ is a multiple of $[\zeta,\,\cdot\,]$, and by the identity $[A,B][C,D]-[A,C][B,D]+[A,D][B,C]=0$ for vectors of $\R^2$
+\begin{equation}\label{eq:pluecker}
+\frac{\partial\Psi}{\partial\zeta}(x;Z)=\frac{[\zeta',x]}{[\zeta,x]}-\frac{[\zeta',b]}{[\zeta,b]}=\frac{[\zeta',\zeta]\,[x,b]}{[\zeta,x]\,[\zeta,b]} .
+\end{equation}
+For $y\in J_0\setminus Z'$ the function $[y,\,\cdot\,]$ has in $J_0$ exactly the simple zeros $y$ and the points of $Z'$. So with $\omega(x)=\prod_{z\in Z'}\sgn(x-z)$ we have $\sgn[y,x]=\sigma(y)\,\omega(x)\sgn(x-y)$, and $[y,x]=-[x,y]$ gives $\sigma(y)\omega(x)=\sigma(x)\omega(y)$. Hence $\sigma=\sigma_0\omega$ with a constant $\sigma_0=\pm1$, that is,
+\[
+\sgn[y,x]=\sigma_0\,\omega(y)\,\omega(x)\,\sgn(x-y) .
+\]
+The derivative of $[\zeta,x]$ with respect to $x$ at $x=\zeta$ is $-[\zeta',\zeta]$, and it has the sign $\sigma_0$. If we insert these signs in \eqref{eq:pluecker} and use $x,\zeta<b$, then all factors $\omega$ and $\sigma_0$ cancel, and we get $-\sgn(x-\zeta)$.
+\end{proof}
+
+\subsection{The set \texorpdfstring{$E_*$}{E*} is an interval}
+Suppose that it is not. Then there are $a<a'$ in $E_*$ with $|q_*|>1$ on $(a,a')$. So $|q_*(a)|=|q_*(a')|=1$, and $q_*$ has no zero in $[a,a']$. Let $Z=\{z_1,\dots,z_{n-1}\}$ be the set of the zeros of $q_*$ in $J_0$, let $Z_1$ and $Z_2$ be the sets of the zeros smaller than $a$ and larger than $a'$, and let $E_1=E_*\cap[b-l,a]$ and $E_2=E_*\cap[a',b]$. The function $q_*'$ belongs to $\mathcal V$ and is not $0$. By Rolle's theorem it has at least $n-2$ zeros between $z_1$ and $z_{n-1}$, one between any two neighbouring zeros $z_j$, and it has at most $n-1$ zeros in $J_0$.
+
+(i) \emph{$Z_2$ is not empty.} Otherwise $q_*>0$ on $(z_{n-1},b]$, so $q_*(a)=q_*(a')=1$, $q_*>1$ on $(a,a')$, and $q_*(b)>1$. Then $q_*'$ has a zero in $(a,a')$. Moreover $q_*'(a')\le0$, so either $q_*'(a')=0$ or $q_*$ has a local minimum in $(a',b)$. Together with the $n-2$ zeros to the left of $z_{n-1}$ these are $n$ zeros of $q_*'$, a contradiction.
+
+(ii) \emph{If $Z_1$ is empty, then $q_*'(b)>0$.} Otherwise $q_*'(b)=0$ by property (b) of the extremal function. The function $|q_*|$ has a maximum in $(a,a')$, to the left of $z_1$. So $q_*'$ has at least $1+(n-2)+1$ zeros, a contradiction.
+
+Now we close the gap $(a,a')$. For small $s\ge0$ let $Z(s)=Z_1\cup(Z_2-s)$ and $q_s=K\,q_{Z(s)}/q_{Z(s)}(b)$. Then $q_0=q_*$ and $q_s(b)=K$. Let $w_0=q_*'(b)/q_*(b)\ge0$.
+
+For $y\in A_*\cap E_1$ we have
+\[
+\frac d{ds}\Big|_{s=0}\log|q_s(y)|=-\sum_{z\in Z_2}\frac{\partial\Psi}{\partial z}(y;Z)<0
+\]
+by Lemma~\ref{lem:move}(b), since $z>y$ for $z\in Z_2$, and by (i). For $y\in A_*\cap E_2$ Lemma~\ref{lem:move}(a) gives
+\[
+\frac d{ds}\Big|_{s=0}\log|q_s(y-s)|=-\frac{q_*'(y)}{q_*(y)}-\sum_{z\in Z_2}\frac{\partial\Psi}{\partial z}(y;Z)=-w_0+\sum_{z\in Z_1}\frac{\partial\Psi}{\partial z}(y;Z)<0 .
+\]
+Here all terms of the last sum are negative, because $z<y$ for $z\in Z_1$, and if the sum is empty, then $w_0>0$ by (ii).
+
+The functions $q_s(y)^2$ on $E_1$ and $q_s(y-s)^2$ on $E_2$ are smooth in $(y,s)$. Near the finite set $A_*$ they decrease in $s$ for small $s$, and away from $A_*$ they are at most $1-\eta$ for $s=0$ with some $\eta>0$. So for small $s>0$ we have $|q_s|<1$ on $E_1\cup(E_2-s)$. For $s<a'-a$ these two compact sets are disjoint subsets of $[b-l,b]$, and their total measure is $|E_*|\ge\delta$. By property (a) of the extremal function $q_s(b)<K$. This is a contradiction. So $E_*$ is an interval.
+
+\subsection{End of the proof}
+By \eqref{eq:interval} for the interval $E_*\subset[b-l,b]$ we have $K=q_*(b)\le c_n(l/|E_*|)\le c_n(l/\delta)$. This proves \eqref{eq:claimD} and the first inequality in \eqref{eq:symmetric}. The second one is contained in \eqref{eq:interval}.
+
+\emph{Symmetric progressions.} Let $\omega=0$, and let $\Lambda$ be the union of the lists $\Lambda_i=\{(j-\frac{m_i-1}2)h_i:0\le j<m_i\}$, $1\le i\le r$, with $\sum_im_i=n$ and $0<h_i<2\pi/|I|$. We choose $\eps>0$ with $|I|+\eps\le2\pi/h_i$ for all $i$. Let $J_0$ be an open interval of length $|I|+\eps$ with the center $x_0$, $D=\frac d{dx}$, and $L_i=\prod_{\lambda\in\Lambda_i}(D-i\lambda)$. Since $\Lambda_i=-\Lambda_i$, this is a real operator. The function $C_i(x)=\cos\frac{h_i(x-x_0)}2$ is positive on $J_0$. The kernel of $L_i$ consists of the homogeneous polynomials of degree $m_i-1$ in $\cos\frac{h_i(x-x_0)}2$ and $\sin\frac{h_i(x-x_0)}2$, so it is spanned by the functions $C_i^{m_i-1}t^j$, $0\le j<m_i$, with $t=\tan\frac{h_i(x-x_0)}2$. Since $C_i^2\frac{dt}{dx}=\frac{h_i}2$, the operator $(C_i^2D)^{m_i}C_i^{-(m_i-1)}$ has the same kernel on $J_0$. Its leading coefficient is $C_i^{m_i+1}$. Therefore
+\[
+L_i=C_i^{-(m_i+1)}\,(C_i^2D)^{m_i}\,C_i^{-(m_i-1)}\qquad\text{on }J_0 ,
+\]
+and $L_1L_2\cdots L_r=\varrho_nD\varrho_{n-1}D\cdots D\varrho_0$ with positive smooth functions $\varrho_j$ on $J_0$. This is P\'olya's factorization of a disconjugate operator, see \cite[Chapter~3]{Co}. Let $q\in\HL$ be real on $\R$ with at least $n$ zeros in $J_0$. Multiplication by a positive function does not change the zeros and their multiplicities, and by Rolle's theorem $D$ lowers their number by at most $1$. So $v_j=\varrho_jD\cdots D\varrho_0q$, with $j$ derivatives, has at least $n-j$ zeros, $0\le j\le n-1$. Since $L_1\cdots L_rq=0$, the function $v_{n-1}$ is constant, and it has a zero. So $v_{n-1}=0$. Then $\varrho_{n-1}Dv_{n-2}=v_{n-1}=0$, so $v_{n-2}$ is constant and has a zero, hence $v_{n-2}=0$, and so on. Finally $v_0=0$ and $q=0$.
+
+\emph{Small gaps.} If the elements of $\Lambda$ are different and all gaps are smaller than $\pi/|I|$, then they are at most $\pi/(|I|+\eps)$ for some $\eps>0$, and by \cite[Corollary~2.2(b)]{L3} no $q\ne0$ in $\HL$ has more than $n-1$ zeros in an open interval of length $|I|+\eps$. This completes the proof of Theorem~\ref{thm:symmetric}.\qed
+
+\begin{remark}\label{rem:steps}
+For steps larger than $2\pi/|I|$ the comparison of $E$ with an interval of the same measure is false in general, already for one progression, see \cite[Remark~4.2]{L3}.
+\end{remark}
+
+\section{Remarks on the methods}\label{s:remarks}
+\emph{Polynomials are not extremal for a given set $E$.} One could hope that $\sup_I|p|/\sup_E|p|$ is, up to a factor $e^{o(n)}$, at most the largest value of this quotient for polynomials of degree $n-1$, for every fixed set $E$. This is false. Let $I=[0,1]$, let $\Lambda$ be the progression with step $4\pi$ and $n$ terms, and let $E$ be the union of the intervals $[\frac14-\frac\delta4,\frac14+\frac\delta4]$ and $[\frac34-\frac\delta4,\frac34+\frac\delta4]$. The map $x\mapsto e^{4\pi ix}$ sends $E$ to one arc of length $2\pi\delta$. So the quotient for $\HL$ grows like $(\cot\frac{\pi\delta}4)^{n-1}$, and for polynomials it grows like $e^{(n-1)g}$, where $g$ is the maximum on $I$ of the Green function of $\C\setminus E$. For $\delta=0.2$ we have $\log\cot\frac{\pi\delta}4=1.842\ldots$ and $g=1.345\ldots$ Both numbers are smaller than $\log\frac4\delta=2.995\ldots$ So the correct comparison is that with the set of the same measure for which polynomials grow fastest, an interval at the end of $I$. In Sections~\ref{s:few}--\ref{s:blocks} this comparison is contained in P\'olya's inequality.
+
+\emph{Where the determinant method stops.} The last factor in \eqref{eq:basic} is $e^{o(n)}$ only if $k=o(n)$, and in the proof of Theorem~\ref{thm:bounded} the gain in Lemma~\ref{lem:room} compensates it for $k\le\kappa_0n$. If a list has about $n$ different frequencies and no small groups, one could try to take larger groups as the components of $p$. Then the components are exponential sums themselves. Their Wronskian has infinitely many zeros, and the product in \eqref{eq:W} diverges. We do not know a form of Theorem~\ref{thm:W} for such spaces. The other known method, closing the gaps of $E$, is justified if the gaps of $\Lambda$ are at most $2.19/|I|$ \cite{L3}, or under a condition on zeros as in Theorem~\ref{thm:symmetric}. For steps larger than $2\pi/|I|$ it fails in general (Remark~\ref{rem:steps}). The lists (a) and (c) in Section~\ref{ss:open} are outside of the range of both methods. In (b) the two parts of the list need different methods.
+
+\emph{The constant.} In all theorems of this paper $4$ is best possible, because all lists with one element of multiplicity $n$ are admitted, or lists that converge to such a list, and for them the Chebyshev polynomials give the lower bound $4\cdot2^{-1/(n-1)}$ for the constant in \eqref{eq:nazarov}. If $|E|/|I|$ is bounded from below, then the inequality has the room $e^{-cn}$ of Theorem~\ref{thm:bounded}; for polynomials this follows from the inequality of Remez.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{ALTZ}
+
+\bibitem[ALTZ]{ALTZ}
+A.~Alexandrov, S.~Leurent, Z.~Tsuboi, and A.~Zabrodin, \emph{The master $T$-operator for the Gaudin model and the KP hierarchy}, Nuclear Phys. B \textbf{883} (2014), 173--223.
+
+\bibitem[CMP]{CMP}
+J.~M.~Carnicer, E.~Mainar, and J.~M.~Pe\~na, \emph{Critical length for design purposes and extended Chebyshev spaces}, Constr. Approx. \textbf{20} (2004), no.~1, 55--71.
+
+\bibitem[Co]{Co}
+W.~A.~Coppel, \emph{Disconjugacy}, Lecture Notes in Mathematics, vol.~220, Springer, Berlin, 1971.
+
+\bibitem[Fr]{Fr}
+O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov inequality}, preprint, arXiv:2606.24823 (2026).
+
+\bibitem[GM]{GM}
+J.~B.~Garnett and D.~E.~Marshall, \emph{Harmonic measure}, New Mathematical Monographs, vol.~2, Cambridge University Press, Cambridge, 2005.
+
+\bibitem[HC]{HC}
+Harish-Chandra, \emph{Differential operators on a semisimple Lie algebra}, Amer. J. Math. \textbf{79} (1957), no.~1, 87--120.
+
+\bibitem[IZ]{IZ}
+C.~Itzykson and J.-B.~Zuber, \emph{The planar approximation. II}, J. Math. Phys. \textbf{21} (1980), no.~3, 411--421.
+
+\bibitem[KMT]{KMT}
+S.~N.~Karp, E.~Mukhin, and V.~Tarasov, \emph{Positivity and universal Pl\"ucker coordinates for spaces of quasi-exponentials}, Int. Math. Res. Not. IMRN \textbf{2025}, no.~15, rnaf235. We use the numbering of arXiv:2405.20229v2.
+
+\bibitem[KP]{KP}
+S.~N.~Karp and K.~Purbhoo, \emph{Universal Pl\"ucker coordinates for the Wronski map and positivity in real Schubert calculus}, preprint, arXiv:2309.04645v2 (2023).
+
+\bibitem[L1]{L1}
+Curated by Paata Ivanisvili, \emph{The exact $L^2$ form of Tur\'an's lemma and the constant $4$}, companion preprint, version~1, 2026.
+
+\bibitem[L2]{L2}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma for measurable sets: arithmetic progressions and products}, companion preprint, version~1.3, 2026.
+
+\bibitem[L3]{L3}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma for measurable sets: frequencies without large gaps}, companion preprint, version~1.1, 2026.
+
+\bibitem[L5]{L5}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma for measurable sets: dense sets and widely spread frequencies}, companion preprint, version~1, 2026.
+
+\bibitem[MTV]{MTV}
+E.~Mukhin, V.~Tarasov, and A.~Varchenko, \emph{Spaces of quasi-exponentials and representations of $\mathfrak{gl}_N$}, J. Phys. A \textbf{41} (2008), no.~19, 194017.
+
+\bibitem[Na]{Na}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem[NSV]{NSV}
+F.~Nazarov, M.~Sodin, and A.~Volberg, \emph{The geometric Kannan--Lov\'asz--Simonovits lemma, dimension-free estimates for volumes of sublevel sets of polynomials, and distribution of zeroes of random analytic functions}, preprint, arXiv:math/0108212 (2001).
+
+\bibitem[Po]{Po}
+G.~P\'olya, \emph{Beitrag zur Verallgemeinerung des Verzerrungssatzes auf mehrfach zusammenh\"angende Gebiete}, S.-B. Preuss. Akad. Wiss., Phys.-Math. Kl. (1928), 228--232.
+
+\bibitem[Ra]{Ra}
+T.~Ransford, \emph{Potential theory in the complex plane}, London Mathematical Society Student Texts, vol.~28, Cambridge University Press, Cambridge, 1995.
+
+\bibitem[Re]{Re}
+E.~J.~Remez, \emph{Sur une propri\'et\'e extr\'emale des polyn\^omes de Tchebychef}, Commun. Inst. Sci. Math. M\'ec. Univ. Kharkoff Soc. Math. Kharkoff (4) \textbf{13} (1936), no.~1, 93--95.
+
+\bibitem[Rep]{R}
+Curated by Paata Ivanisvili, \emph{The constant $4$ is right for sets of small relative measure}, report, 2026; the complete proof is in the file \path{targets/turan-measurable-sharp/constructor_A.md} of the repository that contains this paper.
+
+\bibitem[Tr]{Tr}
+I.~Troch, \emph{On the interval of disconjugacy of linear autonomous differential equations}, SIAM J. Math. Anal. \textbf{12} (1981), no.~1, 78--89.
+
+\bibitem[Tu]{Tu}
+P.~Tur\'an, \emph{Eine neue Methode in der Analysis und deren Anwendungen}, Akad\'emiai Kiad\'o, Budapest, 1953.
+
+\bibitem[TY]{TY}
+S.~Tikhonov and P.~Yuditskii, \emph{Sharp Remez inequality}, Constr. Approx. \textbf{52} (2020), no.~2, 233--246.
+
+\end{thebibliography}
+
+\end{document}

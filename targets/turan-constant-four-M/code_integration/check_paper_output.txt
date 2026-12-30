@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Theorem 2.1 largest quotient 0.9999999909
+Lemma 3.1 largest quotient 0.9999999843
+Proposition 3.2 largest quotient 0.04141986812
+Proposition 8.2 (constant 1.81 not divided out) largest quotient 0.9747635014
