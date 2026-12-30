@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+
+d 3 eps 0.05 Kbar |v|^s in [0.0000, 0.9998], Taylor constant 0.028
+d 3 eps 0.5 Kbar |v|^s in [0.0000, 0.9985], Taylor constant 0.225
+d 4 eps 0.05 Kbar |v|^s in [0.0000, 0.9998], Taylor constant 0.028
+d 4 eps 0.5 Kbar |v|^s in [0.0000, 0.9985], Taylor constant 0.237
+d 6 eps 0.05 Kbar |v|^s in [0.0000, 0.9998], Taylor constant 0.028
+d 6 eps 0.5 Kbar |v|^s in [0.0000, 0.9984], Taylor constant 0.249
+max |D^2 phi|/phi = 1.0
+decomposition error 1.1e-16, inequalities for g, m, q hold
+d 3 solid angle/omega_d = 0.499996
+d 4 solid angle/omega_d = 0.499995
+d 7 solid angle/omega_d = 0.499993
