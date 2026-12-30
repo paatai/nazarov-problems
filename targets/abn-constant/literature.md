@@ -50,7 +50,7 @@ Earlier non-asymptotic bounds are weaker:
 
 **V5. Corrected conjecture when one set is an interval: NEW AS FAR AS WE CAN TELL**, as a stated corollary, conditional on an unrefereed preprint. The sharp statement is $C(E,\Sigma)\le C(I,J)$, hence $O((1+L)e^{\pi L})$. It follows in two lines from the angle formula and L. D. Abreu, M. Speckbacher, *Optimal concentration in the Paley–Wiener space*, arXiv:2607.19192v1 (21 Jul 2026), Theorem 1.1 [read].
 
-Their theorem confirms Donoho–Stark's interval-extremality conjecture of 1989. The previous ranges were $|\Omega||E|\le0.8$ (Donoho–Stark 1993) and $\le1$ (Baeza-Guasch, arXiv:2307.04558). Their text has no occurrence of "Nazarov", "Amrein" or "annihilat" (grep of the full text).
+Their theorem confirms Donoho–Stark's interval-extremality conjecture of 1989. The previous ranges were $|\Omega||E|\le0.8$ (Donoho–Stark 1993) and $|\Omega|\operatorname{diam}(E)\le1$ (Baeza-Guasch, arXiv:2307.04558v2, August 2026; version 1 claimed $|\Omega||E|\le1$, but version 2 says that a lemma in its proof is false). Their text has no occurrence of "Nazarov", "Amrein" or "annihilat" (grep of the full text).
 
 **V6. Unconditional exponent $2\pi$ when one set is an interval: NEW AS FAR AS WE CAN TELL.** The method is Nazarov's random periodization with his Turán lemma replaced by Erdélyi's Remez inequality for trigonometric polynomials. The inequality is in T. Erdélyi, *The sharp Remez-type inequality for even trigonometric polynomials on the period*, arXiv:1809.07466; published 2019 in the series Applied and Numerical Harmonic Analysis, DOI 10.1007/978-3-030-12277-5_9, Theorems 2.1 and 2.3 [abstract/snippet: statements read from the arXiv abstract page]. No source found combines the two.
 
@@ -79,7 +79,7 @@ The squared form, $\|f\|_2^2\le(1-|S||\Sigma|)^{-1/2}(\int_{S^c}|f|^2+\int_{\Sig
 | Unrefereed 2026 preprint, Zenodo DOI 10.5281/zenodo.23261743 | Theorem N (V4); notes that Nazarov–Jaming give $1-\lambda_0\ge C^{-1}e^{-2Cc/\pi}$ with unspecified $C$ | [read] |
 | Abreu–Speckbacher, arXiv:2607.19192 (2026) | Theorem 1.1 (V5) | [read] |
 | Zelent, arXiv:2610.01299; Garrido et al., arXiv:2609.02541 (2026) | Cite Abreu–Speckbacher | [abstract/snippet] |
-| D. L. Donoho, P. B. Stark, IEEE Trans. Inform. Theory 39 (1993) 257–260; O. Baeza-Guasch, arXiv:2307.04558 | Interval extremality for small products | [abstract/snippet] |
+| D. L. Donoho, P. B. Stark, IEEE Trans. Inform. Theory 39 (1993) 257–260; O. Baeza-Guasch, arXiv:2307.04558 | Interval extremality for small products (Baeza-Guasch: for sets of small diameter) | [abstract/snippet] |
 | Katsnelson–Machluf, arXiv:0901.2555 | Remark 1.5 (V1) | [read] |
 | Nitzan–Olsen, arXiv:1205.0163 | eq. (2) (V1) | [read] |
 | R. R. Lederman, S. Steinerberger, *Stability estimates for truncated Fourier and Laplace transforms*, Integral Equations Operator Theory (2017), DOI 10.1007/s00020-017-2364-z; arXiv:1605.03866 | Quotes Nazarov as $\ge\frac{e^{-133\lvert S\rvert\lvert\Sigma\rvert}}{133}$ | [read] |

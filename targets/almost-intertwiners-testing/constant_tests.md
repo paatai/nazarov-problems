@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N013: constant test vectors suffice; the constants grow with r (29 December 2026, 21:55 PT)
 
-**Status: complete proofs, written by the integrator, checked by nobody else.** They are not on the sheet. They need a hostile audit and, if possible, a blind reconstruction (statements: `blind_statements_K.md`; the blind reader must not open the paper).
+**Status since 29 December 2026, 23:59 PT: both claims passed the two independent paper audits (`paper/matrix-two-weight-cauchy/AUDIT_paper_1.md`, `AUDIT_paper_2.md`); the paper is final, and the claims are (iv) and (v) of Part D on the sheet.** Before: complete proofs, written by the integrator, checked by nobody else. A blind reconstruction from `blind_statements_K.md` was not made.
 
 Text to be audited: EX/integration/n013/paper/matrix-two-weight-cauchy/main.tex (md5 f0b8bfeeb7510e6a809d64aba66c24d4), 23 pages.
 

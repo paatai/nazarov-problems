@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # Testing conditions on arcs for rank r ≥ 2 (notes to N013, version A)
 
+*Note of 29 December 2026: the question of this file is answered. For every finite rank the tests on indicators of arcs times constant vectors suffice, and a matrix Poisson-A₂ condition follows from them: `paper/matrix-two-weight-cauchy`, Theorem 1.2 (two paper audits).*
+
 - Start of the extra task: Tue Dec 29 2026, 09:52 PST (Pacific). End: Tue Dec 29 2026, 10:52 PST (Pacific).
 - Question: for finite rank r ≥ 2 and singular U₁, U₂, can the condition sup_nρ(T_n(M_A)T_n(M_B)) < ∞ be replaced by a matrix Poisson-A₂ condition and testing conditions on arcs with constant vectors, as for r = 1 (Lacey, Sawyer, Shen, Uriarte-Tuero 2014; Lacey 2014; Hytönen 2018)?
 - Marks: [proved], [sketch], [heuristic]. The proof of Theorem A uses one quoted theorem (Culiuc–Treil), the proof of Theorem B one quoted theorem (Hytönen, the scalar case).

@@ -74,4 +74,8 @@ Searches on 29 December 2026 (arXiv, web, works on the Huovinen kernels; also by
 
 Nothing is claimed for the real part 4k_{−3/4} of K or for other k_t, for measures without the lower density bound (there the answer is different), for higher dimensions, or about explicit constants.
 
+## 8. Paper audits
+
+Two independent paper audits of version 0.9 of `paper/ad-regular-zbar-rigidity`, 29 December 2026: both ACCEPT WITH FIXES, no fatal and no major problem. Every statement was derived again by both readers, also Theorems F and G (Sections 9 and 10) with the changes D3 to D6. The only sentence that did not prove what it says was in the new end of the proof of Theorem G (between two parallel lines C and u are constant); both reports found it and gave a proof. Version 1.0 has all fixes: `paper/ad-regular-zbar-rigidity/STATUS.md`, `AUDIT_paper_1.md`, `AUDIT_paper_2.md`.
+
 Written by the integrator, 29 December 2026, 22:42 PT.
