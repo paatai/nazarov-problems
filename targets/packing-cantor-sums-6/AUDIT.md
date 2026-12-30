@@ -38,3 +38,7 @@ All fixes concern wording or a missing "J, K ≥ 0"; no proof of a used statemen
 | `log.md`, `code/exact_search.py` | | log and search program (evidence only) |
 
 **Not in the folder:** the constructor's notes on medium complexity (not audited). **Open:** bounds on average for the near-coincidences that are not exact; whether a pair with irrational ratio can have exact coincidences at infinitely many levels (open for instance for units with a conjugate of absolute value in [1/2, 2]).
+
+## Recorded
+
+30 December 2026, 08:17 PT. Published in commit 1ac1b56f1 (08:10 PT). Entered: `problems.yaml` (N191, one sentence; its target stays `packing-cantor-sums-5`), `catalog/openness/G_prob_comb.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and a dated note in `paper/packing-cantor-sums-exceptional`. N191 stays **partial**, literature status STILL OPEN; no count changed.

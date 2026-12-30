@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `heat-smoothing-p4` (N213, heat smoothing conjecture of Mendel and Naor, real functions, exponents p > 2; 22 December 2026, PT)
 
-**Question.** Is there for every p > 2 a constant c > 0 with ‖e^{−tΔ}f‖_p ≤ e^{−cdt}‖f‖_p for all n ≥ d ≥ 1, t ≥ 0 and all real f on {−1,1}^n whose Walsh spectrum lies in {|S| ≥ d}? The analogue in Gauss space, with L = −Δ + x·∇ on R^m and Hermite degrees ≥ d, follows from the statement on the cube; it is open, too, for p > 2 and m ≥ 2.
+**Question.** Is there for every p > 2 a constant c > 0 with ‖e^{−tΔ}f‖_p ≤ e^{−cdt}‖f‖_p for all n ≥ d ≥ 1, t ≥ 0 and all real f on {−1,1}^n whose Walsh spectrum lies in {|S| ≥ d}? The analogue in Gauss space, with L = −Δ + x·∇ on R^m and Hermite degrees ≥ d, follows from the statement on the cube; it is open, too, for p > 2 and m ≥ 2. *(Added on 30 December 2026: the analogue in Gauss space is proved since for every p ≥ 2, see `targets/heat-smoothing-7W/AUDIT.md`.)*
 
 ## Verdict (22 December 2026, 07:15 PT): VERIFIED (two parts, valid with fixes, all applied). The conjecture is not settled for any p > 2, on the cube or in Gauss space; N213 stays **partial**, literature status PARTIALLY SOLVED
 
@@ -87,7 +87,7 @@ Certificates: `code_A/cert_d_D.json` (md5 in `audit_hostile_A2.md`, Section 7) a
 
 - **Known:** one Gaussian variable, and analytic polynomials on C^m in all dimensions (Eskenazis, Ivanisvili); (C1) on the cube up to a factor (log d)² (Cortooms, preprint); failure for 1 < p < 2, also in Gauss space (Heilman, Ivanisvili, preprint); no rate above (2/p + o(1))d (Cortooms).
 - **New as far as we can tell** (sixteen arXiv listings and web searches, 22 December 2026): Theorem 2, the examples against (1D_p), the criterion for this question and the eight windows. Theorem 1′ is elementary.
-- **Open:** the conjecture for every p > 2; its Gaussian analogue in dimension m ≥ 2; certificates with λ ≥ cd for all windows (p = 4); whether the suprema for m ≥ 2 and m = 1 are equal if there is no upper bound for the degree.
+- **Open:** the conjecture for every p > 2; its Gaussian analogue in dimension m ≥ 2 (proved since, see the note above); certificates with λ ≥ cd for all windows (p = 4); whether the suprema for m ≥ 2 and m = 1 are equal if there is no upper bound for the degree.
 
 ## Recorded
 

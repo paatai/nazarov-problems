@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 08:17 PT: dated note.** Sections 1.1 and 1.4 say now that the Gaussian form of the conjecture is proved for every p ≥ 2, with the rate d/(p − 1). So the rate c_p·d/log(ed) of this paper is superseded, and the logarithm there is not necessary; the convexity theorem for iterated averages is not concerned. Source: sheet N213, item (xii); `targets/heat-smoothing-7W/AUDIT.md`. No theorem and no proof was changed; version number and status stay. `main.tex` md5 efd2ca2ebec7a67f7d0ab11dd72f7906 (before: 6f5dd710e5aaaac2e2762e1bb3bf6395), `main.pdf` 11 pages.
+
 "Iterated averages and heat smoothing in Gauss space". Version 1.1, 30 December 2026, 06:29 PT. Problem N213 (stays PARTIAL). Target `targets/heat-smoothing-7Q`.
 
 | | |
@@ -37,7 +39,7 @@ Both auditors derived all proofs again and found no gap: fatal 0, major 0. The m
 
 ## Records of version 1.0 (05:11 PT)
 **What is new:** in Gauss space, for every p > 2, all dimensions and values in a Hilbert space, the rate c_p d/log(ed) (new for p > 4; before c_p d/(log d)^2, Cortooms). Convexity of iterated averages (Theorem 1.2, new for m >= 1).
-**What stays open:** the rate c_p d for any p > 2 (cube, and Gauss space of dimension at least 2); the rate d/log(ed) on the cube for p > 4. Nothing is claimed for 1 < p < 2.
+**What stays open:** the rate c_p d for any p > 2 (cube, and Gauss space of dimension at least 2; in Gauss space it is proved since, see the note above); the rate d/log(ed) on the cube for p > 4. Nothing is claimed for 1 < p < 2.
 
 **Why a separate paper:** the companion paper `heat-smoothing-one-logarithm` (final) is about the cube and 2 <= p <= 4; its title and method (one average, a four-point inequality) do not fit the new result.
 

@@ -35,7 +35,7 @@ For 1 < q < 2 the cube part of N5 also follows from N2 (blind reader).
 No statement of a theorem was changed. By the integrator: headers, file names in references, one sentence in Section 7 of `constructor_N.md` (N5 covers p ≥ 4 for sums of squares), the remark after Lemma S.
 
 ## What is not excluded, and what is open
-- Weights for V = |f|² when f is a tail function of a level much larger than k. In Gauss space their existence would imply (G). Open.
+- Weights for V = |f|² when f is a tail function of a level much larger than k. In Gauss space their existence would imply (G). Open. *(Added on 30 December 2026: (G) is proved since by another method, see `targets/heat-smoothing-7W/AUDIT.md`; whether such weights exist is still open.)*
 - Weights of larger degree; they would give a weaker rate.
 - The inequality E HΔH + 𝔇_{2/p}(|H|) ≥ d·E H² (true), items (vii)(b)–(e), certificates as in (viii)(b).
 - Lemma S on the cube: the Bernstein inequality that it needs is not known to us.

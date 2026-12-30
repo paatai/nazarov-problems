@@ -88,3 +88,5 @@ Open: (1) N041, N045 for d ≥ 59, s > 14, d−s > 14 and measures without compa
 
 1. The paper contains complete proofs of all three parts, with one proof for all s where possible. Two paper audits are needed. Its STATUS.md lists the passages that are not in the sources, and the points to attack.
 2. The three sheets say "a paper with complete proofs is in preparation"; this can stay until the paper is final.
+
+*Added on 30 December 2026, 08:18 PT:* the paper `riesz-comparable-balls` is final now (version 1.1, 34 pages, two independent paper audits); "draft" and "in preparation" above describe the state of the early morning of that day.

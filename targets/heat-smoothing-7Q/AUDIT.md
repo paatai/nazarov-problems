@@ -56,3 +56,5 @@ Not in this folder: `notes_Q.md`, `FOR_A_and_others.md` and the programs on the 
 ## Recorded
 
 30 December 2026, 06:15 PT. Published in commit a9da112c1 (05:51 PT). Entered: `problems.yaml` (N213; its target is this folder now), `catalog/openness/G_prob_comb.md` (P125-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N213 stays **partial**, literature status PARTIALLY SOLVED; no count changed.
+
+30 December 2026, 08:17 PT. In Gauss space the rate c_p·d/log(ed) of this target is superseded: the full rate d/(p − 1) holds for every p ≥ 2 (`targets/heat-smoothing-7W/AUDIT.md`, sheet N213, item (xii)). The convexity theorem for iterated averages is not concerned.

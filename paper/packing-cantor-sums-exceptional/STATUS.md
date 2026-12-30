@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 08:17 PT: dated note.** One sentence was added in Section 9.3, question (1): for (1/4, 1/5) and (1/8, 8^(−(1+√5)/2)) no near-coincidence is exact. Source: sheet N191, item (14); `targets/packing-cantor-sums-6/AUDIT.md`. No theorem and no proof was changed; version number and status stay. `main.tex` md5 5570da1eae4266a815a0d3bc0ba88b08 (before: f2c7508ba1d3db3b12f12e5f76ebcad1), `main.pdf` 13 pages.
+
 "Packing measure of sums of Cantor sets: exceptional sets of dimension zero". Version 1.0, final text of 30 December 2026, 00:05 PT. Problem N191 (F. Nazarov, Y. Peres, P. Shmerkin, arXiv:0905.3850, Section 5); the problem stays PARTIAL. Second paper on N191; the first one, `paper/packing-cantor-sums` (final, version 1.2), is not changed. Target: `targets/packing-cantor-sums-5`.
 
 | | |

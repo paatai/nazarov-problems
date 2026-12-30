@@ -44,3 +44,7 @@ See `constructor_W.md`, Section 9, no. 6, and Section 5 of the audit.
 | `code_W/` | small numerical tests of the constructor; no proof uses them; not run again |
 
 Audited version of the constructor text: md5 e42d52d71356839223a26f50383e9117. All checks were made by automated readers, not by human referees.
+
+## Recorded
+
+30 December 2026, 08:17 PT. Published in commit 87b1dc4ec (08:10 PT). Entered: `problems.yaml` (N213; its target is this folder now), `catalog/openness/G_prob_comb.md` (P125-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in three final papers (`heat-smoothing-one-logarithm`, `heat-smoothing-iterated-averages`, `heat-smoothing-l4`). N213 stays **partial**, literature status PARTIALLY SOLVED; no count changed.

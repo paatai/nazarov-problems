@@ -4,13 +4,15 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**30 December 2026, 08:17 PT: dated note.** Sections 1.2 and 1.8 say now that the Gaussian form of the conjecture is proved for every p ≥ 2, with the rate d/(p − 1). Source: sheet N213, item (xii); `targets/heat-smoothing-7W/AUDIT.md`. No theorem and no proof was changed; version number and status stay. `main.tex` md5 3bb9168414a3247a4f15a3c23f22d68b (before: 76885ff435783afbba318a2ec54e7061), `main.pdf` 12 pages.
+
 (Merged 22 December 2026, 12:22 PT; draft 1: 11:21 PT.)
 
 - **Reference updated (18:27 PT, 22 December 2026), nothing else changed:** the bibliography entry [HI26] also names arXiv:2612.36345 (22 December 2026) of the same authors. `main.tex` md5 76885ff435783afbba318a2ec54e7061, `main.pdf` 12 pages, md5 e5b72dbe918a2a5423e2a2016e4cba2a (the table below lists the version before). `paper/heat-smoothing-real` got the same addition (`main.tex` md5 bb25d27a5017a1895a2a7536bc42a570).
 
 - Title: "Heat smoothing in Gauss space: a criterion in L^4 and a comparison with one variable". 12 pages, 15 references, `amsart`.
 - Problem N213 (heat smoothing conjecture of Mendel and Naor, exponents p > 2), partial. Target: `targets/heat-smoothing-p4`.
-- **The conjecture stays open for every p > 2, on the cube and in Gauss space.** The abstract and Sections 1.2 and 1.8 say so.
+- **The conjecture stays open for every p > 2, on the cube and in Gauss space.** The abstract and Sections 1.2 and 1.8 say so. (30 December 2026: in Gauss space it is proved since, see the note above.)
 - `paper/heat-smoothing-real` (version 2.1, `main.tex` md5 5d251394f09f44ad75ebda222edcda44) was searched first: it contains none of these results. It has no windows of Hermite degrees, no criterion, no comparison of dimensions and no norming form; Gauss space occurs there only in citations. So this is a new paper; the older one is cited as [HSR] and needs no change.
 
 | File | md5 |
