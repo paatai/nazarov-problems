@@ -1,0 +1,13 @@
+c=0.5, delta=0.25: both families 0.500000 (formula 0.500000); one family 0.625000 (formula 0.625000)
+c=0.5, delta=0.4: both families 0.650000 (formula 0.650000); one family 0.700000 (formula 0.700000)
+c=0.25, delta=0.6: both families 0.862500 (formula 0.862500); one family 0.900000 (formula 0.900000)
+c=0.125, delta=0.8: both families 0.965625 (formula 0.965625); one family 0.975000 (formula 0.975000)
+uniform measure on a square, kappa=1/2 (its best exponent): u=mu(C), v=1-u, v1=mu(G1), v2=mu(G2)
+  delta=0.25, v=0.05: 1-phi = 0.01262021, v1 = 3.664e-04 (<= v: True), value of the plan = 0.01262021, with disjoint needles >= 0.01267173
+  delta=0.25, v=0.2: 1-phi = 0.05208980, v1 = 6.369e-03 (<= v: True), value of the plan = 0.05208980, with disjoint needles >= 0.05298543
+  delta=0.4, v=0.05: 1-phi = 0.02015387, v1 = 4.663e-04 (<= v: True), value of the plan = 0.02015387, with disjoint needles >= 0.02019584
+  delta=0.4, v=0.2: 1-phi = 0.08267495, v1 = 8.106e-03 (<= v: True), value of the plan = 0.08267495, with disjoint needles >= 0.08340448
+  delta=0.6, v=0.05: 1-phi = 0.03015387, v1 = 5.495e-04 (<= v: True), value of the plan = 0.03015387, with disjoint needles >= 0.03017585
+  delta=0.6, v=0.2: 1-phi = 0.12267495, v1 = 9.553e-03 (<= v: True), value of the plan = 0.12267495, with disjoint needles >= 0.12305708
+  delta=0.8, v=0.05: 1-phi = 0.04010258, v1 = 6.034e-04 (<= v: True), value of the plan = 0.04010258, with disjoint needles >= 0.04010862
+  delta=0.8, v=0.2: 1-phi = 0.16178330, v1 = 1.049e-02 (<= v: True), value of the plan = 0.16178330, with disjoint needles >= 0.16188820

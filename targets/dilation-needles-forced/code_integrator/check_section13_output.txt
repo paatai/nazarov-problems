@@ -1,0 +1,27 @@
+1. identity 1-phi(u) = d(1-u) + d(1-d)(1-sqrt u)^2 for kappa = 1/2
+   max error 3.937822290467352e-16
+2. crossing needles in the unit square: LP value of the density problem
+   (k1 = both families, k2 = lower bound if vertical needles stop at c)
+   delta=0.5: LP(both)=0.812500 k1=0.812500; LP(vertical stop at c)=0.875000 k2=0.875000
+   delta=0.2: LP(both)=0.520000 k1=0.520000; LP(vertical stop at c)=0.680000 k2=0.680000
+   delta=0.8: LP(both)=0.970000 k1=0.970000; LP(vertical stop at c)=0.980000 k2=0.980000
+3. choice of l: (k1-d) v1 = d(1-d)(1-sqrt u)^2, L = 2R+4 or larger
+   delta=0.1: L=64.0, l=0.00217, value-(1-phi)=-2.3e-16, without crossing: excess=5.80e-11
+   delta=0.5: L=16.0, l=0.01398, value-(1-phi)=6.9e-17, without crossing: excess=1.19e-08
+   delta=0.9: L=10.7, l=0.02314, value-(1-phi)=1.4e-16, without crossing: excess=2.94e-09
+4. the sets E(eps,tau): random shift for a measure with atoms, and all segments
+   eps=0.01: mean over tau of mu(E)=0.51548, int f dmu=0.51524, max over tau=0.81441, worst segment error=0.0552
+   eps=0.001: mean over tau of mu(E)=0.51548, int f dmu=0.51524, max over tau=0.81421, worst segment error=0.0175
+   eps=0.0001: mean over tau of mu(E)=0.51548, int f dmu=0.51524, max over tau=0.81425, worst segment error=0.0051
+5. mu(h<=lam) = Q(lam) = M_kappa(u,1;1-lam) for the three pairs, n = 2
+   (E+), kappa=1/3: ['0.2165/0.2160', '0.3437/0.3430', '0.5125/0.5120', '0.7294/0.7290']
+   (E0), kappa=0: ['0.4966/0.4966', '0.5916/0.5916', '0.7047/0.7047', '0.8395/0.8395']
+   (E-), kappa=-1: ['0.5556/0.5556', '0.6250/0.6250', '0.7143/0.7143', '0.8333/0.8333']
+6. Remark on Borel sets and the rotated maps (disc, kappa = 1/2)
+   s=0.5, d=0.4: t0^2=0.2500 < phi=0.6400, worst violation=0.0e+00; rotated: 0.607846 = 0.607846
+   s=0.8, d=0.3: t0^2=0.6400 < phi=0.8836, worst violation=0.0e+00; rotated: 0.866358 = 0.866358
+   s=0.3, d=0.9: t0^2=0.0900 < phi=0.1369, worst violation=0.0e+00; rotated: 0.126436 = 0.126436
+7. the plan of the example with crossing needles (delta = 1/2)
+   points of N0: 574963  segments [x,V(x)] that meet G on the grid: 0  V(x) in F and in K: True
+   far segments: largest density of G on an initial piece = 0.142 <= delta = 0.5
+   masses: q*mu(C) - mu(G) = -1.8e-17, q = 0.0010 <= 1

@@ -1,0 +1,9 @@
+delta=0.59, #F=27: mu(C)=0.2054, mu(A) of the closed set=0.38421359, 1-W=0.38421359, needles used=3, best of 200 random sets=0.5180
+delta=0.42, #F=22: mu(C)=0.2150, mu(A) of the closed set=0.53066178, 1-W=0.53066178, needles used=5, best of 200 random sets=0.6217
+delta=0.15, #F=17: mu(C)=0.2025, mu(A) of the closed set=0.69935922, 1-W=0.69935922, needles used=5, best of 200 random sets=0.8503
+delta=0.55, #F=38: mu(C)=0.1977, mu(A) of the closed set=0.46694138, 1-W=0.46694138, needles used=8, best of 200 random sets=0.5735
+delta=0.35, #F=39: mu(C)=0.2415, mu(A) of the closed set=0.65388116, 1-W=0.65388116, needles used=5, best of 200 random sets=0.7422
+delta=0.43, #F= 7: mu(C)=0.2186, mu(A) of the closed set=0.50307275, 1-W=0.50307275, needles used=3, best of 200 random sets=0.6182
+delta=0.50, #F= 9: mu(C)=0.1729, mu(A) of the closed set=0.41368823, 1-W=0.41368823, needles used=4, best of 200 random sets=0.5464
+delta=0.79, #F=34: mu(C)=0.2358, mu(A) of the closed set=0.32147591, 1-W=0.32147591, needles used=4, best of 200 random sets=0.3864
+40 random instances: max |inf mu(A) - (1-W)| = 1.1e-16; (1), theta<=1 and mu(A')>=1-W hold in all of them

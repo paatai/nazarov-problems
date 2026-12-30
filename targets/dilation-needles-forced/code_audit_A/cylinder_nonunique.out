@@ -1,0 +1,8 @@
+a=1.0, delta=0.5, V=v0 sin(pi q), v0=0.2: min V'=-0.6283 >= -0.7869, max V'=0.6283 < 2.0000, max tilt V=0.200
+  max(det - e^{-a tau}) for tau<=0: 0.00e+00   min(det - e^{-a tau}) for tau>=0: 1.86e-04
+  value of the tilted decomposition = 0.39346934, 1-u^delta = 0.39346934
+  linear program with the tilted needles only: 1-P = 0.60613, u^delta = 0.60653 (grid 60x30, 240 needles)
+a=2.0, delta=0.4, V=v0 sin(pi q), v0=0.3: min V'=-0.9425 >= -1.3767, max V'=0.9425 < 1.6667, max tilt V=0.300
+  max(det - e^{-a tau}) for tau<=0: 0.00e+00   min(det - e^{-a tau}) for tau>=0: 5.28e-04
+  value of the tilted decomposition = 0.55067104, 1-u^delta = 0.55067104
+  linear program with the tilted needles only: 1-P = 0.44933, u^delta = 0.44933 (grid 60x30, 240 needles)

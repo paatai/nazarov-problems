@@ -1,0 +1,8 @@
+n=2 E+c: min density-(1-delta) = +5.2e-06 on 337436 pairs; near equality (<1e-4) max distance to a needle = 0.004; convexity defect -3.4e-13; mu(C)=0.2502 (u=0.2500), mu(A0)=0.6402 (phi=0.6400)
+n=2 E+b: min density-(1-delta) = +4.5e-06 on 332646 pairs; near equality (<1e-4) max distance to a needle = 0.004; convexity defect -6.1e-16; mu(C)=0.1249 (u=0.1250), mu(A0)=0.5117 (phi=0.5120)
+n=2 E0: min density-(1-delta) = +1.3e-06 on 343146 pairs; near equality (<1e-4) max distance to a needle = 0.006; convexity defect -6.2e-12; mu(C)=0.3678 (u=0.3679), mu(A0)=0.6704 (phi=0.6703)
+n=2 E-: min density-(1-delta) = +2.7e-06 on 335964 pairs; near equality (<1e-4) max distance to a needle = 0.012; convexity defect +0.0e+00; mu(C)=0.5001 (u=0.5000), mu(A0)=0.7145 (phi=0.7143)
+n=3 E+c: min density-(1-delta) = +4.9e-06 on 167046 pairs; near equality (<1e-4) max distance to a needle = 0.003; convexity defect -3.2e-07; mu(C)=0.1249 (u=0.1250), mu(A0)=0.5118 (phi=0.5120)
+n=3 E+b: min density-(1-delta) = +9.0e-06 on 164704 pairs; near equality (<1e-4) max distance to a needle = 0.006; convexity defect -4.5e-09; mu(C)=0.0623 (u=0.0625), mu(A0)=0.4091 (phi=0.4096)
+n=3 E0: min density-(1-delta) = +1.8e-06 on 339374 pairs; near equality (<1e-4) max distance to a needle = 0.009; convexity defect -3.6e-08; mu(C)=0.3673 (u=0.3679), mu(A0)=0.6697 (phi=0.6703)
+n=3 E-: min density-(1-delta) = +3.4e-06 on 333667 pairs; near equality (<1e-4) max distance to a needle = 0.008; convexity defect +8.9e-16; mu(C)=0.4998 (u=0.5000), mu(A0)=0.7141 (phi=0.7143)

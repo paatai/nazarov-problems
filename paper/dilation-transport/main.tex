@@ -24,6 +24,8 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\cA}{\mathcal{A}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cN}{\mathcal{N}}
 \raggedbottom
 \emergencystretch=1.5em
 
@@ -31,13 +33,13 @@
 
 \title[A transport proof of the sharp dilation inequality]{A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 4, 22 December 2026}
+\date{Version 5, 29 December 2026}
 
 \subjclass[2020]{Primary 60E15, 52A40; Secondary 26D15, 49Q22}
-\keywords{Dilation inequality, $\kappa$-concave measures, log-concave measures, transport maps, transference plans, Knothe map, Brenier map, Monge's problem, transport rays, localization}
+\keywords{Dilation inequality, $\kappa$-concave measures, log-concave measures, transport maps, transference plans, Knothe map, Brenier map, Monge's problem, transport rays, localization, needles, linear programming duality}
 
 \begin{abstract}
-For a Borel subset $A$ of a convex set $K$ and $\delta\in(0,1)$, let $A_\delta$ be the set of points $x\in A$ such that $A$ occupies at least the proportion $1-\delta$ of every segment in $K$ that contains $x$. Bobkov and Nazarov proved the sharp dilation inequality $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$ for $\kappa$-concave probability measures $\mu$, $-\infty<\kappa\le1$, by localization, and remarked that it is not known whether sharp inequalities can be reached by suitable transference plans, even in dimension one. In such an argument a map $T$ pushes the normalized restriction of $\mu$ to a set $C\subset A_\delta$ forward to $\mu$, and one uses the density of $A$ on the segments between $x\in C$ and $T(x)$. Suppose that $A\supset C$ has density at least $1-\delta$ on all initial pieces $[x,y]$ of these segments. Does this imply the sharp inequality with $\mu(C)$ in place of $\mu(A_\delta)$? In dimension one we prove this for the increasing map. In every dimension $n\ge2$ it is false for the Knothe map and for the Brenier map, already for the uniform measure on a cube, but it is true for Monge's map, the optimal map for the cost $|x-y|$ that is monotone on transport rays; here $\mu$ is any $\kappa$-concave measure, without smoothness or moment conditions. So in every dimension one transference plan gives the sharp inequality; for $n\ge2$, however, the proof decomposes $\mu$ into the transport rays, which are Klartag's needles, so it is also a localization argument. A proof without needles remains open. On the line the density on whole segments, which is the information used in Bobkov's arguments, does not suffice for any $\kappa$-concave measure with a density. We also give a second proof of the sharp inequality in dimension one, by increasing maps from an extremal measure, and a sharp bound for a class of Knothe maps in the plane.
+For a Borel subset $A$ of a convex set $K$ and $\delta\in(0,1)$, let $A_\delta$ be the set of points $x\in A$ such that $A$ occupies at least the proportion $1-\delta$ of every segment in $K$ that contains $x$. Bobkov and Nazarov proved the sharp dilation inequality $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$ for $\kappa$-concave probability measures $\mu$, $-\infty<\kappa\le1$, by localization, and remarked that it is not known whether sharp inequalities can be reached by suitable transference plans, even in dimension one. In such an argument a map $T$ pushes the normalized restriction of $\mu$ to a set $C\subset A_\delta$ forward to $\mu$, and one uses the density of $A$ on the segments between $x\in C$ and $T(x)$. Suppose that $A\supset C$ has density at least $1-\delta$ on all initial pieces $[x,y]$ of these segments. Does this imply the sharp inequality with $\mu(C)$ in place of $\mu(A_\delta)$? In dimension one we prove this for the increasing map. In every dimension $n\ge2$ it is false for the Knothe map and for the Brenier map, already for the uniform measure on a cube, but it is true for Monge's map for the cost $|x-y|$. The proof for Monge's map decomposes $\mu$ into the transport rays, which are Klartag's needles, so it is also a localization argument. For general families of segments that start in $C$ we prove a duality: a closed family suffices for the sharp bound if and only if it carries a superposition of needles, possibly crossing, of small enough cost. In the strictly convex extremal cases every sufficient family contains, up to closure, the needles of localization. This does not exclude a proof that never mentions needles; whether there is one for $n\ge2$ remains open. On the line the density on whole segments, as in Bobkov's arguments, does not suffice. We also give a second proof in dimension one, by increasing maps from an extremal measure.
 \end{abstract}
 
 \maketitle
@@ -189,7 +191,9 @@ Let $\mu$ be a $\kappa$-concave probability measure on $\R^n$, $-\infty<\kappa\l
 
 The map $T$ does not depend on $A$ and $\delta$. If $\mu$ has a density and $\mu(C)<1$, then $T$ is, up to null sets, the only map with the first property in (a) that is nondecreasing on almost every transport ray (Proposition~\ref{prop:monge-unique}); we call it \emph{Monge's map} from $\mu_C$ to $\mu$. For $n=1$ it is the increasing map. If the first moment of $\mu$ is infinite, which is possible for $\kappa\le-1$, then (a) still says that the graph of $T$ is cyclically monotone for the cost $|x-y|$, outside a null set.
 
-By Corollary~\ref{cor:monge}, in every dimension the sharp inequality \eqref{eq:main} follows from the information along the segments of one transference plan. In this literal sense the question of \S\ref{sec:intro-question} has a positive answer for every $n$; but for $n\ge2$ the proof is also a localization argument, whereas the passage quoted in \S\ref{sec:intro-question} presents localization as the alternative to transference plans. The proof (\S\ref{sec:monge}) decomposes $\mu$ into conditional measures on the transport rays, shows that on almost every ray this measure is again $\kappa$-concave and gives $C$ the mass $\mu(C)$, and applies Theorem~\ref{thm:R} on the ray. These rays are the needles of Klartag \cite{Kla}, and the inequality \eqref{eq:main} was derived from them before (Remark~\ref{rem:monge-loc}). Moreover, if $C\subset A_\delta$, then \eqref{eq:Iae} holds for every map $T$. So for \eqref{eq:main} itself the map contributes only the decomposition into rays. A proof for $n\ge2$ by a transference plan that does not decompose $\mu$ into needles remains open (Problem~\ref{prob:highdim}).
+By Corollary~\ref{cor:monge}, in every dimension the sharp inequality \eqref{eq:main} follows from the information along the segments of one transference plan. In this literal sense the question of \S\ref{sec:intro-question} has a positive answer for every $n$; but for $n\ge2$ the proof is also a localization argument, whereas the passage quoted in \S\ref{sec:intro-question} presents localization as the alternative to transference plans. The proof (\S\ref{sec:monge}) decomposes $\mu$ into conditional measures on the transport rays, shows that on almost every ray this measure is again $\kappa$-concave and gives $C$ the mass $\mu(C)$, and applies Theorem~\ref{thm:R} on the ray. These rays are the needles of Klartag \cite{Kla}, and the inequality \eqref{eq:main} was derived from them before (Remark~\ref{rem:monge-loc}). Moreover, if $C\subset A_\delta$, then \eqref{eq:Iae} holds for every map $T$. So for \eqref{eq:main} itself the map contributes only the decomposition into rays.
+
+\emph{Which segments suffice?} In \S\ref{sec:segments} we consider arbitrary families of segments $[x,z]$ that start in a closed set $C$, and we suppose that $A\supset C$ has density at least $1-\delta$ on each of them. For a closed family this information implies the bound $\mu(A)\ge b$ if and only if $\mu$ on the complement of $C$ is a superposition of measures on these segments and of a rest, with a certain cost of at most $1-b$ (Theorem~\ref{thm:duality}). We call these segments needles as well, but they may cross. So if the segments of a transference plan give the sharp bound for all closed sets $A$, then they carry, up to closure, a superposition of needles, and integration over these needles proves the bound, too (Corollary~\ref{cor:seg-plans}). In the extremal pairs $(\mu,C)$ that are strictly convex, the needles are those of localization, and the support of every sufficient plan contains all of them (Theorem~\ref{thm:forced}). These results are about the information that suffices, and not about the way in which a proof uses it. By Corollary~\ref{cor:seg-full} every proof of \eqref{eq:main}, by whatever method, shows that such superpositions exist. Hence the results of \S\ref{sec:segments} do not exclude a proof that never mentions needles (\S\ref{sec:seg-meaning}). A proof of \eqref{eq:main} for $n\ge2$ by a transference plan that does not use a decomposition into needles remains open (Problem~\ref{prob:highdim}).
 
 \subsection{A second proof in dimension one}\label{sec:intro-MT}
 The estimates in the proof of Theorem~\ref{thm:R} come from another proof of \eqref{eq:main} in dimension one, which we give first. It is of the following type.
@@ -209,7 +213,7 @@ This is Theorem~\ref{thm:BN} for $n=1$; the point is the proof of type (MT), whi
 A proof of type (MT) is \emph{not} a proof by a single transference plan in the sense of \S\ref{sec:intro-BB}: it uses one increasing map for each side of each gap, and the estimates for the different gaps are added by a convexity argument. In dimension one the increasing map between two atomless measures is the monotone rearrangement, so both proofs can also be read as changes of variables; see Remark~\ref{rem:sense}.
 
 \subsection{Further results}\label{sec:intro-results}
-For $\kappa<1$, equality in Theorem~\ref{thm:R} forces $K\setminus C$ to have at most two components, and both one and two components occur (Proposition~\ref{prop:equality}). In dimension one, $C\subset\Ac$ implies \eqref{eq:I2}, which implies \eqref{eq:HT}, and neither implication can be reversed (Proposition~\ref{prop:hierarchy}). The obstruction of Theorem~\ref{thm:P7} extends to the Knothe and the Brenier maps of product measures in $\R^n$ (Corollary~\ref{cor:product}), and to Monge's map (Remark~\ref{rem:monge-ball}(b)). For cylindrical sets in $\R^n$, \eqref{eq:main} follows from Theorem~\ref{thm:T1} and the projection argument of \cite{NSV} (Proposition~\ref{prop:cyl}). The naive transfer of the operation $A\mapsto A_\delta$ by an increasing map fails for every non-affine $C^2$ map (Proposition~\ref{prop:naive}). In \S\ref{sec:further-highdim} we recall that \eqref{eq:main} in $\R^n$ follows from Theorem~\ref{thm:T1} and the localization argument of \cite[Lemma~3.3]{BN}; localization is not a transport step, so this is not a transport proof in $\R^n$. Open problems are listed in \S\ref{sec:open}. The only computer-assisted statement is Proposition~\ref{prop:VT}; the numbers in Remarks~\ref{rem:P7numbers}, \ref{rem:hierarchy-values} and~\ref{rem:K2} are illustrations.
+For $\kappa<1$, equality in Theorem~\ref{thm:R} forces $K\setminus C$ to have at most two components, and both one and two components occur (Proposition~\ref{prop:equality}). In dimension one, $C\subset\Ac$ implies \eqref{eq:I2}, which implies \eqref{eq:HT}, and neither implication can be reversed (Proposition~\ref{prop:hierarchy}). The obstruction of Theorem~\ref{thm:P7} extends to the Knothe and the Brenier maps of product measures in $\R^n$ (Corollary~\ref{cor:product}), and to Monge's map (Remark~\ref{rem:monge-ball}(b)). For cylindrical sets in $\R^n$, \eqref{eq:main} follows from Theorem~\ref{thm:T1} and the projection argument of \cite{NSV} (Proposition~\ref{prop:cyl}). The naive transfer of the operation $A\mapsto A_\delta$ by an increasing map fails for every non-affine $C^2$ map (Proposition~\ref{prop:naive}). In \S\ref{sec:further-highdim} we recall that \eqref{eq:main} in $\R^n$ follows from Theorem~\ref{thm:T1} and the localization argument of \cite[Lemma~3.3]{BN}; localization is not a transport step, so this is not a transport proof in $\R^n$. Open problems are listed in \S\ref{sec:open}. Section~\ref{sec:segments} treats families of segments; it also contains examples which show that the needles of a sufficient plan may have to cross (Proposition~\ref{prop:seg-cross}), that plans without any extremal needle reach the sharp constant in the limit (Proposition~\ref{prop:seg-rotation}), and that for plans it matters whether the sets $A$ are closed (Remark~\ref{rem:seg-borel}). The only computer-assisted statement is Proposition~\ref{prop:VT}; the numbers in Remarks~\ref{rem:P7numbers}, \ref{rem:hierarchy-values} and~\ref{rem:K2} are illustrations.
 
 \subsection{Credits and novelty}\label{sec:intro-credits}
 \emph{Dimension one.} The reduction to single gaps is \cite[Lemma~4.2]{BN} (for $\kappa=0$ the corresponding summation is in the Appendix of \cite{NSV}), and the increasing map from $\nu_\kappa$, its concavity and the resulting bound for half-lines are \cite[Lemma~6.1 and its proof]{BN}. The integration by parts in the transfer lemma is the one written out in \cite[(4.6)--(4.7)]{BN} (and implicit in \cite[Appendix]{NSV}) for intervals on which the density is monotone; here it is applied to the derivative of the transport map, which is always monotone. This makes the boundary-gap bound valid for arbitrary sets and arbitrary $\kappa$-concave densities. Together with the splitting of interior gaps at their transport centres, it replaces the surgery of the exceptional interval and the decreasing rearrangement. The proof of Theorem~\ref{thm:R} uses the same ingredients; it is a variant of the proof of Theorem~\ref{thm:T1} with weaker information and with the decomposition given by one plan (Remark~\ref{rem:RvsT1}). The plan \eqref{eq:plan} is the one-dimensional case of the maps of Bourgain and Bobkov \cite{Bou,Bob03,Bob07}, and the Jacobian estimates in \S\S\ref{sec:single-VT}--\ref{sec:single-knothe} are Bobkov's \cite[(4.4)--(4.7)]{Bob07}. 
@@ -218,9 +222,13 @@ For $\kappa<1$, equality in Theorem~\ref{thm:R} forces $K\setminus C$ to have at
 
 \emph{Monge's map.} Transport rays, and optimal maps for the cost $|x-y|$ that are monotone on them, are classical tools \cite{EG,TW,CFM,FM,Amb}; the decomposition of measures along such segments goes back to Sudakov \cite{Sud}. For densities with compact support the uniqueness of such a map is a theorem of Feldman and McCann \cite[Theorem~1.2]{FM}, and with a finite first moment the uniqueness of the potential $u$ is due to Klartag \cite[Corollary~4.7]{Kla}. It is also due to Klartag that the conditional measures on the transport rays inherit the concavity of the measure, and that needles of this kind lead to the sharp dilation inequality; see Remark~\ref{rem:monge-loc}(c) for this and for the work of Tsuji. In Theorem~\ref{thm:monge} the new ingredient is Theorem~\ref{thm:R}; the step from dimension one to dimension $n$ is standard. That no moment condition is needed in Theorem~\ref{thm:monge}(a) and in Proposition~\ref{prop:monge-unique} is a small addition.
 
-As far as we know, the following is new: Theorems~\ref{thm:R}, \ref{thm:P7} and~\ref{thm:highdim}, Theorem~\ref{thm:monge}(b), the proof of Theorem~\ref{thm:T1}, Lemma~\ref{lem:I2reduction}, the share identities, Propositions~\ref{prop:allkappa}, \ref{prop:equality}, \ref{prop:hierarchy}, \ref{prop:VT} and~\ref{prop:K2sharp}, and the comparison step (Step~2) in the proof of Proposition~\ref{prop:K2}.
+\emph{Which segments suffice.} The main step in the proof of Theorem~\ref{thm:duality} is linear programming duality, and dualities of this type between fractional packings and fractional coverings are well known \cite{Kel,AHKM,AS}; see \S\ref{sec:seg-duality}. The step from densities to sets is a rounding argument. The needles in Theorem~\ref{thm:forced} are those of localization, and the proof is the case of equality in a one-line convexity argument, together with complementary slackness. New, as far as we know, are the statements for the dilation inequality.
+
+As far as we know, the following is new: Theorems~\ref{thm:R}, \ref{thm:P7} and~\ref{thm:highdim}, Theorem~\ref{thm:monge}(b), the proof of Theorem~\ref{thm:T1}, Lemma~\ref{lem:I2reduction}, the share identities, Propositions~\ref{prop:allkappa}, \ref{prop:equality}, \ref{prop:hierarchy}, \ref{prop:VT} and~\ref{prop:K2sharp}, the comparison step (Step~2) in the proof of Proposition~\ref{prop:K2}, Theorems~\ref{thm:duality} and~\ref{thm:forced} for the dilation inequality, and Propositions~\ref{prop:seg-cross} and~\ref{prop:seg-rotation}.
 
 \emph{Note on version 4 (22 December 2026).} Theorem~\ref{thm:monge}, Corollary~\ref{cor:monge} and Section~\ref{sec:monge} are new. In version~3 this argument was a remark on smooth densities with a finite first moment. The other results and proofs are unchanged; Theorem~1.7 and Section~11 of version~3 are now Theorem~\ref{thm:T1} and Section~\ref{sec:open}.
+
+\emph{Note on version 5 (29 December 2026).} Section~\ref{sec:segments} is new; it stands after the open problems, so that no number has changed. The abstract, the end of \S\ref{sec:intro-monge}, \S\S\ref{sec:intro-results}--\ref{sec:intro-credits} and Problem~\ref{prob:highdim} are changed accordingly. All other results and proofs of version~4 are unchanged.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -1435,9 +1443,9 @@ By \eqref{eq:disint}, for $\varrho$-almost every $I$ the map $T_i$ pushes $\thet
 \section{Open problems}\label{sec:open}
 
 \begin{problem}[transference plans in higher dimensions]\label{prob:highdim}
-Is there a proof of \eqref{eq:main} for $n\ge2$ by transference plans that does not decompose $\mu$ into needles? For Monge's map the information \eqref{eq:I2} is sufficient, but our proof uses the transport rays as needles (Theorem~\ref{thm:monge}). For the Knothe map and for the Brenier map it is not sufficient (Theorem~\ref{thm:highdim}). This leaves at least the following two possibilities.
+Is there a proof of \eqref{eq:main} for $n\ge2$ by transference plans that does not decompose $\mu$ into needles? For Monge's map the information \eqref{eq:I2} is sufficient, but our proof uses the transport rays as needles (Theorem~\ref{thm:monge}). For the Knothe map and for the Brenier map it is not sufficient (Theorem~\ref{thm:highdim}). The results of \S\ref{sec:segments} do not answer the question. By Corollary~\ref{cor:seg-plans} the segments of every plan that is sufficient for all closed sets $A$ carry a superposition of needles, so for such a plan there is also a proof by needles; and in the strictly convex extremal pairs the plan contains the needles of localization (Theorem~\ref{thm:forced}). But this does not say how the sufficiency has to be proved, and a proof that never mentions needles is not excluded. This leaves at least the following two possibilities.
 \begin{itemize}
-\item[(a)] \emph{More information on $A$.} Let $C\subset A_\delta$ be compact, and let $T$ be the Knothe map or the Brenier map from $\mu_C$ to $\mu$. Can one prove $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$ by means of $T$ if one also uses the density of $A$ on segments through the points of $C$ that are not initial pieces of transport segments? Which segments suffice?
+\item[(a)] \emph{More information on $A$.} Let $C\subset A_\delta$ be compact, and let $T$ be the Knothe map or the Brenier map from $\mu_C$ to $\mu$. Can one prove $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$ by means of $T$ if one also uses the density of $A$ on segments through the points of $C$ that are not initial pieces of transport segments? Which segments suffice? Theorem~\ref{thm:duality} gives a criterion for closed families of segments. It does not say which segments have to be added to those of the Knothe map or of the Brenier map for given $\mu$ and $C$.
 \item[(b)] \emph{Other proofs and other maps.} Can Theorem~\ref{thm:monge}(b) be proved without a decomposition into needles? Are there other maps $T$ from $\mu_C$ to $\mu$, defined in terms of $\mu$ and $C$ only, for which the implication \eqref{eq:implication} is true and can be proved without such a decomposition?
 \end{itemize}
 \end{problem}
@@ -1446,12 +1454,464 @@ Is there a proof of \eqref{eq:main} for $n\ge2$ by transference plans that does 
 Describe the sets $C=\{x\in K:x_2\ge h(x_1)\}$ in the plane for which the implication \eqref{eq:implication} holds for the Knothe map from $\mu_C$ to $\mu$. Under hypothesis (a) of Proposition~\ref{prop:K2}, hypothesis (b) is sufficient; by Proposition~\ref{prop:K2sharp} hypothesis (a) alone is not.
 \end{problem}
 
+\section{Which segments suffice for the sharp dilation inequality? A duality, and forced needles in the strictly convex extremal cases}\label{sec:segments}
+Theorems~\ref{thm:highdim} and~\ref{thm:monge} are about the initial pieces of the segments of three maps. In this section we consider arbitrary families of segments that start in $C$, and we ask for which of them the density of $A$ on the segments implies the sharp inequality. This is a part of Problem~\ref{prob:highdim}(a). Theorem~\ref{thm:duality} gives a criterion: the family has to carry a superposition of needles. In the strictly convex cases of equality in \eqref{eq:main} every sufficient family contains, up to closure, the needles of the localization method (Theorem~\ref{thm:forced}). These theorems are about the information on $A$ that suffices. They are not about the way in which a proof uses this information; see \S\ref{sec:seg-meaning}.
+
+\subsection{Families of segments and superpositions of needles}\label{sec:seg-setting}
+In this section $K\subset\R^n$, $n\ge1$, is a \emph{closed} convex set, $\mu$ is a Borel probability measure with $\mu(K)=1$, $C\subset K$ is a closed set with $0<\mu(C)<1$, and $G=K\setminus C$. As before, $\mu_C=\mu(\,\cdot\cap C)/\mu(C)$ and $\delta\in(0,1)$. The letter $A$ always denotes a set with $C\subset A\subset K$. For $(x,z)\in C\times K$ we consider the condition
+\begin{equation}\label{eq:seg}
+\mes\bigl(A\cap[x,z]\bigr)\ \ge\ (1-\delta)\,|x-z| .
+\end{equation}
+In the earlier sections $K$ was open. If $K$ is the closure of an open convex set $K_0$ and $x\in K_0$, then \eqref{eq:seg} for all $z\in K_0$ implies \eqref{eq:seg} for all $z\in K$, by continuity. Let $\mu$ be $\kappa$-concave with a density, let $K_0\subset K$ be its supporting convex set, let $A$ be a Borel set, and suppose that \eqref{eq:seg} holds for all $(x,z)\in C\times K$; this is the full information $C\subset A_\delta$. Then $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$ by Theorem~\ref{thm:BN}, applied to the sets $C\cap K_0\subset A\cap K_0$ in $K_0$.
+
+\emph{Families and plans.} A \emph{family of segments} is a set $\cF\subset C\times K$; it stands for the segments $[x,z]$ with $(x,z)\in\cF$. We put $\cF'=\{(x,z)\in\cF:x\ne z\}$. For $0<b\le1$ we say that $\cF$ is \emph{$b$-sufficient} if $\mu(A)\ge b$ for every closed set $A$ that satisfies \eqref{eq:seg} for all $(x,z)\in\cF$. A \emph{plan} is a probability measure $\gamma$ on $C\times K$ with the marginals $\mu_C$ and $\mu$. A Borel map $T\colon C\to K$ that pushes $\mu_C$ forward to $\mu$ gives the plan of $T$, the image of $\mu_C$ under $x\mapsto(x,T(x))$. The information of a plan $\gamma$ on $A$ is
+\begin{equation*}\label{eq:Igamma}\tag{I$_\gamma$}
+\text{for $\gamma$-almost every $(x,y)$, condition \eqref{eq:seg} holds for all $z\in[x,y]$;}
+\end{equation*}
+for the plan of $T$ this is \eqref{eq:Iae}. We say that $\gamma$ is \emph{$b$-sufficient} if $\mu(A)\ge b$ for every closed set $A$ with \eqref{eq:Igamma}. Let $\cF_\gamma$ be the closure in $C\times K$ of the set of all $(x,z)$ such that $z\in[x,y]$ for some $(x,y)\in\supp\gamma$. In these definitions we test only closed sets $A$. For closed families this makes no difference (Theorem~\ref{thm:duality}), but for plans and for other families it does (Remark~\ref{rem:seg-borel}).
+
+\emph{Superpositions of needles.} Let $\cF\subset C\times K$ be closed. A \emph{superposition of needles along $\cF$} is a triple $(\nu_0,m,\theta)$ that consists of a finite Borel measure $\nu_0\ge0$ on $G$, a finite Borel measure $m\ge0$ on $\cF'$ and a Borel function $\theta\colon G\to[0,1]$ such that
+\begin{equation}\label{eq:superpos}
+\mu(E)=\nu_0(E)+\int_{\cF'}\frac1{|x-z|}\int_{[x,z]\cap E}\theta\,d\mes\ dm(x,z)\qquad\text{for every Borel set }E\subset G .
+\end{equation}
+Its \emph{value} is $\nu_0(G)+\delta\,m(\cF')$. So on $K\setminus C$ the measure $\mu$ is an integral of measures on the segments $[x,z]$, which have densities at most $1/|x-z|$ with respect to length, plus a rest $\nu_0$. If a Borel set $A$ satisfies \eqref{eq:seg} for $m$-almost every $(x,z)$, then integration over the needles gives
+\begin{equation}\label{eq:needlebound}
+\mu(K\setminus A)\ \le\ \nu_0(G)+\int_{\cF'}\frac{\mes([x,z]\setminus A)}{|x-z|}\,dm(x,z)\ \le\ \nu_0(G)+\delta\,m(\cF').
+\end{equation}
+Here the word \emph{needle} has a wider meaning than in Remark~\ref{rem:needlesK} and in \S\ref{sec:monge}. There the needles are pairwise disjoint segments which carry $\kappa$-concave probability measures, and almost all of these measures give $C$ the mass $\mu(C)$. Here a needle is any segment that starts in $C$. The needles may cross, and nothing is required of their densities except the bound $1/|x-z|$. (We say that two segments \emph{cross} if they have exactly one common point and this is an interior point of both.)
+
+\subsection{The duality}\label{sec:seg-duality}
+
+\begin{theorem}\label{thm:duality}
+Let $K$, $\mu$, $C$ and $\delta$ be as in \S\ref{sec:seg-setting}, let $\cF\subset C\times K$ be closed, and let $0<b\le1$. The following are equivalent.
+\begin{itemize}
+\item[(i)] $\mu(A)\ge b$ for every closed set $A$ that satisfies \eqref{eq:seg} for all $(x,z)\in\cF$.
+\item[(ii)] $\mu(A)\ge b$ for every Borel set $A$ that satisfies \eqref{eq:seg} for all $(x,z)\in\cF$.
+\item[(iii)] There is a superposition of needles along $\cF$ with value at most $1-b$.
+\end{itemize}
+Moreover, the infimum of $\mu(A)$ over the closed sets in {\rm(i)} and the infimum over the Borel sets in {\rm(ii)} are both equal to $1-w$, where $w$ is the smallest value of a superposition of needles along $\cF$. This smallest value is attained.
+\end{theorem}
+
+In this theorem $\mu$ is an arbitrary Borel probability measure on $K$. It need not be $\kappa$-concave, and it need not have a density.
+
+\begin{corollary}[plans]\label{cor:seg-plans}
+Let $\gamma$ be a plan and $0<b\le1$. Then $\mu(A)\ge b$ for every closed set $A$ with \eqref{eq:Igamma} if and only if there is a superposition of needles along $\cF_\gamma$ with value at most $1-b$.
+\end{corollary}
+
+If $\mu(A)\ge b$ for every Borel set $A$ with \eqref{eq:Igamma}, then this is true for closed sets, and so there is such a superposition. The converse is false: from the superposition one gets the bound for closed sets $A$, but in general not for Borel sets (Remark~\ref{rem:seg-borel}).
+
+\begin{corollary}[the full information]\label{cor:seg-full}
+Let $0<b\le1$. Then $\mu(A)\ge b$ for every Borel set $A$ that satisfies \eqref{eq:seg} for all $(x,z)\in C\times K$ if and only if there is a superposition of needles along $C\times K$ with value at most $1-b$.
+\end{corollary}
+
+So for a $\kappa$-concave measure $\mu$ with a density, and for every closed $C$, Theorem~\ref{thm:BN} implies that there is a superposition of needles along $C\times K$ with value at most $1-\varphi_{\kappa,\delta}(\mu(C))$. By Theorem~\ref{thm:monge}(b) there is even one along $\cF_\gamma$, where $\gamma$ is the plan of Monge's map; its needles lie on transport rays.
+
+The needles of a superposition with value at most $1-b$ carry at least the mass $\frac{b-\mu(C)}{1-\delta}$ of $\mu$ on $G$. Indeed, let $M=\mu(G)-\nu_0(G)$ be this mass. By \eqref{eq:superpos} we have $M\le m(\cF')$, so $1-b\ge\nu_0(G)+\delta M=1-\mu(C)-(1-\delta)M$. For $b=\varphi_{\kappa,\delta}(\mu(C))$ and $\mu(C)\to1$ this is $(1-o(1))\,\mu(G)$.
+
+\emph{Known dualities.} Theorem~\ref{thm:duality} is a duality of linear programming between two quantities: the largest integral of a density on $G$ with small averages on the segments of $\cF$ (a fractional packing), and the smallest cost of a covering of $\mu$ on $G$ by segments and points (a fractional covering). In addition, densities are replaced by sets. Dualities of this kind are well known. We mention the duality theorems of Kellerer for marginal problems \cite{Kel}, the equality of the fractional plank covering number and the measure matching number, which Aharoni, Holzman, Krivelevich and Meshulam obtain from Kellerer's theorem \cite[\S2]{AHKM}, and the duality of weighted covering and separation numbers of Artstein-Avidan and Slomka \cite[Theorem~1.3]{AS}. Klartag's needles \cite{Kla} also come from a duality, that of Kantorovich for the cost $|x-y|$; there the needles do not cross. The step from densities to sets (Lemma~\ref{lem:seg-round}) is a general form of a step in the proof of Theorem~\ref{thm:highdim}, where a density is replaced by thin stripes. The papers of Tsuji on dilation inequalities \cite{Tsu,Tsu24} use Klartag's needles or treat symmetric convex sets. We have not found the question which segments suffice in the literature.
+
+\subsection{The strictly convex extremal pairs}\label{sec:seg-extremal}
+Now let $n\ge2$ and $-\infty<\kappa\le\frac1n$; for $\kappa>\frac1n$ there is no $\kappa$-concave probability measure with a density on $\R^n$ (\S\ref{sec:monge-facts}). We consider the following pairs $(\mu,C)$, for which \eqref{eq:main} is an equality for some set $A$. In each case $c$ denotes the normalizing constant.
+\begin{itemize}
+\item[(E$_+$)] $0<\kappa\le\frac1n$. Let $K$ be a convex body whose boundary contains no segment, $p\in K$ and $C=p+s(K-p)$ with $0<s<1$. If $\kappa=\frac1n$, then $\mu$ is the uniform probability measure on $K$. If $\kappa<\frac1n$, then $p\in\partial K$, and $\mu$ has the density $c\,\ell(w-p)^{\frac1\kappa-n}$ on $K$, where $\ell$ is a linear functional with $\ell>0$ on $(K-p)\setminus\{0\}$. The \emph{extremal needles} are the pairs $(p+s(e-p),\,e)$ with $e\in\partial K$, $e\ne p$.
+\item[(E$_0$)] $\kappa=0$. Let $D\subset\R^{n-1}$ be a convex body, $\psi\colon D\to\R$ continuous and strictly convex, and $a>0$. Let $K=\{(y,t):y\in D,\ t\le-\psi(y)\}$, let $\mu$ have the density $c\,e^t$ on $K$, and let $C=\{(y,t)\in K:t\le-\psi(y)-a\}$. The extremal needles are the pairs $\bigl((y,-\psi(y)-a),(y,-\psi(y))\bigr)$ with $y\in D$.
+\item[(E$_-$)] $\kappa<0$. Let $D$ be as in (E$_0$), $\alpha\colon D\to(0,\infty)$ continuous and strictly concave, and $S>1$. Let $K=\{(ty,t):y\in D,\ t\ge\frac1{\alpha(y)}\}$, let $\mu$ have the density $c\,t^{\frac1\kappa-n}$ on $K$, and let $C=\{(ty,t):y\in D,\ t\ge\frac S{\alpha(y)}\}$. The extremal needles are the pairs $\bigl(\frac S{\alpha(y)}(y,1),\frac1{\alpha(y)}(y,1)\bigr)$ with $y\in D$.
+\end{itemize}
+Let $\cN\subset C\times K$ be the set of the extremal needles. The segments $[x,z]$, $(x,z)\in\cN$, are pairwise disjoint, they meet $C$ only in $x$, and they cover $K\setminus C$ (Lemma~\ref{lem:seg-pairs}(c)). They lie on the rays from $p$ in (E$_+$), on the lines parallel to the last coordinate axis in (E$_0$), and on the rays from $0$ in (E$_-$). These are the transport rays of Monge's map from $\mu_C$ to $\mu$ (Remark~\ref{rem:seg-samemap}), so they are the needles of the localization argument of \S\ref{sec:monge}.
+
+\begin{theorem}\label{thm:forced}
+Let $(\mu,C)$ be one of the pairs {\rm(E$_+$)}, {\rm(E$_0$)}, {\rm(E$_-$)}, let $\delta\in(0,1)$ and $b=\varphi_{\kappa,\delta}(\mu(C))$. Then $\mu$ is $\kappa$-concave, $0<\mu(C)<1$, and there is a closed set $A_0$ with $\mu(A_0)=b$ that satisfies \eqref{eq:seg} for all $(x,z)\in C\times K$. Moreover, the following is true.
+\begin{itemize}
+\item[(a)] Let $\cF\subset C\times K$. Then $\mu(A)\ge b$ for every closed set $A$ that satisfies \eqref{eq:seg} for all $(x,z)\in\cF$ if and only if the closure of $\cF$ contains $\cN$.
+\item[(b)] Let $\gamma$ be a plan. Then $\mu(A)\ge b$ for every closed set $A$ with \eqref{eq:Igamma} if and only if $\supp\gamma$ contains $\cN$.
+\item[(c)] There is a superposition $(\nu_0,m,\theta)$ of needles along $C\times K$ with value at most $1-b$. The measures $\nu_0$ and $m$ are uniquely determined, $m$ is carried by $\cN$, and the support of $m$ contains $\cN$.
+\end{itemize}
+\end{theorem}
+
+So in these cases a family or a plan that is sufficient for the sharp bound contains \emph{at least} the needles of $\cN$, up to closure. It may contain other segments as well. For example, the plan $\mu_C\otimes\mu$ is sufficient, and its support is $C\times K$.
+
+\begin{corollary}[maps]\label{cor:seg-maps}
+Let $(\mu,C)$ and $b$ be as in Theorem~\ref{thm:forced}. Let $T\colon C\to K$ be a Borel map that pushes $\mu_C$ forward to $\mu$, and suppose that $\mu(A)\ge b$ for every closed set $A$ with \eqref{eq:Iae}. Then for every $(x_0,z_0)\in\cN$ and every $\eps>0$ the set $\{x\in C:|x-x_0|<\eps,\ |T(x)-z_0|<\eps\}$ has positive measure. If $T$ is continuous at $x_0$, then $T(x_0)=z_0$.
+\end{corollary}
+
+\begin{corollary}\label{cor:seg-exist}
+Let $n\ge2$, $-\infty<\kappa\le\frac1n$, $\delta\in(0,1)$ and $u\in(0,1)$. There are a $\kappa$-concave probability measure $\mu$ on $\R^n$ with a density and a closed set $C$ with $\mu(C)=u$ for which the following is true. The set $K\setminus C$ is covered by pairwise disjoint segments which start in $C$. The support of every plan that is $\varphi_{\kappa,\delta}(u)$-sufficient contains all these needles, and no other needles occur in the superpositions of needles along $C\times K$ with value at most $1-\varphi_{\kappa,\delta}(u)$, except for a null set of $m$.
+\end{corollary}
+
+\subsection{What the theorems say and what they do not say}\label{sec:seg-meaning}
+(a) \emph{A sufficient family carries a superposition of needles.} Suppose that the density of $A$ on the segments of a plan implies the sharp bound for closed sets $A$. Then these segments carry, up to closure, a superposition of needles, and integration over these needles is a proof of the bound (Corollary~\ref{cor:seg-plans}). This is a statement about the information, and not about proofs. It does not say that a given proof decomposes $\mu$ into needles, and it does not exclude a proof that never mentions needles. For closed sets $A$ the full information $C\subset A_\delta$ is the information of the plan $\mu_C\otimes\mu$, if $\supp\mu_C=C$ and $\supp\mu=K$. So by Corollary~\ref{cor:seg-full} every proof of \eqref{eq:main}, by whatever method, shows that there is such a superposition of needles for every $\kappa$-concave $\mu$ with a density and every closed $C$. A property that all proofs have says nothing about the method of a proof. Whether there is a proof by transference plans for $n\ge2$ that does not use a decomposition into needles remains open (Problem~\ref{prob:highdim}).
+
+(b) \emph{The needles may cross.} For Monge's map all needles in question lie on transport rays, and so they do not cross. But there are plans $\gamma$ that are sufficient for the sharp bound although in every superposition of needles along $\cF_\gamma$ that proves this bound some needles cross (Proposition~\ref{prop:seg-cross}). So a sufficient plan need not decompose $\mu$ into disjoint needles.
+
+(c) \emph{The needles of $\cN$ are forced only for the exact constant, and strict convexity is needed.} There are maps whose plans contain no pair of $\cN$ and whose segments give bounds that tend to the sharp one (Proposition~\ref{prop:seg-rotation}). And if strict convexity is dropped in (E$_0$), then the needles are not forced (Remark~\ref{rem:seg-flat}).
+
+(d) \emph{The extremal pairs do not distinguish the classical maps.} In (E$_+$), (E$_0$) and (E$_-$) the Knothe map, the Brenier map and Monge's map from $\mu_C$ to $\mu$ are the same map, and it is sufficient (Remark~\ref{rem:seg-samemap}). For some other pairs the information of the Knothe map or of the Brenier map does not suffice (Theorem~\ref{thm:highdim}). That a method finds the needles of $\cN$ in the extremal pairs does not make it a localization argument.
+
+(e) \emph{Other information is not covered.} The theorems are about condition \eqref{eq:seg} for a fixed set $A$, on segments that start in $C$ and with one number $\delta$. They do not exclude a proof that uses the density of $A$ on other segments, other values of $\delta$, or intermediate sets. They also do not exclude a proof in which the plan is chosen after $A$ and in which the last step uses how it was chosen.
+
+\subsection{Proof of the duality}\label{sec:seg-proof-duality}
+We use the notation of \S\ref{sec:seg-setting}. For a finite Borel measure $m\ge0$ on $\cF'$ and a Borel set $E\subset G$ let
+\[
+\lambda_m(E)=\int_{\cF'}\frac{\mes(E\cap[x,z])}{|x-z|}\,dm(x,z)=\int_{\cF'}\int_0^1\mathbf 1_E\bigl(x+t(z-x)\bigr)\,dt\,dm(x,z).
+\]
+By Tonelli's theorem this is a Borel measure on $G$, and $\lambda_m(G)\le m(\cF')$. So \eqref{eq:superpos} says that
+\begin{equation}\label{eq:seg-lambda}
+\mu|_G=\nu_0+\theta\lambda_m ,
+\end{equation}
+where $\mu|_G$ is the restriction of $\mu$ to $G$. Functions on $G$ are extended by $0$ to $K$. If $B=K\setminus A$, then \eqref{eq:seg} says that $\mes(B\cap[x,z])\le\delta|x-z|$.
+
+\begin{lemma}\label{lem:seg-easy}
+Let $(\nu_0,m,\theta)$ be a superposition of needles along $\cF$ with value $w$, and let $\beta\colon G\to[0,1]$ be a Borel function. Then
+\begin{equation}\label{eq:seg-identity}
+w-\int_G\beta\,d\mu=\int_G(1-\beta)\,d\nu_0+\int_G\beta(1-\theta)\,d\lambda_m+\int_{\cF'}\Bigl(\delta-\frac1{|x-z|}\int_{[x,z]}\beta\,d\mes\Bigr)dm(x,z).
+\end{equation}
+So if $\int_{[x,z]}\beta\,d\mes\le\delta|x-z|$ for $m$-almost every $(x,z)$, then $\int_G\beta\,d\mu\le w$. In particular, $\mu(A)\ge1-w$ for every Borel set $A$ that satisfies \eqref{eq:seg} for $m$-almost every $(x,z)$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:seg-lambda}, $\int\beta\,d\mu=\int\beta\,d\nu_0+\int\beta\,d\lambda_m-\int\beta(1-\theta)\,d\lambda_m$, and $\int\beta\,d\lambda_m$ is the integral of $|x-z|^{-1}\int_{[x,z]}\beta\,d\mes$ with respect to $m$. All these numbers are finite. We subtract this from $w=\nu_0(G)+\delta m(\cF')$ and get \eqref{eq:seg-identity}. Under the hypothesis all three terms on the right are nonnegative. For the last assertion take $\beta=\mathbf 1_{K\setminus A}$.
+\end{proof}
+
+Next we replace a density $f$ on $K$ by a set that has almost the same average as $f$ on all segments at the same time. We write $\{r\}$ for the fractional part of a real number $r$.
+
+\begin{lemma}\label{lem:seg-equi}
+Let $\eps>0$ and $\tau\in\R$, and put $q(w)=\frac{|w|^2}\eps+\tau$ for $w\in\R^n$. For every segment $J\subset\R^n$ and every $a\in[0,1]$
+\[
+\bigl|\mes\{w\in J:0<\{q(w)\}<a\}-a\mes(J)\bigr|\ \le\ 5\sqrt\eps .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $r\in I$ be the arc length on $J$. Then $|w|^2=(r-r_0)^2+c_0$ with constants $r_0$ and $c_0$. The coefficient of $r^2$ is $1$ for every segment; this is the reason for the uniform bound. The points with $|r-r_0|<\sqrt\eps$ contribute at most $2\sqrt\eps$ to the left side. Let $I_+=I\cap[r_0+\sqrt\eps,\infty)$; the part of $I$ on the other side of $r_0$ is treated in the same way. On $I_+$ the function $q$ increases, and $dr=k\,dq$, where $k=\frac{\eps}{2(r-r_0)}\le\frac{\sqrt\eps}2$ is a decreasing function of $q$. The interval of the values of $q$ on $I_+$ is the union of intervals $[i,i+1]$, $i\in\Z$, and of at most two further intervals, each of which is contained in some interval $[i,i+1]$. For each of the further intervals, the measure of the points with $0<\{q\}<a$ and $a$ times the measure of all its points are between $0$ and $\frac{\sqrt\eps}2$. For a full interval $[i,i+1]$ the numbers $\int_i^{i+a}k\,dq$ and $a\int_i^{i+1}k\,dq$ are both between $a\,k(i+1)$ and $a\,k(i)$; so it contributes at most $k(i)-k(i+1)$, and the sum of these numbers is at most $\frac{\sqrt\eps}2$. So $I_+$ contributes at most $\frac32\sqrt\eps$, and the left side is at most $2\sqrt\eps+2\cdot\frac32\sqrt\eps$.
+\end{proof}
+
+\begin{lemma}[from densities to sets]\label{lem:seg-round}
+Let $f\colon K\to[0,1]$ be a continuous function with compact support. For $\eps>0$ and $\tau\in[0,1)$ let
+\[
+E_{\eps,\tau}=\Bigl\{w\in K:\ 0<\Bigl\{\frac{|w|^2}\eps+\tau\Bigr\}<f(w)\Bigr\}.
+\]
+\begin{itemize}
+\item[(a)] $E_{\eps,\tau}$ is relatively open in $K$ and contained in $\{f>0\}$.
+\item[(b)] $\varrho_\eps=\sup_{\tau,J}\bigl|\mes(E_{\eps,\tau}\cap J)-\int_Jf\,d\mes\bigr|\to0$ as $\eps\to0$, where $J$ runs over all segments in $K$.
+\item[(c)] For every $\eps>0$ there is $\tau\in[0,1)$ with $\mu(E_{\eps,\tau})\ge\int_Kf\,d\mu$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+We write $q(w)=\frac{|w|^2}\eps+\tau$ as in Lemma~\ref{lem:seg-equi}. (a) If $\{q(w)\}>0$, then $q(w)$ is not an integer, and $\{q\}$ is continuous at $w$.
+
+(b) Let $f=0$ outside the ball $\{|w|\le R\}$, let $\omega$ be the modulus of continuity of $f$, and let $0<h\le R$. For a segment $J\subset K$ the set $J\cap\{|w|\le R\}$ is empty or a segment of length at most $2R$. We divide it into at most $\frac{2R}h+1$ segments $J_i$ of length at most $h$. Let $a_i$ and $b_i$ be the minimum and the maximum of $f$ on $J_i$; then $b_i-a_i\le\omega(h)$. The set $E_{\eps,\tau}\cap J_i$ contains the points of $J_i$ with $0<\{q\}<a_i$ and is contained in the set of those with $0<\{q\}<b_i$. So Lemma~\ref{lem:seg-equi} shows that $\mes(E_{\eps,\tau}\cap J_i)$ and $\int_{J_i}f\,d\mes$ differ by at most $\omega(h)\mes(J_i)+5\sqrt\eps$. Hence $\varrho_\eps\le2R\,\omega(h)+5\bigl(\frac{2R}h+1\bigr)\sqrt\eps$. Let first $\eps\to0$ and then $h\to0$.
+
+(c) For fixed $w$ the measure of the set of all $\tau\in[0,1)$ with $0<\{\frac{|w|^2}\eps+\tau\}<f(w)$ is $f(w)$. So $\int_0^1\mu(E_{\eps,\tau})\,d\tau=\int_Kf\,d\mu$ by Tonelli's theorem.
+\end{proof}
+
+For a locally compact space $X$ let $C_c(X)$ and $C_0(X)$ be the spaces of the continuous real functions on $X$ that have compact support, respectively vanish at infinity. The sets $G$ and $\cF'$ are relatively open subsets of closed sets in Euclidean spaces, so they are locally compact. We extend $f\in C_c(G)$ by $0$ to $K$; the extended function is continuous, because $G$ is relatively open in $K$. For $(x,z)\in\cF'$ put
+\[
+\mathcal Mf(x,z)=\int_0^1f\bigl(x+t(z-x)\bigr)\,dt=\frac1{|x-z|}\int_{[x,z]}f\,d\mes .
+\]
+
+\begin{lemma}\label{lem:seg-average}
+If $\cF\subset C\times K$ is closed and $f\in C_c(G)$, then $\mathcal Mf\in C_0(\cF')$.
+\end{lemma}
+
+\begin{proof}
+By dominated convergence $\mathcal Mf$ is continuous. Let $f\ne0$, let $H$ be the support of $f$, let $H\subset\{|w|\le R\}$, and let $d>0$ be the distance between $H$ and $C$. If $|x-z|<d$, then $[x,z]$ does not meet $H$, because $x\in C$; so $\mathcal Mf(x,z)=0$. If $r=\max\{|x|,|z|\}>R$ and $[x,z]$ meets $H$, then $|x-z|\ge r-R$ and $|\mathcal Mf(x,z)|\le2R\max|f|/(r-R)$. Hence for every $\eta>0$ the set $\{(x,z)\in\cF':|\mathcal Mf(x,z)|\ge\eta\}$ is a bounded set, on which $|x-z|\ge d$, and it is closed in $\R^n\times\R^n$. So it is a compact subset of $\cF'$.
+\end{proof}
+
+So no mass is lost at the pairs with $x=z$, and none at infinity if $K$ is unbounded. Let
+\begin{equation}\label{eq:seg-P}
+P=\sup\Bigl\{\int_Gf\,d\mu:\ f\in C_c(G),\ 0\le f\le1,\ \mathcal Mf\le\delta\text{ on }\cF'\Bigr\}.
+\end{equation}
+
+\begin{lemma}\label{lem:seg-hb}
+Let $\cF\subset C\times K$ be closed. There is a superposition of needles along $\cF$ with value at most $P$.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be the disjoint union of $G$ and $\cF'$, and let $\Phi=\{f\in C_c(G):f\ge0\}$. For $f\in\Phi$ let $\mathcal Jf$ be the function on $X$ that equals $f$ on $G$ and $\delta^{-1}\mathcal Mf$ on $\cF'$; by Lemma~\ref{lem:seg-average} it belongs to $C_0(X)$. For $g\in C_0(X)$ let $\mathcal P(g)=P\max\{0,\sup_Xg\}$. This is a sublinear functional. We have
+\begin{equation}\label{eq:seg-hb1}
+\int_Gf\,d\mu\ \le\ \mathcal P(\mathcal Jf)\qquad(f\in\Phi).
+\end{equation}
+Indeed, if $f\ne0$ and $M=\sup_X\mathcal Jf$, then $M>0$, and $f/M$ is admissible in \eqref{eq:seg-P}. Now let
+\[
+\mathcal Q(g)=\inf_{f\in\Phi}\Bigl(\mathcal P(g+\mathcal Jf)-\int_Gf\,d\mu\Bigr),\qquad g\in C_0(X).
+\]
+Since $\mathcal P(\mathcal Jf)\le\mathcal P(g+\mathcal Jf)+\mathcal P(-g)$, \eqref{eq:seg-hb1} gives $\mathcal Q(g)\ge-\mathcal P(-g)>-\infty$. The set $\Phi$ is a convex cone, and $\mathcal J$ is additive and positively homogeneous on $\Phi$. So $\mathcal Q$ is sublinear. By the Hahn--Banach theorem there is a linear functional $\Lambda$ on $C_0(X)$ with $\Lambda\le\mathcal Q$. The choice $f=0$ in the definition of $\mathcal Q$ gives $\Lambda\le\mathcal Q\le\mathcal P$. So for $g\ge0$ we have $\Lambda(-g)\le\mathcal P(-g)=0$ and $0\le\Lambda(g)\le P\sup_Xg$. For $f\in\Phi$ the choice of the same $f$ gives $\Lambda(-\mathcal Jf)\le\mathcal Q(-\mathcal Jf)\le-\int f\,d\mu$. By the Riesz theorem $\Lambda$ is the integral with respect to a finite Borel measure on $X$ of total mass at most $P$. We write $\nu$ for this measure on $G$ and $\delta m$ for this measure on $\cF'$. Then
+\[
+\nu(G)+\delta\,m(\cF')\le P,\qquad \int_Gf\,d\mu\le\int_Gf\,d\nu+\int_{\cF'}\mathcal Mf\,dm=\int_Gf\,d(\nu+\lambda_m)\quad(f\in\Phi).
+\]
+Hence $\mu|_G\le\nu+\lambda_m$. Let $\theta\colon G\to[0,1]$ be a Borel version of the density of $\mu|_G$ with respect to $\nu+\lambda_m$, and let $\nu_0=\theta\nu$. Then $\mu|_G=\nu_0+\theta\lambda_m$, which is \eqref{eq:seg-lambda}, and the value of $(\nu_0,m,\theta)$ is $\nu_0(G)+\delta m(\cF')\le P$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:duality}]
+Let $\beta_{\rm c}$ and $\beta_{\rm B}$ be the suprema of $\mu(K\setminus A)$ over all closed sets $A$ and over all Borel sets $A$ that satisfy \eqref{eq:seg} on $\cF$, and let $w$ be the infimum of the values of the superpositions of needles along $\cF$. We show
+\[
+P\ \le\ \beta_{\rm c}\ \le\ \beta_{\rm B}\ \le\ w\ \le\ P .
+\]
+The second inequality is trivial, the third one is Lemma~\ref{lem:seg-easy}, and the last one is Lemma~\ref{lem:seg-hb}. So the superposition of Lemma~\ref{lem:seg-hb} has the smallest value.
+
+It remains to prove $P\le\beta_{\rm c}$. Let $f\ne0$ be admissible in \eqref{eq:seg-P}, let $0<\eta<1$, and let $d>0$ be the distance between $\supp f$ and $C$. We apply Lemma~\ref{lem:seg-round} to the function $(1-\eta)f$ and take $E=E_{\eps,\tau}$ with $\tau$ as in part (c). Let $(x,z)\in\cF$. If $|x-z|<d$, then $[x,z]$ does not meet $E\subset\supp f$. If $|x-z|\ge d$, then
+\[
+\mes(E\cap[x,z])\ \le\ (1-\eta)\int_{[x,z]}f\,d\mes+\varrho_\eps\ \le\ (1-\eta)\,\delta|x-z|+\varrho_\eps\ \le\ \delta|x-z| ,
+\]
+provided that $\varrho_\eps\le\eta\delta d$, and this is true for small $\eps$. So $A=K\setminus E$ is a closed set with $C\subset A$ that satisfies \eqref{eq:seg} on $\cF$, and $\mu(K\setminus A)=\mu(E)\ge(1-\eta)\int f\,d\mu$. Therefore $\beta_{\rm c}\ge(1-\eta)\int f\,d\mu$. We let $\eta\to0$ and take the supremum over $f$.
+
+Hence both infima in the theorem are equal to $1-w$. Each of (i) and (ii) says that $b\le1-w$, and (iii) says the same, because the value $w$ is attained.
+\end{proof}
+
+\begin{lemma}\label{lem:seg-closed}
+Let $A$ be a closed set with $C\subset A\subset K$.
+\begin{itemize}
+\item[(a)] The set of all $(x,z)\in C\times K$ with \eqref{eq:seg} is closed. So \eqref{eq:seg} holds on a family $\cF$ if and only if it holds on the closure of $\cF$.
+\item[(b)] For a plan $\gamma$, \eqref{eq:Igamma} holds if and only if \eqref{eq:seg} holds for all $(x,z)\in\cF_\gamma$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) We use the argument of \cite[p.~57]{BN}. Let $(x_k,z_k)\to(x,z)$ satisfy \eqref{eq:seg}, and let $x\ne z$; for $x=z$ there is nothing to prove. Since $A$ is closed, $\limsup_k\mathbf 1_A(x_k+t(z_k-x_k))\le\mathbf 1_A(x+t(z-x))$ for every $t\in[0,1]$. By Fatou's lemma
+\[
+1-\delta\ \le\ \limsup_k\int_0^1\mathbf 1_A\bigl(x_k+t(z_k-x_k)\bigr)\,dt\ \le\ \int_0^1\mathbf 1_A\bigl(x+t(z-x)\bigr)\,dt=\frac{\mes(A\cap[x,z])}{|x-z|} .
+\]
+
+(b) Let $Z$ be the set of all $(x,y)\in C\times K$ such that \eqref{eq:seg} holds for all pairs $(x,z)$ with $z\in[x,y]$. By (a), applied to $z=x+t(y-x)$ for each $t\in[0,1]$, the set $Z$ is closed. Condition \eqref{eq:Igamma} says that $\gamma(Z)=1$, that is, $\supp\gamma\subset Z$. By (a) this means that \eqref{eq:seg} holds on $\cF_\gamma$.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:seg-plans} and~\ref{cor:seg-full}]
+By Lemma~\ref{lem:seg-closed}(b), Corollary~\ref{cor:seg-plans} is the equivalence of (i) and (iii) in Theorem~\ref{thm:duality} for $\cF=\cF_\gamma$. Corollary~\ref{cor:seg-full} is the equivalence of (ii) and (iii) for $\cF=C\times K$.
+\end{proof}
+
+\subsection{The extremal pairs}\label{sec:seg-proof-pairs}
+Let $(\mu,C)$ be one of the pairs (E$_+$), (E$_0$), (E$_-$), and put
+\begin{equation}\label{eq:seg-Q}
+u=\mu(C),\qquad Q(\lambda)=M_\kappa(u,1;1-\lambda)\qquad(0\le\lambda\le1).
+\end{equation}
+So $Q(\lambda)=((1-\lambda)u^\kappa+\lambda)^{1/\kappa}$ if $\kappa\ne0$, $Q(\lambda)=u^{1-\lambda}$ if $\kappa=0$, and $Q(1-\delta)=\varphi_{\kappa,\delta}(u)$. If $0<u<1$, then $Q$ increases from $u$ to $1$, and since $\kappa<1$, the derivative $Q'$ is continuous, positive and strictly increasing on $[0,1]$. We define a function $h$ on $K$ and a set $\Omega$, and for $\omega\in\Omega$ we denote the corresponding needle in $\cN$ by $(x_\omega,z_\omega)$:
+\begin{itemize}
+\item in (E$_+$), $h(w)=\frac{j(w)-s}{1-s}$ with $j(w)=\min\{\varrho\ge0:w\in p+\varrho(K-p)\}$, $\Omega=\partial K\setminus\{p\}$ and $z_\omega=\omega$;
+\item in (E$_0$), $h(y,t)=1+\frac{t+\psi(y)}a$, $\Omega=D$ and $z_\omega=(\omega,-\psi(\omega))$;
+\item in (E$_-$), $h(ty,t)=\frac{S-t\alpha(y)}{S-1}$, $\Omega=D$ and $z_\omega=\frac1{\alpha(\omega)}(\omega,1)$.
+\end{itemize}
+Let $\Psi(\omega,\lambda)=x_\omega+\lambda(z_\omega-x_\omega)$. In all cases $\omega\mapsto(x_\omega,z_\omega)$ is a homeomorphism of $\Omega$ onto $\cN$, and $\Psi$ is continuous on $\Omega\times[0,1]$.
+
+\begin{lemma}\label{lem:seg-pairs}
+\begin{itemize}
+\item[(a)] $K$ is closed and convex, $h$ is convex on $K$, $h\le1$, the sets $\{h\le\lambda\}$ with $0\le\lambda\le1$ are closed, and $C=\{h\le0\}$. So
+\begin{equation}\label{eq:seg-chord}
+h\bigl((1-r)x+rz\bigr)\ \le\ (1-r)h(x)+r\,h(z)\ \le\ r\qquad\text{for }x\in C,\ z\in K,\ 0\le r\le1 .
+\end{equation}
+\item[(b)] If $x\in C$, $z\in K$, $0<r<1$ and $h((1-r)x+rz)=r$, then $(x,z)\in\cN$.
+\item[(c)] $h(\Psi(\omega,\lambda))=\lambda$ for $\omega\in\Omega$ and $0\le\lambda\le1$, and $x_\omega+\lambda(z_\omega-x_\omega)\notin K$ for $\lambda>1$. The map $\Psi$ is a bijection of $\Omega\times(0,1]$ onto $G=K\setminus C$, and its inverse is a Borel map.
+\item[(d)] There is a Borel probability measure $\sigma$ on $\Omega$, which is positive on all nonempty relatively open subsets of $\Omega$, such that
+\begin{equation}\label{eq:seg-coarea}
+\mu(E)=\int_\Omega\int_0^1\mathbf 1_E\bigl(\Psi(\omega,\lambda)\bigr)\,Q'(\lambda)\,d\lambda\,d\sigma(\omega)\qquad\text{for every Borel set }E\subset G .
+\end{equation}
+\item[(e)] $\mu$ is $\kappa$-concave, $0<u<1$, and $\mu(\{h\le\lambda\})=Q(\lambda)$ for $0\le\lambda\le1$.
+\end{itemize}
+\end{lemma}
+
+By (c) the segments $[x_\omega,z_\omega]$ without the points $x_\omega$ are pairwise disjoint and cover $G$. The points $x_\omega$ belong to $C$, and they are different for different $\omega$. So the needles of $\cN$ are pairwise disjoint.
+
+\begin{proof}
+\emph{A common step.} We shall define for every Borel set $M\subset\Omega$ a Borel set $K_M\subset K$, the union of the sets $\Psi(M\times(0,1])$ and of a part of $C$, and show that
+\begin{equation}\label{eq:seg-product}
+\mu\bigl(\{w\in K_M:h(w)\le\lambda\}\bigr)=Q(\lambda)\,\sigma(M)\quad(0\le\lambda\le1),\qquad\text{where }\sigma(M)=\mu(K_M)
+\end{equation}
+is a Borel measure on $\Omega$ with $\sigma(\Omega)=1$. This gives (d): by \eqref{eq:seg-product} the image of $\mu|_G$ under $\Psi^{-1}$ and the measure $\sigma\otimes Q'(\lambda)\,d\lambda$ coincide on the sets $M\times(\lambda_1,\lambda_2]$, and so on all Borel subsets of $\Omega\times(0,1]$. With $M=\Omega$ it gives the last assertion of (e).
+
+\emph{The case {\rm(E$_0$)}.} The function $h$ is convex and continuous on $D\times\R$, $K=\{h\le1\}$ and $C=\{h\le0\}$; this gives (a). (b) By \eqref{eq:seg-chord}, $h(x)=0$, $h(z)=1$ and $h((1-r)x+rz)=(1-r)h(x)+r\,h(z)$. The last equation says the same for $\psi$ and the first coordinates of $x$ and $z$. These are therefore equal, because $\psi$ is strictly convex, and so $(x,z)\in\cN$. (c) $h(\omega,-\psi(\omega)-a+\lambda a)=\lambda$ for all $\lambda\ge0$, and $h\le1$ on $K$. The inverse of $\Psi$ is $(y,t)\mapsto(y,h(y,t))$. (d), (e) Since $\int_K e^t=\int_De^{-\psi(y)}dy<\infty$, the constant $c$ exists. Let $K_M=\{(y,t)\in K:y\in M\}$. The set $\{w\in K_M:h(w)\le\lambda\}$ is $K_M$ shifted by $-(1-\lambda)a$ in the direction of $t$. So its measure is $e^{-(1-\lambda)a}\mu(K_M)$. For $M=D$ and $\lambda=0$ we get $u=e^{-a}$, and hence $e^{-(1-\lambda)a}=Q(\lambda)$.
+
+\emph{The case {\rm(E$_-$)}.} Let $H(ty,t)=t\alpha(y)$ on the convex cone $\Gamma=\{(ty,t):y\in D,\ t>0\}$. This function is positively homogeneous of degree one. For two points of $\Gamma$ let $y=(t_1y_1+t_2y_2)/(t_1+t_2)$. Then
+\begin{equation}\label{eq:seg-cone}
+H(t_1y_1+t_2y_2,\,t_1+t_2)=(t_1+t_2)\,\alpha(y)\ \ge\ t_1\alpha(y_1)+t_2\alpha(y_2)=H(t_1y_1,t_1)+H(t_2y_2,t_2),
+\end{equation}
+with equality only if $y_1=y_2$, because $\alpha$ is strictly concave. So $H$ is concave, $h=\frac{S-H}{S-1}$ is convex, $K=\{H\ge1\}=\{h\le1\}$ and $C=\{H\ge S\}=\{h\le0\}$. On $K$ we have $t\ge1/\max\alpha>0$, and $\alpha$ is continuous on the compact set $D$; so $K$ and the sets $\{h\le\lambda\}$ are closed. This is (a). (b) As before we have equality in the convexity of $h$, hence in \eqref{eq:seg-cone} for the points $(1-r)x$ and $rz$. So $x$ and $z$ are on one ray $\{t(\omega,1):t>0\}$, and $H(x)=S$, $H(z)=1$ give $(x,z)=(x_\omega,z_\omega)$. (c) $\Psi(\omega,\lambda)=\frac{S-\lambda(S-1)}{\alpha(\omega)}(\omega,1)$. For $0\le\lambda\le1$ this gives $H(\Psi(\omega,\lambda))=S-\lambda(S-1)$ and $h(\Psi(\omega,\lambda))=\lambda$. For $\lambda>1$ either the last coordinate is not positive or $H<1$. The inverse of $\Psi$ is $(ty,t)\mapsto(y,h(ty,t))$. (d), (e) We have $\int_Kt^{\frac1\kappa-n}dw=\int_D\int_{1/\alpha(y)}^\infty t^{\frac1\kappa-1}\,dt\,dy<\infty$, because $\frac1\kappa<0$. Let $K_M=\{(ty,t)\in K:y\in M\}$. The set $\{w\in K_M:h(w)\le\lambda\}$ is $\varrho K_M$ with $\varrho=(1-\lambda)S+\lambda\ge1$, and the density of $\mu$ is homogeneous of degree $\frac1\kappa-n$. So the measure of this set is $\varrho^{1/\kappa}\mu(K_M)$. For $M=D$ and $\lambda=0$ we get $u=S^{1/\kappa}$, that is, $S=u^\kappa$, and hence $\varrho^{1/\kappa}=Q(\lambda)$.
+
+\emph{The case {\rm(E$_+$)}.} We use the hypothesis on $\partial K$ in the following form:
+\begin{equation}\label{eq:seg-strict}
+\text{if $q_1,q_2\in K$ and $q_1\ne q_2$, then the open segment between $q_1$ and $q_2$ lies in the interior of }K .
+\end{equation}
+Indeed, if a point $q$ of this open segment is in $\partial K$, then a linear functional that attains its maximum over $K$ at $q$ is constant on $[q_1,q_2]$, and $\partial K$ contains this segment, which is excluded.
+
+The minimum in the definition of $j$ exists, because $K$ is compact, and $j\le1$ on $K$. For $0\le\varrho\le1$ we have $\{j\le\varrho\}=p+\varrho(K-p)$, a compact convex set, so $C=\{j\le s\}$, and
+\begin{equation}\label{eq:seg-hom}
+j(p+\varrho(q-p))=\varrho\,j(q)\qquad(q\in K,\ 0\le\varrho\le1).
+\end{equation}
+If $w_i=p+\varrho_i(q_i-p)$ with $q_i\in K$ and $\varrho_i=j(w_i)$, $i=1,2$, then $(1-r)w_1+rw_2\in p+((1-r)\varrho_1+r\varrho_2)(K-p)$ for $0\le r\le1$, because $K$ is convex. So $j$ is convex, and (a) follows. Moreover,
+\begin{equation}\label{eq:seg-jone}
+\{q\in K:\ j(q)=1\}=\partial K\setminus\{p\} .
+\end{equation}
+Indeed, if $q\ne p$ is an interior point of $K$, then $q'=p+\varrho(q-p)\in K$ for some $\varrho>1$, and $j(q)=j(q')/\varrho<1$ by \eqref{eq:seg-hom}. If $q\in\partial K$, $q\ne p$ and $j(q)<1$, then $q=p+j(q)(q'-p)$ with a point $q'\in K$ is a point of the open segment between $p$ and $q'$, which contradicts \eqref{eq:seg-strict}. For $w\in K\setminus\{p\}$ put $e(w)=p+(w-p)/j(w)$. This is a point of $K$, and $j(e(w))=1$ by \eqref{eq:seg-hom}; so $e(w)\in\Omega$.
+
+(b) By \eqref{eq:seg-chord}, $j(x)=s$, $j(z)=1$ and $j((1-r)x+rz)=(1-r)s+r=:\varrho$. Let $q=e(x)$; then $x=p+s(q-p)$, and $(1-r)x+rz=p+\varrho(q'-p)$ with $q'=\frac{(1-r)s}\varrho q+\frac r\varrho z$. By \eqref{eq:seg-hom}, $j(q')=1$. If $q\ne z$, then $q'$ is an interior point of $K$ by \eqref{eq:seg-strict}, and this contradicts \eqref{eq:seg-jone}. So $q=z\in\partial K\setminus\{p\}$ and $x=p+s(z-p)$, that is, $(x,z)\in\cN$.
+
+(c) We have $\Psi(\omega,\lambda)=p+(s+\lambda(1-s))(\omega-p)$. By \eqref{eq:seg-hom} and \eqref{eq:seg-jone} this gives $j(\Psi(\omega,\lambda))=s+\lambda(1-s)$ and $h(\Psi(\omega,\lambda))=\lambda$ for $0\le\lambda\le1$. If $\Psi(\omega,\lambda)\in K$ for some $\lambda>1$, then $\omega$ is in the open segment between $p$ and this point, and so it is an interior point of $K$, a contradiction. The inverse of $\Psi$ is $w\mapsto(e(w),h(w))$, and it is a Borel map, because the sets $\{j\le\varrho\}$ are closed.
+
+(d), (e) The constant $c$ exists, because the density is bounded and $K$ is bounded. Let $K_M=\{w\in K\setminus\{p\}:e(w)\in M\}$. The set $\{w\in K_M:h(w)\le\lambda\}=\{w\in K_M:j(w)\le\varrho\}$ with $\varrho=s+\lambda(1-s)$ is $p+\varrho(K_M-p)$, and the density of $\mu$ is homogeneous of degree $\frac1\kappa-n$ with respect to $p$. So its measure is $\varrho^{1/\kappa}\mu(K_M)$. For $M=\Omega$ and $\lambda=0$ we get $u=s^{1/\kappa}$, that is, $s=u^\kappa$, and hence $\varrho^{1/\kappa}=Q(\lambda)$. This proves \eqref{eq:seg-product}.
+
+\emph{The rest of {\rm(d)} and {\rm(e)}.} In each case $u$ is $s^{1/\kappa}$, $e^{-a}$ or $S^{1/\kappa}$, so $0<u<1$. Let $M\subset\Omega$ be nonempty and relatively open. In (E$_0$) and (E$_-$) the set $M$ has positive volume, because $D$ is a convex body; so $K_M$ has positive volume. In (E$_+$) let $\omega\in M$, and let $w_0$ be the midpoint of $p$ and $\omega$. By \eqref{eq:seg-strict} this is an interior point of $K$. The convex function $j$ is continuous in the interior of $K$, so $e(\cdot)$ is continuous at $w_0$, and $e(w_0)=\omega$. Hence $K_M$ contains a neighbourhood of $w_0$. In all cases the density of $\mu$ is positive on $K\setminus\{p\}$, respectively on $K$, and so $\sigma(M)=\mu(K_M)>0$. Finally, on the interior of $K$ the density is $c$, $c\,\ell(w-p)^{1/\alpha'}$, $c\,e^t$ or $c\,t^{1/\alpha'}$, where $\frac1{\alpha'}=\frac1\kappa-n$, that is, $\alpha'=\frac\kappa{1-n\kappa}$. So it is constant, or its power $\alpha'$ is affine, or (if $\kappa=0$) its logarithm is affine. Hence it is $\alpha'$-concave, and $\mu$ is $\kappa$-concave by Borell's theorem (\S\ref{sec:monge-facts}).
+\end{proof}
+
+From now on let $\delta\in(0,1)$, $b=\varphi_{\kappa,\delta}(u)$, $A_0=\{w\in K:h(w)\le1-\delta\}$ and $B_0=K\setminus A_0$.
+
+\begin{lemma}\label{lem:seg-A0}
+$A_0$ is closed, $C\subset A_0$, $\mu(A_0)=b$, and \eqref{eq:seg} holds for $A_0$ and all $(x,z)\in C\times K$. If $x\in C$, $z\in K$, $x\ne z$ and $\mes(A_0\cap[x,z])=(1-\delta)|x-z|$, then $(x,z)\in\cN$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:seg-pairs}(a) and (e), $A_0$ is closed, $C\subset A_0$ and $\mu(A_0)=Q(1-\delta)=b$. For $x\in C$ and $z\in K$ let $g(r)=h((1-r)x+rz)$, $0\le r\le1$. By \eqref{eq:seg-chord}, $g(r)\le r$, so $g\le1-\delta$ on $[0,1-\delta]$, and this is \eqref{eq:seg}. If there is equality in \eqref{eq:seg}, then $\{g\le1-\delta\}$, which is an interval because $g$ is convex, contains $[0,1-\delta]$ and has the length $1-\delta$. So $g>1-\delta$ on $(1-\delta,1]$. Since $g$ is continuous on $(0,1)$, we get $g(1-\delta)=1-\delta$, and Lemma~\ref{lem:seg-pairs}(b) with $r=1-\delta$ gives $(x,z)\in\cN$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:forced}]
+The first statements are Lemma~\ref{lem:seg-pairs}(e) and Lemma~\ref{lem:seg-A0}. By \eqref{eq:seg-coarea} and Lemma~\ref{lem:seg-pairs}(c), $B_0=\Psi(\Omega\times(1-\delta,1])$ and $1-b=\mu(B_0)=Q(1)-Q(1-\delta)$. Let $N(\omega)=(x_\omega,z_\omega)$ and $g_1=Q'(1-\delta)>0$.
+
+\emph{A superposition with value $1-b$.} Let $m_1$ be the image of $g_1\sigma$ under $N$, let $\theta_1(\Psi(\omega,\lambda))=\min\{1,Q'(\lambda)/g_1\}$, and let $\nu_1$ be the image of $\max\{Q'(\lambda)-g_1,0\}\,d\lambda\,d\sigma(\omega)$ under $\Psi$. Then $\lambda_{m_1}$ is the image of $g_1\sigma\otimes d\lambda$ under $\Psi$. Since $Q'=\max\{Q'-g_1,0\}+g_1\min\{1,Q'/g_1\}$, \eqref{eq:seg-coarea} says that $\mu|_G=\nu_1+\theta_1\lambda_{m_1}$. So $(\nu_1,m_1,\theta_1)$ is a superposition of needles along $C\times K$, and $m_1$ is carried by $\cN$. Since $Q'$ is increasing, its value is
+\begin{equation}\label{eq:seg-value}
+\int_{1-\delta}^1\bigl(Q'(\lambda)-g_1\bigr)d\lambda+\delta g_1=Q(1)-Q(1-\delta)=1-b .
+\end{equation}
+
+\emph{Proof of {\rm(c)}.} Let $(\nu_0,m,\theta)$ be a superposition of needles along $C\times K$ with value $w\le1-b=\mu(B_0)$. We use \eqref{eq:seg-identity} with $\beta=\mathbf 1_{B_0}$. The left side is at most $0$, and by Lemma~\ref{lem:seg-A0} the three terms on the right are nonnegative. So all of them vanish:
+\begin{equation}\label{eq:seg-slack}
+\begin{gathered}
+\nu_0(G\setminus B_0)=0,\qquad \theta=1\ \ \lambda_m\text{-almost everywhere on }B_0,\\
+\mes(B_0\cap[x,z])=\delta|x-z|\ \ \text{for $m$-almost all }(x,z).
+\end{gathered}
+\end{equation}
+By the last statement and Lemma~\ref{lem:seg-A0}, $m$ is carried by $\cN$. So $m$ is the image of a finite Borel measure $\widetilde m$ on $\Omega$ under $N$, and $\lambda_m$ is the image of $\widetilde m\otimes d\lambda$ under $\Psi$. By \eqref{eq:seg-lambda} and the first two statements of \eqref{eq:seg-slack}, $\mu=\theta\lambda_m\le\lambda_m$ on $A_0\setminus C$ and $\mu=\nu_0+\lambda_m\ge\lambda_m$ on $B_0$. Let $M\subset\Omega$ be a Borel set and $0<t<\min\{\delta,1-\delta\}$. We apply these two inequalities to the sets $\Psi(M\times(1-\delta-t,1-\delta])\subset A_0\setminus C$ and $\Psi(M\times(1-\delta,1-\delta+t])\subset B_0$, and use \eqref{eq:seg-coarea}:
+\[
+\sigma(M)\int_{1-\delta-t}^{1-\delta}Q'\,d\lambda\ \le\ t\,\widetilde m(M)\ \le\ \sigma(M)\int_{1-\delta}^{1-\delta+t}Q'\,d\lambda .
+\]
+We divide by $t$ and let $t\to0$. Since $Q'$ is continuous, $\widetilde m(M)=g_1\sigma(M)$, that is, $m=m_1$. Moreover, $\nu_0=0$ on $A_0\setminus C$ and $\nu_0=\mu-\lambda_m$ on $B_0$; so $\nu_0$ is unique as well. Finally, let $U$ be a neighbourhood of a point $N(\omega)$. Then $N^{-1}(U)$ contains a nonempty relatively open subset of $\Omega$, and $m(U)\ge g_1\sigma(N^{-1}(U))>0$ by Lemma~\ref{lem:seg-pairs}(d). So the support of $m$ contains $\cN$.
+
+\emph{Proof of {\rm(a)}.} Suppose that the closure of $\cF$ contains $\cN$, and let $A$ be a closed set that satisfies \eqref{eq:seg} on $\cF$. By Lemma~\ref{lem:seg-closed}(a) it satisfies \eqref{eq:seg} on $\cN$, hence for $m_1$-almost every $(x,z)$. By Lemma~\ref{lem:seg-easy} and \eqref{eq:seg-value}, $\mu(A)\ge b$. Conversely, suppose that $\mu(A)\ge b$ for all closed sets $A$ with \eqref{eq:seg} on $\cF$. Let $\overline\cF$ be the closure of $\cF$ in $C\times K$. By Lemma~\ref{lem:seg-closed}(a), $\overline\cF$ has the same property. By Theorem~\ref{thm:duality} there is a superposition $(\nu_0,m,\theta)$ of needles along $\overline\cF$ with value at most $1-b$. It is also one along $C\times K$. By (c) every neighbourhood of every point of $\cN$ has positive $m$-measure. Since $m$ is carried by the closed set $\overline\cF$, we get $\cN\subset\overline\cF$.
+
+\emph{Proof of {\rm(b)}.} The set $\cF_\gamma$ is closed. By Lemma~\ref{lem:seg-closed}(b) and part (a), $\gamma$ has the property in (b) if and only if $\cN\subset\cF_\gamma$. Since $\supp\gamma\subset\cF_\gamma$, it remains to show that $\cN\cap\cF_\gamma\subset\supp\gamma$. Let $(x_0,z_0)\in\cN\cap\cF_\gamma$. There are $(x_k,y_k)\in\supp\gamma$ and $z_k\in[x_k,y_k]$ with $(x_k,z_k)\to(x_0,z_0)$. Since $x_0\ne z_0$, we may assume that $x_k\ne z_k$ and write $y_k=x_k+\varrho_k(z_k-x_k)$ with $\varrho_k\ge1$. If $\varrho_k$ does not tend to $1$, then there is $\varrho>1$ with $\varrho\le\varrho_k$ for infinitely many $k$. For these $k$ the point $x_k+\varrho(z_k-x_k)$ belongs to $[x_k,y_k]\subset K$. So $x_0+\varrho(z_0-x_0)\in K$, which contradicts Lemma~\ref{lem:seg-pairs}(c). Hence $\varrho_k\to1$ and $y_k\to z_0$, and $(x_0,z_0)\in\supp\gamma$, because $\supp\gamma$ is closed.
+\end{proof}
+
+\begin{remark}[the necessity by an explicit set]\label{rem:seg-direct}
+The ``only if'' part of Theorem~\ref{thm:forced}(a) also has a direct proof, without Theorem~\ref{thm:duality}. Let $(x_0,z_0)=(x_\omega,z_\omega)$ be a pair in $\cN$ that is not in the closure of $\cF$, let $w_0=\Psi(\omega,1-\delta)$, and for $\eps>0$ let $A^\eps=A_0\setminus\{w:|w-w_0|<\eps\}$. We have $h(w_0)=1-\delta$. So for small $\eps$ this is a closed set that contains $C$, and $\mu(A^\eps)<\mu(A_0)=b$, because $w_0$ is a point of the convex set $A_0$, which has interior points. We claim that for small $\eps$ the set $A^\eps$ satisfies \eqref{eq:seg} on $\cF$. Otherwise there are $\eps_k\to0$ and $(x_k,z_k)\in\cF$ for which \eqref{eq:seg} is false with $A^{\eps_k}$ in place of $A$. It is true with $A_0$. So $[x_k,z_k]$ contains a point whose distance from $w_0$ is less than $\eps_k$, and
+\begin{equation}\label{eq:seg-near}
+\mes\bigl([x_k,z_k]\setminus A_0\bigr)\ >\ \delta|x_k-z_k|-2\eps_k .
+\end{equation}
+The set $K\setminus A_0\subset G$ is bounded. Hence $x_k$ and $z_k$ are bounded, and we may assume that $(x_k,z_k)\to(x,z)\in C\times K$. Then $w_0\in[x,z]$, and $x\ne z$ because $w_0\notin C$. By \eqref{eq:seg-chord} and the convexity of $h$, the points of $[x_k,z_k]$ in $A_0$ are the points $(1-r)x_k+rz_k$ with $0\le r\le r_k$, where $r_k\ge1-\delta$, and \eqref{eq:seg-near} gives $r_k\to1-\delta$. Let $1-\delta<r<1$. Then $h((1-r)x_k+rz_k)>1-\delta$ for large $k$. The function $h$ is continuous at $(1-r)x+rz$; in (E$_+$) this is an interior point of $K$ by \eqref{eq:seg-strict}. So $h((1-r)x+rz)\ge1-\delta$, and for $r\to1-\delta$ we get $h(\delta x+(1-\delta)z)\ge1-\delta$. By \eqref{eq:seg-chord} this is an equality, and Lemma~\ref{lem:seg-pairs}(b) shows that $(x,z)\in\cN$. Since $w_0\in[x,z]$ and the needles of $\cN$ are pairwise disjoint, $(x,z)=(x_0,z_0)$. So $(x_0,z_0)$ is in the closure of $\cF$, a contradiction.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:seg-maps}]
+Let $\gamma$ be the plan of $T$. Then \eqref{eq:Igamma} is \eqref{eq:Iae}, so $(x_0,z_0)\in\supp\gamma$ by Theorem~\ref{thm:forced}(b). Hence $\mu_C(\{x\in C:|x-x_0|<\eps,\ |T(x)-z_0|<\eps\})=\gamma(\{|x-x_0|<\eps,\ |y-z_0|<\eps\})>0$. For $\eps=\frac1k$ choose a point $x_k$ in this set. Then $x_k\to x_0$ and $T(x_k)\to z_0$. If $T$ is continuous at $x_0$, then $T(x_0)=z_0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:seg-exist}]
+For $\kappa>0$ take (E$_+$) with the ball $K=\{w:|w-e_n|\le1\}$, where $e_n$ is the last unit vector, with $p=0$, $s=u^\kappa$ and $\ell(w)=w_n$; for $w\in K\setminus\{0\}$ we have $2w_n\ge|w|^2>0$. For $\kappa=0$ take (E$_0$) with the closed unit ball $D\subset\R^{n-1}$, $\psi(y)=|y|^2$ and $a=-\log u$. For $\kappa<0$ take (E$_-$) with the same $D$, $\alpha(y)=2-|y|^2$ and $S=u^\kappa$. In each case $\mu(C)=u$, as we saw in the proof of Lemma~\ref{lem:seg-pairs}. The other statements are Lemma~\ref{lem:seg-pairs}(c) and Theorem~\ref{thm:forced}(b), (c).
+\end{proof}
+
+\subsection{Examples and remarks}\label{sec:seg-examples}
+
+\begin{remark}[closed sets and Borel sets]\label{rem:seg-borel}
+In Theorem~\ref{thm:duality} the equivalence of (i) and (ii) is true for closed families only, and the ``if'' parts of Corollary~\ref{cor:seg-plans} and of Theorem~\ref{thm:forced}(a), (b) are false for Borel sets $A$. (The ``only if'' parts remain true, because every closed set is a Borel set.)
+
+(a) \emph{Families that are not closed.} In Theorem~\ref{thm:forced} let $\Omega_0$ be a countable dense subset of $\Omega$ and $\cF=\{(x_\omega,z_\omega):\omega\in\Omega_0\}$. The closure of $\cF$ contains $\cN$, so $\cF$ is $b$-sufficient. But the Borel set $A=C\cup\bigcup_{\omega\in\Omega_0}[x_\omega,z_\omega]$ satisfies \eqref{eq:seg} on $\cF$, and $\mu(A)=\mu(C)<b$.
+
+(b) \emph{Plans.} Let $\mu$ be the uniform measure on the closed unit disc $K$, $C=sK$ with $0<s<1$, and $\kappa=\frac12$; this is a pair (E$_+$) with $p=0$. Let $O=-O$ be a dense open subset of the unit circle with normalized length $|O|<1$. Put $T(x)=x/s$ if $x\ne0$ and $x/|x|\in O$, and $T(x)=-x/s$ for the other points $x\in C$. Since $O=-O$, $T$ pushes $\mu_C$ forward to $\mu$. If $\omega\in O$ and $0<r<s$, then $T$ is continuous at $r\omega$, so $(r\omega,r\omega/s)$ is in the support of the plan of $T$. We let $r\to s$ and use that $O$ is dense: the support contains $\cN=\{(s\omega,\omega):|\omega|=1\}$. So the plan of $T$ is $b$-sufficient. Now let
+\[
+t_0=\max\{s,\,1-\delta(1+s)\},\qquad B=\{w\in K:|w|>t_0,\ w/|w|\notin O\},\qquad A=K\setminus B .
+\]
+This Borel set satisfies \eqref{eq:seg} for \emph{every} $x\in C$ and all $z\in[x,T(x)]$. Indeed, if $x=0$ or $x/|x|\in O$, then $[x,T(x)]$ does not meet $B$. For the other $x$, either $[x,z]\subset C$, or $z=-rx/|x|$ with $s<r\le|x|/s\le1$. In the second case $|x-z|=|x|+r\ge(1+s)r$. If $\delta(1+s)<1$, then $\mes(B\cap[x,z])\le\max\{r-t_0,0\}\le r-(1-\delta(1+s))r=\delta(1+s)r\le\delta|x-z|$, and if $\delta(1+s)\ge1$, then $\mes(B\cap[x,z])\le r\le\delta|x-z|$. But $t_0<1-\delta(1-s)$, and so
+\[
+\mu(A)=1-(1-|O|)(1-t_0^2)\ <\ (1-\delta(1-s))^2=\varphi_{1/2,\delta}(\mu(C)),
+\]
+if $|O|$ is small enough. For Monge's map the bound is true for Borel sets $A$ (Theorem~\ref{thm:monge}(b)).
+\end{remark}
+
+\begin{proposition}[needles that must cross]\label{prop:seg-cross}
+Let $n=2$, $\kappa=\frac12$ and $\delta\in(0,1)$. There are a closed square $K$ with the uniform probability measure $\mu$, a closed set $C\subset K$ with $0<\mu(C)<1$ and a plan $\gamma$ with the following properties, where $b=\varphi_{1/2,\delta}(\mu(C))$.
+\begin{itemize}
+\item[(a)] There is a superposition of needles along $\cF_\gamma$ with value $1-b$. So $\gamma$ is sufficient for the sharp bound.
+\item[(b)] Let $(\nu_0,m,\theta)$ be any superposition of needles along $\cF_\gamma$ with value at most $1-b$, and let $\mathcal L\subset\cF_\gamma'$ be a set whose complement in $\cF_\gamma'$ is a null set of $m$. Then there are two pairs in $\mathcal L$ whose segments cross.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+\emph{The sets.} Let $c=\frac{1-\delta}2$, $k_1=(1-c)^2+2\delta c$ and $k_2=1-c+\delta c$. Then $k_1-\delta=\delta(1-\delta)+c^2>0$ and $k_2-k_1=c^2>0$. Let $R=\frac3\delta$, $L\ge2R+4$ and $K=[-L,L]^2$. For $0<\ell\le\frac12$ let
+\[
+G_1=(0,\ell)^2,\qquad G_2=(1,2)\times(0,1),\qquad C=K\setminus(G_1\cup G_2),\qquad v_1=\mu(G_1)=\frac{\ell^2}{4L^2},\qquad v_2=\mu(G_2)=\frac1{4L^2} .
+\]
+Then $G=G_1\cup G_2$ has a diameter less than $3=\delta R$. Let $u=\mu(C)=1-v_1-v_2$. A direct computation shows that
+\begin{equation}\label{eq:seg-slackhalf}
+1-\varphi_{1/2,\delta}(u)=\delta(1-u)+\delta(1-\delta)(1-\sqrt u)^2 .
+\end{equation}
+For fixed $L$ and $\ell\to0$ the number $(k_1-\delta)v_1$ tends to $0$, but $\delta(1-\delta)(1-\sqrt u)^2$ does not. For $\ell=\frac12$ we have $v_1=\frac14v_2$ and $(1-\sqrt u)^2\le(1-u)^2<2v_2^2$; so $(k_1-\delta)v_1>\delta(1-\delta)(1-\sqrt u)^2$ if $L$ is large. We fix such an $L$. By continuity there is $\ell\in(0,\frac12)$ with $(k_1-\delta)v_1=\delta(1-\delta)(1-\sqrt u)^2$. By \eqref{eq:seg-slackhalf} this means that
+\begin{equation}\label{eq:seg-tuned}
+k_1v_1+\delta v_2=1-\varphi_{1/2,\delta}(u)=1-b .
+\end{equation}
+
+\emph{The plan.} Let $q=\frac1u-1$. Then $0<q\le1$, $\mu_C=(1+q)\mu|_C$ and $q\mu(C)=\mu(G)$. Let $0<\eta<(1-c)\ell$ and
+\begin{gather*}
+S_1=(-\eta,0)\times(0,c\ell),\qquad S_2=(0,c\ell)\times(-\eta,0),\qquad S_3=(1-\eta,1)\times(0,1),\\
+a_1=(\ell,0),\qquad a_2=(0,\ell),\qquad a_3=(1,0).
+\end{gather*}
+The sets $S_i$ are disjoint subsets of $C$, and since $\ell-\eta>c\ell$, the sets $S_i+a_i$ are disjoint subsets of $G$. Let $F$ be the set of the points of $C$ whose distance from $G$ is at least $R$, and let $N_0=C\setminus(F\cup S_1\cup S_2\cup S_3)$. For $x\in N_0$ let $V(x)=x+(0,R+1)$ if $x_2>0$, and $V(x)=x-(0,R+1)$ if $x_2\le0$. No point of $G$ lies above a point $x\in C$ with $x_2>0$, and $G\subset\{0<x_2<1\}$. So $[x,V(x)]\subset C$ and $V(x)\in F$ for $x\in N_0$. The map $V$ is injective and preserves the area. Hence the image $\zeta$ of $q\mu|_{N_0}$ under $V$ satisfies $\zeta\le q\mu|_F$. Let $\xi$ be the sum of the images of $q\mu|_{S_i}$ under $x\mapsto x+a_i$, $i=1,2,3$; then $\xi\le q\mu|_G$. Let $\gamma=\gamma_1+\gamma_2+\gamma_3+\gamma_4$, where
+\begin{itemize}
+\item $\gamma_1$ is the image of $\mu|_C-\zeta$ under $x\mapsto(x,x)$, and $\gamma_2$ is the image of $q\mu|_{N_0}$ under $x\mapsto(x,V(x))$,
+\item $\gamma_3$ is the sum of the images of $q\mu|_{S_i}$ under $x\mapsto(x,x+a_i)$, $i=1,2,3$,
+\item $\gamma_4$ is the product of $q\mu|_F+\zeta$ and $\mu|_G-\xi$, divided by the common total mass $\mu(G)-\xi(G)$ of these two measures.
+\end{itemize}
+The first marginal of $\gamma$ is $\mu|_C+q(\mu|_{N_0}+\sum_i\mu|_{S_i}+\mu|_F)=\mu_C$, and the second one is $\mu|_C+\xi+(\mu|_G-\xi)=\mu$. So $\gamma$ is a plan.
+
+\emph{The segments of $\cF_\gamma$.} Let $(x,z)\in\cF_\gamma'$, and suppose that $[x,z]$ meets $G$. We claim that one of the following is true:
+\begin{itemize}
+\item[(A)] $|x-z|\ge R$, and therefore $\mes(G\cap[x,z])\le3=\delta R\le\delta|x-z|$;
+\item[(B$_1$)] $x=(x_1,y)$ and $z=(z_1,y)$ with $x_1\le0<z_1\le\ell$ and $0<y\le c\ell$;
+\item[(B$_2$)] $x=(y,x_2)$ and $z=(y,z_2)$ with $x_2\le0<z_2\le\ell$ and $0<y\le c\ell$;
+\item[(B$_3$)] $x=(x_1,y)$ and $z=(z_1,y)$ with $1-\eta\le x_1\le1<z_1\le2$ and $0<y<1$.
+\end{itemize}
+Indeed, $\cF_\gamma$ is the union of the four closed families $\cF_{\gamma_i}$, defined in the same way. The pairs in $\cF_{\gamma_1}$ have $x=z$. The segments of the pairs in $\cF_{\gamma_2}$ are limits of segments in the closed set $C$, so they do not meet $G$. If $(x,z)\in\cF_{\gamma_4}$, then $x$ is in the closed set $F$, and (A) follows. The pairs in $\cF_{\gamma_3}$ are the pairs $(x,x+ta_i)$ with $x\in\overline{S_i}$ and $0\le t\le1$; if the segment meets $G$, this is (B$_i$).
+
+\emph{Proof of {\rm(a)}.} The pairs $((0,y),(\ell,y))$ and $((y,0),(y,\ell))$ with $0<y<c\ell$ and $((1,y),(2,y))$ with $0<y<1$ belong to $\cF_\gamma$. On these three sets of needles let $m$ be multiples of $dy$ such that the three parts of $\lambda_m$ are $\mu$ on $(0,\ell)\times(0,c\ell)$, $\mu$ on $(0,c\ell)\times(0,\ell)$ and $\mu$ on $G_2$. Their masses are $cv_1$, $cv_1$ and $v_2$. Let $\theta=\frac12$ on $(0,c\ell)^2$, where $\lambda_m=2\mu$, let $\theta=1$ on the rest of $G$, and let $\nu_0$ be the restriction of $\mu$ to $[c\ell,\ell)^2$. This is a superposition of needles along $\cF_\gamma$, and by \eqref{eq:seg-tuned} its value is $(1-c)^2v_1+\delta(2cv_1+v_2)=k_1v_1+\delta v_2=1-b$. By Corollary~\ref{cor:seg-plans}, $\gamma$ is $b$-sufficient.
+
+\emph{Proof of {\rm(b)}.} Suppose that no two segments of pairs in $\mathcal L$ cross. If $(x,z)$ is a pair (B$_1$) at the height $y$ with $z_1>c\ell$ and $(x',z')$ is a pair (B$_2$) with the first coordinate $y'$ and $z_2'>c\ell$, then the segments $[x,z]$ and $[x',z']$ cross at the point $(y',y)$. So $\mathcal L$ cannot contain pairs of both kinds. By symmetry we may assume that $z_2\le c\ell$ for all pairs (B$_2$) in $\mathcal L$. Let $\beta=1$ on $(0,\ell)\times(c\ell,\ell)$ and $\beta=\delta$ on the rest of $G$. For every $(x,z)\in\mathcal L$ we have $\int_{[x,z]}\beta\,d\mes\le\delta|x-z|$: this is clear if (A) is true or if $[x,z]$ does not meet $G$, and for the other pairs in $\mathcal L$ we have $\beta\le\delta$ on $[x,z]$. So Lemma~\ref{lem:seg-easy} gives $\int_G\beta\,d\mu\le1-b$. But $\int_G\beta\,d\mu=(1-c+\delta c)v_1+\delta v_2=k_2v_1+\delta v_2>k_1v_1+\delta v_2=1-b$. This is a contradiction. (If $\mathcal L$ contains no pair (B$_1$) with $z_1>c\ell$, we use the density that is $1$ on $(c\ell,\ell)\times(0,\ell)$ and $\delta$ on the rest of $G$.)
+\end{proof}
+
+This is the reason why we do not call the superpositions of Theorem~\ref{thm:duality} decompositions into needles. The crossing is forced by the plan $\gamma$ and not by the pair $(\mu,C)$: for the same pair the plan of Monge's map is sufficient as well, and its needles do not cross.
+
+\begin{proposition}[plans without extremal needles]\label{prop:seg-rotation}
+Let $\mu$ be the uniform probability measure on the closed unit disc $K$ in $\R^2=\mathbb C$, $0<s<1$, $C=sK$ and $\kappa=\frac12$. For $0<\eta<\arccos s$ let $T_\eta(x)=e^{i\eta}x/s$. The support of the plan of $T_\eta$ contains no pair of $\cN$. The infimum of $\mu(A)$ over all closed sets $A$ that satisfy \eqref{eq:seg} for all $x\in C$ and all $z\in[x,T_\eta(x)]$ is
+\[
+\bigl|\delta s+(1-\delta)e^{i\eta}\bigr|^2=\varphi_{1/2,\delta}(\mu(C))-2\delta(1-\delta)s\,(1-\cos\eta),
+\]
+and this tends to the sharp bound $\varphi_{1/2,\delta}(\mu(C))$ as $\eta\to0$.
+\end{proposition}
+
+\begin{proof}
+Since $T_\eta$ is continuous and $C$ is compact, the support of its plan is the graph of $T_\eta$ on $C$, and $|T_\eta(s\omega)-\omega|=|e^{i\eta}-1|>0$ for $|\omega|=1$. Let $\varpi(t)=|(1-t)s+te^{i\eta}|^2$ for $0\le t\le1$. Then $\varpi'(0)=2s(\cos\eta-s)>0$ and $\varpi''=2|e^{i\eta}-s|^2>0$. So $\varpi$ and $\varpi'$ increase on $[0,1]$, $\varpi(0)=s^2$ and $\varpi(1)=1$.
+
+Let $A_1=\{w\in K:|w|^2\le\varpi(1-\delta)\}$. This is a closed set that contains $C$. For $x\in C$ we have $|x+t(T_\eta(x)-x)|^2=(|x|/s)^2\varpi(t)$, and this is at most $\varpi(1-\delta)$ for $0\le t\le1-\delta$. So for $z=x+t(T_\eta(x)-x)$ we get $\mes(A_1\cap[x,z])\ge\min\{t,1-\delta\}\,|T_\eta(x)-x|\ge(1-\delta)|x-z|$, which is \eqref{eq:seg}. Hence the infimum is at most $\mu(A_1)=\varpi(1-\delta)$.
+
+Conversely, consider the needles from $se^{i\alpha}$ to $e^{i(\alpha+\eta)}=T_\eta(se^{i\alpha})$, $0\le\alpha<2\pi$. The map $(\alpha,t)\mapsto e^{i\alpha}((1-t)s+te^{i\eta})$ is a bijection of $[0,2\pi)\times(0,1]$ onto $G$. In polar coordinates $\mu$ is $\frac1{2\pi}$ times the product of the measure of the angle and of the differential of $|w|^2$; so in the coordinates $(\alpha,t)$ the measure $\mu|_G$ is $\frac1{2\pi}\varpi'(t)\,d\alpha\,dt$. As in \eqref{eq:seg-value}, with $\varpi'$ in place of $Q'$, there is a superposition of these needles with the value $\int_{1-\delta}^1\varpi'(t)\,dt=1-\varpi(1-\delta)$. By Lemma~\ref{lem:seg-easy}, $\mu(A)\ge\varpi(1-\delta)$ for all sets $A$ in question. Finally $\varpi(1-\delta)=|\delta s+(1-\delta)e^{i\eta}|^2=(\delta s+1-\delta)^2-2\delta(1-\delta)s(1-\cos\eta)$, and $\varphi_{1/2,\delta}(s^2)=(\delta s+1-\delta)^2$.
+\end{proof}
+
+For $\kappa<\frac12$ we have $\varphi_{\kappa,\delta}(\mu(C))<\varphi_{1/2,\delta}(\mu(C))$. So for small $\eta$ the map $T_\eta$ is sufficient for the sharp bound of the smaller exponent $\kappa$, for example of the log-concave inequality, although its segments are not contained in transport rays of Monge's map.
+
+\begin{remark}[strict convexity is needed]\label{rem:seg-flat}
+Let $n=2$ and take $\psi=0$ and $D=[-1,1]$ in (E$_0$), that is, $K=[-1,1]\times(-\infty,0]$, $d\mu=\frac12e^t\,dy\,dt$ and $C=\{t\le-a\}$. Then $u=e^{-a}$, and $A_0=\{t\le-\delta a\}$ is again a case of equality. For small $\eps>0$ and $\zeta(v)=1-v^2$ consider the needles from $(v-(1-\delta)\eps\zeta(v),-a)$ to $(v+\delta\eps\zeta(v),0)$, $-1\le v\le1$. For $|v|<1$ they are not parallel to the $t$-axis. The point with the parameter $\lambda\in[0,1]$ on the needle of $v$ is $(v+(\lambda-1+\delta)\eps\zeta(v),-(1-\lambda)a)$. In the coordinates $(v,\lambda)$ the measure $\mu|_G$ has the density
+\[
+\tfrac12\,g(v,\lambda),\qquad g(v,\lambda)=g_1\,e^{a(\lambda-1+\delta)}\bigl(1+(\lambda-1+\delta)\,\eps\,\zeta'(v)\bigr),\qquad g_1=a\,e^{-\delta a}.
+\]
+If $2\eps(1+a)<a$, then $g$ increases in $\lambda$, and $g(v,1-\delta)=g_1$. As in the proof of Theorem~\ref{thm:forced}, the measure $\frac12g_1\,dv$ on these needles, $\theta=\min\{1,g/g_1\}$ and the rest $\frac12\max\{g-g_1,0\}\,dv\,d\lambda$ form a superposition of needles with the value $\mu(\{t>-\delta a\})=1-e^{-\delta a}=1-\varphi_{0,\delta}(u)$. So this compact family of needles is sufficient for the sharp bound, although it contains no extremal needle except those with $v=\pm1$. Theorem~\ref{thm:forced}(a) and the uniqueness in (c) are false for this pair.
+\end{remark}
+
+\begin{remark}[the extremal pairs do not distinguish the classical maps]\label{rem:seg-samemap}
+Let $T_0(w)=p+(w-p)/s$ in (E$_+$), $T_0(y,t)=(y,t+a)$ in (E$_0$) and $T_0(w)=w/S$ in (E$_-$). By the homogeneity of the density (in (E$_0$), by the behaviour of $e^t$ under translations) $T_0$ pushes $\mu_C$ forward to $\mu$, and $T_0(x)=z$ for $(x,z)\in\cN$. Each of these maps is triangular with increasing components, and it is the gradient of a convex function. So it is the Knothe map and the Brenier map from $\mu_C$ to $\mu$. It is also Monge's map. Indeed, the function $\widetilde u(w)=-|w-p|$, $\widetilde u(y,t)=-t$, respectively $\widetilde u(w)=|w|$ is $1$-Lipschitz, $|x-T_0(x)|=\widetilde u(x)-\widetilde u(T_0(x))$ for $x\in C$, and $T_0$ is nondecreasing on the transport rays of $\widetilde u$, which are the intersections of $K$ with the rays from $p$, with the lines parallel to the last coordinate axis, and with the rays from $0$. Now use Proposition~\ref{prop:monge-unique}(b). The plan of $T_0$ contains $\cN$ in its support, so it is sufficient for the sharp bound.
+\end{remark}
+
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
-\begin{thebibliography}{Bob03}
+\begin{thebibliography}{AHKM}
+
+\bibitem[AHKM]{AHKM} R.~Aharoni, R.~Holzman, M.~Krivelevich and R.~Meshulam, \emph{Fractional planks}, Discrete Comput. Geom. \textbf{27} (2002), no.~4, 585--602.
 
 \bibitem[Amb]{Amb} L.~Ambrosio, \emph{Lecture notes on optimal transport problems}, in: Mathematical Aspects of Evolving Interfaces, Lecture Notes in Math. \textbf{1812}, Springer, Berlin, 2003, 1--52.
+
+\bibitem[AS]{AS} S.~Artstein-Avidan and B.~A.~Slomka, \emph{On weighted covering numbers and the Levi--Hadwiger conjecture}, Israel J. Math. \textbf{209} (2015), no.~1, 125--155; arXiv:1310.7892.
 
 \bibitem[BM]{BM} S.~G.~Bobkov and J.~Melbourne, \emph{Hyperbolic measures on infinite dimensional spaces}, Probab. Surv. \textbf{13} (2016), 57--88; arXiv:1405.2961.
 
@@ -1481,6 +1941,8 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[Fra]{Fra} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090; arXiv:0807.0080.
 
+\bibitem[Kel]{Kel} H.~G.~Kellerer, \emph{Duality theorems for marginal problems}, Z. Wahrsch. Verw. Gebiete \textbf{67} (1984), no.~4, 399--432.
+
 \bibitem[Kla]{Kla} B.~Klartag, \emph{Needle decompositions in Riemannian geometry}, Mem. Amer. Math. Soc. \textbf{249} (2017), no.~1180; arXiv:1408.6322. The numbers of theorems, lemmas and definitions refer to the arXiv version; \S5.3, (2) refers to the published version (the inequality is not in the arXiv version).
 
 \bibitem[Kno]{Kno} H.~Knothe, \emph{Contributions to the theory of convex bodies}, Michigan Math. J. \textbf{4} (1957), 39--52.
@@ -1494,6 +1956,8 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem[Sud]{Sud} V.~N.~Sudakov, \emph{Geometric problems in the theory of infinite-dimensional probability distributions}, Proc. Steklov Inst. Math. \textbf{141} (1979), 1--178.
 
 \bibitem[Tsu]{Tsu} H.~Tsuji, \emph{Dilation type inequalities for strongly-convex sets in weighted Riemannian manifolds}, Anal. Geom. Metr. Spaces \textbf{9} (2021), no.~1, 219--253; arXiv:2104.04705.
+
+\bibitem[Tsu24]{Tsu24} H.~Tsuji, \emph{Analytic aspects of the dilation inequality for symmetric convex sets in Euclidean spaces}, Electron. J. Probab. \textbf{29} (2024), 1--31; arXiv:2305.07268.
 
 \bibitem[TW]{TW} N.~S.~Trudinger and X.-J.~Wang, \emph{On the Monge mass transfer problem}, Calc. Var. Partial Differential Equations \textbf{13} (2001), no.~1, 19--31.
 

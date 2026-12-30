@@ -1,0 +1,18 @@
+s=0.5, angle 0.0: fraction of crossing pairs of segments of the plan = 0.0000
+s=0.5, angle 0.1: fraction of crossing pairs of segments of the plan = 0.0013
+s=0.5, angle 0.7: fraction of crossing pairs of segments of the plan = 0.0190
+kappa=0, s=0.5, delta=0.4, angle 0.7: b = 0.5836, mu(C)^delta = 0.5743
+s=0.5, delta=0.4: phi(mu(C)) = 0.640000
+  angle 0.00: formula b(e) = 0.640000, linear program 1-P(F) = 0.640000, phi-b = -0.000000, min density - (1-delta) for the extremal set = +2.2e-06
+  angle 0.05: formula b(e) = 0.639700, linear program 1-P(F) = 0.639700, phi-b = 0.000300, min density - (1-delta) for the extremal set = +2.2e-06
+  angle 0.10: formula b(e) = 0.638801, linear program 1-P(F) = 0.638802, phi-b = 0.001199, min density - (1-delta) for the extremal set = +2.2e-06
+  angle 0.20: formula b(e) = 0.635216, linear program 1-P(F) = 0.635217, phi-b = 0.004784, min density - (1-delta) for the extremal set = +2.2e-06
+  angle 0.40: formula b(e) = 0.621055, linear program 1-P(F) = 0.621056, phi-b = 0.018945, min density - (1-delta) for the extremal set = +2.2e-06
+  angle 0.70: formula b(e) = 0.583562, linear program 1-P(F) = 0.583564, phi-b = 0.056438, min density - (1-delta) for the extremal set = +2.2e-06
+s=0.7, delta=0.6: phi(mu(C)) = 0.672400
+  angle 0.00: formula b(e) = 0.672400, linear program 1-P(F) = 0.672400, phi-b = -0.000000, min density - (1-delta) for the extremal set = +1.5e-06
+  angle 0.05: formula b(e) = 0.671980, linear program 1-P(F) = 0.671980, phi-b = 0.000420, min density - (1-delta) for the extremal set = +1.5e-06
+  angle 0.10: formula b(e) = 0.670721, linear program 1-P(F) = 0.670722, phi-b = 0.001679, min density - (1-delta) for the extremal set = +1.5e-06
+  angle 0.20: formula b(e) = 0.665702, linear program 1-P(F) = 0.665703, phi-b = 0.006698, min density - (1-delta) for the extremal set = +1.5e-06
+  angle 0.40: formula b(e) = 0.645876, linear program 1-P(F) = 0.645877, phi-b = 0.026524, min density - (1-delta) for the extremal set = +1.5e-06
+  angle 0.70: formula b(e) = 0.593387, linear program 1-P(F) = 0.593389, phi-b = 0.079013, min density - (1-delta) for the extremal set = +1.5e-06

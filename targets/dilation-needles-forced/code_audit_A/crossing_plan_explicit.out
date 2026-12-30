@@ -1,0 +1,8 @@
+l=0.011183, v1=7.8169e-08, v2=6.2500e-04, mu(C)=0.99937492
+value of the plan w1 v1+delta v2 = 3.125635122929e-04, 1-phi(mu(C)) = 3.125635122929e-04
+pairwise disjoint needles: value >= wd v1 + delta v2 = 3.125683978539e-04 (larger by 4.89e-09)
+D=4.472, shift D'=10.944, largest coordinate after the shift 17.42 < L=20.0: True
+excess density ratio q=6.255e-04 (<=1), strips of width 1.12e-03 are sent to strips of width 6.99e-07
+int beta dmu = 3.125635122929e-04
+vertical shifts: 160787 pairs, end points closer than D to G: 0, sample points inside G: 0
+max of (average of beta over [x,z]) - delta: {'far pairs': -0.399, 'horizontal pieces in G1': -0.000125, 'vertical pieces in G1': -0.000125} (discretisation error of the averages <= 1e-3); G2: beta=delta, exact

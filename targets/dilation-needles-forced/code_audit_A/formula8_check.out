@@ -1,0 +1,4 @@
+(E+) p centre, kappa=1/2             mu(G): 0.75000 / 0.75000;  test sets: 0.37499 / 0.37500, 0.11015 / 0.11016;  max difference 1.4e-05
+(E+) p on the boundary, kappa=1/3    mu(G): 0.87501 / 0.87500;  test sets: 0.43330 / 0.43330, 0.27136 / 0.27137;  max difference 1.4e-05
+(E0) psi=w^2                         mu(G): 0.63211 / 0.63212;  test sets: 0.30691 / 0.30697, 0.07572 / 0.07567;  max difference 5.6e-05
+(E-) alpha=2-v^2, kappa=-1           mu(G): 0.49997 / 0.50000;  test sets: 0.29489 / 0.29491, 0.00246 / 0.00246;  max difference 3.2e-05

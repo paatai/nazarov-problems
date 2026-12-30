@@ -41,7 +41,10 @@ initial pieces of the segments of one transference plan: in \emph{dimension one}
 $n\ge2$ from Monge's map for the cost $|x-y|$ (Theorem~\ref{t:three}). So in the literal sense the question has a positive answer in every dimension. But for
 $n\ge2$ the proof decomposes $\mu$ into the transport rays of this map, which are the needles of Klartag; so it is also a localization argument, and the source
 contrasts transference plans with localization. We therefore count this as a partial result. For the Knothe map and the Brenier map the same information does not
-suffice (Theorem~\ref{t:two}). Open for $n\ge2$: a proof by a transference plan that does not decompose the measure into needles. See Section~\ref{sec:own}.
+suffice (Theorem~\ref{t:two}). A criterion is known for the families of segments whose information suffices: they must carry a superposition of needles, which may cross
+(Theorem~\ref{t:dual}); in strictly convex extremal cases the needles of the localization method are forced (Theorem~\ref{t:forced}). This is a statement about the information
+and not about proofs. Open for $n\ge2$: a proof by a transference plan that does not use a decomposition of the measure into needles, or a theorem that excludes such a proof. See
+Section~\ref{sec:own}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -203,6 +206,59 @@ proof.} Each gap $(a,b)$ of $C$ is split at the point $T(a)=T(b)$ if this point 
 information and the decomposition, but the estimates use a second map. For $\kappa=0$ an estimate of the Jacobian along $T$, as in \cite{Bob07}, cannot give the sharp form, even if the time may
 depend on the point, with locally bounded variation (an example with one gap, certified by interval arithmetic). Theorem~\ref{t:one} is new as far as we can tell.
 
+\subsection*{Which segments suffice: a duality, and forced needles}
+Now let $K\subset\R^n$ be a closed convex set, $\mu$ a Borel probability measure on $K$, $C\subset K$ closed, $0<\mu(C)<1$ and $G=K\setminus C$. For a set $A$ with $C\subset A\subset K$ and for
+$x\in C$, $z\in K$ consider the condition
+\begin{equation}\label{e:seg}
+\operatorname{mes}(A\cap[x,z])\ \ge\ (1-\delta)\,|x-z| .
+\end{equation}
+A family of segments that start in $C$ is given by a set $\mathcal F\subset C\times K$ of pairs $(x,z)$. A \emph{superposition of needles} along $\mathcal F$ consists of a finite measure $\nu_0\ge0$ on
+$G$, a finite measure $m\ge0$ on the pairs in $\mathcal F$ with $x\ne z$ and a Borel function $\theta\colon G\to[0,1]$ such that $\mu$ on $G$ is the sum of $\nu_0$ and of the measures
+$\theta(w)\,|x-z|^{-1}\operatorname{mes}(dw)$ on the segments $[x,z]$, integrated over $m$. Its \emph{value} is $\nu_0(G)+\delta\,m(\mathcal F)$. These needles are not those of
+Theorem~\ref{t:three}: they may cross, and nothing is required of them except the bound $\theta\le1$.
+
+\begin{theorem}\label{t:dual}
+Let $\mathcal F\subset C\times K$ be closed and $0<b\le1$. Condition \eqref{e:seg} for all $(x,z)\in\mathcal F$ implies $\mu(A)\ge b$ for all closed sets $A$ --- equivalently, for all Borel sets $A$ --- if
+and only if there is a superposition of needles along $\mathcal F$ with value at most $1-b$.
+\end{theorem}
+Here $\mu$ need not be $\kappa$-concave. For a transference plan the theorem applies to closed sets $A$, with the closure of the family of all pairs $(x,z)$ such that $z\in[x,y]$ for some $(x,y)$ in the
+support of the plan. \emph{Idea of the proof.} ``If'': integrate \eqref{e:seg} over the needles. ``Only if'': let the set $K\setminus A$ be replaced by a density $\beta\colon G\to[0,1]$ whose averages on
+the segments of $\mathcal F$ are at most $\delta$. The largest integral of such a density is, by the Hahn--Banach theorem, the smallest value of a superposition of needles. And a density can be replaced by
+a set of the form $\{w:0<\operatorname{frac}(|w|^2/\varepsilon+\tau)<\beta(w)\}$, where $\operatorname{frac}$ is the fractional part: for small $\varepsilon$ this set has almost the same average as $\beta$ on all
+segments at the same time, because $|w|^2$ is on every segment a quadratic polynomial of the arc length with leading coefficient one.
+
+\begin{theorem}\label{t:forced}
+Let $n\ge2$, $-\infty<\kappa\le\frac1n$ and $\delta\in(0,1)$, and let $(\mu,C)$ be one of the following strictly convex pairs; $D\subset\R^{n-1}$ is a convex body and $c$ the normalizing constant.
+\begin{itemize}
+\item[$\kappa>0$:] $K$ is a convex body whose boundary contains no segment, $p\in K$ and $C=p+s(K-p)$ with $0<s<1$. If $\kappa=\frac1n$, then $\mu$ is uniform on $K$; if $\kappa<\frac1n$, then
+$p\in\partial K$, and $\mu$ has the density $c\,\ell(w-p)^{1/\kappa-n}$ with a linear functional $\ell$ that is positive on $(K-p)\setminus\{0\}$.
+\item[$\kappa=0$:] $K=\{(y,t):y\in D,\ t\le-\psi(y)\}$ with $\psi$ continuous and strictly convex, $\mu$ has the density $c\,e^t$, and $C=\{(y,t):y\in D,\ t\le-\psi(y)-a\}$ with $a>0$.
+\item[$\kappa<0$:] $K=\{(ty,t):y\in D,\ t\ge1/\alpha(y)\}$ with $\alpha>0$ continuous and strictly concave, $\mu$ has the density $c\,t^{1/\kappa-n}$, and $C=SK$ with $S>1$.
+\end{itemize}
+Then $\mu$ is $\kappa$-concave, and there is a closed set $A$ with \eqref{e:seg} for all $(x,z)\in C\times K$ and $\mu(A)=\varphi(\mu(C))$. The set $K\setminus C$ is covered by pairwise disjoint segments, the
+\emph{extremal needles}, which start in $C$ and lie on the rays from $p$, on the lines parallel to the $t$-axis, and on the rays from $0$, respectively. We identify a needle $[x,z]$ with the pair $(x,z)$.
+\begin{itemize}
+\item[(a)] Condition \eqref{e:seg} on a family $\mathcal F$ implies $\mu(A)\ge\varphi(\mu(C))$ for all closed sets $A$ if and only if the closure of $\mathcal F$ contains all extremal needles.
+\item[(b)] For a transference plan, \eqref{e:seg} on all initial pieces of almost all its segments implies $\mu(A)\ge\varphi(\mu(C))$ for all closed sets $A$ if and only if the support of the plan contains all
+extremal needles.
+\item[(c)] There is one and only one superposition of needles (that is, one pair $\nu_0$, $m$) with value at most $1-\varphi(\mu(C))$, and $m$ is carried by the extremal needles.
+\end{itemize}
+\end{theorem}
+Such pairs exist for all $n\ge2$, $\kappa\le\frac1n$ and all values of $\mu(C)$ in $(0,1)$; for $\kappa=\frac1n$ take a ball and a smaller concentric ball. \emph{Idea of the proof.} There is a convex function $h$
+on $K$ with $h=0$ on the common boundary of $C$ and $K\setminus C$ that grows linearly to $1$ along every extremal needle, and $A=\{h\le1-\delta\}$. By convexity \eqref{e:seg} holds for this set, and equality
+in \eqref{e:seg} is possible only for the extremal needles; here the strict convexity is used. In a superposition with the smallest value all inequalities are equalities, so $m$ is carried by the extremal
+needles, and it is determined by the density of $\mu$ on the set $\{h=1-\delta\}$. This is (c), and with Theorem~\ref{t:dual} it gives (a) and (b).
+
+\emph{What these theorems do not say.} They are about the information on $A$ that suffices, and not about the way in which a proof uses it. If the information of a plan suffices for closed sets $A$, then its
+segments carry, up to closure, a superposition of needles, and this gives a second proof. It does not follow that the first proof used needles. In particular Theorems~\ref{t:dual} and~\ref{t:forced} do not
+exclude a proof that never mentions needles. Since $A_\delta\supset C$ is condition \eqref{e:seg} on $C\times K$, every proof of (1.5), by whatever method, shows that superpositions of needles with the right
+value exist. Further limits: for some sufficient plans the needles must cross (an example with the uniform measure on a square); on a disc there are plans without any extremal needle whose segments give
+bounds that tend to the sharp one; without strict convexity the needles are not forced; in the pairs of Theorem~\ref{t:forced} the Knothe map, the Brenier map and Monge's map are the same map. For plans, and for
+families that are not closed, the ``if'' parts are false for Borel sets $A$.
+
+\emph{Checks and novelty.} Both theorems were proved twice, independently; the extension of Theorem~\ref{t:dual} to measures without a density was found by the first checker, and the example with crossing needles and
+the example on the disc have one check besides that of the writer. Dualities between fractional packings and coverings are well known: Kellerer \cite{Kel84}, Aharoni, Holzman, Krivelevich and
+Meshulam \cite[\S2]{AHKM02}, Artstein-Avidan and Slomka \cite[Theorem~1.3]{AAS15}. New as far as we can tell are the statements for the dilation inequality.
 \subsection*{Further results}
 \begin{itemize}
 \item[(a)] \emph{Another proof of} (1.5) \emph{for $n=1$.} It uses one increasing map for each side of each gap of a closed set that contains $A_\delta$ and lies in $A$ up to a null set; the map goes from $\nu_\kappa$ to $\mu$ or to the
@@ -223,21 +279,28 @@ Brenier maps of product measures; and the fact that for every increasing $C^2$ m
 \end{itemize}
 
 \subsection*{What remains open}
-A proof of (1.5) for $n\ge2$ by a transference plan that does not decompose the measure into needles, for example by a map from a model measure to $\mu$ as in (a). We do not know whether the Knothe map or the
-Brenier map suffices if one also uses the density of $A$ on other segments through the points of $C$.
+A proof of (1.5) for $n\ge2$ by a transference plan that does not use a decomposition of the measure into needles, for example by a map from a model measure to $\mu$ as in (a) of the further results, or a theorem
+that excludes such a proof. Theorems~\ref{t:dual} and~\ref{t:forced} are neither of the two: they show that the segments of every sufficient plan carry needles that prove the bound for closed sets $A$, but not that every
+proof has to use them. We do not know whether the Knothe map or the Brenier map suffices if one also uses the density of $A$ on other segments through the points of $C$; Theorem~\ref{t:dual} is a criterion for the
+enlarged family, but it does not say which segments have to be added.
 
 \medskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-\medskip\noindent Audit records: \texttt{targets/dilation-needle-plan/AUDIT.md} (Theorem~\ref{t:three} and the uniqueness; the complete proofs are in the same folder),\\
+\medskip\noindent Audit records: \texttt{targets/dilation-needles-forced/AUDIT.md} (Theorems~\ref{t:dual} and~\ref{t:forced}),\\
+\texttt{targets/dilation-needle-plan/AUDIT.md} (Theorem~\ref{t:three} and the uniqueness; the complete proofs are in the same folder),\\
 \texttt{targets/dilation-transport-2/AUDIT.md} (Theorem~\ref{t:two}),\\
 \texttt{targets/dilation-transport/AUDIT.md} (Theorem~\ref{t:one} and the further results),\\
 \texttt{paper/dilation-transport/SECOND\_CHECK\_problem\_11\_3.md} (item (b)).\\
 Paper: Curated by Paata Ivanisvili, \emph{A transport proof of the one-dimensional sharp dilation inequality and an obstruction for
-transference plans} (\texttt{paper/dilation-transport/main.pdf}, version~4, 37~pp.; paper final, passed two independent paper audits). It contains all results of this section and their proofs;
-Theorem~\ref{t:three} and the uniqueness are Theorem~1.7 and Proposition~11.5 there.
+transference plans} (\texttt{paper/dilation-transport/main.pdf}, version~5, 49~pp.). It contains all results of this section and their proofs;
+Theorem~\ref{t:three} and the uniqueness are Theorem~1.7 and Proposition~11.5 there, and Theorems~\ref{t:dual} and~\ref{t:forced} are Theorems~13.1 and~13.4. Version~4 (37~pp., without Section~13) passed two
+independent paper audits; the paper audit of the new Section~13 is pending.
 
-\begin{thebibliography}{CFM02}
+\begin{thebibliography}{AHKM02}
+\bibitem[AAS15]{AAS15} S.~Artstein-Avidan, B.~A.~Slomka, \emph{On weighted covering numbers and the Levi--Hadwiger conjecture}, Israel J. Math. \textbf{209} (2015), no.~1, 125--155,
+DOI 10.1007/s11856-015-1213-5; arXiv:1310.7892.
+\bibitem[AHKM02]{AHKM02} R.~Aharoni, R.~Holzman, M.~Krivelevich, R.~Meshulam, \emph{Fractional planks}, Discrete Comput. Geom. \textbf{27} (2002), no.~4, 585--602, DOI 10.1007/s00454-001-0088-x.
 \bibitem[Amb03]{Amb03} L.~Ambrosio, \emph{Lecture notes on optimal transport problems}, in: Mathematical Aspects of Evolving Interfaces, Lecture Notes in Math. \textbf{1812}, Springer, Berlin, 2003,
 1--52, DOI 10.1007/978-3-540-39189-0\_1.
 \bibitem[BN07]{BN07} S.~G.~Bobkov, F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of
@@ -262,6 +325,7 @@ DOI 10.1090/memo/0653.
 81--113, DOI 10.1007/s005260100119.
 \bibitem[Fra09]{Fra09} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets
 and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090, DOI 10.1214/EJP.v14-695.
+\bibitem[Kel84]{Kel84} H.~G.~Kellerer, \emph{Duality theorems for marginal problems}, Z. Wahrsch. Verw. Gebiete \textbf{67} (1984), no.~4, 399--432, DOI 10.1007/BF00532047.
 \bibitem[Kla17]{Kla17} B.~Klartag, \emph{Needle decompositions in Riemannian geometry}, Mem. Amer. Math. Soc.
 \textbf{249} (2017), no.~1180, DOI 10.1090/memo/1180; arXiv:1408.6322.
 \bibitem[Kno57]{Kno57} H.~Knothe, \emph{Contributions to the theory of convex bodies}, Michigan Math. J. \textbf{4}

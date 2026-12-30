@@ -1,0 +1,5 @@
+disc, s=0.5, delta=0.4, grid 36x10: phi(mu(C)) = 0.640000
+full family:            1-P = 0.640000, 1-dual = 0.640000, part of m on the radial needles = 1.000000
+without one needle:     1-P = 0.639169 < phi, 1-dual = 0.639169
+without three needles:  1-P = 0.638784 < phi, 1-dual = 0.638784
+only chords rotated by 10 degrees: 1-P = 0.636371, exact value for the continuous family = 0.636354

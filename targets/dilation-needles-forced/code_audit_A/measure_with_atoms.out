@@ -1,0 +1,5 @@
+delta=0.36: (atoms + W_ac) - P(eta) for eta=1e-2, 1e-3, 1e-5: 2.97e-04, 5.15e-05, 5.15e-07
+delta=0.56: (atoms + W_ac) - P(eta) for eta=1e-2, 1e-3, 1e-5: 2.08e-05, -1.11e-16, -1.11e-16
+delta=0.57: (atoms + W_ac) - P(eta) for eta=1e-2, 1e-3, 1e-5: 2.09e-04, 2.09e-05, 2.09e-07
+delta=0.60: (atoms + W_ac) - P(eta) for eta=1e-2, 1e-3, 1e-5: 9.50e-05, 9.50e-06, 9.50e-08
+largest gap for eta=1e-5 in 12 random instances: 6.1e-07

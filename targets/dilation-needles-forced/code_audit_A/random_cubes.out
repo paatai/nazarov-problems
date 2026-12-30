@@ -1,0 +1,5 @@
+beta: a=0.62, slope L=2.7777, int beta dmu = 0.34920, eps=0.5
+h=0.02000: mu(B) = 0.22823 (int beta - eps = -0.15080); largest density of B on a segment from C = 0.5600 (delta = 0.4); (1-eps/2)*delta = 0.300
+h=0.00500: mu(B) = 0.25251 (int beta - eps = -0.15080); largest density of B on a segment from C = 0.4469 (delta = 0.4); (1-eps/2)*delta = 0.300
+h=0.00125: mu(B) = 0.25940 (int beta - eps = -0.15080); largest density of B on a segment from C = 0.3581 (delta = 0.4); (1-eps/2)*delta = 0.300
+h=0.00031: mu(B) = 0.26130 (int beta - eps = -0.15080); largest density of B on a segment from C = 0.3333 (delta = 0.4); (1-eps/2)*delta = 0.300

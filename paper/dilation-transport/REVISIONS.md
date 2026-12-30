@@ -338,3 +338,32 @@ Input: `main.tex` md5 612149d660355a602bbb15f22b837a21 (37 pp.), `AUDIT_v4_1.md`
 **Optional changes that were not made** (first auditor): deleting Remark 8.12; the new Remark 11.8 on weighted manifolds (`code_audit_v4_1/optional_manifolds.diff`), because it has one check only.
 
 **Sheet N105:** the sentence on the paper names version 4; "up to null sets" is added to the sentence on monotone maps (F2).
+
+## Version 5 (29 December 2026, PT): which segments suffice
+
+Curated by Paata Ivanisvili. Input: version 4 (`main.tex` md5 ed7e60a7cc77145d660262e88ac3e284, 37 pp.) and `targets/dilation-needles-forced/` (`constructor_A.md` md5 8c08cbb1df79e2a5e71480e417b9ae20, `audit_hostile_A.md` md5 f27fafa1247b9d47555f24d6343e6258, `blind_reconstruction_A.md` md5 ca23b62ac03ec97e8589ef9e0642b060). Result: 49 pp., md5 in `STATUS.md`. Status: draft, paper audit of the new parts pending.
+
+**New: Section 13** (pp. 37–48), after the open problems, so that all old numbers stay. Contents: `STATUS.md`. The proofs are complete, with the fixes F1–F6 of the hostile audit built in (table in `targets/dilation-needles-forced/AUDIT.md`).
+
+**Changed places**
+
+| Place | Before | Now |
+|---|---|---|
+| Abstract | "A proof without needles remains open." | the duality for closed families of segments, the forced needles in the strictly convex extremal cases, and: "This does not exclude a proof that never mentions needles; whether there is one for n ≥ 2 remains open." To keep the length below 1920 characters these clauses were shortened or left out: the words on smoothness and moments for Monge's map, the remark that one plan suffices in every dimension, the class of Knothe maps in the plane, the words "for any κ-concave measure with a density" |
+| Section 1.6, end | last sentence: a proof without needles remains open | new paragraph "Which segments suffice?"; it says what Theorems 13.1 and 13.4 show, that they are about the information and not about proofs, and what stays open |
+| Section 1.8 | – | one sentence on Section 13 |
+| Section 1.9 | – | paragraph "Which segments suffice" (credits), three additions to the list of new results, note on version 5 |
+| Problem 12.1 | – | three sentences: Section 13 does not answer the question; in (a) two sentences: the criterion of Theorem 13.1 and what it does not say |
+| References | – | [AHKM], [AS], [Kel], [Tsu24]; opened on 29 December 2026 (data from Crossref, the publisher's page and arXiv) |
+| Preamble | – | macros \cF, \cN; keywords; date |
+
+**Unchanged:** all other text, all proofs and all numbers of version 4 (157 labels compared). The Acknowledgments sentence is the one of version 4.
+
+**Where the text of Section 13 differs from the audited text**
+
+1. Words: "superposition of needles" in place of "needle decomposition"; γ in place of π for plans, as in Section 11; "needle" is said to have a wider meaning here.
+2. Theorem 13.1 is stated for every Borel probability measure (remark in Section 5 of the audit). The rounding step uses the sets of the blind reconstruction with a random shift; so neither random cubes nor a density are needed.
+3. Theorem 13.4 is proved in the order of the blind reconstruction: (c), then (a), then (b). The direct proof of the necessity is Remark 13.15.
+4. One formula for the three extremal pairs: μ({h ≤ λ}) = M_κ(u,1;1−λ), u = μ(C).
+5. Corollary 1 of the target: the sentence "In particular, … needles which decompose μ" is left out; its content is in Section 13.4(a).
+6. The example E1 is stated for a plan and not for a pair (μ,C): for every pair the plan of Monge's map is sufficient, and its needles do not cross. (F2 of the audit says "for some pairs they must"; "for some sufficient plans" is meant and proved.)
