@@ -50,13 +50,16 @@ New statements in the paper, and who has checked them:
 
 | Statement | Checked by |
 |---|---|
-| exponent 1/4 in place of 1/6 (paper, Theorem 1.2; sheet, "Rates") | integrator only; every exponent less than 1/4 follows from the blind reconstruction as well |
+| exponent 1/4 in place of 1/6 (paper, Theorem 1.2; sheet, "Rates") | integrator, both paper auditors; every exponent less than 1/4 follows from the blind reconstruction as well |
 | all gaps in [1, 2) | hostile auditor (gaps are 1 or 2 − a_k), integrator |
 | one infinite sequence without any constant (paper, Theorem 1.3; sheet, "One sequence") | hostile auditor (remark R2, whose argument is used), integrator |
 | bound C(log m)^{−1/4} for m lattice runs (paper, Theorem 1.2(b)) | hostile auditor with the exponent 1/6 (remark R3), integrator |
 | Questions 9.1 (first part), 9.4(b) for G ≥ 2 and 9.5 of `paper/mps-inequality` are answered | hostile auditor (R3), integrator |
 | the constants in Theorems D and E of the sheet tend to 0 when K → ∞ and κ → 0 | hostile auditor (Section 4), integrator |
-| remark that higher powers of the kernel give every exponent less than 1/3 (paper, after Question 5.1; no proof given, not used) | integrator only |
+| remark that higher powers of the kernel give every exponent less than 1/3 (paper, after Question 5.1; no proof given, not used) | integrator; derived again by both paper auditors |
+| gaps in [1, 1+δ] for every δ > 0, and one sequence whose gaps tend to 1 (paper, Proposition 3.2; sheet, "Gaps close to one"); so Question 9.4(b) of `paper/mps-inequality` has the answer no for every G > 1 | paper auditor 1 (author of the statement and of the proof); a second, independent reader: VALID (`AUDIT_prop_3_2.md` in the folder of the paper) |
+
+Both paper auditors confirmed all rows of this table except the last one, which is new (29 December 2026; `paper/mps-critical-length-counterexample/AUDIT_paper_1.md`, `AUDIT_paper_2.md`).
 
 ## Fixes of the hostile audit and where they are carried out
 
@@ -76,6 +79,6 @@ Known: the question (Nazarov 1995; stated as open in Jaming–Kellay–Saba 2024
 
 ## What stays open
 
-The order of the loss (between c/log N and C(log log N)^{−1/4} for N frequencies); the class of the frequency sets for which the inequality holds at Δ = 1, in particular finitely many cosets of ℤ and sets with all gaps ≤ G < 2; coefficients of modulus one. The blind reader gives a heuristic argument (his Remark 5, not proved) that a modification of his example might give the rate (log log log N/log log N)^{1/2}. `constructor_A2.md` of this target announces a positive result for two cosets; it is not audited and is not used here.
+The order of the loss (between c/log N and C(log log N)^{−1/4} for N frequencies); the class of the frequency sets for which the inequality holds at Δ = 1, in particular finitely many cosets of ℤ; coefficients of modulus one. (Corrected at the merge of the paper audits: a bound for the gaps does not help, see Proposition 3.2 of the paper.) The blind reader gives a heuristic argument (his Remark 5, not proved) that a modification of his example might give the rate (log log log N/log log N)^{1/2}. `constructor_A2.md` of this target announces a positive result for two cosets; it is not audited and is not used here.
 
 All checks were made by automated readers.

@@ -125,3 +125,7 @@ A1 = `AUDIT_paper_1.md` (I1–I6, `code_audit1/fixes.diff`), A2 = `AUDIT_paper_2
 | `code/free_points.py`, `code/cleared_zones.py`, first line | "Evidence for Remark 9.3"; before: "the remark on critical chains (Section 8)" | A1-I6, A2-m4 | A1 |
 
 A2-m5 and the same change of A2-M1 in the other paper: see `paper/mps-inequality/REVISIONS.md`, "Version 4".
+
+## Correction of the note of version 2.1 (29 December 2026, 19:49 PT)
+
+One sentence at the end of Section 1.1. Old: `Question~\ref{q:chains} remains open.` New: `The example does not decide Question~\ref{q:chains}.` Reason: paper audit 2 of `paper/mps-critical-length-counterexample`. No theorem, proof, constant or number changed. `main.tex` md5 `b0e8cc95eb2751d3851d2f370c055c5e`, 23 pages.

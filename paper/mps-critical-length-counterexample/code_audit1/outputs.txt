@@ -1,0 +1,84 @@
+Curated by Paata Ivanisvili
+
+Outputs of the programs of paper audit 1 (run again at the merge, 29 December 2026; evidence only). In the C programs and in exact_lists.py the letter g is the integer r of Proposition 3.2 (period L + r - b); g = 1 is the construction of Section 3.1.
+
+== kernel_lemma.py
+1 ['0.7500', '0.7500', '0.4053'] 0.3163
+2 ['0.5625', '0.4102', '0.3242'] 0.1912
+3 ['0.5278', '0.3796', '0.3035'] 0.2098
+4 ['0.5156', '0.3704', '0.2950'] 0.1972
+5 ['0.5100', '0.3664', '0.2906'] 0.1710
+7 ['0.5051', '0.3630', '0.2864'] 0.1720
+10 ['0.5025', '0.3612', '0.2839'] 0.1613
+16 ['0.5010', '0.3602', '0.2822'] 0.1512
+33 ['0.5002', '0.3597', '0.2813'] 0.1438
+64 ['0.5001', '0.3596', '0.2810'] 0.1397
+100 ['0.5000', '0.3595', '0.2810'] 0.1384
+largest quotients (a),(a2),(b),(c): [0.75, 0.75, 0.40528473456935105, 0.3162809448811962]
+
+== block_lemma.py
+product formula, complex values, max error 8.004174642486508e-11
+odd L (should be large): 12.34025092552205
+largest int|u|^2/(4n), int|v|/bound, max of |E''|-bound(2.3): [0.39490430250682396, 0.052885441382333205, -0.0031431158184920733] [(2, 1, 0.1), (4096, 100, 0.5)]
+direct sum: int|h| 1.273240 (quadrature 1.273240), int|h|^2 2.000000 (2.000000) (2, 1, 0.5)
+direct sum: int|h| 0.784024 (quadrature 0.784024), int|h|^2 2.136738 (2.136738) (4, 3, 0.3)
+direct sum: int|h| 0.865754 (quadrature 0.865754), int|h|^2 8.014916 (8.014922) (16, 7, 0.1)
+direct sum: int|h| 1.044443 (quadrature 1.044443), int|h|^2 20.848160 (20.848160) (32, 12, 0.25)
+
+== block_lemma_general_period.c
+largest quotients: u 0.3949 at L=2 n=1 b=0.1 g=1 ; v 0.0547 at L=16384 n=100 b=0.5 g=1 ; max of |E''|-bound: -7.87e-03
+
+== uniform_in_k.c
+alpha=0.50 r=1:  k=4 0.0701/0.160/0.775 k=6 0.1370/0.161/0.824 k=8 0.1902/0.157/0.846 k=10 0.2296/0.153/0.858 k=12 0.2590/0.149/0.865 k=14 0.2815/0.147/0.870 k=16 0.2993/0.144/0.874
+alpha=0.50 r=2:  k=4 0.0104/0.076/0.885 k=6 0.0784/0.080/0.969 k=8 0.1392/0.079/1.004 k=10 0.1866/0.077/1.022 k=12 0.2224/0.076/1.033 k=14 0.2499/0.074/1.040 k=16 0.2714/0.073/1.045
+alpha=0.50 r=3:  k=4 0.0028/0.045/0.943 k=6 0.0475/0.052/1.050 k=8 0.1098/0.053/1.096 k=10 0.1612/0.052/1.119 k=12 0.2007/0.051/1.132 k=14 0.2310/0.050/1.140 k=16 0.2549/0.049/1.147
+alpha=0.50 r=5:  k=4 0.0017/0.023/0.999 k=6 0.0138/0.030/1.147 k=8 0.0743/0.031/1.210 k=10 0.1293/0.031/1.240 k=12 0.1732/0.030/1.256 k=14 0.2071/0.030/1.267 k=16 0.2339/0.029/1.275
+alpha=0.25 r=1:  k=4 0.0020/0.142/0.699 k=6 0.0706/0.145/0.739 k=8 0.1328/0.143/0.754 k=10 0.1809/0.141/0.761 k=12 0.2172/0.138/0.765 k=14 0.2449/0.136/0.768 k=16 0.2667/0.135/0.769
+alpha=0.25 r=2:  k=4 0.0009/0.064/0.827 k=6 0.0189/0.072/0.897 k=8 0.0832/0.072/0.923 k=10 0.1376/0.071/0.934 k=12 0.1800/0.070/0.940 k=14 0.2127/0.069/0.944 k=16 0.2384/0.068/0.946
+alpha=0.25 r=3:  k=4 0.0007/0.039/0.897 k=6 0.0013/0.046/0.988 k=8 0.0561/0.048/1.022 k=10 0.1125/0.047/1.036 k=12 0.1582/0.046/1.043 k=14 0.1937/0.046/1.048 k=16 0.2217/0.045/1.051
+alpha=0.25 r=5:  k=4 0.0005/0.020/0.968 k=6 0.0010/0.026/1.096 k=8 0.0266/0.028/1.145 k=10 0.0819/0.028/1.165 k=12 0.1308/0.028/1.174 k=14 0.1698/0.028/1.180 k=16 0.2006/0.027/1.184
+fixed b=1/2, n=16, r=1: int|v|  k=4 0.390 k=6 0.781 k=8 1.190 k=10 1.605 k=12 2.021 k=14 2.437 k=16 2.853
+fixed b=1/2, n=16, r=2: int|v|  k=4 0.235 k=6 0.609 k=8 1.012 k=10 1.425 k=12 1.840 k=14 2.256 k=16 2.673
+fixed b=1/2, n=16, r=3: int|v|  k=4 0.167 k=6 0.506 k=8 0.902 k=10 1.313 k=12 1.728 k=14 2.144 k=16 2.560
+fixed b=1/2, n=16, r=5: int|v|  k=4 0.036 k=6 0.374 k=8 0.761 k=10 1.169 k=12 1.583 k=14 1.998 k=16 2.415
+
+== l2_norm_of_h.py
+k=10 int|h|^2/n >= 1.72  (0.105*2^k/k^2 = 1.08)
+k=14 int|h|^2/n >= 9.04  (0.105*2^k/k^2 = 8.78)
+k=18 int|h|^2/n >= 85.10  (0.105*2^k/k^2 = 84.95)
+k=20 int|h|^2/n >= 275.31  (0.105*2^k/k^2 = 275.25)
+
+== exact_lists.py
+g=1 alpha=1/2 K=2 N=142: gaps in [1,1.7500], W/M=0.602, int|f| over all signs in [0.2451,0.2452], 2g sqrt(M)+16aM=4.225, quotient 1.0859
+g=1 alpha=1/2 K=3 N=502: gaps in [1,1.8333], W/M=0.548, int|f| over all signs in [0.2975,0.2977], 2g sqrt(M)+16aM=5.021, quotient 1.1834
+g=1 alpha=1/2 K=4 N=1478: gaps in [1,1.8750], W/M=0.514, int|f| over all signs in [0.3357,0.3360], 2g sqrt(M)+16aM=5.610, quotient 1.2532
+g=1 alpha=1/3 K=3 N=1182: gaps in [1,1.8889], W/M=0.489, int|f| over all signs in [0.1197,0.1198], 2g sqrt(M)+16aM=1.989, quotient 1.2029
+g=2 alpha=1/2 K=2 N=182: gaps in [1,1.3750], W/M=0.435, int|f| over all signs in [0.2455,0.2458], 2g sqrt(M)+16aM=5.449, quotient 1.5033
+g=2 alpha=1/2 K=3 N=586: gaps in [1,1.4167], W/M=0.403, int|f| over all signs in [0.2998,0.3003], 2g sqrt(M)+16aM=6.375, quotient 1.6231
+g=2 alpha=1/3 K=3 N=1386: gaps in [1,1.4444], W/M=0.348, int|f| over all signs in [0.1280,0.1280], 2g sqrt(M)+16aM=2.892, quotient 1.8045
+g=3 alpha=1/2 K=2 N=222: gaps in [1,1.2500], W/M=0.343, int|f| over all signs in [0.2721,0.2736], 2g sqrt(M)+16aM=6.674, quotient 2.1149
+g=3 alpha=1/2 K=3 N=670: gaps in [1,1.2778], W/M=0.321, int|f| over all signs in [0.3265,0.3281], 2g sqrt(M)+16aM=7.729, quotient 2.2205
+g=3 alpha=1/3 K=3 N=1590: gaps in [1,1.2963], W/M=0.272, int|f| over all signs in [0.1399,0.1399], 2g sqrt(M)+16aM=3.794, quotient 2.5276
+g=4 alpha=1/2 K=2 N=262: gaps in [1,1.1875], W/M=0.284, int|f| over all signs in [0.2594,0.2610], 2g sqrt(M)+16aM=7.899, quotient 2.4333
+g=4 alpha=1/2 K=3 N=754: gaps in [1,1.2083], W/M=0.268, int|f| over all signs in [0.3205,0.3221], 2g sqrt(M)+16aM=9.083, quotient 2.6114
+g=4 alpha=1/3 K=3 N=1794: gaps in [1,1.2222], W/M=0.223, int|f| over all signs in [0.1412,0.1412], 2g sqrt(M)+16aM=4.697, quotient 3.1031
+
+== whole_construction.c (arguments: p q K g samples nsigns seed)
+args 1 2 4 1 24 256 3
+alpha=1/2 K= 4 g=1 N=1478 M=0.5208 W=0.2679 W/M=0.514 mean-sq part 0.3025 (<=4g^2M=2.0833) sum int|v|/n 0.00410 (<=16aM=4.1667) int|f| min 0.3357 mean 0.3359 (bound 5.610) quotient min 1.2532 mean 1.2538
+args 1 2 8 1 8 64 1
+alpha=1/2 K= 8 g=1 N=55846 M=0.6795 W=0.3036 W/M=0.447 mean-sq part 0.4040 (<=4g^2M=2.7179) sum int|v|/n 0.01551 (<=16aM=5.4357) int|f| min 0.4333 mean 0.4334 (bound 7.084) quotient min 1.4274 mean 1.4277
+args 1 2 10 1 8 64 1
+alpha=1/2 K=10 g=1 N=288806 M=0.7322 W=0.3142 W/M=0.429 mean-sq part 0.4365 (<=4g^2M=2.9290) sum int|v|/n 0.02131 (<=16aM=5.8579) int|f| min 0.4652 mean 0.4653 (bound 7.569) quotient min 1.4805 mean 1.4809
+args 1 2 12 1 5 64 7
+alpha=1/2 K=12 g=1 N=1417254 M=0.7758 W=0.3227 W/M=0.416 mean-sq part 0.4626 (<=4g^2M=3.1032) sum int|v|/n 0.02680 (<=16aM=6.2064) int|f| min 0.4910 mean 0.4912 (bound 7.968) quotient min 1.5217 mean 1.5222
+args 1 2 13 1 5 32 7
+alpha=1/2 K=13 g=1 N=3096614 M=0.7950 W=0.3263 W/M=0.410 mean-sq part 0.4740 (<=4g^2M=3.1801) sum int|v|/n 0.02940 (<=16aM=6.3603) int|f| min 0.5023 mean 0.5024 (bound 8.144) quotient min 1.5391 mean 1.5395
+args 1 4 9 1 5 64 7
+alpha=1/4 K= 9 g=1 N=521350 M=0.1768 W=0.0679 W/M=0.384 mean-sq part 0.0869 (<=4g^2M=0.7072) sum int|v|/n 0.00109 (<=16aM=0.7072) int|f| min 0.1081 mean 0.1081 (bound 1.548) quotient min 1.5928 mean 1.5929
+args 1 2 11 2 5 64 7
+alpha=1/2 K=11 g=2 N=644122 M=0.7550 W=0.2488 W/M=0.330 mean-sq part 0.7383 (<=4g^2M=12.0795) sum int|v|/n 0.01434 (<=16aM=6.0398) int|f| min 0.5171 mean 0.5177 (bound 9.515) quotient min 2.0785 mean 2.0809
+args 1 2 11 3 5 64 7
+alpha=1/2 K=11 g=3 N=645134 M=0.7550 W=0.2084 W/M=0.276 mean-sq part 0.9717 (<=4g^2M=27.1789) sum int|v|/n 0.01062 (<=16aM=6.0398) int|f| min 0.5602 mean 0.5615 (bound 11.253) quotient min 2.6875 mean 2.6938
+args 1 4 8 3 5 64 7
+alpha=1/4 K= 8 g=3 N=232518 M=0.1699 W=0.0408 W/M=0.240 mean-sq part 0.1816 (<=4g^2M=6.1152) sum int|v|/n 0.00018 (<=16aM=0.6795) int|f| min 0.1289 mean 0.1290 (bound 3.152) quotient min 3.1605 mean 3.1626
