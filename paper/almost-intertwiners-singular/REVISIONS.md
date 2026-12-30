@@ -70,3 +70,7 @@ Curated by Paata Ivanisvili, \emph{Operators that almost intertwine two singular
 No theorem, proof or number of a statement changed; the acknowledgment is unchanged.
 
 md5: `main.tex` 90cbd684dc886f59e63b7ebce33bf509, `main.pdf` 3d350b7050cf0f3d2a66166e85e587f0. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Dated notes (29 December 2026, 23:00 PT)
+
+29 December 2026, 23:00 PT, version 1.3: one dated note in Section 1 and one reference: the criterion that was called missing in the note of version 1.1 has been found (problem sheet N013, Part D; paper `matrix-two-weight-cauchy`). No theorem and no proof changed. `main.tex` md5 f01e6631a2618a3ba40c78fbcb78870c.

@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Base of all texts: commit 801b507b2 (sheet `problem.tex` md5 d575e501c6f9165f62cdb4886998f2b2, last changed in c754416f2). Status: "solved" by the vote of the panel, 3 to 0 (see `AUDIT.md`).
 
+*Note, 29 December 2026, 23:05 PT:* the dated notes for the two older papers (Section on older papers below) are applied (versions of 29 December 2026); the two files `pointer_*.diff` were removed.
+
 ## (a) Fields in `problems.yaml`, block N013
 
 Half disk → green. `literature_status` does not change. `recorded` and `recorded_commit`: coordinator. `matrix-two-weight-cauchy` is a draft (paper audit pending); leave the line out until the folder is in the repository. Add the keywords `matrix measures`, `testing conditions`, `two-weight inequality`. Complete new fields (checked with a yaml parser):
@@ -60,6 +62,7 @@ To be copied to `catalog/recheck/`: EX/panels/panel_A_N013.md, panel_B_N013.md, 
 
 ## (e) Not done
 
-- The second reading of Part D (iii) is not finished; two phrases on the sheet depend on it (see `SHEET_READY.txt`, item 5).
+- Part D (iii): the second reading is finished (VALID, 21:42 PT). The change of three lines on the sheet is in `SHEET_READY.txt`, UPDATE 1.
+- The paper is a draft. It contains two statements that go beyond the sheet and are not checked (`constant_tests.md`): constant test vectors suffice for every r; the constants must grow with r, and for trace class commutators of infinite rank the tests are not sufficient. If they are confirmed, Part D, item 2 and the paragraph "Not settled" on the first page, open items (a) and (a′), and the fields `our_status` and `short_title` should be changed; texts can then be prepared in a few minutes.
 - The archived preprint of the source could not be opened tonight (the archive returned an error page); the quotations on the sheet were not changed.
 - The unchecked remarks of the panel on infinite rank are not on the sheet.

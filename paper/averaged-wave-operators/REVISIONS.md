@@ -155,3 +155,7 @@ C.~Liaw and S.~Treil, \emph{Clark model in the general situation}, J. Anal. Math
 **Line 1226** (merge)
 - Old: `Curated by Paata Ivanisvili, \emph{Almost intertwiners of singular unitary operators and a conjecture of Kapustin}, version~1.1, December 2026, unrefereed preprint.`
 - New: `Curated by Paata Ivanisvili, \emph{Almost intertwiners of singular unitary operators and a conjecture of Kapustin}, version~1.2, December 2026, unrefereed preprint.`
+
+## Dated notes (29 December 2026, 23:00 PT)
+
+29 December 2026, 23:00 PT: one dated note in open question (1) and one reference (paper `matrix-two-weight-cauchy`). No theorem and no proof changed. `main.tex` md5 4277c262c505af954ceb924d25667afe.

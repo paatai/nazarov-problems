@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**Dated notes added.** 29 December 2026, 23:00 PT: one dated note in open question (1) and one reference (paper `matrix-two-weight-cauchy`). No theorem and no proof changed. Now `main.tex` md5 4277c262c505af954ceb924d25667afe, `main.pdf` md5 1a83dd63f4b276290d022467072145ea (other values in this file belong to the version before).
+
 - **Title:** *A criterion for Kapustin's conjecture on averaged wave operators*. **Pages:** 27, 24 references. **Final version:** 22 December 2026, 09:33 PT.
 - **Problem:** N013 (target `averaged-wave-operators-2`; Nazarov–Volberg 2002, Section 7, item 1). The paper answers both questions of Section 1.5 of `paper/almost-intertwiners-singular`; that paper has a dated note on it (version 1.2). The status of N013 does not change (partial).
 - **Paper audits** (both read draft 1, `main.tex` md5 589bbee4e3a89502b32f40df75ed4efd): `AUDIT_paper_1.md` 43941b5bbb18b960f0476cf2b0ba7e5b (ACCEPT WITH FIXES, 0 fatal, 0 major, 7 minor); `AUDIT_paper_2.md` 1cb5536f96790e1bc4a8bf7e5ac69eaa (ACCEPT WITH FIXES, 0 fatal, 0 major, 14 minor).

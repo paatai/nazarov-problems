@@ -1,0 +1,1131 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A two-weight theorem for the Cauchy transform with matrix measures, and commutators of finite rank},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\ft}{\mathfrak{t}}
+\newcommand{\rh}{\varrho}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ave}[2]{\langle #1\rangle_{#2}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\EE}{\mathbf{E}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\gen}{gen}
+\renewcommand{\Re}{\operatorname{Re}}
+
+\begin{document}
+
+\title[A matrix two-weight theorem for the Cauchy transform]{A two-weight theorem for the Cauchy transform with matrix measures, and commutators of finite rank}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 47B47, 47A40, 30E20, 42A50}
+\keywords{Two-weight inequalities, matrix measures, testing conditions, Cauchy transform, commutators with unitary operators, singular spectrum}
+
+\begin{abstract}
+Let $U_1$ and $U_2$ be unitary operators and let $K$ be an operator of finite rank $r$. When is there a bounded operator $X$ with $XU_1-U_2X=K$? We give a criterion in terms of the two $r\times r$ matrix-valued spectral measures that belong to $K$: regularized Cauchy transforms between the corresponding $L^2$ spaces and their adjoints must be uniformly bounded on indicators of arcs multiplied by constant vectors. For $r=1$ this is in substance the two-weight theorem for the Hilbert transform of Lacey, Sawyer, Shen, Uriarte-Tuero and Hyt\"onen. The main step is a two-weight $T1$ theorem for the Cauchy transform with two matrix measures: a joint Poisson $A_2$ condition and these tests imply the boundedness, with a constant that is a power of $r$. For commutators the $A_2$ condition follows from the tests. We also show that the constant must grow at least like $\log r$, and that for trace class commutators of infinite rank the tests are not sufficient. The question goes back to Nazarov and Volberg, who asked what can be said about an operator that almost intertwines two singular unitary operators. The proof uses random dyadic grids, but no energy condition. The new tools are averages with respect to matrices of Poisson type and two embedding theorems of Carleson type. They are combined with Hardy's inequality for matrix weights, applied along chains of arcs.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}\label{ss:question}
+Let $U_1$ and $U_2$ be unitary operators on Hilbert spaces $\cH_1$ and $\cH_2$. In scattering theory one studies operators $X\colon\cH_1\to\cH_2$ that intertwine $U_1$ and $U_2$ up to a compact operator, $XU_1-U_2X=K$. If $U_1$ and $U_2$ are singular, that is, if they have no absolutely continuous part, then the wave operators of this theory vanish. At the end of their paper \cite{NV02}, Nazarov and Volberg ask ``what can be said about $Z$ if it almost intertwines two singular unitary operators''. They add that the question is interesting even if ``almost'' means up to an operator of rank one, and that ``it leads again to two-weight Hilbert transform and to the critirea of its boundedness''.
+
+So one has to know for which $K$ the equation
+\begin{equation}\label{eq:comm}
+XU_1-U_2X=K
+\end{equation}
+has a bounded solution $X$. If $K$ has rank one, say $K=\ip{\cdot}{a}b$, then \eqref{eq:comm} is solvable if and only if regularized Cauchy transforms are uniformly bounded from $L^2(\sigma)$ to $L^2(w)$, where $\sigma$ and $w$ are the scalar spectral measures of $a$ and $b$. This is a two-weight problem, and it was solved by Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSUT}, Lacey \cite{L} and Hyt\"onen \cite{Hy}. In this paper we treat all operators $K$ of finite rank. Then $\sigma$ and $w$ are matrix-valued measures, and one needs a two-weight theorem for the Cauchy transform with two matrix measures. We prove such a theorem.
+
+\subsection{Matrix measures}
+Let $\T$ be the unit circle and $r\ge1$. A \emph{matrix measure} (of size $r$) is a countably additive function $\sigma$ on the Borel subsets of $\T$ with values in the positive semidefinite $r\times r$ matrices. For Borel functions $f\colon\T\to\C^r$ let
+\[
+\norm f_\sigma^2=\int_\T\ip{d\sigma(\zeta)f(\zeta)}{f(\zeta)},
+\]
+and let $L^2(\sigma)$ be the corresponding Hilbert space. Let $\sigma$ and $w$ be two matrix measures of size $r$. For $0<\rh<1$ let
+\begin{equation}\label{eq:T}
+T_\rh f(\xi)=\int_\T\frac{d\sigma(\zeta)f(\zeta)}{\xi-\rh\zeta},\qquad
+T_\rh^*g(\zeta)=\int_\T\frac{dw(\xi)g(\xi)}{\bar\xi-\rh\bar\zeta}.
+\end{equation}
+The operator $T_\rh\colon L^2(\sigma)\to L^2(w)$ is bounded for every fixed $\rh<1$, and $T_\rh^*$ is its adjoint. We are interested in bounds that do not depend on $\rh$.
+
+An \emph{arc} is a set $I=\{e^{2\pi it}:a\le t<b\}$ with $0<b-a\le1$, and $|I|=b-a$; so $\T$ is an arc with $|\T|=1$. For $|z|<1$ put
+\[
+P_z[\sigma]=\int_\T\frac{1-|z|^2}{|\zeta-z|^2}\,d\sigma(\zeta),\qquad
+\cA=\sup_{|z|<1}\bigl\|P_z[\sigma]^{1/2}P_z[w]^{1/2}\bigr\|.
+\]
+The condition $\cA<\infty$ is the joint Poisson $A_2$ condition for matrix measures. We test $T_\rh$ and $T_\rh^*$ on the simplest functions. Let $\ft_\rh$ and $\ft_\rh^*$ be the least numbers such that
+\begin{equation}\label{eq:tests}
+\norm{T_\rh(\one_Ie)}_w\le\ft_\rh\,\norm{\one_Ie}_\sigma,\qquad
+\norm{T_\rh^*(\one_Ie)}_\sigma\le\ft_\rh^*\,\norm{\one_Ie}_w
+\end{equation}
+for all arcs $I$ and all vectors $e\in\C^r$. For given $I$ and $\rh$ each of these conditions is an inequality between two $r\times r$ matrices. For instance, $\norm{\one_Ie}_\sigma^2=\ip{\sigma(I)e}e$.
+
+\subsection{Results}
+In the whole paper $C$ and $c$ denote positive absolute constants, which may change from line to line.
+
+\begin{theorem}\label{thm:T1}
+Let $\sigma$ and $w$ be matrix measures of size $r$ on $\T$, and let $0<\rh<1$. Then
+\[
+\norm{T_\rh}_{L^2(\sigma)\to L^2(w)}\le Cr^3\bigl(r^{5/2}\cA+\ft_\rh+\ft_\rh^*\bigr).
+\]
+\end{theorem}
+
+The measures are arbitrary. They may be singular, and they may have atoms. Now let $K$ be an operator of rank at most $r$. We write $K=BA^*$ with linear maps $A\colon\C^r\to\cH_1$ and $B\colon\C^r\to\cH_2$, and we put
+\begin{equation}\label{eq:spectral}
+\sigma(E)=A^*\one_E(U_1)A,\qquad w(E)=B^*\one_E(U_2)B
+\end{equation}
+for Borel sets $E\subset\T$. These are matrix measures of size $r$.
+
+\begin{theorem}\label{thm:comm}
+Let $U_1$ and $U_2$ be unitary operators, let $K=BA^*$ be as above, and let $\sigma$ and $w$ be the matrix measures \eqref{eq:spectral}. There is a bounded operator $X$ with $XU_1-U_2X=K$ if and only if
+\begin{equation}\label{eq:suptests}
+\sup_{0<\rh<1}\bigl(\ft_\rh+\ft_\rh^*\bigr)<\infty .
+\end{equation}
+In this case the least norm $m$ of these operators $X$ satisfies
+\[
+\tfrac14\,\sup_\rh\bigl(\ft_\rh+\ft_\rh^*\bigr)\le m\le Cr^{11/2}\,\sup_\rh\bigl(\ft_\rh+\ft_\rh^*\bigr).
+\]
+Moreover, $\cA\le2m$.
+\end{theorem}
+
+So the existence of $X$ depends only on the two spectral measures of $K$, and it can be decided by tests on the indicators of arcs. The condition does not depend on the choice of $A$ and $B$: if $BA^*=B'A'^*$ with $A'=A(R^*)^{-1}$ and $B'=BR$ for an invertible matrix $R$, then $\sigma$ and $w$ are replaced by $R^{-1}\sigma(R^*)^{-1}$ and $R^*wR$, and the constants $\ft_\rh$, $\ft_\rh^*$ and $\cA$ do not change. In \eqref{eq:suptests} no $A_2$ condition is needed, because it follows from the tests.
+
+\begin{proposition}\label{prop:A2}
+Let $\sigma$ and $w$ be matrix measures of size $r$, and let $\ft$ be a number such that \eqref{eq:tests} holds with $\ft_\rh=\ft_\rh^*=\ft$ for all $\rh\in(0,1)$. Then
+\[
+\cA^2\le\sup_{|z|<1}\tr\bigl(P_z[\sigma]P_z[w]\bigr)\le Cr\,\ft^2 .
+\]
+\end{proposition}
+
+For one fixed $\rh$ the constants $\ft_\rh$ and $\ft_\rh^*$ do not control $\cA$; an example is $\sigma=w=\delta_1$. The factors that depend on $r$ cannot be replaced by absolute constants, and for commutators of infinite rank the tests are not sufficient.
+
+\begin{theorem}\label{thm:growth}
+\textup{(i)} For every $r\ge2$ there are matrix measures $\sigma$ and $w$ of size $r$, with finite disjoint supports, such that $\cA\le1$ and $\ft_\rh+\ft_\rh^*\le1$ for all $\rh<1$, but $\lim_{\rh\to1}\norm{T_\rh}\ge c\log r$.
+
+\textup{(ii)} There are unitary operators $U_1$, $U_2$ with pure point spectrum and Hilbert--Schmidt operators $A\colon\ell^2\to\cH_1$, $B\colon\ell^2\to\cH_2$ with the following properties. The operator valued measures $\sigma$ and $w$ in \eqref{eq:spectral} satisfy \eqref{eq:tests} for all arcs $I$ and all $e\in\ell^2$ with constants that do not depend on $\rh$, but there is no bounded operator $X$ with $XU_1-U_2X=BA^*$.
+\end{theorem}
+
+The commutator $K=BA^*$ in (ii) is of trace class. So for trace class commutators of infinite rank the tests are necessary, but not sufficient. Tests on indicators multiplied by vector polynomials of a fixed degree do not suffice either; see Section~\ref{sec:growth}.
+
+If $U_1$ and $U_2$ are singular, then Theorem~\ref{thm:comm} is a criterion for two singular matrix measures, and this is the kind of answer to which Nazarov and Volberg point. If \eqref{eq:suptests} holds, a solution $X$ of \eqref{eq:comm} is a weak limit of explicit operators; see Section~\ref{sec:red}. All solutions differ from it by operators that intertwine $U_1$ and $U_2$ exactly.
+
+\subsection{Known results}\label{ss:known}
+\emph{Rank one.} For $r=1$ Theorems~\ref{thm:T1} and~\ref{thm:comm} are known in substance. The two-weight theorem for the Hilbert transform \cite{LSSUT,L,Hy} says that an $A_2$ condition of Poisson type and tests on indicators of intervals are necessary and sufficient for the boundedness. We do not claim a new result in this case; the proof given here is different. A criterion of another kind for $r=1$, with a function of the Hardy class $H^1$, is due to Cotlar and Sadosky \cite{CS79}.
+
+\emph{Commutators.} That \eqref{eq:comm} is solvable if and only if certain sums or integral operators are uniformly bounded is well known; see Rosenblum \cite{Ro69}, Lin and Sine \cite{LS83}, Badea \cite{Bad02} and, for commutators of finite rank and integral operators in $L^2$ spaces, Kapustin \cite{Ka05,Ka15}. We recall the argument in Section~\ref{sec:red}. These results contain no tests on arcs. Matrix measures of this kind are a standard tool for perturbations of finite rank; see for example Liaw and Treil \cite{LT20}.
+
+\emph{Matrix weights and matrix measures.} For one matrix weight ($w=W$, $\sigma=W^{-1}$) the boundedness of the Hilbert transform is equivalent to the matrix $A_2$ condition, by Treil and Volberg \cite{TV97}. For two matrix measures and well localized operators, a dyadic model of singular integrals, Bickel, Culiuc, Treil and Wick \cite{BCTW} proved that tests on indicators are necessary and sufficient. The Carleson embedding theorem with matrix weights is due to Culiuc and Treil \cite{CT19}. That dyadic Carleson embeddings with matrix coefficients have constants which grow with the dimension was discovered by Nazarov, Treil and Volberg \cite{NTV97}; the exact growth $\log r$ is due to Goldberg \cite{Go} and to Nazarov, Pisier, Treil and Volberg \cite{NPTV}. Hardy's inequality with two matrix weights was characterized recently by Chen \cite{Ch26}. We know of no earlier two-weight theorem for the Hilbert or Cauchy transform with two matrix measures of size $r\ge2$.
+
+\emph{Riesz transforms.} Li, Shen, Volberg and Wick \cite{LSVW} recently proved the two-weight $T1$ theorem for the vector of the Riesz transforms in $\R^n$ and scalar measures. In dimension one their argument gives another proof of the theorem for the Hilbert transform, without energy reversal. A part of our proof follows their scheme; see the next section.
+
+\subsection{About the proof of Theorem~\ref{thm:T1}}\label{ss:about}
+We expand $f$ and $g$ in martingale differences with respect to two independent random dyadic grids and discard the bad arcs. This method is due to Nazarov, Treil and Volberg \cite{NTV03,NTV10}. Then we have to estimate sums over the large arcs of one grid. We take the following from the paper of Li, Shen, Volberg and Wick \cite{LSVW}: the projections $\mathsf D[Q]$ and the operators $a_{P,Q}$ and $b_{S,Q}$ of Section~\ref{sec:main}, the way in which the sum over the large arcs is rearranged by means of $a_{P,Q}$, and the first tail estimate in Lemma~\ref{lem:tails}. No result of \cite{LSVW}, which is a preprint, is used without proof. In that paper the differences annihilate all polynomials of degree at most one, as the weighted wavelets of Rahm, Sawyer and Wick \cite{RSW} do. Then the tails of the kernel are controlled by the $A_2$ condition, but one has to test on polynomials, and the passage to indicators is a separate step. Our differences annihilate only the constants, and we test only on constants.
+
+In the scalar case one separates the arcs on which $\sigma(Q)$ is large from those on which it is small in comparison with the Poisson type sum
+\[
+M_Q=\sum_{P\supseteq Q}4^{-\ell(P,Q)}\sigma(P),\qquad 2^{\ell(P,Q)}=|P|/|Q|,
+\]
+where $P$ runs through the dyadic arcs that contain $Q$. For matrices the answer depends on the direction, and such a separation is not possible. We use the following devices instead.
+
+(1) \emph{Averages with respect to $M_Q$.} For $f\in L^2(\sigma)$ let $z_Q$ be the vector $c$ that minimizes the sum of $4^{-\ell(P,Q)}\norm{\one_P(f-c)}^2_\sigma$ over all $P\supseteq Q$, that is,
+\[
+z_Q=M_Q^{-1}\sum_{P\supseteq Q}4^{-\ell(P,Q)}\int_Pd\sigma f .
+\]
+The differences of these averages satisfy a square function estimate, and there is a Carleson embedding theorem for them (Lemma~\ref{lem:averages}). In this theorem the Carleson sums $S_P$ need not be bounded by $\sigma(P)$. It is enough that $\sum_{P\supseteq Q}4^{-\ell(P,Q)}S_P\le K\,M_Q$ for the arcs $Q$ that occur. This condition is much weaker.
+
+(2) \emph{Sums along a chain.} The condition in (1) has to be verified for the sums of the squares of the martingale differences of $T(\one_\T e)$ in $P$. In the older proofs the part of $T(\one_\T e)$ that comes from far away is controlled by an energy condition for all families of disjoint arcs. Here only the ancestors of one arc $Q$ occur. The second moment of $w$ can be taken about the centre of $Q$ in all terms, and the estimate becomes Hardy's inequality for matrix weights (Lemmas~\ref{lem:hardy} and~\ref{lem:chain}).
+
+(3) \emph{Position of the arcs.} The random position is also used to compare $M_Q$ with a true Poisson average of $\sigma$ (Lemma~\ref{lem:bad}).
+
+(4) \emph{Transport.} In a second embedding theorem vectors are not kept constant from an arc to its subarcs, but are transported by the contractions $1-M_Q^{-1}\sigma(Q)$ (Lemma~\ref{lem:transport}).
+
+In (1), (2) and (4) we use an argument of Culiuc and Treil \cite{CT19}: one adds a multiple $\lambda$ of the Carleson sum to the measure, and one passes from $\lambda>0$ to $\lambda=0$ by means of a determinant and an estimate for polynomials.
+
+\subsection{Conventions}
+Inner products are linear in the first variable. The norm of vectors is the Euclidean norm. $A\le B$ for Hermitian matrices is the order of quadratic forms, $A^\dagger$ is the pseudo-inverse of $A$. We write $1$ also for the identity matrix. Functions in $L^2(\sigma)$ are identified if their difference has norm $0$. If $\sigma$ is a matrix measure and $\mu=\tr\sigma$, then $\sigma=\dot\sigma\mu$ with a Borel function $\dot\sigma$ whose values are positive semidefinite matrices.
+
+\section{Commutators and the Cauchy transform}\label{sec:red}
+
+In this section we derive Theorem~\ref{thm:comm} from Theorem~\ref{thm:T1} and Proposition~\ref{prop:A2}. Let $U_1,U_2,A,B,K=BA^*,\sigma,w$ be as in Section~1. For $0<\rh<1$ let
+\[
+X_\rh=\sum_{k\ge0}\rh^kU_2^{-k-1}KU_1^k .
+\]
+
+\begin{lemma}\label{lem:model}
+$\norm{X_\rh}=\norm{T_\rh}_{L^2(\sigma)\to L^2(w)}$.
+\end{lemma}
+\begin{proof}
+For a bounded Borel function $f=(f_1,\dots,f_r)$ let $\mathsf Af=\sum_if_i(U_1)Ae_i$, where $e_1,\dots,e_r$ is the standard basis of $\C^r$. By the spectral theorem $\norm{\mathsf Af}^2=\int\ip{d\sigma f}{f}$. So $\mathsf A$ extends to an isometry $L^2(\sigma)\to\cH_1$. We have $\mathsf A(\zeta f)=U_1\mathsf Af$ and $A^*\mathsf Af=\int d\sigma f$, and the range of $\mathsf A$ is the smallest reducing subspace of $U_1$ that contains $\ran A$. In the same way we get an isometry $\mathsf B\colon L^2(w)\to\cH_2$ from $U_2$ and $B$. Let $f\in L^2(\sigma)$ and $g\in L^2(w)$. Then
+\begin{align*}
+\ip{X_\rh\mathsf Af}{\mathsf Bg}&=\sum_{k\ge0}\rh^k\ip{A^*U_1^k\mathsf Af}{B^*U_2^{k+1}\mathsf Bg}\\
+&=\sum_{k\ge0}\rh^k\iint\zeta^k\bar\xi^{k+1}\ip{d\sigma(\zeta)f(\zeta)}{dw(\xi)g(\xi)}=\ip{T_\rh f}{g}_w ,
+\end{align*}
+because $\sum_k\rh^k\zeta^k\bar\xi^{k+1}=\bar\xi/(1-\rh\zeta\bar\xi)=1/(\xi-\rh\zeta)$. If $h\perp\ran\mathsf A$, then $A^*U_1^kh=0$ for all $k$, and so $X_\rh h=0$. Moreover $\ran X_\rh\subset\overline{\ran\mathsf B}=\ran\mathsf B$. Hence $X_\rh=\mathsf BT_\rh\mathsf A^*$, and the norms are equal.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:comm}]
+\emph{Necessity.} Let $X$ be bounded and $XU_1-U_2X=K$. Put $a_k=U_2^{-k}XU_1^k$. Then $U_2^{-k-1}KU_1^k=a_{k+1}-a_k$, and
+\[
+X_\rh=\sum_{k\ge0}\rh^k(a_{k+1}-a_k)=-X+(1-\rh)\sum_{k\ge1}\rh^{k-1}a_k .
+\]
+So $\norm{T_\rh}=\norm{X_\rh}\le2\norm X$, and therefore $\ft_\rh\le2\norm X$ and $\ft^*_\rh\le2\norm X$. This gives \eqref{eq:suptests} and the first inequality for $m$. Next we show $\cA\le2\norm X$. Let $|z|<1$. The operators
+\[
+V_i=(1-\bar zU_i)(U_i-z)^{-1}=(1-|z|^2)(U_i-z)^{-1}-\bar z,\qquad i=1,2,
+\]
+are unitary, since $|1-\bar z\zeta|=|\zeta-z|$ for $|\zeta|=1$. From $K=X(U_1-z)-(U_2-z)X$ we get
+\[
+(1-|z|^2)(U_2-z)^{-1}K(U_1-z)^{-1}=(1-|z|^2)\bigl((U_2-z)^{-1}X-X(U_1-z)^{-1}\bigr)=V_2X-XV_1 ,
+\]
+and the norm of this operator is at most $2\norm X$. The left side is equal to $\beta\alpha^*$, where $\beta=(1-|z|^2)^{1/2}(U_2-z)^{-1}B$ and $\alpha=(1-|z|^2)^{1/2}(U_1^*-\bar z)^{-1}A$. By the spectral theorem $\beta^*\beta=P_z[w]$ and $\alpha^*\alpha=P_z[\sigma]$. So
+\[
+\norm{\beta\alpha^*}^2=\norm{\alpha\beta^*\beta\alpha^*}=\norm{\alpha P_z[w]\alpha^*}=\norm{P_z[w]^{1/2}P_z[\sigma]P_z[w]^{1/2}}=\norm{P_z[\sigma]^{1/2}P_z[w]^{1/2}}^2 .
+\]
+Hence $\cA\le2\norm X$.
+
+\emph{Sufficiency.} Let $s=\sup_\rh(\ft_\rh+\ft^*_\rh)<\infty$. Proposition~\ref{prop:A2} gives $\sup_z\tr(P_z[\sigma]P_z[w])\le Crs^2$. In the proof of Theorem~\ref{thm:T1} the number $\cA$ is used only through the inequality $\sup_z\tr(P_z[\sigma]P_z[w])\le r\cA^2$; see Remark~\ref{rem:trace}. So $\norm{X_\rh}=\norm{T_\rh}\le Cr^3(r^2\cdot r^{1/2}s+s)\le Cr^{11/2}s$ for all $\rh<1$. By definition $U_2X_\rh=K+\rh X_\rh U_1$. Let $X'$ be a limit point of $X_\rh$ in the weak operator topology, as $\rh\to1$. Then $U_2X'=K+X'U_1$ and $\norm{X'}\le Cr^{11/2}s$. So $X=-X'$ is a solution of \eqref{eq:comm}. The set of all solutions is convex and closed in the weak operator topology, and closed balls are compact in this topology. So there is a solution of least norm $m$, and $m\le Cr^{11/2}s$.
+\end{proof}
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Two inequalities}
+Let $\sigma=\dot\sigma\mu_\sigma$ and $w=\dot w\mu_w$ be matrix measures of the same size with $\mu_\sigma=\tr\sigma$ and $\mu_w=\tr w$. For a bounded Borel function $\kappa$ on $\T^2$, $f\in L^2(\sigma)$ and $g\in L^2(w)$ we write
+\[
+\iint\kappa(x,y)\ip{d\sigma(y)f(y)}{dw(x)g(x)}=\iint\kappa(x,y)\ip{\dot\sigma(y)f(y)}{\dot w(x)g(x)}\,d\mu_\sigma(y)\,d\mu_w(x).
+\]
+
+\begin{lemma}\label{lem:cs}
+\textup{(i)} Let $\kappa=0$ outside $F\times E$ and $|\kappa(x,y)|\le\kappa_1(y)\kappa_2(y)$ with nonnegative Borel functions $\kappa_1,\kappa_2$ on $E$. Then
+\[
+\Bigl|\iint\kappa\,\ip{d\sigma f}{dw\,g}\Bigr|\le\Bigl(\tr\Bigl[\int_E\kappa_1^2\,d\sigma\;w(F)\Bigr]\Bigr)^{1/2}\Bigl(\int_E\kappa_2^2\,\ip{d\sigma f}f\Bigr)^{1/2}\norm{\one_Fg}_w .
+\]
+\textup{(ii)} Let $G$ be a positive semidefinite matrix, and let $\kappa$ be a Borel function on $F$ with $|\kappa|\le b$. Then
+\[
+\Bigl|G^{1/2}\int_F\kappa\,dw\,g\Bigr|\le b\,\bigl(\tr G\,w(F)\bigr)^{1/2}\norm{\one_Fg}_w .
+\]
+\end{lemma}
+\begin{proof}
+(i) We have
+\[
+|\ip{\dot\sigma(y)f(y)}{\dot w(x)g(x)}|\le|\dot\sigma(y)^{1/2}f(y)|\;\norm{\dot\sigma(y)^{1/2}\dot w(x)^{1/2}}\;|\dot w(x)^{1/2}g(x)|,
+\]
+and $\norm{\dot\sigma(y)^{1/2}\dot w(x)^{1/2}}^2\le\tr(\dot\sigma(y)\dot w(x))$. Now use the Cauchy--Schwarz inequality in $L^2(\mu_\sigma\times\mu_w)$ for the functions $\kappa_1(y)\tr(\dot\sigma(y)\dot w(x))^{1/2}$ and $\kappa_2(y)|\dot\sigma(y)^{1/2}f(y)|\,|\dot w(x)^{1/2}g(x)|$ on $F\times E$. (ii) For a unit vector $e$,
+\[
+\Bigl|\Bigl\langle\int_F\kappa\,dw\,g,G^{1/2}e\Bigr\rangle\Bigr|\le b\int_F|\dot w^{1/2}g|\,|\dot w^{1/2}G^{1/2}e|\,d\mu_w\le b\,\norm{\one_Fg}_w\ip{w(F)G^{1/2}e}{G^{1/2}e}^{1/2}. \qedhere
+\]
+\end{proof}
+
+\subsection{Distances and arcs}
+Let $\dist(x,y)\in[0,\frac12]$ be the length of the shorter arc between $x,y\in\T$, normalized so that $|\T|=1$. Then
+\begin{equation}\label{eq:dist}
+4\dist(x,y)\le|x-y|\le2\pi\dist(x,y),\qquad|x-\rh y|\ge2\dist(x,y)\quad(0<\rh<1).
+\end{equation}
+The last inequality holds since $|x-y|\le|x-\rh y|+(1-\rh)\le2|x-\rh y|$. For sets we use $\dist(E,F)=\inf\{\dist(x,y):x\in E,y\in F\}$.
+
+For $a\in[0,1)$ let $\cD=\cD^a$ be the system of all arcs $\{e^{2\pi it}:a+k2^{-j}\le t<a+(k+1)2^{-j}\}$, where $j\ge0$ and $0\le k<2^j$. Such a system is called a dyadic grid. $\cD_j$ consists of the arcs $Q\in\cD$ with $|Q|=2^{-j}$, and we write $\gen Q=j$ for them. For $Q\ne\T$ let $\widehat Q$ be the parent of $Q$. $\ch(Q)$ is the set of the two children of $Q$. For $Q\subseteq P$ let $\ell(P,Q)=\log_2(|P|/|Q|)$, and for $Q\subsetneq P$ let $P[Q]$ be the child of $P$ that contains $Q$. In all sums the arcs belong to the grid under consideration.
+
+\subsection{The $A_2$ condition}
+Let $\sigma$ be a matrix measure. We use two sums of Poisson type. For an arc $P$ let
+\begin{equation}\label{eq:Mt}
+\widetilde M_P=\widetilde M_P[\sigma]=\int_\T\omega_P\,d\sigma,\qquad\omega_P(y)=\Bigl(\frac{|P|}{|P|+\dist(y,P)}\Bigr)^2 .
+\end{equation}
+Here all arcs $P$ are allowed. For an arc $Q$ of a dyadic grid $\cD$ let
+\begin{equation}\label{eq:M}
+M_Q=M_Q[\sigma]=\sum_{P\supseteq Q}4^{-\ell(P,Q)}\sigma(P).
+\end{equation}
+So $M_\T=\sigma(\T)$ and $M_{Q'}=\sigma(Q')+\frac14M_Q$ for $Q'\in\ch(Q)$. If $Q\subseteq P$, then $|Q|+\dist(y,Q)\le|P|+\dist(y,P)$, and therefore
+\begin{equation}\label{eq:omega}
+4^{-\ell(P,Q)}\,\omega_P(y)\le\omega_Q(y)\qquad(y\in\T).
+\end{equation}
+Let $P(y)$ be the smallest arc of $\cD$ that contains $Q$ and $y$. By \eqref{eq:omega}, since $\omega_{P(y)}(y)=1$,
+\begin{equation}\label{eq:MMt}
+M_Q=\int_\T\sum_{P\supseteq P(y)}4^{-\ell(P,Q)}\,d\sigma(y)\le\frac43\int_\T4^{-\ell(P(y),Q)}\,d\sigma(y)\le\frac43\,\widetilde M_Q .
+\end{equation}
+In the other direction there is no such estimate, because $Q$ can be close to an end point of a much larger dyadic arc. Let $\cA_0=\cA_0(\sigma,w)$ be the least number such that
+\begin{equation}\label{eq:A0}
+\tr\bigl(\widetilde M_P[\sigma]\,w(P)\bigr)\le\cA_0^2|P|^2\qquad\text{for all arcs }P .
+\end{equation}
+Since $\sigma(P)\le\widetilde M_P$, we have in particular $\tr(\sigma(P)w(P))\le\cA_0^2|P|^2$.
+
+\begin{lemma}\label{lem:A0}
+$\cA_0(\sigma,w)\le C\sup_{|z|<1}\bigl(\tr P_z[\sigma]P_z[w]\bigr)^{1/2}$, and this supremum is at most $r^{1/2}\cA$ for matrix measures of size $r$. The same holds for $\cA_0(w,\sigma)$.
+\end{lemma}
+\begin{proof}
+Let $c$ be the centre of $P$ and $z=(1-|P|)c$. Then $1-|z|^2\ge|P|$, and
+\[
+|\zeta-z|\le|P|+2\pi\dist(\zeta,c)\le(1+2\pi)\bigl(|P|+\dist(\zeta,P)\bigr).
+\]
+So $(1-|z|^2)|\zeta-z|^{-2}\ge c_0|P|^{-1}\omega_P(\zeta)$ with an absolute constant $c_0>0$. Hence $\widetilde M_P[\sigma]\le C|P|P_z[\sigma]$ and $w(P)\le C|P|P_z[w]$. If $0\le G\le G'$ and $0\le H\le H'$, then $\tr GH\le\tr G'H'$. This gives the first claim. Moreover $\tr(P_z[\sigma]P_z[w])$ is the square of the Hilbert--Schmidt norm of $P_z[\sigma]^{1/2}P_z[w]^{1/2}$, and so it is at most $r\cA^2$. The last statement is clear by symmetry.
+\end{proof}
+
+\begin{lemma}\label{lem:schur}
+\textup{(i)} If $0<t\le\frac12$ and $|\kappa(x,y)|\le t^{-1}\one_{\{\dist(x,y)<2t\}}$, then
+\[
+\Bigl|\iint\kappa\,\ip{d\sigma f}{dw\,g}\Bigr|\le28\,\cA_0\norm f_\sigma\norm g_w .
+\]
+\textup{(ii)} If $t>0$, $\tau>0$ and $|\kappa(x,y)|\le\tau\dist(x,y)^{-2}\one_{\{\dist(x,y)\ge t\}}$, then
+\[
+\Bigl|\iint\kappa\,\ip{d\sigma f}{dw\,g}\Bigr|\le56\,\cA_0\,\frac\tau t\,\norm f_\sigma\norm g_w .
+\]
+\end{lemma}
+\begin{proof}
+(i) Divide $\T$ into $N=\lceil1/t\rceil$ consecutive arcs $I_1,\dots,I_N$ of length $1/N\in[2t/3,t]$. Let $x\in I_p$, $y\in I_q$ and $\dist(x,y)<2t\le3/N$. Then the cyclic distance of $p$ and $q$ is at most $3$, and $I_p\cup I_q$ lies in an arc $I$ with $|I|\le\min(1,4t)$. By Lemma~\ref{lem:cs}(i), with $\kappa_1=t^{-1}$ and $\kappa_2=1$, the integral over $I_p\times I_q$ is at most $t^{-1}\cA_0|I|\,\norm{\one_{I_q}f}_\sigma\norm{\one_{I_p}g}_w\le4\cA_0\norm{\one_{I_q}f}_\sigma\norm{\one_{I_p}g}_w$. For each $p$ there are at most $7$ such $q$, and conversely. The Cauchy--Schwarz inequality gives the claim. (ii) Split $\kappa$ into the parts $2^lt\le\dist(x,y)<2^{l+1}t$, $l\ge0$. Only $l$ with $2^lt\le\frac12$ occur, and there $|\kappa|\le(\tau/(2^lt))\cdot(2^lt)^{-1}$. By (i) the sum is at most $28\cA_0\sum_l\tau/(2^lt)\,\norm f_\sigma\norm g_w$.
+\end{proof}
+
+\subsection{A lemma on polynomials}
+The next lemma is Lemma~2.2 of Culiuc and Treil \cite{CT19}, who write that it was suggested by Nazarov and Sodin. We give another proof.
+
+\begin{lemma}\label{lem:poly}
+Let $p$ be a polynomial, $n\in\Z_{>0}$ and $b\ge0$, and let $|p(\lambda)|\le b\lambda^{-1}(1+\lambda)^n$ for all $\lambda>0$. Then $|p(0)|\le2n^2b$.
+\end{lemma}
+\begin{proof}
+The polynomial $\lambda p(\lambda)$ has degree at most $n$. Put $R(\varphi)=\tau^2p(\tau^2)(1+\tau^2)^{-n}$ with $\tau=\tan(\varphi/2)$. For $0\le k\le n$ the function $\tau^{2k}(1+\tau^2)^{-n}=\sin^{2k}(\varphi/2)\cos^{2n-2k}(\varphi/2)$ is a trigonometric polynomial in $\varphi$ of degree at most $n$. So $R$ is a trigonometric polynomial of degree at most $n$, and $|R|\le b$ by hypothesis. By Bernstein's inequality $|R''(0)|\le n^2b$. On the other hand $R(\varphi)=\frac14\varphi^2p(0)+O(\varphi^4)$ as $\varphi\to0$, and so $R''(0)=\frac12p(0)$.
+\end{proof}
+
+\section{The main estimate}\label{sec:main}
+
+\subsection{Kernels}
+Let $k(x,y)$ be one of the two kernels
+\begin{equation}\label{eq:kernels}
+k(x,y)=\frac1{x-\rh y}\ \text{ with }\ \chi(x)=x,\qquad k(x,y)=\frac1{\bar y-\rh\bar x}\ \text{ with }\ \chi(x)=\bar x .
+\end{equation}
+Here $x$ is the variable of the output and $y$ is the variable of integration. The first kernel belongs to $T_\rh$, the second one to $T_\rh^*$.
+
+\begin{lemma}\label{lem:kernel}
+\textup{(i)} Let $J$ be an arc with centre $x_J$, let $x\in J$, and put $\tilde k_J(x,y)=k(x,y)-k(x_J,y)$. If $\dist(J,y)>0$, then
+\begin{equation}\label{eq:K1}
+|\tilde k_J(x,y)|\le C\,|J|\dist(J,y)^{-2}.
+\end{equation}
+If $y,y'$ lie in an arc $L$ with $|L|\le\frac12$ and $\dist(J,L)\ge t>0$, then
+\begin{equation}\label{eq:K2}
+|\tilde k_J(x,y)-\tilde k_J(x,y')|\le C|J|\,t^{-3}\dist(y,y').
+\end{equation}
+\textup{(ii)} Let $x_0,x,y\in\T$ with $0<\dist(x_0,y)\le2\dist(x,y)$. Then
+\begin{equation}\label{eq:K3}
+k(x,y)=k(x_0,y)+\bigl(\chi(x)-\chi(x_0)\bigr)k_1(x_0,y)+\psi(x,y),
+\end{equation}
+where $|k_1(x_0,y)|\le\dist(x_0,y)^{-2}$ and $|\psi(x,y)|\le C\dist(x,x_0)^2\dist(x_0,y)^{-3}$.
+\end{lemma}
+\begin{proof}
+For $x_0\in\T$ put $a=x_0-\rh y$, $u=x-x_0$ for the first kernel and $a=\bar y-\rh\bar x_0$, $u=-\rh(\bar x-\bar x_0)$ for the second one. Then
+\[
+k(x,y)=\frac1{a+u}=\frac1a-\frac u{a(a+u)}=\frac1a-\frac u{a^2}+\frac{u^2}{a^2(a+u)},\qquad|u|\le2\pi\dist(x,x_0),
+\]
+and $|a|\ge2\dist(x_0,y)$, $|a+u|\ge2\dist(x,y)$ by \eqref{eq:dist}. This gives (ii). With $x_0=x_J$ we get \eqref{eq:K1}, because then $|u|\le\pi|J|$ and $|a|,|a+u|\ge2\dist(J,y)$. On $L$ the derivative of $-u/(a(a+u))$ with respect to the arc length of $y$ is at most $C|u|t^{-3}\le C|J|t^{-3}$, and $L$ contains the shorter arc between $y$ and $y'$. This is \eqref{eq:K2}.
+\end{proof}
+
+\subsection{Setting}\label{ss:setting}
+Let $\sigma$ and $w$ be matrix measures of size $d$ on $\T$, and let $Tf(x)=\int k(x,y)\,d\sigma(y)f(y)$. Since $|k|\le(1-\rh)^{-1}$, the operator $T\colon L^2(\sigma)\to L^2(w)$ is bounded. So all sums and interchanges below are legitimate, but no estimate will depend on $\rh$. Put
+\[
+\gamma=\tfrac18 .
+\]
+Let $\cD$ be a dyadic grid, let $s\ge1$ and $m\ge0$ be integers, and let $\Lambda\ge1$. For $Q\in\cD_j$, $0\le j\le m$, let $\cJ(Q)$ be a finite (possibly empty) family of disjoint arcs $J\subset Q$ with $|J|=2^{-s}|Q|$ such that
+\begin{align}
+\dist(J,y)&\ge|J|^\gamma|P|^{1-\gamma}&&\text{for all }P\in\cD\text{ with }Q\subseteq P\ne\T\text{ and all }y\notin P,\label{eq:good}\\
+\widetilde M_P[\sigma]&\le\Lambda\,(|P|/|J|)^{2\gamma}\,M_P[\sigma]&&\text{for all }P\in\cD\text{ with }Q\subseteq P.\label{eq:good2}
+\end{align}
+The first condition is well known: $J$ is far from the end points of all larger arcs of $\cD$. The second condition says that $J$ is in a good position with respect to $\cD$ and the measure $\sigma$. For $J\in\cJ(Q)$ let $\mathsf D_J$ be an orthogonal projection in $L^2(w)$ whose range consists of functions that vanish outside $J$, and let
+\begin{equation}\label{eq:cancel}
+\mathsf D_J(\one_Je)=0\qquad\text{for all }e\in\C^d .
+\end{equation}
+Suppose that the ranges of all these projections (for all $Q$ and all $J\in\cJ(Q)$) are mutually orthogonal. Put $\mathsf D[Q]=\sum_{J\in\cJ(Q)}\mathsf D_J$, and $\mathsf D[Q]=0$ if $\gen Q>m$. Let $E_j$ be the orthogonal projection in $L^2(\sigma)$ onto the functions that are constant on every $Q\in\cD_j$, and let
+\begin{equation}\label{eq:tee}
+\ft_\cD=\sup\bigl\{\norm{T(\one_Se)}_w:S\in\cD,\ e\in\C^d,\ \ip{\sigma(S)e}e\le1\bigr\}.
+\end{equation}
+
+\begin{proposition}\label{prop:main}
+In this setting, for all $f\in L^2(\sigma)$,
+\[
+\sum_{j=0}^m\sum_{Q\in\cD_j}\norm{\mathsf D[Q]TE_jf}_w^2\le C_s\Lambda\,d^4\bigl(d^2\cA_0(\sigma,w)+\ft_\cD\bigr)^2\norm f_\sigma^2 .
+\]
+The constant $C_s$ depends only on $s$.
+\end{proposition}
+The proof is given in Sections~\ref{sec:main}--\ref{sec:proofmain}.
+
+\subsection{Averages and matrices}\label{ss:averages}
+For $f\in L^2(\sigma)$ and $Q\in\cD$ let $\mu_Q=\int_Qd\sigma f$. If $\sigma(Q)e=0$, then $\one_Qe=0$ in $L^2(\sigma)$ and $\ip{\mu_Q}e=0$. Hence $\mu_Q\in\ran\sigma(Q)$, and with
+\[
+f_Q=\sigma(Q)^\dagger\mu_Q
+\]
+we have $\sigma(Q)f_Q=\mu_Q$, and $E_jf=f_Q$ on $Q\in\cD_j$. If $f_Q$ is changed by a vector in $\ker\sigma(Q)$, then the function $\one_Qf_Q\in L^2(\sigma)$ does not change.
+
+Let $\E=\ran\sigma(\T)$. Since $\sigma(E)\le\sigma(\T)$, all matrices $\sigma(E)$ vanish on $\E^\perp$ and map into $\E$. Since $M_Q\ge4^{-\gen Q}\sigma(\T)$, the matrix $M_Q$ is invertible on $\E$. By $M_Q^{-1}$ and $M_Q^{-1/2}$ we denote the inverses on $\E$, extended by $0$ to $\E^\perp$. The same convention is used for other matrices that vanish on $\E^\perp$ and are positive definite on $\E$. We shall often use the following fact. If $0\le G\le H$, where $G$ and $H$ vanish on $\E^\perp$ and $H$ is positive definite on $\E$, then
+\begin{equation}\label{eq:GHG}
+GH^{-1}G\le G .
+\end{equation}
+Indeed, $\norm{H^{-1/2}G^{1/2}}\le1$.
+
+\subsection{Tails}
+For $Q\subsetneq P$ and $v\in\C^d$ let
+\begin{equation}\label{eq:a}
+a_{P,Q}v=\mathsf D[Q]T(\one_{P\setminus P[Q]}v),
+\end{equation}
+and for $Q\subseteq S$ let
+\begin{equation}\label{eq:b}
+b_{S,Q}v=\mathsf D[Q]T(\one_{\T\setminus S}v)=\sum_{P\supsetneq S}a_{P,Q}v .
+\end{equation}
+For $P\in\cD$ and $v\in\C^d$ put
+\[
+q_l(P;v)=\sum_{W\subseteq P,\ \ell(P,W)=l}\bigl|M_P^{-1/2}\sigma(W)v\bigr|^2,\qquad\cQ_P(v)=\sum_{l\ge1}2^{-l/2}q_l(P;v).
+\]
+
+\begin{lemma}\label{lem:tails}
+Let $\cA_0=\cA_0(\sigma,w)$.
+\begin{enumerate}
+\item[(i)] $\displaystyle\sum_{Q\subset P,\ \ell(P,Q)=n}\norm{a_{P,Q}v}_w^2\le C\cA_0^2\,2^{-n}\cQ_P(v)$ for $P\in\cD$, $n\ge1$.
+\item[(ii)] $\displaystyle\sum_{Q\subseteq S,\ \ell(S,Q)=n}\norm{b_{S,Q}v}_w^2\le C\Lambda\cA_0^2\,2^{-n}\ip{M_Sv}v$ for $S\in\cD$, $n\ge0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\gen Q\le m$, let $E\subset\T$ be an arc or a finite union of arcs with $\dist(J,E)>0$ for all $J\in\cJ(Q)$, let $g\in L^2(w)$ and $g_J=\mathsf D_Jg$. In $\ip{T(\one_Ev)}{g_J}_w$ we may replace $k$ by the kernel $\tilde k_J$ of Lemma~\ref{lem:kernel}. In fact, the contribution of $k(x_J,y)$ is $\ip{\one_Ju_0}{g_J}_w$ with $u_0=\int_Ek(x_J,y)\,d\sigma(y)v$, and this is $0$ by \eqref{eq:cancel}. Hence
+\begin{equation}\label{eq:aform}
+\ip{\mathsf D[Q]T(\one_Ev)}g_w=\int_E\ip{d\sigma(y)v}{F(y)},\qquad F(y)=\sum_{J\in\cJ(Q)}\int_J\overline{\tilde k_J(x,y)}\,dw(x)g_J(x).
+\end{equation}
+
+(i) Let $Q\subsetneq P$. The set $P'=P\setminus P[Q]$ is an arc of $\cD$ with $|P'|=\frac12|P|$. We use \eqref{eq:aform} with $E=P'$. By \eqref{eq:good} for the arc $P[Q]$ we have $\dist(J,y)\ge t$ for $J\in\cJ(Q)$ and $y\in P'$, where $t=\frac12|J|^\gamma|P|^{1-\gamma}$. The arcs $J\in\cJ(Q)$ are disjoint subsets of $Q$, and $|J|=2^{-s}|Q|$ for all of them. So Lemma~\ref{lem:cs}(ii) with $G=M_P$ and Lemma~\ref{lem:kernel}(i) give, for $y,y'\in P'$,
+\[
+|M_P^{1/2}F(y)|\le N,\quad|M_P^{1/2}(F(y)-F(y'))|\le N\,\frac{\dist(y,y')}{|P|},\quad N=C\,\frac{|J||P|}{t^3}\bigl(\tr M_Pw(Q)\bigr)^{1/2}\norm{\mathsf D[Q]g}_w .
+\]
+For $W\in\cD$, $W\subseteq P'$, choose a point $c_W\in W$. For $y\in P'$ and $l\ge1$ let $W_l(y)$ be the arc of $\cD$ with $y\in W_l(y)$ and $\ell(P,W_l(y))=l$. So $W_1(y)=P'$. The function $F$ satisfies a Lipschitz condition on $P'$, and hence $F(y)=F(c_{P'})+\sum_{l\ge1}\bigl(F(c_{W_{l+1}(y)})-F(c_{W_l(y)})\bigr)$ uniformly on $P'$. We insert this in \eqref{eq:aform} and obtain
+\[
+\ip{a_{P,Q}v}g_w=\ip{\sigma(P')v}{F(c_{P'})}+\sum_{l\ge1}\ \sum_{W\subset P',\ \ell(P,W)=l+1}\ip{\sigma(W)v}{F(c_W)-F(c_{\widehat W})}.
+\]
+Here $|\ip{\sigma(W)v}{F(c_W)-F(c_{\widehat W})}|\le|M_P^{-1/2}\sigma(W)v|\,2^{-l}N$, and for given $l$ there are $2^l$ arcs $W$. By the Cauchy--Schwarz inequality
+\[
+|\ip{a_{P,Q}v}g_w|\le N\Bigl(q_1(P;v)^{1/2}+\sum_{l\ge1}2^{-l/2}q_{l+1}(P;v)^{1/2}\Bigr)\le CN\,\cQ_P(v)^{1/2}.
+\]
+Let $n=\ell(P,Q)$. Then $|J|=2^{-s-n}|P|$, and since $\gamma=\frac18$,
+\[
+\frac{|J||P|}{t^3}=8\,|J|^{5/8}|P|^{-13/8}\le8\,|P|^{-1}2^{-n/2}.
+\]
+Since $a_{P,Q}v\in\ran\mathsf D[Q]$, we get $\norm{a_{P,Q}v}_w^2\le C|P|^{-2}2^{-n}\tr(M_Pw(Q))\,\cQ_P(v)$. Finally, $\sum_Q\tr(M_Pw(Q))=\tr(M_Pw(P))\le\frac43\cA_0^2|P|^2$ by \eqref{eq:MMt} and \eqref{eq:A0}, where the sum is over all $Q\subset P$ with $\ell(P,Q)=n$.
+
+(ii) We may assume $S\ne\T$. Let $J\in\cJ(Q)$, $Q\subseteq S$, $\ell(S,Q)=n$, and let $y\notin S$. Then $\dist(J,y)\ge|J|^\gamma|S|^{1-\gamma}$ by \eqref{eq:good} and $\dist(J,y)\ge\dist(y,S)$, and so $|S|+\dist(y,S)\le2(|S|/|J|)^\gamma\dist(J,y)$, that is,
+\begin{equation}\label{eq:goodtail}
+\dist(J,y)^{-2}\le4\,(|S|/|J|)^{2\gamma}\,|S|^{-2}\,\omega_S(y)\qquad(y\notin S).
+\end{equation}
+By \eqref{eq:K1}, $|\tilde k_J(x,y)|\le C|J|(|S|/|J|)^{2\gamma}|S|^{-2}\omega_S(y)$ for $x\in J$. We use \eqref{eq:aform} with $E=\T\setminus S$ and Lemma~\ref{lem:cs}(i) with $\kappa_1$ and $\kappa_2$ proportional to $\omega_S^{1/2}$. Since $|J|=2^{-s-n}|S|$, this gives
+\[
+\norm{b_{S,Q}v}_w^2\le C\,2^{-(2-4\gamma)(n+s)}|S|^{-2}\,\tr\bigl(\widetilde M_Sw(Q)\bigr)\ip{\widetilde M_Sv}v .
+\]
+If $\cJ(Q)\ne\emptyset$, then $\widetilde M_S\le\Lambda2^{2\gamma(n+s)}M_S$ by \eqref{eq:good2}, and $2-4\gamma-2\gamma\ge1$. If $\cJ(Q)=\emptyset$, then $b_{S,Q}=0$. Now sum over $Q$ and use $\tr(\widetilde M_Sw(S))\le\cA_0^2|S|^2$.
+\end{proof}
+
+\section{Averages with respect to matrices of Poisson type}\label{sec:averages}
+
+Fix $S\in\cD$ and $f\in L^2(\sigma)$. For $Q\subseteq S$ let
+\begin{equation}\label{eq:z}
+u_Q=\sum_{Q\subseteq P\subseteq S}4^{-\ell(P,Q)}\mu_P,\qquad z_Q=M_Q^{-1}u_Q\in\E,\qquad z_{\widehat S}=0,\qquad\delta_Q=z_Q-z_{\widehat Q}.
+\end{equation}
+We call $z_Q$ the \emph{$S$-averages} of $f$. The matrix $M_Q$ contains the terms $\sigma(P)$ with $P\supsetneq S$, but $u_Q$ contains only $\mu_P$ with $P\subseteq S$. For $S=\T$ the symbol $\widehat S$ is formal, and we put $M_{\widehat\T}=0$. With $u_{\widehat S}=0$ we have, for all $Q\subseteq S$,
+\begin{equation}\label{eq:recursion}
+u_Q=\mu_Q+\tfrac14u_{\widehat Q},\qquad M_Q=\sigma(Q)+\tfrac14M_{\widehat Q},\qquad u_Q=M_Qz_Q,\qquad u_{\widehat Q}=M_{\widehat Q}z_{\widehat Q},
+\end{equation}
+and therefore
+\begin{equation}\label{eq:muz}
+\mu_Q-\sigma(Q)z_Q=\tfrac14M_{\widehat Q}\,\delta_Q .
+\end{equation}
+
+\begin{lemma}\label{lem:averages}
+Let $S$, $f$, $z_Q$ and $\delta_Q$ be as above.
+\begin{enumerate}
+\item[(i)] $\displaystyle\sum_{Q\subseteq S}\ip{M_Q\delta_Q}{\delta_Q}\le\norm{\one_Sf}_\sigma^2$.
+\item[(ii)] For $Q\subseteq S$ let $L_Q\colon\C^d\to\cH_Q$ be linear maps into Hilbert spaces, only finitely many of them different from $0$, with $L_Q=0$ on $\E^\perp$. Put
+\begin{equation}\label{eq:carl}
+S_Q=\sum_{R\subseteq Q}L_R^*L_R,\qquad N_Q=\sum_{Q\subseteq P\subseteq S}4^{-\ell(P,Q)}S_P\qquad(Q\subseteq S),
+\end{equation}
+and suppose that $N_Q\le K\,M_Q$ for all $Q\subseteq S$ with $L_Q\ne0$, where $K>0$ is a constant. Then $\displaystyle\sum_{Q\subseteq S}\norm{L_Qz_Q}^2\le8Kd^2\,\norm{\one_Sf}_\sigma^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We consider both parts together. For (i) let all $L_Q$ be $0$. The matrices $S_Q$ and $N_Q$ vanish on $\E^\perp$, and $\sum_{Q'\in\ch(Q)}S_{Q'}=S_Q-L_Q^*L_Q$. For $\lambda\ge0$ and $Q\subseteq S$ put
+\[
+\sigma_\lambda(Q)=\sigma(Q)+\lambda S_Q,\qquad M_Q(\lambda)=M_Q+\lambda N_Q,
+\]
+and $M_{\widehat S}(\lambda)=M_{\widehat S}$. Then $M_Q(\lambda)=\sigma_\lambda(Q)+\frac14M_{\widehat Q}(\lambda)$ for all $Q\subseteq S$. Let
+\[
+z_Q(\lambda)=M_Q(\lambda)^{-1}u_Q,\qquad F_Q(\lambda)=\ip{u_Q}{z_Q(\lambda)}\ge0,\qquad\delta_Q(\lambda)=z_Q(\lambda)-z_{\widehat Q}(\lambda),
+\]
+with $z_{\widehat S}(\lambda)=0$ and $F_{\widehat S}(\lambda)=0$, and let $G_Q(\lambda)=F_Q(\lambda)-\frac14F_{\widehat Q}(\lambda)$. We complete the square: for every $z\in\E$
+\begin{equation}\label{eq:square}
+F_Q(\lambda)=2\Re\ip{u_Q}z-\ip{M_Q(\lambda)z}z+\ip{M_Q(\lambda)(z_Q(\lambda)-z)}{z_Q(\lambda)-z}.
+\end{equation}
+Insert $u_Q=\mu_Q+\frac14u_{\widehat Q}$ and $M_Q(\lambda)=\sigma_\lambda(Q)+\frac14M_{\widehat Q}(\lambda)$. With $z=z_{\widehat Q}(\lambda)$ we get
+\begin{equation}\label{eq:G1}
+G_Q(\lambda)=2\Re\ip{\mu_Q}{z_{\widehat Q}(\lambda)}-\ip{\sigma_\lambda(Q)z_{\widehat Q}(\lambda)}{z_{\widehat Q}(\lambda)}+\ip{M_Q(\lambda)\delta_Q(\lambda)}{\delta_Q(\lambda)}.
+\end{equation}
+With $z=z_Q(\lambda)$, and since $2\Re\ip{u_{\widehat Q}}z-\ip{M_{\widehat Q}(\lambda)z}z\le F_{\widehat Q}(\lambda)$, we get
+\begin{equation}\label{eq:G2}
+G_Q(\lambda)\le2\Re\ip{\mu_Q}{z_Q(\lambda)}-\ip{\sigma_\lambda(Q)z_Q(\lambda)}{z_Q(\lambda)}\le\norm{\one_Qf}_\sigma^2 .
+\end{equation}
+The last step holds because $\sigma_\lambda(Q)\ge\sigma(Q)$ and $2\Re\ip{\mu_Q}z-\ip{\sigma(Q)z}z=\norm{\one_Qf}_\sigma^2-\norm{\one_Q(f-z)}^2_\sigma$.
+
+Now sum \eqref{eq:G1} over the children $Q'$ of $Q\subseteq S$. Since $\sum_{Q'}\mu_{Q'}=\mu_Q$ and $\sum_{Q'}\sigma_\lambda(Q')=\sigma_\lambda(Q)-\lambda L_Q^*L_Q$, the inequality \eqref{eq:G2} for $Q$ gives
+\[
+\sum_{Q'\in\ch(Q)}G_{Q'}(\lambda)\ge G_Q(\lambda)+\lambda\norm{L_Qz_Q(\lambda)}^2+\sum_{Q'\in\ch(Q)}\ip{M_{Q'}(\lambda)\delta_{Q'}(\lambda)}{\delta_{Q'}(\lambda)}.
+\]
+For $Q=S$, \eqref{eq:G1} says $G_S(\lambda)=\ip{M_S(\lambda)\delta_S(\lambda)}{\delta_S(\lambda)}$. We iterate from $S$ to the arcs of generation $n$, use \eqref{eq:G2} for these arcs and let $n\to\infty$. The result is
+\begin{equation}\label{eq:lambdasum}
+\lambda\sum_{Q\subseteq S}\norm{L_Qz_Q(\lambda)}^2+\sum_{Q\subseteq S}\ip{M_Q(\lambda)\delta_Q(\lambda)}{\delta_Q(\lambda)}\le\norm{\one_Sf}_\sigma^2 .
+\end{equation}
+For $\lambda=0$ this is (i).
+
+(ii) We have to pass from $\lambda>0$ to $\lambda=0$. We work on $\E$. Let $\mathcal L$ be the finite set of all $Q\subseteq S$ with $L_Q\ne0$. For $Q\in\mathcal L$ let $D_Q=M_Q^{-1/2}N_QM_Q^{-1/2}$. By hypothesis $0\le D_Q\le K$. We have $z_Q(\lambda)=M_Q^{-1/2}(1+\lambda D_Q)^{-1}M_Q^{-1/2}u_Q$. By Cramer's rule $\det(1+\lambda D_Q)L_Qz_Q(\lambda)$ is a polynomial in $\lambda$ with coefficients in $\cH_Q$, where $\det$ is the determinant on $\E$. Therefore
+\[
+p(\lambda)=\sum_{Q\in\mathcal L}\det(1+\lambda D_Q)^2\,\norm{L_Qz_Q(\lambda)}^2
+\]
+is a polynomial in the real variable $\lambda$. For $\lambda\ge0$ we have $1\le\det(1+\lambda D_Q)\le(1+K\lambda)^d$. So \eqref{eq:lambdasum} gives $0\le p(\lambda)\le\lambda^{-1}(1+K\lambda)^{2d}\norm{\one_Sf}_\sigma^2$ for $\lambda>0$. Lemma~\ref{lem:poly} for the polynomial $p(\lambda/K)$, with $n=2d$ and $b=K\norm{\one_Sf}_\sigma^2$, yields $\sum_Q\norm{L_Qz_Q}^2=p(0)\le8Kd^2\norm{\one_Sf}_\sigma^2$.
+\end{proof}
+
+The next lemma compares the $S$-averages $z_P$ with the ordinary averages $f_P$. Recall that $\cQ_P(v)$ depends only on the vectors $\sigma(W)v$ with $W\subseteq P$. So it does not change if a vector of $\ker\sigma(P)$ is added to $v$.
+
+\begin{lemma}\label{lem:errors}
+Let $S\in\cD$, $f\in L^2(\sigma)$, and let $z_P$ be the $S$-averages of $f$. Then
+\[
+\sum_{P\subseteq S}\cQ_P(f_P-z_P)\le C\norm{\one_Sf}_\sigma^2 .
+\]
+\end{lemma}
+\begin{proof}
+Let $l\ge1$, $P\subseteq S$, $W\subset P$ and $\ell(P,W)=l$. We write
+\[
+\sigma(W)(f_P-z_P)=\sigma(W)(f_P-f_W)+\bigl(\mu_W-\sigma(W)z_W\bigr)+\sigma(W)(z_W-z_P)
+\]
+and estimate the contributions of the three terms to $\sum_{P\subseteq S}q_l(P;f_P-z_P)$. Note that $|M_P^{-1/2}\sigma(W)v|^2\le\ip{\sigma(W)v}v$ by \eqref{eq:GHG}, because $\sigma(W)\le M_P$. Let $\phi_i=E_if-E_{i-1}f$ for $i\ge1$.
+
+\emph{First term.} If $\gen P=j$, then
+\[
+\sum_W\ip{\sigma(W)(f_P-f_W)}{f_P-f_W}=\norm{\one_P(E_{j+l}f-E_jf)}_\sigma^2=\sum_{i=1}^l\norm{\one_P\phi_{j+i}}_\sigma^2 .
+\]
+The functions $\one_S\phi_i$, $i>\gen S$, are orthogonal projections of $\one_Sf$ to mutually orthogonal subspaces. So the sum over all $P\subseteq S$ is at most $l\,\norm{\one_Sf}_\sigma^2$.
+
+\emph{Second term.} By \eqref{eq:muz} it is $\frac14M_{\widehat W}\delta_W$, and $\widehat W\subseteq P$. We have
+\[
+M_{\widehat W}=\sum_{\widehat W\subseteq R\subsetneq P}4^{-\ell(R,\widehat W)}\sigma(R)+4^{-\ell(P,\widehat W)}M_P\le\tfrac43\sigma(P)+M_P\le\tfrac73M_P .
+\]
+By \eqref{eq:GHG} (for $G=M_{\widehat W}$ and $H=\frac73M_P$) and since $M_{\widehat W}\le4M_W$, we get $|M_P^{-1/2}\frac14M_{\widehat W}\delta_W|^2\le\frac7{48}\ip{M_{\widehat W}\delta_W}{\delta_W}\le\frac7{12}\ip{M_W\delta_W}{\delta_W}$. For given $l$ every $W$ occurs for only one $P$. By Lemma~\ref{lem:averages}(i) the sum over $P$ and $W$ is at most $\norm{\one_Sf}^2_\sigma$.
+
+\emph{Third term.} $z_W-z_P$ is the sum of the $l$ vectors $\delta_R$ with $W\subseteq R\subsetneq P$. Hence
+\[
+\sum_W\ip{\sigma(W)(z_W-z_P)}{z_W-z_P}\le l\sum_{R\subsetneq P,\ \ell(P,R)\le l}\ip{\sigma(R)\delta_R}{\delta_R}.
+\]
+In the sum over $P\subseteq S$ every $R$ occurs at most $l$ times. By Lemma~\ref{lem:averages}(i) the result is at most $l^2\norm{\one_Sf}_\sigma^2$.
+
+Together $\sum_{P\subseteq S}q_l(P;f_P-z_P)\le3(l+1+l^2)\norm{\one_Sf}_\sigma^2$. Multiply by $2^{-l/2}$ and sum over $l\ge1$.
+\end{proof}
+
+\section{Tests with tails}\label{sec:testtails}
+
+\subsection{Hardy's inequality with matrix weights}
+For positive numbers the next lemma is the discrete form of Muckenhoupt's theorem on Hardy's inequality. For matrix weights on a half-line such a theorem was proved recently by Chen \cite{Ch26} (preprint of December 2026). Proposition~5.2 of that paper contains the lemma, with the sharp constant $4d^2$ in place of $64d^4$. We give a short proof of the discrete form for completeness; it uses the same argument as Lemma~\ref{lem:averages}.
+
+\begin{lemma}\label{lem:hardy}
+Let $w_0,\dots,w_m$ and $Z_0,\dots,Z_m$ be positive semidefinite $d\times d$ matrices, and let
+\[
+W_k=\sum_{i\le k}w_i,\qquad V_k=\sum_{i\ge k}Z_i,\qquad\norm{W_k^{1/2}V_k^{1/2}}\le1\qquad(0\le k\le m).
+\]
+Then for all $h_0,\dots,h_m\in\C^d$
+\[
+\sum_{k=0}^m\ip{w_kx_k}{x_k}\le64\,d^4\sum_{k=0}^m|h_k|^2,\qquad x_k=\sum_{i\ge k}Z_i^{1/2}h_i .
+\]
+\end{lemma}
+\begin{proof}
+We may assume that $Z_m$ is invertible. In the general case replace $Z_m$ by $Z_m+\eps$ and $h_m$ by $(Z_m+\eps)^{-1/2}Z_m^{1/2}h_m$; then the $x_k$ do not change, $|h_m|$ does not increase, and the hypothesis holds with $1+\eps\norm{W_m}$ in place of $1$ for the square of the norm. Let $\eps\to0$. So all $V_k$ are invertible. We shall use that for $H>0$ and $\Delta\ge0$
+\begin{equation}\label{eq:HDelta}
+H^{-1}-(H+\Delta)^{-1}\ge(H+\Delta)^{-1}\Delta(H+\Delta)^{-1} .
+\end{equation}
+Indeed, the left side is $(H+\Delta)^{-1}\Delta H^{-1}=(H+\Delta)^{-1}(\Delta+\Delta H^{-1}\Delta)(H+\Delta)^{-1}$.
+
+\emph{Step 1.} Let $A_k=\sum_{i\ge k}V_iw_iV_i$. We claim $A_k\le8d^2V_k$. Fix $k$, and for $i\ge k$ and $\lambda\ge0$ let $W_{k,i}=w_k+\dots+w_i$, $W_{k,k-1}=0$ and
+\[
+R_i^-=(V_i^{-1}+\lambda W_{k,i-1})^{-1},\qquad R_i=(V_i^{-1}+\lambda W_{k,i})^{-1} .
+\]
+By \eqref{eq:HDelta}, $\lambda R_iw_iR_i\le R_i^--R_i$, and $R_{i+1}^-\le R_i$ because $V_{i+1}\le V_i$. The sum over $i$ gives $\lambda\sum_{i\ge k}R_iw_iR_i\le R_k^-=V_k$. We have $R_i=V_i^{1/2}(1+\lambda D_i)^{-1}V_i^{1/2}$ with $D_i=V_i^{1/2}W_{k,i}V_i^{1/2}$, and $0\le D_i\le1$ by hypothesis. Let $e\in\C^d$. Then $p(\lambda)=\sum_{i\ge k}\det(1+\lambda D_i)^2|w_i^{1/2}R_ie|^2$ is a polynomial in $\lambda$, and $0\le p(\lambda)\le\lambda^{-1}(1+\lambda)^{2d}\ip{V_ke}e$ for $\lambda>0$. By Lemma~\ref{lem:poly}, $\ip{A_ke}e=p(0)\le8d^2\ip{V_ke}e$.
+
+\emph{Step 2.} For $\lambda\ge0$ let $B_k=\ip{(V_k+\lambda A_k)^{-1}x_k}{x_k}$, $B_{m+1}=0$ and $x_{m+1}=0$. We have $V_k+\lambda A_k=H_k+\Delta_k$ with $H_k=Z_k+V_{k+1}+\lambda A_{k+1}$ and $\Delta_k=\lambda V_kw_kV_k$. Since $x_k=Z_k^{1/2}h_k+x_{k+1}$,
+\begin{align*}
+\ip{H_k^{-1}x_k}{x_k}&=\sup_y\bigl(2\Re\ip{Z_k^{1/2}h_k+x_{k+1}}y-\ip{H_ky}y\bigr)\\
+&\le\sup_y\bigl(2\Re\ip{h_k}{Z_k^{1/2}y}-|Z_k^{1/2}y|^2\bigr)+\sup_y\bigl(2\Re\ip{x_{k+1}}y-\ip{(V_{k+1}+\lambda A_{k+1})y}y\bigr)\\
+&\le|h_k|^2+B_{k+1}.
+\end{align*}
+Together with \eqref{eq:HDelta} we get $B_k\le|h_k|^2+B_{k+1}-\lambda\,|w_k^{1/2}V_k(V_k+\lambda A_k)^{-1}x_k|^2$. So
+\[
+\lambda\sum_{k=0}^m|w_k^{1/2}V_k(V_k+\lambda A_k)^{-1}x_k|^2\le\sum_{k=0}^m|h_k|^2 .
+\]
+Here $V_k(V_k+\lambda A_k)^{-1}=V_k^{1/2}(1+\lambda D_k')^{-1}V_k^{-1/2}$ with $D_k'=V_k^{-1/2}A_kV_k^{-1/2}$, and $0\le D_k'\le8d^2$ by Step~1. We multiply the terms by $\det(1+\lambda D_k')^2$ and apply Lemma~\ref{lem:poly} as in the proof of Lemma~\ref{lem:averages}(ii), with $K=8d^2$. The result is $\sum_k|w_k^{1/2}x_k|^2\le8d^2\cdot8d^2\sum_k|h_k|^2$.
+\end{proof}
+
+\subsection{The sum along a chain of arcs}
+We are in the setting of Section~\ref{ss:setting}. For $Q\in\cD$ let
+\begin{equation}\label{eq:LQ}
+L_Q\colon\C^d\to\bigoplus_{R\in\ch(Q)}L^2(w),\qquad L_Qe=\bigl(\mathsf D[R]T(\one_\T e)\bigr)_{R\in\ch(Q)} .
+\end{equation}
+Only finitely many $L_Q$ are different from $0$, and $L_Q=0$ on $\E^\perp$. For $P\in\cD$ we have
+\begin{equation}\label{eq:SP}
+\ip{S_Pe}e=\sum_{R\subseteq P}\norm{L_Re}^2=\sum_{R\subsetneq P}\norm{\mathsf D[R]T(\one_\T e)}_w^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:chain}
+For all $Q\in\cD$ and $e\in\C^d$
+\[
+\sum_{P\supseteq Q}4^{-\ell(P,Q)}\ip{S_Pe}e\le C\bigl(\ft_\cD^2+d^4\cA_0^2\bigr)\ip{\widetilde M_Qe}e,\qquad\cA_0=\cA_0(\sigma,w).
+\]
+\end{lemma}
+This is the place where one would expect an energy condition. The point is that the sum is over the chain of the ancestors of one arc $Q$, and that the second moment of $w$ can be taken about the centre of $Q$ in all terms.
+\begin{proof}
+Let $Q=P_0\subset P_1\subset\dots\subset P_N=\T$ be the arcs of $\cD$ that contain $Q$, so $|P_k|=2^k|Q|$. Fix $e$. For $k<N$ let
+\[
+G_k=\{y\in\T\setminus P_k:\dist(y,P_k)\le|P_k|\},\qquad F_k=\{y\in\T:\dist(y,P_k)>|P_k|\}.
+\]
+Then $\one_\T=\one_{P_k}+\one_{G_k}+\one_{F_k}$, and so $\ip{S_{P_k}e}e\le3(\alpha_k+\beta_k+\nu_k)$, where
+\[
+\alpha_k=\sum_{R\subsetneq P_k}\norm{\mathsf D[R]T(\one_{P_k}e)}_w^2,\quad\beta_k=\sum_{R\subsetneq P_k}\norm{\mathsf D[R]T(\one_{G_k}e)}_w^2,\quad\nu_k=\sum_{R\subsetneq P_k}\norm{\mathsf D[R]T(\one_{F_k}e)}_w^2 .
+\]
+For $k=N$ only $\alpha_N$ is present.
+
+\emph{The numbers $\alpha_k$.} The ranges of the $\mathsf D[R]$ are orthogonal. So $\alpha_k\le\norm{T(\one_{P_k}e)}_w^2\le\ft_\cD^2\ip{\sigma(P_k)e}e$, and $\sum_k4^{-k}\alpha_k\le\ft_\cD^2\ip{M_Qe}e\le\frac43\ft_\cD^2\ip{\widetilde M_Qe}e$ by \eqref{eq:MMt}.
+
+\emph{The numbers $\beta_k$.} Let $J\in\cJ(R)$, $R\subsetneq P_k$. By \eqref{eq:K1} and \eqref{eq:goodtail} (for $S=P_k$) we have $|\tilde k_J(x,y)|\le C|J|(|P_k|/|J|)^{2\gamma}|P_k|^{-2}$ for $x\in J$ and $y\in G_k$. As in the proof of Lemma~\ref{lem:tails} it follows that
+\[
+\norm{\mathsf D_JT(\one_{G_k}e)}_w^2\le C\Bigl(\frac{|J|}{|P_k|}\Bigr)^{2-4\gamma}|P_k|^{-2}\,\tr\bigl(\sigma(G_k)w(J)\bigr)\ip{\sigma(G_k)e}e .
+\]
+Arcs $J$ of equal length are disjoint, and $J\subset P_k$. We sum over all $J$ and use \eqref{eq:A0} and the inequality $\omega_{P_k}\ge\frac14$ on $G_k$. This gives
+\[
+\beta_k\le C|P_k|^{-2}\,\tr\bigl(\sigma(G_k)w(P_k)\bigr)\ip{\sigma(G_k)e}e\le C\cA_0^2\ip{\sigma(G_k)e}e .
+\] If $y\in G_k$, then
+\[
+|Q|+\dist(y,Q)\le|P_k|+\dist(y,P_k)\le2|P_k|,
+\]
+that is, $4^{-k}\le4\omega_Q(y)$. The sum of $4^{-k}$ over all $k$ with $y\in G_k$ is at most $\frac43$ times its largest term. Hence
+\[
+\sum_{k<N}4^{-k}\sigma(G_k)\le\tfrac{16}3\widetilde M_Q\qquad\text{and}\qquad\sum_{k<N}4^{-k}\beta_k\le C\cA_0^2\ip{\widetilde M_Qe}e .
+\]
+
+\emph{The numbers $\nu_k$.} Let $x_Q$ be the centre of $Q$. If $x\in P_k$ and $y\in F_k$, then $\dist(x,y)>|P_k|\ge\dist(x,x_Q)$, and so $\dist(x_Q,y)\le2\dist(x,y)$. By Lemma~\ref{lem:kernel}(ii) with $x_0=x_Q$,
+\[
+T(\one_{F_k}e)(x)=c_k+\bigl(\chi(x)-\chi(x_Q)\bigr)X_ke+r_k(x)\quad(x\in P_k),\qquad X_k=\int_{F_k}k_1(x_Q,y)\,d\sigma(y),
+\]
+with a constant vector $c_k$ and $r_k(x)=\int_{F_k}\psi(x,y)\,d\sigma(y)e$. The projections $\mathsf D_J$ with $J\in\cJ(R)$, $R\subsetneq P_k$, have mutually orthogonal ranges of functions that vanish outside $P_k$, and $\mathsf D_J(\one_{P_k}c_k)=\mathsf D_J(\one_Jc_k)=0$. Therefore
+\begin{equation}\label{eq:nuk}
+\nu_k\le\norm{\one_{P_k}(T(\one_{F_k}e)-c_k)}_w^2\le2\,\norm{\one_{P_k}(\chi-\chi(x_Q))X_ke}_w^2+2\,\norm{\one_{P_k}r_k}_w^2 .
+\end{equation}
+On $F_k$ we have $|P_k|+\dist(y,P_k)\le2\dist(y,P_k)\le2\dist(x_Q,y)$, and therefore
+\begin{equation}\label{eq:farA2}
+\int_{F_k}\frac{d\sigma(y)}{\dist(x_Q,y)^2}\le4|P_k|^{-2}\widetilde M_{P_k},\qquad\tr\Bigl[\int_{F_k}\frac{d\sigma(y)}{\dist(x_Q,y)^2}\;w(P_k)\Bigr]\le4\cA_0^2 .
+\end{equation}
+
+\emph{The remainder in} \eqref{eq:nuk}. We have $|\psi(x,y)|\le C|P_k|^2\dist(x_Q,y)^{-1}\dist(x_Q,y)^{-2}$ for $x\in P_k$ and $y\in F_k$. By Lemma~\ref{lem:cs}(i) and \eqref{eq:farA2}
+\[
+\norm{\one_{P_k}r_k}_w^2\le C\cA_0^2|P_k|^4\int_{F_k}\frac{\ip{d\sigma(y)e}e}{\dist(x_Q,y)^4}.
+\]
+If $y\in F_k$, then $|P_k|<\dist(x_Q,y)$. So $\sum_k4^{-k}|P_k|^4\one_{F_k}(y)\le|Q|^2\sum_{|P_k|<\dist(x_Q,y)}|P_k|^2\le\frac43|Q|^2\dist(x_Q,y)^2$. Moreover $|Q|+\dist(y,Q)\le2\dist(x_Q,y)$ for such $y$. Hence
+\[
+\sum_{k<N}4^{-k}\norm{\one_{P_k}r_k}_w^2\le C\cA_0^2\int_{F_0}\frac{|Q|^2}{\dist(x_Q,y)^2}\ip{d\sigma(y)e}e\le C\cA_0^2\ip{\widetilde M_Qe}e .
+\]
+
+\emph{The main term in} \eqref{eq:nuk}. Let $A_0=P_0$ and $A_i=P_i\setminus P_{i-1}$ for $i\ge1$. For $x\in A_i$ we have $|\chi(x)-\chi(x_Q)|\le2\pi\dist(x,x_Q)\le2\pi|P_i|$. So
+\begin{equation}\label{eq:secondmoment}
+\norm{\one_{P_k}(\chi-\chi(x_Q))X_ke}_w^2\le C\sum_{i=0}^k|P_i|^2\ip{w(A_i)X_ke}{X_ke}.
+\end{equation}
+Since $4^{-k}|P_i|^2=4^{-(k-i)}|Q|^2$, it follows with $k=i+n$ that
+\begin{equation}\label{eq:shift}
+\sum_{k<N}4^{-k}\norm{\one_{P_k}(\chi-\chi(x_Q))X_ke}_w^2\le C|Q|^2\sum_{n\ge0}4^{-n}\sum_{i=0}^{N-1-n}\ip{w(A_i)X_{i+n}e}{X_{i+n}e}.
+\end{equation}
+Fix $n$ with $0\le n\le N-1$ and let $m=N-1-n$. We have $F_{k+1}\subset F_k$, because $\dist(y,P_k)\ge\dist(y,P_{k+1})$. For $0\le i<m$ let $F'_i=F_{i+n}\setminus F_{i+n+1}$, let $F'_m=F_{m+n}$, and let
+\[
+Z_i=\int_{F'_i}\frac{d\sigma(y)}{\dist(x_Q,y)^2},\qquad y_i=\int_{F_i'}k_1(x_Q,y)\,d\sigma(y)e .
+\]
+Then $X_{k+n}e=\sum_{i\ge k}y_i$. Since $|k_1(x_Q,y)|\le\dist(x_Q,y)^{-2}$, the Cauchy--Schwarz inequality gives $|\ip{y_i}v|\le\ip{Z_ie}e^{1/2}\ip{Z_iv}v^{1/2}$ for all $v\in\C^d$. So $y_i=Z_i^{1/2}h_i$ with $|h_i|\le\ip{Z_ie}e^{1/2}$. We apply Lemma~\ref{lem:hardy} to the matrices $w_i=w(A_i)$ and $Z_i$. In the notation of the lemma $W_k=w(P_k)\le w(P_{k+n})$ and $V_k=\int_{F_{k+n}}\dist(x_Q,y)^{-2}d\sigma(y)$. By \eqref{eq:farA2}, $\norm{W_k^{1/2}V_k^{1/2}}^2\le\tr(V_kw(P_{k+n}))\le4\cA_0^2$. So the lemma, for the matrices $w_i/(4\cA_0^2)$, gives
+\[
+\sum_{i=0}^{m}\ip{w(A_i)X_{i+n}e}{X_{i+n}e}\le Cd^4\cA_0^2\sum_{i=0}^m|h_i|^2\le Cd^4\cA_0^2\int_{F_0}\frac{\ip{d\sigma(y)e}e}{\dist(x_Q,y)^2}\le Cd^4\cA_0^2|Q|^{-2}\ip{\widetilde M_Qe}e .
+\]
+(If $\cA_0=0$, then the left side is $0$.) We insert this in \eqref{eq:shift} and sum over $n$. Together with the estimate of the remainder this gives $\sum_{k<N}4^{-k}\nu_k\le Cd^4\cA_0^2\ip{\widetilde M_Qe}e$, and the lemma is proved.
+\end{proof}
+
+\section{A Carleson embedding theorem with transport}\label{sec:transport}
+
+For $Q\in\cD$ let $J_Q=1-M_Q^{-1}\sigma(Q)$ on $\E$. By \eqref{eq:recursion},
+\[
+J_Q=\tfrac14M_Q^{-1}M_{\widehat Q},
+\]
+and $J_\T=0$. Clearly $J_Qv=v$ if $\sigma(Q)v=0$. For $R\subseteq S$ put
+\[
+J_{R,S}=J_{\widehat R}\cdots J_S .
+\]
+This is the product over the arcs $P$ with $R\subsetneq P\subseteq S$, and the factor of the largest arc acts first; $J_{S,S}=1$. So $J_{R,S}=J_{R,S'}J_S$ if $R\subseteq S'\in\ch(S)$. Put $\Theta=M_Q^{-1/2}\sigma(Q)M_Q^{-1/2}$. Then $0\le\Theta\le1$ on $\E$, and
+\begin{equation}\label{eq:contraction}
+J_Q^*\sigma(Q)J_Q=M_Q^{1/2}(1-\Theta)\Theta(1-\Theta)M_Q^{1/2}\le M_Q^{1/2}\Theta M_Q^{1/2}=\sigma(Q).
+\end{equation}
+In other words, $J_Q$ is a contraction in the seminorm $\ip{\sigma(Q)v}v^{1/2}$.
+
+\begin{lemma}\label{lem:transport}
+Let $f\in L^2(\sigma)$, let $z_Q$ be the $\T$-averages of $f$, that is \eqref{eq:z} with $S=\T$, and let $v_Q=f_Q-z_{\widehat Q}$ for $Q\in\cD$; so $v_\T=f_\T$. Let $\Gamma_Q\colon\E\to\cH_Q$ be linear maps with $\Gamma_Q=0$ on $\ker\sigma(Q)$, only finitely many of them different from $0$, such that
+\begin{equation}\label{eq:carl2}
+\sum_{R\subseteq S}\norm{\Gamma_RJ_{R,S}v}^2\le\ip{\sigma(S)v}v\qquad\text{for all }S\in\cD,\ v\in\E .
+\end{equation}
+Then $\displaystyle\sum_{Q\in\cD}\norm{\Gamma_Qv_Q}^2\le8d^2\norm f_\sigma^2$.
+\end{lemma}
+\begin{proof}
+\emph{A recursion for $v_Q$.} By \eqref{eq:recursion}, $M_Qz_Q=\sigma(Q)f_Q+\frac14M_{\widehat Q}z_{\widehat Q}$. Hence $M_Q(f_Q-z_Q)=\frac14M_{\widehat Q}(f_Q-z_{\widehat Q})$, that is, $f_Q-z_Q=J_Qv_Q$. So for $Q'\in\ch(Q)$
+\begin{equation}\label{eq:vrec}
+v_{Q'}=J_Qv_Q+(f_{Q'}-f_Q),\qquad\sum_{Q'\in\ch(Q)}\sigma(Q')(f_{Q'}-f_Q)=\mu_Q-\sigma(Q)f_Q=0 .
+\end{equation}
+
+\emph{A functional.} Let $S_Q$ be the matrix with $\ip{S_Qv}v=\sum_{R\subseteq Q}\norm{\Gamma_RJ_{R,Q}v}^2$. Then $S_Q\le\sigma(Q)$ by \eqref{eq:carl2}, and
+\begin{equation}\label{eq:SQ}
+S_Q=\Gamma_Q^*\Gamma_Q+J_Q^*\Bigl(\sum_{Q'\in\ch(Q)}S_{Q'}\Bigr)J_Q .
+\end{equation}
+For $\lambda\ge0$ let $F_Q(\lambda)$ be the maximum of $2\Re\ip{\sigma(Q)v_Q}y-\ip{(\sigma(Q)+\lambda S_Q)y}y$ over $y\in\E$. It is attained at
+\[
+y_Q(\lambda)=(\sigma(Q)^\dagger)^{1/2}(1+\lambda D_Q)^{-1}\sigma(Q)^{1/2}v_Q,\qquad D_Q=(\sigma(Q)^\dagger)^{1/2}S_Q(\sigma(Q)^\dagger)^{1/2},\quad0\le D_Q\le1 .
+\]
+Indeed, $S_Q\le\sigma(Q)$ implies $S_Q=\sigma(Q)^{1/2}D_Q\sigma(Q)^{1/2}$, and so $(\sigma(Q)+\lambda S_Q)y_Q(\lambda)=\sigma(Q)v_Q$. We have $0\le F_Q(\lambda)\le F_Q(0)=\ip{\sigma(Q)v_Q}{v_Q}$. Let $\Delta_Q=\sigma(Q)-J_Q^*\sigma(Q)J_Q$. By \eqref{eq:contraction}, $\Delta_Q\ge0$. Let $y=y_Q(\lambda)$, and take the vector $J_Qy$ in the definition of $F_{Q'}(\lambda)$ for both children $Q'$ of $Q$. By \eqref{eq:vrec} and \eqref{eq:SQ}
+\begin{align}
+\sum_{Q'\in\ch(Q)}F_{Q'}(\lambda)&\ge2\Re\ip{\sigma(Q)J_Qv_Q}{J_Qy}-\ip{\sigma(Q)J_Qy}{J_Qy}-\lambda\ip{S_Qy}y+\lambda\norm{\Gamma_Qy}^2\notag\\
+&=F_Q(\lambda)+\lambda\norm{\Gamma_Qy}^2-\bigl(2\Re\ip{\Delta_Qv_Q}y-\ip{\Delta_Qy}y\bigr)\notag\\
+&\ge F_Q(\lambda)+\lambda\norm{\Gamma_Qy_Q(\lambda)}^2-\ip{\Delta_Qv_Q}{v_Q}.\label{eq:Fstep}
+\end{align}
+On the other hand, the mixed terms vanish by \eqref{eq:vrec}, and so
+\begin{equation}\label{eq:vstep}
+\sum_{Q'\in\ch(Q)}\ip{\sigma(Q')v_{Q'}}{v_{Q'}}=\ip{\sigma(Q)v_Q}{v_Q}-\ip{\Delta_Qv_Q}{v_Q}+\sum_{Q'\in\ch(Q)}\ip{\sigma(Q')(f_{Q'}-f_Q)}{f_{Q'}-f_Q}.
+\end{equation}
+We sum \eqref{eq:Fstep} and \eqref{eq:vstep} over all $Q$ with $\gen Q<n$. With $\phi_i=E_if-E_{i-1}f$ we obtain
+\begin{align*}
+\lambda\sum_{\gen Q<n}\norm{\Gamma_Qy_Q(\lambda)}^2&\le\sum_{\gen Q=n}F_Q(\lambda)-F_\T(\lambda)+\sum_{\gen Q<n}\ip{\Delta_Qv_Q}{v_Q}\\
+&\le\sum_{\gen Q=n}\ip{\sigma(Q)v_Q}{v_Q}+\sum_{\gen Q<n}\ip{\Delta_Qv_Q}{v_Q}=\norm{E_0f}_\sigma^2+\sum_{i=1}^n\norm{\phi_i}_\sigma^2\le\norm f_\sigma^2 .
+\end{align*}
+Hence $\lambda\sum_Q\norm{\Gamma_Qy_Q(\lambda)}^2\le\norm f_\sigma^2$ for all $\lambda>0$.
+
+\emph{From $\lambda>0$ to $\lambda=0$.} The vector $\det(1+\lambda D_Q)\Gamma_Qy_Q(\lambda)$ is a polynomial in $\lambda$, and $1\le\det(1+\lambda D_Q)\le(1+\lambda)^d$ for $\lambda\ge0$. So $p(\lambda)=\sum_Q\det(1+\lambda D_Q)^2\norm{\Gamma_Qy_Q(\lambda)}^2$ is a polynomial with $0\le p(\lambda)\le\lambda^{-1}(1+\lambda)^{2d}\norm f_\sigma^2$ for $\lambda>0$. By Lemma~\ref{lem:poly}, $\sum_Q\norm{\Gamma_Qy_Q(0)}^2=p(0)\le8d^2\norm f_\sigma^2$. Finally, $y_Q(0)$ is the orthogonal projection of $v_Q$ to $\ran\sigma(Q)$, and therefore $\Gamma_Qy_Q(0)=\Gamma_Qv_Q$.
+\end{proof}
+
+If all $J_Q$ are replaced by $1$ and $v_Q$ by $f_Q$, this is the matrix Carleson embedding theorem of Culiuc and Treil \cite{CT19} for the dyadic tree, with their proof. The new point is that it is enough that the increments are orthogonal and that the transport from an arc to its children is contractive.
+
+\section{Proof of the main estimate}\label{sec:proofmain}
+
+We prove Proposition~\ref{prop:main}. Let $\cA_0=\cA_0(\sigma,w)$, $\ft=\ft_\cD$ and $f\in L^2(\sigma)$.
+
+\subsection{Averages on the ancestors}
+Let $\phi_0=E_0f$ and $\phi_i=E_if-E_{i-1}f$, $i\ge1$. For $Q\in\cD_j$ and $i\le j$ let $P_i(Q)$ be the arc of $\cD_i$ that contains $Q$. On $P_i(Q)$ we have $\phi_0+\dots+\phi_i=f_{P_i(Q)}$. Hence
+\[
+\sum_{i=0}^j\one_{P_i(Q)}\phi_i=\one_Qf_Q+\sum_{P\supsetneq Q}\one_{P\setminus P[Q]}f_P .
+\]
+With
+\[
+X_Q=\mathsf D[Q]T(\one_Qf_Q)+\sum_{P\supsetneq Q}a_{P,Q}f_P
+\]
+we therefore get
+\begin{equation}\label{eq:step1}
+\mathsf D[Q]TE_jf=X_Q+\sum_{i=1}^j\mathsf D[Q]T\bigl(\one_{\T\setminus P_i(Q)}\phi_i\bigr).
+\end{equation}
+Let $V_{j,i}=\sum_{Q\in\cD_j}\mathsf D[Q]T(\one_{\T\setminus P_i(Q)}\phi_i)$ for $1\le i\le j\le m$. Let $g\in L^2(w)$. By \eqref{eq:cancel} we have $\int dw\,\mathsf D_Jg=0$, and therefore
+\[
+\ip{V_{j,i}}g_w=\iint\kappa\,\ip{d\sigma\phi_i}{dw\sum_J\mathsf D_Jg},\qquad\kappa(x,y)=\tilde k_J(x,y)
+\]
+for $x\in J\in\cJ(Q)$, $Q\in\cD_j$ and $y\notin P_i(Q)$, and $\kappa=0$ otherwise. For such $x,y$ the condition \eqref{eq:good} gives $\dist(J,y)\ge t_{j,i}$ with $t_{j,i}=|J|^\gamma2^{-i(1-\gamma)}\ge|J|$. So $\dist(x,y)\le\dist(J,y)+|J|\le2\dist(J,y)$, and \eqref{eq:K1} yields $|\kappa(x,y)|\le C|J|\dist(x,y)^{-2}\one_{\{\dist(x,y)\ge t_{j,i}\}}$. By Lemma~\ref{lem:schur}(ii), and since $|J|=2^{-s-j}$,
+\[
+\norm{V_{j,i}}_w\le C\cA_0\frac{|J|}{t_{j,i}}\norm{\phi_i}_\sigma\le C\cA_0\,2^{-(1-\gamma)(j-i)}\norm{\phi_i}_\sigma .
+\]
+If $n=j-i$ is fixed, then the vectors $V_{i+n,i}$ are mutually orthogonal. By Minkowski's inequality
+\[
+\Bigl\|\sum_{1\le i\le j\le m}V_{j,i}\Bigr\|_w\le\sum_{n\ge0}\Bigl(\sum_i\norm{V_{i+n,i}}_w^2\Bigr)^{1/2}\le C\cA_0\norm f_\sigma .
+\]
+Since the ranges of the operators $\mathsf D[Q]$ are orthogonal, it remains to show
+\begin{equation}\label{eq:XQ}
+\sum_{\gen Q\le m}\norm{X_Q}_w^2\le C_s\Lambda d^4(d^2\cA_0+\ft)^2\norm f_\sigma^2 .
+\end{equation}
+
+\subsection{The local operators}
+For $Q\in\cD$ and $e\in\E$ let $\Gamma_Qe=\mathsf D[Q]T(\one_Qe)$. If $\sigma(Q)e=0$, then $\Gamma_Qe=0$. Since the ranges of the operators $\mathsf D[R]$ are orthogonal,
+\begin{equation}\label{eq:testlocal}
+\sum_{R\subseteq Q}\norm{\mathsf D[R]T(\one_Qe)}_w^2\le\norm{T(\one_Qe)}_w^2\le\ft^2\ip{\sigma(Q)e}e .
+\end{equation}
+We claim that
+\begin{equation}\label{eq:Gammacarl}
+\sum_{R\subseteq S}\norm{\Gamma_RJ_{R,S}v}_w^2\le C_s\Lambda d^2(d^2\cA_0+\ft)^2\ip{\sigma(S)v}v\qquad\text{for }S\in\cD,\ v\in\E .
+\end{equation}
+
+Let $\zeta_Q$, $Q\subseteq S$, be the $S$-averages of the function $\one_Sv$, let $\zeta_{\widehat S}=0$ and $\delta_Q=\zeta_Q-\zeta_{\widehat Q}$. Here $\mu_Q=\sigma(Q)v$, and so $M_Q\zeta_Q=\sigma(Q)v+\frac14M_{\widehat Q}\zeta_{\widehat Q}$. This gives $v-\zeta_Q=J_Q(v-\zeta_{\widehat Q})$ for $Q\subseteq S$, and by induction
+\begin{equation}\label{eq:Jzeta}
+J_{R,S}v=v-\zeta_{\widehat R},\qquad R\subseteq S .
+\end{equation}
+Let $R\subseteq S$. We have
+\begin{align*}
+\Gamma_Rv&=\mathsf D[R]T(\one_Sv)-\sum_{R\subsetneq P\subseteq S}a_{P,R}v,\\
+\Gamma_R\zeta_{\widehat R}&=\mathsf D[R]T(\one_\T\zeta_{\widehat R})-\sum_{P\supsetneq R}a_{P,R}\zeta_{\widehat R}.
+\end{align*}
+Put $\zeta'_P=\zeta_P$ for $P\subseteq S$ and $\zeta'_P=0$ for $P\supsetneq S$. If $P\supsetneq R$, then $\zeta_{\widehat R}-\zeta'_P$ is the sum of the vectors $\delta_{R'}$ with $\widehat R\subseteq R'\subseteq S$ and $R'\subsetneq P$. Hence
+\[
+\sum_{P\supsetneq R}a_{P,R}(\zeta_{\widehat R}-\zeta'_P)=\sum_{\widehat R\subseteq R'\subseteq S}\ \sum_{P\supsetneq R'}a_{P,R}\delta_{R'}=\sum_{\widehat R\subseteq R'\subseteq S}b_{R',R}\delta_{R'} .
+\]
+We subtract the two formulas and get
+\begin{equation}\label{eq:fourterms}
+\Gamma_RJ_{R,S}v=\mathsf D[R]T(\one_Sv)-\mathsf D[R]T(\one_\T\zeta_{\widehat R})-\sum_{R\subsetneq P\subseteq S}a_{P,R}(v-\zeta_P)+\sum_{\widehat R\subseteq R'\subseteq S}b_{R',R}\delta_{R'} .
+\end{equation}
+For $R=S$ only the first term on the right is different from $0$. We estimate the sum of the squares of the norms over $R\subseteq S$ for each of the four terms.
+
+\emph{First term.} By \eqref{eq:testlocal} for $Q=S$ the sum is at most $\ft^2\ip{\sigma(S)v}v$.
+
+\emph{Second term.} Let $L_Q$ be the maps \eqref{eq:LQ}. Then the sum is equal to $\sum_{Q\subseteq S}\norm{L_Q\zeta_Q}^2$, because every $R\subsetneq S$ is a child of exactly one $Q\subseteq S$ and $\zeta_{\widehat R}=\zeta_Q$. We apply Lemma~\ref{lem:averages}(ii). Let $Q\subseteq S$ and $L_Q\ne0$. Then $\cJ(R)\ne\emptyset$ for some $R\in\ch(Q)$. The arcs $J\in\cJ(R)$ have the length $2^{-s-1}|Q|$, and \eqref{eq:good2} with $P=Q$ gives $\widetilde M_Q\le\Lambda2^{2\gamma(s+1)}M_Q$. By Lemma~\ref{lem:chain} the matrix $N_Q$ in \eqref{eq:carl} satisfies
+\[
+N_Q\le C(\ft^2+d^4\cA_0^2)\widetilde M_Q\le C_s\Lambda(\ft+d^2\cA_0)^2M_Q .
+\]
+So the sum is at most $C_s\Lambda d^2(\ft+d^2\cA_0)^2\norm{\one_Sv}_\sigma^2$.
+
+\emph{Third term.} Let $n=\ell(P,R)\ge1$ be fixed. Let $f_P$ be the ordinary averages of the function $\one_Sv$. Then $f_P-v\in\ker\sigma(P)$, and neither $a_{P,R}$ nor $\cQ_P$ changes if a vector of $\ker\sigma(P)$ is added to the argument. By Lemma~\ref{lem:tails}(i) and Lemma~\ref{lem:errors}
+\[
+\sum_{P\subseteq S}\ \sum_{R\subset P,\ \ell(P,R)=n}\norm{a_{P,R}(v-\zeta_P)}_w^2\le C\cA_0^22^{-n}\sum_{P\subseteq S}\cQ_P(f_P-\zeta_P)\le C\cA_0^22^{-n}\norm{\one_Sv}_\sigma^2 .
+\]
+For every $R$ there is at most one $P$ with $\ell(P,R)=n$. So Minkowski's inequality for the sum over $n$ gives the bound $C\cA_0^2\ip{\sigma(S)v}v$.
+
+\emph{Fourth term.} Let $n=\ell(R',R)\ge1$ be fixed. By Lemma~\ref{lem:tails}(ii) and Lemma~\ref{lem:averages}(i)
+\[
+\sum_{R'\subseteq S}\ \sum_{R\subset R',\ \ell(R',R)=n}\norm{b_{R',R}\delta_{R'}}_w^2\le C\Lambda\cA_0^22^{-n}\sum_{R'\subseteq S}\ip{M_{R'}\delta_{R'}}{\delta_{R'}}\le C\Lambda\cA_0^22^{-n}\norm{\one_Sv}_\sigma^2 ,
+\]
+and we use Minkowski's inequality again. This proves \eqref{eq:Gammacarl}.
+
+\subsection{End of the proof}
+Now let $z_Q$ be the $\T$-averages of $f$, $\delta_Q=z_Q-z_{\widehat Q}$ and $v_Q=f_Q-z_{\widehat Q}$. We have
+\[
+\mathsf D[Q]T(\one_Qf_Q)=\Gamma_Qv_Q+\mathsf D[Q]T(\one_\T z_{\widehat Q})-\sum_{P\supsetneq Q}a_{P,Q}z_{\widehat Q},\qquad z_{\widehat Q}-z_P=\sum_{\widehat Q\subseteq R'\subsetneq P}\delta_{R'}\quad(P\supsetneq Q).
+\]
+As in \eqref{eq:fourterms} it follows that
+\begin{equation}\label{eq:final}
+X_Q=\Gamma_Qv_Q+\mathsf D[Q]T(\one_\T z_{\widehat Q})+\sum_{P\supsetneq Q}a_{P,Q}(f_P-z_P)-\sum_{\widehat Q\subseteq R'\subsetneq\T}b_{R',Q}\delta_{R'} ;
+\end{equation}
+for $Q=\T$ this is $X_\T=\Gamma_\T f_\T$. We sum the squares of the norms over all $Q$. By \eqref{eq:Gammacarl} the maps $\Gamma_Q$, multiplied by a suitable constant, satisfy \eqref{eq:carl2}. So Lemma~\ref{lem:transport} shows that the first term contributes at most $C_s\Lambda d^4(d^2\cA_0+\ft)^2\norm f_\sigma^2$. The other three terms are treated as the second, third and fourth term of \eqref{eq:fourterms}, with $S=\T$ and with $f$ instead of $\one_Sv$. Their contributions are at most $C_s\Lambda d^2(d^2\cA_0+\ft)^2\norm f_\sigma^2$, $C\cA_0^2\norm f_\sigma^2$ and $C\Lambda\cA_0^2\norm f_\sigma^2$. This is \eqref{eq:XQ}, and Proposition~\ref{prop:main} is proved.\qed
+
+\section{Proof of Theorem~\ref{thm:T1}}\label{sec:proofT1}
+
+Let $T=T_\rh$ and $\mathcal N=\norm T$. We know that $\mathcal N<\infty$, and we may assume that $\cA$, $\ft_\rh$ and $\ft_\rh^*$ are finite. Let $\cD=\cD^a$ and $\cD'=\cD^b$ be two dyadic grids. Let $E_j$ be the orthogonal projection in $L^2(\sigma)$ onto the functions that are constant on every arc of $\cD_j$, and let $E_j^w$ be the orthogonal projection in $L^2(w)$ onto the functions that are constant on every arc of $\cD_j'$. For $I\in\cD_i$ and $J\in\cD_j'$ let
+\[
+\Delta_I=\one_I(E_{i+1}-E_i),\quad\Delta_i=E_{i+1}-E_i=\sum_{I\in\cD_i}\Delta_I,\quad
+\Delta_J^w=\one_J(E_{j+1}^w-E_j^w),\quad\Delta_j^w=E_{j+1}^w-E_j^w .
+\]
+Since $E_i\le E_{i+1}$, the $\Delta_I$ are orthogonal projections with mutually orthogonal ranges, and the same holds for the $\Delta_J^w$. We have $\Delta_I(\one_Ie)=0$ and $\Delta_J^w(\one_Je)=0$ for all $e\in\C^r$. The function $\Delta_If$ is constant on each child of $I$. Continuous functions are dense in $L^2(\sigma)$ and can be approximated uniformly by functions that are constant on the arcs of $\cD_j$. So $E_jf\to f$ and $E_j^wg\to g$ as $j\to\infty$.
+
+\subsection{Good and bad arcs}\label{ss:good}
+Let $s\ge1$ be an integer and $\Lambda\ge8$; both will be fixed below. Let $\partial P$ be the set of the two end points of an arc $P\ne\T$. We say that $J\in\cD'$ is \emph{good} if
+\begin{align}
+\dist(J,\partial P)&\ge|J|^\gamma|P|^{1-\gamma}&&\text{for all }P\in\cD\text{ with }2^s|J|\le|P|\le\tfrac12,\label{eq:g1}\\
+\widetilde M_P[\sigma]&\le\Lambda\,(|P|/|J|)^{2\gamma}M_P[\sigma]&&\text{for all }P\in\cD\text{ with }J\subset P\text{ and }|P|\ge2^s|J|,\label{eq:g2}
+\end{align}
+where $M_P[\sigma]$ is formed with the grid $\cD$. Otherwise $J$ is \emph{bad}. In the same way we define good and bad arcs $I\in\cD$ with respect to the grid $\cD'$ and the measure $w$.
+
+\begin{lemma}\label{lem:bad}
+Let $a$ be uniformly distributed on $[0,1)$, and let $b$ and $J\in\cD^b$ be fixed. Then
+\[
+\P(J\text{ is bad})\le3\sum_{i\ge s}2^{-\gamma i}+200\,r\,\Lambda^{-1/2}.
+\]
+The same holds for $I\in\cD^a$ if $a$ is fixed and $b$ is random.
+\end{lemma}
+\begin{proof}
+Let $i\ge s$ with $2^i|J|\le\frac12$. The end points of the arcs of $\cD$ of length $2^i|J|$ are the points $e^{2\pi\mathrm i t}$ with $t\in a+2^i|J|\Z$. The probability that one of them has a distance less than $\tau=|J|^\gamma(2^i|J|)^{1-\gamma}$ from $J$ is at most $(|J|+2\tau)/(2^i|J|)\le3\cdot2^{-\gamma i}$. This gives the first sum. If \eqref{eq:g1} holds, then for every $i\ge s$ with $2^i|J|\le1$ there is an arc $P_i\in\cD$ with $J\subset P_i$ and $|P_i|=2^i|J|$, because $J$ is connected.
+
+We estimate the probability that $P=P_i$ exists and violates \eqref{eq:g2}. Let
+\[
+n(y)=\Bigl(\frac{2^i|J|}{2^i|J|+\dist(y,J)}\Bigr)^2,\qquad N=\int_\T n\,d\sigma .
+\]
+These do not depend on $a$. Since $\dist(y,J)\le|P|+\dist(y,P)$, we have $\omega_P\le4n$ and $\widetilde M_P\le4N$. Moreover $M_P=\int m_P\,d\sigma$ with $m_P(y)=\sum4^{-\ell(A,P)}$, where the sum is over all $A\in\cD$ with $P\cup\{y\}\subset A$. Let $0<\eta\le1$ and
+\[
+B=\{y\in\T:m_P(y)<\eta\,n(y)\}.
+\]
+Fix $y$, and let $l\ge0$ be the largest integer with $4^{-l}\ge\eta\,n(y)$. Then $2^l|P|\ge\frac12\eta^{-1/2}n(y)^{-1/2}|P|=\frac12\eta^{-1/2}(|P|+\dist(y,J))$. If $y\in B$, then $2^l|P|<1$, and the arc $A\in\cD$ with $P\subseteq A$ and $|A|=2^l|P|$ does not contain $y$. (Otherwise $m_P(y)\ge4^{-l}$, or $m_P(y)\ge4^{-\ell(\T,P)}\ge4^{-l}$.) But $A$ contains $J$. So the shorter arc between $y$ and $J$, which has the length $\dist(y,J)$, contains an end point of $A$. The probability of this is at most $\dist(y,J)/|A|\le2\eta^{1/2}$.
+
+Let $R=N^{-1/2}\bigl(\int_Bn\,d\sigma\bigr)N^{-1/2}$ on $\E=\ran\sigma(\T)$, where $N$ is positive definite. By Fubini's theorem the expectation of $\tr R$ over the event that $P_i$ exists is at most
+\[
+2\eta^{1/2}\int_\T n\,d\tr\bigl(N^{-1/2}\sigma N^{-1/2}\bigr)=2\eta^{1/2}\dim\E\le2r\eta^{1/2}.
+\]
+So $\tr R\le\frac12$ outside of an event of probability at most $4r\eta^{1/2}$. If $\tr R\le\frac12$, then $\int_Bn\,d\sigma\le\frac12N$ and
+\[
+M_P\ge\eta\int_{\T\setminus B}n\,d\sigma\ge\tfrac12\eta N\ge\tfrac18\eta\,\widetilde M_P .
+\]
+With $\eta=8\Lambda^{-1}2^{-2\gamma i}$ this is \eqref{eq:g2}, because $|P|/|J|=2^i$. The sum of the exceptional probabilities is at most $\sum_{i\ge s}4r(8/\Lambda)^{1/2}2^{-\gamma i}\le200\,r\Lambda^{-1/2}$, since $\sum_{i\ge1}2^{-i/8}<12$. The proof for $I\in\cD^a$ is the same.
+\end{proof}
+
+The arcs $P$, the matrices $M_P$, $\widetilde M_P$ and the averages of $f$ over $P$ are Borel functions of $a$. (The coefficient vector $\sigma(I)^\dagger\int_Id\sigma f$ is the limit of $(\sigma(I)+\frac1n)^{-1}\int_Id\sigma f$.) So all expectations below make sense.
+
+We fix $s$ such that $3\sum_{i\ge s}2^{-\gamma i}\le\frac1{32}$, and then $\Lambda=Cr^2$ such that $200\,r\Lambda^{-1/2}\le\frac1{32}$. So $s$ is an absolute constant, and every arc is bad with probability at most $\frac1{16}$. Let $f\in L^2(\sigma)$ and $g\in L^2(w)$ with $\norm f_\sigma=\norm g_w=1$, and
+\[
+f_{\rm bad}=\sum_{I\ \text{bad}}\Delta_If,\qquad f_{\rm good}=f-f_{\rm bad},\qquad g_{\rm bad}=\sum_{J\ \text{bad}}\Delta_J^wg,\qquad g_{\rm good}=g-g_{\rm bad}.
+\]
+Let $a$ and $b$ be independent and uniformly distributed on $[0,1)$. Since $\Delta_J^wg$ does not depend on $a$,
+\[
+\EE\norm{g_{\rm bad}}_w^2=\EE_b\sum_J\P_a(J\text{ is bad})\norm{\Delta_J^wg}_w^2\le\tfrac1{16},
+\]
+and in the same way $\EE\norm{f_{\rm bad}}_\sigma^2\le\frac1{16}$. So there is a pair $(a,b)$ with $\norm{f_{\rm bad}}_\sigma^2+\norm{g_{\rm bad}}_w^2\le\frac18$, and then $\norm{f_{\rm bad}}_\sigma+\norm{g_{\rm bad}}_w\le\frac12$. For this pair
+\[
+|\ip{Tf}g_w|\le|\ip{Tf_{\rm good}}{g_{\rm good}}_w|+\mathcal N\bigl(\norm{f_{\rm bad}}_\sigma+\norm{g_{\rm bad}}_w\bigr)\le|\ip{Tf_{\rm good}}{g_{\rm good}}_w|+\tfrac12\mathcal N .
+\]
+We shall prove that
+\begin{equation}\label{eq:goodbound}
+|\ip{Tf_{\rm good}}{g_{\rm good}}_w|\le\mathcal K,\qquad\mathcal K=Cr^3\bigl(r^2\cA_0(\sigma,w)+r^2\cA_0(w,\sigma)+\ft_\rh+\ft_\rh^*\bigr),
+\end{equation}
+for all $a$ and $b$. Then $\mathcal N\le\mathcal K+\frac12\mathcal N$. Since $\mathcal N$ is finite, $\mathcal N\le2\mathcal K$, and Lemma~\ref{lem:A0} completes the proof of Theorem~\ref{thm:T1}.
+\subsection{The good part}
+Fix $a$ and $b$, and write $f$ and $g$ instead of $f_{\rm good}$ and $g_{\rm good}$. So $\Delta_If=0$ for all bad $I$, $\Delta_J^wg=0$ for all bad $J$, and $\norm f_\sigma\le1$, $\norm g_w\le1$. Let $f^\circ=f-E_0f$ and $g^\circ=g-E_0^wg$. Then
+\[
+\ip{Tf}g_w=\ip{TE_0f}g_w+\ip{f^\circ}{T^*E_0^wg}_\sigma+\ip{Tf^\circ}{g^\circ}_w .
+\]
+The functions $E_0f$ and $E_0^wg$ are constant on $\T$. So by \eqref{eq:tests} the first two terms are at most $\ft_\rh$ and $\ft_\rh^*$. The third term is the limit, as $m\to\infty$, of
+\[
+\sum_{0\le i,j<m}\ip{T\Delta_if}{\Delta_j^wg}_w=\mathrm{(I)}+\mathrm{(II)}+\mathrm{(III)},
+\]
+where (I) is the sum over $j\ge i+s+1$, (II) is the sum over $i\ge j+s+1$, and (III) is the sum over $|i-j|\le s$.
+
+\emph{Estimate of} (I). We have $\sum_{i=0}^{j-s-1}\Delta_if=E_{j-s}f^\circ$. With $n=j-s$ we get
+\[
+\mathrm{(I)}=\sum_{n=1}^{m-1-s}\ip{TE_nf^\circ}{\Delta_{n+s}^wg}_w .
+\]
+Let $n\ge1$ and let $J\in\cD'_{n+s}$ be good. If $P\in\cD_i$ with $1\le i\le n$, then $2^s|J|\le|P|\le\frac12$, and so $\dist(J,\partial P)\ge|J|^\gamma|P|^{1-\gamma}>0$. Since $J$ is connected, $J\subset P$ or $J\cap P=\emptyset$. Hence $J$ lies in exactly one $Q\in\cD_n$, and $|J|=2^{-s}|Q|$. If $Q\subseteq P\ne\T$ and $y\notin P$, then $J\subset P$ and $\dist(J,y)\ge\dist(J,\partial P)\ge|J|^\gamma|P|^{1-\gamma}$. This is \eqref{eq:good}, and \eqref{eq:good2} is \eqref{eq:g2}. For $Q\in\cD_n$ with $1\le n\le m-1-s$ let $\cJ(Q)$ be the family of all good $J\in\cD'_{n+s}$ with $J\subset Q$. For all other $Q$ let $\cJ(Q)=\emptyset$. With $\mathsf D_J=\Delta_J^w$ all assumptions of Proposition~\ref{prop:main} are satisfied, with $d=r$ and $\ft_\cD\le\ft_\rh$, and $\Delta_{n+s}^wg=\sum_{Q\in\cD_n}\mathsf D[Q]g$. Hence
+\[
+|\mathrm{(I)}|\le\Bigl(\sum_n\sum_{Q\in\cD_n}\norm{\mathsf D[Q]TE_nf^\circ}_w^2\Bigr)^{1/2}\Bigl(\sum_n\sum_{Q\in\cD_n}\norm{\mathsf D[Q]g}_w^2\Bigr)^{1/2}\le Cr^3\bigl(r^2\cA_0(\sigma,w)+\ft_\rh\bigr).
+\]
+
+\emph{Estimate of} (II). Here $\mathrm{(II)}=\sum_{n=1}^{m-1-s}\ip{\Delta_{n+s}f}{T^*E_n^wg^\circ}_\sigma$. We apply Proposition~\ref{prop:main} to the operator $T^*$, that is, to the second kernel in \eqref{eq:kernels}, with $\sigma$ and $w$ exchanged, with the grid $\cD'$ and with $\mathsf D_I=\Delta_I$ for the good arcs $I\in\cD_{n+s}$. This gives $|\mathrm{(II)}|\le Cr^3(r^2\cA_0(w,\sigma)+\ft_\rh^*)$.
+
+\emph{Estimate of} (III). Fix $i$ and $l=j-i\in[-s,s]$, and let $t=\max(2^{-i},2^{-j})$. We call $I\in\cD_i$ and $J\in\cD'_j$ near if $\dist(I,J)<t$, and far otherwise. For every $I$ there are at most $5\cdot2^s$ near arcs $J$, and conversely. The function $\Delta_If$ is the sum of two test functions $\one_{I'}e_{I'}$, one for each child $I'$ of $I$. So $\norm{T\Delta_If}_w\le\sqrt2\,\ft_\rh\norm{\Delta_If}_\sigma$, and by the Cauchy--Schwarz inequality
+\[
+\sum_{\rm near}|\ip{T\Delta_If}{\Delta_J^wg}_w|\le\sqrt2\,\ft_\rh\sum_{\rm near}\norm{\Delta_If}_\sigma\norm{\Delta_J^wg}_w\le C2^s\,\ft_\rh\norm{\Delta_if}_\sigma\norm{\Delta_j^wg}_w .
+\]
+For the far pairs we use $\int dw\,\Delta_J^wg=0$. Let $k$ be the first kernel in \eqref{eq:kernels}, and let $\kappa(\xi,\zeta)=k(\xi,\zeta)-k(\xi_J,\zeta)$ for $\xi\in J$ and $\zeta\in I$, where $(I,J)$ is far and $\xi_J$ is the centre of $J$, and $\kappa=0$ otherwise. Then
+\[
+\sum_{\rm far}\ip{T\Delta_If}{\Delta_J^wg}_w=\iint\kappa\,\ip{d\sigma\Delta_if}{dw\,\Delta_j^wg}.
+\]
+On a far pair $\dist(J,\zeta)\ge t\ge|J|$, and so $\dist(\xi,\zeta)\le2\dist(J,\zeta)$. By \eqref{eq:K1} we have $|\kappa(\xi,\zeta)|\le Ct\dist(\xi,\zeta)^{-2}$ on such pairs, and $\dist(\xi,\zeta)\ge t$. So Lemma~\ref{lem:schur}(ii) shows that the sum over the far pairs is at most $C\cA_0(\sigma,w)\norm{\Delta_if}_\sigma\norm{\Delta_j^wg}_w$. Now we sum over $i$ by the Cauchy--Schwarz inequality, and then over the $2s+1$ values of $l$. Since $s$ is an absolute constant, we get $|\mathrm{(III)}|\le C(\cA_0(\sigma,w)+\ft_\rh)$.
+
+This proves \eqref{eq:goodbound} and Theorem~\ref{thm:T1}.\qed
+
+\begin{remark}\label{rem:trace}
+By \eqref{eq:goodbound} and Lemma~\ref{lem:A0} we have in fact
+\[
+\norm{T_\rh}\le Cr^3\Bigl(r^2\sup_{|z|<1}\bigl(\tr P_z[\sigma]P_z[w]\bigr)^{1/2}+\ft_\rh+\ft_\rh^*\Bigr).
+\]
+This was used in the proof of Theorem~\ref{thm:comm}.
+\end{remark}
+
+\begin{remark}\label{rem:kernel}
+The proof of Theorem~\ref{thm:T1} uses the special form of the kernel only through Lemma~\ref{lem:kernel}, that is, through estimates for its size and smoothness.
+\end{remark}
+
+\section{The $A_2$ condition follows from the tests}\label{sec:A2}
+
+In this section we prove Proposition~\ref{prop:A2}. We may assume $\ft<\infty$. The first inequality is clear, since the operator norm is at most the Hilbert--Schmidt norm. The proof of the second one has three steps.
+
+\emph{Step 1: arcs.} We claim that
+\begin{equation}\label{eq:localA2}
+\tr\bigl(w(I)\sigma(I)\bigr)\le Cr\,\ft^2|I|^2\qquad\text{for every arc }I .
+\end{equation}
+Let $S=\sigma(I)$, $W=w(I)$ and $\rh=1-\frac12|I|$. For $e,g\in\C^r$ we test the function $T_\rh(\one_Ie)$ against $\one_I(\xi)\bar\xi g$. Since $\xi/(\xi-\rh\zeta)=1/(1-\rh\zeta\bar\xi)$, this gives
+\[
+\Bigl|\int_I\int_I\frac{\ip{dw(\xi)\,d\sigma(\zeta)e}g}{1-\rh\zeta\bar\xi}\Bigr|\le\ft\,\ip{Se}e^{1/2}\ip{Wg}g^{1/2}.
+\]
+Let $A$ be an invertible matrix and $a_1,\dots,a_r$ an orthonormal basis. We take $e=Aa_i$ and $g=(A^*)^{-1}a_i$ and sum over $i$. On the left side we get the trace of $A^{-1}dw\,d\sigma A$, which is $\tr(dw\,d\sigma)$. With $H=AA^*$ and the Cauchy--Schwarz inequality we obtain
+\begin{equation}\label{eq:Htrick}
+\Bigl|\int_I\int_I\frac{\tr(dw(\xi)\,d\sigma(\zeta))}{1-\rh\zeta\bar\xi}\Bigr|\le\ft\,(\tr SH)^{1/2}(\tr WH^{-1})^{1/2}
+\end{equation}
+for every positive definite matrix $H$. Now $\tr(dw(\xi)\,d\sigma(\zeta))=\tr(\dot w(\xi)\dot\sigma(\zeta))\,d\mu_w(\xi)\,d\mu_\sigma(\zeta)$ is a positive measure on $\T^2$. For $\xi,\zeta\in I$ we have $|1-\rh\zeta\bar\xi|=|\xi-\rh\zeta|\le(1-\rh)+2\pi|I|\le7|I|$, and so
+\[
+\Re\frac1{1-\rh\zeta\bar\xi}=\frac12\Bigl(1+\frac{1-\rh^2}{|1-\rh\zeta\bar\xi|^2}\Bigr)\ge\frac12\cdot\frac{|I|/2}{49|I|^2}=\frac1{196\,|I|}.
+\]
+Hence the left side of \eqref{eq:Htrick} is at least $\tr(WS)/(196|I|)$. On the right side we may replace $S$ and $W$ by $S_\eps=S+\eps$ and $W_\eps=W+\eps$ with $\eps>0$. We choose $H=S_\eps^{-1/2}(S_\eps^{1/2}W_\eps S_\eps^{1/2})^{1/2}S_\eps^{-1/2}$. Then
+\[
+\tr S_\eps H=\tr W_\eps H^{-1}=\tr\bigl(S_\eps^{1/2}W_\eps S_\eps^{1/2}\bigr)^{1/2}\le r^{1/2}\bigl(\tr W_\eps S_\eps\bigr)^{1/2} .
+\]
+We let $\eps\to0$ and get $\tr(WS)\le196\,|I|\,\ft\,r^{1/2}(\tr WS)^{1/2}$. This proves \eqref{eq:localA2}.
+
+\emph{Step 2: tails.} Let $I$ be an arc with centre $c$ and $|I|\le\frac18$. Put
+\[
+F=\{\zeta\in\T:\dist(\zeta,c)\ge4|I|\},\qquad\Sigma_F=\int_F\frac{d\sigma(\zeta)}{|c-\zeta|^2},\qquad N=\norm{\Sigma_F^{1/2}w(I)^{1/2}}.
+\]
+We claim $N\le\frac43\ft$. By \eqref{eq:dist}, $|\xi-c|\le\pi|I|$ for $\xi\in I$ and $|\zeta-c|\ge16|I|$ for $\zeta\in F$. Let $e\in\C^r$. For $\zeta\in F$ we have, as $\rh\to1$,
+\[
+T_\rh^*(\one_Ie)(\zeta)\longrightarrow\int_I\frac{dw(\xi)e}{\bar\xi-\bar\zeta}=\sum_{l\ge0}(-1)^l(\bar c-\bar\zeta)^{-l-1}v_l,\qquad v_l=\int_I(\bar\xi-\bar c)^l\,dw(\xi)e ,
+\]
+uniformly on $F$. For $y\in\C^r$ the Cauchy--Schwarz inequality gives $|\ip{v_l}y|\le(\pi|I|)^l\ip{w(I)e}e^{1/2}\ip{w(I)y}y^{1/2}$. So $v_l=w(I)^{1/2}v_l'$ with $|v_l'|\le(\pi|I|)^l\ip{w(I)e}e^{1/2}$. The norm of the function $(\bar c-\bar\zeta)^{-l-1}v_l$ in $L^2(\one_F\sigma)$ is at most
+\[
+(16|I|)^{-l}\,|\Sigma_F^{1/2}v_l|\le(16|I|)^{-l}N|v_l'|\le\Bigl(\frac\pi{16}\Bigr)^lN\,\ip{w(I)e}e^{1/2},
+\]
+and for $l=0$ it is equal to $|\Sigma_F^{1/2}w(I)e|$. Since $\sum_{l\ge1}(\pi/16)^l<\frac14$, we get
+\[
+|\Sigma_F^{1/2}w(I)e|\le\bigl(\ft+\tfrac14N\bigr)\ip{w(I)e}e^{1/2}=\bigl(\ft+\tfrac14N\bigr)|w(I)^{1/2}e| .
+\]
+This holds for all $e$, and $\Sigma_F^{1/2}w(I)^{1/2}$ vanishes on the kernel of $w(I)$. So $N\le\ft+\frac14N$. This is the claim. Consequently
+\begin{equation}\label{eq:tailA2}
+\tr\bigl(w(I)\Sigma_F\bigr)\le rN^2\le2r\,\ft^2 .
+\end{equation}
+The same is true if $\sigma$ and $w$ are exchanged; then one uses $T_\rh$ instead of $T_\rh^*$.
+
+\emph{Step 3: Poisson integrals.} Let $z=(1-t)c$ with $|c|=1$ and $0<t\le1$. By \eqref{eq:dist}, $|\zeta-z|\ge\max(t,2\dist(\zeta,c))$ for $\zeta\in\T$; note that $|\zeta-c|\le|\zeta-z|+t\le2|\zeta-z|$. Hence
+\[
+\frac{1-|z|^2}{|\zeta-z|^2}\le\frac{Ct}{(t+\dist(\zeta,c))^2}.
+\]
+Let $\Omega_0=\{\dist(\cdot,c)<t\}$ and $\Omega_i=\{2^{i-1}t\le\dist(\cdot,c)<2^it\}$ for $i\ge1$. Then
+\[
+\tr\bigl(P_z[\sigma]P_z[w]\bigr)\le C\sum_{i,j\ge0}t^{-2}4^{-i-j}\,\tr\bigl(w(\Omega_i)\sigma(\Omega_j)\bigr).
+\]
+If $|i-j|\le4$, then $\Omega_i\cup\Omega_j$ lies in an arc of length at most $\min(1,2^{i+5}t)$, and by \eqref{eq:localA2} the term is at most $Cr\,\ft^24^{-j}$. The sum over these $i$ and $j$ is at most $Cr\,\ft^2$. Now let $j\ge i+5$ and $\Omega_j\ne\emptyset$. Then $2^{j-1}t\le\frac12$. Let $I$ be the arc with centre $c$ and length $2^{i+1}t$. We have $|I|\le2^{j-4}t\le\frac1{16}$, $\Omega_i\subset I$, and $\dist(\zeta,c)\ge2^{j-1}t\ge8|I|$ for $\zeta\in\Omega_j$. Moreover $t^{-2}4^{-j}\le C|\zeta-c|^{-2}$ on $\Omega_j$. So \eqref{eq:tailA2} gives for fixed $i$
+\[
+\sum_{j\ge i+5}t^{-2}4^{-i-j}\,\tr\bigl(w(\Omega_i)\sigma(\Omega_j)\bigr)\le C4^{-i}\,\tr\bigl(w(I)\Sigma_F\bigr)\le Cr\,\ft^24^{-i} .
+\]
+The terms with $i\ge j+5$ are estimated in the same way, with $\sigma$ and $w$ exchanged. So $\tr(P_z[\sigma]P_z[w])\le Cr\,\ft^2$ for all $z\ne0$, and by continuity also for $z=0$. This proves Proposition~\ref{prop:A2}.\qed
+
+
+\section{The constants must depend on the rank}\label{sec:growth}
+
+In this section we prove Theorem~\ref{thm:growth}. The idea is that the Cauchy transform between two suitable discrete measures behaves like a dyadic Carleson embedding with matrix coefficients. For such embeddings it is known that the constant grows like $\log r$.
+
+\begin{proposition}\label{prop:growth}
+Let $D\ge0$ be an integer. There are a constant $C_D$ and an absolute constant $c>0$ such that for every $r\ge2$ and every $h>0$ there are matrix measures $\sigma$ and $w$ of size $r$ with finite disjoint supports, $\sigma(\T)=1$ and $\tr w(\T)\le h$, with the following properties.
+\begin{enumerate}
+\item[(i)] For all $\rh\in(0,1)$, all arcs $G$ and all $a_0,\dots,a_D\in\C^r$ we have, with $p(\zeta)=\sum_j\bar\zeta^ja_j$ and $q(\xi)=\sum_j\xi^ja_j$,
+\[
+\norm{T_\rh(\one_Gp)}_w\le C_D\norm{\one_Gp}_\sigma,\qquad\norm{T_\rh^*(\one_Gq)}_\sigma\le C_D\norm{\one_Gq}_w .
+\]
+\item[(ii)] $\lim_{\rh\to1}\norm{T_\rh}\ge c\log r$.
+\end{enumerate}
+\end{proposition}
+
+For $m\ge0$ let $\mathcal T_m$ be the set of all dyadic intervals $I\subseteq[0,1)$ with $|I|\ge2^{-m}$. We denote the average of $f$ over $I$ by $\ave fI$. By a theorem of Goldberg \cite[Theorem~1]{Go} and of Nazarov, Pisier, Treil and Volberg \cite{NPTV} there is an absolute constant $c_0>0$ such that for every $r\ge2$ there are $m$, positive semidefinite $r\times r$ matrices $A_I$, $I\in\mathcal T_m$, and a function $f\colon[0,1)\to\C^r$ with $\int_0^1|f|^2=1$ and
+\begin{equation}\label{eq:NPTV}
+\sum_{J\subseteq I}A_J\le|I|\cdot1\quad(I\in\mathcal T_m),\qquad\sum_{I\in\mathcal T_m}\ip{A_I\ave fI}{\ave fI}\ge(c_0\log r)^2 .
+\end{equation}
+(An earlier result of this kind, with $(\log r)^{1/2}$ in place of $\log r$, is due to Nazarov, Treil and Volberg \cite{NTV97}.) We may assume that $f$ is constant on the intervals of length $2^{-m}$. We may also assume that all $A_I$ are positive definite: replace $A_I$ by $\frac12A_I+4^{-m-1}$ and $c_0$ by $c_0/2$; the first inequality in \eqref{eq:NPTV} remains true, because an interval $I\in\mathcal T_m$ contains at most $2^{m+1}|I|$ intervals of $\mathcal T_m$. We fix $m$, $A_I$ and $f$. In particular $A_I\le|I|$, $\sum_IA_I\le1$ and $\sum_I\norm{A_I}\le r$.
+
+\emph{Step 1: the points.} Let $I_1,I_2,\dots,I_M$ be the intervals of $\mathcal T_m$, ordered such that longer intervals come first. Let $0<\eps\le2^{-m-3}$, and let $d_1>d_2>\dots>d_M>0$ be numbers with $d_1\le\frac1{10}$ and $d_{k+1}\le\eps^2d_k$. We write $d_I=d_k$ if $I=I_k$. For $I\in\mathcal T_m$ let
+\[
+t_I=\eps\sum_Jd_J,\qquad\tau_I=e^{2\pi\mathrm i t_I},\qquad c_I=e^{2\pi\mathrm i(t_I-d_I)},
+\]
+where the sum is over all $J\in\mathcal T_m$ such that $I$ is contained in the right half of $J$. The intervals $L$ of length $2^{-m}$ are called leaves.
+
+Let $L$ be a leaf. If $L\subseteq I$, then $0\le t_L-t_I\le2\eps d_I$. If $L\not\subseteq I$, let $J$ be the smallest interval of $\mathcal T_m$ that contains $I$ and $L$. Then $I$ and $L$ lie in different halves of $J$, and so $|t_L-t_I|\ge\eps d_J-2\eps^3d_J$, while $d_I\le\eps^2d_J$. Hence
+\begin{equation}\label{eq:gdist}
+d_I\le\dist(c_I,\tau_L)\le2d_I\quad(L\subseteq I),\qquad\dist(c_I,\tau_L)\ge(2\eps)^{-1}d_I\quad(L\not\subseteq I).
+\end{equation}
+In the same way one sees that the points $c_I$, $I\in\mathcal T_m$, are different from each other.
+
+\emph{Step 2: the measures.} Let
+\[
+\sigma=2^{-m}\sum_L\delta_{\tau_L}\cdot1,\qquad w=\sum_{I\in\mathcal T_m}w_I\delta_{c_I},\qquad w_I=\frac{d_I^2}{|I|^2}A_I .
+\]
+A function on the support of $\sigma$ is the same as a function on $[0,1)$ that is constant on the leaves, and the norm in $L^2(\sigma)$ is the norm in $L^2(0,1)$. We have $\tr w(\T)\le d_1^24^mr$, and this is at most $h$ if $d_1$ is small.
+
+\emph{Step 3: the tests for $T_\rh$.} Let $\varphi=\one_Gp$. The values of $p$ lie in a subspace of $\C^r$ of dimension at most $D+1$. So $\varphi=\sum_{j=0}^D\varphi_je_j$ with orthonormal vectors $e_j$ and scalar functions $\varphi_j$. By \eqref{eq:dist} and \eqref{eq:gdist}
+\[
+|(T_\rh\varphi_j)(c_I)|\le\sum_L\frac{2^{-m}|\varphi_j(\tau_L)|}{2\dist(c_I,\tau_L)}\le\frac{|I|}{2d_I}\ave{|\varphi_j|}I+\frac\eps{d_I}\norm{\varphi_j}.
+\]
+Since $\sum_I\ip{A_Ie_j}{e_j}\le1$ and $2\eps^24^m\le1$, it follows that
+\[
+\norm{T_\rh\varphi}_w^2\le(D+1)\sum_{j=0}^D\sum_{I\in\mathcal T_m}\Bigl(\tfrac12\ave{|\varphi_j|}I^2+2\eps^2|I|^{-2}\norm{\varphi_j}^2\Bigr)\ip{A_Ie_j}{e_j}\le3(D+1)\norm\varphi_\sigma^2 .
+\]
+Here we have used the scalar Carleson embedding theorem $\sum_I\ave{|\varphi_j|}I^2\alpha_I\le4\norm{\varphi_j}^2$ for the numbers $\alpha_I=\ip{A_Ie_j}{e_j}$, which satisfy $\sum_{J\subseteq I}\alpha_J\le|I|$.
+
+\emph{Step 4: the tests for $T_\rh^*$.} Let $g=\one_Gq$ and $x_I=\ip{w_Iq(c_I)}{q(c_I)}^{1/2}$. So $\norm g_w^2$ is the sum of $x_I^2$ over all $I$ with $c_I\in G$. By \eqref{eq:gdist} the norm of the function $\tau_L\mapsto(\bar c_I-\rh\bar\tau_L)^{-1}$ in $L^2(0,1)$ is at most $(\frac14|I|d_I^{-2}+\eps^2d_I^{-2})^{1/2}\le|I|^{1/2}d_I^{-1}$. Since $A_I\le|I|$, we have $|w_Iq(c_I)|\le d_I|I|^{-1/2}x_I$. Therefore
+\[
+\norm{T_\rh^*g}_\sigma\le\sum_{c_I\in G}|w_Iq(c_I)|\,|I|^{1/2}d_I^{-1}\le\sum_{c_I\in G}x_I .
+\]
+We have to compare this sum with $(\sum x_I^2)^{1/2}$. For this we choose the numbers $d_k$ such that they decrease very fast. Write $x_k=x_{I_k}$; this is a seminorm of the coefficient vector $(a_0,\dots,a_D)$ of $q$. For $D+1$ different indices $k_0,\dots,k_D$ the form $x_{k_0}^2+\dots+x_{k_D}^2$ is positive definite, because $w_I>0$ and a polynomial of degree at most $D$ with $D+1$ different zeros vanishes. The points $c_{I_1},\dots,c_{I_{n-1}}$ and the matrices $w_{I_1},\dots,w_{I_{n-1}}$ depend only on $d_1,\dots,d_{n-1}$, and $x_n^2\le(D+1)d_n^2|I_n|^{-1}\sum_j|a_j|^2$. So we can choose $d_1,d_2,\dots$ one after the other such that
+\[
+x_n\le2^{-n}\,(x_{k_0}^2+\dots+x_{k_D}^2)^{1/2}\qquad\text{for all }k_0<\dots<k_D<n
+\]
+and all $q$. Then $\sum_{c_I\in G}x_I\le\bigl((D+1)^{1/2}+1\bigr)\norm g_w$. (The first $D+1$ of the indices $k$ with $c_{I_k}\in G$ give the first term, the remaining ones give at most $\sum2^{-n}\norm g_w$.)
+
+\emph{Step 5: the lower bound.} Let $T_1$ be the operator with the kernel $1/(\xi-\zeta)$. The supports of $\sigma$ and $w$ are finite and disjoint, and so $\norm{T_\rh}\to\norm{T_1}$ as $\rh\to1$. Let $f$ be the function in \eqref{eq:NPTV}. If $L\subseteq I$, then $|\tau_L-\tau_I|\le4\pi\eps d_I$, and $4d_I\le|c_I-\tau_I|\le2\pi d_I$ by \eqref{eq:dist}. So $|(c_I-\tau_I)(c_I-\tau_L)^{-1}-1|\le C\eps$. By \eqref{eq:gdist} the sum over the leaves $L\not\subseteq I$ is at most $\eps d_I^{-1}$. This gives
+\[
+(T_1f)(c_I)=\frac{|I|}{c_I-\tau_I}\bigl(\ave fI+r_I\bigr),\qquad|r_I|\le C\eps2^m .
+\]
+Since $d_I|c_I-\tau_I|^{-1}\ge(2\pi)^{-1}$, we obtain
+\[
+\norm{T_1f}_w\ge\frac1{2\pi}\Bigl(\sum_I\ip{A_I(\ave fI+r_I)}{\ave fI+r_I}\Bigr)^{1/2}\ge\frac1{2\pi}\bigl(c_0\log r-C\eps2^mr^{1/2}\bigr).
+\]
+If $\eps$ is small, depending on $m$ and $r$, this is at least $c\log r$. This completes the proof of Proposition~\ref{prop:growth}.\qed
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}]
+(i) Take the measures of Proposition~\ref{prop:growth}. By (i) with $D=0$ the constants $\ft_\rh$ and $\ft_\rh^*$ are at most $C$. We show that $\cA\le C$ as well. Let $\sigma=\sigma_0\cdot1$ with a scalar measure $\sigma_0$, and for a unit vector $e$ let $w_e=\ip{we}e$. Then
+\[
+\norm{P_z[\sigma]^{1/2}P_z[w]^{1/2}}^2=P_z[\sigma_0]\,\norm{P_z[w]}=\sup_{|e|=1}P_z[\sigma_0]P_z[w_e].
+\]
+The pair of scalar measures $(\sigma_0,w_e)$ satisfies the tests with the same constants. In fact, the norm of $T_\rh(\one_G)$ in $L^2(w_e)$ is the norm of $T_\rh(\one_Ge)$ in $L^2(w)$, and $|T_\rh^*(\one_G)|\le|T_\rh^*(\one_Ge)|$, where on the left side $T_\rh^*$ is formed with $w_e$. So Proposition~\ref{prop:A2} for $r=1$ gives $\cA\le C$. Now multiply $w$ by a small absolute constant.
+
+(ii) For $n\ge1$ choose $r_n$ with $\log r_n\ge n$, a number $h_n>0$, and matrix measures $\sigma_n$ and $w_n$ of size $r_n$ as in Proposition~\ref{prop:growth} for $h=h_n$. Let $U_1^{(n)}$ and $U_2^{(n)}$ be the multiplications by the independent variable on $L^2(\sigma_n)$ and $L^2(w_n)$. Let $\eta_n=2^{-n}r_n^{-1/2}$, let $A_n\colon\C^{r_n}\to L^2(\sigma_n)$ map $e$ to the constant function $\eta_ne$, and let $B_n\colon\C^{r_n}\to L^2(w_n)$ map $e$ to $\eta_n^{-1}e$. The Hilbert--Schmidt norms satisfy $\norm{A_n}_2^2=\eta_n^2r_n=4^{-n}$ and $\norm{B_n}_2^2=\eta_n^{-2}\tr w_n(\T)\le\eta_n^{-2}h_n$. With $h_n=4^{-n}\eta_n^2$ the orthogonal sums $A=\bigoplus A_n$ and $B=\bigoplus B_n$ are Hilbert--Schmidt operators on $\ell^2=\bigoplus\C^{r_n}$, and $K=BA^*$ is of trace class. The operators $U_i=\bigoplus_nU_i^{(n)}$ are unitary and have pure point spectrum. The spectral measures \eqref{eq:spectral} are $\bigoplus\eta_n^2\sigma_n$ and $\bigoplus\eta_n^{-2}w_n$. If $\sigma$ is multiplied by $\eta^2$ and $w$ by $\eta^{-2}$, the quotients in \eqref{eq:tests} do not change. So \eqref{eq:tests} holds with a constant $C$ for all $\rh$, all arcs and all vectors $e\in\ell^2$. (If the measures $\sigma_n$, $w_n$ are taken from Proposition~\ref{prop:growth} for a fixed degree $D$, the tests in (i) of that proposition hold as well, with a constant $C_D$.)
+
+Suppose that $X$ is bounded and $XU_1-U_2X=K$. Let $X_n$ be the compression of $X$ to $L^2(\sigma_n)\to L^2(w_n)$. Then $X_nU_1^{(n)}-U_2^{(n)}X_n=B_nA_n^*$. The operators $U_1^{(n)}$ and $U_2^{(n)}$ have finite disjoint spectra, and $L^2(\sigma_n)$, $L^2(w_n)$ have finite dimension. So this equation has only one solution, and a direct computation shows that it is $-T_1$ for the measures $\sigma_n$ and $w_n$. Hence $\norm X\ge\norm{X_n}\ge c\log r_n\ge cn$ for all $n$, a contradiction.
+\end{proof}
+
+\section{Remarks and open questions}\label{sec:remarks}
+
+\subsection{Atoms}
+Theorem~\ref{thm:T1} holds for measures with atoms, also with common atoms. If $\cA<\infty$, then $w(\{\zeta\})\sigma(\{\zeta\})=0$ for all $\zeta\in\T$. For $r=1$ this means that there are no common atoms. For $r\ge2$ it means that the ranges of the two matrices are orthogonal. In Theorem~\ref{thm:comm} this condition has a simple reason: if $XU_1-U_2X=K$, then $\one_{\{\zeta\}}(U_2)K\one_{\{\zeta\}}(U_1)=0$.
+
+\subsection{One matrix weight}
+Let $W$ be a matrix weight on $\T$ such that $W$ and $W^{-1}$ are integrable, $d\sigma=W^{-1}dx$ and $dw=W\,dx$, where $dx$ is the normalized Lebesgue measure. The operator $h\mapsto Wh$ is unitary from $L^2(W)$ to $L^2(\sigma)$, and $T_\rh(Wh)$ is the regularized Cauchy integral of $h$. So Theorem~\ref{thm:T1} contains the case of one matrix weight. In this case the matrix $A_2$ condition alone is sufficient by \cite{TV97}, but the norm of the Hilbert transform can be of the order $[W]_{A_2}^{3/2}$, as Domelevo, Petermichl, Treil and Volberg \cite{DPTV} have shown; see also \cite{DKPTV} for the Poisson version. This does not contradict Theorem~\ref{thm:T1}, because the testing constants can be as large as the norm.
+
+\subsection{Tests on polynomials}
+If one tests on all functions $\one_I(e_0+\bar\zeta e_1)$ and $\one_I(e_0+\xi e_1)$, then one can work with differences that annihilate polynomials of degree one, as in \cite{LSVW}. In that case the second goodness condition \eqref{eq:good2} and Section~\ref{sec:testtails} are not needed. We do not give the details, because the result is weaker than Theorem~\ref{thm:T1}, except for the power of $r$.
+
+\subsection{Open questions}
+(1) \emph{Dependence on $r$.} What is the order of the best constants in Theorems~\ref{thm:T1} and~\ref{thm:comm}, between $\log r$ and a power of $r$?
+
+(2) \emph{Compact commutators.} For which compact operators $K$ of infinite rank, or of trace class, does \eqref{eq:comm} have a bounded solution? By Theorem~\ref{thm:growth} tests on arcs are not sufficient. We know of no other criterion in terms of the spectral measures.
+
+
+\section*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+\bibitem{Bad02} C.~Badea, \emph{Perturbations of operators similar to contractions and the commutator equation}, Studia Math.\ \textbf{150} (2002), 273--293; DOI 10.4064/sm150-3-5; arXiv:math/0501154.
+\bibitem{BCTW} K.~Bickel, A.~Culiuc, S.~Treil and B.~D. Wick, \emph{Two weight estimates with matrix measures for well localized operators}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{371} (2019), no.~9, 6213--6240; DOI 10.1090/tran/7400; arXiv:1611.06667.
+\bibitem{Ch26} J.~Chen, \emph{Hardy's inequalities with matrix weights}, preprint (14 December 2026), arXiv:2612.22148.
+\bibitem{CS79} M.~Cotlar and C.~Sadosky, \emph{On the Helson--Szeg\H{o} theorem and a related class of modified Toeplitz kernels}, in: Harmonic Analysis in Euclidean Spaces, Part~1, Proc.\ Sympos.\ Pure Math.\ \textbf{35}, Amer.\ Math.\ Soc., Providence, RI, 1979, 383--407; DOI 10.1090/pspum/035.1/545279.
+\bibitem{CT19} A.~Culiuc and S.~Treil, \emph{The Carleson embedding theorem with matrix weights}, Int.\ Math.\ Res.\ Not.\ IMRN (2019), no.~11, 3301--3312; DOI 10.1093/imrn/rnx222; arXiv:1508.01716.
+\bibitem{DKPTV} K.~Domelevo, S.~Kakaroumpas, S.~Petermichl, S.~Treil and A.~Volberg, \emph{The Poisson matrix $A_2$ characteristic and the $3/2$ blow up of the Hilbert transform}, preprint (2026), arXiv:2605.19637.
+\bibitem{DPTV} K.~Domelevo, S.~Petermichl, S.~Treil and A.~Volberg, \emph{The matrix $A_2$ conjecture fails, i.e.\ $3/2>1$}, preprint (2024), arXiv:2402.06961.
+\bibitem{Go} M.~Goldberg, \emph{Asymptotic properties of the vector Carleson embedding theorem}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{130} (2002), 529--531; DOI 10.1090/S0002-9939-01-06109-3.
+\bibitem{Hy} T.~Hyt\"onen, \emph{The two-weight inequality for the Hilbert transform with general measures}, Proc.\ Lond.\ Math.\ Soc.\ \textbf{117} (2018), 483--526; DOI 10.1112/plms.12136; arXiv:1312.0843.
+\bibitem{Ka05} V.~V. Kapustin, \emph{Boundary values of Cauchy type integrals}, Algebra i Analiz \textbf{16} (2004), no.~4, 114--131; English transl., St.\ Petersburg Math.\ J. \textbf{16} (2005), no.~4, 691--702; DOI 10.1090/S1061-0022-05-00873-3.
+\bibitem{Ka15} V.~Kapustin, \emph{Commutators on $L^2$-spaces}, Publ.\ Inst.\ Math.\ (Beograd) (N.S.) \textbf{97(111)} (2015), 125--137; DOI 10.2298/PIM140205001K.
+\bibitem{L} M.~Lacey, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, II}, Duke Math.\ J. \textbf{163} (2014), 2821--2840; DOI 10.1215/00127094-2826799; arXiv:1301.4663.
+\bibitem{LSSUT} M.~Lacey, E.~Sawyer, C.-Y. Shen and I.~Uriarte-Tuero, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, I}, Duke Math.\ J. \textbf{163} (2014), 2795--2820; DOI 10.1215/00127094-2826690; arXiv:1201.4319.
+\bibitem{LSVW} J.~Li, C.-Y. Shen, A.~Volberg and B.~D. Wick, \emph{Two-weight $T1$ theorem for the Riesz transform}, preprint (19 December 2026), arXiv:2612.32079.
+\bibitem{LT20} C.~Liaw and S.~Treil, \emph{Matrix measures and finite rank perturbations of self-adjoint operators}, J. Spectr.\ Theory \textbf{10} (2020), no.~4, 1173--1210; DOI 10.4171/JST/324; arXiv:1806.08856.
+\bibitem{LS83} M.~Lin and R.~Sine, \emph{Ergodic theory and the functional equation $(I-T)x=y$}, J. Operator Theory \textbf{10} (1983), 153--166.
+\bibitem{NPTV} F.~Nazarov, G.~Pisier, S.~Treil and A.~Volberg, \emph{Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts}, J. Reine Angew.\ Math.\ \textbf{542} (2002), 147--171; DOI 10.1515/crll.2002.004.
+\bibitem{NTV97} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Counterexample to the infinite dimensional Carleson embedding theorem}, C.~R. Acad.\ Sci.\ Paris S\'er.~I Math.\ \textbf{325} (1997), no.~4, 383--388; DOI 10.1016/S0764-4442(97)85621-2.
+\bibitem{NTV03} F.~Nazarov, S.~Treil and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math.\ \textbf{190} (2003), no.~2, 151--239; DOI 10.1007/BF02392690.
+\bibitem{NTV10} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures}, arXiv:1003.1596.
+\bibitem{NV02} F.~Nazarov and A.~Volberg, \emph{The Bellman function, the two-weight Hilbert transform, and embeddings of the model spaces $K_\theta$}, J. Anal.\ Math.\ \textbf{87} (2002), 385--414; DOI 10.1007/BF02868482.
+\bibitem{RSW} R.~Rahm, E.~T. Sawyer and B.~D. Wick, \emph{Weighted Alpert wavelets}, J. Fourier Anal.\ Appl.\ \textbf{27} (2021), Paper No.~1; DOI 10.1007/s00041-020-09784-0; arXiv:1808.01223.
+\bibitem{Ro69} M.~Rosenblum, \emph{The operator equation $BX-XA=Q$ with self-adjoint $A$ and $B$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{20} (1969), 115--120; DOI 10.1090/S0002-9939-1969-0233214-7.
+\bibitem{TV97} S.~Treil and A.~Volberg, \emph{Wavelets and the angle between past and future}, J. Funct.\ Anal.\ \textbf{143} (1997), no.~2, 269--308; DOI 10.1006/jfan.1996.2986.
+\end{thebibliography}
+
+\end{document}

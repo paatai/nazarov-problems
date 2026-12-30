@@ -18,6 +18,8 @@ The version before: `main.tex` md5 `517fc370fa7d9b00b32f14e40dc8a520`, `main.pdf
 
 **Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)** (21 December 2026, PT).
 
+**Dated notes added.** 29 December 2026, 23:00 PT, version 1.3: one dated note in Section 1 and one reference: the criterion that was called missing in the note of version 1.1 has been found (problem sheet N013, Part D; paper `matrix-two-weight-cauchy`). No theorem and no proof changed. Now `main.tex` md5 f01e6631a2618a3ba40c78fbcb78870c, `main.pdf` md5 170aaf410a3bd98c465789cc42a8132b (other values in this file belong to the version before).
+
 - Title: "Almost intertwiners of singular unitary operators and a conjecture of Kapustin". 16 pages, `amsart`.
 - Target: `targets/singular-almost-intertwiners` (problem N013; Nazarov–Volberg 2002, §7, item 1).
 - Checks of the results: they passed the hostile audit A (all items VALID, fixes F1–F5 on credits and wording) and the blind reconstruction A, level 1 (P1–P4 VALID);

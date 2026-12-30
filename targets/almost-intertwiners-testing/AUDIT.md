@@ -10,7 +10,7 @@ Notation: K = BA* of rank ≤ r; σ = M_A, w = M_B the r×r matrix spectral meas
 
 1. **Theorem 1 (two-weight theorem with matrix measures).** ‖T_ρ‖ ≤ C(r)(𝒜 + 𝔗_ρ + 𝔗_ρ*) for all finite matrix measures σ, w of size r and all ρ < 1; C(r) does not depend on ρ, σ, w.
 2. **Theorem 2 (commutators).** For unitary U₁, U₂ there is a bounded X with XU₁ − U₂X = BA* if and only if 𝒜 < ∞ and sup_ρ(𝔗_ρ + 𝔗_ρ*) < ∞. The least norm m of X satisfies 𝒜 + sup𝔗 + sup𝔗* ≤ 6m and m ≤ C(r)(𝒜 + sup𝔗 + sup𝔗*).
-3. **Addition of audit 1 (A₂ is not needed in Theorem 2).** 𝒜 ≤ C_r t, where t is the supremum over ρ, arcs and constant vectors e of both test quotients. So the tests alone are necessary and sufficient in Theorem 2. *One proof (audit 1), read again line by line by the integrator, who is the same reader as audit 1. An independent second reader is at work (`n013_Diii_second_reader.md`).*
+3. **Addition of audit 1 (A₂ is not needed in Theorem 2).** 𝒜 ≤ C_r t, where t is the supremum over ρ, arcs and constant vectors e of both test quotients. So the tests alone are necessary and sufficient in Theorem 2. *Second reader (finished 21:42 PT, EX/n013_Diii_second_reader.md): first an independent proof from the statement alone, then the proof of audit 1: VALID, no change.*
 
 ## Files
 
@@ -33,17 +33,19 @@ Notation: K = BA* of rank ≤ r; σ = M_A, w = M_B the r×r matrix spectral meas
 
 ## Which proof is in the paper
 
-`paper/matrix-two-weight-cauchy` uses the proof of Theorem 1 of the blind reconstruction. It is shorter to state: polynomials of degree 1 become constant vectors for a measure of size 2r, and then only tests on constants occur in the main estimate. It gives C(r) = Cr^{5/2}. The integrator, who had also written audit 1, read it line by line and found no gap. The constructor's proof (averages g_P, Lemmas 1–4 there) stays in `constructor_S.md`. The reduction of Theorem 2 to Theorem 1 is the same in all texts. The addition of audit 1 is Proposition 1.3 of the paper, with its proof in Section 10; with it, Theorem 1.2 of the paper is stated without the A₂ condition, and m ≤ Cr^{5/2} sup_ρ(𝔗_ρ + 𝔗_ρ*).
+`paper/matrix-two-weight-cauchy` uses the proof of Theorem 1 of the blind reconstruction. It is shorter to state: polynomials of degree 1 become constant vectors for a measure of size 2r, and then only tests on constants occur in the main estimate. It gives C(r) = Cr^{5/2}. The integrator, who had also written audit 1, read it line by line and found no gap. The constructor's proof (averages g_P, Lemmas 1–4 there) stays in `constructor_S.md`. The reduction of Theorem 2 to Theorem 1 is the same in all texts. The addition (item 3) is Proposition 1.3 of the paper; its proof in Section 10 combines the local step of the second reader with the tail and Poisson steps of audit 1.
+
+**The draft of the paper (version 0.2) goes further than the checked text.** Theorems 1.1 and 1.2 are stated and proved there with tests on 1_I e for constant vectors e only, and Theorem 1.4 says that the constants grow at least like log r and that the tests are not sufficient for trace class commutators of infinite rank. These statements have one proof each and have been checked by nobody else; they are not on the sheet. Claims and points to attack: `constant_tests.md`, `blind_statements_K.md`. Version 0.1 of the paper (only checked statements) is kept in EX/integration/n013/work/paper_v1/.
 
 ## Fixes and remarks of the audits, and where they were carried out
 
 | Source | Remark | Where |
 |---|---|---|
-| audit 1, 1 | credit for the notation B[Q], a_{P,Q}, b_{S,Q} and the first tail estimate to arXiv:2612.32079 | paper, Section 1.5; sheet, Part D, "Known and new" |
-| audit 1, 2 | hypothesis of 6.1 of the constructor's text | not needed: the paper has another expansion of the kernel (Lemma 4.1) |
+| audit 1, 1 | credit for the notation B[Q], a_{P,Q}, b_{S,Q} and the first tail estimate to arXiv:2612.32079 | paper, Section 1.5 (D[Q] there); sheet, Part D, "Known and new" |
+| audit 1, 2 | hypothesis of 6.1 of the constructor's text | not needed: the paper expands the kernel in another way (Lemma 4.1) |
 | audit 1, 3; audit 2, 1 | details of 9.2 (indicators suffice for r = 1) | the remark is not in the paper; for r = 1 the paper refers to the published theorem |
 | audit 2, 2 | the conditions do not depend on the choice of A and B | paper, after Theorem 1.2 |
-| audit 2, 3 | matrix A₂ counterexample (arXiv:2402.06961, arXiv:2605.19637) | paper, Section 11.2; sheet, Part D |
+| audit 2, 3 | matrix A₂ counterexample (arXiv:2402.06961, arXiv:2605.19637) | paper, Section 12.2; sheet, Part D |
 | audit 2, 4 | further places on the sheet that called the question open | all changed (first page, Section 2, Summary, "What this says", list "Open") |
 
 ## Known and new
@@ -68,4 +70,4 @@ Remarks of the members and where they were carried out: the words "open-ended qu
 
 ## What stays open
 
-Compact commutators of infinite rank (the constants grow with r); the best dependence on r; whether constant test vectors suffice for r ≥ 2. Parts B and C of the sheet are not touched.
+Compact commutators of infinite rank (the constants grow with r); the best dependence on r; whether constant test vectors suffice for r ≥ 2 (a proof is in the draft of the paper, not checked). Parts B and C of the sheet are not touched.
