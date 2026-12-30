@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 09:07 PT: dated note.** Section 1.3 says now what later results give: 9 in place of 21 for arbitrary lists; A = 4 for all lists if |E| ≤ δ₀|I|; A = 4 for all E if the frequencies are different elements of an arithmetic progression with step at least 2.8/|I|, so that the lists in (c) are settled. The union of two lists in (b) stays open. The reference [L5] names version 1.1. Source: sheet N129, items (a), (b), (f); records of the checks: `targets/turan-constant-four-T`, `-C3`, `-M6` (hostile audit and blind reconstruction each; for the number 9 the blind reconstruction has 20). No theorem and no proof was changed; version number and status stay. `main.tex` md5 a108fd3e781dadeb0cb946e9c8f4d438 (before: 531ca24bf17b57d948941063ffac0848), `main.pdf` 21 pages.
+
 **Later results (30 December 2026, 06:46 PT; the paper stays FINAL and is not changed).** (1) Section 1.3 says that the theorems do not allow mixtures of the different kinds of lists. Mixtures of lists with large spread, small gaps, few different frequencies and few small groups are treated in the second text of `targets/turan-constant-four-C2` (both checks). (2) For all lists the constant is 4 + O((log(|I|/|E|))^(−1/2)), uniformly in n (`targets/turan-constant-four-Z`, both checks). Both are on the sheet N129 and not yet in a paper.
 
 "Turán's lemma for measurable sets: clustered frequencies and blocks of a progression". **Version 1.1, final**, 30 December 2026, 06:38 PT. Problem N129 (stays PARTIAL; the paper says what is open, Section 1.3). Targets `targets/turan-constant-four-M`, `targets/turan-constant-four-P`.

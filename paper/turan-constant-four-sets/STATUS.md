@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 09:07 PT: dated note.** Section 1.1 says now that one can take 9 for all sets, and 4 if |E| ≤ δ₀|I|. Source: sheet N129, items (a), (b); records of the checks: `targets/turan-constant-four-T`, `-C3` (hostile audit and blind reconstruction each; for the number 9 the blind reconstruction has 20). No theorem and no proof was changed; version number and status stay. `main.tex` md5 2105cf42e89f69a49562bf99717fea38 (before: 4e1802e44a023da021f0f48ca7b24c91), `main.pdf` 11 pages.
+
 **Version 1.1**, 30 December 2026, 06:38 PT (version 1.0: 05:11 PT). Problem N129; it stays open, and the paper says so.
 
 | | |
