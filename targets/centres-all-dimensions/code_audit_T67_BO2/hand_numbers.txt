@@ -1,0 +1,38 @@
+Curated by Paata Ivanisvili
+--- d = 10: gamma = 0.258690, theta = 0.032336, k = 1.828571
+     (d-2)zeta+t >= 8.6863 at t = .945; phi <= 0.37086 (text: .37)
+ok   .17 cos^2(phi) > .1035 0.147671
+ok   phi/sqrt(2 eps) lower bound (text: .885, from 8.6 only .8837) 0.885600
+ok   .1035 s/((1+s) eps) >= .225 0.240405
+ok   .225 >= (1+1/1.3)/(d-2) 0.221154
+ok   (1) constant term 0.174696
+ok   (1) slope 1/(2k) 0.273438
+ok   M <= 1.05 1.046335
+ok   rho <= .573 0.572279
+ok   (3) (1.3(d-2)+3)/n 1.488889
+ok   (4) h >= .83 0.843020
+ok   A <= 1.05 1.045417
+ok   2 rho(y)/(2-y) <= .97 0.968867
+ok   int sigma^(n-1) 0.021659
+ok   1-f^n <= const*rho 0.215577
+ok   1+f+...+f^(n-1) 8.492818
+ok   G/rho lower bound against (3) 1.636800
+--- d = 11: gamma = 0.246094, theta = 0.027344, k = 1.932816
+     (d-2)zeta+t >= 9.6989 at t = .945; phi <= 0.36693 (text: .37)
+ok   .17 cos^2(phi) > .1035 0.148120
+ok   phi/sqrt(2 eps) lower bound (text: .885, from 8.6 only .8837) 0.897477
+ok   .1035 s/((1+s) eps) >= .225 0.243189
+ok   .225 >= (1+1/1.3)/(d-2) 0.196581
+ok   (1) constant term 0.145441
+ok   (1) slope 1/(2k) 0.258690
+ok   M <= 1.05 1.039536
+ok   rho <= .573 0.537983
+ok   (3) (1.3(d-2)+3)/n 1.470000
+ok   (4) h >= .83 0.849852
+ok   A <= 1.05 1.045417
+ok   2 rho(y)/(2-y) <= .97 0.890498
+ok   int sigma^(n-1) 0.006399
+ok   1-f^n <= const*rho 0.071749
+ok   1+f+...+f^(n-1) 9.810295
+ok   G/rho lower bound against (3) 1.768545
+ALL OK

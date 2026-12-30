@@ -12,6 +12,9 @@ Curated by Paata Ivanisvili
 | Theorem 2 | d = 4: \|s−b\| < (3π/16) w̄(K), sharp; computer-assisted | VALID (Part 2); the final inequality was proved again by an independent program | PROVED (covering in two parameters) |
 | Theorem 3 | s and i relative to R and to diam K: sharp for 3 ≤ d ≤ 7, two-sided bounds for all d ≥ 3; one inequality in one variable by computer | VALID (Part 3); the inequality in one variable was proved again in two ways | PROVED twice, by two readers (`thm34_blind_reconstruction.md`, and (b) also in `../centres-table-complete/higher_blind_reconstruction.md`, Section 5); in both proofs only explicit numbers are compared |
 | Theorem 4 | bounds better than the trivial ones for s, g; s, b; s, i; s, o; b, o in every dimension; the limits for d → ∞; by hand | VALID (Part 5); (d) with a small fix (an error term), the constant in (b) for R improved by the auditor | PROVED (`thm34_blind_reconstruction.md`); the constant 0.91 in (b) improved to a number less than 1/√2 |
+| Theorem 5 | s and i for every d ≥ 8 | see `../centres-steiner-incentre-all-dimensions/AUDIT.md` | see there |
+| Theorem 6 (text T67) | d = 10, 11: \|b−o\| < ((d−2)/(2dγ_d)) w̄(K), sharp; so with Theorem B of `../centres-table-complete/HIGHER_2.md` for all d ≥ 10; computer-assisted | VALID (`audit_hostile_T67_BO2.md`, Section 3; two printed numbers corrected; the certificates were replaced by independent ones and verified in exact integer and interval arithmetic) | PROVED, level 1 (`blind_reconstruction_T67_BO2.md`, Section 5; another method; exact rational and interval arithmetic) |
+| Theorem 7 (text T67) | thin cones are not optimal: sup \|s−g\|/diam > (d−1)/(2(d+1)) for d ≥ 7, sup \|s−g\|/R > (d−1)/(d+1) for d ≥ 9, sup \|s−b\|/diam > (d−2)/(2d) for d ≥ 8, sup \|s−b\|/R > (d−2)/d for d ≥ 10 | VALID WITH FIXES (Section 4 there; one missing step, F5 in `ERRATA.md`) | PROVED, level 1 (Section 4 there; two polygons, exact rational arithmetic) |
 
 With Theorem A of `../centres-table-complete/HIGHER_1.md` (d = 3) Theorems 1 and 2 settle the entry s, b relative to the mean width for every d ≥ 3. On the sheet these results are Theorem F(a), Theorem G and Theorem H.
 
@@ -19,8 +22,11 @@ With Theorem A of `../centres-table-complete/HIGHER_1.md` (d = 3) Theorems 1 and
 
 | File | md5 | Content |
 |---|---|---|
-| `constructor_A.md` | 98236fe787e3c3e0dee80ed09ffac719 | the text (02:15 PT). Theorems 1 and 2 are the same as in the audited version 210f01a83d02651a7319c37bd56b54f2, Theorem 3 as in the audited version 85a3d84f85a0d7c4b728606bafe0049c; Theorem 4 is new in this version |
-| `blind_statements_A.md` | b94d66ce733984e4285411d0af24c0ce | the statements in the words of the author |
+| `constructor_A.md` | a7a76fe910c1b47d078285c6f003de56 | the text (T67, 04:28 PT). Sections 1 to 5 are the same as in the version 98236fe787e3c3e0dee80ed09ffac719 (compared line by line by the auditor and by the integrator); Sections 6 and 7 are new. Theorems 1 and 2 are the same as in the audited version 210f01a83d02651a7319c37bd56b54f2, Theorem 3 as in the audited version 85a3d84f85a0d7c4b728606bafe0049c; Theorem 4 was new in the version 98236fe7… |
+| `blind_statements_A.md` | 1c2170fa18d66ede8b04525f2aa6c6e6 | the statements in the words of the author (Statements 1 to 7) |
+| `ERRATA.md` | e498119e8125a93d31b21cc2c3361b2b | corrections to Sections 6 and 7 of `constructor_A.md` |
+| `audit_hostile_T67_BO2.md` | d894bbbf31c43b56016d7a54c06831f0 | hostile audit of Sections 6, 7 of `constructor_A.md` and of the text BO2; programs in `code_audit_T67_BO2/` |
+| `blind_reconstruction_T67_BO2.md` | 3d3afa4d5621e20ecebc5a8ecbe69fdf | blind reconstruction, level 1, of the same statements; programs with outputs in `code_blind_T67_BO2/`. Its input were the Statements 6 and 7 in `blind_statements_A.md` and `../centres-boundary-circumcentre/blind_statements_A2.md` |
 | `audit_hostile.md` | 233484b1dcbd671fc6ab7de2017cd6b1 | hostile audit of Theorems 1 to 4 and, in Part 4, of `../centres-table-complete/HIGHER_1.md`, Theorem A; final 30 December, 02:57 PT; programs in `code_audit/` |
 | `thm34_blind_reconstruction.md` | ee887a8c64e131248bac6f3e3de39838 | blind reconstruction of Theorems 3 and 4, level 1 (from the statements only), final 30 December, 02:47 PT: all parts PROVED; program with output in `code_thm34_blind/` |
 | `thm34_blind_statements.md` | 7a23d141c89e19604b550fbc4227886e | the input of this blind reader |
@@ -38,9 +44,19 @@ None that concerns a proof. *Theorem 3:* (1) credit: Durocher proved in dimensio
 
 Section 5 of `constructor_A.md` (Theorem 5: s and i relative to R and to the diameter for every d ≥ 8) has passed both checks on 30 December 2026; the records are in `../centres-steiner-incentre-all-dimensions/AUDIT.md`. With it the entries s, i are complete for every d ≥ 3.
 
-## What is not claimed (in Theorems 1 to 4)
+## Theorems 6 and 7 (text T67, both checks finished on 30 December 2026: hostile audit 05:19 PT, blind reconstruction 06:00 PT)
 
-The sharp constants for the entries marked "open" in Table 2 of the sheet; in particular s, i for d ≥ 8, b, o relative to the mean width for 3 ≤ d ≤ 11, and s, o.
+- *Theorem 6 closes the entry b, o relative to the mean width for d = 10 and d = 11.* The entry stays open for 3 ≤ d ≤ 9. For d = 3 the constant is larger than the value 1/3 of thin cones; for 4 ≤ d ≤ 9 no counterexample to the value (d−2)/(2dγ_d) is known. The proof of the constructor uses a point of K without a loss and duality functions found by linear programming. The proof of the blind reader sharpens the one for d ≥ 12 and has only a computation in two parameters (about 20 seconds for each d). The integrator ran the programs of the blind reader and the verifier of the auditor again (see "Runs").
+- *Theorem 7 gives no constant.* It shows that the values of thin cones are not the constants in the dimensions named. For smaller d no better bodies are known (numerical search of the constructor and of the auditor).
+- All corrections of the audit are in `ERRATA.md`; the text itself is not changed.
+- The two reports also treat the second text on b, o and R (BO2); see `../centres-boundary-circumcentre/AUDIT.md`.
+- The certificate files of the auditor (`cert10.txt.gz`, `cert11.txt.gz`, 1.2 MB; md5 of the unpacked files 21d9e96f6923c49c487f10e05fea36e8, e57aa2ae83c00380e9b48fa2e62c402a) are not copied. `code_audit_T67_BO2/gen_T6.py` makes them again.
+
+*Runs (integrator, 30 December 2026, 06:16 to 06:20 PT, one processor).* `code_blind_T67_BO2`: `s7_exact.py` and `s6_dual_exact.py`, all assertions hold; `s6_psi_iv.cpp`, 597 cells, no exception; `s6_profile_iv.cpp`, d = 10: 30566 cells, smallest accepted lower bound 1.82·10⁻⁵, d = 11: 30200 cells, 0.0276, no exception, about 20 seconds each. `code_audit_T67_BO2/verify_T6.cpp` with the certificate files: d = 10: 828 rectangles, d = 11: 182 rectangles, all verified, region covered. All results are the same as in the reports.
+
+## What is not claimed
+
+The sharp constants for the entries marked "open" in Table 2 of the sheet; in particular b, o relative to the mean width for 3 ≤ d ≤ 9, and s, o.
 
 ## Credits
 

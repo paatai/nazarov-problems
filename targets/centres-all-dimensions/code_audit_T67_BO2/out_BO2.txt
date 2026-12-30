@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+    last change of the quadrature <= 9.6e-08, refinements 238
+(a) 1500 polygons and polytopes: min of left-right in (1.2) = -9.51e-13
+(b) max |b|/(d/(d+1)) = 0.5045 (centre o), 0.7617 (random centre q in K)
+(c) Lemma 2, 120 random distributions of 500 points in the plane: min over the cases of max_c [P(z-x0 in D_c)-c/a] = 0.0330 (must be >= 0); max of E|z-x0|/(c+sigma^2/c) = 0.447
+(d) (1-1/n-c_n) n^(4/3), limit (9/8)^(1/3) = 1.0400419
+    n=10: c_n = 0.8719470375, 0.60438276
+    n=100: c_n = 0.9880965874, 0.88348586
+    n=1000: c_n = 0.9989023794, 0.97620582
+    n=10000: c_n = 0.9998953026, 1.0120292
+    n=100000: c_n = 0.9999897787, 1.0273558
+    n=1000000: c_n = 0.9999989897, 1.0342184
+    n=10000000: c_n = 0.9999998995, 1.0373525

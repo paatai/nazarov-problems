@@ -392,3 +392,81 @@ So (5.8) holds for all d≥1002. This proves Theorem 5. ∎
 
 *Where to attack.* (1) (5.2) and (ii), (iii) in 5.2. (2) The law of ξ and the second formula in (5.5). (3) The three cases in 5.3(a). (4) The comparison of A_k and A_k' in 5.4(u). (5) The two alternatives in 5.5.
 
+## 6. The boundary centroid and the circumcentre relative to the mean width: d = 10, 11
+
+**Theorem 6.** Let d=10 or d=11. For every convex body K⊂ℝ^d: |c(∂K)−o(K)|<((d−2)/(2dγ_d))w̄(K), and the constant is best possible.
+
+For d≥12 this is Theorem B of HIGHER_2.md ("[H]" below). So it holds for all d≥10. (d=3: false, [H, 2.9]. d=4,…,9: open, see 6.5.) Sharpness: thin cones, [H, 2.8].
+
+*Notation.* n=d−1, o(K)=0, R(K)=1, b=c(∂K), M=w̄/(2γ_d), S=|∂K|, Q=|K|/S, E_S the mean with respect to the surface measure, ν the outer normal. p_j∈K, |p_j|=1, λ_j>0, Σλ_j=1, Σλ_jp_j=0 (contact points). G standard Gaussian; M=√(π/2)E h_K(G). ρ=(d/(d−2))|b|. *Suppose M≤ρ.* We know M>1.
+
+### 6.1 A point q of K without a loss
+
+a=E_S[h_K(ν)ν], 𝒜=E_S[ν⊗ν]. For p∈K let e_p=E_S[((x−p)·ν)ν]=a−𝒜p; |e_p|≤E_S[(x−p)·ν]=dQ. By Lemma 4.1, d b·u≤n h_K(u)+p·u+e_p·u for all u, that is
+
+(6.1) (d b−e_p−p)/n∈K for every p∈K.
+
+(6.2) dQ≤γ_dM. (Alexandrov–Fenchel: the quermassintegrals W₀=|K|, W₁=S/d, …, W_{d−1}=ω_dw̄/2, W_d=ω_d are log-concave, so W₀/W₁≤W_{d−1}/W_d.)
+
+Let p̄ be a minimum point of F(p)=p·(d b−a)+½p·𝒜p on conv{p_j}, and z=∇F(p̄)=d b−e_{p̄}. Then (p_j−p̄)·z≥0 for all j. z≠0, because otherwise |b|≤Q and ρ<1. Let v=z/|z|, ζ=|z|/(d−2), τ_j=p_j·v, t=−p̄·v. So t=−min τ_j, 0≤t≤1, and q=(z−p̄)/n∈K. As q·v≤1,
+
+(6.3) ζ≤1+(1−t)/(d−2); (6.4) ρ=|z+e_{p̄}|/(d−2)≤ζ+dQ/(d−2)≤ζ+ϑM, ϑ=γ_d/(d−2).
+
+With 1<M≤ρ: ζ≥1−ϑ and M≤ζ/(1−ϑ).
+
+**Lemma 6.1.** Let c=((d−2)/n)ζ and let ϕ:ℝ→ℝ be continuous, at most linearly growing, ϕ(0)≤c and
+(6.5) βϕ(α)+αϕ(−β)≤(α+β)[max(α, c+β/n)+(1−1/n)β] for α,β>0.
+Then M≥Σ_jλ_jJ_ϕ(τ_j)+t/(2n), J_ϕ(τ)=¼∫_{−π/2}^{π/2}ϕ(τ+√(1−τ²)tanθ)cosθdθ.
+*Proof.* M=√(π/2)E[(h_K(G)+h_K(−G))1_{G·v>0}]. Let σ=G·v>0, p_j·G=σm_j, α=max m_j, β=−min m_j, −p̄·G=σm̄; m̄≤β. K contains the p_j and q, and q·G=σ(c+m̄/n). So h_K(G)+h_K(−G)≥σ[max(α,c+m̄/n)+β]≥σ[max(α,c+β/n)+(1−1/n)β]+σm̄/n. The first term is ≥σΣλ_jϕ(m_j): since Σλ_jm_j=0, Σλ_jϕ(m_j) is a mean of the numbers (|m_j|ϕ(m_i)+m_iϕ(m_j))/(m_i+|m_j|), m_i>0>m_j, and of ϕ(0), and the right side of (6.5) increases in α and β. Integrate: √(π/2)E[−p̄·G;G·v>0]=t/2, and √(π/2)E[σϕ(p_j·G/σ);σ>0]=J_ϕ(τ_j). ∎
+(This is the method of the paper for g and o. There every contact point has its own q_j; here this would cost a term of order Q in M. With one point p̄ nothing is lost in M; only (6.4) contains Q.)
+
+### 6.2 The case t≤0.9
+
+(6.6) *For 0≤t≤.9 and 1−ϑ≤ζ≤1+(1−t)/(d−2): M>ζ/(1−ϑ).* This contradicts (6.4). By Lemma 6.1 it is enough to find for each (ζ,t) a function ϕ with (6.5) and a number C with J_ϕ(τ)−Cτ+t/(2n)>ζ/(1−ϑ) for −t≤τ≤1. If ϕ satisfies (6.5) for one ζ, then for all larger ζ. So one ϕ can be used on a rectangle. The program code/thm6_check.py covers the region by 886 (d=10) and 292 (d=11) rectangles. ϕ is piecewise linear with 94 nodes on each half line, found by linear programming. Then it is checked:
+ (6.5): on each cell of the node grid (α,β) the difference of the two sides, with one of the two terms of the maximum, is α² or α²+(1−1/n)β² or β² plus a bilinear function; so it is bounded below by its values at the vertices minus h²/4-terms. For |m|≥16 ϕ is linear through 0, and the condition is one for quadratic polynomials.
+ J_ϕ: for ϕ=A+Bm+½Σδ_i|m−m_i| we have J_ϕ(τ)=½A+½Bτ+¼Σδ_i√(1−2m_iτ+m_i²). The square roots are concave in τ; on small intervals they are replaced by chords (δ_i>0) or tangents (δ_i<0).
+The smallest excess is 1·10^{−5} (d=10), 7·10^{−3} (d=11); the arithmetic is double precision, all inequalities are required with a margin of 10^{−9}.
+
+### 6.3 A linear gain for t near 1
+
+**Lemma 6.2.** Let p₀ be a contact point with p₀·v=−t, e=−p₀, ε=1−t≤.055. Then M−ζ≥ε/(1.3(d−2)).
+*Proof.* Let J(χ) be the function (1.2) of [H]; by [H, Lemmas 1.3, 1.4, proof of 1.5, 1.6], for every x∈K, 0<|x|≤1,
+ M≥Σλ_jJ(∠(p_j,x))−½(1−|x|), J≥1, J(χ)−1≥½(sin(χ/2)+cos(χ/2)−1)≥.207sinχ for χ≤π/2, and J(χ)−1≥.17sin²χ for all χ.
+Take the mean of these inequalities for x=q and x=p₀. Let 𝑞̂=q/|q|, φ=∠(𝑞̂,e), s=sin(φ/2), and let w be the unit vector in the direction 𝑞̂+p₀; 𝑞̂·w=p₀·w=s. For every j let S_j=½[J(∠(p_j,q))+J(∠(p_j,p₀))−2]/.1035. If p_j·x≥0 for x=𝑞̂ or x=p₀, let r_j be the length of the component of p_j orthogonal to x; then S_j≥r_j and p_j·w≥s(1−r_j)−r_j. Otherwise both angles are in [π/2,π/2+φ], S_j≥1 (φ≤.37 and .17cos²(.37)>.1035) and p_j·w≥−1. In both cases p_j·w≥s−(1+s)S_j. Hence Σλ_jS_j≥s/(1+s), and M≥1+.1035s/(1+s)−¼(1−|q|), where 1−|q|≤1−q·v=(ε−(d−2)(ζ−1))/n. As ζ−1≤ε/(d−2), M−ζ≥.1035s/(1+s)−ε/(d−2). Finally ∠(v,e)=arccos t≥√(2ε), and the angle between q and v is at most arcsin(√(1−t²)/(n|q|)), n|q|≥(d−2)ζ+t≥8.6; so φ≥.885√(2ε) and .1035s/(1+s)≥.225ε for ε≤.055. This is ≥(1+1/1.3)ε/(d−2). ∎
+
+For .9≤t≤.945 the inequality M−ζ≥ε/(1.3(d−2)) is verified by the same program as (6.6). So for t≥.9, by (6.4),
+
+(6.7) dQ≥(d−2)(M−ζ)≥ε/1.3.
+
+### 6.4 The case t≥0.9
+
+Let p₀, e be as in Lemma 6.2 (e·v=t), and for 0≤y≤2 let K_y={x∈K: x·e=1−y}, b̄(y) its mean half-width in ℝ^n, p(y), v(y) its surface area and volume in ℝ^n, ϱ(y)=(p(y)/(nω_n))^{1/(n−1)}, ϱ=max ϱ(y), σ=ϱ(y)/ϱ. ϱ(y) is concave, nv≤pϱ(y), ϱ(y)≤b̄(y), Q≤ϱ/n (as in [H, 2.5]).
+
+(1) *Thin tip.* K contains −e and K_y; so M≥1−y/2+kb̄(y), k=√(π/8)E|G'|, G' Gaussian in ℝ^n (k=1.8285 for d=10, 1.9328 for d=11). By (6.3), (6.4), (6.7): kϱ(y)≤(ε+dQ)/(d−2)+y/2≤2.3(d/n)ϱ/(d−2)+y/2. With y=ϱx: σ≤.175+.2735x (d=10), σ≤.146+.2588x (d=11). For y at the maximum of ϱ(y) (y≤2, ε≤.1, dQ≤γ_dM, M≤1.05): ϱ≤.573.
+(2) *Position of b.* Φ(y)=(|∂(K∩{x·e≤1−y})|/S)^{1/n} is concave on [0,2], Φ(0)=1. As in [H, 2.4], b·e=1−∫_0^2Φ^n+Q=1−2/d−𝒢+Q with, for f=Φ(s₀),
+ 𝒢≥(1/d)[s₀(1+f+…+f^{n−1})−2(1−f^n)] for every s₀∈(0,2).
+(3) z·e=(d−2)ζt and z·e=d b·e−e_{p̄}·e≤d−2−d𝒢+2dQ. By (6.4) and M>1, (d−2)ζ≥d−2−dQ. So d𝒢≤(d−2)ε+3dQ≤(1.3(d−2)+3)(d/n)ϱ, that is 𝒢≤1.49ϱ (d=10), 𝒢≤1.48ϱ (d=11).
+(4) *The area near the tip.* Let s₀=2ϱ. As in [H, (2.12)] S(1−f^n)≤∫_0^{s₀}[Ap+2nv/(2−y)]dy, A²=1+|α|², |α|²≤(1−h)/(1+h), h=h_K(e)≥q·e≥((d−2)ζt+2t²−1)/n≥.83; so A≤1.05. For y≤s₀: 2nv/(2−y)≤.97p. And S≥∫p≥p_max(1+h)/n≥1.83p_max/n. By (1), ∫_0^2σ^{n−1}dx≤.0217 (d=10), ≤.0065 (d=11). So 1−f^n≤.216ϱ (d=10), ≤.073ϱ (d=11), and with ϱ≤.573 the sum 1+f+…+f^{n−1} is ≥8.4, ≥9.8. By (2) 𝒢≥1.63ϱ (d=10), 𝒢≥1.76ϱ (d=11). This contradicts (3). ∎
+
+### 6.5 The remaining dimensions
+
+d=9: (6.6) is true for t≥.52, but the same estimate of e_{p̄} by (6.2) is too weak for smaller t (the linear programming bound is M≥1.018ζ, needed is 1.041ζ). For d≤8 it is too weak for all t. The loss is only in |e_{p̄}|≤dQ≤γ_dM; equality in the two inequalities is attained for different bodies (cones and balls). d=4: the inequality would imply Theorem A of [H] (g and o in ℝ³), because for flat bodies L×[−δ,δ] c(∂K) tends to the centroid of L. Numerically the inequality is true for 4≤d≤9, with a positive margin away from thin cones. In dimension 3 the supremum is larger than 1/3: thin cones over a disc of radius η with the height 2 have |b−o|/M=⅓(1+(1−π/4)η+O(η²)), and flat bodies over the planar set of the paper have the quotient .3352.
+
+## 7. Steiner point and centroids relative to D and R: thin cones are not optimal in large dimensions
+
+Thin cones give |s−g|/diam→(d−1)/(2(d+1)), |s−b|/diam→(d−2)/(2d), and twice these values relative to R. Theorem 4(d) shows that these are not the suprema for large d. Here are explicit bounds.
+
+**Theorem 7.** (a) sup|s−g|/diam>(d−1)/(2(d+1)) for every d≥7, and sup|s−g|/R>(d−1)/(d+1) for every d≥9.
+(b) sup|s−b|/diam>(d−2)/(2d) for every d≥8, and sup|s−b|/R>(d−2)/d for every d≥10.
+
+*Proof.* Let L⊂ℝ² be a convex body in the strip 0≤y≤H with the bottom edge I₀={|x|≤a, y=0}, ℓ₀=2a, let k≥1 and K_ε=conv(L×{0}∪I₀×εB^k)⊂ℝ^{k+2}. The section of K_ε over a point of L is a ball of radius εf, where f is the function on L with {f≥t}=(1−t)L+tI₀. As in the proof of Theorem 4(d), for ε→0 s(K_ε)→s(L), diam and R tend to those of L, g(K_ε) tends to the centre of mass of the density f^k, and for k≥2 c(∂K_ε) tends to the one of f^{k−1}. With A=|L|, M=∫_Ly: |(1−t)L+tI₀|=(1−t)²A+t(1−t)ℓ₀H, and the integral of y over this set is (1−t)³M+t(1−t)²ℓ₀H²/2. So the height of the centre of mass for f^k is
+
+(7.1) ḡ_k=r_k/(k+3), r_k=(6M+kℓ₀H²)/(2A+kℓ₀H).
+
+As 3M>AH, r_k decreases and tends to H. The Steiner point of L has the height s=H/2+(1/π)∫_0^H arctan(R'(y))dy, if L={|x|≤R(y)}.
+*Diameter.* Let R(y)=min(a+μy, √(1−y²)−a), a=.0646, μ=.5198, H=√(1−a²). The two arcs have the centres (∓a,0) and the radius 1, and 2R≤.991. The distance of two points of L is largest for extreme points of L: a lower corner and a point of the opposite arc have the distance 1, all other pairs (two points of the arcs, T≤y≤H, H−T<.17) a smaller one. So diam L=1. In dimension d=k+2 the difference of (s−ḡ_k) and (d−1)/(2(d+1))=½−1/(k+3) is s−½+(1−r_k)/(k+3). Here s=.56…>½. If r_k≤1, it is positive; as long as r_k>1, it increases with k. For k=5 it is >3.9·10^{−4} (ball arithmetic, code/thm7_check.py). So it is positive for all k≥5.
+*Circumradius.* Let L be the part of the unit disc bounded by the chord of length 2a at the bottom, the arc of the points with the height ≥c above the centre, and the two segments that join them; a=.131, c=.7543. Then R(L)=1, s>1, and the difference is s−1+(2−r_k)/(k+3), which is >1.7·10^{−3} for k=7 and therefore positive for all k≥7.
+(b) The centre of mass for f^{k−1} in dimension d is the one for g in dimension d−1, and (d−2)/d=((d−1)−1)/((d−1)+1). ∎
+
+*Remark.* For smaller d no body is known with a larger quotient than thin cones (numerical search among such bodies: the difference is −.014 for d=6 relative to the diameter, −.012 for d=8 relative to R). We conjecture that thin cones are optimal for s,g if d≤6 (diameter; for d=2 this is a theorem of the paper) and for s,b if d≤7. For large d the exact constants belong to free boundary problems; no closed formula is to be expected.
+

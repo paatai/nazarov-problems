@@ -1,0 +1,24 @@
+Curated by Paata Ivanisvili
+
+generator:
+d=10: 820 accepted, 8 to be divided, failures by code {-2.0: 4}
+d=10: 828 accepted, 0 to be divided, failures by code {}
+d=10: 828 rectangles, 832 linear programs, nodes 114+116, smallest excess 4.298e-06
+d=11: 182 accepted, 0 to be divided, failures by code {}
+d=11: 182 rectangles, 182 linear programs, nodes 114+116, smallest excess 2.052e-03
+
+verifier (exact and interval arithmetic), run on the files:
+d=10: 828 rectangles verified, 0 not verified, smallest proved excess 4.298e-06, 39802 tau-intervals, region covered: yes
+d=11: 182 rectangles verified, 0 not verified, smallest proved excess 2.052e-03, 8736 tau-intervals, region covered: yes
+
+spoiled files (one rectangle removed; one coefficient raised by .02):
+not covered: t in [30000,33000]/10^5, reached 10357658
+d=11: 181 rectangles verified, 0 not verified, smallest proved excess 2.052e-03, 8688 tau-intervals, region covered: NO
+NOT VERIFIED: 6000 9000 10290241 10624325 (-1)
+not covered: t in [6000,9000]/10^5, reached 10290241
+d=11: 181 rectangles verified, 1 not verified, smallest proved excess 2.052e-03, 8688 tau-intervals, region covered: NO
+
+tests of 6.1 (test_T6.py):
+(6.1): smallest distance of the point to the facet planes / size: -1.34e-16 (negative = outside)   (6.2): min of 1-dQ/(gamma_d M) = 0.310
+cert10.txt Lemma 6.1 in the plane, 4000 random cases: min of M - lower bound = 0.0221
+cert11.txt Lemma 6.1 in the plane, 4000 random cases: min of M - lower bound = 0.0114

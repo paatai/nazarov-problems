@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+D d=5: excess over thin cones -0.02769, a=0.0708, H=0.9975, max width 0.9702, violation 9e-15
+D d=6: excess over thin cones -0.01093, a=0.0671, H=0.9565, max width 1.0000, violation 3e-16
+D d=7: excess over thin cones 0.00210, a=0.0592, H=0.9627, max width 1.0000, violation 3e-14
+R d=7: excess over thin cones -0.02796, a=0.1557, H=1.9501, max width 1.3328, violation 3e-15
+R d=8: excess over thin cones -0.01065, a=0.1399, H=1.9579, max width 1.3225, violation 1e-14
+R d=9: excess over thin cones 0.00291, a=0.1271, H=1.9629, max width 1.3163, violation 1e-13

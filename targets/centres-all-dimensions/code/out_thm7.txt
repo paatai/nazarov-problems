@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+
+ball arithmetic (excess of |s-g|/size over the value of thin cones, dimension d; for |s-b| replace d by d+1):
+D a=0.0646, second parameter 0.5198, d=7: excess [0.00039565566 +/- 1.49e-12]  width [0.99057867 +/- 2.48e-9]  s= [0.56217203 +/- 9.10e-10]  height [0.99791124 +/- 1.47e-9]  3M/A-H= [0.77587 +/- 3.22e-6]
+R a=0.131, second parameter 0.7543, d=9: excess [0.0017224484 +/- 2.13e-11]  width [1.3130598 +/- 6.20e-10]  s= [1.0723446 +/- 2.50e-8]  height [1.9913824 +/- 3.18e-8]  3M/A-H= [1.5329 +/- 4.28e-5]
+floating point search for the best parameters of the family:
+D d=4: excess -0.060473 at [0.10840526 0.47308897] width 0.9762
+D d=5: excess -0.032818 at [0.08834802 0.48716069] width 0.9737
+D d=6: excess -0.013665 at [0.07458359 0.50475711] width 0.9818
+D d=7: excess 0.000396 at [0.06457518 0.51977547] width 0.9905
+D d=8: excess 0.011162 at [0.0569633  0.53206393] width 0.9983
+D d=9: excess 0.019673 at [0.05107744 0.53798352] width 1.0000
+R d=4: excess -0.070523 at [0.1153749 0.999    ] width 0.0894
+R d=5: excess -0.052949 at [0.09228144 0.999     ] width 0.0894
+R d=6: excess -0.041483 at [0.07708621 0.999     ] width 0.0894
+R d=7: excess -0.030196 at [0.16044605 0.78946473] width 1.2276
+R d=8: excess -0.012310 at [0.14423096 0.76804066] width 1.2808
+R d=9: excess 0.001722 at [0.13097508 0.75429662] width 1.3131

@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Psi(0) in [2.39336827,2.39336827] > rho(0) in [2.38729973,2.38729973]
+corner: Psi' on [-1,-1+1/16] >= 1.18018 > 0.90624: 1 ; s_1 sqrt(2/del) >= 3.05470 > 0.41449: 1
+(E) holds on (0,1]^2 minus the corner square: 597 cells, smallest cell side 0.00781, no exception

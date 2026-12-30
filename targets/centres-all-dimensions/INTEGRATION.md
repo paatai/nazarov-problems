@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # INTEGRATION: targets `centres-planar-table`, `centres-table-complete`, `centres-planar-mean-width`, `centres-all-dimensions` (problem N121), 30 December 2026
 
+*Later (30 December 2026, version 4 of the sheet):* Theorems 6 and 7 of `constructor_A.md` are entered in the sheet as Theorem F(b) for d = 10, 11 and Theorem H(d), in Table 2 and in the list of open entries. They are not in the papers yet.
+
 This file replaces the INTEGRATION.md of version 1. Base of all texts: sheet `problem.tex` md5 507ef6e41a076e465c6183c1d46aa046 in the repository.
 
 ## (a) Fields in `problems.yaml`, block N121

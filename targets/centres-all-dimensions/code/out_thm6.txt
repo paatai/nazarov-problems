@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+
+d=10: 840 rectangles verified, 32 to be divided further
+d=10: 854 rectangles verified, 28 to be divided further
+d=10: 878 rectangles verified, 8 to be divided further
+d=10: 886 rectangles verified, 0 to be divided further
+d=10: all rectangles verified: 886, smallest excess over the target 1.02e-05
+
+d=11: 292 rectangles verified, 0 to be divided further
+d=11: all rectangles verified: 292, smallest excess over the target 7.36e-03

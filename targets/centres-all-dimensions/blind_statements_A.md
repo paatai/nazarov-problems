@@ -17,3 +17,7 @@ Statement 4. Let d>=3, K in R^d a convex body with diameter D, circumradius R, m
 (d) As d->infinity, sup|s-Y|/R -> 2 and sup|s-Y|/D -> 1 for Y=g,b,i, and sup|X-o|/R -> 1, sup|X-o|/D -> 1/sqrt2 for X=s,b,g.
 
 Statement 5. With E_m, E'_m as in Statement 3: for every d>=8 and every convex body K in R^d with a centre i of a largest inscribed ball, |s(K)-i|<E_{d-1}R(K) and |s(K)-i|<E'_{d-1}diam K, and both constants are best possible. (Hint of the known proof: let nu_k be the contact normals of the inscribed ball with weights mu_k, sum mu_k nu_k=0; compare s(K) with the Steiner points of the projections of K along nu_k and average over k with the weights mu_k.)
+
+Statement 6. For d=10 and d=11 and every convex body K in R^d: |c(bd K)-o(K)| < ((d-2)/(2 d gamma_d)) W(K), W the mean width, o the circumcentre; the constant is best possible. (Hint of the known proof: (d b-e_p-p)/(d-1) is in K for p in K, e_p=mean over bd K of <x-p,nu>nu; choose p in the convex hull of the contact points such that p is the lowest point in the direction of d b-e_p; a duality function for the mean width, found by linear programming; |e_p|<=d|K|/|bd K|<=gamma_d W/(2 gamma_d).)
+
+Statement 7. sup|s-g|/diam > (d-1)/(2(d+1)) for every d>=7 and sup|s-g|/R > (d-1)/(d+1) for every d>=9; sup|s-c(bd K)|/diam > (d-2)/(2d) for every d>=8 and sup|s-c(bd K)|/R > (d-2)/d for every d>=10. (The right sides are the values of thin cones. Hint: bodies K_eps that converge to a planar set L with a short edge at the bottom and a wide top; near the bottom edge K_eps is thicker.)

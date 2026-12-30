@@ -11,3 +11,10 @@ The text itself is not changed, so that the md5 sum of the audited version stays
 - *C4 (Theorem 4(b)).* The finite set P exists because 0 is in conv Z (Carathéodory) and q is not a contact point, or by the definition of superfluous.
 
 In the paper `centres-two-distances` F1 is not needed: the divergence inequality (Lemma 3.1) is proved there for every convex body and Lipschitz weights by the argument of the blind reader (nearest-point map and area formula). C1 and C2 do not occur, because Theorem 3 and the lemma on bodies that become flat have other proofs there. C4 is carried out.
+
+## Corrections to the second text, `constructor_A2.md` (hostile audit `../centres-all-dimensions/audit_hostile_T67_BO2.md`)
+
+Both theorems are valid as they stand.
+
+- *F7 (Remark 3).* 5/6 = 0.8333…, not 0.8334.
+- *F8 (optional).* The proof of Theorem 5 uses only 0 ∈ K ⊂ B(0,1). So it gives more: |b−q| < (d/(d+1)) r for every ball B(q,r) that contains K and has its centre q in K.

@@ -18,7 +18,17 @@ The exact constants stay open. All proofs are without a computer, except that Th
 
 ## A better upper bound
 
-After these checks the constructor found β_d < d/(d+1) for every d ≥ 2 (second text, md5 9a4303f6282060001a975897736a12bc, 04:22 PT, Theorem 5; in the exchange folder `n121_BO2_audit_version.md`). It is stronger than Theorem 2 and than 1−1/(2d) for every d, and its proof has five lines (the field ½(1−|x|²)x in the divergence inequality). The integrator read and derived it; it is Theorem 2 of the paper and Theorem I(a) of the sheet, with the complete proof in both places. Both checks of the second text are finished (05:19 PT): Theorem 5 is VALID (hostile audit) and PROVED, level 1 (blind reconstruction), and so is its Theorem 6 (the second term, β_d = 1−1/d−((9/8)^(1/3)+o(1))d^(−4/3)). Theorem 6 is not in version 1.0 of the paper.
+After these checks the constructor found β_d < d/(d+1) for every d ≥ 2 (second text, `constructor_A2.md`, md5 9a4303f6282060001a975897736a12bc, 04:22 PT, Theorem 5). It is stronger than Theorem 2 and than 1−1/(2d) for every d, and its proof has five lines (the field ½(1−|x|²)x in the divergence inequality). The integrator read and derived it; it is Theorem 2 of the paper and Theorem I(a) of the sheet, with the complete proof in both places. Both checks of the second text are finished (05:19 PT): Theorem 5 is VALID (hostile audit) and PROVED, level 1 (blind reconstruction), and so is its Theorem 6 (the second term, β_d = 1−1/d−((9/8)^(1/3)+o(1))d^(−4/3)). Theorem 6 is not in version 1.0 of the paper.
+
+## The second text (`constructor_A2.md`)
+
+| Claim | Statement | Hostile audit (05:19 PT) | Blind reconstruction (06:00 PT) |
+|---|---|---|---|
+| Theorem 5 | \|b−o\| < (d/(d+1)) R for every d ≥ 2; with Jung's theorem \|b−o\| < (1/√2)(d/(d+1))^(3/2) diam K | VALID | PROVED, level 1 (Claim 5) |
+| Theorem 6 | β_d = 1−1/d−((9/8)^(1/3)+o(1)) d^(−4/3) as d → ∞; c_{d−1}, the value of thin cylinders, has the same expansion | VALID | PROVED, level 1 (Claim 6) |
+| Lemma 2 | a lemma on the projection of a random vector to the intersection of half-spaces, used for Theorem 6 | VALID | PROVED, level 1 (Claim 7) |
+
+The reports are in the folder `../centres-all-dimensions`: `audit_hostile_T67_BO2.md` (Sections 1, 2) and `blind_reconstruction_T67_BO2.md` (Sections 1 to 3). No computer is used. Theorem 6 is on the sheet since version 4 (Theorem I(a)). It says that thin cylinders over the extremal bodies of the pair centroid, circumcentre in ℝ^(d−1), which are never optimal, are optimal up to o(d^(−4/3)). The value of β_d is not known for any d ≥ 3. The auditor's additional remark is F8 in `ERRATA.md`.
 
 ## Which proofs the paper uses
 
@@ -42,7 +52,11 @@ The two new variants were derived again in two independent paper audits (30 Dece
 | File | md5 | Content |
 |---|---|---|
 | `constructor_A.md` | b837fbd374aa1eab6beca6daab2be2e1 | the audited text (03:36 PT) |
-| `ERRATA.md` | ca3cc144f8fbf5d05b14f94c7257651e | corrections required by the audit |
+| `ERRATA.md` | cd9a111725725de844bb877bfd8dfa76 | corrections required by the audits (both texts) |
+| `constructor_A2.md` | 9a4303f6282060001a975897736a12bc | the second text (04:22 PT), Theorems 5 and 6 |
+| `blind_statements_A2.md` | 88032f3187fc75c8b6603c163a49c753 | its statements, input of the blind reader |
+| `../centres-all-dimensions/audit_hostile_T67_BO2.md` | d894bbbf31c43b56016d7a54c06831f0 | hostile audit of the second text (Sections 1, 2) |
+| `../centres-all-dimensions/blind_reconstruction_T67_BO2.md` | 3d3afa4d5621e20ecebc5a8ecbe69fdf | blind reconstruction of the second text (Sections 1 to 3) |
 | `blind_statements_A.md` | 6178ec9e8d8e888d17021a6bc404a8e1 | statements, input of the blind reader |
 | `code/` | | numerical experiments of the constructor for Section 5 (no part of a proof) |
 | `audit_hostile.md` | 82cd8898491835493e5c67d3ca0bbb5d | hostile audit; programs with outputs in `code_audit/` |
@@ -50,7 +64,7 @@ The two new variants were derived again in two independent paper audits (30 Dece
 
 ## Where it is used
 
-Sheet N121, version 3: Theorem I, Table 2 (row c(∂K), o), and the list of open entries. No entry of the table is closed by this target; the bounds for three entries are better, and the constants for R and the diameter are known up to lower order terms.
+Sheet N121, versions 3 and 4: Theorem I, Table 2 (row c(∂K), o), and the list of open entries. No entry of the table is closed by this target; the bounds for three entries are better, and the constants for R and the diameter are known up to lower order terms.
 
 ## Credits
 

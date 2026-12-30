@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+(A) s >= 0.547422, g_5 = 765/4558 = 0.167837, s-g_5-3/8 >= 0.004585
+(B) points (Fraction(15, 113), Fraction(-112, 113)) (Fraction(280, 449), Fraction(351, 449)) (Fraction(12, 37), Fraction(35, 37))
+    s >= 1.065102, g_7 = 0.263497, s-g_7-4/5 >= 0.001606
+all assertions hold
