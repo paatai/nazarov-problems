@@ -122,6 +122,17 @@ Notation of Part 1; 1 < s < d, s not an integer, k = ⌈s⌉, α = k+1−s ∈ (
 **Two different proofs of Theorem 2.** *Constructor:* the energy with the exponent α has the starting value 0 at small scales, because the typical dimension is k (maximum argument for ∫λ(B(z,r))²dλ); each failing ball costs a fixed amount of energy; the pairs of points are moved to random points of a measure with bounded densities; the energy at a large scale T is at most CT^{1−α} times the number of failing balls. *Blind reader:* the frequency function N(r) = r∫φD dλ/∫φH dλ, averaged over the centres with a weight φ, is almost non-decreasing, because the error term is antisymmetric; its limit at r = 0 is at least α by a blow-up and Theorem K(a); so the total defect of homogeneity over all scales is at most C∬|φ(x)−φ(z)||V(x)−V(z)||x−z|^{−k−α}dλdλ, and a count of the failing balls with the weights φ(c_i)θ_i³ρ_i^k shows that there are none. By-product of his proof: every measure λ on ℝ^k with (λ,0) ∈ 𝒵 has a density in L³_loc.
 His proof that points of the support do not leave the plane is also different: at a light point Theorem N shows that the mass of small balls decreases faster than every power that can occur.
 
+## The paper
+`paper/reflectionless-near-planes-2` ("Reflectionless measures near planes II: a Liouville theorem", version 1.0, 15 pages, draft of 30 December 2026, paper audits pending). It contains the proof of the blind reader, because this proof needs only four facts from the first paper and gives a result on densities. The proof of the constructor, which has the hostile audit, is in `constructor_K_v2.md`.
+| Statement | Number in the paper |
+|---|---|
+| Theorem K\*, Corollary K1 | Theorem 1.1, Corollary 1.2 |
+| Theorem 2 (Liouville) | Theorem 1.3 |
+| by-product of the blind proof: densities in L³_loc | Theorem 1.4, Proposition 5.2 |
+| Corollary K2 | Corollary 1.5 |
+| Lemma (pairs), version with content | Lemma 6.1(a), (b), (c) |
+Written by the integrator and read by nobody else: the quantitative form of Theorem 1.4 (weight (1+|x|)^{−3s−4}) and the text of the proof of Corollary 1.5.
+
 ## The fixes of the hostile audit
 | Fix | Content | Version 2 of the text |
 |---|---|---|

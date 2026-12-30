@@ -1,0 +1,668 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reflectionless measures near planes II: a Liouville theorem},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\SI}{\mathbb{S}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\sfd}{\mathsf{d}}
+\newcommand{\sq}{\mathsf{q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vr}{\varrho}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\flt}{fl}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\spn}{span}
+
+\begin{document}
+
+\title{Reflectionless measures near planes II: a Liouville theorem}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 28A75, 35B53, 35R11}
+\keywords{Riesz transform, reflectionless measures, Liouville theorem, frequency function, extension problem}
+
+\begin{abstract}
+Let $1<s<d$, where $s$ is not an integer, and $k=\lceil s\rceil$. A measure $\nu$ on $\R^d$ is reflectionless if its $s$-Riesz transform is constant on the support, in a weak sense. It is not known in general whether there is such a measure $\nu\ne0$ with $\nu(B(x,r))\le\Lambda r^s$ for all balls. We prove: if $\nu$ is close to a $k$-plane at one place and at one scale, then it is close to $k$-planes at all points of its support nearby and at all smaller scales, and its density $\nu(B(x,r))r^{-s}$ decays there like a power of $r$. In the first part this was proved for a set of points of positive measure. The proof rests on a theorem of Liouville type: a measure on $\R^k$ that is a limit of rescaled measures of this kind, and that looks like Lebesgue measure at all large scales about all points of its support, is a multiple of Lebesgue measure. The main tool is a frequency function of Almgren's type that is averaged over its centres with respect to the measure itself. For a single centre it is not monotone. In the average the additional term is antisymmetric and almost disappears. We also show that all limits of this kind on $\R^k$ have densities in $L^3_{loc}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Reflectionless measures}
+Let $d\ge2$, $1<s<d$ and $s\notin\Z$. We put
+\[
+m=\lfloor s\rfloor,\qquad k=\lceil s\rceil=m+1\le d,\qquad\alpha=k+1-s\in(1,2),\qquad K(z)=\frac z{|z|^{s+1}} .
+\]
+This paper is a continuation of \cite{I}. A \emph{measure} is a positive Borel measure on $\R^d$ that is finite on bounded sets, $B(x,r)$ is the closed ball, and $B_R=B(0,R)$. Let $\nu$ be a measure with finite energies $\iint_{B\times B}|x-y|^{1-s}d\nu\,d\nu$ for all balls $B$ and with $\int(1+|y|)^{-s-1}d\nu(y)<\infty$. For a Lipschitz field $X\colon\R^d\to\R^d$ with $\supp X\subset B(0,\frac R2)$ let
+\begin{equation}\label{eq:pairing}
+\cB_\nu(X)=\frac12\iint_{B_R\times B_R}K(x-y)\cdot(X(x)-X(y))\,d\nu\,d\nu+\int X(x)\cdot\int_{|y|>R}\bigl(K(x-y)-K(-y)\bigr)d\nu(y)\,d\nu(x) .
+\end{equation}
+$\nu$ is \emph{reflectionless} if $\cB_\nu(X)=0$ whenever $\int X\,d\nu=0$; then $\cB_\nu(X)$ does not depend on $R$. Formally this says that the $s$-Riesz transform $K*\nu$ is constant on $\supp\nu$ \cite{JN18,JN19}. The measure $\nu$ is \emph{nice} if $\nu(B(x,r))\le\Lambda r^s$ for all balls, with some $\Lambda<\infty$.
+
+Jaye and Nazarov asked whether there is a nice reflectionless measure $\nu\ne0$ \cite[Question~1.2(a)]{JN19}. If there is none, then the $s$-Riesz transform of every nonzero $s$-dimensional measure is unbounded. The answer to the question is known only for some pairs $(s,d)$, see \cite[Section~1.1]{I}; the consequence for the Riesz transform is known for more pairs, for example for $d\le58$ \cite[Theorem~1.8]{SQ}.
+
+For $\nu\ne0$, $z\in\R^d$ and $r>0$ let
+\begin{gather*}
+m_r(z)=\int\Bigl(1+\frac{|y-z|}r\Bigr)^{-s-1}d\nu(y),\qquad\nu^{z,r}=\frac{\nu(z+r\,\cdot)}{m_r(z)},\\
+D_\nu(z,r)=\frac{\nu(B(z,r))}{r^s},\qquad A_\nu(z,r)=r\int_{|y-z|>r}\frac{d\nu(y)}{|y-z|^{s+1}} .
+\end{gather*}
+So $m_r(z)$ is comparable to $r^s(D_\nu(z,r)+A_\nu(z,r))$. We fix a metric $\sfd$ for the weak convergence of the probability measures $(1+|y|)^{-s-1}d\nu^{z,r}$ on the compactification of $\R^d$ by a sphere at infinity (Section~\ref{sec:facts}). For $n\in\{m,k\}$ let $\cF_n$ be the set of the measures $c_n\cH^n|_W$, where $W$ is an $n$-dimensional linear subspace and $\int(1+|y|)^{-s-1}c_n\,d\cH^n|_W=1$. The measure $\nu$ is \emph{$w$-close to an $n$-plane at $(z,r)$} if $z\in\supp\nu$ and $\sfd(\nu^{z,r},\cF_n)<w$.
+
+By \cite[Theorem~1.1]{I} there is $w=w(s,d)>0$ such that a nice reflectionless measure $\nu\ne0$ is not $w$-close to an $m$-plane at any place and scale, and if it is $w$-close to a $k$-plane at $(z_0,r_0)$, then $D_\nu(z,t)\le C_zt^{(k-s)/2}$ for all $z$ in a set of positive measure near $z_0$. We now show that near a $k$-plane there are no exceptional points.
+
+\subsection{Results}
+\begin{theorem}\label{thm:main}
+For every $\omega>0$ there is $w_*>0$, depending only on $\omega,s,d$, with the following property. If $\nu$ is a nice reflectionless measure that is $w_*$-close to a $k$-plane at $(z_0,r_0)$, then $\nu$ is $\omega$-close to a $k$-plane at $(x,r)$ for all $x\in\supp\nu\cap B(z_0,\frac{r_0}2)$ and all $0<r\le\frac{r_0}2$.
+\end{theorem}
+
+\begin{corollary}\label{cor:decay}
+For every $\eta>0$ there are $w_*>0$ and $C$, depending only on $\eta,s,d$, such that under the hypothesis of Theorem~\ref{thm:main}
+\[
+D_\nu(x,r)\le C\Bigl(\frac r{r_0}\Bigr)^{k-s-\eta}\bigl(D_\nu+A_\nu\bigr)(z_0,r_0)\qquad\text{for all }x\in\supp\nu\cap B(z_0,\tfrac{r_0}2),\ 0<r\le\tfrac{r_0}2 .
+\]
+\end{corollary}
+
+We consider $\R^k$ as a subspace of $\R^d$. A measure $\lambda\ne0$ on $\R^k$ is called \emph{planar} if it is, up to a constant factor, a limit of measures $\nu_j^{z_j,r_j}$ with nice reflectionless $\nu_j$, $z_j\in\R^d$ and $r_j>0$, and if no mass escapes to infinity, that is, $\int_{|y|>R}(1+|y|)^{-s-1}d\nu_j^{z_j,r_j}\to0$ as $R\to\infty$, uniformly in $j$. The main step of the proof is the following theorem.
+
+\begin{theorem}[Liouville theorem]\label{thm:liouville}
+There is $\omega_1>0$, depending only on $s$ and $d$, such that: if $\lambda$ is a planar measure with $\sfd(\lambda^{x,t},\cF_k)\le\omega_1$ for all $x\in\supp\lambda$ and all $t\ge2$, then $\lambda$ is a multiple of Lebesgue measure on $\R^k$.
+\end{theorem}
+
+On the way we obtain a regularity result for all planar measures.
+
+\begin{theorem}[Densities]\label{thm:density}
+Every planar measure $\lambda$ has a density $f\in L^3_{loc}(\R^k)$ with respect to Lebesgue measure. If $\int(1+|y|)^{-s-1}d\lambda=1$, then $\int f(x)^3(1+|x|)^{-3s-4}dx\le C$, where $C$ depends only on $s$ and $d$.
+\end{theorem}
+
+For example, the density $\dist(x,\partial)^{(1+s-k)/2}$ on a half-space of $\R^k$ gives a reflectionless measure \cite[Theorem~I]{RP}; we do not know whether it is planar. The last result concerns random measures. If the Wolff energy of finite measures cannot be bounded by their $s$-Riesz transform, then there is a random reflectionless measure whose law is invariant under dilations and under changes of the base point, with weights \cite[Theorem~1.4]{RA}. The law is called recurrent if $\int_0^1D_\nu(0,t)^2\frac{dt}t=\infty$ almost surely; such measures are doubling \cite[Corollary~9.1]{I}.
+
+\begin{corollary}\label{cor:random}
+Let $\nu$ be a random measure as in \cite[Section~9]{I}, and suppose that $\int_0^\infty D_\nu(0,t)^2\frac{dt}t<\infty$ almost surely. There is $w>0$, depending only on $s$ and $d$, such that almost surely $\nu$ is not $w$-close to an $m$-plane or to a $k$-plane at $(0,R)$ for all sufficiently large $R$.
+\end{corollary}
+
+All constants come from compactness arguments. They are not explicit, and they are not bounded as $s$ tends to an integer.
+
+\subsection{What is new, and what remains open}
+The results do not answer the question of Jaye and Nazarov for any new pair $(s,d)$. They describe a possible counterexample $\nu$ near $k$-planes: there $\nu$ is, at every point and at every small scale, close to a plane of dimension larger than $s$. What remains are the points of $\supp\nu$ at which $\nu$ is not close to a $k$-plane at any scale. We have no information on the size of the set of these points. If $\int_0^1D_\nu(z,t)^2\frac{dt}t=\infty$ for $\nu$-almost every $z$, then all points are of this kind \cite[Corollary~1.3]{I}. Near a $k$-plane we do not prove that $\nu$ has a continuous density on a smooth surface. For integers $s$ the proofs do not work, see Remark~\ref{rem:integers}.
+
+For many pairs more is known about almost every point. Let $1<s<d-1$, and let $\nu\ne0$ be nice and reflectionless. If $s\le3$, or $s\ge d-3$, or $d\le11$, then $\nu(B(x,r))=o(r^t)$ as $r\to0$ for $\nu$-almost every $x$ and every $t<k$ \cite[Theorem~5]{CI}, and in the normalization $r^{-k}$ the measure $\nu$ is at small scales close to multiples of $\cH^k$ on $k$-planes, about almost every point \cite[Theorem~6]{CI}. These multiples may tend to $0$, and then the last result says nothing about the shape of $\nu$. Theorem~\ref{thm:main} needs one place at which $\nu$ is close to a $k$-plane. It holds for all $s$ and $d$ and at every point, and the normalization by $m_r$ gives information on the shape of $\nu$ also where the $k$-dimensional density tends to $0$ or to $\infty$.
+
+The potential of a measure on $\R^k$ with the kernel $|x|^{1-s}$ is the trace of a solution of a degenerate elliptic equation in $\R^{k+1}$ (Caffarelli and Silvestre \cite{CS07}). Frequency functions were introduced by Almgren \cite{Alm79}; for the equation in $\R^{k+1}$ they are used in \cite{CS07} and, for the obstacle problem for the fractional Laplacian, in \cite{CSS08}. The energy with the exponent $\alpha$ in Section~\ref{sec:average} is of the type of Weiss \cite{Wei99}; its derivative is connected with the Pohozaev identity for the fractional Laplacian \cite{ROS14}. For minimizers of the obstacle problem the product of the solution and the measure is $0$, and no additional term appears. A reflectionless measure is only stationary, and its potential $V$ need not be constant on the support. New, as far as we can tell, are the average of the frequency over the centres, the estimate of the total defect of homogeneity by the differences of $V$, and the count of the balls in which $\lambda$ is not flat.
+
+\subsection{Method}
+\emph{Reduction.} Suppose that Theorem~\ref{thm:main} is false, and stop at the smallest scale down to which $\nu$ is close to $k$-planes. A light mass that lies off the plane is pushed away by the plane, so the support of $\nu$ stays near the plane (Section~\ref{sec:reduction}). By the improvement of flatness of \cite{I} the heights over the best plane decrease at all scales before. In the limit we get a planar measure $\lambda$ that is close to Lebesgue measure at all scales $\ge2$ about all points of its support, but not at the scale $1$ about $0$. This contradicts Theorem~\ref{thm:liouville}.
+
+\emph{Averaged frequency.} The potential $V$ of $\lambda$ extends to a function $U$ on $\R^{k+1}$ with a weighted Dirichlet integral. For a ball with centre $z$ let $E$ be this integral and $H$ the integral of $(U-V(z))^2$ over the sphere. If $V$ were constant on $\supp\lambda$, the frequency $rE/H$ would be non-decreasing in $r$. In general there is an additional term, which is the integral of $V(x)-V(z)$ over the $x$ in the ball. It is antisymmetric in $x$ and $z$. So we integrate $E$ and $H$ over $z$, with respect to $\lambda$ and a slowly varying weight. The quotient is almost non-decreasing, and by a blow-up argument its limit at $r=0$ is at least $\alpha$, the value for Lebesgue measure (Section~\ref{sec:average}). This gives Theorem~\ref{thm:density}.
+
+\emph{Defect and failing balls.} Let $\cQ(z)$ be the total defect of homogeneity of degree $\alpha$ of $U-V(z)$ about $z$, over all scales. The same identities show that a weighted integral of $\cQ$ is at most a weighted integral of $|V(x)-V(z)|$ over the pairs of points. On the other hand, let $\lambda$ be as in Theorem~\ref{thm:liouville}. There are disjoint balls $B(c_i,\rho_i)$, $\rho_i\le2$, outside of which $\lambda$ is flat at all scales. There $V$ has the derivative $0$, because $\alpha>1$. Hence $|V(x)-V(z)|$ is at most the sum of the oscillations of $V$ on the balls $B(c_i,5\rho_i)$ that meet the segment $[x,z]$ (Section~\ref{sec:failing}). Each ball contributes a fixed amount to the integral of $\cQ$. If the weight lives on a large ball, all this is possible only if there is no failing ball (Section~\ref{sec:end}). Then $V$ is constant, and $\lambda$ is a multiple of Lebesgue measure.
+
+\section{Facts from the first part}\label{sec:facts}
+$C,c>0$ denote constants that depend only on $s$ and $d$; their values may change. We recall what we need from \cite{I}. All results of this paper hold for the \emph{tame} measures of \cite[Definition~3.1]{I}; these are the reflectionless measures $\nu\ne0$ with a polynomial bound for the energies on large balls and with $D_\nu(z,t)\le C_zt^{-(s-m)/4}$, $0<t<1$, for $\nu$-almost every $z$. Nice reflectionless measures $\nu\ne0$ are tame. Only Corollary~\ref{cor:random} needs the larger class.
+
+\emph{States.} Let $\SI$ be the unit sphere of $\R^d$. A \emph{state} is a pair $S=(\lambda,\sigma)$ of a measure $\lambda$ on $\R^d$ and a finite measure $\sigma$ on $\SI$ with $\int(1+|y|)^{-s-1}d\lambda+\sigma(\SI)=1$. We identify it with a probability measure on the compactification of $\R^d$ by the sphere $\SI$ at infinity. The states form a compact metric space with the metric $\sfd$. We write $\lambda$ for $(\lambda,0)$. For $z\in\R^d$ and $r>0$ let
+\[
+m_r^S(z)=\int\Bigl(1+\frac{|y-z|}r\Bigr)^{-s-1}d\lambda(y)+r^{s+1}\sigma(\SI),\qquad S^{z,r}=\Bigl(\frac{\lambda(z+r\,\cdot)}{m^S_r(z)},\frac{r^{s+1}\sigma}{m^S_r(z)}\Bigr) .
+\]
+The map $(S,z,r)\mapsto S^{z,r}$ is continuous, and $(S^{z,r})^{z',r'}=S^{z+rz',rr'}$. Let $\cZ$ be the closure of the set of all $(\nu^{z,r},0)$ with tame $\nu$, $z\in\R^d$, $r>0$. This set is compact, and $S^{z,r}\in\cZ$ for $S\in\cZ$. From now on a measure $\lambda\ne0$ on $\R^k$ is called \emph{planar} if $(\lambda^{0,1},0)\in\cZ$; this is the definition of Section~1.2 with tame in place of nice measures. Then its multiples and the measures $\lambda(z+r\,\cdot)$, $z\in\R^k$, $r>0$, are planar. We put $\flt_k(S)=\sfd(S,\cF_k)$.
+
+\begin{lemma}[{\cite[Lemma~3.2 and its proof]{I}}]\label{lem:states}
+There is $\zeta\in(0,1)$, depending only on $s$ and $d$, such that for every $S=(\lambda,\sigma)\in\cZ$:
+\begin{enumerate}
+\item[(a)] $\iint_{x\in B_R,\ |x-y|\le\rho}|x-y|^{1-s}d\lambda\,d\lambda\le CR^{2s+3}\rho^\zeta$ for $R\ge1$ and $0<\rho\le1$;
+\item[(b)] if $S_j=(\lambda_j,\sigma_j)\in\cZ$ and $S_j\to S$, then $\iint g|x-y|^{1-s}d\lambda_jd\lambda_j\to\iint g|x-y|^{1-s}d\lambda\,d\lambda$ for every continuous function $g(x,y)$ with compact support;
+\item[(c)] if $\sigma=0$, then for every $R>0$ there is a vector $c$ with $\cB_\lambda(X)=c\cdot\int X\,d\lambda$ for all Lipschitz fields $X$ with $\supp X\subset B(0,\frac R2)$. If $S_j=(\lambda_j,0)\in\cZ$, $S_j\to S$, $\lambda(B(0,\frac R3))>0$ and $\lambda(\partial B_R)=0$, then the vectors $c_j$ of $\lambda_j$ converge to $c$.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[{\cite[(NM) in Section~3.3]{I}}]\label{lem:NM}
+$\cZ$ contains no flat measure $c_m\cH^m|_W\in\cF_m$.
+\end{lemma}
+
+\begin{lemma}[{\cite[Theorem~2.1]{I}}]\label{lem:N}
+Let $\nu$ be a measure with finite energies on balls, $\Omega\subset\R^d$ open, $\varphi\ge0$ a Lipschitz function with compact support in $\Omega$, and $\Gamma$ a Borel vector field on $\Omega$ with
+\begin{equation}\label{eq:N1}
+\frac12\iint_{|x-y|\le1}K(x-y)\cdot(X(x)-X(y))\,d\nu\,d\nu=-\int\Gamma\cdot X\,d\nu
+\end{equation}
+for all Lipschitz fields $X$ with compact support in $\Omega$. Let $U_r(x)=\int_{|x-y|\le r}|x-y|^{1-s}d\nu(y)$ and
+\[
+N_\varphi=\int\varphi^2(1+U_1+|\Gamma|)\,d\nu+\iint_{|x-y|\le1}\frac{|\varphi(x)-\varphi(y)|^2}{|x-y|^{s+1}}\,d\nu\,d\nu .
+\]
+If $N_\varphi<\infty$, then $\int\varphi^2U_r\,d\nu\le CN_\varphi r^\zeta$ for $0<r\le1$.
+\end{lemma}
+
+\begin{lemma}[Improvement of flatness]\label{lem:heights}
+For $S=(\lambda,0)\in\cZ$ let $h_0(S)^2=\inf_W\int\dist(y,W)^2(1+|y|)^{-s-3}d\lambda(y)$, where $W$ runs over the affine $k$-planes. There are $\vr_*\in(0,\frac12)$ and $\delta_2>0$, depending only on $s$ and $d$, such that $h_0(S^{0,\vr_*})\le\frac12h_0(S)$ if $\flt_k(S)\le\delta_2$.
+\end{lemma}
+
+\begin{proof}
+This is \cite[Lemma~6.2]{I} for the centre $0$ in place of a subcube. In the proof there (i)--(iv) use only Lemma~\ref{lem:states} and Lemma~\ref{lem:N}, and so they hold for elements $(\lambda,0)$ of $\cZ$. In (v) the subcube is replaced by the ball $B(0,\vr_*)$: the limit plane is now a linear subspace, so $\dist(0,W_j)\to0$, $m_{\vr_*}(0)\ge c\vr_*^k$, and for $h_0(S_j)\to0$, $\flt_k(S_j)\to0$ we get $\limsup_jh_0(S_j^{0,\vr_*})^2/h_0(S_j)^2\le C\vr_*^{s+1-k}$. We choose $\vr_*$ such that the right side is less than $\frac14$.
+\end{proof}
+
+\section{The support near a plane, and the reduction}\label{sec:reduction}
+\subsection{Light masses in a strong field}
+\begin{lemma}\label{lem:push}
+For $F,G_0,\eta>0$ there is $\eps>0$, depending only on $F,G_0,\eta,s,d$, with the following property. Let $\nu$ be a measure with finite energies on balls and $\nu(B(0,\frac12))\le\eps$, let $e$ be a unit vector, and let $\Gamma$ be a continuous field on $B(0,\frac38)$ with $|\Gamma|\le G_0$, $\Gamma\cdot e\ge F$ and
+\begin{equation}\label{eq:push}
+\frac12\iint_{B(0,\frac12)^2}K(x-y)\cdot(X(x)-X(y))\,d\nu\,d\nu=-\int\Gamma\cdot X\,d\nu
+\end{equation}
+for all Lipschitz fields $X$ with compact support in the interior of $B(0,\frac38)$. Then $\nu(B(0,\frac14))\le\eta\,\nu(B(0,\frac12))$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $\nu$ lives on $B(0,\frac12)$. Then all pairs have $|x-y|\le1$, and Lemma~\ref{lem:N} applies with $\Omega=\mathrm{int}\,B(0,\frac38)$. Let $M=\nu(B(0,\frac12))\le\eps\le1$ and $\mathsf e(\rho)=\iint_{B_\rho\times B_\rho}|x-y|^{1-s}d\nu\,d\nu$. Constants may depend on $G_0$. Let $\frac14\le\rho<\rho'\le\frac38$, $\delta=\rho'-\rho$, $\varphi=1$ on $B_\rho$, $\varphi=0$ outside of $B_{\rho+\delta/2}$, $\Lip\varphi\le\frac2\delta$. In $N_\varphi$ the pairs in $B_{\rho'}$ contribute at most $C\delta^{-2}\mathsf e(\rho')$. In the other pairs that contribute, $|x-y|\ge\frac\delta2$, and they give at most $C\delta^{-s-1}M^2$. So $N_\varphi\le C\delta^{-s-1}(M+\mathsf e(\rho'))$, and for $0<r\le1$
+\begin{equation}\label{eq:eiter}
+\mathsf e(\rho)\le\int\varphi^2U_r\,d\nu+r^{1-s}M^2\le Cr^\zeta\delta^{-s-1}(M+\mathsf e(\rho'))+r^{1-s}M^2 .
+\end{equation}
+With $r^\zeta=c\,\delta^{s+1}$ we get $\mathsf e(\rho)\le\frac12\mathsf e(\rho')+CM\delta^{-q}$, $q=\frac{(s+1)(s-1)}\zeta$. We use this for $\rho_i=\frac38-\frac1{32}\theta^i$, $i\ge0$, with $\theta<1$ and $\theta^{-q}<2$. Since $\mathsf e(\frac38)<\infty$, we obtain $\mathsf e(\frac{11}{32})\le CM$. Now \eqref{eq:eiter} with $\rho=\frac5{16}$, $\rho'=\frac{11}{32}$ gives $\mathsf e(\frac5{16})\le C(r^\zeta+\eps r^{1-s})M$ for all $r\in(0,1]$. So $\mathsf e(\frac5{16})\le\kappa(\eps)M$ with $\kappa(\eps)\to0$ for $\eps\to0$. We take $X=\varphi e$ in \eqref{eq:push} with $\varphi=1$ on $B(0,\frac14)$, $\varphi=0$ outside of $B(0,\frac9{32})$ and $\Lip\varphi\le32$:
+\[
+F\,\nu(B(0,\tfrac14))\le\int\varphi\,\Gamma\cdot e\,d\nu\le\frac12\iint\frac{|\varphi(x)-\varphi(y)|}{|x-y|^s}\,d\nu\,d\nu\le C\,\mathsf e(\tfrac5{16})+CM^2\le C(\kappa(\eps)+\eps)M ,
+\]
+because the pairs with one point in $B(0,\frac9{32})$ and the other one outside of $B(0,\frac5{16})$ have $|x-y|\ge\frac1{32}$.
+\end{proof}
+
+\begin{lemma}\label{lem:nolight}
+Let $x\in\R^d$, $h>0$, and let $\nu_j$ be measures with finite energies on balls and $\nu_j(B(x,\frac h2))\to0$. Let $\Gamma_j$ be continuous fields on $B(x,\frac h4)$ with $|\Gamma_j|\le G_1$ and $\Gamma_j\cdot e\ge2F>0$ for a unit vector $e$, such that
+\begin{equation}\label{eq:push2}
+\frac12\iint_{B(x,\frac h2)^2}K(y-y')\cdot(X(y)-X(y'))\,d\nu_j\,d\nu_j=-\int\Gamma_j\cdot X\,d\nu_j
+\end{equation}
+for all Lipschitz fields $X$ with compact support in the interior of $B(x,\frac h4)$. Then $\nu_j(B(x,\frac h8))=0$ for all large $j$.
+\end{lemma}
+
+\begin{proof}
+Let $\eps_j=\nu_j(B(x,\frac h2))$. We claim that there is $j_0$ with
+\begin{equation}\label{eq:superdecay}
+\nu_j(B(z,2^{-i}\tfrac h8))\le2^{-i(d+2)}\eps_j\qquad\text{for }j\ge j_0,\ z\in\supp\nu_j\cap B(x,\tfrac h8),\ i\ge0 .
+\end{equation}
+For $i=0$ this is clear. Suppose that it holds for $0,\dots,i$. Put $r=2^{-i}\frac h4$ and $\tilde\nu=r^{-s}\nu_j(z+r\,\cdot)$. We use \eqref{eq:push2} for $X(\frac{\cdot-z}r)$, where $X$ has its support in the interior of $B(0,\frac38)$. Since $K$ is homogeneous of degree $-s$, \eqref{eq:push} holds for $\tilde\nu$ with
+\[
+\Gamma(u)=\Gamma_j(z+ru)+\int_{B(x,\frac h2)\setminus B(z,\frac r2)}K(z+ru-y)\,d\nu_j(y) .
+\]
+For $|u|\le\frac38$ and $|y-z|\ge\frac r2$ we have $|z+ru-y|\ge\frac14|y-z|$. So by \eqref{eq:superdecay} the last integral is at most $Ch^{-s}\eps_j\bigl(1+\sum_{l<i}2^{-l(d+2-s)}\bigr)\le Ch^{-s}\eps_j$. Also $\tilde\nu(B(0,\frac12))=r^{-s}\nu_j(B(z,2^{-i}\frac h8))\le Ch^{-s}\eps_j$. Hence for $j\ge j_0$, with $j_0$ independent of $z$ and $i$, we have $\Gamma\cdot e\ge F$, $|\Gamma|\le G_1+1$, and $\tilde\nu(B(0,\frac12))$ is as small as we want. By Lemma~\ref{lem:push} with $\eta=2^{-d-2}$ we get \eqref{eq:superdecay} for $i+1$.
+
+So $\nu_j(B(z,\rho))\le C_j\rho^{d+2}$ for these $z$ and $\rho\le\frac h8$. The set $\supp\nu_j\cap B(x,\frac h8)$ is covered by $C(\frac h\rho)^d$ such balls, and with $\rho\to0$ we get $\nu_j(B(x,\frac h8))=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:nostray}
+Let $\nu_j$ be tame, $(\nu_j,0)$ states with $(\nu_j,0)\to(\lambda,0)$, and suppose that $\supp\lambda$ lies in an affine $k$-plane $W$. If $y_j\in\supp\nu_j$ and $y_j\to y$, then $y\in W$.
+\end{lemma}
+
+\begin{proof}
+Note that $\lambda\ne0$. Suppose that $\dist(y,W)=h>0$. If we pass to $\nu_j^{w,1}$ with $w\in W$, we may assume that $W$ is a linear subspace. Let $e$ be the unit vector normal to $W$ with $y\cdot e=h$. We choose $R>2|y|+2h$ with $\lambda(B(0,\frac R3))>0$ and $\lambda(\partial B_R)=0$. By Lemma~\ref{lem:states}(c) $\cB_{\nu_j}(X)=c_j\cdot\int X\,d\nu_j$ if $\supp X\subset B(0,\frac R2)$, and $c_j\to c$, where $\cB_\lambda(X)=c\cdot\int X\,d\lambda$. For $X=\varphi e$ the left side of the last equation is $0$, because $K(x-x')\cdot e=0$ for $x,x'\in W$. So $c\cdot e=0$. Since $\lambda(B(y,\frac h2))=0$, we have $\nu_j(B(y,\frac h2))\to0$. For fields with support in $B(y,\frac h4)$ the equation for $\nu_j$ is \eqref{eq:push2} with $x=y$ and
+\[
+\Gamma_j(z)=\int_{B_R\setminus B(y,\frac h2)}K(z-y')\,d\nu_j(y')+\int_{|y'|>R}\bigl(K(z-y')-K(-y')\bigr)d\nu_j(y')-c_j .
+\]
+These fields are bounded, uniformly in $j$, and uniformly for $z\in B(y,\frac h4)$
+\[
+\Gamma_j(z)\cdot e\to\int K(z-y')\cdot e\,d\lambda(y')=(z\cdot e)\int\frac{d\lambda(y')}{|z-y'|^{s+1}} ,
+\]
+because no mass escapes to infinity and $K(-y')\cdot e=0$ on $W$. As $z\cdot e\ge\frac34h$, the limit is bounded below by a positive constant. By Lemma~\ref{lem:nolight} $\nu_j(B(y,\frac h8))=0$ for large $j$. This contradicts $y_j\in\supp\nu_j$, $y_j\to y$.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:main}, given Theorem \ref{thm:liouville}}
+By rotation Theorem~\ref{thm:liouville} holds for every linear $k$-plane in place of $\R^k$. Suppose that Theorem~\ref{thm:main} is false for some $\omega$. If it is false for $\omega$, it is false for all smaller numbers. So we may assume that $\omega\le\min(\omega_1,\delta_2)$, with $\delta_2$ from Lemma~\ref{lem:heights}, that $\omega$ is smaller than the distance of $\cF_k$ from the compact set of the states $(0,\sigma)$, and that for all $S\in\cZ$
+\begin{equation}\label{eq:growthflat}
+\flt_k(S)\le\omega\quad\Longrightarrow\quad m_2^S(0)\le2^{k+\eta_0}\,m_1^S(0),\qquad\eta_0=\tfrac12(s+1-k)>0 .
+\end{equation}
+This is possible, because $m_2^S(0)=2^km_1^S(0)$ for the elements of $\cF_k$. By scaling there are tame $\nu_j$ such that $(\nu_j,0)$ are states, $0\in\supp\nu_j$, $\flt_k(\nu_j)\to0$, and there are $x\in\supp\nu_j\cap B(0,\frac12)$ and $r\le\frac12$ with $\flt_k(\nu_j^{x,r})\ge\omega$. For $x\in\supp\nu_j$ let
+\[
+\rho_j(x)=\sup\{t\in(0,\tfrac12]:\flt_k(\nu_j^{x,t})\ge\omega\}\qquad(0\text{ if there is no such }t).
+\]
+
+\emph{Choice of the place.} We claim that for every $t_0>0$ the numbers $\flt_k(\nu_j^{x,t})$ tend to $0$ uniformly for $x\in\supp\nu_j\cap B(0,\frac34)$ and $t\in[t_0,\frac12]$. Otherwise there are $x_j\to x$ and $t_j\to t$ with $\flt_k(\nu_j^{x_j,t_j})\ge c>0$ for a subsequence with $(\nu_j,0)\to(c_k\cH^k|_W,0)$. By Lemma~\ref{lem:nostray} $x\in W$, so $\nu_j^{x_j,t_j}\to c_k\cH^k|_W$, a contradiction. Hence $\tau_j=\sup\{\rho_j(x):x\in\supp\nu_j,\,|x|\le\frac34\}\to0$. Let $K_j=\frac18\tau_j^{-1/2}$. We begin with a point $x$, $|x|\le\frac12$, $\rho_j(x)>0$. If there is $x'\in\supp\nu_j\cap B(x,K_j\rho_j(x))$ with $\rho_j(x')>2\rho_j(x)$, we replace $x$ by $x'$, and so on. The numbers $\rho_j$ double and are at most $\tau_j$ as long as the points stay in $B(0,\frac34)$. The sum of the steps is at most $2K_j\tau_j=\frac14\tau_j^{1/2}\le\frac14$. So all points stay there, and the procedure stops. We obtain $x_j$ and $r_j=\rho_j(x_j)\to0$ with
+\[
+\rho_j(x)\le2r_j\text{ for all }x\in\supp\nu_j\cap B(x_j,K_jr_j)\cap B(0,\tfrac34),\qquad\flt_k(\nu_j^{x_j,r_j})=\omega .
+\]
+
+\emph{The limit.} Let $S=(\lambda,\sigma)\in\cZ$ be a limit of the states $\nu_j^{x_j,r_j}$. Then $\flt_k(S)=\omega$, so $\lambda\ne0$. Every $x\in\supp\lambda$ is a limit of points $(x_j'-x_j)/r_j$ with $x_j'\in\supp\nu_j$, and $K_j\to\infty$, $r_j\to0$. So $\flt_k(S^{x,t})\le\omega$ for all $x\in\supp\lambda$ and $t\ge2$. By \eqref{eq:growthflat} $m^S_{2t}(x)\le2^{k+\eta_0}m^S_t(x)$ for these $x$ and $t$. As $m_t^S(x)\ge t^{s+1}\sigma(\SI)$ and $k+\eta_0<s+1$, it follows that $\sigma=0$. By Lemma~\ref{lem:heights} $h_0(S^{x,\vr_*t})\le\frac12h_0(S^{x,t})$ for $x\in\supp\lambda$ and $t\ge2$. Since $h_0\le1$, we get $h_0(S^{x,2})\le2^{-i}h_0(S^{x,2\vr_*^{-i}})\le2^{-i}$ for all $i$. So $h_0(S^{x,2})=0$, and $\supp\lambda$ lies in an affine $k$-plane $W$. By Lemma~\ref{lem:nostray}, applied to $\nu_j^{x_j,r_j}$ and the points $0\in\supp\nu_j^{x_j,r_j}$, we have $0\in W$, so $W$ is a linear subspace, and $\lambda$ is a planar measure in $W$. By Theorem~\ref{thm:liouville} $\lambda=c\,\cH^k|_W$, that is, $\flt_k(S)=0$. This is a contradiction.\qed
+
+\subsection{Proof of the corollaries}
+\begin{proof}[Proof of Corollary \textup{\ref{cor:decay}}]
+There is $\omega>0$ such that $\flt_k(S)<\omega$ implies $m_2^S(0)\ge2^{k-\eta}m_1^S(0)$. Let $w_*$ be the number in Theorem~\ref{thm:main} for this $\omega$. Then $m_{2t}(x)\ge2^{k-\eta}m_t(x)$ for $x\in\supp\nu\cap B(z_0,\frac{r_0}2)$ and $r\le t\le\frac{r_0}2$. Hence $m_r(x)\le C(\frac r{r_0})^{k-\eta}m_{r_0}(x)$, and $m_{r_0}(x)\le Cm_{r_0}(z_0)$. Finally $\nu(B(x,r))\le2^{s+1}m_r(x)$ and $m_{r_0}(z_0)\le r_0^s(D_\nu+A_\nu)(z_0,r_0)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \textup{\ref{cor:random}}]
+In \cite[Section~9]{I} the random measure is normalized by $\theta_\nu(0,1)=1$, where $D_\nu(0,r)\le\theta_\nu(0,r)\le2^sD_\nu(0,2r)$, so $D_\nu(0,2)\ge2^{-s}$, and $0\in\supp\nu$. Almost every $\nu$ is tame \cite[proof of Corollary~9.1]{I}. For $m$-planes the claim is \cite[Theorem~1.1(a)]{I}. Since $D_\nu(0,r)\le2^sD_\nu(0,r')$ for $r\le r'\le2r$, the convergence of the integral implies $D_\nu(0,r)\to0$ for $r\to\infty$, and hence $A_\nu(0,R)\le C\sum_{i\ge1}2^{-i}D_\nu(0,2^iR)\to0$ for $R\to\infty$. Let $w$ be the number $w_*$ in Corollary~\ref{cor:decay} for $\eta=\frac{k-s}2$. If $\nu$ is $w$-close to a $k$-plane at $(0,R)$, then this corollary with $z_0=x=0$, $r_0=R$, $r=2$ gives $2^{-s}\le D_\nu(0,2)\le CR^{-\frac{k-s}2}(D_\nu+A_\nu)(0,R)$. This is false for large $R$.
+\end{proof}
+
+\section{Potentials of planar measures}\label{sec:potential}
+\subsection{The extended potential}
+We write $X=(x,y)$ for the points of $\R^{k+1}$, $x\in\R^k$, $y\in\R$, and identify $z\in\R^k$ with $(z,0)$. $B_r(z)$ are the balls in $\R^{k+1}$, and $B(z,r)$ those in $\R^k$. $dS$ is the surface measure and $\partial_\rho$ the derivative in the direction $(X-z)/|X-z|$. Let
+\[
+a=s-k=1-\alpha\in(-1,0),\qquad\text{so }k+1+a=s+1 .
+\]
+Let $\cZ_k\subset\cZ$ be the closure of the set of the states $(\lambda,0)$ with planar $\lambda$. For $S=(\lambda,\sigma)\in\cZ_k$ we have $\supp\lambda\subset\R^k$, and $\sigma$ lives on $\SI\cap\R^k$. We put
+\begin{equation}\label{eq:U}
+\begin{split}
+U(X)&=\int\Bigl[|X-(w,0)|^{1-s}-\one_{|w|>1}\bigl(|w|^{1-s}+(s-1)|w|^{-s-1}w\cdot x\bigr)\Bigr]d\lambda(w)+b\cdot x+Q_\sigma(X),\\
+Q_\sigma(X)&=\frac{s-1}2\int_\SI\bigl[(s+1)(x\cdot t)^2-|X|^2\bigr]d\sigma(t),\qquad V=U(\cdot,0) .
+\end{split}
+\end{equation}
+If $\lambda\ne0$, then the vector $b\in\R^k$ is chosen such that $\nabla V=0$ $\lambda$-almost everywhere in the weak sense. This is possible by Lemma~\ref{lem:states}(c) and its version for $\sigma\ne0$, see \cite[Section~4.1]{I}. It means that for a fixed $R$ and all Lipschitz fields $X\colon\R^k\to\R^k$ with support in $B(0,\frac R2)$
+\begin{equation}\label{eq:force}
+\begin{split}
+\frac12\iint_{B(0,R)^2}K(x-x')\cdot(X(x)-X(x'))\,d\lambda\,d\lambda&=\frac1{s-1}\int\nabla F\cdot X\,d\lambda ,\\
+F(x)&=V(x)-\int_{B(0,R)}|x-w|^{1-s}d\lambda(w) ,
+\end{split}
+\end{equation}
+where $F$ is smooth in the interior of $B(0,R)$; the balls $B(0,\frac R2)$, $B(0,R)$ can be replaced by other concentric balls. The function $U$ is even in $y$,
+\begin{equation}\label{eq:ext}
+\int_{B_R(0)}|y|^a|\nabla U|^2dX<\infty\ \ (R>0),\qquad-\diver(|y|^a\nabla U)=c_0\lambda,\qquad c_0>0 ,
+\end{equation}
+where $\lambda$ is placed on $\{y=0\}$ \cite{CS07}. We call $U$ the potential of $S$. For planar $\lambda$ the potential is defined by the same formula with $\sigma=0$. $U$ is determined up to a constant, and a constant does not matter below.
+
+For $z\in\R^k$ with $V(z)<\infty$ and $r>0$ let
+\begin{gather*}
+E(z,r)=\int_{B_r(z)}|y|^a|\nabla U|^2dX,\qquad H(z,r)=\int_{\partial B_r(z)}|y|^a(U-V(z))^2dS,\\
+T(z,r)=\int_{\partial B_r(z)}|y|^a(U-V(z))\,\partial_\rho U\,dS,\qquad P(z,r)=\int_{\partial B_r(z)}|y|^a(\partial_\rho U)^2dS ,\\
+M(z,r)=\int_{B(z,r)}(V(x)-V(z))\,d\lambda(x) ,
+\end{gather*}
+and let $\mathsf A(z,r)$ be the mean of $U$ over $\partial B_r(z)$ with respect to $|y|^adS$. If $\lambda\ne0$, then for almost all $r$
+\begin{gather}
+\label{eq:E}E'=\frac{s-1}rE+2P,\\
+\label{eq:EH}E=T+c_0M,\qquad H'=\frac srH+2T,\\
+\label{eq:flux}\frac{d\mathsf A}{dr}=-c_1\frac{\lambda(B(z,r))}{r^s},\qquad\Bigl(\frac{\lambda(B(z,r))}{r^{s-1}}\Bigr)^2\le C\,r^{1-s}E(z,2r) .
+\end{gather}
+These are formulas (4.4) to (4.7) of \cite{I}. The first one is the variation of the Dirichlet integral under dilations about $z$; it uses $\nabla V=0$. It says that $r^{1-s}E(z,r)$ is non-decreasing. If $\lambda=0$, then we take $U=Q_\sigma$. This is a homogeneous solution of $\diver(|y|^a\nabla U)=0$ of degree $2$. Note that
+\begin{equation}\label{eq:Qnonzero}
+Q_\sigma\ne0\quad\text{if }\sigma\ne0,
+\end{equation}
+since the coefficient of $y^2$ is $-\frac{s-1}2\sigma(\SI)$.
+
+\subsection{Limits}
+\begin{lemma}\label{lem:limits}
+Let $\lambda_j$ be planar measures with $\int(1+|w|)^{-s-1}d\lambda_j=1$ and $0\in\supp\lambda_j$, and let $U_j$ be their potentials. For a subsequence $(\lambda_j,0)\to(\lambda,\sigma)\in\cZ_k$, and there are constants $\kappa_j$ such that $U_j-\kappa_j\to U$ and $\nabla U_j\to\nabla U$ in $L^2_{loc}(\R^{k+1},|y|^adX)$, where:
+\begin{enumerate}
+\item[(a)] if $\lambda\ne0$, then $U$ is the potential of $(\lambda,\sigma)$;
+\item[(b)] if $\lambda=0$, then $\sigma\ne0$ and $U=Q_\sigma$.
+\end{enumerate}
+Moreover, the vectors $b_j$ in \eqref{eq:U} are bounded by a constant that depends only on $s$ and $d$.
+\end{lemma}
+
+\begin{proof}
+Let $R\ge2$ and $\lambda(\partial B_R)=0$. We consider \eqref{eq:U} for $\lambda_j$ on $\{|X|\le\frac R4\}$. For $|w|\to\infty$, $w/|w|\to t$, the bracket multiplied by $|w|^{s+1}$ converges to $\frac{s-1}2[(s+1)(x\cdot t)^2-|X|^2]$, uniformly in $X$ and with its derivatives. So the part $|w|>R$ of the integral converges in $C^1$ to the same part for $\lambda$ plus $Q_\sigma$. The part $|w|\le R$ consists of $\int_{|w|\le R}|X-w|^{1-s}d\lambda_j$, of constants, and of linear terms with bounded coefficients, which converge for a subsequence. For $0<\delta<1$ and $|w-w'|\le2\delta$
+\[
+\int_{|X-w|\le\delta,\ |X-w'|\le\delta}|X-w|^{1-s}|X-w'|^{1-s}|y|^a\,dX\le C\delta^2|w-w'|^{1-s} .
+\]
+So the part with $|X-w|\le\delta$ of $\int_{|w|\le R}|X-w|^{1-s}d\lambda_j$ has a norm in $L^2(|y|^adX)$ of at most $C\delta\bigl(\iint_{|w-w'|\le2\delta}|w-w'|^{1-s}d\lambda_jd\lambda_j\bigr)^{1/2}\le C_R\,\delta$. The rest has a bounded kernel that is continuous for $|X-w|\ne\delta$, and it converges in $L^2(|y|^adX)$. So we have $U_j-\kappa_j=\tilde U_j+b_j\cdot x$ with functions $\tilde U_j$ that converge in $L^2_{loc}(|y|^adX)$.
+
+\emph{The vectors $b_j$, case $\lambda\ne0$.} We use \eqref{eq:force} for $\lambda_j$ with a large radius $R$, $\lambda(\partial B_R)=0$, and with a fixed field $X=\varphi e$, $\int\varphi\,d\lambda>0$. By Lemma~\ref{lem:states}(b) the left side converges. In $\nabla F_j$ all terms except $b_j$ converge uniformly on $\supp\varphi$. So the $b_j$ converge. By the same argument for all $X$, \eqref{eq:force} holds for the limit, that is, $U$ is the potential of $(\lambda,\sigma)$.
+
+\emph{The vectors $b_j$, case $\lambda=0$.} Then $\sigma(\SI)=1$. Suppose that $|b_j|\ge c_1>0$ for a subsequence. Let $\tau_j=\max(1,|b_j|)$, and suppose that $b_j/\tau_j\to b\ne0$. We use \eqref{eq:force} with the balls $B(0,\frac h4)$ and $B(0,\frac h2)$, $0<h<1$, and divide by $\tau_j^2$. Then \eqref{eq:push2} holds for $\nu_j=\lambda_j/\tau_j$ and $x=0$ with $\Gamma_j=-\frac{\nabla F_j}{(s-1)\tau_j}$; we consider $\nu_j$ as a measure on $\R^d$ and $\Gamma_j$ as a function of the projection to $\R^k$, and normal components of $X$ do not matter, because $K(x-x')\in\R^k$. As $\lambda_j\to0$ on bounded sets, the fields $\nabla F_j/\tau_j$ converge to $\nabla Q_\sigma/\lim\tau_j+b$, uniformly on $B(0,\frac h4)$, and $|\nabla Q_\sigma|\le Ch$ there. So for small $h$ Lemma~\ref{lem:nolight} applies with $e=-b/|b|$. It gives $\lambda_j(B(0,\frac h8))=0$ for large $j$. This contradicts $0\in\supp\lambda_j$. Hence $b_j\to0$, and $U=Q_\sigma$ up to a constant. In both cases the $b_j$ of the subsequence are bounded, so the last claim holds.
+
+\emph{Gradients.} Let $v_j=U_j-\kappa_j$ and $\chi\in C_c^1(\R^{k+1})$. By \eqref{eq:ext}
+\[
+\int|y|^a\chi^2|\nabla v_j|^2dX=-2\int|y|^a\chi v_j\nabla\chi\cdot\nabla v_j\,dX+c_0\int\chi^2v_j\,d\lambda_j .
+\]
+The last term converges by Lemma~\ref{lem:states}(b), and so the $\nabla v_j$ are bounded in $L^2_{loc}(|y|^adX)$ and converge weakly to $\nabla U$. Hence the right side converges. The same identity holds for $U$ and $\lambda$. So $\int|y|^a\chi^2|\nabla v_j|^2dX\to\int|y|^a\chi^2|\nabla U|^2dX$, and the convergence is strong.
+\end{proof}
+
+\subsection{Scaling}
+For planar $\lambda$, $z\in\supp\lambda$ and $r>0$ let
+\[
+\sq(z,r)=r^{1-s}m_r(z),\qquad\vartheta(z,r)=r^{-k}m_r(z)=r^{-\alpha}\sq(z,r) .
+\]
+If $V(z)<\infty$, then the potential of $\lambda^{z,r}$ is $X\mapsto(U(z+rX)-V(z))/\sq(z,r)$, up to a constant. So, if the quantities for $\lambda^{z,r}$ and the centre $0$ are marked by a tilde,
+\begin{equation}\label{eq:scaling}
+\begin{split}
+E(z,rt)&=r^{s-1}\sq(z,r)^2\tilde E(0,t),\qquad H(z,rt)=r^s\sq(z,r)^2\tilde H(0,t),\\
+P(z,rt)&=r^{s-2}\sq(z,r)^2\tilde P(0,t),\qquad T(z,rt)=r^{s-1}\sq(z,r)^2\tilde T(0,t) .
+\end{split}
+\end{equation}
+Moreover, $m_r$ is non-decreasing in $r$, $m_{tr}\le t^{s+1}m_r$ for $t\ge1$, and $\lambda(B(z,r))\le2^{s+1}m_r(z)$. Hence
+\begin{equation}\label{eq:qtrivial}
+\sq(z,tr)\le t^2\sq(z,r)\ (t\ge1),\qquad\sq(z,tr)\le t^{1-s}\sq(z,r)\ (t\le1),\qquad\lambda(B(z,r))\le C\,r^{s-1}\sq(z,r) .
+\end{equation}
+
+\subsection{Uniform estimates}
+\begin{lemma}\label{lem:uniform}
+There are $c,C,\gamma>0$, depending only on $s$ and $d$, such that for planar $\lambda$, $z\in\supp\lambda$ and $r>0$:
+\begin{enumerate}
+\item[(a)] $\sq(z,\rho)\le C(\rho/r)^\gamma\,\sq(z,r)$ for $0<\rho\le r$;
+\item[(b)] $U$ is continuous on $\R^{k+1}$, and $|U(X)-V(z)|\le C\,\sq(z,2|X-z|)$ for all $X\in\R^{k+1}\setminus\{z\}$;
+\item[(c)] $c\,r^{s-1}\sq(z,r)^2\le E(z,r)\le C\,r^{s-1}\sq(z,r)^2$ and $c\,r^s\sq(z,r)^2\le H(z,r)\le C\,r^s\sq(z,r)^2$.
+\end{enumerate}
+In Lemma~\ref{lem:limits} $U_j-V_j(0)\to U-V(0)$ locally uniformly on $\R^{k+1}$.
+\end{lemma}
+
+\begin{proof}
+By scaling we may assume that $z=0$, $r=1$ and $m_1(0)=1$. Let $\mathcal S$ be the set of these $\lambda$, that is, of the planar measures as in Lemma~\ref{lem:limits}. By this lemma $E(0,1)\le C$ on $\mathcal S$, and by \eqref{eq:scaling} $E(z,r)\le Cr^{s-1}\sq(z,r)^2$ in general.
+
+(a) The function $\Phi(r)=r^{1-s}E(0,r)$ is non-decreasing, and $\Phi'=2r^{1-s}P(0,r)$ by \eqref{eq:E}. \emph{We claim that for every $\eps>0$ there is $\theta>0$ with $\Phi(\theta)\le\eps$ for all $\lambda\in\mathcal S$.} Otherwise there are $\lambda_j\in\mathcal S$ and $\theta_j\to0$ with $\Phi_j\ge\eps$ on $[\theta_j,1]$, and $\int_{\theta_j}^12r^{1-s}P_jdr\le\Phi_j(1)\le C$. So there are $l_j\to\infty$ and $t_j$ with $[t_j/l_j,t_jl_j]\subset[\theta_j,1]$ and $\int_{t_j/l_j}^{t_jl_j}r^{1-s}P_jdr\to0$. We have $\eps\le\Phi_j(t_j)\le C\sq_j(0,t_j)^2$. We apply Lemma~\ref{lem:limits} to the measures $\lambda_j^{0,t_j}\in\mathcal S$. By \eqref{eq:scaling} the limit $U$ satisfies $\partial_\rho U=0$ for the centre $0$. If $\lambda\ne0$, then $\lambda(B(0,r))=0$ for all $r$ by \eqref{eq:flux}, which is impossible. So $\lambda=0$, and $U=Q_\sigma\ne0$ is homogeneous of degree $2$. This contradicts $\partial_\rho U=0$.
+
+By \eqref{eq:flux} $\lambda(B(0,t))\le Ct^{s-1}\Phi(2t)^{1/2}$. We sum over dyadic shells and get for $\rho\le\frac12$
+\[
+\sq(0,\rho)=\rho^{1-s}\int\Bigl(1+\frac{|w|}\rho\Bigr)^{-s-1}d\lambda\le C\sum_{i\ge0,\ 2^i\rho\le\frac12}2^{-2i}\,\Phi(2^{i+1}\rho)^{1/2}+C\rho^2\le C\eps^{1/2}+C(\rho/\theta)^2 .
+\]
+So there is $\theta_1\in(0,1)$ with $\sq(0,\theta_1)\le\frac12=\frac12\sq(0,1)$ for all $\lambda\in\mathcal S$. By scaling $\sq(z,\theta_1r)\le\frac12\sq(z,r)$ in general. We iterate and use \eqref{eq:qtrivial} for the radii between.
+
+(b) By (a) and \eqref{eq:qtrivial} $\lambda(B(z,t))\le C_zt^{s-1+\gamma}$ for $z\in\supp\lambda$ and $t\le1$, so $V(z)<\infty$. Let $\lambda\in\mathcal S$ and $|X|\le\frac12$. As the vectors $b$ are bounded,
+\[
+|U(X)-V(0)|\le\int_{B(0,2)}\bigl(|X-w|^{1-s}+|w|^{1-s}\bigr)d\lambda(w)+C .
+\]
+Let $x'\in\supp\lambda$ be a point nearest to $X$. Then $|x'-X|\le|X|$, $|x'|\le1$ and $|X-w|\ge\frac12|x'-w|$ for $w\in\supp\lambda$, and
+\[
+\int_{B(0,2)}|x'-w|^{1-s}d\lambda(w)\le C\sum_{i\ge0}(2^{2-i})^{1-s}\lambda(B(x',2^{2-i}))\le C\sum_{i\ge0}\sq(x',2^{2-i})\le C\,\sq(x',4)\le C .
+\]
+The same holds for $x'=0$. So $|U(X)-V(0)|\le C$ for $|X|\le\frac12$, and scaling gives the inequality in (b). With (a) it follows that $U$ is continuous at the points of $\supp\lambda$. At the other points this is clear from \eqref{eq:U}.
+
+We need this uniformly on $\{|X|\le Q\}$ for all $\lambda\in\mathcal S$. Let $\delta=|X_1-X_2|\le1$, and let $\delta_1$ be the distance of $X_1$ from $\supp\lambda$. If $\delta_1\le\delta^{1/2}$, we compare $U(X_1)$ and $U(X_2)$ with $V(x')$, where $x'\in\supp\lambda$ is nearest to $X_1$. The difference is at most $C\sq(x',4\delta^{1/2})\le C_Q\delta^{\gamma/2}$. If $\delta_1>\delta^{1/2}$, then $|\nabla U|\le C_Q/\delta_1$ on $[X_1,X_2]$ for small $\delta$, because $|X-w|^{-s}\le2\delta_1^{-1}|X-w|^{1-s}$ and by the bound just proved. So the functions $U_j-V_j(0)$ in Lemma~\ref{lem:limits} are bounded and equicontinuous on bounded sets, and the last claim follows.
+
+(c) The upper bound for $E$ is proved, and the one for $H$ follows from (b). If one of the lower bounds is false, there are $\lambda_j\in\mathcal S$ with $E_j(0,1)\to0$ or $H_j(0,1)\to0$. Let $U$ be the limit of $U_j-V_j(0)$; then $U(0)=0$. If $E(0,1)=0$, then $U=0$ in $B_1(0)$. If $H(0,1)=0$ and $\lambda\ne0$, then $\mathsf A(0,1)=0=U(0)=\mathsf A(0,0+)$, so by \eqref{eq:flux} $\lambda(B(0,r))=0$ for $r<1$. Hence $M(0,r)=0$, $T(0,r)=E(0,r)\ge0$ and $H'\ge0$ on $(0,1)$ by \eqref{eq:EH}. So $H=0$ on $(0,1)$, and again $U=0$ in $B_1(0)$. If $\lambda=0$, then $U=Q_\sigma$, and $H(0,1)=0$ implies $U=0$. As $U$ is real analytic in $\{y>0\}$, continuous and even in $y$, in all cases $U=0$ on $\R^{k+1}$. So $\lambda=0$ by \eqref{eq:ext}, and then $U=Q_\sigma\ne0$ by Lemma~\ref{lem:limits}(b) and \eqref{eq:Qnonzero}. This is a contradiction.
+\end{proof}
+
+\section{Averages over the centres}\label{sec:average}
+\subsection{The averaged frequency}
+Let $\lambda$ be planar, $R>0$, and let $\varphi\colon\R^k\to(0,1]$ be a Borel function with
+\begin{equation}\label{eq:weight}
+|\varphi(x)-\varphi(z)|\le A_0\frac{|x-z|}R\,\varphi(x)\quad\text{if }|x-z|\le R,\qquad\int\varphi\,\sq(\cdot,r)^2\,d\lambda<\infty\quad\text{for all }r>0 .
+\end{equation}
+Constants may now depend on $A_0$. We write $\bar E(r)=\int\varphi(z)E(z,r)\,d\lambda(z)$, and in the same way $\bar H$, $\bar M$, $\bar T$, $\bar P$ for the averages of $H$, $M$, $T$, $P$. By Lemma~\ref{lem:uniform}(c)
+\begin{equation}\label{eq:HEsim}
+c\,r^s\int\varphi\,\sq(\cdot,r)^2d\lambda\le\bar H(r)\le C\,r^s\int\varphi\,\sq(\cdot,r)^2d\lambda,\qquad c\,\bar H(r)\le r\,\bar E(r)\le C\,\bar H(r) .
+\end{equation}
+The point is that $V(x)-V(z)$ is antisymmetric in $x$ and $z$. So
+\begin{equation}\label{eq:antisym}
+\bar M(r)=\frac12\iint_{|x-z|\le r}(\varphi(z)-\varphi(x))(V(x)-V(z))\,d\lambda(x)\,d\lambda(z),\qquad|\bar M(r)|\le\frac CR\,\bar H(r)\quad(r\le R) .
+\end{equation}
+For the inequality we use $|\varphi(z)-\varphi(x)|\le A_0\frac rR\varphi(z)$, $|V(x)-V(z)|\le C\sq(z,r)$ and $\lambda(B(z,r))\le Cr^{s-1}\sq(z,r)$ from Lemma~\ref{lem:uniform} and \eqref{eq:qtrivial}. By Fubini's theorem $\bar E$ and $\bar H$ are locally absolutely continuous, and \eqref{eq:E}, \eqref{eq:EH} hold for the averages. Let
+\[
+N(r)=\frac{r\,\bar E(r)}{\bar H(r)},\qquad N_1(r)=\frac{r\,\bar T(r)}{\bar H(r)},\qquad\cR=\bar P-\frac{\bar T^2}{\bar H} .
+\]
+So $c\le N\le C$ and $|N-N_1|\le C\frac rR$ for $r\le R$. We have
+\begin{equation}\label{eq:defectR}
+\cR(r)=\int\varphi(z)\int_{\partial B_r(z)}|y|^a\Bigl(\partial_\rho U-\frac{N_1(r)}r(U-V(z))\Bigr)^2dS\,d\lambda(z)\ge0 ,
+\end{equation}
+and for almost all $r<R$
+\begin{equation}\label{eq:freq}
+(\log N)'=\frac{2\bar P}{\bar E}-\frac{2\bar T}{\bar H}=\frac{2\cR}{\bar E}+\frac{2\bar T}{\bar H\bar E}(\bar T-\bar E)=\frac{2\cR}{\bar E}-\frac{2c_0\bar T\bar M}{\bar H\bar E}\ge\frac{2\cR}{\bar E}-\frac{C_1}R ,
+\end{equation}
+because $|\bar T|\le\bar E+c_0|\bar M|\le C\bar E$.
+
+\begin{lemma}\label{lem:freq}
+The limit $N(0+)=\lim_{r\to0}N(r)$ exists, and $N(0+)\ge\alpha$.
+\end{lemma}
+
+\begin{proof}
+The limit $\beta$ exists by \eqref{eq:freq}, and $\beta>0$. Suppose that $\beta<\alpha$. By \eqref{eq:freq} $\int_0^R\frac{\cR}{\bar E}dr<\infty$. So there are $r_j\to0$ and $l_j\to\infty$ with $l_jr_j\to0$ and
+\[
+l_j^4\int_{r_j/l_j}^{l_jr_j}\frac{\cR}{\bar E}\,dr\to0,\qquad N_1\to\beta\ \text{ uniformly on }[r_j/l_j,l_jr_j] .
+\]
+\emph{Choice of centres.} Let
+\[
+e_j(z)=\int_{r_j/l_j}^{l_jr_j}r^{1-s}\int_{\partial B_r(z)}|y|^a\Bigl(\partial_\rho U-\frac{N_1(r)}r(U-V(z))\Bigr)^2dS\,dr .
+\]
+On the interval of integration $r^{1-s}E(z,r)\le C\sq(z,l_jr_j)^2\le Cl_j^4\sq(z,r_j)^2$ by \eqref{eq:qtrivial}. Hence
+\[
+\int\varphi\,e_j\,d\lambda=\int_{r_j/l_j}^{l_jr_j}r^{1-s}\bar E\,\frac{\cR}{\bar E}\,dr\le\eps_j\int\varphi\,\sq(\cdot,r_j)^2d\lambda,\qquad\eps_j\to0 .
+\]
+For $\rho>0$ and $x\in\R^k$ we have $\int_{B(x,\rho)}\lambda(B(z,\rho))^{-1}d\lambda(z)\le C$: cover $B(x,\rho)$ by $C$ balls of radius $\frac\rho2$; if $z$ is in such a ball, then $B(z,\rho)$ contains this ball. With Fubini's theorem and $\varphi(z)\le C\varphi(x)$ for $|x-z|\le\rho\le R$ we get
+\[
+\int\varphi(z)\,\frac1{\lambda(B(z,\rho))}\int_{B(z,\rho)}e_j\,d\lambda\,d\lambda(z)\le C\int\varphi\,e_j\,d\lambda .
+\]
+We use this for $\rho=lr_j$, $l=1,\dots,l_j$, with the weights $2^{-l}$; we may assume that the $l_j$ are integers. So there are $z_j\in\supp\lambda$ with
+\begin{equation}\label{eq:goodcentre}
+e_j(z_j)+\sum_{l\le l_j}\frac{2^{-l}}{\lambda(B(z_j,lr_j))}\int_{B(z_j,lr_j)}e_j\,d\lambda\le C\eps_j\,\sq(z_j,r_j)^2 .
+\end{equation}
+
+\emph{The limit.} Let $\lambda_j=\lambda^{z_j,r_j}$. By Lemmas~\ref{lem:limits} and~\ref{lem:uniform} for a subsequence $(\lambda_j,0)\to(\lambda_*,\sigma_*)$, and the functions $(U(z_j+r_jX)-V(z_j))/\sq(z_j,r_j)$ converge to a function $U_*$, locally uniformly, with their gradients in $L^2_{loc}(|y|^adX)$, and $U_*(0)=0$. By Lemma~\ref{lem:uniform}(c) $U_*\ne0$. By \eqref{eq:goodcentre} and \eqref{eq:scaling} $\partial_\rho U_*=\frac\beta\rho U_*$ for the centre $0$. So $U_*$ is homogeneous of degree $\beta$.
+
+\emph{$\lambda_*\ne0$ and $\sigma_*=0$.} If $\lambda_*=0$, then $U_*=Q_{\sigma_*}$ has the degree $2>\alpha$. So $\lambda_*\ne0$. The part of \eqref{eq:U} for $\lambda_*$ without $b\cdot x+Q_{\sigma_*}$ grows more slowly than $|X|^2$ in the sense that $t^{-2}$ times this function at $tX$ tends to $0$ in $L^1(\{|X|\le1\})$ as $t\to\infty$. Indeed, for $|w|>2t+1$ the bracket at $tX$ is at most $Ct^2|w|^{-s-1}$, and for $|w|\le2t+1$ its norm in $L^1(\{|X|\le1\})$ is at most $C\bigl(t^{1-s}+\one_{|w|>1}(|w|^{1-s}+t|w|^{-s})\bigr)$. After multiplication by $t^{-2}$ all this is at most $C(1+|w|)^{-s-1}$ and tends to $0$ for fixed $w$. As $U_*$ is homogeneous of degree $\beta<2$, it follows that $Q_{\sigma_*}=0$, and $\sigma_*=0$ by \eqref{eq:Qnonzero}. So $\lambda_*$ is a planar measure. By \eqref{eq:ext} $\lambda_*(B(0,r))=r^{k-\alpha+\beta}\lambda_*(B(0,1))$, and $0\in\supp\lambda_*$.
+
+\emph{Homogeneity about all points.} By \eqref{eq:goodcentre} the functions $x'\mapsto e_j(z_j+r_jx')/\sq(z_j,r_j)^2$ tend to $0$ in $L^1(B(0,l),\lambda_j)$ for every $l$. The parts of them with $r\in(\frac{r_j}q,qr_j)$ converge for every $q$, locally uniformly in $x'$, to the corresponding continuous function of $U_*$. So this function vanishes on $\supp\lambda_*$, that is,
+\begin{equation}\label{eq:homall}
+(X-x')\cdot\nabla U_*=\beta\,(U_*-U_*(x'))\qquad\text{for }x'\in\supp\lambda_* .
+\end{equation}
+Let $e\in\supp\lambda_*$. The difference of \eqref{eq:homall} for $x'=0$ and $x'=e$ is $e\cdot\nabla U_*=\beta U_*(e)$. So $e\cdot\nabla U_*$ is a constant. If $\beta\ne1$, it is $0$, because $\nabla U_*$ is homogeneous of degree $\beta-1$. If $\beta=1$, it is $0$, because $\nabla V_*=0$ holds $\lambda_*$-almost everywhere in the weak sense. So $U_*$ and $\lambda_*$ are invariant under the translations in $L=\spn(\supp\lambda_*)$, and $\lambda_*$ lives on $L$. Hence $\lambda_*=c\,\cH^n|_L$ with $n=\dim L=k-\alpha+\beta$. This is an integer with $s-1=k-\alpha<n<k$, so $n=k-1=m$. Hence $\cZ$ contains a flat measure on an $m$-plane. This contradicts Lemma~\ref{lem:NM}.
+\end{proof}
+
+\subsection{Densities}
+\begin{proposition}\label{prop:density}
+For $\lambda,\varphi,R$ as in \eqref{eq:weight} and $0<r\le R$ we have $\displaystyle\int\varphi\,\vartheta(\cdot,r)^2d\lambda\le C\int\varphi\,\vartheta(\cdot,R)^2d\lambda$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:freq} and Lemma~\ref{lem:freq} $N(r)\ge\alpha e^{-C_1r/R}$, and so $N_1(r)\ge\alpha-C\frac rR$ for $r\le R$. Let $h(r)=r^{-s-2\alpha}\bar H(r)$. By \eqref{eq:HEsim} $h(r)$ is comparable to $\int\varphi\,\vartheta(\cdot,r)^2d\lambda$. By \eqref{eq:EH} $rh'=2(N_1-\alpha)h\ge-C\frac rRh$. Hence $h(r)\le Ch(R)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \textup{\ref{thm:density}}]
+Let $\int(1+|y|)^{-s-1}d\lambda=1$, $R=1$ and $\varphi(x)=(1+|x|)^{-3s-4}$. We have $m_r(x)\le C(1+r)^{s+1}(1+|x|)^{s+1}$ and $\lambda(B(0,t))\le(1+t)^{s+1}$. As $3s+4>3(s+1)$, the conditions \eqref{eq:weight} hold with a constant $A_0$ that depends on $s$, and $\int\varphi\,\vartheta(\cdot,1)^2d\lambda\le C$. By the proposition $\int\varphi\,\vartheta(\cdot,r)^2d\lambda\le C$ for $r\le1$. Let $f_r(x)=|B(x,r)|^{-1}\lambda(B(x,r))$, the convolution of $\lambda$ with the normalized indicator function of $B(0,r)$. For $|x-z|\le r$ we have $f_r(x)\le C\vartheta(z,2r)$. So by Fubini's theorem
+\[
+\int\varphi f_r^3\,dx=\int\frac1{|B(z,r)|}\int_{B(z,r)}\varphi f_r^2\,dx\,d\lambda(z)\le C\int\varphi\,\vartheta(\cdot,2r)^2d\lambda\le C\qquad(r\le\tfrac12) .
+\]
+Hence a sequence $f_{r_i}$, $r_i\to0$, converges weakly in $L^3(\varphi\,dx)$ to a function $f$ with $\int\varphi f^3dx\le C$. As $f_r\,dx\to\lambda$ weakly, $\lambda=f\,dx$.
+\end{proof}
+
+\subsection{The defect}
+For planar $\lambda$, $z\in\supp\lambda$ and $r>0$ let
+\begin{gather*}
+W(z,r)=r^{-k-\alpha}\Bigl(E(z,r)-\frac\alpha rH(z,r)\Bigr),\qquad Z(z,r)=2r^{-k-\alpha}\int_{\partial B_r(z)}|y|^a\Bigl(\partial_\rho U-\frac\alpha r(U-V(z))\Bigr)^2dS\ge0,\\
+\cQ(z)=\int_0^\infty Z(z,r)\,dr .
+\end{gather*}
+$Z(z,\cdot)=0$ if and only if $U-V(z)$ is homogeneous of degree $\alpha$ about $z$; we call $\cQ(z)$ the \emph{defect} at $z$. As $k+\alpha=s-1+2\alpha$, the identities \eqref{eq:E} and \eqref{eq:EH} give
+\begin{equation}\label{eq:Wprime}
+\frac{dW}{dr}=r^{-k-\alpha}\Bigl[2P-\frac{2\alpha}rE-\frac{2\alpha}rT+\frac{2\alpha^2}{r^2}H\Bigr]=Z-2\alpha c_0\,r^{-k-\alpha-1}M .
+\end{equation}
+
+\begin{lemma}\label{lem:defect}
+Let $\lambda,\varphi$ be as in \eqref{eq:weight} and $\bar W(r)=\int\varphi W(\cdot,r)\,d\lambda$. If $\limsup_{r\to\infty}\bar W(r)\le0$, then
+\begin{equation}\label{eq:defect}
+\int\varphi\,\cQ\,d\lambda\le C\iint|\varphi(x)-\varphi(z)|\,\frac{|V(x)-V(z)|}{|x-z|^{k+\alpha}}\,d\lambda(x)\,d\lambda(z) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+With $h$ from the proof of Proposition~\ref{prop:density} $\bar W(r)=h(r)(N(r)-\alpha)\ge-C\frac rRh(R)$ for $r\le R$. So $\liminf_{r\to0}\bar W(r)\ge0$. We integrate \eqref{eq:Wprime} over $r\in(r_1,r_2)$ and with $\varphi\,d\lambda$, and let $r_1\to0$, $r_2\to\infty$ along suitable sequences:
+\[
+\int\varphi\,\cQ\,d\lambda\le2\alpha c_0\int_0^\infty r^{-k-\alpha-1}|\bar M(r)|\,dr .
+\]
+Now insert the first formula in \eqref{eq:antisym} and $\int_{|x-z|}^\infty r^{-k-\alpha-1}dr=\frac{|x-z|^{-k-\alpha}}{k+\alpha}$.
+\end{proof}
+
+\section{Failing balls}\label{sec:failing}
+From here to the end of Section~\ref{sec:end} $\lambda$ is as in Theorem~\ref{thm:liouville}, and $\Sigma=\supp\lambda\subset\R^k$. We write $\flt(x,t)=\flt_k(\lambda^{x,t})$. A state $(\lambda',0)$ with $\supp\lambda'\subset\R^k$ and small $\flt_k$ is close to $c_k\cH^k|_{\R^k}$, by compactness. We fix a small number $\eta>0$ that depends only on $s$ and $d$; $\eta\le\frac{\alpha-1}{40}$ and $\eta\le\frac14(s+1-k)$ is enough. Then we choose $\omega_1>0$ so small that for all states $(\lambda',0)\in\cZ$ with $\supp\lambda'\subset\R^k$ and $\flt_k(\lambda')\le\omega_1$
+\begin{equation}\label{eq:almostflat}
+2^{k-\eta}\le\frac{m_2(0)}{m_1(0)}\le2^{k+\eta},\qquad\lambda'\bigl(B(p,\tfrac1{20})\bigr)\ge c\quad\text{for }p\in\R^k,\ |p|\le20 ,
+\end{equation}
+and prove Theorem~\ref{thm:liouville} with this number. For $x\in\Sigma$ let
+\[
+\rho(x)=\inf\{\rho>0:\flt(x,t)\le\omega_1\text{ for all }t\ge\rho\}\in[0,2] .
+\]
+We use the following simple facts.
+\begin{enumerate}
+\item[(n1)] For $x\in\Sigma$ and $\rho(x)\le t_1\le t_2$, $t_1>0$, we have $C^{-1}(t_2/t_1)^{-\eta}\le\vartheta(x,t_2)/\vartheta(x,t_1)\le C(t_2/t_1)^\eta$ and $\lambda(B(x,t_1))\ge c\,\vartheta(x,t_1)\,t_1^k$.
+\item[(n2)] $\vartheta(x,t)\le C\vartheta(z,t)$ for $|x-z|\le t$, and $\vartheta(x,t)\le q^k\vartheta(x,qt)$ for $q\ge1$.
+\item[(n3)] If $p\in\R^k\setminus\Sigma$ and $x\in\Sigma$ is a nearest point, then $\rho(x)\ge20|p-x|$.
+\end{enumerate}
+(n1) follows from \eqref{eq:almostflat}, and (n2) is clear. For (n3) let $\mathsf t=|p-x|$ and $t\in[\frac{\mathsf t}{20},20\mathsf t]$. The interior of the ball $B(p,\mathsf t)$ contains no point of $\Sigma$. If $\flt(x,t)\le\omega_1$, then by \eqref{eq:almostflat} the ball $B(p,\frac t{20})$ has positive measure. For $t<20\mathsf t$ this is impossible.
+
+Let $\Sigma_1=\{x\in\Sigma:\rho(x)>0\}$. By Vitali's lemma there are disjoint balls $B_i=B(c_i,\rho_i)$ with $c_i\in\Sigma_1$ and $\rho_i=\rho(c_i)\le2$ such that every ball $B(x,\rho(x))$, $x\in\Sigma_1$, lies in one of the balls $5B_i=B(c_i,5\rho_i)$. We call the $B_i$ the \emph{failing balls} and put $\vartheta_i=\vartheta(c_i,\rho_i)$.
+
+\begin{lemma}\label{lem:failing}
+The failing balls have the following properties.
+\begin{enumerate}
+\item[(a)] If $p\in\R^k$ lies in no ball $5B_i$, then $p\in\Sigma$, $\rho(p)=0$, and $|V(x)-V(p)|\le C_p|x-p|^{\alpha-\eta}$ for $x\in\R^k$, $|x-p|\le1$.
+\item[(b)] The oscillation of $V$ on $40B_i$ is at most $C\vartheta_i\rho_i^\alpha$.
+\item[(c)] For all $x,z\in\R^k$ the difference $|V(x)-V(z)|$ is at most the sum of the oscillations of $V$ on those balls $5B_i$ that meet the segment $[x,z]$.
+\item[(d)] $\int_{B_i}\cQ\,d\lambda\ge c\,\vartheta_i^3\rho_i^k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $p\notin\Sigma$, then by (n3) $p\in B(x,\rho(x))$ for a nearest point $x$, and this ball lies in some $5B_i$. If $p\in\Sigma_1$, then $p\in B(p,\rho(p))$. So $p\in\Sigma$ and $\rho(p)=0$. By Lemma~\ref{lem:uniform}(b) and (n1) $|V(x)-V(p)|\le C\sq(p,2|x-p|)=C(2|x-p|)^\alpha\vartheta(p,2|x-p|)\le C_p|x-p|^{\alpha-\eta}$.
+
+(b) By Lemma~\ref{lem:uniform}(b) and \eqref{eq:qtrivial} $|V(x)-V(c_i)|\le C\sq(c_i,80\rho_i)\le C\sq(c_i,\rho_i)$ for $x\in40B_i$.
+
+(c) Let $f(t)=V(x+t(z-x))$, $t\in[0,1]$, and let $G$ be the set of the $t$ for which $x+t(z-x)$ lies in no $5B_i$. By (a) $f'(t)=0$ for $t\in G$, because $\alpha-\eta>1$. So $f(G)$ has measure $0$. As $f$ is continuous, the interval between $f(0)$ and $f(1)$ lies in $f([0,1])$, and its length is at most the measure of $f([0,1]\setminus G)$.
+
+(d) By \eqref{eq:scaling} the integral is $\vartheta_i^3\rho_i^k$ times the same integral over $B(0,1)$ for $\lambda^{c_i,\rho_i}$. This state $\lambda'$ has $\flt_k(\lambda'^{0,1})=\omega_1$, by the definition of $\rho_i$ and continuity, and $\flt_k(\lambda'^{0,t})\le\omega_1$ for $t\ge1$. Suppose that for a sequence $\lambda_j'$ of such states the integrals tend to $0$. By \eqref{eq:almostflat} $m_t(0)\le Ct^{k+\eta}$ for $t\ge1$ with $k+\eta<s+1$, so no mass escapes to infinity. By Lemmas~\ref{lem:limits} and~\ref{lem:uniform} for a subsequence $\lambda_j'\to\lambda_*$, and the potentials converge to the potential $U_*$ of $\lambda_*$. By \eqref{eq:almostflat} $\lambda_*(B(0,\frac12))>0$. As in the proof of Lemma~\ref{lem:freq} it follows that $(X-x')\cdot\nabla U_*=\alpha(U_*-U_*(x'))$ for all $x'\in\supp\lambda_*$ with $|x'|<1$. Fix such a point $x_1$. So $U_*-U_*(x_1)$ is homogeneous of degree $\alpha$ about $x_1$, and $\lambda_*$ is homogeneous of degree $k$ about $x_1$. If $x_2$ is another such point and $e=x_2-x_1$, then $e\cdot\nabla U_*$ is constant and homogeneous of degree $\alpha-1\ne0$ about $x_1$, so it is $0$. Since $\supp\lambda_*$ is a cone with the vertex $x_1$, it lies in $x_1+L$, where $L$ is the span of these $e$, and $\lambda_*$ is invariant under the translations in $L$. So $\lambda_*=c\,\cH^n|_{x_1+L}$, and $n=k$, because $\lambda_*$ is homogeneous of degree $k$. Hence $\lambda_*=c\,\cH^k|_{\R^k}$ and $\flt_k(\lambda_*)=0$. This contradicts $\flt_k(\lambda_*)=\omega_1$.
+\end{proof}
+
+\section{Large scales}\label{sec:large}
+We keep the notation of Section~\ref{sec:failing}. After a translation and multiplication by a constant we have $0\in\Sigma$ and $\vartheta(0,2)=1$.
+
+\begin{lemma}\label{lem:large}
+With this normalization the following holds.
+\begin{enumerate}
+\item[(a)] $c(1+|x|)^{-2\eta}\le\vartheta(x,2)\le C(1+|x|)^{2\eta}$ for $x\in\Sigma$. Hence $c\,\rho_i^\eta(1+|c_i|)^{-2\eta}\le\vartheta_i\le C\rho_i^{-\eta}(1+|c_i|)^{2\eta}$.
+\item[(b)] $|V(x)-V(z)|\le C(1+|x-z|)^{1+2\eta}(1+|x|)^{2\eta}$ for $x,z\in\R^k$.
+\item[(c)] There is a constant $c_2=c_2(k,\alpha)$ with $\int\psi\,d\lambda=c_2\int V\,(-\Delta)^{\alpha/2}\psi\,dx$ for all $\psi\in C_c^\infty(\R^k)$ with $\int\psi\,dx=0$. In particular, if $V$ is constant on $\R^k$, then $\lambda$ is a multiple of Lebesgue measure.
+\item[(d)] $\vartheta(x,r)\le C(1+|x|)^{2\eta}$ for $x\in\Sigma$ and $r\ge2$. So $\vartheta(x,r)\le C$ if $r\ge2$ and $|x|\le30r$, and $\lambda(B(0,r))\le Cr^k$ for $r\ge2$.
+\item[(e)] For $x\in\Sigma$ and $r\ge2$ we have $|W(x,r)|\le C(1+|x|)^{4\eta}$, and $W(x,r)\to0$ as $r\to\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $t=2+|x|$. By (n2) $\vartheta(x,t)$ and $\vartheta(0,t)$ are comparable. By (n1) $\vartheta(x,2)$ and $\vartheta(x,t)$ differ at most by a factor $Ct^\eta$, and so do $\vartheta(0,t)$ and $\vartheta(0,2)=1$. The second claim follows by (n1).
+
+(b) Let $l=|x-z|$ and $j\ge-1$. The disjoint balls $B_i$ with $2^{-j-1}<\rho_i\le2^{-j}$ for which $5B_i$ meets $[x,z]$ lie in the neighbourhood of $[x,z]$ of the radius $6\cdot2^{-j}$. So there are at most $C(1+2^jl)$ of them. By Lemma~\ref{lem:failing}(b), (c) and by (a)
+\[
+|V(x)-V(z)|\le C(1+|x|+l)^{2\eta}\sum_{j\ge-1}(1+2^jl)\,2^{-j(\alpha-\eta)}\le C(1+|x|+l)^{2\eta}(1+l) ,
+\]
+because $\alpha-\eta>1$.
+
+(c) The function $g=(-\Delta)^{\alpha/2}\psi$ satisfies $|g(x)|\le C_\psi(1+|x|)^{-k-\alpha-1}$, $\int g\,dx=0$ and $\int xg(x)\,dx=0$, and $\int|x-w|^{1-s}g(x)\,dx=\psi(w)/c_2$, since $|x|^{1-s}=|x|^{-(k-\alpha)}$ is a multiple of the fundamental solution. We insert \eqref{eq:U} and use Fubini's theorem. This is allowed: let $|w|>1$. Over $|x|<\frac{|w|}2$ the integral of $|g|$ times the absolute value of the bracket in \eqref{eq:U} is at most $C|w|^{-s-1}\int|x|^2|g|\,dx\le C_\psi|w|^{-s-1}$, because $\alpha>1$. Over $|x|\ge\frac{|w|}2$ it is at most $C_\psi|w|^{-\alpha-s}=C_\psi|w|^{-k-1}$. The terms with $V$ converge absolutely by (b). If $V$ is constant, then $\int\psi\,d\lambda=0$ whenever $\int\psi\,dx=0$.
+
+(d) Let $\chi\in C_c^\infty(B(0,2))$, $0\le\chi\le1$, $\chi=1$ on $B(0,1)$. We apply (c) to $\psi=r^{-k}\chi(\frac{\cdot-x}r)-(2r)^{-k}\chi(\frac{\cdot-x}{2r})$. By (b)
+\[
+\Bigl|\int\psi\,d\lambda\Bigr|\le C\int|V(z)-V(x)|\,\frac{r^{-k-\alpha}}{(1+|z-x|/r)^{k+\alpha+1}}\,dz\le C(1+|x|)^{2\eta}\,r^{1+2\eta-\alpha} .
+\]
+As $1+2\eta<\alpha$, we can sum over $r=2,4,8,\dots$ For $r=2$ we use (a). So $\lambda(B(x,r))\le C(1+|x|)^{2\eta}r^k$ for $r\ge2$, and $\vartheta(x,r)\le C\sum_i2^{-i(s+1)}r^{-k}\lambda(B(x,2^ir))\le C(1+|x|)^{2\eta}$. The second claim follows from $\vartheta(x,r)\le C\vartheta(x,30r)\le C\vartheta(0,30r)\le C$.
+
+(e) By Lemma~\ref{lem:uniform}(c) $|W(x,r)|\le C\vartheta(x,r)^2$, and this gives the first claim. Let $r_j\to\infty$, and let $(\lambda_*,\sigma_*)$ be the limit of a subsequence of the states $\lambda^{x,r_j}$. By \eqref{eq:almostflat} $\sigma_*=0$. Every $x'\in\supp\lambda_*$ is a limit of points $x_j'$ with $x+r_jx_j'\in\Sigma$, where $\rho(x+r_jx_j')\le2$. So $\flt_k(\lambda_*^{x',t})\le\omega_1$ for all $x'\in\supp\lambda_*$ and all $t>0$. Thus $\lambda_*$ satisfies the assumptions of Section~\ref{sec:failing}, and it has no failing balls. By Lemma~\ref{lem:failing}(a) its potential has the derivative $0$ at every point of $\R^k$, so it is constant on $\R^k$, and by (c) $\lambda_*=c\,\cH^k|_{\R^k}$. By invariance under the translations of $\R^k$ the function $U_*-U_*(0)$ depends only on $y$, so it is $-c'|y|^\alpha$ with $c'>0$. Hence $M=0$, $rE=rT=\alpha H$ and $W=0$ for $\lambda_*$. By scaling $W(x,r_j)=\vartheta(x,r_j)^2\,\tilde W_j(0,1)$, where $\tilde W_j$ belongs to $\lambda^{x,r_j}$, and $\tilde W_j(0,1)\to0$. As $\vartheta(x,r_j)$ is bounded, $W(x,r_j)\to0$.
+\end{proof}
+
+\section{End of the proof of Theorem \ref{thm:liouville}}\label{sec:end}
+Let $R\ge4$, and let
+\[
+\varphi(x)=\Bigl(1+\frac{|x|}R\Bigr)^{-\kappa},\quad\kappa=k+\frac{\alpha-1}2,\qquad\cN=\sum_i\varphi(c_i)\,\vartheta_i^3\rho_i^k .
+\]
+All constants are independent of $R$. The first condition in \eqref{eq:weight} holds, because $|\nabla\varphi|\le\frac\kappa R\varphi$. By Lemma~\ref{lem:large}(d) and $\kappa>k+4\eta$ we have $\int\varphi(1+|x|)^{4\eta}d\lambda<\infty$, and since $\sq(x,r)\le C\sq(x,2)$ for $r\le2$, the second condition follows from Lemma~\ref{lem:large}(d), too. By Lemma~\ref{lem:large}(e) and dominated convergence $\bar W(r)\to0$ as $r\to\infty$. The balls $B_i$ are disjoint, and $\varphi\ge c\,\varphi(c_i)$ on $B_i$. So Lemma~\ref{lem:failing}(d) and Lemma~\ref{lem:defect} give
+\begin{equation}\label{eq:NleD}
+c\,\cN\le\int\varphi\,\cQ\,d\lambda\le C\cD,\qquad\cD=\iint|\varphi(x)-\varphi(z)|\,\frac{|V(x)-V(z)|}{|x-z|^{k+\alpha}}\,d\lambda(x)\,d\lambda(z) .
+\end{equation}
+
+\begin{lemma}\label{lem:count}
+$\cD<\infty$ and $\cD\le C\bigl(R^{-1}+R^{1+4\eta-\alpha}\bigr)\cN$.
+\end{lemma}
+
+This lemma completes the proof. As $1+4\eta<\alpha$, it follows from \eqref{eq:NleD} that $\cN=0$ if $R$ is large. So there is no failing ball. By Lemma~\ref{lem:failing}(a) $V$ has the derivative $0$ at every point of $\R^k$. So $V$ is constant on $\R^k$, and by Lemma~\ref{lem:large}(c) $\lambda$ is a multiple of Lebesgue measure.
+
+\begin{proof}[Proof of Lemma \textup{\ref{lem:count}}]
+In this proof $r$ runs over the powers $2^j$, $j\in\Z$. Let $F(r)=\iint_{|x-z|<r}\varphi(x)|V(x)-V(z)|\,d\lambda\,d\lambda$. As $|\varphi(x)-\varphi(z)|$ is at most $C\frac rR\varphi(x)$ for $|x-z|<r\le R$ and at most $\varphi(x)+\varphi(z)$ in general,
+\begin{equation}\label{eq:dyadic}
+\cD\le C\sum_{r\le R}\frac rR\,r^{-k-\alpha}F(r)+C\sum_{r>R}r^{-k-\alpha}F(r) .
+\end{equation}
+
+\emph{$\cD$ is finite.} We have $|V(x)-V(z)|\le C\sq(x,r)$ for $|x-z|<r$, and $r^{s-1}\sq(x,r)^2=r^{k+\alpha}\vartheta(x,r)^2$. So by \eqref{eq:qtrivial} and Proposition~\ref{prop:density} $F(r)\le Cr^{k+\alpha}\int\varphi\,\vartheta(\cdot,r)^2d\lambda\le C_Rr^{k+\alpha}$ for $r\le R$. By Lemma~\ref{lem:large}(b), (d) $F(r)\le C_Rr^{k+1+2\eta}$ for $r>R$. Hence both sums converge.
+
+\emph{Tools.} For $x\in\Sigma$ let $A(x,r)=\int_{B(x,r)}|V(x)-V(w)|\,dw$, with Lebesgue measure, and $\mathsf s_i(x)=\min\bigl(1,(\rho_i/|x-c_i|)^{k-1}\bigr)$.
+\begin{enumerate}
+\item[(t1)] $|V(x)-V(z)|\le Cr^{-k}(A(x,r)+A(z,r))$ for $|x-z|<r$. This is clear, since the ball $B(\frac{x+z}2,\frac r2)$ lies in $B(x,r)\cap B(z,r)$.
+\item[(t2)] If $\rho_i<r$ for all $5B_i$ that meet $B(x,r)$, then $\displaystyle A(x,r)\le Cr^k\sum_{\rho_i<r,\ |x-c_i|<7r}\vartheta_i\rho_i^\alpha\,\mathsf s_i(x)$. Indeed, by Lemma~\ref{lem:failing}(b), (c) we have to estimate the measure of the set of the $w\in B(x,r)$ for which $[x,w]$ meets $5B_i$. The directions of these $w$ lie in a cone with an opening of at most $C\rho_i/|x-c_i|$.
+\item[(t3)] $\displaystyle\int_{B(c_i,7r)}\mathsf s_i\,d\lambda\le C\Bigl(\frac r{\rho_i}\Bigr)^{1+\eta}\vartheta_i\rho_i^k$ for $r\ge\rho_i$. This is a sum over the shells $|x-c_i|\approx2^j\rho_i$, whose contributions are at most $C2^{-j(k-1)}\,2^{j(k+\eta)}\vartheta_i\rho_i^k$ by (n1).
+\item[(t4)] $\displaystyle\int_{20B_i}\vartheta(\cdot,r)^2d\lambda\le C\vartheta_i^3\rho_i^k$ for $r\le2\rho_i$. This is Proposition~\ref{prop:density} with $2\rho_i$ in place of $R$ and with the weight $(1+|x-c_i|/\rho_i)^{-3k-7}$. For $|x-c_i|\le2^j\rho_i$, $j\ge1$, we have $\vartheta(x,2\rho_i)\le C2^{j(k+\eta)}\vartheta_i$ and $\lambda(B(c_i,2^j\rho_i))\le C2^{j(k+\eta)}\vartheta_i\rho_i^k$ by (n1) and (n2), and $3(k+\eta)<3k+7$.
+\end{enumerate}
+
+\emph{Scales $r\le R$.} Let $G$ be the union of the balls $20B_i$ with $\rho_i\ge\frac r2$. If $x\in G$ or $z\in G$, we use $|V(x)-V(z)|\le C\sq(x,r)$ or $C\sq(z,r)$ as above. By (t4) these pairs contribute to $F(r)$ at most
+\[
+C\sum_{\rho_i\ge r/2}\varphi(c_i)\,r^{k+\alpha}\int_{20B_i}\vartheta(\cdot,r)^2d\lambda\le C\,r^{k+\alpha}\sum_{\rho_i\ge r/2}\varphi(c_i)\,\vartheta_i^3\rho_i^k .
+\]
+Let $x,z\notin G$. If $5B_i$ meets $B(x,r)$ and $\rho_i\ge\frac r2$, then $|x-c_i|\le r+5\rho_i\le7\rho_i$, which is impossible. So (t2) applies to $x$ and to $z$. For $|x-c_i|<7r$ and $\rho_i<r$ we have $\vartheta(x,r)\le C\vartheta(c_i,7r)\le C(\frac r{\rho_i})^\eta\vartheta_i$ and $\varphi(x)\le C\varphi(c_i)$. With (t1), $\lambda(B(x,r))\le Cr^k\vartheta(x,r)$, (t2) and (t3) these pairs contribute at most
+\[
+C\int_{\Sigma\setminus G}\varphi\,\vartheta(\cdot,r)A(\cdot,r)\,d\lambda\le C\,r^k\sum_{\rho_i<r}\varphi(c_i)\,\vartheta_i^3\rho_i^{k+\alpha}\Bigl(\frac r{\rho_i}\Bigr)^{1+2\eta} .
+\]
+So the first sum in \eqref{eq:dyadic} is at most
+\[
+\frac CR\sum_i\varphi(c_i)\,\vartheta_i^3\rho_i^k\Bigl[\sum_{r\le2\rho_i}r+\sum_{\rho_i<r\le R}r^{2+2\eta-\alpha}\rho_i^{\alpha-1-2\eta}\Bigr]\le C\bigl(R^{-1}+R^{1+2\eta-\alpha}\bigr)\cN ,
+\]
+because $\rho_i\le2$, $\alpha-1-2\eta>0$ and $2+2\eta-\alpha>0$.
+
+\emph{Scales $r>R$.} Now $\rho_i\le2<\frac r2$ for all $i$, so (t2) applies to all $x\in\Sigma$. By (t1), Fubini's theorem and (t2)
+\[
+F(r)\le C\int\Pi_r(x)A(x,r)\,d\lambda(x)\le Cr^k\sum_i\vartheta_i\rho_i^\alpha\int_{B(c_i,7r)}\Pi_r\,\mathsf s_i\,d\lambda,\qquad\Pi_r(x)=\varphi(x)\vartheta(x,r)+r^{-k}\int_{B(x,r)}\varphi\,d\lambda .
+\]
+Note that $\int\varphi\,d\lambda\le CR^k$ by Lemma~\ref{lem:large}(d).
+
+\emph{(i) Balls with $|c_i|\ge20r$.} For $|x-c_i|<7r$ the function $\varphi$ is comparable to $\varphi(c_i)$ on $B(x,r)$, so $\Pi_r(x)\le C\varphi(c_i)\vartheta(x,r)\le C\varphi(c_i)(\frac r{\rho_i})^\eta\vartheta_i$. By (t3) the contribution of $i$ to $F(r)$ is at most $Cr^k\varphi(c_i)\vartheta_i^3\rho_i^{k+\alpha}(\frac r{\rho_i})^{1+2\eta}$. We multiply by $r^{-k-\alpha}$ and sum over $r>R$. As $1+2\eta<\alpha$, we get at most $CR^{1+2\eta-\alpha}\varphi(c_i)\vartheta_i^3\rho_i^k$.
+
+\emph{(ii) Balls with $|c_i|<20r$.} Let $Q_i=\max(R,|c_i|)$. For $|x-c_i|<7r$ we have $|x|\le30r$, so $\vartheta(x,r)\le C$ by Lemma~\ref{lem:large}(d), and $\Pi_r(x)\le C\bigl(\varphi(x)+(\frac Rr)^k\bigr)$. We claim that
+\[
+\int\varphi\,\mathsf s_i\,d\lambda\le C\varphi(c_i)\Bigl(\frac{Q_i}{\rho_i}\Bigr)^{1+\eta}\vartheta_i\rho_i^k+C\Bigl(\frac{\rho_i}{Q_i}\Bigr)^{k-1}R^k .
+\]
+For $|x-c_i|\le\frac12Q_i$ we use $\varphi(x)\le C\varphi(c_i)$ and (t3), for the other $x$ we use $\mathsf s_i\le C(\rho_i/Q_i)^{k-1}$. With (t3) for the term $(\frac Rr)^k$ the contribution of $i$ to $r^{-k-\alpha}F(r)$ is at most
+\[
+Cr^{-\alpha}\vartheta_i\rho_i^\alpha\Bigl[\Bigl(\frac Rr\Bigr)^k\Bigl(\frac r{\rho_i}\Bigr)^{1+\eta}\vartheta_i\rho_i^k+\varphi(c_i)\Bigl(\frac{Q_i}{\rho_i}\Bigr)^{1+\eta}\vartheta_i\rho_i^k+\Bigl(\frac{\rho_i}{Q_i}\Bigr)^{k-1}R^k\Bigr] .
+\]
+Here $r>R$ and $r>\frac{|c_i|}{20}$, so $r\ge\frac{Q_i}{20}$, and the sum over $r$ is at most $C(\beta_1+\beta_2+\beta_3)$ with
+\[
+\beta_1=\vartheta_i^2\rho_i^{k+\alpha-1-\eta}R^kQ_i^{1+\eta-\alpha-k},\quad\beta_2=\vartheta_i^2\rho_i^{k+\alpha-1-\eta}\varphi(c_i)Q_i^{1+\eta-\alpha},\quad\beta_3=\vartheta_i\rho_i^{k+\alpha-1}R^kQ_i^{1-k-\alpha} .
+\]
+We have $\varphi(c_i)\ge c(Q_i/R)^{-\kappa}$, $\vartheta_i^{-1}\le C\rho_i^{-\eta}Q_i^{2\eta}$ by Lemma~\ref{lem:large}(a), and $\rho_i^{\alpha-1-2\eta}\le C$. Hence
+\begin{align*}
+\beta_1&\le C\varphi(c_i)\,\vartheta_i^3\rho_i^k\,R^{1+3\eta-\alpha}\Bigl(\frac{Q_i}R\Bigr)^{\kappa-k+1-\alpha+3\eta},\qquad\beta_2\le C\varphi(c_i)\,\vartheta_i^3\rho_i^k\,Q_i^{1+3\eta-\alpha},\\
+\beta_3&\le C\varphi(c_i)\,\vartheta_i^3\rho_i^k\,R^{1+4\eta-\alpha}\Bigl(\frac{Q_i}R\Bigr)^{\kappa-k+1-\alpha+4\eta} .
+\end{align*}
+As $\kappa-k+1-\alpha+4\eta=-\frac{\alpha-1}2+4\eta<0$ and $Q_i\ge R$, each of them is at most $CR^{1+4\eta-\alpha}\varphi(c_i)\vartheta_i^3\rho_i^k$. We sum over $i$. With the estimate for $r\le R$ this proves the lemma, and with it Theorem~\ref{thm:liouville}.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+\begin{remark}[The condition on $m$-planes]
+Theorem~\ref{thm:liouville} is false for measures on $\R^k$ that are only reflectionless. The sum of the measures $\cH^m$ on the parallel planes $\R^m\times\{\delta j\}\subset\R^k$, $j\in\Z$, is reflectionless \cite[Remark~10.1]{I}, and for small $\delta$ it satisfies the hypothesis of the theorem. For this measure $N(0+)=\alpha-1$. By Lemma~\ref{lem:NM} it is not planar. This lemma is used only in the proof of Lemma~\ref{lem:freq}.
+\end{remark}
+
+\begin{remark}[Integers]\label{rem:integers}
+The proof does not work for integers $s$. It is used in many places that $\alpha>1$. For $\alpha=1$ the function $V$ need not have the derivative $0$ at good points, and in the last section all scales $r>R$ would contribute about the same amount. Also the proof of Lemma~\ref{lem:N} in \cite{I} needs that $s$ is not an integer.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+\bibitem{Alm79} F.~J.~Almgren, Jr., \emph{Dirichlet's problem for multiple valued functions and the regularity of mass minimizing integral currents}, Minimal submanifolds and geodesics (Proc. Japan--United States Sem., Tokyo, 1977), North-Holland, Amsterdam--New York, 1979, pp.~1--6.
+\bibitem{CS07} L.~Caffarelli and L.~Silvestre, \emph{An extension problem related to the fractional Laplacian}, Comm. Partial Differential Equations \textbf{32} (2007), no.~8, 1245--1260.
+\bibitem{CSS08} L.~A.~Caffarelli, S.~Salsa and L.~Silvestre, \emph{Regularity estimates for the solution and the free boundary of the obstacle problem for the fractional Laplacian}, Invent. Math. \textbf{171} (2008), no.~2, 425--461.
+\bibitem{JN18} B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+\bibitem{JN19} B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J. Eur. Math. Soc. \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329. (Numbers refer to the arXiv version.)
+\bibitem{ROS14} X.~Ros-Oton and J.~Serra, \emph{The Pohozaev identity for the fractional Laplacian}, Arch. Ration. Mech. Anal. \textbf{213} (2014), no.~2, 587--628.
+\bibitem{Wei99} G.~S.~Weiss, \emph{A homogeneity improvement approach to the obstacle problem}, Invent. Math. \textbf{138} (1999), no.~1, 23--50.
+\bibitem{CI} Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for $1<s\le\frac43$, and growth}, companion paper, 2026 (\path{paper/reflectionless-cubic-identity/main.pdf} in the same repository).
+\bibitem{I} Curated by Paata Ivanisvili, \emph{Reflectionless measures near planes}, companion paper, 2026 (\path{paper/reflectionless-near-planes/main.pdf} in the same repository).
+\bibitem{RA} Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms in all dimensions: a virial inequality for positive measures, Wolff energy and growth}, companion paper, 2026 (\path{paper/reflectionless-all-dimensions/main.pdf} in the same repository).
+\bibitem{RP} Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres}, companion paper, 2026 (\path{paper/reflectionless-products/main.pdf} in the same repository).
+\bibitem{SQ} Curated by Paata Ivanisvili, \emph{Square functions, Riesz transforms and all odd kernels of dimension greater than one}, companion paper, 2026 (\path{paper/square-function-riesz-all-odd-kernels/main.pdf} in the same repository).
+\end{thebibliography}
+
+\end{document}
