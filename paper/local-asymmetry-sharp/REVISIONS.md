@@ -62,3 +62,39 @@ Curated by Paata Ivanisvili, \emph{Power-law local asymmetry of {L}aplace eigenf
 ```
 
 No theorem, proof or number of a statement changed. `main.tex` md5 `6e10d01449ca4da05e6661bdfa8aeb43`, `main.pdf` md5 `423a218cd32f2fbe88246cf3f7bb4fc0`, 22 pages.
+
+## Version 1.4 (20:50 PT, 29 December 2026): the bi-Lipschitz factorization exists; the paper stays FINAL
+
+1. `main.tex`, line 46 (version line; changed)
+   - Old:
+```
+\date{Version 1.3, 29 December 2026}
+```
+   - New:
+```
+\date{Version 1.4, 29 December 2026}
+```
+2. `main.tex`, line 151 (Section 1.3, last sentence; inserted)
+```
+ (Note added on 29 December 2026: for $u=F/\varphi$ with a solution $\varphi$ that is given before $F$ there is in general none whose constants do not depend on $F$. But $F=\varphi_1\cdot(U\circ h)$ holds with a $C^1$ diffeomorphism $h$ close to the identity, if the positive function $\varphi_1$ may depend on $F$; see the note in Section~\ref{ss:open}.)
+```
+3. `main.tex`, line 185 (Section 1.7, paragraph "Bi-Lipschitz factorization"; inserted)
+```
+ (Note added on 29 December 2026: the answer is yes. There are absolute constants $\eps_0>0$ and $C$ such that for $\|q\|_\infty\le\eps_0$ every solution $F\not\equiv0$ has such a factorization with a $C^1$ diffeomorphism $h$ of $\D$ onto $\D$, where $\|dh-I\|\le C\|q\|_\infty$ and $|\varphi-1|\le C\|q\|_\infty$ \cite[Theorem~P]{N082}. Here $\varphi$ depends on $F$ and is in general not a solution of the equation. If $\varphi$ is a positive solution that is given before $F$, the answer is no.)
+```
+4. `main.tex`, line 187 (Section 1.7, paragraph "Higher dimensions"; changed)
+   - Old:
+```
+For metrics that are smooth but not real-analytic the question is open, as far as we know. The best lower bound known to us in this case is due to Mangoubi \cite{Ma}; it is
+```
+   - New:
+```
+For metrics that are smooth but not real-analytic the question was open, as far as we knew, when this paper was written. The best lower bound known to us in this case was due to Mangoubi \cite{Ma}; it is
+```
+5. `main.tex`, line 1022 (bibliography, new entry [N082]; inserted)
+```
+\bibitem[N082]{N082}
+Curated by Paata Ivanisvili, \emph{Can the quasiconformal map in $F=\varphi\,(U\circ h)$ be chosen bi-Lipschitz with controlled differential?}, problem sheet N082 of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+```
+
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. `main.tex` md5 `a58b40c571be72935c27b73f50ae1220`, `main.pdf` md5 `3a31030b719b950514b686211310e46c`, 22 pages.

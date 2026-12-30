@@ -4,14 +4,18 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**Version 1.1 (21:09 PT, 29 December 2026): λ = 1 and algebraic λ are settled for all pairs of algebraic numbers; the paper stays FINAL.** After this paper was written, questions (Q1) and (Q2) were answered with yes for all pairs of integers 1/a, 1/b by S. Hokanson (unrefereed preprint, 22 December 2026) and for all pairs of algebraic numbers in `paper/cantor-sums-algebraic` (draft, paper audits pending; problems N189 and N190, `targets/cantor-sums-algebraic/AUDIT.md`: hostile audit and blind reconstruction passed). The abstract, the text after the questions, after Theorem 8 and in Section 1.3, and Sections 7.1 and 7.2 say so now; new references [CSA] and [Hok]. The question stays open for pairs in Shmerkin's exceptional set with a transcendental member. The paper has no version line. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `c34f7a77cba08690c25caf7d052df12e`, `main.pdf` md5 `ca220e7711a46b8e82b781516fb9219d`, 16 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+The text before: `main.tex` md5 `65c7ae9fff4eb31066e93f429989d08d`, `main.pdf` md5 `a797a561f000c988f4b6482464a560fc`.
+
 Merged 22 December 2026, 06:32–06:38 PT. FATAL 0, MAJOR 0 in both audits; MINOR 6 in each. No theorem, no proof and no number of a statement or formula has changed. Every finding is answered in `REVISIONS.md`. The new PDF was read once completely.
 
 | | |
 |---|---|
 | Title | *Sums and convolutions of two central Cantor sets* |
 | Problems | N189 and N190 (F. Nazarov, Y. Peres, P. Shmerkin, arXiv:0905.3850, Sections 4 and 5; Y. Peres, P. Shmerkin). Both stay partial |
-| `main.tex` | md5 `65c7ae9fff4eb31066e93f429989d08d`, 714 lines |
-| `main.pdf` | md5 `a797a561f000c988f4b6482464a560fc`, 16 pages, 39 references |
+| `main.tex` | md5 `c34f7a77cba08690c25caf7d052df12e` (before the notes of 29 December 2026: `65c7ae9fff4eb31066e93f429989d08d`), 722 lines (before: 714) |
+| `main.pdf` | md5 `ca220e7711a46b8e82b781516fb9219d` (before the notes of 29 December 2026: `a797a561f000c988f4b6482464a560fc`), 16 pages, 41 references (before: 16 pages, 39 references) |
 | `AUDIT_paper_1.md` | md5 `eef1246f229027911825ac57fb570a6a` |
 | `AUDIT_paper_2.md` | md5 `4f5ad0966778270f39c11ac511dab8f9` |
 | Audited version | draft 1, `main.tex` md5 `c015bbebf2055ccc022d49762b960eaf` |

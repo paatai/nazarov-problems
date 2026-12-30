@@ -1,3 +1,12 @@
+Curated by Paata Ivanisvili
+
+## Version 2.3 (20:50 PT, 29 December 2026): the question as printed has the answer yes; the paper stays FINAL
+
+In the source φ is a positive function that may depend on F, and for it the answer is yes (problem N082, `targets/bilipschitz-factorization-literal/AUDIT.md`: hostile audits and blind reconstruction passed). So (Lip) of this paper holds. (BL) and (C¹), in which φ is a solution chosen after F, stay open. Dated notes at the end of Section 1.4 and after Problem 1 in Section 9; the abstract and one sentence before Problem 1 say that the question was open when the paper was written. The theorems of this paper, which concern the map constructed in the source, are not affected. The paper has no version line.
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `42f13bb5b062ae9a2c8a46e03a410a69`, `main.pdf` md5 `981ddaedf7d633ed4160224d1f5ac591`, 20 pages. Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+The text before: `main.tex` md5 `e5a8cbc7de9bd6b0c4390576bceb5e7f`, `main.pdf` md5 `15bbf5d244c7049abc343c46d8b0b1a0`. The record of that text follows.
+
 ## Version 2.2 (20:49 PT, 22 December 2026): what has been proved since about a function φ given before F; the paper stays FINAL
 
 If φ is a positive solution given before F, then no choice of the homeomorphism h gives a bi-Lipschitz bound independent of F (sheet N082, Part A). The double logarithm of Nazarov, Polterovich and Sodin is not necessary: it has been removed without a map h (`paper/local-asymmetry-sharp`). Two dated additions say so: at the end of the discussion of the question in Section 1, and after the first problem of Section 9. The question for φ that may depend on F stays open, as the abstract says. The abstract was shortened, because it was longer than the limit of 1920 characters, and the text block is 0.1 inch longer, so that the paper still has 20 pages.

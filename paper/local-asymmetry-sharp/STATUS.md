@@ -1,5 +1,12 @@
 Curated by Paata Ivanisvili
 
+## Version 1.4 (20:50 PT, 29 December 2026): the bi-Lipschitz factorization exists; the paper stays FINAL
+
+Dated notes at the end of Section 1.3 and in Section 1.7, paragraph "Bi-Lipschitz factorization": the question of Nazarov, Polterovich and Sodin, which this paper avoids and calls open, has the answer yes (problem N082, `targets/bilipschitz-factorization-literal/AUDIT.md`: hostile audits and blind reconstruction passed). New reference [N082]. In Section 1.7, paragraph "Higher dimensions", the sentence that the question is open for smooth metrics now says that it was open when the paper was written; the note of version 1.3 after it is unchanged and refers to `paper/positivity-volume-smooth` (version 3, final; problem N084).
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `a58b40c571be72935c27b73f50ae1220`, `main.pdf` md5 `3a31030b719b950514b686211310e46c`, 22 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+The text before: `main.tex` md5 `6e10d01449ca4da05e6661bdfa8aeb43`, `main.pdf` md5 `423a218cd32f2fbe88246cf3f7bb4fc0`. The record of that text follows.
+
 ## Version 1.3 (19:40 PT, 29 December 2026): smooth metrics in higher dimensions; the paper stays FINAL
 
 A dated note in Section 1.7, paragraph "Higher dimensions": for smooth metrics and n ≥ 3 the answer is not logarithmic (`paper/positivity-volume-smooth`, Theorem 1.1 (draft, paper audit pending; problem N084, `targets/positivity-volume-smooth/AUDIT.md`)); the optimal power of λ is open. New reference [Iv3]. The theorems of this paper concern surfaces and are not affected.

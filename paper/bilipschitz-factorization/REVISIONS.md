@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/bilipschitz-factorization (problem N082)
 
 ## Revision 1 (2026-12-08)
@@ -443,3 +445,34 @@ Curated by Paata Ivanisvili, problem sheet N082 (with proofs) of a collection of
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` e5a8cbc7de9bd6b0c4390576bceb5e7f, `main.pdf` 15bbf5d244c7049abc343c46d8b0b1a0. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. 20 pages.
+
+## Version 2.3 (20:50 PT, 29 December 2026): the question as printed has the answer yes; the paper stays FINAL
+
+1. `main.tex`, line 55 (abstract, last sentence; changed)
+   - Old:
+```
+The question itself remains open, because it allows $h$ and $\varphi$ to depend on $F$; so does the question whether some admissible factorization satisfies the one-sided bound.
+```
+   - New:
+```
+The question itself allows $h$ and $\varphi$ to depend on $F$ and was open when this paper was written. It has since been answered: yes, if $\varphi$ is a positive function that need not solve the equation (note in Section~9). For solutions $\varphi$ it is open.
+```
+2. `main.tex`, line 194 (Section 1, end of the discussion of the question; inserted)
+```
+Added on 29 December 2026: (Lip) holds, and the question as printed in \cite{NPS} has the answer yes; see the second note there. (BL) and (C$^1$), in which $\varphi$ is a solution, are still open.
+```
+3. `main.tex`, line 712 (Section 9, before Problem 1; changed)
+   - Old:
+```
+We stress that neither (BL) nor (Lip) is known, and that
+```
+   - New:
+```
+We stress that neither (BL) nor (Lip) was known when this paper was written (for (Lip) see the note of 29 December 2026 after Problem~\ref{prob:bl}), and that
+```
+4. `main.tex`, line 720 (Section 9, after Problem 1; inserted)
+```
+\emph{Added on 29 December 2026:} the question of \cite{NPS}, in which $\varphi$ is a positive function that may depend on $F$, has the answer yes \cite[Theorem~P]{N082}. There are absolute constants $\eps_2>0$ and $C$ such that for $\|q\|\le\eps_2$ every solution $F\not\equiv0$ of \eqref{eq:schr} is $F=\varphi\cdot(U\circ h)$ with $U$ harmonic in $\D$, a $C^1$ diffeomorphism $h$ of $\D$ onto $\D$, $h(0)=0$, and a continuous positive function $\varphi$, where $\|dh-I\|\le C\|q\|$ and $|\varphi-1|\le C\|q\|$ in $\D$. In particular (Lip) holds. In general this $\varphi$ is not a solution of \eqref{eq:schr}, so (BL) and (C$^1$) are not decided.
+```
+
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. `main.tex` md5 `42f13bb5b062ae9a2c8a46e03a410a69`, `main.pdf` md5 `981ddaedf7d633ed4160224d1f5ac591`, 20 pages.

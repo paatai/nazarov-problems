@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/bonnesen-sections
 
 ## Version 1, revision 1 (2026-12-09 06:37 PT, coordinator)
@@ -59,3 +61,16 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 ```
 
 No theorem, proof or number of a statement changed. `main.tex` md5 `59c7624ca6501180a93a2e3e1436eb5f`, `main.pdf` md5 `33e2a84f0684a268cc73b5dcd97b8498`, 16 pages.
+
+## Note of 29 December 2026, 21:09 PT: real-analytic functions; the paper stays FINAL
+
+1. `main.tex`, line 580 (Section 9, first paragraph; inserted)
+```
+ \emph{Note added on 29 December 2026:} for every $d\ge3$ the statement of Lemma~V is true for all odd functions on $S^{d-1}$ that extend holomorphically to a certain fixed, large complex neighbourhood of the sphere, and there is no counterexample to Question~\ref{q:main} whose support function is close to $1$ on this neighbourhood \cite{RAP}. For smooth functions Lemma~V is still open.
+```
+2. `main.tex`, line 732 (bibliography, new entry [RAP]; inserted)
+```
+\bibitem[RAP]{RAP} Curated by Paata Ivanisvili, \emph{Real-analytic perturbations of the ball with constant maximal sections and constant projections}, companion paper, 2026.
+```
+
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. `main.tex` md5 `d0bd75b5dfd7f42faec82e6e062d023d`, `main.pdf` md5 `03a4d7875794108e38003b5bf47af64b`, 16 pages. The text before: `main.tex` md5 `59c7624ca6501180a93a2e3e1436eb5f`, `main.pdf` md5 `33e2a84f0684a268cc73b5dcd97b8498`.

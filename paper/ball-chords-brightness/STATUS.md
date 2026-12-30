@@ -4,14 +4,18 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**Note of 29 December 2026, 21:09 PT: real-analytic functions; the paper stays FINAL.** Last section, "Bonnesen's question": a smooth odd function φ with constant V_φ is linear if it extends holomorphically to a certain fixed, large complex neighbourhood of the sphere: `paper/constant-maximal-sections-analytic`, Theorem 1.3 (draft, paper audit pending; problem N110, `targets/constant-maximal-sections-2/AUDIT.md`: hostile audit and blind reconstruction passed). In general this is open. New reference [RAP]. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `7b576409c2ee90a56079aec5ad61f699`, `main.pdf` md5 `8017c9a57a9dfe5f74c809cedab6c478`, 17 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+The text before: `main.tex` md5 `8713198fc675164aabd48353936f5d17`, `main.pdf` md5 `41cd20c16dd145472a96c85f701d6c0d`.
+
 **Title:** Convex bodies with constant projections and constant sections or chords through a point
 **Pages:** 17
 **Target:** `targets/ball-chords-brightness/` (problem N110, side results; Question 13 of the survey of Ryabogin, Yaskin and Zvavitch)
 **Merged:** 22 December 2026, 10:21 PT. History: draft 1 at 08:27 PT (15 pages, `main.tex` md5 c1174dfedaac8f312f9aaa8522ca4f62). See `REVISIONS.md`.
 
 **md5**
-- `main.tex`: 8713198fc675164aabd48353936f5d17
-- `main.pdf`: 41cd20c16dd145472a96c85f701d6c0d
+- `main.tex`: 7b576409c2ee90a56079aec5ad61f699 (before the notes of 29 December 2026: 8713198fc675164aabd48353936f5d17)
+- `main.pdf`: 8017c9a57a9dfe5f74c809cedab6c478 (before the notes of 29 December 2026: 41cd20c16dd145472a96c85f701d6c0d)
 - `AUDIT_paper_1.md`: 775910f14d38b834622f53220357f288 (ACCEPT WITH FIXES; FATAL 0, MAJOR 0, MINOR 7)
 - `AUDIT_paper_2.md`: 6b2432c03582e3323327915a544b3d3a (ACCEPT WITH FIXES; FATAL 0, MAJOR 0, MINOR 9)
 

@@ -35,3 +35,75 @@ Not applied: `code_audit1/optional.diff` (Λ*(N) = 1/(N−1) for integers N ≥ 
 
 - Sheet N190: Hochman's question with the credit to Branch; the pairs of Remark 4.3 in part B, in the head and in "What remains open"; reference to Pourbarat 2025; link to the paper.
 - Sheet N189: Hochman's question with the credit to Branch; "digits of the integer parts" in part C; link to the paper.
+
+## Version 1.1 (21:09 PT, 29 December 2026): λ = 1 and algebraic λ are settled for all pairs of algebraic numbers; the paper stays FINAL
+
+1. `main.tex`, line 37 (abstract, last sentence; changed)
+   - Old:
+```
+The case $\lambda=1$ remains open for these three pairs.
+```
+   - New:
+```
+For algebraic $\lambda\neq0$, in particular for $\lambda=1$, positive measure and absolute continuity are now known for all algebraic $a,b$, by a preprint of Hokanson for integers $1/a,1/b$ and a companion paper in general.
+```
+2. `main.tex`, line 65 (Section 1, after (Q1)--(Q3); inserted)
+```
+\emph{Added on 29 December 2026.} After this paper was written, (Q1) and (Q2) were answered in the affirmative for all pairs of integers $\frac1a,\frac1b$ by Hokanson \cite{Hok} (an unrefereed preprint) and, with an extension of his method, for all pairs of algebraic numbers in \cite{CSA}, also with every algebraic $\lambda\neq0$ in place of $1$. We refer to these results where they change the state of knowledge.
+```
+3. `main.tex`, line 141 (Section 1, after Theorem 8; inserted)
+```
+; for every algebraic $\lambda\neq0$ the measure $\nu^\lambda_{1/p,1/q}$ has a density in $L^2(\R)$ by \cite{Hok}
+```
+4. `main.tex`, line 148 (Section 1.3, paragraph "Null scalings for integers"; changed)
+   - Old:
+```
+is a part of the question that stays open.
+```
+   - New:
+```
+is a part of the question; it has the answer yes by \cite{Hok}, also for every algebraic $\lambda\neq0$ in place of $1$. In particular, if $d_{1/p}+d_{1/q}>1$, then all null scalings for $(\frac1p,\frac1q)$ are transcendental.
+```
+5. `main.tex`, line 561 (Section 7.1, first sentence; changed)
+   - Old:
+```
+We explain why the known methods do not reach $\lambda=1$ for the pairs of Pisot numbers with a null scaling.
+```
+   - New:
+```
+We explain why the methods of this paper and of \cite{Sh} do not reach $\lambda=1$ for the pairs of Pisot numbers with a null scaling. The method of \cite{Hok,CSA} is different: it uses the Subspace Theorem and, for algebraic $\lambda$, lower bounds for linear forms in logarithms.
+```
+6. `main.tex`, line 586 (Section 7.2, item 1; changed)
+   - Old:
+```
+\item \emph{Question \textup{(Q1)} for all pairs with $a,b\in E$, and question \textup{(Q2)} for those of them for which it is not known that $C_a+C_b$ contains an interval.} All pairs of reciprocals of Pisot numbers belong to $E\times E$. The answers are not known for $(\frac13,\frac14)$. For the pairs in Theorem~\ref{t:pisot}(i) the null scalings are dense; so a proof that $|C_a+C_b|>0$ has to use $\lambda=1$, and it cannot be stable under small changes of $\lambda$. For $(\frac13,\frac14)$ it is not known either whether $\lambda=\frac23$ is a null scaling, that is, whether the set of all sums $\sum_{j\ge1}(\omega_j3^{-j}+\omega_j'4^{-j})$ with $\omega_j,\omega_j'\in\{0,1\}$ is a null set. By Remark~\ref{r:quant} the scalings $\frac23\,4^m3^k$, $k,m\in\Z$, are all null scalings or none of them is; for $k\le0\le m$ see also the identity in \cite[Theorem~3.7(ii)]{Web}.
+```
+   - New:
+```
+\item \emph{Questions \textup{(Q1)} and \textup{(Q2)} for transcendental ratios.} By \cite{Hok,CSA} the answers are yes for all pairs of algebraic numbers. They are not known for pairs with $a,b\in E$ of which at least one is transcendental (for \textup{(Q2)}: and for which it is not known that $C_a+C_b$ contains an interval). For the pairs in Theorem~\ref{t:pisot}(i) with $d_a+d_b>1$ all null scalings are transcendental. For $(\frac13,\frac14)$, for example, the set of all sums $\sum_{j\ge1}(\omega_j3^{-j}+\omega_j'4^{-j})$ with $\omega_j,\omega_j'\in\{0,1\}$, which corresponds to $\lambda=\frac23$, has positive measure; by Remark~\ref{r:quant} this is equivalent to the same statement for each of the scalings $\frac23\,4^m3^k$, $k,m\in\Z$; for $k\le0\le m$ see also the identity in \cite[Theorem~3.7(ii)]{Web}.
+```
+7. `main.tex`, line 587 (Section 7.2, item 2; inserted)
+```
+ If $d_a+d_b>1$, then every null scaling of such a pair is transcendental by \cite{CSA}.
+```
+8. `main.tex`, line 589 (Section 7.2, item 4; changed)
+   - Old:
+```
+\item \emph{Closed forms.} We know of no number in closed form that is proved to lie outside $E$, and for the pairs of Theorem~\ref{t:scaling} of no $\lambda$ in closed form for which $|C_{1/p}+\lambda C_{1/q}|>0$ is proved. (For $p=q=3$ such $\lambda$ are known: by \cite[Theorem~1.2]{JX}, an unrefereed preprint, $\nu^\lambda_{1/3,1/3}$ has a density in $L^2(\R)$ for every algebraic irrational $\lambda$.)
+```
+   - New:
+```
+\item \emph{Closed forms.} We know of no number in closed form that is proved to lie outside $E$. For the pairs of Theorem~\ref{t:scaling} every algebraic $\lambda\neq0$ satisfies $|C_{1/p}+\lambda C_{1/q}|>0$ by \cite{Hok}. For $p=q=3$ every algebraic irrational $\lambda$ does: by \cite[Theorem~1.2]{JX}, an unrefereed preprint, $\nu^\lambda_{1/3,1/3}$ has a density in $L^2(\R)$ for these $\lambda$.
+```
+9. `main.tex`, line 615 (bibliography, new entry [CSA]; inserted)
+```
+\bibitem[CSA]{CSA}
+Curated by Paata Ivanisvili, \emph{Sums of two central Cantor sets with algebraic ratios}, companion preprint, 2026.
+```
+10. `main.tex`, line 627 (bibliography, new entry [Hok]; inserted)
+```
+\bibitem[Hok]{Hok}
+S.~Hokanson, \emph{Sums of missing-digit Cantor sets in independent bases at algebraic ratios}, unrefereed preprint, 22 December 2026 (automated assistance disclosed by the author), public repository \url{https://github.com/shok-ing/maths-2026}, folder \texttt{papers/cantor-two-bases}, commit c0dc6d1b50.
+```
+
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. `main.tex` md5 `c34f7a77cba08690c25caf7d052df12e`, `main.pdf` md5 `ca220e7711a46b8e82b781516fb9219d`, 16 pages. The text before: `main.tex` md5 `65c7ae9fff4eb31066e93f429989d08d`, `main.pdf` md5 `a797a561f000c988f4b6482464a560fc`.

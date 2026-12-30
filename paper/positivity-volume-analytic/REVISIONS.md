@@ -50,3 +50,35 @@ Curated by Paata Ivanisvili, \emph{Power-law local asymmetry of {L}aplace eigenf
 ```
 
 No theorem, proof or number of a statement changed. `main.tex` md5 `b2b7146f054dd8dd4091e5a60014a11d`, `main.pdf` md5 `980de2c3d5d0da68797427a14c4cb469`, 17 pages.
+
+## Version 1.3 (20:50 PT, 29 December 2026): smooth metrics, wording; the paper stays FINAL
+
+1. `main.tex`, line 41 (version line; changed)
+   - Old:
+```
+\date{Version 1.2, 29 December 2026}
+```
+   - New:
+```
+\date{Version 1.3, 29 December 2026}
+```
+2. `main.tex`, line 157 (Section 1.5, paragraph "Smooth metrics", first sentence; changed)
+   - Old:
+```
+For metrics that are smooth but not real-analytic we have no result, and the best bound known to us is that of \cite{Ma}.
+```
+   - New:
+```
+For metrics that are smooth but not real-analytic we had no result when this paper was written, and the best bound known to us was that of \cite{Ma}.
+```
+3. `main.tex`, line 157 (the same paragraph, note of 29 December 2026; changed)
+   - Old:
+```
+up to a power of $\log\lambda$; this is announced in \cite[Section~1.3]{Iv2}.
+```
+   - New:
+```
+up to a power of $\log\lambda$; see \cite[Theorem~A.1]{Iv2}.
+```
+
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. `main.tex` md5 `bb2da65dfdafe6b3b531ae2e3542be79`, `main.pdf` md5 `32cde3a20d32b50aed1c8d36e9e6afd8`, 17 pages.
