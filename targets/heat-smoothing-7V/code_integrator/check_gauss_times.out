@@ -1,0 +1,12 @@
+# Curated by Paata Ivanisvili
+# output of check_gauss_times.py
+random f on the line, 6000 cases: largest value of log(quotient) - log(bound): -1.66e-05 (should be <= 0)
+p=3.0, t=0.1: log of the d-th root of the quotient for d = 20, 100, 400, 1000: [-0.0788, -0.0726, -0.0703, -0.0697]  bound -0.0688,  -2t/p = -0.0667, -t = -0.1
+p=3.0, t=0.5: log of the d-th root of the quotient for d = 20, 100, 400, 1000: [-0.4096, -0.3902, -0.3853, -0.3843]  bound -0.3817,  -2t/p = -0.3333, -t = -0.5
+p=3.0, t=1.5: log of the d-th root of the quotient for d = 20, 100, 400, 1000: [-1.3441, -1.3204, -1.3148, -1.3136]  bound -1.3096,  -2t/p = -1.0000, -t = -1.5
+p=4.0, t=0.1: log of the d-th root of the quotient for d = 20, 100, 400, 1000: [-0.0635, -0.0564, -0.0541, -0.0535]  bound -0.0525,  -2t/p = -0.0500, -t = -0.1
+p=4.0, t=0.5: log of the d-th root of the quotient for d = 20, 100, 400, 1000: [-0.34, -0.3192, -0.3144, -0.3133]  bound -0.3101,  -2t/p = -0.2500, -t = -0.5
+p=4.0, t=1.5: log of the d-th root of the quotient for d = 20, 100, 400, 1000: [-1.2154, -1.1903, -1.1846, -1.1833]  bound -1.1777,  -2t/p = -0.7500, -t = -1.5
+p=8.0, t=0.1: log of the d-th root of the quotient for d = 20, 100, 400, 1000: [-0.0395, -0.0314, -0.0287, -0.028]  bound -0.0269,  -2t/p = -0.0250, -t = -0.1
+p=8.0, t=0.5: log of the d-th root of the quotient for d = 20, 100, 400, 1000: [-0.2137, -0.1895, -0.1835, -0.1821]  bound -0.1787,  -2t/p = -0.1250, -t = -0.5
+p=8.0, t=1.5: log of the d-th root of the quotient for d = 20, 100, 400, 1000: [-0.9221, -0.8926, -0.8856, -0.884]  bound -0.8765,  -2t/p = -0.3750, -t = -1.5

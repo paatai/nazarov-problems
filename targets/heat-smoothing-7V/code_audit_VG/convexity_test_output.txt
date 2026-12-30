@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+p 4.0 coefficients [np.float64(0.0), np.float64(1.0), np.float64(0.7)] d 1 k/d 1.5141 (>=2/p = 0.5 )
+   slopes of phi: [-2.7519 -2.5109 -2.1803 -1.8705 -1.6576 -1.506  -1.3529 -1.2225 -1.1435
+ -1.0939 -1.0564 -1.028  -1.0125]  increasing: True  first slope vs -(p/2)k = -3.0282  last vs -d = -1  phi<=0: True
+p 3.0 coefficients [np.float64(0.0), np.float64(0.0), np.float64(1.0), np.float64(-0.5), np.float64(0.3)] d 2 k/d 1.3595 (>=2/p = 0.667 )
+   slopes of phi: [-3.8368 -3.6179 -3.2865 -2.9484 -2.6977 -2.5118 -2.326  -2.1781 -2.0999
+ -2.0579 -2.0311 -2.0139 -2.0058]  increasing: True  first slope vs -(p/2)k = -4.0785  last vs -d = -2  phi<=0: True
+p 6.0 coefficients [np.float64(0.0), np.float64(1.0), np.float64(0.0), np.float64(0.4)] d 1 k/d 2.3279 (>=2/p = 0.333 )
+   slopes of phi: [-5.8305 -4.8743 -3.6675 -2.6472 -2.0239 -1.6399 -1.3316 -1.1387 -1.0601
+ -1.0265 -1.01   -1.0026 -1.0005]  increasing: True  first slope vs -(p/2)k = -6.9836  last vs -d = -1  phi<=0: True
+p 2.2 coefficients [np.float64(0.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)] d 1 k/d 2.0648 (>=2/p = 0.909 )
+   slopes of phi: [-2.1868 -2.1125 -1.9853 -1.8328 -1.6961 -1.5754 -1.4268 -1.279  -1.1804
+ -1.1167 -1.0689 -1.0335 -1.0147]  increasing: True  first slope vs -(p/2)k = -2.2712  last vs -d = -1  phi<=0: True

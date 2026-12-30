@@ -1,0 +1,63 @@
+Curated by Paata Ivanisvili
+
+# (STAR) for d = 1: the exact inequality for mean zero functions, all n, all p >= 2 (12:23 PT, 30 December 2026)
+
+Status: complete proof [proved]; both elementary steps were also checked numerically (code/chkD1.py).
+
+## 0. Setting
+H is a real Hilbert space (H = R or C is allowed), p >= 2, q = p/2 >= 1, kappa = 1-1/q = 1-2/p in [0,1).
+For a, b in H:   G_p(a,b) = (1/2)|a|^p+(1/2)|b|^p-|(a+b)/2|^p  (>= 0).
+(Omega, pi) is a finite probability space, E = expectation, K(x,y) = K(y,x) >= 0 are weights such that
+  (P)   sum_{x,y} K(x,y)(1/4)|h(x)-h(y)|^2 >= Var h = E|h|^2-|E h|^2      for all real h on Omega
+(then also for all h with values in a Hilbert space: sum over the coordinates).
+
+**Theorem 1.** If f: Omega -> H satisfies E f = 0, then for every p >= 2
+   E|f|^p <= sum_{x,y} K(x,y) G_p(f(x),f(y)).
+
+**Corollary (Task D1).** For f: {-1,1}^n -> H with E f = 0 and p >= 2:
+   sum_j ||E_jf||_p^p <= (n-1)||f||_p^p,       E|f(eps x)|^p <= rho E|f(x)|^p,
+E_j = average over x_j, eps_j independent, P(eps_j = 1) = rho = 1-P(eps_j = 0), f(eps x) = multilinear extension.
+Proof. K(x,x^j) = 2^{-n} for every x and j (x^j = x with the j-th sign changed), 0 otherwise.  The left side of (P) is
+2^{-n} sum_x sum_j (h(x)-h(x^j))^2/4 = sum_S |S| h^(S)^2 >= sum_{S nonempty} h^(S)^2 = Var h, so (P) holds, and
+sum K G_p(f,f) = sum_j E[(1/2)|f(x)|^p+(1/2)|f(x^j)|^p-|E_jf(x)|^p] = sum_j (||f||_p^p-||E_jf||_p^p).  This is the first claim.
+Second claim: A(rho) = E|f(eps x)|^p.  Given which eps_i are 1 (set B) f(eps x) = E[f|x_B] =: f_B is a mean zero function of |B| signs.
+rho A'(rho) = E_B sum_{j in B}(||f_B||_p^p-||E_jf_B||_p^p) (derivative of a function of independent Bernoulli variables) >= E_B ||f_B||_p^p = A(rho);
+for B = empty both sides are 0.  So A(rho)/rho is increasing, A(rho) <= rho A(1).  QED
+Sharp: f = x_1.  The same theorem holds for every reversible Markov chain with a spectral gap, with the normalisation (P).
+
+## 1. Two elementary inequalities
+Put h_0(a) = |a|^{q-1}a in H (h_0(0) = 0), h_1(a) = kappa|a|^q in R.
+
+**Lemma 1.** For all a, b in H:   |h_0(a)-h_0(b)|^2+(h_1(a)-h_1(b))^2 <= 4G_p(a,b).
+Proof. Write A = |a|, B = |b|, <a,b> = AB c with c in [-1,1].  Subtracting, the claim is
+   (1)   A^{2q}+B^{2q}+2A^qB^q c-kappa^2(A^q-B^q)^2 >= 4^{1-q}(A^2+B^2+2ABc)^q.
+The left side is affine in c, the right side is convex in c (q >= 1).  So c = 1 and c = -1 are enough.
+*c = 1.* By continuity A, B > 0; by homogeneity A = e^w, B = e^{-w}, w >= 0.  (1) divided by 4 reads
+   (2)   cosh^2(qw)-kappa^2 sinh^2(qw) >= cosh^{2q}(w).
+Put v = qw, theta = 1/q in (0,1], kappa = 1-theta, C = 1-kappa^2 = theta(2-theta).  (2) is R(v) >= L(v),
+R = log(1+C sinh^2 v), L = (2/theta) log cosh(theta v); R(0) = L(0) = 0.  R' = C sinh 2v/(1+C sinh^2 v), L' = 2 tanh(theta v), and
+1+C sinh^2 v = (1-C/2)+(C/2)cosh 2v.  So R' >= L' means C[sinh 2v cosh(theta v)-cosh 2v sinh(theta v)] >= (2-C)sinh(theta v), i.e.
+   C sinh((2-theta)v) >= (2-C) sinh(theta v).
+Since 2-theta >= theta, sinh((2-theta)v) >= ((2-theta)/theta) sinh(theta v) (sinh is convex on [0,oo) and vanishes at 0; use sinh(lambda z) <= lambda sinh z, lambda in [0,1]).
+So it is enough that C(2-theta)/theta = (2-theta)^2 >= 2-C = 2-2theta+theta^2, i.e. 2 >= 2theta.  True.
+*c = -1.* (1) reads (1-kappa^2)(A^q-B^q)^2 >= 4^{1-q}|A-B|^{2q}.  |A-B|^q <= |A^q-B^q| (q >= 1), and 1-kappa^2 = (2q-1)/q^2 >= 4^{1-q}:
+at q = 1 equality; the logarithmic derivative of (2q-1)4^{q-1}/q^2 is 2/(2q-1)+log 4-2/q = log 4-2(q-1)/(q(2q-1)) >= log 4-2/3 > 0
+because 3(q-1) <= q(2q-1), i.e. 2q^2-4q+3 >= 0, which is always true.  QED
+
+**Lemma 2.** If X is a random variable in H with E X = 0 (finitely many values), then   |E h_0(X)|^2 <= kappa^2 Var(|X|^q).
+Proof. Let X' be an independent copy, a = |X|, b = |X'|, X = a u, X' = b u' with unit vectors u, u'.  Since E X = 0,
+   E|X| E h_0(X) = E[b a^{q-1}X-b^q X] = E[ab(a^{q-1}-b^{q-1})u] = (1/2)E[ab(a^{q-1}-b^{q-1})(u-u')]   (exchange X and X').
+Pointwise ab|a^{q-1}-b^{q-1}| <= kappa (ab)^{1/2}|a^q-b^q|: with a = r e^w, b = r e^{-w}, w >= 0, this is sinh((q-1)w) <= kappa sinh(qw), true since (q-1)w = kappa qw.
+By Cauchy-Schwarz
+   E|X| |E h_0(X)| <= (kappa/2)(E ab|u-u'|^2)^{1/2}(E(a^q-b^q)^2)^{1/2}.
+Here E ab|u-u'|^2 = E[2ab-2<X,X'>] = 2(E|X|)^2-2|E X|^2 = 2(E|X|)^2 and E(a^q-b^q)^2 = 2Var(|X|^q).  Divide by E|X| (if X = 0 a.s. nothing is to be proved).  QED
+
+## 2. Proof of Theorem 1
+Apply (P) to h = (h_0(f),h_1(f)) with values in H+R and use Lemma 1, then Lemma 2 for X = f:
+   sum K G_p(f(x),f(y)) >= sum K (1/4)|h(x)-h(y)|^2 >= Var h_0(f)+Var h_1(f) = E|f|^p-|E h_0(f)|^2+kappa^2 Var(|f|^q) >= E|f|^p.   QED
+
+## 3. What the proof says about general d
+For every f (no condition):  sum_j(||f||_p^p-||E_jf||_p^p) >= <N R,R>+kappa^2<N|R|,|R|>,  R = |f|^{p/2-1}f.   (3)
+Hence (STAR) for f in T_d follows from
+   (KEY_d)   <(d-N)_+ R,R> <= kappa^2 <min(N,d)|R|,|R|>     for f in T_d,
+and with c d in place of d from the same inequality with c d.  For d = 1 this is Lemma 2.

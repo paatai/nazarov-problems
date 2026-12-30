@@ -1,0 +1,13 @@
+# Curated by Paata Ivanisvili
+# output of check_D1.py
+p= 2.2: smallest quotient (left / middle) = 1.000000, (middle / right) = 1.000000   (both should be >= 1)
+p= 3.0: smallest quotient (left / middle) = 1.000000, (middle / right) = 1.000000   (both should be >= 1)
+p= 4.0: smallest quotient (left / middle) = 1.000000, (middle / right) = 1.000000   (both should be >= 1)
+p= 6.0: smallest quotient (left / middle) = 1.000000, (middle / right) = 1.000000   (both should be >= 1)
+p=12.0: smallest quotient (left / middle) = 1.000000, (middle / right) = 1.000000   (both should be >= 1)
+e_3 on 5 variables, p=2.5: <(3-N)_+R,R> / (kappa^2 <min(N,3)|R|,|R|>) = 1.04453 (> 1: the condition (KEY_3) fails);  (E RNR + kappa E|R|N|R|)/(3 E R^2) = 1.084187 (>= 1: (SC) holds)
+biased bits, p=4: E f = 0  sum_j |E_j f|_4^4 = 19153.62353515625  (n-1)|f|_4^4 = 17853.28125 (the inequality is false for biased bits)
+d=1, p=2.5: rate from the theorem 1/p = 0.4000, rate from (SC) with the comparison of forms 2/p = 0.8000, rate of Heilman-Mossel-Oleszkiewicz = 0.9231
+d=1, p=4.0: rate from the theorem 1/p = 0.2500, rate from (SC) with the comparison of forms 2/p = 0.5000, rate of Heilman-Mossel-Oleszkiewicz = 0.6000
+d=1, p=6.0: rate from the theorem 1/p = 0.1667, rate from (SC) with the comparison of forms 2/p = 0.3333, rate of Heilman-Mossel-Oleszkiewicz = 0.3846
+d=1, p=10.0: rate from the theorem 1/p = 0.1000, rate from (SC) with the comparison of forms 2/p = 0.2000, rate of Heilman-Mossel-Oleszkiewicz = 0.2195

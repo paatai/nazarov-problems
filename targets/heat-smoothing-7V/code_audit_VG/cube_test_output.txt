@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+Lemma 3: min S(g)/(sum of the two square terms) over 1500 cases: 0.031043170613483072
+Theorem A: min second difference/h^2 over 500 cases: 1.6776510736171701e-10

@@ -1,0 +1,5 @@
+# Curated by Paata Ivanisvili
+# output of check_V.py
+identity (V1.1), 1200 random rational cases, mismatches: 0
+S2, 4000 random cases, smallest relative value: 0.00e+00
+Theorem A, 400 random cases (n = 2, 3), smallest second difference quotient of the log-norm: -2.620e-12
