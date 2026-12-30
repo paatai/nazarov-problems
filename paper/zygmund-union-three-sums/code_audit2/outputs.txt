@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+== test_prop31.py
+tests 6400  largest LHS/RHS in (3.1): 0.2675  failures: []
+== test_others.py
+Lemma 4.1: violations 0  largest s_k/bound 0.126; (4.2): smallest margin 0.417
+Prop. 5.1: largest K*sum/n^2 = 1.260 (bound 20); (a) holds in all cases
+Remark 6.2: smallest ||alpha-w beta|| found: 0.1750 (paper: < 0.18)
+Z(5,{1,2})=2 Z(6,{2,4})=4 Z(4,{2})=2 Z(6,{1})=1 Z(4,{1,2,3})=3
+== test_lemma73.py
+smallest value of the (Z+1)-st smallest quotient |G_{i-1}(x+j/Q_i)|/|G_i(x)|: 0.7072 (must be >= eta > 0)
+q=2, S={1}: G_0=1+sgn has even coefficients (k != 0) at most 0.0e+00 and vanishes on measure 0.50 = theta

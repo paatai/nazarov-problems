@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Prop 5.1: violations 0, largest K*sum/n^2 = 0.071 (bound 20)
+Lambda_1 = [-22, -12, -4, 0, 2, 28] R = 1
+a_{k+1}=3a_k+1: True  a_{k+1}=3a_k: True
+2000 tests: max trZ^3/(R(tau+1/N)) = 0.057, max trZ^2/R = 0.401, max(y^3-R/N-trZ^3) = -6.67e-02, max s_k/bound(4.1) = 0.127  (all must be <= 1, <=1, <=0, <=1)
+Lemma 7.3: share of zeros above theta: 0 of 200
+Remark 7.4: violations 0 of 20000
+Z(5,{1,2}) = 2, Z(7,{1,2,4}) = 3, Z(4,{2}) = 2, Z(6,{2,4}) = 4

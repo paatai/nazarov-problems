@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+I = 0.984679, error at most 4.7e-05, so ||alpha-w beta|| <= 0.17532 < 0.18
