@@ -43,7 +43,7 @@ The numbers are those of version 1.2. For Sections 1–8.2 they are the same as 
 - Sections 7 and 8, (1.6), Lemma 2.2, Lemma 2.5 for p ≠ 2, Remark 3.2, Section 6.3 (densities), last paragraph of Example 6.1, Theorem 1.5(a) for general ν: added by the writer, checked line by line in both paper audits.
 - Proposition 7.2 for p ≠ 2 and Remark 7.4: found by auditor 2, checked line by line by the writer (`SECOND_CHECK_optional.md`). Proposition 7.2 for p ≠ 2 was also found by auditor 1, independently.
 - Remark 7.5 depends on Theorem 1.2 of Pavlov's unrefereed preprint; the remark says that the theorem is his. Nothing else in the paper depends on an unrefereed source.
-- **Theorem 1.6 and Section 9:** the statements were checked by two readers in the target, see the second table. The text of the paper has been read only by its writer, once more line by line against the sources; the paper audit of these parts is pending.
+- **Theorem 1.6 and Section 9:** the statements were checked by two readers in the target, see the second table. The text of the paper was compared line by line with the sources by its writer, and it was read by a paper auditor (`AUDIT_paper_3.md`, 29 December 2026: ACCEPT WITH FIXES, all fixes applied in version 1.3, no proof changed).
 
 | Statement | Target reports (`targets/bumps-for-measures`) |
 |---|---|
