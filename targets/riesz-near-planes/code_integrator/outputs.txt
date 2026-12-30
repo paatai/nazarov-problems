@@ -1,0 +1,35 @@
+Curated by Paata Ivanisvili
+== symmetrization_check.py
+(1.1): largest relative error 1.5e-07; (a): closed form for s=1, largest relative error 8.7e-14; (b): p_s L^{2s}/(1-s) >= 1.066, p_s L^{2s} <= 1.882 in all examples
+== mstar_trace.py
+n=12 m=24 h=0.020
+   k=1:+5.513204e-01 (pos. part 5.60e-01)
+   k=2:+2.001648e-01 (pos. part 2.05e-01)
+   k=5:+3.426115e-04 (pos. part 3.63e-04)
+   k=8:+5.916107e-08 (pos. part 6.83e-08)
+   k=10:+8.234824e-11 (pos. part 1.08e-10)
+   k=12:+6.354388e-14 (pos. part 1.11e-13)
+   k=13:+1.316460e-15 (pos. part 3.09e-15)
+   k=14:+1.777794e-17 (pos. part 7.96e-17)
+   k=15:-1.030402e-19 (pos. part 1.90e-18)
+   k=16:-1.845051e-20 (pos. part 4.23e-20)
+   k=20:-2.306875e-26 (pos. part 5.63e-27)
+   k=30:-1.828356e-43 (pos. part 1.28e-45)
+n=20 m=30 h=0.010
+   k=1:+5.513204e-01 (pos. part 5.60e-01)
+   k=2:+2.001648e-01 (pos. part 2.05e-01)
+   k=5:+3.426115e-04 (pos. part 3.63e-04)
+   k=8:+5.916107e-08 (pos. part 6.83e-08)
+   k=10:+8.234824e-11 (pos. part 1.08e-10)
+   k=12:+6.354388e-14 (pos. part 1.11e-13)
+   k=13:+1.316460e-15 (pos. part 3.09e-15)
+   k=14:+1.777794e-17 (pos. part 7.96e-17)
+   k=15:-1.030402e-19 (pos. part 1.90e-18)
+   k=16:-1.845051e-20 (pos. part 4.23e-20)
+   k=20:-2.306875e-26 (pos. part 5.63e-27)
+   k=30:-1.828356e-43 (pos. part 1.28e-45)
+== mstar_sup.py
+b=1.96077039 Theta_1(0,1)=6.4111555640
+maximum on the grid / Theta_1(0,1) = 1.00000000
+maximum of 400 local searches / Theta_1(0,1) = 1.0000000000
+eigenvalues of the Hessian at (0,1): [-0.6014 -0.5    -0.5    -0.5    -0.5   ]

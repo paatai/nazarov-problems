@@ -1,0 +1,115 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An exact symmetrization formula for Riesz kernels},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\emergencystretch=1em
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\area}{\mathcal{A}}
+\DeclareMathOperator{\im}{Im}
+\begin{document}
+\title{An exact symmetrization formula for Riesz kernels}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 42B20; Secondary 28A75, 30F45}
+\keywords{Riesz kernels, symmetrization, Menger curvature, hyperbolic plane}
+\begin{abstract}
+For the vector valued Riesz kernels $K(z)=z|z|^{-s-1}$ on $\R^d$ and every $s>0$ we write the sum of the products $K(x-y)\cdot K(x-z)$ over the three vertices of a triangle as an integral over an ideal triangle in the hyperbolic plane. The integrand is the difference of two explicit positive functions. For $s=1$ only the first term is left, and the sum is half the square of the Menger curvature by a formula of Melnikov. For $0<s<1$ both terms have the good sign, and the known positivity and the two-sided bounds of Prat follow. For $s>1$ the second term is negative, and it is the only one for collinear points. The proof is an application of Green's formula.
+\end{abstract}
+\maketitle
+
+\section{Result}
+Let $s>0$, $d\ge1$ and $K(z)=z|z|^{-s-1}$ for $z\in\R^d\setminus\{0\}$. For three different points of $\R^d$, which we may take to be $0$, $x$ and $y$, let
+\[
+p_s(x,y)=K(x)\cdot K(y)+K(x)\cdot K(x-y)+K(y)\cdot K(y-x) .
+\]
+This is the sum over the vertices of the triangle of the scalar products of the kernels that belong to the two sides at the vertex. If $\mu$ is a measure and $R\mu=K*\mu$, then $\int|R\mu|^2d\mu$ is formally one third of the integral of this sum over all triples. For $s=1$ Melnikov \cite{Mel95} found that $p_1=\frac12c^2$, where $c$ is the reciprocal of the radius of the circle through the three points (the Menger curvature); see also \cite{MV95}. For $0<s<1$ Prat \cite{Pra04} proved that $p_s$ is positive and comparable to $L^{-2s}$, where $L$ is the largest side. This is the basis of the results for $0<s<1$ in \cite{Pra04,MPV05}. For $s>1$ the sum changes its sign \cite{MPV05}, and for integers $s\ge2$ Farag \cite{Far99} showed that there are no non-negative analogues of Melnikov's formula. We give an exact formula for all $s$.
+
+Let $\HH=\{w=u+iv:v>0\}$ be the hyperbolic plane with the area $d\sigma(w)=v^{-2}du\,dv$, and
+\[
+\cD=\{w\in\HH:0<u<1,\ |w-\tfrac12|>\tfrac12\},\qquad N_w=N_w(x,y)=\frac{|ux-y|^2}v+v|x|^2,
+\]
+\[
+\area^2=|x|^2|y|^2-(x\cdot y)^2,\qquad c_s=\int_0^\infty\Bigl(t+\frac1t\Bigr)^{-s-1}\frac{dt}t=\frac{\Gamma(\frac{s+1}2)^2}{2\,\Gamma(s+1)} .
+\]
+So $\cD$ is the ideal triangle with the vertices $0,1,\infty$, and $\area$ is twice the area of the triangle with the vertices $0,x,y$.
+
+\begin{theorem}\label{thm:main}
+For all $s>0$, $d\ge1$ and all different points $0,x,y$ of $\R^d$
+\begin{equation}\label{eq:main}
+p_s(x,y)=\frac1{2c_s}\int_\cD\Bigl[4(s+1)\,\area^2N_w^{-s-2}-(s-1)\,N_w^{-s}\Bigr]d\sigma(w) .
+\end{equation}
+The integral converges absolutely.
+\end{theorem}
+
+\begin{corollary}\label{cor:signs}
+\begin{enumerate}
+\item[(a)] For $s=1$ we have $p_1=8\area^2\int_\cD N_w^{-3}d\sigma\ge0$, with equality only for collinear points. By Melnikov's formula $\int_\cD N_w^{-3}d\sigma=\frac14(|x||y||x-y|)^{-2}$.
+\item[(b)] Let $0<s<1$ and $I_s=\int_\cD N_w^{-s}d\sigma(w)$. Then $\frac{1-s}{2c_s}I_s\le p_s\le\frac1{c_s}I_s$, and $c\,L^{-2s}\le p_s\le C\,L^{-2s}$, where $L=\max(|x|,|y|,|x-y|)$ and $c,C>0$ depend only on $s$.
+\item[(c)] For $s>1$ and collinear points $p_s=-\frac{s-1}{2c_s}I_s<0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}\label{cor:measures}
+Let $1<s<d$, and let $\mu$ be a finite measure on $\R^d$ with a bounded density and compact support. With $\area$ and $N_w$ formed for the points $x-z$ and $y-z$
+\[
+\int|R\mu|^2d\mu+\frac{s-1}{6c_s}\int_\cD\iiint N_w^{-s}\,d\mu^3\,d\sigma(w)=\frac{2(s+1)}{3c_s}\int_\cD\iiint\area^2N_w^{-s-2}\,d\mu^3\,d\sigma(w) ,
+\]
+where $d\mu^3=d\mu(x)\,d\mu(y)\,d\mu(z)$, and all integrals are finite.
+\end{corollary}
+
+\section{Proofs}
+\begin{proof}[Proof of Theorem \textup{\ref{thm:main}}]
+\emph{The equation.} We write $N$ for $N_w$, $\alpha(u)=|ux-y|^2=|x|^2u^2-2(x\cdot y)u+|y|^2$ and $\beta=|x|^2$, so that $N=\frac{\alpha(u)}v+\beta v>0$, and $\Delta=\partial_u^2+\partial_v^2$. Then $v^2\Delta N=2\beta v+\frac{2\alpha}v=2N$ and
+\[
+v^2|\nabla N|^2=\alpha'^2+\Bigl(\beta v-\frac\alpha v\Bigr)^2=N^2+\alpha'^2-4\alpha\beta=N^2-4\area^2 .
+\]
+Hence $v^2\Delta(N^{-s})=-sN^{-s-1}\cdot2N+s(s+1)N^{-s-2}(N^2-4\area^2)=s(s-1)N^{-s}-4s(s+1)\area^2N^{-s-2}$, and \eqref{eq:main} says that
+\begin{equation}\label{eq:green}
+\int_\cD\Delta(N^{-s})\,du\,dv=-2s\,c_s\,p_s(x,y) .
+\end{equation}
+
+\emph{The symmetry of $\cD$.} We have $N_w(x,y)=|wx-y|^2/\im w$ with the Hermitian norm $|wx-y|^2=|ux-y|^2+v^2|x|^2$. The map $w'\mapsto w=\gamma(w')=\frac1{1-w'}$ is an isometry of $\HH$ with $0\mapsto1\mapsto\infty\mapsto0$. So $\gamma(\cD)=\cD$. As $\im w=\im w'/|1-w'|^2$, we get
+\begin{equation}\label{eq:sym}
+N_{\gamma(w')}(x,y)=N_{w'}(y,y-x),\qquad N_{\gamma^2(w')}(x,y)=N_{w'}(x-y,x) .
+\end{equation}
+
+\emph{Convergence.} On $\cD\cap\{v>1\}$ we have $N\ge v|x|^2$. So $v^2|\Delta(N^{-s})|\le Cv^{-s}$ there, which is integrable with respect to $v^{-2}du\,dv$. By \eqref{eq:sym} the same holds near the vertices $0$ and $1$, and the rest of $\cD$ is relatively compact in $\HH$.
+
+\emph{Green's formula.} Cut off the three ends of $\cD$ by the segment $\{0<u<1,v=V\}$ and its images under $\gamma$ and $\gamma^2$, and let $V\to\infty$. On the segment $|\partial_vN^{-s}|\le CN^{-s-1}\le CV^{-s-1}$, so the flux of $\nabla(N^{-s})$ through it tends to $0$. Fluxes are invariant under conformal maps, so by \eqref{eq:sym} the same is true for the other two ends. It remains to compute the fluxes through the sides of $\cD$. On the side $u=0$ the outer normal derivative of $N^{-s}$ is
+\[
+-\partial_uN^{-s}=sN^{-s-1}\,\partial_uN=-2s\,\frac{x\cdot y}v\,N^{-s-1},\qquad N=\frac{|y|^2}v+v|x|^2 .
+\]
+With $v=t|y|/|x|$ we have $N=|x||y|(t+\frac1t)$, and the flux is $-2s\,(x\cdot y)(|x||y|)^{-s-1}c_s=-2s\,c_s\,K(x)\cdot K(y)$. The map $\gamma$ sends the side from $0$ to $\infty$ to the side from $1$ to $0$, and $\gamma^2$ sends it to the side from $\infty$ to $1$. By \eqref{eq:sym} the fluxes through these sides are $-2s\,c_s\,K(y)\cdot K(y-x)$ and $-2s\,c_s\,K(x-y)\cdot K(x)$. The sum of the three fluxes is the right side of \eqref{eq:green}.
+
+Finally $c_s=\int_0^\infty t^s(1+t^2)^{-s-1}dt=\frac12B(\frac{s+1}2,\frac{s+1}2)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \textup{\ref{cor:signs}}]
+(a) and (c) are clear, with $c_1=\frac12$; note that $c=2\area/(|x||y||x-y|)$, and for collinear points use continuity. (b) The lower bound for $p_s$ by $I_s$ is clear. We have seen that $N^2-4\area^2=v^2|\nabla N|^2\ge0$. So $4(s+1)\area^2N^{-s-2}\le(s+1)N^{-s}$, and the integrand in \eqref{eq:main} is at most $(s+1)N^{-s}+(1-s)N^{-s}=2N^{-s}$. Now we estimate $I_s$. For $w$ in a compact subset of $\HH$ the positive definite quadratic forms $N_w(x,y)$ of $(x,y)$ lie between $c(|x|^2+|y|^2)$ and $C(|x|^2+|y|^2)$. This gives $I_s\ge cL^{-2s}$, and it gives $CL^{-2s}$ as an upper bound for a compact part of $\cD$. By \eqref{eq:sym} it is enough to consider the end $\{v>1\}$ in addition. If $|x|\ge\frac L4$, then $N\ge\frac{vL^2}{16}$ there. If $|x|<\frac L4$, then $|y|\ge\frac{3L}4$, so $|ux-y|\ge\frac L2$ and $N\ge\frac{L^2}{4v}$. In both cases $\int_1^\infty\int_0^1N^{-s}v^{-2}du\,dv\le CL^{-2s}\int_1^\infty v^{s-2}dv<\infty$, because $s<1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \textup{\ref{cor:measures}}]
+For $s<d$ the function $\int|x-y|^{-s}d\mu(y)$ is bounded, and by Fubini's theorem $3\int|R\mu|^2d\mu=\iiint p_s(x-z,y-z)\,d\mu^3$. It remains to show that $\iiint I_s\,d\mu^3<\infty$; then both terms are finite, since $4\area^2N^{-2}\le1$. Let $l$ and $L$ be the smallest and the largest side of the triangle. As before it is enough to consider the end $\{v>1\}$ and a compact part, for each of the three vertices in the role of $0$ in \eqref{eq:sym}. If $|x|\ge\frac L4$, the contribution is at most $CL^{-2s}$. Otherwise $N\ge\max(\frac{L^2}{4v},v|x|^2)$, and
+\[
+\int_1^\infty N^{-s}\frac{dv}{v^2}\le C\int_1^{L/|x|}L^{-2s}v^{s-2}dv+\int_{L/|x|}^\infty|x|^{-2s}v^{-s-2}dv\le C\,L^{-s-1}|x|^{1-s} .
+\]
+So $I_s\le C\,L^{-s-1}l^{1-s}$, and this is integrable for a bounded density with compact support, because $s-1<d$ and $2s<2d$.
+\end{proof}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{9}
+\bibitem{Far99} H.~M.~Farag, \emph{The Riesz kernels do not give rise to higher dimensional analogues of the Menger--Melnikov curvature}, Publ. Mat. \textbf{43} (1999), no.~1, 251--260.
+\bibitem{MPV05} J.~Mateu, L.~Prat and J.~Verdera, \emph{The capacity associated to signed Riesz kernels, and Wolff potentials}, J. Reine Angew. Math. \textbf{578} (2005), 201--223; arXiv:math/0411441.
+\bibitem{Mel95} M.~S.~Melnikov, \emph{Analytic capacity: a discrete approach and the curvature of measure}, Mat. Sb. \textbf{186} (1995), no.~6, 57--76; English transl., Sb. Math. \textbf{186} (1995), no.~6, 827--846.
+\bibitem{MV95} M.~S.~Melnikov and J.~Verdera, \emph{A geometric proof of the $L^2$ boundedness of the Cauchy integral on Lipschitz graphs}, Internat. Math. Res. Notices \textbf{1995}, no.~7, 325--331.
+\bibitem{Pra04} L.~Prat, \emph{Potential theory of signed Riesz kernels: capacity and Hausdorff measure}, Int. Math. Res. Not. \textbf{2004}, no.~19, 937--981.
+\end{thebibliography}
+\end{document}

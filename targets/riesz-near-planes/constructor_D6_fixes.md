@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+# Fixes and additions to constructor_D6_main.md (md5 1c4d26bd4dc14a410f0e2a6d8ba868f1; that file is not changed)
+**F1 (credit).** The picture of Theorem A (shapes of triangles as points of the hyperbolic plane, the products K.K as fluxes through the sides of an ideal triangle, acting group S_3) was found independently and earlier by constructor E: riesz-all-dimensions-4/log_E.md, entry E13, 07:59 AM PT, item (ii). My text was written at 08:21 AM PT without knowledge of that entry. The explicit formula (1.1) with the constants and the proof are in my text.
+**F2 (the false version in Section 5).** That tr 𝕀>=0 fails for s=2,...,d-1 and near these values is now PROVED by constructor E: riesz-all-dimensions-4/constructor_E_M.md, Theorem X (split sheets). My test (smear_test.py) is the numerical counterpart.
+**F3 (the weight in (M*)).** In Section 4 "kappa about s-1" should read "kappa slightly larger than s-1". By E's first order formula a plane that is split into two sheets gives sum B_ij𝕀_ij=c h int eta(|x|^2/t-(s-1)+kappa)g+o(h), positive for all eta>=0 exactly if kappa>=s-1. The tests of Section 5 were made with kappa=s-1 and kappa=2(s-1). In the linearization kappa must also not be too large (kappa=100 fails for k=2,4,8; kappa=2(k-1) is admissible for k=2,...,80). The weak form of (M*) that is used in Theorem C (𝕀 != 0) does not contain kappa.
+**F4 (scope).** E's Theorem X does not contradict (M*).

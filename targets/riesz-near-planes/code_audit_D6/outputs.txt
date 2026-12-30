@@ -1,0 +1,121 @@
+Curated by Paata Ivanisvili
+
+Outputs of the programs of the hostile audit of n045_D6 (30 December 2026).
+
+=== thmA_check.py
+c_s 0.3 1.0683677375145062 1.068367737514506
+c_s 1 0.5 0.5
+c_s 2.5 0.12708196271707922 0.1270819627190968
+c_s 7 0.0035714285714285713 0.0035714285714285718
+trial 0 d 3 s 1.0000 rel.err 3.643e-16 lhs 0.7653466275446821 rhs 0.7653466275446758
+trial 1 d 2 s 2.0000 rel.err 1.097e-13 lhs 0.2216301265564199 rhs 0.22163012655636258
+trial 2 d 3 s 2.0000 rel.err 9.217e-13 lhs 0.00660935147735746 rhs 0.006609351477316087
+trial 3 d 2 s 18.9401 rel.err 1.420e-07 lhs -0.011801571809399681 rhs -0.01180156988591565
+trial 337 d 4 s 16.1106 rel.err 1.692e-07 lhs -3.4862340095809777e-08 rhs -3.486231444729572e-08
+worst relative error over 400 trials: 1.6921388795243244e-07
+
+=== verify_formula.py
+a 0.3 b 1.960770386770 g 0.3571356708 2(2g)^2=1.02036710
+k 1 n2 2 s 2 formula 0.622361 direct 0.622054 +- 0.001651
+k 1 n2 3 s 3 formula 0.418792 direct 0.419807 +- 0.001883
+k 2 n2 1 s 2 formula 0.551320 direct 0.552988 +- 0.001272
+k 2 n2 2 s 4 formula 0.200165 direct 0.207084 +- 0.006017
+k 1 n2 5 s 5 formula 0.095651 direct 0.094427 +- 0.002692
+k 2 n2 14 s 28 d 56 T=0.009512
+k 2 n2 15 s 30 d 60 T=-0.001599
+k 2 n2 16 s 32 d 64 T=-0.008875
+k 2 n2 20 s 40 d 80 T=-0.018494
+
+=== verify_max_3060.py
+b=1.960770386770061 g=0.357135670815060 F0=1.020367098948
+t<=0.04: 1+(2Q(1.5))^2 = 1.017853 < F0
+t>=3.5 : 2*(2(b-a))^2/(2 pi 3.5) = 1.003370 < F0
+x>=4   : Q((4-b)/sqrt 3.5)+exp(-16/7) = 0.239555 < F0
+near (0,0,1): max t(kappa+kappa^2 v0/2) = 0.8226 < 1
+ level 0 hx 0.05000 hl 0.04968 boxes left 111
+ level 1 hx 0.02500 hl 0.02484 boxes left 127
+ level 2 hx 0.01250 hl 0.01242 boxes left 0
+verified: True number of boxes 38804 largest accepted upper bound 1.020365
+
+=== verify_T_3060.py
+a=0.3, n2=15 (s=30,d=60): step 0.1/0.05/0.025, nodes 960/1920:
+   -1.065899098592909e-04   -1.065899073890382e-04
+   -1.065899098593012e-04   -1.065899073890517e-04
+   -1.065899098593012e-04   -1.065899073890522e-04
+   total, positive part, negative part: (np.float64(-0.00010658990985930122), np.float64(0.001965791038572966), np.float64(-0.0020723809484322676))
+n2 15 s 30 T(a=0.3)=-1.065899e-04  T(a=0.307)=-7.596162e-04  T(a=0.2)=2.587046e-03  2(2g)^2 at 0.307: 1.000315
+n2 16 s 32 T(a=0.3)=-5.546904e-04  T(a=0.307)=-1.172129e-03  T(a=0.2)=1.716303e-03  2(2g)^2 at 0.307: 1.000315
+n2 18 s 36 T(a=0.3)=-9.036842e-04  T(a=0.307)=-1.460143e-03  T(a=0.2)=7.586287e-04  2(2g)^2 at 0.307: 1.000315
+n2 20 s 40 T(a=0.3)=-9.247080e-04  T(a=0.307)=-1.430390e-03  T(a=0.2)=3.369410e-04  2(2g)^2 at 0.307: 1.000315
+second method (mpmath, closed forms, step 0.2, l in [-16,10]): -0.00010655961751   first method on the same range: -0.00010655961751042873
+
+=== zero_and_noninteger.py
+(30,60): a0=0.298663782471 b0=1.963568288983 F0=1.024213709  T(a0)=3.84e-15  (2.1) verified: (True, 38812, np.float64(1.0242137094666237))
+real s, d=4 n2: smallest T under (2.1) over a grid of a
+n2 15 s 29.75 d 60 -> no negative admissible value
+n2 15 s 29.5 d 60 -> no negative admissible value
+n2 15 s 29.25 d 60 -> no negative admissible value
+n2 15 s 29.0 d 60 -> no negative admissible value
+n2 15 s 28.5 d 60 -> no negative admissible value
+n2 15 s 28.0 d 60 -> no negative admissible value
+n2 16 s 31.75 d 64 -> no negative admissible value
+n2 16 s 31.5 d 64 -> no negative admissible value
+n2 16 s 31.25 d 64 -> no negative admissible value
+n2 16 s 31.0 d 64 -> no negative admissible value
+n2 16 s 30.5 d 64 -> no negative admissible value
+n2 16 s 30.0 d 64 -> no negative admissible value
+n2 18 s 35.75 d 72 -> T=-0.00651 a=0.310 b=1.92562 F0=0.9868 (2.1) verified
+n2 18 s 35.5 d 72 -> no negative admissible value
+n2 18 s 35.25 d 72 -> no negative admissible value
+n2 18 s 35.0 d 72 -> no negative admissible value
+n2 18 s 34.5 d 72 -> no negative admissible value
+n2 18 s 34.0 d 72 -> no negative admissible value
+n2 20 s 39.75 d 80 -> T=-0.01040 a=0.310 b=1.92705 F0=0.9873 (2.1) verified
+n2 20 s 39.5 d 80 -> T=-0.00294 a=0.315 b=1.90430 F0=0.9685 (2.1) verified
+n2 20 s 39.25 d 80 -> no negative admissible value
+n2 20 s 39.0 d 80 -> no negative admissible value
+n2 20 s 38.5 d 80 -> no negative admissible value
+n2 20 s 38.0 d 80 -> no negative admissible value
+
+=== verify_4060.py
+a 0.400 b 1.770680 F0 1.12563 T(40,60)=0.00909  n2=19: 0.01311  n2=24 (48,72): 0.00184
+a 0.410 b 1.753399 F0 1.08820 T(40,60)=0.00733  n2=19: 0.01118  n2=24 (48,72): 0.00064
+a 0.420 b 1.736376 F0 1.05135 T(40,60)=0.00415  n2=19: 0.00781  n2=24 (48,72): -0.00189
+a 0.425 b 1.727958 F0 1.03315 T(40,60)=0.00163  n2=19: 0.00523  n2=24 (48,72): -0.00412
+a 0.430 b 1.719600 F0 1.01509 T(40,60)=-0.00184  n2=19: 0.00173  n2=24 (48,72): -0.00744
+a 0.434 b 1.712956 F0 1.00075 T(40,60)=-0.00557  n2=19: -0.00196  n2=24 (48,72): -0.01125
+near (0,1): ratio 0.9007 < 1
+t<=0.004: 1+2 sqrt(delta)=1.00438 < F0=1.01509
+t>=5: 3*(2(b-a))^2/(2 pi 5)=0.6352  x>=4, t<=5: 2*al(4,5)+exp(-1.6)=0.436 (al, be<=1)
+T(40,60) at a=0.43: -0.0018407, step 0.05: -0.0018407
+  level 0 boxes left 1266
+  level 1 boxes left 4324
+  level 2 boxes left 13316
+  level 3 boxes left 15377
+  level 4 boxes left 0
+(2.1): (True, 1352128, np.float64(1.015091221629607))
+
+=== full_space_check.py
+(A) a0=0.298663782471 b0=1.963568288983 Theta(0,1)=6.435324531=2 pi*1.024213709; largest value Theta/Theta(0,1) found: 1.000000000000; local maxima (rounded): [np.float64(0.527), np.float64(0.564), np.float64(0.625), np.float64(0.655), np.float64(0.976), np.float64(1.0)]
+(B) b=1.608310598816 F0=4g=1.018615814; t<=0.04: 1+2Q(a/sqrt t)=1.012419; t>=8: 2*2(b-a)/sqrt(2 pi t)=0.6253; x>=5,t<=8: 0.325
+    verified: True boxes 40000  near (0,1): 0.770<1
+    n=20 (s=20,d=40) T=n*int M w^{n-1}=9.125301e-02  pos 1.028e-01 neg -1.157e-02
+    n=30 (s=30,d=60) T=n*int M w^{n-1}=4.402248e-03  pos 1.205e-02 neg -7.644e-03
+    n=32 (s=32,d=64) T=n*int M w^{n-1}=7.250586e-04  pos 7.775e-03 neg -7.050e-03
+    n=34 (s=34,d=68) T=n*int M w^{n-1}=-1.501840e-03  pos 5.009e-03 neg -6.510e-03
+    n=36 (s=36,d=72) T=n*int M w^{n-1}=-2.798806e-03  pos 3.221e-03 neg -6.020e-03
+    n=40 (s=40,d=80) T=n*int M w^{n-1}=-3.839931e-03  pos 1.326e-03 neg -5.166e-03
+    n=50 (s=50,d=100) T=n*int M w^{n-1}=-3.457402e-03  pos 1.415e-04 neg -3.599e-03
+
+=== more_examples.py
+(24,72) a 0.106 b 2.5195 F0 1.00101 T -0.01977 | sup F found 1.001014 at z=[0. 0. 0. 0.] log t=-0.000
+(24,72) a 0.103 b 2.5329 F0 1.01356 T -0.01070 | sup F found 1.013558 at z=[-0.  0.  0. -0.] log t=0.000
+(24,72) a 0.100 b 2.5465 F0 1.02620 T -0.00205 | sup F found 1.026199 at z=[-0.  0.  0.  0.] log t=-0.000
+(24,72) a 0.095 b 2.5699 F0 1.04748 T 0.01153 | sup F found 1.047485 at z=[-0.  0.  0.  0.] log t=-0.000
+(28,84) a 0.106 b 2.5195 F0 1.00101 T -0.05960 | sup F found 1.001014 at z=[0. 0. 0. 0.] log t=-0.000
+(28,84) a 0.100 b 2.5465 F0 1.02620 T -0.04201 | sup F found 1.026199 at z=[-0.  0.  0.  0.] log t=-0.000
+(20,100) a 0.180 b 2.2559 F0 1.00314 T -0.00667 | sup F found 1.003143 at z=[0. 0. 0. 0. 0.] log t=0.000
+(20,100) a 0.178 b 2.2619 F0 1.01488 T -0.00238 | sup F found 1.014883 at z=[-0. -0. -0. -0. -0.] log t=-0.000
+(60,75) a 0.344 b 1.8728 F0 1.00607 T -0.00558 | sup F found 1.006071 at z=[0. 0. 0. 0. 0.] log t=-0.000
+(60,75) a 0.342 b 1.8767 F0 1.01834 T -0.00287 | sup F found 1.018340 at z=[ 0.  0. -0. -0. -0.] log t=0.000
+(60,75) a 0.340 b 1.8805 F0 1.03072 T -0.00061 | sup F found 1.030715 at z=[0. 0. 0. 0. 0.] log t=0.000

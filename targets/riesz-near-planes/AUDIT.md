@@ -63,3 +63,39 @@ The integrator compared version 2 with the audit line by line: all fixes are the
 | `blind_reconstruction_L.md` | blind reconstruction (md5 57373a09d13bcdb93b8803206e3c1c95) |
 
 Names in the texts: "constructor_E_L", "[L]" = text L; "constructor_E_N", "[N]" = `../riesz-all-dimensions-5/constructor_N.md` and `theorem_N.md`; "[EN]" = `../riesz-all-dimensions-5/audit_hostile_N.md`; "[C]" = `../riesz-all-dimensions-3/constructor_C.md`; "riesz-all-dimensions-4" is the exchange folder of constructor E.
+
+# Part 2: an exact symmetrization formula; a condition at a density maximum that fails (text D6 of constructor D)
+
+## Verdict: Theorem A VERIFIED. Theorem C is a correct implication, but its hypothesis (M\*) fails for many pairs (s,d) by a computation with large margins (not a rigorous proof), so it is no reduction of N045 or N050 there
+| Statement of D6 | Hostile audit (09:08–10:28 PT) | Blind reconstruction (09:09–09:28 PT) | Where |
+|---|---|---|---|
+| **Theorem A** (exact formula for K(x)·K(x−y)+K(y)·K(y−x)+K(x)·K(y), every real s > 0) | VALID; 400 random triples, error below 2·10⁻⁷ | PROVED, level 1; own numerical test | paper note `riesz-symmetrization-formula`, sheet N041 |
+| Lemma B1 (moments at the density maximum) | VALID | PROVED, level 1 | – |
+| Lemma B2 | VALID (not used) | not in the statements | – |
+| **Theorem B** (dilation invariant reflectionless measures with the density maximum at the vertex are flat) | VALID (wording fixes F3, F4) | PROVED, level 1, other proof | **known in this project:** Theorem 1.6(a) of `paper/reflectionless-all-dimensions` (final). D6 has another proof |
+| **Theorem C** ((M\*) implies N045, N050) | the implication is VALID WITH FIXES F1, F2, F5 | PROVED, level 1, with one quoted fact (`riesz-all-dimensions-5`, Theorem 17) | sheets N045, N050, as a condition that fails |
+| **property (M\*)** | **FALSE** (computation of the auditor in floating point arithmetic, see below) for all integers s ≥ 30, d−s ≥ 30 and for all integers s ≥ 40, d−s ≥ 20, and for more pairs, also non-integer s (F7) | not asked | sheets N045, N050 |
+| Theorem D (laws without light places, conditional on (L′)) | VALID, conditional | not asked (skipped by order of the coordinator) | not on the sheets |
+
+**Property (M\*).** Let ν ≠ 0, ν(B(x,r)) ≤ Λr^s, and let the Gaussian density Θ(z,t) = t^{−s/2}∫e^{−|x−z|²/2t}dν(x) have its maximum over all z ∈ ℝ^d, t > 0 at (0,1). (M\*) says that the matrix 𝕀(ν) = ∬ x⊗K(x−y)e^{−|x|²/2}dν(x)dν(y) (suitably regularized) is not 0 unless ν is flat. For a reflectionless ν this matrix is 0, and by compactness a counterexample to N045 gives a reflectionless ν with such a maximum. So (M\*) would answer N045 and N050 for the pair (s,d).
+
+**The counterexample (auditor, Section 5 of `audit_hostile_D6.md`).** (s,d) = (30,60): ν = ℋ³⁰ on the 15-fold product of E ⊂ ℝ⁴, where E is the union of Q×{0} and {0}×Q and Q = {a ≤ |x₁|, |x₂| ≤ b}, a e^{−a²/2} = b e^{−b²/2}. By symmetry 𝕀(ν) is a multiple of the identity. Its trace is negative for a = 0.3 and positive for a = 0.2, so it vanishes for some a in between, and the density maximum is at (0,1). Products with lines and larger d give all integers s ≥ 30, d−s ≥ 30. *Nature of the proof:* formulas, a branch and bound check of the maximum with explicit Lipschitz constants, and the sign of one integral of one variable, in floating point arithmetic without interval arithmetic; two programs of the auditor. *Integrator:* confirmed with own programs (`code_integrator/`): the trace has the sign − for a = 0.3 and 15 factors (and + for 14 factors), at two resolutions; the maximum is at (0,1) on a grid and in 400 local searches, with a negative definite second derivative. This is not a rigorous proof; the margins are much larger than the numerical errors.
+
+**What this means.** The measure ν is not reflectionless; it is no counterexample to N045 or N050. It shows that the one matrix identity at the density maximum is not enough. A proof has to use more test fields. If (M\*) is required only for reflectionless measures, it is equivalent to the statement that a reflectionless measure with a density maximum is flat, so nothing is gained.
+
+## Fixes of the audit
+| Fix | Content | Carried out |
+|---|---|---|
+| F1, F2 | regularization of 𝕀(ν); test field in step (2) of Theorem C | the sheets say only "suitably regularized"; the complete text is in the audit, Sections 4-1 and 7 |
+| F3, F4 | wording and one majorant in the proof of Theorem B | not needed: the published proof of Theorem 1.6(a) is another one |
+| F5 | compactness, change of the base point in Theorem C | quoted from `riesz-comparable-balls` and from Preiss; complete text in the audit |
+| F6 | measurability in Theorem D | Theorem D is not used |
+| **F7** | status of (M\*): false | sheets N045, N050 and this file. **The words "a reduction of N045 and N050 to an inequality" in the title of D6 must not be used** |
+| F8 | remarks after Theorem A | left out in the note |
+Constructor's own additions (`constructor_D6_fixes.md`, F1 to F4): the picture behind Theorem A was found independently by constructor E (his log, 07:59 PT); the trace version of (M\*) is false.
+
+## Integrator
+Derived Theorem A, Lemma B1 and the implication C again; no error found. Found that Theorem B is contained in an earlier paper. The text of the note `riesz-symmetrization-formula` was written by the integrator; its Corollary 1.2 (two-sided bounds for 0 < s < 1, after Prat) uses the formula and has not been read by anybody else.
+
+## Files of Part 2
+`constructor_D6_audited.md` (md5 1c4d26bd4dc14a410f0e2a6d8ba868f1), `constructor_D6_fixes.md` (md5 265b8c081fdc37dd281e103e96be1646), `blind_statements_D6.md` (md5 ea6be57bfde54a27629e95e0aaf6f0fe), `blind_reconstruction_D6.md`, `audit_hostile_D6.md` (md5 e44c01f9edcf0a3236422a811deb95e1), programs `code_D6/`, `code_audit_D6/` (with `outputs.txt`), `code_blind_D6/`, `code_integrator/`.
