@@ -1,0 +1,686 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A one-sided uncertainty principle for decay in distribution, II: induction over corners},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Rm}{\mathbb{R}_-}
+\newcommand{\Rp}{\mathbb{R}_+}
+\newcommand{\Cp}{\mathbb{C}_+}
+\newcommand{\Cm}{\mathbb{C}_-}
+\newcommand{\Hp}{H^2(\mathbb{C}_+)}
+\newcommand{\Hm}{H^2(\mathbb{C}_-)}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\om}{\omega}
+\newcommand{\sm}{\setminus}
+\newcommand{\nm}[1]{\lVert#1\rVert}
+\newcommand{\Pl}[1]{P_{<#1}}
+\newcommand{\Pg}[1]{P_{>#1}}
+\newcommand{\ol}[1]{\one_{<#1}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+
+\begin{document}
+
+\title[A one-sided uncertainty principle, II]{A one-sided uncertainty principle for decay in distribution, II:\\ induction over corners}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A38; Secondary 30H10, 42B10}
+\keywords{Uncertainty principle, decay in distribution, Amrein--Berthier theorem, Morgan's theorem, Hardy space, corona theorem, phase plane}
+
+\begin{abstract}
+Let $f\in L^2(\R)$, $f\ne0$. Let $A(M)$ be the smallest measure of a set outside of which $f$ has norm at most $e^{-M}$ on the half-line $(-\infty,0)$, and let $B(M)$ be the same quantity for the Fourier transform $\hat f$. We prove that $(1+A(M))(1+B(M))\ge c\log^2M$ for all large $M$, with an absolute constant $c>0$. Nothing is assumed about the exceptional sets except their measures. For example, $f=0$ if $|f|$ and $|\hat f|$ are majorized in distribution on $(-\infty,0)$ by $\exp(-e^{\eps t^p})$ and $\exp(-e^{\eps t^q})$ with $\frac1p+\frac1q<2$. The proof is an induction over the corners $(T,S)$ of the quadrants $\{x<T,\ \xi<S\}$ of the phase plane. We show that the part of $f$ on the left of $T$ has almost no frequencies below $S$. One corner is reduced to two earlier ones. So exceptional sets of measure $a$ and $b$ cost about $\sqrt{ab}$ steps, although there are about $ab$ corners. Whether $\log^2M$ can be replaced by $M$, as for conditions on the whole line, remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}
+Let $\hat f(\xi)=\int_\R f(x)e^{-2\pi ix\xi}\,dx$, $\Rm=(-\infty,0)$, $\Rp=(0,\infty)$, let $|S|$ be the Lebesgue measure of $S\subset\R$, and let $\nm\cdot$ be the norm of $L^2(\R)$. We say that a decreasing function $\Phi:(0,\infty)\to[0,\infty]$ \emph{majorizes $|f|$ in distribution on} a set $S\subset\R$ if
+\begin{equation}\label{eq:maj}
+|\{x\in S:|f(x)|>y\}|\le|\{t>0:\Phi(t)>y\}|\qquad\text{for all }y>0 .
+\end{equation}
+This says how small $f$ is on $S$ outside of sets of finite measure, and nothing about the place and the shape of these sets. Nazarov \cite[Corollary~2.3]{N93} proved an uncertainty principle for this kind of smallness on the whole line: if $\Phi$ and $\Psi$ majorize $|f|$ and $|\hat f|$ in distribution on $\R$, then
+\begin{equation}\label{eq:two}
+\int_a^\infty\Phi^2+\int_b^\infty\Psi^2\ge\tfrac1{130}\,e^{-66ab}\,\nm f^2\qquad(a,b>0).
+\end{equation}
+Then he asked ``What happens if the condition of fast distribution decrease is one-sided (i.e., it holds only on one of the semiaxis)?'' \cite[end of Section~2.3]{N93}. If the condition is one-sided for both functions, he proved that $f=0$ if $f$ and $\hat f$ vanish on $\Rm$ outside of sets of finite measure \cite[Section~2.5]{N93}. The first quantitative theorem for this case, without a hypothesis on the exceptional sets, is in our paper \cite{OSU}. Here we improve its rate.
+
+\subsection{Results}
+For $f\in L^2(\R)$ and $a,b>0$ let
+\begin{equation}\label{eq:ab}
+\alpha_f(a)=\inf_{E\subset\Rm,\ |E|\le a}\int_{\Rm\sm E}|f|^2\,dx,\qquad\beta_f(b)=\inf_{\Sigma\subset\Rm,\ |\Sigma|\le b}\int_{\Rm\sm\Sigma}|\hat f|^2\,d\xi .
+\end{equation}
+If $\Phi$ majorizes $|f|$ in distribution on $\Rm$, then $\alpha_f(a)\le\int_a^\infty\Phi^2$; see \eqref{eq:rearr}. For $M>0$ let
+\begin{equation}\label{eq:AB}
+A_f(M)=\inf\{a>0:\alpha_f(a)\le e^{-2M}\},\qquad B_f(M)=\inf\{b>0:\beta_f(b)\le e^{-2M}\}.
+\end{equation}
+So $A_f(M)$ is the smallest measure of a set $E\subset\Rm$ such that $f$ has norm at most $e^{-M}$ on $\Rm\sm E$.
+
+\begin{theorem}[uniqueness]\label{t:U}
+There is an absolute constant $C_*$ such that the following is true. If $f\in L^2(\R)$ and
+\begin{equation}\label{eq:U}
+\liminf_{a,b\to\infty}\exp\bigl(\exp(C_*\sqrt{ab})\bigr)\bigl(\alpha_f(a)+\beta_f(b)\bigr)=0,
+\end{equation}
+then $f=0$.
+\end{theorem}
+
+Here $a$ and $b$ tend to infinity independently of each other. The next theorem is a stronger form without limits.
+
+\begin{theorem}[quantitative form]\label{t:Q}
+There is an absolute constant $c>0$ such that for every $f\in L^2(\R)$, $f\ne0$, there is $M(f)$ with
+\begin{equation}\label{eq:Q}
+\bigl(1+A_f(M)\bigr)\bigl(1+B_f(M)\bigr)\ge c\log^2M\qquad\text{for all }M\ge M(f).
+\end{equation}
+\end{theorem}
+
+In \cite[Theorems~1.1 and~1.2]{OSU} there is $ab$ in place of $\sqrt{ab}$, and $\log M$ in place of $\log^2M$. The number $M(f)$ must depend on $f$, because $f$ and $\hat f$ can both be concentrated far away from $\Rm$.
+
+\begin{corollary}\label{c:V}
+Let $\Phi$ and $\Psi$ majorize $|f|$ and $|\hat f|$ in distribution on $\Rm$, and let $p,q>0$. Then $f=0$ in each of the following two cases, for $t\to\infty$:
+\begin{enumerate}
+\item[(a)] $\Phi(t)=O(\exp(-e^{\eps t^p}))$ and $\Psi(t)=O(\exp(-e^{\eps t^q}))$ with $\eps>0$ and $\frac1p+\frac1q<2$;
+\item[(b)] $\Phi(t)=O(\exp(-e^{Bt^p}))$ and $\Psi(t)=O(\exp(-e^{B't^q}))$ with $B,B'>0$, $\frac1p+\frac1q=2$ and $B^{1/p}B'^{1/q}>C_*^2$.
+\end{enumerate}
+\end{corollary}
+
+For example, $\exp(-e^{\eps t^p})$ is allowed on both sides if $p>1$, and $\exp(-e^{Bt})$ if $B$ is large. In \cite[Corollary~1.3]{OSU} the condition in (a) is $\frac1p+\frac1q<1$, and (b) is the border case $\frac1p+\frac1q=1$.
+
+The main step is a statement about corners. For $S\in\R$ let $\Pl S$ be the orthogonal projection of $L^2(\R)$ onto the functions whose Fourier transform vanishes a.e.\ on $(S,\infty)$, and let $\Pg S=1-\Pl S$. Let $\ol T$ be the indicator function of $(-\infty,T)$.
+
+\begin{theorem}[clean corners]\label{t:C}
+There is an absolute constant $C_1\ge1$ with the following property. Let $f\in L^2(\R)$, $\nm f\le1$, let $E,\Sigma\subset\Rm$ be measurable, $|E|\le a$ and $|\Sigma|\le b$ with $a,b>0$, let $M\ge\exp(C_1(1+\sqrt{ab}))$, and suppose that
+\begin{equation}\label{eq:hyp}
+\int_{\Rm\sm E}|f|^2\,dx\le e^{-2M},\qquad\int_{\Rm\sm\Sigma}|\hat f|^2\,d\xi\le e^{-2M}.
+\end{equation}
+Let $A_0,B_0\ge0$. Then there are $T\in[-A_0-17a,-A_0]$ and $S\in[-B_0-17b,-B_0]$ such that
+\begin{equation}\label{eq:clean}
+\nm{\Pl S(f\ol T)}\le e^{-M'},\qquad\nm{\ol T\,\Pl Sf}\le e^{-M'},\qquad M'=M\exp(-C_1(1+\sqrt{ab})).
+\end{equation}
+Consequently $f=g+h$, where $\hat g=0$ a.e.\ on $(-\infty,S)$, $\nm g\le1$, $\nm{g\ol T}\le2e^{-M'}$ and $\nm h\le\nm{f\ol T}+\nm{\hat f\ol S}$.
+\end{theorem}
+
+The first estimate in \eqref{eq:clean} says that the part of $f$ on the left of $T$ has almost no frequencies below $S$. The second one says that the part of $f$ with frequencies below $S$ almost vanishes on the left of $T$. If $A_0$ and $B_0$ are large, then $h$ is small. So $f$ is close to a function $g$ without frequencies below $S$, which is tiny on the left of $T$. For such functions Jensen's inequality applies, and this gives Theorem~\ref{t:Q}.
+
+If $A_0=B_0=0$, then we get a second consequence. $\Hp$ is the space of all $h\in L^2(\R)$ with $\hat h=0$ a.e.\ on $\Rm$.
+
+\begin{theorem}[removal of the exceptional set]\label{t:R}
+There is an absolute constant $C_2\ge1$ with the following property. Let $f,E,\Sigma,a,b$ be as in Theorem~\ref{t:C}, let $M\ge\exp(C_2(1+\sqrt{ab}))$, and suppose that \eqref{eq:hyp} holds. Then there are $h\in\Hp$ and $X\in[0,17a]$ such that $f_1=f-h$ satisfies $\nm{f_1}\le2$ and
+\begin{equation}\label{eq:conR}
+\int_{-\infty}^{-X}|f_1|^2\,dx\le e^{-2M''},\qquad M''=M\exp(-C_2(1+\sqrt{ab})).
+\end{equation}
+\end{theorem}
+This is \cite[Theorem~1.4]{OSU} with $\sqrt{ab}$ in place of $ab$. The function $f_1$ has the same negative frequencies as $f$, and its left tail is tiny.
+
+\subsection{What is not proved, and related results}\label{ss:known}
+For conditions on the whole line and $f\ne0$, \eqref{eq:two} gives $A(M)B(M)\ge cM$ for the corresponding quantities and all large $M$. We expect that $\log^2M$ in \eqref{eq:Q} can be replaced by $M$, but we cannot prove it. The following questions remain open. Let $\Phi$ and $\Psi$ majorize $|f|$ and $|\hat f|$ in distribution on $\Rm$.
+\begin{enumerate}
+\item[(Q1)] Is there an absolute constant $C$ such that $\liminf_{a,b\to\infty}e^{Cab}(\alpha_f(a)+\beta_f(b))=0$ implies $f=0$?
+\item[(Q2)] Let $\Phi(t)=O(e^{-Bt^p})$ and $\Psi(t)=O(e^{-B't^{p'}})$ with $\frac1p+\frac1{p'}=1$. Is $f=0$ if $B^{1/p}B'^{1/p'}$ is large enough in terms of $p$?
+\item[(Q3)] Let $\Phi(t)=O(e^{-\eps t^p})$ and $\Psi(t)=O(e^{-\eps t^q})$ with $\eps>0$ and $\frac1p+\frac1q<1$. Is $f=0$?
+\end{enumerate}
+A positive answer to (Q1) implies one to (Q2), and this implies one to (Q3). Theorem~\ref{t:U} is (Q1) with $\exp(\exp(C\sqrt{ab}))$ in place of $e^{Cab}$. No case of (Q2) or (Q3) follows from our theorems. A power of $M$ would be enough for a part of (Q3): suppose that for some $\theta\in(0,1)$
+\begin{equation}\label{eq:power}
+\bigl(1+A_f(M)\bigr)\bigl(1+B_f(M)\bigr)\ge M^\theta\qquad\text{for all }f\ne0\text{ and all }M\ge M(f).
+\end{equation}
+The majorants in (Q3) give $A_f(M)=O(M^{1/p})$ and $B_f(M)=O(M^{1/q})$. So the answer to (Q3) would be yes for all $p,q$ with $\frac1p+\frac1q<\theta$. We do not know whether \eqref{eq:power} is true for any $\theta>0$.
+
+The three questions have positive answers if one of the two majorants is a majorant on the whole line \cite[Theorem~2.4]{N93}, \cite[Theorem~C]{SHARP}. They have positive answers if one of the two conditions is replaced by a condition on a tail, for example $\alpha_f(a)$ by $\int_{-\infty}^{-a}|f|^2$ in (Q1), or by a pointwise bound in (Q2) \cite{SOU,OSM}. Every admissible $C$ in (Q1) is at least $4\pi^2$ \cite{SOU}. The model for (Q2) is Morgan's theorem \cite{Mor}; if both functions decay pointwise on $\Rm$, the one-sided form of this theorem is known with its sharp constant \cite[Section~2.3]{N93}, \cite[Theorem~1.6.5]{Dem}, \cite[Theorem~7.2]{BD}. For more on the literature we refer to \cite[Section~1.3]{OSU}.
+
+\subsection{The idea of the proof}\label{ss:idea}
+We call the quadrant $\{x<T,\ \xi<S\}$ of the phase plane the \emph{corner} $(T,S)$. It is \emph{clean} if the two norms in \eqref{eq:clean} are tiny. If $T=-\infty$ or $S=-\infty$, both functions are $0$, and the corner is clean.
+
+\emph{One corner.} Let $T'<T$ and $S'<S$, and suppose that the corners $(T',S)$ and $(T,S')$ are clean. We remove from $f$ the part on the left of $T'$, and then the frequencies below $S'$. The result is $v=\Pg{S'}(f\one_{(T',\infty)})$. Then $\hat v=0$ on $(-\infty,S')$. Since the two corners are clean, $\hat v$ is almost equal to $\hat f$ on $(S',S)$, $v$ is almost equal to $f$ on $(T',T)$, and $v$ is tiny on $(-\infty,T')$. So on the left of $T$ and below $S$ the function $v$ sees only the pieces $E\cap(T',T)$ and $\Sigma\cap(S',S)$ of the exceptional sets. If the product of their measures is small, then the method of \cite[Section~3]{OSU} applies to $v$: Nazarov's one-sided combinations of translates for a continuum of periods, which are glued by the corona theorem. It shows that $(T,S)$ is clean, too, and the level $M$ is divided by a constant.
+
+\emph{The grid.} In \cite{OSU} the set $\Sigma$ is not cut. The set $E$ is cut into pieces of measure $c/b$, and there are about $ab$ steps. Here we cut both sets: $E$ at points $T_1<\dots<T_n$ and $\Sigma$ at points $S_1<\dots<S_m$, into pieces of measure at most $a/r$ and $b/r$ with $r=C\sqrt{ab}$. There are $nm$ corners, that is, about $ab$. But the corner $(T_i,S_j)$ needs only $(T_{i-1},S_j)$ and $(T_i,S_{j-1})$, see Figure~\ref{f:grid}. So it is reached after $i+j$ steps, and the level is divided by a constant only $n+m\approx\sqrt{ab}$ times.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{0.85cm}
+\begin{picture}(8,5.5)
+\put(0,4.5){\vector(1,0){7.6}}\put(7.7,4.4){$x$}
+\put(6.6,0){\vector(0,1){5.2}}\put(6.75,5.05){$\xi$}
+\multiput(1.0,0)(0,0.2){23}{\line(0,1){0.1}}
+\multiput(2.4,0)(0,0.2){23}{\line(0,1){0.1}}
+\multiput(4.0,0)(0,0.2){23}{\line(0,1){0.1}}
+\multiput(5.2,0)(0,0.2){23}{\line(0,1){0.1}}
+\multiput(0,0.8)(0.2,0){33}{\line(1,0){0.1}}
+\multiput(0,2.0)(0.2,0){33}{\line(1,0){0.1}}
+\multiput(0,3.4)(0.2,0){33}{\line(1,0){0.1}}
+\put(1.0,0.8){\circle*{0.13}}\put(1.0,2.0){\circle*{0.13}}\put(1.0,3.4){\circle*{0.13}}
+\put(2.4,0.8){\circle*{0.13}}\put(2.4,2.0){\circle*{0.13}}\put(2.4,3.4){\circle*{0.13}}
+\put(4.0,0.8){\circle*{0.13}}\put(4.0,2.0){\circle*{0.18}}\put(4.0,3.4){\circle*{0.13}}
+\put(5.2,0.8){\circle*{0.13}}\put(5.2,2.0){\circle*{0.13}}\put(5.2,3.4){\circle*{0.13}}
+\thicklines
+\put(2.55,2.0){\vector(1,0){1.25}}
+\put(4.0,0.95){\vector(0,1){0.85}}
+\put(0.75,4.7){$T_1$}\put(2.15,4.7){$T_2$}\put(3.75,4.7){$T_3$}\put(4.95,4.7){$T_4$}
+\put(6.75,0.7){$S_1$}\put(6.75,1.9){$S_2$}\put(6.75,3.3){$S_3$}
+\end{picture}
+\caption{The corner $(T_3,S_2)$ is reduced to $(T_2,S_2)$ and $(T_3,S_1)$.}\label{f:grid}
+\end{figure}
+
+\emph{Sharp cuts.} The two norms in \eqref{eq:clean} are not comparable in general. But they are comparable up to a power if $E$ has small density on the left of $T$ at all scales and $\Sigma$ has small density on the left of $S$ at all scales. We cut only at such points. The intervals in which $E$ or $\Sigma$ is dense are short, and each of them is crossed in one step, as in \cite[Section~4]{OSU}.
+
+\emph{What is taken from \cite{OSU}.} The tools of Section~\ref{s:tools}, the two estimates of Sections~\ref{ss:small} and~\ref{ss:dense}, and the choice of the cut points are those of \cite{OSU}. We give complete proofs. The proof of Proposition~\ref{p:small} is changed: it uses duality, and no boundary values of functions with values in a Hilbert space. New are the statement for corners, the transfer lemma (Lemma~\ref{l:transfer}), the induction over corners, and the proofs of Theorems~\ref{t:Q} and~\ref{t:R} from it.
+
+\section{Tools}\label{s:tools}
+
+\subsection{Notation}
+$\log$ is the natural logarithm. $C,C',C_0,\dots$ and $c$ denote positive absolute constants. All sets are measurable; since sets of measure $0$ play no role, we may assume that $E$ and $\Sigma$ are Borel sets. Let $\C_\pm=\{\pm\im z>0\}$, $P_-=\Pl0$ and $P_+=\Pg0$. So $\Hp=P_+L^2(\R)$; let $\Hm=P_-L^2(\R)$. A function $u\in\Hp$ extends to $\Cp$ by $u(z)=\int_0^\infty\hat u(\xi)e^{2\pi iz\xi}\,d\xi$. This extension is analytic, $\nm{u(\cdot+iy)}\le\nm u$ for $y>0$, $u(\cdot+iy)\to u$ in $L^2(\R)$ for $y\to0$ and $\nm{u(\cdot+iy)}\to0$ for $y\to\infty$. Conversely, every analytic function in $\Cp$ with $\sup_y\nm{u(\cdot+iy)}<\infty$ arises in this way. If $u\in\Hp$ and $k$ is bounded and analytic in $\Cp$, then $ku\in\Hp$. The same is true for $\Hm$ and $\Cm$. We use two simple facts:
+\begin{equation}\label{eq:orth}
+\int_\R uv\,dx=\int_\R\hat u(\xi)\,\hat v(-\xi)\,d\xi=0\qquad\text{for }u,v\in\Hp,
+\end{equation}
+\begin{equation}\label{eq:dual}
+\nm{P_-v}=\sup\Bigl\{\Bigl|\int_\R v\,G\,dx\Bigr|:\ G\in\Hp,\ \nm G\le1\Bigr\}\qquad\text{for }v\in L^2(\R).
+\end{equation}
+The second one is true because $\overline G$ runs through the unit ball of $P_-L^2(\R)$.
+
+For $z=x+iy$, $y\ne0$, let $P_z(t)=\frac1\pi\frac{|y|}{(x-t)^2+y^2}$ be the Poisson kernel, $P_z[g]=\int_\R P_zg\,dt$, and let $\om_z(S)=P_z[\one_S]$ be the harmonic measure of $S\subset\R$. For $g\ge0$
+\begin{equation}\label{eq:P1}
+\int_\R P_{x+iy}[g]^2\,dx\le\nm g^2\quad(y\ne0),\qquad\int_0^\infty P_{iy}[g]^2\,dy\le\nm g^2 .
+\end{equation}
+The first inequality is clear. For the second one write $P_{iy}[g]=\frac1\pi\int_0^\infty\frac{g(yt)+g(-yt)}{1+t^2}\,dt$. By Minkowski's inequality the norm in $L^2(0,\infty)$ is at most $\frac1\pi\int_0^\infty\frac{t^{-1/2}}{1+t^2}\,dt\,(\nm{g\one_{\Rp}}+\nm{g\one_{\Rm}})=\frac1{\sqrt2}(\nm{g\one_{\Rp}}+\nm{g\one_{\Rm}})\le\nm g$.
+
+\subsection{Two symmetries}\label{ss:sym}
+(S1) \emph{Translations.} Let $v\in L^2(\R)$, $T,S\in\R$ and $u(x)=e^{-2\pi iSx}v(x+T)$. Then $|\hat u(\xi)|=|\hat v(\xi+S)|$ and
+\[
+\nm{P_-(u\one_{\Rm})}=\nm{\Pl S(v\ol T)},\qquad\nm{\one_{\Rm}P_-u}=\nm{\ol T\,\Pl Sv}.
+\]
+So we can move a corner $(T,S)$ to $(0,0)$.
+
+(S2) \emph{Duality of $x$ and $\xi$.} Let $v^\sharp=\overline{\hat v}$. Then $(v^\sharp)^\wedge=\bar v$. Since $v^\sharp\ol S=(\Pl Sv)^\sharp$ and $(\Pl Tv^\sharp)^\wedge=\overline{v\ol T}$, we have
+\[
+\nm{\Pl T(v^\sharp\ol S)}=\nm{\ol T\,\Pl Sv},\qquad\nm{\ol S\,\Pl Tv^\sharp}=\nm{\Pl S(v\ol T)} .
+\]
+So every statement below has a dual one, in which $(v,E,T)$ and $(\hat v,\Sigma,S)$ are exchanged and the two norms in \eqref{eq:clean} are exchanged, too.
+
+\subsection{Jensen's inequality}
+If $u\in H^2(\C_\pm)$ and $u\ne0$, then $\log|u(z)|\le P_z[\log|u|]$ for $z\in\C_\pm$.
+
+\begin{lemma}[two constants]\label{l:two}
+Let $u\in H^2(\C_\pm)$, $z\in\C_\pm$, $S\subset\R$ and $0<\theta\le\om_z(S)$. Then
+\[
+|u(z)|\le2\,p^\theta(p+r)^{1-\theta},\qquad p=P_z[\one_S|u|],\quad r=P_z[\one_{\R\sm S}|u|].
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume that $u\ne0$. Let $\om=\om_z(S)$. If $\om=1$, then $|u(z)|\le p$. If $\om<1$, then we use Jensen's inequality and the concavity of $\log$ on $S$ and on $\R\sm S$. We get
+\[
+|u(z)|\le\Bigl(\frac p\om\Bigr)^\om\Bigl(\frac r{1-\om}\Bigr)^{1-\om}\le2\,p^\om r^{1-\om}=2\,p^\theta p^{\om-\theta}r^{1-\om}\le2\,p^\theta(p+r)^{1-\theta}.\qedhere
+\]
+\end{proof}
+
+We say that a set $E\subset\Rm$ is \emph{sparse at $0$} if
+\begin{equation}\label{eq:sparse}
+|E\cap(-s,0)|\le\frac s{16}\qquad\text{for all }s>0 .
+\end{equation}
+
+\begin{lemma}[a vertical line]\label{l:vert}
+Let $E\subset\Rm$ be sparse at $0$, let $A\in\Hp$, $\nm A\le B$ and $0<\kappa\le B$.
+\begin{enumerate}
+\item[(a)] If $\nm{A\one_{\Rm\sm E}}\le\kappa$, then $\bigl(\int_0^\infty|A(iy)|^2\,dy\bigr)^{1/2}\le2\,\kappa^{7/16}B^{9/16}$.
+\item[(b)] If $\nm{A\one_{\R\sm E}}\le\kappa$, then $\bigl(\int_0^\infty|A(iy)|^2\,dy\bigr)^{1/2}\le2\,\kappa^{31/32}B^{1/32}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $m(s)=|E\cap(-s,0)|$. Integration by parts gives
+\[
+\om_{iy}(E)=\frac1\pi\int_0^\infty\frac{2ys\,m(s)}{(y^2+s^2)^2}\,ds\le\frac1{16\pi}\int_0^\infty\frac{2ys^2}{(y^2+s^2)^2}\,ds=\frac1{16\pi}\cdot\frac\pi2=\frac1{32}.
+\]
+So $\om_{iy}(\R\sm E)\ge\frac{31}{32}$ and $\om_{iy}(\Rm\sm E)\ge\frac12-\frac1{32}>\frac7{16}$. Let $S=\Rm\sm E$ and $\theta=\frac7{16}$ in case (a), and $S=\R\sm E$ and $\theta=\frac{31}{32}$ in case (b). By Lemma~\ref{l:two}, H\"older's inequality and \eqref{eq:P1}
+\[
+\int_0^\infty|A(iy)|^2\,dy\le4\Bigl(\int_0^\infty P_{iy}[\one_S|A|]^2\,dy\Bigr)^\theta\Bigl(\int_0^\infty P_{iy}[|A|]^2\,dy\Bigr)^{1-\theta}\le4\,\kappa^{2\theta}B^{2-2\theta}.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Cauchy's theorem]\label{l:cauchy}
+Let $A,G\in\Hp$.
+\begin{enumerate}
+\item[(a)] Let $y_0>0$, and let $k$ be analytic in the half-strip $\{\re z<0<\im z<y_0\}$, and bounded and continuous on its closure without the point $0$. Then
+\[
+\int_{-\infty}^0k\,A\,G\,dx=\int_{-\infty}^0(kAG)(x+iy_0)\,dx-i\int_0^{y_0}(kAG)(iy)\,dy .
+\]
+\item[(b)] Let $k$ be analytic in the quarter-plane $\{\re z<0<\im z\}$, and bounded and continuous on its closure without the point $0$. Then
+\[
+\int_{-\infty}^0k\,A\,G\,dx=-i\int_0^\infty(kAG)(iy)\,dy .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The integrals over $i\Rp$ converge absolutely by \eqref{eq:P1}, since $|A(iy)|\le P_{iy}[|A|]$. Let $0<\eta<y_0$. As $\int_0^\infty\int_\eta^{y_0}|(AG)(-r+iy)|\,dy\,dr\le y_0\nm A\nm G$, there are $r_j\to\infty$ for which $\int_\eta^{y_0}|(AG)(-r_j+iy)|\,dy\to0$. We apply Cauchy's theorem to $kAG$ in the rectangles $(-r_j,0)\times(\eta,y_0)$ and let $j\to\infty$. This gives
+\[
+\int_{-\infty}^0(kAG)(x+i\eta)\,dx+i\int_\eta^{y_0}(kAG)(iy)\,dy-\int_{-\infty}^0(kAG)(x+iy_0)\,dx=0 .
+\]
+For $\eta\to0$ the first integral tends to $\int_{-\infty}^0kAG\,dx$, because $A(\cdot+i\eta)\to A$ and $G(\cdot+i\eta)\to G$ in $L^2(\R)$ and $k(\cdot+i\eta)\to k$ boundedly on $\Rm$. This is (a). In (b) we let $y_0\to\infty$; the last integral tends to $0$, because $\nm{A(\cdot+iy_0)}\to0$.
+\end{proof}
+
+\subsection{Outer functions and the corona theorem}
+For $S\subset\R$ and $m\ge0$ there is an analytic function $O$ in $\Cp$ with
+\begin{equation}\label{eq:outer}
+|O(z)|=e^{-m\,\om_z(S)}\quad(z\in\Cp),\qquad|O|=e^{-m}\text{ a.e.\ on }S,\quad|O|=1\text{ a.e.\ on }\R\sm S .
+\end{equation}
+One can take $O(z)=\exp\bigl(-\frac m{\pi i}\int_S\bigl(\frac1{t-z}-\frac t{1+t^2}\bigr)dt\bigr)$. For $S=\Rp$ we take
+\begin{equation}\label{eq:phi}
+\phi(z)=\exp\Bigl(-m-\frac{im}\pi\operatorname{Log}z\Bigr),\qquad|\phi(z)|=\exp\Bigl(-m+\frac m\pi\arg z\Bigr)\quad(0\le\arg z\le\pi).
+\end{equation}
+This function is continuous on the closed half-plane without the point $0$, $|\phi|=1$ on $\Rm$, $|\phi|=e^{-m}$ on $\Rp$, and $|\phi|\ge e^{-m/2}$ if $\re z\le0$.
+
+\begin{theorem}[corona theorem for infinitely many functions]\label{t:corona}
+There is an absolute constant $C_0\ge1$ with the following property. Let $0<\delta\le\frac12$, and let $F_L$, $1\le L\le2$, be analytic functions in $\Cp$ with $|F_L|\le1$ such that $F_L(z)$ is measurable in $(z,L)$ and
+\[
+\int_1^2|F_L(z)|^2\,dL\ge\delta^2\qquad\text{for all }z\in\Cp .
+\]
+Then for every $\Psi\in\Hp$ there are functions $v_L\in\Hp$, measurable in $L$, with
+\begin{equation}\label{eq:corona}
+\Psi=\int_1^2F_Lv_L\,dL\quad\text{a.e.\ on }\R,\qquad\Bigl(\int_1^2\nm{v_L}^2\,dL\Bigr)^{1/2}\le C_0\,\delta^{-3}\,\nm\Psi .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $(e_j)_{j\ge1}$ be an orthonormal basis of $L^2([1,2])$ that consists of real functions, and let $F_j(z)=\int_1^2F_L(z)e_j(L)\,dL$. These functions are analytic, and $\delta^2\le\sum_j|F_j|^2\le1$ in $\Cp$. By the corona theorem for sequences there are bounded analytic functions $g_j$ in $\Cp$ with $\sum_jF_jg_j=1$ and $\sum_j|g_j|^2\le C_0^2\delta^{-6}$. This is \cite[(1.1)]{TW}, with the bound $C\delta^{-2}\log\frac1\delta$ for the unit disc; a conformal map carries it to $\Cp$. For finitely many functions the theorem is due to Carleson \cite{Car}. For sequences it is due to Rosenblum \cite{Ros} and Tolokonnikov \cite{Tol}, with the bound $C\delta^{-4}$, and to Uchiyama (unpublished, 1980), with the bound above; see \cite[Section~3.5]{DKSTW} for the history and \cite{Tre} for a proof with explicit constants.
+
+Let $v_L=\sum_je_j(L)\,g_j\Psi$. Since $\sum_j\nm{g_j\Psi}^2\le C_0^2\delta^{-6}\nm\Psi^2$, the series converges in $L^2([1,2];\Hp)$, and the estimate in \eqref{eq:corona} is true. For $z\in\Cp$ we have $\int_1^2F_L(z)v_L(z)\,dL=\sum_jF_j(z)g_j(z)\Psi(z)=\Psi(z)$. Put $z=x+i\tau$ and let $\tau\to0$. Then $v_L(\cdot+i\tau)\to v_L$ in $L^2(\R\times[1,2])$, and $F_L(x+i\tau)\to F_L(x)$ for almost all $(x,L)$, with $|F_L|\le1$. So $F_L(\cdot+i\tau)v_L(\cdot+i\tau)\to F_Lv_L$ in $L^2(\R\times[1,2])$, and the identity holds a.e.\ on $\R$.
+\end{proof}
+
+The exponent $3$ is not important. Any bound of the form $C\delta^{-C}$ would be enough.
+
+\section{Three estimates at a sparse point}\label{s:point}
+
+In this section $u\in L^2(\R)$, $\nm u\le1$, $0<\eps\le1$, $E,\Sigma\subset\Rm$, and $E$ is sparse at $0$. We often assume that
+\begin{equation}\label{eq:small}
+\nm{u\one_{\Rm\sm E}}\le\eps,\qquad\nm{\hat u\one_{\Rm\sm\Sigma}}\le\eps ,
+\end{equation}
+and we ask whether $P_-(u\one_{\Rm})$ is small. The first two propositions are Propositions~3.1 and~4.1 of \cite{OSU}.
+
+\subsection{A small portion of the exceptional sets}\label{ss:small}
+
+\begin{proposition}\label{p:small}
+There is an absolute constant $C$ with the following property. Let $b>0$, $|\Sigma|\le b$ and $|E|\le\frac1{2400\,b}$, and suppose that \eqref{eq:small} holds. Then $\nm{P_-(u\one_{\Rm})}\le C\eps^{1/4}$.
+\end{proposition}
+
+There is no assumption on the number, the size or the position of the pieces of $E$ and $\Sigma$.
+
+\begin{proof}
+The statement is trivial for $\eps=1$; so let $\eps<1$.
+
+\emph{Step 1: normalization.} If we replace $u(x)$, $E$, $\Sigma$, $b$ by $r^{1/2}u(rx)$, $r^{-1}E$, $r\Sigma$, $rb$ with $r>0$, then neither the hypotheses nor the claim change. With $r=\frac1{64b}$ we may assume that $|\Sigma|\le\frac1{64}$ and $|E|\le\frac{64}{2400}=\frac2{75}$. Let
+\[
+m=\log\frac1\eps,\qquad\gamma=\frac32|E|\le\frac1{25},\qquad K=e^{m/31}=\eps^{-1/31}.
+\]
+In what follows $L$ is a number in $[1,2]$.
+
+\emph{Step 2: one-sided combinations of translates.} Let $\T=\R/\Z$, and let $\Sigma_L\subset\T$ be the image of $\Sigma$ under $\xi\mapsto L\xi$. Its measure $\sigma$ is at most $L|\Sigma|\le\frac1{32}$. If $\sigma>0$, let $Q_L(w)=\sum_{k\ge0}q_kw^k$ be the outer function in the unit disc whose boundary function $q_L(\theta)=Q_L(e^{-2\pi i\theta})$ satisfies
+\[
+|q_L|=e^{-m}\ \text{ on }\Sigma_L,\qquad|q_L|=\exp\Bigl(\frac{m\sigma}{1-\sigma}\Bigr)\ \text{ on }\T\sm\Sigma_L .
+\]
+The mean value of $\log|q_L|$ is $0$, so we can choose $Q_L$ with $q_0=Q_L(0)=1$. If $\sigma=0$, let $Q_L=1$. The numbers $q_k$ depend on $L$. We have $|q_L|\le K$, because $\frac\sigma{1-\sigma}\le\frac1{31}$. Let $T_L$ be the operator with $(T_Lv)^\wedge(\xi)=q_L(L\xi)\,\hat v(\xi)$ for $v\in L^2(\R)$. So $\nm{T_L}\le K$. The function with the Fourier transform $e^{-2\pi ikL\xi}\hat v(\xi)$ is $v(\cdot-kL)$, and the Fej\'er means of $q_L$ are bounded by $K$ and converge to $q_L$ almost everywhere. Hence
+\begin{equation}\label{eq:TL}
+T_Lv=\lim_{n\to\infty}\sum_{k=0}^{n-1}\Bigl(1-\frac kn\Bigr)q_k\,v(\cdot-kL)\qquad\text{in }L^2(\R).
+\end{equation}
+
+\emph{Step 3: approximation outside of the translates of $E$.} Let $A_L=P_+T_Lu$ and $r_L=P_-T_Lu$. By \eqref{eq:small}
+\[
+\nm{r_L}^2\le\int_{\Rm\sm\Sigma}K^2|\hat u|^2\,d\xi+\int_\Sigma e^{-2m}|\hat u|^2\,d\xi\le(K^2+1)\,\eps^2 .
+\]
+Let
+\[
+e_L=\Rm\cap\bigcup_{k\ge1}(E+kL),\qquad u_0=u\one_{\Rm\sm E},\quad\nm{u_0}\le\eps .
+\]
+If $x\in\Rm\sm e_L$ and $k\ge1$, then $x-kL\in\Rm\sm E$, so $u(x-kL)=u_0(x-kL)$. As $q_0=1$, \eqref{eq:TL} shows that $T_Lu-u=T_Lu_0-u_0$ a.e.\ on $\Rm\sm e_L$. There we have $u-A_L=r_L-(T_Lu_0-u_0)$. Therefore
+\begin{equation}\label{eq:off}
+\nm{(u-A_L)\one_{\Rm\sm e_L}}\le2(K+1)\eps\le4K\eps,\qquad\nm{u-A_L}\le1+K\le2K .
+\end{equation}
+
+\emph{Step 4: every point sees most of the sets $e_L$ with small harmonic measure.} For every $x<0$
+\[
+|\{L\in[1,2]:x\in e_L\}|\le\sum_{k\ge1}\frac1k\,|E\cap[x-2k,x-k]|=\int_E\ \sum_{k:\,k\le x-s\le2k}\frac1k\ ds\le\frac32|E|=\gamma .
+\]
+Indeed, for $\tau>0$ the sum of $\frac1k$ over the integers $k\ge1$ with $\frac\tau2\le k\le\tau$ is $0$ for $\tau<1$, it is $1$ for $1\le\tau<2$ and $\frac32$ for $\tau=2$, and for $\tau>2$ it is at most $\frac12+\log2$. We integrate over $x$ with the weight $P_z$ and get $\int_1^2\om_z(e_L)\,dL\le\gamma$ for all $z\in\Cp$. Let $O_L$ be the outer function \eqref{eq:outer} for $S=e_L$. By Jensen's inequality for the measure $dL$
+\[
+\int_1^2|O_L(z)|^2\,dL=\int_1^2e^{-2m\,\om_z(e_L)}\,dL\ge e^{-2m\gamma}=\eps^{2\gamma}\qquad\text{for all }z\in\Cp .
+\]
+
+\emph{Step 5: duality.} Let $\phi$ be the function \eqref{eq:phi}. We show that $u\phi$ has almost no negative frequencies:
+\begin{equation}\label{eq:rsmall}
+\nm{P_-(u\phi)}\le48\,C_0\,\eps^{0.84}.
+\end{equation}
+Let $\Psi\in\Hp$ and $\nm\Psi\le1$. By Theorem~\ref{t:corona} with $F_L=O_L$ and $\delta=\min(\frac12,\eps^\gamma)$ we have $\Psi=\int_1^2O_Lv_L\,dL$ with $v_L\in\Hp$ and $\int_1^2\nm{v_L}^2\,dL\le(8C_0\,\eps^{-3\gamma})^2$. The functions $A_L$ and $\phi O_Lv_L$ belong to $\Hp$. So $\int_\R A_L\phi O_Lv_L\,dx=0$ by \eqref{eq:orth}, and
+\[
+\Bigl|\int_\R u\,\phi\,\Psi\,dx\Bigr|=\Bigl|\int_1^2\int_\R(u-A_L)\,\phi\,O_L\,v_L\,dx\,dL\Bigr|\le8\,C_0\,\eps^{-3\gamma}\sup_L\nm{(u-A_L)\,\phi\,O_L}.
+\]
+We have $|\phi O_L|\le1$ everywhere, and $|\phi O_L|\le\eps$ on $e_L\cup\Rp$. By \eqref{eq:off} the last norm is at most $4K\eps+\eps\cdot2K=6K\eps$. Since $3\gamma+\frac1{31}<0.16$, \eqref{eq:dual} gives \eqref{eq:rsmall}.
+
+\emph{Step 6: the cut.} Let $r=P_-(u\phi)$ and $h=P_+(u\phi)=u\phi-r$; so $h\in\Hp$ and $\nm h\le1$. We have $|u\phi|=|u|$ on $\Rm$ and $|u\phi|=\eps|u|$ on $\Rp$. So $\nm{h\one_{\R\sm E}}\le\eps+\eps+48\,C_0\eps^{0.84}\le C\eps^{0.84}$. Lemma~\ref{l:vert}(b) with $B=1$ gives
+\[
+\Bigl(\int_0^\infty|h(iy)|^2\,dy\Bigr)^{1/2}\le C\,\eps^{0.81}
+\]
+(this is trivial if $C\eps^{0.84}>1$, because of \eqref{eq:P1}). The function $1/\phi$ is analytic in $\Cp$, $|1/\phi|\le\eps^{-1/2}$ for $\re z\le0$ and $|1/\phi|=1$ on $\Rm$. Let $G\in\Hp$ and $\nm G\le1$. Then $u=(h+r)/\phi$ on $\Rm$, and by Lemma~\ref{l:cauchy}(b) with $k=1/\phi$
+\[
+\Bigl|\int_{\Rm}u\,G\,dx\Bigr|\le\int_0^\infty\Bigl|\frac{h(iy)\,G(iy)}{\phi(iy)}\Bigr|\,dy+\nm r\le\eps^{-1/2}\,C\,\eps^{0.81}+48\,C_0\,\eps^{0.84}\le C\,\eps^{1/4}.
+\]
+By \eqref{eq:dual} this is the claim.
+
+\emph{Measurability.} The sets $\{(x,L):x\in e_L\}$ and $\{(\theta,L):\theta\in\Sigma_L\}$ are Borel sets, because $E$ and $\Sigma$ are. So $\om_z(e_L)$, $O_L(z)$ and $Q_L(w)$ are measurable functions of $(z,L)$ and $(w,L)$, and $L\mapsto T_Lu$, $L\mapsto A_L$ are measurable functions with values in $L^2(\R)$.
+\end{proof}
+
+\subsection{An interval in which $E$ is dense}\label{ss:dense}
+
+\begin{proposition}\label{p:dense}
+Let $b>0$ and $w\ge0$, let $|\Sigma|\le b$ and $u=0$ a.e.\ on $(-\infty,-w)$, and suppose that \eqref{eq:small} holds. If $\log\frac1\eps\ge200\,bw$, then $\nm{P_-(u\one_{\Rm})}\le8\,\eps^{1/14}$.
+\end{proposition}
+
+\begin{proof}
+Let $\eta=2b$ and $B=e^{2\pi\eta w}=e^{4\pi bw}$. The function
+\[
+W(\zeta)=\int_{-w}^\infty u(x)\,e^{-2\pi i(x+w)\zeta}\,dx\qquad(\zeta\in\Cm)
+\]
+belongs to $\Hm$, $|W|=|\hat u|$ a.e.\ on $\R$ and $\nm W\le1$. For $\xi\le0$ the harmonic measure of $\Rm\sm\Sigma$ at $\xi-i\eta$ is at least $\frac12-\frac b{\pi\eta}=\frac12-\frac1{2\pi}>\frac13$. By Lemma~\ref{l:two} with $\theta=\frac13$, H\"older's inequality and \eqref{eq:P1},
+\begin{equation}\label{eq:W}
+\int_{-\infty}^0|W(\xi-i\eta)|^2\,d\xi\le4\,(\eps^2)^{1/3}=4\,\eps^{2/3}.
+\end{equation}
+Let $v(x)=e^{-2\pi\eta x}u(x)$. Then $v=0$ on $(-\infty,-w)$, $\nm v\le B$, and $|\hat v(\xi)|=B\,|W(\xi-i\eta)|$. So $\nm{P_-v}\le2B\eps^{1/3}$ by \eqref{eq:W}. Let $V=P_+v$; then $\nm V\le B$. On $\Rm$ we have $|v|\le B|u|$, hence $\nm{V\one_{\Rm\sm E}}\le B\eps+2B\eps^{1/3}\le3B\eps^{1/3}$. Lemma~\ref{l:vert}(a), with $\kappa=3B\eps^{1/3}$ and with $3B$ in place of $B$, gives $\bigl(\int_0^\infty|V(iy)|^2\,dy\bigr)^{1/2}\le6B\eps^{7/48}$.
+
+Let $G\in\Hp$ and $\nm G\le1$. On $\Rm$ we have $u=e^{2\pi\eta x}(V+P_-v)$ and $e^{2\pi\eta x}\le1$. We use Lemma~\ref{l:cauchy}(b) with $k(z)=e^{2\pi\eta z}$, where $|k|\le1$ for $\re z\le0$, and \eqref{eq:P1} for $G$:
+\[
+\Bigl|\int_{\Rm}u\,G\,dx\Bigr|\le\int_0^\infty|V(iy)\,G(iy)|\,dy+\nm{P_-v}\le6B\eps^{7/48}+2B\eps^{1/3}\le8B\eps^{7/48}.
+\]
+By hypothesis $B=e^{4\pi bw}\le\eps^{-4\pi/200}\le\eps^{-0.063}$, and $\frac7{48}-0.063>\frac1{14}$. By \eqref{eq:dual} this proves the proposition.
+\end{proof}
+
+\subsection{A function whose frequencies are bounded from below}
+The following lemma is used only in the proof of Theorem~\ref{t:R}. Here the condition on $\hat u$ is much stronger than in \eqref{eq:small}, and there is no set $\Sigma$.
+
+\begin{lemma}\label{l:strip}
+Let $a>0$ and $s\ge0$, let $|E|\le a$, $\nm{u\one_{\Rm\sm E}}\le\eps$ and $\hat u=0$ a.e.\ on $(-\infty,-s)$. Then $\nm{P_-(u\one_{\Rm})}\le4\,e^{12\pi as}\,\eps^{7/16}$.
+\end{lemma}
+
+\begin{proof}
+Let $V(x)=e^{2\pi isx}u(x)$. Then $V\in\Hp$, $|V|=|u|$ on $\R$ and $\nm V\le1$. Let $y_0=6a$. By Lemma~\ref{l:vert}(a) with $B=1$
+\[
+\Bigl(\int_0^\infty|V(iy)|^2\,dy\Bigr)^{1/2}\le2\,\eps^{7/16}.
+\]
+For $x\le0$ the harmonic measure of $\Rm\sm E$ at $x+iy_0$ is at least $\frac12-\frac a{\pi y_0}=\frac12-\frac1{6\pi}>\frac7{16}$. By Lemma~\ref{l:two} with $\theta=\frac7{16}$, H\"older's inequality and \eqref{eq:P1}
+\[
+\int_{-\infty}^0|V(x+iy_0)|^2\,dx\le4\,\bigl(\eps^2\bigr)^{7/16}.
+\]
+Let $G\in\Hp$ and $\nm G\le1$. We use Lemma~\ref{l:cauchy}(a) with $A=V$ and $k(z)=e^{-2\pi isz}$. In the half-strip $|k(z)|=e^{2\pi s\im z}\le e^{2\pi sy_0}=e^{12\pi as}$, and $kV=u$ on $\R$. By the Cauchy--Schwarz inequality and \eqref{eq:P1} for $G$
+\[
+\Bigl|\int_{\Rm}u\,G\,dx\Bigr|\le e^{12\pi as}\Bigl(\int_{-\infty}^0|(VG)(x+iy_0)|\,dx+\int_0^{y_0}|(VG)(iy)|\,dy\Bigr)\le4\,e^{12\pi as}\,\eps^{7/16}.
+\]
+Now use \eqref{eq:dual}.
+\end{proof}
+
+\section{Corners: proof of Theorems~\ref{t:C} and~\ref{t:R}}\label{s:corners}
+
+\subsection{Good points}\label{ss:good}
+Let $E\subset\Rm$ be a set of finite measure. A point $T\le0$ is called \emph{good for $E$} if
+\[
+|E\cap(T-s,T)|\le\frac s{16}\qquad\text{for all }s>0 .
+\]
+Then $T$ is also good for every subset of $E$, and after a translation of $T$ to $0$ the part of $E$ on the left of $T$ is sparse at $0$. In the same way we speak of points $S\le0$ on the $\xi$-axis that are good for a set $\Sigma\subset\Rm$.
+
+\subsection{Transfer between the two norms}
+
+\begin{lemma}[transfer]\label{l:transfer}
+Let $v\in L^2(\R)$, $\nm v\le1$, $0<\eps\le1$, $T,S\le0$, $E,\Sigma\subset\Rm$, and suppose that $\nm{v\one_{(-\infty,T)\sm E}}\le\eps$ and $\nm{\hat v\one_{(-\infty,S)\sm\Sigma}}\le\eps$.
+\begin{enumerate}
+\item[(a)] If $T$ is good for $E$ and $\nm{\ol T\,\Pl Sv}\le\eps$, then $\nm{\Pl S(v\ol T)}\le5\,\eps^{7/16}$.
+\item[(b)] If $S$ is good for $\Sigma$ and $\nm{\Pl S(v\ol T)}\le\eps$, then $\nm{\ol T\,\Pl Sv}\le5\,\eps^{7/16}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By (S2) the statement (b) is the dual of (a). In (a) we may assume by (S1) that $T=S=0$ and that $E$ is sparse at $0$. Let $A=P_+v=v-P_-v$. Then $A\in\Hp$, $\nm A\le1$ and $\nm{A\one_{\Rm\sm E}}\le2\eps$. Lemma~\ref{l:vert}(a) with $\kappa=2\eps$ and $B=2$ gives $\bigl(\int_0^\infty|A(iy)|^2\,dy\bigr)^{1/2}\le2(2\eps)^{7/16}2^{9/16}=4\,\eps^{7/16}$. By Lemma~\ref{l:cauchy}(b) with $k=1$, the Cauchy--Schwarz inequality, \eqref{eq:P1} and \eqref{eq:dual} we get $\nm{P_-(A\one_{\Rm})}\le4\,\eps^{7/16}$. Since $v\one_{\Rm}=A\one_{\Rm}+\one_{\Rm}P_-v$, the claim follows.
+\end{proof}
+
+\subsection{One corner}
+Let $f\in L^2(\R)$, $\nm f\le1$, let $E,\Sigma\subset\Rm$, $|E|\le a$, $|\Sigma|\le b$, $M>0$, and suppose that \eqref{eq:hyp} holds. No lower bound for $M$ is assumed yet. Let $\eps=e^{-M}$ and $c_5=\frac1{2400}$. For $T,S\in[-\infty,0]$ let
+\[
+e(T,S)=\max\bigl(\nm{\Pl S(f\ol T)},\ \nm{\ol T\,\Pl Sf}\bigr),
+\]
+and $e(T,S)=0$ if $T=-\infty$ or $S=-\infty$. By (S2) this number does not change if we exchange $(f,T)$ and $(f^\sharp,S)$.
+
+\begin{proposition}[one corner]\label{p:corner}
+There is an absolute constant $C_3\ge1$ with the following property. Let $-\infty\le T'<T\le0$ and $-\infty\le S'<S\le0$, let $T$ be good for $E$, let $S$ be good for $\Sigma$, and suppose that $\delta:=\eps+e(T',S)+e(T,S')\le1$. Suppose also that one of the following conditions holds:
+\begin{enumerate}
+\item[(A)] $|E\cap(T',T)|\,|\Sigma\cap(S',S)|\le c_5$;
+\item[(B)] $T'>-\infty$, $T-T'\le16a$ and $\log\frac1\delta\ge3200\,ab$;
+\item[(C)] $S'>-\infty$, $S-S'\le16b$ and $\log\frac1\delta\ge3200\,ab$.
+\end{enumerate}
+Then $e(T,S)\le C_3\,\delta^{1/32}$.
+\end{proposition}
+
+\begin{proof}
+If $T'=-\infty$ or $S'=-\infty$, then $\ol{T'}$ or $\Pl{S'}$ is $0$. Let $u=f\one_{(T',\infty)}=f-f\ol{T'}$. Then $\nm u\le1$, and $u=0$ on $(-\infty,T')$. On $(-\infty,S)$ we have $\hat u=\hat f-(f\ol{T'})^\wedge$. So by \eqref{eq:hyp}
+\begin{equation}\label{eq:u}
+\nm{u\one_{(-\infty,T)\sm E}}\le\eps,\qquad\nm{\hat u\one_{(-\infty,S)\sm\Sigma}}\le\eps+\nm{\Pl S(f\ol{T'})}\le\delta .
+\end{equation}
+
+\emph{Case} (A). Let $E_0=E\cap(T',T)$, $\Sigma_0=\Sigma\cap(S',S)$ and $v=\Pg{S'}u$. Then $\nm v\le1$. We have $\hat v=0$ on $(-\infty,S')$ and $\hat v=\hat u$ on $(S',S)$, so $\nm{\hat v\one_{(-\infty,S)\sm\Sigma_0}}\le\delta$ by \eqref{eq:u}. Moreover
+\[
+u-v=\Pl{S'}u=\Pl{S'}f-\Pl{S'}(f\ol{T'}),\qquad\nm{\Pl{S'}(f\ol{T'})}\le\nm{\Pl S(f\ol{T'})}\le e(T',S),
+\]
+because $S'<S$. Hence
+\begin{equation}\label{eq:v}
+\nm{(u-v)\ol T}\le e(T,S')+e(T',S)\le\delta,\qquad\nm{v\one_{(-\infty,T)\sm E_0}}\le\eps+e(T,S')+e(T',S)=\delta .
+\end{equation}
+So on the left of $T$ and below $S$ the function $v$ is small outside of $E_0$ and $\Sigma_0$. The point $T$ is good for $E_0$. We move $(T,S)$ to $(0,0)$ by (S1) and apply Proposition~\ref{p:small} to $v$, $E_0$, $\Sigma_0$ and $\delta$, with $b_0=\max(|\Sigma_0|,c_5/(1+|E_0|))$ in place of $b$; note that $|E_0|\le c_5/b_0$ by (A). We get $\nm{\Pl S(v\ol T)}\le C\delta^{1/4}$. As $f\ol T=f\ol{T'}+v\ol T+(u-v)\ol T$,
+\[
+\nm{\Pl S(f\ol T)}\le e(T',S)+C\delta^{1/4}+\delta\le(C+2)\,\delta^{1/4}.
+\]
+Since $S$ is good for $\Sigma$, Lemma~\ref{l:transfer}(b) for $v=f$, with $\min(1,(C+2)\delta^{1/4})$ in place of $\eps$, gives $\nm{\ol T\,\Pl Sf}\le C'\delta^{7/64}$.
+
+\emph{Case} (B). We move $(T,S)$ to $(0,0)$. By \eqref{eq:u} we can apply Proposition~\ref{p:dense} to $u$, with $\delta$ in place of $\eps$ and $w=T-T'\le16a$; its condition is true, because $200\,bw\le3200\,ab$. So $\nm{\Pl S(u\ol T)}\le8\,\delta^{1/14}$, and $\nm{\Pl S(f\ol T)}\le e(T',S)+8\,\delta^{1/14}\le9\,\delta^{1/14}$. As in case (A), Lemma~\ref{l:transfer}(b) gives $\nm{\ol T\,\Pl Sf}\le5\,(9\,\delta^{1/14})^{7/16}\le C\delta^{1/32}$.
+
+\emph{Case} (C) is the dual of case (B).
+\end{proof}
+
+\subsection{Cutting at good points}
+
+\begin{lemma}[cut points]\label{l:cut}
+Let $E\subset\Rm$, $|E|\le a$, $a_*>0$ and $A_0\ge0$. There are $n\le1+\frac{2a}{a_*}$ and points $-\infty=T_0<T_1<\dots<T_n$ such that $T_n\in[-A_0-17a,-A_0]$, the points $T_1,\dots,T_n$ are good for $E$, and for every $i=1,\dots,n$
+\begin{enumerate}
+\item[(i)] $|E\cap(T_{i-1},T_i)|\le a_*$, \quad or
+\item[(ii)] $T_{i-1}>-\infty$ and $T_i-T_{i-1}\le16a$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\cG\subset(-\infty,0]$ be the set of the good points, and let $\varphi(x)=16\,|E\cap(-\infty,x)|-x$. This function is continuous on $(-\infty,0]$ and tends to $\infty$ for $x\to-\infty$. A point $x$ is good if and only if $\varphi(x)=\min_{x'\le x}\varphi(x')$. So $\cG$ is closed, and every point at which such a minimum is attained is good.
+
+Let $I$ be a component of the relatively open set $(-\infty,0]\sm\cG$ and let $x\in I$. The minimum of $\varphi$ over $(-\infty,x]$ is attained at a good point, which lies to the left of $I$. So $I$ has a left end point $x_I>-\infty$. It is good, and $\varphi(x_I)=\min_{x'\le x}\varphi(x')<\varphi(x)$. That is, $16\,|E\cap(x_I,x)|>x-x_I$. Hence $|I|\le16\,|E\cap I|\le16a$ for every component $I$, and $|(-\infty,0]\sm\cG|\le16a$. In particular there are good points arbitrarily far on the left, and there is a good point $T\in[-A_0-17a,-A_0]$.
+
+Let $T_0=-\infty$. Suppose that $T_{i-1}\in\cG\cup\{-\infty\}$, $T_{i-1}<T$, is already defined, and let
+\[
+Y=\{x\in\cG:\ T_{i-1}<x\le T,\ |E\cap(T_{i-1},x)|\le a_*\}.
+\]
+\emph{Small step:} if $Y\ne\emptyset$, let $T_i=\max Y$, which exists, since $\cG$ is closed. \emph{Dense step:} let $Y=\emptyset$. Then $T_{i-1}>-\infty$, and there are no good points in $(T_{i-1},T_{i-1}+s)$ for some $s>0$. So $T_{i-1}$ is the left end point of a component $I$ of $(-\infty,0]\sm\cG$. As $T$ is good, $I$ lies to the left of $T$. Let $T_i=\sup I\le T$. This point is good, $T_i-T_{i-1}\le16a$, and $|E\cap(T_{i-1},T_i)|>a_*$, because $T_i\notin Y$. The construction stops if $T_n=T$.
+
+\emph{The number of steps.} If step $i$ is small and $T_i<T$, then $|E\cap(T_{i-1},x)|>a_*$ for all good $x$ with $T_i<x\le T$, in particular for $x=T_{i+1}$. If step $i$ is dense, then $|E\cap(T_{i-1},T_i)|>a_*$. So $|E\cap(T_{i-1},T_{i+1})|>a_*$ for any two consecutive steps. We count disjoint pairs of steps and get $\frac{n-1}2\le\frac a{a_*}$. In particular the construction stops.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:C}}\label{ss:proofC}
+Let $\eps=e^{-M}$, $r=(ab/c_5)^{1/2}$, $a_*=a/r$ and $b_*=b/r$; so $a_*b_*=c_5$. Lemma~\ref{l:cut} for $(E,a,a_*,A_0)$ gives points $T_0<\dots<T_n$, and for $(\Sigma,b,b_*,B_0)$ it gives points $S_0<\dots<S_m$. Here
+\begin{equation}\label{eq:nm}
+n+m\le2+4r .
+\end{equation}
+Let $T=T_n$, $S=S_m$ and $e_{ij}=e(T_i,S_j)$. We have $e_{ij}=0$ if $i=0$ or $j=0$. For $1\le k\le n+m$ let
+\[
+\delta_k=\eps+2\max\{e_{ij}:\ i\le n,\ j\le m,\ i+j\le k\},\qquad M_k=\log\frac1{\delta_k}.
+\]
+So $\delta_1=\eps$ and $M_1=M$. Let $i,j\ge1$ and $i+j=k\ge2$. We use Proposition~\ref{p:corner} for $T'=T_{i-1}$, $T=T_i$, $S'=S_{j-1}$, $S=S_j$. The number $\delta$ there is at most $\delta_{k-1}$, because both earlier corners have the index sum $k-1$. If (i) of Lemma~\ref{l:cut} holds for $T_i$ and for $S_j$, then (A) is true, because $a_*b_*=c_5$. If (ii) holds for $T_i$, then (B) is true, and if (ii) holds for $S_j$, then (C) is true, provided that $M_{k-1}\ge3200\,ab$. Hence
+\[
+\delta_k\le\delta_{k-1}+2C_3\,\delta_{k-1}^{1/32}\le3C_3\,\delta_{k-1}^{1/32}\qquad\text{if }M_{k-1}\ge3200\,ab .
+\]
+In other words, $M_k\ge\frac1{32}M_{k-1}-\log(3C_3)$, and by induction
+\begin{equation}\label{eq:Mk}
+M_k\ge32^{-k}M-2\log(3C_3),
+\end{equation}
+as long as $M_j\ge3200\,ab$ for all $j<k$. By \eqref{eq:nm} there is an absolute constant $C_1$ with
+\[
+32^{\,n+m}\bigl(4\log(3C_3)+6400\,ab+2\bigr)\le\exp(C_1(1+\sqrt{ab})).
+\]
+Let $M\ge\exp(C_1(1+\sqrt{ab}))$. Then $2\log(3C_3)$ and $3200\,ab$ are at most $\frac12\,32^{-(n+m)}M$. By induction $M_k\ge\frac12\,32^{-(n+m)}M\ge3200\,ab$ for all $k\le n+m$, so all steps are possible, and
+\[
+M_{n+m}\ge\tfrac12\,32^{-(n+m)}M\ge M\exp(-C_1(1+\sqrt{ab}))=M'.
+\]
+Since $e(T,S)\le\delta_{n+m}\le e^{-M'}$, this proves \eqref{eq:clean}.
+
+\emph{The decomposition.} Let $g=\Pg S(f\one_{(T,\infty)})$ and $h=f-g$. Then $\hat g=0$ on $(-\infty,S)$ and $\nm g\le1$. We have $h=\Pl Sf+\Pg S(f\ol T)$, so $\nm h\le\nm{\hat f\ol S}+\nm{f\ol T}$. On $(-\infty,T)$
+\[
+g=-\Pl S(f\one_{(T,\infty)})=-\Pl Sf+\Pl S(f\ol T),
+\]
+hence $\nm{g\ol T}\le2e^{-M'}$ by \eqref{eq:clean}. \qed
+
+\subsection{Proof of Theorem~\ref{t:R}}
+We use Theorem~\ref{t:C} with $A_0=B_0=0$. It gives $T\in[-17a,0]$ and $S\in[-17b,0]$, and by Section~\ref{ss:proofC} the point $T$ is good for $E$. Let $\eps_1=e^{-M'}$; so $\eps\le\eps_1$. If $C_2$ is large in comparison with $C_1$, then $M\ge\exp(C_2(1+\sqrt{ab}))$ implies $M'\ge3200\,ab+20$.
+
+Let $v=\Pg Sf=f-\Pl Sf$. Then $\nm v\le1$, $\hat v=0$ on $(-\infty,S)$, and $\nm{v\one_{(-\infty,T)\sm E}}\le\eps+\eps_1\le2\eps_1$ by \eqref{eq:clean}. We move $T$ to $0$ and apply Lemma~\ref{l:strip} with $s=|S|\le17b$ and $\min(1,2\eps_1)$ in place of $\eps$. This gives
+\[
+\nm{P_-(v\ol T)}\le4\,e^{12\cdot17\pi ab}\,(2\eps_1)^{7/16}\le8\,e^{641\,ab}\,\eps_1^{7/16}\le8\,\eps_1^{0.23},
+\]
+because $e^{641\,ab}\le\eps_1^{-641/3200}$. Since $f\ol T=v\ol T+\ol T\,\Pl Sf$, we have $\nm{P_-(f\ol T)}\le8\,\eps_1^{0.23}+\eps_1\le9\,e^{-0.23M'}\le e^{-M''}$, if $C_2$ is large.
+
+Let $X=-T$, $h=P_+(f\ol T)\in\Hp$ and $f_1=f-h=f\one_{(T,\infty)}+P_-(f\ol T)$. Then $\nm{f_1}\le1+e^{-M''}\le2$, and the norm of $f_1$ on $(-\infty,-X)$ is at most $\nm{P_-(f\ol T)}\le e^{-M''}$. \qed
+
+\section{Uniqueness}\label{s:unique}
+
+\subsection{Rearrangements}\label{ss:rearr}
+Let $f\in L^2(\R)$, and let $f^*$ be the decreasing rearrangement of $|f|$ on $\Rm$, that is, $f^*(t)=\inf\{y>0:|\{x<0:|f(x)|>y\}|\le t\}$ for $t>0$. For $a>0$ choose $E$ with $|E|=a$ and
+\[
+\{x<0:|f(x)|>f^*(a)\}\subset E\subset\{x<0:|f(x)|\ge f^*(a)\}
+\]
+if $f^*(a)>0$, and $E=\{x<0:f(x)\ne0\}$ if $f^*(a)=0$. Then $\int_{E'}|f|^2\le\int_E|f|^2$ for all $E'\subset\Rm$ with $|E'|\le a$. So the infimum in \eqref{eq:ab} is attained, and
+\begin{equation}\label{eq:rearr}
+\alpha_f(a)=\int_a^\infty f^*(t)^2\,dt\le\int_a^\infty\Phi^2
+\end{equation}
+for every $\Phi$ that majorizes $|f|$ in distribution on $\Rm$, because then $f^*\le\Phi$ almost everywhere. The same is true for $\beta_f$ and $\hat f$.
+
+\subsection{Functions that are tiny on the far left}
+\begin{proposition}\label{p:limit}
+Let $f\in L^2(\R)$, let $T_k\to-\infty$, $S_k\to-\infty$ and $N_k>0$ be sequences with $N_k/(|T_k||S_k|)\to\infty$, and let $g_k\in L^2(\R)$ be functions with
+\[
+\hat g_k=0\ \text{ a.e.\ on }(-\infty,S_k),\qquad\nm{g_k}\le2,\qquad\nm{g_k\ol{T_k}}\le2e^{-N_k},\qquad\nm{f-g_k}\to0 .
+\]
+Then $f=0$.
+\end{proposition}
+
+\begin{proof}
+Let $y_k=1/|S_k|$ and $G_k(x)=e^{-2\pi iS_kx}g_k(x)$. Then $G_k\in\Hp$, $|G_k|=|g_k|$ on $\R$, and
+\[
+e^{2\pi iS_kx}\,G_k(x+iy_k)=\int_\R m_k(\xi)\,\hat g_k(\xi)\,e^{2\pi ix\xi}\,d\xi,\qquad m_k(\xi)=\one_{(S_k,\infty)}(\xi)\,e^{-2\pi(\xi-S_k)/|S_k|}.
+\]
+We have $0\le m_k\le1$, and $m_k(\xi)=e^{-2\pi}e^{-2\pi\xi/|S_k|}\to e^{-2\pi}$ for every $\xi$. Since $g_k\to f$ in $L^2(\R)$, the functions $e^{2\pi iS_kx}G_k(x+iy_k)$ converge to $e^{-2\pi}f$ in $L^2(\R)$. So for every $R\ge1$
+\begin{equation}\label{eq:lim}
+\int_{-R}^R|G_k(x+iy_k)|^2\,dx\longrightarrow e^{-4\pi}\int_{-R}^R|f|^2\,dx .
+\end{equation}
+Let $k$ be so large that $|T_k|\ge2R$ and $|S_k|\ge1$. Let $|x|\le R$. Then $R\le x-T_k\le\frac32|T_k|$, and the harmonic measure of $(-\infty,T_k)$ at $x+iy_k$ is
+\[
+\frac1\pi\arctan\frac{y_k}{x-T_k}\ge\frac{y_k}{2\pi(x-T_k)}\ge\frac1{3\pi|T_k||S_k|}=:\theta_k .
+\]
+We use Lemma~\ref{l:two} with $S=(-\infty,T_k)$ and $\theta=\theta_k$. By the Cauchy--Schwarz inequality and $\int_\R P_{x+iy}(t)^2\,dt=\frac1{2\pi y}$ the number $p$ there is at most $(2\pi y_k)^{-1/2}\,2e^{-N_k}\le|S_k|^{1/2}e^{-N_k}$. Let $\varrho_k(x)=P_{x+iy_k}[|G_k|]$; so $\nm{\varrho_k}\le2$ by \eqref{eq:P1}. We get
+\[
+\int_{-R}^R|G_k(x+iy_k)|^2\,dx\le4\,|S_k|^{\theta_k}e^{-2\theta_kN_k}\int_{-R}^R(1+\varrho_k^2)\,dx\le4(2R+4)\,|S_k|^{\theta_k}e^{-2\theta_kN_k}\longrightarrow0,
+\]
+because $\theta_k\log|S_k|\to0$ and $\theta_kN_k\to\infty$. By \eqref{eq:lim}, $f=0$ a.e.\ on $(-R,R)$ for every $R\ge1$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:Q}}
+Let $C_1$ be the constant of Theorem~\ref{t:C} and $c_0=\frac1{16C_1^2}$. We show \eqref{eq:Q} with $c=c_0$ for all $f$ with $\nm f=1$. This is enough, because $A_f(M)=A_g(M+\log\nm f)$ and $B_f(M)=B_g(M+\log\nm f)$ for $g=f/\nm f$; so \eqref{eq:Q} is true for all $f\ne0$ with $c=\frac12c_0$.
+
+Suppose that $\nm f=1$ and that there are $M_k\to\infty$ with $a_kb_k<c_0\log^2M_k$, where $a_k=1+A_f(M_k)$ and $b_k=1+B_f(M_k)$. By Section~\ref{ss:rearr} there are $E_k,\Sigma_k\subset\Rm$ with $|E_k|\le a_k$, $|\Sigma_k|\le b_k$ and
+\[
+\int_{\Rm\sm E_k}|f|^2\,dx\le e^{-2M_k},\qquad\int_{\Rm\sm\Sigma_k}|\hat f|^2\,d\xi\le e^{-2M_k}.
+\]
+We have $C_1\sqrt{a_kb_k}\le\frac14\log M_k$. So for large $k$
+\[
+\exp(C_1(1+\sqrt{a_kb_k}))\le e^{C_1}M_k^{1/4}\le M_k^{1/2},\qquad N_k:=M_k\exp(-C_1(1+\sqrt{a_kb_k}))\ge M_k^{1/2}.
+\]
+We apply Theorem~\ref{t:C} with $A_0=B_0=\log M_k$. It gives $T_k,S_k$ and $f=g_k+h_k$ with $\hat g_k=0$ on $(-\infty,S_k)$, $\nm{g_k}\le1$ and $\nm{g_k\ol{T_k}}\le2e^{-N_k}$. The numbers $a_k$ and $b_k$ are at least $1$, so both are at most $a_kb_k\le\log^2M_k$. Hence $\log M_k\le|T_k|,|S_k|\le18\log^2M_k$ for large $k$. So $T_k,S_k\to-\infty$, $N_k/(|T_k||S_k|)\to\infty$, and
+\[
+\nm{f-g_k}=\nm{h_k}\le\nm{f\ol{T_k}}+\nm{\hat f\ol{S_k}}\longrightarrow0 .
+\]
+By Proposition~\ref{p:limit} we have $f=0$, against $\nm f=1$. This proves Theorem~\ref{t:Q}. \qed
+
+\subsection{Proof of Theorem~\ref{t:U} and of Corollary~\ref{c:V}}
+Let $c$ be the constant of Theorem~\ref{t:Q} and $C_*=3c^{-1/2}$. Let $f$ satisfy \eqref{eq:U}, and suppose that $f\ne0$. There are $a_k,b_k\to\infty$ with $\exp(\exp(C_*\sqrt{a_kb_k}))(\alpha_f(a_k)+\beta_f(b_k))\to0$. Let $M_k=\frac12\exp(C_*\sqrt{a_kb_k})$. For large $k$ we have $\alpha_f(a_k)\le e^{-2M_k}$ and $\beta_f(b_k)\le e^{-2M_k}$, that is, $A_f(M_k)\le a_k$ and $B_f(M_k)\le b_k$. By \eqref{eq:Q}, for large $k$
+\[
+c\,\log^2M_k\le(1+a_k)(1+b_k)\le2a_kb_k .
+\]
+But $\log M_k=C_*\sqrt{a_kb_k}-\log2$, so the left side is at least $\frac12\,c\,C_*^2\,a_kb_k=\frac92\,a_kb_k$ for large $k$. This is a contradiction. So $f=0$, and Theorem~\ref{t:U} is proved. \qed
+
+Now let $\Phi$ and $\Psi$ be as in Corollary~\ref{c:V}. In case (a) let $B=B'=\eps$. Let $s>0$, $a=(s/B)^{1/p}$ and $b=(s/B')^{1/q}$. By \eqref{eq:rearr}, for large $s$,
+\[
+\alpha_f(a)\le\int_a^\infty\Phi^2\le C_f\int_a^\infty\exp(-2e^{Bt^p})\,dt\le\exp(-e^{Ba^p})\;C_f\int_a^\infty\exp(-e^{Bt^p})\,dt\le\exp(-e^s),
+\]
+and in the same way $\beta_f(b)\le\exp(-e^s)$. In case (b)
+\[
+C_*\sqrt{ab}=\vartheta s\quad\text{with}\quad\vartheta=\frac{C_*}{(B^{1/p}B'^{1/q})^{1/2}}<1,
+\]
+and in case (a) $\sqrt{ab}=(s/\eps)^{(1/p+1/q)/2}=o(s)$. So in both cases $C_*\sqrt{ab}\le\vartheta s$ for large $s$ with some $\vartheta<1$, and $\exp(\exp(C_*\sqrt{ab}))(\alpha_f(a)+\beta_f(b))\le2\exp(e^{\vartheta s}-e^s)\to0$ for $s\to\infty$. By Theorem~\ref{t:U}, $f=0$. \qed
+
+\section{Remarks and open questions}\label{s:rem}
+
+\begin{remark}[the square root is the limit of this method]
+Suppose that we cut $E$ and $\Sigma$ into pieces of measure at most $a_*$ and $b_*$, and that a step costs a constant fraction of $M$ if $a_*b_*\le c$. Then the number of steps is about $\frac a{a_*}+\frac b{b_*}\ge2\sqrt{ab/c}$, and our choice of $a_*$ and $b_*$ is the best one. Smaller pieces do not help either. If $\kappa=a_*b_*$ is small, then the multiplier $q_L$ and the functions $O_L$ in the proof of Proposition~\ref{p:small} cost only a fraction of the order $\sqrt\kappa$ of $M$, for the best period $L$. But there are $2\sqrt{ab/\kappa}$ steps, so the total loss is again $\exp(-C\sqrt{ab})$. A better bound needs a step in which the loss does not grow in proportion to $M$.
+\end{remark}
+
+\begin{remark}[examples]\label{r:examples}
+We do not know an example which shows that the exponent $2$ of $\log M$ in Theorem~\ref{t:Q} is sharp, or that the double exponential in Theorem~\ref{t:U} is necessary. In all examples that we know $(1+A_f(M))(1+B_f(M))$ is at least of the order $M$. For the Gaussian $e^{-\pi x^2}$ it is $(1+o(1))\frac M\pi$. The smallest value that we know comes from \cite{SOU}: for every $\eta>0$ there is $f\ne0$ with $\liminf_{M\to\infty}\frac1M(1+A_f(M))(1+B_f(M))\le\frac{1+\eta}{2\pi^2}$. All this agrees with a positive answer to (Q1).
+\end{remark}
+
+\begin{remark}[a lower bound for $M$ is necessary]
+If only $M\ge\frac\pi4ab$ is assumed in Theorem~\ref{t:R}, then a splitting with $M''\ge1$ need not exist; this is shown by a wave packet on the far left \cite[Remark~7.2]{OSU}. If this wave packet has a very low frequency, too, then it shows the same for Theorem~\ref{t:C}: let $a=b\ge2$, $\varrho\ge A_0+17a+1$, $\varsigma\ge B_0+17b+1$ and $f(x)=2^{1/4}e^{-\pi(x+\varrho)^2}e^{-2\pi i\varsigma x}$. Then \eqref{eq:hyp} is true with $M=\frac\pi4ab$ and intervals $E$, $\Sigma$ of length $a$, $b$ around $-\varrho$ and $-\varsigma$. But $\nm{f\one_{(T,\infty)}}$ and $\nm{\hat f\one_{(S,\infty)}}$ are at most $e^{-\pi}<0.05$ for all $T\ge-\varrho+1$ and $S\ge-\varsigma+1$, so $\nm{\Pl S(f\ol T)}\ge0.9>e^{-1}$. We do not know what happens for $M$ between $\frac\pi4ab$ and $\exp(C(1+\sqrt{ab}))$.
+\end{remark}
+
+\begin{remark}[the roles of $f$ and $\hat f$]
+Theorem~\ref{t:C} is symmetric in $f$ and $\hat f$. Theorem~\ref{t:R} for the function $\overline{\hat f}$ removes the exceptional set of $\hat f$: under the same hypotheses there is $h\in L^2(\R)$ with $h=0$ on $\Rm$ such that $\hat f-\hat h$ has norm at most $e^{-M''}$ on $(-\infty,-X)$ for some $X\le17b$.
+\end{remark}
+
+\textbf{Open questions.} We repeat that (Q1), (Q2) and (Q3) in Section~\ref{ss:known} are open, and we do not know a counterexample to any of them. A natural first step is \eqref{eq:power}: is there a number $\theta>0$ with $(1+A_f(M))(1+B_f(M))\ge M^\theta$ for every $f\ne0$ and all $M\ge M(f)$?
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+\bibitem{BD} A.~Bonami and B.~Demange, \emph{A survey on uncertainty principles related to quadratic forms}, Collect. Math. \textbf{57} (2006), Vol. Extra, 1--36.
+\bibitem{Car} L.~Carleson, \emph{Interpolations by bounded analytic functions and the corona problem}, Ann. of Math. (2) \textbf{76} (1962), no.~3, 547--559.
+\bibitem{Dem} B.~Demange, \emph{Uncertainty principles associated to non-degenerate quadratic forms}, M\'em. Soc. Math. Fr. (N.S.) \textbf{119} (2009).
+\bibitem{DKSTW} R.~G.~Douglas, S.~G.~Krantz, E.~T.~Sawyer, S.~Treil and B.~D.~Wick, \emph{A history of the corona problem}, in: The corona problem, Fields Inst. Commun. \textbf{72}, Springer, New York, 2014, 1--29.
+\bibitem{Mor} G.~W.~Morgan, \emph{A note on Fourier transforms}, J. London Math. Soc. \textbf{9} (1934), no.~3, 187--192.
+\bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl. St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717. Quoted from the author's English file of 28 December 1992, archived copy: \url{https://web.archive.org/web/20230322034253/https://users.math.msu.edu/users/fedja/Published/paper.tex}.
+\bibitem{OSM} Curated by Paata Ivanisvili, \emph{A sharp one-sided Morgan theorem with one condition in distribution}, companion paper, 2026.
+\bibitem{OSU} Curated by Paata Ivanisvili, \emph{A one-sided uncertainty principle for decay in distribution}, companion paper, 2026.
+\bibitem{Ros} M.~Rosenblum, \emph{A corona theorem for countably many functions}, Integral Equations Operator Theory \textbf{3} (1980), no.~1, 125--137.
+\bibitem{SHARP} Curated by Paata Ivanisvili, \emph{The logarithm in Nazarov's semi-one-sided uniqueness theorem is superfluous}, companion paper, 2026.
+\bibitem{SOU} Curated by Paata Ivanisvili, \emph{Sharp constants in one-sided uncertainty principles}, companion paper, 2026.
+\bibitem{Tol} V.~A.~Tolokonnikov, \emph{Estimates in the Carleson corona theorem, ideals of the algebra $H^\infty$, a problem of Sz.-Nagy}, Zap. Nauchn. Sem. LOMI \textbf{113} (1981), 178--198 (Russian); English transl. J. Soviet Math. \textbf{22} (1983), no.~6, 1814--1828.
+\bibitem{TW} S.~Treil and B.~D.~Wick, \emph{Corona solutions depending smoothly on corona data}, in: The corona problem, Fields Inst. Commun. \textbf{72}, Springer, New York, 2014, 201--209; arXiv:1208.3410.
+\bibitem{Tre} T.~T.~Trent, \emph{A new estimate for the vector valued corona problem}, J. Funct. Anal. \textbf{189} (2002), no.~1, 267--282.
+\end{thebibliography}
+
+\end{document}
