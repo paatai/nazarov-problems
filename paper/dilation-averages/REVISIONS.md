@@ -304,3 +304,36 @@ New:
 ```latex
 Bobkov and Nazarov write about the converse \cite[p.~55]{BN}:
 ```
+
+## Dated note, 30 December 2026, 12:29 PT (version number and status unchanged)
+
+N104 is solved since 12:21 PT by another derivation (`paper/dilation-homogeneous`, draft; `targets/dilation-self-improvement-3/AUDIT.md`). `main.tex` md5 d2a76f32417efb8b401da906b80b5128, before 691c51791f90a7be132b7172d0b471b6. No theorem, no proof and no number of a statement changed; one reference is new. The new sentences were not read by the paper auditors.
+
+**Section 6, first paragraph.** Old:
+
+```latex
+it depends on the presentation from which step the exponent comes.
+```
+
+New:
+
+```latex
+it depends on the presentation from which step the exponent comes.
+
+\emph{Note added on 30~December 2026:} this question is answered in part: \eqref{eq:df}, used for half-space cuts of convex bodies in all higher dimensions and not for sets made from $A$, gives the Brunn--Minkowski inequality for convex bodies, with the exponent $1/n$ by a change of scale, and from it \eqref{eq:sharp}, and no other inequality is used \cite[Theorem~1.1]{Hom}. But the last step is still the known decomposition into segments, a derivation without it is not known, and for the volume alone the Brunn--Minkowski inequality can be quoted in place of \eqref{eq:df}.
+```
+
+**References, new entry [Hom].** Old:
+
+```latex
+\bibitem[KLS]{KLS}
+```
+
+New:
+
+```latex
+\bibitem[Hom]{Hom} Curated by Paata Ivanisvili, \emph{The sharp dilation inequality from the dimension-free one: homogeneous measures and a converse}, companion preprint (draft), 2026.
+
+\bibitem[KLS]{KLS}
+```
+

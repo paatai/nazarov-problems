@@ -27,3 +27,47 @@ no over/underfull boxes; 21 pp.; metadata unchanged.
 |---|---|---|
 | Audit 2 re-review (required) | abstract | "for $\kappa>0$, answer it negatively" → "for $0<\kappa<1$, answer it negatively" (at κ = 1 a certificate reaches (BG), Remark 7.8(a); narrows audit 1's optional O2 text) |
 
+## Dated note, 30 December 2026, 12:29 PT (version number and status unchanged)
+
+N104 is solved since 12:21 PT by another derivation (`paper/dilation-homogeneous`, draft; `targets/dilation-self-improvement-3/AUDIT.md`). `main.tex` md5 9ab17b2793531a05fcf76f7ec760a9e2, before 838774cf64ebb7af4cbdac877506632a. No theorem, no proof and no number of a statement changed; one reference is new. The new sentences were not read by the paper auditors.
+
+**End of Section 1.5.** Old:
+
+```latex
+such as the mechanisms listed here.
+```
+
+New:
+
+```latex
+such as the mechanisms listed here.
+
+\emph{Note added on 30~December 2026:} the first part of Question~\ref{q:main} has a positive answer: (1.3) follows, for all $n$, $K$ and $A$, from (1.1) in all dimensions, used only for half-space cuts of auxiliary convex bodies, where it gives the Brunn--Minkowski inequality \cite[Theorem~1.1]{Hom}. This derivation lies outside of the classes above (it uses a change of scale for the auxiliary bodies and then localization, as in (v)); it does not apply (1.1) to sets made from $A$, and it does not treat \eqref{Kk} for general $\kappa$.
+```
+
+**Section 10, problem (4).** Old:
+
+```latex
+that uses one of the mechanisms of Section~\ref{ssec:not-excluded}? A concrete test
+```
+
+New:
+
+```latex
+that uses one of the mechanisms of Section~\ref{ssec:not-excluded}? (Yes, see the note at the end of that section.) A concrete test
+```
+
+**References, new entry [Hom].** Old:
+
+```latex
+\bibitem[Kla]{Kla}
+```
+
+New:
+
+```latex
+\bibitem[Hom]{Hom} Curated by Paata Ivanisvili, \emph{The sharp dilation inequality from the dimension-free one: homogeneous measures and a converse}, companion preprint (draft), 2026.
+
+\bibitem[Kla]{Kla}
+```
+

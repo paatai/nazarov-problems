@@ -57,3 +57,35 @@ No theorem, proof or constant changed. There are no optional additions.
 | Proof of Proposition 7.3, (P) without (M) | the last step: a line on which P is not constant is mapped onto a line | C4 | - | A1 |
 | Remark 7.4 | C = 1 - delta, with the reason; "for cores of almost full measure" | C3 | O2 | A1 |
 
+## Dated note, 30 December 2026, 12:29 PT (version number and status unchanged)
+
+N104 is solved since 12:21 PT by another derivation (`paper/dilation-homogeneous`, draft; `targets/dilation-self-improvement-3/AUDIT.md`). `main.tex` md5 f0fae4c4085b9a741f6abfdee80519ef, before 245b622e1932af6b1fb7d9856a2ac65b. No theorem, no proof and no number of a statement changed; one reference is new. The new sentences were not read by the paper auditors.
+
+**End of Section 1.4.** Old:
+
+```latex
+Our results say nothing about arguments that use such relations.
+```
+
+New:
+
+```latex
+Our results say nothing about arguments that use such relations.
+
+\emph{Note added on 30~December 2026:} the question on a direct derivation is answered in part: \eqref{eq:df}, used for half-space cuts of other convex bodies in all higher dimensions, gives the Brunn--Minkowski inequality for convex bodies, with the exponent $1/n$ by a change of scale, and from it \eqref{eq:sharp} for all $n$, and no other inequality is used \cite[Theorem~1.1]{Hom}. But \eqref{eq:df} is not applied to sets made from $A$, and the last step is the known reduction to segments; so a derivation that does not repeat a known proof of \eqref{eq:sharp} is still not known.
+```
+
+**References, new entry [Hom].** Old:
+
+```latex
+\bibitem[Kec]{Kec}
+```
+
+New:
+
+```latex
+\bibitem[Hom]{Hom} Curated by Paata Ivanisvili, \emph{The sharp dilation inequality from the dimension-free one: homogeneous measures and a converse}, companion preprint (draft), 2026.
+
+\bibitem[Kec]{Kec}
+```
+
