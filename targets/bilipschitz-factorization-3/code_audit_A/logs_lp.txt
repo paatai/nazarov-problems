@@ -1,0 +1,76 @@
+Curated by Paata Ivanisvili
+
+Logs of the programs of the audit of N082 (constructor A).
+
+--- lp_random
+nodes 432 h 0.08333333333333333
+random deg 3 max 0.0617 mean 0.0295 11.2
+random deg 5 max 0.0703 mean 0.0248 23.5
+random deg 8 max 0.0511 mean 0.0296 36.2
+random deg 12 max 0.0623 mean nan 44.8
+
+--- lp_ring
+nodes 592 h 0.07142857142857142
+ring N=2 max over phases and constants of worst C: 0.0386 16.3
+ring N=3 max over phases and constants of worst C: 0.0265 34.8
+ring N=4 max over phases and constants of worst C: 0.0190 54.6
+ring N=6 max over phases and constants of worst C: 0.0146 75.3
+ring N=8 max over phases and constants of worst C: 0.0135 101.1
+ring N=10 max over phases and constants of worst C: 0.0128 126.2
+
+--- lp_climb
+nodes 300 h 0.1
+climb deg 4 start 0 C=0.0492 |c|/max [1.    0.42  0.844 0.622 0.616] 26.0
+climb deg 4 start 1 C=0.0764 |c|/max [1.    0.125 0.181 0.112 0.117] 46.3
+climb deg 4 start 2 C=0.0774 |c|/max [1.    0.062 0.018 0.162 0.248] 65.9
+climb deg 8 start 0 C=0.0707 |c|/max [1.    0.1   0.05  0.271 0.191 0.335 0.316 0.369 0.498] 88.9
+climb deg 8 start 1 C=0.0558 |c|/max [1.    0.488 0.171 0.225 0.499 0.087 0.712 0.658 0.534] 113.1
+climb deg 8 start 2 C=0.0733 |c|/max [1.    0.068 0.122 0.145 0.082 0.214 0.379 0.118 0.308] 135.4
+
+--- lp_control
+nodes 300
+deg 2 (A4) problem, psi=0: C=0.322  Theorem 2 problem for the same F: C=0.0283 35.3
+deg 4 (A4) problem, psi=0: C=0.227  Theorem 2 problem for the same F: C=0.0287 71.4
+deg 8 (A4) problem, psi=0: C=0.200  Theorem 2 problem for the same F: C=0.0510 108.4
+
+--- lp_control30
+nodes 680
+deg 2 (A4) problem, psi=0: C=0.375  Theorem 2 problem for the same F: C=0.0360 75.1
+deg 4 (A4) problem, psi=0: C=0.233  Theorem 2 problem for the same F: C=0.0508 176.7
+deg 8 (A4) problem, psi=0: C=0.215  Theorem 2 problem for the same F: C=0.0251 292.8
+
+--- lp_lac_1
+nodes 3168
+F=1: 0.1201
+exp-lacunary amp 1.2 const -0.20  C=nan 6.3
+lacunary sum  C=0.0574 19.0
+exp-lacunary amp 1.2 const 0.05  C=nan 20.3
+lacunary sum  C=0.0341 36.3
+exp-lacunary amp 0.7 const -0.20  C=0.0360 49.6
+lacunary sum  C=0.0376 69.2
+
+--- lp_lac_2
+nodes 3168
+F=1: 0.1201
+exp-lacunary amp 1.8 const 0.05  C=0.0232 14.9
+lacunary sum  C=0.0412 23.2
+exp-lacunary amp 0.7 const 0.50  C=0.0502 37.1
+lacunary sum  C=0.0690 49.0
+exp-lacunary amp 1.8 const 0.50  C=0.0451 64.7
+lacunary sum  C=0.0659 78.2
+
+--- lp_failed_cases (runs with a solver failure, repeated)
+random deg 12, no. 0 [(np.float64(0.0076), 'highs-ipm'), (np.float64(0.008), 'highs-ipm')] 0.9
+random deg 12, no. 1 [(np.float64(0.0106), 'highs-ipm'), (np.float64(0.0108), 'highs-ipm')] 1.9
+random deg 12, no. 2 [(np.float64(0.0256), 'highs-ipm'), (np.float64(0.0256), 'highs-ipm')] 2.5
+random deg 12, no. 3 [(np.float64(0.0371), 'highs-ipm'), (np.float64(0.0371), 'highs-ipm')] 3.3
+random deg 12, no. 4 [(np.float64(0.0623), 'highs-ipm'), (np.float64(0.0623), 'highs-ipm')] 4.0
+random deg 12, no. 5 [(np.float64(0.0313), 'highs-ipm'), (np.float64(0.0314), 'highs-ipm')] 4.9
+random deg 12, no. 6 [(np.float64(0.0101), 'highs-ipm'), (np.float64(0.0102), 'highs-ipm')] 5.9
+random deg 12, no. 7 [(np.float64(0.0177), 'highs-ipm'), (np.float64(0.0178), 'highs-ipm')] 6.7
+random deg 12, no. 8 [(np.float64(0.0382), 'highs-ipm'), (np.float64(0.0382), 'highs-ipm')] 7.4
+random deg 12, no. 9 [(np.float64(0.0402), 'highs-ipm'), (np.float64(0.0402), 'highs-ipm')] 8.0
+random deg 12, no. 10 [(np.float64(0.0272), 'highs-ipm'), (np.float64(0.0274), 'highs-ipm')] 8.8
+random deg 12, no. 11 [(np.float64(0.0135), 'highs-ipm'), (np.float64(0.0136), 'highs-ipm')] 9.6
+lacunary seed 1 case 0 amp 1.2 const -0.2 [(np.float64(0.0312), 'highs-ipm'), (np.float64(0.0319), 'highs-ipm')] 14.7
+lacunary seed 1 case 2 amp 1.2 const 0.05 [(np.float64(0.026), 'highs-ipm'), (np.float64(0.0268), 'highs-ipm')] 18.9

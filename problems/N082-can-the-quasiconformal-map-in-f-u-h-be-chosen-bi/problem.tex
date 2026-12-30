@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection, problem N082 (catalog id P034-Q2).
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
 %   verified (passed hostile audit and blind reconstruction)
@@ -32,10 +33,15 @@
 \noindent\textbf{Area:} Nodal sets, eigenfunctions and unique continuation.\\
 \textbf{Source:} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},
 Amer.\ J.\ Math.\ \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412, DOI~10.1353/\allowbreak ajm.2005.0030.
-Section~7.1 ``Quasi-conformal or $C^1$-smooth?'' (p.~30 of the arXiv v2 PDF). Theorem and lemma numbers follow arXiv
-v2.\\
+Section~7.1 ``Quasi-conformal or $C^1$-smooth?'' (p.~30 of the arXiv v2 PDF, p.~31 of v1). Theorem and lemma numbers follow arXiv v2.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial. \textbf{No, if the positive solution $\varphi$ is given before $F$.} This is the situation of \cite[Lemma~3.4]{NPS}, where $\varphi$ is the function of \cite[Lemma~3.3]{NPS}, constructed from $q$ alone: if $q\not\equiv0$ in $\frac12\mathbb D$, then for every $L<\infty$ there is a solution $F$ such that no homeomorphism $h$ with $F=\varphi\,(U\circ h)$, $U$ harmonic, is $L$-bi-Lipschitz on $\frac12\mathbb D$. So for this $\varphi$ no choice of $h$ satisfies $\|dh\|,\|dh^{-1}\|\le C(\|q\|)$. Moreover, for every $L$ finitely many $F$ exclude every $\varphi$. \textbf{Not answered:} $\varphi$ chosen after $F$ (one $F$ against all $\varphi$, with an arbitrary constant $L$; this is the restatement below), and one-sided bounds. New as far as we can tell. Earlier results (the map of \cite{NPS} is not uniformly Lipschitz, also in the one-sided form; the structure of all admissible maps; a residue formula) are in Part~B of Section~\ref{sec:our}; the paper is on Part~B only. The factor $\sqrt{\log\log\lambda}$, the motivation for the question, has been removed in another way (problem N081).
+\textbf{Our progress:} \textbf{solved --- yes, the map can be chosen $C^1$ with controlled differential} (verified: passed hostile audit and blind
+reconstruction; two written proofs, each with its own audit, and a third proof found by the blind reader). There are absolute constants $\varepsilon_0$ and $C$ such that for every real $q$ with $\|q\|\le\varepsilon_0$ and every solution $F\not\equiv0$
+one can write $F=\varphi\cdot(U\circ h)$ with $U$ harmonic in $\mathbb D$, a $C^1$ diffeomorphism $h$ of $\mathbb D$ onto $\mathbb D$, $h(0)=0$, and a positive function $\varphi$, where
+$\|dh\|,\|dh^{-1}\|\le1+C\|q\|$ and $|\varphi-1|\le C\|q\|$. Here $\varphi$ is chosen after $F$, and it is a positive function, as in the printed question; in general it does not solve the
+equation. \emph{Another version:} earlier this sheet asked in addition that $\varphi$ is a positive \emph{solution} of the same equation. For this version there are only partial, negative results
+(verified: passed hostile audit and blind reconstruction); it stays open. See Section~\ref{sec:our}. The factor $\sqrt{\log\log\lambda}$, the motivation for the question, had been removed
+before in another way (problem N081).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -54,30 +60,28 @@ refined estimates would be sharp in view of Theorem~1.5.
 \end{quote}
 \hfill --- \cite[\S7.1, p.~30]{NPS}
 
-\noindent Here Theorem~1.4 is the local asymmetry bound $\operatorname{Area}(\{f_\lambda>0\}\cap
+\noindent In the first arXiv version (25~February 2004, p.~31) the same passage reads: ``for any solution $F$ to the Schr\"odinger equation $\Delta F+qF=0$ in the disc $\mathbb D$ with smooth small potential $q$,
+$\|q\|\le\epsilon$, there exist a harmonic function $U\colon\mathbb D\to\R$, a positive function $\varphi$, $0<C^{-1}(\epsilon)\le\varphi\le C(\epsilon)$, and a quasi-conformal homeomorphism $h$ of $\mathbb D$ such that
+$F=\varphi\cdot(U\circ h)$. It remains unclear to us whether $h$ can be chosen to be $C^1$-smooth with controlled differential: $\|dh\|,\|dh^{-1}\|\le C(\epsilon)$.''
+
+\noindent Here $\|q\|=\max_{\mathbb D}|q|<\varepsilon_0$ with a small absolute constant $\varepsilon_0$ \cite[\S3]{NPS}. Theorem~1.4 is the local asymmetry bound $\operatorname{Area}(\{f_\lambda>0\}\cap
 D)/\operatorname{Area}(D)\ge a/(\log\lambda\sqrt{\log\log\lambda})$ for Laplace eigenfunctions on smooth surfaces,
 Theorem~3.2 its Schr\"odinger version, and Theorem~1.5 the sharpness example on $\mathbb S^2$ (see problem N081).
 
-\subsection*{Precise restatement}
-Let $\mathbb D$ be the unit disc, $q$ smooth on $\overline{\mathbb D}$ with $\|q\|:=\max_{\mathbb D}|q|<\varepsilon_0$
-($\varepsilon_0$ a small absolute constant), and let $F\not\equiv0$ solve $\Delta F+qF=0$ in $\mathbb D$. By Lemma~3.3
-of \cite{NPS} the equation has a positive solution $\varphi$ with $1-c_1\|q\|\le\varphi\le1$; by Lemma~3.4,
-$F=\varphi\cdot(U\circ h)$ with $U\colon\mathbb D\to\R$ harmonic and $h\colon\mathbb D\to\mathbb D$ a $K$-quasiconformal
-homeomorphism, $h(0)=0$, $K\le1+c_2\|q\|$.
-\begin{question*}
-Can one always choose such a factorization $F=\varphi\cdot(U\circ h)$ (with $\varphi>0$ solving the same equation and $U$
-harmonic) so that $h$ is a $C^1$ (or bi-Lipschitz) homeomorphism of $\mathbb D$ with
-\[
-\|dh\|_{L^\infty(\mathbb D)},\ \|dh^{-1}\|_{L^\infty(\mathbb D)}\ \le\ C(\|q\|),
-\]
-where $C(\cdot)$ does not depend on $F$?
+\subsection*{What is asked}
+\begin{question*}[the printed question]
+Let $q$ be real and smooth on $\overline{\mathbb D}$ with $\|q\|<\varepsilon_0$, and let $F\not\equiv0$ solve $\Delta F+qF=0$ in $\mathbb D$. Are there a harmonic function $U$ in $\mathbb D$, a positive function $\varphi$ with
+$C^{-1}\le\varphi\le C$, and a $C^1$ (or Lipschitz) homeomorphism $h$ of $\mathbb D$ such that $F=\varphi\cdot(U\circ h)$ and $\|dh\|,\|dh^{-1}\|\le C$ in $\mathbb D$, where $C=C(\|q\|)$ does not depend on $F$?
 \end{question*}
-\noindent\emph{Order of the choices.} In this restatement $\varphi$ may depend on $F$. In \cite[Lemma~3.4]{NPS} it does not: there $\varphi$ is the function of \cite[Lemma~3.3]{NPS}, which is constructed from $q$ alone. The text quoted
-above recalls the lemma with ``a positive function $\varphi$'' after ``for any solution $F$''. The two versions must be distinguished: for $\varphi$ given before $F$ the answer is no, for $\varphi$ chosen after $F$ the question is open; see
-Section~\ref{sec:our}.
-The first arXiv version of \cite{NPS} (25~February 2004, p.~31) is more explicit. There the lemma is recalled for $\|q\|\le\epsilon$ with ``a positive function $\varphi$, $0<C^{-1}(\epsilon)\le\varphi\le C(\epsilon)$'', again after ``for any solution $F$'', and the
-question is asked with $\|dh\|,\|dh^{-1}\|\le C(\epsilon)$. So positivity and two-sided bounds are the only properties of $\varphi$ that are named. The restatement requires in addition that $\varphi$ solves the equation. A positive answer to it, with two-sided bounds for $\varphi$, would
-answer the question of the source; one $F$ against all positive \emph{solutions} $\varphi$ would not yet do so.
+\noindent The order of the choices is that of the text: first $q$ and $F$, then $U$, $\varphi$ and $h$. Positivity of $\varphi$ and, in the first version, the two-sided bounds are the only properties of $\varphi$ that are named.
+
+\medskip\noindent\emph{The earlier restatement on this sheet.} Until 29~December 2026 this sheet required in addition that $\varphi$ solves the same equation, $\Delta\varphi+q\varphi=0$. This condition is not in the printed question; it was suggested by
+\cite[Lemmas~3.3 and~3.4]{NPS}, where $\varphi$ is a positive solution with $1-c_1\|q\|\le\varphi\le1$ that is constructed from $q$ alone, before $F$. Three versions must be kept apart:
+\begin{itemize}
+\item[(P)] $\varphi$ is a positive function with two-sided bounds, chosen after $F$: the printed question. The answer is \textbf{yes} (Theorem~P below).
+\item[(S)] $\varphi$ is a positive \emph{solution} of the same equation, chosen after $F$: the earlier restatement. \textbf{Open}; constants $1+c\|q\|\log(1/\|q\|)$ are excluded, and there are further negative results (Part~A below).
+\item[(S$_0$)] $\varphi$ is a positive solution that is given before $F$, for example the function of \cite[Lemma~3.3]{NPS}. The answer is \textbf{no}, for every constant (Theorem~A1 below), also for each of the two one-sided bounds (Theorem~A5).
+\end{itemize}
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -111,6 +115,8 @@ check of 6~December 2026, repeated on 22~December 2026: the works citing \cite{N
 $K$-quasiconformal factorization with $K\le1+c\|q\|$, for example the Landis-conjecture paper of
 Logunov--Malinnikova--Nadirashvili--Nazarov \cite{LMNN25} and the review \cite{LM19}.
 \item \emph{Bi-Lipschitz equivalence is a real restriction in general.} Henry and Parusi\'nski \cite{HePa03,HePa04} showed that the relation $f=g\circ h$, $h$ bi-Lipschitz, between germs of real analytic functions has continuous moduli; for instance, the germs $x^3-3txy^4+y^6$, $t>0$, are pairwise not related. We found no statement of this kind for harmonic functions.
+\item \emph{Large potentials.} For real solutions of $\Delta u=Vu$ in the plane with $|V|\le M$, $M$ large, the largest order of vanishing is comparable to $\sqrt{M\log M}$ (Kukavica and Xu \cite{KX26}, unrefereed preprint, November 2026); the upper bound comes from
+the quasiconformal factorization in \cite{LMNN25}. This does not concern small potentials or the regularity of $h$.
 \item \emph{Most recent confirmation of openness}: no explicit 2023--2026 statement was found. Indirect evidence:
 Muirhead--Wigman (arXiv:2604.22567 v2, May 2026) \cite{MW26} still state the $\sqrt{\log\log\lambda}$ gap in the local
 asymmetry bound, which a positive answer would close.
@@ -121,11 +127,85 @@ differential) would not by itself decide N081.
 \end{itemize}
 
 \section{Our progress}\label{sec:our}
-\noindent verified (passed hostile audit and blind reconstruction) --- partial. Part~A: the factorization with a positive solution $\varphi$ that is given before $F$ cannot be made bi-Lipschitz with a constant independent of $F$. Whether this is
-possible if $\varphi$ may be chosen after $F$ is open. Part~B contains the earlier results.
+\subsection*{P. The printed question: yes}
+\begin{theorem*}[P]
+There are absolute constants $\varepsilon_0>0$ and $C$ with the following property. Let $q\in L^\infty(\mathbb D)$ be real, $\|q\|\le\varepsilon_0$, and let $F\not\equiv0$ be a real solution of $\Delta F+qF=0$ in $\mathbb D$.
+Then there are a harmonic function $U\colon\mathbb D\to\R$, a $C^1$ diffeomorphism $h$ of $\mathbb D$ onto $\mathbb D$ with $h(0)=0$, and a continuous function $\varphi\colon\mathbb D\to(0,\infty)$ such that
+\[
+F=\varphi\cdot(U\circ h),\qquad \|dh-I\|\le C\|q\|,\qquad|\varphi-1|\le C\|q\|\qquad\text{in }\mathbb D .
+\]
+In particular $\|dh\|,\|dh^{-1}\|\le1+C'\|q\|$, and $h$ is $(1+C'\|q\|)$-bi-Lipschitz.
+\end{theorem*}
 
-\subsection*{A. A positive solution given before $F$}
-A map $h$ is $L$-bi-Lipschitz on $E$ if $L^{-1}|z_1-z_2|\le|h(z_1)-h(z_2)|\le L|z_1-z_2|$ for $z_1,z_2\in E$. All solutions are real, and $q\in C^\infty(\overline{\mathbb D})$ is real; $\|q\|$ need not be small.
+\noindent\textbf{Comparison with the printed text.}
+
+\smallskip
+\noindent{\small\begin{tabular}{p{0.47\textwidth}p{0.47\textwidth}}
+\hline
+\cite[\S7.1]{NPS}, versions 1 and 2 & Theorem P\\
+\hline
+``for any solution $F$ to the Schr\"odinger equation $\Delta F+qF=0$ in the disc'' & every real solution $F\not\equiv0$; no condition on growth or zeros\\
+``small smooth potential $q$'' & $q\in L^\infty$ real, $\|q\|\le\varepsilon_0$; smooth $q$ is included\\
+``a harmonic function $U\colon\mathbb D\to\mathbb R$'' & the same\\
+``a positive function $\varphi$''; v1: ``$0<C^{-1}(\epsilon)\le\varphi\le C(\epsilon)$'' & $\varphi$ continuous, $|\varphi-1|\le C\|q\|$; chosen after $F$, not a solution in general\\
+``a quasi-conformal homeomorphism $h$ of $\mathbb D$'' & $h$ maps $\mathbb D$ onto $\mathbb D$, $h(0)=0$, dilatation $\le1+C\|q\|$\\
+``$C^1$-smooth (or Lipschitz)''; v1: ``$C^1$-smooth'' & $h$ is a $C^1$ diffeomorphism\\
+``$\|dh\|,\|dh^{-1}\|\le C(\|q\|)$''; v1: $C(\epsilon)$ & $\|dh\|,\|dh^{-1}\|\le1+C'\|q\|$\\
+\hline
+\end{tabular}}
+
+\smallskip\noindent So the question is answered as it is printed, in both versions and for the stronger alternative $C^1$. The journal version was not available to us; the last arXiv version is quoted.
+
+\medskip\noindent\textbf{Outline of the first proof} (cells and harmonic measure). Write $f=2\partial_zF$ and let $Z$ be the set where $F=0$ and $\nabla F=0$; $Z$ is discrete.
+
+\emph{Step 1: an exact equation.} Let $h$ be quasiconformal with Beltrami coefficient $\mu$, $h_{\bar z}=\mu h_z$, let $G=(1+\psi)F$ with a real function $\psi$, and $p=2\partial_zG$. Then $G\circ h^{-1}$ is harmonic if and only if
+$\Delta G=4\operatorname{Re}\partial_z\frac{\mu p-|\mu|^2\bar p}{1-|\mu|^2}$. Since $\Delta F=-qF$, this is
+\begin{equation}\label{eq:sheet}
+\Delta(\psi F)-4\operatorname{Re}\partial_z(\mu f)=qF+4\operatorname{Re}\partial_z\mathcal N(\psi,\mu),
+\end{equation}
+where every term of $\mathcal N$ is at least quadratic in $(\mu,\psi,\nabla\psi)$. If $(\psi,\mu)$ is a small solution, then $U=G\circ h^{-1}$ is harmonic and $F=\varphi\cdot(U\circ h)$ with $\varphi=1/(1+\psi)$.
+
+\emph{Step 2: cells.} A disc $D(w,\rho)$ is simple if $\sup_{D(w,2\rho)}|F|\le4(|F(w)|+\rho|\nabla F(w)|)$. The largest simple scale, made Lipschitz, gives a covering of $\mathbb D\setminus Z$ by discs $D_x=D(z_x,d_x)$ of slowly varying
+size, $d_x\le10^{-7}(1-|z_x|)$. In $2D_x$ either $|F|\ge cS_x$ or $|\nabla F|\ge cS_x/d_x$, where $S_x=\sup_{D_x}|F|$; and if $D(z_x,CMd_x)\subset\mathbb D$, then $|F|\ge MS_x$ somewhere in this disc.
+
+\emph{Step 3: the norm.} Let $e_x$ be the scaled $C^{1,1/2}\times C^{1/2}$ norm of $(\psi,\mu)$ on $D_x$, and
+\[
+\|(\psi,\mu)\|=\sup_{z\in\mathbb C}\sum_xe_x\Phi_x(z),\qquad\Phi_x(z)=\Bigl(\frac{d_x}{d_x+|z-z_x|}\Bigr)^{1/6}.
+\]
+Sources $\rho=\sum_x\rho_x$ on the right side of \eqref{eq:sheet} are measured in the same way, with $e_x=d_x^2\sup|\rho_x|/S_x$ for bounded $\rho_x$. In this norm products of small functions are admissible again. The kernel of the Beurling transform decays like
+$|z|^{-2}$, faster than $\Phi_x$; so the transform of $\mu$ is bounded by the norm of $\mu$, and the map $h$ with coefficient $\mu$ satisfies $\|dh-I\|\le C\|\mu\|$. This is the point where a bound for $|\mu|$ alone is not sufficient.
+
+\emph{Step 4: the linear problem.} It is enough to replace a source in one cell $Q$, with a pair $(\psi,\mu)$ supported near $Q$ and of norm $\le C$, by sources in other cells whose total weighted strength is at most half of the old one, at every point $z$. Let $T$ be the union of the cells near $Q$ that
+have height $<\Lambda S_Q$, size $>rd_Q$ and distance $<Rd_Q$ from $Q$. (1) If $F$ is almost constant in $T$, let $G$ be Green's potential of the source in $T$, cut off near $\partial T$, and $\psi=G/F$, $\mu=0$. The new sources are bounded by the harmonic measure of $T$, seen from $Q$.
+(2) Otherwise $|\nabla F|$ is bounded below on a connected network of small discs that meets all cells of $T$; this follows by compactness from the case of harmonic functions if $\|q\|$ is small. Then the source can be transported with $\mu$ (Bogovskii's operator) to the cells $y$ at $\partial T$; the cell $y$
+gets a part proportional to its harmonic measure times $S_y$. In both cases the strength decreases for the following reason. Let $\varphi_0$ be a positive solution close to $1$ and $u=F/\varphi_0$. By the maximum principle for $u$ the set
+$K=\{|u|\ge1.2\Lambda S_Q\}\cup(\mathbb C\setminus\mathbb D)$ is connected; it does not meet $T$, and by Step~2 its distance from $Q$ is at most $C\Lambda d_Q$. So by
+Beurling's projection theorem Brownian motion started in $Q$ leaves $T$ at a distance $\rho d_Q$ with probability at most $C(\Lambda/\rho)^{1/2}$: far cells get little. Cells with large $S_y$ have small relative strength, and small cells have a small factor $\Phi_y$. The parameters are chosen in the order $\Lambda$, $R$, $r$.
+
+\emph{Step 5: the nonlinear problem} is solved by Banach's fixed point theorem in the norm of Step~3; the solution satisfies $\|(\psi,\mu)\|\le C\|q\|$. Near a point $z_0\in Z$ the size $d_x$ is at least $c|z_x-z_0|$. So the part of the sum in Step~3 that comes from the cells near $z_0$ tends to $0$; hence $\psi,\mu\to0$ at
+$z_0$, $dh$ is continuous there, and $U$ extends harmonically. \hfill$\square$
+
+\smallskip\noindent\textbf{The second proof} solves the linear problem in a similar way (sources are moved to the boundary of a region with weights given by harmonic measure, and weights $\Phi_x$ with an exponent below $\frac14$), with $\psi$ and a displacement field $V$, $V_{\bar z}=\mu$, as unknowns. Instead of a fixed point argument it uses a path:
+$q$ is switched off, $q_t=(1-t)q$, and $h$ is the composition of the flows of the fields $V_t$. It gives $h\in C^{1,\alpha}(\overline{\mathbb D})$ with an absolute $\alpha>0$.
+
+\smallskip\noindent\textbf{A third, much shorter proof} was found by the reader who reconstructs the statement without knowing the proofs. In every nodal domain $\Omega$ of $F$ one uses a factor $1+\psi$ with $\psi=0$ on $\partial\Omega$; it solves a linear equation, and the power $R^{1/8}$ of the conformal radius $R$ of $\Omega$ is
+a barrier, since $\Delta(R^{1/8})\le-\frac14R^{1/8-2}$. Then $\mu$ is H\"older continuous and vanishes on the nodal set. The complete text is the blind reconstruction (\texttt{targets/\allowbreak bilipschitz-factorization-literal/\allowbreak blind\_reconstruction\_C.md}).
+
+\smallskip\noindent\textbf{The application named in the source.} Let $F(0)=0$. Then $U(0)=0$, $\{F>0\}=h^{-1}(\{U>0\})$, and the Jacobian of $h^{-1}$ is close to $1$. So the area estimate for harmonic functions \cite[Theorem~2.2]{NPS} gives
+$\operatorname{Area}\{F>0\}\ge c/\log\beta^*(F)$, that is \cite[Theorem~3.2]{NPS} without the factor $\sqrt{\log\log\beta^*(F)}$, and \cite[\S5]{NPS} then gives Theorem~1.4 with $a/\log\lambda$, as the source says. (This estimate had been proved before by another method; see problem N081.)
+Moreover, the nodal set of $F$ is the image of the nodal set of a harmonic function in $\mathbb D$ under a $C^1$ diffeomorphism that is $C^1$-close to the identity.
+
+\smallskip\noindent\textbf{How it was checked.} The first and the second proof were written separately, and each was read line by line by a separate hostile reader, who derived every step again, tried to refute the theorem (explicit examples, linear programs for the linearized problem) and found no gap. The integrator read
+the first proof once more. The two proofs are not independent in every respect: the first one was written after reading a working plan of the second one for the linear problem (Step~4). The exact equation, the norm, the fixed point argument and the construction of $h$ in the first proof are its own. The blind reconstruction (by a reader who knew only the statement) was finished on 29~December 2026; it gave the third proof. The constants of the first two proofs are absolute but not explicit, because one step uses compactness.
+
+\smallskip\noindent\textbf{Credits for Theorem~P.} The question and the factorization with a quasiconformal $h$ are from \cite{NPS}; the factorization $u=U\circ h$ is older, see \cite{AM94} and \cite[Theorem~16.2.1]{AIM}. Tools: Beurling's projection theorem \cite[Theorem~III.9.2]{GM}, the measurable Riemann mapping theorem and regularity
+for the Beltrami equation \cite{AIM}, Bogovskii's operator, expansions at zeros \cite{HW}. The conditioned weights in the second proof are close to the estimate of Cranston and McConnell \cite{CM83} for the lifetime of conditioned Brownian motion. Bi-Lipschitz solutions of Beltrami equations under other conditions on $\mu$ are
+in \cite{MOV09}. Theorem~P is new as far as we can tell (searches of 29~December 2026, not exhaustive).
+
+\subsection*{A. Version (S): $\varphi$ is a positive solution of the same equation}
+In this part $\varphi$ is always a positive \emph{solution}, $\Delta\varphi+q\varphi=0$, as in the earlier restatement on this sheet and in \cite[Lemmas~3.3, 3.4]{NPS}. Status: verified (passed hostile audit and blind reconstruction) --- partial; all results are negative.
+
+A map $h$ is $L$-bi-Lipschitz on $E$ if $L^{-1}|z_1-z_2|\le|h(z_1)-h(z_2)|\le L|z_1-z_2|$ for $z_1,z_2\in E$. All solutions are real, and $q\in C^\infty(\overline{\mathbb D})$ is real if nothing else is said; $\|q\|$ need not be small.
 \begin{theorem*}[A1: $\varphi$ given before $F$]
 Let $\varphi>0$ be a solution of $\Delta\varphi+q\varphi=0$ in $\mathbb D$ that is not constant in $\frac12\mathbb D$. For every $L<\infty$ there is a solution $F$ of $\Delta F+qF=0$ in $\mathbb D$ such that $(F/\varphi)\circ h^{-1}$ is not harmonic for
 any $L$-bi-Lipschitz homeomorphism $h$ of $\frac12\mathbb D$ onto a plane domain. In particular, no homeomorphism $h$ of $\mathbb D$ onto a plane domain with $F=\varphi\,(U\circ h)$, $U$ harmonic, is $L$-bi-Lipschitz on $\frac12\mathbb D$.
@@ -145,17 +225,51 @@ $\|V_{\bar z}\|_\infty+\|\operatorname{Re}V_z\|_\infty\le C$.
 \end{theorem*}
 \noindent (A4) is the first-order form of the question: $f=2\partial_zu$, $h=\mathrm{id}+\varepsilon V$, and only the strain of $V$ has to be bounded.
 
-\medskip\noindent\textbf{What is answered and what is not answered.} The sentence of the source is: ``It remains unclear to us whether $h$ can be chosen to be $C^1$-smooth (or Lipschitz) with controlled differential: $\|dh\|,\|dh^{-1}\|\le C(\|q\|)$''
-\cite[\S7.1]{NPS}; the full text is quoted above.
+\begin{theorem*}[A5: one-sided bounds, $\varphi$ given before $F$]
+Let $\varphi>0$ be a solution of $\Delta\varphi+q\varphi=0$ in $\mathbb D$ that is not constant in $\frac12\mathbb D$, and let $K,L<\infty$. There is a solution $F$ of $\Delta F+qF=0$ in $\mathbb D$ such that every
+$K$-quasiconformal homeomorphism $h$ of $\mathbb D$ onto $\mathbb D$ with $h(0)=0$ and $F=\varphi\,(U\circ h)$, $U$ harmonic, satisfies both $\|dh\|_{L^\infty(\frac12\mathbb D)}>L$ and $\|dh^{-1}\|_{L^\infty(h(\frac12\mathbb D))}>L$.
+In particular the Jacobian of $h$ is not bounded by a constant that is independent of $F$.
+\end{theorem*}
+\begin{theorem*}[A6: $\varphi$ a solution chosen after $F$, small potentials]
+Let $q_0\in C^\infty(\overline{\mathbb D})$ be real, $q_0\not\equiv0$ in $\frac12\mathbb D$. There are $c,\lambda_0>0$, depending on $q_0$ only, such that for $0<|\lambda|\le\lambda_0$ there is one solution $F$ of $\Delta F+\lambda q_0F=0$ in $\mathbb D$ with the following properties, where $\kappa=c|\lambda|\log\frac1{|\lambda|}$.
+{\rm(a)} For every positive solution $\varphi$ in $\mathbb D$ and every homeomorphism $h$ of $\frac12\mathbb D$ onto a plane domain for which $(F/\varphi)\circ h^{-1}$ is harmonic, $h$ is not $(1+\kappa)$-bi-Lipschitz.
+{\rm(b)} For every positive solution $\varphi$ in $\mathbb D$ and every $(1+\kappa)$-quasiconformal homeomorphism $h$ of $\mathbb D$ onto $\mathbb D$ with $h(0)=0$ and $F=\varphi\,(U\circ h)$, $U$ harmonic, both $\|dh\|_{L^\infty(\frac12\mathbb D)}$ and $\|dh^{-1}\|_{L^\infty(h(\frac12\mathbb D))}$ are larger than $1+\kappa$.
+\end{theorem*}
+\noindent So a function $C(\|q\|)$ in version~(S) must satisfy $C(t)\ge1+ct\log\frac1t$ for small $t$. For constant $q_0$ this contains (A3), except that the function $F$ of (A3) is a solution in the whole plane.
+\begin{theorem*}[A7: $\varphi$ a solution chosen after $F$, scale-invariant smallness]
+For every $\varepsilon\in(0,\frac14)$ there are a real radial $q\in C^\infty(\mathbb D)$ with $(1-|z|^2)^2|q|\le\varepsilon$ in $\mathbb D$ and $(1-|z|^2)^2q\to0$ at the circle, a solution $\varphi_0$ with $|\varphi_0-1|\le\varepsilon$, and one solution $F$ of $\Delta F+qF=0$
+in $\mathbb D$ such that for every solution $\varphi$ with $0<\inf\varphi\le\sup\varphi<\infty$ and every quasiconformal homeomorphism $h$ of $\mathbb D$ onto $\mathbb D$ with $F=\varphi\,(U\circ h)$, $U$ harmonic, both $dh$ and $dh^{-1}$ are unbounded in $\mathbb D$.
+If $K,L,C<\infty$ are given, there are such a $q\in C_c^\infty(\mathbb D)$ and one $F$ for which no solution $\varphi$ with $C^{-1}\le\varphi\le C$ admits a $K$-quasiconformal homeomorphism $h$ of $\mathbb D$ onto $\mathbb D$, $h(0)=0$, with $F=\varphi\,(U\circ h)$ and $\|dh\|_\infty\le L$ or $\|dh^{-1}\|_\infty\le L$.
+\end{theorem*}
+\begin{theorem*}[A8: Baire category]
+Let $C$ be such that the set $\mathcal P_C$ of the solutions $\varphi$ with $C^{-1}\le\varphi\le C$ in $\mathbb D$ has more than one element. For all $F$ in a dense $G_\delta$ subset of the space of solutions in $\mathbb D$ there is a dense $G_\delta$ subset $\mathcal P(F)$ of $\mathcal P_C$ such that for
+$\varphi\in\mathcal P(F)$ every quasiconformal $h$ with $F=\varphi\,(U\circ h)$ on $\mathbb D$ has an unbounded $dh$ and an unbounded $dh^{-1}$.
+\end{theorem*}
+\begin{theorem*}[A9: large potentials]
+For every $L<\infty$ there is $N_0$ such that for $N\ge N_0$, $q\equiv-N^2$ and $F(x+iy)=\sinh(Nx)$ no positive solution $\varphi$ in $\mathbb D$ admits an $L$-bi-Lipschitz homeomorphism $h$ of $\frac12\mathbb D$ onto a plane domain for which $(F/\varphi)\circ h^{-1}$ is harmonic.
+\end{theorem*}
+\begin{theorem*}[A10: the map of the source, $\varphi$ chosen after $F$]
+Let $q\not\equiv0$ in $\frac12\mathbb D$, $1<C<\infty$, $L<\infty$. There is one solution $F$ such that for every solution $\varphi$ with $C^{-1}\le\varphi\le C$ the map $h_\varphi$ of \cite[Lemma~3.4]{NPS}, that is, the map with Beltrami coefficient $\frac{1-\varphi^2}{1+\varphi^2}\,\overline{u_z}/u_z$, $u=F/\varphi$, satisfies
+$\|dh_\varphi\|_{L^\infty(\frac12\mathbb D)}>L$ and $\|dh_\varphi^{-1}\|_{L^\infty(h_\varphi(\frac12\mathbb D))}>L$.
+\end{theorem*}
+
+\noindent(A9) says nothing about small $\|q\|$. The auditor added that the same is true for $K$-quasiconformal $h$, for every $K$ and $N\ge N_0(K)$ (one reader only): so for large potentials already the dilatation has to be large.
+
+\medskip\noindent\textbf{What is answered and what is not answered in version (S).}
 \begin{itemize}
 \item \emph{Answered, no: $\varphi$ is given before $F$.} This is the factorization of \cite[Lemma~3.4]{NPS} with the function $\varphi$ of \cite[Lemma~3.3]{NPS}, or with any other positive solution that is fixed before $F$. A bound
-$\|dh\|,\|dh^{-1}\|\le C$ on $\mathbb D$ implies that $h$ is $2C$-bi-Lipschitz on $\frac12\mathbb D$. So by (A1), for every $q\not\equiv0$ in $\frac12\mathbb D$, however small, no such bound holds for all $F$, for $C^1$ maps or for Lipschitz maps, not even
-with a constant that depends on $q$ and $\varphi$.
+$\|dh\|,\|dh^{-1}\|\le C$ on $\mathbb D$ implies that $h$ is $2C$-bi-Lipschitz on $\frac12\mathbb D$. So by (A1), for every $q\not\equiv0$ in $\frac12\mathbb D$, however small, no such bound holds for all $F$, not even
+with a constant that depends on $q$ and $\varphi$. By (A5) each of the two one-sided bounds fails as well.
 \item \emph{Answered, no: one $\varphi$ for all $F$.} By (A2), for every $L$ finitely many $F$ exclude every $\varphi$.
-\item \emph{Not answered: one $F$ against all $\varphi$.} It is open whether for every $F$ one can choose a positive solution $\varphi$ and then $h$ with a constant $C(\|q\|)$; this is the Question as restated above. (A2) does not settle it, because the
-index $j$ depends on $\varphi$. Only constants of the form $1+M\|q\|$ are excluded, by (A3). The same is open if $\varphi$ may be any positive function, not necessarily a solution.
-\item \emph{Not answered: one-sided bounds,} that is, only $\|dh\|\le C$ or only $\|dh^{-1}\|\le C$, also if $\varphi$ is given before $F$. The proof uses both bounds.
+\item \emph{Not answered: one $F$ against all $\varphi$,} for small $\max|q|$ and an arbitrary constant. By (A6) the constant is at least $1+c\|q\|\log(1/\|q\|)$; by (A8) a generic $F$ excludes all $\varphi$ with two-sided bounds outside a set of first category. If the smallness of $q$ is measured by the conformally invariant
+norm $\sup(1-|z|^2)^2|q|$, or by $\sup|\varphi_0-1|$, which controls the dilatation of the map of \cite{NPS}, the answer is no, for all constants at the same time (A7).
 \end{itemize}
+There is no contradiction with Theorem~P: its function $\varphi$ depends on $F$ at all small scales, and by (A3) it is not a solution in general.
+
+\noindent\emph{Ideas for} (A5)--(A10). (A5): the structure at $\partial G$ in the proof of (A1), described below, is used together with only one of the two inequalities $|\nabla U|\circ h\le C|\nabla u|$ and $|\nabla u|\le C|\nabla U|\circ h$ on $\partial G$; the other one is needed at one interior point only, on a fixed scale, where it holds for all normalized
+quasiconformal maps by compactness. (A6): a dual inequality (test functions $\psi,\Theta$ as in (A4), with gain $\Lambda\approx\log\frac1{|\lambda|}$) that is stable under a change of $\varphi$, because $|F|\le Cr$ at a place of radius $r$; finitely many places, with all directions and sizes of $\nabla\varphi$, are put into one $F$. (A7): $\varphi_0$ oscillates at all
+scales near the circle, and every other $\varphi$ is $\varphi_0H$ with a bounded $\log H$, whose energy $\int(1-|z|)|\nabla\log H|^2$ is finite; so near the circle most Whitney squares see $\varphi\approx{\rm const}\cdot\varphi_0$, and there $F$ has the structure of (A5) for $\varphi_0$. (A8): Baire's theorem and compactness. (A9): blow-up at the scale $1/N$; a harmonic function
+whose zero set is one bi-Lipschitz line is linear. (A10): near suitable points $F$ is close to $\log|z-z_0|$ or to $\arg(z-z_0)$; there $h_\varphi$ is close to a radial stretch $z|z|^{2k}$, for all $\varphi$ at the same time.
 
 \noindent\emph{Idea of the proof of} (A1). Let $u=F/\varphi$; then $\Delta u=-2\nabla\log\varphi\cdot\nabla u$. If $u=U\circ h$ with $U$ harmonic, then the flux of $\nabla U$ through $h(\partial G)$ is zero for every simply connected domain $G$, while the flux of
 $\nabla u$ through $\partial G$ is $-2\int_G\nabla\log\varphi\cdot\nabla u$. Near a point with $\nabla\varphi\ne0$ one fixes $G$ and $u$ for which this number is negative. Then one changes $\partial G$ and $u$ at very small scales near $\partial G$, in such a way
@@ -171,12 +285,15 @@ $\int|f||\psi|\le C\bigl(\int|\Delta\Theta|+\int|f\psi_z-\Theta_{zz}|\bigr)$ for
 satisfy $\Delta\Theta=0$ and $\Theta_{zz}=f\psi_z$ exactly; after extension by zero only small boundary terms are left. (A3) follows from the same functions by linearization, with the rigidity theorem of
 Friesecke, James and M\"uller \cite{FJM02}.
 
-\smallskip\noindent\emph{How it was checked.} One reader checked the first proof line by line and tried to refute the statements. Another reader, who knew only the statements, found complete proofs of all of them by the method described here. The first proof
+\smallskip\noindent\emph{How {\rm(A1)--(A4)} were checked.} One reader checked the first proof line by line and tried to refute the statements. Another reader, who knew only the statements, found complete proofs of all of them by the method described here. The first proof
 is different: the smallest change of the flux that can be forced is a subharmonic function of $F_0$, and a construction with Riesz products shows that it is zero.
 
-\smallskip\noindent\emph{Credits for Part~A.} The question and the factorization with the function $\varphi$ are from \cite{NPS}; see also \cite{AM94}. The tools are classical. (A1)--(A4) are new as far as we can tell (searches of 22~December 2026, not exhaustive).
+\smallskip\noindent\emph{How (A5)--(A10) were checked.} One hostile reader derived every step again (one missing term in the proof of (A6)(b) was added). Another reader, who knew only the statements, found complete proofs of all of them.
+
+\smallskip\noindent\emph{Credits for Part~A.} The question and the factorization with the function $\varphi$ are from \cite{NPS}; see also \cite{AM94}. The tools are classical. (A1)--(A10) are new as far as we can tell (searches of 22 and 29~December 2026, not exhaustive).
 
 \subsection*{B. Earlier results: the map of the source, and all admissible maps}
+In this part $\varphi$ is again a \emph{solution}. (If $\varphi$ may be any positive function with two-sided bounds, then the versions (Q2-int) and (Q2-Lip) below have the answer yes, by Theorem~P.)
 \begin{quote}
 Let $\|q\|\le\varepsilon_0$, let $F\not\equiv0$ be a real solution of $\Delta F+qF=0$ in $\mathbb D$ and $\varphi>0$ a solution of the same equation, and put $u=F/\varphi$ (nonconstant). A triple $(\varphi,U,h)$ is \emph{admissible} if $h$ is a homeomorphism of $\mathbb D$ onto a domain, $U$ is harmonic on $h(\mathbb D)$ and $F=\varphi\,(U\circ h)$. The \emph{NPS map} is the map $h\colon\mathbb D\to\mathbb D$, $h(0)=0$, of \cite[Lemma~3.4]{NPS}, with Beltrami coefficient $\mu_h=m\,\overline{u_z}/u_z$, $m=(1-\varphi^2)/(1+\varphi^2)$ (the $\mu$ of Section~\ref{sec:prev}). Two versions of the Question, both with $\varphi$ chosen after $F$: (Q2-int) some admissible $h$ with $h(\mathbb D)=\mathbb D$, $h(0)=0$, $K\le1+C\|q\|$ and $|\varphi-1|\le C\|q\|$ is $L$-bi-Lipschitz on $\frac12\mathbb D$, with $L$ absolute; (Q2-Lip) the one-sided version: $h$ is $K_0$-quasiconformal, $c\le\varphi\le C$, and $\sup_{\frac12\mathbb D}|Dh|\le L$ (for quasiconformal $h$ equivalently $J_h\le C'$).
 \begin{itemize}
@@ -202,18 +319,18 @@ it is the first-order term in $b$ of $\partial_zh$ for the principal solution of
 
 \subsection*{What remains open}
 \begin{itemize}
-\item \emph{One $F$ against all $\varphi$:} for every $L<\infty$ a solution $F$ such that no pair $(\varphi,h)$, $\varphi>0$ a solution and $h$ $L$-bi-Lipschitz on $\frac12\mathbb D$, satisfies $F=\varphi\,(U\circ h)$ with $U$ harmonic; or a proof that a good pair
-exists for every $F$, with $L=C(\|q\|)$. This includes (Q2-int). The proof of (A1) does not extend to this version, because the change of $u$ near $\partial G$ is adapted to one function $\varphi$. In the notation of Part~B a good pair is a good choice of
-$\varphi$ and of the free amplitude in (2).
-\item \emph{One-sided bounds,} in particular (Q2-Lip), also for $\varphi$ given before $F$. For the NPS map the bound $|Dh|\le L$ fails, by (5).
+\item The printed question is answered by Theorem~P. Not treated: higher regularity of $h$ (for example $C^2$, with controlled derivatives) and explicit constants.
+\item \emph{Version} (S), \emph{one $F$ against all solutions $\varphi$:} for small $\max|q|$ and every $L<\infty$ a solution $F$ such that no pair $(\varphi,h)$, $\varphi>0$ a solution and $h$ $L$-bi-Lipschitz on $\frac12\mathbb D$, satisfies $F=\varphi\,(U\circ h)$ with $U$ harmonic; or a proof that a good pair
+exists for every $F$, with $L=C(\|q\|)$. This includes (Q2-int) of Part~B. The proofs of (A1) and (A5) do not extend, because the change of $u$ near $\partial G$ is adapted to one function $\varphi$.
+\item \emph{Version} (S), \emph{one-sided bounds} for $\varphi$ chosen after $F$, that is (Q2-Lip) of Part~B with a solution $\varphi$ and an arbitrary constant.
 \end{itemize}
-\noindent A good pair for every $F$, or a positive answer to (Q2-Lip), would again remove the factor $\sqrt{\log\log\lambda}$ in \cite[Theorems~1.4 and 3.2]{NPS}; that factor has been removed without any map $h$, by the similarity principle for $\varphi u+iv/\varphi$ (problem N081).
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 {\raggedright
-Audit records: \texttt{targets/bilipschitz-factorization-2/AUDIT.md} (Part~A), \texttt{targets/bilipschitz-factorization/AUDIT.md} (Part~B).\\
+Audit records: \texttt{targets/bilipschitz-factorization-literal/AUDIT.md} (Theorem~P), \texttt{targets/bilipschitz-factorization-3/} (Theorems A5--A10 and the second proof of Theorem~P), \texttt{targets/bilipschitz-factorization-2/AUDIT.md} (A1--A4), \texttt{targets/bilipschitz-factorization/AUDIT.md} (Part~B).\\
+Paper on Theorem~P: Curated by Paata Ivanisvili, \emph{A $C^1$ version of the factorization of Nazarov, Polterovich and Sodin} (\texttt{paper/bilipschitz-factorization-perturbative/main.pdf}, in preparation, 29~December 2026).\\
 Paper on Part~B: Curated by Paata Ivanisvili, \emph{The quasiconformal factorization of Nazarov--Polterovich--Sodin is not uniformly Lipschitz}
 (\texttt{paper/bilipschitz-factorization/main.pdf}, version~2.2, 20~pp.; paper final, passed two independent paper audits for each of versions~1 and~2; version~2 contains the second pass, item (5), and version~2.2 adds notes on later results).\par}
 
@@ -245,5 +362,12 @@ Current Developments in Mathematics 2018, International Press; arXiv:1908.01639.
 \bibitem{MW26} S.~Muirhead, I.~Wigman, \emph{Sign-balance of random Laplace eigenfunctions}, arXiv:2604.22567 (2026), unrefereed preprint.
 \bibitem{HePa03} J.-P.~Henry, A.~Parusi\'nski, \emph{Existence of moduli for bi-Lipschitz equivalence of analytic functions}, Compositio Math.\ \textbf{136} (2003), no.~2, 217--235.
 \bibitem{HePa04} J.-P.~Henry, A.~Parusi\'nski, \emph{Invariants of bi-Lipschitz equivalence of real analytic functions}, Banach Center Publ.\ \textbf{65} (2004), 67--75.
+\bibitem{AIM} K.~Astala, T.~Iwaniec, G.~Martin, \emph{Elliptic partial differential equations and quasiconformal mappings in the plane}, Princeton
+Math.\ Ser.~48, Princeton Univ.\ Press, 2009.
+\bibitem{CM83} M.~Cranston, T.~R.~McConnell, \emph{The lifetime of conditioned Brownian motion}, Z.\ Wahrsch.\ verw.\ Gebiete \textbf{65} (1983), 1--11.
+\bibitem{GM} J.~B.~Garnett, D.~E.~Marshall, \emph{Harmonic measure}, New Math.\ Monographs~2, Cambridge Univ.\ Press, 2005.
+\bibitem{HW} P.~Hartman, A.~Wintner, \emph{On the local behavior of solutions of non-parabolic partial differential equations}, Amer.\ J.\ Math.\ \textbf{75} (1953), 449--476.
+\bibitem{KX26} I.~Kukavica, Q.~Xu, \emph{The sharp logarithmic loss in vanishing order for real planar Schr\"odinger equations}, preprint, arXiv:2611.33801 (2026).
+\bibitem{MOV09} J.~Mateu, J.~Orobitg, J.~Verdera, \emph{Extra cancellation of even Calder\'on--Zygmund operators and quasiconformal mappings}, J.\ Math.\ Pures Appl.\ \textbf{91} (2009), 402--431; arXiv:0802.1185.
 \end{thebibliography}
 \end{document}

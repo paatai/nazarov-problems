@@ -1,0 +1,23 @@
+Curated by Paata Ivanisvili
+Results of the linear programs check3_true_linear_LP.py, check3b_worst_q.py, check3c_more_examples.py (29 December 2026).
+Best constant t in |psi| <= t, |DV| <= t for psi*F0 - grad F0.V = W, Lap W = q1*F0, |q1| <= 1; q1 made bad by alternating maximisation
+over real polynomials of degree <= K (numbers after successive steps; local maxima only).  n = grid points per axis on [-1,1].
+"psi=0": the same without the freedom of phi.
+
+ring with a gap (critical points at the N-th roots of unity except 1, radius 0.5)
+  N= 4 n=61 K=10: with psi 0.0024 0.0344 0.0465 0.0466 | psi=0 0.0068 0.1624 0.1839 0.1849
+  N= 8 n=61 K=10: with psi 0.0013 0.0351 0.0366 0.0366 | psi=0 0.0072 0.2352 0.2490 0.2491
+  N=12 n=45 K= 8: with psi 0.0012 0.0330 0.0330 0.0330 | psi=0 0.0085 0.2648 0.2816 0.2816
+  N=16 n=61 K=10: with psi 0.0010 0.0318 0.0318 0.0318 | psi=0 0.0085 0.2678 0.3148 0.3148
+Im T_N(z/0.6) (N-1 critical zeros on a line)
+  N= 4 n=61 K=10: with psi 0.0071 | psi=0 0.0138;  N= 8: 0.0032 | 0.0042;  N=16: 0.0008 | 0.0015
+random double zeros (N of them): N=2: 0.0069 | 0.0139;  N=4: 0.0032 | 0.0053;  N=8: 0.0011 | 0.0019
+random critical points: N=5: 0.0115 | 0.0474;  N=10: 0.0110 | 0.0458;  N=20: 0.0018 | 0.0076
+z^N: N=2: 0.0131 | 0.0380;  N=6: 0.0031 | 0.0057;  N=12: 0.0009 | 0.0017
+two high-order zeros (z-.5)^a (z+.5-.1i)^b, n=41 (31 for a >= 10), K=8: (3,2): 0.0071 | 0.0125;  (6,4): 0.0026 | 0.0043;  (8,3): 0.0023 | 0.0053;  (10,3): 0.0016 | 0.0022;  (12,3): 0.0101 | 0.0164
+  [(12,3) on the finer grid n=41 gives 0.88 | 1.12: rounding artefact, |F0| ~ h^12 ~ 1e-16 next to the zero is below double precision]
+almost constant with a layer, 1+(z/0.7)^N, n=41, K=8: N=4: 0.0316 | 9.0;  N=8: 0.0367 | 3.6e4
+exp(4z): 0.0127 | 0.0148;  exp(8z): 0.0049 | 0.0057;  1+exp(8z): 0.0349 | 4.28;  exp(exp(2z)): 0.0403 | 0.2076;  exp(2exp(2z)): 0.0202 | 0.0700
+P' = exp(c e^{i ph} sum_{j<=J} z^{2^j}): (c,ph,J)=(1,0,3): 0.0295 | 0.0789;  (1,pi/2,3): 0.0256 | 0.0715;  (2,0.7,4): 0.0257 | 0.0867
+Solver failures (no result): layer N=16, 24; 1+exp(12z).
+Conclusion: with psi free t <= 0.05 in all tests, no growth with N; without psi growth (ring: like log N; almost constant functions: exponential).
