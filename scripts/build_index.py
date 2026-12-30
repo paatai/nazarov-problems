@@ -12,6 +12,7 @@ red in every other case (no progress, `progress: none`, or claims still under au
 The counts table near the top is computed from the same disk() classification: solved in the literature (yellow), solved in
 this repo (green), partially solved in this repo (half), and open (red) split by literature status; the build stops if the
 rows do not sum to the number of problems."""
+from functools import lru_cache
 import os
 import re
 import subprocess
@@ -105,12 +106,19 @@ def render_refs(refs):
     return "; ".join(out)
 
 
+@lru_cache(maxsize=None)
+def git_files(*args):
+    """One git call for all papers: a separate call for every paper makes the build slow on a busy machine."""
+    out = subprocess.run(["git", "-C", ROOT, *args, "-z", "--", "paper"], capture_output=True, text=True, check=True).stdout
+    return frozenset(out.split("\0"))
+
+
 def paper_source_for_pdf(target):
     """main.tex as of the commit that last changed the tracked main.pdf, so the README title matches the
     linked PDF even while a new (unaudited) version is being drafted in the working tree."""
     rel_pdf = os.path.join("paper", target, "main.pdf")
     rel_tex = os.path.join("paper", target, "main.tex")
-    staged = subprocess.run(["git", "-C", ROOT, "diff", "--cached", "--quiet", "--", rel_pdf]).returncode != 0
+    staged = rel_pdf in git_files("diff", "--cached", "--name-only")
     last = "" if staged else subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%H", "--", rel_pdf],
                                             capture_output=True, text=True).stdout.strip()
     if last:
@@ -123,6 +131,7 @@ def paper_source_for_pdf(target):
         return None
 
 
+@lru_cache(maxsize=None)
 def paper_title(target):
     src = paper_source_for_pdf(target)
     if src is None:
@@ -150,8 +159,7 @@ def paper_title(target):
 
 def tracked(path):
     """A paper PDF is linked only once it is in the git index, so drafts never produce dead links."""
-    return subprocess.run(["git", "-C", ROOT, "ls-files", "--error-unmatch", path],
-                          capture_output=True).returncode == 0
+    return path in git_files("ls-files")
 
 
 def paper_slugs(p):
