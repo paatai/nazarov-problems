@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+gradient test 5.1452102561161395e-11
+ N=1 m=2 K=60 delta=0.3: smallest ratio found 0.24196  (H=6.920e+00, quadratic 2.859e+01, l^(2m+2) 1.236e-02); 2^-m=0.25, 1/(m+1)=0.333
+ N=1 m=3 K=60 delta=0.3: smallest ratio found 0.12274  (H=9.609e+00, quadratic 7.829e+01, l^(2m+2) 8.489e-04); 2^-m=0.125, 1/(m+1)=0.250
+ N=1 m=4 K=60 delta=0.4: smallest ratio found 0.05862  (H=5.053e+01, quadratic 8.620e+02, l^(2m+2) 2.440e-03); 2^-m=0.0625, 1/(m+1)=0.200
+ N=1 m=3 K=120 delta=0.15: smallest ratio found 0.12137  (H=1.037e+01, quadratic 8.547e+01, l^(2m+2) 1.855e-05); 2^-m=0.125, 1/(m+1)=0.250
+ N=2 m=2 K=60 delta=0.3: smallest ratio found 0.21706  (H=6.728e+00, quadratic 3.098e+01, l^(2m+2) 1.758e-02); 2^-m=0.25, 1/(m+1)=0.333

@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+Prop 11.1: |b(e^{i(w*+eps lam)})|/eps^2 against |int beta e^{i lam x}|, lam=0 and 0.5
+  right angle   lam=0: 0.27632 0.21681 0.21673 0.21673   limit 0.21673
+  right angle   lam=0.5: 0.28460 0.21436 0.21456 0.21463   limit 0.21465
+  generic       lam=0: 1.46821 0.71358 0.71460 0.71459   limit 0.71459
+  generic       lam=0.5: 0.72634 0.69678 0.70707 0.70757   limit 0.70774
+  equilateral   lam=0: 0.26494 0.25447 0.25446 0.25446   limit 0.25446
+  equilateral   lam=0.5: 0.26275 0.25201 0.25203 0.25203   limit 0.25204
+  pentagon side lam=0: 0.09612 0.31357 0.31366 0.31365   limit 0.31365
+  pentagon side lam=0.5: 0.14873 0.30967 0.31047 0.31061   limit 0.31065
+Prop 11.2: x_j=eta cos(mu j), 0<=j<2L. delta=eta^2 theta^2/(8 mu^2), theta=1-cos mu
+  mu=0.3 eta=0.2 L=20000: bottom -2-2.4392e-03, delta=1.1082e-04; number below -2-delta/3: 57, divided by L*eta*mu: 0.0475
+  mu=0.2 eta=0.1 L=60000: bottom -2-6.1611e-04, delta=1.2417e-05; number below -2-delta/3: 57, divided by L*eta*mu: 0.0475
+  mu=0.2 eta=0.04 L=100000: bottom -2-1.0002e-04, delta=1.9867e-06; number below -2-delta/3: 38, divided by L*eta*mu: 0.0475
+  mu=0.1 eta=0.1 L=100000: bottom -2-6.1132e-04, delta=3.1198e-06; number below -2-delta/3: 47, divided by L*eta*mu: 0.0470

@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+m=1 test: 56.601137823868534 56.601137823868534
+m=1: E(soliton)/kappa^7 = [np.float64(36.571428571428584), np.float64(36.57142857142857), np.float64(36.57142857142861)]
+m=2: E(soliton)/kappa^11 = [np.float64(372.36363636363654), np.float64(372.3636363636364), np.float64(372.3636363636712)]
+m=3: E(soliton)/kappa^15 = [np.float64(4369.066666666669), np.float64(4369.066666666813), np.float64(4369.066667181987)]
+m=1: smallest E/N found 0.186785 (quadratic 1.170e+02, l^(2m+2) 1.978e+01, tail 4.5e-86)
+m=2: smallest E/N found 0.018569 (quadratic 3.187e+03, l^(2m+2) 2.224e+01, tail 3.2e-85)
+m=3: smallest E/N found 0.013225 (quadratic 3.440e+04, l^(2m+2) 1.788e+00, tail 2.9e-86)

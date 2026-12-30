@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+total mass 1.0000000000000009
+  moment 1: <J^k e0,e0> = -1.325922665140, int (2cos)^k dmu = -1.325922665140
+  moment 2: <J^k e0,e0> =  2.406993712639, int (2cos)^k dmu =  2.406993712639
+  moment 3: <J^k e0,e0> = -3.358331474372, int (2cos)^k dmu = -3.358331474372
+  moment 4: <J^k e0,e0> =  6.637482016182, int (2cos)^k dmu =  6.637482016182
+  moment 5: <J^k e0,e0> = -9.739715758694, int (2cos)^k dmu = -9.739715758694
+  moment 6: <J^k e0,e0> =  20.487819288842, int (2cos)^k dmu =  20.487819288842
+  moment 7: <J^k e0,e0> = -31.582871176545, int (2cos)^k dmu = -31.582871176545
+  moment 8: <J^k e0,e0> =  68.603455096146, int (2cos)^k dmu =  68.603455096146
+  A=1            : sum of t_k(J) =  3.0492941364,  right side of (9.1) =  3.0492941364
+  A=(4-y^2)^2    : sum of t_k(J) =  37.0773444514,  right side of (9.1) =  37.0773444514
+  A=(y(4-y^2))^2 : sum of t_k(J) =  14.4593327859,  right side of (9.1) =  14.4593327859

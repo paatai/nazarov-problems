@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+gradient test 1.442705642451525e-10
+ N=1 m=2 K=60 delta=0.3: smallest ratio found 0.97227  (H=9.226e+00, quadratic 9.481e+00, l^(2m+2) 7.939e-03); denominator has the weights 2^-m and 1/(m+1)
+ N=1 m=3 K=60 delta=0.3: smallest ratio found 0.96581  (H=2.091e+01, quadratic 2.165e+01, l^(2m+2) 5.143e-04); denominator has the weights 2^-m and 1/(m+1)
+ N=1 m=4 K=60 delta=0.4: smallest ratio found 0.93893  (H=2.853e+01, quadratic 3.038e+01, l^(2m+2) 3.220e-04); denominator has the weights 2^-m and 1/(m+1)
+ N=2 m=2 K=60 delta=0.3: smallest ratio found 0.88095  (H=5.140e+00, quadratic 5.828e+00, l^(2m+2) 6.175e-03); denominator has the weights 2^-m and 1/(m+1)
+ N=2 m=3 K=60 delta=0.3: smallest ratio found 0.83072  (H=1.057e+01, quadratic 1.273e+01, l^(2m+2) 4.688e-04); denominator has the weights 2^-m and 1/(m+1)
+ N=3 m=3 K=66 delta=0.4: smallest ratio found 0.54300  (H=2.470e+01, quadratic 4.548e+01, l^(2m+2) 6.936e-03); denominator has the weights 2^-m and 1/(m+1)

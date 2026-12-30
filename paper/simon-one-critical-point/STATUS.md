@@ -2,18 +2,54 @@ Curated by Paata Ivanisvili
 
 # STATUS: `paper/simon-one-critical-point/` (problem N149, third paper)
 
-Status: DRAFT, paper audit pending
+Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-Version 1, draft 1. "Simon's higher-order Szegő conjecture for one critical point of any order, and its Jacobi counterpart at the ends of the spectrum". 29 pages, 23 references, `amsart`. Target: `targets/simon-one-critical-point/` (record of the checks: `AUDIT.md` there).
+**Version 1, final**, 29 December 2026, 05:53 PM PT. "Simon's higher-order Szegő conjecture for one critical point of any order, and its Jacobi counterpart at the ends of the spectrum". 30 pages, 27 references, `amsart`. Target: `targets/simon-one-critical-point/` (record of the checks: `AUDIT.md` there).
 
 | File | md5 |
 |---|---|
-| `main.tex` | 17a60f4e9055729e758b1bad5843afb2 |
-| `main.pdf` (contains a time stamp, changes with every build) | 50860bd8e096f4ea8380018595858ed0 |
+| `main.tex` | 3fa2ad1cc8bad5cd1e640fe75a91a37f |
+| `main.pdf` (contains a time stamp, changes with every build) | 507b8bbd4037af863713f535b9e7005b |
+| draft that both auditors read (29 pages, 23 references) | 17a60f4e9055729e758b1bad5843afb2 |
 
-Time of this version: 29 December 2026, 04:07 PM PT. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed.
+Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed.
 
-**Why a new paper.** The result for one critical point on the circle stands on its own, and the proof is different from those of the first two papers. The first two papers (`paper/jacobi-higher-order-szego`, `paper/jacobi-higher-order-szego-2`) are quoted only for comparison, never in a proof.
+**Paper audits.** Both read the whole draft and worked independently of each other. No fatal and no major issue; every statement is correct and every proof is complete.
+
+| Audit | Verdict | Fixes | md5 | Programs |
+|---|---|---|---|---|
+| `AUDIT_paper_1.md` | ACCEPT WITH FIXES | 1 required, 8 recommended, 6 optional | 04bccce56c92c57212ec3d594f267e1d | `code_audit1/` (in the report: `n149_code_audit1/`) |
+| `AUDIT_paper_2.md` | ACCEPT WITH FIXES | 3 minor, 7 cosmetic, 1 optional | e8285fded8c10ce8597ac15a6bd941bd | `code_audit2/` (in the report: `n149_code_audit2/`), with its fixes as a tested patch |
+
+The merger is the author of audit 1. Every changed place was read again in the final PDF, with the pages before and after it; the numbers of all 125 labels of the draft were compared by a program.
+
+## 0. The fixes, and where they were made
+
+A1-n is fix n of audit 1, A2-n is issue n of audit 2. No number of a theorem, lemma or formula of the draft has changed; new are only Remark 8.5 and formula (8.6) at the end of Section 8, and four references.
+
+| | Place | Content | Source |
+|---|---|---|---|
+| 1 | end of Section 8: Remark 8.5, (8.6) | the limit energy on the line is a sum of two conserved energies of the Korteweg–de Vries equation: exact formula and proof. The draft asserted this and proved only an inequality; no theorem depends on it | A1-1 (required), A2-1. Statement, constant and frame of A2; the relation between the two transmission coefficients is proved as in A1 (three lines instead of a limit argument) |
+| 2 | 1.4, One critical point | "under each of the following additional assumptions"; the case α ∈ ℓ⁶ added (paper II; Du, Theorem 5.9) | A1-2, A2-6; text of A1 |
+| 3 | 1.4, end of the second paragraph | the withdrawn preprint arXiv:2601.12332 | A1-3, A2-3; text of A2 |
+| 4 | 1.4, after (1.8) | the counterexample is stated for m ≥ 3, 3 ≤ k ≤ m | A1-4, A2-5; text of A2 |
+| 5 | 1.4, Several critical points | Lukic had pointed out the possibility of new exceptional points | A1-5, A2-2; text of A2 |
+| 6 | 2.4, before Lemma 2.6; references [2], [5] | the matrix K and the sum P_n are known from Delsarte and Genin | A1-6 |
+| 7 | 1.5, item 3; reference [21] | reflectionless potentials: Breimesser, Pearson, Remling | A1-7 |
+| 8 | proof of Lemma 4.6, Step 1 | "If tn is outside the supports of all ζ_l, then G_n = I" (the old sentence was false if waves cancel; harmless) | A1-8 |
+| 9 | 1.1, before Theorem 1.1 | one point and two opposite points are regarded as regular polygons | A1-9 |
+| 10 | 11.1 | Ω is not empty | A2-4 |
+| 11 | 11.2, Step 1 | Λημ is large; eigenvalues in (−∞, −2−δ/3]; why the test functions do not interact | A1-10, A2-8; combined |
+| 12 | 1.2 | A(J_0) acts on sequences on ℤ | A1-11 |
+| 13 | 1.4, Jacobi matrices | the case dj ∈ ℓ⁴ (paper I, Theorem 1(a)) | A1-12 |
+| 14 | 3.2, after (V6); reference [25] | available storage and required supply (Willems) | A1-13, A2-10; text of A2, next to the other remark on the literature |
+| 15 | 1.4, Several critical points | Du, Theorem 5.12 | A1-14 |
+| 16 | subject classification | 35Q53 added | A1-15 |
+| 17 | Remark 11.3 | the letter ϱ instead of Θ; which numbers are invariant under scaling | A2-7 (also a remark of A1) |
+| 18 | (W2) in Section 8.3 | spurious blank removed | A2-9 |
+| 19 | Remark 3.2 | the assumption (R) cannot be omitted: example ∫(u″+2u³)² | A2-11 (optional; the proof is complete in A2 and was derived again by the author of A1) |
+
+**Not applied:** nothing. Two remarks of audit 1 on notation, for which it proposes no text (Λ is the functional and in Proposition 11.2 also a number of sites; j in "dj ∈ ℓ^{j+1}"), were left as they are.
 
 ## 1. Sources (md5 when the paper was written)
 
@@ -24,7 +60,9 @@ Time of this version: 29 December 2026, 04:07 PM PT. Build: three runs of `TZ=Am
 | … `blind_reconstruction_A.md` | 180fc9a6fb63d01e0ad39f5dea48e2aa |
 | … `blind_statements_A.md` | e3fc23562ad32ca65996c0f5c00e2f91 |
 
-## 2. Statements, and how often they were checked before the paper
+## 2. Statements, and how often they were checked
+
+The last column lists the checks before the paper audits. Both paper audits have derived all statements of the draft again (all rows except the last three).
 
 | Paper | Target | Checked by |
 |---|---|---|
@@ -33,9 +71,12 @@ Time of this version: 29 December 2026, 04:07 PM PT. Build: three runs of `TZ=Am
 | Corollary 1.3 (spectrum in [−2,2]) | Corollary | both; the convention for even m is a fix of both |
 | Theorem 1.4 (A = (y(4−y²))^{2k}, k ≥ 2: not sufficient) | Theorem C | both |
 | Theorem 1.5 (two-sided estimates) | Proposition (coercivity) | both, by two different proofs |
-| Proposition 11.1 (equal multiplicities m ≥ 3: only regular polygons) | Remark (c) | hostile audit only, and the writer; not in the blind statements |
-| Proposition 11.2 (a zero of multiplicity ≥ 6 at one end only) | Remark (b), k ≥ 3 | proof by the hostile auditor, checked by the writer only; not in the blind statements |
-| Remark 11.3 (second proof of Theorem 1.5) | proof of the constructor | hostile audit; only the idea is described |
+| Proposition 11.1 (equal multiplicities m ≥ 3: only regular polygons) | Remark (c) | hostile audit, writer; not in the blind statements. **Both paper audits: correct** (every step derived again, amplitude of the third wave confirmed numerically) |
+| Proposition 11.2 (a zero of multiplicity ≥ 6 at one end only) | Remark (b), k ≥ 3 | proof by the hostile auditor, checked by the writer; not in the blind statements. **Both paper audits: correct** (every step derived again, number of eigenvalues confirmed numerically) |
+| Lemma 2.3, Step 2 (finite sections), and Lemma 2.6 (two-sided Geronimus relations) | proofs of the writer | writer. **Both paper audits: correct** (12 digits numerically) |
+| Remark 8.5 (E is a sum of two Korteweg–de Vries energies; not used) | – | found by both paper audits, two proofs; exact formula checked on three potentials (audit 2), on solitons for m = 1, 2, 3 and on the image of the Miura map (audit 1) |
+| Remark 3.2, the example | – | audit 2; derived again by the merger |
+| Remark 11.3 (second proof of Theorem 1.5) | proof of the constructor | hostile audit; only the idea is described, and the paper audits did not check more |
 
 ## 3. Which proof was taken, and what is new in the presentation
 
@@ -47,24 +88,13 @@ Time of this version: 29 December 2026, 04:07 PM PT. Build: three runs of `TZ=Am
 - Proposition 11.2: hostile audit, Section 9(b), with all error terms written out.
 - Quoted without proof: Szegő–Geronimus theory of Schur functions, Rakhmanov's and Denisov's theorems, the sum rule and semicontinuity of Nazarov–Peherstorfer–Volberg–Yuditskii (Theorem 1.4, (10), Corollary 2.3, Lemma 6.8), the Geronimus relations for half-line matrices (Corollary 1.3 only), Wiener's lemma.
 
-## 4. Points that a paper auditor should attack first
+## 4. Points for the paper auditors
 
-1. Lemma 2.3, Steps 2–4: orientation of the contour, the branch of √(E²−4), multiplicities of the zeros of 𝔞, behaviour at z = ±1.
-2. Lemma 2.6: new proof; the three-term recursion and the identification of 𝔞_x with 𝔞, also at n → −∞.
-3. Theorem 3.1: Step 2 (stationarity of V_+ + V_− at the midpoint) and the use of homogeneity; the cells in Step 1 (existence, finiteness); (R) is used for functions that are not controlled outside [0,1].
-4. Lemma 4.1: the exact cancellation for alternating sums of odd length; the count of the terms; uniformity in s.
-5. Lemma 4.2(b): polarization for forms that are antilinear in half of the arguments; critical tuples on the two resonance sets of type (R).
-6. Lemma 5.1: weak-* convergence of boundary values and the conclusion "analytic and antianalytic"; only the behaviour of q_j on [0,1] is used.
-7. Section 6, terms (b) and (c): Θ is closed under resonances; constants that do not depend on δ_0; the order in which δ_0 and δ are chosen.
-8. Lemma 8.1, Step 3: vanishing of the Euler–Lagrange expression on the image of the Miura map implies that it is 0.
-9. Lemma 8.2: Euler's method near the end points; the variational bound for the largest eigenvalue. Lemma 8.3: exponential representation of the Green function, (W2) uniformly in j.
-10. Lemma 10.1: convergence to the Zakharov–Shabat system after removal of the oscillating term; the direction of the limits μ → ∞, t → 0 in the proof of Theorem 1.4.
-11. **Proposition 11.1 had only one check before the paper, and Proposition 11.2 had none (its proof was written by the hostile auditor); after that only the writer has checked them.** For 11.1: the normal form to third order and the case 3Δ ≡ 0. For 11.2: the lower bound for −⟨J_xu,u⟩ − 2‖u‖², and the choice η = μ², Λ ≈ μ^{−11}.
-12. Section 1.4: the description of arXiv:2605.06722 (Proposition 8.4, the step with Hölder's inequality), of Kupin 2005 (Theorem 3, Corollary 4, Section 6.2; the remark that the further series converge automatically) and of Yan 2018 (Lemma 5).
+The draft version of this file listed twelve points to attack. Both reports go through all of them. No argument was changed; one sentence in the proof of Lemma 4.6 and one in the proof of Proposition 11.2 were made precise (fixes 8 and 11).
 
 ## 5. Checks by the writer (29 December 2026)
 
-- All steps were derived again by hand while the paper was written. One more reading of the whole final text, with all computations, was finished on 29 December 2026, 04:19 PM PT (version with the md5 above); no error was found and nothing was changed.
+- All steps were derived again by hand while the paper was written. One more reading of the whole final text, with all computations, was finished on 29 December 2026, 04:19 PM PT (of the draft, md5 17a60f4e…); no error was found and nothing was changed.
 - Lemmas 2.3 and 2.6: `check_sumrule_geronimus.py` (10 digits; four weights, matrices with up to four eigenvalues outside [−2,2]).
 - The counterexample to Proposition 8.4 of arXiv:2605.06722: by hand and with `preprint_prop_8_4.py`.
 - The normalization of the energies after Propositions 5.2 and 8.4: `check_energies.py` (scattering side against the local densities; 5 digits).
@@ -78,7 +108,8 @@ The programs and their outputs are in `targets/simon-one-critical-point/code_int
 - Opened at the statements used: Nazarov–Peherstorfer–Volberg–Yuditskii (arXiv version 3: Sections 1–3, 6.3), Kupin 2005 (journal version: introduction, Sections 3, 6.1, 6.2), Kupin 2004 (Theorem 0.1), Yan 2018 (arXiv: Theorem 4, Lemmas 4–6), Lukic 2013 and 2016 (introductions), Simon–Zlatoš 2005 (Theorems 1.2–1.4), Golinskii–Zlatoš 2007 (introduction), Breuer–Simon–Zeitouni 2018 (Theorems 2.5, 7.1), Du 2023 (Theorem 4.52), Piao 2026 (arXiv:2605.06722, Sections 1, 3, 8; arXiv:2604.23032, Section 5), Yan 2026 (abstract), Laurens 2023 ((1.10), (2.7)).
 - Bibliographic data of the new entries (Kupin 2005, Koch–Tataru, Laurens, Molchanov–Novitskii–Vainberg) from Crossref; the other entries are those of paper II.
 - Denisov–Kupin 2006 in the arXiv version math/0404506 (introduction, Theorem 2.3).
-- Not opened: Simon's two books (as in papers I and II), Denisov 2004, Laptev–Naboko–Safronov 2003, Koch–Tataru 2018 (abstract only), Molchanov–Novitskii–Vainberg 2001 (quoted after Kupin 2005).
+- Opened in addition by the paper audits: Killip–Simon 2003 (Theorem 1), Laptev–Naboko–Safronov 2003 (Theorem 1.2), Denisov 2004 (statement), Koch–Tataru 2018 (introduction), Du 2023 (Theorems 5.9, 5.12), Laurens 2023 ((1.1), (1.5), (2.7)), Derevyagin–Vinet–Zhedanov 2012 (Section 4), Remling 2011 (introduction). Bibliographic data compared with Crossref.
+- Not opened: Simon's two books (as in papers I and II), Molchanov–Novitskii–Vainberg 2001 (quoted after Kupin 2005), Delsarte–Genin 1986 (quoted after Derevyagin–Vinet–Zhedanov), Willems 1972 (data from Crossref).
 - Search for newer work on 29 December 2026 (arXiv: "higher-order Szegő", "Lukic conjecture", "Verblunsky coefficients", "Killip–Simon"): nothing that contains the theorems.
 
 ## 7. Open points of the paper (Section 1.6 there)

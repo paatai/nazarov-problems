@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+m=1: scattering side 2442.570959, KdV densities 2442.571214
+m=2: scattering side 5728917.235264, KdV densities 5729034.968884
+k=0.3: |a(2k;g)|=1.20734354  |a(k;g^2-g')|=1.20734354
+k=0.8: |a(2k;g)|=1.25679874  |a(k;g^2-g')|=1.25679874
+k=1.5: |a(2k;g)|=1.06420826  |a(k;g^2-g')|=1.06420826

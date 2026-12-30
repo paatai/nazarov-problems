@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+(i) A=(4-y^2)^(2m): H_A(x^t)/t^(4m+3)
+  m=1 t=1/10: 3783.74049  (continuous part 3782.09658, eigenvalues 1.64391)
+  m=1 t=1/20: 4578.28554  (continuous part 4576.66449, eigenvalues 1.62105)
+  m=1 t=1/40: 4937.52401  (continuous part 4935.91061, eigenvalues 1.61341)
+  sum_pm int V''^2+10VV'^2+5V^4 = 159.49491  times 32 = 5103.83711 (quadratic part: (1/2)4^2 int |u''|^2 = 32 int |V''|^2)
+  m=2 t=1/10: 52166002.20660  (continuous part 52165995.92061, eigenvalues 6.28598)
+  m=2 t=1/20: 393435026.08850  (continuous part 393435019.94476, eigenvalues 6.14374)
+  m=2 t=1/40: 1647526698.85511  (continuous part 1647526692.74354, eigenvalues 6.11158)
+(ii) A=(y(4-y^2))^(2k), p=1, q_n=t(f(tn)+(-1)^n g(tn))
+  k=1 mu= 0 t=1/40: H_A/t^3=73.3168  scattering side near y=0: 74.3049  N_b/t^3=137.3749  H_A/N_b=0.534
+  k=1 mu= 0 t=1/80: H_A/t^3=74.0527  scattering side near y=0: 74.3049  N_b/t^3=138.7956  H_A/N_b=0.534
+  k=1 mu= 6 t=1/40: H_A/t^3=90.3674  scattering side near y=0: 81.2342  N_b/t^3=148.1899  H_A/N_b=0.610
+  k=1 mu= 6 t=1/80: H_A/t^3=89.7797  scattering side near y=0: 81.2342  N_b/t^3=146.0372  H_A/N_b=0.615
+  k=1 mu=12 t=1/40: H_A/t^3=117.2863  scattering side near y=0: 81.4043  N_b/t^3=205.0297  H_A/N_b=0.572
+  k=1 mu=12 t=1/80: H_A/t^3=96.7244  scattering side near y=0: 81.4043  N_b/t^3=160.8038  H_A/N_b=0.602
+  k=2 mu= 0 t=1/40: H_A/t^5=37075.3749  scattering side near y=0: 45927.2213  N_b/t^5=71042.0829  H_A/N_b=0.522
+  k=2 mu= 0 t=1/80: H_A/t^5=43367.9152  scattering side near y=0: 45927.2213  N_b/t^5=83611.3757  H_A/N_b=0.519
+  k=2 mu= 6 t=1/40: H_A/t^5=45550.6547  scattering side near y=0: 54242.0187  N_b/t^5=71151.6214  H_A/N_b=0.640
+  k=2 mu= 6 t=1/80: H_A/t^5=51887.5726  scattering side near y=0: 54242.0187  N_b/t^5=83657.7782  H_A/N_b=0.620
+  k=2 mu=12 t=1/40: H_A/t^5=62625.8498  scattering side near y=0: 65941.1328  N_b/t^5=75072.9165  H_A/N_b=0.834
+  k=2 mu=12 t=1/80: H_A/t^5=64896.7872  scattering side near y=0: 65941.1328  N_b/t^5=83922.9427  H_A/N_b=0.773
