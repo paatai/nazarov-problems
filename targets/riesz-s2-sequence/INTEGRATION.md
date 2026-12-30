@@ -24,3 +24,15 @@ Not for the repository: `yaml_changes.yaml`, `PROPOSAL_paper.md`, `SHEET_READY.t
 - There is no paper yet. `PROPOSAL_paper.md` recommends a short paper of its own and has the exact notes for two older papers.
 - The integrator is the blind reader of this target.
 - No new literature search was made during the integration.
+
+## (e) Addition B and the paper, 29 December 2026, 23:23 PT
+
+The second reading of Addition B is positive (`second_reader_addition_B.md`: VALID, nothing to repair). So the first item of (d) is settled:
+- `problems/N055-growth-at-infinity-of-nonzero-reflectionless-mea/problem.tex`: new theorem on all large radii in the subsection "The orders 1<s<=3", with an outline; new md5 12f42863f46e7d3a030227037b3088ea, base eea929bdb0a75195e7cca71c09a976a9, 13 pages.
+- `problems.yaml`: `EX/integration/n055/final_B/yaml_changes_B.yaml` replaces `yaml_changes.yaml`.
+- `AUDIT.md`: Addition B, the second reader, the paper.
+- New paper `paper/reflectionless-growth-small-order` (draft, paper audit pending). It contains both theorems.
+- Dated notes for two older papers: `EX/integration/n055/final_B/DONE_B.txt`.
+
+Second line for the block P104-Q3 of `catalog/openness/B_riesz.md`:
+- 2026-12-29, 23:13 PT: status unchanged (STILL OPEN). **Larger exponents for all large radii, \(s=2\) and \(s=3\), by this project** (proof found in the blind reconstruction, second reader VALID; `targets/riesz-s2-sequence/AUDIT.md`, Addition B; sheet N055): for \(1<s\le3\), every \(d>s\) and every nonzero nice reflectionless \(\mu\), \(R^{-g}\mu(B(0,R))\to\infty\) as \(R\to\infty\) for every \(g<\frac{2s}{s+3}\); for \(s=2\) every \(g<\frac45\) (before: \(g<\frac15\)), for \(s=3\) every \(g<1\) (before: \(g<0.0105\)). Question 10.4 asks for an exponent above \(\frac s2\) and stays open for these \(s\).

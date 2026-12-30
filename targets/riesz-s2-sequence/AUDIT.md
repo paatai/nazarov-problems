@@ -10,7 +10,9 @@ Curated by Paata Ivanisvili
 
 **Theorem.** Let 1 < s ≤ 3, d > s, and let μ ≠ 0 be nice and reflectionless. Then limsup_{R→∞} R^{−2s/3}μ(B(0,R)) = ∞. In particular, for s = 2 and every d ≥ 3 there are R_j → ∞ with μ(B(0,R_j)) ≥ R_j^{4/3}.
 
-*Not claimed:* Question 10.4 as printed (all large R). For s = 2 it stays open.
+**Addition B (added 29 December 2026, after 23:13 PT).** Let 1 < s ≤ 3, d > s, and let μ ≠ 0 be nice and reflectionless. Then R^{−g}μ(B(0,R)) → ∞ as R → ∞ for every g < 2s/(s+3); for s = 2 every g < 4/5, for s = 3 every g < 1. Before, for all large R only g < 1/5 and g < 0.0105 were known in these two cases (`paper/reflectionless-growth`, Theorem 1).
+
+*Not claimed:* Question 10.4 as printed (exponent above s/2 for all large R). For s = 2 and s = 3 it stays open.
 
 ## Checks
 
@@ -19,7 +21,7 @@ Curated by Paata Ivanisvili
 | g < 2s/3, 1 < s ≤ 3, all d > s | Sections 1, 2 | VALID, every step derived again, own programs | PROVED as stated, own proof |
 | end point g = 2s/3 | Section 3 | VALID | PROVED (Addition A; found without knowing Section 3 of the constructor, the statements file did not contain it) |
 | s = 2, d ≥ 4 | special case | VALID | PROVED |
-| **Addition B:** lim R^{−g}μ(B(0,R)) = ∞ for every g < 2s/(s+3), all large R | not there | not there | proved there by the blind reader. **Second reading not finished** (`EX/n055_additionB_second_reader.md`). Not used on the sheet |
+| **Addition B:** lim R^{−g}μ(B(0,R)) = ∞ for every g < 2s/(s+3), 1 < s ≤ 3, all d > s, all large R | not there | not there | proved there by the blind reader. **Second reader: VALID, nothing to repair** (22:37–23:13; every step derived again, and also the proof of the key inequality, Proposition 3) |
 
 ## Files
 
@@ -28,7 +30,8 @@ Curated by Paata Ivanisvili
 | `constructor_S2.md` | 5ae62542b3a670281adf2bc61db33be4 | the audited text, unchanged |
 | `blind_statements_S2.md` | 4776c7aad609816aadaffc5ee88cca96 | statements given to the blind reader |
 | `audit_hostile_S2.md`, `code_audit_S2/` | 22124ee17dbe71e9844bf7eb03d5967d | hostile audit, two programs with outputs |
-| `blind_reconstruction_S2.md`, `code_blind_S2/` | fa1e6eb9be38c51a6f76c3971f185c69 | blind reconstruction, three programs |
+| `blind_reconstruction_S2.md`, `code_blind_S2/` | fa1e6eb9be38c51a6f76c3971f185c69 | blind reconstruction, three programs; Addition B is near its end |
+| `second_reader_addition_B.md` | f466526cf98a4e695accee6a1f935964 | second reading of Addition B |
 
 In the exchange folder the last two reports have the names `n055_s2_audit_hostile.md` and `n055_s2_blind_reconstruction.md`.
 
@@ -45,12 +48,12 @@ Both test the reflectionless equation for ν = χ_Rμ with a field that is a Rie
 |---|---|
 | **F1** credit and exact novelty: larger exponents ⅔⌈s⌉ are known for non-integer s < 3; for s = 3 all g < 2 are known; the method is that of `paper/reflectionless-cubic-identity` and `paper/riesz-square-function` | sheet, after the Theorem and in "Novelty and credit"; below |
 | **F2** state the end point together with g < 2s/3 | sheet, statement of the Theorem |
-| **F3 to F6** four cosmetic additions to the proof (dominated convergence in Step 1; continuity of X_h; the angle Θ_0; the split in Step 5(d)) | not carried out in the constructor's text, which is copied unchanged; to be done in the paper |
+| **F3 to F6** four cosmetic additions to the proof (dominated convergence in Step 1; continuity of X_h; the angle Θ_0; the split in Step 5(d)) | not carried out in the constructor's text, which is copied unchanged; not needed in the paper, which uses the other proof |
 
 ## Known and new
 
-Known: the theorem for non-integer s < 3 with the larger exponent ⅔⌈s⌉ (s < d−1); for s = 3 all g < 2; the two lemmas of Jaye and Nazarov on which both proofs start (Part I, Lemma 7.1; Part II, Lemma 10.1); the form for equal orders and its positivity for s ≤ 3 (`paper/riesz-square-function`); the scheme with square functions and iteration (`paper/reflectionless-cubic-identity`). New as far as we can tell: the case s = 2, the end point for s = 3, and the passage to equal orders. The auditor made three web searches and found no growth theorem for reflectionless measures of order 2; the search was short.
+Known: the theorem for non-integer s < 3 with the larger exponent ⅔⌈s⌉ (s < d−1); for s = 3 all g < 2; the two lemmas of Jaye and Nazarov on which both proofs start (Part I, Lemma 7.1; Part II, Lemma 10.1); the form for equal orders and its positivity for s ≤ 3 (`paper/riesz-square-function`); the scheme with square functions and iteration (`paper/reflectionless-cubic-identity`). New as far as we can tell: the case s = 2, the end point for s = 3, the passage to equal orders, and Addition B for s = 2 and s = 3. (For non-integer s < 3, s < d−1, Theorem 3(a) of `paper/reflectionless-cubic-identity` has the larger exponent 2k/(3s+3−2k), k = ⌈s⌉; at k = s this formula gives 2s/(s+3).) The auditor made three web searches and found no growth theorem for reflectionless measures of order 2; the search was short.
 
 ## Independence
 
-Constructor, hostile auditor and blind reader are three different automated readers. The blind reader had read the sheets N052 and N055, as the statements file allows; they describe the method for non-integer s. The blind reader is also the integrator (sheet, this record). There is no paper yet; see `PROPOSAL_paper.md` in the exchange folder.
+Constructor, hostile auditor and blind reader are three different automated readers. The blind reader had read the sheets N052 and N055, as the statements file allows; they describe the method for non-integer s. The blind reader is also the integrator (sheet, this record). The second reader of Addition B is a fourth one. Paper: `paper/reflectionless-growth-small-order` (draft of 29 December 2026, paper audit pending); it contains both theorems, with the audit's fixes F1 and F2 and the second reader's remarks 1 to 3. F3 to F6 concern the constructor's proof, which the paper does not use.

@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+part 1: cases 14432 violations 0 min A 3.5100043726228407e-12 min (pi-A)/min(1,y) 0.0018783755178868931
+part 2: cases 3520 violations 0 min (pi-A)/min(1,y) 0.014075876650704968

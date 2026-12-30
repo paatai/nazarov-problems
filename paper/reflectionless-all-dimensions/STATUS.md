@@ -4,12 +4,14 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**29 December 2026, 23:38 PT: notes on a later paper.** Dated notes: for 1 < s <= 3, s = 2 included, growth along a sequence of radii with the exponent 2s/3, and for all large radii with every exponent below 2s/(s+3) (new paper `paper/reflectionless-growth-small-order`, draft). One reference added; no theorem and no proof changed. `main.tex` md5 2cda61ae5a592345b68024710a7d49ee (before: 54ad2fd7d0a925ba7f224498d2a5a6c7).
+
 "Reflectionless measures for Riesz transforms in all dimensions: a virial inequality for positive measures, Wolff energy and growth". Version 1.1, 29 December 2026, 22:03 PT (audited draft: version 1, 29 December 2026, 21:03 PT). Problems N041, N045, N050, N055, N060 (all stay partial); it also concerns N052. No new pair (s,d) of N041, N045 or N050 is settled. No proof uses a computation.
 
 | | |
 |---|---|
 | Pages | 30 (audited draft: 29), 28 references (25), `amsart` |
-| `main.tex` | md5 `54ad2fd7d0a925ba7f224498d2a5a6c7` (audited draft: `cf87ff32ddaf8a6b7f750aca744bbc0c`) |
+| `main.tex` | md5 `2cda61ae5a592345b68024710a7d49ee` (audited draft: `cf87ff32ddaf8a6b7f750aca744bbc0c`) |
 | `main.pdf` | md5 `f5ca00a72c04ac85718a6f61076a00b6` (contains a time stamp, changes with every build) |
 | Audit 1 | `AUDIT_paper_1.md`, md5 `21464675983876e635f5aa60fa5ac7af`: 0 fatal, 0 major, 6 minor, 3 cosmetic; programs in `code_audit1/` |
 | Audit 2 | `AUDIT_paper_2.md`, md5 `7c84d60cb0a2de66291656124594e277`: 0 fatal, 0 major, 3 minor, 6 cosmetic; programs in `code_audit2/` (called `n041_paper_audit2_code/` in the report) |

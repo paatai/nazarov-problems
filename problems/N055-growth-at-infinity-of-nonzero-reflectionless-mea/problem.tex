@@ -35,7 +35,7 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583, DOI~10.4171/JEMS/844; arXiv:1507.08329; \S10 ``Behaviour at Infinity'', Question~10.4, p.~28 (context p.~25) \cite{JN19}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer to Question~10.4 is yes for $1<s<\frac{1+\sqrt{97}}6\approx1.808$, for $2<s<\frac{1+\sqrt{17}}2\approx2.561$, and, if $d\le11$, for $3<s<\frac{5+\sqrt{217}}6\approx3.288$.} (For $1<s<\frac43+\eta_d$ there is no nonzero measure of this kind, see problem N052.) Along a sequence of radii $R\to\infty$ the bound $\mu(B(0,R))\ge R^{s/2+\varepsilon}$ holds for every $s\in(1,d-1)$, integer or not, with some $\varepsilon=\varepsilon(s)>0$; for $s=2$ this is true for every $\varepsilon\le\frac13$. For all large $R$ and all other $s\in(1,d-1)$, integer or not, we have only smaller exponents: $\mu(B(0,R))\ge cR^b$ with an explicit $b=b(s)>0$. Open: the exponent $\frac s2+\varepsilon$ for all large $R$ and the other $s$, in particular for integer $s$; the strong form $\varepsilon=\frac s2$ --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer to Question~10.4 is yes for $1<s<\frac{1+\sqrt{97}}6\approx1.808$, for $2<s<\frac{1+\sqrt{17}}2\approx2.561$, and, if $d\le11$, for $3<s<\frac{5+\sqrt{217}}6\approx3.288$.} (For $1<s<\frac43+\eta_d$ there is no nonzero measure of this kind, see problem N052.) Along a sequence of radii $R\to\infty$ the bound $\mu(B(0,R))\ge R^{s/2+\varepsilon}$ holds for every $s\in(1,d-1)$, integer or not, with some $\varepsilon=\varepsilon(s)>0$; for $s=2$ this is true for every $\varepsilon\le\frac13$. For all large $R$ and all other $s\in(1,d-1)$, integer or not, we have only smaller exponents: $\mu(B(0,R))\ge cR^b$ with an explicit $b=b(s)>0$, for $s=2$ with every $b<\frac45$ and for $s=3$ with every $b<1$. Open: the exponent $\frac s2+\varepsilon$ for all large $R$ and the other $s$, in particular for integer $s$; the strong form $\varepsilon=\frac s2$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -179,8 +179,8 @@ For signed measures this is false if $s$ and $d$ are large.
 
 \noindent\emph{Novelty and credit.} The inequality for positive measures, the second Theorem of this subsection for $1<s\le d-1$ and the first one for the part of $8<s<d-7$ that was open are new as far as we can tell. That a form with the Riesz transform and a radial weight can be positive for functions of constant sign and indefinite for general functions was observed by Balodis and C\'ordoba \cite{BC07} for another kernel. For $d-1<s<d$ there is no nonzero nice reflectionless measure \cite[Proposition~3.3]{JN19}. That $r^{1-s}E(r)$ is almost non-decreasing is a monotonicity formula of the kind that is known for stationary harmonic maps.
 
-\subsection*{The orders $1<s\le3$, in particular $s=2$: growth along a sequence of radii}
-The following theorem was added on 29~December 2026 (night). It again concerns a sequence of radii, not Question~10.4 itself. It settles the case $s=2$, $d\ge4$, which the theorems above leave open.
+\subsection*{The orders $1<s\le3$, in particular $s=2$}
+The two theorems of this subsection were added on 29~December 2026 (night). The first one again concerns a sequence of radii, not Question~10.4 itself. It settles the case $s=2$, $d\ge4$, which the theorems above leave open.
 
 \begin{theorem*}
 Let $1<s\le3$ and $d>s$, and let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$. Then
@@ -214,7 +214,24 @@ Since $F(R)\le CR^g$, iteration with a small fixed $\eta$ shows that $F(R)$ is b
 
 \noindent\emph{Novelty and credit.} The theorem is new for $s=2$, and for $s=3$ at the end point, as far as we can tell. The method is that of the first Theorem: quadratic forms for two Riesz transforms, square functions, and iteration in $R$; the two facts on reflectionless measures in steps~1 and~2 are due to Jaye and Nazarov. For $\kappa=0$ the positivity in step~2 for $s\le3$ in every dimension is known from the work on problem N041. New is that the equation is tested with a field of slightly smaller order; this removes the error of the mollification, and the limit $\kappa\to0$ needs only weak convergence. A second proof, found independently, compares fields of the orders $s-a$ and $s-b$ with $a,b\to0^+$.
 
-% PLACE FOR ADDITION B (all large radii, every g < 2s/(s+3); s = 2: g < 4/5). Not on the sheet: second reading not finished, see targets/riesz-s2-sequence/AUDIT.md.
+\medskip\noindent\textbf{All large radii.} The inequality of step~2 also gives a bound for all large $R$, as in Question~10.4, but with an exponent below $\frac s2$.
+\begin{theorem*}
+Let $1<s\le3$ and $d>s$, and let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$. Then
+\[
+\lim_{R\to\infty}R^{-g}\mu(B(0,R))=\infty\qquad\text{for every }g<\frac{2s}{s+3} .
+\]
+\end{theorem*}
+\noindent For $s=2$ these are the exponents $g<\frac45$, for $s=3$ the exponents $g<1$. In these two cases the earlier results below give only $g<b_*(2)=\frac15$ and $g<b_*(3)\approx0.0105$. For non-integer $s<3$ part~(a) of the first Theorem is better; its exponent $\frac{2k}{3s+3-2k}$ becomes $\frac{2s}{s+3}$ for $k=s$. (Checks: this proof was found in the blind reconstruction of the preceding theorem, and a second reader derived every step of it again.)
+
+\medskip\noindent\emph{Outline of the proof.} If the theorem fails for some $g$, then there are arbitrarily large $R$ with $\mu(B(0,8R))\le C\mu(B(0,R))$ and $\mu(B(0,8R))\le CR^{g'}$, where $g'$ is slightly larger than $g$. For such an $R$ the Riesz transform of $\nu=\chi_R\mu$, renormalized at infinity, is on $\nu$ a bounded function $V$ with $|V(x)-V(x')|\le C\frac{|x-x'|}R\bigl(1+\log^+\frac R{|x-x'|}\bigr)$. Since $K$ is odd,
+\[
+\int|V|^2d\nu=\tfrac12\iint K(x-y)\cdot(V(x)-V(y))\,d\nu\,d\nu\le\frac CR\iint|x-y|^{1-s}\bigl(1+\log^+\tfrac R{|x-y|}\bigr)\,d\nu\,d\nu .
+\]
+Let $m=\nu(\R^d)$ and $\alpha=mR^{-s}$. The pairs with $|x-y|\ge\eta R$ contribute at most $C\eta^{1-s}\alpha m$, up to logarithms. For the other pairs one uses the densities and steps~2 and~3. With $\eta=\alpha^{1/(s+1)}$ this gives
+\[
+\iint_0^\infty|U_r(x)|^2\frac{dr}r\,d\nu(x)\le C\Bigl(1+\log\frac1\alpha\Bigr)^3\alpha^{\frac2{s+1}}\,m .
+\]
+If $g'<\frac{2s}{s+3}$, the right side tends to $0$ along these $R$, and $\mu=0$ follows as in step~4. This theorem, too, is new for $s=2$ and $s=3$, as far as we can tell.
 
 \subsection*{Earlier results, for all $1<s<d-1$}
 \begin{quote}
@@ -341,14 +358,16 @@ chains of dense balls along a ray (radial filaments) make the cut bounds of (10)
 {\raggedright
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.\\
-Audit records: \texttt{targets/reflectionless-square-function/AUDIT.md} (first Theorem and Corollary), \texttt{targets/riesz-reflectionless-additions/AUDIT.md} (second Theorem, Part~B there: one audit and one independent reconstruction, 29~December 2026), \texttt{targets/riesz-all-dimensions-3/AUDIT.md} (the two theorems on all dimensions; 29~December 2026), \texttt{targets/riesz-all-dimensions/AUDIT.md} (light balls), \texttt{targets/riesz-s2-sequence/AUDIT.md} (theorem for $1<s\le3$; 29~December 2026; with two complete proofs), \texttt{targets/reflectionless-growth/AUDIT.md} (earlier results).\\
+Audit records: \texttt{targets/reflectionless-square-function/AUDIT.md} (first Theorem and Corollary), \texttt{targets/riesz-reflectionless-additions/AUDIT.md} (second Theorem, Part~B there: one audit and one independent reconstruction, 29~December 2026), \texttt{targets/riesz-all-dimensions-3/AUDIT.md} (the two theorems on all dimensions; 29~December 2026), \texttt{targets/riesz-all-dimensions/AUDIT.md} (light balls), \texttt{targets/riesz-s2-sequence/AUDIT.md} (the two theorems for $1<s\le3$; 29~December 2026; with two complete proofs of the first one), \texttt{targets/reflectionless-growth/AUDIT.md} (earlier results).\\
 Paper with the complete proofs of the first Theorem and the Corollary (Theorem~3 and Corollary~4 there): Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for $1<s\le\frac43$, and growth}
 (\texttt{paper/\allowbreak reflectionless-cubic-identity/\allowbreak main.pdf}, 25~pp.; paper final, passed two independent paper audits).\\
 Paper on the second Theorem and on the earlier results: Curated by Paata Ivanisvili, \emph{Power growth of reflectionless measures for Riesz transforms} (\texttt{paper/reflectionless-growth/main.pdf};
 version~3, 32~pp.; paper final, passed two independent paper audits; the second Theorem is Theorem~3 there, with the complete proof in the new Section~14). Version~2 (25~pp., both passes of the earlier results) superseded version~1, \emph{Isolated clusters and gaps in
 reflectionless measures for Riesz transforms} (13~pp., first pass).\\
 Paper on the two theorems on all dimensions: Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms in all dimensions: a virial inequality for positive measures, Wolff energy and growth}
-(\texttt{paper/\allowbreak reflectionless-all-dimensions/\allowbreak main.pdf}; paper final, passed two independent paper audits).\par}
+(\texttt{paper/\allowbreak reflectionless-all-dimensions/\allowbreak main.pdf}; paper final, passed two independent paper audits).\\
+Paper on the two theorems for $1<s\le3$: Curated by Paata Ivanisvili, \emph{Growth of reflectionless measures for Riesz transforms of order at most three}
+(\texttt{paper/\allowbreak reflectionless-growth-small-order/\allowbreak main.pdf}, 13~pp.; draft with complete proofs, paper audit pending).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
