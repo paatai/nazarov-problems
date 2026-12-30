@@ -1,0 +1,543 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Iterated averages and heat smoothing in Gauss space},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\M}{\mathbf{E}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\hO}{\hat\omega}
+\newcommand{\hP}{\hat\Psi}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+
+\begin{document}
+\title{Iterated averages and heat smoothing in Gauss space}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 47D07, 42C10; Secondary 60J60, 60E15, 39B62}
+\keywords{heat smoothing conjecture, tail spaces, Ornstein--Uhlenbeck semigroup, Hermite polynomials, log-convexity, R\'enyi entropy}
+\begin{abstract}
+Let $f$ be a polynomial on $\R^n$ whose Hermite expansion has no terms of degree less than $d$, and let $P_t$ be the Ornstein--Uhlenbeck semigroup. For $p>2$ the Gaussian form of the heat smoothing conjecture of Mendel and Naor asks whether $\|P_tf\|_p\le e^{-c_pdt}\|f\|_p$ for all $t\ge0$, where $c_p>0$ does not depend on the dimension. For every $p>2$ we prove that $\|P_tf\|_p\le\exp(-c_pdt/\log(ed))\|f\|_p$ for all $t\ge0$, and that $\|P_tf\|_p\le\exp(-c_pdt/\log(e/t))\|f\|_p$ for $0<t\le1$. For $p>4$ the best rate known before was $d/(\log d)^2$, which is due to Cortooms. The function $f$ may have values in a Hilbert space. The main tool is a convexity theorem for iterated averages. Let $1<r<2$, $g>0$, $K_0=P_{R_0}g$ and $K_j=P_{R_j}(K_{j-1}^r)$ for $1\le j\le m$, with $R_j=\lambda^j\rho_0s$. If $\lambda$ is large in terms of $r$ and $m$, then $\log\E K_m^r$ is a convex function of $s$ in every dimension. A single average has this property only for exponents up to $2$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+\subsection{The question}
+Let $\gamma$ be the standard Gaussian measure on $\R^n$, $\E$ its expectation and $\|f\|_p=(\E|f|^p)^{1/p}$. Let $L=\Delta-x\cdot\nabla$, $N=-L$ and $P_t=e^{tL}=e^{-tN}$, $t\ge0$. So $NH=kH$ and $P_tH=e^{-kt}H$ for Hermite polynomials $H$ of degree $k$. For $d\ge1$ let $\cT_d$ be the space of all finite sums of Hermite polynomials of degrees at least $d$ with coefficients in a real or complex Hilbert space $\cH$. We call the elements of $\cT_d$ \emph{$d$-tails}. In this paper constants never depend on the dimension $n$ or on $\cH$.
+
+Mendel and Naor \cite[Remark~5.5]{MN14} asked, for real functions on the Hamming cube $\{-1,1\}^n$ with the corresponding semigroup and for $p\ge2$, whether there is $c_p>0$ with
+\begin{equation}\label{eq:HS}
+\|P_tf\|_p\le e^{-c_pdt}\|f\|_p\qquad\text{for all $t\ge0$, all $d\ge1$ and all $d$-tails $f$.}
+\end{equation}
+This is the \emph{heat smoothing conjecture} \cite[Conjecture~1.1]{HMO17}. By the central limit theorem a positive answer on the cube implies \eqref{eq:HS} in Gauss space, see \cite[Section~1.1]{EI23}; the converse is not known. In Gauss space \eqref{eq:HS} is open for every $p>2$. For $p=2$ it is trivial, and for $1<p<2$ it is false, on the cube and in Gauss space (Heilman and Ivanisvili \cite{HI26}).
+
+The following is known for $p>2$. Meyer \cite{Mey84} proved \eqref{eq:HS} with $\min\{t,t^2\}$ in place of $t$; see \cite[Lemma~5.4]{MN14}. Cortooms \cite[Theorem~1]{Cort26} proved the rate $c_pd/(\log d)^2$ in place of $c_pd$ on the cube, also for values in a Hilbert space and for the quadratic form in Theorem~\ref{thm:main}(c); so this rate holds in Gauss space too. For $2<p\le4$ the companion paper \cite{HSG} has the rate $cd/\log(ed)$, on the cube and in Gauss space. For $d=1$ inequality \eqref{eq:HS} is known on the cube and in Gauss space for all $1<p<\infty$ \cite[Theorem~1.2, Proposition~5.5]{HMO17}; in Gauss space and for $p\ge2$ see also Cattiaux, Guillin and Roberto \cite{CGR10}. In dimension one Eskenazis and Ivanisvili \cite[Corollary~2]{EI23} proved $\|Nf\|_p\ge c_pd\,\|f\|_p$ for all $1<p<\infty$, without a logarithm.
+
+\subsection{Results}
+\begin{theorem}\label{thm:main}
+For every $p\ge2$ there is $c_p>0$ such that for all $n,d\ge1$ and all $f\in\cT_d$:
+\begin{enumerate}
+\item[(a)] $\|P_tf\|_p\le\exp\bigl(-\frac{c_pdt}{\log(e/t)}\bigr)\|f\|_p$ for $0<t\le1$, and $\|P_tf\|_p\le e^{-c_pdt}\|f\|_p$ for $t\ge1$;
+\item[(b)] $\|Nf\|_p\ge c_p\,\dfrac d{\log(ed)}\,\|f\|_p$;
+\item[(c)] $\re\E|f|^{p-2}\ip f{Nf}\ge c_p\,\dfrac d{\log(ed)}\,\E|f|^p$, and therefore $\|P_tf\|_p\le\exp\bigl(-\frac{c_pdt}{\log(ed)}\bigr)\|f\|_p$ for all $t\ge0$.
+\end{enumerate}
+\end{theorem}
+
+For $p>4$ this is new. It removes one of the two logarithms of the rate in \cite{Cort26}, but only in Gauss space; on the cube the best rate for $p>4$ is still that of \cite{Cort26}. For $2<p\le4$ the theorem is contained in \cite{HSG}; here it has another proof, which is short in this case. For $t\ge1$ part (a) follows from Meyer's theorem. The bounds for $P_t$ hold for all $f\in L^p(\gamma;\cH)$ whose Hermite coefficients of degree less than $d$ vanish (Remark~\ref{rem:Lp}). The constant in \eqref{eq:HS} cannot be larger than $\frac2p+o(1)$ as $d\to\infty$; this follows from the examples on the Gaussian line in the proof of \cite[Theorem~5]{Cort26}. So $\log\|P_tf\|_p^p$ is not a convex function of $t$ in general, although it is convex for $p=2$. The following theorem is a substitute.
+
+Let $\cP$ be the set of all smooth functions on $\R^n$ all of whose derivatives have at most polynomial growth.
+
+\begin{theorem}\label{thm:conv}
+Let $1<r<2$ and let $m\ge0$ be an integer. There is a number $\lambda_0=\lambda_0(r,m)$ such that the following holds in every dimension $n$. Let $\lambda\ge\lambda_0$, $\rho_0>0$, $\rho_j=\lambda^j\rho_0$, let $g_0\in\cP$ be real with $\inf g_0>0$, and for $s>0$ let
+\begin{equation}\label{eq:iter}
+K_0=P_{\rho_0s}g_0,\qquad K_j=P_{\rho_js}\bigl(K_{j-1}^r\bigr)\quad(1\le j\le m).
+\end{equation}
+Then $s\mapsto\log\E K_m^r$ is convex on $(0,\infty)$.
+\end{theorem}
+
+The total exponent $r^{m+1}$ can be any number larger than $1$. For $m=0$ the theorem says that $s\mapsto\log\E(P_sg_0)^r$ is convex for $1<r<2$; this holds for $r=2$ as well. It is a known property of the R\'enyi entropy, which Wu and Yu \cite[Theorem~4]{WY26} proved on weighted manifolds with nonnegative Ricci curvature. For $r>2$ it is false in high dimensions (Proposition~\ref{prop:sharp}). Therefore we average several times.
+
+\subsection{Idea of the proof}\label{ss:idea}
+Let $p=2q>2$, let $f$ be a $d$-tail and $g=P_T|P_tf|^2$ with two times $t$ and $T$. For $q=1$ the logarithm of $\E g^q=\|P_tf\|_2^2$ is a convex function of $t$, and this gives the rate $d$. For $q\le2$ one can study $\E g^q$ as in \cite{HSG}: along the lines $T=T_1+\ell(t-t_1)$ its logarithm is convex up to an error term, which comes from the kernel of $P_T$ and is harmless if $\ell\ge\log(1/T_1)$. For $q>2$ this fails, since then already $\log\E(P_sg)^q$ is not convex in $s$. The reason is one term in the second derivative, $\E|\nabla^2\log g|^2$ with respect to the density $g^q/\E g^q$. Its coefficient is a positive multiple of $2-q$.
+
+We replace the power $q$ by several powers $r<2$ with $r^{m+1}=q$, and we take an average after each of them, as in \eqref{eq:iter}. The second derivative of $\log\E K_m^r$ can be computed exactly along the Markov chain that belongs to the iterated averages. After several integrations by parts all terms of third order cancel, and what remains is a sum of variances and a quadratic form in the Hessians and the gradients of $\log K_0,\dots,\log K_m$. The diagonal terms of this form have the factors $2(r-1)(2-r)\rho_j^2>0$. The other terms are small if the speeds $\rho_j$ grow fast enough. Only full contractions of the Hessians occur, no traces, so the dimension does not enter. In this way we obtain Theorem~\ref{thm:conv}, and for $d$-tails the inequality
+\begin{equation}\label{eq:onetime}
+C_p\,\ell\;\E g^{q-1}P_T|\nabla f|^2\ \ge\ d\,\bigl(1-e^{-2T}\bigr)^{1/\ell}\,\E g^q,\qquad g=P_T|f|^2,\ T>0,\ \ell\ge1,
+\end{equation}
+see Theorem~\ref{thm:onetime}. This is an inequality at one time. For small $T$ we take $\ell=\log(e/T)$. Then the left side of \eqref{eq:onetime} has the factor $\log(e/T)$, and this is the only place where a logarithm is lost. Theorem~\ref{thm:main}(a) follows by integration along the segment from $(t,T)=(0,\tau)$ to $(\tau,0)$, on which $\E g^q$ connects $\E(P_\tau|f|^2)^q\le\|f\|_p^p$ with $\|P_\tau f\|_p^p$. For part (c) we use a comparison of quadratic forms from \cite[Section~4]{Cort26}. Hypercontractivity is not used.
+
+\subsection{What remains open}
+Inequality \eqref{eq:HS} is open for every $p>2$, on the cube and in Gauss space of dimension $n\ge2$. We do not know whether the logarithm in Theorem~\ref{thm:main} is necessary. For $p>4$ we do not know whether the rate $c_pd/\log(ed)$ holds on the cube. The formula for the second derivative in Section~\ref{ss:second} has an analogue there, but the integrations by parts in Section~\ref{ss:form} use the chain rule. In Section~\ref{sec:outer} we show that on the cube at least the last of the averages does not disturb convexity.
+
+\section{Preliminaries}\label{sec:prel}
+A complex Hilbert space is a real one with the scalar product $\re\ip\cdot\cdot$, and a $d$-tail has only finitely many coefficients. So we may and do assume that $\cH=\R^\nu$ with the scalar product $\ip\cdot\cdot$. For $u\colon\R^n\to\cH$ let $|\nabla u|^2=\sum_i|\partial_iu|^2$ and $|\nabla^2u|^2=\sum_{i,k}|\partial_i\partial_ku|^2$. For symmetric matrices $S\!:\!S'=\operatorname{tr}SS'$, $|S|^2=S\!:\!S$ and $S[\xi,\zeta]=\xi\cdot S\zeta$. We use Mehler's formula
+\begin{equation}\label{eq:mehler}
+P_t\varphi(x)=\E\,\varphi\bigl(e^{-t}x+(1-e^{-2t})^{1/2}Z\bigr),
+\end{equation}
+where $Z$ has the law $\gamma$, and the relations $\nabla P_t=e^{-t}P_t\nabla$, $LP_t=P_tL$, $\nabla L=L\nabla-\nabla$ and $\E\varphi L\psi=-\E\nabla\varphi\cdot\nabla\psi$. Integrations by parts and differentiations under the integral are justified by the following lemma.
+
+For $S>0$ let $\cP_S$ be the set of all smooth functions $\varphi$ on $[0,S]\times\R^n$ such that every derivative $\partial_s^k\partial_x^\alpha\varphi$ is bounded by $C(1+|x|)^M$ with numbers $C,M$ that depend on $\varphi,k,\alpha$.
+
+\begin{lemma}\label{lem:smooth}
+These sets have the following properties.
+\begin{enumerate}
+\item[(a)] $\cP_S$ is an algebra and it is stable under $\partial_s$ and $\partial_{x_i}$. If $\varphi\in\cP_S$ is real and $\inf\varphi>0$, then $\log\varphi$ and all powers of $\varphi$ belong to $\cP_S$.
+\item[(b)] Let $\varphi\in\cP_S$, let $R(s)=R_*+\rho s$ with $R_*,\rho\in\R$ and $R\ge0$ on $[0,S]$, and $\psi(s,\cdot)=P_{R(s)}\varphi(s,\cdot)$. Then $\psi\in\cP_S$, $\partial_s\psi=P_{R(s)}\partial_s\varphi+\rho L\psi$ on $[0,S]$, and $\inf\psi\ge\inf\varphi$ if $\varphi$ is real.
+\item[(c)] Let $u\ne0$ be a polynomial and let $R$ be as in \textup{(b)}, with $R>0$ on $[0,S]$. Then $(s,x)\mapsto(P_{R(s)}|P_su|^2)(x)$ belongs to $\cP_S$, and its infimum over $[0,S]\times\R^n$ is positive.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) follows from the chain rule. (b) Let $R=R(s)>0$, $e=e^{-R}$ and $\sigma=(1-e^2)^{1/2}$. We differentiate $\psi(s,x)=\E\varphi(s,ex+\sigma Z)$. Since $\sigma\sigma'=\rho e^2$ and $\E Z\cdot\nabla\varphi(s,ex+\sigma Z)=\sigma\,\E\Delta\varphi(s,ex+\sigma Z)$, the derivatives of $e$ and $\sigma$ contribute $-\rho e\,x\cdot P_R\nabla\varphi+\rho e^2P_R\Delta\varphi=\rho L\psi$. So $\partial_s\psi=P_R\varphi_1$ with $\varphi_1=\partial_s\varphi+\rho L\varphi\in\cP_S$, and no negative power of $\sigma$ is left. The right side is continuous on $[0,S]\times\R^n$. So the formula also holds at an end point of $[0,S]$ at which $R=0$, and if $R$ is identically $0$ it is trivial. Now iterate, and use $\nabla P_R=e^{-R}P_R\nabla$.
+
+(c) By (b) it remains to find a lower bound. Let $D$ be the degree of $u$, $u_D\ne0$ its Hermite component of degree $D$, $R=R(s)$ and $\sigma=(1-e^{-2R})^{1/2}$. For fixed $s$ and $x$ consider $v(z)=(P_su)(e^{-R}x+\sigma z)$, a polynomial in $z$. Its Hermite component of degree $D$ is determined by the homogeneous part of degree $D$. So it is equal to $\sigma^De^{-Ds}u_D(z)$, and $(P_R|P_su|^2)(x)=\|v\|_2^2\ge\sigma^{2D}e^{-2Ds}\|u_D\|_2^2$. The right side does not depend on $x$, and it is a positive continuous function of $s\in[0,S]$.
+\end{proof}
+
+\section{Iterated averages}\label{sec:iter}
+\subsection{The setting}\label{ss:setting}
+Let $m\ge0$, $1<r\le2$, $a=r-1\in(0,1]$, $\rho_0,\dots,\rho_m>0$ and $S>0$. A dash denotes $d/ds$, $s\in[0,S]$. Let $K_0\in\cP_S$ be real with $\inf K_0>0$, and suppose that there are $J,J_2\in\cP_S$ such that
+\begin{equation}\label{eq:K0}
+K_0'=\rho_0LK_0-2J,\qquad K_0''=2\rho_0LK_0'-\rho_0^2L^2K_0+4J_2 .
+\end{equation}
+Let $R_j=\rho_js$, $K_j=P_{R_j}(K_{j-1}^r)$ for $1\le j\le m$, and $F=\E K_m^r$. By Lemma~\ref{lem:smooth} all $K_j$ are in $\cP_S$ and have positive infima. There are two examples.
+\begin{itemize}
+\item[(A)] $K_0=P_{\rho_0s}g_0$ with $g_0$ as in Theorem~\ref{thm:conv}. Then \eqref{eq:K0} holds with $J=J_2=0$.
+\item[(B)] $K_0=P_{T+\ell s}|u|^2$ with $u=P_su_0$, a polynomial $u_0\ne0$, $T>0$, $\ell>0$, and $\rho_0=1+\ell$. Then \eqref{eq:K0} holds with $J=P_{T+\ell s}|\nabla u|^2$ and $J_2=P_{T+\ell s}(|\nabla^2u|^2+|\nabla u|^2)$.
+\end{itemize}
+For (B) note that $\partial_su=Lu$ and $\nabla L=L\nabla-\nabla$ give
+\[
+\partial_s|u|^2=L|u|^2-2|\nabla u|^2,\qquad\partial_s|\nabla u|^2=L|\nabla u|^2-2|\nabla^2u|^2-2|\nabla u|^2 .
+\]
+So $K_0'=\rho_0LK_0-2J$ and $J'=\rho_0LJ-2J_2$, and $K_0''=\rho_0LK_0'-2J'=\rho_0LK_0'-2\rho_0LJ+4J_2$, where $2J=\rho_0LK_0-K_0'$.
+
+\emph{The chain.} Fix $s$. Let $e_{ii}=1$ and $e_{il}=e_{li}=\prod_{i<k\le l}e^{-R_k}$ for $i<l$. Let $(X_0,\dots,X_m)$ be a centered Gaussian vector with $X_i\in\R^n$ and $\E X_i\otimes X_l=e_{il}\operatorname{Id}$. Under this law $X_m,X_{m-1},\dots,X_0$ is a Markov chain, and $\E[\varphi(X_{j-1})|X_j,\dots,X_m]=(P_{R_j}\varphi)(X_j)$ for $1\le j\le m$. For smooth functions $\alpha,\beta$ of $(X_0,\dots,X_m)$ put
+\[
+\ip{\nabla\alpha}{\nabla\beta}=\sum_{i,l}e_{il}\nabla_i\alpha\cdot\nabla_l\beta,\qquad\bL\alpha=\sum_{i,l}e_{il}\nabla_i\cdot\nabla_l\alpha-\sum_iX_i\cdot\nabla_i\alpha .
+\]
+Then $\E\alpha\bL\beta=-\E\ip{\nabla\alpha}{\nabla\beta}$, and $\bL\alpha=(L\alpha)(X_j)$ if $\alpha$ is a function of one $X_j$ only. Let
+\[
+H_j=\prod_{i=j}^mK_i(X_i)^a,\qquad\M[\,\cdot\,]=\frac1F\,\E\bigl[H_0K_0(X_0)\,\cdot\,\bigr].
+\]
+We have $\E[K_{j-1}^r(X_{j-1})|X_j,\dots,X_m]=K_j(X_j)$. So under $\M$, which is the expectation of a probability measure, $(X_j,\dots,X_m)$ has the density $F^{-1}H_jK_j(X_j)$ with respect to its Gaussian law. Let $\M_j$ and $\Var_j$ be the conditional expectation and variance under $\M$, given $(X_j,\dots,X_m)$. For functions $\varphi$ of one variable
+\begin{equation}\label{eq:cond}
+\M_j\varphi(X_{j-1})=\frac{P_{R_j}(K_{j-1}^r\varphi)}{K_j}(X_j)\qquad(1\le j\le m).
+\end{equation}
+
+\subsection{The second derivative}\label{ss:second}
+We write $K_j$ also for $K_j(X_j)$, and similarly for other functions of one variable. Let
+\[
+\kappa_j=\frac{K_j'}{K_j},\qquad\nu_j=\frac{LK_j}{K_j},\qquad\chi_j=\frac{\bL H_j}{H_j},\qquad\eta_j=\nu_j-\chi_j,\qquad Y_j=a\nu_j+\chi_j,\qquad\theta=\frac J{K_0},
+\]
+$\delta_0=0$, and recursively $G_j=\rho_j\eta_j+\delta_j$, $\delta_{j+1}=\M_{j+1}G_j$. Finally let $Z_j=r\kappa_j-G_j$ and
+\begin{equation}\label{eq:Qj}
+Q_j=\rho_j^2\eta_jY_j+2\rho_j\delta_jY_j+a\delta_j^2 .
+\end{equation}
+
+\begin{proposition}\label{prop:second}
+We have $(\log F)'=\sum_{j=0}^mr^{m+1-j}\rho_j\M\nu_j-2r^{m+1}\M\theta$ and
+\[
+(\log F)''=\Var(Z_m)+\sum_{j=0}^{m-1}r^{m-j}\M\Var_{j+1}(Z_j)+\sum_{j=0}^mr^{m-j}\M Q_j+4r^{m+1}\M\Bigl[\frac{J_2}{K_0}-\theta^2\Bigr],
+\]
+where $\Var$ is the variance under $\M$.
+\end{proposition}
+\begin{proof}
+(1) For $j\ge1$ Lemma~\ref{lem:smooth}(b) gives $K_j'=\rho_jLK_j+P_{R_j}((K_{j-1}^r)')$, and if we differentiate again and insert the same formula, $K_j''=2\rho_jLK_j'-\rho_j^2L^2K_j+P_{R_j}((K_{j-1}^r)'')$. The first formula, \eqref{eq:cond} and \eqref{eq:K0} give
+\begin{equation}\label{eq:kappa}
+\kappa_0=\rho_0\nu_0-2\theta,\qquad\kappa_j=\rho_j\nu_j+r\M_j\kappa_{j-1}\quad(j\ge1).
+\end{equation}
+Since $(\log F)'=r\M\kappa_m$, this proves the first claim.
+
+(2) For $\varphi\in\cP$, as a function of $X_j$, the symmetry of $\bL$ gives
+\begin{equation}\label{eq:sym}
+\M\frac{L(K_j\varphi)}{K_j}=\frac1F\E H_j\bL(K_j\varphi)=\frac1F\E K_j\varphi\,\bL H_j=\M\chi_j\varphi .
+\end{equation}
+For $\varphi=1$ we get $\M\eta_j=0$, and by induction $\M G_j=\M\delta_j=0$. So $\M Z_m=r\M\kappa_m=(\log F)'$.
+
+(3) We have $F''/F=r\M[a\kappa_m^2+K_m''/K_m]$. By (1), \eqref{eq:cond} and \eqref{eq:sym}, for $j\ge1$
+\[
+\M\frac{K_j''}{K_j}=\M\bigl[2\rho_j\chi_j\kappa_j-\rho_j^2\chi_j\nu_j\bigr]+r\M\Bigl[a\kappa_{j-1}^2+\frac{K_{j-1}''}{K_{j-1}}\Bigr],
+\]
+and by \eqref{eq:K0} the same holds for $j=0$ with $4\M J_2/K_0$ in place of the last term. Hence
+\begin{equation}\label{eq:FF}
+\frac{F''}F=\sum_{j=0}^mr^{m+1-j}\M\bigl[a\kappa_j^2+2\rho_j\chi_j\kappa_j-\rho_j^2\chi_j\nu_j\bigr]+4r^{m+1}\M\theta^2+4r^{m+1}\M\Bigl[\frac{J_2}{K_0}-\theta^2\Bigr].
+\end{equation}
+
+(4) \emph{Squares.} For all real $\kappa,\nu,\chi,\rho,\delta$ and $\eta=\nu-\chi$, $Y=a\nu+\chi=r\nu-\eta$ we have
+\[
+r\bigl[a\kappa^2+2\rho\chi\kappa-\rho^2\chi\nu+(\kappa-\rho\nu-\delta)^2\bigr]=(r\kappa-\rho\eta-\delta)^2+\rho^2\eta Y+2\rho\delta Y+a\delta^2,
+\]
+because both sides are equal to $r^2\kappa^2-2r\kappa(\rho\eta+\delta)+r(\rho^2\nu\eta+2\rho\nu\delta+\delta^2)$. With the indices $j$ the right side is $Z_j^2+Q_j$. By \eqref{eq:kappa}, $4\theta^2=(\kappa_0-\rho_0\nu_0-\delta_0)^2$ and $\M_jZ_{j-1}=\kappa_j-\rho_j\nu_j-\delta_j$ for $j\ge1$, so
+\[
+\M Z_{j-1}^2=\M\Var_j(Z_{j-1})+\M(\kappa_j-\rho_j\nu_j-\delta_j)^2 .
+\]
+We start with the term $j=0$ and the term $4r^{m+1}\M\theta^2$ in \eqref{eq:FF}. Together they are $r^m\M(Z_0^2+Q_0)$. The part $r^m\M(\kappa_1-\rho_1\nu_1-\delta_1)^2$ of $r^m\M Z_0^2$ and the term $j=1$ are together $r^{m-1}\M(Z_1^2+Q_1)$, and so on. After $m+1$ steps we have $\M Z_m^2$, the sum of the conditional variances, and the sum of the $r^{m-j}\M Q_j$. Since $(\log F)''=F''/F-(\M Z_m)^2$, the claim follows.
+\end{proof}
+
+If $m=0$, there is no conditional variance, and $Q_0=\rho_0^2\eta_0Y_0$.
+
+\subsection{The quadratic form}\label{ss:form}
+In this subsection $\alpha,\beta,\psi$ and $v$ are sums of functions in $\cP$ of single variables, for example $\alpha=\sum_i\alpha_i(X_i)$. We put $\partial^l\alpha=\sum_ie_{il}\nabla\alpha_i(X_i)$ and
+\[
+\ip{\nabla^2\alpha}{\nabla^2\beta}=\sum_{i,l}e_{il}^2\,\nabla^2\alpha_i(X_i)\!:\!\nabla^2\beta_l(X_l),\qquad\nabla^2\psi[\nabla\alpha,\nabla\beta]=\sum_l\nabla^2\psi_l(X_l)[\partial^l\alpha,\partial^l\beta],
+\]
+and $|\nabla^k\alpha|^2=\ip{\nabla^k\alpha}{\nabla^k\alpha}$ for $k=1,2$. So $\ip{\nabla\alpha}{\nabla\beta}=\sum_l\partial^l\alpha\cdot\nabla\beta_l(X_l)$.
+
+\begin{lemma}\label{lem:bochner}
+Let $e^v$ be the density of a probability measure with respect to the law of $(X_0,\dots,X_m)$, let $\M^v$ be its expectation and $\mathbf d\alpha=\bL\alpha+\ip{\nabla\alpha}{\nabla v}$. Suppose that $e^v$ has at most polynomial growth. Then $\M^v[\varphi\,\mathbf d\alpha]=-\M^v\ip{\nabla\alpha}{\nabla\varphi}$ for smooth $\varphi$ whose derivatives have at most polynomial growth, and
+\begin{enumerate}
+\item[(i)] $\M^v[\mathbf d\alpha\,\mathbf d\beta]=\M^v\bigl[\ip{\nabla^2\alpha}{\nabla^2\beta}+\ip{\nabla\alpha}{\nabla\beta}-\nabla^2v[\nabla\alpha,\nabla\beta]\bigr]$,
+\item[(ii)] $\M^v[\mathbf d\alpha\,(\bL\psi+|\nabla\psi|^2)]=\M^v\bigl[\ip{\nabla^2\alpha}{\nabla^2\psi}+\ip{\nabla\alpha}{\nabla\psi}+\nabla^2\psi[\nabla\alpha,\nabla v-2\nabla\psi]\bigr]$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+There is a linear map that writes $(X_0,\dots,X_m)$ as the image of a standard Gaussian vector. In the coordinates of this vector $\bL$ is the operator $L$, $\ip{\nabla\alpha}{\nabla\beta}$ is the usual scalar product of the gradients, $\ip{\nabla^2\alpha}{\nabla^2\beta}$ is the usual contraction of the Hessians, and $\nabla^2\psi[\cdot,\cdot]$ is the usual quadratic form. So it is enough to prove the lemma for a standard Gaussian vector and the usual notation. Then the first claim is an integration by parts. In the same way $\M^v\nabla\alpha\cdot(L+\nabla v\cdot\nabla)\nabla\beta=-\M^v\nabla^2\alpha\!:\!\nabla^2\beta$, where $L+\nabla v\cdot\nabla$ acts on each coordinate of $\nabla\beta$. Since $\nabla L=L\nabla-\nabla$, we have
+\begin{align*}
+\nabla(\mathbf d\beta)&=(L+\nabla v\cdot\nabla)\nabla\beta-\nabla\beta+\nabla^2v\,\nabla\beta,\\
+\nabla(L\psi+|\nabla\psi|^2)&=(L+\nabla v\cdot\nabla)\nabla\psi-\nabla\psi-\nabla^2\psi\,\nabla v+2\nabla^2\psi\,\nabla\psi .
+\end{align*}
+Insert this into $\M^v[\varphi\,\mathbf d\alpha]=-\M^v\nabla\alpha\cdot\nabla\varphi$ with $\varphi=\mathbf d\beta$ and with $\varphi=L\psi+|\nabla\psi|^2$.
+\end{proof}
+
+Let $w_j=\log K_j$, $\xi_j=\nabla w_j(X_j)$ and $S_j=\nabla^2w_j(X_j)$. As before we write $w_j$ for $w_j(X_j)$. Let
+\[
+\phi_j=a\sum_{l>j}w_l,\qquad v_j=rw_j+\phi_j-\log F,\qquad\psi_j=(1-a)w_j-\phi_j .
+\]
+So $\log H_j=aw_j+\phi_j$, $e^{v_j}=F^{-1}H_jK_j$ is the density of $(X_j,\dots,X_m)$ under $\M$, and $\psi_j=w_j-\log H_j$. Let $\mathbf d_j$ be the operator $\mathbf d$ of Lemma~\ref{lem:bochner} for the variables $(X_j,\dots,X_m)$ and $v=v_j$. Since $\nu_j=Lw_j+|\nabla w_j|^2$, $\chi_j=\bL\log H_j+|\nabla\log H_j|^2$ and $\nabla v_j=\nabla w_j+\nabla\log H_j$, we have $\eta_j=\mathbf d_j\psi_j$.
+
+\begin{lemma}\label{lem:push}
+Let $0\le j<m$ and $\epsilon=e_{j,j+1}=e^{-R_{j+1}}$. Then
+\begin{equation}\label{eq:xi}
+\M_{j+1}\xi_j=\frac{\xi_{j+1}}{r\epsilon},\qquad \epsilon^2\M_{j+1}\bigl[rS_j+r^2\xi_j\otimes\xi_j\bigr]=S_{j+1}+\xi_{j+1}\otimes\xi_{j+1}.
+\end{equation}
+If $\omega\in\R$ and $\alpha^+$ is a sum of functions of the single variables $X_{j+1},\dots,X_m$, then
+\[
+\M_{j+1}\mathbf d_j(\omega w_j+\alpha^+)=\mathbf d_{j+1}\Bigl(\frac\omega rw_{j+1}+\alpha^+\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+We have $\nabla K_{j+1}=\epsilon P_{R_{j+1}}\nabla(K_j^r)$ and $\nabla^2K_{j+1}=\epsilon^2P_{R_{j+1}}\nabla^2(K_j^r)$. We divide by $K_{j+1}$ and use \eqref{eq:cond} and $\nabla^2K/K=\nabla^2\log K+\nabla\log K\otimes\nabla\log K$. This is \eqref{eq:xi}. For the last claim let $\varphi$ be a function of $(X_{j+1},\dots,X_m)$. By Lemma~\ref{lem:bochner}, \eqref{eq:xi} and $e_{jl}=\epsilon e_{j+1,l}$ for $l>j$,
+\[
+\M\varphi\,\mathbf d_j(\omega w_j)=-\omega\sum_{l>j}e_{jl}\M\xi_j\cdot\nabla_l\varphi=-\frac\omega r\sum_{l>j}e_{j+1,l}\M\xi_{j+1}\cdot\nabla_l\varphi=\frac\omega r\M\varphi\,\mathbf d_{j+1}w_{j+1},
+\]
+and $\M\varphi\,\mathbf d_j\alpha^+=-\M\ip{\nabla\alpha^+}{\nabla\varphi}=\M\varphi\,\mathbf d_{j+1}\alpha^+$.
+\end{proof}
+
+Let $\tau_j=\rho_0+\dots+\rho_j$, $\tau_{-1}=0$, and define numbers by $\hO_0=0$ and
+\begin{equation}\label{eq:omega}
+\omega_j=(1-a)\rho_j+\hO_j,\qquad\hO_{j+1}=\frac{\omega_j}r-a\tau_j .
+\end{equation}
+Let $\hP_j=\hO_jw_j-\tau_{j-1}\phi_j$ and $\Psi_j=\rho_j\psi_j+\hP_j=\omega_jw_j-\tau_j\phi_j$. We claim that
+\begin{equation}\label{eq:Gd}
+G_j=\mathbf d_j\Psi_j,\qquad\delta_j=\mathbf d_j\hP_j\qquad(0\le j\le m).
+\end{equation}
+For $j=0$ we have $\hP_0=0=\delta_0$. If $\delta_j=\mathbf d_j\hP_j$, then $G_j=\rho_j\eta_j+\delta_j=\mathbf d_j\Psi_j$. As $\phi_j=aw_{j+1}+\phi_{j+1}$, Lemma~\ref{lem:push} gives $\delta_{j+1}=\M_{j+1}G_j=\mathbf d_{j+1}\bigl(\frac{\omega_j}rw_{j+1}-\tau_j\phi_j\bigr)=\mathbf d_{j+1}\hP_{j+1}$.
+
+\begin{proposition}\label{prop:form}
+For $k=1,2$ let $B_j^{(k)}=\ip{\nabla^k(\rho_j^2\psi_j+2\rho_j\hP_j)}{\nabla^k(2aw_j+\phi_j)}+a|\nabla^k\hP_j|^2$. Then
+\begin{multline*}
+\sum_{j=0}^mr^{m-j}\M Q_j=\sum_{j=0}^mr^{m-j}\M\bigl(B_j^{(1)}+B_j^{(2)}\bigr)\\
++\sum_{0\le i<l\le m}r^{m-i}\,\frac{a\,\omega_i^2}{r^2}\,e_{i+1,l}^2\;\M\,S_l\!:\!\bigl(S_{i+1}-re^{-2R_{i+1}}\M_{i+1}S_i\bigr).
+\end{multline*}
+\end{proposition}
+\begin{proof}
+We have $\nabla v_j-2\nabla w_j=-\nabla\psi_j$ and $\nabla v_j-2\nabla\log H_j=\nabla\psi_j$. So Lemma~\ref{lem:bochner}(ii) with $\psi=w_j$ and with $\psi=\log H_j$ gives, for every $\alpha$,
+\[
+\M Y_j\,\mathbf d_j\alpha=\M\Bigl[\sum_{k=1,2}\ip{\nabla^k\alpha}{\nabla^k(2aw_j+\phi_j)}+\nabla^2\phi_j[\nabla\alpha,\nabla\psi_j]\Bigr].
+\]
+By \eqref{eq:Gd} and $\eta_j=\mathbf d_j\psi_j$ we can use this for $\alpha=\rho_j^2\psi_j+2\rho_j\hP_j$. Lemma~\ref{lem:bochner}(i) gives $\M\delta_j^2=\M[\sum_k|\nabla^k\hP_j|^2-\nabla^2(rw_j+\phi_j)[\nabla\hP_j,\nabla\hP_j]]$. Moreover
+\[
+\nabla^2\phi_j[\nabla(\rho_j^2\psi_j+2\rho_j\hP_j),\nabla\psi_j]=\nabla^2\phi_j[\nabla\Psi_j,\nabla\Psi_j]-\nabla^2\phi_j[\nabla\hP_j,\nabla\hP_j].
+\]
+Hence $\M Q_j=\M(B_j^{(1)}+B_j^{(2)})+\M N_j$ with
+\[
+N_j=\nabla^2\phi_j[\nabla\Psi_j,\nabla\Psi_j]-r\nabla^2\phi_j[\nabla\hP_j,\nabla\hP_j]-ar\nabla^2w_j[\nabla\hP_j,\nabla\hP_j].
+\]
+For a function $\alpha$ of $(X_j,\dots,X_m)$ and $l\ge j$ let $A_l(\alpha)=\M S_l[\partial^l\alpha,\partial^l\alpha]$. Since $\phi_j=a\sum_{l>j}w_l$,
+\begin{equation}\label{eq:tele}
+\sum_{j=0}^mr^{m-j}\M N_j=a\sum_{l=0}^m\Bigl\{\sum_{j<l}\bigl[r^{m-j}A_l(\Psi_j)-r^{m+1-j}A_l(\hP_j)\bigr]-r^{m+1-l}A_l(\hP_l)\Bigr\}.
+\end{equation}
+Let $j<l$. The vector $\partial^l\Psi_j$ is the sum of $\omega_je_{jl}\xi_j$ and of a function of $(X_{j+1},\dots,X_m)$. By \eqref{eq:xi} and $e_{jl}=e^{-R_{j+1}}e_{j+1,l}$ its conditional mean $\M_{j+1}\partial^l\Psi_j$ is $\partial^l\bigl(\frac{\omega_j}rw_{j+1}-\tau_j\phi_j\bigr)=\partial^l\hP_{j+1}$. Since $S_l$ is a function of $X_l$ and $l\ge j+1$, we get
+\[
+A_l(\Psi_j)=A_l(\hP_{j+1})+\omega_j^2e_{jl}^2\,\M S_l\!:\!\Cov_{j+1}(\xi_j),
+\]
+where $\Cov_{j+1}(\xi_j)=\M_{j+1}\xi_j\otimes\xi_j-\M_{j+1}\xi_j\otimes\M_{j+1}\xi_j$. The sum over $j<l$ of the numbers $r^{m-j}A_l(\hP_{j+1})-r^{m+1-j}A_l(\hP_j)$ is $r^{m+1-l}A_l(\hP_l)-r^{m+1}A_l(\hP_0)$, and $\hP_0=0$. So in \eqref{eq:tele} only the covariances remain. Finally \eqref{eq:xi} gives
+\[
+r^2e^{-2R_{j+1}}\Cov_{j+1}(\xi_j)=S_{j+1}-re^{-2R_{j+1}}\M_{j+1}S_j ,
+\]
+and $e_{jl}^2=e^{-2R_{j+1}}e_{j+1,l}^2$. This is the claim, with $i=j$.
+\end{proof}
+
+\begin{proposition}\label{prop:positive}
+The quadratic form in Proposition~\textup{\ref{prop:form}} is nonnegative in the following cases.
+\begin{enumerate}
+\item[(a)] If $m=0$, then $\M Q_0=2a(1-a)\rho_0^2\,\M\bigl(|\xi_0|^2+|S_0|^2\bigr)\ge0$.
+\item[(b)] Let $m\ge1$ and $1<r<2$. There is $\lambda_0\ge2$, depending only on $r$ and $m$, such that for $\rho_j=\lambda^j\rho_0$, $\lambda\ge\lambda_0$,
+\[
+\sum_{j=0}^mr^{m-j}\M Q_j\ \ge\ a(1-a)\sum_{j=0}^m\rho_j^2\,\M\bigl(|\xi_j|^2+|S_j|^2\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Here $\phi_0=0$, $\hP_0=0$ and $\psi_0=(1-a)w_0$. So $B_0^{(k)}=2a(1-a)\rho_0^2|\nabla^kw_0|^2$, and the last sum in Proposition~\ref{prop:form} is empty.
+
+(b) Let $\lambda\ge2$. Then $\tau_j\le2\rho_j$. By \eqref{eq:omega} $|\omega_j|\le\rho_j+|\hO_j|$ and $|\hO_{j+1}|\le|\omega_j|+\tau_j$. So $|\omega_j|\le\tau_0+\dots+\tau_j\le4\rho_j$, and $|\hO_j|\le6\rho_{j-1}$ for $j\ge1$. Fix $k\in\{1,2\}$ and let $x_j=(\M|\nabla^kw_j|^2)^{1/2}$ and $y_j=\rho_jx_j$. Since $0\le e_{il}\le1$, we have $|\M\ip{\nabla^kw_i}{\nabla^kw_l}|\le x_ix_l$. We omit $a|\nabla^k\hP_j|^2\ge0$ in $B_j^{(k)}$ and expand the rest,
+\[
+\rho_j^2\ip{\nabla^k((1-a)w_j-\phi_j)}{\nabla^k(2aw_j+\phi_j)}+2\rho_j\ip{\nabla^k(\hO_jw_j-\tau_{j-1}\phi_j)}{\nabla^k(2aw_j+\phi_j)} .
+\]
+The product of $(1-a)w_j$ and $2aw_j$ in the first term gives $2a(1-a)y_j^2$ in the mean. The means of all other products are at most a constant times one of the numbers
+\[
+\rho_j^2x_jx_l,\qquad\rho_j^2x_lx_{l'}\qquad(l,l'>j),\qquad\rho_j\rho_{j-1}x_ix_{i'}\qquad(i,i'\ge j\ge1).
+\]
+As $\rho_j\le\lambda^{-1}\rho_l$ for $l>j$, each of them is at most $\lambda^{-1}$ times a product of two of the numbers $y_0,\dots,y_m$. The last sum in Proposition~\ref{prop:form} is present for $k=2$ only. Its terms are at most a constant times $\rho_i^2x_l(x_{i+1}+x_i)$ with $l>i$, so they have the same bound. The number of all terms and the constants depend only on $m$. Hence the total for this $k$ is at least $\bigl(2a(1-a)-M/\lambda\bigr)\sum_jy_j^2$ with a number $M=M(m)$. Take $\lambda_0=\max\{2,M/(a(1-a))\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \textup{\ref{thm:conv}}]
+This is example (A) in Section~\ref{ss:setting}. There $J=J_2=0$ and $\theta=0$. So $(\log F)''\ge\sum_jr^{m-j}\M Q_j\ge0$ by Propositions~\ref{prop:second} and~\ref{prop:positive}. Here $S>0$ is arbitrary.
+\end{proof}
+
+\section{An inequality at one time}\label{sec:onetime}
+For $1<q\le2$ let $m=0$, $r=q$ and $\lambda=1$. For $q>2$ let $m$ be the least integer with $q<2^{m+1}$, let $r=q^{1/(m+1)}\in(1,2)$, and let $\lambda=\lambda_0(r,m)$ be the number from Proposition~\ref{prop:positive}. In both cases put
+\[
+\Lambda=\Lambda(q)=\sum_{j=0}^m\lambda^j(q-r^j).
+\]
+So $\Lambda=q-1$ for $1<q\le2$.
+
+\begin{theorem}\label{thm:onetime}
+Let $q>1$, $d\ge1$, $f\in\cT_d$, $T>0$, $\ell>0$ and $g=P_T|f|^2$. Then
+\begin{equation}\label{eq:star}
+\E g^{q-1}P_T|\nabla f|^2+\frac{(1+\ell)\Lambda}2\,\E g^{q-2}|\nabla g|^2\ \ge\ d\,\bigl(1-e^{-2T}\bigr)^{1/\ell}\,\E g^q
+\end{equation}
+and
+\begin{equation}\label{eq:star2}
+\bigl(1+2(1+\ell)\Lambda\bigr)\,\E g^{q-1}P_T|\nabla f|^2\ \ge\ d\,\bigl(1-e^{-2T}\bigr)^{1/\ell}\,\E g^q .
+\end{equation}
+\end{theorem}
+
+\begin{lemma}\label{lem:cs}
+Let $u\colon\R^n\to\cH$ be a polynomial, $\tau>0$, $g=P_\tau|u|^2$, $J=P_\tau|\nabla u|^2$ and $J_2=P_\tau(|\nabla^2u|^2+|\nabla u|^2)$. Then $J^2\le g\bigl(J_2+\frac J{e^{2\tau}-1}\bigr)$ at every point.
+\end{lemma}
+\begin{proof}
+Fix $x$, let $\sigma=(1-e^{-2\tau})^{1/2}$ and $v(z)=u(e^{-\tau}x+\sigma z)$. By \eqref{eq:mehler}, at the point $x$ we have $g=\|v\|_2^2$, $\sigma^2J=\E|\nabla v|^2=\E\ip{Nv}v$ and $\sigma^4P_\tau|\nabla^2u|^2=\E|\nabla^2v|^2=\|Nv\|_2^2-\E\ip{Nv}v$. The last equation holds because $\E|\nabla^2v|^2=\sum_i\E\ip{N\partial_iv}{\partial_iv}$ and $N\partial_iv=\partial_i(Nv)-\partial_iv$. By the Cauchy--Schwarz inequality
+\[
+\sigma^4J^2\le\|v\|_2^2\,\|Nv\|_2^2=g\,\bigl(\sigma^4P_\tau|\nabla^2u|^2+\sigma^2J\bigr).
+\]
+Divide by $\sigma^4$ and note that $\sigma^{-2}=1+\frac1{e^{2\tau}-1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \textup{\ref{thm:onetime}}]
+Let $f\ne0$. We use example (B) of Section~\ref{ss:setting} with $u=P_sf$, $\rho_0=1+\ell$ and $\rho_j=\lambda^j\rho_0$. So $K_0=P_{T+\ell s}|P_sf|^2$, and $K_0=g$ for $s=0$. Since $S$ is arbitrary, all formulas of Section~\ref{sec:iter} hold for all $s\ge0$. Let $b(s)=\log F(s)$; note that $r^{m+1}=q$.
+
+\emph{Step 1: $b'\le-2q\M\theta\le0$.} By Lemma~\ref{lem:bochner} with $\varphi=1$ we have $\M Lw_j=-\M\ip{\nabla w_j}{\nabla v_j}$, and $\nu_j=Lw_j+|\xi_j|^2$. If we iterate the first formula in \eqref{eq:xi}, we get $\M_l\xi_j=\xi_l/(r^{l-j}e_{jl})$ for $l\ge j$. As $v_j=rw_j+a\sum_{l>j}w_l-\log F$, it follows that
+\begin{equation}\label{eq:nu}
+\M\nu_j=-a\,\M|\xi_j|^2-a\sum_{l>j}e_{jl}\M\xi_j\cdot\xi_l=-a\sum_{l=j}^mr^{j-l}\,\M|\xi_l|^2\ \le0 .
+\end{equation}
+The claim follows from the first formula in Proposition~\ref{prop:second}.
+
+\emph{Step 2: growth of $y=-b'\ge0$.} Let $c(\tau)=1/(e^{2\tau}-1)$. Lemma~\ref{lem:cs} with $\tau=T+\ell s$ says that $\theta^2\le J_2/K_0+c(\tau)\theta$. By Propositions~\ref{prop:second} and~\ref{prop:positive} and Step~1
+\[
+b''\ge4q\,\M\Bigl[\frac{J_2}{K_0}-\theta^2\Bigr]\ge-4q\,c(T+\ell s)\,\M\theta\ge2c(T+\ell s)\,b' .
+\]
+So $y'\le2c(T+\ell s)y$. Since $2c(\tau)=\frac d{d\tau}\log(1-e^{-2\tau})$, we get for all $s\ge0$
+\[
+y(s)\le\Bigl(\frac{1-e^{-2(T+\ell s)}}{1-e^{-2T}}\Bigr)^{1/\ell}y(0)\le(1-e^{-2T})^{-1/\ell}\,y(0).
+\]
+
+\emph{Step 3: long times.} By Jensen's inequality $K_j^\beta\le P_{R_j}(K_{j-1}^{r\beta})$ for $\beta\ge1$, and similarly for $K_0$, so
+\[
+F=\E K_m^r\le\E K_{m-1}^{r^2}\le\dots\le\E K_0^{q}\le\E|P_sf|^{2q}\le C_f\,e^{-2qds}.
+\]
+The last inequality holds because $f$ is a finite sum of Hermite polynomials of degrees at least $d$; the number $C_f$ depends on $f$. This and Step~2 give
+\[
+b(0)-s\,(1-e^{-2T})^{-1/\ell}\,y(0)\le b(s)\le\log C_f-2qds .
+\]
+We divide by $s$ and let $s\to\infty$: $2qd\le(1-e^{-2T})^{-1/\ell}\,y(0)$.
+
+\emph{Step 4: the value $y(0)$.} For $s=0$ all $R_j$ are $0$. So $X_0=\dots=X_m$, and under $\M$ this vector has the density $g^q/\E g^q$ with respect to $\gamma$. Moreover $K_j=g^{r^j}$, $\xi_j=r^j\nabla\log g$ and $\theta=P_T|\nabla f|^2/g$. By \eqref{eq:nu}
+\[
+-r^{m+1-j}\M\nu_j=a\,r^{m+1}\sum_{l=j}^mr^l\;\M|\nabla\log g|^2=q\,(q-r^j)\,\M|\nabla\log g|^2 .
+\]
+Hence $y(0)=2q\M\theta+q(1+\ell)\Lambda\,\M|\nabla\log g|^2$. If we insert this in the result of Step~3 and multiply by $\E g^q/(2q)$, we get \eqref{eq:star}. Finally $\nabla g=2e^{-T}P_T\ip f{\nabla f}$, so $|\nabla g|^2\le4g\,P_T|\nabla f|^2$ by the Cauchy--Schwarz inequality, and \eqref{eq:star2} follows.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main}}\label{sec:main}
+For $p=2$ all claims hold with $c_2=1$ by orthogonality. Let $p=2q>2$.
+
+\subsection{Part \textup{(a)}}
+Let $h(T)=\log(e/T)$ for $0<T\le1$ and $h(T)=1$ for $T\ge1$. We use \eqref{eq:star2} with $\ell=h(T)\ge1$. We have $1-e^{-2T}\ge(1-e^{-2})\min\{T,1\}\ge e^{-1}\min\{T,1\}=e^{-h(T)}$, so $(1-e^{-2T})^{1/\ell}\ge e^{-1}$. As $1+2(1+\ell)\Lambda\le(1+4\Lambda)\ell$, we get for all $u\in\cT_d$, $T>0$ and $g=P_T|u|^2$
+\begin{equation}\label{eq:rate}
+\E g^{q-1}P_T|\nabla u|^2\ \ge\ \frac{c_*d}{h(T)}\,\E g^q,\qquad c_*=\frac1{e(1+4\Lambda)} .
+\end{equation}
+
+Let $t>0$, $f\in\cT_d$, $f\ne0$, and $g_s=P_{t-s}|P_sf|^2$, $\beta(s)=\log\E g_s^q$ for $0\le s\le t$. By Lemma~\ref{lem:smooth}(c), applied on the intervals $[0,t']$ with $t'<t$, the function $g_s$ is smooth and $\inf g_s>0$ for $s<t$, and
+\[
+\partial_sg_s=P_{t-s}\bigl(\partial_s|P_sf|^2-L|P_sf|^2\bigr)=-2P_{t-s}|\nabla P_sf|^2 .
+\]
+Since $P_sf\in\cT_d$, \eqref{eq:rate} gives $\beta'(s)\le-2qc_*d/h(t-s)$. The function $\beta$ is continuous on $[0,t]$ by dominated convergence, and $\beta(t)=\log\E|P_tf|^{2q}$ is finite because $P_tf\ne0$. So
+\[
+\log\|P_tf\|_p^p=\beta(t)\le\beta(0)-2qc_*d\int_0^t\frac{dT}{h(T)},\qquad\beta(0)=\log\E(P_t|f|^2)^q\le\log\|f\|_p^p .
+\]
+The function $h$ is nonincreasing and $h(t/2)\le h(t)+\log2\le2h(t)$. So the integral is at least $\frac t2\cdot\frac1{h(t/2)}\ge\frac t{4h(t)}$, and
+\begin{equation}\label{eq:a}
+\|P_tf\|_p\le\exp\Bigl(-\frac{c_*}4\,\frac{dt}{h(t)}\Bigr)\|f\|_p\qquad(t>0).
+\end{equation}
+This is part (a) with the constant $c_*/4$.
+
+\subsection{Parts \textup{(b)} and \textup{(c)}}
+Let $\varphi(x)=|x|^{p-2}x$ and $\psi(x)=|x|^{p/2-1}x$ for $x\in\cH$. For all $x,y\in\cH$
+\begin{equation}\label{eq:two}
+\ip{\varphi(x)-\varphi(y)}{x-y}\le2|\psi(x)-\psi(y)|^2 .
+\end{equation}
+To see this, let $\alpha=|x|$, $\beta=|y|$ and $\ip xy=z\alpha\beta$, $|z|\le1$. The left side is $\alpha^p+\beta^p-z(\alpha^{p-1}\beta+\alpha\beta^{p-1})$, and $|\psi(x)-\psi(y)|^2=\alpha^p+\beta^p-2z(\alpha\beta)^{p/2}$. For $z\ge0$ use $\alpha^{p-1}\beta+\alpha\beta^{p-1}\ge2(\alpha\beta)^{p/2}$. For $z<0$ the left side is at most $2(\alpha^p+\beta^p)$, because $(\alpha^{p-1}-\beta^{p-1})(\alpha-\beta)\ge0$, and $|\psi(x)-\psi(y)|^2\ge\alpha^p+\beta^p$.
+
+Let $f\in\cT_d$, let $c$ be the constant of part (a), $\kappa=\max\{1,(\log2)/c\}$ and $t=\kappa\log(ed)/d$. Then
+\begin{equation}\label{eq:half}
+\|P_tf\|_p\le\tfrac12\|f\|_p .
+\end{equation}
+Indeed, if $t\le1$, then $1/t\le d$, so $h(t)\le\log(ed)$ and $c\,dt/h(t)\ge c\kappa\ge\log2$. If $t>1$, then $c\,dt\ge c\kappa\ge\log2$.
+
+Let $A=\E\ip{\varphi(f)}{Nf}$. Since $p>2$, the functions $\varphi(f)$ and $\psi(f)$ are continuously differentiable, with derivatives of at most polynomial growth. Integration by parts gives
+\[
+A=\sum_i\E\ip{\partial_i\varphi(f)}{\partial_if}\ge\E|f|^{p-2}|\nabla f|^2,\qquad\E|\nabla\psi(f)|^2\le\frac{p^2}4\,\E|f|^{p-2}|\nabla f|^2\le\frac{p^2}4A,
+\]
+because $\ip{\partial_i\varphi(f)}{\partial_if}=|f|^{p-2}|\partial_if|^2+(p-2)|f|^{p-4}\ip f{\partial_if}^2$ and $|\partial_i\psi(f)|\le\frac p2|f|^{p/2-1}|\partial_if|$.
+
+By the symmetry of $P_t$ and $P_t1=1$, by \eqref{eq:two} and by the spectral theorem ($1-e^{-kt}\le kt$)
+\begin{align*}
+\E\ip{\varphi(f)}{f-P_tf}&=\tfrac12\,\E\ip{\varphi(f(X))-\varphi(f(Y))}{f(X)-f(Y)}\\
+&\le\E|\psi(f(X))-\psi(f(Y))|^2=2\,\E\ip{\psi(f)}{\psi(f)-P_t\psi(f)}\le2t\,\E|\nabla\psi(f)|^2\le\frac{p^2t}2A,
+\end{align*}
+where $(X,Y)$ is a Gaussian vector with standard components and $\E X\otimes Y=e^{-t}\operatorname{Id}$. On the other hand, by H\"older's inequality and \eqref{eq:half}, the left side is at least $\|f\|_p^p-\|f\|_p^{p-1}\|P_tf\|_p\ge\frac12\|f\|_p^p$. Hence
+\[
+A\ \ge\ \frac1{p^2t}\,\|f\|_p^p=\frac1{p^2\kappa}\,\frac d{\log(ed)}\,\|f\|_p^p .
+\]
+This is the first statement of (c). Since $P_tf\in\cT_d$ and $\frac d{dt}\E|P_tf|^p=-p\,\E\ip{\varphi(P_tf)}{NP_tf}$, the second statement of (c) follows by integration. Part (b) follows from $A\le\|f\|_p^{p-1}\|Nf\|_p$. For $c_p$ we take the minimum of $c_*/4$ and $1/(p^2\kappa)$. It depends only on $p$.\qed
+
+The comparison of the forms $\E\ip{\varphi(f)}{Nf}$ and $\E|\nabla\psi(f)|^2$ and its use for one time $t$ are due to Cortooms \cite[Section~4, (7), (8), and Section~5]{Cort26}; \eqref{eq:two} is in \cite[Section~4, (7)]{Cort26} for real numbers.
+
+\begin{remark}\label{rem:Lp}
+Let $p\ge2$, and let $f\in L^p(\gamma;\cH)$ satisfy $\E fH=0$ for all Hermite polynomials $H$ of degree less than $d$. Then the bounds for $\|P_tf\|_p$ in (a) and (c) hold for $f$. Indeed, polynomials with coefficients in $\cH$ are dense in $L^p(\gamma;\cH)$, and the projection $\Pi$ to the span of the Hermite polynomials of degree less than $d$ is bounded on $L^p$, because $|\E uH|\le\|u\|_p\|H\|_{p'}$, $\frac1p+\frac1{p'}=1$. So if polynomials $f_i$ converge to $f$ in $L^p$, then the $d$-tails $f_i-\Pi f_i$ converge to $f-\Pi f=f$. The operators $P_t$ are contractions in $L^p$.
+\end{remark}
+
+\begin{remark}
+For $2<p\le4$ no iteration is needed: $m=0$, $\Lambda=q-1$ and $c_*=1/(e(2p-3))$. In this case the proof uses only the cases $m=0$ of Propositions~\ref{prop:second} and~\ref{prop:positive}, where there is no chain. For $p>4$ the constant depends on the number $\lambda_0(r,m)$, which could be computed from the proof of Proposition~\ref{prop:positive}. We do not do this.
+\end{remark}
+
+\section{One average is not enough}\label{sec:sharp}
+\begin{proposition}\label{prop:sharp}
+For every $q>2$ there are $n$ and a function $g_0\in\cP$ with $\inf g_0>0$ such that $s\mapsto\log\E(P_sg_0)^q$ is not convex on $(0,\infty)$.
+\end{proposition}
+\begin{proof}
+Let $a=q-1>1$, $B>\frac a{q(a-1)}$ and $w_1=\frac3{8q}$. For $x\in\R^n$ let $\tau=|x|^2/n$ and
+\[
+g=e^{nW(\tau)},\qquad W(\tau)=-\frac B2\Bigl(\tau-4-\frac{w_1}B\Bigr)^2,\qquad\text{so}\quad W'(4)=w_1,\ W''=-B .
+\]
+The formulas of Propositions~\ref{prop:second}, \ref{prop:form} and~\ref{prop:positive}(a) are identities, and for $m=0$ they hold for every $r>1$ with the same proof. We use them with $r=q$, $\rho_0=1$, $K_0=P_s(g+\delta)$, $\delta>0$, at $s=0$. Here $Z_0=Y_0$, and $Y_0=2aLw+a(1+a)|\nabla w|^2$ with $w=\log(g+\delta)$. For $0<\delta\le1$ the first and second derivatives of $w$ are bounded by polynomials that do not depend on $\delta$. So for $\delta\to0$ the second derivative of $\log\E(P_s(g+\delta))^q$ at $s=0$ converges to
+\begin{equation}\label{eq:var}
+\Var_\Pi(Y)-2a(a-1)\,\E_\Pi\bigl(|\nabla^2\log g|^2+|\nabla\log g|^2\bigr),\qquad Y=2aL\log g+aq|\nabla\log g|^2,
+\end{equation}
+where $\Pi$ is the probability measure with the density $g^q/\E g^q$ with respect to $\gamma$. We show that \eqref{eq:var} is negative for large $n$. Then for some $\delta>0$ the second derivative is negative at $s=0$, and by continuity also for small $s>0$, and $g_0=g+\delta$ is the function that we need.
+
+Under $\Pi$ the variable $\tau$ has a density proportional to $\tau^{-1}\exp\bigl(n(qW(\tau)+\frac12\log\tau-\frac\tau2)\bigr)$. The function in the exponent is strictly concave. Its derivative $qW'(\tau)+\frac1{2\tau}-\frac12$ vanishes at $\tau=4$, and its second derivative at this point is $-(qB+\frac1{32})$. So for $n\to\infty$ Laplace's method gives $\tau\to4$ in law and $n\Var_\Pi(\tau)\to(qB+\frac1{32})^{-1}$, with convergence of all moments. A direct computation gives
+\[
+|\nabla\log g|^2=4n\tau W'^2,\qquad|\nabla^2\log g|^2=4nW'^2+16\tau W'W''+16\tau^2W''^2,\qquad L\log g=2n(1-\tau)W'+4\tau W''.
+\]
+So $Y=ny(\tau)+8a\tau W''$ with $y=4a(1-\tau)W'+4aq\tau W'^2$. Since $8qw_1=3$, the terms with $W''$ in $y'(4)$ cancel, and $y'(4)=4a(qw_1^2-w_1)=-\frac52aw_1$. Hence $\frac1n$ times \eqref{eq:var} converges to
+\[
+\frac{25}4\,\frac{a^2w_1^2}{qB+\frac1{32}}-40\,a(a-1)w_1^2 .
+\]
+This is negative, because $qB>\frac a{a-1}$.
+\end{proof}
+
+For $m=0$ and $r=2$ the coefficient $2a(1-a)$ is $0$, and $\log\E(P_sg_0)^2$ is convex by orthogonality. So for one average and all dimensions the exponent $2$ is the largest possible one. We do not know the optimal condition on $\lambda$ in Theorem~\ref{thm:conv}.
+
+\section{Outer averages for Markov semigroups}\label{sec:outer}
+In this section let $(P_t)_{t\ge0}$ be a Markov semigroup on a finite set, $P_t=e^{tL}$, that is symmetric with respect to a probability measure with the expectation $\E$. The following identity shows how an average that is added at the end changes the second derivative.
+
+\begin{theorem}\label{thm:comp}
+Let $I$ be an interval, let $h_s>0$, $s\in I$, be functions that depend smoothly on $s$, let $c,\rho,\kappa,R_*\in\R$ with $R=R_*+\rho s\ge0$ on $I$, and let $K=P_Rh_s$ and $F(s)=\E K^{1+c}$. Let $\M$ be the expectation with respect to the probability density $K^{1+c}/F$. Put
+\[
+A=\frac{LK}K,\quad A_c=\frac{L(K^c)}{K^c},\quad U=A-A_c,\quad Y=cA+A_c,\quad\zeta=(1+c)\frac{P_R(\partial_sh_s)}K+\rho Y,
+\]
+and let $D=\partial_s-\kappa\partial_R$, acting on functions of the independent variables $s$ and $R$. Then
+\[
+(\log F)''=\Var(\zeta-\kappa U)+(\rho+\kappa)^2\,\M\,UY+(1+c)\,\M\,D^2\log P_Rh_s ,
+\]
+where $\Var$ is the variance under $\M$.
+\end{theorem}
+\begin{proof}
+Let $V=P_R(\partial_sh_s)/K$. As functions of $s$ and $R$ we have
+\[
+\partial_R\log K=A,\quad\partial_s\log K=V,\quad\partial_R^2\log K=\frac{L^2K}K-A^2,\quad\partial_s\partial_R\log K=\frac{L(KV)}K-AV .
+\]
+Since $L$ is symmetric, $\M\,L(K\varphi)/K=F^{-1}\E L(K^c)K\varphi=\M A_c\varphi$ for every $\varphi$. Hence $\M U=0$, $\M\partial_R^2\log K=-\M AU$ and $\M\partial_s\partial_R\log K=-\M VU$.
+
+Let $\sigma=\rho+\kappa$. The derivative along $R=R_*+\rho s$ is $\partial_s+\rho\partial_R=D+\sigma\partial_R$, and
+\[
+(\log F)''=\Var\bigl((1+c)(\log K)'\bigr)+(1+c)\M(\log K)'' .
+\]
+We have $(1+c)A-U=Y$. So $(1+c)(\log K)'=(1+c)(V+\rho A)=\zeta+\rho U=(\zeta-\kappa U)+\sigma U$, and $(\log K)''=D^2\log K+2\sigma(\partial_s\partial_R-\kappa\partial_R^2)\log K+\sigma^2\partial_R^2\log K$. We insert this and collect the terms with $2\sigma$ and with $\sigma^2$, except those in $\Var(\zeta-\kappa U)$ and $\M D^2\log K$:
+\begin{align*}
+2\sigma\,\M U\bigl[\zeta-\kappa U-(1+c)V+(1+c)\kappa A\bigr]&=2\sigma\,\M U[\rho Y+\kappa Y]=2\sigma^2\,\M UY,\\
+\sigma^2\,\M U\bigl[U-(1+c)A\bigr]&=-\sigma^2\,\M UY .
+\end{align*}
+The sum is $\sigma^2\M UY$.
+\end{proof}
+
+\begin{corollary}\label{cor:cube}
+Let $(P_t)$ be the heat semigroup $e^{-t\Delta}$ on the cube $\{-1,1\}^n$ and $0\le c\le1$. Then $\M UY\ge0$ in Theorem~\textup{\ref{thm:comp}}. So if the functions $s\mapsto\log(P_{R-\kappa s}h_s)(x)$, defined for those $s\in I$ with $R-\kappa s\ge0$, are convex for every point $x$ and every $R\in\R$, then $\log F$ is convex on $I$.
+\end{corollary}
+\begin{proof}
+Let $u=K$, so $LK=-\Delta u$. Then
+\[
+F\,\M UY=\E u^{1+c}(A-A_c)(cA+A_c)=c\,\E u^{c-1}(\Delta u)^2+(1-c)\,\E\Delta u\,\Delta(u^c)-\E u^{1-c}\bigl(\Delta(u^c)\bigr)^2 .
+\]
+By \cite[Lemma~3.1]{HSG} this is nonnegative for $0<c\le1$ and every $u>0$; for $c=0$ we have $Y=0$. Fix $s_0\in I$ and let $R_0=R_*+\rho s_0$. The value of $D^2\log P_Rh_s(x)$ at $(s,R)=(s_0,R_0)$ is the second derivative of $s\mapsto\log(P_{R_0-\kappa(s-s_0)}h_s)(x)$ at $s_0$. It is nonnegative by the assumption, and the claim follows from Theorem~\ref{thm:comp}.
+\end{proof}
+
+So on the cube an average $P_R$ followed by a power $1+c\in[1,2]$ does not disturb convexity. In Gauss space the same is true, and $\M UY=2c(1-c)\,\M(|\nabla\log K|^2+|\nabla^2\log K|^2)$ by Proposition~\ref{prop:positive}(a). For other symmetric Markov semigroups $\M UY$ can be negative. An example is the star graph with $400$ leaves with the uniform measure and $L\varphi(x)=\sum_{y\sim x}(\varphi(y)-\varphi(x))$, $c=\frac12$, and the function $h$ that is $4.8$ at the center, $1$ on $200$ leaves and $9$ on the other $200$ leaves. For $h_s=h$, $\kappa=0$ and $R=s$ the function $\log F$ is not convex near $s=0$.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{HMO17}
+
+\bibitem[CGR10]{CGR10} P.~Cattiaux, A.~Guillin, C.~Roberto, \emph{Poincar\'e inequality and the $L^p$ convergence of semi-groups}, Electron.\ Commun.\ Probab.\ \textbf{15} (2010), 270--280.
+
+\bibitem[Cort26]{Cort26} B.~Cortooms, \emph{Almost linear heat smoothing on the Hamming cube for exponents at least two}, unrefereed preprint, version~2, 17~December 2026, \url{https://hexagonmath.org/2612.03357v2}.
+
+\bibitem[EI23]{EI23} A.~Eskenazis, P.~Ivanisvili, \emph{Sharp growth of the Ornstein--Uhlenbeck operator on Gaussian tail spaces}, Israel J.\ Math.\ \textbf{253} (2023), no.~1, 469--485; arXiv:2011.01359 (numbers of the arXiv version).
+
+\bibitem[HI26]{HI26} S.~Heilman, P.~Ivanisvili, \emph{A counterexample to Mendel--Naor heat smoothing for $1<p<2$}, unrefereed preprint, 22~December 2026, arXiv:2612.36345.
+
+\bibitem[HMO17]{HMO17} S.~Heilman, E.~Mossel, K.~Oleszkiewicz, \emph{Strong contraction and influences in tail spaces}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{369} (2017), no.~7, 4843--4863; arXiv:1406.7855 (numbers of the arXiv version).
+
+\bibitem[HSG]{HSG} Curated by Paata Ivanisvili, \emph{Heat smoothing on the Hamming cube for exponents between two and four}, companion preprint, version~1.1, 2026.
+
+\bibitem[Mey84]{Mey84} P.-A.~Meyer, \emph{Transformations de Riesz pour les lois gaussiennes}, in: S\'eminaire de Probabilit\'es XVIII, Lecture Notes in Math.\ \textbf{1059}, Springer, Berlin, 1984, 179--193.
+
+\bibitem[MN14]{MN14} M.~Mendel, A.~Naor, \emph{Nonlinear spectral calculus and super-expanders}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{119} (2014), 1--95; arXiv:1207.4705 (numbers of the arXiv version).
+
+\bibitem[WY26]{WY26} H.~Wu, L.~Yu, \emph{On the concavity of R\'enyi entropy and R\'enyi entropy power along heat flows on manifolds}, preprint, 9~November 2026, arXiv:2611.13040.
+
+\end{thebibliography}
+
+\end{document}

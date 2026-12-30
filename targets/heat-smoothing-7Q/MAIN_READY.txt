@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+N213, Line Q: ready for audit, 30 December 2026, 02:32 PT
+
+New and completely proved: constructor_Q.md. Theorem Q1: Gauss space, every p >= 2: rate d/log(ed) (new for p > 4). Theorem Q2: iterated averages P_{R_j}(.)^r, r < 2, are log-convex in every dimension (all exponents). Theorem Q3: exact composition identity on every symmetric Markov semigroup (cube included).
+NOT claimed: the full rate for any p > 2; anything new on the cube for p > 4.
+Statements for blind reconstruction: blind_statements_Q.md.
+
+md5
+8ca7cf70fa088dd3856c127dcbccd3ac  constructor_Q.md
+65ba98f59d69db0890ddd61256b1f02a  blind_statements_Q.md
+cfb52b241151e1f5d0ef9e7fe379ecfd  code_Q/check_m2.py
+60574d67bd9628b7939292c04a8c0f8a  code_Q/check_Q13.py
+f864e02c2f09db1de7cbf71245d6740c  code_Q/check_comp.py
+a8b23b0856009c563f00e2d029b8b3ed  code_Q/check_square.py
