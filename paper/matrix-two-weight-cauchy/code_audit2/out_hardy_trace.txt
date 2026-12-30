@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+(output of a run of the merger)
+d 1 | trace form: 1.804 <= 4 | norm form: 1.804 <= 4
+d 2 | trace form: 1.662 <= 8 | norm form: 1.764 <= 16
+d 3 | trace form: 1.555 <= 12 | norm form: 1.685 <= 36
+d 4 | trace form: 1.482 <= 16 | norm form: 1.677 <= 64

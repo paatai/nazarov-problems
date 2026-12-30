@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+(output of a run of the merger)
+1 4 False err(8.7) 7.7e-16 err(8.6) 5.7e-12 | Lemma 5.1(i) ratio max 0.951 (<=1) | Lemma 7.1 ratio max 0.371 (<= 8)
+2 4 False err(8.7) 6.3e-16 err(8.6) 4.5e-10 | Lemma 5.1(i) ratio max 0.995 (<=1) | Lemma 7.1 ratio max 0.261 (<= 32)
+3 4 False err(8.7) 5.3e-16 err(8.6) 3.6e-08 | Lemma 5.1(i) ratio max 0.984 (<=1) | Lemma 7.1 ratio max 0.063 (<= 72)
+3 5 True err(8.7) 1.1e-15 err(8.6) 1.4e-06 | Lemma 5.1(i) ratio max 0.998 (<=1) | Lemma 7.1 ratio max 0.652 (<= 72)
+4 4 True err(8.7) 1.9e-15 err(8.6) 5.8e-08 | Lemma 5.1(i) ratio max 0.999 (<=1) | Lemma 7.1 ratio max 0.375 (<= 128)

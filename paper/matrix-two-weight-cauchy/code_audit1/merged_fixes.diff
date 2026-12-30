@@ -1,0 +1,144 @@
+Curated by Paata Ivanisvili
+--- a/paper/matrix-two-weight-cauchy/main.tex
++++ b/paper/matrix-two-weight-cauchy/main.tex
+@@ -8,7 +8,6 @@
+ \newtheorem{theorem}{Theorem}[section]
+ \newtheorem{lemma}[theorem]{Lemma}
+ \newtheorem{proposition}[theorem]{Proposition}
+-\newtheorem{corollary}[theorem]{Corollary}
+ \theoremstyle{remark}
+ \newtheorem{remark}[theorem]{Remark}
+ \numberwithin{equation}{section}
+@@ -38,7 +37,6 @@
+ \DeclareMathOperator{\tr}{tr}
+ \DeclareMathOperator{\ch}{ch}
+ \DeclareMathOperator{\ran}{ran}
+-\DeclareMathOperator{\rank}{rank}
+ \DeclareMathOperator{\gen}{gen}
+ \renewcommand{\Re}{\operatorname{Re}}
+ 
+@@ -59,7 +57,7 @@
+ \section{Introduction}
+ 
+ \subsection{The question}\label{ss:question}
+-Let $U_1$ and $U_2$ be unitary operators on Hilbert spaces $\cH_1$ and $\cH_2$. In scattering theory one studies operators $X\colon\cH_1\to\cH_2$ that intertwine $U_1$ and $U_2$ up to a compact operator, $XU_1-U_2X=K$. If $U_1$ and $U_2$ are singular, that is, if they have no absolutely continuous part, then the wave operators of this theory vanish. At the end of their paper \cite{NV02}, Nazarov and Volberg ask ``what can be said about $Z$ if it almost intertwines two singular unitary operators''. They add that the question is interesting even if ``almost'' means up to an operator of rank one, and that ``it leads again to two-weight Hilbert transform and to the critirea of its boundedness''.
++Let $U_1$ and $U_2$ be unitary operators on Hilbert spaces $\cH_1$ and $\cH_2$. In scattering theory one studies operators $X\colon\cH_1\to\cH_2$ that intertwine $U_1$ and $U_2$ up to a compact operator, $XU_1-U_2X=K$. If $U_1$ and $U_2$ are singular, that is, if they have no absolutely continuous part, then the wave operators of this theory vanish. At the end of their paper \cite{NV02}, Nazarov and Volberg ask ``what can be said about $Z$ if it almost intertwines two singular unitary operators''. They add that the question is interesting even if ``almost'' means up to an operator of rank one, and that it leads again to the two-weight Hilbert transform and to criteria for its boundedness (we quote the preprint version of the paper).
+ 
+ So one has to know for which $K$ the equation
+ \begin{equation}\label{eq:comm}
+@@ -84,7 +82,7 @@
+ P_z[\sigma]=\int_\T\frac{1-|z|^2}{|\zeta-z|^2}\,d\sigma(\zeta),\qquad
+ \cA=\sup_{|z|<1}\bigl\|P_z[\sigma]^{1/2}P_z[w]^{1/2}\bigr\|.
+ \]
+-The condition $\cA<\infty$ is the joint Poisson $A_2$ condition for matrix measures. We test $T_\rh$ and $T_\rh^*$ on the simplest functions. Let $\ft_\rh$ and $\ft_\rh^*$ be the least numbers such that
++The condition $\cA<\infty$ is the joint Poisson $A_2$ condition for matrix measures; see Liaw and Treil \cite[Section~6.2]{LT20}. We test $T_\rh$ and $T_\rh^*$ on the simplest functions. Let $\ft_\rh$ and $\ft_\rh^*$ be the least numbers such that
+ \begin{equation}\label{eq:tests}
+ \norm{T_\rh(\one_Ie)}_w\le\ft_\rh\,\norm{\one_Ie}_\sigma,\qquad
+ \norm{T_\rh^*(\one_Ie)}_\sigma\le\ft_\rh^*\,\norm{\one_Ie}_w
+@@ -136,23 +134,23 @@
+ \textup{(ii)} There are unitary operators $U_1$, $U_2$ with pure point spectrum and Hilbert--Schmidt operators $A\colon\ell^2\to\cH_1$, $B\colon\ell^2\to\cH_2$ with the following properties. The operator valued measures $\sigma$ and $w$ in \eqref{eq:spectral} satisfy \eqref{eq:tests} for all arcs $I$ and all $e\in\ell^2$ with constants that do not depend on $\rh$, but there is no bounded operator $X$ with $XU_1-U_2X=BA^*$.
+ \end{theorem}
+ 
+-The commutator $K=BA^*$ in (ii) is of trace class. So for trace class commutators of infinite rank the tests are necessary, but not sufficient. Tests on indicators multiplied by vector polynomials of a fixed degree do not suffice either; see Section~\ref{sec:growth}.
++The commutator $K=BA^*$ in (ii) is of trace class. So for trace class commutators of infinite rank the tests are necessary (the argument in Section~\ref{sec:red} works with obvious changes for Hilbert--Schmidt operators $A$ and $B$ on $\ell^2$), but not sufficient. Tests on indicators multiplied by vector polynomials of a fixed degree do not suffice either; see Section~\ref{sec:growth}.
+ 
+ If $U_1$ and $U_2$ are singular, then Theorem~\ref{thm:comm} is a criterion for two singular matrix measures, and this is the kind of answer to which Nazarov and Volberg point. If \eqref{eq:suptests} holds, a solution $X$ of \eqref{eq:comm} is a weak limit of explicit operators; see Section~\ref{sec:red}. All solutions differ from it by operators that intertwine $U_1$ and $U_2$ exactly.
+ 
+ \subsection{Known results}\label{ss:known}
+ \emph{Rank one.} For $r=1$ Theorems~\ref{thm:T1} and~\ref{thm:comm} are known in substance. The two-weight theorem for the Hilbert transform \cite{LSSUT,L,Hy} says that an $A_2$ condition of Poisson type and tests on indicators of intervals are necessary and sufficient for the boundedness. We do not claim a new result in this case; the proof given here is different. A criterion of another kind for $r=1$, with a function of the Hardy class $H^1$, is due to Cotlar and Sadosky \cite{CS79}.
+ 
+-\emph{Commutators.} That \eqref{eq:comm} is solvable if and only if certain sums or integral operators are uniformly bounded is well known; see Rosenblum \cite{Ro69}, Lin and Sine \cite{LS83}, Badea \cite{Bad02} and, for commutators of finite rank and integral operators in $L^2$ spaces, Kapustin \cite{Ka05,Ka15}. We recall the argument in Section~\ref{sec:red}. These results contain no tests on arcs. Matrix measures of this kind are a standard tool for perturbations of finite rank; see for example Liaw and Treil \cite{LT20}.
++\emph{Commutators.} That \eqref{eq:comm} is solvable if and only if certain sums or integral operators are uniformly bounded is well known; see Rosenblum \cite{Ro69}, Lin and Sine \cite{LS83}, Badea \cite{Bad02} and, for commutators of finite rank and integral operators in $L^2$ spaces, Kapustin \cite{Ka05,Ka15}. We recall the argument in Section~\ref{sec:red}. These results contain no tests on arcs. Matrix measures of this kind are a standard tool for perturbations of finite rank; see for example Liaw and Treil \cite{LT20}, who derive the joint Poisson $A_2$ condition for the spectral measures of a self-adjoint operator and of its perturbation of finite rank from uniform bounds of regularized Cauchy transforms.
+ 
+-\emph{Matrix weights and matrix measures.} For one matrix weight ($w=W$, $\sigma=W^{-1}$) the boundedness of the Hilbert transform is equivalent to the matrix $A_2$ condition, by Treil and Volberg \cite{TV97}. For two matrix measures and well localized operators, a dyadic model of singular integrals, Bickel, Culiuc, Treil and Wick \cite{BCTW} proved that tests on indicators are necessary and sufficient. The Carleson embedding theorem with matrix weights is due to Culiuc and Treil \cite{CT19}. That dyadic Carleson embeddings with matrix coefficients have constants which grow with the dimension was discovered by Nazarov, Treil and Volberg \cite{NTV97}; the exact growth $\log r$ is due to Goldberg \cite{Go} and to Nazarov, Pisier, Treil and Volberg \cite{NPTV}. Hardy's inequality with two matrix weights was characterized recently by Chen \cite{Ch26}. We know of no earlier two-weight theorem for the Hilbert or Cauchy transform with two matrix measures of size $r\ge2$.
++\emph{Matrix weights and matrix measures.} For one matrix weight ($w=W$, $\sigma=W^{-1}$) the boundedness of the Hilbert transform is equivalent to the matrix $A_2$ condition, by Treil and Volberg \cite{TV97}. For two matrix measures and well localized operators, a dyadic model of singular integrals, Bickel, Culiuc, Treil and Wick \cite{BCTW} proved that tests on indicators are necessary and sufficient. The Carleson embedding theorem with matrix weights is due to Culiuc and Treil \cite{CT19}. That dyadic Carleson embeddings with matrix coefficients have constants which grow with the dimension was discovered by Nazarov, Treil and Volberg \cite{NTV97}; the exact growth $\log r$ follows from the upper bound of Katz \cite{Kat97} and of \cite{NTV97} (see the remarks in \cite{Go}) and from the lower bound of Goldberg \cite{Go} and of Nazarov, Pisier, Treil and Volberg \cite{NPTV}. Hardy's inequality with two matrix weights was characterized recently by Chen \cite{Ch26}. Sufficient conditions for the boundedness of the Hilbert transform, and of more general singular integrals, between $L^2$ spaces with two different matrix weights were given by Kerr \cite{Ke09} and by Cruz-Uribe, Isralowitz and Moen \cite{CIM18}. We know of no earlier characterization of the boundedness of the Hilbert or Cauchy transform for two matrix measures of size $r\ge2$.
+ 
+ \emph{Riesz transforms.} Li, Shen, Volberg and Wick \cite{LSVW} recently proved the two-weight $T1$ theorem for the vector of the Riesz transforms in $\R^n$ and scalar measures. In dimension one their argument gives another proof of the theorem for the Hilbert transform, without energy reversal. A part of our proof follows their scheme; see the next section.
+ 
+ \subsection{About the proof of Theorem~\ref{thm:T1}}\label{ss:about}
+-We expand $f$ and $g$ in martingale differences with respect to two independent random dyadic grids and discard the bad arcs. This method is due to Nazarov, Treil and Volberg \cite{NTV03,NTV10}. Then we have to estimate sums over the large arcs of one grid. We take the following from the paper of Li, Shen, Volberg and Wick \cite{LSVW}: the projections $\mathsf D[Q]$ and the operators $a_{P,Q}$ and $b_{S,Q}$ of Section~\ref{sec:main}, the way in which the sum over the large arcs is rearranged by means of $a_{P,Q}$, and the first tail estimate in Lemma~\ref{lem:tails}. No result of \cite{LSVW}, which is a preprint, is used without proof. In that paper the differences annihilate all polynomials of degree at most one, as the weighted wavelets of Rahm, Sawyer and Wick \cite{RSW} do. Then the tails of the kernel are controlled by the $A_2$ condition, but one has to test on polynomials, and the passage to indicators is a separate step. Our differences annihilate only the constants, and we test only on constants.
++We expand $f$ and $g$ in martingale differences with respect to two independent random dyadic grids and discard the bad arcs. This method is due to Nazarov, Treil and Volberg \cite{NTV03,NTV10}. Then we have to estimate sums over the large arcs of one grid. We take the following from Section~3 of the paper of Li, Shen, Volberg and Wick \cite{LSVW}: the projections $\mathsf D[Q]$ and the operators $a_{P,Q}$ and $b_{S,Q}$ of Section~\ref{sec:main} (our $b_{S,Q}$ is denoted by $e_{S,Q}$ there), the way in which the sum over the large arcs is split and rearranged by means of $a_{P,Q}$, including the estimate of the vectors $V_{j,i}$ in Section~\ref{sec:proofmain}, the scalar form of the sums $M_Q$ below and of their recursion, and the scalar forms of both tail estimates in Lemma~\ref{lem:tails}. No result of \cite{LSVW}, which is a preprint, is used without proof. In dimension one the differences in that paper annihilate all polynomials of degree at most one, as the weighted wavelets of Rahm, Sawyer and Wick \cite{RSW} do. Then the tails of the kernel are controlled by the $A_2$ condition, but one has to test on polynomials, and the passage to indicators is a separate step. Our differences annihilate only the constants, and we test only on constants.
+ 
+-In the scalar case one separates the arcs on which $\sigma(Q)$ is large from those on which it is small in comparison with the Poisson type sum
++In the scalar case Li, Shen, Volberg and Wick \cite{LSVW} separate the arcs on which $\sigma(Q)$ is large from those on which it is small in comparison with the Poisson type sum
+ \[
+ M_Q=\sum_{P\supseteq Q}4^{-\ell(P,Q)}\sigma(P),\qquad 2^{\ell(P,Q)}=|P|/|Q|,
+ \]
+@@ -412,7 +410,7 @@
+ \ip{\mathsf D[Q]T(\one_Ev)}g_w=\int_E\ip{d\sigma(y)v}{F(y)},\qquad F(y)=\sum_{J\in\cJ(Q)}\int_J\overline{\tilde k_J(x,y)}\,dw(x)g_J(x).
+ \end{equation}
+ 
+-(i) Let $Q\subsetneq P$. The set $P'=P\setminus P[Q]$ is an arc of $\cD$ with $|P'|=\frac12|P|$. We use \eqref{eq:aform} with $E=P'$. By \eqref{eq:good} for the arc $P[Q]$ we have $\dist(J,y)\ge t$ for $J\in\cJ(Q)$ and $y\in P'$, where $t=\frac12|J|^\gamma|P|^{1-\gamma}$. The arcs $J\in\cJ(Q)$ are disjoint subsets of $Q$, and $|J|=2^{-s}|Q|$ for all of them. So Lemma~\ref{lem:cs}(ii) with $G=M_P$ and Lemma~\ref{lem:kernel}(i) give, for $y,y'\in P'$,
++(i) Let $Q\subsetneq P$. The set $P'=P\setminus P[Q]$ is an arc of $\cD$ with $|P'|=\frac12|P|$. We use \eqref{eq:aform} with $E=P'$. By \eqref{eq:good} for the arc $P[Q]$ we have $\dist(J,y)\ge t$ for $J\in\cJ(Q)$ and $y\in P'$, where $t=\frac12|J|^\gamma|P|^{1-\gamma}$. The arcs $J\in\cJ(Q)$ are disjoint subsets of $Q$, and $|J|=2^{-s}|Q|$ for all of them. So Lemma~\ref{lem:cs}(ii) with $G=M_P$ and Lemma~\ref{lem:kernel}(i) give, since $t\le\frac12|P|$, for $y,y'\in P'$,
+ \[
+ |M_P^{1/2}F(y)|\le N,\quad|M_P^{1/2}(F(y)-F(y'))|\le N\,\frac{\dist(y,y')}{|P|},\quad N=C\,\frac{|J||P|}{t^3}\bigl(\tr M_Pw(Q)\bigr)^{1/2}\norm{\mathsf D[Q]g}_w .
+ \]
+@@ -660,13 +658,13 @@
+ \begin{equation}\label{eq:shift}
+ \sum_{k<N}4^{-k}\norm{\one_{P_k}(\chi-\chi(x_Q))X_ke}_w^2\le C|Q|^2\sum_{n\ge0}4^{-n}\sum_{i=0}^{N-1-n}\ip{w(A_i)X_{i+n}e}{X_{i+n}e}.
+ \end{equation}
+-Fix $n$ with $0\le n\le N-1$ and let $m=N-1-n$. We have $F_{k+1}\subset F_k$, because $\dist(y,P_k)\ge\dist(y,P_{k+1})$. For $0\le i<m$ let $F'_i=F_{i+n}\setminus F_{i+n+1}$, let $F'_m=F_{m+n}$, and let
++Fix $n$ with $0\le n\le N-1$ and let $N'=N-1-n$. We have $F_{k+1}\subset F_k$, because $\dist(y,P_k)\ge\dist(y,P_{k+1})$. For $0\le i<N'$ let $F'_i=F_{i+n}\setminus F_{i+n+1}$, let $F'_{N'}=F_{N'+n}$, and let
+ \[
+ Z_i=\int_{F'_i}\frac{d\sigma(y)}{\dist(x_Q,y)^2},\qquad y_i=\int_{F_i'}k_1(x_Q,y)\,d\sigma(y)e .
+ \]
+ Then $X_{k+n}e=\sum_{i\ge k}y_i$. Since $|k_1(x_Q,y)|\le\dist(x_Q,y)^{-2}$, the Cauchy--Schwarz inequality gives $|\ip{y_i}v|\le\ip{Z_ie}e^{1/2}\ip{Z_iv}v^{1/2}$ for all $v\in\C^d$. So $y_i=Z_i^{1/2}h_i$ with $|h_i|\le\ip{Z_ie}e^{1/2}$. We apply Lemma~\ref{lem:hardy} to the matrices $w_i=w(A_i)$ and $Z_i$. In the notation of the lemma $W_k=w(P_k)\le w(P_{k+n})$ and $V_k=\int_{F_{k+n}}\dist(x_Q,y)^{-2}d\sigma(y)$. By \eqref{eq:farA2}, $\norm{W_k^{1/2}V_k^{1/2}}^2\le\tr(V_kw(P_{k+n}))\le4\cA_0^2$. So the lemma, for the matrices $w_i/(4\cA_0^2)$, gives
+ \[
+-\sum_{i=0}^{m}\ip{w(A_i)X_{i+n}e}{X_{i+n}e}\le Cd^4\cA_0^2\sum_{i=0}^m|h_i|^2\le Cd^4\cA_0^2\int_{F_0}\frac{\ip{d\sigma(y)e}e}{\dist(x_Q,y)^2}\le Cd^4\cA_0^2|Q|^{-2}\ip{\widetilde M_Qe}e .
++\sum_{i=0}^{N'}\ip{w(A_i)X_{i+n}e}{X_{i+n}e}\le Cd^4\cA_0^2\sum_{i=0}^{N'}|h_i|^2\le Cd^4\cA_0^2\int_{F_0}\frac{\ip{d\sigma(y)e}e}{\dist(x_Q,y)^2}\le Cd^4\cA_0^2|Q|^{-2}\ip{\widetilde M_Qe}e .
+ \]
+ (If $\cA_0=0$, then the left side is $0$.) We insert this in \eqref{eq:shift} and sum over $n$. Together with the estimate of the remainder this gives $\sum_{k<N}4^{-k}\nu_k\le Cd^4\cA_0^2\ip{\widetilde M_Qe}e$, and the lemma is proved.
+ \end{proof}
+@@ -997,7 +995,7 @@
+ \[
+ \sum_{j\ge i+5}t^{-2}4^{-i-j}\,\tr\bigl(w(\Omega_i)\sigma(\Omega_j)\bigr)\le C4^{-i}\,\tr\bigl(w(I)\Sigma_F\bigr)\le Cr\,\ft^24^{-i} .
+ \]
+-The terms with $i\ge j+5$ are estimated in the same way, with $\sigma$ and $w$ exchanged. So $\tr(P_z[\sigma]P_z[w])\le Cr\,\ft^2$ for all $z\ne0$, and by continuity also for $z=0$. This proves Proposition~\ref{prop:A2}.\qed
++The terms with $i\ge j+5$ are estimated in the same way, with $\sigma$ and $w$ exchanged. So $\tr(P_z[\sigma]P_z[w])\le Cr\,\ft^2$ for all $z$ with $|z|<1$. This proves Proposition~\ref{prop:A2}.\qed
+ 
+ 
+ \section{The constants must depend on the rank}\label{sec:growth}
+@@ -1019,7 +1017,7 @@
+ \begin{equation}\label{eq:NPTV}
+ \sum_{J\subseteq I}A_J\le|I|\cdot1\quad(I\in\mathcal T_m),\qquad\sum_{I\in\mathcal T_m}\ip{A_I\ave fI}{\ave fI}\ge(c_0\log r)^2 .
+ \end{equation}
+-(An earlier result of this kind, with $(\log r)^{1/2}$ in place of $\log r$, is due to Nazarov, Treil and Volberg \cite{NTV97}.) We may assume that $f$ is constant on the intervals of length $2^{-m}$. We may also assume that all $A_I$ are positive definite: replace $A_I$ by $\frac12A_I+4^{-m-1}$ and $c_0$ by $c_0/2$; the first inequality in \eqref{eq:NPTV} remains true, because an interval $I\in\mathcal T_m$ contains at most $2^{m+1}|I|$ intervals of $\mathcal T_m$. We fix $m$, $A_I$ and $f$. In particular $A_I\le|I|$, $\sum_IA_I\le1$ and $\sum_I\norm{A_I}\le r$.
++(For small $r$ take $A_{[0,1)}=1$, all other $A_I=0$, and $f$ constant.) (An earlier result of this kind, with $(\log r)^{1/2}$ in place of $\log r$, is due to Nazarov, Treil and Volberg \cite{NTV97}.) We may assume that $f$ is constant on the intervals of length $2^{-m}$. We may also assume that all $A_I$ are positive definite: replace $A_I$ by $\frac12A_I+4^{-m-1}$ and $c_0$ by $c_0/2$; the first inequality in \eqref{eq:NPTV} remains true, because an interval $I\in\mathcal T_m$ contains at most $2^{m+1}|I|$ intervals of $\mathcal T_m$. We fix $m$, $A_I$ and $f$. In particular $A_I\le|I|$, $\sum_IA_I\le1$ and $\sum_I\norm{A_I}\le r$.
+ 
+ \emph{Step 1: the points.} Let $I_1,I_2,\dots,I_M$ be the intervals of $\mathcal T_m$, ordered such that longer intervals come first. Let $0<\eps\le2^{-m-3}$, and let $d_1>d_2>\dots>d_M>0$ be numbers with $d_1\le\frac1{10}$ and $d_{k+1}\le\eps^2d_k$. We write $d_I=d_k$ if $I=I_k$. For $I\in\mathcal T_m$ let
+ \[
+@@ -1090,14 +1088,15 @@
+ Let $W$ be a matrix weight on $\T$ such that $W$ and $W^{-1}$ are integrable, $d\sigma=W^{-1}dx$ and $dw=W\,dx$, where $dx$ is the normalized Lebesgue measure. The operator $h\mapsto Wh$ is unitary from $L^2(W)$ to $L^2(\sigma)$, and $T_\rh(Wh)$ is the regularized Cauchy integral of $h$. So Theorem~\ref{thm:T1} contains the case of one matrix weight. In this case the matrix $A_2$ condition alone is sufficient by \cite{TV97}, but the norm of the Hilbert transform can be of the order $[W]_{A_2}^{3/2}$, as Domelevo, Petermichl, Treil and Volberg \cite{DPTV} have shown; see also \cite{DKPTV} for the Poisson version. This does not contradict Theorem~\ref{thm:T1}, because the testing constants can be as large as the norm.
+ 
+ \subsection{Tests on polynomials}
+-If one tests on all functions $\one_I(e_0+\bar\zeta e_1)$ and $\one_I(e_0+\xi e_1)$, then one can work with differences that annihilate polynomials of degree one, as in \cite{LSVW}. In that case the second goodness condition \eqref{eq:good2} and Section~\ref{sec:testtails} are not needed. We do not give the details, because the result is weaker than Theorem~\ref{thm:T1}, except for the power of $r$.
++If one tests on all functions $\one_I(e_0+\bar\zeta e_1)$ and $\one_I(e_0+\xi e_1)$, then one can work with differences that annihilate polynomials of degree one, as in \cite{LSVW}. In that case the second goodness condition \eqref{eq:good2} and Section~\ref{sec:testtails} are not needed. We do not give the details, because the result is weaker than Theorem~\ref{thm:T1}, except for the power of $r$. This remark is not used in the paper.
+ 
+ \subsection{Open questions}
+-(1) \emph{Dependence on $r$.} What is the order of the best constants in Theorems~\ref{thm:T1} and~\ref{thm:comm}, between $\log r$ and a power of $r$?
++(1) \emph{Dependence on $r$.} What is the order of the best constants in Theorems~\ref{thm:T1} and~\ref{thm:comm}, between $\log r$ and a power of $r$? Our powers can be improved. An inequality of Chen \cite[(5.5)]{Ch26} (a preprint) can take the place of Lemma~\ref{lem:hardy}, because \eqref{eq:farA2} bounds a trace. Then $d^4$ is replaced by $d$ in Lemma~\ref{lem:chain}, and the same proof gives $r$ in place of $r^{5/2}$ in Theorem~\ref{thm:T1} and $r^4$ in place of $r^{11/2}$ in Theorem~\ref{thm:comm}.
+ 
+ (2) \emph{Compact commutators.} For which compact operators $K$ of infinite rank, or of trace class, does \eqref{eq:comm} have a bounded solution? By Theorem~\ref{thm:growth} tests on arcs are not sufficient. We know of no other criterion in terms of the spectral measures.
+ 
+ 
++\enlargethispage{2\baselineskip}
+ \section*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+ 
+@@ -1106,6 +1105,7 @@
+ \bibitem{BCTW} K.~Bickel, A.~Culiuc, S.~Treil and B.~D. Wick, \emph{Two weight estimates with matrix measures for well localized operators}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{371} (2019), no.~9, 6213--6240; DOI 10.1090/tran/7400; arXiv:1611.06667.
+ \bibitem{Ch26} J.~Chen, \emph{Hardy's inequalities with matrix weights}, preprint (14 December 2026), arXiv:2612.22148.
+ \bibitem{CS79} M.~Cotlar and C.~Sadosky, \emph{On the Helson--Szeg\H{o} theorem and a related class of modified Toeplitz kernels}, in: Harmonic Analysis in Euclidean Spaces, Part~1, Proc.\ Sympos.\ Pure Math.\ \textbf{35}, Amer.\ Math.\ Soc., Providence, RI, 1979, 383--407; DOI 10.1090/pspum/035.1/545279.
++\bibitem{CIM18} D.~Cruz-Uribe, J.~Isralowitz and K.~Moen, \emph{Two weight bump conditions for matrix weights}, Integral Equations Operator Theory \textbf{90} (2018), no.~3, Paper No.~36; DOI 10.1007/s00020-018-2455-5; arXiv:1710.03397.
+ \bibitem{CT19} A.~Culiuc and S.~Treil, \emph{The Carleson embedding theorem with matrix weights}, Int.\ Math.\ Res.\ Not.\ IMRN (2019), no.~11, 3301--3312; DOI 10.1093/imrn/rnx222; arXiv:1508.01716.
+ \bibitem{DKPTV} K.~Domelevo, S.~Kakaroumpas, S.~Petermichl, S.~Treil and A.~Volberg, \emph{The Poisson matrix $A_2$ characteristic and the $3/2$ blow up of the Hilbert transform}, preprint (2026), arXiv:2605.19637.
+ \bibitem{DPTV} K.~Domelevo, S.~Petermichl, S.~Treil and A.~Volberg, \emph{The matrix $A_2$ conjecture fails, i.e.\ $3/2>1$}, preprint (2024), arXiv:2402.06961.
+@@ -1113,6 +1113,8 @@
+ \bibitem{Hy} T.~Hyt\"onen, \emph{The two-weight inequality for the Hilbert transform with general measures}, Proc.\ Lond.\ Math.\ Soc.\ \textbf{117} (2018), 483--526; DOI 10.1112/plms.12136; arXiv:1312.0843.
+ \bibitem{Ka05} V.~V. Kapustin, \emph{Boundary values of Cauchy type integrals}, Algebra i Analiz \textbf{16} (2004), no.~4, 114--131; English transl., St.\ Petersburg Math.\ J. \textbf{16} (2005), no.~4, 691--702; DOI 10.1090/S1061-0022-05-00873-3.
+ \bibitem{Ka15} V.~Kapustin, \emph{Commutators on $L^2$-spaces}, Publ.\ Inst.\ Math.\ (Beograd) (N.S.) \textbf{97(111)} (2015), 125--137; DOI 10.2298/PIM140205001K.
++\bibitem{Kat97} N.~H. Katz, \emph{Matrix valued paraproducts}, J. Fourier Anal.\ Appl.\ \textbf{3} (1997), special issue, 913--921; DOI 10.1007/BF02656495.
++\bibitem{Ke09} R.~Kerr, \emph{Martingale transforms, the dyadic shift and the Hilbert transform: a sufficient condition for boundedness between matrix weighted spaces}, preprint (2009), arXiv:0906.4028.
+ \bibitem{L} M.~Lacey, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, II}, Duke Math.\ J. \textbf{163} (2014), 2821--2840; DOI 10.1215/00127094-2826799; arXiv:1301.4663.
+ \bibitem{LSSUT} M.~Lacey, E.~Sawyer, C.-Y. Shen and I.~Uriarte-Tuero, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, I}, Duke Math.\ J. \textbf{163} (2014), 2795--2820; DOI 10.1215/00127094-2826690; arXiv:1201.4319.
+ \bibitem{LSVW} J.~Li, C.-Y. Shen, A.~Volberg and B.~D. Wick, \emph{Two-weight $T1$ theorem for the Riesz transform}, preprint (19 December 2026), arXiv:2612.32079.

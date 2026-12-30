@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+D=1, r=2 m=1: ||T_1|| = 0.1684, 2 pi ||T_1||/||Carleson|| = 1.0093, tests for T_rho: 0.168 (claimed <= sqrt 6 = 2.449), for T_rho^*: 0.167 (claimed <= sqrt 2 + 1 = 2.414)
+D=1, r=3 m=1: ||T_1|| = 0.1708, 2 pi ||T_1||/||Carleson|| = 1.0040, tests for T_rho: 0.171 (claimed <= sqrt 6 = 2.449), for T_rho^*: 0.156 (claimed <= sqrt 2 + 1 = 2.414)
+D=1, r=2 m=2: ||T_1|| = 0.1750, 2 pi ||T_1||/||Carleson|| = 0.9999, tests for T_rho: 0.174 (claimed <= sqrt 6 = 2.449), for T_rho^*: 0.158 (claimed <= sqrt 2 + 1 = 2.414)

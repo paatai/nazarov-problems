@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+(output of a run of the merger)
+r 2 Carleson const 0.242  embedding 0.4762  emb/2pi 0.0758
+   rho=1: norm 0.0790  t 0.0780  t* 0.0674 | max over rho: norm 0.0790 t 0.0780 t* 0.0674
+r 3 Carleson const 0.168  embedding 0.4292  emb/2pi 0.0683
+   rho=1: norm 0.0702  t 0.0669  t* 0.0555 | max over rho: norm 0.0702 t 0.0669 t* 0.0555
+r 4 Carleson const 0.132  embedding 0.4083  emb/2pi 0.0650
+   rho=1: norm 0.0663  t 0.0596  t* 0.0486 | max over rho: norm 0.0663 t 0.0596 t* 0.0486

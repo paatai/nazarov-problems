@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+(1) r=1: max N/(t+t*) for 2,4,...,64 atoms:  [np.float64(0.529), np.float64(0.528), np.float64(0.504), np.float64(0.503), np.float64(0.503), np.float64(0.5)]
+(1) r=2: max N/(t+t*) for 2,4,...,64 atoms:  [np.float64(0.566), np.float64(0.545), np.float64(0.532), np.float64(0.517), np.float64(0.508), np.float64(0.501)]
+(1) r=3: max N/(t+t*) for 2,4,...,64 atoms:  [np.float64(0.549), np.float64(0.515), np.float64(0.521), np.float64(0.508), np.float64(0.502), np.float64(0.501)]
+(2) r=2 m=1: ||T_1||=0.1684, 2 pi ||T_1||/||Carleson|| = 1.0093, sup of tests T_rho: 0.161 (claimed <= sqrt 3), T_rho^*: 0.139 (claimed <= 2)
+(2) r=2 m=2: ||T_1||=0.1636, 2 pi ||T_1||/||Carleson|| = 1.0003, sup of tests T_rho: 0.163 (claimed <= sqrt 3), T_rho^*: 0.159 (claimed <= 2)
+(2) r=3 m=2: ||T_1||=0.1832, 2 pi ||T_1||/||Carleson|| = 1.0000, sup of tests T_rho: 0.177 (claimed <= sqrt 3), T_rho^*: 0.159 (claimed <= 2)
+(2) r=2 m=3: ||T_1||=0.1720, 2 pi ||T_1||/||Carleson|| = 0.9987, sup of tests T_rho: 0.164 (claimed <= sqrt 3), T_rho^*: 0.157 (claimed <= 2)

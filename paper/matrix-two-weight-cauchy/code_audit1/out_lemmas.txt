@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Lemma 5.1 (i): sup of the ratio = 1.0 (claimed <= 1)
+Lemma 5.1 (ii), hypothesis only where L_Q != 0: ratio to 8 K d^2 = 0.1275 (claimed <= 1)
+Lemma 7.1: ratio to 8 d^2 = 0.125 (claimed <= 1)
+identity (8.6): largest relative error = 8.271575734493466e-14
+Lemma 6.1: largest ratio = 1.3636 (claimed <= 64 d^4; scalar theorem 4)
