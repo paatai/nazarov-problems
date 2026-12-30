@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+Output of code_A/check_A2.py
+(1) min of 1-lambda_max(Sigma) over 3000 random finite measures: 0.2425395226360969
+(2) midpoints of the edges of Z^D at the scale rho=1/(4z)
+   D=300 z=5.0: s1=9.437 <= D
+   D=1000 z=6.0: s1=11.194 <= D
+   D=1000 z=5.0: s1=11.454 <= D
+   D=1000 z=4.0: s1=18.598 <= D
+   D=1000 z=2.0: s1=286.140 <= D
+   D=1000 z=1.0: s1=860.618 <= D
+   D=3000 z=7.0: s1=12.967 <= D
+(3) Z with spacing a at the scale 1: s1 and n*delta_n
+   a=1: s1=1.0000  100*delta=0.5025  400*delta=0.5006 (limit 0.5)
+   a=2: s1=0.8601  100*delta=0.5025  400*delta=0.5006 (limit 0.5)
+   a=3: s1=0.1956  100*delta=0.5090  400*delta=0.5011 (limit 0.5)
+   a=4: s1=0.0107  100*delta=0.2164  400*delta=0.4420 (limit 0.5)

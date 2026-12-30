@@ -35,7 +35,7 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583, DOI~10.4171/JEMS/844; arXiv:1507.08329; \S10 ``Behaviour at Infinity'', Question~10.4, p.~28 (context p.~25) \cite{JN19}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer to Question~10.4 is yes for $1<s<\frac{1+\sqrt{97}}6\approx1.808$, for $2<s<\frac{1+\sqrt{17}}2\approx2.561$, and, if $d\le11$, for $3<s<\frac{5+\sqrt{217}}6\approx3.288$.} (For $1<s<\frac43+\eta_d$ there is no nonzero measure of this kind, see problem N052.) Along a sequence of radii $R\to\infty$ the bound $\mu(B(0,R))\ge R^{s/2+\varepsilon}$ holds for every $s\in(1,d-1)$, integer or not, except possibly for $s=2$ (when $d\ge4$) and for $8<s<d-7$ (when $d\ge23$). For all large $R$ and all other $s\in(1,d-1)$, integer or not, we have only smaller exponents: $\mu(B(0,R))\ge cR^b$ with an explicit $b=b(s)>0$. Open: the exponent $\frac s2+\varepsilon$ for all large $R$ and the other $s$, in particular for integer $s$; the strong form $\varepsilon=\frac s2$ --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer to Question~10.4 is yes for $1<s<\frac{1+\sqrt{97}}6\approx1.808$, for $2<s<\frac{1+\sqrt{17}}2\approx2.561$, and, if $d\le11$, for $3<s<\frac{5+\sqrt{217}}6\approx3.288$.} (For $1<s<\frac43+\eta_d$ there is no nonzero measure of this kind, see problem N052.) Along a sequence of radii $R\to\infty$ the bound $\mu(B(0,R))\ge R^{s/2+\varepsilon}$ holds for every $s\in(1,d-1)$, integer or not, except possibly for $s=2$ (when $d\ge4$). For all large $R$ and all other $s\in(1,d-1)$, integer or not, we have only smaller exponents: $\mu(B(0,R))\ge cR^b$ with an explicit $b=b(s)>0$. Open: the exponent $\frac s2+\varepsilon$ for all large $R$ and the other $s$, in particular for integer $s$; the strong form $\varepsilon=\frac s2$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -142,7 +142,42 @@ A(\rho)^2\le C\rho^{g-\kappa}A(6\rho)^{\frac1{1+\gamma}}\qquad(\rho\ge1).
 If $\mu\ne0$, then $A(\rho)$ grows faster than every power of $\rho$. But $A(\rho)\le\Lambda\rho^{1+\gamma}$, a contradiction.
 \end{itemize}
 
-\noindent\emph{Novelty and credit.} In the limiting case $\kappa=s-1$ the positivity of $Q_0$ is a theorem of S.~Eilertsen \cite{Eil01} for $s\le5$ and for $s\ge d-3$: he proves that $-\int_{\R^n}((-\Delta)^\lambda u)(\nabla u\cdot x)|x|^{2\lambda-n}dx>0$ for real $u\in C_0^\infty(\R^n)$, $u\ne0$, if $\lambda\in(0,2]\cup[\frac n2-2,\frac n2)$, he shows that this fails for $\lambda\in(2+\varepsilon,\frac n2-2-\varepsilon)$ if $\varepsilon>0$ is given and $n$ is large, and he finds the exact condition in terms of Gamma functions. The diagonalization by spherical harmonics and by the Fourier transform in $\log|x|$ is also his method. Here $n=d$ and $\lambda=\frac{d+1-s}2$. New, as far as we can tell, are the use of this inequality for reflectionless measures, the localization, and the larger explicit ranges, among them $d\le19$. For $\kappa>4$ the positivity fails if $d$ is large; so for $s>8$ and large $d$ this method gives no exponent above $\frac s2$.
+\noindent\emph{Novelty and credit.} In the limiting case $\kappa=s-1$ the positivity of $Q_0$ is a theorem of S.~Eilertsen \cite{Eil01} for $s\le5$ and for $s\ge d-3$: he proves that $-\int_{\R^n}((-\Delta)^\lambda u)(\nabla u\cdot x)|x|^{2\lambda-n}dx>0$ for real $u\in C_0^\infty(\R^n)$, $u\ne0$, if $\lambda\in(0,2]\cup[\frac n2-2,\frac n2)$, he shows that this fails for $\lambda\in(2+\varepsilon,\frac n2-2-\varepsilon)$ if $\varepsilon>0$ is given and $n$ is large, and he finds the exact condition in terms of Gamma functions. The diagonalization by spherical harmonics and by the Fourier transform in $\log|x|$ is also his method. Here $n=d$ and $\lambda=\frac{d+1-s}2$. New, as far as we can tell, are the use of this inequality for reflectionless measures, the localization, and the larger explicit ranges, among them $d\le19$. For $\kappa>4$ and signed measures $\nu$ the positivity fails if $d$ is large. For positive measures it holds for $\kappa=\frac{s+1}2$ in every dimension; see the next subsection.
+
+\subsection*{All dimensions: a virial inequality for positive measures, growth, and infinite Wolff energy}
+The two theorems of this subsection were added on 29~December 2026 (evening). The first one again concerns a sequence of radii, not Question~10.4 itself. It covers the range $8<s<d-7$, $d\ge23$, in which the second Theorem gave no exponent above $\frac s2$ for some $s$.
+
+\begin{theorem*}
+Let $d\ge3$ and $2<s<d$, and let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$. Then
+$\displaystyle\limsup_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ for every $g<g_s$, where
+\[
+g_s=s-1\ \text{ if }2<s\le5,\qquad g_s=\tfrac{s+3}2\ \text{ if }5<s<7,\qquad g_s=\tfrac{3s-1}4\ \text{ if }s\ge7 .
+\]
+\end{theorem*}
+\noindent Since $g_s>\frac s2$, there are for every $s>2$, integer or not, a number $\varepsilon>0$ that depends only on $s$ and radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{s/2+\varepsilon}$. (Checks: for all $g<\min\{4,s-1\}$ if $2<s<7$ and all $g<\frac{s+1}2$ if $s\ge7$, which is enough for the last sentence, the Theorem has passed a hostile audit and a blind reconstruction. The larger exponents for $s>5$ have so far passed the hostile audit only.) If $s\ge d-3$ or $d\le19$, then part~(i) of the second Theorem is at least as good.
+
+\begin{theorem*}
+Let $1<s<d$, and let $\mu\ne0$ be a reflectionless measure for the $s$-Riesz transform in $\R^d$. Then
+\[
+\int\!\!\int_0^\infty\Bigl(\frac{\mu(B(x,r))}{r^s}\Bigr)^2\frac{dr}r\,d\mu(x)=\infty .
+\]
+\end{theorem*}
+\noindent Here $\mu$ need not be nice; as in \cite[\S2.3]{JN19} we assume only that $|x-y|^{1-s}$ is locally integrable with respect to $\mu\times\mu$ and that $\int(1+|x|)^{-s-1}d\mu(x)<\infty$. For a nice measure with $\mu(B(0,R))\approx R^g$ the behaviour at infinity makes the integral finite only if $g<\frac{2s}3$, while the Riesz energy $\iint|x-y|^{1-s}d\mu\,d\mu$ of \cite[Proposition~10.2]{JN19} is finite only if $g<\frac{s-1}2$; at small scales finite Wolff energy is the stronger condition. So the two results complement each other.
+For $s\notin\Z$ there is also a restriction on the density of a nice reflectionless measure: at all places and all scales, large or small, a ball $B(x,r)$, $x\in\operatorname{supp}\mu$, with $\mu(B(x,r))\ge\varepsilon_0r^s$ has a positive proportion, depending only on $s,d,\Lambda,\varepsilon_0$, of smaller balls $B(y,\rho)$ near it with $\mu(B(y,\rho))<\varepsilon_0\rho^s$ (a consequence of the theorem of Vihtil\"a; see problem N045 for the precise form).
+
+\medskip\noindent\emph{Outline of the proofs.} Let $K$, $X_p$ and $Q_p$ be as in the outline above.
+\begin{itemize}
+\item \emph{Positive measures.} Put $u=\log\frac{|x-p|}{|y-p|}$, and let $t$ be the cosine of the angle between $x-p$ and $y-p$. Up to powers of $|x-p|$ and $|y-p|$ the kernel of $Q_p$ is
+$2(2\cosh u-2t)^{-\frac{s+1}2}\bigl[\cosh((\tfrac\kappa2-1)u)-t\cosh(\tfrac\kappa2u)\bigr]$. For every even integer $j\ge2$ the bracket is at least $\frac1j\bigl(1-t^j\cosh(cu)\bigr)$, $c=\frac\kappa2-1+j$, because $t^l\cosh((\frac\kappa2-1+l)u)$ is convex in $l$ for $t>0$. For $\kappa=\frac{s+1}2$, $s\ge7$, and $j=2\lfloor\frac\kappa4\rfloor$ the kernel $(2\cosh u-2t)^{-\frac{s+1}2}\bigl(1-t^j\cosh(cu)\bigr)$ is positive definite in every dimension. A small perturbation of this argument gives, for all $d$ and all finite positive measures $\nu$ with compact support off $p$,
+\[
+Q_p(\nu)\ge\eta\iint(|x-p||y-p|)^{-\kappa/2}|x-y|^{1-s}\,d\nu(x)\,d\nu(y),\qquad\eta=\eta(s)>0 .
+\]
+For signed measures this is false if $s$ and $d$ are large.
+\item \emph{Growth.} The localization is as before. It gives an upper bound for the energy $E(R)=\iint_{B(0,R)^2}|x-y|^{1-s}d\mu\,d\mu$ if $\mu(B(0,R))\le C_1R^g$ for all $R\ge1$. For a lower bound one tests with the field $x-p$, cut off at the distance $r$. The kernel $|z|^{1-s}\bigl(\frac1{s-1}I-\frac{z\otimes z}{|z|^2}\bigr)$ is positive definite; therefore $r^{1-s}E(r)$ is almost non-decreasing, and $E(R)\ge cR^{s-1-\varepsilon}$ for every $\varepsilon>0$. The two bounds are incompatible if $g<\frac{s-1+\kappa}2$.
+\item \emph{Wolff energy.} If the integral is finite, then $\mu(B(p,R))=o(R^{2s/3})$, and the error of the cut-off at the distance $R$ tends to $0$ if $\kappa\ge1+\frac s3$. Such a $\kappa<s-1$ is admissible for every $s>3$. For $1<s\le3$ one uses the identity for $\int|R^s\mu|^2d\mu$ of problem N041, whose quadratic form is non-negative for these $s$ in every dimension.
+\end{itemize}
+
+\noindent\emph{Novelty and credit.} The inequality for positive measures, the second Theorem of this subsection for $1<s\le d-1$ and the first one for the part of $8<s<d-7$ that was open are new as far as we can tell. That a form with the Riesz transform and a radial weight can be positive for functions of constant sign and indefinite for general functions was observed by Balodis and C\'ordoba \cite{BC07} for another kernel. For $d-1<s<d$ there is no nonzero nice reflectionless measure \cite[Proposition~3.3]{JN19}. That $r^{1-s}E(r)$ is almost non-decreasing is a monotonicity formula of the kind that is known for stationary harmonic maps.
 
 \subsection*{Earlier results, for all $1<s<d-1$}
 \begin{quote}
@@ -261,7 +296,7 @@ chains of dense balls along a ray (radial filaments) make the cut bounds of (10)
 \noindent\emph{What remains open.}
 \begin{itemize}
 \item An exponent above $\frac s2$ for all large $R$, for the $s\in(1,d-1)$ that are not covered by part (i) of the Corollary.
-\item The same along a sequence of radii, for $s=2$ (when $d\ge4$) and for a part of the range $8<s<d-7$ (when $d\ge23$). For $d\le22$ the method covers all $s>2$; for larger $d$ it covers in this range the $s$ near $8$ and near $d-7$ and all $s>2(d-18)$ (Remark~14.23 and Lemma~14.24 of the paper).
+\item The same along a sequence of radii, for $s=2$ (when $d\ge4$).
 \item The strong form $\mu(B(0,R))\ge cR^s$ for all large $R$, for every $s\in(1,d-1)$ for which nonzero $\Lambda$-nice reflectionless measures exist. For non-integer $s\ge\frac43+\eta_d$ it is not known whether there are any (problem N052).
 \end{itemize}
 
@@ -269,17 +304,20 @@ chains of dense balls along a ray (radial filaments) make the cut bounds of (10)
 {\raggedright
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.\\
-Audit records: \texttt{targets/reflectionless-square-function/AUDIT.md} (first Theorem and Corollary), \texttt{targets/riesz-reflectionless-additions/AUDIT.md} (second Theorem, Part~B there: one audit and one independent reconstruction, 29~December 2026), \texttt{targets/reflectionless-growth/AUDIT.md} (earlier results).\\
+Audit records: \texttt{targets/reflectionless-square-function/AUDIT.md} (first Theorem and Corollary), \texttt{targets/riesz-reflectionless-additions/AUDIT.md} (second Theorem, Part~B there: one audit and one independent reconstruction, 29~December 2026), \texttt{targets/riesz-all-dimensions-3/AUDIT.md} (the two theorems on all dimensions; 29~December 2026), \texttt{targets/riesz-all-dimensions/AUDIT.md} (light balls), \texttt{targets/reflectionless-growth/AUDIT.md} (earlier results).\\
 Paper with the complete proofs of the first Theorem and the Corollary (Theorem~3 and Corollary~4 there): Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for $1<s\le\frac43$, and growth}
 (\texttt{paper/\allowbreak reflectionless-cubic-identity/\allowbreak main.pdf}, 25~pp.; paper final, passed two independent paper audits).\\
 Paper on the second Theorem and on the earlier results: Curated by Paata Ivanisvili, \emph{Power growth of reflectionless measures for Riesz transforms} (\texttt{paper/reflectionless-growth/main.pdf};
 version~3, 32~pp.; paper final, passed two independent paper audits; the second Theorem is Theorem~3 there, with the complete proof in the new Section~14). Version~2 (25~pp., both passes of the earlier results) superseded version~1, \emph{Isolated clusters and gaps in
-reflectionless measures for Riesz transforms} (13~pp., first pass).\par}
+reflectionless measures for Riesz transforms} (13~pp., first pass).\\
+Paper on the two theorems on all dimensions: Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms in all dimensions: a virial inequality for positive measures, Wolff energy and growth}
+(\texttt{paper/\allowbreak reflectionless-all-dimensions/\allowbreak main.pdf}; draft with complete proofs, paper audit pending).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
 \bibitem{JN18} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J.\ Anal.\ Math.\ \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
 \bibitem{Eil01} S.~Eilertsen, \emph{On weighted fractional integral inequalities}, J.\ Funct.\ Anal.\ \textbf{185} (2001), no.~1, 342--366. DOI~10.1006/jfan.2001.3777. (See the introduction, after formula~(6), and Section~5, formula~(41).)
+\bibitem{BC07} P.~Balodis, A.~C\'ordoba, \emph{An inequality for Riesz transforms implying blow-up for some nonlinear and nonlocal transport equations}, Adv.\ Math.\ \textbf{214} (2007), no.~1, 1--39. DOI~10.1016/j.aim.2006.07.021.
 \bibitem{Pre87} D.~Preiss, \emph{Geometry of measures in $\R^n$: distribution, rectifiability, and densities}, Ann.\ of Math.\ (2) \textbf{125} (1987), no.~3, 537--643.
 \bibitem{MPoV08} M.~Melnikov, A.~Poltoratski, A.~Volberg, \emph{Uniqueness theorems for Cauchy integrals}, Publ.\ Mat.\ \textbf{52} (2008), no.~2, 289--314.
 \end{thebibliography}

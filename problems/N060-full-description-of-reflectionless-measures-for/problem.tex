@@ -47,7 +47,7 @@ with infinite total mass; behind two isolated atoms they determine $\nu$ up to a
 (c)~\emph{Structure.} The atoms of a reflectionless $\nu$ are isolated points of its support, and the rest of $\nu$ has a density; full support gives
 only the multiples of $m_d$; if $\nu$ is not a single atom, it is determined by its restriction to the complement of any compact set.
 (d)~\emph{Growth.} If $\nu$ lives on a half-line and $\nu([0,R])=o(R^{1+\beta/2})$, then $\nu$ is a single atom.
-Outside this class, there are reflectionless sums of surface measures of concentric spheres.
+Outside this class, there are reflectionless sums of surface measures of concentric spheres and, for one value of $s\in(d-1,d)$, a homogeneous reflectionless measure on two orthogonal hyperplanes.
 (e)~\emph{Continuous fields, for all measures and not only products.} If the field of a reflectionless $\mu\ne0$ is continuous and bounded, then $\mu=c\,m_d$. If the field is continuous and satisfies a growth
 condition, or if it is continuous and $\mu$ is homogeneous, then $\mu$ is $c\,m_d$ or the image of $c\,(x_d)_+^{\beta/2}\,dm_d$ under a rigid motion. See the section \emph{Our progress} below.
 
@@ -168,6 +168,16 @@ So a reflectionless measure that is not the image of a product measure under a r
 
 \emph{Outline of the proof of (33).} The components of $F$ vanish on $\operatorname{supp}\mu$ and are $\alpha$-harmonic off it. (ii): by the uniform boundary Harnack principle of Bogdan, Kulczycki and Kwa\'snicki \cite{BKK08} on large balls, all nonnegative $\alpha$-harmonic functions on the complement of $\operatorname{supp}\mu$ that vanish on $\operatorname{supp}\mu$ are multiples of one of them. By (G) every component of $F$ is a difference of two such functions. So $F$ has a constant direction, $\mu$ depends on one variable only, and on the line the same principle determines the field. (iii): $F$ is homogeneous of a degree $a\in(0,1)$. If a component of $F$ changed its sign, then the spectral gap of a weighted Laplacian on the sphere $S^d$, applied to the Caffarelli--Silvestre extension of this component, would give $a(a+d-\alpha)\ge d+1-\alpha$, and this is false for $a<1$. So again $F$ has a constant direction.
 \emph{Credit.} The mechanism of (ii) is known from the obstacle problem for the fractional Laplacian \cite{CRS17}, and the use of homogeneous solutions and eigenvalues on the sphere from \cite{CSS08}; there the solutions are convex. As far as we can tell, (33) itself is new.
+\item[(34)] \emph{Two orthogonal hyperplanes} (added on 29~December 2026). Let $L_1$, $L_2$ be orthogonal hyperplanes in $\R^d$, $d\ge2$, and let
+\[
+\mu_\gamma=\operatorname{dist}(x,L_1\cap L_2)^{\gamma}\bigl(\mathcal H^{d-1}|_{L_1}+\mathcal H^{d-1}|_{L_2}\bigr),\qquad\gamma=\beta=s-d+1 .
+\]
+There is exactly one $s\in(d-1,d)$, namely $s=d-1+0.42505\dots$, for which the principal value of the Riesz field of this measure vanishes at every point of $(L_1\cup L_2)\setminus(L_1\cap L_2)$; for this $s$ the measure is reflectionless. The number $\eta=\frac\beta2$ is the solution of $\eta\,\Gamma(\frac12-\eta)\,\Gamma(\frac12)=\Gamma(1-\eta)$ in $(0,\frac12)$. The measure is homogeneous of degree $s$, so $\mu(B(x,r))=Cr^s$ for $x\in L_1\cap L_2$; for all other $x$ in the support the upper bound $Cr^s$ fails as $r\to0$. It is not the image of a product measure $m_{d-1}\otimes\nu$ under a rigid motion, and it is not of the form (11). By (33) its field is discontinuous. \emph{Idea:} the composition formula for Riesz kernels, continued analytically, gives the force of a hyperplane on itself; it points inwards, and the force of the other hyperplane points outwards. For $d\ge3$ one integrates over the $d-2$ variables along $L_1\cap L_2$, as in (1).
+\item[(35)] \emph{Infinite Wolff energy} (added on 29~December 2026). For every $s\in(d-1,d)$ and every diffuse reflectionless measure $\mu\ne0$ with restricted growth at infinity
+\[
+\int\!\!\int_0^\infty\Bigl(\frac{\mu(B(x,r))}{r^s}\Bigr)^2\frac{dr}r\,d\mu(x)=\infty .
+\]
+No upper density bound is assumed. (This holds for all $1<s<d$; see the sheet of problem N055.) (34) and (35) are new as far as we can tell.
 \end{itemize}
 
 \emph{Proof in brief.} (1): integrating $K$ over a hyperplane at height $u\ne0$ gives $c_{d,s}k(u)e_d$, and the pairing is computed through
@@ -187,15 +197,16 @@ after (1) they are statements about equilibria of a weighted periodic Riesz gas.
 parameters); uniqueness, up to affine maps, of the measures of (30) for two-sided sequences of weights that are not light, and of the half-line measures with a given mass structure in (32) if the
 support neither begins with two isolated points nor is locally finite; existence and uniqueness of non-periodic measures on the whole line with given ordered masses if atoms accumulate or a
 non-atomic part is present (for periodic measures see (20) and (23)); whether every reflectionless measure with full support is a multiple
-of $m_d$ (known for product measures, (19), and when the field is constant almost everywhere, (10); open for measures that are not product measures and have a discontinuous field); which half-line measures of growth comparable to $R^{1+\beta/2}$ are reflectionless (below this growth only single atoms are, by (29); light sequences of weights give regularly varying growth of this index, by (31)); and the structure of non-product reflectionless measures beyond the concentric spheres of (11). By (33) such measures have a discontinuous field, for instance because they charge hypersurfaces, or a continuous field that violates (G); we do not know whether the second case occurs.
+of $m_d$ (known for product measures, (19), and when the field is constant almost everywhere, (10); open for measures that are not product measures and have a discontinuous field); which half-line measures of growth comparable to $R^{1+\beta/2}$ are reflectionless (below this growth only single atoms are, by (29); light sequences of weights give regularly varying growth of this index, by (31)); and the structure of non-product reflectionless measures beyond the concentric spheres of (11) and the hyperplanes of (34). By (33) such measures have a discontinuous field, for instance because they charge hypersurfaces, or a continuous field that violates (G); we do not know whether the second case occurs.
 \end{quote}
 
 {\raggedright
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.\\
-Audit records: \texttt{targets/reflectionless-products/AUDIT.md} for items (1)--(29), \texttt{targets/reflectionless-growth-3/AUDIT.md} for items (30)--(32), \texttt{targets/riesz-reflectionless-additions/AUDIT.md} for item (33) (Part~C there: one audit and one independent reconstruction, 29~December 2026).\\
+Audit records: \texttt{targets/reflectionless-products/AUDIT.md} for items (1)--(29), \texttt{targets/reflectionless-growth-3/AUDIT.md} for items (30)--(32), \texttt{targets/riesz-reflectionless-additions/AUDIT.md} for item (33) (Part~C there: one audit and one independent reconstruction, 29~December 2026), \texttt{targets/riesz-all-dimensions/AUDIT.md} for item (34), \texttt{targets/riesz-all-dimensions-3/AUDIT.md} for item (35).\\
 Paper: Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres}
-(\texttt{paper/reflectionless-products/main.pdf}, version~18, 160~pp.; paper final, passed two independent paper audits); it contains items (1)--(29) and, as Theorem~CF and in the new Section~25, item (33), but not (30)--(32).\par}
+(\texttt{paper/reflectionless-products/main.pdf}, version~18, 160~pp.; paper final, passed two independent paper audits); it contains items (1)--(29) and, as Theorem~CF and in the new Section~25, item (33), but not (30)--(32). Items (34) and (35): Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms in all dimensions: a virial inequality for positive measures, Wolff energy and growth}
+(\texttt{paper/\allowbreak reflectionless-all-dimensions/\allowbreak main.pdf}; draft with complete proofs, paper audit pending).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JNRT20} B.~Jaye, F.~Nazarov, M.~C.~Reguera, X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{266} (2020), no.~1293; arXiv:1602.02821.

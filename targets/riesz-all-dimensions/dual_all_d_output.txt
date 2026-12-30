@@ -1,0 +1,72 @@
+Curated by Paata Ivanisvili
+Dual linear programme at d=infinity (code_A/dual_all_d.py s step kmax). A clearly positive 'degree-0 part' means that a dual object exists, so no three-point form in all dimensions at once; constraint tolerance 1e-7.
+== args 12 0.5 4000
+s 12.0 number of test functions 10
+status 0 max of the degree-0 part: -0.0
+== args 16 0.6666666667 4000
+s 16.0 number of test functions 10
+status 0 max of the degree-0 part: -0.0
+== args 20 0.8333333333 4000
+s 20.0 number of test functions 10
+status 0 max of the degree-0 part: -0.0
+== args 30 1.25 4000
+s 30.0 number of test functions 10
+status 0 max of the degree-0 part: -0.0
+== args 14 0.2916666667 4000
+s 14.0 number of test functions 44
+status 0 max of the degree-0 part: 1.3580058468409817e-05
+min row -9.784564958259523e-08 largest |kappa| [1. 1. 1. 1. 1.]
+== args 15 0.3125 4000
+s 15.0 number of test functions 44
+status 0 max of the degree-0 part: 1.1330488461247512e-05
+min row -4.990893276435315e-08 largest |kappa| [1. 1. 1. 1. 1.]
+== args 16 0.3333333333 4000
+s 16.0 number of test functions 44
+status 0 max of the degree-0 part: 2.403351731228298e-05
+min row -9.689609126173337e-08 largest |kappa| [1. 1. 1. 1. 1.]
+== args 18 0.375 4000
+s 18.0 number of test functions 44
+status 0 max of the degree-0 part: 4.660351047114375e-05
+min row -7.763903236979175e-08 largest |kappa| [1. 1. 1. 1. 1.]
+done
+== args 20 0.4166666667 4000
+s 20.0 number of test functions 44
+status 0 max of the degree-0 part: 0.0006139648921088536
+min row -5.65882105618698e-08 largest |kappa| [1. 1. 1. 1. 1.]
+== args 24 0.5 4000
+s 24.0 number of test functions 44
+status 0 max of the degree-0 part: 0.12269182145876556
+min row -4.033776601630734e-08 largest |kappa| [1. 1. 1. 1. 1.]
+== args 30 0.625 4000
+s 30.0 number of test functions 44
+status 0 max of the degree-0 part: 6.041396786629228
+min row -6.191158696822185e-13 largest |kappa| [1. 1. 1. 1. 1.]
+== args 40 0.8333333333 4000
+s 40.0 number of test functions 44
+status 0 max of the degree-0 part: 74.34173370358121
+min row -1.6653345369377348e-15 largest |kappa| [1. 1. 1. 1. 1.]
+== args 30 0.625 400
+s 30.0 number of test functions 44
+status 0 max of the degree-0 part: 20.756605835822086
+min row -7.771561172376096e-16 largest |kappa| [1. 1. 1. 1. 1.]
+== args 14 0.2916666667 400
+s 14.0 number of test functions 44
+status 0 max of the degree-0 part: 9.587347885542385e-05
+min row -9.376513965264621e-08 largest |kappa| [1. 1. 1. 1. 1.]
+== args 14 0.21875 4000
+s 14.0 number of test functions 80
+status 0 max of the degree-0 part: 2.3252375272342363e-05
+min row -7.630116871659709e-08 largest |kappa| [1. 1. 1. 1. 1.]
+== args 18 0.28125 4000
+s 18.0 number of test functions 80
+status 0 max of the degree-0 part: 0.0001570161784378854
+min row -5.170367156637212e-08 largest |kappa| [1. 1. 1. 1. 1.]
+== args 24 0.375 4000
+s 24.0 number of test functions 80
+status 0 max of the degree-0 part: 0.3270322648304216
+min row -7.561794257426868e-08 largest |kappa| [1. 1. 1. 1. 1.]
+== args 30 0.46875 4000
+s 30.0 number of test functions 80
+status 0 max of the degree-0 part: 14.14341071522027
+min row -3.525212832755642e-08 largest |kappa| [1. 1. 1. 1. 1.]
+done

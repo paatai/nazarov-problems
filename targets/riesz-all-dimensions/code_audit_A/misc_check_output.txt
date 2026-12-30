@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+(A) max |t C_t - rhs| = 1.32e-07, max |t C_t| = 2.08e-01
+(B) three maps s=0.9125 periods=2 F=2.433 alpha=[0.4351 0.4736] sum=0.9087  sum a(1-a)=0.4951  <s>(1-<s>)=0.0799
+(B) three maps s=0.9125 periods=4 F=4.860 alpha=[0.4361 0.4745] sum=0.9106  sum a(1-a)=0.4953  <s>(1-<s>)=0.0799
+(B) four corners s=1.3205 periods=2 F=2.659 alpha=[0.658 0.658] sum=1.3159  sum a(1-a)=0.4501  <s>(1-<s>)=0.2178
+(B) four corners s=1.3205 periods=4 F=5.312 alpha=[0.6583 0.6583] sum=1.3167  sum a(1-a)=0.4499  <s>(1-<s>)=0.2178
+(B) thin (almost a line) s=1.7361 periods=2 F=40.754 alpha=[0.8659 0.213 ] sum=1.0789  sum a(1-a)=0.2838  <s>(1-<s>)=0.1943
+(B) thin (almost a line) s=1.7361 periods=4 F=51.898 alpha=[0.851  0.1699] sum=1.0209  sum a(1-a)=0.2678  <s>(1-<s>)=0.1943

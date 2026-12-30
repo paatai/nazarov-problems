@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+V1: f(0)=f'(0)=0 exactly; min of f/y^2 on [0,1/4] >= 0.36193 (remainder 9.4e-20)
+    f on [1/4,0.93] >= 0.022020091268224306
+V2: f(0)=f'(0)=0 exactly; min of f/y^2 on [0,1/4] >= 0.31648 (remainder 4.2e-20)
+    f on [1/4,0.93] >= 0.019790262054032014
+V3: f(0)=f'(0)=0 exactly; min of f/y^2 on [0,1/4] >= 0.47978 (remainder 6.3e-20)
+    f on [1/4,0.93] >= 0.0356740336856024

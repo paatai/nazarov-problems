@@ -1,0 +1,26 @@
+2026-12-29 19:17 PT
+4870bcea350fcec02e2f9127efd9755a  constructor_A.md
+71f43a460ed27055b64c36cd09a88504  blind_statements_A.md
+c8c88ddbfe09522b407b94f523de6a06  cones_output.txt
+dd745d2487a8a06f5eb842efadfe11a4  dual_all_d_output.txt
+1d91ff7c062099b556edd3166c6270e3  entropy_pairing_output.txt
+e256aa5b9d8c850a41f7968ec4dede0b  entropy_traces_output.txt
+dbdcf3f05d53791dbd6068c280501dab  four_point_output.txt
+47d96bd04172f2ab4a395a29fd8b94a8  code_A/cones_orthogonal_planes.py
+457b0ed539013d5c3d41c5b9b7bdc38b  code_A/dual_all_d.py
+54fe3e741f15fed0c8841063352d267d  code_A/entropy_pairing.c
+fa65f04184780e5bfc17c55c03286a7e  code_A/entropy_run.py
+01cae6f0df6f8fc973a537bf20d4a65b  code_A/entropy_traces.c
+e0f768b29ad8a36bc1ce3c764b706b91  code_A/fourpt.py
+f9cf1f123443206cafd98b95cb98a4e7  code_A/four_solve.py
+c7b6a60053fa4839de62bf982740bf40  code_A/gap2.py
+51edc1a4b3e05229dd487e489a982126  code_A/ipm.py
+d598e338089be88822a450293ff423df  code_A/lm2.py
+f8806e6f3b3ae9c8ae9eb573efc51392  code_A/localmax_cut.py
+67ec12a98307d3b966cad5f200f713d3  code_A/localmax_sdp.py
+9da2527c0c64911f8c4318dff3cb5406  code_A/localmax_solve.py
+f753f5222770265a3430d95c3014ab1c  code_A/orthogonal_planes_relax.c
+b816e5249dc7e4079184aa3f3b33dfde  code_A/orthogonal_planes_relax_run.py
+572f88b83021ccc10d1ce6305b3b2a8c  code_A/orthogonal_planes_symbol.py
+6694246d79cb7c24be92006471fdb9a7  code_A/relax.py
+8fa07f7fbc02f9f3e76466836d76b555  code_A/simp.py

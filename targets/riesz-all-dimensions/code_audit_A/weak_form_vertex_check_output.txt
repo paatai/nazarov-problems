@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+s=1.4250516009 same line -0.574827998 (pred -0.574827998)  one other line 0.574827998 (pred 0.574827998)  W(N=2)=1.7e-12  W(N=3)=5.7e-01
+s=1.6165104513 same line -0.914622677 (pred -0.914622677)  one other line 0.457311339 (pred 0.457311339)  W(N=2)=-4.6e-01  W(N=3)=7.1e-11
+s=1.3000000000 same line -0.411054015 (pred -0.411054015)  one other line 0.675527294 (pred 0.675527294)  W(N=2)=2.6e-01  W(N=3)=9.4e-01

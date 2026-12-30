@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Four-point functions at d=infinity (code_A/fourpt.py s sig U0 rad K ng maxabs span, then code_A/four_solve.py s): smallest Riesz flux of a positive S4-symmetric function, relative to a single basis function; smallest and largest eigenvalues of the blocks of order 0,1,2,3 in gamma.
+fourpt.py 30 2 7.5 2 3 6 4   (39 functions):  flux 3.738e-02  min eigenvalues -2.4e-09  7.2e-07  3.4e-07 -7.4e-11  max 0.40 0.54 0.49 0.40
+fourpt.py 10 0.8 2.5 2 3 6 4 (39 functions):  flux 2.750e-02  min eigenvalues -2.0e-08 -2.5e-09  2.3e-09 -7.1e-11  max 0.57 0.52 0.32 0.14
+fourpt.py 10 0.8 2.5 2 3 6 6 (129 functions): flux 5.130e-08  min eigenvalues  1.4e-08  2.0e-08  1.3e-08  3.3e-09  max 0.52 0.71 0.35 0.11
+fourpt.py 30 2 7.5 2 3 6 6   (129 functions): flux 8.113e-08  min eigenvalues  4.7e-06  2.6e-06  1.0e-06  2.1e-07  max 0.34 0.08 0.09 0.10
+Solver status of all four runs: optimal, reduced accuracy.

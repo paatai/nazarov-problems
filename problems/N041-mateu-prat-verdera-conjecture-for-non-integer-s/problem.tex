@@ -152,10 +152,41 @@ Two further facts show what an argument with three points of the measure has to 
 \emph{Secondly, symmetry, positivity and growth are not enough.} If $s\ge62$, $d-s\ge36$, or if $s\ge32$, $d-s\ge60$, there are functions $\rho_2(x,y)\ge0$ and $\rho_3(x,y,z)\ge0$ with the following properties of the correlation functions of a random measure $\mu$ that satisfies $\mu(B(x,r))\le\Lambda r^s$: they are symmetric and invariant under translations; they are positive semi-definite about every point; and the integral of $\rho_{j+1}$ in the last variable over any ball of radius $r$ is at most $\Lambda r^s\rho_j$ ($\rho_1=1$). Computed with $\rho_2$ and $\rho_3$, the truncated Riesz transforms have bounded mean square, uniformly in the truncations, but the density $\mu(B(x,r))/r^s$ oscillates by a fixed amount at every scale. So for these pairs a bound for the oscillation of the density by the Riesz transform does not follow from these properties of pairs and triples alone.
 This does not say that no argument with three points exists: other uses of the growth condition (for instance, a square multiplied by $\Lambda r^s-\mu(B(a,r))$ at a point $a$ that need not belong to the support), kernels whose form is non-negative only for positive measures, and arguments with four or more points are not excluded. All this limits the method and is no evidence against the conjecture.
 
+\smallskip\noindent\emph{What a counterexample would give, for all pairs} (added on 29~December 2026). Let $1<s<d$. A measure $\nu$ on $\R^d$ is \emph{reflectionless} if its $s$-Riesz transform is constant on $\nu$ in the weak sense of \cite[\S2.3]{JN19}; there one assumes only that $|x-y|^{1-s}$ is locally integrable with respect to $\nu\times\nu$ and that $\int(1+|x|)^{-s-1}d\nu(x)<\infty$. Fix a continuous non-increasing function $h$ on $[0,\infty)$ with $h=1$ on $[0,1]$ and $h=0$ on $[2,\infty)$, and let $\theta_\nu(x,r)=r^{-s}\int h(|y-x|/r)\,d\nu(y)$.
+\begin{quote}
+\textbf{Theorem.} (i) If $\nu\ne0$ is reflectionless, then $\int W^\nu d\nu=\infty$. No upper density bound for $\nu$ is assumed.\\
+(ii) Suppose that inequality (a) of the Theorem above holds for the pair $(s,d)$ with no constant $C$. Then there is a random measure $\nu$ on $\R^d$ such that almost surely $\nu$ is reflectionless, $0\in\operatorname{supp}\nu$, $\theta_\nu(0,1)=1$ and $\int W^\nu d\nu=\infty$, and such that
+\[
+\mathbb E\bigl[G(S_\varrho\nu)\,\theta_\nu(0,\varrho)^2\bigr]=\mathbb E\,G(\nu),\qquad
+\mathbb E\!\int G(\nu,y)\,d\nu(y)=\mathbb E\!\int G(\tau_y\nu,-y)\,\theta_\nu(y,1)\,d\nu(y)
+\]
+for all $\varrho>0$ and all Borel functions $G\ge0$. Here $S_\varrho\nu(A)=\nu(\varrho A)/(\varrho^s\theta_\nu(0,\varrho))$ and $\tau_y\nu(A)=\nu(y+A)/\theta_\nu(y,1)$.
+\end{quote}
+So the conjecture holds for $(s,d)$, $s\notin\Z$, if there is no such random measure: a reflectionless measure whose law is invariant under dilations and under change of the base point, with the weight (density)$^2$. The converse is not proved. By (i) the simplest obstruction, a reflectionless measure of finite Wolff energy, does not exist. The proof of (i) for $s>3$ uses a quadratic form with a fixed centre that is non-negative for positive measures in every dimension, but not for signed ones (sheet of problem N055). This form is not sharp for planes, and it does not give the conjecture. No new pair $(s,d)$ is settled by the theorem.
+
+\smallskip\noindent\emph{Two inequalities for all pairs with $s\notin\Z$} (added on 29~December 2026).
+\begin{quote}
+\textbf{Theorem.} Let $1<s<d$, $s\notin\Z$ and $\Lambda\ge1$.\\
+(i) Let $0<\varepsilon_0\le1$. There are $L>1$ and $c,C>0$, depending only on $s,d,\Lambda,\varepsilon_0$, such that every finite measure $\mu$ with $\mu(B(x,r))\le\Lambda r^s$ for all balls satisfies
+\[
+\iint_D\frac{dr}r\,d\mu(x)\le C\liminf_{\varepsilon\to0}\int|R^s_\varepsilon\mu|^2d\mu ,
+\]
+where $D$ is the set of all $(x,r)$, $x\in\operatorname{supp}\mu$, $r>0$, with $\mu(B(x,r))\ge\varepsilon_0r^s$ and
+\[
+\int_{B(x,2r)}\int_{r/L}^r\mathbf 1_{\{\mu(B(y,\rho))<\varepsilon_0\rho^s\}}\,\frac{d\rho}\rho\,d\mu(y)<c\,\mu(B(x,r)).
+\]
+(ii) There is $\delta>0$, depending only on $s,d,\Lambda$, such that $\int\bigl|\int(x-y)e^{-|x-y|^2/2}d\mu(y)\bigr|^2d\mu(x)\ge\delta\,\mu(\R^d)$ for every finite measure $\mu$ with $\mu(B(x,r))\le\Lambda r^s$ for all $x$ and all $r\ge1$, with $\iint e^{-|x-y|^2/2}d\mu\,d\mu\ge\Lambda^{-1}\mu(\R^d)$ and
+\[
+\iint|x-y|^2e^{-|x-y|^2/2}d\mu\,d\mu\ge(s-\delta)\iint e^{-|x-y|^2/2}d\mu\,d\mu .
+\]
+\end{quote}
+By (i) the part of the Wolff energy that comes from dense balls with few light balls inside is controlled by the Riesz transform in every dimension. What remains are the balls of small density and the dense balls in which a positive proportion of the smaller balls is light. (i) is a quantitative form of the theorem of Vihtil\"a \cite{Vih96}; the method is that of \cite{JN13,JN19}. In (ii) the Riesz kernel is replaced by the kernel $ze^{-|z|^2/2}$, that is, by the force at one scale. The quotient of the two double integrals is the dimension of $\mu$ at the scale~$1$ (the derivative of $2\log\iint e^{-|x-y|^2/(2\rho)}d\mu\,d\mu$ with respect to $\log\rho$ at $\rho=1$). The growth bound for large $r$ cannot be omitted: on large pieces of a suitable lattice of rank $\lceil s\rceil$ the force is almost $0$. The proof of (ii) uses this bound for long paths of a random walk on the support, that is, for unboundedly many points, by the entropy method of Benjamini, Duminil-Copin, Kozma and Yadin \cite{BDKY15}. For the Riesz transform, which is a sum over all scales, no such argument is known. (Checks: (ii) and the statement on light balls in the sheet of problem N045 have passed a hostile audit and a blind reconstruction. The form (i) of that statement was found by the auditor and was checked by one more reader.) No new pair $(s,d)$ is settled by (i) and (ii).
+
 If not only the Riesz transform but all operators with homogeneous odd kernels of degree $-s$ (or suitable finitely many of them) are bounded on $L^2(\mu)$, then the Wolff energy bound holds for every $d$ and every non-integer $s\in(1,d)$ (problem N056). This theorem uses all these kernels at once and does not decide the question about the Riesz transform alone.
 
-\noindent Complete proofs and audit records: \texttt{targets/riesz-square-function/AUDIT.md} (the theorem, with $N_x=0$), \texttt{targets/riesz-null-forms-integer/AUDIT.md} (null forms, change of dimension, orders between $13$ and $14$, limits of the method), \texttt{targets/square-function-sio-direct/AUDIT.md}, Part~3 (the duality in step ($\delta$)), and \texttt{targets/riesz-forms-higher-degree/AUDIT.md} (the two facts in \emph{What remains}).\\
-Paper with the complete proof of the theorem for all $s$ if $d\le11$, and for $\min(s,d-s)\le3$ in every dimension: Curated by Paata Ivanisvili, \emph{Riesz transforms of measures as sums of square functions} (\texttt{paper/\allowbreak riesz-square-function/\allowbreak main.pdf}, 23~pp.; paper final, passed two independent paper audits).
+\noindent Complete proofs and audit records: \texttt{targets/riesz-square-function/AUDIT.md} (the theorem, with $N_x=0$), \texttt{targets/riesz-null-forms-integer/AUDIT.md} (null forms, change of dimension, orders between $13$ and $14$, limits of the method), \texttt{targets/square-function-sio-direct/AUDIT.md}, Part~3 (the duality in step ($\delta$)), \texttt{targets/riesz-forms-higher-degree/AUDIT.md} (the two facts in \emph{What remains}), \texttt{targets/riesz-all-dimensions-3/AUDIT.md} (reflectionless measures, all pairs), and \texttt{targets/riesz-all-dimensions/AUDIT.md} (the two inequalities for $s\notin\Z$).\\
+Paper with the complete proof of the theorem for all $s$ if $d\le11$, and for $\min(s,d-s)\le3$ in every dimension: Curated by Paata Ivanisvili, \emph{Riesz transforms of measures as sums of square functions} (\texttt{paper/\allowbreak riesz-square-function/\allowbreak main.pdf}, 23~pp.; paper final, passed two independent paper audits).\\
+Paper with the proofs of the theorem on reflectionless measures and of the two inequalities: Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms in all dimensions: a virial inequality for positive measures, Wolff energy and growth} (\texttt{paper/\allowbreak reflectionless-all-dimensions/\allowbreak main.pdf}; draft, paper audit pending).
 
 \subsection*{An earlier result for every $s\in(0,d)$: Cantor-type sets with large branching}
 For the pairs of the theorem above the following one is contained in it. It holds for all $0<s<d$, integer or not, so it also covers pairs that remain open. Let $0<c_1\le1$, $n_0\ge2$. A compact set $E\subset\R^d$ with $\operatorname{diam}E>0$ has an \emph{$(n_0,c_1)$-branching structure} if it is built from compact \emph{cells}: $E$ is a cell, and every cell $P$ with $\operatorname{diam}P>0$ is the disjoint union of finitely many cells $P_1,\dots,P_n$ (its \emph{children}), $n=n(P)\ge n_0$, with
@@ -178,6 +209,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{ENV10} V.~Eiderman, F.~Nazarov, A.~Volberg, \emph{Vector-valued Riesz potentials: Cartan-type estimates and related capacities}, Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{101} (2010), no.~3, 727--758; arXiv:0801.1855.
 \bibitem{JNV13} B.~Jaye, F.~Nazarov, A.~Volberg, \emph{The fractional Riesz transform and an exponential potential}, St.~Petersburg Math.~J.\ \textbf{24} (2013), no.~6, 903--938; arXiv:1204.2135.
+\bibitem{JN13} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators}, arXiv:1309.6661 (2013).
 \bibitem{JN18} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J.\ Anal.\ Math.\ \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556 (``Basic Theory'').
 \bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
 \bibitem{JN16} B.~Jaye, F.~Nazarov, \emph{On the boundedness of non-integer dimension Calder\'on--Zygmund operators with antisymmetric kernels}, arXiv:1604.02014 (2016).
@@ -197,6 +229,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 \bibitem{BC07} P.~Balodis, A.~C\'ordoba, \emph{An inequality for Riesz transforms implying blow-up for some nonlinear and nonlocal transport equations}, Adv.\ Math.\ \textbf{214} (2007), no.~1, 1--39. DOI~10.1016/j.aim.2006.07.021.
 \bibitem{CPT16} V.~Chousionis, L.~Prat, X.~Tolsa, \emph{Square functions of fractional homogeneity and Wolff potentials}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2016}, no.~8, 2295--2319. DOI~10.1093/imrn/rnv202; arXiv:1410.5272.
 \bibitem{Eil00} S.~Eilertsen, \emph{On weighted positivity and the Wiener regularity of a boundary point for the fractional Laplacian}, Ark.\ Mat.\ \textbf{38} (2000), no.~1, 53--75. DOI~10.1007/BF02384490.
+\bibitem{BDKY15} I.~Benjamini, H.~Duminil-Copin, G.~Kozma, A.~Yadin, \emph{Disorder, entropy and harmonic functions}, Ann.\ Probab.\ \textbf{43} (2015), no.~5, 2332--2373. DOI~10.1214/14-AOP934; arXiv:1111.4853.
 \end{thebibliography}
 }
 \end{document}

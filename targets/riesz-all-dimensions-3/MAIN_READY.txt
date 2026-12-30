@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+constructor C, riesz-all-dimensions-3: first complete version ready for audit, Tuesday 29 December 2026, 19:25 PT. The constructor continues; a later version will be announced here.
+Claims: (1) Q_p(mu) >= eta E_p(mu) for positive measures, fields (x-p)|x-p|^{-kappa}, kappa=(s+1)/2, s>=7, every dimension (kappa<=4: signed measures too). (2) No nonzero reflectionless measure has finite Wolff energy (all 1<s<d). (3) limsup R^{-g} nu(B(0,R)) = infinity for all g<(s+1)/2, s>=7, and some g>s/2 for all s>2, every d (N055, version for a sequence of radii). (4) If N041(a) fails for (s,d), there is a random reflectionless measure with weights (density)^2, invariant under dilation and re-rooting, with infinite Wolff energy. N041, N045, N050, N058 are NOT settled for the open pairs.
+46b67c5984487c3c15a1c8483a12514a  constructor_C.md
+7c0e845a0445356c17fc1ee7bd67e494  blind_statements_C.md
+3f41a6900de0035ef619a5f4f26aeaee  code_C/check_weight.py
+ed8f84c49c436f83a301ae7465c1fc8c  code_C/direct_lemma4.py
+d0711f0257f697403f69b5ebaef59863  code_C/sanity_positive_measures.py

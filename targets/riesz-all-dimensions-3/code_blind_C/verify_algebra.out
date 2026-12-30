@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+P_* formula: True
+value at u=i: True ; at kappa=2i: 3*(i - 2)*(i - 1) ; slope at kappa=2i: (i - 1)*(4*i - 5)
+c^2 bound: True
+N: True
+kappa=4 identity: True
+T1: 16*(m**2 - 3*m + 3)/25  T2(2)= 16/25  k=0 sum: 0
+0.14-0.64*(3/4)^6 = 167/6400
