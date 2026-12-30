@@ -2,21 +2,31 @@ Curated by Paata Ivanisvili
 
 # STATUS: `paper/abn-two-intervals/` (problem N131, second paper)
 
-Status: **NOT FINAL.** One independent paper audit (ACCEPT WITH FIXES, all fixes applied). A second independent paper audit is still needed.
+Status: **FINAL** (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-**Version 1.1**, 29 December 2026, 23:47 PT. "Two intervals of equal length against an arbitrary set in the uncertainty principle". 10 pages, 18 references, `amsart`. Target: `targets/abn-exponent-2/`. Merged by paper auditor 1.
-
-**Why not final.** The report that was delivered as the second audit is the file `SELFCHECK_writer.md` (same md5). Its author wrote this paper, including Theorem 1.2, and the hostile audit of Theorem M2, and says: "this report must not be counted as one of the two independent paper audits". `AUDIT.md` and `INTEGRATION.md` of the target also ask for readers other than the integrator.
+**Version 1.2**, 30 December 2026, 00:22 PT. "Two intervals of equal length against an arbitrary set in the uncertainty principle". 10 pages, 18 references, `amsart`. Target: `targets/abn-exponent-2/`. Version 1.1 was merged by paper auditor 1, version 1.2 by paper auditor 2.
 
 | File | md5 |
 |---|---|
-| `main.tex` | b19ab0c2fdd0b0bda24941cd290c0699 |
-| `main.pdf` (contains a time stamp, changes with every build) | cb3773238f6c7e55c03308302bfcaf44 |
+| `main.tex` | 2c804df82011206d21a2953d39ff1450 |
+| `main.pdf` (contains a time stamp, changes with every build) | 8171d39e0302bd46c41a091a8afcaf13 |
 | `code/check_formulas.py` (evidence only), output in `check_formulas_output.txt` | 4559dd31e9406a0e7128fe90cea443d9 |
-| `AUDIT_paper_1.md` (independent; programs in `code_audit1/`) | 0dd605cdb1576b0719763ff4fdfb2efd |
-| `SELFCHECK_writer.md` (not an independent audit) | 6d015f193ddabd9ef5b871a0696276cf |
+| `AUDIT_paper_1.md` (independent, of version 1.0; programs in `code_audit1/`) | 0dd605cdb1576b0719763ff4fdfb2efd |
+| `AUDIT_paper_2.md` (independent, of version 1.1; programs in `code_audit2/`) | 78dadc4d3015e446eb1a237f32fc08ff |
+| `SELFCHECK_writer.md` (self-check of the writer, not counted as an audit) | 6d015f193ddabd9ef5b871a0696276cf |
 
-Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no undefined references, no overfull boxes. The numbers of all theorems, lemmas and equations are those of version 1.0.
+Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no undefined references, no overfull boxes. The numbers of all theorems, lemmas and equations are those of version 1.0.
+
+## Changes from version 1.1 to 1.2 (audit 2: 0 fatal, 0 major, 2 minor, 2 cosmetic)
+
+| No. | Class | Place | Change |
+|---|---|---|---|
+| 1 | minor | abstract, last three sentences | the identity is the main step, not the whole proof; it is for finite unions Σ; the prolate function belongs to the pair J, I |
+| 2 | minor | 1.4 | reference (sheet N131, "Separated pieces") for the assertion on two distant intervals of equal length |
+| 3 | cosmetic | Section 7, second statement of Theorem 1.1 | two intervals with common inner points |
+| 4 | cosmetic | 1.1 | the inequality ‖P_ΣP_E‖ < 1 is the theorem of Amrein and Berthier |
+
+No theorem, lemma, constant or proof step was changed. The difference is in `code_audit2/merged_fixes_2.diff`. Not applied (optional items of audit 2): the sentence "Hence QR = 0" in Section 5, Step 1, is right but no longer used; the words "as in Lemma 2.1" in Proposition 6.2 (Section 6 begins with them).
 
 ## Changes from version 1.0 to 1.1
 
@@ -35,26 +45,18 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 | 11 | self-check P2 | credit | 1.2 | Theorem 1.2 proves the statement on the sets in Zelent's (3) |
 | 12 | self-check P6 | cosmetic | Lemma 2.1, Section 6 | 𝒫 for the set of end points |
 
-**Not applied.** P4 of the self-check (another last step in Section 8, without Lemma 8.1 and Titchmarsh's theorem): I read it and found no error, but the printed proof is the one that was audited, and the change would remove the number 8.1. P5 (remark with the more general inequality of the blind reconstruction): I found no error; an optional strengthening that is not in audit 1. **Contradiction between the two reports:** the self-check calls "|E||Σ| ≤ 1 (Baeza-Guasch)" correct; this is wrong, see No. 1 (quotation from version 2 of that paper in `AUDIT_paper_1.md`, issue 1).
+**Not applied** (words of the merger of version 1.1). P4 of the self-check (another last step in Section 8, without Lemma 8.1 and Titchmarsh's theorem): I read it and found no error, but the printed proof is the one that was audited, and the change would remove the number 8.1. P5 (remark with the more general inequality of the blind reconstruction): I found no error; an optional strengthening that is not in audit 1. **Contradiction between the two reports:** the self-check calls "|E||Σ| ≤ 1 (Baeza-Guasch)" correct; this is wrong, see No. 1 (quotation from version 2 of that paper in `AUDIT_paper_1.md`, issue 1).
 
 ## Who has read what
 
 | Part | Readers |
 |---|---|
-| Theorem 1.1: Sections 2–4, 6, 7 | hostile audit (by the writer of the paper); blind reconstruction (same certificate, found independently); paper audit 1 |
+| Theorem 1.1: Sections 2–4, 6, 7 | hostile audit (by the writer of the paper); blind reconstruction (same certificate, found independently); paper audits 1 and 2 |
 | Section 5, outside I and Step 1 | the same |
-| Section 5, Steps 2 and 3 (**new text**) | the argument: blind reader and his second reader; the text: written by auditor 1 and tested numerically (`code_audit1/positivity_short.py`); the writer has an equivalent text (`SELFCHECK_writer.md`, Appendix A). **The printed text has no independent reader yet** |
-| Theorem 1.2, Section 8 | paper audit 1 (first independent reader). The writer has two other proofs (`audit_hostile_M2.md`, Section 3(b); `SELFCHECK_writer.md`, Appendix B) |
-| Corollary 1.3 | hostile audit and blind reconstruction (without "strict"); paper audit 1 |
-
-## For the second auditor
-
-A reader who had no part in N131. Do not open `AUDIT_paper_1.md` and `SELFCHECK_writer.md` before your own report is written. Attack first:
-
-1. Section 5, Steps 2 and 3: signs in (5.5), (5.6), behaviour of Y at 0 and at ∞, the case Y′(0) = 0.
-2. Theorem 1.2, Section 8: superlevel set, the quotient at a pole of m, the two limits of θ, Titchmarsh's theorem, the inequality for c′. If a gap cannot be closed, delete Section 8, Theorem 1.2, one sentence of the abstract and "strict" in Corollary 1.3; nothing else depends on it.
-3. Lemma 3.1 (boundary condition, simplicity, continuation); signs in (4.1) and in the Plemelj formula; Lemma 6.1 at the end points and poles.
-4. Section 1.2: the statements on [BG], [AS], [Zel], [Og], [DS1], [SW], [CLM] and the novelty statement; Section 1.4.
+| Section 5, Steps 2 and 3 (text of version 1.1) | the argument: blind reader and his second reader; the printed text: paper audit 2, line by line, with own numerical tests (`code_audit2/ysign.py`). The text was written by paper auditor 1 |
+| Theorem 1.2, Section 8 | paper audits 1 and 2. The writer has two other proofs (`audit_hostile_M2.md`, Section 3(b); `SELFCHECK_writer.md`, Appendix B) |
+| Corollary 1.3 | hostile audit and blind reconstruction (without "strict"); paper audits 1 and 2 |
+| Credits in Section 1.2 | paper audits 1 and 2: [AS], [BG], [Zel], [Og] and pp. 920–921 of [DS1] were opened by auditor 2 |
 
 ## Record of version 1.0 (29 December 2026, 21:42 PT, main.tex md5 0627fa6c64ee534c93f23609e166bdd9, 9 pages)
 

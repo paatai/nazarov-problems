@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+c=0.5 beta=0.05: max Y=-1.50e-02 (<0), Y'(0)=-0.8912, relative residual of (5.6) 4.3e-08, min increment of delta/X 1.4e-04 (>0), min delta 5.6e-04
+c=0.5 beta=0.30: max Y=-1.35e-03 (<0), Y'(0)=-0.0673, relative residual of (5.6) 6.2e-08, min increment of delta/X 6.7e-05 (>0), min delta 4.2e-05
+c=0.5 beta=1.00: max Y=-1.42e-05 (<0), Y'(0)=-0.0007, relative residual of (5.6) 1.8e-05, min increment of delta/X 3.2e-06 (>0), min delta 4.5e-07
+c=1.0 beta=0.90: max Y=-2.96e-07 (<0), Y'(0)=-0.0000, relative residual of (5.6) 7.1e-04, min increment of delta/X 4.0e-08 (>0), min delta 9.3e-09

@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+Theorem 1.1, 1500 random pairs: largest (norm^2-lambda_0)/(1-lambda_0) = 1.07e-10
+best Sigma by iteration, 24 starts: largest (norm^2-lambda_0)/(1-lambda_0) = -3.12e-03

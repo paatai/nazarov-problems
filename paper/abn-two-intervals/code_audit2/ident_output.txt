@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+c=0.50 beta=0.30 lambda=0.5458050026: min of D-(1-lambda) inside I 2.72e-06, min of D outside 3.968e-02, max|Re b_t-(1/lam-1)X| 2.7e-13
+c=0.50 beta=1.00 lambda=0.9810462778: min of D-(1-lambda) inside I 3.21e-08, min of D outside 5.802e-01, max|Re b_t-(1/lam-1)X| 5.9e-15
+c=1.00 beta=1.20 lambda=0.9999948430: min of D-(1-lambda) inside I 1.45e-11, min of D outside 9.845e-01, max|Re b_t-(1/lam-1)X| 4.5e-15
+c=0.70 beta=3.00 lambda=0.9999999999: min of D-(1-lambda) inside I -2.03e-15, min of D outside 9.999e-01, max|Re b_t-(1/lam-1)X| 2.3e-14
