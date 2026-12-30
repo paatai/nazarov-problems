@@ -8,13 +8,15 @@ Version 1.0, 30 December 2026, 12:29 PT. "A one-sided uncertainty principle for 
 
 | File | md5 |
 |---|---|
-| `main.tex` | 8fdbb9a4186fd1c9c815a611ea9b9da1 |
-| `main.pdf` (contains a time stamp) | 1685deaebc6cb4c13dc2b078521d8d89 |
+| `main.tex` | ffce5178643146165f9a26e3972b42e4 (with the dated note of 30 December 2026, 15:33 PT; version 1.0 before it: 8fdbb9a4186fd1c9c815a611ea9b9da1) |
+| `main.pdf` (contains a time stamp) | bde22dfe4db6834e35d4af05cf4ec355 (before: 1685deaebc6cb4c13dc2b078521d8d89) |
 | `AUDIT_paper_1.md` | 59f1d4d4b4c7fed26838949cc9900e4b: 0 fatal, 0 major, 1 minor, 6 cosmetic |
 | `AUDIT_paper_2.md` | fe7a38eb4f7762b4b77347b98a424525: 0 fatal, 0 major, 2 minor, 6 cosmetic |
 | audited version 0.96 | 60f1a98e70b57309708b5712b4015df0 |
 
 Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, four runs; no undefined references, no overfull or underfull boxes.
+
+**30 December 2026, 15:33 PT: dated note.** At the end of the open questions in Section 9 a note says that the three questions are still open and that critical distances at all scales are harmless in two regular cases: clusters near a lattice (Corollary U of the sheet N130) and small separated clusters at arbitrary places (Theorem W there; `targets/one-sided-distribution-5/AUDIT.md`, Section 10). A pointer to the note stands in Section 1.5. The note says that these two statements are not proved in the paper. No theorem, no proof and no number was changed; version number and status stay; 23 pages as before. The new sentences were not read by the auditors of this paper. Exact text: `REVISIONS.md`.
 
 ## Fixes (exact texts in `REVISIONS.md`)
 

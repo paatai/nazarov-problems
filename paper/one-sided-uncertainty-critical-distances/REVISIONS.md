@@ -271,3 +271,19 @@ New:
 ```latex
 All $n$-critical integers lie in a union of at most $n$ intervals of integers, and this union has $J$ elements.
 ```
+
+## Dated note, 30 December 2026, 15:33 PT (version number and status unchanged)
+
+`main.tex` md5 ffce5178643146165f9a26e3972b42e4, before 8fdbb9a4186fd1c9c815a611ea9b9da1. No theorem, no proof and no number was changed. The new sentences were not read by the auditors of this paper.
+
+**Section 1.5.** New, after `For such functions we know nothing better than \eqref{eq:log2}.`:
+
+```latex
+(For two regular cases see the note at the end of Section~\ref{s:rem}, added on 30~December 2026.)
+```
+
+**Section 9, after "Open questions".** New paragraph, after `Theorem~\ref{t:T} avoids this comparison, but it loses a part of $M$ for each scale.`:
+
+```latex
+\emph{Note added on 30~December 2026.} The three questions are still open, but in two regular cases critical distances at all scales do no harm. Let $\sigma,K\ge1$ be fixed, let $f\in L^2(\R)$, and suppose that for a sequence $M\to\infty$ there are exceptional sets $E,\Sigma\subset(-X,0)$ of $f$ with $\log_2X\le e^{M/400}$. (1)~If $E$ and $\Sigma$ form a critical chain with the constant $K$, and if $|x|\dist(x,\Z)\le\sigma M$ for all $x\in E\cup\Sigma$ with $|x|\ge M^3$, then $f=0$. (2)~Suppose that $(1+|E|)(1+|\Sigma|)\le M^{1/4}$, and that on the left of $-\frac12e^{\sqrt M}$ both sets consist of clusters of diameter at most $\sigma M/|x|$ with mutual distances at least $M^{-1/20}$, where each cluster is a union of at most $M^{1/20}$ intervals of total length at most $M^{1/20}/(|x|\log|x|)$. Then $f=0$. So the critical chains described above are excluded near a lattice, and also elsewhere if they are regular in the sense of~(2). In general they are not excluded. These two statements are not proved in this paper. They are Corollary~U and Theorem~W on the sheet of problem N130 in the repository of this project.
+```

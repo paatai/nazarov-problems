@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT: target `one-sided-distribution-5` (problem N130; two conditions in distribution, only on a half-line; exceptional sets without clusters)
 
-30 December 2026, times in PT. *Sections 1 to 7 are the record of the first two texts (09:51 AM). The third text is in Section 8.* Label of N130: unchanged, **partial**. All checks were made by automated readers (Grok Bot using Grok Build), not by human referees.
+30 December 2026, times in PT. *Sections 1 to 7 are the record of the first two texts (09:51 AM). The third text is in Section 8, the fourth and the fifth text are in Section 9, the sixth and the seventh text in Section 10.* Label of N130: unchanged, **partial**. All checks were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 ## 1. What is claimed
 f in L^2(R), E, Sigma in R_- are sets outside of which f and f^ have norm at most e^{-M} on R_-. For 0 < eps <= 1/4, delta absolute, C = C(eps):
@@ -204,7 +204,7 @@ The integrator read both texts line by line, with the parts of `constructor_3_v2
 5. In the blind proof of P the square root comes from the harmonic measure omega/T of the clusters, seen from the height T/r, against the growth e^{CT}. The gain at each step is e^{-14N'} from Taylor polynomials of degree N' (a large multiple of k) against the loss e^{10.92N'} of the inequalities for polynomials.
 
 ### 9.6 What is still open
-1. Exceptional sets whose critical scales cannot be covered by N intervals with J elements, (N+1)^2(J+(N+1)^2) a b <= M/log^5 M. Every counterexample to question (c) is of this kind for all large M. Example: critical chains with critical pairs at more than M scales. For them only c log^2 M is known (Theorem B). No example of a function with a product much smaller than M is known.
+1. Exceptional sets whose critical scales cannot be covered by N intervals with J elements, (N+1)^2(J+(N+1)^2) a b <= M/log^5 M. Every counterexample to question (c) is of this kind for all large M. Example: critical chains with critical pairs at more than M scales. For them only c log^2 M is known (Theorem B). No example of a function with a product much smaller than M is known. *(Partly out of date: by Section 10 critical distances at all scales are harmless in two regular cases.)*
 2. For all sets: a bound M^s for one s > 0. For sets without critical pairs: products between M/log^5 M and c M. So (a), (b) and (c) are open, and the label stays partial.
 3. An independent proof of Step T with the power J'^{1/3} (Section 9.3). With J'^{2/3} there are two proofs.
 
@@ -231,6 +231,89 @@ New as far as we can tell. The short searches of the auditor for the first three
 
 In the reports the texts are called `n130_C4_audit_version.md` and `n130_C5_audit_version.md`, and [3A] is `../one-sided-distribution-3/constructor_A.md`. [BR1], [BR2], [BR3], [BR4], [BR5] are `blind_reconstruction_1.md` to `blind_reconstruction_5.md`. No programs were left by the readers (the auditor made a random test of the bookkeeping in Theorem Q and of two estimates of harmonic measure; they are described in his report).
 Paper: `paper/one-sided-uncertainty-critical-distances` (final, version 1.0, 23 pages) contains all five texts except Corollary G.
+
+## 10. Sixth and seventh text: critical distances at all scales (`constructor_6.md`, `constructor_7.md`)
+
+### 10.1 What is claimed
+"f has the level m with (E,Sigma)" as in Section 9.1. C_nu = [-nu-1/2,-nu+1/2] for integers nu >= 1; Q(x) = {y in E : |x-y| < lambda} (*cluster* of x). sigma >= 1 is fixed, c = c(sigma) > 0 is small.
+* **LB** (near a lattice): beyond r_0 >= M^3 each of the two sets satisfies |x| dist(x,Z) <= sigma M, and for every D = 2^i >= r_0 at most c D/M of the cells C_nu, nu in [D/2,4D], are *full*, that is, contain more than c M/D of the set. E, Sigma in (-X,0), log_2 X <= e^{M/200}.
+* **SC** (separated clusters): R >= (M/lambda)^4, 0 < lambda <= 1; beyond R/8 two points of one set satisfy |x-y| <= sigma M/|x| or |x-y| >= lambda, and |Q(x)-Q(x)| <= c lambda^2/|x|. log_2(X/R) <= e^{M/400}.
+* **Theorem S** (removal). LB implies: there are R <= C r_0 and F close to f (up to the factor 9) with the level M/20 for sets in (-2R,0), which are larger than the parts of E, Sigma there by at most 1 in measure.
+* **Theorem T.** If LB holds for a sequence M -> infinity, r_0 <= M^kappa and (1+|E cap (-C r_0,0)|)(1+|Sigma cap (-C r_0,0)|) <= M/log^6 M, then f = 0.
+* **Corollary U.** Critical chains (measure <= K/i in the i-th dyadic interval) with |x| dist(x,Z) <= sigma M for |x| >= M^3 do not exist, whatever the structure of the clusters is.
+* **Theorem V** (removal). SC implies: there is F close to f with the level M/40 for E cap (-2R,0), Sigma cap (-2R,0).
+* **Theorem W.** If for a sequence M -> infinity the gaps are as in SC with lambda >= M^{-1/20} for |x| >= r_0 = exp(M^{1/2}), every cluster there is a union of at most M^{1/20} intervals of total length <= M^{1/20}/(|x| log|x|), and (1+|E cap (-16r_0,0)|)(1+|Sigma cap (-16r_0,0)|) <= M^{1/4}, then f = 0.
+
+In both cases critical distances between the pieces of a cluster are allowed at all scales. The sheet has T, U, W; S and V are named there.
+
+### 10.2 Verdicts
+| Statement | Hostile audit (14:09-14:54 PT) | Blind reconstruction (14:09-14:40 PT), level 1 | Rests on |
+|---|---|---|---|
+| Lemma 1 (a function with a small spectrum that is small far out is small on the half-line) | VALID | PROVED, same constants | nothing |
+| Theorem S | VALID WITH FIXES (F1: one wrong number, no consequence) | PROVED, level M/12 | Theorem J (Section 8) |
+| Theorem T, Corollary U | VALID | PROVED | S, and Theorem 1 of `one-sided-distribution-3` |
+| Theorem V | VALID | PROVED, level 0.42M | nothing outside of the texts |
+| Theorem W | VALID WITH FIXES (F2, F4) | PROVED | V, and Theorem 1 of `one-sided-distribution-3` |
+
+No hint was asked or given. The blind proof of S works with f itself: for a fixed offset u the part of f with frequencies below -Yd is, as a function of the cell, almost a polynomial, and it is extrapolated from far cells; full cells are replaced by interpolation. The blind proof of V uses the averaged Gabor energy and the argument of Liouville type from his first report. So there are two proofs of S and of V.
+
+### 10.3 In which range is Theorem 1 of `one-sided-distribution-3` used?
+Its blind proof is complete if J^2(1+log J)^3 a b <= c_0 M, where J counts dyadic intervals.
+* *T, U:* J <= C(kappa) log M and a b <= 4M/log^6 M. This is inside of that range. Both checks are complete.
+* *W:* J is about 1.45 M^{1/2} and a b <= (1+log M) M^{1/4}. This is outside of that range. There Theorem 1 has one proof (hostile audit of that target). Proposition 7.1 of `paper/one-sided-uncertainty-critical-distances` gives the last step of W, too: (J+log M) log^2 M a b/M -> 0. Both paper auditors derived that proposition again.
+* *Variant with both checks (integrator):* let the hypotheses of W on the clusters hold for all |x| >= exp(M^{1/4}). Then |Q-Q| <= 2M^{1/10}/(|x| M^{1/4}) <= c M^{-1/10}/|x| for large M, so SC holds with R = 8 exp(M^{1/4}); J <= 6+2M^{1/4}, and J^2(1+log J)^3 a b = O(M^{3/4} log^4 M). The sheet says this.
+
+### 10.4 Corrections (made in `constructor_6_v2.md`, `constructor_7_v2.md` by `apply_fixes_67.py`)
+| No. | Place | What was changed |
+|---|---|---|
+| F1 | sixth text, proof of S, Step 3 | \|x-y\| >= 1/4 in place of 1/2 for points of different cells |
+| F2 | seventh text, Theorem W | the case lambda > 1: lambda can be replaced by 1. On the sheet lambda <= 1 is a hypothesis |
+| F3 (cosmetic) | seventh text, SC | Q-Q may be not measurable; a smaller open set is enough |
+| F4 | seventh text, Theorem W, third condition | only the parts of E and Sigma in (-16r_0,0) count; the proof uses no more. The blind proof gives this form, too: it uses \|E\|, \|Sigma\| only as bounds for the measures of these parts. Without this change chains with very many scales would not be covered |
+| F5 | both texts | what the condition on X means, and that it can be dropped (10.5) |
+| F6 (cosmetic) | both texts | M_0(sigma); translations; class C^{N-1} of the cut-off; letters with two meanings |
+
+### 10.5 Improvements, and who has checked them
+| Improvement | Proof | Readers | Where it is used |
+|---|---|---|---|
+| **No condition on X** in S, T, U, V, W; V with the level M/20 | hostile audit, Sections 7.2, 7.3 (sums over the scales with factors 4^{-(i-n)}; Taylor polynomial of the error function in the sampling lemma), and A1 of `audit_hostile_3.md` for Theorem J | its author and the integrator (line by line, constants computed again; no gap) | an addition on the sheet, marked as such |
+| **Lemma E, Corollary E1**: if lambda, the number n of pieces and K are fixed, then W holds with r_0 = (M/lambda)^4 and M/log^6 M in place of M^{1/4} | hostile audit, Section 7.1 | its author and the integrator | the second addition on the sheet, marked as such |
+| Levels M/12 (S) and 0.42M (V); lambda >= e^{-M/2} is not needed in V | blind report, Sections 4, 8, 10 | its author; the integrator read the proofs | not used |
+
+### 10.6 Third reading
+The integrator read both texts line by line, computed the constants again, and read both reports. No gap beyond F1 to F4. The points that decide the validity:
+1. *Lattice.* e(nu mu) = 1 for integers makes the coefficients of the interpolation (Proposition 4) and of the sampling (Lemma 6) independent of the row y. In the seventh text the energy density takes this role; its frequencies are differences of points, so the set Q-Q appears.
+2. *Lemma 1 gives the whole half-line*, even (-1,infinity). It needs smallness on (Y,infinity), not only on (Y,SY).
+3. *No loss at the single scales.* In the sixth text the sums over cells and scales are sums of squares over sets that overlap at most four times. In the seventh text every replacement is made against the original density, so the errors are added.
+4. *Full cells* are replaced by combinations of their neighbours with a norm bound 1, not e^{cM}.
+5. *End of the proof of V* (quoted from the third text). A short form: for x < 0 the function a(D)[(1-a)f] is a(D)[(1-a) a_R(D)f] up to e^{-8M}, because multiplication by a moves frequencies by at most lambda/2; and a_R(D)f is small on [-3R,3R] by Proposition 12. Here a_R is the cut-off of Section 8 with p = R.
+
+### 10.7 What is still open
+1. The questions (a), (b), (c) for all exceptional sets. The label stays partial. For general sets only c log^2 M is known.
+2. For question (c): sets with critical distances at a power of M different scales (Corollary R) that are irregular in one of these ways: distances between a large multiple of M/r and a small negative power of M at the distance r, so that there are no short, separated clusters; clusters with too many pieces or too much mass, away from a lattice; near a lattice, too many full cells at some scales. Theorem W needs a product of at most M^{1/4}.
+3. *Some condition like 3. of LB is necessary for the method.* For f_1 = (1+H)^{-1} sum delta_n (Remark 9.1 of the paper) all cells are full, and beyond R the energy density is not small. This is no counterexample to (a)-(c), because |E| is of the order M^2.
+
+### 10.8 Novelty and credit
+New as far as we can tell (short search of the auditor, 30 December 2026). The method belongs to the constructor. To be credited: C. Shubin, R. Vakilian, T. Wolff, Geom. Funct. Anal. 8 (1998), no. 5, 932-964 (bibliographic data checked at Crossref): for two sets that are thin on the whole line, with smallness of f and f^ outside of them on the whole line, f = 0 is their theorem; condition 3. of SC says that the far parts are thin in this sense. A preprint on their theorem at density 1/2 (M. Wang, Y. Wang, arXiv:2609.13958, abstract page read) is two-sided, too.
+*A wrong number in the audit report:* arXiv:2611.00744 (Section 8 there, "crystalline measures") is an article on Kähler potentials. The reference that was meant was not found; it is not used.
+
+### 10.9 Files of the sixth and the seventh text
+| File | md5 | Content |
+|---|---|---|
+| `constructor_6.md` | 47acd51d8ba1cc2622c330e89f8eefa2 | sixth text, audited version: Lemma 1, Theorems S, T, Corollary U |
+| `constructor_7.md` | 191cdd3b493e04c51ac1acd5838c8cb6 | seventh text, audited version: Theorems V, W |
+| `constructor_6_v2.md` | 9e01f2f6b2a387e7bf7a13b4f841e8be | sixth text with F1, F5, F6; to be cited |
+| `constructor_7_v2.md` | 85d43a95a8c0be0ae7e038582807a5cb | seventh text with F2-F6; to be cited |
+| `apply_fixes_67.py` | a895aeae4a23cc25add79c318371fad3 | makes both from the audited versions |
+| `blind_statements_6.md` | 125b6d6ca70ecd81b5b79e216cdd617e | what the blind reader got, sixth text |
+| `blind_statements_7.md` | 3ca7c3dfb27212fc8a6f4f82b422face | what the blind reader got, seventh text |
+| `audit_hostile_67.md` | d452b91eb26527e3eb40cb66a330582a | hostile audit of both texts, with Sections 7.1-7.3 (improvements) |
+| `blind_reconstruction_67.md` | ffa7995a54c83bb60fa0cca7762968c6 | blind reconstruction of both texts |
+| `code_integrator_67/check_constants.py` | 2015397bd3fe3a4a0da17276dbc71691 | integrator: the numerical inequalities of both texts and of Sections 7.2, 7.3 of the audit, computed again |
+| `code_integrator_67/check_constants.txt` | 08b2e97813ee6e9598ed292f45e93a98 | its output |
+
+In the reports the texts are called [C6], [C7]; [C3] is `constructor_3.md`; [BR1], [BR2], [BR3] are `blind_reconstruction_1.md` to `blind_reconstruction_3.md`. The two readers left no programs; the auditor describes his numerical tests in Section 5.4 of his report (illustrations, no proof uses them).
+Paper: these two texts are not in a paper. `paper/one-sided-uncertainty-critical-distances` has a dated note of 30 December 2026 in Section 9.
 
 ## Recorded (third, fourth and fifth text)
 

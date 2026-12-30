@@ -1,0 +1,78 @@
+# Curated by Paata Ivanisvili
+sigma = 1.0
+[C6] Y_3 <= C_3 D: 14 Lam sigma/dp-(12 Lam sigma/dp+5/dp)          slack 2.50126e+42
+[C6] Prop. 5: 1/20-21 C_3 c_*                                      slack 0.00227273
+[C6] Prop. 7: 1/(8V) >= c_* D/M: 1/(20800 s^2)-c_*                 slack 4.80769e-5
+[C6] Prop. 7: 1/20-44/1300                                         slack 0.0161538
+[C6] lags of the nodes: 1/2-0.35 (in units of S_1/D)               slack 0.15
+[C6] S, Step 2: 2c(sigma)/0.58 >= c(sigma), 1.16>1 (cells)         slack 0.16
+[C6] S: |E_0\E| <= 1: 1-8 c_* dp                                   slack 1.0
+[C6] Y_3 <= C_3 D: 14 Lam sigma/dp-(12 Lam sigma/dp+5/dp)          slack 2.50126e+42
+[C6] Prop. 5: 1/20-21 C_3 c_*                                      slack 0.00227273
+[C6] Prop. 7: 1/(8V) >= c_* D/M: 1/(20800 s^2)-c_*                 slack 4.80769e-5
+[C6] Prop. 7: 1/20-44/1300                                         slack 0.0161538
+[C6] lags of the nodes: 1/2-0.35 (in units of S_1/D)               slack 0.15
+[C6] S, Step 2: 2c(sigma)/0.58 >= c(sigma), 1.16>1 (cells)         slack 0.16
+[C6] S: |E_0\E| <= 1: 1-8 c_* dp                                   slack 1.0
+[C6] tail of the cut-off: 2 log(pi)-2                              slack 0.28946
+[C6] Prop. 4: 2-1.8-2 log(11)/30                                   slack 0.0401403
+[C6] Prop. 5: 1.62-0.1-1.5                                         slack 0.02
+[C6] Prop. 7: 0.9*1.45-0.1-1.2                                     slack 0.005
+[C6] level: 0.58^2-1/3                                             slack 0.00306667
+[C6] level: 1/18-1/20                                              slack 0.00555556
+[C7] Prop. 8: 1/30-54000 (C_3+10) c                                slack 0.00633333
+[C7] Lemma 6: 1/30-2.1 pi sigma e^91/Lam                           slack 0.0158333
+[C7] (5.1): 0.001-2 pi dp A'                                       slack 0.000714744
+[C7] (5.2): log(A'/10)/100-0.001-1.1                               slack 0.0759741
+[C7] Prop. 7: 1-log(11)/30-0.9                                     slack 0.0200702
+[C7] Prop. 8: 0.9*9/20-1/25-0.3                                    slack 0.065
+[C7] Prop. 9: 0.3-2 log(11)/100-0.24                               slack 0.0120421
+[C7] Prop. 9: number of steps: 0.24-1/300-0.2                      slack 0.0366667
+[C7] Prop. 10: 0.2-log(66)/100-0.15                                slack 0.00810345
+[C7] Prop. 12: 0.04-1/390-0.03                                     slack 0.0074359
+[C7] level: 0.03-1/40                                              slack 0.005
+sigma = 3.0
+[C6] Y_3 <= C_3 D: 14 Lam sigma/dp-(12 Lam sigma/dp+5/dp)          slack 2.25113e+43
+[C6] Prop. 5: 1/20-21 C_3 c_*                                      slack 0.00227273
+[C6] Prop. 7: 1/(8V) >= c_* D/M: 1/(20800 s^2)-c_*                 slack 5.34188e-6
+[C6] Prop. 7: 1/20-44/1300                                         slack 0.0161538
+[C6] lags of the nodes: 1/2-0.35 (in units of S_1/D)               slack 0.15
+[C6] S, Step 2: 2c(sigma)/0.58 >= c(sigma), 1.16>1 (cells)         slack 0.16
+[C6] S: |E_0\E| <= 1: 1-8 c_* dp                                   slack 1.0
+[C6] Y_3 <= C_3 D: 14 Lam sigma/dp-(12 Lam sigma/dp+5/dp)          slack 2.25113e+43
+[C6] Prop. 5: 1/20-21 C_3 c_*                                      slack 0.00227273
+[C6] Prop. 7: 1/(8V) >= c_* D/M: 1/(20800 s^2)-c_*                 slack 5.34188e-6
+[C6] Prop. 7: 1/20-44/1300                                         slack 0.0161538
+[C6] lags of the nodes: 1/2-0.35 (in units of S_1/D)               slack 0.15
+[C6] S, Step 2: 2c(sigma)/0.58 >= c(sigma), 1.16>1 (cells)         slack 0.16
+[C6] S: |E_0\E| <= 1: 1-8 c_* dp                                   slack 1.0
+[C6] tail of the cut-off: 2 log(pi)-2                              slack 0.28946
+[C6] Prop. 4: 2-1.8-2 log(11)/30                                   slack 0.0401403
+[C6] Prop. 5: 1.62-0.1-1.5                                         slack 0.02
+[C6] Prop. 7: 0.9*1.45-0.1-1.2                                     slack 0.005
+[C6] level: 0.58^2-1/3                                             slack 0.00306667
+[C6] level: 1/18-1/20                                              slack 0.00555556
+[C7] Prop. 8: 1/30-54000 (C_3+10) c                                slack 0.00633333
+[C7] Lemma 6: 1/30-2.1 pi sigma e^91/Lam                           slack 0.0158333
+[C7] (5.1): 0.001-2 pi dp A'                                       slack 0.000714744
+[C7] (5.2): log(A'/10)/100-0.001-1.1                               slack 0.0759741
+[C7] Prop. 7: 1-log(11)/30-0.9                                     slack 0.0200702
+[C7] Prop. 8: 0.9*9/20-1/25-0.3                                    slack 0.065
+[C7] Prop. 9: 0.3-2 log(11)/100-0.24                               slack 0.0120421
+[C7] Prop. 9: number of steps: 0.24-1/300-0.2                      slack 0.0366667
+[C7] Prop. 10: 0.2-log(66)/100-0.15                                slack 0.00810345
+[C7] Prop. 12: 0.04-1/390-0.03                                     slack 0.0074359
+[C7] level: 0.03-1/40                                              slack 0.005
+Lagrange sums, k = 10: k log 11-log(..)                            slack 3.49131
+Lagrange sums, k = 10: k log 66-log(..)                            slack 5.37262
+Lagrange sums, k = 100: k log 11-log(..)                           slack 4.78366
+Lagrange sums, k = 100: k log 66-log(..)                           slack 7.5605
+Lagrange sums, k = 1000: k log 11-log(..)                          slack 7.41973
+Lagrange sums, k = 1000: k log 66-log(..)                          slack 19.1519
+W with r_0 = exp(M^0.5): exponents left: {'SC': '0.3', 'T1': '0.25', 'blind': '-0.25'} (SC, Theorem 1 as stated, its blind range)
+W with r_0 = exp(M^0.25): exponents left: {'SC': '0.05', 'T1': '0.5', 'blind': '0.25'} (SC, Theorem 1 as stated, its blind range)
+7.2: 0.29-2 log(11)/100-0.23                                       slack 0.0120421
+7.2: 0.23-log(66)/100-0.18                                         slack 0.00810345
+7.3: 60-47-12                                                      slack 1.0
+7.3: 47-2 pi e^2                                                   slack 0.573191
+all inequalities hold
