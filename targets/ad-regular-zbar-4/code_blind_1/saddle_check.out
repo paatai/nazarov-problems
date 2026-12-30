@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+simple zeros
+mixed heights [0.9484, 0.7717, 0.0375, -2.2488] top k = [2] n = [[1, -1]]
+  r=10 integral (0.370389+0.557992j) saddle sum (0.327547+0.524889j) ratio (1.082-0.0304j)
+  r=40 integral (0.185193-0.249331j) saddle sum (0.183412-0.249116j) ratio (1.004+0.0042j)
+  r=160 integral (-0.119072-0.098986j) saddle sum (-0.119053-0.098748j) ratio (1.0011+0.0011j)
+triple point (C ~ -4 z^3 at 0), circle around -1 only
+mixed heights [0.0, -1.5293, -1.6904] top k = [3] n = [[1, -1, 0]]
+  r=50 integral (0.004418+0.264569j) saddle sum (0.004408+0.264443j) ratio (1.0005-0j)
+  r=400 integral (0.002204+0.132225j) saddle sum (0.002204+0.132221j) ratio (1-0j)
+  r=3000 integral (0.001126+0.067548j) saddle sum (0.001126+0.067548j) ratio (1-0j)

@@ -1,0 +1,1579 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Uniform rectifiability and the kernel conj(z)/z\string^2},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\bC}{\widehat{\mathbb{C}}}
+\newcommand{\Ha}{\mathcal{H}^1}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\db}{\bar\partial}
+\newcommand{\dd}{\partial}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\om}{\omega}
+\newcommand{\tP}{\widetilde P}
+\newcommand{\tM}{\widetilde M}
+\newcommand{\tom}{\widetilde\omega}
+\newcommand{\ang}[1]{\langle#1\rangle}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\interior}{int}
+
+\begin{document}
+
+\title{Uniform rectifiability and the kernel $\bar z/z^2$}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20, 28A75; Secondary 30E20, 30C85}
+\keywords{Singular integral, uniform rectifiability, AD-regular measure, Huovinen kernel, reflectionless measure, Cauchy transform}
+
+\begin{abstract}
+Let $\mu$ be an Ahlfors--David regular measure of dimension $1$ in the plane. We prove that the singular integral operator with the kernel $\bar z/z^2$ is bounded on $L^2(\mu)$ if and only if $\mu$ is uniformly rectifiable. In particular there is no such measure with a purely unrectifiable support, in contrast to an example of Jaye and Nazarov without the lower regularity. This answers a question in their paper. A compactness argument leads from a counterexample to a measure $\nu$ on the plane that satisfies an infinite sequence of conservation laws. These laws involve the Cauchy transform of $\nu$ and are governed by one function $\gamma$ of one complex variable. We show that $\gamma$ is meromorphic, that a pole of $\gamma$ forces $\nu$ to be a multiple of length on a line, and that $\gamma$ cannot be entire. The last step is the main new point. It uses the lines on which the Cauchy transform of $\nu$ moves in a fixed direction, a topological choice of a contour, and the asymptotic behaviour of exponential integrals along this contour at the highest pass.
+\end{abstract}
+
+\maketitle
+
+%%SEC1
+\section{Introduction}\label{s:intro}
+
+\subsection{The question and the answer}
+A measure $\mu$ on $\C$ (all measures are positive, locally finite Borel measures) is called \emph{Ahlfors--David regular of dimension $1$}, for short \emph{AD-regular}, if there is a constant $C_0$ such that
+\begin{equation}\label{eq:AD}
+C_0^{-1}r\le\mu(B(x,r))\le C_0r\qquad\text{for all }x\in\supp\mu\text{ and }0<r\le\diam\supp\mu,\ r<\infty .
+\end{equation}
+Here $B(x,r)$ is the open disc. Let $K$ be the kernel
+\[
+K(z)=\frac{\bar z}{z^2},\qquad z\in\C\setminus\{0\}.
+\]
+We say that $T_K$ is \emph{bounded on $L^2(\mu)$} if the truncated operators $T_{K,\eps}f(x)=\int_{|x-y|>\eps}K(x-y)f(y)\,d\mu(y)$ are bounded on $L^2(\mu)$ uniformly in $\eps>0$. An AD-regular measure is \emph{uniformly rectifiable} if its support is contained in an AD-regular curve; see David and Semmes \cite{DS91,DS93} for this notion and many equivalent ones. A set is \emph{purely unrectifiable} if it meets every rectifiable curve in a set of length $0$.
+
+For the Cauchy kernel $1/z$ in place of $K$, Mattila, Melnikov and Verdera \cite{MMV} proved that boundedness on $L^2(\mu)$ implies uniform rectifiability. Their proof uses the Menger curvature. The kernel $K$ has the same size and the same homogeneity, but the curvature method does not apply to it directly. Jaye and Nazarov \cite{JN} showed that the situation is indeed different: there is a purely unrectifiable probability measure $\mu$ with $\mu(B(z,r))\le Cr$ and $\Ha(\supp\mu)<\infty$ for which $T_K$ is bounded on $L^2(\mu)$. Their measure is not AD-regular. They write that ``it would be of interest to construct an AD-regular measure supported on an unrectifiable set'' with the same property, and that they ``have not been able to construct such a measure (yet)''. We show that there is no such measure.
+
+\begin{theorem}\label{t:main}
+Let $\mu$ be an AD-regular measure of dimension $1$ in $\C$. Then $T_K$ is bounded on $L^2(\mu)$ if and only if $\mu$ is uniformly rectifiable.
+\end{theorem}
+
+In particular, $T_K$ is not bounded on $L^2(\mu)$ if $\mu$ is AD-regular and $\supp\mu$ is purely unrectifiable. In \cite{JN} the question is stated with a slightly different condition, namely that the function
+\[
+T_\mu1(z)=\int K(z-w)\,d\mu(w),\qquad z\in\C\setminus\supp\mu,
+\]
+is bounded. The answer is the same.
+
+\begin{corollary}\label{c:JN}
+Let $\mu$ be a finite AD-regular measure of dimension $1$ in $\C$. If $T_\mu1$ is bounded on $\C\setminus\supp\mu$, then $\mu$ is uniformly rectifiable. In particular $\supp\mu$ is rectifiable.
+\end{corollary}
+
+So there is no example, whether ``unrectifiable'' in the quotation above means ``not rectifiable'' or ``purely unrectifiable''.
+
+The ``if'' part of Theorem~\ref{t:main} is well known: by the theorem of David \cite{Dav,DS91} every operator with a smooth odd kernel that is homogeneous of degree $-1$ is bounded on $L^2(\mu)$ if $\mu$ is uniformly rectifiable. The other implication and the corollary are new.
+
+\subsection{Measures with constant densities of all orders}
+We write $\dd=\dd_z$, $\db=\dd_{\bar z}$. Let $\nu$ be AD-regular with unbounded support. Its Cauchy transform and its $K$-transform are, after a renormalization at infinity,
+\begin{equation}\label{eq:Cu}
+C_\nu(z)=\int\Bigl[\frac1{z-w}+\frac{\one_{|w|>1}}w\Bigr]d\nu(w),\qquad
+u_\nu(z)=\int\bigl[K(z-w)+\one_{|w|>1}K(w)\bigr]d\nu(w).
+\end{equation}
+Both integrals converge for almost every $z$, and the functions are in $L^p_{\rm loc}(\C)$ for all $p<\infty$ (Section~\ref{s:prelim}).
+
+\begin{definition}\label{d:cd}
+The measure $\nu$ has \emph{constant densities of all orders} if there are numbers $\lambda,\gamma_1,\gamma_2,\dots$ such that, with $C=C_\nu$, $u=u_\nu-\lambda$ and $\gamma(t)=\sum_{m\ge1}\gamma_mt^m$,
+\begin{equation}\label{eq:cd}
+\db\bigl(t\,u\,e^{tC}\bigr)+\dd\bigl(e^{tC}\bigr)=t\,\gamma(t)\,\db\bigl(e^{tC}\bigr)
+\end{equation}
+as an identity between formal power series in $t$ whose coefficients are distributions on $\C$.
+\end{definition}
+
+So \eqref{eq:cd} is an infinite sequence of conservation laws. The coefficient of $t$ says that $\db u=-\dd C$; this is true for every $\nu$. The coefficient of $t^2$ is $\db(uC)+\frac12\dd(C^2)=0$; it means that $\nu$ is \emph{reflectionless} for $K$, that is, $T_K1$ vanishes in a weak sense after a constant has been subtracted, see \cite{JN2}. The coefficient of $t^3$ is $\db(uC^2)+\frac13\dd(C^3)=2\pi\gamma_1\nu$. In general the left-hand sides are combinations of the distributions $\db(C^j)$, and the point is that the coefficients of these combinations are \emph{constants}.
+
+For length on a line everything is explicit. If $\nu=D\,\Ha|_L$, where $D>0$ and $L$ is a line of direction $e^{i\alpha}$, then $\nu$ has constant densities of all orders, and
+\begin{equation}\label{eq:line}
+t\gamma(t)=e^{-2i\alpha}(s\cot s-1),\qquad s=\pi De^{-i\alpha}t
+\end{equation}
+(Lemma~\ref{l:line}). This function $\gamma$ has poles. Theorem~\ref{t:main} is a consequence of the following three results.
+
+\begin{theorem}\label{t:F}
+Let $\mu$ be AD-regular and let $T_K$ be bounded on $L^2(\mu)$. If $\mu$ is not uniformly rectifiable, then there are $x_i\in\supp\mu$ and $s_i>0$ with $s_i/\diam\supp\mu\to0$ such that the measures $A\mapsto s_i^{-1}\mu(x_i+s_iA)$ converge weakly to an AD-regular measure $\nu$ with unbounded support, which has constant densities of all orders and whose support is not contained in a line.
+\end{theorem}
+
+\begin{theorem}\label{t:G}
+Let $\nu$ be AD-regular with unbounded support and with constant densities of all orders. Then the power series $\gamma$ converges near $0$ and extends to a meromorphic function in $\C$. If this function has a pole, then $\nu=D\,\Ha|_L$ for a line $L$ and a number $D>0$.
+\end{theorem}
+
+\begin{theorem}\label{t:Y}
+Let $\nu$ be AD-regular with unbounded support and with constant densities of all orders. Then the function $\gamma$ is not entire.
+\end{theorem}
+
+\begin{corollary}\label{c:class}
+An AD-regular measure with unbounded support has constant densities of all orders if and only if it is a constant multiple of length on a line.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{t:G}, $\gamma$ is meromorphic in $\C$, and by Theorem~\ref{t:Y} it is not entire. So it has a pole, and Theorem~\ref{t:G} says that $\nu$ is a constant multiple of length on a line. The converse is Lemma~\ref{l:line}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Let $T_K$ be bounded on $L^2(\mu)$ and suppose that $\mu$ is not uniformly rectifiable. The measure $\nu$ of Theorem~\ref{t:F} is not carried by a line. This contradicts Corollary~\ref{c:class}. The other implication is the theorem of David quoted above. If $\supp\mu$ is purely unrectifiable, then $\mu$ is not uniformly rectifiable, because an AD-regular curve is a countable union of rectifiable curves.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:JN}]
+Let $|T_\mu1|\le A_1$ on $\C\setminus E$, $E=\supp\mu$. The set $E$ has area $0$. Let $x\in E$ and $0<\eps\le\diam E$. We compare $T_{K,\eps}1(x)$ with the mean of $T_\mu1$ over the disc $B(x,\eps/4)$ with respect to the area. The mean over $z\in B(x,\eps/4)$ of $|z-w|^{-1}$ is at most $8/\eps$ for every $w$, and $|K(z-w)-K(x-w)|\le A\eps|x-w|^{-2}$ if $|x-w|>\eps$. So the difference is at most $8\eps^{-1}\mu(\overline B(x,\eps))+A\int_{|x-w|>\eps}\eps|x-w|^{-2}d\mu(w)\le A$. Hence the functions $T_{K,\eps}1$ are bounded on $E$ uniformly in $\eps$. As $K$ is odd, the $T(1)$ theorem \cite{DJ,Ch} shows that $T_K$ is bounded on $L^2(\mu)$, and we can apply Theorem~\ref{t:main}.
+\end{proof}
+
+\subsection{Context}\label{ss:context}
+Huovinen \cite{Huo97} studied the kernels $z^k/|z|^{k+1}$ with $k$ odd; for $k=3$ this is the complex conjugate of $K$. He proved that a finite measure with positive lower density almost everywhere is rectifiable if the principal values exist almost everywhere. Jaye and Merch\'an \cite{JM} replaced the assumption on the lower density by the assumption that the upper density is positive and finite almost everywhere. For the example of \cite{JN} the principal values do not exist, although $T_K$ is bounded. So for the kernel $K$ the existence of principal values and boundedness on $L^2(\mu)$ are different conditions, and Theorem~\ref{t:main} does not follow from \cite{Huo97,JM}.
+
+Several results are known for the real kernels
+\[
+k_t(z)=\frac{(\re z)^3}{|z|^4}+t\,\frac{\re z}{|z|^2},\qquad t\in\R .
+\]
+Here $\re K=4k_{-3/4}$. By results of Chousionis, Mateu, Prat and Tolsa \cite{CMPT} for $t=0$ and of Chunaev, Mateu and Tolsa \cite{Chu,CMT1,CMT2} for other $t$, an AD-regular measure $\mu$ is uniformly rectifiable if and only if the operator with the kernel $k_t$ is bounded on $L^2(\mu)$, provided that $t<-\sqrt2$ or $t>-t_0$, where $t_0>0$ is an absolute constant. In the interval between these numbers two values are special. For $t=-1$ Huovinen \cite{Huo01} constructed an AD-regular purely unrectifiable set on which the principal values exist almost everywhere; so on a subset of positive length the operator is bounded on $L^2$. For $t=-3/4$ there is the example of \cite{JN}. \emph{Our result concerns the complex kernel $K$ only. We do not claim anything for its real part $4k_{-3/4}$ or for other $k_t$}; see Section~\ref{s:open}.
+
+The strategy to study a singular integral operator through the reflectionless measures that arise as limits is due to Jaye and Nazarov \cite{JN0,JN1,JN2}. In \cite{JN0} they obtained in this way a new proof of the theorem of \cite{MMV}. They also proved \cite[Proposition~3.1]{JN2}: if the multiples of length on lines are the only AD-regular reflectionless measures of an operator of dimension $1$, then its boundedness on $L^2(\mu)$, $\mu$ AD-regular, implies uniform rectifiability. This cannot be applied to $K$. For instance, length on the union of three concurrent lines at angles of $60^\circ$ is reflectionless for $K$. So one needs limit measures with more structure, and this is the role of \eqref{eq:cd}.
+
+Theorem~\ref{t:main} fails without the lower bound in \eqref{eq:AD}, by \cite{JN}. The lower bound is used in the proof of each of the three theorems above.
+
+\subsection{The idea of the proof of Theorem~\ref{t:Y}}\label{ss:idea}
+Let $\nu$ be as in Theorem~\ref{t:Y}, $E=\supp\nu$, $X=\C\setminus E$, and suppose that $\gamma$ is entire.
+
+\emph{First}, $E$ is purely unrectifiable, because blow-ups at a point of a rectifiable piece would lead to length on a line, and there $\gamma$ has poles. So $E$ is totally disconnected, and there are many closed curves $b$ in $X$ that separate parts of $E$. On such a curve \eqref{eq:cd} is an identity between functions of $t$: with a holomorphic function $g$ on $X$, $dg=-(u+\bar zC')\,dz$, we have
+\begin{equation}\label{eq:law0}
+N_b(t)=-\gamma(t)D_b(t),\qquad D_b(t)=\int_be^{tC}dz,\quad N_b(t)=\int_be^{tC}dg .
+\end{equation}
+
+\emph{Secondly}, fix a direction $\varphi$ and consider the height $p=\re(e^{i\varphi}C)$ on $X$. We follow the lines on which $e^{i\varphi}C$ increases by real numbers. A compactness argument shows that each of these \emph{ascending lines} runs to an \emph{end} in $E\cup\{\infty\}$, and that $p$ is unbounded near every point of $E$. We want to find the asymptotic behaviour of $D_b(re^{i\varphi})$ and $N_b(re^{i\varphi})$ for $r\to\infty$. So we push $b$ down in the direction of decreasing $p$ as far as possible. The curve gets stuck at critical points of $C$ from which ascending lines run to ends inside $b$ and to ends outside $b$. The highest of these critical points give the main term: a sum of integrals along lines of steepest descent, with integer coefficients which are determined by the ends.
+
+\emph{Thirdly}, and this is the decisive step, the main term of $D_b$ must not vanish. We achieve this by the choice of $b$. By Besicovitch's projection theorem almost every line misses $E$ in almost every direction, so $b$ can be a convex polygon. We take for $b$ the boundary of the intersection of a parallelogram and a half-plane $H=\{\ang{\eta,z}>a\}$, in such a way that only the side on $\partial H$ matters. The main term of $D_b$ is given by a function of $x$ on the lines of steepest descent. It can be continued analytically to the ascending lines, where we call it $R_+(x)$, $0<x<\infty$. For $x\to\infty$ it tends to a sum $\sum n_ie_i$ of ends $e_i$ with integer coefficients, $\sum n_i=0$. It turns out that $n_i<0$ only for ends in $H$ and $n_i>0$ only for ends outside $H$. So
+\begin{equation}\label{eq:sign0}
+\Bigl\langle\eta,\sum n_ie_i\Bigr\rangle<0,
+\end{equation}
+and $R_+$ does not vanish identically.
+
+\emph{Finally}, since $D_b$ is not too small, \eqref{eq:law0} shows that $\gamma$ grows at most polynomially along almost all rays, and so $\gamma$ is a polynomial. Then \eqref{eq:law0} becomes a linear differential equation with constant coefficients for the functions on the ascending lines. It contains the complex conjugate of $R_+$, because $dg$ contains $\bar z$, and here it is important that the numbers $n_i$ are real. For almost every $\varphi$ an area estimate allows us to pass to the limit $x\to\infty$ in this equation. The result is $\sum n_ie_i=0$, which contradicts \eqref{eq:sign0}.
+
+\subsection{Theorems \ref{t:F} and \ref{t:G}, and the plan of the paper}
+The proof of Theorem~\ref{t:G} is based on a remark on the poles of $\gamma$: if $N$ is a pole, then the integrals $\int_bz^ke^{NC}dz$, $k\ge0$, vanish for all closed curves $b$ of a certain class. So $e^{NC}$ is an entire function, and it follows quickly that $\nu$ is a sum of multiples of length on parallel lines. The curves may cross $E$; we choose them with the help of a martingale argument.
+
+The proof of Theorem~\ref{t:F} uses a discrete form of \eqref{eq:cd}. Let $j$ be a symbol with $j^2=0$ and put $\kappa(w)=\frac1w+jK(w)$; this is the same as $1/(w-j\bar w)$, so partial fractions are available for $\kappa$. If $\mu$ is replaced by finitely many atoms $m_P\delta_{z_P}$, then the products $\prod_{P'\ne P}(1+tm_{P'}\kappa(z_P-z_{P'}))$ and their averages over dyadic cubes contain the densities of all orders. The boundedness of $T_K$ implies that these densities change little on most scales. In the limit we obtain \eqref{eq:cd}, and an argument with the Menger curvature, applied to the scales on which $\mu$ is nearly flat, closes the proof.
+
+Section~\ref{s:prelim} contains the definitions and the basic estimates. Theorem~\ref{t:Y} is proved in Sections~\ref{s:lifts}--\ref{s:end}, Theorem~\ref{t:G} in Section~\ref{s:poles}, and Theorem~\ref{t:F} in Section~\ref{s:limits}. These three parts can be read independently. Section~\ref{s:open} contains some open questions.
+
+\subsection{Notation}\label{ss:not}
+$dA$ is the area measure, $\ang{z,w}=\re(z\bar w)$ is the real inner product of $\C=\R^2$, $\Ha$ is length, $\bC=\C\cup\{\infty\}$, $\log^+x=\max(\log x,0)$. A \emph{Jordan domain} is the interior of a Jordan polygon, that is, of a simple closed polygonal curve. A \emph{cycle} is a finite sum of closed curves with integer coefficients. $A,A_1,A_2,\dots$ and $c,c_1,\dots$ denote positive constants that depend only on $C_0$, except where other dependences are mentioned; they may change from line to line.
+
+%%SEC2
+\section{Preliminaries}\label{s:prelim}
+
+In this section $\nu$ is an AD-regular measure with constant $C_0$ and with unbounded support $E$. We put $X=\C\setminus E$ and $\delta(z)=\dist(z,E)$.
+
+\subsection{Elementary estimates}
+If $B(z,r)$ meets $E$, then it is contained in a disc $B(x,2r)$ with $x\in E$. Hence
+\begin{equation}\label{eq:up}
+\nu(B(z,r))\le2C_0r\qquad(z\in\C,\ r>0),
+\end{equation}
+\begin{equation}\label{eq:tails}
+\int_{|w-z|\ge r}\frac{d\nu(w)}{|w-z|^2}\le\frac Ar,\qquad \int_{r\le|w-z|\le R}\frac{d\nu(w)}{|w-z|}\le A\Bigl(1+\log\frac Rr\Bigr)\qquad(0<r\le R).
+\end{equation}
+The neighbourhoods of $E$ have small area:
+\begin{equation}\label{eq:nbh}
+\bigl|\{z'\in B(z,r):\delta(z')<\sigma r\}\bigr|\le A\sigma r^2\qquad(z\in\C,\ r>0,\ 0<\sigma\le1).
+\end{equation}
+Indeed, let $x_1,\dots,x_M$ be a maximal set of points of $E\cap B(z,2r)$ with mutual distances at least $\sigma r$. The discs $B(x_i,\sigma r/2)$ are disjoint, so $M\sigma r/(2C_0)\le\nu(B(z,3r))\le6C_0r$, and the discs $B(x_i,2\sigma r)$ cover the set in \eqref{eq:nbh}. In particular $E$ has area $0$, and every disc $B(x,r)$ contains a point $z'$ with $\delta(z')\ge c_1r$.
+
+The integrals \eqref{eq:Cu} converge absolutely for all $z\in X$, since the brackets are $O(|w|^{-2})$ for $|w|\to\infty$. Let $z,z'\in B(z_0,r)\setminus E$, where $z_0\in\C$ and $r>0$. We split the integrals for $C_\nu(z)-C_\nu(z')$ and $u_\nu(z)-u_\nu(z')$ at $|w-z_0|=2r$ and use \eqref{eq:tails}. As the derivatives of $1/w$ and $K(w)$ are at most $3|w|^{-2}$ in modulus, we get
+\begin{equation}\label{eq:osc}
+|C_\nu(z)-C_\nu(z')|+|u_\nu(z)-u_\nu(z')|\le A\Bigl(1+\log^+\frac r{\delta(z)}+\log^+\frac r{\delta(z')}\Bigr).
+\end{equation}
+By \eqref{eq:nbh} and \eqref{eq:osc}, $C_\nu$ and $u_\nu$ are in $L^p_{\rm loc}(\C)$ for all $p<\infty$. We have $\frac1z=\db(\bar z/z)$ and $K(z)=-\dd(\bar z/z)$ in the sense of distributions, so $\db K=-\dd\frac1z$, and
+\begin{equation}\label{eq:der}
+\db C_\nu=\pi\nu,\qquad\db u_\nu=-\dd C_\nu .
+\end{equation}
+In particular $C_\nu$ is holomorphic on $X$. We write $C'$ for its derivative.
+
+\subsection{Uniqueness, rescaling, and the line}\label{ss:line}
+\emph{The numbers $\lambda,\gamma_1,\gamma_2,\dots$ in Definition~\ref{d:cd} are determined by $\nu$.} If \eqref{eq:cd} also holds with $\tilde\lambda$ and $\tilde\gamma$, then subtraction gives $(\gamma(t)-\tilde\gamma(t)+\lambda-\tilde\lambda)\,\db(e^{tC})=0$. Since $\db(e^{tC})=\pi t\nu+\dots$ and $\nu\ne0$, the first factor is $0$. As $\gamma$ and $\tilde\gamma$ have no constant term, $\lambda=\tilde\lambda$ and $\gamma=\tilde\gamma$.
+
+\emph{The identity \eqref{eq:cd} does not change if a constant is added to $C$}: multiply it by $e^{ta}$.
+
+For $x\in\C$ and $r>0$ let $\nu_{x,r}(A)=r^{-1}\nu(x+rA)$. The substitution $w\mapsto x+rw$ in \eqref{eq:Cu} shows that
+\begin{equation}\label{eq:resc}
+C_{\nu_{x,r}}(z)=C_\nu(x+rz)+a,\qquad u_{\nu_{x,r}}(z)=u_\nu(x+rz)+b
+\end{equation}
+with constants $a,b$ that depend on $x$ and $r$. So if $\nu$ has constant densities of all orders, then the same is true for $\nu_{x,r}$, \emph{with the same function $\gamma$}.
+
+\begin{lemma}\label{l:line}
+Let $L$ be a line of direction $e^{i\alpha}$, $\alpha\in\R$, and let $D>0$. Then $\nu=D\,\Ha|_L$ has constant densities of all orders, and $\gamma$ is given by \eqref{eq:line}. This function has poles at $t=ke^{i\alpha}/D$, $k=\pm1,\pm2,\dots$.
+\end{lemma}
+
+\begin{proof}
+First let $L=\R$. Since $K(z-x)=\frac1{z-x}+\frac{\bar z-z}{(z-x)^2}$ for $x\in\R$ and the integral of the last term over $\R$ is $0$, we have $C_\nu=u_\nu=\mp i\pi D$ for $\pm\im z>0$. We take $\lambda=0$. If a function $h$ is equal to constants $h_\pm$ for $\pm\im z>0$, then $\db h=\frac i2(h_+-h_-)\Ha|_\R$ and $\dd h=-\db h$. So \eqref{eq:cd} says that the jumps $[h]=h_+-h_-$ satisfy $[tue^{tC}]-[e^{tC}]=t\gamma(t)[e^{tC}]$. With $s=\pi Dt$ this is $-2is\cos s+2i\sin s=-2i\,t\gamma(t)\sin s$, that is, $t\gamma(t)=s\cot s-1$.
+
+If $L=e^{i\alpha}\R$, then the substitution $z=e^{i\alpha}z'$ gives $C_\nu(z)=e^{-i\alpha}C_0(z')$ and $u_\nu(z)=e^{-3i\alpha}u_0(z')$, where $C_0,u_0$ belong to $D\,\Ha|_\R$. With $t'=e^{-i\alpha}t$, $\db=e^{i\alpha}\db'$ and $\dd=e^{-i\alpha}\dd'$ the identity for $D\,\Ha|_\R$ becomes \eqref{eq:cd} with $t\gamma(t)=e^{-2i\alpha}(s\cot s-1)$, $s=\pi Dt'$. By \eqref{eq:resc} a translation of $L$ changes nothing.
+\end{proof}
+
+\subsection{A bound for \texorpdfstring{$u$}{u}}
+
+\begin{lemma}\label{l:ubound}
+Suppose that $\db(uC)+\frac12\dd(C^2)=0$ with $C=C_\nu$ and $u=u_\nu-\lambda$ for some $\lambda\in\C$. Then $|u|\le A$ on $X$.
+\end{lemma}
+
+\begin{proof}
+Let $z\in X$, let $x\in E$ be a point nearest to $z$, and let $r=2\delta(z)$. By \eqref{eq:der} the assumption is also true with $C-C(z)$ in place of $C$. So we may assume that $C(z)=0$. Put $u_0=u(z)$. By \eqref{eq:nbh} and \eqref{eq:osc} we have $\int_{B(x,r)}(|C|^2+|u-u_0|^2)\,dA\le Ar^2$. Let $\phi$ be a smooth function with support in $B(x,r)$, $0\le\phi\le1$, $\phi=1$ on $B(x,r/2)$ and $|\nabla\phi|\le4/r$. We test the assumption with $\phi$. Since $\db(u_0C)=\pi u_0\nu$,
+\[
+\pi u_0\int\phi\,d\nu=\int\Bigl((u-u_0)C\,\db\phi+\frac12C^2\,\dd\phi\Bigr)dA .
+\]
+The right side is at most $Ar$ in modulus, and $\int\phi\,d\nu\ge r/(2C_0)$. Hence $|u_0|\le A$.
+\end{proof}
+
+\subsection{Limits of measures}
+We say that $\nu$ \emph{satisfies \eqref{eq:cd} up to the order $M$} if the coefficients of $t,t^2,\dots,t^{M+1}$ in \eqref{eq:cd} agree for some numbers $\lambda,\gamma_1,\dots,\gamma_{M-1}$. For $M=\infty$ this means \eqref{eq:cd}.
+
+\begin{lemma}\label{l:comp}
+Let $\nu_k$ be AD-regular measures with unbounded supports and with the same constant $C_0$, such that $\supp\nu_k$ meets a fixed disc. Suppose that $\nu_k\to\nu'$ weakly, that is, $\int f\,d\nu_k\to\int f\,d\nu'$ for all continuous $f$ with compact support. Then the following is true.
+\begin{enumerate}
+\item[(a)] $\nu'$ is AD-regular with the constant $C_0$, and $\supp\nu'$ is unbounded. If $x_k\in\supp\nu_k$ and $x_k\to x$, then $x\in\supp\nu'$. Every point of $\supp\nu'$ is such a limit.
+\item[(b)] Let $z_k\to\zeta\notin\supp\nu'$. Then $C_{\nu_k}-C_{\nu_k}(z_k)\to C_{\nu'}-C_{\nu'}(\zeta)$ and $C_{\nu_k}'\to C_{\nu'}'$, uniformly on compact subsets of $\C\setminus\supp\nu'$.
+\item[(c)] Suppose that $\nu_k$ satisfies \eqref{eq:cd} up to the order $M_k\le\infty$ with numbers $\gamma^{(k)}_m$, that $M_k\to M\le\infty$, $M\geq 2$, and that $\gamma^{(k)}_m\to\gamma_m$ for all $m<M$. Then $\nu'$ satisfies \eqref{eq:cd} up to the order $M$ with these numbers $\gamma_m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $y_k\in\supp\nu_k$ be in the fixed disc. For a subsequence $y_k\to y$, and the argument below shows that $y\in\supp\nu'$; so $\nu'\ne0$. Let $x_k\in\supp\nu_k$, $x_k\to x$, $r>0$ and $0<\theta<r/2$. For large $k$ we have $B(x_k,r-2\theta)\subset\overline B(x,r-\theta)\subset B(x,r)\subset B(x_k,r+\theta)$. Hence
+\[
+\nu'(B(x,r))\ge\limsup_{k\to\infty}\nu_k(\overline B(x,r-\theta))\ge\frac{r-2\theta}{C_0},\qquad\nu'(B(x,r))\le\liminf_{k\to\infty}\nu_k(B(x,r))\le C_0(r+\theta).
+\]
+We let $\theta\to0$. In particular $x\in\supp\nu'$. Conversely, if $x\in\supp\nu'$, then for every $r>0$ and all large $k$ we have $\nu_k(B(x,r))>0$; so $x$ is a limit of points $x_k\in\supp\nu_k$. Since $\nu'(B(y,r))\ge r/C_0$ for all $r>0$, $\supp\nu'$ is not bounded.
+
+(b) Let $S\subset\C\setminus\supp\nu'$ be compact. By (a) the distance between $S\cup\{z_k\}$ and $\supp\nu_k$ is bounded below for large $k$. The function $w\mapsto(z-w)^{-1}-(z_k-w)^{-1}$ is $O(|w|^{-2})$ for $|w|\to\infty$, uniformly in $z\in S$ and $k$. So the first statement follows from the weak convergence and \eqref{eq:tails}. The second one is obtained in the same way with the function $(z-w)^{-2}$.
+
+(c) Fix $\zeta\notin\supp\nu'$, and let $\tilde C_k=C_{\nu_k}-C_{\nu_k}(\zeta)+C_{\nu'}(\zeta)$ and $\tilde u_k=u_{\nu_k}-u_{\nu_k}(\zeta)+u_{\nu'}(\zeta)$. As in (b), $\tilde C_k\to C_{\nu'}$ and $\tilde u_k\to u_{\nu'}$ locally uniformly on $\C\setminus\supp\nu'$, that is, almost everywhere. By \eqref{eq:nbh} and \eqref{eq:osc} these functions are bounded in $L^p(B(0,R))$ for all $p,R<\infty$. By Vitali's theorem they converge in $L^p_{\rm loc}(\C)$ for all $p<\infty$. Let $\lambda_k$ be the number in \eqref{eq:cd} for $\nu_k$, and write $u_{\nu_k}-\lambda_k=\tilde u_k-\lambda_k'$. Since we may add constants to $C_{\nu_k}$, the coefficient of $t^2$ gives
+\[
+\pi\lambda_k'\nu_k=\db(\tilde u_k\tilde C_k)+\tfrac12\dd(\tilde C_k^2).
+\]
+The right-hand side converges in the sense of distributions, and $\nu_k\to\nu'\ne0$. So the numbers $\lambda'_k$ converge to some $\lambda'$. Now every coefficient of \eqref{eq:cd}, written with $\tilde C_k$ and $\tilde u_k-\lambda_k'$, is a finite sum of terms that converge in the sense of distributions, and we obtain \eqref{eq:cd} for $\nu'$ with $C_{\nu'}$, $u_{\nu'}-\lambda'$ and the numbers $\gamma_m$.
+\end{proof}
+
+\subsection{The law for curves}\label{ss:law}
+Let $\nu$ have constant densities of all orders, $C=C_\nu$ and $u=u_\nu-\lambda$. By \eqref{eq:der} the form $u\,dz-C\,d\bar z$ is closed on $\C$, and by \eqref{eq:cd} the form
+\begin{equation}\label{eq:Theta}
+\Theta_t=t\,(u-\gamma(t))\,e^{tC}dz-e^{tC}d\bar z
+\end{equation}
+is closed on $\C$, in the sense of distributions and for every power of $t$. If a form with coefficients in $L^1_{\rm loc}(\C)$ is closed on $\C$ and smooth on $X$, then its integral over every closed curve in $X$ is $0$, because its mollifications are closed on $\C$, hence exact, and they converge uniformly on the curve.
+
+On $X$ the function $u+\bar zC'$ is holomorphic, since $\db u=-C'$. For a closed curve $b$ in $X$ we have
+\[
+\int_b(u+\bar zC')\,dz=\int_b(u\,dz+\bar z\,dC)=\int_b(u\,dz-C\,d\bar z)=0 .
+\]
+So there is a holomorphic function $g$ on $X$ with
+\begin{equation}\label{eq:dg}
+dg=-(u+\bar zC')\,dz .
+\end{equation}
+On $X$ we have $\Theta_t=-t\,e^{tC}dg-t\gamma(t)\,e^{tC}dz-d(\bar ze^{tC})$. Therefore the closedness of $\Theta_t$ gives, for all closed curves and cycles $b$ in $X$,
+\begin{equation}\label{eq:law}
+N_b(t)=-\gamma(t)D_b(t),\qquad D_b(t)=\int_be^{tC}dz,\quad N_b(t)=\int_be^{tC}dg,
+\end{equation}
+at first as an identity between power series. The functions $D_b$ and $N_b$ are entire.
+
+%%SEC3
+\section{The support of \texorpdfstring{$\nu$}{nu}, and lifts of segments and rays}\label{s:lifts}
+
+\emph{From here to the end of Section~\ref{s:end}, $\nu$ is a measure as in Theorem~\ref{t:Y}, $E=\supp\nu$, $X=\C\setminus E$, $\delta(z)=\dist(z,E)$, $C=C_\nu$, $u=u_\nu-\lambda$ as in \eqref{eq:cd}, $g$ is the function in \eqref{eq:dg}, and we suppose that $\gamma$ is an entire function.} We derive a contradiction at the end of Section~\ref{s:end}.
+
+Let $\cK$ be the set of all weak limits of sequences $\nu_{x_k,r_k}$ with $x_k\in E$ and $r_k\in(0,\infty)$. By \eqref{eq:up} every such sequence has a weakly convergent subsequence. By \eqref{eq:resc} and Lemma~\ref{l:comp}, \emph{every $\nu'\in\cK$ is AD-regular with unbounded support and has constant densities of all orders with the same function $\gamma$. So $\nu'$ satisfies all assumptions that we have made for $\nu$, and all results which we prove for $\nu$ are true for $\nu'$, too.} We shall use this remark for Lemmas~\ref{l:pu}, \ref{l:flat}, \ref{l:QL}, \ref{l:lift}, \ref{l:limlines} and~\ref{l:unb}.
+
+\subsection{The support}
+
+\begin{lemma}\label{l:pu}
+$E$ is purely unrectifiable.
+\end{lemma}
+
+\begin{proof}
+Suppose that a rectifiable curve $\Gamma$ meets $E$ in a set of positive length. By \eqref{eq:AD} the measures $\nu$ and $\Ha|_E$ are comparable. For $\Ha$-almost every $x\in E\cap\Gamma$ the set $E\setminus\Gamma$ has density $0$ at $x$ and $\Gamma$ has a tangent $x+L$ at $x$; see \cite[Section~3.2]{Fa} and \cite[Theorem~6.2]{Ma}. For such an $x$ let $\nu'$ be a weak limit of $\nu_{x,r_k}$ with $r_k\to0$. Then $\nu'$ is carried by the line $L$. As $\nu'$ is AD-regular, $\nu'=\theta\,\Ha|_L$ with a bounded function $\theta$, which is bounded below on $\supp\nu'$. Let $y\in L$ be a Lebesgue point of $\theta$ with $\theta(y)>0$. Then $\nu'_{y,r}\to\theta(y)\,\Ha|_L$ weakly for $r\to0$. By Lemma~\ref{l:comp}(c), applied twice, the measure $\theta(y)\,\Ha|_L$ satisfies \eqref{eq:cd} with the function $\gamma$. By Lemma~\ref{l:line} and the uniqueness in Section~\ref{ss:line}, $\gamma$ has poles. This is a contradiction.
+\end{proof}
+
+\begin{lemma}\label{l:td}
+\begin{enumerate}
+\item[(a)] $E\cup\{\infty\}$ is a totally disconnected subset of $\bC$, and $X$ is connected.
+\item[(b)] For every $e\in E$ and every neighbourhood $U$ of $e$ there is a Jordan domain $D$ with $e\in D$, $\overline D\subset U$ and $\partial D\cap E=\emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Suppose that a component of $E\cup\{\infty\}$ has more than one point. By the boundary bumping theorem \cite[Theorem~5.4]{Na} its intersection with some closed disc $\overline B(e,R)$, $e\in E$, contains a continuum with more than one point. This continuum lies in $E$ and has finite length, so it contains a rectifiable arc \cite[Section~3.2]{Fa}, against Lemma~\ref{l:pu}. The complement in $\bC$ of a compact totally disconnected set is connected.
+
+(b) Let $\overline B(e,\rho)\subset U$. The compact totally disconnected set $E\cap\overline B(e,\rho)$ has a relatively open and closed subset $S$ with $e\in S\subset B(e,\rho/2)$. Then $\dist(S,E\setminus S)>0$. Take a tiling of the plane by regular hexagons whose diameters are smaller than $\frac12\dist(S,E\setminus S)$ and $\rho/8$, and let $F$ be the union of the closed hexagons that meet $S$. A point of $E\cap F$ belongs to $S$, so all hexagons that contain it are in $F$. Hence $\partial F\cap E=\emptyset$. Since three hexagons meet at every vertex, $\partial F$ consists of disjoint Jordan polygons. The outer boundary of the component of $F$ that contains $e$ is one of them, and we take for $D$ its interior.
+\end{proof}
+
+\begin{lemma}\label{l:type}
+$\gamma$ is of exponential type: there is a number $A_\gamma$ with $|\gamma(t)|\le e^{A_\gamma(1+|t|)}$ for all $t\in\C$.
+\end{lemma}
+
+\begin{proof}
+Let $b=\partial D$, positively oriented, with a domain $D$ from Lemma~\ref{l:td}(b). The entire functions $D_b$ and $N_b$ in \eqref{eq:law} are of exponential type. By Fubini's theorem $D_b'(0)=\int_bC\,dz=2\pi i\,\nu(D)\ne0$. So $D_b\not\equiv0$ and $\gamma=-N_b/D_b$. For the Nevanlinna characteristic this gives $T(r,\gamma)\le T(r,N_b)+T(r,D_b)+O(1)=O(r)$ for $r\ge1$. Since $\gamma$ is entire, $\log\max_{|t|=r}|\gamma(t)|\le3\,T(2r,\gamma)$.
+\end{proof}
+
+\subsection{The flat length}
+$C$ is not constant on $X$, because otherwise $\pi\nu=\db C=0$. The zeros of $C'$ in $X$ are called \emph{critical points}. They are isolated in $X$, and there are at most countably many. The \emph{order} of a critical point $z_*$ is the order $m\ge2$ of the zero of $C-C(z_*)$ at $z_*$. \emph{Paths} are rectifiable. The \emph{flat length} of a path $\sigma$ in $X$ is
+\[
+\int_\sigma|C'|\,|dz|,
+\]
+the length of $C\circ\sigma$. The following lemma is the place where all scales $r\in(0,\infty)$ are needed.
+
+\begin{lemma}\label{l:flat}
+There is a number $c_0>0$ such that every path in $X$ from a point $z\in X$ to the circle $\{w:|w-z|=\delta(z)/4\}$ has a flat length of at least $c_0$.
+\end{lemma}
+
+\begin{proof}
+If this is false, then there are points $z_k\in X$ and such paths $\sigma_k$ whose flat lengths tend to $0$. Let $x_k\in E$ be a point nearest to $z_k$ and $r_k=\delta(z_k)$. We rescale by $z=x_k+r_kz'$. Let $\nu_k=\nu_{x_k,r_k}$ and $C_k=C_{\nu_k}$. By \eqref{eq:resc} the flat length of a path does not change. Let $\zeta_k$ and $\sigma_k'$ be the images of $z_k$ and $\sigma_k$. Then $0\in\supp\nu_k$ and $|\zeta_k|=1=\dist(\zeta_k,\supp\nu_k)$. For a subsequence, $\nu_k\to\nu'\in\cK$ and $\zeta_k\to\zeta$. By Lemma~\ref{l:comp}, $\dist(\zeta,\supp\nu')=1$ and $C_k'\to C_{\nu'}'$ uniformly on $\overline B(\zeta,\frac13)$. The path $\sigma_k'$ meets every circle $\{|w-\zeta_k|=\varrho\}$, $0<\varrho<\frac14$. So
+\[
+\int_0^{1/4}\min_{|w-\zeta_k|=\varrho}|C_k'(w)|\,d\varrho\le\int_{\sigma_k'}|C_k'|\,|dw|\to0 .
+\]
+In the limit we see that $C_{\nu'}'$ has a zero on every circle $\{|w-\zeta|=\varrho\}$, $0<\varrho<\frac14$. By Lemma~\ref{l:td}(a), applied to $\nu'$, the set $\C\setminus\supp\nu'$ is connected. Hence $C_{\nu'}'\equiv0$, so $C_{\nu'}$ is constant almost everywhere and $\pi\nu'=\db C_{\nu'}=0$. This is a contradiction.
+\end{proof}
+
+\begin{lemma}\label{l:QL}
+Let $Q\subset X$ be compact and $\Lambda\ge0$, and let $Q_\Lambda$ be the set of all points of $X$ that can be joined to $Q$ by a path in $X$ of flat length at most $\Lambda$. Then the closure of $Q_\Lambda$ is a compact subset of $X$. In particular $Q_\Lambda$ contains only finitely many critical points.
+\end{lemma}
+
+\begin{proof}
+Let $\sigma$ be such a path, starting at $z_0\in Q$. Let $z_{i+1}$ be the first point of $\sigma$ after $z_i$ with $|z_{i+1}-z_i|=\delta(z_i)/4$. By Lemma~\ref{l:flat} there are at most $\Lambda/c_0$ such points. In each step $\delta$ changes at most by the factors $\frac34$ and $\frac54$. So the points of $\sigma$ stay in a bounded set, and their distance from $E$ is at least $(\frac34)^{1+\Lambda/c_0}\min_Q\delta$.
+\end{proof}
+
+\subsection{Lifts}
+Let $z_0\in X$, $|\mathbf e|=1$, $0<l\le\infty$ and $\kappa(x)=C(z_0)+\mathbf ex$ for $0\le x<l$; this is a segment or a ray. A \emph{lift} of $\kappa$ from $z_0$ is a continuous map $\ell:[0,l)\to X$ with $\ell(0)=z_0$ and $C\circ\ell=\kappa$. The flat length of the part of $\ell$ between the parameters $x<x'$ is $x'-x$.
+
+\begin{lemma}\label{l:lift}
+\begin{enumerate}
+\item[(a)] There is a lift of $\kappa$ from $z_0$.
+\item[(b)] A lift from $z_0$ that meets no critical point is the only lift from $z_0$.
+\item[(c)] If $C-C(z_0)$ has a zero of order $m$ at $z_0$, then exactly $m$ different lifts start at $z_0$ for small $x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $z_*\in X$ and let $m\ge1$ be the order of the zero of $C-C(z_*)$ at $z_*$. There is a conformal coordinate $\tau$ near $z_*$, $\tau(z_*)=0$, with $C-C(z_*)=\mathbf e\tau^m$. The lifts from $z_*$ are given by $\tau^m=x$ for small $x$, and there are $m$ of them. This proves (c). It also shows that a lift can be started at every point.
+
+(a) Let $\ell$ be a lift from $z_0$ on a maximal interval $[0,l')$ and suppose that $l'<l$. All points of $\ell$ lie in $\{z_0\}_{l'}$. By Lemma~\ref{l:QL} the closure of this set is a compact subset of $X$. So the set of the limit points of $\ell(x)$ for $x\to l'$ is a non-empty connected subset of $X$, and $C=\kappa(l')$ on it. As $C$ is not constant, it is one point $z_*$. Hence $\ell$ extends continuously to $l'$, and by the first remark it can be continued beyond $l'$. This is a contradiction.
+
+(b) Where $C'\ne0$, the map $C$ is a local homeomorphism. So the set of all $x$ up to which another lift from $z_0$ coincides with the given one is open and closed in $[0,l)$.
+\end{proof}
+
+%%SEC4
+\section{Ascending lines and their ends}\label{s:lines}
+
+\subsection{Definitions}
+Fix $\varphi\in\R$. The function
+\[
+p=\re(e^{i\varphi}C)\qquad\text{on }X
+\]
+is called the \emph{height}. For $t=re^{i\varphi}$, $r>0$, we have $|e^{tC}|=e^{rp}$. Let $\Sigma$ be the set of the critical values of $C$, that is, the values at the critical points. It is at most countable. We call $\varphi$ \emph{generic} if
+\[
+\re\bigl(e^{i\varphi}(s-s')\bigr)\ne0\quad\text{and}\quad\im\bigl(e^{i\varphi}(s-s')\bigr)\ne0\qquad\text{for all }s\ne s'\text{ in }\Sigma .
+\]
+This excludes at most countably many values of $\varphi$ modulo $2\pi$. For a generic $\varphi$ different critical values have different heights, and no ray $s+e^{-i\varphi}(0,\infty)$ with $s\in\Sigma$ meets $\Sigma$.
+
+An \emph{ascending line} from $z\in X$ is a lift of the ray $C(z)+e^{-i\varphi}x$, $0\le x<\infty$, that is, a continuous map $\ell:[0,\infty)\to X$ with
+\begin{equation}\label{eq:asc}
+\ell(0)=z,\qquad C(\ell(x))=C(z)+e^{-i\varphi}x .
+\end{equation}
+By Lemma~\ref{l:lift} at least one ascending line starts at every point of $X$. On an ascending line $p(\ell(x))=p(z)+x$, and the part between $\ell(x)$ and $\ell(x')$ has the flat length $|x-x'|$. See Figure~\ref{f:lines}.
+
+\begin{lemma}\label{l:ends}
+\begin{enumerate}
+\item[(a)] Every ascending line $\ell$ has an \emph{end}: the limit $e(\ell)=\lim_{x\to\infty}\ell(x)$ exists in $E\cup\{\infty\}$.
+\item[(b)] Let $D$ be a Jordan domain with $\partial D\cap E=\emptyset$. If $\ell(x_0)\in D$ and $p(\ell(x_0))>\max_{\partial D}p$, then $\ell(x)\in D$ for all $x\ge x_0$, and $e(\ell)\in E\cap D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) As $p(\ell(x))\to\infty$, the line leaves every compact subset of $X$. So the set of the limit points of $\ell(x)$ in $\bC$ for $x\to\infty$ is a connected subset of $E\cup\{\infty\}$. By Lemma~\ref{l:td}(a) it is one point.
+
+(b) $p$ increases along $\ell$, so $\ell$ does not meet $\partial D$ after $x_0$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95,>={Stealth[length=2mm]},line cap=round]
+% a piece of E: product Cantor dust at (#1,#2) with side #3
+\newcommand{\dust}[3]{\foreach \a in {0,1} \foreach \b in {0,1} \foreach \c in {0,1} \foreach \d in {0,1}
+ \fill ({#1+#3*(0.75*\a+0.1875*\c)},{#2+#3*(0.75*\b+0.1875*\d)}) rectangle ++({0.0625*#3},{0.0625*#3});}
+\dust{0}{0}{1.3}\dust{4.6}{2.1}{1.1}\dust{9.6}{0.2}{1.3}
+% critical point with two ascending lines and two valley lines
+\coordinate (s) at (5.0,0.35);
+\draw[thick,->] (s) .. controls (4.0,0.75) and (2.6,1.0) .. (1.30,0.93);
+\draw[thick,->] (s) .. controls (6.6,-0.25) and (8.2,0.1) .. (9.55,0.45);
+\draw[thick,densely dashed] (s) .. controls (5.3,0.9) and (5.35,1.2) .. (5.3,1.6);
+\draw[thick,densely dashed] (s) .. controls (4.7,-0.2) and (4.65,-0.5) .. (4.7,-0.95);
+\fill (s) circle (1.6pt) node[below right=1pt]{$z_*$};
+\node at (3.0,1.25){$\ell_*^1$};\node at (7.4,0.32){$\ell_*^2$};
+\node[left] at (0,1.0){$e(\ell_*^1)$};
+% a line without critical points
+\coordinate (z) at (2.4,2.75);
+\draw[thick,->] (z) .. controls (3.2,3.2) and (3.9,3.0) .. (4.58,2.95);
+\fill (z) circle (1.3pt) node[left]{$z$};\node at (3.4,3.32){$\ell$};
+% a line to infinity
+\coordinate (y) at (7.0,1.9);
+\draw[thick,->] (y) .. controls (8.0,2.5) and (9.3,2.7) .. (10.9,2.8) node[right]{$\infty$};
+\fill (y) circle (1.3pt);
+% trapping domain
+\draw (9.3,0.02)--(9.95,-0.08)--(10.35,0.3)--(10.2,0.78)--(9.55,0.85)--(9.2,0.5)--cycle;
+\node at (9.55,-0.3){$\partial D$};
+\node[right] at (10.95,0.9){$E$};
+\end{tikzpicture}
+\caption{Ascending lines (solid) and their ends. From a critical point $z_*$ of order $2$ start two ascending lines, and the height $p$ decreases along the two dashed lines. If a line enters $D$ and is there higher than $\max_{\partial D}p$, then it cannot leave $D$ again.}
+\label{f:lines}
+\end{figure}
+
+\begin{lemma}\label{l:limlines}
+Let $z_k\to z$ in $X$, and let $\ell_k$ be an ascending line from $z_k$. Then a subsequence of $(\ell_k)$ converges, uniformly on $[0,x_0]$ for every $x_0<\infty$, to an ascending line from $z$.
+\end{lemma}
+
+\begin{proof}
+Let $Q\subset X$ be a compact neighbourhood of $z$ and $x_0<\infty$. For large $k$ the set $\ell_k([0,x_0])$ lies in the closure $V$ of $Q_{x_0}$, which is a compact subset of $X$ by Lemma~\ref{l:QL}. \emph{For every $\eta>0$ there is $\theta>0$ such that every connected set $\Lambda\subset V$ on which $C$ has an oscillation of at most $\theta$ has a diameter of at most $\eta$.} Otherwise there are continua $\Lambda_i\subset V$ with $\diam\Lambda_i\ge\eta$ on which the oscillation of $C$ tends to $0$. A subsequence converges in the Hausdorff metric to a continuum in $V$ of diameter at least $\eta$ on which $C$ is constant. This is impossible, since $C$ is not constant on the connected open set $X$.
+
+If $|x-x'|\le\theta$, then $C$ has an oscillation of at most $\theta$ on the part of $\ell_k$ between $x$ and $x'$. So $|\ell_k(x)-\ell_k(x')|\le\eta$, and the maps $\ell_k$ are equicontinuous on $[0,x_0]$. By the Arzel\`a--Ascoli theorem and a diagonal argument a subsequence converges as stated, and \eqref{eq:asc} is preserved in the limit.
+\end{proof}
+
+\begin{lemma}\label{l:struct}
+Let $\varphi$ be generic.
+\begin{enumerate}
+\item[(a)] If $z_*$ is a critical point of order $m$, then exactly $m$ ascending lines start at $z_*$. They meet no critical point for $x>0$.
+\item[(b)] An ascending line meets at most one critical point. If one ascending line from $z$ meets no critical point, then it is the only ascending line from $z$. Otherwise all ascending lines from $z$ coincide up to a critical point $z_*$ and continue as one of the $m$ ascending lines from $z_*$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+After a critical point $z_*$ the values of $C$ on an ascending line lie in $C(z_*)+e^{-i\varphi}(0,\infty)$. This ray does not meet $\Sigma$, so no further critical point is met. Now everything follows from Lemma~\ref{l:lift}(b), (c).
+\end{proof}
+
+Lemmas~\ref{l:ends} and \ref{l:limlines} are true for every $\varphi$, generic or not. The same holds for the next two lemmas.
+
+\subsection{The height is unbounded near every point of \texorpdfstring{$E$}{E}}
+
+\begin{lemma}\label{l:unb}
+Let $D$ be a Jordan domain with $\partial D\cap E=\emptyset\ne D\cap E$. Then $\sup_{D\setminus E}p=\infty$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $p$ is bounded above on $D\setminus E$. Let $z_k\in D\setminus E$ be any sequence that tends to a point of $E\cap D$, and let $\ell_k$ be an ascending line from $z_k$. As $p\to\infty$ on $\ell_k$, this line leaves $D$. Its part up to the first point on $\partial D$ has a flat length of at most $\Lambda_k=\max_{\partial D}p-p(z_k)$. So $z_k\in(\partial D)_{\Lambda_k}$. If the numbers $\Lambda_k$ were bounded for a subsequence, then these $z_k$ would stay in a compact subset of $X$ by Lemma~\ref{l:QL}. This is not the case, so $p(z_k)\to-\infty$.
+
+Therefore the function $F$ with $F=\exp(e^{i\varphi}C)$ on $D\setminus E$ and $F=0$ on $D\cap E$ is continuous on $D$, and it is holomorphic on the set where $F\ne0$. By Rad\'o's theorem \cite[Theorem~12.14]{Ru} $F$ is holomorphic in $D$. As $F\not\equiv0$, its zero set $E\cap D$ is discrete. Since this set is also compact, it is finite. But $\nu(E\cap D)>0$, and $\nu$ has no atoms by \eqref{eq:AD}. This is a contradiction.
+\end{proof}
+
+\subsection{Two different ends above a high level}
+
+\begin{lemma}\label{l:two}
+Fix $\varphi$. There are $\rho_0,a_0>0$ such that for every $z\in X$ there are Jordan domains $D_1,D_2$ with disjoint closures in $B(z,\rho_0\delta(z))$ and with $\partial D_i\cap E=\emptyset$, points $z_i\in D_i\setminus E$ with $p(z_i)>\max_{\partial D_i}p$, and a path $\sigma$ in $X\cap B(z,\rho_0\delta(z))$ from $z_1$ to $z_2$ on which $p\ge p(z)-a_0$.
+\end{lemma}
+
+\begin{proof}
+If this is true for $z$ with some numbers $\rho_0,a_0$, then it is true for $z$ with all larger numbers. So, if the lemma is false, then for every $k$ there is a point $z_k\in X$ for which the statement fails with $\rho_0=a_0=k$. We rescale as in the proof of Lemma~\ref{l:flat}, with $x_k$, $r_k=\delta(z_k)$, $\nu_k=\nu_{x_k,r_k}$ and $\zeta_k$. For a subsequence $\nu_k\to\nu'\in\cK$ and $\zeta_k\to\zeta\notin E'=\supp\nu'$. Let $p_k=\re(e^{i\varphi}C_{\nu_k})$ and $p'=\re(e^{i\varphi}C_{\nu'})$. By \eqref{eq:resc} the function $p_k$ differs from $z'\mapsto p(x_k+r_kz')$ by a constant.
+
+We choose two points of $E'$. By Lemma~\ref{l:td}(b) there are Jordan domains $D_1,D_2$ with disjoint closures that contain these points, such that $\partial D_i\cap E'=\emptyset$. By Lemma~\ref{l:unb}, applied to $\nu'$, there are points $z_i\in D_i\setminus E'$ with $p'(z_i)>\max_{\partial D_i}p'$. As $\C\setminus E'$ is connected, there is a path $\sigma$ in $\C\setminus E'$ from $z_1$ to $z_2$. By Lemma~\ref{l:comp} the compact set $\partial D_1\cup\partial D_2\cup\sigma$ does not meet $\supp\nu_k$ for large $k$, and $p_k-p_k(\zeta_k)\to p'-p'(\zeta)$ uniformly on this set. So for all large $k$ the objects $D_i,z_i,\sigma$ have the required properties with respect to $\nu_k$ and the point $\zeta_k$, with a number $\rho_0$ that does not depend on $k$ and with $a_0=1+\max_\sigma|p'-p'(\zeta)|$. We go back to the original scale and obtain a contradiction for $k>\max(\rho_0,a_0)$.
+\end{proof}
+
+%%SEC5
+\section{The curve \texorpdfstring{$b$}{b} and the highest pass}\label{s:pass}
+
+In this section and in the next one $\varphi$ is a fixed generic direction.
+
+\subsection{The curve}\label{ss:curve}
+$E$ is purely unrectifiable and has $\sigma$-finite length. By Besicovitch's projection theorem \cite[Theorem~18.1]{Ma}, for almost every unit vector $\eta$ the set $\{\ang{\eta,z}:z\in E\}$ has length $0$. So for almost every $\eta$ almost all lines $\{\ang{\eta,z}=a\}$ miss $E$. We choose, in this order:
+\begin{enumerate}
+\item[(1)] an open parallelogram $\tP$ with $\tP\cap E\ne\emptyset$ whose four sides lie on lines that miss $E$; we put
+\[
+\tM=\max_{\partial\tP}p;
+\]
+\item[(2)] the numbers $\rho_0,a_0$ of Lemma~\ref{l:two}, and a point $z\in\tP\setminus E$ with $p(z)>\tM+a_0$ and with $\delta(z)$ so small that $B(z,\rho_0\delta(z))\subset\tP$; there are such points by Lemma~\ref{l:unb}, applied to small Jordan domains around a point of $E\cap\tP$;
+\item[(3)] for this $z$ the domains $D_1,D_2$, the points $z_1,z_2$ and the path $\sigma$ of Lemma~\ref{l:two}; so $\sigma\subset\tP\setminus E$ and
+\begin{equation}\label{eq:sigma}
+\min_\sigma p>\tM;
+\end{equation}
+\item[(4)] an ascending line $\ell_i$ from $z_i$ for $i=1,2$; by Lemma~\ref{l:ends}(b) its end $e_i$ lies in $E\cap D_i$, so $e_1\ne e_2$ and $e_1,e_2\in E\cap\tP$;
+\item[(5)] a unit vector $\eta$ and a number $a$ with $\ang{\eta,e_2}<a<\ang{\eta,e_1}$ such that the line $\{\ang{\eta,z}=a\}$ misses $E$.
+\end{enumerate}
+Let
+\[
+H=\{z:\ang{\eta,z}>a\},\qquad P=\tP\cap H,\qquad b=\partial P,
+\]
+where $b$ is positively oriented; see Figure~\ref{f:curve}. The half-plane $H$ is chosen \emph{after} $\tP$ and after the ends $e_1,e_2$. $P$ is a convex polygon with $e_1\in P$, $e_2\notin\overline P$ and $\partial P\cap E=\emptyset$. Let $\om:E\cup\{\infty\}\to\{0,1\}$ be equal to $1$ on $E\cap P$ and to $0$ elsewhere. This function is locally constant, and for $e\in E$ the number $\om(e)$ is the winding number of $b$ about $e$. Since $E$ does not meet $\partial H$,
+\begin{equation}\label{eq:omH}
+\text{for }e\in E\cap\tP:\quad \om(e)=1\iff\ang{\eta,e}>a,\qquad\om(e)=0\iff\ang{\eta,e}<a .
+\end{equation}
+\begin{equation}\label{eq:stay}
+\begin{minipage}{0.86\textwidth}
+\emph{If $z\in X\cap\tP$ and $p(z)>\tM$, then every ascending line from $z$ stays in $\tP$, and its end lies in $E\cap\tP$.}
+\end{minipage}
+\end{equation}
+Indeed, $p$ increases along the line, so it does not meet $\partial\tP$; and $\tP$ is bounded and $E\cap\partial\tP=\emptyset$.
+
+\subsection{Critical points at which \texorpdfstring{$b$}{b} gets stuck}
+Let $\cZ$ be the set of all critical points $z_*$ with $p(z_*)>\tM$ such that $\om$ takes both values $0$ and $1$ at the ends of the ascending lines from $z_*$. Here an end may be $\infty$, and $\om(\infty)=0$.
+
+\begin{lemma}\label{l:Z}
+\begin{enumerate}
+\item[(a)] $\cZ$ is finite.
+\item[(b)] If $z_*\in\cZ$, then $z_*\in\tP$, and the ends of all ascending lines from $z_*$ lie in $E\cap\tP$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $z_*\in\cZ$. Two of the ascending lines from $z_*$, together with their ends, form a connected set that contains a point of $E\cap P$ and a point of $(E\setminus P)\cup\{\infty\}$. So one of these lines meets $b=\partial P$ in a point $q$. The part of the line between $z_*$ and $q$ has the flat length $p(q)-p(z_*)\le\Lambda:=\max_bp-\tM$. So $\cZ\subset b_\Lambda$, and this set contains only finitely many critical points by Lemma~\ref{l:QL}.
+
+(b) One of the lines from $z_*$ has its end in $E\cap P\subset\tP$, and on this line $p\ge p(z_*)>\tM$. So it does not meet $\partial\tP$, and $z_*\in\tP$. Now use \eqref{eq:stay}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.92,>={Stealth[length=2mm]},line cap=round]
+\newcommand{\dustb}[3]{\foreach \a in {0,1} \foreach \b in {0,1} \foreach \c in {0,1} \foreach \d in {0,1}
+ \fill ({#1+#3*(0.75*\a+0.1875*\c)},{#2+#3*(0.75*\b+0.1875*\d)}) rectangle ++({0.0625*#3},{0.0625*#3});}
+\dustb{1.5}{0.9}{1.0}\dustb{7.4}{1.0}{1.0}\dustb{7.0}{3.1}{0.8}\dustb{2.3}{3.0}{0.9}\dustb{-1.6}{2.2}{0.9}\dustb{10.8}{0.9}{0.9}
+% parallelogram
+\coordinate (A) at (0,0);\coordinate (B) at (9.2,0.2);\coordinate (Cc) at (10.1,4.7);\coordinate (Dd) at (0.9,4.5);
+\draw (A)--(B)--(Cc)--(Dd)--cycle;
+% line dH: x = 5 + 0.2*(y-2.3)
+\coordinate (h1) at (4.54,0.0989);\coordinate (h2) at (5.458,4.5991);
+\draw[dashed] (4.35,-0.85)--(5.62,5.45);
+\draw[line width=1.5pt] (h1)--(B)--(Cc)--(h2)--cycle;
+\node[right] at (4.35,-0.75){$\partial H$};
+\draw[->] (5.55,5.1)--(6.45,4.92) node[right]{$\eta$};
+\node at (8.75,3.9){$P$};\node at (1.35,4.15){$\tP$};\node[above] at (7.6,4.65){$b$};
+% critical point and lines
+\coordinate (s) at (4.75,2.15);
+\draw[thick,->] (s) .. controls (5.8,2.35) and (6.6,1.9) .. (7.42,1.72);
+\draw[thick,->] (s) .. controls (3.9,2.0) and (3.2,1.75) .. (2.53,1.70);
+\draw[thick,densely dashed] (s) .. controls (4.75,2.8) and (4.9,3.3) .. (5.0,3.9);
+\draw[thick,densely dashed] (s) .. controls (4.8,1.5) and (4.65,1.1) .. (4.6,0.6);
+\fill (s) circle (1.8pt);\node[above left=0pt] at (s){$\zeta_1$};
+\node at (6.45,2.45){$\om=1$};\node at (3.2,2.35){$\om=0$};
+\node[right] at (8.45,1.5){$e_1^1$};\node[left] at (1.5,1.5){$e_1^2$};
+\end{tikzpicture}
+\caption{The curve $b=\partial P$, $P=\tP\cap H$ (bold). The height $p$ is at most $\tM$ on $\partial\tP$. At a critical point $\zeta_1\in\cZ$ one ascending line ends on the side $\ang{\eta,z}>a$ of $\partial H$, and another one ends on the other side. The curve $b$ can be pushed down along the dashed lines, but not across $\zeta_1$.}
+\label{f:curve}
+\end{figure}
+
+For $s>\tM$ let $X_s=\{z\in X\cap\tP:p(z)\ge s\}$.
+
+\begin{lemma}\label{l:omt}
+Let $s>\tM$ and $W\subset X_s$, and suppose that no ascending line from a point of $W$ meets $\cZ$. Then for $z\in W$ the function $\om$ has the same value at the ends of all ascending lines from $z$. We call it $\tom(z)$. The function $\tom$ is locally constant on $W$.
+\end{lemma}
+
+\begin{proof}
+Let $z\in W$. If there is more than one ascending line from $z$, then by Lemma~\ref{l:struct}(b) these lines meet a critical point $z_*$, and their ends are the ends of the ascending lines from $z_*$. We have $p(z_*)\ge p(z)>\tM$ and $z_*\notin\cZ$, so $\om$ is constant on these ends.
+
+Now let $z_k\to z$ in $W$. It is enough to show that every subsequence has a further subsequence with $\tom(z_k)=\tom(z)$. Let $\ell_k$ be an ascending line from $z_k$. By Lemma~\ref{l:limlines} a subsequence converges to an ascending line $\ell$ from $z$. Its end $e=e(\ell)$ lies in $E\cap\tP$ by \eqref{eq:stay}, and $\om(e)=\tom(z)$. By Lemma~\ref{l:td}(b) there is a Jordan domain $D$ with $e\in D$ and $\partial D\cap E=\emptyset$ such that $\om$ is constant on $E\cap D$. As $\ell(x)\to e$ and $p(\ell(x))\to\infty$, there is $x_0$ with $\ell(x_0)\in D$ and $p(\ell(x_0))>\max_{\partial D}p$. For large $k$ the same is true for $\ell_k(x_0)$. By Lemma~\ref{l:ends}(b), $e(\ell_k)\in E\cap D$, so $\tom(z_k)=\om(e(\ell_k))=\om(e)=\tom(z)$.
+\end{proof}
+
+\begin{lemma}\label{l:Zne}
+$\cZ$ is not empty.
+\end{lemma}
+
+\begin{proof}
+Suppose that $\cZ=\emptyset$. Let $s=\min_\sigma p$. Then $s>\tM$ by \eqref{eq:sigma}, and $\sigma\subset X_s$. By Lemma~\ref{l:omt} with $W=X_s$ the function $\tom$ is locally constant on $X_s$, so it is constant on the connected set $\sigma$. But $\tom(z_1)=\om(e_1)=1$ and $\tom(z_2)=\om(e_2)=0$.
+\end{proof}
+
+By Lemmas~\ref{l:Z} and \ref{l:Zne} the number
+\[
+M_0=\max_{\cZ}p\ >\ \tM
+\]
+exists. Let $\zeta_1,\dots,\zeta_q$ be all points of $\cZ$ of the height $M_0$. As $\varphi$ is generic, $C$ has the same value $w_0$ at these points, and $\re(e^{i\varphi}w_0)=M_0$. Let $m_j\ge2$ be the order of $\zeta_j$. Let $\ell_j^1,\dots,\ell_j^{m_j}$ be the ascending lines from $\zeta_j$ in the positive cyclic order in which they leave $\zeta_j$, and let $e_j^i=e(\ell_j^i)\in E\cap\tP$ be their ends. The index $i$ is taken modulo $m_j$.
+
+%%SEC6
+\section{Pushing \texorpdfstring{$b$}{b} down}\label{s:push}
+
+\subsection{Coordinates at the highest pass}
+There are neighbourhoods $U_j\subset\tP$ of the points $\zeta_j$, whose closures are disjoint and do not meet $E$, and conformal coordinates $\tau$ on $U_j$ with $\tau(\zeta_j)=0$ and $\tau(U_j)=\{|\tau|^{m_j}<2\eps\}$, such that
+\begin{equation}\label{eq:tau}
+C-w_0=e^{-i\varphi}\tau^{m_j},\qquad p=M_0+\re\tau^{m_j}\qquad\text{on }U_j .
+\end{equation}
+The coordinate is determined up to a factor $e^{2\pi il/m_j}$. We choose it so that $\ell_j^1$ begins on the ray $\tau>0$. Let $z_j(\tau)$ be the point of $U_j$ with the coordinate $\tau$. We take $\eps\in(0,\frac12)$ so small that all this is possible, and that for
+\begin{equation}\label{eq:s}
+s=M_0-\eps+\eps^2
+\end{equation}
+we have $s>\tM$ and $\zeta_1,\dots,\zeta_q$ are the only points of $\cZ$ of a height at least $s$.
+
+Let $N_j=\{|\tau|^{m_j}<\eps\}\subset U_j$ and $\vartheta_j=e^{2\pi i/m_j}$. For $0\le x<2\eps$ the ascending lines and the \emph{valley lines} $v_j^i$ between them are
+\begin{equation}\label{eq:hv}
+\ell_j^i(x)=z_j\bigl(x^{1/m_j}\vartheta_j^{\,i-1}\bigr),\qquad v_j^i(x)=z_j\bigl(x^{1/m_j}\vartheta_j^{\,i-1}e^{\pi i/m_j}\bigr).
+\end{equation}
+On $\ell_j^i$ we have $C=w_0+e^{-i\varphi}x$ and $p=M_0+x$. On $v_j^i$ we have $C=w_0-e^{-i\varphi}x$ and $p=M_0-x$.
+
+\subsection{The set \texorpdfstring{$Y$}{Y}}
+Let $W=X_s\setminus\bigcup_jN_j$ and $Y=(E\cap\tP)\cup W$.
+
+\begin{lemma}\label{l:Y}
+No ascending line from a point of $W$ meets $\cZ$. The set $Y$ is compact. Let $\tom$ be the function of Lemma~\ref{l:omt} on $W$, and let $\tom=\om$ on $E\cap\tP$. Then $\tom$ is locally constant on $Y$.
+\end{lemma}
+
+\begin{proof}
+Suppose that an ascending line $\ell$ from $z\in W$ meets $\cZ$. All points of $\ell$ have a height of at least $s$, so $\ell(x_1)=\zeta_j$ for some $j$ and some $x_1$. Here $x_1=M_0-p(z)\le M_0-s<\eps$. The path $x\mapsto\ell(x_1-x)$, $0\le x\le x_1$, starts at $\zeta_j$, and $C=w_0-e^{-i\varphi}x$ on it. So $\tau^{m_j}=-x$ as long as it stays in $U_j$. As $x<\eps$, it does not leave $N_j$. Hence $z\in N_j$, a contradiction.
+
+Let $y_k\in Y$ and $y_k\to y$. If $y\in E$, then $y\in E\cap\tP$, because $y$ lies in the closure of $\tP$ and $E\cap\partial\tP=\emptyset$. If $y\in X$, then $y_k\in W$ for large $k$. So $p(y)\ge s>\tM$, hence $y\notin\partial\tP$ and $y\in X_s$. As $N_j$ is open, $y\notin N_j$. So $y\in W$, and $Y$ is compact.
+
+The set $W$ is relatively open in $Y$, and $\tom$ is locally constant on $W$ by Lemma~\ref{l:omt}. Let $e\in E\cap\tP$. By Lemma~\ref{l:td}(b) there is a Jordan domain $D$ with $e\in D$, $\overline D\subset\tP$ and $\partial D\cap E=\emptyset$ such that $\om$ is constant on $E\cap D$. Let $z\in D\cap W$ and let $\ell$ be an ascending line from $z$. If $\ell$ leaves $D$, then its part up to $\partial D$ has a flat length of at most $\Lambda=\max_{\partial D}p-s$, so $z\in(\partial D)_\Lambda$. The closure of $(\partial D)_\Lambda$ is a compact subset of $X$, so it does not contain $e$. Hence, if $z\in W$ is close to $e$, then $\ell$ stays in $D$, its end lies in $E\cap D$, and $\tom(z)=\om(e)$. So $\tom$ is constant on $Y$ near $e$.
+\end{proof}
+
+\subsection{The cycle \texorpdfstring{$b'$}{b'}}\label{ss:bprime}
+By Lemma~\ref{l:Y} the sets $Y_1=\{\tom=1\}$ and $Y_0=\{\tom=0\}$ are compact and disjoint, and $Y=Y_0\cup Y_1$. So $Y_1$ is a compact subset of the open set $\tP\setminus Y_0$. Hence there is a cycle $b'$, a finite sum of closed polygons in $\tP\setminus Y$, that has the winding number $1$ about every point of $Y_1$ and the winding number $0$ about every point outside $\tP\setminus Y_0$; see \cite[Theorem~13.5]{Ru}. In particular, for every $e\in E$ the winding number of $b'$ about $e$ is $\om(e)$, as for $b$. So the winding number of $b-b'$ about every point of $\C\setminus X=E$ is $0$, and by Cauchy's theorem
+\begin{equation}\label{eq:bb}
+\int_bG\,dz=\int_{b'}G\,dz\qquad\text{for every holomorphic function $G$ on $X$.}
+\end{equation}
+Since $b'$ does not meet $Y\supset X_s\setminus\bigcup_jN_j$, it lies in the set
+\begin{equation}\label{eq:where}
+\{z\in X:p(z)<s\}\cup\bigcup_jN_j .
+\end{equation}
+
+\subsection{Windows, and the integers \texorpdfstring{$n_j^i$}{n}}
+On $\partial N_j$ we write $\tau^{m_j}=\eps e^{i\vartheta}$. There $p<s$ if and only if $\cos\vartheta<-1+\eps$. So the set $\{p<s\}\cap\partial N_j$ consists of $m_j$ open arcs, the \emph{windows}. The $i$-th window contains the point $v_j^i(\eps)$. The rest of $\partial N_j$ lies in $W\subset Y$ and is not met by $b'$. After a small perturbation inside $\tP\setminus Y$, which does not change the winding numbers about the points of $Y$, the cycle $b'$ meets $\partial N_j$ only at finitely many points, and transversally. Let
+\[
+n_j^i=\text{(number of times $b'$ leaves $N_j$ through the $i$-th window)}-\text{(number of times it enters through it)}.
+\]
+
+\begin{lemma}\label{l:n}
+$n_j^i=\om(e_j^{i+1})-\om(e_j^i)$. In particular $n_j^i\in\{-1,0,1\}$, and $\sum_{i=1}^{m_j}n_j^i=0$ for every $j$.
+\end{lemma}
+
+\begin{proof}
+The point $h_j^i=\ell_j^i(\eps)$ lies on $\partial N_j$ and has the height $M_0+\eps$. So it lies in $W$. The ascending line from $h_j^i$ is a part of $\ell_j^i$, hence $\tom(h_j^i)=\om(e_j^i)$, and this is the winding number of $b'$ about $h_j^i$. We go along $\partial N_j$ counterclockwise from $h_j^i$ to $h_j^{i+1}$. On this way we meet $b'$ only in the $i$-th window. At a point where $b'$ leaves $N_j$ we cross $b'$ from its right side to its left side, and the winding number increases by $1$. At a point where $b'$ enters $N_j$ it decreases by $1$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0,>={Stealth[length=2mm]},line cap=round]
+\def\R{1.75}
+\draw (0,0) circle (\R);
+\foreach \k in {60,180,300}{\draw[line width=2.4pt,gray!65] (\k-14:\R) arc (\k-14:\k+14:\R);
+ \draw[thick,densely dashed] (0,0)--(\k:\R);}
+\foreach \k in {0,120,240}{\draw[thick,->] (0,0)--(\k:3.0);\fill (\k:\R) circle (1.5pt);}
+\fill (0,0) circle (1.8pt);\node at (0.02,-0.62){$\zeta_j$};
+\node[right] at (0:3.0){$e_j^1$, $\om=1$};\node[above left] at (120:2.9){$e_j^2$, $\om=0$};\node[below left] at (240:2.9){$e_j^3$, $\om=0$};
+\node at (0.62,0.55){$v_j^1$};\node at (-0.95,0.22){$v_j^2$};\node at (0.62,-0.6){$v_j^3$};
+\node at (2.25,0.22){$\ell_j^1$};\node[below right=-1pt] at (0:\R){$h_j^1$};
+\draw[line width=1.1pt,blue!70!black,->] (1.75,2.85) .. controls (1.15,2.1) and (0.98,1.75) .. (0.93,1.45)
+ .. controls (0.75,0.6) and (0.75,-0.6) .. (0.88,-1.42) .. controls (0.95,-1.8) and (1.2,-2.2) .. (1.75,-2.85);
+\node[blue!70!black,right] at (1.7,2.7){$b'$};\node at (-1.65,-1.35){$N_j$};
+\node[right] at (56:2.25){$n_j^1=-1$};\node[left] at (-2.0,0){$n_j^2=0$};\node[right] at (-56:2.25){$n_j^3=1$};
+\end{tikzpicture}
+\caption{A critical point $\zeta_j$ of order $m_j=3$ in the coordinate $\tau$, with $\om(e_j^1)=1$ and $\om(e_j^2)=\om(e_j^3)=0$. Solid: the ascending lines $\ell_j^i$. Dashed: the valley lines $v_j^i$. Grey: the windows, the only places where the cycle $b'$ can cross $\partial N_j$.}
+\label{f:windows}
+\end{figure}
+
+\subsection{The main term}
+Let $F$ be a holomorphic function on $X$; we shall use $F=z$ and $F=g$. Put
+\begin{equation}\label{eq:RF}
+R^F(x)=\sum_{j=1}^q\sum_{i=1}^{m_j}n_j^i\,F(v_j^i(x)),\qquad 0\le x<2\eps .
+\end{equation}
+
+\begin{lemma}\label{l:A}
+For $t=re^{i\varphi}$ and $r\to\infty$ we have
+\[
+\int_be^{tC}dF=e^{tw_0}\int_0^\eps e^{-rx}\,dR^F(x)+O(e^{sr}),\qquad |e^{tw_0}|=e^{M_0r}.
+\]
+In particular $\int_be^{tC}dF=O(e^{M_0r})$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:bb} we may replace $b$ by $b'$. The part of $b'$ outside $\bigcup_jN_j$ is a compact subset of $\{p<s\}$ by \eqref{eq:where}. It contributes $O(e^{sr})$. The part of $b'$ in $N_j$ consists of finitely many arcs and, possibly, closed curves. The closed curves contribute $0$, since $N_j$ is simply connected. Consider an arc that enters $N_j$ through the $i$-th window and leaves it through the $i'$-th window. We may replace it by the following path in $\overline{N_j}$: inside the $i$-th window to the point $v_j^i(\eps)$, along the valley line $v_j^i$ up to $\zeta_j$, along $v_j^{i'}$ down to $v_j^{i'}(\eps)$, and inside the $i'$-th window to the end point. The parts in the windows contribute $O(e^{sr})$. On $v_j^i$ we have $tC=tw_0-rx$. So with
+\[
+J_j^i=\int_0^\eps e^{t(w_0-e^{-i\varphi}x)}\,dF(v_j^i(x))=e^{tw_0}\int_0^\eps e^{-rx}\,dF(v_j^i(x))
+\]
+the arc contributes $-J_j^i+J_j^{i'}+O(e^{sr})$. The sum over all arcs is $\sum_in_j^iJ_j^i+O(e^{sr})$ by the definition of $n_j^i$. We add these terms for $j=1,\dots,q$.
+\end{proof}
+
+%%SEC7
+\section{The main term does not vanish, and \texorpdfstring{$\gamma$}{gamma} is a polynomial}\label{s:poly}
+
+\subsection{From the valley lines to the ascending lines}\label{ss:turn}
+Besides $R^F$ we consider the corresponding sum over the ascending lines,
+\begin{equation}\label{eq:Rplus}
+R_+^F(x)=\sum_{j=1}^q\sum_{i=1}^{m_j}n_j^i\,F(\ell_j^i(x)),\qquad0\le x<\infty .
+\end{equation}
+Let $m$ be a common multiple of $m_1,\dots,m_q$, and for small complex $y$ let
+\[
+\cR^F(y)=\sum_{j=1}^q\sum_{i=1}^{m_j}n_j^i\,F\bigl(z_j(y^{m/m_j}\vartheta_j^{\,i-1})\bigr).
+\]
+This function is holomorphic near $y=0$. By \eqref{eq:hv} we have for small $x\ge0$
+\begin{equation}\label{eq:turn}
+R_+^F(x)=\cR^F(x^{1/m}),\qquad R^F(x)=\cR^F(e^{\pi i/m}x^{1/m}).
+\end{equation}
+By \eqref{eq:tau} the value of $C$ at $z_j(y^{m/m_j}\vartheta_j^{\,i-1})$ is $w_0+e^{-i\varphi}y^m$ for all $i$ and $j$. So \eqref{eq:turn} describes a half turn of $w=C(z)$ around $w_0$. We see that $R^F$ vanishes identically near $0$ if and only if $\cR^F\equiv0$, and this is the case if and only if $R_+^F$ vanishes identically near $0$. Moreover, $\sum_in_j^i=0$ gives
+\begin{equation}\label{eq:R0}
+R^F(0)=R_+^F(0)=\cR^F(0)=0 .
+\end{equation}
+
+\subsection{The decisive step: the value at infinity}
+By Lemma~\ref{l:struct}(a) the ascending lines $\ell_j^i$ contain no critical points for $x>0$. So $\ell_j^i(x)=f_j^i(w_0+e^{-i\varphi}x)$ with a holomorphic branch $f_j^i$ of $C^{-1}$ in a neighbourhood of the ray $w_0+e^{-i\varphi}(0,\infty)$, and $R_+^F$ is real-analytic on $(0,\infty)$.
+
+\begin{proposition}\label{p:sign}
+We have
+\begin{equation}\label{eq:sign}
+\lim_{x\to\infty}R_+^z(x)=\sum_{j=1}^q\sum_{i=1}^{m_j}n_j^ie_j^i,\qquad\Bigl\langle\eta,\sum_{j=1}^q\sum_{i=1}^{m_j}n_j^ie_j^i\Bigr\rangle<0 .
+\end{equation}
+In particular $R_+^z$ does not vanish identically near $0$, and neither does $R^z$.
+\end{proposition}
+
+\begin{proof}
+The first formula is the definition of the ends. Since $\sum_in_j^i=0$, Lemma~\ref{l:n} gives
+\[
+\Bigl\langle\eta,\sum_{j,i}n_j^ie_j^i\Bigr\rangle=\sum_{j,i}\bigl(\om(e_j^{i+1})-\om(e_j^i)\bigr)\bigl(\ang{\eta,e_j^i}-a\bigr).
+\]
+If $n_j^i=-1$, then $\om(e_j^i)=1$, and $\ang{\eta,e_j^i}-a>0$ by \eqref{eq:omH}. If $n_j^i=1$, then $\om(e_j^i)=0$, and $\ang{\eta,e_j^i}-a<0$. So \emph{every term with $n_j^i\ne0$ is negative}. There are such terms: $\zeta_j\in\cZ$ means that $\om$ is not constant on $e_j^1,\dots,e_j^{m_j}$. This proves \eqref{eq:sign}. If $R_+^z$ vanished near $0$, it would vanish on $(0,\infty)$, because it is real-analytic there, and its limit would be $0$. The statement on $R^z$ follows from Section~\ref{ss:turn}.
+\end{proof}
+
+\begin{remark}
+The sign in \eqref{eq:sign} is the reason for the choice of $b$. It does not depend on the number or the orders of the critical points $\zeta_j$. For a general closed curve $b$ the relation \eqref{eq:omH} fails, and terms of both signs can occur. The direction of the half turn in \eqref{eq:turn} plays no role: with the other direction $n_j^i$ would be multiplied by $\ang{\eta,e_j^{i+1}}-a$, and all terms would be positive.
+\end{remark}
+
+\subsection{Polynomial growth of \texorpdfstring{$\gamma$}{gamma}}
+
+\begin{lemma}\label{l:ray}
+For every generic $\varphi$ there is a number $\kappa=\kappa(\varphi)$ with $\gamma(re^{i\varphi})=O(r^\kappa)$ for $r\to\infty$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:turn} and \eqref{eq:R0} we have $R^z(x)=\sum_{l\ge1}a_lx^{l/m}$ for small $x$. By Proposition~\ref{p:sign} not all $a_l$ are $0$. Let $a_{l_0}$ be the first coefficient that is not $0$, and let $\kappa=l_0/m$. By Watson's lemma
+\[
+\int_0^\eps e^{-rx}\,dR^z(x)=a_{l_0}\Gamma(1+\kappa)\,r^{-\kappa}(1+o(1)).
+\]
+Since $s<M_0$, Lemma~\ref{l:A} shows that $|D_b(re^{i\varphi})|=(c+o(1))\,r^{-\kappa}e^{M_0r}$ with $c>0$, and that $N_b(re^{i\varphi})=O(e^{M_0r})$. By \eqref{eq:law}, $|\gamma|=|N_b|/|D_b|$ on the ray for large $r$.
+\end{proof}
+
+\begin{proposition}\label{p:poly}
+$\gamma$ is a polynomial.
+\end{proposition}
+
+\begin{proof}
+Choose five generic directions such that the corresponding rays divide the plane into sectors with openings smaller than $\pi$. By Lemma~\ref{l:ray} there is a number $\kappa_0\ge0$ with $|\gamma(t)|\le A'(1+|t|)^{\kappa_0}$ on these rays. Let $S$ be one of the sectors and $e^{i\beta}$ the direction of its bisector. In $S$ we have $\re(te^{-i\beta})>0$, so $|1+te^{-i\beta}|\ge\frac12(1+|t|)$. The function $\gamma(t)(1+te^{-i\beta})^{-\kappa_0}$ is bounded on $\partial S$ and, by Lemma~\ref{l:type}, of exponential type in $S$. By the Phragm\'en--Lindel\"of theorem it is bounded in $S$. Hence $\gamma$ grows at most polynomially in $\C$.
+\end{proof}
+
+%%SEC8
+\section{\texorpdfstring{$\gamma$}{gamma} is not a polynomial}\label{s:end}
+
+\subsection{A property of almost all directions}
+
+\begin{lemma}\label{l:fub}
+For almost every $\varphi\in\R$ the following is true: $\varphi$ is generic, and for every critical point $\zeta$ and every ascending line $\ell$ from $\zeta$ with a finite end
+\begin{equation}\label{eq:fub}
+\int_0^\infty|\ell'(x)|^2\,x\,dx<\infty .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a critical point $\zeta$ of order $m$ and a conformal coordinate $\tau$ near $\zeta$ with $C-C(\zeta)=\tau^m$. The ascending lines from $\zeta$ for the direction $\varphi$ begin on the $m$ rays $\arg\tau=\theta$ with $e^{im\theta}=e^{-i\varphi}$. So all ascending lines from $\zeta$, for all generic directions, form a family $\ell_\theta$, $\theta\in\Theta$, where $[0,2\pi)\setminus\Theta$ is countable, and
+\[
+C(\ell_\theta(x))=C(\zeta)+e^{im\theta}x\qquad(x\ge0).
+\]
+As $\ell_\theta$ contains no critical point for $x>0$, the map $\Psi(x,\theta)=\ell_\theta(x)$ extends to a real-analytic map in a neighbourhood of every point of $(0,\infty)\times\Theta$. It has the form $\Psi=f(w)$ with $w=C(\zeta)+e^{im\theta}x$ and a branch $f$ of $C^{-1}$. So its Jacobian is
+\[
+|f'(w)|^2\,mx=m\,|\ell_\theta'(x)|^2\,x .
+\]
+\emph{$\Psi$ is injective on $(0,\infty)\times\Theta$.} Let $\ell_\theta(x)=\ell_{\theta'}(x')$. The values of $C$ show that $x=x'$ and $e^{im\theta}=e^{im\theta'}$. The two lines, run backwards from the common point, are lifts of the same segment without critical points before the end point $\zeta$. By Lemma~\ref{l:lift}(b) they coincide, so $\theta=\theta'$.
+
+For $N\in\N$ let $\Theta_N$ be the set of all $\theta\in\Theta$ with $|\ell_\theta(x)|\le N$ for all $x\ge0$. This set is measurable, since it is enough to consider rational $x$. By the area formula
+\[
+\int_{\Theta_N}\int_0^\infty m\,|\ell_\theta'(x)|^2\,x\,dx\,d\theta=\bigl|\Psi((0,\infty)\times\Theta_N)\bigr|\le\pi N^2 .
+\]
+So \eqref{eq:fub} holds for almost every $\theta\in\Theta_N$. A line with a finite end is bounded. We take the union of the exceptional sets for all $N\in\N$ and for the countably many critical points $\zeta$, and note that $\theta\mapsto-m\theta$ maps null sets to null sets.
+\end{proof}
+
+\subsection{A differential equation on the ascending lines}
+We fix a direction $\varphi$ as in Lemma~\ref{l:fub} and take the curve $b$ and the numbers and points $M_0,s,w_0,\zeta_j,n_j^i,e_j^i$ of Sections~\ref{s:pass} and~\ref{s:push} for this $\varphi$. By Proposition~\ref{p:poly}, $\gamma(t)=\sum_{k=1}^d\gamma_kt^k$; let $\gamma_d\ne0$, or $d=0$ if $\gamma\equiv0$.
+
+\begin{lemma}\label{l:ode}
+For small $x>0$ we have
+\begin{equation}\label{eq:ode}
+R^g(x)+\sum_{k=1}^d\gamma_ke^{ik\varphi}\Bigl(\frac d{dx}\Bigr)^kR^z(x)=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:turn} and \eqref{eq:R0} there is $\eps'\in(0,\eps)$ such that $R^z(x)=\sum_{l\ge1}a_lx^{l/m}$ and $R^g(x)=\sum_{l\ge1}a_l'x^{l/m}$ on $[0,\eps']$. We insert Lemma~\ref{l:A} for $F=z$ and $F=g$ in $N_b+\gamma D_b=0$, divide by $e^{tw_0}$ and omit the integrals over $[\eps',\eps]$. The result is
+\begin{equation}\label{eq:lap}
+\int_0^{\eps'}e^{-rx}\,dR^g(x)+\sum_{k=1}^d\gamma_ke^{ik\varphi}r^k\int_0^{\eps'}e^{-rx}\,dR^z(x)=O(e^{-c'r}),\qquad r\to\infty,
+\end{equation}
+with some $c'>0$.
+
+Let $d\ge1$. By Watson's lemma the last integral in \eqref{eq:lap} is $(c+o(1))r^{-\kappa}$ with $c\ne0$, where $\kappa=l_0/m$ and $a_{l_0}$ is the first coefficient of $R^z$ that is not $0$. The first integral in \eqref{eq:lap} is $O(r^{-1/m})$. Since $\gamma_d\ne0$, we get $r^{d-\kappa}=O(r^{-1/m})$, hence $\kappa>d$ and $a_l=0$ for all $l\le dm$. So for $k\le d$ the function $(d/dx)^kR^z$ is a series in the powers $x^{l/m-k}$ with positive exponents, and it vanishes at $x=0$. If $h$ and $h'$ are such functions, then
+\[
+r\int_0^{\eps'}e^{-rx}\,dh(x)=\int_0^{\eps'}e^{-rx}\,dh'(x)-e^{-r\eps'}h'(\eps').
+\]
+We apply this $k$ times to $R^z$. Let $S(x)=\sum_{l\ge1}s_lx^{l/m}$ be the left-hand side of \eqref{eq:ode}. Then \eqref{eq:lap} becomes $\int_0^{\eps'}e^{-rx}\,dS(x)=O(e^{-c''r})$ with $c''>0$. This is also true for $d=0$, where $S=R^g$. By Watson's lemma all $s_l$ are $0$.
+\end{proof}
+
+On the valley lines $w=C(v_j^i(x))=w_0-e^{-i\varphi}x$, so $e^{i\varphi}\frac d{dx}=-\frac d{dw}$, and \eqref{eq:ode} says that $R^g+\gamma(-\frac d{dw})R^z=0$. We write this with the functions $\cR^F(y)$ of Section~\ref{ss:turn}, where $w=w_0+e^{-i\varphi}y^m$:
+\[
+\cR^g(y)+\gamma\Bigl(-\frac d{dw}\Bigr)\cR^z(y)=0,\qquad\frac d{dw}=\frac{e^{i\varphi}}{my^{m-1}}\,\frac d{dy} .
+\]
+This is true for $\arg y=\pi/m$ and small $|y|$. The left-hand side is meromorphic near $y=0$, so it vanishes for all small $y\ne0$. For $y=x^{1/m}>0$ we obtain
+\begin{equation}\label{eq:odeplus}
+R_+^g+\gamma\Bigl(-\frac d{dw}\Bigr)R_+^z=0,\qquad w=w_0+e^{-i\varphi}x,\quad\frac d{dw}=e^{i\varphi}\frac d{dx},
+\end{equation}
+for small $x>0$. As $R_+^g$ and $R_+^z$ are real-analytic on $(0,\infty)$, \eqref{eq:odeplus} is true \emph{for all} $x>0$.
+
+Now we use the special form of $g$. Let $f=f_j^i$ be one of the branches of $C^{-1}$ with $\ell_j^i(x)=f(w)$. From $C'(f)f'=1$ and \eqref{eq:dg} we get
+\begin{equation}\label{eq:gf}
+(g\circ f)'=-\bigl(u(f)+\bar f\,C'(f)\bigr)f'=-u(f)f'-\bar f .
+\end{equation}
+Let $R=R_+^z=\sum_{j,i}n_j^if_j^i$. We differentiate \eqref{eq:odeplus} with respect to $w$ and insert \eqref{eq:gf}. \emph{Since the numbers $n_j^i$ are real}, $\sum n_j^i\,\overline{f_j^i}=\overline R$. The result is
+\begin{equation}\label{eq:B}
+\overline R=-\sum_{j,i}n_j^i\,u(f_j^i)\,(f_j^i)'+\gamma\Bigl(-\frac d{dw}\Bigr)R',\qquad w=w_0+e^{-i\varphi}x,\ 0<x<\infty,
+\end{equation}
+where the primes denote $d/dw$.
+
+\subsection{End of the proof of Theorem~\ref{t:Y}}
+Let $\chi\ge0$ be a smooth function on $\R$ with support in $[1,2]$ and $\int\chi=1$. We multiply \eqref{eq:B} by $X^{-1}\chi(x/X)$, integrate over $x\in(0,\infty)$ and let $X\to\infty$.
+
+\emph{The left-hand side} tends to the complex conjugate of $\lim_{x\to\infty}R(x)=\sum_{j,i}n_j^ie_j^i$.
+
+\emph{The first sum on the right-hand side.} By Lemma~\ref{l:ubound}, $|u|\le A$, and $|(f_j^i)'(w)|=|(\ell_j^i)'(x)|$. The line $\ell_j^i$ has the finite end $e_j^i$ by Lemma~\ref{l:Z}(b). So by the Cauchy--Schwarz inequality and \eqref{eq:fub} each term is at most
+\[
+\frac{A\max\chi}X\int_X^{2X}|(\ell_j^i)'|\,dx\le\frac{A\max\chi}X\Bigl(\int_X^{2X}|(\ell_j^i)'|^2\,x\,dx\Bigr)^{1/2}\Bigl(\int_X^{2X}\frac{dx}x\Bigr)^{1/2}\longrightarrow0 .
+\]
+
+\emph{The last term} is a linear combination of the functions $(d/dx)^{k+1}R$, $1\le k\le d$. After $k+1$ integrations by parts we get
+\[
+\int_0^\infty\Bigl(\frac d{dx}\Bigr)^{k+1}R(x)\,\chi\Bigl(\frac xX\Bigr)\frac{dx}X=\frac{(-1)^{k+1}}{X^{k+1}}\int_0^\infty R(x)\,\chi^{(k+1)}\Bigl(\frac xX\Bigr)\frac{dx}X=O(X^{-k-1}),
+\]
+because $R$ is bounded on $[1,\infty)$.
+
+So $\sum_{j,i}n_j^ie_j^i=0$. This contradicts \eqref{eq:sign}. Hence $\gamma$ is not entire, and Theorem~\ref{t:Y} is proved. \qed
+
+\begin{remark}[a second way to finish the proof]\label{r:BM}
+The averaging can be replaced by an argument with Brownian motion, which works for every generic $\varphi$. We only indicate it, since it is not used. Let $\beta$ be a planar Brownian motion that starts at a point of the ray $w_0+e^{-i\varphi}(0,\infty)$. A probabilistic form of Lemma~\ref{l:flat} shows that almost surely all branches $f_j^i$ can be continued along the whole path of $\beta$, and that each of them converges to a point of $E$. The equation \eqref{eq:B} continues along the path. There are arbitrarily large times at which the derivatives of all branches are bounded by multiples of the distances from $f_j^i(\beta)$ to $E$, which tend to $0$. So $R\to0$ along almost every path. A holomorphic function with this property is $0$, and this contradicts Proposition~\ref{p:sign}.
+\end{remark}
+
+%%SEC9
+\section{Poles of \texorpdfstring{$\gamma$}{gamma}: proof of Theorem~\ref{t:G}}\label{s:poles}
+
+In this section $\nu$ is AD-regular with unbounded support $E$ and has constant densities of all orders. We do \emph{not} assume that $\gamma$ is entire. $X$, $\delta$, $C=C_\nu$, $u=u_\nu-\lambda$ are as before. By Lemma~\ref{l:ubound}, $|u|\le A$ on $X$. The set $E$ may contain arcs, so that there may be no curves in $X$ that separate parts of $E$. We work with curves that cross $E$. This requires estimates for $e^{tC}$ on such curves also for large $t$.
+
+\subsection{The values of \texorpdfstring{$C$}{C} at a point and a scale}
+For $x\in E$ and $\sigma>0$ choose a point $z_{x,\sigma}\in B(x,\sigma)$ with $\delta(z_{x,\sigma})\ge c_1\sigma$, which exists by \eqref{eq:nbh}, and let
+\[
+V(x,\sigma)=C(z_{x,\sigma}).
+\]
+By \eqref{eq:osc} another choice of the point changes $V(x,\sigma)$ by at most $A$, and
+\begin{equation}\label{eq:V1}
+|C(z)-V(x,\sigma)|\le A\Bigl(1+\log^+\frac\sigma{\delta(z)}\Bigr)\qquad(z\in B(x,2\sigma)\cap X),
+\end{equation}
+\begin{equation}\label{eq:V2}
+|V(x,\sigma)-V(x',\sigma')|\le A_M\Bigl(1+\log\frac{\sigma}{\sigma'}\Bigr)\qquad(\sigma'\le\sigma,\ |x-x'|\le M\sigma),
+\end{equation}
+where $A_M$ depends only on $C_0$ and $M$.
+By \eqref{eq:nbh} and \eqref{eq:V1} there is $\tau_0=\tau_0(C_0)>0$ such that
+\begin{equation}\label{eq:expint}
+\int_{B(x,\sigma)}e^{\tau_0|C-V(x,\sigma)|}\,dA\le A\sigma^2\qquad(x\in E,\ \sigma>0).
+\end{equation}
+
+\begin{lemma}\label{l:small}
+There is $t_1>0$ such that the series $\gamma(t)$ converges for $|t|<t_1$, and for these $t$ the form $\Theta_t$ in \eqref{eq:Theta} has coefficients in $L^4_{\rm loc}(\C)$ and is closed on $\C$ in the sense of distributions. So $\Theta_t=d\Phi_t$ with a continuous function $\Phi_t\in W^{1,4}_{\rm loc}(\C)$.
+\end{lemma}
+
+\begin{proof}
+For $|t|<\tau_0/4$ we have $e^{tC}\in L^4_{\rm loc}$ by \eqref{eq:expint}. Let $\phi$ be a smooth function with compact support. The functions
+\[
+P_\phi(t)=-\int e^{tC}\,\db\phi\,dA,\qquad Q_\phi(t)=-\int\bigl(tue^{tC}\,\db\phi+e^{tC}\,\dd\phi\bigr)dA
+\]
+are analytic for $|t|<\tau_0/4$, and $P_\phi(t)=\pi t\int\phi\,d\nu+O(t^2)$. By \eqref{eq:cd}, $Q_\phi(t)=t\gamma(t)P_\phi(t)$ as power series. We choose $\phi$ with $\int\phi\,d\nu\ne0$ and see that $\gamma$ converges near $0$. Then $Q_\phi=t\gamma P_\phi$ for all $\phi$ and all small $t$, which means that $\Theta_t$ is closed. The last statement follows from the Poincar\'e lemma and Sobolev's embedding theorem.
+\end{proof}
+
+\subsection{Dyadic cubes}\label{ss:cubes}
+The following facts will be used here and in Section~\ref{s:limits}. Let $\mu$ be AD-regular with constant $C_0$, $E=\supp\mu$ and $s_k=100^{-k}$, $k\in\Z$. By Hyt\"onen and Kairema \cite[Theorems~2.2 and~4.1]{HK} (for (D3) see the proof of the second theorem) there are finitely many families $\cD^\tau=\bigcup_k\cD^\tau_k$, $\tau=1,\dots,\tau_*$, of Borel subsets of $E$, called \emph{cubes}, and constants $0<a_1<1<A_0$ such that the following is true. The numbers $\tau_*,a_1,A_0$ depend only on $C_0$.
+\begin{enumerate}
+\item[(D1)] Each $\cD_k^\tau$ is a partition of $E$, and each cube of $\cD_{k+1}^\tau$ lies in one cube of $\cD_k^\tau$, its \emph{parent}.
+\item[(D2)] Every $Q\in\cD^\tau_k$ has a centre $z_Q\in Q$ with $E\cap B(z_Q,a_1s_k)\subset Q\subset B(z_Q,A_0s_k)$.
+\item[(D3)] For $x\in E$ and $k\in\Z$ there are $\tau$ and $Q\in\cD_k^\tau$ with $E\cap B(x,s_{k+2})\subset Q$.
+\end{enumerate}
+The number $k$ is the \emph{generation} of $Q\in\cD_k^\tau$. If $E$ is bounded, then we use only the generations $k\ge k_E$, where $k_E$ is the largest $k$ with $a_1s_k>\diam E$; so $\cD^\tau_{k_E}=\{E\}$. If $E$ is unbounded, then $k_E=-\infty$. In all cases $A^{-1}s_k\le\mu(Q)\le As_k$ for $Q\in\cD_k^\tau$.
+
+\begin{lemma}\label{l:bdry}
+There are $\eta_0>0$ and $A$, depending only on $C_0$, such that for $Q\in\cD^\tau_k$ and $0<\theta\le1$
+\[
+\mu\{x\in Q:\dist(x,E\setminus Q)\le\theta s_k\}\le A\theta^{\eta_0}\mu(Q).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $p$ with $2A_0s_{j+p}\le a_1s_j/2$ for all $j$. If $Q'\subset Q$ is a cube of generation $j$, let $Q''$ be the cube of generation $j+p$ that contains $z_{Q'}$. For $x\in Q''$ we have $E\cap B(x,a_1s_j/2)\subset E\cap B(z_{Q'},a_1s_j)\subset Q'$, so $\dist(x,E\setminus Q)\ge a_1s_j/2$. Let $G_0=Q$, and let $G_{i+1}$ be obtained from $G_i$ by removing $Q''$ from every cube $Q'\subset G_i$ of generation $k+ip$. Then $G_i$ is a union of cubes of generation $k+ip$, and $\mu(G_{i+1})\le(1-c)\mu(G_i)$. The set in the lemma is contained in $G_i$ as long as $a_1s_{k+(i-1)p}/2>\theta s_k$.
+\end{proof}
+
+\subsection{Tame circles}
+
+\begin{lemma}\label{l:tame}
+Let $n\ge1$ and $\kappa=1/(32n)$. There is a constant $K_n$, depending only on $n$ and $C_0$, such that for all $x\in E$ and $\sigma>0$ the set of all $r\in[\sigma,1.4\sigma]$ with the following two properties has a measure of at least $0.3\,\sigma$.
+\begin{enumerate}
+\item[(T1)] If $y\in E$, $0<\rho\le\sigma$ and $\dist(y,\partial B(x,r))\le2\rho$, then $|V(y,\rho)-V(x,\sigma)|\le K_n+\kappa\log(\sigma/\rho)$.
+\item[(T2)] $\int_{\partial B(x,r)}(\sigma/\delta(z))^{1/2}\,|dz|\le K_n\sigma$.
+\end{enumerate}
+\end{lemma}
+
+If $r$ has these properties, then for all $z\in\partial B(x,r)\setminus E$
+\begin{equation}\label{eq:T3}
+|C(z)-V(x,\sigma)|\le K_n'+\kappa\log^+\frac\sigma{\delta(z)},\qquad\int_{\partial B(x,r)}e^{2n|C-V(x,\sigma)|}\,|dz|\le K_n''\sigma .
+\end{equation}
+For the first estimate let $y\in E$ be nearest to $z$. If $\delta(z)<\sigma$, use (T1) with $\rho=\delta(z)$ and $|C(z)-V(y,\rho)|\le A$. If $\delta(z)\ge\sigma$, use \eqref{eq:V1}. The second estimate follows from the first one and (T2), since $2n\kappa\le\frac12$.
+
+\begin{proof}[Proof of Lemma~\ref{l:tame}]
+We use one of the families of cubes for $\mu=\nu$, and omit the index $\tau$.
+
+\emph{Averages of $C$ on $E$.} For $\eta>0$ let $c_\eta(w)=\bar w/\max(|w|,\eta)^2$ and $C^\eta(z)=\int[c_\eta(z-w)+\one_{|w|>1}/w]\,d\nu(w)$. The function $c_\eta$ is odd, $|c_\eta(w)|\le1/|w|$, and its derivatives are at most $A/|w|^2$. The function $C^\eta$ is continuous, and $C^\eta(z)=C(z)$ if $\delta(z)\ge\eta$. For $Q\in\cD_k$ with $c_1s_k\ge\eta$ let $f_Q$ be the mean of $C^\eta$ over $Q$ with respect to $\nu$. We claim that
+\begin{equation}\label{eq:fQ}
+|f_Q-V(y,s_k)|\le A\qquad(y\in Q).
+\end{equation}
+Let $z=z_{y,s_k}$ be the point with $V(y,s_k)=C(z)$. As $\delta(z)\ge c_1s_k\ge\eta$, $C(z)=C^\eta(z)$. For $y'\in Q$ let $B'=B(y',4A_0s_k)\supset Q$. Then $C^\eta(y')-C^\eta(z)$ is the sum of
+\[
+\int_Qc_\eta(y'-w)\,d\nu(w),\quad\int_{B'\setminus Q}c_\eta(y'-w)\,d\nu(w),\quad-\int_{B'}c_\eta(z-w)\,d\nu(w),\quad\int_{\C\setminus B'}[c_\eta(y'-w)-c_\eta(z-w)]\,d\nu(w).
+\]
+The mean of the first integral over $y'\in Q$ is $0$, because $c_\eta$ is odd. The second integral is at most $A(1+\log^+(s_k/\dist(y',E\setminus Q)))$, and the mean of this over $Q$ is at most $A$ by Lemma~\ref{l:bdry}. The third integral is at most $A$ because $\delta(z)\ge c_1s_k$, and the last one is at most $A$ by \eqref{eq:tails}. This proves \eqref{eq:fQ}.
+
+\emph{The martingale.} Let $k_0$ be the largest integer with $s_{k_0}\ge\sigma$. At most $A$ cubes $Q_0\in\cD_{k_0}$ meet $B(x,4\sigma)$, and $|V(z_{Q_0},s_{k_0})-V(x,\sigma)|\le A$ for them. Fix $Q_0$, and for $y\in Q_0$ let $Q_k(y)$ be the cube of generation $k$ that contains $y$. On the probability space $(Q_0,\nu/\nu(Q_0))$ the functions $y\mapsto f_{Q_k(y)}$, $k\ge k_0$, $c_1s_k\ge\eta$, form a martingale. By \eqref{eq:fQ} and \eqref{eq:V2} its increments are bounded by a constant $A_4$. Let $\kappa_1=\kappa/2$ and $i=k-k_0\ge1$. The inequality of Azuma and Hoeffding for the real and the imaginary part gives
+\[
+\frac{\nu\{y\in Q_0:|f_{Q_k(y)}-f_{Q_0}|\ge K+\kappa_1i\}}{\nu(Q_0)}\le4\exp\Bigl(-\frac{(K+\kappa_1i)^2}{4A_4^2\,i}\Bigr)\le4\exp\Bigl(-\frac{K\kappa_1}{2A_4^2}-\frac{\kappa_1^2i}{4A_4^2}\Bigr).
+\]
+The sum of the right-hand sides over $i\ge1$ is a number $\eps_n(K)$ that tends to $0$ for $K\to\infty$ and fixed $n$.
+
+\emph{Bad cubes.} Let $A_5$ be the constant in \eqref{eq:fQ}. A cube $Q\subset Q_0$ of generation $k>k_0$ is called \emph{bad} if
+\[
+|V(z_Q,s_k)-V(z_{Q_0},s_{k_0})|\ge K+\kappa_1(k-k_0)+2A_5 .
+\]
+Then $|f_Q-f_{Q_0}|\ge K+\kappa_1(k-k_0)$ for every $\eta\le c_1s_k$. So the union of the bad cubes in $Q_0$ up to a given generation has measure at most $\eps_n(K)\nu(Q_0)$. We let $\eta\to0$ and see that this is true for the union of all bad cubes in $Q_0$. Let $Q^*$ run through the maximal bad cubes in all the cubes $Q_0$, and let $s(Q^*)=s_k$ if $Q^*\in\cD_k$. These cubes are disjoint, so $\sum s(Q^*)\le A\eps_n(K)\sigma$.
+
+\emph{Choice of $r$.} The set of all $r$ for which $\partial B(x,r)$ meets one of the discs $B(z_{Q^*},(A_0+2)s(Q^*))$ has a measure of at most $A\eps_n(K)\sigma$, and this is at most $0.05\,\sigma$ if $K=K(n,C_0)$ is large enough. By \eqref{eq:nbh} the integral of $(\sigma/\delta)^{1/2}$ over $B(x,1.4\sigma)$ is at most $A\sigma^2$. So (T2) fails only for a set of numbers $r$ of measure at most $0.05\,\sigma$, if $K_n$ is large enough. Let $r\in[\sigma,1.4\sigma]$ be outside these two sets, and let $y,\rho$ be as in (T1). Then $|x-y|\le3.4\,\sigma$. Let $s_{k+1}<\rho\le s_k$; then $k\ge k_0$. If $k=k_0$, then $|V(y,\rho)-V(x,\sigma)|\le A$. Let $k>k_0$, and let $Q\in\cD_k$ be the cube that contains $y$, $Q\subset Q_0\in\cD_{k_0}$. If $Q$ were contained in a maximal bad cube $Q^*$, then the distance from $z_{Q^*}$ to $\partial B(x,r)$ would be at most $A_0s(Q^*)+2\rho\le(A_0+2)s(Q^*)$, which is excluded. So $Q$ is not bad, and $|V(y,\rho)-V(x,\sigma)|\le K+\kappa_1(k-k_0)+A$. As $k-k_0\le\log(100\,\sigma/\rho)$, this gives (T1).
+\end{proof}
+
+\subsection{Admissible curves, and the continuation of \texorpdfstring{$\gamma$}{gamma}}\label{ss:adm}
+Fix $n\ge1$, and a countable set $T_0$ of numbers $t$ with $0<|t|<t_1$ that has an accumulation point $t_*$, $|t_*|<t_1$. A circle $\partial B(x,r)$ with $x\in E$ is called \emph{admissible of scale $\sigma$} if $r\in[\sigma,1.4\sigma]$ has the properties (T1) and (T2), $\Ha(E\cap\partial B(x,r))=0$, and if for every $t\in T_0$ the function $\Phi_t$ of Lemma~\ref{l:small} is absolutely continuous on this circle with the derivative given by $\Theta_t$. For given $x$ and $\sigma$ almost all $r$ with (T1) and (T2) have the last two properties, because $\Ha(E\cap B(x,2\sigma))<\infty$ and because Sobolev functions are absolutely continuous on almost all circles about $x$. So the admissible $r$ form a set of measure at least $0.3\,\sigma$.
+
+An \emph{admissible closed curve} consists of finitely many arcs of admissible circles and finitely many segments in $X$. An \emph{admissible region} is a bounded open set whose boundary is a finite union of such arcs and segments. The arcs may cross $E$. By \eqref{eq:T3}, $e^{\tau C}$ is integrable on admissible curves for $|\tau|\le2n$, and integrals of $e^{\tau C}$ times bounded functions over such curves are analytic functions of $\tau$ for $|\tau|<2n$.
+
+\begin{lemma}\label{l:mero}
+\begin{enumerate}
+\item[(a)] $\gamma$ extends to a meromorphic function in $\C$.
+\item[(b)] Let $b$ be an admissible closed curve, and define $\Theta_t$ by \eqref{eq:Theta} with this extension. Then $\int_b\Theta_t=0$ for all $t$ with $|t|<2n$ that are not poles of $\gamma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $t\in T_0$ statement (b) is true, since $\Theta_t=d\Phi_t$ along $b$. Let $b=\partial B(x,r)$ be an admissible circle, and let
+\[
+P(t)=\int_be^{tC}dz,\qquad Q(t)=\int_b\bigl(tue^{tC}dz-e^{tC}d\bar z\bigr).
+\]
+These functions are analytic for $|t|<2n$, and $t\gamma(t)P(t)=Q(t)$ for $t\in T_0$, hence for all small $t$. Moreover $P(0)=0$ and $P'(0)=\int_bC\,dz=2\pi i\,\nu(B(x,r))\ne0$. Here we may use Fubini's theorem, because of (T2) and $\int_{B(x,2\sigma)}|z-w|^{-1}d\nu(w)\le A(1+\log^+(\sigma/\delta(z)))$. So $P\not\equiv0$, and $\gamma=Q/(tP)$ is meromorphic for $|t|<2n$. As $n$ is arbitrary, (a) follows. Now $\int_b\Theta_t$ is a meromorphic function of $t$ for $|t|<2n$ for every admissible closed curve $b$. It vanishes on $T_0$, so it vanishes identically.
+\end{proof}
+
+\emph{From now on $\gamma$ is this meromorphic function.} For all $t$ that are not poles we have on $X$
+\begin{equation}\label{eq:wedge}
+d\Theta_t=0,\qquad dz\wedge\Theta_t=-e^{tC}\,dz\wedge d\bar z .
+\end{equation}
+
+\subsection{Small cells}\label{ss:cells}
+Let $U$ be an admissible region, and let $\sigma>0$ be small, depending on $U$. $A_U$ denotes constants that may also depend on $U$ and $n$, but not on $\sigma$. Let $x_1,\dots,x_M$ be a maximal set of points of $E\cap\overline U$ with mutual distances at least $\sigma$. We choose one after the other admissible circles $\partial B_i$, $B_i=B(x_i,r_i)$, of scale $\sigma$ such that all these circles and $\partial U$ have only finitely many points in common. Then $M\le A_U/\sigma$, the discs $B_i$ cover $E\cap\overline U$, and they do not meet the segments in $\partial U$, which have a positive distance from $E$. Let
+\[
+R_i=(U\cap B_i)\setminus(\overline B_1\cup\dots\cup\overline B_{i-1}),\qquad W=U\setminus(\overline B_1\cup\dots\cup\overline B_M).
+\]
+Then $\overline W\cap E=\emptyset$, and up to finitely many arcs $U$ is the disjoint union of $W$ and the sets $R_i$. Every arc in the boundaries of these sets that is not in $\partial U$ separates two of them. So, if a form $\varpi=\alpha\,dz+\beta\,d\bar z$ is smooth and closed on $U\cap X$ and near $\overline W$ and has integrable coefficients on all these arcs, then
+\begin{equation}\label{eq:cells}
+\int_{\partial U}\varpi=\sum_{i=1}^M\int_{\partial R_i}\varpi .
+\end{equation}
+The boundary of $R_i$ is a sum of finitely many admissible closed curves. Their arcs lie on $\partial U$ and on at most $A$ of the circles $\partial B_l$, namely those with $|x_l-x_i|\le2.8\,\sigma$. So their total length is at most $A_U\sigma$. Let $V_i=V(x_i,\sigma)$. We claim that
+\begin{equation}\label{eq:34}
+\int_{\partial R_i}|e^{\tau C}|\,|dz|\le A_U\,\sigma^{3/4}e^{\re(\tau V_i)}\qquad(|\tau|\le2n).
+\end{equation}
+For the arcs on $\partial B_l$ this follows from \eqref{eq:T3} and $|V(x_l,\sigma)-V_i|\le A$. Let $S$ be one of the finitely many admissible circles that contain arcs of $\partial U$, let $x_S$ be its centre, $\sigma_S$ its scale and $V_S=V(x_S,\sigma_S)$, and suppose that $S$ meets $\overline B_i$. We use (T1) for $S$ with $y=x_i$ and $\rho=\sigma$, and \eqref{eq:T3} for $S$. On $\overline B_i$ we have $\delta(z)\le|z-x_i|\le1.4\,\sigma$. So for $z\in S\cap\overline B_i$
+\[
+|C(z)-V_i|\le|C(z)-V_S|+|V_S-V_i|\le A_U+2\kappa\log\frac{2\sigma_S}{\delta(z)},\qquad |e^{\tau(C(z)-V_i)}|\le A_U\Bigl(\frac{2\sigma_S}{\delta(z)}\Bigr)^{1/8},
+\]
+because $4n\kappa=\frac18$. The length of $S\cap\overline B_i$ is at most $A\sigma$. By H\"older's inequality and (T2) for $S$, the integral of $|e^{\tau(C-V_i)}|$ over $S\cap\overline B_i$ is at most
+\[
+A_U\,\sigma^{3/4}\Bigl(\int_S\Bigl(\frac{2\sigma_S}{\delta(z)}\Bigr)^{1/2}|dz|\Bigr)^{1/4}\le A_U\,\sigma^{3/4}.
+\]
+This proves \eqref{eq:34}.
+
+\subsection{At a pole all holomorphic moments vanish}
+Let $N$ be a pole of $\gamma$, let $m$ be its order and $\rho_N=\lim_{t\to N}(t-N)^m\gamma(t)\ne0$. We have $N\ne0$. Put $F=e^{NC}$, and fix an integer $n\ge|N|+2$ for the definition of the admissible curves.
+
+\begin{proposition}\label{p:mom}
+$\int_bz^kF\,dz=0$ for every admissible closed curve $b$ and all $k=0,1,2,\dots$.
+\end{proposition}
+
+\begin{proof}
+For $k=0$ we multiply $\int_b\Theta_t=0$ by $(t-N)^m$ and let $t\to N$. The result is $-N\rho_N\int_bF\,dz=0$.
+
+Let $k\ge1$ and suppose that the claim is true for $k-1$. Let $U$ be an admissible region, and let $\sigma$ and $B_1,\dots,B_M$ be as in Section~\ref{ss:cells}. By the claim for $k-1$ there is a function $G$ on the union of $\overline U\cap X$, $\partial U$ and the circles $\partial B_i$ such that $G(q)-G(p)=\int_p^qz^{k-1}F\,dz$ along all arcs of these circles, along the segments of $\partial U$ and along all curves in $\overline U\cap X$. On each path component $G$ is determined up to a constant.
+
+For $|\tau|<|N|+1$ such that $\tau$ and $\tau+N$ are not poles of $\gamma$ let
+\[
+\varpi_\tau=G\,\Theta_\tau-\frac{z^k}k\,\Theta_{\tau+N}.
+\]
+On $U\cap X$ we have $dG=z^{k-1}e^{NC}dz$. So by \eqref{eq:wedge}
+\[
+d\varpi_\tau=z^{k-1}e^{NC}dz\wedge\Theta_\tau-z^{k-1}dz\wedge\Theta_{\tau+N}=0,
+\]
+and \eqref{eq:cells} can be applied. Let $b$ be one of the closed curves in $\partial R_i$ and $p$ a point of $b$. By Lemma~\ref{l:mero}(b),
+\[
+\int_b\varpi_\tau=\int_b(G-G(p))\,\Theta_\tau-\frac1k\int_b(z^k-p^k)\,\Theta_{\tau+N}.
+\]
+On $b$ we have $|G-G(p)|\le A_U\int_b|F|\,|dz|\le A_U\sigma^{3/4}e^{\re(NV_i)}$ by \eqref{eq:34}, and $|z^k-p^k|\le A_{U}\sigma$, where the constant depends also on $k$. The coefficients of $\Theta_\tau$ are at most $A_\tau|e^{\tau C}|$, since $u$ is bounded. By \eqref{eq:34} again,
+\[
+\Bigl|\int_{\partial R_i}\varpi_\tau\Bigr|\le A_{U,\tau}\,\sigma^{3/2}e^{\re((\tau+N)V_i)}\le A_{U,\tau}\,\sigma^{3/2}e^{|\tau+N|\,|V_i|}.
+\]
+By \eqref{eq:V2}, $|V_i|\le A_U(1+\log\frac1\sigma)$. So, if $\tau$ is so close to $-N$ that $|\tau+N|A_U\le\frac14$, then the sum over the at most $A_U/\sigma$ cells is at most $A_{U,\tau}\,\sigma^{1/4}$. We let $\sigma\to0$ and obtain
+\[
+D(\tau):=\int_{\partial U}G\,\Theta_\tau-\frac1k\int_{\partial U}z^k\,\Theta_{\tau+N}=0
+\]
+for all $\tau\ne-N$ near $-N$. Here $D(\tau)$ does not depend on $\sigma$: if $\sigma$ changes, then $G$ changes on every closed curve of $\partial U$ by a constant, and this has no influence by Lemma~\ref{l:mero}(b). The function $D$ is meromorphic for $|\tau|<|N|+1$. So $D\equiv0$.
+
+Now we multiply $D(\tau)=0$ by $\tau^m$ and let $\tau\to0$. Since $\gamma$ is regular at $0$, $\Theta_\tau\to-d\bar z$. On the other hand $\tau^m\Theta_{\tau+N}\to-N\rho_NF\,dz$ in $L^1(\partial U)$. The result is $\frac1kN\rho_N\int_{\partial U}z^kF\,dz=0$. This is the claim for boundaries of admissible regions. An arbitrary admissible closed curve $b$ decomposes the plane into finitely many regions, and the bounded ones are admissible. The integral over $b$ is the sum of the integrals over their boundaries, multiplied by the winding numbers of $b$.
+\end{proof}
+
+\subsection{End of the proof of Theorem~\ref{t:G}}
+The first statement of the theorem is contained in Lemmas~\ref{l:small} and \ref{l:mero}. Let $N$ be a pole of $\gamma$ and $F=e^{NC}$ as above.
+
+\emph{Step 1: there is an entire function $F^*$ with $F=F^*$ on $X$.} Let $\partial B(x_0,r_0)$ be an admissible circle, $U=B(x_0,r_0)$ and $z_1\in U\cap X$. We use the decomposition of Section~\ref{ss:cells} with $\sigma<\delta(z_1)/10$. Then $z_1\in W$, and $\int_{\partial W}F(\zeta)(\zeta-z_1)^{-1}d\zeta=2\pi iF(z_1)$. A closed curve $b$ in $\partial R_i$ lies in $B(x_i,5\sigma)$, and $z_1$ is not in the closure of this disc. So $(\zeta-z_1)^{-1}$ is on $b$ a uniform limit of polynomials, and $\int_bF(\zeta)(\zeta-z_1)^{-1}d\zeta=0$ by Proposition~\ref{p:mom}. We add these identities and get
+\[
+F(z_1)=\frac1{2\pi i}\int_{\partial B(x_0,r_0)}\frac{F(\zeta)}{\zeta-z_1}\,d\zeta .
+\]
+The right-hand side is holomorphic in $B(x_0,r_0)$, and $r_0$ can be taken arbitrarily large.
+
+\emph{Step 2: the structure of $E$ outside the zeros of $F^*$.} Let $Z$ be the set of the zeros of $F^*$. It is closed and discrete, and $Z\subset E$. Let $B$ be an open disc whose closure does not meet $Z$, and let $h$ be a holomorphic logarithm of $F^*$ on $B$. On $B\setminus E$ we have $NC=h+2\pi iq$ with a function $q$ whose values are integers. By \eqref{eq:der}, $\db q=\frac N{2i}\nu$ on $B$. Let $N=|N|e^{i\beta}$. Since $q$ is real, this means that
+\[
+\dd_xq=|N|\sin\beta\;\nu,\qquad\dd_yq=-|N|\cos\beta\;\nu\qquad(z=x+iy).
+\]
+So the derivative of $q$ in the direction $e^{i\beta}$ is $0$, and $q$ is a non-increasing function of $y\cos\beta-x\sin\beta$. Its values are integers, so it is a step function. Hence $\nu|_B=\sum_j\frac{m_j}{|N|}\Ha|_{B\cap L_j}$ with positive integers $m_j$ and different lines $L_j$ of direction $e^{i\beta}$, only finitely many of which meet a given smaller concentric disc. After a rotation we may assume that $\beta=0$; see the proof of Lemma~\ref{l:line}. So \emph{every point of $E\setminus Z$ has a neighbourhood in which $E$ is a horizontal segment and $\nu$ is a constant multiple of length.}
+
+\emph{Step 3: the boundary values of $u$.} Let $I$ be a horizontal open segment with $\nu=D\,\Ha$ on $I$ and $E\cap B'=I$ for some disc $B'$. Then $C$ and $u$ have continuous boundary values $C_\pm$, $u_\pm$ on $I$ from above and from below. As in the proof of Lemma~\ref{l:line}, \eqref{eq:der} gives $C_+-C_-=u_+-u_-=-2\pi iD$, and the coefficient of $t^2$ in \eqref{eq:cd} gives
+\[
+0=(u_+C_+-u_-C_-)-\tfrac12(C_+^2-C_-^2)=\tfrac12(u_++u_-)(C_+-C_-).
+\]
+Hence
+\begin{equation}\label{eq:upm}
+u_++u_-=0,\qquad u_\pm=\mp i\pi D\qquad\text{on }I.
+\end{equation}
+
+\emph{Step 4: the points of $Z$.} Let $p\in Z$; we may assume that $p=0$. Let $r>0$ be so small that $Z\cap B(0,2r)=\{0\}$. By Step 2 the components of $E\cap B(0,2r)\setminus\{0\}$ are horizontal chords of this disc and, possibly, the two segments $(0,2r)$ and $(-2r,0)$. By \eqref{eq:up} only finitely many chords meet $B(0,r)$, and none of them contains $0$. So, if $r$ is small enough, then $\nu$ is on $B(0,r)$ equal to $D_+\Ha|_{(0,r)}+D_-\Ha|_{(-r,0)}$ with constants $D_\pm\ge0$. They are not both $0$, because $\nu$ has no atoms and $0\in E$. On $B(0,r)$ the function $u$ differs from the $K$-transform of this measure by a smooth function. For real $y$ we have $K(z-y)=\frac1{z-y}+\frac{\bar z-z}{(z-y)^2}$. The integral of the last term over an interval tends to $0$ if $z$ tends to an interior point of it. So by the formulas of Plemelj, for small $x>0$ with $D_+>0$,
+\[
+0=\frac{u_+(x)+u_-(x)}2=\mathrm{p.v.}\!\int_0^r\frac{D_+\,dy}{x-y}+\int_{-r}^0\frac{D_-\,dy}{x-y}+O(1)=(D_+-D_-)\log x+O(1).
+\]
+Hence $D_+=D_-$. If $D_+=0$, the same argument for $x<0$ gives a contradiction. So the statement at the end of Step 2 is true for all points of $E$.
+
+\emph{Step 5: there is only one line.} Now $E$ is a locally finite union of horizontal lines, and $\nu$ is a constant multiple of length on each of them. Suppose that there is more than one line. Let $L_1$ and $L_2$ be two neighbouring lines, $L_1$ below $L_2$, with densities $D_1,D_2>0$. By the translation invariance of $\nu$, $\dd_xu=\dd_xC=0$ on the strip between them. So $C'=0$ there, $\db u=-C'=0$, and $u$ is constant on the strip. By \eqref{eq:upm} this constant is equal to $-i\pi D_1$ and to $+i\pi D_2$. This is a contradiction. So $\nu=D\,\Ha|_L$ for one line $L$. \qed
+
+%%SEC10
+\section{Limits with constant densities: proof of Theorem~\ref{t:F}}\label{s:limits}
+
+In this section $\mu$ is AD-regular with constant $C_0$, $E=\supp\mu$, and $T_K$ is bounded on $L^2(\mu)$ with norm $C_1$. The constants $A,c,\dots$ may depend on $C_0$ and $C_1$. We use the cubes of Section~\ref{ss:cubes}, and only generations $k\ge k_E$. We write $a+O(1)$ for $a+a'$ with $|a'|\le A$.
+
+\emph{Plan.} We replace $\mu$ on a cube $R$ by atoms of a small generation $n$ and define discrete densities $\chi_Q^{(m)}$ for the cubes $Q\subset R$. Let $V$ be the mean square of the discrete Cauchy transform of $\one_R$; it may be large. There are three steps. (i) The densities change little on most scales: the sum of the mean squares of their increments over all scales is at most $A(1+V)^\theta$ with $\theta<1$ (Lemma~\ref{l:drift}). (ii) $V$ is at most a constant times $1$ plus the mean number of the scales on which $\mu$ is not nearly flat (Corollary~\ref{c:Vb}). (iii) If there is no limit measure as in the theorem, then every scale on which $\mu$ is not nearly flat costs a fixed amount of the increments in (i) (Lemma~\ref{l:cl}). Together this gives $V\le A(1+V^\theta)$. So $V$ is bounded, and $\mu$ is uniformly rectifiable by the theorem of Mattila, Melnikov and Verdera. The first two steps do not use any hypothesis besides the boundedness of $T_K$.
+
+\subsection{Atoms, dual numbers and products}\label{ss:atoms}
+Let $k_E\le k<n$ and $R\in\cD_k^\tau$. The \emph{atoms} of $R$ are the cubes $P\in\cD_n^\tau$ with $P\subset R$. The set of atoms is denoted by $\cP(R)$. Let $m_P=\mu(P)$ and let $z_P$ be the centre of $P$. All quantities below depend on $n$ and $R$; this is not always indicated. The centres of different atoms have a distance of at least $a_1s_n$, and $m_P\le As_n$. As in \eqref{eq:up} and \eqref{eq:tails}, for $z\in\C$ and $a_1s_n\le r\le r'$,
+\begin{equation}\label{eq:atom}
+\sum_{|z_P-z|\le r}m_P\le Ar,\qquad\sum_{|z_P-z|\ge r}\frac{m_P}{|z_P-z|^2}\le\frac Ar,\qquad\sum_{r\le|z_P-z|\le r'}\frac{m_P}{|z_P-z|}\le A\Bigl(1+\log\frac{r'}r\Bigr).
+\end{equation}
+For a function $f$ on $\cP(R)$ and a cube $Q\in\cD^\tau$ of generation at most $n$ with $Q\subset R$ let $\ang f_Q=\mu(Q)^{-1}\sum_{P\subset Q}m_Pf(P)$ be the mean over $Q$.
+
+Let $\mathbb D=\C+j\C$ with $j^2=0$, and $|a+jb|=|a|+|b|$. Then $|xy|\le|x||y|$. For $w\in\C\setminus\{0\}$ let
+\[
+\kappa(w)=\frac1w+jK(w)=\frac1{w-j\bar w}.
+\]
+The second formula holds since $(w-j\bar w)(\frac1w+j\frac{\bar w}{w^2})=1$. We have $\kappa(-w)=-\kappa(w)$, $|\kappa(w)|=2/|w|$ and
+\begin{equation}\label{eq:pf}
+\kappa(z-a)\,\kappa(z-b)=\kappa(a-b)\bigl(\kappa(z-a)-\kappa(z-b)\bigr)\qquad(z,a,b\text{ different}).
+\end{equation}
+Fix an integer $M\ge2$. In what follows, polynomials in $t$ are taken modulo $t^{M+1}$, $[f]_m$ is the coefficient of $t^m$, and constants may also depend on $M$. For $P\in\cP(R)$ and a cube $Q\subset R$ as above let
+\begin{equation}\label{eq:eP}
+e_P(t)=\prod_{P'\in\cP(R),\,P'\ne P}\bigl(1+t\,m_{P'}\kappa(z_P-z_{P'})\bigr),\qquad e_Q(t)=\ang{e_P(t)}_Q .
+\end{equation}
+The constant term of $e_Q$ is $1$. So we can write
+\begin{equation}\label{eq:chi}
+\log e_Q(t)=\sum_{m=1}^Mt^m\bigl(\lambda_Q^{(m)}+j\chi_Q^{(m)}\bigr),\qquad\lambda_Q^{(m)},\chi_Q^{(m)}\in\C .
+\end{equation}
+The numbers $\chi_Q^{(m)}$ are the discrete densities: in the limit, $\sum_{m\ge2}\chi_Q^{(m)}t^m$ becomes $t\gamma(t)$. The coefficient of $t$ in $e_P$ is $v(P)+ju(P)$ with
+\[
+v(P)=\sum_{P'\ne P}\frac{m_{P'}}{z_P-z_{P'}},\qquad u(P)=\sum_{P'\ne P}m_{P'}K(z_P-z_{P'}).
+\]
+So $\lambda_Q^{(1)}=\ang v_Q$ and $\chi_Q^{(1)}=\ang u_Q$. Since $\kappa$ is odd, both are $0$ for $Q=R$. Let
+\[
+V(R)=\ang{|v|^2}_R .
+\]
+This number is finite, but we have no bound for it at the moment; it is a discrete form of the square of the norm of the Cauchy transform of $\one_R$. For $u$ we know more:
+\begin{equation}\label{eq:uL2}
+\ang{|u|^2}_R\le A .
+\end{equation}
+
+\begin{proof}[Proof of \eqref{eq:uL2}]
+Let $x\in P\in\cP(R)$. We compare $u(P)$ with the truncated integral $T_{K,\eps}\one_R(x)$ for $\eps=4A_0s_n$. If $|z_P-z_{P'}|\ge8A_0s_n$, then $|x-y|>\eps$ for $y\in P'$, and $|K(z_P-z_{P'})-K(x-y)|\le As_n|z_P-z_{P'}|^{-2}$. The sum of these differences, multiplied by $m_{P'}$, is at most $A$ by \eqref{eq:atom}. There are at most $A$ other atoms $P'$, and each of them contributes at most $A$ to both quantities. So $|u(P)-T_{K,\eps}\one_R(x)|\le A$, and \eqref{eq:uL2} follows from $\|T_{K,\eps}\one_R\|_{L^2(\mu)}^2\le C_1^2\mu(R)$.
+\end{proof}
+
+\subsection{Sums over exterior atoms}
+Let $Q\in\cD^\tau$, $Q\subset R$, be a cube of generation $i\le n$. For atoms $P\subset Q$ let
+\[
+d(P)=\min\bigl(s_i,\ \min\{|z_P-z_{P'}|:P'\in\cP(R),\ P'\not\subset Q\}\bigr),\qquad l(P)=1+\log\frac{s_i}{d(P)} .
+\]
+Then $d(P)\ge a_1s_n$. If $d(P)\le\theta s_i<s_i$, then every point of $P$ has a distance of at most $A\theta s_i$ from $E\setminus Q$. So Lemma~\ref{l:bdry} gives
+\begin{equation}\label{eq:lmean}
+\ang{l^q}_Q\le A_q\qquad(q\ge0).
+\end{equation}
+Consider the exterior sums, for $P\subset Q$ and $r\ge2$,
+\[
+w(P)=\sum_{P'\not\subset Q}m_{P'}\kappa(z_P-z_{P'}),\qquad w_r(P)=\sum_{P'\not\subset Q}\bigl(m_{P'}\kappa(z_P-z_{P'})\bigr)^r .
+\]
+
+\begin{lemma}\label{l:ext}
+Let $P,\tilde P\subset Q$ be atoms and $h=|z_P-z_{\tilde P}|$.
+\begin{enumerate}
+\item[(a)] $|w(P)-w(\tilde P)|\le A(l(P)+l(\tilde P))$ and $|w_r(P)|\le A_r$.
+\item[(b)] If $h\le d(P)/2$, then $l(\tilde P)\le2l(P)$ and $|w(P)-w(\tilde P)|\le A\,h/d(P)$, $|w_r(P)-w_r(\tilde P)|\le A_r\,h/d(P)$.
+\item[(c)] $\ang w_Q=W_Q:=\ang v_Q+j\ang u_Q$ and $|w(P)-W_Q|\le Al(P)$.
+\item[(d)] If the parent $\widehat Q$ of $Q$ lies in $R$, then $|W_Q-W_{\widehat Q}|\le A$. If $Q_1,Q_2\subset R$ are cubes of $\cD^\tau$ of generations $i_1,i_2\le n$ that lie in a disc of radius $r\ge\max(s_{i_1},s_{i_2})$, then $|W_{Q_1}-W_{Q_2}|\le A\bigl(1+\log\frac r{\min(s_{i_1},s_{i_2})}\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The atoms $P'\not\subset Q$ with $|z_{P'}-z_Q|<4A_0s_i$ contribute at most $Al(P)$ to $w(P)$ and at most $Al(\tilde P)$ to $w(\tilde P)$ by \eqref{eq:atom}. For the other atoms $P'$ we have $|\kappa(z_P-z_{P'})-\kappa(z_{\tilde P}-z_{P'})|\le As_i|z_{P'}-z_Q|^{-2}$, and the sum of these terms is at most $A$. As $m_{P'}\le As_n\le A|z_P-z_{P'}|$, we have $|w_r(P)|\le A_r\sum m_{P'}s_n|z_P-z_{P'}|^{-2}\le A_rs_n/d(P)\le A_r$.
+
+(b) By the definition of $d(P)$ we have $|z_P-z_{P'}|\ge d(P)$ for all $P'\not\subset Q$. So $|z_{\tilde P}-z_{P'}|\ge\frac12|z_P-z_{P'}|$, $d(\tilde P)\ge d(P)/2$ and $l(\tilde P)\le l(P)+\log2$. Hence $|w(P)-w(\tilde P)|\le A\sum_{P'\not\subset Q}m_{P'}h|z_P-z_{P'}|^{-2}\le Ah/d(P)$. For $w_r$ use also $|m_{P'}\kappa(z_P-z_{P'})|\le A$ and $|m_{P'}\kappa(z_{\tilde P}-z_{P'})|\le A$.
+
+(c) The sum of $m_Pm_{P'}\kappa(z_P-z_{P'})$ over all $P\ne P'$ in $Q$ is $0$, because $\kappa$ is odd. So $\ang w_Q=\ang{v+ju}_Q$. The estimate follows from (a) and \eqref{eq:lmean}.
+
+(d) We prove the second statement; the first one is a special case. By (c), $W_{Q_\iota}$ is the mean over $P\subset Q_\iota$ of the exterior sum for $Q_\iota$. The atoms $P'$ with a distance of at most $4r$ from the disc contribute at most $A(\ang l_{Q_\iota}+\log(r/s_{i_\iota}))$ to it. The contributions of the other atoms $P'$ to $W_{Q_1}$ and $W_{Q_2}$ differ by at most $\sum Ar\,m_{P'}|z_{P'}-z_{Q_1}|^{-2}\le A$.
+\end{proof}
+
+\subsection{Divided differences}
+Let $S$ be a finite set of points of $\C$ and $f:S\to\mathbb D$. The \emph{divided difference} of $f$ is
+\[
+f[S]=\sum_{p\in S}f(p)\prod_{q\in S\setminus\{p\}}\kappa(p-q).
+\]
+For $a\ne b$ in $S$, \eqref{eq:pf} gives
+\begin{equation}\label{eq:dd1}
+f[S]=\kappa(a-b)\bigl(f[S\setminus\{b\}]-f[S\setminus\{a\}]\bigr).
+\end{equation}
+So $f[S]=0$ if $f$ is constant and $|S|\ge2$. If $|a-b|=\diam S$, then
+\begin{equation}\label{eq:dd2}
+|f[S]|\le\frac2{\diam S}\bigl(|f[S\setminus\{a\}]|+|f[S\setminus\{b\}]|\bigr).
+\end{equation}
+For $z\notin S$ we apply the first statement to the constant $1$ on $S\cup\{z\}$ and obtain the partial fractions
+\begin{equation}\label{eq:pf2}
+\prod_{p\in S}\kappa(z-p)=\sum_{p\in S}\kappa(z-p)\prod_{q\in S\setminus\{p\}}\kappa(p-q).
+\end{equation}
+
+Let $Q$ be a cube as above. For a function $f$ on the atoms of $Q$ and a set $S$ of such atoms we form $f[S]$ with the centres, and we write $m_S=\prod_{P\in S}m_P$. Let $e_P^Q(t)$ be the product in \eqref{eq:eP}, taken only over the atoms $P'\subset Q$, $P'\neq P$.
+
+\begin{lemma}\label{l:dd}
+Let $f$ be a $\mathbb D$-valued function on the atoms of $Q$, $\theta>0$ and $q\ge0$, such that
+\[
+|f(P)|\le\theta\,l(P)^q\quad\text{and}\quad|f(P)-f(\tilde P)|\le\theta\,l(P)^q\,\frac{|z_P-z_{\tilde P}|}{d(P)}\ \text{ if }|z_P-z_{\tilde P}|\le\frac{d(P)}2 .
+\]
+Then for $m=1,\dots,M$
+\[
+\sum_{|S|=m+1}m_S\,|f[S]|\le A_q\,\theta\,\mu(Q),\qquad\Bigl|\sum_{P\subset Q}m_Pf(P)\,[e_P^Q]_m\Bigr|\le A_q\,\theta\,\mu(Q).
+\]
+\end{lemma}
+
+\begin{proof}
+The second estimate follows from the first one, because $\sum_Pm_Pf(P)[e_P^Q]_m=\sum_{|S|=m+1}m_S\,f[S]$. For the first one let $L(S)=1+\log(4A_0s_i/\diam S)\ge1$. We prove by induction on $m$ that for all $p\ge0$
+\[
+\sum_{|S|=m+1}m_S\,|f[S]|\,L(S)^p\le A_{p,q}\,\theta\,\mu(Q).
+\]
+
+\emph{$m=1$.} Let $S=\{P,P'\}$ and $h=|z_P-z_{P'}|$. Then $|f[S]|\le\frac2h|f(P)-f(P')|$. If $h\le d(P)/2$, this is at most $2\theta l(P)^q/d(P)$, and by \eqref{eq:atom}, applied to dyadic annuli, the sum of $m_{P'}L(S)^p$ over these $P'$ is at most $A_pd(P)l(P)^p$. If $h>d(P)/2$ and $h>d(P')/2$, then $|f[S]|\le\frac{2\theta}h(l(P)^q+l(P')^q)$, and the sum of $m_{P'}L(S)^p/h$ over $d(P)/2<h\le2A_0s_i$ is at most $A_pl(P)^{p+1}$. By symmetry the whole sum is at most $A\theta\sum_{P\subset Q}m_Pl(P)^{p+q+1}\le A_{p,q}\,\theta\,\mu(Q)$, see \eqref{eq:lmean}.
+
+\emph{From $m$ to $m+1$.} Let $|S|=m+2$, and let the points $a,b\in S$ realize $\diam S$. By \eqref{eq:dd2} the sum for $m+1$ is at most
+\[
+2\sum_{|S'|=m+1}m_{S'}\,|f[S']|\sum_{b\in S'}\ \sum_am_a\,\frac{1}{|z_a-z_b|}\Bigl(1+\log\frac{4A_0s_i}{|z_a-z_b|}\Bigr)^p,
+\]
+where $a$ runs through the atoms with $\diam S'\le|z_a-z_b|\le2A_0s_i$. The inner sum is at most $A_pL(S')^{p+1}$. So the claim for $m+1$ and $p$ follows from the claim for $m$ and $p+1$.
+\end{proof}
+
+\begin{lemma}\label{l:chib}
+$|\lambda_Q^{(m)}|+|\chi_Q^{(m)}|\le A$ for $2\le m\le M$. If the parent $\widehat Q$ lies in $R$, then $|\lambda_Q^{(m)}-\lambda_{\widehat Q}^{(m)}|+|\chi_Q^{(m)}-\chi_{\widehat Q}^{(m)}|\le A$ for $1\le m\le M$.
+\end{lemma}
+
+\begin{proof}
+We expand the factors of $e_P$ that belong to atoms $P'\not\subset Q$, and write $W_Q=\lambda_Q^{(1)}+j\chi_Q^{(1)}$ as in Lemma~\ref{l:ext}:
+\begin{equation}\label{eq:fm}
+e_P\,e^{-tW_Q}=e_P^Q\sum_{m=0}^Mt^mf_m(P),\qquad\sum_{m=0}^Mt^mf_m=\exp\Bigl(t(w-W_Q)+\sum_{r=2}^M\frac{(-1)^{r-1}}r\,t^rw_r\Bigr).
+\end{equation}
+By Lemma~\ref{l:ext} the function $f_m$ satisfies the assumptions of Lemma~\ref{l:dd} with $q=m$ and some $\theta=A$. The coefficient of $t^m$ in $e_Qe^{-tW_Q}$ is $\mu(Q)^{-1}\sum_{m_1+m_2=m}\sum_{P\subset Q}m_Pf_{m_2}(P)[e_P^Q]_{m_1}$. It is bounded by Lemma~\ref{l:dd} for $m_1\ge1$ and by \eqref{eq:lmean} for $m_1=0$. The first statement follows by taking the logarithm. The second one is trivial for $m\ge2$, and for $m=1$ it is Lemma~\ref{l:ext}(d).
+\end{proof}
+
+\subsection{The densities change little on most scales}
+For $P\in\cP(R)$ and $k\le i\le n$ let $Q_i(P)$ be the cube of $\cD_i^\tau$ that contains $P$. For $k<i\le n$ and $1\le m\le M$ let
+\[
+\alpha_i^{(m)}(P)=\lambda^{(m)}_{Q_i(P)}-\lambda^{(m)}_{Q_{i-1}(P)},\qquad\beta_i^{(m)}(P)=\chi^{(m)}_{Q_i(P)}-\chi^{(m)}_{Q_{i-1}(P)} .
+\]
+
+\begin{lemma}\label{l:drift}
+For $m=1,\dots,M$ we have
+\[
+\sum_{i=k+1}^n\ang{|\alpha_i^{(m)}|^2}_R\le A(1+V(R)),\qquad\sum_{i=k+1}^n\ang{|\beta_i^{(m)}|^2}_R\le A(1+V(R))^{1-2^{1-m}} .
+\]
+\end{lemma}
+
+The point is that the exponent $1-2^{1-m}$ is smaller than $1$.
+
+\begin{proof}
+Denote the two sums by $\mathcal A_m$ and $\mathcal B_m$, and let $\mathbb E_i$ be the conditional expectation with respect to the partition of $\cP(R)$ into the cubes of generation $i$. The functions $P\mapsto\lambda^{(1)}_{Q_i(P)}+j\chi^{(1)}_{Q_i(P)}=\mathbb E_i(v+ju)(P)$ form a martingale, which begins with $0$ for $i=k$ and ends with $v+ju$ for $i=n$. So $\mathcal A_1=V(R)$ and $\mathcal B_1=\ang{|u|^2}_R\le A$ by \eqref{eq:uL2}.
+
+By \eqref{eq:eP} we have $e_{Q_{i-1}(P)}=\mathbb E_{i-1}(e_{Q_i(\cdot)})(P)$. We divide by the left-hand side and get
+\[
+\mathbb E_{i-1}\exp\Bigl(\sum_{m=1}^Mt^m(\alpha_i^{(m)}+j\beta_i^{(m)})\Bigr)=1 .
+\]
+The coefficient of $t^m$ in the exponential is $\alpha_i^{(m)}+j\beta_i^{(m)}$ plus a polynomial in the numbers with smaller upper index, all monomials of which have a degree of at least $2$. As $j^2=0$, the monomials in the $j$-part contain exactly one factor $\beta$ and at least one factor $\alpha$. All these numbers are bounded by Lemma~\ref{l:chib}. Hence
+\[
+|\mathbb E_{i-1}\alpha_i^{(m)}|\le A\sum_{m',m''<m}\mathbb E_{i-1}|\alpha_i^{(m')}\alpha_i^{(m'')}|,\qquad|\mathbb E_{i-1}\beta_i^{(m)}|\le A\sum_{m',m''<m}\mathbb E_{i-1}|\beta_i^{(m')}\alpha_i^{(m'')}| .
+\]
+
+Let $g_k,\dots,g_n$ be an adapted sequence of functions on $\cP(R)$ with $|g_i|\le G$. Put $d_i=\mathbb E_{i-1}(g_i-g_{i-1})$ and $h_i=g_i-g_{i-1}-d_i$. Then
+\[
+\ang{|g_i|^2}_R=\ang{|g_{i-1}+d_i|^2}_R+\ang{|h_i|^2}_R\ge\ang{|g_{i-1}|^2}_R-2G\ang{|d_i|}_R+\ang{|h_i|^2}_R .
+\]
+We add these inequalities and use $|d_i|\le2G$. The result is
+\[
+\sum_{i=k+1}^n\ang{|g_i-g_{i-1}|^2}_R=\sum_i\ang{|h_i|^2+|d_i|^2}_R\le G^2+4G\sum_i\ang{|d_i|}_R .
+\]
+For $2\le m\le M$ we apply this to $g_i=\lambda^{(m)}_{Q_i(\cdot)}$ and to $g_i=\chi^{(m)}_{Q_i(\cdot)}$, which are bounded by Lemma~\ref{l:chib}. By the Cauchy--Schwarz inequality
+\[
+\mathcal A_m\le A\Bigl(1+\sum_{m',m''<m}(\mathcal A_{m'}\mathcal A_{m''})^{1/2}\Bigr),\qquad\mathcal B_m\le A\Bigl(1+\sum_{m',m''<m}(\mathcal B_{m'}\mathcal A_{m''})^{1/2}\Bigr).
+\]
+The lemma follows by induction, since $\frac12(1-2^{1-m'})+\frac12=1-2^{-m'}\le1-2^{1-m}$ for $m'\le m-1$.
+\end{proof}
+
+\subsection{Flat scales and the Menger curvature}\label{ss:flat}
+In this section we estimate $V(R)$ by the number of scales on which $\mu$ is not nearly flat. For three different points let $\mathfrak c$ be their \emph{Menger curvature}, that is, the inverse of the radius of the circle through them, and $\mathfrak c=0$ if they are collinear.
+
+\begin{lemma}\label{l:menger}
+Let $x_1,x_2,x_3$ be different points, and let $\alpha_1,\alpha_2,\alpha_3$ be the angles of the triangle, with $\{i,k,l\}=\{1,2,3\}$ in the sums. Then
+\[
+\sum_{i=1}^32\re\frac1{(x_i-x_k)\overline{(x_i-x_l)}}=\mathfrak c^2,\quad p_K:=\sum_{i=1}^32\re\bigl(K(x_i-x_k)\overline{K(x_i-x_l)}\bigr)=-\mathfrak c^2(1+8\cos\alpha_1\cos\alpha_2\cos\alpha_3).
+\]
+So $p_K\ge-2\mathfrak c^2$ always, and $p_K\ge3\mathfrak c^2$ if one of the angles is at least $3\pi/4$.
+\end{lemma}
+
+\begin{proof}
+The first formula is due to Melnikov \cite{Me}. The sum $p_K$ is invariant under translations and rotations, since $K(e^{i\theta}w)=e^{-3i\theta}K(w)$, and homogeneous of degree $-2$. If the points are collinear, then $p_K=\sum_i2/((x_i-x_k)(x_i-x_l))=0$ for real $x_i$. Otherwise we may assume that $|x_i|=1$. Then $\overline{x_i}=1/x_i$, and
+\[
+K(x_i-x_k)=\frac{-1}{x_ix_k(x_i-x_k)},\quad\overline{K(x_i-x_l)}=\frac{(x_ix_l)^2}{x_i-x_l},\quad K(x_i-x_k)\overline{K(x_i-x_l)}=-\frac{x_i^2x_l^3}{\sigma_3(x_i-x_k)(x_i-x_l)},
+\]
+where $\sigma_1,\sigma_2,\sigma_3$ are the elementary symmetric functions of $x_1,x_2,x_3$. With $\pi_3=x_1^3+x_2^3+x_3^3$ we get
+\[
+p_K=-\frac1{\sigma_3}\sum_{i=1}^3\frac{x_i^2(\pi_3-x_i^3)}{(x_i-x_k)(x_i-x_l)}=\frac{h_3-\pi_3}{\sigma_3},
+\]
+since $\sum_ix_i^\nu/((x_i-x_k)(x_i-x_l))$ is the complete symmetric polynomial $h_{\nu-2}$. As $\pi_3=\sigma_1^3-3\sigma_1\sigma_2+3\sigma_3$, $h_3=\sigma_1^3-2\sigma_1\sigma_2+\sigma_3$ and $\sigma_2/\sigma_3=\overline{\sigma_1}$, this is $|\sigma_1|^2-2$. Finally $|\sigma_1|^2=3+2(\cos2\alpha_1+\cos2\alpha_2+\cos2\alpha_3)=1-8\cos\alpha_1\cos\alpha_2\cos\alpha_3$.
+
+The product of the three cosines is at most $\frac18$. If $\alpha_1\ge3\pi/4$, then $\cos\alpha_1\le-\frac1{\sqrt2}$ and $\cos\alpha_2\cos\alpha_3\ge\cos(\alpha_2+\alpha_3)=-\cos\alpha_1\ge\frac1{\sqrt2}$. So the product is at most $-\frac12$.
+\end{proof}
+
+A triple of different points is called \emph{fat} if it is not collinear and all angles are smaller than $3\pi/4$. Let $S(R)$ be the sum of $m_Pm_{P'}m_{P''}\,\mathfrak c^2(z_P,z_{P'},z_{P''})$ over all unordered triples of different atoms of $R$, and let $F(R)$ be the part of this sum that belongs to the fat triples.
+
+\begin{lemma}\label{l:VF}
+$|\mu(R)V(R)-S(R)|\le A\mu(R)$ and $V(R)\le A+2F(R)/\mu(R)$.
+\end{lemma}
+
+\begin{proof}
+We expand $\mu(R)V(R)=\sum_Pm_P|v(P)|^2$. The terms with $P'=P''$ give at most $4\sum_{P\ne P'}m_Pm_{P'}^2|z_P-z_{P'}|^{-2}\le A\mu(R)$, and by Lemma~\ref{l:menger} the other terms give $S(R)$. In the same way
+\[
+A\mu(R)\ge\mu(R)\ang{|u|^2}_R\ge\sum m_Pm_{P'}m_{P''}\,p_K(z_P,z_{P'},z_{P''})\ge3(S(R)-F(R))-2F(R).
+\]
+Here we used \eqref{eq:uL2}. So $S(R)\le A\mu(R)+\frac53F(R)$.
+\end{proof}
+
+This is the only place, besides Lemma~\ref{l:drift}, where the boundedness of $T_K$ is used.
+
+\emph{Good scales.} Fix $\eps\in(0,\frac1{10}]$, and an integer $n_1=n_1(\eps)\ge1$ with $s_{n_1}\le c_6\eps^2$, where $c_6=c_6(C_0)$ is small. Let $x=z_P$, $P\in\cP(R)$, and $l\in\Z$. The pair $(x,l)$ is called \emph{good} if
+\[
+k\le l\le n-n_1,\qquad\dist(x,E\setminus R)\ge4s_l,
+\]
+and there is a line $L$ with $\dist(y,L)\le\eps s_l$ for all $y\in E\cap B(x,2s_l)$. Otherwise it is \emph{bad}. All distances between different atoms of $R$ lie in $[s_{n+C_2+1},s_{k-C_2})$ with an integer $C_2$ that depends only on $C_0$. Let $b(x)$ be the number of those $l\in[k-C_2,n+C_2]$ for which $(x,l)$ is bad.
+
+\begin{lemma}\label{l:FR}
+There are $\eps_1>0$ and a function $\varpi(\eps)$ with $\varpi(\eps)\to0$ for $\eps\to0$, which depend only on $C_0$ and $C_1$, such that for $0<\eps\le\eps_1$
+\[
+F(R)\le A\sum_{P\in\cP(R)}m_P\,b(z_P)+\varpi(\eps)\,\mu(R)\,(1+V(R)).
+\]
+\end{lemma}
+
+\begin{proof}
+In this proof $x,y,z,\dots$ are centres of atoms of $R$, $m_x$ is the mass of the atom with the centre $x$, and $B_l(x)=B(x,s_l)$. For $k\le l\le n-n_1$ let
+\[
+\beta(x,l)^2=\inf_L\,s_l^{-3}\sum_{z\in B_l(x)}m_z\dist(z,L)^2,
+\]
+and let $L_{x,l}$ be a line for which the infimum is attained. If $(x,l)$ is good, then all atoms with centres in $B(x,3s_l)$ belong to $R$, and they are small in comparison with $s_l$, because $l\le n-n_1$ and $c_6$ is small. So by AD-regularity we find in $B_l(x)$ two discs $B_1,B_2$ of radius $cs_l$ with a distance of at least $c's_l$, such that the atoms with centres in $B_1$, and those with centres in $B_2$, have a mass of at least $c''s_l$.
+
+\emph{(1) If $(x,l)$ is good, then $\beta(x,l)\le A\eps$, and $\dist(z,L_{x,l})\le A\eps s_l$ for all $z\in B_l(x)$.} The first statement is clear from the definition with the line $L$ there. By Chebyshev's inequality each of the discs $B_1,B_2$ contains a centre whose distance from $L_{x,l}$ is at most $A\beta(x,l)s_l\le A\eps s_l$; its distance from $L$ is at most $\eps s_l$. So in $B_l(x)$ the lines $L$ and $L_{x,l}$ have a distance of at most $A\eps s_l$.
+
+\emph{(2) If $(x,l)$ and $(x,l+1)$ are good, then the angle between $L_{x,l}$ and $L_{x,l+1}$ is at most $A(\beta(x,l)+\beta(x,l+1))$.} We use Chebyshev's inequality for both lines in two discs of radius $cs_{l+1}$ in $B_{l+1}(x)$.
+
+\emph{(3) A consequence for fat triples.} Let $\{x,y,z\}$ be a fat triple, let $x,y$ be the end points of the shortest side, and let $h=|x-y|$ and $h'=|x-z|\ge h$. The largest angle lies in $[\pi/3,3\pi/4)$, and $\mathfrak c$ is equal to twice its sine divided by the longest side; so $\mathfrak c\le2/h'$. The angle at $z$ is the smallest one. If the angle at $x$ were smaller than $\pi/8$, then the angle at $z$ would also be smaller than $\pi/8$, and the angle at $y$ would be larger than $3\pi/4$. So the lines $xy$ and $xz$ make an angle of at least $\pi/8$. Let $s_{i+1}\le h<s_i$ and $s_{i'+1}\le h'<s_{i'}$; then $k-C_2\le i'\le i\le n+C_2$. \emph{Suppose that $(x,l)$ is good for all $l\in[i',i]$.} By (1) the line $xy$ makes an angle of at most $A\eps$ with $L_{x,i}$, and $xz$ makes an angle of at most $A\eps$ with $L_{x,i'}$. By (2), $\frac\pi8\le A\eps+A\sum_{l=i'}^i\beta(x,l)$. So for small $\eps$ the sum is at least $c_7$. As $\beta(x,l)\le A\eps$, we get
+\[
+i-i'+1\ge\frac{c_8}\eps,\qquad1\le A\,(i-i'+1)\sum_{l=i'}^i\beta(x,l)^2 .
+\]
+
+\emph{(4) Summation.} For given $x$ and $i'\le i$ the pairs $(y,z)$ in (3) have a mass of at most $As_is_{i'}$, and $\mathfrak c^2\le As_{i'}^{-2}$. So
+\[
+F(R)\le A\sum_xm_x\sum_{i'\le i}100^{-(i-i')}\Bigl(\one_{\{\text{some }(x,l),\,i'\le l\le i,\text{ is bad}\}}+\one_{\{i-i'+1\ge c_8/\eps\}}(i-i'+1)\sum_{\substack{i'\le l\le i\\(x,l)\text{ good}}}\beta(x,l)^2\Bigr).
+\]
+The first part is at most $A\sum_xm_xb(x)$, because for every $l$ the sum of $100^{-(i-i')}$ over all pairs $(i',i)$ with $i'\le l\le i$ is at most $A$. The second part is at most $\varpi_1(\eps)\sum_xm_x\sum_{l:(x,l)\text{ good}}\beta(x,l)^2$, where $\varpi_1(\eps)=A\sum_{q\ge c_8/\eps-1}(q+1)^2100^{-q}$.
+
+\emph{(5) Let $(x,l)$ be good, and let $I$ be the sum of $m_{y_1}m_{y_2}m_{y_3}\mathfrak c^2(y_1,y_2,y_3)$ over all ordered triples of centres in $B(x,3s_l)$ with mutual distances of at least $c_9s_l$. Then $\beta(x,l)^2\le As_l^{-1}I$.} For small $c_9$ there are three centres in $B(x,s_l/2)$ with mutual distances of at least $10c_9s_l$, and the atoms with centres in the discs $B_1,B_2,B_3$ of radius $c_9s_l$ around them have masses of at least $cs_l$. By Chebyshev's inequality we find $x_\iota\in B_\iota$ such that $\mathfrak c^2(x_1,x_2,x_3)\le As_l^{-3}I$ and
+\[
+\sum_zm_z\,\mathfrak c^2(x_\iota,x_{\iota'},z)\le As_l^{-2}I\qquad(1\le\iota<\iota'\le3),
+\]
+
+where the sum is over the $z\in B(x,3s_l)$ with $|z-x_\iota|,|z-x_{\iota'}|\ge c_9s_l$. The distances between $x_1,x_2,x_3$ are at least $8c_9s_l$. Let $L_{\iota\iota'}$ be the line through $x_\iota$ and $x_{\iota'}$. As $\mathfrak c(x_\iota,x_{\iota'},z)=2\dist(z,L_{\iota\iota'})/(|z-x_\iota||z-x_{\iota'}|)$, we have $\dist(z,L_{\iota\iota'})\le As_l^2\,\mathfrak c(x_\iota,x_{\iota'},z)$ for $z\in B_l(x)$. If $z\in B_l(x)$ has a distance of at least $c_9s_l$ from $x_1$ and $x_2$, we use this for $L_{12}$. If $|z-x_1|<c_9s_l$, then $z$ is far from $x_2$ and $x_3$, and
+\[
+\dist(z,L_{12})\le\dist(z,L_{23})+A\dist(x_1,L_{23})\le As_l^2\bigl(\mathfrak c(x_2,x_3,z)+\mathfrak c(x_1,x_2,x_3)\bigr),
+\]
+because both lines contain $x_2$ and $|x_1-x_2|\ge8c_9s_l$. If $|z-x_2|<c_9s_l$, we use $L_{13}$ in the same way. We add the squares and get $\sum_{z\in B_l(x)}m_z\dist(z,L_{12})^2\le As_l^4(s_l^{-2}I+s_l\cdot s_l^{-3}I)=As_l^2I$. This is (5).
+
+\emph{(6) End of the proof.} We multiply (5) by $m_x$ and add over all good pairs $(x,l)$. A given triple with the largest side $h$ is used only for $l$ with $c_9s_l\le h\le6s_l$ and for $x$ in the discs of radius $3s_l$ around its points. So
+\[
+\sum_xm_x\sum_{l:(x,l)\text{ good}}\beta(x,l)^2\le A\,S(R)\le A\mu(R)(1+V(R))
+\]
+by Lemma~\ref{l:VF}. With (4) the lemma follows, with $\varpi=A\varpi_1$.
+\end{proof}
+
+\begin{corollary}\label{c:Vb}
+There is $\eps_0>0$, which depends only on $C_0$ and $C_1$, such that for $\eps=\eps_0$ in the definition of $b$
+\[
+V(R)\le A\Bigl(1+\frac1{\mu(R)}\sum_{P\in\cP(R)}m_P\,b(z_P)\Bigr).
+\]
+\end{corollary}
+
+\begin{proof}
+By Lemmas~\ref{l:VF} and \ref{l:FR}, $V(R)\le A+A\mu(R)^{-1}\sum_Pm_Pb(z_P)+2\varpi(\eps)(1+V(R))$. We choose $\eps_0$ with $2\varpi(\eps_0)\le\frac12$ and use that $V(R)$ is finite.
+\end{proof}
+
+From now on $\eps=\eps_0$ is fixed.
+
+\subsection{A compactness lemma}\label{ss:clem}
+Let $\mathcal W(\mu)$ be the set of all weak limits of measures $\mu_{x_h,\sigma_h}$, $\mu_{x,\sigma}(A)=\sigma^{-1}\mu(x+\sigma A)$, with $x_h\in E$ and $\sigma_h/\diam E\to0$. (If $E$ is unbounded, then every sequence $\sigma_h>0$ is allowed.) As in Lemma~\ref{l:comp}(a), these measures are AD-regular with unbounded support, and $0$ is in the support. For $M\ge2$ we consider the hypothesis
+\begin{equation*}
+\tag{$\mathrm H_M$}\label{eq:HM}
+\begin{minipage}{0.82\textwidth}
+\emph{for every $\nu\in\mathcal W(\mu)$ that satisfies \eqref{eq:cd} up to the order $M$ there is a line $L$ with $\dist(y,L)<\eps_0$ for all $y\in\supp\nu$ with $|y|\le2$.}
+\end{minipage}
+\end{equation*}
+
+\begin{lemma}\label{l:cl}
+Assume \eqref{eq:HM}. There are an integer $J\ge1$ and $\eta_1>0$ such that the following is true. Let $k\ge k_E$ and $k+J\le l\le n-J$. Let $x\in E$ be a point for which no line $L$ satisfies $\dist(y,L)\le\eps_0s_l$ for all $y\in E\cap B(x,2s_l)$. Then there are $\tau$ and a cube $Q\in\cD^\tau$ with $x\in Q$, of a generation $i\in[l-J,l]$, such that
+\begin{equation}\label{eq:jump}
+\sum_{Q'}\sum_{m=1}^M\bigl|\chi_{Q'}^{(m)}-\chi_{\widehat{Q'}}^{(m)}\bigr|^2\ge\eta_1,
+\end{equation}
+where $Q'$ runs through the cubes $Q'\subset Q$ in $\cD^\tau$ of the generations $i+1,\dots,l+J$. Here $\widehat{Q'}$ is the parent of $Q'$, and the numbers $\chi^{(m)}$ are computed with the atoms of generation $n$ in the cube $R'\in\cD_k^\tau$ that contains $x$.
+\end{lemma}
+
+For the proof we need two facts on divided differences. Let $\rho>0$, and let $\sigma$ be one of the following measures: (i) the restriction to $B(0,\rho)$ of an AD-regular measure with the constant $C_0$; (ii) a finite sum $\sum_Pm_P\delta_{z_P}$ with $z_P\in B(0,\rho)$, such that for some $r_1>0$ the distances between different points $z_P$ are at least $r_1$ and $\sigma(B(z,r))\le Ar$ for all $z$ and $r\ge r_1$. Integrals over $\sigma^{m+1}$ are always taken over the $(m+1)$-tuples of \emph{different} points. In case (i) this makes no difference, since $\sigma$ has no atoms. $A(\rho)$ denotes constants that also depend on $\rho$.
+
+\begin{lemma}\label{l:ddint}
+Let $\psi:\C\to\mathbb D$ satisfy $|\psi(z)-\psi(z')|\le\Lambda|z-z'|$, and let $p=1+\frac1{2M}$. Then for $1\le m\le M$
+\[
+\int|\psi[\{z_0,\dots,z_m\}]|^p\,d\sigma(z_0)\cdots d\sigma(z_m)\le A(\rho)\,\Lambda^p .
+\]
+\end{lemma}
+
+\begin{proof}
+For $0\le\beta<1$ let $I_m(\beta)=\int|\psi[S]|^p(\diam S)^{-\beta}d\sigma^{m+1}$ with $S=\{z_0,\dots,z_m\}$. Since $|\psi[\{z_0,z_1\}]|\le2\Lambda$, we have $I_1(\beta)\le A(\rho)\Lambda^p/(1-\beta)$. By \eqref{eq:dd2},
+\[
+I_{m+1}(\beta)\le A\,I_m(\beta+p-1),\qquad\text{because}\quad\int_{|w-z|\ge r}|w-z|^{-p-\beta}\,d\sigma(w)\le A(\rho)\,r^{1-p-\beta}.
+\]
+We begin with $\beta=0$. After at most $M-1$ steps we arrive at $I_1(\beta)$ with $\beta\le(M-1)(p-1)<\frac12$.
+\end{proof}
+
+\begin{lemma}\label{l:ddlaw}
+Let $\sigma$ be as in \textup{(i)}, let $f,g$ be smooth functions on $B=B(0,\rho/2)$ with $\db f=0$ and $\db g+\dd f=0$, and let
+\[
+C(z)=\int\frac{d\sigma(w)}{z-w}+f(z),\qquad u(z)=\int K(z-w)\,d\sigma(w)+g(z)\qquad(z\in B).
+\]
+For $\phi\in C_c^\infty(B)$ let $\psi=\phi\,e^{t(f+jg)}$. Then, coefficient by coefficient in $t$,
+\begin{equation}\label{eq:ddlaw}
+\bigl\langle\db(e^{tC}),\phi\bigr\rangle+j\,\bigl\langle\db(tue^{tC})+\dd(e^{tC}),\phi\bigr\rangle=\pi t\sum_{m\ge0}\frac{t^m}{(m+1)!}\int\psi[\{z_0,\dots,z_m\}]\,d\sigma(z_0)\cdots d\sigma(z_m).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal L=\db+j\dd$; this is a derivation on $\mathbb D$-valued functions. By \eqref{eq:der} for a point mass, $\mathcal L\kappa(\cdot-p)=\pi\delta_p$. Let $W=C+ju=W_1+f+jg$ with $W_1=\int\kappa(\cdot-w)\,d\sigma(w)$. Since $e^{tW}=e^{tC}(1+jtu)$, the left-hand side of \eqref{eq:ddlaw} is $\langle\mathcal L(e^{tW}),\phi\rangle$. As $\mathcal L(f+jg)=\db f+j(\db g+\dd f)=0$,
+\[
+\bigl\langle\mathcal L(e^{tW}),\phi\bigr\rangle=-\int e^{tW_1}e^{t(f+jg)}\,\mathcal L\phi\,dA=-\int e^{tW_1}\,\mathcal L\psi\,dA=-\sum_{m\ge1}\frac{t^m}{m!}\int W_1^m\,\mathcal L\psi\,dA .
+\]
+The term with $m=0$ is $-\int\mathcal L\psi\,dA=0$. Now $\int|z-w|^{-1}d\sigma(w)\le A(\rho)(1+\log^+(1/\delta(z)))$ is in $L^m_{\rm loc}$ by \eqref{eq:nbh}, so Fubini's theorem can be used. By \eqref{eq:pf2}, for different points $z_1,\dots,z_m$,
+\[
+-\int\prod_{\iota=1}^m\kappa(z-z_\iota)\,\mathcal L\psi(z)\,dA(z)=\pi\sum_{\iota=1}^m\psi(z_\iota)\prod_{\iota'\ne\iota}\kappa(z_\iota-z_{\iota'})=\pi\,\psi[\{z_1,\dots,z_m\}].
+\]
+We integrate with respect to $\sigma^m$ and replace $m$ by $m+1$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{l:cl}]
+Suppose that the lemma is false. Then for every $h\in\N$ there are numbers $k_h,l_h,n_h$ and a point $x_h$ as in the lemma with $J=h$, for which all sums in \eqref{eq:jump} are smaller than $h^{-6}$. By (D3) there are $\tau_h$ and $Q_h\in\cD^{\tau_h}_{l_h-h}$ with
+\begin{equation}\label{eq:Qh}
+E\cap B(x_h,s_{l_h-h+2})\subset Q_h .
+\end{equation}
+We pass to a subsequence for which $\tau_h=\tau$ is constant. Let $R_h\in\cD^\tau_{k_h}$ be the cube that contains $Q_h$. All products and densities are formed with the atoms of generation $n_h$ in $R_h$.
+
+\emph{Rescaling.} We use the coordinate $(z-x_h)/s_{l_h}$ and divide masses by $s_{l_h}$. This does not change the numbers $m_{P'}\kappa(z_P-z_{P'})$, and so it does not change $e_P$, $\lambda_Q^{(m)}$ and $\chi_Q^{(m)}$. Let $\mu_h=\mu_{x_h,s_{l_h}}$, and let $\mu_h^{\rm at}=\sum_{P\in\cP(R_h)}m_P\delta_{z_P}$ in the new coordinates. Now the atoms have diameters of at most $2A_0s_{n_h-l_h}\le2A_0s_h\to0$. A cube of the old generation $l_h+i$ has the size $s_i$. By \eqref{eq:Qh} the set $R_h$ contains all points of $\supp\mu_h$ in the disc $B(0,100^{h-2})$. If $E$ is bounded, then $s_{l_h}\le s_{k_E+h}$, so $s_{l_h}/\diam E\to0$. For a subsequence $\mu_h\to\nu\in\mathcal W(\mu)$, and then also $\mu_h^{\rm at}\to\nu$ weakly. By the choice of $x_h$, for every line $L$ there is $y_h\in\supp\mu_h$ with $|y_h|<2$ and $\dist(y_h,L)>\eps_0$. As in Lemma~\ref{l:comp}(a) there is $y\in\supp\nu$ with $|y|\le2$ and $\dist(y,L)\ge\eps_0$. \emph{We shall show that $\nu$ satisfies \eqref{eq:cd} up to the order $M$.} This contradicts \eqref{eq:HM}.
+
+\emph{Notation.} Let $Q_h^*\subset Q_h$ be the cube of the old generation $l_h$ that contains $x_h$; now $Q_h^*\subset B(0,2A_0)$. Put $V_h=\lambda^{(1)}_{Q_h^*}$ and $U_h=\chi^{(1)}_{Q_h}$. Every term in \eqref{eq:jump} for $Q_h$ is smaller than $h^{-6}$. So for all cubes $Q'\subset Q_h$ in $\cD^\tau$ of a generation at most $l_h+h$
+\begin{equation}\label{eq:chiconst}
+|\chi_{Q'}^{(m)}-\chi_{Q_h}^{(m)}|\le2h\cdot h^{-3}=2h^{-2}\qquad(1\le m\le M).
+\end{equation}
+By Lemma~\ref{l:chib} we may assume that $\chi^{(m)}_{Q_h}\to\chi_*^{(m)}$ for $2\le m\le M$. Let $\chi_*(t)=\sum_{m=2}^M\chi_*^{(m)}t^m$. Fix $r_0\ge2$ and $\phi\in C_c^\infty(B(0,r_0))$. Constants $A_\phi$ may depend on $\phi$ and $r_0$. Put
+\[
+S_h(\phi)=\sum_{P\in\cP(R_h)}m_P\,\phi(z_P)\,e_P(t)\,e^{-tV_h-jtU_h}\qquad\text{(modulo $t^{M+1}$)}.
+\]
+
+\emph{Claim 1. Write $S_h(\phi)=S_h'+jS_h''$. Then $S_h''-\chi_*(t)S_h'\to0$ for $h\to\infty$, in every coefficient.}
+
+Fix an integer $N\ge0$. For large $h$ the cubes $Q'\in\cD^\tau$ of the old generation $l_h+N$ that meet $B(0,r_0+1)$ are contained in $Q_h$, and their total mass is at most $A_\phi$. By Lemma~\ref{l:ext}(d), $|\lambda_{Q'}^{(1)}-V_h|\le A_\phi(1+N)$. For $P\subset Q'$ write $\phi(z_P)=\phi(z_{Q'})+\psi(P)$. By \eqref{eq:eP} and \eqref{eq:chi}
+\[
+\sum_{P\subset Q'}m_Pe_Pe^{-tV_h-jtU_h}=\mu(Q')\exp\Bigl(t(\lambda_{Q'}^{(1)}-V_h)+\sum_{m=2}^Mt^m\lambda_{Q'}^{(m)}\Bigr)\Bigl(1+j\Bigl[t(\chi_{Q'}^{(1)}-U_h)+\sum_{m=2}^Mt^m\chi_{Q'}^{(m)}\Bigr]\Bigr),
+\]
+and by \eqref{eq:chiconst} the expression in square brackets tends to $\chi_*(t)$. So the contribution of the numbers $\phi(z_{Q'})$ to $S_h''-\chi_*S_h'$ tends to $0$ for $h\to\infty$.
+
+For the contribution of $\psi$ we use \eqref{eq:fm} for the cube $Q'$:
+\[
+\sum_{P\subset Q'}m_P\,\psi(P)\,e_Pe^{-tV_h-jtU_h}=e^{t(\lambda^{(1)}_{Q'}-V_h)+jt(\chi^{(1)}_{Q'}-U_h)}\sum_{P\subset Q'}m_P\,\psi(P)\Bigl(\sum_{m=0}^Mt^mf_m(P)\Bigr)e_P^{Q'}(t).
+\]
+We have $|\psi|\le A_\phi s_N$ and $|\psi(P)-\psi(\tilde P)|\le A_\phi|z_P-z_{\tilde P}|\le A_\phi s_N|z_P-z_{\tilde P}|/d(P)$, since $d(P)\le s_N$. Hence $\psi f_m$ satisfies the assumptions of Lemma~\ref{l:dd} for $Q'$ with $\theta=A_\phi s_N$ and $q=m$. So the coefficients of this expression are at most $A_\phi(1+N)^Ms_N\,\mu(Q')$. We add over $Q'$ and see that all coefficients of $S_h''-\chi_*S_h'$ satisfy $\limsup_{h\to\infty}|\cdot|\le A_\phi(1+N)^Ms_N$. The left-hand side does not depend on $N$. We let $N\to\infty$ and obtain Claim~1.
+
+\emph{Claim 2. Let $\rho>4r_0+8A_0$ with $\nu(\partial B(0,\rho))=0$, and let $\sigma=\nu|_{B(0,\rho)}$. For a subsequence there are smooth functions $f,g$ on $B(0,\rho/2)$ with $\db f=0$ and $\db g+\dd f=0$ such that with $\psi=\phi\,e^{t(f+jg)}$}
+\begin{equation}\label{eq:claim2}
+S_h(\phi)\to\sum_{m=0}^M\frac{t^m}{(m+1)!}\int\psi[\{z_0,\dots,z_m\}]\,d\sigma(z_0)\cdots d\sigma(z_m)\qquad\text{(modulo $t^{M+1}$)}.
+\end{equation}
+
+For $|z|<\rho/2$ let $f_h(z)+jg_h(z)=\sum_{|z_P|\ge\rho}m_P\kappa(z-z_P)-V_h-jU_h$. Then $\db f_h=0$ and $\db g_h+\dd f_h=0$. All derivatives of $f_h$ and $g_h$ of order at least $1$ are bounded by $A(\rho)$. \emph{The numbers $f_h(0)$ and $g_h(0)$ are bounded, too.} Indeed, by the choice of $V_h$ the mean of $v$ over $Q_h^*$ is $V_h$. The atoms $P'$ with $|z_{P'}|<\rho$ contribute to this mean at most $A(\rho)$, because those in $Q_h^*$ contribute $0$ and for the others we have \eqref{eq:lmean}. So the mean of $f_h(z_P)$ over the atoms $P\subset Q_h^*$ is bounded. As $Q_h^*\subset B(0,2A_0)\subset B(0,\rho/4)$, $f_h(0)$ is bounded. For $g_h(0)$ the argument is the same, since the mean of $u$ over $Q_h^*$ is $\chi_{Q_h^*}^{(1)}=U_h+O(h^{-2})$ by \eqref{eq:chiconst}. So for a subsequence $f_h\to f$ and $g_h\to g$, with all derivatives, uniformly on compact subsets of $B(0,\rho/2)$.
+
+For $r\ge2$ and $|z|\le r_0$ the sum $\sum_{|z_P|\ge\rho}(m_P\kappa(z-z_P))^r$ and its derivatives with respect to $z$ are at most $A(\rho)\max_Pm_P\to0$. So we can write, for $|z_P|<r_0$,
+\[
+e_P\,e^{-tV_h-jtU_h}=E_h(z_P)\prod_{|z_{P'}|<\rho,\ P'\ne P}\bigl(1+tm_{P'}\kappa(z_P-z_{P'})\bigr),\qquad E_h\to e^{t(f+jg)}\text{ in }C^1(\overline B(0,r_0)),
+\]
+in every coefficient. Let $\psi_h=\phi E_h$. Then $\psi_h-\psi$ tends to $0$ uniformly and in the Lipschitz norm. Let $\sigma_h$ be the restriction of $\mu_h^{\rm at}$ to $B(0,\rho)$. As in the proof of Lemma~\ref{l:dd},
+\[
+S_h(\phi)=\sum_{m=0}^Mt^m\sum_{|S|=m+1}m_S\,\psi_h[S]=\sum_{m=0}^M\frac{t^m}{(m+1)!}\int\psi_h[\{z_0,\dots,z_m\}]\,d\sigma_h(z_0)\cdots d\sigma_h(z_m).
+\]
+By Lemma~\ref{l:ddint} we may replace $\psi_h$ by $\psi$ with an error that tends to $0$. For $m\ge1$ the function $\psi[\{z_0,\dots,z_m\}]$ is continuous outside the diagonals. The tuples in which two points have a distance of at most $\theta$ have a $\sigma_h^{m+1}$-measure of at most $A(\rho)\theta$ for large $h$. By Lemma~\ref{l:ddint} and H\"older's inequality their contribution is small for small $\theta$, uniformly in $h$, and the same is true for $\sigma$. Since $\sigma_h\to\sigma$ weakly and $\nu(\partial B(0,\rho))=0$, we get \eqref{eq:claim2}.
+
+\emph{Conclusion.} Let $C$ and $u$ be as in Lemma~\ref{l:ddlaw} for these $\sigma,f,g$. By \eqref{eq:ddlaw} and \eqref{eq:claim2} the left-hand side of \eqref{eq:ddlaw} is $\pi t\lim_hS_h(\phi)$ modulo $t^{M+2}$. By Claim~1 its $j$-part is $\chi_*(t)$ times its part without $j$. So for all $\phi\in C_c^\infty(B(0,r_0))$
+\[
+\bigl\langle\db(tue^{tC})+\dd(e^{tC}),\phi\bigr\rangle=\chi_*(t)\,\bigl\langle\db(e^{tC}),\phi\bigr\rangle\qquad\text{modulo }t^{M+2}.
+\]
+The derivatives of $f$ and $g$ are the limits of the derivatives of $f_h$ and $g_h$. By \eqref{eq:atom} they are the derivatives of the corresponding integrals over $\{|w|\ge\rho\}$ with respect to $\nu$. So $C-C_\nu$ and $u-u_\nu$ are constant on $B(0,r_0)$. The constant in $C$ plays no role. The constant in $u$ is determined by the coefficient of $t^2$: if it is changed by $a$, then the left-hand side changes by $at\,\db(e^{tC})=\pi at^2\nu+\dots$, and $\nu\ne0$ on $B(0,r_0)$. So it does not depend on $r_0$ and $\rho$. The function $\chi_*$ does not depend on $r_0$ either. Hence $\nu$ satisfies \eqref{eq:cd} up to the order $M$, with $\gamma_{m-1}=\chi_*^{(m)}$ for $2\le m\le M$. This contradicts \eqref{eq:HM}, and Lemma~\ref{l:cl} is proved.
+\end{proof}
+
+\subsection{End of the proof of Theorem~\ref{t:F}}
+
+\begin{proposition}\label{p:UR}
+If \eqref{eq:HM} is true for some $M\ge2$, then $\mu$ is uniformly rectifiable.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: $V(R)$ is bounded, uniformly in $n$, $k$ and $R$.} In this step $A$ may also depend on the numbers $J$ and $\eta_1$ of Lemma~\ref{l:cl}, that is, on $\mu$ and $M$; we may assume that $J\ge n_1(\eps_0)$. Let $R\in\cD_k^\tau$, $k_E\le k<n$, and let $x=z_P$ be the centre of an atom of $R$. An index $l$ is counted in $b(x)$ for one of the following reasons.
+
+(i) $l\notin[k+J,n-J]$. There are at most $A$ such $l$ in $[k-C_2,n+C_2]$.
+
+(ii) $l\in[k+J,n-J]$ and $\dist(x,E\setminus R)<4s_l$. By Lemma~\ref{l:bdry} the atoms with this property have a total mass of at most $A(s_l/s_k)^{\eta_0}\mu(R)$, and the sum over $l\ge k$ is at most $A\mu(R)$.
+
+(iii) $l\in[k+J,n-J]$, and no line $L$ satisfies $\dist(y,L)\le\eps_0s_l$ for all $y\in E\cap B(x,2s_l)$. Then we choose $\tau'$ and $Q\in\cD^{\tau'}$ from Lemma~\ref{l:cl} for $x$ and $l$. The cube $Q$ lies in a cube $R'\in\cD_k^{\tau'}$ that meets $R$. For each $\tau'$ there are at most $A$ cubes $R'$ of this kind, and $\mu(R')\le A\mu(R)$. By \eqref{eq:jump} this index $l$ contributes at most $\eta_1^{-1}$ times the sum in \eqref{eq:jump}. A given cube $Q'\subset R'$ appears in this sum only for $l$ with $|l-i'|\le J$, where $i'$ is the generation of $Q'$, and only for points $x$ in the ancestor of $Q'$ that is $2J$ generations older, or in $R'$ if this ancestor is not contained in $R'$. The atoms of $R$ with such centres have a mass of at most $A\mu(Q')$.
+
+Together this gives
+\[
+\sum_{P\in\cP(R)}m_P\,b(z_P)\le A\mu(R)+A\sum_{\tau'}\sum_{R'}\sum_{Q'\subsetneq R'}\mu(Q')\sum_{m=1}^M\bigl|\chi_{Q'}^{(m)}-\chi_{\widehat{Q'}}^{(m)}\bigr|^2 .
+\]
+For every $R'$ the sum over $Q'$ is $\mu(R')$ times the sum over $m$ and $i$ of the numbers $\ang{|\beta_i^{(m)}|^2}_{R'}$ in Lemma~\ref{l:drift}. So with $\theta=1-2^{1-M}<1$ and Corollary~\ref{c:Vb} we get
+\[
+V(R)\le A\Bigl(1+\max_{\tau',R'}V(R')^\theta\Bigr).
+\]
+The cubes $R'$ of the other families have their own atoms; this is harmless, since Lemma~\ref{l:drift} is applied to each $R'$ separately. Let $V_{k,n}$ be the supremum of $V(R)$ over all $R\in\bigcup_\tau\cD_k^\tau$. It is finite, because $|v|\le A(1+n-k)$ by \eqref{eq:atom}. So $V_{k,n}\le A(1+V_{k,n}^\theta)$, and hence $V_{k,n}\le A$, where $A$ does not depend on $k$ and $n$.
+
+\emph{Step 2: conclusion.} Let $\mathcal C_\eps f(x)=\int_{|x-y|>\eps}(x-y)^{-1}f(y)\,d\mu(y)$ be the truncated Cauchy transforms. The comparison in the proof of \eqref{eq:uL2} can also be made for the Cauchy kernel. So Step 1 gives
+\begin{equation}\label{eq:T1}
+\int_R|\mathcal C_\eps\one_R|^2\,d\mu\le A\mu(R)
+\end{equation}
+for all cubes $R$ and all $\eps=4A_0s_n$, $n\in\Z$; if $n$ is not larger than the generation of $R$, then $\diam R<\eps$ and the integrand is $0$. If $\eps$ is changed by a bounded factor, then $\mathcal C_\eps\one_R$ changes by at most $A$. So \eqref{eq:T1} is true for all $\eps>0$. The Cauchy kernel is odd. Therefore \eqref{eq:T1} and the $T(1)$ theorem of David and Journ\'e for spaces of homogeneous type \cite{DJ,Ch} imply that the operators $\mathcal C_\eps$ are bounded on $L^2(\mu)$ uniformly in $\eps$. By the theorem of Mattila, Melnikov and Verdera \cite{MMV}, $\mu$ is uniformly rectifiable.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:F}]
+Let $\mu$ be not uniformly rectifiable. By Proposition~\ref{p:UR} the hypothesis \eqref{eq:HM} is false for every $M\ge2$. So there are measures $\nu_M\in\mathcal W(\mu)$, $M=2,3,\dots$, that satisfy \eqref{eq:cd} up to the order $M$ and have the following property: for every line $L$ there is $y\in\supp\nu_M$ with $|y|\le2$ and $\dist(y,L)\ge\eps_0$. Let $\gamma_1^{(M)},\dots,\gamma_{M-1}^{(M)}$ be the numbers in \eqref{eq:cd} for $\nu_M$.
+
+\emph{For every $m$ the numbers $\gamma_m^{(M)}$, $M>m$, are bounded.} We have $0\in\supp\nu_M$. Take a smooth function $\phi$ with support in $B(0,1)$, $0\le\phi\le1$, and $\phi=1$ on $B(0,\frac12)$. We subtract the constant $V(0,1)$ of Section~\ref{s:poles} from $C_{\nu_M}$; this does not change \eqref{eq:cd}. Let $P_\phi$ and $Q_\phi$ be the functions in the proof of Lemma~\ref{l:small} for $\nu_M$, now considered as power series. By Lemma~\ref{l:ubound}, \eqref{eq:V1} and \eqref{eq:nbh} their coefficients have bounds that do not depend on $M$. The coefficient of $t$ in $P_\phi$ is $\pi\int\phi\,d\nu_M\ge c$. So the equation $Q_\phi=t\gamma^{(M)}P_\phi$ modulo $t^{M+2}$ determines $\gamma_1^{(M)},\gamma_2^{(M)},\dots$ one after the other, and it gives bounds for them.
+
+For a subsequence $\nu_M\to\nu$ weakly, and $\gamma_m^{(M)}\to\gamma_m$ for every $m$. By a diagonal argument $\nu\in\mathcal W(\mu)$. By Lemma~\ref{l:comp}(c), $\nu$ has constant densities of all orders. By Lemma~\ref{l:comp}(a), $\nu$ is AD-regular with unbounded support, and for every line $L$ there is $y\in\supp\nu$ with $|y|\le2$ and $\dist(y,L)\ge\eps_0$. So $\supp\nu$ is not contained in a line.
+\end{proof}
+
+\begin{remark}
+The proof gives more: the measure $\nu$ in Theorem~\ref{t:F} can be chosen such that for every line $L$ the set $\supp\nu\cap\overline B(0,2)$ contains a point whose distance from $L$ is at least $\eps_0$, where $\eps_0>0$ depends only on $C_0$ and on the norm of $T_K$. We do not need this.
+\end{remark}
+
+%%SEC11
+\section{Comments and open questions}\label{s:open}
+
+\textbf{1. Real kernels.} Theorem~\ref{t:main} concerns the complex kernel $K=\bar z/z^2$. \emph{Its real part $4k_{-3/4}$ is not settled}: we do not know whether for AD-regular $\mu$ the boundedness of the operator with the kernel $\re(\bar z/z^2)$ on $L^2(\mu)$ implies that $\mu$ is uniformly rectifiable. As far as we know, the same question is open for the other kernels $k_t$ of Section~\ref{ss:context} with $-\sqrt2\le t\le-t_0$, apart from $t=-1$, where Huovinen's set \cite{Huo01} shows a different behaviour. Our proof uses the complex structure in several places: the function $1/(w-j\bar w)$ in Section~\ref{s:limits}, the holomorphic function $C$, and the law \eqref{eq:law}.
+
+\textbf{2. Other kernels of Huovinen's type.} For $m\ge2$ consider the kernels $\bar z^m/z^{m+1}$. Up to complex conjugation these are the kernels $z^k/|z|^{k+1}$ with $k=2m+1\ge5$. The existence of principal values implies rectifiability also for these kernels \cite{Huo97,JM}. Does boundedness on $L^2(\mu)$ with an AD-regular $\mu$ imply uniform rectifiability? The expansion of $1/(w-j\bar w)$ with $j^{m+1}=0$ contains all kernels $\bar w^i/w^{i+1}$, $0\le i\le m$. So our method would need information on all of them together.
+
+\textbf{3. The lower bound.} Without the lower bound in \eqref{eq:AD} the theorem is false \cite{JN}. Which weaker condition is sufficient? A natural candidate is that the lower density of $\mu$ is positive almost everywhere, as in Huovinen's theorem on principal values.
+
+\textbf{4. Higher dimensions.} Let $P$ be a homogeneous harmonic polynomial of degree $2k+1\ge3$ in $\R^d$. Mateu and Prat \cite{MP} extended the example of \cite{JN} to the kernels $P(x)/|x|^{d+2k}$ and measures of dimension $d-1$. We do not know what happens for AD-regular measures of dimension $d-1$.
+
+\textbf{5. How many densities are needed?} The first law in \eqref{eq:cd} beyond the trivial one, the coefficient of $t^2$, does not force a line: length on three concurrent lines at angles of $60^\circ$ is a counterexample. Is there a number $M$ such that every AD-regular measure with unbounded support that satisfies \eqref{eq:cd} up to the order $M$ is a multiple of length on a line? Our proof uses all orders, since it uses the function $\gamma$ on the whole plane.
+
+\textbf{6. Constants.} The proof is by contradiction and compactness. It gives no explicit bound for the constants of uniform rectifiability in terms of $C_0$ and the norm of $T_K$.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+\bibitem{Ch} M.~Christ, \emph{Lectures on singular integral operators}, CBMS Regional Conf. Ser. in Math. \textbf{77}, Amer. Math. Soc., Providence, RI, 1990.
+\bibitem{CMPT} V.~Chousionis, J.~Mateu, L.~Prat and X.~Tolsa, \emph{Calder\'on--Zygmund kernels and rectifiability in the plane}, Adv. Math. \textbf{231} (2012), no.~1, 535--568; arXiv:1110.1302.
+\bibitem{Chu} P.~Chunaev, \emph{A new family of singular integral operators whose $L^2$-boundedness implies rectifiability}, J. Geom. Anal. \textbf{27} (2017), no.~4, 2725--2757.
+\bibitem{CMT1} P.~Chunaev, J.~Mateu and X.~Tolsa, \emph{Singular integrals unsuitable for the curvature method whose $L^2$-boundedness still implies rectifiability}, J. Anal. Math. \textbf{138} (2019), no.~2, 741--764; arXiv:1607.07663.
+\bibitem{CMT2} P.~Chunaev, J.~Mateu and X.~Tolsa, \emph{A family of singular integral operators which control the Cauchy transform}, Math. Z. \textbf{294} (2020), no.~3--4, 1283--1340; arXiv:1803.02854.
+\bibitem{Dav} G.~David, \emph{Op\'erateurs int\'egraux singuliers sur certaines courbes du plan complexe}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{17} (1984), 157--189.
+\bibitem{DJ} G.~David and J.-L.~Journ\'e, \emph{A boundedness criterion for generalized Calder\'on--Zygmund operators}, Ann. of Math. (2) \textbf{120} (1984), no.~2, 371--397.
+\bibitem{DS91} G.~David and S.~Semmes, \emph{Singular integrals and rectifiable sets in $\mathbb R^n$: Au-del\`a des graphes lipschitziens}, Ast\'erisque \textbf{193} (1991).
+\bibitem{DS93} G.~David and S.~Semmes, \emph{Analysis of and on uniformly rectifiable sets}, Math. Surveys Monogr. \textbf{38}, Amer. Math. Soc., Providence, RI, 1993.
+\bibitem{Fa} K.~J.~Falconer, \emph{The geometry of fractal sets}, Cambridge Tracts in Math. \textbf{85}, Cambridge Univ. Press, Cambridge, 1985.
+\bibitem{Huo97} P.~Huovinen, \emph{Singular integrals and rectifiability of measures in the plane}, Ann. Acad. Sci. Fenn. Math. Diss. \textbf{109} (1997).
+\bibitem{Huo01} P.~Huovinen, \emph{A nicely behaved singular integral on a purely unrectifiable set}, Proc. Amer. Math. Soc. \textbf{129} (2001), no.~11, 3345--3351.
+\bibitem{HK} T.~Hyt\"onen and A.~Kairema, \emph{Systems of dyadic cubes in a doubling metric space}, Colloq. Math. \textbf{126} (2012), no.~1, 1--33; arXiv:1012.1985.
+\bibitem{JM} B.~Jaye and T.~Merch\'an, \emph{The Huovinen transform and rectifiability of measures}, Adv. Math. \textbf{400} (2022), Paper No.~108297; arXiv:2103.01155.
+\bibitem{JN} B.~Jaye and F.~Nazarov, \emph{Three revolutions in the kernel are worse than one}, Int. Math. Res. Not. IMRN \textbf{2018}, no.~23, 7305--7317; arXiv:1307.3678.
+\bibitem{JN0} B.~Jaye and F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric aspects of functional analysis, Lecture Notes in Math. \textbf{2116}, Springer, Cham, 2014, pp.~199--229; arXiv:1307.1156.
+\bibitem{JN1} B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators~I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+\bibitem{JN2} B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators~II: Wolff potentials and rectifiability}, J. Eur. Math. Soc. \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
+\bibitem{MP} J.~Mateu and L.~Prat, \emph{$L^2$-bounded singular integrals on a purely unrectifiable set in $\mathbb R^d$}, Ann. Fenn. Math. \textbf{46} (2021), no.~1, 187--200; arXiv:1912.11257.
+\bibitem{Ma} P.~Mattila, \emph{Geometry of sets and measures in Euclidean spaces}, Cambridge Stud. Adv. Math. \textbf{44}, Cambridge Univ. Press, Cambridge, 1995.
+\bibitem{MMV} P.~Mattila, M.~S.~Melnikov and J.~Verdera, \emph{The Cauchy integral, analytic capacity, and uniform rectifiability}, Ann. of Math. (2) \textbf{144} (1996), no.~1, 127--136.
+\bibitem{Me} M.~S.~Melnikov, \emph{Analytic capacity: discrete approach and curvature of measure}, Sb. Math. \textbf{186} (1995), no.~6, 827--846.
+\bibitem{Na} S.~B.~Nadler, Jr., \emph{Continuum theory. An introduction}, Monogr. Textbooks Pure Appl. Math. \textbf{158}, Marcel Dekker, New York, 1992.
+\bibitem{Ru} W.~Rudin, \emph{Real and complex analysis}, 3rd ed., McGraw-Hill, New York, 1987.
+\end{thebibliography}
+
+\end{document}
