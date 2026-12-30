@@ -89,3 +89,18 @@ New:
 \bibitem[Kec]{Kec}
 ```
 
+## Dated note, 30 December 2026, 12:48 PT (version number and status unchanged)
+
+`paper/dilation-homogeneous` is final (version 1.0, two independent paper audits, commit feecf0353). `main.tex` md5 7293a2f1b5705ff6c26be8b1e38b4945, before f0fae4c4085b9a741f6abfdee80519ef. One word is removed; no other change. The dated note in the text does not call that paper a draft and stays as it is.
+
+**References, entry [Hom].** Old:
+
+```latex
+\bibitem[Hom]{Hom} Curated by Paata Ivanisvili, \emph{The sharp dilation inequality from the dimension-free one: homogeneous measures and a converse}, companion preprint (draft), 2026.
+```
+
+New:
+
+```latex
+\bibitem[Hom]{Hom} Curated by Paata Ivanisvili, \emph{The sharp dilation inequality from the dimension-free one: homogeneous measures and a converse}, companion preprint, 2026.
+```
