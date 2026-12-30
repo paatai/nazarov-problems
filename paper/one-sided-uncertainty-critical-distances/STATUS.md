@@ -55,7 +55,7 @@ Numbers 17 to 19 are optional items of audit 2; the merger (auditor 1) checked t
 | Theorem 6.1 (removal of a group of scales, "Step T") | Step T of `constructor_5_v2.md`, Sections 4 to 6 of `../one-sided-distribution-3/constructor_A.md`; Lemma 6.5 from the blind proof of that target | hostile audits only | VALID; auditor 1 derived it from the paper alone, auditor 2 derived it and compared it with the sources |
 | Proposition 7.1 (last step) | Section 7 of `../one-sided-distribution-3/constructor_A.md` | hostile audit; another proof in the blind report of that target | VALID |
 
-There is no independent second proof of Theorem 6.1.
+*(Note of 30 December 2026, 12:50 PT, after version 1.0; `main.tex` and `main.pdf` are unchanged.)* Theorem 6.1 has now an independent second proof with J^(2/3) in place of J^(1/3) in the loss L (`targets/one-sided-distribution-5/checks/n130_stepT_blind_reconstruction.md`; Section 9.3 of `AUDIT.md` there). In its finer form T'' it is enough for Theorem 1.2 if J <= C(n+1)^2, and for Corollary 1.3 if s <= theta/4. Theorem 6.1 as printed, with J^(1/3), rests on one proof, which passed hostile audits and both paper audits. It is needed for Theorem 1.2 with larger J and for Corollary 1.3 with s > theta/4.
 
 **What the paper has beyond the audited sources** (first read by the paper auditors; both found it correct):
 1. no condition on the tails of f and its transform (Propositions 4.1, 5.2);

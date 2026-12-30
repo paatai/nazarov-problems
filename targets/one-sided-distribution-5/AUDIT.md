@@ -160,17 +160,38 @@ Q and R contain N and O. The sheet has Q and R.
 
 Times (PT, 30 December): fourth text 10:58-11:06 (blind), fifth text 11:10-11:21 (hostile), 11:10-11:27 (blind). The readers are those of the first three texts. No hint was asked. In the file for the fifth text there was a paragraph "Hints"; the blind reader did not open it. The fixes are carried out in `constructor_4_v2.md` (7 replacements) and `constructor_5_v2.md` (3 replacements).
 
-### 9.3 One step has no independent proof
-**Step T** removes one group of critical scales: if E, Sigma are in (-2^{J'-1}Y,0), Y >= m^3, then their parts on the left of -Y can be deleted, and the level m becomes m-C_3 L, L = kappa J'+(kappa^2 J' a b m^2)^{1/3}, kappa = 1+log ceil(8m), if L <= c_3 m. (In the fourth text: 0.88 m, if J' a b log^2 m <= c m and J' log m <= c m.) The proof is Section 6 of `../one-sided-distribution-3/constructor_A.md` with three changes. It has been read by the hostile auditor of that target (without the changes), by the hostile auditor of this target (all changes) and by the integrator (Section 6 there line by line, with the changes). The blind reader got Step T as a black box, both times. The blind proof of target 3 does not cover it, because it has J^2(1+log J)^3 ab in place of J ab log^2 M. Theorems N, Q and Corollaries O, R rest on Step T, Theorem P does not. A statement for a blind check was prepared by the integrator (`n130_stepT_statement.md`, sent to the coordinator).
+### 9.3 Step T: what is proved twice, and what has one proof
+**Step T** removes one group of critical scales: if E, Sigma are in (-2^{J'-1}Y,0), Y >= m^3, then their parts on the left of -Y can be deleted, and the level m becomes m-C_3 L, L = kappa J'+(kappa^2 J' a b m^2)^{1/3}, kappa = 1+log ceil(8m), if L <= c_3 m. (In the fourth text: 0.88 m, if J' a b log^2 m <= c m and J' log m <= c m.) The proof is Section 6 of `../one-sided-distribution-3/constructor_A.md` with three changes. It has been read by the hostile auditor of that target (without the changes), by the hostile auditor of this target (all changes) and by the integrator (Section 6 there line by line, with the changes), and both paper auditors derived it again line by line (Theorem 6.1 of `paper/one-sided-uncertainty-critical-distances`). For the fourth and the fifth text the blind reader got Step T as a black box. The blind proof of target 3 does not cover it, because it has J^2(1+log J)^3 ab in place of J ab log^2 M. Theorems N, Q and Corollaries O, R rest on Step T, Theorem P does not.
+
+**Second proof (30 December 2026, 11:42-12:18 PT; `checks/n130_stepT_blind_reconstruction.md`).** The same blind reader got the statement of Step T alone (`checks/n130_stepT_blind_statement.md`). His only black box was the coefficient theorem of N134. Results, all at level 1, with kappa = 1+log(8m+1):
+* **T'**: Step T is true with L' = kappa J'+(kappa^2 J'^2 a b m^2)^{1/3} in place of L. For J' = 1 this is Step T itself.
+* **T''**, a finer form: the level becomes m-C(kappa J'+sum_i (kappa^2 a_i b m^2)^{1/3}+sum_i (kappa^2 b_i a m^2)^{1/3}), if this loss is at most c_3 m. Here a_i and b_i are the measures of E and Sigma in (-2^{i+1}Y,-2^{i-1}Y), 0 <= i < J'.
+* The power J'^{1/3} is not proved by him, and not refuted. His method pays a factor e^{CL} once for every dyadic interval (Section 4 of the report).
+
+The proof differs from the one of the constructor. It treats the dyadic intervals one after the other. Outside of a small set of negative frequencies the harmonic measure of Sigma is small, and there the transform of the part of f in the interval is small. For the frequencies in the small set the coefficient theorem is used on a random arithmetic progression.
+
+*Consequences (Section 5 of the report).* In the proof of Theorem Q the steps T of different groups see different parts of E and Sigma; every point counts at most four times. So by T'' and Hoelder's inequality all steps T together cost at most C(kappa J*+(kappa^2 J*^2 a b M^2)^{1/3}) with J* <= C(J+(N+1)^2). This is at most C M/log M, if (J+(N+1)^2)^2 a b <= M/log^5 M.
+
+| Statement | How often it is proved |
+|---|---|
+| Step T with J'^{2/3} | two independent proofs |
+| Corollary R, exactly as stated | two independent proofs |
+| Theorem Q for J <= C(N+1)^2 with a constant C | two independent proofs |
+| R+ of Section 9.4 for s <= theta/4, in particular critical scales with mutual distances M^{theta/4} | T'' is enough, too (calculation of the integrator) |
+| Step T with J'^{1/3} | one proof, with hostile audits, a third reading and the two derivations by the paper auditors |
+| Theorem Q for larger J | as stated: one proof. The second proof needs (J+(N+1)^2)^2 a b <= M/log^5 M |
+| Corollary M of Section 8 for (1-theta)/2 <= t < 1-theta, and R+ for s > theta/4 as stated | one proof; they need the power J'^{1/3} |
+
+The second proof of Q and R consists of `blind_reconstruction_5.md`, of T'' and of the blind proof of Theorem 1 of `one-sided-distribution-3`. It has only the coefficient theorem of N134 in common with the first one. The integrator read the report on Step T line by line and found no gap. The condition Y >= m^3 is used there only for one interval of length C kappa m/Y; Y >= m is enough, so the result covers also the form of the paper (Y >= M).
 Theorem 1 of `one-sided-distribution-3` is used at the end of the proof of Q for at most C(N+1+log M) dyadic intervals. In this range its blind proof is complete: J_0^2(1+log J_0)^3 ab log M <= C M/log M by the hypothesis of Q.
-*What remains without Step T (calculation of the integrator, not checked by others).* The lemmas of the blind proof of target 3 (one scale costs a factor exp(C(log log M+M/K+(K(1+log K)^3 a_k b M)^{1/2})), K free) give the same step with L' = J' log log m+(J'^2 a b m^2 log^3 m)^{1/3}. With it Theorem Q holds if (N+1)(J+(N+1)^2)^2 a b <= M/log^6 M, and Corollary R with M^{theta/5}/log^2 M scales and c M^{1-2 theta/5} in place of c M^{1-theta/2}. So a power of M remains in any case.
+*(An older estimate of the integrator with a weaker step, which gave only M^{theta/5}/log^2 M scales in Corollary R, is superseded by T''.)*
 
 ### 9.4 Improvements, and who has checked them
 | Improvement | Proof | Readers | Where it is used |
 |---|---|---|---|
 | **D1**: no condition on X in Theorem P, Theorem Q and Corollary R; E, Sigma may be unbounded | hostile audit of the fifth text, Section 4 (all errors are localized to the dyadic scales and summed) | its author and the integrator (line by line, no gap) | an addition on the sheet, marked as such |
 | **R+**: let 0 <= s < theta, mu = min(theta/4, (theta-s)/3); there are at least M^mu/log^2 M critical integers i >= M^s with mutual distances >= M^s, and c_Q M^{1-2 mu} <= \|x\| \|x-y\| <= M^3 | the same report, Section 4 (a choice of the integers one after the other, and Theorem Q) | its author and the integrator | the case s = theta/4 is an addition on the sheet |
-| Corollary M of Section 8 for all t < 1-theta | Theorem Q with N = 1, J of the order M^t | integrator; it rests on Step T | one sentence on the sheet |
+| Corollary M of Section 8 for all t < 1-theta | Theorem Q with N = 1, J of the order M^t | integrator; it rests on Step T with the power J'^{1/3} (Section 9.3) | one sentence on the sheet |
 | B1, B2, O+ of the hostile audit of the fourth text (no condition on X in N; 3 in place of 7; groups that are far apart) | that report | its author; read by the integrator | not used, because Q and R are stronger |
 | Window delta M <= \|x\| \|x-y\| <= C M in place of M^3, and 2^i >= C M in place of M^3 | blind reports: J+ (Section 8.3); fourth text, Section 3 and Proposition S (the level (1-eps)M in place of M/6); fifth text, remark (c), "checked only in outline" | see Section 8.3 for J+; the others only by their author | not used on the sheet |
 
@@ -185,10 +206,10 @@ The integrator read both texts line by line, with the parts of `constructor_3_v2
 ### 9.6 What is still open
 1. Exceptional sets whose critical scales cannot be covered by N intervals with J elements, (N+1)^2(J+(N+1)^2) a b <= M/log^5 M. Every counterexample to question (c) is of this kind for all large M. Example: critical chains with critical pairs at more than M scales. For them only c log^2 M is known (Theorem B). No example of a function with a product much smaller than M is known.
 2. For all sets: a bound M^s for one s > 0. For sets without critical pairs: products between M/log^5 M and c M. So (a), (b) and (c) are open, and the label stays partial.
-3. An independent proof of Step T (Section 9.3).
+3. An independent proof of Step T with the power J'^{1/3} (Section 9.3). With J'^{2/3} there are two proofs.
 
 ### 9.7 Novelty and credit
-New as far as we can tell. The short searches of the auditor for the first three texts cover the subject; no separate search was made for the fourth and the fifth text. The method belongs to the constructor. The additions D1 and R+ are due to the hostile auditor, the second proof of Theorem P is due to the blind reader.
+New as far as we can tell. The short searches of the auditor for the first three texts cover the subject; no separate search was made for the fourth and the fifth text. The method belongs to the constructor. The additions D1 and R+ are due to the hostile auditor, the second proofs of Theorem P and of Step T (T' and T'') are due to the blind reader.
 
 ### 9.8 Files of the fourth and the fifth text
 | File | md5 | Content |
@@ -205,12 +226,14 @@ New as far as we can tell. The short searches of the auditor for the first three
 | `blind_statements_5.md` | 9f70788dd4cfeeb62c27d7ce89e374c4 | what the blind reader got (without the last paragraph) |
 | `audit_hostile_5.md` | b0305925fe251137f593b7e72a512cbe | hostile audit, with D1, R+ |
 | `blind_reconstruction_5.md` | 190773b588894c13be3ead08bbd47bb0 | blind reconstruction, with a second proof of Theorem P |
+| `checks/n130_stepT_blind_statement.md` | 35007288fd33364b4158fd0e7294da36 | statement of Step T for the blind reader |
+| `checks/n130_stepT_blind_reconstruction.md` | 9f6bf8a7b6dd503da8dcefad83932d10 | blind reconstruction of Step T: T', T'', consequences for Q and R |
 
-In the reports the texts are called `n130_C4_audit_version.md` and `n130_C5_audit_version.md`, and [3A] is `../one-sided-distribution-3/constructor_A.md`. [BR1], [BR2], [BR3], [BR4] are `blind_reconstruction_1.md` to `blind_reconstruction_4.md`. No programs were left by the readers (the auditor made a random test of the bookkeeping in Theorem Q and of two estimates of harmonic measure; they are described in his report).
+In the reports the texts are called `n130_C4_audit_version.md` and `n130_C5_audit_version.md`, and [3A] is `../one-sided-distribution-3/constructor_A.md`. [BR1], [BR2], [BR3], [BR4], [BR5] are `blind_reconstruction_1.md` to `blind_reconstruction_5.md`. No programs were left by the readers (the auditor made a random test of the bookkeeping in Theorem Q and of two estimates of harmonic measure; they are described in his report).
 Paper: `paper/one-sided-uncertainty-critical-distances` (final, version 1.0, 23 pages) contains all five texts except Corollary G.
 
 ## Recorded (third, fourth and fifth text)
 
 30 December 2026, 11:41 PT. The third text (Section 8) was published in commit b7457d953 (11:20 PT), the fourth and the fifth text (Section 9) in commit 7d1c342ae (11:37 PT). Entered: `problems.yaml` (N130; its target stays `one-sided-distribution-4B`), `catalog/openness/E1_uncertainty.md` (P004-Q6, two lines), `catalog/recheck/LOG.md` and `PROGRESS.md` (two entries each), `STATE.md`, and dated notes in `../one-sided-distribution-4B/AUDIT.md` and `paper/one-sided-uncertainty-square-root/STATUS.md`. N130 stays **partial**, literature status STILL OPEN; no count changed.
 
-Added at 12:42 PT: the paper `one-sided-uncertainty-critical-distances` is final since commit a62359632 (12:33 PT; version 1.0, two independent paper audits). It proves the additions D1 (no condition on X) and R+ of the auditor and the smaller window, which the blind reader of the third text had found; so both paper auditors have checked these three points, too. Step T still has no independent second proof. Entered: `problems.yaml` (N130), `catalog/openness/E1_uncertainty.md` (P004-Q6), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N130 stays **partial**; no count changed.
+Added at 12:42 PT: the paper `one-sided-uncertainty-critical-distances` is final since commit a62359632 (12:33 PT; version 1.0, two independent paper audits). It proves the additions D1 (no condition on X) and R+ of the auditor and the smaller window, which the blind reader of the third text had found; so both paper auditors have checked these three points, too. Step T still has no independent second proof. *(Later note: it has one now, in the form with J'^{2/3}; Section 9.3.)* Entered: `problems.yaml` (N130), `catalog/openness/E1_uncertainty.md` (P004-Q6), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N130 stays **partial**; no count changed.
