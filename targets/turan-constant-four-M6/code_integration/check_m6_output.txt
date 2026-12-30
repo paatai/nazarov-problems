@@ -1,0 +1,13 @@
+log 2 - 2G/pi = 0.110025
+n = 2, E = I, D|I| = 2.7000: constant 4.1313
+n = 2, E = I, D|I| = 2.7937: constant 4.0000
+n = 2, E = I, D|I| = 2.8000: constant 3.9915
+n = 2, E = I, D|I| = 3.1416: constant 3.5832
+n = 2, E = I, D|I| = 5.0000: constant 2.3788
+n = 2, E = I, D|I| = 6.2832: constant 2.0000
+D|I| = 2.8000: largest value 1.3761, i.e. constant 3.9593; allowed 4.0000  (n, number of intervals, m) = (2, 1, [0, 1])
+D|I| = 3.1416: largest value 0.9182, i.e. constant 2.5048; allowed 3.5833  (n, number of intervals, m) = (3, 1, [6, 8, 9])
+D|I| = 5.0000: largest value 0.8566, i.e. constant 2.3551; allowed 3.5833  (n, number of intervals, m) = (2, 2, [2, 3])
+D|I| = 6.2832: largest value 0.6275, i.e. constant 1.8728; allowed 2.0000  (n, number of intervals, m) = (3, 1, [7, 8, 9])
+D|I| = 9.0000: largest value 0.3872, i.e. constant 1.4728; allowed 3.5833  (n, number of intervals, m) = (4, 1, [4, 11, 13, 15])
+D|I| = 12.5664: largest value 0.6852, i.e. constant 1.9841; allowed 2.0000  (n, number of intervals, m) = (2, 4, [1, 6])

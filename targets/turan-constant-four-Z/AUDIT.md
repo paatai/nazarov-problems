@@ -31,7 +31,7 @@ No step had to be changed. The hostile report covers also the second version of 
 
 | Issue of the hostile audit | Carried out |
 |---|---|
-| 1. Credit: the limit 4 for \|E\|/\|I\| → 0, without a rate, was proved before in this project (first report of `../turan-measurable-sharp`). New are the rate, the dependence on m_*, and Corollary Z2 | sheet N129, Section 3.2, text after the first theorem |
+| 1. Credit: the limit 4 for \|E\|/\|I\| → 0, without a rate, was proved before in this project (first report of `../turan-measurable-sharp`). New are the rate, the dependence on m_*, and Corollary Z2 | sheet N129 of 06:34 PT, Section 3.2; in the present sheet Theorem T (`../turan-constant-four-T`) replaces this statement |
 | 2 (a). The exact interval theorem is used only as a growth bound; the constant 4e of Turán is enough | here |
 | 2 (b). No factor already if m_* ≤ (1 − C′L^{−1/2})(n−1), L = log(\|I\|/\|E\|) | contained in the formula on the sheet |
 | 2 (c). Relation to Proposition B in `../turan-constant-four-C2/constructor_C2b.md`: there the step has a gain for all ratios, but only for S ≥ Km with a large absolute K | **so the condition S ≥ 3m is proved for small sets only** |
@@ -39,7 +39,7 @@ No step had to be changed. The hostile report covers also the second version of 
 
 ## The sheet
 
-Item (a) of the theorem on all lists in Section 3.2 of the sheet N129. It prints 1/200, which both checks cover. Complete proofs are in this folder; no paper yet.
+The sheet N129 of 06:34 PT printed Theorem Z with 1/200, which both checks cover. Now item (a) of Section 3.2 is Theorem T (`../turan-constant-four-T`): constant 4 without a factor for |E| ≤ δ₀|I|. From the present target the sheet uses the key lemma and the removal step (Section 3.5, short proofs). Theorem Z itself, with the gain for the part of the list outside m_*, is only in this folder. No paper yet.
 
 `code_constructor/`, `code_audit/`, `code_blind/`: the programs of the three readers; numerical tests, no part of a proof.
 

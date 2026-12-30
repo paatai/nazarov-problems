@@ -1,0 +1,3 @@
+grid points 40000 step 3.2e-04 min (right-left)/|E| = -6.47e-04
+grid points 160000 step 8.1e-05 min (right-left)/|E| = -2.94e-04
+grid points 640000 step 2.0e-05 min (right-left)/|E| = -3.67e-05

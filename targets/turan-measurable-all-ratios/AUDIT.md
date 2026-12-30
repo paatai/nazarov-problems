@@ -22,7 +22,7 @@ Written by the integrator, 30 December 2026, 00:11 PT. He took part in none of t
 | Proposition M (moving zeros) | VALID | PROVED | Lemma 3.3 |
 | Lemma K (moving the poles) | VALID | not a claim for B | Lemma 5.1 |
 
-**On the constant 21.** The inequality with some explicit constant has two independent proofs. The number 21 has one proof, checked line by line by the hostile auditor and by the integrator, who also recomputed it in interval arithmetic (`code_integration/const21.py`: 20.9809; with the rounded values of the paper 20.9875).
+**On the constant 21.** *A later text has the constant 9: `../turan-constant-four-C3` (30 December 2026).* The inequality with some explicit constant has two independent proofs. The number 21 has one proof, checked line by line by the hostile auditor and by the integrator, who also recomputed it in interval arithmetic (`code_integration/const21.py`: 20.9809; with the rounded values of the paper 20.9875).
 
 ## Fixes required by the hostile audit
 

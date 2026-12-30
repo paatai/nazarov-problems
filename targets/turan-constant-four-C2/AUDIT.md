@@ -97,7 +97,7 @@ Section 4.5 of `blind_reconstruction_C2b.md` contains a proof of the inequality 
 
 ## Not used
 
-The third text of the constructor (`constructor_C3.md`, 04:51 PT and later: every base point, few changes of a list, runs of a progression, a smaller absolute constant for all ratios) is not checked.
+The third text of the constructor (`constructor_C3.md`: every base point, few changes of a list, runs of a progression, a smaller absolute constant for all ratios) was not checked when this record was written. **It has now its own checks and its own folder: `../turan-constant-four-C3`.** Its Theorem 4 is the improved form of Theorem E.
 
 ## Recorded
 

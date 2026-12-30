@@ -55,6 +55,8 @@ The hostile report (Section 3.5) remarks that M3 and M4 also hold with the exact
 
 ## Not used
 
+Two later theorems of this line (M6: lists inside a progression with a large step; M7: additional frequencies) have their own checks and their own folder: `../turan-constant-four-M6`.
+
 The results of constructor B for small spread (`targets/turan-measurable-sharp-B`) are contained in Theorem 1.2 for |E| ≥ δ_0|I| (one group, K = 1). They had no audit and are not quoted.
 
 ## Recorded

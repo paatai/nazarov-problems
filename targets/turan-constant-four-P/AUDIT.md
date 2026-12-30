@@ -48,7 +48,9 @@ No statement had to be changed.
 
 ## The remark on lists with a large spread
 
-Section 6, item 6 of the hostile report combines lines C2 and P: (T4) holds if no short interval contains many frequencies. The auditor asked for one more reader. The integrator read it, and `paper/turan-constant-four-sets`, Theorem 1.3 contains a complete proof in a stronger form (absolute numbers, all measurable sets). This theorem has one proof and one reader.
+Section 6, item 6 of the hostile report combines lines C2 and P: (T4) holds if no short interval contains many frequencies. The auditor asked for one more reader. The integrator read it, and `paper/turan-constant-four-sets`, Theorem 1.3 contains a complete proof in a stronger form (absolute numbers, all measurable sets). This theorem had one proof and one reader when this record was written; since 07:37 PT the paper is final (two paper audits).
+
+Two later texts of this line have their own checks and folders: small sets with a rate (`../turan-constant-four-Z`), and Theorems T, S, Q (`../turan-constant-four-T`).
 
 ## Recorded
 

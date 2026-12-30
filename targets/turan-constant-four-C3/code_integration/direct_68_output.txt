@@ -1,0 +1,2 @@
+largest value of T - (1/2)log(1+s^2/4): 2.18127 at s = 2.050, e = 0.0000; allowed: 2.19222
+constant that this value would give (exp): 8.8575

@@ -1,0 +1,4 @@
+(6.7): min (right-left)/|E| = {0.02: -0.00629, 0.5: -0.00254} for |E| >= .02, .5 (grid error about dx/|E|, dx = 3.2e-4: .016 and .0006)
+Step 4: (max |g/p| on R, |F~(x-0.05i)|): [(np.float64(1.489), np.float64(1.517)), (np.float64(1.372), np.float64(1.409)), (np.float64(1.273), np.float64(1.316)), (np.float64(1.35), np.float64(1.604)), (np.float64(1.381), np.float64(1.632)), (np.float64(1.841), np.float64(2.029))]
+Lemma 3: largest ratio of |D_l/Wr(a)| to its bound (must be <= 1): 1.0
+Theorem 1(i): min of log|q(x)/q(b)| - sum log|x-t_k| = 0.0339
