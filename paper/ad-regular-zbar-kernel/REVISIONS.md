@@ -208,3 +208,7 @@ Reason: sheet N053, `targets/ad-regular-zbar-kernel-2/AUDIT.md` (22 December 202
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` 8209e6ee4b4be8ad3fafc53e6b83883e, `main.pdf` b7e88ad8843a9ef739d8ad8d6803511b. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings and no undefined references; one overfull box of 3.09pt in Section 9.3 and one underfull vertical box, both as in version 2; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 2.2 (29 December 2026)
+
+Dated notes in Section 1 and in the list of open questions, one reference: the question for the kernel is answered (no) in `paper/ad-regular-zbar-rigidity`.
