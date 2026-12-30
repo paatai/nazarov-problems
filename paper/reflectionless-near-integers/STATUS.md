@@ -30,7 +30,7 @@ Curated by Paata Ivanisvili
 | item 5 of report 2 (sheet N052) | done by the integrator of `n052Z`, version 2 of the sheet | 2, items 5a, 5b |
 | four optional remarks | Sections 1.2, 1.3, 6, 7 | see `REVISIONS.md` |
 
-**Different from report 2:** the comments in Sections 1.3 and 1.5 are carried out, not deleted, because their condition holds now: the result for s slightly smaller than d-1 (Theorem Y) has passed its hostile audit and its blind reconstruction. It is quoted from `paper/reflectionless-below-codimension-one`, Theorem 1. **That paper is still a draft (paper audit pending).** No proof here uses it. If its audit changes Theorem 1, Sections 1.3 and 1.5 of this paper have to be changed.
+**Different from report 2:** the comments in Sections 1.3 and 1.5 are carried out, not deleted, because their condition holds now: the result for s slightly smaller than d-1 (Theorem Y) has passed its hostile audit and its blind reconstruction. It is quoted from `paper/reflectionless-below-codimension-one`, Theorem 1. That paper is final now (version 1.1); its Theorem 1 did not change. No proof here uses it.
 
 *Correction to report 1:* in its table the equation numbers (3.2) to (3.4) in the row of Lemma 3.1 should read (3.1) to (3.3).
 

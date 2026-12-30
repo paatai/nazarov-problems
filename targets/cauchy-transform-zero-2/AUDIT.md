@@ -52,7 +52,7 @@ The files of the constructor are kept as they were audited. "Paper" is `paper/pv
 
 "(S) ⇒ equation": the constructor's proof (shorter to print), written for the set of the balanced points; this gives the pointwise statement of the blind reader. "Equation ⇒ (S)": the blind reader's proof (no covering lemma). Theorem 4: the blind reader's proof (equilibrium measure). Theorem 3(a): the blind reader's proof. Theorem 3(b): the constructor's. Theorem L: both. Details are in STATUS.md of the paper.
 
-Who has read the printed proofs: the hostile auditor checked the constructor's proofs. Where the proof of the blind reader is printed ("Equation ⇒ (S)", Theorem 4, Theorem 3(a)), the printed proof has been read by its author and by the integrator only. The constructor's proof of "(S) ⇒ equation" in its pointwise form has been read by the integrator only. The paper auditors should begin there.
+Who has read the printed proofs: the hostile auditor checked the constructor's proofs. Where the proof of the blind reader is printed ("Equation ⇒ (S)", Theorem 4, Theorem 3(a)), the printed proof has been read by its author and by the integrator only. The constructor's proof of "(S) ⇒ equation" in its pointwise form had been read by the integrator only. Both paper auditors have read all these proofs on 30 December 2026 and found them complete (`AUDIT_paper_1.md`, `AUDIT_paper_2.md` in the folder of the paper).
 
 ## Corrections of statements
 
@@ -78,7 +78,7 @@ Three readers were asked whether N054 is solved. They read the sources first, th
 
 *What would change the vote.* B: for finite unions of disjoint real-analytic arcs, a condition on the arcs that decides whether they carry a positive solution, together with the solutions. C: a condition that decides which "folded combs" belong to positive solutions, or a theorem that excludes such a description in a precise class.
 
-*Not seen by the two checkers:* the displayed expansion U(x+y) = U(x) + πg(x)dist(y,ℓ) + Re(y C(ν)(x)) + e(y) for densities in part (G) of the sheet and in Section 1.6 of the paper. Readers B and C state it in their reports; the integrator derived it from the computation in Section 4 of the paper, where the linear term is 0. No theorem depends on it.
+*Not seen by the two checkers:* the displayed expansion U(x+y) = U(x) + πg(x)dist(y,ℓ) + Re(y C(ν)(x)) + e(y) for densities in part (G) of the sheet and in Section 1.6 of the paper. Readers B and C state it in their reports; the integrator derived it from the computation in Section 4 of the paper, where the linear term is 0. Both paper auditors have checked it, also numerically (30 December 2026). No theorem depends on it.
 
 *Built into the sheet after the vote:* the status sentence (models: B and C); part (G) says for densities what part (I) says (C, remark 2); "free data" is explained by pp. 297 and 306 (C, remark 3; both pages compared with the journal version); the first open case (B); the class with an integrable maximal function is not described on the sheet (A, condition 2). The six votes of 22 December 2026 (`panel_N054_1.md` to `_3.md`, `panel_4.md` to `panel_6.md`) were "partial".
 

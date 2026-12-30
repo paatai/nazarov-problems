@@ -18,7 +18,7 @@ Curated by Paata Ivanisvili
 
 *Comparison of the statements* (by the blind reader, after its report was final; Addendum of the report): Claim 1 is Theorem 1.5 of the paper, and Claim 3, applied to the components of k_{a,b}, is Theorem 1.1 of the paper and (H) on the sheet. No difference in the hypotheses or in the dependence of the constants. The report had expressed a doubt whether the terms ‖a_{P,Q}y_P‖², Q ⊊ P, can be summed one by one; the blind reader withdrew it after reading Lemmas 4.4(b), 4.6, 5.6 and 6.2 of the paper line by line.
 
-Third reading by the integrator (29 December, 22:05–22:25 PT): all steps of both parts re-derived; no error except the gap found by the auditor; the repair is correct.
+Third reading by the integrator (29 December, 22:05–22:25 PT): all steps of both parts re-derived; no error except the gap found by the auditor; the repair is correct. The paper `paper/two-weight-general-kernels` is final (version 1.0, two independent paper audits merged on 30 December 2026); both auditors derived every step again and found no gap.
 
 ## Files
 

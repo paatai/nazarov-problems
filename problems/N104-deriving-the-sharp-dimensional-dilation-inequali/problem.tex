@@ -46,9 +46,8 @@ Both inequalities are theorems, so the question is about a method.
 
 \smallskip\noindent
 \emph{For $n\ge2$} we take a sector $K$ of a ball and a smaller sector $C$, and we ask for derivations of (1.3) for all $A$ with $C\subset A_\delta$; since (1.3) is claimed for all sets, one such pair is enough. We allow applications of (1.1), or of its form (1.2)
-for log-concave measures, to other convex sets and measures in any dimension, to preimages of $A$ under affine maps, with sets added outside of $K$, and with other values of $\delta$; the definition of $A_\delta$ may be used to find points of the new cores. Finitely many such applications are never enough, even
-if several affine copies of $A$ are used in one application (Theorem~B). This contains the step that works for the Brunn--Minkowski inequality: one application to other bodies. Infinitely many applications with one copy of $A$ are enough only if, on a given ball, some of them look like measures
-near a segment, or if values of $\delta$ close to $0$ are used and a part of the outside of $K$ is left out (Theorem~A(b)). Applications to segments are enough (Theorem~A(a)); this is in essence the known proof by localization.
+for log-concave measures, to other convex sets and measures in any dimension, to preimages of $A$ under affine maps, with sets added outside of $K$, and with other values of $\delta$; the definition of $A_\delta$ may be used to find points of the new cores. No finite list of such applications, chosen independently of $A$, is enough, even if several affine copies of $A$ are used in one application (Theorem~B). Applications with one copy of $A$, infinitely many or chosen after $A$, are enough only if, on a given ball, some of them look like measures
+near a segment, or if values of $\delta$ close to $0$ are used and a part of the outside of $K$ is left out (Theorem~A(b)). This covers the step that works for the Brunn--Minkowski inequality: one application to other bodies. Applications to segments are enough (Theorem~A(a)); this is in essence the known proof by localization.
 
 \smallskip\noindent
 \emph{What is not covered:} cores that are chosen after $A$ (one set of core points has to serve for all $A$ with $C\subset A_\delta$; for cores that depend on $A$ the method fails), sets that are built from $A$ in another way (for example unions of preimages, or preimages under maps that are not affine),
@@ -334,7 +333,7 @@ line, and a reduction from intervals to half-lines, which settles the counterexa
 
 \subsection*{What remains open}
 \begin{itemize}
-\item For $n\ge2$: derivations of (1.3) from (1.1) or (LC) that are not covered by Theorems~A and~B, in particular with cores that depend on $A$, with sets that are built from $A$ in other ways, or with infinite families that use several copies of $A$. For them the question is open. By Theorem~\ref{t:sharp} such a derivation must use more about the core than its formal properties. Theorem~\ref{t:impl} is not of this kind: for $A_\delta$ its proof uses (1.1) only to recover the definition of the core.
+\item For $n\ge2$: derivations of (1.3) from (1.1) or (LC) that are not covered by Theorems~A and~B, in particular with cores that depend on $A$, with sets that are built from $A$ in other ways, or with infinite families that use several copies of $A$. For them the question is open. Maps that are not affine are not covered either. An example is the radial insertion of a ball at the apex of $K$, the analogue of the change of scale for $n=1$: according to a reader of the status vote of 30~December 2026 it gives (1.3) for the pair $(K,C)$ of Theorems~A and~B (\texttt{catalog/recheck/panel\_N104\_H.md}); his proof has not been checked by a second reader. By Theorem~\ref{t:sharp} such a derivation must use more about the core than its formal properties. Theorem~\ref{t:impl} is not of this kind: for $A_\delta$ its proof uses (1.1) only to recover the definition of the core.
 \item For $\kappa<0$: the conjecture in (v), which would give a derivation of $(K_\kappa)$ from (LC) for $n=1$. Theorems~\ref{t:pairs} and \ref{t:sharp} say nothing about $\kappa<0$.
 \end{itemize}
 
@@ -370,6 +369,7 @@ and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090, 
 \bibitem[Kla06]{Kla06} B.~Klartag, \emph{On convex perturbations with a bounded isotropic constant}, Geom.\ Funct.\ Anal.\ \textbf{16} (2006), 1274--1290 (functions that are not even).
 \bibitem[Kla17]{Kla17} B.~Klartag, \emph{Needle decompositions in Riemannian geometry}, Mem. Amer. Math. Soc.
 \textbf{249} (2017), no.~1180, DOI 10.1090/memo/1180; arXiv:1408.6322.
+\enlargethispage{1\baselineskip}
 \bibitem[LS93]{LS93} L.~Lov\'asz, M.~Simonovits, \emph{Random walks in a convex body and an improved volume algorithm},
 Random Structures Algorithms \textbf{4} (1993), 359--412.
 \bibitem[NSV02]{NSV02} F.~Nazarov, M.~Sodin, A.~Volberg, \emph{The geometric Kannan--Lov\'asz--Simonovits lemma,

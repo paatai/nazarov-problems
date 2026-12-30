@@ -56,7 +56,7 @@ A1 = audit 1, A2 = audit 2, with the number of the change. Exact old and new tex
 | Theorem 1.2 (non-degenerate kernels) | VALID | PROVED (another organization of the change of measure) | VALID, VALID |
 | Proposition 8.1 (model) | VALID | not given to the blind reader | VALID as printed in version 0.9 (both); the stronger form of version 1.0 has a proof in both reports |
 
-**Dependence.** The only ingredient that is not proved in the paper is Theorem 1.1 of `paper/two-weight-general-kernels` for n = 1. Its hostile audit and its blind reconstruction are passed (30 December 2026, 01:28 PT; see `targets/two-weight-general-kernels/AUDIT.md`). The paper audits of that paper are not part of this merge. For real kernels Theorem 2.4 is also Corollary 5.5 of arXiv:2612.37913 (not refereed), and real kernels are enough here.
+**Dependence.** The only ingredient that is not proved in the paper is Theorem 1.1 of `paper/two-weight-general-kernels` for n = 1. Its hostile audit and its blind reconstruction are passed (30 December 2026, 01:28 PT; see `targets/two-weight-general-kernels/AUDIT.md`). That paper is final, too (version 1.0, two independent paper audits merged on 30 December 2026). For real kernels Theorem 2.4 is also Corollary 5.5 of arXiv:2612.37913 (not refereed), and real kernels are enough here.
 
 Not opened by either auditor: [GCRF], [Si], [LSSUT], [L], [Hy], [NTV]; the texts of [MZ], [Mu], [AST25] and [AST26] (abstract or bibliographic record only); of [SW27] and of the new reference [SSU] only the abstract was read. They are used as known facts or as background.
 

@@ -70,7 +70,7 @@ Credits found by the blind reader and checked in the source (arXiv:1409.8556): t
 
 *Theorem Z:* `paper/reflectionless-near-integers` (version 1.1, 9 pages, final, two independent paper audits): Theorem 1 = Theorem Z, Theorem 2 = Corollary Z′. The proof is the constructor's; it is shorter than the blind one, which is described in Remark 8.2. Lemma 5.1 (monotone quotient, quoted from `paper/riesz-square-function`, Lemma 4.2) has a short proof, taken from the blind reconstruction. Proposition 8.1 (for the integer exponent n, regularity at small scales implies μ = 0) is Section 3(f) of the hostile audit. It is also proved in Sections 4 to 6 of the blind reconstruction, by the other method.
 
-*Theorem Y:* `paper/reflectionless-below-codimension-one` (draft, 11 pages, paper audit pending): Theorem 1 = Theorem Y, Theorem 2 = Corollary Y′, Theorem 3 = Proposition 6. The proof is the constructor's; no mathematical change. A table of the numbers is in its STATUS.md.
+*Theorem Y:* `paper/reflectionless-below-codimension-one` (final, version 1.1, 11 pages): Theorem 1 = Theorem Y, Theorem 2 = Corollary Y′, Theorem 3 = Proposition 6. The proof is the constructor's; no mathematical change. A table of the numbers is in its STATUS.md.
 
 **Claim that waits for a second reader (not printed, marked `% AUDIT` in the first paper).** Sections 4 to 6 of the blind reconstruction do not use the condition on (n,d). So they prove Proposition 8.1 for all integers 2 ≤ n ≤ d−2. This is Theorem T of `n047_integers_text.md` for integer s without its hypothesis (H). The blind reader did not know that text.
 

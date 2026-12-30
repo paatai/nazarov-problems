@@ -6,6 +6,8 @@ Status: **FINAL** (two independent paper audits: ACCEPT WITH FIXES, all fixes ap
 
 **Version 1.2**, 30 December 2026, 00:22 PT. "Two intervals of equal length against an arbitrary set in the uncertainty principle". 10 pages, 18 references, `amsart`. Target: `targets/abn-exponent-2/`. Version 1.1 was merged by paper auditor 1, version 1.2 by paper auditor 2.
 
+**Dated note (30 December 2026, 02:51 PT); the final text is not changed.** The introduction says that Nazarov "raised the question of the best exponent". The source says more: Nazarov (1993, § 2.2) calls his bound "very far from the conjectured inequality C ≤ A_δ e^((π/2+δ)μ(E)μ(Σ))", with every δ > 0 (quoted from the sheet N131). This inequality is false already for two intervals, where the exponent is π (classical asymptotics, see the sheet). No theorem of the paper is concerned.
+
 | File | md5 |
 |---|---|
 | `main.tex` | 2c804df82011206d21a2953d39ff1450 |

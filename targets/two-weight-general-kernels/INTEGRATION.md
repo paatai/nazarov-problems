@@ -49,7 +49,7 @@ My opinion: not now. The label "partial" is right after this target. The new res
 
 ## (f) Not done, and what follows for other files
 
-1. The paper audit is missing.
+1. `paper/two-weight-general-kernels` is final (version 1.0, two independent paper audits merged on 30 December 2026).
 2. Proposed one-line additions (I did not edit these files): `targets/two-weight-t1-corollaries/AUDIT.md`, "Open", last item "a refereed proof of (H)": "(H) has now an independent proof in `targets/two-weight-general-kernels`"; the same in `targets/two-weight-tests-2/AUDIT.md`, where Corollary 4 is no longer conditional.
 3. The coordinator's files `README.md`, `OPEN_STATUS.md`, `PROGRESS.md` mention N017 with the words "conditional" or "given a preprint"; they follow the yaml text above.
 4. Sheets N013 and N019 cite the preprint only for the vector of Riesz transforms and for credits; no change is needed.

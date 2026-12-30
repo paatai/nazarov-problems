@@ -59,7 +59,7 @@ My opinion: "partial" stays, and no panel is needed now. The printed questions s
 |---|---|---|
 | `problems/N017-real-variable-two-weight-characterization-for-ca/problem.tex`, `problem.pdf` | 18ff45911f2e1bf6a15a03184fa73f1b | replace (final; the three places marked `% BLIND` are changed) |
 | `paper/two-weight-quadratic-tests-line/` (`main.tex`, `main.pdf`, `STATUS.md`, `REVISIONS.md`, two audits, `code_audit1/`) | c77f74545263b57efe55e5d1bad83205 | new, version 1.0 |
-| `paper/two-weight-general-kernels/main.tex`, `main.pdf`, `STATUS.md` | 3cba0d8b09abbad214d9b5705bc10694 | version 0.91 in place of version 0.9 of package 1 (credits and one reference only; `work/paper/gk_edit.py` makes the same changes in a later version) |
+| `paper/two-weight-general-kernels/` (`main.tex`, `main.pdf`, `STATUS.md`, `REVISIONS.md`, two audits, `code_audit1/`) | 8c037c5ac39458a3b2780195da5dcbbd | version 1.0 (final) |
 | `targets/two-weight-general-kernels-lp/` | see its `AUDIT.md` | new, complete |
 | `targets/two-weight-general-kernels/AUDIT.md`, `INTEGRATION.md` | – | as in package 1, with the result of the blind reconstruction and a reference to this target |
 | `targets/two-weight-general-kernels/blind_reconstruction.md`, `code_blind/` | 92c6d3441d896c27511da1a55e90149f | new |
@@ -67,7 +67,7 @@ My opinion: "partial" stays, and no panel is needed now. The printed questions s
 
 ## (g) Not done, and what follows for other files
 
-1. `paper/two-weight-quadratic-tests-line` is final (version 1.0, two independent paper audits merged on 30 December 2026); the audits of `paper/two-weight-general-kernels` are not merged yet. Theorem 1 of the constructor (all kernels, sheet Theorem 4(ii)) was not given to the blind reader; the sheet and AUDIT.md say so.
+1. `paper/two-weight-quadratic-tests-line` is final (version 1.0, two independent paper audits merged on 30 December 2026); `paper/two-weight-general-kernels` is final, too (version 1.0, two independent paper audits merged on 30 December 2026). Theorem 1 of the constructor (all kernels, sheet Theorem 4(ii)) was not given to the blind reader; the sheet and AUDIT.md say so.
 2. Items 2 to 5 of (f) in the INTEGRATION.md of package 1 stay valid.
 3. Sheets N004 and N019 and the paper `bumps-for-measures` mention the quadratic tests for the Hilbert transform and the Riesz transforms with a reference to N017. No change is needed.
 4. The two papers cite each other: [QL] in `two-weight-general-kernels`, [GK] in `two-weight-quadratic-tests-line`. If a title or the number of a theorem changes (Theorems 1.1, 1.2, 1.3, 1.4 and Proposition 8.2 of the first paper are quoted), change it in both.

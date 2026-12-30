@@ -59,7 +59,7 @@ Remark for the same block (checked by nobody else): Tolsa, arXiv:2512.14534, p. 
 | file | state |
 |---|---|
 | `problems/N054-measures-in-c-whose-principal-value-cauchy-trans/problem.tex`, `.pdf` | changed; "partial"; 26 pages |
-| `paper/pv-cauchy-level-domains/main.tex`, `main.pdf`, `STATUS.md` | new paper, version 1, 15 pages, draft, paper audit pending |
+| `paper/pv-cauchy-level-domains/main.tex`, `main.pdf`, `STATUS.md` | new paper; version 2, 15 pages, final since 30 December 2026 (two independent paper audits) |
 | `paper/pv-cauchy-complex-atoms/main.tex`, `main.pdf`, `STATUS.md` | new paper; version 2, 10 pages, final since 30 December 2026 |
 | `targets/cauchy-transform-zero-3/` | texts of the constructor with `code_A/`, `audit_hostile_A.md` with `code_audit_A/`, `blind_reconstruction_A.md`, `AUDIT.md` |
 | `targets/cauchy-transform-zero-2/` | texts of the constructor with `code_A/`, `audit_hostile_A.md`, `blind_reconstruction_A.md`, `AUDIT.md`, `INTEGRATION.md` |
