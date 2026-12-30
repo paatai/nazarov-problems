@@ -1,0 +1,594 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Packing measure of sums of Cantor sets: exceptional sets of dimension zero},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremM}{Theorem M}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lam}{\lambda}
+\newcommand{\nz}[1]{\lVert#1\rVert}
+\newcommand{\dimH}{\dim_{\mathrm{H}}}
+\newcommand{\hh}{\operatorname{ht}}
+\newcommand{\few}{\mathrm{few}}
+\newcommand{\many}{\mathrm{many}}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+
+\begin{document}
+
+\title[Packing measure of sums of Cantor sets]{Packing measure of sums of Cantor sets:\\ exceptional sets of dimension zero}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.0, 29 December 2026}
+
+\subjclass[2020]{Primary 28A78; Secondary 28A80, 11J86, 11K60}
+\keywords{Central Cantor sets, arithmetic sums, packing measure, exceptional sets, $L^q$ dimension, linear forms in logarithms}
+
+\begin{abstract}
+For $0<a<\frac12$ let $C_a$ be the central Cantor set of ratio $a$ and $d_a=\log2/\log(1/a)$ its dimension. Nazarov, Peres and Shmerkin asked whether $C_a+C_b$ has positive packing measure of dimension $s=d_a+d_b$ when $\log b/\log a$ is irrational; the question is meaningful for $s<1$. We show that for $a,b<\frac13$ the set of all $\lam>0$ for which the packing measure of $C_a+\lam C_b$ in dimension $s$ vanishes has Hausdorff dimension $0$. A theorem of Peres, Simon and Solomyak gives the upper bound $s$ for this dimension. For $\lam=1$ we show that for every $a<\frac13$ the set of all $b$ with $d_a+d_b<1$ for which the packing measure of $C_a+C_b$ vanishes has Hausdorff dimension $0$. The proofs apply Shmerkin's theorem on $L^q$ dimensions to self-similar measures with changed digit probabilities. For a given pair we prove a criterion in terms of near-coincidences of the pieces of $C_a\times C_b$ under the projection, and we show for algebraic $a$ and $b$ that near-coincidences with boundedly many nonzero digit differences are rare. The question remains open for every explicitly given pair with $s<1$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+For $0<a<\frac12$ let
+\[
+C_a=\Bigl\{(1-a)\sum_{i=0}^{\infty}\omega_ia^i:\ \omega_i\in\{0,1\}\Bigr\}\subset[0,1]
+\]
+be the central Cantor set of ratio $a$, let $\mu_a$ be its natural measure, the law of $(1-a)\sum_i\omega_ia^i$ for independent fair digits $\omega_i$, and let $d_a=\log2/\log(1/a)$ be its dimension. For $0<a,b<\frac12$ put $s=d_a+d_b$. Let $\cP^s$ be the packing measure of dimension $s$ on $\R$, defined with the numbers $(2r)^s$ for balls of radius $r$. Nazarov, Peres and Shmerkin \cite[Section~5]{NPS} write: ``We do not know whether $C_a+C_b$ has positive $d_a+d_b$-dimensional packing measure when $\log b/\log a$ is irrational (it is easy to see that it is finite).'' The corresponding Hausdorff measure is zero if $s\le1$, by a theorem of Ero\v{g}lu \cite{Er}. For $s=1$ this implies that the packing measure is zero as well \cite{I1}. So the question is about $s<1$, and we assume this from now on.
+
+The question is open for every pair that is given by a formula. (There is an algorithm that computes one pair with badly approximable $\log a/\log b$ and positive packing measure \cite[item~(7)]{N191}.) In \cite{I1} it is shown that the packing measure is positive for every $a$ and Lebesgue-almost every $b$ with $s<1$. If one also dilates one of the sets, then Peres, Simon and Solomyak \cite[Proposition~1.3]{PSS} show that $\cP^s(C_a+\lam C_b)>0$ for all $\lam>0$ outside a set of Hausdorff dimension at most $s$; this holds for every pair with $s<1$. In this paper we show that the exceptional sets have dimension zero in large ranges of $a$ and $b$.
+
+\subsection{Exceptional parameters}
+The difference of two digits $0,1$ is $-1$, $0$ or $1$. We need a weak separation condition for these three digits. We say that $(a,b)$ satisfies \emph{condition} $(\mathrm S)$ if there are $R>0$ and infinitely many $n\in\N$ such that
+\begin{equation}\label{e:sep}
+|P(a)|\ge e^{-Rn}\quad\text{and}\quad|P(b)|\ge e^{-Rn}
+\end{equation}
+for all polynomials $P\ne0$ of degree at most $n$ with coefficients in $\{-2,-1,0,1,2\}$. This holds if $a,b<\frac13$. If $a<\frac13$, then it holds for all $b\in(0,\frac12)$ outside a set of dimension $0$, by a theorem of Hochman (Lemma~\ref{l:sep}).
+
+\begin{theorem}[exceptional dilations]\label{t:dil}
+Let $0<a,b<\frac12$, $s=d_a+d_b<1$ and $\log b/\log a\notin\Q$, and suppose that $(a,b)$ satisfies $(\mathrm S)$; for example, let $a,b<\frac13$. Then
+\[
+\dimH\{\lam>0:\ \cP^s(C_a+\lam C_b)=0\}=0 .
+\]
+\end{theorem}
+
+\begin{theorem}[exceptional $b$]\label{t:b}
+For every $a\in(0,\frac13)$,
+\[
+\dimH\bigl\{b\in(0,\tfrac12):\ d_a+d_b<1,\ \cP^{d_a+d_b}(C_a+C_b)=0\bigr\}=0 .
+\]
+\end{theorem}
+
+The exceptional set in Theorem~\ref{t:b} contains the countable dense set of all $b$ for which $\log b/\log a$ is rational \cite[Proposition~3.2]{I1}. No other element of it is known.
+
+A finite measure $\pi$ on $\R$ with $\pi(B(x,r))\le Cr^\beta$ for all $x$ and $r>0$ and some $\beta>0$ vanishes on all sets of dimension $0$. So Theorem~\ref{t:b} gives the following.
+
+\begin{corollary}\label{c:pi}
+Let $0<a<\frac13$, let $\beta>0$, and let $\pi$ be a finite Borel measure on $\{b\in(0,\frac12):d_a+d_b<1\}$ with $\pi(B(x,r))\le Cr^\beta$ for all $x\in\R$ and $r>0$. Then $\cP^{d_a+d_b}(C_a+C_b)>0$ for $\pi$-almost every $b$.
+\end{corollary}
+
+For example, for $K\ge2$ let $E_K$ be the set of the irrational numbers in $(0,1)$ whose partial quotients are at most $K$, and let $\delta_K>0$ be its dimension. The set $E_K$ is the limit set of a finite conformal iterated function system with the open set condition, and so $0<\cH^{\delta_K}(E_K)<\infty$ \cite{MU}. For $\cH^{\delta_K}$-almost every $\alpha\in E_K$ with $\alpha<1/d_a-1$ the pair $(a,b)$ with $b=a^{1/\alpha}$, for which $\log a/\log b=\alpha$ is badly approximable and $d_a+d_b<1$, has positive packing measure. For Ahlfors regular measures of dimension $\beta>\sup(d_a+d_b)$ this was shown in \cite[item~(7)]{N191} for all $a<\frac12$, by transversality.
+
+\subsection{A given pair}\label{ss:given}
+Let $\alpha=\log a/\log b$, so that $a=b^\alpha$. For sequences $(\delta_i)_{i\ge1}$ and $(\delta'_i)_{i\ge1}$ in $\{-1,0,1\}$ put
+\begin{equation}\label{e:UV}
+U=(1-a)\Bigl(1+\sum_{i\ge1}\delta_ia^i\Bigr)\in[1-2a,1],\qquad V=(1-b)\Bigl(1+\sum_{i\ge1}\delta'_ib^i\Bigr)\in[1-2b,1].
+\end{equation}
+For $\lam>0$ and integers $j,k\ge0$ let $\lam_{jk}=\lam b^k/a^j$, and let $W=[w_-,w_+]$ with $w_-=\frac{1-2a}2$ and $w_+=\frac2{1-2b}$.
+
+\begin{definition}\label{d:conf}
+For $m\ge1$ let $m'=\lceil m\alpha\rceil$. A \emph{configuration of depth} $m$ is a pair $c=(\delta_1\dots\delta_m;\,\delta'_1\dots\delta'_{m'})$ of strings with entries in $\{-1,0,1\}$. The number of its nonzero entries is $t(c)$. We say that $c$ is \emph{near-coincident at} $(j,k)$ for $\lam$ if $\lam_{jk}\in W$ and $|U-\lam_{jk}V|\le(2+\lam)a^m$ for some choice of the later digits $\delta_i$ $(i>m)$ and $\delta'_i$ $(i>m')$. Put
+\[
+S_\lam(j,m)=\sum_{k\ge0}\ \sum_{c}2^{-t(c)},
+\]
+where the inner sum is over the configurations $c$ of depth $m$ that are near-coincident at $(j,k)$ for $\lam$.
+\end{definition}
+
+If the addresses of two points of $C_a\times C_b$ split at the digit number $j$ of $C_a$ and at the digit number $k$ of $C_b$, with opposite signs, then their images under $(x,y)\mapsto x+\lam y$ differ by $\pm a^j(U-\lam_{jk}V)$, where the $\delta_i$, $\delta'_i$ are the later digit differences. So $S_\lam(j,n-j)$ measures how many pieces of size $a^n$ that split from a given piece at the digit $j$ have almost the same image.
+
+\begin{theorem}[criterion]\label{t:crit}
+Let $0<a,b<\frac12$, $s<1$ and $\lam>0$. Suppose that there are $H,\Lambda<\infty$ and infinitely many $n$ with the following property: there is a set $H(n)\subset\{0,\dots,n-1\}$ with at most $H$ elements such that
+\[
+\sum_{0\le j<n,\ j\notin H(n)}S_\lam(j,n-j)\le\Lambda .
+\]
+Then $\cP^s(C_a+\lam C_b)>0$.
+\end{theorem}
+
+We call a configuration $M$-\emph{sparse} if each of its two strings has at most $M$ nonzero entries.
+
+\begin{theorem}[sparse near-coincidences are rare]\label{t:sparse}
+Let $0<a,b<\frac12$ be algebraic numbers with $\log b/\log a\notin\Q$, and let $\lam>0$. For all $M\ge1$ and $\eps>0$ there is $H$ such that for every integer $N\ge1$ and for all $n\in(N,2N]$ with at most $\eps N$ exceptions there are at most $H$ indices $j\in\{0,\dots,n-1\}$ for which some $M$-sparse configuration of depth $n-j$ is near-coincident at $(j,k)$ for some $k\ge0$.
+\end{theorem}
+
+We say that $\alpha$ is of \emph{finite type} if there are $c_0,\tau>0$ with $\nz{q\alpha}\ge c_0q^{-\tau}$ for all integers $q\ge1$, where $\nz\cdot$ is the distance to the nearest integer. Then $\alpha$ is irrational.
+
+\begin{theorem}[what remains for a given pair]\label{t:rem}
+Let $0<a,b<\frac12$, $s<1$ and $\lam>0$, let $(a,b)$ satisfy $(\mathrm S)$, and let $\alpha$ be of finite type. Let $A>0$ and $\rho>0$, and suppose that there are $C$ and infinitely many $N$ such that
+\begin{equation}\label{e:rem}
+\sum_{\substack{j\ge0,\ m>A\log N\\ N<j+m\le2N}}\ \sum_{k\ge0}\ \sum_{c:\ t(c)<\rho m}2^{-t(c)}\le CN ,
+\end{equation}
+where $c$ runs over the configurations of depth $m$ that are near-coincident at $(j,k)$ for $\lam$. Then $\cP^s(C_a+\lam C_b)>0$. If $a$ and $b$ are algebraic and $\log b/\log a\notin\Q$, then $\alpha$ is of finite type, and it is sufficient to have \eqref{e:rem} for the sum over those $c$ that are not $M$-sparse, for one $M\ge1$.
+\end{theorem}
+
+So for a given pair one has to control only those near-coincidences that are deep (of depth at least $A\log N$, where $A$ may be as large as we like) and that have few nonzero digits (fewer than $\rho m$, where $\rho$ may be as small as we like). We cannot do this for any explicit pair with $s<1$.
+
+\subsection{Comparison with the literature}\label{ss:lit}
+Theorem~\ref{t:dil} improves the bound $\dimH\le s$ of Peres, Simon and Solomyak \cite[Proposition~1.3]{PSS} for the sets $C_a\times C_b$ in its range. Their result holds for all planar analytic sets of positive $\cH^\gamma$-measure, $0<\gamma\le1$, and for all pairs $a,b$. For $d_a+d_b>1$ Shmerkin and Solomyak \cite[Theorem~E]{ShSo} proved that $C_a+\lam C_b$ has positive Lebesgue measure for all $\lam$ outside a set of dimension $0$; their method is different and uses the decay of Fourier transforms. Theorem~\ref{t:dil} is the counterpart for $s<1$. For $d_a+d_b>1$ the set of all $\lam$ for which the natural measure on $C_a+\lam C_b$ is singular can contain a dense $G_\delta$ set \cite[Theorem~4.1]{NPS}. The exceptional set of Theorem~\ref{t:dil} is meager, for all pairs with $s<1$ and $\log b/\log a\notin\Q$ \cite[item~(9)]{N191}, and we do not know whether it can be nonempty. In a related one-parameter family of self-similar sets on the line, of dimension $s=\log3/\log4$, Orponen \cite{Or} found a parameter without exact overlaps for which the packing measure in dimension $s$ is zero.
+
+Theorem~\ref{t:b} improves \cite[Theorem~A]{I1}, where the exceptional set of $b$ is shown to have Lebesgue measure zero, for $a<\frac13$. The result in \cite{I1} holds for all $a<\frac12$.
+
+By Shmerkin's theorem \cite{Sh} the natural measure on $C_a+\lam C_b$ has $L^q$ dimension $s$ for all $q>1$, for every $\lam>0$ and every pair with $\log b/\log a\notin\Q$. This is a statement about exponents below $s$ and does not give positive packing measure in dimension $s$. We apply his theorem not to the natural measure but to measures with other digit probabilities.
+
+The comparison of two near-coincidences in the proof of Theorem~\ref{t:sparse} is a variant of a lemma of S.~Hokanson for integer bases \cite[Lemma~4.3]{H1}, which was extended to algebraic numbers in \cite{I2}.
+
+\subsection{Idea of the proofs}
+Let $\omega$ be a random point of $C_a\times C_b$ with independent fair digits. The expected number of the pieces of size $a^n$ whose image comes within $a^n$ of the image of $\omega$ is at most a constant plus a constant times $\sum_{j<n}S_\lam(j,n-j)$. If this stays bounded for infinitely many $n$, then the lower density of the natural measure is finite on a set of positive measure, and the packing measure is positive. This is the argument of \cite{PSS}. The averages of $S_\lam(j,m)$ over $\lam$ with respect to a measure of dimension $\sigma$ are at most $Ca^{(\sigma-s)m}$, which gives the bound $s$ for the dimension of the exceptional set.
+
+The new point is to treat configurations with many and with few nonzero digits separately. For a fixed $\lam$, the sum over the configurations with $t(c)\ge\rho m$ is exponentially small in $m$, for every $\rho>0$ (Proposition~\ref{p:many}). To see this, one compares the probabilities $\frac14,\frac12,\frac14$ of the digit differences $-1,0,1$ with the probabilities $\frac{1-p}2,p,\frac{1-p}2$, where $p<\frac12$ is close to $\frac12$. By Shmerkin's theorem the image measures for the new probabilities have the largest possible Frostman exponent, up to $\eps$; so the sum of the $2^{-t(c)}(\frac{1-p}p)^{t(c)}$ is at most $Ca^{-\eps m}$, and the factor $(\frac{1-p}p)^{t(c)}$ is exponentially large if $t(c)\ge\rho m$. The remaining configurations have a total weight $e^{h(\rho)m}$ with $h(\rho)\to0$, and so every measure of positive dimension on the parameters is sufficient for them.
+
+For Theorem~\ref{t:b} there is one more difficulty: for the parameter $b$ and a given $j$ about $j$ values of $k$ occur, and for depths $m\le A\log n$ the average over $b$ does not compensate this. For these depths we fix $b$ and average over $n$ instead. Outside a set of dimension $0$ the number $\log a/\log b$ is not a Liouville number, and the number of near-coincidences can be estimated by the discrepancy of the rotation by $\log a/\log b$.
+
+\subsection*{Organization} Section~\ref{sec:pre} contains notation. Theorem~\ref{t:crit} is proved in Section~\ref{sec:crit} and the estimate for many nonzero digits in Section~\ref{sec:many}. Theorems~\ref{t:dil} and \ref{t:b} follow in Sections~\ref{sec:dil} and \ref{sec:b}, the first part of Theorem~\ref{t:rem} in Section~\ref{sec:rem}, and Theorem~\ref{t:sparse} and the rest of Theorem~\ref{t:rem} in Section~\ref{sec:alg}. Section~\ref{sec:open} contains remarks and open questions.
+
+\section{Notation and preliminaries}\label{sec:pre}
+
+\subsection{Digits, cylinders and configurations}
+Throughout $0<a,b<\frac12$, $\alpha=\log a/\log b$ and $s=d_a+d_b<1$. Constants $C>0$ may change from line to line. They depend on $a$ and $b$ and on the parameters that are named. We have $a^{d_a}=b^{d_b}=\frac12$ and $a=b^\alpha$, so that
+\begin{equation}\label{e:as}
+a^s=2^{-(1+\alpha)} .
+\end{equation}
+
+Let $\Omega$ be the set of all $\omega=((\omega_i)_{i\ge0},(\omega'_i)_{i\ge0})$ with $\omega_i,\omega_i'\in\{0,1\}$, and let $\mu$ be the measure on $\Omega$ under which all digits are independent and fair. For $\lam>0$ let
+\[
+\pi_\lam(\omega)=(1-a)\sum_{i\ge0}\omega_ia^i+\lam(1-b)\sum_{i\ge0}\omega'_ib^i ,
+\]
+and let $\nu_\lam$ be the law of $\pi_\lam$ under $\mu$. It is a probability measure on $C_a+\lam C_b=\pi_\lam(\Omega)$. For $n\ge1$ let $k(n)=\lceil n\alpha\rceil$, so that $b^{k(n)}\le a^n<b^{k(n)-1}$. A \emph{cylinder of level} $n$ is a set $Q\subset\Omega$ that is given by the first $n$ digits $\omega_i$ and the first $k(n)$ digits $\omega'_i$. As $(1-a)\sum_{i\ge n}a^i=a^n$,
+\begin{equation}\label{e:cyl}
+\mu(Q)=2^{-n-k(n)}\le a^{ns},\qquad \diam\pi_\lam(Q)=a^n+\lam b^{k(n)}\le(1+\lam)a^n .
+\end{equation}
+Let $M_n(\omega)$ be the number of the cylinders $Q$ of level $n$ with $\dist(\pi_\lam(Q),\pi_\lam(\omega))\le a^n$.
+
+Let $\PP$ be the law under which all digits $\delta_i,\delta'_i$, $i\ge1$, in \eqref{e:UV} are independent and equal to $0,1,-1$ with the probabilities $\frac12,\frac14,\frac14$. This is the law of the difference of two independent fair digits. For a configuration $c$ of depth $m$ let $[c]$ be the event that the first digits are those of $c$. Then
+\begin{equation}\label{e:pc}
+\PP([c])=2^{-(m+m')-t(c)},\qquad m'=\lceil m\alpha\rceil .
+\end{equation}
+Let $U_c$ and $V_c$ be the values of $U$ and $V$ if all later digits are $0$. On $[c]$ we have $|U-U_c|\le a^{m+1}$ and $|V-V_c|\le b^{m'+1}\le a^m$. So if $c$ is near-coincident at $(j,k)$ for $\lam$, then
+\begin{equation}\label{e:near}
+|U_c-\lam_{jk}V_c|\le C_0a^m\quad\text{and}\quad|U-\lam_{jk}V|\le2C_0a^m\ \text{ on }[c],\qquad C_0=3+\lam+w_+ .
+\end{equation}
+For given $j$ and $\lam$ there are at most $N_1=1+\log(w_+/w_-)/\log(1/b)$ integers $k$ with $\lam_{jk}\in W$.
+
+Let $h(x)=-x\log_2x-(1-x)\log_2(1-x)$. If $0<\rho\le\frac12$, then $\sum_{t\le\rho n}\binom nt\le2^{h(\rho)n}$. There are $\binom{m+m'}t2^t$ configurations of depth $m$ with $t(c)=t$, and $m+m'\le(2+\alpha)m$. Hence
+\begin{equation}\label{e:few}
+\sum_{c:\ t(c)<\rho m}2^{-t(c)}\le\sum_{t\le\rho(m+m')}\binom{m+m'}t\le2^{(2+\alpha)h(\rho)m}\qquad(0<\rho\le\tfrac12),
+\end{equation}
+where $c$ runs over all configurations of depth $m$.
+
+\subsection{Packing measure and lower densities}
+Let $B(z,r)=[z-r,z+r]$. For $E\subset\R$ let $\cP^s_0(E)=\lim_{\delta\to0}\sup\sum_i(2r_i)^s$, where the supremum is over all families of disjoint balls $B(z_i,r_i)$ with $z_i\in E$ and $r_i\le\delta$, and let $\cP^s(E)=\inf\{\sum_i\cP^s_0(E_i):E\subset\bigcup_iE_i\}$ over all countable covers. The following is one half of the density theorem for packing measures \cite[Theorem~5.4]{TT}. We include the proof.
+
+\begin{lemma}\label{l:dens}
+Let $\nu$ be a finite Borel measure on $\R$, let $T<\infty$, and let $Z\subset\R$ be a Borel set such that for every $z\in Z$ there are arbitrarily small $r>0$ with $\nu(B(z,r))\le Tr^s$. Then $\cP^s(Z)\ge2^sT^{-1}\nu(Z)$.
+\end{lemma}
+
+\begin{proof}
+Let $E\subset Z$ and $\delta>0$. The balls $B(z,r)$ with $z\in E$, $r\le\delta$ and $\nu(B(z,r))\le Tr^s$ satisfy the hypothesis of Vitali's covering theorem for Radon measures \cite[Theorem~2.8]{Ma}. So there are disjoint balls $B_i$ of radii $r_i$ in this family that cover $\nu$-almost all of $E$, and $\sum_i(2r_i)^s\ge2^sT^{-1}\sum_i\nu(B_i)\ge2^sT^{-1}\nu(E)$, where $\nu(E)$ is the outer measure. Hence $\cP^s_0(E)\ge2^sT^{-1}\nu(E)$. If $Z=\bigcup_iE_i$, then $\sum_i\cP^s_0(E_i)\ge2^sT^{-1}\sum_i\nu(E_i)\ge2^sT^{-1}\nu(Z)$.
+\end{proof}
+
+We also use Frostman's lemma \cite[Theorem~8.8]{Ma}: if $E\subset\R$ is a Borel set with $\dimH E>\sigma>0$, then there is a Borel probability measure $\varrho$ with compact support in $E$ and $\varrho(B(x,r))\le Cr^\sigma$ for all $x\in\R$ and $r>0$.
+
+\section{The criterion}\label{sec:crit}
+
+\begin{lemma}\label{l:split}
+Let $\Lambda_0\subset(0,\infty)$ be compact. There are integers $c_1$, $c_2$ and a constant $C$ such that for all $\lam\in\Lambda_0$, $n\ge1$ and $\omega\in\Omega$
+\[
+M_n(\omega)\le2^{c_1+c_2}+\sum_{0\le j<n-c_1}\ \sum_{k:\ \lam_{jk}\in W}N_{jk}(\omega,n),
+\]
+where the $N_{jk}(\cdot,n)\ge0$ are Borel functions with the following properties: $N_{jk}(\omega,n)=0$ if $\omega_j=\omega'_k$, and $\sum_k\int N_{jk}(\omega,n)\,d\mu(\omega)\le C\,S_\lam(j,n-j)$.
+\end{lemma}
+
+\begin{proof}
+Let $c_1$ be so large that $(2+2\lam)a^{c_1}\le\frac{1-2a}2$ for all $\lam\in\Lambda_0$. Let $Q$ be a cylinder of level $n$ that is counted in $M_n(\omega)$, and let $\xi\in Q$. By \eqref{e:cyl}, $|\pi_\lam(\xi)-\pi_\lam(\omega)|\le(2+\lam)a^n$. Let $j$ be the first index $<n$ with $\xi_j\ne\omega_j$, and $j=n$ if there is none. Let $k$ be the first index $<k(n)$ with $\xi'_k\ne\omega'_k$, and $k=k(n)$ if there is none. These numbers depend only on $Q$ and $\omega$. Write $\pi_\lam(\xi)-\pi_\lam(\omega)=X+\lam Y$, where $X$ and $Y$ come from the digits $\xi_i-\omega_i$ and $\xi'_i-\omega'_i$. If $j<n$, then $X=\pm a^ju$ with $u\in[1-2a,1]$, where the sign is that of $\xi_j-\omega_j$; if $j=n$, then $|X|\le a^n$. If $k<k(n)$, then $Y=\pm b^kv$ with $v\in[1-2b,1]$; if $k=k(n)$, then $|Y|\le b^{k(n)}\le a^n$.
+
+\emph{First case: $j\ge n-c_1$.} Then $|X|\le a^{n-c_1}$. If $k<k(n)$, then $\lam(1-2b)b^k\le|\lam Y|\le(2+\lam)a^n+a^{n-c_1}\le(3+\lam)a^{-c_1}b^{k(n)-1}$, and so $k\ge k(n)-c_2$ for an integer $c_2$ that depends only on $a,b,c_1,\Lambda_0$. In this case $Q$ agrees with $\omega$ in the first $n-c_1$ digits $\omega_i$ and in the first $k(n)-c_2$ digits $\omega'_i$. There are at most $2^{c_1+c_2}$ such cylinders.
+
+\emph{Second case: $j<n-c_1$.} Then $a^n<a^{c_1}a^j$. If $k=k(n)$, then $(1-2a)a^j\le|X|\le(2+\lam)a^n+\lam a^n<\frac{1-2a}2a^j$, which is impossible. So $k<k(n)$. If $X$ and $Y$ had the same sign, then $(1-2a)a^j\le|X+\lam Y|\le(2+\lam)a^n<\frac{1-2a}2a^j$, which is impossible. So the signs are opposite, and
+\begin{equation}\label{e:uv}
+|u-\lam_{jk}v|\le(2+\lam)a^{n-j}\le\tfrac{1-2a}2 .
+\end{equation}
+Hence $\lam_{jk}\ge\lam_{jk}v\ge u-\frac{1-2a}2\ge w_-$ and $(1-2b)\lam_{jk}\le\lam_{jk}v\le1+\frac{1-2a}2\le2$, that is, $\lam_{jk}\in W$. As $\xi_j-\omega_j$ and $\xi'_k-\omega'_k$ have opposite signs, $\omega_j\ne\omega'_k$. Let $N_{jk}(\omega,n)$ be the number of the cylinders $Q$ of the second case with these $j$ and $k$. This gives the inequality of the lemma, and $N_{jk}(\omega,n)=0$ if $\omega_j=\omega'_k$.
+
+Let $\xi$ now be random with law $\mu$ and independent of $\omega$. All cylinders of level $n$ have measure $2^{-n-k(n)}$. So $\int N_{jk}(\omega,n)\,d\mu(\omega)$ is $2^{n+k(n)}$ times the probability that the cylinder of level $n$ of $\xi$ is counted in $N_{jk}(\omega,n)$. The first differences of the digits are at $j$ and at $k$ with probability $2^{-j-1}2^{-k-1}$, and the signs are opposite with probability $\frac12$. Under these conditions $(u,v)$ has the law of $(U,V)$ under $\PP$, because the later digit differences are independent with the law of Section~\ref{sec:pre}, and this law is symmetric. Let $m=n-j$. By \eqref{e:uv}, Definition~\ref{d:conf} and \eqref{e:pc},
+\[
+\int N_{jk}(\omega,n)\,d\mu\le2^{n+k(n)-j-k-3}\,\PP\bigl(|U-\lam_{jk}V|\le(2+\lam)a^m\bigr)\le2^{n+k(n)-j-k-3}\sum_c2^{-(m+m')-t(c)} ,
+\]
+where $c$ runs over the configurations of depth $m$ that are near-coincident at $(j,k)$. Here $n-j-m=0$, $k(n)\le n\alpha+1$ and $m'\ge m\alpha$. From $\lam b^{k-j\alpha}=\lam_{jk}\le w_+$ we get $-k\le-j\alpha+\log(w_+/\lam)/\log(1/b)$. So $k(n)-k-m'\le1+\log(w_+/\lam)/\log(1/b)$ is bounded, and the sum over $k$ gives the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:crit}]
+Let $n$ be one of the infinitely many indices in the theorem, and let $c_1,c_2,C$ be as in Lemma~\ref{l:split} for $\Lambda_0=\{\lam\}$. Let $A_n$ be the set of all $\omega\in\Omega$ with $\omega_j=0$ and $\omega'_k=0$ for all $j\in H(n)$ and all $k$ with $\lam_{jk}\in W$. At most $H(1+N_1)$ digits are prescribed, and so $\mu(A_n)\ge\kappa:=2^{-H(1+N_1)}$. On $A_n$ we have $N_{jk}(\omega,n)=0$ for $j\in H(n)$. By Lemma~\ref{l:split}, $\int_{A_n}M_n\,d\mu\le K:=2^{c_1+c_2}+C\Lambda$. By Markov's inequality the set $G_n=\{\omega\in A_n:M_n(\omega)\le2K/\kappa\}$ has $\mu(G_n)\ge\kappa/2$. Let $G$ be the set of the $\omega$ that lie in infinitely many of these $G_n$; then $\mu(G)\ge\kappa/2$. If $\omega\in G$ and $z=\pi_\lam(\omega)$, then $\nu_\lam(B(z,a^n))\le M_n(\omega)\,2^{-n-k(n)}\le(2K/\kappa)a^{ns}$ for infinitely many $n$. So the Borel set $Z$ of all $z\in C_a+\lam C_b$ with this property has $\nu_\lam(Z)\ge\mu(G)\ge\kappa/2$, and $\cP^s(Z)>0$ by Lemma~\ref{l:dens}.
+\end{proof}
+
+\section{Configurations with many nonzero digits}\label{sec:many}
+
+\begin{lemma}\label{l:sep}
+\textup{(i)} If $0<a,b<\frac13$, then $(a,b)$ satisfies $(\mathrm S)$. \textup{(ii)} If $0<a<\frac13$, then the set of all $b\in(0,\frac12)$ for which $(a,b)$ does not satisfy $(\mathrm S)$ has Hausdorff dimension $0$.
+\end{lemma}
+
+\begin{proof}
+Let $P\ne0$ have degree at most $n$ and coefficients in $\{-2,\dots,2\}$, and let $i\le n$ be the index of its first nonzero coefficient. For $0<a<\frac13$,
+\[
+|P(a)|\ge a^i\Bigl(1-2\sum_{l\ge1}a^l\Bigr)=a^i\,\frac{1-3a}{1-a}\ge\frac{1-3a}{1-a}\,a^n .
+\]
+This gives (i), and it gives the bound for $a$ in (ii) for all $n$. Let $I\subset(0,\frac12)$ be a compact interval, and consider for $b\in I$ the maps $x\mapsto bx+e$, $e\in\{-1,0,1\}$. For two different sequences $(e_l)$, $(e'_l)$ in $\{-1,0,1\}$ the power series $\sum_l(e_l-e'_l)b^l$ does not vanish identically on $I$. So Hochman's theorem \cite[Theorem~1.8]{Ho} applies. By the definition of the exceptional set in \cite[Theorem~1.7]{Ho}, it says that for all $b\in I$ outside a set of Hausdorff dimension $0$ there are $\eps>0$ and infinitely many $n$ such that $|\sum_{l<n}(e_l-e'_l)b^l|\ge\eps^n$ for any two different strings $e,e'\in\{-1,0,1\}^n$. Every polynomial $P\ne0$ of degree less than $n$ with coefficients in $\{-2,\dots,2\}$ has this form. This proves (ii).
+\end{proof}
+
+For $\frac13<p\le\frac12$ let $\PP_p$ be the law under which all digits $\delta_i,\delta'_i$ in \eqref{e:UV} are independent and equal to $0,1,-1$ with the probabilities $p,\frac{1-p}2,\frac{1-p}2$. So $\PP=\PP_{1/2}$. Let
+\begin{equation}\label{e:sp}
+s_p=s\log_2\tfrac1p=\Bigl(\frac1{\log(1/a)}+\frac1{\log(1/b)}\Bigr)\log\tfrac1p ,\qquad\text{so that}\quad a^{s_p}=p^{1+\alpha}
+\end{equation}
+by \eqref{e:as}. We have $s_{1/2}=s$, and $s_p$ is continuous in $p$.
+
+\begin{lemma}\label{l:frost}
+Let $\alpha\notin\Q$, let $(a,b)$ satisfy $(\mathrm S)$, and let $p\in(\frac13,\frac12]$ with $s_p<1$. For every $\eps>0$ and every compact set $D\subset(0,\infty)$ there is $C$ such that
+\[
+\PP_p(|U-zV-x|\le r)\le Cr^{s_p-\eps}\qquad\text{for all }z\in D,\ x\in\R,\ 0<r\le1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\Delta$ be the law of one digit under $\PP_p$, and for $0<\gamma<1$ let $\eta_\gamma$ be the law of $\sum_{i\ge0}\delta_{i+1}\gamma^i$, where the $\delta_i$ are independent with law $\Delta$. By \eqref{e:UV}, $U=(1-a)+(1-a)aX$ and $V=(1-b)+(1-b)bX'$ with independent $X$ and $X'$ of the laws $\eta_a$ and $\eta_b$. The law $\eta_b$ is symmetric. So $U-zV$ has the law of a constant plus $(1-a)a(X+z'X')$, where $z'=z(1-b)b/((1-a)a)$. Let $\gamma_1=\max(a,b)$ and $\gamma_2=\min(a,b)$; they are different because $\alpha\ne1$. Write $S_y$ for the dilation $x\mapsto yx$, and put
+\[
+\varrho(y,r)=\sup_{x\in\R}\,(\eta_{\gamma_1}*S_y\eta_{\gamma_2})(B(x,r)) .
+\]
+If $a<b$ we divide $X+z'X'$ by $z'$. So it suffices to show that $\varrho(y,r)\le Cr^{s_p-\eps}$ for $0<r\le1$ and all $y$ in a given compact subset of $(0,\infty)$.
+
+First let $y\in Y:=[\gamma_2/\gamma_1,1/\gamma_1)$. By \cite[Lemma~7.1]{Sh} the measures $\eta_{\gamma_1}*S_y\eta_{\gamma_2}$, $y\in Y$, are generated by a model over the rotation of a circle of length $\log(1/\gamma_2)$ by $\log(1/\gamma_1)$. In the proof of \cite[Theorem~7.2]{Sh} it is shown that this model satisfies the hypotheses of \cite[Theorem~1.11]{Sh} if $\log\gamma_2/\log\gamma_1\notin\Q$ and if there is $R$ such that for infinitely many $n$ all polynomials $P\ne0$ of degree at most $n$ with coefficients in $\supp\Delta-\supp\Delta=\{-2,\dots,2\}$ satisfy $|P(\gamma_1)|,|P(\gamma_2)|\ge\gamma_1^{Rn}$. This is condition $(\mathrm S)$. By \cite[Theorem~1.11]{Sh}, for every $q\in(1,\infty)$,
+\begin{equation}\label{e:Lq}
+\lim_{k\to\infty}\frac{-1}{(q-1)k}\log_2\sum_I(\eta_{\gamma_1}*S_y\eta_{\gamma_2})(I)^q=\min\Bigl\{1,\ \sum_{i=1,2}\frac{\log\lVert\Delta\rVert_q^q}{(q-1)\log\gamma_i}\Bigr\}
+\end{equation}
+\emph{uniformly in} $y\in Y$, where $I$ runs over the dyadic intervals of length $2^{-k}$ and $\lVert\Delta\rVert_q^q=p^q+2(\frac{1-p}2)^q$. As $p>\frac13$, the digit $0$ has the largest probability, and so $\lVert\Delta\rVert_q^q\le p^{q-1}$. Hence the sum over $i$ in \eqref{e:Lq} is at least $\sum_i\log(1/p)/\log(1/\gamma_i)=s_p$, and the right side of \eqref{e:Lq} is at least $s_p$, because $s_p<1$. We choose $q$ so large that $(1-\frac1q)(s_p-\frac\eps2)\ge s_p-\eps$. By the uniformity there is $k_0$ such that every single term in \eqref{e:Lq} satisfies $(\eta_{\gamma_1}*S_y\eta_{\gamma_2})(I)\le2^{-k(1-1/q)(s_p-\eps/2)}\le2^{-k(s_p-\eps)}$ for all $k\ge k_0$ and $y\in Y$. (We may assume $\eps<s_p$.) A ball of radius $r\le2^{-k}$ is covered by three dyadic intervals of length $2^{-k}$. This proves the claim for $y\in Y$.
+
+The interval $Y$ is a fundamental domain for the multiplication by $\gamma_2$. For $y>0$ let $l$ be the integer with $y\gamma_2^l\in Y$. For $l\ge0$ we have $\eta_{\gamma_2}=\zeta_l*S_{\gamma_2^l}\eta_{\gamma_2}$, where $\zeta_l$ is the law of $\sum_{i<l}\delta_{i+1}\gamma_2^i$. So $\eta_{\gamma_1}*S_y\eta_{\gamma_2}=S_y\zeta_l*(\eta_{\gamma_1}*S_{y\gamma_2^l}\eta_{\gamma_2})$ is an average of translates, and $\varrho(y,r)\le\varrho(y\gamma_2^l,r)$. If $l=-l'<0$, put $y'=y\gamma_2^{-l'}\in Y$. In the same way $\eta_{\gamma_1}*S_{y'}\eta_{\gamma_2}=S_{y'}\zeta_{l'}*(\eta_{\gamma_1}*S_y\eta_{\gamma_2})$, and $\zeta_{l'}$ has at $0$ an atom of mass at least $p^{l'}$. So $\varrho(y,r)\le p^{-l'}\varrho(y',r)$. If $y$ stays in a compact subset of $(0,\infty)$, then $l$ is bounded.
+\end{proof}
+
+\begin{proposition}\label{p:many}
+Let $s<1$ and $\alpha\notin\Q$, and let $(a,b)$ satisfy $(\mathrm S)$. For every $\rho>0$ and every compact set $\Lambda_0\subset(0,\infty)$ there are $C>0$ and $\vartheta\in(0,1)$ such that for all $\lam\in\Lambda_0$, $j\ge0$ and $m\ge1$
+\[
+\sum_{k\ge0}\ \sum_{c:\ t(c)\ge\rho m}2^{-t(c)}\le C\vartheta^m,
+\]
+where the inner sum is over the configurations $c$ of depth $m$ that are near-coincident at $(j,k)$ for $\lam$.
+\end{proposition}
+
+\begin{proof}
+Since $s<1$, we can fix $p\in(\frac13,\frac12)$ with $s_p<1$. Let $g=\frac{1-p}p>1$. A configuration of depth $m$ with $t$ nonzero entries has the probability
+\[
+\PP_p([c])=p^{m+m'-t}\Bigl(\frac{1-p}2\Bigr)^t=p^{m+m'}\,2^{-t}g^t .
+\]
+Let $\lam_{jk}\in W$; for given $j$ there are at most $N_1$ such $k$. The events $[c]$ of different configurations of depth $m$ are disjoint. So by \eqref{e:near}, Lemma~\ref{l:frost} with $D=W$, and \eqref{e:sp} with $m'\le m\alpha+1$, for every $\eps>0$,
+\[
+\begin{aligned}
+\sum_c2^{-t(c)}g^{t(c)}&=p^{-(m+m')}\sum_c\PP_p([c])\le p^{-(m+m')}\,\PP_p\bigl(|U-\lam_{jk}V|\le2C_0a^m\bigr)\\
+&\le C_\eps\,p^{-m(1+\alpha)}a^{m(s_p-\eps)}=C_\eps a^{-\eps m},
+\end{aligned}
+\]
+where the sum is over all $c$ of depth $m$ that are near-coincident at $(j,k)$. (For the finitely many $m$ with $2C_0a^m>1$ the bound is trivial.) If $t(c)\ge\rho m$, then $2^{-t(c)}\le g^{-\rho m}\,2^{-t(c)}g^{t(c)}$. So the part of the sum with $t(c)\ge\rho m$ is at most $N_1C_\eps g^{-\rho m}a^{-\eps m}$, and we choose $\eps$ with $a^{-\eps}=g^{\rho/2}$ and $\vartheta=g^{-\rho/2}$.
+\end{proof}
+
+In what follows we write, for a number $\rho>0$ that will be fixed each time,
+\begin{equation}\label{e:fewmany}
+S_\lam(j,m)=S^\few_\lam(j,m)+S^\many_\lam(j,m),
+\end{equation}
+where the first sum contains the configurations with $t(c)<\rho m$ and the second one those with $t(c)\ge\rho m$. By Proposition~\ref{p:many} the second sum satisfies $\sum_{m\ge1}\sup_jS^\many_\lam(j,m)\le C$, uniformly for $\lam$ in a compact set.
+
+\section{Exceptional dilations}\label{sec:dil}
+
+\begin{proof}[Proof of Theorem~\ref{t:dil}]
+For $\lam>0$ and $n\ge1$ let $T_n(\lam)=\sum_{0\le j<n}S_\lam(j,n-j)$, and let $E=\{\lam>0:\lim_nT_n(\lam)=\infty\}$. For given $j$, $k$ and $c$ the set of all $\lam$ for which $c$ is near-coincident at $(j,k)$ is relatively closed in $(0,\infty)$, because $W$ and the space of digits are compact. So $T_n$ is a Borel function and $E$ is a Borel set. If $\lam\notin E$, then $T_n(\lam)$ is bounded along infinitely many $n$, and $\cP^s(C_a+\lam C_b)>0$ by Theorem~\ref{t:crit} with $H(n)=\emptyset$. Hence it suffices to show $\dimH E=0$.
+
+Suppose that $\dimH E>0$. Then there are $\sigma\in(0,1)$ and a compact interval $\Lambda_0\subset(0,\infty)$ with $\dimH(E\cap\Lambda_0)>\sigma$, and a probability measure $\varrho$ with compact support in $E\cap\Lambda_0$ and $\varrho(B(\lam,r))\le Cr^\sigma$ for all $\lam$ and $r>0$. Let $\rho\in(0,\frac12]$ be so small that
+\begin{equation}\label{e:rho1}
+2^{(2+\alpha)h(\rho)}\le a^{-\sigma/2},
+\end{equation}
+and split $S_\lam$ as in \eqref{e:fewmany}.
+
+Fix $j\ge0$ and $m\ge1$. If $\lam_{jk}\in W$ for some $\lam\in\Lambda_0$, then $b^k/a^j$ lies in a fixed compact subset of $(0,\infty)$. This holds for at most $N_2$ integers $k$, where $N_2$ does not depend on $j$. Let $k$ be one of them, let $c$ be a configuration of depth $m$, and suppose that $c$ is near-coincident at $(j,k)$ for $\lam\in\Lambda_0$. Then \eqref{e:near} gives
+\[
+\Bigl|\lam-\frac{U_c}{V_c}\cdot\frac{a^j}{b^k}\Bigr|\le\frac{C_0a^m}{V_c}\cdot\frac{a^j}{b^k}\le Ca^m ,
+\]
+since $V_c\ge1-2b$ and $a^j/b^k=\lam/\lam_{jk}\le(\max\Lambda_0)/w_-$. The number $U_ca^j/(V_cb^k)$ does not depend on $\lam$. So the set of these $\lam$ has $\varrho$-measure at most $Ca^{\sigma m}$, and by \eqref{e:few} and \eqref{e:rho1}
+\[
+\int S^\few_\lam(j,m)\,d\varrho(\lam)\le N_2\,Ca^{\sigma m}\,2^{(2+\alpha)h(\rho)m}\le C a^{\sigma m/2} .
+\]
+Together with Proposition~\ref{p:many} this gives $\int T_n\,d\varrho\le\sum_{m\ge1}C(\vartheta^m+a^{\sigma m/2})\le C$ for all $n$. By Fatou's lemma $\int\liminf_nT_n\,d\varrho\le C$. So $\liminf_nT_n(\lam)<\infty$ for $\varrho$-almost every $\lam$. This is a contradiction, because $\varrho(E)=1$ and $T_n\to\infty$ on $E$.
+\end{proof}
+
+\begin{remark}\label{r:PSS}
+If one does not separate the configurations with many nonzero digits, then the total weight in \eqref{e:few} is $2^{m+m'}\approx a^{-sm}$, and the argument gives $\dimH E\le s$. This is the bound of \cite{PSS} in this case.
+\end{remark}
+
+\section{Exceptional ratios \texorpdfstring{$b$}{b}}\label{sec:b}
+
+\subsection{Near-coincidences of moderate depth}
+
+\begin{lemma}\label{l:disc}
+Let $c_0>0$ and $\tau\ge1$, let $\nz{q\alpha}\ge c_0q^{-\tau}$ for all integers $q\ge1$, and let $\eta=\frac1{1+\tau}$. There is $C$ that depends only on $c_0$ and $\tau$ such that for all $x_0\in\R$, all $N\ge1$ and every arc $I\subset\R/\Z$ of length $|I|$
+\[
+\#\{0\le j<N:\ x_0+j\alpha\in I\}\le N|I|+CN^{1-\eta}.
+\]
+\end{lemma}
+
+\begin{proof}
+By the Erd\H{o}s--Tur\'an inequality \cite[Chapter~2, Theorem~2.5]{KN}, for every integer $L\ge1$ the difference of the left side and $N|I|$ has absolute value at most
+\[
+C\Bigl(\frac NL+\sum_{l=1}^L\frac1l\Bigl|\sum_{0\le j<N}e^{2\pi ilj\alpha}\Bigr|\Bigr)\le C\Bigl(\frac NL+\sum_{l=1}^L\frac1{l\nz{l\alpha}}\Bigr)\le C\Bigl(\frac NL+\frac1{c_0}\sum_{l=1}^Ll^{\tau-1}\Bigr)\le C\Bigl(\frac NL+L^\tau\Bigr).
+\]
+We take $L=\lceil N^{1/(1+\tau)}\rceil$.
+\end{proof}
+
+If $\alpha$ is of finite type, then the condition of the lemma holds for some $c_0>0$ and $\tau\ge1$, because one can increase $\tau$.
+
+\begin{proposition}\label{p:mod}
+Let $c_0$, $\tau$, $\eta$ and $\alpha$ be as in Lemma~\ref{l:disc}, let $\lam>0$ and $A>0$, and let $\rho\in(0,\frac12]$ be so small that
+\begin{equation}\label{e:rho2}
+2^{(2+\alpha)h(\rho)}\le\min\bigl(a^{-1/2},\,e^{\eta/(2A)}\bigr).
+\end{equation}
+Then $\sum_{1\le m\le A\log N}\sum_{0\le j<2N}S^\few_\lam(j,m)\le CN$ for all $N\ge2$, where $C$ depends only on $a$, $A$, $c_0$, $\tau$ and on compact subsets of $(0,\frac12)$ and $(0,\infty)$ that contain $b$ and $\lam$.
+\end{proposition}
+
+\begin{proof}
+Let $c$ be a configuration of depth $m$ that is near-coincident at $(j,k)$. By \eqref{e:near}, $|\lam_{jk}-U_c/V_c|\le Ca^m$, and both numbers lie in a fixed compact subset of $(0,\infty)$. As $\lam_{jk}=\lam b^{k-j\alpha}$, the logarithm to the base $1/b$ gives $|\log_{1/b}\lam+j\alpha-k-\log_{1/b}(U_c/V_c)|\le Ca^m$. So $\log_{1/b}\lam+j\alpha$ lies modulo $1$ in an arc of length $Ca^m$ that depends only on $c$. By Lemma~\ref{l:disc} this holds for at most $C(Na^m+N^{1-\eta})$ indices $j<2N$, and for each of them there are at most $N_1$ integers $k$. By \eqref{e:few} and \eqref{e:rho2}, for $1\le m\le A\log N$,
+\[
+\sum_{0\le j<2N}S^\few_\lam(j,m)\le C\,2^{(2+\alpha)h(\rho)m}\,(Na^m+N^{1-\eta})\le C\bigl(Na^{m/2}+N^{\eta/2}N^{1-\eta}\bigr).
+\]
+The sum over $m\le A\log N$ is at most $CN+C(A\log N)N^{1-\eta/2}\le CN$.
+\end{proof}
+
+\subsection{Averages over \texorpdfstring{$b$}{b}}
+Now let $\lam=1$, and let $b$ vary in a compact interval $I=[b_1,b_2]\subset(0,\frac12)$, while $a$ is fixed. The numbers $\alpha=\alpha(b)$, $s=s(b)$, $m'=\lceil m\alpha(b)\rceil$, $\lam_{jk}=b^k/a^j$, the interval $W$ and the function $V$ depend on $b$. We write $S_{[b]}(j,m)$ for $S_1(j,m)$ formed with $b$, and we split it as in \eqref{e:fewmany}. Let $\alpha_I=\max_I\alpha$.
+
+\begin{lemma}\label{l:trans}
+Let $\varrho$ be a probability measure on $I$ with $\varrho(B(x,r))\le C_\varrho r^\beta$ for all $x$ and $r>0$, where $0<\beta<1$. There are $j_0$ and $C$ such that for all $j\ge j_0$, $m\ge1$ and $\rho\in(0,\frac12]$
+\[
+\int S^\few_{[b]}(j,m)\,d\varrho(b)\le C\,j\,m\,a^{\beta m}\,2^{(2+\alpha_I)h(\rho)m} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\lam_{jk}\in W$ for some $b\in I$. Then $k\log(1/b)=j\log(1/a)-\log\lam_{jk}$, and so $C^{-1}j\le k\le Cj$ for $j\ge j_0$, if $j_0$ is large. Fix such $j$ and $k$, a number $m\ge1$, an integer $l$, and a pair $c$ of strings of lengths $m$ and $l$. Let $B$ be the set of all $b\in I$ such that $\lceil m\alpha(b)\rceil=l$ and $c$ is near-coincident at $(j,k)$. We show that $B$ is contained in an interval of length $Ca^m$. We may assume that $m$ is large. Let $U_c$ and $V_c(b)$ be the values with later digits $0$. For $b\in B$, \eqref{e:near} gives $|U_c-(b^k/a^j)V_c(b)|\le Ca^m$. Since $U_c\ge1-2a$, it follows that $|F(b)|\le C'a^m$ for
+\[
+F(b)=k\log b+\log V_c(b)-\log(a^jU_c).
+\]
+The function $F$ is defined on $I$. As $V_c\ge1-2b_2$ and $|V_c'|\le C$ on $I$, we have $F'(b)\ge k/b-C\ge k$ if $j_0$ is large. So $F$ is increasing, and $\{b\in I:|F(b)|\le C'a^m\}$ is an interval of length at most $2C'a^m/k$.
+
+Hence $\varrho(B)\le Ca^{\beta m}$. There are at most $Cj$ possible $k$ and at most $Cm$ possible values of $l$, and $m+l\le(2+\alpha_I)m$. The sum over $k$, $l$ and $c$ with the weights $2^{-t(c)}$ gives the lemma, by the estimate \eqref{e:few}.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{t:b}}
+Let $0<a<\frac13$. The set $\{b\in(0,\frac12):d_a+d_b<1\}$ is an open interval, and so a countable union of compact intervals. Let $I$ be one of them, and let $j_0$ be large. For $b\in I$ and $n,N\ge1$ let
+\[
+T_n(b)=\sum_{j_0\le j<n}S_{[b]}(j,n-j),\qquad A_N(b)=\frac1N\sum_{N<n\le2N}T_n(b),\qquad E=\{b\in I:\ \lim_{N\to\infty}A_N(b)=\infty\}.
+\]
+For given $j,k,m,l$ and a pair $c$ of strings of lengths $m$ and $l$, the set of all $b\in I$ for which $\lceil m\alpha(b)\rceil=l$ and $c$ is near-coincident at $(j,k)$ is a Borel set. So $A_N$ is a Borel function and $E$ is a Borel set. If $b\in I\setminus E$, then $A_N(b)$ is bounded along infinitely many $N$. For each of these $N$ there is $n\in(N,2N]$ with $T_n(b)\le A_N(b)$. So $T_n(b)$ is bounded along infinitely many $n$, and Theorem~\ref{t:crit} with $\lam=1$ and $H(n)=\{j<n:j<j_0\}$ gives $\cP^{s(b)}(C_a+C_b)>0$. Hence it suffices to show $\dimH E=0$.
+
+Suppose that $\dimH E>\beta>0$ with $\beta<1$. Let $\varrho$ be a probability measure with compact support in $E$ and $\varrho(B(x,r))\le Cr^\beta$ for all $x$ and $r>0$. Then $\varrho$ vanishes on all sets of dimension less than $\beta$. For $\tau\in\N$ let $G_\tau$ be the set of all $b\in E$ such that $(a,b)$ satisfies $(\mathrm S)$ and
+\[
+\nz{q\alpha(b)}\ge\tau^{-1}q^{-\tau}\qquad\text{for all integers }q\ge1 .
+\]
+These are Borel sets, and we claim that $\varrho(\bigcup_\tau G_\tau)=1$. By Lemma~\ref{l:sep}(ii), $(\mathrm S)$ holds outside a set of dimension $0$. If $\alpha=\alpha(b)$ is irrational and if for every $\tau\in\N$ there is $q_\tau$ with $\nz{q_\tau\alpha}<\tau^{-1}q_\tau^{-\tau}$, then $q_\tau\to\infty$, and so $\nz{q\alpha}<q^{-\kappa}$ holds for infinitely many $q$, for every $\kappa>1$. In a bounded interval the set of these $\alpha$ is covered, for every $q_0$, by at most $Cq$ intervals of length $2q^{-1-\kappa}$ for each $q\ge q_0$. So its dimension is at most $2/(1+\kappa)$, for every $\kappa$, and it is $0$. The function $b\mapsto\alpha(b)=\log a/\log b$ is smooth on $I$ and its derivative does not vanish. So the exceptional $b$, together with the countably many $b$ with $\alpha(b)\in\Q$, form a set of dimension $0$. This proves the claim.
+
+Fix $\tau$, and let $\eta=\frac1{1+\tau}$ and $A=4/(\beta\log\frac1a)$. Let $\rho\in(0,\frac12]$ be so small that
+\[
+2^{(2+\alpha_I)h(\rho)}\le\min\bigl(a^{-\beta/2},\,e^{\eta/(2A)}\bigr),
+\]
+and split $S_{[b]}$ as in \eqref{e:fewmany}. Let $N\ge2$ and $n\in(N,2N]$. By Lemma~\ref{l:trans},
+\[
+\sum_{\substack{m>A\log N\\ m\le n-j_0}}\int S^\few_{[b]}(n-m,m)\,d\varrho(b)\le C\,N\sum_{m>A\log N}m\,a^{\beta m/2}\le C\,N\,(1+\log N)\,N^{-2}\le C ,
+\]
+because $a^{\beta m/2}=N^{-2}$ for $m=A\log N$. For the depths $m\le A\log N$ we use Proposition~\ref{p:mod} with $\lam=1$, for each $b\in G_\tau$ separately and with a constant $C_\tau$ that does not depend on $b$. The pairs $(n,m)$ with $N<n\le2N$ and the pairs $(j,m)$ with $j=n-m$ correspond to each other, and $j<2N$. So
+\[
+\sum_{N<n\le2N}\ \sum_{\substack{1\le m\le A\log N\\ m\le n-j_0}}S^\few_{[b]}(n-m,m)\le C_\tau N\qquad(b\in G_\tau).
+\]
+Both estimates together show that
+\[
+\int_{G_\tau}\frac1N\sum_{N<n\le2N}\ \sum_{j_0\le j<n}S^\few_{[b]}(j,n-j)\,d\varrho(b)\le C_\tau\qquad\text{for all }N\ge2 .
+\]
+By Fatou's lemma the lower limit of the integrand as $N\to\infty$ is finite for $\varrho$-almost every $b\in G_\tau$. For each $b\in G_\tau$ Proposition~\ref{p:many} with $\lam=1$ gives $\sum_{j<n}S^\many_{[b]}(j,n-j)\le C(b)$ for all $n$. So $\liminf_NA_N(b)<\infty$ for $\varrho$-almost every $b\in G_\tau$. But $A_N(b)\to\infty$ on $E\supset G_\tau$. Hence $\varrho(G_\tau)=0$ for every $\tau$, which contradicts $\varrho(\bigcup_\tau G_\tau)=1$. \qed
+
+\begin{remark}\label{r:lam0}
+The same proof gives, for every $a\in(0,\frac13)$ and every fixed $\lam>0$, that the set of all $b$ with $d_a+d_b<1$ and $\cP^{d_a+d_b}(C_a+\lam C_b)=0$ has dimension $0$. Since $C_a+C_b$ is symmetric in $a$ and $b$, one can also fix $b<\frac13$ and vary $a$.
+\end{remark}
+
+\section{What remains for a given pair}\label{sec:rem}
+
+\begin{proof}[Proof of Theorem~\ref{t:rem}, first part]
+Let $\lam>0$, $A>0$ and $\rho>0$ be such that \eqref{e:rem} holds for infinitely many $N$. If we replace $\rho$ by a smaller number, then the left side of \eqref{e:rem} does not increase. So we may assume that $\rho\le\frac12$ satisfies \eqref{e:rho2} for the given $A$, where $\eta$ belongs to the type of $\alpha$. Split $S_\lam$ as in \eqref{e:fewmany} and let $T_n=\sum_{0\le j<n}S_\lam(j,n-j)$. By Proposition~\ref{p:many}, Proposition~\ref{p:mod} and \eqref{e:rem},
+\[
+\sum_{N<n\le2N}T_n\le CN+\sum_{1\le m\le A\log N}\ \sum_{0\le j<2N}S^\few_\lam(j,m)+\sum_{\substack{j\ge0,\ m>A\log N\\ N<j+m\le2N}}S^\few_\lam(j,m)\le C'N
+\]
+for infinitely many $N$. For each of these $N$ there is $n\in(N,2N]$ with $T_n\le C'$. So $T_n\le C'$ for infinitely many $n$, and Theorem~\ref{t:crit} with $H(n)=\emptyset$ gives $\cP^s(C_a+\lam C_b)>0$.
+\end{proof}
+
+\section{Algebraic pairs}\label{sec:alg}
+
+In this section $a$ and $b$ are algebraic and $\log b/\log a\notin\Q$. Let $L=\Q(a,b)\subset\R$, and let $\hh$ be the absolute logarithmic height on $L$. We use the rules $\hh(xy)\le\hh(x)+\hh(y)$, $\hh(x^l)=|l|\hh(x)$ for $l\in\Z$, $\hh(x_1+\dots+x_r)\le\sum\hh(x_i)+\log r$, Northcott's theorem, by which $L$ contains only finitely many numbers of bounded height \cite[Chapter~1]{BG}, and the following theorem.
+
+\begin{theoremM}[Matveev {\cite{Mat}}, in the form of {\cite[Theorem~9.4]{BMS}}]
+Let $x_1,x_2,x_3\in L$ be positive, let $l_1,l_2,l_3\in\Z$, $B=\max_i|l_i|\ge1$ and $x_1^{l_1}x_2^{l_2}x_3^{l_3}\ne1$. Then
+\[
+\log\bigl|x_1^{l_1}x_2^{l_2}x_3^{l_3}-1\bigr|\ge-C_L(1+\log B)A_1A_2A_3,\qquad A_i=\max\{[L:\Q]\,\hh(x_i),\,|\log x_i|,\,0.16\},
+\]
+where $C_L$ depends only on the degree of $L$.
+\end{theoremM}
+
+\begin{lemma}\label{l:mult}
+\textup{(i)} There is $c_2>0$ with $\hh(a^xb^y)\ge c_2\max(|x|,|y|)$ for all $x,y\in\Z$. \textup{(ii)} $\alpha$ is of finite type.
+\end{lemma}
+
+\begin{proof}
+(i) The function $(x,y)\mapsto\hh(a^xb^y)$ on $\Z^2$ is subadditive and satisfies $\hh(a^{lx}b^{ly})=|l|\hh(a^xb^y)$. So it extends to a seminorm on $\R^2$. Suppose that this seminorm vanishes at some $v\ne0$. There are infinitely many points of $\Z^2$ within distance $2$ of the line $\R v$, and the seminorm is bounded on them. As $\log b/\log a\notin\Q$, the numbers $a^xb^y$ for different $(x,y)$ are different. So $L$ would contain infinitely many numbers of bounded height, against Northcott's theorem. Hence the seminorm is a norm, and all norms on $\R^2$ are equivalent.
+
+(ii) Let $q\ge1$ and let $l$ be the integer next to $q\alpha$. Then $l\le Cq$ and $a^qb^{-l}\ne1$, because $\alpha\notin\Q$. By Theorem~M, $|a^qb^{-l}-1|\ge\exp(-C(1+\log(Cq)))\ge cq^{-C}$. On the other hand $a^qb^{-l}=b^{q\alpha-l}$, and so $|a^qb^{-l}-1|\le C\nz{q\alpha}$.
+\end{proof}
+
+Fix $M\ge1$ and $\lam_0>0$. For $\lam\in(0,\lam_0]$ we say that $j$ is \emph{alive at} $n$ if $0\le j<n$ and if some $M$-sparse configuration of depth $n-j$ is near-coincident at $(j,k)$ for $\lam$, for some $k\ge0$. If this holds with the configuration $c$ and if $1\le m\le n-j$, then the first $m$ and $\lceil m\alpha\rceil$ entries of $c$ form an $M$-sparse configuration of depth $m$ that is near-coincident at $(j,k)$ for $\lam$, since $a^{n-j}\le a^m$. In this section the constants depend on $a$, $b$, $M$ and $\lam_0$, but not on $\lam$, $j$ and $n$.
+
+\begin{lemma}[two near-coincidences]\label{l:pair}
+There are constants $C_M,E_M\ge1$ such that for all $\lam\in(0,\lam_0]$ the following holds. If $j_1<j_2$ are alive at $n$ and $d=j_2-j_1$, then
+\[
+d\le E_M\qquad\text{or}\qquad n-j_2<\bigl(C_M\log(2d)\bigr)^{4M+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $m=n-j_2\ge1$. For $i=1,2$ let $c_i$ be an $M$-sparse configuration of depth $m$ that is near-coincident at $(j_i,k_i)$; for $i=1$ we use the remark on truncation. Let $(U_i,V_i)$ be a point of $[c_i]$ with $|U_i-\lam_{j_ik_i}V_i|\le(2+\lam_0)a^m$. We give the digit $\delta_l$ the position $l$ and the digit $\delta'_l$ the position $l/\alpha$. Then a digit at the position $u$ belongs to the power $a^u$, because $b^l=a^{l/\alpha}$. Let $\mathcal S\subset(0,\infty)$ be the set of the positions of all nonzero entries of $c_1$ and $c_2$. It has at most $4M$ elements.
+
+Let $Y=C_M\log(2d)$, where $C_M\ge3$ will be chosen later; so $Y\ge2$. Suppose that $m\ge Y^{4M+1}$. The $4M+1$ intervals $(Y^r,Y^{r+1}]$, $0\le r\le4M$, are disjoint. So one of them contains no point of $\mathcal S$. Let $\ell=Y^r\ge1$ for this $r$. Then $\ell Y\le m$, and every point of $\mathcal S$ is at most $\ell$ or larger than $\ell Y$. All digits at positions at most $m$ are entries of the configurations, as $\lceil m\alpha\rceil/\alpha\ge m$. Let $U_i^0$ and $V_i^0$ be the numbers that one obtains from $U_i$ and $V_i$ if all digits at positions larger than $\ell$ are replaced by $0$. Then
+$|U_i-U_i^0|\le a^{\ell Y}$ and $|V_i-V_i^0|\le a^{\ell Y}$, because the first digit that is changed and not $0$ has a position larger than $\ell Y$. Since $a^m\le a^{\ell Y}$, $U_i^0\ge1-2a$ and $V_i^0\ge1-2b$, we get $|\lam_{j_ik_i}V_i^0/U_i^0-1|\le Ca^{\ell Y}$ for $i=1,2$. Let
+\[
+R=\frac{\lam_{j_2k_2}}{\lam_{j_1k_1}}=a^{-d}b^{d'},\quad d'=k_2-k_1,\qquad\gamma=\frac{U_1^0V_2^0}{U_2^0V_1^0}\in L,\quad\gamma>0 .
+\]
+The number $\lam$ has cancelled in $R$. Dividing the two relations we obtain
+\begin{equation}\label{e:Rg}
+|R\gamma-1|\le C_3a^{\ell Y}.
+\end{equation}
+Both numbers $\lam_{j_ik_i}$ lie in $W$. So $R$ lies between two positive constants, and $|d'|\le Cd$. The numbers $U_i^0/(1-a)$ and $V_i^0/(1-b)$ are sums of at most $M+1$ terms $\pm a^l$ with $0\le l\le\ell$, and $\pm b^l$ with $0\le l\le\alpha\ell$. Hence $\hh(\gamma)\le C\ell$, and $|\log\gamma|\le C$.
+
+If $R\gamma=1$, then Lemma~\ref{l:mult}(i) gives $c_2d\le\hh(R)=\hh(\gamma)\le C\ell\le CY^{4M}=C(C_M\log(2d))^{4M}$, and so $d\le E_M$ for a suitable $E_M$. If $R\gamma\ne1$, then Theorem~M for $a^{-d}b^{d'}\gamma$ gives $\log|R\gamma-1|\ge-C(1+\log(Cd))\,\ell\ge-C_4\,\ell\log(2d)$. With \eqref{e:Rg} it follows that $\ell Y\log(1/a)\le\log C_3+C_4\ell\log(2d)\le C_5\,\ell\log(2d)$, that is, $C_M\log(1/a)\le C_5$. The constant $C_5$ does not depend on $C_M$. So this case is impossible if we choose $C_M>C_5/\log(1/a)$. We have shown that $n-j_2=m\ge Y^{4M+1}$ implies $d\le E_M$.
+\end{proof}
+
+\begin{lemma}\label{l:births}
+There are $\eta\in(0,1)$, which depends only on $a$ and $b$, and $C$ such that for all $\lam\in(0,\lam_0]$, $N\ge1$ and $m\ge1$
+\[
+\#\{0\le j<N:\ j\text{ is alive at }j+m\}\le C\,m^{2M}\,(Na^m+N^{1-\eta}).
+\]
+\end{lemma}
+
+\begin{proof}
+There are at most $Cm^{2M}$ configurations of depth $m$ that are $M$-sparse. If such a $c$ is near-coincident at $(j,k)$ for some $k$, then $\log_{1/b}\lam+j\alpha$ lies modulo $1$ in an arc of length $Ca^m$ that depends only on $c$, by the proof of Proposition~\ref{p:mod}. The number $\alpha$ is of finite type by Lemma~\ref{l:mult}(ii), and Lemma~\ref{l:disc} bounds the number of these $j<N$ by $C(Na^m+N^{1-\eta})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:sparse}]
+Let $\lam_0=\lam$, and for $N\ge1$ let $L_N=(C_M\log(4N))^{4M+1}$. Let $n\in(N,2N]$. If $j_1<j_2$ are alive at $n$ and $n-j_2\ge L_N$, then $2(j_2-j_1)\le4N$, so that the second alternative in Lemma~\ref{l:pair} does not hold, and $j_2-j_1\le E_M$. So at most $E_M+1$ indices $j$ are alive at $n$ with $n-j\ge L_N$.
+
+For $\kappa\ge1$ we call $n\in(N,2N]$ \emph{bad} if some $j$ is alive at $n$ with $\kappa<n-j<L_N$. Since $n\mapsto j=n-m$ is one to one for fixed $m$, Lemma~\ref{l:births} shows that the number of the bad $n$ is at most
+\[
+\sum_{\kappa<m<L_N}\#\{0\le j<2N:\ j\text{ is alive at }j+m\}\le2CN\sum_{m>\kappa}m^{2M}a^m+C\,L_N^{2M+1}(2N)^{1-\eta}.
+\]
+We choose $\kappa$ such that the first term is at most $\eps N/2$, and then $N_0$ such that the second one is at most $\eps N/2$ for $N\ge N_0$. If $N\ge N_0$ and $n$ is not bad, then at most $\kappa+E_M+1$ indices $j$ are alive at $n$. If $N<N_0$, then at most $n\le2N_0$ indices are alive at $n$. So the theorem holds with $H=\kappa+E_M+1+2N_0$ (we take $\kappa$ to be an integer).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:rem}, second part]
+Let $a$ and $b$ be algebraic with $\log b/\log a\notin\Q$, and let $M\ge1$. By Lemma~\ref{l:mult}(ii), $\alpha$ is of finite type. Suppose that \eqref{e:rem} holds for infinitely many $N$ if the sum contains only the configurations that are not $M$-sparse. As before we may assume that $\rho$ satisfies \eqref{e:rho2}. Let $H(n)$ be the set of all $j$ that are alive at $n$, and let $H$ be the number of Theorem~\ref{t:sparse} for $\eps=\frac14$. If $j<n$ and $j\notin H(n)$, then no $M$-sparse configuration of depth $n-j$ is near-coincident at $(j,k)$ for any $k$. So as in Section~\ref{sec:rem},
+\[
+\sum_{N<n\le2N}\ \sum_{\substack{0\le j<n\\ j\notin H(n)}}S_\lam(j,n-j)\le C'N
+\]
+for infinitely many $N$: the configurations with $t(c)\ge\rho m$ are estimated by Proposition~\ref{p:many}, those with $t(c)<\rho m$ and $m\le A\log N$ by Proposition~\ref{p:mod}, and the remaining ones are not $M$-sparse and are estimated by the assumption. For each of these $N$ at most $N/4$ of the numbers $n\in(N,2N]$ have an inner sum larger than $4C'$, and at most $N/4$ have $|H(n)|>H$. So for some $n\in(N,2N]$ the inner sum is at most $4C'$ and $|H(n)|\le H$. This gives infinitely many $n$, and Theorem~\ref{t:crit} applies.
+\end{proof}
+
+\section{Remarks and open questions}\label{sec:open}
+
+\subsection{The range of the parameters}
+The assumption $a,b<\frac13$ is used only for condition $(\mathrm S)$. This condition also holds for algebraic numbers $a,b\in(0,\frac12)$ that are not roots of nonzero polynomials with coefficients in $\{-2,\dots,2\}$, by Liouville's inequality. If $a$ is such a root, for example $a=\frac{\sqrt3-1}2$ with $2a^2+2a=1$, then different strings of the digits $-1,0,1$ give the same number, and the change of the digit probabilities in Section~\ref{sec:many} is not free of loss. We do not know whether Theorem~\ref{t:dil} holds for these $a$.
+
+\subsection{The set of exceptional dilations}
+Let $s<1$ and $\log b/\log a\notin\Q$, and let $E_{a,b}=\{\lam>0:\cP^s(C_a+\lam C_b)=0\}$. The set $C_a+\lam C_b$ is the union of two translates of $a(C_a+\frac\lam aC_b)$, and also of two translates of $C_a+\lam bC_b$. So $\lam\in E_{a,b}$ implies $a\lam\in E_{a,b}$ and $\lam/b\in E_{a,b}$. The numbers $a^ib^{-l}$, $i,l\ge0$, are dense in $(0,\infty)$. Hence $E_{a,b}$ is empty or dense. (Pourbarat \cite{Po} uses this argument for Hausdorff measures.) If $1\in E_{a,b}$, then the countable dense set of the numbers $a^ib^{-l}$ is contained in $E_{a,b}$; Theorem~\ref{t:dil} does not exclude this.
+
+\subsection{Open questions}
+\begin{enumerate}
+\item[(1)] Is $\cP^s(C_a+C_b)>0$ for every pair with $s<1$ and $\log b/\log a\notin\Q$? This is the question of \cite{NPS}. It is open for every explicitly given pair, for example for $(a,b)=(\frac14,\frac15)$, where $s=0.930\ldots$. By Theorem~\ref{t:rem} it is enough for this pair to control the deep near-coincidences that are not $M$-sparse and have fewer than $\rho m$ nonzero digits.
+\item[(2)] Is the set $E_{a,b}$ empty for some or for all pairs with $s<1$ and $\log b/\log a\notin\Q$? A positive answer for all pairs would answer (1).
+\item[(3)] Is the packing dimension of the exceptional sets in Theorems~\ref{t:dil} and \ref{t:b} also zero? Our proof uses lower limits and gives no information on it.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{N191}
+
+\bibitem[BG]{BG}
+E.~Bombieri and W.~Gubler, \emph{Heights in Diophantine geometry}, New Mathematical Monographs 4, Cambridge University Press, Cambridge, 2006.
+
+\bibitem[BMS]{BMS}
+Y.~Bugeaud, M.~Mignotte and S.~Siksek, \emph{Classical and modular approaches to exponential {D}iophantine equations. {I}. {F}ibonacci and {L}ucas perfect powers}, Ann. of Math. (2) \textbf{163} (2006), no.~3, 969--1018; arXiv:math/0403046.
+
+\bibitem[Er]{Er}
+K.~I.~Ero\v{g}lu, \emph{On the arithmetic sums of {C}antor sets}, Nonlinearity \textbf{20} (2007), no.~5, 1145--1161; arXiv:math/0610891.
+
+\bibitem[H1]{H1}
+S.~Hokanson, \emph{Sums of missing-digit {C}antor sets in independent bases at algebraic ratios}, unrefereed preprint, 22 December 2026 (automated assistance disclosed by the author), \url{https://github.com/shok-ing/maths-2026}, folder \texttt{papers/cantor-two-bases}, commit c0dc6d1b50.
+
+\bibitem[Ho]{Ho}
+M.~Hochman, \emph{On self-similar sets with overlaps and inverse theorems for entropy}, Ann. of Math. (2) \textbf{180} (2014), no.~2, 773--822; arXiv:1212.1873 (the theorem numbers cited in this paper refer to this version).
+
+\bibitem[I1]{I1}
+Curated by Paata Ivanisvili, \emph{Packing measure of sums of {C}antor sets: almost every pair, and the critical line}, version 1.2, December 2026.
+
+\bibitem[I2]{I2}
+Curated by Paata Ivanisvili, \emph{Sums of two central {C}antor sets with algebraic ratios}, version 1.0, December 2026.
+
+\bibitem[KN]{KN}
+L.~Kuipers and H.~Niederreiter, \emph{Uniform distribution of sequences}, Pure and Applied Mathematics, Wiley-Interscience, New York, 1974.
+
+\bibitem[Ma]{Ma}
+P.~Mattila, \emph{Geometry of sets and measures in {E}uclidean spaces: fractals and rectifiability}, Cambridge Studies in Advanced Mathematics 44, Cambridge University Press, Cambridge, 1995.
+
+\bibitem[Mat]{Mat}
+E.~M.~Matveev, \emph{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. {II}}, Izv. Math. \textbf{64} (2000), no.~6, 1217--1269.
+
+\bibitem[MU]{MU}
+R.~D.~Mauldin and M.~Urba\'nski, \emph{Dimensions and measures in infinite iterated function systems}, Proc. London Math. Soc. (3) \textbf{73} (1996), no.~1, 105--154.
+
+\bibitem[N191]{N191}
+Curated by Paata Ivanisvili, \emph{Packing measure of $C_a+C_b$ in the subcritical case}, problem sheet N191 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[NPS]{NPS}
+F.~Nazarov, Y.~Peres and P.~Shmerkin, \emph{Convolutions of {C}antor measures without resonance}, Israel J. Math. \textbf{187} (2012), no.~1, 93--116; arXiv:0905.3850.
+
+\bibitem[Or]{Or}
+T.~Orponen, \emph{On the packing measure of self-similar sets}, Nonlinearity \textbf{26} (2013), no.~11, 2929--2934; arXiv:1212.4813.
+
+\bibitem[Po]{Po}
+M.~Pourbarat, \emph{Measure theoretic structure of the sum of two affine {C}antor sets}, preprint, arXiv:1306.5880v12, 2026.
+
+\bibitem[PSS]{PSS}
+Y.~Peres, K.~Simon and B.~Solomyak, \emph{Self-similar sets of zero {H}ausdorff measure and positive packing measure}, Israel J. Math. \textbf{117} (2000), no.~1, 353--379.
+
+\bibitem[Sh]{Sh}
+P.~Shmerkin, \emph{On {F}urstenberg's intersection conjecture, self-similar measures, and the {$L^q$} norms of convolutions}, Ann. of Math. (2) \textbf{189} (2019), no.~2, 319--391; arXiv:1609.07802v3 (the theorem numbers cited in this paper refer to this version).
+
+\bibitem[ShSo]{ShSo}
+P.~Shmerkin and B.~Solomyak, \emph{Absolute continuity of self-similar measures, their projections and convolutions}, Trans. Amer. Math. Soc. \textbf{368} (2016), no.~7, 5125--5151; arXiv:1406.0204.
+
+\bibitem[TT]{TT}
+S.~J.~Taylor and C.~Tricot, \emph{Packing measure, and its evaluation for a {B}rownian path}, Trans. Amer. Math. Soc. \textbf{288} (1985), no.~2, 679--699.
+
+\end{thebibliography}
+
+\end{document}

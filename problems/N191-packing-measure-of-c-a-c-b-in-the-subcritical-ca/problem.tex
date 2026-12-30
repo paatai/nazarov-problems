@@ -28,14 +28,16 @@
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: for every $a$ and Lebesgue-almost every
 $b$ with $d_a+d_b<1$, hence for almost every pair, $\mathcal P^{d_a+d_b}(C_a+C_b)>0$; for every $a$ the same holds for comeager many $b$, and
 among them are $b$ for which $\log a/\log b$ is very Liouville; for every pair the packing measure is zero if and only if the lower
-$(d_a+d_b)$-density of $\mu_a*\mu_b$ is infinite at almost every point; on the critical line $d_a+d_b=1$ the packing measure vanishes
+$(d_a+d_b)$-density of $\mu_a*\mu_b$ is infinite at almost every point;
+for $a,b<\frac13$ with $d_a+d_b<1$ and $\log a/\log b\notin\mathbb Q$ the set of $\lambda>0$ with $\mathcal P^{d_a+d_b}(C_a+\lambda C_b)=0$ has Hausdorff
+dimension $0$ (known before: at most $d_a+d_b$); for every $a<\frac13$ the set of $b$ with $d_a+d_b<1$ and $\mathcal P^{d_a+d_b}(C_a+C_b)=0$ has Hausdorff dimension $0$; on the critical line $d_a+d_b=1$ the packing measure vanishes
 for every pair, by Ero\v{g}lu's theorem, so the question as printed (with $d_a+d_b\le1$) has a negative answer there; the packing measure is always
 finite; positivity also holds for a set of $b$ of Hausdorff dimension $1$ for which $\log a/\log b$ is badly approximable (for
 $\mathcal H^{\delta_K}$-almost every ratio with partial quotients at most $K$, in a range), including one computable ratio --- the first pairs with
 badly approximable ratio known to have positive packing measure; for a given pair the problem reduces to a weighted shrinking-target statement for
 the rotation by $\log a/\log b$, and for very Liouville ratios the natural correlation ratio is unbounded, so that only a $\liminf$ argument can
 work; positivity for an explicitly given pair with $d_a+d_b<1$ and $\log b/\log a\notin\mathbb Q$ (for instance $a=\frac18$, $b=8^{-(1+\sqrt5)/2}$)
-remains open; paper final for items (1)--(6) --- see the section \emph{Our progress} below.
+remains open; paper final for items (1)--(6), second paper (draft) for items (11)--(13) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -148,6 +150,40 @@ $b$ whose ratio is very Liouville as in (6) are comeager as well; so for comeage
 correlation ratio is unbounded, $\sup_nE(a^n)=\infty$, and nevertheless $\mathcal P^{d_a+d_b}(C_a+C_b)>0$. Hence a very
 Liouville ratio alone does not force zero packing measure, and a pair with irrational ratio and zero packing measure, if one
 exists, is exceptional both in measure and in category. No explicit $b$ is obtained.
+\item[(11)] \emph{Exceptional dilations have dimension zero.} Let $0<a,b<\frac13$, $s<1$ and $\log a/\log b\notin\mathbb Q$. Then
+\[
+\dim_H\{\lambda>0:\ \mathcal P^s(C_a+\lambda C_b)=0\}=0 .
+\]
+Before, it was known that this dimension is at most $s$ \cite[Prop.~1.3]{PSS} and, by (9), that the set has Lebesgue measure $0$ and is meager. By the
+two inequalities behind (9), the set is empty or dense in $(0,\infty)$; we do not know whether it can be nonempty. The statement gives no information
+on a single $\lambda$, such as $\lambda=1$.
+\item[(12)] \emph{Exceptional $b$ have dimension zero.} For every $a\in(0,\frac13)$,
+\[
+\dim_H\{b\in(0,\tfrac12):\ d_a+d_b<1,\ \mathcal P^{d_a+d_b}(C_a+C_b)=0\}=0 .
+\]
+So for these $a$ the exceptional set in (1) is much smaller than a null set. In particular $\mathcal P^{d_a+d_b}(C_a+C_b)>0$ for $\pi$-almost every $b$ with $d_a+d_b<1$, if $\pi$ is a finite
+measure on $(0,\frac12)$ with $\pi(B(x,r))\le Cr^\beta$ for some $\beta>0$; the condition $\beta>d_a+d_{b_2}$ of (7) is not needed. For every $K\ge2$ and
+$\mathcal H^{\delta_K}$-almost every $\alpha\in F_K\cap(0,1/d_a-1)$, that is, in the whole range $d_a+d_b<1$, the pair $(a,a^{1/\alpha})$ has positive packing measure, while (7) covers only
+$\alpha<\delta_K/d_a-1$. The set contains all $b$ with $\alpha\in\mathbb Q$ (first paper, Proposition~3.2); no other element of it
+is known. The statement gives no information on a single $b$.
+\item[(13)] \emph{A given pair: a criterion, sparse near-coincidences, and what remains.} Let $s<1$. For digits $\delta_i,\delta'_i\in\{-1,0,1\}$ let
+$U=(1-a)(1+\sum_{i\ge1}\delta_ia^i)$ and $V=(1-b)(1+\sum_{i\ge1}\delta'_ib^i)$. A \emph{near-coincidence of depth $m$ at $j$} is a choice of an integer $k\ge0$
+with $\frac{1-2a}2\le\lambda_{jk}\le\frac2{1-2b}$ and of the digits $\delta_1,\dots,\delta_m$ and $\delta'_1,\dots,\delta'_{\lceil m\alpha\rceil}$ such that
+$|U-\lambda_{jk}V|\le3a^m$ for some choice of the later digits. If $t$ of the chosen digits are not $0$, its \emph{weight} is $2^{-t}$. Let $S(j,m)$ be the sum of the
+weights of all near-coincidences of depth $m$ at $j$.
+\begin{itemize}
+\item[(i)] \emph{Every pair.} Suppose that there are $H$ and $C$ such that for infinitely many $n$ the sum of $S(j,n-j)$ over all $0\le j<n$, with the exception of
+at most $H$ indices $j$, is at most $C$. Then $\mathcal P^s(C_a+C_b)>0$.
+\item[(ii)] \emph{Algebraic pairs.} Let $a,b$ be algebraic and $\alpha\notin\mathbb Q$. For all $M\ge1$ and $\varepsilon>0$ there is $H$ such that for every
+$N\ge1$ and for all $n\in(N,2N]$ with at most $\varepsilon N$ exceptions the following holds: there are at most $H$ indices $j<n$ with a near-coincidence of depth
+$n-j$ at $j$ for which at most $M$ of the digits $\delta_i$ and at most $M$ of the digits $\delta'_i$ are not $0$.
+\item[(iii)] \emph{What remains.} Let $a,b<\frac13$ and let $\alpha$ be of finite type, that is, $\|q\alpha\|\ge cq^{-\tau}$ for all $q\ge1$ with some
+$c,\tau>0$. Let $c_0>0$ and $\rho>0$, and suppose that for some $C$ and infinitely many $N$ the total weight of the near-coincidences with $N<j+m\le2N$,
+$m>c_0\log N$ and $t<\rho m$ is at most $CN$. Then $\mathcal P^s(C_a+C_b)>0$. If $a,b$ are algebraic and $\alpha\notin\mathbb Q$, then
+$\alpha$ is of finite type, and for any fixed $M$ the near-coincidences described in (ii) may be left out of this sum.
+\end{itemize}
+The same holds for $C_a+\lambda C_b$ with any $\lambda>0$, with $\lambda\lambda_{jk}$ in place of $\lambda_{jk}$ and $2+\lambda$ in place of $3$. This is a reduction and not
+a proof of positivity: deep near-coincidences with few nonzero digits are not controlled for any explicit pair.
 \end{itemize}
 
 \emph{Proof in brief.} For (1), one passes to the subcopy $C_a+b^mC_b$ because the family $b\mapsto C_a+b^mC_b$ is transversal for every pair of
@@ -180,6 +216,38 @@ $r\le r_J$: the windows of length $\asymp1/k$ of the preceding paragraph meet $J
 by a constant times $|J|$, up to a part that is negligible as $r\to0$. For fixed $r$ this quantity is upper semicontinuous in $b$, so the set where it is less than a constant
 is open; Baire's theorem gives a dense $G_\delta$ of $b$ for which its lower limit is finite, and the argument of (4) applies to $\nu_b$.
 
+For (11)--(13), let $M_n(p)$ be the number of rectangles in (8), for the projection $x+\lambda y$, and write $\lambda_{jk}$ for $\lambda b^k/a^j$. A rectangle that is
+counted either has all but a bounded number of its digits in common with $p$, or it splits from $p$ at two digits, number $j$ of $C_a$ and number $k$ of $C_b$, with
+$\lambda_{jk}$ in the range of (13). The expected number of the rectangles of the second kind is at most $C\sum_{j<n}S(j,n-j)$, and there are none for the pair
+$(j,k)$ if these two digits of $p$ are equal. So on an event of probability at least $c(H)>0$ the exceptional indices $j$ in (i) contribute nothing, and
+Markov's inequality and (8) give (i).
+
+\emph{Many nonzero digits.} As $s<1$, there is $q\in(\frac13,\frac12)$ with $D=s\log_2\frac1q<1$. Let the digits $\delta_i,\delta'_i$ be independent and equal to $0,1,-1$
+with the probabilities $q,\frac{1-q}2,\frac{1-q}2$. By Shmerkin's theorem \cite[Theorem~1.11]{Shm19}, in which the convergence is uniform with respect to the
+scale ratio, the laws of $U-zV$ satisfy $\P(|U-zV-x|\le r)\le C_\varepsilon r^{D-\varepsilon}$ for every $\varepsilon>0$, uniformly for $z$ in a compact subset of
+$(0,\infty)$; here $\alpha\notin\mathbb Q$ and $a,b<\frac13$ are used; the second condition separates the pieces of the two systems with three digits. A given choice of the first digits with $t$ nonzero ones has
+the probability $q^{m+\lceil m\alpha\rceil}2^{-t}(\frac{1-q}q)^t$, and $q^{1+\alpha}=a^D$. So the sum of $2^{-t}(\frac{1-q}q)^t$ over all near-coincidences of depth
+$m$ at $j$ is at most $C_\varepsilon a^{-\varepsilon m}$, and since $\frac{1-q}q>1$, those with $t\ge\rho m$ contribute at most $C_\rho e^{-c_\rho m}$ to $S(j,m)$.
+
+\emph{Few nonzero digits.} All choices of digits with $t<\rho m$ have a total weight of at most $e^{h(\rho)m}$, where $h(\rho)\to0$ as $\rho\to0$. For fixed $j$, $k$ and digits the
+$\lambda$ for which they are a near-coincidence lie in an interval of length at most $Ca^m$. If the set in (11) had positive dimension, it would carry a measure $\pi$ with
+$\pi(B(\lambda,r))\le Cr^\sigma$, $\sigma>0$, by Frostman's lemma. For small $\rho$ the $\pi$-average of $S(j,m)$ would then be at most $C(e^{-cm}+a^{\sigma m/2})$ for all $j$. So
+the averages of $\sum_{j<n}S(j,n-j)$ would be bounded, Fatou's lemma would give a finite lower limit for $\pi$-almost every $\lambda$, and (i) a contradiction.
+
+For (12) the parameter is $b$. If the exceptional set had positive dimension, it would carry a measure $\pi$ with $\pi(B(b,r))\le Cr^\beta$, $\beta>0$. For $\pi$-almost every $b$ the ratio $\alpha$ is of finite type, because the Liouville numbers have dimension $0$, and the system
+$x\mapsto bx+d$, $d\in\{-1,0,1\}$, is exponentially separated, by a theorem of Hochman \cite[Theorem~1.8]{Hoc14}; this replaces the condition $b<\frac13$ in Shmerkin's
+theorem. So the part with $t\ge\rho m$ is bounded for each such $b$ separately. Let $n\in(N,2N]$ and $j<n$. If $j$ is
+large, then so is $k$, and for fixed $j$, $k$ and digits $\lambda_{jk}V/U$ is strictly monotone in $b$, so that the parameters $b$ of a near-coincidence lie in an interval of length at most $Ca^m$; at
+most $CN$ values of $k$ occur. So for depths $m>A\log N$, with $A=2/(\beta\log\frac1a)$, the average over $b$ of the part with $t<\rho m$ is at most
+$CNa^{\beta m/2}$, and the sum over these $m$ is bounded. For $m\le A\log N$ one fixes $b$ and averages over $n$ instead: the choices with $t<\rho m$ have a total weight of at most a small power of $N$, and the discrepancy of the
+rotation by $\alpha$ is at most $CN^{-\eta}$ with some $\eta>0$. The finitely many small $j$ are exceptional indices in (i).
+
+For (13)(ii), two near-coincidences at $j_1<j_2$, with integers $k_1$, $k_2$ and with few nonzero digits, give after division a number $\zeta\in\mathbb Q(a,b)$ of small height for which
+$|\zeta b^{k_2-k_1}a^{-(j_2-j_1)}-1|$ is very small; $\lambda$ has cancelled. Matveev's theorem on linear forms in logarithms \cite{Matv} gives
+$j_2-j_1\le C$ or $n-j_2\le(C\log(2(j_2-j_1)))^{4M+1}$, and the discrepancy of the rotation by $\alpha$ bounds the number of near-coincidences of moderate depth. In (iii) one may decrease
+$\rho$. The choices with $t\ge\rho m$ are treated as above. For $m\le c_0\log N$ and small $\rho$ the choices with $t<\rho m$ are treated with the discrepancy, as in the proof of (12), and those
+with at most $M$ nonzero digits, for algebraic $a,b$, with (ii).
+
 \emph{Credit.} (1) is new as far as we can tell, but routine: it combines the transversality method of Peres--Solomyak \cite{PSol} with the
 packing-measure argument of Peres--Simon--Solomyak \cite{PSS} (self-similar sets of zero Hausdorff and positive packing measure); the new point is
 the sum $C_a+C_b$ itself, that is, the dilation $\lambda=1$ in $C_a+\lambda C_b$, reached by varying the contraction ratio $b$ instead of $\lambda$.
@@ -193,10 +261,19 @@ for every $\lambda$ outside a set of dimension at most $s$, but nothing at $\lam
 packing measures. (9) and (10) are new as far as we can tell, and short: (9) is the analogue, for almost every dilation, of
 \cite[Cor.~2.2]{PSS} for self-similar sets, and (10) combines the transversality bound behind (1) with Baire's theorem.
 
+(11)--(13) are new as far as we can tell (searches of December 2026). (11) improves \cite[Prop.~1.3]{PSS} for $C_a\times C_b$ with $a,b<\frac13$ and $\alpha\notin\mathbb Q$ from dimension at most
+$s$ to dimension $0$. It is the counterpart below the critical line of a theorem of Shmerkin and Solomyak \cite[Theorem~E]{ShSo}: if $d_a+d_b>1$, then $C_a+\lambda C_b$ has positive Lebesgue
+measure for all $\lambda$ outside a set of dimension $0$. The proof is different: its main tools are Shmerkin's theorem on $L^q$ dimensions \cite{Shm19} and the averaging
+argument of \cite{PSS}, and the new point is the change of the digit probabilities, which removes the choices with many nonzero digits. In (12) this is combined with the
+variation of $b$ from (1) and (7) and, for $b\ge\frac13$, with Hochman's theorem \cite{Hoc14}. The comparison of two near-coincidences in (13)(ii) is a variant of a lemma of S.~Hokanson for integer bases \cite[Lemma~4.3]{Hok}, extended to algebraic numbers as
+in the paper on sums with algebraic ratios (sheet N189).
+
 \noindent\emph{Still open:} positivity of $\mathcal P^s(C_a+C_b)$ for any explicitly given pair with $s<1$ and $\log b/\log a\notin\mathbb Q$, for
 instance $a=\frac18$, $b=8^{-(1+\sqrt5)/2}$, that is, the bound $\liminf_{n\to\infty}E(a^n)<\infty$ along the orbit of a single rotation. Item (7)
 gives badly approximable ratios with positive packing measure, but no explicit one: an almost-everywhere statement cannot single out a given
-number such as the golden ratio. Numerically,
+number such as the golden ratio. Nor do (11) and (12), which allow small exceptional sets. For
+$a,b<\frac13$ and $\alpha$ of finite type, which includes the example above, (13)(iii) says what would have to be shown: the deep near-coincidences with few nonzero digits have to
+be bounded on average over the scales. Numerically,
 $E$ stays bounded over the computed range of scales for several sampled pairs (evidence only). It is also open whether some pair with
 irrational ratio and $s<1$ has zero packing measure, as Orponen's self-similar set does \cite{Orp}; by (10) a very Liouville ratio alone does not
 force this, and by (8) the overlap multiplicity would have to tend to infinity at almost every point.
@@ -207,9 +284,11 @@ All checks of this project mentioned on this sheet were made by automated reader
 
 {\raggedright
 Audit records: \texttt{targets/packing-cantor-sums/AUDIT.md} (items (1)--(7)) and \texttt{targets/packing-cantor-sums-2/AUDIT.md}
-(items (8)--(10)).\\
-Paper: Curated by Paata Ivanisvili, \emph{Packing measure of sums of Cantor sets: almost every pair, and the critical line}
-(\texttt{paper/packing-cantor-sums/main.pdf}, version~1.2, 15~pp.; paper final, passed two independent paper audits; version~1.2 adds a note on item~(10)).\par}
+(items (8)--(10)) and \texttt{targets/packing-cantor-sums-5/AUDIT.md} (items (11)--(13)).\\
+Papers: Curated by Paata Ivanisvili, \emph{Packing measure of sums of Cantor sets: almost every pair, and the critical line}
+(\texttt{paper/packing-cantor-sums/main.pdf}, version~1.2, 15~pp.; paper final, passed two independent paper audits; version~1.2 adds a note on item~(10)). Curated by Paata Ivanisvili, \emph{Packing measure of sums of Cantor sets:
+exceptional sets of dimension zero} (\texttt{paper/packing-cantor-sums-exceptional/main.pdf}; draft, paper audits pending). It contains complete proofs of items
+(11)--(13).\par}
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850.
@@ -226,5 +305,10 @@ Paper: Curated by Paata Ivanisvili, \emph{Packing measure of sums of Cantor sets
 \bibitem{FHW} D.-J.~Feng, S.~Hua, Z.-Y.~Wen, \emph{Some relations between packing premeasure and packing measure}, Bull.\ London Math.\ Soc.\ \textbf{31} (1999), 665--670.
 \bibitem{MU} R.~D.~Mauldin, M.~Urba\'nski, \emph{Dimensions and measures in infinite iterated function systems}, Proc.\ London Math.\ Soc.\ (3) \textbf{73} (1996), 105--154.
 \bibitem{Jar} V.~Jarn\'ik, \emph{Zur metrischen Theorie der diophantischen Approximationen}, Prace Mat.-Fiz.\ \textbf{36} (1928/29), 91--106.
+\bibitem{Shm19} P.~Shmerkin, \emph{On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions}, Ann.\ of Math.\ (2) \textbf{189} (2019), no.~2, 319--391; arXiv:1609.07802.
+\bibitem{ShSo} P.~Shmerkin, B.~Solomyak, \emph{Absolute continuity of self-similar measures, their projections and convolutions}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{368} (2016), no.~7, 5125--5151; arXiv:1406.0204.
+\bibitem{Hoc14} M.~Hochman, \emph{On self-similar sets with overlaps and inverse theorems for entropy}, Ann.\ of Math.\ (2) \textbf{180} (2014), no.~2, 773--822; arXiv:1212.1873.
+\bibitem{Matv} E.~M.~Matveev, \emph{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers.~II}, Izv.\ Math.\ \textbf{64} (2000), no.~6, 1217--1269.
+\bibitem{Hok} S.~Hokanson, \emph{Sums of missing-digit Cantor sets in independent bases at algebraic ratios}, preprint, 22~December 2026 (Pacific time), 34~pp., unrefereed (automated assistance disclosed by the author), public repository \url{https://github.com/shok-ing/maths-2026}, folder \texttt{papers/cantor-two-bases}, commit c0dc6d1b50.
 \end{thebibliography}
 \end{document}

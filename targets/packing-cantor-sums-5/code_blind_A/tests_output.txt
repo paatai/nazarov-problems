@@ -1,0 +1,31 @@
+Curated by Paata Ivanisvili
+a=0.200 b=0.250 theta=1.1610 s=0.9307
+  m=2 m'=3: max over z of dense part 10.656, sparse part 14.750, total 25.250
+  m=3 m'=4: max over z of dense part 11.188, sparse part 21.875, total 31.977
+  m=4 m'=5: max over z of dense part 10.965, sparse part 23.875, total 34.051
+  m=5 m'=6: max over z of dense part 11.214, sparse part 25.812, total 36.795
+  m=6 m'=7: max over z of dense part 10.388, sparse part 23.750, total 33.946
+  m=7 m'=9: max over z of dense part 15.190, sparse part 33.719, total 45.410
+  m=8 m'=10: max over z of dense part 13.025, sparse part 41.156, total 49.193
+  m=9 m'=11: max over z of dense part 13.914, sparse part 60.051, total 66.807
+a=0.100 b=0.120 theta=1.0860 s=0.6279
+  m=2 m'=3: max over z of dense part 4.500, sparse part 7.500, total 12.000
+  m=3 m'=4: max over z of dense part 4.188, sparse part 9.625, total 12.203
+  m=4 m'=5: max over z of dense part 2.742, sparse part 6.875, total 7.352
+  m=5 m'=6: max over z of dense part 1.199, sparse part 4.031, total 4.322
+  m=6 m'=7: max over z of dense part 0.661, sparse part 4.016, total 4.201
+  m=7 m'=8: max over z of dense part 0.296, sparse part 4.234, total 4.303
+  m=8 m'=9: max over z of dense part 0.144, sparse part 4.625, total 4.655
+  m=9 m'=10: max over z of dense part 0.052, sparse part 4.812, total 4.821
+a=0.200 b=0.070 theta=0.6052 s=0.6913
+  m=2 m'=2: max over z of dense part 8.250, sparse part 5.000, total 13.000
+  m=3 m'=2: max over z of dense part 3.750, sparse part 7.500, total 10.000
+  m=4 m'=3: max over z of dense part 3.969, sparse part 12.875, total 13.375
+  m=5 m'=4: max over z of dense part 3.500, sparse part 14.250, total 14.875
+  m=6 m'=4: max over z of dense part 2.391, sparse part 13.000, total 13.000
+  m=7 m'=5: max over z of dense part 2.824, sparse part 9.000, total 10.080
+  m=8 m'=5: max over z of dense part 1.054, sparse part 13.469, total 13.531
+  m=9 m'=6: max over z of dense part 0.717, sparse part 9.625, total 9.625
+M_n(p), a=.2,b=.25, lambda=1.0000: n=4 mean 3.57 max 10; n=6 mean 2.89 max 9; n=8 mean 5.16 max 17; n=10 mean 4.41 max 17; n=12 mean 3.30 max 15;
+M_n(p), a=.2,b=.25, lambda=1.4142: n=4 mean 2.18 max 6; n=6 mean 2.55 max 7; n=8 mean 5.69 max 19; n=10 mean 4.24 max 15; n=12 mean 4.30 max 21;
+M_n(p), a=.2,b=.25, lambda=1.0667: n=4 mean 3.97 max 12; n=6 mean 3.30 max 14; n=8 mean 7.62 max 28; n=10 mean 6.92 max 26; n=12 mean 5.54 max 26;
