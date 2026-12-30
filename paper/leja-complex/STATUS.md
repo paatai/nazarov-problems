@@ -1,3 +1,12 @@
+Curated by Paata Ivanisvili
+
+## Version 3.6 (19:40 PT, 29 December 2026): two later results; the paper stays FINAL
+
+New item (5) in the note on later results at the end of Section 1.4: polynomial growth of Λ_n for the Leja sequences of all sets whose outer boundary is a finite union of piecewise C^{1,1} curves with convex corners and arcs without cusps, and Λ_n ≤ exp(C log⁴n) for all τ-Leja sequences of all uniformly perfect sets (`paper/leja-planar-sets` (draft, paper audit pending; problem N162, `targets/leja-general-2/AUDIT.md`)). New reference [LPS26]; new version line. Question 1.1 stays open for general K.
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `486299a65e501cd080bff4c2eb5bb4e2`, `main.pdf` md5 `1037254750f871a694e52656015a27d6`, 22 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+The text before: `main.tex` md5 `77739f2847ee38e7b21edbd51d573965`, `main.pdf` md5 `5652d8e2410d5344b67e99b6053cc03e`. The record of that text follows.
+
 # Status — paper/leja-complex
 
 - Target: leja-complex (P129-Q1; problem N162). The question is whether the Andrievskii–Nazarov bound for Lebesgue constants of Leja and

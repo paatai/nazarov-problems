@@ -47,3 +47,24 @@ A1 = `AUDIT_paper_1.md` (findings 1–8, `code_audit1/fixes.diff`), A2 = `AUDIT_
 ```
 
 No theorem, proof or number of a statement changed. `main.tex` md5 `79d6bd5cac69361be76268524a0f51fe`, `main.pdf` md5 `e597bcbacd65f3cf875361d03a9afbf6`, 15 pages.
+
+## Notes of 29 December 2026, 19:40 PT: questions (a), (b), (c); the paper stays FINAL
+
+1. `main.tex`, line 159 (Section 1.5, question (a); inserted)
+```
+(Note added on 29 December 2026: the boundary of a square and the bent segments are settled. $\Lambda_n$ grows at most polynomially for the Leja sequences of every $K$ whose outer boundary is a finite union of disjoint piecewise $C^{1,1}$ Jordan curves with convex corners and piecewise $C^{1,1}$ arcs without cusps \cite[Theorem~1]{PPS}. Cusps and general uniformly perfect sets stay open.)
+```
+2. `main.tex`, line 160 (Section 1.5, question (b); inserted)
+```
+(Note added on 29 December 2026: for the sets just named it is proved in \cite[Theorem~1(iv)]{PPS}.)
+```
+3. `main.tex`, line 161 (Section 1.5, question (c); inserted)
+```
+(Note added on 29 December 2026: the question is answered. Under (H) the bound $\Lambda_n\le\exp(C\log^4n)$ holds for every $\tau$-Leja sequence of $K$ \cite[Corollary~5]{PPS}.)
+```
+4. `main.tex`, line 694 (bibliography; inserted)
+```
+\bibitem{PPS} Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: sets with corners and uniformly perfect sets}, companion preprint, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `6048907a6c6624f7c2afb3ef5cba4fc6`, `main.pdf` md5 `121fb55f208d6858876bbd56f7948deb`, 15 pages.

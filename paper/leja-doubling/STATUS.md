@@ -4,14 +4,16 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**29 December 2026, 19:40 PT: both open questions of Section 1.5 are answered in a later paper**, `paper/leja-planar-sets` (draft, paper audit pending; problem N162, `targets/leja-general-2/AUDIT.md`): Λ_n grows at most polynomially for the Leja sequences of the boundary of a square, of convex polygons and of polygonal arcs, and Λ_n ≤ exp(C log⁴n) for all τ-Leja sequences of all uniformly perfect sets. Dated notes in Section 1.5, Remark 7.3 and Section 8.2; the last sentence of the abstract is changed; new reference [8] (later numbers moved by one). No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `ad83b73da2f0121706ca38fa6e14ccf1`, `main.pdf` md5 `e526f5d46ec0d8bebeb3aa1cb8314634`, 11 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes. The text before: `main.tex` md5 `72f31e4f93146fb4a0b10e916bbfe55c`, `main.pdf` md5 `ffa9b0846dc19300421b9c148fae3932`.
+
 - Title: *Lebesgue constants of Leja points on polygons and on sets with doubling equilibrium measure*. Problem N162 (after V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), arXiv:2111.04607, Section 2). 11 pages, 13 references. Final on 22 December 2026, 13:53 PT.
 - Target: `targets/leja-complex-5` (`AUDIT.md`: verified, N162 stays partial). Sheet N162, result (d); the sheet links the paper.
 - Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no warnings, no undefined references, no overfull or underfull boxes. No git command that writes was run.
 
 | File | md5 |
 |---|---|
-| `main.tex` | 72f31e4f93146fb4a0b10e916bbfe55c |
-| `main.pdf` (11 pages) | ffa9b0846dc19300421b9c148fae3932 (changes with every build) |
+| `main.tex` | ad83b73da2f0121706ca38fa6e14ccf1 (before the notes of 29 December 2026: 72f31e4f93146fb4a0b10e916bbfe55c) |
+| `main.pdf` (11 pages) | e526f5d46ec0d8bebeb3aa1cb8314634 (changes with every build) |
 | `AUDIT_paper_1.md` | 5fb30aba21a4a1f5c66c3de7b1736616 |
 | `AUDIT_paper_2.md` | a71de493101630dbe686a1e5b6097423 |
 | `code_audit1/fixes.diff` | 0a4a462f111ebb4b66f4e5847364bcf1 |

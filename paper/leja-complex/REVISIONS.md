@@ -221,3 +221,27 @@ this paper; the statements quoted are those of [LP26], Theorems 1–3, and of re
 - Before (revision 3.4): main.tex md5 0e2a464f28ca80e9e730026f4fdb413f, main.pdf md5 86b530b19c9e015c9232b10bb5278114, 20 pp. After:
   main.tex md5 6a2bb6d10cb8ed0e24014af23028b4a3, main.pdf md5 c56144059b7b47d508a4185ee5cc3f0e, 21 pp.
 - Build: three runs of `TZ=America/Los_Angeles pdflatex` in /tmp. 0 warnings, no undefined references, no over- or underfull boxes.
+
+## Version 3.6 (19:40 PT, 29 December 2026): two later results; the paper stays FINAL
+
+1. `main.tex`, line 40 (version line; changed)
+   - Old:
+```
+\date{Version 3.5, 22 December 2026}
+```
+   - New:
+```
+\date{Version 3.6, 29 December 2026}
+```
+2. `main.tex`, line 166 (note added in version 3.5, new item (5); inserted)
+```
+item (Added in version~3.6, 29 December 2026.) If the outer boundary of $K$ is a finite union of pairwise disjoint piecewise $C^{1,1}$ Jordan curves with convex corners and piecewise $C^{1,1}$ arcs without cusps, for instance the boundary of a square or a bent segment, then $\Lambda_n$ grows at most polynomially for every Leja sequence of $K$ \cite[Theorem~1]{LPS}. For every uniformly perfect $K\subset\C$ and every $\tau$-Leja sequence of $K$ we have $\Lambda_n\le\exp(C\log^4n)$, where $C$ depends only on $K$ and $\tau$ \cite[Corollary~5]{LPS}; this improves the bound in~(2).
+\
+```
+3. `main.tex`, line 856 (bibliography; inserted)
+```
+\bibitem[LPS26]{LPS}
+Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: sets with corners and uniformly perfect sets}, companion preprint, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `486299a65e501cd080bff4c2eb5bb4e2`, `main.pdf` md5 `1037254750f871a694e52656015a27d6`, 22 pages.
