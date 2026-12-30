@@ -53,12 +53,12 @@ For a finite complex Borel measure $\nu$ on $\C$, $x\in\C$ and $r>0$ let
 \[
 C_r\nu(x)=\int_{|w-x|>r}\frac{d\nu(w)}{x-w},\qquad C(\nu)(x)=\lim_{r\to0}C_r\nu(x),
 \]
-where the principal value $C(\nu)(x)$ is defined at the points at which the limit exists. We call $\nu$ a \emph{solution} if $C(\nu)(x)$ exists and equals $0$ for $|\nu|$-almost every $x$. So $0$ and the point masses are solutions, and at an atom of a solution the equation has to hold. For positive measures Jaye and Nazarov \cite[Section~1.2]{JN} write that ``the full characterization of them is still unknown''. Melnikov, Poltoratski and Volberg \cite{MPV} consider complex measures without atoms; they write that a full description of the solutions among them ``remains an open problem''. For positive measures a criterion in terms of the logarithmic potential is proved in the companion paper \cite{L}. Here we treat all complex measures, with or without atoms.
+where the principal value $C(\nu)(x)$ is defined at the points at which the limit exists. We call $\nu$ a \emph{solution} if $C(\nu)(x)$ exists and equals $0$ for $|\nu|$-almost every $x$. So $0$ and the point masses are solutions, and at an atom of a solution the equation has to hold. For positive measures Jaye and Nazarov \cite[Section~1.2]{JN} write that ``[t]he full characterization of them is still unknown''. Melnikov, Poltoratski and Volberg \cite{MPV} consider complex measures without atoms; they write that a full description of the solutions among them ``remains an open problem''. For positive measures a criterion in terms of the logarithmic potential is proved in the companion paper \cite{L}. Here we treat all complex measures, with or without atoms.
 
-For a real measure $\nu$ the complex conjugate of $\frac1{2\pi i}\int\frac{d\nu(w)}{z-w}$ is the velocity field of an ideal fluid with the vorticity $\nu$. So for a solution every point vortex, and every point of every vortex sheet, is at rest.
+For a real measure $\nu$ the complex conjugate of $\frac1{2\pi i}\int\frac{d\nu(w)}{z-w}$ is the velocity field of an ideal fluid with the vorticity $\nu$. So for a solution every point vortex, and almost every point of every vortex sheet, is at rest.
 
 \subsection{The criterion}\label{ss:criterion}
-$B(x,r)$ is the closed disc, and $|A|$ is the area of a set $A\subset\C$. The Cauchy transform $\cC\nu(z)=\int\frac{d\nu(w)}{z-w}$ exists for almost every $z$ with respect to area, and it is locally integrable. A measurable function $h$ has the \emph{approximate limit} $h_0\in\C$ at $x$ if
+$B(x,r)$ is the closed disc, and $|A|$ is the area of a set $A\subset\C$; for $A\subset\R$ it is the length. The Cauchy transform $\cC\nu(z)=\int\frac{d\nu(w)}{z-w}$ exists for almost every $z$ with respect to area, and it is locally integrable. A measurable function $h$ has the \emph{approximate limit} $h_0\in\C$ at $x$ if
 \[
 |\{z\in B(x,r):|h(z)-h_0|>\eta\}|=o(r^2)\qquad(r\to0)
 \]
@@ -77,7 +77,7 @@ Let $\nu$ be a finite complex measure.
 \end{enumerate}
 \end{theorem}
 
-\emph{What the criterion says.} It is a local condition on the quadratic differential $(\cC\nu)^2dz^2$. If $\nu$ is a density on a smooth curve, then $\cC\nu$ has boundary values from both sides of the curve, and $C(\nu)$ is their mean. So in this case (Q1) says that the two boundary values are opposite, and this is close to the equation. The content of the theorem is that nothing is assumed about $\nu$. The existence of the principal value, a positive finite density and the rectifiability of the part of $\nu$ without atoms are conclusions; for the last one see Remark~\ref{rem:rectifiable}. For measures of the form $g\,\cH|_E$ with a rectifiable set $E$ the criterion was proved in \cite[Theorem~3]{S}.
+\emph{What the criterion says.} It is a local condition on the quadratic differential $(\cC\nu)^2dz^2$. The square is a natural object: if $\nu$ has no atoms, if $C(\nu)$ exists $|\nu|$-almost everywhere and if the maximal Cauchy transform of $\nu$ is integrable with respect to $|\nu|$, then $(\cC\nu)^2=2\,\cC(C(\nu)\nu)$ almost everywhere \cite[Theorem~2.2]{MPV}. If $\nu$ is a density on a smooth curve, then $\cC\nu$ has boundary values from both sides of the curve, and $C(\nu)$ is their mean. So in this case (Q1) says that the two boundary values are opposite, and this is close to the equation. The content of the theorem is that nothing is assumed about $\nu$. The existence of the principal value, a positive finite density and the rectifiability of the part of $\nu$ without atoms are conclusions; for the last one see Remark~\ref{rem:rectifiable}. For measures of the form $g\,\cH|_E$ with a rectifiable set $E$ the criterion was proved in \cite[Theorem~3]{S}, and for $\sum_jm_j\delta_{z_j}+g\,\cH|_E$ in \cite[Remark~10.2]{S}.
 
 (Q2) is the equation at the atoms, multiplied by a constant. For a purely atomic measure the theorem says no more than the definition. If the field at an atom converges absolutely, then no truncation is necessary.
 
@@ -120,11 +120,13 @@ Let $E\subset\C$ be a Borel set.
 Part (a) is \cite[Theorem~4]{S}. In part (c) the second condition is again the equation, now for a purely atomic measure.
 
 \subsection{Comparison with the literature}\label{ss:literature}
-\emph{Structure of the solutions.} Every solution is a sum of point masses and of a density on countably many rectifiable curves. For positive measures this is a consequence of a theorem of Tolsa \cite{To}; for complex measures see \cite{Z,S}. We use this result only in one direction of Theorem~\ref{thm:criterion}. In the proof of the other direction a function with a constant square is written with the indicator function of a set, and the gradient of this function has a constant direction. The use of sets of finite perimeter for the equation $C(\nu)=0$ is due to Melnikov, Poltoratski and Volberg \cite[Section~3]{MPV}.
+\emph{Structure of the solutions.} Every solution is a sum of point masses and of a density on countably many rectifiable curves. For positive measures this follows from a theorem of Tolsa \cite{To} and from \cite[Theorem~1]{Z}, which excludes a part of zero linear density; for complex measures see \cite[Theorem~1]{S}. We use this result in one direction of Theorem~\ref{thm:criterion} and in Corollary~\ref{cor:uniqueness}. In the proof of the other direction a function with a constant square is written with the indicator function of a set, and the gradient of this function has a constant direction. The use of sets of finite perimeter for the equation $C(\nu)=0$ is due to Melnikov, Poltoratski and Volberg \cite[Section~3]{MPV}.
 
-\emph{Finitely many atoms.} The solutions with finitely many atoms are the equilibria of point vortices with complex circulations. The necessary condition $\sigma(J)=0$ is \cite[Lemma~1.2.1]{ON}. O'Neil proved that for $|J|\ge3$ and for all masses with $\sigma(J)=0$ outside a subvariety of codimension one there are exactly $(|J|-2)!$ equilibria up to maps $z\mapsto az+b$ \cite[Theorem~5.1.1]{ON}, and his proof gives an equilibrium for all masses as in Theorem~\ref{thm:masses}(b). For four real masses with $\sigma(J)=0$ he found exactly two equilibria \cite[Theorem~8.1.1]{ON}; see also Hampton and Moeckel \cite{HM}. That every configuration of an odd number of points is an equilibrium for suitable complex circulations was shown by Newton and Ostrovskyi \cite{NO}. For the masses $\pm1$, and for the masses $-1$ and $2$, all finite equilibria are known; see the survey \cite{LY}.
+\emph{Finitely many atoms.} The solutions with finitely many atoms are the equilibria of point vortices with complex circulations. The necessary condition $\sigma(J)=0$ is \cite[Lemma~1.2.1]{ON}. O'Neil proved that for $|J|\ge3$ and for all masses with $\sigma(J)=0$ outside a subvariety of codimension one there are exactly $(|J|-2)!$ equilibria up to maps $z\mapsto az+b$ \cite[Theorem~5.1.1]{ON}, and his proof gives an equilibrium for all masses as in Theorem~\ref{thm:masses}(b). For four real masses with $\sigma(J)=0$ he found exactly two equilibria \cite[Theorem~8.1.1]{ON} (the circulations in that chapter are real, so there is no conflict with the exception in Theorem~\ref{thm:masses}(c)); see also Hampton and Moeckel \cite{HM}. That every configuration of an odd number of points is an equilibrium for suitable complex circulations, not all zero, was shown by Newton and Ostrovskyi \cite{NO}. For the masses $\pm1$, and for the masses $-1$ and $2$, all finite equilibria are known; see the survey \cite{LY}.
 
 \emph{Infinitely many atoms.} Melnikov, Poltoratski and Volberg write in the introduction of \cite{MPV}: ``Examples of infinite discrete measures with vanishing Cauchy transforms can also be constructed with little effort.'' New in Theorem~\ref{thm:masses}(a) is that all summable families of masses occur. For positive masses this was proved in \cite{L} by a different method, with isolated atoms on a line.
+
+\emph{Atoms together with a density.} Let $m_1,\dots,m_n>0$, and let $z_1,\dots,z_n$ be given distinct points. By \cite[Theorem~1.7]{L} there is for every $\eps>0$ a positive measure $\beta$ without atoms and of mass less than $\eps$, carried by finitely many analytic arcs near these points, such that $\sum_jm_j\delta_{z_j}+\beta$ is a solution. There the positions of the atoms are prescribed. In Theorem~\ref{thm:sets} the set $E$ is prescribed, the masses are complex, and there may be infinitely many.
 
 \subsection{Quoted results}\label{ss:quoted}
 \begin{theorem}\label{thm:quoted}
@@ -142,7 +144,7 @@ Part (a) is contained in \cite[Theorem~2]{S}, and part (b) is \cite[Theorem~1]{Z
 \subsection{Atoms}\label{ss:atoms}
 Let $z$ be an atom of $\nu$, $m=\nu(\{z\})$ and $r>0$. For $0<|w-z|<r$ we have $\cC\nu_r(w)=\frac m{w-z}+g(w)$ with the function $g(w)=\int_{|\zeta-z|>r}\frac{d\nu(\zeta)}{w-\zeta}$, which is holomorphic in $\{|w-z|<r\}$, and $g(z)=C_r\nu(z)$. So the residue of $(\cC\nu_r)^2$ at $z$ is $2m\,C_r\nu(z)$. This is the second statement in Theorem~\ref{thm:criterion}(b). Since $\nu$ has at most countably many atoms and each of them has positive measure for $|\nu|$, part (a) of the theorem follows from part (b).
 
-\emph{Proof of Remark~\textup{\ref{rem:expansion}}.} Let $\nu'=\nu-m\delta_z$. Then $\cC\nu'(z+ry)\to C(\nu)(z)$ in $L^1(B(0,1))$ as $r\to0$. For the part of $\nu'$ on $\{|w-z|>2r\}$ this follows by dominated convergence, uniformly in $y$. The other part contributes at most $\frac Cr|\nu'|(B(z,2r))\le2C\int_{0<|w-z|\le2r}\frac{d|\nu|(w)}{|w-z|}\to0$ to the norm. Moreover $(w-z)\bigl((\cC\nu)^2-\frac{m^2}{(w-z)^2}\bigr)=2m\,\cC\nu'+(w-z)(\cC\nu')^2$.\qed
+\emph{Proof of Remark~\textup{\ref{rem:expansion}}.} Let $\nu'=\nu-m\delta_z$. Then $\cC\nu'(z+ry)\to C(\nu)(z)$ in $L^1(B(0,1))$ as $r\to0$. For the part of $\nu'$ on $\{|w-z|>2r\}$ this follows by dominated convergence, uniformly in $y$. The other part contributes at most $\frac Cr|\nu'|(B(z,2r))\le2C\int_{0<|w-z|\le2r}\frac{d|\nu|(w)}{|w-z|}\to0$ to the norm. Moreover $(w-z)\bigl((\cC\nu)^2-\frac{m^2}{(w-z)^2}\bigr)=2m\,\cC\nu'+(w-z)(\cC\nu')^2$, and the last term tends to $0$ in measure, because $|w-z|\le r$ on $B(z,r)$ and $\cC\nu'(z+ry)$ is bounded in measure.\qed
 
 \subsection{Rescaling}\label{ss:rescaling}
 Fix a point $x$ with $\nu(\{x\})=0$. For $r>0$ let
@@ -179,7 +181,7 @@ with some $c_0\in\R$. The numbers $e$ and $\kappa$ do not depend on the sequence
 \[
 a(r)=\frac1\pi\bigl|\bigl\{y\in B(0,1):\Re\tfrac{F_r(y)}q>0\bigr\}\bigr|
 \]
-is continuous in $r>0$, and all its limit points for $r\to0$ are $0$ or $1$. So it converges, and $\cC\nu$ has the approximate limit $q$ or $-q$ at $x$, which is excluded.
+is equal to $|G\cap B(x,r)|/(\pi r^2)$ with the fixed set $G=\{\Re\frac{\cC\nu}q>0\}$. So it is continuous in $r>0$, and all its limit points for $r\to0$ are $0$ or $1$. Hence it converges, and $\cC\nu$ has the approximate limit $q$ or $-q$ at $x$, which is excluded.
 
 Hence there are $c>0$ and $r_k\to0$ with $T_{r_k}\ge c$. Let $\mu$ be a limit for this sequence. Then $\mu(B(0,1))\ge c$, so we have \eqref{eq:line} with $|c_0|\le1$, and the mass of the open disc of radius $2$ is $2\kappa(4-c_0^2)^{1/2}\ge2\sqrt3\,\kappa$. Therefore
 \begin{equation}\label{eq:double}
@@ -287,7 +289,7 @@ Let $n\to\infty$. Then $b_n\to b$ uniformly on $\Gamma$, and $b_{n,0}\to b_0$ in
 \end{proof}
 
 \subsection{Choice of the points and of the sets}\label{ss:choice}
-Almost all of a curve of finite length is contained in countably many rotated Lipschitz graphs with constant at most $\eta_0$. A rotation of the plane maps solutions to solutions. So we may assume that there are $\gamma$ as in Lemma~\ref{lem:sign} and a compact set $E_0\subset E\cap\gamma$ with $\cH(E_0)>0$. Let $E_1$ be the set of all $x\in E_0$ with $\cH(E_0\cap B(x,r))>0$ for all $r>0$; it has full measure in $E_0$. Let $J=\{1,\dots,n\}$ or $J=\N$, and choose distinct points $z_j\in E_1$, $j\in J$. If $J$ is infinite, let $z_j\to z_\infty\in E_1$ with $z_j\ne z_\infty$. Put
+Almost all of a curve of finite length is contained in countably many rotated Lipschitz graphs with constant at most $\eta_0$, and we may assume that $\eta_0\le\frac14$. A rotation of the plane maps solutions to solutions. So we may assume that there are $\gamma$ as in Lemma~\ref{lem:sign} and a compact set $E_0\subset E\cap\gamma$ with $\cH(E_0)>0$. Let $E_1$ be the set of all $x\in E_0$ with $\cH(E_0\cap B(x,r))>0$ for all $r>0$; it has full measure in $E_0$. Let $J=\{1,\dots,n\}$ or $J=\N$, and choose distinct points $z_j\in E_1$, $j\in J$. If $J$ is infinite, let $z_j\to z_\infty\in E_1$ with $z_j\ne z_\infty$. Put
 \[
 r_j=\min\{1,\inf_{i\ne j}|z_j-z_i|\}>0,\qquad G_j=\frac1{|m_j|}\sum_{i\ne j}\frac{|m_i|}{|z_j-z_i|}<\infty,\qquad U_j=2G_j+1 .
 \]
@@ -299,6 +301,7 @@ such that $E_0$ has positive length in the annulus $\{\frac{s_j}2\le|w-z_j|\le2s
 \begin{equation}\label{eq:derivative}
 |b_j'(z_j)|=\Bigl|\int_{A_j}\frac{dw}{(z_j-w)^2}\Bigr|\ge\frac{l_j}{8s_j^2} .
 \end{equation}
+The points and the sets have positive mutual distances: since $s_i\le\frac{r_i}{16}$ for all $i$ and $|z_j-z_c|\ge\max(r_j,r_c)$, we have $\dist(z_j,A_c)\ge\frac78r_j$, $\dist(z_c,A_j)\ge\frac78r_j$ and $\dist(z,A_c)\ge\frac34r_j$ for $c\ne j$ and $z\in A_j$.
 
 \subsection{The equations}\label{ss:equations}
 For complex numbers $\mu_j$, $u_j$ with $|\mu_j|\le\frac14$ and $|u_j|\le U_j$ let
@@ -372,12 +375,12 @@ and $\beta_j^N$ converges in total variation to $\beta_j=\frac i\pi F_+\,dw|_{A_
 \[
 m_1=\frac1{z_2-z_3},\qquad m_2=\frac1{z_3-z_1},\qquad m_3=\frac1{z_1-z_2} .
 \]
-Then $\frac{m_2}{z_1-z_2}+\frac{m_3}{z_1-z_3}=0$, and the other two equations follow by cyclic permutation. So $\sum_jm_j\delta_{z_j}$ is a solution with three atoms.
+Then $\frac{m_2}{z_1-z_2}+\frac{m_3}{z_1-z_3}=0$, and the other two equations follow by cyclic permutation. So $\sum_jm_j\delta_{z_j}$ is a solution with three atoms. (This is the case of three points in \cite{NO}.)
 
 (c) If $E$ is not purely unrectifiable, then Theorem~\ref{thm:sets} gives a solution that is carried by $E$ and has exactly the masses $\mathfrak m$. Let $E$ be purely unrectifiable, and let $\nu$ be a solution carried by $E$. By Theorem~\ref{thm:quoted} $\nu$ is the sum of its atoms and of a density on countably many curves of finite length; the latter is $0$, because it is carried by $E$. So $\nu=\sum_jm_j\delta_{z_j}$ with $z_j\in E$, and such a solution with the masses $\mathfrak m$ exists if and only if there are points as in the statement.\qed
 
 \section{What remains open}\label{s:open}
-\emph{Finite families of masses.} Let $|J|\ge5$, $\sigma(J)=0$, and $\sigma(I)=0$ for a set $I\subset J$ with $2<|I|<|J|$. We do not know which of these families have an equilibrium.
+\emph{Finite families of masses.} Let $|J|\ge5$, $\sigma(J)=0$, and $\sigma(I)=0$ for a set $I\subset J$ with $2<|I|<|J|$. We do not know which of these families have an equilibrium. Some of them have one, for example six masses $1$ and three masses $-1$, see \cite{LY}; here $\sigma(I)=0$ if $I$ consists of three masses $1$ and one mass $-1$.
 
 \emph{A description of the solutions.} Theorem~\ref{thm:criterion} is a test for a given measure and not a list of the solutions. The solutions without atoms are limits in total variation of explicit algebraic ones, but we do not know a parametrization, except on a line and on a Lipschitz graph; see the problem sheet \cite{N054}.
 

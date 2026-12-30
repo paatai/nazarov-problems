@@ -1,0 +1,23 @@
+Curated by Paata Ivanisvili
+
+output of check_masses.py:
+Theorem 1.3(c): largest relative field 1.719720894071471e-15
+steps 21 corrections [(3, 0), (5, 0), (7, 0), (9, 0), (11, 0), (13, 1), (15, 0), (17, 1), (19, 0)]
+after every correction of i the field at w_i is 0: ok (constants 2^-3, 2^-4 in place of 2^-n)
+
+output of check_prescribed_masses.py:
+masses [(1+0j), (1+0j)] sigma (1+0j)
+  iterations 18  field without beta [np.float64(2.5), np.float64(2.5)]  with beta ['1.6e-14', '8.9e-15']  p.v. on A_j (relative) ['3.7e-15', '1.9e-15']  |beta| = 0.0504
+masses [(1+1j), 2j] sigma (-2+2j)
+  iterations 23  field without beta [np.float64(5.0), np.float64(3.536)]  with beta ['3.4e-14', '1.1e-14']  p.v. on A_j (relative) ['5.0e-15', '1.1e-15']  |beta| = 0.0880
+masses [(1+0j), 1j, (-2+0j)] sigma (-2-1j)
+  iterations 35  field without beta [np.float64(4.39), np.float64(8.333), np.float64(2.879)]  with beta ['6.5e-15', '3.1e-14', '1.5e-14']  p.v. on A_j (relative) ['4.1e-15', '3.2e-15', '5.0e-16']  |beta| = 0.1603
+masses [(1+0j), (1+0j), (-0.4999999999999998+0.8660254037844387j), (-0.5000000000000004-0.8660254037844384j)] sigma (-0-0j)
+  iterations 46  field without beta [np.float64(2.237), np.float64(9.28), np.float64(11.211), np.float64(3.503)]  with beta ['2.8e-15', '3.4e-14', '5.8e-14', '1.7e-14']  p.v. on A_j (relative) ['7.6e-15', '1.4e-14', '5.1e-15', '4.7e-15']  |beta| = 0.2700
+masses [(1+0j), (1+0j)] sigma (1+0j)
+  iterations 10  field without beta [np.float64(2.5), np.float64(2.5)]  with beta ['1.8e-14', '2.6e-14']  p.v. on A_j (relative) ['2.3e-14', '3.6e-15']  |beta| = 0.0130
+
+output of check_adler_moser.py:
+sigma(J) 0 largest field 2.4424906541753444e-15 smallest distance 0.7791994152437898
+sigma(J) 0 largest field 1.5184608422413791e-15 smallest distance 0.8685407879769217
+sigma({1,1,1,-1}) 0
