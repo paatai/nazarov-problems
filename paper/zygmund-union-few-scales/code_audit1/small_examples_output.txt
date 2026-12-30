@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Prop 8.4: sets K tested 11128  largest family found N = 2 (claimed <=2); example ([0, 10], [((0,), (-10, 0)), ((0, 10), (0,))])
+Remark 5.3: violations 0
+(6.3): min of Psi+8/9(X+X^2/4): 0.00025369677887313036  (6.4): max of |Psi-1|-8/9|z+1/2|(3/2+|z|): -1.0142681139413412e-10
+Example 5.2 / graph example: violations 0

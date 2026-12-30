@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+p=5: ||g||^2=0.1600 max g^=0.1000 share|g|>1/2: 0.1756; max|Phi^(k)|,k!=0: 0.0433 (bound 1/(2p)+q=0.600); singular values of P2 Phi P1: max 0.1344, number >=1/140: 12 of 20
+   m=0.5: mu(E_n)=0.50017, max|1_E^(k)|=0.0217, singular values >= omega/150: 13, largest 0.0674
+   m=0.2: mu(E_n)=0.19981, max|1_E^(k)|=0.0088, singular values >= omega/150: 12, largest 0.0270
+p=7: ||g||^2=0.1457 max g^=0.0714 share|g|>1/2: 0.1417; max|Phi^(k)|,k!=0: 0.0334 (bound 1/(2p)+q=0.480); singular values of P2 Phi P1: max 0.1300, number >=1/140: 34 of 42
+   m=0.5: mu(E_n)=0.50000, max|1_E^(k)|=0.0167, singular values >= omega/150: 34, largest 0.0650
+   m=0.2: mu(E_n)=0.20004, max|1_E^(k)|=0.0067, singular values >= omega/150: 34, largest 0.0260

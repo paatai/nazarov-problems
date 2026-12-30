@@ -378,7 +378,7 @@ $\Lambda_1,\Lambda_2\in\mathcal Z_R$ the constant $C(E,\Lambda_1\cup\Lambda_2)$ 
 (b) if one spectrum lies to the left of the other, for example if $\Lambda_1\subset\N$ and $\Lambda_2\subset-\N$ ($D=0$; bound in terms of $R$). Similarly for $J$ consecutive
 blocks $\Lambda^{(1)}<\dots<\Lambda^{(J)}$ from $\mathcal Z_R$ (bound in terms of $J$, $R$);
 
-(c) if for some $L\ge1$ all \emph{nonzero} $k$ with $M(k)>R$ satisfy $\delta L\le|k|\le L$ (bound in terms of $R$, $\delta$);
+(c) if for some $L\ge1$ and $0<\delta\le1$ all \emph{nonzero} $k$ with $M(k)>R$ satisfy $\delta L\le|k|\le L$ (bound in terms of $R$, $\delta$);
 
 (d) if $\Lambda_1\cap\Lambda_2=\emptyset$ and there are $J\ge2$ and a set $\mathcal S$ of at most $D$ numbers $s$ with the following property: no sequence $\lambda_0<\dots<\lambda_J$ in
 $\Lambda_1\cup\Lambda_2$ exists in which any two consecutive elements form a pair $(a,b)\in\Lambda_1\times\Lambda_2$ with $M(a-b)>R$ and $|a-b|\notin\bigcup_{s\in\mathcal S}[2^s,2^{s+1})$
@@ -409,11 +409,12 @@ $P_{\Lambda_1}\gamma_i$ are almost orthogonal to their translates by every $t$ f
 $L\ge1$ and $M(k)\le R$ for all $k<-L$, then $\sum_{-\delta L<k<0}|\hat g(k)|^2\ge c(m)$; the same is true for $0<k<\delta L$ if $M(k)\le R$ for all $k>L$. So a fixed part of the norm of $g$
 sits at frequencies that are arbitrarily small compared with the largest differences of large multiplicity.
 
-\item[(xix)] \emph{Small Fourier coefficients are not enough} (Theorem~8.1, Propositions~8.4 and~8.5). By (vi) the question is a uniform count of the singular values of the cross compression near
-$\mu(E)$. One could try to show that multipliers with small Fourier coefficients act almost compactly. This is false: for every $M\in\N$ there are a trigonometric polynomial
+\item[(xix)] \emph{Small Fourier coefficients are not enough} (Theorem~8.1, Remark~8.2, Propositions~8.3--8.5). By (vi) the question is a uniform count of the singular values of the cross compression that are larger than
+$\mu(E)-\delta$, with $\delta>0$ depending on $R$ and $\mu(E)$. One could try to show that multipliers with small Fourier coefficients act almost compactly. This is false: for every $M\in\N$ there are a trigonometric polynomial
 $\Phi\colon\mathbb T\to[0,1]$ with $|\hat\Phi(r)|\le\frac1M$ for all $r\ne0$ and disjoint finite $\Lambda_1,\Lambda_2\in\mathcal Z_1$ such that $P_{\Lambda_2}\Phi|_{L^2_{\Lambda_1}}$ has at least $M$
 singular values $\ge\frac1{140}$. There are also orthonormal $\gamma_1,\dots,\gamma_N$ as in (xviii) with $R=1$, $N\ge M$, $|\hat g(r)|\le\frac1M$ for all $r$ and $\|g\|\ge\frac16$. So the
-arithmetic statement ``if all $|\hat g(r)|$ are small, then $\|g\|$ is small'', from which the count would follow, is false; other arithmetic statements are not excluded. The singular values found here are
+arithmetic statement ``if $N$ is large and all $|\hat g(r)|$ are small, then $\|g\|$ is small'' is false; other arithmetic statements are not excluded.
+The multiplier $\Phi$ can be replaced by the indicator function of a set $E$ of any given measure $m\in(0,1)$, again with $|\hat\chi_E(r)|\le\frac1M$ for all $r\ne0$; then at least $M$ singular values are $\ge\frac1{150}\min\{m,1-m\}$ (Proposition~8.3). The pairs come from an exact structure in $\mathbb F_p^3$ (see the ideas below), a family of $p-1$ pairs $V_\lambda,U_\lambda$ with the same differences. In torsion-free groups such an exact family has at most two members (Proposition~8.4). The singular values found here are
 far below the level $\mu(E)$ that matters. Moreover, the pairs can be chosen such that one spectrum lies to the left of the other, and then (xvi)(b) gives a uniform bound. So this closes a method and is no evidence for a negative answer.
 
 \emph{What is missing, in an equivalent form:} for all $R$ and all $m\in(0,\frac12]$ there are $\delta>0$ and $N_0$ such that $\operatorname{Re}\int_Eg\,d\mu\ge-(1-\delta)\frac m2$ whenever $\mu(E)=m$,
@@ -421,7 +422,7 @@ $N\ge N_0$, and $\Lambda_1,\Lambda_2\in\mathcal Z_R$, $\gamma_i$, $g$ are as in 
 \end{itemize}
 \end{quote}
 
-\emph{Outline of the proofs.} \emph{Reduction.} In the proof of the theorem on sets of measure larger than $1-\frac1J$ this condition is used only in Step~2. So it is enough to show for each
+\emph{Outline of the proofs.} \emph{Reduction.} In the proof of the theorem on sets of measure larger than $1-\frac1J$ the condition $\mu(E)>1-\frac1J$ is used only in Step~2. So it is enough to show for each
 $m'\in(0,1)$ (for (xvii): $m'\in(\frac13,1)$) that there are $N\in\N$ and $\varepsilon_0>0$, depending only on $m'$ and the numbers named in the statement, such that $\frac1N\sum_{i\le N}\int_E|\gamma_i|^2d\mu>\varepsilon_0$
 for all finite $\Lambda$ as in the statement, all $E$ with $\mu(E)=m'$ and all orthonormal $\gamma_1,\dots,\gamma_N\in L^2_\Lambda$.
 
@@ -438,7 +439,7 @@ for $-2W<k\le-W$ as $Y\to\infty$. This removes the lowest interval, keeps the co
 shape of $E$ enter the estimates. For $J$ sets one applies this to $\frac1N\sum_iP_j\gamma_i\,\overline{(P_1+\dots+P_j)\gamma_i}$, where $P_j$ is the projection onto $L^2_{\Lambda^{(j)}}$, for $j=J,J-1,\dots,1$; the constant term is
 $p_j=\frac1N\sum_i\|P_j\gamma_i\|^2$, so all $p_j$ are small, but their sum is $1$. In (d) let $\Lambda^{(j)}$ consist of all $\lambda$ for which the longest increasing sequence that ends at $\lambda$, and whose consecutive elements form pairs of the kind described there, has $j$ terms.
 
-\emph{Proof of} (xvii) \emph{and} (xviii)(a). Let $\Psi(z)=\frac13-\frac89\operatorname{Re}z+\frac89\operatorname{Re}z^2$. This function is harmonic, $\Psi(\frac12e^{i\theta})=\frac19(1-2\cos\theta)^2\ge0$ and $\Psi(-\frac12)=1$ (a Fej\'er
+\emph{Proof of} (xvii) \emph{and} (xviii)(a). Let $\Psi(z)=\frac13-\frac89\operatorname{Re}z+\frac89\operatorname{Re}z^2$. This function is harmonic, $\Psi(\frac12e^{i\theta})=\frac19(1-2\cos\theta)^2\ge0$ and $\Psi(-\frac12)=1$ (one third of a Fej\'er
 kernel). So $\Psi(g)\ge-o(1)$, and $\mu(E)-o(1)\le\int_{\mathbb T}\Psi(g)\,d\mu=\frac13+\frac89\operatorname{Re}\int g^2d\mu$. If $\min\{M(k),M(-k)\}\le R$ for all $k\ge1$, then in every product
 $\hat g(k)\hat g(-k)$ one factor belongs to the part of $g$ with small multiplicities, and $\int g^2d\mu=o(1)$. On $\mathbb T\times\Z/3$ the number $\frac13$ is optimal: for infinite $\Gamma\in\mathcal Z_R$ the functions
 $h(x)(1-e^{2\pi iq/3})$, $h\in L^2_\Gamma$, $q\in\Z/3$, have their spectrum in $(\Gamma\times\{0\})\cup(\Gamma\times\{1\})$ and vanish on a set of measure $\frac13$. For spectra in $\Z$ we do not know whether $\frac13$ can be lowered.
@@ -495,7 +496,7 @@ bound, and on the cube model, items (x)--(xii) with complete proofs, where in (x
 Third paper: Curated by Paata Ivanisvili, \emph{A uniform Zygmund theorem for Sidon sets} (\texttt{paper/sidon-spectra-uniform/main.pdf}, 17~pp.; paper final, passed two independent paper audits). It contains items
 (xiii)--(xv) with complete proofs.\\
 Fourth paper: Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large multiplicities at few scales}
-(\texttt{paper/zygmund-union-few-scales/main.pdf}; draft, paper audit pending). It contains items (xvi)--(xix) with complete proofs.
+(\texttt{paper/zygmund-union-few-scales/main.pdf}; paper final, passed two independent paper audits). It contains items (xvi)--(xix) with complete proofs.
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.

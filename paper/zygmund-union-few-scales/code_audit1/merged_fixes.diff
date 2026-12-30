@@ -1,0 +1,161 @@
+Curated by Paata Ivanisvili
+Audited draft (commit 801b507b2) against the merged text
+--- a/main.tex	2026-12-30 05:08:18.439990247 +0000
++++ b/main.tex	2026-12-30 05:08:18.511990373 +0000
+@@ -42,7 +42,7 @@
+ \keywords{Zygmund's theorem, lacunary series, uncertainty principle, $B_2$-sets, Jensen's inequality, two-constants theorem}
+ 
+ \begin{abstract}
+-For a set $\Lambda$ of integers let $R(\Lambda)$ be the largest number of representations of a nonzero integer as a difference of two elements of $\Lambda$. Nazarov asked whether the constant in Zygmund's inequality $\|f\|_2^2\le C\int_E|f|^2$, for functions $f$ on the circle with spectrum in a union $\Lambda_1\cup\Lambda_2$, can be bounded in terms of $R(\Lambda_1)$, $R(\Lambda_2)$ and the measure of $E$. We prove this for all sets $E$ of positive measure if the negative integers $k$ with many representations $k=a-b$, $a\in\Lambda_1$, $b\in\Lambda_2$, lie in a bounded number of dyadic intervals; there is no condition on the positive $k$. For example, $\Lambda_1$ can consist of positive and $\Lambda_2$ of negative integers. If no $k$ has many representations together with $-k$, we prove the bound for all sets of measure larger than $\frac13$; for general pairs it is known for measure larger than $\frac12$, and it is open for smaller sets. We also describe the families of functions that a counterexample would have to contain, and we show that multipliers with small Fourier coefficients need not act almost compactly between two such spectra.
++For a set $\Lambda$ of integers let $R(\Lambda)$ be the largest number of representations of a nonzero integer as a difference of two elements of $\Lambda$. Nazarov asked whether the constant in Zygmund's inequality $\|f\|_2^2\le C\int_E|f|^2$, for functions $f$ on the circle with spectrum in a union $\Lambda_1\cup\Lambda_2$, can be bounded in terms of $R(\Lambda_1)$, $R(\Lambda_2)$ and the measure of $E$. We prove this for all sets $E$ of positive measure if the negative integers $k$ with many representations $k=a-b$, $a\in\Lambda_1$, $b\in\Lambda_2$, lie in a bounded number of dyadic intervals; there is no condition on the positive $k$. For example, $\Lambda_1$ can consist of positive and $\Lambda_2$ of negative integers. If no $k\ne0$ has many representations together with $-k$, we prove the bound for all sets of measure larger than $\frac13$; for general pairs it is known for measure larger than $\frac12$, and it is open for smaller sets. We also describe the families of functions that a counterexample would have to contain, and we show that multipliers with small Fourier coefficients need not act almost compactly between two such spectra.
+ \end{abstract}
+ 
+ \maketitle
+@@ -58,7 +58,7 @@
+ \[
+ R(\Lambda)=\sup_{r\ne0}\#\{(\lambda,\lambda')\in\Lambda\times\Lambda:\lambda-\lambda'=r\}.
+ \]
+-Zygmund \cite{Zyg} proved that $C(E,\Lambda)<\infty$ for all $E$ of positive measure if $R(\Lambda)<\infty$. Nazarov \cite[Theorem~3.6]{N93} showed that the constant depends on $E$ only through its measure: $C(E,\Lambda)$ is bounded by a function of $R(\Lambda)$ and $\mu(E)$. In \cite[\S3.4, after Corollary~3.7]{N93} he writes that it remains unclear ``whether the estimate of the constant $C(E,\Lambda)$ depending only on the measure of $E$ is possible if $\Lambda$ is a union of two spectra, each of them satisfying (3.1)'', that is, each of them with $R<\infty$. For each single set $E$ the constant is finite, because a union of two such spectra is a $\Lambda(4)$-set, so that Mikheev's theorem \cite{Mik} applies. The question is whether there is a bound that depends on $E$ only through $\mu(E)$. For $\mu(E)>\frac12$ the answer is yes \cite[Theorem~1]{Iv2}. For $\mu(E)\le\frac12$ the question is open.
++Zygmund \cite{Zyg} proved that $C(E,\Lambda)<\infty$ for all $E$ of positive measure if $R(\Lambda)<\infty$. Nazarov \cite[Theorem~3.6]{N93} showed that the constant depends on $E$ only through its measure: $C(E,\Lambda)$ is bounded by a function of $R(\Lambda)$ and $\mu(E)$. In \cite[\S3.4, after Corollary~3.7]{N93} he writes that it remains unclear ``whether the estimate of the constant $C(E,\Lambda)$ depending only on the measure of $E$ is possible if $\Lambda$ is a union of two spectra, each of them satisfying (3.1)'', that is, each of them with $R<\infty$. For each single set $E$ the constant is finite, because a union of two such spectra is a $\Lambda(4)$-set, so that Mikheev's theorem \cite{Mik} applies. The question is whether there is a bound that depends on $E$ only through $\mu(E)$. It does not matter whether this bound may depend on the pair $\Lambda_1,\Lambda_2$ or only on a number $R$ with $R(\Lambda_1),R(\Lambda_2)\le R$: the two forms of the question are equivalent \cite[Theorem~1.1]{Iv1}. For $\mu(E)>\frac12$ the answer is yes \cite[Theorem~1]{Iv2}. For $\mu(E)\le\frac12$ the question is open.
+ 
+ The difficulty comes from the differences between the two spectra. For $\Lambda_1,\Lambda_2\subset\Z$ and $k\in\Z$ let
+ \begin{equation}\label{eq:M}
+@@ -93,7 +93,7 @@
+ If $\Lambda$ is a union of $J$ consecutive blocks, that is, $\lambda<\lambda'$ for $\lambda\in\Lambda^{(i)}$, $\lambda'\in\Lambda^{(j)}$, $i<j$, and $R(\Lambda^{(j)})\le R$ for all $j$, then $C(E,\Lambda)\le G_{J,R,0}(\mu(E))$.
+ \end{corollary}
+ 
+-For example, let $\cG=(V,\mathcal E)$ be a graph without $4$-cycles, let $r_v$, $v\in V$, be positive integers which, in increasing order, grow at each step by a factor of at least $10$, and let $\Lambda_1=\{r_u+r_v:uv\in\mathcal E\}$, $\Lambda_2=\{r_v:v\in V\}$. Then $R(\Lambda_1),R(\Lambda_2)\le1$ \cite[Theorem~3]{Iv2}, and $M(r_v)$ is the degree of $v$, but $M(k)\le1$ for all $k<0$ (Example~\ref{ex:graphs}). So one function $G_{2,1,0}$ serves for all these graphs.
++For example, let $\cG=(V,\mathcal E)$ be a finite simple graph without $4$-cycles, let $r_v$, $v\in V$, be positive integers which, in increasing order, grow at each step by a factor of at least $10$, and let $\Lambda_1=\{r_u+r_v:uv\in\mathcal E\}$, $\Lambda_2=\{r_v:v\in V\}$. Then $R(\Lambda_1),R(\Lambda_2)\le1$ \cite[Theorem~3]{Iv2}, and $M(r_v)$ is the degree of $v$, but $M(k)\le1$ for all $k<0$ (Example~\ref{ex:graphs}). So one function $G_{2,1,0}$ serves for all these graphs.
+ 
+ Our second result needs no information on scales, but it has a restriction on the measure.
+ 
+@@ -111,10 +111,10 @@
+ \[
+ g=\frac1N\sum_{i=1}^NP_{\Lambda_1}\gamma_i\,\overline{P_{\Lambda_2}\gamma_i},
+ \]
+-where $P_A$ is the orthogonal projection onto $L^2_A$. We show that for $\mu(E)$ close to $\frac12$ the functions $P_{\Lambda_1}\gamma_i$ are almost orthogonal to their translates at the scale on which $E$ varies (Proposition~\ref{prop:half}), and that a fixed part of $\|g\|$ sits at frequencies which are arbitrarily small compared with the largest differences of large multiplicity (Proposition~\ref{prop:energy}). In Section~\ref{s:flat} we show that one natural way to exclude such families is closed: multiplication by a function with small Fourier coefficients need not be almost compact between two spectra with $R\le1$ (Theorem~\ref{thm:flat}), and this is true also for indicator functions of sets (Proposition~\ref{prop:sets}). We also show that the exact version of the construction used there exists in groups with torsion but not in torsion-free groups (Proposition~\ref{prop:rigid}), and we state the question in terms of $g$ (Proposition~\ref{prop:equiv}).
++where $P_A$ is the orthogonal projection onto $L^2_A$. We show that for $\mu(E)$ close to $\frac12$ the functions $P_{\Lambda_1}\gamma_i$ are almost orthogonal to their translates at the scale on which $E$ varies (Proposition~\ref{prop:half}), and that a fixed part of $\|g\|$ sits at frequencies which are arbitrarily small compared with the largest differences of large multiplicity (Proposition~\ref{prop:energy}). In Section~\ref{s:flat} we show that one natural way to exclude such families is closed: multiplication by a function with small Fourier coefficients need not be almost compact between two spectra with $R\le1$ (Theorem~\ref{thm:flat}), and this is true also for indicator functions of sets (Proposition~\ref{prop:sets}). We also show that the exact version of the construction used there exists with arbitrarily many pairs of sets in groups with torsion, but only with at most two pairs in torsion-free groups (Proposition~\ref{prop:rigid}), and we state the question in terms of $g$ (Proposition~\ref{prop:equiv}).
+ 
+ \subsection{What was known}\label{ss:known}
+-For unions of spectra uniform bounds, that is, bounds in terms of $\mu(E)$, were known in the following cases, with constants that depend on the numbers named here. For all $E$ of positive measure: if $\Lambda_1\cup\Lambda_2$ lies in boundedly many translates of one set with bounded $R$, or if the pair is anchored, which contains all pairs of lacunary sequences \cite[Theorems~1.2, 1.3]{Iv1}; if the elements of $\Lambda_1\cup\Lambda_2$ have boundedly many digits with respect to a sequence that grows fast enough \cite[Theorem~4]{Iv2}; if $\Lambda_1$ and $\Lambda_2$ have bounded Sidon constants in the sense of harmonic analysis, or if the $\Lambda(q)$-constants of $\Lambda_1\cup\Lambda_2$ are $O(q)$ \cite[Theorems~1.1, 1.2]{Iv3}. For all pairs with $R(\Lambda_1),R(\Lambda_2)\le R$: if $\mu(E)>\frac12$ \cite[Theorem~1]{Iv2}, and if $E$ belongs to a fixed class of sets that are not rough, for example if $E$ is a union of at most $k$ arcs \cite[Theorem~1.5]{Iv1}, \cite[Theorem~1.2]{Iv3}. In general none of these results applies to the case $\Lambda_1\subset\N$, $\Lambda_2\subset-\N$ of Corollary~\ref{cor:cases}(b).
++For unions of spectra uniform bounds, that is, bounds in terms of $\mu(E)$, were known in the following cases, with constants that depend on the numbers and sequences named here. For all $E$ of positive measure: if $\Lambda_1\cup\Lambda_2$ lies in boundedly many translates of one set with bounded $R$, or if the pair is anchored, which contains all pairs of lacunary sequences \cite[Theorems~1.2, 1.3]{Iv1}; if the elements of $\Lambda_1\cup\Lambda_2$ have boundedly many nonzero digits, of bounded size, with respect to a sequence that grows fast enough \cite[Theorem~4]{Iv2}; if $\Lambda_1$ and $\Lambda_2$ have bounded Sidon constants in the sense of harmonic analysis, or if $R(\Lambda_1),R(\Lambda_2)\le R$ and the $\Lambda(q)$-constants of $\Lambda_1\cup\Lambda_2$ are $O(q)$ \cite[Theorems~1.1, 1.2]{Iv3}. For all pairs with $R(\Lambda_1),R(\Lambda_2)\le R$: if $\mu(E)>\frac12$ \cite[Theorem~1]{Iv2}, and if $E$ belongs to a fixed class of sets that are not rough, for example if $E$ is a union of at most $k$ arcs \cite[Theorem~1.5]{Iv1}, \cite[Theorem~1.2]{Iv3}. In general none of these results applies to the case $\Lambda_1\subset\N$, $\Lambda_2\subset-\N$ of Corollary~\ref{cor:cases}(b).
+ 
+ For a single set $E$ much more is known. Mikheev \cite{Mik} proved that $C(E,\Lambda)<\infty$ for every $\Lambda(p)$-set $\Lambda$, $p>2$, and every $E$ of positive measure; Hare \cite{Hare} extended this to a larger class of sets and to other groups. In these proofs $\one_E$ is approximated by a trigonometric polynomial, and the constants depend on $E$ itself.
+ 
+@@ -129,7 +129,7 @@
+ 
+ For Theorem~\ref{thm:main} consider $H=\frac12+g$. It is small on $E$ and has the constant term $\frac12$. If it has no negative frequencies, then it is a polynomial in $e^{2\pi ix}$, and this contradicts Jensen's inequality $\log|\hat H(0)|\le\int\log|H|\,d\mu$. Otherwise let $(-2W,-W]$ be the lowest dyadic interval that contains frequencies of $H$. We look at $H$ at the height $1/W$ above the circle. There all factors $e^{-2\pi k/W}$, $k>-2W$, are bounded, and by the theorem on two constants $H$ is still small above most points of $E$ and of a neighbourhood of size $Y/W$ of these points. A smooth mean over intervals of length $Y/W$ with a large constant $Y$ removes the frequencies in $(-2W,-W]$ and does not change the constant term. Then we continue with the next interval. The size of $W$ and the shape of $E$ do not enter, but each step costs a part of $E$ and a power of the smallness; so the number of scales has to be bounded. For $J$ sets we split off $\Lambda^{(J)},\Lambda^{(J-1)},\dots$ one after the other.
+ 
+-For Theorem~\ref{thm:third} we integrate the function $\Psi(g)$, $\Psi(z)=\frac13-\frac89\re z+\frac89\re z^2$. It is harmonic, nonnegative for $|z|\le\frac12$, and $\Psi(-\frac12)=1$; in the variable $-2z$ it is a Fej\'er kernel. So $\mu(E)\le\int\Psi(g)\,d\mu+o(1)=\frac13+\frac89\re\int g^2\,d\mu+o(1)$, and under condition \eqref{eq:min} $\int g^2\,d\mu=2\sum_{k\ge1}\hat g(k)\hat g(-k)=o(1)$.
++For Theorem~\ref{thm:third} we integrate the function $\Psi(g)$, $\Psi(z)=\frac13-\frac89\re z+\frac89\re z^2$. It is harmonic, nonnegative for $|z|\le\frac12$, and $\Psi(-\frac12)=1$; in the variable $-2z$ it is one third of a Fej\'er kernel. So $\mu(E)\le\int\Psi(g)\,d\mu+o(1)=\frac13+\frac89\re\int g^2\,d\mu+o(1)$, and under condition \eqref{eq:min} $\int g^2\,d\mu=2\sum_{k\ge1}\hat g(k)\hat g(-k)=o(1)$.
+ 
+ \subsection{What remains open}\label{ss:open}
+ For pairs with $R(\Lambda_1),R(\Lambda_2)\le R$ and no further hypothesis the question is open for $\mu(E)\le\frac12$, already for two sets with $R\le1$. For pairs with \eqref{eq:min} it is open for $\mu(E)\le\frac13$. By Theorem~\ref{thm:main} a sequence of counterexamples must have, for every $R'$, numbers $k$ with $M(k)>R'$ at an unbounded number of scales on both sides of $0$. The function $g$ cannot tell more without further information: for a set $E$ with $\mu(E)=\frac12$ the function $\frac12-\one_E$ has the integral $0$, the modulus $\frac12$, and the value $-\frac12$ on $E$. What has to be excluded is that functions of this kind are limits of averaged products of functions with spectra in sets with bounded $R$.
+@@ -165,7 +165,7 @@
+ Then $\sup\{C(E,\Lambda):\Lambda\in\cL,\ \mu(E)\ge m\}<\infty$ for every $m\in(m_0,1)$.
+ \end{lemma}
+ 
+-The idea is in Nazarov's proof of \cite[Theorem~3.6]{N93}: if a function is small on $E$, then so are its translates on translates of $E$, and since there are only few such functions, they are almost linearly dependent; this enlarges $E$. A proof with explicit bounds is in \cite[Section~2.2]{Iv2}. The following proof by compactness is shorter. With the explicit version all bounds in this paper can be computed; we do not do this.
++The idea is in Nazarov's proof of \cite[Theorem~3.6]{N93}: if a function is small on $E$, then so are its translates on translates of $E$, and since there are only few such functions, they are almost linearly dependent; this enlarges $E$. A proof with explicit bounds is in \cite[Sections~2.2 and~2.3]{Iv2}. The following proof by compactness is shorter. With the explicit version all bounds in this paper can be computed; we do not do this.
+ 
+ \begin{proof}
+ By Lemma~\ref{lem:simple}(a) it is enough to consider finite sets. For $m\in(m_0,1)$ let $d(m)$ be the largest integer $d\ge0$ with the following property: for every $\eps>0$ there are a finite set $\Lambda\in\cL$, a set $E$ with $\mu(E)\ge m$ and a subspace $V\subset L^2_\Lambda$ with $\dim V=d$ and $\int_E|v|^2\le\eps\|v\|^2$ for all $v\in V$. By (ii) $d(m)$ is finite: an orthonormal family of $N$ elements of $V$ would contradict (ii) for small $\eps$. The function $d$ is nonincreasing, and $d(m)=0$ for $m\ge m_1$ by (i). If $d(m)=0$, then there is $\eps>0$ such that $\int_E|f|^2>\eps\|f\|^2$ for all finite $\Lambda\in\cL$, all $E$ with $\mu(E)\ge m$ and all $f\ne0$ in $L^2_\Lambda$, and the supremum in the lemma is at most $1/\eps$. So we have to show that $d=0$ on $(m_0,1)$.
+@@ -376,7 +376,7 @@
+ Corollary~\ref{cor:cases}(b) has an algebraic form. \emph{For disjoint nonempty $\Lambda_1,\Lambda_2\subset\Z$ one of the sets lies to the left of the other if and only if there is no relation $a_1+\dots+a_s=b_1+\dots+b_s$ with $s\ge1$, $a_i\in\Lambda_1$, $b_i\in\Lambda_2$ \textup(repetitions allowed\textup).} If one set lies to the left of the other, the two sides are different. Otherwise there are $a_-,a_+\in\Lambda_1$ and $b_-,b_+\in\Lambda_2$ with $a_-<b_+$ and $b_-<a_+$. Then the segment with the endpoints $a_-,a_+$ and the segment with the endpoints $b_-,b_+$ intersect. As the endpoints are integers, there is a common integer $n=ta_-+(1-t)a_+=t'b_-+(1-t')b_+$ with rational $t,t'\in[0,1]$, and multiplication by a common denominator gives a relation. Condition \eqref{eq:min} is satisfied if there is no relation with $s=2$.
+ \end{remark}
+ 
+-\section{Two moments and the threshold $\frac13$}\label{s:third}
++\section{Two moments and the threshold \texorpdfstring{$\frac13$}{1/3}}\label{s:third}
+ The next estimate holds for all pairs.
+ 
+ \begin{proposition}\label{prop:third}
+@@ -499,7 +499,7 @@
+ Proposition~\ref{prop:energy} contains Corollary~\ref{cor:cases}(c). Indeed, if all $k\ne0$ with $M(k)>R$ satisfy $\delta L\le|k|\le L$, then the sum in the proposition is at most $R/N$ by Lemma~\ref{lem:g}(e), so there are no families with $N\to\infty$ and $\eps\to0$.
+ 
+ \section{Small Fourier coefficients}\label{s:flat}
+-By \cite[Theorem~1.7]{Iv1} the question of Nazarov is equivalent to a uniform bound for the number of singular values of the operators $P_{\Lambda_2}\one_E|_{L^2_{\Lambda_1}}$ that are close to $\mu(E)$. (A function $\Phi$ in such a formula stands for the multiplication by $\Phi$.) One could try to write $\one_E$ as a sum of a trigonometric polynomial with few frequencies and a function with small Fourier coefficients, and to show that the second part acts almost like a compact operator, with bounds that depend only on $R$. We show that this is not true in general. In the same way one could hope that a function $g$ as in Lemma~\ref{lem:g} must be small if $N$ is large and all its Fourier coefficients are small. This is not true either.
++By \cite[Theorem~1.7]{Iv1} the question of Nazarov is equivalent to a uniform bound for the number of singular values of the operators $P_{\Lambda_2}\one_E|_{L^2_{\Lambda_1}}$, $\Lambda_1\cap\Lambda_2=\emptyset$, that are larger than $\mu(E)-\delta$; here $\delta>0$ may depend on $R$ and $\mu(E)$. (A function $\Phi$ in such a formula stands for the multiplication by $\Phi$.) One could try to write $\one_E$ as a sum of a trigonometric polynomial with few frequencies and a function with small Fourier coefficients, and to show that the second part acts almost like a compact operator, with bounds that depend only on $R$. We show that this is not true in general. In the same way one could hope that a function $g$ as in Lemma~\ref{lem:g} must be small if $N$ is large and all its Fourier coefficients are small. This is not true either.
+ 
+ \begin{theorem}\label{thm:flat}
+ For every $M\in\N$ there are disjoint finite sets $\Lambda_1,\Lambda_2\subset\Z$ with $R(\Lambda_1),R(\Lambda_2)\le1$ such that:
+@@ -554,7 +554,7 @@
+ \end{proof}
+ 
+ \begin{remark}\label{rem:separated}
+-In the proof every element of $\Lambda_1$ is larger than every element of $\Lambda_2$. So for these pairs Corollary~\ref{cor:cases}(b) gives a uniform bound for all sets $E$ of positive measure, although multipliers with small Fourier coefficients do not act almost compactly between $L^2_{\Lambda_1}$ and $L^2_{\Lambda_2}$. The reason is that a function $g$ without negative frequencies cannot be close to $-\frac12$ on a set of positive measure.
++In the proof every element of $\Lambda_1$ is larger than every element of $\Lambda_2$. So for these pairs Corollary~\ref{cor:cases}(b) gives a uniform bound for all sets $E$ of positive measure, although multipliers with small Fourier coefficients do not act almost compactly between $L^2_{\Lambda_1}$ and $L^2_{\Lambda_2}$. By Lemma~\ref{lem:few} a function $g$ with mean value $0$, $\|g\|\le1$ and no negative frequencies cannot be close to $-\frac12$ on a set of given measure.
+ \end{remark}
+ 
+ The multiplier $\Phi$ can be replaced by the indicator of a set.
+@@ -572,7 +572,7 @@
+ The mean value of this sum differs from $\widehat{\Phi_1}(k)$ by at most $\frac1n\sup|\Phi_1'|$. By Hoeffding's inequality, applied to the real and the imaginary part, the probability that the sum differs from its mean value by more than $t$ is at most $4e^{-nt^2}$. For fixed $t>0$ the sum of these probabilities over $|k|\le2Mn$ tends to $0$ as $n\to\infty$. So for large $n$ there is a set $E_n$ with $|\widehat{\one_{E_n}}(k)-\widehat{\Phi_1}(k)|\le2t$ for all $|k|\le2Mn$, and for $|k|>2Mn$ we have $|\widehat{\one_{E_n}}(k)|\le\frac n{\pi|k|}\le\frac1{2M}$. In particular $|\mu(E_n)-m|\le2t$. We change $E_n$ on a set of measure at most $2t$ and get a set $E$ with $\mu(E)=m$. If $t\le\frac1{8M}$, then $|\widehat{\one_E}(k)|\le\frac1{2M}+4t\le\frac1M$ for $k\ne0$. For large $n$ the numbers $\widehat{\one_E}(b-a)$, $a\in\Lambda_1$, $b\in\Lambda_2$, differ from $\widehat{\Phi_1}(b-a)$ by at most $4t$. So the singular values change by at most $4t(\#\Lambda_1\cdot\#\Lambda_2)^{1/2}$, and this is smaller than $\omega(\frac1{140}-\frac1{150})$ if $t$ is small.
+ \end{proof}
+ 
+-In the group $\F_p^3$ the sets $V_i$, $U_i$ of the proof of Theorem~\ref{thm:flat} form an exact structure: all difference sets $V_i-U_i$ coincide. In $\Z$ only an approximate version is left, in which the difference sets lie in one set of at most $8p^2$ elements. The next proposition says that an exact version does not exist in $\Z$.
++In the group $\F_p^3$ the sets $V_i$, $U_i$ of the proof of Theorem~\ref{thm:flat} form an exact structure: all difference sets $V_i-U_i$ coincide. In $\Z$ only an approximate version is left, in which the difference sets lie in one set of at most $8p^2$ elements. The next proposition says that an exact version with more than two pairs of sets does not exist in $\Z$.
+ 
+ \begin{proposition}\label{prop:rigid}
+ Let $\Gamma$ be a torsion-free abelian group, let $\cK\subset\Gamma$ be a finite set with at least two elements, and let $V_i,U_i\subset\Gamma$, $1\le i\le N$, be finite sets such that
+@@ -590,6 +590,8 @@
+ For $\F_p^3$ we take the sets $\cK,V_i,U_i$ from Step~1 of the proof of Theorem~\ref{thm:flat}. Property (1) is (i). If $v-v'=v_1-v_1'$ with $v,v_1\in V_i$ and $v',v_1'\in V_j$, $i\ne j$, then $v-v_1=v'-v_1'=0$ by (ii). The same holds for the sets $U_i$.
+ \end{proof}
+ 
++The number $2$ is attained for every $\cK$: take $V_1=\cK$, $U_1=\{0\}$, $V_2=\{0\}$, $U_2=-\cK$.
++
+ We end with a form of Nazarov's question in which only the function $g$ appears.
+ 
+ \begin{proposition}\label{prop:equiv}
+--- a/problem.tex	2026-12-30 05:08:18.515990380 +0000
++++ b/problem.tex	2026-12-30 05:08:19.091991389 +0000
+@@ -378,7 +378,7 @@
+ (b) if one spectrum lies to the left of the other, for example if $\Lambda_1\subset\N$ and $\Lambda_2\subset-\N$ ($D=0$; bound in terms of $R$). Similarly for $J$ consecutive
+ blocks $\Lambda^{(1)}<\dots<\Lambda^{(J)}$ from $\mathcal Z_R$ (bound in terms of $J$, $R$);
+ 
+-(c) if for some $L\ge1$ all \emph{nonzero} $k$ with $M(k)>R$ satisfy $\delta L\le|k|\le L$ (bound in terms of $R$, $\delta$);
++(c) if for some $L\ge1$ and $0<\delta\le1$ all \emph{nonzero} $k$ with $M(k)>R$ satisfy $\delta L\le|k|\le L$ (bound in terms of $R$, $\delta$);
+ 
+ (d) if $\Lambda_1\cap\Lambda_2=\emptyset$ and there are $J\ge2$ and a set $\mathcal S$ of at most $D$ numbers $s$ with the following property: no sequence $\lambda_0<\dots<\lambda_J$ in
+ $\Lambda_1\cup\Lambda_2$ exists in which any two consecutive elements form a pair $(a,b)\in\Lambda_1\times\Lambda_2$ with $M(a-b)>R$ and $|a-b|\notin\bigcup_{s\in\mathcal S}[2^s,2^{s+1})$
+@@ -409,11 +409,12 @@
+ $L\ge1$ and $M(k)\le R$ for all $k<-L$, then $\sum_{-\delta L<k<0}|\hat g(k)|^2\ge c(m)$; the same is true for $0<k<\delta L$ if $M(k)\le R$ for all $k>L$. So a fixed part of the norm of $g$
+ sits at frequencies that are arbitrarily small compared with the largest differences of large multiplicity.
+ 
+-\item[(xix)] \emph{Small Fourier coefficients are not enough} (Theorem~8.1, Propositions~8.4 and~8.5). By (vi) the question is a uniform count of the singular values of the cross compression near
+-$\mu(E)$. One could try to show that multipliers with small Fourier coefficients act almost compactly. This is false: for every $M\in\N$ there are a trigonometric polynomial
++\item[(xix)] \emph{Small Fourier coefficients are not enough} (Theorem~8.1, Remark~8.2, Propositions~8.3--8.5). By (vi) the question is a uniform count of the singular values of the cross compression that are larger than
++$\mu(E)-\delta$, with $\delta>0$ depending on $R$ and $\mu(E)$. One could try to show that multipliers with small Fourier coefficients act almost compactly. This is false: for every $M\in\N$ there are a trigonometric polynomial
+ $\Phi\colon\mathbb T\to[0,1]$ with $|\hat\Phi(r)|\le\frac1M$ for all $r\ne0$ and disjoint finite $\Lambda_1,\Lambda_2\in\mathcal Z_1$ such that $P_{\Lambda_2}\Phi|_{L^2_{\Lambda_1}}$ has at least $M$
+ singular values $\ge\frac1{140}$. There are also orthonormal $\gamma_1,\dots,\gamma_N$ as in (xviii) with $R=1$, $N\ge M$, $|\hat g(r)|\le\frac1M$ for all $r$ and $\|g\|\ge\frac16$. So the
+-arithmetic statement ``if all $|\hat g(r)|$ are small, then $\|g\|$ is small'', from which the count would follow, is false; other arithmetic statements are not excluded. The singular values found here are
++arithmetic statement ``if $N$ is large and all $|\hat g(r)|$ are small, then $\|g\|$ is small'' is false; other arithmetic statements are not excluded.
++The multiplier $\Phi$ can be replaced by the indicator function of a set $E$ of any given measure $m\in(0,1)$, again with $|\hat\chi_E(r)|\le\frac1M$ for all $r\ne0$; then at least $M$ singular values are $\ge\frac1{150}\min\{m,1-m\}$ (Proposition~8.3). The pairs come from an exact structure in $\mathbb F_p^3$ (see the ideas below), a family of $p-1$ pairs $V_\lambda,U_\lambda$ with the same differences. In torsion-free groups such an exact family has at most two members (Proposition~8.4). The singular values found here are
+ far below the level $\mu(E)$ that matters. Moreover, the pairs can be chosen such that one spectrum lies to the left of the other, and then (xvi)(b) gives a uniform bound. So this closes a method and is no evidence for a negative answer.
+ 
+ \emph{What is missing, in an equivalent form:} for all $R$ and all $m\in(0,\frac12]$ there are $\delta>0$ and $N_0$ such that $\operatorname{Re}\int_Eg\,d\mu\ge-(1-\delta)\frac m2$ whenever $\mu(E)=m$,
+@@ -421,7 +422,7 @@
+ \end{itemize}
+ \end{quote}
+ 
+-\emph{Outline of the proofs.} \emph{Reduction.} In the proof of the theorem on sets of measure larger than $1-\frac1J$ this condition is used only in Step~2. So it is enough to show for each
++\emph{Outline of the proofs.} \emph{Reduction.} In the proof of the theorem on sets of measure larger than $1-\frac1J$ the condition $\mu(E)>1-\frac1J$ is used only in Step~2. So it is enough to show for each
+ $m'\in(0,1)$ (for (xvii): $m'\in(\frac13,1)$) that there are $N\in\N$ and $\varepsilon_0>0$, depending only on $m'$ and the numbers named in the statement, such that $\frac1N\sum_{i\le N}\int_E|\gamma_i|^2d\mu>\varepsilon_0$
+ for all finite $\Lambda$ as in the statement, all $E$ with $\mu(E)=m'$ and all orthonormal $\gamma_1,\dots,\gamma_N\in L^2_\Lambda$.
+ 
+@@ -438,7 +439,7 @@
+ shape of $E$ enter the estimates. For $J$ sets one applies this to $\frac1N\sum_iP_j\gamma_i\,\overline{(P_1+\dots+P_j)\gamma_i}$, where $P_j$ is the projection onto $L^2_{\Lambda^{(j)}}$, for $j=J,J-1,\dots,1$; the constant term is
+ $p_j=\frac1N\sum_i\|P_j\gamma_i\|^2$, so all $p_j$ are small, but their sum is $1$. In (d) let $\Lambda^{(j)}$ consist of all $\lambda$ for which the longest increasing sequence that ends at $\lambda$, and whose consecutive elements form pairs of the kind described there, has $j$ terms.
+ 
+-\emph{Proof of} (xvii) \emph{and} (xviii)(a). Let $\Psi(z)=\frac13-\frac89\operatorname{Re}z+\frac89\operatorname{Re}z^2$. This function is harmonic, $\Psi(\frac12e^{i\theta})=\frac19(1-2\cos\theta)^2\ge0$ and $\Psi(-\frac12)=1$ (a Fej\'er
++\emph{Proof of} (xvii) \emph{and} (xviii)(a). Let $\Psi(z)=\frac13-\frac89\operatorname{Re}z+\frac89\operatorname{Re}z^2$. This function is harmonic, $\Psi(\frac12e^{i\theta})=\frac19(1-2\cos\theta)^2\ge0$ and $\Psi(-\frac12)=1$ (one third of a Fej\'er
+ kernel). So $\Psi(g)\ge-o(1)$, and $\mu(E)-o(1)\le\int_{\mathbb T}\Psi(g)\,d\mu=\frac13+\frac89\operatorname{Re}\int g^2d\mu$. If $\min\{M(k),M(-k)\}\le R$ for all $k\ge1$, then in every product
+ $\hat g(k)\hat g(-k)$ one factor belongs to the part of $g$ with small multiplicities, and $\int g^2d\mu=o(1)$. On $\mathbb T\times\Z/3$ the number $\frac13$ is optimal: for infinite $\Gamma\in\mathcal Z_R$ the functions
+ $h(x)(1-e^{2\pi iq/3})$, $h\in L^2_\Gamma$, $q\in\Z/3$, have their spectrum in $(\Gamma\times\{0\})\cup(\Gamma\times\{1\})$ and vanish on a set of measure $\frac13$. For spectra in $\Z$ we do not know whether $\frac13$ can be lowered.
+@@ -495,7 +496,7 @@
+ Third paper: Curated by Paata Ivanisvili, \emph{A uniform Zygmund theorem for Sidon sets} (\texttt{paper/sidon-spectra-uniform/main.pdf}, 17~pp.; paper final, passed two independent paper audits). It contains items
+ (xiii)--(xv) with complete proofs.\\
+ Fourth paper: Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large multiplicities at few scales}
+-(\texttt{paper/zygmund-union-few-scales/main.pdf}; draft, paper audit pending). It contains items (xvi)--(xix) with complete proofs.
++(\texttt{paper/zygmund-union-few-scales/main.pdf}; paper final, passed two independent paper audits). It contains items (xvi)--(xix) with complete proofs.
+ 
+ \begin{thebibliography}{99}
+ \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
