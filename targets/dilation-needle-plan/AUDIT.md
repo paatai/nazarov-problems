@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `dilation-needle-plan` (N105, every dimension: Monge's map; 22 December 2026, PT)
 
+**Note, 29 December 2026, 19:12 PT: the status of N105 has changed.** Since 29 December 2026, 19:09 PT, N105 is **solved as printed; the answer is yes**. The word "partial" below (heading of the verdict, section "Status") describes the state of 22 December 2026. This is a change of the reading of the printed sentence, decided by three new readers (3 of 3: `catalog/recheck/panel_N105_A.md`, `panel_N105_B.md`, `panel_N105_C.md`); no theorem and no verdict of this file changed. For n ≥ 2 the proof is also a localization argument, and this sentence stays next to the label. Not asked in print, and open: a proof for n ≥ 2 that does not split μ into measures on segments. Details: entry N105 of that day in `catalog/recheck/LOG.md`.
+
 **Question of the source** (Bobkov–Nazarov 2007, §1, p. 56): "It is, however, not known whether one may reach sharp dilation-type inequalities by virtue of suitable transference plans, even in dimension one. Instead, here we apply the Lovász–Simonovits localization lemma …". On record before: dimension one, yes, by the increasing map (`targets/dilation-transport`); n ≥ 2, counterexamples for the Knothe map and the Brenier map (`targets/dilation-transport-2`). The route with the cost |x−y| was item (d) of the sheet, for smooth densities with a finite first moment, and was not counted.
 
 **Condition (I_T).** T maps C to ℝⁿ with T_#μ_C = μ, and A has density at least 1−δ on [x,y] for every y ∈ [x,T(x)] and (almost) every x ∈ C. The sharp inequality is μ(A) ≥ φ(μ(C)), φ(u) = (δu^κ + 1 − δ)^{1/κ}.

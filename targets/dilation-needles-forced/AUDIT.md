@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `dilation-needles-forced` (problem N105; 29 December 2026, PT)
 
+**Note, 29 December 2026, 19:12 PT: the status of N105 has changed.** Since 29 December 2026, 19:09 PT, N105 is **solved as printed; the answer is yes**. The section "Status of N105" below describes the state before. This is a change of the reading of the printed sentence, decided by three new readers (3 of 3: `catalog/recheck/panel_N105_A.md`, `panel_N105_B.md`, `panel_N105_C.md`); no theorem and no verdict of this file changed. For n ≥ 2 the proof is also a localization argument, and this sentence stays next to the label. Not asked in print, and open: a proof for n ≥ 2 that does not split μ into measures on segments. Details: entry N105 of that day in `catalog/recheck/LOG.md`.
+
 **Subject.** Bobkov and Nazarov (Zap. Nauchn. Sem. POMI 351 (2007), Section 1, p. 56) write that it is "not known whether one may reach sharp dilation-type inequalities by virtue of suitable transference plans, even in dimension one", and use localization instead. The paper `paper/dilation-transport` (version 4) has a positive answer for n = 1 and, for n ≥ 2, one plan (Monge's map) whose proof cuts the measure into needles. Its Problem 12.1 asks which segments suffice and whether there is a proof without needles. This target answers the first question by a criterion. It does not answer the second one.
 
 ## Verdict (29 December 2026, 1:27 PM PT): VERIFIED WITH FIXES (hostile audit and blind reconstruction passed)
