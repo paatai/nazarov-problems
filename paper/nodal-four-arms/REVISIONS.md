@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # Revisions of paper/nodal-four-arms
 
+**30 December 2026, 14:17 PT: one word.** In the dated note at the end of Section 12 the word `(draft)` is deleted: the cited paper `nodal-four-arms-projective-2` is final now (version 1.1, two paper audits). Old: `in a later paper of this collection (draft), \emph{` New: `in a later paper of this collection, \emph{` No other change. `main.tex` md5 `8d052ef8f1dccd0cfdba7c6dd6c6d127` (before: `4817b5d2fcf054ddf4a1338d8f8ee39c`), `main.pdf` md5 `9a223d78da2ecd6500244b88bad7289d` (changes with every build), 26 pages as before.
+
 ## Version 1.1 (final), 30 December 2026, 01:39 PT
 
 - Base: version 1.0 (draft of 30 December 2026, 00:17 PT), `main.tex` md5 `5483fa18cd59c2b026953c3d69a704dc`, 25 pages, 18 references. New: 26 pages, 21 references, `main.tex` md5 `d18d0cb17d70f9e807df2ee7260e882c`.

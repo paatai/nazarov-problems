@@ -1,3 +1,7 @@
+Curated by Paata Ivanisvili
+
+**30 December 2026, 14:17 PT: the legend of the marks; the paper stays FINAL.** Section 1.5 said that the statements marked ‡ "await audit". Both paper audits checked all statements with this mark (audit 1, Section 2, with one correction, R5, which is in the text; audit 2, Section 5), and since then no new one was added. Only one sentence of Remark 6.2 is later: since 22 December 2026 it refers to Theorem 2 of the final paper `bonnesen-counterexample` ([BQ]); the new legend says so. No theorem, proof or number changed. `main.tex` md5 `f6b35b4d17be63dbfabe73acbc3f551c` (before: `7149d44e35441fc9b539800573f48d48`), `main.pdf` md5 `898c0bf8d416081ff0c2c33bcf99c486` (changes with every build), 16 pages as before.
+
 ## Version 1.1, one reference updated (04:55 PT, 22 December 2026); the paper stays FINAL
 
 The companion paper `paper/bonnesen-counterexample` is final and has a new title. Only the entry [BQ] of the bibliography changed; the numbers that are cited from it (Theorems 1 and 2, Section 1.4) are the same. `main.tex` md5 `7149d44e35441fc9b539800573f48d48`, `main.pdf` md5 `b9eed533bc6773872cfd5f1a6f984bbd`, 16 pages, no warnings.

@@ -74,3 +74,5 @@ No theorem, proof or number of a statement changed. `main.tex` md5 `59c7624ca650
 ```
 
 No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. `main.tex` md5 `d0bd75b5dfd7f42faec82e6e062d023d`, `main.pdf` md5 `03a4d7875794108e38003b5bf47af64b`, 16 pages. The text before: `main.tex` md5 `59c7624ca6501180a93a2e3e1436eb5f`, `main.pdf` md5 `33e2a84f0684a268cc73b5dcd97b8498`.
+
+**30 December 2026, 14:17 PT: the legend of the marks.** Section 1.4 said that the statements marked ‡ "await audit". Both paper audits checked all statements with this mark (audit 1, verdict and the part on Section 5; audit 2, O9, which asks for this update), and since then no new one was added. Old: `Statements marked \newinpaper{} are new in this write-up and await audit;` New: `Statements marked \newinpaper{} are new in this write-up (they were checked by the audits of this paper);` No other change. `main.tex` md5 `c3aeb17cf14ff993e879f0be10af62cb` (before: `d0bd75b5dfd7f42faec82e6e062d023d`), `main.pdf` md5 `fa28013cefda9ec9b007ad6d3b2e9e0c` (changes with every build), 16 pages as before.

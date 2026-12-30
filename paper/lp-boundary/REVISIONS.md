@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions after AUDIT_paper_1.md and AUDIT_paper_2.md
 
 Paper: `main.tex` / `main.pdf`, "Asynchronous $\ell^p$-relaxation with boundary values: logarithm-free bounds in the linear regime and a
@@ -180,3 +182,5 @@ preprint (December 2026).`
 No theorem, proof or number of a statement changed. The references [6]–[8] of version 1.1 are now [7]–[9]. **The new sentences were not read by the paper auditors.**
 
 md5: `main.tex` 77aa7385efa57c0fd7ce2f9cc1431353, `main.pdf` ae744c24cb6f6f875bc4cb3a84c4234f (22 pages, before 21). Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+**30 December 2026, 14:17 PT: two words.** In reference [7] the words `in preparation` are deleted: the cited paper `lp-consensus` is final (version 1.2, 22 December 2026). The version line on the first page is not changed. Old: `preprint in preparation (2026).` New: `preprint (2026).` No other change. `main.tex` md5 `c2f9f01f74cf39977e80fdd88578398a` (before: `77aa7385efa57c0fd7ce2f9cc1431353`), `main.pdf` md5 `e82336474fcf729fa7aec504ceed1703` (changes with every build), 22 pages as before.

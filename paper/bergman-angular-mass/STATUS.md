@@ -1,3 +1,7 @@
+Curated by Paata Ivanisvili
+
+**30 December 2026, 14:17 PT: the legend of the marks; the paper stays FINAL.** Section 1.4 said that the statements marked ‡ "await audit". Both paper audits checked all statements with this mark (audit 1, Sections 3 to 5, S10 and the confirmation round; audit 2: "all checked"), and since then no new one was added. No theorem, proof or number changed. `main.tex` md5 `18933d755a8b7bc4f48489f9726b7d2f` (before: `9d58e6148cee8576c48f1d730feacb55`), `main.pdf` md5 `560da734a9b4e65ab394789a9799bcfe` (changes with every build), 12 pages as before.
+
 ## Version 1.3 (15:19 PT, 29 December 2026): dead link marked; the paper stays FINAL
 
 The public repository github.com/aadrianvv/kiwi-math-slopdrop is no longer accessible (error 404 on 28 and 29 December 2026). The reference to it now says so; commit and date are kept. Nothing else changed. Exact old and new text: `REVISIONS.md`.

@@ -1,3 +1,7 @@
+Curated by Paata Ivanisvili
+
+**30 December 2026, 14:17 PT: two words; the paper stays FINAL.** In reference [7] the words `in preparation` are deleted: the cited paper `lp-consensus` is final (version 1.2, 22 December 2026). The version line on the first page is not changed. No theorem, proof or number changed. `main.tex` md5 `c2f9f01f74cf39977e80fdd88578398a` (before: `77aa7385efa57c0fd7ce2f9cc1431353`), `main.pdf` md5 `e82336474fcf729fa7aec504ceed1703` (changes with every build), 22 pages as before.
+
 ## Version 1.2 (02:59 PT, 22 December 2026): the first proof of the conjecture is due to Z. He; the paper stays FINAL
 
 The conjecture of Amir, Nazarov and Peres was proved first by Z. He (preprint of 21 December 2026, unrefereed; proof read twice by this project), about one day before our independent proof (`paper/p-harmonic-relaxation-times`). Changed: the last sentence of the abstract; the last sentence of Section 1.3; the note at the end of Section 9 (who proved what; the bound with the diameter asked for by Gan, Peres and Zuo is false for every p > 2, by He); references [He] and [Ivb] in place of the sheet N218.

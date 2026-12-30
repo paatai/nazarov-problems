@@ -1,3 +1,7 @@
+Curated by Paata Ivanisvili
+
+**30 December 2026, 14:17 PT: the legend of the marks; the paper stays FINAL.** Section 1.7 said that the statements marked ‡ which were added in version 2 "await audit". Both paper audits checked all statements with this mark (`AUDIT_paper_1_v2.md`, S6, whose text is used here; `AUDIT_paper_2_v2.md`), and since then no new one was added. No theorem, proof or number changed. `main.tex` md5 `34828d1486fba249f0bc66c045eb642a` (before: `bb4fa51b662fc88aa182d8de4eae041a`), `main.pdf` md5 `517fa40d886fd0e51821746ca6914710` (changes with every build), 22 pages as before.
+
 ## Version 2.2, revision 1 (22 December 2026, 09:16 PT): range of a quoted theorem; no theorem changed. FINAL
 
 §1.2, "Boolean functions", quoted Theorem 1.10 of Durcik–Ivanisvili–Roos (‖∇f‖_p ≥ ‖f − 𝔼f‖_p for Boolean f and all p ≥ 1.00114). For p ≥ 5 this inequality is false (one point of Ω₂). The passage now states it for 1 ≤ p ≤ 2,

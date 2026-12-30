@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/bonnesen-klee-uniqueness
 
 ## Version 1, revision 1 (2026-12-09 08:42 PT, coordinator)
@@ -258,3 +260,5 @@ Reason: at the merge of its two paper audits the companion paper `paper/bonnesen
    - New: `\emph{A negative answer to Bonnesen's uniqueness question for maximal sections and projections}`
 
 md5: `main.tex` 7149d44e35441fc9b539800573f48d48, `main.pdf` b9eed533bc6773872cfd5f1a6f984bbd (before: 32bca46edada5e2fe81374f9f0c687d7, 12ccbcf0f34c919d8529a8ef19eaad00). 16 pages.
+
+**30 December 2026, 14:17 PT: the legend of the marks.** Section 1.5 said that the statements marked ‡ "await audit". Both paper audits checked all statements with this mark (audit 1, Section 2, with one correction, R5, which is in the text; audit 2, Section 5), and since then no new one was added. Only one sentence of Remark 6.2 is later: since 22 December 2026 it refers to Theorem 2 of the final paper `bonnesen-counterexample` ([BQ]); the new legend says so. Old: `Statements marked \newinpaper{} are new in this write-up and await audit;` New: `Statements marked \newinpaper{} are new in this write-up (they were checked by the audits of this paper; only the reference to \cite{BQ} in Remark~\ref{rem:onepoly} is later);` No other change. `main.tex` md5 `f6b35b4d17be63dbfabe73acbc3f551c` (before: `7149d44e35441fc9b539800573f48d48`), `main.pdf` md5 `898c0bf8d416081ff0c2c33bcf99c486` (changes with every build), 16 pages as before.

@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/bergman-angular-mass
 
+**30 December 2026, 14:17 PT: the legend of the marks.** Section 1.4 said that the statements marked ‡ "await audit". Both paper audits checked all statements with this mark (audit 1, Sections 3 to 5, S10 and the confirmation round; audit 2: "all checked"), and since then no new one was added. Old: `statements marked \newinpaper{} are new in this write-up and await audit;` New: `statements marked \newinpaper{} are new in this write-up (they were checked by the audits of this paper);` No other change. `main.tex` md5 `18933d755a8b7bc4f48489f9726b7d2f` (before: `9d58e6148cee8576c48f1d730feacb55`), `main.pdf` md5 `560da734a9b4e65ab394789a9799bcfe` (changes with every build), 12 pages as before.
+
 ## Version 1.3 (15:19 PT, 29 December 2026): dead link marked; the paper stays FINAL
 
 Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 20.
