@@ -1,0 +1,7 @@
+Lemma 4.1(a): max Phi t(t+a)/(ab) = -0.0872 (must be <= -0.05)
+Lemma 4.1(b): max Phi - P(a,t) + P(a,b) = 0.8291 (must be <= log 4 = 1.3863)
+Lemma 4.1(c): max Phi 2t^2/(ab) = 1.000000 (must be <= 1)
+(4.6), segments: max [Psi - Phi + chi eps s/(s+a)^2] = 3.08e-15 (must be <= 0 up to rounding)
+Lemma 4.3, Step 2: max Psi s/(c5 eps) = -4.0026 (must be <= -1 for segments)
+(7.5): max 4 t Psi/(c5 eps) = -16.0147 (must be <= -1)
+slack: max 0.9050 (must be <= 0.95)

@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+READY for checks, Tuesday 29 December 2026, 14:47 PT. Claims: Theorem 1, Theorem 1', Corollary 2, Theorem 3, Theorem 6, Theorem 4, Corollary 5 (polynomial growth for convex polygons, polygonal arcs, piecewise C^{1,1} curves with convex corners and uniformly perfect subsets of them; exp(C log^8 n) for every uniformly perfect K). Text: constructor_A.md md5 68dcd414f313483fe4bb28aafc45578a; statements: blind_statements_A.md md5 11e45ccb3faabb8f7eacb646219ddc6e.

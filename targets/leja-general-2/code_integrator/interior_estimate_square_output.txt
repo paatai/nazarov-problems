@@ -1,0 +1,6 @@
+rho 0.200 h/rho 0.10  max ratio C = 1.535  (t>=rho/2: 1.535)
+rho 0.200 h/rho 0.03  max ratio C = 1.639  (t>=rho/2: 1.639)
+rho 0.050 h/rho 0.10  max ratio C = 1.531  (t>=rho/2: 1.531)
+rho 0.050 h/rho 0.03  max ratio C = 1.646  (t>=rho/2: 1.646)
+rho 0.010 h/rho 0.10  max ratio C = 1.572  (t>=rho/2: 1.363)
+rho 0.010 h/rho 0.03  max ratio C = 1.647  (t>=rho/2: 1.647)

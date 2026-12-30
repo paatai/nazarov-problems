@@ -1,0 +1,22 @@
+triangle with an angle of 20 degrees
+small angle, side [0,1]      rho 0.1000  Harnack constant 0.284  min gain(rho+t)/h with restart 0.1557, without 0.1466
+small angle, side [0,1]      rho 0.0100  Harnack constant 0.266  min gain(rho+t)/h with restart 0.0576, without 0.0417
+small angle, side [0,1]      rho 0.0010  Harnack constant 0.265  min gain(rho+t)/h with restart 0.0304, without 0.0123
+angle at 1: 63.4 degrees
+vertex 1, side [0,1]         rho 0.1000  Harnack constant 0.322  min gain(rho+t)/h with restart 0.1470, without 0.1363
+vertex 1, side [0,1]         rho 0.0100  Harnack constant 0.304  min gain(rho+t)/h with restart 0.0524, without 0.0338
+vertex 1, side [0,1]         rho 0.0010  Harnack constant 0.303  min gain(rho+t)/h with restart 0.0291, without 0.0084
+bent segment, beta = 30
+corner, side [0,1]           rho 0.1000  Harnack constant 0.290  min gain(rho+t)/h with restart 0.1481, without 0.1382
+corner, side [0,1]           rho 0.0100  Harnack constant 0.274  min gain(rho+t)/h with restart 0.0546, without 0.0380
+corner, side [0,1]           rho 0.0010  Harnack constant 0.273  min gain(rho+t)/h with restart 0.0295, without 0.0108
+end point 1                  rho 0.1000  Harnack constant 0.289  min gain(rho+t)/h with restart 0.2222, without 0.2112
+end point 1                  rho 0.0100  Harnack constant 0.419  min gain(rho+t)/h with restart 0.0961, without 0.0703
+end point 1                  rho 0.0010  Harnack constant 0.470  min gain(rho+t)/h with restart 0.0547, without 0.0223
+bent segment, beta = 150
+corner, side [0,1]           rho 0.1000  Harnack constant 0.435  min gain(rho+t)/h with restart 0.1212, without 0.1009
+corner, side [0,1]           rho 0.0100  Harnack constant 0.428  min gain(rho+t)/h with restart 0.0377, without 0.0114
+corner, side [0,1]           rho 0.0010  Harnack constant 0.427  min gain(rho+t)/h with restart 0.0261, without 0.0014
+end point 1                  rho 0.1000  Harnack constant 0.405  min gain(rho+t)/h with restart 0.2452, without 0.2291
+end point 1                  rho 0.0100  Harnack constant 0.449  min gain(rho+t)/h with restart 0.0985, without 0.0709
+end point 1                  rho 0.0010  Harnack constant 0.481  min gain(rho+t)/h with restart 0.0554, without 0.0224

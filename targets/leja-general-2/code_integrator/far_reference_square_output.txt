@@ -1,0 +1,15 @@
+rho 0.2000 h/rho 0.20  g(z0) 0.3954  Harnack constant 0.350  min lam>0: True  min gain(rho+t)/h with restart 0.1518, without 0.1400
+rho 0.2000 h/rho 0.05  g(z0) 0.3954  Harnack constant 0.353  min lam>0: True  min gain(rho+t)/h with restart 0.1523, without 0.1404
+rho 0.2000 h/rho 0.02  g(z0) 0.3954  Harnack constant 0.354  min lam>0: True  min gain(rho+t)/h with restart 0.1523, without 0.1405
+rho 0.0500 h/rho 0.20  g(z0) 0.1589  Harnack constant 0.333  min lam>0: True  min gain(rho+t)/h with restart 0.0716, without 0.0533
+rho 0.0500 h/rho 0.05  g(z0) 0.1589  Harnack constant 0.336  min lam>0: True  min gain(rho+t)/h with restart 0.0719, without 0.0535
+rho 0.0500 h/rho 0.02  g(z0) 0.1589  Harnack constant 0.336  min lam>0: True  min gain(rho+t)/h with restart 0.0720, without 0.0535
+rho 0.0100 h/rho 0.20  g(z0) 0.0544  Harnack constant 0.330  min lam>0: True  min gain(rho+t)/h with restart 0.0394, without 0.0181
+rho 0.0100 h/rho 0.05  g(z0) 0.0544  Harnack constant 0.334  min lam>0: True  min gain(rho+t)/h with restart 0.0397, without 0.0182
+rho 0.0100 h/rho 0.02  g(z0) 0.0544  Harnack constant 0.334  min lam>0: True  min gain(rho+t)/h with restart 0.0397, without 0.0182
+rho 0.0020 h/rho 0.20  g(z0) 0.0186  Harnack constant 0.330  min lam>0: True  min gain(rho+t)/h with restart 0.0285, without 0.0062
+rho 0.0020 h/rho 0.05  g(z0) 0.0186  Harnack constant 0.333  min lam>0: True  min gain(rho+t)/h with restart 0.0288, without 0.0062
+rho 0.0020 h/rho 0.02  g(z0) 0.0186  Harnack constant 0.333  min lam>0: True  min gain(rho+t)/h with restart 0.0288, without 0.0062
+rho 0.0004 h/rho 0.20  g(z0) 0.0064  Harnack constant 0.330  min lam>0: True  min gain(rho+t)/h with restart 0.0248, without 0.0021
+rho 0.0004 h/rho 0.05  g(z0) 0.0064  Harnack constant 0.333  min lam>0: True  min gain(rho+t)/h with restart 0.0251, without 0.0021
+rho 0.0004 h/rho 0.02  g(z0) 0.0064  Harnack constant 0.333  min lam>0: True  min gain(rho+t)/h with restart 0.0251, without 0.0021
