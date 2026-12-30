@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # INTEGRATION: target `small-exceptional-sets` (problem N234; 29 December 2026, 17:56 PT)
 
+Note, 29 December 2026: the paper is final. The sentences on the best order of B in Sections 2 and 3, and points 1 to 3 of Section 7, are superseded; see `paper/small-exceptional-sets/CHANGES_merge.md`.
+
 Contents: 1. state of the checks; 2. entry for `problems.yaml`; 3. lines for `catalog/openness/*`; 4. notes for other sheets and for the older papers; 5. lines for the project lists; 6. files; 7. points for the coordinator; 8. the new sheet text, every changed place as a LaTeX block.
 
 ## 1. State of the checks
