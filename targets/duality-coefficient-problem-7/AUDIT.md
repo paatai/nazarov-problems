@@ -67,4 +67,4 @@ The file `constructor_A.md` was not changed. The corrections are built into the 
 
 ## Status of N141 and N142
 
-Both stay **partial**. Nothing here answers the question of either sheet: A and H1 to H3 are classes, B and C lose (a power ≤ 1 of) a logarithm, D is a sufficient condition for N142. On the sheets: N141, items (xiii) to (xvii)(a) and (xviii); N142, items (xi) and (xii). Paper: `paper/coefficient-problem-martingales` (draft; Theorems 1 to 11). The texts for the records of both problems are in `targets/duality-coefficient-problem-8/INTEGRATION.md`.
+Both stay **partial**. Nothing here answers the question of either sheet: A and H1 to H3 are classes, B and C lose (a power ≤ 1 of) a logarithm, D is a sufficient condition for N142. On the sheets: N141, items (xiii) to (xvii)(a) and (xviii); N142, items (xi) and (xii). Paper: `paper/coefficient-problem-martingales` (final, version 1.1; Theorems 1 to 11). The texts for the records of both problems are in `targets/duality-coefficient-problem-8/INTEGRATION.md`.

@@ -17,7 +17,7 @@ Version 2.1, 29 December 2026, 18:08 PT. Problems N141 and N142; both stay open,
 
 The audits of version 2.1 concern Section 8, the abstract and the new sentences of the introduction. The other parts passed two paper audits in version 2 (`AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2.md`). There are no programs for version 2.1: the proof of Proposition 8.1 was checked by hand by both auditors.
 
-**Dated note (30 December 2026, 01:20 PT).** At the end of Section 1.6 there is a note on the companion papers `coefficient-problem-reduction` and `coefficient-problem-martingales`. The four theorems that it quotes passed a hostile audit and a blind reconstruction; the first paper is final (version 1.1), the second one is a draft. **The new sentences were not read by the paper auditors.** No theorem, proof or number of a statement changed. Exact text: `REVISIONS.md`.
+**Dated note (30 December 2026, 01:20 PT).** At the end of Section 1.6 there is a note on the companion papers `coefficient-problem-reduction` and `coefficient-problem-martingales`. The four theorems that it quotes passed a hostile audit and a blind reconstruction; both papers are final (version 1.1 each). **The new sentences were not read by the paper auditors.** No theorem, proof or number of a statement changed. Exact text: `REVISIONS.md`.
 
 Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, warnings, undefined references, overfull or underfull boxes.
 
