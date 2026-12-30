@@ -18,3 +18,35 @@ No theorem, proof or number changed (all labels, theorem environments and refere
 Not in the paper, on purpose: the small repair in Wang's proof (an estimate of Donnelly and Fefferman, Proposition 5.11, is used there for more general cubes than printed; see Section 4 of `deep_check_N227_B.md`), and the second proof of this project by a different method (`targets/positivity-volume-analytic/blind_reconstruction_A.md`; idea on the sheet N227).
 
 md5: `main.tex` 8707491b9981c0f8728263f316f63218, `main.pdf` 75b865f27196f6a55309f22d810ad5cd (17 pages). Version 1: `main.tex` 4c8b8b1e84ad0a6f42a653bd05bd97d3, `main.pdf` 0520549dabf0e2fa9d4ee70a0f5202c1. Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.2 (19:40 PT, 29 December 2026): smooth metrics; the paper stays FINAL
+
+1. `main.tex`, line 41 (version line; changed)
+   - Old:
+```
+\date{Version 1.1, 22 December 2026}
+```
+   - New:
+```
+\date{Version 1.2, 29 December 2026}
+```
+2. `main.tex`, line 47 (abstract, last sentence; changed)
+   - Old:
+```
+For metrics that are smooth but not real-analytic the problem remains open, as far as we know.
+```
+   - New:
+```
+For metrics that are smooth but not real-analytic no bound by a power of $\log\lambda$ holds in general, by a later companion paper; see the note in Section~1.5.
+```
+3. `main.tex`, line 157 (Section 1.5, paragraph "Smooth metrics"; inserted)
+```
+(Note added on 29 December 2026: for smooth metrics no bound by a power of $\log\lambda$ holds in general. For every $n\ge3$ every neighbourhood of the round metric on $\Sn^n$ in the $C^\infty$ topology contains a smooth metric with eigenfunctions $f_j$, $\lambda_j\to\infty$, and balls of radius comparable to $\lambda_j^{-1/2}$, centred at zeros of $f_j$, of which $\{f_j>0\}$ fills at most the fraction $\lambda_j^{-c}$, where $c=c(n)>0$ \cite[Theorem~1.1]{Iv2}. For all smooth metrics the exponent of \cite{Ma} can be improved to $\frac{n-2}4$, up to a power of $\log\lambda$; this is announced in \cite[Section~1.3]{Iv2}. The optimal exponent is open.)
+```
+4. `main.tex`, line 754 (bibliography; inserted)
+```
+\bibitem{Iv2}
+Curated by Paata Ivanisvili, \emph{Power-law local asymmetry of {L}aplace eigenfunctions on smooth manifolds of dimension at least three}, companion preprint, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `b2b7146f054dd8dd4091e5a60014a11d`, `main.pdf` md5 `980de2c3d5d0da68797427a14c4cb469`, 17 pages.

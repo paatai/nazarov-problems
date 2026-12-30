@@ -4,14 +4,16 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)** — 21 December 2026, 17:26 PT. Version 1.1 of 22 December 2026, 02:57 PT: only the statements on priority changed (`REVISIONS.md`); not read by the paper auditors.
 
+**Version 1.2 (19:40 PT, 29 December 2026): smooth metrics.** The abstract said in its last sentence that for metrics that are smooth but not real-analytic the problem remains open; it now says that no bound by a power of log λ holds in general, by a later companion paper: `paper/positivity-volume-smooth`, Theorem 1.1 (draft, paper audit pending; problem N084, `targets/positivity-volume-smooth/AUDIT.md`). A dated note in Section 1.5, paragraph "Smooth metrics", gives the statement and says that the optimal exponent is open. New reference [Iv2] (later numbers of the bibliography moved by one). No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `b2b7146f054dd8dd4091e5a60014a11d`, `main.pdf` md5 `980de2c3d5d0da68797427a14c4cb469`, 17 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes. The text before: `main.tex` md5 `8707491b9981c0f8728263f316f63218`, `main.pdf` md5 `75b865f27196f6a55309f22d810ad5cd`.
+
 - Title: "The sharp local asymmetry bound for Laplace eigenfunctions on real-analytic manifolds of dimension at least three". 17 pages, `amsart`.
 - Target: `targets/positivity-volume-analytic` (problems N084 and N227). The checks of the results were not finished when the writing began. The results have since
   passed the hostile audit and the blind reconstruction (`AUDIT.md` of the target, coordinator's verdict 16:12 PT: VERIFIED) and are recorded on the sheets N084 (partial) and N227 (solved). Since 22 December 2026 N227 and part (a) of N084 are recorded as solved in the literature (Z. Wang).
 
 | File | md5 |
 |---|---|
-| `main.tex` (786 lines) | 8707491b9981c0f8728263f316f63218 |
-| `main.pdf` (17 pages) | 75b865f27196f6a55309f22d810ad5cd |
+| `main.tex` | b2b7146f054dd8dd4091e5a60014a11d (version 1.1: 8707491b9981c0f8728263f316f63218) |
+| `main.pdf` (17 pages) | 980de2c3d5d0da68797427a14c4cb469 (version 1.1: 75b865f27196f6a55309f22d810ad5cd) |
 
 - Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no errors, no warnings, no undefined references, no overfull or underfull
   boxes. No auxiliary files here. No code folder of the paper: it contains no computation.

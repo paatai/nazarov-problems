@@ -39,3 +39,26 @@ Curated by Paata Ivanisvili, \emph{The positivity set of a harmonic polynomial i
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` 88e95a2c2febe8351644252d0f6c3d37, `main.pdf` 7abfab07cca73e6073660c627562ae77. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.3 (19:40 PT, 29 December 2026): smooth metrics in higher dimensions; the paper stays FINAL
+
+1. `main.tex`, line 46 (version line; changed)
+   - Old:
+```
+\date{Version 1.2, 22 December 2026}
+```
+   - New:
+```
+\date{Version 1.3, 29 December 2026}
+```
+2. `main.tex`, line 187 (Section 1.7, paragraph "Higher dimensions"; inserted)
+```
+(Note added on 29 December 2026: for smooth metrics the answer is not logarithmic. For every $n\ge3$ there are smooth metrics on the $n$-dimensional sphere, eigenfunctions with $\lambda\to\infty$ and balls of radius comparable to $\lambda^{-1/2}$ centred at their zeros for which the ratio is at most $\lambda^{-c}$, where $c=c(n)>0$ \cite[Theorem~1.1]{Iv3}. The optimal power of $\lambda$ is open.)
+```
+3. `main.tex`, line 995 (bibliography; inserted)
+```
+\bibitem[Iv3]{Iv3}
+Curated by Paata Ivanisvili, \emph{Power-law local asymmetry of {L}aplace eigenfunctions on smooth manifolds of dimension at least three}, companion preprint, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `6e10d01449ca4da05e6661bdfa8aeb43`, `main.pdf` md5 `423a218cd32f2fbe88246cf3f7bb4fc0`, 22 pages.

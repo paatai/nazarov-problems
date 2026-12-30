@@ -1,5 +1,12 @@
 Curated by Paata Ivanisvili
 
+## Version 1.3 (19:40 PT, 29 December 2026): smooth metrics in higher dimensions; the paper stays FINAL
+
+A dated note in Section 1.7, paragraph "Higher dimensions": for smooth metrics and n ≥ 3 the answer is not logarithmic (`paper/positivity-volume-smooth`, Theorem 1.1 (draft, paper audit pending; problem N084, `targets/positivity-volume-smooth/AUDIT.md`)); the optimal power of λ is open. New reference [Iv3]. The theorems of this paper concern surfaces and are not affected.
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `6e10d01449ca4da05e6661bdfa8aeb43`, `main.pdf` md5 `423a218cd32f2fbe88246cf3f7bb4fc0`, 22 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+The text before: `main.tex` md5 `88e95a2c2febe8351644252d0f6c3d37`, `main.pdf` md5 `7abfab07cca73e6073660c627562ae77`. The record of that text follows.
+
 ## Version 1.2 (04:17 PT, 22 December 2026): the preprint of Wang has been read; the paper stays FINAL
 
 One sentence in Section 1.7 ("Higher dimensions") attributed the bound for harmonic functions to an unrefereed preprint as a claim. It now names the author of the result and says that the proofs have been read. New: the version line and one entry of the bibliography ([N227]).
