@@ -2,16 +2,37 @@ Curated by Paata Ivanisvili
 
 # STATUS: `paper/ad-regular-zbar-rigidity/` (problem N053, second paper)
 
-Status: DRAFT, paper audit pending
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-**Version 0.9 (draft)**, 29 December 2026, 22:55 PT. "Uniform rectifiability and the kernel z̄/z²". 32 pages, 24 references, 3 figures (TikZ), `amsart`. Target: `targets/ad-regular-zbar-4/` (record of the checks: `AUDIT.md` there).
+**Version 1.0**, 29 December 2026, 23:47 PT (audited: version 0.9, 29 December 2026, 22:55 PT). "Uniform rectifiability and the kernel z̄/z²". 32 pages, 24 references, 3 figures (TikZ), `amsart`. Target: `targets/ad-regular-zbar-4/` (record of the earlier checks: `AUDIT.md` there).
 
 | File | md5 |
 |---|---|
-| `main.tex` | 353c3a8be2f068a6774946d8cd5373af |
-| `main.pdf` (contains a time stamp, changes with every build) | 4792a91488b962fdfdcd138aa23de15b |
+| `main.tex` | b3b0449118ae28c66922324b9f4b77d7 (version 0.9: 353c3a8be2f068a6774946d8cd5373af) |
+| `main.pdf` (contains a time stamp, changes with every build) | c56ef2226ae74c282be3bda011e1e542 |
+| `AUDIT_paper_1.md` (programs in `code_audit1/`) | 111d5e7d410dfa8c1c933c54b99ee4f2 |
+| `AUDIT_paper_2.md` | d6bc30b72e3841b87c322934629201e8 |
 
-Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no undefined references, no overfull boxes; auxiliary files removed.
+Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no undefined references, no overfull boxes; auxiliary files removed. All numbers of theorems, lemmas and equations are those of version 0.9.
+
+## Paper audits and fixes
+
+Both auditors read version 0.9 completely and derived every statement again, independently of each other: no fatal and no major problem. The differences between the versions are in `code_audit1/merged_fixes.diff`.
+
+| Fix | Report | Place |
+|---|---|---|
+| "AD-regular" excludes a point mass: the support has more than one point | audit 1, issue 1 (minor) | Section 1.1, before (1.1) |
+| t₁ ∈ (0,1] | audit 1, issue 2 (cosmetic) | Lemma 9.1 |
+| Why ∂ₓu = ∂ₓC = 0 between two lines (translation invariance alone gives only constants) | audit 1, issue 3 = audit 2, issue 1 (minor) | Section 9.7, Step 5; text of audit 1 with one reason more. Audit 2 has another proof: there are only finitely many lines, and C and u are constant on every component |
+| From (10.16) to the T(1) theorem: BMO, smooth truncations; μ is comparable with length | audit 1, issue 4 (minor); audit 2, optional 1 | Section 10.7, Step 2 |
+| The letter ψ had two meanings: now φ₁ in Claim 1 | audit 2, issue 2 (cosmetic) | Section 10.6, Claim 1 |
+| Sheet N053: "T_μ(1) bounded off the support" implies boundedness on L²(μ), but is not equivalent to it for a fixed measure | audit 1, issue 5 (minor) | `problems/N053-…/problem.tex`, Precise restatement and Problem |
+
+Optional items that are applied, because both readings support them: only finitely many chords meet B(0,r), since their densities are at least 1/|N| (Section 9.7, Step 4; audit 1, optional 2; the same estimate is in issue 1 of audit 2); Remark 4.13 of Hytönen and Kairema for (D3) (Section 9.2; both reports); Corollary 2 of Chunaev, Mateu and Tolsa for the range of t (Section 1.3; audit 2, optional 4; audit 1 opened the source too); in Section 11, item 5, M should not depend on C₀, and a partial answer for given C₀ (audit 2, optional 3; the merger checked the proof: rescaling, bounds for γ_m as in the proof of Theorem 1.4, Lemma 2.3, Corollary 1.7).
+
+Not applied (optional): another letter for κ = 1/(32n) in Section 9 (audit 1, optional 1); a remark that the converse of the condition in Corollary 1.2 fails (audit 1, optional 3; it is on the sheet); the theorem of Mattila, Melnikov and Verdera through the curvature, without the T(1) theorem (audit 1, optional 5); the number of the chapter in the book of Christ (audit 2, optional 1; neither auditor opened the book).
+
+After the merge all changed places were read again in the compiled PDF.
 
 ## What the paper proves
 
@@ -46,18 +67,10 @@ Theorems F and G are *not* in `paper/ad-regular-zbar-kernel`; that paper contain
 
 Besicovitch's projection theorem; Radó's theorem; continua of finite length contain rectifiable arcs, boundary bumping; Hausdorff limits, Arzelà–Ascoli, Vitali; Watson's lemma, Phragmén–Lindelöf, the characteristic of Nevanlinna; dyadic cubes of Hytönen and Kairema; the inequality of Azuma and Hoeffding; Melnikov's identity; the T(1) theorem on spaces of homogeneous type; the theorem of Mattila, Melnikov and Verdera; for the easy implication the theorem of David.
 
-## Points that a paper auditor should attack
+## Checks
 
-1. Lemma 5.2 and Lemma 6.1: ω̃ jumps only at lines through points of 𝒵; Y is compact and ω̃ is locally constant on Y, also at points of E.
-2. Lemma 6.2: the orientation, and Lemma 6.3: the same numbering of windows and valley lines for all points ζ_j.
-3. Proposition 7.1: every term with n ≠ 0 is negative. The order of the choices in Section 5.1.
-4. Lemma 8.1 (measurability, injectivity) and Lemma 8.2 (see D1). The half turn from (8.2) to (8.4).
-5. Section 9: Lemma 9.3 (Azuma), estimate (9.8) with the exponent 3/4, the analytic continuation in τ in Proposition 9.5, and D4.
-6. Section 10: Lemma 10.2 (induction with the logarithmic weights), Lemma 10.4, Lemma 10.7, Claims 1 and 2 in the proof of Lemma 10.9, the counting in Proposition 10.12, and D5.
-7. The comparison with the literature in Section 1.3, in particular the ranges of the parameter t.
-
-## Checks so far
-
-- The integrator read the proof of Theorem 1.6 and derived each step again, before the reports of the four readers were opened; no gap. Sections 9 and 10 were checked line by line while they were written out; no gap. The formula for p_K in Lemma 10.5 was tested numerically (20,000 random triples, error 1e-15).
-- Checks of the source text of Theorem 1.6: two hostile audits (VALID, no fix required) and one complete blind reconstruction (PROVED at level 2, with several own proofs); a second blind reconstruction was still running. Details: `targets/ad-regular-zbar-4/AUDIT.md`. All remarks of the auditors are carried out in the paper.
-- No paper audit yet.
+- The integrator read the proof of Theorem 1.6 and derived each step again, before the reports of the four readers were opened; no gap. Sections 9 and 10 were checked line by line while they were written out; no gap.
+- Checks of the source text of Theorem 1.6: two hostile audits (VALID, no fix required) and two blind reconstructions (PROVED at level 2). Details: `targets/ad-regular-zbar-4/AUDIT.md`. All remarks of the auditors are carried out in the paper.
+- Two independent paper audits of version 0.9, 29 December 2026 (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`): ACCEPT WITH FIXES. Not opened by the auditors, compared from memory only: the books, Huovinen's papers, Mattila–Melnikov–Verdera, David–Journé, David 1984, Melnikov.
+- Numerical tests (audit 1, `code_audit1/`): the formula for p_K in Lemma 10.5 on 20,000 random triples; the partial fractions (10.2); three lines at 60°; the main term of Lemma 6.3 and the signs of the integers of Lemma 6.2 on 12 random atomic measures.
+- All checks were made by automated readers, not by human referees.

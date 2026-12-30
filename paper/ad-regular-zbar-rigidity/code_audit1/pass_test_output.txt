@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+M0=5.316  next separating pass -3.337  highest other pass 7.594  ratio at r=15: 1.009+0.010i  at r=45: 1.003+0.003i
+M0=3.333  next separating pass -0.205  highest other pass 5.211  ratio at r=15: 1.019-0.011i  at r=45: 1.006-0.003i
+M0=1.985  next separating pass 0.556  highest other pass 4.410  ratio at r=15: 1.007-0.001i  at r=45: 1.002-0.000i
+M0=2.348  next separating pass 1.269  highest other pass 3.581  ratio at r=15: 0.980-0.002i  at r=45: 0.993-0.001i
+M0=4.536  next separating pass 2.276  highest other pass 5.935  ratio at r=15: 1.015-0.004i  at r=45: 1.005-0.001i
+M0=0.309  next separating pass 0.078  highest other pass 38.257  ratio at r=15: 1.027-0.086i  at r=45: 1.004-0.019i
+M0=5.115  next separating pass 1.080  highest other pass 5.319  ratio at r=15: 1.012+0.007i  at r=45: 1.004+0.002i
+M0=4.160  next separating pass -0.248  highest other pass 4.191  ratio at r=15: 1.012+0.012i  at r=45: 1.004+0.004i
+M0=2.023  next separating pass 1.957  highest other pass 7.104  ratio at r=15: 0.612+0.805i  at r=45: 1.049+0.113i
+M0=4.156  next separating pass -3.251  highest other pass 7.927  ratio at r=15: 1.015+0.008i  at r=45: 1.005+0.002i
+M0=2.746  next separating pass 2.652  highest other pass 2.865  ratio at r=15: 1.311+0.596i  at r=45: 0.975-0.024i
+M0=4.532  next separating pass 2.219  highest other pass 4.957  ratio at r=15: 1.050+0.050i  at r=45: 1.024+0.012i
+configurations 12 tried 15

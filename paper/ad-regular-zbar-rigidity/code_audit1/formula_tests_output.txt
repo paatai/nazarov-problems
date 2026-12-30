@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+p_K formula error 1.7e-09, min p_K/c^2 = -1.9998 (>= -2), min for angle >= 3pi/4: 3.1765 (>= 3)
+partial fractions (10.2) error 8.8e-15
+ray 0.00: u_+ + u_- = 7.7e-16
+ray 1.05: u_+ + u_- = 1.5e-15
+ray 2.09: u_+ + u_- = 7.7e-16
+ray 3.14: u_+ + u_- = 7.7e-16
