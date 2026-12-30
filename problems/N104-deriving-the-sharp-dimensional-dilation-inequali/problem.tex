@@ -13,6 +13,8 @@
 \hypersetup{pdfauthor={Curated by Paata Ivanisvili}}
 \usepackage{xcolor}
 \newtheorem{theorem}{Theorem}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
@@ -36,11 +38,21 @@ Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. J. Math. Sci
 826--839, DOI 10.1007/s10958-008-9100-9; no arXiv version. Location: \S1 (Introduction), pp.~54--55 of the Zapiski
 version, the sentence after (1.3) \cite{BN07}.\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial. For every operation $A\mapsto A^\flat$ that has the formal properties of $A\mapsto A_\delta$
-(monotonicity, compatibility with affine maps) and one further property of $A\mapsto A_\delta$, on the prolongation of intervals, the dimension-free inequality implies the sharp one, with the exponent $1/n$ in
-every dimension $n$ (Theorem~\ref{t:impl}). The dimension-free inequality is needed only for intervals, none of the assumptions can be dropped, and the proof does not quote (1.3); it uses localization.
-For $A\mapsto A_\delta$ itself both inequalities are theorems, and for $n\ge2$ our proof is then the known proof of (1.3) by localization, in which (1.1) plays no role. For this operation a passage from (1.1)
-to (1.3) by a change of scale, as for the Brunn--Minkowski inequality, is known only for $n=1$. For $n\ge2$ it remains open; see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partially solved: for $n=1$ the answer is yes; for $n\ge2$ it is no for a precise class of derivations, and derivations outside of this class are not excluded.
+Both inequalities are theorems, so the question is about a method.
+
+\smallskip\noindent
+\emph{For $n=1$} a change of scale leads from (1.1) to (1.3).
+
+\smallskip\noindent
+\emph{For $n\ge2$} we take a sector $K$ of a ball and a smaller sector $C$, and we ask for derivations of (1.3) for all $A$ with $C\subset A_\delta$; since (1.3) is claimed for all sets, one such pair is enough. We allow applications of (1.1), or of its form (1.2)
+for log-concave measures, to other convex sets and measures in any dimension, to preimages of $A$ under affine maps, with sets added outside of $K$, and with other values of $\delta$; the definition of $A_\delta$ may be used to find points of the new cores. Finitely many such applications are never enough, even
+if several affine copies of $A$ are used in one application (Theorem~B). This contains the step that works for the Brunn--Minkowski inequality: one application to other bodies. Infinitely many applications with one copy of $A$ are enough only if, on a given ball, some of them look like measures
+near a segment, or if values of $\delta$ close to $0$ are used and a part of the outside of $K$ is left out (Theorem~A(b)). Applications to segments are enough (Theorem~A(a)); this is in essence the known proof by localization.
+
+\smallskip\noindent
+\emph{What is not covered:} cores that are chosen after $A$ (one set of core points has to serve for all $A$ with $C\subset A_\delta$; for cores that depend on $A$ the method fails), sets that are built from $A$ in another way (for example unions of preimages, or preimages under maps that are not affine),
+and infinite families of applications with several copies of $A$. The full list is in Section~\ref{sec:prog}. Earlier results on this sheet: the formal properties of $A\mapsto A_\delta$ alone do not suffice (Theorem~\ref{t:sharp}), and one further property suffices for a whole class of operations (Theorem~\ref{t:impl}).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -110,19 +122,75 @@ Riemannian manifolds with non-negative weighted Ricci curvature; Tsuji \cite{Tsu
 inequalities to lower curvature bounds $\mathrm{Ric}_N\ge K$, and Tsuji \cite{Tsu24} studies analytic aspects of the
 dilation inequality for symmetric convex sets. None of these papers discusses deriving (1.3) from (1.1).
 \item \textbf{Why UNCLEAR.} The question is methodological. For the one operation $A\mapsto A_\delta$ it has no definite yes/no content, because both inequalities are
-proved; Theorem~\ref{t:impl} is one precise version of it. No later paper that we found discusses such a derivation: the titles of the works citing
+proved; Theorems~A and~B and Theorem~\ref{t:impl} are precise versions of it. No later paper that we found discusses such a derivation: the titles of the works citing
 \cite{BN07} and \cite{Fra09} (about 20 and 34, last search in December 2026) were scanned, and \cite{Tsu21,Tsu24} were read.
 \item \textbf{Most recent confirmation of openness:} none found; nobody has restated the question.
 \end{itemize}
 
 \section{Our progress}\label{sec:prog}
-verified (passed hostile audit and blind reconstruction) --- partial result. Theorems~\ref{t:pairs} and \ref{t:sharp} are an obstruction in every dimension. Theorem~\ref{t:ext}
-gives a sufficient property, and Theorem~\ref{t:impl} is the implication from (1.1) to (1.3) for all operations with this property. For $A\mapsto A_\delta$ and $n=1$ there is a derivation by a change of scale;
-for $n\ge2$ such a derivation remains open. Results on special classes of derivations follow at the end.
+verified (passed hostile audit and blind reconstruction). Theorems~A and~B are the main results: for $n\ge2$ applications of (1.1) and (1.2) to other bodies and measures do not give (1.3), unless they look like segments. For $n=1$ there is a derivation by a change of scale.
+Theorems~\ref{t:pairs} and \ref{t:sharp} are an obstruction for arguments that use only formal properties of the core, Theorem~\ref{t:ext} gives a sufficient property, and Theorem~\ref{t:impl} is the implication from (1.1) to (1.3) for all operations with this property. Results on special classes of derivations follow at the end.
 
 \medskip
 Fix $\delta\in(0,1)$. We call $A_\delta$ the \emph{core} of $A$ in $K$, and we write (LC) for the inequality $\nu(A)\ge\nu(A_\delta)^\delta$ for all log-concave probability measures
 $\nu$ on open convex sets $K$, in all dimensions. Volume is one of these measures, so (LC) contains (1.1).
+
+\subsection*{Other bodies do not help: \texorpdfstring{$n\ge2$}{n>=2}}
+\emph{The pair.} Let $n\ge1$, $0<s<1$, $u=1-\delta+\delta s$, $0<\theta_0<\pi/2$, and
+\begin{gather*}
+K=\{x\in\R^n:|x|\le1,\ x_1\ge|x|\cos\theta_0\},\qquad C=\{x\in K:|x|\le s\},\\
+A_0=\{x\in K:|x|<u\},\qquad B_0=K\setminus A_0 .
+\end{gather*}
+Let $\mathcal A$ be the family of all Borel sets $A$ with $C\subset A\subset K$ and $|[x,y]\setminus A|\le\delta|x-y|$ for all $x\in C$, $y\in K$. This means $C\subset A_\delta$. The norm is convex, so $A_0\in\mathcal A$. For this pair (1.3) says
+\begin{equation}\label{e:goal}
+|K\setminus A|\le|B_0|\qquad\text{for all }A\in\mathcal A,
+\end{equation}
+and this is sharp.
+
+\emph{Applications of the dimension-free inequality.} An \emph{instance} consists of an open convex set $K'\subset\R^N$ (any $N\ge1$) with a log-concave probability measure $\mu'$; an affine map $P:\R^N\to\R^n$; a Borel set $D'\subset K'$ that does not meet $P^{-1}(K\setminus C)$ (added points);
+a number $\delta'\in(0,1)$; and a Borel set $C'\subset K'$ that lies in the core, with the parameter $\delta'$, of $A'=(K'\cap P^{-1}(A))\cup D'$ for \emph{every} $A\in\mathcal A$. Let $\nu=P_*\mu'$, $M'=K'\setminus(P^{-1}(K)\cup D')$ and $\beta=1-\mu'(C')^{\delta'}-\mu'(M')$. Then (1.2) for $\mu'$, $A'$, $\delta'$ says
+\begin{equation}\label{e:inst}
+\nu(K\setminus A)\le\beta\qquad\text{for all }A\in\mathcal A .
+\end{equation}
+The instance is \emph{full} if $M'=\emptyset$, i.e.\ if everything outside of $K$ is added. Let $T$ be a closed ball in $\Omega=\{x\in\operatorname{int}K:s<|x|<u\}$. An instance is \emph{$w$-degenerate on $T$} if $\nu(T\setminus L^w)<w\,\nu(T)$ for some line $L$ with the open $w$-neighbourhood $L^w$,
+or if it is not full and $\delta'<w$.
+
+\begin{theoremA}
+\textup{(a)} The instances with $N=1$, $K'=(-R,1)$, uniform $\mu'$, $P(t)=t\omega$ \textup{(}$|\omega|=1$, $\omega\in K$\textup{)}, $\delta'=\delta$, $D'=C'=(-R,s]$ give \eqref{e:goal} as $R\to\infty$. \textup{(b)} Let $n\ge2$. For every $w>0$ there is $\varepsilon>0$ such that for every $x\in T$ the set
+$A_1=A_0\setminus(T\cap B(x,\varepsilon))$ satisfies $\nu(K\setminus A_1)\le\beta$ for \emph{all} instances that are not $w$-degenerate on $T$. But $|K\setminus A_1|>|B_0|$.
+\end{theoremA}
+So these instances do not even exclude the set $A_1$, however many of them one uses and however one combines them. In (a) the conclusion of (1.1) is $|\{t\in(0,1):t\omega\notin A\}|\le\delta(1-s)$. This is the definition of $\mathcal A$ for $x=s\omega$, $y=\omega$; the exponent $1/n$ comes from the integration over $\omega$.
+
+\emph{Several copies of $A$.} Let now $P_1,\dots,P_m:\R^N\to\R^n$ be affine and $M'\subset K'$ relatively closed. For $B\subset K$ let $Q(B)=M'\cup\bigcup_j(K'\cap P_j^{-1}(B))$, let $A'=K'\setminus Q(K\setminus A)$, and let $C'$ lie in the core of $A'$, with the parameter $\delta'$, for every $A\in\mathcal A$. Then (1.2) says
+$\mu'(Q(K\setminus A))\le\beta^\circ=1-\mu'(C')^{\delta'}$ for all $A\in\mathcal A$.
+\begin{theoremB}
+Let $n\ge2$. For every finite family of such applications \textup{(}any $N$, $m$, $\mu'$, $\delta'$\textup{)} and almost every $x\in\Omega$ there is $\varepsilon>0$ such that $A_1=A_0\setminus B(x,\varepsilon)$ satisfies $\mu'(Q(K\setminus A_1))\le\beta^\circ$ for all members of the family. But $|K\setminus A_1|>|B_0|$.
+\end{theoremB}
+The same holds for finite families of instances \eqref{e:inst}, and if a fixed closed set is added to $A'$, also over $K\setminus C$. For $n=1$ Theorem~B is false: $K'=(-\infty,1)$, $\mu'=e^{t-1}dt$, $D'=C'=(-\infty,s]$, $\delta'=\delta$ is one instance with $\nu(B_0)=\beta$, and $\nu$ has a positive density.
+
+\smallskip\noindent\emph{Outline of the proofs.} \emph{Test sets.} For $x\in\Omega$ let $\hat x=ux/|x|$. For $\rho>0$ there is $\varepsilon>0$ such that the complement of $(B_0\setminus B(\hat x,\rho))\cup B(x,\varepsilon)$ still belongs to $\mathcal A$ (compactness; equality in the triangle inequality occurs only on rays from $0$).
+
+\smallskip\noindent\emph{Theorem~A(b).} It is enough to find $\eta>0$ with $\beta\ge\nu(B_0)+\eta\,\nu(T)$ for all instances that are not $w$-degenerate: by Borell's theorem \cite{Bor75} the normalized measure $\nu$ on $T$ cannot concentrate at a point, so $\nu(T\cap B(x,\varepsilon))\le\eta\,\nu(T)$ for small $\varepsilon$. Suppose that the gap $\beta-\nu(B_0)$ is small
+compared with $\nu(T)$.
+
+(i)~\emph{$\delta'$ bounded from below.} Decompose $\mu'$ into needles with the same share of $C'$ \cite{KLS95,Kla17}. A needle on a line that misses $0$ does not see the removed part of the test set, so its mass on $T$ is bounded by a multiple of its gap. On the other needles let $\varphi$ be the density. On an interval without points of $C'$ and of the complement of $A'_0$ we replace $\varphi$ by
+the exponential function with the same boundary values, normalize, and apply (1.2) again. This gives $\lambda(J_2)\le\sqrt{\lambda(J_1)\lambda(J_3)}+\mathrm{gap}/\delta'$ for intervals $J_1,J_2,J_3$ of equal length with equidistant centres. We sum over the needles. In the limit the measure $\nu$, normalized on $T$, satisfies
+$\nu(S_2)\le\sqrt{\nu(S_1)\nu(S_3)}$ for three pieces of a thin cone with the vertex $0$. But a log-concave density on a space of dimension $m\ge2$ gets the factor $z^{m-1}$ in such cones, and $z_2^2>z_1z_3$ for $z_2=\frac12(z_1+z_3)$. This is a contradiction.
+
+(ii)~\emph{$\delta'\to0$, full instances.} Now the points of $C'$ have a distance of order $1/\delta'$ from $T$. If one could add the ball $B(x,\varepsilon)$ to $B_0$ for many $x\in T$ without losing the core points $C'$, the gap would not be small. So for many $x$ there is a core point $c$ for which the core condition is almost sharp on a segment through $x$. By the test
+sets this segment is almost radial. But seen from $c$, $B_0$ is a curved shell: among the parallel lines that meet $\{|x|<u\}$ those that miss $0$ cross it in longer segments. For two such points $x$ with different directions this gives a contradiction.
+
+\smallskip\noindent\emph{Theorem~B.} If there is equality for $A_0$, all needles are tight and, by the test sets, radial in every copy that is visible over $\Omega$. A decomposition into planes parallel to a suitable direction reduces the claim to dimension two, where the argument in (i) applies.
+
+\smallskip\noindent\emph{What is covered and what is not.} Covered are all dimensions $N$, all log-concave measures, restrictions, enlargements, liftings, all $\delta'$ (with the exception in the definition of $w$-degenerate), instances that are chosen after $A$, and products of instances. The definition of $A_\delta$ may be used on all segments, but only to find points
+of $C'$ for all $A\in\mathcal A$ at the same time. Not covered are:
+\begin{itemize}
+\item \emph{cores that depend on $A$}, i.e.\ derivations that use for each $A$ another set $C'(A)$ in the core of $A'$. For such data the bound $\beta\ge\nu(B_0)+\eta\,\nu(T)$ is false; the paper has an example. (With the whole core of $A'$ the conclusion is an inequality between two unknown numbers, which holds for every Borel set, also for $A_1$.)
+\item \emph{sets $A'$ that are built in other ways}: unions of several preimages, sets derived from $A$ such as $A_{\delta_1}$, preimages under maps that are not affine, and, in infinite families, fixed sets that are added over $K\setminus C$;
+\item \emph{infinite families with several copies of $A$} (other than products), and infinite families with $\delta'\to0$ that are not full;
+\item derivations that use the definition of $A_\delta$ outside of (1.1) and (1.2). The known proofs of (1.3) are of this kind.
+\end{itemize}
+As far as we can tell, Theorems~A(b) and~B are new. The tools are known: needles \cite{LS93,KLS95,Kla17}, Borell's theorem, and the one-dimensional case of (1.2).
 
 \subsection*{One pair of sets}
 \begin{theorem}\label{t:pairs}
@@ -147,7 +215,7 @@ $\tilde K\cap P^{-1}(A^\sharp)\subset(\tilde K\cap P^{-1}(A))^\sharp$, computed 
 \end{theorem}
 Hence (1.3) cannot be derived from (1.1) or (LC) by an argument that uses about $A\mapsto A_\delta$ only the properties in (a)--(c), whatever bodies, sets, measures and dimensions it uses and
 however it combines the inequalities: the same argument would apply to $A\mapsto A^\sharp$, for which (1.3) is false in every dimension. The same holds for the inequality (1.5) with any
-$\kappa\in(0,1]$. This excludes a class of arguments. It is not a negative answer to the question, because an argument may also use the definition of the core.
+$\kappa\in(0,1]$. This excludes a class of arguments. It is not a negative answer to the question, because an argument may also use the definition of the core. Such arguments are the subject of Theorems~A and~B.
 
 \subsection*{A property that is sufficient}
 The core has the following \emph{extension property}.
@@ -266,14 +334,16 @@ line, and a reduction from intervals to half-lines, which settles the counterexa
 
 \subsection*{What remains open}
 \begin{itemize}
-\item For $n\ge2$: a derivation of (1.3) from (1.1) or (LC) that applies these inequalities to other bodies and sets and uses the definition of the core, without repeating the known proof by localization. By
-Theorem~\ref{t:sharp} it must use more about the core than its formal properties. Theorem~\ref{t:impl} does not do this: for $A_\delta$ its proof uses (1.1) only to recover the definition of the core.
+\item For $n\ge2$: derivations of (1.3) from (1.1) or (LC) that are not covered by Theorems~A and~B, in particular with cores that depend on $A$, with sets that are built from $A$ in other ways, or with infinite families that use several copies of $A$. For them the question is open. By Theorem~\ref{t:sharp} such a derivation must use more about the core than its formal properties. Theorem~\ref{t:impl} is not of this kind: for $A_\delta$ its proof uses (1.1) only to recover the definition of the core.
 \item For $\kappa<0$: the conjecture in (v), which would give a derivation of $(K_\kappa)$ from (LC) for $n=1$. Theorems~\ref{t:pairs} and \ref{t:sharp} say nothing about $\kappa<0$.
 \end{itemize}
 
-Audit records: \texttt{targets/dilation-self-improvement/AUDIT.md} (Theorem~\ref{t:impl}),\\
+Audit records: \texttt{targets/dilation-self-improvement-2/AUDIT.md} (Theorems~A and~B),\\
+\texttt{targets/dilation-self-improvement/AUDIT.md} (Theorem~\ref{t:impl}),\\
 \texttt{targets/dilation-from-dimension-free-2/AUDIT.md} (Theorems~\ref{t:pairs}--\ref{t:ext}),\\
 \texttt{targets/dilation-lifting/AUDIT.md} (earlier results).\\
+Paper with complete proofs of Theorems~A and~B: Curated by Paata Ivanisvili, \emph{On deriving the sharp dilation inequality from the dimension-free one: other bodies do not help} (version~1.0, 11~pp.; draft, paper audit pending);\\
+\texttt{paper/dilation-only-segments/main.pdf}.\\
 Paper with complete proofs of Theorems~\ref{t:pairs}--\ref{t:ext} and of the case $n=1$: Curated by Paata Ivanisvili, \emph{From the dimension-free dilation inequality to the sharp one: an
 obstruction and a sufficient property} (version~1.1, 13~pp.; paper final, passed two independent paper audits; it contains Theorem~\ref{t:impl} as well);\\
 \texttt{paper/dilation-from-dimension-free/main.pdf}.\\
@@ -291,6 +361,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 \bibitem[BN07]{BN07} S.~G.~Bobkov, F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of
 convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. J. Math. Sci. (N.Y.) \textbf{152}
 (2008), no.~6, 826--839, DOI 10.1007/s10958-008-9100-9.
+\bibitem[Bor75]{Bor75} C.~Borell, \emph{Convex set functions in $d$-space}, Period.\ Math.\ Hungar.\ \textbf{6} (1975), no.~2, 111--136.
 \bibitem[FG04]{FG04} M.~Fradelizi, O.~Gu\'edon, \emph{The extreme points of subsets of $s$-concave probabilities and a geometric localization theorem}, Discrete
 Comput.\ Geom.\ \textbf{31} (2004), no.~2, 327--335.
 \bibitem[Fra09]{Fra09} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets

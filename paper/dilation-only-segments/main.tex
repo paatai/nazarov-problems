@@ -1,0 +1,421 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On deriving the sharp dilation inequality from the dimension-free one: other bodies do not help},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\bo}{\beta^{\circ}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\intr}{int}
+\DeclareMathOperator{\supp}{supp}
+
+\begin{document}
+
+\title[On deriving the sharp dilation inequality]{On deriving the sharp dilation inequality\\ from the dimension-free one:\\ other bodies do not help}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.0, 30 December 2026}
+
+\subjclass[2020]{Primary 52A40; Secondary 26D15, 52A20, 60E15}
+\keywords{Dilation inequality, convex body, log-concave measure, needle decomposition, localization, Brunn--Minkowski inequality}
+
+\begin{abstract}
+Let $A$ be a Borel subset of a convex body $K\subset\R^n$, and let $A_\delta$ be the set of all $x\in A$ such that $A$ has density at least $1-\delta$ on every segment in $K$ that contains $x$. Nazarov, Sodin and Volberg proved the dimension-free inequality $\mu(A)\ge\mu(A_\delta)^\delta$ for log-concave probability measures $\mu$ on $K$, and Bobkov and Nazarov proved the sharp inequality $|A|^{1/n}\ge\delta|A_\delta|^{1/n}+(1-\delta)|K|^{1/n}$ for the volume. They wrote that it is not clear whether the second inequality can be derived from the first one. For the Brunn--Minkowski inequality the corresponding step is a change of scale: one applies the dimension-free form to other bodies. We show that for $n\ge2$ this does not work for dilations, in the following sense. We fix a sector $K$ of a ball and a smaller sector $C$, and we consider all sets $A$ with $C\subset A_\delta$. We allow applications of the dimension-free inequality to all convex sets and log-concave measures in all dimensions, to preimages of $A$ under affine maps, with sets added outside of $K$, and with other values of $\delta$; the definition of $A_\delta$ may be used to find points of the new cores for all these $A$. Then finitely many applications do not give the sharp inequality for the pair $(C,K)$, even if several affine copies of $A$ are used at the same time. The same holds for infinitely many applications with one copy of $A$, if none of them is close to a measure on a segment; here the values of $\delta$ that are used have to stay away from $0$, if a part of the outside of $K$ is left out. On the other hand, applications to segments are sufficient. We also list what is not covered, for example cores that are chosen after $A$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Two dilation inequalities}\label{ss:two}
+Let $K\subset\R^n$ be a convex set, $A\subset K$ a Borel set and $0<\delta<1$. We write $|\cdot|$ for Lebesgue measure in $\R^n$ and on lines, and also for the Euclidean norm. The \emph{core} of $A$ in $K$ is the set
+\[
+A_\delta=\bigl\{x\in A:\ |A\cap\Delta|\ge(1-\delta)\,|\Delta|\ \text{for every segment }\Delta\subset K\text{ that contains }x\bigr\}.
+\]
+Nazarov, Sodin and Volberg \cite{NSV} proved that for bounded $K$ with interior points
+\begin{equation}\label{eq:df}
+|A|\ \ge\ |A_\delta|^{\delta}\,|K|^{1-\delta},
+\end{equation}
+and, more generally, that for every log-concave probability measure $\mu$ with $\mu(K)=1$
+\begin{equation}\label{eq:lc}
+\mu(A)\ \ge\ \mu(D)^{\delta}\qquad\text{for every Borel set }D\subset A_\delta .
+\end{equation}
+These inequalities do not depend on the dimension. In a fixed dimension the sharp inequality is
+\begin{equation}\label{eq:sharp}
+|A|^{1/n}\ \ge\ \delta\,|A_\delta|^{1/n}+(1-\delta)\,|K|^{1/n}\qquad(|A_\delta|>0).
+\end{equation}
+It is due to Bobkov and Nazarov \cite[Theorem~1.1]{BN} and, independently, to Fradelizi \cite[Theorem~1]{Fra}. By the inequality between the arithmetic and the geometric mean, \eqref{eq:sharp} implies \eqref{eq:df}, and \eqref{eq:df} is the limit of \eqref{eq:sharp} for $n\to\infty$. About the converse Bobkov and Nazarov write: ``Although it is not clear whether one can go in the opposit direction, the difference between (1.1) and (1.3) seems to be very similar to that between the Brunn--Minkowski inequality and its log-concave variant'' \cite[p.~55]{BN}; ``opposit'' is the original spelling, and the numbers (1.1) and (1.3) have the same meaning there as here.
+
+For the Brunn--Minkowski inequality the converse is a change of scale. If $|\lambda X+(1-\lambda)Y|\ge|X|^\lambda|Y|^{1-\lambda}$ is known for all $X,Y$ and $\lambda$, one applies it once to $|X|^{-1/n}X$, $|Y|^{-1/n}Y$ and a suitable $\lambda$, and obtains $|X+Y|^{1/n}\ge|X|^{1/n}+|Y|^{1/n}$. Is there a similar way from \eqref{eq:df} or \eqref{eq:lc} to \eqref{eq:sharp}? Since \eqref{eq:sharp} is a theorem, this is a question about a method. For $n=1$ there is such a way \cite[Section~6.2]{DF}. For $n\ge2$ we show, for a class of applications that we describe now, that finitely many of them are never enough, and that infinitely many applications with one copy of $A$ are enough only if some of them are degenerate, for example close to measures on segments.
+
+\subsection{The pair}\label{ss:pair}
+Let $n\ge1$, $0<s<1$, $0<\theta_0<\pi/2$ and $u:=1-\delta+\delta s$. Let $\Gamma:=\{x\in\R^n:\ x_1\ge|x|\cos\theta_0\}$, a closed convex cone, and
+\[
+K:=\{x\in\Gamma:|x|\le1\},\quad C:=\{x\in K:|x|\le s\},\quad A_0:=\{x\in K:|x|<u\},\quad B_0:=K\setminus A_0 .
+\]
+For $n=1$ this means $K=[0,1]$. Let $\cA$ be the family of all Borel sets $A$ with $C\subset A\subset K$ and
+\begin{equation}\label{eq:seg}
+|[x,y]\setminus A|\ \le\ \delta\,|x-y|\qquad\text{for all }x\in C,\ y\in K .
+\end{equation}
+A segment that contains $x$ consists of two segments with the end point $x$. So \eqref{eq:seg} means that $C\subset A_\delta$. We have $A_0\in\cA$: for $x\in C$ and $y\in K$ the convexity of the norm gives $|(1-\theta)x+\theta y|\le(1-\theta)s+\theta<u$ if $\theta<1-\delta$. By \eqref{eq:sharp} every $A\in\cA$ satisfies $|A|^{1/n}\ge\delta|C|^{1/n}+(1-\delta)|K|^{1/n}=u|K|^{1/n}=|A_0|^{1/n}$. So for this pair \eqref{eq:sharp} says that
+\begin{equation}\label{eq:goal}
+|K\setminus A|\ \le\ |B_0|\qquad\text{for all }A\in\cA ,
+\end{equation}
+and this is sharp. We ask which applications of \eqref{eq:lc} give \eqref{eq:goal}.
+
+\subsection{Applications of the dimension-free inequality}\label{ss:inst}
+If \eqref{eq:lc} is applied to a new convex set $K'$ and a new set $A'$, one has to know points of the core of $A'$. All that is given is that $C\subset A_\delta$, i.e.\ $A\in\cA$.
+\begin{definition}\label{d:inst}
+An \emph{instance} consists of
+\begin{itemize}
+\item an open convex set $K'\subset\R^N$, $N\ge1$, and a log-concave probability measure $\mu'$ with $\mu'(K')=1$;
+\item an affine map $P:\R^N\to\R^n$ and a Borel set $D'\subset K'$ (the added set) that does not meet $P^{-1}(K\setminus C)$; for $A\in\cA$ we put $A':=(K'\cap P^{-1}(A))\cup D'$;
+\item a number $\delta'\in(0,1)$ and a Borel set $C'\subset K'$ that is contained in the core $(A'){}_{\delta'}$ in $K'$ for \emph{every} $A\in\cA$.
+\end{itemize}
+Let $\nu:=P_*\mu'$ be the image of $\mu'$, $M':=K'\setminus(P^{-1}(K)\cup D')$ and $\beta:=1-\mu'(C')^{\delta'}-\mu'(M')$. The instance is \emph{full} if $M'=\emptyset$, i.e.\ if everything in $K'$ that does not lie over $K$ is added.
+\end{definition}
+Over $K\setminus C$, where $A$ is not known, $A'$ is the preimage of $A$; outside of $K$ one may add what one likes. The set $K'\setminus A'$ is the disjoint union of $M'$ and $K'\cap P^{-1}(K\setminus A)$. So \eqref{eq:lc} for $\mu'$, $A'$, $\delta'$ and $D=C'$ says
+\begin{equation}\label{eq:inst}
+\nu(K\setminus A)\ \le\ \beta\qquad\text{for all }A\in\cA .
+\end{equation}
+Examples: \eqref{eq:df} for a convex body $K'\subset K$, or for $K'\supset K$ with $K'\setminus K$ added; densities on $K$, which come from cylinders and other bodies over $K$; large bodies $K'$ that contain $K$. The step for the Brunn--Minkowski inequality has this form: one application, to one new body. The definition of $A_\delta$ may be used without any restriction in order to find $C'$, but the points of $C'$ have to be found for all $A\in\cA$ at the same time.
+
+\subsection{Results}\label{ss:results}
+Let $\Omega:=\{x\in\intr K:s<|x|<u\}$ and let $T\subset\Omega$ be a closed ball. We write $B(x,r)$ for the open ball with centre $x$ and radius $r$. For a line $L\subset\R^n$ let $L^w$ be its open $w$-neighbourhood. An instance is \emph{$w$-degenerate on $T$} if $\nu(T\setminus L^w)<w\,\nu(T)$ for some line $L$: up to the share $w$, it sees $T$ only near a line. An instance that is not full is also called $w$-degenerate if $\delta'<w$. For full instances there is no condition on $\delta'$.
+
+\begin{theorem}\label{t:main}
+\textup{(a)} Let $n\ge1$. The instances with $N=1$, $K'=(-R,1)$, uniform $\mu'$, $P(t)=t\omega$ \textup{(}$\omega\in K$, $|\omega|=1$\textup{)}, $\delta'=\delta$ and suitable $D'$, $C'$ give \eqref{eq:goal} as $R\to\infty$.
+
+\textup{(b)} Let $n\ge2$. For every $w>0$ there is $\eps>0$ such that for every $x\in T$ the set $A_1:=A_0\setminus(T\cap B(x,\eps))$ satisfies $\nu(K\setminus A_1)\le\beta$ for \emph{all} instances that are not $w$-degenerate on $T$. But $|K\setminus A_1|>|B_0|$.
+\end{theorem}
+So \eqref{eq:goal} does not follow from the inequalities \eqref{eq:inst} of such instances, however many of them one uses and however one combines them: $A_1$ satisfies all of them and violates \eqref{eq:goal}. Every derivation of \eqref{eq:goal} from instances contains, for every ball $T$ and every $w>0$, instances that are $w$-degenerate on $T$.
+
+One can also use several affine copies of $A$ in one application, for example $A^m\subset K^m$ or $A\cap\lambda A$.
+\begin{definition}\label{d:copies}
+An \emph{instance with several copies} consists of $K'$, $\mu'$, $\delta'$ as before, affine maps $P_1,\dots,P_m:\R^N\to\R^n$, a relatively closed set $M'\subset K'$ and a Borel set $C'\subset K'$ with the following property. For $B\subset K$ put
+\begin{equation}\label{eq:Q}
+Q(B):=M'\cup\bigcup_{j=1}^m\bigl(K'\cap P_j^{-1}(B)\bigr).
+\end{equation}
+Then $C'\subset(A'){}_{\delta'}$ for every $A\in\cA$, where $A':=K'\setminus Q(K\setminus A)$.
+\end{definition}
+Now \eqref{eq:lc} says
+\begin{equation}\label{eq:copies}
+\mu'(Q(K\setminus A))\ \le\ \bo:=1-\mu'(C')^{\delta'}\qquad\text{for all }A\in\cA .
+\end{equation}
+
+\begin{theorem}\label{t:copies}
+Let $n\ge2$. For every finite family of instances with several copies \textup{(}any $N$, $m$, $\mu'$, $\delta'$\textup{)} and almost every $x\in\Omega$ there is $\eps>0$ such that $A_1:=A_0\setminus B(x,\eps)$ satisfies $\mu'(Q(K\setminus A_1))\le\bo$ for all members of the family. But $|K\setminus A_1|>|B_0|$.
+\end{theorem}
+The same holds for finite families of instances as in Definition~\ref{d:inst}, where $M'$ need not be closed, and if fixed closed sets are added everywhere, also over $K\setminus C$ (Remark~\ref{r:ext}).
+
+For $n=1$ the situation is different. There is one instance with $\nu(B_0)=\beta$ and $\nu(E)>0$ for every set $E\subset K$ of positive measure (Section~\ref{sec:segments}). Its inequality excludes all sets $A_1=A_0\setminus E$ with $|E|>0$. So Theorem~\ref{t:copies} is false for $n=1$, and Theorem~\ref{t:main}(b) would be empty, because everything lies on a line.
+
+\subsection{What this means}\label{ss:means}
+For $n\ge2$ the way from \eqref{eq:lc} to \eqref{eq:sharp} by one application to other bodies, as for the Brunn--Minkowski inequality, does not exist in the class of Definitions~\ref{d:inst} and~\ref{d:copies}, and finitely many applications do not suffice either. With infinitely many instances one can derive \eqref{eq:goal}, but then for every $T$ and $w$ some of them are $w$-degenerate on $T$; if all of them are full, this means that they look on $T$ like measures on segments. For segments \eqref{eq:lc} says no more than the definition of the core: the conclusion in Theorem~\ref{t:main}(a) is $|\{t\in(0,1):t\omega\notin A\}|\le\delta(1-s)$, which is \eqref{eq:seg} for $x=s\omega$ and $y=\omega$. The exponent $1/n$ in \eqref{eq:sharp} then comes from the integration over the segments. This is the known proof of \eqref{eq:sharp} by localization \cite{BN,Fra}.
+
+The theorems concern one pair $(C,K)$ for each $n$ and $\delta$. This is enough, since \eqref{eq:sharp} is claimed for all pairs. They do not say that every derivation is impossible. Section~\ref{sec:scope} lists what is not covered: infinite families of instances with several copies, infinite families with $\delta'\to0$ that are not full, sets $A'$ that are built from $A$ in another way, and cores that depend on $A$. For the last class our method fails, and we give an example.
+
+\subsection{Related work}\label{ss:related}
+The inequalities \eqref{eq:df}--\eqref{eq:sharp} are proved by reduction to segments. This method goes back to Payne and Weinberger, Gromov and Milman, Lov\'asz and Simonovits \cite{LS} and Kannan, Lov\'asz and Simonovits \cite{KLS}; the needle decomposition in the form that we use is explained in \cite{Kla}. All tools below are standard: needles, Borell's theorem on log-concave measures \cite{Bor}, and the one-dimensional case of \eqref{eq:lc}. As far as we know, the class of applications in Definitions~\ref{d:inst} and~\ref{d:copies} and Theorems~\ref{t:main}(b) and~\ref{t:copies} are new. We found no paper that discusses a derivation of \eqref{eq:sharp} from \eqref{eq:df}.
+
+Two companion preprints treat other sides of the question. In \cite{DF} the inequalities \eqref{eq:lc} for one pair $(A,A_\delta)$ are considered all together, and it is shown that the formal properties of the operation $A\mapsto A_\delta$ are not enough for a derivation; there the definition of $A_\delta$ may not be used. Here it may be used. In \cite{DL} averages of \eqref{eq:lc} over liftings are considered and, for $n=1$ and one gap, also cores known in advance and extensions of the measure.
+
+\section{Preparations}\label{sec:prep}
+
+\subsection{Common notation}\label{ss:common}
+We write $G\in\cG$ if $G\subset K\setminus C$ is a Borel set with $K\setminus G\in\cA$, i.e.
+\begin{equation}\label{eq:G}
+|[x,y]\cap G|\ \le\ \delta\,|x-y|\qquad\text{for all }x\in C,\ y\in K .
+\end{equation}
+Subsets of sets in $\cG$ belong to $\cG$, and $B_0\in\cG$. An instance as in Definition~\ref{d:inst} is, with $m=1$ and $P_1=P$, an instance as in Definition~\ref{d:copies}, except that $M'$ is only a Borel set; but here $M'\cap P^{-1}(K)=\emptyset$. For it $\mu'(Q(G))=\mu'(M')+\nu(G)$ and $\beta=\bo-\mu'(M')$. In both cases we know:
+\begin{equation}\label{eq:known}
+\text{if }c\in C',\ y\in K'\text{ and }G\in\cG,\text{ then }c\notin Q(G)\text{ and }|[c,y]\cap Q(G)|\le\delta'|c-y| .
+\end{equation}
+By \eqref{eq:lc} the same data satisfy, for every log-concave probability measure $\sigma$ with $\sigma(K')=1$,
+\begin{equation}\label{eq:sigma}
+\sigma(Q(G))\ \le\ 1-\sigma(C')^{\delta'}\qquad\text{for all }G\in\cG .
+\end{equation}
+
+\emph{Log-concave measures.} A finite measure on $\R^N$ is log-concave if and only if it is $0$ or has a density $e^{-V}$, $V$ convex with values in $(-\infty,\infty]$, with respect to Lebesgue measure on the affine hull of its support; so it is a point mass or it has no atoms \cite{Bor}. Restrictions to convex sets, images under affine maps and weak limits of log-concave measures are log-concave.
+
+\subsection{Test sets}\label{ss:test}
+\begin{lemma}\label{l:test}
+\textup{(a)} If $x\in K\setminus C$ and $2r\le\delta\dist(C,B(x,r))$, then $K\cap B(x,r)\in\cG$. Hence $C'\cap P_j^{-1}(K\setminus C)=\emptyset$ for all $j$.
+
+\textup{(b)} Let $T_1\subset\Omega$ be compact and $\rho>0$. For $x\in\Omega$ let $\hat x:=ux/|x|$. There is $\eps>0$ such that $B(x,\eps)\subset\Omega$ and $(B_0\setminus B(\hat x,\rho))\cup B(x,\eps)\in\cG$ for all $x\in T_1$.
+\end{lemma}
+So one may add a small ball to $B_0$, if one removes from $B_0$ the points near the ray through $x$.
+\begin{proof}
+(a) A segment that starts in $C$ and meets $B(x,r)$ has a length $\ge\dist(C,B(x,r))$, and it meets the ball in a length $\le2r$. If $c\in C'$ and $P_j(c)\in K\setminus C$, then $c\in Q(G)$ for $G=K\cap B(P_j(c),r)$ with small $r$, which contradicts \eqref{eq:known}.
+
+(b) Otherwise there are $x_k\in T_1$, $\eps_k\to0$, $y_k\in C$, $z_k\in K$ with $|G_k\cap[y_k,z_k]|>\delta|y_k-z_k|$, where $G_k:=(B_0\setminus B(\hat x_k,\rho))\cup B(x_k,\eps_k)$. As $B_0\in\cG$, the segment $[y_k,z_k]$ meets $B(x_k,\eps_k)$. Pass to a subsequence with limits $x\in T_1$, $y\in C$, $z\in K$. Then $x\in[y,z]$, and $y\ne z$ because $x\notin C$. Let $g(\theta):=|(1-\theta)y+\theta z|$, and let $\Theta$ be the set of all $\theta\in[0,1]$ with $g(\theta)\ge u$ and $(1-\theta)y+\theta z\notin B(\hat x,\rho/2)$. By Fatou's lemma $|\Theta|\ge\delta$. The function $g$ is convex, $g(0)\le s$ and $g(1)\le1$, so $g(\theta)\le s+\theta(1-s)<u$ for $\theta<1-\delta$. Hence $\Theta\subset[1-\delta,1]$ has full measure in $[1-\delta,1]$, and by continuity
+\[
+g(1-\delta)\ \ge\ u=\delta s+(1-\delta)\ \ge\ \delta g(0)+(1-\delta)g(1)\ \ge\ g(1-\delta).
+\]
+So $g(0)=s$, $g(1)=1$, $g(1-\delta)=u$, and there is equality in the triangle inequality. Therefore $y$ and $z$ lie on one ray from $0$. This ray contains $x$, so the point with $\theta=1-\delta$ is $\hat x$. Then a neighbourhood of $1-\delta$ in $[1-\delta,1]$ is disjoint from $\Theta$, a contradiction.
+\end{proof}
+
+\subsection{Dimension one}\label{ss:one}
+\begin{lemma}\label{l:one}
+Let $I\subset\R$ be an open interval, $\lambda$ a probability measure on $I$ with a log-concave density $\varphi>0$, and let $C'',Q\subset I$ be disjoint Borel sets with $|[t,y]\cap Q|\le\delta'|t-y|$ for all $t\in C''$, $y\in I$. Let $0<b:=\lambda(C'')<1$ and $d:=1-b^{\delta'}-\lambda(Q)$. Then $d\ge0$. Let $J\subset\R$ be an open interval that is disjoint from $C''\cup Q$, and let $J_1,J_2,J_3\subset J$ be intervals of the same length, whose centres satisfy $2c_2=c_1+c_3$. Then, with $\lambda(J_i):=\lambda(J_i\cap I)$,
+\begin{equation}\label{eq:three}
+\lambda(J_2)\ \le\ \sqrt{\lambda(J_1)\lambda(J_3)}+d/\delta' .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$C''$ lies in the core of $I\setminus Q$ with the parameter $\delta'$, so $d\ge0$ is \eqref{eq:lc} in dimension one. Let $J=(y_1,y_2)$. If $y_1,y_2\in I$, let $\hat\varphi$ be on $J$ the exponential function $e^{\alpha+\kappa y}$ that agrees with $\varphi$ at $y_1$ and $y_2$; otherwise let $\hat\varphi=0$ on $J\cap I$. On $I\setminus J$ let $\hat\varphi=\varphi$. Then $\hat\varphi\le\varphi$, and $\hat\varphi$ is log-concave: a concave function remains concave if it is replaced by its chord on an interval, or if it is restricted to a smaller interval (in the second case $J\cap I$ is empty or an end piece of $I$, because $J\cap C''=\emptyset$ and $C''\ne\emptyset$). Let $\Delta:=\int(\varphi-\hat\varphi)$. Since $\hat\varphi=\varphi$ on $C''\cup Q$, we have $b\le1-\Delta$ and $\Delta<1$. We apply \eqref{eq:lc} to the probability density $\hat\varphi/(1-\Delta)$ and obtain $1-\lambda(Q)/(1-\Delta)\ge(b/(1-\Delta))^{\delta'}$. Hence
+\[
+d\ \ge\ \Delta-b^{\delta'}\bigl(1-(1-\Delta)^{1-\delta'}\bigr)\ \ge\ \Delta-(1-\Delta)^{\delta'}+(1-\Delta)=1-(1-\Delta)^{\delta'}\ \ge\ \delta'\Delta .
+\]
+Let $\hat\lambda(J_i):=\int_{J_i\cap I}\hat\varphi$. An exponential function, and also the function $0$, satisfies $\hat\lambda(J_2)^2=\hat\lambda(J_1)\hat\lambda(J_3)$. So $\lambda(J_2)\le\hat\lambda(J_2)+\Delta\le\sqrt{\lambda(J_1)\lambda(J_3)}+d/\delta'$.
+\end{proof}
+\begin{remark}\label{r:max}
+Since $b/(1-\Delta)\ge b$, the same inequality gives $\lambda(Q)\le(1-\Delta)(1-b^{\delta'})$, i.e.\ $d\ge(1-b^{\delta'})\Delta$. So in \eqref{eq:three} the number $\delta'$ may be replaced by $\max(\delta',1-b^{\delta'})$.
+\end{remark}
+
+\subsection{Needles}\label{ss:needles}
+\begin{lemma}\label{l:needles}
+Let $\mu$ be a probability measure on $\R^N$ with a log-concave density, $C'\subset\R^N$ a Borel set with $0<b:=\mu(C')<1$, and $E\subset\R^N$ a linear subspace with $\dim E\in\{0,1\}$, $\dim E<N$. Then $\mu=\int\sigma\,d\Lambda(\sigma)$, where $\Lambda$ is a probability measure on the space of probability measures on $\R^N$, and $\Lambda$-almost every $\sigma$ is log-concave, satisfies $\sigma(C')=b$, and has a density with respect to Lebesgue measure on an affine subspace $J_\sigma$ that is parallel to $E$ and has dimension at most $\dim E+1$.
+\end{lemma}
+For $E=\{0\}$ this is the usual decomposition into needles \cite{KLS,Kla}. Then $J_\sigma$ is a line, because $0<b<1$ excludes point masses. In Section~\ref{sec:copies} we also use the case $\dim E=1$.
+\begin{proof}
+Let $\pi$ be the orthogonal projection onto $E^\perp$. If $\dim E^\perp=1$, take $\Lambda$ to be the point mass at $\mu$. Let $\dim E^\perp\ge2$. We divide $E^\perp$ step by step into finitely many \emph{cells}, up to null sets. Cells are open convex sets $Z\subset E^\perp$ with $\mu(C'\cap\pi^{-1}(Z))=b\,\mu(\pi^{-1}(Z))$, and the first cell is $E^\perp$. Let $F_1,F_2,\dots$ be a dense sequence of affine subspaces of codimension $2$ of $E^\perp$. In step $i$ each cell $Z$ is divided by a hyperplane $H\supset F_i$ of $E^\perp$ into two cells. Such an $H$ exists: the number $\mu(C'\cap\pi^{-1}(Z\cap H^+))-b\,\mu(\pi^{-1}(Z\cap H^+))$ depends continuously on the oriented hyperplane $H\supset F_i$, and it changes its sign if the sides $H^+$ and $H^-$ are exchanged.
+
+For almost every $x$ let $Z_i(x)$ be the cell of $\pi(x)$ after step $i$. By the martingale convergence theorem, applied to $\one_{C'}$ and to countably many continuous functions, for almost every $x$ the normalized restrictions of $\mu$ to $\pi^{-1}(Z_i(x))$ converge weakly to the conditional measure $\mu_x$ of $\mu$ with respect to the $\sigma$-algebra generated by all cells, and $\mu_x(C')=b$. So $\mu=\int\mu_x\,d\mu(x)$, and $\mu_x$ is log-concave as a weak limit. It is carried by $\pi^{-1}(Z_\infty)$, where $Z_\infty$ is the intersection of the closures of the cells $Z_i(x)$.
+
+We claim that $\dim Z_\infty\le1$. Otherwise there is a disc in $Z_\infty$; let $\Pi$ be its plane. Some $F_i$ is transversal to $\Pi$ and meets $\Pi$ in one interior point of the disc. No hyperplane contains $F_i$ and $\Pi$. So the hyperplane used in step $i$ for the cell of $\pi(x)$ divides the disc, and the closure of $Z_i(x)$ does not contain the disc, a contradiction.
+
+The image $\pi_*\mu_x$ is log-concave and carried by $Z_\infty$; so it is a point mass or has a density on a line. If $E=\{0\}$, we are done. If $\dim E=1$, all cells are considered through $\pi$; so for almost every $x$ the conditional measures of $\mu_x$ on the fibres of $\pi$ are those of $\mu$, and these have densities. Hence $\mu_x$ has a density on a fibre of $\pi$ or on the preimage of a line.
+\end{proof}
+
+\subsection{Thin cones}\label{ss:cones}
+Let $x_0\in\R^n$, $x_0\ne0$, $\omega_0:=x_0/|x_0|$. For $\theta>0$ let $\Gamma_\theta:=\{x:|x-(x\cdot\omega_0)\omega_0|\le\theta\,x\cdot\omega_0\}$, a closed cone around the ray through $x_0$. For $0<\tau<|x_0|/2$ and $0<\kappa\le\tau/4$ put $z_1:=|x_0|-\tau$, $z_2:=|x_0|$, $z_3:=|x_0|+\tau$ and
+\[
+S_i(\tau,\kappa,\theta):=\{x\in\Gamma_\theta:\ |x\cdot\omega_0-z_i|\le\kappa\},\qquad i=1,2,3 .
+\]
+\begin{lemma}\label{l:cones}
+Let $\rho$ be a finite log-concave measure on $\R^n$ whose support is not contained in a line, and let $x_0\ne0$ be a relative interior point of $\supp\rho$. If $\tau$ is small, then for all sufficiently small $\kappa$ and $\theta$ \textup{(}depending on $\tau$\textup{)}
+\begin{equation}\label{eq:cones}
+\rho(\intr S_2(\tau,\kappa,\theta))\ >\ \sqrt{\rho(S_1(\tau,\kappa,\theta))\,\rho(S_3(\tau,\kappa,\theta))} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $V$ be the affine hull of $\supp\rho$, $m:=\dim V\ge2$. If the line $\R\omega_0$ is not contained in $V$, it meets $V$ only in $x_0$. Then the compact sets $V\cap S_1(\tau,\tau/4,\theta)$ decrease to the empty set as $\theta\to0$. So $\rho(S_1(\tau,\kappa,\theta))=0$ for small $\theta$ and all $\kappa\le\tau/4$, while the left side of \eqref{eq:cones} is positive.
+
+Let $\R\omega_0\subset V$. Then $V$ is a linear subspace. Let $h$ be the density of $\rho$ on $V$. Let $\tau$ be so small that $h$ is positive and continuous in a neighbourhood of the segment $[z_1\omega_0,z_3\omega_0]$ in $V$. We write $x=z(\omega_0+\xi)$ with $\xi\in V$, $\xi\perp\omega_0$; then $dx=z^{m-1}dz\,d\xi$. So
+\[
+\rho(S_i(\tau,\kappa,\theta))=\int_{|z-z_i|\le\kappa}\int_{|\xi|\le\theta}h(z(\omega_0+\xi))\,z^{m-1}\,d\xi\,dz ,
+\]
+and the quotient of this number and $2\kappa\,|\{\xi:|\xi|\le\theta\}|$ tends to $h(z_i\omega_0)z_i^{m-1}$ as $\kappa,\theta\to0$. The boundary of $S_2$ is a null set. As $h$ is log-concave, $h(z_2\omega_0)^2\ge h(z_1\omega_0)h(z_3\omega_0)>0$. Moreover $z_2^2>z_2^2-\tau^2=z_1z_3$ and $m\ge2$. So $\bigl(h(z_2\omega_0)z_2^{m-1}\bigr)^2>h(z_1\omega_0)z_1^{m-1}\,h(z_3\omega_0)z_3^{m-1}$, and \eqref{eq:cones} follows for small $\kappa$ and $\theta$.
+\end{proof}
+
+\section{Segments suffice}\label{sec:segments}
+\begin{proof}[Proof of Theorem~\ref{t:main}\textup{(a)}]
+Let $\omega\in K$, $|\omega|=1$, $R>0$, $N=1$, $K'=(-R,1)$, $\mu'$ uniform, $P(t)=t\omega$, $\delta'=\delta$ and $D'=C'=(-R,s]$. We have $t\omega\in C$ for $0\le t\le s$ and $t\omega\notin K$ for $t<0$. So $D'$ does not meet $P^{-1}(K\setminus C)$, and $M'=\emptyset$. Let $A\in\cA$, $t\in C'$, and let $\Delta\subset K'$ be a segment with the ends $p\le q$ that contains $t$. Then $\Delta\setminus A'\subset\{r\in(s,q):r\omega\notin A\}$. If $q>s$, this set has a length $\le\delta(q-s)\le\delta|\Delta|$, by \eqref{eq:seg} for $x=s\omega$ and $y=q\omega$. So $C'\subset(A')_\delta$, and we have an instance. For it \eqref{eq:inst} says
+\[
+|\{t\in(0,1):t\omega\notin A\}|\ \le\ (R+1)\Bigl(1-\Bigl(1-\frac{1-s}{R+1}\Bigr)^{\delta}\Bigr)\ \longrightarrow\ \delta(1-s)=1-u\qquad(R\to\infty).
+\]
+As $t^{n-1}$ is nondecreasing, $\int_0^1\one_{\{t\omega\notin A\}}t^{n-1}dt\le\int_u^1t^{n-1}dt$. We integrate over all unit vectors $\omega\in K$ and obtain \eqref{eq:goal}.
+\end{proof}
+
+\emph{The case $n=1$.} Let $K=[0,1]$, $N=1$, $K'=(-\infty,1)$, $\mu'=e^{t-1}dt$, $P(t)=t$, $\delta'=\delta$ and $D'=C'=(-\infty,s]$. As before this is an instance, and $M'=\emptyset$. Here $\beta=1-e^{-\delta(1-s)}=1-e^{-(1-u)}=\nu(B_0)$, and $\nu$ has a positive density on $K$. This is the instance mentioned at the end of Section~\ref{ss:results}.
+
+\section{Instances that are not degenerate}\label{sec:main}
+In this section $n\ge2$, $T\subset\Omega$ is a closed ball of positive radius, and ``instance'' has the meaning of Definition~\ref{d:inst}. By \eqref{eq:inst} for $A_0$, the number $g:=\beta-\nu(B_0)=\bo-\mu'(Q(B_0))$ is nonnegative for every instance. We call it the \emph{gap}. The main step is a lower bound for it.
+
+\begin{proposition}\label{p:gap}
+For every $w>0$ there is $\eta>0$ such that $\nu(B_0)+\eta\,\nu(T)\le\beta$ for every instance that is not $w$-degenerate on $T$.
+\end{proposition}
+
+Suppose that this is false. Then there are instances $k=1,2,\dots$, not $w$-degenerate on $T$, with $\nu_k(T)>0$ and
+\begin{equation}\label{eq:small}
+g_k\ \le\ \eta_k\,\nu_k(T),\qquad \eta_k\to0 .
+\end{equation}
+(The index $k$ marks the data of the $k$-th instance; we omit it where this is harmless.) Let $\rho_k:=\nu_k(\,\cdot\,\cap T)/\nu_k(T)$. We pass to a subsequence such that $\rho_k\to\rho$ weakly, and such that either $\delta'_k\ge\delta_0$ for all $k$ with some $\delta_0>0$, or $\delta'_k\to0$. In the second case the instances are full for large $k$, by the definition of $w$-degenerate.
+
+The measure $\nu_k=(P_k)_*\mu'_k$ is log-concave, and $T$ is convex. So $\rho_k$ and $\rho$ are log-concave. For a line $L$ the set $T\setminus L^w$ is compact, so $\rho(T\setminus L^w)\ge\limsup\rho_k(T\setminus L^w)\ge w$. Hence $\supp\rho$ is not contained in a line. Its affine hull $V$ has dimension $\ge2$ and meets $\intr T$. So $\rho$ has a density on $V$, $\rho(\partial T)=0$, and all relative interior points of $\supp\rho$ lie in $\intr T$.
+
+\subsection{First case: \texorpdfstring{$\delta'_k\ge\delta_0$}{delta' bounded from below}}\label{ss:first}
+\emph{Needles.} Let $b_k:=\mu'_k(C'_k)$. If $b_k=0$, then $\bo_k=1$ and $g_k=1-\mu'_k(Q_k(B_0))\ge\nu_k(T)$, because $Q_k(B_0)$ does not meet $P_k^{-1}(T)$. If $b_k=1$, then $\bo_k=0$, so $\nu_k(G)=0$ for all $G\in\cG$ by \eqref{eq:sigma} for $\sigma=\mu'_k$; since $T$ is covered by finitely many sets of $\cG$ (Lemma~\ref{l:test}(a)), $\nu_k(T)=0$. Both are impossible for large $k$. So let $0<b_k<1$. We may assume that $\mu'_k$ has a density on $\R^{N_k}$; otherwise we replace $\R^{N_k}$ by the affine hull of $\supp\mu'_k$ and $K'_k$, $C'_k$ by their intersections with it, and \eqref{eq:known} remains true. Then $N_k\ge2$, because $\nu_k$ is not carried by a line.
+
+By Lemma~\ref{l:needles} with $E=\{0\}$ we have $\mu'_k=\int\sigma\,d\Lambda_k(\sigma)$, where almost every $\sigma$ is log-concave, $\sigma(C'_k)=b_k$, $\sigma(K'_k)=1$, and $\sigma$ has a positive density on an open interval $I_\sigma$ of a line. $I_\sigma$ lies in the closure of $K'_k$ and contains points of the open convex set $K'_k$; so $I_\sigma\subset K'_k$. By \eqref{eq:sigma}
+\begin{equation}\label{eq:gsigma}
+g_\sigma:=\bo_k-\sigma(Q_k(B_0))\ge0,\qquad \int g_\sigma\,d\Lambda_k(\sigma)=g_k .
+\end{equation}
+Let $\nu_\sigma:=(P_k)_*\sigma$. If $\nu_\sigma(T)>0$, then $P_k$ is not constant on $I_\sigma$; otherwise $I_\sigma\subset P_k^{-1}(T)$ would not meet $C'_k$ (Lemma~\ref{l:test}(a)). We identify $I_\sigma$ with its image, an open interval of a line $L_\sigma\subset\R^n$. This does not change ratios of lengths on $I_\sigma$. So by \eqref{eq:known} Lemma~\ref{l:one} applies to $\lambda=\nu_\sigma$, $C''=C'_k\cap I_\sigma$ and $Q=Q_k(G)\cap I_\sigma$ for every $G\in\cG$. For $G=B_0$ we have $d=g_\sigma$, and neither $C''$ nor $Q$ meets $\intr T$.
+
+\emph{Step 1: lines that miss $0$.} For every $p>0$ there is a constant $C_p$, which depends only on $n,\delta,s,\theta_0,T,p$, such that
+\begin{equation}\label{eq:miss}
+\nu_\sigma(T)\ \le\ C_p\,g_\sigma\qquad\text{if }\dist(0,L_\sigma)\ge p .
+\end{equation}
+Let $h_0>0$ be the distance of $T$ and $\{|x|\ge u\}$. For $x\in T\cap L_\sigma$ and $\hat x=ux/|x|$ we have $\dist(\hat x,L_\sigma)=|\hat x-x|\dist(0,L_\sigma)/|x|\ge h_0p=:\rho_0$. Let $\eps$ be the number of Lemma~\ref{l:test}(b) for $T_1=T$ and $\rho_0$. The set $G:=(B_0\setminus B(\hat x,\rho_0))\cup B(x,\eps)$ belongs to $\cG$ and contains $B_0\cap L_\sigma$. By Lemma~\ref{l:one} for $Q=Q_k(G)\cap I_\sigma$ we have $\sigma(Q_k(B_0))+\nu_\sigma(B(x,\eps))\le\bo_k$, i.e.\ $\nu_\sigma(B(x,\eps))\le g_\sigma$. At most $1+1/\eps$ such balls cover $T\cap L_\sigma$, which has a length $<1$. This proves \eqref{eq:miss}.
+
+\emph{Step 2: three pieces of a cone.} Let $x_0$ be a relative interior point of $\supp\rho$. Fix $\tau$ so small that Lemma~\ref{l:cones} holds for $\rho$ and $x_0$, and let $\kappa$, $\theta$ be small. We may assume that the part of $\Gamma_{2\theta}$ in the slab $H:=\{x:z_1-\kappa<x\cdot\omega_0<z_3+\kappa\}$ lies in $\intr T$. Let $\theta<\theta'<2\theta$. By compactness there is $p>0$ such that every line $L$ with $\dist(0,L)<p$ that meets $S_2(\tau,\kappa,\theta)$ satisfies $L\cap H\subset\Gamma_{\theta'}$ and is not parallel to $\partial H$. For a needle $\sigma$ with such a line $L_\sigma$ we use Lemma~\ref{l:one} with $J:=L_\sigma\cap H$ and $J_i:=\{x\in L_\sigma:|x\cdot\omega_0-z_i|<\kappa\}$. These three intervals have the same length, and their centres are equidistant. So
+\[
+\nu_\sigma(\intr S_2(\tau,\kappa,\theta))\ \le\ \sqrt{\nu_\sigma(S_1(\tau,\kappa,\theta'))\,\nu_\sigma(S_3(\tau,\kappa,\theta'))}+g_\sigma/\delta_0 .
+\]
+This is trivial if $L_\sigma$ does not meet $S_2(\tau,\kappa,\theta)$. If $\dist(0,L_\sigma)\ge p$, the left side is at most $C_pg_\sigma$ by \eqref{eq:miss}. We integrate over $\sigma$, use the Cauchy--Schwarz inequality and \eqref{eq:gsigma}, and get
+\[
+\nu_k(\intr S_2(\tau,\kappa,\theta))\ \le\ \sqrt{\nu_k(S_1(\tau,\kappa,\theta'))\,\nu_k(S_3(\tau,\kappa,\theta'))}+(1/\delta_0+C_p)\,g_k .
+\]
+Divide by $\nu_k(T)$ and let $k\to\infty$. By \eqref{eq:small} the last term disappears. As $S_1$, $S_3$ are compact,
+\[
+\rho(\intr S_2(\tau,\kappa,\theta))\ \le\ \sqrt{\rho(S_1(\tau,\kappa,\theta'))\,\rho(S_3(\tau,\kappa,\theta'))} .
+\]
+For $\theta'\downarrow\theta$ this contradicts \eqref{eq:cones}. So the first case is impossible.
+
+\subsection{Second case: \texorpdfstring{$\delta'_k\to0$}{delta' tends to 0}}\label{ss:second}
+Now the instances are full: $M'_k=\emptyset$ and $\beta_k=\bo_k$. We do not use needles. We ask for which $x\in T$ the points of $C'_k$ remain core points if a small ball around $x$ is removed from $A_0$. We choose $\eps_k\to0$ with $\eta_k\eps_k^{-n}\to0$, and we call $x\in T$ \emph{bad} for $k$ if there are $c\in C'_k$ and $y\in K'_k$ with
+\begin{equation}\label{eq:bad}
+|[P_kc,P_ky]\cap(B_0\cup B(x,\eps_k))|\ >\ \delta'_k\,|P_kc-P_ky| .
+\end{equation}
+
+\emph{Step 1: there are many bad points.} Let $k$ be so large that $B(x,\eps_k)\subset\Omega$ for all $x\in T$. If $x\in T$ is not bad, then $C'_k$ lies in the core of $K'_k\setminus P_k^{-1}(B_0\cup B(x,\eps_k))$ with the parameter $\delta'_k$; here we use Lemma~\ref{l:test}(a) and that $P_k$ is affine. So \eqref{eq:lc} gives $\nu_k(B_0)+\nu_k(B(x,\eps_k))\le\beta_k$, i.e.\ $\nu_k(B(x,\eps_k))\le g_k\le\eta_k\nu_k(T)$. Let $O\subset\intr T$ be open with $\rho(O)>0$. If $O$ contains no bad points for infinitely many $k$, then for these $k$ we cover $O$ by at most $(3/\eps_k)^n$ balls $B(x,\eps_k)$ with $x\in O$ and get $\rho_k(O)\le3^n\eps_k^{-n}\eta_k\to0$. But $\liminf\rho_k(O)\ge\rho(O)>0$. Hence
+\begin{equation}\label{eq:many}
+\text{every open set }O\subset\intr T\text{ with }\rho(O)>0\text{ contains bad points for all large }k .
+\end{equation}
+
+\emph{Step 2: core points are far away.} By Lemma~\ref{l:test}(a) there is $r_0>0$ such that $B(z,r_0)\subset\Omega$ and $B(z,r_0)\in\cG$ for all $z\in T$. Let $c\in C'_k$, $y\in K'_k$ and $P_ky\in T$. Then $P_kc\ne P_ky$, and \eqref{eq:known} for $G=B(P_ky,r_0)$ says $\min(r_0,|P_kc-P_ky|)\le\delta'_k|P_kc-P_ky|$. So $|P_kc-P_ky|\ge r_0/\delta'_k$. Such $y$ exist, since $\nu_k(T)>0$. Therefore $|P_kc|\ge r_0/\delta'_k-1$ for all $c\in C'_k$, and this tends to $\infty$.
+
+\emph{Step 3: limits of bad points.} For infinitely many $k$ let $x_k$ be bad for $k$, with $c_k$, $y_k$ as in \eqref{eq:bad}, and let $x_k\to x\in T$, $\omega:=x/|x|$. By \eqref{eq:known} for $G=B_0$, the segment $[P_kc_k,P_ky_k]$ contains a point $x'_k\in B(x_k,\eps_k)$. We pass to a subsequence such that the direction of $P_kc_k-x'_k$ tends to a unit vector $e$, and $|P_ky_k-x'_k|\to t\in[0,\infty]$. By Step~2 the segments $[P_kc_k,P_ky_k]$ converge on bounded sets to $\ell_x:=\{x+re:-t\le r<\infty\}$. As $B_0$ is closed, \eqref{eq:bad} gives
+\begin{equation}\label{eq:upper}
+\limsup_{k\to\infty}\delta'_k\,|P_kc_k-P_ky_k|\ \le\ |\ell_x\cap B_0| .
+\end{equation}
+
+\emph{(i) $e=\pm\omega$.} Otherwise $\hat x=ux/|x|$ is not on the line $x+\R e$. Let $\rho_0>0$ be smaller than its distance from this line, and let $\eps$ be the number of Lemma~\ref{l:test}(b) for $T_1=T$ and $\rho_0/2$. For large $k$ the segment $[P_kc_k,P_ky_k]$ does not meet $B(\hat x_k,\rho_0/2)$, and $\eps_k<\eps$. So its intersection with $B_0\cup B(x_k,\eps_k)$ is contained in the set $G:=(B_0\setminus B(\hat x_k,\rho_0/2))\cup B(x_k,\eps)\in\cG$. Then \eqref{eq:known} contradicts \eqref{eq:bad}.
+
+\emph{(ii) $e\ne\omega$.} Suppose that $e=\omega$. Since the instances are not $w$-degenerate on $T$, there are $v_k\in T\cap P_k(K'_k)$ with $\dist(v_k,\R\omega)\ge w$; let $v_k\to v$. By \eqref{eq:known}, $|[P_kc_k,v_k]\cap B_0|\le\delta'_k|P_kc_k-v_k|$. The segments $[v_k,P_kc_k]$ converge on bounded sets to the half-line $\{v+r\omega:r\ge0\}$. It lies in $\intr\Gamma$, because $v\in\intr\Gamma$ and $\omega\in\Gamma$; it starts in $\{|x|<u\}$ and leaves the unit ball. So it contains a segment $[v+r_1\omega,v+r_2\omega]$ from the sphere $|x|=u$ to the sphere $|x|=1$ whose relative interior lies in $\intr B_0$. As $v\notin\R\omega$, the triangle inequality is strict: $1-u<r_2-r_1$. Hence $\liminf\delta'_k|P_kc_k-v_k|\ge r_2-r_1>1-u$. On the other hand $|P_kc_k-v_k|\le|P_kc_k-P_ky_k|+2$, so by \eqref{eq:upper} the limit superior is at most $|\R\omega\cap B_0|=1-u$, a contradiction.
+
+\emph{(iii) Conclusion.} So $e=-\omega$, and $\ell_x=\{x+r\omega:-\infty<r\le t\}$. The part of $[P_kc_k,P_ky_k]$ between $x'_k$ and $P_kc_k$ meets $B(x_k,r_0)\in\cG$ in a length $\ge r_0-\eps_k$, so $r_0-\eps_k\le\delta'_k|P_kc_k-P_ky_k|$ by \eqref{eq:known}. With \eqref{eq:upper} we see that $\ell:=|\ell_x\cap B_0|\ge r_0>0$. So $u+\ell=\min(1,|x|+t)$, and we have found:
+\begin{equation}\label{eq:data}
+\limsup_{k\to\infty}\delta'_k|P_kc_k-P_ky_k|\le\ell\in[r_0,1-u],\quad \frac{P_kc_k}{|P_kc_k|}\to-\omega,\quad P_kq_k\to(u+\ell)\omega\ \text{ for some }q_k\in[c_k,y_k]\subset K'_k .
+\end{equation}
+
+\emph{Step 4: two bad directions.} The relative interior points of $\supp\rho$ form a convex set that is not contained in a line. So we can choose two of them, $x^1$ and $x^2$, whose directions $\omega_1$, $\omega_2$ are different and have an angle $\angle(\omega_1,\omega_2)<\alpha$, where $\alpha>0$ is a small number that depends only on $T$, $u$, $r_0$, $\theta_0$ and is fixed below. By \eqref{eq:many} there are, for infinitely many $k$, bad points $x_k^1$, $x_k^2$ with $x_k^i\to x^i$. Step~3 gives a subsequence and $c_k^i$, $y_k^i$, $q_k^i$, $\ell_i$ with \eqref{eq:data}, $i=1,2$. Let $v:=(u+\ell_2)\omega_2$. By \eqref{eq:known} for $c_k^1$, $q_k^2$ and $B_0$, and by \eqref{eq:data},
+\[
+\limsup_{k\to\infty}|[P_kc_k^1,P_kq_k^2]\cap B_0|\ \le\ \limsup_{k\to\infty}\delta'_k\bigl(|P_kc_k^1-P_ky_k^1|+3\bigr)\ \le\ \ell_1 .
+\]
+The segments on the left converge on bounded sets to the half-line $\{v-r\omega_1:r\ge0\}$. If $\alpha$ is small, this half-line meets the sphere $|x|=u$. Let $v-\bar r\omega_1$ be the first point of this kind; for small $\alpha$ the points $v-r\omega_1$, $0<r<\bar r$, lie in $\intr B_0$. (For $\omega_1=\omega_2$ this is the segment from $(u+\ell_2)\omega_2$ to $u\omega_2$, and $\omega_2$ lies in a compact subset of $\intr\Gamma$.) So the limit inferior of the left side is at least $\bar r$, and $\bar r\le\ell_1$. As $v\notin\R\omega_1$, the triangle inequality is strict: $u+\ell_2=|v|<|v-\bar r\omega_1|+\bar r=u+\bar r$. Hence $\ell_2<\bar r\le\ell_1$. By symmetry $\ell_1<\ell_2$. This contradiction finishes the proof of Proposition~\ref{p:gap}.\hfill$\square$
+
+\subsection{Proof of Theorem~\ref{t:main}\textup{(b)}}\label{ss:conclusion}
+Let $w>0$, and let $\eta$ be the number of Proposition~\ref{p:gap}. Let $\mathcal R$ be the set of all log-concave probability measures $\rho$ on $T$ with $\rho(T\setminus L^w)\ge w$ for all lines $L$; it is compact in the weak topology. There is $\eps>0$ such that $\rho(B(x,\eps))\le\eta$ for all $\rho\in\mathcal R$ and $x\in T$. Otherwise there are $\rho_j\in\mathcal R$ and $x_j\in T$ with $\rho_j(B(x_j,1/j))>\eta$, and a limit $\rho\in\mathcal R$ has an atom. Then $\rho$ is a point mass, which contradicts $\rho(T\setminus L^w)\ge w$ for a line $L$ through this point.
+
+Let $x\in T$, $A_1:=A_0\setminus(T\cap B(x,\eps))$, and take an instance that is not $w$-degenerate on $T$. If $\nu(T)=0$, then $\nu(K\setminus A_1)=\nu(B_0)\le\beta$. If $\nu(T)>0$, then $\nu(\,\cdot\,\cap T)/\nu(T)\in\mathcal R$, and
+\[
+\nu(K\setminus A_1)=\nu(B_0)+\nu(T\cap B(x,\eps))\ \le\ \nu(B_0)+\eta\,\nu(T)\ \le\ \beta .
+\]
+Finally $|K\setminus A_1|=|B_0|+|T\cap B(x,\eps)|>|B_0|$.\hfill$\square$
+
+\begin{remark}\label{r:more}
+(a) The numbers $\eta$ and $\eps$ depend only on $n,\delta,s,\theta_0,T,w$, and not on the instance, its dimension $N$ or the point $x$. They come from a compactness argument, so the proof gives no explicit values.
+
+(b) By Remark~\ref{r:max} the first case of the proof works if $\max(\delta'_k,\bo_k)\ge\delta_0$. So for instances that are not full, the condition $\delta'\ge w$ in the definition of ``not $w$-degenerate'' can be weakened to $\max(\delta',1-\mu'(C')^{\delta'})\ge w$.
+
+(c) What the second case uses is this. From a far point, $B_0$ is a curved shell, and among all parallel lines that meet $\{|x|<u\}$ the line through $0$ crosses the shell in the shortest segment. So the core condition for a point far away on a line through $0$ is not sharp for this line, because it has to hold for the parallel lines as well.
+\end{remark}
+
+\section{Finitely many instances with several copies}\label{sec:copies}
+In this section we prove Theorem~\ref{t:copies}. Let $n\ge2$. The set $Q(B)$ grows with $B$. So it suffices to treat one instance with several copies; for a finite family we take the smallest $\eps$. Let $b:=\mu'(C')$, so $\bo=1-b^{\delta'}$, and $\mu'(Q(G))\le\bo$ for all $G\in\cG$ by \eqref{eq:copies}. As in Section~\ref{ss:first}, a measure that has a positive density on an open interval of a line and is carried by $K'$ lives on an interval contained in $K'$.
+
+\subsection{Reductions}\label{ss:red}
+If $b=0$, then $\bo=1$ and there is nothing to prove. If $b=1$, then $\bo=0$. So $\mu'(P_j^{-1}(G))=0$ for all $G\in\cG$ and all $j$, and by Lemma~\ref{l:test}(a) $\mu'(P_j^{-1}(\Omega))=0$. Hence $\mu'(Q(B_0\cup B(x,\eps)))=0$ if $B(x,\eps)\subset\Omega$. Let $0<b<1$. We replace $\R^N$ by the affine hull of $\supp\mu'$, $K'$ by the set of the relative interior points of $\supp\mu'$ in $K'$, and $M'$, $C'$ by their intersections with the new $K'$. Then \eqref{eq:known} remains true, and we may assume that $\mu'$ has a positive density on $K'\subset\R^N$.
+
+If $\mu'(Q(B_0))<\bo$, then $\mu'(Q(B_0\cup B(x,\eps)))\le\mu'(Q(B_0))+\sum_j\mu'(P_j^{-1}(B(x,\eps)))<\bo$ for small $\eps$, unless $x$ is an atom of some $(P_j)_*\mu'$. These measures are log-concave, so there are at most $m$ such points. From now on let
+\begin{equation}\label{eq:tight}
+\mu'(Q(B_0))=\bo,\qquad 0<b<1 .
+\end{equation}
+The sets $O_j:=(K'\cap P_j^{-1}(\Omega))\setminus Q(B_0)$ are open, because $M'$ and $B_0$ are closed. We shall show:
+\begin{equation}\label{eq:empty}
+\text{if }P_j\text{ is onto }\R^n,\text{ then }O_j=\emptyset .
+\end{equation}
+This proves the theorem. If $P_j$ is not onto, its image lies in a hyperplane. Let $x\in\Omega$ be outside of these hyperplanes. For small $\eps$ the ball $B(x,\eps)\subset\Omega$ does not meet them, so $Q(B_0\cup B(x,\eps))\setminus Q(B_0)$ is contained in the union of the sets $O_j$ for which $P_j$ is onto, and it is empty. Hence $\mu'(Q(K\setminus A_1))=\bo$.
+
+\subsection{Tight needles are radial}\label{ss:tight}
+Here a \emph{needle} is a log-concave probability measure $\sigma$ with $\sigma(C')=b$ that has a positive density on an open interval $I_\sigma\subset K'$ of a line and is carried by $I_\sigma$. By \eqref{eq:sigma}, $\sigma(Q(G))\le\bo$ for all $G\in\cG$. We call $\sigma$ \emph{tight} if $\sigma(Q(B_0))=\bo$.
+\begin{lemma}\label{l:radial}
+Let $\sigma$ be a tight needle and $x'\in I_\sigma\cap O_j$. Then $P_j$ is not constant on $I_\sigma$, and $P_j(I_\sigma)\subset\R P_j(x')$.
+\end{lemma}
+\begin{proof}
+If $P_j$ is constant on $I_\sigma$, then $P_j(I_\sigma)\subset\Omega$, so $C'\cap I_\sigma=\emptyset$ by Lemma~\ref{l:test}(a), in contradiction to $\sigma(C')=b>0$. Suppose that the line through $P_j(I_\sigma)$ does not contain $0$. A neighbourhood of $x'$ in $I_\sigma$ belongs to $O_j$. For $x''$ in this neighbourhood the points $\hat x'':=uP_j(x'')/|P_j(x'')|$ are pairwise different, because each ray from $0$ meets the line at most once. They lie on the sphere $|x|=u$. The sets $P_1(I_\sigma),\dots,P_m(I_\sigma)$ lie on $m$ lines, and these lines meet the sphere in at most $2m$ points. So we can choose $x''$ and $\rho>0$ such that $B(\hat x'',\rho)$ does not meet these lines. By Lemma~\ref{l:test}(b) for $T_1=\{P_j(x'')\}$ there is $\eps>0$ with $G:=(B_0\setminus B(\hat x'',\rho))\cup B(P_j(x''),\eps)\in\cG$. The set $Q(G)$ contains $Q(B_0)\cap I_\sigma$ and also a neighbourhood of $x''$ in $I_\sigma$, which is disjoint from $Q(B_0)$. So $\sigma(Q(G))>\sigma(Q(B_0))=\bo$, a contradiction.
+\end{proof}
+
+\subsection{Planes}\label{ss:planes}
+We prove \eqref{eq:empty}. Suppose that $P_j$ is onto and $O_j\ne\emptyset$. Then $N\ge n\ge2$. Let $P_j^0$ be the linear part of $P_j$ and $x'_0\in O_j$. As $n\ge2$, there is $e\in\R^N$ such that $P_j^0e$ is not parallel to $P_j(x'_0)$. Let $U\subset O_j$ be an open ball around $x'_0$ such that $P_j^0e$ is not parallel to $P_j(x')$ for all $x'\in U$. By Lemma~\ref{l:test}(a), $U\cap C'=\emptyset$.
+
+Lemma~\ref{l:needles} with $E=\R e$ gives $\mu'=\int\sigma\,d\Lambda(\sigma)$, where almost every $\sigma$ is log-concave with $\sigma(C')=b$, $\sigma(K')=1$ and has a density on a line or a plane $J_\sigma$ that is parallel to $e$. By \eqref{eq:sigma}, $\sigma(Q(B_0))\le\bo$, and by \eqref{eq:tight} there is equality for almost every $\sigma$. Since $\mu'(U)>0$, we can fix such a $\sigma$ with $\sigma(U)>0$. If $J_\sigma$ is a line, then $\sigma$ is a tight needle in the direction $e$ that meets $U\subset O_j$, and by Lemma~\ref{l:radial} $P_j^0e$ is parallel to $P_j(x')$ for some $x'\in U$, a contradiction.
+
+So $J_\sigma$ is a plane. By Lemma~\ref{l:needles} in this plane, with $E=\{0\}$, we have $\sigma=\int\sigma'\,d\Lambda'(\sigma')$ with needles $\sigma'$ in $J_\sigma$, and as before almost all of them are tight. Let $U_\sigma$ be the set of the relative interior points of $\supp\sigma$ in $U$; it is open in $J_\sigma$, and $\sigma(U_\sigma)>0$. Let $\sigma'$ be a tight needle and $x'\in I_{\sigma'}\cap U_\sigma$. By Lemma~\ref{l:radial}, $P_j^0$ maps the direction of $\sigma'$ to a nonzero multiple of $P_j(x')$, while $P_j^0e$ is not parallel to $P_j(x')$. So $P_j$ is injective on $J_\sigma$, and $P_j(J_\sigma)$ is the plane spanned by $P_j(x')$ and $P_j^0e$; it contains $0$. We identify $J_\sigma$ with this linear plane in $\R^n$. Then $U_\sigma\subset\Omega$, $0\notin U_\sigma$, $\sigma$ has a log-concave density on the plane, and almost every needle $\sigma'$ that meets $U_\sigma$ is tight and lies on a line through $0$.
+
+Let $x_0\in U_\sigma$, and let $\tau$, $\kappa$, $\theta$ be so small that all points $x\in\Gamma_\theta$ of the plane with $z_1-\kappa<x\cdot\omega_0<z_3+\kappa$ belong to $U_\sigma$; the notation is that of Section~\ref{ss:cones}. Let $\sigma'$ be a tight needle on a line $L$ through $0$ that meets $S_2(\tau,\kappa,\theta)$. Then $J:=\{x\in L:z_1-\kappa<x\cdot\omega_0<z_3+\kappa\}$ is contained in $U_\sigma$ and does not meet $C'$ or $Q(B_0)$. Lemma~\ref{l:one} with $d=0$ gives $\sigma'(S_2)\le\sqrt{\sigma'(S_1)\sigma'(S_3)}$ for $S_i=S_i(\tau,\kappa,\theta)$. We integrate over $\sigma'$ and get $\sigma(S_2)\le\sqrt{\sigma(S_1)\sigma(S_3)}$ for all small $\tau$, $\kappa$, $\theta$. This contradicts Lemma~\ref{l:cones} for $\rho=\sigma$. So \eqref{eq:empty} holds, and Theorem~\ref{t:copies} is proved.\hfill$\square$
+
+\begin{remark}[two extensions]\label{r:ext}
+(a) That $M'$ is relatively closed was used only to see that the sets $O_j$ are open. For an instance as in Definition~\ref{d:inst} we have $m=1$ and $M'\cap P^{-1}(K)=\emptyset$, so $O_1=K'\cap P^{-1}(\Omega)$ is open for every Borel set $M'$. Hence Theorem~\ref{t:copies} holds for finite families of such instances, and it says that $\nu(K\setminus A_1)\le\beta$ for all members.
+
+(b) One may also add a fixed set over $K\setminus C$. Let $D\subset K'$ be relatively closed, $A':=D\cup(K'\setminus Q(K\setminus A))$ and $Q_D(B):=Q(B)\setminus D$, so that $K'\setminus A'=Q_D(K\setminus A)$, and let $C'\subset(A')_{\delta'}$ for all $A\in\cA$. Then Theorem~\ref{t:copies} holds with $Q_D$ in the place of $Q$. In the proof one puts $O_j:=(K'\cap P_j^{-1}(\Omega))\setminus(Q(B_0)\cup D)$, which is an open set. Lemma~\ref{l:test}(a) now gives $C'\cap P_j^{-1}(K\setminus C)\subset D$, so again $U\cap C'=\emptyset$. If $P_j$ has a constant value $x$ on $I_\sigma$ in Lemma~\ref{l:radial}, then for $G=B(x,r)\in\cG$ the set $Q_D(G)\cap I_\sigma=I_\sigma\setminus D$ contains $Q_D(B_0)\cap I_\sigma$ and a neighbourhood of $x'$ in $I_\sigma$; so $\sigma(Q_D(G))>\bo$, a contradiction. The rest is unchanged.
+\end{remark}
+
+\section{What is covered and what is not}\label{sec:scope}
+
+\subsection{Covered}\label{ss:covered}
+The theorems allow all dimensions $N$, all convex sets $K'$ and all log-concave measures; restrictions to smaller bodies, larger bodies with added sets, and liftings; all values of $\delta'$, where in Theorem~\ref{t:main}(b) $\delta'$ is bounded from below if $M'\ne\emptyset$; and in Theorem~\ref{t:copies} several affine copies of $A$ in one application. The definition of $A_\delta$ may be used on all segments in order to find $C'$. An instance may be chosen after $A$, for example with parameters that depend on $|A|$ as in the argument for the Brunn--Minkowski inequality, as long as $C'$ lies in the core for all $A\in\cA$. The conclusions of some instances may be used to find $C'$ for others, because they hold for all $A\in\cA$. Limits of instances, such as $R\to\infty$ in Theorem~\ref{t:main}(a), are covered by Theorem~\ref{t:main}(b), because $A_1$ satisfies all inequalities of the sequence; Theorem~\ref{t:copies} is about finite families only.
+
+\emph{Products} are covered as well. Let $(K'_i,\mu'_i,P_i,D'_i,\delta')$, $i\le m$, be data as in Definition~\ref{d:inst} with the same $\delta'$, let $A'_i$ be the corresponding sets, $A':=A'_1\times\dots\times A'_m$, $\mu':=\mu'_1\otimes\dots\otimes\mu'_m$, and let $C'\subset(A')_{\delta'}$ for all $A\in\cA$, $C'$ compact. The projections $C'_i$ of $C'$ satisfy $C'_i\subset(A'_i)_{\delta'}$, because one can move one coordinate alone. So the conclusion $\mu'(A')=\prod\mu'_i(A'_i)\ge\prod\mu'_i(C'_i)^{\delta'}\ge\mu'(C')^{\delta'}$ follows from the conclusions of the $m$ single instances with the cores $C'_i$, and Theorem~\ref{t:main}(b) applies to these.
+
+\subsection{Not covered}\label{ss:notcovered}
+\begin{itemize}
+\item[(1)] Infinite families of instances with several copies of $A$ that are not products.
+\item[(2)] Infinite families of instances that are not full, with $\delta'\to0$ \textup{(}and $1-\mu'(C')^{\delta'}\to0$, see Remark~\ref{r:more}(b)\textup{)}. Finite families of both kinds are covered by Theorem~\ref{t:copies} and Remark~\ref{r:ext}.
+\item[(3)] Sets $A'$ that are built from $A$ in another way: infinite families with fixed sets that are added over $K\setminus C$; unions of several preimages of $A$; preimages of sets that are derived from $A$, such as $A_{\delta_1}$; preimages under maps that are not affine. For $n=1$ the derivation in \cite[Section~6.2]{DF} uses a map of the last kind: the interval is cut at a point, and a long interval is inserted.
+\item[(4)] \emph{Cores that depend on $A$.} In Definitions~\ref{d:inst} and~\ref{d:copies} one set $C'$ has to lie in $(A')_{\delta'}$ for all $A\in\cA$. A derivation that uses for each $A$ another set $C'(A)\subset(A')_{\delta'}$ is not covered, and the example below shows that Proposition~\ref{p:gap} is false for such data. If $C'(A)$ is the whole core of $A'$, then the conclusion of \eqref{eq:lc} is an inequality between two unknown numbers. It holds for every Borel set $A$, also for $A_1$. A derivation of this kind has to use more information on the cores.
+\item[(5)] Derivations that use the definition of $A_\delta$ outside of the applications of \eqref{eq:lc}. The known proofs of \eqref{eq:sharp} are of this kind.
+\end{itemize}
+
+\emph{Example for \textup{(4)}.} Let $n\ge2$, let $v$ be a unit vector in the interior of $\Gamma$, let $W$ be a small ball around $0$ in the hyperplane $v^\perp$, and let $0<\ell\le1-u$, $\kappa>0$, $0<\delta'<1$. For $h\in W$ and $t\in\R$ let $f(h+tv):=\sqrt{u^2-|h|^2}+\ell-t$. This function is concave. Let $K':=\{h+tv:h\in W,\ f(h+tv)>0\}$, an open convex set, let $\mu'$ be the probability measure on $K'$ with the density $\mathrm{const}\cdot e^{\kappa t}$ at $h+tv$, $P:=\mathrm{id}$ and $D':=K'\setminus K$. Then $M'=\emptyset$. For small $W$ we have $K'\cap B_0=\{0<f\le\ell\}$. So $A_0':=(K'\cap A_0)\cup D'=\{x\in K':f(x)>\ell\}$. If $f(x)\ge\ell/\delta'$ and $y\in K'$, then $f((1-\theta)x+\theta y)>(1-\theta)\ell/\delta'\ge\ell$ for $0<\theta\le1-\delta'$. Hence $\{f\ge\ell/\delta'\}$ is contained in the core $(A_0')_{\delta'}$. On each line $h+\R v$ the set $\{f>\ell\}$ has the share $e^{-\kappa\ell}$ of the measure, and $\{f\ge\ell/\delta'\}$ has the share $e^{-\kappa\ell/\delta'}$. So
+\[
+\mu'(A_0')=e^{-\kappa\ell}=\mu'(\{f\ge\ell/\delta'\})^{\delta'} .
+\]
+If we were allowed to take $C'=(A_0')_{\delta'}$ for $A=A_0$, we would get $\nu(B_0)=\beta$, without any gap, although $\nu$ is not close to a line on a ball $T\subset K'\cap\Omega$.
+
+Whether Theorem~\ref{t:main}(b) can be extended to families as in (1) and (2) is not discussed here.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{NSV}
+
+\bibitem[BN]{BN} S.~G.~Bobkov and F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. in J. Math. Sci. (N.Y.) \textbf{152} (2008), no.~6, 826--839. Page numbers refer to the Zapiski version.
+
+\bibitem[Bor]{Bor} C.~Borell, \emph{Convex set functions in $d$-space}, Period. Math. Hungar. \textbf{6} (1975), no.~2, 111--136.
+
+\bibitem[DF]{DF} Curated by Paata Ivanisvili, \emph{From the dimension-free dilation inequality to the sharp one: an obstruction and a sufficient property}, companion preprint, 2026.
+
+\bibitem[DL]{DL} Curated by Paata Ivanisvili, \emph{Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and gap certificates}, companion preprint, 2026.
+
+\bibitem[Fra]{Fra} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090; arXiv:0807.0080.
+
+\bibitem[KLS]{KLS} R.~Kannan, L.~Lov\'asz and M.~Simonovits, \emph{Isoperimetric problems for convex bodies and a localization lemma}, Discrete Comput. Geom. \textbf{13} (1995), no.~3--4, 541--559.
+
+\bibitem[Kla]{Kla} B.~Klartag, \emph{Needle decompositions in Riemannian geometry}, Mem. Amer. Math. Soc. \textbf{249} (2017), no.~1180; arXiv:1408.6322.
+
+\bibitem[LS]{LS} L.~Lov\'asz and M.~Simonovits, \emph{Random walks in a convex body and an improved volume algorithm}, Random Structures Algorithms \textbf{4} (1993), no.~4, 359--412.
+
+\bibitem[NSV]{NSV} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The geometric Kannan--Lov\'asz--Simonovits lemma, dimension-free estimates for volumes of sublevel sets of polynomials, and distribution of zeroes of random analytic functions}, Algebra i Analiz \textbf{14} (2002), no.~2, 214--234; English transl. in St.~Petersburg Math. J. \textbf{14} (2003), no.~2, 351--366; arXiv:math/0108212.
+
+\end{thebibliography}
+
+\end{document}
