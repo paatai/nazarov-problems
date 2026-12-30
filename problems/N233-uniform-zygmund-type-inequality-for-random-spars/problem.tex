@@ -38,8 +38,8 @@
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: the answer is yes for every $p<1$. There is a function $F>0$ that depends
 only on $p$ such that, with probability tending to $1$ as $n\to\infty$, the inequality of the question holds for all trigonometric polynomials with spectrum
-in $A_n$ and all measurable sets $E$ of positive measure. The set $E$ may depend on $A_n$ and on the polynomial. The paper gives an explicit, but very small function $F$; the true
-order is not known. The paper is a draft, and its audit is pending. See the section \emph{Our progress} below; the earlier partial results of this project are listed at its end.
+in $A_n$ and all measurable sets $E$ of positive measure. The set $E$ may depend on $A_n$ and on the polynomial. The paper gives a very small function $F$ that is explicit up to the value of one constant; the true
+order is not known. The paper is final, passed two independent paper audits. See the section \emph{Our progress} below; the earlier partial results of this project are listed at its end.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -93,7 +93,7 @@ realized as a random subset of such a set, so the same holds for $A_n$. This han
 $\int_{[0,2\pi]\setminus E}|P|^2\le C\,|[0,2\pi]\setminus E|^{1-2/q}\int_0^{2\pi}|P|^2$. No estimate uniform in small $|E|$ is
 known for $\Lambda(q)$ sets.
 \item \emph{Single sets $E$.} If $\Lambda$ is a $\Lambda(q)$ set with $q>2$, then $C(E,\Lambda)<\infty$ for every $E$ with $\mu(E)>0$. This is a theorem of
-Miheev \cite{Mi}; Fournier \cite{Fo} and Hare \cite{Ha} extended it to larger classes of spectra. The constant depends on $E$ and $\Lambda$. For random spectra and sets
+Miheev \cite{Mi}; Hare \cite[Theorem~A]{Ha} extended it to a formally larger class of spectra (the uniformizable $\Lambda(2)$ sets), which Fournier \cite[Theorem~2 and Remark~7]{Fo} had treated before for gaps that tend to infinity. The constant depends on $E$ and $\Lambda$. For random spectra and sets
 $E$ of measure close to $1$ see also Iosevich, Jaming and Mayeli \cite[Theorem~3.7]{IJM}.
 \item \emph{Related open problems.} Whether the $\Lambda(p)$ property implies uniform estimates of this kind is the
 Kislyakov-type conjecture in Nazarov's note \cite[p.~122 of the Russian original]{Naz92} (problem N127 of this collection, catalog id P004-Q3);
@@ -121,7 +121,7 @@ for all trigonometric polynomials $P$ with spectrum in $A_n$ and all measurable 
 The set $E$ may depend on $A_n$ and on $P$, and there is no restriction on the number of terms of $P$. So the answer to the question is yes. (Here $\mu(E)=|E|/(2\pi)$. For $p<\frac12$ the answer was known, see Section~\ref{sec:prev}.) The theorem is true for all
 random sets $A_n\subset\{1,\dots,n\}$ with $\P(S\subset A_n)\le n^{-(1-p)\#S}$ for all $S$, for example for independent selectors with mean $n^{p-1}$.
 
-\medskip\noindent\emph{Quantitative form} (Theorem~1.1 of the paper; not yet checked by a paper auditor). For every $\alpha\ge1$ there is a number $C=C(p,\alpha)$ such that for every $n$, with probability at least $1-n^{-\alpha}$, the inequality holds with
+\medskip\noindent\emph{Quantitative form} (Theorem~1.1 of the paper; checked by both paper auditors). For every $\alpha\ge1$ there is a number $C=C(p,\alpha)$ such that for every $n$, with probability at least $1-n^{-\alpha}$, the inequality holds with
 $F(x)=\exp\bigl(-\exp(\exp(C\,x^{-C}))\bigr)$.
 
 \subsection*{Outline of the proof}
@@ -149,8 +149,8 @@ $|f_0|^2/(\theta M)$ is for large $M$ close in $L^1$ to $\theta|f|^2/M$ plus a c
 \emph{Step 3: from Step 2 to the theorem.} This step is deterministic, and it works for every finite set $A\subset\Z$ for which there is a dimension bound as in Step~2. Suppose that a normalized polynomial $f$ is extremely small on a set $E$. We construct spaces
 $V_1,V_2,\dots,V_M$ of polynomials with spectrum in $A$ and with $\dim V_k=k$ that are small on slowly decreasing sets, in contradiction to Step~2. We start with $V_1=\C f$. If $V=V_k$ is small on $Z$, then the shifted space $V_y=\{g(\cdot+y)\colon g\in V\}$ is small on $Z-y$. The distance of $V_y$ from $V$ depends
 continuously on $y$, and it is $0$ for $y=0$. It cannot be very small for all $y$, since then $V$ would be close to a space that is spanned by $k$ characters, and by Tur\'an's lemma such a space contains no function that is small on $Z$. So there is a shift for which the distance has a prescribed small value. Then $V_y$ contains a function that gives a new
-direction, and the space spanned by $V$ and this function is still small on a set that is almost as large as $Z$. All constants can be followed, and this gives an explicit $F$. If one uses Nazarov's method from \cite[\S\S3.3, 3.4]{Naz93} instead of this argument, one gets the better bound
-$C(E,A_n)\le\exp(\exp(C m^{-C}))$ for all $E$ with $\mu(E)\ge m$ and all $n\ge\exp(\exp(C m^{-C}))$. \hfill$\square$
+direction, and the space spanned by $V$ and this function is still small on a set that is almost as large as $Z$. All constants can be followed, and this gives the form of $F$ stated above. If one uses Nazarov's method from \cite[\S\S3.3, 3.4]{Naz93} instead of this argument, one gets the better bound
+$C(E,A_n)\le\exp(\exp(C m^{-C}))$ for all $E$ with $\mu(E)\ge m$ and all $n\ge\exp(\exp(C m^{-C}))$, with probability at least $1-n^{-\alpha}$. \hfill$\square$
 
 \medskip\noindent\emph{A second proof.} There is a second, independent proof of the dimension bound. It gives more: for all $\delta>0$ there are $\varepsilon>0$ and $M$ such that, with probability at least $1-n^{-\alpha}$ for large $n$, for \emph{all} real functions $\varphi$ with $|\varphi|\le1$
 and $\sup_r|\hat\varphi(r)|\le\varepsilon$ (which may depend on $A_n$) the matrix $(\hat\varphi(b-a))_{a,b\in A_n}$ has fewer than $M$ eigenvalues $\ge\delta$.
@@ -164,7 +164,7 @@ We do not know whether for fixed $m$ and $n\to\infty$ a power of $m$ is sufficie
 
 \subsection*{State of the checks}
 Two independent proofs were written (routes A and B). Each of them passed a hostile audit without a mathematical correction. A blind reader who knew only the statements of the theorems and of the key lemmas of route~B reconstructed complete proofs of all of them (blind reconstruction at level~2,
-29~December 2026); some of these proofs are used in the paper. A second blind reader, who knew only the statements of the theorems, proved all of them, too (blind reconstruction at level~1, finished on the same day). These checks concern the theorem, the bound in Step~2, \eqref{eq:low} and the estimate for $\|f\|_q$. The additional statement in the paragraph ``A second proof'' (route~A) has passed the hostile audit, but there is no blind reconstruction of it. The quantitative form and the paper as a whole are not yet audited.
+29~December 2026); some of these proofs are used in the paper. A second blind reader, who knew only the statements of the theorems, proved all of them, too, by a partly different route (blind reconstruction at level~1, finished on the same day); these proofs have not been checked by another reader. These checks concern the theorem, the bound in Step~2, \eqref{eq:low} and the estimate for $\|f\|_q$. The additional statement in the paragraph ``A second proof'' (route~A) has passed the hostile audit, but there is no blind reconstruction of it. The paper as a whole, with the quantitative form, has passed two independent paper audits (29~December 2026).
 
 \subsection*{Earlier partial results}
 Qualitatively the following results are contained in the theorem. They were found before it, and they give more explicit constants, exponents or rates in special cases. Write $m=\mu(E)=|E|/(2\pi)$, and for $j\in\{1,2\}$ let $\ell_j=\lceil j/(1-p)\rceil-1$,
@@ -208,7 +208,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 \medskip\noindent Papers (all: Curated by Paata Ivanisvili):
 \begin{itemize}
 \item \emph{Polynomials with random sparse spectrum on sets of positive measure},\\
-\texttt{paper/random-spectra-zygmund/main.pdf}, 34~pp.; draft, paper audit pending. It contains a complete proof of the theorem.
+\texttt{paper/random-spectra-zygmund/main.pdf}, 34~pp., version~2.1; paper final, passed two independent paper audits. It contains a complete proof of the theorem.
 \item \emph{On Nazarov's question about polynomials with random sparse spectrum},\\
 \texttt{paper/random-sparse-zygmund/main.pdf}, 26~pp., version~2.2; paper final, passed two independent paper audits. It contains (i)--(viii); it was written before the theorem, and a note of 29~December 2026 in it points to the theorem.
 \item \emph{A uniform Zygmund theorem for Sidon sets},\\

@@ -7,6 +7,25 @@ Curated by Paata Ivanisvili
 | draft 0.1 (29 December 2026, 17:57 PT) | text after route B (compactness in place of the finite argument), Section on route A |
 | version 1.0 (29 December 2026, 18:16 PT; main.tex md5 cbae5834fa631a7a4cb47055e1501083) | both hostile audits built in: finite argument (Lemma F of audit B) in place of the compactness proof, explicit F for all measures at once, failure probability n^{−α}, credits |
 | **version 2.0** (29 December 2026, 18:50 PT) | shorter and stronger proofs from the blind reconstruction B (level 2) built in. New Section 3; new proofs in Sections 4, 6.3, 7, 9; Sections 1, 2.2, 5.3, 6, 8, 10.1, 10.2 adapted |
+| **version 2.1** (29 December 2026, 20:07 PT; main.tex md5 ca07d532a111801abbeafe128cce5f8c) | fixes of the two paper audits (both ACCEPT WITH FIXES); no theorem, lemma, constant or number changed; FINAL |
+
+## Version 2.1 against version 2.0
+
+Exact old and new text: `code_audit2/merged_fixes.diff`. The items of the two reports are assigned to the places in `STATUS.md`.
+
+| Place | Change |
+|---|---|
+| Abstract | F is "explicit up to the value of one constant" (was "given explicitly") |
+| Section 1.2 | R(A_n) ≥ cn^{2p−1} for all large n; Hare's and Fournier's theorems are described exactly; what the number c in the quotation of [RS] depends on |
+| After Theorem 1.7 | the compression is the sum of an operator of rank less than 2M and an operator of norm less than δ, where ε and M depend on δ (was "compact, uniformly in n and φ") |
+| Section 1.5 | ½ < p < 1 in the quotation of [RS, Theorem 1.8] |
+| Section 1.6 | the method: Zygmund and, in its quantitative form, Nazarov; pointer to Section 1.2 for Fournier and Hare; "in finite abelian groups" |
+| Section 1.7 | which sections Section 10 uses |
+| Section 8 | second source for Theorem 8.1; new reference [NNS] |
+| Section 9 | title without warnings; Section 9.1: range of p in [RS, Lemma 7.3] |
+| Section 10.7 | the proof of Lemma 10.6(a) does not use the condition ‖h‖_q ≤ B‖h‖_2 |
+| Section 11.1 | last paragraph: ℓβ ≥ 2 (was ℓβ > 2) |
+| References | [RS]: version 2.2 |
 
 ## Version 2.0 against version 1.0
 

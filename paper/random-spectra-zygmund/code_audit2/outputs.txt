@@ -1,0 +1,39 @@
+Curated by Paata Ivanisvili
+Outputs of the programs of paper audit 2 (python3, numpy). Evidence only; the proofs do not use them.
+
+== constants.py
+all relations confirmed
+
+== lemmas_2_and_3.py
+Lemma 2.2 min log(ratio/bound) 11.79522941097904  Lemma 2.3 10.86971290144822
+Lemma 3.1 max sum alpha^2 = 2.8811932327440335 (bound 5)
+Lemma 2.5 ok
+Lip 2.9975676630795474
+
+== lemmas_6_3_and_10_9.py
+Lemma 6.3: max of theta*M*E int = 0.7163848639063624 (bound 21)
+Lemma 10.9: max of kappa^2 M E int/p(T) = 1.3352658478088328 (bound 84)
+Prop 7.1 identities ok
+
+== sampling_one_scale.py
+2 40 0.3 theta*M*E||..||^2 = 0.326 (bound 21)
+5 100 0.2 theta*M*E||..||^2 = 0.229 (bound 21)
+20 200 0.2 theta*M*E||..||^2 = 0.262 (bound 21)
+50 300 0.1 theta*M*E||..||^2 = 0.238 (bound 21)
+100 300 0.3 theta*M*E||..||^2 = 0.447 (bound 21)
+
+== small_shifts.py
+violations of (c): 0
+
+== example_after_theorem_1_7.py
+100 31 eigenvalues >= eps: at least 7
+1000 177 eigenvalues >= eps: at least 30
+10000 1000 eigenvalues >= eps: at least 98
+100000 5623 eigenvalues >= eps: at least 284
+1000000 31622 eigenvalues >= eps: at least 922
+
+== progressions.py
+400 0.085
+1600 0.0975
+6400 0.1375
+25600 0.1425
