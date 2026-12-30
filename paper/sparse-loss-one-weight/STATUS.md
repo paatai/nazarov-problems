@@ -4,11 +4,15 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**29 December 2026, 20:18 PT: a dated note in Section 14, item 6; the paper stays FINAL.** The item said, for m = 2 and one function without weight, that the order (log[w])^(1/2) of the loss is attained for n ≥ 2. This is proved for p = 2 only (`targets/sparse-information-loss-4`, Theorem 2(b)); the upper bound is proved for all p > 1. The note says so. It also names the later paper `sparse-information-loss-multilinear` (final) for the best exponents if all functions carry the same weight; new reference [MSW]. The item is a remark on m ≥ 2; the theorems of this paper concern m = 1 and are not affected. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `d159529ce0aebef7dd215198f4ae29e9`, `main.pdf` md5 `d76c5608edea0494c5b5ab45b0b5f378`, 39 pages. 32 references. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+The text before: `main.tex` md5 `e14eb6fa5f0f08f6e488d3eaa4bee674`, `main.pdf` md5 `2f15a6b22d2a8cd1d9c1728fcef0a69a`.
+
 **What the two paper audits have read.** Both read draft 1 (26 pages). At the merge the results of part 3 of the target were added with complete proofs. **No paper auditor has seen the text of these new parts:** Sections 2.5, 3, 10–13, Lemma 4.4, the statements of Theorems 1(a), (d), 2(c), 6, 7 and Corollary 3(a), (e), and the new passages of Section 1. Their statements passed the hostile audit and the blind reconstruction of part 3, with one exception (next paragraph). The text itself was read line by line by the merger and by two further independent readers (`CHECK_new_sections.md`: fatal 0, major 0; all minor points applied). A formal paper audit of these parts is recommended. Theorems 1(a)–(c), 2(a), (b), 4 and 5 do not depend on Sections 10–13, except for the example in Theorem 4(c), which uses a short computation in Section 11.4.
 
 **One statement with a mark.** Theorem 6 (n = 2, real-analytic kernels) for the *exceptional* families, formula (12.2): the blind reconstruction does not contain this case. The proof (Section 12.4) is by the author of part 3; it was checked by the hostile audit and by one reader of the new text, but there is no second independent proof. The paper says so after Theorem 6. For all other families Theorem 6 has two independent proofs.
 
-- **Title:** Sparse operators and one family of singular integrals on a weighted space. **Pages:** 39, 31 references. **Date:** 22 December 2026.
+- **Title:** Sparse operators and one family of singular integrals on a weighted space. **Pages:** 39, 32 references (31 before the note). **Date:** 22 December 2026, note of 29 December 2026.
 - **Problem:** N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14), partial.
 - **Targets:** `targets/sparse-information-loss-2/` and `targets/sparse-information-loss-3/` (see `AUDIT.md` in both folders). Part 4 (m-linear operators, `targets/sparse-information-loss-4/`) does not fit into this paper; it is one remark with a reference (Section 14, item 6).
 - **Paper audits:** `AUDIT_paper_1.md` af59318e02b3b9eb2f78418610dca293 (fatal 0, major 0, minor 4); `AUDIT_paper_2.md` 94ccfb8319e5437d5260f055fce85e09 (fatal 0, major 2, minor 7; the major points: a withdrawn preprint was cited, and Theorem 5 was out of date).
@@ -18,8 +22,8 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 | file | md5 |
 |---|---|
-| `main.tex` | e14eb6fa5f0f08f6e488d3eaa4bee674 |
-| `main.pdf` | 2f15a6b22d2a8cd1d9c1728fcef0a69a (changes with every build) |
+| `main.tex` | d159529ce0aebef7dd215198f4ae29e9 (before the note of 29 December 2026: e14eb6fa5f0f08f6e488d3eaa4bee674) |
+| `main.pdf` | d76c5608edea0494c5b5ab45b0b5f378 (changes with every build) |
 | `main.tex` of draft 1 (audited) | 6fde1591d44f68f7a12b6b63d0d28cae |
 
 Build: pdfTeX, three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed. No proof uses a computation.

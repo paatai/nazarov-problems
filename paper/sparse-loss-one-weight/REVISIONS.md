@@ -2,6 +2,19 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/sparse-loss-one-weight
 
+## Note of 29 December 2026, 20:18 PT (Section 14, item 6); the paper stays FINAL
+
+1. `main.tex`, line 1685 (Section 14, item 6; inserted)
+```
+(Note added on 29~December 2026: it is proved in \cite{ML} for $p=2$ only that the order $(\log[w])^{1/2}$ is attained; the upper bound is proved for all $p>1$. If all functions carry the same weight, the best exponents of $[w]$ are found in the later companion paper \cite{MSW} for two natural families: the components $R_1^{(1)},\dots,R_1^{(m)}$, $n\ge2$, and, if $p\ge2$, all components of the $m$-linear Riesz transforms together.)
+```
+2. `main.tex`, line 1699 (references, new entry [MSW]; inserted)
+```
+\bibitem{MSW} Curated by Paata Ivanisvili, \emph{Multilinear sparse operators and multilinear Riesz transforms on a weighted space}, companion preprint, 2026.
+```
+
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. `main.tex` md5 `d159529ce0aebef7dd215198f4ae29e9`, `main.pdf` md5 `d76c5608edea0494c5b5ab45b0b5f378`, 39 pages. The text before: `main.tex` md5 `e14eb6fa5f0f08f6e488d3eaa4bee674`, `main.pdf` md5 `2f15a6b22d2a8cd1d9c1728fcef0a69a`.
+
 ## Final version (22 December 2026): both paper audits merged, results of part 3 added
 
 Before (draft 1, the audited text): `main.tex` md5 6fde1591d44f68f7a12b6b63d0d28cae, 26 pages, 26 references. After: `main.tex` md5 e14eb6fa5f0f08f6e488d3eaa4bee674, 39 pages, 31 references.

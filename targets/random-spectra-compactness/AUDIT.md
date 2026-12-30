@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `random-spectra-compactness` (problem N233, Nazarov's unsolved problem 5; 29 December 2026, PT)
 
-**29 December 2026, 19:39 PT (first record: 18:50 PT). Both checks are passed: the hostile audits of both proofs are VALID, and two blind readers have proved all five claims B1–B5, one of them from the claims alone (level 1, complete at 19:00 PT), the other one with the statements of the key lemmas (level 2, complete at 18:16 PT); see below. The paper audit is pending.**
+**29 December 2026, 20:18 PT (first record: 18:50 PT). Both checks are passed: the hostile audits of both proofs are VALID, and two blind readers have proved all five claims B1–B5, one of them from the claims alone (level 1, complete at 19:00 PT), the other one with the statements of the key lemmas (level 2, complete at 18:16 PT); see below. The paper `random-spectra-zygmund` is final (version 2.1): two independent paper audits, both ACCEPT WITH FIXES, all fixes applied (`paper/random-spectra-zygmund/STATUS.md`).**
 
 **Subject.** Let 1/2 < p < 1 and let A_n be a random subset of {1,…,n} with n^p elements. Is there F > 0, independent of n, such that with probability 0.99 ∫_E|P|² ≥ F(|E|)∫|P|² for all trigonometric polynomials P with spectrum in A_n and all measurable sets E of positive measure? Before this target the sheet had the inequality for sets E that do not depend on A_n, for unions of few arcs, and for polynomials with at most B log n terms. This target gives the answer: **yes, for every p < 1** (all E, all P, probability tending to 1). Two constructors wrote independent proofs with different methods.
 
@@ -96,7 +96,7 @@ After these changes the Λ(q) estimate is used at one place only: uniform integr
 | A I7 | p = 1/2 is also new | Section 1.2 |
 | A I8 | wording on Corollary 1.2 of the preprint of Burstein, Iosevich and Krause | Section 9.1 |
 
-## What the paper contains beyond the checked texts (to be attacked in the paper audit)
+## What the paper contains beyond the checked texts (checked by both paper auditors: valid; one missing case in a remark of Section 11.1 was added)
 
 1. **Explicit F, for all measures at once:** Theorem 1.1 with F(x) = exp(−exp(exp(Cx^{−C}))), C = C(p,α), and failure probability n^{−α} for every n. The size of the constants (Section 6.7 and (7.1)), the count of the measures 2^{−j} (Section 7.1) and Lemma 2.3 (a Remez-type inequality for all polynomials with spectrum in {1,…,n}, by interpolation; used only for small n) were added by the writer.
 2. **Failure probability n^{−α}:** the dependence on α in Lemma 2.4, in C(δ) of Proposition 4.1, in Proposition 5.1, Corollary 5.2 and in Section 9.
