@@ -15,6 +15,7 @@ All searches and checks were run on 2026-12-06. Tools used: arXiv API (abstract 
 
 By ID: 5 SOLVED, 3 PARTIALLY SOLVED, 19 STILL OPEN, 3 UNCLEAR.
 
+- 2026-12-30: P130-Q1 / P137-Q8 is now SOLVED (preprint; every n ≥ 3), after two independent readings; one constant repaired, computer-assisted part done again by this project; see the last line of its block.
 - 2026-12-29: P130-Q2 is now SOLVED (preprint; every n ≥ 3), after two complete independent readings of the proof; see the last line of its block.
 - 2026-12-28: P137-Q3 is now SOLVED (preprint), and P130-Q2 is now PARTIALLY SOLVED (n = 3 solved, preprint), each after two complete independent readings of the proof; see the last lines of their blocks.
 - 2026-12-22: P144-Q1 is now SOLVED (unrefereed public proof), after two complete independent readings of the proof; see the last two lines of its block.
@@ -278,7 +279,7 @@ New findings that change catalogue assessments:
 
 ### P130-Q1 / P137-Q8: the fifth Busemann–Petty problem
 - Statement: For n ≥ 3, if an origin-symmetric convex body K ⊂ R^n satisfies h_K(θ)·vol_{n−1}(K ∩ θ^⊥) = C for all θ ∈ S^{n−1}, must K be an ellipsoid?
-- Status: STILL OPEN
+- Status: SOLVED (preprint), since 2026-12-30; see the line of 2026-12-30 (05:38 PT) in this block. Earlier: STILL OPEN (2026-12-06).
 - Evidence:
   - The answer is yes in a Banach–Mazur neighborhood of the ball: Alfonseca–Nazarov–Ryabogin–Yaskin (ANRY), Adv. Math. 390 (2021) 107920, DOI 10.1016/j.aim.2021.107920, arXiv:2101.08384 (P130).
   - For n = 2 the answer is no (Radon curves).
@@ -306,6 +307,7 @@ New findings that change catalogue assessments:
 - 2026-12-22, tenth entry (N112): still open in the literature. Solved by this project also for n = 13 (computer-assisted; `targets/busemann-petty-5-linear/AUDIT.md`, part A6; hostile audit and blind reconstruction VALID). So Problem 5 is answered for 5 ≤ n ≤ 13 and n ≥ n₀, and it is open for n = 3, 4 and 14 ≤ n < n₀.
 - 2026-12-28 (13:43 PT): still open; status unchanged. A second proof of the inequality vol(K)²·vol((IK)°) ≤ 64/27 in ℝ³ (Fei, line of 2026-12-22) is in D. Ryabogin, K. Tatarko, V. Yaskin and A. Zvavitch, arXiv:2612.37716v1, Theorem 1. The same preprint shows that the analogous inequality vol(K)^(n−1)·vol((IK)°) ≤ (κ_n/κ_(n−1))^n is false for every n ≥ 5, also for bodies close to the ball (Corollary 12); so the reduction of Problem 5 in ℝ³ that uses it has no direct analogue for n ≥ 5.
 - 2026-12-29 (14:54 PT), N112: the public repository named in the line of 2026-12-22, 16:54 PT, is no longer public (error 404). Status unchanged.
+- 2026-12-30 (05:38 PT): **SOLVED (preprint, not refereed): yes for every n ≥ 3.** S. Shao, "Central sections, polarity, and the fifth problem of Busemann and Petty", arXiv:2612.41854v1 (submitted on 24 December 2026, 23:00 PT; 84 pages; computer-assisted; automated assistance disclosed by the author), Theorem 1.1: every convex body K ⊂ ℝⁿ, n ≥ 3, with 0 in its interior and h_K(u)·vol(K ∩ u^⊥) constant is an ellipsoid with centre 0 (no symmetry, smoothness or closeness to an ellipsoid assumed). Read by two readers, independently. One wrong constant (Section 24, "sharper test", 90 ≤ n ≤ 164), repaired by both. The data of the computer tests (needed for n = 3, 4 and n ≥ 26) were not public; the project proved n = 3, 4 and all n ≥ 14 again with own certificates, and n = 5 to 13 were proved here on 22 December. So the proof is complete for every n ≥ 3 with public data (table in Section 3 of the sheet N112; catalog/recheck/deep_check_N112_A.md, deep_check_N112_B.md, code_deep_check_N112_A/). Weakest link, needed for n ≥ 24: Letwin's inequality Var⟨MX,X⟩ ≤ 8 tr M² (arXiv:2607.24164, unrefereed; proof read by both readers, written out again from published theorems in the text for n = 14 to 64). Not covered: the plane, where the answer is negative.
 
 ### P130-Q2: the eighth Busemann–Petty problem
 - Statement: For n ≥ 3, if an origin-symmetric convex body K ⊂ R^n has curvature function f_K(θ) = C·vol_{n−1}(K ∩ θ^⊥)^{n+1} on S^{n−1}, must K be an ellipsoid?

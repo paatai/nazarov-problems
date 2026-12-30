@@ -36,7 +36,7 @@
 \keywords{Busemann--Petty problems, characterization of ellipsoids, central sections, surface area measure, isotropic position, isoperimetric inequality, Blaschke--Santal\'o inequality, linear programming, computer-assisted proof}
 
 \begin{abstract}
-In 1956 Busemann and Petty asked whether an origin-symmetric convex body $K\subset\R^n$, $n\ge3$, must be an ellipsoid if the Gauss curvature of its boundary at the points with outer unit normal $u$ is proportional to $|K\cap u^\perp|^{-(n+1)}$ (Problem~8). We prove that the answer is positive for $n=5$ and for $n=6$. No smoothness of $K$ is assumed; the condition is understood as a condition on the surface area measure. For $n=3$, for $n=4$ and for all sufficiently large $n$ the answer is also positive, by two companion papers. So the problem remains open only for $7\le n<n_0$, where $n_0$ is an absolute constant that is not known explicitly. For the proof we combine an inequality for all solutions, which contains free functions and follows from the Blaschke--Santal\'o and the isoperimetric inequality, with estimates for bodies in isotropic position. The two together would be contradictory for a solution in isotropic position that is not a ball. This is shown by finitely many linear programs for the distribution of the radial function, whose dual certificates are verified in interval arithmetic. For every $n\ge3$ we also give an explicit neighbourhood of the ellipsoids that contains no other solution.
+In 1956 Busemann and Petty asked whether an origin-symmetric convex body $K\subset\R^n$, $n\ge3$, must be an ellipsoid if the Gauss curvature of its boundary at the points with outer unit normal $u$ is proportional to $|K\cap u^\perp|^{-(n+1)}$ (Problem~8). We prove that the answer is positive for $n=5$ and for $n=6$. No smoothness of $K$ is assumed; the condition is understood as a condition on the surface area measure. For $n=3$, for $n=4$ and for all sufficiently large $n$ the answer is also positive, by two companion papers. So the problem remains open only for $7\le n<n_0$, where $n_0$ is an absolute constant that is not known explicitly. (Added on 30~December 2026: the problem is now answered positively for all $n\ge3$ by an unrefereed preprint of S.~Shao; see Section~\ref{ss:open}.) For the proof we combine an inequality for all solutions, which contains free functions and follows from the Blaschke--Santal\'o and the isoperimetric inequality, with estimates for bodies in isotropic position. The two together would be contradictory for a solution in isotropic position that is not a ball. This is shown by finitely many linear programs for the distribution of the radial function, whose dual certificates are verified in interval arithmetic. For every $n\ge3$ we also give an explicit neighbourhood of the ellipsoids that contains no other solution.
 \end{abstract}
 
 \maketitle
@@ -99,6 +99,8 @@ After these estimates only the distribution of the values of $\rho$ matters. Its
 
 \subsection{What remains open}\label{ss:open}
 All lemmas in Sections~\ref{s:master}--\ref{s:cells} hold for every $n\ge3$, and Section~\ref{s:near} for $n\ge4$; only the final computation is done for a fixed dimension. In floating point experiments the linear programs of Section~\ref{s:cells}, as they stand, were not sufficient for $n=7$. We do not know whether Problem~8 has a positive answer for $7\le n<n_0$. By Theorem~\ref{thm:local} the Banach--Mazur distance from the ball would be larger than $1+\eps_n$ for every solution that is not an ellipsoid.
+
+\emph{Note added on 30~December 2026.} Since then Problem~8 has been answered positively in every dimension $n\ge3$ by a preprint of S.~Shao \cite[Theorem~1.1]{Sha26b} (submitted to the arXiv on 24~December 2026; not refereed; computer-assisted for $n\le474$). So the sentences above on open dimensions are out of date. Two automated readers of this project checked the proof independently of each other and found no gap.
 
 \section{An inequality for the solutions}\label{s:master}
 
@@ -899,6 +901,8 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem[Pet55]{Pet55} C.~M.~Petty, \emph{On the geometry of the Minkowski plane}, Riv. Mat. Univ. Parma \textbf{6} (1955), 269--292.
 
 \bibitem[Sch14]{Sch14} R.~Schneider, \emph{Convex bodies: the Brunn--Minkowski theory}, second expanded edition, Encyclopedia of Mathematics and its Applications, vol.~151, Cambridge University Press, Cambridge, 2014, \href{https://doi.org/10.1017/CBO9781139003858}{doi:10.1017/CBO9781139003858}.
+
+\bibitem[Sha26b]{Sha26b} S.~Shao, \emph{Affine entropy and the eighth problem of Busemann and Petty}, unrefereed preprint, arXiv:2612.41857 (December 2026).
 
 \bibitem[Spe73]{Spe73} E.~Sperner, Jr., \emph{Zur Symmetrisierung von Funktionen auf Sph\"aren}, Math. Z. \textbf{134} (1973), no.~4, 317--327, \href{https://doi.org/10.1007/BF01214695}{doi:10.1007/BF01214695}.
 
