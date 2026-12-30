@@ -2,16 +2,40 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/heat-smoothing-iterated-averages
 
-**Status: DRAFT, two paper audits pending**
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-"Iterated averages and heat smoothing in Gauss space". Version 1.0, 30 December 2026, 05:11 PT. Problem N213 (stays PARTIAL). Target `targets/heat-smoothing-7Q`.
+"Iterated averages and heat smoothing in Gauss space". Version 1.1, 30 December 2026, 06:29 PT. Problem N213 (stays PARTIAL). Target `targets/heat-smoothing-7Q`.
 
 | | |
 |---|---|
 | Pages | 11, 9 references, `amsart` |
-| `main.tex` | md5 `eba2e29a6738fb0f2503783c354eb42b` |
-| `main.pdf` | md5 `7bbf9ef6f4790e4e95299461fc07b739` (contains a time stamp, changes with every build) |
+| `main.tex` | md5 `6f5dd710e5aaaac2e2762e1bb3bf6395` |
+| `main.pdf` | md5 `7a631a3dfbdedc9beaf67743b3fd52a1` (contains a time stamp, changes with every build) |
+| `AUDIT_paper_1.md` | md5 `2a62c747e5a402007ea1f5ab2519340a` (programs and outputs in `code_audit1/`; `fix.py`, which the report names, is not copied, it is replaced by the merged text) |
+| `AUDIT_paper_2.md` | md5 `78d955f99e6f9c2e4c40fdfd9417358b` |
 
+Both auditors derived all proofs again and found no gap: fatal 0, major 0. The merger is auditor 1. All numbers of theorems, lemmas and equations are those of version 1.0.
+
+## Fixes (1.x = report 1, 2.x = report 2)
+| Fix | Place in version 1.1 | Class |
+|---|---|---|
+| 1.4 "c_p depends only on p" | abstract | cosmetic |
+| 1.1, 2.5 rate d/(log(ed))^2 in place of d/(log d)^2 (d = 1) | abstract, Section 1.1 | minor |
+| 2.4 the conjecture is stated for all 1 < p < infinity in [HMO17] | Section 1.1 | cosmetic |
+| 1.2, 2.3 dimension one: "open for n >= 2" in Section 1.1; the reason for n = 1 in Section 1.4 (text of report 2, with "scalar functions" from report 1) | Sections 1.1, 1.4 | minor |
+| 1.3 credit: earlier bound for small times with (log(e/t))^2 | Section 1.1 | minor |
+| 2.1 comparison with [Cort26] for large p | Section 1.2; sheet N213 (x) | minor |
+| 1.5 Bakry-Emery Ricci curvature, integrability conditions in [WY26] | Section 1.2 | cosmetic |
+| 2.2 the gradient term has the same coefficient as the Hessian term | Section 1.3 | minor |
+| Optional, in both reports (1.O1, 2.O1): least m with q <= (3/2)^(m+1); the constant is bounded from below on bounded intervals of p (text of report 2) | Section 4, end of the proof of Theorem 1.1 | optional |
+| 2.O3 the reason for "not convex" (shorter sentences) | Section 1.2 | optional |
+
+**Not applied:**
+- 1.O2 (a condition on lambda in Theorem 1.2 is necessary if r^(m+1) > 2, by Proposition 6.1 and continuity in lambda). It is optional and was read by one auditor only; complete text in `AUDIT_paper_1.md`.
+- 2.O2 (factor p-1 in the constant of (b), (c)). Checked by the merger, it is correct. It changes only the value of a constant that is not optimized, and the new comparison with [Cort26] uses the simple bound c_p <= p^(-2).
+- Items 1 to 3 of "Other optional improvements" in report 1 (wording).
+
+## Records of version 1.0 (05:11 PT)
 **What is new:** in Gauss space, for every p > 2, all dimensions and values in a Hilbert space, the rate c_p d/log(ed) (new for p > 4; before c_p d/(log d)^2, Cortooms). Convexity of iterated averages (Theorem 1.2, new for m >= 1).
 **What stays open:** the rate c_p d for any p > 2 (cube, and Gauss space of dimension at least 2); the rate d/log(ed) on the cube for p > 4. Nothing is claimed for 1 < p < 2.
 
@@ -44,6 +68,8 @@ Quoted without proof: standard facts on Hermite polynomials; Lemma 3.1 of the co
 6. Prop. 6.1: passage delta -> 0 and Laplace's method.
 7. Credit: Wu-Yu (m = 0), Cortooms (Section 5.2), Poon and Gamma_2-calculus (only through the companion paper).
 
-Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull boxes.
+**Dated note, 30 December 2026.** The steps that only the integrator had read (Section 5.1, integration over the whole segment) or that had one proof by the hostile auditor (Lemma 2.1, Proposition 6.1, star graph) were read and derived again by both paper auditors.
 
-Literature opened for this draft: Cortooms (version 2: Theorem 1, Section 4, proof of Theorem 5), Heilman-Ivanisvili (arXiv:2612.36345, introduction), Wu-Yu (arXiv:2611.13040, Theorems 1-5, Remark 1), Heilman-Mossel-Oleszkiewicz (arXiv version: Theorem 1.2, Proposition 5.5). Not opened: Cattiaux-Guillin-Roberto (bibliographic data checked; cited through Heilman-Ivanisvili), Meyer (cited through Mendel-Naor), Eskenazis-Ivanisvili and Mendel-Naor (data from the companion paper).
+Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull boxes.
+
+Literature opened for version 1.0: Cortooms (version 2: Theorem 1, Section 4, proof of Theorem 5), Heilman-Ivanisvili (arXiv:2612.36345, introduction), Wu-Yu (arXiv:2611.13040, Theorems 1-5, Remark 1), Heilman-Mossel-Oleszkiewicz (arXiv version: Theorem 1.2, Proposition 5.5). Not opened: Cattiaux-Guillin-Roberto (bibliographic data checked; cited through Heilman-Ivanisvili), Meyer (cited through Mendel-Naor), Eskenazis-Ivanisvili and Mendel-Naor (data from the companion paper).
