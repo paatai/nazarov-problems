@@ -32,7 +32,7 @@
 \keywords{Tur\'an's lemma, Remez inequality, exponential sums, trigonometric polynomials, arithmetic progressions, arcsine law, geometric mean, polarization}
 
 \begin{abstract}
-Let $p$ be a sum of $n\ge2$ exponentials whose real frequencies belong to an arithmetic progression with $n$ terms, let $I$ be an interval of any length, and let $E\subset I$ be a measurable set of positive measure. We prove that $\sup_I|p|\le\frac12(4|I|/|E|)^{n-1}\sup_E|p|$. For every $n$ the number $\frac12\cdot4^{n-1}$ is best possible; it is the same as for algebraic polynomials of degree $n-1$. For these sums we also find the best constant for all values of $|I|$ and $|E|$; it is at most the constant of Remez for algebraic polynomials of degree $n-1$. For products of $N$ factors $a_k+b_ke^{ih_kt}$ with arbitrary real $h_k$ we prove $\sup_I|p|\le(4|I|/|E|)^N\sup_E|p|$, and here $4$ is the best absolute constant. On the right side the supremum can be replaced by the exponential of a mean value of $\log|p|$ over $E$ with respect to a measure that is built from arcsine laws. For the uniform distribution on $E$ the best constant is $2e$ in place of $4$. The proofs of the inequalities with the constant $4$ are short and elementary. They use the concavity of the sine, Chebyshev's theorem on monic polynomials, and a property of the arcsine law. The exact constants are found with Green functions and polarization.
+Let $p$ be a sum of $n\ge2$ exponentials whose real frequencies belong to an arithmetic progression with $n$ terms, let $I$ be an interval of any length, and let $E\subset I$ be a measurable set of positive measure. We prove that $\sup_I|p|\le\frac12(4|I|/|E|)^{n-1}\sup_E|p|$. For every $n$ the number $\frac12\cdot4^{n-1}$ is best possible; it is the same as for algebraic polynomials of degree $n-1$. For these sums we also find the best constant for all values of $|I|$ and $|E|$; it is at most the constant of Remez for algebraic polynomials of degree $n-1$. For products of $N$ factors $a_k+b_ke^{ih_kt}$ with arbitrary real $h_k$ we prove $\sup_I|p|\le(4|I|/|E|)^N\sup_E|p|$, and here $4$ is the best absolute constant. On the right side the supremum can be replaced by the exponential of a mean value of $\log|p|$ over $E$ with respect to a measure that is built from arcsine laws. For the uniform distribution on $E$ the best constant is $2e$ in place of $4$. If the frequencies are arbitrary different elements of a progression with a step of at least $2.8/|I|$, then $\sup_I|p|\le(4|I|/|E|)^{n-1}\exp(\frac1{|E|}\int_E\log|p|)$, and $4$ can be replaced by $2$ if $I$ is one period. The proofs of the inequalities with the constant $4$ are short and elementary. They use the concavity of the sine, Chebyshev's theorem on monic polynomials, and a property of the arcsine law. For progressions with missing terms we estimate the mean cost of the removal of one term. The exact constants are found with Green functions and polarization.
 \end{abstract}
 
 \maketitle
@@ -46,9 +46,10 @@ Let $p(t)=\sum_{j=1}^nc_je^{i\lambda_jt}$ be a sum of $n\ge2$ exponentials with 
 \end{equation}
 for all bounded intervals $I$ and all measurable sets $E\subset I$ with $|E|>0$, where $A$ is an absolute constant and $|\cdot|$ denotes the Lebesgue measure. Nazarov has $A=316$. The best constant is not known; Nazarov \cite{N1} remarks that it is unknown even if $E$ is an interval. For algebraic polynomials of degree $n-1$ in place of $p$ the inequality is true with $A=4$, and with no smaller absolute constant. This follows from the inequality of Remez \cite{Re}. If $E$ is an interval, then $A=4$ is possible also for exponential sums \cite[Theorem~1.3]{L2}. For measurable sets and $n=2$ the best constant is $2$ \cite[Corollary~1.7]{L2}, but for $n\ge3$ it is not known whether one can take $A=4$.
 
-Polynomials are limits of exponential sums whose frequencies tend to one point. For intervals $E$ they are extremal in the $L^2$ form of the inequality \cite[Theorem~1.1]{L2}, and they show that no absolute constant smaller than $4$ is possible. For the supremum and a fixed ratio $|I|/|E|$ they are not always extremal, see Section~\ref{s:open}. For measurable sets there is a second phenomenon, resonance. If $E$ is a periodic set with a small period $d$, then sums with frequencies in $(2\pi/d)\Z$ can be much larger on $I$, in comparison with their supremum on $E$, than polynomials of the same order. In this paper we show that the inequality with $A=4$ is true, for all measurable sets, if the $n$ frequencies belong to an arithmetic progression with $n$ terms, and for these sums we determine the best constant for every $n$. If the frequencies belong to $(2\pi/d)\Z$ but have gaps, then we do not know this. In that case Nazarov \cite[Theorem~1.4]{N2} has $A=\frac{16e}\pi<14$ for intervals $I$ of length $d$.
+Polynomials are limits of exponential sums whose frequencies tend to one point. For intervals $E$ they are extremal in the $L^2$ form of the inequality \cite[Theorem~1.1]{L2}, and they show that no absolute constant smaller than $4$ is possible. For the supremum and a fixed ratio $|I|/|E|$ they are not always extremal, see Section~\ref{s:open}. For measurable sets there is a second phenomenon, resonance. If $E$ is a periodic set with a small period $d$, then sums with frequencies in $(2\pi/d)\Z$ can be much larger on $I$, in comparison with their supremum on $E$, than polynomials of the same order. In this paper we show that the inequality with $A=4$ is true, for all measurable sets, if the $n$ frequencies belong to an arithmetic progression with $n$ terms, and for these sums we determine the best constant for every $n$. If the frequencies belong to $(2\pi/d)\Z$ but have gaps, then the inequality is true with $A=4$ if $|I|\ge0.45\,d$, and with $A=2$ if $|I|=d$. This is proved in Section~\ref{s:missing}. For $|I|=d$ Nazarov \cite[Theorem~1.4]{N2} has $A=\frac{16e}\pi<14$. For shorter intervals and frequencies with gaps we do not know whether $A=4$ is possible for all sets.
 
 \subsection{Results}\label{ss:results}
+The first result concerns progressions without missing terms.
 \begin{theorem}\label{thm:progression}
 Let $N\ge1$, $a\in\R$, $h>0$, let $P$ be an algebraic polynomial of degree at most $N$ with complex coefficients, and let $p(t)=e^{iat}P(e^{iht})$. Then
 \begin{equation}\label{eq:main}
@@ -114,10 +115,12 @@ Let $p\not\equiv0$, $I$ and $E$ be as in Theorem~\textup{\ref{thm:products}}. Th
 For every $N$ the number $2e$ cannot be replaced by a smaller one.
 \end{proposition}
 
+In Section~\ref{s:missing} we consider sums of $n$ exponentials whose frequencies are arbitrary different elements of a progression with step $D$. If $D|I|\ge2.8$, then $\sup_\R|p|\le(4|I|/|E|)^{n-1}\sup_E|p|$, also with the geometric mean of $|p|$ over $E$ on the right side (Theorem~\ref{thm:missing}). There is no condition on the number of the missing terms. If $I$ is one period, then $4$ can be replaced by $2$. Moreover, $o(n)$ arbitrary additional frequencies do not matter, up to a factor $e^{o(n)}$, if the spread of all frequencies is $O(n/|I|)$ and $|E|/|I|$ is bounded from below (Theorem~\ref{thm:adding} and Corollary~\ref{cor:almost}).
+
 \subsection{Comparison with the literature}\label{ss:literature}
 \emph{Polynomials.} The inequality of Remez \cite{Re} says that $\sup_I|q|\le T_N(\frac{2|I|}{|E|}-1)\sup_E|q|$ for polynomials $q$ of degree at most $N$, where $T_N$ is the Chebyshev polynomial. It is stronger than \eqref{eq:main}, because $T_N(2r-1)\le\frac12(4r)^N$ for $r\ge1$. It is true also for the sums in Theorem~\ref{thm:progression}, see Section~\ref{s:exact}.
 
-\emph{One period.} Let $|I|=2\pi/h$. Then Theorem~\ref{thm:progression} is a statement about algebraic polynomials on the unit circle, and more is known. Let $|P|\le1$ on a set of arguments of measure $b$, $0<b<2\pi$. Nazarov \cite[Theorem~1.4]{N2} proved that the sum of the moduli of the coefficients of $P$ is at most $(32e/b)^N$; his theorem holds for arbitrary integer frequencies, with the number of terms minus $1$ in place of $N$. For the maximum of $|P|$ on the circle Andrievskii \cite[(1.8)]{An} has the bound $\cot^N(b/8)$, Ganzburg \cite[Theorem~1]{Ga} has $\frac12(2/\sin\frac b4)^N$ for even $N$, and Tikhonov and Yuditskii \cite[Theorem~1.2]{TY} found the best possible bound, $T_N(1/\sin\frac b4)$; for trigonometric polynomials this had been conjectured by Erd\'elyi and, in \cite[Conjecture~3.1]{Ga1}, by Ganzburg, see \cite{TY}. This number is at most $\frac12(2/\sin\frac b4)^N\le\frac12(4\pi/b)^N$. So if $I$ is one period, then $4$ in \eqref{eq:main} can be replaced by $2$, and for $|E|/|I|\to0$ even by $4/\pi$. Gorbachev and Tikhonov \cite{GT} showed recently that arcs are the extremal sets also if both suprema are replaced by $L^q$ means, $0\le q<\infty$; for $q=0$ these are geometric means.
+\emph{One period.} Let $|I|=2\pi/h$. Then Theorem~\ref{thm:progression} is a statement about algebraic polynomials on the unit circle, and more is known. Let $|P|\le1$ on a set of arguments of measure $b$, $0<b<2\pi$. Nazarov \cite[Theorem~1.4]{N2} proved that the sum of the moduli of the coefficients of $P$ is at most $(32e/b)^N$; his theorem holds for arbitrary integer frequencies, with the number of terms minus $1$ in place of $N$; for these frequencies see also Theorem~\ref{thm:missing}. For the maximum of $|P|$ on the circle Andrievskii \cite[(1.8)]{An} has the bound $\cot^N(b/8)$, Ganzburg \cite[Theorem~1]{Ga} has $\frac12(2/\sin\frac b4)^N$ for even $N$, and Tikhonov and Yuditskii \cite[Theorem~1.2]{TY} found the best possible bound, $T_N(1/\sin\frac b4)$; for trigonometric polynomials this had been conjectured by Erd\'elyi and, in \cite[Conjecture~3.1]{Ga1}, by Ganzburg, see \cite{TY}. This number is at most $\frac12(2/\sin\frac b4)^N\le\frac12(4\pi/b)^N$. So if $I$ is one period, then $4$ in \eqref{eq:main} can be replaced by $2$, and for $|E|/|I|\to0$ even by $4/\pi$. Gorbachev and Tikhonov \cite{GT} showed recently that arcs are the extremal sets also if both suprema are replaced by $L^q$ means, $0\le q<\infty$; for $q=0$ these are geometric means.
 
 \emph{Other intervals.} For intervals that are shorter than the period we know one sharp result. Let $N$ be even, let $|I|=\pi/h$, and let $t_0$ be an end point of $I$. Then
 \[
@@ -126,7 +129,7 @@ For every $N$ the number $2e$ cannot be replaced by a smaller one.
 for all measurable sets $E\subset I$ with $|E|>0$. This is a theorem of Ganzburg \cite[Theorem~3.4]{Ga1} for real trigonometric polynomials; if the coefficients are complex, one applies it to the real part of $\gamma e^{-i(a+Nh/2)t}p(t)$ with a suitable constant $\gamma$, $|\gamma|=1$. There are also a conference paper of Lukashov and Akt\"urk \cite{LA} and a part of the thesis of Akt\"urk \cite{Ak} on inequalities of Remez type for trigonometric polynomials on intervals that are shorter than the period. We know only the abstracts of these two texts, and they do not state the inequality. For long intervals an inequality with an explicit constant follows from the results on the circle, see Remark~\ref{rem:long}. Apart from this we did not find in the literature an inequality with an explicit good constant for the supremum over intervals $I$ that are shorter or longer than the period, and we did not find the results on products. For products with $N$ factors and general steps, inequality \eqref{eq:nazarov} would give the exponent $2^N-1$ in place of $N$.
 
 
-\emph{General frequencies.} For arbitrary real frequencies Nazarov's constant $316$ is the best one in the literature that we know. Friedland \cite{Fr} gave a new proof of \eqref{eq:nazarov} with an unspecified constant, in which $\sup_E|p|$ is replaced by the geometric mean of $|p|$ over $E$. He writes: ``No sharpness is claimed for the absolute constant in the algebraic base.'' For intervals $E$ the constant $4$ and an exact $L^2$ inequality are proved in \cite{L2}, where also the case of measurable sets and $n=2$ is settled: then $\sup_I|p|\le(\frac{2|I|}{|E|}-1)\sup_E|p|$.
+\emph{General frequencies.} For arbitrary real frequencies Nazarov's constant $316$ is the best one in the literature that we know. In the companion paper \cite[Theorem~1.1]{L4} we prove \eqref{eq:nazarov} with $A=9$ for all sets, and with $A=4$ if $|E|\le\delta_0|I|$ with an absolute constant $\delta_0>0$. Friedland \cite{Fr} gave a new proof of \eqref{eq:nazarov} with an unspecified constant, in which $\sup_E|p|$ is replaced by the geometric mean of $|p|$ over $E$. He writes: ``No sharpness is claimed for the absolute constant in the algebraic base.'' For intervals $E$ the constant $4$ and an exact $L^2$ inequality are proved in \cite{L2}, where also the case of measurable sets and $n=2$ is settled: then $\sup_I|p|\le(\frac{2|I|}{|E|}-1)\sup_E|p|$.
 
 \subsection{Idea of the proof}\label{ss:idea}
 Let $h_k\in(0,2\pi/|I|]$ for all $k$, and let $t_0\in I$ be a maximum point of $|p|$. Each factor $f$ of $p$ is small only near the points where $|f|$ has its minimum over $\R$. These points form a progression with a difference $d\ge|I|$. By the concavity of the sine, the quotient $|f(t)/f(t_0)|$ is at least the minimum of $1$ and of the quotient of the distances of $t$ and $t_0$ from this progression. We glue the end points of $I$ together, and we cut the resulting circle at $t_0$. In the new coordinate $c(t)\in[0,|I|]$ the estimate has the simple form
@@ -513,7 +516,7 @@ Hence the quotient of $\sup_I|p|$ and of the geometric mean of $|p|$ over $E$ te
 
 \section{What remains open}\label{s:open}
 
-\emph{General frequencies.} We do not know whether \eqref{eq:nazarov} is true with $A=4$ for all sums with $n\ge3$ real frequencies and all measurable sets. The method of this paper needs that the sum is a product of $n-1$ factors with two terms. The following proposition describes sums for which the best constant is attained, if there are such sums. For $N\ge1$ let $A_N$ be the smallest number $A$ for which \eqref{eq:nazarov} is true with $n=N+1$ for all sums with $N+1$ real frequencies, all $I$ and all $E$. It exists by Nazarov's theorem, and $A_N\ge4\cdot2^{-1/N}$.
+\emph{General frequencies.} We do not know whether \eqref{eq:nazarov} is true with $A=4$ for all sums with $n\ge3$ real frequencies and all measurable sets. For sets $E$ with $|E|\le\delta_0|I|$, where $\delta_0>0$ is an absolute constant, this is proved in \cite{L4}; and also for all sets if the frequencies lie in an interval of length $\kappa(n-1)/|I|$ with an absolute $\kappa>0$, or if neighbouring frequencies differ by at most $0.65/|I|$. The method of Sections~\ref{s:tools}--\ref{s:geometric} needs that the sum is a product of $n-1$ factors with two terms, and the method of Section~\ref{s:missing} needs a progression with a large step. The following proposition describes sums for which the best constant is attained, if there are such sums. For $N\ge1$ let $A_N$ be the smallest number $A$ for which \eqref{eq:nazarov} is true with $n=N+1$ for all sums with $N+1$ real frequencies, all $I$ and all $E$. It exists by Nazarov's theorem, and $A_N\ge4\cdot2^{-1/N}$.
 
 \begin{proposition}\label{prop:extremal}
 Let $p$ be a sum with $N+1$ real frequencies, let $I=[0,T]$, let $E\subset I$ be measurable, and suppose that $\sup_I|p|=|p(0)|=1$ and $|E|=A_NTs$ with $s=\sup_E|p|^{1/N}>0$. Then $\inf E>0$, $|p(t)|\le(1-\frac tT)^N$ for all $t<\inf E$, the derivative of $\log|p|$ at $0$ is $-\frac NT$, and $|p|<1$ on $(0,T)$.
@@ -655,6 +658,137 @@ Let $L>d$, $I=[0,L]$ and $b=xd$, and let $E$ be the set of all $t\in I$ that bel
 x\ge1-\frac{L-\beta}{(K-1)d}\ge1-\frac{2(L-\beta)}{2L-\beta}=\frac\beta{2L-\beta}.\qquad\qed
 \]
 
+\section{Progressions with missing terms}\label{s:missing}
+The sums in Theorem~\ref{thm:progression} have frequencies in a progression with $n$ terms. In this section the frequencies are arbitrary different elements of a progression. The proof does not use the other sections. We write
+\[
+\operatorname{gm}_E(p)=\exp\Bigl(\frac1{|E|}\int_E\log|p|\,dt\Bigr)\le\sup_E|p| .
+\]
+
+\begin{theorem}\label{thm:missing}
+Let $D>0$ and $\alpha\in\R$, let $\lambda_1<\dots<\lambda_n$ be elements of $\alpha+D\Z$, $n\ge1$, and let $p(t)=\sum_{j=1}^nc_je^{i\lambda_jt}$ with $c_j\in\C$, $p\not\equiv0$. Let $I$ be a bounded interval, and let $E\subset I$ be a measurable set with $|E|>0$. Suppose that $D|I|\in2\pi\N$ and $K=2$, or $D|I|\ge\pi$ and $K=3.6$, or $D|I|\ge2.8$ and $K=4$. Then
+\begin{equation}\label{eq:missing}
+\begin{gathered}
+|c_j|\le\binom{n-1}{j-1}\Bigl(\frac{K|I|}{2|E|}\Bigr)^{n-1}\operatorname{gm}_E(p)\qquad(1\le j\le n),\\
+\sup_\R|p|\le\sum_{j=1}^n|c_j|\le\Bigl(\frac{K|I|}{|E|}\Bigr)^{n-1}\operatorname{gm}_E(p) .
+\end{gathered}
+\end{equation}
+\end{theorem}
+
+It does not matter which terms of the progression occur, and the number of the missing terms does not enter. For $D|I|=2\pi$ the interval $I$ is one period of $|p|$. In this case Nazarov \cite[Theorem~1.4]{N2} has $\sum_j|c_j|\le(\frac{16e}\pi\frac{|I|}{|E|})^{n-1}\sup_E|p|$. If $E=I$ is one period, then the first inequality in \eqref{eq:missing} is a theorem of Akhtari and Vaaler \cite[Theorem~1.1]{AV}. For $p(t)=(1+e^{iDt})^{n-1}$ there is equality in this case. The proof follows their induction, which removes the first or the last exponential; this is also Nazarov's scheme. Friedland \cite{Fr} uses it with the geometric mean over $E$. New is the estimate of the mean cost of one step for an arbitrary set $E$ (Proposition~\ref{prop:cost}). It is exact if $|I|$ is a multiple of the period: then $p(t)=(1+e^{iDt})^{n-1}$ and the sets $E=\{t\in I\colon|p(t)|\le c\}$ give equality.
+
+\subsection{Two lemmas on the unit circle}
+Let $\mathbb T=\{w\in\C\colon|w|=1\}$ with the arc length.
+
+\begin{lemma}\label{lem:tocircle}
+Let $\mu$ be a finite positive measure on $\mathbb T$ with a bounded density, $M\ge1$ and $w_1,\dots,w_M\in\C$. Then
+\[
+\int\log\Bigl|\sum_{j=1}^M\frac w{w-w_j}\Bigr|d\mu(w)\le\sup_{\zeta_1,\dots,\zeta_M\in\mathbb T}\int\log\Bigl|\sum_{j=1}^M\frac w{w-\zeta_j}\Bigr|d\mu(w).
+\]
+\end{lemma}
+\begin{proof}
+We move one point after the other. Let $A(w)$ be the sum over all points except $w_1$, and let $u(z)=\int\log|A(w)+\frac w{w-z}|\,d\mu(w)$ for $z$ in the Riemann sphere. For fixed $w\in\mathbb T$, which is not a pole of $A$, the function $z\mapsto A(w)+\frac w{w-z}$ is analytic for $z\ne w$, also at $\infty$. So the integrand is a subharmonic function of $z$ in $\{|z|<1\}$ and in $\{|z|>1\}\cup\{\infty\}$. It is at most $\log2+\log^+|A(w)|+\log^+\frac1{|w-z|}$. The integral of the last term is a continuous function of $z$, because $\mu$ has a bounded density. So $u$ is bounded from above, by Fatou's lemma it is subharmonic or identically $-\infty$ in both domains, and $\limsup_{z\to\zeta}u(z)\le u(\zeta)$ for $\zeta\in\mathbb T$. By the maximum principle $u(w_1)\le\sup_{\mathbb T}u$. So for every $\epsilon>0$ we can replace $w_1$ by a point of $\mathbb T$ and lose at most $\epsilon$. We continue with $w_2,\dots,w_M$.
+\end{proof}
+
+This idea is used in a similar way by Pritsker \cite[proof of Corollary~1]{Pr}, for the arc length in place of $\mu$.
+
+\begin{lemma}\label{lem:law}
+Let $\zeta_1,\dots,\zeta_M\in\mathbb T$, $M\ge1$. If $w$ is uniformly distributed on $\mathbb T$, then $\frac2M\bigl|\sum_j\frac w{w-\zeta_j}\bigr|$ has the same distribution as $1/\sin\frac\vartheta2$, where $\vartheta$ is uniformly distributed on $(0,2\pi)$.
+\end{lemma}
+\begin{proof}
+Let $\Phi(z)=\frac1M\sum_j\frac{\zeta_j+z}{\zeta_j-z}$. Then $\operatorname{Re}\Phi>0$ in the unit disc, $\Phi(0)=1$, and $\operatorname{Re}\Phi=0$ on $\mathbb T$ outside of the points $\zeta_j$. So $B=\frac{\Phi-1}{\Phi+1}$ is a finite Blaschke product with $B(0)=0$. Since $\int_{\mathbb T}B^k|dw|=0$ for $k\ge1$, $B(w)$ is also uniformly distributed on $\mathbb T$. From $\frac w{w-\zeta}=\frac12\bigl(1-\frac{\zeta+w}{\zeta-w}\bigr)$ we get
+\[
+\frac2M\sum_j\frac w{w-\zeta_j}=1-\Phi(w)=\frac{-2B(w)}{1-B(w)},
+\]
+and $|1-e^{i\vartheta}|=2\sin\frac\vartheta2$.
+\end{proof}
+
+\subsection{The mean cost of one step}
+For $0<y\le\frac\pi2$ let $\mathfrak a(y)=\frac1y\int_0^y\log\frac1{\sin u}\,du$. This function decreases, because it is the mean of a decreasing function.
+
+\begin{lemma}\label{lem:afunction}
+We have $\mathfrak a(y)\le\log\frac\pi y$ for $0<y\le\frac\pi2$, $\mathfrak a(y)\le\log\frac\pi y-0.11$ for $0<y\le\frac\pi4$, and $\mathfrak a(y)\le1.028-\log y$ for $0<y\le0.7$.
+\end{lemma}
+\begin{proof}
+The function $r(y)=\mathfrak a(y)+\log y-1=\frac1y\int_0^y\log\frac u{\sin u}\,du$ increases, because $\frac u{\sin u}$ increases. So $r(y)\le r(\frac\pi2)$ for $y\le\frac\pi2$ and $r(y)\le r(\frac\pi4)$ for $y\le\frac\pi4$. With Catalan's constant $G=0.9159\ldots$ we have $\int_0^{\pi/2}\log(2\sin u)\,du=0$ and $\int_0^{\pi/4}\log(2\sin u)\,du=-\frac G2$. So $\mathfrak a(\frac\pi2)=\log2$ and $\mathfrak a(\frac\pi4)=\log2+\frac{2G}\pi$. This gives $\mathfrak a(y)+\log y\le\log\pi$ in the first case, and $\mathfrak a(y)+\log y\le\log\pi-(\log2-\frac{2G}\pi)$ in the second case, and $\log2-\frac{2G}\pi>0.11$. For $0<u\le1$ we have $\log\frac u{\sin u}\le\frac{u^2}6+\frac{u^4}{100}$. So $r(0.7)\le\frac{0.49}{18}+\frac{0.2401}{500}<0.028$.
+\end{proof}
+
+\begin{proposition}\label{prop:cost}
+Let $p$ be as in Theorem \textup{\ref{thm:missing}} with $n\ge2$ and $c_j\ne0$ for all $j$. Let $S=\lambda_n-\lambda_1$ and $q_k=p'-i\lambda_kp$ for $k\in\{1,n\}$. Let $\ell=\frac{2\pi}D$, and let $N$ be the smallest integer with $N\ell\ge|I|$. Then for $k\in\{1,n\}$
+\[
+\frac1{|E|}\int_E\log\Bigl|\frac{q_k}p\Bigr|dt\le\log\frac S2+\mathfrak a\Bigl(\frac{\pi|E|}{2N\ell}\Bigr).
+\]
+\end{proposition}
+\begin{proof}
+Let $M=S/D$ and $w=e^{iDt}$. Then $p(t)=e^{i\lambda_1t}P(w)$ with a polynomial $P$ of degree $M$ and $P(0)\ne0$. Let $w_1,\dots,w_M$ be its zeros. We have
+\[
+\frac{q_1}p=iD\,\frac{wP'(w)}{P(w)}=iD\sum_{j=1}^M\frac w{w-w_j},\qquad\frac{q_n}p=\frac{q_1}p-iS=iD\sum_{j=1}^M\frac{w_j}{w-w_j}=-iD\sum_{j=1}^M\frac{\bar w}{\bar w-w_j^{-1}} .
+\]
+In the second case $\bar w=e^{-iDt}$ is again a point of $\mathbb T$. So it is enough to consider $q_1$ and arbitrary sets $E$. We may assume that $I$ is half open. Let $\mu$ be the image of the Lebesgue measure on $E$ under $t\mapsto e^{iDt}$. Every point of $\mathbb T$ has at most $N$ preimages in $I$. So $\mu\le N\mu_0$, where $\mu_0$ is the image of the Lebesgue measure of one period, and $\mu(\mathbb T)=|E|$. By Lemma~\ref{lem:tocircle} it is enough to consider zeros $\zeta_j\in\mathbb T$. By Lemma~\ref{lem:law} the function $\log\frac2M|\sum_j\frac w{w-\zeta_j}|$ is nonnegative, and with respect to $\mu_0$ its decreasing rearrangement is $s\mapsto\log\frac1{\sin(\pi s/(2\ell))}$, $0<s<\ell$. Since $|E|\le N\ell$, its integral with respect to $\mu$ is at most
+\[
+N\int_0^{|E|/N}\log\frac1{\sin(\pi s/(2\ell))}\,ds=|E|\,\mathfrak a\Bigl(\frac{\pi|E|}{2N\ell}\Bigr).
+\]
+Since $D\cdot\frac M2=\frac S2$, this proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \textup{\ref{thm:missing}}]
+Let $\kappa=K|I|/|E|$. We have $\kappa\ge2$. We first show that
+\begin{equation}\label{eq:costK}
+\mathfrak a\Bigl(\frac{\pi|E|}{2N\ell}\Bigr)\le\log\kappa .
+\end{equation}
+We use Lemma~\ref{lem:afunction}. If $D|I|\in2\pi\N$, then $N\ell=|I|$, and $\mathfrak a(y)\le\log\frac\pi y=\log\frac{2|I|}{|E|}$ for $y=\frac{\pi|E|}{2|I|}$. If $D|I|\ge\pi$, then $\ell\le2|I|$ and $N\ell\le2|I|$, because $N=1$ for $\ell\ge|I|$ and $N\ell<|I|+\ell$ for $\ell<|I|$. So the argument in \eqref{eq:costK} is at least $y=\frac{\pi|E|}{4|I|}\le\frac\pi4$, and $\mathfrak a(y)\le\log\frac{4|I|}{|E|}-0.11<\log\frac{3.6|I|}{|E|}$. If $2.8\le D|I|<\pi$, then $N=1$, and the argument is $\frac{D|E|}4\ge y=0.7\frac{|E|}{|I|}$. So $\mathfrak a(y)\le1.028-\log0.7+\log\frac{|I|}{|E|}<\log\frac{4|I|}{|E|}$.
+
+Now we prove the first inequality in \eqref{eq:missing} by induction on $n$. For $n=1$ there is equality. Let $n\ge2$. If some of the $c_j$ are $0$, then we apply the inequality to the shorter sum. This is sufficient, because $\frac\kappa2\ge1$ and the binomial coefficient $\binom{a+b}a$ increases with $a$ and $b$. Let $c_j\ne0$ for all $j$. The function $q_1$ is the sum of the $n-1$ terms $i(\lambda_j-\lambda_1)c_je^{i\lambda_jt}$, $j\ge2$, and $q_n$ is the sum of the terms $i(\lambda_j-\lambda_n)c_je^{i\lambda_jt}$, $j\le n-1$. By Proposition~\ref{prop:cost} and \eqref{eq:costK} $\operatorname{gm}_E(q_k)\le\frac{S\kappa}2\operatorname{gm}_E(p)$. So by the induction hypothesis
+\begin{align*}
+(\lambda_j-\lambda_1)|c_j|&\le\binom{n-2}{j-2}\Bigl(\frac\kappa2\Bigr)^{n-2}\frac{S\kappa}2\operatorname{gm}_E(p),\\
+(\lambda_n-\lambda_j)|c_j|&\le\binom{n-2}{j-1}\Bigl(\frac\kappa2\Bigr)^{n-2}\frac{S\kappa}2\operatorname{gm}_E(p),
+\end{align*}
+where $\binom{n-2}{-1}=\binom{n-2}{n-1}=0$. We add these inequalities and divide by $S$. The second line in \eqref{eq:missing} follows, because the sum of the binomial coefficients is $2^{n-1}$.
+\end{proof}
+
+\begin{remark}
+The number $2.8$ is almost the best possible one in this theorem. Let $n=2$, $E=I$, let $\tau$ be the centre of $I$ and $p(t)=1-e^{iD(t-\tau)}$ with $D|I|\le2\pi$. Then $|c_1|+|c_2|=2$ and $2/\operatorname{gm}_I(p)=e^{\mathfrak a(D|I|/4)}$. This is larger than $4$ for $D|I|<2.79$. For the supremum over $E$ in place of the geometric mean we do not know whether the constant $4$ is possible for smaller steps.
+\end{remark}
+
+\subsection{Additional frequencies}
+For a list $\Lambda$ of $n$ real numbers, in which repetitions are allowed, let $H_\Lambda$ be the span of the functions $t^re^{i\lambda t}$, where $\lambda$ occurs in $\Lambda$ and $0\le r<$ multiplicity of $\lambda$. The \emph{spread} of $\Lambda$ is the difference of its largest and its smallest element. The next theorem says that inequalities of the type \eqref{eq:nazarov} are stable if a few arbitrary frequencies are added.
+
+\begin{theorem}\label{thm:adding}
+Let the list $\Lambda$ with $n$ elements and spread $S$ be the union of the lists $\Lambda_1$ and $\Lambda_2$, where $\Lambda_2$ has $m\ge1$ elements. Let $|I|=1$, let $E\subset I$ be measurable with $\delta=|E|>0$, and let $0<\eta<1$, $0<\varrho\le\frac14$ and $G_1\ge1$. Suppose that
+\[
+\sup_I|g|\le G_1\sup_F|g|
+\]
+for all $g\in H_{\Lambda_1}$ and all measurable $F\subset E$ with $|F|\ge(1-\eta)\delta$. Then for all $q\in H_\Lambda$
+\[
+\sup_I|q|\le(m+1)\,G_1\Bigl(e\Bigl(\frac S{2m}+\frac1\varrho\Bigr)\Bigr)^m\exp\Bigl(\frac{102\,(S+n)\varrho\log(e/\varrho)}{\eta\delta}\Bigr)\sup_E|q| .
+\]
+\end{theorem}
+\begin{proof}
+We may assume that $I=[0,1]$ and $\Lambda\subset[-\frac S2,\frac S2]$. Let $q\not\equiv0$, $M=\sup_E|q|$, and let $X$ be the exponent in the last formula. By \cite[Lemma~4.3]{L3} the function $a\mapsto\max_{|z-a|\le\varrho}\log|q(z)|-\log|q(a)|$ is nonnegative on $I$, and its integral over $I$ is at most $102(S+n)\varrho\log\frac e\varrho=\eta\delta X$. So the set $F$ of all $a\in E$ with $\max_{|z-a|\le\varrho}|q(z)|\le e^X|q(a)|$ has a measure of at least $(1-\eta)\delta$. Let $\nu_1,\dots,\nu_m$ be the elements of $\Lambda_2$, $q_0=q$ and $q_j=q_{j-1}'-i\nu_jq_{j-1}$. Then $q_m\in H_{\Lambda_1}$. Let $a\in F$. Cauchy's estimates give $|q^{(k)}(a)|\le k!\varrho^{-k}e^XM$. Since $|\nu_j|\le\frac S2$ and $k!\le j^k$ for $k\le j$,
+\[
+|q_j(a)|\le\sum_{k=0}^j\binom jk\Bigl(\frac S2\Bigr)^{j-k}j^k\varrho^{-k}e^XM=\Bigl(\frac S2+\frac j\varrho\Bigr)^je^XM\qquad(0\le j\le m).
+\]
+By the hypothesis $\sup_I|q_m|\le G_1(\frac S2+\frac m\varrho)^me^XM$. We fix one $a\in F$. For $b\in I$
+\[
+q_{j-1}(b)=e^{i\nu_j(b-a)}q_{j-1}(a)+\int_a^be^{i\nu_j(b-t)}q_j(t)\,dt .
+\]
+We iterate this formula. The $j$-fold integrals over intervals of length $|b-a|\le1$ contribute at most $\frac1{j!}$. So
+\[
+|q(b)|\le\sum_{j=0}^{m-1}\frac{|q_j(a)|}{j!}+\frac{\sup_I|q_m|}{m!}\le(m+1)G_1\Bigl(e\Bigl(\frac S{2m}+\frac1\varrho\Bigr)\Bigr)^me^XM .
+\]
+Here we have used $\frac1{j!}(\frac S2+\frac j\varrho)^j\le(e(\frac S{2j}+\frac1\varrho))^j$ for $j\ge1$, and that the right side increases with $j$ and is at least $1$.
+\end{proof}
+
+\begin{corollary}\label{cor:almost}
+Let $s_0\ge1$ and $\delta_0,\epsilon\in(0,1)$. There are $\kappa_0>0$ and $n_0$ such that the following is true for $n\ge n_0$. Let $I$ be a bounded interval, and let $\Lambda$ be a list of $n$ real numbers with a spread of at most $s_0n/|I|$. Suppose that all but at most $\kappa_0n$ elements of $\Lambda$ are different elements of a progression with a step $D\ge2.8/|I|$. Then for all measurable $E\subset I$ with $|E|\ge\delta_0|I|$ and all $q\in H_\Lambda$
+\[
+\sup_I|q|\le e^{\epsilon n}\Bigl(\frac{4|I|}{|E|}\Bigr)^{n-1}\sup_E|q| .
+\]
+If $D\ge\pi/|I|$, then this is true with $e^{-n/20}$ in place of $e^{\epsilon n}$.
+\end{corollary}
+\begin{proof}
+Let $|I|=1$ and $\delta=|E|$. Let $\Lambda_1$ be the list of $n-m$ different elements of the progression and $\Lambda_2$ the list of the other elements, $m\le\kappa_0n$. For $m=0$ we use Theorem~\ref{thm:missing}. Let $m\ge1$. By Theorem~\ref{thm:missing} the hypothesis of Theorem~\ref{thm:adding} is satisfied with $G_1=\bigl(\frac K{(1-\eta)\delta}\bigr)^{n-m-1}$. We choose first $\eta$ and then $\varrho$ small, depending on $\epsilon$, $s_0$ and $\delta_0$, and then $\kappa_0$. The function $m\mapsto m\log(e(\frac S{2m}+\frac1\varrho))$ increases, and at $m=\kappa_0n$ it is at most $\kappa_0n\log(e(\frac{s_0}{2\kappa_0}+\frac1\varrho))$. So the logarithm of the factor in Theorem~\ref{thm:adding} is at most $(n-1)\log\frac4\delta+(n-m-1)\log\frac K{4(1-\eta)}+\frac{n}{200}\min(1,100\epsilon)+\log(m+1)$. For $K=4$ and small $\eta$ this proves the first claim for large $n$. For $D\ge\pi$ we have $K=3.6$ and $\log\frac{3.6}4<-0.105$. We take $\eta=\frac1{100}$. Then the bound is at most $(n-1)\log\frac4\delta-0.09(n-m-1)+\frac n{200}+\log(m+1)$. This is smaller than $(n-1)\log\frac4\delta-\frac n{20}$ for small $\kappa_0$ and large $n$.
+\end{proof}
+
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
@@ -666,11 +800,14 @@ M.~A.~Akt\"urk, \emph{Generalization of the classical polynomial inequalities fo
 \bibitem[An]{An}
 V.~V.~Andrievskii, \emph{A note on a Remez-type inequality for trigonometric polynomials}, J. Approx. Theory \textbf{116} (2002), no.~2, 416--424.
 
+\bibitem[AV]{AV}
+S.~Akhtari and J.~D.~Vaaler, \emph{Lower bounds for Mahler measure that depend on the number of monomials}, Int. J. Number Theory \textbf{15} (2019), no.~7, 1425--1436; arXiv:1810.12413.
+
 \bibitem[BS]{BS}
 F.~Brock and A.~Yu.~Solynin, \emph{An approach to symmetrization via polarization}, Trans. Amer. Math. Soc. \textbf{352} (2000), no.~4, 1759--1796.
 
 \bibitem[Fr]{Fr}
-O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov inequality}, preprint, arXiv:2606.24823 (2026).
+O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov inequality}, J. Fourier Anal. Appl., to appear; arXiv:2606.24823 (2026).
 
 \bibitem[Ga1]{Ga1}
 M.~I.~Ganzburg, \emph{Polynomial inequalities on measurable sets and their applications}, Constr. Approx. \textbf{17} (2001), no.~2, 275--306.
@@ -687,6 +824,12 @@ Curated by Paata Ivanisvili, \emph{On the sharp constant in Tur\'an's lemma for 
 \bibitem[L2]{L2}
 Curated by Paata Ivanisvili, \emph{The exact $L^2$ form of Tur\'an's lemma and the constant $4$}, companion preprint, version~1, 2026.
 
+\bibitem[L3]{L3}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma for measurable sets: clustered frequencies and blocks of a progression}, companion preprint, version~1.1, 2026.
+
+\bibitem[L4]{L4}
+Curated by Paata Ivanisvili, \emph{The canonical mean and Tur\'an's lemma for measurable sets}, companion preprint, version~1, 2026.
+
 \bibitem[LA]{LA}
 A.~Lukashov and M.~A.~Akt\"urk, \emph{Remez type inequality for trigonometric polynomials on an interval}, AIP Conf. Proc. \textbf{1470} (2012), 42--44.
 
@@ -698,6 +841,9 @@ F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund},
 
 \bibitem[Na2]{N2}
 F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem[Pr]{Pr}
+I.~E.~Pritsker, \emph{Inequalities for integral norms of polynomials via multipliers}, in: Progress in Approximation Theory and Applicable Complex Analysis, Springer Optim. Appl., vol.~117, Springer, Cham, 2017, pp.~83--103.
 
 \bibitem[Re]{Re}
 E.~J.~Remez, \emph{Sur une propri\'et\'e extr\'emale des polyn\^omes de Tchebychef}, Commun. Inst. Sci. Math. M\'ec. Univ. Kharkoff Soc. Math. Kharkoff (4) \textbf{13} (1936), no.~1, 93--95.

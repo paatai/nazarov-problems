@@ -1,6 +1,59 @@
 Curated by Paata Ivanisvili
 
-# STATUS: paper/turan-measurable-progressions (problem N129)
+# STATUS: paper/turan-measurable-progressions (problem N129), version 2
+
+Status: FINAL (Sections 1–9: two paper audits of version 1.1; Section 10: added later, blind reconstruction with a different proof; **Section 11 and all changes against version 1.3: two further independent paper audits, ACCEPT WITH FIXES, all fixes applied**).
+
+"Turán's lemma for measurable sets: arithmetic progressions and products". **Version 2**, 30 December 2026, 11:18 PT, 19 pages, amsart, 20 references. Problem N129. Targets: `targets/turan-measurable-sharp` (Sections 1–10), `targets/turan-constant-four-M6` (Section 11).
+
+| file | md5 |
+|---|---|
+| main.tex | 8691485ddfa16a0c65cb1ab2c782a51c |
+| main.pdf | 2a8a96a5ec053445e4064a163ca0249b (contains a time stamp) |
+
+Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull boxes. All 75 numbers of version 1.3 (sections, statements, equations) are unchanged (compared by program).
+
+## The two paper audits of version 2
+
+`AUDIT_paper_3.md` (md5 b787291fb76ab171578ec2c58304b273) and `AUDIT_paper_4.md` (md5 fa3e6c0c547cc81c669cc97d49ff010d) are the reports of 30 December 2026 on this paper and on `paper/turan-canonical-mean` (there they are called `AUDIT_paper_1.md` and `AUDIT_paper_2.md`). Both read the draft of version 2 with 19 pages (md5 5e19e3b3ed585e9d496214c71245ac34): Section 11 completely, and all changes against version 1.3. Both: 0 fatal, 0 major, 2 minor issues. Both derived all proofs of Section 11 again, also Corollary 11.8, which had one reader before.
+
+| Place | Change against the draft that they read | Source (A1 = report 3, A2 = report 4) |
+|---|---|---|
+| Section 1.1 | "whether A = 4 is possible for all sets" in place of "the best constant" | A2-P2 |
+| Section 1.2 | conditions for the factor e^{o(n)} (spread O(n/abs(I)), abs(E)/abs(I) bounded from below) | A1-P2 = A2-P1 |
+| Section 1.3, "General frequencies" | the constants 9 and 4 of `paper/turan-canonical-mean` | A1-P1, A2-P2 |
+| Section 9, "General frequencies" | constant 4 for small spread and for small gaps, with reference | A1-O9 |
+| Theorem 11.1 and its proof | K = 2 also if I is a whole number of periods (the same proof); reference to Lemma 11.4 | A2-5.1; A1-O8 |
+| References | [L4] is version 1; [Fr] is accepted by J. Fourier Anal. Appl. | A1-P3, A2-5.4 |
+
+**Not in this version: clusters and pairs.** A new Section 12 (Theorem S2 and the zeros of sums with pairs, `targets/turan-constant-four-C4`) was finished after the audits had started. No paper auditor has read it. It is in the draft of version 2.1.
+
+## What is new
+
+- **Section 11, "Progressions with missing terms".** Theorem 11.1: the frequencies are arbitrary different elements of a progression with step D, E is measurable. If D|I| ≥ 2.8, then sup over ℝ of |p| ≤ sum of |c_j| ≤ (4|I|/|E|)^{n−1} × geometric mean of |p| over E. For D|I| ≥ π the constant is 3.6, for one period it is 2. There is also a bound for each coefficient. Theorem 11.7: a few arbitrary additional frequencies. Corollary 11.8: nearly all frequencies in a progression with a large step, bounded mean spread, |E| ≥ δ₀|I|.
+- Abstract: two sentences. Section 1.1: the sentence "If the frequencies belong to (2π/d)ℤ but have gaps, then we do not know this" is replaced, because it is now known for |I| ≥ 0.45 d. Section 1.2: first line, and one paragraph at the end. Section 1.3 ("One period"): a pointer. Section 9 ("General frequencies"): a pointer to the result for small sets in [L4]; "The method of this paper" is now "The method of Sections 2–8". References [AV], [L3], [L4], [Pr].
+
+## Section 11: who has read what
+
+| printed statement | source | readers of the source | printed proof |
+|---|---|---|---|
+| Lemma 11.2 (poles on the circle) | constructor M, Section 9B | hostile VALID; blind PROVED (own proof); integrator | same idea, new wording |
+| Lemma 11.3 (law of the sum on the circle) | the same | the same | proof with a Blaschke product, as in the two reports |
+| Lemma 11.4 (the function 𝔞) | Lemma 9B.3 with correction F1 of the hostile audit | the same | with Catalan's constant (F1) |
+| Proposition 11.5 (mean cost of one step) | Section 9B | the same | the same |
+| Theorem 11.1, supremum | Theorem M6 (a), (c) | hostile VALID (F1), blind PROVED level 1 | the same |
+| Theorem 11.1, coefficients, and the sum of all |c_j| | hostile report Section 6 and blind report Section 3 (two proofs, independent of each other) | integrator | induction with binomial coefficients |
+| Remark 11.6 | hostile report, integrator | integrator (numbers: 2.79371…) | – |
+| Theorem 11.7 | Theorem M7 | hostile VALID, blind PROVED level 1 | the same; other form of the constants |
+| Corollary 11.8 | Theorem M6 (b) | hostile VALID (F1), blind PROVED level 1 | new form (qualitative ε, no list of constants; case D ≥ π with e^{−n/20}); derived by both paper auditors |
+
+Sources (md5): constructor_M6.md ce7fa7ebe5322b20965c41ab28557a65, audit_hostile_M6.md 425063fcd84510b940f7cfb55047a1a4, blind_reconstruction_M6.md af5e13ba4ece2ce3eb37928ade276314, all in `targets/turan-constant-four-M6/`. Quoted: Lemma 4.3 of paper/turan-constant-four-lists ([L3], version 1.1; doubling, constant 102).
+
+Test (evidence only): `code_section11/check11.py`, 20,000 random sums with 2 to 5 terms, random sets and sublevel sets, each coefficient and the sum: no counterexample; the largest quotient is within 0.1 percent of the bound for K = 2 and within 0.7 percent for K = 3.6 and K = 4 (per factor).
+
+---
+
+# Records of version 1.3 (unchanged)
 
 Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied). Section 10 was added after these audits. It is verified: blind reconstruction with a different proof (all four claims PROVED, level 1), and the printed proof was read line by line by the integrator.
 

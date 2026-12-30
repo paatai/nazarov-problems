@@ -1,3 +1,11 @@
+Curated by Paata Ivanisvili
+
+## Version 1.6 (11:18 PT, 30 December 2026): the dated note no longer calls a question open; the paper stays FINAL
+
+The question whether every disc of radius εn contains at most n−1 zeros is answered: yes (`paper/exponential-polynomial-zeros`, Section 4.1, revision 1; `paper/turan-canonical-mean`, Theorem 4.1). Changed: the last but one sentence of the dated note, and the version line. **The new words were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.6".
+15 pages. `main.tex` md5 `765c13a4c7bec3cb20bf7985c0ff551f`, `main.pdf` md5 `b2991bb55d6ba3572cfbe035ccb950f2`.
+The version before: `main.tex` md5 `747e8f0b56b6552195c59e5814a29ca3`; its record follows.
+
 ## Version 1.5 (20:58 PT, 22 December 2026): the abstract no longer calls the problem open; the paper stays FINAL
 
 The abstract still said that the problem remains open; only the dated note below it said that it is solved (`paper/exponential-polynomial-zeros`; problem N125). The abstract now says that the problem was open when the paper was written and has been solved since. Its last sentence, on what is missing, is deleted, because that question is answered too. The dated note is adapted.

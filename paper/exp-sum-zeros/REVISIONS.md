@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/exp-sum-zeros
 
 Response to `AUDIT_paper_1.md` (R1, O1–O5) and `AUDIT_paper_2.md` (R1–R4, O1–O8). Both audits returned PASS WITH MINOR
@@ -308,3 +310,14 @@ md5: `main.tex` 51ba7844b347ba16a990111970821ccf, `main.pdf` 2a2593ffb04cbf0512b
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` 747e8f0b56b6552195c59e5814a29ca3, `main.pdf` 7cf2849d3d487bdd4889b78cd85671ce. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. 15 pages.
+
+## Version 1.6 (11:18 PT, 30 December 2026): the dated note no longer calls a question open
+
+The dated note said that it is still open whether every disc of radius εn contains at most n−1 zeros. The answer is yes, see Section 4.1 of `paper/exponential-polynomial-zeros` (revision 1) and Theorem 4.1 of `paper/turan-canonical-mean`. No theorem, proof or number of a statement changed. The new words were not read by paper auditors.
+
+1. Old: `They also bear on a question that is still open: is there an absolute $\eps>0$ such that every disc of radius $\eps n$ contains at most $n-1$ zeros of such a $p$?`
+   New: `They also bear on the question whether there is an absolute $\eps>0$ such that every disc of radius $\eps n$ contains at most $n-1$ zeros of such a $p$. (\emph{Added on 30 December 2026:} the answer is yes, see \cite[Section~4.1]{Iv}.)`
+2. Old: `\date{Version 1.5, 22 December 2026}`
+   New: `\date{Version 1.6, 30 December 2026}`
+
+md5: `main.tex` 765c13a4c7bec3cb20bf7985c0ff551f, `main.pdf` b2991bb55d6ba3572cfbe035ccb950f2. 15 pages; no warnings, no overfull boxes.

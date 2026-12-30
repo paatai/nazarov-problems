@@ -1,0 +1,2 @@
+largest value of left side minus right side: (a1) -0.0244 (a2) -0.0300 (b) -0.2466 (c) -0.0040
+min of log(2/delta)-B(delta): 0.2399 at delta=0.668

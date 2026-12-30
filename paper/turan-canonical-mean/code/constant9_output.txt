@@ -1,0 +1,5 @@
+Y d/dY U <= 1.7215 m (printed 1.023+v/pi = 1.7224);  -Y d/dY U <= 0.9731 m (printed 0.70+v/pi = 1.3994);  Y|d/dx U| <= 1.3029 m (printed 0.814+v/pi = 1.5134)
+norm: 2.2928 with printed numbers (allowed 2.3)
+A g(3/4) = 3.9755 <= 3.98;  (A/pi) int_{3/4}^oo g = 1.1474 <= 1.15
+largest upper bound on the cells, 0 <= s <= 8: 2.18745 at s = 2.11, d = 0.00;  log 9 - 0.009 = 2.18822
+s >= 8: Theta - log(s/2) <= 2.11068

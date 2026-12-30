@@ -1,0 +1,1182 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The canonical mean and Turan's lemma for measurable sets},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HL}{H_\Lambda}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cZ}{\mathcal{Z}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\spr}{spread}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\ave}{avg}
+\newcommand{\Am}{A_n^{\mathrm{meas}}}
+
+\begin{document}
+
+\title[The canonical mean and Tur\'an's lemma]{The canonical mean and Tur\'an's lemma for measurable sets}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 42A05, 26D05; Secondary 30C15, 30C85, 41A17}
+\keywords{Tur\'an's lemma, exponential sums, Remez inequality, geometric mean, zeros of exponential sums}
+
+\begin{abstract}
+Let $p$ be a sum of $n$ exponentials with real frequencies, and let $E$ be a measurable subset of an interval $I$. By a theorem of Nazarov, $\sup_I|p|\le(A|I|/|E|)^{n-1}\sup_E|p|$ with an absolute constant $A$. We prove that $A=4$, the constant for polynomials, is sufficient for all $n$ and all real frequencies if $|E|/|I|$ is smaller than an absolute constant. It is sufficient for all sets $E$ if the frequencies lie in an interval of length $\kappa(n-1)/|I|$, where $\kappa>0$ is an absolute constant, or if neighbouring frequencies differ by at most $0.65/|I|$. For all sets and all real frequencies we prove the inequality with $A=9$, also with the geometric mean of $|p|$ over $E$ on the right side. The results with the constant $4$ are proved for the geometric mean with respect to a special probability measure on $E$, the canonical measure. We remove the frequencies one after another. If the frequencies are widely spread, then every step costs less than the factor $4|I|/|E|$. We also obtain the constant $4$, up to a factor $e^{o(n)}$, for lists that are mixtures of lists of different kinds. For the question whether $4$ is sufficient for all sets as $n\to\infty$, it is enough to prove the inequality with the canonical measure for sums whose frequencies have a spread between $\kappa n/|I|$ and $Kn/|I|$, with an absolute constant $K$. One of the tools is of independent interest: a sum of $m+1$ exponentials whose complex frequencies have modulus at most $\sigma$ has at most $m$ zeros in every disc of radius $\kappa_*m/\sigma$, where $\kappa_*>0$ is an absolute constant.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and results}
+
+\subsection{The main theorem}
+Let $\Lambda=(\lambda_1,\dots,\lambda_n)$ be a list of real numbers. Let $\HL$ be the span of the functions $x^re^{i\lambda x}$, where $\lambda$ occurs in $\Lambda$ and $0\le r<$ multiplicity of $\lambda$. For $n$ different numbers these are the sums $p(x)=\sum_{j=1}^nc_je^{i\lambda_jx}$, and for $\lambda_1=\dots=\lambda_n=0$ the polynomials of degree at most $n-1$. Nazarov \cite{Na} extended Tur\'an's lemma \cite{Tu} to measurable sets: there is an absolute constant $A$ such that
+\begin{equation}\label{eq:nazarov}
+\sup_I|p|\le\Bigl(\frac{A|I|}{|E|}\Bigr)^{n-1}\sup_E|p|\qquad(p\in\HL)
+\end{equation}
+for all $n$, all lists $\Lambda$, all bounded intervals $I$ and all measurable sets $E\subset I$ with $|E|>0$. He has $A=316$. For polynomials the inequality of Remez \cite{Re} gives $A=4$, and polynomials on small sets show that no absolute constant smaller than $4$ is possible. If $E$ is an interval, then $A=4$ is sufficient for all lists \cite{L1}. For measurable sets the best constant so far was $21$ \cite{L3}, and $4+\eta$, for every $\eta>0$, if $|E|/|I|$ is smaller than a number that depends on $\eta$ (an earlier report of this project, see \cite[Section~1.3]{L4}). The \emph{spread} of a list is the difference of its largest and its smallest element. The \emph{gaps} of a list are the differences of neighbouring elements.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $\delta_0,\kappa>0$ such that the following is true. Let $n\ge2$, let $\Lambda$ be a list of $n$ real numbers, let $I$ be a bounded interval, let $E\subset I$ be a measurable set with $|E|>0$, and let $p\in\HL$, $p\ne0$.
+\begin{enumerate}
+\item[(a)] If $|E|\le\delta_0|I|$, then $\sup_I|p|\le\bigl(4|I|/|E|\bigr)^{n-1}\sup_E|p|$.
+\item[(b)] The inequality in \textup{(a)} is true for all $E$ if the spread of $\Lambda$ is at most $\kappa(n-1)/|I|$, and also if all gaps of $\Lambda$ are at most $0.65/|I|$.
+\item[(c)] For all $E$ and all $\Lambda$
+\[
+\sup_I|p|\le\Bigl(\frac{9|I|}{|E|}\Bigr)^{n-1}\exp\Bigl(\frac1{|E|}\int_E\log|p|\,dx\Bigr)\le\Bigl(\frac{9|I|}{|E|}\Bigr)^{n-1}\sup_E|p| .
+\]
+\end{enumerate}
+\end{theorem}
+
+There is no other factor in these inequalities. In (b) there is no condition on the gaps if the spread is small. In (c) the constant is what the proof gives. With the geometric mean over $E$ on the right side it cannot be smaller than $2e$; this is seen from the polynomials $(x-a)^{n-1}$ if $E$ is a short interval at an end point of $I$ and $a$ is the centre of $E$. We do not know whether $2e$ is sufficient. If $|E|/|I|\to1$, then the base of the power in \eqref{eq:nazarov} tends to $1$ \cite{S}. So for the question whether $A=4$ is sufficient for all sets, only the ratios $\delta_0<|E|/|I|<1-c_0$ are left, with an absolute $c_0>0$.
+
+\subsection{The canonical mean}\label{ss:canonical}
+Let $\cE$ be the class of all finite unions of disjoint closed intervals of positive length that are contained in $[0,1]$. For $E=\bigcup_i[a_i,b_i]\in\cE$ let
+\begin{equation}\label{eq:G}
+T(z)=\prod_i\frac{z-a_i}{z-b_i},\qquad G=\frac{T+1}{T-1},\qquad dw_E=\frac2{\pi|E|}\,\frac{\mathbf 1_E}{\sqrt{1-G^2}}\,dx .
+\end{equation}
+We shall see that $w_E$ is a probability measure on $E$. We call it the \emph{canonical measure} of $E$. If $E$ is an interval, then it is the arcsine law of $E$. Its potential satisfies $\int\log|x-w|\,dw_E(x)\ge\log\frac{|E|}4$ for all $w\in\C$. So we have $|p(b)|\le(4/|E|)^m\exp\int\log|p|\,dw_E$ for all polynomials $p$ of degree $m$ with zeros in $[0,1]$, all $E\in\cE$ and all $b\in[0,1]$. By the maximum principle this is true also for other zeros. We prove the inequality for exponential sums.
+
+\begin{theorem}\label{thm:canonical}
+Let $\delta_0$ and $\kappa$ be as in Theorem \textup{\ref{thm:main}}. Let $n\ge2$, let $\Lambda$ be a list of $n$ real numbers, and let $E\in\cE$, $b\in[0,1]$ and $p\in\HL$, $p\ne0$. If $|E|\le\delta_0$, or if the spread of $\Lambda$ is at most $\kappa(n-1)$, or if all gaps of $\Lambda$ are at most $0.65$, then
+\begin{equation}\label{eq:canonical}
+|p(b)|\le\Bigl(\frac4{|E|}\Bigr)^{n-1}\exp\Bigl(\int\log|p|\,dw_E\Bigr).
+\end{equation}
+\end{theorem}
+
+For general lists and large sets this is false. Let $E=[0,1]$, $b=\frac12$ and $p(x)=(e^{2\pi ix}-1)^{n-1}$. Then the logarithm of the quotient of the two sides of \eqref{eq:canonical} is $(n-1)(\gamma-\log4)$ with $\gamma=-\int\log\sin(\pi x)\,dw_E(x)=1.506\ldots>\log4$ (Remark~\ref{rem:interior}). For the supremum over $E$ this is no counterexample. We do not know a counterexample to \eqref{eq:canonical} in which $b$ is an end point of $[0,1]$.
+
+\subsection{Mixtures of lists}
+A \emph{block} $B$ of a list $\lambda_1\le\dots\le\lambda_n$ is a sublist $(\lambda_i,\lambda_{i+1},\dots,\lambda_j)$, and $|B|$ is the number of its elements. We say that a list $B'$ \emph{arises from $B$ by $\nu$ changes} if all elements of $B'$ lie between the smallest and the largest element of $B$ and $|B\setminus B'|+|B'\setminus B|=\nu$. Here the differences are differences of lists.
+
+\begin{theorem}\label{thm:mixtures}
+There are absolute constants $K$ and $C$, and for every $\eps\in(0,1)$ there are $\kappa_0>0$ and $\kappa_1(q)>0$, $q=1,2,\dots$, such that for every $q_0$ the following is true for all $n\ge n_0(\eps,q_0)$. Let $I$ be a bounded interval and let $\Lambda$ be a list of $n$ real numbers. Suppose that for every block $B$ of $\Lambda$ with $|B|\ge\eps n$ either the spread of $B$ is at least $K|B|/|I|$, or a list $B'$ with at least one of the following properties arises from $B$ by at most $\kappa_0n$ changes.
+\begin{enumerate}
+\item[(a)] For some $q\le q_0$ the list $B'$ lies in the union of $q$ intervals of length $\kappa_1(q)n/|I|$.
+\item[(b)] All gaps of $B'$ are at most $0.65/|I|$.
+\item[(c)] $B'$ has at most $\kappa_0n$ different elements.
+\item[(d)] $B'$ consists of different elements of an arithmetic progression with a step $\gamma\le\pi/|I|$, and it is the union of at most $\kappa_0n/\log n$ sets of consecutive elements of this progression.
+\end{enumerate}
+Then $\sup_I|p|\le e^{C\eps n}\bigl(4|I|/|E|\bigr)^{n-1}\sup_E|p|$ for all measurable $E\subset I$ with $|E|>0$ and all $p\in\HL$.
+\end{theorem}
+
+For example, this gives the constant $4$, up to a factor $e^{o(n)}$, for all lists with $o(n)$ different elements, with any spread, and for the union of $\frac n2$ numbers in an interval of length $o(n/|I|)$ and $\frac n2$ numbers whose gaps are at least $\omega_n/|I|$, $\omega_n\to\infty$. For (a), (c) and (d) and lists with a bounded normalized spread such results are contained in \cite{L4}; new are the canonical mean, changes of a small proportion of the elements, and the combination of the properties with blocks of large spread.
+
+\subsection{What is left}
+Let $\Am$ be the smallest number $A$ for which \eqref{eq:nazarov} is true for all lists of $n$ real numbers, all $I$ and all $E$. So $\Am\le9$ for all $n\ge2$ by Theorem~\ref{thm:main}, and $\Am\ge4\cdot2^{-1/(n-1)}$ by the Chebyshev polynomials.
+
+\begin{theorem}\label{thm:left}
+There are absolute constants $c_0\in(0,1)$ and $K$ with the following property. Suppose that for every $\eta>0$ there is a number $m_0(\eta)$ such that
+\begin{equation}\label{eq:left}
+|p(0)|\le\Bigl(\frac{4e^\eta}{|E|}\Bigr)^m\exp\Bigl(\int\log|p|\,dw_E\Bigr)
+\end{equation}
+for all $m\ge m_0(\eta)$, all $E\in\cE$ with $\delta_0\le|E|\le1-c_0$, and all sums $p$ of exactly $m+1$ exponentials whose frequencies have a spread between $\kappa m$ and $Km$. Then $\Am\to4$ for $n\to\infty$.
+\end{theorem}
+
+Here multiple frequencies are admitted, see Section~\ref{ss:conventions}. The base point $0$ is an end point of $[0,1]$. This is important because of the example after Theorem~\ref{thm:canonical}.
+
+\subsection{Ideas of the proofs}
+Let $p$ have $m+1$ terms and spread $S$ on $I=[0,1]$. If $\lambda$ is a suitable extreme frequency, then $\tilde p=p'-i\lambda p$ has one term less and $|\tilde p(b)|\ge\frac S2|p(b)|$. So one step costs the mean of $\log|\tilde p/p|$ over $E$, minus $\log\frac S2$. The quotient $\tilde p/p$ is, up to a bounded error, the sum of $1/(x-w)$ over the zeros $w$ of $p$ near $[0,1]$. The main tool is an inequality for the canonical measure: the mean of $\log|\sum_{j=1}^N1/(x-w_j)|$ is at most $\log(4N/|E|)$, for all sets $E$ and all $w_j$ (Lemma~\ref{lem:key}). Since there are at most $m+1.001\frac S{2\pi}$ zeros near $[0,1]$, a step costs less than $\log\frac4{|E|}$ if $S\ge3m$ and $E$ is small. For all sets $E$ this is true if $S\ge Km$ (Proposition~\ref{prop:large}).
+
+If $S\le\kappa m$, then a sum behaves like a polynomial. A theorem on the zeros in discs (Theorem~\ref{thm:discs}) shows that quotients of two sums with $m-1$ common zeros are univalent in a large disc. So one can move the zeros one after the other to one point, and compare with polynomials. This gives \eqref{eq:canonical} without any loss.
+
+For small sets and $\kappa m\le S\le3m$ we proceed as follows. If \eqref{eq:canonical} is false for one such sum, then almost all of the mass of $w_E$ is concentrated near one point $x_E$. In this case we do not consider $p(b)$, but the maximum of $|p(x)|x^{-m}$, or of $|p(x)|(1-x)^{-m}$, on the two sides of $x_E$. At a maximum point the derivative of $\log|p|$ is large. This makes the removal of a frequency cheaper, and we can remove frequencies until the spread is smaller than $\kappa m$, measured on the scale of the point.
+
+For the constant $9$ we use the uniform mean over $E$. Here the base point is a critical point of an almost extremal sum, and all comparisons are made with the extremal constant itself.
+
+\subsection{Relation to the literature}\label{ss:literature}
+The removal of one extreme frequency by the operator $p\mapsto p'-i\lambda p$ goes back to Nazarov \cite{Na}. Friedland \cite{Fr} removes one of the two farthest frequencies and carries out the induction with the geometric mean over $E$; he obtains (c) of Theorem~\ref{thm:main} with an unspecified constant, also for complex frequencies. The same scheme is used in \cite{L3,L5}. Extensions of \eqref{eq:nazarov} in other directions are due to Fontes-Merz \cite{FM} (several variables) and to Friedland and Yomdin \cite{FY} (a geometric quantity in place of $|E|$). New are the canonical measure and the constants.
+
+\emph{Zeros in discs.} Theorem~\ref{thm:discs} says that a sum of $m+1$ exponentials $e^{\nu_jz}$ with complex $\nu_j$, $|\nu_j|\le\sigma$, has at most $m$ zeros in every open disc of radius $\kappa_*m/\sigma$. This answers a question in \cite[Section~4.1]{L6}. By the formula of Harish-Chandra, Itzykson and Zuber the theorem is equivalent to the statement that
+\[
+\int_{U(N)}\exp\bigl(zN\operatorname{tr}(AUBU^*)\bigr)\,dU\ne0\qquad(|z|\le\eps_0)
+\]
+for all $N$ and all complex diagonal matrices $A,B$ of norm at most $1$, with an absolute $\eps_0>0$. Novak calls this the stable non-vanishing hypothesis, and he states it as a theorem in a preprint \cite[Theorem~1.2]{No}. The proof there is reduced to bounds for the Taylor coefficients in $z$. They are proved for the orders up to $N$ \cite[Theorem~4.9]{No}. For larger orders a mechanism is described, with the details for the order $N+1$ in the case without external fields \cite[Section~4.7]{No}; we could not complete this step, see \cite[Section~4.1]{L6}. Our proof is independent and uses only the Laplace method and power series in several variables. For smaller discs the statement is classical. Tijdeman \cite[Theorem~2]{Ti} has the radius $\min\{(m+1)^{-2},24^{-2}\}/\sigma$ (quoted from \cite{Ha}), and Hayman \cite[Theorem~7]{Ha} has the radius $0.025/\sigma$, which does not depend on $m$. The bound for the number of zeros in vertical strips is due to Langer \cite{La}, and to Voorhoeve \cite{Vo} for lists with small gaps.
+
+\emph{Moving zeros.} The method to move the zeros of a function in a two dimensional space, together with inequalities for univalent functions, is from \cite{L3}. For polynomials it is classical \cite{NSV}. The inequality of Goluzin type that we need is a form of the area theorem \cite{Go}.
+
+\emph{The canonical measure.} The map $G$ in \eqref{eq:G} preserves the Lebesgue measure up to a factor; this goes back to Boole \cite{Bo}. The lower bound for the potential of $w_E$ contains P\'olya's inequality: the logarithmic capacity of $E$ is at least $|E|/4$. On $E$ we have $G=\tanh(\frac\pi2H\mathbf 1_E)$, where $Hf(x)=\frac1\pi\,\mathrm{p.v.}\!\int\frac{f(t)}{x-t}\,dt$ is the Hilbert transform. So $dw_E=\frac2{\pi|E|}\cosh\bigl(\frac\pi2H\mathbf 1_E\bigr)\mathbf 1_E\,dx$, and Lemma~\ref{lem:G}(b) contains the theorem of Stein and Weiss \cite{SW} on the distribution of $H\mathbf 1_E$. We do not know whether $w_E$ was used before.
+
+The papers \cite{L1,L2,L3,L4,L5,L6,S} are companion papers. In the proofs we use from \cite{L3,L4,L5,S} the exact statements that we quote.
+
+\section{The canonical measure}\label{s:canonical}
+In this section $E=\bigcup_i[a_i,b_i]\in\cE$, $\delta=|E|$, $e=\frac\delta2$, and $T,G,w_E$ are as in \eqref{eq:G}. Let $\mathbb H=\{\im z>0\}$.
+
+\begin{lemma}\label{lem:G}
+\begin{enumerate}
+\item[(a)] $G$ is real on $\R$ and maps $\mathbb H$ into $\mathbb H$, $G(z)=\frac ze+O(1)$ for $z\to\infty$, and $E=\{x\in\R\colon|G(x)|\le1\}$.
+\item[(b)] $|\{x\in\R\colon G(x)\in A\}|=e|A|$ for all Borel sets $A\subset\R$.
+\item[(c)] $w_E$ is a probability measure, and $\frac2{\pi\delta}|A|\le w_E(A)\le(|A|/\delta)^{1/2}$ for all Borel sets $A\subset E$.
+\item[(d)] Let $\chi(z)=\int\frac{dw_E(t)}{t-z}$. Then $\chi=-\frac1{e\sqrt{G^2-1}}$ in $\mathbb H$, with the branch $\sqrt{G^2-1}\sim G$ at infinity. The boundary values of $\chi$ are $-\sgn(G)\,(e\sqrt{G^2-1})^{-1}$ on $\R\setminus E$, and $i\pi\frac{dw_E}{dx}$ in the interior of $E$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For $z\in\mathbb H$ the argument of $T(z)$ is minus the sum of the angles under which the intervals $[a_i,b_i]$ are seen from $z$. It lies in $(-\pi,0)$. So $\im T<0$ and $\im G=-2\im T/|T-1|^2>0$. From $T=1+\frac\delta z+O(z^{-2})$ we get $G=\frac{2z}\delta+O(1)$. On the real line $T\in[-\infty,0]$ exactly on $E$, and this means $|G|\le1$.
+
+(b) Let $k$ be the number of the intervals. Since $G$ maps $\mathbb H$ and $-\mathbb H$ into themselves, all $k$ solutions $x_i(y)$ of $G(x)=y$, $y\in\R$, are real and simple. They are the zeros of
+\[
+(y-1)\prod_i(x-a_i)-(y+1)\prod_i(x-b_i)=-2x^k+\Bigl(y\delta+\sum_i(a_i+b_i)\Bigr)x^{k-1}+\cdots.
+\]
+So $\sum_ix_i(y)=ey+\mathrm{const}$. Since $x_i'(y)>0$, the measure of $G^{-1}(A)$ is $\int_A\sum_ix_i'(y)\,dy=e|A|$.
+
+(c) By (b) the mass is $\frac1\pi\int_{-1}^1(1-g^2)^{-1/2}dg=1$. The density is at least $\frac1{\pi e}$. Among the sets $A\subset E$ of measure $\sigma\delta$ the set $\{1-\sigma\le|G|\le1\}$ has the largest mass. This mass is $\frac2\pi\arccos(1-\sigma)=\frac4\pi\arcsin\sqrt{\sigma/2}\le\sqrt\sigma$, because $\frac{\arcsin y}y$ increases.
+
+(d) The function $w\mapsto\sqrt{w^2-1}$ with the branch $\sim w$ at infinity maps $\mathbb H$ into $\mathbb H$. It is positive for $w>1$, negative for $w<-1$, and equal to $i\sqrt{1-w^2}$ on $(-1,1)$. So both sides of the formula are analytic in $\mathbb H$ and $O(1/|z|)$ at infinity, and their difference has real boundary values with singularities $O(|x-x_0|^{-1/2})$. By reflection the difference is an entire function that vanishes at infinity.
+\end{proof}
+
+The next lemma computes means of $\log|f|$ with respect to $w_E$ from the argument of $f$ outside of $E$.
+
+\begin{lemma}\label{lem:conjugate}
+Let $Q$ be analytic in $\mathbb H$ and continuous up to $\R$ outside of a locally finite set $X_0\subset\R$, with $|Q(z)|=O(|\log|z-x_0||)$ at the points $x_0\in X_0$. Suppose that $\int_0^\pi|Q(Re^{i\varphi})|\,d\varphi\to0$ for $R\to\infty$. Then
+\[
+\int\re Q\,dw_E=\lim_{R\to\infty}\frac1\pi\int_{[-R,R]\setminus E}\frac{\sgn(G)\,\im Q}{e\sqrt{G^2-1}}\,dx .
+\]
+\end{lemma}
+\begin{proof}
+The integral of $Q\chi$ over the boundary of the half disc $\{|z|<R\}\cap\mathbb H$ is $0$; the singularities on $\R$ are integrable. Since $\chi=O(1/|z|)$, the integral over the half circle tends to $0$. By Lemma~\ref{lem:G}(d) the imaginary part of the integral over $[-R,R]$ is $\pi\int\re Q\,dw_E-\int_{[-R,R]\setminus E}\sgn(G)\im Q\,(e\sqrt{G^2-1})^{-1}dx$, if $R$ is large.
+\end{proof}
+
+\begin{lemma}\label{lem:key}
+Let $N>0$ be a real number, and let $q(z)=\sum_j\frac1{z-\zeta_j}$ be a sum of at most $N$ terms with $\im\zeta_j\le0$.
+\begin{enumerate}
+\item[(a)] For all $\tau>0$
+\[
+\int\log|q-i\tau|\,dw_E\le\min\Bigl\{\log\frac{4N}\delta+\Bigl(\frac{\tau\delta}N\Bigr)^{1/2},\ \log\tau+3\Bigl(\frac N{\tau\delta}\Bigr)^{1/2}\Bigr\}.
+\]
+\item[(b)] Let $A\subset E$ be a Borel set, $\theta=w_E(E\setminus A)<1$, $0<\varkappa\le1$, $M\ge0$ and $\tau=\varkappa N/\delta$. Then
+\[
+\int_A\log(|q|+M)\,dw_E\le(1-\theta)\log\frac N\delta+\log4+\varkappa^{1/2}+\theta\log\frac1\varkappa+\frac{M^2}{2\tau^2}.
+\]
+\item[(c)] Let $B\subset E$ be a Borel set, $\beta=w_E(B)>0$ and $0\le M\le\frac N{\beta^2\delta}$. Then
+\[
+\int_B\log(|q|+M)\,dw_E\le\beta\Bigl(\log\frac N\delta+2\log\frac1\beta+4\Bigr).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let first $c>0$, and let $f=1-q/c$ with $N_0\le N$ terms in $q$. We may assume $N_0\ge1$. In $\mathbb H$ we have $\im\frac1{z-\zeta_j}<0$, so $f$ maps $\mathbb H$ into $\mathbb H$. Let $\vartheta=\im\log f\in[0,\pi]$. At infinity $\log f(z)=-\frac{N_0}{cz}+O(z^{-2})$. So the integral of $\log f$ over the boundary of large half discs shows that $\int_\R\vartheta\,dx=\pi N_0/c$, and Lemma~\ref{lem:conjugate} gives
+\[
+\int\log|f|\,dw_E\le\frac1\pi\int_{\{G>1\}}\frac{\vartheta}{e\sqrt{G^2-1}}\,dx .
+\]
+By Lemma~\ref{lem:G}(b) $|\{1<G<1+\frac se\}|=s$ for $s>0$. We have $0\le\vartheta\le\pi$ and $\int\vartheta\le\pi N/c$. So the right side is at most
+\[
+\int_0^{N/c}\frac{ds}{e\sqrt{(1+s/e)^2-1}}=\arcosh\Bigl(1+\frac{2N}{c\delta}\Bigr)\le\min\Bigl\{\log\Bigl(2+\frac{4N}{c\delta}\Bigr),\Bigl(\frac{4N}{c\delta}\Bigr)^{1/2}\Bigr\}.
+\]
+Hence $\int\log|q-c|\,dw_E\le\min\{\log(\frac{4N}\delta+2|c|),\log|c|+(\frac{4N}{|c|\delta})^{1/2}\}$ for $c>0$, and by reflection also for $c<0$. For fixed real $x$, which is not a pole, $\zeta\mapsto\log|q(x)-\zeta|$ is harmonic in $\mathbb H$ and the Poisson integral of its boundary values. So $\int\log|q-i\tau|\,dw_E$ is the mean of $\int\log|q-c|\,dw_E$ with respect to $\frac{\tau\,dc}{\pi(c^2+\tau^2)}$. The first bound follows, because $\log(1+y)\le\sqrt y$ and
+\[
+\frac2\pi\int_0^\infty\log\Bigl(1+\frac{\tau\delta s}{2N}\Bigr)\frac{ds}{1+s^2}\le\frac2\pi\Bigl(\frac{\tau\delta}{2N}\Bigr)^{1/2}\int_0^\infty\frac{\sqrt s\,ds}{1+s^2}=\Bigl(\frac{\tau\delta}N\Bigr)^{1/2}.
+\]
+For the second bound we use $\int_0^\infty\log s\,\frac{ds}{1+s^2}=0$ and $\frac2\pi\int_0^\infty\frac{ds}{\sqrt s(1+s^2)}=\sqrt2$, and $2\sqrt2<3$.
+
+(b) On $\R$ we have $\im q\le0$. So $|q-i\tau|\ge(|q|^2+\tau^2)^{1/2}$, and $|q|+M\le(|q|^2+\tau^2)^{1/2}(1+M^2/\tau^2)^{1/2}\le|q-i\tau|\,e^{M^2/(2\tau^2)}$. On $E\setminus A$ we use $|q-i\tau|\ge\tau$. So the integral in (b) is at most $\int\log|q-i\tau|\,dw_E-\theta\log\tau+\frac{M^2}{2\tau^2}$, and (a) gives the claim.
+
+(c) Let $\tau=N/(\beta^2\delta)$. Then $\log(|q|+M)\le\log(2\tau)+\log^+\frac{|q|}\tau$, and $\log^+\frac{|q|}\tau\le\log|\frac q\tau-i|$, a nonnegative function. So the integral in (c) is at most $\beta\log(2\tau)+3\beta$ by the second bound in (a), and $\log2<1$.
+\end{proof}
+
+For $N=1$ and $q(z)=1/(z-\zeta)$, where $\zeta$ is $w$ or $\bar w$, we have $|q(x)|=1/|x-w|$ on $\R$. So we get for all $w\in\C$, with $A$, $\theta$, $B$, $\beta$ as in the lemma,
+\begin{align}
+\int\log|x-w|\,dw_E(x)&\ge\log\tfrac\delta4,\label{eq:potential}\\
+\int_A\log\frac1{|x-w|}\,dw_E(x)&\le(1-\theta)\log\tfrac1\delta+\log4+\theta+2\theta\log\tfrac1\theta\qquad(0<\theta<1),\label{eq:slack}\\
+\int_B\log\frac1{|x-w|}\,dw_E(x)&\le\beta\bigl(\log\tfrac1\delta+2\log\tfrac1\beta+4\bigr).\label{eq:part}
+\end{align}
+For \eqref{eq:potential} we take $A=E$ and $\varkappa\to0$ in (b), and for \eqref{eq:slack} $\varkappa=\theta^2$.
+
+For $E\in\cE$, $b\in\R$ and a function $p\ne0$ in some space $\HL$ we write
+\begin{equation}\label{eq:D}
+D_E(p;b)=\log|p(b)|-\int\log|p|\,dw_E .
+\end{equation}
+This is $-\infty$ if $p(b)=0$. The inequality \eqref{eq:canonical} says that $D_E(p;b)\le(n-1)\log\frac4{|E|}$.
+
+\begin{lemma}\label{lem:sup}
+Let $p\ne0$ be in some $\HL$, let $F\subset[0,1]$ be measurable with $|F|>0$, and let $|p(b)|=\max_{[0,1]}|p|$ with $b\in[0,1]$. There is a set $E\in\cE$ with $|E|=|F|$ and $\log|p(b)|\le D_E(p;b)+\log\sup_F|p|$.
+\end{lemma}
+\begin{proof}
+The set $\{x\in[0,1]\colon|p(x)|\le\sup_F|p|\}$ contains $F$, and it is a finite union of closed intervals and points, because $|p|^2$ is real analytic. So it contains a set $E\in\cE$ with $|E|=|F|$, and $\int\log|p|\,dw_E\le\log\sup_F|p|$.
+\end{proof}
+
+So Theorem~\ref{thm:canonical} implies (a) and (b) of Theorem~\ref{thm:main}: we may assume that $I=[0,1]$.
+
+\begin{lemma}\label{lem:maximizer}
+Let $\Lambda$ be a list of $m+1\ge1$ real numbers, let $E\in\cE$, $b\in\R$, let $A\subset E$ be a finite union of closed intervals of positive length, and $\alpha=w_E(A)$. Then the functional
+\[
+p\mapsto\alpha\log|p(b)|-\int_A\log|p|\,dw_E
+\]
+has a maximum on $\HL\setminus\{0\}$. It is attained at a function with at least $m$ zeros in $A$, counted with multiplicity.
+\end{lemma}
+\begin{proof}
+The potential of $w_E|_A$ is continuous. So $\int_A\log|p|\,dw_E$ is continuous on $\HL\setminus\{0\}$. The functional is invariant under $p\mapsto cp$, and tends to $-\infty$ if $\|p\|=1$ and $p(b)\to0$. Hence it has a maximum. Let $p$ be a maximizer with the largest possible number $r$ of zeros in $A$, and suppose that $r<m$. The functions in $\HL$ that vanish at these $r$ zeros form a space of dimension at least $2$. Let $f$ be in this space and not proportional to $p$. Then $h=f/p$ is analytic in a neighbourhood of $A$ and not constant. The set $X=\{-1/h(x)\colon x\in A\}$ in the Riemann sphere is compact and infinite, and $0\notin X$. Let $U$ be the component of the complement of $X$ that contains $0$. For $\epsilon\in U$ the function $1+\epsilon h$ has no zeros in $A$, so the functional at $p+\epsilon f$ is the sum of $\alpha\log|p(b)+\epsilon f(b)|$ and a harmonic function of $\epsilon$. (For $\epsilon$ near $\infty$ we consider $f+\epsilon^{-1}p$.) This is a subharmonic function in $U$ with a maximum at $0$, so it is constant in $U$. Hence $U$ does not contain the point $\epsilon_0$ with $p(b)+\epsilon_0f(b)=0$. Since $X$ is infinite and does not meet $U$, the boundary of $U$ contains a point $\epsilon_1\ne\epsilon_0$. We have $\epsilon_1\in X$. By continuity $p+\epsilon_1f$ (that is $f$, if $\epsilon_1=\infty$) is also a maximizer, and it has the $r$ old zeros and one more zero in $A$. This is a contradiction.
+\end{proof}
+
+\section{Zeros and the removal of a frequency}\label{s:removal}
+\subsection{Conventions}\label{ss:conventions}
+Every $p\ne0$ in a space $\HL$ can be written in one way as $p(x)=\sum_jP_j(x)e^{i\mu_jx}$ with different real numbers $\mu_j$ and polynomials $P_j\ne0$. The \emph{exact list} of $p$ contains $\mu_j$ with the multiplicity $1+\deg P_j$. It is a sublist of $\Lambda$. If it has $m+1$ elements, then we say that $p$ is a \emph{sum of order $m$}. The spread $S(p)$ is the spread of the exact list. If $p$ has order $0$, then $|p|$ is constant on $\R$ and $D_E(p;b)=0$. Every sum of order $m$ is the limit, locally uniformly in $\C$, of sums of order $m$ with $m+1$ different frequencies whose spreads converge. So the results on such sums in \cite{L5} that we quote are true for all sums of order $m$. The letter $C$ denotes positive absolute constants, which may be different at each place. Zeros are counted with multiplicity.
+
+\subsection{Zeros}
+\begin{lemma}\label{lem:strip}
+A sum of order $m$ and spread $S$ has at most $m+\frac{S(\beta-\alpha)}{2\pi}$ zeros in the strip $\{\alpha<\re z<\beta\}$.
+\end{lemma}
+\begin{proof}
+See \cite[Lemma~3.1]{L5} and the theorem of Hurwitz.
+\end{proof}
+
+\begin{lemma}\label{lem:factor}
+Let $S\ge0$, and let $p$ be a sum of order $m$ with frequencies in $[-\frac S2,\frac S2]$. Let $\cZ$ be the list of its zeros in the disc $|z-\frac12|<4$. Then $\cZ$ has at most $C(m+S)$ elements, and
+\[
+p(z)=e^{g(z)}\prod_{w\in\cZ}(z-w),\qquad|g'(z)|\le C(m+S)\qquad\bigl(|z-\tfrac12|\le2\bigr).
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:strip} there are at most $m+\frac{8S}{2\pi}$ zeros in $\cZ$. Let $|p(x_0)|=\max_{[0,1]}|p|=1$ with $x_0\in[0,1]$. By \cite[Lemma~3.2]{L5} we have $\log|p|\le C(m+S)$ for $|z-\frac12|\le9$. Let $P(z)=\prod_{w\in\cZ}(z-w)$. On the circle $|z-\frac12|=9$ we have $|P|\ge1$. So $\log|p/P|\le C(m+S)$ for $|z-\frac12|\le9$. In the disc $|z-\frac12|<4$ the function $p/P=e^g$ has no zeros, and $\re g(x_0)=-\log|P(x_0)|\ge-C(m+S)$. We apply Harnack's inequality and the estimate for the gradient to the positive harmonic function $C(m+S)-\re g$.
+\end{proof}
+
+We use this lemma in three ways. Let $p$, $S$ and $\cZ$ be as in the lemma.
+
+(i) Let $X\subset[0,1]$, $0<r\le1$ and $\cZ_X=\{w\in\cZ\colon\dist(w,X)<r\}$. If $\lambda$ is one of the numbers $\pm\frac S2$, then for $x\in X$ with $p(x)\ne0$
+\begin{equation}\label{eq:quotient}
+\Bigl|\frac{p'(x)}{p(x)}-i\lambda-\sum_{w\in\cZ_X}\frac1{x-w}\Bigr|\le\frac{C(m+S)}r .
+\end{equation}
+
+(ii) For $x\in[0,1]$ and $0<\varrho\le\frac14$
+\begin{equation}\label{eq:doubling}
+\max_{|z-x|\le\varrho}\log|p(z)|-\log|p(x)|\le\sum_{w\in\cZ}\log\Bigl(1+\frac\varrho{|x-w|}\Bigr)+C(m+S)\varrho .
+\end{equation}
+
+(iii) For $x,y\in[0,1]$
+\begin{equation}\label{eq:compare}
+\log|p(y)|-\log|p(x)|\le C(m+S)+\sum_{w\in\cZ}\log^+\frac1{|x-w|} .
+\end{equation}
+
+The following crude lower bound for means uses only Nazarov's theorem.
+
+\begin{lemma}\label{lem:crude}
+Let $p$ be a sum of order $m$, let $E\in\cE$, $\delta=|E|$, let $J\subset[0,1]$ be an interval, and let $B\subset E\cap J$ be a Borel set with $\beta=w_E(B)>0$. Then
+\[
+\int_B\bigl(\log\max_J|p|-\log|p|\bigr)dw_E\le m\beta\Bigl(\log\frac{|J|}\delta+2\log\frac1\beta+C\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $m\ge1$ and $V=\frac1m(\log\max_J|p|-\log|p|)$. By \eqref{eq:nazarov} $|\{x\in J\colon V(x)>s\}|\le Ae^{-s}|J|$ for $s\ge0$. So $w_E(B\cap\{V>s\})\le\min\{\beta,(Ae^{-s}|J|/\delta)^{1/2}\}$ by Lemma~\ref{lem:G}(c). Let $s_0=\log\frac{A|J|}\delta+2\log\frac1\beta$. We have $s_0\ge0$, because $\beta^2\le|B|/\delta\le|J|/\delta$. Therefore $\int_BV\,dw_E\le\beta s_0+2\beta$.
+\end{proof}
+
+\subsection{The removal of a frequency}
+Let $p$ be a sum of order $m\ge1$ with the spread $S$ and the extreme frequencies $\lambda_-\le\lambda_+$. The functions $p'-i\lambda_\pm p$ have the exact list of $p$ without one copy of $\lambda_\pm$. Their difference is $iSp$. Let $b\in\R$ and $p(b)\ne0$. For one of the two choices $\lambda\in\{\lambda_-,\lambda_+\}$ the imaginary part of $\frac{p'(b)}{p(b)}-i\lambda$ has a modulus of at least $\frac S2$. So the function $\tilde p=p'-i\lambda p$ satisfies
+\begin{equation}\label{eq:gain}
+\Bigl|\frac{\tilde p(b)}{p(b)}\Bigr|\ge\Bigl(\xi^2+\frac{S^2}4\Bigr)^{1/2},\qquad\xi=\re\frac{p'(b)}{p(b)} .
+\end{equation}
+In the following $\tilde p$ always denotes this function. If the right side is not $0$, then $\tilde p$ is a sum of order $m-1$ with $\tilde p(b)\ne0$, and for all $E\in\cE$
+\begin{equation}\label{eq:step}
+D_E(p;b)=D_E(\tilde p;b)+\int\log\Bigl|\frac{\tilde p}p\Bigr|dw_E-\log\Bigl|\frac{\tilde p(b)}{p(b)}\Bigr| .
+\end{equation}
+The function $\tilde p$ depends on $b$, but not on $E$.
+
+\begin{proposition}\label{prop:small}
+There is an absolute constant $\delta_1>0$ such that
+\[
+D_E(p;b)\le D_E(\tilde p;b)+\log\frac4{|E|}-\frac1{100}
+\]
+for all $E\in\cE$ with $|E|\le\delta_1$, all $m\ge1$, all sums $p$ of order $m$ with $S(p)\ge3m$, and all $b\in\R$ with $p(b)\ne0$.
+\end{proposition}
+\begin{proof}
+A factor $e^{i\omega x}$ changes nothing. So let the frequencies be in $[-\frac S2,\frac S2]$. Let $\delta=|E|$ and $r=\frac1{2000}$. We use \eqref{eq:quotient} with $X=[0,1]$. By Lemma~\ref{lem:strip} $\cZ_X$ has at most $N=m+\frac{S(1+2r)}{2\pi}$ elements. For $w\in\cZ_X$ let $\hat w$ be the one of the numbers $w,\bar w$ with $\im\hat w\le0$, and $q(x)=\sum_{w\in\cZ_X}\frac1{x-\hat w}$. For real $x$ the reflection does not change the real parts of the terms, and all imaginary parts have the same sign now. So $|\sum\frac1{x-w}|\le|q(x)|$, and
+\begin{equation}\label{eq:reflected}
+\Bigl|\frac{\tilde p}p\Bigr|\le|q|+M\quad\text{on }[0,1],\qquad M=\frac{C(m+S)}r .
+\end{equation}
+We apply Lemma~\ref{lem:key}(b) with $A=E$ and $\varkappa=\delta^{1/2}$. Since $N\ge\frac17(m+S)$, the term $M^2/(2\tau^2)$ is at most $C\delta$. So $\int\log|\tilde p/p|\,dw_E\le\log\frac{4N}\delta+C\delta^{1/4}$. By \eqref{eq:step} and \eqref{eq:gain} the claim follows from
+\[
+\frac{2N}S=\frac{2m}S+\frac{1+2r}\pi\le\frac23+\frac{1.001}\pi<0.9854,\qquad\log0.9854<-0.0147 .\qedhere
+\]
+\end{proof}
+
+\subsection{A large spread}
+Let $P_Y(t)=\frac1\pi\frac Y{t^2+Y^2}$ be the Poisson kernel.
+
+\begin{lemma}\label{lem:reflection}
+Let $p$ be a sum of order $m\ge1$ with spread $S$. Let $w_k=u_k+iv_k$ be its zeros and $\tilde w_k=u_k+i|v_k|$. The limit
+\[
+F(z)=\frac{iS}2+\lim_{r\to\infty}\sum_{|w_k|<r}\frac1{z-\tilde w_k}
+\]
+exists locally uniformly outside of the points $\tilde w_k$, and it has the following properties.
+\begin{enumerate}
+\item[(a)] $|p'/p-i\lambda|\le|F|$ on $\R$ for both extreme frequencies $\lambda$ of $p$.
+\item[(b)] $\im F\ge\frac S2$ in $\{\im z<0\}$.
+\item[(c)] $F(x-iY)=iS+\partial_xU+i\partial_YU$ for $x\in\R$, $Y>0$, where $U(x,Y)=\int P_Y(x-t)\log|p(t)|\,dt$.
+\item[(d)] $|F(x-iY)-iS|\le C_1m/Y$ for $x\in\R$, $Y>0$, with an absolute constant $C_1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We may assume that $\lambda_\pm=\pm\frac S2$ and, after a translation, $p(0)\ne0$. Then $p$ is an entire function of exponential type with the indicator $\frac S2|\sin\varphi|$, and $\int\log^+|p(t)|\frac{dt}{1+t^2}<\infty$. By the theory of the Cartwright class \cite[Lecture~17]{Le} $p(z)=p(0)\lim_{r\to\infty}\prod_{|w_k|<r}(1-z/w_k)$ and $\sum_k|v_k|/|w_k|^2<\infty$. So $\frac{p'}p(z)=\lim_{r\to\infty}\sum_{|w_k|<r}\frac1{z-w_k}$. The numbers $\frac1{z-w_k}-\frac1{z-\tilde w_k}$ are $O(|v_k|/|w_k|^2)$. So the limit $F$ exists.
+
+(a) On $\R$ the terms $\frac1{x-w_k}$ and $\frac1{x-\tilde w_k}$ have the same real part, and $|\im\frac1{x-w_k}|=\im\frac1{x-\tilde w_k}$. Hence $\re F=\re\frac{p'}p$ and $\im F\ge\frac S2+|\im\frac{p'}p|\ge|\im\frac{p'}p\mp\frac S2|$.
+
+(b) All terms $\frac1{z-\tilde w_k}$ have a positive imaginary part if $\im z<0$.
+
+(c) Let $\hat p$ be the function with the zeros $\tilde w_k$ in place of $w_k$, that is, the product of $p$ and the factors $\frac{1-z/\overline{w_k}}{1-z/w_k}$ for $v_k<0$. Then $|\hat p|=|p|$ on $\R$ and $F=\frac{iS}2+\hat p'/\hat p$. The function $e^{-iSz/2}p$ is bounded, up to a power of $|z|$, in $\{\im z<0\}$, and it does not decay exponentially for $z\to-i\infty$, because the frequency $\frac S2$ occurs in $p$. So its inner factor in this half-plane is the Blaschke product of the $w_k$ with $v_k<0$, and $\log|e^{-iSz/2}\hat p(z)|$ at $z=x-iY$ is the Poisson integral $U(x,Y)$. Therefore $\log|\hat p(x-iY)|=U(x,Y)+\frac{SY}2$, and (c) follows from $\hat p'/\hat p=\partial_x\log|\hat p|+i\partial_Y\log|\hat p|$.
+
+(d) The gradient of $P_Y(x-t)$ with respect to $(x,Y)$ has the length $P_Y(x-t)/Y$, and its integral over $t$ is $0$. So $|F(x-iY)-iS|\le\frac1Y\int P_Y(x-t)\bigl|\log|p(t)|-\ell\bigr|\,dt$ for every $\ell\in\R$. By \cite[Lemma~2.1]{L5} the integral is at most $C_1m$ for a suitable $\ell$.
+\end{proof}
+
+\begin{proposition}\label{prop:large}
+There is an absolute constant $K$ such that
+\[
+D_E(p;b)\le D_E(\tilde p;b)+\log\frac4{|E|}-\frac1{10}
+\]
+for all $E\in\cE$, all $m\ge1$, all sums $p$ of order $m$ with $S(p)\ge Km$, and all $b\in\R$ with $p(b)\ne0$.
+\end{proposition}
+\begin{proof}
+Let $\delta=|E|$, $\varkappa=C_1m/S\le C_1/K$, and $f(z)=\frac iS\,\overline{F(\bar z)}$ for $\im z\ge0$. By Lemma~\ref{lem:reflection} $\re f\ge\frac12$ and $|f(x+iy)-1|\le\varkappa/y$ in $\mathbb H$, and $|\tilde p/p|\le S|f|$ on $\R$. By \eqref{eq:step} and \eqref{eq:gain} it is enough to prove
+\begin{equation}\label{eq:fgoal}
+\int\log|f|\,dw_E\le\log\frac2\delta-\frac1{10} .
+\end{equation}
+Since $\re f\ge\frac12$, the function $\omega=1-1/f$ maps $\mathbb H$ into the unit disc, and $|\omega(x+iy)|\le2\varkappa/y$. Let $Q=\log f=-\log(1-\omega)=u+iv$. So $|v|\le\frac\pi2$ and $u\ge-\log2$. On $\R$ the function $f$ has no zeros, and its only singularities are simple poles at the real zeros of $p$. So $Q$ has at most logarithmic singularities.
+
+\emph{Size of $Q$.} If $y\ge4\varkappa$, then $|\omega|\le\frac12$ and $|Q(x+iy)|\le4\varkappa/y$. If $y<4\varkappa$, then the Schwarz--Pick lemma for the points $x+iy$ and $x+4i\varkappa$ gives $1-|\omega(x+iy)|\ge\frac y{12\varkappa}$, so $|Q|\le\log\frac{12\varkappa}y+3$. Hence the condition on the half circles in Lemma~\ref{lem:conjugate} is satisfied, and
+\begin{equation}\label{eq:uv}
+\int\log|f|\,dw_E=\lim_{R\to\infty}\frac1\pi\int_{[-R,R]\setminus E}\sgn(G)\,v\,\phi\,dx,\qquad\phi=\frac1{e\sqrt{G^2-1}},\quad e=\frac\delta2 .
+\end{equation}
+By Lemma~\ref{lem:G}(b), $|\{x\in\R\setminus E\colon\phi(x)>\phi_*(s)\}|\le s$ for $s>0$, with
+\begin{equation}\label{eq:phistar}
+\phi_*(s)=\frac2{\delta\sqrt{(1+s/\delta)^2-1}} .
+\end{equation}
+
+\emph{The part far from $[0,1]$.} We claim that $\bigl|\int_\alpha^{\alpha+s}v\,dx\bigr|\le C(\varkappa s)^{1/2}$ for all real $\alpha$ and $s>0$. Let $Y=\max(s,4\varkappa)$. The integral of $Q$ over the boundary of $[\alpha,\alpha+s]\times[0,Y]$ is $0$. Its imaginary part shows that
+\[
+\int_\alpha^{\alpha+s}v\,dx=\int_\alpha^{\alpha+s}v(x+iY)\,dx+\int_0^Y\bigl(u(\alpha+iy)-u(\alpha+s+iy)\bigr)dy .
+\]
+By the bounds for $Q$ the right side is at most $C\varkappa(1+\log^+\frac s\varkappa)$. The left side is at most $\frac{\pi s}2$. This proves the claim.
+
+Let $0<a\le\frac14$. The function $G$ increases on the right of $E$ from $1$ to $\infty$. So $\phi$ decreases there. By Lemma~\ref{lem:G}(b) $e(G(1+x)-1)\ge x$ for $x>0$, and therefore $\phi(1+x)\le\frac1{e(G(1+x)-1)}\le\frac1x$. An integration by parts gives
+\begin{equation}\label{eq:far}
+\Bigl|\int_{1+a}^Rv\phi\,dx\Bigr|\le C\varkappa^{1/2}\Bigl(\int_0^\infty\frac{\phi(1+a+s)}{2\sqrt s}\,ds+R^{-1/2}\Bigr)\le C\Bigl(\frac\varkappa a\Bigr)^{1/2}+o(1)\qquad(R\to\infty).
+\end{equation}
+The same is true for the integral over $[-R,-a]$.
+
+\emph{The part near $[0,1]$.} Let $J=[-a,1+a]$. We claim that
+\begin{equation}\label{eq:major}
+\int_J(|v|-c)^+dx\le\frac M\pi\Bigl(\frac\pi2-c\Bigr)^2\quad\Bigl(0\le c\le\frac\pi2\Bigr),\qquad M=\frac{1+4a}{1-a}\cdot\frac{1+2\varkappa/a^2}{1-2\varkappa/a^2},
+\end{equation}
+if $2\varkappa<a^2$. The function $\zeta\mapsto(|\arg(1-\zeta)|-c)^+$ is subharmonic in the unit disc and has continuous boundary values. Let $H\ge0$ be the harmonic function with the same boundary values. Then $(|v|-c)^+\le H(\omega)$ on $\R$, and the bounded harmonic function $H\circ\omega$ is the Poisson integral of its boundary values. By Harnack's inequality
+\[
+\int P_{a^2}(x-t)\bigl(|v(t)|-c\bigr)^+dt\le H(\omega(x+ia^2))\le\frac{1+2\varkappa/a^2}{1-2\varkappa/a^2}\,H(0) .
+\]
+If $\zeta=e^{i\vartheta}$ is uniformly distributed on the circle, then $|\arg(1-\zeta)|$ is uniformly distributed on $[0,\frac\pi2]$. So $H(0)=\frac1\pi(\frac\pi2-c)^2$. We integrate over $x\in[-2a,1+2a]$. For $t\in J$ the integral of $P_{a^2}(x-t)$ over this interval is at least $1-\frac2\pi\arctan a\ge1-a$. This proves \eqref{eq:major}.
+
+Let $|v|^*$ be the decreasing rearrangement of $|v|$ on $J$. For $0\le s\le M$ we take $c=\frac\pi2(1-\frac sM)$ in \eqref{eq:major} and obtain
+\[
+\int_0^s|v|^*\le cs+\int_J(|v|-c)^+dx\le\frac\pi2\Bigl(s-\frac{s^2}{2M}\Bigr)=\int_0^s\frac\pi2\Bigl(1-\frac tM\Bigr)dt .
+\]
+The set $J\setminus E$ has the measure $\ell=1+2a-\delta\le M$. By the inequalities of Hardy and Littlewood and of Hardy, since $\phi_*$ decreases,
+\begin{equation}\label{eq:near}
+\frac1\pi\int_{J\setminus E}|v|\phi\,dx\le\frac12\int_0^\ell\Bigl(1-\frac sM\Bigr)\phi_*(s)\,ds=\int_1^{(1+2a)/\delta}\Bigl(1-\frac{\delta(x-1)}M\Bigr)\frac{dx}{\sqrt{x^2-1}} .
+\end{equation}
+
+\emph{End of the proof.} Let $B(\delta)=\int_1^{1/\delta}(1-\delta(x-1))\frac{dx}{\sqrt{x^2-1}}$. The right side of \eqref{eq:near} is at most $B(\delta)+\arcosh\frac{1+2a}\delta-\arcosh\frac1\delta+(1-\frac1M)$, and the difference of the two values of $\arcosh$ is at most $\arcosh(1+2a)\le2\sqrt a$. With $\delta=1/\cosh y$ we have $B(\delta)=y+\frac y{\cosh y}-\tanh y$ and
+\[
+\log\frac2\delta-B(\delta)=\log(1+e^{-2y})+\frac{\sinh y-y}{\cosh y}\ge0.11 .
+\]
+For $y\le1$ the first term is at least $\log(1+e^{-2})>0.12$. The second term increases, and for $y\ge1$ it is at least $0.11$. So
+\[
+\int\log|f|\,dw_E\le\log\frac2\delta-0.11+2\sqrt a+\Bigl(1-\frac1M\Bigr)+C\Bigl(\frac\varkappa a\Bigr)^{1/2}.
+\]
+We choose first $a$ small and then $K$ large, and obtain \eqref{eq:fgoal}.
+\end{proof}
+
+\section{Zeros in discs}\label{s:discs}
+Let $\nu=(\nu_0,\dots,\nu_m)$ be complex numbers, $m\ge1$, and let $H_\nu$ be the span of the functions $z^ke^{\nu_jz}$, $0\le k<$ multiplicity of $\nu_j$. This is the space of all solutions of $\prod_j(D-\nu_j)p=0$, $D=\frac d{dz}$. It has the dimension $m+1$, and it is invariant under translations.
+
+\begin{theorem}\label{thm:discs}
+There is an absolute constant $\kappa_*\in(0,\frac12)$ with the following property. If $|\nu_j|\le\sigma$ for all $j$ and $p\in H_\nu$, $p\ne0$, then $p$ has at most $m$ zeros in every open disc of radius $\kappa_*m/\sigma$.
+\end{theorem}
+
+So in these discs $p$ does not have more zeros than a polynomial of degree $m$. We consider discs with the centre $0$, and $\sigma>0$. Let $D(R)=\{|z|<R\}$ and $M_p(R)=\max_{|z|\le R}|p|$.
+
+\subsection{Growth}
+\begin{lemma}\label{lem:discgrowth}
+Let $p\in H_\nu$, $\varkappa=\sigma/m$, and $0<R\le R'$ with $\varkappa R\le\frac1{500}$. Then
+\[
+M_p(R')\le\Bigl(\frac{2R'}R\Bigr)^me^{2\varkappa mR'+4m\sqrt{\varkappa R}}M_p(R).
+\]
+If also $\varkappa R'\le\frac1{500}$, then $M_p(R')\le(R'/R)^me^{8m\sqrt{\varkappa R'}}M_p(R)$.
+\end{lemma}
+\begin{proof}
+Let $Jf(z)=\int_0^zf$ and $P=\prod_j(1-\nu_jJ)p$. Since $DJ=1$, we have $D^{m+1}P=\prod_j(D-\nu_j)p=0$. So $P$ is a polynomial of degree at most $m$. We have $P=\sum_{k\le m+1}(-1)^ke_k(\nu)J^kp$ and $p=\sum_{k\ge0}h_k(\nu)J^kP$ with the elementary and the complete symmetric polynomials, and $|J^kf(z)|\le\frac{|z|^k}{k!}M_f(|z|)$. With $t=\sigma R=\varkappa mR$ this gives $M_P(R)\le X(t)M_p(R)$ and $M_p(R)\le Y(t)M_P(R)$, where
+\[
+X(t)=\sum_{k=0}^{m+1}\binom{m+1}k\frac{t^k}{k!},\qquad Y(t)=\sum_{k=0}^\infty\binom{m+k}k\frac{t^k}{k!}\le2^me^{2t} .
+\]
+For $k\le m$ the binomial coefficients are at most $(2m)^k/k!$. So these terms are at most $(2mt)^k/(k!)^2\le(8mt)^k/(2k)!$, and their sum is at most $\cosh\sqrt{8mt}\le e^{3m\sqrt{\varkappa R}}$. If $\varkappa R\le\frac1{500}$, then the other terms are at most $(4e\varkappa R)^k$, $k>m$, and their sum is at most $m\sqrt{\varkappa R}$. So $X,Y\le e^{4m\sqrt{\varkappa R}}$ in this case. By the maximum principle $M_P(R')\le(R'/R)^mM_P(R)$. The two claims follow.
+\end{proof}
+
+\subsection{The main step}
+\begin{proposition}\label{prop:discs}
+There are absolute constants $K\ge1$ and $\kappa_*\in(0,\frac12)$ with the following property. Let $\varrho>0$ and $\sigma\varrho\le\kappa_*m$, and let $p\in H_\nu$, $p\ne0$. If $p$ has exactly $m$ zeros in $D(K\varrho)$ and all of them lie in $D(\varrho)$, then $p$ has no other zeros in $D(2K\varrho)$.
+\end{proposition}
+\begin{proof}
+By a dilation we may assume $\varrho=1$. Let $\varkappa=\sigma/m\le\kappa_*$. In this proof $\epsilon$ denotes numbers, which may be different at each place, whose moduli are smaller than any given positive number if $K$ is large and then $\kappa_*$ is small, uniformly in $m$, $\nu$ and $p$. Let $t_1,\dots,t_m$ be the zeros in $D(1)$, and $\psi(z)=zp'(z)/p(z)$.
+
+\emph{Step 1: the annulus.} We claim that
+\begin{equation}\label{eq:psi}
+p(z)\ne0,\quad\psi(z)=m+\epsilon m\qquad\text{for }\sqrt K\le|z|\le\tfrac K4 .
+\end{equation}
+Let $p=g\prod_j(z-t_j)$, and $|p(z_2)|=M_p(\sqrt K)$ with $|z_2|=\sqrt K$. On $D(K)$ we have $|g|\le S_0:=M_p(K)/(K-1)^m$, and $|g(z_2)|\ge M_p(\sqrt K)/(\sqrt K+1)^m$. So $v=\log S_0-\log|g|$ is a nonnegative harmonic function in $D(K)$, and by Lemma~\ref{lem:discgrowth}
+\[
+v(z_2)\le m\log\frac{\sqrt K(\sqrt K+1)}{K-1}+8m\sqrt{\varkappa K}=\epsilon m .
+\]
+By Harnack's inequality $v\le\epsilon m$ on $D(\frac K2)$ and $|zg'/g|=|z||\nabla v|\le\epsilon m$ for $|z|\le\frac K4$. Moreover $\sum_j\frac z{z-t_j}=m+\epsilon m$. This proves \eqref{eq:psi}.
+
+\emph{Step 2: the Borel transform.} For $|\zeta|>\sigma$ let $B(\zeta)=\int p(z)e^{-\zeta z}dz$, where the integral is taken along a ray from $0$ to $\infty$ on which $\re(\zeta z)>\sigma|z|$. It does not depend on the ray. Since $z^ke^{\nu_jz}/k!$ has the transform $(\zeta-\nu_j)^{-k-1}$, we have $B=A/\omega$ with $\omega(\zeta)=\prod_{j=0}^m(\zeta-\nu_j)$ and a polynomial $A\ne0$ of degree at most $m$, and
+\begin{equation}\label{eq:inverse}
+p(z)=\frac1{2\pi i}\oint_{|\zeta|=s}e^{\zeta z}B(\zeta)\,d\zeta\qquad(s>\sigma).
+\end{equation}
+Let $K^{5/8}\le|z_0|\le K^{7/8}$, $\psi_0=\psi(z_0)$ and $\zeta_0=\psi_0/z_0=p'(z_0)/p(z_0)$. We have $\re(\zeta_0z_0)=\re\psi_0\ge\frac m2>\sigma|z_0|$. So we can integrate along the ray through $z_0$ and obtain
+\[
+B(\zeta_0)=z_0p(z_0)e^{-\psi_0}\int_0^\infty e^{\Phi(x)}dx,\qquad e^{\Phi(x)}=\frac{p(xz_0)}{p(z_0)}e^{-\psi_0(x-1)} .
+\]
+Let $E_0(x)=x-1-\log x$ and $I_0=\int_0^\infty e^{-mE_0(x)}dx$. We claim that
+\begin{equation}\label{eq:borel}
+B(\zeta_0)=z_0p(z_0)e^{-\psi_0}I_0(1+\epsilon).
+\end{equation}
+We have $E_0\ge0$ and $I_0=e^mm!\,m^{-m-1}\ge(2\pi/m)^{1/2}$. Let $x_-=K^{-1/8}$ and $x_+=\frac14K^{1/8}$. On $[x_-,x_+]$ the points $xz_0$ are in the annulus of Step~1, and with $h(x)=\psi(xz_0)-m=\epsilon m$
+\[
+\Phi(x)+mE_0(x)=\int_1^x\Bigl(\frac{h(y)}y-h(1)\Bigr)dy .
+\]
+Cauchy's estimate gives $|h'|\le\epsilon m$ on $[\frac12,2]$. So the integral is $\epsilon m(x-1)^2$ on $[\frac12,2]$, and $\epsilon m(|\log x|+|x-1|)$ outside. In both cases it is $\epsilon mE_0(x)$. Hence
+\[
+\int_{x_-}^{x_+}\bigl|e^\Phi-e^{-mE_0}\bigr|dx\le\int_0^\infty|\epsilon|mE_0e^{-(1-|\epsilon|)mE_0}dx\le|\epsilon|\int_0^\infty e^{-mE_0/2}dx\le|\epsilon|\,I_0 ;
+\]
+the quotient of the last two integrals is bounded uniformly in $m\ge1$. For $x<x_-$ we use that $\log|p|$ varies by at most $\epsilon m$ on the circle $|z|=x_-|z_0|$, because $|\im\psi|\le\epsilon m$. So $|p(xz_0)|\le e^{\epsilon m}|p(x_-z_0)|$ and
+\[
+|e^{\Phi(x)}|\le\exp\bigl(\epsilon m+\re\Phi(x_-)+2mx_-\bigr)\le K^{-m/16} ,
+\]
+because $\re\Phi(x_-)=-(1+\epsilon)mE_0(x_-)$ and $E_0(x_-)\ge\frac18\log K-1$. For $x>x_+$ the first bound of Lemma~\ref{lem:discgrowth} with $R=x_+|z_0|$, $R'=x|z_0|$ gives in the same way
+\[
+|e^{\Phi(x)}|\le\exp\Bigl(m\Bigl[1+\log\frac x{x_+}+2\varkappa K^{7/8}x-(1+\epsilon)E_0(x_+)-(1+\epsilon)(x-x_+)\Bigr]\Bigr)\le e^{-m(x_++x)/8} .
+\]
+The integrals of these bounds, and of $e^{-mE_0}$ outside of $[x_-,x_+]$, are $\epsilon I_0$. This proves \eqref{eq:borel}.
+
+\emph{Step 3: $A$ has no zeros in a large disc.} Let $s_0=mK^{-3/4}$. We consider $\zeta$ with $2mK^{-7/8}\le|\zeta|\le\frac12mK^{-5/8}$. On the circle $|z|=K^{7/8}$ we have $|\zeta z-m|\ge m$, on $|z|=K^{5/8}$ we have $|\zeta z-m|\ge\frac m2$, and $\psi-m=\epsilon m$. So by Rouch\'e's theorem $\zeta z-\psi(z)$ has exactly one zero $z=z(\zeta)$ in $\{K^{5/8}<|z|<K^{7/8}\}$, like $\zeta z-m$. It is an analytic function of $\zeta$, and by \eqref{eq:borel}
+\begin{equation}\label{eq:Bz}
+B(\zeta)=z\,p(z)\,e^{-\psi(z)}I_0(1+\epsilon),\qquad z=z(\zeta).
+\end{equation}
+Let $\zeta$ run once around the circle $|\zeta|=s_0$. Since $z(\zeta)=\psi/\zeta$ and $\psi$ is close to $m$, the winding number of $z(\zeta)$ about $0$ is $-1$. The function $p$ has $m$ zeros in $D(\sqrt K)$ and no zeros in $\sqrt K\le|z|<K$. So the winding number of $p(z(\zeta))$ is $-m$. The other factors in \eqref{eq:Bz} have the winding number $0$. So $B$ has the winding number $-(m+1)$. Since all $\nu_j$ are in $D(s_0)$, the winding number of $A=B\omega$ is $0$, and $A$ has no zeros in $|\zeta|\le s_0$. On the circle $|\zeta|=s_0$ the quantities $\log|z(\zeta)|$, $\frac1m\log|p(z(\zeta))|$, $\frac1m\re\psi(z(\zeta))$ and $\frac1m\log|\omega(\zeta)|$ are constant up to $\epsilon$. So the oscillation of $\log|A|$ on the circle, and hence in the disc, is $\epsilon m$. The estimate for the gradient of positive harmonic functions gives
+\begin{equation}\label{eq:Aprime}
+|\zeta A'(\zeta)/A(\zeta)|\le|\epsilon|m\qquad\bigl(|\zeta|\le\tfrac12s_0\bigr).
+\end{equation}
+
+\emph{Step 4: back to $p$.} Let $\eta\in(0,\frac1{100})$ be a small absolute constant, which will be chosen below. We have
+\[
+\frac{\zeta B'(\zeta)}{B(\zeta)}=-(m+1)+h(\zeta),\qquad h(\zeta)=\frac{\zeta A'(\zeta)}{A(\zeta)}-\sum_{j=0}^m\frac{\nu_j}{\zeta-\nu_j} .
+\]
+Let $K'=K'(\eta)$ be so large that $|h|\le\eta m$ for $K'\sigma\le|\zeta|\le\frac12s_0$; this is possible by \eqref{eq:Aprime} if $K$ is large. Let $2K'\sigma\le|\zeta_1|\le\frac14s_0$ and $z_1=(m+1-h(\zeta_1))/\zeta_1$. We claim that $p(z_1)\ne0$. By \eqref{eq:inverse}
+\[
+p(z_1)=\frac{\zeta_1B(\zeta_1)e^{\zeta_1z_1}}{2\pi}\int_{-\pi}^\pi e^{\Psi(t)+it}dt,\qquad\Psi(t)=\zeta_1z_1(e^{it}-1)+\log\frac{B(\zeta_1e^{it})}{B(\zeta_1)},\quad\Psi(0)=0 .
+\]
+The derivative is $\Psi'(t)=i(m+1)(e^{it}-1)+i\bigl[h(\zeta_1e^{it})-h(\zeta_1)e^{it}\bigr]$. By Cauchy's estimate on discs of radius $\frac12|\zeta_1|$ the derivative of $h(\zeta_1e^{it})$ is at most $2\eta m$. So the bracket is at most $3\eta m|t|$, and
+\[
+\bigl|\Psi(t)-(m+1)(e^{it}-1-it)\bigr|\le\tfrac32\eta mt^2\le8\eta y(t),\qquad y(t)=(m+1)(1-\cos t)\ge\frac{2(m+1)t^2}{\pi^2} .
+\]
+Let $J_0=\int_{-\pi}^\pi e^{(m+1)(e^{it}-1-it)+it}dt=2\pi e^{-(m+1)}\frac{(m+1)^m}{m!}\ge c(m+1)^{-1/2}$, with an absolute $c>0$ by Stirling's formula. The integral in the formula for $p(z_1)$ differs from $J_0$ by at most
+\[
+\int_{-\pi}^\pi e^{-y}(e^{8\eta y}-1)\,dt\le8\eta\int_{-\pi}^\pi y\,e^{-(1-8\eta)y}\,dt\le C\eta\int_\R e^{-(m+1)t^2/\pi^2}dt\le C\eta(m+1)^{-1/2} .
+\]
+So $p(z_1)\ne0$ if $\eta$ is small. We fix such an $\eta$.
+
+Let $\frac{8(m+1)}{s_0}\le|z|\le\frac{m+1}{4K'\sigma}$. Then $|\zeta z|\ge2(m+1)$ on the circle $|\zeta|=\frac14s_0$, and $|\zeta z|\le\frac12(m+1)$ on $|\zeta|=2K'\sigma$. Since $|h|\le\frac m{100}$, the equation $\zeta z=m+1-h(\zeta)$ has a solution $\zeta_1$ between the circles. So $z=z_1$ is a point as above, and $p(z)\ne0$. For large $K$ and small $\kappa_*$ we have $\frac{8(m+1)}{s_0}\le16K^{3/4}\le K$ and $\frac{m+1}{4K'\sigma}\ge\frac1{4K'\kappa_*}\ge2K$. So $p$ has no zeros in $K\le|z|\le2K$.
+\end{proof}
+
+\subsection{End of the proof}
+\begin{proof}[Proof of Theorem \textup{\ref{thm:discs}}]
+Let $f_0,\dots,f_m$ be the basis of $H_\nu$ with $f_j^{(k)}(0)=\delta_{jk}$ for $0\le j,k\le m$. For $X=(x_0,\dots,x_m)\in\C^{m+1}$ let
+\begin{equation}\label{eq:I}
+\mathcal I_\nu(X)=\prod_{j=0}^mj!\cdot\det\bigl(f_j[x_0,\dots,x_k]\bigr)_{j,k=0}^m
+\end{equation}
+with divided differences. This is an entire function with $\mathcal I_\nu(0)=1$. For different $x_k$ it is equal to $\prod_jj!\,\det(f_j(x_k))/\prod_{j<k}(x_k-x_j)$. So it is symmetric. By Newton's interpolation formula $\mathcal I_\nu(X)=0$ if and only if some $p\in H_\nu$, $p\ne0$, is divisible by $\prod_k(z-x_k)$. Moreover, for fixed $t\in\C^m$ the function
+\begin{equation}\label{eq:pT}
+z\mapsto\mathcal I_\nu(t_1,\dots,t_m,z)\prod_{j=1}^m(z-t_j)
+\end{equation}
+belongs to $H_\nu$; for different $t_j$ it is a multiple of the determinant with the rows $(f_j(t_k))_j$ and $(f_j(z))_j$.
+
+Let $K$ and $\kappa_*$ be the numbers of Proposition~\ref{prop:discs}. For $\varrho>0$ let $\Omega(\varrho)$ be the set of all $X$ such that $|x_i|<K\varrho$ for one index $i$ and $|x_k|<\varrho$ for $k\ne i$. Let $\varrho_*$ be the supremum of all $\varrho$ with $\mathcal I_\nu\ne0$ on $\Omega(\varrho)$. Then $\varrho_*>0$. Suppose that $\varrho_*<\kappa_*m/\sigma$. Let $t\in D(\varrho_*)^m$. For $|z|<K\varrho_*$ we have $\mathcal I_\nu(t,z)\ne0$. So the function \eqref{eq:pT} has exactly the zeros $t_1,\dots,t_m$ in $D(K\varrho_*)$, and by Proposition~\ref{prop:discs} $\mathcal I_\nu(t,z)\ne0$ for $|z|<2K\varrho_*$. By symmetry $\mathcal I_\nu\ne0$ on
+\[
+\Omega'=\{X\colon|x_i|<2K\varrho_*\text{ for one }i\text{ and }|x_k|<\varrho_*\text{ for }k\ne i\}.
+\]
+This is a complete Reinhardt domain. So $1/\mathcal I_\nu$ has a power series that converges in $\Omega'$, and hence in the logarithmically convex hull of $\Omega'$. By the identity theorem $\mathcal I_\nu\ne0$ in this hull. For $0<\eta<\frac1m$ the hull contains all $X$ with $|x_i|<(2K)^{1-m\eta}\varrho_*$ for one $i$ and $|x_k|<(2K)^\eta\varrho_*$ for $k\ne i$; we take a convex combination of the logarithms with the weights $1-m\eta,\eta,\dots,\eta$. If $\eta$ is small, then $(2K)^{1-m\eta}\ge K(2K)^\eta$. So the hull contains $\Omega((2K)^\eta\varrho_*)$. This contradicts the definition of $\varrho_*$. Hence $\varrho_*\ge\kappa_*m/\sigma$, and no $p\in H_\nu$, $p\ne0$, has $m+1$ zeros in $D(\kappa_*m/\sigma)$.
+\end{proof}
+
+\section{Small spread and small gaps}\label{s:small}
+\subsection{Regular lists}
+Let $\Omega_1$ be the disc $|z-\frac12|<4$, and let $\Omega_2$ be the strip $|\re z-\frac12|<\frac\pi{2h}$ with $h=0.65$. Let $\Omega$ be one of these domains. We call a list $\Lambda$ \emph{regular} in $\Omega$ if for $\Lambda'=\Lambda$ and for all lists $\Lambda'$ that arise from $\Lambda$ by adding one or two numbers between its smallest and its largest element, every nonzero function in $H_{\Lambda'}$ has at most $|\Lambda'|-1$ zeros in $\Omega$.
+
+\begin{lemma}\label{lem:regular}
+A list with $m+1\ge2$ elements is regular in $\Omega_1$ if its spread is at most $\frac{\kappa_*}2m$, and it is regular in $\Omega_2$ if all gaps are at most $0.65$.
+\end{lemma}
+\begin{proof}
+Let $S$ be the spread, $c$ the midpoint between the smallest and the largest element, and $\Lambda'$ a list as above with $m'+1$ elements, $m'\ge m$. For $q\in H_{\Lambda'}$ we apply Theorem~\ref{thm:discs} to $e^{-icz}q$ with $\sigma=\frac S2$ and get at most $m'$ zeros in discs of radius $2\kappa_*m'/S\ge4$. If the gaps of $\Lambda$ are at most $0.65$, then this is true for $\Lambda'$, and the claim is a theorem of Voorhoeve, see \cite[Corollary~2.2(b)]{L3}; multiple elements are admitted by the theorem of Hurwitz.
+\end{proof}
+
+For a list $\Lambda=(\lambda_0,\dots,\lambda_m)$ let $\mathcal I_\Lambda=\mathcal I_{i\Lambda}$ be the function \eqref{eq:I}. If the $\lambda_j$ and the $x_k$ are different, then $\mathcal I_\Lambda(X)$ is $c_\Lambda\det(e^{i\lambda_jx_k})/\prod_{j<k}(x_k-x_j)$ with a constant $c_\Lambda$. So, by continuity for all $\Lambda$ and $X$,
+\begin{equation}\label{eq:shift}
+\mathcal I_\Lambda(x_0+c,\dots,x_m+c)=e^{ic\sum_j\lambda_j}\,\mathcal I_\Lambda(X).
+\end{equation}
+If $\Lambda$ is regular in $\Omega$, then $\mathcal I_\Lambda\ne0$ on $\Omega^{m+1}$. In this case $\log\mathcal I_\Lambda$ is analytic in $\Omega^{m+1}$, and the function $q\in\HL$ with the zeros $t_1,\dots,t_m\in\Omega$ is unique up to a constant factor:
+\begin{equation}\label{eq:qI}
+q(z)=\mathrm{const}\cdot\mathcal I_\Lambda(t_1,\dots,t_m,z)\prod_{k=1}^m(z-t_k).
+\end{equation}
+
+\begin{lemma}\label{lem:grunsky}
+Let $g$ be meromorphic and univalent in the unit disc. Then for $z\ne w$ in the disc
+\[
+\Bigl|\frac{g'(z)g'(w)}{(g(z)-g(w))^2}-\frac1{(z-w)^2}\Bigr|\le\frac1{(1-|z|^2)(1-|w|^2)} .
+\]
+\end{lemma}
+\begin{proof}
+The left side does not change if $g$ is replaced by a M\"obius transform of $g$. If $z$ and $w$ are replaced by their images under an automorphism of the disc, then both sides are transformed in the same way. So let $w=0$ and $\frac{g'(0)}{g(z)-g(0)}=\frac1z+\sum_{k\ge0}b_kz^k$. By the area theorem $\sum_kk|b_k|^2\le1$. The left side is $|\sum_kkb_kz^{k-1}|\le(\sum_kk|z|^{2k-2})^{1/2}=(1-|z|^2)^{-1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:mixed}
+Let $\Lambda$ have $m+1\ge2$ elements and be regular in $\Omega$. Then for $j\ne k$
+\[
+\Bigl|\frac{\partial^2\log\mathcal I_\Lambda}{\partial x_j\partial x_k}\Bigr|\le0.16\qquad\text{on }[0,1]^{m+1} .
+\]
+\end{lemma}
+\begin{proof}
+Let $x$ and $s$ be the two variables, and let $t$ be the list of the other $m-1$ variables. The functions in $\HL$ that vanish on $t$ form a space of dimension $2$, because otherwise some $q\ne0$ would have $m+1$ zeros in $\Omega$. Let $p_1,p_2$ be a basis. The function $(x-s)\,\mathcal I_\Lambda(t,s,x)\prod_k(x-t_k)(s-t_k)$ is antisymmetric and belongs to this space as a function of $x$ and of $s$. So it is $c\,(p_1(x)p_2(s)-p_1(s)p_2(x))$ with $c\ne0$. The function $f=p_1/p_2$ is injective in $\Omega$, because otherwise a combination of $p_1$ and $p_2$ would have $m+1$ zeros. We get
+\begin{equation}\label{eq:mixed}
+\frac{\partial^2\log\mathcal I_\Lambda}{\partial x\,\partial s}=\frac{f'(x)f'(s)}{(f(x)-f(s))^2}-\frac1{(x-s)^2} .
+\end{equation}
+Let $\varphi$ map $\Omega$ conformally onto the unit disc. We apply Lemma~\ref{lem:grunsky} to $f\circ\varphi^{-1}$. For $\Omega_1$ and $\varphi(z)=\frac14(z-\frac12)$ the modulus of \eqref{eq:mixed} is at most $\frac1{16}(1-\frac1{64})^{-2}<0.07$ on $[0,1]$. For $\Omega_2$ let $a=\frac h2$ and $\varphi(z)=\tan(a(z-\frac12))$. Then
+\[
+\frac{\varphi'(x)\varphi'(s)}{(\varphi(x)-\varphi(s))^2}=\frac{a^2}{\sin^2(a(x-s))},\qquad\frac{|\varphi'(x)|}{1-\varphi(x)^2}=\frac a{\cos(2a(x-\frac12))}\le\frac a{\cos a} .
+\]
+Since $\frac{a^2}{\sin^2(au)}-\frac1{u^2}$ increases for $0<u\le1$, the modulus of \eqref{eq:mixed} is at most $\frac{a^2}{\sin^2a}-1+\frac{a^2}{\cos^2a}<0.16$.
+\end{proof}
+
+\subsection{All zeros at one point}
+For a list $\Lambda=(\lambda_0,\dots,\lambda_m)$ and $u\in\R$ let
+\[
+\mathcal A_\Lambda(u)=\mathbb E\exp\Bigl(iu\sum_{j=0}^m\lambda_j\vartheta_j\Bigr),
+\]
+where $\vartheta$ is uniformly distributed on the simplex $\{\vartheta_j\ge0,\ \sum_j\vartheta_j=1\}$. By the formula of Hermite and Genocchi $\frac{(iu)^m}{m!}\mathcal A_\Lambda(u)$ is the divided difference of the function $\lambda\mapsto e^{i\lambda u}$ at the points of $\Lambda$. So $u^m\mathcal A_\Lambda(u)$ belongs to $\HL$ and has a zero of order $m$ at $0$. If $\Lambda$ is regular in $\Omega$, then $\mathcal A_\Lambda(u)=\mathcal I_\Lambda(0,\dots,0,u)\ne0$ on $[0,1]$. For $\lambda\in\R$ let $\Lambda+\lambda$ be the list $\Lambda$ with $\lambda$ added.
+
+\begin{lemma}\label{lem:onepoint}
+Let $\Lambda$ be a list as in Lemma \textup{\ref{lem:regular}}, with a spread of at most $\frac{\kappa_*}2m$ or with gaps of at most $0.65$. Then $|\mathcal A_\Lambda|$ does not increase on $[0,1]$.
+\end{lemma}
+\begin{proof}
+Let $N=m+1$, $0<u\le1$, and for $\lambda\in\conv\Lambda$ let $r_\Lambda(\lambda)=\mathcal A_{\Lambda+\lambda}(u)/\mathcal A_\Lambda(u)$. If the uniform law on the simplex is weighted with $N\vartheta_j$, then we obtain the law of $\vartheta$ in which $\lambda_j$ is counted twice. So $\mathbb E\bigl[\vartheta_je^{iu\sum_k\lambda_k\vartheta_k}\bigr]=\frac1N\mathcal A_{\Lambda+\lambda_j}(u)$. We take the sum over $j$, the derivative with respect to $u$, and the derivative of $\mathcal A_{\Lambda+\lambda}(u)$ with respect to $\lambda$, and get
+\begin{equation}\label{eq:rformulas}
+\sum_jr_\Lambda(\lambda_j)=N,\qquad\frac{\mathcal A_\Lambda'(u)}{\mathcal A_\Lambda(u)}=\frac iN\sum_j\lambda_jr_\Lambda(\lambda_j),\qquad\frac{dr_\Lambda(\lambda)}{d\lambda}=\frac{iu}{N+1}\,r_\Lambda(\lambda)\,r_{\Lambda+\lambda}(\lambda).
+\end{equation}
+
+We claim that $|\arg r_\Lambda(\lambda)|<\frac\pi4$, and that the same is true for $r_{\Lambda+\lambda}(\lambda)$. The functions in $H_{\Lambda+\lambda}$ with a zero of order $N-1$ at $0$ are spanned by $u^{N-1}\mathcal A_\Lambda(u)$ and $u^N\mathcal A_{\Lambda+\lambda}(u)$. So $f(u)=u\,r_\Lambda(\lambda)$ can be used in \eqref{eq:mixed} for the list $\Lambda+\lambda$, $t=(0,\dots,0)$ and $s=0$. The right side of \eqref{eq:mixed} is then $\frac{f'(x)}{f(x)^2}-\frac1{x^2}=\frac d{dx}\bigl(\frac1x-\frac1{f(x)}\bigr)$. For $x\to0$ the difference $\frac1x-\frac1{f(x)}$ tends to $\frac{d}{du}r_\Lambda(\lambda)|_{u=0}=\frac{i(\lambda-\bar\lambda)}{N+1}$, where $\bar\lambda$ is the mean of $\Lambda$. The proof of Lemma~\ref{lem:mixed} uses only that nonzero functions in $H_{\Lambda+\lambda}$ have at most $N$ zeros in $\Omega$. So
+\[
+\Bigl|\frac1{r_\Lambda(\lambda)}-1+\frac{iu(\lambda-\bar\lambda)}{N+1}\Bigr|\le0.16 .
+\]
+If all gaps are at most $h$, then $|\lambda-\bar\lambda|\le\frac{h(N-1)}2$, and if the spread is at most $\frac{\kappa_*}2m$, then $|\lambda-\bar\lambda|\le\frac{\kappa_*}2m$. In both cases $\frac{|\lambda-\bar\lambda|}{N+1}\le0.325$. So $|\arg r_\Lambda(\lambda)|\le\arctan0.325+\arcsin0.16<0.48<\frac\pi4$. The same proof works for $r_{\Lambda+\lambda}(\lambda)$, because $\Lambda+\lambda+\lambda$ is one of the lists in the definition of regular lists.
+
+By the claim and the third formula in \eqref{eq:rformulas} $\im r_\Lambda(\lambda)$ is an increasing function of $\lambda\in\conv\Lambda$. By the first formula $\sum_j\im r_\Lambda(\lambda_j)=0$. So $\sum_j\lambda_j\im r_\Lambda(\lambda_j)\ge0$ by Chebyshev's sum inequality, and the second formula gives $\frac d{du}\log|\mathcal A_\Lambda(u)|\le0$.
+\end{proof}
+
+\subsection{Comparison with polynomials}
+\begin{proposition}\label{prop:compare}
+Let $\Lambda$ have $m+1\ge2$ elements. Suppose that its spread is at most $\frac{\kappa_*}2m$ or that all gaps are at most $0.65$.
+\begin{enumerate}
+\item[(a)] If $q\in\HL$ has $m$ zeros $t_1,\dots,t_m$ in $[0,1]$ and $b\in[0,1]$, then
+\begin{equation}\label{eq:pointwise}
+|q(x)|\ge|q(b)|\prod_{k=1}^m|x-t_k|\qquad(0\le x\le1).
+\end{equation}
+\item[(b)] $D_E(p;b)\le m\log\frac4{|E|}$ for all $E\in\cE$, $b\in[0,1]$ and $p\in\HL$, $p\ne0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) We may assume that $b$ and $x$ are different from all $t_k$, and by reflection that $b\ge\frac12$. By \eqref{eq:qI} the claim is $R(t)\ge0$ for
+\[
+R(t)=\log\Bigl|\frac{\mathcal I_\Lambda(t,x)}{\mathcal I_\Lambda(t,b)}\Bigr|+\sum_{k=1}^m\log\frac1{|b-t_k|} .
+\]
+We need a bound for $\partial_y\log|\mathcal I_\Lambda(t,y)|$. At $t=(y,\dots,y)$ all derivatives $\partial_{x_j}\log\mathcal I_\Lambda$ are equal by symmetry, and by \eqref{eq:shift} their sum is $i\sum_j\lambda_j$. So the real part of the derivative is $0$ there, and by Lemma~\ref{lem:mixed}
+\begin{equation}\label{eq:dy}
+\Bigl|\frac\partial{\partial y}\log|\mathcal I_\Lambda(t,y)|\Bigr|\le0.16\sum_{k=1}^m|t_k-y|\le0.16\,m\qquad(0\le y\le1).
+\end{equation}
+If $b\le0.6$, then $R(t)\ge-0.16\cdot0.6\,m+m\log\frac1{0.6}>0$. Let $b>0.6$. By Lemma~\ref{lem:mixed} the first term of $R$ has a derivative of modulus at most $0.16$ with respect to $t_k$. The derivative of $\log\frac1{|b-t_k|}$ is at least $1$ for $t_k<b$ and at most $-1$ for $t_k>b$. So $R$ increases in $t_k\in[0,b)$ and decreases in $t_k\in(b,1]$. Moreover $R|_{t_k=1}-R|_{t_k=0}\ge\log\frac b{1-b}-0.16>0$. So $R(t)\ge R(0,\dots,0)$, and
+\[
+R(0,\dots,0)=\log|\mathcal A_\Lambda(x)|-\log|\mathcal A_\Lambda(b)|+m\log\tfrac1b .
+\]
+For $x\le b$ this is nonnegative by Lemma~\ref{lem:onepoint}. For $x>b$ it is at least $-0.16m(1-b)+m(1-b)\ge0$ by \eqref{eq:dy}.
+
+(b) By Lemma~\ref{lem:maximizer} with $A=E$ it is enough to consider $p$ with at least $m$ zeros in $E$ and $p(b)\ne0$. Since $\Lambda$ is regular, there are exactly $m$ zeros $t_k$ in $[0,1]$. So (a) and \eqref{eq:potential} give $D_E(p;b)=-\int\log|\frac{p(x)}{p(b)}|\,dw_E(x)\le-\sum_k\int\log|x-t_k|\,dw_E(x)\le m\log\frac4{|E|}$.
+\end{proof}
+
+This proves Theorem~\ref{thm:canonical} for lists of small spread and for lists with small gaps, and so (b) of Theorem~\ref{thm:main}, with $\kappa\le\frac{\kappa_*}2$.
+
+\section{Small sets}\label{s:sets}
+In this section we prove Theorem~\ref{thm:canonical} for sets of small measure. We use the notation $\delta=|E|$ and $L=\log\frac1\delta$. The number $\delta$ is small, and $L$ is large. We fix
+\[
+r_0=e^{-\sqrt L},\qquad r=e^{-\sqrt L/2},\qquad\varrho_1=e^{-\sqrt L/4},\qquad\eta=L^{-1/4}.
+\]
+``For small $\delta$'' means: if $\delta$ is smaller than an absolute constant.
+
+\subsection{Two kinds of sets}
+\begin{lemma}\label{lem:dichotomy}
+There is an absolute constant $C_2$ such that for small $\delta$ and every $E\in\cE$ with $|E|=\delta$ at least one of the following is true.
+\begin{enumerate}
+\item[(A)] $D_E(p;b)\le m\log\frac4\delta$ for all sums $p$ of order $m\ge1$ with $S(p)<3m$ and all $b\in[0,1]$.
+\item[(B)] There is $x_E\in[0,1]$ with $w_E(E\setminus J_0)\le C_2/L$, where $J_0=\{x\colon|x-x_E|\le2r_0\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Suppose that (B) is false. Let $p$ be as in (A), with the frequencies in $[-\frac{S}2,\frac{S}2]$, let $b\in[0,1]$, and let $\cZ$ be as in Lemma~\ref{lem:factor}. So $\cZ$ has at most $Cm$ elements. For $x\in E$ let $D_1\le D_2\le\cdots$ be the distances of $x$ to the elements of $\cZ$, and $N_x$ the number of $k$ with $D_k<r_0$. By Lemma~\ref{lem:strip} at most $m+\frac{2SD}{2\pi}\le m+mD$ zeros have a distance smaller than $D$ from $x$. So $D_k\ge\frac{k-m}m$ for $k>m$, and these $D_k$ contribute at most $\sum_{j=1}^m\log\frac mj\le m$ to the sum in \eqref{eq:compare}. For $k\le m$ we use $\log^+\frac1{D_k}\le\sqrt L$ if $D_k\ge r_0$, and $\log^+\frac1{D_k}\le L+\log^+\frac\delta{D_k}$ if $D_k<r_0$. Hence
+\[
+\log|p(b)|-\log|p(x)|\le Cm+\min(N_x,m)L+(m-N_x)^+\sqrt L+\sum_{w\in\cZ}\log^+\frac\delta{|x-w|} .
+\]
+We integrate with respect to $w_E$. By \eqref{eq:part} for $B=\{x\in E\colon|x-w|<\delta\}$ every term of the last sum has an integral of at most $C$. So
+\begin{equation}\label{eq:caseA}
+D_E(p;b)\le mL-(L-\sqrt L)\int(m-N_x)^+dw_E(x)+C_3m .
+\end{equation}
+If $x,x'\in E$, $|x-x'|\ge2r_0$ and $N_x,N_{x'}>0.8m$, then there are more than $1.6m$ zeros in the strip $\{-r_0<\re z<1+r_0\}$. But by Lemma~\ref{lem:strip} there are at most $m+\frac{3m(1+2r_0)}{2\pi}<1.5m$. So the set $\{x\in E\colon N_x>0.8m\}$ is contained in $J_0$ for some $x_E\in[0,1]$. Since (B) is false, the integral in \eqref{eq:caseA} is at least $0.2m\,C_2/L$. For small $\delta$ and $C_2\ge10C_3$ we obtain $D_E(p;b)\le mL\le m\log\frac4\delta$.
+\end{proof}
+
+In case (A) the theorem follows from Proposition~\ref{prop:small}. Let $p$ be a sum of order $m\ge1$ and $b\in[0,1]$, $p(b)\ne0$. We replace $p$ by $\tilde p$ as long as the order $m'$ of the current sum is positive and its spread is at least $3m'$. Every step costs less than $\log\frac4\delta$. At the end the order is $0$, or (A) can be used. So $D_E(p;b)\le m\log\frac4\delta$.
+
+\subsection{Concentrated sets}
+From now on let $E$ satisfy (B), and let $\theta=w_E(E\setminus J_0)\le C_2/L$. We shall prove the following.
+
+\begin{proposition}\label{prop:concentrated}
+If $\delta$ is small and $E$ satisfies \textup{(B)}, then $D_E(p;b)\le m\log\frac4\delta$ for all $m\ge0$, all sums $p$ of order $m$ and all $b\in[0,1]$.
+\end{proposition}
+
+\begin{lemma}\label{lem:near}
+Let $p$ have order $m$, let $b\in[0,1]$ and $|b-x_E|\le\varrho_1$. Then $D_E(p;b)\le m(\log\frac{\varrho_1}\delta+C)$.
+\end{lemma}
+\begin{proof}
+Let $J=\{x\in[0,1]\colon|x-x_E|\le\varrho_1\}$ and $M=\log\max_J|p|\ge\log|p(b)|$. We have $|J|\le2\varrho_1$ and $w_E(E\setminus J)\le\theta$. By Lemma~\ref{lem:crude} for $J$ and $B=E\cap J$ the integral of $M-\log|p|$ over $E\cap J$ is at most $m(\log\frac{\varrho_1}\delta+C)$. For the integral over $E\setminus J$ we use Lemma~\ref{lem:crude} for $[0,1]$ in place of $J$. It is at most $m(\theta L+2\theta\log\frac1\theta+C)\le Cm$.
+\end{proof}
+
+\begin{lemma}\label{lem:cost}
+Let $p$ have order $m\ge1$ and spread $S$, and let $\lambda$ be one of its extreme frequencies. Then
+\[
+\int\log\Bigl|\frac{p'}p-i\lambda\Bigr|dw_E\le\log\frac{4(m+rS)}\delta+CL^{-1/2} .
+\]
+\end{lemma}
+\begin{proof}
+We may assume $\lambda=\pm\frac S2$, and $\theta>0$; for $\theta=0$ the second part of the proof is not needed. On $E\cap J_0$ we use \eqref{eq:quotient} with $X=E\cap J_0$ and the number $r$. The strip of all points whose real part has a distance smaller than $r$ from $J_0$ has the width $4r_0+2r\le4r$. So $\cZ_X$ has at most $N=m+rS$ elements, and with a reflection as in \eqref{eq:reflected} $|p'/p-i\lambda|\le|q_1|+M$, $M=\frac{C(m+S)}r$, where $q_1$ is a sum of at most $N$ terms as in Lemma~\ref{lem:key}. We apply (b) of that lemma with $A=E\cap J_0$ and $\varkappa=\max(\theta^2,\delta^{1/4})$. Since $\frac{m+S}N\le\frac1r$, we have $\frac{M\delta}{\varkappa N}\le C\delta^{3/4}e^{\sqrt L}$. So
+\[
+\int_{E\cap J_0}\log\Bigl|\frac{p'}p-i\lambda\Bigr|dw_E\le(1-\theta)\log\frac N\delta+\log4+CL^{-1/2}.
+\]
+On $E\setminus J_0$ we use \eqref{eq:quotient} with $X=[0,1]$ and the same $r$. Then $|p'/p-i\lambda|\le|q_2|+M$, where $q_2$ has at most $N_2=m+S$ terms. By Lemma~\ref{lem:key}(c) with $B=E\setminus J_0$ the integral over this set is at most $\theta(\log\frac{N_2}\delta+2\log\frac1\theta+4)$; the condition $M\le\frac{N_2}{\theta^2\delta}$ is satisfied for small $\delta$. We add the two bounds. Since $\theta\log\frac{N_2}N\le\theta\log\frac1r\le CL^{-1/2}$ and $\theta\log\frac1\theta\le CL^{-1/2}$, the claim follows.
+\end{proof}
+
+In the next two lemmas the base point $b$ is on the right of $J_0$. The bounds contain $\log b$. Here $b$ is the distance of the base point from the end point $0$ of $[0,1]$.
+
+\begin{lemma}\label{lem:oneside}
+Let $\Lambda$ have $m+1\ge2$ elements and a spread of at most $\frac{\kappa_*}2m$. Let $\frac12\le b\le1$, and let $q\in\HL$ have $m$ zeros $t_1,\dots,t_m$ in $[0,1]$, where $k_1$ of them are larger than $b$. If $q(b)\ne0$, then for $0\le x\le b$
+\[
+\log|q(x)|-\log|q(b)|\ge\sum_{k=1}^m\log|x-t_k|-m\log b-k_1 .
+\]
+\end{lemma}
+\begin{proof}
+Let $\hat t_k=t_k$ if $t_k\le b$, and $\hat t_k=0$ if $t_k>b$. By \eqref{eq:qI} and Lemma~\ref{lem:mixed}
+\begin{align*}
+\log\Bigl|\frac{q(x)}{q(b)}\Bigr|&=\sum_{k=1}^m\log\Bigl|\frac{x-t_k}{b-t_k}\Bigr|+\log\Bigl|\frac{\mathcal I_\Lambda(t,x)}{\mathcal I_\Lambda(t,b)}\Bigr|,\\
+\log\Bigl|\frac{\mathcal I_\Lambda(t,x)}{\mathcal I_\Lambda(t,b)}\Bigr|&\ge\log\Bigl|\frac{\mathcal I_\Lambda(\hat t,x)}{\mathcal I_\Lambda(\hat t,b)}\Bigr|-0.16\,k_1 .
+\end{align*}
+Let $\hat q$ be the function with the zeros $\hat t_k\in[0,b]$. We apply \eqref{eq:pointwise} to $\hat q$ on the interval $[0,b]$, that is, to $y\mapsto\hat q(by)$; the spread of the list $b\Lambda$ is not larger than that of $\Lambda$. This gives $|\hat q(x)|\ge|\hat q(b)|\,b^{-m}\prod_k|x-\hat t_k|$. So
+\[
+\log\Bigl|\frac{\mathcal I_\Lambda(\hat t,x)}{\mathcal I_\Lambda(\hat t,b)}\Bigr|\ge\sum_{k=1}^m\log|b-\hat t_k|-m\log b=\sum_{t_k\le b}\log|b-t_k|-(m-k_1)\log b .
+\]
+We insert this. The terms $-\log|b-t_k|$ with $t_k>b$ are not negative, and $k_1\log b\ge-k_1\log2$. Since $\log2+0.16<1$, the claim follows.
+\end{proof}
+
+\begin{lemma}\label{lem:smallspread}
+Let $\kappa'=\frac{\kappa_*}4$. If $\delta$ is small, $p$ has order $m\ge1$ and spread $S$, $x_E+\varrho_1\le b\le1$ and $Sb\le\kappa'm$, then
+\[
+D_E(p;b)\le m\log\frac4\delta+(1-\eta)m\log b .
+\]
+\end{lemma}
+\begin{proof}
+Let $\Lambda$ be the exact list of $p$, and let $p(b)\ne0$. We use the following remark. If $t\in[0,1]$ and $t>b$, then $|x-t|\ge\frac{\varrho_1}2$ for $x\in J_0$, and by \eqref{eq:part} $\int_A\log\frac1{|x-t|}dw_E\le\log\frac2{\varrho_1}+\theta(L+2\log\frac1\theta+4)\le\sqrt L$ for all $A\subset E$ and small $\delta$.
+
+\emph{Case 1: $b\ge\frac12$.} Then $S\le\frac{\kappa_*}2m$. By Lemma~\ref{lem:maximizer} with $A=E$ and by Lemma~\ref{lem:regular} we may assume that $p$ has exactly $m$ zeros $t_k$ in $[0,1]$, and all of them are in $E$. Let $k_1$ be the number of the $t_k>b$. For $x\in E$, $x\le b$, we use Lemma~\ref{lem:oneside}, and for $x\in E$, $x>b$, we use \eqref{eq:pointwise}. The set of these last points has a mass of at most $\theta\le\eta$. Since $\log b\le0$, we get
+\[
+D_E(p;b)\le-\sum_{k=1}^m\int\log|x-t_k|\,dw_E(x)+(1-\eta)m\log b+k_1 .
+\]
+By \eqref{eq:potential} every integral with its sign is at most $\log\frac4\delta$. For the $k_1$ zeros $t_k>b$ it is at most $\sqrt L\le\log\frac4\delta-1$. So the claim is true.
+
+\emph{Case 2: $b<\frac12$.} Let $A$ be the set $E\cap[0,2b]$ without its isolated point, if there is one, and $\beta=w_E(E\setminus A)$. Since $J_0\subset(-\infty,2b]$, we have $\beta\le\theta$. By Lemma~\ref{lem:crude} for $B=E\setminus A$ and the interval $[0,1]$
+\[
+-\int_{E\setminus A}\log|p|\,dw_E\le-\beta\log|p(b)|+m\beta\Bigl(L+2\log\frac1\beta+C\Bigr)
+\]
+if $\beta>0$. So
+\begin{equation}\label{eq:partA}
+D_E(p;b)\le(1-\beta)\log|p(b)|-\int_A\log|p|\,dw_E+m\beta L+Cm\theta\log\frac1\theta .
+\end{equation}
+By Lemma~\ref{lem:maximizer} we may assume in the estimate of the first two terms that $p\in\HL$ has at least $m$ zeros in $A$. We consider $y\mapsto p(2by)$ on $[0,1]$. Its list $2b\Lambda$ has the spread $2bS\le\frac{\kappa_*}2m$, so $p$ has exactly $m$ zeros $t_k$ in $[0,2b]$. Let $k_1$ of them be larger than $b$. We apply Lemma~\ref{lem:oneside} with the base point $\frac12$ for $x\le b$, and \eqref{eq:pointwise} for $b<x\le2b$. In the original variable this gives
+\[
+\log\Bigl|\frac{p(x)}{p(b)}\Bigr|\ge\sum_{k=1}^m\log|x-t_k|-m\log b-
+\begin{cases}k_1&(0\le x\le b),\\m\log2&(b<x\le2b).\end{cases}
+\]
+The mass of $E\cap(b,2b]$ is at most $\theta$. So the first two terms in \eqref{eq:partA} are at most
+\[
+\sum_{k=1}^m\int_A\log\frac1{|x-t_k|}\,dw_E(x)+(1-\beta)m\log b+k_1+\theta m .
+\]
+By \eqref{eq:slack} (or \eqref{eq:potential}, if $\beta=0$) every integral is at most $(1-\beta)L+\log4+\beta+2\beta\log\frac1\beta$, and for the $k_1$ zeros $t_k>b$ it is at most $\sqrt L\le(1-\beta)L-1$. Hence
+\[
+D_E(p;b)\le m\log\frac4\delta+(1-\beta)m\log b+Cm\theta\log\frac1\theta .
+\]
+Here $(\eta-\beta)\log\frac1b\ge\frac\eta2\log2$, and this is larger than $C\theta\log\frac1\theta$ for small $\delta$, because $\theta\le C_2/L$ and $\eta=L^{-1/4}$. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \textup{\ref{prop:concentrated}}]
+Let $X_+=\{x\in[0,1]\colon x\ge x_E+\varrho_1\}$, $X_-=\{x\in[0,1]\colon x\le x_E-\varrho_1\}$ and $X=X_+\cup X_-$. Let $N(x)=(1-\eta)\log x$ on $X_+$ and $N(x)=(1-\eta)\log(1-x)$ on $X_-$. So $N\le0$. For a sum $p$ of order $m\ge0$ let
+\[
+W(p)=\max_{x\in X}\bigl(\log|p(x)|-mN(x)\bigr)-\int\log|p|\,dw_E .
+\]
+We claim that $W(p)\le m\log\frac4\delta$ if $\delta$ is small; how small, does not depend on $m$. We use induction on $m$. For $m=0$ we have $W(p)=0$. Let $m\ge1$, let $S$ be the spread of $p$, and let the maximum be attained at $b$. By the reflection $x\mapsto1-x$ we may assume that $b\in X_+$.
+
+(1) Let $b=x_E+\varrho_1$. Then $b\ge\varrho_1$ and $N(b)\ge(1-\eta)\log\varrho_1$. By Lemma~\ref{lem:near}
+\[
+W(p)\le m\Bigl(\log\frac{\varrho_1}\delta+C-(1-\eta)\log\varrho_1\Bigr)=m\Bigl(L+C-\frac{\eta\sqrt L}4\Bigr)\le mL,
+\]
+because $\eta\sqrt L=L^{1/4}$.
+
+(2) Let $Sb\le\kappa'm$. Then the claim is Lemma~\ref{lem:smallspread}.
+
+(3) Let $b>x_E+\varrho_1$ and $Sb>\kappa'm$. The function $\log|p|-mN$ has a maximum on $X_+$ at $b$, and $b$ is an inner point of $X_+$ or $b=1$. In both cases $\xi=\re\frac{p'(b)}{p(b)}\ge mN'(b)=\frac{(1-\eta)m}b$. Let $v=Sb/m>\kappa'$. By \eqref{eq:gain}
+\[
+\Bigl|\frac{\tilde p(b)}{p(b)}\Bigr|\ge\frac mb\Bigl((1-\eta)^2+\frac{v^2}4\Bigr)^{1/2}.
+\]
+The function $\tilde p$ has order $m-1$, so $\log|\tilde p(b)|-(m-1)N(b)-\int\log|\tilde p|\,dw_E\le W(\tilde p)$. With \eqref{eq:step} and Lemma~\ref{lem:cost} we get
+\begin{align*}
+W(p)&\le W(\tilde p)+\int\log\Bigl|\frac{\tilde p}p\Bigr|dw_E-\log\Bigl|\frac{\tilde p(b)}{p(b)}\Bigr|-N(b)\\
+&\le W(\tilde p)+\log\frac4\delta+\log\frac{1+rS/m}{\bigl((1-\eta)^2+v^2/4\bigr)^{1/2}}+CL^{-1/2}+\log b-(1-\eta)\log b .
+\end{align*}
+The last two terms are $\eta\log b\le0$. Moreover $\frac{rS}m=\frac{rv}b\le\frac r{\varrho_1}v=\varrho_1v$. Since $v\ge\kappa'$ and since $\eta$ and $\varrho_1$ tend to $0$ for $\delta\to0$, we have for small $\delta$
+\[
+\frac{(1+\varrho_1v)^2}{(1-\eta)^2+v^2/4}\le1-\frac{v^2/8}{1+v^2/4}\le1-c
+\]
+with an absolute constant $c>0$. So $W(p)\le W(\tilde p)+\log\frac4\delta\le m\log\frac4\delta$ if also $CL^{-1/2}\le\frac c2$. This proves the claim.
+
+If $b\in X$, then $D_E(p;b)\le W(p)+mN(b)\le m\log\frac4\delta$. If $b\in[0,1]\setminus X$, then $|b-x_E|<\varrho_1$, and Lemma~\ref{lem:near} is sufficient, because $\log\varrho_1+C\le0$.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem \textup{\ref{thm:canonical}} and of Theorem \textup{\ref{thm:main}(a)}]
+Let $\delta_0$ be so small that all statements of this section are true for $|E|\le\delta_0$. Let $E\in\cE$ with $|E|\le\delta_0$, $b\in[0,1]$, and let $p\in\HL$, $p\ne0$. The order $m$ of $p$ is at most $n-1$. In case (A) we have seen that $D_E(p;b)\le m\log\frac4{|E|}$, and in case (B) this is Proposition~\ref{prop:concentrated}. So $D_E(p;b)\le(n-1)\log\frac4{|E|}$. By Lemma~\ref{lem:sup} this implies (a) of Theorem~\ref{thm:main}. For lists of small spread and lists with small gaps see Proposition~\ref{prop:compare}.
+\end{proof}
+
+\begin{remark}\label{rem:gain}
+Let $m_*$ be the largest value of $|B|-1$ for the blocks $B$ of $\Lambda$ with spread smaller than $3(|B|-1)/|I|$, and $m_*=0$ if there is no such block. If we first remove frequencies with Proposition~\ref{prop:small} as long as $S\ge3m$, and then use the theorem, we obtain for $|E|\le\delta_0|I|$ the additional factor $e^{-(n-1-m_*)/100}$ on the right side of (a). For example, the constant $4$ can be replaced by a smaller one if all gaps are at least $3/|I|$.
+\end{remark}
+
+\section{The constant \texorpdfstring{$9$}{9} for all sets}\label{s:nine}
+In this section we prove (c) of Theorem~\ref{thm:main}. For a measurable set $E$ with $0<|E|<\infty$ let $\ave_Eh=\frac1{|E|}\int_Eh\,dx$.
+
+\subsection{The extremal constant}
+For a sum $p$ of order $m\ge0$, a bounded interval $J$, an end point $b$ of $J$ with $p(b)\ne0$, and a measurable set $E\subset J$ with $|E|>0$ let
+\[
+\Psi(p;J,b,E)=\log|p(b)|-\ave_E\log|p|-m\log\frac{|J|}{|E|} .
+\]
+Let $V_m$ be the supremum of $\Psi(p;J,b,E)$ over all sums $p$ of order $m$ and all $J,b,E$. So $V_0=0$. By \eqref{eq:nazarov} the set $\{x\in J\colon|p|\le e^{-ms}\max_J|p|\}$ has a measure of at most $Ae^{-s}|J|$. So $\ave_E(\log\max_J|p|-\log|p|)\le m(\log\frac{A|J|}{|E|}+1)$, and $V_m\le m(1+\log A)<\infty$.
+
+Suppose that $V_m\le m\log9$ for all $m$. Let $p\in\HL$ have the order $m\le n-1$, and let $|p|$ have its maximum on the closure of $I$ at $x_0$. This point divides $I$ into two intervals $I_1,I_2$, and $E$ into $E_1,E_2$. We multiply the inequality for $I_j$, $x_0$, $E_j$ by $|E_j|/|E|$ (if $|E_j|>0$) and add. Since $\log$ is concave,
+\begin{equation}\label{eq:both}
+\log|p(x_0)|-\ave_E\log|p|\le V_m+m\sum_j\frac{|E_j|}{|E|}\log\frac{|I_j|}{|E_j|}\le V_m+m\log\frac{|I|}{|E|} .
+\end{equation}
+This gives (c), because $\log\frac{9|I|}{|E|}>0$. So we have to prove
+\begin{equation}\label{eq:claim9}
+V_m\le m\log9\qquad(m\ge0).
+\end{equation}
+
+We use induction on $m$. Let $m\ge1$, $V_{m-1}\le(m-1)\log9$, and suppose that $V_m=\mathbf vm$ with $\mathbf v>\log9$. Let $\eps>0$ be small. In the following $C_\eps$ denotes numbers that tend to $0$ for $\eps\to0$, uniformly in all other parameters except $m$.
+
+\subsection{An almost extremal sum with a critical point}
+\begin{lemma}\label{lem:critical}
+There are a sum $p$ of order $m$ with $m+1$ different frequencies and a measurable set $E\subset(0,1]$ with $\delta=|E|>0$ such that for $h=\log|p|$
+\begin{equation}\label{eq:nearopt}
+h(0)=0,\qquad-\ave_Eh-m\log\tfrac1\delta\ge V_m-\eps,\qquad h'(0)=-m,
+\end{equation}
+and
+\begin{align}
+h(x)&\le m\log\max\{1,x,1-x\}+\eps\qquad(x\in\R),\label{eq:upper}\\
+\ave_Fh&\ge-V_m-m\log\frac\beta{|F|}\qquad\text{for measurable }F\subset[0,\beta]\text{ or }F\subset[-\beta,0],\ |F|>0.\label{eq:lower}
+\end{align}
+\end{lemma}
+\begin{proof}
+If $p_\nu\to p$ locally uniformly and all these sums have order $m$, then $\ave_E\log|p_\nu|\to\ave_E\log|p|$, because the functions $\log|p_\nu|$ are bounded in $L^2(J)$ by \eqref{eq:nazarov}. So there are $p$ with $m+1$ different frequencies and $J=[b_0,e_0]$, $E$ with $\Psi(p;J,b_0,E)>\max(V_m-\eps,m\log9)$; by reflection $b_0$ is the left end point. We may make $J$ smaller and $E$ a little smaller. So we may assume that $e_0$ is the essential supremum of $E$ and $p(e_0)\ne0$. For $x\le s<e_0$ let $E_s=E\cap[s,e_0]$ and
+\[
+\Psi(x,s)=h(x)-\ave_{E_s}h-m\log\frac{e_0-x}{|E_s|} .
+\]
+The function $|p|$ is bounded on $\R$. So $\Psi(x,s)\to-\infty$ for $x\to-\infty$. If $s\to e_0$, then $\limsup\Psi(x,s)\le0$: this is clear if $x\to e_0$, and otherwise $\Psi(x,s)\to-\infty$ because $|E_s|\to0$. Since $\Psi$ is upper semicontinuous, it has a maximum $\Psi_0\ge\Psi(b_0,b_0)$ at some $(x_0,s_0)$. We may assume that $x_0<s_0$. Indeed, let $x_0=s_0$. If $|E\cap[s_0,s)|=0$ for some $s>s_0$, then we take $s$ in place of $s_0$. If not, let $\alpha=|E\cap[s_0,s)|/|E_{s_0}|$. For $s\to s_0$ we have $\alpha\to0$ and
+\[
+\Psi(x_0,s)-\Psi(x_0,s_0)=\alpha\bigl(h(x_0)-\ave_{E_{s_0}}h-m+o(1)\bigr)\ge\alpha(\Psi_0-m+o(1))>0,
+\]
+because $\Psi_0>m\log9>m$. This is a contradiction.
+
+By an affine map and multiplication with a constant $x_0=0$, $e_0=1$ and $h(0)=0$. Let $E$ now denote $E_{s_0}$. This gives the second formula in \eqref{eq:nearopt}. The function $h(x)-m\log(1-x)$ has a maximum on $(-\infty,s_0]$ at the inner point $0$. So $h'(0)=-m$, and \eqref{eq:upper} is true for $x\le0$. For $x\ge1$ we use $\Psi(p;[0,x],x,E)\le V_m$ and get $h(x)\le\ave_Eh+m\log\frac x\delta+V_m\le m\log x+\eps$. For $0<x<1$ we use \eqref{eq:both} for the point $x$ in place of $x_0$ and $I=[0,1]$ and get $h(x)\le\eps$. The bound \eqref{eq:lower} is the inequality $\Psi\le V_m$ for the base point $0$.
+\end{proof}
+
+\subsection{Removal of one frequency}
+Let $p$, $E$, $\delta$, $h$ be as in Lemma~\ref{lem:critical}, let $S$ be the spread of $p$, $s=S/m$, and let $\tilde p$ be the function of Section~\ref{s:removal} for the base point $0$. By \eqref{eq:gain} and $h'(0)=-m$ we have $|\tilde p(0)/p(0)|\ge m(1+\frac{s^2}4)^{1/2}$. We insert this and $\Psi(\tilde p;[0,1],0,E)\le V_{m-1}$ in \eqref{eq:nearopt} and obtain
+\begin{equation}\label{eq:onestep9}
+V_m-\eps\le V_{m-1}+\ave_E\log\Bigl(\frac\delta m\Bigl|\frac{\tilde p}p\Bigr|\Bigr)-\frac12\log\Bigl(1+\frac{s^2}4\Bigr).
+\end{equation}
+Let $F$ be the function of Lemma~\ref{lem:reflection}. Then $|\tilde p/p|\le|F|$ on $\R$. We compare $F$ with its value at the point $z_1=\frac12-iY$, $Y=5$.
+
+\begin{lemma}\label{lem:reference}
+$|F(z_1)-iS|\le(1.308+0.4502\,\mathbf v)\frac m5+C_\eps$.
+\end{lemma}
+\begin{proof}
+Let $K_1(t)=\frac1\pi\frac{t^2-Y^2}{(t^2+Y^2)^2}$ and $K_2(t)=\frac{2Y}\pi\frac t{(t^2+Y^2)^2}$. By Lemma~\ref{lem:reflection}(c)
+\[
+F(z_1)-iS=\int h(\tfrac12+t)K_2(t)\,dt+i\int h(\tfrac12+t)K_1(t)\,dt .
+\]
+We have $\int_{|t|>Y}K_1=\int_{|t|<Y}|K_1|=\int_0^\infty K_2=\frac1{\pi Y}$. Let $\ell(t)=\log\max(1,|t|+\frac12)$. Where a weight of $h$ is positive we use $h(\frac12+t)\le m\ell(t)+\eps$ from \eqref{eq:upper}. Where it is negative we write its modulus $k$ as $\int_0^\infty\mathbf 1_{\{k>\lambda\}}d\lambda$. The level sets are intervals or pairs of intervals, and \eqref{eq:lower} gives
+\begin{equation}\label{eq:layer}
+-\int h(\tfrac12+t)\,k(t)\,dt\le V_m\int k\,dt+m\int_0^\infty\rho(\lambda)\,d\lambda .
+\end{equation}
+Here $\rho(\lambda)$ is the sum of $|A|\log\frac{\beta_A+1/2}{|A|}$ over the intervals $A$ of $\{k>\lambda\}$, and $\beta_A$ is the maximum of $|t|$ on $A$; for an interval that contains $-\frac12$ the term is $0$. In the last case the point $0$ divides $\frac12+A$, and we use \eqref{eq:lower} for both parts. We use $|A|\log\frac{\beta_A+1/2}{|A|}\le\frac1e(\beta_A+\frac12)$.
+
+\emph{The integral with $K_1$ from above.} With $\ell(t)\le\log t+\frac1{2t}$ for $t\ge Y$
+\[
+Y\int_{|t|>Y}\ell K_1\,dt\le\frac{\log Y}\pi+\frac12+\frac{1-\log2}{2\pi Y}<1.0222 .
+\]
+For $k=|K_1|$ on $(-Y,Y)$ the level sets are intervals $(-\beta,\beta)$. Only $\beta<\frac12$ contributes to $\rho$, and $Y\int\rho\,d\lambda<0.0004$.
+
+\emph{The integral with $K_1$ from below.} We have $Y\int_{|t|<Y}\ell|K_1|\le\frac1\pi\log(Y+\frac12)<0.543$. For $k=K_1$ on $|t|>Y$, a function with maxima at $\pm\sqrt3Y$, the integral over $\lambda$ of the upper end point $\beta(\lambda)$ of the level set in $t>0$ is $\int_{\sqrt3Y}^\infty t|K_1'(t)|dt=\frac{3\sqrt3}{8\pi Y}$. So $Y\int\rho\,d\lambda\le\frac2e\bigl(\frac{3\sqrt3}{8\pi}+\frac1{16\pi Y}\bigr)<0.156$.
+
+\emph{The integral with $K_2$.} Its sign can be changed by the reflection $t\mapsto-t$. From $(t+\frac12)^2\le(t^2+Y^2)(1+\frac1{4Y^2})$ we get $Y\int_0^\infty\ell K_2\,dt\le\frac1\pi(\log Y+\frac12)+\frac1{2\pi}\log(1+\frac1{4Y^2})<0.674$. For $k=|K_2|$ on the other half line, with the maximum at $Y/\sqrt3$, we get in the same way $Y\int\rho\,d\lambda\le\frac1e\bigl(\frac9{8\pi}+\frac{3\sqrt3}{16\pi Y}\bigr)<0.140$.
+
+So the modulus of the integral with $K_1$ is at most $(1.023+\frac{\mathbf v}\pi)\frac mY+C_\eps$, and that of the integral with $K_2$ is at most $(0.814+\frac{\mathbf v}\pi)\frac mY+C_\eps$. Finally $\bigl((1.023+x)^2+(0.814+x)^2\bigr)^{1/2}\le1.308+\sqrt2\,x$ for $x\ge0$, and $\sqrt2/\pi<0.4502$.
+\end{proof}
+
+\subsection{Near and far zeros}
+Let $w_k=u_k+iv_k$ and $\tilde w_k$ be as in Lemma~\ref{lem:reflection}. We call $w_k$ \emph{near} if $|u_k-\frac12|\le\frac34$, and \emph{far} otherwise. Let $\mu m$ be the number of near zeros, and
+\[
+F_1(z)=\sum_{\text{near}}\frac1{z-\tilde w_k},\qquad F_2=F-F_1 .
+\]
+By Lemma~\ref{lem:strip} the number of zeros with $|u_k-\frac12|\le\rho$ is at most $m+\frac{S\rho}\pi$. So $\mu=1+\frac{3s}{4\pi}-d$ with $0\le d\le1+\frac{3s}{4\pi}$, and the number of far zeros with $|u_k-\frac12|\le\rho$ is at most $dm+\frac S\pi(\rho-\frac34)$. For $x\in[0,1]$
+\[
+F_2(x)-iS=\bigl(F(z_1)-iS\bigr)-F_1(z_1)+\sum_{\text{far}}\frac{z_1-x}{(x-\tilde w_k)(z_1-\tilde w_k)} .
+\]
+The first difference on the right side is estimated in Lemma~\ref{lem:reference}, and $|F_1(z_1)|\le\frac{\mu m}Y$. For a far zero with $|u_k-\frac12|=\rho$ the term of the last sum is at most $g(\rho)=(\frac14+Y^2)^{1/2}(\rho-\frac12)^{-1}(\rho^2+Y^2)^{-1/2}$. This function decreases, so the sum is at most $dm\,g(\frac34)+\frac S\pi\int_{3/4}^\infty g(\rho)\,d\rho$. For $Y=5$ we have $g(\frac34)<3.98$, and the integral, divided by $\pi$, is $\frac1\pi(\operatorname{arsinh}20.3-\operatorname{arsinh}0.1)<1.15$. Altogether for $x\in[0,1]$
+\begin{equation}\label{eq:F2}
+|F_2(x)-iS|\le mB+C_\eps,\qquad B=\tfrac15(1.308+0.4502\,\mathbf v+\mu)+3.98\,d+1.15\,s .
+\end{equation}
+
+\begin{lemma}\label{lem:majorize}
+Let $\beta\ge0$ and $a(t)=\bigl((\frac{2\mu m}t)^2+S^2\bigr)^{1/2}$. Then
+\[
+\int_E\log\bigl(|F_1(x)+iS|+\beta\bigr)\,dx\le\int_0^\delta\log\bigl(a(t)+\beta\bigr)\,dt .
+\]
+\end{lemma}
+\begin{proof}
+For $\mu=0$ this is trivial. Let $\mu>0$. We first show that for $y>S$
+\begin{equation}\label{eq:weak9}
+\int_\R\log^+\frac{|F_1(x)+iS|}y\,dx\le\int_0^\infty\log^+\frac{a(t)}y\,dt .
+\end{equation}
+The function $F_1+iS$ maps $\{\im z<0\}$ into $\Pi=\{\im w>S\}$. Let $H$ be the Poisson integral in $\Pi$ of the boundary values $\log^+\frac{|w|}y$. The function $\log^+\frac{|w|}y$ is subharmonic and grows like a logarithm, so it is at most $H$ in $\Pi$. The function $H(F_1+iS)$ is positive and harmonic in $\{\im z<0\}$. So by Fatou's lemma the left side of \eqref{eq:weak9} is at most the lower limit of $\pi Y'H(F_1(-iY')+iS)$ for $Y'\to\infty$. We have $F_1(-iY')=\frac{i\mu m}{Y'}+O(Y'^{-2})$, and the boundary values of $H$ vanish near $iS$, because $y>S$. So the limit is
+\[
+\mu m\int_\R\log^+\frac{|t+iS|}y\,\frac{dt}{t^2}=\int_0^\infty\log^+\frac{a(\tau)}y\,d\tau\qquad\Bigl(t=\pm\frac{2\mu m}\tau\Bigr).
+\]
+
+Let $X(l)=\log(e^l+\beta)$. This is an increasing convex function. Let $l_0=\log a(\delta)>\log S$. For all $l$
+\[
+X(l)\le X(l_0)+X'(l_0)(l-l_0)^++\int_{l_0}^\infty(l-\tau)^+\,dX'(\tau),
+\]
+with equality for $l\ge l_0$. We take $l=\log|F_1+iS|$ and integrate over $E$. By \eqref{eq:weak9} the integrals of $(l-\tau)^+$, $\tau\ge l_0$, are at most $\int_0^\delta(\log a(t)-\tau)^+dt$, because $a(t)\le a(\delta)$ for $t\ge\delta$. For $l=\log a(t)$, $0<t<\delta$, there is equality. This proves the lemma.
+\end{proof}
+
+\subsection{End of the proof}
+We have $|\tilde p/p|\le|F|\le|F_1+iS|+|F_2-iS|$ on $[0,1]$. By \eqref{eq:F2} and Lemma~\ref{lem:majorize} with $t=\delta\tau$, and since $\delta\le1$,
+\begin{equation}\label{eq:Theta}
+\ave_E\log\Bigl(\frac\delta m\Bigl|\frac{\tilde p}p\Bigr|\Bigr)\le\Theta+C_\eps,\qquad\Theta=\int_0^1\log\Bigl(\Bigl(\frac{4\mu^2}{\tau^2}+s^2\Bigr)^{1/2}+B\Bigr)d\tau .
+\end{equation}
+
+\begin{lemma}\label{lem:elementary}
+Let $\Theta_0(s,d)$ be the number $\Theta$ for $\mathbf v=\log9$. Then $\Theta_0(s,d)-\frac12\log(1+\frac{s^2}4)\le\log9-0.009$ for all $s\ge0$ and $0\le d\le1+\frac{3s}{4\pi}$.
+\end{lemma}
+\begin{proof}
+For $\mathbf v=\log9$ we have $B\le\frac15(2.3+\mu)+3.98d+1.15s$. Since $\int_0^1\log\frac1\tau d\tau=1$, $\Theta_0=1+\int_0^1\log\bigl((4\mu^2+s^2\tau^2)^{1/2}+B\tau\bigr)d\tau$. The logarithm is concave. On $[0,\frac12]$ and $[\frac12,1]$ this gives
+\[
+\Theta_0\le1+\frac12\log\Bigl[\Bigl(\bigl(4\mu^2+\tfrac{s^2}{12}\bigr)^{1/2}+\tfrac B4\Bigr)\Bigl(\bigl(4\mu^2+\tfrac{7s^2}{12}\bigr)^{1/2}+\tfrac{3B}4\Bigr)\Bigr].
+\]
+From $(4\mu^2+s^2\tau^2)^{1/2}\le2\mu+s\tau$ we get $\Theta_0\le\gamma^{-1}\bigl((\alpha+\gamma)\log(\alpha+\gamma)-\alpha\log\alpha\bigr)$ with $\alpha=2\mu$, $\gamma=s+B$. Both bounds are increasing functions of $\mu$, $B$ and $s$. So the smaller one can be bounded from above on small rectangles in the $(s,d)$-plane. For $0\le s\le8$ and squares of side $0.01$ the result is at most $2.1875<\log9-0.009$; the largest one of these bounds occurs at $s=2.11$, $d=0$ (program \texttt{code/constant9.py}). For $s\ge8$ let $d=s\,d'$. For fixed $d'$ the numbers $\mu/s$ and $B/s$ decrease in $s$, and so does the range of $d'$. So $\Theta_0-\log\frac s2$ has its largest value at $s=8$, where it is at most $2.12$ by the same bounds.
+\end{proof}
+
+By \eqref{eq:onestep9}, \eqref{eq:Theta} and $V_{m-1}\le(m-1)\log9$
+\[
+m\mathbf v\le(m-1)\log9+\Theta-\frac12\log\Bigl(1+\frac{s^2}4\Bigr)+C_\eps .
+\]
+The derivative of $\Theta$ with respect to $\mathbf v$ is at most $\frac{0.4502}{5B}\le\frac{0.4502}{2.29}<\frac15$. So $\Theta\le\Theta_0+\frac15(\mathbf v-\log9)$, and by Lemma~\ref{lem:elementary}
+\[
+m(\mathbf v-\log9)\le-0.009+\tfrac15(\mathbf v-\log9)+C_\eps .
+\]
+This is impossible for small $\eps$, because $m\ge1$ and $\mathbf v>\log9$. So \eqref{eq:claim9} is proved, and with it Theorem~\ref{thm:main}(c).\qed
+
+\section{Mixtures}\label{s:mixtures}
+In this section we prove Theorem~\ref{thm:mixtures}. By Theorem~\ref{thm:main}(a) we may assume that $|E|\ge\delta_0|I|$. The number $\delta_0$ is absolute, but we write the dependence on it. By a dilation $I=[0,1]$. In the following $E\in\cE$ and $|E|\ge\delta_0$, $b\in[0,1]$, and $\Lambda$ is a list with at most $2n$ elements and a spread of at most $s_0n$, where $s_0\ge1$ is fixed. We write $l_E=\log\frac4{|E|}\le\log\frac4{\delta_0}$. By Lemma~\ref{lem:crude} with $B=E$ and $J=[0,1]$ we have for all sums $p$ of order $m$
+\begin{equation}\label{eq:D0}
+D_E(p;b)\le m(l_E+C) .
+\end{equation}
+
+\subsection{Doubling}
+Let $p\in\HL$, $p\ne0$, let $c$ be a real number with $\Lambda\subset[c-\frac{s_0n}2,c+\frac{s_0n}2]$, and $\hat p(z)=e^{-icz}p(z)$. For $0<\varrho\le\frac14$
+\begin{equation}\label{eq:meandoubling}
+\int\Bigl(\max_{|z-x|\le\varrho}\log|\hat p(z)|-\log|p(x)|\Bigr)dw_E(x)\le C(s_0+1)n\Bigl(\frac\varrho{\delta_0}\Bigr)^{1/2} .
+\end{equation}
+This follows from \eqref{eq:doubling} for $\hat p$ with $S=s_0n$. By Lemma~\ref{lem:G}(c) $w_E(\{|x-w|<y\})\le(2y/\delta_0)^{1/2}$, and therefore
+\[
+\int\log\Bigl(1+\frac\varrho{|x-w|}\Bigr)dw_E(x)\le\int_0^\infty\Bigl(\frac{2\varrho}{\delta_0(e^\sigma-1)}\Bigr)^{1/2}d\sigma=\pi\Bigl(\frac{2\varrho}{\delta_0}\Bigr)^{1/2} .
+\]
+
+\subsection{Few different frequencies and clusters}
+\begin{lemma}\label{lem:few}
+For every $\eps\in(0,1)$ there is $\kappa_0>0$, depending on $\eps$, $s_0$, $\delta_0$, such that for large $n$ the following is true. If $\Lambda$ has $n'\le2n$ elements, at most $\kappa_0n$ of them are different, and its spread is at most $s_0n$, then $D_E(p;b)\le n'l_E+\eps n$ for all $p\in\HL$, $p\ne0$.
+\end{lemma}
+\begin{proof}
+Let $p$ have $k$ different frequencies and $\nu\le n'$ terms, and let $p(b)\ne0$. For $t\in\C$ let $t^*$ be the point of $[0,1]$ next to $\re t$. By \cite[(4.2)]{L4} $\max\{1,|b-t|/|x-t|\}\le\max\{1,|b-t^*|/|x-t^*|\}\le1/|x-t^*|$ for almost all $x\in[0,1]$. So by \eqref{eq:potential}
+\begin{equation}\label{eq:plus}
+\int\log^+\frac{|b-t|}{|x-t|}\,dw_E(x)\le l_E .
+\end{equation}
+If $k=1$, then $|p|$ is the modulus of a polynomial of degree $\nu-1$, and \eqref{eq:plus} for its zeros gives $D_E(p;b)\le(\nu-1)l_E$. Let $k\ge2$. By \cite[Proposition~3.2]{L4} there are $t_1,\dots,t_{\nu-k}\in\C$ such that for almost all $x\in[0,1]$ and $0<\varrho\le\frac14$
+\[
+\log|p(b)|\le\max_{|z-x|\le\varrho}\log|\hat p(z)|+(k-1)\log\frac{e(s_0n+4\nu)}{(k-1)\varrho}+\sum_{j=1}^{\nu-k}\log^+\frac{|b-t_j|}{|x-t_j|} .
+\]
+We integrate with respect to $w_E$ and use \eqref{eq:meandoubling} and \eqref{eq:plus}. The function $k\mapsto k\log\frac Zk$ increases for $k\le Z/e$. So $D_E(p;b)\le n'l_E+C(s_0+1)n(\frac\varrho{\delta_0})^{1/2}+\kappa_0n\log\frac{C(s_0+1)}{\kappa_0\varrho}$. We choose first $\varrho$ and then $\kappa_0$ small.
+\end{proof}
+
+\begin{lemma}\label{lem:clusters}
+For every $\eps\in(0,1)$ and $q\in\{1,2,\dots\}$ there is $\kappa_1>0$, depending on $\eps$, $q$, $s_0$, $\delta_0$, such that for large $n$ the following is true. If $\Lambda$ has $n'\le\frac32n$ elements, its spread is at most $s_0n$, and it lies in the union of $q$ intervals of length $\kappa_1n$, then $D_E(p;b)\le n'l_E+\eps n$ for all $p\in\HL$, $p\ne0$.
+\end{lemma}
+\begin{proof}
+Let $M=\max_{[0,1]}|p|$, and let $C_3=2\log\frac4{\delta_0}+C$ be such that $D_E(p;b)\le\log\frac{|p(b)|}M+C_3n$ by Lemma~\ref{lem:crude}. If $|p(b)|\le e^{-C_3n}M$, then the claim is true. Let $|p(b)|>e^{-C_3n}M$. Let $\theta\in(0,\frac14)$ and $C_4\ge C_3+1$. We divide $\Lambda$ into lists $\Lambda_1,\dots,\Lambda_q$ in intervals of length at most $\kappa_1n$ that are contained in $\conv\Lambda$, and replace one after the other $\Lambda_j$ by $|\Lambda_j|+\lceil\theta n/q\rceil$ copies of the midpoint of its interval. By \cite[Lemma~6.2]{L4} we get for small $\kappa_1$, which depends on $\theta$, $C_4$, $q$ and $s_0$, a list $\tilde\Lambda$ with $\tilde n\le n'+\theta n+q$ elements, at most $q$ of them different, and $\tilde p\in H_{\tilde\Lambda}$ with
+\[
+\max_{[0,1]}|p-\tilde p|\le e^{-C_4n}M .
+\]
+So $|\tilde p(b)|\ge\frac12|p(b)|$ and $\frac M2\le\max_{[0,1]}|\tilde p|\le2M$ for large $n$. Let $B=\{x\in E\colon|\tilde p(x)|<2e^{-C_4n}M\}$. On $E\setminus B$ we have $|p|\ge\frac12|\tilde p|$. By \eqref{eq:nazarov} for $\tilde p$ the measure $|B|$, and so $\beta=w_E(B)$, is small if $C_4$ is large. By Lemma~\ref{lem:crude} for $p$
+\[
+\int_B\log|p|\,dw_E\ge\beta\log M-2n\beta\Bigl(\log\frac1{\delta_0}+2\log\frac1\beta+C\Bigr)\ge\int_B\log|\tilde p|\,dw_E-\log2-\frac{\eps n}8,
+\]
+if $\beta$ is small enough. Hence $D_E(p;b)\le D_E(\tilde p;b)+3\log2+\frac{\eps n}8$. Lemma~\ref{lem:few} for $\tilde p$, with $\frac\eps4$ in place of $\eps$, gives $D_E(\tilde p;b)\le\tilde nl_E+\frac{\eps n}4\le n'l_E+(\theta n+q)\log\frac4{\delta_0}+\frac{\eps n}4$. We choose $\theta$ small, then $C_4$ large, then $\kappa_1$ small.
+\end{proof}
+
+\subsection{Runs of a progression}
+\begin{lemma}\label{lem:runs}
+For every $\eps\in(0,1)$ there is $\kappa_0>0$, depending on $\eps$, $s_0$, $\delta_0$, such that for large $n$ the following is true. Let $\Lambda$ consist of $n'\le2n$ different elements of a progression with a step $\gamma\in(0,\pi]$, let its spread be at most $s_0n$, and let it be the union of at most $\kappa_0n/\log n$ sets of consecutive elements of the progression. Then $D_E(p;b)\le n'l_E+\eps n$ for all $p\in\HL$, $p\ne0$.
+\end{lemma}
+\begin{proof}
+We may assume that the smallest element is $0$, and $p(b)\ne0$. Then $p(x)=P(e^{i\gamma x})$ with a polynomial $P=F_1+\dots+F_k$, $k\le\kappa_0n/\log n$, where the exponents in the $F_g\ne0$ belong to disjoint blocks of nonnegative integers. We use the results of \cite[Section~8]{L4} for such sums. Let $\tau_1,\dots,\tau_d\ne0$ and $N_0$ be the numbers of \cite[Lemma~8.1]{L4}. So $d\le n'-k$, and $\gamma N_0\le ks_0n$. For $x\in[0,1]$ let $\alpha=e^{i\gamma x}$, and let $\beta=e^{i\gamma b}$.
+
+First we have for all $\tau\in\C\setminus\{0\}$
+\begin{equation}\label{eq:arcplus}
+\int\log^+\frac{|\beta-\tau|}{|e^{i\gamma x}-\tau|}\,dw_E(x)\le l_E .
+\end{equation}
+Indeed, the left side is a continuous function of $\tau$ in the Riemann sphere, and it is subharmonic outside of the arc $\{e^{i\gamma x}\colon x\in E\}$. So we may assume $\tau=e^{i\gamma t}$, $t\in E$. Then the quotient is $\sin(\frac\gamma2|b-t|)/\sin(\frac\gamma2|x-t|)$. The sine is increasing and concave on $[0,\frac\pi2]$. So the quotient is at most $\max\{1,|b-t|/|x-t|\}\le1/|x-t|$, and \eqref{eq:potential} proves \eqref{eq:arcplus}. For $k=1$ we have $|p(b)/p(x)|=\prod_j|\beta-\tau_j|/|\alpha-\tau_j|$, and \eqref{eq:arcplus} is sufficient.
+
+Let $k\ge2$ and $0<\varrho\le\frac14$. For almost all $x$ let
+\[
+\varrho_x=\min\{\varrho,(8Z_x)^{-1}\},\qquad Z_x=\gamma N_0+\sum_{j=1}^d\frac\gamma{|\alpha-\tau_j|} .
+\]
+We choose real points $x_1<\dots<x_k$ with $|x_l-x|\le\varrho_x$ and with distances of at least $\varrho_x/k$ from each other, and put $w_l=e^{i\gamma x_l}$. Then $|w_l-\alpha|\le\gamma\varrho_x$, and the assumption of \cite[Proposition~8.2]{L4} is satisfied. It gives
+\[
+|p(b)|\le1.81\,\max_l|p(x_l)|\sum_{l=1}^k\prod_{j\ne l}\frac{|\beta-w_j|}{|w_l-w_j|}\prod_{j=1}^d\max\Bigl\{1,\frac{|\beta-\tau_j|}{|\alpha-\tau_j|}\Bigr\} .
+\]
+We have $|\beta-w_j|\le2\gamma$ and $|w_l-w_j|\ge\frac2\pi\gamma|x_l-x_j|\ge\frac{2\gamma\varrho_x}{\pi k}|l-j|$. So the sum over $l$ is at most $(\pi k/\varrho_x)^{k-1}\sum_l\frac1{(l-1)!(k-l)!}\le(C/\varrho_x)^{k-1}$. Hence
+\[
+\log|p(b)|\le\max_{|z-x|\le\varrho}\log|\hat p(z)|+Ck+(k-1)\log\frac1{\varrho_x}+\sum_{j=1}^d\log^+\frac{|\beta-\tau_j|}{|\alpha-\tau_j|} .
+\]
+We integrate with respect to $w_E$. By \eqref{eq:meandoubling} and \eqref{eq:arcplus} it remains to estimate $\int\log\frac1{\varrho_x}dw_E\le\log\frac8\varrho+\int\log(1+Z_x)\,dw_E$. We use $1+Z_x\le\bigl(1+\gamma N_0+\sum_j(\gamma/|\alpha-\tau_j|)^{1/4}\bigr)^4$. The distance of $\alpha$ from the ray through $\tau_j$ is at least $\frac12|\alpha-\tau_j'|$ if it is attained at a point different from $0$, and $1$ otherwise; here $\tau_j'=\tau_j/|\tau_j|$. Moreover $|\alpha-\tau_j'|\ge\frac2\pi\gamma|x-t|$, if $t$ is the number next to $x$ with $e^{i\gamma t}=\tau_j'$. These numbers have distances $\frac{2\pi}\gamma\ge2$ from each other. So $\gamma/|\alpha-\tau_j|$ is at most $2\pi$ plus the sum of $\pi/|x-t|$ over the at most two of them in $[-1,2]$. Since $w_E(\{|x-t|<y\})\le(2y/\delta_0)^{1/2}$, the integral of $|x-t|^{-1/4}$ is at most $C\delta_0^{-1/4}$. By Jensen's inequality
+\[
+\int\log(1+Z_x)\,dw_E\le4\log\bigl(1+ks_0n+Cn\delta_0^{-1/4}\bigr)\le C\log n
+\]
+for large $n$. So $D_E(p;b)\le n'l_E+C(s_0+1)n(\frac\varrho{\delta_0})^{1/2}+k(C\log n+C\log\frac8\varrho)$. We choose first $\varrho$ and then $\kappa_0$ small.
+\end{proof}
+
+\subsection{A few changes of a list}
+\begin{lemma}\label{lem:changes}
+For every $\eps\in(0,1)$ there is $\eta>0$, depending on $\eps$, $s_0$, $\delta_0$, such that for large $n$ the following is true. Let $\Lambda$ and $\Lambda'$ be lists with $|\Lambda|\le n$ and $|\Lambda\setminus\Lambda'|\le\eta n$, and let the spread of $\Lambda$ be at most $s_0n$. Suppose that $D_E(g;b)\le nl_E+\eta n$ for all $g\in H_{\Lambda'}$, $g\ne0$, all $E\in\cE$ with $|E|\ge\delta_0$ and all $b\in[0,1]$. Then $D_E(p;b)\le nl_E+\eps n$ for all $p\in\HL$, $p\ne0$, and all such $E$ and $b$.
+\end{lemma}
+\begin{proof}
+A factor $e^{i\omega x}$ changes nothing. So let $\Lambda\subset[-\frac{s_0n}2,\frac{s_0n}2]$. We take $\eta\le\eps$. If $\Lambda\setminus\Lambda'$ is empty, then $\HL\subset H_{\Lambda'}$, and there is nothing to prove. Otherwise let $\mu_1,\dots,\mu_N$ be its elements, $1\le N\le\eta n$, and
+\[
+g=n^{-N}\prod_{j=1}^N(D-i\mu_j)\,p\in H_{\Lambda'} .
+\]
+If $g=0$, then $p\in H_{\Lambda\setminus\Lambda'}$ has an order smaller than $N$, and \eqref{eq:D0} is sufficient if $\eta$ is small. Let $g\ne0$, $a=\int\log|p|\,dw_E$ and $0<\varrho\le\frac14$.
+
+(1) By Cauchy's estimates on discs of radius $\varrho/N$, used $N$ times, $|g(x)|\le(s_0+\frac\eta\varrho)^N\max_{|z-x|\le\varrho}|p(z)|$ for $x\in[0,1]$. Let $\omega_\varrho=C(s_0+1)(\varrho/\delta_0)^{1/2}$. By \eqref{eq:meandoubling} with $c=0$ we have $\int\log|g|\,dw_E\le a+\eta n\log(s_0+\frac1\varrho)+\omega_\varrho n$. Let $b'$ be a maximum point of $|g|$ on $[0,1]$. The hypothesis for $b'$ gives
+\[
+\log\max_{[0,1]}|g|\le a+nl_E+n\bigl(\eta+\eta\log(s_0+\tfrac1\varrho)+\omega_\varrho\bigr).
+\]
+
+(2) Let $\mathcal K$ be the solution of $\prod_j(D-i\mu_j)\mathcal K=0$ with $\mathcal K^{(j)}(0)=0$ for $j<N-1$ and $\mathcal K^{(N-1)}(0)=1$. By the formula of Hermite and Genocchi $|\mathcal K(u)|\le\frac{u^{N-1}}{(N-1)!}$ for $u\ge0$. Let $p_1(x)=n^N\int_0^x\mathcal K(x-t)g(t)\,dt$ and $p_2=p-p_1$. Then $p_2\in H_{\Lambda\setminus\Lambda'}$, and $\max_{[0,1]}|p_1|\le\frac{n^N}{N!}\max_{[0,1]}|g|\le e^{\eta n\log(e/\eta)}\max_{[0,1]}|g|$.
+
+(3) Let $X=\{x\in E\colon\log|p(x)|\le a+\frac{\eps n}4\}$ and $\beta=w_E(X)$. From $a\ge\int_X\log|p|\,dw_E+(1-\beta)(a+\frac{\eps n}4)$ we get $\int_X(a-\log|p|)\,dw_E\ge(1-\beta)\frac{\eps n}4$. Since $a\le\log\max_{[0,1]}|p|$, Lemma~\ref{lem:crude} shows that $\beta(\log\frac1{\delta_0}+2\log\frac1\beta+C)\ge(1-\beta)\frac\eps4$. So $\beta$ is larger than a positive number that depends only on $\eps$ and $\delta_0$, and the same is true for $|X|\ge\beta^2\delta_0$, say $|X|\ge\delta_2$. On $X$ we have $|p_2|\le e^{a+\eps n/4}+\max_{[0,1]}|p_1|$, and \eqref{eq:nazarov} for $p_2$, $X$ and $[0,1]$ gives
+\[
+\max_{[0,1]}|p|\le\max_{[0,1]}|p_1|+\max_{[0,1]}|p_2|\le2\Bigl(\frac A{\delta_2}\Bigr)^N\bigl(e^{a+\eps n/4}+\max_{[0,1]}|p_1|\bigr).
+\]
+
+(4) By (1), (2) and (3)
+\[
+D_E(p;b)\le\log\max_{[0,1]}|p|-a\le nl_E+n\Bigl(\frac\eps4+\omega_\varrho+\eta\Bigl[1+\log\Bigl(s_0+\frac1\varrho\Bigr)+\log\frac e\eta+\log\frac A{\delta_2}\Bigr]\Bigr)+\log4 .
+\]
+We choose first $\varrho$ and then $\eta$ small, and then $n$ large.
+\end{proof}
+
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:mixtures}}{1.3}}
+Let $K$ be the constant of Proposition~\ref{prop:large}, and $s_0=\max(K,1)$. For $\eps\in(0,1)$ let $\eta\le\eps$ be the number of Lemma~\ref{lem:changes}. We choose $\kappa_0\le\frac12\eta\eps$ and $\kappa_1(q)$ such that the Lemmas~\ref{lem:few}, \ref{lem:clusters} and \ref{lem:runs}, with $\eta\eps$ in place of $\eps$, can be used for lists with at most $\frac32n$ elements and spread at most $s_0n$. Let $\Lambda$ satisfy the hypothesis with these numbers, $I=[0,1]$, and $p\in\HL$, $p\ne0$. By Lemma~\ref{lem:sup} it is enough to bound $D_E(p;b)$ for $E\in\cE$, $|E|\ge\delta_0$ and $b\in[0,1]$ with $p(b)\ne0$.
+
+Let $p_0=p$. Let $B_j$ be the smallest block of $\Lambda$ that contains the exact list of $p_j$. It has the same spread as $p_j$, and the order of $p_j$ is at most $|B_j|-1$. As long as $|B_j|\ge\eps n$ and the spread of $B_j$ is at least $K|B_j|$, let $p_{j+1}=\tilde p_j$ as in Proposition~\ref{prop:large} for the base point $b$. The exact list loses an end element, so $|B_{j+1}|\le|B_j|-1$. We stop at $p_k$. Then $k+|B_k|\le n$ and
+\begin{equation}\label{eq:chain}
+D_E(p;b)\le kl_E+D_E(p_k;b).
+\end{equation}
+
+If $|B_k|<\eps n$, then $D_E(p_k;b)\le|B_k|l_E+C\eps n$ by \eqref{eq:D0}. Otherwise the spread of $B=B_k$ is smaller than $K|B|\le s_0n$. By hypothesis there is a list $B'$ with one of the properties (a)--(d) that arises from $B$ by at most $\kappa_0n$ changes. Let $n_1=\lceil|B|+\kappa_0n\rceil$, so $\eps n\le n_1\le\frac32n$ and $|B'|\le n_1$. The spread of $B'$ is at most $s_0n$. We have
+\[
+D_E(g;b)\le n_1l_E+\eta\eps n\le n_1l_E+\eta n_1\qquad(g\in H_{B'},\ g\ne0).
+\]
+In case (a) this is Lemma~\ref{lem:clusters}, in case (b) Proposition~\ref{prop:compare}(b), in case (c) Lemma~\ref{lem:few} and in case (d) Lemma~\ref{lem:runs}. Since $|B\setminus B'|\le\kappa_0n\le\eta n_1$ and the spread of $B$ is at most $s_0n_1$, Lemma~\ref{lem:changes} with $n_1$ in place of $n$ gives
+\[
+D_E(p_k;b)\le n_1l_E+\eps n_1\le|B|l_E+\Bigl(\kappa_0\log\frac4{\delta_0}+2\eps\Bigr)n+C.
+\]
+We may assume $\kappa_0\log\frac4{\delta_0}\le\eps$. In all cases \eqref{eq:chain} gives $D_E(p;b)\le nl_E+C\eps n\le(n-1)l_E+C'\eps n$ for large $n$. This proves the theorem for $|E|\ge\delta_0|I|$, and for smaller sets we use Theorem~\ref{thm:main}(a).\qed
+
+\section{What is left}\label{s:left}
+\begin{proof}[Proof of Theorem \textup{\ref{thm:left}}]
+By \cite[Corollary~1.2]{S}, and by uniform limits for lists with multiple elements, there is a function $\mathcal B$ with $\mathcal B(x)\to0$ for $x\to0$ such that $\sup_I|p|\le e^{\mathcal B(|I\setminus E|/|I|)n}\sup_E|p|$ for all $n$, all lists $\Lambda$ of $n$ real numbers, all $I$, $E$ and $p\in\HL$. So there is an absolute constant $c_0\in(0,1)$ with
+\begin{equation}\label{eq:full}
+\sup_I|p|\le2^{n-1}\sup_E|p|\qquad\text{if }n\ge2,\ |E|\ge(1-c_0)|I| .
+\end{equation}
+Let $K$ be the constant of Proposition~\ref{prop:large}. The hypothesis \eqref{eq:left} says that $D_E(q;0)\le m(\log\frac4{|E|}+\eta)$.
+
+Let $0<\eta\le1$ and $n\ge2$, and let $\Lambda$, $I$, $E$ and $p\in\HL$, $p\ne0$, be arbitrary. Let $|p|$ have its maximum on the closure of $I$ at $x_0$. This point divides $I$ into two intervals. For one of them, say $I_1$, we have $|E\cap I_1|\ge\frac{|E|}{|I|}|I_1|>0$. By an affine map, which may change the orientation, $I_1$ becomes $[0,1]$ and $x_0$ becomes $0$. The list changes, but it still has $n$ elements. Let $E_1\subset[0,1]$ be the image of $E\cap I_1$ and $\delta=|E_1|\ge|E|/|I|$. We write $p$ for the transformed function. If $\delta\le\delta_0$, then $|p(0)|\le(4/\delta)^{n-1}\sup_{E_1}|p|$ by Theorem~\ref{thm:main}(a). If $\delta\ge1-c_0$, then $|p(0)|\le2^{n-1}\sup_{E_1}|p|$ by \eqref{eq:full}.
+
+Let $\delta_0<\delta<1-c_0$. As in Lemma~\ref{lem:sup} there is a set $E_2\in\cE$ with $|E_2|=\delta$ and $\log|p(0)|\le D_{E_2}(p;0)+\log\sup_{E_1}|p|$. Let $l=\log\frac4\delta$. We start with $p$ and replace the current sum $q$ of order $m'$ by $\tilde q$, with the base point $0$, as long as $m'\ge1$ and $S(q)\ge Km'$. By Proposition~\ref{prop:large} every step costs less than $l$. At the end we have a sum $q$ of order $m'$, and $D_{E_2}(p;0)\le(m-m')l+D_{E_2}(q;0)$, where $m\le n-1$ is the order of $p$. If $m'=0$, then $D_{E_2}(q;0)=0$. If $S(q)\le\kappa m'$, then $D_{E_2}(q;0)\le m'l$ by Theorem~\ref{thm:canonical} for the exact list of $q$. In the remaining case $\kappa m'<S(q)<Km'$. Then $D_{E_2}(q;0)\le m'(l+\eta)$ by \eqref{eq:left} if $m'\ge m_0(\eta)$, and $D_{E_2}(q;0)\le m'l+Cm_0(\eta)$ by Lemma~\ref{lem:crude} if $m'<m_0(\eta)$. So in all cases
+\[
+\log|p(0)|\le(n-1)(l+\eta)+Cm_0(\eta)+\log\sup_{E_1}|p| .
+\]
+If $n-1\ge Cm_0(\eta)/\eta$, then $\sup_I|p|\le(4e^{2\eta}|I|/|E|)^{n-1}\sup_E|p|$. This is also true in the first two cases. Hence $\Am\le4e^{2\eta}$ for large $n$. On the other hand $\Am\ge4\cdot2^{-1/(n-1)}$.
+\end{proof}
+
+\begin{remark}\label{rem:interior}
+The condition \eqref{eq:left} is a condition on the canonical mean. For the base point $\frac12$ in place of $0$ it is false. Let $E=[0,1]$ and $p(x)=(e^{2\pi ix}-1)^m$. Since $|p(x)|=(2\sin\pi x)^m$, we have
+\[
+D_E(p;\tfrac12)=-m\int\log\sin(\pi x)\,dw_E(x)=1.506\ldots\,m .
+\]
+With $x=\frac12(1-\cos\vartheta)$ and the product formula of the cosine this is $m\sum_k2\log\frac2{1+(1-k^{-2})^{1/2}}$ with the sum over the odd numbers $k\ge1$. The term with $k=1$ is $\log4$, and the other terms are positive. For the base point $0$ we have made a numerical search for counterexamples with sums of order at most $6$ and found none. This is no evidence for large orders.
+\end{remark}
+
+\begin{remark}
+By Theorem~\ref{thm:mixtures} a sequence of lists for which the constant $4$ is not known, up to $e^{o(n)}$, contains blocks $B$ with at least $\eps n$ elements whose normalized spread $|I|\spr(B)/|B|$ is bounded from above and from below, which have many different elements and many gaps longer than $0.65/|I|$, also after a few changes. For $|I|=1$ and $|E|=\frac12$ we do not know the constant $4$ for the union of the progressions $2k$ and $2n+3k$, $1\le k\le\frac n2$, or for the numbers $3k+\xi_k$, $1\le k\le n$, with independent random $\xi_k\in[0,1]$. For subsets of one progression with a step of at least $2.8/|I|$ the constant $4$ is true for all sets, without an additional factor, by another method \cite[Theorem~11.1]{L2}.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{NSV}
+
+\bibitem[Bo]{Bo}
+G.~Boole, \emph{On the comparison of transcendents, with certain applications to the theory of definite integrals}, Philos. Trans. Roy. Soc. London \textbf{147} (1857), 745--803.
+
+\bibitem[FM]{FM}
+N.~Fontes-Merz, \emph{A multidimensional version of Tur\'an's lemma}, J. Approx. Theory \textbf{140} (2006), no.~1, 27--30.
+
+\bibitem[Fr]{Fr}
+O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov inequality}, J. Fourier Anal. Appl., to appear; arXiv:2606.24823 (2026).
+
+\bibitem[FY]{FY}
+O.~Friedland and Y.~Yomdin, \emph{An observation on the Tur\'an--Nazarov inequality}, Studia Math. \textbf{218} (2013), no.~1, 27--39.
+
+\bibitem[Go]{Go}
+G.~M.~Goluzin, \emph{Geometric theory of functions of a complex variable}, Transl. Math. Monogr., vol.~26, Amer. Math. Soc., Providence, RI, 1969.
+
+\bibitem[Ha]{Ha}
+W.~K.~Hayman, \emph{Differential inequalities and local valency}, Pacific J. Math. \textbf{44} (1973), no.~1, 117--137.
+
+\bibitem[L1]{L1}
+Curated by Paata Ivanisvili, \emph{The exact $L^2$ form of Tur\'an's lemma and the constant $4$}, companion preprint, version~1, 2026.
+
+\bibitem[L2]{L2}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma for measurable sets: arithmetic progressions and products}, companion preprint, version~2, 2026.
+
+\bibitem[L3]{L3}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma for measurable sets: frequencies without large gaps}, companion preprint, version~1.1, 2026.
+
+\bibitem[L4]{L4}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma for measurable sets: clustered frequencies and blocks of a progression}, companion preprint, version~1.1, 2026.
+
+\bibitem[L5]{L5}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma for measurable sets: dense sets and widely spread frequencies}, companion preprint, version~1.1, 2026.
+
+\bibitem[L6]{L6}
+Curated by Paata Ivanisvili, \emph{The number of zeros of an exponential polynomial in a disc}, companion preprint, 2026.
+
+\bibitem[La]{La}
+R.~E.~Langer, \emph{On the zeros of exponential sums and integrals}, Bull. Amer. Math. Soc. \textbf{37} (1931), no.~4, 213--239.
+
+\bibitem[Le]{Le}
+B.~Ya.~Levin, \emph{Lectures on entire functions}, Transl. Math. Monogr., vol.~150, Amer. Math. Soc., Providence, RI, 1996.
+
+\bibitem[Na]{Na}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem[No]{No}
+J.~Novak, \emph{Topological expansion of oscillatory BGW and HCIZ integrals at strong coupling}, preprint, arXiv:2203.10746 (2022).
+
+\bibitem[NSV]{NSV}
+F.~Nazarov, M.~Sodin, and A.~Volberg, \emph{The geometric Kannan--Lov\'asz--Simonovits lemma, dimension-free estimates for volumes of sublevel sets of polynomials, and distribution of zeroes of random analytic functions}, preprint, arXiv:math/0108212 (2001).
+
+\bibitem[Re]{Re}
+E.~J.~Remez, \emph{Sur une propri\'et\'e extr\'emale des polyn\^omes de Tchebychef}, Commun. Inst. Sci. Math. M\'ec. Univ. Kharkoff Soc. Math. Kharkoff (4) \textbf{13} (1936), no.~1, 93--95.
+
+\bibitem[S]{S}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with a small exceptional set}, companion preprint, version~1, 2026.
+
+\bibitem[SW]{SW}
+E.~M.~Stein and G.~Weiss, \emph{An extension of a theorem of Marcinkiewicz and some of its applications}, J. Math. Mech. \textbf{8} (1959), 263--284.
+
+\bibitem[Ti]{Ti}
+R.~Tijdeman, \emph{On the number of zeros of general exponential polynomials}, Nederl. Akad. Wetensch. Proc. Ser. A \textbf{74} = Indag. Math. \textbf{33} (1971), 1--7.
+
+\bibitem[Tu]{Tu}
+P.~Tur\'an, \emph{Eine neue Methode in der Analysis und deren Anwendungen}, Akad\'emiai Kiad\'o, Budapest, 1953.
+
+\bibitem[Vo]{Vo}
+M.~Voorhoeve, \emph{A generalization of Descartes' rule}, J. London Math. Soc. (2) \textbf{20} (1979), no.~3, 446--456.
+
+\end{thebibliography}
+
+\end{document}

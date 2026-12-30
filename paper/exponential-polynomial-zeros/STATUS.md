@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**Revision 1, 11:18 PT, 30 December 2026.** The question of Section 4.1 (at most n−1 zeros in discs of radius εn, hypothesis (H) on the sheet N125) is answered: yes, by Theorem 4.1 of `paper/turan-canonical-mean`. Changed: one sentence in Section 1.3, Section 4.1, one reference. No theorem and no proof changed. The new sentences were not read by paper auditors; exact texts in `REVISIONS.md`. `main.tex` md5 c3a6fbd49d70c9e40eef78c567d8e6cc (before: c7e24ec8aa58e0ae1a980cebabc01f6c), `main.pdf` md5 1b58ba746d3045ec0ac3a3e59565b91f, 9 pages, 18 references.
+
 - Title: *The number of zeros of an exponential polynomial in a disc*. Problem N125. 9 pages, 17 references. 22 December 2026, 06:49 PT.
 - Main result: at most (n−1) + CΔr zeros in every disc of radius r (C = 3500), for all n and r; positive answer to Problem 1 of Nazarov (Zap. Nauchn. Sem. POMI 201 (1992), p. 120) for all n and l.
 - Source target: `targets/exponential-sum-zeros-2/` (record: `AUDIT.md`; hostile audit VALID, blind reconstruction VALID). Companion paper: `paper/exp-sum-zeros` (final, version 1.4, 15 pages).
@@ -13,8 +15,8 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 | File | md5 |
 |---|---|
-| `main.tex` (415 lines) | c7e24ec8aa58e0ae1a980cebabc01f6c |
-| `main.pdf` (9 pages) | 20b5a9784c60b469260b57273c8d76d4 (changes with every build) |
+| `main.tex` (418 lines) | c3a6fbd49d70c9e40eef78c567d8e6cc |
+| `main.pdf` (9 pages) | 1b58ba746d3045ec0ac3a3e59565b91f (changes with every build) |
 
 ## Deviations from the audits
 
