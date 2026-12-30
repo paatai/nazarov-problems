@@ -42,7 +42,7 @@
 \keywords{Tur\'an's lemma, Remez inequality, exponential sums, Wronskian, unitary integral, Gaudin model, disconjugacy}
 
 \begin{abstract}
-Let $p$ be a sum of $n$ exponentials with real frequencies, repeated frequencies being allowed, let $I$ be an interval, and let $E\subset I$ be a measurable set with $|E|\ge\delta_0|I|$. For algebraic polynomials of degree $n-1$ one has $\sup_I|p|\le(4|I|/|E|)^{n-1}\sup_E|p|$, and $4$ is the best constant. For arbitrary real frequencies this is known with $21$ in place of $4$. We prove the inequality with the constant $4$ for large $n$ if there are at most $\kappa n$ different frequencies and they lie in an interval of length $O(n/|I|)$; here finitely many groups of frequencies of small diameter may be counted as single frequencies. We also prove it if there are at most $cn^{1/3}$ different frequencies at arbitrary distances. Up to a factor $e^{o(n)}$ it is true if the frequencies are, with few exceptions, the union of $o(n/\log n)$ blocks of one arithmetic progression, also if the period of the progression is shorter than $I$. If the list of the frequencies is symmetric and no real sum has more than $n-1$ zeros on an interval slightly longer than $I$, then the inequality holds for every $n$. The first three results follow from a bound for the determinants $\det(f_i(x_j))$ of the space spanned by the components of $p$ in terms of the zeros of its Wronskian. We derive it from theorems of Mukhin, Tarasov and Varchenko and of Karp, Mukhin and Tarasov by means of an integral over the unitary group. The last result is proved by moving zeros.
+Let $p$ be a sum of $n$ exponentials with real frequencies, repeated frequencies being allowed, let $I$ be an interval, and let $E\subset I$ be a measurable set with $|E|\ge\delta_0|I|$. For algebraic polynomials of degree $n-1$ one has $\sup_I|p|\le(4|I|/|E|)^{n-1}\sup_E|p|$, and $4$ is the best constant. For arbitrary real frequencies this is known with $21$ in place of $4$. We prove the inequality with the constant $4$ for large $n$ if there are at most $\kappa n$ different frequencies and they lie in an interval of length $O(n/|I|)$; here finitely many groups of frequencies of small diameter may be counted as single frequencies. We also prove it if there are at most $cn^{1/3}$ different frequencies at arbitrary distances. Up to a factor $e^{o(n)}$ it is true if the frequencies lie in an interval of length $n^{O(1)}/|I|$ and are, with few exceptions, the union of $o(n/\log n)$ blocks of one arithmetic progression, also if the period of the progression is shorter than $I$. If the list of the frequencies is symmetric and no real sum has more than $n-1$ zeros on an interval slightly longer than $I$, then the inequality holds for every $n$. The first three results follow from a bound for the determinants $\det(f_i(x_j))$ of the space spanned by the components of $p$ in terms of the zeros of its Wronskian. We derive it from theorems of Mukhin, Tarasov and Varchenko and of Karp, Mukhin and Tarasov by means of an integral over the unitary group. The last result is proved by moving zeros.
 \end{abstract}
 
 \maketitle
@@ -54,13 +54,13 @@ Let $\Lambda=(\lambda_1,\dots,\lambda_n)$ be a list of real numbers, in which re
 \begin{equation}\label{eq:nazarov}
 \sup_I|p|\le\Bigl(\frac{A\,|I|}{|E|}\Bigr)^{n-1}\sup_E|p|\qquad(p\in\HL)
 \end{equation}
-with $A=316$; for intervals $E$ this is Tur\'an's lemma \cite{Tu}. By \cite[Theorem~1.4]{L3} one can take $A=21$. For polynomials the inequality holds with $A=4$, by the inequality of Remez \cite{Re}, and no smaller absolute constant is possible. It is not known whether $A=4$ is possible for all lists. In this paper we study for which lists of frequencies
+with $A=316$; for intervals $E$ this is Tur\'an's lemma \cite{Tu}. By \cite[Theorem~1.4]{L3} one can take $A=21$. (In \cite{Na,L3} the frequencies are different; if $\Lambda$ has repetitions, then every $p\in\HL$ is a uniform limit on $I$ of sums with $n$ different frequencies.) For polynomials the inequality holds with $A=4$, by the inequality of Remez \cite{Re}, and no smaller absolute constant is possible. Nazarov remarked in 1992 that the sharp constant is ``unknown even for the case of two intervals'' \cite[p.~196]{N1}. This case is settled, see below. For measurable sets it is not known whether $A=4$ is possible for all lists. In this paper we study for which lists of frequencies
 \begin{equation}\label{eq:T4}
 \sup_I|p|\le\Bigl(\frac{4\,|I|}{|E|}\Bigr)^{n-1}e^{o(n)}\sup_E|p|\qquad(p\in\HL)
 \end{equation}
 as $n\to\infty$, or the same inequality without the factor $e^{o(n)}$. If \eqref{eq:T4} were true for all lists, uniformly for $|E|\ge\delta_0|I|$ and every fixed $\delta_0>0$, then the constant $A_n$ of \eqref{eq:nazarov} for a given $n$ would satisfy $\limsup_nA_n=4$; see Section~\ref{ss:open}.
 
-The inequality with the constant $4$ and without an additional factor is known if $E$ is an interval \cite[Theorem~1.3]{L1}, and if $\Lambda$ is an arithmetic progression with $n$ terms \cite[Theorem~1.1]{L2}. By \cite[Theorem~1.1 and Corollary~1.3]{L3}, \eqref{eq:T4} is true if the gaps of $\Lambda$ that are longer than $2.19/|I|$ have the total length $o(n/|I|)$. So the open lists have many large gaps. A typical case consists of clusters of frequencies.
+The inequality with the constant $4$ and without an additional factor is known if $E$ is an interval \cite[Theorem~1.3]{L1}, and if $\Lambda$ is an arithmetic progression with $n$ terms \cite[Theorem~1.1]{L2}. By \cite[Theorem~1.1 and Corollary~1.3]{L3}, \eqref{eq:T4} is true, uniformly for $|E|\ge\delta_0|I|$, if the gaps of $\Lambda$ that are longer than $2.19/|I|$ have the total length $o(n/|I|)$. So in the open lists the gaps that are longer than $2.19/|I|$ have a total length that is not $o(n/|I|)$; this can also be one very long gap. A typical case consists of clusters of frequencies.
 
 \subsection{Results}\label{ss:results}
 Our first inequality holds for all $n$ and all sets $E$. It is useful if the number of different frequencies is small compared with $n$.
@@ -72,7 +72,7 @@ Let $\Lambda$ be a list of $n$ real numbers with at most $k$ different elements,
 \end{equation}
 \end{theorem}
 
-So \eqref{eq:T4} holds, uniformly in $E$ and in the positions of the frequencies, if $k=o(n)$, $k\log(2+s)=o(n)$ and $k\log(|I|/|E|)=o(n)$. If $|E|/|I|$ is bounded from below, then for large $n$ no additional factor is needed. This is so even for a small positive proportion of different frequencies, and groups of small diameter count as one frequency.
+So \eqref{eq:T4} holds, uniformly in $E$ and in the positions of the frequencies, if $k=o(n)$, $k\log(2+s)=o(n)$ and $k\log(|I|/|E|)=o(n)$. For example, it holds uniformly for $|E|\ge\delta_0|I|$ if the spread is $O(n/|I|)$ and every element of $\Lambda$ has a multiplicity of at least $M_n$, where $M_n\to\infty$. If $|E|/|I|$ is bounded from below, then for large $n$ no additional factor is needed. This is so even for a small positive proportion of different frequencies, and groups of small diameter count as one frequency.
 
 \begin{theorem}\label{thm:bounded}
 For all $s_0>0$ and $\delta_0\in(0,1)$ there is a number $\kappa_0>0$, and for every integer $K\ge0$ there are $\kappa_1>0$ and $n_0$, such that the following is true for $n\ge n_0$. Let $\Lambda$ be a list of $n$ real numbers with spread at most $s_0n/|I|$ that is the union of lists $\Lambda_0,\Lambda_1,\dots,\Lambda_K$, where $\Lambda_0$ has at most $\kappa_0n$ different elements and each of the lists $\Lambda_1,\dots,\Lambda_K$ lies in an interval of length $\kappa_1n/|I|$. Then
@@ -82,7 +82,7 @@ For all $s_0>0$ and $\delta_0\in(0,1)$ there is a number $\kappa_0>0$, and for e
 for all measurable $E\subset I$ with $|E|\ge\delta_0|I|$ and all $p\in\HL$.
 \end{theorem}
 
-In particular \eqref{eq:bounded} holds if $\Lambda$ has at most $\kappa_0n$ different elements. Nothing is assumed about the fine structure of the groups $\Lambda_1,\dots,\Lambda_K$, and $\kappa_0$ does not depend on their number. The following consequence describes the lists by their limit distributions.
+In particular \eqref{eq:bounded} holds if the spread of $\Lambda$ is at most $s_0n/|I|$ and $\Lambda$ has at most $\kappa_0n$ different elements. Nothing is assumed about the fine structure of the groups $\Lambda_1,\dots,\Lambda_K$, and $\kappa_0$ does not depend on their number. The following consequence describes the lists by their limit distributions.
 
 \begin{corollary}\label{cor:atomic}
 Let $\Lambda_n$, $n\to\infty$, be lists of $n$ real numbers with spread at most $s_0n/|I|$, and let $\mu_n=\frac1n\sum_{\lambda\in\Lambda_n}\delta_{(\lambda-\min\Lambda_n)|I|/n}$. If every weak limit of a subsequence of $(\mu_n)$ is a purely atomic measure, then for every $\delta_0\in(0,1)$ there is $n_0$ such that \eqref{eq:bounded} holds for $\Lambda=\Lambda_n$, $n\ge n_0$.
@@ -136,9 +136,9 @@ Let $\delta_0>0$ be fixed and $|E|\ge\delta_0|I|$. By the results above and by \
 \item[(ii)] The lists of Corollary~\ref{cor:blocks}: few blocks of one progression, with few exceptions.
 \item[(iii)] There are no large gaps: the gaps longer than $2.19/|I|$ have the total length $o(n/|I|)$.
 \item[(iv)] The symmetric lists of Theorem~\ref{thm:symmetric}.
-\item[(v)] The lists without a large concentration: at most $\theta n$ elements lie in one interval of length $Kn/|I|$, where $\theta>0$ and $K$ are absolute constants \cite[Theorem~1.3]{L5}.
+\item[(v)] The lists without a large concentration: every interval of length $Kn/|I|$ contains at most $\theta n$ elements, where $\theta>0$ and $K$ are absolute constants \cite[Theorem~1.3]{L5}.
 \end{enumerate}
-The theorems do not allow mixtures of these kinds. For lists with spread $O(n/|I|)$ the following remains. The limit distributions of Corollary~\ref{cor:atomic} have a continuous part, there are more than $\kappa_0n$ different frequencies, and this remains true if finitely many small groups are replaced by points. The large gaps have a total length of at least $cn/|I|$, and the list is not contained in few blocks of one progression. Simple examples with $|I|=1$ and $|E|=\frac12$ are
+The theorems do not allow mixtures of these kinds. For lists with spread $O(n/|I|)$ the following remains. The limit distributions of Corollary~\ref{cor:atomic} have a continuous part, there are more than $\kappa_0n$ different frequencies, and this remains true if finitely many small groups are replaced by points. The large gaps have a total length of at least $cn/|I|$, the list is not contained in few blocks of one progression, and it is not of the kinds (iv) and (v). Simple examples with $|I|=1$, $|E|=\frac12$ and even $n$ are
 \begin{enumerate}
 \item[(a)] $\lambda_j=3j+\eps_j$, $1\le j\le n$, with independent random $\eps_j\in[-\frac1{100},\frac1{100}]$;
 \item[(b)] the number $0$, repeated $n/2$ times, together with the block $\{n+1,\dots,n+n/2\}$;
@@ -151,7 +151,7 @@ For small ratios $|E|/|I|$ more is known: for every $\eta>0$ there is $\delta_0>
 \subsection{Comparison with the literature}\label{ss:literature}
 \emph{The constant.} For measurable sets and arbitrary frequencies Nazarov's constant is $316$ \cite[Theorem~1.5]{Na}. Friedland \cite[Theorem~1.2]{Fr} has a new proof, also with a geometric mean on the right side, with a constant that is not specified. The constant $21$ is from \cite{L3}. For one arithmetic progression and one period the best inequality is due to Tikhonov and Yuditskii \cite[Theorem~1.2]{TY}. We found no inequality with the constant $4$ for repeated or clustered frequencies or for several blocks of a progression.
 
-\emph{Determinants.} Let $V$ be spanned by $k$ functions $P_j(z)e^{i\mu_jz}$ with polynomials $P_j$ and different real $\mu_j$. In Theorem~\ref{thm:W} we bound $|\det(f_i(x_j))|$, where $f_1,\dots,f_k$ is a basis of $V$ and the points $x_j$ are real, by the Vandermonde determinant of the $x_j$ and the zeros of the Wronskian. The operators behind the proof, the higher Gaudin Hamiltonians, were introduced by Alexandrov, Leurent, Tsuboi and Zabrodin \cite{ALTZ}. Karp, Mukhin and Tarasov \cite{KMT} proved, with results of \cite{MTV}, that their eigenvalues are the Pl\"ucker coordinates of $V$; for spaces of polynomials see Karp and Purbhoo \cite{KP}. New here are the representation \eqref{eq:Wstar} of the determinant by an integral over the unitary group and the bound that follows from it. A related qualitative statement is the disconjugacy theorem \cite[Theorem~1.9]{KP}: if all zeros of the Wronskian of a real space of polynomials of dimension $k$ are real, then no element of the space has $k$ zeros on an interval without such zeros. A bound of the form $|\det(f_i(x_j))|\le\frac{|\prod_{i<j}(x_j-x_i)|}{0!1!\cdots(k-1)!}\sup|\Wr(f_1,\dots,f_k)|$ was suggested for general smooth functions by D.~Serre (MathOverflow, question 277771, 2017). In this generality it is false. For $f_1=\cosh$, $f_2=\sinh$ the Wronskian is $1$ and the determinant is $\sinh(x_2-x_1)$. For real $\mu_j$ and constant $P_j$ it is true.
+\emph{Determinants.} Let $V$ be spanned by $k$ functions $P_j(z)e^{i\mu_jz}$ with polynomials $P_j$ and different real $\mu_j$. In Theorem~\ref{thm:W} we bound $|\det(f_i(x_j))|$, where $f_1,\dots,f_k$ is a basis of $V$ and the points $x_j$ are real, by the Vandermonde determinant of the $x_j$ and the zeros of the Wronskian. The operators behind the proof, the higher Gaudin Hamiltonians, were introduced by Alexandrov, Leurent, Tsuboi and Zabrodin \cite{ALTZ}. Karp, Mukhin and Tarasov \cite{KMT} proved, with results of \cite{MTV}, that their eigenvalues are the Pl\"ucker coordinates of $V$; for spaces of polynomials see Karp and Purbhoo \cite{KP}. As far as we know, the representation \eqref{eq:Wstar} of the determinant by an integral over the unitary group, and the bound that follows from it, are new. For constant $P_j$ formula \eqref{eq:Wstar} is the integral of Harish-Chandra, Itzykson and Zuber \cite{HC,IZ}. In an appendix of \cite{ALTZ} integrals over complex matrices serve another purpose, a proof of the bilinear identity of the KP hierarchy. A related qualitative statement is the disconjugacy theorem \cite[Theorem~1.9]{KP}: if all zeros of the Wronskian of a real space of polynomials of dimension $k$ are real, then no element of the space except $0$ has $k$ zeros on an interval without such zeros. A bound of the form $|\det(f_i(x_j))|\le\frac{|\prod_{i<j}(x_j-x_i)|}{0!1!\cdots(k-1)!}\sup|\Wr(f_1,\dots,f_k)|$ was suggested for general smooth functions by D.~Serre (MathOverflow, question 277771, 2017). In this generality it is false. For $f_1=\cosh$, $f_2=\sinh$ the Wronskian is $1$ and the determinant is $\sinh(x_2-x_1)$. For real $\mu_j$ and constant $P_j$ it is true.
 
 \emph{Zeros.} The assumption of Theorem~\ref{thm:symmetric} says that $|I|$ is smaller than the critical length of a real space of exponential sums. Critical lengths are studied by Troch \cite{Tr} and by Carnicer, Mainar and Pe\~na \cite{CMP}; for disconjugacy in general see Coppel \cite{Co}. The comparison of $E$ with an interval by moving zeros is classical for polynomials, see \cite[Section~2]{NSV}. In \cite{L3} it was used for lists with small gaps.
 
@@ -160,7 +160,7 @@ Let $p=\sum_{j=1}^kP_j(x)e^{i\mu_jx}$ with different $\mu_j$ and $d=\sum_j\deg P
 
 Theorem~\ref{thm:bounded} follows because P\'olya's inequality is not sharp in our situation (Lemma~\ref{lem:room}), and because the frequencies of a small group can be moved to one point at the cost of a few additional repetitions (Lemma~\ref{lem:replace}). In Theorem~\ref{thm:anyspread} the frequencies are divided into groups that are far from each other compared with their diameters. On short intervals the sum of the groups behaves like a sum of $k$ exponentials, so every group is bounded on most of $E$. For Theorem~\ref{thm:blocks} we write $p(x)=P(e^{ihx})$ with a polynomial $P$ that has $k$ blocks of coefficients, and use the determinant inequality for spaces of polynomials at points of the unit circle. Here no derivatives are needed. We compare $P(\beta)$ with the values of $P$ at $k$ points of $E$ near a good point. In Theorem~\ref{thm:symmetric} we show that for an extremal function $q$ the set where $|q|\le1$ is an interval; otherwise a gap of this set could be closed by moving some of the zeros of $q$.
 
-The sections can be read independently, except that Sections~\ref{s:transition}--\ref{s:anyspread} use Theorem~\ref{thm:W}, Section~\ref{s:blocks} uses Proposition~\ref{prop:complex} and Lemma~\ref{lem:doubling}, and Section~\ref{s:symmetric} uses only \eqref{eq:interval}.
+Sections~\ref{s:transition}--\ref{s:anyspread} are based on Proposition~\ref{prop:formula} and build on each other; Section~\ref{s:anyspread} also uses \eqref{eq:Ad} and Proposition~\ref{prop:proportion}. The last two parts can be read independently: Section~\ref{s:blocks} uses only Proposition~\ref{prop:complex}, P\'olya's inequality from Section~\ref{s:good} and Lemma~\ref{lem:doubling}, and Section~\ref{s:symmetric} uses only \eqref{eq:interval} and one result of \cite{L3}.
 
 \section{A determinant inequality}\label{s:determinant}
 For $x=(x_1,\dots,x_k)\in\C^k$ let $\VdM(x)=\prod_{i<j}(x_j-x_i)$. Matrices act on $\C^k$ with the standard inner product, $\|\cdot\|$ is the operator norm, and $dU$ is the Haar probability measure of the unitary group $U(k)$.
@@ -381,7 +381,7 @@ $|q(z)|\le e^{S|\im z|/2}\bigl(8(1+|z|)\bigr)^{\nu-1}\sup_I|q|$ for all $z\in\C$
 \end{lemma}
 
 \begin{proof}
-Let $\sup_I|q|=1$. For real $x$ with $|x|\ge\frac12$ we have $I\subset[-|x|,|x|]$, and \eqref{eq:interval} gives $|q(x)|\le(8|x|)^{\nu-1}$. Let $\im z\ge0$ and $G(z)=q(z)e^{iSz/2}(z+i)^{-(\nu-1)}$. The frequencies of $qe^{iSz/2}$ are nonnegative, and its polynomial coefficients have degree at most $\nu-1$. So $G$ is bounded in the closed upper half-plane. On the real line $|G|\le8^{\nu-1}$: for $|x|\ge\frac12$ because $|x|\le|x+i|$, and for $|x|\le\frac12$ because $|q(x)|\le1\le|x+i|$. By the Phragm\'en--Lindel\"of principle $|G|\le8^{\nu-1}$ in the half-plane, so $|q(z)|\le e^{S\im z/2}(8|z+i|)^{\nu-1}$. For $\im z<0$ consider $\overline{q(\bar z)}$.
+Let $\sup_I|q|=1$. For real $x$ with $|x|\ge\frac12$ we have $I\subset[-|x|,|x|]$, and \eqref{eq:interval} gives $|q(x)|\le(8|x|)^{\nu-1}$; for $\nu=1$ this is trivial, because then $|q|$ is constant on $\R$. Let $\im z\ge0$ and $G(z)=q(z)e^{iSz/2}(z+i)^{-(\nu-1)}$. The frequencies of $qe^{iSz/2}$ are nonnegative, and its polynomial coefficients have degree at most $\nu-1$. So $G$ is bounded in the closed upper half-plane. On the real line $|G|\le8^{\nu-1}$: for $|x|\ge\frac12$ because $|x|\le|x+i|$, and for $|x|\le\frac12$ because $|q(x)|\le1\le|x+i|$. By the Phragm\'en--Lindel\"of principle $|G|\le8^{\nu-1}$ in the half-plane, so $|q(z)|\le e^{S\im z/2}(8|z+i|)^{\nu-1}$. For $\im z<0$ consider $\overline{q(\bar z)}$.
 \end{proof}
 
 \begin{lemma}\label{lem:doubling}
@@ -480,7 +480,7 @@ Let $D=\frac d{dz}$ and $T=\prod_{\gamma\in\Gamma}(D-i\gamma)$. The space $\HL$ 
 |G(x)-\tilde G(x)|\le\sum_{j\ge N}(2R)^{-j}\max_{|z|=R}|G|\le2\,(2R)^{-N}\max_{|z|=R}|G|\le2\cdot8^{2n}\,e^{\kappa nR/2}(2R)^{-(N-n')}\sup_I|Tq| .
 \]
 
-\emph{Inversion of $T$.} For $\gamma\in\R$ let $(S_\gamma f)(x)=\int_0^xe^{i\gamma(x-t)}f(t)\,dt$. Then $(D-i\gamma)S_\gamma f=f$, and $|S_{\gamma_1}\cdots S_{\gamma_m}f(x)|\le\frac{|x|^m}{m!}\max_{[0,x]}|f|$. Let $u=S_{\gamma_1}\cdots S_{\gamma_m}(Tq-e^{icz}\tilde G)$ with the elements $\gamma_1,\dots,\gamma_m$ of $\Gamma$, and $\tilde q=q-u$. Then $T\tilde q=e^{icz}\tilde G$, so $(D-ic)^NT\tilde q=0$ and $\tilde q\in H_{\{c\}^N\cup\Gamma}$. Moreover $\sup_I|q-\tilde q|=\sup_I|u|\le\frac1{2^mm!}\sup_I|G-\tilde G|$.
+\emph{Inversion of $T$.} For $\gamma\in\R$ let $(S_\gamma f)(x)=\int_0^xe^{i\gamma(x-t)}f(t)\,dt$. Then $(D-i\gamma)S_\gamma f=f$. For $x\in I$ we have $|S_{\gamma_1}\cdots S_{\gamma_m}f(x)|\le\frac{|x|^m}{m!}\max_{[0,x]}|f|$. Let $u=S_{\gamma_1}\cdots S_{\gamma_m}(Tq-e^{icz}\tilde G)$ with the elements $\gamma_1,\dots,\gamma_m$ of $\Gamma$, and $\tilde q=q-u$. Then $T\tilde q=e^{icz}\tilde G$, so $(D-ic)^NT\tilde q=0$ and $\tilde q\in H_{\{c\}^N\cup\Gamma}$. Moreover $\sup_I|q-\tilde q|=\sup_I|u|\le\frac1{2^mm!}\sup_I|G-\tilde G|$.
 
 \emph{Constants.} We collect the factors and use $n^m/m!\le e^n$ and $\bigl(\frac{s_0}4+1\bigr)^m\le e^{s_0n/2}$. The product of the constants is at most $e^n\cdot e^{s_0n/2}\cdot2\cdot8^{2n}\cdot e^{3s_0n/4}\cdot20^{2n-1}\le e^{(12+2s_0)n}$, because $1+\log64+\log400<12$.
 \end{proof}
@@ -563,7 +563,7 @@ A=\frac{4(1-c_0)}{(1-\eta)|E^*|} .
 \]
 By \eqref{eq:Estar} $|E^*|\ge\delta_0/2$. So $1\le A\le\frac4{|E^*|}\le\frac4{\delta_0/2}$, and Lemma~\ref{lem:room}(b) for $\delta_0/2$ gives $|X(A)|\le(1-\eta)|E^*|$. By \eqref{eq:Iprime} $|\{g_g\ge1\}|\le\frac{\eta\delta_0}4\le\frac\eta2|E^*|$. So the proposition can be used. We have $S_g+4\nu_g\le kG+4n\le3kG$. By the monotonicity of $x\mapsto x\log\frac{eY}x$ the last factor in \eqref{eq:basic} is at most $(3eG/\varrho)^k$. By \eqref{eq:logR}
 \[
-k\log\frac{3eG}\varrho=k\log(6e\,GZ\log Z)\le Ck\Bigl(\log G+\log\frac{2k}{\delta_0}\Bigr)\le Ck\Bigl(k\log R+\log n+\log\frac2{\delta_0}\Bigr)\le C\Bigl(k^2\log n+k^3\log\frac2{\delta_0}\Bigr).
+k\log\frac{3eG}\varrho=k\log(6e\,GZ\log Z)\le Ck\log\frac{2kG}{\delta_0}\le Ck\Bigl(k\log R+\log n+\log\frac2{\delta_0}\Bigr)\le C\Bigl(k^2\log n+k^3\log\frac2{\delta_0}\Bigr).
 \]
 With \eqref{eq:Estar} we have $A\le\frac4\delta\cdot\frac{1-c_0}{(1-\eta)(1-\eta/2)}\le\frac4\delta\bigl(1-\frac{c_0}2\bigr)$, because $(1-\eta)(1-\frac\eta2)\ge1-\frac{3c_0}{16}$ and $(1-\frac{c_0}2)(1-\frac{3c_0}{16})\ge1-c_0$. So \eqref{eq:Ad} holds for the present $A$ and $c_0$ and all $d\le n-1$. Since $|Q_g|\le T$ on $E^*$, we get for every $g$, also if $k_g=1$,
 \[
@@ -688,7 +688,7 @@ Let $A_1,\dots,A_k$ be the blocks and $F_j(w)=\sum_{i\in A_j}c_iw^i$. Let $k'$ b
 \]
 Let $\mathcal L=\frac{8\pi D}{\gamma_0}\log\bigl(1+\frac{4D\Upsilon}{\gamma_0}\bigr)$, and let $Z_2$ be the set of all $z\in\mathcal U\setminus Z_1$ with $\sum_s1/|z-\tau_s|>\mathcal L$. Then $|Z_2|\le\frac{\gamma_0}4$. By \eqref{eq:gamma} the set $E''=E'\setminus(\mathcal X\cup Z_1\cup Z_2)$ has at least the measure $\frac{\gamma_0}2$.
 
-\emph{The points $w_l$.} Let $\eps=\frac1{8(N_0+\mathcal L)}$. Since $\gamma_0\le\frac\Upsilon2$, we have $\mathcal L\ge\frac{8\pi\log9}{\gamma_0}$ and $\eps\le\frac{\gamma_0}{400}\le\frac\Upsilon{800}<0.01$. We divide $\mathcal U$ into $\lceil\Upsilon/\eps\rceil$ arcs of equal length; it is at most $\eps$ and at least $0.998\,\eps$. For one of these arcs, $J$, we have $|E''\cap J|\ge0.499\,\gamma_0\eps/\Upsilon$. Let $K_0\subset E''\cap J$ be a compact set with $g:=|K_0|\ge0.498\,\gamma_0\eps/\Upsilon$, and choose $\alpha\in K_0$. For $e^{iu}\in J$ let $\psi(u)$ be the measure of the part of $K_0$ with angles at most $u$. Then $|\psi(u)-\psi(u')|\le|u-u'|$, and every number in $[0,g]$ is a value of $\psi$ at an angle of a point of $K_0$. So there are points $w_l=e^{iu_l}\in K_0$, $1\le l\le k'$, with
+\emph{The points $w_l$.} Let $\eps=\frac1{8(N_0+\mathcal L)}$. Since $\gamma_0\le\frac\Upsilon2$, we have $\mathcal L\ge\frac{8\pi\log9}{\gamma_0}$ and $\eps\le\frac{\gamma_0}{400}\le\frac\Upsilon{800}<0.01$. We divide $\mathcal U$ into $\lceil\Upsilon/\eps\rceil$ arcs of equal length; their length is at most $\eps$ and at least $0.998\,\eps$. For one of these arcs, $J$, we have $|E''\cap J|\ge0.499\,\gamma_0\eps/\Upsilon$. Let $K_0\subset E''\cap J$ be a compact set with $g:=|K_0|\ge0.498\,\gamma_0\eps/\Upsilon$, and choose $\alpha\in K_0$. For $e^{iu}\in J$ let $\psi(u)$ be the measure of the part of $K_0$ with angles at most $u$. Then $|\psi(u)-\psi(u')|\le|u-u'|$, and every number in $[0,g]$ is a value of $\psi$ at an angle of a point of $K_0$. So there are points $w_l=e^{iu_l}\in K_0$, $1\le l\le k'$, with
 \[
 \psi(u_l)=y_l:=\frac g2\Bigl(1-\cos\frac{\pi(l-1)}{k'-1}\Bigr) .
 \]
@@ -851,7 +851,7 @@ For steps larger than $2\pi/|I|$ the comparison of $E$ with an interval of the s
 
 \emph{Where the determinant method stops.} The last factor in \eqref{eq:basic} is $e^{o(n)}$ only if $k=o(n)$, and in the proof of Theorem~\ref{thm:bounded} the gain in Lemma~\ref{lem:room} compensates it for $k\le\kappa_0n$. If a list has about $n$ different frequencies and no small groups, one could try to take larger groups as the components of $p$. Then the components are exponential sums themselves. Their Wronskian has infinitely many zeros, and the product in \eqref{eq:W} diverges. We do not know a form of Theorem~\ref{thm:W} for such spaces. The other known method, closing the gaps of $E$, is justified if the gaps of $\Lambda$ are at most $2.19/|I|$ \cite{L3}, or under a condition on zeros as in Theorem~\ref{thm:symmetric}. For steps larger than $2\pi/|I|$ it fails in general (Remark~\ref{rem:steps}). The lists (a) and (c) in Section~\ref{ss:open} are outside of the range of both methods. In (b) the two parts of the list need different methods.
 
-\emph{The constant.} In all theorems of this paper $4$ is best possible, because all lists with one element of multiplicity $n$ are admitted, or lists that converge to such a list, and for them the Chebyshev polynomials give the lower bound $4\cdot2^{-1/(n-1)}$ for the constant in \eqref{eq:nazarov}. If $|E|/|I|$ is bounded from below, then the inequality has the room $e^{-cn}$ of Theorem~\ref{thm:bounded}; for polynomials this follows from the inequality of Remez.
+\emph{The constant.} In all theorems of this paper $4$ cannot be replaced by a smaller absolute constant, because all lists with one element of multiplicity $n$ are admitted, or lists that converge to such a list. For them the Chebyshev polynomials give the lower bound $4\cdot2^{-1/(n-1)}$ for the constant in \eqref{eq:nazarov}, in the limit $|E|/|I|\to0$. (In Theorems~\ref{thm:bounded} and~\ref{thm:anyspread} this is a statement on all $\delta_0$ together.) If $|E|/|I|$ is bounded from below, then the inequality has the room $e^{-cn}$ of Theorem~\ref{thm:bounded}; for polynomials this follows from the inequality of Remez.
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -883,7 +883,7 @@ C.~Itzykson and J.-B.~Zuber, \emph{The planar approximation. II}, J. Math. Phys.
 S.~N.~Karp, E.~Mukhin, and V.~Tarasov, \emph{Positivity and universal Pl\"ucker coordinates for spaces of quasi-exponentials}, Int. Math. Res. Not. IMRN \textbf{2025}, no.~15, rnaf235. We use the numbering of arXiv:2405.20229v2.
 
 \bibitem[KP]{KP}
-S.~N.~Karp and K.~Purbhoo, \emph{Universal Pl\"ucker coordinates for the Wronski map and positivity in real Schubert calculus}, preprint, arXiv:2309.04645v2 (2023).
+S.~N.~Karp and K.~Purbhoo, \emph{Universal Pl\"ucker coordinates for the Wronski map and positivity in real Schubert calculus}, preprint, arXiv:2309.04645 (2023); we use the numbering of version~2 (2026).
 
 \bibitem[L1]{L1}
 Curated by Paata Ivanisvili, \emph{The exact $L^2$ form of Tur\'an's lemma and the constant $4$}, companion preprint, version~1, 2026.
@@ -899,6 +899,9 @@ Curated by Paata Ivanisvili, \emph{Tur\'an's lemma for measurable sets: dense se
 
 \bibitem[MTV]{MTV}
 E.~Mukhin, V.~Tarasov, and A.~Varchenko, \emph{Spaces of quasi-exponentials and representations of $\mathfrak{gl}_N$}, J. Phys. A \textbf{41} (2008), no.~19, 194017.
+
+\bibitem[N1]{N1}
+F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap. Nauchn. Sem. POMI \textbf{201} (1992), 117--123 (Russian); English transl., J. Math. Sci. (N.Y.) \textbf{78} (1996), no.~2, 195--198.
 
 \bibitem[Na]{Na}
 F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
@@ -916,7 +919,7 @@ T.~Ransford, \emph{Potential theory in the complex plane}, London Mathematical S
 E.~J.~Remez, \emph{Sur une propri\'et\'e extr\'emale des polyn\^omes de Tchebychef}, Commun. Inst. Sci. Math. M\'ec. Univ. Kharkoff Soc. Math. Kharkoff (4) \textbf{13} (1936), no.~1, 93--95.
 
 \bibitem[Rep]{R}
-Curated by Paata Ivanisvili, \emph{The constant $4$ is right for sets of small relative measure}, report, 2026; the complete proof is in the file \path{targets/turan-measurable-sharp/constructor_A.md} of the repository that contains this paper.
+Curated by Paata Ivanisvili, \emph{The constant $4$ is right for sets of small relative measure}, report, 2026, in the folder \path{targets/turan-measurable-sharp} of the repository that contains this paper. The proof in the file \path{constructor_A.md} has a gap in Lemma~7(a), which is closed in Section~3 of \path{audit_hostile_A.md}; another complete proof is in \path{blind_reconstruction_A.md}.
 
 \bibitem[Tr]{Tr}
 I.~Troch, \emph{On the interval of disconjugacy of linear autonomous differential equations}, SIAM J. Math. Anal. \textbf{12} (1981), no.~1, 78--89.
