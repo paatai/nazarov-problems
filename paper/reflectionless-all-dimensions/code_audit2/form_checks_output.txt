@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+kappa=(s+1)/2, s=7: min Q/E over positive weights 0.4500, over signed weights 0.4456
+kappa=(s+1)/2, s=8: min Q/E over positive weights 0.4926, over signed weights 0.4858
+kappa=(s+1)/2, s=9: min Q/E over positive weights 0.4925, over signed weights 0.4798
+kappa=(s+1)/2, s=12: min Q/E over positive weights 0.5242, over signed weights 0.5154
+kappa=(s+1)/2, s=15: min Q/E over positive weights 0.5346, over signed weights -0.0847
+kappa=(s+1)/2, s=23: min Q/E over positive weights 0.5729, over signed weights -1.1558
+kappa=(s+1)/2, s=31: min Q/E over positive weights 0.5733, over signed weights -1.2239
+kappa=(s+1)/2, s=60: min Q/E over positive weights 0.6480, over signed weights -8.0697
+kappa=4, s=6: min Q/E over signed weights 0.3413, 1-4/(s-1) = 0.2000
+kappa=4, s=12: min Q/E over signed weights 0.7124, 1-4/(s-1) = 0.6364
+kappa=4, s=40: min Q/E over signed weights 0.9215, 1-4/(s-1) = 0.8974
+kappa=3.5, s=5: min Q/E over signed weights 0.2900
+kappa=1.5, s=3: min Q/E over signed weights 0.3773
+kappa=0.5(s-1), two equal clusters, min of Q/E: [(50, 0.752), (200, 0.786), (800, 0.95), (3000, 0.989), (12000, 0.998)]
+kappa=0.55(s-1), two equal clusters, min of Q/E: [(50, 0.728), (200, 0.763), (800, 0.929), (3000, -0.97), (12000, -3040000000.0)]
+kappa=0.6(s-1), two equal clusters, min of Q/E: [(50, 0.703), (200, 0.739), (800, -4.16), (3000, -5770000000.0), (12000, -3.39e+48)]
+kappa=0.7(s-1), two equal clusters, min of Q/E: [(50, 0.652), (200, -9.72), (800, -130000000000.0), (3000, -6.74e+49), (12000, -9.61e+209)]
+Lemma 5.2, smeared form divided by the sum of the absolute values (has to be >= 0): ['0.28', '0.34', '0.47', '0.52', '0.78', '0.73', '0.94', '0.96', '1.00', '1.00']

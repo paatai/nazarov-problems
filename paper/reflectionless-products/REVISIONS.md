@@ -106,3 +106,7 @@ Before: `main.tex` md5 72c813efac3df81a655f9b9836b45ca6 (160 pages). After: `mai
 6. Abstract: "the same lower bound holds" → "the lower bound $\nu([0,R])\ge cR^{1+\beta/2}$ holds, too".
 
 No number changed. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode`, no warnings, no undefined references, no overfull boxes.
+
+## Dated notes (29 December 2026, 23:00 PT)
+
+29 December 2026, 23:00 PT: one dated note after the problem "Beyond products" and one reference: the measure on two orthogonal hyperplanes (`paper/reflectionless-all-dimensions`, Theorem 1.6(b)) answers two of the open questions there for s = d−1+0.42505…. No theorem and no proof changed. 161 pages. `main.tex` md5 4e33c81b0af091a42b4030821cf279ae.

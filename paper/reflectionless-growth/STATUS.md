@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 3, 29 December 2026, 17:41 PT).
 
+**Dated notes added.** 29 December 2026, 23:00 PT: three dated notes (Section 1.7, after Problem 2, Remark 14.22(b)) and one reference: `paper/reflectionless-all-dimensions` covers the range 8 < s < d−7 along a sequence of radii. In Remark 14.22(b) "the fields X_p do not give" is replaced by "the argument of this section gives no". No theorem and no proof changed. (Texts from the merge of the audits of `paper/reflectionless-all-dimensions`.) Now `main.tex` md5 ddffbe28102237f72c3c8aa63f1fe573, `main.pdf` md5 cc07a252ad13724c4ed29de24a111595 (the values in the table below are those of the version before the notes).
+
 | | |
 |---|---|
 | Version | 3: Theorem 3 and Section 14, exponents above s/2 along a sequence of radii (problem N055) |

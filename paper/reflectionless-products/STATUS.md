@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 18, 29 December 2026, 17:44 PT).
 
+**Dated notes added.** 29 December 2026, 23:00 PT: one dated note after the problem "Beyond products" and one reference: the measure on two orthogonal hyperplanes (`paper/reflectionless-all-dimensions`, Theorem 1.6(b)) answers two of the open questions there for s = d−1+0.42505…. No theorem and no proof changed. 161 pages. Now `main.tex` md5 4e33c81b0af091a42b4030821cf279ae, `main.pdf` md5 a025c0c05e8dc9a7a4612675bc3ac337 (the values in the table below are those of the version before the notes).
+
 | | |
 |---|---|
 | Version | 18: Theorem CF and Section 25, measures with a continuous field (problem N060) |

@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+s=1.2 own -1.02076533 formula -1.02076533 | other 2.77450192 formula 2.77450192 | sum for N=2: 1.75374
+s=1.42505 own -2.47703206 formula -2.47703206 | other 2.47704668 formula 2.47704668 | sum for N=2: 1.46194e-5
+s=1.7 own -6.16572259 formula -6.16572275 | other 2.21267227 formula 2.21267227 | sum for N=2: -3.95305
+root for k=1, N=2: 1.425051601
+delta=0.2: coefficient at b=delta/2: -1.6941e-21, at b=delta/3: 0.57802
+delta=0.5: coefficient at b=delta/2: 0.0, at b=delta/3: 0.76985
+delta=0.9: coefficient at b=delta/2: 1.3553e-20, at b=delta/3: 1.4372

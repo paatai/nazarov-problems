@@ -1,0 +1,23 @@
+Curated by Paata Ivanisvili
+Lemma 3.3, P after the replacement: True
+j(2kappa-3)-c^2 = j-(h-1-j)^2: True
+value at u=j: True 3*(j - 2)*(j - 1) (j - 1)*(4*j - 5)
+s=6 kappa=4 min r_n=0.210127  1-4/(s-1)=0.2000
+s=9 kappa=4 min r_n=0.52439  1-4/(s-1)=0.5000
+s=30 kappa=4 min r_n=0.895547  1-4/(s-1)=0.8621
+s=4 kappa=2 min r_n=0.337579 
+s=5 kappa=3.9 min r_n=0.0262172 
+s=3.5 kappa=2.4 min r_n=0.0407405 
+s=20 kappa=0.5 min r_n=0.974325 
+Lemma 3.3: max q_n = 0.991587248256
+Remark 3.5: max q_n at the end of the range = 0.999189365957  min over s of (best kappa - (s+1)/2) = 0.324555
+Lemma 3.4: h=2 j=2, min quotient for eps=0: 0.00000, eps=1e-3: 0.00100
+Lemma 3.4: h=2.5 j=2, min quotient for eps=0: 0.00000, eps=1e-3: 0.00100
+Lemma 3.4: h=3.9 j=2, min quotient for eps=0: 0.00000, eps=1e-3: 0.00100
+Lemma 3.4: h=4 j=4, min quotient for eps=0: 0.00000, eps=1e-3: 0.00100
+Lemma 3.4: h=6 j=6, min quotient for eps=0: 0.00000, eps=1e-3: 0.00100
+Lemma 3.4: h=8 j=8, min quotient for eps=0: 0.00000, eps=1e-3: 0.00100
+Section 10: lambda=100 log ratio -6.41, lambda*bracket 0.48
+Section 10: lambda=1000 log ratio -2.11, lambda*bracket 4.78
+Section 10: lambda=10000 log ratio 40.94, lambda*bracket 47.83
+Section 10: lambda=40000 log ratio 184.42, lambda*bracket 191.31

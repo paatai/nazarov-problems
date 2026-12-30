@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+P(c^2->j(2k-3)) - claimed = 0
+0
+0 3*(j - 2)*(j - 1) (j - 1)*(4*j - 5)
+max q_n(y) = 0.991587248255671

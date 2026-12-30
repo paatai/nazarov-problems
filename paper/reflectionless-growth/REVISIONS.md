@@ -138,3 +138,7 @@ Before: `main.tex` md5 8cbb27892ded559bc9a118406006597e (31 pages). After: `main
 6. After (14.11): "because $0<b<\tau$". Section 14.3, Step 1: "because $K$ is odd".
 
 Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode`, no warnings, no undefined references, no overfull boxes.
+
+## Dated notes (29 December 2026, 23:00 PT)
+
+29 December 2026, 23:00 PT: three dated notes (Section 1.7, after Problem 2, Remark 14.22(b)) and one reference: `paper/reflectionless-all-dimensions` covers the range 8 < s < d−7 along a sequence of radii. In Remark 14.22(b) "the fields X_p do not give" is replaced by "the argument of this section gives no". No theorem and no proof changed. (Texts from the merge of the audits of `paper/reflectionless-all-dimensions`.) `main.tex` md5 ddffbe28102237f72c3c8aa63f1fe573.

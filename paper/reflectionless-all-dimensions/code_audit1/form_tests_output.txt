@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+positive measures, s=7 kappa=(s+1)/2=4.0: smallest Q/E found 0.4876
+positive measures, s=8 kappa=(s+1)/2=4.5: smallest Q/E found 0.4942
+positive measures, s=10 kappa=(s+1)/2=5.5: smallest Q/E found 0.5497
+positive measures, s=13 kappa=(s+1)/2=7.0: smallest Q/E found 0.5876
+positive measures, s=17 kappa=(s+1)/2=9.0: smallest Q/E found 0.5318
+positive measures, s=25 kappa=(s+1)/2=13.0: smallest Q/E found 0.5858
+signed s=3 kappa=1.5: min Q/E = 0.4481
+signed s=5 kappa=3: min Q/E = 0.3921
+signed s=5 kappa=3.9: min Q/E = 0.1930
+signed s=6 kappa=4: min Q/E = 0.3168  bound 1-4/(s-1)=0.2000
+signed s=7 kappa=4: min Q/E = 0.4252  bound 1-4/(s-1)=0.3333
+signed s=9 kappa=4: min Q/E = 0.5613  bound 1-4/(s-1)=0.5000
+signed s=20 kappa=4: min Q/E = 0.8198  bound 1-4/(s-1)=0.7895
+signed s=9 kappa=2: min Q/E = 0.7826
+theta=0.55: [(20, 0.134), (50, 0.151), (100, 0.155), (200, 0.154), (400, 0.139), (800, 0.104)]
+theta=0.60: [(20, 0.16), (50, 0.179), (100, 0.183), (200, 0.181), (400, 0.228), (800, 6.024)]
+theta=0.70: [(20, 0.215), (50, 0.237), (100, 0.384), (200, 10.718), (400, 19281.449), (800, 132658173192.693)]
+theta=0.80: [(20, 0.274), (50, 0.704), (100, 38.308), (200, 276717.346), (400, 31582905957791.92), (800, 8.578327090709909e+29)]
+kappa=(s+1)/2: [(7, 0.1335), (10, 0.1344), (20, 0.135), (50, 0.1349), (100, 0.1338), (400, 0.116), (800, 0.0834)]
