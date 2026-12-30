@@ -1,0 +1,93 @@
+Curated by Paata Ivanisvili
+
+== constants.py
+C_A = [17279999999999999.9999999999999999999999995864, 17280000000000000.0000000000000000000000006204]
+ok   (3.2) 64/q^2 <= c1/8
+ok   Step1: 83*1024 q <= 1e5 q
+ok   max((2*(9/2)^2+1)*2, ...)=83
+ok   case 0: 2048 c2 <= 1
+ok   case 1: c1/64 >= c2
+ok   case 2: 9 c2 = c1/8
+ok   t<=9 D0
+ok   log(896 q^2)<46
+   log(896 q^2)= [45.8365264782158807981043313424452944370776051, 45.8365264782158807981043313424452944370783398]
+ok   46m+log3+2m<=50m (m>=1)
+ok   50/(3/5)<84<256
+ok   Y/(Y-y0)+1/pi<2
+ok   alpha y0 <= D0/100
+ok   1/4+3/32<=3/8 and 1/4+1/8<=3/8
+ok   3/2*Y/q^3 = 96 D0/q^2 <= D0/8
+C_A' = [799091458048.999999999999999999999999999949513, 799091458049.000000000000000000000000000088352]  gamma0= [1.01666666666666666666666666666666666666664065, 1.01666666666666666666666666666666666666668656]  eps2= [0.00806451612903225806451612903225806451612866774, 0.00806451612903225806451612903225806451612920584]  1/c3= [7872511.99999999999999999999999999999999961481, 7872512.00000000000000000000000000000000086667] 7872512
+ok   2+log 969<9
+ok   2^eps1<gamma
+ok   gamma0 (8gamma)^eps1<gamma
+    [0.0334360466980547021327735785495043300794071227, 0.0334360466980547021327735785495043300794544754] [0.0339015516756813482299646592449783067540709337, 0.0339015516756813482299646592449783067540938926]
+ok   2+18*182+(8B)^eps1<B/4
+ok   2^(2 eps1)/(2^eps1-1)<=182
+    [181.842902789402450029887939385434580419288261, 181.842902789402450029887939385434580420046455]
+ok   4 eta1<=1
+ok   eta1<1/32
+ok   (1-8eta1)^(1+eps2) 2^eps2>=1+eps2/4
+ok   32 C_A'^2 about 2e25
+   32 C_A^2 = [20433509066460055260364831.9999999999999973355, 20433509066460055260364832.000000000000004885]
+ok   e^{1/2+log2/4}<2 (Beauzamy item)
+
+== prediction.py
+[1] 0.3 err=1.17942711 1.17942711 sigma*cost=1.17942711 |f^(0)+1|=7.7e-18 other neg coeff=8.8e-18 log cost=0.029 bound(C_A=1)=2.106 ratio Thm A=0.025
+[1] 0.8 err=1.85471132 1.85471132 sigma*cost=1.85471132 |f^(0)+1|=3.6e-17 other neg coeff=2.3e-17 log cost=0.341 bound(C_A=1)=2.385 ratio Thm A=0.227
+[2] 0.3 err=0.99546867 0.99546867 sigma*cost=0.99546867 |f^(0)+1|=5.5e-19 other neg coeff=1.7e-17 log cost=0.014 bound(C_A=1)=2.073 ratio Thm A=0.013
+[2] 0.8 err=1.31537976 1.31537976 sigma*cost=1.31537976 |f^(0)+1|=3.1e-17 other neg coeff=1.0e-16 log cost=0.138 bound(C_A=1)=2.249 ratio Thm A=0.105
+[1, 2, 3] 0.3 err=0.91897548 0.91897548 sigma*cost=0.91897548 |f^(0)+1|=3.4e-17 other neg coeff=2.0e-17 log cost=0.081 bound(C_A=1)=4.115 ratio Thm A=0.025
+[1, 2, 3] 0.8 err=1.27016047 1.27016047 sigma*cost=1.27016047 |f^(0)+1|=2.2e-16 other neg coeff=2.6e-17 log cost=0.437 bound(C_A=1)=4.384 ratio Thm A=0.127
+[2, 5, 7] 0.3 err=0.55027519 0.55027519 sigma*cost=0.55027519 |f^(0)+1|=2.0e-18 other neg coeff=1.5e-17 log cost=0.003 bound(C_A=1)=4.052 ratio Thm A=0.001
+[2, 5, 7] 0.8 err=0.87359514 0.87359514 sigma*cost=0.87359514 |f^(0)+1|=5.6e-18 other neg coeff=5.4e-17 log cost=0.026 bound(C_A=1)=4.413 ratio Thm A=0.008
+[1, 4, 9, 16] 0.3 err=0.85423650 0.85423650 sigma*cost=0.85423650 |f^(0)+1|=9.9e-18 other neg coeff=3.3e-17 log cost=0.075 bound(C_A=1)=5.139 ratio Thm A=0.018
+[1, 4, 9, 16] 0.8 err=1.30745826 1.30745826 sigma*cost=1.30745826 |f^(0)+1|=6.5e-17 other neg coeff=4.3e-17 log cost=0.094 bound(C_A=1)=5.309 ratio Thm A=0.022
+[3, 30] 0.3 err=2.57821166 2.57821166 sigma*cost=2.57821166 |f^(0)+1|=3.7e-18 other neg coeff=2.3e-17 log cost=0.009 bound(C_A=1)=3.138 ratio Thm A=0.004
+[3, 30] 0.8 err=1.16509894 1.16509894 sigma*cost=1.16509894 |f^(0)+1|=2.4e-17 other neg coeff=3.1e-17 log cost=0.005 bound(C_A=1)=3.322 ratio Thm A=0.002
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10] 0.3 err=1.46178569 1.46178569 sigma*cost=1.46178569 |f^(0)+1|=3.3e-17 other neg coeff=1.1e-17 log cost=0.064 bound(C_A=1)=11.099 ratio Thm A=0.006
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10] 0.8 err=1.65366156 1.65366156 sigma*cost=1.65366156 |f^(0)+1|=2.2e-16 other neg coeff=6.1e-17 log cost=0.757 bound(C_A=1)=11.520 ratio Thm A=0.071
+
+== cuts_and_typical.py
+Lemma A.4: 400 random sets, no violation; largest quotient (sum log)/(4 W) = 0.186
+Lemmas A.7, A.8: 200 random D, violations: 0
+Lemma 6.2: max error of the Fourier coefficients 7.200005211759203e-13
+
+== lemma42_steps.py
+Step 1: Y/y0=     4  sup quotient=170.1  bound=332.0
+Step 1: Y/y0=    64  sup quotient=2720.0  bound=5312.0
+Step 1: Y/y0=  1024  sup quotient=43520.0  bound=84992.0
+Step 3: Y/y0=   64  max of (y-y0)/(Y-y0)+2 omega-2y/Y = -0.0312 (must be <= 0)
+Step 3: Y/y0= 1024  max of (y-y0)/(Y-y0)+2 omega-2y/Y = -0.0020 (must be <= 0)
+Step 4: q=   3  max |phi_i|/bound = 0.499 (must be <= 1); e^{D-alpha(Y-y0)} = 0.002
+Step 4: q=  10  max |phi_i|/bound = 0.020 (must be <= 1); e^{D-alpha(Y-y0)} = 0.002
+Step 4: q=  50  max |phi_i|/bound = 0.003 (must be <= 1); e^{D-alpha(Y-y0)} = 0.002
+
+== explore_A.py
+1..n (n=5)             n= 5 best ratio log|f^(0)|/(n+J) = 1.174  (log|f^(0)|, J)=(9.85, 3.39)  masses 1
+1..n (n=20)            n=20 best ratio log|f^(0)|/(n+J) = 1.045  (log|f^(0)|, J)=(30.55, 9.24)  masses 1
+squares 1..8           n= 8 best ratio log|f^(0)|/(n+J) = 0.481  (log|f^(0)|, J)=(5.82, 4.10)  masses 2
+2^j j<9                n= 9 best ratio log|f^(0)|/(n+J) = 0.618  (log|f^(0)|, J)=(9.21, 5.92)  masses 3
+blocks 3 scales        n=15 best ratio log|f^(0)|/(n+J) = 0.594  (log|f^(0)|, J)=(12.90, 6.72)  masses 2
+random 15 in 1..300    n=15 best ratio log|f^(0)|/(n+J) = 0.168  (log|f^(0)|, J)=(3.03, 2.97)  masses 2
+{1}                    n= 1 best ratio log|f^(0)|/(n+J) = 1.187  (log|f^(0)|, J)=(4.75, 3.00)  masses 3
+{7}                    n= 1 best ratio log|f^(0)|/(n+J) = 0.794  (log|f^(0)|, J)=(3.10, 2.90)  masses 3
+
+== mahler.py
+largest |c_n|/(binom(N,n) M(f)) over 600 random sparse sums: 1.0000 (must be <= 1)
+t=   2: f=e^{-tz}/z, n=1: |f^(0)|=t=2.0, int log|f|=0.000, int log^+|f|=0.637
+t=   5: f=e^{-tz}/z, n=1: |f^(0)|=t=5.0, int log|f|=0.000, int log^+|f|=1.592
+t=  10: f=e^{-tz}/z, n=1: |f^(0)|=t=10.0, int log|f|=0.000, int log^+|f|=3.183
+t=  20: f=e^{-tz}/z, n=1: |f^(0)|=t=20.0, int log|f|=0.000, int log^+|f|=6.366
+
+== trivial_bound.py
+M=1.0 l=0.300  log of trivial bound (int w)^(1/2) =     1.73 ;  1/2 int lam^+ = 0.70
+M=1.0 l=0.100  log of trivial bound (int w)^(1/2) =     7.85 ;  1/2 int lam^+ = 0.90
+M=1.0 l=0.030  log of trivial bound (int w)^(1/2) =    30.58 ;  1/2 int lam^+ = 0.97
+M=1.0 l=0.010  log of trivial bound (int w)^(1/2) =    96.70 ;  1/2 int lam^+ = 0.99
+M=1.0 l=0.003  log of trivial bound (int w)^(1/2) =   329.43 ;  1/2 int lam^+ = 1.00
+M=3.0 l=0.300  log of trivial bound (int w)^(1/2) =     6.40 ;  1/2 int lam^+ = 2.10
+M=3.0 l=0.100  log of trivial bound (int w)^(1/2) =    25.85 ;  1/2 int lam^+ = 2.70
+M=3.0 l=0.030  log of trivial bound (int w)^(1/2) =    95.25 ;  1/2 int lam^+ = 2.91
+M=3.0 l=0.010  log of trivial bound (int w)^(1/2) =   294.70 ;  1/2 int lam^+ = 2.97
+M=3.0 l=0.003  log of trivial bound (int w)^(1/2) =   994.10 ;  1/2 int lam^+ = 2.99

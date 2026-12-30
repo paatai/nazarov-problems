@@ -26,7 +26,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: uncertainty principles for decay in distribution).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. End of Chapter~2, \S2.3 (``The Morgan theorem''), Theorem~2.4 and the remark after it.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction, 29 December 2026) --- solved: \textbf{yes}, the logarithmic factor is superfluous. There is an absolute constant $C$ such that $\varliminf_{a,b\to+\infty}e^{Cab}\bigl(\int_a^{+\infty}\Phi^2+\int_b^{+\infty}\Psi^2\bigr)=0$ implies $f\equiv0$ for all $f$, $\Phi$ and $\Psi$ as in Theorem~2.4. This follows from an inequality on the circle: if $f\in L^2(\mathbb T)$ has at most $n$ negative frequencies, then $|\hat f(-k)|\le\exp\bigl(C_A(n+\int_{\mathbb T}\log^+|f|)\bigr)$ for all $k\ge0$, where $C_A$ is absolute and does not depend on the position of the frequencies. The constant in the proof is very large; every admissible $C$ is at least $\pi^2$. The earlier partial results of this project (7 to 22 December 2026) are kept below as items (0)--(13). Paper with two proofs: draft of 29 December 2026, paper audit pending --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction, 29 December 2026) --- solved: \textbf{yes}, the logarithmic factor is superfluous. There is an absolute constant $C$ such that $\varliminf_{a,b\to+\infty}e^{Cab}\bigl(\int_a^{+\infty}\Phi^2+\int_b^{+\infty}\Psi^2\bigr)=0$ implies $f\equiv0$ for all $f$, $\Phi$ and $\Psi$ as in Theorem~2.4. This follows from an inequality on the circle: if $f\in L^2(\mathbb T)$ has at most $n$ negative frequencies, then $|\hat f(-k)|\le\exp\bigl(C_A(n+\int_{\mathbb T}\log^+|f|)\bigr)$ for all $k\ge0$, where $C_A$ is absolute and does not depend on the position of the frequencies. The constant in the proof is very large; every admissible $C$ is at least $\pi^2$. The earlier partial results of this project (7 to 22 December 2026) are kept below as items (0)--(13). Paper with two proofs: paper final, passed two independent paper audits --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -75,7 +75,7 @@ $\liminf_{a,b\to\infty}e^{Cab}(\alpha_f(a)+\beta_f(b))=0$. Consequently \cite[Th
 
 \smallskip
 So the logarithmic factor is superfluous. In particular, Theorem~2.4 holds with every positive constant in place of $97$, which contains the statement about
-$1+\varepsilon$ in the source. The proof gives a constant of the size $10^{25}$; no attempt was made to make it small. Every admissible constant is at least $\pi^2$
+$1+\varepsilon$ in the source. The proof below ($C_A\approx2\cdot10^{16}$) gives a constant of the size $10^{34}$, and the second proof of Theorem~A ($C_A\approx8\cdot10^{11}$) one of the size $10^{25}$; no attempt was made to make it small. Every admissible constant is at least $\pi^2$
 (see the remark after item (13)). As after \cite[Corollary~2.3]{N93} one obtains a statement of Morgan type: if $\Phi(x)=O(e^{-Bx^p})$,
 $\Psi(x)=O(e^{-B'x^{p'}})$, $\frac1p+\frac1{p'}=1$, and $B^{1/p}B'^{1/p'}$ is larger than an absolute constant, then $f\equiv0$.
 
@@ -116,7 +116,7 @@ By induction on $n$ this gives $\log|c_k|\le\frac1{c_2}\bigl(\int_{\mathbb T}\lo
 $e^{-t}f_1$ has at most $n-m$ negative frequencies, and its coefficients at $-k$, $k\le N'$, are at least $e^{-t}|c_k|$ in absolute value. For $k>N'$ we have
 $\log|c_k|\le t$, and $c_2t\le\int_{\mathbb T}\log^+|f|+2m$ by (A.1).
 
-\emph{The choice in the step.} Let $q$ be a large absolute constant, $N_i=q^{-i}\max K$, let $\theta_i$ be the maximum of $0$ and of the numbers $\log|c_k|$ with $k\in K$, $k>N_i$, and
+\emph{The choice in the step.} Let $q=3\cdot10^8$, $c_1=1/(4\cdot10^5q)$, $c_2=c_1/72$ and $C'=256$; so $64q^{-2}\le\frac18c_1$ and $8C'c_2\le1$. Let $N_i=q^{-i}\max K$, let $\theta_i$ be the maximum of $0$ and of the numbers $\log|c_k|$ with $k\in K$, $k>N_i$, and
 $d_i=\theta_{i+1}-\theta_i$. Choose $j$ such that $2^{-j}d_j$ is maximal, and let $N=N_j$, $N'=N_{j+3}$, $\theta=\theta_j$, $\theta'=\theta_{j+3}$, $D_0=d_j$ and
 $D=\theta'-\theta$. Then $\theta\le D_0\le D\le\theta'\le8D_0$. Let $g$ be $f$ without the terms with $k>N$, let $F$ be as above, and let $v\ge v'$ be the harmonic
 extensions of $(\log|f|-\theta)^+$ and $(\log|f|-\theta')^+$ to $\mathbb D$. Since $|g|\le|f|+me^\theta$ and $|F|\le|f|+me^{\theta'}$ on $\mathbb T$, Jensen's inequality
@@ -125,7 +125,7 @@ gives for $0<|z|<1$
 \log\frac{|g(z)|}{m+1}\le\theta+v(z)+N\log\frac1{|z|},\qquad\log\frac{|F(z)|}{m+1}\le\theta'+v'(z)+N'\log\frac1{|z|}. \tag{A.2}
 \]
 
-\emph{Main lemma.} There are absolute constants $c_1>0$ and $C'$ such that, if $D_0>C'm$, then $v\ge c_1D_0$ on more than three quarters of the circle $|z|=\rho=e^{-8qD/N}$.
+\emph{Main lemma.} If $D_0>C'm$, then $v\ge c_1D_0$ on more than three quarters of the circle $|z|=\rho=e^{-8qD/N}$.
 Suppose that $v(\rho e^{ix_0/N})<c_1D_0$ for all $e^{ix_0/N}$ in a set $E\subset\mathbb T$ with $|E|\ge\frac14$. Write $z=e^{i\zeta/N}$, $\zeta=x+iy$. Then
 $z^{-k}=e^{-i\kappa\zeta}$ with $\kappa=k/N$, and $|z|=\rho$ is the line $y=Y=8qD$. Let $y_0=\frac D{128}$. By Harnack's inequality $v\le\frac14D_0$ in the rectangle
 $|x-x_0|\le\frac92Y$, $\frac12y_0\le y\le\frac32Y$. The product $\mathcal Q$ of the operators $i\frac d{d\zeta}-\frac kN$ over all $k\in K$ with $N'<k\le N$ annihilates $g-F$. So
@@ -136,16 +136,16 @@ the operators are $\frac d{dy}-\frac kN$. We solve the differential equations fr
 $8q$, and the contribution of the values at $y=Y$, which are at most $e^{A_0+D}$, is multiplied by at most $e^{-D}$. So the terms of $g-F$ with $\frac kN>\frac1{2q}$, multiplied by the
 constants that come from the operators with $\frac kN\le\frac1{2q}$, have at $x_0+iy_0$ a sum of modulus at most $3(8q)^me^{A_0+D_0/100}$. This holds for all
 $e^{ix_0/N}\in E$. By Nazarov's form of Tur\'an's lemma for measurable sets \cite[Theorem~1.4]{N93} all coefficients of this trigonometric polynomial are at most $C^me^{A_0+D_0/100}$.
-But there is $k_0\in K$ with $\frac1q<\frac{k_0}N\le1$ and $|c_{k_0}|=e^{\theta+D_0}$, and the constant that belongs to it is at least $(2q)^{-m}$. Hence $D_0\le C''m+\frac25D_0$, which is
+But there is $k_0\in K$ with $\frac1q<\frac{k_0}N\le1$ and $|c_{k_0}|=e^{\theta+D_0}$, and the constant that belongs to it is at least $(2q)^{-m}$. Hence $D_0\le50m+\frac25D_0$, which is
 false if $D_0>C'm$.
 
 \emph{End of the proof.} If $D_0\le C'm$, or if $\int_{\mathbb T}(v-v')\ge\frac18c_1D_0$, we take $\rho=1$ and $t=\theta'\le8D_0$; then (A.1) follows from
-$(\log|F|-\theta')^+\le\log(m+1)+v'$ on $\mathbb T$. Otherwise $v'\ge\frac12c_1D_0$ on more than half of the circle $|z|=\rho$, by the lemma and Chebyshev's inequality for $v-v'$. We
+$(\log|F|-\theta')^+\le\log(m+1)+v'$ on $\mathbb T$ (in the first case $c_2t\le8C'c_2m\le m$). Otherwise $v'\ge\frac12c_1D_0$ on more than half of the circle $|z|=\rho$, by the lemma and Chebyshev's inequality for $v-v'$. We
 take this $\rho$ and $t=\theta'+\frac12c_1D_0\le9D_0$. As $N'\log\frac1\rho=8Dq^{-2}\le\frac18c_1D_0$, (A.2) gives
 \[
 \int_{\mathbb T}(\log|f_1|-t)^+\le m+\tfrac18c_1D_0+\int_{\mathbb T}\bigl(v'(\rho z)-\tfrac12c_1D_0\bigr)^+\le m+\tfrac18c_1D_0+\int_{\mathbb T}v'-\tfrac14c_1D_0 ,
 \]
-and this is (A.1) with $c_2=c_1/72$.
+and this is (A.1).
 
 \smallskip
 \emph{From the circle to the line.} Let $\|f\|_2=1$, $|E|\le a$, $\Sigma\subset\R_-$, $|\Sigma|\le b$ and
@@ -169,7 +169,7 @@ apply Theorem~A to $f/\|w\|_2$. (iii) Apply Theorem~A to $f$ without the terms w
 highest block are bounded by a comparison of the growth of neighbouring blocks on lines inside the disc, at typical points of these lines; the influence of the lower blocks is controlled by a geometric
 progression; and the losses in all steps are paid by a potential, which consists of the mean of the majorant of $\log|f|$ and of a weighted supremum of its typical values.
 
-\emph{Novelty and credit.} Theorems~A and~C and the consequences (i)--(iii) are new as far as we can tell (searches up to 29 December 2026). The passage from the line to the circle, Tur\'an's lemma
+\emph{Novelty and credit.} Theorems~A and~C and the consequences (i)--(iii) are new as far as we can tell (searches up to 29 December 2026). For functions $f$ with $N+1\ge2$ frequencies in all, wherever they lie, the coefficient $c_n$ at the $(n+1)$-st frequency, $0\le n\le N$, satisfies $|c_n|\le\binom Nn\exp\int_{\mathbb T}\log|f|$; this is due to Dobrowolski and Smyth \cite{DSm} (with $2^{N-1}$ in place of the binomial coefficients) and to Akhtari and Vaaler \cite{AkV}. In Theorem~A only the negative frequencies are counted. The passage from the line to the circle, Tur\'an's lemma
 for measurable sets and the idea to pay a constant factor for each low coefficient are due to Nazarov \cite{N93}. For low coefficients in one block next to $N$ see the item on Beauzamy and Enflo in
 Section~\ref{sec:prev}. For (iii) compare the theorem of Volberg on functions whose negative coefficients decrease fast in terms of the frequency \cite{VJ}.
 
@@ -724,7 +724,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 
 {\raggedright
 Audit records: \texttt{targets/semi-one-sided-7/AUDIT.md} for Theorems~A and~C and the consequences (i)--(iii), \texttt{targets/semi-one-sided/AUDIT.md} for (0)--(6), \texttt{targets/semi-one-sided-2/AUDIT.md} for (7), \texttt{targets/semi-one-sided-4/AUDIT.md} for (8), \texttt{targets/semi-one-sided-5/AUDIT.md} for (9), \texttt{targets/semi-one-sided-6/AUDIT.md} for (10), \texttt{targets/semi-one-sided-maximizers/AUDIT.md} for (11), \texttt{targets/laguerre-gaps/AUDIT.md} for (12) and (13).\\
-Papers: Curated by Paata Ivanisvili, \emph{The logarithm in Nazarov's semi-one-sided uniqueness theorem is superfluous} (\texttt{paper/semi-one-sided-sharp/main.pdf}; draft, paper audit pending). It contains Theorems~A and~C and the consequences (i)--(iii), with two proofs of Theorem~A. Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem} (\texttt{paper/semi-one-sided/main.pdf}, version~4, 32~pp.; paper final, passed two independent paper audits). It contains (0)--(8), and two extensions of (8): the uniqueness theorem in (c) holds for every set of positive measure, and for $k_j=\lfloor(3/2)^j\rfloor$ the inequality in (4) holds already when $|F|>\frac34$. Curated by Paata Ivanisvili, \emph{An extremal problem for functions without zeros and Nazarov's semi-one-sided uniqueness theorem} (\texttt{paper/semi-one-sided-extremal/main.pdf}, 14~pp.; paper final, passed two independent paper audits). It contains (9)--(11).\par}
+Papers: Curated by Paata Ivanisvili, \emph{The logarithm in Nazarov's semi-one-sided uniqueness theorem is superfluous} (\texttt{paper/semi-one-sided-sharp/main.pdf}, 23~pp.; paper final, passed two independent paper audits). It contains Theorems~A and~C and the consequences (i)--(iii), with two proofs of Theorem~A. Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem} (\texttt{paper/semi-one-sided/main.pdf}, version~4, 32~pp.; paper final, passed two independent paper audits). It contains (0)--(8), and two extensions of (8): the uniqueness theorem in (c) holds for every set of positive measure, and for $k_j=\lfloor(3/2)^j\rfloor$ the inequality in (4) holds already when $|F|>\frac34$. Curated by Paata Ivanisvili, \emph{An extremal problem for functions without zeros and Nazarov's semi-one-sided uniqueness theorem} (\texttt{paper/semi-one-sided-extremal/main.pdf}, 14~pp.; paper final, passed two independent paper audits). It contains (9)--(11).\par}
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
@@ -737,6 +737,8 @@ Papers: Curated by Paata Ivanisvili, \emph{The logarithm in Nazarov's semi-one-s
 \bibitem{BE} B.~Beauzamy, P.~Enflo, \emph{Estimations de produits de polyn\^omes}, J.\ Number Theory \textbf{21} (1985), no.~3, 390--412, DOI 10.1016/0022-314X(85)90062-9.
 \bibitem{Bea92} B.~Beauzamy, \emph{Estimates for $H^2$ functions with concentration at low degrees and applications to complex symbolic computation}, J.\ Reine Angew.\ Math.\ \textbf{433} (1992), 1--44, DOI 10.1515/crll.1992.433.1.
 \bibitem{Bea95} B.~Beauzamy, \emph{A generalized Jensen's inequality for bounded analytic functions}, Illinois J.\ Math.\ \textbf{39} (1995), no.~2, 196--203, DOI 10.1215/ijm/1255986543.
+\bibitem{DSm} E.~Dobrowolski, C.~Smyth, \emph{Mahler measures of polynomials that are sums of a bounded number of monomials}, Int.\ J.\ Number Theory \textbf{13} (2017), no.~6, 1603--1610, DOI 10.1142/S1793042117500907; arXiv:1606.04376.
+\bibitem{AkV} S.~Akhtari, J.~D.~Vaaler, \emph{Lower bounds for Mahler measure that depend on the number of monomials}, Int.\ J.\ Number Theory \textbf{15} (2019), no.~7, 1425--1436, DOI 10.1142/S1793042119500805; arXiv:1810.12413.
 \bibitem{Nak} T.~Nakazi, \emph{Two problems in prediction theory}, Studia Math.\ \textbf{78} (1984), no.~1, 7--14, DOI 10.4064/sm-78-1-7-14.
 \bibitem{Hv} V.~P.~Havin, \emph{On the uncertainty principle in harmonic analysis}, in: Twentieth Century Harmonic Analysis---A Celebration, NATO Sci.\ Ser.\ II Math.\ Phys.\ Chem.\ \textbf{33}, Kluwer, Dordrecht, 2001, 3--29, DOI 10.1007/978-94-010-0662-0\_1.
 \bibitem{DSS} R.~G.~Douglas, H.~S.~Shapiro, A.~L.~Shields, \emph{Cyclic vectors and invariant subspaces for the backward shift operator}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{20} (1970), no.~1, 37--76, DOI 10.5802/aif.338.
