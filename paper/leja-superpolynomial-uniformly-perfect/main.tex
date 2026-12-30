@@ -69,7 +69,7 @@ L_{k,n}(z)=\frac{w_n(z)}{(z-x_k)\,w_n'(x_k)}\quad(0\le k<n),\qquad\Lambda_n=\max
 \]
 $\Lambda_n$ is the norm of the interpolation operator $f\mapsto\sum_{k<n}f(x_k)L_{k,n}$ on $C(K)$.
 
-A compact set $K$ with more than one point is \emph{uniformly perfect with constant} $\kappa\in(0,1)$ if for all $z\in K$ and $0<r\le\diam K$ there is a point $z'\in K$ with $\kappa r\le\abs{z-z'}\le r$. It is \emph{uniformly perfect} if this holds for some $\kappa>0$.
+A compact set $K$ with more than one point is \emph{uniformly perfect with constant} $\kappa\in(0,1)$ if for all $z\in K$ and $0<r\le\diam K$ there is a point $z'\in K$ with $\kappa r\le\abs{z-z'}\le r$. It is \emph{uniformly perfect} if this holds for some $\kappa>0$; see Pommerenke \cite{Pom}.
 
 Let $K\subset\R$. Andrievskii and Nazarov \cite{AN} proved that for every Leja sequence of $K$ the growth of $\Lambda_n$ is subexponential if $K$ is regular, that is, if the Green function of its complement is continuous, and that it is at most polynomial if $K$ is uniformly perfect. Their main tool is a Key Lemma on products of distances between points of the line. They write \cite[Section~2]{AN}:
 \begin{quote}
@@ -86,7 +86,7 @@ There is a uniformly perfect compact set $K\subset\C$ with the following propert
 \end{equation}
 \end{theorem}
 
-So $\Lambda_n$ is not bounded by any power of $n$. The set $K$ does not depend on $A$, and the statement holds for every starting point $x_0$ and for every choice of the maximum points in \eqref{leja}. The second inequality follows from the first one: if $x_n$ is the next Leja point, then $\abs{L_{k,n}(x_n)}=\norm{w_n}/(\abs{x_n-x_k}\abs{w_n'(x_k)})$.
+So $\Lambda_n$ is not bounded by any power of $n$. The set $K$ does not depend on $A$, and the statement holds for every starting point $x_0$ and for every choice of the maximum points in \eqref{leja}. Our set $K$ is totally disconnected, see Remark~\ref{r:cantor}. The second inequality follows from the first one: if $x_n$ is the next Leja point, then $\abs{L_{k,n}(x_n)}=\norm{w_n}/(\abs{x_n-x_k}\abs{w_n'(x_k)})$.
 
 Theorem~\ref{t:main} is a consequence of a statement on finite unions of arcs, which contains the main part of the proof.
 
@@ -129,7 +129,7 @@ This is close to $0$ if $\abs z$ is much smaller than $\abs c$, and it is negati
 
 \emph{The outward wave.} Consider $M$ concentric layers with the numbers $\lambda=0,\dots,M-1$ and the radii $r_\lambda=X^{\lambda-M}$, where $X>1$. Each layer consists of $p$ points, the \emph{sites}. Suppose that at some time the potential at the sites is arranged as follows: if all sites in the layers $0,\dots,\lambda-1$ get one more point, then the potential at the sites of layer $\lambda$ falls, by \eqref{change}, to the value $-2\lambda$ relative to the centre. If this can be done such that no site is visited too early, then from this time on the greedy rule visits the sites in the order of the layers, from the inside to the outside, and at the end the centre lies about $2M$ above the level. This means that $\abs{w_n'}$ at the points near the centre is about $e^{-2M}\norm{w_n}$. The sites of a later layer have to stay above the level while the sites of layer $\lambda$ get their new points one after the other, in an order that we do not control. This is the content of Lemma~\ref{l:gain}: if $S$ is an arbitrary part of a layer that has been visited, then the rest of the layer still pushes all later layers down by an amount $\Delta$ that is larger than $2$, relative to the lowest site of the rest. It suffices that $X=1+B/p$ with a constant $B=B(\Delta)$.
 
-\emph{The corridor.} A potential with prescribed values at the sites is produced by a large number of points, which are placed before. There must be such points at every site, also in the centre. Their distribution is close to the equilibrium measure, so their total number is about $1/\omega$, where $\omega$ is the harmonic measure of the centre from $\infty$. If the layers were complete circles, $\omega$ would be about $e^{-cM}$ with a constant $c$ that depends on $\Delta$, and then $\log n$ and the height $2M$ of the centre would be of the same order. But a layer may have a gap of the relative width $p^{-1/2}$ without destroying the wave. We put the gaps of all layers in the same direction. Then a Brownian motion can use this corridor on its way to the centre. The corridor has the width $p^{-1/2}$ and, in logarithmic scale, the length $M\log X\approx BM/p$. So $\omega$ is about $\exp(-CBM/\sqrt p)$, and for large $p$ this is much larger than $e^{-M}$.
+\emph{The corridor.} A potential with prescribed values at the sites is produced by a large number of points, which are placed before. There must be such points at every site, also in the centre. Their distribution is close to the equilibrium measure, so their total number is about $1/\omega$, where $\omega$ is the harmonic measure of the centre from $\infty$. If the layers were complete circles, then a Brownian motion would be stopped in each layer with a probability that is bounded from below. So $\omega$ would be at most $e^{-cM}$ with a constant $c>0$ that depends on $\Delta$, and $\log n$ would be at least of the order of the height $2M$ of the centre. But a layer may have a gap of the relative width $p^{-1/2}$ without destroying the wave. We put the gaps of all layers in the same direction. Then a Brownian motion can use this corridor on its way to the centre. The corridor has the width $p^{-1/2}$ and, in logarithmic scale, the length $M\log X\approx BM/p$. So $\omega$ is about $\exp(-CBM/\sqrt p)$, and for large $p$ this is much larger than $e^{-M}$.
 
 \begin{figure}[t]
 \centering
@@ -169,7 +169,7 @@ This is close to $0$ if $\abs z$ is much smaller than $\abs c$, and it is negati
 \caption{(a)~The layers of sites with the common gap (corridor), here for $p=16$. The radii grow by the factor $X$ from layer to layer. A Brownian motion can reach the centre through the corridor (dashed). The second points are placed from the inside to the outside. (b)~Enlargement of one site $c$: the main cluster $I_c$ and the other clusters of its tree. (c)~Enlargement of one cluster: the leaves are short radial arcs that are placed at equal distances, up to a small distortion, on a curve that is close to a circle.}\label{f:layers}
 \end{figure}
 
-\emph{The set.} The set $K$ in Theorem~\ref{t:finite} consists of about $1/\omega$ short arcs, the \emph{leaves}. They are arranged in \emph{clusters}: there are several clusters near every site and one in the centre (Figure~\ref{f:layers}). In a first phase each leaf gets one point. After this phase the potential at the leaves has the values that are needed for the wave. Such a set can be written down explicitly. The leaves are placed at the zeros of a polynomial $w=Q-\sum_IL_I$. Here the zeros of $Q$ lie inside the clusters and are distributed like the equilibrium measure, and the polynomials $L_I$ prescribe the value of the potential at each cluster $I$ (Section~\ref{s:set}). The greedy rule may place the point of a leaf anywhere in this leaf; the set is constructed such that this changes the potential at the other leaves only by a bounded amount.
+\emph{The set.} The set $K$ in Theorem~\ref{t:finite} consists of about $1/\omega$ short arcs, the \emph{leaves}. They are arranged in \emph{clusters}: there are several clusters near every site and one in the centre (Figure~\ref{f:layers}). In a first phase each leaf gets one point. After this phase the potential at the leaves has the values that are needed for the wave. Such a set can be written down explicitly. The leaves are placed at the zeros of a polynomial $w=Q-\sum_IL_I$. Here the zeros of $Q$ lie inside the clusters and are distributed like the equilibrium measure, and the polynomials $L_I$ prescribe the value of the potential at each cluster $I$ (Section~\ref{s:set}). These values can be prescribed independently of each other: a cluster has at least $M^4$ leaves, and a change of its value by $CM^2$ only multiplies the radius of the curve on which its leaves lie by a factor $1+O(M^{-2})$. The greedy rule may place the point of a leaf anywhere in this leaf; the set is constructed such that this changes the potential at the other leaves only by a bounded amount.
 
 \emph{Why the greedy rule follows this plan.} The rule could place a second point in a leaf before the first phase is complete. To exclude this we consider the potential $u$ of the leaves that have not been visited yet. This is an unknown function, but it is superharmonic, and it is harmonic away from these leaves. When a second point is placed in a leaf, the greedy rule gives one-sided bounds for $u$ at all leaves. With Harnack's inequality and the maximum principle we conclude that all leaves have been visited in a large number of layers around the present one, and that $u$ is almost constant there. Therefore the second point lies where the prescribed potential is lowest, and this is a site as in the plan (Proposition~\ref{p:order}). For this argument the number $M$ of layers has to be large compared with all other parameters.
 
@@ -931,7 +931,7 @@ with a large constant $C_2$ that does not depend on $M$. We show that $\bar v_M\
 \begin{equation}\label{rec}
 \bar v_\mu\le\max\bigl(b_\mu,\ (1-c)\,\bar v_{\mu+1}+c\,b_{\mu+1}+1\bigr)\qquad(\lambda-1\le\mu<M) .
 \end{equation}
-The function $v$ is harmonic in the interior of $\cG$, and $v\to-\infty$ at $\infty$. So the maximum $\bar v_\mu$ is attained at a point $z_2$ that lies on a circle $\partial D(x_i,\delta_I)$ with $i\in\sigma\cap I$ and $\lambda(I)\le\mu$, or on the circle $\abs z=\rh_\mu$; the second case is possible only for $\mu<M$.
+The set $\cG$ is closed, $v$ is continuous on $\cG$ and harmonic in its interior, and $v\to-\infty$ at $\infty$, because $\sigma\ne\emptyset$. So the maximum $\bar v_\mu$ exists and is finite, also for $\mu=M$, and it is attained at a point $z_2$ that lies on a circle $\partial D(x_i,\delta_I)$ with $i\in\sigma\cap I$ and $\lambda(I)\le\mu$, or on the circle $\abs z=\rh_\mu$; the second case is possible only for $\mu<M$.
 
 \emph{First case:} $z_2\in\partial D(x_i,\delta_I)$ with $i\in\sigma\cap I$. By \eqref{v1}, $\lambda(I)\ge\lambda-1$ and $I\ne I_c$ for $c\in\cV$. Let $k=\lambda(I)-\lambda$. We apply \eqref{loc} at $z_2$. If the maximum in \eqref{loc} is $C_a$, then \eqref{osc1} and \eqref{ellc} give $\bar v_\mu\le\ell_I^*(z_2)+C_a\le y+\Upsilon_I+\tau_I+C(1+k^+)\le b_\mu$. Otherwise there is a point $z_3\in\partial D(c_I,\frac12R_I)$ with $v(z_3)-\ell_I^*(z_3)\ge v(z_2)-\ell_I^*(z_2)$, and \eqref{osc1} gives $v(z_3)\ge\bar v_\mu-C(1+k^+)$. We have $D(c_I,R_I)\subset\{\abs z<\rh_\mu\}$. So we may use \eqref{infl} with $H=\bar v_\mu$ at the point $z_3$:
 \[
@@ -952,7 +952,7 @@ where $c$ depends on $A_1$ and $c_a$, but not on $M$ and $\mu$. This is \eqref{r
 For \eqref{gr1} let $\beta=y+\tau_*$ and $\mu_0=\lambda-1$. By \eqref{upsup} and \eqref{tau} we can take $q(\mu)=C(2+\mu-\lambda)^2$. The sum in \eqref{iter} is at most $C(2+\mu-\lambda)^2$, because $3+\mu-\lambda+j\le(2+\mu-\lambda)(2+j)$. For \eqref{gr2} let $\beta=y+\Upsilon_{I^*}+\tau_{I^*}$ and $\mu_0=\lambda(I^*)$. By \eqref{upscomp} and \eqref{tau} we can take $q(\mu)=C(1+k^*)(1+\mu-\lambda(I^*))^2$, and for $\mu\le\lambda(I^*)+1$ the sum is at most $C(1+k^*)$.
 
 \subsection{Step 4: the return is not far outside}
-We claim that there is a constant $k_0$, which depends on $p$, $G$, $\Iout$ and the constants chosen before, but not on $M$, $\lambda$ and the sequence, with
+We claim that there is a constant $k_0$, which depends on $p$, $G$, $\Iout$ and on $\varepsilon_0,\theta,\Delta,B$, but not on $M$, $\lambda$ and the sequence, with
 \begin{equation}\label{k0}
 k^*=\lambda(I^*)-\lambda<k_0 .
 \end{equation}
@@ -981,7 +981,7 @@ where $c$ depends only on $A_1$ and $c_a$, and not on $k^*$ and $M$.
 We compare this with the value of $h$ at $z_b$. By \eqref{gr2} and \eqref{zb2}, $h(z_b)=\bar v_\mu-v(z_b)\le C(1+k^*)$. On the other hand, $H\ge v(z_b)$ and \eqref{zb3} give $E\ge\frac a2k^{*2}-C(1+k^*)$. So \eqref{far} gives $h(z_b)\ge c\,k^{*2}-C(1+k^*)$. Both together show that $k^*$ is bounded.
 
 \subsection{Step 5: exhaustion}
-We claim: for every integer $k_1\ge k_0+1$ there is a number $M_1(k_1)$, which depends also on $p$, $G$, $\Iout$ and the constants chosen before, such that for $M\ge M_1(k_1)$ all leaves of all clusters $I$ with $\lambda(I)\le\lambda+k_1$ have been visited before the time $t$.
+We claim: for every integer $k_1\ge k_0+1$ there is a number $M_1(k_1)$, which depends also on $p$, $G$, $\Iout$ and on $\varepsilon_0,\theta,\Delta,B$, but not on $\lambda$ and the sequence, such that for $M\ge M_1(k_1)$ all leaves of all clusters $I$ with $\lambda(I)\le\lambda+k_1$ have been visited before the time $t$.
 
 Suppose that this is false. Then by \eqref{v1} there is an unvisited leaf $i\in\sigma\cap I_1$ with $\lambda-1\le\lambda(I_1)\le\lambda+k_1$. In this step $C(k_1)$ and $c(k_1)>0$ denote constants that may also depend on $k_1$. Let
 \[
@@ -1013,7 +1013,7 @@ also if $I^*$ lies far inside. Hence $h(z_b)\le C(3+k_1)^2+C$. For large $M$ thi
 \subsection{Step 6: the place of the return}
 Here the constants $C_a$ do not depend on $\theta$ again; they are those of \eqref{v3}, \eqref{v4}, \eqref{osc2} and \eqref{tau}.
 
-\emph{Choice of $k_1$.} Let $k_1\ge k_0+1$ and $M\ge M_1(k_1)$. We show that for a suitable $k_1$, which does not depend on $M$ and $\lambda$,
+\emph{Choice of $k_1$.} Let $k_1\ge k_0+1$ and $M\ge M_1(k_1)$. We show that for a suitable $k_1$, which depends on the same constants as $k_0$ and not on $M$ and $\lambda$,
 \begin{equation}\label{flat}
 \abs{v(z)-v(z')}\le1\qquad\text{if }\abs z,\abs{z'}\le\rh_{\lambda+k_0},
 \end{equation}
@@ -1049,7 +1049,7 @@ N\le\exp\Bigl(C_1\frac M{\sqrt p}+5\log M\Bigr) .
 \end{equation}
 \end{lemma}
 \begin{proof}
-Note that $\varepsilon_0$, $\theta$, $\Delta$ and $B$ are absolute constants now. The region $W=\{\abs{\arg z}<\frac\alpha2,\ \frac12r_0<\abs z<1.95\}$ contains no point of $\cD$. Indeed, the sites $c$ satisfy $\alpha<\arg c<2\pi-\alpha$. The clusters in the tree of $c\in\cL_\lambda$ lie in $D(c,\frac{r_\lambda}{50p})$, so the arguments of their points differ from $\arg c$ by at most $\frac1{25p}<\frac\alpha2=p^{-1/2}$. The central cluster lies in $\abs z\le\varepsilon_0r_0$ and the outer clusters lie in $\abs z>1.95$.
+Note that $\varepsilon_0$, $\theta$, $\Delta$ and $B$ are absolute constants now. The region $W=\{\abs{\arg z}<\frac\alpha2,\ \frac12r_0<\abs z<1.95\}$ contains no point of $\cD$. Indeed, the sites $c$ satisfy $\alpha<\arg c<2\pi-\alpha$. The clusters in the tree of $c\in\cL_\lambda$ lie in $D(c,\frac{r_\lambda}{50p})$, so the arguments of their points differ from $\arg c$ by at most $\frac1{25p}<\frac\alpha2=p^{-1/2}$. The central cluster lies in $\abs z\le\varepsilon_0r_0$. The outer clusters lie in $\abs z\ge1.99$, because $\abs{c_I}\ge2$ and $s_I\le\frac{\varepsilon_0}{100p}$; this is why $W$ ends at $\abs z=1.95$ and not at $\abs z=2$.
 
 \emph{From $\infty$ into the corridor.} All clusters except the outer ones lie in $\abs z\le1$. The probability that a Brownian motion from $\infty$ hits the arc $\{1.9\,e^{i\varphi}:\abs\varphi\le\frac\alpha4\}$ before it hits $\cD$ is at least the probability that it does so before it hits $\Dc(0,1)$ or an outer cluster. This is a positive number that does not depend on $M$. So it is at least $C^{-1}$.
 
@@ -1125,7 +1125,12 @@ Let $K'$ be a finite union of pairwise disjoint arcs that is uniformly perfect w
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\emph{The set $K''$.} Let $x'$ be a point of $K'$ that is not an end point of one of the arcs. We may assume $x'=0$. If $\eta$ is small, depending on $K'$, then for every $z\in K'$ the set $K'\cap\Dc(z,5\eta)$ is a part of one arc of $K'$; this part is connected, its tangent direction changes by less than $\frac1{100}$, and at least one of its two ends lies on the circle $\abs{z'-z}=5\eta$. For $z=0$ both ends lie on this circle. Let
+\emph{The set $K''$.} Let $x'$ be a point of $K'$ that is not an end point of one of the arcs. We may assume $x'=0$. We assume that $\eta\in(0,1)$ is so small that the following two conditions hold.
+\begin{enumerate}[label=\textup{(E\arabic*)},leftmargin=*]
+\item For every $z\in K'$ the set $K'\cap\Dc(z,5\eta)$ is a connected part of one arc of $K'$. The tangent direction changes by less than $\frac1{100}$ on this part, and at least one of its two ends lies on the circle $\abs{z'-z}=5\eta$.
+\item For $z=0$ both ends lie on this circle. So $K'\cap\Dc(0,5\eta)$ is an almost straight arc through $0$, and all other points of $K'$ have a distance larger than $5\eta$ from $0$.
+\end{enumerate}
+Both conditions hold for all small $\eta$, because $K'$ consists of finitely many disjoint compact smooth arcs without double points. By (E1) different arcs of $K'$ have a distance larger than $5\eta$. Let
 \[
 \rho=\frac{\kappa'\eta^2}{100} .
 \]
@@ -1149,7 +1154,7 @@ This is a finite union of pairwise disjoint arcs. The number $M$ will be chosen 
 \[
 \min_{k<n}\abs{w_n'(x_k)}\le\rho^{-1}e^{-M}\norm{w_n},\qquad A\log n\le\frac{AC_1}{\sqrt p}M+6A\log M\le\frac M4+6A\log M .
 \]
-The numbers $\rho$ and $A$ are fixed. So for large $M$ we have $\rho^{-1}e^{-M}\le n^{-A}$, and $n\ge N\ge M^4\ge A$. We fix such a number $M$.
+The numbers $\rho$ and $A$ are fixed. We choose $M$ so large that $\frac34M\ge\log\frac1\rho+6A\log M$ and $M^4\ge A$, in addition to the conditions of Proposition~\ref{p:depth}. Then $\rho^{-1}e^{-M}\le n^{-A}$ and $n\ge N\ge M^4\ge A$.
 
 (c) Let $z\in K''$ and $0<r\le\diam K''$.
 
@@ -1163,10 +1168,10 @@ because $16\rho\le\kappa'\eta^2\le\eta\kappa'r$.
 
 Let $\abs z<1$. The points (i)--(v) in the proof of Lemma~\ref{l:up} lead to distances that are bounded from below by $C_a^{-1}$. The part of $\rho^{-1}K'$ in $\Dc(0,5\eta/\rho)$ is an almost straight arc through $0$ with both ends on the circle. So for every $s\in[3,4\eta/\rho]$ it contains a point $z'$ with $\abs{z'}=s$. There is a point of $\cN$ at a distance smaller than $\delta$ from $z'$, and there are leaves at a distance of at most $\delta$ from this point. We take $s=3,6,12,\dots$ as long as $s\le4\eta/\rho$.
 
-Let $z$ belong to a cluster in the tree of $b\in\cN$. The points (i)--(iii) in the proof of Lemma~\ref{l:up}, with $\delta$ and $G'$ in place of $d(c)$ and $G$, lead to a distance of at least $\delta/100$. Then we follow $\rho^{-1}K'$ from $b$ up to the distance $\frac32\eta/\rho$, and we take leaves close to the points $z'$ on this way with $\abs{z'-b}=3\delta,6\delta,12\delta,\dots$. As before there are such leaves at a distance of at most $2\delta$ from $z'$, provided that $\abs{z'}\ge\frac52$. We have to choose the direction such that this is true.
+Let $z$ belong to a cluster in the tree of $b\in\cN$. The points (i)--(iii) in the proof of Lemma~\ref{l:up}, with $\delta$ and $G'$ in place of $d(c)$ and $G$, lead to a distance of at least $\delta/100$. Then we follow $\rho^{-1}K'$ from $b$ up to the distance $\frac32\eta/\rho$, and we take leaves close to the points $z'$ on this way with $\abs{z'-b}=3\delta,6\delta,12\delta,\dots$. As before there are such leaves at a distance of at most $2\delta$ from $z'$, provided that $\abs{z'}\ge\frac52$. We have to choose the direction such that this is true, that is, such that we do not come to the hole $\abs{z'}<\frac52$ of $\cN$.
 \begin{itemize}[leftmargin=*]
 \item If $\abs b>2\eta/\rho$, then every direction in which the arc is long enough can be used, because $\abs{z'}\ge\abs b-\frac32\eta/\rho\ge\frac12\eta/\rho\ge\frac52$.
-\item If $\abs b\le2\eta/\rho$, then $b$ lies in the almost straight arc $\rho^{-1}K'\cap\Dc(0,5\eta/\rho)$. We move away from $0$ on this arc. Then $\abs{z'}$ increases, so $\abs{z'}\ge\abs b\ge\frac52$. The end of the arc has the distance $5\eta/\rho$ from $0$, and therefore a distance of at least $3\eta/\rho$ from $b$.
+\item If $\abs b\le2\eta/\rho$, then $b$ lies in the almost straight arc $\rho^{-1}K'\cap\Dc(0,5\eta/\rho)$ by (E2). (Without (E2) $b$ could be a point of another part of $K'$ that is close to the hole.) We move away from $0$ on this arc. Then $\abs{z'}$ increases, so $\abs{z'}\ge\abs b\ge\frac52$. The end of the arc has the distance $5\eta/\rho$ from $0$, and therefore a distance of at least $3\eta/\rho$ from $b$.
 \end{itemize}
 This proves (c).
 \end{proof}
@@ -1199,7 +1204,7 @@ Let $A>0$. For $j\ge A+1$ and $n_j\ge2$ the right side is at most $n_j^{-A}\norm
 \end{proof}
 
 \begin{remark}\label{r:cantor}
-(a) The constant $\kappa$ in this proof is bounded from below by an absolute constant, since $\eta_i\le2^{-i-1}$. (b) The set $K$ is a Cantor set. It has no isolated points. By the choice of $\eta$ in the proof of Lemma~\ref{l:onestep}, the $2\eta_{j+1}$-neighbourhoods of the arcs of $K^{(j)}$ are pairwise disjoint, and $K$ lies in their union. The diameters of these arcs are at most $\eta_j$ for $j\ge1$. So every connected component of $K$ is a point. (c) In the construction we can start with any finite union $K^{(0)}$ of disjoint arcs. So the sets with the property of Theorem~\ref{t:main} can be found arbitrarily close to $K^{(0)}$ in the Hausdorff metric.
+(a) The constant $\kappa$ in this proof is bounded from below by an absolute constant, since $\eta_i\le2^{-i-1}$. (b) The set $K$ is a Cantor set. It has no isolated points. By the choice of $\eta$ in the proof of Lemma~\ref{l:onestep}, the $2\eta_{j+1}$-neighbourhoods of the arcs of $K^{(j)}$ are pairwise disjoint, and $K$ lies in their union. The diameters of these arcs are at most $\eta_j$ for $j\ge1$. So every connected component of $K$ is a point. (c) Every finite union $K^{(0)}$ of pairwise disjoint arcs is uniformly perfect. So in the construction we can start with such a set in place of $[0,1]$, and we can take $\eta_1$ as small as we like. Hence there are sets with the property of Theorem~\ref{t:main} arbitrarily close to $K^{(0)}$ in the Hausdorff metric.
 \end{remark}
 
 \section{A numerical illustration}\label{s:num}
@@ -1233,15 +1238,12 @@ In these models $p$ is so small that the depth of the centre is still smaller th
 \section{Remarks and open questions}\label{s:open}
 
 \subsection{Where the gap is used}
-Lemma~\ref{l:gain} needs $p\alpha^2\le4$. If $\alpha$ is much larger, then the factor $b^{p-1}$ in \eqref{low} is small and destroys the gain. If $\alpha$ is smaller, then the corridor is narrower than necessary. With complete circles of sites instead of arcs the proof would give sets with $\log n\le CM$ and a depth of at least $M$, that is, an exponent that is bounded in terms of the constant of uniform perfectness. So it is the common gap that makes the exponents unbounded.
-
-\subsection{An explicit rate for a larger class of sets}\label{ss:rate}
-The construction gives no explicit rate in Theorem~\ref{t:main}, because the numbers $M_1(k_1)$ and $n_j$ are not estimated. For the larger class of compact sets with a H\"older continuous Green function there is a different mechanism with an explicit rate. We mention it without proof. Our proof has not been checked independently yet, and nothing in this paper depends on it. There are a compact set $K$, the union of the closed unit disc and of countably many closed discs that accumulate only at the point $1$, with a H\"older continuous Green function, and a Leja sequence of $K$ with $\Lambda_n\ge\frac13\exp\bigl(c(\log n/\log\log n)^{3/2}\bigr)$ for infinitely many $n$. There the rings of sites need no gap. The discs of $K$ are extremely small compared with their mutual distances, so that a point in one of them raises the potential there above the level for the rest of the process. For the same reason these sets are not uniformly perfect.
+Lemma~\ref{l:gain} needs $p\alpha^2\le4$. If $\alpha$ is much larger, then the factor $b^{p-1}$ in \eqref{low} is small and destroys the gain. If $\alpha$ is much smaller, then the lemma is still true, but the corridor is narrower than necessary, and the estimate in Lemma~\ref{l:hm} becomes worse. For complete circles of sites there is no corridor, and the proof of Lemma~\ref{l:hm} does not work, see Section~\ref{ss:mech}. So the proof uses the common gap of the layers in an essential way.
 
 \subsection{What stays open}\label{ss:open}
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
 \item \emph{Connected sets.} Is $\Lambda_n$ bounded by a power of $n$ for the Leja sequences of every continuum $K\subset\C$? This is known if the outer boundary is contained in a finite plane graph with smooth edges and without cusps, and for finite unions of disjoint $C^{1,\alpha}$ curves and arcs \cite{PG}. It is open for quasicircles, for Lipschitz graphs and for curves with a cusp. Our construction does not apply to connected sets. It uses that a visited leaf lies higher than the neighbouring free places by the amount $\log\frac1\theta$, see \eqref{v4}, and that nothing of $K$ lies between two neighbouring leaves. In a connected set there are always points of $K$ at the distance of neighbouring points $x_i$, where the potential is lower.
-\item \emph{The largest possible growth.} For every uniformly perfect $K$ we have $\Lambda_n\le\exp(C\log^4n)$ \cite{PS}. By Theorem~\ref{t:main} this cannot be replaced by a power of $n$. What is the largest possible growth between these bounds? Is there a uniformly perfect set and $\varepsilon>0$ with $\Lambda_n\ge\exp((\log n)^{1+\varepsilon})$ for infinitely many $n$? Theorem~\ref{t:main} gives no rate, and it gives a lower bound only for infinitely many $n$. Is there a uniformly perfect set with $\Lambda_n\ge n^A$ for every $A$ and all $n\ge n_0(A)$?
+\item \emph{The largest possible growth.} For every uniformly perfect $K$ we have $\Lambda_n\le\exp(C\log^4n)$ \cite{PS}. By Theorem~\ref{t:main} this cannot be replaced by a power of $n$. What is the largest possible growth between these bounds? Is there a uniformly perfect set and $\varepsilon>0$ with $\Lambda_n\ge\exp((\log n)^{1+\varepsilon})$ for infinitely many $n$? Theorem~\ref{t:main} gives no rate, because the numbers $M_1(k_1)$ and $n_j$ are not estimated, and it gives a lower bound only for infinitely many $n$. Is there a uniformly perfect set with $\Lambda_n\ge n^A$ for every $A$ and all $n\ge n_0(A)$?
 \item \emph{A geometric condition.} Which uniformly perfect sets have polynomial growth? Uniformly disconnected sets have it \cite{PG}, and the set of Theorem~\ref{t:main} does not. Is there a geometric condition on $K$ that is equivalent to polynomial growth of $\Lambda_n$?
 \end{enumerate}
 
@@ -1263,6 +1265,8 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem{PG} Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on plane graphs, smooth curves and Cantor sets}, preprint, 2026.
 
 \bibitem{Ou} M. Ouna\"ies, \emph{A sharp bound on the Lebesgue constant for Leja points in the unit disk}, J. Approx. Theory \textbf{213} (2017), 70--77; arXiv:1607.02006.
+
+\bibitem{Pom} Ch. Pommerenke, \emph{Uniformly perfect sets and the Poincar\'e metric}, Arch. Math. (Basel) \textbf{32} (1979), 192--199.
 
 \bibitem{Po} C. Pouchol, \emph{Lebesgue constants of Leja sequences: a universal lower bound and improved upper bounds on the real line}, arXiv:2607.01836v2 (2026).
 
