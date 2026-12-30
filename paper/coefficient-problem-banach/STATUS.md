@@ -2,15 +2,43 @@ Curated by Paata Ivanisvili
 
 # STATUS: "The coefficient problem in general Banach spaces", version 2.1
 
-Status: DRAFT, paper audit pending (only for the new parts of version 2.1; version 2 below is final and its statements and proofs are unchanged)
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-Version 2.1, 29 December 2026, 15:34 PT. 18 pages, 19 references. `main.tex` md5 7f41cdc2e9fc33ce1a128a9c475eb02e; `main.pdf` md5 142fd076a9783e4d03cbe8f151b47ca8 (changes with every build). Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, warnings, undefined references, overfull or underfull boxes.
+Version 2.1, 29 December 2026, 18:08 PT. Problems N141 and N142; both stay open, and the paper says so.
+
+| | |
+|---|---|
+| Pages | 18, 19 references; abstract 1918 characters |
+| `main.tex` | md5 `28540406e268d4ff6724973d741b92bb` (audited draft of version 2.1: `7f41cdc2e9fc33ce1a128a9c475eb02e`) |
+| `main.pdf` | md5 `2c978fd464546196fa73e93ade7869c9` (changes with every build) |
+| Audit 1 of version 2.1 | `AUDIT_paper_1_v2_1.md`, md5 `b716052ba67fa08683e94fa7db6cf032`: ACCEPT WITH FIXES (0 fatal, 0 major, 0 minor, 5 cosmetic) |
+| Audit 2 of version 2.1 | `AUDIT_paper_2_v2_1.md`, md5 `98a10e05a7dcec1135ed56bd6b676477`: ACCEPT WITH FIXES (0 fatal, 0 major, 1 minor, 4 cosmetic) |
+| Changes | `REVISIONS.md`, "Version 2.1, final version"; `code_audit1_v2_1/merged_fixes.diff` |
+
+The audits of version 2.1 concern Section 8, the abstract and the new sentences of the introduction. The other parts passed two paper audits in version 2 (`AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2.md`). There are no programs for version 2.1: the proof of Proposition 8.1 was checked by hand by both auditors.
+
+Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, warnings, undefined references, overfull or underfull boxes.
+
+## Fixes of the two paper audits
+
+| Item | Place | What was done |
+|---|---|---|
+| Audit 2 no. 1 (minor) | paragraph after Corollary 5 | the hypotheses are written out; the condition on (a_j) of Corollary 5 is not needed |
+| Audit 1 no. 4 (cosmetic) | abstract | "up to powers of logarithms" |
+| Audit 1 no. 5 = audit 2 no. 5 (cosmetic) | before the proof of Proposition 8.1 | one sentence on a_j = 0 and on finite families |
+| Audit 2 no. 3 (cosmetic) | before Remark 8.2 | "has a consequence for the weak* topology" |
+| Audit 2 no. 4 (cosmetic, credit) | before Remark 8.2 | what Kadets' argument gives in a real Hilbert space; the merger checked the source |
+| Audit 1 no. 2 = audit 2 no. 2 (cosmetic) | Remark 8.2(a), beginning | text of audit 2 |
+| Audit 1 no. 1 (cosmetic) | Remark 8.2(a), end | the norms of the x_j are at least 1/C₀ |
+| Audit 1 no. 3 (cosmetic) | Remark 8.2(b) | shorter verification |
+
+All fixes of both reports are applied. No number of a statement or equation changed. Merged by paper auditor 1; every changed place was read again in the compiled PDF.
+
+## Record of the draft of version 2.1 (15:34 PT, 29 December 2026)
 
 **New in version 2.1 (problem N142).** Section 8 with Proposition 8.1: if all finite subfamilies can be solved with one constant C₀, then for all a_j > 0 with Σa_j² < ∞ and all ε ∈ (0,1) there are two elements F, F′ of X with ‖F‖ ≤ (1+ε)C₀|a|+ε, ‖F′‖ ≤ ε and max(|x_j(F)|,|x_j(F′)|) ≥ a_j for all j. Remark 8.2. One sentence each in the abstract, after Corollary 5, in Sections 1.4 and 1.6; one new reference (Kadets). The abstract was shortened at several places so that it stays below 1920 characters (1911). All numbers of version 2 are unchanged, except that the references from [12] on are shifted by one. List of changes: `REVISIONS.md`.
 
 **Sources** (folder `targets/sidon-spectra-uniform/`): `constructor_A.md`, Part C (md5 e1336b58edd164d869075b03a0eebc67); `audit_hostile_A.md`, Section 3, VALID without fixes (md5 aca7446817cdd8bf77cf53fc860e2c26); `blind_reconstruction_A.md`, Section 12, PROVED (md5 85ef825c4a021e74dbc8d68dc0d53193). The proof is that of the blind reconstruction, written for functionals with the Bessel inequality (1.1) in place of an orthonormal system. The two checks were made for orthonormal systems; the general form uses the same two facts, Σ_j|x_j(f)|² ≤ ‖f‖² and |x_j(f)| ≤ ‖f‖.
-
-**Points for a paper auditor.** (1) The order of the choices n_1, F_1, n_2, F_2, … in the proof of Proposition 8.1, and (8.4). (2) Remark 8.2, which was added by the writer and checked by nobody else: in (a) the count of the bad set of λ (discs of radius 2η_j), in (b) the two elements for the example of Proposition 7. (3) The sentence on weak* cluster points before Remark 8.2. (4) The shortened abstract.
 
 ---
 

@@ -2,6 +2,23 @@ Curated by Paata Ivanisvili
 
 # Revisions of paper/coefficient-problem-banach
 
+## Version 2.1, final version (29 December 2026, 18:08 PT)
+
+Two paper audits of Section 8 and of the other new sentences of version 2.1 (`main.tex` md5 `7f41cdc2e9fc33ce1a128a9c475eb02e`), both ACCEPT WITH FIXES (FATAL 0, MAJOR 0; MINOR 0 and 1): `AUDIT_paper_1_v2_1.md` (A1), `AUDIT_paper_2_v2_1.md` (A2). All fixes are applied. No statement, no proof, no constant and no number has changed. 18 pages, 19 references. New: `main.tex` md5 `28540406e268d4ff6724973d741b92bb`. The complete difference is in `code_audit1_v2_1/merged_fixes.diff`.
+
+| Finding | Answer | Place |
+|---|---|---|
+| A2 no. 1 (minor): "under the assumptions of Corollary 5" contains a condition on (a_j) that is not needed | the hypotheses are written out: (1.1) and finitely C₀-large | paragraph after Corollary 5 |
+| A1 no. 4 (cosmetic): "up to such a factor" | "up to powers of logarithms" (abstract: 1918 characters, limit 1920) | abstract |
+| A1 no. 5 = A2 no. 5 (cosmetic): indices with a_j = 0, finite families | one sentence (text of A2) | before the proof of Proposition 8.1 |
+| A2 no. 3 (cosmetic): "can be stated in terms of the weak* topology" | "has a consequence for the weak* topology" | text before Remark 8.2 |
+| A2 no. 4 (cosmetic, credit) | two sentences on what Kadets' argument and the complex plank theorem of Ball give in a real Hilbert space; the merger checked Theorem 3.1, (c) ⇒ (a), in arXiv:math/0312131 | text before Remark 8.2 |
+| A1 no. 2 = A2 no. 2 (cosmetic): "Combinations F+λF′ … do not help" | text of A2: only the attempt with a measure of the bad λ gives nothing new | Remark 8.2(a), beginning |
+| A1 no. 1 (cosmetic): Ball's theorem needs inf‖x_j‖ > 0 | "Since X is finitely C₀-large, ‖x_j‖ ≥ 1/C₀ for all j" | Remark 8.2(a), end |
+| A1 no. 3 (cosmetic) | shorter: x_0(F) = 1 ≥ a_0 and x_(n,l)(F′) = a_(n,l) | Remark 8.2(b) |
+
+Not used: the example in A1 no. 2 (combinations fail in general also for another reason); the shorter text of A2 was taken.
+
 ## Version 2.1 (29 December 2026, 15:34 PT): a solution with two elements
 
 Previous version: `main.tex` md5 `8750af20b75f3cced373c3b6dfddd379`, `main.pdf` md5 `963d0193256f67cbfd31f0ccdd70f656`. New: `main.tex` md5 `7f41cdc2e9fc33ce1a128a9c475eb02e`, 18 pages, 19 references. Source: target `targets/sidon-spectra-uniform`, Part C (hostile audit VALID, blind reconstruction PROVED). No theorem, proof or constant of version 2 changed. The numbers of all statements, equations and sections of version 2 are unchanged; the references from [12] on are shifted by one.
@@ -21,7 +38,7 @@ Previous version: `main.tex` md5 `8750af20b75f3cced373c3b6dfddd379`, `main.pdf` 
    - "a bounded martingale in the dual space with a large quadratic variation" → "a bounded martingale with a large quadratic variation"
    - "The conjecture itself remains open" → "The conjecture remains open"
 
-The new parts have not been read by the paper auditors.
+(At that time the new parts had not been read by the paper auditors; see the section above.)
 
 ## Version 2, final version (22 December 2026, 10:26 PT)
 
