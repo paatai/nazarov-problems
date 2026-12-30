@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Section 7, Lambda=2 min left/right = 2.000 (>= 1), max|F| = 0.316 (<= 2), |E| up to 32763, min kappa_1 = 0.9982
+Section 7, Lambda=1 min left/right = 2.000 (>= 1), max|F| = 0.284 (<= 2), |E| up to 12290, min kappa_1 = 0.9980
+Section 3.2 min left/right = 2.000 (>= 1), max|F| = 0.437 (<= 2), |E| up to 5120, min kappa_1 = 0.9938
+Lemma 6.1: cases 1072 violations 0 min ratio 1.000 (>= 0.333)
