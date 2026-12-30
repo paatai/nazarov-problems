@@ -60,3 +60,7 @@ Short searches of the constructor, of the auditor and of the integrator on 30 De
 ## Paper
 
 `paper/pv-cauchy-gluing` (in preparation; draft with complete proofs, the corrections built in).
+
+## Recorded
+
+30 December 2026, 04:29 PT. Published in commit 467cfd55d (04:21 PT). Entered: `problems.yaml` (N054; its target is this folder now), `catalog/openness/B_riesz.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N054 stays **partial** (last vote on version 2 of the sheet, 3 of 3; no vote on version 3 yet), literature status STILL OPEN; no count changed.

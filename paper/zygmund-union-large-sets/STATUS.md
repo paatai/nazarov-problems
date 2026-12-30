@@ -44,3 +44,5 @@ The merger is the author of audit 2. He opened the files of audit 1 only after h
 
 ## Literature
 See Section 4 of both audits for the texts that were opened. Not opened by any of the two auditors: [CTV], [HJ] (cited through [Aud]), [Mik] (cited through [N93] and [Hare]), [Wei], [Zyg]. Bibliographic data of all references except [HJ], [N93], [Zyg] and the companion papers agree with Crossref.
+
+**Note added on 30 December 2026.** The last question of Section 1.8 has a positive answer: C(E,Λ_1 ∪ Λ_2) is bounded in terms of q, R and μ(E) for every lacunary sequence Λ_1 with ratio at least q > 1 and every Λ_2 with R(Λ_2) ≤ R (Theorem 1.1 of `paper/zygmund-union-three-sums`). The other questions of Section 1.8 are not affected. (`main.tex` is not changed.)

@@ -81,7 +81,7 @@ Also taken over: the short proof that uniform perfectness implies (H) (paper, Se
 
 ## What stays open
 
-Polynomial growth of Λ_n for general uniformly perfect K ⊂ ℂ. Simplest open cases: polygons with a re-entrant corner (the far references do not exist there; paper, Section 9.1), cusps, branch points. Polynomial growth for τ < 1 with nodes inside a curved outer boundary other than a circle. Explicit exponents. The bound in the form Λ_n ≤ Cn[diam(K)e^{nG(δ)}/δ]^C of the question is verified only on lines ([AN]), circles, between a circle and its disc, and on convex arcs of turning ≤ π/4.
+Polynomial growth of Λ_n for general uniformly perfect K ⊂ ℂ. Simplest open cases: polygons with a re-entrant corner (the far references do not exist there; paper, Section 9.1), cusps, branch points. (Dated note, 30 December 2026, 04:30 PT: re-entrant corners and branch points are settled for all finite unions of line segments, for instance the L-shape and the letter T, and polynomial growth holds also for C^(1,α) curves and for quasiconformal Cantor sets; see `targets/leja-general-3/AUDIT.md`. Cusps, quasicircles and Lipschitz graphs stay open.) Polynomial growth for τ < 1 with nodes inside a curved outer boundary other than a circle. Explicit exponents. The bound in the form Λ_n ≤ Cn[diam(K)e^{nG(δ)}/δ]^C of the question is verified only on lines ([AN]), circles, between a circle and its disc, and on convex arcs of turning ≤ π/4.
 
 ## Record
 

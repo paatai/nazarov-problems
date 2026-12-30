@@ -107,7 +107,7 @@ The reduction to one variable, the structure of the one-dimensional measures and
 
 ## Verdict
 
-**30 December 2026, 02:45 PT. R4, R5 and R6: VERIFIED. Each text passed a hostile audit and a blind reconstruction of level 1, made by different readers.** The paper P3 = `paper/reflectionless-symmetry` with complete proofs of all three is a draft; it has not been audited as a paper.
+**30 December 2026, 02:45 PT. R4, R5 and R6: VERIFIED. Each text passed a hostile audit and a blind reconstruction of level 1, made by different readers.** The paper P3 = `paper/reflectionless-symmetry` with complete proofs of all three is final (version 1.1, 30 December 2026): two independent paper audits, both ACCEPT WITH FIXES, no error in a proof, all fixes applied (`paper/reflectionless-symmetry/STATUS.md`).
 
 | Claim | Hostile audit | Blind reconstruction (level 1) |
 |---|---|---|
@@ -178,7 +178,7 @@ The brief asks for the shorter or cleaner proof where the blind report has one. 
 | Theorem 1.7, end | R5, Lemma 2, Section 6 (power gain; theorem of Caffarelli, Ros-Oton and Serra) | density as in R5; then Lemmas 25.2, 25.4–25.6 of `reflectionless-products` (boundary Harnack principle), as in the blind report, Step 4. No power gain is needed |
 | Sections 9, 10 | R6, Sections 3–5 (Hölder spaces, weights) | blind report of R6: absolutely convergent Fourier series, energy space for the heights, sums over the layers; masses with sum of the deviations equal to minus the light mass |
 | Theorem 1.8(c), Corollary 1.9 | R6, Theorem F(c), corollary | audit of R6 (a), blind report (b) |
-| Theorem 1.10, equal layers in every dimension | not in R6 | blind report of R6, Theorem A; the sign facts are quoted from P2, Proposition 4.2. **No hostile audit yet** |
+| Theorem 1.10, equal layers in every dimension | not in R6 | blind report of R6, Theorem A; the sign facts are quoted from P2, Proposition 4.2, and proved again in version 1.1. Checked line by line by both paper auditors, 30 December 2026: VALID; tested numerically for d = 3 |
 
 ## Known and new (part 2)
 
@@ -187,3 +187,7 @@ Known: obstacle problems for minimizers of interaction energies; convexity by th
 ## Status of N060
 
 Not decided by this record. The arguments for and against counting the printed problem as answered are in INTEGRATION.md. The label stays partial unless a panel decides otherwise.
+
+## Recorded: paper final
+
+30 December 2026, 04:27 PT. `paper/reflectionless-symmetry`, version 1.1, was published in commit 8b2c0a37b (03:46 PT), with the changes on the sheet. Entered: `problems.yaml` (N060: state of the paper, equal layers in every dimension, one reference), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N060 stays **partial**; no count changed.

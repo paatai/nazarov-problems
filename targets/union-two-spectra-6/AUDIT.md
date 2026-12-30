@@ -56,3 +56,7 @@ Not in this folder: `constructor_B3.md` (unfinished work on two B_2-sets, not au
 1. The proofs of Proposition 3.1, Theorem 1.2, Proposition 6.3, Proposition 1.3 and Theorem 1.4 are those of the blind reader (shorter, or with better constants), rewritten by the integrator. The hostile audits checked the constructor's proofs of the same statements. **So the printed proofs were read only by their author and by the integrator.** The two paper audits must read them line by line.
 2. Added by the integrator: the example of a lacunary sequence and an arbitrary set from 𝒵_R (immediate); the use of the new family in Corollary 1.4(a) of the sixth paper (immediate); Remark 8.1 (structure of a counterexample, from Section 5 of audit B2).
 3. As third reader the integrator found no error in the texts.
+
+## Recorded
+
+30 December 2026, 04:24 PT. Published in commit 7c2b267d2 (03:46 PT). Entered: `problems.yaml` (N132; its target is this folder now), `catalog/openness/E1_uncertainty.md` (P005-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N132 stays **partial**, literature status STILL OPEN; no count changed. The notes of `NOTES_older_papers.md`, Sections 1 and 2, are in the `STATUS.md` of the two papers and in `../union-two-spectra-2/AUDIT.md`. Left out: the same sentence in `constructor_A.md` there (its md5 is recorded), and the additions proposed in Section 3, because the sentences in question stay correct.

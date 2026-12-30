@@ -22,7 +22,7 @@ Written against the entry at commit 2638daa35 (md5 of the block from "id: N060" 
 Add to `status_refs` (none of them treats the question):
 
 ```yaml
-  - label: 'D. Balagué, J. A. Carrillo, T. Laurent, G. Raoul, Phys. D 260 (2013) — equilibria on finitely many concentric spheres for repulsive-attractive forces (related)'
+  - label: 'D. Balagué, J. A. Carrillo, T. Laurent, G. Raoul, Phys. D 260 (2013) — one spherical shell as an equilibrium for repulsive-attractive forces (related)'
     url: https://arxiv.org/abs/1109.5258
   - label: 'B. Segre, Atti Accad. Naz. Lincei Rend. 27 (1938), and T. Levi-Civita, ibid. 26 (1937) — hypersurfaces with constant principal curvatures (used for the symmetry groups); survey: T. E. Cecil, SIGMA 4 (2008)'
     url: https://arxiv.org/abs/0809.1433

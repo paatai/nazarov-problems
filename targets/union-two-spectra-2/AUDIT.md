@@ -55,7 +55,7 @@ All are listed in `constructor_A.md`, "Errata after the audit", and applied on t
 
 ## What stays open
 - Nazarov's question for μ(E) ≤ 1/2, in both forms, already for two Sidon sets.
-- Verified proofs for a fixed ratio N_{j+1}/N_j ≥ Q and all levels m (but see the remark in the next section), and for unions of a lacunary sequence and an arbitrary Sidon set.
+- Verified proofs for a fixed ratio N_{j+1}/N_j ≥ Q and all levels m (but see the remark in the next section), and for unions of a lacunary sequence and an arbitrary Sidon set. (30 December 2026: the second part (unions of a lacunary sequence and an arbitrary Sidon set) is settled, with a positive answer; see `targets/union-two-spectra-6/AUDIT.md`, Theorem 5.)
 
 ## Checked by one person only (not verified)
 - **Remark S3 of the audit (Section 6), checked by nobody else.** If N_j | N_{j+1} and N_{j+1} ≥ (2D+2)N_j, then C(E,Λ) is bounded by a function of d, D and μ(E) for all E and all Λ ⊂ s+Σ_{d,D}(N); for example N_j = 10^j, D ≤ 4. Proof by compactness, no explicit bound; it uses K. E. Hare's extension of Mikheev's theorem (Colloq. Math. 56 (1988), Theorem B). On the sheet it stands under "What remains open" in one sentence with exactly this reservation. It is not in the index. A blind reconstruction and a hostile reading would be needed.

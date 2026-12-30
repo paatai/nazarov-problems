@@ -66,3 +66,7 @@ The remark of the hostile auditor that C^{1,1} edges are enough for item 2 has n
 ## 6. What stays open
 
 Polynomial growth for all uniformly perfect sets; quasicircles; Lipschitz graphs; cusps; tau < 1 with points inside curved or non-convex boundaries; explicit exponents. Checks that are missing: a second reader for curved edges (item 2b) and for Corollary 6.
+
+## 7. Recorded
+
+30 December 2026, 04:30 PT. Published in commit 30a985a5f (04:19 PT). Entered: `problems.yaml` (N162; its target stays `leja-general-2`, because the record of the results (1) and (2) there is in that folder), `catalog/openness/E2_approx_fourier.md` (P129-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, a dated note in `../leja-general-2/AUDIT.md` and in `paper/leja-planar-sets/STATUS.md` (open question (a)). N162 stays **partial**, literature status PARTIALLY SOLVED; no count changed. The two statements with fewer checks (curved C^4 edges; Corollary 6) are marked in `problems.yaml` and in LOG. Problems 10.2 and 10.3 of `paper/leja-complex` get a note only after Corollary 6 has been checked.

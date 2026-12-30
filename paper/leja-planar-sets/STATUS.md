@@ -98,3 +98,5 @@ The draft listed ten points that an auditor should attack. Report 1 answers them
 
 ### References
 Opened by the writer or an auditor: Andrievskii–Nazarov, Pouchol (v2), Andrievskii 2017, Białas-Cież–Kosek–Stawiska, Ounaïes, Pritsker 2011 (all from arXiv) and the three papers of this project. Seen only as an abstract or through quotations: Totik 2023 (the writer also saw Theorem 1 and excerpts), Taylor–Totik 2010, Götz 2001, Carleson–Totik 2004 (quoted as in Andrievskii–Nazarov; Section 2.2 contains a proof). Not opened: Garnett–Marshall 2005 (the content of Theorem III.9.2 and Corollary III.9.3 was confirmed from lecture notes; audit 1 derived (2.1) from Beurling's projection theorem), Pommerenke 1979, Białas-Cież–Calvi 2012.
+
+**Note, 30 December 2026.** Of the open question (a), polygons with a re-entrant corner and the letter T are settled, with polynomial growth, in `paper/leja-graphs-cantor` (N162; hostile audit and blind reconstruction, the main claim at level 2); cusps stay open. (`main.tex` is not changed.)

@@ -34,17 +34,21 @@ Curated by Paata Ivanisvili
 | 1 | "sharp for the method" needs an upper bound that is a strategy in the game | the proof of the blind reader is a strategy in the game; the paper states Theorem 1(a) for the game |
 | 2 | two supplies from the same set | not needed; the blind proof of Theorem B is used |
 | 3 | a constant in Theorem C | not needed; the blind proof is used |
-| 4 | Proposition 7(b): the numbers must depend on d(K₀) only | paper, sentence after Proposition 6; sheet, item (xxiii) |
+| 4 | Proposition 7(b): the numbers must depend on d(K₀) only. Both paper audits added: the bodies are needed for infinitely many n only; with "for all n" the case n = 1 forces A ≥ ln(em₁), and the statement has no content | paper, Proposition 6(b) and the sentences after it; sheet, item (xxiii) |
 | 5 | s_j = 1 if v_j = 0 | paper, Section 6, Step 5 |
 | 7 (credit) | Spencer's balancing games | cited in the paper and on the sheet N141 |
 
 ## Third reading by the integrator
 
 The integrator took no part in the checks. He derived every step of the blind texts 2.1–2.5 again (constants included) and found no error. The proofs in the paper follow them.
-**New in the paper:** Theorem 3, for all real and complex Banach spaces. It joins the fine step of the blind reader (Lemma 2 of 2.5, extended to complex scalars by the convexity argument of the second reader's Lemma S) with the frame of Theorem E⁺ of target 8. The exponents are 33ε and 66ε (second reader: 170ε and 340ε). Theorem E⁺ itself was checked by two readers; the joined text has to be checked in the paper audit.
+**New in the paper:** Theorem 3, for all real and complex Banach spaces. It joins the fine step of the blind reader (Lemma 2 of 2.5, extended to complex scalars by the convexity argument of the second reader's Lemma S) with the frame of Theorem E⁺ of target 8. The exponents are 33ε and 66ε (second reader: 170ε and 340ε). Theorem E⁺ itself was checked by two readers; the joined text was derived again in both paper audits (30 December 2026), no gap.
 
 ## Credits
 
 The exponent Cε for d(K) ≥ 1−ε was found three times independently: blind reader and hostile auditor of target 8, constructor of this target. Theorem 1(b), Theorem 4 and Propositions 5, 6 of the paper are new as far as we can tell. Tools: potentials in the spirit of Bang; Mendelson and Vershynin 2003 (entropy and combinatorial dimension), Elton 1983, Talagrand 1992; the logarithmic bound of target 7.
 
 All checks were made by automated readers.
+
+## Recorded
+
+30 December 2026. Published in commit 50bea60e9 (03:34 PT) and entered at 03:58 PT in `problems.yaml` (N141, N142), `catalog/openness/E1_uncertainty.md` (P014-Q3, P014-Q4), `catalog/recheck/LOG.md`, `PROGRESS.md` and `STATE.md`. 04:31 PT: the paper `coefficient-problem-corrections` is final (version 1.1, commit ed8edce63). N141 and N142 stay **partial**; no count changed. In part (b) of `INTEGRATION.md` the words "before, the exponent had to be greater than 2" are not right: γ = C√ε was known (Theorem 8(a) of `paper/coefficient-problem-banach`).

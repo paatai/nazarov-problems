@@ -41,3 +41,7 @@ The sharp constants for the entries marked "open" in Table 2 of the sheet; in pa
 ## Credits
 
 Croft, Falconer and Guy (Problem A25); Nazarov, Ryabogin and Yaskin 2025 (question on other centres and sizes); Durocher and Kirkpatrick 2006 (𝓔₂ and the optimal bodies in the plane), Durocher 2006 (the lower bound 𝓔₃, the optimal bodies and the conjecture in dimension three); Steinhagen 1922; Jung; Linhart 1977; McMullen 1984 (|s−x| ≤ w̄/(2γ_d) for all points x of K).
+
+## Recorded
+
+30 December 2026, 04:26 PT. Published in the commits 7f73a7c4b (paper `centres-planar-table`, final) and 06f8a084b (sheet version 2, the four targets, draft `centres-higher-dimensions`). Entered: `problems.yaml` (N121; its target is this folder now), `catalog/openness/D_convex.md` (P139-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and the correction on Conjecture 4.23 in `../centroid-circumcentre-2/AUDIT.md`. N121 stays **partial**, literature status PARTIALLY SOLVED; no count changed.
