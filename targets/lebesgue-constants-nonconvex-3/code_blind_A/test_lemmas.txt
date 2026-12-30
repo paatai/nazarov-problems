@@ -1,0 +1,65 @@
+Curated by Paata Ivanisvili
+trial 0 abs    max|F| = 0.076 (<=2)  max|c_y| below = 1.9e-12  Re sum/main = 1.000 (>=0.5)  min kappa = 0.994
+trial 0 square max|F| = 0.064 (<=2)  max|c_y| below = 2.2e-19  Re sum/main = 1.000 (>=0.5)  min kappa = 0.779
+trial 1 abs    max|F| = 0.294 (<=2)  max|c_y| below = 4.4e-12  Re sum/main = 1.000 (>=0.5)  min kappa = 0.995
+trial 1 square max|F| = 0.235 (<=2)  max|c_y| below = 1.1e-18  Re sum/main = 1.000 (>=0.5)  min kappa = 0.779
+trial 2 abs    max|F| = 0.186 (<=2)  max|c_y| below = 5.9e-12  Re sum/main = 1.000 (>=0.5)  min kappa = 0.994
+trial 2 square max|F| = 0.151 (<=2)  max|c_y| below = 1.8e-18  Re sum/main = 1.000 (>=0.5)  min kappa = 0.779
+trial 3 abs    max|F| = 0.449 (<=2)  max|c_y| below = 8.1e-12  Re sum/main = 1.000 (>=0.5)  min kappa = 0.994
+trial 3 square max|F| = 0.358 (<=2)  max|c_y| below = 1.1e-18  Re sum/main = 1.000 (>=0.5)  min kappa = 0.779
+trial 4 abs    max|F| = 0.506 (<=2)  max|c_y| below = 1.4e-11  Re sum/main = 1.000 (>=0.5)  min kappa = 0.993
+trial 4 square max|F| = 0.405 (<=2)  max|c_y| below = 3.5e-18  Re sum/main = 1.000 (>=0.5)  min kappa = 0.779
+trial 5 abs    max|F| = 0.345 (<=2)  max|c_y| below = 8.4e-12  Re sum/main = 1.000 (>=0.5)  min kappa = 0.994
+trial 5 square max|F| = 0.276 (<=2)  max|c_y| below = 1.3e-18  Re sum/main = 1.000 (>=0.5)  min kappa = 0.779
+coherent phases, consecutive rows:
+k1=1 lam= 0.5 a=1                      abs    max|F| = 0.803  below = 2e-14  Re sum/main = 1.0000
+k1=1 lam= 0.5 a=1                      square max|F| = 0.803  below = 9e-18  Re sum/main = 1.0000
+k1=1 lam= 0.5 top rows large           abs    max|F| = 0.803  below = 2e-14  Re sum/main = 1.0000
+k1=1 lam= 0.5 top rows large           square max|F| = 0.803  below = 9e-18  Re sum/main = 1.0000
+k1=1 lam= 0.5 top rows small           abs    max|F| = 0.803  below = 2e-14  Re sum/main = 1.0000
+k1=1 lam= 0.5 top rows small           square max|F| = 0.803  below = 9e-18  Re sum/main = 1.0000
+k1=1 lam= 0.5 sign change              abs    max|F| = 0.525  below = 2e-14  Re sum/main = 1.0000
+k1=1 lam= 0.5 sign change              square max|F| = 0.491  below = 8e-18  Re sum/main = 1.0000
+k1=1 lam= 0.5 top large, sign change   abs    max|F| = 0.525  below = 2e-14  Re sum/main = 1.0000
+k1=1 lam= 0.5 top large, sign change   square max|F| = 0.491  below = 8e-18  Re sum/main = 1.0000
+k1=1 lam= 0.5 top small, sign change   abs    max|F| = 0.525  below = 2e-14  Re sum/main = 1.0000
+k1=1 lam= 0.5 top small, sign change   square max|F| = 0.491  below = 8e-18  Re sum/main = 1.0000
+k1=1 lam=30.0 a=1                      abs    max|F| = 0.033  below = 9e-19  Re sum/main = 1.0000
+k1=1 lam=30.0 a=1                      square max|F| = 0.030  below = 3e-19  Re sum/main = 1.0000
+k1=1 lam=30.0 top rows large           abs    max|F| = 0.508  below = 3e-17  Re sum/main = 1.0000
+k1=1 lam=30.0 top rows large           square max|F| = 0.406  below = 9e-18  Re sum/main = 1.0000
+k1=1 lam=30.0 top rows small           abs    max|F| = 0.510  below = 8e-16  Re sum/main = 1.0000
+k1=1 lam=30.0 top rows small           square max|F| = 0.510  below = 3e-19  Re sum/main = 1.0000
+k1=1 lam=30.0 sign change              abs    max|F| = 0.021  below = 9e-19  Re sum/main = 1.0000
+k1=1 lam=30.0 sign change              square max|F| = 0.018  below = 2e-19  Re sum/main = 1.0000
+k1=1 lam=30.0 top large, sign change   abs    max|F| = 0.501  below = 3e-17  Re sum/main = 1.0000
+k1=1 lam=30.0 top large, sign change   square max|F| = 0.393  below = 7e-18  Re sum/main = 1.0000
+k1=1 lam=30.0 top small, sign change   abs    max|F| = 0.490  below = 8e-16  Re sum/main = 1.0000
+k1=1 lam=30.0 top small, sign change   square max|F| = 0.490  below = 3e-19  Re sum/main = 1.0000
+k1=4 lam= 0.5 a=1                      abs    max|F| = 0.803  below = 3e-12  Re sum/main = 0.9994
+k1=4 lam= 0.5 a=1                      square max|F| = 0.803  below = 3e-18  Re sum/main = 0.9999
+k1=4 lam= 0.5 top rows large           abs    max|F| = 0.803  below = 3e-12  Re sum/main = 0.9988
+k1=4 lam= 0.5 top rows large           square max|F| = 0.803  below = 3e-18  Re sum/main = 0.9998
+k1=4 lam= 0.5 top rows small           abs    max|F| = 0.803  below = 3e-12  Re sum/main = 1.0000
+k1=4 lam= 0.5 top rows small           square max|F| = 0.803  below = 3e-18  Re sum/main = 1.0000
+k1=4 lam= 0.5 sign change              abs    max|F| = 0.525  below = 3e-12  Re sum/main = 0.9994
+k1=4 lam= 0.5 sign change              square max|F| = 0.491  below = 3e-18  Re sum/main = 0.9999
+k1=4 lam= 0.5 top large, sign change   abs    max|F| = 0.525  below = 3e-12  Re sum/main = 0.9988
+k1=4 lam= 0.5 top large, sign change   square max|F| = 0.491  below = 3e-18  Re sum/main = 0.9998
+k1=4 lam= 0.5 top small, sign change   abs    max|F| = 0.525  below = 3e-12  Re sum/main = 1.0000
+k1=4 lam= 0.5 top small, sign change   square max|F| = 0.491  below = 3e-18  Re sum/main = 1.0000
+k1=4 lam=30.0 a=1                      abs    max|F| = 0.033  below = 8e-17  Re sum/main = 1.0000
+k1=4 lam=30.0 a=1                      square max|F| = 0.030  below = 1e-19  Re sum/main = 1.0000
+k1=4 lam=30.0 top rows large           abs    max|F| = 0.508  below = 2e-15  Re sum/main = 1.0000
+k1=4 lam=30.0 top rows large           square max|F| = 0.406  below = 4e-18  Re sum/main = 1.0000
+k1=4 lam=30.0 top rows small           abs    max|F| = 0.510  below = 9e-14  Re sum/main = 1.0000
+k1=4 lam=30.0 top rows small           square max|F| = 0.510  below = 9e-20  Re sum/main = 1.0000
+k1=4 lam=30.0 sign change              abs    max|F| = 0.021  below = 8e-17  Re sum/main = 1.0000
+k1=4 lam=30.0 sign change              square max|F| = 0.018  below = 1e-19  Re sum/main = 1.0000
+k1=4 lam=30.0 top large, sign change   abs    max|F| = 0.501  below = 2e-15  Re sum/main = 1.0000
+k1=4 lam=30.0 top large, sign change   square max|F| = 0.393  below = 4e-18  Re sum/main = 1.0000
+k1=4 lam=30.0 top small, sign change   abs    max|F| = 0.490  below = 9e-14  Re sum/main = 1.0000
+k1=4 lam=30.0 top small, sign change   square max|F| = 0.490  below = 2e-19  Re sum/main = 1.0000
+small ratio R = 4, 5 blocks (hypotheses (I), (II) NOT satisfied; only |F| <= 2 and one-sidedness are guaranteed):
+abs    max|F| = 1.166  below = 8e-16  Re sum/main = 0.843  min kappa = 0.700
+square max|F| = 0.944  below = 7e-18  Re sum/main = 0.857  min kappa = 0.508

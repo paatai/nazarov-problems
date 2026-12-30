@@ -1,0 +1,632 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lebesgue constants of definable sets, and of lattice sets with few points on short lines},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\DeclareMathOperator{\interior}{int}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\supp}{supp}
+
+\begin{document}
+
+\title[Definable sets and sparse lines]{Lebesgue constants of definable sets, and of lattice sets\\ with few points on short lines}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B08; Secondary 03C64, 11L07, 42A05, 42B10}
+\keywords{Lebesgue constants, multiple Fourier series, Littlewood problem, exponential sums, o-minimal structures, lattice points}
+
+\begin{abstract}
+For a finite set $A\subset\Z^n$ let $\norm A$ be the $L^1$ norm over the torus of $\sum_{k\in A}e^{2\pi ik\cdot t}$. Nazarov conjectured, as recorded by Liflyand, that $\norm{\Z^n\cap NW}\ge c(W)\ln^nN$ for large $N$ whenever $W\subset\R^n$ is bounded and contains a ball. We prove this for all bounded sets with interior points that are definable in some o-minimal expansion of the real field, for all translates of $NW$ and with a constant that depends only on $n$. More precisely, for such a set the norms are at least $cN^{1/2}$, or $W$ is a polyhedron up to a set of dimension at most $n-1$. The second part of the paper is about finite sets in the plane. If $M$ rows of $A\subset\Z^2$ contain about $X$ points each, and all other rows together contain at most $X^{1-\alpha}M^{1-\beta}$ points, then $\norm A\ge c\,\alpha\beta\ln X\ln M$. This is a robust form of a theorem of Hanson, in which there are no other rows. It follows that $\norm R\ge c\ln^2N$ for $\{0,\dots,N-1\}^2\subset R\subset[-CN,CN]^2$ if for one lattice direction all but few points of $R$ lie on lines that contain a fixed proportion of the possible number of points. So a counterexample to the conjecture in the plane must have, in every lattice direction, many points on lines of intermediate size. The conjecture itself remains open, already for $n=2$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The conjecture}\label{s:conj}
+Let $e(t)=e^{2\pi it}$ and $\T=\R/\Z$. For a finite set $A\subset\Z^n$ put
+\[
+\norm A=\int_{\T^n}\Bigl|\sum_{k\in A}e(k\cdot t)\Bigr|\,dt .
+\]
+If $W\subset\R^n$ is bounded and $N>0$, then $\norm{\Z^n\cap NW}$ is the norm of the partial sum operator $f\mapsto\sum_{k\in\Z^n\cap NW}\hat f(k)e(k\cdot t)$ on $C(\T^n)$, the \emph{Lebesgue constant} of $NW$. Yudin \cite{Yu} proved that it is at least $c(W)\ln^nN$ for large $N$ if $W$ is convex, closed and contains a ball. Liflyand reports the conjecture of Nazarov that the convexity is not needed \cite[Section~4.2, p.~38]{Li}.
+
+\begin{conjecture}[Nazarov]
+If $W\subset\R^n$ is bounded and contains a ball, then $\norm{\Z^n\cap NW}\ge c(W)\ln^nN$ for large $N$.
+\end{conjecture}
+
+For $n=1$ this is contained in the solution of Littlewood's problem by McGehee, Pigno and Smith \cite{MPS} and Konyagin \cite{Ko}. We say that a bounded set $W\subset\R^n$ \emph{satisfies} \eqref{e:N} \emph{with the constant} $c>0$ if there is $N_0$ such that
+\begin{equation}\label{e:N}\tag{N}
+\norm{\Z^n\cap(NW+b)}\ge c\,\ln^nN\qquad\text{for all real }N\ge N_0\text{ and all }b\in\R^n .
+\end{equation}
+This is known for many classes of non-convex sets, see \cite{I,G} and the references there. The conjecture is open for general bounded sets with a ball, already for $n=2$ and also for open sets. This paper contains two further results. The first one settles the conjecture for all definable sets. The second one concerns an equivalent statement on finite sets of lattice points in the plane.
+
+\subsection{Definable sets}\label{s:def}
+\begin{theorem}[one curved piece of the boundary]\label{t:curved}
+Let $n\ge2$, and let $W\subset\R^n$ be bounded. Suppose that in suitable orthonormal coordinates $(x',x_n)$, $x'\in\R^{n-1}$, with some origin $p\in\R^n$, there are $\rho>0$ and a real function $g\in C^2(\{\abs{x'}<\rho\})$ with $g(0)=0$, $\nabla g(0)=0$ and $D^2g(0)\ne0$ such that $W$ contains all points with $\abs{x'}<\rho$, $\abs{x_n}<\rho$, $x_n<g(x')$ and no point with $\abs{x'}<\rho$, $\abs{x_n}<\rho$, $x_n>g(x')$. Then there are $c>0$ and $N_0$ with
+\begin{equation}\label{e:half}
+\norm{\Z^n\cap(NW+b)}\ge cN^{1/2}\qquad\text{for all real }N\ge N_0\text{ and all }b\in\R^n .
+\end{equation}
+\end{theorem}
+
+Away from $p$ the set $W$ may be arbitrary, and nothing is assumed about the points of the graph. If no principal curvature vanishes at $p$ and the surface is smooth enough, more is known for $b=0$, namely the lower bound $cN^{(n-1)/2}$; see Section~\ref{s:lit}. The theorem needs only one principal curvature that is not zero. In this generality the exponent $\frac12$ is best possible for every $n$: for the product of a disc and the cube $[0,1]^{n-2}$ the exponential sum is a product, and its norm is at most $CN^{1/2}\ln^{n-2}N$.
+
+A \emph{polyhedron} is a finite Boolean combination of half-spaces, open or closed; it need not be convex, closed or connected. ``Definable'' means definable, with parameters, in a fixed o-minimal expansion of the real field \cite{DM}. Examples are the semialgebraic sets, the bounded subanalytic sets, and sets that are described with the exponential function \cite{Wi}, such as $\{0<x<1,\ 0<y<e^{1-1/x}\}$.
+
+\begin{theorem}[definable sets]\label{t:omin}
+Let $n\ge2$, and let $W\subset\R^n$ be bounded with interior points and definable in some o-minimal expansion of the real field. Then at least one of the following holds.
+\begin{enumerate}
+\item[$(\alpha)$] There are $c>0$ and $N_0$ with \eqref{e:half}.
+\item[$(\beta)$] There is a bounded polyhedron $P$ with interior points such that $W\triangle P$ has dimension at most $n-1$.
+\end{enumerate}
+In both cases $W$ satisfies \eqref{e:N} with a constant that depends only on $n$.
+\end{theorem}
+
+For structures that are polynomially bounded the last statement was proved in \cite[Theorem~1.7(2)]{I}, with a constant that depends on $W$; the exponential function is excluded there. The proof given here is shorter, and it does not use the {\L}ojasiewicz inequality.
+
+\begin{corollary}\label{c:gap}
+Let $W$ be as in Theorem~\ref{t:omin}, and let $W$ be the closure of its interior. If $W$ is not a polyhedron, then \eqref{e:half} holds with some $c>0$ and $N_0$.
+\end{corollary}
+
+For closed polyhedra the Lebesgue constants have the order $\ln^nN$ \cite{Be,Bai}, \cite[(6.1)]{Li}. So for the sets in the corollary there is no growth between $\ln^nN$ and $N^{1/2}$. For general sets there is, even for convex sets in the plane: for every $p>2$ Podkorytov \cite{Po} constructed a compact convex set whose Lebesgue constants have the order $\ln^pN$, see \cite[Theorem~6.1]{Li}. It is a polygon with infinitely many sides. By the corollary it is not definable in any o-minimal structure.
+
+Theorem~\ref{t:curved} also applies to many sets that are not definable. Let $W$ arise from a closed disc $D\subset\R^2$ if we add or remove countably many cusps that have the half-width $\tau e^{-1/\tau}$ at the distance $\tau$ from their tips, at arbitrary places of the circle and with lengths that tend to $0$. Suppose that $W\ne D$. At every positive distance from the circle there are only finitely many cusps, and their sides are arcs with a curvature that is not zero. So the boundary of $W$ contains an arc as in Theorem~\ref{t:curved}, and \eqref{e:half} holds. For families of cusps with a constant that is uniform see \cite{G}.
+
+\subsection{Full and sparse rows}\label{s:rows}
+For $A\subset\Z^2$ and $y\in\Z$ let $A_y=\{x\in\Z:(x,y)\in A\}$. This is the \emph{row} of $A$ at the height $y$.
+
+\begin{theorem}\label{t:rows}
+There are absolute constants $c,C>0$ with the following property. Let $\alpha,\beta\in(0,1]$, $X>1$, and let $M\ge2$ be an integer with $\alpha\ln X\ge C$ and $\beta\ln M\ge C$. Let $A\subset\Z^2$ be finite, and let $H\subset\Z$ be a set of $M$ heights with
+\begin{equation}\label{e:rows}
+X^{1-\alpha/4}\le\abs{A_y}\le X^{1+\alpha/4}\quad\text{for all }y\in H,\qquad\sum_{y\notin H}\abs{A_y}\le X^{1-\alpha}M^{1-\beta} .
+\end{equation}
+Then $\norm A\ge c\,\alpha\beta\,\ln X\,\ln M$.
+\end{theorem}
+
+So $M$ rows have about $X$ points, and there are few points on all other rows together. The other rows may be arbitrarily many, and they may lie anywhere. If all of them are empty, the bound is a theorem of Hanson \cite[Theorem~1.3]{Ha}. We also state a version with constants that is easier to use.
+
+\begin{corollary}\label{c:rows}
+Let $\eps,\delta,\kappa\in(0,1]$. There are $c>0$, which depends only on $\eps$, and $X_0$, which depends on $\eps,\delta,\kappa$, such that the following holds for all integers $X,Y\ge X_0$. Let $A\subset\Z\times\{0,\dots,Y-1\}$ be a set all of whose rows have at most $X$ points. Suppose that at least $\kappa Y$ rows have at least $\delta X$ points, and that at most $(XY)^{1-\eps}$ points of $A$ lie on the other rows. Then $\norm A\ge c\ln X\ln Y$.
+\end{corollary}
+
+In Section~\ref{s:middle} we allow, with a small loss, also rows of intermediate size, as long as they do not outnumber the full rows too much. The next theorem allows rows of every size, if they are unions of residue classes of one modulus.
+
+\begin{theorem}\label{t:classes}
+Let $\eps,\kappa\in(0,1]$. There are $c>0$ and $X_0$, which depend only on $\eps$ and $\kappa$, such that the following holds for all integers $X,Y\ge X_0$. Let $A\subset\Z\times\{0,\dots,Y-1\}$, let every row $A_y$ be contained in an interval $I_y$ of $X$ consecutive integers, let $Q\le X^{1-\eps}$ be a positive integer, and let $\cG$ be a set of heights such that $A_y=I_y\cap(S_y+Q\Z)$ for all $y\in\cG$, with arbitrary sets $S_y\subset\{0,\dots,Q-1\}$. Suppose that $\sum_{y\in\cG}\abs{S_y}/Q\ge\kappa Y$, and that at most $(XY)^{1-\eps}$ points of $A$ lie on rows $y\notin\cG$. Then $\norm A\ge c\ln X\ln Y$.
+\end{theorem}
+
+For example, let $A$ consist of the square $\{0,\dots,N-1\}^2$ and of the points $(x,y)$ with $0\le x<N$, $x\equiv c_y$ modulo $m_y$ and $N\le y<2N$ or $-N\le y<0$, where $c_y$ is an integer and $m_y\le N$ a power of $2$. The density $1/m_y$ of the rows may decrease from $1$ to $1/N$ as slowly as we like. Then $\norm A\ge c\ln^2N$ with an absolute constant $c>0$, see Section~\ref{s:proofrows}.
+
+In the last theorem of this section there is no condition on the number of points on the sparse rows. The bound is weaker, and the position of the rows matters.
+
+\begin{theorem}\label{t:sparse}
+There is an absolute constant $c>0$, and for every $\eps\in(0,1)$ there is $s_0(\eps)$, such that the following holds. Let $A\subset\Z^2$ be finite, $s\ge s_0(\eps)$,
+\[
+E=\{y:\abs{A_y}>s^{1-\eps}\},\qquad H=\{y:\abs{A_y}\ge s\},\qquad r=\abs H,
+\]
+and let $h_1>\dots>h_r$ be the elements of $H$. Suppose that $L:=\min(\ln r,\ln s)\ge1$, and that for some $\Lambda\ge1$
+\begin{equation}\label{e:order}
+\#\{y\in E:y\ge h_k\}\le\Lambda k\qquad(k=1,\dots,r) .
+\end{equation}
+Then
+\[
+\norm A\ge c\,\eps^{3/2}\ln s\,\Bigl(\frac L{\ln(e^2L\Lambda)}\Bigr)^{1/2} .
+\]
+\end{theorem}
+
+By reflection the same holds if the rows are counted from below. If there are no rows with more than $s^{1-\eps}$ and fewer than $s$ points, then \eqref{e:order} holds with $\Lambda=1$.
+
+\subsection{The lattice statement in the plane}\label{s:lattice}
+Let $Q_N=\{0,\dots,N-1\}^2$. For $n=2$ Nazarov's conjecture is equivalent to the following statement \cite[Theorem~1.11]{I}: \emph{for every $C\ge1$ there are $c>0$ and $N_0$ such that $\norm R\ge c\ln^2N$ for all $N\ge N_0$ and all $R$ with $Q_N\subset R\subset[-CN,CN]^2$.} One direction is clear: if $W\subset\R^2$ is bounded and contains a disc, then for large $\lambda$ and all $b$ a translate of $\Z^2\cap(\lambda W+b)$ is such a set $R$, with $N=\lfloor a\lambda\rfloor$ and with $a>0$ and $C$ that depend only on $W$, and translations do not change the norm.
+
+Let $e=(p,q)\in\Z^2$ be primitive, that is, $\gcd(p,q)=1$, and let $m=\max(\abs p,\abs q)$. The \emph{lines parallel to} $e$ are the sets $\ell_j=\{k\in\Z^2:pk_2-qk_1=j\}$, $j\in\Z$. A line parallel to $e$ has at most $N/m+1$ points in $Q_N$.
+
+\begin{corollary}\label{c:full}
+Let $C\ge1$ and $c_0,\eps\in(0,1)$. There is $N_0$ such that the following holds for $N\ge N_0$. Let $Q_N\subset R\subset[-CN,CN]^2$, and suppose that for some primitive $e$ with $m\le N^{1-c_0}$ at most $N^2(N/m)^{-\eps}$ points of $R$ lie on lines parallel to $e$ that contain fewer than $(N/m)^{1-\eps/8}$ points of $R$. Then $\norm R\ge c\,c_0^2\eps^2\ln^2N$ with an absolute constant $c>0$.
+\end{corollary}
+
+In particular the bound $c\ln^2N$ holds if, for a fixed $\delta>0$, at most $N^2(N/m)^{-\eps}$ points of $R$ lie on lines parallel to $e$ with fewer than $\delta N/m$ points of $R$, because $\delta N/m\ge(N/m)^{1-\eps/8}$ for large $N$.
+
+\begin{corollary}\label{c:middle}
+Let $C\ge1$ and $c_0,\eps\in(0,1)$. For $N\ge N_0(C,c_0,\eps)$ let $Q_N\subset R\subset[-CN,CN]^2$ and $\norm R<c\,c_0^2\eps^2\ln^2N$ with the constant $c$ in Corollary~\ref{c:full}. Then for \emph{every} primitive $e$ with $m\le N^{1-c_0}$ more than $\frac12N^2(N/m)^{-\eps}$ points of $R$ lie on lines parallel to $e$ that contain more than $(N/m)^{1-2\eps}$ and fewer than $(N/m)^{1-\eps/8}$ points of $R$.
+\end{corollary}
+
+Theorem~\ref{t:sparse} gives the following variant. It has a weaker bound, but it says something about the order of the lines, and the set $R$ need not be contained in a square of comparable size. A stronger statement for $R\subset[-CN,CN]^2$ is Corollary~\ref{c:lines2}.
+
+\begin{corollary}\label{c:orderlines}
+Let $c_0,\eps\in(0,1)$. There are $c>0$ and $N_0$ such that the following holds for $N\ge N_0$. Let $R\supset Q_N$ be a finite subset of $\Z^2$, let $e$ be primitive with $m\le N^{1-c_0}$, let $s=\lfloor N/(4m)\rfloor$,
+\[
+E=\{j:\abs{R\cap\ell_j}>s^{1-\eps}\},\qquad H=\{j:\abs{R\cap\ell_j}\ge s\},
+\]
+and let $h_1>h_2>\dots$ be the elements of $H$.
+
+$(a)$ If $\#\{j\in E:j\ge h_k\}\le\Lambda k$ for all $k\le\abs H$, with some $\Lambda\ge1$, then
+\[
+\norm R\ge c\,\ln N\,\Bigl(\frac{\ln N}{\ln\ln N+\ln\Lambda}\Bigr)^{1/2} .
+\]
+
+$(b)$ Let $\norm R\le K\ln N$ with $K>0$, let $\kappa=\min(1,c^2/(8K^2))$, and let $N$ be large in terms of $c_0,\eps,K$. Then there is $k\le\abs H$ with $\#\{j\in E:j\ge h_k\}>N^\kappa k$. The same is true if the lines are counted in the reverse order.
+\end{corollary}
+
+The three corollaries say something only about directions in which $R$ has steep ends. For $e=(1,1)$ the square $Q_N$ itself has at least $\frac12N^{2-\eps/4}$ points on lines with fewer than $N^{1-\eps/8}$ points of $Q_N$. So for sets $R$ that are close to the square Corollary~\ref{c:full} cannot be applied in this direction, and the square already has the property in Corollary~\ref{c:middle}.
+
+\emph{Example.} Let $C\ge2$, let $H'$ be any set of integers in $[-CN,CN]\setminus[0,N)$, and let $R$ consist of $Q_N$, of the points $(x,y)$ with $y\in H'$ and $x\in S_y$, where the $S_y\subset[-CN,CN]$ are arbitrary sets of at least $\frac N4$ integers, and of at most $N^{1-2\eps}$ arbitrary points with coordinates in $[-CN,CN]$ on every other row. Then Corollary~\ref{c:full} with $e=(1,0)$ gives $\norm R\ge c(\eps)\ln^2N$ for large $N$. Here most of the rows may be thin, and they may lie between the others and in front of them.
+
+\subsection{Comparison with the literature}\label{s:lit}
+\emph{Curved boundaries.} Let the boundary of a domain contain a piece of a surface of class $C^{[(n+2)/2]}$ with a point at which no principal curvature vanishes. Then the Lebesgue constants are at least $cN^{(n-1)/2}$ (Liflyand, 1986; see \cite[Theorem~1.3]{Li}); more general results are in \cite{LRZ}. Brandolini proved the order $N^{1/2}$ for planar domains whose boundary consists of finitely many arcs of class $C^5$, on each of which the curvature is identically zero or vanishes at most at the end points, but not identically zero on all of them \cite{Br1}, and the order $N^{(n-1)/2}$ for a class of non-convex sets in $\R^n$ \cite{Br2}. For $n=2$ and $b=0$ Theorem~\ref{t:curved} is therefore essentially known. For $n\ge3$ we have not found a result that needs only one nonzero principal curvature. The proof is short, because it uses a test function instead of an asymptotic formula. New in Theorem~\ref{t:omin} is the alternative for all definable sets, and that the constant depends only on $n$.
+
+\emph{Rows.} Petridis \cite[Theorem~1.2]{Pe} proved $\norm A\ge c\ln s\,(\ln r/\ln\ln r)^{1/2}$ if $A\subset\Z^2$ has at least $r$ nonempty rows and all of them have at least $s$ points. He quotes the question of Gowers whether $c\ln r\ln s$ is possible, and Hanson \cite[Theorem~1.3]{Ha} proved this, in every dimension. Hanson's inequality \cite[Theorem~1.2]{Ha} holds for all finite sets, but it gives a row a weight that depends on its position, and many small rows in front of the large ones destroy the gain. We do not know whether $\norm A\ge c\ln r\ln s$ if at least $r$ rows of $A$ have at least $s$ points and \emph{the other rows are arbitrary}. The lattice statement in Section~\ref{s:lattice} is a special case of this stronger question. Theorems~\ref{t:rows}, \ref{t:classes} and~\ref{t:sparse} are partial answers.
+
+\emph{Methods.} The test functions in Section~\ref{s:test} are those of McGehee, Pigno and Smith \cite{MPS} in the second variable. Their coefficients are functions of the first variable, namely phases that are truncated at the same height for all rows. We need that these coefficients have a small $L^2$ norm. For one variable, bounds for the $L^2$ norm in this construction were used by Bloom and Green \cite{BG}. There are other proofs of Corollary~\ref{c:rows} and Theorem~\ref{t:classes}: in a random class modulo a suitable sublattice there are no points on sparse rows, and Hanson's inequality can be applied. Theorem~\ref{t:sparse} can also be proved with the test functions of Cohen, Davenport and Pichorides \cite{Pi} that Petridis used.
+
+\emph{Growth faster than $\ln N$.} For every bounded set that contains a ball, $n\ge2$, the Lebesgue constants grow faster than $\ln N$. This follows from the inverse theorem of Alsalem \cite{Als}, see \cite[Section~1.4]{I}.
+
+\subsection{What remains open}\label{s:open}
+Nazarov's conjecture is open for general bounded sets with a ball, already for $n=2$. For a \emph{fixed} set $W$ Section~\ref{s:rows} gives hardly anything new: sets for which thin sections are rare in one direction were treated in \cite{I,G}. The results of Section~\ref{s:lattice} are about the lattice statement. They leave the case that in every lattice direction $N^{2-o(1)}$ points lie on lines of intermediate size, for example near a boundary at which the density of the set decreases gradually. If the rows there are progressions with one common modulus, Theorem~\ref{t:classes} applies. We do not know what happens for progressions with many different steps.
+
+\section{Definable sets}\label{s:proofdef}
+
+\subsection{Proof of Theorem~\ref{t:curved}}
+Constants $C$ depend on $W$ and $n$, but not on $N$ and $b$. The matrix $D^2g(0)$ is symmetric and not zero. So there is a unit vector $u\in\R^{n-1}$ with $\partial_u^2g(0)\ne0$. We decrease $\rho$ so that $\abs{\nabla g}\le\frac12$ and $\abs{\partial_u^2g}\ge\kappa>0$ on $\{\abs{x'}<\rho\}$. Fix $a\in C_c^\infty(\{\abs{x'}<\rho/3\})$ with $a\ge0$ and $\int a=1$.
+
+\emph{Step 1: an oscillatory integral.} For $\zeta'\in\R^{n-1}$ and $\zeta_n\ne0$ we have
+\begin{equation}\label{e:vdc}
+\Bigl|\int a(x')\,e\bigl(-\zeta'\cdot x'-\zeta_ng(x')\bigr)\,dx'\Bigr|\le C\abs{\zeta_n}^{-1/2} .
+\end{equation}
+Indeed, on every line parallel to $u$ the support of $a$ lies in an interval on which the second derivative of the phase $2\pi(\zeta'\cdot x'+\zeta_ng(x'))$ has a constant sign and absolute value at least $2\pi\kappa\abs{\zeta_n}$. By the second derivative test of van der Corput \cite[Chapter~VIII, Section~1.2]{St} the integral over the line is at most $C(\kappa\abs{\zeta_n})^{-1/2}$ times the integral of $\abs{\partial_ua}$ over the line. Integrate over the lines.
+
+\emph{Step 2: a smoothed indicator function.} Let $\varphi$ be a real Schwartz function on $\R^n$ whose Fourier transform $\hat\varphi(\xi)=\int\varphi(y)e(-\xi\cdot y)\,dy$ is smooth and supported in $\{\abs\xi<\frac12\}$, with $0\le\hat\varphi\le1$ and $\hat\varphi(0)=1$. Let $A=\Z^n\cap(NW+b)$ and $G(y)=\sum_{k\in A}\varphi(y-k)$. Then $\hat G(\xi)=\hat\varphi(\xi)\sum_{k\in A}e(-k\cdot\xi)$, and therefore
+\begin{equation}\label{e:Ghat}
+\int_{\R^n}\abs{\hat G(\xi)}\,d\xi\le\norm A .
+\end{equation}
+By Poisson's formula $\sum_{k\in\Z^n}\varphi(y-k)=\hat\varphi(0)=1$ for all $y$. Fix $R\ge2$ such that $\sum_{k\in\Z^n,\,\abs{k-y}\ge R}\abs{\varphi(y-k)}\le\frac14$ for all $y$. If all lattice points of the ball $B(y,R)$ belong to $A$, then $\abs{G(y)-1}\le\frac14$. If none of them belongs to $A$, then $\abs{G(y)}\le\frac14$.
+
+\emph{Step 3: two layers along the surface.} Let $\theta\in C_c^\infty((-1,1))$, $\theta\ge0$, $\int\theta=1$. With the coordinates in the theorem put
+\[
+\eta(Np+b+(x',x_n))=a\Bigl(\frac{x'}N\Bigr)\Bigl[\theta\Bigl(x_n-Ng\Bigl(\frac{x'}N\Bigr)+2R\Bigr)-\theta\Bigl(x_n-Ng\Bigl(\frac{x'}N\Bigr)-2R\Bigr)\Bigr] .
+\]
+Let $y=Np+b+(x',x_n)$ be a point where the first term is not $0$, and let $z=Np+b+(z',z_n)$ with $\abs{z-y}\le R$. For $N\ge N_0$ we have $\abs{z'}<\rho N$ and $\abs{z_n}<\rho N$, and
+\[
+z_n-Ng\Bigl(\frac{z'}N\Bigr)\le-2R+1+\abs{z_n-x_n}+\tfrac12\abs{z'-x'}\le-2R+1+\tfrac{\sqrt5}2R<0 .
+\]
+So $z\in NW+b$, and $\abs{G(y)-1}\le\frac14$. In the same way $B(y,R)$ does not meet $NW+b$ if the second term is not $0$ at $y$, and then $\abs{G(y)}\le\frac14$. Since $\int a(x'/N)\,dx'=N^{n-1}$, we get
+\begin{equation}\label{e:layers}
+\int G\eta\ \ge\ \tfrac34N^{n-1}-\tfrac14N^{n-1}=\tfrac12N^{n-1} .
+\end{equation}
+
+\emph{Step 4: the transform of $\eta$.} Substitute $x_n=v+Ng(x'/N)$ and $x'=Nw$. With $\xi=(\xi',\xi_n)$ in the same coordinates
+\[
+\abs{\hat\eta(\xi)}=N^{n-1}\Bigl|\int a(w)\,e\bigl(-N\xi'\cdot w-N\xi_ng(w)\bigr)\,dw\Bigr|\;\abs{\hat\theta(\xi_n)}\;\abs{e(2R\xi_n)-e(-2R\xi_n)} .
+\]
+The last factor is $2\abs{\sin4\pi R\xi_n}\le2(4\pi R\abs{\xi_n})^{1/2}$, and $\abs{\hat\theta}\le1$. By \eqref{e:vdc} with $\zeta_n=N\xi_n$ we get $\abs{\hat\eta(\xi)}\le CN^{n-1}(N\abs{\xi_n})^{-1/2}\abs{\xi_n}^{1/2}=CN^{n-3/2}$ for $\xi_n\ne0$, and $\hat\eta(\xi)=0$ for $\xi_n=0$.
+
+\emph{Step 5.} By \eqref{e:layers}, Parseval's formula and \eqref{e:Ghat}, $\frac12N^{n-1}\le\int\abs{\hat G}\,\abs{\hat\eta}\le CN^{n-3/2}\norm A$. This is \eqref{e:half}. Neither $C$ nor $N_0$ depends on $b$.\qed
+
+\subsection{Proof of Theorem~\ref{t:omin} and Corollary~\ref{c:gap}}
+We use the following facts on the fixed o-minimal structure \cite[4.2, 4.4 and 4.7]{DM}. Given finitely many definable subsets of $\R^n$, there is a partition of $\R^n$ into finitely many cells such that each of the sets is a union of cells. The cells can be chosen of class $C^2$: a cell of dimension $m$ is a connected $C^2$ submanifold of dimension $m$, and some projection $x\mapsto(x_{i_1},\dots,x_{i_m})$ is injective on it. A definable set has finitely many components. If $S\ne\emptyset$ is definable, then $\dim(\cl S\setminus S)<\dim S$, and $\dim f(S)\le\dim S$ for every definable map $f$.
+
+\begin{lemma}\label{l:count}
+Let $Z\subset\R^n$ be bounded and definable with $\dim Z\le n-1$. Then there is $C$ with $\#(\Z^n\cap(NZ+b))\le CN^{n-1}$ for all $N\ge1$ and $b\in\R^n$.
+\end{lemma}
+
+\begin{proof}
+It is enough to consider a bounded cell $S$ of dimension $m\le n-1$. Let $x\mapsto(x_{i_1},\dots,x_{i_m})$ be injective on $S$. Then a point $k\in\Z^n\cap(NS+b)$ is determined by the integers $k_{i_1},\dots,k_{i_m}$, and each of them has at most $CN$ possible values.
+\end{proof}
+
+Let $W$ be as in Theorem~\ref{t:omin}. Fix a partition of $\R^n$ into $C^2$ cells such that $W$ is a union of cells. For a cell $S$ of dimension $n-1$ let $S^\circ$ be the set of all $p\in S$ that have a neighbourhood which meets no cell of dimension at most $n-1$ except $S$. If $S'\ne S$ is a cell with $\dim S'\le n-1$, then $S\cap\cl S'\subset\cl S'\setminus S'$ has dimension at most $n-2$. Hence $\dim(S\setminus S^\circ)\le n-2$, and $S^\circ$ is open in $S$. Let $p\in S^\circ$. The surface $S$ divides a small ball with centre $p$ into two connected open sides. They are covered by the open cells, so each side lies in one open cell, and $W$ contains it or is disjoint from it. We call $p$ a \emph{jump point} if $W$ contains exactly one of the two sides. The set of the jump points is definable, and it is open in the union of the sets $S^\circ$.
+
+\begin{lemma}\label{l:flat}
+If the second fundamental form of the surface vanishes at every jump point, then $(\beta)$ holds.
+\end{lemma}
+
+\begin{proof}
+The set of the jump points has finitely many components, and each of them is a connected $C^2$ surface with a constant normal. So the jump points lie in finitely many hyperplanes $H_1,\dots,H_l$. Let $O$ be a component of $\R^n\setminus\bigcup H_i$. It is open and convex. \emph{We claim that $\dim(O\cap W)\le n-1$ or $\dim(O\setminus W)\le n-1$.} Otherwise there are balls $B_1\subset O\cap W$ and $B_2\subset O\setminus W$. Let $Z$ be the union of all cells of dimension at most $n-2$ and of all sets $S\setminus S^\circ$, so $\dim Z\le n-2$. Choose $y\in B_2$ in an open cell. The set $\{y+\tau(z-y):z\in Z,\ \tau\ge1\}$ has dimension at most $n-1$. So there is a point $x\in B_1$ in an open cell that does not belong to it, and the segment $[x,y]\subset O$ does not meet $Z$. Every point $q$ of $[x,y]$ lies in an open cell or in some $S^\circ$, and it is not a jump point. Let $\chi(q)=1$ if $W$ contains the open cell or both sides of $S$ at $q$, and $\chi(q)=0$ otherwise. This function is locally constant on $[x,y]$. But $\chi(x)=1$ and $\chi(y)=0$, a contradiction.
+
+Let $P$ be the union of all components $O$ with $\dim(O\setminus W)\le n-1$. By the claim $\dim(W\triangle P)\le n-1$. Each $O\subset P$ is contained in $\cl W$, so $P$ is bounded. A ball in $W$ meets some $O$ in an open set, and then $O\subset P$. So $P$ is a bounded polyhedron with interior points.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:omin}]
+If the second fundamental form does not vanish at some jump point $p$, then $W$ satisfies the hypothesis of Theorem~\ref{t:curved} at $p$, with a suitable choice of the direction of the $x_n$-axis. So $(\alpha)$ holds. Otherwise $(\beta)$ holds by Lemma~\ref{l:flat}.
+
+Since $N^{1/2}\ge\ln^nN$ for large $N$, \eqref{e:N} is clear in the case $(\alpha)$. In the case $(\beta)$ the polyhedron $P$ satisfies \eqref{e:N} with a constant $c_1(n)$ \cite[Theorem~1.7(1)]{I}. By Lemma~\ref{l:count}, applied to $W\triangle P$, the sets $\Z^n\cap(NW+b)$ and $\Z^n\cap(NP+b)$ differ in at most $CN^{n-1}\le N^{n-1/2}$ points for large $N$. By the stability theorem \cite[Theorem~1.5]{I} with $\eps=\frac12$ the set $W$ satisfies \eqref{e:N} with the constant $(4n)^{-n}c_1(n)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:gap}]
+Suppose that $(\alpha)$ does not hold. Then $\dim(W\triangle P)\le n-1$ for the polyhedron $P$ in the proof of Lemma~\ref{l:flat}, which is open. If a point of $\interior W$ were not in $\cl P$, a ball around it would be contained in $W\setminus P$; this is impossible. So $W=\cl(\interior W)\subset\cl P$. If a point of $P$ were not in the closed set $W$, a ball around it would be contained in $P\setminus W$; this is impossible, too. So $\cl P\subset W$. Hence $W=\cl P$ is a polyhedron.
+\end{proof}
+
+\section{Test functions}\label{s:test}
+From now on $n=2$. For a finite set $A\subset\Z^2$ and $y\in\Z$ let $P_y(\theta)=\sum_{x\in A_y}e(x\theta)$. So the exponential sum of $A$ is $\sum_yP_y(\theta)e(yt)$, $(\theta,t)\in\T^2$. For a function $u$ of $t$, which may also depend on $\theta$, let $\hat u(k)=\int_\T u(t)e(-kt)\,dt$, and let $\norm\cdot_2$ be the norm in $L^2(\T,dt)$. Let $\sgn z=z/\abs z$ for $z\ne0$ and $\sgn0=0$.
+
+\subsection{The construction}\label{s:constr}
+Let $B_1,\dots,B_J$ be finite nonempty sets of integers with $\min B_i>\max B_{i+1}$. We call them \emph{blocks}; they are numbered from above. Let $\cB=\bigcup B_i$, and let $w_y>0$, $y\in\cB$, be numbers with $\sum_{y\in B_i}w_y\le\frac12$ for all $i$. Let $G_y$, $y\in\cB$, be measurable functions of $\theta$ with $\abs{G_y}\le1$, and put
+\[
+f_i(\theta,t)=\sum_{y\in B_i}w_yG_y(\theta)e(-yt) .
+\]
+So $\abs{f_i}\le\frac12$. Let $u_i\ge\abs{f_i}$ be bounded real functions that are Lipschitz continuous in $t$. Put
+\[
+h_i=\hat u_i(0)+2\sum_{k\ge1}\hat u_i(-k)e(-kt),\qquad F=\sum_{i=1}^Jf_i\prod_{q=i+1}^Je^{-h_q} .
+\]
+Then $\re h_i=u_i$, because $u_i$ is real. Let
+\[
+\kappa_i=\exp\Bigl(-\sum_{q>i}\hat u_q(0)\Bigr)\in(0,1],\qquad\eta_i=\sqrt2\,\sum_{q>i}\norm{u_q-\hat u_q(0)}_2 .
+\]
+These numbers may depend on $\theta$.
+
+\begin{lemma}\label{l:F}
+$(a)$ $\abs F\le2$.
+
+$(b)$ $\prod_{q>i}e^{-h_q}=\sum_{k\ge0}\pi_i(k)e(-kt)$ with $\pi_i(0)=\kappa_i$ and $\bigl(\sum_{k\ge1}\abs{\pi_i(k)}^2\bigr)^{1/2}\le\eta_i$.
+
+$(c)$ Let $c_y=\int_\T F\,e(yt)\,dt$. Then
+\[
+c_y=\sum_i\ \sum_{y'\in B_i,\ y'\le y}w_{y'}G_{y'}\,\pi_i(y-y') .
+\]
+In particular $c_y=0$ for $y<\min B_J$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $F_1=f_1$ and $F_i=F_{i-1}e^{-h_i}+f_i$, so $F=F_J$. If $\abs{F_{i-1}}\le2$, then $\abs{F_i}\le2e^{-\abs{f_i}}+\abs{f_i}\le2$, because $2e^{-v}+v\le2$ for $0\le v\le\frac12$.
+
+(b) For fixed $\theta$ the function $h_q$ is the boundary value of a function that is analytic in $\zeta=e(-t)$, $\abs\zeta<1$, continuous for $\abs\zeta\le1$, and has a nonnegative real part. So the product is the boundary value of a bounded analytic function, and its value at $\zeta=0$ is $\kappa_i$. For numbers $\alpha_q,\beta_q$ of modulus at most $1$ we have $\abs{\prod\alpha_q-\prod\beta_q}\le\sum\abs{\alpha_q-\beta_q}$, and $\abs{e^{-v}-e^{-v'}}\le\abs{v-v'}$ if $\re v,\re v'\ge0$. Hence
+\[
+\Bigl(\sum_{k\ge1}\abs{\pi_i(k)}^2\Bigr)^{1/2}=\Bigl\|\prod_{q>i}e^{-h_q}-\prod_{q>i}e^{-\hat u_q(0)}\Bigr\|_2\le\sum_{q>i}\norm{h_q-\hat u_q(0)}_2=\eta_i .
+\]
+(c) Multiply the two expansions.
+\end{proof}
+
+The next lemma controls the interaction of different rows. It is important that the functions $G_y$ are truncated at the same height for all $y$.
+
+\begin{lemma}\label{l:inter}
+Fix $\theta$. Let $E\supset\cB$ be a finite set of integers such that all elements of $E\setminus\cB$ are smaller than $\min B_J$, and let $a_y\in\C$, $y\in E$. Let $\psi\colon[0,\infty)\to[0,1]$ be nondecreasing, $\phi(v)=v\psi(v)$, and $G_y=\overline{\sgn a_y}\,\psi(\abs{a_y})$ for $y\in\cB$. Let $W_i=(\sum_{y\in B_i}w_y^2)^{1/2}$ and $E_i=\#\{y\in E:y\ge\min B_i\}$. Suppose that
+\begin{equation}\label{e:I}
+E_i^{1/2}\eta_i\le\tfrac14\kappa_i\quad\text{for all }i,
+\end{equation}
+\begin{equation}\label{e:II}
+\sum_{i\ge j}W_i\eta_i\le\tfrac14\kappa_jw_y\quad\text{for all }j\text{ and all }y\in B_j .
+\end{equation}
+Then
+\[
+\re\sum_{y\in E}a_yc_y\ \ge\ \frac12\sum_i\kappa_i\sum_{y\in B_i}w_y\,\phi(\abs{a_y}) .
+\]
+\end{lemma}
+
+\begin{proof}
+Insert Lemma~\ref{l:F}(c). The terms with $y'=y$ give $\sum_i\kappa_i\sum_{y\in B_i}w_y\phi(\abs{a_y})$. The other terms are in absolute value at most
+\[
+\sum_i\sum_{y'\in B_i}w_{y'}\sum_{y\in E,\,y>y'}\abs{\pi_i(y-y')}\,\abs{a_y}\,\psi(\abs{a_{y'}}) .
+\]
+Since $\psi$ is nondecreasing, we have
+\begin{equation}\label{e:mono}
+\abs{a_y}\,\psi(\abs{a_{y'}})\le\phi(\abs{a_y})+\phi(\abs{a_{y'}}) :
+\end{equation}
+if $\abs{a_{y'}}\le\abs{a_y}$, the left side is at most $\phi(\abs{a_y})$, and otherwise it is at most $\phi(\abs{a_{y'}})$. So there are two sums to estimate. For $y'\in B_i$ there are at most $E_i$ elements $y>y'$ of $E$. By Cauchy's inequality and \eqref{e:I}, $\sum_{y\in E,\,y>y'}\abs{\pi_i(y-y')}\le E_i^{1/2}\eta_i\le\frac14\kappa_i$. So the terms with $\phi(\abs{a_{y'}})$ contribute at most a quarter of the main sum. In the terms with $\phi(\abs{a_y})$ we have $y\in\cB$, because no $y'\in\cB$ is smaller than an element of $E\setminus\cB$. Let $y\in B_j$. Then only $i\ge j$ occur, and $\sum_{y'\in B_i,\,y'<y}w_{y'}\abs{\pi_i(y-y')}\le W_i\eta_i$. By \eqref{e:II} these terms, too, contribute at most a quarter of the main sum.
+\end{proof}
+
+\subsection{Blocks of full rows}\label{s:param}
+Let $\varrho=1024$, let $k_1\ge1$ be an integer, $k_i=k_1\varrho^{i-1}$ for $i\ge2$, and $k_0=0$. Let $h_1>h_2>\dots>h_M$ be integers with $M\ge k_J$, and
+\begin{equation}\label{e:param}
+B_i=\{h_k:k_{i-1}<k\le k_i\},\qquad w_y=\frac1{2(k_i-k_{i-1})}\ \text{ for }y\in B_i,\qquad u_i=\abs{f_i}\qquad(1\le i\le J).
+\end{equation}
+Then $k_i-k_{i-1}\ge\frac12k_i$, and $W_i=\frac12(k_i-k_{i-1})^{-1/2}$ is $\frac12k_1^{-1/2}$ for $i=1$ and at most $(2k_i)^{-1/2}$ for all $i$. Since $\abs{G_y}\le1$, $\hat u_i(0)\le\norm{f_i}_2\le W_i$. Therefore
+\begin{equation}\label{e:eta}
+\sum_{q>1}W_q\le0.03\,k_1^{-1/2},\qquad\kappa_i\ge e^{-0.03}\ge0.97,\qquad\eta_i\le\sqrt2\sum_{q>i}W_q\le\sum_{q>i}k_q^{-1/2}\le\tfrac1{31}k_i^{-1/2} .
+\end{equation}
+Let $E=\{h_1,\dots,h_M\}$. Then $E_i=k_i$, and \eqref{e:I} holds, since $\frac1{31}<\frac14\cdot0.97$. The left side of \eqref{e:II} is at most $\frac1{31\sqrt2}\sum_{i\ge j}k_i^{-1}\le0.03\,k_j^{-1}$, and the right side is at least $\frac14\cdot\frac{0.97}{2k_j}\ge0.12\,k_j^{-1}$. So Lemma~\ref{l:inter} can be applied to these blocks and this set $E$.
+
+\begin{lemma}\label{l:onerow}
+Let $B\subset\Z$ be finite, and let $1\le k_1\le\abs B$ be an integer. Put $J=1+\lfloor\ln(\abs B/k_1)/\ln\varrho\rfloor$. There is a measurable function $g$ on $\T$ with $\abs g\le2$, $\norm g_2\le k_1^{-1/2}$ and
+\[
+\re\int_\T\sum_{b\in B}e(b\theta)\,g(\theta)\,d\theta\ge\frac J5 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $h_1>h_2>\dots$ be the elements of $B$. Use the construction with \eqref{e:param} and $G_y=1$; then nothing depends on $\theta$, and we write $\theta$ for the variable $t$. Let $g=F$. Lemma~\ref{l:inter} with $a_y=1$ and $\psi\equiv1$ gives $\re\sum_{b\in B}c_b\ge\frac12\cdot0.97\cdot\frac J2\ge\frac J5$, and the left side is the integral in the lemma. By Lemma~\ref{l:F}(a) $\abs g\le2$. Since $\abs{e^{-h_q}}\le1$, we have $\norm g_2\le\sum_i\norm{f_i}_2\le\sum_iW_i\le k_1^{-1/2}$ by \eqref{e:eta}.
+\end{proof}
+
+For $\lambda\ge1$ let $\psi_\lambda(v)=\min(1,v/\lambda)$, $\phi_\lambda(v)=v\psi_\lambda(v)$, and for a finite set $B\subset\Z$ let
+\[
+\Phi_\lambda(B)=\int_\T\phi_\lambda\Bigl(\Bigl|\sum_{b\in B}e(b\theta)\Bigr|\Bigr)\,d\theta .
+\]
+\begin{lemma}\label{l:trunc}
+$(a)$ There are absolute constants $c_1\in(0,1)$ and $C_1\ge1$ with $\Phi_\lambda(B)\ge c_1\ln(\abs B/\lambda)-C_1$ for all nonempty finite sets $B\subset\Z$ and all $\lambda\ge1$.
+
+$(b)$ Let $P=\sum_{b\in B}e(b\theta)$. Then $\int_\T\psi_\lambda(\abs P)^2\,d\theta\le\min\{\abs B\lambda^{-2},\ \Phi_\lambda(B)\lambda^{-1}\}$.
+\end{lemma}
+
+\begin{proof}
+(a) If $\abs B<2\lambda$, the right side is negative. Let $\abs B\ge2\lambda$, let $k_1=\lceil\lambda\rceil\le\abs B$, and let $g$ and $J$ be as in Lemma~\ref{l:onerow}. Let $p$ be the integral of $\abs P$ over $\{\abs P\ge\lambda\}$ and $r=\lambda^{-1}$ times the integral of $\abs P^2$ over $\{\abs P<\lambda\}$. So $\Phi_\lambda(B)=p+r$, and by Cauchy's inequality
+\[
+\frac J5\le\Bigl|\int Pg\Bigr|\le2p+(\lambda r)^{1/2}\norm g_2\le2p+r^{1/2}\le3\,\Phi_\lambda(B)+1 .
+\]
+Since $k_1\le2\lambda$, $J\ge\ln(\abs B/2\lambda)/\ln\varrho$.
+
+(b) We have $\psi_\lambda(v)^2\le v^2\lambda^{-2}$ and $\psi_\lambda(v)^2\le v\psi_\lambda(v)\lambda^{-1}$. Use $\int\abs P^2=\abs B$.
+\end{proof}
+
+Since $\phi_\lambda(v)\le v$, part (a) with $\lambda=1$ contains the inequality of McGehee, Pigno and Smith and Konyagin, $\norm B\ge c_1\ln\abs B-C_1$.
+
+\section{Full rows and few other points}\label{s:proofrows}
+\begin{proof}[Proof of Theorem~\ref{t:rows}]
+Let $\lambda=X^{1-3\alpha/8}$, $k_1=\lceil M^{1-\beta}\rceil$ and $J=1+\lfloor\ln(M/k_1)/\ln\varrho\rfloor$, so $k_J\le M$. Let $h_1>\dots>h_M$ be the elements of $H$. We use the blocks \eqref{e:param} with $G_y=\overline{\sgn P_y}\,\psi_\lambda(\abs{P_y})$, $y\in\cB$, and the function $F$. By Lemma~\ref{l:F}(a) and (c)
+\begin{equation}\label{e:pair}
+2\norm A\ge\Bigl|\int_{\T^2}F(\theta,t)\sum_yP_y(\theta)e(yt)\,d\theta\,dt\Bigr|=\Bigl|\sum_y\int_\T P_yc_y\,d\theta\Bigr| .
+\end{equation}
+
+\emph{Rows in $H$.} For every $\theta$ we apply Lemma~\ref{l:inter} with $E=H$, $a_y=P_y(\theta)$ and $\psi=\psi_\lambda$; this is possible by Section~\ref{s:param}. We integrate over $\theta$. Since $\sum_{y\in B_i}w_y=\frac12$,
+\[
+\re\sum_{y\in H}\int_\T P_yc_y\,d\theta\ \ge\ \frac{0.97}2\sum_i\sum_{y\in B_i}w_y\Phi_\lambda(A_y)\ \ge\ 0.24\,J\,\min_{y\in H}\Phi_\lambda(A_y) .
+\]
+By Lemma~\ref{l:trunc}(a) and \eqref{e:rows}, $\Phi_\lambda(A_y)\ge c_1\frac\alpha8\ln X-C_1\ge\frac{c_1\alpha}{16}\ln X$ for $y\in H$, if $C\ge16C_1/c_1$. Moreover $k_1\le2M^{1-\beta}$, so $J\ge(\beta\ln M-\ln2)/\ln\varrho\ge\beta\ln M/(2\ln\varrho)$, if $C\ge2$. So the rows in $H$ contribute at least $c_2\,\alpha\beta\ln X\ln M$ with an absolute constant $c_2>0$.
+
+\emph{Other rows.} By Cauchy's inequality in $(\theta,y)$ and Parseval's formula,
+\[
+\Bigl|\sum_{y\notin H}\int_\T P_yc_y\,d\theta\Bigr|\le\Bigl(\sum_{y\notin H}\abs{A_y}\Bigr)^{1/2}\norm F_{L^2(\T^2)} .
+\]
+Since $\abs{e^{-h_q}}\le1$, $\norm F_{L^2(\T^2)}\le\sum_i\norm{f_i}_{L^2(\T^2)}\le\max_{y\in\cB}\norm{G_y}_{L^2(\T)}\sum_iW_i$. By Lemma~\ref{l:trunc}(b) and \eqref{e:rows}, $\norm{G_y}_{L^2(\T)}^2\le\abs{A_y}\lambda^{-2}\le X^{-1+\alpha}$, and $\sum_iW_i\le k_1^{-1/2}\le M^{-(1-\beta)/2}$. So by \eqref{e:rows} the other rows contribute at most
+\[
+\bigl(X^{1-\alpha}M^{1-\beta}\bigr)^{1/2}\,X^{-(1-\alpha)/2}\,M^{-(1-\beta)/2}=1 .
+\]
+Hence $2\norm A\ge c_2\,\alpha\beta\ln X\ln M-1$. This is at least $\frac12c_2\,\alpha\beta\ln X\ln M$ if $c_2C^2\ge2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:rows}]
+Let $H$ be the set of the heights of the rows with at least $\delta X$ points, $M=\abs H\ge\kappa Y$, and $\alpha=\beta=\frac\eps2$. For $X,Y\ge X_0$ we have $\delta X\ge X^{1-\alpha/4}$, and $(XY)^{1-\eps}\le X^{1-\alpha}(\kappa Y)^{1-\beta}\le X^{1-\alpha}M^{1-\beta}$. So Theorem~\ref{t:rows} gives $\norm A\ge\frac c4\,\eps^2\ln X\ln(\kappa Y)\ge\frac c8\,\eps^2\ln X\ln Y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:classes}]
+\emph{Restriction to one residue class.} For $\sigma\in\{0,\dots,Q-1\}$ let $A^\sigma=\{(x,y)\in A:x\equiv\sigma\bmod Q\}$. Let $D_A(\theta,t)=\sum_{(x,y)\in A}e(x\theta+yt)$. Then $D_{A^\sigma}(\theta,t)=\frac1Q\sum_{a=0}^{Q-1}e(-\frac{a\sigma}Q)\,D_A(\theta+\frac aQ,t)$. So $\norm{A^\sigma}\le\norm A$.
+
+\emph{Choice of $\sigma$.} Let $n_\sigma=\#\{y\in\cG:\sigma\in S_y\}\le Y$. Since $\sum_\sigma n_\sigma=\sum_{y\in\cG}\abs{S_y}\ge\kappa QY$, there are at least $\frac\kappa2Q$ numbers $\sigma$ with $n_\sigma\ge\frac\kappa2Y$. The sets $A^\sigma$ have together at most $(XY)^{1-\eps}$ points on rows $y\notin\cG$. So we can choose $\sigma$ such that $n_\sigma\ge\frac\kappa2Y$ and at most $\frac2{\kappa Q}(XY)^{1-\eps}$ points of $A^\sigma$ lie on rows $y\notin\cG$.
+
+\emph{Rescaling.} Let $A'=\{(x,y):(\sigma+Qx,y)\in A\}$ and $X'=\lceil X/Q\rceil\ge X^\eps$. Then $\norm{A'}=\norm{A^\sigma}$, and every row of $A'$ has at most $X'$ points. Let $y\in\cG$. If $\sigma\in S_y$, then $A'_y$ corresponds to all $x\equiv\sigma$ in $I_y$, and $\abs{A'_y}\ge\lfloor X/Q\rfloor\ge\frac12X'$. If $\sigma\notin S_y$, then $A'_y=\emptyset$. So at least $\frac\kappa2Y$ rows of $A'$ have at least $\frac12X'$ points, and for large $X$ and $Y$ the other rows contain together at most
+\[
+\frac2{\kappa Q}(XY)^{1-\eps}\le(XY)^{-\eps/2}\,\frac{XY}Q\le\Bigl(\frac{XY}Q\Bigr)^{1-\eps/2}\le(X'Y)^{1-\eps/2}
+\]
+points. Corollary~\ref{c:rows} with $(\frac\eps2,\frac12,\frac\kappa2)$ in place of $(\eps,\delta,\kappa)$ gives $\norm A\ge\norm{A'}\ge c\ln X'\ln Y\ge c\,\eps\ln X\ln Y$.
+\end{proof}
+
+\emph{The example after Theorem~\ref{t:classes}.} Shift the heights by $N$, and let $X=N$, $Y=3N$, $\eps=\frac15$ and $Q=2^{\lfloor\frac12\log_2N\rfloor}\le X^{4/5}$. A power $m_y\le Q$ of $2$ divides $Q$. So $\cG$ can be the set of the heights of the rows of the square and of the rows with $m_y\le Q$. The first ones have $\abs{S_y}=Q$, so $\kappa=\frac13$ is possible. A row with $m_y>Q$ has at most $N/Q+1\le3N^{1/2}$ points. So the rows outside $\cG$ have together at most $6N^{3/2}\le(XY)^{4/5}$ points for large $N$.
+
+\section{Arbitrarily many sparse rows}\label{s:proofsparse}
+In this section we prove Theorem~\ref{t:sparse}. Let $A$, $s$, $E$, $H$, $r$, $L$ and $\Lambda$ be as in the theorem, and let $l=\ln(e^2L\Lambda)\ge2$. Let $c_3\in(0,1)$ be a small absolute constant, which is chosen below, and put
+\[
+J=\Bigl\lfloor c_3\Bigl(\frac{\eps L}l\Bigr)^{1/2}\Bigr\rfloor .
+\]
+\emph{The case $J=0$.} Then $\eps^{3/2}(L/l)^{1/2}\ln s\le\frac\eps{c_3}\ln s$. Since $L\ge1$, there is $y\in H$. The norm of one row is at most $\norm A$, so $\norm A\ge\Phi_1(A_y)\ge c_1\ln s-C_1\ge\frac{c_1}2\ln s$ for $s\ge s_0$, by Lemma~\ref{l:trunc}(a). This is the theorem with $c\le\frac12c_1c_3$. From now on let $J\ge1$.
+
+\emph{Parameters.} Let $\rho=\lceil(16eJ\Lambda)^2\rceil$, $k_0=0$ and $k_i=\rho^i$ for $1\le i\le J$. Then $n_i:=k_i-k_{i-1}\ge\frac12k_i$. We have $l\le c_3^2\eps L\le c_3^2L$ and $J\le L$, so $\ln\rho\le C_2l$ with an absolute constant $C_2$. Hence
+\begin{equation}\label{e:kJ}
+\ln k_J=J\ln\rho\le c_3\Bigl(\frac Ll\Bigr)^{1/2}C_2\,l=c_3C_2(Ll)^{1/2}\le c_3^2C_2L\le L\le\ln r,
+\end{equation}
+if $c_3^2C_2\le1$. We choose $c_3$ in this way. So $k_J\le r$. Moreover $J^2\le\eps L\le\eps\ln s$. The blocks are
+\[
+B_1=\{y\in E:y\ge h_{k_1}\},\qquad B_i=\{y\in E:h_{k_i}\le y<h_{k_{i-1}}\}\quad(2\le i\le J) .
+\]
+Then $\abs{B_i\cap H}=n_i$, and $\abs{B_i}\le\Lambda k_i\le2\Lambda n_i$ by \eqref{e:order}. Let $w_y=\frac1{4n_i}$ for $y\in B_i\cap H$ and $w_y=\frac1{8\Lambda n_i}$ for $y\in B_i\setminus H$. So $\sum_{y\in B_i}w_y\le\frac12$ and $w_y\ge\frac1{8\Lambda k_i}$ on $B_i$.
+
+Let $\lambda=s^{1-\eps/2}$, $G_y=\overline{\sgn P_y}\,\psi_\lambda(\abs{P_y})$ for $y\in\cB$, and
+\[
+u_i=\frac J2\abs{f_i}^2+\frac1{2J}\ \ge\ \abs{f_i} .
+\]
+These functions are trigonometric polynomials in $t$. This will be used for the sparse rows.
+
+\emph{The conditions \eqref{e:I} and \eqref{e:II}.} We have $W_i^2\le\frac12\max_{B_i}w_y\le\frac1{8n_i}\le\frac1{4k_i}$, and $\norm{f_i}_2\le W_i$ for every $\theta$. So $\hat u_i(0)\le\frac J{8k_i}+\frac1{2J}$, the sum of these numbers over $i$ is at most $\frac J{4\rho}+\frac12\le1$, and $\kappa_i\ge e^{-1}$. Since $\norm{u_q-\hat u_q(0)}_2\le\frac J2\cdot\frac12\norm{f_q}_2\le\frac J8k_q^{-1/2}$,
+\[
+\eta_i\le\frac{\sqrt2J}8\sum_{q>i}k_q^{-1/2}\le\frac J2\,\rho^{-1/2}k_i^{-1/2} .
+\]
+We use the set $E$ of the theorem. Its elements outside $\cB$ are smaller than $h_{k_J}=\min B_J$, and $E_i\le\Lambda k_i$ by \eqref{e:order}. As $\rho^{1/2}\ge16eJ\Lambda$, we get $E_i^{1/2}\eta_i\le\frac J2\Lambda^{1/2}\rho^{-1/2}\le\frac1{32e}$, which is \eqref{e:I}, and
+\[
+\sum_{i\ge j}W_i\eta_i\le\frac J4\rho^{-1/2}\sum_{i\ge j}\frac1{k_i}\le\frac J2\,\rho^{-1/2}\frac1{k_j}\le\frac1{32e\Lambda k_j}\le\frac14\kappa_jw_y\qquad(y\in B_j),
+\]
+which is \eqref{e:II}.
+
+\emph{Rows in $E$.} We apply Lemma~\ref{l:inter} with $a_y=P_y(\theta)$ and integrate over $\theta$. With $\cM=\sum_i\sum_{y\in B_i}w_y\Phi_\lambda(A_y)$ we get
+\begin{equation}\label{e:rowsE}
+\re\sum_{y\in E}\int_\T P_yc_y\,d\theta\ge\frac{\cM}{2e},\qquad\cM\ge\frac J4\min_{y\in H}\Phi_\lambda(A_y)\ge\frac J4\Bigl(\frac{c_1\eps}2\ln s-C_1\Bigr)\ge\frac{c_1}{16}\,\eps J\ln s
+\end{equation}
+for $s\ge s_0(\eps)$, because $\abs{A_y}/\lambda\ge s^{\eps/2}$ for $y\in H$.
+
+\emph{Sparse rows.} For $v(\theta,t)=\sum_kv_k(\theta)e(kt)$ let $\norm v_\cW=\sum_k\sup_\theta\abs{v_k(\theta)}$. This norm is submultiplicative and does not change if $v$ is replaced by $\bar v$. We have $\norm{f_i}_\cW\le\frac12$, so $\norm{u_i}_\cW\le\frac J8+\frac1{2J}$. As $u_i$ is real, $\norm{h_i}_\cW\le\norm{u_i}_\cW$. Hence
+\begin{equation}\label{e:wiener}
+\sum_{k\ge0}\sup_\theta\abs{\pi_i(k)}=\Bigl\|\prod_{q>i}e^{-h_q}\Bigr\|_\cW\le\exp\Bigl(\sum_q\norm{h_q}_\cW\Bigr)\le e^{J^2/8+1/2}\le2s^{\eps/8} .
+\end{equation}
+By Lemma~\ref{l:F}(c), \eqref{e:wiener}, Lemma~\ref{l:trunc}(b) and $v^{1/2}\le1+v$,
+\[
+\sum_{y\in\Z}\norm{c_y}_{L^2(d\theta)}\le2s^{\eps/8}\sum_i\sum_{y'\in B_i}w_{y'}\norm{G_{y'}}_{L^2(d\theta)}\le2s^{\eps/8}\lambda^{-1/2}\Bigl(\frac J2+\cM\Bigr) .
+\]
+For $y\notin E$ we have $\norm{P_y}_{L^2(d\theta)}=\abs{A_y}^{1/2}\le s^{(1-\eps)/2}$. So
+\begin{equation}\label{e:thin}
+\Bigl|\sum_{y\notin E}\int_\T P_yc_y\,d\theta\Bigr|\le s^{(1-\eps)/2}\cdot2s^{\eps/8}\cdot s^{-1/2+\eps/4}\Bigl(\frac J2+\cM\Bigr)=2s^{-\eps/8}\Bigl(\frac J2+\cM\Bigr) .
+\end{equation}
+
+\emph{Conclusion.} The inequality \eqref{e:pair} holds here, too. By \eqref{e:rowsE} the number $\frac J2$ is at most $\cM$ for $s\ge s_0(\eps)$, and \eqref{e:thin} is at most $\cM/(4e)$. So $2\norm A\ge\cM/(4e)$, and
+\[
+\norm A\ge\frac{c_1}{128e}\,\eps J\ln s\ge\frac{c_1c_3}{256e}\,\eps^{3/2}\ln s\,\Bigl(\frac Ll\Bigr)^{1/2},
+\]
+because $J\ge\frac{c_3}2(\eps L/l)^{1/2}$. This proves Theorem~\ref{t:sparse}. The reflection $y\mapsto-y$ does not change $\norm A$.\qed
+
+\begin{remark}
+The square root has one source: by \eqref{e:wiener} there can be only about $(\eps\ln s)^{1/2}$ blocks. This estimate is needed because there is no condition on the number of the points on the sparse rows.
+\end{remark}
+
+\section{The lattice statement}\label{s:prooflattice}
+Let $e=(p,q)$ be primitive, $m=\max(\abs p,\abs q)$, and choose $e'=(p',q')\in\Z^2$ with $pq'-qp'=1$. Every $k\in\Z^2$ is $k=xe+ye'$ with unique $x,y\in\Z$, and $y=pk_2-qk_1$. So for a finite set $R\subset\Z^2$ the row at the height $j$ of
+\begin{equation}\label{e:change}
+A=\{(x,y)\in\Z^2:xe+ye'\in R\}
+\end{equation}
+corresponds to $R\cap\ell_j$. The exponential sum of $R$ at $t$ is that of $A$ at $(e\cdot t,e'\cdot t)$, and $t\mapsto(e\cdot t,e'\cdot t)$ preserves the measure of $\T^2$. Hence $\norm A=\norm R$ and $\abs{A_j}=\abs{R\cap\ell_j}$.
+
+\begin{lemma}\label{l:longlines}
+If $N/m\ge16$, then at least $mN/3$ of the lines $\ell_j$ contain at least $N/(4m)$ points of $Q_N$. If $R\subset[-CN,CN]^2$ with $C\ge1$, then $\abs{R\cap\ell_j}\le3CN/m$ for all $j$, and $R$ meets at most $5CmN$ of the lines $\ell_j$.
+\end{lemma}
+
+\begin{proof}
+By symmetry let $\abs p=m\ge\abs q$. If the real line that contains $\ell_j$ meets $\{k_1=\frac{N-1}2\}$ at a height in $[\frac N4,\frac{3N}4-1]$, then it stays in $[0,N-1]^2$ for $\abs{k_1-\frac{N-1}2}\le\frac N4-1$, because its slope $q/p$ is in $[-1,1]$. The first coordinates of the points of $\ell_j$ form a progression with difference $m$. So $\ell_j$ contains at least $(\frac N2-2)/m-1\ge N/(4m)$ points of $Q_N$. For $k_1=\frac{N-1}2$ and $k_2\in[\frac N4,\frac{3N}4-1]$ the number $pk_2-qk_1$ runs through an interval of length $m(\frac N2-1)$. It contains at least $m(\frac N2-1)-1\ge mN/3$ integers $j$. The other statements are clear: $\abs{R\cap\ell_j}\le2CN/m+1$, and $\abs{pk_2-qk_1}\le2CmN$ for $k\in[-CN,CN]^2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:full}]
+Let $A$ be as in \eqref{e:change}, $X=N/m\ge N^{c_0}$, $\alpha=\frac\eps2$, $\beta=\frac{c_0\eps}8$, $H=\{j:\abs{A_j}\ge X^{1-\alpha/4}\}$ and $M=\abs H$. We check \eqref{e:rows} for large $N$. Then $\frac X4\ge X^{1-\alpha/4}$, and Lemma~\ref{l:longlines} gives $\abs{A_j}\le3CX\le X^{1+\alpha/4}$ for all $j$ and $\frac13mN\le M\le5CmN\le5CN^2$. Since $N^{2\beta}=N^{c_0\eps/4}\le X^{\eps/4}$,
+\[
+X^{1-\alpha}M^{1-\beta}=XM\,X^{-\eps/2}M^{-\beta}\ge\frac{N^2}3\,X^{-\eps/2}\,\frac{N^{-2\beta}}{5C}\ge\frac{N^2}{15C}\,X^{-3\eps/4}\ge N^2X^{-\eps} .
+\]
+By hypothesis the right side is at least the number of the points of $A$ on the rows $j\notin H$. Moreover $\alpha\ln X$ and $\beta\ln M$ are large for large $N$. So Theorem~\ref{t:rows} gives $\norm R\ge c\cdot\frac\eps2\cdot\frac{c_0\eps}8\ln X\ln M$, and $\ln X\ge c_0\ln N$, $\ln M\ge\frac12\ln N$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:middle}]
+By Corollary~\ref{c:full} more than $N^2(N/m)^{-\eps}$ points of $R$ lie on lines $\ell_j$ with fewer than $(N/m)^{1-\eps/8}$ points of $R$. By Lemma~\ref{l:longlines} the lines with at most $(N/m)^{1-2\eps}$ points contain together at most $5CmN(N/m)^{1-2\eps}=5CN^2(N/m)^{-2\eps}\le\frac12N^2(N/m)^{-\eps}$ points for large $N$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:orderlines}]
+(a) We apply Theorem~\ref{t:sparse} to the set $A$ in \eqref{e:change}. For large $N$ we have $s\ge\frac15N^{c_0}\ge s_0(\eps)$ and $\ln s\ge\frac{c_0}2\ln N$. By Lemma~\ref{l:longlines} $r=\abs H\ge\frac N3$. So $\frac{c_0}2\ln N\le L\le\ln N$, and $\ln(e^2L\Lambda)\le2(\ln\ln N+\ln\Lambda)$. The theorem gives the bound with a constant that depends only on $c_0$ and $\eps$.
+
+(b) Suppose that $\#\{j\in E:j\ge h_k\}\le N^\kappa k$ for all $k\le\abs H$. If $N$ is so large that $\ln\ln N\le\kappa\ln N$, then (a) with $\Lambda=N^\kappa$ gives
+\[
+\norm R\ge c\ln N\,(2\kappa)^{-1/2}\ge2K\ln N ,
+\]
+a contradiction. For the reverse order replace $e$ by $-e$; then $\ell_j$ becomes $\ell_{-j}$.
+\end{proof}
+
+\section{Rows of intermediate size}\label{s:middle}
+Theorem~\ref{t:rows} remains true, with a small loss, if there are also rows of intermediate size, as long as they do not outnumber the full rows too much. The proof is a combination of those of Theorems~\ref{t:rows} and~\ref{t:sparse}.
+
+\begin{theorem}\label{t:middle}
+There are absolute constants $c,C>0$ with the following property. Let $\alpha,\beta\in(0,1]$, $\Lambda\ge1$, $X>1$, and let $M\ge2$ be an integer with $\alpha\ln X\ge C$ and $\beta\ln M\ge C\ln(2\Lambda)$. Let $A\subset\Z^2$ be finite, let $H\subset E$ be finite sets of integers, and let $h_1>\dots>h_M$ be the elements of $H$. Suppose that
+\[
+\abs{A_y}\ge X^{1-\alpha/4}\ (y\in H),\qquad\abs{A_y}\le X^{1+\alpha/4}\ (y\in E),\qquad\sum_{y\notin E}\abs{A_y}\le X^{1-\alpha}M^{1-\beta},
+\]
+\begin{equation}\label{e:middle}
+\#\{y\in E:y\ge h_k\}\le\Lambda k\qquad\text{for }M^{1-\beta}\le k\le M .
+\end{equation}
+Then $\displaystyle\norm A\ge c\,\alpha\beta\,\frac{\ln X\,\ln M}{\ln(2\Lambda)}$.
+\end{theorem}
+
+\begin{proof}
+Let $\rho=\lceil2^{12}\Lambda^2\rceil$, $\lambda=X^{1-3\alpha/8}$, $k_1=\lceil M^{1-\beta}\rceil$, $k_i=k_1\rho^{i-1}$, $k_0=0$ and $J=1+\lfloor\ln(M/k_1)/\ln\rho\rfloor$, so $k_J\le M$. Let $n_i=k_i-k_{i-1}\ge\frac12k_i$. The blocks $B_i$ and the weights $w_y$ are defined with these numbers as in Section~\ref{s:proofsparse}. By \eqref{e:middle} we have again $\abs{B_i}\le2\Lambda n_i$, $\sum_{B_i}w_y\le\frac12$ and $w_y\ge\frac1{8\Lambda k_i}$. Let $G_y=\overline{\sgn P_y}\,\psi_\lambda(\abs{P_y})$ and $u_i=\abs{f_i}$. Then $W_i\le\frac12k_i^{-1/2}$ and $\hat u_i(0)\le\norm{f_i}_2\le W_i$. As $\rho^{1/2}\ge64\Lambda$,
+\[
+\kappa_i\ge\exp\Bigl(-\sum_{q\ge2}W_q\Bigr)\ge0.98,\qquad\eta_i\le\sqrt2\sum_{q>i}W_q\le0.8\,\rho^{-1/2}k_i^{-1/2}\le\frac1{80\Lambda}k_i^{-1/2} .
+\]
+The elements of $E\setminus\cB$ are smaller than $\min B_J$, and $E_i\le\Lambda k_i$. So $E_i^{1/2}\eta_i\le\frac1{80}$, and for $y\in B_j$
+\[
+\sum_{i\ge j}W_i\eta_i\le\frac1{160\Lambda}\sum_{i\ge j}\frac1{k_i}\le\frac1{150\Lambda k_j}\le\frac14\cdot\frac{0.98}{8\Lambda k_j}\le\frac14\kappa_jw_y .
+\]
+Hence Lemma~\ref{l:inter} can be applied with $a_y=P_y(\theta)$, $y\in E$. As in Section~\ref{s:proofrows} the rows in $E$ contribute at least
+\[
+\frac{0.98}2\sum_i\sum_{y\in B_i\cap H}\frac{\Phi_\lambda(A_y)}{4n_i}\ge0.12\,J\,\min_{y\in H}\Phi_\lambda(A_y)\ge0.12\cdot\frac{\beta\ln M-\ln2}{\ln\rho}\cdot\frac{c_1\alpha}{16}\ln X\ge c_4\,\alpha\beta\,\frac{\ln X\ln M}{\ln(2\Lambda)}
+\]
+with an absolute constant $c_4>0$, and the rows outside $E$ at most
+\[
+\Bigl(\sum_{y\notin E}\abs{A_y}\Bigr)^{1/2}\max_{y\in\cB}\norm{G_y}_{L^2(\T)}\sum_iW_i\le\bigl(X^{1-\alpha}M^{1-\beta}\bigr)^{1/2}X^{-(1-\alpha)/2}k_1^{-1/2}\le1 .
+\]
+Now \eqref{e:pair} gives the theorem, if $C$ is large.
+\end{proof}
+
+\begin{corollary}\label{c:lines2}
+Let $C\ge1$ and $c_0,\eps\in(0,1)$, and let $\beta=\frac{c_0\eps}8$. There are $c,c'>0$ and $N_0$ such that the following holds for $N\ge N_0$ and $1\le\Lambda\le N^{c'}$. Let $Q_N\subset R\subset[-CN,CN]^2$, let $e$ be primitive with $m\le N^{1-c_0}$, let
+\[
+E=\{j:\abs{R\cap\ell_j}\ge(N/m)^{1-\eps}\},\qquad H=\{j:\abs{R\cap\ell_j}\ge(N/m)^{1-\eps/8}\},\qquad M=\abs H,
+\]
+and let $h_1>h_2>\dots$ be the elements of $H$. If $\#\{j\in E:j\ge h_k\}\le\Lambda k$ for $M^{1-\beta}\le k\le M$, then $\norm R\ge c\,\ln^2N/\ln(2\Lambda)$.
+\end{corollary}
+
+\begin{proof}
+Let $X=N/m$ and $\alpha=\frac\eps2$. By Lemma~\ref{l:longlines} the lines $\ell_j$ with $j\notin E$ contain together at most $5CmN\cdot X^{1-\eps}=5CN^2X^{-\eps}$ points of $R$. For large $N$ this is at most $\frac{N^2}{15C}X^{-3\eps/4}\le X^{1-\alpha}M^{1-\beta}$, by the proof of Corollary~\ref{c:full}. The other hypotheses of Theorem~\ref{t:middle} are verified as there.
+\end{proof}
+
+So let $Q_N\subset R_N\subset[-CN,CN]^2$ with $\norm{R_N}/\ln^2N\to0$ along a sequence $N\to\infty$. Then for every $\Lambda\ge1$, all large $N$ of the sequence and every primitive $e$ with $m\le N^{1-c_0}$ there is $k$ with $M^{1-\beta}\le k\le M$ such that more than $\Lambda k$ lines $\ell_j$ with $j\ge h_k$ contain at least $(N/m)^{1-\eps}$ points of $R_N$. The same is true if the lines are counted in the reverse order.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{Als}
+A.~E.~Alsalem, \emph{A proof of the inverse and strong Littlewood conjectures}, arXiv:2612.03970 (2026), unrefereed preprint.
+
+\bibitem{Bai}
+S.~P.~Baiborodov, \emph{Lebesgue constants of polyhedra}, Mat. Zametki \textbf{32} (1982), no.~6, 817--822 (Russian); English transl. in Math. Notes \textbf{32} (1982), 895--898.
+
+\bibitem{Be}
+E.~S.~Belinsky, \emph{Behavior of the Lebesgue constants of certain methods of summation of multiple Fourier series}, in: Metric Questions of the Theory of Functions and Mappings, Naukova Dumka, Kiev, 1977, 19--39 (Russian); cited after \cite{Li}.
+
+\bibitem{BG}
+T.~F.~Bloom and B.~Green, \emph{Remarks on the inverse Littlewood conjecture}, Q. J. Math. \textbf{77} (2026), no.~3, 541--552; arXiv:2602.16482.
+
+\bibitem{Br1}
+L.~Brandolini, \emph{Estimates for Lebesgue constants in dimension two}, Ann. Mat. Pura Appl. (4) \textbf{156} (1990), 231--242.
+
+\bibitem{Br2}
+L.~Brandolini, \emph{Fourier transform of characteristic functions and Lebesgue constants for multiple Fourier series}, Colloq. Math. \textbf{65} (1993), no.~1, 51--59.
+
+\bibitem{DM}
+L.~van~den~Dries and C.~Miller, \emph{Geometric categories and o-minimal structures}, Duke Math. J. \textbf{84} (1996), no.~2, 497--540.
+
+\bibitem{G}
+Curated by Paata Ivanisvili, \emph{Lower bounds for Lebesgue constants of planar sets with irregular boundary}, companion paper, 2026 (\path{paper/lattice-lebesgue-general/main.pdf} in the same repository).
+
+\bibitem{Ha}
+B.~Hanson, \emph{Littlewood's problem for sets with multidimensional structure}, Int. Math. Res. Not. IMRN \textbf{2021}, no.~21, 16736--16750; arXiv:2003.01561.
+
+\bibitem{I}
+Curated by Paata Ivanisvili, \emph{Lebesgue constants of dilates of non-convex sets and a conjecture of Nazarov}, version~4, companion paper, 2026 (\path{paper/lattice-lebesgue/main.pdf} in the same repository).
+
+\bibitem{Ko}
+S.~V.~Konyagin, \emph{On a problem of Littlewood}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{45} (1981), no.~2, 243--265 (Russian); English transl. in Math. USSR-Izv. \textbf{18} (1982), no.~2, 205--225.
+
+\bibitem{Li}
+E.~Liflyand, \emph{Lebesgue constants of multiple Fourier series}, Online J. Anal. Comb. \textbf{1} (2006), Art.~5, 112~pp.
+
+\bibitem{LRZ}
+E.~R.~Liflyand, A.~G.~Ramm and A.~I.~Zaslavsky, \emph{Estimates from below for Lebesgue constants}, J. Fourier Anal. Appl. \textbf{2} (1995), no.~3, 287--301.
+
+\bibitem{MPS}
+O.~C.~McGehee, L.~Pigno and B.~Smith, \emph{Hardy's inequality and the $L^1$ norm of exponential sums}, Ann. of Math. (2) \textbf{113} (1981), no.~3, 613--618.
+
+\bibitem{Pe}
+G.~Petridis, \emph{The $L^1$-norm of exponential sums in $\mathbb Z^d$}, Math. Proc. Cambridge Philos. Soc. \textbf{154} (2013), no.~3, 381--392; arXiv:1110.2014.
+
+\bibitem{Pi}
+S.~K.~Pichorides, \emph{A lower bound for the $L^1$ norm of exponential sums}, Mathematika \textbf{21} (1974), no.~2, 155--159.
+
+\bibitem{Po}
+A.~N.~Podkorytov, \emph{Intermediate rates of growth of Lebesgue constants in the two-dimensional case}, Zap. Nauchn. Sem. LOMI \textbf{139} (1984), 148--155 (Russian); English transl. in J. Soviet Math. \textbf{36} (1987), no.~2, 276--282; cited after \cite{Li}.
+
+\bibitem{St}
+E.~M.~Stein, \emph{Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals}, Princeton Mathematical Series \textbf{43}, Princeton University Press, Princeton, NJ, 1993.
+
+\bibitem{Wi}
+A.~J.~Wilkie, \emph{Model completeness results for expansions of the ordered field of real numbers by restricted Pfaffian functions and the exponential function}, J. Amer. Math. Soc. \textbf{9} (1996), no.~4, 1051--1094.
+
+\bibitem{Yu}
+V.~A.~Yudin, \emph{A lower bound for Lebesgue constants}, Mat. Zametki \textbf{25} (1979), no.~1, 119--122 (Russian); English transl. in Math. Notes \textbf{25} (1979), no.~1, 63--65.
+
+\end{thebibliography}
+
+\end{document}

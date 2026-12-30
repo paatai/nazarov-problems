@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+A: k=(8,8192), random        max|F| = 0.3453, below the blocks 2.9e-17, Re sum a c / main sum = 1.0000 (needed 0.5)
+A: k=(8,8192), coherent      max|F| = 0.8033, below the blocks 4.7e-14, Re sum a c / main sum = 0.9993 (needed 0.5)
+A: k=(1,1024,65536/2), coh.  max|F| = 0.9872, below the blocks 7.5e-12, Re sum a c / main sum = 0.9884 (needed 0.5)
+B: Lam=2, k=(2,32768), random max|F| = 0.2222, below the blocks 7.3e-15, Re sum a c / main sum = 1.0000 (needed 0.5)
+B: Lam=2, k=(2,32768), coh.  max|F| = 0.5393, below the blocks 1.6e-11, Re sum a c / main sum = 1.0000 (needed 0.5)
+B: Lam=3, k=(1,36864), random max|F| = 0.3186, below the blocks 1.1e-13, Re sum a c / main sum = 1.0000 (needed 0.5)
+B: Lam=3, k=(1,36864), coh.  max|F| = 0.5697, below the blocks 3.2e-11, Re sum a c / main sum = 1.0000 (needed 0.5)
+Phi_lam(interval, 4096 points), lam = 1, 16, 256:  4.282, 3.237, 2.113 ; ln(|B|/lam): 8.32, 5.55, 2.77
+Phi_lam(random, 4096 points), lam = 1, 16, 256:  56.324, 56.161, 15.780 ; ln(|B|/lam): 8.32, 5.55, 2.77
+Phi_lam(squares, 700 points), lam = 1, 16, 256:  23.378, 22.667, 2.730 ; ln(|B|/lam): 6.55, 3.78, 1.01
