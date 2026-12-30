@@ -1,0 +1,40 @@
+Curated by Paata Ivanisvili
+
+== matrix.py
+z^2, 2 intervals on (0,oo): 4 real intervals, K=R(z), dimension 4: vertices 8 edges 4 k 4 log10 of the singular values: [  0.   -0.   -0.7  -0.7 -16.  -16.3 -17.5 -18. ]
+z^2 cross, n0=1: vertices 4 edges 2 k 2 log10 of the singular values: [  0.   -0.   -0.  -11.4]
+z^3 one interval, 3 arcs, n0=1: vertices 6 edges 3 k 3 log10 of the singular values: [  0.   -0.   -0.2  -1.4  -1.4 -10.2]
+z^3 two intervals, 6 arcs, n0=2: vertices 12 edges 6 k 6 log10 of the singular values: [  0.   -0.   -0.1  -0.7  -0.7  -0.9  -1.9  -1.9  -3.2  -3.2  -9.6 -11.1]
+general cubic, 3 intervals, 9 arcs, n0=3: vertices 18 edges 9 k 9 log10 of the singular values: [  0.   -0.2  -0.4  -0.6  -0.8  -1.1  -1.3  -1.6  -1.9  -2.4  -2.9  -3.2
+  -3.7  -4.6  -5.3  -8.7  -9.7 -10.8]
+image of the first set under a cubic map: vertices 8 edges 4 k 4 log10 of the singular values: [ 0.  -0.  -0.6 -0.7 -1.2 -1.6 -3.3 -4.5]
+
+== two_arcs.py
+z0 = (0.032099698987070796+0.029548077087269545j)  Re period = 6.938893903907228e-18
+arc 1 ends at distance 0.0017128647460757428 from c 2  length 1.655
+arc 3 ends at distance 0.0018890961383864048 from c 4  length 1.6400000000000001
+branch 1 direction 1 ends at (0.4829+3.9895j) distances to the arcs [3.539  3.9098]
+branch 1 direction -1 ends at (-0.5751-3.9139j) distances to the arcs [3.8299 3.5645]
+branch -1 direction 1 ends at (-0.4668+0.2841j) distances to the arcs [5.0000e-04 1.1623e+00]
+branch -1 direction -1 ends at (0.5765-0.2491j) distances to the arcs [1.1646e+00 3.0000e-04]
+
+== two_arcs_2.py
+arc 1 : pi*nu = 1.5438589288741076  end point error 1.5432100042289676e-14
+arc 3 : pi*nu = 1.5977337247157104  end point error 2.3474851354235516e-14
+sum of pi*nu over the arcs minus pi: 2.4868995751603507e-14
+rays of Theorem 1.2(f): max |Im t|, min Re t = 1.2263034887409859e-15 0.5050668482072052
+rho_+^2 = prod(z-c): error 4.1192673570234986e-13
+dim V(E): singular values of (|rho|^(1/2) phi): [6.13094327e-01 5.21691028e-01 2.18428445e-01 1.72433417e-17]
+N(E), n = 6  |K 1| = 0.0008060795754727812  log10 singular values [  0.   -0.7  -1.8  -3.3  -3.6  -5.   -5.1  -5.9  -7.1  -7.7 -10.5 -10.8]
+N(E), n = 9  |K 1| = 0.00014435023887788797  log10 singular values [  0.   -0.8  -1.8  -2.7  -3.6  -3.9  -5.1  -5.5  -6.9  -7.1  -7.7  -8.6
+  -9.3 -10.5 -11.3 -12.  -12.9 -13.7]
+N(E), n = 12  |K 1| = 2.07794729229893e-05  log10 singular values [  0.   -0.8  -1.8  -2.8  -3.5  -3.9  -4.4  -5.4  -5.8  -7.1  -7.6  -8.6
+  -9.1  -9.6 -10.2 -10.8 -11.  -11.4 -11.8 -12.7 -12.9 -13.3 -13.5 -14.1]
+N(E), n = 16  |K 1| = 1.7612151936883218e-06  log10 singular values [  0.   -0.8  -1.8  -2.8  -3.5  -3.9  -4.5  -5.3  -5.8  -6.4  -7.1  -8.
+  -8.5  -9.6 -10.1 -10.3 -10.4 -11.2 -11.7 -11.9 -11.9 -12.2 -12.4 -12.6
+ -12.6 -12.9 -13.  -13.1 -13.2 -13.4 -14.1 -14.2]
+arc 1 : horizontal edges 1.2252604188826188 0.31859850999148875  vertical edge 0.14635457499441976
+arc 3 : horizontal edges 0.3320390093808793 1.265694715334831  vertical edge 0.17552130068591437
+
+== figure.py (last line)
+lengths: arc 1 parts 1.220 0.311, vertical edge 0.146; arc 2 parts 0.328 1.252, vertical edge 0.175  sum of the horizontal ones 3.1110531293778525

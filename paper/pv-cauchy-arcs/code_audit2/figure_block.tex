@@ -1,0 +1,27 @@
+% Curated by Paata Ivanisvili
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.8]
+\draw[very thick] plot[smooth] coordinates {(-4.08,-0.60) (-3.85,-0.54) (-3.63,-0.48) (-3.40,-0.42) (-3.18,-0.35) (-2.96,-0.28) (-2.73,-0.21) (-2.51,-0.14) (-2.29,-0.05) (-2.08,0.03) (-1.86,0.13) (-1.66,0.24) (-1.46,0.37) (-1.28,0.51) (-1.12,0.68) (-0.99,0.88) (-0.90,1.09) (-0.84,1.32)};
+\draw[very thick] plot[smooth] coordinates {(1.08,-1.20) (1.15,-0.98) (1.26,-0.77) (1.39,-0.59) (1.56,-0.42) (1.74,-0.28) (1.93,-0.15) (2.14,-0.04) (2.34,0.06) (2.56,0.15) (2.77,0.23) (2.99,0.31) (3.21,0.39) (3.43,0.46) (3.65,0.53) (3.87,0.59) (4.10,0.66) (4.32,0.72)};
+\draw[dashed] plot[smooth] coordinates {(0.08,0.07) (-0.17,0.17) (-0.42,0.28) (-0.66,0.40) (-0.90,0.53) (-1.12,0.68)};
+\draw[dashed] plot[smooth] coordinates {(0.08,0.07) (0.35,-0.04) (0.62,-0.15) (0.89,-0.28) (1.14,-0.43) (1.38,-0.60)};
+\fill (-1.12,0.68) circle(1.4pt);
+\fill (1.38,-0.60) circle(1.4pt);
+\fill (-4.08,-0.60) circle(1.4pt);
+\fill (-0.84,1.32) circle(1.4pt);
+\fill (1.08,-1.20) circle(1.4pt);
+\fill (4.32,0.72) circle(1.4pt);
+\fill (0.08,0.07) circle(1.4pt);
+\node[below] at (-4.08,-0.65) {$-1.7-0.25i$}; \node[above] at (-0.84,1.35) {$-0.35+0.55i$};
+\node[below] at (1.08,-1.25) {$0.45-0.5i$}; \node[above] at (4.32,0.75) {$1.8+0.3i$}; \node[above right] at (0.02,0.05) {$z_0$};
+\begin{scope}[xshift=10cm]
+\draw[very thick] (-3.2,-0.6)--(-1.3,0.5)--(-1,1.7) (1,-1.7)--(1.3,-0.5)--(3.2,0.6);
+\draw[dashed] (-1.3,0.5)--(0,0)--(1.3,-0.5);
+\foreach \p in {(-3.2,-0.6),(-1.3,0.5),(-1,1.7),(1,-1.7),(1.3,-0.5),(3.2,0.6),(0,0)} \fill \p circle(1.8pt);
+\node[above left] at (-2.2,0) {$1.2253$}; \node[left] at (-1.15,1.15) {$0.3186$}; \node[above right] at (-0.8,0.2) {$0.1464$};
+\node[below left] at (0.85,-0.2) {$0.1755$}; \node[right] at (1.15,-1.15) {$0.3320$}; \node[below right] at (2.2,0) {$1.2657$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: two arcs $E$ (thick) that are filled by a positive solution of mass $1$ with $\cC\nu=(z-z_0)/\rho$, $z_0\approx0.0321+0.0295i$, and the two lines of steepest descent that start at $z_0$ (dashed). Right: the marked plane tree. The horizontal edges (thick) have the total length $\pi$; $z_0$ is the upper end of the two vertical edges (dashed). Here $N=2$ and $5N-4=6$.}\label{fig:example}
+\end{figure}

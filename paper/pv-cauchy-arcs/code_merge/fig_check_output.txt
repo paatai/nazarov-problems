@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+end point (-1.7 - 0.25j)  horizontal edge 1.22526 (printed 1.2253)  vertical edge 0.1463546 (printed 0.1464) True
+end point (-0.35 + 0.55j)  horizontal edge 0.3185985 (printed 0.3186)  vertical edge 0.1463546 (printed 0.1464) True
+end point (0.45 - 0.5j)  horizontal edge 0.332039 (printed 0.3320)  vertical edge 0.1755213 (printed 0.1755) True
+end point (1.8 + 0.3j)  horizontal edge 1.265695 (printed 1.2657)  vertical edge 0.1755213 (printed 0.1755) True
+sum of the horizontal edges - pi = 5.6e-8 ; all printed numbers confirmed: True
