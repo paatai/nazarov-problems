@@ -126,3 +126,15 @@ Changed sentences:
 
 No old theorem, proof or constant changed. Title and acknowledgment unchanged.
 Before: `main.tex` md5 a6b5e4cc68ab8900a2a4a52286ed3897 (25 pages). After: `main.tex` md5 8cbb27892ded559bc9a118406006597e, 31 pages. Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode`, no warnings, no undefined references, no overfull or underfull boxes. No git command that writes was run.
+
+## Version 3, final (29 December 2026, 17:41 PT): fixes of the two paper audits
+
+Before: `main.tex` md5 8cbb27892ded559bc9a118406006597e (31 pages). After: `main.tex` md5 f9b3b5cc6699a62d57411efe0c69568c, 32 pages.
+1. New Lemma 14.24 (the set of the pairs (s, κ) that satisfy (14.2) is open; for s > 5 the condition holds for all κ < 4+ε) with proof, one sentence on end points, and new Remark 14.25 (it is enough to require (14.2) for l = 0). Both stand at the end of Section 14; no old number changed.
+2. Theorem 3(ii). Old: "for every $g<4$, if $s\ge5$". New: "for every $g<4+\eps$ with some $\eps=\eps(d,s)>0$, if $s>5$" (the case s = 5 is contained in (i)). Its proof uses Lemma 14.24.
+3. The range of s with exponents above s/2 along a sequence of radii: "2 < s < 8" → "2 < s ≤ 8" in the abstract, in the paragraph after Theorem 3, in Sections 1.7 and 13 and in Remark 14.21; "for every g < 4 if s ≥ 5" → "for every g ≤ 4 if s > 5" in the abstract; the open range is now s = 2 (d ≥ 4) and a part of 8 < s < d−7 (d ≥ 23) (Sections 1.7, 13); Remark 14.22(b): "s ≥ 8" → "s > 8"; Remark 14.23, last sentence: d = 20, 21 and 22.
+4. Abstract: "for $1<s<d-1$" added in the sentence on sequences of radii.
+5. Section 14, "What is known": the method of diagonalization and formula (i) of Lemma 14.12 credited to [Eil]; the sentence on biharmonic maps made precise; case (a) of Lemma 14.4 "for $s\le5$".
+6. After (14.11): "because $0<b<\tau$". Section 14.3, Step 1: "because $K$ is odd".
+
+Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode`, no warnings, no undefined references, no overfull boxes.

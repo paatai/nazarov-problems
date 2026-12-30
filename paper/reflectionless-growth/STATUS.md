@@ -1,33 +1,39 @@
 Curated by Paata Ivanisvili
 
-**Status: DRAFT, paper audit pending** (version 3, 29 December 2026, 15:30 PT; the versions before were FINAL, their records follow below).
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 3, 29 December 2026, 17:41 PT).
 
 | | |
 |---|---|
-| Version | 3: new Theorem 3 and new Section 14, exponents above s/2 along a sequence of radii (problem N055) |
-| Pages | 31 (version 2: 25) |
-| `main.tex` | md5 8cbb27892ded559bc9a118406006597e |
-| `main.pdf` | md5 c705b3afef36bae12e035fbb161a1d93 |
-| Sources | `targets/riesz-reflectionless-additions/`: `constructor_A.md` (a926d7b889a00a9a312260ff7bddbf7b), `audit_hostile_BC.md` (a0788939b3ee42bf7ff7804a84029cf6), `blind_reconstruction_BC.md` (b1f6173301ac9c9ddf108ca370b605bc); verdicts in `AUDIT.md` there |
-| Changes | `REVISIONS.md`, section "Version 3" |
+| Version | 3: Theorem 3 and Section 14, exponents above s/2 along a sequence of radii (problem N055) |
+| Pages | 32 (draft of version 3: 31; version 2: 25) |
+| `main.tex` | md5 f9b3b5cc6699a62d57411efe0c69568c (audited draft: 8cbb27892ded559bc9a118406006597e) |
+| `main.pdf` | md5 75f779d7b096ecfb45e975d3fa3b4850 |
+| Audit 1 | `AUDIT_paper_1_v3.md`, md5 576f4f12f9d8066b35f97ac567b73152: ACCEPT WITH FIXES (0 fatal, 0 major, 1 minor, 5 cosmetic); programs in `code_audit1_v3/` |
+| Audit 2 | `AUDIT_paper_2_v3.md`, md5 d804fd0b7b6d66cbba3e1eb6ab7c9d79: ACCEPT WITH FIXES (0 fatal, 0 major, 1 minor, 1 cosmetic, 1 optional); programs in `code_audit2_v3/` |
+| Sources | `targets/riesz-reflectionless-additions/`: `constructor_A.md`, `audit_hostile_BC.md`, `blind_reconstruction_BC.md`; verdicts in `AUDIT.md` there |
+| Changes | `REVISIONS.md`, sections "Version 3" and "Version 3, final" |
 
-**What is new.** Theorem 3: for a nonzero nice reflectionless μ and 1 < s < d−1, limsup R^{−g}μ(B(0,R)) = ∞ for every g < s−1 if s ≤ 5 or s ≥ d−3 or d ≤ 19, for every g < 4 if s ≥ 5, and for every g < (s+1)/2 if s ≥ max(3, d−7). This is the bound of Question 10.4 along a sequence of radii for 2 < s < 8, for s > 2 with s ≥ d−7, and for s > 2 with d ≤ 19. It does not answer Question 10.4 (all large R).
+**Fixes of the two paper audits.** (In the reports the program folders are called `riesz_code_audit1/` and `riesz_code_audit2/`.)
+
+| Item | Place | What was done |
+|---|---|---|
+| Audit 2 no. 1 (minor): s = 8 is covered, the draft said the opposite | new Lemma 14.24; Theorem 3(ii) and its proof; paragraph after Theorem 3; abstract; Sections 1.7, 13; Remarks 14.21, 14.22(b), 14.23 | applied as proposed. Condition (14.2) is open in (s, κ), so for s > 5 some κ > 4 are admissible; exponents above s/2 now for 2 < s ≤ 8 and for all s > 2 if d ≤ 22. Auditor 1 had missed this point; in the merge he re-derived the lemma and checked it numerically (d = 10 to 4000) |
+| Audit 1 M1 (minor, credit) | Section 14, "What is known" | the diagonalization and formula (i) of Lemma 14.12 are credited to [Eil] |
+| Audit 1 C1 | same paragraph | case (a) is a version of the known theorem for s ≤ 5 |
+| Audit 1 C2 | after (14.11) | "because 0 < b < τ" |
+| Audit 1 C3 | Section 14.3, Step 1 | "because K is odd" |
+| Audit 1 C4 | "What is known", biharmonic maps | how the field arises from [CWY] |
+| Audit 1 C5 | abstract | range 1 < s < d−1 for Theorem 3 |
+| Audit 2 no. 2 (cosmetic, optional) | one sentence after Lemma 14.24 | the end points g = (s+1)/2 (s > 3) and g = s+18−d (d ≥ 20) are admissible; the statements of Theorem 3(iii) and Remark 14.23 are unchanged |
+| Audit 2 no. 3 (optional) | new Remark 14.25 | applied: (14.2) for l = 0 implies (14.2) for all l. The proof is complete in audit 2, and auditor 1 checked it in the merge |
+
+No number of an old theorem, lemma or equation changed (Lemma 14.24 and Remark 14.25 stand at the end of Section 14). Merged by paper auditor 1; every changed place was read again in the compiled PDF.
+
+**What is new.** Theorem 3: for a nonzero nice reflectionless μ and 1 < s < d−1, limsup R^{−g}μ(B(0,R)) = ∞ for every g < s−1 if s ≤ 5 or s ≥ d−3 or d ≤ 19, for every g < 4+ε(d,s) if s > 5, and for every g < (s+1)/2 if s ≥ max(3, d−7). This is the bound of Question 10.4 along a sequence of radii for 2 < s ≤ 8, for s > 2 with s ≥ d−7, and for s > 2 with d ≤ 22. It does not answer Question 10.4 (all large R).
 
 **Credit (mandatory, from the hostile audit).** The positivity of the quadratic form in the limiting case κ = s−1 is a theorem of S. Eilertsen, J. Funct. Anal. 185 (2001), 342–366: his inequality (6) = (41), for λ in (0,2] ∪ [n/2−2, n/2), and the exact condition in the remark at the end of Section 5. The integrator read these places in a machine-read full text of the article (the PDF at the publisher could not be opened); the number of the theorem in Section 5 was not legible, so the paper cites the formula numbers.
 
 **Which proof.** A combination. The multipliers (Lemma 14.12) and the inequalities for the arguments of Gamma functions (Lemmas 14.4 to 14.7) are those of the blind reader (exponents κ < s−1, no logarithm needed). The localization and the iteration (Section 14.3) are those of the constructor (Theorem A′, Steps 2 to 4), with the fixes B-1, B-3, B-4 of the audit. New in the integration, so to be checked with care: in Proposition 14.9 only the term l = 0 is kept, and it is compared with the kernel (|x||y|)^{−b}(|x|+|y|)^{1−s}; this replaces the spherical mean of the constructor and the full coercivity estimate of the blind reader.
-
-**Points that a paper auditor should attack.**
-1. Lemma 14.7: the polynomial (script `code/gamma_phase_exact.py`, exact arithmetic) and the formula for p₀.
-2. Lemma 14.4(c), (d): monotonicity of Θ in σ and b, the comparison with σ+b = 19/2.
-3. Lemma 14.12: the formula for the Riesz potential of |y|^{w−d}Y, the integration by parts at v = 0 (it uses s < d−1).
-4. Proposition 14.9: signs, the lower bound for l = 0, the passage to general ν.
-5. Section 14.3, Step 1: the field χ²X_p is singular at p if κ > 1; dominated convergence.
-6. Section 14.3, Step 2: the three ranges, and the power A(6ρ)^{1/(1+γ)}.
-7. **Remark 14.23** (every g < min{s−1, s+18−d}, for all d) was stated and proved by the blind reader only and re-derived by the integrator; the hostile audit did not see it. It is not used for the sheet as a theorem.
-8. Remark 14.22(b): the sentence on d ≤ 37 is numerical evidence only.
-9. The quotation from [Eil] (symbols converted from a machine-read text).
-10. The sentences on what is open in the abstract and in Sections 1.7 and 13.
 
 ---
 

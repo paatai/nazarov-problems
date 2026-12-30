@@ -35,7 +35,7 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583, DOI~10.4171/JEMS/844; arXiv:1507.08329; \S10 ``Behaviour at Infinity'', Question~10.4, p.~28 (context p.~25) \cite{JN19}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer to Question~10.4 is yes for $1<s<\frac{1+\sqrt{97}}6\approx1.808$, for $2<s<\frac{1+\sqrt{17}}2\approx2.561$, and, if $d\le11$, for $3<s<\frac{5+\sqrt{217}}6\approx3.288$.} (For $1<s<\frac43+\eta_d$ there is no nonzero measure of this kind, see problem N052.) Along a sequence of radii $R\to\infty$ the bound $\mu(B(0,R))\ge R^{s/2+\varepsilon}$ holds for every $s\in(1,d-1)$, integer or not, except possibly for $s=2$ (when $d\ge4$) and for $8\le s<d-7$ (when $d\ge20$). For all large $R$ and all other $s\in(1,d-1)$, integer or not, we have only smaller exponents: $\mu(B(0,R))\ge cR^b$ with an explicit $b=b(s)>0$. Open: the exponent $\frac s2+\varepsilon$ for all large $R$ and the other $s$, in particular for integer $s$; the strong form $\varepsilon=\frac s2$ --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer to Question~10.4 is yes for $1<s<\frac{1+\sqrt{97}}6\approx1.808$, for $2<s<\frac{1+\sqrt{17}}2\approx2.561$, and, if $d\le11$, for $3<s<\frac{5+\sqrt{217}}6\approx3.288$.} (For $1<s<\frac43+\eta_d$ there is no nonzero measure of this kind, see problem N052.) Along a sequence of radii $R\to\infty$ the bound $\mu(B(0,R))\ge R^{s/2+\varepsilon}$ holds for every $s\in(1,d-1)$, integer or not, except possibly for $s=2$ (when $d\ge4$) and for $8<s<d-7$ (when $d\ge23$). For all large $R$ and all other $s\in(1,d-1)$, integer or not, we have only smaller exponents: $\mu(B(0,R))\ge cR^b$ with an explicit $b=b(s)>0$. Open: the exponent $\frac s2+\varepsilon$ for all large $R$ and the other $s$, in particular for integer $s$; the strong form $\varepsilon=\frac s2$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -120,18 +120,18 @@ Let $d\ge3$, $1<s<d-1$, and let $\mu\ne0$ be a $\Lambda$-nice reflectionless mea
 $\displaystyle\limsup_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$
 \begin{itemize}
 \item[\textup{(i)}] for every $g<s-1$, if $s\le5$, or $s\ge d-3$, or $d\le19$;
-\item[\textup{(ii)}] for every $g<4$, if $s\ge5$;
+\item[\textup{(ii)}] for every $g<4+\varepsilon$ with some $\varepsilon=\varepsilon(d,s)>0$, if $s>5$;
 \item[\textup{(iii)}] for every $g<\frac{s+1}2$, if $s\ge3$ and $s\ge d-7$.
 \end{itemize}
 \end{theorem*}
-\noindent If $2<s<8$, or if $s>2$ and $s\ge d-7$, or if $s>2$ and $d\le19$, then one of these exponents is larger than $\frac s2$. So there are $\varepsilon>0$ and radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{s/2+\varepsilon}$. This includes the integers $3\le s\le7$. For $s=2$ the exponents are those below $1=\frac s2$, and nothing follows. For non-integer $s\le\frac{11}3$ and for $4<s\le\frac{13}3$ the exponent $\frac{2k}3$ of the first Theorem is at least as good, where that theorem applies.
+\noindent If $2<s\le8$, or if $s>2$ and $s\ge d-7$, or if $s>2$ and $d\le19$, then one of these exponents is larger than $\frac s2$. So there are $\varepsilon>0$ and radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{s/2+\varepsilon}$. This includes the integers $3\le s\le8$. For $s=2$ the exponents are those below $1=\frac s2$, and nothing follows. For non-integer $s\le\frac{11}3$ and for $4<s\le\frac{13}3$ the exponent $\frac{2k}3$ of the first Theorem is at least as good, where that theorem applies.
 
 \medskip\noindent\emph{Outline of the proof.} Let $K(x)=x|x|^{-s-1}$, $0<\kappa<s-1$, $X_p(x)=|x-p|^{-\kappa}(x-p)$ and
 \[
 Q_p(\nu)=\iint\bigl(X_p(x)-X_p(y)\bigr)\cdot K(x-y)\,d\nu(x)\,d\nu(y) .
 \]
 \begin{itemize}
-\item \emph{Positivity.} In the coordinates $\log|x-p|$ and $\frac{x-p}{|x-p|}$ the form $Q_p$ is diagonalized by the Fourier transform and by spherical harmonics. With Gamma functions one can compute the multipliers, and they are all positive if certain sums of arguments of Gamma functions are small enough. This is so if $\kappa\le4$, or $s\ge d-3$, or $\kappa\le s+18-d$, or if $s\ge d-7$ and $\kappa\le\frac{s+1}2$. The third case uses the positivity of a polynomial with integer coefficients, which was checked in exact arithmetic. In these cases there is $c=c(d,s,\kappa)>0$ such that for all $p\in\R^d$ and all finite nice measures $\nu$ with compact support
+\item \emph{Positivity.} In the coordinates $\log|x-p|$ and $\frac{x-p}{|x-p|}$ the form $Q_p$ is diagonalized by the Fourier transform and by spherical harmonics. With Gamma functions one can compute the multipliers, and they are all positive if certain sums of arguments of Gamma functions are small enough. This is so if $\kappa\le4$, or $s\ge d-3$, or $\kappa\le s+18-d$, or if $s\ge d-7$ and $\kappa\le\frac{s+1}2$. The third case uses the positivity of a polynomial with integer coefficients, which was checked in exact arithmetic. The set of the pairs $(s,\kappa)$ for which all multipliers are positive is open; so for $s>5$ some $\kappa>4$ are allowed, too, and this gives (ii). In these cases there is $c=c(d,s,\kappa)>0$ such that for all $p\in\R^d$ and all finite nice measures $\nu$ with compact support
 \[
 Q_p(\nu)\ge c\,\sup_{t>0}\Bigl(\frac{\nu(B(p,t))}{t^\beta}\Bigr)^2,\qquad\beta=\frac{s-1+\kappa}2 .
 \]
@@ -142,7 +142,7 @@ A(\rho)^2\le C\rho^{g-\kappa}A(6\rho)^{\frac1{1+\gamma}}\qquad(\rho\ge1).
 If $\mu\ne0$, then $A(\rho)$ grows faster than every power of $\rho$. But $A(\rho)\le\Lambda\rho^{1+\gamma}$, a contradiction.
 \end{itemize}
 
-\noindent\emph{Novelty and credit.} In the limiting case $\kappa=s-1$ the positivity of $Q_0$ is a theorem of S.~Eilertsen \cite{Eil01} for $s\le5$ and for $s\ge d-3$: he proves that $-\int_{\R^n}((-\Delta)^\lambda u)(\nabla u\cdot x)|x|^{2\lambda-n}dx>0$ for real $u\in C_0^\infty(\R^n)$, $u\ne0$, if $\lambda\in(0,2]\cup[\frac n2-2,\frac n2)$, he shows that this fails for $\lambda\in(2+\varepsilon,\frac n2-2-\varepsilon)$ if $\varepsilon>0$ is given and $n$ is large, and he finds the exact condition in terms of Gamma functions. Here $n=d$ and $\lambda=\frac{d+1-s}2$. New, as far as we can tell, are the use of this inequality for reflectionless measures, the localization, and the larger explicit ranges, among them $d\le19$. For $\kappa>4$ the positivity fails if $d$ is large; so for $s\ge8$ and large $d$ this method gives no exponent above $\frac s2$.
+\noindent\emph{Novelty and credit.} In the limiting case $\kappa=s-1$ the positivity of $Q_0$ is a theorem of S.~Eilertsen \cite{Eil01} for $s\le5$ and for $s\ge d-3$: he proves that $-\int_{\R^n}((-\Delta)^\lambda u)(\nabla u\cdot x)|x|^{2\lambda-n}dx>0$ for real $u\in C_0^\infty(\R^n)$, $u\ne0$, if $\lambda\in(0,2]\cup[\frac n2-2,\frac n2)$, he shows that this fails for $\lambda\in(2+\varepsilon,\frac n2-2-\varepsilon)$ if $\varepsilon>0$ is given and $n$ is large, and he finds the exact condition in terms of Gamma functions. The diagonalization by spherical harmonics and by the Fourier transform in $\log|x|$ is also his method. Here $n=d$ and $\lambda=\frac{d+1-s}2$. New, as far as we can tell, are the use of this inequality for reflectionless measures, the localization, and the larger explicit ranges, among them $d\le19$. For $\kappa>4$ the positivity fails if $d$ is large; so for $s>8$ and large $d$ this method gives no exponent above $\frac s2$.
 
 \subsection*{Earlier results, for all $1<s<d-1$}
 \begin{quote}
@@ -261,7 +261,7 @@ chains of dense balls along a ray (radial filaments) make the cut bounds of (10)
 \noindent\emph{What remains open.}
 \begin{itemize}
 \item An exponent above $\frac s2$ for all large $R$, for the $s\in(1,d-1)$ that are not covered by part (i) of the Corollary.
-\item The same along a sequence of radii, for $s=2$ (when $d\ge4$) and for $8\le s<d-7$ (when $d\ge20$). For $20\le d\le28$ the method covers a part of the second range, and all of it for $d=20$ and $d=21$ (Remark~14.23 of the paper).
+\item The same along a sequence of radii, for $s=2$ (when $d\ge4$) and for a part of the range $8<s<d-7$ (when $d\ge23$). For $d\le22$ the method covers all $s>2$; for larger $d$ it covers in this range the $s$ near $8$ and near $d-7$ and all $s>2(d-18)$ (Remark~14.23 and Lemma~14.24 of the paper).
 \item The strong form $\mu(B(0,R))\ge cR^s$ for all large $R$, for every $s\in(1,d-1)$ for which nonzero $\Lambda$-nice reflectionless measures exist. For non-integer $s\ge\frac43+\eta_d$ it is not known whether there are any (problem N052).
 \end{itemize}
 
@@ -273,7 +273,7 @@ Audit records: \texttt{targets/reflectionless-square-function/AUDIT.md} (first T
 Paper with the complete proofs of the first Theorem and the Corollary (Theorem~3 and Corollary~4 there): Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for $1<s\le\frac43$, and growth}
 (\texttt{paper/\allowbreak reflectionless-cubic-identity/\allowbreak main.pdf}, 25~pp.; paper final, passed two independent paper audits).\\
 Paper on the second Theorem and on the earlier results: Curated by Paata Ivanisvili, \emph{Power growth of reflectionless measures for Riesz transforms} (\texttt{paper/reflectionless-growth/main.pdf};
-version~3, 31~pp.; the second Theorem is Theorem~3 there, with the complete proof in the new Section~14). Version~2 (25~pp., both passes of the earlier results) passed two independent paper audits; the paper audit of Section~14 is pending. Version~2 superseded version~1, \emph{Isolated clusters and gaps in
+version~3, 32~pp.; paper final, passed two independent paper audits; the second Theorem is Theorem~3 there, with the complete proof in the new Section~14). Version~2 (25~pp., both passes of the earlier results) superseded version~1, \emph{Isolated clusters and gaps in
 reflectionless measures for Riesz transforms} (13~pp., first pass).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
