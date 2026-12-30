@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 **Later result (30 December 2026, 06:41 PT; the paper stays FINAL and is not changed).** For two spectra Theorem 1.7 and Corollary 1.3(a) are joined in `paper/zygmund-union-lambda-q` (draft), Theorem 1.4.
 
+**Later result (30 December 2026, 09:45 PT; the paper stays FINAL and is not changed).** Not in a paper: `targets/union-two-spectra-6/constructor_B4_v2.md` (hostile audit valid, blind reconstruction passed; sheet N132, Theorem F). New uniform families from old ones: if all members of a uniform family are unions of at most J sets from 𝒵_R, one can add to every member a bounded number of Λ(q)-sets from 𝒵_R (one q > 6, bounded constant) or of B₃-sets. They can be used as 𝓜 in Theorems 1.2, 1.5 and 1.7. Section 1.5 (What remains open): the question for general pairs is unchanged.
+
 # STATUS: paper/zygmund-union-transfer
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**

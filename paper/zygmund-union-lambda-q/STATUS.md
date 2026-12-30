@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**Later result (30 December 2026, 09:45 PT; the paper stays FINAL and is not changed).** Not in a paper: `targets/union-two-spectra-6/constructor_B4_v2.md` (hostile audit valid, blind reconstruction passed; sheet N132, Theorem F). A bounded number of sets with the property (i) or (ii) of Theorem 1.1 can be added to every member of any uniform family of unions of at most J sets from 𝒵_R, and the family stays uniform; Theorem 1.1 is the case of the family 𝒵_R. Section 7 (What remains open): the first property of a counterexample becomes stronger. After the removal of a bounded number of such sets no subsequence of the remaining sets is a uniform family, and in the families of orthonormal functions of the third property the mass on every such set tends to 0. **Still open and unchanged:** the question itself, μ(E) ≤ 1/2, the range 4 ≤ q ≤ 6, two B₂-sets. Corollary 6.1 is used for a random dense model (sheet N132, item (xxix)).
+
 # STATUS: paper/zygmund-union-lambda-q
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**

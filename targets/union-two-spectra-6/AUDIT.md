@@ -107,3 +107,7 @@ Not in this folder: `constructor_B3.md` (unfinished work on two B_2-sets, not au
 | 7(1), 7(2) (meaning, credit) | sheet, Theorem F ("Credit") and "What remains open" |
 
 **Integrator (third reader):** read the text and both reports completely; no error found in Sections 4, 5, 6. The proof of Theorem F on the sheet follows the constructor's proof. It is not contained in a paper.
+
+## Recorded (second part)
+
+30 December 2026, 09:45 PT. Published in commit ec16cc5c1 (09:37 PT). Entered: `problems.yaml` (N132; its target stays `union-two-spectra-7`), `catalog/openness/E1_uncertainty.md` (P005-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in the `STATUS.md` of `zygmund-union-lambda-q`, `zygmund-union-three-sums` and `zygmund-union-transfer` and in `../union-two-spectra-7/AUDIT.md`. N132 stays **partial**, literature status STILL OPEN; no count changed.

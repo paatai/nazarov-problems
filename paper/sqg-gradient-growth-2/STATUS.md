@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (version 1.1, two paper audits merged)
 
+**30 December 2026, 09:45 PT: dated note in Remark 8.1.** The remark says that an exponent above 1 needs a large ‖∇u‖_∞. This is true but weak, because ‖∇u‖_∞ is large in every thin front (found by the hostile auditor of `targets/sqg-gradient-growth-8`). The note names the quantity that matters, −e·∂_eu at the points of largest gradient. No theorem and no proof changed. `main.tex` md5 93cde3261a59bdf9bc83489151b7e718 (before: cd1976b0b03fd9c4b9578155f1689a7b), `main.pdf` 13 pages.
+
 "Every power below one for the gradient growth in the critical surface quasi-geostrophic equation". Version 1.1, 30 December 2026, 03:11 PT, 13 pages, amsart, 18 references. Target: `targets/sqg-gradient-growth-7`. N165 stays partial.
 
 | file | md5 |

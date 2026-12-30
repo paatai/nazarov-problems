@@ -34,21 +34,23 @@ Audited texts (md5): `constructor_A.md` 257a6de7a7a50af42cd113b8e9d35d25, `const
 | Corollary 4 (equivalence), Corollary 5 | VALID | PROVED | 1 | - |
 | Corollary 6 | VALID | PROVED | 2 | - |
 | Theorem 5 (lower bound for D_z) | VALID, independent of the first text | PROVED | 1 | - |
-| Theorem 4 | VALID | PROVED given two inputs | 2 | the first text (read by him; the parts that change were derived again line by line); **Proposition 25** |
+| Theorem 4 | VALID | PROVED given two inputs | 2 | the first text (read by him; the parts that change were derived again line by line); **Proposition 25** (see its row) |
+| Proposition 25 | VALID (audit of the second text) | PROVED by a further reader | 2 | the first text with its proofs; 3.2 and 3.3 of the second text (estimates of the first text for the longer curves) |
 | Corollary 7 (upper bound for D_z) | VALID | PROVED from Theorem 4 | 2 | as for Theorem 4 |
 | Corollary 8 (conditional) | VALID | PROVED | 2 | the first text (proof of Corollary 5 checked); Proposition 25 is not used |
-| Theorem 6 | VALID WITH FIXES (measurability) | PROVED given facts (2.1)-(2.7) | 2 | (2.1)-(2.5), (2.7): lemmas of Sections 7.0-7.5 of the first text and Section 3 of the second one; (2.6) = **Proposition 25** |
+| Theorem 6 | VALID WITH FIXES (measurability) | PROVED given facts (2.1)-(2.7) | 2 | (2.1)-(2.5), (2.7): lemmas of Sections 7.0-7.5 of the first text and Section 3 of the second one; (2.6) = **Proposition 25** (see its row) |
 | Corollary 9 | VALID | PROVED from Theorem 6 (with the exponent 3T/7) | 1 | Theorem 6 |
 
-**One open line: Proposition 25 of the second text.** <!--P25BEGIN-->It says: for a separatrix that stays above the level -M up to the time T and has a long slow passage there is a direction g of norm 1 that does not disturb the earlier slow passages and for which the second variation of the flux offset is at least exp(-K^C) in absolute value,
-no matter how far the curve travels. Theorem 4, Corollary 7, Theorem 6 and Corollary 9 rest on it; Theorems 1, 2, 3, 5 and Corollaries 2-6, 8 do not. State: proof checked line by line in the hostile audit of the second text (own derivation of the main identity) and once more by the integrator (Sections 4-9: Lemmas 26-30, the identities (8.2), (8.3),
-the sizes in 6.2, the cases (I), (II); Lemmas 8, 14, 16, 19, 22, 24 and Section 7.9 of the first text were taken as proved there); no gap was found. *No reader has proved it from the statement.* The blind reader of the second text tried and did not succeed. For curves in a disc of radius M the corresponding statement (Proposition 20 of the first text) has
-a blind proof at level 2.<!--P25END-->
+**Proposition 25 of the second text (the last open line of this record; closed on 30 December 2026, 9:26 AM PT).** It says: for a separatrix that stays above the level -M up to the time T and has a long slow passage there is a direction g of norm 1 that does not disturb the earlier slow passages and for which the second variation of the flux offset is at least exp(-K^C) in absolute value,
+no matter how far the curve travels. Theorem 4, Corollary 7, Theorem 6 and Corollary 9 rest on it; Theorems 1, 2, 3, 5 and Corollaries 2-6, 8 do not. *Audits:* proof checked line by line in the hostile audit of the second text (own derivation of the main identity) and once more by the integrator (Sections 4-9: Lemmas 26-30, the identities (8.2), (8.3),
+the sizes in 6.2, the cases (I), (II); Lemmas 8, 14, 16, 19, 22, 24 and Section 7.9 of the first text were taken as proved there); no gap was found. The blind reader of the second text had tried to prove it and had not succeeded. *Blind reconstruction, level 2* (`blind_reconstruction_P25.md`, 8:53-9:26 AM PT): **PROVED**, by a further reader who had the statements of the lemmas (`blind_level2_P25.md`) and the first text with its proofs. Every lemma of the list is proved as stated, some in a stronger form; no statement had to be corrected. Taken as given there: that the bounds (7.2) and Lemmas 8(i), 9(i), 14-19 of the first text hold for the longer curves, too (3.2 and 3.3 of the second text); this was checked in the hostile audit of the second text, and its blind reader derived Lemmas 14-18 again for these curves. In his Section 15 the reader names four places at which the proof needs care; `constructor_A2_v2.md` treats them in this way (compared by the recorder: 7.1 cuts the derivative of V, step 2 of Lemma 27 uses the exponential form of Lemma 14(iii), 6.2(c) uses (Z1') at r = 0, 9.3 has the factor e^{-q/2}). For curves in a disc of radius M the corresponding statement (Proposition 20 of the first text) has
+a blind proof at level 2. So every statement of this record has now a hostile audit and a blind reconstruction.
 
 ## 3. Who read what
 * First text: hostile audit `audit_hostile_A.md` (4:42-5:29 AM PT); blind reader `blind_reconstruction_A.md` (4:42-7:22 AM PT; level 2 file opened at 6:06 AM). The blind reader had been an auditor and the merger of the paper near-saddle-connections, so he knew that paper; he did not open the texts of this target.
 * Second text: hostile audit `audit_hostile_A2.md` (4:42-5:03 AM PT); blind reader `blind_reconstruction_A2.md` (4:42-6:26 AM PT). For level 2 he got the first text and the statement of Proposition 25.
 * Third text: hostile audit `audit_hostile_A3.md` (6:06-6:33 AM PT), by the auditor of the first text; blind reader `blind_reconstruction_A3.md` (6:06-8:16 AM PT; level 2 file, written by the auditor, opened at 8:09 AM).
+* Proposition 25: blind reader `blind_reconstruction_P25.md` (8:53-9:26 AM PT). He got `blind_level2_P25.md` and the first text with its proofs; he did not read the second and the third text, the audits and the other blind reports.
 * No auditor and no blind reader took part in the construction. The integrator (this record) took no part in the construction or in the earlier checks.
 
 ## 4. What this means for the question, and what is not proved
@@ -72,9 +74,11 @@ See FIXES.md: 22 corrections (3 were required: measurability in two texts, one w
 
 ## 7. Files
 `constructor_A.md`, `constructor_A2.md`, `constructor_A3.md` (audited versions); `constructor_A_v2.md`, `constructor_A2_v2.md`, `constructor_A3_v2.md` (corrected versions, to be cited); `apply_fixes.py`, `FIXES.md`; `audit_hostile_A.md`, `audit_hostile_A2.md`, `audit_hostile_A3.md`;
-`blind_statements_A.md`, `blind_statements_A2.md`, `blind_statements_A3.md` (what the blind readers got at level 1); `blind_level2_A.md`, `blind_level2_A3.md` (lists of lemmas for level 2; the reader of the second text got the first text and Proposition 25 instead); `blind_reconstruction_A.md`, `blind_reconstruction_A2.md`, `blind_reconstruction_A3.md`;
-`code_audit_A`, `code_audit_A2`, `code_audit_A3`, `code_blind_A` (small programs of the readers; evidence only, no proof depends on them); `MAIN_READY.txt`, `MAIN_READY_A2.txt`, `MAIN_READY_A3.txt` (notes of the constructor). In the reports the texts are called T3 or [A], D2 or [A2], A3.
+`blind_statements_A.md`, `blind_statements_A2.md`, `blind_statements_A3.md` (what the blind readers got at level 1); `blind_level2_A.md`, `blind_level2_A3.md` (lists of lemmas for level 2; the reader of the second text got the first text and Proposition 25 instead); `blind_level2_P25.md` (statement and lemmas of Proposition 25), `blind_reconstruction_P25.md`; `blind_reconstruction_A.md`, `blind_reconstruction_A2.md`, `blind_reconstruction_A3.md`;
+`code_audit_A`, `code_audit_A2`, `code_audit_A3`, `code_blind_A`, `code_blind_P25` (called `n066_P25_blind_code` in the report) (small programs of the readers; evidence only, no proof depends on them); `MAIN_READY.txt`, `MAIN_READY_A2.txt`, `MAIN_READY_A3.txt` (notes of the constructor). In the reports the texts are called T3 or [A], D2 or [A2], A3.
 
 ## Recorded
 
 30 December 2026, 08:55 PT. Published in commit 84daa822d (08:53 PT). Entered: `problems.yaml` (N066; its target stays `neighbour-tail-lower`), `catalog/openness/C1_random_zeros.md` (P037-Q4), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in `targets/neighbour-tail-order/NOTE.md`, `SKETCH.md` and `paper/near-saddle-connections/STATUS.md`. N066 stays **partial**, literature status STILL OPEN; no count changed.
+
+30 December 2026, 09:45 PT. The blind reconstruction of Proposition 25 is entered: sheet N066 ("State of the checks"), `problems.yaml` (N066), `catalog/openness/C1_random_zeros.md` (P037-Q4), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. No label and no count changed.

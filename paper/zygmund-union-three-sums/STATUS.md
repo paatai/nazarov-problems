@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 **Later result (30 December 2026, 06:41 PT; the paper stays FINAL and is not changed).** `paper/zygmund-union-lambda-q` (draft), Theorem 1.1, contains Theorem 1.1 of this paper. Lemma 4.1 and the first part of Proposition 3.1 are used there; the open questions of Section 8 are smaller now.
 
+**Later result (30 December 2026, 09:45 PT; the paper stays FINAL and is not changed).** Not in a paper: `targets/union-two-spectra-6/constructor_B4_v2.md` (hostile audit valid, blind reconstruction passed; sheet N132, item (xxiv) and Theorem F). Remark 6.2: whether c(R) > 0 for some R is still not known, but it has a simpler form now: c(R) > 0 if and only if κ(R) = inf‖α² − β²‖ > 0, with the same α, β and without the function w. For R = 1 the question is whether two disjoint B₂-sets with weights can have almost all of their weighted sums of pairs in common. Section 8: a pair can be reduced by a bounded number of B₃-sets, not only if one of the two sets is a union of them.
+
 # STATUS: paper/zygmund-union-three-sums
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
