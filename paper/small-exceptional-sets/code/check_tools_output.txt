@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+Q 8 L1 norm (truncated integral) 1.27302 bound 2.0 integral 1.0
+Q 16 L1 norm (truncated integral) 1.11189 bound 1.38462 integral 1.0
+Q 64 L1 norm (truncated integral) 1.02421 bound 1.08197 integral 1.0
+max of log|b(v)| - (1-(v/8e)^(1/2)): -0.5741 (must be <=0)
+largest constant needed in Lemma 2.2 for the tested sums: 1.0  (constant of the proof for A=316: 8.22)
+v/R 0 k_R*R 0.4053 bound 1.0
+v/R 0.5 k_R*R 0.3696 bound 1.0
+v/R 1 k_R*R 0.2026 bound 1.0
+v/R 1.5 k_R*R 0.0668 bound 1.0
+v/R 2 k_R*R 0.0357 bound 0.25
+v/R 3 k_R*R 0.0154 bound 0.1111
+v/R 5 k_R*R 0.0054 bound 0.04
+v/R 10 k_R*R 0.0014 bound 0.01

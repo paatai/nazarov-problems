@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+max of (measured size of the bad set of levels, minus 1.5 sampling errors) / (bound of the proof), for (i), (ii), (iii): [0.452 0.413 0.018] (must be <= 1)
+paths followed: 37614  violations of H_b <= y_b/4: 0

@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+A=316 C6=0.3 beta=0.999: n(beta)~21.21, beta*n/log(e/beta)=21.17, log(1/x)=4.4876e+8, beta^2 log(1/x)/log(e/beta)=4.474e+8
+A=316 C6=0.3 beta=0.5: n(beta)~46.6, beta*n/log(e/beta)=13.76, log(1/x)=1.9421e+9, beta^2 log(1/x)/log(e/beta)=2.868e+8
+A=316 C6=0.3 beta=0.1: n(beta)~380.1, beta*n/log(e/beta)=11.51, log(1/x)=5.7365e+10, beta^2 log(1/x)/log(e/beta)=1.737e+8
+A=316 C6=0.3 beta=0.01: n(beta)~4031.0, beta*n/log(e/beta)=7.191, log(1/x)=7.0016e+12, beta^2 log(1/x)/log(e/beta)=1.249e+8
+A=316 C6=0.3 beta=0.0001: n(beta)~7.66e+5, beta*n/log(e/beta)=7.503, log(1/x)=9.5338e+16, beta^2 log(1/x)/log(e/beta)=9.337e+7
+A=316 C6=5.0 beta=0.999: n(beta)~21.21, beta*n/log(e/beta)=21.17, log(1/x)=7.4658e+9, beta^2 log(1/x)/log(e/beta)=7.443e+9
+A=316 C6=5.0 beta=0.5: n(beta)~46.6, beta*n/log(e/beta)=13.76, log(1/x)=3.2338e+10, beta^2 log(1/x)/log(e/beta)=4.775e+9
+A=316 C6=5.0 beta=0.1: n(beta)~380.1, beta*n/log(e/beta)=11.51, log(1/x)=9.5589e+11, beta^2 log(1/x)/log(e/beta)=2.894e+9
+A=316 C6=5.0 beta=0.01: n(beta)~4031.0, beta*n/log(e/beta)=7.191, log(1/x)=1.1669e+14, beta^2 log(1/x)/log(e/beta)=2.082e+9
+A=316 C6=5.0 beta=0.0001: n(beta)~7.66e+5, beta*n/log(e/beta)=7.503, log(1/x)=1.589e+18, beta^2 log(1/x)/log(e/beta)=1.556e+9
+A=316 C6=100.0 beta=0.999: n(beta)~21.21, beta*n/log(e/beta)=21.17, log(1/x)=1.493e+11, beta^2 log(1/x)/log(e/beta)=1.489e+11
+A=316 C6=100.0 beta=0.5: n(beta)~46.6, beta*n/log(e/beta)=13.76, log(1/x)=6.4672e+11, beta^2 log(1/x)/log(e/beta)=9.549e+10
+A=316 C6=100.0 beta=0.1: n(beta)~380.1, beta*n/log(e/beta)=11.51, log(1/x)=1.9118e+13, beta^2 log(1/x)/log(e/beta)=5.789e+10
+A=316 C6=100.0 beta=0.01: n(beta)~4031.0, beta*n/log(e/beta)=7.191, log(1/x)=2.3338e+15, beta^2 log(1/x)/log(e/beta)=4.164e+10
+A=316 C6=100.0 beta=0.0001: n(beta)~7.66e+5, beta*n/log(e/beta)=7.503, log(1/x)=3.1779e+19, beta^2 log(1/x)/log(e/beta)=3.112e+10
+inequalities checked: 1740  failures: []

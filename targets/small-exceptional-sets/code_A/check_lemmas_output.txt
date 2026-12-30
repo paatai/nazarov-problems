@@ -1,0 +1,28 @@
+Curated by Paata Ivanisvili
+== part 1: Lemma 1 ==
+max k_1 = 0.4052841941892836 (bound 1);  max k_1 v^2 = 0.21760289057878118 (bound 4)
+total mass = 1.0000003152774959 + tail <= 1e-6;  half moment = 1.0180376431413154 (bound 16)
+mass of |v|>32 = 0.008434717738592976 (bound 1/4)
+60 random sums, R = 1: min(right side - left side) = 0.118876942546561 (should be >= 0 up to 1e-2)
+== part 2: Lemma 2 ==
+kappa = 0.9 : max over u, M of log|b_M(u)| - kappa M/32 + sqrt(2Mu/H) = -0.027839176299710958 (should be <= 0)
+kappa = 0.1 : max over u, M of log|b_M(u)| - kappa M/32 + sqrt(2Mu/H) = -0.003109732169347318 (should be <= 0)
+kappa = 0.01 : max over u, M of log|b_M(u)| - kappa M/32 + sqrt(2Mu/H) = -0.0003117929578581919 (should be <= 0)
+max log2(v)^2 / v^(1/4) = 18.027690273856226 (bound 19)
+int_0^60 eta = 0.5031964964911897 (1/2 up to the discretization)
+q = 4  ||phi||_1 = 1.2737204045201276  (norm-1)(q-3) = 0.2737204045201276
+q = 5  ||phi||_1 = 1.136928321817262  (norm-1)(q-3) = 0.2738566436345242
+q = 6  ||phi||_1 = 1.0900421648107572  (norm-1)(q-3) = 0.27012649443227166
+q = 8  ||phi||_1 = 1.0560655459026564  (norm-1)(q-3) = 0.2803277295132822
+q = 12  ||phi||_1 = 1.03398886176084  (norm-1)(q-3) = 0.30589975584755935
+q = 20  ||phi||_1 = 1.021002587418996  (norm-1)(q-3) = 0.3570439861229333
+q = 40  ||phi||_1 = 1.0131055537680997  (norm-1)(q-3) = 0.48490548941969047
+== part 3: constants ==
+beta = 0.9 : inequalities checked: 23  failing: []
+   kappa=0.0002659 H=2.9661e+13 C4=65.859 N0=15480.0 D=1.6441e+5 q=89353.0 log K=68.594 log(1/c)=1.7876e+5 log(1/x)=2.7675e+9  beta^2 log(1/x)/log(e/beta)=2.028e+9
+beta = 0.5 : inequalities checked: 23  failing: []
+   kappa=0.00014772 H=9.6101e+13 C4=70.561 N0=29854.0 D=3.1675e+5 q=1.6083e+5 log K=71.601 log(1/c)=3.2172e+5 log(1/x)=9.6051e+9  beta^2 log(1/x)/log(e/beta)=1.4182e+9
+beta = 0.1 : inequalities checked: 23  failing: []
+   kappa=2.9545e-5 H=2.4025e+15 C4=83.437 N0=1.7651e+5 D=1.8687e+6 q=8.0416e+5 log K=79.814 log(1/c)=1.6084e+6 log(1/x)=2.8389e+11  beta^2 log(1/x)/log(e/beta)=8.596e+8
+beta = 0.001 : inequalities checked: 23  failing: []
+   kappa=2.9545e-7 H=2.4025e+19 C4=120.28 N0=2.5444e+7 D=2.6841e+8 q=8.0415e+7 log K=103.2 log(1/c)=1.6083e+8 log(1/x)=4.0922e+15  beta^2 log(1/x)/log(e/beta)=5.1749e+8

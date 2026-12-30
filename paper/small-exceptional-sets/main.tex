@@ -1,0 +1,810 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Tur\'an's lemma with a small exceptional set},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vr}{\varrho}
+\newcommand{\vt}{\vartheta}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\m}{\mathfrak{m}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cI}{\mathcal{I}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\dist}{dist}
+
+\begin{document}
+
+\title{Tur\'an's lemma with a small exceptional set}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1, 29 December 2026}
+
+\subjclass[2020]{Primary 42A05; Secondary 26D05, 41A17, 30D15}
+\keywords{Tur\'an's lemma, exponential sums, Remez inequality, exceptional sets of small measure, Nazarov's inequality}
+
+\begin{abstract}
+Let $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ be an exponential sum with real frequencies and complex coefficients, and let $E$ be a measurable subset of $I=[0,1]$. Nazarov's form of Tur\'an's lemma bounds $\sup_I|P|$ by $(A/(1-|E|))^{n-1}\sup_{I\setminus E}|P|$ with an absolute constant $A>1$; this factor stays exponentially large when the measure of $E$ becomes small. We prove that $\sup_I|P|\le e^{B(|E|)n}\sup_{I\setminus E}|P|$ with an absolute function $B$ such that $B(x)\to0$ as $x\to0$. One can take $B(x)=C(\log\log\frac1x)^2/\log\frac1x$ for $0<x\le\frac1{10}$. There is no condition on the frequencies, on the structure of $E$ or on $n$. This answers a question of F.~Nazarov. The same inequality holds for the $L^q$ norms, $0<q<\infty$, with a constant $C$ that depends on $q$. The only result that we quote is Nazarov's theorem. We filter $P$ around a point of the frequency axis, scale by scale; the number of scales is not bounded. We show that the set where the filtered sum exceeds a suitable level keeps its measure at all scales except for a bounded number of them, and that at these scales it keeps a fixed proportion.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question and the answer}\label{sec:question}
+F.~Nazarov's web page of unsolved problems contains the following question \cite{NP}; we quote it with the spelling and spacing of the original.
+\begin{quote}
+\textbf{6) Variant of Turan's lemma}\\
+Let $I=[0,1]$. Let $E$ be a measurable subset of $I$ of very small measure. Does there exist a function $B(x)$ tending to $0$ as $x$ tends to $0$ such that for any exponential polynomial $P(t)=\sum_{1\le k\le n}\exp(i\rho_{k}t)$, which is a linear combination of $n$ arbitrary purely imaginary exponents ($\rho_{k}$belong to $\mathbf R$), the maximum of $|P|$ over the complement of $E$ in $I$ is at least $e^{-B(|E|)n+o(n)}$ times the maximum over the entire $I$?
+\end{quote}
+We show that the answer is yes. The term $o(n)$ is not needed.
+
+For $n\ge1$ let $\cE_n$ be the set of all sums $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ with $c_k\in\CC$ and $\rho_k\in\R$. We write $|G|$ for the Lebesgue measure of $G\subset\R$, and $I=[0,1]$. The maxima in the question are understood as suprema.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $C$ such that
+\begin{equation}\label{eq:main}
+\sup_I|P|\ \le\ \exp\Bigl\{\frac{C\,(\log\log\frac1x)^2}{\log\frac1x}\,n\Bigr\}\ \sup_{I\setminus E}|P|
+\end{equation}
+for all $n\ge1$, all $P\in\cE_n$, all $x\in(0,\frac1{10}]$ and all measurable $E\subset I$ with $|E|\le x$.
+\end{theorem}
+
+If $|E|$ is not small, then Nazarov's theorem \eqref{eq:N} below gives a bound of this kind. So we obtain one function for all measurable sets.
+
+\begin{corollary}\label{cor:B}
+There is a nondecreasing function $B\colon(0,1)\to(0,\infty)$ with $B(x)\to0$ as $x\to0$ such that
+\[
+\sup_{I\setminus E}|P|\ \ge\ e^{-B(|E|)\,n}\,\sup_I|P|
+\]
+for all $n\ge1$, all $P\in\cE_n$ and all measurable $E\subset I$ with $0<|E|<1$.
+\end{corollary}
+
+The same holds for the $L^q$ norms (quasi-norms if $q<1$).
+
+\begin{theorem}\label{thm:Lq}
+For every $q\in(0,\infty)$ there is a constant $C_q$ such that
+\begin{equation}\label{eq:Lq}
+\Bigl(\int_I|P|^q\Bigr)^{1/q}\ \le\ \exp\Bigl\{\frac{C_q\,(\log\log\frac1x)^2}{\log\frac1x}\,n\Bigr\}\ \Bigl(\int_{I\setminus E}|P|^q\Bigr)^{1/q}
+\end{equation}
+for all $n\ge1$, all $P\in\cE_n$, all $x\in(0,\frac1{10}]$ and all measurable $E\subset I$ with $|E|\le x$.
+\end{theorem}
+
+By a change of variables the results hold for every bounded interval $I$, with $|E|/|I|$ in place of $|E|$. In Theorem~\ref{thm:main} one can replace $n$ by $n-1$, with $2C$ in place of $C$: for $n=1$ the modulus of $P$ is constant, and for $n\ge2$ we have $n\le2(n-1)$. If $|E|=0$, then the two suprema are equal, because $P$ is continuous.
+
+\subsection{What was known}\label{sec:known}
+\emph{General sets.} Nazarov \cite[Theorem~1.5]{Na93} proved that
+\begin{equation}\label{eq:N}
+\sup_\cJ|P|\ \le\ \Bigl(\frac{A|\cJ|}{|G|}\Bigr)^{n-1}\sup_G|P|
+\end{equation}
+for all $n\ge1$, all $P\in\cE_n$, all compact intervals $\cJ$ and all measurable $G\subset\cJ$ with $|G|>0$, where $A$ is an absolute constant; $A=316$ is admissible. For intervals $G$ this is Tur\'an's lemma \cite{Tu}. With $\cJ=I$ and $G=I\setminus E$ the exponent in \eqref{eq:N} is $(n-1)\log\frac A{1-|E|}$, and this does not become small compared with $n$ when $|E|\to0$. Friedland \cite{Fr} gave a new proof of \eqref{eq:N}, with an unspecified constant $A$. Friedland and Yomdin \cite{FY} replaced $|G|$ by a larger geometric quantity, and Yu and Huang \cite{YH} proved an inequality of this type for integer frequencies and for sets $G$ of positive Hausdorff content. These papers do not consider sets $G$ that are close to the whole interval.
+
+\emph{A lower bound.} The function $B$ in Corollary~\ref{cor:B} satisfies
+\begin{equation}\label{eq:lower}
+B(x)\ \ge\ \log\frac{1+\sqrt x}{1-\sqrt x}\ \ge\ 2\sqrt x\qquad(0<x<1).
+\end{equation}
+Indeed, $\bigl((e^{i\eps t}-1)/(i\eps)\bigr)^k\to t^k$ uniformly on $I$ as $\eps\to0$, so every polynomial of degree less than $n$ is a uniform limit of sums in $\cE_n$. Let $U(t)=T_{n-1}\bigl(\frac{2t}{1-x}-1\bigr)$ with the Chebyshev polynomial $T_{n-1}$, and let $E=(1-x,1]$. Then $\sup_{I\setminus E}|U|=1$ and $U(1)=T_{n-1}\bigl(\frac{1+x}{1-x}\bigr)\ge\frac12\bigl(\frac{1+\sqrt x}{1-\sqrt x}\bigr)^{n-1}$. The same example gives the same lower bound for the rate in the $L^q$ norms. By the inequality of Remez \cite{Re} the right side of \eqref{eq:lower} is the exact rate for polynomials and all measurable sets $E$.
+
+\emph{Exceptional intervals.} If $E$ is an interval, then the question was answered long ago. Hal\'asz \cite[Theorem~1]{Hal} proved in 1983 that
+\begin{equation}\label{eq:halasz}
+|f(0)|\ \le\ 30\,n^2e^{6n\sqrt a}\max_{a\le t\le a+1}|f(t)|\qquad(0<a\le1)
+\end{equation}
+for all $f\in\cE_n$, and more generally for all sums $\sum_{k\le n}b_ke^{\lambda_kt}$ with $\re\lambda_k\ge0$. For intervals $E$ this gives an exponent of the order $\sqrt{|E|}\,n$, with the additional factor $30n^2$. For real frequencies Lorch and Russell \cite[Corollary~2.1]{LR} improved the constant in the exponent, and Zhang \cite[Theorem~1.1]{Zh} gave another proof, with the $L^2$ norm on the right side.
+
+\emph{Real exponents.} For sums $f(t)=a_0+\sum_{k=1}^na_ke^{\lambda_kt}$ with real $a_k$ and real $\lambda_k$, Borwein and Erd\'elyi \cite[Theorem~2.1]{BE00} proved that $|f(0)|\le e^{cn|X|}\sup_{[-1,1]\setminus X}|f|$ for all measurable $X\subset[-1,1]$ with $0<|X|\le\frac12$, with an absolute constant $c$. The method needs real exponents.
+
+\emph{The circle.} For trigonometric polynomials $p(z)=\sum_{k=1}^nc_kz^{m_k}$ with integers $m_k$, Nazarov \cite{Na00} proved a ``complete version'' of Tur\'an's lemma: if $0\le q\le2$ and $\mu(E)\le\frac23$, where $\mu$ is the normalized measure on the circle $\T$, then $\|p\|_{L^q(\T)}\le e^{A(n-1)\mu(E)}\|p\|_{L^q(\T\setminus E)}$ with an absolute constant $A$. In the preprint version of that paper, from 1995, he remarks that the proof uses the group structure of $\T$, and that he has ``no idea how to get the good estimate for arbitrary exponential polynomials and sets $E$ close to the whole interval $I$'' \cite{Na95}; there $E$ stands for the large set. The question above is the version of this remark for the sup norm. Theorems~\ref{thm:main} and~\ref{thm:Lq} give an estimate of this kind for all $0<q\le\infty$, but with a weaker rate than on the circle. By \eqref{eq:lower} an exponent that is linear in $|E|$ is not possible on an interval.
+
+\emph{Companion papers.} Partial answers for the interval and general real frequencies are in \cite{Iv1,Iv2} and in \cite[item~(vii)]{Iv3}. They concern special classes of pairs $(P,E)$. That the question has a positive answer for these classes is now contained in Theorem~\ref{thm:main}. The rates in these papers are better, however, and are not contained in it. Let $\Lambda$ be the difference between the largest and the smallest frequency of $P$. If $u=\max\{|E|^{1/2},(\Lambda|E|/(n-1))^{1/3}\}\le\frac12$, then one can take $7.2\,u\,(n-1)$ as the exponent \cite[Theorem~A]{Iv1}, and in the regime $\Lambda=o(n)$ the right side of \eqref{eq:lower} is the exact rate \cite[Theorem~B]{Iv1}. If $E$ is a union of $m$ intervals, then the exponent $C(m|E|)^{1/3}n$ is possible, up to a power of $n$ as a factor, and in general $C\max\{|E|^{1/6},(\Lambda|E|^2/n)^{1/12}\}\,n$ \cite[Corollary~1.4, Theorem~1.5]{Iv2}. If $E\subset[\frac25,\frac35]$, then the exponent is linear, $Cn|E|$ \cite{Iv3}. The necessary conditions for counterexamples in \cite[Section~12]{Iv1} and \cite[Theorem~1.7]{Iv2} have lost their purpose, because there are no counterexamples.
+
+As far as we know, Theorems~\ref{thm:main} and~\ref{thm:Lq} are new. We found no earlier result in which $B(x)\to0$ for all measurable sets $E$ and all real frequencies.
+
+\subsection{The idea of the proof}\label{sec:idea}
+Let $\sup_{I\setminus E}|P|=1$ and $0<\beta<1$. We want to show that $\sup_I|P|\le e^{4\beta n}$ if $|E|$ is smaller than a number $x(\beta)$ that does not depend on $n$ and $P$. Powers of $n$ do not matter at first.
+
+\emph{Filtered sums.} Fix a point of the frequency axis, the \emph{centre}. Let $w_j=KnQ^j$ for $j=0,1,\dots,J$, where $K$ and $Q$ are large numbers that depend only on $\beta$, and $w_J$ exceeds the distance of the centre from all frequencies. We construct sums $P_J=P,\ P_{J-1},\ \dots,\ P_0$. Here $P_j$ contains only frequencies at distance at most $Qw_j$ from the centre. It arises from $P_{j+1}$ by convolution with a filter, that is, a kernel at the scale $1/w_j$ whose $L^1$ norm is close to $1$. The coarsest sum $P_0$ has its frequencies in an interval of length $C(\beta)n$ and resembles a polynomial of degree $C(\beta)n$: if $|P_0|\le e^{\beta n}$ outside a set of small measure $\vr=\vr(\beta)$, then $|P_0|\le e^{2\beta n}$ everywhere on $I$, except near the ends. And $P$ can be recovered from at most $3n$ coarse sums with different centres. So it is enough to show, for every centre, that $|P_0|\le e^{\beta n}$ outside a set of measure $\vr$.
+
+The difficulty is that the number $J$ of scales is not bounded; it depends on the frequencies. So we cannot afford a loss at every scale, neither in the measure of the sets nor in the size of the sums.
+
+\emph{Persistence of level sets.} Let $\lambda_j\ge0$ be the smallest number such that each of the functions $|P_J|,\dots,|P_j|$ is larger than $e^{\lambda_j}$ on a set of measure at most $\vr$ only. Then $\lambda_J=0$ if $|E|\le\vr$, the numbers $\lambda_j$ grow when $j$ decreases, and we want to show that $\lambda_0<\beta n$. The difference $P_{j+1}-P_j$ has $z_j$ terms, and $\sum_jz_j\le2n$. It is at most $2e^{\lambda_j}$ outside a set of measure $2\vr$. By Nazarov's theorem \eqref{eq:N} it is at most $e^{\lambda_j+Cz_j}$ on all of $I$. Hence, if $\mu$ is larger than $\lambda_j+Cz_j$ by some margin, then $|P_{j+1}|$ is larger than $e^{\mu}$, up to a tiny loss, at \emph{all} points where $|P_j|>e^\mu$. The set where $|P_j|>e^\mu$ is passed on to the next finer scale without loss of measure, and this can be repeated as often as necessary.
+
+\emph{Critical steps.} Let $M_j=\max\{z_j,\lambda_j-\lambda_{j+1}\}$ be the \emph{size} of the step from $j$ to $j+1$. Then $\sum_jM_j\le Cn$. We call the step \emph{critical} for the level $\mu$ if $\mu-\lambda_j\le\Gamma M_j$, where $\Gamma=\Gamma(\beta)$ is large. If $\mu$ runs through the interval $[\frac{\beta n}2,\beta n)$, then on the average at most $C\Gamma/\beta$ steps are critical. So there is a level $\mu$ in this interval with at most $C(\beta)$ critical steps.
+
+\emph{The step lemma.} In a critical step the set keeps at least a fixed proportion of its measure, which depends on $\beta$ only, if the level is lowered by $\kappa M_j$; here $\kappa$ is a small multiple of $\beta$. The reason is as follows. Let $|P_j(t)|>e^\mu$. Since $P_j$ is the convolution of $P_{j+1}$ with the filter, $|P_{j+1}|$ cannot be small everywhere near $t$. More precisely, the filter decays like $\exp\{-(M_jw_j|\tau|/H)^{1/2}\}$, and this gives a peak: a point $s$ at which $\log|P_{j+1}|$ exceeds the level $\mu-\kappa M_j$ by some $X>0$, with
+\[
+|t-s|\ \le\ \frac{HX^2}{M_jw_j}.
+\]
+We need that $\log|P_{j+1}|>\mu-\kappa M_j$ on a set near $s$ whose measure is comparable with $|t-s|$. If $X\le CM_j$, then this follows from a mean value inequality for $\log|P_{j+1}|$, because $P_{j+1}$ has exponential type at most $Q^2w_j$. A higher peak is not changed much by some further filters. It is still present in $P_{j-l}$, where $2^l$ is about $X/M_j$, and $P_{j-l}$ has the much smaller type $Q^{1-l}w_j$. A covering argument completes the proof.
+
+\emph{Conclusion.} If $\lambda_0\ge\beta n$, then at some scale $|P_j|>e^\mu$ on a set of measure larger than $\vr$. We follow this set to the finest scale. It loses measure only in the critical steps, of which there are at most $C(\beta)$, and in each of them it keeps a fixed proportion. The level remains positive. So $|P|>1$ on a set of measure at least $x(\beta)$. This is impossible if $|E|<x(\beta)$.
+
+The size $M_j$ of a step has two roles: it determines the decay of the filter, and it bounds the jump $\lambda_j-\lambda_{j+1}$ of the levels, which itself depends on the filter. Therefore we choose the filters recursively, from fine to coarse, by a continuity argument.
+
+\subsection{Organization}
+Section~\ref{sec:tools} contains the tools and the list of all constants. Section~\ref{sec:filters} contains the construction of the filtered sums, Section~\ref{sec:step} the step lemma, Section~\ref{sec:level} the choice of the level, and Section~\ref{sec:path} the way from coarse to fine. In Section~\ref{sec:end} we return to $P$, and Section~\ref{sec:proofs} contains the proofs of the theorems. Section~\ref{sec:open} says what remains open. An \emph{absolute} constant does not depend on anything; the letter $C$ denotes absolute constants that may change from line to line, while $C_0,C_1,\dots$ and $C_*$ are fixed.
+
+\section{Tools}\label{sec:tools}
+
+\subsection{Nazarov's theorem and two consequences}\label{sec:nazarov}
+We fix a constant $A\ge2$ for which \eqref{eq:N} holds for all $n\ge1$. The first consequence is a bound for the growth outside $I$. Let $P\in\cE_n$, let $E\subset I$ be measurable with $|E|\le\frac14$, and suppose that $\sup_{I\setminus E}|P|\le1$. Then
+\begin{equation}\label{eq:growth}
+|P(t)|\le\bigl(4A(1+|t|)\bigr)^n\qquad(t\in\R).
+\end{equation}
+For the proof let $\bar t=\max\{1,|t|\}$. We use \eqref{eq:N} with $\cJ=[-\bar t,\bar t+1]$ and $G=I\setminus E$. Since $|\cJ|/|G|\le\frac43(2\bar t+1)\le4\bar t$, we get $|P(t)|\le(4A\bar t)^{n-1}\le(4A(1+|t|))^n$.
+
+The second consequence is a bound for the value of a sum at a point near an interval. It contains, up to the constants and the power of $n$, the inequality \eqref{eq:halasz} of Hal\'asz for real frequencies, the inequality of Zhang \cite[Theorem~1.1]{Zh} and the Nikolskii-type inequality $\sup_I|P|\le\frac{\pi n}2(\int_I|P|^2)^{1/2}$ of Erd\'elyi \cite[Theorem~2.3]{Er}. One could quote these results. We include a short proof, which is a dual version of the argument of Zhang \cite[Section~3]{Zh}.
+
+\begin{lemma}\label{lem:ends}
+There is an absolute constant $C_*\ge1$ such that
+\[
+|f(0)|\ \le\ C_*\,n^{3/2}\,e^{C_*n\sqrt a}\,\Bigl(\int_a^{a+1}|f(y)|^2\dd y\Bigr)^{1/2}
+\]
+for all $n\ge1$, all $f\in\cE_n$ and all $a\ge0$.
+\end{lemma}
+
+\begin{proof}
+Let $f(y)=\sum_{k=1}^nc_ke^{i\omega_ky}$, let $\gamma=2\log(2A)+4$ and $\alpha=\gamma n$. We write $\delta_0$ for the unit mass at $0$. On $[0,\infty)$ we consider the measures
+\[
+U_k=\delta_0-\alpha e^{-(\alpha+i\omega_k)y}\dd y,\qquad V_k=\delta_0+\alpha e^{-i\omega_ky}\dd y\qquad(1\le k\le n).
+\]
+For $\re\zeta>0$ we have $\int e^{-\zeta y}\dd U_k(y)=\frac{\zeta+i\omega_k}{\zeta+i\omega_k+\alpha}$, and $\int e^{-\zeta y}\dd V_k(y)$ is the reciprocal of this number. So $U_k*V_k=\delta_0$. Let $U=U_1*\dots*U_n=\delta_0+u(y)\dd y$ and $V=V_1*\dots*V_n$, and let $V_a$ be the restriction of $V$ to $[0,a]$.
+
+\emph{Annihilation.} Since $\int e^{i\omega_ky}\dd U_k(y)=1-1=0$, we have $\int e^{i\omega_ky}\dd U(y)=0$ for all $k$. The same is true for the finite measure $U*V_a$. On $[0,a)$ it coincides with $U*V=\delta_0$, because $U*(V-V_a)$ is supported in $[a,\infty)$. So $U*V_a=\delta_0+g(y)\dd y$, where $g=0$ on $(0,a)$, and since $f$ is a combination of the functions $e^{i\omega_ky}$,
+\begin{equation}\label{eq:annih}
+f(0)=-\int_a^\infty g(y)f(y)\dd y .
+\end{equation}
+
+\emph{The size of $g$.} The total variation of $V_a$ is at most the mass that $(\delta_0+\alpha\dd y)^{*n}$ gives to $[0,a]$, so
+\[
+\|V_a\|\le\sum_{k=0}^n\binom nk\frac{(\alpha a)^k}{k!}\le\sum_{k\ge0}\frac{(n\alpha a)^k}{(k!)^2}\le e^{2\sqrt{n\alpha a}}.
+\]
+On the line $\re\zeta=-\frac\alpha2$ the numbers $\frac{\zeta+i\omega_k}{\zeta+i\omega_k+\alpha}$ have modulus $1$. Their distance from $1$ is $\alpha/|\zeta+i\omega_k+\alpha|$, a function of $\operatorname{Im}\zeta$ with $L^2$ norm $(2\pi\alpha)^{1/2}$. The distance of a product of $n$ numbers of modulus $1$ from $1$ is at most the sum of the distances of the factors. Since $|u(y)|\le C'(1+y)^{n-1}e^{-\alpha y}$ with some $C'$, Plancherel's theorem gives $\int_0^\infty|u(y)|^2e^{\alpha y}\dd y\le\frac1{2\pi}\,n^2\cdot2\pi\alpha=n^2\alpha$. For $y>a$ we have $g(y)=\int_{[0,a]}u(y-v)\dd V_a(v)$, with $u=0$ on $(-\infty,0)$. By Minkowski's inequality
+\[
+\Bigl(\int_a^\infty|g(y)|^2e^{\alpha y}\dd y\Bigr)^{1/2}\le e^{\alpha a/2}\,\|V_a\|\,n\alpha^{1/2}\le n\alpha^{1/2}e^{\alpha a/2+2\sqrt{n\alpha a}}.
+\]
+
+\emph{The size of $f$.} Let $m=(\int_a^{a+1}|f|^2)^{1/2}$. On a subset of $[a,a+1]$ of measure at least $\frac12$ we have $|f|\le\sqrt2\,m$. By \eqref{eq:N} on $[a,a+v]$, $|f(a+v)|\le\sqrt2\,(2Av)^{n-1}m$ for $v\ge1$. Since $\alpha=2n\log(2A)+4n$ and $\log v\le v-1$,
+\[
+(2Av)^{2n}e^{-\alpha v}=\exp\bigl\{2n\log(2A)(1-v)+2n\log v-4nv\bigr\}\le e^{-2nv-2n}\qquad(v\ge1).
+\]
+Hence
+\[
+\int_a^\infty|f(y)|^2e^{-\alpha(y-a)}\dd y\le m^2+2m^2\int_1^\infty e^{-2nv-2n}\dd v\le2m^2 .
+\]
+By \eqref{eq:annih} and the Cauchy--Schwarz inequality,
+\[
+|f(0)|\ \le\ n\alpha^{1/2}e^{\alpha a/2+2\sqrt{n\alpha a}}\,\bigl(2e^{-\alpha a}m^2\bigr)^{1/2}\ =\ (2\gamma)^{1/2}\,n^{3/2}\,e^{2\sqrt\gamma\,n\sqrt a}\,m .
+\]
+This is the claim with $C_*=2\sqrt\gamma$.
+\end{proof}
+
+\begin{corollary}\label{cor:nik}
+If $n\ge1$ and $P\in\cE_n$, then $\sup_I|P|\le2C_*\,n^{3/2}\bigl(\int_I|P|^2\bigr)^{1/2}$.
+\end{corollary}
+
+\begin{proof}
+Let $|P(t_0)|=\sup_I|P|$. We may assume that $t_0\le\frac12$; otherwise we consider $P(1-t)$. Lemma~\ref{lem:ends} with $f(y)=P(t_0+\frac y2)$ and $a=0$ gives $|P(t_0)|\le C_*n^{3/2}\bigl(2\int_{t_0}^{t_0+1/2}|P|^2\bigr)^{1/2}$.
+\end{proof}
+
+\subsection{A mean value inequality}\label{sec:mean}
+
+\begin{lemma}\label{lem:mean}
+Let $W>0$, let $F(z)=\sum_ka_ke^{i\omega_kz}\not\equiv0$ be a finite sum with $\omega_k\in[-W,W]$, and let $s\in\R$ and $R>0$. Then
+\[
+\log|F(s)|\ \le\ \frac{WR}2+\int_\R k_R(v)\,\log|F(s+v)|\dd v ,
+\]
+where $k_R\ge0$, $\int_\R k_R=1$, $k_R\le\frac1R$, and $k_R(v)\le\frac R{v^2}$ for $|v|\ge2R$.
+\end{lemma}
+
+\begin{proof}
+Let $\Pi_y(v)=\frac y{\pi(y^2+v^2)}$ be the Poisson kernel. The function $g(z)=e^{iWz}F(z)$ is bounded and holomorphic in the half plane $\operatorname{Im}z>0$ and continuous up to $\R$. For $\eps>0$ the function $\log\max\{|g|,\eps\}$ is bounded and subharmonic there, so it is at most the Poisson integral of its boundary values. We let $\eps\to0$ and obtain, for $y>0$,
+\[
+\log|F(x+iy)|\ \le\ Wy+\int_\R \Pi_y(v-x)\log|F(v)|\dd v .
+\]
+In particular $\log|F(v)|$ is integrable with respect to $\frac{\dd v}{1+v^2}$. For $y<0$ the same holds with $|y|$ in place of $y$; here one uses $e^{-iWz}F(z)$. Since $\log|F|$ is subharmonic, $\log|F(s)|$ is at most the mean value of $\log|F|$ over the disc $|z-s|<R$. The mean value of $|\operatorname{Im}z|$ over this disc is $\frac{4R}{3\pi}\le\frac R2$. The order of integration can be interchanged, because $\log|F|$ is bounded from above on $\R$. So the inequality holds with
+\[
+k_R(v)=\frac1{\pi R^2}\iint_{x^2+y^2<R^2}\Pi_{|y|}(v-x)\dd x\dd y .
+\]
+Clearly $k_R\ge0$ and $\int k_R=1$. Since $\int \Pi_{|y|}(v-x)\dd x\le1$, we have $k_R\le\frac{2R}{\pi R^2}\le\frac1R$. If $|v|\ge2R$ and $|x|<R$, then $|v-x|\ge\frac{|v|}2$ and $\Pi_{|y|}(v-x)\le\frac{4|y|}{\pi v^2}$. So $k_R(v)\le\frac4{\pi v^2}\cdot\frac{4R}{3\pi}\le\frac R{v^2}$.
+\end{proof}
+
+We shall use the following consequences of the bounds for $k_R$. If $0<r\le1$ and $R\le\frac r{40}$, then
+\begin{equation}\label{eq:kR}
+\int_\R k_R(v)|v|^{1/2}\dd v\le5R^{1/2},\qquad\int_{|v|>8R}k_R\le\frac14,\qquad\int_{|v|\ge r/2}k_R(v)\bigl(1+|v|^{1/2}\bigr)\dd v\le\frac{10R}r\le\frac14 .
+\end{equation}
+The first integral is at most $(2R)^{1/2}+2R\int_{2R}^\infty v^{-3/2}\dd v=3(2R)^{1/2}$, the second one at most $\frac{2R}{8R}$, and the third one at most $2R\bigl(\frac2r+2(\frac2r)^{1/2}\bigr)$.
+
+The next lemma says that near a peak of $\log|F|$ the function $\log|F|$ is large on a set of large measure. The peak may be a maximum up to a slowly growing penalty only.
+
+\begin{lemma}\label{lem:peak}
+Let $0<r\le1$ and $s\in[\frac r2,1-\frac r2]$. Let $F$ and $W$ be as in Lemma~\ref{lem:mean}, with $F(s)\ne0$, and let $S\subset[0,1]$ be measurable. Let $a>0$ and $a_0,h,T\ge0$ be such that
+\begin{align*}
+\log|F(s')|&\le\log|F(s)|+a_0+h|s'-s|^{1/2}&&\text{for }s'\in S,\\
+\log|F(s')|&\le\log|F(s)|-a&&\text{for }s'\in[0,1]\setminus S,\\
+\log|F(s')|&\le\log|F(s)|+T\bigl(1+|s'-s|^{1/2}\bigr)&&\text{for }s'\in\R\setminus[0,1].
+\end{align*}
+If $R>0$ satisfies
+\begin{equation}\label{eq:condR}
+WR\le\frac a8,\qquad a_0\le\frac a{16},\qquad hR^{1/2}\le\frac a{80},\qquad TR\le\frac{ra}{160},\qquad R\le\frac r{40},
+\end{equation}
+then $|S\cap[s-8R,s+8R]|\ge\frac R4$.
+\end{lemma}
+
+\begin{proof}
+We subtract $\log|F(s)|=\int k_R(v)\log|F(s)|\dd v$ in Lemma~\ref{lem:mean}, insert the three bounds and use \eqref{eq:kR}. If $s+v\notin[0,1]$, then $|v|\ge\frac r2$. So
+\[
+0\ \le\ \frac{WR}2+a_0+5hR^{1/2}+\frac{10\,TR}r-a\int_{s+v\in[0,1]\setminus S}k_R(v)\dd v .
+\]
+By \eqref{eq:condR} the first four terms are at most $\frac a{16}$ each. Hence the last integral is at most $\frac14$. The integral of $k_R$ over $\{v:s+v\notin[0,1]\}$ is at most $\frac14$ by \eqref{eq:kR}. So the integral over $\{v:s+v\in S\}$ is at least $\frac12$, and the part of it with $|v|\le8R$ is at least $\frac14$. Since $k_R\le\frac1R$, the claim follows.
+\end{proof}
+
+\subsection{Kernels}\label{sec:kernels}
+For an integrable function $\nu$ on $\R$ let $\hat\nu(\omega)=\int_\R\nu(\tau)e^{-i\omega\tau}\dd\tau$. Convolution with $\nu$ multiplies the coefficient of $e^{i\omega t}$ in an exponential sum by $\hat\nu(\omega)$. If $b$ is the characteristic function of a probability law $\eta$, that is, $b(\tau)=\int e^{i\xi\tau}\dd\eta(\xi)$, and if $\nu$ is integrable, then $|b|\le1$ and
+\begin{equation}\label{eq:average}
+\widehat{\nu b}(\omega)=\int\hat\nu(\omega-\xi)\dd\eta(\xi),
+\end{equation}
+an average of $\hat\nu$. We need two families of kernels.
+
+\emph{(a) A low-pass kernel with small norm.} For $\varpi>0$ let $\Phi_\varpi(\tau)=\frac\varpi{2\pi}\bigl(\frac{\sin(\varpi\tau/2)}{\varpi\tau/2}\bigr)^2$ be the Fej\'er kernel. It is nonnegative, and $\hat\Phi_\varpi(\omega)=(1-|\omega|/\varpi)_+$, so $\|\Phi_\varpi\|_1=1$. For $Q>3$ we put
+\[
+\varphi=\frac{\varpi_1\Phi_{\varpi_1}-\varpi_0\Phi_{\varpi_0}}{\varpi_1-\varpi_0},\qquad\varpi_0=\frac52,\quad\varpi_1=Q-\frac12 .
+\]
+Then $\hat\varphi=1$ on $[-\frac52,\frac52]$, $\hat\varphi(\omega)=0$ for $|\omega|\ge Q-\frac12$, $0\le\hat\varphi\le1$, and
+\begin{equation}\label{eq:phi}
+\|\varphi\|_1\ \le\ \frac{\varpi_1+\varpi_0}{\varpi_1-\varpi_0}\ =\ \frac{Q+2}{Q-3}.
+\end{equation}
+For large $Q$ this is close to $1$. This will be important, because in a critical step we can afford only a small loss of the level.
+
+\emph{(b) Decay.} Let
+\[
+b(v)=\prod_{i=1}^\infty\frac{\sin(a_iv)}{a_iv},\qquad a_i=\frac1{8i^2}.
+\]
+This is the characteristic function of $\sum a_iX_i$ with independent $X_i$ that are uniformly distributed on $[-1,1]$. Since $\sum a_i=\frac{\pi^2}{48}<\frac14$, the law is supported in $[-\frac14,\frac14]$. For $v\ne0$ the number of all $i\ge1$ with $a_i|v|\ge e$ is the integer part of $(|v|/(8e))^{1/2}$. Each of these factors has modulus at most $\frac1e$, and all factors have modulus at most $1$. So $|b(v)|\le\exp\{1-(|v|/(8e))^{1/2}\}$ and $|b(v)|\le1$.
+
+For integers $m\ge1$ let $b_m(v)=b(v/m)^m$. This is the characteristic function of the mean of $m$ independent copies, whose law is supported in $[-\frac14,\frac14]$, too. For real $M\in[m,m+1)$ let
+\[
+b_M=(m+1-M)\,b_m+(M-m)\,b_{m+1}.
+\]
+So $b_M$ is the characteristic function of a law on $[-\frac14,\frac14]$ for every $M\in[1,\infty)$, and $M\mapsto b_M$ is continuous with respect to the supremum norm.
+
+\begin{lemma}\label{lem:decay}
+Let $0<\kappa<1$ and $H=2^{18}\kappa^{-2}$. Then, for all $v\in\R$,
+\begin{align}
+|b_m(v)|&\le\exp\Bigl\{\frac{\kappa m}{32}-\Bigl(\frac{2m|v|}H\Bigr)^{1/2}\Bigr\}&&(m\ge1\text{ an integer}),\label{eq:bm}\\
+|b_M(v)|&\le\exp\Bigl\{\frac{\kappa M}{16}-\Bigl(\frac{M|v|}H\Bigr)^{1/2}\Bigr\}&&(M\ge1\text{ real}).\label{eq:bM}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For \eqref{eq:bm} it suffices to show that $|b(v)|\le\exp\{\frac\kappa{32}-(2|v|/H)^{1/2}\}$ for all $v$. If $|v|\le128$, then $(2|v|/H)^{1/2}\le\frac\kappa{32}$, and the claim follows from $|b|\le1$. If $|v|>128$, then $(|v|/(8e))^{1/2}\ge2$, so $|b(v)|\le\exp\{-\frac12(|v|/(8e))^{1/2}\}=\exp\{-(|v|/(32e))^{1/2}\}$, and $\frac2H\le2^{-17}\le\frac1{32e}$. For \eqref{eq:bM} let $m\le M<m+1$. Then $\frac M2\le m\le M$ and $M\le m+1\le2M$, and we use \eqref{eq:bm} for $m$ and for $m+1$.
+\end{proof}
+
+\subsection{A covering lemma}\label{sec:cover}
+
+\begin{lemma}\label{lem:cover}
+Let $\m$ be a finite Borel measure on $\R$, let $\alpha>0$, and let $Y\subset\R$ be measurable. If every point of $Y$ lies in an open interval $\cI$ of positive finite length with $\m(\cI)\ge\alpha|\cI|$, then $|Y|\le\frac2\alpha\,\m(\R)$.
+\end{lemma}
+
+\begin{proof}
+Let $Y_0\subset Y$ be compact. Finitely many of these intervals cover $Y_0$. If three of them have a common point, then one of them is contained in the union of the other two, and we omit it. After finitely many steps no point lies in three of the remaining intervals $\cI_1,\dots,\cI_k$, and $\alpha|Y_0|\le\sum\alpha|\cI_i|\le\sum\m(\cI_i)\le2\m(\R)$.
+\end{proof}
+
+\subsection{The constants}\label{sec:constants}
+With $A$ from Section~\ref{sec:nazarov} and $C_*$ from Lemma~\ref{lem:ends} we put
+\[
+C_0=\log(2A),\qquad C_1=\log(32A),\qquad C_2=C_1+2,\qquad C_3=C_1+C_2+1 .
+\]
+These are absolute constants, and $1<C_0<C_1$. For $0<\beta<1$ we define, in this order, the following numbers.
+\begin{center}\medskip
+\begin{tabular}{ll}
+$r=\dfrac{\beta^2}{8C_*^2}$&the margin at the ends of $I$\\[4.5mm]
+$\sigma=\dfrac\beta{32C_2},\quad\kappa=\dfrac\sigma8$&slope in Lemma~\ref{lem:level}(i); every step lowers the level by $\kappa M_j$\\[4.5mm]
+$H=2^{18}\kappa^{-2},\quad Q=\dfrac{128}\kappa$&decay of the filters; ratio of consecutive scales\\[4.5mm]
+$\Gamma=\max\bigl\{4C_0,\,2\log\frac2\kappa\bigr\},\quad N=\dfrac{16C_2\Gamma}\beta$&definition and number of the critical steps\\[4.5mm]
+$D=\dfrac{288\,C_1(1+\Gamma)}\beta$&growth condition \eqref{eq:G}\\[4.5mm]
+$K=\dfrac{8C_3^2HD}r\bigl(C_1+2+\log\frac{32}\kappa\bigr)^2$&the coarsest scale is $w_0=Kn$\\[4.5mm]
+$\vt=\bigl(2^{19}(C_3+16)HDQ^2\bigr)^{-1}$&proportion of the measure that is kept in a critical step\\[4.5mm]
+$R_0=\min\Bigl\{\dfrac\beta{8KQ},\,\dfrac{r\beta^2}{2^{14}C_3^2}\Bigr\},\quad\vr=\dfrac{R_0}5$&the measure in the definition of the levels\\[4.5mm]
+$x(\beta)=\frac12\,\vt^{N+1}\vr$&the size of the exceptional set
+\end{tabular}\medskip
+\end{center}
+Every number depends only on $\beta$ and on the numbers before it. The numbers $r$, $\sigma$, $\kappa$, $\vt$, $R_0$, $\vr$ are at least $\beta^C/C$, the numbers $H$, $Q$, $\Gamma$, $D$, $K$ are at most $C\beta^{-C}$, and $N\le C\beta^{-1}\log\frac e\beta$. Hence
+\begin{equation}\label{eq:xbeta}
+\log\frac1{x(\beta)}=(N+1)\log\frac1\vt+\log\frac2\vr\ \le\ \frac C\beta\Bigl(\log\frac e\beta\Bigr)^2 .
+\end{equation}
+We shall also use that
+\begin{equation}\label{eq:simple}
+r\le\frac1{16},\qquad4r+2\vr\le\frac12,\qquad x(\beta)\le\vr\le\frac14,\qquad\|\varphi\|_1\le1+\frac\kappa{16}\le e^{\kappa/16}\le2 .
+\end{equation}
+The last chain follows from \eqref{eq:phi}, because $\frac{Q+2}{Q-3}=1+\frac5{Q-3}$ and $Q-3\ge\frac{125}\kappa$.
+
+\section{Filtered sums and levels}\label{sec:filters}
+
+From here to the end of Section~\ref{sec:end} we fix $\beta\in(0,1)$ with the constants of Section~\ref{sec:constants}, an integer $n\ge1$, a sum $P\in\cE_n$ and a measurable set $E\subset I$ such that
+\begin{equation}\label{eq:norm}
+\sup_{I\setminus E}|P|=1\qquad\text{and}\qquad|E|\le x(\beta).
+\end{equation}
+Then \eqref{eq:growth} holds. We also fix a \emph{centre} on the frequency axis. Until the end of Section~\ref{sec:path} the centre is $0$. For another centre $\omega_0$ one replaces $P(t)$ by $e^{-i\omega_0t}P(t)$, which changes neither $|P|$ nor $n$.
+
+\subsection{Filters}
+Let $w_j=KnQ^j$ for $j\ge0$, and let $J\ge0$ be such that all frequencies of $P$ lie in $[-w_J,w_J]$. For $j\ge0$ and real $M\ge1$ let
+\[
+\nu_{j,M}(\tau)=w_j\,\varphi(w_j\tau)\,b_n(w_j\tau)\,b_M(w_j\tau).
+\]
+By \eqref{eq:average} the number $\hat\nu_{j,M}(\omega)$ is an average of $\hat\varphi$ with respect to a law on $[\frac\omega{w_j}-\frac12,\frac\omega{w_j}+\frac12]$. So
+\begin{equation}\label{eq:symbol}
+0\le\hat\nu_{j,M}\le1,\qquad\hat\nu_{j,M}(\omega)=1\ \text{ if }|\omega|\le2w_j,\qquad\hat\nu_{j,M}(\omega)=0\ \text{ if }|\omega|\ge w_{j+1}.
+\end{equation}
+Let $p_M(X)=(MX/H)^{1/2}$ for $X\ge0$; this function is increasing and subadditive. By \eqref{eq:bM} and \eqref{eq:simple}
+\begin{equation}\label{eq:size}
+|\nu_{j,M}(\tau)|\le w_j\,|\varphi(w_j\tau)|\,\exp\Bigl\{\frac{\kappa M}{16}-p_M(w_j|\tau|)\Bigr\},\qquad\|\nu_{j,M}\|_1\le\|\varphi\|_1\le e^{\kappa/16}\le2 .
+\end{equation}
+The factor $b_n$ is needed only outside $I$, where we have no better bound than \eqref{eq:growth}. It gives
+\begin{equation}\label{eq:tail}
+|b_n(w\tau)|\,\bigl(16A(2+|\tau|)\bigr)^n\ \le\ \Bigl(\frac\kappa{32}\Bigr)^n\qquad\text{if }w\ge Kn\text{ and }|\tau|\ge r .
+\end{equation}
+Indeed, by \eqref{eq:bm} it is enough that $(2K|\tau|/H)^{1/2}$ is at least $\frac\kappa{32}+\log(16A)+\log(2+|\tau|)+\log\frac{32}\kappa$. Since $\log(2+|\tau|)\le\log2+|\tau|^{1/2}$ and $r\le1$, this sum is at most $\bigl(C_1+2+\log\frac{32}\kappa\bigr)(|\tau|/r)^{1/2}$. So \eqref{eq:tail} follows from the choice of $K$.
+
+\subsection{Levels}
+Let $\Omega=[2r,1-2r]$. For a measurable function $u\colon\Omega\to[-\infty,\infty)$ that is bounded from above let
+\[
+L(u)=\inf\bigl\{\lambda\in\R:\ |\{t\in\Omega:u(t)>\lambda\}|\le\vr\bigr\}\in[-\infty,\infty).
+\]
+Then
+\begin{equation}\label{eq:quantile}
+|\{t\in\Omega:u(t)>L(u)\}|\le\vr,\qquad|\{t\in\Omega:u(t)>\lambda\}|>\vr\ \text{ for }\lambda<L(u).
+\end{equation}
+For bounded measurable $v\ge0$ on $\Omega$ the number $e^{L(\log v)}$ is the smallest $m\ge0$ with $|\{v>m\}|\le\vr$. If $v'$ is another such function and $\delta=\sup|v-v'|$, then $\{v'>m+\delta\}\subset\{v>m\}$. Therefore
+\begin{equation}\label{eq:lip}
+\bigl|e^{L(\log v)}-e^{L(\log v')}\bigr|\le\sup_\Omega|v-v'| .
+\end{equation}
+
+\subsection{The construction}\label{sec:construction}
+We construct sums $P_j$ and numbers $\lambda_j$, $M_j$ from fine to coarse. Let $P_J=P$ and $\lambda_J=0$. Let $0\le j<J$, and suppose that $P_{j+1}$ and $\lambda_{j+1}$ have been constructed. Let $z_j$ be the number of frequencies $\omega$ of $P$ with $2w_j<|\omega|<w_{j+2}$.
+\begin{itemize}
+\item If $z_j=0$, let $P_j=P_{j+1}$, $\lambda_j=\lambda_{j+1}$ and $M_j=0$.
+\item If $z_j\ge1$, we consider the function
+\[
+\Delta(M)=L\bigl(\log|P_{j+1}*\nu_{j,M}|\bigr)-\lambda_{j+1}-M\qquad(z_j\le M<\infty).
+\]
+If $\Delta(z_j)\le0$, let $M_j=z_j$. Otherwise let $M_j$ be the smallest zero of $\Delta$. Then let
+\[
+P_j=P_{j+1}*\nu_{j,M_j},\qquad\lambda_j=\max\bigl\{\lambda_{j+1},\,L(\log|P_j|)\bigr\}.
+\]
+\end{itemize}
+The zero exists: $P_{j+1}$ is bounded on $\R$, and $M\mapsto\nu_{j,M}$ is continuous into $L^1(\R)$. So $M\mapsto P_{j+1}*\nu_{j,M}$ is continuous with respect to the supremum norm, and by \eqref{eq:lip} the function $\Delta$ is continuous with values in $[-\infty,\infty)$. It tends to $-\infty$ as $M\to\infty$, because $\|\nu_{j,M}\|_1\le2$.
+
+We put
+\[
+u_j=\log|P_j|\quad(0\le j\le J),\qquad\Theta_j=\lambda_j+C_0z_j\quad(0\le j<J).
+\]
+An index $j<J$ with $z_j\ge1$ is called \emph{active}. For active $j$ we have $M_j\ge z_j\ge1$, and $\Theta_j$ will be a bound for $\log|P_{j+1}-P_j|$.
+
+\begin{lemma}\label{lem:filters}
+\begin{enumerate}
+\item[(i)] Let $P(t)=\sum_\omega c_\omega e^{i\omega t}$. For $0\le j\le J$ we have $P_j(t)=\sum_\omega m_j(\omega)c_\omega e^{i\omega t}$, where the sums run over the frequencies of $P$, with $0\le m_j\le1$, $m_j(\omega)=1$ if $|\omega|\le2w_j$, and $m_j(\omega)=0$ if $|\omega|\ge w_{j+1}$.
+\item[(ii)] $|P_j(t)|\le\bigl(16A(1+|t|)\bigr)^n$ for all $t\in\R$. In particular $u_j\le C_1n$ on $[0,1]$.
+\item[(iii)] $|\{t\in\Omega:u_j(t)>\lambda_j\}|\le\vr$ for $0\le j\le J$, and $0=\lambda_J\le\lambda_{J-1}\le\dots\le\lambda_0\le C_1n$. Moreover
+\[
+M_j=\max\{z_j,\,\lambda_j-\lambda_{j+1}\}\quad(0\le j<J),\qquad\sum_{j<J}z_j\le2n,\qquad\sum_{j<J}M_j\le C_2n .
+\]
+\item[(iv)] If $j$ is active, then $|P_{j+1}-P_j|\le e^{\Theta_j}$ on $[0,1]$. If $j<J$ is not active, then $P_{j+1}=P_j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For $j=J$ this is clear, since all frequencies satisfy $|\omega|\le w_J$. Let it be true for $j+1$. If $j$ is active, then $m_j=m_{j+1}\hat\nu_{j,M_j}$, and since $m_{j+1}(\omega)=1$ for $|\omega|\le2w_{j+1}$, \eqref{eq:symbol} shows that even $m_j=\hat\nu_{j,M_j}$ on the frequencies of $P$. So $m_j$ has the required properties, and
+\begin{equation}\label{eq:direct}
+P_j=P*\nu_{j,M_j}.
+\end{equation}
+If $z_j=0$, then $m_j=m_{j+1}$, and every frequency satisfies $|\omega|\le2w_j$ or $|\omega|\ge w_{j+2}$. In the first case $m_{j+1}(\omega)=1$, in the second case $m_{j+1}(\omega)=0$.
+
+(ii) For $j=J$ this is contained in \eqref{eq:growth}, and for $z_j=0$ there is nothing to prove. For active $j$ we use \eqref{eq:direct}, \eqref{eq:growth} and $1+|t-\tau|\le(1+|t|)(1+|\tau|)$:
+\[
+|P_j(t)|\le\bigl(4A(1+|t|)\bigr)^n\int_\R w_j|\varphi(w_j\tau)|\,|b_n(w_j\tau)|(1+|\tau|)^n\dd\tau .
+\]
+Here $|b_n(w_j\tau)|(1+|\tau|)^n$ is at most $2^n$ for $|\tau|\le r$, and at most $1$ for $|\tau|\ge r$ by \eqref{eq:tail}. So the integral is at most $2^n\|\varphi\|_1\le4^n$.
+
+(iii) For $j=J$ the set in question is contained in $E$, and $|E|\le x(\beta)\le\vr$. For active $j$ the first statement follows from \eqref{eq:quantile} and $\lambda_j\ge L(u_j)$, and for the other $j$ nothing changes. The numbers $\lambda_j$ grow when $j$ decreases, by definition, and each of them is $0$ or equal to some $L(u_i)\le C_1n$. Let $j$ be active. If $\Delta(z_j)\le0$, then $M_j=z_j$ and $L(u_j)-\lambda_{j+1}\le z_j$, so $\lambda_j-\lambda_{j+1}\le z_j$. Otherwise $\Delta(M_j)=0$, so $L(u_j)-\lambda_{j+1}=M_j>0$, $\lambda_j=L(u_j)$ and $\lambda_j-\lambda_{j+1}=M_j\ge z_j$. In both cases $M_j=\max\{z_j,\lambda_j-\lambda_{j+1}\}$. For $z_j=0$ both sides are $0$. A frequency $\omega$ is counted in $z_j$ only if $Q^{-2}|\omega|<w_j<\frac12|\omega|$. Since $w_{j+2}=Q^2w_j$, this holds for at most two indices $j$. So $\sum z_j\le2n$, and $\sum M_j\le\sum z_j+\sum(\lambda_j-\lambda_{j+1})\le2n+\lambda_0\le C_2n$.
+
+(iv) Let $j$ be active. By (i) only frequencies with $2w_j<|\omega|<w_{j+2}$ occur in $P_{j+1}-P_j$, so this sum belongs to $\cE_{z_j}$. By (iii) $|P_{j+1}-P_j|\le e^{\lambda_{j+1}}+e^{\lambda_j}\le2e^{\lambda_j}$ on $\Omega$ outside a set of measure at most $2\vr$, that is, on a subset of $[0,1]$ of measure at least $1-4r-2\vr\ge\frac12$. Nazarov's theorem \eqref{eq:N} gives $|P_{j+1}-P_j|\le(2A)^{z_j-1}\cdot2e^{\lambda_j}\le e^{C_0z_j+\lambda_j}$ on $[0,1]$.
+\end{proof}
+
+Part (iv) is the place where the numbers $z_j$ of terms enter. It turns a bound outside a small set into a bound on the whole interval.
+
+\begin{remark}\label{rem:bn}
+The factor $b_n$ in the filters makes the estimates outside $I$ independent of $M_j$. Instead of using it one could require $M_j\ge n2^{-j}$ in the construction. Then $M_jw_j\ge Kn^2$, the factor $b_{M_j}$ alone dominates the growth of $P$ outside $I$, and $\sum M_j$ increases by at most $2n$. If one uses neither of these devices, then the proof of (ii) needs an additional argument: at the steps where $M_jw_j$ is much smaller than $n^2$ the decay of $b_{M_j}(w_j\tau)$ does not compensate the factor $(1+|\tau|)^n$.
+\end{remark}
+
+\section{The step from one scale to the next finer scale}\label{sec:step}
+
+\begin{lemma}\label{lem:step}
+Let $0\le j<J$ be active, and write $M=M_j$ and $w=w_j$. Let $\ell\ge0$ satisfy the growth condition
+\begin{equation}\label{eq:G}
+\Theta_{j-i}\le\ell+2^iDM\quad\text{for }0\le i\le j,\qquad\text{and}\qquad n\le2^jDM .
+\end{equation}
+Let $Y\subset[r,1-r]$ be measurable with $u_j>\ell$ on $Y$. Then the set
+\[
+Y'=\bigl\{t\in[0,1]:\ \dist(t,Y)\le2^{-j-2}r,\ u_{j+1}(t)>\ell-\kappa M\bigr\}
+\]
+satisfies $|Y'|\ge\vt|Y|$.
+\end{lemma}
+
+The factor $\vt$ depends on $\beta$ only. In \eqref{eq:G} the levels of the coarser scales may grow exponentially. This does not matter, because the types of the coarser sums decrease faster.
+
+\begin{proof}
+Let $t\in Y$ and $p=p_M$. Since $P_j(t)\ne0$, we have $P_{j+1}\not\equiv0$.
+
+\emph{Step 1: a peak.} The function $s\mapsto u_{j+1}(s)-p(w|t-s|)$ is upper semicontinuous. Let $s\in[0,1]$ be a point where it attains its maximum over $[0,1]$. We claim that
+\begin{equation}\label{eq:peak}
+u_{j+1}(s)-p(w|t-s|)\ \ge\ \ell-\frac{\kappa M}4 .
+\end{equation}
+Suppose that this is false. Then $|P_{j+1}(s')|\le\exp\{\ell-\frac{\kappa M}4+p(w|t-s'|)\}$ for all $s'\in[0,1]$. We insert this in $P_j(t)=\int\nu_{j,M}(\tau)P_{j+1}(t-\tau)\dd\tau$. By \eqref{eq:size} the part of the integral with $t-\tau\in[0,1]$ is at most
+\[
+\int_\R w|\varphi(w\tau)|\exp\Bigl\{\frac{\kappa M}{16}-p(w|\tau|)+\ell-\frac{\kappa M}4+p(w|\tau|)\Bigr\}\dd\tau\ \le\ e^{\kappa/16}\,e^{\ell-3\kappa M/16}\ \le\ e^{\ell-\kappa/8}.
+\]
+If $t-\tau\notin[0,1]$, then $|\tau|\ge r$, and $|P_{j+1}(t-\tau)|\le(16A(2+|\tau|))^n$ by Lemma~\ref{lem:filters}(ii). Since $|\nu_{j,M}(\tau)|\le w|\varphi(w\tau)||b_n(w\tau)|$, this part of the integral is at most $\|\varphi\|_1\frac\kappa{32}\le\frac\kappa{16}$ by \eqref{eq:tail}. As $\ell\ge0$ and $e^{-\kappa/8}+\frac\kappa{16}\le1$, we obtain $|P_j(t)|\le e^\ell$. This contradicts $u_j(t)>\ell$.
+
+Let
+\[
+X=u_{j+1}(s)-(\ell-\kappa M)
+\]
+be the height of the peak above the level $\ell-\kappa M$. By \eqref{eq:peak}, $X\ge\frac34\kappa M+p(w|t-s|)>0$. In particular
+\begin{equation}\label{eq:near}
+|t-s|\ \le\ \frac{HX^2}{Mw} .
+\end{equation}
+Since $s$ is a maximum point and $p$ is increasing and subadditive,
+\begin{equation}\label{eq:penalty}
+u_{j+1}(s')\ \le\ u_{j+1}(s)+p(w|s-s'|)\qquad(s'\in[0,1]).
+\end{equation}
+Moreover $X\le C_1n+\kappa M\le C_3n$ by Lemma~\ref{lem:filters}(ii), (iii). The second half of \eqref{eq:G} gives
+\begin{equation}\label{eq:Xbound}
+X\le2^jC_3DM,\qquad\frac{HX^2}{Mw}\le H\cdot2^jC_3D\cdot\frac{C_3n}{KnQ^j}\le\frac{C_3^2HD}K\,2^{-j}\le2^{-j}\frac r8 ;
+\end{equation}
+here we used $w=KnQ^j$, $Q\ge4$ and the choice of $K$. So $s\in[\frac r2,1-\frac r2]$.
+
+\emph{Step 2: a coarser sum with the same peak.} Let $l$ be the largest integer in $\{0,1,\dots,j\}$ with $2^l\cdot8DM\le X$, and let $l=-1$ if there is no such integer. We put
+\[
+F=P_{j-l},\qquad W=Q^{1-l}w=w_{j-l+1}.
+\]
+By Lemma~\ref{lem:filters}(i) the frequencies of $F$ lie in $[-W,W]$. By the choice of $l$ and by \eqref{eq:Xbound}
+\begin{equation}\label{eq:ratio}
+X\ \le\ 2^l(C_3+16)DM .
+\end{equation}
+Let $S=\{s'\in[0,1]:u_{j+1}(s')>\ell-\kappa M\}$; this is the set where $u_{j+1}>u_{j+1}(s)-X$. We claim that the three conditions of Lemma~\ref{lem:peak} hold with
+\begin{equation}\label{eq:abhT}
+a=\frac X2,\qquad h=\Bigl(\frac{Mw}H\Bigr)^{1/2},\qquad T=C_3n,\qquad a_0=0\text{ if }l=-1,\quad a_0=\log4\text{ if }l\ge0,
+\end{equation}
+and that $a_0\le\frac a{16}$. Note that $h|s'-s|^{1/2}=p(w|s'-s|)$.
+
+Let $l=-1$. Then $F=P_{j+1}$, and the first two conditions are \eqref{eq:penalty} and the definition of $S$.
+
+Let $l\ge0$. By Lemma~\ref{lem:filters}(iv) and \eqref{eq:G} we have on $[0,1]$
+\[
+|P_{j+1}-F|\ \le\ \sum_{i=0}^l|P_{j-i+1}-P_{j-i}|\ \le\ (l+1)\,e^{\ell+2^lDM}\ \le\ (l+1)\,e^{\ell+X/8}.
+\]
+Now $\ell=u_{j+1}(s)-X+\kappa M$, and $\kappa M\le\frac X{8D}\le\frac X{16}$, and $l+1\le2^l\le\frac X{8D}\le e^{X/16}$. So
+\begin{equation}\label{eq:coarser}
+|P_{j+1}-F|\ \le\ \exp\Bigl\{u_{j+1}(s)-\frac34X\Bigr\}\qquad\text{on }[0,1].
+\end{equation}
+Since $X\ge8D\ge32\log4$, the right side is at most $\frac12|P_{j+1}(s)|$, so $|F(s)|\ge\frac12e^{u_{j+1}(s)}$. By \eqref{eq:penalty} and \eqref{eq:coarser}, $|F(s')|\le2\exp\{u_{j+1}(s)+p(w|s-s'|)\}\le4|F(s)|e^{p(w|s-s'|)}$ on $[0,1]$. On $[0,1]\setminus S$ we have $|F(s')|\le2\exp\{u_{j+1}(s)-\frac34X\}\le4e^{-3X/4}|F(s)|\le e^{-X/2}|F(s)|$. This proves the first two conditions, and $a_0=\log4\le\frac X{32}=\frac a{16}$.
+
+For the third condition we use $\log|F(s')|\le n\log(16A(2+|s'-s|))\le C_1n+n|s'-s|^{1/2}$, which follows from Lemma~\ref{lem:filters}(ii), and $\log|F(s)|\ge u_{j+1}(s)-\log2=\ell-\kappa M+X-\log2\ge-(C_2+1)n$.
+
+\emph{Step 3: the set $S$ near the peak.} Let
+\[
+R=2^{-15}\min\Bigl\{\frac XW,\ \frac{HX^2}{Mw}\Bigr\}>0 .
+\]
+We check \eqref{eq:condR} for the numbers in \eqref{eq:abhT}. First, $WR\le2^{-15}X\le\frac a8$, and $a_0\le\frac a{16}$ was shown above. Next, $hR^{1/2}\le2^{-15/2}X\le\frac X{160}=\frac a{80}$. By the second formula in \eqref{eq:Xbound} and its proof,
+\[
+TR\ \le\ 2^{-15}\,C_3n\cdot\frac{HX^2}{Mw}\ \le\ 2^{-15}C_3n\cdot H\,2^jC_3D\cdot\frac X{KnQ^j}\ \le\ \frac{rX}{2^{18}}\ \le\ \frac{ra}{160},\qquad R\ \le\ 2^{-15}\,\frac r8\ \le\ \frac r{40}.
+\]
+So Lemma~\ref{lem:peak} gives $|S\cap[s-8R,s+8R]|\ge\frac R4$. By \eqref{eq:near} and \eqref{eq:Xbound}
+\[
+|t-s|+8R\ \le\ \frac{2HX^2}{Mw}\ \le\ 2^{-j-2}r ,
+\]
+and therefore $S\cap[s-8R,s+8R]\subset Y'$. We compare $|t-s|$ with $R$. If $R=2^{-15}\frac{HX^2}{Mw}$, then $|t-s|\le2^{15}R$. If $R=2^{-15}\frac XW$, then by \eqref{eq:near} and \eqref{eq:ratio}
+\[
+|t-s|\ \le\ \frac{HX^2}{Mw}\ =\ 2^{15}R\cdot H\,\frac XM\,Q^{1-l}\ \le\ 2^{15}R\cdot(C_3+16)HD\cdot2^lQ^{1-l}\ \le\ 2^{14}(C_3+16)HDQ^2R ,
+\]
+because $2^lQ^{1-l}\le\frac12Q^2$ for $l\ge-1$. In both cases $|t-s|+8R\le C_\beta R$ with $C_\beta=2^{15}(C_3+16)HDQ^2$.
+
+\emph{Step 4: covering.} So every $t\in Y$ is the centre of an open interval $\cI_t$ of length $2C_\beta R$, where $R=R(t)$, with $|Y'\cap\cI_t|\ge\frac R4=\frac{|\cI_t|}{8C_\beta}$. We apply Lemma~\ref{lem:cover} to the restriction of the Lebesgue measure to $Y'$, with $\alpha=\frac1{8C_\beta}$. This gives $|Y|\le16C_\beta|Y'|$. Since $\vt=(16C_\beta)^{-1}$, the lemma is proved.
+\end{proof}
+
+\begin{remark}
+The number $M_j$ has two roles in this proof. It determines the decay of the filter, hence the penalty $p_M$, and it is the unit in which the level drops. The radius $R(t)$ may be very different for different points $t$; this does not matter for the covering lemma.
+\end{remark}
+
+\section{The choice of the level}\label{sec:level}
+
+In this section and in the next one we suppose that
+\begin{equation}\label{eq:contra}
+\lambda_0\ \ge\ \beta n ,
+\end{equation}
+and we look for a contradiction. Since $\lambda_J=0$, we have $J\ge1$. For $\mu\in[\frac{\beta n}2,\beta n)$ let
+\[
+j_*=j_*(\mu)=\max\{j:\lambda_j>\mu\}.
+\]
+Then $0\le j_*<J$ and $\lambda_{j_*+1}\le\mu<\lambda_{j_*}$. So $j_*$ is active, $\lambda_{j_*}=L(u_{j_*})$, and \eqref{eq:quantile} gives
+\begin{equation}\label{eq:start}
+|\{t\in\Omega:u_{j_*}(t)>\mu\}|\ >\ \vr .
+\end{equation}
+For $0\le j\le J$ let $g_j=\mu-\lambda_j$; this is the gap between the level $\mu$ and $\lambda_j$. It is nondecreasing in $j$, $g_{j_*}<0$, and $0\le g_j\le\mu$ for $j>j_*$. For $j>j_*$ let
+\[
+\Sigma_j=\sum_{i=j_*}^{j-1}M_i .
+\]
+An active index $j\in\{j_*,\dots,J-1\}$ is called \emph{critical} for $\mu$ if $g_j\le\Gamma M_j$. So $j_*$ is critical. The other active indices $j>j_*$ are called \emph{harmless} for $\mu$; for them $g_j>\Gamma M_j\ge\Gamma$.
+
+\begin{lemma}\label{lem:level}
+If \eqref{eq:contra} holds, then there is $\mu\in[\frac{\beta n}2,\beta n)$ with the following properties.
+\begin{enumerate}
+\item[(i)] $g_j\ge\sigma\Sigma_j$ for $j_*<j\le J$.
+\item[(ii)] At most $N+1$ indices are critical for $\mu$.
+\item[(iii)] If $j$ is critical for $\mu$, then $\Theta_{j-i}\le\mu+2^{i-1}DM_j$ for $0\le i\le j$, and $n\le2^jDM_j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We show that each of the three conditions fails only on a set of $\mu$ of measure at most $\frac{\beta n}{16}$. This is sufficient, because $\frac{3\beta n}{16}<\frac{\beta n}2$. All these sets are finite unions of intervals.
+
+(i) Let $\m$ be the measure on $\R$ that has the mass $M_i$ at the point $\lambda_{i+1}$, for $0\le i<J$; if several of these points coincide, the masses are added. By Lemma~\ref{lem:filters}(iii), $\m(\R)\le C_2n$. If $j_*\le i<j$, then $\lambda_j\le\lambda_{i+1}\le\lambda_{j_*+1}\le\mu$. So $\Sigma_j\le\m([\lambda_j,\mu])$. If (i) fails for $\mu$ and $j$, then $\m([\lambda_j,\mu])>\frac1\sigma(\mu-\lambda_j)$, and $\mu$ lies in an open interval $\cI$ that is slightly larger than $[\lambda_j,\mu]$ and satisfies $\m(\cI)\ge\frac1\sigma|\cI|$. By Lemma~\ref{lem:cover} the set of these $\mu$ has measure at most $2\sigma C_2n=\frac{\beta n}{16}$.
+
+(ii) For fixed active $j$, all $\mu$ for which $j>j_*(\mu)$ is critical lie in $[\lambda_j,\lambda_j+\Gamma M_j]$. So the integral over $\mu$ of the number of critical indices $j>j_*(\mu)$ is at most $\Gamma\sum_jM_j\le\Gamma C_2n$. Hence the set where this number exceeds $N$ has measure at most $\frac{\Gamma C_2n}N=\frac{\beta n}{16}$.
+
+(iii) If $j$ is critical for $\mu$, then $\mu\in\mathcal X_j=[\lambda_{j+1},\lambda_j+\Gamma M_j]$. This is clear for $j>j_*$, and for $j=j_*$ we have $\lambda_{j+1}\le\mu<\lambda_j$. By Lemma~\ref{lem:filters}(iii), $|\mathcal X_j|\le(1+\Gamma)M_j$. For $0\le i\le j$ let $d_{j,i}=\Theta_{j-i}-\lambda_{j+1}=\lambda_{j-i}-\lambda_{j+1}+C_0z_{j-i}$. We call an active index $j$ \emph{poor} if
+\[
+M_j<\frac{2^{1-i}}D\,d_{j,i}\ \text{ for some }i\in\{0,\dots,j\},\qquad\text{or}\qquad M_j<\frac{2^{-j}n}D .
+\]
+For fixed $i$ we have $\sum_{j\ge i}(\lambda_{j-i}-\lambda_{j+1})\le(i+1)\lambda_0\le(i+1)C_1n$, since every difference $\lambda_k-\lambda_{k+1}$ occurs at most $i+1$ times. So
+\[
+\sum_{j\text{ poor}}M_j\ \le\ \sum_{i\ge0}\frac{2^{1-i}}D\bigl((i+1)C_1n+2C_0n\bigr)+\sum_{j\ge0}\frac{2^{-j}n}D\ =\ \frac{(8C_1+8C_0+2)n}D\ \le\ \frac{18\,C_1n}D .
+\]
+Hence the $\mu$ that lie in $\mathcal X_j$ for some poor $j$ form a set of measure at most $(1+\Gamma)\frac{18C_1n}D=\frac{\beta n}{16}$. For all other $\mu$ every critical index $j$ is not poor. Since $\mu\ge\lambda_{j+1}$, we get $\Theta_{j-i}-\mu\le d_{j,i}\le2^{i-1}DM_j$ and $n\le2^jDM_j$.
+\end{proof}
+
+\section{From coarse to fine}\label{sec:path}
+
+\begin{proposition}\label{prop:path}
+Under the assumption \eqref{eq:norm} we have $\lambda_0<\beta n$, for every centre.
+\end{proposition}
+
+\begin{proof}
+Suppose that \eqref{eq:contra} holds, and let $\mu$ be as in Lemma~\ref{lem:level}. Put $\Sigma_{j_*}=0$ and
+\[
+\ell_j=\mu-\kappa\Sigma_j\qquad(j_*\le j\le J).
+\]
+So in every step from $j$ to $j+1$ the level is lowered by $\kappa M_j$. Since $\kappa=\frac\sigma8$, Lemma~\ref{lem:level}(i) gives
+\begin{equation}\label{eq:loss}
+\mu-\ell_j=\kappa\Sigma_j\le\frac{g_j}8\qquad\text{for }j>j_*,
+\end{equation}
+and since $g_j\le\mu$, we have $\ell_j\ge\frac78\mu>0$ for all $j\ge j_*$. We construct measurable sets $Y_j$ such that
+\begin{equation}\label{eq:Yb}
+u_j>\ell_j\ \text{ on }Y_j\qquad(j_*\le j\le J).
+\end{equation}
+Let $Y_{j_*}=\{t\in\Omega:u_{j_*}(t)>\mu\}$. Let $j_*\le j<J$, and suppose that $Y_j$ has been constructed.
+
+\emph{Inactive steps.} If $j$ is not active, then $P_{j+1}=P_j$ and $\ell_{j+1}=\ell_j$. Let $Y_{j+1}=Y_j$.
+
+\emph{Harmless steps.} Let $j$ be harmless. Then $j>j_*$ and $C_0z_j\le C_0M_j\le\frac{C_0}\Gamma g_j\le\frac14g_j$. By \eqref{eq:loss}, $\Theta_j=\mu-g_j+C_0z_j\le\mu-\frac34g_j\le\ell_j-\frac12g_j$. Lemma~\ref{lem:filters}(iv) shows that on $Y_j$
+\[
+|P_{j+1}|\ \ge\ |P_j|-e^{\Theta_j}\ >\ e^{\ell_j}\bigl(1-e^{-g_j/2}\bigr)\ \ge\ \exp\bigl\{\ell_j-2e^{-g_j/2}\bigr\}\ \ge\ e^{\ell_j-\kappa}\ \ge\ e^{\ell_{j+1}} .
+\]
+Here we used that $g_j>\Gamma\ge2\log\frac2\kappa$, that $1-y\ge e^{-2y}$ for $0\le y\le\frac12$, and that $M_j\ge1$. Let $Y_{j+1}=Y_j$.
+
+\emph{Critical steps.} Let $j$ be critical. Then $\mu-\ell_j\le\max\{0,\frac18g_j\}\le\frac18\Gamma M_j\le\frac12DM_j$. By Lemma~\ref{lem:level}(iii), $\Theta_{j-i}\le\mu+2^{i-1}DM_j\le\ell_j+2^iDM_j$ for $0\le i\le j$, and $n\le2^jDM_j$. So \eqref{eq:G} holds for $\ell=\ell_j$. Let $Y_{j+1}$ be the set $Y'$ of Lemma~\ref{lem:step} for $\ell=\ell_j$ and $Y=Y_j$. Then \eqref{eq:Yb} holds for $j+1$, and
+\begin{equation}\label{eq:keep}
+|Y_{j+1}|\ \ge\ \vt\,|Y_j| .
+\end{equation}
+The lemma can be applied, because $Y_j\subset[r,1-r]$. Indeed, in every step the points of $Y_{j+1}$ have distance at most $2^{-j-2}r$ from $Y_j$, so all sets $Y_j$ lie in the $\frac r2$-neighbourhood of $\Omega=[2r,1-2r]$.
+
+\emph{Conclusion.} For $j=J$ we obtain $|P|=|P_J|>e^{\ell_J}>1$ on $Y_J\subset[0,1]$. So $Y_J\subset E$ by \eqref{eq:norm}. The measure of the sets changes only in the critical steps, and there are at most $N+1$ of them. By \eqref{eq:start} and \eqref{eq:keep}, $|E|\ge|Y_J|\ge\vt^{N+1}|Y_{j_*}|>\vt^{N+1}\vr=2x(\beta)$. This contradicts \eqref{eq:norm}.
+\end{proof}
+
+\section{The coarsest sums and the return to \texorpdfstring{$P$}{P}}\label{sec:end}
+
+\begin{lemma}\label{lem:coarsest}
+Under the assumption \eqref{eq:norm} we have $|P_0|\le e^{2\beta n}$ on $[3r,1-3r]$, for every centre.
+\end{lemma}
+
+\begin{proof}
+Suppose that $u_0(t)>2\beta n$ for some $t\in[3r,1-3r]$. Let $h=C_1n(2/r)^{1/2}$, and let $s$ be a maximum point of $u_0(s)-h|s-t|^{1/2}$ on $[0,1]$. By Lemma~\ref{lem:filters}(ii), $h|s-t|^{1/2}\le u_0(s)-u_0(t)<C_1n$. So $|s-t|<\frac r2$, $s\in[\frac52r,1-\frac52r]$ and $u_0(s)>2\beta n$. We apply Lemma~\ref{lem:peak} to $F=P_0$, $W=w_1=KQn$ and
+\[
+S=\bigl\{s'\in[0,1]:\ |s'-s|\ge\tfrac r2\ \text{or}\ u_0(s')>\beta n\bigr\},\qquad a=\beta n,\quad a_0=0,\quad T=C_3n,\quad R=R_0 .
+\]
+The first condition of the lemma holds because $s$ is a maximum point and the square root is subadditive, the second one by the definition of $S$. The third one follows from Lemma~\ref{lem:filters}(ii) as in the proof of Lemma~\ref{lem:step}, since $\log|F(s)|\ge0$. The conditions \eqref{eq:condR} follow from the definition of $R_0$: we have $WR_0\le\frac{\beta n}8$, $hR_0^{1/2}\le C_1n\bigl(\frac{2\beta^2}{2^{14}C_3^2}\bigr)^{1/2}\le\frac{\beta n}{80}$, $TR_0\le\frac{r\beta^2n}{2^{14}C_3}\le\frac{r\beta n}{160}$ and $R_0\le\frac r{40}$. So $|S\cap[s-8R_0,s+8R_0]|\ge\frac{R_0}4$. Since $8R_0<\frac r2$, this set is contained in $\{s'\in\Omega:u_0(s')>\beta n\}$. By Proposition~\ref{prop:path} and Lemma~\ref{lem:filters}(iii) its measure is at most $\vr=\frac{R_0}5$. This is a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:sup}
+Let $0<\beta<1$, $n\ge1$, $P\in\cE_n$, and let $E\subset I$ be measurable with $|E|\le x(\beta)$. Then
+\[
+\sup_I|P|\ \le\ 6C_*\,n^{5/2}\,e^{3\beta n}\sup_{I\setminus E}|P| .
+\]
+\end{proposition}
+
+\begin{proof}
+If $\sup_{I\setminus E}|P|=0$, then $P=0$ by \eqref{eq:N}. Otherwise we may assume \eqref{eq:norm}.
+
+\emph{A partition of the frequency axis.} Let $\chi=\Phi_1b_n$ with the Fej\'er kernel $\Phi_1$ of Section~\ref{sec:kernels}. By \eqref{eq:average} its Fourier transform $\hat\chi$ is the average of the functions $(1-|\omega-\xi|)_+$ with respect to a law of $\xi$ on $[-\frac14,\frac14]$. So $\hat\chi$ vanishes outside $(-\frac54,\frac54)$, and $\sum_{v\in\Z}\hat\chi(\omega-v)=1$ for all $\omega$. Let $P(t)=\sum_\omega c_\omega e^{i\omega t}$ and
+\[
+P^{[v]}(t)=\sum_\omega c_\omega\,\hat\chi\Bigl(\frac\omega{w_0}-v\Bigr)e^{i\omega t}\qquad(v\in\Z).
+\]
+Then $P=\sum_vP^{[v]}$. Every frequency of $P$ occurs in at most three of the sums $P^{[v]}$, so at most $3n$ of them are not zero.
+
+\emph{Interior points.} Fix $v$, and let $P_0$ be the coarsest sum for the centre $vw_0$, that is, the sum $P_0$ which is constructed from $e^{-ivw_0t}P(t)$. If $\hat\chi(\frac\omega{w_0}-v)\ne0$, then $|\omega-vw_0|<\frac54w_0<2w_0$, and by Lemma~\ref{lem:filters}(i) the coefficient of $e^{i(\omega-vw_0)t}$ in $P_0$ is $c_\omega$. Therefore
+\[
+e^{-ivw_0t}P^{[v]}(t)=\int_\R w_0\,\Phi_1(w_0\tau)\,b_n(w_0\tau)\,P_0(t-\tau)\dd\tau .
+\]
+Let $t\in[4r,1-4r]$. For $|\tau|<r$ we have $|P_0(t-\tau)|\le e^{2\beta n}$ by Lemma~\ref{lem:coarsest}, and for $|\tau|\ge r$ we have $|b_n(w_0\tau)P_0(t-\tau)|\le1$ by Lemma~\ref{lem:filters}(ii) and \eqref{eq:tail}. Since $\Phi_1\ge0$ and $\int\Phi_1=1$, it follows that $|P^{[v]}(t)|\le e^{2\beta n}+1\le2e^{2\beta n}$. We sum over $v$ and obtain
+\begin{equation}\label{eq:interior}
+\sup_{[4r,1-4r]}|P|\ \le\ 6n\,e^{2\beta n}.
+\end{equation}
+
+\emph{The ends.} Let $0\le t<4r$. The function $f(y)=P(t+(1-8r)y)$ belongs to $\cE_n$. With $a=\frac{4r-t}{1-8r}\le8r$ the interval $[a,a+1]$ is mapped onto $[4r,1-4r]$. Lemma~\ref{lem:ends} and \eqref{eq:interior} give
+\[
+|P(t)|=|f(0)|\ \le\ C_*n^{3/2}\,e^{C_*n\sqrt{8r}}\cdot6n\,e^{2\beta n}\ =\ 6C_*\,n^{5/2}\,e^{3\beta n},
+\]
+since $C_*\sqrt{8r}=\beta$. For $1-4r<t\le1$ we apply this to $P(1-t)$.
+\end{proof}
+
+\section{Proofs of the theorems}\label{sec:proofs}
+
+Proposition~\ref{prop:sup} contains a power of $n$, which does not matter for large $n$. For small $n$ we use powers of $P$.
+
+\begin{proposition}\label{prop:beta}
+There is an absolute constant $C_4\ge1$ with the following property. Let $0<\beta<1$, $n\ge1$ and $P\in\cE_n$, and let $E\subset I$ be measurable with
+\begin{equation}\label{eq:smallE}
+|E|\ \le\ \exp\Bigl\{-\frac{C_4}\beta\Bigl(\log\frac e\beta\Bigr)^2\Bigr\}.
+\end{equation}
+Then $\sup_I|P|\le e^{4\beta n}\sup_{I\setminus E}|P|$.
+\end{proposition}
+
+\begin{proof}
+Let $\cL=\log\frac e\beta$. Then $1\le\cL\le\frac1\beta$. There is an absolute constant $C_5\ge1$ such that $6C_*n^{5/2}\le e^{\beta n}$ for all $n\ge C_5\beta^{-1}\cL$. For these $n$ the claim follows from Proposition~\ref{prop:sup} and \eqref{eq:xbeta}, if $C_4$ is at least the constant in \eqref{eq:xbeta}.
+
+Let $n<C_5\beta^{-1}\cL$. We may assume that $\sup_I|P|=1$. Suppose that $|P|\le e^{-\beta n}$ on $I\setminus E$. For an integer $k\ge1$ the function $P^k$ is a sum of at most $\binom{n+k-1}{n-1}\le(k+1)^{n-1}$ exponentials with real frequencies. By Corollary~\ref{cor:nik}
+\[
+1=\sup_I|P^k|^2\ \le\ 4C_*^2(k+1)^{3(n-1)}\int_I|P|^{2k}\ \le\ 4C_*^2(k+1)^{3(n-1)}\bigl(|E|+e^{-2\beta kn}\bigr).
+\]
+Let $k$ be the smallest integer with $k\ge C_6\beta^{-1}\cL$. Then $k+1\le(C_6+2)\beta^{-2}$, so $\log(k+1)\le(\log(C_6+2)+2)\cL$, while $2\beta kn\ge2C_6n\cL$. So, if $C_6$ is a sufficiently large absolute constant, then $8C_*^2(k+1)^{3(n-1)}\le e^{2\beta kn}$, and we obtain
+\[
+|E|\ \ge\ \frac1{8C_*^2(k+1)^{3(n-1)}}\ \ge\ e^{-2\beta kn}\ \ge\ e^{-4C_6n\cL}\ \ge\ \exp\bigl\{-4C_5C_6\,\beta^{-1}\cL^2\bigr\}.
+\]
+If we choose $C_4>4C_5C_6$, this contradicts \eqref{eq:smallE}. So $\sup_{I\setminus E}|P|>e^{-\beta n}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $x\in(0,\frac1{10}]$, $|E|\le x$, $y=\log\frac1x$ and $\beta=C_7(\log y)^2/y$ with $C_7=\max\{4,C_4\}$. If $\beta\ge1$, then \eqref{eq:N} gives $\sup_I|P|\le(2A)^n\sup_{I\setminus E}|P|\le e^{C_0\beta n}\sup_{I\setminus E}|P|$. Let $\beta<1$. Since $y\ge\log10$, we have $(\log y)^{-2}<1.44$ and therefore $\frac e\beta\le\frac{e\,y}{4(\log y)^2}\le y$. Hence
+\[
+\frac{C_4}\beta\Bigl(\log\frac e\beta\Bigr)^2\ \le\ \frac{C_4\,y}{C_7(\log y)^2}(\log y)^2\ \le\ y ,
+\]
+so $|E|\le e^{-y}$ satisfies \eqref{eq:smallE}, and Proposition~\ref{prop:beta} gives $\sup_I|P|\le e^{4\beta n}\sup_{I\setminus E}|P|$. The theorem holds with $C=C_7\max\{4,C_0\}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:B}]
+Let $\psi(x)=(\log\log\frac1x)^2/\log\frac1x$ for $0<x\le\frac1{10}$. With the constant $C$ of Theorem~\ref{thm:main} we put $B(x)=C\sup_{0<x'\le x}\psi(x')$ for $x\le\frac1{10}$, and $B(x)=\max\{B(\frac1{10}),\log\frac A{1-x}\}$ for $\frac1{10}<x<1$. The claim follows from Theorem~\ref{thm:main} for $|E|\le\frac1{10}$ and from \eqref{eq:N} for $|E|>\frac1{10}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Lq}]
+Let $\psi$ be as in the last proof. We denote by $C_q$ constants $\ge1$ that depend only on $q$ and may change from line to line. Let $x\in(0,\frac1{10}]$, let $|E|\le x$, and let $m=(\int_{I\setminus E}|P|^q)^{1/q}$. If $m=0$, then $P=0$. Let $m>0$.
+
+\emph{Case 1: $(2A)^{qn}\le x^{-1/2}$.} By Chebyshev's inequality the set of all $t\in I\setminus E$ with $|P(t)|>3^{1/q}m$ has measure at most $\frac13$. So $|P|\le3^{1/q}m$ on a subset of $I$ of measure at least $\frac9{10}-\frac13\ge\frac12$, and \eqref{eq:N} gives $\sup_I|P|\le(2A)^n3^{1/q}m$. Therefore
+\[
+\int_I|P|^q\ \le\ m^q+|E|\sup_I|P|^q\ \le\ \bigl(1+3x(2A)^{qn}\bigr)m^q\ \le\ e^{3\sqrt x}\,m^q .
+\]
+Since $\sqrt x\le C\psi(x)\le C\psi(x)n$, this proves \eqref{eq:Lq}.
+
+\emph{Case 2: $(2A)^{qn}>x^{-1/2}$.} Then $n\ge C_q^{-1}\log\frac1x$, and $\psi(x)n\ge C_q^{-1}(\log\log10)^2$. The set $E'=\{t\in I\setminus E:|P(t)|>x^{-1/q}m\}$ has measure at most $x$, and $|P|\le x^{-1/q}m$ on $I\setminus(E\cup E')$. We claim that
+\[
+\sup_I|P|\ \le\ e^{C\psi(x)n}\,x^{-1/q}\,m
+\]
+with an absolute constant $C$. If $x\le\frac1{20}$, this follows from Theorem~\ref{thm:main}, because $|E\cup E'|\le2x$ and $\psi(2x)\le2\psi(x)$. If $x>\frac1{20}$, it follows from \eqref{eq:N}. Since $|E|\le x$, the factor $x^{-1}$ disappears:
+\[
+\int_I|P|^q\ \le\ m^q+|E|\sup_I|P|^q\ \le\ \bigl(1+e^{Cq\psi(x)n}\bigr)m^q\ \le\ 2\,e^{Cq\psi(x)n}\,m^q .
+\]
+The factor $2$ is at most $e^{C_q\psi(x)n}$, and \eqref{eq:Lq} follows.
+\end{proof}
+
+\section{What remains open}\label{sec:open}
+
+\subsection{The best rate}
+For $0<x<1$ and $n\ge1$ let $\cM_n(x)$ be the supremum of $\sup_I|P|/\sup_{I\setminus E}|P|$ over all $P\in\cE_n\setminus\{0\}$ and all measurable $E\subset I$ with $|E|\le x$, and let $B_\infty(x)=\limsup_{n\to\infty}\frac1n\log\cM_n(x)$. A factor that grows like a power of $n$ has no influence on $B_\infty$. By \eqref{eq:lower} and Theorem~\ref{thm:main}
+\[
+\log\frac{1+\sqrt x}{1-\sqrt x}\ \le\ B_\infty(x)\ \le\ \frac{C(\log\log\frac1x)^2}{\log\frac1x}\qquad\Bigl(0<x\le\frac1{10}\Bigr).
+\]
+The gap is large. We do not know whether $B_\infty(x)=O(\sqrt x)$, and not even whether $B_\infty(x)=O(x^c)$ for some $c>0$. The order $\sqrt x$ is correct if one admits only intervals $E$ \cite{Hal}, and for all measurable $E$ if one admits only sums $P$ for which the spread $\Lambda$ of the frequencies is at most $|E|^{1/2}(n-1)$ \cite[Theorem~A]{Iv1}.
+
+The upper bound has its form for the following reason. In each critical step the proof guarantees only that the set $Y_j$ keeps the proportion $\vt$ of its measure. Here $\vt$ is a power of $\beta$, and the number of critical steps is bounded only by a multiple of $\beta^{-1}\log\frac e\beta$. If one could bound the number of critical steps by an absolute constant, then the same proof would give $B_\infty(x)=O(x^c)$ for some $c>0$. We did not try to optimize the powers of the logarithms.
+
+\subsection{Sets in the middle of the interval}
+Is there an absolute constant $C$ such that
+\begin{equation}\label{eq:central}
+|f(0)|\ \le\ Cn^C\,e^{C|X|n}\sup_{[-1,1]\setminus X}|f|
+\end{equation}
+for all $n\ge1$, all $f\in\cE_n$ and all measurable $X\subset[-1,1]$ with $|X|\le\frac12$? This is known for real exponents \cite{BE00}, and for sets $X$ that keep away from the ends of $[-1,1]$, for example for $X\subset[-\frac15,\frac15]$ \cite{Iv3}; for intervals $X$ with centre $0$ it was expected by Hal\'asz \cite[p.~260]{Hal}. By Corollary~\ref{cor:B} the inequality holds with $B(\frac12|X|)$ in place of $C|X|$. If \eqref{eq:central} is true for all $X$, then $B_\infty(x)=O(x^{1/3})$. To see this one applies \eqref{eq:central} on an interval of length $2r$ around a maximum point of $|P|$ on $[r,1-r]$, where $r=|E|^{2/3}$, and one passes to the ends of $I$ with Lemma~\ref{lem:ends}; compare \cite[Proposition~1.1]{Iv2}.
+
+\subsection{Complex exponents}
+Nazarov's theorem \eqref{eq:N} holds for all sums $\sum_{k=1}^nc_ke^{\lambda_kt}$ with complex $\lambda_k$, if the right side is multiplied by $e^{|\cJ|\max_k|\re\lambda_k|}$ \cite{Na93}. The proof in this paper uses real frequencies in the construction of the filters and in Lemma~\ref{lem:mean}. We did not study complex exponents.
+
+\subsection{The constant in Nazarov's theorem}
+The best constant $A$ in \eqref{eq:N} is not known. It is at least $4$, as Chebyshev polynomials and short intervals $G$ show. The results of this paper concern sets $G$ that are close to $\cJ$, and they say nothing about $A$.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{BE00}
+
+\bibitem[BE00]{BE00}
+P.~Borwein and T.~Erd\'elyi, \emph{Pointwise Remez- and Nikolskii-type inequalities for exponential sums}, Math. Ann. \textbf{316} (2000), no.~1, 39--60.
+
+\bibitem[Er]{Er}
+T.~Erd\'elyi, \emph{Inequalities for exponential sums}, Sb. Math. \textbf{208} (2017), no.~3, 433--464; the numbers of the statements are those of the preprint arXiv:1602.02315.
+
+\bibitem[Fr]{Fr}
+O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov inequality}, preprint, arXiv:2606.24823 (2026).
+
+\bibitem[FY]{FY}
+O.~Friedland and Y.~Yomdin, \emph{An observation on the Tur\'an--Nazarov inequality}, Studia Math. \textbf{218} (2013), no.~1, 27--39.
+
+\bibitem[Hal]{Hal}
+G.~Hal\'asz, \emph{On the first and second main theorem in Tur\'an's theory of power sums}, in: Studies in Pure Mathematics. To the Memory of Paul Tur\'an, Birkh\"auser, Basel, 1983, 259--269.
+
+\bibitem[Iv1]{Iv1}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets: partial results on a question of Nazarov}, companion preprint, version~2.1, December 2026.
+
+\bibitem[Iv2]{Iv2}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets, II: exceptional sets with small neighbourhoods}, companion preprint, December 2026.
+
+\bibitem[Iv3]{Iv3}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with exponent $B(|E|)\,n$, $B(0+)=0$, when $E$ has small measure}, problem sheet N234 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[LR]{LR}
+L.~Lorch and D.~Russell, \emph{On some contributions of Hal\'asz to the Tur\'an power-sum theory, II}, in: Constructive Theory of Functions (Varna, 1987), Sofia, 1988, 297--304.
+
+\bibitem[Na93]{Na93}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem[Na95]{Na95}
+F.~Nazarov, \emph{Complete version of the Turan lemma for trigonometric polynomials on the unit circumference}, preprint (\TeX\ file \texttt{turan2.tex}), 1995, Section~3, remark~(i); Internet Archive capture of 22 March 2023 of the author's preprint directory, \url{https://web.archive.org/web/20230322035409/https://users.math.msu.edu/users/fedja/Preprints/turan2.tex}.
+
+\bibitem[Na00]{Na00}
+F.~L.~Nazarov, \emph{Complete version of Tur\'an's lemma for trigonometric polynomials on the unit circumference}, in: Complex Analysis, Operators, and Related Topics, Operator Theory: Advances and Applications \textbf{113}, Birkh\"auser, Basel, 2000, 239--246.
+
+\bibitem[NP]{NP}
+F.~Nazarov, \emph{Unsolved problems}, web page \texttt{http://www.math.wisc.edu/\~{}nazarov/unsolvedbody.html}, problem~6; Internet Archive capture of 28 August 2008, \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/\%7Enazarov/unsolvedbody.html}.
+
+\bibitem[Re]{Re}
+E.~J.~Remez, \emph{Sur une propri\'et\'e des polyn\^omes de Tchebyscheff}, Comm. Inst. Sci. Kharkow \textbf{13} (1936), 93--95.
+
+\bibitem[Tu]{Tu}
+P.~Tur\'an, \emph{Eine neue Methode in der Analysis und deren Anwendungen}, Akad\'emiai Kiad\'o, Budapest, 1953.
+
+\bibitem[YH]{YH}
+J.~Yu and S.~Huang, \emph{Fractal Tur\'an--Nazarov inequality and observability for Schr\"odinger equations}, SIAM J. Control Optim. \textbf{64} (2026), no.~6, 4623--4646; preprint arXiv:2607.17505.
+
+\bibitem[Zh]{Zh}
+R.~Zhang, \emph{Optimal extrapolation bounds for sparse Fourier sums}, preprint, arXiv:2607.10501v2 (2026).
+
+\end{thebibliography}
+
+\end{document}

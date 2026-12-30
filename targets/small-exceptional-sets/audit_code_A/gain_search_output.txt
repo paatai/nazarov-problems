@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+x=0.1 n=8 L(x)=0.655 [4s]  best: 0.404 one cluster (multiscale); 0.251 main cluster + outliers (end); 0.193 2 clusters step 30 (end); 0.188 2 clusters ratio 4 (end); 0.183 2 clusters step 600 (end)  ...  worst: 0.043 arith. progr. step 40
+x=0.1 n=16 L(x)=0.655 [47s]  best: 0.515 one cluster (end); 0.433 2 clusters step 30 (end); 0.357 2 clusters ratio 4 (end); 0.315 main cluster + outliers (end); 0.245 2 clusters step 120 (end)  ...  worst: 0.039 squares * 6
+x=0.1 n=24 L(x)=0.655 [181s]  best: 0.560 one cluster (end); 0.524 2 clusters step 30 (end); 0.495 2 clusters ratio 4 (end); 0.458 3 clusters step 30 (end); 0.350 main cluster + outliers (end)  ...  worst: 0.030 squares * 6
+x=0.03 n=8 L(x)=0.350 [6s]  best: 0.134 one cluster (end); 0.081 main cluster + outliers (end); 0.076 2 clusters step 600 (random); 0.070 2 clusters ratio 4 (end); 0.067 2 clusters step 120 (blocks)  ...  worst: 0.004 arith. progr. step 40
+x=0.03 n=16 L(x)=0.350 [30s]  best: 0.216 one cluster (end); 0.176 2 clusters step 30 (multiscale); 0.143 2 clusters ratio 4 (blocks); 0.116 main cluster + outliers (end); 0.102 2 clusters step 120 (end)  ...  worst: 0.008 arith. progr. step 7
+x=0.03 n=24 L(x)=0.350 [104s]  best: 0.256 one cluster (blocks); 0.239 2 clusters step 30 (end); 0.224 2 clusters ratio 4 (end); 0.205 3 clusters step 30 (end); 0.148 main cluster + outliers (end)  ...  worst: 0.012 arith. progr. step 7
+x=0.03 n=32 L(x)=0.350 [192s]  best: 0.281 one cluster (end); 0.267 2 clusters step 30 (end); 0.262 2 clusters ratio 4 (end); 0.224 4 clusters step 30 (end); 0.174 main cluster + outliers (end)  ...  worst: 0.015 lacunary ratio 1.6

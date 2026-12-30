@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+READY for checks, 15:16 PT, Tuesday 29 December 2026. N234: Theorem 1 (for every beta there are x(beta), n(beta) with sup_I|P| <= e^{5 beta n} sup_{I minus G}|P| for |G| <= x(beta), n >= n(beta)), Theorem 2 (the question of the sheet: B(0+) = 0 exists), Corollary 3 (L^q), Remark on the rate. constructor_A.md md5 5f74b4980ed176cd2f65898b7b61f081; blind_statements_A.md md5 d5484e1c480b5ea652915e1aff1d7863
