@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+
+s 1.5 |F|/eps at k0-.1,k0,k0+.1: [0.57269 0.0017  0.59   ]
+1.5 0.05 k 1.864610 a3 1.447e-05 a5 1.22e-08 sigma2 -4.375e-03 sigma4 -6.41e-06 max residual 1.8e-07  (k-k0)/eps^2 2.5451 sigma2/eps^2 -1.7499 a3/eps^3 0.1157
+1.5 0.1 k 1.884176 a3 1.194e-04 a5 3.97e-07 sigma2 -1.762e-02 sigma4 -1.06e-04 max residual 1.1e-05  (k-k0)/eps^2 2.5929 sigma2/eps^2 -1.7625 a3/eps^3 0.1194
+1.5 0.2 k 1.970471 a3 1.089e-03 a5 1.36e-05 sigma2 -7.259e-02 sigma4 -1.97e-03 max residual 7.8e-04  (k-k0)/eps^2 2.8056 sigma2/eps^2 -1.8147 a3/eps^3 0.1362
+s 1.2 |F|/eps at k0-.1,k0,k0+.1: [0.37139 0.00366 0.38244]
+1.2 0.05 k 2.222090 a3 2.003e-05 a5 2.12e-08 sigma2 -6.818e-03 sigma4 -1.25e-05 max residual 1.4e-07  (k-k0)/eps^2 2.4359 sigma2/eps^2 -2.7271 a3/eps^3 0.1602
+1.2 0.1 k 2.243717 a3 1.656e-04 a5 7.01e-07 sigma2 -2.731e-02 sigma4 -2.06e-04 max residual 9.3e-06  (k-k0)/eps^2 2.7717 sigma2/eps^2 -2.7310 a3/eps^3 0.1656
+1.2 0.2 k 2.337699 a3 1.524e-03 a5 2.55e-05 sigma2 -1.098e-01 sigma4 -3.75e-03 max residual 6.2e-04  (k-k0)/eps^2 3.0425 sigma2/eps^2 -2.7438 a3/eps^3 0.1905
