@@ -4,13 +4,15 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 07:57 PT: note on a later paper.** Dated notes in Sections 1.3 and 10: Question 10.4 of Jaye and Nazarov is answered with yes for all d ≥ 3 and all s ∈ (1, d − 1), integer or not (`paper/reflectionless-growth-remaining-orders`, version 1.1, final); the strong form ε = s/2 is open. One reference added; no theorem and no proof changed. `main.tex` md5 c677cdad0bd287dde214803adab7b159 (before: 0762338ae2357282338cfe63bd26d7b5), `main.pdf` 30 pages.
+
 **30 December 2026, 07:07 PT: note on a later paper.** Dated note in Section 1.1: there is no nice reflectionless measure except 0 for s slightly smaller than d − 1 and for s slightly larger than many integers (`paper/reflectionless-below-codimension-one` and `paper/reflectionless-near-integers`, both final), and for s = d − 1 every one is a multiple of the Hausdorff measure on a hyperplane (`paper/reflectionless-codimension-one-growth`, version 1.0, draft of 30 December 2026). Three references added; no theorem and no proof changed. `main.tex` md5 0762338ae2357282338cfe63bd26d7b5 (before: 74ebac04b2ed469010cdfd62cf7f5efa), `main.pdf` 30 pages.
 
 **30 December 2026, 04:49 PT: note on a later paper.** Dated note in Section 10: Question 10.4 of Jaye and Nazarov is answered for many orders, for example for all s ≠ 3 if d ≤ 11 (`paper/reflectionless-growth-all-radii`, version 2.0, final). One reference added; no theorem and no proof changed. `main.tex` md5 74ebac04b2ed469010cdfd62cf7f5efa (before: 2cda61ae5a592345b68024710a7d49ee), `main.pdf` 30 pages.
 
 **29 December 2026, 23:38 PT: notes on a later paper.** Dated notes: for 1 < s <= 3, s = 2 included, growth along a sequence of radii with the exponent 2s/3, and for all large radii with every exponent below 2s/(s+3) (new paper `paper/reflectionless-growth-small-order`, then a draft, final since 30 December 2026). One reference added; no theorem and no proof changed. `main.tex` md5 2cda61ae5a592345b68024710a7d49ee (before: 54ad2fd7d0a925ba7f224498d2a5a6c7).
 
-"Reflectionless measures for Riesz transforms in all dimensions: a virial inequality for positive measures, Wolff energy and growth". Version 1.1, 29 December 2026, 22:03 PT (audited draft: version 1, 29 December 2026, 21:03 PT). Problems N041, N045, N050, N055, N060 (all stay partial); it also concerns N052. No new pair (s,d) of N041, N045 or N050 is settled. No proof uses a computation.
+"Reflectionless measures for Riesz transforms in all dimensions: a virial inequality for positive measures, Wolff energy and growth". Version 1.1, 29 December 2026, 22:03 PT (audited draft: version 1, 29 December 2026, 21:03 PT). Problems N041, N045, N050, N055, N060 (all stay partial with this paper; N055 is solved since 30 December 2026, see the note above); it also concerns N052. No new pair (s,d) of N041, N045 or N050 is settled. No proof uses a computation.
 
 | | |
 |---|---|

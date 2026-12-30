@@ -64,3 +64,7 @@ General form of the mean value estimate (Proposition 5.6); one theorem for both 
 ## 8. Programs and files
 
 paper/reflectionless-growth-remaining-orders/code/: check_counts.py (all exponents, exact arithmetic), check_radial_lemma.py (Section 12). In this folder: programs of the blind readers in n055_S3_blind_code/ (certificate and verification for the theorem on R^4), n055_S3_recon2_code/, code_n055_S4thin_blind/, code_n055_H4_blind/; programs of the hostile auditors in code_n055_*_hostile/. Statements given to the blind readers: blind_statements_*.md, blind_level2_*.md (L7 and the lemmas H4-L4, L5, L6 are in blind_level2_H5.md and blind_level2_H4.md). In the reports a file EX/n055_X_blind_reconstruction.md is blind_reconstruction_X.md here.
+
+## Recorded
+
+30 December 2026, 07:57 PT. Published in commit be0969b2f (07:49 PT). Entered: `problems.yaml` (N055, with the new target; one sentence at N045), `catalog/openness/B_riesz.md` (P104-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, dated notes in five papers and in six older audit records, the sheets N045 and N052. N055: **partial → solved** (answer yes), literature status STILL OPEN. Counts: 114 solved here (97 solved, 17 disproved), 41 partial, 82 solved in the literature, 0 open.

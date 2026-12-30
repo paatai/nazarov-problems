@@ -105,4 +105,4 @@ The proofs in [JN18] behind the facts on reflectionless measures. The numerical 
 
 ## 9. Recorded
 
-30 December 2026, 04:48 PT. Version 2.0 was published in commit e24283e60 (04:39 PT). Entered: `problems.yaml` (N055), `catalog/openness/B_riesz.md` (P104-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and the dated notes of `INTEGRATION.md`, part (f), in the four companion papers. N055 stays **partial**, literature status STILL OPEN; no count changed.
+30 December 2026, 04:48 PT. Version 2.0 was published in commit e24283e60 (04:39 PT). Entered: `problems.yaml` (N055), `catalog/openness/B_riesz.md` (P104-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and the dated notes of `INTEGRATION.md`, part (f), in the four companion papers. N055 stays **partial**, literature status STILL OPEN; no count changed. *(Added later on 30 December 2026, 07:57 PT: the remaining orders are settled, the answer is yes for all d ≥ 3 and all s ∈ (1, d − 1), integer or not, see `targets/riesz-growth-remaining-orders/AUDIT.md`. N055 is **solved**; the strong form ε = s/2 is open.)*

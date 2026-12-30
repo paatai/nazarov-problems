@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 3, 29 December 2026, 17:41 PT).
 
+**30 December 2026, 07:57 PT: note on a later paper.** Dated note in the abstract, Section 1.7 and Section 13: Question 10.4 of Jaye and Nazarov is answered with yes for all d ≥ 3 and all s ∈ (1, d − 1), integer or not (`paper/reflectionless-growth-remaining-orders`, version 1.1, final); the strong form ε = s/2 is open. One reference added; no theorem and no proof changed. `main.tex` md5 b3efda136ed01b49f65ef738703938fe (before: 5a85a9cc5179a5859fca8f16be681d57), `main.pdf` 32 pages.
+
 **30 December 2026, 04:49 PT: note on a later paper.** Dated note in Section 13: Question 10.4 of Jaye and Nazarov is answered for many orders, for example for all s ≠ 3 if d ≤ 11 (`paper/reflectionless-growth-all-radii`, version 2.0, final). One reference added; no theorem and no proof changed. `main.tex` md5 5a85a9cc5179a5859fca8f16be681d57 (before: 3313a6ef65575a7e46b548dfbee67d2e), `main.pdf` 32 pages.
 
 **29 December 2026, 23:38 PT: notes on a later paper.** The two notes on s = 2 now also mention the new paper `paper/reflectionless-growth-small-order` (then a draft, final since 30 December 2026): the case s = 2 along a sequence of radii, and all large radii for 1 < s <= 3. One reference added; no theorem and no proof changed. `main.tex` md5 3313a6ef65575a7e46b548dfbee67d2e (before: ddffbe28102237f72c3c8aa63f1fe573).

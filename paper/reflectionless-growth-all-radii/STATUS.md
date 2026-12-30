@@ -4,7 +4,9 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-"Growth of reflectionless measures for Riesz transforms at all large radii". **Version 2.0**, built 30 December 2026, 04:33 PT (audited draft: 30 December 2026, 03:30 PT). It replaces version 1 (18 pages, non-integer s < 3), whose results are contained in it with the same exponents. Problem N055 (Question 10.4 of Jaye and Nazarov); it stays partial.
+**30 December 2026, 07:57 PT: note on the second part.** Dated note in Section 1 (after Theorem 1.1, and "What stays open"): Question 10.4 of Jaye and Nazarov is answered with yes for all d ≥ 3 and all s ∈ (1, d − 1), integer or not (`paper/reflectionless-growth-remaining-orders`, version 1.1, final); the strong form ε = s/2 is open. One reference added; no theorem and no proof changed. `main.tex` md5 012da5159eb311f141bc25264b8a9cc3 (before: 74e3eeea12806fe4ce572afa1c6fcc71), `main.pdf` 38 pages. Version and content stay as they are.
+
+"Growth of reflectionless measures for Riesz transforms at all large radii". **Version 2.0**, built 30 December 2026, 04:33 PT (audited draft: 30 December 2026, 03:30 PT). It replaces version 1 (18 pages, non-integer s < 3), whose results are contained in it with the same exponents. Problem N055 (Question 10.4 of Jaye and Nazarov); it was partial when this was written, and it is solved since 30 December 2026 together with the second part.
 
 | | |
 |---|---|

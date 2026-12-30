@@ -12,7 +12,7 @@ Curated by Paata Ivanisvili
 
 **Addition B (added 29 December 2026, after 23:13 PT).** Let 1 < s ≤ 3, d > s, and let μ ≠ 0 be nice and reflectionless. Then R^{−g}μ(B(0,R)) → ∞ as R → ∞ for every g < 2s/(s+3); for s = 2 every g < 4/5, for s = 3 every g < 1. Before, for all large R only g < 1/5 and g < 0.0105 were known in these two cases (`paper/reflectionless-growth`, Theorem 1).
 
-*Not claimed:* Question 10.4 as printed (exponent above s/2 for all large R). For s = 2 and s = 3 it stays open.
+*Not claimed:* Question 10.4 as printed (exponent above s/2 for all large R). For s = 2 and s = 3 it stays open. *(Added on 30 December 2026: the answer is yes for all d ≥ 3 and all s ∈ (1, d − 1), integer or not, see `targets/riesz-growth-remaining-orders/AUDIT.md`.)*
 
 ## Checks
 

@@ -109,7 +109,7 @@ Multiplier formula to 14 digits; identity for non-radial densities; sign of the 
 ## Open
 - N052(a): non-integer s in [4/3+η_d, d-1), for measures without a lower mass bound.
 - N047: s = 1, and s in [4/3+η_d, d-1).
-- N055: an exponent above s/2 for all large R if s is not in the three ranges; also along a sequence of radii for integer s and for non-integer s with d >= 12, 3 < s < d-3; the strong form.
+- N055: an exponent above s/2 for all large R if s is not in the three ranges; also along a sequence of radii for integer s and for non-integer s with d >= 12, 3 < s < d-3; the strong form. *(Added on 30 December 2026: only the strong form is left; the answer is yes for all d ≥ 3 and all s ∈ (1, d − 1), integer or not, see `targets/riesz-growth-remaining-orders/AUDIT.md`.)*
 
 ## Checked by the two audits only, not on the sheets
 1. The lower bound of Section 5 fails at κ = 2(k-s); k-planes with s-1 < k < s+1 are reflectionless for the s-Riesz transform in the sense of Jaye–Nazarov 2018, although they are not nice (`constructor_A.md`, 10.1, 10.2).

@@ -79,6 +79,6 @@ a < min{(s−1)/2, 1/s}; τ, λ explicit — depending only on (s,a) for s < 2, 
 (Corollary 8.3: limsup µ(B(0,R))/R^a > 0 for every a < min{(s−1)/2, 1/s}; µ(B(0,R)) ≥ cR^b for all large R with every b < (s−1)/(s+3) for s < 2, every b < 1/5 at
 s = 2, explicit b(s) > 0 for s > 2; uniform version (U)), together with Lemma 2.1 (cut lemma), Theorem 4.1 (Light Annulus Lemma for 1 < s < 2, resolving the
 first-pass conjecture LAL in that range), Theorems 5.1, 6.2, Corollary 6.3, §7 (Λ-nice cut lemmas, sharp), Proposition 8.1, Theorem 8.2. Fixes: the cosmetic fixes
-of hostile B. Question 10.4 as stated (exponent s/2 + ε) remains open (the method stops at min{(s−1)/2, 1/s}). N055 stays PARTIAL (much stronger). Paper version 2:
+of hostile B. Question 10.4 as stated (exponent s/2 + ε) remains open (the method stops at min{(s−1)/2, 1/s}). N055 stays PARTIAL (much stronger). *(Added on 30 December 2026: the answer is yes for all d ≥ 3 and all s ∈ (1, d − 1), integer or not, see `targets/riesz-growth-remaining-orders/AUDIT.md`.)* Paper version 2:
 make Corollary 8.3 the headline.
 

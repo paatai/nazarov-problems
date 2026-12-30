@@ -65,4 +65,4 @@ Known: a nonzero reflectionless measure has infinite Riesz energy (Jaye–Nazaro
 
 ## Status of the problems
 
-All stay partial. N055: for sequences of radii only s = 2, d ≥ 4, remains; for all large R nothing changes.
+All stay partial. N055: for sequences of radii only s = 2, d ≥ 4, remains; for all large R nothing changes. *(Added on 30 December 2026: for all large R the answer is yes for all d ≥ 3 and all s ∈ (1, d − 1), integer or not, see `targets/riesz-growth-remaining-orders/AUDIT.md`.)*
