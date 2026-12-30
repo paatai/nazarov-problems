@@ -59,9 +59,9 @@ No fatal error was found.
 
 Theorem A uses the structure of the solutions, items (2) and (3) of the sheet (for positive measures the structure is a theorem of Tolsa). Theorem B uses part (G)(b) of the sheet for the last step; Section 7.4 of audit_hostile_B.md has another end of the proof that uses instead Tolsa's structure theorem and item (1) of the sheet. Theorem C uses A and B. All these results have both checks and are in papers with two paper audits.
 
-## Which proof is printed (paper/cauchy-combs, in preparation)
+## Which proof is printed (paper/cauchy-combs, final, version 1.2)
 
-Theorem A: constructor, with G1 and G2. Theorem B: existence by random points (blind reader), ∂_uZ ≠ 0 (blind reader), blow-up and equation (constructor). Theorem C: blind reader (the identity f·𝒞ν₁ = m + 𝒞(fν₁) and the same for f²). STATUS.md of the paper will say who has read which printed proof.
+Theorem A: constructor, with G1 and G2. Theorem B: existence by random points (blind reader), ∂_uZ ≠ 0 (blind reader), blow-up and equation (constructor). Theorem C: blind reader (the identity f·𝒞ν₁ = m + 𝒞(fν₁) and the same for f²). STATUS.md of the paper says who has read which printed proof.
 
 ## What it means for the problem
 
@@ -77,4 +77,4 @@ No earlier statement of Theorems A, B, C was found by the constructor (five sear
 
 30 December 2026, 04:48 PT. Published in commit efcd7647c (04:44 PT). Entered: `problems.yaml` (N054; its target is this folder now), `catalog/openness/B_riesz.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N054 stays **partial** until three readers vote on the general version; literature status STILL OPEN; no count changed.
 
-**Added on 30 December 2026, 06:26 PT.** The theorem of this folder (no atoms, compact support) is a special case of the theorem in `targets/cauchy-transform-zero-7` now, which is Theorem 1 of the sheet. The paper `cauchy-combs` is on the branch (version 1, draft, commit e59b43d0e; paper audits pending); it has complete proofs, and the case of this folder is its Corollary 1.9. *(Added later on the same day: the paper is final, version 1.1, after two paper audits. Three of three readers voted for "solved, as an open-ended question, for finite positive measures", see `targets/cauchy-transform-zero-7/AUDIT.md`.)*
+**Added on 30 December 2026, 06:26 PT.** The theorem of this folder (no atoms, compact support) is a special case of the theorem in `targets/cauchy-transform-zero-7` now, which is Theorem 1 of the sheet. The paper `cauchy-combs` is on the branch (version 1, at that time a draft, commit e59b43d0e); it has complete proofs, and the case of this folder is its Corollary 1.9. *(Added later on the same day: the paper is final, version 1.2, after two independent paper audits of every part. Three of three readers voted for "solved, as an open-ended question, for finite positive measures", see `targets/cauchy-transform-zero-7/AUDIT.md`.)*

@@ -44,7 +44,7 @@
 \keywords{Cauchy transform, principal value, logarithmic potential, lines of steepest descent, comb domain, conformal welding}
 
 \begin{abstract}
-We describe all finite positive measures in the plane whose Cauchy transform, in the sense of principal values, vanishes almost everywhere with respect to the measure. Atoms are allowed, and the support may be unbounded. Lines of steepest descent of the logarithmic potential come down from infinity, one for almost every point of a circle whose length is given by the flux. The lines that end at an atom form a set whose length is given by the mass of the atom, and almost every other point with respect to the measure is the end of exactly two lines. The levels at which the lines end, the pairs of lines with the same end, and the levels at which two ends are connected form a folded comb. The combs satisfy rules for sets that do not cross and one condition at almost every line that does not end at an atom, and every such comb without atoms occurs. For measures on a line the combs are the comb-like domains of Melnikov, Poltoratski and Volberg, and the condition extends the one that they found for rectifiable domains. The measures correspond one-to-one to the pairs of such a comb and an embedding of the glued surface into the plane that is conformal in a weak sense and balanced at every atom; without atoms every embedding of every such comb gives a solution. If the support lies on a closed connected set of locally finite length, the comb alone determines the measure up to similarities. In general it does not. The same notions give a criterion for an arbitrary finite positive measure: the potential is finite at almost every point without mass, two lines end at almost every such point, and the condition on the levels holds.
+We describe all finite positive measures in the plane whose Cauchy transform, in the sense of principal values, vanishes almost everywhere with respect to the measure. Atoms are allowed, and the support may be unbounded. Lines of steepest descent of the logarithmic potential come down from infinity, one for almost every point of a circle whose length is given by the flux. The lines that end at an atom form a set whose length is given by the mass of the atom, and almost every other point with respect to the measure is the end of exactly two lines. The levels at which the lines end, the pairs of lines with the same end, and the levels at which two ends are connected form a folded comb. The combs satisfy rules for sets that do not cross and one condition at almost every line that does not end at an atom, and every such comb without atoms occurs. For measures on a line the combs are the comb-like domains of Melnikov, Poltoratski and Volberg, and the condition extends the one that they found for rectifiable domains. The measures correspond one-to-one to the pairs of such a comb and an embedding of the glued surface into the plane that is conformal in a weak sense and balanced at every atom; without atoms every embedding of every such comb gives a solution. If the support lies on a closed connected set of locally finite length, the comb alone determines the measure up to similarities. In general it does not. For compact support two linear minimum problems on the comb decide whether it has only one embedding up to similarities. The same notions give a criterion for an arbitrary finite positive measure: the potential is finite at almost every point without mass, two lines end at almost every such point, and the condition on the levels holds.
 \end{abstract}
 
 \maketitle
@@ -295,7 +295,9 @@ Figure~\ref{fig:combs} shows the first five examples. In (1) to (4) the embeddin
 \end{figure}
 
 \subsection{What is described, and what is not}\label{ss:scope}
-The theorems give a list of all finite positive solutions: the pairs of a folded comb with (T) and a balanced embedding. The combs are defined without the equation and without the plane. The embedding is not given by free data. It is found as a limit of conformal maps for finite combs, and we do not describe all embeddings of a given comb. If one measure with a given comb lies on a closed connected set of locally finite length, the embedding is unique up to maps $z\mapsto az+b$. In general there can be infinitely many; for combs that are glued along locally finitely many arcs the uniqueness is a question of removable sets \cite[Theorem~1.5]{Glue}. If a comb has atoms, we do not know a condition on the comb alone that decides whether it has a balanced embedding, except for finite combs. The theorems do not tell whether a given set carries a solution. Complex measures are not treated.
+The theorems give a list of all finite positive solutions: the pairs of a folded comb with (T) and a balanced embedding. The combs are defined without the equation and without the plane. The embedding is not given by free data. It is found as a limit of conformal maps for finite combs, and we do not describe all embeddings of a given comb. In general there can be infinitely many; for combs that are glued along locally finitely many arcs the uniqueness is a question of removable sets \cite[Theorem~1.5]{Glue}. If a comb has atoms, we do not know a condition on the comb alone that decides whether it has a balanced embedding, except for finite combs. The theorems do not tell whether a given set carries a solution. Complex measures are not treated.
+
+\emph{How many embeddings?} If one measure with a given comb lies on a closed connected set of locally finite length, the embedding is unique up to maps $z\mapsto az+b$, by Step~4 in Section~\ref{ss:gamma}. For combs of solutions with compact support Section~\ref{s:canonical} gives an exact answer. Two linear minimum problems on the comb, in which no measure occurs, give two canonical embeddings $P$ and $Q$. The embedding is unique up to maps $z\mapsto az+b$ if and only if $P=Q$, and if $P\ne Q$, there are uncountably many solutions off their atoms with this comb, no two of which are images of each other under maps $z\mapsto az+b$ (Theorem~\ref{thm:U}). If the support is not compact, we have only sufficient conditions, the one at the beginning of this paragraph and Proposition~\ref{prop:Ue}. We do not describe all embeddings of a comb with $P\ne Q$.
 
 \subsection{Comparison with the literature}\label{ss:literature}
 \emph{Lines.} That almost all lines of steepest descent of a Green function end at the boundary, and that their ends are distributed according to harmonic measure, is due to Brelot and Choquet \cite{BC}. Here the lines run through a set on which $U$ is not harmonic. Nazarov, Sodin and Volberg \cite{NSV} use lines of steepest descent to divide the plane into basins of the zeros of an entire function. The decomposition of a flow into curves is in the spirit of Smirnov \cite{Smi}. The pairing $\tau$ exists only because $\nu$ is a solution.
@@ -310,10 +312,10 @@ The theorems give a list of all finite positive solutions: the pairs of a folded
 
 \emph{Uniqueness.} Uniqueness of weldings is usually derived from the removability of the image, see Ahlfors and Beurling \cite{AB} and Jones and Smirnov \cite{JS}. In Theorem~\ref{thm:C}(b) the map $f$ is not known to be continuous, and we use an identity for Cauchy integrals in place of removability.
 
-We know of no earlier statement of Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:C} and~\ref{thm:D}; our searches were short.
+We know of no earlier statement of Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:C}, \ref{thm:D} and~\ref{thm:U}; our searches were short.
 
 \subsection{Plan of the paper, and quoted facts}\label{ss:plan}
-Section~\ref{s:potentials} has two estimates for level domains of potentials. Section~\ref{s:embeddings} contains the properties that all embeddings have, and the proof that the rules (C1)--(C6) hold for the lines of every measure with two lines at almost every point; there the equation plays no role. In Section~\ref{s:unique} we prove that the lines are unique up to a rotation of $\Sm$, and that $\tau$ is unique. Section~\ref{s:compact} has one compactness lemma, which is used twice. Sections~\ref{s:polynomials} and~\ref{s:twolines} prove Theorem~\ref{thm:A}: we approximate $\nu$ by finite sums of point masses, whose lines are explicit, and then we find the two lines that end at almost every point without mass. Section~\ref{s:existenceB} constructs embeddings from finite combs, and Section~\ref{s:blowup} proves Theorem~\ref{thm:B}(b) by a blow-up at almost every line that does not end at an atom; Theorem~\ref{thm:D} is a consequence. Theorem~\ref{thm:C}, Proposition~\ref{prop:size} and Corollary~\ref{cor:compact} are proved in Section~\ref{s:samecomb}, Corollary~\ref{cor:line} in Section~\ref{s:line}, and Proposition~\ref{prop:balance} in Section~\ref{s:balance}.
+Section~\ref{s:potentials} has two estimates for level domains of potentials. Section~\ref{s:embeddings} contains the properties that all embeddings have, and the proof that the rules (C1)--(C6) hold for the lines of every measure with two lines at almost every point; there the equation plays no role. In Section~\ref{s:unique} we prove that the lines are unique up to a rotation of $\Sm$, and that $\tau$ is unique. Section~\ref{s:compact} has one compactness lemma, which is used twice. Sections~\ref{s:polynomials} and~\ref{s:twolines} prove Theorem~\ref{thm:A}: we approximate $\nu$ by finite sums of point masses, whose lines are explicit, and then we find the two lines that end at almost every point without mass. Section~\ref{s:existenceB} constructs embeddings from finite combs, and Section~\ref{s:blowup} proves Theorem~\ref{thm:B}(b) by a blow-up at almost every line that does not end at an atom; Theorem~\ref{thm:D} is a consequence. Theorem~\ref{thm:C}, Proposition~\ref{prop:size} and Corollary~\ref{cor:compact} are proved in Section~\ref{s:samecomb}, Corollary~\ref{cor:line} in Section~\ref{s:line}, and Proposition~\ref{prop:balance} in Section~\ref{s:balance}. Section~\ref{s:canonical} constructs canonical embeddings by linear minimum problems and decides when a comb with bounded $J$ has only one embedding up to maps $z\mapsto az+b$; it also has a second proof that such a comb has an embedding.
 
 We write $W=u+iv$, $M=2\pi m$, $|\cdot|$ for length and area, and $a\cdot b=\Re(a\overline b)$ for the scalar product of $a,b\in\C$. For $L>0$ let $U_L=\max(U,-L)$. We use the following facts.
 
@@ -1423,6 +1425,333 @@ Let $Z(u,v)=f(p)$ for the point $p$ with the coordinates $(u,v)$. (E1) and (E3) 
 Hence $\supp\nu_N$ is the union of these $2k$ curves, of $\{0\}$ and of the images of the components of $\Sm\setminus(A\cup K)$, which are arcs that accumulate only at the curves. So $\C\setminus\supp\nu_N$ has exactly $2k$ bounded components, the insides of the curves, and one unbounded component, the image of the connected set of all points of $X$ with $u\ne0$ or $v\in A$.
 \end{proof}
 
+\section{Canonical embeddings, and when there is only one}\label{s:canonical}
+A comb can have many embeddings. In this section we show that every folded comb with (T0) whose function $J$ is bounded from above has embeddings that are given by linear minimum problems on the comb, and that these problems decide whether there is only one embedding up to maps $z\mapsto az+b$. By Proposition~\ref{prop:size}(a) the combs with bounded $J$ and with (T) belong to the solutions off their atoms with compact support.
+
+\subsection{Functions on a comb, and the theorem}\label{ss:functions}
+Let $(H,\tau,J)$ be a folded comb with (T0), and let $J\le B$ almost everywhere with a real number $B$. So $\Sm$ is the only class of every level $u>B$.
+
+\begin{definition}\label{def:W}
+$\mathcal W$ is the space of all real measurable functions $w$ on $\Omega$ with the following properties.
+\begin{enumerate}
+\item[(W1)] For almost every $v$ the function $w(\cdot,v)$ is locally absolutely continuous on $(H(v),\infty)$. Let $w_u$ be its derivative.
+\item[(W2)] There is a measurable function $w_v$ on $\Omega$ such that for almost every $u$ and every class $C$ of the level $u$ we have $\int_C|w_v(u,v)|\,dv<\infty$, and for almost all $v_1,v_2\in C$
+\[
+w(u,v_2)-w(u,v_1)=\int_{[v_1,v_2]\cap C}w_v(u,v)\,dv .
+\]
+\item[(W3)] $D_c(w)=\iint_{\Omega,\,u<c}(w_u^2+w_v^2)\,du\,dv<\infty$ for every real $c$.
+\item[(W4)] For almost every $v\notin A$ the limits $w^*(v)=\lim_{u\to H(v)}w(u,v)$, which exist by (W1) and (W3), satisfy $w^*(\tau(v))=w^*(v)$.
+\end{enumerate}
+We write $\nabla w=(w_u,w_v)$ and $D(w)=\iint_\Omega|\nabla w|^2du\,dv$. Let $\mathcal W_0$ be the set of all $w\in\mathcal W$ with $D(w)<\infty$ that vanish for all large $u$.
+
+A \emph{holomorphic function on the comb} is a complex function $g=x+ip$ with $x,p\in\mathcal W$ and $g_v=ig_u$, that is, $x_v=-p_u$ and $x_u=p_v$, which is bounded on $\{u<c\}$ for every real $c$.
+\end{definition}
+
+These conditions are linear, and no measure and no plane occur in them. Every embedding is a holomorphic function on the comb: (W1) is (E1), (W2) is (E2), (W4) is (E4), the boundedness is Proposition~\ref{prop:lines0}(b) for the class $\Sm$ of a level $c>B$, and then (W3) follows from (E3). For $u>B$ a holomorphic function on the comb is a holomorphic function of
+\[
+q=e^{-(u+iv)/m},\qquad0<|q|<e^{-B/m},
+\]
+as in the proof of Corollary~\ref{cor:compact}, where $q$ stands for the inverse of this number. An embedding has a simple pole at $q=0$, because it is injective and tends to $\infty$. We call it \emph{normalized} if $Z=\frac1q+a_1(Z)\,q+O(q^2)$ as $q\to0$. For every embedding $Z$ exactly one of the maps $aZ+b$ is normalized. The set $Z(\Omega)$ is defined up to a null set, see the beginning of Section~\ref{ss:Uprep}.
+
+\begin{theorem}\label{thm:U}
+Let $(H,\tau,J)$ be a folded comb with \textup{(T0)} and with $J$ bounded from above.
+\begin{enumerate}
+\item[(a)] For every $t\in\R$ there is exactly one normalized embedding $P^t$ such that $x_t=\Re(e^{-it}P^t)$ satisfies
+\begin{equation}\label{eq:weak}
+\iint_\Omega\nabla x_t\cdot\nabla w\,du\,dv=0\qquad\text{for all }w\in\mathcal W_0 .
+\end{equation}
+The set $\C\setminus P^t(\Omega)$ has area $0$. With $P=P^0$ and $Q=P^{\pi/2}$ we have $P^t=\frac12(P+Q)+\frac12e^{2it}(P-Q)$.
+\item[(b)] For every normalized embedding $Z$ and every $t\in\R$
+\begin{equation}\label{eq:extremal}
+2\pi\Re\bigl(e^{-2it}(a_1(P^t)-a_1(Z))\bigr)=\iint_\Omega|Z_u-P^t_u|^2du\,dv+|\C\setminus Z(\Omega)| .
+\end{equation}
+\item[(c)] Let $s=\Re(a_1(P)-a_1(Q))$. Then $s=\frac1{2\pi}\iint_\Omega|P_u-Q_u|^2du\,dv\ge0$, and the following statements are equivalent: \textup{(i)}~every embedding of the comb is of the form $aP+b$; \textup{(ii)}~$s=0$, that is, $P=Q$; \textup{(iii)}~there is an embedding $Z$ such that every holomorphic function on the comb is an entire function of $Z$; \textup{(iv)}~every bounded holomorphic function on the comb is constant; \textup{(v)}~there is an embedding $Z$ with $|\C\setminus Z(\Omega)|=0$ such that every $w\in\mathcal W$ is of the form $f(Z)$ with $f\in W^{1,2}_{\mathrm{loc}}(\C)$.
+\item[(d)] Let the comb satisfy \textup{(T)}. If $s=0$, all solutions off their atoms whose comb is equivalent to it are images of one of them under maps $z\mapsto az+b$. If $s>0$, there are uncountably many solutions off their atoms with this comb, no two of which are images of each other under such maps.
+\end{enumerate}
+\end{theorem}
+
+So for solutions off their atoms with compact support the two functions $\Re P$ and $\Im Q$, which are solutions of linear minimum problems on the comb, decide whether the comb determines the measure up to maps $z\mapsto az+b$. We call $s$ the \emph{span} of the comb.
+
+\begin{corollary}\label{cor:Ulength}
+Let $\nu$ be a solution off its atoms with compact support that lies in a closed connected set which has finite length in every disc. Then $s=0$ for the comb of $\nu$, and every embedding of this comb is of the form $aP+b$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:A}(b) the comb satisfies (T), and by Proposition~\ref{prop:size}(a) $J$ is bounded from above. By Theorem~\ref{thm:C}(b) every solution off its atoms with this comb is the image of $\nu$ under a map $z\mapsto az+b$. So the second case in Theorem~\ref{thm:U}(d) is impossible. Hence $s=0$, and the last statement is Theorem~\ref{thm:U}(c). (It is also contained in Step~4 in Section~\ref{ss:gamma}.)
+\end{proof}
+
+\subsection{Preparations}\label{ss:Uprep}
+For an embedding $Z$ we write $Z(\Omega)$ for the set $Z(\Omega^*)$ in Lemma~\ref{lem:injective}. It is determined up to a null set, because $Z$ maps null sets in $\Omega^*$ to null sets. By Proposition~\ref{prop:nonzero} $\Omega\setminus\Omega^*$ is a null set. So $Z$ is injective outside of a null set, and
+\begin{equation}\label{eq:areaU}
+\iint_\Omega\varphi(Z)|Z_u|^2du\,dv=\int_{Z(\Omega)}\varphi\,dA\qquad\text{for Borel functions }\varphi\ge0 .
+\end{equation}
+
+\emph{Rules.} If $w_1,\dots,w_k\in\mathcal W$ are bounded on $\{u<c\}$ for every $c$ and $\psi\in C^1(\R^k)$, then $\psi(w_1,\dots,w_k)\in\mathcal W$, with the chain rule for $\nabla$. If $w\in\mathcal W$ and $K\in\R$, then $\max(w,K),\min(w,K)\in\mathcal W$. \emph{Localization:} let $C$ be a class of a level $c$ for which (W2) holds, $\Omega_C=\{(u,v)\in\Omega:v\in C,\ u<c\}$, and let $w(c,v)=0$ for almost every $v\in C$. Then $1_{\Omega_C}w\in\mathcal W$, with the gradient $1_{\Omega_C}\nabla w$. For a class of a level $u<c$ is contained in $C$ or disjoint from $C$, up to null sets, and $C$ is invariant under $\tau$ by (C2).
+
+\begin{lemma}\label{lem:compose}
+Let $Z$ be an embedding.
+\begin{enumerate}
+\item[(a)] Let $f\in W^{1,2}_{\mathrm{loc}}(\C)$ be a real function, with the values in \textup{(Q2)}. Then $f(Z)\in\mathcal W$, $f(Z)_u=\nabla f(Z)\cdot Z_u$ and $f(Z)_v=\nabla f(Z)\cdot iZ_u$ almost everywhere.
+\item[(b)] Let $a$ and $b$ be real measurable functions on $\Omega$ with $\iint_{u<c}(a^2+b^2)\,du\,dv<\infty$ for every $c$, and suppose that $\iint_\Omega\bigl(a\,f(Z)_u+b\,f(Z)_v\bigr)du\,dv=0$ for all real $f\in C^\infty_c(\C)$. Then there is $p\in\mathcal W$ with $p_u=-b$ and $p_v=a$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $Z$ is bounded on $\{u<c\}$ for every $c$. By (Q2) and Lemma~\ref{lem:curves}(b), as in the proof of Proposition~\ref{prop:cauchy}, for almost every $v$ the function $f(Z(\cdot,v))$ is absolutely continuous on all intervals $I_v$ with the stated derivative. For $v\notin A$ its value at $H(v)$ is $f(e(v))$, and $e\circ\tau=e$; this gives (W1) and (W4). For almost every $u$ and every class $C$ of the level $u$ the function $f\circ G_C$ is absolutely continuous; this gives (W2). Since $|\nabla(f(Z))|^2=|\nabla f(Z)|^2|Z_u|^2$, (W3) follows from \eqref{eq:areaU}.
+
+(b) Let $k(Z)=(a+ib)/\overline{Z_u}$, and $k=0$ outside of $Z(\Omega)$. If $|Z(u,v)|<R$, then $u$ is bounded from above by (E5). So by \eqref{eq:areaU} $k\in L^2_{\mathrm{loc}}(\C)$. We have $k(Z)\cdot\nabla f(Z)\,|Z_u|^2=\nabla f(Z)\cdot(a+ib)Z_u=a\,f(Z)_u+b\,f(Z)_v$. So the hypothesis says that $\int_\C k\cdot\nabla f\,dA=0$ for all $f\in C^\infty_c(\C)$, that is, the vector field $k$ has the divergence $0$, and $ik$ has the curl $0$. Hence $ik=\nabla\Phi$ with a real function $\Phi\in W^{1,2}_{\mathrm{loc}}(\C)$. By (a) $p=\Phi(Z)\in\mathcal W$, and $p_u=\Re(ik(Z)\overline{Z_u})=-b$, $p_v=\Re(ik(Z)\,\overline{iZ_u})=a$.
+\end{proof}
+
+\begin{lemma}\label{lem:Hilbert}
+The functions $w\in\mathcal W$ with $D(w)<\infty$, modulo constants, form a Hilbert space with the norm $D(w)^{1/2}$. For each of them there are $w_n\in\mathcal W_0$ with $D(w_n-w)\to0$.
+\end{lemma}
+
+\begin{proof}
+On $\{u>B\}$ the elements of $\mathcal W$ are the functions in $W^{1,2}_{\mathrm{loc}}$ of this half-cylinder. Let $(w_n)$ be a Cauchy sequence, $c_1>B$, and let $\int_\Sm w_n(c_1,v)\,dv=0$ after subtracting constants. Then $\nabla w_n$ converges in $L^2(\Omega)$ to a pair $(a,b)$, and by Poincar\'e's inequality $w_n(c_1,\cdot)$ converges in $L^2(\Sm)$ to a function $w(c_1,\cdot)$. Let $w(u,v)=w(c_1,v)+\int_{c_1}^ua(s,v)\,ds$. For every $L$ the supremum of $|w_n(u,v)-w(u,v)|$ over $\max(H(v),-L)<u<L$ tends to $0$ in $L^2(\Sm)$. So for a subsequence $w_n(\cdot,v)\to w(\cdot,v)$ uniformly on these intervals, for almost every $v$ and all $L$. This gives (W1) and (W4) for $w$. For a further subsequence and almost every $u$ the functions $\partial_vw_n(u,\cdot)$ converge in $L^2(\{H<u\})$ to $b(u,\cdot)$; this gives (W2) with $w_v=b$. So $w\in\mathcal W$ and $D(w_n-w)\to0$.
+
+Let $w\in\mathcal W$ and $D(w)<\infty$. Let $\chi_n(u)=1$ for $u\le n$, $\chi_n(u)=2-\frac un$ for $n\le u\le2n$, and $\chi_n(u)=0$ for $u\ge2n$. Then $w_n=\chi_nw\in\mathcal W_0$ and
+\[
+D(w-w_n)\le2\iint_{u>n}|\nabla w|^2du\,dv+\frac2{n^2}\int_n^{2n}\int_\Sm w^2dv\,du .
+\]
+Let $\overline w(u)$ be the mean of $w(u,\cdot)$ over $\Sm$. By Wirtinger's inequality $\int_\Sm(w-\overline w)^2dv\le m^2\int_\Sm w_v^2dv$. For $u>n_0>B$ we have $|\overline w(u)|\le|\overline w(n_0)|+\bigl((u-n_0)\iint_{u>n_0}w_u^2/|\Sm|\bigr)^{1/2}$. So the upper limit of the last term is at most $C\iint_{u>n_0}w_u^2$ for every $n_0$, that is, $0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:U}(a)}\label{ss:Ua}
+\emph{Step 1: the minimum problem.} Fix $t$. Let $\zeta(u)$ be a smooth function with $\zeta=0$ for $u\le B+1$ and $\zeta=1$ for $u\ge B+2$, and let $x^0=\zeta(u)\Re(e^{-it}/q)$. So $x^0\in\mathcal W$, $\Delta x^0$ is a smooth function with support in $\{B+1\le u\le B+2\}$, and $\int_\Sm\Delta x^0(u,v)\,dv=0$ for every $u$. By Poincar\'e's inequality $w\mapsto\iint w\,\Delta x^0\,du\,dv$ is a bounded linear functional on the Hilbert space of Lemma~\ref{lem:Hilbert}. So there is $w_0\in\mathcal W$ with $D(w_0)<\infty$ and
+\[
+\iint_\Omega\nabla w_0\cdot\nabla w\,du\,dv=\iint_\Omega w\,\Delta x^0\,du\,dv\qquad\text{for all }w\in\mathcal W\text{ with }D(w)<\infty ;
+\]
+it minimizes $D(w)-2\iint w\,\Delta x^0$. For $w\in\mathcal W_0$ integration by parts on the half-cylinder $\{u>B\}$ gives $\iint\nabla x^0\cdot\nabla w=-\iint w\,\Delta x^0$. So $x=x^0+w_0$ satisfies \eqref{eq:weak}. By \eqref{eq:weak} for smooth $w$ with compact support in $\{u>B\}$ $x$ is harmonic there. $w_0$ is harmonic for $u>B+2$ and has a finite Dirichlet integral; so it is the real part of a holomorphic function of $q$ near $q=0$. We subtract a constant and get
+\begin{equation}\label{eq:xexpansion}
+x=\Re\Bigl(\frac{e^{-it}}q+b_1q+O(q^2)\Bigr)\qquad(q\to0).
+\end{equation}
+\emph{There is only one $x\in\mathcal W$ with \eqref{eq:weak} for which $x-\Re(e^{-it}/q)\to0$ as $u\to\infty$.} The difference $y$ of two such functions is harmonic for large $u$ and tends to $0$. So $D(y)<\infty$, and by Lemma~\ref{lem:Hilbert} \eqref{eq:weak} holds for $y$ with $w=y$. Hence $D(y)=0$, $y$ is constant along almost every line, and $y=0$.
+
+\emph{Step 2: the conjugate function.} By Section~\ref{s:existenceB} the comb has an embedding $Z_0$. (In Section~\ref{ss:Uexistence} we find the conjugate function without an embedding.) For $f\in C_c^\infty(\C)$ we have $f(Z_0)\in\mathcal W_0$. So \eqref{eq:weak} and Lemma~\ref{lem:compose}(b) with $a=x_u$, $b=x_v$ give $p\in\mathcal W$ with $p_u=-x_v$ and $p_v=x_u$. Let $g=x+ip$. Then $g_v=ig_u$, and
+\begin{equation}\label{eq:orth}
+\nabla x\cdot\nabla p=0,\qquad|\nabla x|^2=|\nabla p|^2=|g_u|^2 .
+\end{equation}
+For $u>B$ $g$ is a holomorphic function of $q$, and we choose the constant in $p$ such that $g=\frac{e^{-it}}q+b_1q+O(q^2)$.
+
+\emph{Step 3: maximum principle.} \emph{For almost every level $c$ and every class $C$ of the level $c$ the values of $x$ and of $p$ on $\Omega_C$ lie between the minimum and the maximum of $x(c,\cdot)$ and of $p(c,\cdot)$ on $C$.} For almost every $c$ these are absolutely continuous functions on the circle that is $C$ with closed gaps. Let $K$ be the maximum of $x(c,\cdot)$. The function $w=1_{\Omega_C}\max(x-K,0)$ belongs to $\mathcal W_0$, and \eqref{eq:weak} gives $D(w)=0$. So $w(\cdot,v)$ is constant for almost every $v\in C$, and it is $0$ at the level $c$. The same argument for $-x$ gives the claim for $x$. With $C=\Sm$ and levels $c>B$ we see that $x$ is bounded on $\{u<c\}$ for every $c$. Now let $K$ be the maximum of $p(c,\cdot)$, and let $\eta\ge0$ be a smooth function with compact support in $(K,\infty)$. Then $w=1_{\Omega_C}x\,\eta(p)\in\mathcal W_0$. (In the rules replace $p$ by $\max(\min(p,K'),-K')$ with a large number $K'$; this does not change $\eta(p)$.) By \eqref{eq:orth}
+\[
+0=\iint_{\Omega_C}\bigl(\eta(p)|\nabla x|^2+x\,\eta'(p)\nabla x\cdot\nabla p\bigr)du\,dv=\iint_{\Omega_C}\eta(p)|g_u|^2du\,dv .
+\]
+So $g_u=0$ almost everywhere on $\Omega_C\cap\{p>K\}$, $\max(p-K,0)$ is constant along almost every line in $\Omega_C$, and it is $0$ at the level $c$. The same argument for $-p$ gives the claim. With $C=\Sm$ we see that $g$ is bounded on $\{u<c\}$ for every $c$; so $g$ is a holomorphic function on the comb.
+
+\emph{Step 4: the area.} Let $\lambda$ be the image of the measure $|g_u|^2du\,dv$ under $g$. It is finite on discs, because $g\to\infty$ as $u\to\infty$. Let $\varphi\in C_c^\infty(\C)$ be real. By Step~3 $\varphi(g)\in\mathcal W_0$. We write $z=x+ip$, and $\varphi_x$ for the derivative of $\varphi$ in the direction of the real axis. By \eqref{eq:weak} and \eqref{eq:orth}
+\[
+0=\iint_\Omega\nabla x\cdot\nabla(\varphi(g))\,du\,dv=\iint_\Omega\varphi_x(g)|g_u|^2du\,dv=\int_\C\varphi_x\,d\lambda .
+\]
+So $\lambda$ does not change under translations in the direction of the real axis. For large $u$ $g$ is an injective holomorphic function of $q$ with a simple pole at $q=0$, and $g$ is bounded on the rest of $\Omega$. So there is $R$ such that $\lambda$ is the area on $\{|z|>R\}$. Every bounded Borel set can be moved into $\{|z|>R\}$ by a real translation. Hence $\lambda$ is the area:
+\begin{equation}\label{eq:lambda}
+\iint_\Omega\varphi(g)|g_u|^2du\,dv=\int_\C\varphi\,dA\qquad\text{for all Borel functions }\varphi\ge0 .
+\end{equation}
+
+\emph{Step 5: $P^t=e^{it}g$ is an embedding.} We have $P^t=\frac1q+e^{it}b_1q+O(q^2)$. (E1) and (E2) are (W1) and (W2). (E3) is \eqref{eq:lambda}, even with equality. (E5) holds because $|P^t|\ge\frac12e^{u/m}$ for large $u$; for all other $u$ it is a condition on the constant $K$ only. For almost every $v\notin A$ the limit $e(v)$ of $P^t(u,v)$ for $u\to H(v)$ exists, and $e(\tau(v))=e(v)$, by (W4). Let $A_j$ be an atom, let $C(u)$ be the class of the level $u$ that contains $A_j$, and $L(u)=\int_{C(u)}|g_u(u,v)|\,dv$. Since $\int_{-\infty}^cL(u)^2du\le|\Sm|D_c(x)<\infty$, there are levels $u_n\to-\infty$ with $L(u_n)\to0$ for which Step~3 holds. On the level curve of $C(u_n)$ the functions $x$ and $p$ vary by at most $L(u_n)$. So by Step~3 they vary by at most $L(u_n)$ on $\Omega_{C(u_n)}$, a set that contains $\{(u,v):v\in A_j,\ u<u_n\}$. Hence for almost every $v\in A_j$ the limit of $P^t(u,v)$ for $u\to-\infty$ exists, and it does not depend on $v$. This is (E4). So $P^t$ is a normalized embedding. By \eqref{eq:areaU} and \eqref{eq:lambda} the set $\C\setminus P^t(\Omega)$ has area $0$.
+
+\emph{Step 6: uniqueness and the formula.} Let $P'$ be a normalized embedding for which $x'=\Re(e^{-it}P')$ satisfies \eqref{eq:weak}. By Step~1 $x'=x$. So the imaginary parts of $e^{-it}P'$ and $e^{-it}P^t$ differ by a constant, and by the normalization $P'=P^t$. Let $R=\frac12(P+Q)+\frac12e^{2it}(P-Q)$. Then $e^{-it}R=P\cos t-iQ\sin t$, so $\Re(e^{-it}R)=\cos t\,\Re P+\sin t\,\Re(-iQ)$. This function satisfies \eqref{eq:weak}, and $R=\frac1q+O(q)$. By the uniqueness in Step~1 it is $x_t$, and $R=P^t$ as before. \qed
+
+\subsection{Proof of Theorem~\ref{thm:U}(b), (c), (d)}\label{ss:Ubcd}
+\emph{(b)} Let $Z$ be a normalized embedding, $\delta=a_1(Z)-a_1(P^t)$ and $y=\Re(e^{-it}(Z-P^t))$. Then $Z-P^t=\delta q+O(q^2)$, $D(y)<\infty$ and $|\nabla y|^2=|Z_u-P^t_u|^2$. Let $c>B$ be large and $r=e^{c/m}$. The curve $Z(c,\cdot)$ is an analytic Jordan curve, and by the area theorem the area of its interior is $\pi r^2+O(r^{-2})$. The same holds for $P^t$. So by \eqref{eq:areaU} and (a)
+\begin{equation}\label{eq:twoareas}
+\iint_{u<c}|Z_u|^2=\pi r^2-|\C\setminus Z(\Omega)|+O(r^{-2}),\qquad\iint_{u<c}|P^t_u|^2=\pi r^2+O(r^{-2}).
+\end{equation}
+In \eqref{eq:weak} let $w\in\mathcal W_0$ be the product of $y$ and the function of $u$ that is $1$ for $u\le c$, $0$ for $u\ge c+\eps$, and linear between. With $\eps\to0$ we get
+\[
+\iint_{u<c}\nabla x_t\cdot\nabla y\,du\,dv=\int_\Sm y(c,v)\,\partial_ux_t(c,v)\,dv .
+\]
+On the level $c$ we have $y=r^{-1}\Re(e^{-it}\delta e^{-iv/m})+O(r^{-2})$ and $\partial_ux_t=\frac rm\Re(e^{-it}e^{iv/m})+O(r^{-1})$. So the right side is $\pi\Re(e^{-2it}\delta)+O(r^{-1})$. Since $|Z_u|^2=|\nabla\Re(e^{-it}Z)|^2=|\nabla x_t|^2+2\nabla x_t\cdot\nabla y+|\nabla y|^2$, \eqref{eq:twoareas} gives
+\[
+\pi r^2-|\C\setminus Z(\Omega)|=\pi r^2+2\pi\Re(e^{-2it}\delta)+\iint_{u<c}|\nabla y|^2du\,dv+O(r^{-1}).
+\]
+With $c\to\infty$ this is \eqref{eq:extremal}. \qed
+
+\emph{(c)} Since $|\C\setminus Q(\Omega)|=0$, \eqref{eq:extremal} with $t=0$ and $Z=Q$ gives the formula for $s$.
+
+(i)$\Leftrightarrow$(ii). $P$ and $Q$ are normalized embeddings. So (i) implies $P=Q$. By the formula for $s$ we have $s=0$ if and only if $P_u=Q_u$ almost everywhere, that is, $P=Q$. Let $P=Q$, and let $Z$ be a normalized embedding. \eqref{eq:extremal} with $t=0$ and with $t=\frac\pi2$ gives $\Re(a_1(P)-a_1(Z))\ge0$ and $\Re(a_1(P)-a_1(Z))\le0$. So the right side of \eqref{eq:extremal} is $0$ for $t=0$, $Z_u=P_u$ almost everywhere, and $Z=P$.
+
+(ii)$\Rightarrow$(v), with $Z=P$. Let $P=Q=x+ip$. Then $x=\Re P$ and $p=\Re(-iQ)$ both satisfy \eqref{eq:weak}, and $|\C\setminus P(\Omega)|=0$. Let $w\in\mathcal W$, and let $f$ be the function with $f(P)=w$; it is defined almost everywhere. First let $w$ be bounded. For real $\varphi\in C_c^\infty(\C)$ we have $w\varphi(P)\in\mathcal W_0$ and, by \eqref{eq:orth}, $\nabla x\cdot\nabla(\varphi(P))=\varphi_x(P)|P_u|^2$. So \eqref{eq:weak} and \eqref{eq:areaU} give
+\[
+\int_\C f\varphi_x\,dA=\iint_\Omega w\,\varphi_x(P)|P_u|^2du\,dv=-\iint_\Omega\varphi(P)\,\nabla x\cdot\nabla w\,du\,dv=-\int_\C\varphi f_1\,dA ,
+\]
+with $f_1(P)=\nabla x\cdot\nabla w/|P_u|^2$. In the same way the derivative of $f$ in the direction of the imaginary axis is the function $f_2$ with $f_2(P)=\nabla p\cdot\nabla w/|P_u|^2$. Since $\nabla x$ and $\nabla p$ are orthogonal and have the length $|P_u|$, $\int_{B(0,R)}(f_1^2+f_2^2)\,dA=\iint_{|P|<R}|\nabla w|^2du\,dv<\infty$. So $f\in W^{1,2}_{\mathrm{loc}}(\C)$. If $w$ is not bounded, we apply this to $\max(\min(w,K),-K)$. The gradients of the functions $f_K=\max(\min(f,K),-K)$ are bounded in $L^2(B(0,R))$, uniformly in $K$. There is a number $\lambda$ with $|f_K|\le|f|\le\lambda$ on more than half of $B(0,R)$, for all $K$. So by Poincar\'e's inequality the functions $f_K$ are bounded in $W^{1,2}(B(0,R))$, and $f\in W^{1,2}(B(0,R))$.
+
+(v)$\Rightarrow$(iii), with the same $Z$. Let $g$ be a holomorphic function on the comb, $g=f(Z)$ with a complex function $f\in W^{1,2}_{\mathrm{loc}}(\C)$. By Lemma~\ref{lem:compose}(a) $g_u=f_z(Z)Z_u+f_{\overline z}(Z)\overline{Z_u}$ and $g_v=if_z(Z)Z_u-if_{\overline z}(Z)\overline{Z_u}$. So $g_v=ig_u$ means $f_{\overline z}(Z)=0$ almost everywhere. Since $|\C\setminus Z(\Omega)|=0$, $f_{\overline z}=0$ almost everywhere in $\C$, and $f$ is entire.
+
+(iii)$\Rightarrow$(iv). Let $g=f(Z)$ be bounded, with an entire function $f$. $Z(\Omega)$ contains almost all of $\{|z|>R\}$ for some $R$. So $f$ is bounded there, and $f$ is constant.
+
+(iv)$\Rightarrow$(ii). $P-Q$ is a holomorphic function on the comb, bounded on $\{u<c\}$ for every $c$, and $P-Q=O(q)$ as $q\to0$. So it is bounded, hence constant, and the constant is $0$. \qed
+
+\emph{(d)} By Theorem~\ref{thm:C}(a) the solutions off their atoms whose comb is equivalent to $(H,\tau,J)$ are the measures $e_*(dv/2\pi)$ of the embeddings of $(H,\tau,J)$. This gives the first statement. Let $s>0$. The embeddings $P^t$, $0\le t<\pi$, are different. Suppose that the measure of $P^{t'}$ is the image of the measure of $P^t$ under $z\mapsto az+b$. This is the measure of $aP^t+b$. So by Theorem~\ref{thm:C}(a) the pairs of $(H,\tau,J)$ with $P^{t'}$ and with $aP^t+b$ are equivalent: there are $r\in\Sm$ and $k\in\R$ with
+\begin{equation}\label{eq:symmetry}
+H(v+r)=H(v)+k,\quad J(v+r,w+r)=J(v,w)+k,\quad P^{t'}(u+k,v+r)=aP^t(u,v)+b
+\end{equation}
+almost everywhere, and $\tau(v+r)=\tau(v)+r$ for almost every $v\notin A$. So $H$ and $H+k$ have the same distribution, and so have $J$ and $J+k$. Hence $k=0$, unless $H=-\infty$ and $J=-\infty$ almost everywhere; in this case $\Sm$ is one atom, $\frac1q$ is the only normalized embedding, and $s=0$. With $k=0$ the expansions at $q=0$ give $a=e^{ir/m}$ and $b=0$. So for given $t$ and $r$ \eqref{eq:symmetry} determines $P^{t'}$, and with it $t'$. So it is enough to show that the group $\mathcal R$ of all $r\in\Sm$ for which $H$, $J$ and $\tau$ are invariant under the rotation by $r$ is finite; then uncountably many of the measures are not related. $\mathcal R$ is a closed subgroup of $\Sm$. If it is infinite, it is $\Sm$. Then $A$ is $\Sm$ or empty, up to a null set. If $A=\Sm$, then small rotations map every atom $A_j$ to itself, since $|A_j\cap(A_j+r)|\to|A_j|$ as $r\to0$; so there is only one atom, and $s=0$. If $A$ is empty, $\tau$ commutes with all rotations. So $\tau(v)-v$ is constant almost everywhere, and by (C1) $\tau(v)=v+r_0$ with $2r_0=0$ and $r_0\ne0$, that is, $r_0=\pi m$, and this contradicts (C3). \qed
+
+\subsection{Supports that are not compact}\label{ss:Ue}
+If $J$ is not bounded, $\Sm$ is not a class of any level, and we have only sufficient conditions for uniqueness: Step~4 in Section~\ref{ss:gamma}, and Proposition~\ref{prop:Ue} below. Now let $(H,\tau,J)$ be any folded comb with (T0), and let $\mathcal W$ be defined as in Definition~\ref{def:W}. Let $\mathcal W_b$ be the set of all $w\in\mathcal W$ with $D(w)<\infty$ that vanish outside of $\Omega_C=\{(u,v)\in\Omega:v\in C,\ u<c\}$ for one level $c$ and one class $C$ of this level.
+
+\begin{proposition}\label{prop:Ue}
+Let $Z$ be an embedding of $(H,\tau,J)$ such that $|\C\setminus Z(\Omega)|=0$ and every $w\in\mathcal W_b$ is of the form $f(Z)$ with $f\in W^{1,2}(\C)$. Then every embedding of $(H,\tau,J)$ is of the form $aZ+b$.
+\end{proposition}
+
+\begin{proof}
+Let $Z'$ be an embedding and $R>0$.
+
+\emph{Step 1: there are a level $c$ and a class $C$ of the level $c$ such that $|Z(u,v)|<R$ implies $v\in C$ and $u<c$, for almost every $(u,v)\in\Omega$.} Let $U$ be the potential of the measure of $Z$. If we add a constant to $H$, $J$ and $u$, then $k_0=0$ in Proposition~\ref{prop:lines0}, that is, $U(Z(u,v))=u$ for almost every $v$ and all $u>H(v)$. Let $c$ be so large that $U<c$ on $B(0,R)$. This disc lies in one component $D$ of $\{U<c\}$. Let $|Z(u,v)|<R$. For almost every such $(u,v)$ we have $u=U(Z(u,v))<c$, and the part of the line of $v$ below the level $u$ lies in $\{U<c\}$ together with its end; so $e(v)\in D$. If $e(v)$ and $e(w)$ lie in $D$, then $J_U(e(v),e(w))<c$, because an upper semicontinuous function has a maximum on a curve in $D$ from $e(v)$ to $e(w)$. By Proposition~\ref{prop:lines} $J(v,w)=J_U(e(v),e(w))$. So these numbers $v$ lie in one class $C$ of the level $c$.
+
+\emph{Step 2: $Z'$ is an entire function of $Z$.} By Proposition~\ref{prop:lines0}(b) and (E3) $Z'$ is bounded and $Z'_u$ is square integrable on $\Omega_C$. Let $\varphi\in C_c^\infty(B(0,R))$ be real. The proof of Lemma~\ref{lem:compose}(a) shows that $\varphi(Z)\in\mathcal W$; (W3) follows from (E3), because $\varphi$ has compact support. So the real and the imaginary part of $Z'\varphi(Z)$ belong to $\mathcal W_b$, and $Z'\varphi(Z)=f(Z)$ with a complex function $f\in W^{1,2}(\C)$. Let $\Psi$ be the function with $\Psi(Z)=Z'$; it is defined almost everywhere in $\C$. We have $\Psi\varphi=f$ for every $\varphi$ as above, and $R$ is arbitrary. So $\Psi\in W^{1,2}_{\mathrm{loc}}(\C)$. As in the proof of (v)$\Rightarrow$(iii) in Theorem~\ref{thm:U}, $Z'_v=iZ'_u$ gives $\Psi_{\overline z}=0$ almost everywhere, and $\Psi$ is entire. It is not constant, because $Z'_u\ne0$ almost everywhere.
+
+\emph{Step 3: it is injective.} By \eqref{eq:areaU} for $Z$ and (E3) for $Z'$ we have $\int_\C\varphi(\Psi)|\Psi'|^2dA=\iint_\Omega\varphi(Z')|Z'_u|^2du\,dv\le\int_\C\varphi\,dA$ for all Borel functions $\varphi\ge0$. So $\Psi$ takes almost every value at most once. By the open mapping theorem it is injective, and $\Psi(z)=az+b$.
+\end{proof}
+
+\subsection{Existence without finite combs}\label{ss:Uexistence}
+In the proof of Theorem~\ref{thm:U}(a) an embedding of the comb was used only in Step~2, to find the conjugate function $p$ by integration in the plane. We now find $p$ on the comb itself.
+
+\begin{proposition}\label{prop:conjugate}
+Let $(H,\tau,J)$ be a folded comb with \textup{(T0)} and with $J\le B$, and let $x\in\mathcal W$ satisfy \eqref{eq:weak}. Then there is $p\in\mathcal W$ with $p_u=-x_v$ and $p_v=x_u$.
+\end{proposition}
+
+So Step~1 in Section~\ref{ss:Ua}, this proposition, and Steps~3 to~5 there give a second proof of Theorem~\ref{thm:B}(a) for combs with bounded $J$, in which no finite combs and no limits of conformal maps occur. We use Lemma~\ref{lem:tau} and, for $d_L(\cdot,s)$ with an arbitrary $s\in\Sm$, the proof of Lemma~\ref{lem:X}(a). They concern only the comb; no embedding occurs in their proofs.
+
+\begin{proof}
+\emph{Step 1: arcs and classes.} Let $C$ be a class of a level $u_0$, let $o\in\Sm$, and $l(v)=|[o,v]\cap C|\in\R/|C|\Z$. This is a Lipschitz map of $\Sm$ with the derivative $1_C$.
+
+(i) \emph{$l(\tau(v))=l(v)$ for almost every $v\notin C\cup A$.} Otherwise $\{v,\tau(v)\}$ separates $w_1$ and $w_2$ for a set of positive measure of pairs $(w_1,w_2)\in C\times C$. By (C4) $J(v,w_1)\le J(w_1,w_2)<u_0$, and $v\in C$.
+
+(ii) \emph{If $C'$ is a class of a level $u\ge u_0$ and $|C\cap C'|=0$, then $l$ is constant almost everywhere on $C'$.} Otherwise $\{v_1,v_2\}$ separates $w_1$ and $w_2$ for a set of positive measure of $(v_1,v_2,w_1,w_2)\in C'\times C'\times C\times C$. By (C5) $J(v_1,w_1)<u$, and $w_1\in C'$.
+
+(iii) \emph{Let $v_1$ and $v_2$ be points of density of $C$, and $G=[v_1,v_2]\setminus C$. Up to null sets $\tau$ maps $G\setminus A$ to itself.} The map $l$ takes the values $l(v_1)$ and $l(v_2)$ only at $v_1$ and $v_2$. So for $v\notin C$ the number $l(v)$ decides whether $v\in G$. By (C2) $C$ is invariant under $\tau$, and the claim follows from (i).
+
+(iv) \emph{Let $k$ be a Lipschitz function on $\Sm$ with $k(\tau(v))=k(v)$ for almost every $v\notin A$. Then $k'(\tau(v))=-k'(v)$ for almost every $v\notin A$.} This follows from Lemma~\ref{lem:tau}.
+
+\emph{Step 2: test functions.} Let $\eta\in C^1(\R)$ have compact support. The following functions belong to $\mathcal W_0$.
+\begin{enumerate}
+\item[(t1)] $w=\eta(u)$, and $w=\eta(u)1_C(v)$ if $C$ is a class of the level $u_0$ and $\supp\eta\subset(-\infty,u_0)$. Here $w_v=0$.
+\item[(t2)] $w=\eta(u)k(l(v))$, where $C$ and $l$ are as in Step~1, $\supp\eta\subset(u_0,\infty)$, and $k$ is a Lipschitz function on $\R/|C|\Z$. Here $w_v=\eta(u)k'(l(v))1_C(v)$.
+\item[(t3)] $w=\eta(u)k(v)$, where $k$ is as in (iv) and $k'=0$ almost everywhere on $A$. Here $w_v=\eta(u)k'(v)$.
+\end{enumerate}
+We have to check (W2) and (W4). For (t1): a class of a level $u<u_0$ is contained in $C$ or disjoint from $C$, and $C$ is invariant under $\tau$, up to null sets. For (t2): let $C'$ be a class of a level $u>u_0$. If $C\subset C'$, (W2) is clear; if $|C\cap C'|=0$, both sides are $0$ by (ii). If $\eta(H(v))\ne0$, then $H(v)>u_0$ and $v\notin C$; so (i) gives (W4). For (t3): let $C$ be a class of the level $u$, and let $v_1,v_2$ and $G$ be as in (iii). The integral of $k'$ over $G\setminus A$ is equal to its own negative by (iii) and (iv), and $k'=0$ on $A$. So $k(v_2)-k(v_1)$ is the integral of $k'$ over $[v_1,v_2]\cap C$. (W4) is clear.
+
+\emph{Step 3: no flux.} \emph{For almost every $u$ and every class $C$ of the level $u$ we have $\int_Cx_u(u,v)\,dv=0$.} Let $C_0$ be a class of a level $u_0$, or $C_0=\Sm$ and $u_0=\infty$. By \eqref{eq:weak} with (t1) the function $f(u)=\int_{C_0\cap\{H<u\}}x_u(u,v)\,dv$ is constant on $(-\infty,u_0)$. By (W3) $f^2$ is integrable on $(-\infty,c)$ for every real $c<u_0$; so $f=0$. We use this for all rational levels $u_0$ and all their classes. For almost every $u$ the set $\{J=u\}$ is a null set. So every class $C$ of the level $u$ is, up to a null set, the intersection of $\{H<u\}$ and of classes $C_n$ of rational levels that decrease to $u$. This gives the claim, since $x_u(u,\cdot)$ is integrable over $\{H<u\}$ for almost every $u$.
+
+\emph{Step 4: arcs of level curves.} \emph{For almost all $v_1,v_2\in\Sm$, almost every $s_1>J(v_1,v_2)$ and almost every $s_2>s_1$}
+\begin{equation}\label{eq:contour}
+\int_{[v_1,v_2]\cap C(s_2)}x_u(s_2,v)\,dv-\int_{[v_1,v_2]\cap C(s_1)}x_u(s_1,v)\,dv=\int_{s_1}^{s_2}\bigl(x_v(s,v_1)-x_v(s,v_2)\bigr)ds ,
+\end{equation}
+\emph{where $C(s)$ is the class of the level $s$ that contains $v_1$ and $v_2$.} Let $u_0$ be a rational number with $J(v_1,v_2)<u_0<s_1$, let $C$ be the class of the level $u_0$ that contains $v_1$ and $v_2$, let $o=v_1$ and $a=l(v_2)$. For $h=\frac1n$ with large $n$ let $k_h$ be the function on $\R/|C|\Z$ that is $0$ outside of $(0,a)$, $1$ on $(h,a-h)$, and linear between. By \eqref{eq:weak} with (t2) the function $f_h(s)=\int_{\{H<s\}}x_u(s,v)k_h(l(v))\,dv$ has on $(u_0,\infty)$ the derivative $\int_Cx_v(s,v)k_h'(l(v))\,dv$. So
+\[
+f_h(s_2)-f_h(s_1)=\int_CX(v)\,k_h'(l(v))\,dv,\qquad X(v)=\int_{s_1}^{s_2}x_v(s,v)\,ds,\quad X\in L^2(C).
+\]
+Let $h\to0$. By Lebesgue's theorem the right side tends to $X(v_1)-X(v_2)$ for almost all $v_1,v_2\in C$. For almost every $v$ the number $k_h(l(v))$ tends to $1$ if $v\in[v_1,v_2]$, and to $0$ if not. So $f_h(s)$ tends to the integral of $x_u(s,\cdot)$ over $[v_1,v_2]\cap\{H<s\}$. By (ii) every class of the level $s$ except $C(s)$ lies in $[v_1,v_2]$ or in the complement, up to a null set, and by Step~3 it contributes nothing. This proves \eqref{eq:contour}.
+
+\emph{Step 5: the function $p$.} On $\{u>B\}$ $x$ is harmonic, as in Step~1 of Section~\ref{ss:Ua}. So for $s_2>B$ both sides of \eqref{eq:contour} are continuous in $s_2$, and \eqref{eq:contour} holds for every $s_2>B$. We fix $c_0>B$ and $v_*\in\Sm$ and put for $(u,v)\in\Omega$
+\begin{equation}\label{eq:defp}
+p(u,v)=\int_{[v_*,v]}x_u(c_0,v')\,dv'+\int_u^{c_0}x_v(s,v)\,ds .
+\end{equation}
+By Step~3 for $C=\Sm$ the first term is a function on $\Sm$. We have $p_u=-x_v$, and this gives (W1). For almost every $u<c_0$ and every class $C$ of the level $u$, \eqref{eq:contour} with $s_1=u$ and $s_2=c_0$ gives $p(u,v_2)-p(u,v_1)=\int_{[v_1,v_2]\cap C}x_u(u,v)\,dv$ for almost all $v_1,v_2\in C$. For $u\ge c_0$ this holds because $x$ is harmonic for $u>B$. So (W2) holds with $p_v=x_u$, and (W3) follows.
+
+\emph{Step 6: \textup{(W4)}.} Let $L\in\N$. We consider the pairs $(v_0,u_2)$ with $v_0\notin A$ and $-L<H(v_0)<u_2$. By Fubini's theorem it is enough that every statement below holds for almost every such pair, and for all $h=\frac1n$ with $n\ge n(v_0)$. Let $v_1=\tau(v_0)$ and $I=[v_0,v_1]$. Let $Y(v)=\int_{H(v)}^{u_2}x_v(s,v)\,ds$ if $-L<H(v)<u_2$, and $Y(v)=0$ otherwise; so $Y\in L^2(\Sm)$. Let
+\[
+k_h(v)=\min\bigl(1,\tfrac1h\,d_L(v,v_0)\bigr)\quad(v\in I),\qquad k_h(v)=0\quad(v\notin I),
+\]
+with the function $d_L$ of Section~\ref{ss:constant}. By (C3) $d_L(v_1,v_0)=0$, and $\tau$ maps $I\setminus A$ to itself, up to a null set. The function $d_L(\cdot,v_0)$ is Lipschitz with the constant $1$ and invariant under $\tau$, and its derivative is $0$ almost everywhere on $\{H\le-L\}$. So $k_h$ is a Lipschitz function as in (t3). By \eqref{eq:weak} the function $f_h(u)=\int_{\{H<u\}}x_u(u,v)k_h(v)\,dv$ has the derivative $\int_{\{H<u\}}x_v(u,v)k_h'(v)\,dv$. This is $0$ for $u<-L$, and $f_h^2$ is integrable near $-\infty$. So $f_h=0$ on $(-\infty,-L)$, and
+\begin{equation}\label{eq:fh}
+f_h(u_2)=\int_\Sm Y(v)\,k_h'(v)\,dv .
+\end{equation}
+
+\emph{The right side of \eqref{eq:fh}.} By Lemma~\ref{lem:tau} $\tau(y)=v_1-(y-v_0)+o(|y-v_0|)$ for all $y$ in a set of density $1$ at $v_0$, and $H>-L$ on a set of density $1$ at $v_0$. For such $y\in(v_0,v_0+r)$ the pair $\{y,\tau(y)\}$ separates $v_0$ and $v_0+r$, if $r$ is small. So $d_L(v_0+r,v_0)=r-o(r)$ as $r\to0+$, and in the same way $d_L(v_1-r,v_0)=d_L(v_1-r,v_1)=r-o(r)$. For every small $r$ the pairs with $y\in(v_0,v_0+\frac r2)$ show that $d_L(\cdot,v_0)$ has a positive lower bound on $[v_0+r,v_1-r]$. Hence $k_h\to1$ in the interior of $I$, and $k_h'=0$ almost everywhere outside of two arcs of length $h+o(h)$ at the ends of $I$. On these arcs $|k_h'|\le\frac1h$, and the integral of $k_h'$ is $1$ over the first one and $-1$ over the second one. If $v_0$ and $v_1$ are Lebesgue points of $Y$, it follows that the right side of \eqref{eq:fh} tends to $Y(v_0)-Y(v_1)$.
+
+\emph{The left side of \eqref{eq:fh}} tends to the integral of $x_u(u_2,\cdot)$ over $I\cap\{H<u_2\}$. Let $C$ be the class of the level $u_2$ that contains $v_0$; by (C2) it contains $v_1$. By (C4) every other class of this level lies in $I$ or in the complement of $I$, up to a null set, and by Step~3 it contributes nothing. By (W2) $p(u_2,\cdot)$ agrees almost everywhere on $C$ with an absolutely continuous function on the circle that is $C$ with closed gaps. Since $\tau$ preserves length, for almost every $v_0$ they agree at $v_0$ and at $v_1$. So the limit of $f_h(u_2)$ is $\int_{I\cap C}x_u(u_2,v)\,dv=p(u_2,v_1)-p(u_2,v_0)$.
+
+\emph{Conclusion.} By \eqref{eq:defp} $p(u_2,v)=p^*(v)-Y(v)$ for $v=v_0$ and for $v=v_1$. So $p^*(v_1)=p^*(v_0)$, for almost every $v_0\notin A$ with $H(v_0)>-L$. Since $L$ is arbitrary, this is (W4).
+\end{proof}
+
+\subsection{What is not known}\label{ss:Uopen}
+In (1), (2), (4) and (5) let $J$ be bounded from above, that is, for solutions off their atoms, let the support be compact.
+\begin{enumerate}
+\item[(1)] \emph{When is $s=0$?} We do not know a simple condition on $H$, $\tau$ and $J$ that is equivalent to $s=0$. It is sufficient that the comb is finite (Proposition~\ref{prop:finite}), or that it belongs to a measure as in Corollary~\ref{cor:Ulength}. In Example~(7) of Section~\ref{ss:examples} let $\tau$ reflect the complementary intervals of a closed set of length $0$ at their centres. If the set has positive capacity, then $s>0$, because there are embeddings that are not related by maps $z\mapsto az+b$, see Example~(8). If its capacity is $0$, both cases occur: $s=0$ if the set is finite, and by Proposition~\ref{prop:capzero} there is a set of capacity $0$ with $s>0$.
+\item[(2)] \emph{All embeddings, if $s>0$.} We know the embeddings $P^t$ and, by Proposition~\ref{prop:disc}, the embeddings $\frac12(P+Q)+\frac\lambda2(P-Q)$ with $|\lambda|<1$. By the same proposition the numbers $a_1(Z)$ of all normalized embeddings form a closed disc of radius $\frac s2$. If the comb satisfies (T), the measures of any two embeddings are related by a map as in Theorem~\ref{thm:C}(c). We do not have a description of the set of all embeddings.
+\item[(3)] \emph{Supports that are not compact.} If $J$ is not bounded, Step~4 in Section~\ref{ss:gamma} and Proposition~\ref{prop:Ue} give sufficient conditions for uniqueness. We do not know a condition that is necessary and sufficient, and we have no canonical embeddings.
+\item[(4)] \emph{Atoms.} Let the comb satisfy (T). If $s=0$, it belongs to a solution if and only if $P$ is balanced; so the comb decides whether there is a solution. If $s>0$, we do not know how to decide whether one of its embeddings is balanced.
+\item[(5)] \emph{Typical solutions.} We do not know whether $s=0$ for the comb of a typical solution without atoms and with support in a given disc, in the sense of Baire \cite[Theorem~1.2]{Glue}.
+\end{enumerate}
+
+\subsection{Credits, and a remark}\label{ss:Uremarks}
+\emph{Credits.} If the pieces of the comb form a Riemann surface, as in \cite[Theorem~1.5]{Glue}, this surface is conformally equivalent to a plane domain, with the pole at $q=0$. In this case Theorem~\ref{thm:U}(a)--(c) is classical. The way from a minimum problem for the real part over the conjugate function to a conformal map onto a slit domain, as in Section~\ref{ss:Ua}, is due to Hilbert \cite{Hil}, and Courant \cite{Cou} carried it out for all surfaces of this kind. $P$ and $Q$ are the horizontal and the vertical slit map, see also Koebe, Gr\"otzsch and de Possel, $s$ is the span of Schiffer \cite{Sch}, and the equivalence of (i), (ii) and (iv) is due to Ahlfors and Beurling \cite[Theorem~6]{AB}. Statement (v) corresponds to the removability for Sobolev functions, see Vodop$'$yanov and Gol$'$dshtein \cite{VG}. Here the comb is only measurable, and in general there is no Riemann surface. For foldings of a circle with one level see also Lin and Rohde \cite{LR} and Ivrii, Lin, Rohde and Sygal \cite{ILRS}. Short searches found no version of Theorem~\ref{thm:U}, and no construction of an embedding by Dirichlet's principle, for combs that are only measurable.
+
+\emph{Omitted area.} \emph{For every normalized embedding $Z$ of a comb as in Theorem~\ref{thm:U} we have $|\C\setminus Z(\Omega)|\le\frac{\pi s}2$.} For plane domains this bound is classical, see \cite{Sch} and \cite[Section~3]{AB}. Let $\|\cdot\|$ be the norm of $L^2(\Omega)$. The sum of \eqref{eq:extremal} for $t=0$ and for $t=\frac\pi2$ is $2\pi s=\|Z_u-P_u\|^2+\|Z_u-Q_u\|^2+2|\C\setminus Z(\Omega)|$, and the first two terms are together at least $\frac12\|P_u-Q_u\|^2=\pi s$. By Proposition~\ref{prop:disc} equality holds for $Z=\frac12(P+Q)$.
+
+\subsection{More embeddings, and sets of capacity zero}\label{ss:Umore}
+\begin{proposition}\label{prop:disc}
+Let $(H,\tau,J)$ be a folded comb as in Theorem~\ref{thm:U}. Let $S=\frac12(P+Q)$, $T=\frac12(P-Q)$ and $\alpha=\frac12(a_1(P)+a_1(Q))$.
+\begin{enumerate}
+\item[(a)] We have $a_1(P)-a_1(Q)=s$, and every normalized embedding $Z$ satisfies $|a_1(Z)-\alpha|\le\frac s2$, with equality only for the embeddings $P^t$.
+\item[(b)] For every $\lambda\in\C$ with $|\lambda|\le1$ the function $Z_\lambda=S+\lambda T$ is a normalized embedding, with $a_1(Z_\lambda)=\alpha+\frac{\lambda s}2$ and $|\C\setminus Z_\lambda(\Omega)|=\frac{\pi s}2(1-|\lambda|^2)$.
+\end{enumerate}
+\end{proposition}
+
+For $|\lambda|=1$ these are the embeddings $P^t$. So the numbers $a_1(Z)$ of all normalized embeddings form a closed disc of radius $\frac s2$, the bound for the omitted area in Section~\ref{ss:Uremarks} is attained by $\frac12(P+Q)$, and $s=0$ if and only if no embedding omits a set of positive area. For plane domains it is classical that $\frac12(P+Q)$ is univalent and omits the largest area \cite[Section~3]{AB}.
+
+\begin{proof}
+(a) Let $\delta=a_1(P)-a_1(Q)$. By Theorem~\ref{thm:U}(a) $a_1(P^t)=\alpha+\frac12e^{2it}\delta$. So \eqref{eq:extremal} with $Z=P^{t'}$ gives $\Re((1-e^{i\psi})\delta)\ge0$ for all $\psi\in\R$. With $\psi\to0$ from both sides we get $\Im\delta=0$, so $\delta=s$. Now \eqref{eq:extremal} says that $\Re\bigl(e^{-2it}(a_1(Z)-\alpha)\bigr)\le\frac s2$ for all $t$. This is the inequality. In the case of equality $a_1(Z)=a_1(P^t)$ for some $t$, so the right side of \eqref{eq:extremal} is $0$, and $Z=P^t$.
+
+(b) For $c\in\R$ and a function $k$ on $\Omega$ let $\langle k\rangle_c=\frac1{2\pi m}\int_\Sm k(\max(c,H(v)),v)\,dv$; if $H(v)\ge c$, we take the limit of $k(u,v)$ for $u\to H(v)$ as the value.
+
+\emph{Step 1. Let $Z$ be a normalized embedding, and let $g$ be a holomorphic function on the comb with $qg\to1$ as $q\to0$. For almost every $\zeta'\in\Omega$}
+\begin{equation}\label{eq:quotient}
+\Bigl\langle\frac{g-g(\zeta')}{Z-Z(\zeta')}\Bigr\rangle_c=1 .
+\end{equation}
+Let $\varphi\in C_c^\infty(\C)$ and $\Phi(z)=\int\frac{\varphi(w)}{z-w}\,dA(w)$. So $\Phi_{\overline z}=\pi\varphi$. Let $k=g\,\Phi(Z)$. By Lemma~\ref{lem:compose}(a) and since $g_v=ig_u$, we have $k_u=-ik_v+2\pi g\,\varphi(Z)\,\overline{Z_u}$, and by (W2) the integral of $k_v(u,\cdot)$ over $\{H<u\}$ is $0$ for almost every $u$. So $u\mapsto\langle k\rangle_u$ is locally absolutely continuous with the derivative $\frac1m\int_{\{H<u\}}g\,\varphi(Z)\,\overline{Z_u}\,dv$. For $u\to\infty$ we have $\langle k\rangle_u\to\int\varphi\,dA$, because $q\,g\to1$ and $q\,Z\to1$. With \eqref{eq:areaU} we get
+\[
+\int_\C\varphi\,dA-\langle g\,\Phi(Z)\rangle_c=\frac1m\iint_{\Omega,\,u>c}\frac g{Z_u}\,\varphi(Z)\,|Z_u|^2du\,dv=\frac1m\int_{Z(\{u>c\})}\varphi(w)\,\frac g{Z_u}\bigl(Z^{-1}(w)\bigr)\,dA(w).
+\]
+Since $g$ is bounded for $u\le\max(c,B)$, Fubini's theorem applies to $\langle g\,\Phi(Z)\rangle_c$. As $\varphi$ is arbitrary, we get for almost every $\zeta'=(u',v')$, with absolute convergence,
+\[
+\Bigl\langle\frac g{Z-Z(\zeta')}\Bigr\rangle_c=1-\frac{\eps\,g(\zeta')}{m\,Z_u(\zeta')},\qquad\eps=1\text{ if }u'>c,\quad\eps=0\text{ if }u'<c .
+\]
+The same computation with $1$ in place of $g$, for which the limit is $0$, gives $\langle(Z-Z(\zeta'))^{-1}\rangle_c=-\eps/(m\,Z_u(\zeta'))$. This proves \eqref{eq:quotient}.
+
+\emph{Step 2: $|T(\zeta)-T(\zeta')|\le|S(\zeta)-S(\zeta')|$ for almost all pairs $(\zeta,\zeta')\in\Omega\times\Omega$.} For fixed $\zeta'$ let $r=\frac{T-T(\zeta')}{S-S(\zeta')}$, with $r=\infty$ if only the denominator is $0$. We use \eqref{eq:quotient} for $Z=P^t=S+\lambda T$, $\lambda=e^{2it}$, and $g=S$. For almost every $\zeta'$ we get $\bigl\langle\frac1{1+\lambda r}\bigr\rangle_c=1$ for almost every $\lambda$ with $|\lambda|=1$; both differences are $0$ only on a null set, because $\langle|P^t-P^t(\zeta')|^{-1}\rangle_c$ is finite. Since
+\[
+\Re\frac1{1+\lambda r}=\frac12+\frac12\cdot\frac{1-|r|^2}{|1+\lambda r|^2},\qquad\text{we have}\qquad\Bigl\langle\frac{1-|r|^2}{|1+\lambda r|^2}\Bigr\rangle_c=1 .
+\]
+If $|r|\ne1$, the mean of $\bigl|1-|r|^2\bigr|\,|1+\lambda r|^{-2}$ over the circle $|\lambda|=1$ is $1$ (Poisson's kernel). So the mean over $\lambda$ of the last equation is $\langle1_{\{|r|<1\}}\rangle_c-\langle1_{\{|r|>1\}}\rangle_c=1$. Hence $|r|<1$ at the point $(\max(c,H(v)),v)$ for almost every $v$. As $c$ is arbitrary, the claim follows from Fubini's theorem.
+
+\emph{Step 3: $Z_\lambda$ is an embedding.} For $|\lambda|=1$ this is Theorem~\ref{thm:U}(a). Let $|\lambda|<1$. Almost every point of $\Omega$ is a point of approximate continuity of $S$ and $T$. So there is a null set $\mathcal N$ such that the inequality in Step~2 holds for all $\zeta,\zeta'\in\Omega\setminus\mathcal N$, and such that $P$ is injective on $\Omega\setminus\mathcal N$. If $\zeta,\zeta'\notin\mathcal N$ and $Z_\lambda(\zeta)=Z_\lambda(\zeta')$, then $|S(\zeta)-S(\zeta')|=|\lambda|\,|T(\zeta)-T(\zeta')|\le|\lambda|\,|S(\zeta)-S(\zeta')|$. So $S$ and $T$, and with them $P$, have the same values at $\zeta$ and $\zeta'$, and $\zeta=\zeta'$. So $Z_\lambda$ is injective outside of $\mathcal N$. (E1), (E2) and (E4) are linear conditions. By (E1), (E2) and (Q1) the area formula holds for $Z_\lambda$, as in the proof of Lemma~\ref{lem:injective}; since $Z_\lambda$ is injective outside of a null set, this gives (E3). (E5) follows from $Z_\lambda=\frac1q+O(q)$.
+
+\emph{Step 4: the area.} We have $Z_\lambda-P=-(1-\lambda)T$ and $\iint_\Omega|T_u|^2du\,dv=\frac{\pi s}2$. So \eqref{eq:extremal} with $t=0$ gives $\pi s\,\Re(1-\lambda)=\frac{\pi s}2|1-\lambda|^2+|\C\setminus Z_\lambda(\Omega)|$. This is the formula in (b).
+\end{proof}
+
+\begin{proposition}\label{prop:capzero}
+There is a closed set $K\subset\Sm$ of length $0$ and of capacity $0$ such that $s>0$ for the comb in Example~\textup{(7)} of Section~\ref{ss:examples} in which $\tau$ reflects every component of $\Sm\setminus K$ at its centre.
+\end{proposition}
+
+\begin{proof}
+Let $m=1$ and $H=J=0$. The capacity of $K$ is that of $\{e^{iv}:v\in K\}$.
+
+\emph{The surface.} Let $X$ be glued from $\{u>0\}$, from the components of $\Sm\setminus K$ on the level $u=0$, on which $v$ and $\tau(v)$ are identified, and from the point $q=0$. As in Section~\ref{ss:atomexample} $X$ is a simply connected Riemann surface, and it is not compact. If $X$ has a Green function, there are conformal maps of $X$ onto the complements of a disc and of a segment in the sphere that take the point $q=0$ to $\infty$. They are embeddings of the comb, and they are not related by a map $z\mapsto az+b$; so $s>0$ by Theorem~\ref{thm:U}(c). So it is enough to find a constant $c_0>0$ with $D(\varphi)\ge c_0$ for all Lipschitz functions $\varphi$ with compact support in $X$ that are $1$ for $u\ge1$.
+
+\emph{The set.} Let $N_j=4^{j+2}$ and $h_0=1$. A \emph{block} of the order $j$ is a closed interval of length $h_j$ with $N_j$ disjoint \emph{pieces} in it. The first piece lies at the left end, the last one at the right end, and all gaps between neighbours have the same length $\ell_j$. The pieces with the numbers $\frac14N_j$ and $\frac34N_j+1$ are blocks of the order $j+1$, of length $h_{j+1}=\frac12e^{-\pi N_j}\ell_j$; all other pieces are points. We begin with one block of the order $0$. The $2^i$ blocks of the order $i$ form together with the points that are pieces of blocks of lower order a closed set $K_i$. Let $K=\bigcap_iK_i$. Since $2^ih_i\to0$, $|K|=0$.
+
+\emph{The capacity.} All points of $K$ except for countably many lie in blocks of every order. Let $\mu$ be a probability measure on the set of these points. We have $|e^{ix}-e^{iy}|\le|x-y|\le1$ on the block of the order $0$, $h_j\le e^{-\pi N_{j-1}}$, and $\sum_B\mu(B)^2\ge2^{-j}$, where $B$ runs through the blocks of the order $j\ge1$. So
+\[
+\iint\log\frac1{|e^{ix}-e^{iy}|}\,d\mu(x)\,d\mu(y)\ge\sum_B\mu(B)^2\log\frac1{h_j}\ge2^{-j}\pi N_{j-1}=2^{j+2}\pi
+\]
+for every $j\ge1$. So the energy of $\mu$ is infinite, and $K$ has the capacity $0$.
+
+\emph{Coordinates.} Let $\kappa$ be a piece of a block $B$ of the order $j$, and let $\varrho$ be the distance from $\kappa$ in the half-plane. For $\varrho<\frac12\ell_j$ let $d=\log\frac{\ell_j}{2\varrho}$, and let $\theta\in(0,\pi)$ be the angle at $\kappa$. If $\kappa$ is a point, $d$ and $\theta$ are conformal coordinates of the half-disc $\{\varrho<\frac12\ell_j\}$. If $\kappa$ is a block, the set $\{h_{j+1}<\varrho<\frac12\ell_j\}$ is mapped onto the rectangle $0<d<\pi N_j$, $0<\theta<\pi$, with a suitable angle $\theta$, by a map that changes Dirichlet integrals at most by an absolute factor, because $\varrho$ is larger than the length of $\kappa$. The gaps are folded at their centres. So the side $\theta=0$ of a piece is glued to the side $\theta=\pi$ of the next piece, with the same $d$, and the columns of width $\pi$ over the pieces of $B$ form one half-strip $\{d>0\}$ of width $\pi N_j$; only the columns of the two blocks end at $d=\pi N_j$. So the folds connect the columns; this is why the capacity of $K$ does not decide.
+
+\emph{The estimate.} Let $\varphi$ be as above. For a block $B$ of the order $j$ let $M_B$ be the mean of $\varphi$ over the segment $\{u=h_j,\ v\in B\}$, and let $D_B$ be the Dirichlet integral of $\varphi$ over the set of the points at a distance less than $h_j$ from $B$ and more than $h_{j+1}$ from the two blocks of the order $j+1$ in $B$. These sets are disjoint for different $B$. We show that
+\begin{equation}\label{eq:blocks}
+|M_B-M_{B'}|^2\le C(1+\log N_j)D_B
+\end{equation}
+for the two blocks $B'\subset B$ of the order $j+1$, with an absolute constant $C$. Let $e$ be the middle of the end of the column of $B'$. We go to $B'$ in five steps. (1) We go down from $\{u=h_j,\ v\in B\}$ to the side $d=0$ of the half-strip on vertical segments. They have a length of at most $h_j=|B|$; so the mean changes by at most $D_B^{1/2}$. (2) On the side $d=0$ the measure $dv$ has a density with respect to length. Between the centre lines of any two neighbouring columns we replace it by a constant, without changing the mass. (3) From the side $d=0$ we go to the half-circle of radius $\frac18\pi N_j$ about $e$ in $\{d<\pi N_j\}$. It lies in the rectangle $0<d<\pi N_j$ between the centre lines of the first and of the last column, and the quotient of the sides of this rectangle lies between $\frac12$ and $2$. (4) We go to the half-circle of radius $\frac\pi2$ about $e$. (5) From there we go to the segment $\{u=h_{j+1},\ v\in B'\}$, which is a part of the end of the column of $B'$ and has a length comparable to it. In (2), (3) and (5) the means change by at most $CD_B^{1/2}$, by the trace inequality in squares of side $\pi$, in the rectangle and in the half-disc of radius $\frac\pi2$; in (2) we use the inequality of Cauchy and Schwarz for the sum over the squares, whose masses are at most $2/N_j$. In (4) the mean $M(\varrho)$ over the half-circle of radius $\varrho$ satisfies $|M(\varrho_2)-M(\varrho_1)|^2\le\frac1\pi\log\frac{\varrho_2}{\varrho_1}\,D_B$. This proves \eqref{eq:blocks}.
+
+\emph{The sum.} Let $a_j$ be the mean of the $2^j$ numbers $M_B$ for the blocks of the order $j$. By \eqref{eq:blocks} and the inequality of Cauchy and Schwarz $|a_j-a_{j+1}|^2\le C(1+\log N_j)2^{-j}\sum_BD_B$. The sum of all $D_B$ is at most $D(\varphi)$. So $|a_0-a_i|^2\le C\,D(\varphi)\sum_j(1+\log N_j)2^{-j}\le C'D(\varphi)$ for all $i$. We have $a_0=1$, because $\varphi=1$ for $u\ge1=h_0$, and $a_i=0$ for large $i$, because $\varphi=0$ near $K$. So $D(\varphi)\ge1/C'$.
+\end{proof}
+
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
@@ -1430,6 +1759,7 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem[AB]{AB} L.~Ahlfors and A.~Beurling, \emph{Conformal invariants and function-theoretic null-sets}, Acta Math. \textbf{83} (1950), 101--129.
 \bibitem[Arc]{Arc} Curated by Paata Ivanisvili, \emph{Positive measures on finite unions of arcs with vanishing Cauchy transform}, companion preprint, version~2.1, 2026.
 \bibitem[BC]{BC} M.~Brelot and G.~Choquet, \emph{Espaces et lignes de Green}, Ann. Inst. Fourier (Grenoble) \textbf{3} (1951), 199--263.
+\bibitem[Cou]{Cou} R.~Courant, \emph{\"Uber die Anwendung des Dirichletschen Prinzipes auf die Probleme der konformen Abbildung}, Math. Ann. \textbf{71} (1911), 145--183.
 \bibitem[EY]{EY} A.~Eremenko and P.~Yuditskii, \emph{Comb functions}, in: Recent Advances in Orthogonal Polynomials, Special Functions, and Their Applications, Contemp. Math. \textbf{578}, Amer. Math. Soc., 2012, 99--118; arXiv:1109.1464.
 \bibitem[Fal]{Fal} K.~J.~Falconer, \emph{The Geometry of Fractal Sets}, Cambridge Tracts in Mathematics \textbf{85}, Cambridge University Press, Cambridge, 1985.
 \bibitem[Fe]{Fe} H.~Federer, \emph{Geometric Measure Theory}, Grundlehren der mathematischen Wissenschaften \textbf{153}, Springer, New York, 1969.
@@ -1438,7 +1768,9 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem[GR]{GR} A.~A.~Gonchar and E.~A.~Rakhmanov, \emph{Equilibrium distributions and degree of rational approximation of analytic functions}, Math. USSR-Sb. \textbf{62} (1989), no.~2, 305--348.
 \bibitem[Hae]{Hae} H.~R.~Haegi, \emph{Extremalprobleme und Ungleichungen konformer Gebietsgr\"o\ss en}, Compositio Math. \textbf{8} (1951), 81--111.
 \bibitem[He]{He} J.~Hersch, \emph{Quatre propri\'et\'es isop\'erim\'etriques de membranes sph\'eriques homog\`enes}, C. R. Acad. Sci. Paris S\'er. A--B \textbf{270} (1970), A1645--A1648.
+\bibitem[Hil]{Hil} D.~Hilbert, \emph{Zur Theorie der konformen Abbildung}, Nachr. Ges. Wiss. G\"ottingen, Math.-Phys. Kl. (1909), 314--323.
 \bibitem[H\"o]{Ho} L.~H\"ormander, \emph{The Analysis of Linear Partial Differential Operators~I}, 2nd ed., Grundlehren der mathematischen Wissenschaften \textbf{256}, Springer, Berlin, 1990.
+\bibitem[ILRS]{ILRS} O.~Ivrii, P.~Lin, S.~Rohde and E.~Sygal, \emph{Shapes of infinite conformally balanced trees}, preprint, arXiv:2310.20627, 2023.
 \bibitem[JN]{JN} B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators~I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
 \bibitem[JS]{JS} P.~W.~Jones and S.~K.~Smirnov, \emph{Removability theorems for Sobolev functions and quasiconformal maps}, Ark. Mat. \textbf{38} (2000), no.~2, 263--279.
 \bibitem[L]{L} Curated by Paata Ivanisvili, \emph{A geometric criterion for positive measures with vanishing Cauchy transform}, companion preprint, version~2, 2026.
@@ -1449,9 +1781,11 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem[NSV]{NSV} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom. Funct. Anal. \textbf{17} (2007), no.~3, 887--935.
 \bibitem[Ran]{Ran} T.~Ransford, \emph{Potential Theory in the Complex Plane}, London Mathematical Society Student Texts \textbf{28}, Cambridge University Press, Cambridge, 1995.
 \bibitem[S]{S} Curated by Paata Ivanisvili, \emph{The structure of complex measures with vanishing principal-value Cauchy transform}, companion preprint, version~2, 2026.
+\bibitem[Sch]{Sch} M.~Schiffer, \emph{The span of multiply connected domains}, Duke Math. J. \textbf{10} (1943), no.~2, 209--216.
 \bibitem[Smi]{Smi} S.~K.~Smirnov, \emph{Decomposition of solenoidal vector charges into elementary solenoids, and the structure of normal one-dimensional flows}, Algebra i Analiz \textbf{5} (1993), no.~4, 206--238 (in Russian).
 \bibitem[Sta]{Sta} H.~Stahl, \emph{The structure of extremal domains associated with an analytic function}, Complex Variables Theory Appl. \textbf{4} (1985), no.~4, 339--354.
 \bibitem[To]{To} X.~Tolsa, \emph{Growth estimates for Cauchy integrals of measures and rectifiability}, Geom. Funct. Anal. \textbf{17} (2007), no.~2, 605--643.
+\bibitem[VG]{VG} S.~K.~Vodop$'$yanov and V.~M.~Gol$'$dshtein, \emph{Criteria for the removability of sets in spaces of $L^1_p$ quasiconformal and quasi-isometric mappings}, Siberian Math. J. \textbf{18} (1977), no.~1, 35--50.
 \bibitem[Z]{Z} Curated by Paata Ivanisvili, \emph{Measures in the plane with vanishing principal-value Cauchy transform}, companion preprint, 2026.
 \end{thebibliography}
 

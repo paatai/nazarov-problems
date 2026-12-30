@@ -4,6 +4,7 @@ Curated by Paata Ivanisvili
 
 - Version 1, 30 December 2026, 05:33 PT: first complete version, written directly for all finite positive measures. No earlier version was published. Changes against the target texts: one compactness lemma for both existence proofs; the rules (C1) to (C6) for the lines of a measure are proved once, for arbitrary measures, and this gives the criterion (Theorem 1.7) and a part of Theorem 1.4.
 - Version 1.1, 30 December 2026, 06:49 PT: the fixes of two independent paper audits (`AUDIT_paper_1.md` = P1, `AUDIT_paper_2.md` = P2; both ACCEPT WITH FIXES, no fatal and no major issue). 25 replacements. No statement changed except for the clause on the zeros of l in Proposition 12.1 and the letter in (3.3); no number of a section, statement or equation changed.
+- Version 1.2, 30 December 2026, 08:31 PT: new Section 13 (Theorem U: canonical embeddings, and when there is only one), five short passages of the abstract and of Section 1, five references. No number of the older text changed. The draft of 07:39 PT had two independent paper audits (`AUDIT_paper_U_1.md` = U1, `AUDIT_paper_U_2.md` = U2; both ACCEPT WITH FIXES, no fatal and no major issue). After them 15 replacements in the draft, among them the new Section 13.9 with two propositions of U2 (read by U1, `READER_merge.md`). No number of the draft changed.
 
 ## The replacements of version 1.1, exact texts
 
@@ -82,3 +83,69 @@ Curated by Paata Ivanisvili
 25. **references, [Glue]** (P1 c10b)
    - old: `gluing data, hidden continua and typical solutions}, companion preprint, 2026.`
    - new: `gluing data, hidden continua and typical solutions}, companion preprint, version~1.1, 2026.`
+
+## The changes of version 1.2, exact texts (draft of 07:39 PT against version 1.1; corrections after the audits: last section)
+
+1. **Abstract** (one sentence added after an unchanged one)
+   - old: `In general it does not.`
+   - new: `In general it does not. For compact support two linear minimum problems on the comb decide whether it has only one embedding up to similarities.`
+2. **Section 1.8, first paragraph** (one sentence taken out; it stands, with its reference, in the new paragraph)
+   - old: `If one measure with a given comb lies on a closed connected set of locally finite length, the embedding is unique up to maps $z\mapsto az+b$. In general there can be infinitely many; for combs that are glued along locally finitely many arcs the uniqueness is a question of removable sets \cite[Theorem~1.5]{Glue}.`
+   - new: `In general there can be infinitely many; for combs that are glued along locally finitely many arcs the uniqueness is a question of removable sets \cite[Theorem~1.5]{Glue}.`
+3. **Section 1.8, end** (new paragraph)
+   - old: `(nothing)`
+   - new: `\emph{How many embeddings?} If one measure with a given comb lies on a closed connected set of locally finite length, the embedding is unique up to maps $z\mapsto az+b$, by Step~4 in Section~\ref{ss:gamma}. For combs of solutions with compact support Section~\ref{s:canonical} gives an exact answer. Two linear minimum problems on the comb, in which no measure occurs, give two canonical embeddings $P$ and $Q$. The embedding is unique if and only if $P=Q$, and if $P\ne Q$, there are uncountably many solutions off their atoms with this comb, no two of which are images of each other under maps $z\mapsto az+b$ (Theorem~\ref{thm:U}). If the support is not compact, we have only a sufficient condition (Proposition~\ref{prop:Ue}). We do not describe all embeddings of a comb with $P\ne Q$.`
+4. **Section 1.9, last sentence** (one theorem added to the list)
+   - old: `We know of no earlier statement of Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:C} and~\ref{thm:D}; our searches were short.`
+   - new: `We know of no earlier statement of Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:C}, \ref{thm:D} and~\ref{thm:U}; our searches were short.`
+5. **Section 1.10, plan** (one sentence added after an unchanged one)
+   - old: `Theorem~\ref{thm:C}, Proposition~\ref{prop:size} and Corollary~\ref{cor:compact} are proved in Section~\ref{s:samecomb}, Corollary~\ref{cor:line} in Section~\ref{s:line}, and Proposition~\ref{prop:balance} in Section~\ref{s:balance}.`
+   - new: `the same sentence, and then: Section~\ref{s:canonical} constructs canonical embeddings by linear minimum problems and decides when a comb with bounded $J$ has only one embedding up to maps $z\mapsto az+b$; it also has a second proof that such a comb has an embedding.`
+6. **Section 13**, new, pages 39 to 46: between the end of Section 12 and the Acknowledgments.
+7. **References**, three new entries: [ILRS], [Sch], [VG].
+
+## The replacements in the draft of version 1.2 after the two audits, exact texts
+
+1. **1.8** (U1 c2 = U2 issue 4)
+   - old: `The embedding is unique if and only if $P=Q$, and if $P\ne Q$,`
+   - new: `The embedding is unique up to maps $z\mapsto az+b$ if and only if $P=Q$, and if $P\ne Q$,`
+2. **1.8** (U2 issue 2)
+   - old: `If the support is not compact, we have only a sufficient condition (Proposition~\ref{prop:Ue}).`
+   - new: `If the support is not compact, we have only sufficient conditions, the one at the beginning of this paragraph and Proposition~\ref{prop:Ue}.`
+3. **13, first paragraph** (U1 c1 = U2 issue 3)
+   - old: `we show that every folded comb whose function $J$ is bounded from above has embeddings that are given by linear minimum problems on the comb, and that these problems decide whether the comb has other embeddings.`
+   - new: `we show that every folded comb with (T0) whose function $J$ is bounded from above has embeddings that are given by linear minimum problems on the comb, and that these problems decide whether there is only one embedding up to maps $z\mapsto az+b$.`
+4. **13.1** (U2 issue 5)
+   - old: `For every embedding $Z$ exactly one of the maps $aZ+b$ is normalized.`
+   - new: `For every embedding $Z$ exactly one of the maps $aZ+b$ is normalized. The set $Z(\Omega)$ is defined up to a null set, see the beginning of Section~\ref{ss:Uprep}.`
+5. **13.5** (U1 m1 = U2 issue 1)
+   - old: `If $J$ is not bounded, there is no level with only one class, and we have only a sufficient condition for uniqueness.`
+   - new: `If $J$ is not bounded, $\Sm$ is not a class of any level, and we have only sufficient conditions for uniqueness: Step~4 in Section~\ref{ss:gamma}, and Proposition~\ref{prop:Ue} below.`
+6. **proof of Proposition 13.6, Step 2** (U2 3.1)
+   - old: `The proof of Lemma~\ref{lem:compose}(a) shows that $\varphi(Z)\in\mathcal W$.`
+   - new: `The proof of Lemma~\ref{lem:compose}(a) shows that $\varphi(Z)\in\mathcal W$; (W3) follows from (E3), because $\varphi$ has compact support.`
+7. **13.7(1)** (U2 3.4)
+   - old: `If its capacity is $0$, we do not know whether $s=0$.`
+   - new: `If its capacity is $0$, both cases occur: $s=0$ if the set is finite, and by Proposition~\ref{prop:capzero} there is a set of capacity $0$ with $s>0$.`
+8. **13.7(2)** (U1 o2 = U2 3.2, and U2 3.3)
+   - old: `We know the embeddings $P^t$. By \eqref{eq:extremal} every normalized embedding $Z$ satisfies $\Re a_1(Q)\le\Re a_1(Z)\le\Re a_1(P)$.`
+   - new: `We know the embeddings $P^t$ and, by Proposition~\ref{prop:disc}, the embeddings $\frac12(P+Q)+\frac\lambda2(P-Q)$ with $|\lambda|<1$. By the same proposition the numbers $a_1(Z)$ of all normalized embeddings form a closed disc of radius $\frac s2$.`
+9. **13.8, credits** (U1 m2)
+   - old: `$P$ and $Q$ are the horizontal and the vertical slit map of Koebe, Gr\"otzsch and de Possel, $s$ is the span`
+   - new: `The way from a minimum problem for the real part over the conjugate function to a conformal map onto a slit domain, as in Section~\ref{ss:Ua}, is due to Hilbert \cite{Hil}, and Courant \cite{Cou} carried it out for all surfaces of this kind. $P$ and $Q$ are the horizontal and the vertical slit map, see also Koebe, Gr\"otzsch and de Possel, $s$ is the span`
+10. **13.8, credits** (U1 m2)
+   - old: `Short searches found no version of Theorem~\ref{thm:U} for measurable combs, and no construction of the embedding of a folded circle directly from Dirichlet's principle.`
+   - new: `Short searches found no version of Theorem~\ref{thm:U}, and no construction of an embedding by Dirichlet's principle, for combs that are only measurable.`
+11. **13.8, omitted area** (U2 3.3)
+   - old: `For plane domains this bound is classical, see \cite{Sch}.`
+   - new: `For plane domains this bound is classical, see \cite{Sch} and \cite[Section~3]{AB}.`
+12. **13.8, omitted area** (U2 3.3)
+   - old: `and the first two terms are together at least $\frac12\|P_u-Q_u\|^2=\pi s$.`
+   - new: `and the first two terms are together at least $\frac12\|P_u-Q_u\|^2=\pi s$. By Proposition~\ref{prop:disc} equality holds for $Z=\frac12(P+Q)$.`
+13. **13.9, new** (U2 3.3, 3.4): new text before the Acknowledgments, see `main.tex`, Section 13.9 (Propositions 13.8 and 13.9).
+14. **references** (U1 m2)
+   - old: `\bibitem[EY]{EY}`
+   - new: `\bibitem[Cou]{Cou} R.~Courant, \emph{\"Uber die Anwendung des Dirichletschen Prinzipes auf die Probleme der konformen Abbildung}, Math. Ann. \textbf{71} (1911), 145--183. / \bibitem[EY]{EY}`
+15. **references** (U1 m2)
+   - old: `\bibitem[H\"o]{Ho}`
+   - new: `\bibitem[Hil]{Hil} D.~Hilbert, \emph{Zur Theorie der konformen Abbildung}, Nachr. Ges. Wiss. G\"ottingen, Math.-Phys. Kl. (1909), 314--323. / \bibitem[H\"o]{Ho}`

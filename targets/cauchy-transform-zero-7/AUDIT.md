@@ -50,7 +50,7 @@ No fatal error was found. The mutual use of A′ and B′ is not a circle: A′ 
 
 ## Corrections
 
-"paper" means: carried out in the text of paper/cauchy-combs, which has complete proofs of A′, B′ and D (Theorem 1(a) to (e) of the sheet). Version 1.1 is final after two independent paper audits, both ACCEPT WITH FIXES, no fatal and no major issue; both auditors compared Theorem 1(a) to (e) with the theorems of the paper: same hypotheses, same conclusions. Theorem U is not in version 1.1. "Section" means the text of a new section with its proof, which is written and not audited yet. The complete texts of the corrections are in the reports.
+"paper" means: carried out in the text of paper/cauchy-combs, which has complete proofs of A′, B′ and D (Theorem 1(a) to (e) of the sheet). Version 1.1 is final after two independent paper audits, both ACCEPT WITH FIXES, no fatal and no major issue; both auditors compared Theorem 1(a) to (e) with the theorems of the paper: same hypotheses, same conclusions. Theorem U is Section 13 of version 1.2 (50 pages), final after two more independent paper audits of 30 December 2026, both ACCEPT WITH FIXES, no fatal and no major issue. "Section" means the text of this section. The complete texts of the corrections are in the reports.
 
 | no. | place | correction | carried out |
 |---|---|---|---|
@@ -104,8 +104,8 @@ No earlier statement of the theorems was found by the constructor and by the aud
 
 ## Recorded
 
-30 December 2026, 06:26 PT. Published in commit 8e4e75001 (06:16 PT); the paper `cauchy-combs` (version 1, draft, 40 pages) in commit e59b43d0e. Entered: `problems.yaml` (N054; its target is this folder now), `catalog/openness/B_riesz.md` (P097-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N054 stays **partial** until three readers vote; literature status STILL OPEN; no count changed.
+30 December 2026, 06:26 PT. Published in commit 8e4e75001 (06:16 PT); the paper `cauchy-combs` (version 1, at that time a draft of 40 pages; final now, version 1.2) in commit e59b43d0e. Entered: `problems.yaml` (N054; its target is this folder now), `catalog/openness/B_riesz.md` (P097-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N054 stays **partial** until three readers vote; literature status STILL OPEN; no count changed.
 
-**Added later on 30 December 2026.** Theorem U is in this folder now, with its two reports and the list of corrections. The paper `cauchy-combs` is final (version 1.1). After the vote described above the label of N054 is **solved**, as an open-ended question, for finite positive measures; the literature status stays STILL OPEN.
+**Added later on 30 December 2026.** Theorem U is in this folder now, with its two reports and the list of corrections. The paper `cauchy-combs` is final (version 1.2, with Theorem U as Section 13). After the vote described above the label of N054 is **solved**, as an open-ended question, for finite positive measures; the literature status stays STILL OPEN.
 
 30 December 2026, 07:11 PT. The solved version of the sheet, Theorem U and its reports were published in commit 492070458 (07:09 PT), the final paper in commit dde6479ab (06:56 PT). Entered: `problems.yaml` (N054), `catalog/openness/B_riesz.md` (P097-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in `targets/cauchy-transform-zero-4`, `-5`, `-6` and `paper/pv-cauchy-structure/STATUS.md`. N054: **partial → solved** for finite positive measures. Counts: 113 solved here (96 solved, 17 disproved), 42 partial, 82 solved in the literature, 0 open.
