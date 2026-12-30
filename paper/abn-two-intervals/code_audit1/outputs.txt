@@ -1,0 +1,74 @@
+Curated by Paata Ivanisvili
+
+Outputs of the programs of paper audit 1 (N131, paper/abn-two-intervals), run again for the merge on 29 December 2026. Evidence, not proof.
+
+===== functions.py
+c=0.7 beta=0.9 T=2.52 lam=0.9955622374
+  b_inf-b-b_t: 1.8274637203714084e-15
+  b_t against its definition in C_-: 1.9520534085293996e-15
+  Re b_t formula 4.2(iii): 1.8221101710791388e-15
+  1_I-Phi=D theta: 1.196107080518588e-13  D(0)-(1-lam)=4.9e-15
+  ODE (a): 1.4803339398739013e-07  nu psi(cy/beta)=Psi: 1.290079154614432e-13
+c=0.2 beta=0.3 T=0.24 lam=0.2362645275
+  b_inf-b-b_t: 1.8610729195778454e-15
+  b_t against its definition in C_-: 1.8126324738138794e-15
+  Re b_t formula 4.2(iii): 4.440892098500626e-16
+  1_I-Phi=D theta: 1.435006417055627e-15  D(0)-(1-lam)=-2.2e-16
+  ODE (a): 1.8913602545245212e-08  nu psi(cy/beta)=Psi: 5.551115123125783e-17
+c=1.0 beta=2.0 T=8.00 lam=0.9999999997
+  b_inf-b-b_t: 4.204288079847211e-10
+  b_t against its definition in C_-: 8.70511808962186e-08
+  Re b_t formula 4.2(iii): 6.126900507395176e-14
+  1_I-Phi=D theta: 1.0106155007901657e-12  D(0)-(1-lam)=4.4e-16
+  ODE (a): 1.4125225433758715e-07  nu psi(cy/beta)=Psi: 2.7960411763672255e-10
+
+===== identity.py
+N=1 c=0.80 x2-x1= 0.00 lam=0.919433  left=0.640833172 right=0.640833172  diff=1.5e-11 (without tail 1.5e-11)  min D on the grid=8.057e-02 1-lam=8.057e-02
+N=1 c=0.80 x2-x1= 1.70 lam=0.919433  left=0.097531276 right=0.097531275  diff=1.6e-11 (without tail 1.6e-11)  min D on the grid=8.057e-02 1-lam=8.057e-02
+N=2 c=0.60 x2-x1= 0.00 lam=0.955780  left=0.670372101 right=0.670372546  diff=-4.5e-07 (without tail 6.0e-04)  min D on the grid=4.422e-02 1-lam=4.422e-02
+N=2 c=0.60 x2-x1= 1.25 lam=0.955780  left=0.249727892 right=0.249727928  diff=-3.6e-08 (without tail 6.0e-05)  min D on the grid=4.422e-02 1-lam=4.422e-02
+N=3 c=0.70 x2-x1= 0.70 lam=0.978878  left=0.324711445 right=0.324711854  diff=-4.1e-07 (without tail 7.6e-04)  min D on the grid=2.112e-02 1-lam=2.112e-02
+N=3 c=0.70 x2-x1= 5.10 lam=0.978878  left=0.504200236 right=0.504203005  diff=-2.8e-06 (without tail 2.1e-03)  min D on the grid=2.112e-02 1-lam=2.112e-02
+x1 > x2 (hypothesis violated):
+N=1 c=0.80 x2-x1=-0.20 lam=0.919433  left=0.450000226 right=0.450066815  diff=-6.7e-05 (without tail -6.7e-05)  min D on the grid=8.057e-02 1-lam=8.057e-02
+N=2 c=0.60 x2-x1=-0.40 lam=0.955780  left=0.087588943 right=0.148100188  diff=-6.1e-02 (without tail -6.0e-02)  min D on the grid=4.422e-02 1-lam=4.422e-02
+
+===== positivity_short.py
+c=0.7 beta=0.9: ODE for N rel. error 1.5e-05; max N on (0,40] = -3.07e-07; N'(0)=-0.000307, -delta'(0)/2pi=-0.000307; delta/X increasing: True, min delta 3.48e-05
+c=0.2 beta=0.3: ODE for N rel. error 5.0e-07; max N on (0,40] = -7.78e-05; N'(0)=-0.077810, -delta'(0)/2pi=-0.077810; delta/X increasing: True, min delta 2.93e-03
+c=0.5 beta=1.2: ODE for N rel. error 1.3e-02; max N on (0,40] = -2.71e-07; N'(0)=-0.000271, -delta'(0)/2pi=-0.000271; delta/X increasing: True, min delta 4.09e-05
+
+===== maximize_sigma.py
+(Sigma is a union of cells of a grid with step h = 0.002 and the midpoint rule is used. For gap 0 this gives 1-norm^2 too small by about 5e-7, an error of order h^2; it is not a violation.)
+T=1.0 gap/c=0.00: 1-lam0=2.166312e-01  min over Sigma of 1-norm^2=2.166307e-01  ratio 1.0000  (components of best Sigma: 1)
+T=1.0 gap/c=0.04: 1-lam0=2.166312e-01  min over Sigma of 1-norm^2=2.275938e-01  ratio 1.0506  (components of best Sigma: 1)
+T=1.0 gap/c=0.20: 1-lam0=2.166312e-01  min over Sigma of 1-norm^2=2.733420e-01  ratio 1.2618  (components of best Sigma: 1)
+T=1.0 gap/c=0.60: 1-lam0=2.166312e-01  min over Sigma of 1-norm^2=3.447344e-01  ratio 1.5913  (components of best Sigma: 2)
+T=1.0 gap/c=2.00: 1-lam0=2.166312e-01  min over Sigma of 1-norm^2=3.440587e-01  ratio 1.5882  (components of best Sigma: 3)
+T=1.0 gap/c=6.00: 1-lam0=2.166312e-01  min over Sigma of 1-norm^2=3.508084e-01  ratio 1.6194  (components of best Sigma: 7)
+T=2.0 gap/c=0.00: 1-lam0=1.895372e-02  min over Sigma of 1-norm^2=1.895359e-02  ratio 1.0000  (components of best Sigma: 1)
+T=2.0 gap/c=0.04: 1-lam0=1.895372e-02  min over Sigma of 1-norm^2=5.232424e-02  ratio 2.7606  (components of best Sigma: 1)
+T=2.0 gap/c=0.20: 1-lam0=1.895372e-02  min over Sigma of 1-norm^2=9.215016e-02  ratio 4.8619  (components of best Sigma: 2)
+T=2.0 gap/c=0.60: 1-lam0=1.895372e-02  min over Sigma of 1-norm^2=1.014173e-01  ratio 5.3508  (components of best Sigma: 2)
+T=2.0 gap/c=2.00: 1-lam0=1.895372e-02  min over Sigma of 1-norm^2=1.125194e-01  ratio 5.9365  (components of best Sigma: 5)
+T=2.0 gap/c=6.00: 1-lam0=1.895372e-02  min over Sigma of 1-norm^2=1.127194e-01  ratio 5.9471  (components of best Sigma: 11)
+
+===== sheet_b_40_digits.py
+|E|= 2.9155 |Sigma|= 2.9155 product 8.50014025
+n=22 R1=1.026735482 R2=0.7222566132 delta=1.448392436e-7 1.448392436e-7  54s
+n=28 R1=1.026735482 R2=0.7222566132 delta=1.448392436e-7 1.448392436e-7  185s
+two intervals, same product: R1=R2=0.9799088184 delta=6.324534412e-11  e^(-pi T)=2.527025583e-12
+
+===== sheet_b_search.py
+check on two intervals: formula 0.978073, finite difference 0.977758
+29720 evaluations; largest R1+R2: 1.94069 (R1=0.9703 R2=0.9703 delta=1.52e-07 s0-s1=5.1e-06) T=5.96 comps 1,1
+largest single R among these: 0.9703
+
+===== sheet_c.py
+eps=0.20 N=20: delta(E1)=0.200000 (eps), delta(E1 u E2)=0.0129021, limit 0.0129021
+eps=0.20 N=60: delta(E1)=0.200000 (eps), delta(E1 u E2)=0.0129021, limit 0.0129021
+eps=0.05 N=20: delta(E1)=0.050000 (eps), delta(E1 u E2)=0.0002054, limit 0.0002054
+eps=0.05 N=60: delta(E1)=0.050000 (eps), delta(E1 u E2)=0.0002054, limit 0.0002054
+pi a b=7: integral 3.9068 <= bound 6.8918 < pi a = 7.0000: True
+pi a b=10: integral 4.2648 <= bound 7.6052 < pi a = 10.0000: True
+pi a b=30: integral 5.3646 <= bound 9.8024 < pi a = 30.0000: True
