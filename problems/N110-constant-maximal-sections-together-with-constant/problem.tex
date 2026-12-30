@@ -46,11 +46,11 @@ questions with sections or chords through one fixed interior point, in place of 
 chords through the point have the same length and all its projections have the same area; this answers a question of Gardner, printed as Question~13 in \cite{RYZ12}. A convex body in $\R^d$,
 $3\le d\le6$, is a ball if all its hyperplane sections through the point have the same volume and all its projections have the same volume; for $d\ge7$ this is proved under an
 additional condition. It follows that a counterexample to the question of this sheet in $\R^3$ has no interior point through which all chords have the same length. (2)~No body with a mirror hyperplane, in
-particular no body of revolution, is a counterexample. There is also no counterexample whose symmetry group has an orbit of codimension at most one in the unit sphere, except possibly in $\R^5$ and far from a ball. (3)~Near the ball the problem reduces at second order to one quadratic equation, with rigidity for support functions of
+particular no body of revolution, is a counterexample. There is also no counterexample whose symmetry group has an orbit of codimension at most one in the unit sphere, in any dimension $d\ge3$; for bodies in $\R^5$ that are far from a ball this is new (30~December 2026), and it holds also for some groups that act only on a subspace. A counterexample with a rotational symmetry of order $N$ in a plane satisfies $c_2-c_1\le\pi^2c_2/(2N^2)$. (3)~Near the ball the problem reduces at second order to one quadratic equation, with rigidity for support functions of
 bounded degree. New on 29~December 2026: in every dimension $d\ge3$ the support function of a counterexample cannot extend holomorphically to a certain fixed, large complex
-neighbourhood of the sphere and be close to $1$ there; it is enough that $M_K$ and $P_K$ are constant on a non-empty open set of directions. For bodies near the ball that are only smooth, or real-analytic with a smaller complex
-neighbourhood, the question is open. (4)~In every dimension $d\ge3$, in particular in $\R^3$, there are convex bodies, not balls, with constant projections whose maximal sections have one and the same smaller volume for all directions
-outside a set of positive but arbitrarily small measure. They are bodies of revolution, so by (2) this cannot hold for all directions, and they are not counterexamples. See the section \emph{Our progress} below.
+neighbourhood of the sphere and be close to $1$ there; it is enough that $M_K$ and $P_K$ are constant on a non-empty open set of directions. New on 30~December 2026: the same holds for every fixed complex neighbourhood of the sphere, however small, for bodies with a rotational symmetry of sufficiently high order. For bodies near the ball that are only smooth, or real-analytic with a smaller complex
+neighbourhood and with few symmetries, the question is open. (4)~In every dimension $d\ge3$, in particular in $\R^3$, there are convex bodies, not balls, with constant projections whose maximal sections have one and the same smaller volume for all directions
+outside a set of positive but arbitrarily small measure. They are bodies of revolution, so by (2) this cannot hold for all directions, and they are not counterexamples. New on 30~December 2026: there are also smooth convex bodies, not balls and arbitrarily close to a ball, with constant projections $P_K\equiv c_2$ whose maximal sections are constant in \emph{all} directions up to an arbitrarily small fraction of the gap: $|M_K-c_1|\le\eta(c_2-c_1)$. So uniqueness of the ball, if it is true, is not stable in the uniform norm. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -231,11 +231,10 @@ $d=3$ by a maximum principle.
 For $d=4$ there are two more complete proofs. In $\R^4$ the largest sections join boundary points at the same distance from the axis \cite[Theorem~3]{NRZ13}, and $M_K=c_1$ and $P_K=c_2$ together say that an arc of the meridian is
 invariant under an explicit map of the plane, which is close to the identity. (Section problems for bodies of revolution in $\R^4$ were turned into dynamical systems before by Haddad and Ryabogin \cite{HR26}.)
 \item[(v)] \emph{Symmetry groups of cohomogeneity one.} Let $\Gamma\subset O(d)$, $d\ge3$, be a closed group that has an orbit of codimension at most one in $S^{d-1}$, and let $K\subset\R^d$ be a $\Gamma$-invariant convex body with
-$M_K\equiv c_1$ and $P_K\equiv c_2$. If $d\ne5$, then $K$ is a ball. If $d=5$, then $K$ is a ball provided that $(1-\varepsilon)B\subset K\subset(1+\varepsilon)B$, where $B$ is the unit ball with
-centre $0$, and $\varepsilon>0$ does not depend on $K$. No smoothness of $K$ is assumed.
+$M_K\equiv c_1$ and $P_K\equiv c_2$. Then $K$ is a ball. No smoothness of $K$ and no closeness to a ball is assumed. (For $d=5$ this was proved first only for bodies near the ball, by the argument described here; for all bodies in $\R^5$ see (ix).)
 
 If $\Gamma$ is not transitive on the sphere, there are three cases, by the theorems of M\"unzner \cite{Mun80} and Cartan \cite{Car39} on isoparametric hypersurfaces: $K$ is centrally symmetric, and Aleksandrov's projection theorem applies; or $K$ is a body of
-revolution, see (i); or, up to an isometry, $K$ is invariant under $SO(3)$, $SU(3)$, $Sp(3)$ or $F_4$, acting on the traceless Hermitian $3\times3$ matrices over $\R$, $\C$, the quaternions or the octonions ($d=3m+2$, $m=1,2,4,8$). Closeness to the ball is needed only for $SO(3)$ in $\R^5$; for the other three groups see (vi).
+revolution, see (i); or, up to an isometry, $K$ is invariant under $SO(3)$, $SU(3)$, $Sp(3)$ or $F_4$, acting on the traceless Hermitian $3\times3$ matrices over $\R$, $\C$, the quaternions or the octonions ($d=3m+2$, $m=1,2,4,8$). For $SO(3)$ in $\R^5$ and bodies that are not close to a ball see (ix), for the other three groups see (vi).
 A body of the third kind need not have a mirror hyperplane or a centre of symmetry. For this class also the equation of second order has only the trivial solution: if $\varphi$ is an odd invariant function of class $C^{1,1}$ on $S^{d-1}$ and the variance of $\partial_u\varphi$ on
 $S^{d-1}\cap u^\perp$ is the same for all $u$, then $\varphi=0$.
 
@@ -245,7 +244,7 @@ $s=\sqrt6\operatorname{tr}u^3\in[-1,1]$: for $d=5$ it says $c_2-c_1=\int_0^1(M_K
 
 Let $d=5$, and let $K$ be close to the ball. Then $c_2-c_1$ is also the mean value of $P_K-M_K$. Both expressions are compared with one quadratic form $I\ge0$ in the gradient of the radial function, which vanishes only for balls. The mean value is at least $(1-o(1))I$, and by an estimate in
 spherical harmonics the integral is at most $(0.71+o(1))I$. Hence $I=0$. For bodies without smoothness this uses an exact formula for the mean value of $P_K-A_K$, and a one-sided bound for the second derivative of $t\mapsto\mathrm{vol}_4(K\cap(u^\perp+tu))$, which holds because of the
-symmetry. $SO(3)$-invariant bodies in $\R^5$ that are far from the ball are not excluded.
+symmetry. For $SO(3)$-invariant bodies in $\R^5$ that are far from the ball see (ix).
 
 \item[(vi)] \emph{Three classes without mirror hyperplanes in which the answer is positive for all bodies.} Let $K$ be a convex body in the space $\R^8$, $\R^{14}$ or $\R^{26}$ of traceless Hermitian $3\times3$ matrices over $\C$, the quaternions or the octonions, with the norm
 $(\operatorname{tr}x^2)^{1/2}$, that is invariant under $SU(3)$, $Sp(3)$ or $F_4$, respectively. If $P_K-M_K$ is constant in a neighbourhood of $\{u:\operatorname{tr}u^3=0\}$ in the unit sphere, then $K$ is a ball. So no body of these classes is a counterexample; no smoothness and no closeness to a ball is assumed.
@@ -301,24 +300,82 @@ There are two complete proofs by different methods. The second one was found by 
 vector $u$ the mean value of $(\partial_ug-m(u))^2$ over the line $\{y:\langle y,u\rangle=z\}$ exists and does not depend on $z$. If $m(u)=\langle p,u\rangle$ for a fixed vector $p$, there is no such $g$. This is the equation to which $V_\varphi=\mathrm{const}$ leads (by a heuristic
 computation, $d=3$) for functions that look like $\varphi_0+\lambda^{-1}g(\lambda\,\cdot)$ near a point, $\lambda\to\infty$. This suggests that for smooth functions high frequencies cannot be excluded by an argument at small scales only, while in (vii) they are excluded by the equation itself.
 This is not an example of a function on the sphere with constant $V_\varphi$. (These two statements on the plane were checked line by line by one reader, and again in the two paper audits.)
+
+\item[(ix)] \emph{Symmetries that act on a subspace; bodies in $\R^5$ far from the ball} (30~December 2026). Let $\R^d=E\oplus F$ be an orthogonal decomposition, where $F=\{0\}$ is allowed, let $S(E)$ be the unit sphere of $E$, and let $G\subset O(E)$ be a compact connected group. It acts on $\R^d$ by
+$g(x,y)=(gx,y)$. The action on $E$ is called \emph{polar} if there is a linear subspace of $E$ that meets all orbits and is orthogonal to them. Let $Gx$ be the orbit of $x$.
+\begin{theorem*}[partial symmetries]
+Let $K\subset\R^d$ be a $G$-invariant convex body. In each of the following two cases $K$ is invariant under all of $O(E)$; if in addition $P_K$ and $M_K$ are constant on $S^{d-1}$, then $K$ is a ball.
+
+\textup{(1)} $\dim E\ge2$, the action of $G$ on $E$ is polar, $-x\in Gx$ for all $x\in E$, and $P_K-M_K$ is constant on $S(E)$.
+
+\textup{(2)} $E$ is the space of the symmetric real $3\times3$ matrices with trace zero and $G=SO(3)$, or $E$ is the space of the Hermitian complex $3\times3$ matrices with trace zero and $G=SU(3)$, acting by conjugation, with the norm $(\operatorname{tr}x^2)^{1/2}$; and
+$P_K-M_K$ is constant in a neighbourhood of $\{u\in S(E):\det u=0\}$ in $S(E)$.
+\end{theorem*}
+\noindent No smoothness and no closeness to a ball is assumed. For $F=\{0\}$ and $G=SO(3)$ this is the case of $\R^5$ far from the ball, which was open in (v). Consequence: let $\dim E\ge3$, and let $K\subset\R^d$ be a convex body with constant $P_K$ and $M_K$ that is invariant under a closed group
+$\Gamma\subset O(E)$ with an orbit of codimension at most one in $S(E)$. Then $K$ is a ball, except possibly if $F\ne\{0\}$, $\dim E\in\{14,26\}$, and the identity component of $\Gamma$ has, up to an isometry, the same orbits as $Sp(3)$ or $F_4$ on the traceless Hermitian $3\times3$ matrices over the quaternions or the
+octonions. For $d\le4$, in particular in $\R^3$, the theorem gives nothing new: there the bodies have a mirror hyperplane.
+
+\emph{Idea of the proof.} Let $x$ and $N$ be the $E$-components of a boundary point and of the outer unit normal there. For $u\in S(E)$ Cauchy's formula and the divergence theorem express $P_K(u)-\mathrm{vol}_{d-1}(K\cap\{\langle\cdot,u\rangle=t\})$ as an integral over $\partial K$ of a function of $\langle x,u\rangle$ and
+$\langle N,u\rangle$, which can be averaged over $G$. By symmetry $x$ and $N$ lie in the same Weyl chamber. One has to show that $N$ is a multiple of $x$. \emph{Case} (1). The largest section orthogonal to $u\in S(E)$ passes through the centre. The function $f(x)=\max_{g\in G}\langle gx,\xi\rangle$ is linear on
+every Weyl chamber, so the average of the integrand against a suitable measure on $S(E)$ is $f(N)-\langle N,\nabla f(x)\rangle=0$. Hence $P_K=M_K$ on $S(E)$. The average against the rotation invariant measure is a multiple of $|N|-\langle N,x\rangle/|x|\ge0$, and its integral is $0$. \emph{Case} (2). At
+$q=\operatorname{diag}(1,0,-1)/\sqrt2$ the largest section passes through the centre, but not at the neighbouring diagonal matrices $u_\varepsilon$. The averaged integrand is expanded at $\varepsilon=t=0$ to second order. This gives a quadratic form in $(\varepsilon,t)$ for each pair of angles of $x$ and $N$ in the
+chamber, and the form is positive definite unless the angles are equal. Since the minimum over $t$ of the integral does not depend on $\varepsilon$, the integrated form is degenerate, and so the angles are equal almost everywhere. For $SU(3)$ the coefficients are elementary. For $SO(3)$ they contain products of
+complete elliptic integrals; the inequality for the determinant is proved by hand near the wall of the chamber, and in the remaining compact range of two variables by computer with rigorous error bounds (two independent programs). $\square$
+
+There is a second, different proof for $SO(3)$ if $P_K-M_K$ is constant on $S(E)$: a weighted mean of $M_K-A_K$ over $S(E)$ is compared with an integral over $\partial K$; its last step is one pointwise inequality, verified by interval arithmetic.
+
+\item[(x)] \emph{Rotations of finite order} (30~December 2026). A \emph{rotation of order $N$ in a plane $E$} ($E\subset\R^d$ a two-dimensional linear subspace) rotates $E$ by the angle $2\pi/N$ and is the identity on $E^\perp$. $Q_\rho$ is the complex neighbourhood of the sphere in (vii).
+\begin{theorem*}[rotations of order $N$]
+\textup{(a)} Let $d\ge3$, and let $K\subset\R^d$ be a convex body that is invariant under a rotation of order $N\ge2$ in a plane $E$. Then $M_K(u)\ge\cos\frac\pi N\,P_K(u)$ for all unit vectors $u\in E$. In particular, if $M_K\equiv c_1$ and $P_K\equiv c_2$, then $c_2-c_1\le(1-\cos\frac\pi N)\,c_2\le\frac{\pi^2}{2N^2}\,c_2$.
+
+\textup{(b)} For every $d\ge3$ and $\rho>0$ there are $N_0$ and $\varepsilon>0$ such that the following holds. Let $K\subset\R^d$ be a convex body that is invariant under a rotation of order $N\ge N_0$ in some plane, with $h_K=1+f$, $f$ holomorphic on $Q_\rho$ and $|f|\le\varepsilon$ there. If $M_K$ and $P_K$ are constant on
+some non-empty open subset of $S^{d-1}$, then $K$ is a ball. For $d=3$ it is sufficient, if $M_K$ and $P_K$ are constant on $S^2$, that $K$ has at least $N_0$ symmetries.
+
+\textup{(c)} For every $d\ge3$, $\rho>0$ and $A<\infty$ there is $N_1$ such that a convex body $K\subset\R^d$ is a ball if it is invariant under a rotation of order $N\ge N_1$ in some plane, $M_K$ is constant, $P_K$ is constant with the same value as for the unit ball, and $h_K$ is holomorphic on $Q_\rho$ with $|h_K|\le A$ there.
+\end{theorem*}
+\noindent In (a) and (c) closeness to a ball is not assumed. In (b) $\rho$ may be arbitrarily small, while in (vii) it is large; the price is the symmetry. $N_0$, $N_1$ and $\varepsilon$ are not computed, and nothing follows for bodies that are only smooth.
+
+\emph{Proof in brief.} (a) Let $u,v\in E$ be orthogonal unit vectors. With each of its points $x$ a slice of $K$ parallel to $E$ contains the regular $N$-gon with the vertex $x$ and its inscribed disc of radius $|x|\cos\frac\pi N$. So in the directions $\pm v$ the radius of the slice is at least $\cos\frac\pi N$ times its
+support number. Integration over the slices gives $\mathrm{vol}_{d-1}(K\cap u^\perp)\ge\cos\frac\pi N\,P_K(u)$. (b) If this is false, there are counterexamples $K_i$ that tend to the ball, with symmetries of order $N_i\to\infty$. By the method of (vii) the normalized functions $f_i$ converge to an odd function
+$\varphi\ne0$ without linear part, for which $V_\varphi$ is constant, and $\varphi$ is invariant under \emph{all} rotations of a plane $E$. Then $\partial_u\varphi=0$ on $C_u$ for $u\in E$, so $V_\varphi\equiv0$, and $\varphi$ is linear, a contradiction. In the same way Lemma~V holds on every $Q_\rho$ for functions with a
+rotational symmetry of high order. (c) By (a) the constants $c_1$ and $c_2$ of a sequence of counterexamples with $N\to\infty$ have the same limit. So the bodies converge to a ball, also on a smaller complex neighbourhood, and (b) applies. $\square$
+
+\item[(xi)] \emph{Almost counterexamples in all directions} (30~December 2026). Let $d\ge3$, $0\le\alpha<\frac{d-2}2$, $\eta>0$, and let $\mathcal W$ be a neighbourhood of $1$ in $C^\infty(S^{d-1})$. There are a convex body $K\subset\R^d$, not a ball, with a $C^\infty$ boundary of positive curvature and with
+$h_K\in\mathcal W$, and constants $c_1<c_2$ such that
+\[P_K(u)=c_2\ \text{ for all }u\in S^{d-1},\qquad\|M_K-c_1\|_{C^\alpha(S^{d-1})}\le\eta\,(c_2-c_1).\]
+For $\alpha=0$: $|M_K(u)-c_1|\le\eta(c_2-c_1)$ for \emph{all} directions $u$. In (iv) $M_K=c_1$ holds exactly outside a small set of directions, but on this set $M_K-c_1$ is as large as $c_2-c_1$. So there is no bound of $c_2-\min M_K$ by a multiple of $\max M_K-\min M_K$ for the bodies near the ball with
+$P_K\equiv c_2$; a proof of uniqueness by an inequality of this kind has to use derivatives of $M_K$.
+
+\emph{Idea of the proof.} Let $\varphi$ be a Gaussian random spherical harmonic of odd degree $l$. For fixed $u$ the function $\partial_u\varphi$ on $C_u$ is a stationary Gaussian process with correlations on the scale $1/l$. So the fluctuations of $V_\varphi(u)$ are smaller than its mean value by the factor $l^{-(d-2)/2}$, and a
+union bound over a net of $O(l^{d-1})$ directions gives a $\varphi$ for which $V_\varphi$ is almost constant on the whole sphere. By Minkowski's theorem there are bodies with constant $P_K$ and $h_K=1+\varepsilon\varphi+O(\varepsilon^2)$, and for them $M_K=c_2-\frac12\varepsilon^2V_\varphi+O(\varepsilon^3)$. $\square$
+
+\item[(xii)] \emph{Solutions of the second-order equation are far from polynomials of every degree} (30~December 2026). Let $\mathcal O_L$ be the space of the odd spherical polynomials of degree at most $L$ without linear part. For every $d\ge3$ there are $C_d<\infty$ and $c_d>0$ with
+$\max V_p-\min V_p\ge e^{-C_dL}(\sup|p|)^2$ for all $L\ge3$ and all real $p\in\mathcal O_L$. Hence, if $\varphi\ne0$ is a real odd $C^1$ function without linear part for which $V_\varphi$ is constant, then for every $L\ge3$ its distance to $\mathcal O_L$ in the norm $\|\varphi\|_{C^1}=\sup|\varphi|+\sup|\nabla\varphi|$ is at least
+$c_de^{-C_dL}(\sup|\varphi|)^2/\|\varphi\|_{C^1}$. By (vii) such a function is not holomorphic on $Q_{\rho_d}$, and therefore its approximation by polynomials is bad for infinitely many degrees; here it is bad for every degree. This excludes some smooth functions that are not real-analytic, for example
+$\sum_je^{-\sqrt{l_j}}Y_j$ with spherical harmonics $Y_j$ of odd degrees $l_j\ge3$, $l_{j+1}\ge l_j^3$, $\sup|Y_j|=1$. There is a corresponding statement for the odd part of $h_K-1$ if $K$ is a counterexample near the ball. The proof uses the lower bound for $V$ in complex directions from (vii), and that $V_p$ is a
+polynomial of degree at most $2L$. A lower bound $L^{-C}(\sup|p|)^2$ in place of $e^{-C_dL}(\sup|p|)^2$ would prove Lemma~V for all smooth functions.
 \end{itemize}
 
 \noindent\emph{Credits for Part~B.} That $M_K\equiv P_K$ pointwise forces a ball is known in substance (the inclusion of the cross-section body in the
 projection body, due to Petty and Martini, reduces it to the case of equal constants). The mirror-symmetry argument is elementary and may be
 folklore; it is not stated in the sources. The other statements are new as far as we can tell (for (iv): searches of 22 December 2026).
 In (v) the geometry of the orbits is due to Cartan and M\"unzner, in (vi) the integral formula to Harish-Chandra and the law of the eigenvalues of a compression, for all symmetric cones, to Sawyer; the statements about convex bodies are new as far as we can tell (searches of 22 December 2026).
+(ix)--(xii) are new as far as we can tell (searches of 30 December 2026); in (ix) the general facts on polar actions are due to Dadok \cite{Dad85} and to Palais and Terng, and (x)(a) is a quantitative form of (i).
 (vii) and (viii) are new as far as we can tell (searches of 29 December 2026). The method of (vii), the study of a holomorphic function near a point of maximum modulus outside an exceptional set of radii, is that of Wiman and Valiron, see \cite{Hay74};
 the use of the maximum modulus in place of the power series is due to Macintyre \cite{Mac38}, and for functions in general plane domains to Bergweiler, Rippon and Stallard \cite{BRS08}.
 
-\subsection*{What remains open}
-\noindent\emph{Still open:} the question itself. Near the ball it is settled for bodies with a symmetry group as in (v), and for real-analytic bodies whose support functions are close to $1$ on the large complex neighbourhood $Q_{\rho_d}$ of the sphere, see (vii); it is open for bodies that are only smooth, and for real-analytic bodies whose
-support functions extend only to a smaller complex neighbourhood. For $SO(3)$-invariant bodies in $\R^5$, see (v), it is open far from the ball. The smallest missing step is the equation of second order.
+\noindent\emph{How {\rm(ix)--(xii)} were checked.} One reader for (ix) and another one for (x)--(xii) checked all proofs line by line and tried to refute the statements. Two further readers, who knew only the statements, found complete proofs of all of them. For (ix)(2) with $G=SO(3)$ this second proof is the one described
+above; it is shorter, it needs $P_K-M_K$ only near one orbit, and it was read again, line by line, by the reader who prepared this text (the same who had checked (ix)). The bound in (x)(a) is in this form also due to the second readers.
 
-\smallskip\noindent\emph{Lemma V.} If $\varphi$ is an odd function on $S^{d-1}$, $d\ge3$, and $V_\varphi$ is constant, then $\varphi$ is linear. The state of this statement on 29~December 2026:
+\subsection*{What remains open}
+\noindent\emph{Still open:} the question itself. It is settled for bodies with a mirror hyperplane, see (i), and for bodies with the symmetries described in (v) and (ix). Near the ball it is settled also for real-analytic bodies whose support functions are close to $1$ on the large complex neighbourhood $Q_{\rho_d}$ of the sphere, see (vii), and, for every $\rho>0$, for bodies whose support functions are close to $1$ on $Q_\rho$ and that have a rotational symmetry of order at least $N_0(\rho,d)$, see (x). It is open for bodies that are only smooth, and for real-analytic bodies
+with few symmetries whose support functions extend only to a small complex neighbourhood. In (ix) the groups $Sp(3)$ and $F_4$ with $F\ne\{0\}$ are not covered. By (xi) no inequality between $c_2-\min M_K$ and the oscillation of $M_K$ in $C^\alpha$, $\alpha<\frac{d-2}2$, can prove uniqueness near the ball. The smallest missing step is the equation of second order.
+
+\smallskip\noindent\emph{Lemma V.} If $\varphi$ is an odd function on $S^{d-1}$, $d\ge3$, and $V_\varphi$ is constant, then $\varphi$ is linear. The state of this statement on 30~December 2026:
 \begin{itemize}
-\item \emph{Proved} for all functions that are holomorphic on $Q_{\rho_d}$, by (vii)(a), without any bound; this contains all spherical polynomials and all restrictions of entire functions on $\C^d$. It is also proved for zonal functions, because then $V_\varphi$ vanishes at the pole, and for the invariant functions in (v).
+\item \emph{Proved} for all functions that are holomorphic on $Q_{\rho_d}$, by (vii)(a), without any bound; this contains all spherical polynomials and all restrictions of entire functions on $\C^d$. It is also proved for zonal functions, because then $V_\varphi$ vanishes at the pole, for the invariant functions in (v), and, for every $\rho>0$, for the functions that are holomorphic on $Q_\rho$ and invariant under a rotation of order at least $N_0(\rho,d)$ in a plane, see (x).
 \item \emph{Open} for real-analytic functions that are holomorphic only on $Q_\rho$ with $\rho<\rho_d$. If it is true for all functions that are holomorphic on $Q_\rho$, then by (vii)(c) there is no counterexample for which $h_K-1$ is holomorphic and small on this $Q_\rho$.
-\item \emph{Open} for $\varphi\in C^\infty(S^{d-1})$, already for $d=3$ (no solution up to degree 19 was found numerically). Here waves of high frequency are an additional difficulty, see (viii), and we do not know whether Lemma~V for smooth functions would settle the question for smooth
+\item \emph{Open} for $\varphi\in C^\infty(S^{d-1})$, already for $d=3$ (no solution up to degree 19 was found numerically). By (xii) a solution cannot be approximated well by polynomials of any degree. Here waves of high frequency are an additional difficulty, see (viii), and we do not know whether Lemma~V for smooth functions would settle the question for smooth
 bodies near the ball.
 \end{itemize}
 A quadratic functional of the same kind, with other weights and with mean $0$, occurs in the asymptotics of the clusters of eigenvalues of $-\Delta+q$ on $S^2$, $q\in C^\infty(S^2)$ odd; there it is constant only for $q=0$ (Guillemin \cite{Gui78}, Widom \cite{Wid79}; of the first paper we know only the quotation in the second one). The proof uses the mean $0$ and does not carry over to $V_\varphi$.
@@ -330,7 +387,7 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 {\raggedright
-Audit records: \texttt{targets/ball-chords-brightness/AUDIT.md} (Part~A), \texttt{targets/bonnesen-constant-sections/AUDIT.md} (Part~B, (i)--(iii)), \texttt{targets/maximal-sections-projections/AUDIT.md} (Part~B, (iv); the complete proofs are in the same folder), \texttt{targets/maximal-sections-cartan/AUDIT.md} (Part~B, (v), (vi); the complete proofs are in the same folder), \texttt{targets/constant-maximal-sections-2/AUDIT.md} (Part~B, (vii), (viii); the complete proofs are in the same folder).\\
+Audit records: \texttt{targets/ball-chords-brightness/AUDIT.md} (Part~A), \texttt{targets/bonnesen-constant-sections/AUDIT.md} (Part~B, (i)--(iii)), \texttt{targets/maximal-sections-projections/AUDIT.md} (Part~B, (iv); the complete proofs are in the same folder), \texttt{targets/maximal-sections-cartan/AUDIT.md} (Part~B, (v), (vi); the complete proofs are in the same folder), \texttt{targets/constant-maximal-sections-2/AUDIT.md} (Part~B, (vii)--(xii); the complete proofs are in the same folder).\\
 Paper on Part~A: Curated by Paata Ivanisvili, \emph{Convex bodies with constant projections and constant sections or chords through a point}
 (\texttt{paper/ball-chords-brightness/main.pdf}, 17~pp.; paper final, passed two independent paper audits). It contains (A1)--(A4) with complete proofs and two additions, each checked by two readers but not by the
 full procedure behind (A1)--(A4): (A2) without the additional condition for $7\le d\le20$, where the last step is a short computation in interval arithmetic, and (A3) for $k=\frac{d-1}2$.\\
@@ -339,7 +396,11 @@ Paper on Part~B, (i)--(iii): Curated by Paata Ivanisvili, \emph{Constant maximal
 Paper on Part~B, (iv)--(vi), without $\R^{14}$ and $\R^{26}$ in (vi): Curated by Paata Ivanisvili, \emph{Convex bodies with constant projections and constant maximal sections in most directions}
 (\texttt{paper/constant-projections-maximal-sections/main.pdf}, 25~pp.; paper final, passed two independent paper audits).\\
 Paper on Part~B, (vii), (viii): Curated by Paata Ivanisvili, \emph{Real-analytic perturbations of the ball with constant maximal sections and constant projections}
-(\texttt{paper/constant-maximal-sections-analytic/main.pdf}, 19~pp.; paper final, passed two independent paper audits). It contains complete proofs of (vii) and (viii).\par}
+(\texttt{paper/constant-maximal-sections-analytic/main.pdf}, 19~pp.; paper final, passed two independent paper audits). It contains complete proofs of (vii) and (viii).\\
+Paper on Part~B, (ix): Curated by Paata Ivanisvili, \emph{Convex bodies with partial symmetries, constant maximal sections and constant projections}
+(\texttt{paper/constant-maximal-sections-symmetry/main.pdf}, 19~pp.; draft, paper audit pending).\\
+Paper on Part~B, (x)--(xii): Curated by Paata Ivanisvili, \emph{Constant maximal sections and constant projections: rotations of high order and almost counterexamples}
+(\texttt{paper/constant-maximal-sections-rotations/main.pdf}, 10~pp.; draft, paper audit pending).\par}
 
 \begin{thebibliography}{ANRY23}
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
@@ -353,6 +414,8 @@ Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
 10.1112/plms/pdn007; arXiv:0704.2712.
 \bibitem[Car39]{Car39} \'E.~Cartan, \emph{Sur des familles remarquables d'hypersurfaces isoparam\'etriques dans les espaces sph\'eriques}, Math.~Z. \textbf{45} (1939),
 335--367, DOI 10.1007/BF01580289.
+\bibitem[Dad85]{Dad85} J.~Dadok, \emph{Polar coordinates induced by actions of compact Lie groups}, Trans. Amer. Math. Soc. \textbf{288} (1985), no.~1, 125--137, DOI
+10.1090/S0002-9947-1985-0773051-1.
 \bibitem[Fir70]{Fir70} W.~J.~Firey, \emph{Convex bodies of constant outer $p$-measure}, Mathematika \textbf{17} (1970),
 21--27.
 \bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58},

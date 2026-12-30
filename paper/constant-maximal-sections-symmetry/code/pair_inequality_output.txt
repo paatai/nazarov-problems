@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+g++ -O2 -o pair_inequality pair_inequality.cpp; ./pair_inequality
+VERIFIED for k in [0.02, pi/6]: 6532 k-intervals (ratio 1.0005), 375623 boxes, by I1/I2/I3: 283273/54288/38062, smallest a-width 5.05e-06
+./pair_inequality 1.0003
+VERIFIED for k in [0.02, pi/6]: 10885 k-intervals (ratio 1.0003), 624746 boxes, by I1/I2/I3: 470796/90517/63433, smallest a-width 4.20e-06

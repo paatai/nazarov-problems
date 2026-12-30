@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+smallest relative margin 0.0359 at kappa=0.0200, a=1.0272

@@ -1,0 +1,962 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Convex bodies with partial symmetries, constant maximal sections and constant projections},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\OO}{\mathbb{O}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Sd}{S^{d-1}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\pa}{\partial}
+\newcommand{\vr}{\varrho}
+\newcommand{\bc}{\mathbf{c}}
+\newcommand{\bs}{\mathbf{s}}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\inte}{int}
+\DeclareMathOperator{\cl}{cl}
+
+\begin{document}
+
+\title[Bodies with partial symmetries]{Convex bodies with partial symmetries,\\ constant maximal sections and constant projections}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A20; Secondary 52A38, 53C35, 57S15, 33E05}
+\keywords{Convex body, maximal section, inner section function, projection function, constant brightness, Bonnesen's question, polar action, Weyl chamber, isoparametric hypersurface, elliptic integrals}
+
+\begin{abstract}
+For a convex body $K\subset\R^d$ and a unit vector $u$ let $P_K(u)$ be the volume of the orthogonal projection of $K$ to $u^\perp$, and let $M_K(u)$ be the largest volume of a section of $K$ by a hyperplane orthogonal to $u$. Bonnesen asked whether $K$ must be a ball if both functions are constant and $d\ge3$. The question is open, and we do not answer it. We consider bodies that are invariant under a compact connected group $G$ of rotations of a linear subspace $E\subset\R^d$; the group acts trivially on the orthogonal complement of $E$. Suppose that the action of $G$ on $E$ is polar, that $-x$ lies in the orbit of $x$ for every $x\in E$, and that $P_K-M_K$ is constant on the unit sphere of $E$. We prove that $K$ is then invariant under all rotations of $E$. The same conclusion holds for two groups without the second property: for $SO(3)$ on the space of real symmetric $3\times3$ matrices with trace zero, and for $SU(3)$ on the space of complex Hermitian $3\times3$ matrices with trace zero. Here it is sufficient that $P_K-M_K$ is constant near one orbit. No smoothness is assumed. Hence no body with such a symmetry answers Bonnesen's question in the negative, and with earlier results it follows that the same is true for every body whose symmetry group has an orbit of codimension at most one in the unit sphere. In the case of $SO(3)$ one inequality between explicit functions of two variables is verified by a computer with rigorous error bounds.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+A \emph{convex body} is a compact convex set $K\subset\R^d$ with nonempty interior. For a unit vector $u$ and $t\in\R$ let
+\[
+A_K(u,t)=\vol_{d-1}\big(K\cap\{v:\ip vu=t\}\big),\qquad M_K(u)=\max_{t\in\R}A_K(u,t),\qquad P_K(u)=\vol_{d-1}(K|u^\perp),
+\]
+where $K|u^\perp$ is the orthogonal projection of $K$ to $u^\perp$. We call $M_K$ the maximal section function and $P_K$ the projection function of $K$; they are also known as the inner section function and the brightness function. A section of $K$ by a hyperplane orthogonal to $u$ projects isometrically into $K|u^\perp$, so $M_K\le P_K$. For a ball both functions are constant. Bonnesen asked for the converse. The question is Problem~1 in the survey of Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S7]{ANRY23}:
+\begin{quote}
+Does there exist a convex body $K\subset\R^3$ for which all maximal sections and all projections have the same area (possibly different for sections and projections) but which is not a ball?
+\end{quote}
+Nazarov, Ryabogin and Zvavitch note that ``in any dimension $d\ge3$, it is not even known whether the conditions $M_K\equiv c_1$, $P_K\equiv c_2$ are incompatible for $c_1<c_2$'' \cite[p.~2]{NRZ13}. If $c_1=c_2$, then $K$ is a ball \cite[remark after Question~10]{RYZ12}; for $d=3$ this is already in a paper of Bonnesen \cite[p.~271]{Bon26}. A convex body that is not a ball and for which $M_K$ and $P_K$ are constant will be called a \emph{counterexample}. \emph{We do not answer the question.} We show that a counterexample does not have certain symmetries.
+
+If $K$ is symmetric with respect to a hyperplane $u^\perp$, then $K|u^\perp=K\cap u^\perp$, hence $P_K(u)=M_K(u)$ for this one direction $u$. So $c_1=c_2$, and $K$ is a ball. In particular no body of revolution is a counterexample. If $K$ has a centre of symmetry and $P_K$ is constant, then $K$ is a ball by Aleksandrov's projection theorem \cite[Theorem~3.3.6]{Gar06}. The bodies in this paper have in general neither a mirror hyperplane nor a centre of symmetry.
+
+\subsection{Results}\label{ss:results}
+Let $\R^d=E\oplus F$ be an orthogonal decomposition, and let $S(E)$ be the unit sphere of $E$. Let $G\subset O(E)$ be a compact connected group. It acts on $\R^d$ by $g(x,y)=(gx,y)$ for $x\in E$ and $y\in F$. The case $F=\{0\}$ is allowed. The orbit of $x$ is denoted by $Gx$. The action of $G$ on $E$ is called \emph{polar} if there is a linear subspace $\Sigma\subset E$ that meets every orbit, and that is orthogonal to the orbit $Gx$ at every point $x\in\Sigma$. We call $\Sigma$ a \emph{cross-section} of the action.
+
+\begin{theorem}\label{t:polar}
+Let $\dim E\ge2$, let the action of $G$ on $E$ be polar, and let $-x\in Gx$ for all $x\in E$. Let $K\subset\R^d$ be a $G$-invariant convex body for which $P_K-M_K$ is constant on $S(E)$. Then $K$ is invariant under $O(E)$.
+\end{theorem}
+
+The hypotheses on $G$ are satisfied for $G=SO(E)$, for $SO(p)\times SO(q)$ with $p\ne q$ acting on the real $p\times q$ matrices, and for the adjoint representation of a compact connected Lie group whose Weyl group contains $-1$, for example $SO(2k+1)$ and $Sp(k)$. Dadok \cite{Dad85} proved that every polar action of a connected group on a Euclidean space has the same orbits as the isotropy representation of a symmetric space. We use only general facts about polar actions, not this classification. If $F=\{0\}$, then $K=-K$ in Theorem~\ref{t:polar}, and for constant $P_K$ the theorem is contained in Aleksandrov's theorem. The new case is $F\ne\{0\}$.
+
+In the next theorem $-x\in Gx$ does not hold for all $x$. Let $\FF$ be $\R$ or $\C$, and let $E$ be the real vector space of the Hermitian $3\times3$ matrices over $\FF$ with trace zero, with the scalar product $\tr(xy)$. The group $G=SO(3)$ for $\FF=\R$, and $G=SU(3)$ for $\FF=\C$, acts on $E$ by $g\cdot x=gxg^*$. So $\dim E=5$ or $\dim E=8$.
+
+\begin{theorem}\label{t:matrices}
+Let $\R^d=E\oplus F$, where $E$ is one of these two spaces of matrices, and let $K\subset\R^d$ be a convex body that is invariant under $SO(3)$ or $SU(3)$, respectively. If $P_K-M_K$ is constant in a neighbourhood of the orbit $\{u\in S(E):\det u=0\}$ in $S(E)$, then $K$ is invariant under $O(E)$.
+\end{theorem}
+
+\begin{corollary}\label{c:ball}
+Let $K$ be as in Theorem~\textup{\ref{t:polar}} or as in Theorem~\textup{\ref{t:matrices}}. If $P_K$ and $M_K$ are constant on $\Sd$, then $K$ is a ball.
+\end{corollary}
+
+\begin{proof}
+By the theorems $K$ is invariant under $O(E)$, so $K$ is symmetric with respect to $u^\perp$ for every $u\in S(E)$. As we have seen in Section~\ref{ss:question}, this implies that $K$ is a ball.
+\end{proof}
+
+The next theorem is about groups whose orbits are as large as possible.
+
+\begin{theorem}\label{t:large}
+Let $\R^d=E\oplus F$ with $\dim E\ge3$, and let $\Gamma\subset O(E)$ be a closed group that has an orbit of codimension at most one in $S(E)$. Let $K\subset\R^d$ be a $\Gamma$-invariant convex body for which $P_K$ and $M_K$ are constant.
+\begin{enumerate}
+\item[(a)] If $\dim E\notin\{14,26\}$, then $K$ is a ball.
+\item[(b)] If $\dim E\in\{14,26\}$, then $K$ is a ball, except possibly if there is an isometry of $E$ to the space of the Hermitian $3\times3$ matrices with trace zero over the quaternions or the octonions that maps the orbits of the identity component of $\Gamma$ to the orbits of $Sp(3)$ or $F_4$.
+\end{enumerate}
+\end{theorem}
+
+For $F=\{0\}$ the exceptional case in (b) has been settled in \cite{N110}: $K$ is a ball there, too. (This is not proved in the present paper; for $\dim E=26$ the proof uses exact computer algebra. For bodies near a ball see \cite[Theorem~3]{CPMS}.) So \emph{no counterexample in $\R^d$, $d\ge3$, has a symmetry group with an orbit of codimension at most one in $\Sd$.} For $d=5$ this is new; for $d\ne5$ it was known. For $F\ne\{0\}$ Theorem~\ref{t:large} is new, except for bodies with a mirror hyperplane.
+
+Some comments may be useful.
+
+(1) For $d\le4$ our theorems give nothing new: the groups $G$ in question contain all rotations of a two-dimensional subspace, or they have the same orbits as such a group, and then $K$ has a mirror hyperplane. So they say nothing new about the case $d=3$ of the original question.
+
+(2) In Theorem~\ref{t:matrices} the hypothesis concerns the directions near one orbit only. For comparison: in every dimension $d\ge3$ there are smooth convex bodies of revolution, not balls, for which $P_K$ is constant and $M_K$ is constant on an open set of directions whose complement has arbitrarily small measure \cite[Theorem~1]{CPMS}. So for bodies of revolution constancy on a large open set is not sufficient.
+
+(3) In Theorem~\ref{t:polar} and Theorem~\ref{t:matrices} one cannot conclude that $K$ is a ball, because every $O(E)$-invariant body satisfies the hypotheses.
+
+(4) The two groups in the exceptional case of Theorem~\ref{t:large}(b) belong to the same family as those in Theorem~\ref{t:matrices}. Our proof of Theorem~\ref{t:matrices} compares terms of second order. For these two groups the quadratic form of Proposition~\ref{p:form} is not positive for all pairs of angles (we checked this only numerically), and the argument does not apply.
+
+\subsection{What was known}\label{ss:known}
+Each of the two conditions alone has solutions that are not balls. For constant $P_K$ this goes back to Blaschke, see \cite{Gar06}; for constant $M_K$ it was proved by Nazarov, Ryabogin and Zvavitch \cite{NRZ13,NRZ14}. According to the update of Gardner's book from September 2026, parts (ii) and (iii) of its Problem~8.9 ``appear to be open'' \cite[p.~37]{Gar26}; part~(ii) is Bonnesen's question \cite[Section~4]{GRYZ12}. Near the ball the question has been answered for some classes of bodies: for bodies whose support functions are spherical polynomials of bounded degree if $d=3$ \cite[Theorem~D]{CS}, and for bodies whose support functions are close to $1$ on a certain large complex neighbourhood of the sphere \cite[Theorem~1.4]{RAP}.
+
+For the groups of Theorem~\ref{t:large} with $F=\{0\}$ it was proved in \cite[Theorem~3]{CPMS} that $K$ is a ball if $d\notin\{5,8,14,26\}$, and in these four dimensions if $K$ is close to a ball in the Hausdorff metric. In \cite[Theorem~4]{CPMS} closeness is not needed for $d=8$; this is the case $\FF=\C$, $F=\{0\}$ of Theorem~\ref{t:matrices}. The dimensions $14$ and $26$ were settled in \cite{N110}. These proofs use linear relations between $P_K$ and the volumes of the central sections. Such a relation for $d=5$ involves all directions, and it was not known how to use it for bodies that are far from the ball. As far as we know, the theorems of this paper are new.
+
+\subsection{Ideas of the proofs}\label{ss:ideas}
+Let $z=(x,y)$, $x\in E$, $y\in F$, be a point of $\pa K$, and let $N\in E$ be the $E$-component of the outer unit normal at $z$. For $u\in S(E)$ Cauchy's formula and the divergence theorem express $P_K(u)-A_K(u,t)$ as an integral over $\pa K$ of a function of $\ip xu$ and $\ip Nu$ only. Since $K$ is $G$-invariant, we may average this function over $G$. Moreover $\ip xN=\max_{g\in G}\ip{gx}N$, because $gz\in K$. So the pair $(x,N)$ is in a special position: up to an element of $G$ both vectors lie in the same closed Weyl chamber. We have to show that $N$ is a multiple of $x$ almost everywhere.
+
+\emph{Theorem~\ref{t:polar}.} Since $-u\in Gu$, the largest section orthogonal to $u\in S(E)$ passes through the origin. So the hypothesis says that $P_K-A_K(\cdot,0)$ is equal to a constant $c_0$ on $S(E)$. We integrate this equation against two measures on $S(E)$. The first one is chosen such that the integrand on $\pa K$ becomes $f_1(N)-\ip N{\nabla f_1(x)}$ with $f_1(x)=\max_{g\in G}\ip{gx}\xi$ for a fixed vector $\xi$. This function is linear on every Weyl chamber, so the integrand is zero, and $c_0=0$. The second one is the rotation invariant measure. Here the integrand is a positive multiple of $|N|-\ip N{x/|x|}$. As the integral is a multiple of $c_0=0$, $N$ is a multiple of $x$.
+
+\emph{Theorem~\ref{t:matrices}.} Let $q=\diag(1,0,-1)/\sqrt2$. Then $-q\in Gq$, but $-u\notin Gu$ for most directions $u$ near $q$, and the largest section orthogonal to $u$ need not pass through the origin. Let $u_\eps$, $|\eps|$ small, be the unit diagonal matrices near $q$. We expand the averaged integrand for $P_K(u_\eps)-A_K(u_\eps,t)$ at $\eps=t=0$ to second order. The linear terms vanish. The result is a quadratic form in $(\eps,t)$ for each pair $(x,N)$. The main point is that this form is positive definite if $N$ is not a multiple of $x$. On the other hand, the minimum of $P_K(u_\eps)-A_K(u_\eps,t)$ over $t$ is $P_K(u_\eps)-M_K(u_\eps)$, and this does not depend on $\eps$ by hypothesis. So the integral of the quadratic forms over $\pa K$ is degenerate, and $N$ is a multiple of $x$ almost everywhere. No integral over all directions is used, and the slices of $K$ parallel to $E$ may have different shapes.
+
+For $SU(3)$ the coefficients of the quadratic forms are elementary functions, by the formula of Harish-Chandra. If $\theta$ and $\theta'$ are the angles of $x$ and $N$ in the Weyl chamber, then the ratio of the two sides of the inequality for the determinant is $\frac49$ for all $\theta\ne\theta'$. For $SO(3)$ the coefficients contain products of complete elliptic integrals, and the ratio tends to $1$ if $\theta$ tends to a wall of the chamber. We prove the inequality by hand near the wall. In the remaining compact range it is an inequality between explicit functions of two variables with a margin of more than three percent. There we verify it by a computer, in two independent ways, with ball arithmetic and with interval arithmetic.
+
+There is another proof of Theorem~\ref{t:matrices} for $SO(3)$ under the stronger hypothesis that $P_K-M_K$ is constant on $S(E)$. It compares a weighted mean of $M_K-A_K(\cdot,0)$ over $S(E)$ with an integral over $\pa K$. It is contained in the records of the problem \cite{N110}.
+
+\subsection{Organization and conventions}\label{ss:org}
+Section~\ref{s:prelim} contains the formulas for sections and projections. Theorem~\ref{t:polar} is proved in Section~\ref{s:polar}. In Section~\ref{s:red} we reduce Theorem~\ref{t:matrices} to a statement about pairs of angles, Proposition~\ref{p:form}. Section~\ref{s:exp} contains the expansion of second order for both groups. Proposition~\ref{p:form} is proved for $SU(3)$ in Section~\ref{s:su3} and for $SO(3)$ in Sections~\ref{s:so3}--\ref{s:pos}. Theorem~\ref{t:large} is proved in Section~\ref{s:large}, and Section~\ref{s:open} contains open questions.
+
+We write $a_+=\max(a,0)$ and $a_-=\max(-a,0)$. The letter $\cH^j$ denotes the $j$-dimensional Hausdorff measure. The derivative of a function $\varphi(g)$ on $G$ in the direction of an element $X$ of the Lie algebra is the derivative of $\varphi(\exp(sX)g)$ at $s=0$. The letters $C$ and $c$ denote positive constants that may change from line to line; they are absolute unless something else is said.
+
+\section{Sections, projections and slices}\label{s:prelim}
+
+In this section $G\subset O(E)$ is a compact connected group with no fixed vector in $E\setminus\{0\}$, $e=\dim E\ge2$, and $K\subset\R^d=E\oplus F$ is a $G$-invariant convex body. The groups in Theorem~\ref{t:polar} have no fixed vector $x\ne0$, because $-x\in Gx$; those in Theorem~\ref{t:matrices} act irreducibly.
+
+For $\cH^{d-1}$-almost every $z\in\pa K$ the outer unit normal exists. We write $z=(x,y)$ and denote the normal by $(N,N_F)$, with $x,N\in E$ and $y,N_F\in F$. So $x$ and $N$ are functions on $\pa K$. For $u\in S(E)$ we write $a(u,t)=A_K(u,t)$. If $(x,y)$ is an interior point of $K$, then so is the mean value $(0,y)$ of $(gx,y)$ over $G$. Hence $K$ has interior points $(0,y)$, and the hyperplanes $\{\ip\cdot u=t\}$, $u\in S(E)$, meet the interior of $K$ if $|t|$ is small.
+
+Let $u\in S(E)$, and let the hyperplane $\{\ip\cdot u=t\}$ meet the interior of $K$. Then
+\begin{equation}\label{e:basic}
+P_K(u)=\frac12\int_{\pa K}|\ip Nu|\dd\cH^{d-1},\qquad a(u,t)=\int_{\pa K\cap\{\ip xu>t\}}\ip Nu\dd\cH^{d-1}.
+\end{equation}
+The first formula is due to Cauchy \cite[Section~5.3]{Sch14}. The second one is the divergence theorem for the constant vector field $u$ on $K\cap\{\ip\cdot u>t\}$. If we use the other half of $K$ also, we get
+\begin{equation}\label{e:central}
+a(u,0)=\frac12\int_{\pa K}\sgn\ip xu\,\ip Nu\dd\cH^{d-1}.
+\end{equation}
+
+Let $\Omega$ be the interior of the projection of $K$ to $F$ (a point if $F=\{0\}$), and let $K_y=\{x\in E:(x,y)\in K\}$ for $y\in\Omega$.
+
+\begin{lemma}\label{l:slices}
+\begin{enumerate}
+\item[(a)] For $y\in\Omega$ the slice $K_y$ is a $G$-invariant convex body in $E$ with $0\in\inte K_y$. For every Borel function $\phi\ge0$ on $\pa K$
+\begin{equation}\label{e:coarea}
+\int_{\pa K}|N|\,\phi\dd\cH^{d-1}=\int_\Omega\int_{\pa K_y}\phi(x,y)\dd\cH^{e-1}(x)\dd y,
+\end{equation}
+and for almost every $y\in\Omega$ the vector $N/|N|$ is the outer unit normal of $K_y$ at $\cH^{e-1}$-almost every $x\in\pa K_y$.
+\item[(b)] If $Z\subset S(E)$ is a null set, then $N=0$ for almost all $z\in\pa K$ with $x\ne0$ and $x/|x|\in Z$. The set $\{z\in\pa K:x=0\}$ is a null set.
+\item[(c)] If $N=|N|x/|x|$ for almost all $z\in\pa K$ with $N\ne0$, then $K$ is invariant under $O(E)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $y\in\Omega$, then $K$ has an interior point $(x,y)$, and so $(0,y)$ is an interior point, as above. Hence $0\in\inte K_y$. The Jacobian of the projection of the hyperplane $(N,N_F)^\perp$ to $F$ is $|N|$. So \eqref{e:coarea} is the coarea formula; the points of $\pa K$ that lie over the boundary of $\Omega$ contribute nothing, because this boundary is a null set in $F$. The statement about the normals is clear at every point where $\pa K$ is differentiable and $N\ne0$, and by \eqref{e:coarea} these are almost all points of $\pa K_y$ for almost every $y$.
+
+(b) In polar coordinates $\pa K_y$ is the graph of a Lipschitz function over $S(E)$. So the points $x\in\pa K_y$ with $x/|x|\in Z$ form a null set, and the first statement follows from \eqref{e:coarea}. The set $\{x=0\}$ is contained in $F$, and $\dim F=d-e<d-1$.
+
+(c) By (a) the outer normal of $K_y$ at $x$ is $x/|x|$ for almost every $x\in\pa K_y$, for almost every $y\in\Omega$. Then the radial function of $K_y$ is a Lipschitz function with the gradient $0$ almost everywhere, so it is constant, and $K_y$ is a ball with the centre $0$. As $K_y$ depends continuously on $y\in\Omega$, this holds for all $y\in\Omega$. Since $K$ is the closure of its part over $\Omega$, $K$ is invariant under $O(E)$.
+\end{proof}
+
+\begin{lemma}\label{l:even}
+Let $u\in S(E)$ and $-u\in Gu$. Then $a(u,-t)=a(u,t)$ for all $t$, and $M_K(u)=a(u,0)$.
+\end{lemma}
+
+\begin{proof}
+An element $g\in G$ with $gu=-u$ maps $K\cap\{\ip\cdot u=t\}$ onto $K\cap\{\ip\cdot u=-t\}$. By the Brunn--Minkowski theorem \cite[Theorem~7.1.1]{Sch14} $a(u,\cdot)^{1/(d-1)}$ is concave on the interval where the section is not empty. An even function with this property has a maximum at $0$.
+\end{proof}
+
+\section{Polar actions: proof of Theorem~\ref{t:polar}}\label{s:polar}
+
+\subsection{Facts on polar actions}\label{ss:polarfacts}
+Let the action of the compact connected group $G$ on $E$ be polar, with the cross-section $\Sigma$. Let $W$ be the group of the restrictions to $\Sigma$ of the elements $g\in G$ with $g\Sigma=\Sigma$. Since $G$ is connected, $W$ is a finite group generated by reflections, and
+\begin{equation}\label{e:weylorbit}
+Gx\cap\Sigma=Wx\qquad(x\in\Sigma);
+\end{equation}
+see \cite[Proposition~6 and the remark after it]{Dad85} and \cite[Chapter~5]{PT88}. The hyperplanes of $\Sigma$ that are fixed by a reflection in $W$ are called \emph{mirrors}. The connected components of the complement of the mirrors in $\Sigma$ are called \emph{chambers}. We call $x\in E$ \emph{regular} if $\dim Gx$ is maximal among all orbits and $Gx$ meets no mirror. We need three facts.
+
+(i) \emph{If $x\in\Sigma$ and $\dim Gx$ is maximal, then $\Sigma$ is the orthogonal complement of the tangent space $T_xGx$.} By definition $\Sigma\subset(T_xGx)^\perp$. The map $G\times\Sigma\to E$, $(g,s)\mapsto gs$, is onto. At $(g,s)$ the image of its differential is $g(T_sGs+\Sigma)$. By Sard's theorem this is $E$ at some point. So $\dim\Sigma+\max_s\dim Gs\ge\dim E$, and (i) follows.
+
+(ii) \emph{The vectors that are not regular form a null set in $E$ and in $S(E)$.} The set where $\dim Gx$ is not maximal is a proper real algebraic subset of $E$, because $\dim Gx$ is the rank of the linear map $X\mapsto Xx$ on the Lie algebra. For a mirror $H$ the map $G\times H\to E$, $(g,s)\mapsto gs$, has rank at most $\dim H+\max_s\dim Gs=\dim E-1$ everywhere, by (i). So its image is a null set. All these sets are invariant under multiplication by positive numbers, so their intersections with $S(E)$ are null sets, too.
+
+(iii) \emph{The points $x\in\Sigma$ for which $\dim Gx$ is maximal are dense in $\Sigma$.} The other points of $\Sigma$ form an algebraic subset, and it is proper because $\Sigma$ meets every orbit.
+
+\begin{lemma}\label{l:chamber}
+Let $x\in\Sigma$ be regular, and let $\cC$ be the chamber that contains $x$.
+\begin{enumerate}
+\item[(a)] If $N\in E$ and $\ip xN=\max_{g\in G}\ip{gx}N$, then $N\in\cl\cC$.
+\item[(b)] Let $\xi\in\Sigma$ be regular, let $f_1(v)=\max_{g\in G}\ip{gv}\xi$ for $v\in E$, and let $\eta$ be the point of $W\xi$ in $\cC$. Then $f_1$ is differentiable at $x$, $\nabla f_1(x)=\eta$, and $f_1(N)=\ip N\eta$ for all $N\in\cl\cC$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The function $g\mapsto\ip{gx}N$ has a maximum at the unit element. So $N$ is orthogonal to $T_xGx$, and $N\in\Sigma$ by (i). Let $s\in W$ be a reflection and let $\beta$ be a unit normal of its mirror. As $sx\in Gx$, $0\le\ip xN-\ip{sx}N=2\ip x\beta\ip N\beta$. So no mirror separates $x$ and $N$, and $N\in\cl\cC$.
+
+(b) We have $f_1(v)=\max\{\ip v\zeta:\zeta\in G\xi\}$, so $f_1$ is the support function of the convex hull of $G\xi$. Let $\zeta\in G\xi$ be a point where the maximum for $v=x$ is attained. For every $X$ in the Lie algebra of $G$ we get $0=\ip x{X\zeta}=-\ip{Xx}\zeta$. So $\zeta\in(T_xGx)^\perp=\Sigma$, and $\zeta\in W\xi$ by \eqref{e:weylorbit}. The group $W$ acts simply transitively on the chambers. For $v\in\cl\cC$ and $w\in W$, $w\ne1$, we have $\ip v\eta\ge\ip v{w\eta}$, with a strict inequality for $v\in\cC$, because $\eta-w\eta$ is a nonnegative combination, not zero, of the inner normals of $\cC$ \cite[Section~1.12]{Hum90}. So $\eta$ is the only point of $G\xi$ where the maximum for $v=x$ is attained. Hence $f_1$ is differentiable at $x$ with the gradient $\eta$ \cite[Corollary~1.7.3]{Sch14}. If $N\in\cl\cC$ and $\dim GN$ is maximal, then the points where the maximum for $v=N$ is attained are again in $\Sigma$, so $f_1(N)=\max_{w\in W}\ip N{w\eta}=\ip N\eta$. By (iii) and continuity this holds for all $N\in\cl\cC$.
+\end{proof}
+
+\subsection{Test functions}
+Let $\sigma$ be the rotation invariant probability measure on $S(E)$, and let $\varpi=\int_{S(E)}|\ip uv|\dd\sigma(v)$, which does not depend on $u\in S(E)$.
+
+\begin{lemma}\label{l:test}
+Let $G$ and $K$ be as in Theorem~\textup{\ref{t:polar}}, and let $c_0$ be the constant value of $P_K-M_K$ on $S(E)$. Let $f:E\to\R$ be convex, even and positively homogeneous of degree $1$, and let $f$ be differentiable at $x$ for almost all $z\in\pa K$ with $N\ne0$. Then
+\[
+\int_{\pa K}\big(f(N)-\ip N{\nabla f(x)}\big)\dd\cH^{d-1}=\frac{2c_0}\varpi\int_{S(E)}f\dd\sigma .
+\]
+Here the integrand is $0$ if $N=0$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l:even} $M_K(u)=a(u,0)$ for all $u\in S(E)$. So \eqref{e:basic} and \eqref{e:central} give
+\begin{equation}\label{e:c0}
+\frac12\int_{\pa K}\big(|\ip Nu|-\sgn\ip xu\,\ip Nu\big)\dd\cH^{d-1}=c_0\qquad(u\in S(E)).
+\end{equation}
+Suppose first that $f$ is smooth on $E\setminus\{0\}$. The cosine transform is a bijection of the space of the even smooth functions on $S(E)$, because it multiplies the spherical harmonics of even degree $k$ by numbers that are not $0$ and whose inverses grow at most like a power of $k$ \cite[Section~3.4]{Gro96}. So there is an even smooth function $\rho$ with
+\[
+f(v)=\int_{S(E)}|\ip vu|\,\rho(u)\dd\sigma(u),\qquad\nabla f(v)=\int_{S(E)}\sgn\ip vu\,u\,\rho(u)\dd\sigma(u)\quad(v\ne0),
+\]
+and $\int f\dd\sigma=\varpi\int\rho\dd\sigma$. We multiply \eqref{e:c0} by $2\rho(u)$ and integrate. This gives the claim, because $x\ne0$ almost everywhere.
+
+In the general case let $\psi_j\ge0$ be smooth functions on $O(E)$ with integral $1$ for the Haar measure, whose supports shrink to the unit element, and let $f_j(v)=\int_{O(E)}f(hv)\psi_j(h)\dd h$. The functions $f_j$ are even, homogeneous of degree $1$ and smooth on $E\setminus\{0\}$. They converge to $f$ uniformly on bounded sets, and their gradients are bounded by the Lipschitz constant of $f$. If $f$ is differentiable at $v$, then $\nabla f_j(v)\to\nabla f(v)$, because the gradient of a convex function is continuous on the set where it exists \cite[Theorem~25.5]{Roc70}. So the claim for $f$ follows by dominated convergence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:polar}}]
+Let $\xi\in\Sigma$ be regular and let $f_1$ be as in Lemma~\ref{l:chamber}(b). The function $f_1$ is convex, homogeneous of degree $1$ and $G$-invariant. It is even, because $-v\in Gv$ for all $v$. So $f_1\ge f_1(0)=0$. As $f_1(\xi)\ge|\xi|^2>0$, we have $\int f_1\dd\sigma>0$.
+
+By Lemma~\ref{l:slices}(b) and fact (ii), $x$ is regular for almost all $z\in\pa K$ with $N\ne0$. Let $z$ be such a point. The set $K$, the measure $\cH^{d-1}$ on $\pa K$ and the function $f_1$ are $G$-invariant, and the normal at $gz$ is $(gN,N_F)$. So we may assume that $x\in\Sigma$. For $g\in G$ we have $gz\in K$, and hence $\ip{gx}N+\ip y{N_F}\le\ip xN+\ip y{N_F}$. By Lemma~\ref{l:chamber} $f_1$ is differentiable at $x$, and
+\[
+f_1(N)-\ip N{\nabla f_1(x)}=\ip N\eta-\ip N\eta=0 .
+\]
+So Lemma~\ref{l:test} for $f=f_1$ says that $c_0\int f_1\dd\sigma=0$, and hence $c_0=0$. Now we apply Lemma~\ref{l:test} to $f(v)=|v|$:
+\[
+\int_{\pa K}\Big(|N|-\frac{\ip Nx}{|x|}\Big)\dd\cH^{d-1}=0 .
+\]
+The integrand is nonnegative. So $N=|N|x/|x|$ almost everywhere, and $K$ is invariant under $O(E)$ by Lemma~\ref{l:slices}(c).
+\end{proof}
+
+\section{Two spaces of matrices: reduction to pairs of angles}\label{s:red}
+
+\subsection{Notation}\label{ss:notation}
+In Sections~\ref{s:red}--\ref{s:pos} $\FF$ is $\R$ or $\C$, $m=\dim_\R\FF\in\{1,2\}$, $E$ is the space of the Hermitian $3\times3$ matrices over $\FF$ with trace zero, $\ip xy=\tr(xy)$, and $G=SO(3)$ or $G=SU(3)$ acts by $g\cdot x=gxg^*$. So $\dim E=3m+2$. Let
+\[
+q=\tfrac1{\sqrt2}\diag(1,0,-1),\qquad q'=\tfrac1{\sqrt6}\diag(-1,2,-1),
+\]
+and for $\theta\in\R$
+\[
+x(\theta)=\cos\theta\,q+\sin\theta\,q',\qquad x'(\theta)=-\sin\theta\,q+\cos\theta\,q',\qquad u_\eps=x(\eps).
+\]
+The diagonal entries of $x(\theta)$ are
+\begin{equation}\label{e:entries}
+x_1=\tfrac{\cos\theta}{\sqrt2}-\tfrac{\sin\theta}{\sqrt6},\quad x_2=\tfrac{2\sin\theta}{\sqrt6},\quad x_3=-\tfrac{\cos\theta}{\sqrt2}-\tfrac{\sin\theta}{\sqrt6},\qquad\det x(\theta)=-\tfrac{\sin3\theta}{3\sqrt6},
+\end{equation}
+and
+\begin{equation}\label{e:roots}
+x_1-x_2=\sqrt2\sin(\tfrac\pi6-\theta),\qquad x_2-x_3=\sqrt2\sin(\tfrac\pi6+\theta),\qquad x_1-x_3=\sqrt2\cos\theta .
+\end{equation}
+So $x_1\ge x_2\ge x_3$ if and only if $|\theta|\le\frac\pi6$, up to multiples of $2\pi$, and the inequalities are strict for $|\theta|<\frac\pi6$. Every orbit of $G$ in $S(E)$ contains exactly one $x(\theta)$ with $|\theta|\le\frac\pi6$. The orbit $\{u\in S(E):\det u=0\}$ is $Gq$. For $|\theta|\le\frac\pi6$ let $\kappa(\theta)=\frac\pi6-|\theta|$ be the distance to the walls.
+
+There is an element $w_0\in G$ that exchanges the first and the third basis vector up to signs. It satisfies $w_0\cdot q=-q$ and $w_0\cdot q'=q'$. Hence
+\begin{equation}\label{e:w0}
+-u_\eps=w_0\cdot u_{-\eps}\in Gu_{-\eps},\qquad x(-\theta)=-w_0\cdot x(\theta).
+\end{equation}
+Let $\dd g$ be the Haar probability measure on $G$. We regard functions on $G$ as random variables and denote the mean value over $G$ by $\E$.
+
+\subsection{The angles of a point and of the normal}
+\begin{lemma}\label{l:angles}
+Let $z=(x,y)\in\pa K$ be a point with $x\ne0$ at which the outer normal exists and $N\ne0$. There are $g\in G$ and unique $\theta,\theta'\in[-\frac\pi6,\frac\pi6]$ with $g\cdot x=|x|\,x(\theta)$ and $g\cdot N=|N|\,x(\theta')$. For almost all $z\in\pa K$ with $N\ne0$ we have $|\theta|<\frac\pi6$.
+\end{lemma}
+
+\begin{proof}
+As in Section~\ref{s:polar}, $\ip xN=\max_{g\in G}\ip{g\cdot x}N$. The derivative at the unit element is $\tr([X,x]N)=\tr(X[x,N])=0$ for all skew-Hermitian matrices $X$ over $\FF$ with trace zero. Since $[x,N]$ is itself such a matrix, it is $0$. So $x$ and $N$ can be diagonalized by the same $g\in G$; let $x_i$, $N_i$ be the diagonal entries. If we exchange two of the basis vectors, $\ip xN$ does not increase, and so $(x_i-x_j)(N_i-N_j)\ge0$ for all $i,j$. Hence we can choose $g$ such that both sequences are nonincreasing. The angles are unique, because they are determined by the orbits of $x$ and of $N$. The set of all $u\in S(E)$ with two equal eigenvalues is a null set, and Lemma~\ref{l:slices}(b) gives the last statement.
+\end{proof}
+
+So $\theta$ and $\theta'$ are functions on $\{z\in\pa K:x\ne0,\,N\ne0\}$. They depend measurably on $z$.
+
+\subsection{The kernel}
+For $\theta,\theta'\in[-\frac\pi6,\frac\pi6]$ and $\eps,\tau\in\R$ we consider the random variables
+\[
+X=\ip{x(\theta)}{g\cdot u_\eps},\qquad Y=\ip{x(\theta')}{g\cdot u_\eps}\qquad(g\in G),
+\]
+and we put
+\begin{equation}\label{e:W}
+\cW(\theta,\theta';\eps,\tau)=\E[Y_+]-\E[Y1_{\{X>\tau\}}]=\E[Y_+1_{\{X\le\tau\}}]+\E[Y_-1_{\{X>\tau\}}]\ge0 .
+\end{equation}
+Since $E$ is irreducible, $\E Y=0$, and hence $\E[Y_+]=\frac12\E|Y|$. The function $\cW$ is bounded by $1$, and $\cW(\theta,\theta;0,0)=0$. If we average \eqref{e:basic} over the points $g\cdot z$, $g\in G$, we obtain
+\begin{equation}\label{e:kernel}
+P_K(u_\eps)-a(u_\eps,t)=\int_{\pa K}|N|\;\cW\Big(\theta,\theta';\eps,\frac t{|x|}\Big)\dd\cH^{d-1}
+\end{equation}
+for all $\eps$ and all $t$ for which the hyperplane $\{\ip\cdot{u_\eps}=t\}$ meets the interior of $K$, in particular for all small $|t|$.
+
+If $\theta,\theta'$ are replaced by $-\theta,-\theta'$, then the joint distribution of $X$ and $Y$ becomes that of $-X$ and $-Y$, because $x(-\theta)=-w_0\cdot x(\theta)$. The distribution of $X$ has no atoms, since $X$ is a nonconstant real-analytic function on $G$. As $\E Y=0$, it follows that
+\begin{equation}\label{e:reflect}
+\cW(-\theta,-\theta';\eps,\tau)=\cW(\theta,\theta';\eps,-\tau).
+\end{equation}
+
+\begin{lemma}\label{l:measure}
+There is $C_K<\infty$ such that for every Borel function $\phi\ge0$ on $[0,\frac\pi6]$
+\[
+\int_{\pa K}|N|\,\big(1+|x|^{-2}\big)\,\phi(\kappa(\theta))\dd\cH^{d-1}\le C_K\int_0^{\pi/6}\phi(\kappa)\,\kappa^m\dd\kappa .
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{e:coarea} it is sufficient to prove this for the slices $L=K_y$, with a constant that does not depend on $y\in\Omega$. Let $\vr$ be the radial function of $L$, and $n=\dim E-1\ge4$. The angle between $x$ and the outer normal $N$ of $L$ is $|\theta'-\theta|\le\frac\pi3$. So $\cH^n$ on $\pa L$ has the density $\vr^n/\cos(\theta'-\theta)\le2\vr^n$ with respect to the surface measure of $S(E)$, and $(1+\vr^{-2})\vr^n\le R^n+R^{n-2}$ with $R=\max_{z\in K}|x|$. By Weyl's integration formula the angle $\theta$ of a random point of $S(E)$ has a density proportional to $\big((x_1-x_2)(x_2-x_3)(x_1-x_3)\big)^m=(\frac1{\sqrt2}\cos3\theta)^m$, and $\cos3\theta=\sin3\kappa(\theta)\le3\kappa(\theta)$.
+\end{proof}
+
+\subsection{The quadratic form and the end of the proof}
+
+\begin{proposition}\label{p:form}
+For $|\theta|<\frac\pi6$ and $|\theta'|\le\frac\pi6$ there are $c=c(\theta,\theta')\in\R$, $b=b(\theta,\theta')\in\R$ and $D=D(\theta,\theta')\in(-\infty,\infty]$ such that the form $\fq_{\theta,\theta'}(\eps,\tau)=c\tau^2+2b\eps\tau+D\eps^2$ has the following properties. Here $D\cdot0=0$, also if $D=\infty$.
+\begin{enumerate}
+\item[(Q1)] If $(\eps_j,\tau_j)\to0$, $\rho_j=(\eps_j^2+\tau_j^2)^{1/2}>0$ and $(\eps_j,\tau_j)/\rho_j\to(\eps_*,\tau_*)$, then
+\[
+\liminf_{j\to\infty}\rho_j^{-2}\big(\cW(\theta,\theta';\eps_j,\tau_j)-\cW(\theta,\theta';0,0)\big)\ge\tfrac12\fq_{\theta,\theta'}(\eps_*,\tau_*).
+\]
+\item[(Q2)] $c>0$. If $\theta'\ne\theta$, then $cD>b^2$. If $\theta'=\theta$, then $b=D=0$.
+\item[(Q3)] There are absolute constants $C$ and $\eps_0>0$ such that
+\[
+\cW(\theta,\theta';\eps,\tau)-\cW(\theta,\theta';0,0)\ge-C\kappa(\theta)^{-3/2}(\eps^2+\tau^2)\qquad(|\eps|\le\eps_0,\ \tau\in\R).
+\]
+\end{enumerate}
+\end{proposition}
+
+By (Q2) the form $\fq_{\theta,\theta'}$ is positive definite if $\theta'\ne\theta$, and it is $c\tau^2$ if $\theta'=\theta$. The proposition is proved in Sections~\ref{s:exp}--\ref{s:pos}. For $SU(3)$ the exponent $-\frac32$ in (Q3) can be replaced by $-1$.
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:matrices}} from Proposition~\textup{\ref{p:form}}]
+Let $P_K-M_K=c_0$ in a neighbourhood of $Gq$ in $S(E)$, and put
+\[
+\Delta(\eps,t)=P_K(u_\eps)-a(u_\eps,t)=\int_{\pa K}|N|\,\cW(\theta,\theta';\eps,t/|x|)\dd\cH^{d-1}.
+\]
+As $-q\in Gq$, Lemma~\ref{l:even} gives $M_K(q)=a(q,0)$, and hence $\Delta(0,0)=c_0$.
+
+\emph{Step 1.} \emph{Let $(\eps_j,t_j)\to0$, $\rho_j=(\eps_j^2+t_j^2)^{1/2}>0$ and $(\eps_j,t_j)/\rho_j\to(\eps_*,t_*)$. Then}
+\begin{equation}\label{e:fatou}
+\liminf_{j\to\infty}\rho_j^{-2}\big(\Delta(\eps_j,t_j)-\Delta(0,0)\big)\ge\frac12\int_{\pa K}|N|\,\fq_{\theta,\theta'}\Big(\eps_*,\frac{t_*}{|x|}\Big)\dd\cH^{d-1}\ge0 .
+\end{equation}
+For almost every $z$ with $N\ne0$ the lower limit of $\rho_j^{-2}\big(\cW(\theta,\theta';\eps_j,t_j/|x|)-\cW(\theta,\theta';0,0)\big)$ is at least $\frac12\fq_{\theta,\theta'}(\eps_*,t_*/|x|)$, by (Q1) and because $\fq$ is homogeneous. By (Q3) these quotients are at least $-C\kappa(\theta)^{-3/2}(1+|x|^{-2})$. This function multiplied by $|N|$ is integrable by Lemma~\ref{l:measure}, because $\int_0\kappa^{-3/2}\kappa\dd\kappa<\infty$. So \eqref{e:fatou} follows from Fatou's lemma. The last inequality follows from (Q2).
+
+\emph{Step 2.} Let $\eps_j=0$. Then the integral in \eqref{e:fatou} is $\int|N|\,c\,|x|^{-2}\dd\cH^{d-1}>0$. So $a(q,t)<a(q,0)$ for small $t\ne0$. As $a(q,\cdot)^{1/(d-1)}$ is concave on its support, $t=0$ is the only maximum point of $a(q,\cdot)$. For small $|\eps|$ let $t(\eps)$ be a maximum point of $a(u_\eps,\cdot)$. We claim that $t(\eps)\to0$ as $\eps\to0$. Otherwise there is a sequence $\eps_j\to0$ with $t(\eps_j)\to t_1\ne0$. The function $a$ is upper semicontinuous, because $K$ is compact and convex, and $P_K$ is continuous. So
+\[
+a(q,t_1)\ge\limsup_ja(u_{\eps_j},t(\eps_j))=\limsup_jM_K(u_{\eps_j})=\lim_jP_K(u_{\eps_j})-c_0=P_K(q)-c_0=a(q,0),
+\]
+a contradiction.
+
+\emph{Step 3.} For all small $\eps\ne0$ we have $\Delta(\eps,t(\eps))=P_K(u_\eps)-M_K(u_\eps)=c_0=\Delta(0,0)$. We choose $\eps_j\to0$, $\eps_j\ne0$, such that the directions of $(\eps_j,t(\eps_j))$ converge to a unit vector $(\eps_*,t_*)$. By \eqref{e:fatou} $\fq_{\theta,\theta'}(\eps_*,t_*/|x|)=0$ for almost all $z\in\pa K$ with $N\ne0$. Since $c>0$, this implies $\eps_*\ne0$. Now (Q2) shows that $\theta'=\theta$ for almost all $z$ with $N\ne0$. So $N=|N|x/|x|$ almost everywhere on $\{N\ne0\}$, and $K$ is invariant under $O(E)$ by Lemma~\ref{l:slices}(c).
+\end{proof}
+
+\begin{remark}
+For $\FF=\C$ and $F=\{0\}$ the theorem was proved in \cite[Section~8]{CPMS} with three explicit identities for $P_K-A_K(\cdot,0)$ near $q$ and the Cauchy--Schwarz inequality. That proof can also be carried over to $F\ne\{0\}$ by integration over the slices $K_y$. The factors $9$ and $4$ in \cite{CPMS} correspond to the ratio $b^2/(cD)=\frac49$ in Section~\ref{s:su3}.
+\end{remark}
+
+\section{The expansion of second order}\label{s:exp}
+
+In this section $G$ is $SO(3)$ or $SU(3)$. We use the notation $\cW(\theta,\theta';\eps,\tau)$, $X$, $Y$ of Section~\ref{s:red}, and we put
+\[
+\alpha=\theta'-\theta,\qquad X_0=\ip{x(\theta)}{g\cdot q},\quad X_1=\ip{x(\theta)}{g\cdot q'},\qquad X=\cos\eps\,X_0+\sin\eps\,X_1 .
+\]
+Since $x(\theta')=\cos\alpha\,x(\theta)+\sin\alpha\,x'(\theta)$,
+\begin{equation}\label{e:Y}
+Y=\cos\alpha\,X+\sin\alpha\,\pa_\theta X .
+\end{equation}
+If $\phi$ is a random variable, then $\E[\phi\,\delta(X-s)]$ denotes the density at $s$ of the measure $B\mapsto\E[\phi1_{\{X\in B\}}]$, if this density exists and is continuous near $s$.
+
+\begin{lemma}\label{l:regular}
+\begin{enumerate}
+\item[(a)] Let $|\theta_0|<\frac\pi6$. For $(\theta,\eps,s)$ near $(\theta_0,0,0)$ the functions $\E[\phi1_{\{X>s\}}]$ and $\E[\phi\,\delta(X-s)]$ are smooth in $(\theta,\eps,s)$, if $\phi$ is a smooth function of $g$ and of these parameters.
+\item[(b)] The map $g\mapsto gw_0$ preserves $\dd g$. It changes the signs of $X_0$ and $\pa_\theta X_0$, and it does not change $X_1$ and $\pa_\theta X_1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The derivative of $g\mapsto\ip{x(\theta)}{g\cdot q}$ in the direction $T$ is $\tr(x(\theta)[T,g\cdot q])=\tr(T[g\cdot q,x(\theta)])$. If it vanishes for all $T$, then $g\cdot q$ commutes with $x(\theta)$. For $|\theta|<\frac\pi6$ the eigenvalues of $x(\theta)$ are distinct, so $g\cdot q$ is a diagonal matrix. The diagonal matrices in $Gq$ are the matrices $x(\frac{k\pi}3)$, $k\in\Z$. So the critical values are $\cos(\theta-\frac{k\pi}3)$, and none of them is $0$. Hence $0$ is a regular value of $X_0$ for $\theta=\theta_0$. The claim follows, because $G$ is compact.
+
+(b) We have $(gw_0)\cdot q=-g\cdot q$ and $(gw_0)\cdot q'=g\cdot q'$ by \eqref{e:w0}.
+\end{proof}
+
+For $|\theta|<\frac\pi6$ we define the smooth functions
+\begin{equation}\label{e:functions}
+\mu(\theta)=\E|X_0|,\quad A(\theta)=\E[\delta(X_0)],\quad\Psi(\theta)=\E[X_1\delta(X_0)],\quad\Xi(\theta)=\E[X_1^2\delta(X_0)],\quad h=\Xi-\tfrac12\mu .
+\end{equation}
+The function $\mu$ is continuous on $[-\frac\pi6,\frac\pi6]$. As $X_0$ takes positive and negative values, the level set $\{X_0=0\}$ is not empty, and so $A(\theta)>0$.
+
+\begin{lemma}\label{l:expansion}
+Let $|\theta|<\frac\pi6$ and
+\begin{equation}\label{e:cb}
+c=\cos\alpha\,A(\theta)-\sin\alpha\,A'(\theta),\qquad b=\sin\alpha\,\Psi'(\theta).
+\end{equation}
+\begin{enumerate}
+\item[(a)] For all $\theta'\in[-\frac\pi6,\frac\pi6]$ the function $R(\eps,\tau)=\E[Y1_{\{X>\tau\}}]$ is smooth near $(0,0)$, and $\nabla R(0,0)=0$, $\pa_\tau^2R(0,0)=-c$, $\pa_\eps\pa_\tau R(0,0)=-b$.
+\item[(b)] If $|\theta'|<\frac\pi6$, then $\cW(\theta,\theta';\cdot,\cdot)$ is smooth near $(0,0)$, its gradient at $(0,0)$ is $0$, and its second derivatives are $\pa_\tau^2\cW=c$, $\pa_\eps\pa_\tau\cW=b$ and $\pa_\eps^2\cW=D$ with
+\begin{equation}\label{e:D}
+D=h(\theta')-\cos\alpha\,h(\theta)-\sin\alpha\,h'(\theta).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $Y_0$ and $Y_1$ be the values of $Y$ and $\pa_\eps Y$ at $\eps=0$. By \eqref{e:Y} and Lemma~\ref{l:regular}(b) the map $g\mapsto gw_0$ changes the sign of $Y_0$ and keeps $Y_1$. So $\pa_\tau R(0,0)=-\E[Y_0\delta(X_0)]=0$ and
+\[
+\pa_\eps R(0,0)=\E[Y_11_{\{X_0>0\}}]+\E[Y_0X_1\delta(X_0)]=\tfrac12\E[Y_1]+0=0 .
+\]
+Next, $\pa_\tau R=-\E[Y\delta(X-\tau)]=-\tau\cos\alpha\,\E[\delta(X-\tau)]-\sin\alpha\,\E[\pa_\theta X\,\delta(X-\tau)]$ by \eqref{e:Y}, and $\E[\pa_\theta X\,\delta(X-\tau)]=\pa_\theta\,\E[1_{\{X>\tau\}}]$. For $\eps=0$ the derivative of the last function with respect to $\tau$ at $\tau=0$ is $-\pa_\theta\E[\delta(X_0)]=-A'(\theta)$. This gives $\pa_\tau^2R(0,0)=-c$. For $\tau=0$ we have $\pa_\tau R=-\sin\alpha\,\pa_\theta\E[1_{\{X>0\}}]$, and $\pa_\eps\E[1_{\{X>0\}}]=\E[X_1\delta(X_0)]=\Psi(\theta)$ at $\eps=0$. So $\pa_\eps\pa_\tau R(0,0)=-b$.
+
+(b) We have $\cW=\E[Y_+]-R$. Let $f(\eps;\theta)=\E|X|$. Since $\E Y=0$, $\E[Y_+]=\frac12f(\eps;\theta')$, which is a smooth function of $\eps$ near $0$ for $|\theta'|<\frac\pi6$, and $\E[Y1_{\{X>0\}}]=\frac12\E[Y\sgn X]$. As $\E[\pa_\theta X\sgn X]=\pa_\theta f(\eps;\theta)$, \eqref{e:Y} gives
+\begin{equation}\label{e:Wzero}
+\cW(\theta,\theta';\eps,0)=\tfrac12\big(f(\eps;\theta')-\cos\alpha\,f(\eps;\theta)-\sin\alpha\,\pa_\theta f(\eps;\theta)\big).
+\end{equation}
+At $\eps=0$ we have $\pa_\eps f=\E[X_1\sgn X_0]=0$ by Lemma~\ref{l:regular}(b), and
+\begin{equation}\label{e:fee}
+\pa_\eps^2f(0;\theta)=2\E[X_1^2\delta(X_0)]-\E|X_0|=2h(\theta).
+\end{equation}
+So the gradient of $\cW$ at $(0,0)$ is $0$, and $\pa_\eps^2\cW(0,0)=D$. The other two derivatives follow from (a), because $\E[Y_+]$ does not depend on $\tau$.
+\end{proof}
+
+By Lemma~\ref{l:expansion}(b) property (Q1) holds for $|\theta'|<\frac\pi6$, with the coefficients \eqref{e:cb} and \eqref{e:D}. For $\theta'=\theta$ we have $\alpha=0$, so $c=A(\theta)>0$ and $b=D=0$. This is the last part of (Q2).
+
+\begin{lemma}\label{l:evenY}
+For fixed $\theta'\in[-\frac\pi6,\frac\pi6]$ the mean value $\E[Y_+]$ is an even function of $\eps$, and $\E[Y_+](\eps)\ge\E[Y_+](0)-\eps^2$ for $|\eps|\le1$.
+\end{lemma}
+
+\begin{proof}
+We have $\E[Y_+]=\frac12\E|Y|$, and this is even in $\eps$ because $-u_\eps\in Gu_{-\eps}$. With $Y=\cos\eps\,Y_0+\sin\eps\,Y_1$ and $|p+r|+|p-r|\ge2|p|$ we get $\E|Y|\ge\cos\eps\,\E|Y_0|\ge\E|Y_0|-\eps^2$, since $|Y_0|\le1$.
+\end{proof}
+
+\section{Proof of Proposition~\ref{p:form} for \texorpdfstring{$SU(3)$}{SU(3)}}\label{s:su3}
+
+Let $G=SU(3)$. For $\eps\in\R$ and $k\in\Z$ let $\vartheta_k(\eps)=\frac{k\pi}3+(-1)^k\eps$. For $k=0,\dots,5$ these are the angles of the six matrices that arise from $u_\eps$ by permutations of the diagonal entries, and $(-1)^k$ is the sign of the permutation. If $\psi$ is a function on $\R$ with $\psi'''=\chi$, then for $\cos3\theta\cos3\eps\ne0$
+\begin{equation}\label{e:HC}
+\E\big[\chi(X)\big]=\frac4{\cos3\theta\cos3\eps}\sum_{k=0}^5(-1)^k\psi\big(\cos(\theta-\vartheta_k(\eps))\big).
+\end{equation}
+For $\chi(s)=e^{\lambda s}$ this is the formula of Harish-Chandra \cite{HC57}, see also \cite{IZ80} and \cite[(8.2)]{CPMS}. The general case follows by superposition. The sum is $0$ for polynomials $\psi$ of degree at most $2$, so the choice of $\psi$ does not matter; the factor $4$ can be checked with $\chi=1$, $\psi(s)=s^3/6$, $\theta=\eps=0$.
+
+\subsection{The coefficients}
+Let $|\theta|<\frac\pi6$. For $(\eps,\tau)$ near $(0,0)$ exactly the terms with $k=0,1,5$ have $\cos(\theta-\vartheta_k)>\tau$. With $\chi=1_{(\tau,\infty)}$ and $\psi(s)=\frac16(s-\tau)_+^3$ we get
+\[
+\E[1_{\{X>\tau\}}]=\frac2{3\cos3\theta\cos3\eps}\Big[(\cos(\theta-\eps)-\tau)^3-(\cos(\theta-\tfrac\pi3+\eps)-\tau)^3-(\cos(\theta+\tfrac\pi3+\eps)-\tau)^3\Big].
+\]
+The function $A$ is $-\pa_\tau$ of this at $(0,0)$, and $\Psi$ is $\pa_\eps$ of it. We use that the sum of $\cos^2(\theta\pm\frac\pi3)$ is $1-\frac12\cos2\theta$, that $4\cos^2s\sin s=\sin s+\sin3s$, and that $\cos3\theta=\cos\theta(2\cos2\theta-1)$, and find
+\begin{align}
+A(\theta)&=\frac2{\cos3\theta}\big(\cos2\theta-\tfrac12\big)=\frac1{\cos\theta},\label{e:Asu}\\
+\Psi(\theta)&=\frac2{\cos3\theta}\cdot\frac{2\sin\theta-\sin3\theta}4=-\frac{\sin\theta}{2\cos\theta}.\label{e:Psisu}
+\end{align}
+With $\chi(s)=|s|$ and $\psi(s)=\frac1{24}s^3|s|$ all six terms contribute. As $\cos^4s=\frac18(3+4\cos2s+\cos4s)$, we get for $|\theta|+|\eps|<\frac\pi6$
+\[
+f(\eps;\theta)=\E|X|=\frac{-3+8\cos2\theta\cos2\eps+2\cos4\theta\cos4\eps}{24\cos3\theta\cos3\eps}.
+\]
+Hence
+\[
+\mu(\theta)=\frac{2\cos2\theta+5}{24\cos\theta}=\frac1{8\cos\theta}+\frac{\cos\theta}6,\qquad2h(\theta)=\pa_\eps^2f(0;\theta)=9\mu(\theta)-\frac83\cos\theta=\frac9{8\cos\theta}-\frac76\cos\theta .
+\]
+If $h$ is a linear combination of $\cos\theta$ and $\sin\theta$, then the expression \eqref{e:D} is $0$. So only the term $\frac9{16\cos\theta}$ of $h$ contributes to $D$. With \eqref{e:cb} and $\alpha=\theta'-\theta$ we obtain
+\begin{equation}\label{e:coeffsu}
+c=\frac{\cos\theta'}{\cos^2\theta},\qquad b=-\frac{\sin\alpha}{2\cos^2\theta},\qquad D=\frac9{16}\cdot\frac{\sin^2\alpha}{\cos\theta'\cos^2\theta}.
+\end{equation}
+For $D$ we used $\cos^2\theta-\cos\theta'(\cos\alpha\cos\theta+\sin\alpha\sin\theta)=\cos^2\theta-\cos\theta'\cos(\theta'-2\theta)=\sin^2\alpha$. Therefore
+\[
+cD-b^2=\Big(\frac9{16}-\frac14\Big)\frac{\sin^2\alpha}{\cos^4\theta},\qquad\frac{b^2}{cD}=\frac49\quad(\theta'\ne\theta).
+\]
+This proves (Q2) for $|\theta'|\le\frac\pi6$, if we define $c$, $b$ and $D$ by \eqref{e:coeffsu} also for $\theta'=\pm\frac\pi6$.
+
+\subsection{Normals on the walls}\label{ss:wallsu}
+We have to show (Q1) for $\theta'=\pm\frac\pi6$. By Lemma~\ref{l:expansion}(a) it suffices that $f(\cdot;\pm\frac\pi6)$ is of class $C^2$ near $0$, and that $\pa_\eps^2f(0;\theta)$ converges to $\pa_\eps^2f(0;\pm\frac\pi6)$ as $\theta\to\pm\frac\pi6$; then $\pa_\eps^2\big(\frac12f(\eps;\theta')-R(\eps,0)\big)$ at $\eps=0$ is the limit of the numbers $D(\theta,\theta'')$ for $\theta''\to\theta'$, which is $D(\theta,\theta')$. Let $T(\theta,\eps)$ be the sum in \eqref{e:HC} for $\psi(s)=\frac1{24}s^3|s|$. This is a function of class $C^3$. The reflection $\theta\mapsto\frac\pi3-\theta$ maps the set of the angles $\vartheta_k(\eps)$ to itself and changes the signs $(-1)^k$. So $T(\frac\pi3-\theta,\eps)=-T(\theta,\eps)$, and $T(\frac\pi6,\eps)=0$ for all $\eps$. Hence
+\[
+f(\eps;\theta)=\frac{4(\theta-\frac\pi6)}{\cos3\theta\cos3\eps}\int_0^1(\pa_\theta T)\big(\tfrac\pi6+s(\theta-\tfrac\pi6),\eps\big)\dd s
+\]
+is of class $C^2$ in $\eps$, and $\pa_\eps^2f$ is continuous in $(\theta,\eps)$ up to $\theta=\frac\pi6$. For $\theta'=-\frac\pi6$ we use the reflection $\theta\mapsto-\frac\pi3-\theta$.
+
+\subsection{Property (Q3)}
+Let $|\theta|<\frac\pi6$ and $\kappa=\kappa(\theta)$. By symmetry let $\theta\ge0$. Let $|\eps|\le\frac14$. As $0\le\cW\le1$, (Q3) is clear for $|\tau|\ge1$. Let $|\tau|\le1$, and let
+\[
+U(\theta;\eps,\tau)=\sum_{k=0}^5(-1)^k\big(\cos(\theta-\vartheta_k(\eps))-\tau\big)_+^4 .
+\]
+This function is of class $C^3$, and its derivatives of order $3$ are Lipschitz continuous, with absolute constants. As before, $U(\frac\pi6;\eps,\tau)=0$ for all $\eps$ and $\tau$. So all derivatives of $U$ with respect to $(\eps,\tau)$ of order at most $3$ vanish for $\theta=\frac\pi6$, and they are at most $C\kappa$. By \eqref{e:HC}
+\[
+\E(X-\tau)_+=\frac U{6\cos3\theta\cos3\eps},\qquad\E[1_{\{X>\tau\}}]=-\pa_\tau\E(X-\tau)_+ ,\qquad\E[\pa_\theta X1_{\{X>\tau\}}]=\pa_\theta\E(X-\tau)_+ .
+\]
+By \eqref{e:Y} the function $R=\E[Y1_{\{X>\tau\}}]$ is equal to $\cos\alpha\,(1-\tau\pa_\tau)\E(X-\tau)_++\sin\alpha\,\pa_\theta\E(X-\tau)_+$. Since $\cos3\theta=\sin3\kappa\ge c\kappa$, its second derivatives with respect to $(\eps,\tau)$ are at most
+\[
+\frac{C\kappa}{\cos3\theta}+\frac C{\cos3\theta}+\frac{C\kappa}{\cos^23\theta}\le\frac C\kappa .
+\]
+As $\nabla R(0,0)=0$, Taylor's formula gives $R(\eps,\tau)-R(0,0)\le C\kappa^{-1}(\eps^2+\tau^2)$. Together with Lemma~\ref{l:evenY} this is (Q3), with the exponent $-1$. So Proposition~\ref{p:form} and Theorem~\ref{t:matrices} are proved for $SU(3)$. \qed
+
+\section{The group \texorpdfstring{$SO(3)$}{SO(3)}: explicit coefficients}\label{s:so3}
+
+In Sections~\ref{s:so3}--\ref{s:pos} $G=SO(3)$. In this section we compute the functions \eqref{e:functions} and prove (Q1) for $\theta'=\pm\frac\pi6$.
+
+\subsection{Elliptic integrals}
+Let $|\theta|<\frac\pi6$, $x=x(\theta)$, with the diagonal entries $x_1>x_2>x_3$. We write $g\cdot q=(v_1v_1^T-v_3v_3^T)/\sqrt2$, where $(v_1,v_2,v_3)$ is a random orthonormal basis of $\R^3$, and $v=v_2$; so $v$ is uniformly distributed on the unit sphere $S^2$, and $g\cdot q'=(3vv^T-1)/\sqrt6$. Let $\lambda_+\ge\lambda_-$ be the eigenvalues of the quadratic form $w\mapsto w^Txw$ on the plane $v^\perp$. For given $v$ the pair $(v_1,v_3)$ is rotated by a uniform random angle in this plane. Since $v^Txv=\tr x-\lambda_+-\lambda_-=-(\lambda_++\lambda_-)$, we get
+\begin{equation}\label{e:X01}
+X_0=\frac{\lambda_+-\lambda_-}{\sqrt2}\cos\chi,\qquad X_1=-\sqrt{\tfrac32}\,(\lambda_++\lambda_-),
+\end{equation}
+where $\chi$ is uniformly distributed on $[0,2\pi]$ and independent of $v$. The numbers $\lambda_\pm$ are the solutions of $\sum_iv_i^2/(x_i-\lambda)=0$, and $x_3\le\lambda_-\le x_2\le\lambda_+\le x_1$. They are the sphero-conal coordinates on $S^2$. Let
+\[
+p(\lambda)=(\lambda-x_1)(\lambda-x_2)(\lambda-x_3)=\lambda^3-\tfrac12\lambda+\tfrac{\sin3\theta}{3\sqrt6}.
+\]
+The metric of $S^2$ is $\frac14(\lambda_+-\lambda_-)\big(\frac{\dd\lambda_+^2}{|p(\lambda_+)|}+\frac{\dd\lambda_-^2}{|p(\lambda_-)|}\big)$, and the eight octants of $S^2$ have the same image. So for functions $\phi$ of $(\lambda_+,\lambda_-)$
+\begin{equation}\label{e:conal}
+\E\phi=\frac1{2\pi}\int_{x_2}^{x_1}\int_{x_3}^{x_2}\phi\;\frac{\lambda_+-\lambda_-}{|p(\lambda_+)p(\lambda_-)|^{1/2}}\dd\lambda_-\dd\lambda_+ .
+\end{equation}
+Let $I_\pm=\int|p|^{-1/2}\dd\lambda$ and $J_\pm=\sqrt6\int\lambda|p|^{-1/2}\dd\lambda$, where the interval of integration is $[x_2,x_1]$ for the sign $+$ and $[x_3,x_2]$ for the sign $-$. The integral of $p'|p|^{-1/2}$ over each of these intervals is $0$, and $p'=3\lambda^2-\frac12$. So $\int\lambda^2|p|^{-1/2}\dd\lambda=\frac16I_\pm$. The density of $\rho\cos\chi$ at $0$ is $\frac1{\pi\rho}$, and $\E|\cos\chi|=\frac2\pi$. With $C_0=\frac{\sqrt2}{2\pi^2}$ the formulas \eqref{e:X01} and \eqref{e:conal} give
+\begin{equation}\label{e:IJ}
+\begin{gathered}
+A=C_0I_+I_-,\qquad\Psi=-\tfrac12C_0(J_+I_-+I_+J_-),\\
+\mu=\tfrac13C_0(I_+I_--J_+J_-),\qquad\Xi=\tfrac12C_0(I_+I_-+J_+J_-).
+\end{gathered}
+\end{equation}
+For $\phi=1$ \eqref{e:conal} gives $J_+I_--I_+J_-=2\pi\sqrt6$. We square this identity and use \eqref{e:IJ}:
+\begin{equation}\label{e:legendre}
+3A\mu=A^2-\Psi^2+\frac3{\pi^2}.
+\end{equation}
+Let $\mathsf K$ be the complete elliptic integral of the first kind. The substitutions $\lambda=x_3+(x_2-x_3)\sin^2\varphi$ and $\lambda=x_1-(x_1-x_2)\sin^2\varphi$ and \eqref{e:roots} give
+\begin{equation}\label{e:A}
+A(\theta)=\frac{2\,\mathsf K(k)\,\mathsf K(k')}{\pi^2\cos\theta},\qquad k^2=\frac{\sin(\frac\pi6+\theta)}{\cos\theta},\quad k'^2=1-k^2=\frac{\sin(\frac\pi6-\theta)}{\cos\theta}.
+\end{equation}
+
+\subsection{Differential equations}
+Let $\bs=\sin3\theta$, $\bc=\cos3\theta$, and let a prime denote the derivative with respect to $\theta$, except in $k'$, $\theta'$ and $p'$.
+
+\begin{lemma}\label{l:ode}
+For $|\theta|<\frac\pi6$ we have $I_\pm'=\frac{\bs I_\pm-J_\pm}{2\bc}$ and $J_\pm'=\frac{I_\pm-\bs J_\pm}{2\bc}$. Consequently
+\begin{equation}\label{e:ode}
+A'=\frac{\bs A+\Psi}\bc,\qquad\Psi'=-\frac{3\mu}{2\bc},\qquad\mu'=\frac23A'-\frac\bs\bc\mu,\qquad h=A-2\mu,\qquad h''+h=\frac{9\mu}{2\bc^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $\pa_\theta p=\bc/\sqrt6$. Let $Q_1=(\sqrt6\lambda^2+\bs\lambda-\frac{\sqrt6}3)/\bc$ and $Q_2=(\sqrt6\,\bs\lambda^2+\lambda-\frac{\sqrt6}3\bs)/\bc$. One verifies the polynomial identities
+\[
+-\frac\bc{2\sqrt6}=\frac{\bs-\sqrt6\lambda}{2\bc}\,p+Q_1'p-\tfrac12Q_1p',\qquad-\frac{\bc\lambda}2=\frac{1-\sqrt6\,\bs\lambda}{2\bc}\,p+Q_2'p-\tfrac12Q_2p',
+\]
+where the primes on the right side are derivatives with respect to $\lambda$. We divide by $p^{3/2}$ in the complex plane:
+\[
+\pa_\theta\big(p^{-1/2}\big)=\frac{\bs-\sqrt6\lambda}{2\bc}\,p^{-1/2}+\pa_\lambda\big(Q_1p^{-1/2}\big),\qquad\pa_\theta\big(\sqrt6\lambda p^{-1/2}\big)=\frac{1-\sqrt6\,\bs\lambda}{2\bc}\,p^{-1/2}+\pa_\lambda\big(Q_2p^{-1/2}\big).
+\]
+The integrals $I_\pm$ and $J_\pm$ are, up to a constant factor, integrals over a fixed closed curve around two zeros of $p$. So integration over these curves gives the first two equations. The first three equations in \eqref{e:ode} follow from \eqref{e:IJ}, and $h=\Xi-\frac12\mu=A-2\mu$ is an identity between the right sides of \eqref{e:IJ}. From these equations
+\[
+A''=\frac{4\bs}\bc A'+3A-\frac{3\mu}{2\bc^2},\qquad h'=-\frac13A'+\frac{2\bs}\bc\mu,\qquad\Big(\frac\bs\bc\Big)'=\frac3{\bc^2},
+\]
+and hence $h''+h=-\frac13A''+\frac{2\bs}\bc\mu'+\frac{6\mu}{\bc^2}+A-2\mu=\frac\mu{\bc^2}\big(\frac12+6-2\bs^2-2\bc^2\big)=\frac{9\mu}{2\bc^2}$.
+\end{proof}
+
+By the last equation in \eqref{e:ode} and the formula of variation of constants, the coefficients \eqref{e:cb} and \eqref{e:D} are for $|\theta'|<\frac\pi6$
+\begin{equation}\label{e:coeffso}
+\begin{gathered}
+c=\cos\alpha\,A(\theta)-\sin\alpha\,A'(\theta),\qquad b=-\frac32\,\sin\alpha\,\frac{\mu(\theta)}{\cos3\theta},\\
+D=\int_\theta^{\theta'}\sin(\theta'-s)(h''+h)(s)\dd s=\frac92\int_\theta^{\theta'}\sin(\theta'-s)\,\frac{\mu(s)}{\cos^2(3s)}\dd s .
+\end{gathered}
+\end{equation}
+
+\subsection{Normals on the walls}\label{ss:wallso}
+\begin{lemma}\label{l:wall}
+Let $|\theta|<\frac\pi6$ and $\theta'=\pm\frac\pi6$. Then \textup{(Q1)} holds with $c$ and $b$ from \eqref{e:coeffso} and with $D=\infty$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{e:reflect} we may assume that $\theta'=\frac\pi6$. We have $x(\frac\pi6)=(1-3e_3e_3^T)/\sqrt6$, where $e_3$ is the third basis vector. The vector $w=g^Te_3$ is uniformly distributed on $S^2$, and
+\[
+Y=-\sqrt{\tfrac32}\;w^Tu_\eps w=-\sqrt{\tfrac32}\,(\cos\eps\,V_1+\sin\eps\,V_2),\qquad V_1=\frac{w_1^2-w_3^2}{\sqrt2},\quad V_2=\frac{3w_2^2-1}{\sqrt6}.
+\]
+By Lemma~\ref{l:evenY} $\E|Y|$ is even in $\eps$. Since $|p+r|+|p-r|=2\max(|p|,|r|)$, we get
+\begin{equation}\label{e:wallY}
+\E|Y|(\eps)-\cos\eps\,\E|Y|(0)=\sqrt{\tfrac32}\;\E\big(|\sin\eps||V_2|-\cos\eps|V_1|\big)_+ .
+\end{equation}
+Near $w=\pm e_2$ we have $|V_2|\ge\frac1{\sqrt6}$, and for small $s>0$ the points near $\pm e_2$ with $|w_1^2-w_3^2|<s$ form a set of measure at least $c\,s\log\frac1s$. So the right side of \eqref{e:wallY} is at least $c\,\eps^2\log\frac1{|\eps|}$ for small $|\eps|$. Hence for every $M<\infty$ we have $\E[Y_+](\eps)-\E[Y_+](0)\ge M\eps^2$ for all sufficiently small $|\eps|$. By Lemma~\ref{l:expansion}(a)
+\[
+\cW(\theta,\tfrac\pi6;\eps,\tau)-\cW(\theta,\tfrac\pi6;0,0)\ge M\eps^2+\tfrac12c\tau^2+b\eps\tau-C\eps^2-o(\eps^2+\tau^2),
+\]
+where $C$ depends on $\theta$, but not on $M$. If $\eps_*=0$ in (Q1), this gives the lower bound $\frac12c\tau_*^2$. If $\eps_*\ne0$, we let $M\to\infty$, and the lower limit in (Q1) is $\infty$.
+\end{proof}
+
+So (Q1) is proved for $SO(3)$. If $\theta'=\pm\frac\pi6$, then $D=\infty$, and (Q2) says only that $c>0$.
+
+\section{The group \texorpdfstring{$SO(3)$}{SO(3)}: the lower bound (Q3)}\label{s:q3}
+
+By \eqref{e:reflect} we may assume that $\theta\in[0,\frac\pi6)$. Let $\kappa=\kappa(\theta)=\frac\pi6-\theta$, let $x_1>x_2>x_3$ be the diagonal entries of $x=x(\theta)$, and $\delta_0=x_1-x_2=\sqrt2\sin\kappa$. By \eqref{e:roots} and \eqref{e:entries} $x_1-x_3\ge1.2$, $x_2-x_3\ge0.7$ and $|x_3|\ge0.7$.
+
+\subsection{Large values of \texorpdfstring{$|\eps|+|\tau|$}{|eps|+|tau|}}
+As $0\le\cW\le1$, (Q3) is clear for $|\tau|\ge1$. Since $|u_\eps-q|\le|\eps|$, the random variables $X$ and $Y$ differ from their values $X_0$, $Y_0$ at $\eps=0$ by at most $|\eps|$, and hence
+\[
+\big|\cW(\theta,\theta';\eps,\tau)-\cW(\theta,\theta';0,0)\big|\le2|\eps|+\mathbb P\big(|X_0|\le|\eps|+|\tau|\big).
+\]
+With $R_0=(\lambda_+-\lambda_-)/\sqrt2$ we have $X_0=R_0\cos\chi$ by \eqref{e:X01}. So $\mathbb P(|X_0|\le s)\le\E\min(1,Cs/R_0)\le Cs^{1/2}\,\E R_0^{-1/2}$. In \eqref{e:conal} we use $\lambda_+-\lambda_-\le x_1-\lambda_-$ and $|p(\lambda_-)|=(x_1-\lambda_-)(x_2-\lambda_-)(\lambda_--x_3)$:
+\[
+\E R_0^{-1/2}\le C\,I_+\int_{x_3}^{x_2}\frac{\dd\lambda}{\sqrt{(x_2-\lambda)(\lambda-x_3)}}=\pi C\,I_+\le C .
+\]
+Here $I_+=2\mathsf K(k')(x_1-x_3)^{-1/2}$ is bounded, because $k'^2\le\frac12$ for $\theta\ge0$. So $|\cW(\theta,\theta';\eps,\tau)-\cW(\theta,\theta';0,0)|\le C(|\eps|+|\tau|)^{1/2}$ if $|\eps|+|\tau|\le2$. For every $c_1>0$ this is at most $C_{c_1}\kappa^{-3/2}(\eps^2+\tau^2)$ if $|\eps|+|\tau|\ge c_1\kappa$. By Lemma~\ref{l:evenY} it remains to show the following for $R(\eps,\tau)=\E[Y1_{\{X>\tau\}}]$.
+\begin{equation}\label{e:claimR}
+\text{\emph{There is $c_1>0$ with $R\in C^2$ and $|\nabla^2R|\le C\kappa^{-3/2}$ for $|\eps|+|\tau|\le c_1\kappa$.}}
+\end{equation}
+Indeed, $\nabla R(0,0)=0$ by Lemma~\ref{l:expansion}, and Taylor's formula gives $R(\eps,\tau)-R(0,0)\le C\kappa^{-3/2}(\eps^2+\tau^2)$.
+
+\subsection{Integration by parts}
+For $i<j$ let $D_{ij}$ be the derivative on $G$ in the direction of the matrix with the entries $1$ and $-1$ at the places $(i,j)$ and $(j,i)$. These derivatives preserve the measure $\dd g$. With $M=g\cdot u_\eps$ we have $X=\tr(xM)$ and $D_{ij}X=2(x_i-x_j)M_{ij}$. Let $|\nabla X|^2=\sum_{i<j}(D_{ij}X)^2$. If $\nabla X\ne0$ on $\{X=\tau\}$, then near this set we define the vector field $V=|\nabla X|^{-2}\sum_{i<j}(D_{ij}X)D_{ij}$. It satisfies $VX=1$ and $|\dv V|\le C|\nabla X|^{-2}$, because the second derivatives of $X$ are bounded. For smooth $\phi$ we get
+\[
+\pa_\tau\E[\phi\,\delta(X-\tau)]=\E\big[(V\phi+\phi\dv V)\,\delta(X-\tau)\big],\qquad\big|\pa_\tau\E[\phi\,\delta(X-\tau)]\big|\le C\|\phi\|_{C^1}\,\E\big[|\nabla X|^{-2}\delta(X-\tau)\big].
+\]
+All second derivatives of $R$ are sums of terms $\E[\phi1_{\{X>\tau\}}]$, $\E[\phi\,\delta(X-\tau)]$ and $\pa_\tau\E[\phi\,\delta(X-\tau)]$ with functions $\phi$ that are bounded in $C^1$. For example
+\[
+\pa_\eps^2R=\E\big[\pa_\eps^2Y1_{\{X>\tau\}}\big]+\E\big[(2\pa_\eps Y\pa_\eps X+Y\pa_\eps^2X)\,\delta(X-\tau)\big]-\pa_\tau\E\big[Y(\pa_\eps X)^2\delta(X-\tau)\big].
+\]
+So \eqref{e:claimR} follows if there is $c_1>0$ such that for $|\eps|+|\tau|\le c_1\kappa$
+\begin{equation}\label{e:claimgrad}
+\nabla X\ne0\ \text{ on }\{X=\tau\}\qquad\text{and}\qquad\E\big[|\nabla X|^{-2}\delta(X-\tau)\big]\le C\kappa^{-3/2}.
+\end{equation}
+For $\kappa\ge\kappa_1>0$ this follows from Lemma~\ref{l:regular}(a) and compactness, with constants that depend on $\kappa_1$. So we may assume that $\kappa\le\kappa_1$ with a small absolute constant $\kappa_1$.
+
+\subsection{A lower bound for the gradient}
+Let $M=g\cdot u_\eps$ and $\zeta=(M_{13},M_{23})$.
+
+\begin{lemma}\label{l:gradient}
+There are $c_1,\kappa_1,c>0$ such that for $\kappa\le\kappa_1$ and $|\eps|\le c_1\kappa$ we have $|\nabla X|\ge c(\kappa+|\zeta|)$ at all $g$ with $|X|\le c_1\kappa$.
+\end{lemma}
+
+\begin{proof}
+We have
+\[
+|\nabla X|^2=4\big(\delta_0^2M_{12}^2+(x_1-x_3)^2M_{13}^2+(x_2-x_3)^2M_{23}^2\big)\ge4\delta_0^2M_{12}^2+|\zeta|^2 .
+\]
+Let $c_4>0$ be a small constant. If $|\zeta|^2\ge c_4\kappa$, then $|\nabla X|\ge|\zeta|\ge\frac12|\zeta|+\frac12\sqrt{c_4\kappa}$, and we are done. Let $|\zeta|^2<c_4\kappa$. Let $w=g^Te_3$, and let $\nu_1>\nu_2>\nu_3$ be the diagonal entries of $u_\eps$; they are near $\frac1{\sqrt2},0,-\frac1{\sqrt2}$, and $|\nu_2|\le|\eps|$. Then $M_{33}=\sum_i\nu_iw_i^2$ and $|\zeta|^2=|u_\eps w|^2-M_{33}^2=\sum_i(\nu_i-M_{33})^2w_i^2$. So $|M_{33}-\nu_i|\le|\zeta|$ for some $i$. As $\tr x=\tr M=0$,
+\begin{equation}\label{e:Xform}
+X=\tr(xM)=\tfrac32x_3M_{33}+\tfrac12\delta_0(M_{11}-M_{22}).
+\end{equation}
+Hence $|M_{33}|\le C(|X|+\delta_0)\le C\kappa$, and so $i=2$ if $\kappa_1$ is small. Then $|\zeta|^2\ge c(w_1^2+w_3^2)$ and $|M_{33}-\nu_2|=|\sum_{i\ne2}(\nu_i-\nu_2)w_i^2|\le C|\zeta|^2$. This gives $|M_{33}|\le|\eps|+C|\zeta|^2\le(c_1+Cc_4)\kappa$, and with \eqref{e:Xform} $|M_{11}-M_{22}|\le C(c_1+c_4)\le\frac12$, if $c_1$ and $c_4$ are small. Since $\tr M=0$ and $\tr M^2=1$,
+\begin{equation}\label{e:M12}
+2M_{12}^2=1-2|\zeta|^2-\tfrac32M_{33}^2-\tfrac12(M_{11}-M_{22})^2\ge\tfrac12 .
+\end{equation}
+So $|\nabla X|\ge2\delta_0|M_{12}|\ge\delta_0\ge c\kappa\ge c'(\kappa+|\zeta|)$, where the last step uses $|\nabla X|\ge|\zeta|$ again.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\eqref{e:claimgrad}}{the estimate}}
+The first statement in \eqref{e:claimgrad} is contained in Lemma~\ref{l:gradient}. Let $|\eps|+|\tau|\le c_1\kappa$, $\kappa\le\kappa_1$, and let $r_0>0$ be a small absolute constant.
+
+\emph{The part with $|\zeta|\ge r_0$.} Let $\chi_1$ be a smooth function of $\zeta$ with $\chi_1=1$ for $|\zeta|\ge r_0$ and $\chi_1=0$ for $|\zeta|\le\frac12r_0$. On the support of $\chi_1$ the vector field $V_1=\big(\sum_{i=1,2}(D_{i3}X)^2\big)^{-1}\sum_{i=1,2}(D_{i3}X)D_{i3}$ is smooth with bounded derivatives, and $V_1X=1$. So $\E[\chi_1\delta(X-\tau)]=-\E\big[1_{\{X>\tau\}}(V_1\chi_1+\chi_1\dv V_1)\big]$ is bounded. As $|\nabla X|\ge r_0$ there, this part of the mean value in \eqref{e:claimgrad} is bounded.
+
+\emph{The part with $|\zeta|\le r_0$.} On $\{X=\tau\}$ we have $|M_{33}|\le C\kappa$ by \eqref{e:Xform}. As in the proof of Lemma~\ref{l:gradient}, $w=g^Te_3$ is near $\pm e_2$. With $w'=(w_1,w_3)$ and $w_2^2=1-|w'|^2$ we have
+\[
+c|w'|\le|\zeta|\le C|w'|,\qquad M_{33}=\nu_2+(\nu_1-\nu_2)w_1^2-(\nu_2-\nu_3)w_3^2 .
+\]
+For given $w$ the upper left $2\times2$ block of $M$ is rotated by a uniform random angle. So $M_{11}-M_{22}=B\cos\chi$, where $\chi$ is uniformly distributed on $[0,2\pi]$, and by \eqref{e:M12}
+\[
+B^2=(M_{11}-M_{22})^2+4M_{12}^2=2\big(1-2|\zeta|^2-\tfrac32M_{33}^2\big)\in[1,2].
+\]
+$B$ is a smooth function of $w'$ with $|\nabla B|\le C|w'|$. By \eqref{e:Xform} and Lemma~\ref{l:gradient} the part in question is at most
+\begin{equation}\label{e:wint}
+C\int_{|w'|\le Cr_0}\frac1{(\kappa+|w'|)^2}\cdot\frac{2}{\delta_0B}\,\big(1-\varsigma^2\big)_+^{-1/2}\dd w',\qquad\varsigma=\frac{\tau+\frac32|x_3|M_{33}}{\frac12\delta_0B},
+\end{equation}
+where the integrand is $0$ if $|\varsigma|\ge1$. Let $\ell_1=\sqrt{\nu_1-\nu_2}\,w_1+\sqrt{\nu_2-\nu_3}\,w_3$ and $\ell_2=\sqrt{\nu_1-\nu_2}\,w_1-\sqrt{\nu_2-\nu_3}\,w_3$. These are linear coordinates in the $w'$-plane, and $M_{33}=\nu_2+\ell_1\ell_2$. We consider the part where $|\ell_2|\le|\ell_1|$; the other part is similar. Then $|w'|$ and $|\ell_1|$ are comparable. We fix $\ell_1$ and integrate over $\ell_2$.
+
+(i) Let $\ell_1^2\le c_5\kappa$. If $c_1$ and $c_5$ are small, then $|\varsigma|\le C(|\tau|+|\eps|+\ell_1^2)/\kappa\le\frac12$. The factor $\frac2{\delta_0B}(1-\varsigma^2)^{-1/2}$ is at most $C/\kappa$, and its integral over $|\ell_2|\le|\ell_1|$ is at most $C|\ell_1|/\kappa$.
+
+(ii) Let $\ell_1$ be arbitrary. Where $|\varsigma|<1$, we have
+\[
+\Big|\frac{\pa\varsigma}{\pa\ell_2}\Big|\ge\frac{3|x_3||\ell_1|}{\delta_0B}-|\varsigma|\,\frac{|\pa_{\ell_2}B|}B\ge c\,\frac{|\ell_1|}{\delta_0},
+\]
+if $\kappa_1$ is small, because $|\pa_{\ell_2}B|\le C|\ell_1|$. So $\varsigma$ is a monotone function of $\ell_2$ there, and the integral of $\frac2{\delta_0B}(1-\varsigma^2)^{-1/2}$ over $\ell_2$ is at most $\frac C{\delta_0}\cdot\frac{C\delta_0}{|\ell_1|}\int_{-1}^1(1-\varsigma^2)^{-1/2}\dd\varsigma\le\frac C{|\ell_1|}$.
+
+We use (i) for $|\ell_1|\le\sqrt{c_5\kappa}$ and (ii) for larger $|\ell_1|$. So \eqref{e:wint} is at most
+\[
+C\int_0^{\sqrt{c_5\kappa}}\frac{s}{\kappa(\kappa+s)^2}\dd s+C\int_{\sqrt{c_5\kappa}}^\infty\frac{\dd s}{s^3}\le\frac C\kappa\log\frac2\kappa\le C\kappa^{-3/2}.
+\]
+This proves \eqref{e:claimgrad} and (Q3). \qed
+
+\section{The group \texorpdfstring{$SO(3)$}{SO(3)}: positivity of the quadratic form}\label{s:pos}
+
+In this section we prove (Q2) for $SO(3)$. By \eqref{e:reflect} we may assume that $\theta\in[0,\frac\pi6)$. Let $\kappa=\frac\pi6-\theta\in(0,\frac\pi6]$, so
+\[
+\cos3\theta=\sin3\kappa,\qquad\sin3\theta=\cos3\kappa .
+\]
+We write $A,\Psi,\mu$ for the values at $\theta$, and $B=-\Psi$, $\delta=A-B$. By \eqref{e:ode} $B'=\frac{3\mu}{2\cos3\theta}>0$. Since $x(-\theta)=-w_0\cdot x(\theta)$, the pair $(X_0,X_1)$ for the angle $-\theta$ has the same distribution as $(-X_0,-X_1)$ for the angle $\theta$. So $\mu$ and $A$ are even functions and $\Psi$ is odd. Hence $B\ge0$. By \eqref{e:coeffso} and \eqref{e:ode}
+\begin{equation}\label{e:Nc}
+c=\frac{N_c}{\cos3\theta},\qquad N_c=A\cos(3\theta+\alpha)+B\sin\alpha,\qquad\cJ:=\int_\theta^{\theta'}\sin(\theta'-s)\frac{\mu(s)}{\cos^2(3s)}\dd s=\tfrac29D .
+\end{equation}
+For $\theta'\ne\theta$, $|\theta'|<\frac\pi6$, the inequality $cD>b^2$ is equivalent to
+\begin{equation}\label{e:L}
+2N_c\,\cJ>\frac{\sin^2\alpha\;\mu(\theta)^2}{\cos3\theta}.
+\end{equation}
+
+\subsection{Bounds for \texorpdfstring{$\mu$}{mu}, \texorpdfstring{$A$}{A} and \texorpdfstring{$\delta$}{delta}}
+Let $\mu_0=\mu(\frac\pi6)$. By the formula for $Y$ in the proof of Lemma~\ref{l:wall}, $\mu_0=\sqrt{\frac32}\,\E|V_1|=\frac{\sqrt3}2\E|w_1^2-w_3^2|=\frac2{\sqrt3\,\pi}=0.36755\ldots$
+
+\begin{lemma}\label{l:bounds}
+\begin{enumerate}
+\item[(a)] $\mu(s)\ge\mu_0\cos\kappa(s)$ for $|s|\le\frac\pi6$, where $\kappa(s)=\frac\pi6-|s|$.
+\item[(b)] $\mu\le\frac2\pi\sqrt{\frac25}<0.4027$.
+\item[(c)] $A\ge A(0)=2\mathsf K(\frac1{\sqrt2})^2/\pi^2>0.6965$.
+\item[(d)] $0<\delta<3\mu$, $\delta>\frac{\sqrt3}\pi=\frac32\mu_0$ and $\mu<\frac23\delta$. Moreover $\delta\to\frac{\sqrt3}\pi$ as $\theta\to\frac\pi6$, and $\eta:=\delta^2-\frac3{\pi^2}$ satisfies
+\begin{equation}\label{e:eta}
+\mu=\frac23\delta-\frac\eta{3A},\qquad\frac{\dd\eta}{\dd\theta}=\frac{\delta\,\eta}{A\cos3\theta}-2\delta A\tan\frac{3\kappa}2 .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The function $x\mapsto\E|\ip x{g\cdot q}|$ is convex, and on the diagonal matrices it is invariant under permutations of the entries. The matrix $\cos\kappa(s)\,x(\pm\frac\pi6)$ is the midpoint of $x(s)$ and of its mirror image with respect to the nearest wall.
+
+(b) By \eqref{e:X01} $\mu=\frac2\pi\E R_0$ with $R_0=(\lambda_+-\lambda_-)/\sqrt2$, and $\E R_0^2=2\E X_0^2=\frac25$, because $\E\ip x{g\cdot q}^2=\frac15|x|^2|q|^2$ by the irreducibility of $E$.
+
+(c) The function $\mathsf K$ is an integral of the functions $(1-k^2\sin^2\varphi)^{-1/2}$, whose logarithms are convex in $k^2$. So $\log\mathsf K$ is a convex function of $k^2$, and $\mathsf K(k)\mathsf K(k')$ is minimal for $k^2=k'^2=\frac12$. Now use \eqref{e:A}.
+
+(d) By \eqref{e:legendre} $\delta(2A-\delta)=(A-B)(A+B)=3A\mu-\frac3{\pi^2}$. By (a) and (c) the right side is positive, since $3\cdot0.6965\cdot0.3675\cdot\frac{\sqrt3}2>0.66>\frac3{\pi^2}$. So $\delta>0$. As $B\ge0$, we have $\delta\le A$, and hence $\delta A\le3A\mu-\frac3{\pi^2}<3A\mu$, that is, $\delta<3\mu$. The same identity gives $\eta=2A\delta-3A\mu$, which is the first formula in \eqref{e:eta}. If $\theta\to\frac\pi6$, then $A\to\infty$ by \eqref{e:A}, while $\delta$ and $\eta$ are bounded. So $\delta\to\frac32\mu_0=\frac{\sqrt3}\pi$ and $\eta\to0$. By \eqref{e:ode} and the first formula in \eqref{e:eta}
+\[
+\delta'=A'+\Psi'=\frac{\sin3\theta\,A-B-\frac32\mu}{\cos3\theta}=\frac1{\cos3\theta}\Big(\frac\eta{2A}-(1-\sin3\theta)A\Big),
+\]
+and $\frac{1-\sin3\theta}{\cos3\theta}=\tan\frac{3\kappa}2$. This gives the second formula in \eqref{e:eta}. Suppose that $\eta(\theta_1)\le0$ for some $\theta_1\in[0,\frac\pi6)$. Then $\eta'<0$ as long as $\eta\le0$, so $\eta$ is decreasing on $[\theta_1,\frac\pi6)$, and it cannot tend to $0$. So $\eta>0$, and therefore $\delta>\frac{\sqrt3}\pi$ and $\mu<\frac23\delta$.
+\end{proof}
+
+\subsection{Positivity of \texorpdfstring{$c$}{c}, and the case \texorpdfstring{$\alpha>0$}{alpha > 0}}
+Let $\alpha>0$. Then $\alpha\le\kappa$ and $0<3\theta+\alpha\le\frac\pi2-2\kappa<\frac\pi2$. So $N_c>0$. Let $\alpha=-a<0$. Then $a\le\frac\pi3-\kappa$, and
+\begin{equation}\label{e:Nca}
+N_c=A\sin(3\kappa+a)-B\sin a=A\big(\sin(3\kappa+a)-\sin a\big)+\delta\sin a>0,
+\end{equation}
+because $\sin(3\kappa+a)-\sin a=2\cos(a+\frac{3\kappa}2)\sin\frac{3\kappa}2$ and $a+\frac{3\kappa}2\le\frac\pi3+\frac\kappa2<\frac\pi2$. So $c>0$ in all cases.
+
+Now we prove \eqref{e:L} for $\alpha>0$. For $s\in[\theta,\theta']$ we have $\mu(s)\ge\mu_0\cos\kappa$ and $\cos3s\le\cos3\theta$. So $2\cJ\ge2\mu_0\cos\kappa\,\frac{1-\cos\alpha}{\cos^23\theta}\ge\mu_0\cos\kappa\,\frac{\sin^2\alpha}{\cos^23\theta}$, and \eqref{e:L} follows from
+\begin{equation}\label{e:Lplus}
+N_c\,\mu_0\cos\kappa>\mu(\theta)^2\sin3\kappa .
+\end{equation}
+As a function of $\alpha\in[0,\kappa]$, $N_c=A\sin(3\kappa-\alpha)+B\sin\alpha$ is concave. So $N_c$ is at least the smaller one of the numbers $A\sin3\kappa$ and $A\sin2\kappa$. By Lemma~\ref{l:bounds} $A\mu_0\cos\kappa\ge0.6965\cdot0.3675\cdot\frac{\sqrt3}2>0.22$, and
+\[
+\frac{A\sin2\kappa\;\mu_0\cos\kappa}{\sin3\kappa}=A\mu_0\,\frac{2\cos^2\kappa}{4\cos^2\kappa-1}\ge\frac23A\mu_0>0.17,
+\]
+while $\mu(\theta)^2<0.4027^2<0.163$. This proves \eqref{e:Lplus}, and \eqref{e:L} for $\alpha>0$.
+
+\subsection{The case \texorpdfstring{$\alpha<0$}{alpha < 0}: lower bounds for the integral}
+Let $\alpha=-a$ with $0<a<\frac\pi3-\kappa$, and let $L=\log(1+\frac a\kappa)$. We substitute $s=\frac\pi6-t$ in $\cJ$, and use Lemma~\ref{l:bounds}(a):
+\begin{equation}\label{e:Jt}
+\cJ=\int_\kappa^{\kappa+a}\frac{\sin(\kappa+a-t)\,\mu(\frac\pi6-t)}{\sin^2(3t)}\dd t,\qquad\mu(\tfrac\pi6-t)\ge\mu_0\cos\big(\min(t,\tfrac\pi3-t)\big).
+\end{equation}
+
+\begin{lemma}\label{l:three}
+We have $\cJ\ge\mu_0\cJ_1$ and $\cJ\ge\mu_0\cJ_2$, and $\cJ\ge\mu_0\cJ_3$ if $\kappa+a\le\frac\pi6$, where
+\begin{align*}
+\cJ_1&=\frac19\Big[\frac{\sin a}\kappa-L\cos a-\frac{\sin a-a\cos a}{\kappa+a}-\frac{\sin a}2\,T\Big]+\frac5{18}(1-\cos a),\qquad T=a-2\kappa L+\frac{\kappa a}{\kappa+a},\\
+\cJ_2&=\frac{\sqrt3}2(1-\cos a),\qquad\cJ_3=\frac{\cos(\kappa+a)}{\sin^2(3(\kappa+a))}(1-\cos a).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+We have $\int_\kappa^{\kappa+a}\sin(\kappa+a-t)\dd t=1-\cos a$. The bound with $\cJ_2$ follows from $\sin^{2}(3t)\le1$ and $\min(t,\frac\pi3-t)\le\frac\pi6$. The function $\cos t/\sin^2(3t)$ is decreasing on $(0,\frac\pi6]$, and this gives the bound with $\cJ_3$. For $\cJ_1$ we show that
+\begin{equation}\label{e:lowerkernel}
+\frac{\cos(\min(t,\frac\pi3-t))}{\sin^2(3t)}\ge\frac1{9t^2}+\frac5{18}\qquad(0<t<\tfrac\pi3).
+\end{equation}
+For $t\le\frac\pi6$ we use $\sin^{-2}r\ge r^{-2}+\frac13+\frac{r^2}{15}$ and $\cos t\ge1-\frac{t^2}2$: the left side is at least $\frac1{9t^2}+\frac5{18}+t^2(\frac{13}{30}-\frac{3t^2}{10})$. For $t\ge\frac\pi6$ the left side is at least $\frac{\sqrt3}2$, and the right side is at most $\frac4{\pi^2}+\frac5{18}<0.69$. Finally we put $t=\kappa+r$, use $\sin(a-r)\ge(1-\frac{r^2}2)\sin a-r\cos a$ for $0\le r\le a$, and
+\[
+\int_0^a\frac{\dd r}{(\kappa+r)^2}=\frac1\kappa-\frac1{\kappa+a},\qquad\int_0^a\frac{r\dd r}{(\kappa+r)^2}=L-\frac a{\kappa+a},\qquad\int_0^a\frac{r^2\dd r}{(\kappa+r)^2}=T. \qedhere
+\]
+\end{proof}
+
+So \eqref{e:L} holds for $\alpha=-a$ if for some $i\in\{1,2,3\}$ ($i=3$ only if $\kappa+a\le\frac\pi6$)
+\begin{equation}\label{e:final}
+2\mu_0\,\cJ_i\,N_c\,\sin3\kappa>\mu(\theta)^2\sin^2a,\qquad N_c=A\sin(3\kappa+a)-B\sin a .
+\end{equation}
+This is an inequality between explicit functions of $\kappa$ and $a$.
+
+\subsection{The range \texorpdfstring{$\kappa\ge0.02$}{kappa >= 0.02}}
+\begin{lemma}[computer-assisted]\label{l:computer}
+Let $0.02\le\kappa\le\frac\pi6$ and $0<a\le\frac\pi3-\kappa$. Then \eqref{e:final} holds for some $i\in\{1,2,3\}$.
+\end{lemma}
+
+\begin{proof}
+We have verified this with two programs, which were written independently of each other. Both divide the range of $\kappa$ into small intervals. On each of them they enclose $A$, $B$ and $\mu$ with the formulas \eqref{e:IJ}, in which $I_\pm$ and $J_\pm$ are expressed by complete elliptic integrals: with $\omega=(x_1-x_3)^{1/2}$ and the complete integrals $\mathsf K,\mathsf E$ for the modulus $k$ and $\mathsf K',\mathsf E'$ for the modulus $k'$,
+\[
+I_-=\frac{2\mathsf K}\omega,\quad I_+=\frac{2\mathsf K'}\omega,\quad J_-=\sqrt6\big(x_3I_-+2\omega(\mathsf K-\mathsf E)\big),\quad J_+=\sqrt6\big(x_1I_+-2\omega(\mathsf K'-\mathsf E')\big).
+\]
+Then they divide the range of $a$ into intervals on which \eqref{e:final}, divided by $\sin^2a$, is certified for one $i$. Here $(1-\cos a)/\sin^2a=\frac12\cos^{-2}\frac a2$ is used, and $i=1$ only for $a>0.05\,\kappa$.
+
+The first program (\texttt{code/verify\_bulk.py}) uses the ball arithmetic of the library Arb \cite{Joh17} with a precision of $80$ bits, also for the elliptic integrals. It needs $4083$ intervals of $\kappa$ and $219503$ boxes. The second program (\texttt{code/pair\_inequality.cpp}) uses interval arithmetic in double precision with outward rounding. It computes the elliptic integrals with the arithmetic-geometric mean, which is monotone in its arguments, and needs $6532$ intervals of $\kappa$ and $375623$ boxes. Each of them runs in a few seconds. A computation in ordinary floating-point arithmetic shows that the left side of \eqref{e:final} exceeds the right side by at least $3.5$ percent in this range.
+\end{proof}
+
+\subsection{The range \texorpdfstring{$\kappa\le0.02$}{kappa <= 0.02}}
+Let $0<\kappa\le0.02$ and $0<a<\frac\pi3-\kappa$. We prove \eqref{e:final} for $i=1$. Let $Z=\frac a\kappa$, so $L=\log(1+Z)$, and
+\[
+\delta_*=\frac{\sqrt3}\pi=\frac32\mu_0,\qquad\Lambda=\log\frac{8\sqrt3}\kappa,\qquad\Theta=\frac{3A}\delta,\qquad\Theta'=(1-2.65\,\kappa)\,\Theta .
+\]
+
+\emph{(i) Bounds for $A$.} For $0<k'<1$ we have $\mathsf K(k)=\sum_{j\ge0}\big(\frac{(1/2)_j}{j!}\big)^2k'^{2j}\big(\log\frac1{k'}+d_j\big)$ with $d_0=\log4$ and a decreasing sequence $d_j>0$. Hence $\log\frac4{k'}\le\mathsf K(k)\le\frac2\pi\mathsf K(k')\log\frac4{k'}$. In \eqref{e:A} we have $k'^2=\sin\kappa/\cos\theta$ and $\frac{\sqrt3}2\le\cos\theta\le\frac{\sqrt3}2+\frac\kappa2$. With $\mathsf K(k')\ge\frac\pi2$ we get
+\begin{equation}\label{e:Alower}
+A\ge\frac1{2\pi\cos\theta}\log\frac{16\cos\theta}{\sin\kappa}\ge\frac1{\sqrt3\,\pi}\Big(1-\frac\kappa{\sqrt3}\Big)\Lambda .
+\end{equation}
+As $k'^2\le0.0231$, $\mathsf K(k')\le\frac\pi2(1-k'^2)^{-1/2}\le1.012\,\frac\pi2$. So $A\le\frac{1.0242}{2\pi\cos\theta}\log\frac{16\cos\theta}{\sin\kappa}\le0.1883\log\frac{14.02}\kappa$.
+
+\emph{(ii) Bounds for $\delta$.} We regard $\eta$ as a function of $\kappa$. By \eqref{e:eta} $\frac{\dd\eta}{\dd\kappa}\le2\delta A\tan\frac{3\kappa}2$, and $\eta\to0$ as $\kappa\to0$. We have $\delta<3\mu<1.21$ and $\tan\frac{3t}2\le1.501\,t$ for $t\le0.02$. So $\eta(\kappa)\le2\int_0^\kappa\delta A\tan\frac{3t}2\dd t$ and
+\[
+\int_0^\kappa A\tan\tfrac{3t}2\dd t\le0.1414\,\kappa^2\Big(\log\frac{14.02}\kappa+\frac12\Big)\le0.0004 .
+\]
+Hence $\eta\le0.001$, $\delta^2\le\frac3{\pi^2}+0.001$, and $\delta\le0.5523$. With this better bound for $\delta$ we get $\eta\le0.1562\,\kappa^2(\log\frac{14.02}\kappa+\frac12)$. The function $\kappa(\log\frac{14.02}\kappa+\frac12)$ is increasing and at most $0.1411$. Since $\delta^2=\delta_*^2+\eta$ and $\delta_*^2=\frac3{\pi^2}$,
+\begin{equation}\label{e:deltab}
+1<\frac\delta{\delta_*}\le1+\frac\eta{2\delta_*^2}\le1+0.037\,\kappa .
+\end{equation}
+
+\emph{(iii) The integral.} We have $T\le a$, because $L\ge\frac Z{1+Z}$, and $\sin a\ge a\cos a$. With $\frac{1-\cos a}{\sin a}=\tan\frac a2$ this gives
+\[
+\cJ_1\ge\frac{\sin a}{9\kappa}\big(1-\kappa L\cot a-\kappa v\big),\qquad v=\frac1a-\cot a+\frac a2-\frac52\tan\frac a2 .
+\]
+The function $\frac1a(\frac1a-\cot a)$ is increasing on $(0,\pi)$. So $\frac1a-\cot a\le0.361\,a$ for $a\le\frac\pi3$, and $v\le(0.361+0.5-1.25)a<0$. Hence
+\begin{equation}\label{e:J1}
+\cJ_1\ge\frac{\sin a}{9\kappa}\big(1-\kappa L\cot a\big)>0,\qquad\text{since }\ \kappa L\cot a\le\frac LZ<1 .
+\end{equation}
+
+\emph{(iv) Reduction.} We have $\sin(3\kappa+a)-\sin a=\cos a\sin3\kappa-\sin a\,(1-\cos3\kappa)$, $\sin3\kappa\ge3\kappa(1-1.5\kappa^2)$ and $1-\cos3\kappa\le4.5\kappa^2$. So \eqref{e:Nca} gives
+\[
+N_c\ge\delta\sin a\Big(1+\Theta\kappa\big[(1-1.5\kappa^2)\cot a-1.5\kappa\big]\Big)\ge\delta\sin a\,\big(1+\Theta'\kappa\cot a\big),
+\]
+because $1.5\kappa\le2.6\,\kappa\cot a$ for $a\le\frac\pi3$, and $1.5\kappa^2\le0.03\kappa$. We insert this, \eqref{e:J1} and $\mu_0=\frac23\delta_*$ into the left side of \eqref{e:final}, and use $\mu(\theta)<\frac23\delta$ on the right side. We see that \eqref{e:final} for $i=1$ follows from
+\begin{equation}\label{e:reduced}
+(1-1.5\kappa^2)\,(1-\kappa L\cot a)\,(1+\Theta'\kappa\cot a)\ge\frac\delta{\delta_*}.
+\end{equation}
+
+\emph{(v) A lower bound for $\Theta'$.} By \eqref{e:Alower} and \eqref{e:deltab}, and since $\frac3{\sqrt3\,\pi\,\delta_*}=1$, $\Theta\ge(1-\frac\kappa{\sqrt3})(1-0.037\kappa)\Lambda$. So $\Theta'\ge(1-3.27\kappa)\Lambda\ge\Lambda-0.43$, because $\kappa\Lambda\le0.1309$. On the other hand $1+Z\le\frac\pi{3\kappa}$, and hence $L\le\Lambda-\log\frac{24\sqrt3}\pi\le\Lambda-2.58$. As $\Lambda\ge6.54$,
+\begin{equation}\label{e:Theta}
+\Theta'\ge L+2.15\qquad\text{and}\qquad\Theta'\ge6.1 .
+\end{equation}
+
+\emph{(vi) End of the proof.} Since $\kappa\cot a\le\frac\kappa a=\frac1Z$,
+\[
+(1-\kappa L\cot a)(1+\Theta'\kappa\cot a)-1=\kappa\cot a\,\big[\Theta'(1-\kappa L\cot a)-L\big]\ge\kappa\cot a\cdot H,\qquad H:=\Theta'\Big(1-\frac LZ\Big)-L .
+\]
+By \eqref{e:Theta}
+\begin{equation}\label{e:H}
+H\ge(L+2)\Big(1-\frac LZ\Big)-L=\frac{2Z-2L-L^2}Z>0,
+\end{equation}
+because $2Z-2L-L^2=2(e^L-1-L)-L^2$. As $\tan a\le1.654\,a$ on $(0,\frac\pi3]$, we have $\kappa\cot a\ge\frac1{1.654\,Z}$. By \eqref{e:deltab} it is sufficient for \eqref{e:reduced} that
+\begin{equation}\label{e:needed}
+\kappa\cot a\cdot H\ge\frac{1+0.037\kappa}{1-1.5\kappa^2}-1,\qquad\text{and the right side is at most }0.068\,\kappa\le0.00136 .
+\end{equation}
+
+\emph{Let $Z\le1$.} Then $L\le0.694$, so $\Theta'\ge L+2+3.4$ and $H\ge3.4(1-\frac LZ)$ by \eqref{e:H}. The function $(Z-\log(1+Z))/Z^2$ is decreasing, so $1-\frac LZ\ge(1-\log2)Z$. Hence $H\ge1.04\,Z$ and $\kappa\cot a\cdot H\ge0.62$.
+
+\emph{Let $1\le Z\le5$.} The function $2Z-2L-L^2$ has the derivative $\frac{2(Z-L)}{1+Z}>0$, so it is at least $2-2\log2-\log^22>0.133$. By \eqref{e:H} $\kappa\cot a\cdot H\ge\frac{0.133}{1.654\cdot25}>0.003$.
+
+\emph{Let $Z\ge5$.} Then $L^2>2$, and $(2L+L^2)/Z$ is decreasing in $Z$. So $H\ge2-\frac15(2\log6+\log^26)>0.64$. As $a\le\frac\pi3$, $\kappa\cot a\ge\frac{3\kappa}{1.654\,\pi}$, and $\kappa\cot a\cdot H>0.36\,\kappa$.
+
+In all three cases \eqref{e:needed} holds. So \eqref{e:final} is proved for $\kappa\le0.02$. Together with Lemma~\ref{l:computer} this proves \eqref{e:L} for $\alpha<0$, and hence (Q2) for $SO(3)$. The proof of Proposition~\ref{p:form} and of Theorem~\ref{t:matrices} is complete. \qed
+
+\begin{remark}
+If $\theta\to\frac\pi6$ and $\alpha<0$ is fixed, then the quotient of the two sides of $cD\ge b^2$ tends to $1$. So numerical values on a grid do not prove the inequality near the wall; there the terms of the next order decide.
+\end{remark}
+
+\section{Groups with large orbits: proof of Theorem~\ref{t:large}}\label{s:large}
+
+Let $\Gamma$ and $K$ be as in Theorem~\ref{t:large}, and let $\Gamma_0$ be the identity component of $\Gamma$. It has finite index in $\Gamma$. So $\Gamma_0$ has an orbit of codimension at most one in $S(E)$, too. The body $K$ is $\Gamma_0$-invariant.
+
+\begin{lemma}\label{l:cohom}
+The action of $\Gamma_0$ on $E$ is polar.
+\end{lemma}
+
+\begin{proof}
+If $\Gamma_0$ has an orbit of codimension $0$ in $S(E)$, then $\Gamma_0$ is transitive on the connected set $S(E)$, and every line through $0$ is a cross-section. Now let $O$ be an orbit of codimension one, let $p\in O$, let $\gamma$ be the great circle of $S(E)$ through $p$ that is orthogonal to $O$, and let $\Sigma$ be the plane of $\gamma$. For every $X$ in the Lie algebra of $\Gamma_0$ the function $\ip{X\gamma(s)}{\gamma'(s)}$ is constant along $\gamma$, because $X$ is antisymmetric and $\gamma''=-\gamma$; it is $0$ at $p$, and so it is $0$. Also $\ip{X\gamma(s)}{\gamma(s)}=0$. So $\Sigma$ is orthogonal to the orbits at all points of $\Sigma$. Let $v\in S(E)$. A shortest geodesic from $v$ to $O$ is orthogonal to $O$ at a point $gp$ with $g\in\Gamma_0$. So it is contained in $g\gamma$, because the normal space of $O$ in $S(E)$ is one-dimensional. Hence $g^{-1}v\in\Sigma$, and $\Sigma$ meets every orbit.
+\end{proof}
+
+If $\Gamma_0$ is transitive on $S(E)$, then $-x\in\Gamma_0x$ for all $x\in E$, and $K$ is a ball by Theorem~\ref{t:polar} and Corollary~\ref{c:ball}. Otherwise the orbits of codimension one are compact connected hypersurfaces of $S(E)$ with constant principal curvatures. By the theorems of M\"unzner \cite{Mun80,Mun81} the number $j$ of the different principal curvatures is $1$, $2$, $3$, $4$ or $6$, there is a homogeneous polynomial $\Phi$ of degree $j$ on $E$ such that these hypersurfaces are level sets of $\Phi$ in $S(E)$, and all level sets of $\Phi$ in $S(E)$ are connected. So the orbits of $\Gamma_0$ in $S(E)$ are the level sets of $\Phi$.
+
+\emph{$j$ is even.} Then $\Phi(-x)=\Phi(x)$, and hence $-x\in\Gamma_0x$ for all $x\in E$. By Lemma~\ref{l:cohom}, Theorem~\ref{t:polar} and Corollary~\ref{c:ball} $K$ is a ball.
+
+\emph{$j=1$.} Then $\Phi$ is linear, and the orbits of $\Gamma_0$ in $S(E)$ are the spheres $\{x\in S(E):\ip xv=s\}$ for a unit vector $v\in E$. Let $E_2=E\cap v^\perp$; so $\dim E_2=\dim E-1\ge2$. The body $K$ is invariant under $SO(E_2)$, which acts trivially on the orthogonal complement of $E_2$ in $\R^d$. We apply Theorem~\ref{t:polar} and Corollary~\ref{c:ball} with $E_2$ in place of $E$, and see that $K$ is a ball.
+
+\emph{$j=3$.} By a theorem of Cartan \cite{Car39} there are $m\in\{1,2,4,8\}$ and an isometry of $E$ to the space of the Hermitian $3\times3$ matrices with trace zero over $\R$, $\C$, the quaternions $\HH$ or the octonions $\OO$, respectively, such that $\Phi$ becomes a multiple of $\tr x^3$, and $\dim E=3m+2$. The level sets of $\tr x^3$ in the unit sphere are the orbits of $SO(3)$, $SU(3)$, $Sp(3)$ and $F_4$, respectively. So the isometry maps the orbits of $\Gamma_0$ to the orbits of one of these groups. As $K$ is a union of sets $\Gamma_0x+y$ with $x\in E$, $y\in F$, it is invariant under this group. For $m=1$ and $m=2$ $K$ is a ball by Theorem~\ref{t:matrices} and Corollary~\ref{c:ball}. For $m=4$ and $m=8$ we have $\dim E=14$ and $\dim E=26$, and this is the exceptional case of the theorem. \qed
+
+\section{Open questions}\label{s:open}
+
+(1) Bonnesen's question is open in every dimension $d\ge3$, also for bodies near the ball. For $d=3$ the symmetry group of a counterexample is finite and contains no reflection and no point reflection; see \cite[Theorem~A]{CS}.
+
+(2) Is Theorem~\ref{t:matrices} true for $Sp(3)$ and $F_4$ if $F\ne\{0\}$? For $F=\{0\}$ see \cite{N110}. There derivatives of higher order of the sections near the orbit $Gq$ are used.
+
+(3) Theorem~\ref{t:polar} does not apply to polar actions for which $-x\notin Gx$ for some $x$. For the irreducible actions of this kind the Weyl group is of type $A_n$ with $n\ge2$, $D_n$ with odd $n\ge5$, or $E_6$. The simplest cases are the groups of Theorem~\ref{t:large}(b) and the actions of $SO(n)$ and $SU(n)$ by conjugation on the Hermitian $n\times n$ matrices with trace zero, $n\ge4$. We do not know whether these bodies can be counterexamples.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{GRYZ12}
+
+\bibitem[ANRY23]{ANRY23}
+M.~A. Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky and A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468.
+
+\bibitem[Bon26]{Bon26}
+T.~Bonnesen, \emph{Beweis f\"ur die Maximaleigenschaft der Kugel nebst einem Beitrag zur Theorie der konvexen K\"orper}, Math. Ann. \textbf{95} (1926), 267--276.
+
+\bibitem[Car39]{Car39}
+\'E.~Cartan, \emph{Sur des familles remarquables d'hypersurfaces isoparam\'etriques dans les espaces sph\'eriques}, Math.~Z. \textbf{45} (1939), 335--367.
+
+\bibitem[CPMS]{CPMS}
+Curated by Paata Ivanisvili, \emph{Convex bodies with constant projections and constant maximal sections in most directions}, companion paper, 2026.
+
+\bibitem[CS]{CS}
+Curated by Paata Ivanisvili, \emph{Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball}, companion paper, 2026.
+
+\bibitem[Dad85]{Dad85}
+J.~Dadok, \emph{Polar coordinates induced by actions of compact Lie groups}, Trans. Amer. Math. Soc. \textbf{288} (1985), no.~1, 125--137.
+
+\bibitem[Gar06]{Gar06}
+R.~J. Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006.
+
+\bibitem[Gar26]{Gar26}
+R.~J. Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version~3.0, September~14, 2026.
+
+\bibitem[Gro96]{Gro96}
+H.~Groemer, \emph{Geometric Applications of Fourier Series and Spherical Harmonics}, Encyclopedia Math. Appl. \textbf{61}, Cambridge Univ. Press, Cambridge, 1996.
+
+\bibitem[GRYZ12]{GRYZ12}
+R.~J. Gardner, D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{A problem of Klee on inner section functions of convex bodies}, J. Differential Geom. \textbf{91} (2012), no.~2, 261--279; arXiv:1101.3364.
+
+\bibitem[HC57]{HC57}
+Harish-Chandra, \emph{Differential operators on a semisimple Lie algebra}, Amer. J. Math. \textbf{79} (1957), 87--120.
+
+\bibitem[Hum90]{Hum90}
+J.~E. Humphreys, \emph{Reflection Groups and Coxeter Groups}, Cambridge Stud. Adv. Math. \textbf{29}, Cambridge Univ. Press, Cambridge, 1990.
+
+\bibitem[IZ80]{IZ80}
+C.~Itzykson and J.-B. Zuber, \emph{The planar approximation. II}, J. Math. Phys. \textbf{21} (1980), no.~3, 411--421.
+
+\bibitem[Joh17]{Joh17}
+F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), no.~8, 1281--1292.
+
+\bibitem[M\"un80]{Mun80}
+H.~F. M\"unzner, \emph{Isoparametrische Hyperfl\"achen in Sph\"aren}, Math. Ann. \textbf{251} (1980), no.~1, 57--71.
+
+\bibitem[M\"un81]{Mun81}
+H.~F. M\"unzner, \emph{Isoparametrische Hyperfl\"achen in Sph\"aren. II. \"Uber die Zerlegung der Sph\"are in Ballb\"undel}, Math. Ann. \textbf{256} (1981), no.~2, 215--232.
+
+\bibitem[N110]{N110}
+Curated by Paata Ivanisvili, \emph{Constant maximal sections together with constant projections}, problem sheet N110 of a collection of open problems found in the papers of F.~Nazarov, December 2026. The proofs that are mentioned here are in the folders \texttt{targets/maximal-sections-cartan} (dimensions $14$ and $26$) and \texttt{targets/constant-maximal-sections-2} (second proof for $SO(3)$) of the collection.
+
+\bibitem[NRZ13]{NRZ13}
+F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{Non-uniqueness of convex bodies with prescribed volumes of sections and projections}, Mathematika \textbf{59} (2013), no.~1, 213--221; arXiv:1112.3976. Page numbers refer to the arXiv version.
+
+\bibitem[NRZ14]{NRZ14}
+F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{An asymmetric convex body with maximal sections of constant volume}, J. Amer. Math. Soc. \textbf{27} (2014), no.~1, 43--68; arXiv:1201.0393.
+
+\bibitem[PT88]{PT88}
+R.~S. Palais and C.-L. Terng, \emph{Critical Point Theory and Submanifold Geometry}, Lecture Notes in Math. \textbf{1353}, Springer, Berlin, 1988.
+
+\bibitem[RAP]{RAP}
+Curated by Paata Ivanisvili, \emph{Real-analytic perturbations of the ball with constant maximal sections and constant projections}, companion paper, 2026.
+
+\bibitem[Roc70]{Roc70}
+R.~T. Rockafellar, \emph{Convex Analysis}, Princeton Math. Ser. \textbf{28}, Princeton Univ. Press, Princeton, 1970.
+
+\bibitem[RYZ12]{RYZ12}
+D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex geometry}, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat. \textbf{25}, Springer, New York, 2013, 327--337.
+
+\bibitem[Sch14]{Sch14}
+R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014.
+
+\end{thebibliography}
+\end{document}

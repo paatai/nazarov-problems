@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+python3 verify_bulk.py   (default, used in the proof)
+start kappa = 0.02
+top - pi/6 > 0: True
+pi/3 bound ok: True
+VERIFIED: kappa-intervals 4083, boxes by bound I1/I2/I3: {1: 204663, 2: 2269, 3: 12571}, smallest a-width 1.00e-03, time 7 s
+python3 verify_bulk.py 0.01 1.0002   (cross-check on a larger range, finer steps; not used)
+VERIFIED: kappa-intervals 19793, boxes by bound I1/I2/I3: {1: 1270823, 2: 9107, 3: 61694}, smallest a-width 1.00e-03, time 42 s

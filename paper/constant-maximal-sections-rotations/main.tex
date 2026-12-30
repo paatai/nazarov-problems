@@ -1,0 +1,479 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Constant maximal sections and constant projections: rotations of high order and almost counterexamples},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Sd}{S^{d-1}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\pa}{\partial}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\im}{Im}
+
+\begin{document}
+
+\title[Rotations of high order and almost counterexamples]{Constant maximal sections and constant projections:\\ rotations of high order and almost counterexamples}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A20; Secondary 32A10, 44A12, 52A38, 60G15}
+\keywords{Convex body, maximal section, inner section function, projection function, constant brightness, Bonnesen's question, rotational symmetry, stability, spherical harmonics, random spherical harmonics}
+
+\begin{abstract}
+For a convex body $K\subset\R^d$ and a unit vector $u$ let $P_K(u)$ be the volume of the orthogonal projection of $K$ to $u^\perp$, and let $M_K(u)$ be the largest volume of a section of $K$ by a hyperplane orthogonal to $u$. Bonnesen asked whether $K$ is a ball if both functions are constant and $d\ge3$. The question is open, also near the ball, and we do not answer it. We prove four results around it. (1) If $K$ is invariant under a rotation of order $N$ in a two-dimensional plane $E$, then $M_K(u)\ge\cos(\pi/N)\,P_K(u)$ for all unit vectors $u\in E$. So if $M_K\equiv c_1$ and $P_K\equiv c_2$, then $c_2-c_1\le\pi^2c_2/(2N^2)$. (2) For every complex neighbourhood of the sphere of a fixed size the ball is locally unique among the bodies whose support functions extend holomorphically to this neighbourhood and that have a rotational symmetry of sufficiently high order. If a bound for the support functions on the neighbourhood is given, then closeness to a ball is not needed. (3) In every dimension there are smooth convex bodies, not balls and arbitrarily close to the unit ball, for which $P_K$ is equal to a constant $c_2$ and $M_K$ differs from a constant $c_1<c_2$ by at most $\eta(c_2-c_1)$ in all directions, where $\eta>0$ is arbitrarily small. So $c_2-\min M_K$ is not bounded by a multiple of the oscillation of $M_K$. (4) Nonlinear solutions of the equation of second order that belongs to the question cannot be approximated well by spherical polynomials of any degree. This excludes some smooth functions that are not real-analytic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+A \emph{convex body} is a compact convex set $K\subset\R^d$ with nonempty interior. For $u\in\Sd$ and $s\in\R$ let
+\[
+A_K(u,s)=\vol_{d-1}\big(K\cap\{x:\ip xu=s\}\big),\qquad M_K(u)=\max_{s\in\R}A_K(u,s),\qquad P_K(u)=\vol_{d-1}(K|u^\perp),
+\]
+where $K|u^\perp$ is the orthogonal projection of $K$ to $u^\perp$. We call $M_K$ the maximal section function and $P_K$ the projection function of $K$; they are also known as the inner section function and the brightness function. We have $M_K\le P_K$, because a section of $K$ by a hyperplane orthogonal to $u$ projects isometrically into $K|u^\perp$. For a ball both functions are constant. Bonnesen asked for the converse. The question is Problem~1 in the survey of Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S7]{ANRY23}:
+\begin{quote}
+Does there exist a convex body $K\subset\R^3$ for which all maximal sections and all projections have the same area (possibly different for sections and projections) but which is not a ball?
+\end{quote}
+The authors write that they do not know the answer ``even in a small neighborhood of the unit ball''. In \cite[p.~2]{NRZ13} it is noted that ``in any dimension $d\ge3$, it is not even known whether the conditions $M_K\equiv c_1$, $P_K\equiv c_2$ are incompatible for $c_1<c_2$''. If $c_1=c_2$, then $K$ is a ball \cite[remark after Question~10]{RYZ12}; for $d=3$ this is already in a paper of Bonnesen \cite[p.~271]{Bon26}. A convex body that is not a ball and for which $M_K$ and $P_K$ are constant will be called a \emph{counterexample}. \emph{We do not answer the question}, neither in general nor near the ball.
+
+If $K$ has a mirror hyperplane orthogonal to $u$, then $M_K(u)=P_K(u)$. So a counterexample has no mirror hyperplane, and in particular it is not a body of revolution \cite[Theorem~A]{CS}. This paper is about bodies that have a rotational symmetry of finite order, and about bodies for which $P_K$ is constant and $M_K$ is almost constant.
+
+\subsection{Rotations of finite order}\label{ss:rotations}
+Let $E\subset\R^d$ be a linear subspace of dimension $2$ and $N\ge2$ an integer. A \emph{rotation of order $N$ in $E$} is the linear map that rotates $E$ by the angle $2\pi/N$ and is the identity on $E^\perp$. A body with such a symmetry has in general no mirror hyperplane. For $N\to\infty$ it is close to a body with a mirror hyperplane, and the mirror argument survives in a quantitative form.
+
+\begin{theorem}\label{t:axis}
+Let $d\ge3$, and let $K\subset\R^d$ be a convex body that is invariant under a rotation of order $N\ge2$ in a plane $E$. Then for every unit vector $u\in E$
+\[
+M_K(u)\ \ge\ \vol_{d-1}(K\cap u^\perp)\ \ge\ \cos\frac\pi N\;P_K(u).
+\]
+In particular, if $M_K\equiv c_1$ and $P_K\equiv c_2$, then $c_2-c_1\le\big(1-\cos\frac\pi N\big)c_2\le\frac{\pi^2}{2N^2}\,c_2$.
+\end{theorem}
+
+No smoothness and no closeness to a ball is assumed. For $N=2$ the theorem gives nothing.
+
+For the next results we need some notation. Let $z\cdot w=\sum_jz_jw_j$ for $z,w\in\C^d$, let $|z|$ be the Hermitian norm, and let
+\[
+Q=\{z\in\C^d:z\cdot z=1\},\qquad Q_\rho=\{z\in Q:|\im z|<\sinh\rho\}\quad(\rho>0).
+\]
+The sets $Q_\rho$ are complex neighbourhoods of $\Sd=Q\cap\R^d$ in the complex manifold $Q$. A function on $\Sd$ is called \emph{holomorphic on $Q_\rho$} if it extends to a holomorphic function on $Q_\rho$. The extension is unique, and it is denoted by the same letter. Every real-analytic function on $\Sd$ is holomorphic on $Q_\rho$ for some $\rho>0$. For $u\in\Sd$ let $C_u=\Sd\cap u^\perp$, with the $(d-2)$-dimensional surface measure $\sigma$ and $|C_u|=\sigma(C_u)$. For $\varphi\in C^1(\Sd)$ let $\pa_u\varphi(\theta)$, $\theta\in C_u$, be the derivative of $\varphi$ at $\theta$ in the direction $u$, and let
+\begin{equation}\label{e:V}
+V_\varphi(u)=\int_{C_u}(\pa_u\varphi)^2\dd\sigma-\frac1{|C_u|}\Big(\int_{C_u}\pa_u\varphi\dd\sigma\Big)^2 .
+\end{equation}
+For real $\varphi$ this is $|C_u|$ times the variance of $\pa_u\varphi$ on $C_u$. A function on $\Sd$ is called \emph{linear} if it has the form $\theta\mapsto\ip b\theta$; then $V_\varphi=0$. Let $h_K(v)=\max_{x\in K}\ip xv$ be the support function of $K$. If $h_K=1+f$ with a small function $f$, then $P_K-M_K$ is equal to $\frac12V_f$ up to terms of higher order in $f$ \cite[Proposition~6.15]{RAP}. So $V_\varphi=\mathrm{const}$ is the equation of second order that belongs to Bonnesen's question at the ball. In \cite{RAP} it was proved that there is a large number $\rho_d$ with the following properties: every odd function $\varphi$ that is holomorphic on $Q_{\rho_d}$ and for which $V_\varphi$ is constant is linear, and the ball is locally unique among the bodies whose support functions are holomorphic and close to $1$ on $Q_{\rho_d}$. For small $\rho$ both statements are open. For functions and bodies with a rotational symmetry of high order they are true for every $\rho>0$.
+
+\begin{theorem}\label{t:V}
+For every $d\ge3$ and $\rho>0$ there is $N_0$ with the following property. Let $\varphi$ be a real odd function on $\Sd$ that is holomorphic on $Q_\rho$, for which $V_\varphi$ is constant, and that is invariant under a rotation of order $N\ge N_0$ in some plane. Then $\varphi$ is linear.
+\end{theorem}
+
+\begin{theorem}\label{t:near}
+For every $d\ge3$ and $\rho>0$ there are $N_0$ and $\eps>0$ with the following property. Let $K\subset\R^d$ be a convex body that is invariant under a rotation of order $N\ge N_0$ in some plane, with $h_K=1+f$ on $\Sd$, where $f$ is holomorphic on $Q_\rho$ and $|f|\le\eps$ on $Q_\rho$. If $M_K$ and $P_K$ are constant on some nonempty open subset of $\Sd$, then $K$ is a ball.
+\end{theorem}
+
+In $\R^3$ it is sufficient to count symmetries.
+
+\begin{corollary}\label{c:three}
+For every $\rho>0$ there are $N_0$ and $\eps>0$ with the following property. Let $K\subset\R^3$ be a convex body for which $M_K$ and $P_K$ are constant, with $h_K=1+f$ on $S^2$, where $f$ is holomorphic on $Q_\rho$ and $|f|\le\eps$ on $Q_\rho$. If there are at least $N_0$ isometries of $\R^3$ that map $K$ onto itself, then $K$ is a ball.
+\end{corollary}
+
+In the next theorem $K$ need not be close to a ball. Let $\omega_{d-1}$ be the volume of the unit ball of $\R^{d-1}$; the normalization $P_K\equiv\omega_{d-1}$ fixes the size of $K$.
+
+\begin{theorem}\label{t:far}
+For every $d\ge3$, $\rho>0$ and $A<\infty$ there is $N_1$ with the following property. Let $K\subset\R^d$ be a convex body that is invariant under a rotation of order $N\ge N_1$ in some plane, with $P_K\equiv\omega_{d-1}$ and $M_K$ constant, such that $h_K$ is holomorphic on $Q_\rho$ and $|h_K|\le A$ on $Q_\rho$. Then $K$ is a ball.
+\end{theorem}
+
+The numbers $N_0$, $N_1$ and $\eps$ in these theorems come from compactness arguments, and we do not compute them. They may tend to $\infty$, respectively to $0$, as $\rho\to0$. So nothing follows for bodies that are only smooth.
+
+\subsection{Almost counterexamples}\label{ss:almost}
+For $\alpha\ge0$ let $\|\cdot\|_{C^\alpha}$ be the norm of the H\"older space $C^\alpha(\Sd)$; for $\alpha=0$ this is the supremum norm.
+
+\begin{theorem}\label{t:almost}
+Let $d\ge3$, $0\le\alpha<\frac{d-2}2$ and $\eta>0$, and let $\cW$ be a neighbourhood of the constant function $1$ in $C^\infty(\Sd)$. There are a convex body $K\subset\R^d$, not a ball, with a $C^\infty$ boundary of positive curvature and with $h_K\in\cW$, and constants $c_1<c_2$ such that
+\[
+P_K(u)=c_2\ \text{ for all }u\in\Sd,\qquad\|M_K-c_1\|_{C^\alpha}\le\eta\,(c_2-c_1).
+\]
+\end{theorem}
+
+For $\alpha=0$ this says that $|M_K(u)-c_1|\le\eta(c_2-c_1)$ for \emph{all} directions $u$. So there is no inequality of the form
+\[
+\max M_K-\min M_K\ge\kappa\,\big(c_2-\min M_K\big),\qquad\kappa>0,
+\]
+for the convex bodies near the ball with $P_K\equiv c_2$. A proof that there is no counterexample cannot rest on such an inequality, and for $d>2+2\alpha$ also not on an inequality with the $C^\alpha$ norm. For comparison: there are bodies of revolution near the ball, not balls, with $P_K\equiv c_2$ and with $M_K=c_1$ \emph{exactly} for all directions outside a set of arbitrarily small measure \cite[Theorem~1]{CPMS}. For these bodies $M_K=c_2$ on a nonempty set of directions, so $\max M_K-c_1=c_2-c_1$. The bodies in Theorem~\ref{t:almost} are found with random spherical harmonics of high degree.
+
+\subsection{Approximation by polynomials}\label{ss:poly}
+Let $H_k$ be the space of the spherical harmonics of degree $k$ on $\Sd$, and let $\cO_L$ be the sum of the spaces $H_k$ with $3\le k\le L$, $k$ odd. For a bounded function $V$ let $\osc V=\sup V-\inf V$. We put $\|\varphi\|_{C^1}=\sup|\varphi|+\sup|\nabla\varphi|$, and $\|\varphi\|_{C^2}$ is the maximum of $|\varphi|+|\nabla\varphi|+|\nabla^2\varphi|$. If $p\in\cO_L$ and $p\ne0$, then $V_p$ is not constant \cite[Lemma~5.1]{RAP}. We give a quantitative form of this fact.
+
+\begin{theorem}\label{t:poly}
+For every $d\ge3$ there are $C_d<\infty$ and $c_d>0$ with the following properties.
+\begin{enumerate}
+\item[(a)] $\osc V_p\ge e^{-C_dL}\,(\sup|p|)^2$ for all $L\ge3$ and all real $p\in\cO_L$.
+\item[(b)] Let $\varphi\ne0$ be a real odd function in $C^1(\Sd)$ that is orthogonal to the linear functions, and let $V_\varphi$ be constant. Then for every $L\ge3$
+\[
+\inf_{p\in\cO_L}\|\varphi-p\|_{C^1}\ \ge\ c_d\,e^{-C_dL}\,\frac{(\sup|\varphi|)^2}{\|\varphi\|_{C^1}} .
+\]
+\end{enumerate}
+\end{theorem}
+
+The theorem in \cite{RAP} says that a function $\varphi$ as in (b) is not holomorphic on $Q_{\rho_d}$. So its approximation by polynomials of degree $L$ is bad for infinitely many $L$. Part (b) says that it is bad for \emph{every} $L$. This excludes also some functions that are not real-analytic.
+
+\begin{corollary}\label{c:lacunary}
+Let $3\le l_1<l_2<\dots$ be odd integers with $l_{j+1}\ge l_j^3$, let $Y_j\in H_{l_j}$ be real with $\sup|Y_j|=1$, and let $\varphi=\sum_je^{-\sqrt{l_j}}\,Y_j$. This function belongs to $C^\infty(\Sd)$, it is not real-analytic, and $V_\varphi$ is not constant.
+\end{corollary}
+
+There is a corresponding statement for counterexamples near the ball.
+
+\begin{theorem}\label{t:bodies}
+For every $d\ge3$ and $A<\infty$ there is $c=c(A,d)>0$ with the following property. Let $K\subset\R^d$ be a convex body, not a ball, with $M_K$ constant, $P_K\equiv\omega_{d-1}$ and $h_K=1+f$ on $\Sd$, where $f\in C^2(\Sd)$ is orthogonal to the linear functions and $\|f\|_{C^2}\le A\sup|f|$. Let $f_o$ be the odd part of $f$. If $L\ge3$ and $\sup|f|\le c\,e^{-C_dL}$, then
+\[
+\inf_{p\in\cO_L}\|f_o-p\|_{C^1}\ \ge\ c\,e^{-C_dL}\,\sup|f| .
+\]
+\end{theorem}
+
+The conditions $P_K\equiv\omega_{d-1}$ and that $f$ is orthogonal to the linear functions are normalizations of the size and of the position of $K$.
+
+\subsection{What was known}\label{ss:known}
+Each of the two conditions alone has solutions that are not balls. For constant $P_K$ this goes back to Blaschke, see \cite{Gar06}; for constant $M_K$ it was proved by Nazarov, Ryabogin and Zvavitch \cite{NRZ13,NRZ14}. According to the update of Gardner's book from September 2026, parts (ii) and (iii) of its Problem~8.9 ``appear to be open'' \cite[p.~37]{Gar26}; part~(ii) is Bonnesen's question \cite[Section~4]{GRYZ12}. No counterexample has a centre of symmetry or a mirror hyperplane, see \cite[Theorem~3.3.6]{Gar06} and \cite[Theorem~A]{CS}. The same is true for bodies with some other groups of symmetries \cite{CPMS,SYM}. In $\R^3$ the symmetry group of a counterexample is finite \cite[Theorem~A]{CS}. We do not know of an earlier result for bodies with a rotational symmetry of finite order.
+
+For polynomials the equation $V_\varphi=\mathrm{const}$ was treated in \cite[Theorem~C]{CS} for $d=3$ and in \cite[Lemma~5.1]{RAP} for all $d$. The analytic results of \cite{RAP} have been described above. As far as we know, the theorems of this paper are new.
+
+\subsection{Ideas of the proofs}\label{ss:ideas}
+\emph{Theorem~\ref{t:axis}.} The slices of $K$ parallel to $E$ are invariant under the rotation. Such a slice contains, with each of its points $x$, a regular $N$-gon with the vertex $x$ and the disc inscribed in it. So in every direction the radius of the slice is at least $\cos\frac\pi N$ times its support number. We integrate this over the slices.
+
+\emph{Theorems~\ref{t:V} and~\ref{t:near}.} By \cite{RAP} the solutions of $V_\varphi=\mathrm{const}$ on $Q_\rho$ form a compact set, up to their size. If the theorem were false, a sequence of solutions with symmetries of order $N_i\to\infty$ would have a limit $\varphi$ that is invariant under \emph{all} rotations of a plane $E$. Then $\pa_u\varphi=0$ on $C_u$ for $u\in E$, so $V_\varphi(u)=0$ for these $u$, and hence $V_\varphi\equiv0$. This implies that $\varphi$ is linear. For bodies near the ball the same argument works, because by \cite{RAP} the normalized differences $h_K-1$ of a sequence of counterexamples that tends to the ball converge to a solution of the equation of second order.
+
+\emph{Theorem~\ref{t:far}.} By Theorem~\ref{t:axis} the difference $c_2-c_1$ tends to $0$ if $N\to\infty$. So the limit of a sequence of counterexamples has $M_K\equiv P_K$, and it is a ball. Since all support functions are bounded on $Q_\rho$, the convergence takes place on a smaller set $Q_{\rho'}$ also, and Theorem~\ref{t:near} applies.
+
+\emph{Theorem~\ref{t:almost}.} Let $\varphi$ be a Gaussian random spherical harmonic of degree $l$. For fixed $u$ the function $\pa_u\varphi$ on $C_u$ is a stationary Gaussian process whose correlations decay on the scale $1/l$. So $V_\varphi(u)$ is a sum of many almost independent terms, and its fluctuations are smaller than its mean value by the factor $l^{-(d-2)/2}$. Since $V_\varphi$ is a polynomial of degree at most $2l$, a union bound over a net of $O(l^{d-1})$ points shows that for some $\varphi$ the function $V_\varphi$ is almost constant on the whole sphere. By Minkowski's theorem and Cauchy's formula there are bodies with constant $P_K$ and $h_K=1+\eps\varphi+O(\eps^2)$, if $l$ is odd. For them $M_K=c_2-\frac12\eps^2V_\varphi+O(\eps^3)$.
+
+\emph{Theorem~\ref{t:poly}.} If $\osc V_p$ is very small, then $V_p$ is almost constant also in complex directions, because $V_p$ is a polynomial of degree at most $2L$. In \cite{RAP} it was shown that this is impossible if the maximum modulus of $p$ on $Q_t$ grows fast with $t$. If it grows slowly, then $p$ is close to a polynomial of bounded degree, and compactness can be used.
+
+\subsection{Conventions}\label{ss:conv}
+Throughout, $d\ge3$ and $n=d-1$. We write $\omega_n$ for the volume of the unit ball of $\R^n$, $e_1,\dots,e_d$ for the standard basis, $\Sigma=\Sd\cap e_d^\perp$, and $|\Sigma|=|C_u|=n\omega_n$. The letters $C$ and $c$ denote positive constants that depend only on $d$, unless something else is said; they may change from line to line. For a holomorphic function $f$ on $Q_\rho$ and $0\le t<\rho$ let
+\[
+\mu_f(t)=\max\{|f(z)|:z\in Q,\ |\im z|\le\sinh t\}.
+\]
+We use the following facts.
+\begin{enumerate}
+\item[(F1)] If $f\ne0$, then $\log\mu_f$ is a convex nondecreasing function on $[0,\rho)$ \cite[Lemma~2.5]{RAP}. For $0<t<\rho$ the gradient of $f$ on $\Sd$ is at most $t^{-1}\mu_f(t)$ \cite[(2.6)]{RAP}. So locally uniform convergence on $Q_\rho$ implies convergence in $C^1(\Sd)$.
+\item[(F2)] The set of all odd functions $\varphi$ that are holomorphic on $Q_\rho$, with $\sup_{\Sd}|\varphi|=1$ and with constant $V_\varphi$, is compact for the locally uniform convergence on $Q_\rho$ \cite[Proposition~8.1]{RAP}.
+\item[(F3)] There are $\eps_0>0$ and $C$ such that for every real $f\in C^2(\Sd)$ with $\|f\|_{C^2}\le\eps_0$ the function $1+f$ is the support function of a convex body $K$, and $|P_K-M_K-\frac12V_f|\le C\|f\|_{C^2}V_f$ on $\Sd$ \cite[Proposition~6.15]{RAP}. In particular
+\begin{equation}\label{e:second}
+\big|P_K-M_K-\tfrac12V_f\big|\le C\|f\|_{C^2}^3 .
+\end{equation}
+\item[(F4)] If $h_K=1+f$ with $f\in C^2(\Sd)$ and $P_K\equiv\omega_n$, then the even part $f_e$ of $f$ satisfies $(\Delta+n)f_e=-\psi$, where $|\psi|\le C\|f\|_{C^2}^2$ if $\|f\|_{C^2}\le1$ \cite[(6.5)]{RAP}.
+\end{enumerate}
+For $\varphi,\varphi_1\in C^1(\Sd)$ real the quadratic form $\varphi\mapsto V_\varphi(u)$ is positive semidefinite and at most $|\Sigma|\sup|\nabla\varphi|^2$. So the Cauchy--Schwarz inequality for the corresponding bilinear form gives
+\begin{equation}\label{e:compare}
+|V_\varphi-V_{\varphi_1}|\le|\Sigma|\,\|\varphi-\varphi_1\|_{C^1}\big(2\|\varphi\|_{C^1}+\|\varphi-\varphi_1\|_{C^1}\big).
+\end{equation}
+
+\section{Slices: proof of Theorem~\ref{t:axis}}\label{s:axis}
+
+Let $K$ be invariant under the rotation $\gamma$ of order $N$ in $E$. Let $u,v\in E$ be orthogonal unit vectors. For $y\in E^\perp$ let
+\[
+K_y=\{x\in E:x+y\in K\}.
+\]
+This is a compact convex set, possibly empty, with $\gamma K_y=K_y$. If $K_y\ne\emptyset$, then $0\in K_y$, because $\sum_{i=0}^{N-1}\gamma^ix=0$ for $x\in E$. For $w=\pm v$ we put
+\[
+h_y(w)=\max_{x\in K_y}\ip xw,\qquad r_y(w)=\max\{r\ge0:rw\in K_y\},
+\]
+and $h_y(w)=r_y(w)=0$ if $K_y=\emptyset$. We claim that
+\begin{equation}\label{e:rh}
+r_y(w)\ge\cos\frac\pi N\;h_y(w)\qquad(w=\pm v).
+\end{equation}
+For $N=2$ this is clear. Let $N\ge3$ and $K_y\ne\emptyset$, and let $x\in K_y$ be a point with $\ip xw=h_y(w)$. We may assume that $x\ne0$. The set $K_y$ contains the regular $N$-gon with the vertices $\gamma^ix$. This polygon contains the disc with the centre $0$ and the radius $|x|\cos\frac\pi N\ge h_y(w)\cos\frac\pi N$. This proves \eqref{e:rh}.
+
+The projection of $K$ to $u^\perp=\R v\oplus E^\perp$ consists of the points $sv+y$ with $K_y\ne\emptyset$ and $-h_y(-v)\le s\le h_y(v)$. The section $K\cap u^\perp$ consists of the points $sv+y$ with $K_y\ne\emptyset$ and $-r_y(-v)\le s\le r_y(v)$. So Fubini's theorem and \eqref{e:rh} give
+\[
+\vol_{d-1}(K\cap u^\perp)=\int_{E^\perp}\big(r_y(v)+r_y(-v)\big)\dd y\ge\cos\frac\pi N\int_{E^\perp}\big(h_y(v)+h_y(-v)\big)\dd y=\cos\frac\pi N\;P_K(u).
+\]
+This proves Theorem~\ref{t:axis}, because $1-\cos s\le\frac{s^2}2$. \qed
+
+\begin{remark}\label{r:sharp}
+For $N\ge3$ the factor $\cos\frac\pi N$ can be replaced by $1-\tan^2\frac\pi{2N}$, and this is the best factor for the volume of $K\cap u^\perp$. Indeed, let $\beta$ be the angle between $x$ and $w$ in the proof of \eqref{e:rh}. As $\ip xw$ is maximal, $\beta\le\frac\pi N$. In the direction $w$ the boundary of the $N$-gon has the distance $|x|\cos\frac\pi N/\cos(\frac\pi N-\beta)$ from $0$, and $h_y(w)=|x|\cos\beta$. Since $2\cos\beta\cos(\frac\pi N-\beta)\le1+\cos\frac\pi N$, the quotient $r_y(w)/h_y(w)$ is at least $2\cos\frac\pi N/(1+\cos\frac\pi N)=1-\tan^2\frac\pi{2N}$. If $K$ is the product of a regular $N$-gon in $E$ and of a cube in $E^\perp$, and if the angle between $v$ and the nearest vertex of the polygon is $\frac\pi{2N}$, then there is equality in all steps, also for $-v$. For the maximal sections we do not know the best factor.
+\end{remark}
+
+\section{Rotations of high order}\label{s:high}
+
+\subsection{Functions that are invariant under all rotations of a plane}
+\begin{lemma}\label{l:plane}
+Let $\varphi\in C^1(\Sd)$ be real.
+\begin{enumerate}
+\item[(a)] If $V_\varphi\equiv0$, then $\varphi$ is the sum of a constant and a linear function.
+\item[(b)] If $V_\varphi$ is constant and $\varphi$ is invariant under all rotations of a two-dimensional subspace $E$ that are the identity on $E^\perp$, then $\varphi$ is the sum of a constant and a linear function.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By the case of equality in the Cauchy--Schwarz inequality the continuous function $\pa_u\varphi$ is constant on $C_u$ for every $u\in\Sd$. Let $\beta(u)$ be its value, and let $\beta(su)=s\beta(u)$ for $s\ge0$. For fixed $\theta\in\Sd$ and all $u\in\Sd\cap\theta^\perp$ we have $\beta(u)=\ip{\nabla\varphi(\theta)}u$. So $\beta$ is linear on the hyperplane $\theta^\perp$. Since $d\ge3$, any two vectors lie in such a hyperplane. Hence $\beta$ is linear on $\R^d$, $\beta(x)=\ip bx$ with a vector $b$. So $\nabla\varphi(\theta)$ is the orthogonal projection of $b$ to $\theta^\perp$, and this is the gradient of $\theta\mapsto\ip b\theta$ on $\Sd$. Therefore $\varphi-\ip b\cdot$ is constant.
+
+(b) Let $u,v\in E$ be orthogonal unit vectors. A point $\theta\in C_u$ has the form $\theta=sv+y$ with $y\in E^\perp$. The rotations of $E$ move $\theta$ with the velocity $\pm su$, and $\varphi$ is constant along this motion. So $s\,\pa_u\varphi(\theta)=0$. The points with $s\ne0$ are dense in $C_u$. Hence $\pa_u\varphi=0$ on $C_u$, and $V_\varphi(u)=0$. As $V_\varphi$ is constant, $V_\varphi\equiv0$, and (a) applies.
+\end{proof}
+
+For $\varphi\in C(\Sd)$ we call the orthogonal projection of $\varphi$ to the space $H_1$ of the linear functions the \emph{linear part} of $\varphi$. It is invariant under every $T\in O(d)$ with $\varphi\circ T=\varphi$. Adding a linear function to $\varphi$ does not change $V_\varphi$.
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:V}}]
+Suppose that the theorem is false for some $d$ and $\rho$. Then there are $N_i\to\infty$, planes $E_i$, and real odd functions $\varphi_i$, holomorphic on $Q_\rho$ and not linear, for which $V_{\varphi_i}$ is constant, such that $\varphi_i$ is invariant under the rotation $\gamma_i$ of order $N_i$ in $E_i$. The set $Q_\rho$ is invariant under $O(d)$. So we may assume that all $E_i$ are the same plane $E$. We subtract the linear part and multiply $\varphi_i$ by a constant. So we may assume that $\varphi_i$ has no linear part and $\sup_{\Sd}|\varphi_i|=1$. By (F2) a subsequence converges, locally uniformly on $Q_\rho$, to an odd function $\varphi$ with $\sup_{\Sd}|\varphi|=1$ and constant $V_\varphi$, and $\varphi$ is real on $\Sd$ and has no linear part.
+
+Let $R$ be the rotation of $E$ by an angle $\beta$, with $R=1$ on $E^\perp$. There are integers $k_i$ with $2\pi k_i/N_i\to\beta$. So $\varphi_i\circ\gamma_i^{k_i}=\varphi_i$ implies $\varphi\circ R=\varphi$ on $\Sd$. By Lemma~\ref{l:plane}(b) $\varphi$ is the sum of a constant and a linear function. Since $\varphi$ is odd and has no linear part, $\varphi=0$. This is a contradiction.
+\end{proof}
+
+\subsection{Bodies near the ball}
+The next proposition is contained in the proof of \cite[Theorem~1.5]{RAP}.
+
+\begin{proposition}\label{p:limit}
+Let $\rho>0$, and let $K_i\subset\R^d$, $i\in\N$, be convex bodies, not balls, such that $M_{K_i}$ and $P_{K_i}$ are constant on nonempty open subsets of $\Sd$, and $h_{K_i}=1+f_i$, where $f_i$ is holomorphic on $Q_\rho$ and $\sup_{Q_\rho}|f_i|\to0$. Let $\ip{b_i}\cdot$ be the linear part of $f_i$. There are $r_i>0$ with $r_i\to1$ such that for the functions $\tilde f_i=h_{r_i(K_i-b_i)}-1$ the following holds. After passing to a subsequence, $\tilde f_i/\sup_{\Sd}|\tilde f_i|$ converges, locally uniformly on $Q_\rho$, to an odd function $\varphi$ that is holomorphic on $Q_\rho$, real on $\Sd$ and without linear part, with $\sup_{\Sd}|\varphi|=1$ and with constant $V_\varphi$.
+\end{proposition}
+
+\begin{proof}
+This is shown in \cite[Sections~7.1--7.3]{RAP}. There $r_i$ is chosen such that $P_{r_i(K_i-b_i)}\equiv\omega_n$. The hypothesis of \cite[Theorem~1.5]{RAP}, that solutions of $V_\varphi=\mathrm{const}$ on $Q_\rho$ are linear, is used only in the last step of that proof, after the function $\varphi$ has been found.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:near}}]
+Suppose that the theorem is false for some $d$ and $\rho$. Then for every $i\in\N$ there is a convex body $K_i$, not a ball, that is invariant under a rotation $\gamma_i$ of order $N_i\ge i$ in a plane $E_i$, such that $M_{K_i}$ and $P_{K_i}$ are constant on nonempty open sets and $h_{K_i}=1+f_i$, where $f_i$ is holomorphic on $Q_\rho$ and $|f_i|\le\frac1i$ on $Q_\rho$. We may assume that $E_i=E$ for all $i$. We apply Proposition~\ref{p:limit}. The linear part $\ip{b_i}\cdot$ of $f_i$ is invariant under $\gamma_i$, so $\gamma_ib_i=b_i$, and the body $r_i(K_i-b_i)$ is invariant under $\gamma_i$. Hence $\tilde f_i\circ\gamma_i=\tilde f_i$. As in the proof of Theorem~\ref{t:V} it follows that the limit $\varphi$ is invariant under all rotations of $E$. By Lemma~\ref{l:plane}(b) $\varphi=0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{c:three}}]
+Let $N_0'$ and $\eps'$ be the numbers $N_0$ and $\eps$ of Theorem~\ref{t:near} for $d=3$ and $\rho$. Let $b=\frac3{4\pi}\int_{S^2}h_K(\theta)\,\theta\dd\theta$ be the Steiner point of $K$; so $\ip b\cdot$ is the linear part of $h_K$ and of $f$. Every isometry $g$ of $\R^3$ with $gK=K$ satisfies $gb=b$. So these isometries, regarded as isometries of $K'=K-b$, form a closed subgroup $\Gamma$ of $O(3)$. We have $h_{K'}=1+f'$ with $f'(z)=f(z)-b\cdot z$, and $|f'|\le\eps'$ on $Q_\rho$ if $|f|\le\eps$ on $Q_\rho$ and $\eps$ is small. Let $N_0=\max(122,4N_0')$, and suppose that $\Gamma$ has at least $N_0$ elements. The group $\Gamma^+=\Gamma\cap SO(3)$ has index at most $2$ in $\Gamma$. If $\Gamma$ is infinite, then the identity component of the compact group $\Gamma^+$ is not trivial. So $\Gamma^+$ contains all rotations around some axis, in particular one of order $N_0'$. If $\Gamma$ is finite, then $\Gamma^+$ has at least $\frac12N_0>60$ elements. A finite subgroup of $SO(3)$ with more than $60$ elements is cyclic or dihedral. So $\Gamma^+$ contains a rotation around an axis whose order is at least $\frac14N_0\ge N_0'$. In both cases $K'$ is a ball by Theorem~\ref{t:near}.
+\end{proof}
+
+\subsection{Bodies far from the ball}
+\begin{proof}[Proof of Theorem~\textup{\ref{t:far}}]
+Suppose that the theorem is false for some $d$, $\rho$ and $A$. Then there are convex bodies $K_i$, $i\in\N$, not balls, with $P_{K_i}\equiv\omega_n$ and $M_{K_i}\equiv\kappa_i$, such that $h_i=h_{K_i}$ is holomorphic on $Q_\rho$ with $|h_i|\le A$, and $K_i$ is invariant under a rotation $\gamma_i$ of order $N_i\ge i$ in a plane, which we may assume to be a fixed plane $E$. By Theorem~\ref{t:axis} $\cos\frac\pi{N_i}\,\omega_n\le\kappa_i\le\omega_n$, and so $\kappa_i\to\omega_n$.
+
+By Montel's theorem a subsequence of $(h_i)$ converges, locally uniformly on $Q_\rho$, to a function $h$. On $\Sd$ $h$ is the support function of a compact convex set $K_\infty$, and $K_i\to K_\infty$ in the Hausdorff metric. The projection function is continuous for this convergence. So $P_{K_\infty}\equiv\omega_n>0$, and $K_\infty$ has interior points. On the set of convex bodies with interior points $M_K(u)$ is a continuous function of $K$. Hence $M_{K_\infty}\equiv\omega_n\equiv P_{K_\infty}$. By the known case of equal constants $K_\infty$ is a ball, and its radius is $1$. Let $b$ be its centre.
+
+The linear part $\ip{b_i}\cdot$ of $h_i$ is invariant under $\gamma_i$. So $b_i\in E^\perp$, and $b=\lim b_i\in E^\perp$. The bodies $K_i-b$ are invariant under $\gamma_i$, their projection and maximal section functions are constant, they are not balls, and their support functions are $1+g_i$ with $g_i(z)=h_i(z)-1-b\cdot z\to0$, uniformly on $Q_{\rho/2}$. For large $i$ this contradicts Theorem~\ref{t:near} for the number $\frac\rho2$ in place of $\rho$.
+\end{proof}
+
+\section{Almost counterexamples: proof of Theorem~\ref{t:almost}}\label{s:almost}
+
+\subsection{Random spherical harmonics}
+\begin{proposition}\label{p:random}
+Let $0\le\alpha<\frac{d-2}2$ and $\eta>0$. There are an odd integer $l\ge3$, a real function $\varphi\in H_l$, $\varphi\ne0$, and a number $v>0$ with $\|V_\varphi-v\|_{C^\alpha}\le\eta v$.
+\end{proposition}
+
+\begin{proof}
+In this proof $C$ and $c$ may depend on $\alpha$. Let $P_l$ be the Legendre polynomial of degree $l$ in dimension $d$, that is, the Gegenbauer polynomial $C_l^{((d-2)/2)}$ divided by its value at $1$. Let $l\ge3$ be odd, let $(Y_j)$ be a real basis of $H_l$ that is orthonormal for the rotation invariant probability measure, and let $\varphi=(\dim H_l)^{-1/2}\sum_ja_jY_j$ with independent standard Gaussian random variables $a_j$. By the addition theorem \cite[Section~3.3]{Gro96}, $\E\varphi(x)\varphi(y)=P_l(\ip xy)$ for $x,y\in\Sd$.
+
+\emph{The covariance.} Let $u\in\Sd$ and $X(\theta)=\pa_u\varphi(\theta)$ for $\theta\in C_u$. For $x=\cos s\,\theta+\sin s\,u$ and $y=\cos s'\,\theta'+\sin s'\,u$ we have $\ip xy=\cos s\cos s'\ip\theta{\theta'}+\sin s\sin s'$. We apply $\pa_s\pa_{s'}$ at $s=s'=0$ and get
+\[
+\E X(\theta)X(\theta')=P_l'(\ip\theta{\theta'})\qquad(\theta,\theta'\in C_u).
+\]
+
+\emph{The mean value.} The map $\varphi\mapsto\int_{C_u}\pa_u\varphi\dd\sigma$ is a linear functional on $H_l$ that is invariant under the rotations that fix $u$. So it is a multiple of $\varphi\mapsto\varphi(u)$, and for $\varphi=P_l(\ip\cdot u)$ we see that $\int_{C_u}\pa_u\varphi\dd\sigma=|\Sigma|P_l'(0)\,\varphi(u)$. Hence
+\[
+\E V_\varphi(u)=|\Sigma|\big(P_l'(1)-P_l'(0)^2\big)=:v_l,
+\]
+independently of $u$. We have $P_l'(1)=\frac{l(l+d-2)}{d-1}$. The polynomial $P_l'/P_l'(1)$ is the Legendre polynomial of degree $l-1$ in dimension $d+2$, and so
+\begin{equation}\label{e:szego}
+|P_l'(\cos s)|\le C\,l^2(1+l\sin s)^{-d/2}\qquad(0\le s\le\pi);
+\end{equation}
+see \cite[Theorem~7.32.2]{Sze75}. In particular $P_l'(0)^2\le Cl^{4-d}\le Cl$. So $v_l\ge c\,l^2$ for all large $l$.
+
+\emph{The fluctuations.} Let $\cK$ be the integral operator on $L^2(C_u)$ with the kernel $P_l'(\ip\theta{\theta'})$, and let $\Pi$ be the orthogonal projection to the functions with mean value $0$. Then $V_\varphi(u)=\|\Pi X\|^2$ has the same distribution as $\sum_j\nu_j\xi_j^2$, where $\nu_j\ge0$ are the eigenvalues of $\Pi\cK\Pi$ and $\xi_j$ are independent standard Gaussian variables. So $\sum_j\nu_j=v_l$, and by \eqref{e:szego}
+\[
+s_l^2:=\sum_j\nu_j^2\le\iint_{C_u\times C_u}P_l'(\ip\theta{\theta'})^2\dd\sigma\dd\sigma\le Cl^4\int_0^{\pi/2}(1+ls)^{-d}s^{d-3}\dd s\le C\,l^{6-d}.
+\]
+For $|r|\le\frac14$ we have $\E e^{r(\xi_j^2-1)}=e^{-r}(1-2r)^{-1/2}\le e^{2r^2}$. As $\nu_j\le s_l$, we may take $r=\pm\nu_j/(4s_l)$ and get, for $\lambda\ge1$,
+\begin{equation}\label{e:tail}
+\mathbb P\big(|V_\varphi(u)-v_l|\ge\lambda s_l\big)\le2e^{-\lambda/4+1/8}\le2e^{-\lambda/8}.
+\end{equation}
+
+\emph{All directions.} The map $\varphi\mapsto V_\varphi$ is quadratic and commutes with rotations. The tensor product $H_l\otimes H_l$ contains the representation $H_j$ only if $j\le2l$. So $\Phi=V_\varphi-v_l$ is a spherical polynomial of degree at most $2l$. On great circles it is a trigonometric polynomial of degree at most $2l$, and Bernstein's inequality gives $|\nabla\Phi|\le2l\sup|\Phi|$. Let $\cN$ be a set of at most $Cl^{d-1}$ points of $\Sd$ such that every point of $\Sd$ has a distance of at most $\frac1{4l}$ from $\cN$. Then $\sup|\Phi|\le2\max_{\cN}|\Phi|$. By \eqref{e:tail} with $\lambda=C_1\log l$ and a large constant $C_1$, the probability that $|\Phi|\ge\lambda s_l$ at some point of $\cN$ is less than $1$. So for some $\varphi$
+\[
+\sup|V_\varphi-v_l|\le C\,l^{\frac{6-d}2}\log l .
+\]
+By Bernstein's inequality for the derivatives along rotations, and by interpolation, $\|\Phi\|_{C^\alpha}\le Cl^\alpha\sup|\Phi|$. Hence
+\[
+\|V_\varphi-v_l\|_{C^\alpha}\le C\,l^{\alpha-\frac{d-2}2}(\log l)\;l^2\le C\,l^{\alpha-\frac{d-2}2}(\log l)\;v_l .
+\]
+The factor of $v_l$ tends to $0$ as $l\to\infty$. For large $l$ this implies also that $V_\varphi\not\equiv0$, and hence $\varphi\ne0$.
+\end{proof}
+
+\subsection{The bodies}
+Let $\alpha$, $\eta$ and $\cW$ be as in Theorem~\ref{t:almost}. We may assume that $\eta\le1$. By Proposition~\ref{p:random} we fix an odd $l\ge3$, a real $\varphi\in H_l$, $\varphi\ne0$, and $v>0$ with $\|V_\varphi-v\|_{C^\alpha}\le\frac\eta2v$. From now on constants may depend on all these data.
+
+Let $k\ge\alpha$ be an integer. We choose an integer $m\ge k+5$ and $w_0>0$ such that $\cW$ contains all $h\in C^\infty(\Sd)$ with $\|h-1\|_{C^m}<w_0$. For $h\in C^2(\Sd)$ let $\cD(h)=\det(\nabla^2h+h\,g_{\Sd})$, where $g_{\Sd}$ is the metric of $\Sd$. The function
+\[
+\psi=(\Delta+n)\varphi=\big(n-l(l+n-1)\big)\varphi
+\]
+is odd, orthogonal to the linear functions, and not $0$. Let $\mathcal X\subset C^{m+2,1/2}(\Sd)$ and $\mathcal Y\subset C^{m,1/2}(\Sd)$ be the subspaces of the functions that are orthogonal to the linear functions. If $h$ is close to $1$ in $C^2$, then $h$ is the support function of a convex body, and $\cD(h)$ is the density of its surface area measure. So $\int_{\Sd}\cD(h)(\theta)\,\theta\dd\theta=0$. Hence $\cD$ maps a neighbourhood of $1$ in $\mathcal X$ to $\mathcal Y$. It is a polynomial in $h$ and its derivatives, so it is smooth. Its derivative at $h=1$ is $\Delta+n:\mathcal X\to\mathcal Y$. This is an isomorphism, because the kernel of $\Delta+n$ is $H_1$. By the implicit function theorem there is a smooth curve $\eps\mapsto h_\eps\in\mathcal X$, $|\eps|<\eps_1$, with $h_0=1$ and
+\[
+\cD(h_\eps)=1+\eps\psi,\qquad h_\eps=1+\eps\varphi+O(\eps^2)\ \text{ in }C^{m+2}(\Sd).
+\]
+For small $|\eps|$ this is an elliptic equation for $h_\eps$ with a smooth positive right side. So $h_\eps\in C^\infty(\Sd)$, and $h_\eps$ is the support function of a convex body $K_\eps$ with a $C^\infty$ boundary of positive curvature. For small $|\eps|$ we have $h_\eps\in\cW$. By Cauchy's formula
+\[
+P_{K_\eps}(u)=\frac12\int_{\Sd}|\ip u\theta|\big(1+\eps\psi(\theta)\big)\dd\theta=\omega_n\qquad(u\in\Sd),
+\]
+because $\psi$ is odd. For $\eps\ne0$ the density $1+\eps\psi$ is not constant, and $K_\eps$ is not a ball.
+
+\subsection{The maximal sections}
+\begin{lemma}\label{l:taylor}
+As $\eps\to0$, $M_{K_\eps}=\omega_n-\frac12\eps^2V_\varphi+O(\eps^3)$ in $C^k(\Sd)$.
+\end{lemma}
+
+\begin{proof}
+We extend $h_{K_\eps}$ to a function on $\R^d$ that is homogeneous of degree $1$. The function $(\eps,x)\mapsto h_{K_\eps}(x)$ is of class $C^{m+2}$ for $|\eps|<\eps_1$ and $x\ne0$. For $g\in SO(d)$, $x\in\Sigma$ and small $q\in\R$ let $p(\eps,g,x,q)=h_{K_\eps}(g(x+qe_d))$. For $\eps=0$ this is $\sqrt{1+q^2}$. So for small $|\eps|$ and $|s|$ the equation $\pa_qp=s$ has exactly one small solution $q=q(\eps,g,x,s)$, and this is a function of class $C^{m+1}$. The function $x\mapsto p-sq$ is the support function of the section $\{y\in e_d^\perp:y+se_d\in g^{-1}K_\eps\}$ in $e_d^\perp$, see the proof of \cite[Lemma~6.7(c)]{RAP}. The volume $a(\eps,g,s)$ of this section is an integral over $\Sigma$ of a polynomial in this function and its derivatives with respect to $x$ of order at most $2$. So $a$ is of class $C^{m-1}$. For $\eps=0$ we have $a=\omega_n(1-s^2)^{n/2}$, and $\pa_s^2a=-n\omega_n\ne0$ at $s=0$. So $a(\eps,g,\cdot)$ has a critical point $s_*(\eps,g)$ near $0$ that is a function of class $C^{m-2}$. By the Brunn--Minkowski theorem $a(\eps,g,\cdot)^{1/n}$ is concave where it is positive, so $a$ has its maximum at $s_*$. Therefore $M_{K_\eps}(ge_d)=a(\eps,g,s_*(\eps,g))$, and $\bM(\eps,u)=M_{K_\eps}(u)$ is of class $C^{m-2}$ in $(\eps,u)$ near $\{0\}\times\Sd$. By Taylor's formula
+\[
+\bM(\eps,u)=\bM(0,u)+\eps\,\pa_\eps\bM(0,u)+\frac{\eps^2}2\,\pa_\eps^2\bM(0,u)+\frac{\eps^3}2\int_0^1(1-t)^2\,\pa_\eps^3\bM(t\eps,u)\dd t .
+\]
+As $m-2\ge k+3$, the last term is $O(\eps^3)$ in $C^k(\Sd)$. The coefficients can be found for each fixed $u$. For $f=h_\eps-1=\eps\varphi+O(\eps^2)$ in $C^2(\Sd)$ \eqref{e:second} gives
+\[
+\bM(\eps,u)=P_{K_\eps}(u)-\tfrac12V_f(u)+O(\eps^3)=\omega_n-\tfrac12\eps^2V_\varphi(u)+O(\eps^3).
+\]
+So the coefficients are $\omega_n$, $0$ and $-V_\varphi(u)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:almost}}]
+Let $c_2=\omega_n$ and $c_1=\omega_n-\frac12\eps^2v$. By Lemma~\ref{l:taylor} there is $C'$ with
+\[
+\|M_{K_\eps}-c_1\|_{C^\alpha}\le\tfrac12\eps^2\|V_\varphi-v\|_{C^\alpha}+C'\eps^3\le\tfrac\eta4\,\eps^2v+C'\eps^3
+\]
+for small $\eps>0$. If also $C'\eps\le\frac\eta4v$, the right side is at most $\frac\eta2\eps^2v=\eta(c_2-c_1)$. So $K=K_\eps$ has all the required properties.
+\end{proof}
+
+\section{Approximation by polynomials}\label{s:poly}
+
+\subsection{Proof of Theorem~\ref{t:poly}(a)}
+Let $G=SO(d,\C)$, and $\tau(g)=\log\|g\|$ for $g\in G$, where $\|g\|$ is the operator norm. If $f$ is holomorphic on $Q_\rho$ and $\tau(g)<\rho$, then $g$ maps $\Sigma$ into $Q_\rho$, and we put
+\[
+F_{f,g}(x)=\frac{\mathrm d}{\mathrm d\vartheta}\Big|_{\vartheta=0}f\big(g(\cos\vartheta\,x+\sin\vartheta\,e_d)\big),\qquad\cV_f(g)=\int_\Sigma F_{f,g}^2\dd\sigma-\frac1{|\Sigma|}\Big(\int_\Sigma F_{f,g}\dd\sigma\Big)^2 .
+\]
+This is a holomorphic function of $g$, and $\cV_f(g)=V_f(ge_d)$ for $g\in SO(d)$ \cite[Lemma~2.12]{RAP}. For $f\ne0$ let $N_f$ be the right derivative of $\log\mu_f$.
+
+We choose constants as in the proof of \cite[Theorem~1.3]{RAP}. Let $c_*$ and $N_\circ$ be the constants of \cite[Proposition~4.1]{RAP} for $t_*=1$, let $B=1+2|\Sigma|/c_*$, let $N_*=N_*(B,1,d)$ be the constant of \cite[Lemma~3.5]{RAP}, let $m\ge3$ be an integer with $m\ge\max(N_\circ,N_*)$, and let $T=T_m\ge1$ be the constant of \cite[Lemma~5.3]{RAP}. They depend only on $d$.
+
+Let $L\ge3$, let $p\in\cO_L$ be real, and let $\sup_{\Sd}|p|=1$. By homogeneity it is sufficient to consider such $p$. The function $p$ is holomorphic on $Q$, it is odd, and it has no linear part. Let $\eta=\osc V_p$.
+
+\emph{Case 1: $N_p(T)<m$.} Then $\mu_p(T)\le e^{mT}\mu_p(0)$, and \cite[Lemma~5.3]{RAP} says that $\eta\ge c$ with a constant $c>0$ that depends only on $d$.
+
+\emph{Case 2: $N_p(T)\ge m$.} By \cite[Lemma~3.5]{RAP}, applied to $\log\mu_p$ on $[T,T+1)$, there is a number $t\in[T,T+\frac12]$ that is good in the sense of \cite[Section~3]{RAP}, such that $N=N_p(t)$ satisfies $N^{3-\frac d2}\mu_p(t)^2\ge B\mu_p(T)^2$. By \cite[Proposition~4.1]{RAP} there is $g\in G$ with $\tau(g)=t$ and
+\begin{equation}\label{e:lowerp}
+|\cV_p(g)|\ge c_*N^{3-\frac d2}\mu_p(t)^2\ge c_*B\,\mu_p(T)^2=(c_*+2|\Sigma|)\,\mu_p(T)^2 .
+\end{equation}
+Neither of these two statements uses that $V_p$ is constant. On the other hand, the map $f\mapsto V_f$ is quadratic and commutes with rotations. So $V_p$ is a spherical polynomial of degree at most $2L$. Let $a=V_p(e_d)$. Then $|V_p-a|\le\eta$ on $\Sd$. On a great circle $\gamma(\zeta)=\cos\zeta\,v+\sin\zeta\,w$ with orthonormal $v,w\in\R^d$ the function $V_p-a$ is a trigonometric polynomial of degree at most $2L$ in $\zeta$. So by Bernstein's inequality its holomorphic extension satisfies $|(V_p-a)(\gamma(\zeta))|\le\eta\,e^{2L|\im\zeta|}$. Every point $z\in Q$ has the form $\gamma(\zeta)$ with $|\im z|=\sinh|\im\zeta|$. As $|\im ge_d|\le\sinh\tau(g)$ \cite[Lemma~2.3(c)]{RAP}, and as $\cV_p(g)=V_p(ge_d)$ for all $g\in G$ by analytic continuation, we get
+\[
+|\cV_p(g)|\le a+\eta\,e^{2Lt}\le a+\eta\,e^{(2T+1)L}.
+\]
+Finally $0\le a\le\int_\Sigma F_{p,1}^2\dd\sigma\le|\Sigma|\,\mu_p(1)^2\le|\Sigma|\,\mu_p(T)^2$ by (F1). Together with \eqref{e:lowerp} this gives
+\[
+\eta\,e^{(2T+1)L}\ge(c_*+|\Sigma|)\,\mu_p(T)^2\ge|\Sigma|\,\mu_p(0)^2=|\Sigma| .
+\]
+In both cases $\eta\ge c\,e^{-(2T+1)L}\ge e^{-C_dL}$, if $C_d$ is large enough. This proves (a).
+
+\subsection{Proof of Theorem~\ref{t:poly}(b) and of Corollary~\ref{c:lacunary}}
+Let $\varphi$ be as in (b), let $p\in\cO_L$, $\delta=\|\varphi-p\|_{C^1}$ and $s=\sup|\varphi|$. Taking real parts we may assume that $p$ is real. If $\delta\ge\frac s2$, then $\delta\ge\frac{s^2}{2\|\varphi\|_{C^1}}$. If $\delta<\frac s2$, then $\sup|p|\ge\frac s2$ and $\delta\le\frac12\|\varphi\|_{C^1}$. As $V_\varphi$ is constant, (a) and \eqref{e:compare} give
+\[
+\tfrac{s^2}4e^{-C_dL}\le\osc V_p\le2\sup|V_p-V_\varphi|\le5|\Sigma|\,\delta\,\|\varphi\|_{C^1}.
+\]
+This proves (b) with $c_d=\min(\frac12,\frac1{20|\Sigma|})$. \qed
+
+\begin{proof}[Proof of Corollary~\textup{\ref{c:lacunary}}]
+By Bernstein's inequality the derivatives of order $k$ of $Y_j$ are at most $C_kl_j^k$. So the series converges in $C^\infty(\Sd)$. If $\varphi$ were real-analytic, it would be holomorphic on some $Q_\rho$, and the suprema of its components of degree $l_j$ would be at most $Ce^{-cl_j}$ with $c>0$ \cite[Lemma~2.7(a)]{RAP}. This is not the case. Let $L=l_j$ and let $p\in\cO_L$ be the partial sum with $j$ terms. For large $j$
+\[
+\|\varphi-p\|_{C^1}\le\sum_{i>j}(1+l_i)e^{-\sqrt{l_i}}\le C\,l_{j+1}e^{-\sqrt{l_{j+1}}}\le C\,L^3e^{-L^{3/2}},
+\]
+because $se^{-\sqrt s}$ is decreasing for $s\ge4$ and $l_{j+1}\ge L^3$. As $\varphi\ne0$ is odd and orthogonal to the linear functions, Theorem~\ref{t:poly}(b) shows that $V_\varphi$ is not constant.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:bodies}}
+Let $\delta=\sup|f|$. As $K$ is not a ball, $\delta>0$, and hence $A\ge1$. We assume that $\delta\le c$ with a small number $c=c(A,d)$, which is chosen in the course of the proof; in particular $A\delta\le\min(1,\eps_0)$. Let $f=f_o+f_e$ be the decomposition into the odd and the even part.
+
+(i) \emph{We have $\|f_e\|_{C^1}\le CA^2\delta^2$.} By (F4) $(\Delta+n)f_e=-\psi$ with $\sup|\psi|\le CA^2\delta^2$. The operator $\Delta+n$ is invertible on the even functions, because $n-k(k+n-1)\ne0$ for even $k$. By elliptic regularity its inverse is bounded from the bounded functions to $C^1(\Sd)$.
+
+(ii) \emph{We have $\osc V_{f_o}\le CA^3\delta^3$.} The function $P_K-M_K$ is constant. So \eqref{e:second} gives $\osc V_f\le C\|f\|_{C^2}^3\le CA^3\delta^3$. On $C_u$ the function $\pa_uf_o$ is even and the function $\pa_uf_e$ is odd. So $V_f=V_{f_o}+V_{f_e}$, and $0\le V_{f_e}\le C\|f_e\|_{C^1}^2\le CA^4\delta^4\le CA^3\delta^3$.
+
+(iii) Let $p\in\cO_L$ be real and $\delta_1=\|f_o-p\|_{C^1}$. If $\delta_1\ge\frac\delta4$, there is nothing to prove, if $c\le\frac14$. Let $\delta_1<\frac\delta4$. By (i) $\sup|f_o|\ge\delta-CA^2\delta^2\ge\frac\delta2$, if $c$ is small. So $\sup|p|\ge\frac\delta4$. By Theorem~\ref{t:poly}(a), (ii) and \eqref{e:compare}, and since $\|f_o\|_{C^1}\le\|f\|_{C^1}\le A\delta$,
+\[
+\frac{\delta^2}{16}e^{-C_dL}\le\osc V_p\le\osc V_{f_o}+2\sup|V_{f_o}-V_p|\le C_1A^3\delta^3+C_1A\delta\,\delta_1
+\]
+with a constant $C_1$ that depends only on $d$. If $C_1A^3c\le\frac1{32}$, then the hypothesis $\delta\le ce^{-C_dL}$ implies $C_1A^3\delta^3\le\frac1{32}\delta^2e^{-C_dL}$, and hence $\delta_1\ge\frac1{32C_1A}\,\delta e^{-C_dL}$. So the theorem holds if $c$ is also at most $\frac1{32C_1A}$. \qed
+
+\section{Open questions}\label{s:open}
+
+(1) Bonnesen's question is open in every dimension $d\ge3$, also for smooth bodies near the ball. For real-analytic bodies near the ball with a small radius of analyticity $\rho$ it is open for bodies with few symmetries: by Corollary~\ref{c:three} a counterexample in $\R^3$ near the ball has fewer than $N_0(\rho)$ symmetries.
+
+(2) Is the ball stable in a stronger norm? For $\alpha<\frac{d-2}2$ the gap $c_2-\min M_K$ cannot be bounded by a multiple of $\|M_K-\min M_K\|_{C^\alpha}$, by Theorem~\ref{t:almost}. We do not know whether this is possible for large $\alpha$. Such an inequality would imply that there is no counterexample near the ball.
+
+(3) What is the right order of the lower bound in Theorem~\ref{t:poly}(a)? By Proposition~\ref{p:random}, relative to the mean value of $V_p$ a power of $L$ is lost. A lower bound of the form $L^{-C}(\sup|p|)^2$ would show that $V_\varphi=\mathrm{const}$ has no solutions in $C^\infty(\Sd)$ that are odd and not linear. Indeed, for $\varphi\in C^\infty(\Sd)$ the partial sums $p$ of degree $L$ satisfy $\|\varphi-p\|_{C^1}=O(L^{-k})$ for every $k$, and the proof of part (b) applies.
+
+(4) Is there a better bound than $c_2-c_1=O(N^{-2})$ in Theorem~\ref{t:axis} for bodies with constant $M_K$ and $P_K$?
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{GRYZ12}
+
+\bibitem[ANRY23]{ANRY23}
+M.~A. Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky and A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468.
+
+\bibitem[Bon26]{Bon26}
+T.~Bonnesen, \emph{Beweis f\"ur die Maximaleigenschaft der Kugel nebst einem Beitrag zur Theorie der konvexen K\"orper}, Math. Ann. \textbf{95} (1926), 267--276.
+
+\bibitem[CPMS]{CPMS}
+Curated by Paata Ivanisvili, \emph{Convex bodies with constant projections and constant maximal sections in most directions}, companion paper, 2026.
+
+\bibitem[CS]{CS}
+Curated by Paata Ivanisvili, \emph{Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball}, companion paper, 2026.
+
+\bibitem[Gar06]{Gar06}
+R.~J. Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006.
+
+\bibitem[Gar26]{Gar26}
+R.~J. Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version~3.0, September~14, 2026.
+
+\bibitem[Gro96]{Gro96}
+H.~Groemer, \emph{Geometric Applications of Fourier Series and Spherical Harmonics}, Encyclopedia Math. Appl. \textbf{61}, Cambridge Univ. Press, Cambridge, 1996.
+
+\bibitem[GRYZ12]{GRYZ12}
+R.~J. Gardner, D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{A problem of Klee on inner section functions of convex bodies}, J. Differential Geom. \textbf{91} (2012), no.~2, 261--279; arXiv:1101.3364.
+
+\bibitem[NRZ13]{NRZ13}
+F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{Non-uniqueness of convex bodies with prescribed volumes of sections and projections}, Mathematika \textbf{59} (2013), no.~1, 213--221; arXiv:1112.3976. Page numbers refer to the arXiv version.
+
+\bibitem[NRZ14]{NRZ14}
+F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{An asymmetric convex body with maximal sections of constant volume}, J. Amer. Math. Soc. \textbf{27} (2014), no.~1, 43--68; arXiv:1201.0393.
+
+\bibitem[RAP]{RAP}
+Curated by Paata Ivanisvili, \emph{Real-analytic perturbations of the ball with constant maximal sections and constant projections}, companion paper, 2026.
+
+\bibitem[RYZ12]{RYZ12}
+D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex geometry}, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat. \textbf{25}, Springer, New York, 2013, 327--337.
+
+\bibitem[SYM]{SYM}
+Curated by Paata Ivanisvili, \emph{Convex bodies with partial symmetries, constant maximal sections and constant projections}, companion paper, 2026.
+
+\bibitem[Sze75]{Sze75}
+G.~Szeg\H{o}, \emph{Orthogonal Polynomials}, 4th ed., Amer. Math. Soc. Colloq. Publ. \textbf{23}, Amer. Math. Soc., Providence, 1975.
+
+\end{thebibliography}
+\end{document}

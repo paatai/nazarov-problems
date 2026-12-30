@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+distance to the wall [0.00200,0.00400]: 140 Psi-boxes, 580 a-cells, 814 phi-cells: largest quotient 0.6288 at Psi=0.0040 T=0.0017
+distance to the wall [0.00400,0.00800]: 140 Psi-boxes, 545 a-cells, 791 phi-cells: largest quotient 0.6333 at Psi=3.1337 T=0.0026
+distance to the wall [0.00800,0.01600]: 140 Psi-boxes, 510 a-cells, 767 phi-cells: largest quotient 0.6357 at Psi=3.1258 T=0.0052
+distance to the wall [0.01600,0.03200]: 140 Psi-boxes, 475 a-cells, 744 phi-cells: largest quotient 0.6408 at Psi=3.1100 T=0.0106
+distance to the wall [0.03200,0.06400]: 140 Psi-boxes, 440 a-cells, 720 phi-cells: largest quotient 0.6513 at Psi=3.0783 T=0.0210
+distance to the wall [0.06400,0.12800]: 140 Psi-boxes, 405 a-cells, 697 phi-cells: largest quotient 0.6742 at Psi=3.0151 T=0.0420
+distance to the wall [0.12800,0.25600]: 140 Psi-boxes, 370 a-cells, 674 phi-cells: largest quotient 0.7189 at Psi=2.8885 T=0.0833
+distance to the wall [0.25600,0.51200]: 140 Psi-boxes, 335 a-cells, 650 phi-cells: largest quotient 0.8051 at Psi=0.5061 T=0.7036
+distance to the wall [0.51200,1.02400]: 206 Psi-boxes, 300 a-cells, 627 phi-cells: largest quotient 0.8333 at Psi=0.6895 T=0.5163
+distance to the wall [1.02400,1.57080]: 220 Psi-boxes, 265 a-cells, 603 phi-cells: largest quotient 0.8021 at Psi=1.0265 T=0.2873
+RESULT: distance to the walls 0.00200..1.57080, both sides: largest quotient 0.8333 at Psi=0.6895, T=0.5163; 632500 boxes (Psi,a)
+distance to the wall [0.00003,0.00006]: 140 Psi-boxes, 790 a-cells, 955 phi-cells: largest quotient 0.6289 at Psi=0.0001 T=0.0015
+distance to the wall [0.00006,0.00013]: 140 Psi-boxes, 755 a-cells, 932 phi-cells: largest quotient 0.6288 at Psi=0.0001 T=0.0016
+distance to the wall [0.00013,0.00025]: 140 Psi-boxes, 720 a-cells, 908 phi-cells: largest quotient 0.6288 at Psi=0.0002 T=0.0017
+distance to the wall [0.00025,0.00050]: 140 Psi-boxes, 685 a-cells, 885 phi-cells: largest quotient 0.6287 at Psi=0.0005 T=0.0017
+distance to the wall [0.00050,0.00100]: 140 Psi-boxes, 650 a-cells, 861 phi-cells: largest quotient 0.6287 at Psi=0.0010 T=0.0017
+distance to the wall [0.00100,0.00200]: 140 Psi-boxes, 615 a-cells, 838 phi-cells: largest quotient 0.6288 at Psi=0.0020 T=0.0017
+RESULT: distance to the walls 0.00003..0.00200, both sides: largest quotient 0.6289 at Psi=0.0001, T=0.0015; 590100 boxes (Psi,a)

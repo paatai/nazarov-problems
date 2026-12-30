@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+N=2: smallest section/projection 0.0208, cos(pi/N) 0.0000, 1-tan^2(pi/2N) 0.0000, prism 0.0000
+N=3: smallest section/projection 0.6709, cos(pi/N) 0.5000, 1-tan^2(pi/2N) 0.6667, prism 0.6667
+N=4: smallest section/projection 0.8325, cos(pi/N) 0.7071, 1-tan^2(pi/2N) 0.8284, prism 0.8284
+N=5: smallest section/projection 0.8964, cos(pi/N) 0.8090, 1-tan^2(pi/2N) 0.8944, prism 0.8944
+N=6: smallest section/projection 0.9335, cos(pi/N) 0.8660, 1-tan^2(pi/2N) 0.9282, prism 0.9282
+N=7: smallest section/projection 0.9504, cos(pi/N) 0.9010, 1-tan^2(pi/2N) 0.9479, prism 0.9479
+N=8: smallest section/projection 0.9618, cos(pi/N) 0.9239, 1-tan^2(pi/2N) 0.9604, prism 0.9604
