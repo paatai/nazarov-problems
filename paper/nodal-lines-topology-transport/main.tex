@@ -56,7 +56,7 @@
 \keywords{Random plane wave, random spherical harmonics, nodal lines, nodal domains, four-arm event, mass transport, percolation without positive association, Borsuk--Ulam theorem}
 
 \begin{abstract}
-Percolation heuristics predict how many nodal lines of a random wave have a large diameter, and how often a saddle with the value $0$ has four arms, that is, how often no two of its four sectors are joined within a large distance. For the random plane wave and for random spherical harmonics no crossing estimate and no positive association is available. We prove some lower bounds that need neither. (1)~If all nodal domains of a stationary planar field are bounded, then the density $\nu(r)$ of its nodal lines of diameter at least $r$ satisfies $\int_1^\infty r\,\nu(r)\,dr=\infty$. So along a sequence of scales it is at least $r^{-2-o(1)}$, with the exponent of the heuristics. It is an open question whether the nodal domains of the random plane wave are bounded. In a half-plane they are, and there we get an unconditional statement of this kind. (2)~If the random plane wave has an unbounded nodal domain, then saddles with small positive values and four long arms at their own level are frequent in the same sense. (3)~For white noise that is smoothed by a kernel with fast decay and with the symmetry of a rotation by $90^\circ$ a zero saddle has four arms to the distance $R$ with probability at least $cR^{-2}$. (4)~Let $n$ be odd. Almost every four-dimensional space of spherical harmonics of degree $n$ contains a function with a zero saddle that has four arms to a macroscopic distance. For the random spherical harmonic of degree $n$ this gives four arms to the distance $c_\delta$ with probability at least $n^{-6-\delta}$. For even degrees a better bound was known. Together with it and with earlier results at small scales we get a power bound at all scales and for all degrees. The proofs of (1) and (2) rest on stationarity, in the form of the mass transport principle. In (3) the homology classes of loops on a torus change only at such saddles, and in (4) a theorem of Borsuk--Ulam type forces their existence.
+Percolation heuristics predict how many nodal lines of a random wave have a large diameter, and how often a saddle with the value $0$ has four arms, that is, how often no two of its four sectors are joined within a large distance. For the random plane wave and for random spherical harmonics no crossing estimate and no positive association is available. We prove some lower bounds that need neither. (1)~If all nodal domains of a stationary planar field are bounded, then the density $\nu(r)$ of its nodal lines of diameter at least $r$ satisfies $\int_1^\infty r\,\nu(r)\,dr=\infty$. So along a sequence of scales it is at least $r^{-2-o(1)}$, with the exponent of the heuristics. It is an open question whether the nodal domains of the random plane wave are bounded. In a half-plane they are, and there we get an unconditional statement of this kind. (2)~If the random plane wave has an unbounded nodal domain, then saddles with small positive values and four long arms at their own level are frequent in the same sense. (3)~For white noise that is smoothed by a kernel with fast decay and with the symmetry of a rotation by $90^\circ$ a zero saddle has four arms to the distance $R$ with probability at least $cR^{-2}$. (4)~Let $n\ge11$ be odd. Almost every four-dimensional space of spherical harmonics of degree $n$ contains a function with a zero saddle that has four arms to a macroscopic distance. For the random spherical harmonic of large odd degree $n$ this gives four arms to the distance $c_\delta$ with probability at least $n^{-6-\delta}$. For even degrees a better bound was known. Together with it and with earlier results at small scales we get a power bound at all scales and for all large degrees. The proofs of (1) and (2) rest on stationarity, in the form of the mass transport principle. In (3) the homology classes of loops on a torus change only at such saddles, and in (4) a theorem of Borsuk--Ulam type forces their existence.
 \end{abstract}
 
 \maketitle
@@ -68,7 +68,7 @@ Let $f_n$ be the random spherical harmonic of degree $n$, that is, the centred G
 \begin{equation}\label{eq:known}
 c\,n^2R^{-C}\le\E N_R(f_n)\le C\,n^2R^{-1-c}\qquad(1\le R\le cn)
 \end{equation}
-with absolute constants $c,C>0$ that are not explicit \cite[Theorem~1.1]{FPP}. The usual tools of planar percolation, positive association and crossing estimates, are not available for $f_n$ and $F$: the covariances oscillate and decay slowly.
+with absolute constants $c,C>0$ that are not explicit \cite[Theorem~1.1]{FPP}. In the lower bound every exponent $C>7$ is possible, with a constant $c$ that depends on it \cite[Theorem~1.1]{FPPb}. The usual tools of planar percolation, positive association and crossing estimates, are not available for $f_n$ and $F$: the covariances oscillate and decay slowly.
 
 In this paper we collect lower bounds for large nodal lines, and for saddles with four long arms, whose proofs need neither of these tools. They are of two kinds. The first two results rest on stationarity, in the form of the mass transport principle. The other two rest on a topological obstruction.
 
@@ -132,7 +132,7 @@ For the random plane wave at least one of the following statements is true.
 \end{itemize}
 \end{corollary}
 
-If the nodal domains are bounded, Theorem~\ref{thm:bounded} gives (a); otherwise Theorem~\ref{thm:unbounded} gives (b). In the percolation picture both hold. There is an upper bound for all scales: $\chi(r,\ell_0)\le C/r$ for $r\ge1$ \cite[Corollary~4.3]{MRV23}. The critical values in (b) are only known to be small. For a statement on saddles with the value $0$ one would need critical values that are at most a negative power of $r$.
+If the nodal domains are bounded, Theorem~\ref{thm:bounded} gives (a); otherwise Theorem~\ref{thm:unbounded} gives (b). In the percolation picture both hold. There is an upper bound for all scales: $\chi(r,\ell_0)\le C/r$ for $r\ge1$, by the proof of \cite[Corollary~4.3]{MRV23}. The critical values in (b) are only known to be small. For a statement on saddles with the value $0$ one would need critical values that are at most a negative power of $r$.
 
 \subsection{Zero saddles with four arms}\label{ss:four}
 A \emph{zero saddle} of a function $g$ is a non-degenerate saddle $x$ with $g(x)=0$. It has \emph{four arms to the distance $r$} if it has them at its own level; this event is denoted by $A_r(x)$. Let $g$ be a centred Gaussian field whose law is invariant under a transitive group of isometries, and let $x$ be a point. The \emph{Palm law} of a critical zero at $x$ is the conditional law of $g$ given that $g(x)=0$ and $\nabla g(x)=0$, weighted with $|\det\nabla^2g(x)|$ and normalized. We write $\pi_4(r)$ for the probability of $A_r(x)$ under this law, with the superscript $F$ for the random plane wave and the superscript $(n)$ for $f_n$; in the second case we measure lengths in the unit $1/N$, $N=n+\frac12$, as in Section~\ref{ss:quoted}. The numbers $\pi_4(r)$ decrease in $r$.
@@ -142,11 +142,13 @@ In critical percolation on the triangular lattice $\pi_4(r)=r^{-5/4+o(1)}$ \cite
 \pi_4^{(n)}(r)\ge\frac2{(n-1)(n+2)}\quad(n\ge4\text{ even},\ r>0),\qquad\pi_4^{(n)}(r)\ge cr^{-C_2}\quad(n\ge n_0,\ 1\le r\le n^{c_2}) .
 \end{equation}
 
+The exponent $C_2$ is not explicit. By \cite[Theorem~1.3]{FPPb} for every $\delta>0$ there are $c_\delta>0$ and $n_\delta$ with $\pi_4^{(n)}(r)\ge c_\delta r^{-5-\delta}$ for all $n\ge n_\delta$, even or odd, and all $r\ge1$ with $r^{5/2+\delta}\le n$.
+
 \emph{Fast decay.} Our next result concerns fields with fast decay of correlations. Let $W$ be white noise on $\R^2$ and
 \begin{equation}\label{eq:qW}
 F_q=q*W,\qquad q\in C^5(\R^2),\ q\not\equiv0,\qquad|\partial^\alpha q(x)|\le C_0(1+|x|)^{-\beta}\ (|\alpha|\le5),\qquad q\circ\vr=q,
 \end{equation}
-where $\beta>5$ and $\vr$ is the rotation of the plane by $90^\circ$ about $0$. The sign of the covariance is arbitrary. An example is a field with a smooth spectral density that is carried by a thin annulus $\{1-\eps<|\om|<1+\eps\}$ and invariant under $\vr$, a random wave with a smoothed spectrum.
+where $\beta>5$ and $\vr$ is the rotation of the plane by $90^\circ$ about $0$. The sign of the covariance is arbitrary. An example is a field for which the Fourier transform $\hat q$ is a smooth real function that is carried by a thin annulus $\{1-\eps<|\om|<1+\eps\}$ and invariant under $\vr$, a random wave with a smoothed spectrum.
 
 \begin{theorem}\label{thm:fast}
 For the field $F_q$ in \eqref{eq:qW} there is $c>0$ with $\pi_4(R)\ge cR^{-2}$ for all $R\ge1$.
@@ -171,7 +173,7 @@ Let $f$ be the function $f_n$ with lengths measured in the unit $1/N$, let $n$ b
 \end{itemize}
 \end{theorem}
 
-The exponent in (b) is $6=2+2\cdot2$: one factor $n^2$ for the position of the saddle, and a factor $n^2$ for each of the two parameters of the three-dimensional sphere that remain besides one direction in which the critical value passes through $0$. We do not know whether $n^{-2-o(1)}$ is true, as for even $n$. With \eqref{eq:even} we get a power bound at all scales; before, for odd $n$ it was known only for $r\le n^{c_2}$.
+The exponent in (b) is $6=2+2\cdot2$: one factor $n^2$ for the position of the saddle, and a factor $n^2$ for each of the two parameters of the three-dimensional sphere that remain besides one direction in which the critical value passes through $0$. We do not know whether $n^{-2-o(1)}$ is true, as for even $n$. With \eqref{eq:even} we get a power bound at all scales; before, for odd $n$ such a bound was known only for $r\le n^{2/5-\delta}$, $\delta>0$ \cite{FPPb}.
 
 \begin{corollary}\label{cor:allscales}
 There are absolute constants $c>0$, $C<\infty$ and $n_0$ such that $\pi_4^{(n)}(r)\ge c\,r^{-C}$ for all $n\ge n_0$, even or odd, and all $1\le r\le cn$.
@@ -180,12 +182,14 @@ There are absolute constants $c>0$, $C<\infty$ and $n_0$ such that $\pi_4^{(n)}(
 Let $r\ge n^{c_2}$, otherwise use \eqref{eq:even}. For even $n$ the first bound in \eqref{eq:even} is at least $n^{-2}\ge r^{-2/c_2}$ for $n\ge n_0$, and for odd $n$ Theorem~\ref{thm:oddprob}(b) with $\delta=1$ gives $n^{-7}\ge r^{-7/c_2}$ for $r\le c_1n$.
 \end{proof}
 
+If one uses \cite[Theorem~1.3]{FPPb} in place of the second bound in \eqref{eq:even}, the same proof gives every exponent $C>15$, and for even $n$ every exponent $C>5$, with constants that depend on $C$: for $r^{5/2+\delta}\ge n$ we have $n^{-6-\delta}\ge r^{-(5/2+\delta)(6+\delta)}$ and $n^{-2}\ge r^{-5-2\delta}$.
+
 \subsection{Earlier work}\label{ss:earlier}
 \emph{Many ovals around a point.} The idea of the proof of Theorem~\ref{thm:bounded} is due to Russo \cite[Proposition~1 and the remark after it]{Rus78}. He showed that for a translation invariant percolation measure on $\Z^2$ for which there is no infinite cluster of either type the mean size of the cluster of the origin is infinite, because every site is surrounded by infinitely many finite clusters. No positive association is used. Applied to the nodal domain of the origin his statement gives only $\int_1^\infty r^3\nu(r)\,dr=\infty$, that is, the exponent $-4$. We count all nodal lines around the origin instead, and this gives $-2$. The mass transport principle goes back to H\"aggstr\"om \cite{Hag97} and Benjamini, Lyons, Peres and Schramm \cite{BLPS99}.
 
-\emph{Merging of clusters.} In the proof of Theorem~\ref{thm:unbounded} the level decreases to $0$, and the components of the excursion sets merge. That mass transport excludes components which are never the smaller partner in a merger is an argument of H\"aggstr\"om, Peres and Schonmann \cite{HPS99} for percolation with increasing density on transitive graphs. That all components of $\{F>\ell\}$, $\ell>0$, are bounded is a theorem of Muirhead, Rivera and Vanneuville \cite[Theorem~1.3]{MRV23}. For the mean number of saddles with four arms and with values in short intervals there are upper bounds, see \cite{BMM20} and \cite[Section~4]{MRV23}. We found no lower bound of the kind of Theorem~\ref{thm:unbounded}.
+\emph{Merging of clusters.} In the proof of Theorem~\ref{thm:unbounded} the level decreases to $0$, and the components of the excursion sets merge. An infinite component cannot send its mass to a finite distinguished part of it; with this principle H\"aggstr\"om, Peres and Schonmann \cite[Section~7]{HPS99} proved for percolation with increasing density on quasi-transitive unimodular graphs that infinite clusters merge infinitely often, in the phase in which there are infinitely many of them. Here the merging components are bounded, and the distinguished part consists of the points that are never in the smaller one of two merging components. That all components of $\{F>\ell\}$, $\ell>0$, are bounded is a theorem of Muirhead, Rivera and Vanneuville \cite[Theorem~1.3]{MRV23}. For the mean number of saddles with four arms and with values in short intervals there are upper bounds, see \cite{BMM20} and \cite[Section~4]{MRV23}. We found no lower bound of the kind of Theorem~\ref{thm:unbounded}.
 
-\emph{Fields with fast decay.} To move from a Gaussian field to an independent copy and to count the points at which a topological event changes is a known method \cite{BMR20}. That a function on the torus without critical zeros has one of three kinds of states, see Lemma~\ref{lem:states}, is \cite[Lemma~4.2]{Riv21}. Rivera uses it for positively correlated fields, to bound the variance of the level at which a non-contractible loop appears. We found no lower bound for the probability of four arms without positive association or crossing estimates, apart from \cite{FPP}. For discrete models close to product measures crossing estimates without positive association are proved in \cite{BG17b}.
+\emph{Fields with fast decay.} To move from a Gaussian field to an independent copy and to count the points at which a topological event changes is a known method \cite{BMR20}. That a function on the torus without critical zeros has one of three kinds of states, see Lemma~\ref{lem:states}, is \cite[Lemma~4.2]{Riv21}. Rivera uses it for positively correlated fields, to bound the variance of the level at which a non-contractible loop appears. We found no lower bound for the probability of four arms without positive association or crossing estimates, apart from \cite{FPP,FPPb}. For discrete models close to product measures crossing estimates without positive association are proved in \cite{BG17b}.
 
 \emph{Odd degree.} That exactly one nodal line of a spherical harmonic of odd degree is invariant under the antipodal map is in \cite[Section~1]{EJN07}. That the space of one-sided closed curves in the projective plane is homotopy equivalent to the projective plane follows from the theorems of Smale \cite{Sma59} and Gramain \cite{Gra73}. Nodal sets of families of functions that are parametrized by projective spaces, together with cup products, are a tool of min--max theory, see Guth \cite{Gut09} and Marques and Neves \cite{MN17}, and \cite{MK25} for the projective plane. Its use for saddles with long arms seems to be new.
 
@@ -345,7 +349,7 @@ Let $M(x)$ be the number of merging saddles $y$ with $0<F(y)<\ell_0$ and $x\in L
 Here we used Lemma~\ref{lem:fourarms}: if $d(y)>s$, then $y$ has four arms to the distance $\frac s2$ at its own level. By (F1) $\chi(\cdot,\ell_0)$ is bounded, so $\int_1^\infty r\,\chi(r,\ell_0)\,dr=\infty$. The second statement follows as in the proof of Theorem~\ref{thm:bounded}. \qed
 
 \begin{remark}\label{rem:generalmerge}
-The proof uses only stationarity, ergodicity, the symmetry of $F$ and $-F$, the regularity in (F1) and the theorem (F2). So Theorem~\ref{thm:unbounded} and Corollary~\ref{cor:alternative} hold for all fields in \cite[Theorem~1.3]{MRV23} that satisfy (F1).
+The proof uses only stationarity, ergodicity, the symmetry of $F$ and $-F$, the regularity in (F1) and the theorem (F2). So Theorem~\ref{thm:unbounded} and Corollary~\ref{cor:alternative} hold for all fields in \cite[Theorem~1.3]{MRV23} that satisfy (F1). (These fields also satisfy (G1) and (G2), by (Q2) and (Q3).)
 \end{remark}
 
 \section{Four arms for fields with fast decay}\label{s:torus}
@@ -404,7 +408,7 @@ By symmetry $\P\{s(f)=+\}=\P\{s(f)=-\}\le\frac12$, and $\P\{s(f)=\pm c\}=\P\{s(f
 \end{proof}
 
 \subsection{Comparison with the plane}\label{ss:compare}
-Let $0<\theta\le\frac{\beta-5}4$, $\lambda=\log L$ and
+Let $0<\theta\le\min\{1,\frac{\beta-5}4\}$, $\lambda=\log L$ and
 \[
 \eps_0=L^{-4-3\theta},\qquad s_0=L^{-1-\theta/2},\qquad0<r\le\tfrac L4-3 .
 \]
@@ -498,11 +502,12 @@ Let $s_0$ be a critical time of a regular arc, let $\pm y$ be the critical zeros
 \begin{proof}
 Let $g=g_{s_0}$. As $\Delta_{S^2}g(y)=0$, $y$ is a saddle. Suppose that the two positive sectors at $y$ are joined by a simple path in $\{g>0\}\cap B(y,\frac12)$; otherwise consider $-g_s$ and use \eqref{eq:oddside}. Together with $y$ it forms a Jordan curve $\vartheta\subset B(y,\frac12)$, by Lemma~\ref{lem:loop}. Let $E\subset B(y,\frac12)$ be the open disc bounded by $\vartheta$. It contains exactly one of the two negative sectors at $y$. Let $g_+$ be the function $g_s$ for $s$ close to $s_0$ on the side where the positive sectors at $y$ are connected through a bridge in a small disc $U_0$ about $y$, and $g_-$ the one on the other side.
 
-For $g_+$ the curve $\vartheta$, changed a little in $U_0$, lies in $\{g_+>0\}$. So one of the two arcs of $\{g_+=0\}$ in $U_0$ belongs to a nodal line $\gamma_1\subset E\cup U_0$, and the other one to a nodal line $\gamma_2\ne\gamma_1$ outside $\vartheta$. The set $E\cup U_0$ lies in a disc of radius less than $\frac\pi2$, so it contains no pair of antipodal points. Hence $\gamma_1\ne\pm\gamma(g_+)$. When we pass from $g_+$ to $g_-$, the curves $\gamma_1$ and $\gamma_2$ are replaced by one curve $\gamma_1\#\gamma_2$, their connected sum in $U_0$, the same happens at $-y$ with $-\gamma_1$ and $-\gamma_2$, and apart from a small isotopy nothing else changes.
+For $g_+$ the curve $\vartheta$, changed a little in $U_0$, lies in $\{g_+>0\}$. So one of the two arcs of $\{g_+=0\}$ in $U_0$ belongs to a nodal line $\gamma_1\subset E\cup U_0$, and the other one to a nodal line $\gamma_2\ne\gamma_1$ outside $\vartheta$. The set $E\cup U_0$ lies in a disc of radius less than $\frac\pi2$, so it contains no pair of antipodal points. Hence $\gamma_1\ne\pm\gamma(g_+)$. The curve $-\gamma_1\subset-(E\cup U_0)$ does not meet $U_0$, so $\gamma_2\ne-\gamma_1$. When we pass from $g_+$ to $g_-$, the curves $\gamma_1$ and $\gamma_2$ are replaced by one curve $\gamma_1\#\gamma_2$, their connected sum in $U_0$, the same happens at $-y$ with $-\gamma_1$ and $-\gamma_2$, and apart from a small isotopy nothing else changes.
 
 If $\gamma_2\ne\gamma(g_+)$, then $\gamma(g_+)$ is not one of the four curves $\pm\gamma_1$, $\pm\gamma_2$. So up to a small isotopy it is a nodal line of $g_-$, and it is still symmetric. Hence $\gamma(g_-)=\gamma(g_+)$ up to a small isotopy. If $\gamma_2=\gamma(g_+)$, then $-\gamma_2=\gamma_2$, and the symmetric nodal line of $g_-$ is $\gamma_2\#\gamma_1\#(-\gamma_1)$. It differs from $\gamma_2$ only in the disc $\overline{E\cup U_0}$ and in its image under $x\mapsto-x$; these two sets are disjoint. In the first disc an arc of $\gamma_2$ close to its boundary is replaced by another arc with the same ends, embedded in the disc. Two arcs in a disc with the same ends are isotopic with fixed ends. We carry out such an isotopy in the first disc and its image under $x\mapsto-x$ in the second one. This is the required path in $\cJ$; the side $\Delta$ is carried along. In all cases the side on which the functions are positive does not change, because $\gamma(g_+)$ and $\gamma(g_-)$ have a common part outside the two discs, and there the functions have the same signs. A point $p\notin V$ with $g(p)\ne0$ is not met by the small isotopies.
 \end{proof}
 
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<4\baselineskip\newpage\fi
 \subsection{Four critical zeros do not occur}\label{ss:jets}
 
 \begin{lemma}\label{lem:jets}
@@ -589,7 +594,7 @@ K=\lceil64/\delta\rceil,\quad\eta=\eta(K)\text{ as in Lemma~\ref{lem:positive}},
 \end{equation}
 For large $n$ we have
 \begin{equation}\label{eq:largen}
-64\,\eps\,\ell\le w^2,\qquad\varpi\le\tfrac\eta8,\qquad w\le\tfrac\eta8,\qquad\rho\ge8,\qquad16K\eta\le\tfrac N{16}.
+64\,\eps\,\ell\le w^2,\qquad\varpi\le\tfrac\eta8,\qquad w\le\tfrac\eta8,\qquad\rho\ge8,\qquad16K\eta<\tfrac N{16}.
 \end{equation}
 For $h\in\cH_n$ let $\cX(h)=\{x\in X:|h(x)|\le w^2,\ |\nabla h(x)|\le w\}$.
 
@@ -622,7 +627,7 @@ Suppose that the conclusion is false. Then
 \text{if }x\notin\bigcup_iB(\pm x_i,\eta)\text{ and }|k(x)|\le\tfrac12w^2,\text{ then }x\notin\cX(f),\ |f(x)|\le w^2,\text{ and }|\nabla k(x)|\ge\tfrac12w .
 \end{equation}
 
-\emph{Step 1. A circle.} The numbers $d(x,y)$ with $x\in\bigcup_iB(\pm x_i,\rho+4\eta)$ fill a set of measure at most $2K(2\rho+8\eta)\le\frac N8$. So there is $s\in(\frac N8,\frac N4)$ such that the circle $\Sigma=\partial B(y,s)$ meets none of the discs $B(\pm x_i,\rho+4\eta)$. Let $I_s=\{i:x_i\in B(y,s)\}\subset I$. For $i\in I_s$ the disc $B(x_i,\rho+4\eta)$ lies in $B(y,s)$, and all other points $\pm x_i$ have a distance of at least $s+\rho+4\eta$ from $y$. So in $B(y,s+4)$ only the discs $B(x_i,4\eta)$ with $i\in I_s$ play a role. Let
+\emph{Step 1. A circle.} The numbers $d(x,y)$ with $x\in\bigcup_iB(\pm x_i,\rho+4\eta)$ fill a set of measure at most $2K(2\rho+8\eta)<\frac N8$. So there is $s\in(\frac N8,\frac N4)$ such that the circle $\Sigma=\partial B(y,s)$ meets none of the discs $B(\pm x_i,\rho+4\eta)$. Let $I_s=\{i:x_i\in B(y,s)\}\subset I$. For $i\in I_s$ the disc $B(x_i,\rho+4\eta)$ lies in $B(y,s)$, and all other points $\pm x_i$ have a distance of at least $s+\rho+4\eta$ from $y$. So in $B(y,s+4)$ only the discs $B(x_i,4\eta)$ with $i\in I_s$ play a role. Let
 \[
 V=\bigcup_{i\in I_s}B(x_i,\rho+2\eta)\subset B(y,s).
 \]
@@ -736,6 +741,9 @@ Curated by Paata Ivanisvili, \emph{On the boundedness of nodal domains of planar
 
 \bibitem{FPP}
 Curated by Paata Ivanisvili, \emph{Four arms on the projective plane and large nodal components of random spherical harmonics}, companion paper, version~2.1, 2026.
+
+\bibitem{FPPb}
+Curated by Paata Ivanisvili, \emph{Four-arm saddles of random spherical harmonics and large nodal components, II}, companion paper, 2026.
 
 \bibitem{MN17}
 F.~C.~Marques and A.~Neves, \emph{Existence of infinitely many minimal hypersurfaces in positive Ricci curvature}, Invent. Math. \textbf{209} (2017), no.~2, 577--616.
