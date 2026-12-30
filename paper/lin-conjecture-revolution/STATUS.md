@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**Version 1, dated note (13:13 PT, 30 December 2026): a credit is added; the paper stays FINAL.** In the passage on the list of the known cases of the conjecture there is a dated note and three references (Schmidt and Weck 1978, after Weck 1975; Kenig and Zhao 2022). No theorem, proof or number of a statement changed. The new sentence was not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `e9c954d574929331590a49999b320fd6` (before: `35ccf16bd40f67e865c95d37bfb5498e`), `main.pdf` md5 `dc42d3c93889630c3a2725f0ba4c507c` (changes with every build), 9 pages.
+
 # STATUS: Boundary unique continuation in Lipschitz domains of revolution (problem N100)
 
 Version 1, final text of 29 December 2026, 17:42 PT. 9 pages, `amsart`, 16 references. Problem N100 (P132-Q2), Lin's boundary uniqueness conjecture as recalled by Logunov, Malinnikova, Nadirashvili and Nazarov, GAFA 31 (2021), Section 2.1. The paper proves the conjecture for domains of revolution and sets U that are unions of orbits; for general Lipschitz domains, and for sets U that are not invariant, the conjecture stays open.

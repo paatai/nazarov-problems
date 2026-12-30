@@ -1,5 +1,9 @@
 Curated by Paata Ivanisvili
 
+## Version 2.1, revision 5 (13:13 PT, 30 December 2026): a credit is added; the paper stays FINAL
+
+In the passage on the history of the inequality for measurable sets there is a dated note and one reference (Tsirelson 1974). No theorem, proof or number of a statement changed. The new sentence was not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `f129d9fe0d96b4990ba51ba45d6ce79a` (before: `906655a43477e44ce8b68bf5d03a08e8`), `main.pdf` md5 `246c1ee9be954e4074aa7f418d60d192` (changes with every build), 31 pages.
+
 ## Version 2.1, revision 4 (12:33 PT, 30 December 2026): version 2 of the later paper; the paper stays FINAL
 
 The dated note at the end of Section 1.5 has one more sentence: version 2 of `paper/small-exceptional-sets` (final) has B(x) = C/log(1/x) with ε_n = 0, and B(x) = Cx^{1/21}(log(e/x))^{2/3} with ε_n = log(Cn). The reference [Iv3] names version 2; the version line is new. No theorem, proof or number of a statement changed. The new sentence was read by paper auditor 1 of that paper, who made this change. Exact old and new text: `REVISIONS.md`.

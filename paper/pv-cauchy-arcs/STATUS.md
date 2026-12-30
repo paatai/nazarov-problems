@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied). This holds for both parts: the text of version 1.1 had two paper audits, and the new Sections 1.7, 8 and 9 had two more.
 
+**Version 2.1, dated note (13:13 PT, 30 December 2026): a credit is added; the paper stays FINAL.** In the passage on the credit for the continua of minimal capacity there is a dated note and four references (Grötzsch 1930; Lavrentiev 1930, 1934; Stahl 2012). No theorem, proof or number of a statement changed. The new sentence was not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `578cf2d2885440c424ec7019db822a76` (before: `894fbdec9652892838055e111d17f845`), `main.pdf` md5 `4917c77d7346c963ada683541fe0a0b5` (changes with every build), 28 pages.
+
 "Positive measures on finite unions of arcs with vanishing Cauchy transform". **Version 2.1**, 30 December 2026, 05:12 PT, 28 pages, amsart, 29 references, one figure. Target: `targets/cauchy-transform-zero-4`, with the supplement.
 
 | file | md5 |

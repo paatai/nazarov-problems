@@ -725,3 +725,47 @@ New:
 
 \emph{The folded comb.} Walk around $T$ once, with $T$ on the left.
 ```
+
+## Version 2.1, dated note (30 December 2026, 13:13 PT): a credit
+
+From `main.tex` md5 `894fbdec9652892838055e111d17f845` to `578cf2d2885440c424ec7019db822a76`. Every old text occurs exactly once in the old file.
+
+1. Old:
+```
+show that they parametrize these continua. For equal lengths
+```
+   New:
+```
+show that they parametrize these continua. (\emph{Note added on 30~December 2026:} The existence, the uniqueness and the structure of these continua, a problem of Chebotarev, are results of Gr\"otzsch \cite{Gro} and Lavrentiev \cite{La1,La2}; we know these papers only from \cite[Section~1]{OP} and from \cite[Section~8.2]{Sta}.) For equal lengths
+```
+
+2. Old:
+```
+\bibitem[JN]{JN} B.~Jaye and F.~Nazarov,
+```
+   New:
+```
+\bibitem[Gr]{Gro} H.~Gr\"otzsch, \emph{\"Uber ein Variationsproblem der konformen Abbildung}, Ber. Verh. S\"achs. Akad. Wiss. Leipzig Math.-Phys. Kl. \textbf{82} (1930), 251--263.
+\bibitem[JN]{JN} B.~Jaye and F.~Nazarov,
+```
+
+3. Old:
+```
+\bibitem[LV]{LV} O.~Lehto
+```
+   New:
+```
+\bibitem[La1]{La1} M.~A.~Lavrentiev, \emph{Sur un probl\`eme de maximum dans la repr\'esentation conforme}, C. R. Acad. Sci. Paris \textbf{191} (1930), 827--829.
+\bibitem[La2]{La2} M.~A.~Lavrentiev, \emph{On the theory of conformal mappings}, Trudy Fiz.-Mat. Inst. Steklov. Otdel Mat. \textbf{5} (1934), 159--245 (Russian).
+\bibitem[LV]{LV} O.~Lehto
+```
+
+4. Old:
+```
+\bibitem[Ste]{Ste} E.~M.~Stein,
+```
+   New:
+```
+\bibitem[Sta]{Sta} H.~R.~Stahl, \emph{Sets of minimal capacity and extremal domains}, preprint, arXiv:1205.3811 (2012).
+\bibitem[Ste]{Ste} E.~M.~Stein,
+```

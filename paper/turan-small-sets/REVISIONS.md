@@ -649,3 +649,39 @@ $x\le\frac1{10}$ and with $\eps_n=0$; see \cite[Theorem~1.1]{Iv3}. (Version~2 of
 ```
 \emph{Tur\'an's lemma with a small exceptional set}, companion preprint, version~2, December 2026.
 ```
+
+## Version 2.1, revision 5 (30 December 2026, 13:13 PT): a credit
+
+From `main.tex` md5 `906655a43477e44ce8b68bf5d03a08e8` to `f129d9fe0d96b4990ba51ba45d6ce79a`. Every old text occurs exactly once in the old file.
+
+1. Old:
+```
+\date{Version 2.1, revision 4, 30 December 2026}
+```
+   New:
+```
+\date{Version 2.1, revision 5, 30 December 2026}
+```
+
+2. Old:
+```
+and \cite{Na00} proved the complete version~\eqref{eq:star} on the circle.
+```
+   New:
+```
+and \cite{Na00} proved the complete version~\eqref{eq:star} on the circle. (\emph{Note added on 30~December 2026:} For real frequencies and measurable sets, an inequality of this kind with an unspecified constant that depends only on the number of terms and on the relative measure of the set follows from an older theorem of Tsirelson \cite[Theorem~1]{Tsi} on sums of $n$ functions $f_k$ with $f_k(t+h_k)=\theta_kf_k(t)$, $|\theta_k|=1$, if one lets $h_k\to0$.)
+```
+
+3. Old:
+```
+\bibitem[Tu]{Tu}
+P.~Tur\'an,
+```
+   New:
+```
+\bibitem[Ts]{Tsi}
+B.~S.~Tsirel'son, \emph{On the sum of periodic functions and an extension operator continuous in measure}, Dokl.\ Akad.\ Nauk SSSR \textbf{216} (1974), no.~5, 1001--1003 (Russian); English transl.\ Soviet Math.\ Dokl.\ \textbf{15} (1974), 946--948.
+
+\bibitem[Tu]{Tu}
+P.~Tur\'an,
+```

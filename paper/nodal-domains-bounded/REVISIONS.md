@@ -405,3 +405,27 @@ New:
 
 \end{thebibliography}
 ```
+
+## Version 1.1, dated note (30 December 2026, 13:13 PT): a credit
+
+From `main.tex` md5 `4eeb0c9f9af184e71c72cea18b838536` to `1a1bb6268e84dbabbebb91b5b4d98953`. Every old text occurs exactly once in the old file.
+
+1. Old:
+```
+They note that the proof also applies to level lines of random fields.
+```
+   New:
+```
+They note that the proof also applies to level lines of random fields. (\emph{Note added on 30~December 2026:} A theorem of this kind, from squares to long rectangles, for positively associated random fields on $\Z^2$ was stated by Stepanov \cite[Theorem~5]{Ste88} in 1988, even without the invariance under reflections; the geometric part of his proof is carried out only with this invariance. We have not checked the proof.)
+```
+
+2. Old:
+```
+\bibitem[Tas16]{Tas16} V.~Tassion,
+```
+   New:
+```
+\bibitem[Ste88]{Ste88} A.~K.~Stepanov, \emph{A similarity theorem and its applications to percolation of random fields on the plane.\ I.\ Scaling of percolation}, Teor.\ Veroyatnost.\ i Primenen.\ \textbf{33} (1988), no.~1, 40--54 (Russian); English transl.\ Theory Probab.\ Appl.\ \textbf{33} (1988), no.~1, 36--49.
+
+\bibitem[Tas16]{Tas16} V.~Tassion,
+```

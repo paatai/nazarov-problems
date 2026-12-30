@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL, version 1.1 (version 1: two independent paper audits, ACCEPT WITH FIXES, all fixes applied; version 1.1, 29 December 2026, 22:13 PT: five changes in quotations and references, no statement and no proof changed, see `REVISIONS.md`)
 
+**Version 1.1, dated note (13:13 PT, 30 December 2026): a credit is added; the paper stays FINAL.** In the passage on the credit of the theorem of Köhler-Schindler and Tassion there is a dated note and one reference (Stepanov 1988). No theorem, proof or number of a statement changed. The new sentence was not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `1a1bb6268e84dbabbebb91b5b4d98953` (before: `4eeb0c9f9af184e71c72cea18b838536`), `main.pdf` md5 `298247872a70610f3ebc976fdcb0fe72` (changes with every build), 26 pages.
+
 - Title: "On the boundedness of nodal domains of planar Gaussian fields". 25 pages, 32 references, `amsart`. Version 1.1, 29 December 2026, 22:13 PT (version 1: 22 December 2026, 04:35 PT, 30 references).
 - Problem N093 (Nazarov–Sodin 2016, Section 1.1.3), partial. Targets: `nodal-slit-plane`, `nodal-half-plane`, `nodal-domain-bounded`; Appendix A: planar case of `nodal-large-components` (N091).
 - **The random plane wave in the whole plane stays open.** The abstract, Section 1.1 and Section 1.6 say so.
