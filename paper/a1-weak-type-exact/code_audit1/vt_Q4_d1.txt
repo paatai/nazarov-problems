@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+n=0  C_n ~ 8.0000  max deviation from affine on [C_{n-1},b]: 1.78e-15  ray-convexity defect 2.7e-15  monotone defect 0.0e+00  g(a,b)-D(a) max 0.0e+00
+     smallest g_n(C',b)/((C_n-b)(b-C')) = 0.06522
+n=1  C_n ~ 8.5205  max deviation from affine on [C_{n-1},b]: 3.77e-15  ray-convexity defect 6.2e-03  monotone defect 0.0e+00  g(a,b)-D(a) max 0.0e+00
+     smallest g_n(C',b)/((C_n-b)(b-C')) = 1000000000.00000
+n=2  C_n ~ 8.9843  max deviation from affine on [C_{n-1},b]: 3.55e-15  ray-convexity defect 5.0e-03  monotone defect 0.0e+00  g(a,b)-D(a) max 0.0e+00
+     smallest g_n(C',b)/((C_n-b)(b-C')) = 1000000000.00000
+n=inf  C_n ~ 10.2047  max deviation from affine on [C_{n-1},b]: 2.22e-15  ray-convexity defect 1.1e-02  monotone defect 0.0e+00  g(a,b)-D(a) max 0.0e+00
+     b, p(b), p/zeta: (10.500 0.0452 16.396) (11.500 0.1272 11.521) (12.500 0.1693 9.410) (13.500 0.1989 8.314) (14.500 0.2220 7.646) (15.500 0.2410 7.199) (16.500 0.2572 6.879) (17.500 0.2713 6.641) (18.500 0.2838 6.458) (19.500 0.2949 6.312) (20.500 0.3049 6.195) (21.500 0.3140 6.098)
+     u, D(C-u), local exponent: (2.000 0.35666 1.219) (1.333 0.21760 1.239) (0.889 0.13169 1.190) (0.593 0.08129 1.473) (0.395 0.04474 1.642)
+increments C_{n+1}-C_n over kappa^2/66 (C_n-C_{n-1}): 7.63 104.56

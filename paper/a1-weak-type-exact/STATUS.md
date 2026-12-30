@@ -2,14 +2,48 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/a1-weak-type-exact
 
-Status: DRAFT, paper audit pending.
+Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-Version 3 of the draft, 30 December 2026, 05:16 PT (version 2: 01:01 PT, 52 pages, md5 7d936b0a7a3c8ce7a83fd667c3bdaeff). New: Theorem 1.11 and Section 3 (convexity along rays, boundedly many jumps, exponents near the vertex); Theorem 1.10 for every d, with formula (1.20) for φ; Remark 2.15; upper bounds in decimals quoted in Section 12. Section 2.10 is shorter: the proof of existence and uniqueness for d = 1 is replaced by the proof for every d in Section 3.4. The old Theorems 1.11, 1.12 are now 1.12, 1.13, and the old Sections 3 to 11 are now 4 to 12. "On the exact Bellman function of the weighted weak-type (1,1) estimate for martingale transforms". 60 pages, 20 references, `amsart`. Problem N027, source (b): Nazarov–Reznikov–Vasyunin–Volberg, Anal. PDE 11 (2018), arXiv:1612.03958, §3.2. Target: `targets/a1-weak-type-exact`.
+Version 1.0, 30 December 2026, 07:07 PT. "On the exact Bellman function of the weighted weak-type (1,1) estimate for martingale transforms". 60 pages, 21 references, `amsart`. Problem N027, source (b): Nazarov–Reznikov–Vasyunin–Volberg, Anal. PDE 11 (2018), arXiv:1612.03958, §3.2. Target: `targets/a1-weak-type-exact`.
 
 | File | md5 |
 |---|---|
-| `main.tex` | `c64aac485a3e6ef1573ce55bab8fcb91` |
-| `main.pdf` | `60d3523af8b28afd433236ee440d7a64` (contains a time stamp, changes with every build) |
+| `main.tex` | `61f8bcff6158e92f387ccba4d79762e7` |
+| `main.pdf` | `1877ab7b2394cfec22de70e8aadd0f1f` (contains a time stamp, changes with every build) |
+| `AUDIT_paper_1.md` | `526852157328ad3f61be765af4be754e` |
+| `AUDIT_paper_2.md` | `ed63872af65d227fdfd00c24326d5db4` |
+
+Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no undefined references, no overfull boxes.
+
+## The two paper audits (30 December 2026)
+
+Both auditors read version 3 of the draft (md5 c64aac485a3e6ef1573ce55bab8fcb91) completely and derived every proof again: no fatal and no major issue; all theorems, propositions and lemmas VALID. No statement became weaker. One constant is better now: 66 in place of 486 in Theorem 1.11(a), as the proof gives it. All numbers of theorems, lemmas and equations are unchanged. Merger: paper auditor 1. Exact old and new texts: `REVISIONS.md`.
+
+| No. | Place | What | From |
+|---|---|---|---|
+| 1 | Lemma 2.1(d), proof | ε = 0 is not allowed for signs, and it is not needed. | Audit 1, issue 2 |
+| 2 | Lemma 2.1(e), proof | For signs U is not known to be concave in x for fixed y; concavity in a and in b is enough. | Audit 1, issue 1 |
+| 3 | Section 1.9 | [Os17] treats the Brownian filtration and regular trees, not general filtrations; his constant contains 2^d. Checked by the merger in the author's copy (Theorem 1.2, Definition 5.2, Theorem 5.3). | Audit 2, issue 2 |
+| 4 | Section 1.9 | Credit: Lerner, Nazarov, Ombrosi. | Audit 1, issue 4; Audit 2, issue 3 |
+| 5 | References | New entry [LNO]. | Audit 1, issue 5; Audit 2, issue 3 |
+| 6 | References | DOI of [LOP] (record checked). | Audit 2, optional 2 |
+| 7 | Theorem 1.11(a) | The proof (Proposition 3.6) gives 66 in place of 486. | Audit 1 and Audit 2, optional 1 |
+| 8 | Proof of Theorem 1.11(a) | The same. | Audit 1 and Audit 2, optional 1 |
+| 9 | Section 2.10, taut string | The mesh was not used. | Audit 1, issue 7 |
+| 10 | Section 3, first paragraph | A separately concave function is bounded below on rectangles; so an upper bound gives continuity (used in Lemma 3.1(b)). | Audit 1, issue 9 |
+| 11 | Remark 5.8 | (1.21) also for a = b. | Audit 1, issue 6 |
+| 12 | Section 12, lower bounds | The number used for Q = 1.2. | Audit 1, issue 8 |
+| 13 | Section 12, upper bounds in decimals | Where the error δ enters, the bound for U, and the reason for the constant with the factor Q. Both texts joined. | Audit 2, issue 1; Audit 1, issue 3 |
+
+Where the reports have different texts for one place (changes 4 and 13), the texts were joined. In change 13 the reference to Lemma 3.9 is replaced by a direct reason, because Lemma 3.9 gives the bound without the factor Q. The author's copies of [Os17] and [Os21] were opened during the merge: change 3 and the constant 1/432 are correct.
+
+Not applied (optional items of audit 2): deleting two unused macros; a short abstract for the listing at the arXiv (it is in `AUDIT_paper_2.md`, O4); a sentence on Domelevo–Petermichl; sharper upper bounds from runs without an audit. Optional items 2 and 3 of audit 1 (two short remarks) were not applied either.
+
+The programs of audit 1 are in `code_audit1/`. Audit 2 left no program files.
+
+## Records of the earlier versions
+
+Version 3 of the draft: 30 December 2026, 05:16 PT, 60 pages. Version 2: 01:01 PT, 52 pages, md5 7d936b0a7a3c8ce7a83fd667c3bdaeff.
 
 Sources, folder `targets/a1-weak-type-exact/` (reports of the checks: names as in the exchange folder):
 
@@ -39,8 +73,6 @@ Sources, folder `targets/a1-weak-type-exact/` (reports of the checks: names as i
 | `n027_E_cert_blind_reconstruction.md` | `f4dba3f2e5d8837ac7d7ceae24c55ed6` |
 | `targets/weak-type-supersolution/constructor_A_asymptotics.md` | in the repository, commit 801b507b2 |
 
-Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no undefined references, no overfull boxes.
-
 ## How often the statements were checked
 
 | Theorem of the paper | Source | Hostile audit | Blind proof |
@@ -58,7 +90,7 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 | 1.10, d ≥ 2 | blind reader S (existence, uniqueness, formula); converse: proof for d = 1 without change | no | one proof only |
 | 1.11(a) (boundedly many jumps) | `n027_S2_audit_version.md`, Theorem 1; Lemma 3.2: auditor S (his Lemma A) | auditor S: VALID for the recursion with saturated jumps, Issue I1 for all weights | reader S for the recursion with saturated jumps (also with 66); the step to all weights has one proof (auditor S) |
 | 1.11(b) (exponents) | the same, Theorem 2 | auditor S: VALID, every d | reader S, every d, other method; his proof is in the paper |
-| Remark 2.15 (C(Q) computable for rational Q) | integrator | no | no |
+| Remark 2.15 (C(Q) computable for rational Q) | integrator | no (both paper audits: VALID) | no |
 | Upper bounds in Section 12 | `constructor_E.md` | auditor E2: VALID, own program | not reproduced; the paper says that it does not prove them |
 | 1.12 (boundary value problem) | Theorem 7 | auditor 2 | reader 2 |
 | 1.13(a), (b) (no finite formula) | Theorem 9 | auditor 2 | reader 2; his proof is in the paper |
@@ -67,7 +99,9 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 
 The integrator of this paper was hostile auditor 1 of the target. He is not an independent reader of the parts that he audited.
 
-## Places where the paper differs from the audited texts (read these first)
+## Places where the paper differs from the audited texts
+
+All twelve were derived again by both paper auditors: VALID.
 
 1. **Lemma 7.7** (∫₀^Q dm/(c*−r) = ½, also for the smaller function): new short proof by the integrator. It replaces Lemma 19.2 of blind reader 1. Read by nobody else.
 2. **Lemma 7.4, Proposition 7.5:** the argument of blind reader 1 (his 18.1, 18.2), written for one jump and with Lemma 2.5 in place of his general splitting.
@@ -81,22 +115,6 @@ The integrator of this paper was hostile auditor 1 of the target. He is not an i
 10. **Section 2.10:** the converse part of Theorem 1.10, now stated for every d (the proof uses only concavity in a and in b, g(0,b) = Q − b/2, g(b,b) ≥ 0 and Lemma 2.13), and the taut string for d = 1. The formula λ′ = q² and the form of the error estimate are by the integrator. Read by nobody else.
 11. **Section 3:** the proofs of blind reader S (his Sections 1 to 5), written for the true class of weights: "data of order ≤ n" and Lemma 3.2 for n < ∞ are from Lemma A of auditor S. By the integrator: Lemma 3.2(b) in one form for all n ≤ ∞, which says that g_n is the least function among all separately concave ones (Step 2 uses the iteration of reader S with the function ĝ_{n−1} in place of g_{n−1}); Lemma 3.3(b); the form (3.10) of the gain of one jump. Read by nobody else.
 12. **Remark 2.15:** by the integrator.
-
-## Points that a paper auditor should attack
-
-1. Lemma 2.4: a cube with several children over w = Qm is reduced to one such child.
-2. Proof of Theorem 1.7: (F2) with q*, and the shift (2.8) for small p.
-3. Section 5.5: the errors in Lemma 5.9 are not amplified.
-4. Lemma 7.3(ii), (iii): the smaller function stays convex where this is needed. Lemma 7.4: the position of z₊.
-5. Section 8.7: the reductions (i), (ii), the bound (8.13), and Lemma 8.6 with the exact constant K_d.
-6. Section 9.2: the averages over the scales, the order of the limits; Lemma 9.7, Case 2.
-7. Section 10.3: Section 8 without the jump condition; Section 10.4: the convexity of α from minimality.
-8. Lemma 11.5, Step 3b, and the uniformity in λ in Section 11.5.
-9. Theorem 1.13(c): the use of the theorems on analytic cell decomposition, and the wording of "What Theorem 1.13 means".
-10. Section 1.9, credits.
-11. Section 2.7, Step 3 (the point z_* and the weight lambda) and Step 4 (children on the boundary of the quadrant).
-12. Section 2.8, proof of (a), (iii): the ends of the interval for b_+; proof of (b), Step 4. Section 2.9: slopes at the nodes in Lemma 2.12. Section 2.10: the errors e_k.
-13. Section 3: Lemma 3.2(b), Step 2 (the iterates are ray-convex also where y(t) ≤ 0) and Step 3 (the vertex of the simplex); Lemma 3.4, Steps 2 and 3; Lemma 3.9 (the inequality (3.12), where the constants fit exactly); Proposition 3.11 (the numbers); Lemma 3.12 (the sequence of points, and the case q = 0); existence in Section 3.4 (the case b_∞ = C).
 
 ## Not in the paper
 

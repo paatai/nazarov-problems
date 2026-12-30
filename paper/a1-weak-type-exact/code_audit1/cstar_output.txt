@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+1.5 C* ~ 4.3633  lower 2.1610  upper 12.0000
+2 C* ~ 6.7661  lower 3.7310  upper 16.0000
+5 C* ~ 24.1518  lower 17.0777  upper 40.8887

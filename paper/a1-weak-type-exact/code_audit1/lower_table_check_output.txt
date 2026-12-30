@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+1.05 nodes 144 strict slope changes 144 Q-Qd 4.4e-17 c = 2.107784551 for the decimal Q: 2.107784512 claimed 2.107784 min slack 6.6e-09
+1.1 nodes 149 strict slope changes 149 Q-Qd 8.9e-17 c = 2.222095791 for the decimal Q: 2.222095734 claimed 2.222095 min slack 1.1e-08
+1.2 nodes 155 strict slope changes 155 Q-Qd -4.4e-17 c = 2.460523528 for the decimal Q: 2.460523528 claimed 2.460523 min slack 2.0e-08
+1.5 nodes 136 strict slope changes 136 Q-Qd 0.0e+00 c = 3.218190922 for the decimal Q: 3.218190922 claimed 3.218190 min slack 6.3e-08
+2 nodes 104 strict slope changes 104 Q-Qd 0.0e+00 c = 4.571677255 for the decimal Q: 4.571677255 claimed 4.571677 min slack 7.2e-08
+3 nodes 91 strict slope changes 91 Q-Qd 0.0e+00 c = 7.503413352 for the decimal Q: 7.503413352 claimed 7.503413 min slack 2.3e-07
+4 nodes 86 strict slope changes 86 Q-Qd 0.0e+00 c = 10.650504987 for the decimal Q: 10.650504987 claimed 10.650504 min slack 9.7e-07

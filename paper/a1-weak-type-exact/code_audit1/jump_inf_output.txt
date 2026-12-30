@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+d=1 theta'=0.85 theta=0.95 mu=0.215 Q=1e14 C2=2.1e+08: Lemma 9.7 391620 cases, smallest (right-left)/(|x|+|z|) = 0.000e+00; concavity (C4), smallest scaled defect = -1.390e-16
+d=1 theta'=0.85 theta=0.95 mu=0.215 Q=1e18 C2=2.1e+08: Lemma 9.7 392411 cases, smallest (right-left)/(|x|+|z|) = 0.000e+00; concavity (C4), smallest scaled defect = -6.873e-14
+d=1 theta'=0.85 theta=0.95 mu=0.215 Q=1e24 C2=2.1e+08: Lemma 9.7 391300 cases, smallest (right-left)/(|x|+|z|) = 0.000e+00; concavity (C4), smallest scaled defect = -6.783e-07
+d=1 theta'=0.80 theta=0.88 mu=0.115 Q=1e14 C2=2.1e+08: Lemma 9.7 391690 cases, smallest (right-left)/(|x|+|z|) = 0.000e+00; concavity (C4), smallest scaled defect = -4.632e-17
+d=1 theta'=0.80 theta=0.88 mu=0.115 Q=1e18 C2=2.1e+08: Lemma 9.7 391502 cases, smallest (right-left)/(|x|+|z|) = 0.000e+00; concavity (C4), smallest scaled defect = -4.864e-14
+d=1 theta'=0.80 theta=0.88 mu=0.115 Q=1e24 C2=2.1e+08: Lemma 9.7 391898 cases, smallest (right-left)/(|x|+|z|) = 0.000e+00; concavity (C4), smallest scaled defect = -2.007e-07
+d=2 theta'=1.20 theta=1.35 mu=0.189 Q=1e14 C2=8.3e+08: Lemma 9.7 545810 cases, smallest (right-left)/(|x|+|z|) = 0.000e+00; concavity (C4), smallest scaled defect = -1.776e-17
+d=2 theta'=1.20 theta=1.35 mu=0.189 Q=1e18 C2=8.3e+08: Lemma 9.7 545929 cases, smallest (right-left)/(|x|+|z|) = 0.000e+00; concavity (C4), smallest scaled defect = -3.282e-13
+d=2 theta'=1.20 theta=1.35 mu=0.189 Q=1e24 C2=8.3e+08: Lemma 9.7 546017 cases, smallest (right-left)/(|x|+|z|) = 0.000e+00; concavity (C4), smallest scaled defect = -2.876e-07
+d=3 theta'=1.40 theta=1.55 mu=0.0971 Q=1e14 C2=3.3e+09: Lemma 9.7 622789 cases, smallest (right-left)/(|x|+|z|) = 0.000e+00; concavity (C4), smallest scaled defect = -1.988e-17
+d=3 theta'=1.40 theta=1.55 mu=0.0971 Q=1e18 C2=3.3e+09: Lemma 9.7 623226 cases, smallest (right-left)/(|x|+|z|) = 0.000e+00; concavity (C4), smallest scaled defect = -1.406e-13
+d=3 theta'=1.40 theta=1.55 mu=0.0971 Q=1e24 C2=3.3e+09: Lemma 9.7 623398 cases, smallest (right-left)/(|x|+|z|) = 0.000e+00; concavity (C4), smallest scaled defect = -1.195e-06
+
+real	5m21.422s
+user	4m56.310s
+sys	0m0.059s

@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+Q 2.0 C 4.5 rho convex defect 1.600031218629283e-11 tau monotone defect 7.727443684935054e-11
+concave defect of phi 4.5792591940596594e-11  min slope 0.20168547795242805  int phi'^2 = 0.49933301656000006 (1/2)
+equality at b=C up to 3.00e-03 ; smallest slack in (i) -1.39e-05
+2Q+2C^2Var = 4.493997149039998  |phi'| near C: [0.59312192 0.59312192 0.59312192 0.59312192]
+Q 2.0 C 4.5 rho convex defect 1.600031218629283e-11 tau monotone defect 1.0000000115546256e-06
+concave defect of phi 3.2000000369514225e-06  min slope 0.20168547795242805  int phi'^2 = 0.49933301661813334 (1/2)
+equality at b=C up to 3.00e-03 ; smallest slack in (i) -1.39e-05
+2Q+2C^2Var = 4.493997149563199  |phi'| near C: [0.59312672 0.59312672 0.59311872 0.59311872]
+Q 2.0 C 4.749999998100001 rho convex defect 1.200006760626593e-11 tau monotone defect 1.4142135978799707e-06
+concave defect of phi 5.656854393798483e-06  min slope 0.16293576950734978  int phi'^2 = 0.5025035715420014 (1/2)
+equality at b=C up to 1.19e-02 ; smallest slack in (i) -1.19e-02
+2Q+2C^2Var = 4.773783927739501  |phi'| near C: [0.68513844 0.68513844 0.68512995 0.68513561]
+Q 4.0 C 10.333333335399999 rho convex defect 6.000533403494046e-12 tau monotone defect 9.999993474805822e-07
+concave defect of phi 1.4999990209929592e-06  min slope 0.10067831474236862  int phi'^2 = 0.48217696903149704 (1/2)
+equality at b=C up to 1.84e-01 ; smallest slack in (i) 0.00e+00
+2Q+2C^2Var = 9.964990695310597  |phi'| near C: [0.4415313 0.4415313 0.4415283 0.4415283]

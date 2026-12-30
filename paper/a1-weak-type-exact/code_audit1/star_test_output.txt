@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+d=1 eta=0.30 delta=0.30 beta=0.050 kappa=0.50 alpha0=7.02e-06: 739096 cases with N>0, smallest (lhs-rhs)/(kappa a^2) = 3.351e-03 ; convexity, smallest scaled second difference = -8.119e-16
+d=1 eta=1.00 delta=0.05 beta=0.050 kappa=0.90 alpha0=4.76e-07: 686035 cases with N>0, smallest (lhs-rhs)/(kappa a^2) = 3.498e-03 ; convexity, smallest scaled second difference = -5.323e-13
+d=1 eta=0.10 delta=0.30 beta=0.125 kappa=0.05 alpha0=6.91e-06: 666039 cases with N>0, smallest (lhs-rhs)/(kappa a^2) = 8.988e-03 ; convexity, smallest scaled second difference = -3.610e-14
+d=2 eta=0.30 delta=0.25 beta=0.050 kappa=0.50 alpha0=4.99e-06: 905767 cases with N>0, smallest (lhs-rhs)/(kappa a^2) = 1.641e-03 ; convexity, smallest scaled second difference = -1.398e-15
+d=2 eta=1.00 delta=0.05 beta=0.050 kappa=0.90 alpha0=4.76e-07: 858416 cases with N>0, smallest (lhs-rhs)/(kappa a^2) = 1.669e-03 ; convexity, smallest scaled second difference = -2.428e-12
+d=2 eta=0.10 delta=0.25 beta=0.125 kappa=0.05 alpha0=4.92e-06: 775180 cases with N>0, smallest (lhs-rhs)/(kappa a^2) = 4.294e-03 ; convexity, smallest scaled second difference = -1.907e-12
+d=3 eta=0.30 delta=0.12 beta=0.050 kappa=0.50 alpha0=1.32e-06: 954639 cases with N>0, smallest (lhs-rhs)/(kappa a^2) = 8.136e-04 ; convexity, smallest scaled second difference = -2.479e-14
+d=3 eta=1.00 delta=0.05 beta=0.050 kappa=0.90 alpha0=4.76e-07: 905041 cases with N>0, smallest (lhs-rhs)/(kappa a^2) = 8.001e-04 ; convexity, smallest scaled second difference = -4.888e-12
+d=3 eta=0.10 delta=0.12 beta=0.125 kappa=0.05 alpha0=1.30e-06: 844553 cases with N>0, smallest (lhs-rhs)/(kappa a^2) = 2.183e-03 ; convexity, smallest scaled second difference = -9.957e-13
+
+real	4m33.581s
+user	4m11.079s
+sys	0m0.052s

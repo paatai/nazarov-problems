@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Q=1.05: concavity -4.44e-16, T/s monotone 4.84e-08, obstacle 0.00e+00 (grid in t: errors up to about 1e-7)
+Q=1.5: concavity -8.88e-16, T/s monotone 6.77e-07, obstacle 0.00e+00 (grid in t: errors up to about 1e-7)
+Q=2: concavity -8.88e-16, T/s monotone 3.92e-07, obstacle 0.00e+00 (grid in t: errors up to about 1e-7)
+Q=5: concavity -8.88e-16, T/s monotone 3.19e-06, obstacle 0.00e+00 (grid in t: errors up to about 1e-7)
+Q=40: concavity -7.11e-15, T/s monotone 4.66e-08, obstacle 0.00e+00 (grid in t: errors up to about 1e-7)

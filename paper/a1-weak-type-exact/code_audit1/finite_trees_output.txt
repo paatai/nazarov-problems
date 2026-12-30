@@ -1,0 +1,39 @@
+Curated by Paata Ivanisvili
+Q 2.0 h 0.25 levels 24 iterations 18 C* from r: 6.7658
+lattice zero on the diagonal: between 5.75 and 6.0
+(1, 1) lattice 1.2177  formula 1.2265  diff 0.0088
+(1, 3) lattice 0.6062  formula 0.6194  diff 0.0132
+(2, 2) lattice 0.7682  formula 0.7912  diff 0.0229
+(2, 4) lattice 0.3267  formula 0.3466  diff 0.0199
+(3, 3) lattice 0.4742  formula 0.5054  diff 0.0312
+(3, 5) lattice 0.0926  formula 0.1184  diff 0.0258
+(4, 4) lattice 0.2526  formula 0.2929  diff 0.0403
+(4, 6) lattice -0.0993  formula -0.0684  diff 0.0309
+(5, 5) lattice 0.0944  formula 0.1389  diff 0.0445
+(1, 7) lattice -1.1675  formula -1.1616  diff 0.0058
+(3, 8) lattice -1.0490  formula -1.0328  diff 0.0162
+(5, 7) lattice -0.2581  formula -0.2236  diff 0.0345
+largest lattice - formula: -0.0058 (must be <= 0 up to quadrature)
+
+real	0m13.204s
+user	0m11.946s
+sys	0m0.048s
+Q 2.0 h 0.125 levels 64 iterations 42 C* from r: 6.7658
+lattice zero on the diagonal: between 6.125 and 6.25
+(1, 1) lattice 1.2233  formula 1.2265  diff 0.0032
+(1, 3) lattice 0.6143  formula 0.6194  diff 0.0051
+(2, 2) lattice 0.7826  formula 0.7912  diff 0.0086
+(2, 4) lattice 0.3389  formula 0.3466  diff 0.0077
+(3, 3) lattice 0.4927  formula 0.5054  diff 0.0127
+(3, 5) lattice 0.1077  formula 0.1184  diff 0.0106
+(4, 4) lattice 0.2760  formula 0.2929  diff 0.0169
+(4, 6) lattice -0.0816  formula -0.0684  diff 0.0132
+(5, 5) lattice 0.1200  formula 0.1389  diff 0.0189
+(1, 7) lattice -1.1638  formula -1.1616  diff 0.0022
+(3, 8) lattice -1.0394  formula -1.0328  diff 0.0065
+(5, 7) lattice -0.2379  formula -0.2236  diff 0.0143
+largest lattice - formula: -0.0022 (must be <= 0 up to quadrature)
+
+real	5m38.594s
+user	5m4.370s
+sys	0m0.217s
