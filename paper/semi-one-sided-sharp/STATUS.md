@@ -4,12 +4,14 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**29 December 2026, 23:38 PT: note on two half-lines.** In the open question on conditions on two half-lines: with exp(exp(Cab)) the answer is yes (new paper `paper/one-sided-uncertainty-distribution`, draft). One reference added; no theorem and no proof changed. `main.tex` md5 4f2d2d9c0922016c3a1549749d9813ab (before: 49a5bf9f5f5d913eb96088ebe04b8cbf).
+
 "The logarithm in Nazarov's semi-one-sided uniqueness theorem is superfluous". Version 1.0, final text of 29 December 2026, 18:55 PT. Problem N134; target `targets/semi-one-sided-7`; source: F. L. Nazarov, Algebra i Analiz 5 (1993), no. 4, end of § 2.3 (Theorem 2.4 and the remark after it).
 
 | | |
 |---|---|
 | Pages | 23 (as the audited draft), 31 references (draft: 27), `amsart` |
-| `main.tex` | md5 `49a5bf9f5f5d913eb96088ebe04b8cbf` (audited draft: `1c8a8db3cb182b5216c5d73ffab73f48`) |
+| `main.tex` | md5 `4f2d2d9c0922016c3a1549749d9813ab` (audited draft: `1c8a8db3cb182b5216c5d73ffab73f48`) |
 | `main.pdf` | md5 `ea2c3314ad23776ae7706168a4f7c21f` (contains a time stamp, changes with every build) |
 | Audit 1 | `AUDIT_paper_1.md`, md5 `6f111ac51459c48210841df3d8513da8`: ACCEPT WITH FIXES (0 fatal, 0 major, 6 minor, 6 cosmetic) |
 | Audit 2 | `AUDIT_paper_2.md`, md5 `d298db407cb7e0c14eabb5c30b1ae1d7`: ACCEPT WITH FIXES (0 fatal, 2 major, 6 minor, 3 cosmetic); programs in `code_audit2/` (in the report: `n134_code_audit2/`) |
