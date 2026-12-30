@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-Version 5, 29 December 2026, 17:41 PT. Title (unchanged): "A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans", 49 pp. (version 4: 37 pp.). Problem N105 (Bobkov and Nazarov 2007, Section 1, p. 56); status partial, see `targets/dilation-needles-forced/AUDIT.md` and `targets/dilation-needle-plan/AUDIT.md`.
+Version 5, 29 December 2026, 17:41 PT. Title (unchanged): "A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans", 49 pp. (version 4: 37 pp.). Problem N105 (Bobkov and Nazarov 2007, Section 1, p. 56); status since 29 December 2026, 19:09 PT: solved as printed, the answer is yes (before: partial; the paper did not change). See the entry N105 of that day in `catalog/recheck/LOG.md`, `targets/dilation-needles-forced/AUDIT.md` and `targets/dilation-needle-plan/AUDIT.md`.
 
 | File | md5 |
 |---|---|
@@ -70,7 +70,7 @@ The results of version 4 are unchanged; their checks are listed in `STATUS_v4.md
 ## Notes
 
 - Section 13 stands after "Open problems", so that no number of version 4 changes.
-- What is open for n ≥ 2 is said in Section 1.6, in Section 13.4 and in Problem 12.1, in agreement with sheet N105 (partial). In the sheet only the sentence on the paper audits was changed. Two of its phrases have the small imprecisions of A4 ("without strict convexity the needles are not forced") and of B3 ("the needles of the localization method are forced"); they were left as they are.
+- What is open for n ≥ 2 is said in Section 1.6, in Section 13.4 and in Problem 12.1: a proof that does not decompose μ into needles. Sheet N105 calls this a stronger question, which the source does not ask in print. The paper fits the new label: Section 1.6 says that "in this literal sense" the answer is positive for every n, and that for n ≥ 2 the proof is also a localization argument.
 - `paper/dilation-lifting` cites version 1 of this paper; see the last section of `STATUS_v4.md`.
 - Only Proposition 8.9 depends on a computation. The programs of the audits (`code_audit_v5_1/`, `code_audit_v5_2/`, each with its output) test the statements of Section 13; no proof uses them. In the two reports these folders are called `n105_code_audit1/` and `n105_code_audit2/`. The two files `apply_fixes.py` work on the audited draft only.
 - No commit and no push was made by the merger (only `git fetch` and a detached checkout, for reading).
