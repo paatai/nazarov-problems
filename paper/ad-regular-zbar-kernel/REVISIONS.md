@@ -212,3 +212,7 @@ md5: `main.tex` 8209e6ee4b4be8ad3fafc53e6b83883e, `main.pdf` b7e88ad8843a9ef739d
 ## Version 2.2 (29 December 2026)
 
 Dated notes in Section 1 and in the list of open questions, one reference: the question for the kernel is answered (no) in `paper/ad-regular-zbar-rigidity`.
+
+**Correction of 2026-12-30, 00:12 PT** (version number unchanged). From `main.tex` md5 a244a1cdea9d5fec1ae561498129b1a2 to 4024fff64c797515d781f7be4aa9958f:
+1. Section 1. Old: `and, as recalled in \cite[\S1]{JN18}, the condition $\|T_\mu(1)\|_{L^\infty(\C\setminus\supp\mu)}<\infty$ is equivalent to the boundedness of $T_\mu$ on $L^2(\mu)$.` New: `and the condition $\|T_\mu(1)\|_{L^\infty(\C\setminus\supp\mu)}<\infty$ implies the boundedness of $T_\mu$ on $L^2(\mu)$. (In \cite[\S1]{JN18} the two conditions are called equivalent. For a fixed measure the converse is false: for length on a segment, $T_\mu$ is bounded on $L^2(\mu)$, but $T_\mu(1)$ is unbounded near the end points.)`
+2. Layout only: `\allowbreak` in Section 9.3 (after $\zeta^{(k)},$); `\enlargethispage{4pt}` after `\maketitle`; `\looseness=-1` at the beginning of the abstract.

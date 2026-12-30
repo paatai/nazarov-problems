@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 The abstract named sets of Huovinen's type as an open case, and Section 15, item (1), called Huovinen's set the natural test case. Both sentences are changed, one sentence is added after Proposition H, and a dated note at the end of item (1) states the new results. The question itself was still open then; it is answered since 29 December 2026 (no; targets/ad-regular-zbar-4). New: the version line and one entry at the end of the bibliography ([28]); the numbers of the other references are unchanged. The earlier acknowledgment is replaced.
 No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.1".
 Acknowledgments: standard acknowledgment sentence.
-33 pages. `main.tex` md5 `a244a1cdea9d5fec1ae561498129b1a2`, `main.pdf` md5 `b7e88ad8843a9ef739d8ad8d6803511b`. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings and no undefined references; one overfull box of 3.09pt in Section 9.3 and one underfull vertical box, both as in version 2; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+33 pages. `main.tex` md5 `8209e6ee4b4be8ad3fafc53e6b83883e`, `main.pdf` md5 `b7e88ad8843a9ef739d8ad8d6803511b`. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings and no undefined references; one overfull box of 3.09pt in Section 9.3 and one underfull vertical box, both as in version 2; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
 The version before: `main.tex` md5 `66d643ca832cbaa175268c8d33b1aa7e`, `main.pdf` md5 `d896919dfdcfd7c910b470177fe4b722`; its record follows.
 
 # STATUS — paper/ad-regular-zbar-kernel
@@ -339,4 +339,6 @@ and in `/tmp`.
 
 ## Version 2.2 (29 December 2026)
 
-Four dated notes and one reference: the question of Jaye and Nazarov for the kernel is answered (no) in `paper/ad-regular-zbar-rigidity`. No statement, proof or number changed.
+Four dated notes and one reference: the question of Jaye and Nazarov for the kernel is answered (no) in `paper/ad-regular-zbar-rigidity`. No statement, proof or number changed. `main.tex` md5 `a244a1cdea9d5fec1ae561498129b1a2`, `main.pdf` md5 `f45990503abc37b838dfe3d72d698dbc`.
+
+**2026-12-30, 00:12 PT, version 2.2 corrected:** `main.tex` md5 `4024fff64c797515d781f7be4aa9958f`, `main.pdf` md5 `7299f1c90ee00ad8cb91292d5ddfb166`, 33 pages. One sentence of Section 1 is corrected: boundedness of T_μ(1) off the support implies boundedness of T_μ on L²(μ), but is not equivalent to it for a fixed measure, as the source says. No proof uses this sentence. The overfull line of 3.09pt in Section 9.3 is gone (one place where the line may break); two spacing commands on page 1 keep the paper at 33 pages. Build: no errors, no warnings, no overfull boxes. Exact texts: `REVISIONS.md`. The corrected sentence was proposed by the merger of `paper/ad-regular-zbar-rigidity`; it was not read by the auditors of this paper.
