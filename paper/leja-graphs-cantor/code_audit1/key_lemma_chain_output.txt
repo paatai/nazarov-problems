@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+3000 examples: A<=B<=E always. max E/((1+l)log(eD/Delta)) = 17.77, max A/((1+l)log(eD/Delta)) = 0.81
+|x_q-x_0|<Delta: max of E log(|rho_0-x_0|/h)-(log 3+C_0) = -8.98 (<=0);  otherwise max of E log(..)-log(D/Delta) = 0.00 (<=0)
