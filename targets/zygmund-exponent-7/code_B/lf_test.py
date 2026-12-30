@@ -9,7 +9,7 @@ def run(lam,rho,iters=40,starts=3,m=None):
     U,S,Vh=np.linalg.svd(Phi*np.sqrt(dx),full_matrices=False)
     keep=S>1e-11*S[0]; Q=U[:,keep]/np.sqrt(dx)   # orthonormal basis of V in L2(5W')
     mid=np.abs(x)<=.5; k=int(np.floor(rho*m)); best=0
-    A=(Q[mid].conj().T@Q[mid])*dx
+    A=(Q[mid].conj().T @ Q[mid])*dx
     for s in range(starts):
         if s==0: H=np.zeros(m,bool)
         else:
@@ -17,9 +17,9 @@ def run(lam,rho,iters=40,starts=3,m=None):
             for ci in c: H|=np.abs(x-ci)<w/2
         old=-1
         for it in range(iters):
-            E=~H; B=(Q[E].conj().T@Q[E])*dx
+            E=~H; B=(Q[E].conj().T @ Q[E])*dx
             wB,VB=np.linalg.eigh(B); wB=np.maximum(wB,1e-15); T=VB/np.sqrt(wB)
-            w,V=np.linalg.eigh(T.conj().T@A@T); r=w[-1]; f=np.abs(Q@(T@V[:,-1]))**2
+            w,V=np.linalg.eigh(T.conj().T @ A @ T); r=w[-1]; f=np.abs(Q @ (T @ V[:,-1]))**2
             H=np.zeros(m,bool); H[np.argsort(-f)[:k]]=True
             if abs(r-old)<1e-6*abs(r): break
             old=r

@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+29 Dec 2026, 20:24 PT
+N133, constructor C: third proof, complete text (not audited). Theorem 1: for every theta in (0,1], |f| <= 1 on I minus H, |H| <= rho|I|, f a sum of n exponentials
+=> log|f(centre)| <= A(theta) n^theta (n rho+1). Theorem 2: log C(E,Lambda) <= B(theta)(R/|E|)^{1+theta}, hence beta* = 1.
+Method: induction on n; one splitting of the frequencies (last scale with a cluster of > (1-t_0)n terms); upper block / lower block dichotomy at steep profiles; elementary filling with exact linear relations;
+reduction by exceptional subspace + translations + column subset selection (only polynomial losses). Uses only Nazarov's Turan lemma for measurable sets.
+md5 constructor_C.md        cddc212a03cb68c66367a80b14098de6
+md5 blind_statements_C.md   57d34286d777701c754f03e10a7f9cea

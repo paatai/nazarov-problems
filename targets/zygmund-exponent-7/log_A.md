@@ -133,7 +133,7 @@ Part I (reduction, determinantal selection, choice of windows), Lemma DS (Remez 
 Repair under study: do not prove (LF') first; use the level condition |{0 < log|f| <= g}| <= g|E|/(Gamma n) for all g (typical level) inside the windows of Part I, where f = exact exponential sum, and argue at the
 smallest gap (Gamma ~ sqrt n polylog gives 3/2).
 
-### 19:22 PT: NEW Part II (no circularity): weak (LF') and beta* <= 19/10 < 2 [proved]; written in `part2_local_A.md`, checked once line by line (19:27-19:50 PT)
+### 19:22 PT: NEW Part II (no circularity): weak (LF') and beta* <= 19/10 < 2 [proved]; written in `part2_local_A.md`, read through once, 19:27-19:32 PT
 Use sup norms on nested windows around ONE typical point x in W \ H: u_k = log sup_{[x-w_k,x+w_k]}|p|, w_k = B^{-k}, B = n^{20}; u_k decreases, u_0 >= T, u_infinity = log|p(x)| <= 0.
  (O) clusters gamma in P_k (gaps <= B^{k+1/2}) are obtained from p by kernels of length B^{-k-1/2} << w_k; tails are harmless because |p| <= e^{Cn} on 5W.
  (U) uncertainty principle of Nazarov on R with a cut-off of band width m_0/w: if N_0 clusters (constant at scale w) carry p on a window of size w, density of H there d, growth outwards <= e^{D} per step, then

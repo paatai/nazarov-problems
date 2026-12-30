@@ -1,0 +1,246 @@
+Curated by Paata Ivanisvili
+
+Logs of the programs of the audit of N133 (constructor B).
+
+--- fam_1_0.05
+poly 27                    n= 27 n rho=1.35 V=0.699 (interval) V/(n rho+1)=0.297 V/(n rho)=0.518  4s
+AP 27 step 0.10            n= 27 n rho=1.35 V=0.672 (interval) V/(n rho+1)=0.286 V/(n rho)=0.498  6s
+AP 27 step 0.25            n= 27 n rho=1.35 V=0.828 (interval) V/(n rho+1)=0.353 V/(n rho)=0.614  10s
+AP 27 step 0.40            n= 27 n rho=1.35 V=1.085 (interval) V/(n rho+1)=0.462 V/(n rho)=0.804  15s
+random 27                  n= 27 n rho=1.35 V=1.097 (interval) V/(n rho+1)=0.467 V/(n rho)=0.813  18s
+random low 27              n= 27 n rho=1.35 V=1.537 (interval) V/(n rho+1)=0.654 V/(n rho)=1.138  23s
+lacunary 27                n= 27 n rho=1.35 V=1.133 (interval) V/(n rho+1)=0.482 V/(n rho)=0.840  26s
+poly 45                    n= 45 n rho=2.25 V=1.559 (interval) V/(n rho+1)=0.480 V/(n rho)=0.693  34s
+AP 45 step 0.10            n= 45 n rho=2.25 V=1.319 (interval) V/(n rho+1)=0.406 V/(n rho)=0.586  37s
+AP 45 step 0.25            n= 45 n rho=2.25 V=1.720 (interval) V/(n rho+1)=0.529 V/(n rho)=0.765  40s
+AP 45 step 0.40            n= 45 n rho=2.25 V=2.268 (interval) V/(n rho+1)=0.698 V/(n rho)=1.008  48s
+random 45                  n= 45 n rho=2.25 V=1.457 (periodic) V/(n rho+1)=0.448 V/(n rho)=0.648  56s
+random low 45              n= 45 n rho=2.25 V=1.757 (random) V/(n rho+1)=0.541 V/(n rho)=0.781  65s
+lacunary 45                n= 45 n rho=2.25 V=1.647 (interval) V/(n rho+1)=0.507 V/(n rho)=0.732  69s
+poly 81                    n= 81 n rho=4.05 V=3.382 (interval) V/(n rho+1)=0.670 V/(n rho)=0.835  97s
+AP 81 step 0.10            n= 81 n rho=4.05 V=1.888 (interval) V/(n rho+1)=0.374 V/(n rho)=0.466  108s
+AP 81 step 0.25            n= 81 n rho=4.05 V=3.266 (interval) V/(n rho+1)=0.647 V/(n rho)=0.806  118s
+AP 81 step 0.40            n= 81 n rho=4.05 V=4.688 (interval) V/(n rho+1)=0.928 V/(n rho)=1.157  147s
+random 81                  n= 81 n rho=4.05 V=1.812 (cantor) V/(n rho+1)=0.359 V/(n rho)=0.447  180s
+random low 81              n= 81 n rho=4.05 V=2.427 (interval) V/(n rho+1)=0.481 V/(n rho)=0.599  213s
+lacunary 81                n= 81 n rho=4.05 V=2.397 (interval) V/(n rho+1)=0.475 V/(n rho)=0.592  224s
+cantor3 27 g0=0.1          n= 27 n rho=1.35 V=0.660 (interval) V/(n rho+1)=0.281 V/(n rho)=0.489  226s
+cantor5 27 g0=0.1          n= 27 n rho=1.35 V=0.843 (interval) V/(n rho+1)=0.359 V/(n rho)=0.625  231s
+cantor4 81 g0=0.1          n= 81 n rho=4.05 V=2.948 (interval) V/(n rho+1)=0.584 V/(n rho)=0.728  240s
+two scale 45 g0=0.1        n= 45 n rho=2.25 V=2.027 (interval) V/(n rho+1)=0.624 V/(n rho)=0.901  252s
+two scale 45b g0=0.1       n= 45 n rho=2.25 V=1.982 (interval) V/(n rho+1)=0.610 V/(n rho)=0.881  263s
+two scale 81 g0=0.1        n= 81 n rho=4.05 V=3.433 (interval) V/(n rho+1)=0.680 V/(n rho)=0.848  272s
+cantor3 27 g0=0.3          n= 27 n rho=1.35 V=0.893 (interval) V/(n rho+1)=0.380 V/(n rho)=0.662  277s
+cantor5 27 g0=0.3          n= 27 n rho=1.35 V=1.062 (interval) V/(n rho+1)=0.452 V/(n rho)=0.787  285s
+cantor4 81 g0=0.3          n= 81 n rho=4.05 V=1.913 (random) V/(n rho+1)=0.379 V/(n rho)=0.472  320s
+two scale 45 g0=0.3        n= 45 n rho=2.25 V=1.395 (interval) V/(n rho+1)=0.429 V/(n rho)=0.620  344s
+two scale 45b g0=0.3       n= 45 n rho=2.25 V=1.474 (cantor) V/(n rho+1)=0.454 V/(n rho)=0.655  365s
+two scale 81 g0=0.3        n= 81 n rho=4.05 V=2.233 (periodic) V/(n rho+1)=0.442 V/(n rho)=0.551  433s
+cantor3 27 g0=1.0          n= 27 n rho=1.35 V=0.855 (random) V/(n rho+1)=0.364 V/(n rho)=0.633  438s
+cantor5 27 g0=1.0          n= 27 n rho=1.35 V=0.805 (random) V/(n rho+1)=0.342 V/(n rho)=0.596  442s
+cantor4 81 g0=1.0          n= 81 n rho=4.05 V=1.729 (cantor) V/(n rho+1)=0.342 V/(n rho)=0.427  451s
+two scale 45 g0=1.0        n= 45 n rho=2.25 V=1.230 (periodic) V/(n rho+1)=0.378 V/(n rho)=0.546  457s
+two scale 45b g0=1.0       n= 45 n rho=2.25 V=1.175 (interval) V/(n rho+1)=0.362 V/(n rho)=0.522  463s
+two scale 81 g0=1.0        n= 81 n rho=4.05 V=2.208 (periodic) V/(n rho+1)=0.437 V/(n rho)=0.545  480s
+blocks d=3 K=9             n= 27 n rho=1.35 V=0.681 (interval) V/(n rho+1)=0.290 V/(n rho)=0.504  486s
+blocks d=9 K=5             n= 45 n rho=2.25 V=1.211 (cantor) V/(n rho+1)=0.373 V/(n rho)=0.538  508s
+blocks d=5 K=9             n= 45 n rho=2.25 V=1.182 (random) V/(n rho+1)=0.364 V/(n rho)=0.525  519s
+blocks d=3 K=13            n= 39 n rho=1.95 V=1.046 (interval) V/(n rho+1)=0.355 V/(n rho)=0.537  524s
+blocks d=9 K=7             n= 63 n rho=3.15 V=1.179 (cantor) V/(n rho+1)=0.284 V/(n rho)=0.374  538s
+blocks d=15 K=3            n= 45 n rho=2.25 V=1.151 (periodic) V/(n rho+1)=0.354 V/(n rho)=0.512  551s
+blocks d=27 K=3            n= 81 n rho=4.05 V=1.939 (random) V/(n rho+1)=0.384 V/(n rho)=0.479  594s
+
+--- fam_1_0.1
+poly 27                    n= 27 n rho=2.70 V=1.945 (interval) V/(n rho+1)=0.526 V/(n rho)=0.720  5s
+AP 27 step 0.10            n= 27 n rho=2.70 V=1.637 (interval) V/(n rho+1)=0.442 V/(n rho)=0.606  7s
+AP 27 step 0.25            n= 27 n rho=2.70 V=2.233 (interval) V/(n rho+1)=0.603 V/(n rho)=0.827  11s
+AP 27 step 0.40            n= 27 n rho=2.70 V=2.784 (interval) V/(n rho+1)=0.753 V/(n rho)=1.031  15s
+random 27                  n= 27 n rho=2.70 V=1.247 (interval) V/(n rho+1)=0.337 V/(n rho)=0.462  19s
+random low 27              n= 27 n rho=2.70 V=1.818 (interval) V/(n rho+1)=0.491 V/(n rho)=0.673  24s
+lacunary 27                n= 27 n rho=2.70 V=1.746 (interval) V/(n rho+1)=0.472 V/(n rho)=0.647  27s
+poly 45                    n= 45 n rho=4.50 V=3.764 (interval) V/(n rho+1)=0.684 V/(n rho)=0.836  36s
+AP 45 step 0.10            n= 45 n rho=4.50 V=2.317 (interval) V/(n rho+1)=0.421 V/(n rho)=0.515  41s
+AP 45 step 0.25            n= 45 n rho=4.50 V=4.095 (interval) V/(n rho+1)=0.745 V/(n rho)=0.910  45s
+AP 45 step 0.40            n= 45 n rho=4.50 V=5.190 (interval) V/(n rho+1)=0.944 V/(n rho)=1.153  57s
+random 45                  n= 45 n rho=4.50 V=1.596 (cantor) V/(n rho+1)=0.290 V/(n rho)=0.355  67s
+random low 45              n= 45 n rho=4.50 V=2.607 (cantor) V/(n rho+1)=0.474 V/(n rho)=0.579  76s
+lacunary 45                n= 45 n rho=4.50 V=2.643 (interval) V/(n rho+1)=0.481 V/(n rho)=0.587  79s
+poly 81                    n= 81 n rho=8.10 V=7.413 (interval) V/(n rho+1)=0.815 V/(n rho)=0.915  104s
+AP 81 step 0.10            n= 81 n rho=8.10 V=3.641 (interval) V/(n rho+1)=0.400 V/(n rho)=0.449  117s
+AP 81 step 0.25            n= 81 n rho=8.10 V=7.108 (interval) V/(n rho+1)=0.781 V/(n rho)=0.877  130s
+AP 81 step 0.40            n= 81 n rho=8.10 V=10.011 (interval) V/(n rho+1)=1.100 V/(n rho)=1.236  156s
+random 81                  n= 81 n rho=8.10 V=1.966 (random) V/(n rho+1)=0.216 V/(n rho)=0.243  189s
+random low 81              n= 81 n rho=8.10 V=2.789 (interval) V/(n rho+1)=0.307 V/(n rho)=0.344  209s
+lacunary 81                n= 81 n rho=8.10 V=4.071 (interval) V/(n rho+1)=0.447 V/(n rho)=0.503  217s
+cantor3 27 g0=0.1          n= 27 n rho=2.70 V=1.634 (interval) V/(n rho+1)=0.442 V/(n rho)=0.605  219s
+cantor5 27 g0=0.1          n= 27 n rho=2.70 V=2.265 (interval) V/(n rho+1)=0.612 V/(n rho)=0.839  225s
+cantor4 81 g0=0.1          n= 81 n rho=8.10 V=6.451 (interval) V/(n rho+1)=0.709 V/(n rho)=0.796  236s
+two scale 45 g0=0.1        n= 45 n rho=4.50 V=4.707 (interval) V/(n rho+1)=0.856 V/(n rho)=1.046  248s
+two scale 45b g0=0.1       n= 45 n rho=4.50 V=4.616 (interval) V/(n rho+1)=0.839 V/(n rho)=1.026  259s
+two scale 81 g0=0.1        n= 81 n rho=8.10 V=7.468 (interval) V/(n rho+1)=0.821 V/(n rho)=0.922  273s
+cantor3 27 g0=0.3          n= 27 n rho=2.70 V=2.374 (interval) V/(n rho+1)=0.642 V/(n rho)=0.879  279s
+cantor5 27 g0=0.3          n= 27 n rho=2.70 V=1.185 (cantor) V/(n rho+1)=0.320 V/(n rho)=0.439  286s
+cantor4 81 g0=0.3          n= 81 n rho=8.10 V=2.453 (cantor) V/(n rho+1)=0.270 V/(n rho)=0.303  328s
+two scale 45 g0=0.3        n= 45 n rho=4.50 V=2.133 (cantor) V/(n rho+1)=0.388 V/(n rho)=0.474  350s
+two scale 45b g0=0.3       n= 45 n rho=4.50 V=1.693 (cantor) V/(n rho+1)=0.308 V/(n rho)=0.376  369s
+two scale 81 g0=0.3        n= 81 n rho=8.10 V=2.942 (random) V/(n rho+1)=0.323 V/(n rho)=0.363  424s
+cantor3 27 g0=1.0          n= 27 n rho=2.70 V=0.736 (interval) V/(n rho+1)=0.199 V/(n rho)=0.273  428s
+cantor5 27 g0=1.0          n= 27 n rho=2.70 V=1.074 (random) V/(n rho+1)=0.290 V/(n rho)=0.398  432s
+cantor4 81 g0=1.0          n= 81 n rho=8.10 V=2.102 (interval) V/(n rho+1)=0.231 V/(n rho)=0.259  444s
+two scale 45 g0=1.0        n= 45 n rho=4.50 V=1.200 (interval) V/(n rho+1)=0.218 V/(n rho)=0.267  448s
+two scale 45b g0=1.0       n= 45 n rho=4.50 V=1.611 (interval) V/(n rho+1)=0.293 V/(n rho)=0.358  454s
+two scale 81 g0=1.0        n= 81 n rho=8.10 V=1.967 (interval) V/(n rho+1)=0.216 V/(n rho)=0.243  462s
+blocks d=3 K=9             n= 27 n rho=2.70 V=1.072 (periodic) V/(n rho+1)=0.290 V/(n rho)=0.397  468s
+blocks d=9 K=5             n= 45 n rho=4.50 V=1.612 (periodic) V/(n rho+1)=0.293 V/(n rho)=0.358  489s
+blocks d=5 K=9             n= 45 n rho=4.50 V=1.383 (periodic) V/(n rho+1)=0.251 V/(n rho)=0.307  500s
+blocks d=3 K=13            n= 39 n rho=3.90 V=1.389 (cantor) V/(n rho+1)=0.283 V/(n rho)=0.356  507s
+blocks d=9 K=7             n= 63 n rho=6.30 V=1.524 (interval) V/(n rho+1)=0.209 V/(n rho)=0.242  524s
+blocks d=15 K=3            n= 45 n rho=4.50 V=1.637 (interval) V/(n rho+1)=0.298 V/(n rho)=0.364  537s
+blocks d=27 K=3            n= 81 n rho=8.10 V=2.852 (interval) V/(n rho+1)=0.313 V/(n rho)=0.352  567s
+
+--- fam_2_0.05
+poly 27                    n= 27 n rho=1.35 V=0.699 (interval) V/(n rho+1)=0.297 V/(n rho)=0.518  6s
+AP 27 step 0.10            n= 27 n rho=1.35 V=0.672 (interval) V/(n rho+1)=0.286 V/(n rho)=0.498  8s
+AP 27 step 0.25            n= 27 n rho=1.35 V=0.828 (interval) V/(n rho+1)=0.353 V/(n rho)=0.614  12s
+AP 27 step 0.40            n= 27 n rho=1.35 V=1.085 (interval) V/(n rho+1)=0.462 V/(n rho)=0.804  17s
+random 27                  n= 27 n rho=1.35 V=1.152 (random) V/(n rho+1)=0.490 V/(n rho)=0.853  20s
+random low 27              n= 27 n rho=1.35 V=1.611 (interval) V/(n rho+1)=0.686 V/(n rho)=1.193  24s
+lacunary 27                n= 27 n rho=1.35 V=1.133 (interval) V/(n rho+1)=0.482 V/(n rho)=0.840  28s
+poly 45                    n= 45 n rho=2.25 V=1.559 (interval) V/(n rho+1)=0.480 V/(n rho)=0.693  36s
+AP 45 step 0.10            n= 45 n rho=2.25 V=1.319 (interval) V/(n rho+1)=0.406 V/(n rho)=0.586  38s
+AP 45 step 0.25            n= 45 n rho=2.25 V=1.720 (interval) V/(n rho+1)=0.529 V/(n rho)=0.765  41s
+AP 45 step 0.40            n= 45 n rho=2.25 V=2.268 (interval) V/(n rho+1)=0.698 V/(n rho)=1.008  48s
+random 45                  n= 45 n rho=2.25 V=1.408 (interval) V/(n rho+1)=0.433 V/(n rho)=0.626  56s
+random low 45              n= 45 n rho=2.25 V=2.134 (random) V/(n rho+1)=0.657 V/(n rho)=0.948  66s
+lacunary 45                n= 45 n rho=2.25 V=1.647 (interval) V/(n rho+1)=0.507 V/(n rho)=0.732  69s
+poly 81                    n= 81 n rho=4.05 V=3.382 (interval) V/(n rho+1)=0.670 V/(n rho)=0.835  86s
+AP 81 step 0.10            n= 81 n rho=4.05 V=2.059 (random) V/(n rho+1)=0.408 V/(n rho)=0.508  92s
+AP 81 step 0.25            n= 81 n rho=4.05 V=3.266 (interval) V/(n rho+1)=0.647 V/(n rho)=0.806  104s
+AP 81 step 0.40            n= 81 n rho=4.05 V=4.688 (interval) V/(n rho+1)=0.928 V/(n rho)=1.157  124s
+random 81                  n= 81 n rho=4.05 V=1.797 (periodic) V/(n rho+1)=0.356 V/(n rho)=0.444  141s
+random low 81              n= 81 n rho=4.05 V=2.170 (interval) V/(n rho+1)=0.430 V/(n rho)=0.536  166s
+lacunary 81                n= 81 n rho=4.05 V=2.397 (interval) V/(n rho+1)=0.475 V/(n rho)=0.592  172s
+cantor3 27 g0=0.1          n= 27 n rho=1.35 V=0.660 (interval) V/(n rho+1)=0.281 V/(n rho)=0.489  175s
+cantor5 27 g0=0.1          n= 27 n rho=1.35 V=0.843 (interval) V/(n rho+1)=0.359 V/(n rho)=0.625  182s
+cantor4 81 g0=0.1          n= 81 n rho=4.05 V=2.948 (interval) V/(n rho+1)=0.584 V/(n rho)=0.728  192s
+two scale 45 g0=0.1        n= 45 n rho=2.25 V=2.027 (interval) V/(n rho+1)=0.624 V/(n rho)=0.901  202s
+two scale 45b g0=0.1       n= 45 n rho=2.25 V=1.982 (interval) V/(n rho+1)=0.610 V/(n rho)=0.881  210s
+two scale 81 g0=0.1        n= 81 n rho=4.05 V=3.433 (interval) V/(n rho+1)=0.680 V/(n rho)=0.848  217s
+cantor3 27 g0=0.3          n= 27 n rho=1.35 V=0.893 (interval) V/(n rho+1)=0.380 V/(n rho)=0.662  221s
+cantor5 27 g0=0.3          n= 27 n rho=1.35 V=1.062 (interval) V/(n rho+1)=0.452 V/(n rho)=0.787  226s
+cantor4 81 g0=0.3          n= 81 n rho=4.05 V=1.940 (random) V/(n rho+1)=0.384 V/(n rho)=0.479  247s
+two scale 45 g0=0.3        n= 45 n rho=2.25 V=1.395 (interval) V/(n rho+1)=0.429 V/(n rho)=0.620  269s
+two scale 45b g0=0.3       n= 45 n rho=2.25 V=1.457 (interval) V/(n rho+1)=0.448 V/(n rho)=0.647  287s
+two scale 81 g0=0.3        n= 81 n rho=4.05 V=2.203 (interval) V/(n rho+1)=0.436 V/(n rho)=0.544  328s
+cantor3 27 g0=1.0          n= 27 n rho=1.35 V=1.171 (periodic) V/(n rho+1)=0.498 V/(n rho)=0.868  331s
+cantor5 27 g0=1.0          n= 27 n rho=1.35 V=0.805 (random) V/(n rho+1)=0.342 V/(n rho)=0.596  333s
+cantor4 81 g0=1.0          n= 81 n rho=4.05 V=1.593 (periodic) V/(n rho+1)=0.315 V/(n rho)=0.393  339s
+two scale 45 g0=1.0        n= 45 n rho=2.25 V=1.179 (interval) V/(n rho+1)=0.363 V/(n rho)=0.524  342s
+two scale 45b g0=1.0       n= 45 n rho=2.25 V=1.175 (interval) V/(n rho+1)=0.362 V/(n rho)=0.522  347s
+two scale 81 g0=1.0        n= 81 n rho=4.05 V=1.693 (interval) V/(n rho+1)=0.335 V/(n rho)=0.418  356s
+blocks d=3 K=9             n= 27 n rho=1.35 V=0.723 (periodic) V/(n rho+1)=0.308 V/(n rho)=0.536  361s
+blocks d=9 K=5             n= 45 n rho=2.25 V=1.211 (cantor) V/(n rho+1)=0.373 V/(n rho)=0.538  376s
+blocks d=5 K=9             n= 45 n rho=2.25 V=1.161 (cantor) V/(n rho+1)=0.357 V/(n rho)=0.516  385s
+blocks d=3 K=13            n= 39 n rho=1.95 V=1.092 (interval) V/(n rho+1)=0.370 V/(n rho)=0.560  390s
+blocks d=9 K=7             n= 63 n rho=3.15 V=1.177 (periodic) V/(n rho+1)=0.284 V/(n rho)=0.374  403s
+blocks d=15 K=3            n= 45 n rho=2.25 V=1.095 (random) V/(n rho+1)=0.337 V/(n rho)=0.487  415s
+blocks d=27 K=3            n= 81 n rho=4.05 V=1.963 (cantor) V/(n rho+1)=0.389 V/(n rho)=0.485  446s
+
+--- fam_2_0.1
+poly 27                    n= 27 n rho=2.70 V=1.945 (interval) V/(n rho+1)=0.526 V/(n rho)=0.720  7s
+AP 27 step 0.10            n= 27 n rho=2.70 V=1.637 (interval) V/(n rho+1)=0.442 V/(n rho)=0.606  9s
+AP 27 step 0.25            n= 27 n rho=2.70 V=2.233 (interval) V/(n rho+1)=0.603 V/(n rho)=0.827  16s
+AP 27 step 0.40            n= 27 n rho=2.70 V=2.784 (interval) V/(n rho+1)=0.753 V/(n rho)=1.031  23s
+random 27                  n= 27 n rho=2.70 V=1.305 (random) V/(n rho+1)=0.353 V/(n rho)=0.483  31s
+random low 27              n= 27 n rho=2.70 V=1.947 (interval) V/(n rho+1)=0.526 V/(n rho)=0.721  39s
+lacunary 27                n= 27 n rho=2.70 V=1.746 (interval) V/(n rho+1)=0.472 V/(n rho)=0.647  46s
+poly 45                    n= 45 n rho=4.50 V=3.764 (interval) V/(n rho+1)=0.684 V/(n rho)=0.836  58s
+AP 45 step 0.10            n= 45 n rho=4.50 V=2.317 (interval) V/(n rho+1)=0.421 V/(n rho)=0.515  61s
+AP 45 step 0.25            n= 45 n rho=4.50 V=4.095 (interval) V/(n rho+1)=0.745 V/(n rho)=0.910  64s
+AP 45 step 0.40            n= 45 n rho=4.50 V=5.190 (interval) V/(n rho+1)=0.944 V/(n rho)=1.153  72s
+random 45                  n= 45 n rho=4.50 V=1.553 (cantor) V/(n rho+1)=0.282 V/(n rho)=0.345  81s
+random low 45              n= 45 n rho=4.50 V=2.408 (interval) V/(n rho+1)=0.438 V/(n rho)=0.535  92s
+lacunary 45                n= 45 n rho=4.50 V=2.643 (interval) V/(n rho+1)=0.481 V/(n rho)=0.587  95s
+poly 81                    n= 81 n rho=8.10 V=7.413 (interval) V/(n rho+1)=0.815 V/(n rho)=0.915  120s
+AP 81 step 0.10            n= 81 n rho=8.10 V=3.641 (interval) V/(n rho+1)=0.400 V/(n rho)=0.449  128s
+AP 81 step 0.25            n= 81 n rho=8.10 V=7.108 (interval) V/(n rho+1)=0.781 V/(n rho)=0.877  136s
+AP 81 step 0.40            n= 81 n rho=8.10 V=10.011 (interval) V/(n rho+1)=1.100 V/(n rho)=1.236  152s
+random 81                  n= 81 n rho=8.10 V=1.934 (periodic) V/(n rho+1)=0.213 V/(n rho)=0.239  175s
+random low 81              n= 81 n rho=8.10 V=2.402 (interval) V/(n rho+1)=0.264 V/(n rho)=0.297  199s
+lacunary 81                n= 81 n rho=8.10 V=4.071 (interval) V/(n rho+1)=0.447 V/(n rho)=0.503  210s
+cantor3 27 g0=0.1          n= 27 n rho=2.70 V=1.634 (interval) V/(n rho+1)=0.442 V/(n rho)=0.605  211s
+cantor5 27 g0=0.1          n= 27 n rho=2.70 V=2.265 (interval) V/(n rho+1)=0.612 V/(n rho)=0.839  216s
+cantor4 81 g0=0.1          n= 81 n rho=8.10 V=6.451 (interval) V/(n rho+1)=0.709 V/(n rho)=0.796  225s
+two scale 45 g0=0.1        n= 45 n rho=4.50 V=4.707 (interval) V/(n rho+1)=0.856 V/(n rho)=1.046  232s
+two scale 45b g0=0.1       n= 45 n rho=4.50 V=4.616 (interval) V/(n rho+1)=0.839 V/(n rho)=1.026  239s
+two scale 81 g0=0.1        n= 81 n rho=8.10 V=7.468 (interval) V/(n rho+1)=0.821 V/(n rho)=0.922  247s
+cantor3 27 g0=0.3          n= 27 n rho=2.70 V=2.374 (interval) V/(n rho+1)=0.642 V/(n rho)=0.879  250s
+cantor5 27 g0=0.3          n= 27 n rho=2.70 V=1.198 (periodic) V/(n rho+1)=0.324 V/(n rho)=0.444  255s
+cantor4 81 g0=0.3          n= 81 n rho=8.10 V=2.661 (cantor) V/(n rho+1)=0.292 V/(n rho)=0.328  282s
+two scale 45 g0=0.3        n= 45 n rho=4.50 V=1.777 (periodic) V/(n rho+1)=0.323 V/(n rho)=0.395  299s
+two scale 45b g0=0.3       n= 45 n rho=4.50 V=1.656 (cantor) V/(n rho+1)=0.301 V/(n rho)=0.368  314s
+two scale 81 g0=0.3        n= 81 n rho=8.10 V=2.821 (periodic) V/(n rho+1)=0.310 V/(n rho)=0.348  359s
+cantor3 27 g0=1.0          n= 27 n rho=2.70 V=0.736 (interval) V/(n rho+1)=0.199 V/(n rho)=0.273  364s
+cantor5 27 g0=1.0          n= 27 n rho=2.70 V=1.211 (periodic) V/(n rho+1)=0.327 V/(n rho)=0.448  370s
+cantor4 81 g0=1.0          n= 81 n rho=8.10 V=2.102 (interval) V/(n rho+1)=0.231 V/(n rho)=0.259  385s
+two scale 45 g0=1.0        n= 45 n rho=4.50 V=1.786 (cantor) V/(n rho+1)=0.325 V/(n rho)=0.397  392s
+two scale 45b g0=1.0       n= 45 n rho=4.50 V=2.039 (cantor) V/(n rho+1)=0.371 V/(n rho)=0.453  398s
+two scale 81 g0=1.0        n= 81 n rho=8.10 V=2.739 (random) V/(n rho+1)=0.301 V/(n rho)=0.338  410s
+blocks d=3 K=9             n= 27 n rho=2.70 V=1.065 (cantor) V/(n rho+1)=0.288 V/(n rho)=0.394  415s
+blocks d=9 K=5             n= 45 n rho=4.50 V=1.540 (periodic) V/(n rho+1)=0.280 V/(n rho)=0.342  435s
+blocks d=5 K=9             n= 45 n rho=4.50 V=1.378 (cantor) V/(n rho+1)=0.251 V/(n rho)=0.306  448s
+blocks d=3 K=13            n= 39 n rho=3.90 V=1.299 (cantor) V/(n rho+1)=0.265 V/(n rho)=0.333  455s
+blocks d=9 K=7             n= 63 n rho=6.30 V=1.524 (interval) V/(n rho+1)=0.209 V/(n rho)=0.242  475s
+blocks d=15 K=3            n= 45 n rho=4.50 V=1.637 (interval) V/(n rho+1)=0.298 V/(n rho)=0.364  487s
+blocks d=27 K=3            n= 81 n rho=8.10 V=2.852 (interval) V/(n rho+1)=0.313 V/(n rho)=0.352  525s
+
+--- greedy_1
+interval      n=25 n rho=1.25 greedy V=2.164  after hole optimisation V=2.164  V/(n rho+1)=0.962 V/(n rho)=1.731 freq=[0.0, 0.9, 1.7, 2.0, 2.8, 4.0, 4.75, 5.5, 6.5, 7.5, 8.25, 9.5, 10.25] 17s
+per 0.2       n=25 n rho=1.25 greedy V=1.264  after hole optimisation V=1.264  V/(n rho+1)=0.562 V/(n rho)=1.011 freq=[0.0, 2.5, 5.0, 15.0, 20.0, 22.5, 27.5, 30.0, 32.5, 40.0, 42.5, 45.0, 47.5] 33s
+per 0.08      n=25 n rho=1.25 greedy V=0.726  after hole optimisation V=1.176  V/(n rho+1)=0.523 V/(n rho)=0.941 freq=[0.0, 0.6, 1.5, 12.5, 25.0, 36.5, 37.5, 38.0, 40.0, 42.5, 48.0, 49.0, 49.5] 51s
+two scales    n=25 n rho=1.25 greedy V=1.160  after hole optimisation V=1.216  V/(n rho+1)=0.541 V/(n rho)=0.973 freq=[0.0, 0.9, 5.5, 7.25, 8.75, 10.25, 11.0, 14.5, 24.5, 26.5, 27.0, 38.5, 42.5] 68s
+three scales  n=25 n rho=1.25 greedy V=0.987  after hole optimisation V=1.176  V/(n rho+1)=0.523 V/(n rho)=0.941 freq=[0.0, 0.8, 2.4, 4.25, 5.0, 11.75, 26.0, 28.5, 33.0, 34.5, 46.0, 48.0, 48.5] 82s
+cantor        n=25 n rho=1.25 greedy V=0.735  after hole optimisation V=1.097  V/(n rho+1)=0.488 V/(n rho)=0.878 freq=[0.0, 7.75, 14.5, 19.5, 26.0, 32.0, 33.5, 37.0, 43.5, 46.5, 47.0, 47.5, 49.5] 93s
+geometric     n=25 n rho=1.25 greedy V=1.203  after hole optimisation V=1.283  V/(n rho+1)=0.570 V/(n rho)=1.026 freq=[0.0, 0.8, 7.0, 9.0, 10.75, 11.5, 14.5, 17.0, 20.0, 21.0, 26.0, 32.5, 33.5] 104s
+
+--- greedy_2
+interval      n=25 n rho=2.50 greedy V=3.693  after hole optimisation V=3.693  V/(n rho+1)=1.055 V/(n rho)=1.477 freq=[0.0, 0.7, 1.1, 1.8, 2.7, 2.8, 3.5, 4.25, 4.5, 5.25, 6.0, 6.25, 7.0] 11s
+per 0.2       n=25 n rho=2.50 greedy V=2.320  after hole optimisation V=2.320  V/(n rho+1)=0.663 V/(n rho)=0.928 freq=[0.0, 2.5, 7.5, 12.5, 17.5, 20.0, 22.5, 27.5, 32.5, 35.0, 37.5, 42.5, 45.0] 22s
+per 0.08      n=25 n rho=2.50 greedy V=1.097  after hole optimisation V=1.315  V/(n rho+1)=0.376 V/(n rho)=0.526 freq=[0.0, 0.8, 1.6, 6.25, 12.5, 25.0, 37.5, 38.5, 39.0, 40.0, 47.5, 48.5, 49.0] 34s
+two scales    n=25 n rho=2.50 greedy V=1.594  after hole optimisation V=1.717  V/(n rho+1)=0.491 V/(n rho)=0.687 freq=[0.0, 0.9, 1.8, 2.8, 5.0, 5.75, 6.75, 7.5, 10.75, 13.5, 15.5, 17.5, 21.5] 46s
+three scales  n=25 n rho=2.50 greedy V=1.185  after hole optimisation V=1.344  V/(n rho+1)=0.384 V/(n rho)=0.538 freq=[0.0, 0.9, 2.5, 6.75, 7.25, 7.75, 10.5, 18.0, 20.0, 22.5, 24.0, 31.0, 36.5] 57s
+cantor        n=25 n rho=2.50 greedy V=1.070  after hole optimisation V=1.268  V/(n rho+1)=0.362 V/(n rho)=0.507 freq=[0.0, 0.8, 14.5, 15.0, 17.0, 23.5, 27.0, 28.0, 35.0, 40.0, 43.0, 44.0, 45.5] 69s
+geometric     n=25 n rho=2.50 greedy V=1.514  after hole optimisation V=1.651  V/(n rho+1)=0.472 V/(n rho)=0.660 freq=[0.0, 0.9, 1.8, 2.7, 4.5, 7.25, 8.25, 9.0, 10.75, 13.5, 14.5, 15.5, 19.0] 86s
+
+--- greedy_3
+interval      n=41 n rho=2.05 greedy V=3.319  after hole optimisation V=3.319  V/(n rho+1)=1.088 V/(n rho)=1.619 freq=[0.0, 0.9, 1.8, 2.7, 3.5, 3.75, 4.5, 5.25, 5.75, 6.0, 6.25, 7.25, 8.0, 8.25, 9.0, 9.75, 10.5, 10.75, 11.0, 11.75, 13.0] 29s
+per 0.2       n=41 n rho=2.05 greedy V=1.333  after hole optimisation V=1.333  V/(n rho+1)=0.437 V/(n rho)=0.650 freq=[0.0, 2.5, 5.0, 7.5, 10.0, 10.25, 12.5, 15.0, 17.5, 20.0, 22.5, 25.0, 27.5, 30.0, 32.5, 35.0, 37.5, 40.0, 42.5, 45.0, 47.5] 61s
+per 0.08      n=41 n rho=2.05 greedy V=0.750  after hole optimisation V=1.419  V/(n rho+1)=0.465 V/(n rho)=0.692 freq=[0.0, 0.7, 1.2, 11.25, 12.5, 14.0, 15.0, 24.0, 25.0, 26.5, 28.5, 30.0, 37.5, 38.5, 40.0, 41.5, 43.0, 46.5, 47.5, 49.0, 49.5] 108s
+two scales    n=41 n rho=2.05 greedy V=1.536  after hole optimisation V=1.598  V/(n rho+1)=0.524 V/(n rho)=0.780 freq=[0.0, 0.9, 2.5, 5.5, 6.25, 8.5, 10.0, 12.0, 13.5, 14.0, 15.0, 16.0, 16.5, 20.5, 23.0, 25.5, 26.5, 32.5, 33.0, 33.5, 37.0] 155s
+three scales  n=41 n rho=2.05 greedy V=1.297  after hole optimisation V=1.495  V/(n rho+1)=0.490 V/(n rho)=0.729 freq=[0.0, 0.8, 1.8, 5.25, 9.25, 11.0, 16.0, 17.5, 23.5, 27.0, 28.0, 28.5, 32.5, 35.0, 40.0, 42.0, 42.5, 45.0, 48.0, 48.5, 49.5] 205s
+cantor        n=41 n rho=2.05 greedy V=0.766  after hole optimisation V=1.448  V/(n rho+1)=0.475 V/(n rho)=0.706 freq=[0.0, 0.9, 5.0, 6.75, 8.75, 11.25, 14.5, 17.0, 19.5, 20.0, 22.5, 24.0, 31.0, 39.5, 42.5, 44.0, 45.0, 47.5, 48.5, 49.0, 49.5] 244s
+geometric     n=41 n rho=2.05 greedy V=1.533  after hole optimisation V=1.592  V/(n rho+1)=0.522 V/(n rho)=0.777 freq=[0.0, 0.8, 1.3, 1.6, 2.7, 6.25, 6.75, 8.5, 10.75, 11.75, 15.0, 17.0, 19.5, 22.0, 26.5, 28.0, 31.0, 31.5, 34.5, 36.0, 46.5] 273s
+
+--- lemma2
+poly 12                q=12 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0124 ('poly 12', 'interval m=8', 25, 12, np.float64(0.1), np.float64(0.441))  5s
+poly 30                q=30 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0193 ('poly 30', 'interval m=8', 25, 30, np.float64(0.1), np.float64(2.135))  17s
+AP 13 0.25             q=13 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0193 ('poly 30', 'interval m=8', 25, 30, np.float64(0.1), np.float64(2.135))  22s
+AP 13 0.50             q=13 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0315 ('AP 13 0.50', 'interval m=8', 25, 13, np.float64(0.1), np.float64(1.231))  27s
+random 13              q=13 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0390 ('random 13', 'interval m=4', 8, 13, np.float64(0.016), np.float64(0.549))  32s
+lacunary 13            q=13 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0390 ('random 13', 'interval m=4', 8, 13, np.float64(0.016), np.float64(0.549))  37s
+AP 31 0.25             q=31 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0390 ('random 13', 'interval m=4', 8, 13, np.float64(0.016), np.float64(0.549))  50s
+AP 31 0.50             q=31 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0390 ('random 13', 'interval m=4', 8, 13, np.float64(0.016), np.float64(0.549))  64s
+random 31              q=31 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0531 ('random 31', 'interval m=2', 8, 31, np.float64(0.008), np.float64(0.998))  79s
+lacunary 31            q=31 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0531 ('random 31', 'interval m=2', 8, 31, np.float64(0.008), np.float64(0.998))  93s
+AP 51 0.25             q=51 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0531 ('random 31', 'interval m=2', 8, 31, np.float64(0.008), np.float64(0.998))  121s
+AP 51 0.50             q=51 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0531 ('random 31', 'interval m=2', 8, 31, np.float64(0.008), np.float64(0.998))  138s
+random 51              q=51 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0589 ('random 51', 'cantor lev=1', 2, 51, np.float64(0.003), np.float64(1.12))  156s
+lacunary 51            q=51 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0589 ('random 51', 'cantor lev=1', 2, 51, np.float64(0.003), np.float64(1.12))  174s
+cantor3 27             q=27 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0589 ('random 51', 'cantor lev=1', 2, 51, np.float64(0.003), np.float64(1.12))  181s
+cantor4 27             q=27 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0589 ('random 51', 'cantor lev=1', 2, 51, np.float64(0.003), np.float64(1.12))  189s
+cantor5 27             q=27 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0589 ('random 51', 'cantor lev=1', 2, 51, np.float64(0.003), np.float64(1.12))  198s
+two scale 45           q=45 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0589 ('random 51', 'cantor lev=1', 2, 51, np.float64(0.003), np.float64(1.12))  218s
+two scale 45b          q=45 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0589 ('random 51', 'cantor lev=1', 2, 51, np.float64(0.003), np.float64(1.12))  235s
+blocks 5x9             q=45 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0589 ('random 51', 'cantor lev=1', 2, 51, np.float64(0.003), np.float64(1.12))  258s
+blocks 9x5             q=45 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0589 ('random 51', 'cantor lev=1', 2, 51, np.float64(0.003), np.float64(1.12))  284s
+blocks 3x15            q=45 worst k/(q v log eq)=1.328 ('poly 12', 'periodic m=4 per=25', 8, 12, np.float64(0.036), 2) | worst ratio of Lemma 2=0.0589 ('random 51', 'cantor lev=1', 2, 51, np.float64(0.003), np.float64(1.12))  302s

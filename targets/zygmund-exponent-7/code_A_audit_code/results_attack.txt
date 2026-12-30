@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+Outputs of attack1_structured.py (structured spectra and sets, H improved by alternating maximisation) and attack2_optimise_spectrum.py (spectrum optimised as well), 29 December 2026.
+K2 = best L2(W)/L2(5W minus H) constant, Ksup = sup_W|p| / sup_{5W minus H}|p| for the L2 maximisers.
+
+== attack1
+n=27 rho=0.03 n*rho=0.81: AP0.2(n=27,interval): logK2=0.57, logKsup=0.26; poly(n=27,interval): logK2=0.32, logKsup=0.10; AP0.05(n=27,holes17): logK2=0.30, logKsup=0.10; 2scale(n=25,multi): logK2=0.25, logKsup=0.37; geom(n=27,multi): logK2=0.07, logKsup=0.11; 3scale(n=27,multi): logK2=0.01, logKsup=0.50
+n=27 rho=0.1 n*rho=2.70: AP0.2(n=27,holes17): logK2=2.98, logKsup=2.34; AP2.0(n=27,holes17): logK2=2.18, logKsup=2.37; AP1.0(n=27,interval): logK2=2.18, logKsup=2.35; AP0.5(n=27,multi): logK2=1.81, logKsup=1.77; poly(n=27,multi): logK2=1.65, logKsup=1.15; AP0.05(n=27,interval): logK2=1.54, logKsup=1.04
+n=36 rho=0.03 n*rho=1.08: AP0.2(n=36,interval): logK2=0.84, logKsup=0.46; poly(n=36,holes17): logK2=0.46, logKsup=0.19; 2scale(n=36,multi): logK2=0.46, logKsup=0.53; AP0.05(n=36,holes17): logK2=0.37, logKsup=0.14; geom(n=36,interval): logK2=0.20, logKsup=0.14; AP0.5(n=36,multi): logK2=0.12, logKsup=0.33
+n=36 rho=0.1 n*rho=3.60: AP0.2(n=36,holes17): logK2=4.31, logKsup=3.59; AP2.0(n=36,cantor): logK2=3.50, logKsup=3.65; AP1.0(n=36,cantor): logK2=3.50, logKsup=3.62; AP0.5(n=36,multi): logK2=2.89, logKsup=2.78; poly(n=36,multi): logK2=2.45, logKsup=1.87; AP0.05(n=36,multi): logK2=1.93, logKsup=1.39
+n=48 rho=0.03 n*rho=1.44: AP0.2(n=48,interval): logK2=1.26, logKsup=0.80; poly(n=48,multi): logK2=0.68, logKsup=0.34; 2scale(n=49,multi): logK2=0.67, logKsup=0.72; AP0.05(n=48,holes17): logK2=0.46, logKsup=0.19; AP2.0(n=48,cantor): logK2=0.46, logKsup=0.82; AP1.0(n=48,multi): logK2=0.46, logKsup=0.81
+n=64 rho=0.01 n*rho=0.64: AP0.2(n=64,holes17): logK2=0.42, logKsup=0.16; 2scale(n=64,holes17): logK2=0.28, logKsup=0.31; poly(n=64,multi): logK2=0.24, logKsup=0.06; AP0.05(n=64,holes17): logK2=0.15, logKsup=0.03; AP0.5(n=64,interval): logK2=-0.21, logKsup=0.12; AP2.0(n=64,interval): logK2=-0.38, logKsup=0.18
+n=64 rho=0.03 n*rho=1.92: AP0.2(n=64,holes17): logK2=1.87, logKsup=1.34; AP2.0(n=64,cantor): logK2=1.07, logKsup=1.38; AP1.0(n=64,multi): logK2=1.07, logKsup=1.36; poly(n=64,multi): logK2=1.02, logKsup=0.60; AP0.5(n=64,multi): logK2=0.91, logKsup=0.98; 2scale(n=64,multi): logK2=0.89, logKsup=0.92
+
+== attack2
+seed=0 n=12 rho=0.1 n*rho=1.20: log K2=1.687 (ratio 1.41), log Ksup=1.182; 5835 steps; spectrum 0.00 0.30 0.61 0.91 1.22 1.53 1.83 2.09 2.37 2.68 3.01 3.34
+seed=1 n=12 rho=0.1 n*rho=1.20: log K2=1.813 (ratio 1.51), log Ksup=1.299; 6548 steps; spectrum 0.00 0.34 0.69 1.04 1.40 1.79 1.93 2.07 2.45 2.81 3.17 3.50
+seed=2 n=12 rho=0.1 n*rho=1.20: log K2=0.655 (ratio 0.55), log Ksup=0.830; 6506 steps; spectrum 0.00 0.29 0.58 57.31 57.61 57.90 114.62 114.91 115.21 171.93 172.22 172.51
+seed=3 n=12 rho=0.1 n*rho=1.20: log K2=1.851 (ratio 1.54), log Ksup=1.341; 5440 steps; spectrum 0.00 0.33 0.68 1.03 1.37 1.71 2.02 2.30 2.59 2.90 3.24 3.56
+seed=4 n=20 rho=0.1 n*rho=2.00: log K2=2.707 (ratio 1.35), log Ksup=2.134; 1962 steps; spectrum 0.00 0.29 0.56 0.78 1.02 1.28 1.55 1.80 2.00 2.23 2.49 2.78 3.07 3.21 3.45 3.78 4.10 4.30 4.50 4.82
+seed=5 n=20 rho=0.1 n*rho=2.00: log K2=2.220 (ratio 1.11), log Ksup=1.672; 2261 steps; spectrum 0.00 0.53 0.54 0.79 0.90 0.99 1.25 1.29 1.29 1.49 1.51 1.88 2.55 2.57 2.62 2.71 2.76 3.32 3.71 4.06
+seed=6 n=16 rho=0.03 n*rho=0.48: log K2=0.284 (ratio 0.59), log Ksup=0.357; 4734 steps; spectrum 0.00 0.31 0.63 0.95 63.33 63.64 63.96 64.28 126.65 126.97 127.29 127.60 189.98 190.29 190.61 190.93
