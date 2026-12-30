@@ -1,0 +1,1151 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Entropy of random simplices and fixed points of the projection body operator near a cube},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\bS}{\mathbb{S}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Vb}{\bar V}
+\newcommand{\Lap}{\Delta_{\bS}}
+\newcommand{\ave}[1]{\langle #1\rangle}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\lspan}{span}
+\DeclareMathOperator{\tr}{tr}
+
+\begin{document}
+
+\title[Entropy and fixed points of the projection body operator]{Entropy of random simplices and fixed points\\ of the projection body operator near a cube}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.0, 29 December 2026}
+
+\subjclass[2020]{Primary 52A20; Secondary 52A22, 52A40, 60D05, 94A17}
+\keywords{Projection body, fixed point, cube, prism, random simplex, differential entropy, mutual information, cone-volume measure, affine surface area}
+
+\begin{abstract}
+Let $\Pi K$ be the projection body of a convex body $K\subset\R^d$, $d\ge3$. The description of all solutions of the equation $\Pi^2K=cK$ is an open problem. Ellipsoids are solutions, and so are the cube and, in $\R^3$, all prisms over centrally symmetric planar bodies. We show that a solution whose surface area measure has a positive continuous density cannot be close to a cube, and that for $d=3$ it cannot be close to a prism; here ``close'' refers to the Banach--Mazur distance. The proof is based on an exact identity for a random simplex whose vertices lie on the sphere and are chosen with a weight proportional to their determinant: the entropy of a facet minus the entropy of a vertex is a sum of conditional mutual informations plus a geometric term. For a solution $K$ this difference changes its sign if $K$ is replaced by $\Pi K$. Near a cube the informations dominate, so the difference is positive for both bodies, which is a contradiction. Together with an unrefereed theorem of Abas, by which every solution is a linear image of a product or has an analytic boundary with positive curvature, our result implies that the strictly convex solutions in $\R^3$ form a compact set modulo linear maps. With a second preprint of Abas the solutions in $\R^d$ that are not linear images of products of segments, planar bodies and balls, if there are any, form a compact set modulo linear maps. We also show that every solution with a positive continuous density is an ellipsoid if the operator $\Pi$ does not increase an affine invariant of Paouris and Werner, the relative entropy of the cone measures of $K$ and its polar body, and decreases it unless $K$ is an ellipsoid. We compute the second variation of this invariant at the ball. For $d=3$ we give an equivalent form of the inequality for solutions, and necessary conditions for solutions. The inequality is open, and so is the question whether every solution with positive curvature is an ellipsoid.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}\label{ss:question}
+A \emph{convex body} is a compact convex set $K\subset\R^d$ with non-empty interior. We write $|\cdot|$ for the volume in the relevant dimension and for the length of a vector, $h_K(u)=\max_{x\in K}x\cdot u$ for the support function, and $S_K$ for the surface area measure of $K$, a measure on the unit sphere $\bS^{d-1}$. The \emph{projection body} $\Pi K$ is the convex body with the support function
+\begin{equation}\label{eq:cauchy}
+h_{\Pi K}(u)=|K|u^\perp|=\frac12\int_{\bS^{d-1}}|u\cdot x|\,dS_K(x),\qquad u\in\bS^{d-1},
+\end{equation}
+where $K|u^\perp$ is the orthogonal projection of $K$ onto $u^\perp$; the second equality is Cauchy's formula. For $A\in\GL(d)$ one has
+\begin{equation}\label{eq:affine}
+\Pi(AK)=|\det A|\,A^{-t}\,\Pi K ,
+\end{equation}
+so $\Pi$ acts on convex bodies modulo linear maps. Fish, Nazarov, Ryabogin and Zvavitch write in their paper on the intersection body operator \cite[Section~1]{FNRZ11}, where [W] is our \cite{Wei71}:
+\begin{quote}
+We also note that a similar question for projection bodies [\dots] is much better understood. It is quite easy to observe that the projection body of a cube is again (a dilation of) a cube. W.~Weil (see [W]) described the polytopes that are stable under the projection body operation. Still the general question of the description of all fixed points remains open.
+\end{quote}
+We study the equation
+\begin{equation}\label{eq:P2}
+\Pi^2K=cK\qquad\text{for some }c>0 .
+\end{equation}
+It contains the equation $\Pi K=TK$, $T\in\GL(d)$, for the fixed points of $\Pi$ modulo linear maps, because $\Pi K=TK$ implies $\Pi^2K=|\det T|\,K$; see \cite[Lemma~8.1]{Iv1}. A convex body that satisfies \eqref{eq:P2} is called a \emph{solution}. A solution is symmetric about the origin, because projection bodies are. By \eqref{eq:affine} we have $\Pi^2(AK)=|\det A|^{d-2}A\,\Pi^2K$, so linear images of solutions are solutions. All ellipsoids with centre at the origin are solutions. Products of solutions are solutions, if one admits the segments $[-a,a]$ as solutions in dimension one (with $\Pi[-a,a]=[-1,1]$); see Section~\ref{ss:Sfunctional}. In dimension two every body $K=-K$ is a solution, with $c=4$. So the cube $[-1,1]^d$ is a solution, and in $\R^3$ all prisms are: a \emph{prism} is a set $A(C\times[-1,1])$ with $A\in\GL(3)$ and a convex body $C=-C\subset\R^2$. Parallelepipeds are prisms.
+
+No other solutions are known than the linear images of products of segments, centrally symmetric planar convex bodies and balls. By a theorem of Weil \cite{Wei71} there are none among the polytopes; for further results see Section~\ref{ss:literature}. In this paper we study solutions near the cube. The cube is not an isolated solution: products of segments with planar bodies that are close to a square are solutions, too. Their surface area measures are singular. We show that solutions whose surface area measure has a positive continuous density keep away from the cube.
+
+\subsection{Results}\label{ss:results}
+We write $dx$ for the surface measure of $\bS^{d-1}$. Let $\cK_+^d$ be the class of all convex bodies $K=-K\subset\R^d$ with $dS_K=f_K\,dx$, where $f_K$ is a continuous and positive function on $\bS^{d-1}$. If $K\in\cK_+^d$, then $\Pi K\in\cK_+^d$; see Lemma~\ref{lem:laws}. The \emph{Banach--Mazur distance} of two convex bodies $K=-K$ and $M=-M$ in $\R^d$ is the infimum of all $\lambda\ge1$ such that $K\subset TM\subset\lambda K$ for some $T\in\GL(d)$.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge3$. There is $\eps_d>0$ such that every solution $K\in\cK_+^d$ has distance at least $1+\eps_d$ from the cube $[-1,1]^d$. For $d=3$ the number $\eps_3$ can be chosen such that every solution $K\in\cK_+^3$ has distance at least $1+\eps_3$ from every prism.
+\end{theorem}
+
+The numbers $\eps_d$ come from a compactness argument and are not explicit. The proof uses the entropy of a random simplex. Let $f$ be a continuous, positive and even function on $\bS^{d-1}$, and let $N=f\,dx$. Choose random points $X_1,\dots,X_d$ in $\bS^{d-1}$ whose joint density with respect to $dx_1\cdots dx_d$ is proportional to
+\begin{equation}\label{eq:simplex}
+|\det(x_1,\dots,x_d)|\,f(x_1)\cdots f(x_d).
+\end{equation}
+We regard them as the vertices of a random simplex. Let $a_i$ be the unit normal, with a random sign, of the span of all $X_j$ with $j\ne i$; it represents the facet opposite to $X_i$. The \emph{entropy} of a random point $X$ of a unit sphere, with density $p$ with respect to the surface measure of this sphere, is $\Ent(X)=-\int p\log p\,dx$. For linearly independent vectors $x,y$ let $x\vee y$ be the plane spanned by $x$ and $y$; it represents the line through the points $x$ and $y$. Put
+\begin{equation}\label{eq:DeltaI}
+\Delta(N)=\Ent(a_1)-\Ent(X_1),\qquad \cI(N)=I(X_1\vee X_2\,;\,a_1\mid X_1),
+\end{equation}
+where $I(\,\cdot\,;\,\cdot\mid\cdot\,)$ is the conditional mutual information; see Section~\ref{ss:entropy}. So $\cI(N)\ge0$, and $\cI(N)=0$ if and only if $X_1\vee X_2$ and $a_1$ are independent for given $X_1$. We also need measures on quotient spaces. For linearly independent $T=(t_1,\dots,t_m)$, $m\le d-2$, let $P$ be the orthogonal projection of $\R^d$ onto the orthogonal complement $E$ of $t_1,\dots,t_m$, and let $N_T$ be the image of the measure $|Px|\,dN(x)$ under the map $x\mapsto Px/|Px|$. This is a measure on the unit sphere of $E$, and $\Delta(N_T)$ and, for $m\le d-3$, $\cI(N_T)$ are defined in the same way as for $N$, with $E$ in place of $\R^d$. For $m=0$ we put $N_T=N$.
+
+\begin{theorem}\label{thm:identity}
+Let $d\ge3$, let $N=f\,dx$ be as above, and let $T_m=(X_{d-m+1},\dots,X_d)$.
+\begin{enumerate}
+\item[(a)] We have
+\begin{equation}\label{eq:identity}
+\Delta(N)=\sum_{m=0}^{d-3}\EE\,\cI(N_{T_m})+\EE\log|\det(a_1,\dots,a_d)|-\EE\log|\det(X_1,\dots,X_d)|.
+\end{equation}
+\item[(b)] If $K\in\cK_+^d$ is a solution, then $\Delta(S_K)+\Delta(S_{\Pi K})=0$.
+\end{enumerate}
+\end{theorem}
+
+For $d=3$ and discrete measures an identity of the type (a), without the last two terms, is \cite[(5.3)]{Iv1}. The next theorem says that $\Delta(N)$ is positive if $N$ is close to the surface area measure of a cube and if it is centred in a suitable sense. Some condition of this kind is necessary; see Remark~\ref{rem:centring}. Let $e_1,\dots,e_d$ be the standard basis of $\R^d$, and let $\rho(x)=\min_i\min\{|x-e_i|,|x+e_i|\}$ be the distance of $x\in\bS^{d-1}$ to the axes. Fix a number $r_*\in(0,\frac14)$, and let the \emph{cap} $Q_i$ be the set of all points
+\begin{equation}\label{eq:cap}
+x=\pm\frac{e_i+\xi}{|e_i+\xi|},\qquad\xi\perp e_i,\quad|\xi_k|\le r_*\ \text{ for all }k\ne i;\qquad\text{we write }\xi=\xi(x).
+\end{equation}
+
+\begin{theorem}\label{thm:gap}
+Let $d\ge3$, let $f_j$ be continuous, positive and even functions on $\bS^{d-1}$, and suppose that the measures $N_j=f_j\,dx$ converge weakly to $\sum_{i=1}^dw_i(\delta_{e_i}+\delta_{-e_i})$ with $w_i>0$. Let $\cA_j=\int\rho\,dN_j$. Suppose that there are numbers $\beta_j\to0$ such that
+\begin{equation}\label{eq:centred}
+N_j\{x\in Q_i:\ s\,\xi_k(x)\le\beta_j\cA_j\}\ge0.4\,N_j(Q_i)\qquad\text{for all }i\ne k\text{ and }s\in\{1,-1\}.
+\end{equation}
+Then $\Delta(N_j)>0$ for all sufficiently large $j$.
+\end{theorem}
+
+The next result depends on two recent preprints of Abas, which are not refereed. We quote the statements that we use.
+\begin{itemize}
+\item[(Ab1)] \cite[Theorem~1]{Aba26a} \emph{Let $d\ge3$, and let $K\subset\R^d$ be a solution. Then $K$ is a linear image of a product of two solutions of lower dimension, or $h_K$ is real-analytic on $\bS^{d-1}$ and $\partial K$ is a real-analytic hypersurface with positive Gauss curvature.}
+\item[(Ab2)] \cite[Corollary~2]{Aba26b} \emph{Let $d\ge3$. Every solution $K\subset\R^d$ that is sufficiently close to an ellipsoid in the Banach--Mazur distance is an ellipsoid.}
+\end{itemize}
+In the second case of (Ab1) the body $K$ belongs to $\cK_+^d$. Two automated readers of this project have read the proof of (Ab1) and found no gap, but this does not replace a referee; the proof of (Ab2) was not checked by us. Let $\cL_d$ be the set of all linear images in $\R^d$ of products of segments $[-a,a]$, planar convex bodies $C=-C$, and balls of dimension at least $3$ with centre at the origin. All bodies in $\cL_d$ are solutions, and no other solution is known. The origin-symmetric convex bodies modulo linear maps form a compact space, and ``compact modulo linear maps'' refers to this space.
+
+\begin{corollary}[conditional]\label{cor:compact}
+\begin{enumerate}
+\item[(a)] Assume \textup{(Ab1)}. Let $d\ge3$. Every solution in $\R^d$ that is sufficiently close to the cube $[-1,1]^d$ is a linear image of a product of segments and planar bodies. Every solution in $\R^3$ whose distance to some prism is less than $1+\eps_3$, with $\eps_3$ from Theorem~\ref{thm:main}, is a prism.
+\item[(b)] Assume \textup{(Ab1)}. In $\R^3$ the set of all strictly convex solutions is compact modulo linear maps, and the supremum of $|\Pi K|/|K|^2$ over this set is less than $8$.
+\item[(c)] Let $d\ge3$. Assume \textup{(Ab1)} and, if $d\ge4$, also \textup{(Ab2)}. The set of all solutions in $\R^d$ that do not belong to $\cL_d$ is compact modulo linear maps \textup{(}it may be empty\textup{)}.
+\end{enumerate}
+\end{corollary}
+
+For $d\ge4$ the proof of (c) also uses a theorem on solutions close to direct sums from \cite{N108}; we state it in Section~\ref{sec:compact}. For $d=3$ and prisms, $|\Pi K|/|K|^2=8$. So, if (Ab1) is correct, the solutions in $\R^3$ that are neither ellipsoids nor prisms, if there are any, stay away from all ellipsoids and from all prisms, and one of them has the largest value of $|\Pi K|/|K|^2$ among them.
+
+The last result concerns the global question. For a convex body $K=-K\subset\R^d$ let
+\begin{equation}\label{eq:conevolume}
+d\Vb_K=\frac{h_K\,dS_K}{d\,|K|}
+\end{equation}
+be the normalised \emph{cone-volume measure}, a probability measure on $\bS^{d-1}$. For $K\in\cK_+^d$ put
+\begin{equation}\label{eq:S}
+S(K)=\int\log\bigl(f_Kh_K^{\,d+1}\bigr)\,d\Vb_K-2\log|K| .
+\end{equation}
+Up to the normalisation this is an invariant of Paouris and Werner \cite{PW12}, a relative entropy of the cone measures of $K$ and of its polar body; see Section~\ref{ss:Sfunctional}. It is known that $S(AK)=S(K)$ for $A\in\GL(d)$, and that $S(K)\ge S(B)$ for the unit ball $B$, with equality only for ellipsoids.
+
+\begin{theorem}\label{thm:reduction}
+Let $d\ge3$.
+\begin{enumerate}
+\item[(a)] Suppose that $S(\Pi K)\le S(K)$ for all solutions $K\in\cK_+^d$, with equality only if $K$ is an ellipsoid. Then every solution in $\cK_+^d$ is an ellipsoid.
+\item[(b)] \textup{(Conditional.)} Assume \textup{(Ab1)}. If the hypothesis of \textup{(a)} holds in all dimensions between $3$ and $d$, then the solutions in $\R^d$ are exactly the bodies in $\cL_d$.
+\item[(c)] Let $\psi$ be an even $C^\infty$ function on $\bS^{d-1}$ with mean zero, let $\psi=\sum_{l\ge2\text{ even}}\psi_l$ be its expansion into spherical harmonics, and let $K_t$ be the body with the support function $1+t\psi$, for small $|t|$. Put $\lambda_l=l(l+d-2)$ and $\mu_l=(d-1)r_l$, where $r_l$ is the eigenvalue on the harmonics of degree $l$ of the operator that replaces a function by its means over great subspheres. Then, as $t\to0$,
+\begin{align*}
+S(K_t)-S(B)&=\frac{t^2}2\sum_l(\lambda_l-d)(\lambda_l-2d)\,\|\psi_l\|^2+O(t^3),\\
+S(\Pi K_t)-S(B)&=\frac{t^2}2\sum_l(\lambda_l-d)(\lambda_l-2d)\,\mu_l^2\,\|\psi_l\|^2+O(t^3),
+\end{align*}
+with the $L^2$ norm for the uniform probability measure. Here $\lambda_2=2d$, $\mu_2=-1$, and $\lambda_l>2d$ and $|\mu_l|<1$ for $l\ge4$.
+\end{enumerate}
+\end{theorem}
+
+The proof of (a) is one line: $S(K)\ge S(\Pi K)\ge S(\Pi^2K)=S(cK)=S(K)$. By (c) the inequality $S(\Pi K)\le S(K)$ holds to second order at the ball, with a loss in all directions that are not tangent to the set of ellipsoids. \emph{We do not know whether it holds in general}, neither for all $K\in\cK_+^d$ nor for all solutions. For $d=3$ we give an equivalent form for solutions in terms of two random triangles, and some necessary conditions for solutions; see Section~\ref{sec:functional}.
+
+\subsection{\texorpdfstring{Idea of the proof of Theorem~\ref{thm:main}}{Idea of the proof of Theorem 1.1}}\label{ss:idea}
+Let $K\in\cK_+^d$ be a solution, and take $N=S_K$. Cauchy's formula shows that the random vertex $X_1$ has the law $\Vb_K$ and that the random facet $a_1$ has the law $\Vb_{\Pi K}$. If we start with $\Pi K$ in place of $K$, then these two laws are exchanged, since $\Pi^2K=cK$. This is Theorem~\ref{thm:identity}(b): the number $\Delta$, which says how much more the facets are spread out than the vertices, changes its sign if $K$ is replaced by $\Pi K$. So it is enough to show that near a cube the facets are always more spread out than the vertices. By \eqref{eq:identity}, $\Delta(N)$ is a gain, the sum of the informations, minus the loss $\EE\log|\det(X_1,\dots,X_d)|-\EE\log|\det(a_1,\dots,a_d)|$. Both are small if $N$ is close to the axes, and we compare them with the mean distance $\cA$ of $N$ from the axes.
+
+\emph{The loss.} If all vertices of a simplex but one lie on different axes and the last vertex lies in a coordinate plane $\lspan(e_i,e_k)$, then its loss is zero. Therefore the total loss is $o(\cA)$, unless a fixed part of $\cA$ is caused by deviations that are not parallel to the coordinate planes. But if this happens, then the gain is much larger than $\cA$. The reason is that there is an event of probability at least $c\cA$ in which the line $X_1\vee X_2$ \emph{and} the facet $a_1$ are both in an unusual position, while each of the two has an unusual position only with probability $O(\cA)$. So the information is at least $c\cA\log(1/\cA)$.
+
+\emph{The gain.} It remains to show that the gain is at least $c\cA$ if the deviations are parallel to the coordinate planes. By a projection along $X_4,\dots,X_d$ we may assume that $d=3$, and that points near the axis of $e_1$ deviate from it in the direction of $e_2$. In the chart $(s,t)=(x_2/x_1,x_3/x_1)$ of the projective plane we call $t$ the \emph{height}. Let $X$ and $Y$ be two vertices near the line $t=0$, and let $Z$ be the third vertex, near $e_3$. The lines $a=Y\vee Z$ and $b=X\vee Z$ are almost vertical; see Figure~\ref{fig:observers}. An observer who stands at $X$ sees a random vertex on the side $a$ in a random direction, that is, on a random line through $X$. We call the law of this line the \emph{picture} of $a$ from $X$. The information measures how much this picture depends on $a$. So if the information is much smaller than the probability of such triangles, then the picture of $a$ is almost the same as that of a random line $\ell$ that passes near $e_2$ and $e_3$. Let $X'$ be a second random point of the line $b$. From $X'$, too, the pictures of $a$ and of $\ell$ are almost the same. But the points of $\ell$ near $e_2$ are far away. When the observer goes from $X$ to $X'$, the points of $a$ that hide them are shifted by about the difference $t(X')-t(X)$ of the heights. So the distribution of the heights of the vertices on $a$ is almost invariant under this shift. This is only possible if two independent vertices $Y,Y'$ on $a$ have, with high probability, heights whose difference is much larger than $|t(X')-t(X)|$. The lines $a$ and $b$ can be exchanged. So each of the two numbers $|t(Y')-t(Y)|$ and $|t(X')-t(X)|$ is much larger than the other one, which is absurd.
+
+The density of $N$ is used here in order to know that the two numbers are not zero. For prisms over planar bodies close to a square all heights are zero, and so are all informations.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1.1cm]
+\draw[gray,dashed] (-2.4,0)--(8.6,0) node[right,black]{$t=0$};
+\draw[thick] (-1.14,-1.35)--(-0.88,1.75) node[above]{$b$};
+\draw[thick] (1.63,-1.35)--(1.4,1.75) node[above]{$a$};
+\draw[thick] (7.55,-1.35)--(7.72,1.75) node[above]{$\ell$};
+\coordinate (X) at (-1.076,-0.55);
+\coordinate (Xp) at (-0.985,0.55);
+\coordinate (R) at (7.63,0.12);
+\draw (X)--(R);
+\draw (Xp)--(R);
+\fill (X) circle (2pt) node[left=2pt]{$X$};
+\fill (Xp) circle (2pt) node[left=2pt]{$X'$};
+\fill (R) circle (2pt) node[right=3pt]{$R$};
+\fill (1.557,-0.348) circle (1.6pt);
+\fill (1.498,0.426) circle (1.6pt);
+\draw[<->] (1.95,-0.33)--(1.95,0.40) node[midway,right,fill=white,inner sep=1.5pt,xshift=2pt]{shift};
+\node[below] at (-1.15,-1.35) {\small to $Z$};
+\node[below] at (1.64,-1.35) {\small to $Z$};
+\end{tikzpicture}
+\caption{Two observers $X,X'$ on $b$ and a point $R$ of $\ell$ near $e_2$ (not to scale).}\label{fig:observers}
+\end{figure}
+
+\subsection{Comparison with the literature}\label{ss:literature}
+\emph{Polytopes.} Weil \cite{Wei71} proved that a polytope $K$ is homothetic to $\Pi^2K$ if and only if it is, up to a translation, a linear image of a cartesian product of segments and centrally symmetric polygons (as stated in \cite[Section~1]{SZ17}).
+
+\emph{Petty's conjecture and Schneider's observation.} Petty conjectured that for $d\ge3$ the affine invariant $|\Pi K|\,|K|^{1-d}$ is minimal exactly for ellipsoids. Schneider \cite{Sch87}, \cite[pp.~570--571]{Sch14} proved that it does not increase if $K$ is replaced by $\Pi K$, and that it stays the same if and only if $\Pi^2K$ is homothetic to $K$. So every minimiser is a solution, up to a translation. Proofs of Petty's conjecture are given in preprints that are not refereed: for $d=3$ in \cite{CFLXX26}, for bodies of revolution in \cite{MS26}, and for $d\ge4$ in a preprint of September 2026 (DOI 10.83295/4kne-g5h3). These results determine the minimisers. They do not describe the other solutions, for example the cube.
+
+\emph{Lutwak's problems.} Lutwak asked in \cite[Problem~12.7]{Lut93} which convex bodies are homothetic to their second projection body (we quote the problems of this survey from \cite{Iva17,Iva18}); see also \cite{Gar06}. Problem~12.9 there contains two conjectures on a related operator; the first one is that a convex body $K$ must be an ellipsoid if it is a dilate of the centroid body of the polar body of $\Pi K$. For results on them see \cite{Iva17}. Our results concern only the first problem.
+
+\emph{Solutions near ellipsoids.} Saroglou and Zvavitch \cite[Theorem~1.1]{SZ17} proved for all $d\ge3$ that the iterates $\Pi^mK$ converge to the ball in the Banach--Mazur distance if $S_K$ is absolutely continuous and if the density of the surface area measure of some linear image of $K$ is uniformly close to $1$. So a solution with this property is an ellipsoid. Ivaki \cite{Iva18} proved this for solutions with a linear image whose support function is close to $1$ in $C^2$. Without an assumption of regularity the solutions near ellipsoids are ellipsoids by \cite[Theorem~7]{Iv1} for $d=3$ and by \cite{Aba26b} for all $d\ge3$. In Section~\ref{ss:local} we give a short proof of a local result for $d=3$. Saroglou and Zvavitch also write that it is plausible that $\Pi^mK$ tends to the ball for all $K$ with an absolutely continuous surface area measure if $d\ge3$ \cite[Section~1]{SZ17}. This would imply that every solution in $\cK_+^d$ is an ellipsoid. Theorem~\ref{thm:main} confirms a part of this prediction: there are no solutions in $\cK_+^d$ near the cube.
+
+\emph{Reductions.} Before the theorem (Ab1) of Abas it was known for $d=3$ that every solution that is not a prism is strictly convex and smooth \cite[Theorem~1]{Iv1}, and for every $d$ there was a reduction to smooth solutions whose surface area measure has full support, in an unrefereed text of V\'azquez \cite{Vaz26}. Abas also determines all solutions with the symmetry $\mathrm O(k)\times\mathrm O(d-k)$ \cite[Theorem~5]{Aba26a}; for bodies of revolution see also \cite[Theorem~3]{Iv2}. The question whether all solutions in the second case of (Ab1) are ellipsoids is stated there as open \cite[Section~11]{Aba26a}.
+
+\emph{Solutions near prisms and near the cube.} If the base $C$ of a prism $L\subset\R^3$ is not a parallelogram, then every solution sufficiently close to $L$ is a prism. This was proved in \cite{N108} without an assumption of regularity, together with an analogue in $\R^d$ for direct sums of solutions, at most one of which has a segment as a direct summand; see Section~\ref{sec:compact}. The cube of dimension $d\ge3$ is excluded there, and it was named there as an open case. We have not found a statement on solutions near the cube in the literature; there is none in \cite{Aba26a}. So the new cases of Theorem~\ref{thm:main} are the cubes, which for $d=3$ means the parallelepipeds, and for $d=3$ the uniformity with respect to the prism. Our proof for the other prisms is different from the one in \cite{N108}, but it needs a density.
+
+\emph{The constant.} Saroglou \cite[Theorems~1.2 and 1.4]{Sar15} proved that $6|K|\le c\le8|K|$ for every solution $K\subset\R^3$, with $c=8|K|$ only for prisms. Since $c=|\Pi K|/|K|$, this gives $|\Pi K|/|K|^2<8$ for all other solutions, and we use this in Corollary~\ref{cor:compact}(b).
+
+\emph{Entropy and affine surface area.} The functional $S$ is, up to the normalisation, the logarithm of the affine invariant $\Omega_{K^\circ}$ of Paouris and Werner \cite{PW12}, who obtained it as a limit of $L_p$ affine surface areas and as a relative entropy of cone measures; the $L_p$ affine surface areas are due to Lutwak \cite{Lut96}. They did not consider projection bodies. The necessary conditions in Section~\ref{ss:ellipsoid} are related to the logarithmic Minkowski inequality in the plane of B\"or\"oczky, Lutwak, Yang and Zhang \cite[Theorem~1.4]{BLYZ12}. The proof of the identity \eqref{eq:identity} uses only the chain rule for entropies and the linear Blaschke--Petkantschin formula; we have not found the identity in the literature.
+
+\emph{Intersection bodies.} For the intersection body operator $I$ in dimension $d\ge3$, for which Fish, Nazarov, Ryabogin and Zvavitch had proved a local theorem \cite{FNRZ11}, Milman, Shabelman and Yehudayoff \cite{MSY25} proved that all star bodies with $I^2K=cK$ are ellipsoids. Nothing corresponds to the cube there. They write that the equation \eqref{eq:P2} is inaccessible to their method \cite[Section~9.2]{MSY25}.
+
+As far as we know, Theorems~\ref{thm:main}, \ref{thm:identity}, \ref{thm:gap} and \ref{thm:reduction}, and the results of Section~\ref{sec:functional} except those that are attributed there to others, are new.
+
+\section{Random simplices}\label{sec:simplices}
+
+\subsection{Entropy}\label{ss:entropy}
+All random variables below take values in products of unit spheres or in spaces of lines and planes. The entropy $\Ent(X)$ of a random point of a unit sphere was defined before \eqref{eq:DeltaI}. If $X$ lies for given $Y$ in a unit sphere that may depend on $Y$, then $\Ent(X\mid Y)$ is the mean of the entropies of the conditional laws. The \emph{relative entropy} of two probability measures is $D(P\|Q)=\int\log\frac{dP}{dQ}\,dP$ if $P$ is absolutely continuous with respect to $Q$, and $\infty$ otherwise. The \emph{mutual information} $I(X;Y)$ is the relative entropy of the law of $(X,Y)$ with respect to the product of the laws of $X$ and $Y$, and $I(X;Y\mid Z)$ is the mean over $Z$ of the mutual informations for given $Z$. We use the following standard facts \cite{CT06}.
+\begin{enumerate}
+\item[(E1)] $I(X;Y\mid Z)=\EE\,D(P_{X\mid Y,Z}\,\|\,P_{X\mid Z})$, where $P_{X\mid Y,Z}$ and $P_{X\mid Z}$ are the conditional laws, and $I(X;Y\mid Z)=\Ent(X\mid Z)-\Ent(X\mid Y,Z)$ if these entropies are finite.
+\item[(E2)] A measurable map does not increase $D(P\|Q)$. For the indicator of an event $A$ with $p=P(A)$ and $q=Q(A)$ this gives
+\[
+D(P\|Q)\ge p\log\frac pq+(1-p)\log\frac{1-p}{1-q}\ge p\log\frac p{e\,q},
+\]
+because $(1-p)\log(1-p)\ge-p$.
+\item[(E3)] (Pinsker's inequality) $\|P-Q\|\le(\frac12D(P\|Q))^{1/2}$, where $\|P-Q\|=\sup_A|P(A)-Q(A)|$.
+\end{enumerate}
+
+\subsection{Three formulas}
+For a Euclidean space $E$ let $\bS(E)$ be its unit sphere and $dx$ the surface measure of $\bS(E)$; if $\dim E=1$, this is the counting measure on two points. We write $|x_1\wedge\dots\wedge x_m|$ for the $m$-dimensional volume of the parallelepiped spanned by $x_1,\dots,x_m$. Let $n=\dim E$.
+\begin{enumerate}
+\item[(J)] If $A\colon E\to E'$ is a linear bijection onto a Euclidean space, then the map $x\mapsto Ax/|Ax|$ from $\bS(E)$ onto $\bS(E')$ has the Jacobian $|\det A|\,|Ax|^{-n}$.
+\item[(F)] On the set of the flags $\{(x,a)\in\bS(E)^2:x\cdot a=0\}$ the measures $dx\,d\sigma_x(a)$ and $da\,d\sigma_a(x)$ are equal, where $\sigma_x$ is the surface measure of $\bS(x^\perp)$. Indeed, both are invariant under rotations and have the same mass.
+\item[(BP)] For every Borel function $G\ge0$ on $\bS(E)^{n-1}$
+\[
+\int G\,dx_2\cdots dx_n=\frac12\int_{\bS(E)}da\int_{\bS(a^\perp)^{n-1}}G(x_2,\dots,x_n)\,|x_2\wedge\dots\wedge x_n|\,dx_2\cdots dx_n .
+\]
+This is the linear Blaschke--Petkantschin formula \cite[Theorem~7.2.1]{SW08}, written in polar coordinates.
+\end{enumerate}
+
+\subsection{The law of a vertex and of a facet}
+Let $\cM(E)$ be the set of all measures $N=f\,dx$ on $\bS(E)$ with a continuous, positive and even function $f$. For $N\in\cM(E)$, $n=\dim E\ge2$, let $\PP_N$ be the law of the random simplex $(X_1,\dots,X_n)$ with the density $|\det(x_1,\dots,x_n)|\prod_if(x_i)/Z_N$, where $Z_N=\int|\det|\,dN^n$, and let $a_i$ be its facets, as in \eqref{eq:simplex}. The law $\PP_N$ is invariant under permutations and under changes of signs. Since $|\det(x_1,\dots,x_n)|=|x_1\cdot a|\,|x_2\wedge\dots\wedge x_n|$ for the unit normal $a$ of the span of $x_2,\dots,x_n$, formula (BP) shows that the law of $(X_1,a_1,X_2,\dots,X_n)$ is
+\begin{equation}\label{eq:law}
+\frac1{2Z_N}\,|x_1\cdot a|\,|x_2\wedge\dots\wedge x_n|^2\prod_{i=1}^nf(x_i)\;dx_1\,da\,dx_2\cdots dx_n,\qquad x_2,\dots,x_n\in\bS(a^\perp).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:indep}
+\text{for given }a_1,\text{ the point }X_1\text{ is independent of }(X_2,\dots,X_n).
+\end{equation}
+
+\begin{lemma}\label{lem:laws}
+Let $N=f\,dx\in\cM(\R^d)$, $d\ge2$, and let $L$ be the convex body with $h_L(u)=\frac12\int|u\cdot x|\,dN(x)$.
+\begin{enumerate}
+\item[(a)] $S_L=g\,dx$ with $g(a)=\frac1{(d-1)!}\int_{\bS(a^\perp)^{d-1}}|x_2\wedge\dots\wedge x_d|^2\prod_{i\ge2}f(x_i)\,dx_2\cdots dx_d$, and $L\in\cK_+^d$.
+\item[(b)] $Z_N=d!\,|L|$. The pair $(X_1,a_1)$ has the density $f(x)\,|x\cdot a|\,g(a)/(2d|L|)$, the point $X_1$ has the density $f\,h_{\Pi L}/(d|L|)$, and $a_1$ has the law $\Vb_L$.
+\item[(c)] Let $K\in\cK_+^d$ and $\Pi^2K=cK$. Then $\Pi K\in\cK_+^d$ and $c=|\Pi K|/|K|$. For $N=S_K$ the laws of $X_1$ and $a_1$ are $\Vb_K$ and $\Vb_{\Pi K}$. For $N=S_{\Pi K}$ they are $\Vb_{\Pi K}$ and $\Vb_K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For a unit vector $x$ the second derivative of $y\mapsto\frac12|y\cdot x|$ is the measure $x\otimes x$ times the Lebesgue measure of the hyperplane $x^\perp$. By (F) the function $h_L$ has therefore the distributional Hessian $|y|^{-1}\int_{\bS(y^\perp)}f(x)\,x\otimes x\,dx$. This is continuous for $y\ne0$; so $h_L$ is of class $C^2$ outside the origin, and the density of $S_L$ at $a$ is the determinant of $\int_{\bS(a^\perp)}f(x)\,x\otimes x\,dx$ on $a^\perp$; see \cite[Section~2.5]{Sch14}. By the Cauchy--Binet formula it equals $g(a)$, and $g$ is continuous and positive.
+
+(b) By \eqref{eq:law} the density of $(X_1,a_1)$ is $\frac{(d-1)!}{2Z_N}f(x)\,|x\cdot a|\,g(a)$. We have $\int f(x)|x\cdot a|\,dx=2h_L(a)$ and $\int h_Lg\,da=d|L|$. So $Z_N=d!\,|L|$, and $a_1$ has the density $h_Lg/(d|L|)$. By \eqref{eq:cauchy}, $\int|x\cdot a|\,g(a)\,da=2h_{\Pi L}(x)$, and this gives the density of $X_1$.
+
+(c) For $N=S_K$ we have $L=\Pi K$, so $\Pi K\in\cK_+^d$ by (a). For convex bodies $M,M'$ the integral $\int h_{\Pi M}\,dS_{M'}=\frac12\iint|x\cdot y|\,dS_M(x)\,dS_{M'}(y)$ is symmetric in $M$ and $M'$. Hence $d|\Pi K|=\int h_{\Pi K}\,dS_{\Pi K}=\int h_{\Pi^2K}\,dS_K=c\,d|K|$. By (b) the point $X_1$ has the density $f_K\,ch_K/(d|\Pi K|)=f_Kh_K/(d|K|)$, and $a_1$ has the law $\Vb_{\Pi K}$. For $N=S_{\Pi K}$ we have $L=\Pi^2K=cK$ and $h_{\Pi L}=c^{d-1}h_{\Pi K}$. So the density of $X_1$ is proportional to $f_{\Pi K}h_{\Pi K}$, and $a_1$ has the law $\Vb_{cK}=\Vb_K$.
+\end{proof}
+
+By (c), $\Delta(S_K)=\Ent(\Vb_{\Pi K})-\Ent(\Vb_K)=-\Delta(S_{\Pi K})$ for every solution $K\in\cK_+^d$. This proves Theorem~\ref{thm:identity}(b).
+
+\subsection{Quotients}
+For linearly independent $T=(t_1,\dots,t_m)$ in $\bS(E)$, $1\le m\le n-1$, let $P_T$ be the orthogonal projection of $E$ onto $E_T=\{t_1,\dots,t_m\}^\perp$. For $N\in\cM(E)$ the measure $N_T$ on $\bS(E_T)$ is the image of $|P_Tx|\,dN(x)$ under $x\mapsto P_Tx/|P_Tx|$, as in Section~\ref{ss:results}.
+
+\begin{lemma}\label{lem:quotient}
+Let $N=f\,dx\in\cM(E)$.
+\begin{enumerate}
+\item[(a)] $N_T\in\cM(E_T)$. If $c_1\le f\le c_2$, then the density of $N_T$ is between $\kappa c_1$ and $\kappa c_2$, where $\kappa>0$ depends only on $n$ and $m$.
+\item[(b)] If $t\in\bS(E)$ and $t'\in\bS(t^\perp)$, then $(N_t)_{t'}=N_{(t,t')}$. Moreover, $N_T$ depends only on the span of $T$.
+\item[(c)] Let $m\le n-2$. Under $\PP_N$ and for given $(X_{n-m+1},\dots,X_n)=T$, the points $P_TX_i/|P_TX_i|$, $1\le i\le n-m$, have the law $\PP_{N_T}$, and $a_1,\dots,a_{n-m}$ are the facets of this simplex in $E_T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $x=\cos\theta\,u+\sin\theta\,v$ with $u\in\bS(E_T)$, $v\in\bS(E_T^\perp)$ and $0\le\theta\le\frac\pi2$. Then $dx=\cos^{n-m-1}\theta\,\sin^{m-1}\theta\,d\theta\,du\,dv$ and $|P_Tx|=\cos\theta$. So the density of $N_T$ at $u$ is
+\[
+\int_{\bS(E_T^\perp)}\int_0^{\pi/2}f(\cos\theta\,u+\sin\theta\,v)\cos^{n-m}\theta\,\sin^{m-1}\theta\,d\theta\,dv .
+\]
+
+(b) Let $P$ and $P'$ be the projections onto $t^\perp$ and onto $\{t,t'\}^\perp$. Then $P'x=P'Px$, so $P'x$ is $|Px|$ times the vector $P'(Px/|Px|)$, and the first claim follows. The second claim is clear from the definition.
+
+(c) We have $|\det(x_1,\dots,x_{n-m},t_1,\dots,t_m)|=|t_1\wedge\dots\wedge t_m|\,|\det(P_Tx_1,\dots,P_Tx_{n-m})|$, where the last determinant is that of $E_T$. This is $|t_1\wedge\dots\wedge t_m|\prod_i|P_Tx_i|$ times the determinant of the normalised vectors. For $i\le n-m$ the vector $a_i$ is orthogonal to $T$ and to $X_j$, hence to $P_TX_j$, for all $j\le n-m$, $j\ne i$.
+\end{proof}
+
+By (a) the densities of $X_1$ and $a_1$, and all conditional densities that occur below, are bounded for $N_T$ in place of $N$ by constants that do not depend on $T$, and the logarithms of $|x\cdot a|$, $|x\wedge y|$ and $|\det|$ are integrable with uniform bounds. So all entropies below are finite, and all expectations with respect to $T$ exist.
+
+\section{The entropy identity}\label{sec:identity}
+
+\begin{lemma}\label{lem:step}
+Let $n=\dim E\ge3$ and $N\in\cM(E)$. Then
+\begin{equation}\label{eq:step}
+\Delta(N)=\cI(N)+\EE\,\Delta(N_{X_n})+\EE\log|a_1\cdot X_1|-(n-1)\,\EE\log|X_1\wedge X_2| .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $P$ be the orthogonal projection onto $X_1^\perp$ and $\ell=PX_2/|PX_2|\in\bS(X_1^\perp)$. For given $X_1$ the plane $X_1\vee X_2$ is determined by $\pm\ell$. As the density of $\PP_N$ is even in $X_2$, for given $(X_1,a_1,\pm\ell)$ both signs of $\ell$ have the probability $\frac12$. So $\cI(N)=I(\ell;a_1\mid X_1)=\Ent(\ell\mid X_1)-\Ent(\ell\mid X_1,a_1)$. By \eqref{eq:indep} the law of $X_2$ for given $(X_1,a_1)$ is its law for given $a_1$. The map $X_2\mapsto\ell$ is the normalisation, as in (J), of the linear map $P\colon a_1^\perp\to X_1^\perp$. This map has the determinant $\pm a_1\cdot X_1$, and $|PX_2|=|X_1\wedge X_2|$. So (J) in dimension $n-1$ gives
+\[
+\Ent(\ell\mid X_1,a_1)=\Ent(X_2\mid a_1)+\EE\log|a_1\cdot X_1|-(n-1)\,\EE\log|X_1\wedge X_2| .
+\]
+By (F) the entropy of the flag $(X_2,a_1)$ can be computed in two ways, so $\Ent(a_1)+\Ent(X_2\mid a_1)=\Ent(X_2)+\Ent(a_1\mid X_2)$. Therefore
+\[
+\Ent(a_1)-\Ent(X_2)=\cI(N)+\Ent(a_1\mid X_2)-\Ent(\ell\mid X_1)+\EE\log|a_1\cdot X_1|-(n-1)\,\EE\log|X_1\wedge X_2| .
+\]
+Now we use that $\PP_N$ is invariant under permutations. We have $\Ent(X_2)=\Ent(X_1)$ and $\Ent(a_1\mid X_2)=\Ent(a_1\mid X_n)$, and $\Ent(\ell\mid X_1)$ is the conditional entropy, for given $X_n$, of the normalised projection of $X_1$ to $X_n^\perp$. So by Lemma~\ref{lem:quotient}(c) with $m=1$ we have $\Ent(a_1\mid X_2)-\Ent(\ell\mid X_1)=\EE\,\Delta(N_{X_n})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:identity}\textup{(a)}]
+We show by induction on $n=\dim E\ge2$ that \eqref{eq:identity} holds for all $N\in\cM(E)$, with $n$ in place of $d$; for $n=2$ the sum is empty. If $n=2$, then up to signs $a_1$ and $a_2$ are the points $X_2$ and $X_1$, turned by a right angle. So $\Delta(N)=0$ and $|\det(a_1,a_2)|=|\det(X_1,X_2)|$. Let $n\ge3$, and suppose that the formula holds in dimension $n-1$. We apply it to $N_{X_n}$. Let $X_i'$ be the normalised projection of $X_i$ to $X_n^\perp$, $i<n$. By Lemma~\ref{lem:quotient}
+\[
+\EE\,\Delta(N_{X_n})=\sum_{m=1}^{n-3}\EE\,\cI(N_{T_m})+\EE\log|\det(a_1,\dots,a_{n-1})|-\EE\log|\det(X_1',\dots,X_{n-1}')| ,
+\]
+with determinants in $X_n^\perp$. Moreover,
+\[
+|\det(X_1,\dots,X_n)|=|\det(X_1',\dots,X_{n-1}')|\prod_{i<n}|X_i\wedge X_n|,\qquad
+|\det(a_1,\dots,a_n)|=|a_n\cdot X_n|\,|\det(a_1,\dots,a_{n-1})| ,
+\]
+since $a_1,\dots,a_{n-1}$ are orthogonal to $X_n$. We insert this in \eqref{eq:step}. By symmetry $\EE\log|a_n\cdot X_n|=\EE\log|a_1\cdot X_1|$ and $\EE\log|X_i\wedge X_n|=\EE\log|X_1\wedge X_2|$. So these terms cancel, and \eqref{eq:identity} follows in dimension $n$.
+\end{proof}
+
+\subsection{The loss}\label{ss:loss}
+For linearly independent unit vectors $x_1,\dots,x_d$ in $\R^d$ with the facets $a_1,\dots,a_d$ let
+\begin{equation}\label{eq:Lambda}
+\Lambda(x_1,\dots,x_d)=\log\frac{|\det(x_1,\dots,x_d)|}{|\det(a_1,\dots,a_d)|}=\sum_{i=1}^d\log\Bigl|\bigwedge_{j\ne i}x_j\Bigr|-(d-2)\log|\det(x_1,\dots,x_d)| .
+\end{equation}
+The second equality holds because the vectors $a_i/(a_i\cdot x_i)$ are the dual basis of $(x_i)$ and $|a_i\cdot x_i|\,|\bigwedge_{j\ne i}x_j|=|\det(x_1,\dots,x_d)|$. By Theorem~\ref{thm:identity}(a)
+\begin{equation}\label{eq:gainloss}
+\Delta(N)=\sum_{m=0}^{d-3}\EE\,\cI(N_{T_m})-\EE\,\Lambda(X_1,\dots,X_d).
+\end{equation}
+As $|\det(x_1,\dots,x_d)|\le|\bigwedge_{j\ne i}x_j|\le1$ for all $i$, we have
+\begin{equation}\label{eq:Lambdabound}
+-2\log\frac1{|\det(x_1,\dots,x_d)|}\le\Lambda(x_1,\dots,x_d)\le(d-2)\log\frac1{|\det(x_1,\dots,x_d)|}.
+\end{equation}
+
+\begin{remark}\label{rem:centring}
+Condition \eqref{eq:centred} cannot be omitted in Theorem~\ref{thm:gap}. Let $d=3$, let $h>0$ be small, and let $b_1,b_2,b_3$ be unit vectors close to $e_1,e_2,e_3$ with $b_i\cdot b_k=-h$ for $i\ne k$. By \eqref{eq:Lambda} and Gram determinants, $\Lambda(b_1,b_2,b_3)=\frac12\bigl(3\log(1-h^2)-\log(1-3h^2-2h^3)\bigr)=h^3+O(h^4)$, which is positive. If $N\in\cM(\R^3)$ is close to the uniform measure on small caps around the points $\pm b_i$, then $\cI(N)$ is small, and $\Delta(N)$ is close to $-\Lambda(b_1,b_2,b_3)<0$ by \eqref{eq:gainloss}. ($\cI$ does not change if the points $X_i$ are replaced by $AX_i/|AX_i|$, $A\in\GL(3)$; so it is enough to consider the axes $e_i$ and the caps $|\xi_k|\le\eps$, for which $\Delta(N)$ and $\EE\,\Lambda$ tend to $0$ as $\eps\to0$.) This remark is not used below.
+\end{remark}
+
+\section{Two observers}\label{sec:observers}
+In this section $d=3$. We use the language of the projective plane: a unit vector $x\in\bS^2$ stands for the \emph{point} $\pm x$, and a unit vector $a$ for the \emph{line} $\bS^2\cap a^\perp$, a great circle. We also write $a$ for the line itself. For $x\ne\pm y$ the line through $x$ and $y$ is $x\vee y$; so $a_1$ is the line $X_2\vee X_3$. For a measure $\pi$ on a line $a$ and a point $x\notin a$ let $x\vee\pi$ be the image of $\pi$ under the map $y\mapsto x\vee y$. This is a measure on the set of all lines through $x$; it is the picture of $\pi$ that an observer sees from $x$.
+
+Let $N=f\,dx\in\cM(\R^3)$ and let $(X_1,X_2,X_3)$ have the law $\PP_N$. For a line $a$ let $\beta_a$ be the law of $(X_2,X_3)$ for given $a_1=a$. By \eqref{eq:law} it has a density proportional to $|y\times y'|^2f(y)f(y')$ with respect to the length measures of $a$. Let $\pi_a$ be the law of $X_2$ for given $a_1=a$, that is, the first marginal of the symmetric measure $\beta_a$, and let $\kappa_x$ be the law of $X_1\vee X_2$ for given $X_1=x$. By \eqref{eq:indep} and (E1)
+\begin{equation}\label{eq:infoD}
+\cI(N)=\EE\,D\bigl(X_1\vee\pi_{a_1}\,\big\|\,\kappa_{X_1}\bigr).
+\end{equation}
+In polar coordinates around the point $z$ one sees from $|\det(x,y,z)|\,dx\,dy$ the following.
+\begin{equation}\label{eq:polar}
+\begin{minipage}{0.86\textwidth}
+For given $X_3=z$, $a=X_2\vee z$ and $b=X_1\vee z$ the points $X_1\in b$ and $X_2\in a$ are independent. Their densities with respect to length are proportional to $f(x)|x\times z|^2$ and to $f(y)|y\times z|^2$.
+\end{minipage}
+\end{equation}
+
+\subsection{Geometry}
+Fix $m\in[1,2]$ and $\gamma\in(0,\frac1{40}]$. For $0<\eps<\frac13$ let
+\begin{align*}
+U_\eps&=\{x\in\bS^2:\ |x_2|\le m|x_1|,\ |x_3|\le\eps|x_1|\},\\
+V_\eps&=\{x\in\bS^2:\ |x_1|\le\gamma|x_2|,\ |x_3|\le\eps|x_2|\},\\
+W_\eps&=\{x\in\bS^2:\ |x_1|\le\eps|x_3|,\ |x_2|\le\eps|x_3|\}.
+\end{align*}
+These sets are disjoint. The set $W_\eps$ is a neighbourhood of $\pm e_3$, the set $V_\eps$ is a neighbourhood of $\pm e_2$, and $U_\eps$ is a thin neighbourhood of an arc around $e_1$ and of the opposite arc. For $A\subset\bS^2$ let $[A]_\eps$ be the set of all lines that meet both $A$ and $W_\eps$. For $x_1\ne0$ let $s(x)=x_2/x_1$ and $t(x)=x_3/x_1$; in these coordinates lines are straight lines. We call $t(x)$ the \emph{height} of $x$.
+
+\begin{lemma}\label{lem:geometry}
+There is an absolute constant $\eps_0>0$ such that the following holds for $0<\eps\le\eps_0$.
+\begin{enumerate}
+\item[(a)] Every line in $[U_\eps]_\eps$ has an equation $x_2=\alpha x_1+\kappa x_3$ with $|\alpha|\le m+4\eps^2$ and $|\kappa|\le4\eps$. Every line in $[V_\eps]_\eps$ has an equation $x_1=\alpha x_2+\kappa x_3$ with $|\alpha|\le\gamma+2\eps^2$ and $|\kappa|\le2\eps$.
+\item[(b)] If $x\in U_\eps$ and $z\in W_\eps$, then the line $x\vee z$ does not meet $V_\eps$.
+\item[(c)] If $x=(1,s,t)$, $y=(y_1,1,y_3)$ and $z=(z_1,z_2,1)$ are multiples of points of $U_\eps$, $V_\eps$ and $W_\eps$, then $0.9\le\det(x,y,z)\le1.1$.
+\item[(d)] Let $a,b\in[U_\eps]_\eps$, let $x,x'\in b\cap U_\eps$ be two points that are not on $a$, and let $r\in V_\eps$. For $\tilde x\in\{x,x'\}$ let $t^*(r,\tilde x)$ be the height of the common point of the lines $r\vee\tilde x$ and $a$. These heights are finite, $t^*(r,x')-t^*(r,x)$ has the same sign as $t(x')-t(x)$, and $|t^*(r,x')-t^*(r,x)|\ge\frac12|t(x')-t(x)|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let the line pass through $(1,s,t)$ and $(z_1,z_2,1)$ with $|s|\le m$ and $|t|,|z_1|,|z_2|\le\eps$. The equations $s=\alpha+\kappa t$ and $z_2=\alpha z_1+\kappa$ give $\kappa(1-tz_1)=z_2-sz_1$, so $|\kappa|\le3\eps/(1-\eps^2)\le4\eps$ and $|\alpha|=|s-\kappa t|\le m+4\eps^2$. The second case is similar, with $|y_1|\le\gamma$ in place of $|s|\le m$.
+
+(b) Suppose that the point $\lambda(1,s,t)+\mu(z_1,z_2,1)$ belongs to $V_\eps$ up to a factor. Then $|\lambda t+\mu|\le\eps|\lambda s+\mu z_2|$, so $|\mu|\le\eps|\lambda|+\eps(2|\lambda|+\eps|\mu|)$ and $|\mu|\le4\eps|\lambda|$. Hence $\lambda\ne0$, the modulus of the first coordinate is at least $(1-4\eps^2)|\lambda|$, and that of the second one is at most $(2+4\eps^2)|\lambda|$. This contradicts $|x_1|\le\gamma|x_2|$, because $2\gamma\le\frac1{20}$.
+
+(c) We have $\det(x,y,z)=1-sy_1+O(\eps)$ and $|sy_1|\le2\gamma\le\frac1{20}$.
+
+(d) Let $r=(r_1,1,r_3)$, up to a factor, and let $a$ be the line $s=\alpha+\kappa t$. In the coordinates $(s,t)$ the line through $r$ and $(s,t)$ has the slope $\sigma=\frac{r_3-tr_1}{1-sr_1}$. Here $|sr_1|\le\frac1{20}$, so $|\sigma|\le2\eps$. The common point with $a$ has the height
+\begin{equation}\label{eq:height}
+t^*=\frac{t+\sigma(\alpha-s)}{1-\sigma\kappa} .
+\end{equation}
+Let $(s,t)$ move on the segment from $x$ to $x'$. It is contained in $b$, and $|s|\le m$, $|t|\le\eps$ on it. By (a) we have $|ds/dt|\le4\eps$ on $b$. So $\frac{d\sigma}{dt}=-\frac{r_1}{1-sr_1}+O(\eps^2)$ and
+\[
+\frac{dt^*}{dt}=1-\frac{r_1(\alpha-s)}{1-sr_1}+O(\eps),\qquad\Bigl|\frac{r_1(\alpha-s)}{1-sr_1}\Bigr|\le\frac1{40}\cdot\frac{20}{19}\,(4+4\eps^2)\le0.11 .
+\]
+Hence $dt^*/dt\ge\frac12$ if $\eps$ is small.
+\end{proof}
+
+\begin{lemma}\label{lem:shift}
+Let $q$ be a probability measure on $\R$, let $R$ be a random variable, and let $\tau_1,\tau_2$ be measurable functions with $\tau_2(R)-\tau_1(R)\ge\delta>0$ always. If the law of $\tau_i(R)$ has distance at most $\eta$ from $q$ for $i=1,2$, then $q((u-\delta,u])\le2\eta$ for all $u\in\R$.
+\end{lemma}
+
+\begin{proof}
+$q((-\infty,u])\le\PP(\tau_2(R)\le u)+\eta\le\PP(\tau_1(R)\le u-\delta)+\eta\le q((-\infty,u-\delta])+2\eta$.
+\end{proof}
+
+\subsection{The gain}
+We now consider measures $N_j\in\cM(\R^3)$ and numbers $\eps_j\to0$, and we write $\PP_j=\PP_{N_j}$, $U_j=U_{\eps_j}$, $V_j=V_{\eps_j}$, $W_j=W_{\eps_j}$, $[U_j]=[U_{\eps_j}]_{\eps_j}$ and $[V_j]=[V_{\eps_j}]_{\eps_j}$. The numbers $m$ and $\gamma$ are fixed.
+
+\begin{proposition}\label{prop:observers}
+Let $\tau_j=\PP_j(X_1\in U_j,\,X_2\in U_j,\,X_3\in W_j)$, and suppose that
+\begin{enumerate}
+\item[(A1)] there is $c_1>0$ such that $\PP_j(X_2\in V_j,\,X_3\in W_j\mid X_1=x)\ge c_1$ for all $x\in U_j$ and all $j$;
+\item[(A2)] $\displaystyle\sup_{x\in U_j}\PP_j\bigl(a_1\in[V_j],\ (X_2,X_3)\notin(V_j\times W_j)\cup(W_j\times V_j)\bigm| X_1=x\bigr)\to0$;
+\item[(A3)] $\PP_j\bigl(X_1\in U_j,\ a_1\in[U_j],\ (X_2,X_3)\notin(U_j\times W_j)\cup(W_j\times U_j)\cup(W_j\times W_j)\bigr)=o(\tau_j)$.
+\end{enumerate}
+Then $\liminf_{j\to\infty}\cI(N_j)/\tau_j>0$.
+\end{proposition}
+
+So the information is at least comparable to the probability of a triangle with two vertices in the thin set $U_j$. Note that $\tau_j$ may tend to $0$. Condition (A2) says that the lines through $V_j$ and $W_j$ that occur as sides have their two vertices in these sets, and (A3) says something similar for $U_j$ and $W_j$.
+
+\begin{proof}
+Suppose that $\cI(N_j)=o(\tau_j)$ for a subsequence. We restrict ourselves to this subsequence and omit the index $j$. The words \emph{with high probability} mean: with probability $1-o(1)$. By $\eta$ we denote numbers that tend to $0$; they may change from line to line.
+
+\emph{The random points.} Let $(X,Y,Z)$ have the law of $(X_1,X_2,X_3)$ under the condition that $X_1\in U$, $X_2\in U$ and $X_3\in W$. Put $a=Y\vee Z$ and $b=X\vee Z$. By \eqref{eq:polar}, for given $(Z,a,b)$ the points $X$ and $Y$ are independent, with densities proportional to $f(x)|x\times Z|^2$ on $b\cap U$ and to $f(y)|y\times Z|^2$ on $a\cap U$. For given $(Z,a,b)$ let $X'$ and $Y'$ be further copies of $X$ and $Y$, such that $X,X',Y,Y'$ are independent. Then $(X,Y,Z)$, $(X',Y,Z)$ and $(X,Y',Z)$ have the same law, and the law of $(X,X',Y,Y',Z)$ does not change if $(X,X')$ and $(Y,Y')$ are exchanged. Put
+\[
+D_b=t(X')-t(X),\qquad D_a=t(Y')-t(Y).
+\]
+By Lemma~\ref{lem:geometry}(a) a point $x$ of $a$ or $b$ with $x_1\ne0$ is determined by its height, so $D_a\ne0$ and $D_b\ne0$ almost surely, because the points have densities. We will show that
+\begin{equation}\label{eq:DaDb}
+\PP\bigl(|D_a|\le4|D_b|\bigr)\to0 .
+\end{equation}
+By symmetry it follows that $\PP(|D_b|\le4|D_a|)\to0$. But at least one of the inequalities $|D_a|\le4|D_b|$ and $|D_b|\le4|D_a|$ always holds. This is a contradiction, which proves the proposition.
+
+\emph{Step 1: a common line of reference.} For $x\in U$ let $\cB_x$ be the law of $a_1$ under the conditions $X_1=x$, $X_2\in V$ and $X_3\in W$. By (A1), $\cB_x$ is at most $c_1^{-1}$ times the law of $a_1$ for given $X_1=x$. Let $\ell$ be a random line that has the law $\cB_X$ for given $(X,X',Y,Y',Z)$. Put $e(x,a)=D(x\vee\pi_a\,\|\,\kappa_x)$. The law of $(X,a)$ is at most $\tau^{-1}$ times the law of $(X_1,a_1)$, and the law of $(X,\ell)$ is at most $(c_1\tau)^{-1}$ times the law of $(X_1,a_1)$. So \eqref{eq:infoD} gives $\EE\,e(X,a)+\EE\,e(X,\ell)\le(1+c_1^{-1})\,\cI(N)/\tau\to0$. By Pinsker's and Chebyshev's inequalities, with high probability
+\begin{equation}\label{eq:sameX}
+\|X\vee\pi_a-X\vee\pi_\ell\|\le\eta .
+\end{equation}
+The same is true for $X'$ in place of $X$, \emph{with the same line} $\ell$:
+\begin{equation}\label{eq:sameXp}
+\|X'\vee\pi_a-X'\vee\pi_\ell\|\le\eta
+\end{equation}
+with high probability. For the proof let $\ell'$ be a random line that has the law $\cB_{X'}$ for given $(X,X',Y,Y',Z)$. Since $(X',Y,Z)$ has the law of $(X,Y,Z)$, the inequality \eqref{eq:sameXp} holds with high probability for $\ell'$ in place of $\ell$. The law $\cB_x$ is the image, under $(y,z)\mapsto y\vee z$, of a measure on $V\times W$ with a density proportional to $|\det(x,y,z)|f(y)f(z)$. So by Lemma~\ref{lem:geometry}(c) the density of $\cB_x$ with respect to $\cB_{x'}$ is at most $(1.1/0.9)^2<2$ for all $x,x'\in U$. Hence every event for $(X,X',Y,Y',Z,\ell)$ has at most twice the probability of the same event for $(X,X',Y,Y',Z,\ell')$.
+
+\emph{Step 2: masses.} We claim that with high probability
+\begin{equation}\label{eq:masses}
+\tfrac12-\eta\le\pi_\ell(V)\le\tfrac12+\eta,\qquad\tfrac12-\eta\le\pi_\ell(W)\le\tfrac12+\eta,\qquad
+\beta_a\bigl((U\times W)\cup(W\times U)\cup(W\times W)\bigr)\ge1-\eta .
+\end{equation}
+By \eqref{eq:indep}, $\beta_{a_1}$ is also the law of $(X_2,X_3)$ for given $(X_1,a_1)$. The law $\cB_x$, $x\in U$, is concentrated on $[V]$ and is at most $c_1^{-1}$ times the law of $a_1$ for given $X_1=x$. So by (A2) the mean of $1-\beta_\ell((V\times W)\cup(W\times V))$ tends to $0$. As $\beta_\ell$ is symmetric and $V\cap W=\emptyset$, this gives the first two statements. The law of $(X,a)$ has the density $\tau^{-1}\one_U(x)\,\beta_a(U\times W)$ with respect to the law of $(X_1,a_1)$, and $\beta_a(U\times W)=0$ if $a\notin[U]$. So the mean of $1-\beta_a((U\times W)\cup(W\times U)\cup(W\times W))$ is at most $\tau^{-1}$ times the probability in (A3), and it tends to $0$.
+
+For $x\in U$ let $\cH_x$ be the set of all lines through $x$ that meet $V$. By Lemma~\ref{lem:geometry}(b) no line in $\cH_x$ meets $W$. Therefore \eqref{eq:masses} shows that, up to a set of $\pi_\ell$-measure $\eta$, the points $y\in\ell$ with $X\vee y\in\cH_X$ are the points of $\ell\cap V$, and
+\[
+(X\vee\pi_\ell)(\cH_X)=\tfrac12+O(\eta),\qquad\text{hence}\qquad(X\vee\pi_a)(\cH_X)=\tfrac12+O(\eta)
+\]
+by \eqref{eq:sameX}. On the other hand, by \eqref{eq:masses} we have $\pi_a(U\cup W)\ge1-\eta$ and $\pi_a(U)\le\beta_a(U\times W)+\eta\le\frac12+\eta$, and the points of $a\cap W$ do not contribute to $(X\vee\pi_a)(\cH_X)$. So
+\begin{equation}\label{eq:half}
+\pi_a(U)=\tfrac12+O(\eta),\qquad\beta_a(U\times W)\ge\tfrac12-O(\eta),
+\end{equation}
+and up to a set of $\pi_a$-measure $O(\eta)$ the points $y\in a$ with $X\vee y\in\cH_X$ are the points of $a\cap U$. Now we restrict the two measures in \eqref{eq:sameX} to $\cH_X$ and normalise them. This gives, with a new $\eta$,
+\begin{equation}\label{eq:sameparts}
+\|X\vee\pi_a(\,\cdot\mid U)-X\vee\pi_\ell(\,\cdot\mid V)\|\le\eta ,
+\end{equation}
+and in the same way \eqref{eq:sameXp} gives this inequality with $X'$ in place of $X$. All this holds with high probability.
+
+\emph{Step 3: the shift.} Let $q$ be the law of the height of a random point of $a$ with the law $\pi_a(\,\cdot\mid U)$, and let $R$ be a random point of $\ell$ with the law $\pi_\ell(\,\cdot\mid V)$. Almost surely $X\notin a$ and $X'\notin a$. The map that sends a line through $X$ to its common point with $a$ is injective. We apply this map to \eqref{eq:sameparts} and then take heights: with high probability $q$ has distance at most $\eta$ from the law of $t^*(R,X)$, and also from the law of $t^*(R,X')$, where $t^*$ is defined in Lemma~\ref{lem:geometry}(d). By this lemma, $|t^*(R,X')-t^*(R,X)|\ge\frac12|D_b|$, and the sign of the difference is that of $D_b$, for all values of $R$. So Lemma~\ref{lem:shift} with $\delta=\frac12|D_b|$ shows that $q$ gives mass at most $2\eta$ to every interval $(u-\frac12|D_b|,u]$, and hence mass at most $34\eta$ to every interval of length $8|D_b|$.
+
+It remains to compare $q$ with the law of $t(Y)$. For given $(Z,a,b,X,X')$ the point $Y$ has a density proportional to $f(y)|y\times Z|^2$ on $a\cap U$, whereas $\pi_a(\,\cdot\mid U)$ has a density proportional to $f(y)\int_af(y')|y\times y'|^2\,dy'$ on $a\cap U$. We have $|y\times y'|^2=1-(y\cdot y')^2=1-O(\eps^2)$ for $y\in U$ and $y'\in W$, and by \eqref{eq:masses} and \eqref{eq:half} the pairs in $U\times(a\setminus W)$ carry at most the part $O(\eta)$ of the mass of $\beta_a$ on $U\times\bS^2$. So both laws have distance at most $O(\eps^2+\eta)$ from the law on $a\cap U$ with a density proportional to $f$. Consequently, with a new $\eta$, the law of $t(Y)$ for given $(Z,a,b,X,X')$ has distance at most $\eta$ from $q$. The same is true for $Y'$, which is independent of $Y$ for given $(Z,a,b,X,X')$. Hence with high probability
+\[
+\PP\bigl(|t(Y')-t(Y)|\le4|D_b|\ \bigm|\ Z,a,b,X,X',Y\bigr)\le\sup_uq([u-4|D_b|,u+4|D_b|])+\eta\le35\eta .
+\]
+This proves \eqref{eq:DaDb} and the proposition.
+\end{proof}
+
+\begin{remark}\label{rem:density}
+Only the differences of heights between points of one line enter in the proof, and no scale of the heights. This is important, because we have no information on the distribution of the heights within the set $U_j$: they may be of very different orders of magnitude. The density of $N_j$ is used in order to know that $D_a\ne0$ and $D_b\ne0$. For the surface area measure of a prism with the axis $e_3$ all heights are zero, the information is zero, and the conclusion is false.
+\end{remark}
+
+\section{Solutions near a prism whose base is not a parallelogram}\label{sec:prism}
+We use that $K_j\to K$ in the Hausdorff metric, where $K$ is a convex body, implies $\Pi K_j\to\Pi K$ and $S_{K_j}\to S_K$ weakly.
+
+\begin{proposition}\label{prop:prism}
+Let $C=-C\subset\R^2$ be a convex body that is not a parallelogram. There is no sequence of solutions $K_j\in\cK_+^3$ that converges to $C\times[-1,1]$.
+\end{proposition}
+
+\begin{proof}
+Let $K_j$ be such a sequence, and let $G=\bS^2\cap e_3^\perp$ be the equator. We have $S_{C\times[-1,1]}=\nu+|C|(\delta_{e_3}+\delta_{-e_3})$, where $\nu$ is twice the length measure of $C$, a measure on $G$. As $C$ is not a parallelogram, the support of $\nu$ contains three vectors that are pairwise not proportional. Linear maps preserve the set of solutions and the class $\cK_+^3$. So by a linear map of the plane of $C$ we may assume that $e_1$, $e_2$ and $(e_1+e_2)/\sqrt2$ belong to $\supp\nu$. Put $N_j=S_{K_j}$ and $N_\infty=S_{C\times[-1,1]}$.
+
+\emph{The information tends to $0$.} The function $F=|\det|\,|\Lambda|$, with $F=0$ where $\det=0$, is continuous on $(\bS^2)^3$ by \eqref{eq:Lambdabound}. It vanishes almost everywhere with respect to $N_\infty^3$: if $\det\ne0$, then up to the order the three points are $\pm e_3$ and two points $\omega,\omega'\in G$, and \eqref{eq:Lambda} gives $\Lambda=\log|\omega\times\omega'|-\log|\omega\times\omega'|=0$. Since $N_j^3\to N_\infty^3$ weakly and $Z_{N_j}\to Z_{N_\infty}>0$, we get $\EE\,|\Lambda|\to0$ under $\PP_{N_j}$. The same holds for the measures $S_{\Pi K_j}$, because $\Pi(C\times[-1,1])$ is again of the form $C'\times[-c',c']$. So by Theorem~\ref{thm:identity}(b) and \eqref{eq:gainloss}
+\[
+\cI(S_{K_j})+\cI(S_{\Pi K_j})=\EE\,\Lambda_{(K_j)}+\EE\,\Lambda_{(\Pi K_j)}\to0,
+\]
+where the index shows to which measure the simplex belongs. Both informations are non-negative. Hence $\cI(N_j)\to0$.
+
+\emph{The hypotheses of Proposition~\ref{prop:observers}.} Choose $m\in(1,2)$ and $\gamma\in(0,\frac1{40}]$ such that $\nu$ does not charge the points of $G$ with $|x_2|=m|x_1|$ or $|x_1|=\gamma|x_2|$. We take numbers $\eps_j\to0$ that tend to $0$ so slowly that the statements below hold. Let $G_j$ be the $\frac{\eps_j}{10}$-neighbourhood of $G$ in $\bS^2$, and let $M_j$ be the set of all $y\in G_j$ with $m|y_1|<|y_2|\le(m+C_0\eps_j)|y_1|$ or $\gamma|y_2|<|y_1|\le(\gamma+C_0\eps_j)|y_2|$, where $C_0$ is a large absolute constant. If $\eps_j\to0$ slowly, then the mass that $N_j$ gives to $M_j$ and to the complement of the union of $G_j$ and the $\frac{\eps_j}{10}$-neighbourhood of $\{e_3,-e_3\}$ tends to $0$, by the choice of $m$ and $\gamma$. This neighbourhood of $\pm e_3$ is contained in $W_j$. A point $y\in G_j$ with $|y_2|\le m|y_1|$ is in $U_j$, and a point $y\in G_j$ with $|y_1|\le\gamma|y_2|$ is in $V_j$. So Lemma~\ref{lem:geometry}(a) shows:
+\begin{equation}\label{eq:onG}
+\text{if }y\in G_j\setminus M_j\text{ lies on a line of }[U_j]\text{, then }y\in U_j;\quad\text{if it lies on a line of }[V_j]\text{, then }y\in V_j .
+\end{equation}
+Since $e_1$, $e_2$ and $(e_1+e_2)/\sqrt2$ belong to $\supp\nu$, and $m>1$, the limits inferior of $N_j(V_j)$, of $N_j(W_j)$ and of $\tau_j$ are positive, the latter because
+\[
+\liminf_{j\to\infty}\tau_j\ge\frac{2|C|}{Z_{N_\infty}}\iint\one\{|x_2|<m|x_1|,\ |y_2|<m|y_1|\}\,|x\times y|\,d\nu(x)\,d\nu(y)>0 .
+\]
+By Lemma~\ref{lem:geometry}(c), $|\det(x,y,z)|\ge c>0$ for $x\in U_j$, $y\in V_j$ and $z\in W_j$. So (A1) holds, and for given $X_1=x\in U_j$ the density of $(X_2,X_3)$ with respect to $N_j^2$ is at most a constant times $|\det(x,\,\cdot\,,\,\cdot\,)|$. Hence, uniformly in $x\in U_j$ and with conditional probability $1-o(1)$, the points $X_2$ and $X_3$ lie in $G_j\setminus M_j$ or in $W_j$. If both are in $G_j$, or both in $W_j$, then $|\det(x,X_2,X_3)|=O(\eps_j)$, and this event has a conditional probability $O(\eps_j)$. So with conditional probability $1-o(1)$ one of them is in $W_j$ and the other one in $G_j\setminus M_j$. By \eqref{eq:onG} this implies (A2) and (A3). So $\liminf\cI(N_j)>0$ by Proposition~\ref{prop:observers}, a contradiction.
+\end{proof}
+
+\section{Measures close to a cube: the loss}\label{sec:loss}
+In this section and in the next one $N_j$ and $w_i$ are as in Theorem~\ref{thm:gap}; condition \eqref{eq:centred} is not needed in this section. By $C$ and $c$ we denote positive constants that depend only on $d$, on the numbers $w_i$ and on $r_*$; a further dependence is indicated by an index. We always assume that $j$ is large. We write $\PP_j=\PP_{N_j}$. Let $r_0=r_0(d)\in(0,\frac14)$ be a small fixed number. For $0<r\le r_0$ let
+\[
+B_i^r=\bigl\{x\in\bS^{d-1}:\ \min\{|x-e_i|,|x+e_i|\}\le r\bigr\},\qquad F^r=\bS^{d-1}\setminus\bigcup_iB_i^r .
+\]
+Then $N_j(F^r)\le\cA_j/r$.
+
+We have
+\[
+\int|\det(x,x_2,\dots,x_d)|\,dN_j(x_2)\cdots dN_j(x_d)\ \longrightarrow\ (d-1)!\,2^{d-1}\sum_{i=1}^d|x_i|\prod_{l\ne i}w_l\ \ge\ c
+\]
+uniformly in $x\in\bS^{d-1}$. Therefore, under $\PP_j$,
+\begin{equation}\label{eq:densities}
+\begin{minipage}{0.86\textwidth}
+the law of $X_1$ is between $cN_j$ and $CN_j$, and for given $X_1=x$ the density of $(X_2,\dots,X_d)$ with respect to $N_j^{d-1}$ is between $c\,|\det(x,\,\cdot\,)|$ and $C\,|\det(x,\,\cdot\,)|$.
+\end{minipage}
+\end{equation}
+Let $\Lambda^+=\max(\Lambda,0)$ and $\zeta=|\det|\,\Lambda^+$. By \eqref{eq:Lambdabound}, $\zeta\le(d-2)|\det|\log\frac1{|\det|}\le C|\det|^{3/4}$. So $\zeta$ is continuous on $(\bS^{d-1})^d$ if we put $\zeta=0$ where $\det=0$. It is invariant under permutations and changes of signs, and $\EE\,\Lambda^+=Z_{N_j}^{-1}\int\zeta\,dN_j^d$.
+
+\subsection{Missing labels}
+Fix $r\in(0,r_0]$. A point of $B_i^r$ has the \emph{label} $i$, and a point of $F^r$ has no label; we call it \emph{far}. For $(x_1,\dots,x_d)$ let $k$ be the number of indices in $\{1,\dots,d\}$ that are not the label of one of the points $x_1,\dots,x_d$.
+
+\begin{lemma}\label{lem:labels}
+$\int\one_{\{k\ge2\}}|\det|^{3/4}\,dN_j^d\le C_r\cA_j^{3/2}$ and $\int\one_{\{k\ge2\}}|\det|\,dN_j^d\le C_r\cA_j^2$.
+\end{lemma}
+
+\begin{proof}
+For every label that occurs choose the point $x$ with this label and the smallest $\rho(x)$. There remain $k$ points $y_1,\dots,y_k$. If $y_m$ is not far, we add to it or subtract from it the chosen point with the same label. This does not change $|\det|$, and with the right sign the new vector has length at most $2\rho(y_m)$. A far point $y_m$ has length $1\le\rho(y_m)/r$. So Hadamard's inequality gives $|\det|\le\prod_{m\le k}\frac2r\rho(y_m)$. Now integrate, and use $\int\rho^\sigma\,dN_j\le C\cA_j^\sigma$ for $0<\sigma\le1$ and $\cA_j\le C$.
+\end{proof}
+
+\subsection{Deviations that are not parallel to coordinate planes}
+Let $\cC=\bigcup_{i<k}\bS^{d-1}\cap\lspan(e_i,e_k)$ be the union of the coordinate circles, and for $h>0$ let
+\[
+\cF_h=\{y\in\bS^{d-1}:\dist(y,\cC)\ge h\}.
+\]
+For $i\ne p$ and $0<r\le r_0$ let $\cG^r_{ip}$ be the set of all pairs of different points $x,y\in B_i^{r_0}$ with the following property: if the signs of $x$ and $y$ are chosen such that both are near $e_i$, then the unit vector $\omega=(x-y)/|x-y|$ satisfies
+\begin{equation}\label{eq:Gip}
+|\omega_p|\ge r\qquad\text{and}\qquad\max_{k\ne i,p}|\omega_k|\ge\sqrt r .
+\end{equation}
+In integrals over $\cG_{ip}^r$ we always use these signs. Let $\mathfrak g_j(r)=\sum_{i\ne p}\iint_{\cG^r_{ip}}|x-y|\,dN_j(x)\,dN_j(y)$. This number does not increase if $r$ increases. So $N_j(\cF_h)$ measures the points, and $\mathfrak g_j(r)$ measures the pairs of points near one axis, whose deviation is not parallel to a coordinate plane.
+
+\begin{lemma}\label{lem:loss}
+For every $r\in(0,r_0]$ there is $h(r)>0$ such that for all large $j$
+\begin{equation}\label{eq:loss}
+\EE\,\Lambda^+\le C\sqrt r\,\cA_j+C\,N_j(\cF_{h(r)})+C\,\mathfrak g_j(r)+C_r\,\cA_j^{3/2}.
+\end{equation}
+In particular, $\EE\,\Lambda^+\le C\cA_j$.
+\end{lemma}
+
+\begin{proof}
+We estimate $\int\zeta\,dN_j^d$ and use labels with respect to $r$. The part with $k\ge2$ is at most $C_r\cA_j^{3/2}$ by Lemma~\ref{lem:labels}.
+
+\emph{The case $k=0$.} Then the points have different labels. After a permutation and changes of signs $x_i$ is near $e_i$, and $x_i\cdot x_l=O(|x_i-e_i|+|x_l-e_l|)$ for $i\ne l$. The volumes in \eqref{eq:Lambda} are square roots of Gram determinants $\det(I+H)$, where $H$ is symmetric with zeros on the diagonal; so $\log\det(I+H)=O(|H|^2)$. Hence $\zeta\le C\sum_i\rho(x_i)^2\le Cr\sum_i\rho(x_i)$, and the contribution is at most $Cr\cA_j$.
+
+\emph{The case $k=1$ with one far point $y$.} Let $q$ be the label that does not occur. By the uniform continuity of $\zeta$ there is $r'<r$ such that $\zeta$ changes by at most $r^2$ if the other $d-1$ points, which have the labels $i\ne q$ and lie in $B_i^{r'}$, are replaced by $\pm e_i$. If one of the other points is not in $\bigcup_iB_i^{r'}$, then $k\ge2$ with respect to $r'$, and this contributes at most $C_r\cA_j^{3/2}$. Otherwise $\zeta\le\zeta_q(y)+r^2$, where $\zeta_q(y)$ is the value of $\zeta$ at $(e_1,\dots,y,\dots,e_d)$ with $y$ at the place $q$. By \eqref{eq:Lambda}
+\begin{equation}\label{eq:zetaq}
+\zeta_q(y)=\frac{|y_q|}2\Bigl(\sum_{k\ne q}\log(y_q^2+y_k^2)-(d-2)\log y_q^2\Bigr)^+ .
+\end{equation}
+This is zero for $y\in\cC$, because then $y_q=0$, or at most one of the numbers $y_k$, $k\ne q$, is different from $0$. By continuity there is $h(r)>0$ such that $\zeta_q(y)\le r^2$ for all $q$ if $\dist(y,\cC)\le h(r)$. So the contribution is at most $C\int_{F^r}(2r^2+C\one_{\cF_{h(r)}})\,dN_j+C_r\cA_j^{3/2}\le Cr\cA_j+CN_j(\cF_{h(r)})+C_r\cA_j^{3/2}$.
+
+\emph{The case $k=1$ without far points.} Two points $x,y$ have the same label $i$, a label $p$ does not occur, and there is one point $x_l$ with the label $l$ for every $l\ne i,p$. We choose the signs such that $x$ and $y$ are near $e_i$ and $x_l$ is near $e_l$, and put $\omega=(x-y)/|x-y|$. In the sum in \eqref{eq:Lambda} the two terms that belong to $x$ and $y$ are not positive. So
+\[
+\Lambda\le\sum_{l\ne i,p}\log\frac{V_l}{|\det|},
+\]
+where $V_l$ is the volume spanned by all points except $x_l$. As $V_l\le|x-y|$ and $|\det|=|x-y|\,t$ with $t=|\det(x,\omega,(x_l)_{l\ne i,p})|$, we get $\zeta\le(d-2)\,|x-y|\,t\log\frac1t$. Here $t=|\omega_p|+O(r)$, and $|\omega_i|\le Cr$ because $\omega$ is orthogonal to $x+y$. If $|\omega_k|<\sqrt r$ for all $k\ne i,p$, then $t\ge1-Cr$ and $\zeta\le Cr|x-y|$. If $|\omega_p|<r$, then $t\le Cr$ and $\zeta\le C\sqrt r\,|x-y|$. In the remaining case $(x,y)\in\cG^r_{ip}$ and $\zeta\le C|x-y|$. Since $|x-y|\le\rho(x)+\rho(y)$, the contribution is at most $C\sqrt r\,\cA_j+C\,\mathfrak g_j(r)$. This proves \eqref{eq:loss}.
+
+For the last statement take $r=r_0$, and use $N_j(\cF_h)\le\cA_j/h$ and $\mathfrak g_j(r_0)\le C\cA_j$.
+\end{proof}
+
+\subsection{Such deviations produce much information}
+
+\begin{lemma}\label{lem:bad}
+Suppose that $\cI(N_j)\le C_1\cA_j$ for all $j$ of a subsequence. Then, along this subsequence, $N_j(\cF_h)=o(\cA_j)$ and $\mathfrak g_j(r)=o(\cA_j)$ for all fixed $h>0$ and $r\in(0,r_0]$.
+\end{lemma}
+
+\begin{proof}
+For $x\in\bS^{d-1}$ let $I(x)$ be the mutual information of $X_1\vee X_2$ and $a_1$ for given $X_1=x$; so $\cI(N_j)=\EE\,I(X_1)$. Let $A$ be an event that depends only on $X_1\vee X_2$, and let $A'$ be an event that depends only on $\pm a_1$. Let $\alpha$, $\alpha'$ and $\pi$ be the probabilities of $A$, $A'$ and $A\cap A'$ for given $X_1=x$. Then (E2) gives
+\begin{equation}\label{eq:twoevents}
+I(x)\ge\pi\log\frac{\pi}{e\,\alpha\alpha'} .
+\end{equation}
+We use the events $A_i^\kappa=\{X_1\vee X_2\text{ does not meet }\bigcup_{l\ne i}B_l^\kappa\}$ and $A_i'^\kappa=\{a_1\notin B_i^\kappa\}$ for $\kappa>0$ and $i\le d$. We claim: if $x\in B_i^u$ with $u\le r_0$, then
+\begin{equation}\label{eq:rare}
+\PP_j(A_i^\kappa\mid X_1=x)+\PP_j(A_i'^\kappa\mid X_1=x)\le C_\kappa(u+\cA_j).
+\end{equation}
+Indeed, there is $\kappa'\in(0,\kappa]$ such that none of the two events occurs if $X_2,\dots,X_d$ lie in the sets $B_l^{\kappa'}$, $l\ne i$, with different $l$. Otherwise one of the following happens. Some $X_m$ is in $F^{\kappa'}$; this has a probability at most $C\cA_j/\kappa'$. Or some $X_m$ is in $B_i^{\kappa'}$; then $|\det(x,X_2,\dots,X_d)|\le|x\wedge X_m|\le u+\rho(X_m)$. Or two of the points, $X_m$ and $X_{m'}$, are in the same set $B_l^{\kappa'}$; then $|\det(x,X_2,\dots,X_d)|\le\rho(X_m)+\rho(X_{m'})$. By \eqref{eq:densities} this gives \eqref{eq:rare}.
+
+\emph{Points.} Suppose that $N_j(\cF_h)\ge\eps\cA_j$ for infinitely many $j$, with some $\eps>0$. A point of $\cF_h$ has at least three coordinates with modulus at least $h_1=h/(4\sqrt d)$; otherwise its distance to $\cC$ would be less than $h$. So for a subsequence and after a permutation of the coordinates $N_j(\cF')\ge c\,\eps\cA_j$, where $\cF'=\{y:|y_1|,|y_2|,|y_3|\ge h_1\}$. Since $\int\rho\,dN_j=\cA_j$ and $N_j(B_1^{r_0})\to2w_1$, there is a constant $C_2$ such that $u_j=C_2\cA_j$ satisfies $N_j(B_1^{u_j})\ge w_1$. Let $X_1=x\in B_1^{u_j}$, $X_2=y\in\cF'$ and $X_l\in B_l^{\kappa_1}$ for $l\ge3$. If we had $x=e_1$ and $X_l=e_l$, then the plane $x\vee y$ would have a distance at least $c_h>0$ from $e_2,\dots,e_d$, because the projection of $y$ to $e_1^\perp$ has two coordinates with modulus at least $h_1$; the vector $a_1$ would be proportional to $y_2e_1-y_1e_2$ and have a distance at least $c_h$ from $\pm e_1$; and $|\det|=|y_2|\ge h_1$. By continuity, if $\kappa$ and $\kappa_1$ are small enough, depending on $h$, and $j$ is large, then $A_1^\kappa\cap A_1'^\kappa$ occurs and $|\det|\ge h_1/2$. So by \eqref{eq:densities} we have $\pi\ge c_{h,\eps}\cA_j$ in \eqref{eq:twoevents}, while $\alpha\alpha'\le C_h\cA_j^2$ by \eqref{eq:rare}. The function $\sigma\mapsto\sigma\log\frac\sigma{e\alpha\alpha'}$ is increasing for $\sigma\ge\alpha\alpha'$. Hence
+\[
+I(x)\ge c_{h,\eps}\cA_j\log\frac{c_{h,\eps}}{e\,C_h\cA_j}\qquad\text{for all }x\in B_1^{u_j},
+\]
+and $\PP_j(X_1\in B_1^{u_j})\ge c$. So $\cI(N_j)/\cA_j\to\infty$, a contradiction.
+
+\emph{Pairs.} Suppose that $\mathfrak g_j(r)\ge\eps\cA_j$ for infinitely many $j$, with some $\eps>0$. For a subsequence there are fixed $i\ne p$ with $\iint_{\cG}|x-y|\,dN_j\,dN_j\ge c\,\eps\cA_j$, where $\cG=\cG^r_{ip}$. By symmetry at least one half of this comes from pairs with $\rho(x)\le\rho(y)$. For $M\ge1$ the pairs with $M\cA_j<\rho(x)\le\rho(y)$ contribute at most $\iint\one_{\{\rho(x)>M\cA_j\}}2\rho(y)\,dN_j\,dN_j\le2\cA_j/M$. We choose $M=M_\eps$ such that this is at most $\frac c4\eps\cA_j$, and put $u_j=M\cA_j$ and $J(x)=\int\one_{\cG}(x,y)\,|x-y|\,dN_j(y)$. Then
+\begin{equation}\label{eq:J}
+\int_{B_i^{u_j}}J\,dN_j\ge\frac c4\,\eps\cA_j .
+\end{equation}
+Let $X_1=x\in B_i^{u_j}$, $X_2=y$ with $(x,y)\in\cG$, and let the other points $X_3,\dots,X_d$ lie in the sets $B_l^{\kappa_1}$, $l\ne i,p$, one in each of them. We choose signs such that $x$ and $y$ are near $e_i$, and $\omega=(x-y)/|x-y|$. Then
+\[
+|\det(X_1,\dots,X_d)|=|x-y|\,\bigl(|\omega_p|+O(u_j+\kappa_1)\bigr)\ge\tfrac r2|x-y|
+\]
+if $\kappa_1\le\kappa_1(r)$ and $j$ is large. The plane $x\vee y$ is spanned by $x$ and $\omega$. So it is close to the plane spanned by $e_i$ and the normalised projection $\omega'$ of $\omega$ to $e_i^\perp$. Here $|\omega_i|\le Cr_0\le\frac12$, hence $|\omega'_p|\ge r$ and $|\omega'_k|\ge\sqrt r$ for some $k\ne i,p$; therefore the distance of $x\vee y$ from each $\pm e_l$, $l\ne i$, is at least $r-Cu_j$. The vector $a_1$ is orthogonal to $y$ and to the points $X_l$, so it is near $\pm e_p$. Consequently $A_i^\kappa\cap A_i'^\kappa$ occurs for $\kappa=\frac r2$ and large $j$. By \eqref{eq:densities} and \eqref{eq:rare} we have in \eqref{eq:twoevents} $\pi\ge c_rJ(x)$ and $\alpha\alpha'\le C_{r,\eps}\cA_j^2$. The set of all $x\in B_i^{u_j}$ with $J(x)\ge\eps_1\cA_j$, where $\eps_1=c'\eps$ with a small constant $c'$, still contributes at least $\frac c8\eps\cA_j$ to the integral in \eqref{eq:J}. For these $x$
+\[
+I(x)\ge c_rJ(x)\log\frac{c_r\eps_1}{e\,C_{r,\eps}\cA_j} .
+\]
+Integration with respect to the law of $X_1$ gives $\cI(N_j)/\cA_j\to\infty$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:small}
+Suppose that $\Delta(N_j)\le0$ for all $j$ of a subsequence. Let $T=(X_4,\dots,X_d)$, and for $d=3$ let $T$ be empty and $(N_j)_T=N_j$. Then along this subsequence
+\begin{equation}\label{eq:small}
+\EE\,\cI\bigl((N_j)_T\bigr)=o(\cA_j),\qquad N_j(\cF_h)=o(\cA_j),\qquad\mathfrak g_j(r)=o(\cA_j)
+\end{equation}
+for all fixed $h>0$ and $r\in(0,r_0]$.
+\end{corollary}
+
+\begin{proof}
+All informations are non-negative. So by \eqref{eq:gainloss} and Lemma~\ref{lem:loss} we have $\sum_{m=0}^{d-3}\EE\,\cI((N_j)_{T_m})\le\EE\,\Lambda\le\EE\,\Lambda^+\le C\cA_j$. The summand with $m=0$ is $\cI(N_j)$. Hence Lemma~\ref{lem:bad} applies, and it gives the last two statements. By \eqref{eq:loss} then $\limsup\EE\,\Lambda^+/\cA_j\le C\sqrt r$ for every $r\in(0,r_0]$; so $\EE\,\Lambda^+=o(\cA_j)$. The summand with $m=d-3$ is $\EE\,\cI((N_j)_T)$.
+\end{proof}
+
+\section{Measures close to a cube: the gain}\label{sec:gain}
+In this section we prove Theorem~\ref{thm:gap}. Suppose that it is false. Then $\Delta(N_j)\le0$ for infinitely many $j$. We restrict ourselves to these $j$; so \eqref{eq:small} holds. We will pass to further subsequences without mentioning it each time. For $h>0$ we have $N_j\{\rho\ge h\}\le\cA_j/h$. So for a subsequence the measures $\cA_j^{-1}N_j$ converge vaguely on $\bS^{d-1}\setminus\{\pm e_1,\dots,\pm e_d\}$ to a measure $N_\star$. By \eqref{eq:small}, $N_\star$ is concentrated on $\cC$. For every compact subset $Y$ of this open set and every continuous function $\ph\ge0$ on $Y$
+\begin{equation}\label{eq:usc}
+\limsup_{j\to\infty}\cA_j^{-1}\int_Y\ph\,dN_j\le\int_Y\ph\,dN_\star .
+\end{equation}
+
+\subsection{Spread along a coordinate plane}
+For $i\ne p$ and $\theta\in(0,1)$ let
+\[
+R_{ip}(\theta)=\{x\in\bS^{d-1}:\ x_i\ne0,\ |x_p|\le|x_i|,\ |x_k|\le\theta|x_i|\text{ for }k\ne i,p\},
+\]
+\[
+\Theta^j_{ip}(\theta)=\iint_{R_{ip}(\theta)^2}\Bigl|\frac{x_p}{x_i}-\frac{y_p}{y_i}\Bigr|\,dN_j(x)\,dN_j(y).
+\]
+This number does not decrease if $\theta$ increases.
+
+\begin{lemma}\label{lem:spread}
+There is $c_*>0$ such that $\liminf_{j\to\infty}\cA_j^{-1}\sum_{i\ne p}\Theta^j_{ip}(\theta)\ge c_*$ for all sufficiently small $\theta>0$.
+\end{lemma}
+
+\begin{proof}
+The constants $C$ in this proof do not depend on $\theta$.
+
+\emph{Points outside the caps.} Let $Y_0$ be the closure of $\bS^{d-1}\setminus\bigcup_iQ_i$. If $h=h(\theta)$ is small enough, then every $x\in Y_0\setminus\cF_h$ is so close to a circle $\bS^{d-1}\cap\lspan(e_i,e_p)$, where we may assume $|x_i|\ge|x_p|$, that $x\in R_{ip}(\theta)$ and that $|x_k|<r_*|x_i|$ for all $k\ne i,p$. As $x$ is not an interior point of $Q_i$, we have $|x_p/x_i|\ge r_*$. On the other hand,
+\[
+\Theta^j_{ip}(\theta)\ge\frac{r_*}2\,N_j\bigl(R_{ip}(\theta)\cap\{|x_p/x_i|\ge r_*\}\bigr)\,N_j\bigl(R_{ip}(\theta)\cap\{|x_p/x_i|\le\tfrac{r_*}2\}\bigr),
+\]
+and the last factor is at least $w_i$ for large $j$. So $N_j(Y_0)\le N_j(\cF_h)+C\sum_{i\ne p}\Theta^j_{ip}(\theta)=C\sum_{i\ne p}\Theta^j_{ip}(\theta)+o(\cA_j)$ by \eqref{eq:small}.
+
+\emph{Points in the caps.} On $Q_i$ we have $\xi_k(x)=x_k/x_i$ and $\rho(x)\le C\sum_{k\ne i}|\xi_k(x)|$. Let $x\in Q_i$. If $\xi_k(x)>\beta_j\cA_j$, then \eqref{eq:centred} with $s=1$ gives $\int_{Q_i}|\xi_k(x)-\xi_k(y)|\,dN_j(y)\ge0.4\,N_j(Q_i)(\xi_k(x)-\beta_j\cA_j)$. If $\xi_k(x)<-\beta_j\cA_j$, we use $s=-1$. Integration over $x$ gives
+\[
+\int_{Q_i}|\xi_k|\,dN_j\le C\iint_{Q_i^2}|\xi_k(x)-\xi_k(y)|\,dN_j(x)\,dN_j(y)+C\beta_j\cA_j .
+\]
+Let $Y=Q_i\setminus R_{ik}(\theta)$. This set is contained in $\{x\in Q_i:|\xi_l(x)|>\theta\text{ for some }l\ne i,k\}$, so $N_j(Y)\le C_\theta\cA_j$. The double integral is at most
+\[
+\Theta^j_{ik}(\theta)+C\int_Y|\xi_k|\,dN_j+2N_j(Y)\int_{Q_i}|\xi_k|\,dN_j ,
+\]
+and the last term is at most $C_\theta\cA_j^2$. A point of $\cC$ in the closure of $Y$ satisfies $|\xi_l|\ge\theta$ for some $l\ne i,k$; so it lies in $\lspan(e_i,e_l)$, and $\xi_k=0$. By \eqref{eq:usc}, $\int_Y|\xi_k|\,dN_j=o(\cA_j)$. Hence $\int_{Q_i}\rho\,dN_j\le C\sum_{k\ne i}\Theta^j_{ik}(\theta)+o(\cA_j)$.
+
+We add the two estimates and get $\cA_j\le C\sum_{i\ne p}\Theta^j_{ip}(\theta)+o(\cA_j)$, where $C$ does not depend on $\theta$.
+\end{proof}
+
+By Lemma~\ref{lem:spread}, for every small $\theta$ there is a pair $(i,p)$ with $\Theta^j_{ip}(\theta)\ge\frac{c_*}{2d^2}\cA_j$ for infinitely many $j$. There are finitely many pairs, and $\Theta_{ip}^j(\theta)$ is monotone in $\theta$. So one pair has this property for all $\theta$, and by a diagonal choice there is a subsequence such that, after a permutation of the coordinates,
+\begin{equation}\label{eq:pair}
+\Theta^j_{12}(\theta)\ge c\,\cA_j\quad\text{for every small }\theta>0\text{ and all }j\ge j(\theta),\text{ with }c>0\text{ independent of }\theta .
+\end{equation}
+
+\subsection{Projection to dimension three}\label{ss:projection}
+If $d=3$, let $T$ be empty and $N_j'=N_j$ in what follows, and read $\cT_j$ as the set that contains only the empty tuple. Let $d\ge4$. By \eqref{eq:small} and since $\mathfrak g_j(r)$ is monotone in $r$, there are $r_j\to0$ and $\eta_j\to0$ with $\mathfrak g_j(r_j)\le\eta_j^2\cA_j$. As in the proof of Lemma~\ref{lem:bad} there is a constant $C_2$ such that $u_j=C_2\cA_j$ satisfies $N_j(B_l^{u_j})\ge w_l$ for all $l$. For $4\le l\le d$ and $y\in B_l^{r_0}$ put
+\[
+J_l(y)=\sum_{p\ne l}\int\one\bigl\{(x,y)\in\cG_{lp}^{r_j}\bigr\}\,|x-y|\,dN_j(x),
+\]
+\[
+\cT_j=\bigl\{(x_4,\dots,x_d):\ x_l\in B_l^{u_j}\text{ and }J_l(x_l)\le\eta_j\cA_j\text{ for }4\le l\le d\bigr\}.
+\]
+Then $N_j\{y\in B_l^{r_0}:J_l(y)>\eta_j\cA_j\}\le\eta_j$. The law of $T=(X_4,\dots,X_d)$ has on $\prod_{l\ge4}B_l^{r_0}$ a density at least $c$ with respect to $N_j^{d-3}$. So $\PP_j(T\in\cT_j)\ge c>0$. We will prove the following.
+\begin{equation}\label{eq:claimT}
+\text{If }T_j\in\cT_j\text{ for all }j\text{ of a subsequence, then }\ \limsup_{j\to\infty}\,\cA_j^{-1}\,\cI\bigl((N_j)_{T_j}\bigr)>0 .
+\end{equation}
+This implies that $\inf_{T\in\cT_j}\cI((N_j)_T)\ge c\,\cA_j$ for some $c>0$ and all large $j$; otherwise there would be $T_j\in\cT_j$ with $\cI((N_j)_{T_j})=o(\cA_j)$ for a subsequence. Hence $\EE\,\cI((N_j)_T)\ge c\,\PP_j(T\in\cT_j)\,\cA_j\ge c'\cA_j$. This contradicts \eqref{eq:small} and proves Theorem~\ref{thm:gap}.
+
+Let $T_j=(x_4,\dots,x_d)\in\cT_j$, and let $E_0=\lspan(e_1,e_2,e_3)$, which we identify with $\R^3$. The span of $T_j$ is close to $\lspan(e_4,\dots,e_d)$. So there is a linear map $q_j\colon\R^d\to E_0$ which is the orthogonal projection onto the orthogonal complement of $T_j$, followed by a rotation of $\R^d$, such that
+\begin{equation}\label{eq:qj}
+q_jx_l=0\ (4\le l\le d),\qquad\|q_j-P_{E_0}\|\le C\cA_j ,
+\end{equation}
+where $P_{E_0}$ is the orthogonal projection onto $E_0$. Let $N_j'$ be the image of $|q_jx|\,dN_j(x)$ under $x\mapsto x':=q_jx/|q_jx|\in\bS^2$. This is a rotated copy of $(N_j)_{T_j}$; so $N_j'\in\cM(\R^3)$ and $\cI(N_j')=\cI((N_j)_{T_j})$. For $z\in\bS^2$ let $\rho'(z)$ be the distance of $z$ to $\{\pm e_1,\pm e_2,\pm e_3\}$. Then
+\begin{equation}\label{eq:rhoprime}
+\int\rho'\,dN_j'\le C\cA_j,\qquad N_j'\to\sum_{i\le3}w_i(\delta_{e_i}+\delta_{-e_i})\ \text{ weakly}.
+\end{equation}
+Indeed, for $x\in B_i^{r_0}$ with $i\le3$ we have $\rho'(x')\le C(\rho(x)+\cA_j)$. For $x\in B_l^{r_0}$ with $l\ge4$ we choose the sign of $x$ such that $x$ and $x_l$ are near the same vector $\pm e_l$; then $|q_jx|=|q_j(x-x_l)|\le\rho(x)+u_j$. For $x\in F^{r_0}$ we have $\rho'(x')\le2\le2\rho(x)/r_0$. This gives the first statement, and the second one follows in the same way. For a subsequence the measures $\cA_j^{-1}N_j'$ converge vaguely on $\bS^2\setminus\{\pm e_1,\pm e_2,\pm e_3\}$ to a measure $N_*$, and $\int\rho'\,dN_*<\infty$. Put $G_{ik}=\bS^2\cap\lspan(e_i,e_k)$.
+
+\begin{lemma}\label{lem:circles}
+$N_*$ is concentrated on $G_{12}\cup G_{13}\cup G_{23}$.
+\end{lemma}
+
+\begin{proof}
+For $d=3$ this is \eqref{eq:small}. Let $d\ge4$ and $h_1>0$, and let $Y=\{z\in\bS^2:|z_i|\ge h_1\text{ for }i=1,2,3\}$. We have to show that $N_j'(Y)=\int\one\{x'\in Y\}\,|q_jx|\,dN_j(x)$ is $o(\cA_j)$. Let $h_2\in(0,1)$, and let $r\le r_0$ be so small that $r\le c\,h_1$ and $\sqrt r\le h_1h_2/2$. Let $j$ be large, and divide the points $x$ into three groups.
+\begin{itemize}
+\item If $x\in B_i^r$ with $i\le3$, then $x'$ is so close to $\pm e_i$ that $x'\notin Y$.
+\item Let $x\in B_l^{r_0}$ with $l\ge4$, with the sign as above, and $\omega=(x-x_l)/|x-x_l|$. Then $q_jx=|x-x_l|\,q_j\omega$. The points with $|q_j\omega|\le h_2$ contribute at most $h_2\int_{B_l^{r_0}}|x-x_l|\,dN_j\le Ch_2\cA_j$. If $|q_j\omega|>h_2$ and $x'\in Y$, then $|(q_j\omega)_i|\ge h_1h_2$ for $i\le3$, so $|\omega_1|,|\omega_2|\ge h_1h_2/2\ge\sqrt r$ by \eqref{eq:qj}, and $(x,x_l)\in\cG^r_{l1}\subset\cG^{r_j}_{l1}$. These points contribute at most $J_l(x_l)\le\eta_j\cA_j$.
+\item All other points satisfy $\rho(x)\ge r$. Their mass is at most $\cA_j/r$, and those with $|q_jx|\le h_2r$ contribute at most $h_2\cA_j$. If $|q_jx|>h_2r$ and $x'\in Y$, then $|x_i|\ge h_1h_2r/2$ for $i=1,2,3$ by \eqref{eq:qj}. On $\cC$ at least one of these three coordinates is zero. So $x\in\cF_h$ with $h=h_1h_2r/2$, and these points contribute $o(\cA_j)$ by \eqref{eq:small}.
+\end{itemize}
+Hence $\limsup_j\cA_j^{-1}N_j'(Y)\le Ch_2$ for every $h_2\in(0,1)$.
+\end{proof}
+
+\subsection{\texorpdfstring{End of the proof of Theorem~\ref{thm:gap}}{End of the proof of Theorem 1.3}}
+We prove \eqref{eq:claimT} with Proposition~\ref{prop:observers}, applied to the measures $N_j'$. Choose $m\in(1,2)$ such that $N_*$ does not charge the four points $z\in G_{12}$ with $|z_2|=m|z_1|$, and let $\gamma=\frac1{40}$. We write $\PP_j'=\PP_{N_j'}$. First we fix a small $\theta>0$ and consider the sets $U_\theta$, $V_\theta$, $W_\theta$ of Section~\ref{sec:observers}. Constants $C$ and $c$ do not depend on $\theta$.
+
+\begin{lemma}\label{lem:tau}
+There is $c>0$ such that $\PP_j'(X_1\in U_\theta,X_2\in U_\theta,X_3\in W_\theta)\ge c\,\cA_j$ for every small $\theta>0$ and all $j\ge j(\theta)$.
+\end{lemma}
+
+\begin{proof}
+Let $\theta_1=\theta/4$, and let $x\in R_{12}(\theta_1)$. Then $|x_1|\ge\frac1{\sqrt3}$ if $\theta$ is small. By \eqref{eq:qj}, and since $m>1$, we have $x'\in U_\theta$ and $|(q_jx)_1|\ge\frac12$ for large $j$. Put $s'(x)=(q_jx)_2/(q_jx)_1$. This is a function of $y=x/x_1=(1,y_2,\dots,y_d)$, and by \eqref{eq:qj} it differs from $y_2$ by a function with a Lipschitz constant $C\cA_j$ on the set of these $y$. Moreover $|y-e_1|\le C\rho(x)$. So for $x,\tilde x\in R_{12}(\theta_1)$
+\[
+|s'(x)-s'(\tilde x)|\ge\Bigl|\frac{x_2}{x_1}-\frac{\tilde x_2}{\tilde x_1}\Bigr|-C\cA_j\bigl(\rho(x)+\rho(\tilde x)\bigr).
+\]
+For $z=x'$ and $\tilde z=\tilde x'$ we have $|\det(z,\tilde z,e_3)|=|z_1\tilde z_1|\,|s'(x)-s'(\tilde x)|$, and $|q_jx|\,|z_1|=|(q_jx)_1|\ge\frac12$. Hence by \eqref{eq:pair}
+\[
+\iint_{U_\theta^2}|\det(z,\tilde z,e_3)|\,dN_j'(z)\,dN_j'(\tilde z)\ge\tfrac14\Theta^j_{12}(\theta_1)-C\cA_j^2\ge c\,\cA_j .
+\]
+Points of $U_\theta$ are close to $\pm e_1$ or satisfy $\rho'\ge c$. So $|z\wedge\tilde z|\le C(\rho'(z)+\rho'(\tilde z))$ on $U_\theta^2$, and $\iint_{U_\theta^2}|z\wedge\tilde z|\,dN_j'dN_j'\le C\cA_j$ by \eqref{eq:rhoprime}. Since $|\det(z,\tilde z,x_3)|\ge|\det(z,\tilde z,e_3)|-|z\wedge\tilde z|\,|x_3\mp e_3|$, there is $\kappa>0$, which does not depend on $\theta$, such that $\iint_{U_\theta^2}|\det(z,\tilde z,x_3)|\,dN_j'dN_j'\ge\frac c2\cA_j$ for all $x_3$ with $|x_3-e_3|\le\kappa$ or $|x_3+e_3|\le\kappa$. The set of all $x_3\in W_\theta$ with this property has an $N_j'$-measure that tends to $2w_3$. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:improper}
+Let $\cX_\theta$ be the event that $X_1\in U_\theta$, $a_1\in[U_\theta]_\theta$ and $(X_2,X_3)\notin(U_\theta\times W_\theta)\cup(W_\theta\times U_\theta)\cup(W_\theta\times W_\theta)$. Then
+\[
+\lim_{\theta\to0}\,\limsup_{j\to\infty}\,\cA_j^{-1}\,\PP_j'(\cX_\theta)=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a small $\theta$ and a number $r=r(\theta)\in(0,\frac\theta4)$ that is small enough for the following statements. We use labels for $N_j'$ with respect to $r$, as in Lemma~\ref{lem:labels} for $d=3$: a point of $B_i^r$ has the label $i\in\{1,2,3\}$, and the other points are far. By \eqref{eq:rhoprime} and the proof of Lemma~\ref{lem:labels}, the probability that at least two labels are missing among the labels of $X_1,X_2,X_3$ is at most $C_r\cA_j^2$. Let $\cX_\theta$ occur, and suppose that at most one label is missing. By Lemma~\ref{lem:geometry}(a) the side $a_1$ is given by $x_2=\alpha x_1+\kappa x_3$ with $|\alpha|\le m+4\theta^2$ and $|\kappa|\le4\theta$. So neither $U_\theta$ nor $a_1$ meets $B_2^r$, and the label $2$ is missing. Hence the labels $1$ and $3$ occur. A point of $U_\theta$ does not have the label $3$. So $X_2$ or $X_3$ has the label $3$; by symmetry we may assume that it is $X_3$, and then $X_3\in W_\theta$. Since $\cX_\theta$ occurs, $X_2\notin U_\theta\cup W_\theta$. A point of $a_1$ with the label $1$ is in $U_\theta$, and every point with the label $3$ is in $W_\theta$. So $X_2$ is far, and $X_1$ has the label $1$. Altogether, $X_2$ belongs to the compact set
+\begin{equation}\label{eq:Ytheta}
+\begin{aligned}
+Y_\theta=\{y\in\bS^2:\ &\rho'(y)\ge r,\ y\text{ is not in the interior of }U_\theta\cup W_\theta,\text{ and}\\
+&y_2=\alpha y_1+\kappa y_3\text{ with some }|\alpha|\le m+4\theta^2,\ |\kappa|\le4\theta\}.
+\end{aligned}
+\end{equation}
+For $\kappa'<r$ we may use labels with respect to $\kappa'$ in the same way. So, up to an event of probability $C_{\kappa'}\cA_j^2$, we even have $X_1\in B_1^{\kappa'}$ and $X_3\in B_3^{\kappa'}$, and then $|\det(X_1,X_2,X_3)|\le|X_2\cdot e_2|+C\kappa'$. Therefore
+\[
+\PP_j'(\cX_\theta)\le C\int_{Y_\theta}(|y_2|+C\kappa')\,dN_j'(y)+C_{\kappa'}\cA_j^2 .
+\]
+We divide by $\cA_j$, let $j\to\infty$ and then $\kappa'\to0$. As $Y_\theta$ is a compact subset of $\bS^2\setminus\{\pm e_1,\pm e_2,\pm e_3\}$, the analogue of \eqref{eq:usc} for $N_j'$ gives $\limsup_j\cA_j^{-1}\PP_j'(\cX_\theta)\le C\int_{Y_\theta}|y_2|\,dN_*(y)$.
+
+By Lemma~\ref{lem:circles} it is enough to consider this integral on the three circles. On $G_{13}$ we have $y_2=0$. Let $y\in Y_\theta\cap G_{12}$. Then $y_3=0$, so $|y_2|\le(m+4\theta^2)|y_1|$, and $|y_2|\ge m|y_1|$ because $y$ is not in the interior of $U_\theta$. As $\theta\to0$, the set of these $y$ shrinks to the four points of $G_{12}$ with $|y_2|=m|y_1|$, which have the $N_*$-measure zero by the choice of $m$. Let $y\in Y_\theta\cap G_{23}$. Then $y_1=0$ and $|y_2|\le4\theta|y_3|$. So $y$ is close to $\pm e_3$, and $|y_2|\le\rho'(y)\le8\theta$. The integral of $|y_2|$ over these $y$ is at most $\int_{\{0<\rho'\le8\theta\}}\rho'\,dN_*$, which tends to $0$ as $\theta\to0$, because $\int\rho'\,dN_*<\infty$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:claimT}]
+By Lemmas~\ref{lem:tau} and~\ref{lem:improper} and by \eqref{eq:rhoprime} we can choose numbers $\eps_j\to0$ that tend to $0$ so slowly that, with $U_j=U_{\eps_j}$, $V_j=V_{\eps_j}$ and $W_j=W_{\eps_j}$,
+\[
+\tau_j=\PP_j'(X_1\in U_j,X_2\in U_j,X_3\in W_j)\ge c\,\cA_j,\qquad\PP_j'(\cX_{\eps_j})=o(\cA_j),\qquad N_j'\{\rho'\ge\tfrac{\eps_j}{10}\}\to0 .
+\]
+So (A3) holds. The sets $V_j$ and $W_j$ contain the points at distance at most $\frac{\eps_j}{10}$ from $\pm e_2$ and from $\pm e_3$, and $|\det(x,y,z)|\ge c$ for $x\in U_j$, $y\in V_j$, $z\in W_j$ by Lemma~\ref{lem:geometry}(c). So (A1) follows from \eqref{eq:densities} for $N_j'$. Let $x\in U_j$ and $X_1=x$. With conditional probability $1-o(1)$, uniformly in $x$, the points $X_2$ and $X_3$ have distance at most $\frac{\eps_j}{10}$ from two different axes; indeed, if both are so close to the same axis, then $|\det(x,X_2,X_3)|\le|X_2\wedge X_3|\le\eps_j$. If the two axes are those of $e_2$ and $e_3$, then one of the points is in $V_j$ and the other one in $W_j$. If they are those of $e_1$ and $e_3$, then $|y_2|\le C\eps_j$ for all points $y$ of the line $a_1$, and $a_1$ does not meet $V_j$. If they are those of $e_1$ and $e_2$, then $|y_3|\le C\eps_j$ for all $y$ on $a_1$, and $a_1$ does not meet $W_j$. So (A2) holds. Now Proposition~\ref{prop:observers} gives $\liminf\cI(N_j')/\tau_j>0$ for our subsequence, and hence $\limsup\cA_j^{-1}\cI((N_j)_{T_j})>0$ for the original one.
+\end{proof}
+
+As explained after \eqref{eq:claimT}, this completes the proof of Theorem~\ref{thm:gap}.\qed
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:main}}{Proof of Theorem 1.1}}\label{sec:proof}
+
+\subsection{Normalisation}
+Suppose that there are solutions $K_j\in\cK_+^d$ whose distance from the cube $K_\infty=[-1,1]^d$ tends to $1$. Linear images of solutions are solutions, and $\cK_+^d$ is invariant under linear maps, because $S_{AK}$ is $|\det A|$ times the image of $|A^{-t}x|\,dS_K(x)$ under $x\mapsto A^{-t}x/|A^{-t}x|$. So we may assume that $K_j\to K_\infty$. Then $N_j:=S_{K_j}$ converges weakly to $S_{K_\infty}=2^{d-1}\sum_i(\delta_{e_i}+\delta_{-e_i})$. The caps $Q_i$ and the functions $\xi_k$ are those of \eqref{eq:cap}.
+
+\begin{lemma}\label{lem:median}
+We may assume in addition that $0$ is a median of $\xi_k$ on $Q_i$ with respect to $N_j$ for all $i\ne k$, that is,
+\begin{equation}\label{eq:median}
+N_j\{x\in Q_i:\xi_k(x)\le0\}=N_j\{x\in Q_i:\xi_k(x)\ge0\}=\tfrac12N_j(Q_i).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $B=(B_{ki})$ be a matrix with zeros on the diagonal and $|B|_\infty=\max|B_{ki}|\le b_0$, where $b_0$ is small compared with $r_*$. Let $N_j^B$ be the image of $|(I+B)x|\,dN_j(x)$ under $x\mapsto(I+B)x/|(I+B)x|$. This is a multiple of $S_{AK_j}$ with $A=(I+B)^{-t}$. It has a continuous positive density that depends continuously on $B$. So the median $m_{ik}(B)$ of $\xi_k$ on $Q_i$ with respect to $N_j^B$ is unique and depends continuously on $B$. If $x=\pm(e_i+\xi)/|e_i+\xi|$ with $|\xi|\le\eps$, and $y$ is the image of $x$, then
+\[
+\xi_k(y)=\frac{\xi_k+B_{ki}+\sum_lB_{kl}\xi_l}{1+\sum_lB_{il}\xi_l},\qquad\text{so}\qquad|\xi_k(y)-B_{ki}|\le C\eps .
+\]
+The $N_j$-mass of all other points $x$ tends to $0$. Hence $|m_{ik}(B)-B_{ki}|\le C\eps$ for all $B$ with $|B|_\infty\le b_0$ and all $j\ge j(\eps)$. For these $j$ the continuous map $B\mapsto(B_{ki}-m_{ik}(B))_{k\ne i}$ sends the cube $\{|B|_\infty\le C\eps\}$ into itself. By Brouwer's theorem it has a fixed point, and there $m_{ik}(B)=0$ for all $i\ne k$. Taking $\eps=\eps_j\to0$ slowly, we get linear maps $A_j\to I$, and we replace $K_j$ by $A_jK_j$.
+\end{proof}
+
+\subsection{The projection bodies}
+Let $K_j$ be as in Lemma~\ref{lem:median}, $N_j=S_{K_j}$, $N_j^*=S_{\Pi K_j}$, $\cA_j=\int\rho\,dN_j$ and $\cA_j^*=\int\rho\,dN_j^*$. Since $\Pi K_j\to\Pi K_\infty=2^{d-1}K_\infty$, the measures $N_j^*$ converge weakly to $2^{d(d-1)}\sum_i(\delta_{e_i}+\delta_{-e_i})$. By Lemma~\ref{lem:laws}(a) and (BP), for every Borel set $Y=-Y\subset\bS^{d-1}$
+\begin{equation}\label{eq:Nstar}
+N_j^*(Y)=\frac2{(d-1)!}\int\one\{a\in Y\}\,|x_2\wedge\dots\wedge x_d|\,dN_j(x_2)\cdots dN_j(x_d),
+\end{equation}
+where $a$ is the unit normal of the span of $x_2,\dots,x_d$. Constants $C$, $c$ depend only on $d$ and $r_*$, and $B_i^r$, $F^r$, $r_0$ are as in Section~\ref{sec:loss}.
+
+\begin{lemma}\label{lem:transfer}
+\begin{enumerate}
+\item[(a)] $c\,\cA_j\le\cA_j^*\le C\,\cA_j$ for large $j$.
+\item[(b)] The measures $N_j$ and the measures $N_j^*$ satisfy condition \eqref{eq:centred} for large $j$ \textup{(}with $\cA_j^*$ in place of $\cA_j$ for $N_j^*$\textup{)}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $x_2,\dots,x_d$ are in the sets $B_i^{r_0}$ with different indices, then $\rho(a)\le C\sum_l\rho(x_l)$. Otherwise some $x_l$ is in $F^{r_0}$, and $\rho(a)\le2\le2\rho(x_l)/r_0$; or two of the points are in the same set $B_i^{r_0}$, and $|x_2\wedge\dots\wedge x_d|\le\rho(x_l)+\rho(x_m)$ for them. So \eqref{eq:Nstar} gives $\cA_j^*\le C\cA_j$. The same argument for $\Pi K_j$ in place of $K_j$ gives $\int\rho\,dS_{\Pi^2K_j}\le C\cA_j^*$. But $\Pi^2K_j=c_jK_j$, so $S_{\Pi^2K_j}=c_j^{d-1}N_j$, and $c_j=|\Pi K_j|/|K_j|\to2^{d(d-1)}$. This gives $\cA_j\le C\cA_j^*$.
+
+(b) By \eqref{eq:median}, $N_j$ satisfies \eqref{eq:centred} with $\beta_j=0$. For $N_j^*$ it is enough, by symmetry, to consider the cap $Q_1$. Choose $\lambda_j\to\infty$ with $\lambda_j^2\cA_j\to0$. Let $\cO_j$ be the set of all $(x_2,\dots,x_d)\in Q_2\times\dots\times Q_d$ with $|\xi(x_l)|\le\lambda_j\cA_j$ for all $l$. Since $|\xi(x_l)|\le C\rho(x_l)$ on $Q_l$, the $N_j^{d-1}$-measure of $(Q_2\times\dots\times Q_d)\setminus\cO_j$ is at most $C/\lambda_j$. For $(x_2,\dots,x_d)\in\cO_j$ write $x_l$ as a multiple of $e_l+M_l$ with $M_l=\xi(x_l)\perp e_l$, and $a$ as a multiple of $e_1+\xi$ with $\xi\perp e_1$. The equation $(e_1+\xi)\cdot(e_l+M_l)=0$ says
+\[
+\xi_l+M_{l1}+\sum_{k\ne1,l}\xi_kM_{lk}=0,\qquad\text{so}\qquad|\xi_l+M_{l1}|\le C\lambda_j^2\cA_j^2\le\beta_j\cA_j^*\quad\text{with}\quad\beta_j:=C\lambda_j^2\cA_j\to0
+\]
+by (a). Moreover $a\in Q_1$, and $|x_2\wedge\dots\wedge x_d|=1+o(1)$. Up to permutations of $x_2,\dots,x_d$, all other $(d-1)$-tuples with $a\in Q_1$ contribute only $o(1)$ to \eqref{eq:Nstar}: a point is outside of $\bigcup_iQ_i$, or two points are in the same cap, where $|x_2\wedge\dots\wedge x_d|\le C(\rho(x_l)+\rho(x_m))$, or $|\xi(x_l)|>\lambda_j\cA_j$ for some $l$, or the caps are different from $Q_2,\dots,Q_d$ and $a$ is close to an axis $e_q$ with $q\ne1$. So $N_j^*(Q_1)=2\prod_{l\ge2}N_j(Q_l)+o(1)$. For $l\ge2$ and $s\in\{1,-1\}$ the condition $s\,\xi_1(x_l)=sM_{l1}\ge0$ implies $s\,\xi_l(a)\le\beta_j\cA_j^*$. Hence \eqref{eq:median} for the pair $(l,1)$ gives
+\[
+N_j^*\{a\in Q_1:s\,\xi_l(a)\le\beta_j\cA_j^*\}\ge2N_j^{d-1}\{(x_2,\dots,x_d)\in\cO_j:s\,\xi_1(x_l)\ge0\}-o(1)\ge\prod_{l\ge2}N_j(Q_l)-o(1).
+\]
+The right side is $\frac12N_j^*(Q_1)-o(1)$, and this is at least $0.4\,N_j^*(Q_1)$ for large $j$.
+\end{proof}
+
+\subsection{End of the proof}
+\emph{The cube.} By Lemma~\ref{lem:transfer}(b) both sequences $N_j=S_{K_j}$ and $N_j^*=S_{\Pi K_j}$ satisfy the hypotheses of Theorem~\ref{thm:gap}. So $\Delta(S_{K_j})>0$ and $\Delta(S_{\Pi K_j})>0$ for large $j$. But $\Delta(S_{K_j})+\Delta(S_{\Pi K_j})=0$ by Theorem~\ref{thm:identity}(b). This is a contradiction, and it proves the first statement of Theorem~\ref{thm:main}.
+
+\emph{Prisms.} Suppose that there are solutions $K_j\in\cK_+^3$ and prisms $L_j$ whose distances tend to $1$. By a linear map we may assume that $L_j=C_j\times[-1,1]$, where the unit disc is the ellipse of largest area in $C_j=-C_j$, so that $C_j$ is contained in the disc of radius $\sqrt2$. For a subsequence $C_j\to C$. So after linear maps $K_j\to C\times[-1,1]$. If $C$ is a parallelogram, then $C\times[-1,1]$ is a linear image of $[-1,1]^3$, and this is impossible by the first part. If $C$ is not a parallelogram, it is impossible by Proposition~\ref{prop:prism}. \qed
+
+\section{Compactness of the set of unknown solutions}\label{sec:compact}
+In this section we prove Corollary~\ref{cor:compact}. The statements (Ab1) and (Ab2) of Section~\ref{ss:results} are used as hypotheses. The space of all convex bodies $K=-K\subset\R^d$ modulo linear maps is compact, by John's theorem. Limits of solutions are solutions: if $K_j\to K$ and $\Pi^2K_j=c_jK_j$, then $c_j=|\Pi K_j|/|K_j|$ (the proof in Lemma~\ref{lem:laws}(c) holds for all solutions), so $c_j$ converges, and $\Pi^2K=cK$ by the continuity of $\Pi$.
+
+For $d\ge4$ we also use the following theorem from the problem sheet \cite{N108}. Its proof does not assume any regularity. It is not contained in a paper; the sheet gives the main steps, and the complete proof, which is in the records of the project, has been checked twice by automated readers, line by line and by an independent reconstruction. We say that a solution $M\subset\R^n$ \emph{has a segment summand} if it is a segment, or a linear image of $M'\times[-1,1]$ with $M'\subset\R^{n-1}$.
+\begin{itemize}
+\item[(DS)] \emph{Let $L=M_1\times\dots\times M_s\subset\R^d$ with solutions $M_i\subset\R^{n_i}$, at most one of which has a segment summand. Every solution $K\subset\R^d$ that is sufficiently close to $L$ is a linear image of $M_1'\times\dots\times M_s'$ with solutions $M_i'\subset\R^{n_i}$, and $M_i'$ tends to $M_i$ modulo linear maps if $K$ tends to $L$.}
+\end{itemize}
+
+\begin{proof}[Proof of Corollary~\ref{cor:compact}\textup{(a)}]
+We prove the first statement by induction on $d$. It also makes sense for $d\le2$, and there it is trivial, because all solutions are segments or planar bodies. Let $d\ge3$, and let $K_j$ be solutions that converge, after linear maps, to $[-1,1]^d$. We have to show that $K_j$ is a linear image of a product of segments and planar bodies for infinitely many $j$; this is enough, since we may start with any subsequence. By Theorem~\ref{thm:main}, $K_j\notin\cK_+^d$ for large $j$. So by (Ab1) $K_j=A_j(K_j'\times K_j'')$ with solutions $K_j'\subset\R^n$ and $K_j''\subset\R^{d-n}$, where $n$ does not depend on $j$ if we pass to a subsequence. We may choose $K_j'$ and $K_j''$ between the unit ball and the ball of radius $\sqrt d$. Then the matrices $A_j$ and $A_j^{-1}$ are bounded, and for a subsequence $K_j'\to K'$, $K_j''\to K''$ and $A_j\to A$. So $[-1,1]^d=A(K'\times K'')$. If $v$ is an exposed point of $K''$, then $A(K'\times\{v\})$ is a face of the cube. Hence $K'$ is a parallelepiped, and so is $K''$. By the induction hypothesis $K_j'$ and $K_j''$ are linear images of products of segments and planar bodies for large $j$; so is $K_j$.
+
+For the second statement let $K\subset\R^3$ be a solution whose distance to some prism is less than $1+\eps_3$. By Theorem~\ref{thm:main}, $K\notin\cK_+^3$. So by (Ab1) $K$ is a linear image of a product of a segment and a planar body, that is, a prism.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:compact}\textup{(b)}]
+A prism is not strictly convex, and a body in the second case of (Ab1) is strictly convex. So by (Ab1) the strictly convex solutions in $\R^3$ are exactly the solutions in $\cK_+^3$, and all other solutions are prisms. Let $K_j$ be strictly convex solutions that converge, after linear maps, to $K$. Then $K$ is a solution, and by Theorem~\ref{thm:main} it is not a prism. So it is strictly convex, and the set is compact. The function $K\mapsto|\Pi K|/|K|^2$ is continuous and invariant under linear maps. Every solution is a zonoid, since it is a dilate of a projection body. Saroglou \cite[Theorem~1.2]{Sar15} proved that $\Pi^2K\subset8|K|K$ for every zonoid $K=-K\subset\R^3$, and that $h_{\Pi^2K}(u)=8|K|h_K(u)$ can hold for some $u$ only if $K$ is a prism. For a solution $\Pi^2K=\frac{|\Pi K|}{|K|}K$; so $|\Pi K|/|K|^2<8$ if $K$ is not a prism. Hence the maximum over the compact set is less than $8$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:compact}\textup{(c)}]
+Let $K_j\notin\cL_d$ be solutions that converge, after linear maps, to $K$. Then $K$ is a solution. We have to show that $K\notin\cL_d$. Suppose that $K\in\cL_d$. We collect all segments, and the two segments of every parallelogram, in one factor. So we may assume that
+\[
+K=[-1,1]^n\times C_1\times\dots\times C_p\times B_1\times\dots\times B_q,
+\]
+where $C_i=-C_i$ are planar bodies that are not parallelograms, $B_i$ are balls of dimension at least $3$, and the first factor is missing if $n=0$. Among these factors only the cube has a segment summand.
+
+If there is only one factor, then it is $[-1,1]^d$ or a ball. In the first case $K_j\in\cL_d$ for large $j$ by (a). In the second case $K_j$ is an ellipsoid for large $j$ by (Ab2), or for $d=3$ by \cite[Theorem~7]{Iv1}. Both contradict $K_j\notin\cL_d$. If there are at least two factors and $d=3$, then $K$ is a prism, and $K_j$ is a prism for large $j$ by (a), a contradiction. If there are at least two factors and $d\ge4$, then by (DS) $K_j$ is for large $j$ a linear image of a product of solutions that are close to the factors of $K$. The one that is close to the cube $[-1,1]^n$ is in $\cL_n$: for $n\ge3$ by (a), and for $n\le2$ because all solutions are. Those close to $C_i$ are planar bodies, and those close to the balls $B_i$ are ellipsoids by (Ab2). So $K_j\in\cL_d$, a contradiction.
+\end{proof}
+
+\section{\texorpdfstring{The functional $S$ and the global question}{The functional S and the global question}}\label{sec:functional}
+
+\subsection{\texorpdfstring{Properties of $S$; proof of Theorem~\ref{thm:reduction}(a), (b)}{Properties of S; proof of Theorem 1.5(a), (b)}}\label{ss:Sfunctional}
+Let $K\in\cK_+^d$, $A\in\GL(d)$ and $\phi(x)=A^{-t}x/|A^{-t}x|$. By (J) and the description of $S_{AK}$ in Section~\ref{sec:proof}
+\begin{equation}\label{eq:transform}
+h_{AK}(\phi(x))=\frac{h_K(x)}{|A^{-t}x|},\qquad f_{AK}(\phi(x))=|\det A|^2\,|A^{-t}x|^{d+1}f_K(x),\qquad\Vb_{AK}=\phi_*\Vb_K .
+\end{equation}
+So $f_{AK}h_{AK}^{d+1}\circ\phi=|\det A|^2f_Kh_K^{d+1}$, and $S(AK)=S(K)$. Let $K^\circ$ be the polar body, and let $\Vb_K^\circ$ be the probability measure with the density $h_K^{-d}/(d|K^\circ|)$. This is the normalised cone-volume measure of $K^\circ$ as a measure on the set of directions. We have
+\begin{equation}\label{eq:SD}
+S(K)=D(\Vb_K\,\|\,\Vb_K^\circ)-\log\bigl(|K|\,|K^\circ|\bigr),
+\end{equation}
+because $\log(f_Kh_K^{d+1})=\log\frac{f_Kh_K}{d|K|}-\log\frac{h_K^{-d}}{d|K^\circ|}+\log\frac{|K|}{|K^\circ|}$. By $D\ge0$ and the Blaschke--Santal\'o inequality $|K||K^\circ|\le|B|^2$, in which equality holds only for ellipsoids, $S(K)\ge-2\log|B|=S(B)$, with equality only for ellipsoids. If $K$ is of class $C^2_+$, then by \cite[Proposition~3.7]{PW12} the relative entropy in \eqref{eq:SD} is $\log\frac{|K^\circ|}{|K|}-\frac1d\log\Omega_{K^\circ}$ with the invariant $\Omega$ of Paouris and Werner (we refer to the numbers in the arXiv version). So
+\[
+S(K)=-\tfrac1d\log\Omega_{K^\circ}-2\log|K| ,
+\]
+and the properties of $S$ just stated are contained in \cite[Section~3]{PW12}. In terms of the $L_p$ affine surface area $\mathrm{as}_p(K)=\int(f_Kh_K^{1-p})^{d/(d+p)}\,dx$ one finds by differentiation
+\[
+S(K)=-d\,\frac d{dp}\log\mathrm{as}_p(K)\Big|_{p=0}-2\log|K| .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}\textup{(a)}]
+Let $K\in\cK_+^d$ and $\Pi^2K=cK$. Then $\Pi K\in\cK_+^d$ is a solution, too, since $\Pi^2(\Pi K)=\Pi(cK)=c^{d-1}\Pi K$. The hypothesis for $K$ and for $\Pi K$ and the invariance of $S$ give $S(K)\ge S(\Pi K)\ge S(\Pi^2K)=S(cK)=S(K)$. So $S(\Pi K)=S(K)$, and $K$ is an ellipsoid.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}\textup{(b)}]
+\emph{All bodies in $\cL_d$ are solutions.} Balls with centre $0$ are solutions, segments are solutions in $\R^1$ with $\Pi[-a,a]=[-1,1]$, and in $\R^2$ the body $\Pi K$ is $2K$ turned by a right angle, so $\Pi^2K=4K$ for $K=-K$. It remains to consider products. Let $\Pi^2K_i=c_iK_i$ with $K_i\subset\R^{d_i}$, $i=1,2$; so $c_i=|\Pi K_i|/|K_i|$. The surface area measure of $K_1\times K_2$ is $|K_2|S_{K_1}+|K_1|S_{K_2}$, where $S_{K_1}$ and $S_{K_2}$ live on the unit spheres of the two factors of $\R^{d_1}\times\R^{d_2}$. So \eqref{eq:cauchy} gives $\Pi(K_1\times K_2)=|K_2|\,\Pi K_1\times|K_1|\,\Pi K_2$. We apply this twice, with $\Pi(\lambda K_i)=\lambda^{d_i-1}\Pi K_i$, and get
+\[
+\Pi^2(K_1\times K_2)=|K_1|^{d_2}|\Pi K_2|\,|K_2|^{d_1-1}c_1K_1\times|K_2|^{d_1}|\Pi K_1|\,|K_1|^{d_2-1}c_2K_2=c\,(K_1\times K_2)
+\]
+with $c=|K_1|^{d_2-1}|K_2|^{d_1-1}|\Pi K_1|\,|\Pi K_2|$.
+
+\emph{All solutions are in $\cL_d$.} We show by induction on $n\le d$ that every solution $K\subset\R^n$ is in $\cL_n$. This is clear for $n\le2$. Let $n\ge3$. By (Ab1) either $K\in\cK_+^n$, and then $K$ is an ellipsoid by (a) in dimension $n$; or $K$ is a linear image of a product of two solutions of lower dimension, to which the induction hypothesis applies.
+\end{proof}
+
+\subsection{The second variation at the ball}\label{ss:variation}
+We prove Theorem~\ref{thm:reduction}(c). Let $\ave\cdot$ be the mean over $\bS^{d-1}$, $\Lap$ the spherical Laplace operator and $\nabla^2$ the spherical Hessian. All functions below are smooth in $(x,t)$ for small $|t|$. Let $K_t'$ be bodies with the support functions
+\[
+h=1+t\psi_1+t^2\psi_2+O(t^3),\qquad\ave{\psi_1}=0 .
+\]
+The density of the surface area measure is $f=\det(\nabla^2h+hI)=1+tf_1+t^2f_2+O(t^3)$ with
+\[
+f_1=(d-1)\psi_1+\Lap\psi_1,\qquad f_2=(d-1)\psi_2+\Lap\psi_2+\sigma_2(\nabla^2\psi_1+\psi_1I),
+\]
+where $\sigma_2$ is the second elementary symmetric function of the eigenvalues. By the symmetry of mixed volumes $\ave{\sigma_2(\nabla^2\psi_1+\psi_1I)}=(\frac d2-1)\ave{\psi_1f_1}$: both sides are multiples of the mixed volume $V(\psi_1,\psi_1,1,\dots,1)$, with the factors $\binom{d-1}2$ and $(\frac d2-1)(d-1)$. Since $d\Vb_{K_t'}=hf\,dx/\int hf\,dx$ and $|K_t'|=|B|\ave{hf}$,
+\[
+S(K_t')-S(B)=\frac{\ave{hf\log(fh^{d+1})}}{\ave{hf}}-2\log\ave{hf} .
+\]
+Here $\ave{hf}=1+t^2(\ave{\psi_2}+\ave{f_2}+\ave{\psi_1f_1})+O(t^3)$ and
+\[
+\log(fh^{d+1})=t\bigl(f_1+(d+1)\psi_1\bigr)+t^2\bigl(f_2-\tfrac12f_1^2+(d+1)\psi_2-\tfrac{d+1}2\psi_1^2\bigr)+O(t^3).
+\]
+We insert $\ave{f_2}=(d-1)\ave{\psi_2}+(\frac d2-1)\ave{\psi_1f_1}$. The terms with $\psi_2$ cancel, and we get
+\begin{equation}\label{eq:second}
+S(K_t')-S(B)=\frac{t^2}2\,\bigl\langle(f_1+\psi_1)\bigl(f_1+(d+1)\psi_1\bigr)\bigr\rangle+O(t^3).
+\end{equation}
+
+On harmonics of degree $l$ we have $f_1=(d-1-\lambda_l)\psi_1$, and $(d-\lambda_l)(2d-\lambda_l)=(\lambda_l-d)(\lambda_l-2d)$. With $\psi_1=\psi$ and $\psi_2=0$ this is the first formula of Theorem~\ref{thm:reduction}(c), because harmonics of different degrees are orthogonal.
+
+For the second formula let $\mathsf Cf(u)=\gamma_d\int|u\cdot x|f(x)\,dx$ be the cosine transform, with the factor $\gamma_d$ such that $\mathsf C1=1$. By \eqref{eq:cauchy}, $h_{\Pi K_t}$ is a constant times $\mathsf Cf_{K_t}$. The homogeneous extension of $|u\cdot x|$ in $u$ is linear on both sides of $x^\perp$. So $(\Lap+d-1)|u\cdot x|$ is twice the surface measure of the great subsphere $x^\perp$, and $(\Lap+d-1)\mathsf C$ is $d-1$ times the operator that takes means over great subspheres. Hence $\mathsf C$ has on the harmonics of degree $l$ the eigenvalue $\kappa_l$ with $(d-1-\lambda_l)\kappa_l=(d-1)r_l=\mu_l$. Therefore $h_{\Pi K_t}=\mathrm{const}\cdot(1+t\psi_1+t^2\psi_2+O(t^3))$ with $\psi_1=\sum_l\kappa_l(d-1-\lambda_l)\psi_l=\sum_l\mu_l\psi_l$ and some $\psi_2$. As $S$ is invariant under dilations, \eqref{eq:second} gives the second formula. Finally, $r_l$ is the value at $0$ of the zonal polynomial of degree $l$ that is $1$ at $1$, that is,
+\[
+r_l=(-1)^{l/2}\prod_{i=0}^{l/2-1}\frac{2i+1}{d-1+2i}\qquad(l\text{ even}).
+\]
+So $\mu_2=-1$, and $|\mu_l|=\prod_{i=1}^{l/2-1}\frac{2i+1}{d-1+2i}<1$ for $l\ge4$. Moreover $\lambda_2=2d$ and $\lambda_l>2d$ for $l\ge4$.\qed
+
+\subsection{Dimension three: two random triangles}\label{ss:information}
+For a continuous, positive and even function $f$ on $\bS^2$ let $N=f\,dx$, and let $L$ be the body with $h_L(u)=\frac12\int|u\cdot x|f(x)\,dx$. Put $k=h_L$, $g=f_L$ and $\hat h=h_{\Pi L}$, and let $dm=\frac{f\hat h}{3|L|}\,dx$ and $dm'=\frac{gk}{3|L|}\,dx$. By Lemma~\ref{lem:laws}(b) these are the laws of $X_1$ and of $a_1$ under $\PP_N$. Let
+\begin{equation}\label{eq:R}
+R(f)=\int\log(f\hat h^4)\,dm-\int\log(gk^4)\,dm'-\log\frac{|\Pi L|}{|L|} .
+\end{equation}
+Let $P_1=\PP_N$ be the law of the random triangle with the vertices $X_1,X_2,X_3$, and let $P_2$ be the law of the random triangle whose \emph{sides} $a_1,a_2,a_3$ have a density proportional to $|\det(a_1,a_2,a_3)|\,g(a_1)g(a_2)g(a_3)$. We regard both as laws of triangles, that is, of triples of points $\pm X_i$, or equivalently of triples of lines $\pm a_i$.
+
+\begin{proposition}\label{prop:information}
+\begin{enumerate}
+\item[(a)] $R(f)=4\,\cI(N)-D(P_1\,\|\,P_2)$.
+\item[(b)] If $K\in\cK_+^3$ is a solution, then $R(f_K)=S(K)-S(\Pi K)$ and $R(f_{\Pi K})=-R(f_K)$.
+\item[(c)] Let $f=1+t\ph$ with an even spherical harmonic $\ph$ of degree $l\ge2$ whose $L^2$ norm for the uniform probability measure is $1$, and let $\kappa_l=-2r_l/((l-1)(l+2))$. Then
+\[
+R(f)=\frac{t^2}2\,(1-4r_l^2)(1+6r_l\kappa_l-4\kappa_l^2)+O(t^3)\qquad(t\to0),
+\]
+and the coefficient is $0$ for $l=2$ and positive for $l\ge4$.
+\end{enumerate}
+\end{proposition}
+
+So for solutions $K\subset\R^3$ the inequality $S(\Pi K)\le S(K)$ says that $4\,\cI(S_K)\ge D(P_1\|P_2)$: four times the information in the random triangle with vertices from $S_K$ is at least its relative entropy with respect to the random triangle with sides from $S_{\Pi K}$. By (b) and Theorem~\ref{thm:reduction}(a) it would be enough to prove that $R(f)\ge0$ for all $f$, with equality only for the functions $f(x)=c|Ax|^{-4}$, $c>0$, $A\in\GL(3)$; these are, by \eqref{eq:transform}, the densities that belong to ellipsoids. If we apply (a) to $f_K$ and to $f_{\Pi K}$ and add, then we see from (b) that every solution $K\in\cK_+^3$ satisfies
+\[
+4\,\cI(S_K)+4\,\cI(S_{\Pi K})=D(P_1\|P_2)+D(P_2\|P_1).
+\]
+
+\begin{proof}
+(a) \emph{The Jacobian.} We claim that the map that sends the vertices of a triangle to its sides transforms the measure $|\det(x_1,x_2,x_3)|^{-3}dx_1dx_2dx_3$ into $|\det(a_1,a_2,a_3)|^{-3}da_1da_2da_3$, up to signs. Indeed, the Haar measure $|\det M|^{-3}dM$ of $\GL(3)$ is invariant under $M\mapsto M^{-t}$. Let $M$ have the rows $s_ix_i$ with $s_i>0$ and $|x_i|=1$. Then $|\det M|^{-3}dM=\prod_i\frac{ds_i}{s_i}\cdot|\det(x_1,x_2,x_3)|^{-3}dx_1dx_2dx_3$. The matrix $M^{-t}$ has the rows $\pm s_i'a_i$ with $s_i'=1/(s_i|a_i\cdot x_i|)$, and for fixed $x_1,x_2,x_3$ we have $\prod_i\frac{ds_i'}{s_i'}=\prod_i\frac{ds_i}{s_i}$. This proves the claim.
+
+By Lemma~\ref{lem:laws}(b) the densities of $P_1$ and $P_2$, with respect to $dx_1dx_2dx_3$ and to $da_1da_2da_3$, have the normalising constants $6|L|$ and $6|\Pi L|$. So
+\[
+D(P_1\|P_2)=3\int\log f\,dm-3\int\log g\,dm'+4\,\EE\log|\det(X_1,X_2,X_3)|-4\,\EE\log|\det(a_1,a_2,a_3)|+\log\frac{|\Pi L|}{|L|} .
+\]
+On the other hand, Theorem~\ref{thm:identity}(a) for $d=3$ says that $\cI(N)$ is equal to
+\[
+\Ent(a_1)-\Ent(X_1)-\EE\log|\det(a_1,a_2,a_3)|+\EE\log|\det(X_1,X_2,X_3)|,
+\]
+and $\Ent(a_1)-\Ent(X_1)=\int\log(f\hat h)\,dm-\int\log(gk)\,dm'$. In $4\,\cI(N)-D(P_1\|P_2)$ the determinants cancel, and the rest is $R(f)$.
+
+(b) Let $\Pi^2K=cK$ and $f=f_K$. Then $L=\Pi K$, $|L|=c|K|$, $\hat h=ch_K$, $m=\Vb_K$, $m'=\Vb_L$ and $|\Pi L|=c^3|K|=c^2|L|$. So
+\[
+R(f_K)=\int\log(f_Kh_K^4)\,d\Vb_K+4\log c-\int\log(f_Lh_L^4)\,d\Vb_L-2\log c=S(K)+2\log|K|-S(L)-2\log|L|+2\log c,
+\]
+which is $S(K)-S(\Pi K)$. As $\Pi K$ is a solution, too, $R(f_{\Pi K})=S(\Pi K)-S(\Pi^2K)=S(\Pi K)-S(K)$.
+
+(c) We write $r=r_l$, $\kappa=\kappa_l$, $\lambda=l(l+1)$ and use the notation of Section~\ref{ss:variation}; so $\mathsf C\ph=\kappa\ph$ and $\kappa(2-\lambda)=2r$. Then
+\[
+k=\pi(1+t\kappa\ph),\qquad g=\pi^2(1+2tr\ph+t^2g_2+\cdots),\qquad\hat h=\pi^3(1+2tr\kappa\ph+t^2\hat h_2+\cdots).
+\]
+Since $\int g\,dx=\int k(k+\frac12\Lap k)\,dx$ (both sides are $3V(L,L,B)$) and $\mathsf C$ preserves means, $\ave{g_2}=\ave{\hat h_2}=\kappa^2(1-\frac\lambda2)=r\kappa$. The volume of a body with the support function $1+t\psi_1+t^2\psi_2$ is $|B|\,(1+3t\ave{\psi_1}+3t^2\ave{\psi_2}+3t^2\ave{\psi_1(\psi_1+\frac12\Lap\psi_1)}+O(t^3))$. Hence $|L|=\pi^3|B|(1+3r\kappa t^2+O(t^3))$, $|\Pi L|=\pi^9|B|(1+(3r\kappa+12r^3\kappa)t^2+O(t^3))$ and
+\[
+\log\frac{|\Pi L|}{|L|}=6\log\pi+12r^3\kappa t^2+O(t^3).
+\]
+Expanding the logarithms and the densities of $m$ and $m'$ we get
+\begin{align*}
+\int\log(f\hat h^4)\,dm&=12\log\pi+t^2\bigl[(1+2r\kappa)(1+8r\kappa)+4r\kappa-\tfrac12-8r^2\kappa^2\bigr]+O(t^3),\\
+\int\log(gk^4)\,dm'&=6\log\pi+t^2\bigl[(2r+\kappa)(2r+4\kappa)+r\kappa-2r^2-2\kappa^2\bigr]+O(t^3).
+\end{align*}
+So the coefficient of $t^2$ in $R(f)$ is $\frac12+3r\kappa+8r^2\kappa^2-2r^2-2\kappa^2-12r^3\kappa=\frac12(1-4r^2)(1+6r\kappa-4\kappa^2)$. For $l=2$ we have $r=-\frac12$. For $l\ge4$ we have $r^2\le r_4^2=\frac9{64}$, $|6r\kappa|=\frac{12r^2}{(l-1)(l+2)}<\frac1{10}$ and $4\kappa^2<\frac1{100}$.
+\end{proof}
+
+\subsection{Dimension three: comparison with ellipsoids}\label{ss:ellipsoid}
+Here are three necessary conditions for solutions. For $K\in\cK_+^3$ and $N=S_K$ let $\cO^K$ be the law of $(X_1,a_1)$ and $\beta_a^K$ the law of $(X_2,X_3)$ for given $a_1=a$. By Lemma~\ref{lem:laws} and \eqref{eq:law} they have the densities
+\[
+\frac{f_K(x)\,|x\cdot a|\,f_{\Pi K}(a)}{6|\Pi K|}\ \text{ on }\bS^2\times\bS^2,\qquad\frac{|y\times y'|^2f_K(y)f_K(y')}{2f_{\Pi K}(a)}\ \text{ on }(\bS^2\cap a^\perp)^2 .
+\]
+For a continuous positive even probability density $p$ on the unit circle of a plane let $w(p)=\sup_M\{\log|M|-2\int p\log h_M\}$, where $M=-M$ runs over the convex bodies in this plane. If $p$ is the density of the cone-volume measure of a body $M_0=-M_0$, then the supremum is attained at $M_0$, by the logarithmic Minkowski inequality in the plane \cite[Theorem~1.4]{BLYZ12}. For $f$, $\hat h$, $g$, $k$, $m$, $m'$ as in Section~\ref{ss:information} let $p_a$ be the density of $X_2$ for given $a_1=a$, and
+\[
+Y(f)=\int\log(f\hat h^2)\,dm-\int\log(gk^3)\,dm'-\int w(p_a)\,dm'(a).
+\]
+
+\begin{proposition}\label{prop:ellipsoid}
+Let $K\in\cK_+^3$ and $\Pi^2K=cK$. Let $E$ be an ellipsoid with centre $0$ and $\Pi^2E=c_EE$.
+\begin{enumerate}
+\item[(a)] We have
+\[
+\int\log\frac{f_K}{f_E}\,d\Vb_E\ \le\ \frac23\log\frac c{c_E}\ \le\ 2\int\log\frac{h_K}{h_E}\,d\Vb_E ,
+\]
+and both inequalities are strict unless $K$ is a dilate of $E$.
+\item[(b)] With $P(K)=|\Pi K|/|K|^2$,
+\[
+D(\cO^K\|\cO^E)=\log\frac{P(K)}{P(E)}+\int D(\beta_a^K\|\beta_a^E)\,d\Vb_{\Pi K}(a)+\int D(\beta_x^{\Pi K}\|\beta_x^{\Pi E})\,d\Vb_K(x).
+\]
+\item[(c)] $Y(f_K)+Y(f_{\Pi K})\le0$.
+\end{enumerate}
+\end{proposition}
+
+The second inequality in (a) is a special case of \cite[Theorem~6]{Iv1}, where $E$ can be any solution; there it is derived from the logarithmic Minkowski inequality in the plane. By (c), an inequality $Y(f)\ge0$ for all $f$, with equality only for the densities $c|Ax|^{-4}$ of ellipsoids, would also imply that all solutions in $\cK_+^3$ are ellipsoids.
+
+\begin{proof}
+Put $L=\Pi K$. Then $f_{\Pi L}=c^2f_K$, $h_{\Pi L}=ch_K$ and $\Pi^2L=c^2L$.
+
+(a) If $K$ and $E$ are replaced by $AK$ and $AE$, $A\in\GL(3)$, then by \eqref{eq:transform} all three terms stay the same, since $c$ and $c_E$ are both multiplied by $|\det A|$. So let $E=B$. Then $f_E=h_E=1$, $\Vb_E$ is uniform, and $c_E=\pi^3$. Let $\ave\cdot$ be the mean over $\bS^2$ and $\ave\cdot_u$ the mean over the circle $\bS^2\cap u^\perp$; the mean of $\ave\ph_u$ over $u$ is $\ave\ph$. Put $F=\ave{\log f_K}$, $F'=\ave{\log f_L}$, $H=\ave{\log h_K}$ and $H'=\ave{\log h_L}$.
+
+By Lemma~\ref{lem:laws}(a), $f_L(u)=\frac12\iint|y\times y'|^2f_K(y)f_K(y')\,dy\,dy'$, and $\frac1{2\pi^2}|y\times y'|^2dy\,dy'$ is a probability measure on $(\bS^2\cap u^\perp)^2$ with uniform marginals. So Jensen's inequality gives $\log f_L(u)\ge2\log\pi+2\ave{\log f_K}_u$, and hence $F'\ge2\log\pi+2F$. The same for $L$ in place of $K$ reads $2\log c+F\ge2\log\pi+2F'$. Together $3F\le2\log c-6\log\pi$, which is the first inequality.
+
+The number $h_L(u)$ is the area of the planar body $M=K|u^\perp$, whose support function is $h_K$ on $u^\perp$. By the Blaschke--Santal\'o inequality in the plane $|M|\le\pi^2/|M^\circ|$, and $|M^\circ|=\pi\ave{h_K^{-2}}_u\ge\pi\exp(-2\ave{\log h_K}_u)$. So $\log h_L(u)\le\log\pi+2\ave{\log h_K}_u$ and $H'\le\log\pi+2H$. The same for $L$ reads $\log c+H\le\log\pi+2H'$. Together $3H\ge\log c-3\log\pi$, which is the second inequality.
+
+If the first (second) inequality is an equality, then there is equality in Jensen's inequality for all $u$. So $f_K$ (or $h_K$) is constant on every great circle, hence constant, and $K$ is a dilate of $B$.
+
+(b) Let $\alpha=\int\log\frac{f_K}{f_E}\,d\Vb_K$ and $\alpha'=\int\log\frac{f_L}{f_{\Pi E}}\,d\Vb_L$. For $N=S_K$ the points $X_i$ have the law $\Vb_K$ and $a_1$ has the law $\Vb_L$; for $N=S_L$ these laws are exchanged. Hence
+\[
+\begin{gathered}
+D(\cO^K\|\cO^E)=\alpha+\alpha'-\log\tfrac{|L|}{|\Pi E|},\qquad
+\int D(\beta_a^K\|\beta_a^E)\,d\Vb_L(a)=2\alpha-\alpha',\\
+\int D(\beta_x^L\|\beta_x^{\Pi E})\,d\Vb_K(x)=2\alpha'-\alpha-2\log\tfrac c{c_E}.
+\end{gathered}
+\]
+Since $c=|L|/|K|$ and $c_E=|\Pi E|/|E|$, we have $\log\frac{P(K)}{P(E)}=2\log\frac c{c_E}-\log\frac{|L|}{|\Pi E|}$, and (b) follows.
+
+(c) The function $w(p)$ is bounded in terms of $\sup p$: if $E'$ is an ellipse with $E'\subset M\subset\sqrt2E'$ and with the half-axes $s_1\ge s_2$, then $\log|M|\le\log(2\pi s_1s_2)$ and $h_M\ge s_1|\cos\theta|$, where $\theta$ is the angle to the longer axis. So $Y$ is well defined. Let $f=f_K$. For given $a$ we take $M=K|a^\perp$. Then $|M|=h_L(a)=k(a)$ and $h_M=h_K$ on $a^\perp$. As $m'$ is the law of $a_1$ and $m=\Vb_K$ is the law of $X_2$, we get $\int w(p_a)\,dm'(a)\ge\int\log k\,dm'-2\int\log h_K\,dm$. With $\hat h=ch_K$ and $W(K):=\int\log(f_Kh_K^4)\,d\Vb_K$ this gives $Y(f_K)\le W(K)+2\log c-W(L)$. The same for the solution $L$, with $c^2$ in place of $c$ and with $W(\Pi L)=W(cK)=W(K)+6\log c$, gives $Y(f_L)\le W(L)+4\log c-W(K)-6\log c$. The sum of the two bounds is $0$.
+\end{proof}
+
+\subsection{Solutions near an ellipsoid}\label{ss:local}
+As an application of Proposition~\ref{prop:ellipsoid}(a) we give a short proof of the following known result. It is contained in \cite[Theorem~1.1]{SZ17}, which holds in all dimensions; see also \cite{Iva18}, and \cite[Theorem~7]{Iv1} and \cite{Aba26b} for stronger statements without regularity.
+
+\begin{proposition}\label{prop:local}
+There is $\eps_0>0$ such that every solution $K\in\cK_+^3$ with $(1-\eps_0)f_E\le f_K\le f_E$ for some ellipsoid $E$ with centre $0$ is an ellipsoid.
+\end{proposition}
+
+\begin{proof}
+Extend $f_K$ to $\R^3\setminus\{0\}$ as a function that is homogeneous of degree $-4$. Then $f_{AK}(x)=|\det A|^2f_K(A^tx)$ by \eqref{eq:transform}. Let $D_K$ be the set with the radial function $f_K^{1/4}$. For $f_E$ in place of $f_K$ this is an ellipsoid $E'$. If $E_1$ is the ellipsoid of smallest volume that contains $D_K$, then $(1-\eps_0)^{1/4}E'\subset D_K\subset E_1$ and $|E_1|\le|E'|$. So the half-axes of $E_1$ relative to $E'$ are at least $(1-\eps_0)^{1/4}$ and have a product at most $1$; hence $E_1\subset(1-\eps_0)^{-1/2}E'$, and $D_K\supset(1-\eps_0)^{3/4}E_1$. After a linear map we may assume that $E_1=B$. Then $f_K=1-v$ with $0\le v\le\delta:=1-(1-\eps_0)^3$. By John's theorem there are points $x_i\in\bS^2$ with $v(x_i)=0$ and numbers $\lambda_i>0$ with $\sum_i\lambda_i=1$ and $\sum_i\lambda_i(x_i\cdot y)^2=\frac13$ for all $y\in\bS^2$.
+
+Let $\mathsf R$ be the operator that takes means over great circles, let $\ave\cdot$ be the mean over $\bS^2$, and let $\Pi^2K=cK$ and $L=\Pi K$.
+
+\emph{Upper bound for $c$.} As $\det T\le(\frac12\tr T)^2$ for symmetric $2\times2$ matrices $T\ge0$, the proof of Lemma~\ref{lem:laws}(a) gives $f_L\le(\pi\mathsf Rf_K)^2$ and $c^2f_K=f_{\Pi L}\le(\pi\mathsf Rf_L)^2$. At $x_i$ we get
+\[
+\frac c{\pi^3}\le\mathsf R\bigl[(1-\mathsf Rv)^2\bigr](x_i)\le1-(2-\delta)\,\mathsf R^2v(x_i),
+\]
+because $0\le\mathsf Rv\le\delta$. The operator $\mathsf R^2$ has the kernel $\frac2\pi(1-(x\cdot y)^2)^{-1/2}$ with respect to the uniform probability measure. The function $s\mapsto(1-s)^{-1/2}$ is convex, so $\sum_i\lambda_i(1-(x_i\cdot y)^2)^{-1/2}\ge(1-\frac13)^{-1/2}=\sqrt{3/2}$. Hence $c/\pi^3\le1-(2-\delta)\frac2\pi\sqrt{3/2}\,\ave v$.
+
+\emph{Lower bound for $c$.} Proposition~\ref{prop:ellipsoid}(a) with $E=B$ and $c_B=\pi^3$ gives $\log\frac c{\pi^3}\ge\frac32\ave{\log(1-v)}\ge-\frac32(1-\delta)^{-1}\ave v$, so $c/\pi^3\ge1-\frac32(1-\delta)^{-1}\ave v$.
+
+Since $2\cdot\frac2\pi\sqrt{3/2}>1.55>\frac32$, the two bounds contradict each other for small $\delta$ unless $\ave v=0$. Then $v=0$ and $f_K=1$, so $K=B$ by the uniqueness in Minkowski's theorem.
+\end{proof}
+
+\subsection{A limiting case: separated bumps}\label{ss:bumps}
+Near the ball the inequality $S(\Pi K)\le S(K)$ is governed by the spectrum of the operator $\mathsf R$. At the opposite end, for densities that consist of narrow bumps, it has a different nature. We describe this for $d=3$ and for the quantity
+\begin{equation}\label{eq:Rprime}
+R'(f)=R(f)+D(m\,\|\,\Vb_{\Pi L})\ge R(f),
+\end{equation}
+in the notation of Section~\ref{ss:information}. If $K\in\cK_+^3$ is a solution and $f=f_K$, then $m=\Vb_K=\Vb_{\Pi L}$ and $R'(f)=R(f)=S(K)-S(\Pi K)$. So an inequality $R'(f)\ge0$ for all $f$, with equality only for ellipsoids, would be as useful as the same inequality for $R$. Let $x_1,\dots,x_n\in\bS^2$, $n\ge3$, be points such that no three of them lie in a plane through the origin, let $w_i>0$, and let $\mu_i$ be probability densities on $x_i^\perp\cong\R^2$. Consider densities $f$ that consist of bumps with the masses $w_i$ and the shapes $\eps^{-2}\mu_i(\,\cdot\,/\eps)$ at the points $\pm x_i$. A formal computation of the leading term of $R'(f)$ as $\eps\to0$ gives $2\sum_im_it_i$. Here $m_i$ is the probability that a vertex is near $\pm x_i$, and $t_i$ is defined as follows. Let $n_{ij}=\frac{x_i\times x_j}{|x_i\times x_j|}\in x_i^\perp$ and $\rho_{ij}=w_j|x_i\times x_j|$ for $j\ne i$. Let $\mu_i^{(j)}$ be the law of $\xi\cdot n_{ij}$ for a random vector $\xi$ with the density $\mu_i$. Let $\pi_i(j,l)$ be proportional to $\rho_{ij}\rho_{il}|n_{ij}\times n_{il}|$ for $j\ne l$, both different from $i$; this is the law of the other two vertices, and $p_i(j)=\sum_l\pi_i(j,l)$. Finally let $D_i(\xi)=\frac12\sum_{j\ne l}\rho_{ij}\rho_{il}|n_{ij}\times n_{il}|^2\mu_i^{(j)}(\xi\cdot n_{ij})\mu_i^{(l)}(\xi\cdot n_{il})$ and
+\[
+t_i=2H(p_i)+\sum_jp_i(j)\log\rho_{ij}+\sum_jp_i(j)H(\mu_i^{(j)})-H(\mu_i)-\frac12\int\mu_i\log D_i-2\log2,
+\]
+where $H$ is the discrete or the differential entropy.
+
+\begin{proposition}\label{prop:bumps}
+Suppose that the entropies of $\mu_i$ and of all $\mu_i^{(j)}$ are finite. Then $t_i\ge0$ for all $i$.
+\end{proposition}
+
+So the formal leading term of $R'$ is not negative. We stress that this is not a theorem on $R'(f)$ itself, and that it says nothing on the sign of $R(f)$, because $R'\ge R$.
+
+\begin{proof}
+Fix $i$ and omit it. The vectors $n_j$ and $n_l$ are not parallel for $j\ne l$. Let $z=\sum_{j\ne l}\rho_j\rho_l|n_j\times n_l|$, so that $\pi(j,l)=\rho_j\rho_l|n_j\times n_l|/z$. For $j\ne l$ the function $G_{jl}(\xi)=|n_j\times n_l|\,\mu^{(j)}(\xi\cdot n_j)\,\mu^{(l)}(\xi\cdot n_l)$ is a probability density on $\R^2$. We have $D=\frac z2G$ with the probability density $G=\sum_{j\ne l}\pi(j,l)G_{jl}$. By Gibbs' inequality $-\int\mu\log G\ge H(\mu)$, so
+\[
+-\frac12\int\mu\log D\ge\frac12H(\mu)-\frac12\log\frac z2 .
+\]
+The linear map $\xi\mapsto(\xi\cdot n_j,\xi\cdot n_l)$ has the determinant $\pm|n_j\times n_l|$; so $H(\mu)\le H(\mu^{(j)})+H(\mu^{(l)})-\log|n_j\times n_l|$. The mean of this inequality with respect to the symmetric law $\pi$ is
+\[
+\sum_jp(j)H(\mu^{(j)})\ge\frac12H(\mu)+\frac12\sum_{j\ne l}\pi(j,l)\log|n_j\times n_l| .
+\]
+We insert both inequalities in the definition of $t$. The entropies of $\mu$ cancel, and
+\[
+\sum_jp(j)\log\rho_j+\frac12\sum_{j\ne l}\pi(j,l)\log|n_j\times n_l|=\frac12\sum_{j\ne l}\pi(j,l)\log\bigl(z\,\pi(j,l)\bigr)=\frac12\log z-\frac12H(\pi).
+\]
+So $t\ge2H(p)-\frac12H(\pi)-\frac32\log2$. We have $H(\pi)=2H(p)-D(\pi\|p\otimes p)$. The diagonal has the $\pi$-probability $0$ and the $(p\otimes p)$-probability $\sigma=\sum_jp(j)^2$; so (E2) gives $D(\pi\|p\otimes p)\ge-\log(1-\sigma)$. By Jensen's inequality $H(p)\ge-\log\sigma$. Hence
+\[
+t\ge H(p)-\frac12\log(1-\sigma)-\frac32\log2\ge-\frac12\log\bigl(\sigma^2(1-\sigma)\bigr)-\frac32\log2 .
+\]
+Since $\pi$ is symmetric and vanishes on the diagonal, $2p(j)\le1$ for all $j$, and so $\sigma\le\frac12$. The function $\sigma^2(1-\sigma)$ increases on $[0,\frac12]$; so it is at most $\frac18$, and $t\ge0$.
+\end{proof}
+
+\section{What stays open}\label{sec:open}
+\begin{enumerate}
+\item[(1)] The main question is still open: is every solution in $\cK_+^d$, $d\ge3$, an ellipsoid? If (Ab1) is correct, a positive answer for all $d$ would describe all solutions, and with them all fixed points of $\Pi$ modulo linear maps, as asked in \cite{FNRZ11}: they would be the bodies in $\cL_d$. Theorem~\ref{thm:main} says nothing on solutions that are far from the cube and, for $d=3$, from the prisms.
+\item[(2)] Does $S(\Pi K)\le S(K)$ hold for all solutions $K\in\cK_+^d$, with equality only for ellipsoids? By Theorem~\ref{thm:reduction}(a) this is equivalent to a positive answer to~(1). Does it hold for all $K\in\cK_+^d$? In a numerical experiment with about $1500$ bodies of revolution for $3\le d\le8$ no violation was found. The computation used floating-point arithmetic without error bounds; it is no proof, and nothing in this paper depends on it.
+\item[(3)] For $d=3$: is $R(f)\ge0$ for all continuous, positive and even functions $f$ on $\bS^2$, with equality only for $f(x)=c|Ax|^{-4}$?
+\item[(4)] The proof of Theorem~\ref{thm:main} needs the density. If (Ab1) is correct, this assumption excludes only products. It would be good to have a direct proof, without (Ab1) and without any assumption of regularity, that all solutions near the cube are products.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{CFLXX26}
+
+\bibitem[Aba26a]{Aba26a} O.~Abas, \emph{Fixed points of the second projection body operator are analytic or split}, unrefereed preprint, 27~December 2026, DOI 10.5281/zenodo.25693580.
+
+\bibitem[Aba26b]{Aba26b} O.~Abas, \emph{Iterated projection bodies near ellipsoids: sharp convergence rate without regularity assumptions}, unrefereed preprint, 27~December 2026, DOI 10.5281/zenodo.25693637.
+
+\bibitem[BLYZ12]{BLYZ12} K.~J.~B\"or\"oczky, E.~Lutwak, D.~Yang and G.~Zhang, \emph{The log-Brunn--Minkowski inequality}, Adv. Math. \textbf{231} (2012), no.~3--4, 1974--1997.
+
+\bibitem[CFLXX26]{CFLXX26} S.~Chen, Y.~Feng, Y.~Li, D.~Xi and L.~Xu, \emph{Petty's conjectured projection inequality in dimension three}, unrefereed preprint, 2026, DOI 10.5281/zenodo.21828435.
+
+\bibitem[CT06]{CT06} T.~M.~Cover and J.~A.~Thomas, \emph{Elements of Information Theory}, 2nd ed., Wiley-Interscience, Hoboken, NJ, 2006.
+
+\bibitem[FNRZ11]{FNRZ11} A.~Fish, F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{The unit ball is an attractor of the intersection body operator}, Adv. Math. \textbf{226} (2011), no.~3, 2629--2642; arXiv:1003.4056.
+
+\bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006.
+
+\bibitem[Iv1]{Iv1} Curated by Paata Ivanisvili, \emph{Fixed points of the projection body operator in dimension three that are not strictly convex}, preprint, 2026.
+
+\bibitem[Iv2]{Iv2} Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of revolution}, preprint, 2026.
+
+\bibitem[Iva17]{Iva17} M.~N.~Ivaki, \emph{The second mixed projection problem and the projection centroid conjectures}, J. Funct. Anal. \textbf{272} (2017), no.~12, 5144--5161; arXiv:1610.07331.
+
+\bibitem[Iva18]{Iva18} M.~N.~Ivaki, \emph{A local uniqueness theorem for minimizers of Petty's conjectured projection inequality}, Mathematika \textbf{64} (2018), no.~1, 1--19; arXiv:1610.03796.
+
+\bibitem[Lut93]{Lut93} E.~Lutwak, \emph{Selected affine isoperimetric inequalities}, in: Handbook of Convex Geometry, Vol.~A, North-Holland, Amsterdam, 1993, 151--176.
+
+\bibitem[Lut96]{Lut96} E.~Lutwak, \emph{The Brunn--Minkowski--Firey theory II: affine and geominimal surface areas}, Adv. Math. \textbf{118} (1996), no.~2, 244--294.
+
+\bibitem[MS26]{MS26} F.~Mielke-Sulz, \emph{The Petty conjecture for convex bodies of revolution}, preprint, 2026, arXiv:2609.13517.
+
+\bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman and A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558; arXiv:2408.08171.
+
+\bibitem[N108]{N108} Curated by Paata Ivanisvili, \emph{Fixed points of the projection body operator}, problem sheet N108 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[PW12]{PW12} G.~Paouris and E.~M.~Werner, \emph{Relative entropy of cone measures and $L_p$ centroid bodies}, Proc. Lond. Math. Soc. (3) \textbf{104} (2012), no.~2, 253--286; arXiv:0909.4361.
+
+\bibitem[Sar15]{Sar15} C.~Saroglou, \emph{On the shape of a convex body with respect to its second projection body}, Adv. in Appl. Math. \textbf{67} (2015), 55--74; arXiv:1409.4347.
+
+\bibitem[Sch87]{Sch87} R.~Schneider, \emph{Geometric inequalities for Poisson processes of convex bodies and cylinders}, Results Math. \textbf{11} (1987), no.~1--2, 165--185.
+
+\bibitem[Sch14]{Sch14} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014.
+
+\bibitem[SW08]{SW08} R.~Schneider and W.~Weil, \emph{Stochastic and Integral Geometry}, Springer, Berlin, 2008.
+
+\bibitem[SZ17]{SZ17} C.~Saroglou and A.~Zvavitch, \emph{Iterations of the projection body operator and a remark on Petty's conjectured projection inequality}, J. Funct. Anal. \textbf{272} (2017), no.~2, 613--630; arXiv:1511.03381.
+
+\bibitem[Vaz26]{Vaz26} A.~V\'azquez, \emph{Second projection bodies: reduction to full-support smooth factors}, unrefereed public text, 18~December 2026, repository \url{https://github.com/aadrianvv/kiwi-math-slopdrop}, commit 116bc1458 (no longer public on 29~December 2026).
+
+\bibitem[Wei71]{Wei71} W.~Weil, \emph{\"Uber die Projektionenk\"orper konvexer Polytope}, Arch. Math. (Basel) \textbf{22} (1971), 664--672.
+
+\end{thebibliography}
+
+\end{document}

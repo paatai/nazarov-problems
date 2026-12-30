@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+N108 (fixed points of the projection body operator), constructor A. Status: PARTIAL (the classification itself is not proved).
+Claims:
+Theorem A (every d >= 3): solutions of Pi^2 K = cK with a continuous positive curvature density stay at Banach-Mazur distance >= 1+eps_d from the cube; in R^3 they stay at a fixed distance from every prism, parallelepipeds included. No input from preprints.
+Corollary B (conditional on Abas 2026, for d >= 4 also on his second preprint and on the direct-sum theorem of the sheet): solutions close to a cube are products of segments and planar bodies; in R^3 the strictly convex solutions form a compact set modulo linear maps and sup |Pi K|/|K|^2 < 8 on it; in every dimension the solutions outside the expected list form a compact set modulo linear maps.
+Theorem C (every d >= 3): entropy identity h(a_1) - h(X_1) = sum of conditional mutual informations + E log|det(a)| - E log|det(X)| for the random simplex with density |det| f...f; the left side changes its sign under K -> Pi K for solutions; h(a_1) > h(X_1) near a (centred) cube.
+Claim 1 (every d >= 3): if the entropy S(K) decreases under Pi, with equality only for ellipsoids, then all solutions with density are ellipsoids (the inequality is open). Claim 2: second variation of S at the ball. Claim 3 (d = 3): information form 4I - D(P_1||P_2). Claim 4 (d = 3): three necessary conditions for solutions. Claim 5 (d = 3): the inequality for finitely many concentrated atoms. Claim 6: short proof of a known local theorem.
+Time: Tue Dec 29 02:52:16 PM PST 2026
+md5 of constructor_A.md: 9135b1ba8c18a678fe2944ab786b908e
+md5 of blind_statements_A.md: 0ccd112c50c4e99477f2beda305c6ab9

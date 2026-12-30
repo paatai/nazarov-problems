@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Template for one problem of the Nazarov problem collection.
 % Copy to problems/<id>-<slug>/problem.tex and fill in every section.
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
@@ -40,7 +41,7 @@ DOI 10.1016/j.aim.2010.07.018, \S1, p.~2631 \cite{FNRZ11}.\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: in $\R^3$ every solution of $\Pi^2K=cK$ that is not strictly convex is a linear image of a
 prism $C\times[-1,1]$ ($C=-C$ a planar convex body), and all other solutions are strictly convex and smooth (a part of this, and a reduction for every $d$, is in an earlier text of A.~V\'azquez, see Section~\ref{sec:prev}). This covers all fixed points $\Pi K=TK$, since then $\Pi^2K=|\det T|\,K$. In every dimension $d\ge3$ the
 solutions of revolution are exactly the ellipsoids and the circular cylinders. Every convex body in $\R^3$ close to an ellipsoid has iterates $\Pi^mK$ that converge to
-the ball, and is an ellipsoid if $\Pi^2K=cK$. Every solution in $\R^3$ close to a prism whose base $C$ is not a parallelogram is a prism. More generally, for $d\ge3$ every solution close to a direct sum of solutions, at most one of which is a segment or has a segment as a direct summand, is up to a linear map a direct sum of solutions of the same dimensions. No regularity is assumed. Open, after the later preprint \cite{Aba26a}, is one question for all $d\ge3$: is every real-analytic solution with positive curvature an ellipsoid?
+the ball, and is an ellipsoid if $\Pi^2K=cK$. Every solution in $\R^3$ close to a prism whose base $C$ is not a parallelogram is a prism. More generally, for $d\ge3$ every solution close to a direct sum of solutions, at most one of which is a segment or has a segment as a direct summand, is up to a linear map a direct sum of solutions of the same dimensions. No regularity is assumed. For every $d\ge3$ no solution whose surface area measure has a continuous positive density is close to a cube, and in $\R^3$ no such solution is close to a prism (twelfth pass). Open, after the later preprint \cite{Aba26a}, is one question for all $d\ge3$: is every real-analytic solution with positive curvature an ellipsoid? If \cite{Aba26a,Aba26b} are correct, the solutions that remain unknown form a compact set modulo linear maps.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -154,7 +155,7 @@ their supports are the whole sphere.
 \end{theorem*}
 \noindent Nothing is assumed about the number of faces of $K$ or of its segment summands. All prisms are solutions. So in $\R^3$ the description of all fixed points is reduced to one question: is every strictly convex solution
 an ellipsoid? This is true for bodies of revolution, by (ix), and for all bodies close to an ellipsoid; and no strictly convex solution is close to a prism whose base is not a parallelogram (see below). By the later preprint \cite{Aba26a} the solutions in (b) are
-real-analytic with positive curvature.
+real-analytic with positive curvature; then, by the twelfth pass below, none of them is close to a prism.
 
 \smallskip
 \noindent\emph{Proof.} We call the pairs $\pm v$ of opposite points of $S^2$ points and the great circles lines, and identify a line with its normal $\pm n$. The numbers $|x\times y|$, $|x\cdot n|$ and $|\det(x,y,z)|$ are well defined;
@@ -243,7 +244,7 @@ If $\Pi^2K=cK$, then all $\Pi^{2m}K$ are dilates of $K$, and $K$ is an ellipsoid
 \noindent\emph{Solutions close to a prism (tenth pass).} \emph{Let $C=-C\subset\R^2$ be a convex body that is not a parallelogram. There is $\varepsilon>0$ such that every convex body $K\subset\R^3$ with $\Pi^2K=cK$ for some $c>0$ whose
 Banach--Mazur distance to $C\times[-1,1]$ is less than $1+\varepsilon$ is a prism.} No regularity is assumed. By the theorem above this means that strictly convex solutions cannot converge, modulo linear maps, to such a prism. The origin-symmetric convex bodies
 modulo linear maps form a compact space, and limits of solutions are solutions; so, by the result on bodies close to an ellipsoid, \emph{if there are solutions that are neither ellipsoids nor prisms, then every limit of such solutions modulo linear maps
-is again such a solution or a parallelepiped.} Whether strictly convex solutions can be close to a parallelepiped is left open here.
+is again such a solution or a parallelepiped.} Whether strictly convex solutions can be close to a parallelepiped is left open here (if \cite{Aba26a} is correct, they cannot; see the twelfth pass below).
 
 \emph{Main steps.} Let $h_K(x)=\int|x\cdot v|\,d\mu(v)$ with an even measure $\mu$ on $S^2$. Then $\Pi^2K=cK$ if and only if
 \begin{equation}\label{eq:four}
@@ -307,6 +308,48 @@ $\int\log\frac{h_N}{h_K}d\bar V_K\ge\frac12\int\log\frac{h_M}{h_L}d\bar V_L$, an
 \cite[Corollary~1.6]{vH23} the left side is also at least $|K|\log\frac{|N|}{|K|}$ for every convex body $N=-N$. The bound above is the better one if $c_N/|N|>c_K/|K|$, for example if $N$ is a prism; for ellipsoids $N$ van Handel's bound is at least as
 good, if Petty's conjectured inequality for $d=3$ is granted. The method, to average an inequality for projections over the generating measure of a zonoid, is also used in the proofs of van Handel's inequality in \cite{vH23,Xi23}.
 
+\subsection*{Solutions close to a cube; an entropy identity (twelfth pass)}
+\begin{theorem*}
+For every $d\ge3$ there is $\varepsilon_d>0$ such that every convex body $K\subset\R^d$ with $\Pi^2K=cK$, $c>0$, whose surface area measure has a continuous positive density has Banach--Mazur distance at least $1+\varepsilon_d$ from the cube $[-1,1]^d$. For $d=3$ the number
+$\varepsilon_3$ can be chosen such that these bodies have distance at least $1+\varepsilon_3$ from every prism, parallelepipeds included.
+\end{theorem*}
+\noindent The theorem uses no preprint. The density cannot be omitted: products of segments with planar bodies close to a square are solutions close to the cube, and their surface area measures are singular. For a given prism whose base is not a parallelogram the result of the tenth pass above is stronger, since it needs no density.
+
+\smallskip
+\noindent\emph{Consequences, conditional on \cite[Theorem~1]{Aba26a}} (a solution is a linear image of a product of two solutions of lower dimension, or it is real-analytic with positive curvature). (a) Every solution close to $[-1,1]^d$, $d\ge3$, is a linear image of a product of segments and planar bodies, and there is $\varepsilon>0$ such
+that every solution in $\R^3$ whose distance to some prism is less than $1+\varepsilon$ is a prism. (b) In $\R^3$ the strictly convex solutions form a compact set modulo linear maps, and $\sup|\Pi K|\,|K|^{-2}<8$ over this set. (c) For every $d\ge3$ the solutions that are not linear images of products of segments,
+origin-symmetric planar bodies and balls, if there are any, form a compact set modulo linear maps; for $d\ge4$ this also uses the result on direct sums (eleventh pass) and \cite[Corollary~2]{Aba26b}.
+
+\smallskip
+\noindent\emph{Main steps.} Let $f>0$ be a continuous even function on $S^{d-1}$. Choose random points $X_1,\dots,X_d\in S^{d-1}$ with a joint density proportional to $|\det(X_1,\dots,X_d)|\prod_if(X_i)$, and let $a_i$ be the unit normal of the span of all $X_j$ with $j\ne i$. So the $X_i$ are the vertices and the $a_i$ the facets of a random
+simplex. Let $h$ be the differential entropy with respect to the surface measure. Then
+\begin{equation}\label{eq:simplex}
+h(a_1)-h(X_1)=\sum_{m=0}^{d-3}\E\,I_m+\E\log|\det(a_1,\dots,a_d)|-\E\log|\det(X_1,\dots,X_d)|,
+\end{equation}
+where $I_0=I(X_1\vee X_2;\,a_1\,|\,X_1)\ge0$ is a conditional mutual information and $I_m$ is the same quantity after the projection along $X_{d-m+1},\dots,X_d$. (For $d=3$ and discrete laws this is \eqref{eq:entropy}, without the last two terms.) Let $f$ be the density of $S_K$ for a solution $K$. By Cauchy's formula
+$X_1$ and $a_1$ have the laws $\bar V_K$ and $\bar V_{\Pi K}$, the normalised cone-volume measures; for $S_{\Pi K}$ in place of $S_K$ these two laws are exchanged. So the left side of \eqref{eq:simplex} changes its sign if $K$ is replaced by $\Pi K$. We show that near a cube the right side is positive for both bodies, a contradiction.
+
+Let $\mathcal A$ be the mean distance of $S_K$ from the axes. By a linear map we make the medians of the coordinates of the deviations from the axes zero; up to $o(\mathcal A)$ this is then true for $\Pi K$ as well. The difference of the last two terms of \eqref{eq:simplex} is at least $-C\mathcal A$, and it is at least $-o(\mathcal A)$ if, up to $o(\mathcal A)$, all
+deviations are parallel to coordinate planes. If they are not, then $I_0\ge c\mathcal A\log\frac1{\mathcal A}$: there is an event of probability at least $c\mathcal A$ in which both $X_1\vee X_2$ and $a_1$ are in an unusual position, and each of them is in an unusual position only with probability $O(\mathcal A)$. If they are, we project to dimension
+three. Let $X$ and $Y$ be two vertices close to the plane $x_3=0$, let $Z$ be the third one, close to $e_3$, and let $a=Y\vee Z$, $b=X\vee Z$. If the information were much smaller than the probability of such triangles, then an observer at $X$ would see the same picture of the vertices on the line $a$ and of those on a random line close
+to $e_2\vee e_3$; and so would an observer at a second random point $X'$ of $b$. But if the observer goes from $X$ to $X'$, these two pictures are shifted against each other by about the difference of the heights $x_3$ of $X$ and $X'$. So the law of the heights on $a$ is almost invariant under this shift. Hence the heights of two independent vertices on
+$a$ differ, with high probability, by much more than those of $X$ and $X'$. As $a$ and $b$ can be exchanged, the converse is true as well, a contradiction. For prisms all heights are zero; here the density is used. The proof for the other prisms is the same argument, with a positive probability in place of $\mathcal A$.
+
+\smallskip
+\noindent\emph{A sufficient inequality (twelfth pass).} For $K=-K\subset\R^d$ with a continuous positive density $f_K$ of $S_K$ let
+\[
+S(K)=\int\log\bigl(f_Kh_K^{\,d+1}\bigr)\,d\bar V_K-2\log|K| .
+\]
+Up to the normalisation this is an invariant of Paouris and Werner \cite{PW12}; it is the relative entropy of the cone measures of $K$ and of its polar body $K^\circ$, minus $\log(|K||K^\circ|)$. It is invariant under $GL(d)$ and minimal exactly for ellipsoids. \emph{If $S(\Pi K)\le S(K)$ for all solutions $K$ with such a density, with
+equality only for ellipsoids, then all these solutions are ellipsoids}, because $S(K)\ge S(\Pi K)\ge S(\Pi^2K)=S(cK)=S(K)$. If moreover \cite{Aba26a} is correct, the solutions in every dimension are then exactly the linear images of products of segments, origin-symmetric planar bodies and balls. \emph{The inequality is open}, for solutions and for general $K$. At the
+ball it holds to second order: if $h_{K_t}=1+t\psi$ with an even smooth function $\psi=\sum_{l\ge2}\psi_l$ (spherical harmonics), then $S(K_t)-S(\Pi K_t)=\frac{t^2}2\sum_{l\ge4}(\lambda_l-d)(\lambda_l-2d)(1-\mu_l^2)\|\psi_l\|^2+O(t^3)$ with $\lambda_l=l(l+d-2)>2d$ and $|\mu_l|<1$. In a numerical test with about $1500$ bodies of
+revolution, $3\le d\le8$, no violation was found (floating-point arithmetic, no error bounds; evidence only). For $d=3$ and solutions the inequality says that $4\,I(X_1\vee X_2;X_2\vee X_3\,|\,X_1)\ge D(P_1\|P_2)$, where $P_1$ is the law of the random triangle above for $f_K$, $P_2$ is the law of the random triangle whose \emph{sides} are chosen in the same way with $f_{\Pi K}$,
+and $D$ is the relative entropy. Every solution $K\subset\R^3$ with such a density satisfies, for every ellipsoid $E$ with centre $0$ and $\Pi^2E=c_EE$,
+\[
+\int\log\frac{f_K}{f_E}\,d\bar V_E\ \le\ \frac23\log\frac c{c_E}\ \le\ 2\int\log\frac{h_K}{h_E}\,d\bar V_E ,
+\]
+with strict inequalities unless $K$ is a dilate of $E$; the second inequality is a case of the comparison of two solutions above.
+
 \subsection*{Earlier results}
 \begin{itemize}
 \item[(i)] \emph{$\Pi K=TK$ implies $\Pi^2K=|\det T|\,K$.} Let $V_1(K,L)=\frac1d\int h_L\,dS_K$. By Fubini's theorem $V_1(K,\Pi L)=V_1(L,\Pi K)$. With $L=\Pi K$ and Minkowski's inequality, $|\Pi K|=V_1(K,\Pi^2K)\ge|K|^{(d-1)/d}|\Pi^2K|^{1/d}$ (this is
@@ -340,22 +383,26 @@ cylinder.
 \noindent\emph{Still open.} One question, the same in every dimension $d\ge3$: \emph{is every solution of $\Pi^2K=cK$ in $\R^d$ whose support function and boundary are real-analytic, with positive Gauss curvature, an ellipsoid?} If the preprint \cite{Aba26a} is correct, nothing else is left: by its Corollary~2 a positive answer
 for all $d\ge3$ means that the solutions are exactly the linear images of the products of centered segments, origin-symmetric planar bodies and balls. The answer is yes in the following cases: for bodies of revolution (item (ix)) and for all bodies with the symmetry $O(k)\times O(d-k)$ \cite[Theorem~5]{Aba26a}; if $h_K$ or $h_{\Pi K}$ has
 finite angular degree about some axis \cite[Theorem~7]{Aba26a}; and for all bodies that are close to an ellipsoid in the Banach--Mazur distance (for $d=3$ see above, for every $d\ge3$ \cite[Corollary~2]{Aba26b}). In $\R^3$ a real-analytic solution that is not an ellipsoid would satisfy $\frac{3\pi^2}4|K|<c<8|K|$ (Section~\ref{sec:prev}), and it cannot
-be close to a prism whose base is not a parallelogram; for (FP) it is enough to study $\Pi K=\lambda K$ and $\Pi K=\lambda R_{\pi/n}K$ with $R_{2\pi/n}K=K$. By the result on direct sums, with all segments put together in one cube, the solutions close to a direct sum are known if those close to its summands are known. We do not know whether real-analytic
-solutions can be close to a cube of dimension at least $3$.
+be close to a prism; for (FP) it is enough to study $\Pi K=\lambda K$ and $\Pi K=\lambda R_{\pi/n}K$ with $R_{2\pi/n}K=K$. By the result on direct sums, with all segments put together in one cube, the solutions close to a direct sum are known if those close to its summands are known. No real-analytic solution with positive
+curvature is close to a cube of dimension at least $3$ (twelfth pass). So, if \cite{Aba26a,Aba26b} are correct, the unknown solutions, if there are any, form a compact set modulo linear maps, away from all products of segments, planar bodies and balls. Apart from the special cases just named, nothing is known about solutions far from these bodies. It would be enough to prove the inequality $S(\Pi K)\le S(K)$ of the twelfth pass, with
+equality only for ellipsoids.
 
 \noindent\emph{Credits.} For polytopes the theorem is due to Weil \cite{Wei71}. The scheme of proof for bodies close to an ellipsoid is that of \cite{FNRZ11,SZ17}; new as far as we can tell are the theorem without regularity assumptions and the
-estimate of $G$. New as far as we can tell are also the results on solutions close to a prism and close to a direct sum, and the remainder in \eqref{eq:hlawka}; the statement on stationarity and the argument on local attraction are elementary. The comparison of two solutions is new as far as we can tell; its method is known, as explained there. The inequality in (i) and its equality case are due to Schneider (1987), and the product formula in (ii) is known in substance (Weil bodies; Saroglou); the matroid proof of
+estimate of $G$. New as far as we can tell are also the results on solutions close to a prism and close to a direct sum, and the remainder in \eqref{eq:hlawka}; the statement on stationarity and the argument on local attraction are elementary. New as far as we can tell are the theorem on solutions close to a cube, the identity \eqref{eq:simplex} and the use of $S$ for the operator $\Pi$ (twelfth pass; searches of 29~December 2026); the invariant $S$ itself is due to Paouris and Werner \cite{PW12}. That $\Pi^mK$ should tend to the ball for all $K$ with an absolutely continuous surface area measure, $d\ge3$, is called plausible in \cite[\S1]{SZ17}; this would imply that all solutions with a density are ellipsoids. The comparison of two solutions is new as far as we can tell; its method is known, as explained there. The inequality in (i) and its equality case are due to Schneider (1987), and the product formula in (ii) is known in substance (Weil bodies; Saroglou); the matroid proof of
 Weil's theorem is known in substance (Weil also counts facets). In the theorem for general bodies, the statements that a solution that is not a prism is smooth and that the two measures have full support are contained in the earlier text \cite{Vaz26} (18~December 2026), which we did not know; the strict convexity, that is, that the two measures vanish on great circles, was new as far as we can tell. The later preprints of O.~Abas \cite{Aba26a,Aba26b} (27~December 2026) contain the theorem in dimension three in a stronger form, item (ix), and the result on bodies close to an ellipsoid. The entropy inequality, the normal form and the items (iii), (iv), (v), (ix) are new as far as we can tell; the entropy inequality and the normal form are elementary. In (v) the curvature
 tensor of a zonoid and the principal radii of bodies of revolution are known in substance (Weil 1976; Mielke-Sulz 2026).
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-Audit records: \texttt{targets/projection-fixed-points-petty/AUDIT.md} (tenth and eleventh pass);\\
+Audit records: \texttt{targets/projection-fixed-points-3/AUDIT.md} (twelfth pass);\\
+\texttt{targets/projection-fixed-points-petty/AUDIT.md} (tenth and eleventh pass);\\
 \texttt{targets/projection-body-fixed-points-3d/AUDIT.md} (eighth and ninth pass, dimension three);\\
 \texttt{targets/projection-body-fixed-points/AUDIT.md} (first to sixth passes);\\
 \texttt{targets/busemann-petty-8-revolution/AUDIT.md} (seventh pass, item (ix)).\\
-Papers (they do not contain the tenth and the eleventh pass): Curated by Paata Ivanisvili, \emph{Fixed points of the projection body operator in dimension three that are not strictly convex}
+Papers (they do not contain the tenth and the eleventh pass): Curated by Paata Ivanisvili, \emph{Entropy of random simplices and fixed points of the projection body operator near a cube}
+(\texttt{paper/\allowbreak projection-body-entropy/\allowbreak main.pdf}, version~1.0, 26~pp.; draft, paper audit pending; it contains the twelfth pass with complete proofs);\\
+\emph{Fixed points of the projection body operator in dimension three that are not strictly convex}
 (\texttt{paper/\allowbreak projection-body-fixed-points-3d/\allowbreak main.pdf}, version~1.2, 17~pp.; final, two independent paper audits; it contains the eighth and the ninth pass; its Section~9, the ninth pass, was added after the paper audits and has the two checks named in the audit record);\\
 \emph{Fixed points of the projection body operator in $\R^3$: finitely many atoms, bodies of revolution and a scalar equation}
 (\texttt{paper/\allowbreak projection-body-fixed-points/\allowbreak main.pdf}, version~4.2, 41~pp.; final, two independent paper audits for each of versions~1--4; it contains the first to sixth passes, and version~4.1 adds a note on
@@ -395,6 +442,7 @@ Math. Soc., Providence, RI, 2005.
 operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s00222-025-01342-z; arXiv:2408.08171.
 \bibitem[OMS21]{OMS21} O.~Ortega-Moreno, F.~E.~Schuster, \emph{Fixed points of Minkowski valuations}, Adv. Math.
 \textbf{392} (2021), 108017, DOI 10.1016/j.aim.2021.108017; arXiv:2104.11552.
+\bibitem[PW12]{PW12} G.~Paouris, E.~M.~Werner, \emph{Relative entropy of cone measures and $L_p$ centroid bodies}, Proc. Lond. Math. Soc. (3) \textbf{104} (2012), no.~2, 253--286, DOI 10.1112/plms/pdr030; arXiv:0909.4361.
 \bibitem[Sar15]{Sar15} C.~Saroglou, \emph{On the shape of a convex body with respect to its second projection body}, Adv. in Appl. Math.
 \textbf{67} (2015), 55--74, DOI 10.1016/j.aam.2015.03.004; arXiv:1409.4347.
 \bibitem[SZ17]{SZ17} C.~Saroglou, A.~Zvavitch, \emph{Iterations of the projection body operator and a remark on Petty's
