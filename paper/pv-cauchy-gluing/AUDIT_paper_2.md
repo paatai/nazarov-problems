@@ -1,0 +1,452 @@
+Curated by Paata Ivanisvili
+
+**Verdict: ACCEPT WITH FIXES.** No fatal and no major issue. 8 minor issues (6 in the paper, 2 on the sheet), 5 cosmetic ones. All theorems and lemmas are true as stated, and their proofs are complete. The fixes concern one sentence after Theorem 1.5, one line of Definition 1.6, a missing word in the last sentence of Proposition 1.7, the last sentence of Remark 7.2, and Section 1.8.
+
+The statement "typical solutions have no hidden continuum" (O2 of audit_hostile.md) is **correct**. It is not in the paper; the text of a new Proposition 4.2 with a complete proof is in issue 2.
+
+Read: `paper/pv-cauchy-gluing/main.tex`, md5 2d98e1c10a2f93b3d4cc850bb43070a7, 14 pages (branch cursor/nazarov-48h-hunt-3ca5, commit efcd7647c; unchanged in 6c9f31e88). Audit 2, started 2026-12-30 04:45 PT, finished 2026-12-30 05:09 PT. The report of auditor 1 was not opened.
+
+# N054, paper audit 2: "Positive measures with vanishing Cauchy transform: gluing data, hidden continua and typical solutions"
+
+## 1. Table of the statements
+
+| statement | verdict | what was done |
+|---|---|---|
+| (1.1) = [N054, (B)] | quoted correctly | compared with the sheet: "elementary" there means disjoint C¹ arcs and a polynomial of degree less than the number of arcs, so it is the class 𝓕 |
+| Lemma 2.1 | VALID | uniform structure, completeness, 𝒮 closed in 𝓜∖{0}, metric with 1/mass: derived again |
+| Lemma 2.2 | VALID | area theorem, normal family, motion id+χ(j−id), 2ν(K(2t)) < s: derived again (twice) |
+| Lemma 2.3 | VALID | T_h: (T1)–(T3), all types of corners, angle π at the ends, the two surfaces agree off small discs, s/4 and s/2 |
+| Lemma 2.4 | VALID | all five steps derived again (twice); order of the choices (first M, then a, b) is right; own numerical test, section 4 |
+| Theorem 1.1 (a), (b), (c) | VALID | limit maps T_n, separation (3.2) with the constant 16, maximal arcs, density |
+| Theorem 1.2 (a), (b), Remark 4.1 | VALID | 𝒰(B′) open and dense; V_s[ν′] ∩ 𝒜_k = ∅ with the numbers 5/16k, 1/8k, r/4; Baire; 𝒮(B) |
+| Lemma 5.1 | VALID | (new text, read before only by its author) subharmonic extension, count of the mass, equation, steps (1), (2) for the boundary of N |
+| Theorem 1.3 (a), (b) | VALID | charts, van Kampen, not parabolic because cap K₀ > 0; in 5.3 the hypotheses (i)–(iii), the mass 2L/2π, the sizes (sum < 7s/20), the centre in the convex hull |
+| Definition 1.4, (1.2) | VALID | prime ends, almost every line is generic, the two sufficient conditions for (1.2) |
+| Theorem 1.5 (a) | VALID | energy, coarea formula with (1.2), divergence, limit c₀ → −∞, equation; N of positive area is allowed |
+| Theorem 1.5 (b), Remark 6.1 | VALID | (6.4), closed subgroup Σ, v₀ determines f′; example with K₀ = −K₀ |
+| Theorem 1.5 (c) | VALID | formula for α_θ checked; [AB, Theorem 6] read in the original; see improvement a |
+| Text after Theorem 1.5 | VALID WITH FIX | issue 3 |
+| Definition 1.6 | VALID WITH FIX | issue 4; no theorem depends on it |
+| Lemma 7.1, Proposition 1.7 | VALID WITH FIX | proofs correct; one hypothesis is missing in the last sentence, issue 5 |
+| Theorem 1.8 (a), (b) | VALID | disc and segment of the capacity t; ν ~ ν′ with (1.3) from Lemma 5.1 |
+| Remark 7.2 | VALID WITH FIX | issue 6 |
+| Section 1.8 | VALID WITH FIX | issue 1 |
+| O2 (typical solutions, not in the paper) | VALID | section 3 |
+| Sheet N054, (M)(a)–(e), brief proofs, open points | VALID WITH FIX | agrees with the paper; issues 12, 13 |
+
+## 2. Issues
+
+Every old text occurs exactly once in the file. The patched paper compiles without warnings (15 pages), the patched sheet without undefined references (41 pages). Files: `n054_AUDIT_gluing_2_code/issues.py`, `opt.py` (all texts), `main_patched.tex` (issues 1–11 and the improvements a–e), `sheet_patched.tex`.
+
+### Issue 1 (minor)
+
+**Place.** Section 1.8, first paragraph, last sentence.
+
+**What is wrong.** "We do not know which of the two is typical" is not a meaningful open question for $\cS$ and is answered for $\cS(B)$. (i) In $\cS$ a typical solution has the support $\C$ (Theorem 1.2(a)), and $\sim$ is defined only for compact supports; so by Definition 1.6 a typical solution is related to no other one. (ii) In $\cS(B)$ a typical solution is related only to its images under maps $az+b$. This is the statement O2 of audit_hostile.md; I am its second reader, and it is correct (section 3 of this report). (iii) On the other hand, of the data that Proposition 1.7 lists only the total mass is left if the support is a disc. The text should say all this.
+
+paper/pv-cauchy-gluing/main.tex, line 167. Old:
+
+```latex
+We do not know which of the two is typical.
+```
+
+New:
+
+```latex
+For a typical $\nu\in\cS(B)$ there is no continuum $N$ with \eqref{eq:plus}, by Proposition~\ref{prop:nohole}. So $\nu\sim\nu'$ holds only if $\nu'$ is the image of $\nu$ under a map $z\mapsto az+b$, and the natural map that takes $\nu$ to its class, for the equivalence relation generated by $\sim$, separates the typical solutions in $\cS(B)$ up to such maps. But this map is not a description. Of the data in Proposition~\ref{prop:natural} only the total mass is left if $\supp\nu=\overline B$, and we do not know explicit natural data that determine a typical solution in $\cS(B)$. (A typical solution in $\cS$ does not have compact support, and the relation $\sim$ says nothing about it.)
+```
+
+### Issue 2 (minor (addition that issue 1 needs))
+
+**Place.** Section 4, after Remark 4.1, and Section 1.4, last paragraph.
+
+**What is wrong.** The statement on typical solutions, with a complete proof. It is stronger than O2: $\nu(N)=0$, $\partial N\subset\supp\nu$ and "full" are not needed.
+
+paper/pv-cauchy-gluing/main.tex, line 335. Old:
+
+```latex
+The support of a solution that is carried by finitely many arcs is not $\C$ and not a disc.
+\end{remark}
+```
+
+New:
+
+```latex
+The support of a solution that is carried by finitely many arcs is not $\C$ and not a disc.
+\end{remark}
+
+A typical solution also has no continuum of the kind that is constructed in Section~\ref{s:hidden}.
+
+\begin{proposition}\label{prop:nohole}
+For $\nu\in\cS$ let $\widehat U_\nu(z)=\int\bigl(\log|z-w|-\log^+|w|\bigr)\,d\nu(w)$; for compact support this is $U_\nu$ up to a constant. For a typical $\nu\in\cS$, and also for a typical $\nu\in\cS(B)$, there are no number $u_0$ and no compact connected set $N$ with more than one point such that $\widehat U_\nu=u_0$ on $N$ and $\widehat U_\nu\ge u_0$ in a neighbourhood of $N$.
+\end{proposition}
+
+\begin{proof}
+For $k\in\N$ let $\mathcal H_k$ be the set of all $\nu\in\cS$ for which there are such $N$ and $u_0$ with $N\subset\{|z|\le k\}$, $\diam N\ge\frac1k$, and $\widehat U_\nu\ge u_0$ at all points whose distance from $N$ is less than $\frac1k$. Every $\nu$ for which there are such $N$ and $u_0$ belongs to some $\mathcal H_k$. The solutions $\nu'\in\cF_0$ all of whose arcs have diameters less than $\frac1k$ are dense in $\cS$ by Lemma~\ref{lem:cut}, and those of them whose arcs lie in $B$ are dense in $\cS(B)$, see the proof of Theorem~\ref{thm:typical}(b). We show that \emph{such a $\nu'$ is not in the closure of $\mathcal H_k$.} Then the closures of $\mathcal H_k$ in $\cS$ and of $\mathcal H_k\cap\cS(B)$ in $\cS(B)$ have no inner points, and the proposition follows from Baire's theorem.
+
+Suppose that $\nu_n\in\mathcal H_k$ and $\nu_n\to\nu'$, and let $N_n$, $u_n$ be the sets and the numbers for $\nu_n$. There are motions $S_n$ of sizes $s_n\to0$ such that $\sigma_n=(S_n)_*\nu_n$ satisfies $d_n=\|\sigma_n-\nu'\|\to0$. We pass to a subsequence for which the sets $N_n$ converge in the Hausdorff metric. The limit $N$ is compact and connected, and $\diam N\ge\frac1k$. By $C$ we denote constants that depend only on $k$ and $\nu'$.
+
+\emph{The potentials.} The map $S_n$ changes distances by factors in $[1-s_n,1+s_n]$, and $\bigl|\log^+|S_n(w)|-\log^+|w|\bigr|\le s_n$. So $\bigl|\widehat U_{\sigma_n}\circ S_n-\widehat U_{\nu_n}\bigr|\le Cs_n$. Let $E_n$ be the set of all $z$ with $|z|\le k+1$ and $|\widehat U_{\sigma_n}(z)-\widehat U_{\nu'}(z)|>Cd_n+d_n^{1/2}$. For $|z|\le k+1$ we have $\bigl|\log|z-w|-\log^+|w|\bigr|\le C+\log^+\frac1{|z-w|}$. So $\int\log^+\frac1{|z-w|}\,d|\sigma_n-\nu'|(w)>d_n^{1/2}$ for $z\in E_n$. Let $K\subset E_n$ be a compact set with the capacity $\kappa>0$, and let $\mu$ be its equilibrium measure. Then $\int\log\frac1{|z-w|}\,d\mu(z)\le\log\frac1\kappa$ for all $w$, hence $\int\log^+\frac1{|z-w|}\,d\mu(z)\le\log\frac1\kappa+C$ for all $w$. Integration with respect to $|\sigma_n-\nu'|$ gives $d_n^{1/2}\le d_n\bigl(\log\frac1\kappa+C\bigr)$. So there are numbers $\kappa_n\to0$ such that every compact subset of $E_n$ has a capacity of at most $\kappa_n$, and the area of $E_n$ is at most $\pi\kappa_n^2$.
+
+\emph{The values on $N$.} The function $\widehat U_{\nu'}$ is continuous. Let $z\in N$ and $0<r<\frac1{4k}$. There are $z_n\in S_n(N_n)$ with $z_n\to z$. The diameter of the connected set $S_n(N_n)$ is greater than $2r$. So the part of $S_n(N_n)$ in the disc $\overline{B(z_n,r)}$ contains a compact connected set of diameter at least $r$, and its capacity is at least $\frac r4$. For large $n$ this set is not contained in $E_n$. So there is a point $y_n\in S_n(N_n)$ with $|y_n-z_n|\le r$ and $|\widehat U_{\nu'}(y_n)-u_n|\le C(s_n+d_n)+d_n^{1/2}$. In particular the numbers $u_n$ are bounded, and we may assume that they converge to a number $u_0$. Then $\widehat U_{\nu'}(y)=u_0$ for a point $y$ with $|y-z|\le r$. As $r$ is arbitrarily small, $\widehat U_{\nu'}(z)=u_0$ for all $z\in N$.
+
+\emph{The values near $N$.} Let $\dist(z,N)<\frac1k$. For large $n$ the distance of $S_n^{-1}(z)$ from $N_n$ is less than $\frac1k$. So $\widehat U_{\sigma_n}(z)\ge u_n-Cs_n$, and if $z\notin E_n$, then $\widehat U_{\nu'}(z)\ge u_n-C(s_n+d_n)-d_n^{1/2}$. Since the areas of the sets $E_n$ tend to $0$, almost every $z$ is outside of $E_n$ for infinitely many $n$. So $\widehat U_{\nu'}\ge u_0$ almost everywhere in this neighbourhood of $N$, and by continuity everywhere in it.
+
+So every point of $N$ is a local minimum of $\widehat U_{\nu'}$. Off the arcs of $\nu'$, a connected set, this function is harmonic and not constant; so it has no local minimum there. Hence $N$ is contained in the union of the arcs, and since $N$ is connected, in one of them. This contradicts $\diam N\ge\frac1k$.
+\end{proof}
+```
+
+paper/pv-cauchy-gluing/main.tex, line 103. Old:
+
+```latex
+and this is why every solution on a line has a comb-like domain.
+```
+
+New:
+
+```latex
+and this is why every solution on a line has a comb-like domain. A typical solution also has no hidden continuum of the kind that is described in Section~\ref{ss:hidden}, see Proposition~\ref{prop:nohole}.
+```
+
+### Issue 3 (minor)
+
+**Place.** Section 1.5, paragraph after Theorem 1.5.
+
+**What is wrong.** The sentence is false as it stands. Definition 1.4 allows to leave closed sets of angles of length 0 out of $\mathcal L_0$. Example: $H=0$ on $\R/2\pi\Z$ with $v\mapsto-v$ (arcsine measure), $\mathcal L_0=\mathcal L\setminus\{\pm v_1\}$ for any $v_1\in(0,\pi)$. Then $X$ is the sphere without one point, (1.2) holds, the inclusion is a normalized $f$, and $\nu_{X,f}$ is always the same measure. So this solution occurs infinitely often, and no slit is glued to itself. Moreover $H$ and $H+c$, and rotations of $J$, give the same solutions.
+
+paper/pv-cauchy-gluing/main.tex, line 142. Old:
+
+```latex
+Apart from slits that are glued to themselves and change nothing in $X$, every solution occurs in it only finitely often up to maps $z\mapsto az+b$.
+```
+
+New:
+
+```latex
+If we do not distinguish foldings whose functions $H$ and whose partners agree for almost every $v$, up to a rotation of $J$ and an additive constant of $H$, every solution occurs in it only finitely often up to maps $z\mapsto az+b$; this follows from the proof of (b).
+```
+
+### Issue 4 (minor)
+
+**Place.** Definition 1.6, (1.3), and the sentence after the definition.
+
+**What is wrong.** (1.3) is asked also if $N$ and $N'$ are points. Then $\nu\sim A_*\nu$ for $A(z)=az+b$ needs a point $x\in\supp\nu$ with $U_\nu\ge U_\nu(x)$ near $x$. A potential is only upper semicontinuous, and nothing in the paper shows that every solution has such a point; I do not expect it (on a line one can try a comb $H$ whose lower envelope has its local minima only at limit points of teeth). So "natural data do not change under maps $z\mapsto az+b$" is not proved, and without such a point not even $\nu\sim\nu$ holds. (1.3) is needed only for continua.
+
+paper/pv-cauchy-gluing/main.tex, line 146. Old:
+
+```latex
+such that $h_*\nu=\nu'$, $U_{\nu'}\circ h=U_\nu+\mathrm{const}$, and
+```
+
+New:
+
+```latex
+such that $h_*\nu=\nu'$, $U_{\nu'}\circ h=U_\nu+\mathrm{const}$, and, if $N$ and $N'$ are full continua,
+```
+
+### Issue 5 (minor)
+
+**Place.** Proposition 1.7, last sentence.
+
+**What is wrong.** In this paper an arc is a $C^1$ arc, and "carried" does not mean "filled". The proof (Section 7.1) treats disjoint analytic arcs. For a solution that is only carried by $C^1$ arcs the points of the support need not be regular, and nothing is proved.
+
+paper/pv-cauchy-gluing/main.tex, line 156. Old:
+
+```latex
+So the combs and the plane trees of the solutions that are carried by finitely many arcs, and the foldings
+```
+
+New:
+
+```latex
+So the combs and the plane trees of the solutions that are carried by finitely many disjoint analytic arcs, for example of the solutions in $\cF$, and the foldings
+```
+
+### Issue 6 (minor)
+
+**Place.** Remark 7.2, last sentence.
+
+**What is wrong.** The remark shows only that the open sets $\C\setminus\supp\nu^N$ and $\C\setminus\supp\nu^{N'}$ are conformally equivalent. "The data in (b)" are the open set itself and the potential in it. These are different for $\nu^N$ and $\nu^{N'}$, so the last sentence does not follow.
+
+paper/pv-cauchy-gluing/main.tex, line 474. Old:
+
+```latex
+So (a) remains true for maps $D$ that use natural data and the data in (b) together.
+```
+
+New:
+
+```latex
+So (a) remains true for maps $D$ that use, besides natural data, also the open set $\C\setminus\supp\nu$ and the potential in it, but these only up to conformal maps and additive constants.
+```
+
+### Issue 7 (cosmetic)
+
+**Place.** Abstract.
+
+**What is wrong.** Theorem 1.5 needs also the condition (1.2) on the level sets; the abstract names only "locally finite".
+
+paper/pv-cauchy-gluing/main.tex, line 48. Old:
+
+```latex
+one gets a list, for gluing rules that are locally finite, and the embedding can be omitted
+```
+
+New:
+
+```latex
+one gets a list, for locally finite gluing rules for which almost all level curves are closed, and the embedding can be omitted
+```
+
+### Issue 8 (cosmetic)
+
+**Place.** Section 1.2, after the definition of $V_s[
+u]$.
+
+**What is wrong.** Motions and $V_s[\nu]$ are defined for $s<\frac14$ only, but Theorem 1.3(b) and Lemmas 2.2--2.4 say "$s>0$".
+
+paper/pv-cauchy-gluing/main.tex, line 75. Old:
+
+```latex
+are a base of the neighbourhoods of $\nu$; here $\|\cdot\|$ is the total variation.
+```
+
+New:
+
+```latex
+are a base of the neighbourhoods of $\nu$; here $\|\cdot\|$ is the total variation. Statements on motions of size $s$ or on $V_s[\nu]$ for all $s>0$ are meant for $0<s<\frac14$.
+```
+
+### Issue 9 (cosmetic)
+
+**Place.** Section 5.3, Step 1.
+
+**What is wrong.** The translation may lead out of $V_{s_1}[\nu]$ if $\nu_1$ was chosen with $s_1$ itself.
+
+paper/pv-cauchy-gluing/main.tex, line 392. Old:
+
+```latex
+By Lemma~\ref{lem:cut} there is $\nu_1\in\cF_0\cap V_{s_1}[\nu]$, and after a small translation $0$ is not on the arcs of $\nu_1$.
+```
+
+New:
+
+```latex
+By Lemma~\ref{lem:cut}, with a number smaller than $s_1$, and by a small translation we get $\nu_1\in\cF_0\cap V_{s_1}[\nu]$ such that $0$ is not on the arcs of $\nu_1$.
+```
+
+### Issue 10 (cosmetic)
+
+**Place.** Remark 6.1.
+
+**What is wrong.** $c_1$ is a point of the unit circle in Section 5.2, not a number $v\in\R/2\pi\Z$.
+
+paper/pv-cauchy-gluing/main.tex, line 447. Old:
+
+```latex
+Change only one value of $H=0$: let $H(c_1)=1$, and glue the two sides of the slit $\{v=c_1,0<u\le1\}$ to each other
+```
+
+New:
+
+```latex
+Let $c_1=e^{iv_1}$. Change only one value of $H=0$: let $H(v_1)=1$, and glue the two sides of the slit $\{v=v_1,\,0<u\le1\}$ to each other
+```
+
+### Issue 11 (cosmetic)
+
+**Place.** Remark 4.1.
+
+**What is wrong.** Grammar ("A solution ..., a solution ..., and a solution ... has"; "So these solutions belong").
+
+paper/pv-cauchy-gluing/main.tex, line 335. Old:
+
+```latex
+A solution that fills finitely many arcs, a solution as in Theorem~\ref{thm:list}, and a solution as in Theorem~\ref{thm:embedding} has a density
+```
+
+New:
+
+```latex
+Every solution that fills finitely many arcs, and every solution as in Theorem~\ref{thm:list} or in Theorem~\ref{thm:embedding}, has a density
+```
+
+### Issue 12 (minor)
+
+**Place.** Sheet N054, (M)(d).
+
+**What is wrong.** The same point as in issue 4.
+
+problems/N054-…/problem.tex, line 378. Old:
+
+```latex
+and if the potentials are constant on $N$, $N'$ and not smaller near these sets.
+```
+
+New:
+
+```latex
+and if, unless $N$ and $N'$ are points, the potentials are constant on $N$, $N'$ and not smaller near these sets.
+```
+
+### Issue 13 (minor)
+
+**Place.** Sheet N054, end of the paragraph "What this excludes, and what it does not exclude" after (M), and the item "Typical solutions" under "What is open".
+
+**What is wrong.** The same point as in issue 1. (On the sheet the levels at all points where the lines end are natural data; so for a disc as support the mass and these levels are left.)
+
+problems/N054-…/problem.tex, line 381. Old:
+
+```latex
+We do not know whether natural data determine a typical solution.
+```
+
+New:
+
+```latex
+For a typical solution in $\mathcal S(B)$ there is no continuum $N$ as in (d); this is another application of Baire's theorem, and it is proved in the paper. So such a solution is related, in the sense of (d), only to its images under maps $z\mapsto az+b$, and natural data, all of them together, separate the typical solutions in $\mathcal S(B)$ up to these maps. This is an abstract statement: the support of a typical solution is a disc, and of the data named in (d) only the mass and the levels at which the lines from infinity reach the disc are left. We do not know explicit natural data that determine a typical solution.
+```
+
+problems/N054-…/problem.tex, line 580. Old:
+
+```latex
+Does the comb, or do other natural data, determine a typical solution? By (M)(d) they do not separate all solutions.
+```
+
+New:
+
+```latex
+Are there explicit natural data, for example the comb of Theorem~1, that determine a typical solution in $\mathcal S(B)$? In an abstract sense natural data do so, see the end of (M). They do not separate all solutions, (M)(d).
+```
+
+## 3. The statement on typical solutions (second reader)
+
+**Where it is.** `targets/cauchy-transform-zero-6/audit_hostile.md`, O2; statement in `second_reader_O2.md`. The paper and the sheet do not contain it. They only say that it is not known whether natural data determine a typical solution.
+
+**Question (1): is it true? Yes**, for 𝒮(B) and for 𝒮, and in a stronger form: for a typical ν there is no compact connected set N with more than one point such that U_ν = u₀ on N and U_ν ≥ u₀ near N. The hypotheses ν(N) = 0, ∂N ⊂ supp ν and "full" are not needed.
+
+I had seen the auditor's proof before I wrote mine, so this is a second complete check and not a blind reconstruction. The proof in issue 2 is mine. It avoids one step of the auditor: he shows that the sets 𝓗_k are closed, and for this he has to put a lower bound for capacities into their definition. It is enough that a solution ν′ ∈ 𝓕₀ with arcs of diameter < 1/k is not in the closure of 𝓗_k.
+
+**The points that carry the proof** (each one checked):
+1. Convergence in 𝒮 gives ‖(S_n)_*ν_n − ν′‖ = d_n → 0 in *total variation*. So the potentials differ by more than √d_n only on a set whose compact subsets have capacity ≤ C·exp(−1/√d_n). With weak convergence only, this would be false.
+2. A continuum of diameter ≥ r has capacity ≥ r/4. So N_n contains, near each of its points, points at which U_{ν′} is close to u_n. This gives U_{ν′} = u₀ on the limit N. (The principle of descent alone gives only U_{ν′} ≥ u₀ on N.)
+3. U_{ν′} ≥ u₀ near N comes from area(E_n) → 0 and the continuity of U_{ν′}. The fixed width 1/k of the neighbourhood is needed here.
+4. U_{ν′} is harmonic and not constant off its arcs, and the complement of the arcs is connected. So N lies in one arc of diameter < 1/k, a contradiction.
+5. The solutions ν′ of this kind are dense in 𝒮 and, with arcs in B, in 𝒮(B): Lemma 2.3 and the proof of Theorem 1.2(b).
+
+**The auditor's proof**, line by line: closedness of HH_k (subadditivity of 1/log(c/cap), capacity of S_n(F_n) ≥ (1−s_n)·cap F_n, mean values for (1)), no inner points, meager union: correct.
+
+**No conflict with Theorems 1.3(b) and 1.8(a).** In a small neighbourhood of a ν′ with arcs of diameter < 1/k there are solutions with a hidden continuum N, but none of them is in 𝓗_k: N has a diameter < 1/k, or the neighbourhood with U ≥ u₀ is narrower than 1/k, or N leaves the disc |z| ≤ k. The solutions with a hidden continuum are dense and meager.
+
+**Question (2): do natural data separate typical solutions? In an abstract sense yes.** If ν ∈ 𝒮(B) is typical and ν ~ ν′, then N is a point, so h(z) = az+b (proof of Proposition 1.7). So the map that takes ν to its class is natural and separates the typical solutions in 𝒮(B) up to maps az+b. But it is not a description: the support is a disc, there are no regular points, and of the data named in Proposition 1.7 only the total mass is left. This should be said (issues 1 and 13), or the result is easily misread.
+
+## 4. Attempts to refute
+
+- *Lemma 2.4.* `n054_AUDIT_gluing_2_code/new_arc.py`: ν = arcsine measure of [−1,1], four points w (two of them close to the arc or to its end), four masses M, two radii δ. For δ → 0 at fixed M: length/|a−b| → 1, the arc stays in B(w,δ), the masses are exact up to rounding, and the shift and the Lipschitz constant of S−id are proportional to M (for w = 0.3+0.8i: 0.11 and 0.18 at M = 0.1; 0.0041 and 0.0075 at M = 0.004). If M is small compared with |F(w)|δ, there is no arc from a to b. So δ has to depend on M, as the lemma says.
+- *Lemma 5.1.* N with inner points, N nowhere dense, N a segment inside of a line of the support, N with ∂N of positive area: each case goes through steps (1), (2).
+- *Theorem 1.3(a).* K₀ finite: X is the plane, no continuum. K₀ of positive length: then ν_X(X) < 1, and N gets the charge 1−ν_X(X). So the construction needs both "length 0" and "positive capacity".
+- *Theorem 1.5(b).* An automorphism that is not visible in H: Remark 6.1. *Text after Theorem 1.5:* refuted, issue 3.
+- *Theorem 1.8.* A single solution in 𝓕 is not a counterexample, Section 1.8 says so.
+
+## 5. Sources
+
+Opened: [AB] (Theorem 6 on p. 112: "A set E is a null-set of class N_D if and only if every univalent function in the complement of E is linear"; slit maps on pp. 109–112), [JN] (p. 4 of the arXiv version: quotation exact), [MPV] (journal version, p. 306: quotation exact), [Ham] (Section 5, p. 341: credit correct), [ILRS] (title, authors), [Leu] (abstract: closed set, positive capacity, Dirichlet regular: credit correct), [Arc] version 2, [N054]. The data of [AB], [Bis], [Bis2], [Ham], [JN], [MPV], [Leu] agree with the DOI registries. Not opened: [AS], [LR], the text of [Bis] and [Bis2].
+
+## 6. Formal points
+
+In order: "Curated by Paata Ivanisvili" on page 1 and in the PDF data; acknowledgments sentence as prescribed; no e-mail addresses; no other product or company names; no undefined references, no overfull boxes; my build gives the same text as the PDF in the branch.
+
+## 7. Optional improvements
+
+**a.** Section 6.3, proof of Theorem 1.5(c), second paragraph. With the two slit maps of [AB] alone the proof becomes self-contained; [AS], which nobody has opened, is then not needed (delete it from the references). Line 453. Old:
+
+```latex
+By classical results on extremal conformal maps (Gr\"otzsch; see \cite{AB} and \cite[Chapter~III]{AS}) there are for every $\theta\in[0,\pi)$ an injective holomorphic function $p_\theta(z)=z+\frac{\alpha_\theta}z+\dots$ on $f(X)$, which maps it onto the complement of slits in one direction, and numbers $A_0$, $B_0$ with $\alpha_\theta=A_0+B_0e^{2i\theta}$; moreover $B_0=0$ only if every injective holomorphic function on $f(X)$ is a M\"obius map. So here $B_0\ne0$, and the maps $p_\theta\circ f$ are infinitely many different normalized maps.
+```
+
+New:
+
+```latex
+Let $p(z)=z+\frac\alpha z+\dots$ and $q(z)=z+\frac\beta z+\dots$ be the injective holomorphic functions that map $f(X)$ onto the complement of horizontal and of vertical slits. They are limits of the corresponding functions for an exhaustion of $f(X)$ by regions with analytic boundary curves, and $\alpha\ne\beta$, because $N$ is not removable \cite[pp.~109--112]{AB}. For $\theta\in[0,\pi)$ let
+\[
+p_\theta=e^{i\theta}(\cos\theta\,p-i\sin\theta\,q)=z+\frac{\alpha_\theta}z+\dots,\qquad\alpha_\theta=\frac{\alpha+\beta}2+e^{2i\theta}\,\frac{\alpha-\beta}2 .
+\]
+For a region with analytic boundary curves $\Im(e^{-i\theta}p_\theta)=\cos\theta\,\Im p-\sin\theta\,\Re q$ is constant on every boundary curve. So $p_\theta$ maps the boundary curves into segments, and by the argument principle it takes every value off these segments exactly once; hence it is injective. By a limit this is true for $f(X)$. The numbers $\alpha_\theta$ are different, so the maps $p_\theta\circ f$ are infinitely many different normalized maps.
+```
+
+**b.** Theorem 1.3(b), last formula: the constant is 0, because both potentials are m log|z| + o(1) and h(z) = z + O(1/z). Line 111. Old:
+
+```latex
+$h_*\nu^N=\nu^{N'}$ and $U_{\nu^{N'}}\circ h=U_{\nu^N}+\mathrm{const}$.
+```
+
+New:
+
+```latex
+$h_*\nu^N=\nu^{N'}$ and $U_{\nu^{N'}}\circ h=U_{\nu^N}$.
+```
+
+**c.** Section 5.1: the heading is the last line of page 9. One sentence after it helps. Line 340. Old:
+
+```latex
+\subsection{Surfaces with a hole}\label{ss:hole}
+```
+
+New:
+
+```latex
+\subsection{Surfaces with a hole}\label{ss:hole}
+The following lemma is used for both parts of Theorem~\ref{thm:hidden}.
+```
+
+**d.** Section 1.7: the same at the end of page 3. Line 144. Old:
+
+```latex
+\subsection{Natural data do not separate the solutions}\label{ss:natural}
+```
+
+New:
+
+```latex
+\subsection{Natural data do not separate the solutions}\label{ss:natural}
+We now define which data do not see a continuum without charge.
+```
+
+**e.** Abstract, last sentence: with Proposition 4.2 one can add the third property. Line 48. Old:
+
+```latex
+and has no arc on which its density is bounded from below.
+```
+
+New:
+
+```latex
+has no arc on which its density is bounded from below, and has no continuum without charge of the kind used above.
+```
+
+## 8. Log
+
+Letters A to E in the log are the issues 3, 6, 5, 1 and 4.
+
+- 2026-12-30 04:45 PT: rules read, md5 confirmed.
+- 04:45 PT, Section 1 read (statements, definitions); Section 2.1, (2.1), Lemma 2.1 (uniform structure, completeness, S closed in M\{0}, metric with 1/mass, density of F) derived again: correct. The statement "typical solutions have no hidden continuum" is not in the paper (Section 1.8 leaves it open); to be looked for on the sheet and in the target.
+- 04:46 PT, Lemma 2.2 (area theorem, normal family, motion id+chi(j-id), masses) and Lemma 2.3 (tree T_h: (T1)-(T3), at most one horizontal edge per vertex, all types of corners, angle pi at the ends, comparison, s/4 and s/2) derived again: correct.
+- 04:46 PT, Lemma 2.4, Steps 1-5 (T_j = cosh of the primitive, arcsine push-forward, L_ww injective by the Dirichlet integral, P_{ww,M} -> (z-w)Q, new arc in the coordinate x, signs and masses, motion S) derived again: correct.
+- 04:47 PT, Section 3 (choice of s_n, eta_n, delta_n; T_n; separation (3.2); (b) with maximal arcs; (c)) and Section 4 (U(B') open and dense; V_s[nu'] does not meet A_k: numbers 5/16k, 1/8k, r/4, (1-s)2r > r; Baire; S(B); Remark 4.1) derived again: correct. Theorems 1.1 and 1.2 are proved.
+- 04:48 PT, Lemma 5.1 (potential, equation, boundary of N, steps (1), (2)), recovery of N, Section 5.2 (surface X, charts z_k, simply connected, not parabolic because K_0 has positive capacity, hypotheses (i)-(iii)) derived again: correct. Theorem 1.3(a) is proved.
+- 04:49 PT, Section 5.3 (Steps 1-4; K_1 has length 0 and positive capacity; masses 2L/2pi; hypotheses of Lemma 5.1 on X; sizes s_1+s_1+s_1+3s_1 plus products < 7s_1 < s; centre in the convex hull) derived again: correct. Theorem 1.3 is proved. Optional: the constant in (b) is 0, because h(z)=z+O(1/z).
+- 04:50 PT, Section 6.1 (energy, coarea with (1.2), divergence, limit c_0 -> -infinity, equation), Section 6.2 ((6.4), closed subgroup Sigma, v_0 determines f'), Remark 6.1: correct. ISSUE A (minor, introduction, after Theorem 1.5): the sentence "Apart from slits that are glued to themselves ... every solution occurs in it only finitely often" is false as it stands: Definition 1.4 allows to leave closed null sets out of L_0 (example: arcsine measure, H=0, v ~ -v, L_0 = L without {+-v_1}: X loses one point, f stays injective, same solution; infinitely many foldings), and H+const, rotations. Repair: identify foldings with the same H and partners for almost every v up to rotation and constants; the proof of (b) then gives the finiteness.
+- 04:51 PT, Section 6.3 ((c): alpha_theta = (a_0+a_{pi/2})/2 + e^{2 i theta}(a_0-a_{pi/2})/2, span zero iff removable; then (b)) and Lemma 7.1: correct, apart from the check of the two sources.
+- 04:52 PT, Section 7 (Proposition 1.7, Theorem 1.8 (a), (b)): proofs correct. ISSUE B (minor, Remark 7.2, last sentence): proved only for the data in (b) up to conformal equivalence, not for the open set itself. ISSUE C (minor, Proposition 1.7, last sentence): "carried by finitely many arcs" must be "carried by finitely many disjoint analytic arcs" (the paper's arcs are C^1). ISSUE D (minor, Section 1.8 "We do not know which of the two is typical"): in S typical solutions have non-compact support, and ~ is defined for compact supports only; the question makes sense in S(B). To compare with O2.
+- 04:53 PT, statement O2 (typical solutions have no hidden continuum; audit_hostile.md, O2; it is NOT in the paper): I have my own proof (shorter: nu' in F_0 with arcs of diameter < 1/k is not in the CLOSURE of H_k; sets of small capacity cannot contain a continuum of diameter >= r; no closedness of H_k is needed) and I have checked the auditor's proof line by line: both VALID, for S and for S(B), even without nu(N)=0, without "bd N in supp nu" and without fullness of N. Consequence: the sentence in Section 1.8 "We do not know which of the two is typical" is out of date.
+- 04:54 PT, ISSUE E (minor, Definition 1.6 / sentence after it): (1.3) is also asked if N is a point; then nu ~ A_*nu needs a point x in supp nu with U_nu >= U_nu(x) near x. A potential is only upper semicontinuous, so such a point need not exist, and "natural data do not change under maps az+b" is not proved for all solutions. Repair: ask (1.3) only if N, N' are full continua. Sheet part (M) (a)-(e), brief proofs, open points read: agrees with the paper; (M)(d) has the same point E; "We do not know whether natural data determine a typical solution" and the item "Typical solutions" are out of date after O2.
+- 04:55 PT, sources opened: [JN] arXiv p. 4 (quotation exact), [MPV] journal version p. 306 (quotation exact), [Ham] Section 5, p. 341 (credit correct), [ILRS] (authors, title correct).
+- 04:57 PT, Crossref/DataCite: data of [AB], [Bis], [Bis2], [Ham], [JN], [MPV], [Leu] correct; abstract of [Leu] read (credit correct: E closed, cap E > 0, Dirichlet regular). [LR] could not be opened.
+- 04:58 PT, [AB] opened: Theorem 6 (p. 112) "A set E is a null-set of class N_D if and only if every univalent function in the complement of E is linear": citation correct; slit maps p, q there on p. 109-112. [Arc] (version 2, repository): Theorems 1.1, 1.2(d), 1.5(a),(c),(d), 1.6 say what is quoted in (A1), (A2), (1.1).
+- 05:00 PT, build: 14 pages, no warnings, same text as the PDF in the branch; metadata, names, acknowledgments in order. Own test of Lemma 2.4 (n054_AUDIT_gluing_2_code/new_arc.py, arcsine measure, 4 points w, 4 masses, 2 radii): for delta -> 0 at fixed M the arc has length/|a-b| -> 1 and stays in B(w,delta); shift and Lipschitz constant of S-id are proportional to M; for M << |F(w)| delta no arc from a to b exists, so delta must depend on M, as the lemma says.
+- 05:02 PT, (1.1) compared with part (B) of the sheet ("elementary" = disjoint C^1 arcs, polynomial of degree < number of arcs): the same statement. Issue E looked at again: on a line a comb H whose lower envelope has strict local minima only at a dense set of points v_j that are limits of teeth of height h_j gives a potential without any local minimum on the support (sketch), so the point in (1.3) can really be missing.
+- 05:04 PT, STATUS.md "points to attack" 1-5: all five examined. (5): with [AB] alone Theorem 1.5(c) can be made self-contained: p_theta = e^{i theta}(cos theta p - i sin theta q) with the two slit maps p, q of [AB]; then [AS] is not needed (optional improvement). Next step: patch file with exact old/new texts (issues.py), test build, final report.
+- 05:05 PT, second pass over Lemma 2.2 (area theorem, normal family, 2 nu(K(2t)) < s) and Lemma 2.4 (all five steps, n+1 linear conditions, Green's formula, x-coordinate): again no error. Working on the exact texts of the corrections.
+- 05:06 PT, 13 corrections written as old/new pairs (every old text occurs exactly once); patched paper compiles without warnings (15 pages, with the new Proposition 4.2). Next: test build of the sheet, final report.
+- 05:08 PT, five optional improvements written and built (15 pages, no warnings); the patched sheet compiles (41 pages, no undefined references). Next: final form of this report.
+- 05:09 PT, final form of the report.

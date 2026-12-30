@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+d=0.02: end of old arc misses -1 by 1.2e-07, end of new arc misses b by 9.9e-08|a-b|, length/|a-b|=1.0203, max|z-w|/delta=1.000, max shift of old arc=0.046, |C| old 2.2e-04, new (relative) 6.8e-04
+d=0.005: end of old arc misses -1 by 1.2e-07, end of new arc misses b by 7.1e-08|a-b|, length/|a-b|=1.0018, max|z-w|/delta=1.000, max shift of old arc=0.046, |C| old 2.2e-04, new (relative) 4.7e-04
+d=0.001: end of old arc misses -1 by 1.2e-07, end of new arc misses b by 6.7e-08|a-b|, length/|a-b|=1.0000, max|z-w|/delta=1.000, max shift of old arc=0.046, |C| old 2.2e-04, new (relative) 4.3e-04
+steps 2000: |C| on the old arc 4.58e-04, on the new arc (relative) 9.78e-04
+steps 4000: |C| on the old arc 2.29e-04, on the new arc (relative) 4.89e-04
+steps 8000: |C| on the old arc 1.15e-04, on the new arc (relative) 2.45e-04
+steps 16000: |C| on the old arc 5.73e-05, on the new arc (relative) 1.22e-04
+theta=0.3: max |Im e^(-i theta) p_theta| on the circle = 2.4e-16, coefficient error = 6.5e-16
+theta=1.0: max |Im e^(-i theta) p_theta| on the circle = 2.5e-16, coefficient error = 5.6e-16
+theta=2.2: max |Im e^(-i theta) p_theta| on the circle = 3.0e-16, coefficient error = 4.5e-16
