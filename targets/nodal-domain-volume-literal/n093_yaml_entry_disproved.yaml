@@ -1,0 +1,91 @@
+# Curated by Paata Ivanisvili
+- id: N093
+  slug: is-the-nodal-domain-containing-the-origin-a-s-of
+  title: Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P100-Q1
+  source: Nazarov–Sodin, Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions, Journ. Math. Phys., Analysis, Geometry (Kharkov) v.12 (2016), no. 3, 205-278, arXiv:1507.02017
+  source_short: Nazarov–Sodin
+  year: 2015
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved as printed. In the generality of the source, that is, for all fields with (ρ1)–(ρ4), the answer to (a) is no for every m ≥ 2, and in (b) no estimate holds for all such fields: for every ε > 0 and every function ω(t) → 0 there is a field with (ρ1)–(ρ4), real-analytic paths and a spectral measure of full support such that P{vol(G₀) = ∞} ≥ 1 − ε and P{t < vol(G₀) < ∞} ≥ ω(t) for all large t. For m = 2 there are also isotropic fields with nonnegative covariance k → 0 and absolutely continuous spectral measure for which vol(G₀) is finite almost surely, but P{vol(G₀) > t} ≥ ω(t) for all large t. For m ≥ 3 infinite volume with positive probability was known, also for the field with covariance exp(−|x|²/2) (Duminil-Copin, Rivera, Rodriguez, Vanneuville). The planar example with infinite volume has a spectral measure with mass on lines, and k does not tend to 0 in one direction. For planar fields with k → 0 and a covariance that changes sign, in particular for the random plane wave, (a) stays open. Partial results for special planar fields (m = 2): (1) Plane cut along a ray: let F be a planar stationary Gaussian field whose spectral measure ρ has no atoms and a finite sixth moment, with law invariant under the rotation by some angle that is not a multiple of π (for instance the random plane wave), or with almost surely at most one unbounded component of {F > 0}. Then almost surely, for all rays r simultaneously, all components of {x ∉ r : F(x) ≠ 0} are bounded; in particular all nodal domains in half-planes. With a reflection symmetry, every path to infinity in a nodal domain winds around every point infinitely often in both directions. For isotropic fields with spectrum in an annulus there are rates in half-planes. (2) Whole plane, part (a): yes if c₁ρ₀ ≤ ρ ≤ c₂ρ₀ for some ρ₀ with nonnegative Fourier transform (8 moments, no atoms, density bounded below near 0). The covariance may change sign, as for (b−|x|²)exp(−|x|²/2), b > 2. With the symmetries of the square and covariance O(|x|^(−β)), β > 4: P{vol G₀ > t} ≤ C t^(−c). Tool: P(∩E_i) ≥ ∏P(E_i)^(c₂/c₁) for increasing events, a substitute for the FKG inequality. (3) Whole plane, part (b), for additive fields g₁(x₁) + g₂(x₂), independent moving averages of white noise with equal variances and enough decay, no sign condition: P{diam G₀ > R} = R^(−η+o(1)) and P{vol G₀ > t} = t^(−η/(2−η)+o(1)), η = (5−√(13+4√5))/2 = 0.1578. These fields are degenerate (spectral measure on two lines); G₀ is bounded for them by Muirhead (2022), and the number η is known from additive Brownian motion (Dalang and Mountford 2021). For the random plane wave P{diam G₀ > R} ≥ c_ε R^(−1−ε). (4) Whole plane, part (a), sufficient condition for every planar stationary Gaussian field whose ρ has a finite sixth moment and no atoms and is not carried by a line: (a) holds if for one τ > 1 and arbitrarily large r four nodal arcs cross {r ≤ |x| ≤ τr} with probability at most 1/(30τ). This is not known for the random plane wave. (B. Chen, 26 December 2026, unrefereed, proof read once by a reader of this project: the random plane wave has almost surely no infinite four-arm saddle at the level 0. This concerns saddles on nodal lines and infinite arms; it gives neither (a) nor the condition.) If (a) fails, every annulus {R ≤ |x| ≤ KR} is crossed by both signs with probability tending to 1 as R → ∞ (box lemma of Gandolfi, Keane and Russo, 1988). For isotropic fields with spectrum in an annulus, every k and every sector of angle less than 2π: the probability that a nodal domain of the sector crosses {t ≤ |x| ≤ Kt} tends to 0 as K → ∞, uniformly in t ≥ 1, unless at some scales at least k nodal arcs cross annuli of large ratio with probability close to 1; for k ≥ 5 checked by the audit only. New as far as we can tell; for nodal lines that meet the boundary of a half-plane (1) is due to Muirhead, Rivera and Vanneuville (2023), and an unpublished result of Vanneuville (2024) may overlap with (2). For nonnegative covariances (a) is Alexander''s theorem (1996). Open: (a) and every upper bound in (b) for the random plane wave in the whole plane; exact exponents if the covariance tends to 0.'
+  openness_file: catalog/openness/C2_nodal.md
+  status_refs:
+  - label: 'H. Duminil-Copin, A. Rivera, P.-F. Rodriguez, H. Vanneuville, Ann. Probab. 51 (2023) — m ≥ 3: an unbounded nodal hypersurface exists (negative answer for Bargmann–Fock and positively correlated fields)'
+    url: https://doi.org/10.1214/22-AOP1594
+    locator: Thms 1.1, 1.7
+  - label: 'K. S. Alexander, Ann. Probab. 24 (1996) — m = 2, nonnegative covariance k → 0: level lines are bounded a.s. (the printed proof is complete if the law is invariant under the reflections in two orthogonal axes)'
+    url: https://doi.org/10.1214/aop/1041903201
+    locator: Thm 3.4; Thm 3.10 (alternative for general planar fields)
+  - label: 'S. Muirhead, A. Rivera, H. Vanneuville, Ann. Probab. 51 (2023) — m = 2, symmetries of the square, random plane wave included: level lines at levels ≠ 0 are bounded; in slabs, half-planes and quarter-planes no unbounded nodal line meets the boundary; the nodal level in the whole plane is a conjecture'
+    url: https://doi.org/10.1214/23-aop1633
+    locator: Thm 1.3, Section 4.2, Conj. 1.11
+  - label: 'V. Beffara, D. Gayet, Publ. Math. IHÉS 126 (2017) — m = 2: RSW estimates and polynomial one-arm decay (polynomial tails)'
+    url: https://doi.org/10.1007/s10240-017-0093-0
+    locator: Thm 1.3, Cor. 1.4
+  - label: 'A. Rivera, H. Vanneuville, Ann. Inst. Henri Poincaré Probab. Stat. 55 (2019) — m = 2, nonnegative covariance: box-crossing property for decay |x|^(−β), β > 4'
+    url: https://doi.org/10.1214/18-AIHP931
+    locator: Thm 1.1
+  - label: 'S. Muirhead, H. Vanneuville, Ann. Inst. Henri Poincaré Probab. Stat. 56 (2020) — m = 2, nonnegative covariance: polynomial one-arm bound for decay |x|^(−β), β > 2'
+    url: https://doi.org/10.1214/19-AIHP1006
+    locator: Thm 1.11
+  - label: 'S. Muirhead, F. Severo, Probab. Math. Phys. 5 (2024) — m = 2, covariance of order (log|x|)^(−γ): connection probabilities below the critical level; for γ < 1 no polynomial tail bound'
+    url: https://doi.org/10.2140/pmp.2024.5.357
+    locator: Thm 1.4
+  - label: D. Beliaev, S. Muirhead, I. Wigman, Adv. Math. 378 (2021) — probability of an unbounded nodal domain and the mean of the limiting volume distribution
+    url: https://doi.org/10.1016/j.aim.2020.107521
+    locator: Section 1.2, Thm 1.5
+  - label: 'A. Rivera, preprint (2021) — monochromatic waves in all sufficiently high dimensions: an unbounded nodal component exists'
+    url: https://hal.science/hal-03320870
+    locator: Thm 1.2, Cor. 1.3
+  - label: 'S. Muirhead, Theory Probab. Math. Statist. 106 (2022) — additive fields, covariance may change sign: bounded for m = 2, unbounded for m ≥ 3'
+    url: https://doi.org/10.1090/tpms/1169
+    locator: Thms 1.2, 1.5
+  - label: 'R. C. Dalang, T. Mountford, Dissertationes Math. 570 (2021) — additive Brownian motion: exact exponent for the escape of the bubble of the origin (the number η of part (3))'
+    url: https://doi.org/10.4064/dm811-9-2021
+    locator: Thms 2.1, 3.1
+  - label: 'V. Dewan, S. Muirhead, Probab. Theory Related Fields 185 (2023) — m = 2, positive correlations: lower bound for the tail (one-arm exponent at most 1/3)'
+    url: https://doi.org/10.1007/s00440-022-01176-3
+    locator: Thm 1.2, Cor. 1.9
+  - label: V. Beffara, D. Gayet, arXiv:1710.10644, version 3 (June 2026) — box-crossing property without positive association for the Ising model at high temperature; reports an unpublished result of H. Vanneuville for signs of Gaussian fields
+    url: https://arxiv.org/abs/1710.10644v3
+    locator: Thm 1; Related works
+  - label: 'F. R. Klausen, N. Kravitz, arXiv preprint (2026) — percolation on ℤ² with finitely many infinite clusters, without positive association: no coexistence in half-planes'
+    url: https://arxiv.org/abs/2602.12261
+    locator: Thm 1.2
+  - label: 'E. R. Moseman, P. Winkler, Combin. Probab. Comput. 17 (2008) — lattice analogue of additive fields in one quadrant: exact critical exponent'
+    url: https://doi.org/10.1017/S0963548308009474
+  - label: A. Gandolfi, M. Keane, L. Russo, Ann. Probab. 16 (1988) — circuits along a sequence of scales exclude unbounded components (box lemma)
+    url: https://doi.org/10.1214/aop/1176991681
+  - label: B. Chen, Zero saddles and differentiability of component densities for the random plane wave, public repository (commit 0f580b33, 26 December 2026; unrefereed; automated assistance disclosed; proof read once by a reader of this project) — no infinite four-arm saddles of the random plane wave at the level 0; it does not answer (a)
+    url: https://github.com/bochencs/pc1534-random-plane-wave-component-density-differentiability
+  - label: 'S. Carstens, J. Stat. Phys. 144 (2011) — site percolation on ℤ² without positive association: what the coexistence of an infinite cluster and an infinite dual cluster would imply, for conditional probabilities bounded below'
+    url: https://doi.org/10.1007/s10955-011-0329-1
+    locator: Thm 3
+  papers:
+  - nodal-domains-infinite-volume
+  - nodal-domains-bounded
+  - large-nodal-components-lower
+  target: nodal-domain-volume-literal
+  progress: full
+  result: disproved
+  short_title: 'Volume of the nodal domain of the origin: it can be infinite with probability close to 1, and no tail bound holds for all fields with (ρ1)–(ρ4), in every dimension m ≥ 2; the random plane wave stays open'
+  keywords:
+  - nodal domains of infinite volume
+  - slowly decaying tails
+  - stationary Gaussian fields
+  - random plane wave
+  - nodal domains
+  - level lines
+  - tail exponents
+  - additive Gaussian fields
+  - winding of nodal lines
+  - half-planes
+  - random spherical harmonics
+  - percolation without positive association
+  - FKG inequality
+  - box-crossing property
+  recorded: SET AT COMMIT
+  recorded_commit: SET AT COMMIT

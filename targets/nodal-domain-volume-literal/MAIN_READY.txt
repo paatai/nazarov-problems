@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+
+N093, printed question, constructor S. Version 2: Tuesday 29 December 2026, 20:38 PT. (Version 1 is in old/ and is superseded.)
+
+Claims in one paragraph. Under the hypotheses (rho1)-(rho4) of Theorem 1 of Nazarov and Sodin (2016), which are the only ones in force where the question is printed (p. 208, Section 1.1.3, any dimension m), the probability P{vol(G_0) < oo} need not be 1 and there is no tail estimate. Theorem 1: for every m >= 2, eps > 0 and omega(t) -> 0 there is such an F, with spectral measure of full support R^m, real-analytic paths and |k(x)| <= k(0)exp(-x_1^2), with P{vol(G_0) = oo} >= 1 - eps and P{t < vol(G_0) < oo} >= omega(t) for all large t. Theorem 2 (less degenerate, m = 2): there is an isotropic F with a spectral density, k >= 0, k -> 0 at infinity, vol(G_0) < oo almost surely, but P{vol(G_0) > t} >= omega(t) for all large t. Theorem 3 (m >= 3): for the Bargmann-Fock field P{vol(G_0) = oo} > 0 (from Duminil-Copin, Rivera, Rodriguez, Vanneuville 2023, with a mass transport argument for the infinite volume). Not claimed, open: P{vol(G_0) < oo} = 1 for planar fields whose covariance tends to 0 and changes sign, in particular for the random plane wave.
+
+Files and md5:
+820257ece4978c0ed4fad9898e5ee92d  constructor_S.md
+3aec7144861b5455d84d0fad67dd7608  blind_statements_S.md

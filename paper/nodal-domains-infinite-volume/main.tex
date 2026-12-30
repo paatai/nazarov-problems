@@ -1,0 +1,487 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Nodal domains of infinite volume and slowly decaying volume tails for stationary Gaussian fields},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\spt}{\operatorname{spt}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cU}{\mathcal{U}}
+\renewcommand{\P}{\mathbb{P}}
+
+\begin{document}
+
+\title[Nodal domains of infinite volume]{Nodal domains of infinite volume and slowly decaying\\ volume tails for stationary Gaussian fields}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60G15; Secondary 60K35, 60G60}
+\keywords{Gaussian fields, nodal domains, percolation, level lines, positive association}
+
+\begin{abstract}
+Let $F$ be a stationary Gaussian field on $\R^m$, $m\ge2$, and let $G_0$ be the component of $\{F\ne0\}$ that contains the origin. In their work on the number of nodal components Nazarov and Sodin remarked that they did not know how to prove that $\vol(G_0)$ is finite almost surely, and that they had no efficient estimate for its tail. We show that under the hypotheses of their theorem the volume can be infinite, and that there is no tail estimate that holds for all fields. For every $m\ge2$, $\eps>0$ and every function $\omega(t)\to0$ there is a field that satisfies all their conditions, with real-analytic paths and a spectral measure of full support, such that $\vol(G_0)=\infty$ with probability at least $1-\eps$ and $\P\{t<\vol(G_0)<\infty\}\ge\omega(t)$ for all large $t$. For $m=2$ we also construct isotropic fields with nonnegative covariance tending to $0$, for which $\vol(G_0)$ is finite almost surely, but the tail decays more slowly than any given function. For natural fields in dimension $m\ge3$ the volume can be infinite with positive probability by a theorem of Duminil-Copin, Rivera, Rodriguez and Vanneuville. For planar fields whose covariance tends to $0$ and changes sign, such as the random plane wave, the question remains open. We also point out that a general theorem of Alexander on the boundedness of level lines needs one more hypothesis than the printed statement contains.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $F$ be a continuous centred stationary Gaussian field on $\R^m$, $m\ge2$, with covariance
+\[
+k(x-y)=\E F(x)F(y),\qquad k(x)=\int_{\R^m}e^{2\pi i\langle x,\lambda\rangle}\,d\rho(\lambda),
+\]
+where $\rho$ is a finite symmetric measure, the spectral measure. Let $Z(F)=\{F=0\}$. The components of $\R^m\setminus Z(F)$ are the \emph{nodal domains} of $F$; $G_0$ denotes the one that contains the origin (almost surely $F(0)\ne0$ if $\rho\ne0$). Nazarov and Sodin \cite{NS} studied the number $N(R;F)$ of the components of $Z(F)$ in the ball of radius $R$. Their conditions are
+\begin{itemize}
+\item[$(\rho1)$] $\int|\lambda|^4\,d\rho(\lambda)<\infty$;
+\item[$(\rho2)$] $\rho$ has no atoms;
+\item[$(\rho3)$] $\rho$ is not supported on a linear hyperplane;
+\item[$(\rho4)$] there are a finite compactly supported Hermitian measure $\mu$ with $\spt\mu\subset\spt\rho$ and a bounded domain $D\subset\R^m$ such that $\widehat\mu<0$ on $\partial D$ and $\widehat\mu(u_0)>0$ for some $u_0\in D$.
+\end{itemize}
+Theorem~1 of \cite{NS} says that under $(\rho1)$--$(\rho3)$ the ratio $N(R;F)/\vol\{|x|<R\}$ tends to a constant $\nu\ge0$, almost surely and in $L^1$, and that $\nu>0$ under $(\rho4)$. Then they write \cite[\S1.1.3, p.~208]{NS}:
+\begin{quote}
+It is worth noting that the limiting constant $\bar\nu$ equals the expectation $\mathcal E\{\vol(G_0)^{-1}\}$, where $G_0$ is the connected component of $\R^m\setminus Z(F)$ containing the origin (or any other given point in $\R^m$). The random variable $\vol(G_0)$ is, perhaps, even more mysterious than $N(R;F)$. Our theorem shows that $\mathcal P\{\vol(G_0)<+\infty\}>0$, but we still do not even know how to prove that this probability is $1$, not mentioning any efficient tail estimate for its distribution.
+\end{quote}
+Here $\mathcal E$ and $\mathcal P$ are the expectation and the probability. No other conditions on $F$ are mentioned in this passage. We show that in this generality the probability need not be $1$, and that there is no tail estimate that holds for all fields. We do not answer the question for the fields that are most interesting in the plane, in particular not for the random plane wave.
+
+\subsection{Results}
+In the following theorems $\omega$ is an arbitrary function on $[0,\infty)$ with $\omega(t)\to0$ as $t\to\infty$.
+
+\begin{theorem}\label{thm:main}
+Let $m\ge2$ and $0<\eps<1$. There is a centred stationary Gaussian field $F$ on $\R^m$ with the following properties. It satisfies $(\rho1)$--$(\rho4)$, $\spt\rho=\R^m$, the paths of $F$ extend to entire functions on $\C^m$, and $|k(x)|\le k(0)e^{-x_1^2}$ for all $x\in\R^m$. Moreover,
+\begin{itemize}
+\item[(a)] $\P\{\vol(G_0)=\infty\}\ge1-\eps$;
+\item[(b)] $\P\{t<\vol(G_0)<\infty\}\ge\omega(t)$ for all sufficiently large $t$.
+\end{itemize}
+\end{theorem}
+
+For $m=2$ the spectral measure of this field charges lines, and $k$ does not tend to $0$ in the direction of the second axis. The next theorem concerns planar fields that are as regular as one can wish in this respect. For them the volume is finite, but there is still no general tail estimate.
+
+\begin{theorem}\label{thm:slow}
+There is a centred stationary Gaussian field $F$ on $\R^2$ with $C^\infty$ paths and isotropic law, whose covariance satisfies $k\ge0$ and $k(x)\to0$ as $|x|\to\infty$, and whose spectral measure is absolutely continuous with support $\R^2$, such that $\vol(G_0)<\infty$ almost surely and
+\[
+\P\{\vol(G_0)>t\}\ge\omega(t)\qquad\text{for all sufficiently large }t.
+\]
+\end{theorem}
+
+It is easy to see that this field satisfies $(\rho1)$--$(\rho4)$ (Lemma~\ref{lem:field2}). The two theorems have the following consequence. Let $g$ be a positive function with $g(t)\to0$. Then it is not true that for every field with $(\rho1)$--$(\rho4)$ there are $C$ and $t_0$ with $\P\{t<\vol(G_0)<\infty\}\le C\,g(t)$ for $t\ge t_0$; take $\omega=\sqrt g$. For $m=2$ this fails even in the class of Theorem~\ref{thm:slow}. A diagonal argument gives a little more: for any sequence of functions $g_i(t)\to0$ there is \emph{one} field $F$ as in Theorem~\ref{thm:main}, or as in Theorem~\ref{thm:slow}, such that $\P\{t<\vol(G_0)<\infty\}\ge g_i(t)$ for all $i$ and all $t\ge t_i$. So a tail estimate has to use quantitative information about $k$.
+
+For $m\ge3$ the volume can be infinite with positive probability also for natural fields with fast decay of correlations. This is a consequence of a theorem of Duminil-Copin, Rivera, Rodriguez and Vanneuville \cite{DRRV}. We include the short deduction, because \cite{DRRV} speaks about unbounded components and not about their volume.
+
+\begin{theorem}[{after \cite[Theorem~1.1]{DRRV}}]\label{thm:BF}
+Let $m\ge3$ and $k(x)=e^{-|x|^2/2}$. Then $\P\{\vol(G_0)=\infty\}>0$.
+\end{theorem}
+
+Finally, a variant of the field of Theorem~\ref{thm:main} shows that a hypothesis is missing in a theorem that is often quoted in this context. Alexander \cite[Theorem~2.2]{Al} considers stationary $C^1$ random fields on $\R^2$ that are ergodic under horizontal and under vertical translations separately, have the FKG property, and have almost surely no critical point at any fixed level. He states that all level lines of such fields are bounded almost surely.
+
+\begin{proposition}\label{prop:alex}
+There is a stationary Gaussian field $\psi$ on $\R^2$ with real-analytic paths that satisfies these conditions, and for which almost surely every level set $\{\psi=a\}$, $a\in\R$, has an unbounded component.
+\end{proposition}
+
+The proof in \cite{Al} applies the theorem of Gandolfi, Keane and Russo \cite{GKR}, which assumes in addition that the law is invariant under the reflections in the two axes. If this is added to the hypotheses, we see no gap. We discuss this in Section~\ref{sec:alex}, together with the consequences for the theorem on Gaussian fields with nonnegative covariance \cite[Theorem~3.4]{Al}.
+
+\subsection{Ideas of the proofs}
+Theorem~\ref{thm:main} is elementary. The field is a sum of plane waves in the variables $x_2,\dots,x_m$ with coefficients that are independent stationary processes in $x_1$. The term with frequency zero dominates with a large probability; then $F$ has no zeros near the hyperplane $\{x_1=0\}$. With a small probability $p_j$ a term with a very small frequency $1/L_j$ dominates; then $G_0$ is a bounded cell of volume comparable with $L_j^{m-1}$. The point is that $p_j$ depends on the amplitudes only and not on the frequencies. So we can fix the amplitudes, and then choose $L_j$ as large as $\omega$ requires.
+
+Theorem~\ref{thm:slow} uses the same order of choices. The field is a sum $\sum_i2^{-i}H_i(x/\ell_i)$ of independent smooth fields with finite range of dependence and with scales $\ell_i$ that grow fast. With a probability $p_j$ the terms with $i\ge j$ exceed a large constant $K_j$ on a huge disc. If this happens, $G_0$ contains the component of $0$ in the part of the disc where the sum of the terms with $i<j$ is larger than $-K_j$. By a Peierls argument this component is large. For the order of choices it is essential that $K_j$ does not depend on the scale $\ell_{j-1}$ of the last of these terms. This is the content of Lemma~\ref{lem:perc}.
+
+\subsection{What was known, and what stays open}\label{ss:known}
+\emph{Dimension $m\ge3$.} That $G_0$ is unbounded with positive probability was expected before it was proved. Beliaev, Muirhead and Wigman \cite[\S1.2]{BMW} report that numerical experiments of Barnett and Jin indicate giant nodal domains for $m\ge3$, and that Sarnak explained this by a positive critical level. They also relate the probability that $G_0$ is unbounded to the mean of the limiting distribution of the volumes of the nodal domains \cite[Theorem~1.5]{BMW}. The first proof, for the field of Theorem~\ref{thm:BF} and for a class of positively correlated fields, is in \cite{DRRV}. Rivera \cite{Riv} proved the same for the monochromatic wave (the field whose spectral measure is uniform on a sphere) in all sufficiently high dimensions, and Muirhead \cite[Theorem~1.5]{Mui} for additive fields $g_1(x_1)+\dots+g_m(x_m)$, $m\ge3$, under mild conditions on the decay of the covariances of the processes $g_i$. For the monochromatic wave in every dimension $m\ge3$ this is a conjecture of Sarnak \cite[Conjecture~1.10]{DRRV}. What is new for $m\ge3$ in Theorem~\ref{thm:main}, as far as we know, is that the probability of a finite volume can be arbitrarily small, and the absence of a tail estimate on the event that the volume is finite.
+
+\emph{The plane, bounded nodal domains.} If $k\ge0$ and $k(x)\to0$ as $|x|\to\infty$, and if the law is invariant under the reflections in two orthogonal axes, then almost surely all level lines are bounded; this is Alexander's theorem \cite[Theorem~3.4]{Al}, see Section~\ref{sec:alex}. The field of Theorem~\ref{thm:main} for $m=2$ has positive covariance and is invariant under the reflections in the coordinate axes. Its covariance tends to $0$ in every direction except that of the second axis. So the condition $k(x)\to0$ cannot be weakened to a condition on all directions but one. We know of no earlier example of a planar field with $(\rho1)$--$(\rho4)$ for which $\vol(G_0)$ is infinite with positive probability. Without the assumption $k\ge0$ almost sure boundedness is known for some additive fields \cite{Mui}, and for fields whose spectral measure is comparable with that of a nonnegative covariance \cite{NDB}.
+
+\emph{The plane, tails.} For planar fields with the symmetries of the square, with $k\ge0$ and with sufficiently fast decay of correlations, the probability that $G_0$ reaches distance $R$ is at most $CR^{-c}$: Beffara and Gayet \cite{BG}, Rivera and Vanneuville \cite{RV}, and Muirhead and Vanneuville \cite[Theorem~1.11]{MV}, who need only a decay of order $|x|^{-\beta}$ with $\beta>2$. This gives a polynomial bound for the tail of $\vol(G_0)$. It is also known that slowly decaying correlations make the tail heavier. Muirhead and Severo \cite[Theorem~1.4]{MS} show for certain isotropic planar fields with $k(x)\sim(\log|x|)^{-\gamma}$, $\gamma>0$, that for $\ell<0$ the origin is joined to $\{|x|=R\}$ in $\{F\le\ell\}$ with probability $\exp(-(\frac12+o(1))\ell^2(\log R)^\gamma)$. For $\gamma<1$ this excludes a polynomial bound for the diameter of $G_0$. New in Theorem~\ref{thm:slow} are the arbitrarily slow rate and the statement for the volume. By a theorem of K\"ohler-Schindler and Tassion \cite{KST} the probabilities of crossing rectangles are bounded away from $0$ and $1$ on all scales for the field of Theorem~\ref{thm:slow}. So Theorem~\ref{thm:slow} also shows that such bounds alone give no rate for the tail.
+
+\emph{Open problems.}
+\begin{itemize}
+\item[(1)] Let $m=2$ and $k(x)\to0$ as $|x|\to\infty$. Is $\vol(G_0)$ finite almost surely? This is open even for the random plane wave ($\rho$ uniform on a circle). A negative example that satisfies the assumptions of \cite[Theorem~3.10]{Al} would contradict Alexander's conjecture \cite[Conjecture~3.11]{Al} that no stationary Gaussian field on $\R^2$ is ``treelike''.
+\item[(2)] The same question for all planar fields whose spectral measure charges no line.
+\item[(3)] Let $m\ge3$. How fast does $\P\{t<\vol(G_0)<\infty\}$ decay for the field of Theorem~\ref{thm:BF}?
+\item[(4)] Is \cite[Theorem~3.4]{Al} true without the invariance under reflections?
+\end{itemize}
+
+\section{Preliminaries}
+
+\subsection{Conventions}
+We write $B(x,r)$ for the open ball. If $U\subset\R^m$ is open, then $C_0(U)$ denotes the component of $U$ that contains the origin; $C_0(U)=\emptyset$ if $0\notin U$. Thus $G_0=C_0(\{F\ne0\})$. A point $x$ belongs to $C_0(U)$ if and only if there is a polygonal path with rational vertices (except the endpoints $0$ and $x$) that joins $0$ to $x$ in $U$. Therefore the volumes of all sets $C_0(\cdot)$ that occur below are random variables.
+
+Condition $(\rho4)$ is easy to check for all fields in this paper.
+
+\begin{lemma}\label{lem:rho4}
+If $\spt\rho=\R^m$, then $(\rho3)$ and $(\rho4)$ hold.
+\end{lemma}
+\begin{proof}
+For $(\rho4)$ let $e_1,\dots,e_m$ be the standard basis and $\mu=\frac12\sum_{i=1}^m(\delta_{e_i}+\delta_{-e_i})-(m-1)\delta_0$. This is a Hermitian measure with finite support, and $\widehat\mu(x)=\sum_{i=1}^m\cos(2\pi x_i)-(m-1)$. Let $D=(-\frac12,\frac12)^m$. Then $\widehat\mu(0)=1$. On $\partial D$ we have $|x_i|=\frac12$ for some $i$, and so $\widehat\mu\le(m-1)-1-(m-1)=-1$.
+\end{proof}
+
+\subsection{A real-analytic process on the line}
+The fields in Sections~\ref{sec:main} and~\ref{sec:alex} are built from independent copies of the following process.
+\begin{lemma}\label{lem:xi}
+Let $\zeta_0,\zeta_1,\dots$ be independent standard Gaussian variables and
+\[
+\xi(s)=e^{-s^2}\sum_{n=0}^\infty\zeta_n\frac{(\sqrt2\,s)^n}{\sqrt{n!}}\,.
+\]
+Almost surely the series converges for all $s\in\C$, and $\xi$ is an entire function. For real $s,t$ we have $\E\xi(s)\xi(t)=e^{-(s-t)^2}$. The spectral measure of this process is $\rho_1=\sqrt\pi e^{-\pi^2\tau^2}d\tau$. For every $r>0$ the number $M(r)=\E\sup_{s\in\C,\,|s|\le r}|\xi(s)|$ is finite. For every continuous $u\colon[-1,1]\to\R$ and every $\delta>0$
+\begin{equation}\label{eq:support}
+\P\bigl\{\sup_{s\in[-1,1]}|\xi(s)-u(s)|<\delta\bigr\}>0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $\E|\zeta_n|\le1$, we have $M(r)\le e^{r^2}\sum_n(\sqrt2\,r)^n/\sqrt{n!}<\infty$. This also gives the convergence. The covariance is $e^{-s^2-t^2}\sum_n(2st)^n/n!=e^{-(s-t)^2}$, and the formula for $\rho_1$ is a Gaussian integral. Let $u$ and $\delta$ be given. By the Weierstrass theorem there are $N$ and $b_0,\dots,b_N\in\R$ such that $|e^{-s^2}\sum_{n\le N}b_n(\sqrt2\,s)^n/\sqrt{n!}-u(s)|<\delta/3$ on $[-1,1]$. We may enlarge $N$ (with $b_n=0$ for the new $n$) and assume that with probability at least $\frac12$ the terms of $\xi$ with $n>N$ have a sum smaller than $\delta/3$ in absolute value on $[-1,1]$. This event is independent of $\zeta_0,\dots,\zeta_N$, and with positive probability $\zeta_0,\dots,\zeta_N$ are so close to $b_0,\dots,b_N$ that $|e^{-s^2}\sum_{n\le N}(\zeta_n-b_n)(\sqrt2\,s)^n/\sqrt{n!}|<\delta/3$ on $[-1,1]$.
+\end{proof}
+
+\subsection{A topological lemma}
+We use two facts about continua. (i) \emph{If $X$ is a compact connected subset of the sphere $S^2$, then the boundary of every component $V$ of $S^2\setminus X$ is connected.} Indeed, every component $W$ of $S^2\setminus X$ has a nonempty boundary, which is contained in $X$ (we may assume that $X\ne\emptyset$). So $S^2\setminus V$, the union of $X$ and of the components $W\ne V$, is connected. If the sphere is the union of two connected closed sets, then their intersection is connected; this follows from the Mayer--Vietoris sequence for \v{C}ech cohomology and $\check H^1(S^2)=0$. We apply this to $\overline V$ and $S^2\setminus V$. (ii) \emph{If $X$ is a compact connected metric space and $U\ne X$ is a nonempty open subset, then the closure of every component of $U$ meets $X\setminus U$} \cite[Theorem~5.6]{Nad}. We call (ii) the boundary bumping theorem.
+
+\begin{lemma}\label{lem:top}
+Let $f\colon\R^2\to\R$ be continuous. If $\{f>0\}$ has an unbounded component and $\{f<0\}$ has an unbounded component, then $\{f=0\}$ has an unbounded component.
+\end{lemma}
+\begin{proof}
+Let $G_+$ and $G_-$ be such components, and let $X$ be the closure of $G_+$ in the sphere $S^2=\R^2\cup\{\infty\}$. This is a compact connected set with $\infty\in X$, and $f\ge0$ on $X\cap\R^2$. So the connected set $G_-$ is disjoint from $X$. Let $V$ be the component of $S^2\setminus X$ that contains $G_-$. By (i) the set $\partial V$ is connected. A point of $\partial V\cap\R^2$ belongs to $X$ and not to the open set $G_+$, so it is a boundary point of the component $G_+$ of $\{f>0\}$; hence $f=0$ there. Thus $\partial V\subset\{f=0\}\cup\{\infty\}$. Since $V\supset G_-$ is unbounded and $\infty\notin V$, we have $\infty\in\partial V$. If $\partial V=\{\infty\}$, then $V$ would be open and closed in $\R^2$, hence $V=\R^2$; but $V\cap G_+=\emptyset$. So $\partial V$ contains other points than $\infty$, and by (ii), applied to $\partial V$ and its open subset $\partial V\setminus\{\infty\}$, a component of $\partial V\setminus\{\infty\}$ has $\infty$ in its closure. This component is an unbounded connected subset of $\{f=0\}$.
+\end{proof}
+
+\section{Infinite volume and no tail bound: proof of Theorem~\ref{thm:main}}\label{sec:main}
+
+\subsection{The field}
+Let $d=m-1\ge1$. We write $x=(s,y)$ with $s\in\R$, $y\in\R^d$. For $\lambda\in\R^d$ let
+\[
+\Xi^\lambda(s,y)=\xi(s)\cos(2\pi\langle\lambda,y\rangle)+\eta(s)\sin(2\pi\langle\lambda,y\rangle),
+\]
+where $\xi$ and $\eta$ are independent copies of the process of Lemma~\ref{lem:xi}. The covariance of $\Xi^\lambda$ is $e^{-s^2}\cos(2\pi\langle\lambda,y\rangle)$, and its spectral measure is $\rho_1\otimes\frac12(\delta_\lambda+\delta_{-\lambda})$. Let
+\[
+\gamma=\Bigl(\frac{\eps}{2m+2}\Bigr)^2,\qquad\beta_j=2^{-j}\gamma\quad(j\ge1),\qquad\alpha_i=2^{-i}e^{-|\kappa_i|^2}\gamma\quad(i\ge1),
+\]
+where $\kappa_1,\kappa_2,\dots$ is an enumeration of $\Q^d$. For numbers $L_1,L_2,\ldots\ge1$, which will be chosen at the end of the proof, let
+\begin{equation}\label{eq:field}
+F=\xi_0(s)+\sum_{i\ge1}\alpha_i\,\Xi_i^{\kappa_i}(s,y)+\sum_{j\ge1}\beta_j\sum_{i=1}^d\Xi_{j,i}^{e_i/L_j}(s,y).
+\end{equation}
+Here all terms are independent, $\xi_0$ is a copy of $\xi$, and $e_1,\dots,e_d$ is the standard basis of $\R^d$. We denote by $\xi_i,\eta_i$ and $\xi_{j,i},\eta_{j,i}$ the processes in the terms of the two sums.
+
+\begin{lemma}\label{lem:field}
+For every choice of $L_j\ge1$ almost surely the series \eqref{eq:field} converges locally uniformly on $\C^m$, and $F$ is an entire function. $F$ is a centred stationary Gaussian field with $0<k(x)\le k(0)e^{-x_1^2}$ for all $x\in\R^m$. It satisfies $(\rho1)$--$(\rho4)$, and $\spt\rho=\R^m$.
+\end{lemma}
+\begin{proof}
+For complex $s$ and $y$ with $|s|,|y|\le r$ we have $|\Xi^\lambda(s,y)|\le(|\xi(s)|+|\eta(s)|)e^{2\pi|\lambda|r}$. So the sum of the expectations of the suprema of all terms of \eqref{eq:field} over this set is at most
+\[
+2M(r)\Bigl(1+\gamma\sum_i2^{-i}e^{-|\kappa_i|^2+2\pi|\kappa_i|r}+\gamma d\,e^{2\pi r}\Bigr)<\infty .
+\]
+This proves the first claim. The covariance is
+\[
+k(s,y)=e^{-s^2}\Bigl(1+\sum_i\alpha_i^2\cos(2\pi\langle\kappa_i,y\rangle)+\sum_j\beta_j^2\sum_{i\le d}\cos(2\pi y_i/L_j)\Bigr).
+\]
+Since $\sum\alpha_i^2+d\sum\beta_j^2\le m\gamma^2<1$, it lies between $0$ (excluded) and $e^{-s^2}k(0)$. The spectral measure is $\rho=\rho_1\otimes\sigma$ with the finite measure
+\[
+\sigma=\delta_0+\tfrac12\sum_i\alpha_i^2(\delta_{\kappa_i}+\delta_{-\kappa_i})+\tfrac12\sum_j\beta_j^2\sum_{i\le d}(\delta_{e_i/L_j}+\delta_{-e_i/L_j}).
+\]
+Since $\int|\lambda'|^4d\sigma(\lambda')<\infty$, we have $(\rho1)$. The measure $\rho_1$ has no atoms, so $\rho$ has none, and $(\rho2)$ holds. Since $\rho_1$ has a positive density and $\sigma$ charges every point of the dense set $\Q^d$, we have $\spt\rho=\R^m$. The rest follows from Lemma~\ref{lem:rho4}.
+\end{proof}
+
+\subsection{Infinite volume}
+Let $A(s)$ be the sum of all $\alpha_i(|\xi_i(s)|+|\eta_i(s)|)$, $i\ge1$, and of all $\beta_j(|\xi_{j,i}(s)|+|\eta_{j,i}(s)|)$, $j\ge1$, $i\le d$. By \eqref{eq:field},
+\begin{equation}\label{eq:unif}
+|F(s,y)-\xi_0(s)|\le A(s)\qquad\text{for all }y\in\R^d\text{ simultaneously.}
+\end{equation}
+We have $\E A(0)\le2\gamma(1+d)=2m\gamma$, hence $\P\{A(0)>\sqrt\gamma\}\le2m\sqrt\gamma$. Also $\P\{|\xi_0(0)|\le2\sqrt\gamma\}\le2\sqrt\gamma$, because the density of a standard Gaussian variable is less than $\frac12$. So with probability at least $1-(2m+2)\sqrt\gamma=1-\eps$
+\begin{equation}\label{eq:slab}
+|F(0,y)|\ge\sqrt\gamma\qquad\text{for all }y\in\R^d .
+\end{equation}
+Let $Q=\sup\{|\partial_sF(s,y)|\colon|s|\le1,\ y\in\R^d\}$. By Cauchy's estimate $|\xi'(s)|\le\sup_{|z|\le2}|\xi(z)|$ for $|s|\le1$. Therefore $\E Q\le2M(2)(1+\gamma+\gamma d)<\infty$, and $Q<\infty$ almost surely. If \eqref{eq:slab} holds, then $F$ has no zeros in the slab $\{(s,y)\colon|s|<\min(1,\sqrt\gamma/(Q+1))\}$. The slab is connected, contains the origin and has infinite volume. So $\vol(G_0)=\infty$. This proves (a), for every choice of the numbers $L_j$.
+
+\subsection{Cells of finite volume}
+Let
+\[
+\Phi(s,u)=\sum_{i=1}^d\cos(2\pi u_i)-(d-1)-(d+2)s^2,\qquad s\in\R,\ u\in\R^d .
+\]
+Then $\Phi(0,0)=1$. If $|s|=1$, then $\Phi\le d-(d-1)-(d+2)\le-1$. If $u$ is on the boundary of $[-\frac12,\frac12]^d$, then $\Phi\le(d-1)-1-(d-1)=-1$. We fix $b=b(d)\in(0,\frac12)$ such that $\Phi(s,u)\ge\frac12$ if $|s|\le b$ and $\max_i|u_i|\le b$.
+
+For $j\ge1$ let $A_j(s)$ be the sum of all terms of $A(s)$ except those with the factor $\beta_j$. Let $\cE_j$ be the event that for all $s\in[-1,1]$ and all $i\le d$
+\begin{equation}\label{eq:Ej}
+\begin{gathered}
+\bigl|\xi_0(s)+\beta_j\bigl(d-1+(d+2)s^2\bigr)\bigr|\le\frac{\beta_j}{16},\qquad A_j(s)\le\frac{\beta_j}{16},\\
+|\xi_{j,i}(s)-1|\le\frac1{16d},\qquad|\eta_{j,i}(s)|\le\frac1{16d}.
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label{lem:pj}
+The number $p_j=\P(\cE_j)$ is positive. It depends on $m$, $\eps$, $j$ and the enumeration $(\kappa_i)$ only, and not on $L_1,L_2,\dots$
+\end{lemma}
+\begin{proof}
+The numbers $L_1,L_2,\dots$ do not occur in \eqref{eq:Ej}, because only the processes in the variable $s$ enter. The conditions on $\xi_0$, on $\xi_{j,i}$, on $\eta_{j,i}$ and on $A_j$ concern different independent processes. So it is enough to show that each of them has positive probability. For the first three groups this is \eqref{eq:support}. For $A_j$ we split off finitely many terms such that the sum $A_j'$ of the remaining terms satisfies $\E\sup_{[-1,1]}A'_j\le\beta_j/64$. Then $A'_j\le\beta_j/32$ on $[-1,1]$ with probability at least $\frac12$. By \eqref{eq:support} with $u=0$ the finitely many other terms have on $[-1,1]$ a sum of at most $\beta_j/32$ with positive probability, and they are independent of $A_j'$.
+\end{proof}
+
+\begin{lemma}\label{lem:cell}
+On the event $\cE_j$ we have $(2b)^mL_j^d\le\vol(G_0)\le2L_j^d$.
+\end{lemma}
+\begin{proof}
+Let $|s|\le1$ and $y\in\R^d$. By \eqref{eq:field} the difference $F(s,y)-\beta_j\Phi(s,y/L_j)$ is the sum of three parts: $\xi_0(s)+\beta_j(d-1+(d+2)s^2)$; the terms of \eqref{eq:field} that do not contain $\beta_j$ and are different from $\xi_0$, which are at most $A_j(s)$ in absolute value; and
+\[
+\beta_j\sum_{i=1}^d\bigl[(\xi_{j,i}(s)-1)\cos(2\pi y_i/L_j)+\eta_{j,i}(s)\sin(2\pi y_i/L_j)\bigr].
+\]
+On $\cE_j$ they are at most $\frac1{16}\beta_j$, $\frac1{16}\beta_j$ and $\frac2{16}\beta_j$. Hence $|F(s,y)-\beta_j\Phi(s,y/L_j)|\le\frac14\beta_j$. So $F\ge\frac14\beta_j>0$ on the box $\{|s|\le b,\ \max|y_i|\le bL_j\}$, which contains the origin, and $F\le-\frac34\beta_j<0$ on the boundary of the box $[-1,1]\times[-\frac12L_j,\frac12L_j]^d$. The volumes of these boxes are $(2b)^mL_j^d$ and $2L_j^d$, and $G_0$ contains the first one and is contained in the second one.
+\end{proof}
+
+\subsection{End of the proof}
+All numbers $p_j$ are known before any $L_j$ is chosen. We choose $T_1<T_2<\cdots$ with $T_j\ge j$ such that $\omega(t)\le p_{j+1}$ for all $t\ge T_j$. This is possible, because $\omega(t)\to0$ and $p_{j+1}>0$. Then we choose $L_j\ge1$ with $(2b)^mL_j^d>T_j$. Let $t\ge T_1$. There is $j\ge1$ with $T_j\le t<T_{j+1}$. By Lemma~\ref{lem:cell}, applied with $j+1$,
+\[
+\P\{t<\vol(G_0)<\infty\}\ge\P\{T_{j+1}<\vol(G_0)<\infty\}\ge p_{j+1}\ge\omega(t).
+\]
+This proves (b). Together with Lemma~\ref{lem:field} and the previous subsections this completes the proof of Theorem~\ref{thm:main}.\qed
+
+\begin{remark}
+The field $F$ is ergodic with respect to the translations of $\R^m$, because $\rho$ has no atoms \cite[Appendix~B]{NS}. Nevertheless both events $\{\vol(G_0)=\infty\}$ and $\{\vol(G_0)<\infty\}$ have positive probability; they are not translation invariant.
+\end{remark}
+
+\section{Planar fields with slowly decaying tails: the field}\label{sec:slow}
+
+Let $\varphi\in C_c^\infty(\R^2)$ be radial, $\varphi\ge0$, $\spt\varphi\subset B(0,\frac12)$, $\int\varphi^2=1$, and let $\kappa=\varphi*\varphi$. Then $\kappa$ is radial, smooth and nonnegative, $\kappa(0)=1$, $\kappa(x)=0$ for $|x|\ge1$, and $\widehat\kappa=\widehat\varphi^{\,2}\ge0$. Let $H$ be a centred stationary Gaussian field on $\R^2$ with covariance $\kappa$ and with $C^\infty$ paths, and let $H_0,H_1,\dots$ be independent copies of $H$. Put $a_i=2^{-i}$ and
+\begin{equation}\label{eq:F2}
+F(x)=\sum_{i=0}^\infty a_iH_i(x/\ell_i),
+\end{equation}
+where $\ell_0=1$ and $\ell_1,\ell_2,\dots$ are integers with $\ell_i>\ell_{i-1}$ and $\ell_{i-1}\mid\ell_i$. They will be chosen in Section~\ref{sec:end}. We say that a field has \emph{range} $r$ if its restrictions to the sets of a finite family are independent whenever these sets have mutual distances at least $r$. The field $H(\cdot/\ell)$ has range $\ell$, because uncorrelated families of jointly Gaussian variables are independent.
+
+\begin{lemma}\label{lem:field2}
+For every choice of the $\ell_i$ the field $F$ has $C^\infty$ paths and an isotropic law, $k\in C^\infty(\R^2)$, $k\ge0$, $k(x)\to0$ as $|x|\to\infty$; $\rho$ is absolutely continuous, $\spt\rho=\R^2$, and $(\rho1)$--$(\rho4)$ hold.
+\end{lemma}
+\begin{proof}
+Since $\ell_i\ge1$, for every ball $B(0,r)$ and every multi-index $\beta$ the expectation of $\sup_{B(0,r)}|\partial^\beta(a_iH_i(\cdot/\ell_i))|$ is at most $a_i\,\E\sup_{B(0,r)}|\partial^\beta H|$, and these numbers are summable. So $F$ has $C^\infty$ paths. The covariance $k(x)=\sum_ia_i^2\kappa(x/\ell_i)$ is radial, nonnegative, and smooth for the same reason. If $|x|\ge\ell_n$, then $k(x)\le\sum_{i>n}a_i^2$, and this tends to $0$ as $n\to\infty$. The measure $\rho$ has the density $\sum_ia_i^2\ell_i^2\,\widehat\varphi(\ell_i\lambda)^2$. The function $\widehat\varphi$ is real-analytic and not identically $0$, so this density is positive almost everywhere. Hence $\spt\rho=\R^2$, and $(\rho3)$ and $(\rho4)$ follow from Lemma~\ref{lem:rho4}. Finally $\int|\lambda|^4d\rho=\sum_ia_i^2\ell_i^{-4}\int|\lambda|^4\widehat\varphi(\lambda)^2d\lambda<\infty$.
+\end{proof}
+
+\begin{lemma}\label{lem:finite}
+For every choice of the $\ell_i$ almost surely all nodal domains of $F$ are bounded. In particular $\vol(G_0)<\infty$ almost surely.
+\end{lemma}
+\begin{proof}
+By \cite[Theorem~3.4]{Al} almost surely all components of $\{F=0\}$ are bounded. The theorem applies: $F$ is a stationary $C^1$ Gaussian field with $k\ge0$ and $k(x)\to0$, and its law is isotropic, in particular invariant under reflections (see Section~\ref{sec:alex} for this point). Let $\cU_\pm$ be the event that $\{\pm F>0\}$ has an unbounded component. These events are translation invariant, and $F$ is ergodic because $\rho$ has no atoms \cite[Appendix~B]{NS}. So $\P(\cU_+)$ and $\P(\cU_-)$ are $0$ or $1$. They are equal, because $-F$ has the law of $F$. If both were $1$, then by Lemma~\ref{lem:top} almost surely $\{F=0\}$ would have an unbounded component, a contradiction. So both are $0$.
+\end{proof}
+
+\begin{remark}\label{rem:second}
+There is a second way to see that all components of $\{F=0\}$ are bounded. It does not use the invariance under reflections. By \cite[Theorem~4]{NDB} it is enough that $k\ge0$, that $\int|\lambda|^8d\rho<\infty$, that $\rho$ has no atoms, and that $\rho$ has a density that is bounded below by a positive constant near the origin. All this is clear here.
+\end{remark}
+
+\section{A percolation lemma on two scales}\label{sec:perc}
+
+\begin{lemma}\label{lem:perc}
+Let $N$ be a continuous centred stationary Gaussian field on $\R^2$ with range $r$, where $r\ge1$ is an integer. Let $H$ be the field of Section~\ref{sec:slow}, independent of $N$, and let $a>0$. There are $K\ge1$ and $n_0$, which depend only on $a$ and on the law of $N$, such that for \emph{all} integers $n\ge n_0$ the field
+\[
+X_n(x)=N(x)+aH\Bigl(\frac x{nr}\Bigr)
+\]
+satisfies $\P\bigl\{\vol C_0(\{X_n>-K\})=\infty\bigr\}\ge\frac45$.
+\end{lemma}
+
+For each fixed $n$ it is easy to find such a $K$, because $X_n$ has a finite range. The point of the lemma is that $K$ does not depend on $n$.
+
+In this section distances and diameters are taken in the norm $|x|_\infty=\max(|x_1|,|x_2|)$. A \emph{small square} is a set $r(v+[0,1]^2)$, a \emph{large square} is a set $nr(v+[0,1]^2)$, with $v\in\Z^2$. Large squares are unions of small ones. We call $v$ the index of the square, and the distance of the indices of two squares of the same size their \emph{index distance}. Two such squares \emph{touch} if they intersect, that is, if their index distance is at most $1$. A \emph{chain} is a finite sequence of distinct squares of the same size in which consecutive ones touch.
+
+\subsection{Chains and surrounding sets of marked squares}
+Consider the squares of one size, and suppose that some of them are marked at random. Let $D\ge1$ be an integer. We assume that every square is marked with the same probability $\pi$, and that the marks of squares with pairwise index distances at least $D$ are independent.
+
+\begin{lemma}\label{lem:chain}
+The expected number of chains of $M$ marked squares that start at a given square is at most $8^{M-1}\pi^{M/(2D-1)^2}$.
+\end{lemma}
+\begin{proof}
+There are at most $8^{M-1}$ chains of $M$ squares that start at a given square. Among $M$ distinct squares we can choose, one after the other, at least $M/(2D-1)^2$ squares with pairwise index distances at least $D$, because each chosen square excludes at most $(2D-1)^2$ squares, itself included.
+\end{proof}
+
+\begin{lemma}\label{lem:surround}
+Let $\cA^*$ be the event that there is a compact connected set $S$ that is covered by finitely many marked squares, such that $0\in S$ or $0$ lies in a bounded component of $\R^2\setminus S$. If $\tau=\pi^{1/(2D-1)^2}<\frac18$, then $\P(\cA^*)\le4\tau/(1-8\tau)$. In particular $\P(\cA^*)\le\frac1{10}$ if $D\le4$ and $\pi\le\pi^*:=48^{-49}$.
+\end{lemma}
+\begin{proof}
+We may omit marked squares that do not meet $S$. Since $S$ is connected, the remaining squares form a connected graph, where two squares are joined if they touch; otherwise $S$ would be the union of two disjoint nonempty closed sets. The set $S$ meets the half-axis $\{(u,0)\colon u\ge0\}$ and also the half-axis $\{(u,0)\colon u\le0\}$. A square of the covering that contains a point of the first one has an index $(i,\iota)$ with $i\ge-1$ and $\iota\in\{0,-1\}$. A square of the covering that contains a point of the second one has an index whose first coordinate is at most $0$. The two squares are joined by a chain of squares of the covering. The first coordinate of the index changes by at most $1$ in each step. So there is a chain of $\max(i,0)+1$ marked squares that starts at the square with index $(i,\iota)$. By Lemma~\ref{lem:chain}
+\[
+\P(\cA^*)\le2\Bigl(\pi+\sum_{i\ge0}8^i\tau^{i+1}\Bigr)\le4\sum_{i\ge0}8^i\tau^{i+1}=\frac{4\tau}{1-8\tau}\,.
+\]
+If $D\le4$ and $\pi\le48^{-49}$, then $\tau\le\frac1{48}$, and the right-hand side is at most $\frac1{10}$.
+\end{proof}
+
+\subsection{Bad and very bad squares}
+Let $n\ge2$ and $K\ge1$. A small square $q$ is \emph{bad} if $\min_qN\le-\frac K2$. A large square $Q$ is \emph{bad} if $\min_{x\in Q}aH(x/(nr))\le-\frac K2$. The probabilities
+\[
+\pi_1(K)=\P\{q\text{ is bad}\},\qquad\pi_2(K)=\P\{Q\text{ is bad}\}=\P\bigl\{\min_{[0,1]^2}aH\le-\tfrac K2\bigr\}
+\]
+do not depend on $n$, and they tend to $0$ as $K\to\infty$. A large square $Q$ is \emph{very bad} if
+\begin{itemize}
+\item[(i)] $Q$ or a large square that touches $Q$ is bad, or
+\item[(ii)] there is a chain of $M:=\lceil n/4\rceil$ bad small squares that starts at a small square that intersects $Q$.
+\end{itemize}
+
+\begin{lemma}\label{lem:verybad}
+There are $K\ge1$ and $n_0\ge2$, which depend only on $a$ and on the law of $N$, such that $\pi_1(K)\le\pi^*$ and $\P\{Q\text{ is very bad}\}\le\pi^*$ for all $n\ge n_0$. The bad small squares satisfy the assumptions of Lemmas~\ref{lem:chain} and~\ref{lem:surround} with $D=2$, and the very bad large squares satisfy them with $D=4$.
+\end{lemma}
+\begin{proof}
+If the index distance of two small squares is at least $2$, then their distance is at least $r$; so the assumption holds for the bad small squares with $D=2$. The squares of the chain in (ii) have distances at most $Mr\le nr$ from $Q$. So the event that $Q$ is very bad depends only on the restrictions of $N$ and of $H(\cdot/(nr))$ to the set of points at distance at most $nr$ from $Q$. For large squares with pairwise index distances at least $4$ these sets have mutual distances at least $3nr-2nr=nr$. Both fields have range $nr$, and they are independent of each other. This gives the assumption for the very bad squares with $D=4$. At most $(n+2)^2$ small squares intersect $Q$. By Lemma~\ref{lem:chain} with $D=2$
+\[
+\P\{Q\text{ is very bad}\}\le9\pi_2(K)+(n+2)^28^M\pi_1(K)^{M/9}.
+\]
+We first choose $K\ge1$ with $\pi_1(K)\le\pi^*$ and $9\pi_2(K)\le\frac12\pi^*$. Since $\pi^*\le16^{-9}$, the second term is at most $(n+2)^28^M16^{-M}\le(n+2)^22^{-n/4}$. This is at most $\frac12\pi^*$ for all $n\ge n_0$, if $n_0$ is large.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:perc}}
+Let $K$ and $n_0$ be as in Lemma~\ref{lem:verybad}, and fix $n\ge n_0$. Let $\cS$ be the union of all bad small squares and all bad large squares. This is a closed set, and a locally finite union of small squares. If $X_n(x)\le-K$, then $N(x)\le-\frac K2$ or $aH(x/(nr))\le-\frac K2$. So $\{X_n\le-K\}\subset\cS$. If $0\notin\cS$, let $V_0$ be the component of $\R^2\setminus\cS$ that contains $0$. Let $\cA$ be the event that $0\in\cS$ or $V_0$ is bounded.
+
+\emph{The complement of $\cA$.} If $\cA$ does not occur, then $V_0$ is an unbounded connected open set that contains $0$, and $X_n>-K$ on $V_0$. So $V_0\subset C_0(\{X_n>-K\})$. The set $V_0$ meets infinitely many small squares. If it meets a small square $q$, then it meets the interior of $q$. This interior is then not contained in $\cS$. Since $\cS$ is a union of small squares, the interior of $q$ is disjoint from $\cS$, and so it is contained in $V_0$. Therefore $\vol V_0=\infty$. It remains to show that $\P(\cA)\le\frac15$.
+
+\emph{A surrounding set.} Suppose that $\cA$ occurs. We claim that there is a compact connected set $S_0\subset\cS$ such that $0\in S_0$ or $0$ lies in a bounded component of $\R^2\setminus S_0$. If $0\in\cS$, let $S_0=\{0\}$. Otherwise $V_0$ is bounded. Let $V'$ be the unbounded component of $\R^2\setminus\overline{V_0}$ and $S_0=\partial V'$. By fact (i) before Lemma~\ref{lem:top}, applied to $\overline{V_0}$, the set $S_0$ is connected. Moreover $S_0\subset\partial V_0\subset\cS$. The set $V'$ is a component of $\R^2\setminus S_0$, and it is the only unbounded one. Since $0\notin S_0$ and $0\in V_0$ is not in $V'$, the origin lies in a bounded component of $\R^2\setminus S_0$. This proves the claim. If $S'\supset S_0$ is another compact connected subset of $\cS$, then it has the same property: $0\in S'$ or $0$ lies in a bounded component of $\R^2\setminus S'$.
+
+Let $S$ be the component of $\cS$ that contains $S_0$. It is a union of squares of $\cS$ (bad small squares and bad large squares), and any two of them are joined by a finite sequence of such squares in which consecutive ones intersect, because $\cS$ is a locally finite union.
+
+\emph{Case 1: $S$ contains no bad large square, and $\diam S_0<nr$.} Then $S_0$ is covered by finitely many bad small squares. So the event $\cA^*$ of Lemma~\ref{lem:surround} occurs for the bad small squares. By this lemma ($D=2$, $\pi_1(K)\le\pi^*$) the probability of this is at most $\frac1{10}$.
+
+\emph{Case 2: all other cases.} Then there is a compact connected set $S'$ with $S_0\subset S'\subset\cS$ and $\diam S'\ge nr$. If $\diam S_0\ge nr$, let $S'=S_0$. Otherwise $S$ contains a bad large square $Q'$, and $S'$ is the union of $S_0$, of $Q'$ and of finitely many squares of $\cS$ that connect $S_0$ with $Q'$. We claim that \emph{every large square $Q$ that intersects $S'$ is very bad}. Let $x\in Q\cap S'$ and $\overline B=\{y\colon|y-x|_\infty\le\frac14nr\}$. If a bad large square intersects $\overline B$, then it is equal to $Q$ or touches $Q$, and (i) holds. Suppose that no bad large square intersects $\overline B$. Then $\cS\cap\overline B$ is covered by bad small squares. Since $\diam S'\ge nr$, the set $S'$ is not contained in $\overline B$. By the boundary bumping theorem, applied to $S'$ and its open subset $\{y\in S'\colon|y-x|_\infty<\frac14nr\}$, there is a compact connected set $C\subset S'\cap\overline B$ that contains $x$ and a point $y$ with $|y-x|_\infty=\frac14nr$. The set $C$ is covered by finitely many bad small squares that intersect it. As in the proof of Lemma~\ref{lem:surround} they form a connected graph. So there is a chain of bad small squares that starts at a square containing $x$ and ends at a square containing $y$. It consists of at least $n/4$ squares, hence of at least $M$ squares, and its first $M$ squares show that (ii) holds. This proves the claim.
+
+Thus in Case~2 the event $\cA^*$ occurs for the very bad large squares. By Lemma~\ref{lem:surround} ($D=4$) and Lemma~\ref{lem:verybad} the probability of this is at most $\frac1{10}$. Together we obtain $\P(\cA)\le\frac15$, and Lemma~\ref{lem:perc} is proved.\qed
+
+\section{Planar fields with slowly decaying tails: choice of the scales}\label{sec:end}
+
+We return to the field \eqref{eq:F2}. For $j\ge1$ let
+\[
+N_j(x)=\sum_{i<j}a_iH_i(x/\ell_i),\qquad S_j(x)=\sum_{i\ge j}a_iH_i(x/\ell_i),\qquad b_j=\Bigl(\sum_{i\ge j}a_i^2\Bigr)^{1/2}.
+\]
+Then $F=N_j+S_j$; the fields $N_j$ and $S_j$ are independent; $N_j$ has range $\ell_{j-1}$; and the variance $b_j^2$ of $S_j(0)$ does not depend on the scales. For $j\ge2$ we have $N_j(x)=N_{j-1}(x)+a_{j-1}H_{j-1}(x/\ell_{j-1})$. We apply Lemma~\ref{lem:perc} with $N=N_{j-1}$, $r=\ell_{j-2}$, $a=a_{j-1}$ and $n=\ell_{j-1}/\ell_{j-2}$. It gives numbers $K_j\ge1$ and $n_j$, \emph{which depend only on} $\ell_0,\dots,\ell_{j-2}$, such that
+\begin{equation}\label{eq:Kj}
+\P\bigl\{\vol C_0(\{N_j>-K_j\})=\infty\bigr\}\ge\tfrac45\qquad\text{if }\ell_{j-1}\ge n_j\ell_{j-2}.
+\end{equation}
+Let $Z$ be a standard Gaussian variable, and for $j\ge2$ let
+\[
+p_j=\tfrac14\P\{b_jZ\ge K_j+1\}>0.
+\]
+So $p_j$ is known as soon as $\ell_0,\dots,\ell_{j-2}$ are chosen, \emph{before} $\ell_{j-1}$ is chosen. Let $\Gamma=\E\sup_{|x|\le1}|\nabla H(x)|<\infty$ (Euclidean norms).
+
+\emph{Choice of the scales.} We start with $\ell_0=1$ and $T_0=0$. Let $j\ge1$, and suppose that $\ell_0,\dots,\ell_{j-1}$ have been chosen, with $\ell_{j-1}\ge n_j\ell_{j-2}$ if $j\ge2$. Then $K_{j+1}$, $n_{j+1}$ and $p_{j+1}$ are determined.
+\begin{itemize}
+\item[(1)] Choose $T_j\ge j$ with $T_j>T_{j-1}$ such that $\omega(t)\le p_{j+1}$ for all $t\ge T_j$.
+\item[(2)] If $j\ge2$, choose $R_j\ge1$ such that
+\begin{equation}\label{eq:Rj}
+\P\bigl\{\vol C_0\bigl(\{N_j>-K_j\}\cap B(0,R_j)\bigr)>T_j\bigr\}\ge\tfrac12 .
+\end{equation}
+This is possible by \eqref{eq:Kj}, because the sets $C_0(\{N_j>-K_j\}\cap B(0,R))$ increase to $C_0(\{N_j>-K_j\})$ as $R\to\infty$. For $j=1$ let $R_1=1$.
+\item[(3)] Choose a multiple $\ell_j>\ell_{j-1}$ of $\ell_{j-1}$ with $\ell_j\ge n_{j+1}\ell_{j-1}$, $\ell_j\ge R_j$ and, if $j\ge2$, $\ell_j\ge\Gamma R_j/(2p_j)$.
+\end{itemize}
+
+\begin{lemma}\label{lem:tail}
+For all $j\ge2$ we have $\P\{\vol(G_0)>T_j\}\ge p_j$.
+\end{lemma}
+\begin{proof}
+Let $i\ge j$. Then $\ell_i\ge\ell_j\ge R_j$, and for $|x|\le R_j$
+\[
+|H_i(x/\ell_i)-H_i(0)|\le\frac{R_j}{\ell_i}\sup_{|y|\le1}|\nabla H_i(y)| .
+\]
+Hence $\E\sup_{|x|\le R_j}|S_j(x)-S_j(0)|\le\sum_{i\ge j}a_i\Gamma R_j/\ell_j\le\Gamma R_j/\ell_j\le2p_j$, since $\sum_{i\ge j}a_i=2^{1-j}\le1$. By the Markov inequality
+\[
+\P\{S_j\ge K_j\text{ on }B(0,R_j)\}\ge\P\{S_j(0)\ge K_j+1\}-\P\bigl\{\sup_{|x|\le R_j}|S_j(x)-S_j(0)|>1\bigr\}\ge4p_j-2p_j=2p_j .
+\]
+This event is independent of the event in \eqref{eq:Rj}, which concerns $N_j$ only. If both occur, then $F=N_j+S_j>0$ on the connected set $C_0(\{N_j>-K_j\}\cap B(0,R_j))$. This set contains the origin and has a volume greater than $T_j$. So $\vol(G_0)>T_j$ with probability at least $\frac12\cdot2p_j$.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:slow}]
+Let $t\ge T_1$. There is $j\ge1$ with $T_j\le t<T_{j+1}$. By Lemma~\ref{lem:tail} and (1)
+\[
+\P\{\vol(G_0)>t\}\ge\P\{\vol(G_0)>T_{j+1}\}\ge p_{j+1}\ge\omega(t).
+\]
+The other assertions of the theorem are contained in Lemmas~\ref{lem:field2} and~\ref{lem:finite}.
+\end{proof}
+
+\section{Natural fields in dimension \texorpdfstring{$m\ge3$}{m>=3}: proof of Theorem~\ref{thm:BF}}\label{sec:BF}
+
+Let $m\ge3$ and $k(x)=e^{-|x|^2/2}$. By \cite[Theorem~1.1]{DRRV} the critical level of this field is positive. This means that there is $\ell>0$ such that almost surely $\{F\ge\ell\}$ has an unbounded component.
+
+\begin{lemma}\label{lem:infvol}
+Almost surely every component of $\{F>0\}$ that contains an unbounded connected subset of $\{F\ge\ell\}$ has infinite volume.
+\end{lemma}
+\begin{proof}
+Let $D_n=\sup_{|x|\le n}|\nabla F(x)|$. Since $F$ is stationary with smooth paths, there are $C,c>0$ such that $\P\{\sup_{B(x,1)}|\nabla F|>u\}\le Ce^{-cu^2}$ for all $x\in\R^m$ and $u>0$ (Fernique's theorem). We cover $\{|x|\le n\}$ by at most $C'n^m$ unit balls. If $A$ is large, the numbers $\P\{D_n>A\sqrt{\log n}\}\le CC'n^{m-cA^2}$ are summable. So almost surely $D_n\le A\sqrt{\log n}$ for all large $n$. Let $G$ be a component of $\{F>0\}$, and let $E\subset G$ be connected and unbounded with $F\ge\ell$ on $E$. For all large integers $n$ there is a point $x_n\in E$ with $|x_n|=n$. Let $r_n=\min\{\frac12,\ell/(2D_{n+1}+1)\}$. On $B(x_n,r_n)$ we have $F\ge\ell-r_nD_{n+1}\ge\frac\ell2>0$. Hence $B(x_n,r_n)\subset G$. These balls are disjoint, because $|x_n|=n$ and $r_n\le\frac12$. Therefore $\vol(G)\ge c_m\sum_nr_n^m\ge c'\sum_{n\ge n_1}(\log n)^{-m/2}=\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:BF}]
+An unbounded component of $\{F\ge\ell\}$ is contained in a component of $\{F>0\}$. By Lemma~\ref{lem:infvol} almost surely $\{F>0\}$ has a component of infinite volume. This component is open, so it contains a point of $\Q^m$. Therefore
+\[
+1\le\sum_{x\in\Q^m}\P\bigl\{F(x)>0\text{ and the component of }\{F>0\}\text{ that contains }x\text{ has infinite volume}\bigr\}.
+\]
+By stationarity all terms of the sum are equal to the term with $x=0$, so this term is positive.
+\end{proof}
+
+\begin{remark}
+The proof works for every stationary Gaussian field with $C^2$ paths for which $\{F\ge\ell\}$ has almost surely an unbounded component for some $\ell>0$. So $\P\{\vol(G_0)=\infty\}>0$ also for the monochromatic wave in high dimensions \cite{Riv} and for the additive fields in \cite[Theorem~1.5]{Mui}, $m\ge3$.
+\end{remark}
+
+\section{A missing hypothesis in a theorem on planar random fields}\label{sec:alex}
+
+Theorem~2.2 of \cite{Al} reads: ``Suppose $\psi$ is a stationary $C^1$ random field on $\R^2$, ergodic in each coordinate, with the FKG property and property (2.1). Then $\psi$ has bounded level lines.'' Here \emph{ergodic in each coordinate} means that $\psi$ is ergodic with respect to horizontal translations and with respect to vertical translations. The \emph{FKG property} means that increasing events that depend on finitely many values of $\psi$ are nonnegatively correlated. \emph{Property $(2.1)$} means that for each fixed $a$ almost surely there is no point $x$ with $\psi(x)=a$ and $\nabla\psi(x)=0$. \emph{Bounded level lines} means that almost surely for every $a\in\R$ all components of $\{\psi=a\}$ are bounded.
+
+\begin{proof}[Proof of Proposition~\ref{prop:alex}]
+Let $g_0,g_1,g_2$ be independent copies of the process $\xi$ of Lemma~\ref{lem:xi}, and let
+\[
+F_0(s,y)=g_0(s)+\tfrac12\bigl(g_1(s)\cos y+g_2(s)\sin y\bigr),\qquad\psi(t_1,t_2)=F_0\Bigl(\frac{t_1-t_2}{\sqrt2},\frac{t_1+t_2}{\sqrt2}\Bigr).
+\]
+The covariance of $F_0$ is $k_0(s,y)=e^{-s^2}(1+\frac14\cos y)>0$. So the covariance of $\psi$ is positive, and $\psi$ has the FKG property by Pitt's theorem \cite{Pit}. The covariance of $\psi$ is
+\[
+k_\psi(t_1,t_2)=e^{-(t_1-t_2)^2/2}\Bigl(1+\tfrac14\cos\frac{t_1+t_2}{\sqrt2}\Bigr).
+\]
+It tends to $0$ if one of the variables is fixed and the other one tends to $\pm\infty$. Therefore finitely many values of $\psi$ and their translates by $(h,0)$ are asymptotically independent as $h\to\infty$, and the same holds for $(0,h)$. So $\psi$ is mixing, and in particular ergodic, with respect to horizontal and with respect to vertical translations. At each point the three variables $F_0,\partial_sF_0,\partial_yF_0$ are independent, with variances $\frac54,\frac52,\frac14$. Since the paths are smooth, property (2.1) follows from Bulinskaya's lemma \cite{AW}.
+
+It remains to find unbounded components. Let $q(s)=\frac12(g_1(s)^2+g_2(s)^2)^{1/2}$. Then $\inf_yF_0(s,y)=g_0(s)-q(s)$ and $\sup_yF_0(s,y)=g_0(s)+q(s)$. For every integer $n\ge1$ the events $\{g_0(0)-q(0)>n\}$ and $\{g_0(0)+q(0)<-n\}$ have positive probability. The process $(g_0,g_1,g_2)$ is stationary and ergodic. So almost surely for every $n$ there are $s_+$ and $s_-$ with $F_0(s_+,y)>n$ and $F_0(s_-,y)<-n$ for all $y\in\R$. Given $a\in\R$, we take $n>|a|$. Then $\{F_0>a\}$ contains the line $\{s=s_+\}$, and $\{F_0<a\}$ contains the line $\{s=s_-\}$. By Lemma~\ref{lem:top}, applied to $F_0-a$, the set $\{F_0=a\}$ has an unbounded component.
+\end{proof}
+
+\emph{Where the missing hypothesis is used.} The proof of \cite[Theorem~2.2]{Al} says that ``the proof of the main theorem of [12] goes through essentially unchanged'' (p.~1665); here [12] is the paper \cite{GKR} of Gandolfi, Keane and Russo. Their theorem concerns site percolation on $\Z^2$ with the FKG property. It assumes that the measure is ergodic under horizontal and under vertical translations, and also that it is invariant under the reflections in the two axes; the proof uses the reflections several times. Both hypotheses are needed, and for the same pair of axes. The law of $F_0$ is invariant under the reflections in the coordinate axes, but $F_0$ is not ergodic under the translations in the direction of $y$. The field $\psi$ is ergodic in each coordinate, but its law is not invariant under the reflections in the coordinate axes. If the invariance of the law under the two reflections is added to the hypotheses of \cite[Theorem~2.2]{Al}, we see no gap in the proof. In a short search we have not found this remark in the literature.
+
+\emph{Consequences for fields with nonnegative covariance.} Theorem~3.4 of \cite{Al} states that a stationary $C^1$ Gaussian field on $\R^2$ with $k\ge0$, $k(0)>0$ and $k(x)\to0$ as $|x|\to\infty$ has bounded level lines. Proposition~\ref{prop:alex} is not a counterexample to it, because $k_\psi$ does not tend to $0$ along the diagonal. But the proof in \cite{Al} is an application of Theorem~2.2 there. So it is complete if the law of the field is invariant under the reflections in two orthogonal axes. This is the case in Section~\ref{sec:slow}, where the law is isotropic. Without such an invariance the statement is known under other conditions. By \cite[Theorem~4]{NDB} it holds if $\int|\lambda|^8d\rho<\infty$ and $\rho$ has no atoms and has near the origin a density that is bounded below by a positive constant. For site percolation on $\Z^2$ Carstens \cite[Corollary~1]{Car} proved an analogue of the theorem of \cite{GKR} in which the reflections are replaced by a finite energy condition. We do not know whether \cite[Theorem~3.4]{Al} is true without any further condition.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{DRRV23}
+
+\bibitem[Ale96]{Al} K.~S.~Alexander, \emph{Boundedness of level lines for two-dimensional random fields}, Ann.\ Probab.\ \textbf{24} (1996), no.~4, 1653--1674.
+
+\bibitem[AW09]{AW} J.-M.~Aza\"is, M.~Wschebor, \emph{Level sets and extrema of random processes and fields}, John Wiley \& Sons, Hoboken, NJ, 2009.
+
+\bibitem[BG17]{BG} V.~Beffara, D.~Gayet, \emph{Percolation of random nodal lines}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{126} (2017), 131--176.
+
+\bibitem[BMW21]{BMW} D.~Beliaev, S.~Muirhead, I.~Wigman, \emph{Mean conservation of nodal volume and connectivity measures for Gaussian ensembles}, Adv.\ Math.\ \textbf{378} (2021), 107521.
+
+\bibitem[Car11]{Car} S.~Carstens, \emph{Non-coexistence of infinite clusters in two-dimensional dependent site percolation}, J.\ Stat.\ Phys.\ \textbf{144} (2011), no.~6, 1223--1237.
+
+\bibitem[DRRV23]{DRRV} H.~Duminil-Copin, A.~Rivera, P.-F.~Rodriguez, H.~Vanneuville, \emph{Existence of an unbounded nodal hypersurface for smooth Gaussian fields in dimension $d\ge3$}, Ann.\ Probab.\ \textbf{51} (2023), no.~1, 228--276; erratum, ibid.\ \textbf{52} (2024), no.~1, 381--385.
+
+\bibitem[GKR88]{GKR} A.~Gandolfi, M.~Keane, L.~Russo, \emph{On the uniqueness of the infinite occupied cluster in dependent two-dimensional site percolation}, Ann.\ Probab.\ \textbf{16} (1988), no.~3, 1147--1157.
+
+\bibitem[Iva26]{NDB} Curated by Paata Ivanisvili, \emph{On the boundedness of nodal domains of planar Gaussian fields}, companion preprint, 2026.
+
+\bibitem[KST23]{KST} L.~K\"ohler-Schindler, V.~Tassion, \emph{Crossing probabilities for planar percolation}, Duke Math.\ J.\ \textbf{172} (2023), no.~4, 809--838.
+
+\bibitem[Mui22]{Mui} S.~Muirhead, \emph{Boundedness of the nodal domains of additive Gaussian fields}, Theory Probab.\ Math.\ Statist.\ \textbf{106} (2022), 143--155.
+
+\bibitem[MS24]{MS} S.~Muirhead, F.~Severo, \emph{Percolation of strongly correlated Gaussian fields, I: Decay of subcritical connection probabilities}, Probab.\ Math.\ Phys.\ \textbf{5} (2024), no.~2, 357--412.
+
+\bibitem[MV20]{MV} S.~Muirhead, H.~Vanneuville, \emph{The sharp phase transition for level set percolation of smooth planar Gaussian fields}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{56} (2020), no.~2, 1358--1390.
+
+\bibitem[Nad92]{Nad} S.~B.~Nadler, Jr., \emph{Continuum theory: an introduction}, Monographs and Textbooks in Pure and Applied Mathematics, vol.~158, Marcel Dekker, New York, 1992.
+
+\bibitem[NS16]{NS} F.~Nazarov, M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions}, J.\ Math.\ Phys.\ Anal.\ Geom.\ \textbf{12} (2016), no.~3, 205--278.
+
+\bibitem[Pit82]{Pit} L.~D.~Pitt, \emph{Positively correlated normal variables are associated}, Ann.\ Probab.\ \textbf{10} (1982), no.~2, 496--499.
+
+\bibitem[Riv21]{Riv} A.~Rivera, \emph{High-dimensional monochromatic random waves approximate the Bargmann--Fock field}, unrefereed preprint, HAL hal-03320870, 2021.
+
+\bibitem[RV19]{RV} A.~Rivera, H.~Vanneuville, \emph{Quasi-independence for nodal lines}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{55} (2019), no.~3, 1679--1711.
+
+\end{thebibliography}
+
+\end{document}
