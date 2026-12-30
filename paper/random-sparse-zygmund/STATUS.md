@@ -1,3 +1,12 @@
+Curated by Paata Ivanisvili
+
+## Version 2.2 (19:16 PT, 29 December 2026): the question is answered in a later paper; the paper stays FINAL
+
+Question 1.1 has a positive answer, for all 0 < p < 1: `paper/random-spectra-zygmund` (draft, paper audit pending; problem N233, `targets/random-spectra-compactness/AUDIT.md`), Theorem 1.1 and Corollary 1.2. A dated note at the beginning of Section 1.4 says so, and a pointer to it is in Section 12; in the abstract the sentence "The question remains open, and we do not settle it." is replaced by a reference to the note. New reference [RS]. The other sentences that call the question open describe the state of 22 December 2026. The explicit constants, sharp exponents and rates of this paper are not contained in the new one.
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`, last section.
+`main.tex` md5 `78e54b46bb8fdcf60615c21c42c8b706`, `main.pdf` md5 `95079120767108202c29754ef69b1e56`, 26 pages. Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+The text before: `main.tex` md5 `f7a2a98ea5573e10be08ab585c856fc3`, `main.pdf` md5 `b5e41775d4a7cc35cd47646da4404cc2`. The record of that text follows.
+
 **22 December 2026, 22:48 PT: outdated status sentences corrected.** Section 1.1, the sentence on the union of two spectra: that question is open only for sets of measure at most 1/2 (`paper/zygmund-union-large-sets`, Theorem 1); one reference. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 f7a2a98ea5573e10be08ab585c856fc3, `main.pdf` md5 b5e41775d4a7cc35cd47646da4404cc2, 26 pages. Old and new text: `REVISIONS.md`.
 
 ## Version 2.1 (01:01 PT, 22 December 2026): one remark after Theorem 1.9 (Bourgain's theorem with polynomial failure probability); the paper stays FINAL

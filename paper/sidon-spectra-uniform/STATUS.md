@@ -4,16 +4,18 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-"A uniform Zygmund theorem for Sidon sets". Version 1.0, 29 December 2026, 18:01 PT. Problems N132, N233, N127. Target: `targets/sidon-spectra-uniform`, Part A.
+"A uniform Zygmund theorem for Sidon sets". Version 1.1, 29 December 2026, 19:16 PT (version 1.0, the text after the paper audits: 18:01 PT). Problems N132, N233, N127. Target: `targets/sidon-spectra-uniform`, Part A.
 
 | | |
 |---|---|
-| Pages | 17 (audited draft: 16), 32 references, `amsart` |
-| `main.tex` | md5 `301bd87129319f997aea245fed9df1b7` (audited draft: `2a92be889fbbec1660e439e2b55c42c9`) |
-| `main.pdf` | md5 `82a35e82e6a6df4d3b10f5ce03d18695` (contains a time stamp, changes with every build) |
+| Pages | 17 (audited draft: 16), 33 references (version 1.0: 32), `amsart` |
+| `main.tex` | md5 `67b49eb40089f5da73b993b41b321851` (version 1.0: `301bd87129319f997aea245fed9df1b7`; audited draft: `2a92be889fbbec1660e439e2b55c42c9`) |
+| `main.pdf` | md5 `a5e62042468183d082bc034691910a48` (version 1.0: `82a35e82e6a6df4d3b10f5ce03d18695`; contains a time stamp, changes with every build) |
 | Audit 1 | `AUDIT_paper_1.md`, md5 `b0db3e335a6aa703a644e560c9d94181`: ACCEPT WITH FIXES (0 fatal, 1 major, 2 minor, 9 cosmetic or optional); program in `code_audit1/` |
 | Audit 2 | `AUDIT_paper_2.md`, md5 `3b41b02b772c6f4e0aff08cb4b212e28`: ACCEPT WITH FIXES (0 fatal, 1 major, 4 minor, 4 cosmetic); program in `code_audit2/` |
 | Changes | `code_audit1/merged_fixes.diff` (audited draft against the final text) |
+
+**Version 1.1: three dated notes, the paper stays FINAL.** The question on random spectra (N233), to which Corollary 1.4 contributes, has a positive answer for all polynomials: `paper/random-spectra-zygmund` (draft, paper audit pending; problem N233, `targets/random-spectra-compactness/AUDIT.md`). Notes in Section 1.4 (before Corollary 1.4), in Section 1.7 (last sentence) and at the beginning of Section 5 (a finite version of the argument with small shifts is in Section 7 of that paper); new reference [Iv4]; 17 pages, 33 references. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
 
 Both auditors re-derived every step of all proofs, independently of each other; no theorem, proof or constant was wrong. (The proof of Theorem 1.2(b) is now written for μ(E) ≥ m instead of μ(E) = m.) The one major issue (in both reports) was a sentence of the abstract that claimed more than Corollary 1.5 proves.
 In the reports the program folders are called `sidon_code_audit1/` and `sidon_code_audit2/`; the patches named in report 1 are contained in `code_audit1/merged_fixes.diff`.

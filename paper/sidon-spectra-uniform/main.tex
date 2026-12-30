@@ -131,7 +131,7 @@ For every $\beta\in(0,1]$ there is a function $F_\beta\colon(0,1]\to[1,\infty)$ 
 for all $t\in\N$, all measurable $E\subset\T^t$ with $\mu(E)>0$, all finite sets $M\subset\Z^t$ with $\rank Y\ge\beta\,\#Y$ for every $Y\subset M$, and all complex numbers $c_v$.
 \end{corollary}
 
-The second application is a contribution to a question of Nazarov on random spectra \cite[Problem~5]{Na0}. Let $\frac12<p<1$, and let $A_n$ be a random subset of $\{1,\dots,n\}$ with $n^p$ elements. He asks whether there is a positive function $F$, independent of $n$, such that with probability $0.99$ the integral of $|P|^2$ over $E$ is at least $F(|E|)$ times the integral over the whole circle, for all trigonometric polynomials $P$ with spectrum $A_n$ and all sets $E$ of positive measure. For $p<\frac12$ this follows from \eqref{eq:naz}, since then the numbers $R(A_n)$ are bounded with high probability. For $p>\frac12$ the question is open. We can answer it for polynomials with few terms.
+The second application is a contribution to a question of Nazarov on random spectra \cite[Problem~5]{Na0}. Let $\frac12<p<1$, and let $A_n$ be a random subset of $\{1,\dots,n\}$ with $n^p$ elements. He asks whether there is a positive function $F$, independent of $n$, such that with probability $0.99$ the integral of $|P|^2$ over $E$ is at least $F(|E|)$ times the integral over the whole circle, for all trigonometric polynomials $P$ with spectrum $A_n$ and all sets $E$ of positive measure. For $p<\frac12$ this follows from \eqref{eq:naz}, since then the numbers $R(A_n)$ are bounded with high probability. For $p>\frac12$ the question is open. We can answer it for polynomials with few terms. (Note added on 29 December 2026: the question now has a positive answer for all polynomials and all $p<1$, see \cite{Iv4}. The proof there is different, and Corollary~\ref{cor:random} is contained in \cite[Theorem~1.1]{Iv4}.)
 
 \begin{corollary}\label{cor:random}
 Let $0<p<1$ and $1\le B<\infty$. For $n\in\N$ let $A_n$ be a uniformly random subset of $\{1,\dots,n\}$ with $\lfloor n^p\rfloor$ elements. There is a function $F=F_{p,B}\colon(0,1]\to[1,\infty)$ such that with probability tending to $1$ as $n\to\infty$ the following holds: for all trigonometric polynomials $P$ with $\spec P\subset A_n$ and at most $B\log n$ terms, and for all measurable $E\subset\T$ with $\mu(E)>0$,
@@ -179,7 +179,7 @@ The main point is the bound for the dimension. For $k=1$ it is a simple Hilbert-
 This proves part (b) of Theorem~\ref{thm:general}. In part (a) the set $E$ is arbitrary. We replace it by the zero set of the limit function $f$. The growth condition implies that $|f|$ has exponential moments, so that polynomials in $|f|^2$ are dense in $L^q$ of the distribution of $|f|$. Hence the indicator of the zero set can be approximated by polynomials in $|f|^2$, and these have the required properties.
 
 \subsection{What remains open}\label{ss:open}
-Nazarov's question on unions of two spectra is open, already for two $B_2$-sets, if $\mu(E)\le\frac12$. By Theorem~\ref{thm:general}, in a sequence of counterexamples the $\Lambda(q)$-constants cannot satisfy a common bound $aq$, and the sets $E$ cannot belong to one class $\cE(A)$. It would be interesting to have an explicit function $F_{S,k}$ in Theorem~\ref{thm:sidon}, already for $k=1$. We also do not know how far the assumption that $G$ is connected can be relaxed in Theorem~\ref{thm:general}(b); see Section~\ref{ss:connected}. The question on random spectra is open for polynomials with more than $B\log n$ terms.
+Nazarov's question on unions of two spectra is open, already for two $B_2$-sets, if $\mu(E)\le\frac12$. By Theorem~\ref{thm:general}, in a sequence of counterexamples the $\Lambda(q)$-constants cannot satisfy a common bound $aq$, and the sets $E$ cannot belong to one class $\cE(A)$. It would be interesting to have an explicit function $F_{S,k}$ in Theorem~\ref{thm:sidon}, already for $k=1$. We also do not know how far the assumption that $G$ is connected can be relaxed in Theorem~\ref{thm:general}(b); see Section~\ref{ss:connected}. The question on random spectra, which was open for polynomials with more than $B\log n$ terms when this paper was written, has been answered since then for all polynomials (note of 29 December 2026; see \cite[Theorem~1.1]{Iv4}).
 
 \subsection{Organization}
 Section~\ref{s:prelim} contains notation and Tur\'an's lemma. The dimension bound is proved in Section~\ref{s:dimension}. Section~\ref{s:limits} introduces the limit objects, and Section~\ref{s:shifts} contains the argument with small shifts and the proof of Theorem~\ref{thm:general}. Theorem~\ref{thm:sidon} is deduced in Section~\ref{s:sidon}. Examples of classes $\cE(A)$ are in Section~\ref{s:sets}, the applications in Section~\ref{s:applications}, and remarks in Section~\ref{s:remarks}.
@@ -373,7 +373,7 @@ Let $\cB_f=\{Z\in\cB\colon f=0\text{ on }Z\}$, and let $s=\sup\{\mu(Z)\colon Z\i
 
 \section{Small shifts, and the proof of Theorem \ref{thm:general}}\label{s:shifts}
 
-We keep the setting of Section~\ref{s:limits}.
+We keep the setting of Section~\ref{s:limits}. (Note added on 29 December 2026: a finite version of the following argument, without ultrafilters and with explicit constants, is in \cite[Section~7]{Iv4}, for spectra on the circle with a dimension bound that holds for all sets of a given measure.)
 
 \begin{proposition}\label{prop:unique}
 If $f\in\cH$ vanishes on some $Z\in\cB$ with $\mu(Z)>0$, then $f=0$.
@@ -639,6 +639,9 @@ Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: l
 
 \bibitem[Iv3]{Iv3}
 Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps}, companion preprint, version~2, 2026.
+
+\bibitem[Iv4]{Iv4}
+Curated by Paata Ivanisvili, \emph{Polynomials with random sparse spectrum on sets of positive measure}, companion preprint, 2026.
 
 \bibitem[Ka]{Ka}
 J.-P.~Kahane, \emph{Ensembles quasi-ind\'ependants et ensembles de Sidon, th\'eorie de Bourgain \textup(d'apr\`es Myriam D\'echamps, Li et Queffelec\textup)}, preprint, arXiv:0709.4386 (2007).

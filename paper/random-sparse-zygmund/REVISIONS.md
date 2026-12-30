@@ -209,3 +209,39 @@ md5: `main.tex` 65f1483906fec255dc90bc58a9fd45d9, `main.pdf` d029bdafa41d7e8cb6e
 No theorem, proof or number of a statement changed. Question 1.1 of the paper stays open. The new sentences were not read by the paper auditors.
 
 md5: `main.tex` f7a2a98ea5573e10be08ab585c856fc3 (before: 65f1483906fec255dc90bc58a9fd45d9), `main.pdf` b5e41775d4a7cc35cd47646da4404cc2 (before: d029bdafa41d7e8cb6e550ecf1c9ab17), 26 pages. Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. The texts of the old and the new PDF were compared word by word.
+
+## Version 2.2 (19:16 PT, 29 December 2026): the question is answered in a later paper; the paper stays FINAL
+
+1. `main.tex`, line 45 (version line; changed)
+   - Old:
+```
+\date{Version 2.1, 22 December 2026}
+```
+   - New:
+```
+\date{Version 2.2, 29 December 2026}
+```
+2. `main.tex`, line 51 (abstract; changed)
+   - Old:
+```
+The question remains open, and we do not settle it.
+```
+   - New:
+```
+The results of this paper were obtained before the question was answered; see the note in Section~1.4.
+```
+3. `main.tex`, line 274 (beginning of Section 1.4; inserted)
+```
+\emph{Note added on 29 December 2026.} Question~\ref{q:main} has a positive answer, for all $0<p<1$: see the companion paper \cite[Theorem~1.1 and Corollary~1.2]{RS}. There the missing step of Section~\ref{sec:scheme}, a bound for the number of small eigenvalues of $T_E^{A_n}$ that is uniform in $E$, is proved for all sets $E$ of measure at least $m$ and all large $n$, with probability at least $1-n^{-\alpha}$. The sentences below that call the question open describe the state before that paper. The explicit constants, sharp exponents and rates of the present paper are not contained in it.
+```
+4. `main.tex`, line 1003 (Section 12, first sentence; inserted)
+```
+ (Note added on 29 December 2026: it has been answered since then, see the beginning of Section~\ref{sec:open}.)
+```
+5. `main.tex`, line 1036 (bibliography; inserted)
+```
+\bibitem[RS]{RS}
+Curated by Paata Ivanisvili, \emph{Polynomials with random sparse spectrum on sets of positive measure}, companion preprint, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `78e54b46bb8fdcf60615c21c42c8b706`, `main.pdf` md5 `95079120767108202c29754ef69b1e56`, 26 pages.
