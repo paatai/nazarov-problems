@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+A_r = D_r I - N_r = -r D^2 D_r: error 8.557704767042651e-09 | (1.1): error 1.2448225117367429e-08
+(1.2), a=0.3: ratio 0.9999999999999999
+(1.2), a=1.6: ratio 1.0000000000000233
+scaling R_{nu^l}(phi) = l^{a-1-s} R_nu(phi(./l)): error 1.4210854715202004e-14
+Lemma P, masses (0.1,0.9), ratio 0.5, s=0.152: worst mean over K scales, K=1,2,4,8,..: 0.0000 -0.0001 -0.0001 -0.0000 | divided by Lambda((1+log K)/K)^(1/2): 0.0000 -0.0001 -0.0001 -0.0001
+Lemma P, masses (0.02,0.98), ratio 0.5, s=0.029: worst mean over K scales, K=1,2,4,8,..: 0.0000 -0.0000 -0.0000 -0.0000 | divided by Lambda((1+log K)/K)^(1/2): 0.0000 -0.0000 -0.0000 -0.0000
+Lemma P, masses (0.2,0.8), ratio 0.25, s=0.161: worst mean over K scales, K=1,2,4,8,..: 0.0000 0.0000 0.0000 0.0000 0.0000 | divided by Lambda((1+log K)/K)^(1/2): 0.0000 0.0000 0.0000 0.0000 0.0000
+Lemma P, masses (0.02,0.98), ratio 0.25, s=0.015: worst mean over K scales, K=1,2,4,8,..: 0.0000 -0.0003 -0.0004 -0.0000 -0.0000 | divided by Lambda((1+log K)/K)^(1/2): 0.0000 -0.0004 -0.0006 -0.0000 -0.0000

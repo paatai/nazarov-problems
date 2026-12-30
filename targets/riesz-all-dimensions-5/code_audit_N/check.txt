@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+m=1, s=1.5, R=     10: rho=      31.6, h=1.09346, field at +h/2: 1.0e-13, tail int|y|^(-s-1) (up to a constant) = 3.368, field of the limit (two planes) = +-0.9563
+m=1, s=1.5, R=    100: rho=     1e+03, h=1.11855, field at +h/2: 2.6e-14, tail int|y|^(-s-1) (up to a constant) = 3.368, field of the limit (two planes) = +-0.9455
+m=1, s=1.5, R=   1000: rho=  3.16e+04, h=1.11935, field at +h/2: -4.1e-13, tail int|y|^(-s-1) (up to a constant) = 3.368, field of the limit (two planes) = +-0.9452
+m=1, s=1.5, R=  10000: rho=     1e+06, h=1.11937, field at +h/2: 4.3e-13, tail int|y|^(-s-1) (up to a constant) = 3.368, field of the limit (two planes) = +-0.9452
+m=2, s=2.3, R=     10: rho=        20, h=1.24874, field at +h/2: -1.6e-13, tail int|y|^(-s-1) (up to a constant) = 4.531, field of the limit (two planes) = +-0.9355
+m=2, s=2.3, R=    100: rho=       398, h=1.31146, field at +h/2: 1.1e-13, tail int|y|^(-s-1) (up to a constant) = 4.531, field of the limit (two planes) = +-0.9219
+m=2, s=2.3, R=   1000: rho=  7.94e+03, h=1.31476, field at +h/2: 7.2e-14, tail int|y|^(-s-1) (up to a constant) = 4.531, field of the limit (two planes) = +-0.9212
+m=2, s=2.3, R=  10000: rho=  1.58e+05, h=1.31493, field at +h/2: 2.5e-13, tail int|y|^(-s-1) (up to a constant) = 4.531, field of the limit (two planes) = +-0.9211
+Lemma 2(a): largest |int DX:dT_k| / E_k(B') in 40 random cases: 0.0056

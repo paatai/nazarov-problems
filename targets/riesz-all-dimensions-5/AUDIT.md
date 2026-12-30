@@ -1,8 +1,8 @@
 Curated by Paata Ivanisvili
 
-# AUDIT: target `riesz-all-dimensions-5` (problems N041, N045, N050, N052(a); 30 December 2026, PT; Part 3 added at 05:05 PT)
+# AUDIT: target `riesz-all-dimensions-5` (problems N041, N045, N050, N052(a); 30 December 2026, PT; Part 3 added at 05:05 PT, Part 4 at 06:30 PT)
 
-**Subject.** Let 1 < s < d, s not an integer. Mateu, Prat and Verdera conjectured that a measure without atoms whose s-Riesz transform is bounded on L²(μ) satisfies the Wolff energy bound (N041). For all measures this is known if d ≤ 58 or min(s, d−s) ≤ 14. This target treats one class of measures for every d and s: measures with *comparable balls*, that is, μ(B(x,r)) ≤ C₀ μ(B(y,r)) for all x, y in the support and all r > 0. Nothing else is assumed; the density may be very small on long ranges of scales. Part 1: s not an integer (N041, N045, N052(a)). Part 2: s = n an integer, with an additional condition (L) (N050). Part 3: s = n an integer without (L); this is the final form for N050. For s < 1 the results are known for all measures (Mateu, Prat, Verdera). So for this class the question whether a bounded Riesz transform implies finite Wolff energy (s not an integer) or rectifiability (s an integer) is answered for all 0 < s < d.
+**Subject.** Let 1 < s < d, s not an integer. Mateu, Prat and Verdera conjectured that a measure without atoms whose s-Riesz transform is bounded on L²(μ) satisfies the Wolff energy bound (N041). For all measures this is known if d ≤ 58 or min(s, d−s) ≤ 14. This target treats one class of measures for every d and s: measures with *comparable balls*, that is, μ(B(x,r)) ≤ C₀ μ(B(y,r)) for all x, y in the support and all r > 0. Nothing else is assumed; the density may be very small on long ranges of scales. Part 1: s not an integer (N041, N045, N052(a)). Part 2: s = n an integer, with an additional condition (L) (N050). Part 3: s = n an integer without (L); this is the final form for N050. Part 4: two results for measures without comparable balls (tools; no new pair). For s < 1 the results are known for all measures (Mateu, Prat, Verdera). So for this class the question whether a bounded Riesz transform implies finite Wolff energy (s not an integer) or rectifiability (s an integer) is answered for all 0 < s < d.
 
 # Part 1: s not an integer (text D)
 
@@ -119,6 +119,42 @@ Both proofs of Theorem 5 use two published theorems: Edelen, Naber and Valtorta 
 **AD-regular sets: nothing new is claimed** (see Part 2). New as far as we can tell: Theorems 7, 6*, 5* for densities with dips of any kind.
 
 **What is left of N050.** Sets E for which light and heavy balls of the same radius occur in every unrectifiable part: Theorem 5* can be applied to every measurable subset E′ of E with ℋ^n(E′) > 0, because boundedness passes to subsets. So if E is a counterexample, then no subset of positive measure of its purely unrectifiable part has comparable balls up to some radius. The same remark holds for N045. For general sets N050 stays open if d ≥ 60 and min(n, d−n) ≥ 15 (some of these pairs are settled). The auditor's example E4 shows where the method needs comparable balls: a light sheet that splits off is not seen.
+
+
+# Part 4: facts without comparable balls (Theorem N, Theorem E1; 30 December 2026)
+
+**Subject.** Two results of constructor E for measures *without* the hypothesis of comparable balls. Neither answers N041, N045 or N050 for a new pair (s,d). They are tools for the general case.
+
+**Theorem N** (1 < s < d, s not an integer; final text `theorem_N.md`). If the s-Riesz transform of ν vanishes in the weak sense in an open set, then the energy of the pairs at distance ≤ r is at most C r^{z₀} times the local energy at distance 1 (with the natural error terms N₀); z₀ > 0 and C depend only on s and d. No upper bound for the density, no doubling, no flatness is assumed. Consequence for reflectionless measures (Lemma A, Corollary C there): weak limits of reflectionless measures are reflectionless and the energies converge, if the energies on balls are bounded and the tails ∫_{|y|>R}|y|^{−s−1}dν are uniformly small for R → ∞.
+
+**Theorem E1** (`theorem_E1.md`). For s not an integer and the kernels z|z|^{−s−a} with a near 0 or near 2 (how near depends on s, d and on the quotient Λ of the maximal and the mean density) there is no random measure with growth s whose law is invariant under dilations and under change of the base point and which is almost surely reflectionless (and nonzero). For integers s the weak limits a → 0, a → 2 of such laws are laws of random flat measures cℋ^s|_V. The s-Riesz transform is a = 1 and is not covered. **Lemma P:** averages over K scales of the matrices A_r = −r∇²D_r are ≥ −CΛ((1+log K)/K)^{1/2} for every measurable choice of base points.
+
+| Statement | Hostile audit | Blind reconstruction (level 1) |
+|---|---|---|
+| Theorem N | VALID; every line derived again | PROVED, other proof (errors summed over all scales, decay of one quantity 𝒬_j) |
+| "Meaning": compactness | VALID ONLY WITH Fix 1: the tails must be uniformly small at infinity; bounded tails are not enough (explicit example) | not among the statements |
+| Lemma A, Corollary C, the example | texts of the auditor | not among the statements; derived again by the integrator, no error |
+| Theorem E1 (i), (ii) | VALID, seven small fixes, none changes a statement | PROVED, other proof (without Lemma P) |
+| Lemma P | VALID | PROVED |
+
+**Fixes of the audits and where they are.** *Theorem N:* Fix 1 (compactness sentence), Fix 2 (the example for integers was not a proof: an (s−1)-plane has infinite energy; the sentence now says only that the proof does not work), Fix 3 (hypothesis (n2) in the application: Lemma A), Fix 4 (name of the field), Fix 5 (three precisions): all built into `theorem_N.md`. *Theorem E1:* Fix 1 ((S2) is closed under weak limits), Fixes 2–6 (closed ball, signed functions, a further subsequence, Fubini, choice of r₀), Fix 7 (credit to U. Zähle, Mecke, Mörters–Preiss): all built into `theorem_E1.md`. The constructor's files are kept unchanged; in `constructor_N.md` the last sentence of the first paragraph of "Meaning" and the last sentence of the second one are superseded.
+
+**What it gives for the problems.** N041, N045 (s not an integer): Jaye and Nazarov proved that weak limits of reflectionless measures are reflectionless if the sequence is uniformly diffuse and has uniformly restricted growth. By Theorem N the first condition is automatic if energies and tails are bounded. For the rescaled measures r^{−s}μ(x+r·) of a measure with growth this is clear anyway; the theorem matters if one divides by the mass of a light ball, because then the growth bound is lost. The growth bound at large distances is still needed, or the smallness of the tails has to come from the choice of the scale. **No new pair (s,d) is settled.** N050 (integers): Theorem N does not apply; Theorem E1(ii) concerns other kernels. The status of the three problems does not change.
+
+**Literature.** B. Jaye, F. Nazarov, Reflectionless measures I, J. Anal. Math. 135 (2018), Section 8 of arXiv:1409.8556 (opened by the auditor). Short searches of the auditors, 30 December 2026: no earlier result that derives uniform diffuseness from the equation; nothing on reflectionless laws for the kernels with a ≠ 1.
+
+| File | md5 | Content |
+|---|---|---|
+| `theorem_N.md`, `theorem_E1.md` | e6361fa1d629eb1eae1ae018f9d1e927, 5f3319e9bbd112097319ee7655c37191 | final texts with all fixes |
+| `constructor_N.md`, `constructor_E1.md` | 563a855e3ac2169b0ae6e2dd58f685a2, e14ab9ae779d5750901c5206e248fa5d | the audited texts |
+| `blind_statements_N.md`, `blind_statements_E1.md` | 61acf9752397f271e1d81539387f53bd, 9efe58078d88d8bf0e6725077ac1ce35 | statements given to the blind readers |
+| `audit_hostile_N.md`, `audit_hostile_E1.md` | a8c3265f309e9d3dbd5da7b45a52c1e6, e0b8783085ba300e4bd3c7b920794062 | hostile audits, 05:42–05:53 PT and 04:56–05:00 PT |
+| `blind_reconstruction_N.md`, `blind_reconstruction_E1.md` | 3862e76cd81eae1a4622121123085030, 64f578a5f3ccf83424548cb4646a7180 | blind reconstructions, 05:42–05:58 PT and 04:58–05:06 PT |
+| `code_audit_N/`, `code_audit_E1/` | | programs of the auditors with outputs (evidence only; blanks added around matrix products) |
+
+**Labels: N041, N045 and N050 stay partial.** All checks were made by automated readers.
+
+<!-- RESERVED: Part 5 -->
 
 
 # The paper `paper/riesz-comparable-balls` (draft, version 1.0)
