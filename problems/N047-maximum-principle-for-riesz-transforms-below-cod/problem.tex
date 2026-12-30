@@ -38,7 +38,7 @@
 (3) B.~Jaye, F.~Nazarov, A.~Volberg, St.~Petersburg Math.~J.\ \textbf{24} (2013), 903--938, DOI~10.1090/S1061-0022-2013-01272-6; arXiv:1204.2135; Introduction, p.~3 (with Proposition~6.8) \cite{JNV13}.
 (4) Attribution: B.~Jaye (joint work with F.~Nazarov), talk abstract \emph{Reflectionless measures and the $s$-Riesz transform}, Oberwolfach Report 34/2017, Question \cite{Jay17}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the maximum principle holds for $1\le s<\frac43$ in every dimension $d\ge3$}, and also for $\frac43\le s<\frac43+\eta_d$ with some $\eta_d>0$ that is not explicit. \textbf{It also holds for $s$ slightly larger than an integer $n$}, $2\le n\le d-2$, for the pairs $(n,d)$ in the third Theorem below, in particular for all these $n$ if $d\le11$, \textbf{and for $s$ slightly smaller than $d-1$}, for every $d\ge3$ (fourth Theorem below). It is open for the other $s\in[\frac43+\eta_d,d-1)$, in particular for all integers $2\le s\le d-2$. The best constant $C^*(d,s)$ satisfies
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the maximum principle holds for $1\le s<\frac43$ in every dimension $d\ge3$}, and also for $\frac43\le s<\frac43+\eta_d$ with some $\eta_d>0$ that is not explicit. \textbf{It also holds for integers $s=n$, $2\le n\le d-2$, and for $s$ slightly larger than $n$}, for the pairs $(n,d)$ in the third Theorem below. So for $d\le11$ it holds for all integers $1\le s\le d-1$, and for $s=2$ and $s=3$ it holds in every dimension $d>s$. \textbf{It holds for $s$ slightly smaller than $d-1$}, for every $d\ge3$ (fourth Theorem below). It is open for the non-integer $s\in[\frac43+\eta_d,d-1)$ that are not covered by these two Theorems, and for the integers $4\le s\le d-4$ that do not satisfy the condition of the third Theorem (so $d\ge12$; the first case is $s=6$, $d=12$). The best constant $C^*(d,s)$ satisfies
 $C^*(d,s)\ge(1+\rho_m(s)^2)^{1/2}$ for every integer $1\le m\le d-1$ and $0<s<m$, where $\rho_m(s)$ is an explicit ratio of Gamma functions that
 tends to $\infty$ as $s\uparrow m$ (so $C^*(3,1)>1.8620$, and the constant of Eiderman--Nazarov for $0<s<1$ blows up as $s\uparrow1$), and
 $\rho_m(s)$ is the sharp constant for measures on $m$-planes when $m-1\le s<m$; the maximum principle holds for measures $f\,d\sigma$ on round
@@ -73,7 +73,7 @@ Let $1\le s<d-1$. Is there $C=C(d,s)$ such that $\sup_{\R^d}|R^s\mu|\le C\sup_{\
 \begin{itemize}
 \item \emph{$s=d-1$:} each component of $R^s\mu$ is harmonic off $\operatorname{supp}\mu$, so the inequality holds componentwise with $C=1$ \cite[\S1]{EN18}.
 \item \emph{$d-1<s<d$:} Eiderman--Nazarov--Volberg \cite{ENV14} (for $\rho\in C^\infty$), componentwise with $C=1$, via a formula recovering $\rho$ from the potential $U^s_\mu=\frac1{s-1}\int|y-x|^{1-s}d\mu(y)$; this method fails for $s<d-1$. The more general principle used in \cite[Proposition~6.8]{JNV13} (taken from \cite{ENV14}) is also proved only for $s\in(d-1,d)$.
-\item \emph{$0<s<1$:} proved by Eiderman--Nazarov \cite[Theorem~2.3]{EN18}, by a compactness (blow-up) argument and Cotlar's inequality: a failing sequence would produce a nonzero reflectionless measure $\nu$ with $\nu(B(x,r))\le Cr^s$, which does not exist for $0<s<1$ by Prat--Tolsa \cite{PT15}. The same argument shows that, for non-integer $s\in(1,d-1)$, the conjecture would follow from the non-existence of such reflectionless measures (problem N052(a)). For $1<s<\frac43+\eta_d$, for $s$ slightly larger than an integer in the cases of the third Theorem in the section \emph{Our progress}, and for $s$ slightly smaller than $d-1$, this non-existence is now proved; see that section, also for the case $s=1$, in which such measures exist and another argument is needed.
+\item \emph{$0<s<1$:} proved by Eiderman--Nazarov \cite[Theorem~2.3]{EN18}, by a compactness (blow-up) argument and Cotlar's inequality: a failing sequence would produce a nonzero reflectionless measure $\nu$ with $\nu(B(x,r))\le Cr^s$, which does not exist for $0<s<1$ by Prat--Tolsa \cite{PT15}. The same argument shows that, for non-integer $s\in(1,d-1)$, the conjecture would follow from the non-existence of such reflectionless measures (problem N052(a)). For $1<s<\frac43+\eta_d$, for $s$ slightly larger than an integer in the cases of the third Theorem in the section \emph{Our progress}, and for $s$ slightly smaller than $d-1$, this non-existence is now proved; see that section, also for the integers $s=1$ and $s=n$ in the second and third Theorem, for which such measures exist and other arguments are needed.
 \item \emph{Radial densities:} the conjecture holds for $d\mu=h(|x|)\,dm_d(x)$ and all $s\in(0,d)$ \cite[Proposition~3.1]{EN18}.
 \item \emph{Counterexamples to stronger versions:} for $0<s<d-1$ the inequality fails for each individual component of $R^s\mu$, even with an arbitrarily large constant \cite[Proposition~2.1]{EN18}; it fails for signed measures, even radial ones with $C^\infty$ density ($d=5$, $s=2$; \cite[\S4]{EN18}), which disproves Conjecture~7.3 of the survey \cite{VE13}, where it was formulated for signed measures.
 \item \emph{David--Semmes motivation of (2):} for AD-regular measures the David--Semmes problem in codimension $>1$ is solved without a maximum principle (preprint of 2026, see problem N046). This does not settle the maximum principle itself. For measures with vanishing lower density the unboundedness of the Riesz transform, for which the principle was to be used, is now proved without it in the cases listed on the sheets N045 and N050 (results of this project); the other cases are open.
@@ -128,26 +128,37 @@ The fields $R^1(\varphi\mu_j)$ converge uniformly on $\operatorname{supp}\mu_j$ 
 
 \noindent\emph{Novelty and credit.} For $d\ge3$ the theorem is new as far as we can tell. The scheme (blow-up and compactness) is that of Eiderman and Nazarov. The positivity of the symmetrized scalar kernels is due to Mateu, Prat and Verdera \cite{MPV11}, who write that the control of one component by the others was known to S.~Semmes. New are the exclusion of lines and the version of the curvature bound for $s=1$. A description of all $1$-reflectionless measures is not needed.
 
-\medskip\noindent\textbf{Exponents slightly larger than an integer.} The following theorem was added on 30~December 2026.
+\medskip\noindent\textbf{Integer orders, and exponents slightly larger than an integer.} The following theorem was added on 30~December 2026.
 
 \begin{theorem*}
-Let $2\le n\le d-2$ be integers, and suppose that $d\le11$, or $\min(n,d-n)\le3$, or $\min(n,d-n)=4$ and $d\le15$, or $\min(n,d-n)=5$ and $d=12$. There is $\eta=\eta(n,d)>0$ such that for every $s$ with $n<s<n+\eta$ there is a constant $C=C(d,s)$ with
+Let $2\le n\le d-2$ be integers, and suppose that $d\le11$, or $\min(n,d-n)\le3$, or $\min(n,d-n)=4$ and $d\le15$, or $\min(n,d-n)=5$ and $d=12$. There is $\eta=\eta(n,d)>0$ such that for every real $s$ with $n\le s<n+\eta$, in particular for $s=n$, there is a constant $C=C(d,s)$ with
 \[
 \sup_{\R^d}|R^s\mu|\le C\sup_{\operatorname{supp}\mu}|R^s\mu|
 \]
 for all $\mu=\rho\,dm_d$, where $\rho\ge0$ is continuous with compact support.
 \end{theorem*}
-\noindent So Conjecture~1.1 of \cite{EN18} is true for these $s$. The number $\eta$ is not computed, and the proof gives no value of $C$.
+\noindent So Conjecture~1.1 of \cite{EN18} is true for these $s$. Together with the case $s=1$ and the classical case $s=d-1$ it is true for \emph{all integers} $1\le s\le d-1$ if $d\le11$, and for $s=2$ and $s=3$ in every dimension $d>s$. The number $\eta$ is not computed, and the proof gives no value of $C$.
 
-\medskip\noindent\emph{Proof.} Use the proof of the first Theorem, with Theorem~IV on the sheet of problem N052 in place of Theorem~I: for these $s$ the only measure $\nu$ on $\R^d$ that satisfies $\nu(B(x,r))\le Cr^s$ for all balls and is reflectionless for the $s$-Riesz transform is $\nu=0$. \hfill$\square$
+\medskip\noindent For $n<s<n+\eta$ there is a short proof: use the proof of the first Theorem, with Theorem~IV on the sheet of problem N052 in place of Theorem~I. (For these $s$ the only measure $\nu$ on $\R^d$ that satisfies $\nu(B(x,r))\le Cr^s$ for all balls and is reflectionless for the $s$-Riesz transform is $\nu=0$.) For $s=n$ this is not possible, because $n$-planes carry reflectionless measures. The following statement on reflectionless measures takes its place.
 
-\medskip\noindent The theorem is new as far as we can tell. The reduction is due to Eiderman and Nazarov. The new part is Theorem~IV on the sheet of problem N052, where the proof is outlined.
-% BLIND (integer orders; text n047_integers_text.md, md5 9f222f735fb066ed0fc2282d99a30613; hostile audit VALID WITH FIXES, second blind reconstruction not finished). When it is done, add:
-% \medskip\noindent\textbf{Integer orders.} \begin{theorem*}
-% Let $n$ and $d$ be as in the third Theorem. There are $\eta>0$ and $C$, depending only on $n$ and $d$, such that the inequality above holds with this $C$ for all real $s$ with $n\le s<n+\eta$; in particular for $s=n$.
-% \end{theorem*}
-% \noindent \emph{Outline for $s=n$.} A failure gives measures $\nu_j$ with continuous densities, growth at most $1$, $\nu_j(B(0,1))\ge c$ and $\sup_{\operatorname{supp}\nu_j}|R^n\nu_j|\to0$. A weak limit is reflectionless for the exponent $n$. A reflectionless measure with $\int_B\int_0^1(r^{-n}\nu(B(x,r)))^2r^{-\kappa}\frac{dr}r\,d\nu(x)<\infty$ for all balls $B$ and all $\kappa<2$ is zero (paper reflectionless-near-integers, Proposition~8.1). So it remains to prove this regularity for the limit. The only obstacle are pieces of $\nu_j$ that are close to $n$-planes; they are excluded by the small field and the bounded densities, with a theorem of Jaye, Nazarov and Tolsa and a theorem of Edelen, Naber and Valtorta.
-% Then change the header, the third item of the open list and the audit records, too.
+\medskip\noindent\textbf{Statement T.} \emph{Let $1<s\le d-2$ be real. Let $\nu$ be a measure with $\nu(B(x,r))\le r^s$ for all balls that is reflectionless for the $s$-Riesz transform, and suppose that
+\[
+\int_B\int_0^1\bigl(r^{-s}\nu(B(x,r))\bigr)^2r^{-\kappa}\,\frac{dr}r\,d\nu(x)<\infty\qquad\text{for every ball $B$ and every $\kappa<2$.}
+\]
+Then $\nu=0$.}
+
+\noindent (``Reflectionless'' in the sense of Jaye and Nazarov; the definition is in Section~1 of the sheet of problem N052.) Here $s$ may be an integer or not, and no condition on $(s,d)$ is needed. (The $n$-planes do not satisfy the assumption for $0\le\kappa<2$.)
+
+\medskip\noindent\emph{Outline of the proof for $s=n$.} Write $\theta(x,r)=r^{-n}\mu(B(x,r))$.
+\begin{itemize}
+\item \emph{Reduction.} By (E) below it is enough to show $\sup\theta\le C\sup_{\operatorname{supp}\mu}|R^n\mu|$. If this fails, there are measures $\mu_j$ of the given form with $\sup\theta_j=\theta_j(0,1)=1$ and $\sup_{\operatorname{supp}\mu_j}|R^n\mu_j|\to0$. A weak limit is not $0$ and is reflectionless. We show that it satisfies the assumption of Statement~T; this is a contradiction.
+\item \emph{A positive quadratic form.} Let $0\le\kappa<2$. From the Riesz kernels of the exponents $n$ and $n+\kappa$ one gets, for every point $x$, a quadratic form that is diagonal in the variables $\log\frac1{|y-x|}$ and $\frac{y-x}{|y-x|}$. It is positive for all these $\kappa$ exactly under the condition on $(n,d)$ in the theorem. The mean of the form over $x$ is small, because the field is small on the support. If the integrals in Statement~T, with $\mu_j$ in place of $\nu$, are not bounded uniformly in $j$, it follows that near most points and at most scales that carry the energy the $\mu_j$ look like a measure that is homogeneous of the degree $n+\frac\kappa2$ about almost all of its points. Such a measure is a multiple of $\mathcal H^m$ on an $m$-plane. So $n+\frac\kappa2=m$, that is, $\kappa=0$ and $m=n$.
+\item \emph{Pieces close to $n$-planes do not occur.} Since $\mu_j$ has a bounded density, $\theta_j(x,r)\to0$ as $r\to0$. But near an $n$-plane the positive form controls the flatness of $\mu_j$ and the oscillation of $\theta_j$ at all smaller scales. An exact formula for the derivative in $r$ of $\int r^{n-d}U^3\,dz$, where $U(z,r)$ is a Gaussian mean of the density, then shows that the density cannot decrease to $0$.
+\end{itemize}
+
+\noindent\emph{Outline of the proof of Statement~T.} The field vanishes on $\nu$. If $\int_0^1r^{-s-1}\nu(B(x,r))\frac{dr}r$ were finite on a set of positive measure, the field would be differentiable along the support there, and the support would have tangent planes of dimension at most $s+1$; this is impossible. So this integral diverges, but by the assumption only slowly. Hence at most scales the derivative of the field of the distant masses is large, and it forces the support to be close to a plane of dimension at most $s+1$. An identity for the entropy of $\nu$ convolved with Gaussians shows that this dimension is at least $s+1$ on average. So $s$ is an integer, and the blow-ups are uniform measures on $(s+1)$-planes. There the field has a positive divergence, so it does not vanish.
+
+\medskip\noindent\emph{Two proofs, and credit.} The theorem for $s=n$ has two independent proofs, of 29 and of 30~December 2026. The outline describes the second one, which is self-contained. The first one excludes the $n$-planes with a theorem of Jaye, Nazarov and Tolsa \cite{JNT18} and a theorem of Edelen, Naber and Valtorta \cite{ENV25}; it gives Statement~T only under a condition on $(s,d)$, and it shows that one constant $C$ is enough for all $s\in[n,n+\eta)$. (This last addition was checked by the hostile audit only.) Both results are new as far as we can tell. The scheme (blow-up and compactness) is due to Eiderman and Nazarov, and the theory of reflectionless measures to Jaye and Nazarov.
 
 \medskip\noindent\textbf{Exponents slightly smaller than $d-1$.} The following theorem was added on 30~December 2026.
 
@@ -201,7 +212,7 @@ $\sup_S|R^s\mu|\le\sqrt3\,\Lambda$. The order $(m-s)^{-1}$ is sharp: for every $
 $(1+\rho_m(s)^2)^{1/2}$ (a uniformly charged sphere plus a rescaled planar profile carried by the sphere near a pole), so for $m-1\le s<m$ it is of
 exact order $(m-s)^{-1}$ as $s\uparrow m$. With (D) and \cite[Theorem~2.3]{EN18} (transferred to $f\,d\sigma$ by thickening), round spheres in $\R^3$
 satisfy the maximum principle for every $0<s<2$. For $m\ge3$ and $1<s<m-1$ the same conclusion on round $m$-spheres would follow from
-$C^*(m,s)<\infty$; by the first Theorem above this is the case for $1<s<\frac43+\eta_m$, and by the third Theorem, with $m$ in place of $d$, for $s$ slightly larger than an integer $n$, $2\le n\le m-2$, if $(n,m)$ satisfies the condition there; by the fourth Theorem it is the case for $m-1-\eta(m)<s<m-1$. For $s=1$ round $m$-spheres, $m\ge2$, are covered by the second Theorem.
+$C^*(m,s)<\infty$; by the first Theorem above this is the case for $1<s<\frac43+\eta_m$, and by the third Theorem, with $m$ in place of $d$, for $s$ equal to an integer $n$, $2\le n\le m-2$, or slightly larger, if $(n,m)$ satisfies the condition there; by the fourth Theorem it is the case for $m-1-\eta(m)<s<m-1$. For $s=1$ round $m$-spheres, $m\ge2$, are covered by the second Theorem.
 \end{itemize}
 
 \emph{Proof in brief.} For a planar measure, the field at a point off the plane is an average, against a positive kernel (the Poisson kernel of the
@@ -229,12 +240,12 @@ Saff \cite[Theorem~5]{BDS14}; it contains the statement $\sup_SU=\sup_{\operator
 \begin{itemize}
 \item The problem itself, for $1\le s<d-1$, is open exactly for
 \begin{itemize}
-\item[(i)] all integers $2\le s\le d-2$ (so $d\ge4$), and
-\item[(ii)] the non-integer $s$ with $\frac43+\eta_d\le s\le d-1-\eta(d)$ that do not lie in one of the intervals $(n,n+\eta(n,d))$, where $2\le n\le d-2$ is an integer that satisfies the condition of the third Theorem.
+\item[(i)] the integers $2\le s\le d-2$ that do not satisfy the condition of the third Theorem; these are $s=6$ for $d=12$, $5\le s\le d-5$ for $13\le d\le15$, and $4\le s\le d-4$ for $d\ge16$; and
+\item[(ii)] the non-integer $s$ with $\frac43+\eta_d\le s\le d-1-\eta(d)$ that are not close from above to an integer that satisfies the condition of the third Theorem, that is, that do not lie in one of the intervals $(n,n+\eta(n,d))$ with such an integer $2\le n\le d-2$.
 \end{itemize}
-Here $\eta_d$, $\eta(n,d)$ and $\eta(d)$ are the numbers in the first, the third and the fourth Theorem. For $d=3$ this is the interval $\frac43+\eta_3\le s\le2-\eta(3)$. For $4\le d\le11$ the condition holds for all $2\le n\le d-2$; then (ii) consists of the $s$ that are not close to an integer from above and not close to $d-1$ from below.
+Here $\eta_d$, $\eta(n,d)$ and $\eta(d)$ are the numbers in the first, the third and the fourth Theorem. For $d=3$ this is the interval $\frac43+\eta_3\le s\le2-\eta(3)$. For $4\le d\le11$ the condition holds for all $2\le n\le d-2$; then (i) is empty, and (ii) consists of the $s$ that are not close to an integer from above and not close to $d-1$ from below.
 \item For the $s$ in (ii) it would be enough to show that every reflectionless measure $\nu$ for the $s$-Riesz transform with $\nu(B(x,r))\le Cr^s$ is zero (problem N052(a)). What is known about such measures at small scales and at infinity is on the sheets of problems N052 (Theorems~II and~III) and N055.
-\item For the integers $2\le s\le d-2$ neither argument applies: $s$-planes carry reflectionless measures, and the symmetrized kernel takes both signs.
+\item For the integers in (i) the proof of the third Theorem fails at one place only: the quadratic form is not positive there. Statement~T holds for these $s$, too.
 \item Whether $(2-s)\,C^*(3,s)$ stays bounded as $s\uparrow2$ (by the fourth Theorem $C^*(3,s)$ is finite for $2-\eta(3)<s<2$); whether $C^*(3,1)$, which is finite by the second Theorem, is larger than $(1+\pi^2/4)^{1/2}$; and the maximum principle on round $m$-spheres, $m\ge3$, for $\frac43+\eta_m\le s<m-1$, except for the $s$ covered by the third and the fourth Theorem with $m$ in place of $d$.
 \end{itemize}
 
@@ -243,10 +254,11 @@ Here $\eta_d$, $\eta(n,d)$ and $\eta(d)$ are the numbers in the first, the third
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-Audit records: \texttt{targets/reflectionless-square-function/AUDIT.md} (first Theorem), \texttt{targets/riesz-random-zoom/AUDIT.md} (third and fourth Theorem: one hostile audit and one blind reconstruction for each, 30~December 2026), \texttt{targets/riesz-reflectionless-additions/AUDIT.md} (the case $s=1$, Part~A there: one audit and one independent reconstruction, 29~December 2026), \texttt{targets/riesz-max-principle/AUDIT.md} ((A)--(E)), \texttt{targets/riesz-sphere/AUDIT.md} ((F)).\\
+Audit records: \texttt{targets/reflectionless-square-function/AUDIT.md} (first Theorem), \texttt{targets/riesz-random-zoom/AUDIT.md} (third Theorem for $s>n$, and fourth Theorem: one hostile audit and one blind reconstruction for each, 30~December 2026), \texttt{targets/riesz-max-principle-integers/AUDIT.md} (third Theorem for $s\ge n$, and Statement~T: one hostile audit of the first proof, one blind reconstruction with another proof, 29 and 30~December 2026), \texttt{targets/riesz-reflectionless-additions/AUDIT.md} (the case $s=1$, Part~A there: one audit and one independent reconstruction, 29~December 2026), \texttt{targets/riesz-max-principle/AUDIT.md} ((A)--(E)), \texttt{targets/riesz-sphere/AUDIT.md} ((F)).\\
 Paper with the complete proof of the first Theorem (Theorem~2 there): Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for $1<s\le\frac43$, and growth}
 (\texttt{paper/\allowbreak reflectionless-cubic-identity/\allowbreak main.pdf}, 25~pp.; paper final, passed two independent paper audits).\\
-Paper with the complete proof of the third Theorem (Theorem~2 there): Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of dimension slightly larger than an integer}
+Complete proof of the third Theorem for all $s\in[n,n+\eta)$ and of Statement~T: \texttt{targets/\allowbreak riesz-max-principle-integers/\allowbreak blind\_reconstruction\_2.md}; a paper is in preparation.\\
+Paper with the short proof for $n<s<n+\eta$ (Theorem~2 there): Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of dimension slightly larger than an integer}
 (\texttt{paper/\allowbreak reflectionless-near-integers/\allowbreak main.pdf}, 9~pp.; paper final, passed two independent paper audits).\\
 Paper with the complete proof of the fourth Theorem (Theorem~2 there): Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of codimension slightly larger than one}
 (\texttt{paper/\allowbreak reflectionless-below-codimension-one/\allowbreak main.pdf}, 11~pp.; paper final, passed two independent paper audits).\\
@@ -256,6 +268,8 @@ Paper on the best constant: Curated by Paata Ivanisvili, \emph{The maximum princ
 \bibitem{BDS14} J.~S.~Brauchart, P.~D.~Dragnev, E.~B.~Saff, \emph{Riesz external field problems on the hypersphere and optimal point separation}, Potential Anal.\ \textbf{41} (2014), 647--678; arXiv:1310.2765.
 \bibitem{EN18} V.~Eiderman, F.~Nazarov, \emph{On the maximum principle for the Riesz transform}, in: 50 Years with Hardy Spaces, Oper.\ Theory Adv.\ Appl.\ \textbf{261}, Birkh\"auser, Cham, 2018, 257--266; arXiv:1701.04500.
 \bibitem{JN18} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J.\ Anal.\ Math.\ \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+\bibitem{JNT18} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112; arXiv:1612.04754.
+\bibitem{ENV25} N.~Edelen, A.~Naber, D.~Valtorta, \emph{Quantitative Reifenberg theorem for measures}, Math.\ Z.\ \textbf{310} (2025), no.~3, Paper No.~45; arXiv:1612.08052.
 \bibitem{MPV11} J.~Mateu, L.~Prat, J.~Verdera, \emph{Capacities associated with scalar signed Riesz kernels, and analytic capacity}, Indiana Univ.\ Math.\ J.\ \textbf{60} (2011), no.~4, 1319--1362. DOI~10.1512/iumj.2011.60.4355; arXiv:1004.2170.
 \bibitem{NToV14} F.~Nazarov, X.~Tolsa, A.~Volberg, \emph{On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension~1}, Acta Math.\ \textbf{213} (2014), no.~2, 237--321; arXiv:1212.5229.
 \bibitem{JNV13} B.~Jaye, F.~Nazarov, A.~Volberg, \emph{The fractional Riesz transform and an exponential potential}, St.~Petersburg Math.~J.\ \textbf{24} (2013), no.~6, 903--938; arXiv:1204.2135.
