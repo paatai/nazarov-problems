@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+A. segment: H = J = 0, tau(v) = -v, Z = 2cosh W, K = [-2,2]
+  (E3): int|Z_u|^2 over 0<u<c = 171.467606767  area of the ellipse Z(u<c) = 171.467606767
+  blow-up (Z^r-x_0)/b_r - W at three points: ['4.01e-7', '4.01e-7', '2.89e-7']
+B. two segments p^{-1}[-2,2], p = z^2-A, A = 3: H = 0, tau(v) = -v, J = 0 or h = acosh(A/2)/2
+  (E2) at a level below h: closed class curve, |int_C Z_u dv| = 1.94e-31
+  Z(u,1)-Z(u,-1) - i int = 9.86e-32
+  across the gap (v1=1.2, v2=2pi-1.2 in the class of 0): Z(v2)-Z(v1) - i int over [v1,v2] n C = 1.97e-31
+  (E4): |e(v)-e(-v)| = 2.47e-25
+C. (T0) without (T): H = k|v|, J = k max(|v|,|w|), tau(v) = -v; F = Cc nu = (z-b)^{al/pi-1}(z-a)^{-al/pi}, tan(al) = 1/k
+  k = 0.0  mass of nu = 1.0  slope check |W(a)-W(b)| = 3.1415927 = pi sqrt(1+k^2) = 3.1415927  p.v. C(nu)(0.3) = 2.2000841e-16  -|F|cos(al) = -8.8878072e-32
+  k = 0.5  mass of nu = 1.0  slope check |W(a)-W(b)| = 3.5124074 = pi sqrt(1+k^2) = 3.5124074  p.v. C(nu)(0.3) = -0.51365494  -|F|cos(al) = -0.51365494
+  k = 2.0  mass of nu = 1.0  slope check |W(a)-W(b)| = 7.0248147 = pi sqrt(1+k^2) = 7.0248147  p.v. C(nu)(0.3) = -1.1661913  -|F|cos(al) = -1.1661913

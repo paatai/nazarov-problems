@@ -1,0 +1,496 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Positive measures with vanishing Cauchy transform: gluing data, hidden continua and typical solutions},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cH}{\mathcal{H}^1}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\DE}{\Delta}
+\newcommand{\Sph}{\widehat{\mathbb C}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\supp}{supp}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title[Gluing data, hidden continua and typical solutions]{Positive measures with vanishing Cauchy transform:\\ gluing data, hidden continua and typical solutions}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 30E20; Secondary 30C35, 30F20, 31A15, 54E52}
+\keywords{Cauchy transform, principal value, comb domain, conformal welding, removable set, Baire category}
+
+\begin{abstract}
+We study the finite positive measures without atoms in the plane whose Cauchy transform, in the sense of principal values, vanishes almost everywhere with respect to the measure. On a line they are listed by comb-like domains: the lines of steepest descent of the potential from infinity, the levels at which they end, and the rule that glues the two sides. We ask whether data of this kind can list all such measures in the plane. We show that they do not determine the measure. There is one comb with one gluing rule that belongs to infinitely many measures, one for every full plane continuum, and the measure determines the continuum. Such families exist near every measure of the class. So no data that are invariant under conformal maps off a continuum without charge can separate the measures. If the glued surface is given together with a conformal embedding into the plane, one gets a list, for gluing rules that are locally finite, and the embedding can be omitted if and only if the complement of its image is removable for injective holomorphic functions. We also give a dense set of measures with free parameters: the end points and the masses of countably many arcs. Finally we show that a typical measure of the class, in the sense of Baire, has the whole plane as its support and has no arc on which its density is bounded from below.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+For a finite positive Borel measure $\nu$ on $\C$ let
+\[
+\cC\nu(z)=\int\frac{d\nu(w)}{z-w},\qquad C(\nu)(x)=\lim_{\eps\to0}\int_{|x-w|>\eps}\frac{d\nu(w)}{x-w} .
+\]
+The first integral converges absolutely for almost every $z$ with respect to area; $C(\nu)(x)$ is defined where the limit exists. In this paper a \emph{solution} is a finite positive measure $\nu\ne0$ without atoms such that $C(\nu)(x)$ exists and equals $0$ for $\nu$-almost every $x$. The arcsine measure of an interval is an example. Jaye and Nazarov write about the measures with $C(\nu)=0$ $\nu$-almost everywhere: ``The full characterization of them is still unknown'' \cite[p.~4 of the arXiv version]{JN}.
+
+For compact support let $U_\nu(z)=\int\log|z-w|\,d\nu(w)$ be the logarithmic potential, so $\nabla U_\nu=\overline{\cC\nu}$. If $\nu$ lives on $\R$, a primitive of $\cC\nu$ maps the upper half-plane onto a \emph{comb-like domain} $\{u+iv:0<v<\pi\nu(\R),\ u>H(v)\}$, and $\nu$ is a solution if and only if $H$ satisfies a one-sided condition at almost every $v$ \cite[part~(C)]{N054}. This answers the question of Melnikov, Poltoratski and Volberg which comb-like domains belong to solutions; they add: ``An answer would give a geometric description of reflectionless measures from $M_+(\R)$'' \cite[p.~306]{MPV}. For solutions on finitely many arcs of the plane the comb-like domain is replaced by a plane tree, or by a domain $\{u>H(v)\}$, $v\in\R/2\pi\nu(\C)\Z$, whose boundary is folded: the lines of steepest descent of $U_\nu$ from infinity are the half-lines $v=\mathrm{const}$, $H(v)$ is the level at which the line ends, and two lines are partners if they end at the same point from the two sides of an arc \cite{Arc}. The folded domain determines the solution up to maps $z\mapsto az+b$.
+
+Can one list all solutions in this way? In this paper we show what such data can do and what they cannot do. A general theorem on the solutions with compact support that uses a comb in the sense of measure theory \emph{and} an embedding is the subject of a separate paper; nothing here depends on it.
+
+\subsection{The space of solutions}\label{ss:space}
+Let $\cS$ be the set of all solutions; the support need not be compact. A \emph{motion of size} $s$, $0<s<\frac14$, is a homeomorphism $S$ of $\C$ with
+\[
+|S(z)-z|\le s,\qquad |(S(z)-z)-(S(w)-w)|\le s|z-w|\qquad(z,w\in\C).
+\]
+We use the topology of $\cS$ in which the sets
+\[
+V_s[\nu]=\{\nu'\in\cS:\ \|S_*\nu-\nu'\|<s\ \text{for some motion $S$ of size $s$}\}
+\]
+are a base of the neighbourhoods of $\nu$; here $\|\cdot\|$ is the total variation. It is the topology of the following approximation theorem. A solution \emph{fills} a finite union $E$ of disjoint arcs if $\nu(\C\setminus E)=0$ and $\nu$ has a density with respect to length that is different from $0$ at almost every point of $E$. Let $\cF$ be the set of the solutions that fill finite unions of disjoint arcs. By \cite[part~(B)]{N054}:
+\begin{equation}\label{eq:B}
+\begin{minipage}{0.86\textwidth}
+\emph{a finite positive measure $\nu\ne0$ without atoms is a solution if and only if for every $s\in(0,\frac14)$ there are $\nu'\in\cF$ and a motion $S$ of size $s$ with $\|S_*\nu'-\nu\|<s$.}
+\end{minipage}
+\end{equation}
+Without the motions this is false in general \cite[Theorem~1.6]{Arc}. We show in Lemma~\ref{lem:complete} that the topology of $\cS$ is given by a complete metric. So Baire's theorem holds in $\cS$, and in every closed subset of $\cS$. A property is \emph{typical} for a closed subset of $\cS$ if it holds for all $\nu$ in a dense $G_\delta$ subset of it.
+
+\subsection{A dense list with free parameters}\label{ss:list}
+\begin{theorem}\label{thm:list}
+Let $\nu_N\in\cF$ fill $N$ disjoint arcs, and suppose that $\cC\nu_N$ has no zeros on the closed arcs. One can choose, one after the other, points $a_n,b_n\in\C$ and masses $m_n>0$, $n>N$, with the following freedom. A point $w_n$ off the finitely many arcs that are already there is arbitrary. The mass $m_n$ is an arbitrary number in an interval $(0,\eta_n)$, where $\eta_n>0$ depends on the earlier choices and on $w_n$. The points $a_n\ne b_n$ are arbitrary points with $|a_n-w_n|,|b_n-w_n|<\delta_n$, where $\delta_n\in(0,\frac1n)$ depends also on $m_n$. Every such sequence of choices gives a solution $\nu$ with these properties.
+\begin{enumerate}
+\item[(a)] $\nu$ is carried by countably many disjoint $C^1$ arcs $g_n$, $n\ge1$. For $n>N$ the arc $g_n$ has the end points $a_n,b_n$ and $\nu(g_n)=m_n$; for $n\le N$ the end points and the masses of $g_n$ are those of the arcs of $\nu_N$. On the open arcs the density of $\nu$ is continuous and positive.
+\item[(b)] The measure $\nu$ determines the arcs, and so their end points and their masses.
+\item[(c)] The solutions that arise in this way, from all $\nu_N$, are dense in $\cS$. If the points $w_n$ are dense in $\C$, then $\supp\nu=\C$. If all arcs lie in a disc $B$ and the points $w_n$ are dense in $B$, then $\supp\nu=\overline B$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Typical solutions}\label{ss:typical}
+For an open disc $B$ let $\cS(B)$ be the closure in $\cS$ of the set of all $\nu\in\cF$ whose arcs lie in $B$. All measures in $\cS(B)$ have their support in $\overline B$, and every non-empty open subset of $\cS$ meets $\cS(B)$ for all large $B$.
+
+\begin{theorem}\label{thm:typical}
+\begin{enumerate}
+\item[(a)] For a typical $\nu\in\cS$ we have $\supp\nu=\C$, and there are no rectifiable arc $\gamma$ and no $c>0$ with $\nu\ge c\,\cH|_\gamma$.
+\item[(b)] For a typical $\nu\in\cS(B)$ we have $\supp\nu=\overline B$, and again there are no such $\gamma$ and $c$.
+\end{enumerate}
+\end{theorem}
+
+So for a typical solution in $\cS$ there is no open set on which the potential is harmonic, and for a typical solution in $\cS(B)$ the only domain free of charge is the outside of the disc. The solutions that fill finitely many arcs, those that are carried by finitely many arcs, those in Theorem~\ref{thm:list}, and those in Theorem~\ref{thm:embedding} below form only meager sets. On a line two half-planes are free of charge for every solution, and this is why every solution on a line has a comb-like domain.
+
+\subsection{A hidden continuum}\label{ss:hidden}
+A \emph{full continuum} is a compact connected subset of $\C$ with more than one point and with a connected complement. Let $\cN$ be the set of all full continua, let $\Sph=\C\cup\{\infty\}$, and $\DE=\{|b|>1\}\cup\{\infty\}$. For $N\in\cN$ let $h_N$ be the conformal map of $\DE$ onto $\Sph\setminus N$ with $h_N(b)=tb+c+O(1/b)$ at infinity, $t>0$; then $t$ is the capacity and $c$ the \emph{conformal centre} of $N$.
+
+\begin{theorem}\label{thm:hidden}
+\begin{enumerate}
+\item[(a)] There are a Riemann surface $X$ with a point $\infty\in X$, a continuous function $u$ on $X\setminus\{\infty\}$ and a measure $\nu_X$ on $X$ with the following property. For every $N\in\cN$ there is a conformal map $f_N$ of $X$ onto $\Sph\setminus N$ with $f_N(\infty)=\infty$, and $\nu_N:=(f_N)_*\nu_X$ is a solution with $\nu_N(N)=0$. Its potential is $u\circ f_N^{-1}+\mathrm{const}$ off $N$, and it is constant on $N$. The boundary of $N$ is the set of all points of $\supp\nu_N$ near which $\supp\nu_N$ is not contained in an analytic arc. So $\nu_N$ determines $N$.
+\item[(b)] For all $\nu\in\cS$ and $s>0$ there are $t>0$ and solutions $\nu^N\in V_s[\nu]$ with compact support, where $N$ runs through all full continua with capacity $t$ and conformal centre $0$, such that $\nu^N(N)=0$, $\nu^N$ determines $N$, and for any two of these continua there is a conformal map $h$ of $\C\setminus N$ onto $\C\setminus N'$ with $h(z)=z+O(1/z)$ at infinity, $h_*\nu^N=\nu^{N'}$ and $U_{\nu^{N'}}\circ h=U_{\nu^N}+\mathrm{const}$.
+\end{enumerate}
+\end{theorem}
+
+The surface $X$ in (a) is glued from the comb with $H=0$ on $\R/2\pi\Z$: the complementary intervals of a closed set $K_0$ of length $0$ and of positive logarithmic capacity are folded at their centres. So all solutions $\nu_N$ have the same lines of steepest descent from infinity up to a conformal map, the same levels, the same masses, and the same pairs of lines that end at the same point of an arc, although $N$ is arbitrary: a disc, a segment, or a set with a wild boundary.
+
+\subsection{Comb, gluing and embedding}\label{ss:embedding}
+\begin{definition}\label{def:folding}
+Let $m>0$, $J=\R/2\pi m\Z$, and let $H:J\to[-\infty,\infty)$ be upper semicontinuous, bounded from above and not equal to $-\infty$ on an interval. Let $O=\{(u,v):v\in J,\ u>H(v)\}$, let $\mathcal L$ be the circle of the prime ends of the disc $O\cup\{\infty\}$, and $\widehat V:\mathcal L\to J$ the continuous extension of $v$. A \emph{locally finite folding} of $O$ consists of an open set $\mathcal L_0\subset\mathcal L$ with $|\widehat V(\mathcal L\setminus\mathcal L_0)|=0$ and of an equivalence relation on $\mathcal L_0$ with these properties.
+\begin{enumerate}
+\item[(i)] Outside of a set of \emph{vertices} that is discrete in $\mathcal L_0$ every point has exactly one partner. Either the point lies on a horizontal boundary segment of $O$, and near it the relation is a reflection $(u,v)\mapsto(u,\theta-v)$ onto a horizontal boundary segment on the same level; or it lies on a vertical boundary segment, and the relation is $u\mapsto u$ between a left and a right side.
+\item[(ii)] The classes of the vertices are finite. The sum of the angles of $O$ at the points of a class is a multiple $k\pi$, $k\ge1$, and the boundary segments at these points are glued in the cyclic order.
+\item[(iii)] Two pairs of partners do not separate each other on $\mathcal L$.
+\end{enumerate}
+\end{definition}
+
+The quotient $X=(O\cup\{\infty\}\cup\mathcal L_0)/\!\sim$ is a connected Riemann surface with $u+iv$ as a coordinate up to sign and constants; at a vertex with the angle $k\pi$ one takes the power $2/k$. The function $u$ is continuous on $X\setminus\{\infty\}$. The images of the horizontal segments are the \emph{folded arcs}; they are analytic, $u$ is constant on each of them and harmonic elsewhere. The complement of $O\cup\{\infty\}$ in $X$ is a plane forest with lengths, with finitely or infinitely many trees, and it is locally finite in $X$. The \emph{line} $v$ is $\{u+iv:u>H(v)\}$. For almost every $v$ it ends at an inner point $x(v)$ of a folded arc; let $v^*$ be the line that ends at the same point from the other side. We assume that
+\begin{equation}\label{eq:K}
+\text{for almost every $c\in\R$ all components of the level set $\{u=c\}$ in $X$ are compact.}
+\end{equation}
+This is trivial if $X$ is compact, and it holds if $u$ has a limit at every end of $X$ and these limits form a set of measure $0$. The surface in Theorem~\ref{thm:hidden}(a) is an example.
+
+\begin{theorem}\label{thm:embedding}
+Let $X$ be the surface of a locally finite folding with \eqref{eq:K}, and let $f:X\to\Sph$ be holomorphic and injective with $f(\infty)=\infty$.
+\begin{enumerate}
+\item[(a)] The image $\nu_{X,f}$ of $dv/2\pi$ under $v\mapsto f(x(v))$ is a solution with compact support, and its potential is $u\circ f^{-1}+\mathrm{const}$ on $f(X)$.
+\item[(b)] Fix a coordinate $z$ of $X$ at $\infty$ with a simple pole, and call $f$ \emph{normalized} if $f(z)=z+O(1/z)$. For a given normalized $f$ there are only finitely many normalized $f'$ such that $\nu_{X,f'}$ is the image of $\nu_{X,f}$ under a map $z\mapsto az+b$. If there is no $v_0\ne0$ in $J$ with $H(v+v_0)=H(v)$ and $(v+v_0)^*=v^*+v_0$ for almost every $v$, then $f'=f$.
+\item[(c)] All solutions $\nu_{X,f'}$ for the given folding are images of $\nu_{X,f}$ under maps $z\mapsto az+b$ if and only if the compact set $\C\setminus f(X)$ is removable for injective holomorphic functions, that is, every injective holomorphic map of $f(X)$ into $\Sph$ is a M\"obius map.
+\end{enumerate}
+\end{theorem}
+
+The compact sets in (c) form the class $N_D$ of Ahlfors and Beurling \cite[Theorem~6]{AB}. A solution as in the theorem determines $H$ and the partners for almost every $v$, up to a rotation of $J$ and an additive constant, because the lines are the lines of steepest descent of its potential. So the pairs of a folding and a normalized embedding are a list of these solutions. Apart from slits that are glued to themselves and change nothing in $X$, every solution occurs in it only finitely often up to maps $z\mapsto az+b$. The embedding can be omitted exactly if the complement is removable. If $X$ is compact, $X$ is the sphere, and there is only one normalized $f$; this is the case of finite plane trees.
+
+\subsection{Natural data do not separate the solutions}\label{ss:natural}
+\begin{definition}\label{def:natural}
+For solutions $\nu,\nu'$ with compact support we write $\nu\sim\nu'$ if there are sets $N,N'$, each a full continuum or a point, with $\nu(N)=\nu'(N')=0$ and $\partial N\subset\supp\nu$, $\partial N'\subset\supp\nu'$, and a conformal map $h$ of $\C\setminus N$ onto $\C\setminus N'$ with $h(z)=az+O(1)$ at infinity, $a\ne0$, such that $h_*\nu=\nu'$, $U_{\nu'}\circ h=U_\nu+\mathrm{const}$, and
+\begin{equation}\label{eq:plus}
+\text{$U_\nu$ is constant on $N$ and not smaller in a neighbourhood of $N$, and the same holds for $U_{\nu'}$ and $N'$.}
+\end{equation}
+A map $D$ on $\cS$ is \emph{natural} if $D(\nu)=D(\nu')$ whenever $\nu\sim\nu'$.
+\end{definition}
+
+If $N$ and $N'$ are points, then $h(z)=az+b$. So natural data do not change under maps $z\mapsto az+b$. The words ``not smaller'' make the relation smaller and the class of the natural maps larger. The solutions in Theorem~\ref{thm:hidden}(b) are related to each other, see Section~\ref{ss:proofnatural}.
+
+\begin{proposition}\label{prop:natural}
+Call a point $x\in\supp\nu$ \emph{regular} if $\supp\nu$ is contained in an analytic arc near $x$. The following data of solutions with compact support are natural: the total mass; the levels, up to one additive constant, at which the lines of steepest descent from infinity in $\C\setminus\supp\nu$ end at regular points, as a function of the angle $v$ up to a rotation; the pairs of such lines that end at the same regular point. So the combs and the plane trees of the solutions that are carried by finitely many arcs, and the foldings in Theorem~\ref{thm:embedding} up to sets of angles of length $0$, are natural.
+\end{proposition}
+
+\begin{theorem}\label{thm:natural}
+\begin{enumerate}
+\item[(a)] No natural map separates the solutions up to maps $z\mapsto az+b$, not even on one non-empty open subset of $\cS$: every such set contains solutions $\nu\sim\nu'$ with compact support that are not images of each other under such maps.
+\item[(b)] If $D(\nu)$ depends only on the open set $\C\setminus\supp\nu$ and on the potential of $\nu$ in it, then $D$ is constant on a dense $G_\delta$ subset of $\cS$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{What this excludes, and what it does not exclude}\label{ss:scope}
+Theorem~\ref{thm:natural}(a) is a statement on maps $D$ and not on single solutions. A solution in $\cF$ is determined by its plane tree up to maps $z\mapsto az+b$, and $\cF$ is dense in $\cS$, too. So the solutions that are determined by natural data and those that are not are both dense. We do not know which of the two is typical.
+
+Not excluded are lists by natural data in which one item belongs to several solutions, and lists that contain an embedding, as in Theorem~\ref{thm:embedding}. Theorem~\ref{thm:list} is a list by data that are not natural, for a part of $\cS$. Not excluded are also criteria for a given measure, see \cite{L}. Finally, a bijection of $\cS$ onto $\R$ by a Borel map exists for trivial reasons, because $\cS$ is an uncountable Borel subset of a Polish space. So a negative theorem has to speak about a class of descriptions; ours are the data that do not see a continuum without charge, and the data that are read off from the complement of the support.
+
+\subsection{Comparison with the literature}\label{ss:literature}
+\emph{Weldings and laminations.} That gluing data on a circle need not determine a set in the plane is classical. Hamilton \cite[Section~5]{Ham} remarks that a welding of the circle is not unique as soon as one impression of a prime end is a continuum, because every conformal map of the complement of this continuum gives another one. Leung \cite{Leu} shows that the lamination that identifies the two ends of every complementary interval of a closed set of positive capacity on the circle comes from a conformal map if the set is regular; compare Bishop \cite{Bis} for weldings that belong to a dense set of curves. In general it is not known which laminations of the circle come from conformal maps onto the complement of a dendrite; Lin and Rohde \cite{LR} characterize those for which the complement is a John domain. New here is what happens to the measure: the continuum carries no charge, so every full continuum gives a solution of $C(\nu)=0$; the solution determines the continuum; and this happens near every solution.
+
+\emph{Trees with equal harmonic measure from both sides.} If $\nu$ fills a finite tree of arcs, $\nu/\nu(\C)$ is the harmonic measure of the tree from infinity, and $C(\nu)=0$ says that both sides of every arc have the same harmonic measure. Bishop \cite{Bis14} shows that such trees with equal edges approximate every continuum in the Hausdorff metric. Infinite trees of this kind are studied by Ivrii, Lin, Rohde and Sygal \cite{ILRS}.
+
+\emph{Removable sets.} The class $N_D$ and its relation to injective holomorphic functions are due to Ahlfors and Beurling \cite{AB}.
+
+\emph{Typical objects.} That a typical object of analysis has full support is a frequent consequence of Baire's theorem. What has to be found here is a complete metric for which the solutions with finitely many arcs are dense, and small arcs that can be added to a given solution. Both rest on \eqref{eq:B}.
+
+We know of no earlier statement of Theorems~\ref{thm:list} to~\ref{thm:natural}; our searches were short.
+
+\subsection{Plan of the paper}\label{ss:plan}
+Section~\ref{s:space} treats the space $\cS$ and three ways to change a solution a little. Theorems~\ref{thm:list} and~\ref{thm:typical} are proved in Sections~\ref{s:list} and~\ref{s:typical}. Section~\ref{s:hidden} contains the construction of the hidden continuum, and Section~\ref{s:embedding} the proof of Theorem~\ref{thm:embedding}. In Section~\ref{s:natural} we prove Proposition~\ref{prop:natural} and Theorem~\ref{thm:natural}.
+
+\emph{Conventions and quoted results.} An \emph{arc} without further words is a $C^1$ arc, that is, the image of a compact interval under an injective $C^1$ map whose derivative does not vanish. We use \eqref{eq:B} from \cite{N054} and the following facts from \cite{Arc}.
+\begin{enumerate}
+\item[(A1)] Let $\gamma_1,\dots,\gamma_n$ be disjoint $C^1$ arcs with the end points $a_j,b_j$, let $E$ be their union and $\rho$ the branch of $\prod_j((z-a_j)(z-b_j))^{1/2}$ on $\C\setminus E$ with $\rho(z)\sim z^n$ at infinity. The complex measures $\nu=g\,ds$ on $E$ with $g\in L^1$, $g\ne0$ almost everywhere on $E$, and $C(\nu)=0$ almost everywhere on $E$ are exactly the measures $\nu=\frac i\pi\frac Q{\rho_+}\,dw$ with a polynomial $Q\ne0$ of degree less than $n$; and then $\cC\nu=Q/\rho$ off $E$ \cite[Theorem~1.1]{Arc}. The arcs of a solution in $\cF$ are real-analytic, also at their ends \cite[Theorem~1.2]{Arc}.
+\item[(A2)] Every solution in $\cF$ is, up to a map $z\mapsto az+b$, the solution $\nu_T$ of a marked plane tree $T$. If at most one horizontal edge of $T$ ends at every vertex, then the horizontal edges are mapped onto disjoint analytic arcs, and $\nu_T\in\cF$ \cite[Theorem~1.5]{Arc}. The rules for $T$ and the construction of $\nu_T$ are recalled in Section~\ref{ss:cut}.
+\end{enumerate}
+
+\section{The space of solutions, and small changes of a solution}\label{s:space}
+
+\subsection{Motions}\label{ss:motions}
+Let $S$ and $S'$ be motions of the sizes $s$ and $s'$. From $S'\circ S-\mathrm{id}=(S'-\mathrm{id})\circ S+(S-\mathrm{id})$ we see that $S'\circ S$ is a motion of size $s+s'+ss'$, and $S^{-1}$ is a motion of size $\frac s{1-s}$, as long as these numbers are less than $\frac14$. A map $\mathrm{id}+q$ is a homeomorphism of $\C$ if $q$ has a Lipschitz constant less than $1$; so a $C^1$ map $\mathrm{id}+q$ with $|q|\le s$ and $|Dq|\le s<\frac14$ is a motion of size $s$. Since $\|S_*\lambda\|=\|\lambda\|$ for every real measure $\lambda$,
+\begin{equation}\label{eq:uniform}
+\nu'\in V_s[\nu],\ \nu''\in V_{s'}[\nu']\ \Longrightarrow\ \nu''\in V_{s+s'+ss'}[\nu];\qquad \nu'\in V_s[\nu]\ \Longrightarrow\ \nu\in V_{s/(1-s)}[\nu'] .
+\end{equation}
+
+\begin{lemma}\label{lem:complete}
+The topology of $\cS$ is given by a complete metric, and $\cF$ is dense in $\cS$.
+\end{lemma}
+
+\begin{proof}
+The second statement is a part of \eqref{eq:B}. Let $\mathcal M$ be the set of all finite positive Borel measures on $\C$, the measure $0$ included, and define $V_s[\nu]$ for $\nu\in\mathcal M$ with $\nu'\in\mathcal M$ in place of $\nu'\in\cS$. By \eqref{eq:uniform} the sets $\{(\nu,\nu'):\nu'\in V_s[\nu]\}$, $s=\frac1k$, $k>4$, are a countable base of a uniform structure on $\mathcal M$. It is separated: if $\|(S_k)_*\nu-\nu'\|\to0$ with motions $S_k$ whose sizes tend to $0$, then $(S_k)_*\nu\to\nu$ weakly, and $\nu=\nu'$. So it is given by a metric $d$. The total mass is a continuous function on $\mathcal M$.
+
+\emph{$\mathcal M$ is complete.} Let $(\nu_n)$ be a Cauchy sequence. We pass to a subsequence such that there are motions $S_n$ of size $s_n=2^{-n-5}$ with $\|(S_n)_*\nu_n-\nu_{n+1}\|<s_n$. By the rules above the maps $S_k\circ\dots\circ S_n$, $k\ge n$, are motions of size $2^{-n-3}$, and they converge uniformly as $k\to\infty$. The limit $Q_n$ is a motion of size $2^{-n-3}$, and $Q_n=Q_{n+1}\circ S_n$. Let $\mu_n=(Q_n)_*\nu_n$. Then $\mu_{n+1}-\mu_n=(Q_{n+1})_*(\nu_{n+1}-(S_n)_*\nu_n)$ has a norm less than $s_n$. So $\mu_n$ converges in total variation to a measure $\nu$, and $\|(Q_n)_*\nu_n-\nu\|\le2^{-n-4}$. Hence $\nu_n\to\nu$ in $\mathcal M$.
+
+\emph{$\cS$ is closed in $\mathcal M\setminus\{0\}$.} Let $\nu_n\in\cS$ and $\nu_n\to\nu\ne0$. There are motions $S_n$, whose sizes tend to $0$, with $\|(S_n)_*\nu_n-\nu\|\to0$. So $\nu$ has no atoms. Let $0<s<\frac14$. Choose $n$ such that $S_n$ has the size $\frac s4$ and $\|(S_n)_*\nu_n-\nu\|<\frac s4$, and by \eqref{eq:B} a measure $\nu'\in\cF$ and a motion $S$ of size $\frac s4$ with $\|S_*\nu'-\nu_n\|<\frac s4$. Then $S_n\circ S$ is a motion of size $s$ and $\|(S_n\circ S)_*\nu'-\nu\|<s$. By \eqref{eq:B} $\nu$ is a solution.
+
+So $\cS$ is a closed subset of the open subset $\mathcal M\setminus\{0\}$ of a complete metric space, and $d(\nu,\nu')+\bigl|\frac1{\nu(\C)}-\frac1{\nu'(\C)}\bigr|$ is a complete metric on $\cS$ with the same topology.
+\end{proof}
+
+Lemma~\ref{lem:complete} can be read as a description of all solutions: $\cS\cup\{0\}$ is the completion of the set of the finite plane trees with lengths, placed in the plane, with respect to an explicit distance. This is \eqref{eq:B} in other words, and it gives no coordinates for a single solution.
+
+\subsection{Changes near finitely many points}\label{ss:local}
+\begin{lemma}\label{lem:local}
+Let $\nu\in\cS$ have compact support, let $p_1,\dots,p_k\in\C$ and $s>0$. For $r>0$ let $K(r)$ be the union of the closed discs with the centres $p_i$ and the radius $r$. There is $r_0>0$ with the following property. Let $0<r\le r_0$, let $j$ be an injective holomorphic map of $\Sph\setminus K(r)$ into $\Sph$ with $j(z)=z+O(1/z)$ at infinity, and let $\nu'\in\cS$ be a measure with $\nu'(\C)=\nu(\C)$ that agrees with $j_*\nu$ on the set $j(\C\setminus K(r))$. Then $\nu'\in V_s[\nu]$, and $|j(z)-z|<s$ for $z\notin K(s)$.
+\end{lemma}
+
+\begin{proof}
+Let $r_n\to0$ and let $j_n$ be such maps for $r_n$. Let $R$ be so large that $K(1)\subset\{|z|<\frac R2\}$. By the area theorem for $j_n$ on $\{|z|>\frac R2\}$ the functions $j_n(z)-z$ are bounded for $|z|>R$, uniformly in $n$, and $j_n(\{|z|>R\})$ contains $\{|w|>2R\}$. Since $j_n$ is injective, $|j_n|\le2R$ on the rest of its domain. So a subsequence converges locally uniformly in $\C\setminus\{p_1,\dots,p_k\}$. The limit $j$ is not constant because of the normalization, so it is injective, and it is bounded near the points $p_i$. So $j$ is an injective entire function with $j(z)=z+O(1/z)$, that is, $j(z)=z$. Hence for every $t>0$
+\begin{equation}\label{eq:jid}
+j_n(z)-z\to0,\quad j_n'(z)\to1\qquad\text{uniformly for }z\notin K(t).
+\end{equation}
+This shows the second claim. Since $\nu$ has no atoms, there is $t\in(0,s)$ with $\nu(K(2t))<\frac s2$. Let $\chi$ be a smooth function with $\chi=0$ on $K(t)$ and $\chi=1$ off $K(2t)$. By \eqref{eq:jid} $S=\mathrm{id}+\chi\cdot(j-\mathrm{id})$ is a motion of size $s$ if $r$ is small, for all $j$ as in the lemma. Off $K(2t)$ we have $S=j$. So $S_*\nu$ and $\nu'$ agree on $j(\C\setminus K(2t))$, and since the total masses are equal,
+\[
+\|S_*\nu-\nu'\|\le\nu(K(2t))+\nu'(\C)-\nu(\C\setminus K(2t))=2\nu(K(2t))<s .\qedhere
+\]
+\end{proof}
+
+\subsection{Cutting the arcs}\label{ss:cut}
+We recall the plane trees from \cite[Sections~1.4 and~5.1]{Arc}. A \emph{marked plane tree} $T$ is a finite tree, embedded in the oriented plane, whose edges are horizontal or vertical and have positive lengths. A vertical edge has an upper and a lower end; it is an up-edge at its lower end and a down-edge at its upper end. (T1)~Two edges that follow each other in the cyclic order at a vertex are never both up-edges; at a vertex of degree~$1$ the edge follows itself. (T2)~A vertex of degree~$1$ is not an upper end. (T3)~At a vertex of degree~$2$ the edges are neither both horizontal nor an up-edge and a down-edge. (T3) only excludes superfluous vertices, and nothing below needs it.
+
+Walk around $T$ once. Let $v$ grow by the length on the two passages of every horizontal edge, and let $u$ change by the length on the vertical edges. The walk is the boundary of a comb $O_T=\{(u,v):v\in J,\ u>H_T(v)\}$, $J=\R/2\pi m\Z$, where $\pi m$ is the sum of the lengths of the horizontal edges. Glue the two passages of every edge. Then $O_T\cup\{\infty\}$ becomes a sphere in which $T$ is embedded. The function $W=u+iv$ is a coordinate up to sign and constants, and at a vertex with the total angle $A$ in $O_T$ the power $2\pi/A$ of $W-W_0$ is a coordinate. A conformal map of this sphere onto $\Sph$ that fixes $\infty$ takes $dv/2\pi$ on the horizontal edges to $\nu_T$, and $U_{\nu_T}$ is $u$ up to a constant. So $\cC\nu_T=dW/dz$ up to the sign is not $0$ at the inner points of the edges. If a vertex has exactly one horizontal edge and no other edge except possibly one up-edge, then $A=\pi$, and $\cC\nu_T$ has the form $c(z-y)^{-1/2}(1+\dots)$, $c\ne0$, at this vertex.
+
+Let $\cF_0$ be the set of all $\nu\in\cF$ such that $\cC\nu=Q/\rho$ as in (A1) with a polynomial $Q$ that has no zeros on the closed arcs.
+
+\begin{lemma}\label{lem:cut}
+Let $\nu\in\cF$, let $Y_0$ be a finite set of inner points of its arcs, and $s>0$. There is $\nu'\in\cF_0\cap V_s[\nu]$ with $\nu'(\C)=\nu(\C)$ such that every arc of $\nu'$ lies in the $s$-neighbourhood of the closure of a component of $E\setminus Y_0$, where $E$ is the union of the arcs of $\nu$. So for every $q>0$ the solutions in $\cF_0$ whose arcs have diameters less than $q$ are dense in $\cS$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $\nu=\nu_T$ with a marked plane tree $T$. Add the points of $Y_0$ as vertices of degree $2$ with two horizontal edges. Let $Y$ be the set of all vertices with at least one horizontal edge and at least one further edge, except those with exactly two edges, a horizontal one and an up-edge. For small $h>0$ we define a tree $T_h$. Every $y\in Y$ is replaced by a vertex $y'$ on a level that is higher by $h$. Every horizontal edge that ended at $y$ gets an end point of its own, and this new vertex is joined to $y'$ by a vertical edge of length $h$ with the upper end $y'$. The vertical edges at $y$ are attached to $y'$, and their lengths change according to the new level. The cyclic order is kept.
+
+\emph{$T_h$ is a marked plane tree.} (T1) An up-edge at $y'$ comes from an up-edge at $y$, and two of these were not consecutive. (T2) $y'$ has at least two edges. (T3) If $y'$ has degree $2$, then its edges come from two horizontal edges, or from a horizontal edge and a down-edge; so both are down-edges. A new end point has one horizontal edge and one up-edge. Every vertex of $T_h$ has at most one horizontal edge. By (A2) $\nu_h=\nu_{T_h}\in\cF$, and its arcs are the horizontal edges of $T_h$. At their end points there is no other edge or exactly one up-edge. So by the remarks above $\cC\nu_h$ has no zeros on the closed arcs, and $\nu_h\in\cF_0$. The total mass is that of $\nu$.
+
+\emph{Comparison.} We follow the walk around $T_h$. It differs from the walk around $T$ only at the corners at the points $y\in Y$. Between two consecutive edges of the types (horizontal, horizontal), (horizontal, down), (down, down), in either order, the new path goes up by $h$ more and comes back. Between a horizontal edge or a down-edge and an up-edge nothing changes. So $O_{T_h}$ is $O_T$ without finitely many vertical segments of length $h$ that stand on boundary points belonging to $Y$, and the gluing is changed only at distances at most $h$ from these points, measured by $|dW|$. Therefore there are $r(h)\to0$ and an injective holomorphic map $j_h$ of $\Sph\setminus K(r(h))$ into $\Sph$, $K(r)$ the union of the closed discs about the points of $Y$, that maps $\nu$ to $\nu_h$ on $j_h(\C\setminus K(r(h)))$. We place $\nu_h$ such that $j_h(z)=z+O(1/z)$ at infinity. By Lemma~\ref{lem:local} $\nu_h\in V_s[\nu]$ for small $h$, and $|j_h(z)-z|<\frac s4$ outside of the discs of radius $\frac s4$ about the points of $Y$. So the complement of the image of the outside of these discs lies in the discs of radius $\frac s2$. An arc of $\nu_h$ is outside of them the image of a part of one component of $E\setminus Y_0$. This proves the first claim. The second one follows, because $\cF$ is dense in $\cS$ and $Y_0$ can be chosen such that the components of $E\setminus Y_0$ have small diameters.
+\end{proof}
+
+\subsection{A new small arc}\label{ss:newarc}
+\begin{lemma}\label{lem:newarc}
+Let $\nu\in\cF_0$ fill the disjoint arcs $g_1,\dots,g_n$ with the end points $a_j,b_j$ and the masses $m_j$, let $w$ be a point off these arcs, and $s>0$. There is $\eta>0$, and for every $M\in(0,\eta)$ there is $\delta>0$, such that for all $a\ne b$ with $|a-w|,|b-w|<\delta$ there are $\nu'\in\cF_0$ and a $C^\infty$ motion $S$ of size $s$ with $|DS-I|\le s$ and the following properties. $\nu'$ fills $n+1$ disjoint arcs $g_1',\dots,g_n',g'$. For $j\le n$ we have $S(a_j)=a_j$, $S(b_j)=b_j$, $g_j'=S(g_j)$ and $\nu'|_{g_j'}=S_*(\nu|_{g_j})$. The arc $g'$ has the end points $a,b$, it lies in the disc $B(w,3\delta)$, its length is at most $2|a-b|$, and $\nu'(g')=M$. So $\|S_*\nu-\nu'\|=M$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: a normal form.} Let $\cC\nu=F=Q/\rho$ as in (A1). Let $W_j$ be disjoint simply connected neighbourhoods of the arcs $g_j$ whose closures do not contain $w$ and zeros of $Q$. We orient $g_j$ from $a_j$ to $b_j$ and put
+\[
+T_j(z)=\cosh\Bigl(\frac1{m_j}\int_{a_j}^zF\,d\zeta\Bigr)\qquad(z\in W_j\setminus g_j).
+\]
+The integral of $F$ over a circuit around $g_j$ is $\pm2\pi im_j$, and $\cosh$ has the period $2\pi i$. So $T_j$ is single-valued. On $g_j$ we have $F_\pm dz=\mp i\pi\,d\nu$, and $\cosh$ is even; so the boundary values from both sides are
+\begin{equation}\label{eq:Tj}
+T_j(z)=\cos\bigl(\pi\nu([a_j,z])/m_j\bigr)\qquad(z\in g_j),
+\end{equation}
+where $[a_j,z]$ is the part of $g_j$ from $a_j$ to $z$. Hence $T_j$ is holomorphic in $W_j$, and it maps $g_j$ bijectively onto $[-1,1]$, $T_j(a_j)=1$, $T_j(b_j)=-1$. At an inner point of $g_j$ the derivative $\frac1{m_j}\sinh(\cdot)\,F_+$ is not $0$. Near $a_j$ we have $F=c(z-a_j)^{-1/2}(1+\dots)$ with $c\ne0$, so $T_j=1+\frac{2c^2}{m_j^2}(z-a_j)+\dots$; the same holds at $b_j$. So $T_j$ is a conformal map of a neighbourhood of $g_j$ onto a neighbourhood of $[-1,1]$, $g_j=T_j^{-1}([-1,1])$, and by \eqref{eq:Tj} $\nu|_{g_j}=m_j(T_j^{-1})_*\alpha$, where $\alpha$ is the arcsine distribution on $[-1,1]$.
+
+\emph{Step 2: the new Cauchy transform.} For $a,b$ near $w$ let $q_{ab}(z)=((z-a)(z-b))^{1/2}\sim z$ off the segment $[a,b]$, and $q_{ww}(z)=z-w$. Let $\gamma_j$ be a loop in $W_j$ around $g_j$ and $\gamma_0$ a small circle about $w$. For a polynomial $P$ of degree at most $n$ let $L_{ab}(P)\in\C^{n+1}$ consist of the numbers $\frac1{2\pi i}\int_{\gamma_j}\frac P{\rho q_{ab}}dz$, $j=0,\dots,n$. Then $L_{ab}\to L_{ww}$ as $a,b\to w$.
+
+\emph{$L_{ww}$ is injective.} Let $L_{ww}(P)=0$. The number for $j=0$ is $P(w)/\rho(w)$; so $P=(z-w)P_1$, and all integrals of $P_1/\rho$ over $\gamma_1,\dots,\gamma_n$ are $0$. So $P_1/\rho=O(z^{-2})$ at infinity, and it has a single-valued primitive $f$ in $\C\setminus\bigcup g_j$, which is bounded and has boundary values with $df_-=-df_+$ on the arcs. Hence $f_++f_-=c_j$ is constant on $g_j$. By Green's formula, with suitable signs,
+\[
+\int_\C|f'|^2dA=\frac1{2i}\sum_j\pm\int_{g_j}\overline{(f_++f_-)}\,df_+=\frac1{2i}\sum_j\pm\overline{c_j}\int_{g_j}df_+=0,
+\]
+because $2\int_{g_j}df_+$ is an integral over a circuit. So $P_1=0$.
+
+So for $a,b$ near $w$, also for $a=b=w$, there is exactly one polynomial $P=P_{ab,M}$ of degree at most $n$ with $L_{ab}(P)=(M,m_1,\dots,m_n)$. We have $P_{ab,M}\to P_{ww,M}$ for $a,b\to w$, and $P_{ww,M}\to(z-w)Q$ for $M\to0$, because $L_{ww}((z-w)Q)=(0,m_1,\dots,m_n)$. Let
+\[
+\widetilde F=\frac{P_{ab,M}}{\rho\,q_{ab}} .
+\]
+
+\emph{Step 3: the old arcs.} If $M$ is small and then $a,b$ are close to $w$, the function $\widetilde F\rho=P_{ab,M}/q_{ab}$ is close to $Q$ on the sets $W_j$. So $\widetilde F$ has no zeros there, it changes its sign across $g_j$ as $F$ does, and its integral over $\gamma_j$ is $2\pi im_j$. As in Step~1 $\widetilde T_j(z)=\cosh\bigl(\frac1{m_j}\int_{a_j}^z\widetilde F\,d\zeta\bigr)$ is holomorphic in $W_j$, it is close to $T_j$, and $\widetilde T_j(a_j)=1$, $\widetilde T_j(b_j)=-1$. So $\widetilde T_j$ is injective near $g_j$, and $g_j'=(\widetilde T_j)^{-1}([-1,1])$ is an analytic arc from $a_j$ to $b_j$ close to $g_j$. On $g_j'$ the form $\widetilde F\,dz$ is purely imaginary, because $\cosh\zeta\in(-1,1)$ is possible only for $\zeta\in i\R$.
+
+\emph{Step 4: the new arc.} In a disc about $w$ we write $z=\frac{a+b}2+x\frac{a-b}2$. Then
+\[
+\widetilde F\,dz=k\,\frac{dx}{(x^2-1)^{1/2}},\qquad k=\frac{P_{ab,M}}\rho,
+\]
+and for fixed $M$ we have $k\to P_{ww,M}(w)/\rho(w)=M$ uniformly for $|x|\le3$ as $a,b\to w$. The integral of $\widetilde F$ over $\gamma_0$ is $2\pi iM$. So $\widetilde T_0(z)=\cosh\bigl(\frac1M\int_a^z\widetilde F\,d\zeta\bigr)$ is holomorphic near $w$, and as a function of $x$ it tends to $x$ uniformly for $|x|\le2$. For $a,b$ close to $w$ it is injective in $|x|<2$, and $g'=(\widetilde T_0)^{-1}([-1,1])$ is an analytic arc from $a$ to $b$, which is close to the segment $[a,b]$ in the coordinate $x$, with its derivative. This gives the statements on its length and its position.
+
+\emph{Step 5: the measure.} Let $E'$ be the union of $g_1',\dots,g_n',g'$, and let $\widetilde\rho$ be the root for $E'$ as in (A1). Outside of the sets $W_j$ and of a disc about $w$ we have $\widetilde\rho=\rho\,q_{ab}$, since both functions have the same square and the same behaviour at infinity. Let $\nu'=\frac i\pi\frac{P_{ab,M}}{\widetilde\rho_+}dw$ on $E'$. By (A1) $\cC\nu'=P_{ab,M}/\widetilde\rho$ and $C(\nu')=0$ almost everywhere on $E'$. On every arc $\pm\widetilde F\,dz$ is imaginary and has no zeros. So $\nu'$ has a real density without zeros, and it has a constant sign on every arc. The masses are $\frac1{2\pi i}\int_{\gamma_j}\widetilde F\,dz=m_j>0$ and $M>0$. So $\nu'$ is positive, and $\nu'\in\cF_0$.
+
+By Step~1 for $\nu'$ we have $\nu'|_{g_j'}=m_j((\widetilde T_j)^{-1})_*\alpha$. So $S_j=(\widetilde T_j)^{-1}\circ T_j$ is holomorphic near $g_j$, maps $g_j$ to $g_j'$ and $\nu|_{g_j}$ to $\nu'|_{g_j'}$, fixes $a_j$ and $b_j$, and it is close to the identity with its derivative. Let $\chi_j$ be a smooth function that is $1$ near $g_j$ and vanishes outside of a slightly larger neighbourhood. Then $S=\mathrm{id}+\sum_j\chi_j\cdot(S_j-\mathrm{id})$ has all properties if $M<\eta$ with a small $\eta$ and then $\delta$ is small, depending on $M$.
+\end{proof}
+
+\section{The dense list: proof of Theorem \texorpdfstring{\ref{thm:list}}{1.1}}\label{s:list}
+
+\emph{The construction.} Let $\nu_N\in\cF_0$ fill the arcs $g_1^{(N)},\dots,g_N^{(N)}$. Let $n>N$, and suppose that $\nu_{n-1}\in\cF_0$ with the arcs $g_1^{(n-1)},\dots,g_{n-1}^{(n-1)}$ is constructed, where $g_j^{(n-1)}$ has the end points $a_j,b_j$ and the mass $m_j$. Let $w_n$ be an arbitrary point off these arcs, let $e_n\in(0,1]$ be the smaller one of $1$ and of the distance from $w_n$ to these arcs, and
+\[
+s_n=2^{-n-4}e_n .
+\]
+Lemma~\ref{lem:newarc} for $\nu_{n-1}$, $w_n$, $s_n$ gives a number $\eta$. Let $\eta_n=\min(\eta,2^{-n-4})$, and let $m_n\in(0,\eta_n)$ be arbitrary. The lemma gives a number $\delta$. Let $\delta_n=\min(\delta,2^{-n-4}e_n^2,\frac1{n+1})$, and let $a_n\ne b_n$ be arbitrary points of the disc $B(w_n,\delta_n)$. The lemma gives $\nu_n\in\cF_0$ and a motion $S_n$ of size $s_n$. The arcs of $\nu_n$ are $g_j^{(n)}=S_n(g_j^{(n-1)})$ for $j<n$ and an arc $g_n^{(n)}\subset B(w_n,3\delta_n)$ with the end points $a_n,b_n$ and the mass $m_n$; moreover $S_n(a_j)=a_j$, $S_n(b_j)=b_j$ and $(S_n)_*(\nu_{n-1}|_{g_j^{(n-1)}})=\nu_n|_{g_j^{(n)}}$ for $j<n$. This is the freedom described in the theorem.
+
+\emph{The limit.} Since $|DS_l-I|\le s_l\le2^{-l-4}$, the maps $S_l\circ\dots\circ S_{n+1}$ converge, as $l\to\infty$, uniformly with their first derivatives. The limit $T_n$ is a $C^1$ diffeomorphism of $\C$ and a motion of size $2^{-n-3}$, and $T_{n-1}=T_n\circ S_n$. So for $n\ge\max(j,N)$
+\[
+g_j=T_n(g_j^{(n)}),\qquad\nu^{(j)}=(T_n)_*(\nu_n|_{g_j^{(n)}})
+\]
+do not depend on $n$. The sets $g_j$ are disjoint $C^1$ arcs, because $T_n$ is injective, and the end points of $g_j$ are $a_j,b_j$, because the later motions fix them. $\nu^{(j)}$ has the mass $m_j$ and a continuous positive density on the open arc $g_j$. Let $\nu=\sum_j\nu^{(j)}$. Then $\|(T_n)_*\nu_n-\nu\|=\sum_{j>n}m_j\to0$. By the proof of Lemma~\ref{lem:complete} $\nu\in\cS$. This proves (a).
+
+\emph{Separation.} \emph{For all $j$ and all $x\in g_j$}
+\begin{equation}\label{eq:separation}
+\cH\Bigl(B(x,r)\cap\bigcup_{i\ne j}g_i\Bigr)=o(r)\qquad(r\to0).
+\end{equation}
+The finitely many arcs $g_i$ with $i\le\max(j,N)$, $i\ne j$, have a positive distance from $x$. Let $n>\max(j,N)$ and $y\in g_n\cap B(x,r)$. Then $x=T_n(x')$ and $y=T_n(y')$ with $x'\in S_n(g_j^{(n-1)})$ and $y'\in B(w_n,3\delta_n)$. So $|x'-y'|\ge e_n-s_n-3\delta_n\ge\frac{e_n}2$ and $r>|x-y|\ge\frac{e_n}4$. The length of $g_n$ is at most twice the length of $g_n^{(n)}$, so at most $4|a_n-b_n|\le8\delta_n\le2^{-n}e_n^2\le2^{-n}16r^2$. The sum over all $n$ is at most $16r^2$.
+
+\emph{Proof of \textup{(b)}.} Let $\mathcal G(\nu)$ be the family of all Jordan arcs $c$ of finite length such that $\cH(c\cap A)=0$ for every Borel set $A$ with $\nu(A)=0$. All $g_n$ belong to $\mathcal G(\nu)$. \emph{Every $c\in\mathcal G(\nu)$ is contained in some $g_n$.} The measure $\nu$ is carried by the union of the arcs $g_i$. So $\cH(c\setminus\bigcup g_i)=0$, and $\cH(c\cap g_n)>0$ for some $n$. Suppose that $c\not\subset g_n$. Then $c\setminus g_n$ is a non-empty open subset of $c$ different from $c$. So there are a point $x\in c\cap g_n$ and a subarc $c'$ of $c$ that starts at $x$ and meets $g_n$ only at $x$. For small $r$ we have $\cH(c'\cap B(x,r))\ge r$, and almost all points of $c'$ lie on the arcs $g_i$, $i\ne n$. This contradicts \eqref{eq:separation}. Hence the arcs $g_n$ are the maximal elements of $\mathcal G(\nu)$ with respect to inclusion. So $\nu$ determines them, their end points and the masses $m_n=\nu(g_n)$.
+
+\emph{Proof of \textup{(c)}.} Let $\nu^0\in\cS$ and $0<s<\frac14$. By Lemma~\ref{lem:cut}, with a large set $Y_0$, there is $\nu_N\in\cF_0\cap V_{s/8}[\nu^0]$ with so many arcs that $2^{-N}<\frac s8$. For every $\nu$ that is constructed from $\nu_N$ the motion $T_N$ has the size $2^{-N-3}$, and $\|(T_N)_*\nu_N-\nu\|=\sum_{n>N}m_n\le2^{-N}$. So $\nu\in V_s[\nu^0]$ by \eqref{eq:uniform}. If the points $w_n$ are dense in $\C$, every disc contains infinitely many of them. Since $|a_n-w_n|<\frac1n$, the points $a_n$ are dense, too, and they lie in $\supp\nu$. The last statement is proved in the same way.\qed
+
+\section{Typical solutions: proof of Theorem \texorpdfstring{\ref{thm:typical}}{1.2}}\label{s:typical}
+
+\emph{The support.} For an open disc $B'$ let $\mathcal U(B')=\{\nu\in\cS:\nu(B')>0\}$. \emph{This set is open and dense in $\cS$.} Let $\nu(B')>0$, and let $B''$ be a disc with $\overline{B''}\subset B'$ and $\nu(B'')>0$. If $\nu'\in V_s[\nu]$ with $s<\dist(B'',\C\setminus B')$ and $s<\nu(B'')$, and if $S$ is the motion, then $S(B'')\subset B'$ and $\nu'(B')\ge S_*\nu(S(B''))-s=\nu(B'')-s>0$. So $\mathcal U(B')$ is open. It is dense by Theorem~\ref{thm:list}(c).
+
+\emph{Arcs with a large density.} For $k\in\N$ let $\mathcal A_k$ be the set of all $\nu\in\cS$ for which there is a Jordan arc $\gamma$ of finite length with $\diam\gamma\ge\frac1k$ and $\nu\ge\frac1k\cH|_\gamma$. \emph{The set of the inner points of $\cS\setminus\mathcal A_k$ is dense in $\cS$.} By Lemma~\ref{lem:cut} the solutions $\nu'\in\cF_0$ all of whose arcs $g_1,\dots,g_n$ have diameters less than $\frac1{4k}$ are dense. Let $\nu'$ be such a solution, let $r>0$ be smaller than $\frac1{8k}$ and than half of all distances between two of its arcs, and let $0<s<\frac r{4k}$. We show that $V_s[\nu']\cap\mathcal A_k=\emptyset$.
+
+Suppose that $\nu''$ belongs to both sets, let $S$ be the motion of size $s$ with $\|S_*\nu'-\nu''\|<s$, and let $\gamma$ be the arc for $\nu''$. $S_*\nu'$ is carried by the union $E''$ of the sets $S(g_i)$. So
+\[
+\tfrac1k\cH(\gamma\setminus E'')\le\nu''(\gamma\setminus E'')<s,\qquad\cH(\gamma\setminus E'')<ks<\tfrac r4 .
+\]
+If $\gamma$ does not meet $E''$, then $\cH(\gamma\setminus E'')\ge\diam\gamma\ge\frac1k>r$, a contradiction. Otherwise let $p\in\gamma\cap S(g_i)$. There is $q\in\gamma$ with $|p-q|\ge\frac1{2k}$. As $\diam S(g_i)\le\frac{1+s}{4k}\le\frac5{16k}$, the distance from $q$ to $S(g_i)$ is at least $\frac1{8k}>r$. The function $\dist(\cdot,S(g_i))$ has the Lipschitz constant $1$, and on the connected set $\gamma$ it takes all values in $(0,r)$. The points at which it does so are not in $E''$, because the other sets $S(g_j)$ have a distance of at least $(1-s)\dist(g_i,g_j)>r$ from $S(g_i)$. So $\cH(\gamma\setminus E'')\ge r$, a contradiction.
+
+\emph{Proof of \textup{(a)}.} By Lemma~\ref{lem:complete} and Baire's theorem the intersection of the sets $\mathcal U(B')$, over all discs with rational centres and radii, and of the interiors of the sets $\cS\setminus\mathcal A_k$ is a dense $G_\delta$ subset of $\cS$. Let $\nu$ be in it. Then $\supp\nu=\C$. If $\gamma$ is a rectifiable arc and $\nu\ge c\,\cH|_\gamma$ with $c>0$, then $\nu\in\mathcal A_k$ for all large $k$, which is impossible.
+
+\emph{Proof of \textup{(b)}.} First, \emph{the measures in $\cS(B)$ have their support in $\overline B$.} Let $\nu\in\cS(B)$, and suppose that $\nu(A)>0$ for a compact set $A$ with $A\cap\overline B=\emptyset$. For small $s$ there is $\nu'\in V_s[\nu]\cap\cF$ whose arcs lie in $B$. Then $\nu'(S(A))\ge\nu(A)-s>0$, although $S(A)$ does not meet $B$. This is impossible. Secondly, a non-empty open subset of $\cS$ contains a measure in $\cF$; its arcs are compact, so it belongs to $\cS(B)$ for all large discs $B$.
+
+$\cS(B)$ is a closed subset of $\cS$; so its topology is given by a complete metric, and the solutions in $\cF$ with arcs in $B$ are dense in it. Let $\nu$ be such a solution and $s>0$ small. By Lemma~\ref{lem:cut} there is $\nu'\in\cF_0\cap V_s[\nu]$ whose arcs lie in $B$ and have arbitrarily small diameters. As above, such $\nu'$ are inner points of $\cS\setminus\mathcal A_k$. Let $B'\subset B$ be a disc. By Lemma~\ref{lem:newarc}, with a point $w\in B'$ off the arcs of $\nu'$, there is $\nu''\in\cF_0\cap V_s[\nu']$ whose arcs lie in $B$, with $\nu''(B')>0$. So $\mathcal U(B')\cap\cS(B)$ is open and dense in $\cS(B)$, and the proof of (a) can be repeated in $\cS(B)$.\qed
+
+\begin{remark}\label{rem:meager}
+A solution that fills finitely many arcs, a solution as in Theorem~\ref{thm:list}, and a solution as in Theorem~\ref{thm:embedding} has a density on a piece of a $C^1$ arc that is bounded from below by a positive constant. So these solutions belong to the meager set $\bigcup_k\mathcal A_k$. The support of a solution that is carried by finitely many arcs is not $\C$ and not a disc.
+\end{remark}
+
+\section{A hidden continuum: proof of Theorem \texorpdfstring{\ref{thm:hidden}}{1.3}}\label{s:hidden}
+
+\subsection{Surfaces with a hole}\label{ss:hole}
+\begin{lemma}\label{lem:hole}
+Let $X$ be a connected Riemann surface with a point $\infty\in X$, let $u:X\setminus\{\infty\}\to\R$ be continuous, and let $\nu_X$ be a finite positive measure on $X\setminus\{\infty\}$ without atoms, $m=\nu_X(X)>0$. Suppose that the following holds.
+\begin{enumerate}
+\item[(i)] $\Delta u=2\pi\nu_X$ in local coordinates, and $u-m\log|z|$ is bounded near $\infty$ for a coordinate $z$ with a simple pole at $\infty$. The function $u$ is not constant on any non-empty open set.
+\item[(ii)] $\supp\nu_X$ is contained in a closed set $\Gamma_X\subset X\setminus\{\infty\}$ that is near each of its points an analytic arc; the point may be an end point of it. At all points of $\Gamma_X$ outside of a discrete set the measure $\nu_X$ has a continuous density with respect to length, and the derivatives $\partial u/\partial z$ have continuous boundary values from the two sides of $\Gamma_X$, which are opposite to each other.
+\item[(iii)] There are a number $u_0$ and a compact set $A\subset X$ with $u\ge u_0$ on $X\setminus A$, and $u(x)\to u_0$ if $x$ leaves every compact subset of $X$.
+\end{enumerate}
+Let $N\in\cN$, let $f$ be a conformal map of $X$ onto $\Sph\setminus N$ with $f(\infty)=\infty$, and $\nu=f_*\nu_X$. Then $\nu$ is a solution with compact support and $\nu(N)=0$. With a constant $c$ we have $U_\nu=u\circ f^{-1}+c$ off $N$, $U_\nu=u_0+c$ on $N$, and $U_\nu\ge u_0+c$ in a neighbourhood of $N$. The boundary $\partial N$ is the set of all points of $\supp\nu$ near which $\supp\nu$ is not contained in an analytic arc.
+\end{lemma}
+
+\begin{proof}
+\emph{The potential.} Let $G=u\circ f^{-1}$ off $N$ and $G=u_0$ on $N$. If points $z_n\notin N$ tend to a point of $N$, then $f^{-1}(z_n)$ leaves every compact subset of $X$. So by (iii) $G$ is continuous on $\C$ and $G\ge u_0$ near $N$. Off $N$ we have $\Delta G=2\pi\nu$. At a point of $N$ the value $u_0$ of $G$ is at most the mean of $G$ over every small circle. So $G$ is subharmonic on $\C$. Since $G=m\log|z|+O(1)$ at infinity, the measure $\frac1{2\pi}\Delta G$ has the total mass $m$, and $\nu(\C\setminus N)$ is already $m$. So there is no mass on $N$, and $\frac1{2\pi}\Delta G=\nu$. The function $U_\nu-G$ is harmonic in $\C$ and bounded, hence constant.
+
+\emph{The equation.} $\nu$ is positive, not $0$, and has no atoms. Almost every point $x$ with respect to $\nu$ is $f(y)$ with a point $y\in\Gamma_X$ outside of the discrete set in (ii). Near $x$ the measure $\nu$ has a continuous density on an analytic arc, and the rest of $\nu$ has a positive distance from $x$. The function $\cC\nu=2\,\partial U_\nu/\partial z$ has opposite boundary values from the two sides of the arc, because $f^{-1}$ is conformal. By the formulas of Plemelj $C(\nu)(x)$ is half of their sum for almost every such $x$, so $C(\nu)=0$ $\nu$-almost everywhere.
+
+\emph{The boundary of $N$.} We may take $c=0$. The points of $\supp\nu$ outside of $N$ lie in $f(\Gamma_X)$, and near them $\supp\nu$ is contained in an analytic arc. Since $\nu(N)=0$, the other points of $\supp\nu$ lie on $\partial N$. Let now $x\in\partial N$.
+
+(1) \emph{We have $x\in\supp\nu$.} Otherwise $U_\nu$ is harmonic near $x$, and it has a local minimum at $x$. So it is constant near $x$. But near $x$ there are points of $f(X)$, and $u$ is not constant on an open set.
+
+(2) \emph{Near $x$ the support is not contained in an analytic arc.} Suppose that there are a disc $B$ about $x$ and an analytic arc $\Gamma$ with $\supp\nu\cap B\subset\Gamma$. We may assume that $\Gamma$ divides $B$ into two parts $B^+$ and $B^-$. By (1) $\partial N\cap B\subset\Gamma$. So each of the two parts is contained in $N$ or disjoint from $N$. They are not both contained in $N$, because $N$ is closed and $x\in\partial N$. If exactly one of them is contained in $N$, then $\Gamma\cap B\subset N$ and $\nu(B)=\nu(\Gamma\cap B)=0$, which contradicts (1). So $N\cap B\subset\Gamma$. Let $B'$ be a smaller disc about $x$ with $N\not\subset B'$. As $N$ is connected, the component of $N\cap\overline{B'}$ that contains $x$ reaches the boundary of $B'$. So $N$ contains a subarc of $\Gamma$. Let $y$ be an inner point of it. Near $y$ the support of $\nu$ lies in $\Gamma$, hence in $N$, and $\nu(N)=0$; so $y\notin\supp\nu$. But $y\in\partial N$, and this contradicts (1).
+\end{proof}
+
+By the last statement $\nu$ determines $N$: the set $\C\setminus\partial N$ is the disjoint union of the connected unbounded set $\C\setminus N$ and of the interior of $N$; so $N$ is the complement of the unbounded component of $\C\setminus\partial N$.
+
+\subsection{A folded circle: proof of Theorem \texorpdfstring{\ref{thm:hidden}}{1.3}(a)}\label{ss:circle}
+Let $\T=\{|b|=1\}$, and let $K_0\subset\T$ be a compact set of length $0$ and of positive logarithmic capacity, for example the image of the middle-third Cantor set under $t\mapsto e^{it}$. Let $I_1,I_2,\dots$ be the components of $\T\setminus K_0$, let $c_k$ be the centre and $2\theta_k$ the length of $I_k$. For $b\in I_k$ let $b^*=c_k^2/b$; this is the point of $I_k$ that is symmetric to $b$ with respect to $c_k$. Let
+\[
+X=(\DE\cup I_1\cup I_2\cup\dots)/(b\sim b^*),\qquad u=\log|b| ,
+\]
+and let $\nu_X$ be the image of $d\theta/2\pi$ on $\T\setminus K_0$. Since $K_0$ has length $0$, $\nu_X(X)=1$.
+
+\emph{Charts.} The function $z_k(b)=b+c_k^2/b$ takes the same value at $b$ and $b^*$, and it maps $X_k=(\DE\cup I_k)/\!\sim$ bijectively onto the sphere without the segment $c_k[-2,2\cos\theta_k]$. The image of $I_k$ is the segment $c_k(2\cos\theta_k,2]$. The sets $X_k$ with the charts $z_k$ cover $X$, $X_k\cap X_l=\DE$ for $k\ne l$, and $z_k$ is holomorphic on $\DE$. So $X$ is a Riemann surface. Near a point $b_0\in I_k$, $b_0\ne c_k$, one can also use $b$ itself as a coordinate in a full disc about $b_0$: for $|b|<1$ the number $b$ stands for the point $c_k^2/b$ of $\DE$. In this coordinate
+\begin{equation}\label{eq:abs}
+u=\bigl|\log|b|\bigr| .
+\end{equation}
+
+\emph{$X$ is simply connected.} A loop in $X$ lies in finitely many of the sets $X_k$. They are simply connected, and any two of them have the connected intersection $\DE$. So the claim follows from van Kampen's theorem.
+
+\emph{$X$ is conformally equivalent to a disc.} $X$ is not compact, because a sequence in $\DE$ that tends to a point of $K_0$ has no limit point in $X$. Suppose that $X$ is conformally equivalent to $\C$. Then there are Lipschitz functions $p_n:X\to[0,1]$ with compact support and with $p_n=1$ on $\{|b|\ge2\}$ whose Dirichlet integrals $D(p_n)$ tend to $0$. As functions of $b$ they are continuous on $\DE\cup I_1\cup I_2\cup\dots$ and vanish near $K_0$. Let $q_n(b)=1-p_n(b)$ for $|b|\ge1$, $b\notin K_0$, $q_n(b)=1-p_n(1/\overline b)$ for $|b|<1$, and $q_n=1$ on $K_0$. These functions belong to $W^{1,2}(\C)$ and are continuous, they are $1$ near $K_0$ and $0$ for $|b|\ge2$ and $|b|\le\frac12$, and $D(q_n)=2D(p_n)\to0$. Let $\mu$ be the equilibrium measure of $K_0$ and $p$ its potential $\int\log\frac1{|b-y|}d\mu(y)$. Since $K_0$ has positive capacity, $\mu$ has finite energy, and $\nabla p\in L^2_{\mathrm{loc}}(\C)$. Hence
+\[
+1=\int q_n\,d\mu=\frac1{2\pi}\int\nabla q_n\cdot\nabla p\,dA\le C\,D(q_n)^{1/2}\to0,
+\]
+a contradiction. By the uniformization theorem there is a conformal map $\chi$ of $X$ onto $\DE$ with $\chi(\infty)=\infty$.
+
+\emph{The solutions.} The hypotheses of Lemma~\ref{lem:hole} hold for $X$ with $m=1$, $u_0=0$ and $\Gamma_X=\bigcup_kI_k/\!\sim$: in the chart $z_k$ this set is a segment that ends at $z_k(c_k)=2c_k$. By \eqref{eq:abs} $\Delta u$ is $2\,d\theta$ on $I_k/\!\sim$, that is $2\pi\nu_X$, because every point of $I_k/\!\sim$ gets $d\theta/2\pi$ from the two points $b$ and $b^*$; at $c_k$ there is no mass, since $u$ is bounded. By \eqref{eq:abs} the derivatives $\partial u/\partial b$ from the two sides are $\frac1{2b}$ and $-\frac1{2b}$. If $x$ leaves every compact subset of $X$, then $b\to K_0$ and $u\to0$. For $N\in\cN$ let $f_N=h_N\circ\chi$. By Lemma~\ref{lem:hole} $\nu_N=(f_N)_*\nu_X$ has all properties in Theorem~\ref{thm:hidden}(a).\qed
+
+If $N,N'\in\cN$, then $h=f_{N'}\circ f_N^{-1}$ is a conformal map of $\C\setminus N$ onto $\C\setminus N'$ with $h_*\nu_N=\nu_{N'}$ and $U_{\nu_{N'}}\circ h=U_{\nu_N}+\mathrm{const}$. If $K_0$ is finite, $X$ is conformally equivalent to $\C$, and the solution is unique up to maps $z\mapsto az+b$. So it is the conformal type of $X$ that decides whether the gluing data determine the solution.
+
+\subsection{A hole near every solution: proof of Theorem \texorpdfstring{\ref{thm:hidden}}{1.3}(b)}\label{ss:everywhere}
+Let $\nu\in\cS$, $0<s<\frac14$ and $s_1=\frac s{20}$.
+
+\emph{Step 1: preparation.} By Lemma~\ref{lem:cut} there is $\nu_1\in\cF_0\cap V_{s_1}[\nu]$, and after a small translation $0$ is not on the arcs of $\nu_1$. By Lemma~\ref{lem:newarc} with $w=0$ there is $\nu_2\in\cF_0\cap V_{s_1}[\nu_1]$ one of whose arcs, $g$, lies in the disc $B(0,s_1)$. Let $m=\nu_2(\C)$ and $U=U_{\nu_2}$, and let $u_0$ be the constant value of $U$ on $g$. The density of $\nu_2$ is continuous and positive on the open arc $g$. So $\nabla U$ is orthogonal to $g$ and points away from $g$ on both sides, and every compact subarc of the open arc $g$ has a neighbourhood in which $U>u_0$ off $g$. Fix an inner point $x_0$ of $g$.
+
+\emph{Step 2: a surface with a hole.} Let $\sigma\subset g$ be a closed subarc that contains $x_0$ as an inner point, and let $L=\pi\nu_2(\sigma)$. For $y\in\sigma$ let $\theta(y)$ be $\pi$ times the measure of the part of $\sigma$ before $y$. On both sides of $\sigma$ the function $U+iV$ is a coordinate up to the inner points of $\sigma$, and there $U+iV=u_0\mp i\theta+\mathrm{const}$. Let $K^*\subset[0,L]$ be a compact set of length $0$ that contains $0$ and $L$ and whose intersection with some compact subinterval of $(0,L)$ has positive capacity, and let $I_k$ be the components of $[0,L]\setminus K^*$. The surface $X$ arises from $\Sph\setminus\sigma$ if we add, on each of the two sides of $\sigma$, the intervals $\{\theta\in I_k\}$, each folded at its centre by the reflection $\theta\mapsto2c_k-\theta$ as in Section~\ref{ss:circle}.
+
+Let $\kappa$ be a conformal map of $\DE$ onto $\Sph\setminus\sigma$ with $\kappa(\infty)=\infty$. It extends continuously to $\T$. The intervals on the two sides of $\sigma$ correspond to disjoint open arcs of $\T$, and the foldings to real-analytic involutions of these arcs. The complement $K_1$ of these arcs in $\T$ is compact. It has length $0$ and positive capacity, because the inverse of $\kappa$ on one side of $\sigma$ is bi-Lipschitz on compact subsets of the open arc, and such maps preserve length $0$ and positive capacity. So the proofs in Section~\ref{ss:circle} show that $X$ is simply connected and conformally equivalent to a disc, with $K_1$ in place of $K_0$. (The disc $\DE$ with one arc folded by an analytic involution is simply connected, as $X_k$ there.)
+
+Let $u=U$ on $\C\setminus\sigma$ and $u=u_0$ on the folded intervals. Let $\nu_X$ be $\nu_2$ on $\C\setminus\sigma$ plus the image of $d\theta/2\pi$ on both sides of $\sigma$. As $K^*$ has length $0$, $\nu_X(X)=\nu_2(\C\setminus\sigma)+\frac{2L}{2\pi}=m$. The hypotheses of Lemma~\ref{lem:hole} hold: $\Gamma_X$ consists of the arcs of $\nu_2$ without $\sigma$ and of the folded intervals; on the arcs of $\nu_2$ the boundary values of $\cC\nu_2$ from the two sides are opposite by (A1), and on the folded intervals this is seen as in \eqref{eq:abs}. A point that leaves every compact subset of $X$ tends in $\C$ to $\sigma$; so $u\to u_0$, and $u\ge u_0$ near $\sigma$ by Step~1.
+
+Let $\chi:X\to\DE$ be the conformal map with $\chi(\infty)=\infty$ for which the coordinate $z$ of $\C\setminus\sigma$ is $z=t\chi+c+O(1/\chi)$ at infinity with $t>0$. For a full continuum $N$ with capacity $t$ and conformal centre $c$ let $f_N=h_N\circ\chi:X\to\Sph\setminus N$. Then $f_N(z)=z+O(1/z)$ at infinity. Let $\nu_N=(f_N)_*\nu_X$.
+
+\emph{Step 3: closeness.} Let $\sigma$ shrink to $x_0$. If $\sigma\subset\overline{B(x_0,r)}$, then $f_N$ is defined and injective outside of this disc, and there it maps $\nu_2$ to $\nu_N$. So by Lemma~\ref{lem:local} we can fix $\sigma$ such that for \emph{all} $N$ with the capacity $t=t(\sigma)$ and the centre $c=c(\sigma)$ we have $\nu_N\in V_{s_1}[\nu_2]$ and $|f_N(z)-z|<s_1$ for $|z-x_0|\ge s_1$. Then $N\subset B(x_0,2s_1)$. The centre $c$ is the mean value of $h_N$ on every circle $|b|=R>1$. With $R\to1$ we see that $c$ lies in the convex hull of $N$; so $|c|<|x_0|+2s_1<3s_1$.
+
+\emph{Step 4: the family.} For a full continuum $N$ with capacity $t$ and conformal centre $0$ let $\nu^N$ be the image of $\nu_{N+c}$ under the translation $z\mapsto z-c$, which is a motion of size $3s_1$. By \eqref{eq:uniform} $\nu^N\in V_s[\nu]$. By Lemma~\ref{lem:hole} $\nu^N$ is a solution with compact support, $\nu^N(N)=0$, and $\nu^N$ determines $N$. For two such continua $h(z)=f_{N'+c}\bigl(f_{N+c}^{-1}(z+c)\bigr)-c$ is the conformal map of $\C\setminus N$ onto $\C\setminus N'$ in the theorem.\qed
+
+\section{Comb, gluing and embedding: proof of Theorem \texorpdfstring{\ref{thm:embedding}}{1.5}}\label{s:embedding}
+Let $X$ be the surface of a locally finite folding with \eqref{eq:K}, $W=u+iv$, and $f:X\to\Sph$ an injective holomorphic map with $f(\infty)=\infty$. Let $G=f(X)\setminus\{\infty\}$ and $N=\C\setminus G$, a compact set. We call $v\in J$ \emph{generic} if the line $v$ ends at an inner point $x(v)$ of a folded arc that is no vertex. Almost every $v$ is generic: the other ones are the angles of vertices and of vertical boundary segments, which are countably many, and numbers in $\widehat V(\mathcal L\setminus\mathcal L_0)$. For a generic $v$ the function $H$ is constant near $v$, and $v^*=\theta-v$ near $v$. Let $\nu_X$ be the image of $dv/2\pi$ under $v\mapsto x(v)$, and $\nu=f_*\nu_X=\nu_{X,f}$. The set $\{u>\sup H\}\cup\{\infty\}$ is a neighbourhood of $\infty$; so $\nu$ has compact support. It has a positive analytic density on the images of the folded arcs, so it has no atoms.
+
+\subsection{Proof of \textup{(a)}}\label{ss:emba}
+In a coordinate $z$ at $\infty$ with a simple pole $u=m\log|z|+\kappa+o(1)$; we use the coordinate $z\circ f^{-1}$, that is, $z\in\C$ itself. Fix $c_0\in\R$ and let $u_0=\max(u,c_0)$. Let $w=\nabla(u_0\circ f^{-1})$ on $G$ and $w=0$ on $N$. The images of the lines have full measure in $G$, and $W$ is a conformal coordinate; so for every $c$
+\begin{equation}\label{eq:energy}
+\int_{G\cap\{u\circ f^{-1}<c\}}|w|^2dA=\int_J(c-\max(H(v),c_0))^+dv\le2\pi m(c-c_0)^+ .
+\end{equation}
+A bounded part of $G$ lies in $\{u\circ f^{-1}<c\}$ for some $c$. So $w\in L^2_{\mathrm{loc}}(\C)$. Let $\varphi$ be a test function on $\C$ and $\varphi^*=\varphi\circ f$. Then $|du_0|\,|d\varphi^*|$ is integrable on $X$.
+
+\emph{$w$ is a gradient.} By the coarea formula
+\[
+\int_Xdu_0\wedge d\varphi^*=\int_{c_0}^\infty\Bigl(\int_{\{u=c\}}d\varphi^*\Bigr)dc .
+\]
+For all $c$ but countably many the level set $\{u=c\}$ contains no vertex, no critical point and no point of a folded arc. Then it is a closed one-dimensional submanifold of $X\setminus\{\infty\}$, and by \eqref{eq:K} for almost every $c$ it is a union of at most countably many closed curves. The integral of $d\varphi^*$ over a closed curve is $0$, and for almost every $c$ the sum over the curves converges absolutely. So the integral is $0$. This says that $w$ has the distributional curl $0$ on $\C$. Hence $w=\nabla U_0$ with $U_0\in W^{1,2}_{\mathrm{loc}}(\C)$, and we may take $U_0=u_0\circ f^{-1}$ on the connected set $G$.
+
+\emph{The divergence of $w$.} In the coordinates $(u,v)$
+\[
+\int_\C w\cdot\nabla\varphi\,dA=\int_J\int_{\max(H(v),c_0)}^\infty\partial_u\varphi^*\,du\,dv=-\int_J\varphi(z_0(v))\,dv ,
+\]
+where $z_0(v)$ is the image of the point of the line $v$ on the level $\max(H(v),c_0)$, or $f(x(v))$ if $H(v)\ge c_0$. So $\Delta U_0=2\pi\nu_0$ with $\nu_0=(z_0)_*(dv/2\pi)$. The function $U_0-U_{\nu_0}$ is harmonic in $\C$, and at infinity $U_0=m\log|z|+\kappa+o(1)$. So $U_0=U_{\nu_0}+\kappa$ almost everywhere.
+
+\emph{The limit.} Let $c_0\to-\infty$. For almost every $v$ we have $z_0(v)=f(x(v))$ as soon as $c_0\le H(v)$. So $\nu_0\to\nu$ in total variation, all supports lie in a fixed compact set, and $U_{\nu_0}\to U_\nu$ in $L^1_{\mathrm{loc}}(\C)$. On $G$ we have $U_0=\max(u\circ f^{-1},c_0)\to u\circ f^{-1}$. So
+\begin{equation}\label{eq:potential}
+U_\nu=u\circ f^{-1}-\kappa\qquad\text{on }G,
+\end{equation}
+first almost everywhere and then everywhere, because $U_\nu$ and $u\circ f^{-1}$ are limits of their means over small discs.
+
+\emph{The equation.} Let $v$ be generic and $x=f(x(v))$. A neighbourhood of $x(v)$ in $X$ consists of two half-discs that are glued by a reflection. So near $x$ the function $U_\nu$ is $|\Re W_1|+\mathrm{const}$ with a local conformal coordinate $W_1$, and $\nu$ has an analytic density on the arc $\Re W_1=0$ and no other charge. So $\cC\nu=2\,\partial U_\nu/\partial z$ has opposite boundary values at $x$, and $C(\nu)(x)=0$. Hence $\nu$ is a solution. This proves (a).
+
+\subsection{Proof of \textup{(b)}}\label{ss:embb}
+Let $f$ and $f'$ be normalized, $\nu=\nu_{X,f}$, $\nu'=\nu_{X,f'}$, and suppose that $\nu'=A_*\nu$ with $A(z)=az+b$. Since $f$ and $f'$ have the same normalization, \eqref{eq:potential} holds for both with the same constant $\kappa$. So the distribution of $U_\nu$ under $\nu$ and that of $U_{\nu'}$ under $\nu'$ are both the distribution of $u-\kappa$ under $\nu_X$. But $U_{\nu'}\circ A=U_\nu+m\log|a|$. Hence $|a|=1$. Near $\infty$ the map $\varsigma=(f')^{-1}\circ A\circ f$ is defined, and by \eqref{eq:potential} $u\circ\varsigma=u$. So $\varsigma$ is a rotation in the coordinate $e^{-W/m}$, that is, $\varsigma(u,v)=(u,v+v_0)$ with some $v_0\in J$. By the identity theorem
+\begin{equation}\label{eq:rotation}
+A\bigl(f(u,v)\bigr)=f'(u,v+v_0)\qquad\text{for }u>\max(H(v),H(v+v_0)).
+\end{equation}
+
+Let $v$ and $v+v_0$ be generic. Suppose that $H(v)>H(v+v_0)$. For $u\to H(v)$ \eqref{eq:rotation} gives $A(f(x(v)))=f'(H(v),v+v_0)$. This is a point of the open set $f'(O)$, which carries no part of $\nu'$. But $f(x(v))\in\supp\nu$, so $A(f(x(v)))\in\supp\nu'$, a contradiction. The case $H(v)<H(v+v_0)$ is symmetric. So for almost every $v$ we have $H(v+v_0)=H(v)$ and $A(f(x(v)))=f'(x(v+v_0))$. Since $x(v^*)=x(v)$, we get $f'(x(v^*+v_0))=f'(x(v+v_0))$, and since $f'$ is injective, $v^*+v_0=(v+v_0)^*$ for almost every $v$.
+
+Let $\Sigma$ be the set of all $v_0\in J$ with $H(v+v_0)=H(v)$ and $(v+v_0)^*=v^*+v_0$ for almost every $v$. This is a closed subgroup of $J$. If it were infinite, it would be $J$, and $v^*-v$ would be constant almost everywhere. But $v^*-v=\theta-2v$ near a generic $v$. So $\Sigma$ is finite. The number $v_0$ determines $f'$: by \eqref{eq:rotation} $f'(u,v)=A(f(u,v-v_0))$ near $\infty$, and $A$ is determined by the normalization of $f'$. So for a given $f$ there are at most as many maps $f'$ as elements of $\Sigma$. If $\Sigma=\{0\}$, then $f'=A\circ f$, and the normalization gives $f'=f$.\qed
+
+\begin{remark}\label{rem:slits}
+The words ``for almost every $v$'' in (b) are needed. Let $X$ be the surface in Section~\ref{ss:circle} with a set $K_0=-K_0$. Change only one value of $H=0$: let $H(c_1)=1$, and glue the two sides of the slit $\{v=c_1,0<u\le1\}$ to each other by $u\mapsto u$. This is a locally finite folding, and $X$, $u$ and almost all lines are the same as before. The new folding has no symmetry $v\mapsto v+v_0$ for every $v$, but $b\mapsto-b$ is still an automorphism of $X$. If $f$ is a normalized map onto the complement of a continuum $N\ne-N$, then $f'(b)=-f(-b)$ is a second normalized map, and $\nu_{X,f'}$ is the image of $\nu_{X,f}$ under $z\mapsto-z$.
+\end{remark}
+
+\subsection{Proof of \textup{(c)}}\label{ss:embc}
+If $N=\C\setminus f(X)$ is removable for injective holomorphic functions and $f':X\to\Sph$ is injective and holomorphic with $f'(\infty)=\infty$, then $f'\circ f^{-1}$ is a M\"obius map that fixes $\infty$, so $f'=A\circ f$ with $A(z)=az+b$, and $\nu_{X,f'}=A_*\nu_{X,f}$.
+
+Suppose that $N$ is not removable. We may assume that $f$ is normalized. By classical results on extremal conformal maps (Gr\"otzsch; see \cite{AB} and \cite[Chapter~III]{AS}) there are for every $\theta\in[0,\pi)$ an injective holomorphic function $p_\theta(z)=z+\frac{\alpha_\theta}z+\dots$ on $f(X)$, which maps it onto the complement of slits in one direction, and numbers $A_0$, $B_0$ with $\alpha_\theta=A_0+B_0e^{2i\theta}$; moreover $B_0=0$ only if every injective holomorphic function on $f(X)$ is a M\"obius map. So here $B_0\ne0$, and the maps $p_\theta\circ f$ are infinitely many different normalized maps. By (b) only finitely many of them give images of $\nu_{X,f}$ under maps $z\mapsto az+b$. So not all solutions $\nu_{X,f'}$ are images of $\nu_{X,f}$.\qed
+
+\section{Natural data}\label{s:natural}
+
+\subsection{Proof of Proposition \texorpdfstring{\ref{prop:natural}}{1.7}}\label{ss:proofprop}
+\begin{lemma}\label{lem:regular}
+Let $\nu$ be a solution with compact support, and let $N$ be a full continuum with $\nu(N)=0$ and $\partial N\subset\supp\nu$. Then no regular point of $\supp\nu$ lies on $N$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in N$ be a regular point of $\supp\nu$. There are a disc $B$ about $x$ and an analytic arc $\Gamma$ that divides $B$ into two parts, with $\supp\nu\cap B\subset\Gamma$. If $N$ had inner points in $B$, one of the two parts would meet the interior of $N$. It does not meet $\partial N$, so it would be contained in $N$, and then $\Gamma\cap B\subset N$, because $N$ is closed. So $\nu(B)=\nu(\Gamma\cap B)=0$, which is impossible for $x\in\supp\nu$. Hence $N\cap B=\partial N\cap B\subset\Gamma$. Since $N$ is connected and has more than one point, it contains a subarc of $\Gamma\cap B$. Let $y$ be an inner point of this subarc. Then $y\in\partial N\subset\supp\nu$. But near $y$ the support of $\nu$ lies in $\Gamma$, hence in $N$, and $\nu(N)=0$, a contradiction.
+\end{proof}
+
+Let now $\nu\sim\nu'$ with $N$, $N'$ and $h$ as in Definition~\ref{def:natural}. If one of the two sets is a point, then $h$ or $h^{-1}$ extends to an injective entire function. So $h(z)=az+b$, both sets are points, and the proposition is clear. Let both sets be full continua. The map $h$ is conformal. It maps $\supp\nu\setminus N$ onto $\supp\nu'\setminus N'$, and regular points to regular points; by Lemma~\ref{lem:regular} all regular points of the two supports are among them. Let $\Omega$ be the unbounded component of $\C\setminus\supp\nu$. It does not meet $\partial N$. So it does not meet $N$, because otherwise it would be contained in $N$. Hence $h(\Omega)$ is a connected unbounded set without points of $\supp\nu'$. With the same argument for $h^{-1}$ we see that $h$ maps $\Omega$ onto the unbounded component of $\C\setminus\supp\nu'$. Since $U_{\nu'}\circ h=U_\nu+\mathrm{const}$, lines of steepest descent from infinity are mapped to such lines, their angles change by one rotation, because $h(z)=az+O(1)$, and all levels change by one constant. A line that ends at a regular point $x$ is mapped to a line that ends at the regular point $h(x)$. So the data in the proposition are the same for $\nu$ and $\nu'$. If $\nu$ is carried by finitely many disjoint analytic arcs, all points of its support are regular. For a solution $\nu_{X,f}$ as in Theorem~\ref{thm:embedding} almost every line ends at a point $f(x(v))$ on the image of a folded arc, and these points are regular, because the folded arcs are locally finite in $X$.\qed
+
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:natural}}{1.8}}\label{ss:proofnatural}
+(a) Let $\mathcal O$ be a non-empty open subset of $\cS$, let $\nu\in\mathcal O$ and $V_s[\nu]\subset\mathcal O$. Let $t$ and $\nu^N$ be as in Theorem~\ref{thm:hidden}(b). The disc $N=\{|z|\le t\}$ and the segment $N'=[-2t,2t]$ have the capacity $t$ and the conformal centre $0$; the conformal maps are $tb$ and $t(b+\frac1b)$. The solutions $\nu^N$ and $\nu^{N'}$ lie in $\mathcal O$. By Lemma~\ref{lem:hole} and Theorem~\ref{thm:hidden}(b) all conditions in Definition~\ref{def:natural} hold for them. So $\nu^N\sim\nu^{N'}$, and $D(\nu^N)=D(\nu^{N'})$ for every natural map $D$. Suppose that $\nu^{N'}$ is the image of $\nu^N$ under $A(z)=az+b$. Then $A$ maps the points of $\supp\nu^N$ that are not regular onto the points of $\supp\nu^{N'}$ that are not regular. By Lemma~\ref{lem:hole} this means $A(\partial N)=\partial N'$. But $\partial N$ is a circle and $\partial N'$ is a segment, a contradiction.
+
+(b) By Theorem~\ref{thm:typical}(a) there is a dense $G_\delta$ subset of $\cS$ on which $\C\setminus\supp\nu$ is empty.\qed
+
+\begin{remark}\label{rem:both}
+In the proof of (a) one can take for $N'$ the closed inside of an ellipse with the capacity $t$ that is not a circle. Then $h$ and a conformal map of the inside of $N$ onto the inside of $N'$ show that also the sets $\C\setminus\supp\nu^N$ and $\C\setminus\supp\nu^{N'}$ are conformally equivalent, with their potentials up to a constant. So (a) remains true for maps $D$ that use natural data and the data in (b) together.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{MPV}
+\bibitem[AB]{AB} L.~Ahlfors and A.~Beurling, \emph{Conformal invariants and function-theoretic null-sets}, Acta Math. \textbf{83} (1950), 101--129.
+\bibitem[AS]{AS} L.~V.~Ahlfors and L.~Sario, \emph{Riemann Surfaces}, Princeton Mathematical Series \textbf{26}, Princeton University Press, Princeton, N.J., 1960.
+\bibitem[Arc]{Arc} Curated by Paata Ivanisvili, \emph{Positive measures on finite unions of arcs with vanishing Cauchy transform}, companion preprint, version~2, 2026.
+\bibitem[Bis]{Bis} C.~J.~Bishop, \emph{Conformal welding and Koebe's theorem}, Ann. of Math. (2) \textbf{166} (2007), no.~3, 613--656.
+\bibitem[Bis2]{Bis14} C.~J.~Bishop, \emph{True trees are dense}, Invent. Math. \textbf{197} (2014), no.~2, 433--452.
+\bibitem[Ham]{Ham} D.~H.~Hamilton, \emph{Generalized conformal welding}, Ann. Acad. Sci. Fenn. Ser. A~I Math. \textbf{16} (1991), 333--343.
+\bibitem[ILRS]{ILRS} O.~Ivrii, P.~Lin, S.~Rohde and E.~Sygal, \emph{Shapes of infinite conformally balanced trees}, preprint, arXiv:2310.20627, 2023.
+\bibitem[JN]{JN} B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators~I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+\bibitem[L]{L} Curated by Paata Ivanisvili, \emph{A geometric criterion for positive measures with vanishing Cauchy transform}, companion preprint, version~2, 2026.
+\bibitem[Leu]{Leu} H.-M.~Leung, \emph{Conformal laminations on the circle}, Ph.D. thesis, California Institute of Technology, 1996.
+\bibitem[LR]{LR} P.~Lin and S.~Rohde, \emph{Conformal welding of dendrites}, preprint, preliminary version of December~7, 2018.
+\bibitem[MPV]{MPV} M.~Melnikov, A.~Poltoratski and A.~Volberg, \emph{Uniqueness theorems for Cauchy integrals}, Publ. Mat. \textbf{52} (2008), no.~2, 289--314; arXiv:0704.0621.
+\bibitem[N054]{N054} Curated by Paata Ivanisvili, \emph{Measures in $\C$ whose principal-value Cauchy transform vanishes a.e.\ on the measure}, problem sheet N054 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+\end{thebibliography}
+
+\end{document}

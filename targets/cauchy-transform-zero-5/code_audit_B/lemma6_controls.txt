@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+negative control 1 (parts of an interval in the wrong order):
+random combs that are no combs: 0 | runs of Steps 1-3: 480 | largest finite comb: 56 intervals | violations of (C1)-(C5): 250 [(0, Fraction(1, 3), 8, ['C3']), (0, Fraction(1, 3), 20, ['C3']), (0, Fraction(1, 10), 20, ['C3']), (1, Fraction(1, 3), 3, ['C3']), (1, Fraction(1, 3), 8, ['C3'])]
+negative control 2 (condition (ii) dropped):
+random combs that are no combs: 0 | runs of Steps 1-3: 480 | largest finite comb: 56 intervals | violations of (C1)-(C5): 0 []
+Step 4, share of S where |H_n-H|>d (d=1/10): [(20, 0.051), (80, 0.023), (200, 0.012)]

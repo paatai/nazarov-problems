@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+segment   m=1 p(e)-cos v: 1.7e-17; ends paired: 1.000; tau^2=id: 1.000; median slope of tau -1.00, slope -1 for 0.998; crossings 0/19873; max violation of (C4) 0.000 (68440 triples), (C5) 0.000 (19941); merging levels [0.  0.1]
+hyperbola m=2 p(e)-cos v: 5.0e-16; ends paired: 1.000; tau^2=id: 0.999; median slope of tau -1.00, slope -1 for 0.993; crossings 0/19833; max violation of (C4) 0.013 (42520 triples), (C5) 0.000 (20098); merging levels [0.  0.1 0.9]
+tripod    m=3 p(e)-cos v: 4.9e-16; ends paired: 1.000; tau^2=id: 0.998; median slope of tau -1.00, slope -1 for 0.995; crossings 0/19864; max violation of (C4) 0.015 (53860 triples), (C5) 0.000 (20060); merging levels [0.  0.1]
+cross     m=4 p(e)-cos v: 5.8e-16; ends paired: 1.000; tau^2=id: 0.999; median slope of tau -1.00, slope -1 for 0.993; crossings 0/19865; max violation of (C4) 0.000 (43660 triples), (C5) 0.000 (19895); merging levels [0.  0.1 0.2]
+cubic     m=3 p(e)-cos v: 1.0e-15; ends paired: 1.000; tau^2=id: 0.996; median slope of tau -1.00, slope -1 for 0.987; crossings 0/19844; max violation of (C4) 0.008 (36540 triples), (C5) 0.000 (20340); merging levels [0.  0.1 0.4 0.7]
+quartic   m=4 p(e)-cos v: 1.0e-15; ends paired: 1.000; tau^2=id: 0.998; median slope of tau -1.00, slope -1 for 0.985; crossings 0/19864; max violation of (C4) 0.018 (26104 triples), (C5) 0.000 (20003); merging levels [0.  0.1 0.2 0.3 0.5 0.7]

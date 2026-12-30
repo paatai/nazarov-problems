@@ -14,6 +14,7 @@
 \hypersetup{pdfauthor={Curated by Paata Ivanisvili}}
 \usepackage{xcolor}
 \usepackage{array}
+\usepackage{tikz}
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
@@ -36,7 +37,7 @@
 \textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J.\ Anal.\ Math.\ \textbf{135} (2018), no.~2, 599--638, DOI~10.1007/s11854-018-0047-6; arXiv:1409.8556; Introduction, closing remarks of \S1.2, p.~4 \cite{JN18}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 % HEADER: version 3; label "partial" by two votes of 30 December 2026 (2:1 and 3:0); a new vote follows
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: an open-ended question. The rest of this page says what a full answer would be, what is proved, and what is left.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: an open-ended question. The label is decided by a vote of three readers when the general version, for all finite positive measures, is checked.
 
 {\small
 \smallskip\hrule\smallskip
@@ -48,22 +49,22 @@
 \smallskip\noindent\textbf{What is proved} (positive measures without atoms; ``same'' means up to maps $z\mapsto az+b$):
 
 \smallskip\noindent
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.125\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.175\textwidth}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.325\textwidth}@{}}
 \hline
 class&list&(1)~all?&(2)~realized?&(3)~decide?\\\hline
-on a line&comb-like domains: a number and a function, (C)(b)&all&those with~(T)&same measure only for the same item; a set carries one if and only if its length is $>0$\\
-with a density $>0$ almost everywhere on finitely many arcs&finite plane trees with lengths, (J)(d)&all&every tree&same measure only for the same tree; for given arcs a finite linear system and a condition on signs decide, (J)(b)\\
+\textbf{compact support, nothing else}&\textbf{combs $(H,\tau,J)$ with an embedding, Theorem~1}&\textbf{all}&\textbf{those with~(T$^*$)}&the pair determines the measure; the comb alone does if the support lies on a compact connected set of finite length, in general not\\
+on a line&comb-like domains, (C)(b)&all&those with~(T)&same measure only for the same item; a set carries one if and only if its length is $>0$\\
+density $>0$ almost everywhere on finitely many arcs&finite plane trees with lengths, (J)(d)&all&every tree&same measure only for the same tree; for given arcs a linear system and signs decide, (J)(b)\\
 on finitely many disjoint analytic arcs&plane trees with functions, (L)(e)&all&those with~(T)&same measure only for the same tree; for given arcs one case is not decided, (L)(d)\\
-on a real-algebraic curve, compact support&polynomials and measures on a line, (E)(d)&all&every pair&a set carries one if and only if it contains a full preimage\\
-with compact support&combs with infinitely many foldings&\multicolumn{3}{>{\raggedright\arraybackslash}p{0.49\textwidth}}{no list; a dense list, (M)(a), and a reason why a comb alone cannot determine the measure, (M)(c)}\\
+compact support on a real-algebraic curve&polynomials and measures on a line, (E)(d)&all&every pair&a set carries one if and only if it contains a full preimage\\
 \hline
 \end{tabular}
 
 \smallskip\noindent\emph{Without a list:} a given measure can be tested, (G) for positive and (I) for complex measures, atoms included; for densities the tests are close to the equation, and at atoms they are the equation in another form. All positive solutions without atoms are limits, after small motions of the plane, of those with finite plane trees, (B).
 
 \smallskip\noindent\textbf{What is left.}
-(i)~Solutions that need infinitely many arcs, and in the sense of Baire these are the typical ones, (M)(b): does each of them have a comb, and which combs with infinitely many foldings occur?
-(ii)~Supports that are not compact, beyond lines and finitely many arcs.
+(i)~The embedding: it exists for every comb, but it is not given by free data, and how many there are for one comb is known only in part, (M)(c), (e).
+(ii)~Supports that are not compact: only the test and the limits.
 (iii)~Atoms: the masses are known, (H), (I)(c), the positions are not.
 (iv)~Given sets: no Borel condition decides whether a compact set carries a positive solution, (E)(a); for given analytic arcs one case is not decided.
 (v)~Complex measures without atoms: they are the limits of explicit algebraic ones, and it is known which sets carry them, (A), (4), but there is no list except on lines, on Lipschitz graphs and for finitely many filled arcs.
@@ -108,9 +109,119 @@ These results do not describe the solutions with infinitely many atoms, and for 
 \section{Our progress}\label{sec:progress}
 verified (passed hostile audit and blind reconstruction); partial result. \emph{Where to find what.}
 Lists of solutions: (C) on a line; (D) complex measures on a Lipschitz graph; (E)(c), (d) on real-algebraic curves; (J), (L) on finitely many arcs;
+Theorem~1 all positive solutions without atoms and with compact support.
 What a list cannot do: (E)(a), (M). Tests for a given measure: (G) for positive and (I) for complex measures, (3). Limits: (A), (B), (J)(e). Atoms: (F), (H), (I)(b)--(d). Earlier results, also verified, are in (1)--(5): the structure of all solutions, and the sets that carry complex ones.
 
 \smallskip\noindent\emph{Notation.} All measures are finite Borel measures on $\C$. Let $C(\nu)$ be the principal value, $C_*\nu=\sup_{\varepsilon>0}|C_\varepsilon(\nu)|$, and $\mathcal C\nu(z)=\int\frac{d\nu(\xi)}{z-\xi}$, which exists for almost every $z$ with respect to area. A \emph{solution} is a complex measure $\nu$ with $C(\nu)=0$ $|\nu|$-a.e. We write $\|\nu\|=|\nu|(\C)$ for the total variation and $dw$ for the complex line element on a curve. A complex measure $\nu$ has \emph{zero linear density} at $z$ if $|\nu|(B(z,r))/r\to0$ as $r\to0$. A \emph{$C^1$ arc} is the image of a compact interval under an injective $C^1$ map whose derivative does not vanish.
+
+
+\bigskip
+\noindent\textbf{Theorem~1. The positive solutions with compact support and without atoms are the folded combs} (added on 30~December 2026).
+
+\smallskip\noindent\emph{The picture.} Let $\nu\ne0$ be a positive measure without atoms and with compact support, $m=\nu(\C)$, and let $U$ be its logarithmic potential. Lines of steepest descent of $U$ come down from infinity. They are numbered by the points $v$ of the circle $\mathbb S=\R/2\pi m\Z$: at a high level $u$ the line $v$ is close to the point $e^{(u+iv)/m}$. Almost every line ends at a point $e(v)$ of the support, at a level $H(v)$. Now let $\nu$ be a solution. Near almost every point of the support $\nu$ looks like a constant density on a line, and the lines of steepest descent arrive from both sides. So they come in pairs $v,\tau(v)$ with the same end. Finally let $J(v,w)$ be the level at which the ends of two lines are connected, that is, the infimum of all $t$ for which $e(v)$ and $e(w)$ lie in one component of $\{U<t\}$. The triple $(H,\tau,J)$ is the comb of $\nu$. The theorem says that every solution has a comb, which triples are combs of solutions, and how far the comb determines the solution.
+
+\smallskip\noindent\emph{Combs.} ``Almost every'' refers to length on $\mathbb S$, $\mathbb S\times\mathbb S$ and so on. For four different points $\{v_1,v_2\}$ \emph{separates} $w_1$ and $w_2$ if exactly one of $w_1,w_2$ lies on the arc from $v_1$ to $v_2$. A \emph{comb} of mass $m$ is a triple of measurable maps $H:\mathbb S\to\R$, $\tau:\mathbb S\to\mathbb S$, $J:\mathbb S\times\mathbb S\to\R$ such that for almost all arguments
+\begin{itemize}
+\item[(C1)] $\tau$ preserves length, $\tau(\tau(v))=v\ne\tau(v)$, $H(\tau(v))=H(v)$, and $J$ is bounded from above;
+\item[(C2)] $J(v,w)=J(w,v)\ge H(v)$, $J(\tau(v),w)=J(v,w)$ and $J(v,x)\le\max(J(v,w),J(w,x))$;
+\item[(C3)] $\{v,\tau(v)\}$ does not separate $w$ and $\tau(w)$;
+\item[(C4)] if $\{v,\tau(v)\}$ separates $w_1$ and $w_2$, then $J(v,w_1)\le J(w_1,w_2)$;
+\item[(C5)] if $\{v_1,v_2\}$ separates $w_1$ and $w_2$, then $J(v_1,w_1)\le\max(J(v_1,v_2),J(w_1,w_2))$.
+\end{itemize}
+(C2) says that ``connected below the level $t$'' is an equivalence relation. (C3)--(C5) say that connected sets in the plane do not cross without meeting. Combs that agree almost everywhere are the same. Two combs are \emph{equivalent} if they differ by a rotation of $\mathbb S$ and by one constant that is added to $H$ and $J$. The condition is
+\[\bigl|\{w:|w-v|<r,\ J(v,w)>H(v)+\varepsilon r\}\bigr|=o(r)\ \ (r\to0)\quad\text{for almost every }v\text{ and every }\varepsilon>0 ,\tag{T$^*$}\]
+in words: almost all lines close to $v$ end at points that are connected with $e(v)$ below a level that is hardly higher than $H(v)$.
+
+\smallskip\noindent\emph{Embeddings.} Let $\Omega=\{(u,v):v\in\mathbb S,\ u>H(v)\}$. An \emph{embedding} of a comb is a measurable map $Z:\Omega\to\C$, locally absolutely continuous in $u$ for almost every $v$, such that
+\begin{itemize}
+\item[(E1)] for almost every $u$ and almost all $v_1,v_2$ with $J(v_1,v_2)<u$ the difference $Z(u,v_2)-Z(u,v_1)$ is $i$ times the integral of $\partial_uZ(u,v)\,dv$ over the part of the arc from $v_1$ to $v_2$ on which $J(v_1,v)<u$;
+\item[(E2)] the image of $|\partial_uZ|^2du\,dv$ under $Z$ is at most the area measure;
+\item[(E3)] $Z(u,v)e^{-(u+iv)/m}\to1$ uniformly as $u\to\infty$, and the ends $e(v)=\lim_{u\to H(v)}Z(u,v)$ satisfy $e(\tau(v))=e(v)$.
+\end{itemize}
+So $Z$ is, in a weak sense, a conformal and injective map of the surface that is glued from the comb.
+
+\smallskip\noindent\emph{Statement.} A measure $\nu$ as in the picture \emph{has the comb} $(H,\tau,J)$ \emph{with the embedding} $Z$ if for almost all arguments: $u\mapsto Z(u,v)$ is a line of steepest descent of $U$ from infinity, that is, $U(Z(u,v))=u$ and $\partial_uZ=1/\mathcal C\nu(Z)$; it ends at $e(v)$ with $U(e(v))=H(v)$; $e(\tau(v))=e(v)$; $J(v,w)$ is the level at which $e(v)$ and $e(w)$ are connected; $\nu$ is the image of $dv/2\pi$ under $e$; and $|\mathcal C\nu|^2dA$ is the image of $du\,dv$ under $Z$. (A line may pass through the support.)
+\begin{itemize}
+\item[(a)] \emph{All.} Every positive solution $\nu\ne0$ without atoms and with compact support has exactly one comb and exactly one embedding, up to sets of measure $0$, and the comb satisfies \textup{(T$^*$)}.
+\item[(b)] \emph{Realized.} Every comb with \textup{(T$^*$)} has an embedding. For every embedding of it the image of $dv/2\pi$ under $e$ is a positive solution without atoms and with compact support, and it has this comb with this embedding.
+\item[(c)] \emph{The same measure.} So the solutions in (a) correspond one-to-one to the pairs of a comb with \textup{(T$^*$)} and an embedding of it. Maps $z\mapsto az+b$ correspond to equivalent combs and to $Z\mapsto aZ+b$. If $\operatorname{supp}\nu$ lies on a compact connected set of finite length, then every solution with an equivalent comb is the image of $\nu$ under a map $z\mapsto az+b$. In general this is false, (M)(c).
+\end{itemize}
+
+\smallskip\noindent\emph{Examples} (Figure~\ref{fig:combs}).
+\begin{itemize}
+\item \emph{Segment.} $H=J=0$ and $\tau(v)=-v$. For $m=1$ the embedding is $Z=e^{w}+e^{-w}$, $w=u+iv$, and $\nu$ is the arcsine measure of $[-2,2]$.
+\item \emph{Two arcs.} $\mathbb S$ is cut into two arcs $I_1,I_2$; each of them is closed to a circle, and $\tau$ is a reflection of this circle. $H=J=h_j$ on $I_j$ and $I_j\times I_j$, and $J=s$ between $I_1$ and $I_2$, with $s>h_1,h_2$. The solution fills two analytic arcs with the masses $|I_j|/2\pi$, and $s$ is the level of the critical point of $U$ between them. If $\tau(v)=-v$ on $\mathbb S$, these are two intervals of a line.
+\item \emph{Tripod.} $\mathbb S$ is cut into three arcs, $\tau$ reflects each of them at its centre, and $H=J=0$. The solution fills three arcs that meet at a point under equal angles. The three lengths are arbitrary.
+\item \emph{Circle.} The arc length on a circle is no solution. All its lines come from outside, every point is the end of one line only, and there is no $\tau$.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line cap=round]
+\tikzset{ax/.style={thick},ray/.style={gray,thin,->},pr/.style={thin,dashed}}
+\begin{scope}
+ \node at (0,2.05) {\footnotesize segment};
+ \draw[ax] (-1.35,0)--(1.35,0);
+ \foreach \x in {-1.15,-0.8,-0.45,-0.1,0.1,0.45,0.8,1.15} \draw[ray] (\x,1.6)--(\x,0.04);
+ \foreach \x in {0.45,0.8,1.15} \draw[pr] (-\x,-0.05) to[bend right=50] (\x,-0.05);
+ \draw[ax] (-1.1,-1.9)--(1.1,-1.9);
+ \foreach \x/\d in {-0.8/-0.18,-0.3/-0.05,0.3/0.05,0.8/0.18} {\draw[ray] (\x+\d,-1.3)--(\x,-1.86); \draw[ray] (\x+\d,-2.5)--(\x,-1.94);}
+\end{scope}
+\begin{scope}[xshift=3.6cm]
+ \node at (0,2.05) {\footnotesize two arcs};
+ \draw[ax] (-1.35,0)--(-0.6,0)--(-0.6,1.0)--(-0.6,0.35)--(0.6,0.35)--(0.6,1.0)--(0.6,0)--(1.35,0);
+ \foreach \x in {-1.15,-0.8,0.8,1.15} \draw[ray] (\x,1.6)--(\x,0.04);
+ \foreach \x in {-0.4,-0.15,0.15,0.4} \draw[ray] (\x,1.6)--(\x,0.39);
+ \draw[pr] (-0.4,0.3) to[bend right=50] (0.4,0.3);
+ \draw[pr] (-0.8,-0.05) to[bend right=50] (0.8,-0.05);
+ \draw[pr] (-1.15,-0.05) to[bend right=50] (1.15,-0.05);
+ \node[right] at (0.55,1.02) {\scriptsize $s$};
+ \draw[ax] (-1.2,-1.9)--(-0.35,-1.9); \draw[ax] (0.3,-1.9)--(1.2,-1.9);
+ \fill (0,-1.9) circle (0.035);
+ \draw[gray,densely dotted] (-0.35,-1.9)--(0.3,-1.9);
+ \foreach \x/\d in {-0.95/-0.15,-0.55/-0.03,0.5/0.03,0.95/0.15} {\draw[ray] (\x+\d,-1.3)--(\x,-1.86); \draw[ray] (\x+\d,-2.5)--(\x,-1.94);}
+\end{scope}
+\begin{scope}[xshift=7.2cm]
+ \node at (0,2.05) {\footnotesize tripod};
+ \draw[ax] (-1.35,0)--(1.35,0);
+ \foreach \x in {-1.2,-0.9,-0.6,-0.3,0,0.3,0.6,0.9,1.2} \draw[ray] (\x,1.6)--(\x,0.04);
+ \foreach \c in {-0.9,0,0.9} {\draw[pr] (\c-0.38,-0.05) to[bend right=60] (\c+0.38,-0.05); \draw[pr] (\c-0.2,-0.05) to[bend right=60] (\c+0.2,-0.05);}
+ \foreach \a in {90,210,330} {\draw[ax] (0,-1.95)--+(\a:0.75);
+  \begin{scope}[shift={(0,-1.95)},rotate=\a] \draw[ray] (0.6,0.5)--(0.45,0.04); \draw[ray] (0.6,-0.5)--(0.45,-0.04); \end{scope}}
+\end{scope}
+\begin{scope}[xshift=10.8cm]
+ \node at (0,2.05) {\footnotesize circle: no solution};
+ \draw[ax] (-1.35,0)--(1.35,0);
+ \foreach \x in {-1.2,-0.8,-0.4,0,0.4,0.8,1.2} \draw[ray] (\x,1.6)--(\x,0.04);
+ \node at (0,-0.4) {\scriptsize no pairs};
+ \draw[ax] (0,-1.9) circle (0.42);
+ \foreach \a in {0,45,...,315} \draw[ray] (0,-1.9)+(\a:0.95)--+(\a:0.46);
+\end{scope}
+\end{tikzpicture}
+\caption{Above: the domain $\{u>H(v)\}$ with lines from infinity; dashed curves join $v$ and $\tau(v)$; the circle $\mathbb S$ is cut open. Below: the set that carries the measure, with ends of lines.}\label{fig:combs}
+\end{figure}
+
+\smallskip\noindent\textbf{What Theorem~1 decides.}
+\begin{itemize}
+\item \emph{All solutions of the class are in the list.} Nothing is assumed except that $\nu$ is positive, has no atoms and has compact support. The support may be a continuum of infinite length or a set with inner points, (M)(b).
+\item \emph{Which items occur.} (C1)--(C5) and (T$^*$) are conditions on three functions on a circle; the equation and the plane do not occur in them. The existence of the embedding is a part of the theorem and not a condition on the comb. (T$^*$) cannot be omitted: for $\tau(v)=-v$, $H(v)=k|v|$ and $J(v,w)=k\max(|v|,|w|)$ with $k>0$ all other conditions hold and there is an embedding, but the measure is not a solution.
+\item \emph{Equality.} Two solutions are the same if their combs and their embeddings are the same. On compact connected sets of finite length the comb is enough.
+\end{itemize}
+
+\noindent\textbf{What Theorem~1 does not decide.}
+\begin{itemize}
+\item \emph{All embeddings of a given comb.} The embedding is found as a limit of conformal maps for finite combs; it is not given by free data. If one solution with this comb lies on a compact connected set of finite length, there is only one embedding up to maps $z\mapsto az+b$. For the comb in (M)(c) there are infinitely many, one for every full continuum of a fixed capacity, up to translations. For other combs with infinitely many foldings the number is not known; for locally finite foldings (M)(e) says when it is one.
+\item \emph{Given sets.} The theorem does not tell whether a given set carries a solution. What is known on this question is in~(3) of the last part of this section.
+\item \emph{Other classes.} It says nothing on supports that are not compact, on atoms, and on complex measures.
+\end{itemize}
+
+\noindent\textbf{Older lists as special cases.} They are proved independently of Theorem~1, and they say more. In the first three cases the embedding is unique up to maps $z\mapsto az+b$, and there are formulas, or decisions for given sets.
+\begin{itemize}
+\item \emph{On a line, compact support, (C)(b).} A solution lies on a line if and only if $\tau(v)=2v_0-v$ with some $v_0$. Let $v_0=0$. Then $J(v,w)$ is the largest value of $H$ between $|v|$ and $|w|$, where $H$ is taken upper semicontinuous, and (T$^*$) is the condition (T).
+\item \emph{Finitely many arcs that are filled, (J)(d).} $\mathbb S$ consists of finitely many arcs on which $H$ is constant and $\tau$ is a reflection $v\mapsto\theta-v$ onto one of these arcs. The plane tree is a picture of $(H,\tau,J)$: its vertical edges give $J$.
+\item \emph{Finitely many disjoint analytic arcs, (L)(e).} $\tau$ is a reflection on each of finitely many arcs of $\mathbb S$, and $H$ is an upper semicontinuous function on them with~(T).
+\item \emph{Locally finite foldings with constant levels, (M)(e).} The surface that is glued from $\{u>H(v)\}$ and the holomorphic map $f$ there are the comb and the embedding of Theorem~1 in this case.
+\end{itemize}
 
 \smallskip\noindent\emph{Elementary solutions.} Let $\gamma_1,\dots,\gamma_m$ be pairwise disjoint oriented $C^1$ arcs with end points $a_i,b_i$, and let $\rho(z)=\prod_i((z-a_i)(z-b_i))^{1/2}$ be the branch that is holomorphic off the arcs and asymptotic to $z^m$ at infinity; $m=0$ is allowed, with $\rho=1$. If $P$ is a polynomial of degree less than $m$, then
 \[\nu_P=\frac i\pi\,\frac P{\rho_+}\,dw\Big|_{\gamma_1\cup\dots\cup\gamma_m},\qquad \mathcal C\nu_P=\frac P\rho ,\]
@@ -271,7 +382,17 @@ There are two disjoint real-analytic arcs that contain no set $p^{-1}(I)$ as in 
 
 \noindent\emph{In which sense this describes the solutions.} (A) and (B) are approximation theorems. They give no parametrization of all solutions, and for a given measure no test that is easier than the equation itself. But (B) and (J)(d) together say: the positive solutions without atoms are the limits, after small motions of the plane and in total variation, of measures that are given by finite plane trees whose edges have arbitrary positive lengths. Tests of another kind are the criterion (G) for positive measures and the criterion (I) for all complex measures, the positive ones included.
  A parametrization is known for all solutions on a Lipschitz graph, (D), and for the positive solutions without atoms on a line, (C), with compact support on real-algebraic curves, (E)(d), and on finite unions of arcs, (J)(d), (L)(e).
+For all positive solutions without atoms and with compact support see Theorem~1.
 At the end points of its arcs the density of an elementary solution grows at most like the inverse square root of the distance.
+
+\emph{Proof of Theorem~1 in brief.}
+\begin{itemize}
+\item \emph{(a), existence.} Let $\nu$ be a limit of measures $\frac mn\sum\delta_{x_k}$, the zeros of polynomials $p_n$. For a polynomial the lines are the curves $\arg p_n=\mathrm{const}$; they do not cross. By (2) and (3) the potential of $\nu$ looks near almost every point of the support like a multiple of the distance from a line. So $\nu$ can be covered, up to a small mass, by finitely many small flat boxes such that almost every line of $p_n$ that comes into the middle of a box enters it once and stays there. Lines that end in different boxes do not alternate on $\mathbb S$. So $\mathbb S$ is cut into finitely many arcs, and the lines of one arc end in the same small box. This gives the convergence of the ends, of the levels of connection and of the lines, for every choice of the zeros. Let $Z$ be the limit and $H(v)=U(e(v))$. A calculation with $\bar\partial$ shows that $\mathcal C\nu(Z)\,\partial_uZ=1$ where $\partial_uZ\ne0$, and then the definition of $H$ shows that $\partial_uZ\ne0$ almost everywhere. The two lines at almost every point of the support are found by a count of the flux: each side of the tangent line gets one half.
+\item \emph{(a), uniqueness.} Let $d(v,w)$ be half the length of the set of all $x\in\mathbb S$ for which $\{x,\tau(x)\}$ separates $v$ and $w$. For fixed $w$ this function of $v$ is, on the lines, a function on the plane whose gradient is orthogonal to $\nabla U$. So it is constant along the lines of every other system of lines, too. Since $d(v,w)=0$ only for $w=v$ and $w=\tau(v)$, the systems agree.
+\item \emph{(b), existence of the embedding.} If $\mathbb S$ consists of finitely many arcs on which $H$ and $J$ are constant and $\tau$ is a reflection, one glues finitely many cylinders $\{h<u<h'\}$ over the classes ``connected below $u$''. By (C3)--(C5) the pairs and the classes do not cross. So the closed surface is a sphere, and its conformal map to $\C\cup\{\infty\}$ is the embedding. For a general comb choose points of $\mathbb S$ at random, independently and uniformly. Finitely many of these points with their partners give a finite comb, and with probability one these combs converge to the given one in measure. The embeddings have bounded energy, and a subsequence converges to an embedding; here one needs that the classes have positive length, which follows from (T$^*$).
+\item \emph{(b), the equation.} Let $Z$ be any embedding and $v_0$ a typical point of $\mathbb S$. By (T$^*$) almost all lines close to $v_0$ and to $\tau(v_0)$ are connected directly above the level $H(v_0)$. So in the limit of small scales $Z$ is conformal on two half-planes, one for $v_0$ and one for $\tau(v_0)$, which are glued along their boundary. The limit is an injective map of the plane; so it is $z\mapsto az+b$, $a\ne0$. Therefore the small level domains of $U$ at $e(v_0)$ look like strips, and these are symmetric. By (G)(b) this gives $C(\nu)=0$ $\nu$-almost everywhere.
+\item \emph{(c).} The first part follows from (a) and (b). Let $\nu_1,\nu_2$ have the same comb and the embeddings $Z_1,Z_2$, and let $f=Z_2\circ Z_1^{-1}$ and $F=\mathcal C\nu_1$. Integration by parts along the lines and along the closed level curves gives $fF=m+\mathcal C(f\nu_1)$, and $f^2F=\alpha+\beta z+\mathcal C(f^2\nu_1)$ with constants $\alpha,\beta$. So $f$ is holomorphic on every component of $\C\setminus\operatorname{supp}\nu_1$ on which $F$ is not $0$. Let $\operatorname{supp}\nu_1\subset\Gamma$, where $\Gamma$ is compact, connected and of finite length. Then $F$ is not $0$ on any component of $\C\setminus\Gamma$. The jump formula for Cauchy integrals on $\Gamma$ and the two identities show that $f$ has the same boundary values from both sides at almost every point of $\Gamma$. So $f$ is entire, and $f(z)=z+b$.
+\end{itemize}
 
 \smallskip\noindent\emph{Proofs of (A)--(E) in brief.}
 \begin{itemize}
@@ -341,6 +462,9 @@ One glues the domain $\{u>H(v)\}$ as for (J)(d). At a point of a folded edge the
 \noindent\emph{Novelty and credit for \textup{(J)}, \textup{(L)} and \textup{(E)(d)}} (short searches of 30~December 2026). On disjoint arcs the formula in (J)(a) is known: for H\"older continuous densities it is classical (Muskhelishvili \cite{Mus53}), and for integrable densities on Ahlfors regular arcs it is a lemma of Pritsker \cite[Lemma~3.1]{Pri08}. New, as far as we know, is only the case of arcs that meet. The condition $o(1/t)$ on the maximal function is the hypothesis of Salimov's theorem on the $A$-integral \cite{Sal89}, after Ulyanov and Aleksandrov \cite{Ale81}; for Cauchy integrals of finite measures see Aliev \cite{Ali14}. That a measure with a rational $(\mathcal C\nu)^2$ lives on trajectories of a quadratic differential is standard, see \cite{MFR11}; for the existence and the uniqueness of a positive measure with a given rational $(\mathcal C\nu)^2$ see \cite{STT12,BaSh21}. By (J)(a) and \cite[Theorem~5.1, Lemma~5.10, Proposition~5.23]{MFR11} the positive solutions that fill finite unions of arcs are exactly the positive measures that are critical with respect to some finite set $A$. (After Conjecture~5.13 in \cite{MFR11} it is stated without details that every absolutely continuous positive measure on finitely many analytic arcs with $C(\nu)=0$ $\nu$-a.e.\ is of this kind. By (J)(a) this is true if the density is not $0$ at almost every point of the arcs; for the general case see the item on this conjecture in Section~\ref{sec:prev}.) If $A$ is given and consists of three points that do not lie on a line, all of them are described in \cite[Theorem~8.16]{MFR11}; for larger given sets $A$ in general position a description by finitely many cells, with the masses of the arcs as coordinates, is stated in \cite[Section~9.2]{MFR11}, and a part of it is proved there. In (J)(b) the arcs are given instead, and in (J)(d) neither $A$ nor the arcs. \emph{For connected $E$ the statement (J)(d) is known.} In this case $\nu/\nu(\C)$ is the harmonic measure of $E$ from infinity, $E$ is the continuum of minimal capacity that contains the end vertices of $E$, and these continua are parametrized by plane trees with positive lengths (Tamrazov \cite{Tam05}, Ortega-Cerd\`a and Pridhnani \cite[Theorem~3 and Remark~2]{OCP10}); for equal lengths they are the ``true trees'', see Biane \cite{Bia09} and Bishop \cite{Bis14}. For several components existence and uniqueness can be derived from known theorems, too. Let a graph be embedded in the sphere such that its faces are discs and ring domains, and let the lengths of its edges and the heights and twists of the ring domains be given, where the two boundary curves of every ring domain have the same length. Then there is exactly one quadratic differential with these data up to M\"obius maps (Solynin \cite{Sol09} for discs, Emel'yanov \cite{Em10} for ring domains, see \cite[Theorem~7]{Sol20}; compare Strebel \cite{Str84}), and it is known which of these differentials belong to positive measures (\cite[Section~6]{BaSh21}, after \cite[Section~2]{STT12}). New, as far as we know, is the parametrization by free data: plane trees with vertical edges and the rules (R1)--(R3), in which all lengths can be chosen freely. We found no earlier statement of the decision by a matrix in (J)(b), of (J)(c), of (J)(e), of (L)(b)--(f), or of (E)(d). A special case of (L)(a), the equilibrium measure of an arc, follows from Stahl's theorem on the $S$-property, see Christiansen, Eichinger and Rubin \cite[Section~2]{CER23}. That preimages of intervals under polynomials have the $S$-property is classical, too (see the same section). The folded comb was suggested by a reader of the panel of 30~December 2026 (\texttt{catalog/\allowbreak recheck/\allowbreak panel\_N054\_C2.md}).
 
 \noindent\emph{Novelty and credit for \textup{(M)}} (short searches of 30~December 2026). We found no statement like (a)--(e) for the equation $C(\nu)=0$. The mechanism of (c) has precedents. That a welding of the circle is not unique as soon as one impression of a prime end is a continuum $\chi$, because every conformal map of the complement of $\chi$ gives another one, is in Hamilton \cite[Section~5]{Ham91}. Leung \cite{Leu96} shows that the lamination that identifies the two ends of every complementary interval of a closed set of positive capacity on the circle comes from a conformal map, if the set is regular. Weldings that belong to a dense set of curves are in Bishop \cite{Bis07}, and plane trees whose edges have equal harmonic measure from both sides, and which approximate every continuum, in \cite{Bis14}; for infinite trees of this kind see Ivrii, Lin, Rohde and Sygal \cite{ILRS23}. The relation between removable sets and injective functions in (e) is due to Ahlfors and Beurling \cite{AB50}. New are, as far as we can tell: that the continuum carries no charge, so that every $N$ gives a solution; that the measure determines $N$; that this happens near every solution; the list in (a) with unique parameters; and (b), a usual argument with Baire's theorem in a space that had to be found.
+
+\noindent\emph{Novelty and credit for Theorem~1} (short searches of 30~December 2026; see \texttt{LITERATURE.md} in the folder of Theorem~1).
+For measures on a line the comb-like domains, and the question which of them belong to solutions, are due to Melnikov, Poltoratski and Volberg \cite{MPoV08}; see also Eremenko and Yuditskii \cite{EY12}. The folded comb was suggested by a reader of the panel of 30~December 2026 (\texttt{catalog/\allowbreak recheck/\allowbreak panel\_N054\_C2.md}). That almost all lines of steepest descent of a Green function end at the boundary, with harmonic measure as the distribution of their ends, is in Brelot and Choquet \cite{BC51}; here the lines go through a set on which $U$ is not harmonic. For finitely many arcs the theorem belongs to the theory of quadratic differentials and of plane trees, see the credits for (J). Gluing a half-plane or a disc along its boundary by a non-crossing relation is a classical subject under the names conformal welding and lamination. In general existence and uniqueness are not understood there; Lin and Rohde \cite{LR18} characterize the laminations of dendrites whose complement is a John domain. There is no conflict with~(b): there the relation has to describe all points of the circle, and the image has to be a dendrite; in~(b) $\tau$ preserves length, only almost all pairs are glued, and the complement of the image can be any continuum. That uniqueness depends on removable sets is a principle of Ahlfors and Beurling \cite{AB50}. We found no earlier statement of (a), (b) or (c). New are, as far as we can tell: every positive solution has a comb; the condition (T$^*$) decides which combs occur; the comb is enough on compact connected sets of finite length.
 
 \subsection*{Earlier results: the structure of the solutions}
 \begin{quote}
@@ -420,7 +544,9 @@ $\mu$ is determined by $(C\mu)^2$. For measures in $H^{-1}$ with a divergence-fr
 \subsection*{What is answered, and what is open}
 \emph{The question.} Two sentences in print name it. Jaye and Nazarov \cite[p.~4]{JN18} write about the finite measures $\nu$ with $C(\nu)=0$ $\nu$-a.e.: ``The full characterization of them is still unknown''. A measure is non-negative there and may have atoms. Melnikov, Poltoratski and Volberg \cite[p.~290]{MPoV08} write about complex measures without atoms: ``A full description of this class and the (disjoint) class of reflectionless measures remains an open problem''; reflectionless means here that $C(\nu)=0$ $|\nu|$-a.e., and ``this class'' is the class of the measures without atoms whose maximal Cauchy transform is integrable. The class with the integrable maximal function is not described on this sheet. The question is open-ended.
 
-\emph{What the authors call a full and what a partial answer.} Two places in \cite{MPoV08} show it. (i)~On p.~297 the equation is $C(\nu)=1$ in place of $C(\nu)=0$. If $\nu$ has compact support and no atoms, and if its maximal Cauchy transform is integrable, then $\nu$ is, up to a constant factor, the derivative $\bar\partial\mathbf 1_G$ of the indicator function of a set $G$ of finite perimeter. This is called ``basically the full answer''. (ii)~A positive measure on a line is given by a comb-like domain. One can draw such domains. If the boundary is rectifiable, the measure is a solution if and only if the boundary is almost everywhere horizontal or vertical \cite[Theorem~5.1]{MPoV08}. This theorem covers domains with infinitely many slits. Still the authors call it ``a partial description of reflectionless measures on the line'' (p.~291), and they ask the question for all comb-like domains (p.~306): ``An answer would give a geometric description of reflectionless measures from $M_+(\R)$''. So a full answer in the sense of the authors is a \emph{list by free data}, that is, by objects that one can choose, for \emph{all} measures of the class. (The words ``list'' and ``free data'' are ours.) We ask three questions about such a list.
+\emph{What the authors call a full and what a partial answer.} Two places in \cite{MPoV08} show it. (i)~On p.~297 the equation is $C(\nu)=1$ in place of $C(\nu)=0$. If $\nu$ has compact support and no atoms, and if its maximal Cauchy transform is integrable, then $\nu$ is, up to a constant factor, the derivative $\bar\partial\mathbf 1_G$ of the indicator function of a set $G$ of finite perimeter. This is called ``basically the full answer''. (ii)~A positive measure on a line is given by a comb-like domain. One can draw such domains. If the boundary is rectifiable, the measure is a solution if and only if the boundary is almost everywhere horizontal or vertical \cite[Theorem~5.1]{MPoV08}. This theorem covers domains with infinitely many slits. Still the authors call it ``a partial description of reflectionless measures on the line'' (p.~291), and they ask the question for all comb-like domains (p.~306): ``An answer would give a geometric description of reflectionless measures from $M_+(\R)$''.
+We read this as follows: a description is a \emph{list by free data}, that is, by objects that one can choose, and it is full if it contains \emph{all} measures of the class. (The words ``list'' and ``free data'' are ours.) We ask three questions about every list on this sheet.
+
 
 \smallskip\noindent\textbf{(1) Does the list contain all solutions of the class?} In general every solution, complex or positive, is a sum of point masses and of a density on a countably $1$-rectifiable set, (2). There are complete lists for the following classes of positive solutions without atoms:
 \begin{itemize}
@@ -428,16 +554,18 @@ $\mu$ is determined by $(C\mu)^2$. For measures in $H^{-1}$ with a divergence-fr
 \item solutions that fill finite unions of arcs: finite plane trees with lengths, (J)(d) (existence and uniqueness can also be derived from known theorems, see the credits there);
 \item solutions carried by finite unions of disjoint real-analytic arcs, with any support: plane trees with functions, (L)(e);
 \item compact support on a real-algebraic curve: the pull-backs of the solutions on a line under polynomials, (E)(d);
+\item \emph{compact support, no other condition:} the pairs of a comb and an embedding, Theorem~1(a), (c).
 \end{itemize}
-For compact support without any other condition no complete list is known to us.
 For all positive solutions without atoms there is a closure theorem: they are the limits, after small motions of the plane, of solutions with finite plane trees, (B). It does not say which sequences of trees converge. The motions cannot be omitted, (J)(e), and in the sense of Baire the solutions with finite trees are few, (M)(b). With atoms there is a formula on a line, (H)(c). For complex measures there are lists on a line and on a Lipschitz graph, (C), (D), and for the solutions that fill finite unions of arcs, (J)(a); in general they are the limits in total variation of explicit algebraic ones, (A).
 
 \smallskip\noindent\textbf{(2) Is every item of the list realized?} On a line every pair $(m,H)$ belongs to a measure, and the measure is a solution if and only if (T) holds, (C)(b). Every plane tree with the rules (R1)--(R3) and arbitrary positive lengths occurs, (J)(d), and every plane tree with functions if and only if these satisfy (T) and the rules at the vertices, (L)(e). Every pull-back $p^*\nu_0$ of a solution is a solution, (E)(c).
+Every comb with (T$^*$) occurs, and exactly these occur, Theorem~1(a), (b).
 The end points and masses in (M)(a) can be chosen freely within small discs and intervals, one after the other.
 
 \smallskip\noindent\textbf{(3) What can one decide with it?}
 \begin{itemize}
 \item \emph{When do two items give the same measure} (up to maps $z\mapsto az+b$)? On a line and for the plane trees in (J)(d), (L)(e) only if they are equal.
+A pair of a comb and an embedding determines the measure. The comb alone does so if the support lies on a compact connected set of finite length, Theorem~1(c).
 In general a comb with its gluing rule does not determine the measure: a whole plane continuum can remain free, and this happens near every solution, (M)(c). No natural data separate the solutions, (M)(d).
 \item \emph{Is a given measure a solution?} There is a criterion for every finite positive measure, (G): symmetry of the small level domains of the potential about almost every point without mass, and the condition of the conformal centre at the atoms; and one for every finite complex measure, (I)(a): off the atoms $(\mathcal C\nu)^2$ has approximate limits where $\mathcal C\nu$ has none, and at the atoms a residue is $0$. Their content is that nothing is assumed about $\nu$. For densities, and by (2) all solutions without atoms are densities, they are close to the equation; at the atoms they are the equation in another form. So for purely atomic measures they add nothing to the definition.
 \item \emph{Does a given set carry a non-zero positive solution without atoms?} On a line exactly the Borel sets of positive length do, (2), (4). A bounded subset of a real-algebraic curve does if and only if it contains a full preimage $p^{-1}(E_0)$, up to length zero, (E)(d). Whether one fills a given finite union of $C^1$ arcs is decided by a finite linear system and a condition on signs, and it is unique up to a factor unless the arcs are the preimage of at least two intervals under a polynomial, (J)(b), (c). Disjoint real-analytic arcs carry infinitely many if they contain a full preimage $p^{-1}(I)$ of an interval, and otherwise at most one for every set of charged arcs, (L)(c). For general compact sets no Borel condition decides, (E)(a). (The proof uses sets with infinitely many arcs. So there is no conflict with the other answers.) \emph{Complex} solutions without atoms, except $0$, are carried exactly by the Borel sets that are not purely unrectifiable, (4).
@@ -447,7 +575,7 @@ In general a comb with its gluing rule does not determine the measure: a whole p
 
 \smallskip\noindent\textbf{What is open.}
 \begin{itemize}
-\item \emph{Solutions with infinitely many foldings.} This is the question of \cite[p.~306]{MPoV08} for the plane: \emph{which combs with infinitely many foldings correspond to positive solutions, and does every positive solution with compact support have a comb?} The answer is known for finitely many folded edges, (J)(d), (L)(e).
+\item \emph{The embeddings of a given comb.} Every comb with (T$^*$) has an embedding, Theorem~1(b). It is unique, up to maps $z\mapsto az+b$, if one solution with this comb lies on a compact connected set of finite length, Theorem~1(c). In general there can be many: in the example (M)(c) one for every full plane continuum, up to maps $z\mapsto az+b$. For locally finite foldings the question is one of removable sets, (M)(e). A description of all embeddings of a given comb is not known.
 \item \emph{Supports that are not compact.} For positive solutions without atoms whose support is not compact there are the formula and the comb-like domains on a line, the closure theorem (B), the dense list (M)(a) and the test (G), but no complete list.
 \item \emph{Typical solutions.} Does the comb, or do other natural data, determine a typical solution? By (M)(d) they do not separate all solutions.
 \item \emph{The positions of the atoms, and some finite families of masses.} The criteria (G) and (I) do not describe the possible positions of the atoms. For finitely many atoms the literature on point vortices has the number of solutions for generic masses and complete lists for the mass ratios $-1$ and $-2$, see Section~\ref{sec:prev}. For five or more complex masses with $\sum_{i<j}m_im_j=0$ we do not know which families occur if the same sum is $0$ also for a proper subfamily with at least two members, (I)(c). Some of them occur, for example six masses $1$ and three masses $-1$ \cite{LY24}.
@@ -458,18 +586,24 @@ In general a comb with its gluing rule does not determine the measure: a whole p
 \end{itemize}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
-All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees. The label ``partial'' is a judgment, not a theorem. It rests on votes of panels. On 22~December 2026, before (F)--(M), six readers voted, all for ``partial'' (\texttt{catalog/\allowbreak recheck/\allowbreak panel\_N054\_1.md}, \texttt{\_2.md}, \texttt{\_3.md}, \texttt{panel\_4.md}, \texttt{panel\_5.md}, \texttt{panel\_6.md}). On 30~December, with (G)--(I) and before (J)--(M), two of three readers voted for ``partial'' and one for ``solved in the sense of a criterion'' (\texttt{panel\_N054\_A2.md}, \texttt{\_B2.md}, \texttt{\_C2.md}). On the same day, with (J), (L)(a)--(d) and (E)(d), three of three voted for ``partial'' (\texttt{panel\_N054\_v2\_A.md}, \texttt{\_B.md}, \texttt{\_C.md} in the same folder). Their common reason: a test for a given measure and a theorem on limits do not tell which measures there are, and the lists reached only finitely many arcs, lines and algebraic curves, while the authors of \cite{MPoV08} call a complete answer for infinitely many slits on a line ``partial''. All three named the same missing theorem: which combs with infinitely many foldings belong to solutions, and how far does the comb determine the solution?
-Since then (L)(e), (f) have passed both checks, and (M) is new. No panel has voted since.
+All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
+The label ``partial'' is a judgment, not a theorem. It rests on votes of panels. On 22~December 2026, before (F)--(M), six readers voted, all for ``partial'' (\texttt{catalog/\allowbreak recheck/\allowbreak panel\_N054\_1.md}, \texttt{\_2.md}, \texttt{\_3.md}, \texttt{panel\_4.md}, \texttt{panel\_5.md}, \texttt{panel\_6.md}). On 30~December, with (G)--(I) and before (J)--(M), two of three readers voted for ``partial'' and one for ``solved in the sense of a criterion'' (\texttt{panel\_N054\_A2.md}, \texttt{\_B2.md}, \texttt{\_C2.md}). On the same day, with (J), (L)(a)--(d) and (E)(d), three of three voted for ``partial'' (\texttt{panel\_N054\_v2\_A.md}, \texttt{\_B.md}, \texttt{\_C.md} in the same folder). Their common reason: a test for a given measure and a theorem on limits do not tell which measures there are, and the lists reached only finitely many arcs, lines and algebraic curves, while the authors of \cite{MPoV08} call a complete answer for infinitely many slits on a line ``partial''. All three named the same missing theorem: which combs with infinitely many foldings belong to solutions, and how far does the comb determine the solution?
+Since then Theorem~1, (L)(e), (f) and (M) have been added. The label is decided by a vote of three readers when the general version, for all finite positive measures, is checked.
 
 \noindent Audit records: \texttt{targets/\allowbreak cauchy-transform-\allowbreak zero-4/\allowbreak AUDIT.md} (parts (J) and (L), 30~December 2026: two hostile audits, each of one half, and three independent reconstructions, of (J), of (J)(e) and (L)(b), (c), and of (L)(e), (f); the statement on irrational multiples in (L)(d) has the hostile audit only), \texttt{targets/\allowbreak cauchy-transform-\allowbreak zero-6/\allowbreak AUDIT.md} (part (M): hostile audit and independent reconstruction, 30~December 2026)%
+, \texttt{targets/\allowbreak cauchy-transform-\allowbreak zero-5/\allowbreak AUDIT.md} (Theorem~1, 30~December 2026: three hostile audits, one for each of (a), (b), (c), and three independent reconstructions, one for each of them)%
 ,
 \texttt{targets/\allowbreak cauchy-transform-\allowbreak zero-2/\allowbreak AUDIT.md} (parts (G) and (H), 29~December 2026; (H)(d) has the hostile audit only), \texttt{targets/\allowbreak cauchy-transform-\allowbreak zero-3/\allowbreak AUDIT.md} (part (I)),
-\texttt{targets/\allowbreak riesz-reflectionless-\allowbreak additions/\allowbreak AUDIT.md} (part (F), Part~D there: one audit and one independent reconstruction, 29~December 2026), \texttt{targets/\allowbreak pv-cauchy-\allowbreak measures-4/\allowbreak AUDIT.md} (part (E)), \texttt{targets/\allowbreak pv-cauchy-\allowbreak measures-3/\allowbreak AUDIT.md} (parts (A)--(D)), \texttt{targets/\allowbreak pv-cauchy-\allowbreak measures-2/\allowbreak AUDIT.md} (items (2)--(4)), \texttt{targets/\allowbreak cauchy-pv-\allowbreak zero-density/\allowbreak AUDIT.md} (items (1) and (5)). Full proofs: \texttt{constructor\_A.md} in these folders; for (G)(d) and (H)(c): \texttt{supplement\_A.md}, and for (H)(d): \texttt{supplement\_A2.md}, in the folder of (G); for (A)(e) and (B): \texttt{supplement\_A.md} in the folder of (A)--(D); for (J) and (L)(a)--(d): \texttt{constructor.md}, for (L)(e), (f): \texttt{constructor\_supplement.md}, in the folder of (J), and for (M): \texttt{constructor\_A.md} in the folder of (M); for (E)(c), (d): \texttt{supplement\_A.md} with its errata in the folder of (E). For (E)(d) there are a hostile audit of 22~December 2026, which repaired three gaps, and a second reader of 30~December 2026, who checked the proof with these repairs line by line and found a proof of his own (\texttt{second\_reader\_supplement\_A.md} in the same folder; there also a proof of (L)(a)); for complex measures in (1): Section~9 of \texttt{blind\_reconstruction\_A.md} in the folder of (1) and (5). The second proofs of (A)--(E), (G), (H)(a)--(c) and (I) are in
+\texttt{targets/\allowbreak riesz-reflectionless-\allowbreak additions/\allowbreak AUDIT.md} (part (F), Part~D there: one audit and one independent reconstruction, 29~December 2026), \texttt{targets/\allowbreak pv-cauchy-\allowbreak measures-4/\allowbreak AUDIT.md} (part (E)), \texttt{targets/\allowbreak pv-cauchy-\allowbreak measures-3/\allowbreak AUDIT.md} (parts (A)--(D)), \texttt{targets/\allowbreak pv-cauchy-\allowbreak measures-2/\allowbreak AUDIT.md} (items (2)--(4)), \texttt{targets/\allowbreak cauchy-pv-\allowbreak zero-density/\allowbreak AUDIT.md} (items (1) and (5)). Full proofs: \texttt{constructor\_A.md} in these folders; for (G)(d) and (H)(c): \texttt{supplement\_A.md}, and for (H)(d): \texttt{supplement\_A2.md}, in the folder of (G); for (A)(e) and (B): \texttt{supplement\_A.md} in the folder of (A)--(D); for (J) and (L)(a)--(d): \texttt{constructor.md}, for (L)(e), (f): \texttt{constructor\_supplement.md}, in the folder of (J), and for (M): \texttt{constructor\_A.md} in the folder of (M), with the corrections in \texttt{AUDIT.md} there;
+for Theorem~1: \texttt{constructor\_A.md}, \texttt{constructor\_B\_existence.md} and \texttt{constructor\_C.md} in the folder of Theorem~1, with the corrections in \texttt{AUDIT.md} there (second proofs: \texttt{blind\_reconstruction\_A.md}, \texttt{\_B.md}, \texttt{\_C.md});
+ for (E)(c), (d): \texttt{supplement\_A.md} with its errata in the folder of (E). For (E)(d) there are a hostile audit of 22~December 2026, which repaired three gaps, and a second reader of 30~December 2026, who checked the proof with these repairs line by line and found a proof of his own (\texttt{second\_reader\_supplement\_A.md} in the same folder; there also a proof of (L)(a)); for complex measures in (1): Section~9 of \texttt{blind\_reconstruction\_A.md} in the folder of (1) and (5). The second proofs of (A)--(E), (G), (H)(a)--(c) and (I) are in
  \texttt{blind\_reconstruction\_A.md} in the same folders and, for (A)(e) and (B), in \texttt{blind\_reconstruction\_supplement\_A.md}; the one of (F) is in Part~D of \texttt{blind\_reconstruction\_AD.md}, and those of (J) and (L) are in \texttt{blind\_reconstruction\_1.md}, \texttt{\_2.md} and \texttt{\_3.md} in the folder of (J), and that of (M) is in \texttt{blind\_reconstruction.md} in the folder of (M).\\
 Paper with the complete proofs of (2)--(4) and of (F): Curated by Paata Ivanisvili, \emph{The structure of complex measures with vanishing principal-value Cauchy transform} (\texttt{paper/\allowbreak pv-cauchy-structure/\allowbreak main.pdf}, version~2, 19~pp.; paper final, passed two independent paper audits; (F) is Proposition~11.1 there). The paper quotes (1) from the paper named next and contains the first proof of (2); the second proof is in \texttt{blind\_reconstruction\_A.md} in the folder of (2)--(4). It was written before (A)--(E); on its first open question, on the densities on a given rectifiable set, see now (A)(d) and (D), and on the second one, on the sets that carry positive solutions, see (E).\\
 Paper with the complete proofs of (1) and (5), and of (2) for positive measures, for complex measures of finite upper density, and for complex measures whose phase is locally holomorphic: Curated by Paata Ivanisvili, \emph{Measures in the plane with vanishing principal-value Cauchy transform} (\texttt{paper/\allowbreak cauchy-pv-zero-density/\allowbreak main.pdf}, 20~pp.; paper final, passed two independent paper audits). It was written before (2) was known for all complex measures and before (4); notes of 22 December 2026 in its Sections~1.4 and~11.2 refer to the later results.\\
 Papers with the complete proofs of (G) and (H)(a)--(c), and of (I)(a), (c), (d): Curated by Paata Ivanisvili, \emph{A geometric criterion for positive measures with vanishing Cauchy transform} (\texttt{paper/\allowbreak pv-cauchy-level-domains/\allowbreak main.pdf}, version~2, 15~pp.; paper final, passed two independent paper audits), and \emph{Complex measures with vanishing Cauchy transform: a criterion, and the atoms of the solutions} (\texttt{paper/\allowbreak pv-cauchy-complex-atoms/\allowbreak main.pdf}, version~2, 10~pp.; paper final, passed two independent paper audits).\\
 Paper with the complete proofs of (J) and (L) (for (J)(e) it quotes the measures on circles from (E)(b)): Curated by Paata Ivanisvili, \emph{Positive measures on finite unions of arcs with vanishing Cauchy transform} (\texttt{paper/\allowbreak pv-cauchy-arcs/\allowbreak main.pdf}, version~2, 28~pp.). Version~1.1 with (J) and (L)(a)--(d) is final and passed two independent paper audits; version~2 adds Sections~8 and~9 with (L)(e), (f), and the paper audit of these sections is pending.
+
+\noindent Paper with the complete proofs of (M): Curated by Paata Ivanisvili, \emph{Positive measures with vanishing Cauchy transform: gluing data, hidden continua and typical solutions} (\texttt{paper/\allowbreak pv-cauchy-gluing/\allowbreak main.pdf}, version~1, 14~pp.; draft, paper audit pending). A paper with the complete proof of Theorem~1 (\texttt{paper/\allowbreak cauchy-combs}) is in preparation.
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JN18} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J.\ Anal.\ Math.\ \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
@@ -546,5 +680,7 @@ Paper with the complete proofs of (J) and (L) (for (J)(e) it quotes the measures
 \bibitem{Leu96} H.-M.~Leung, \emph{Conformal laminations on the circle}, Ph.D.\ thesis, California Institute of Technology, 1996 (abstract read).
 \bibitem{Bis07} C.~J.~Bishop, \emph{Conformal welding and Koebe's theorem}, Ann.\ of Math.\ (2) \textbf{166} (2007), no.~3, 613--656.
 \bibitem{ILRS23} O.~Ivrii, P.~Lin, S.~Rohde, E.~Sygal, \emph{Shapes of infinite conformally balanced trees}, arXiv:2310.20627 (2023); published in Invent.\ Math., 2025.
+\bibitem{BC51} M.~Brelot, G.~Choquet, \emph{Espaces et lignes de Green}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{3} (1951), 199--263.
+\bibitem{LR18} P.~Lin, S.~Rohde, \emph{Conformal welding of dendrites}, preprint, preliminary version of 7~December 2018.
 \end{thebibliography}
 \end{document}

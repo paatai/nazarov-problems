@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+non-crossing combs: 4000 largest number of intervals: 52 Euler characteristics: {(2.0, 1): 4000}
+partners of two intervals exchanged (often crossing): {(0.0, 1): 1851, (2.0, 1): 1418}
+Lemma 4: non-crossing partitions (Catalan numbers): {1: 1, 2: 2, 3: 5, 4: 14, 5: 42, 6: 132, 7: 429, 8: 1430, 9: 4862} exceptions: 0 | crossing ones: 19525 with another value: 19525

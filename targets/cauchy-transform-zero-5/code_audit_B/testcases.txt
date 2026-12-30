@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+  Cantor reflections: d=1/4, N=9: finite comb with 16 intervals, violations 0, bad grid intervals 0, share |H_n-H|>d: 0.0000
+  Cantor reflections: d=1/8, N=27: finite comb with 42 intervals, violations 0, bad grid intervals 0, share |H_n-H|>d: 0.0000
+  Cantor reflections: d=1/16, N=81: finite comb with 112 intervals, violations 0, bad grid intervals 0, share |H_n-H|>d: 0.0000
+  shrinking classes: d=1/4, N=9: finite comb with 22 intervals, violations 0, bad grid intervals 2, share |H_n-H|>d: 0.3611
+  shrinking classes: d=1/8, N=27: finite comb with 60 intervals, violations 0, bad grid intervals 5, share |H_n-H|>d: 0.2222
+  shrinking classes: d=1/16, N=81: finite comb with 172 intervals, violations 0, bad grid intervals 6, share |H_n-H|>d: 0.0995

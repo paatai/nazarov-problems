@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+pairs 1 levels 3 ultrametric matrices 3 {(True, 2): 3}
+pairs 2 levels 4 ultrametric matrices 30 {(True, 2): 60, (False, 0): 30}
+pairs 3 levels 4 ultrametric matrices 319 {(True, 2): 1376, (False, 0): 2752, (False, -2): 657}
+pairs 4 levels 3 ultrametric matrices 658 {(True, 2): 6268, (False, 0): 30876, (False, -2): 25958, (False, -4): 5546, (False, -6): 416, (False, -8): 26}
+violations for n<=3 (which of C3,C4,C5 hold, chi): count
+   ((False, False, False), -2) 531
+   ((False, False, False), 0) 1517
+   ((False, False, True), -2) 126
+   ((False, False, True), 0) 846
+   ((False, True, True), 0) 200
+   ((True, False, False), 0) 159
+   ((True, False, True), 0) 60
