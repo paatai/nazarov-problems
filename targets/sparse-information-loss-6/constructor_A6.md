@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Role: constructor A, folder `targets/sparse-information-loss-5`. Started 30 December 2026, 4:20 AM PT. Continues [A] = `constructor_A.md`, [A4] = `constructor_A4.md`, [A5] = `constructor_A5.md`.
 
-**Status (30 December 2026, 4:45 AM PT): Theorem 9, Proposition 10: [proved]; Lemma 4 is computer-assisted (exact rational arithmetic and ball arithmetic, 2 minutes). Hostile audit VALID; the blind reconstruction is not finished.**
+**Status (30 December 2026, 4:45 AM PT): Theorem 9, Proposition 10: [proved]; Lemma 4 is computer-assisted (exact rational arithmetic and ball arithmetic, 2 minutes). Hostile audit VALID; blind reconstruction PROVED at level 2, with another certificate for (3.2) (`blind_reconstruction.md`, Sections 18 to 20).**
 
 **Changes after the audits (integrator, 30 December 2026).** The audited version has the md5 eaf192d38fb2209898dfd44195138c69. Changed: the status line; the statement of Lemma 4 (one sentence on the correction of the data); Section 5, item 3; the list of literature. Everything else is unchanged. Verdicts: `AUDIT.md`.
 

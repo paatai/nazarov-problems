@@ -1,0 +1,28 @@
+Curated by Paata Ivanisvili
+# Repeated run of the blind reader's programs for (3.2), n = 3, m = 2, by the integrator, 30 December 2026 (folder code_blind; one process instead of 8 in search.py; machine times)
+
+== constants.py
+constant row empty True  rows T,D11,D22,D33 equal True  other linear rows empty True
+blocks [('kap', 't', 5), ('kap', 1, 2), ('kap', 2, 1), ('z', 't', 4), ('z', 1, 2), ('z', 2, 1), ('w', 't', 4), ('w', 1, 2), ('w', 2, 1), ('B', 't', 10), ('B', 1, 9), ('B', 2, 4), ('B', 's', 2), ('B', 3, 1), ('kB', 't', 12), ('kB', 1, 10), ('kB', 2, 4), ('kB', 's', 2), ('kB', 3, 1), ('0', 't', 15), ('0', 1, 10), ('0', 2, 6), ('0', 's', 2), ('0', 3, 1), ('kz', 't', 5), ('kz', 1, 2), ('kz', 2, 1), ('kw', 't', 5), ('kw',
+min eta1 > 7.8643  min eta2 > 0.5623  max(14 eta2 - eta1) < 0.01120
+z* < 0.00996, eps1 = 9 z* epsS/(7-z*) < 1.44e-04
+real	0m0.570s
+
+== search.py
+time 169 min t 4.8121298371276554e-05 at 0.1328125 bad status [(362, 'NumericalError'), (622, 'InsufficientProgress'), (808, 'NumericalError')] n neg 0
+real	2m49.196s
+
+== check.py
+intervals 1024 failed 0 []
+max residual bound 0.00052 (allowed 0.0035)  min gap of the linear coefficient 0.000568 max |r|+eps 2.00e-04 time 2
+real	0m2.268s
+
+== test_exact.py
+node 0 all blocks positive definite True smallest pivot 1.57e-04 residual norms by degree ['0.0e+00', '6.5e-13', '1.5e-11', '2.0e-11', '2.3e-11'] linear part = r*kappa True
+node 136 all blocks positive definite True smallest pivot 7.68e-04 residual norms by degree ['0.0e+00', '2.4e-16', '1.4e-14', '1.0e-14', '8.7e-15'] linear part = r*kappa True
+node 512 all blocks positive definite True smallest pivot 8.25e-04 residual norms by degree ['0.0e+00', '9.7e-16', '1.6e-14', '7.8e-15', '1.1e-14'] linear part = r*kappa True
+node 1000 all blocks positive definite True smallest pivot 6.32e-03 residual norms by degree ['0.0e+00', '1.2e-13', '9.3e-13', '6.7e-13', '6.6e-13'] linear part = r*kappa True
+node 1024 all blocks positive definite True smallest pivot 4.44e-03 residual norms by degree ['0.0e+00', '1.0e-14', '1.9e-14', '7.4e-15', '3.3e-15'] linear part = r*kappa True
+real	0m0.552s
+
+Remark: at the nodes 362, 622, 808 the floating point solver stopped with a warning. This does not matter: check.py tests every node with ball arithmetic and accepts all of them.

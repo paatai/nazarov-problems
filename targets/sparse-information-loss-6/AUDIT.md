@@ -11,17 +11,18 @@ Curated by Paata Ivanisvili
 | B2 | different weights, all components: exponent of [w⃗] | VALID | PROVED, level 1 | verified |
 | B3 | different weights, all components: best power of the norm | VALID (n = 1, p_min > 2: computer-assisted) | PROVED, level 1 (same lemma for n = 1) | verified |
 | A5 | one weight, p < 2, all n, m: only big jumps of σ are an obstacle; flat weights | VALID | PROVED, level 1 | verified |
-| A4 (in the folder `-5`) | one weight, p < 2, n = m = 2, all sparse families | VALID, computer-assisted | **none** | claimed, blind reconstruction pending |
-| A6 | one weight, p < 2, n = 3, m = 2, all sparse families | VALID, computer-assisted | **not finished** (see below) | claimed, blind reconstruction pending |
-| Errata B | no error; Lemma 14 of `constructor_B.md` now with interval arithmetic | not audited | not needed | supplement |
+| A4 (in the folder `-5`) | one weight, p < 2, n = m = 2, all sparse families | VALID, computer-assisted | **none**. A second proof from A6 in `note_descent.md` (half a page; not yet read by a second reader) | **claimed** |
+| A6 | one weight, p < 2, n = 3, m = 2, all sparse families | VALID, computer-assisted | PROVED, level 2, computer-assisted with an own certificate | verified |
+| Errata B | no error; Lemma 14 of `constructor_B.md` now with interval arithmetic | not audited; the integrator ran the programs once more: verified | not needed | supplement |
 
 **What is proved now** (q_1 ≤ … ≤ q_{m+1} are p′, p_1, …, p_m in increasing order, p_min = q_1, S_k = 1/q_1+…+1/q_k, ε_k = m+1−k+(k−S_k)/min(S_k,½), κ_k = m−k+k·max(2,1/S_k); N_2 = largest norm of all components R_j^{(i)}):
 
 1. *Exponent of [w⃗], all n ≥ 1, p > 1.* 1/(p·min_{k≤m}ε_k) ≤ γ_2 ≤ 1/(p·min(ε_1,…,ε_{m−1},2m−2+2/q_{m+1})). Equal for all m ≥ 5; for m = 3 if and only if q_1 ≤ 2+2/q_4; for m = 4 if and only if q_1 ≤ 3+2/q_5 or 1/q_1+1/q_2 ≥ (2+1/q_5)^{−1}; never for m = 2.
 2. *Best power of N_2.* 1+1/(m+1) if p_min ≤ 2, so for all p ≥ 2, all n ≥ 1, m ≥ 2; 1+1/min_{k≤m−1}κ_k for m ≥ 3 and all p > 1; for m = 2, p_min > 2 between 1+1/(1+p_min) and 4/3, and equal to the first number for n = 1.
 3. *One weight, p < 2, all n, m.* If σ = w^{−1/(mp−1)} is flat (neighbouring cubes have almost the same σ-measure), then ‖A‖ ≤ C[w]^γN_2 and ‖A‖ ≤ CN_2^β with γ = max(1/(mp+p′),1/(2mp+p−2)), β = 1+max(1/(m−1+p′),1/(2m)). Theorem 7 of A5: an m-linear L log L inequality in all dimensions with an additional term over the places where σ jumps.
+4. *One weight, p < 2, n = 3, m = 2, all Λ-Carleson families (A6; computer-assisted).* ‖A‖ ≤ C[w]^γN_2 and ‖A‖ ≤ CN_2^β with γ = max(1/(2p+p′),1/(5p−2)), β = 1+max(1/(1+p′),1/4); neither can be lowered. Theorem 9(a) of A6: a bilinear L log L theorem on the cubes of ℝ³. *Claimed only:* the same for n = m = 2 (A4).
 
-**What stays open:** the exponent of [w⃗] for m = 2, n ≥ 2 (for p = 2, p_1 = p_2 = 4 between 1/6 and 1/5), and for m = 3, 4 outside of the conditions in 1; the power of the norm for m = 2, n ≥ 2, p_min > 2; one weight, p < 2, mp < 2+p′, for n ≥ 4 and for n = 2, 3, m ≥ 3 (and, until A4 and A6 have a blind reconstruction, also n = 2, 3, m = 2); the logarithms; p ≤ 1; matrix weights.
+**What stays open:** the exponent of [w⃗] for m = 2, n ≥ 2 (for p = 2, p_1 = p_2 = 4 between 1/6 and 1/5), and for m = 3, 4 outside of the conditions in 1; the power of the norm for m = 2, n ≥ 2, p_min > 2; one weight, p < 2, mp < 2+p′, for n ≥ 4 and for n = 2, 3, m ≥ 3 (for n = m = 2 the answer is claimed, A4); the logarithms; p ≤ 1; matrix weights.
 
 ## Files
 
@@ -29,14 +30,18 @@ Curated by Paata Ivanisvili
 |---|---|---|
 | `constructor_B2.md` | b2c0f17bf570f437b55d4d0e0a337d05 | corrected text; audited version fc2e30835ea9d282f16297bebf7309fe |
 | `constructor_B3.md` | aa02d8659882d99b036384bdcce2d323 | corrected text; audited version 7a4c5fadaa9c080f79bb0adaa8eed595 |
-| `constructor_B_errata.md` | 2d7ab1e48b0df8bb23ac2e8cf103a02d | unchanged. Its programs (`code_B/verify_iv.py`, `verify_iv.c`, `iv_table.txt`, `verify_iv.log`) have not reached the integrator |
+| `constructor_B_errata.md` | 2d7ab1e48b0df8bb23ac2e8cf103a02d | unchanged; its programs are in `code_B/` |
 | `constructor_A5.md` | d67caf04756fadf49754e8841317084e | corrected text; audited version 5a517ae309fca61ad262e8c5000c6013 |
-| `constructor_A6.md` | 83891358287ace185ac43c4e4f2e484d | corrected text; audited version eaf192d38fb2209898dfd44195138c69; programs and certificate in `code_A/` |
-| `erratum_A4.md` | 764556671e00c4f5a9b53892876d56f6 | erratum to `../sparse-information-loss-5/constructor_A4.md` (2f073ecb34863606d61ea7bc2b927392) |
+| `constructor_A6.md` | 1c3bad94af90d4e2620b498dc7d530f7 | corrected text; audited version eaf192d38fb2209898dfd44195138c69; programs and certificate in `code_A/` |
+| `erratum_A4.md` | 1e1a1f4f38e39b37fc315c8566c90cb0 | erratum to `../sparse-information-loss-5/constructor_A4.md` (2f073ecb34863606d61ea7bc2b927392) |
+| `note_descent.md` | 07dc094bd94709fa80a307d3564e0f83 | by the integrator: the L log L inequality for (n+1,m) implies the one for (n,m); so A6 implies Theorems 5, 6 and Corollary 2 of A4. Not yet read by a second reader |
 | `audit_hostile.md` (= `EX/n028_more_audit_hostile.md`) | 1ee54cf2d28e31a5f73acd1e241e40a6 | hostile audit of B2, B3, A4, A5, A6, finished 09:38 PT; programs in `audit_code/` |
 | `blind_statements_B2B3.md`, `blind_statements_A5A6.md` | eceae46b06db55c29976f06804436bf2, a57a6034baa4c2b9ab095d2d721641b5 | statements given to the blind reader |
-| `blind_reconstruction.md` (= `EX/n028_more_blind_reconstruction.md`) | e506845a0cab701bd51fb610863c2693 | **state of 10:37 PT**; Part I (B2, B3) and A5 are finished, A6 is in work. The final version has to be copied here |
-| `code_integrator/` | | exact test of the exponents; logs of the repeated certificate runs |
+| `blind_statements_A6_level2.md` | b73a1a2acefa105be33f0a09da5f526a | level 2 for A6: the functional with its coefficients and the statements of the key lemmas, without proofs and without the certificate |
+| `blind_reconstruction.md` (= `EX/n028_more_blind_reconstruction.md`) | f7366157f72834186a839265cd057d4a | final version, 11:54 PT; all claims of B2, B3, A5 PROVED at level 1, all claims of A6 at level 2 (Sections 18–20) |
+| `code_blind/` (= `EX/n028_more_blind_code/`; the report uses the name `n028_more_blind_code`) | | programs of the blind reader; Section 19 is a computer-assisted proof (`README.md` there, part A). Its file `nodes.npz` (7 MB) is not stored; `search.py` makes it again in a few minutes |
+| `code_B/` | | programs of `constructor_B_errata.md` |
+| `code_integrator/` | | exact test of the exponents; logs of the repeated runs of all certificates (`certificates.log`, `blind_certificate.log`, `errata_B.log`); control of `note_descent.md` |
 
 ## Verdicts, claim by claim
 
@@ -50,8 +55,10 @@ Curated by Paata Ivanisvili
 | B3, Theorem 5(d), n = 1 | Theorem 13(e) | Theorem 3(c) | VALID, relative to [B, Lemma 14] | PROVED, relative to the same lemma in the form of Part I, Lemma 6.3 (Section 7) |
 | A5, Theorem 7 | open list (in words) | — | VALID | PROVED (Sections 9–12) |
 | A5, Theorem 8 | Theorem 11(d) | — | VALID | PROVED (Section 13) |
-| A4, Theorems 5, 6, Corollary 2, Proposition 5 | not yet | — | VALID | none |
-| A6, Theorem 9, Proposition 10 | not yet | — | VALID | in work: the steps from (a) to (b) and (c) are proved (Section 16), (a) is not |
+| A4, Theorems 5, 6, Corollary 2, Proposition 5 | remark after Theorem 11, marked as claimed | — | VALID | none; Theorems 5, 6 and Corollary 2 also by `note_descent.md` |
+| A6, Theorem 9(a) | Theorem 12(b) | — | VALID | PROVED at level 2: own proofs of Lemmas 1–3, own certificate for (3.2) with δ = 0.005 (1025 nodes, ball arithmetic at and between the nodes), own passage to L log L (Sections 18, 19, 20.1, 20.2) |
+| A6, Theorem 9(b), (c) | Theorem 11(e) | — | VALID | PROVED: (a) ⟹ (b) ⟹ (c) at level 1 (Sections 13(b), 15, 16), with (a) at level 2 |
+| A6, Proposition 10 (criterion for all n, m) | — | — | VALID | PROVED at level 2 (Sections 18, 20.1, 20.2, 16) |
 
 ## Issues of the hostile audit and where they are carried out
 
@@ -69,14 +76,14 @@ No fatal issue, nothing "to be fixed". The six remarks:
 ## What the integrator has checked
 
 * **Different weights.** The proofs of the blind reader were derived again line by line while the paper was written. No gap was found. Both paper auditors derived them again, too: VALID. The exponents were tested in exact arithmetic for 6000 random exponent vectors and all index sets (`code_integrator/exponents.py`): e(I) ≥ 𝔢, κ(I) ≥ 𝔫, the equivalences for m = 2, 3, 4 and all m ≥ 5, and the table for p_1 = … = p_m = p′.
-* **A6, A4.** The constructor's program for the certificate of A6 and the auditor's programs for A4 and A6 were run once more on another machine, with the result "verified" (`code_integrator/certificates.log`). The texts A4, A5 and A6 were *not* derived again by the integrator.
-* **Not checked:** the errata program (not received).
+* **A6, A4.** The constructor's program for the certificate of A6 and the auditor's programs for A4 and A6 were run once more on another machine, with the result "verified" (`code_integrator/certificates.log`). The certificate of the blind reader was computed again with his programs and passed his check (`code_integrator/blind_certificate.log`). So the inequality (3.2) for n = 3, m = 2 has two different certificates and three checking programs. The texts A4, A5 and A6 were *not* derived again by the integrator; of the blind report he read Sections 13(b) and 15–20.
+* **Errata of constructor B.** The programs in `code_B/` were run once more: same table, "verified" (`code_integrator/errata_B.log`).
 
 ## Where the results are recorded
 
-* Sheet N028: short items for B2, B3 and A5 (pairs in the integration package; group "now"). For A4 and A6 a second group of pairs is ready; it may be used only when a blind reconstruction of **both** texts says PROVED.
-* Paper: B2 and B3 are in `paper/sparse-information-loss-different-weights-2` ("Part II", 15 pages, final, passed two independent paper audits on 30 December 2026). The existing papers are not changed. A5 is in no paper; if A4 and A6 are confirmed, A4–A6 together are material for a separate paper on L log L theorems in higher dimensions.
+* Sheet N028: B2, B3 and A5 in Theorems 11(d), 13(d), (e); A6 in Theorems 11(e) and 12(b), marked "computer-assisted"; A4 in a remark after Theorem 11, marked "claimed, not verified".
+* Paper: B2 and B3 are in `paper/sparse-information-loss-different-weights-2` ("Part II", 15 pages, final, passed two independent paper audits on 30 December 2026). The existing papers are not changed. A5 and A6 are in no paper. Together with `note_descent.md` they are material for one separate paper on L log L theorems in higher dimensions, a continuation of `paper/multilinear-llogl`; not started.
 
 ## Recorded
 
-30 December 2026, 11:08 PT. Published in commit 5076e0d02 (10:49 PT). Entered: `problems.yaml` (N028; its target stays `sparse-information-loss-5B`), `catalog/openness/A2_weights.md` (P103-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N028 stays **solved**; no count changed. The texts A4 and A6 are not entered as results.
+30 December 2026, 11:08 PT. Published in commit 5076e0d02 (10:49 PT). Entered: `problems.yaml` (N028; its target stays `sparse-information-loss-5B`), `catalog/openness/A2_weights.md` (P103-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N028 stays **solved**; no count changed. The texts A4 and A6 were not entered as results then.
