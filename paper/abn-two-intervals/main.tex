@@ -1,0 +1,474 @@
+% Curated by Paata Ivanisvili
+% Theorem 1.1 with Sections 2-7: hostile audit and blind reconstruction (level 1, 29 December 2026) passed.
+% Theorem 1.2 (Section 8, equality) was added during the integration and has not been checked by a second reader; nothing else depends on it except the word "strict" in Corollary 1.3.
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two intervals of equal length against an arbitrary set in the uncertainty principle},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+
+\begin{document}
+
+\title[Two intervals of equal length against an arbitrary set]{Two intervals of equal length against an arbitrary set\\ in the uncertainty principle}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A38; Secondary 30H10, 33E10, 47B35, 94A12}
+\keywords{uncertainty principle, Amrein--Berthier--Nazarov inequality, time and band limiting, prolate spheroidal functions, Boole transformation}
+
+\begin{abstract}
+For sets $E,\Sigma\subset\R$ of finite positive measure let $P_E$ be the multiplication by the indicator function of $E$, and let $P_\Sigma$ be the Fourier multiplier with the indicator function of $\Sigma$. We prove that $\norm{P_\Sigma P_E}\le\norm{P_IP_J}$ for intervals $J,I$ with $\abs J=\abs E$, $\abs I=\abs\Sigma$, if one of the sets $E,\Sigma$ is a union of two intervals of equal length, at any distance, and the other set is arbitrary. Equality holds only if both sets are intervals. When $E$ is one interval, the inequality is a theorem of Abreu and Speckbacher, which was conjectured by Donoho and Stark; our proof is different and covers this case. As a consequence, the best constant in the Amrein--Berthier--Nazarov inequality for such a pair is at most $A(1+\abs E\abs\Sigma)^{-1/2}e^{\pi\abs E\abs\Sigma}$ with an absolute constant $A$. The proof consists of one identity. It writes $\norm{P_IP_J}^2\norm f^2-\int_\Sigma\abs{\hat f}^2$ as the integral of a square with a positive density. The density comes from the prolate spheroidal function of the two intervals, and the set $\Sigma$ enters through a rational map of Boole that sends $\Sigma$ onto one interval.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The result}
+Let $\hat f(\xi)=\int_\R f(x)e^{-2\pi ix\xi}\,dx$. For a measurable set $E\subset\R$ let $P_Ef=\one_Ef$, and for a measurable set $\Sigma\subset\R$ let $P_\Sigma$ be the Fourier multiplier, $\widehat{P_\Sigma f}=\one_\Sigma\hat f$. The sets on the time side are called $E$ or $J$, those on the frequency side $\Sigma$ or $I$. If $0<\abs E,\abs\Sigma<\infty$, then $P_\Sigma P_E$ is a Hilbert--Schmidt operator on $L^2(\R)$, and
+\[
+\norm{P_\Sigma P_E}^2=\max\Bigl\{\int_\Sigma\abs{\hat f}^2:\ f\in L^2(E),\ \norm f_2=1\Bigr\}<1 .
+\]
+Here $L^2(E)$ is the space of the functions in $L^2(\R)$ that vanish outside $E$. For intervals $J,I$ the norm depends only on the product $\abs J\abs I$, by translations and dilations; we put
+\begin{equation}\label{lam0}
+\lambda_0(T)=\norm{P_IP_J}^2\qquad\text{for intervals $J,I$ with $\abs J\abs I=T$.}
+\end{equation}
+
+\begin{theorem}\label{t:main}
+Let $c>0$ and $x_1\le x_2$. Let $E=E_1\cup E_2$ be a measurable set with $E_1\subset[x_1-c,x_1]$, $E_2\subset[x_2,x_2+c]$, $\abs E>0$, and let $\Sigma\subset\R$ be a measurable set with $0<\abs\Sigma<\infty$. Then
+\[
+\norm{P_\Sigma P_E}^2\le\lambda_0(2c\abs\Sigma).
+\]
+In particular, if $E$ is a union of two intervals of equal length, at any distance, then $\norm{P_\Sigma P_E}\le\norm{P_IP_J}$ for all intervals $J,I$ with $\abs J=\abs E$ and $\abs I=\abs\Sigma$. The same holds if $\Sigma$ is a union of two intervals of equal length and $E$ is an arbitrary measurable set with $0<\abs E<\infty$.
+\end{theorem}
+
+\begin{theorem}\label{t:eq}
+In the first statement of Theorem~\textup{\ref{t:main}} equality holds if and only if, up to null sets, $\Sigma$ is an interval and $E$ is an interval of length $2c$. So the inequality is strict if $E$ is a union of two intervals of equal length at a positive distance.
+\end{theorem}
+
+In the first statement the comparison interval has the length $2c$, which may be larger than $\abs E$. For two full intervals of length $c$ the bound $\lambda_0(\abs E\abs\Sigma)$ is the best one that does not depend on the distance, since it is attained at distance $0$.
+
+The Amrein--Berthier--Nazarov inequality \cite{AB,N93} says that for all measurable $E,\Sigma\subset\R$ of finite measure there is a constant $C<\infty$ with
+\begin{equation}\label{abn}
+\norm f_2^2\le C\Bigl(\int_{\R\setminus E}\abs f^2+\int_{\R\setminus\Sigma}\abs{\hat f}^2\Bigr)\qquad(f\in L^2(\R)).
+\end{equation}
+Let $C(E,\Sigma)$ be the best constant.
+
+\begin{corollary}\label{c:abn}
+Let one of the sets $E,\Sigma$ be a union of two intervals of equal length, at any distance, and let the other one be any measurable set of finite positive measure. Let $J,I$ be intervals with $\abs J=\abs E$, $\abs I=\abs\Sigma$, and let $T=\abs E\abs\Sigma$. Then
+\[
+C(E,\Sigma)\le C(J,I)=\frac1{1-\sqrt{\lambda_0(T)}}\le\frac{A\,e^{\pi T}}{\sqrt{1+T}}
+\]
+with an absolute constant $A$. The first inequality is strict if the two intervals have a positive distance.
+\end{corollary}
+
+So for these pairs the worst case is one interval on each side, and the exponent $\pi$ cannot be lowered in a bound that holds for all distances.
+
+\subsection{Known results}\label{s:known}
+\emph{One interval.} If $x_1=x_2$, then $E$ is a subset of an interval of length $2c$. In this case Theorem~\ref{t:main} is a theorem of Abreu and Speckbacher \cite[Theorem~1.1]{AS}, which confirms a conjecture of Donoho and Stark \cite[Conjecture~1]{DS1}. It was known before for $\abs E\abs\Sigma\le0.8$ \cite{DS2} and for $\abs E\abs\Sigma\le1$ \cite{BG}. The proof in \cite{AS} treats first trigonometric polynomials on the circle, by a variational argument, and then passes to the limit. Our proof is different, and it covers this case. The equality case for one interval is stated, with an indication of a proof, by Zelent \cite{Zel}, who uses it for a sharp stability theorem.
+
+\emph{Two intervals.} We found no statement like Theorem~\ref{t:main} for $x_1<x_2$ in the literature. Donoho and Stark \cite[Theorem~10]{DS1} proved a limit statement: if one set is an interval and the other one is a union of $n$ intervals of equal length whose distances tend to infinity, then $\norm{P_\Sigma P_E}$ tends to its value for one of the $n$ intervals.
+
+\emph{Two general sets.} Nazarov \cite[Theorem~2.2]{N93} proved $C(E,\Sigma)\le130e^{66\abs E\abs\Sigma}$, and he raised the question of the best exponent. It is at least $\pi$ (take one interval on each side) and at most $8\log2=5.545\ldots$ \cite{Iv}. The value $\pi$ was known if one of the sets is an interval (\cite{AS}, and \cite{Iv} with a factor $e^{\eta\abs E\abs\Sigma}$). Theorem~\ref{t:main} does not improve the bound for two general sets.
+
+\subsection{Idea of the proof}\label{s:idea}
+Let $f=f_1+f_2$ with $f_i\in L^2(E_i)$. Put $\abs\Sigma=2\beta$, $I=[-\beta,\beta]$, $J=[-c,c]$, $\lambda=\lambda_0(4c\beta)$. Let first $\Sigma$ be a finite union of intervals. There is a real rational function $m(\xi)=\xi+d-\sum_kc_k/(\xi-\mu_k)$, $c_k>0$, with $\Sigma=\{\xi\in\R:\abs{m(\xi)}\le\beta\}$; Boole \cite{Boo} observed that such maps preserve the Lebesgue measure on $\R$. We prove the identity
+\begin{equation}\label{ident0}
+\lambda\bigl(\norm{f_1}_2^2+\norm{f_2}_2^2\bigr)-\int_\Sigma\abs{\hat f_1+\hat f_2}^2
+=\int_\R D(m(\xi))\,\bigl|\hat f_1(\xi)-\theta(m(\xi))\hat f_2(\xi)\bigr|^2\,d\xi ,
+\end{equation}
+where $D$ and $\theta$, $\abs\theta=1$, are explicit functions on $\R$ that depend only on $c$ and $\beta$. They are built from the prolate spheroidal function of the pair $J,I$. The identity holds because of analyticity: the terms that have to vanish are integrals over $\R$ of functions in the Hardy space $H^1$ of the lower half-plane. Here one uses $\abs{\im m(\xi)}\ge\abs{\im\xi}$ and $x_1\le x_2$, and essentially nothing else about $\Sigma$ and the distance. The main point is then the inequality $D>0$. It is a statement about one special function, and we prove it with the differential equation of the prolate function, which holds in both variables.
+
+That the two intervals have the same length is used in the construction of $D$ and $\theta$: the point where the two halves of $J$ meet is the centre of symmetry of the prolate function.
+
+\subsection{What is not proved}\label{s:open}
+We do not know whether $\norm{P_\Sigma P_E}\le\norm{P_IP_J}$, $\abs J=\abs E$, $\abs I=\abs\Sigma$, holds for all sets of finite measure, nor whether the best exponent in \eqref{abn} for two general sets is $\pi$. Both questions are open already if $E$ is a union of two intervals of different lengths, or of three intervals, and $\Sigma$ is arbitrary. For two intervals of lengths $a<b$ Theorem~\ref{t:main} with $c=b$ gives $\norm{P_\Sigma P_E}^2\le\lambda_0(2b\abs\Sigma)$, that is, the exponent $\frac{2b}{a+b}\pi$ instead of $\pi$. For two intervals of equal length $b$ that are far apart the true exponent is smaller than $\pi\abs E\abs\Sigma$; we do not study its dependence on the distance.
+
+\subsection{Notation}\label{s:not}
+We write $e(z)=e^{2\pi iz}$ for $z\in\C$, $\C_-=\{z:\im z<0\}$, $g^\sharp(z)=\overline{g(\bar z)}$, and $\log^+=\max(\log,0)$. The letter $K$ denotes positive constants that may change from line to line; they may depend on $c$, $\beta$ and $\Sigma$. For $p\in\{1,2\}$ let $H^p=H^p(\C_-)$ be the Hardy space of the analytic functions $H$ in $\C_-$ with $\sup_{\eta>0}\int_\R\abs{H(x-i\eta)}^pdx<\infty$. We use the following facts \cite[Chapter~II]{Gar}. The boundary values $H(x)=\lim_{\eta\to0+}H(x-i\eta)$ exist for almost every $x\in\R$ and are in $L^p(\R)$. If $g\in L^2(0,\infty)$, then $z\mapsto\int_0^\infty g(t)e(-tz)\,dt$ is in $H^2$. The product of two functions in $H^2$ is in $H^1$. If $H\in H^1$, then
+\begin{equation}\label{h1}
+\int_\R H(x)\,dx=0 .
+\end{equation}
+
+\section{Boole's map}\label{s:boole}
+
+\begin{lemma}\label{l:boole}
+Let $\Sigma=\bigcup_{j=1}^N[l_j,r_j]$ with $l_1<r_1<l_2<\dots<l_N<r_N$, let $\abs\Sigma=2\beta$, and let $P$ be the set of the $2N$ end points. Put $A(\xi)=\prod_j(\xi-l_j)$, $B(\xi)=\prod_j(\xi-r_j)$ and $m=\beta(A+B)/(A-B)$. There are $d\in\R$, $c_k>0$ and $\mu_k\in(r_k,l_{k+1})$, $1\le k\le N-1$, with
+\begin{equation}\label{mform}
+m(\xi)=\xi+d-\sum_{k=1}^{N-1}\frac{c_k}{\xi-\mu_k}
+\end{equation}
+\textup{(}for $N=1$ there is no sum, and $m(\xi)=\xi-\frac{l_1+r_1}2$\textup{)}. Moreover:
+\begin{enumerate}
+\item[(a)] $m(l_j)=-\beta$, $m(r_j)=\beta$, $m'\ge1$ on $\R\setminus\{\mu_k\}$, and $\Sigma=\{\xi\in\R\setminus\{\mu_k\}:\abs{m(\xi)}\le\beta\}$;
+\item[(b)] if $\xi\in\C_-$, then $m(\xi)\in\C_-$ and $\abs{\im m(\xi)}\ge\abs{\im\xi}$;
+\item[(c)] there is $\kappa>0$ with $\abs{m(\xi)\mp\beta}\ge\kappa\min\bigl(1,\min_{p\in P}\abs{\xi-p}\bigr)$ for all $\xi\in\C\setminus\{\mu_k\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The polynomial $A-B$ has degree $N-1$ and the leading coefficient $\sum_j(r_j-l_j)=2\beta$. We have $(A-B)(r_j)=A(r_j)$, which has the sign $(-1)^{N-j}$, and $(A-B)(l_{j+1})=-B(l_{j+1})$, which has the sign $(-1)^{N-j+1}$. So $A-B$ has a zero $\mu_j$ in $(r_j,l_{j+1})$ for $1\le j\le N-1$; these are all zeros, they are simple, and
+\begin{equation}\label{signs}
+(A-B)'(\mu_j)\ \text{ has the sign }\ (-1)^{N-j+1}.
+\end{equation}
+The function $m$ is real on $\R$, and $m(\xi)=\xi+O(1)$ as $\xi\to\infty$. At $\mu_j$ we have $A=B$, and $A(\mu_j)$ has the sign $(-1)^{N-j}$. So $m$ has a simple pole at $\mu_j$, and by \eqref{signs} its residue $2\beta A(\mu_j)/(A-B)'(\mu_j)$ is negative; we call it $-c_j$. The difference of $m(\xi)$ and $\xi-\sum_kc_k/(\xi-\mu_k)$ is a polynomial that is bounded at $\infty$, hence a real constant $d$. This is \eqref{mform}. For $N=1$ the formula for $m$ gives $d=-(l_1+r_1)/2$.
+
+(a) We have
+\begin{equation}\label{mpm}
+m+\beta=\frac{2\beta A}{A-B},\qquad m-\beta=\frac{2\beta B}{A-B},
+\end{equation}
+so $m(l_j)=-\beta$ and $m(r_j)=\beta$. By \eqref{mform}, $m'=1+\sum_kc_k(\xi-\mu_k)^{-2}\ge1$. Hence $m$ increases from $-\infty$ to $\infty$ on each of the $N$ components of $\R\setminus\{\mu_k\}$. The $j$-th component contains exactly one of the intervals of $\Sigma$, namely $[l_j,r_j]$, and there $\abs m\le\beta$ exactly on $[l_j,r_j]$.
+
+(b) By \eqref{mform}, $\im m(\xi)=\bigl(1+\sum_kc_k\abs{\xi-\mu_k}^{-2}\bigr)\im\xi$.
+
+(c) By \eqref{mpm}, the function $m-\beta$ has no other zeros in $\C$ than the $r_j$; these are simple zeros, and $m-\beta$ tends to $\infty$ at $\infty$ and at the points $\mu_k$. So $\min(1,\min_j\abs{\xi-r_j})/\abs{m(\xi)-\beta}$ extends to a continuous function on the Riemann sphere and is bounded. The same holds for $m+\beta$ and the points $l_j$.
+\end{proof}
+
+By (a) the set $\{\xi\in\R:\abs{m(\xi)}\le\beta\}$ has the same measure as $[-\beta,\beta]$; more generally $m$ preserves the Lebesgue measure on $\R$. This is due to Boole \cite{Boo}; see also Letac \cite{Let}. We shall not use it.
+
+\section{The prolate spheroidal function}\label{s:prol}
+
+Let $c,\beta>0$, $J=[-c,c]$, $I=[-\beta,\beta]$ and $\omega=2\pi\beta$. The following facts are classical \cite{SP}; we include the proof.
+
+\begin{lemma}\label{l:prol}
+There are an even entire function $\psi$, real on $\R$, and numbers $\lambda\in(0,1)$, $\nu>0$ such that:
+\begin{enumerate}
+\item[(a)] $\bigl((c^2-t^2)\psi'(t)\bigr)'=-\omega^2(M-t^2)\psi(t)$ for $t\in\C$, where $M=\int_0^ct^2\psi\,dt\big/\int_0^c\psi\,dt\in(0,c^2)$;
+\item[(b)] $\psi>0$ on $J$, and $\psi'<0$ on $(0,c)$;
+\item[(c)] $\Psi(y):=\int_J\psi(t)e(-ty)\,dt=\nu\,\psi(cy/\beta)$ for $y\in\C$; so $\Psi>0$ on $I$;
+\item[(d)] $\displaystyle\int_I\Psi(y)e(ty)\,dy=\lambda\psi(t)$ for $t\in\C$, and $\displaystyle\int_I\Psi(y')\,\frac{\sin2\pi c(y-y')}{\pi(y-y')}\,dy'=\lambda\Psi(y)$ for $y\in\R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Consider the self-adjoint operator $\mathcal Lu=-((c^2-t^2)u')'+\omega^2t^2u$ in $L^2(J)$ with the boundary condition $(c^2-t^2)u'(t)\to0$ as $t\to\pm c$. It is bounded from below and has a discrete spectrum. Its lowest eigenvalue, which we write as $\omega^2M$, is simple, and it has an eigenfunction $\psi$ with $\psi>0$ on $(-c,c)$. As $\mathcal L$ commutes with $t\mapsto-t$, $\psi$ is even. The points $\pm c$ are regular singular points of the equation $\mathcal L\psi=\omega^2M\psi$, with the double exponent $0$. By the boundary condition $\psi$ is analytic at $\pm c$. If $\psi(c)=0$, the recursion for the coefficients of the power series at $c$ gives $\psi\equiv0$. So $\psi>0$ on $J$.
+
+Let $k(s,t)=e^{-i\omega st/c}$. A computation gives
+\[
+-\partial_t\bigl((c^2-t^2)\partial_tk\bigr)+\omega^2t^2k=\Bigl(\omega^2s^2+\omega^2t^2-\frac{\omega^2s^2t^2}{c^2}-\frac{2i\omega st}c\Bigr)k ,
+\]
+which is symmetric in $s$ and $t$. Let $\mathcal Fu(s)=\int_Jk(s,t)u(t)\,dt$. Two integrations by parts, without boundary terms, give $\mathcal L\mathcal F\psi=\mathcal F\mathcal L\psi=\omega^2M\,\mathcal F\psi$ on $J$. The function $\mathcal F\psi$ is entire, so it satisfies the boundary condition, and since the eigenvalue is simple, $\mathcal F\psi=\nu\psi$ on $J$. At $0$ we get $\nu=\int_J\psi/\psi(0)>0$. So $\nu^{-1}\mathcal F\psi$ is an entire function that extends $\psi$; it is even and real on $\R$. With $s=cy/\beta$ the equation $\mathcal F\psi=\nu\psi$ becomes (c), because $\omega st/c=2\pi yt$. By (c) and evenness
+\[
+\int_I\Psi(y)e(ty)\,dy=\frac{\nu\beta}c\int_J\psi(s)e^{i\omega ts/c}\,ds=\frac{\beta\nu^2}c\,\psi(t),
+\]
+which is the first part of (d) with $\lambda=\beta\nu^2/c>0$. Multiplication by $e(-ty)$ and integration over $t\in J$ gives the second part.
+
+The first part of (d) also gives $\int_I\Psi^2=\int_J\psi(t)\int_I\Psi(y)e(ty)\,dy\,dt=\lambda\int_J\psi^2$. Since $\Psi$ is the Fourier transform of $\psi\one_J$ and does not vanish on a set of positive measure, $\int_I\Psi^2<\int_\R\Psi^2=\int_J\psi^2$. So $\lambda<1$.
+
+The equation in (a) is $\mathcal L\psi=\omega^2M\psi$. Let $q=(c^2-t^2)\psi'$. Then $q(0)=q(c)=0$, and integration of (a) over $(0,c)$ gives $\int_0^c(M-t^2)\psi=0$, which is the formula for $M$. So $0<M<c^2$, $q'<0$ on $(0,\sqrt M)$ and $q'>0$ on $(\sqrt M,c)$. Hence $q<0$ on $(0,c)$.
+\end{proof}
+
+By (d) and Plancherel's theorem the restriction of $\psi$ to $\R$ is in $L^2(\R)$, and it is bounded together with all its derivatives. We shall see in Section~\ref{s:end} that $\lambda=\lambda_0(4c\beta)$.
+
+\section{The functions \texorpdfstring{$b$, $b_t$, $D$, $\theta$ and $\Phi$}{b, bt, D, theta and Phi}}\label{s:b}
+
+In this section and the next one $c,\beta>0$ are fixed, and $\psi,\Psi,\lambda,M,\omega$ are as in Lemma~\ref{l:prol}. Put
+\[
+b(z)=\int_0^c\psi(t)e(-tz)\,dt\quad(z\in\C),\qquad b_t(z)=\int_c^\infty\psi(t)e(-tz)\,dt,\quad b_\infty(z)=b(z)+b_t(z)\quad(z\in\C_-).
+\]
+The function $b$ is entire. For $z\in\C_-$ and $u\ge0$ we have $\int_u^\infty e(t(y'-z))\,dt=e(-u(z-y'))/(2\pi i(z-y'))$. So Lemma~\ref{l:prol}(d) gives, for $z\in\C_-$,
+\begin{equation}\label{cauchy}
+b_\infty(z)=\frac1{2\pi i\lambda}\int_I\frac{\Psi(y')}{z-y'}\,dy',\qquad
+b_t(z)=\frac1{2\pi i\lambda}\int_I\frac{\Psi(y')\,e(-c(z-y'))}{z-y'}\,dy' .
+\end{equation}
+Let $\Lambda(z)=1+\log^+\abs{z-\beta}^{-1}+\log^+\abs{z+\beta}^{-1}$.
+
+\begin{lemma}\label{l:bt}
+The functions $b_\infty$ and $b_t$ extend continuously to $\{\im z\le0\}\setminus\{\pm\beta\}$, and analytically across each of the three components of $\R\setminus\{\pm\beta\}$. For $\im z\le0$, $z\ne\pm\beta$,
+\[
+\abs{b_t(z)}\le Ke^{-2\pi c\abs{\im z}}(1+\abs z)^{-1}\Lambda(z).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $g$ be entire and $G(z)=\int_Ig(y')/(z-y')\,dy'$. For $z\in\C_-$
+\[
+G(z)=\int_I\frac{g(y')-g(z)}{z-y'}\,dy'+g(z)\log\frac{z+\beta}{z-\beta}
+\]
+with the principal branch of the logarithm. The first term is entire. This gives the extension, and $\abs{G(z)}\le K\Lambda(z)$ for $\abs z\le2\beta+1$. If $\abs z\ge2\beta+1$, then $\abs{z-y'}\ge\abs z/2$ on $I$ and $\abs{G(z)}\le K/\abs z$. We apply this to $g=\Psi$ and to $g(y')=\Psi(y')e(cy')$, and use $\abs{e(-cz)}=e^{-2\pi c\abs{\im z}}$.
+\end{proof}
+
+On $\R$ we write $b=X-iS$ with
+\[
+X(y)=\int_0^c\psi(t)\cos(2\pi ty)\,dt=\tfrac12\Psi(y),\qquad S(y)=\int_0^c\psi(t)\sin(2\pi ty)\,dt .
+\]
+
+\begin{lemma}\label{l:b}
+\textup{(i)} $b(z)\ne0$ for $\im z\le0$, and there is $\kappa>0$ with $\abs{b(z)}\ge\kappa/(1+\abs z)$ for these $z$.
+\textup{(ii)} $S(y)>0$ for $y>0$.
+\textup{(iii)} $\re b_t(y)=\lambda^{-1}(\one_I(y)-\lambda)X(y)$ for $y\in\R\setminus\{\pm\beta\}$.
+\end{lemma}
+
+\begin{proof}
+(i), (ii) Integration by parts and $\psi(0)=\psi(c)+\int_0^c\abs{\psi'}$ give for all $z\in\C$
+\begin{equation}\label{parts}
+2\pi iz\,b(z)=\psi(0)-\psi(c)e(-cz)+\int_0^c\psi'(t)e(-tz)\,dt=\psi(c)\bigl(1-e(-cz)\bigr)+\int_0^c\abs{\psi'(t)}\bigl(1-e(-tz)\bigr)dt .
+\end{equation}
+Let $\im z\le0$, $z\ne0$. Then $\abs{e(-tz)}\le1$ for $t\ge0$, and $e(-tz)\ne1$ for almost all $t\in(0,c)$. So the real part of the right side is positive, and $b(z)\ne0$. Also $b(0)=\int_0^c\psi>0$. As $\abs z\to\infty$ in $\{\im z\le0\}$, $\int_0^c\psi'(t)e(-tz)\,dt\to0$ by the Riemann--Lebesgue lemma, hence $\liminf\abs{2\pi z\,b(z)}\ge\psi(0)-\psi(c)>0$. This proves (i). For $z=y>0$ the real part of the left side of \eqref{parts} is $2\pi yS(y)$, which proves (ii).
+
+(iii) Let $z=y-i\eta$ and $\eta\to0+$ in the second formula of \eqref{cauchy}. By the Plemelj formula $\lim_{\eta\to0+}(x-i\eta)^{-1}=\mathrm{p.v.}\,x^{-1}+\pi i\delta_0$,
+\[
+b_t(y)=\frac1{2\pi i\lambda}\Bigl(\mathrm{p.v.}\!\int_I\frac{\Psi(y')e(-c(y-y'))}{y-y'}\,dy'+\pi i\one_I(y)\Psi(y)\Bigr).
+\]
+The real part is
+\[
+\re b_t(y)=-\frac1{2\lambda}\int_I\Psi(y')\frac{\sin2\pi c(y-y')}{\pi(y-y')}\,dy'+\frac1{2\lambda}\one_I(y)\Psi(y)=\frac1{2\lambda}\bigl(\one_I(y)-\lambda\bigr)\Psi(y)
+\]
+by Lemma~\ref{l:prol}(d), and $\frac12\Psi=X$.
+\end{proof}
+
+By Lemma~\ref{l:b}(i) we may put
+\begin{align}
+\theta&=\frac{\bar b}b\quad\text{on }\R,\qquad\abs\theta=1,\notag\\
+D&=\lambda-\one_I+2\lambda\re\frac{b_t}b\quad\text{on }\R\setminus\{\pm\beta\},\label{D}\\
+\Phi&=\lambda\Bigl(1+\frac{b_t}b-\frac{b^\sharp b_t}{b^2}\Bigr)\quad\text{on }\{\im z\le0\}\setminus\{\pm\beta\}.\label{Phi}
+\end{align}
+
+\begin{lemma}\label{l:Phi}
+The functions $b_t/b$ and $\Phi$ are analytic in $\C_-$ and continuous on $\{\im z\le0\}\setminus\{\pm\beta\}$, and there
+\begin{equation}\label{growth}
+\Bigl|\frac{b_t(z)}{b(z)}\Bigr|\le Ke^{-2\pi c\abs{\im z}}\Lambda(z),\qquad\abs{\Phi(z)}\le K\Lambda(z).
+\end{equation}
+Moreover $\one_I-\Phi=D\theta$ on $\R\setminus\{\pm\beta\}$.
+\end{lemma}
+
+\begin{proof}
+The first bound follows from Lemma~\ref{l:bt} and Lemma~\ref{l:b}(i). For $\im z\le0$ we have $b^\sharp(z)=\int_0^c\psi(t)e(tz)\,dt$ and $\abs{e(tz)}\le e^{2\pi c\abs{\im z}}$ for $0\le t\le c$; an integration by parts gives $\abs{b^\sharp(z)}\le Ke^{2\pi c\abs{\im z}}/(1+\abs z)$. Hence
+\[
+\Bigl|\frac{b^\sharp b_t}{b^2}\Bigr|\le K\,\frac{e^{2\pi c\abs{\im z}}}{1+\abs z}\cdot\frac{e^{-2\pi c\abs{\im z}}\Lambda(z)}{1+\abs z}\cdot(1+\abs z)^2=K\Lambda(z).
+\]
+On $\R$ we have $b^\sharp=\bar b$ and $b\,D\theta=(\lambda-\one_I)\bar b+\lambda b_t\bar b/b+\lambda\bar b_t$. Therefore
+\[
+b\,(\Phi-\one_I+D\theta)=(\lambda-\one_I)(b+\bar b)+\lambda(b_t+\bar b_t)=2(\lambda-\one_I)X+2\lambda\re b_t=0
+\]
+by Lemma~\ref{l:b}(iii).
+\end{proof}
+
+\section{Positivity of the density}\label{s:pos}
+
+\begin{proposition}\label{p:pos}
+$D>0$ on $\R\setminus I$, and $D\ge1-\lambda>0$ on $(-\beta,\beta)$.
+\end{proposition}
+
+\begin{proof}
+Since $\abs{b_\infty}^2=\abs b^2+\abs{b_t}^2+2\re(\bar bb_t)$ and $\re(b_t/b)=\re(\bar bb_t)/\abs b^2$, we have
+\begin{equation}\label{Dalt}
+D=\lambda\,\frac{\abs{b_\infty}^2-\abs{b_t}^2}{\abs b^2}-\one_I .
+\end{equation}
+
+\emph{Outside $I$.} Let $\abs y>\beta$. For $y'\in I$ the number $y-y'$ has a constant sign, and $\Psi>0$ on $I$. As $e(cy')$ is not constant on $I$, \eqref{cauchy} gives
+\[
+\abs{b_t(y)}=\frac1{2\pi\lambda}\Bigl|\int_I\frac{\Psi(y')e(cy')}{y-y'}\,dy'\Bigr|<\frac1{2\pi\lambda}\int_I\frac{\Psi(y')}{\abs{y-y'}}\,dy'=\abs{b_\infty(y)} .
+\]
+So $D(y)>0$.
+
+\emph{Inside $I$.} On $(-\beta,\beta)$ let $R=-\im b_t$. By Lemma~\ref{l:b}(iii), $b_t=\frac{1-\lambda}\lambda X-iR$, so $\re(\bar bb_t)=\frac{1-\lambda}\lambda X^2+RS$, and
+\begin{equation}\label{Din}
+D-(1-\lambda)=\lambda-1+\frac{2(1-\lambda)X^2+2\lambda RS}{\abs b^2}-(1-\lambda)=\frac{2S\bigl(\lambda R-(1-\lambda)S\bigr)}{\abs b^2},
+\end{equation}
+because $\abs b^2=X^2+S^2$. As $\psi$ is real, $b(-y)=\overline{b(y)}$ and $b_t(-y)=\overline{b_t(y)}$. Hence $D$ is even, $R$ and $S$ are odd, and $D(0)=1-\lambda$. Since $S>0$ on $(0,\beta)$, it remains to show
+\begin{equation}\label{goal}
+\lambda R\ge(1-\lambda)S\qquad\text{on }(0,\beta).
+\end{equation}
+
+\emph{Step 1: reduction to $y=0$.} For $u(t,y)=e(-ty)$ one checks that
+\[
+\partial_y\bigl((\beta^2-y^2)\partial_yu\bigr)-4\pi^2c^2y^2u=\partial_t\bigl((c^2-t^2)\partial_tu\bigr)-\omega^2t^2u ;
+\]
+both sides are equal to $4\pi ity\,u-4\pi^2(\beta^2t^2+c^2y^2-t^2y^2)u$. We multiply by $\psi(t)$, integrate over $t\in(0,c)$, and integrate by parts twice on the right side. The boundary terms at $t=c$ vanish. At $t=0$ we use $\psi'(0)=0$ and $\partial_tu(0,y)=-2\pi iy$. With Lemma~\ref{l:prol}(a) this gives
+\[
+\bigl((\beta^2-y^2)b'\bigr)'+(\omega^2M-4\pi^2c^2y^2)b=2\pi ic^2\psi(0)y .
+\]
+Let $\mathcal Q u=((\beta^2-y^2)u')'+(\omega^2M-4\pi^2c^2y^2)u$. The real and the imaginary part of the last equation are
+\begin{equation}\label{odeXS}
+\mathcal Q X=0,\qquad\mathcal Q S=-2\pi c^2\psi(0)y .
+\end{equation}
+If we integrate over $t\in(c,\infty)$ instead, for complex $y\in\C_-$, there are no boundary terms: $c^2-t^2$ vanishes at $c$, the functions $\psi,\psi'$ are bounded on $\R$, and $e(-ty)$ decays exponentially as $t\to\infty$. So $\mathcal Q b_t=0$ in $\C_-$, and by Lemma~\ref{l:bt} also on $(-\beta,\beta)$. Hence $\mathcal Q R=0$ on $(-\beta,\beta)$.
+
+We have $X=\frac12\Psi>0$ on $[0,\beta)$. Let $F=(\beta^2-y^2)(R'X-RX')$ and $G=(\beta^2-y^2)(S'X-SX')$. By \eqref{odeXS} and $\mathcal QR=0$, $F$ is constant on $[0,\beta)$ and $G'=-2\pi c^2\psi(0)yX\le0$. Moreover $R(0)=S(0)=0$, $S'(0)=2\pi\int_0^ct\psi\,dt>0$, $F=\beta^2R'(0)X(0)$ and $G(0)=\beta^2S'(0)X(0)>0$. With $k=1/((\beta^2-y^2)X^2)$ we have $(R/X)'=Fk$ and $(S/X)'=Gk$, so for $0<y<\beta$
+\[
+\frac{R(y)}{X(y)}=F\int_0^yk,\qquad 0<\frac{S(y)}{X(y)}=\int_0^yGk\le G(0)\int_0^yk .
+\]
+Therefore, if $R'(0)\ge0$, then
+\begin{equation}\label{ratio}
+\frac{R(y)}{S(y)}\ge\frac F{G(0)}=\frac{R'(0)}{S'(0)}\qquad(0<y<\beta).
+\end{equation}
+
+\emph{Step 2: the point $y=0$.} Let $L(s)=\int_c^\infty\psi(t)e^{-st}\,dt=b_t(-is/2\pi)$ for $s>0$. By Lemma~\ref{l:bt} $L$ extends analytically to a neighbourhood of $[0,\infty)$; it is real, and $b_t(z)=L(2\pi iz)$ near $0$. So $R'(0)=-2\pi L'(0)$, and $L(0)=b_t(0)=\frac{1-\lambda}\lambda X(0)=\frac{1-\lambda}\lambda\int_0^c\psi\,dt>0$. The equation $\mathcal Qb_t=0$ becomes
+\begin{equation}\label{odeL}
+\bigl((\omega^2+s^2)L'\bigr)'=(c^2s^2+\omega^2M)L\qquad(s\ge0).
+\end{equation}
+We claim that $L>0$ on $[0,\infty)$. This is true at $0$, and also for large $s$, since $se^{cs}L(s)\to\psi(c)>0$ as $s\to\infty$. If the claim were false, $L$ would have a minimum $L(s_0)\le0$ with $s_0>0$ and $L'(s_0)=0$. If $L(s_0)=0$, then $L\equiv0$ by uniqueness, which is impossible. If $L(s_0)<0$, then \eqref{odeL} gives $L''(s_0)<0$, which is impossible at a minimum.
+
+Let $\mu=\sqrt M<c$ and $W(s)=(\omega^2+s^2)(L'(s)+\mu L(s))e^{-\mu s}$. By \eqref{odeL}, for $s>0$,
+\[
+W'=e^{-\mu s}\bigl[(c^2s^2+\omega^2\mu^2)L+2\mu sL-\mu^2(\omega^2+s^2)L\bigr]=e^{-\mu s}\bigl[(c^2-\mu^2)s^2+2\mu s\bigr]L>0 ,
+\]
+and $W(s)\to0$ as $s\to\infty$. Hence $W(0)<0$, that is, $-L'(0)>\mu L(0)$. By the Cauchy--Schwarz inequality and the formula for $M$ in Lemma~\ref{l:prol}(a)
+\[
+\int_0^ct\psi\,dt\le\Bigl(\int_0^c\psi\,dt\Bigr)^{1/2}\Bigl(\int_0^ct^2\psi\,dt\Bigr)^{1/2}=\mu\int_0^c\psi\,dt .
+\]
+Consequently
+\[
+\frac{R'(0)}{S'(0)}=\frac{-L'(0)}{\int_0^ct\psi\,dt}>\frac{\mu L(0)}{\mu\int_0^c\psi\,dt}=\frac{1-\lambda}\lambda .
+\]
+In particular $R'(0)>0$, and \eqref{ratio} gives \eqref{goal}, even with strict inequality.
+\end{proof}
+
+\section{The identity}\label{s:ident}
+
+Let $\Sigma$, $m$ and the set $P$ of end points be as in Lemma~\ref{l:boole}, $\abs\Sigma=2\beta$, and let $c>0$. Put $\Lambda_P(\xi)=1+\sum_{p\in P}\log^+\abs{\xi-p}^{-1}$.
+
+\begin{lemma}\label{l:H1}
+Let $H\in H^1(\C_-)$ be bounded in $\C_-$. Let $q$ be analytic in $\C_-$ with $\abs q\le K\Lambda_P$, and suppose that $q$ has boundary values $q(x)=\lim_{\eta\to0+}q(x-i\eta)$ for almost every $x\in\R$. Then $qH\in H^1(\C_-)$, and $\int_\R q(x)H(x)\,dx=0$.
+\end{lemma}
+
+\begin{proof}
+For $\eta>0$ and $p\in\R$ we have $\abs{x-i\eta-p}\ge\abs{x-p}$ and $\int_\R\log^+\abs{x-p}^{-1}dx=2$. Hence $\int_\R\abs{qH(x-i\eta)}\,dx\le K\sup_{\eta'>0}\int_\R\abs{H(x-i\eta')}\,dx+4NK\sup_{\C_-}\abs H$. So $qH\in H^1$, and the assertion follows from \eqref{h1}.
+\end{proof}
+
+We apply the lemma to the functions
+\begin{equation}\label{q12}
+q_1(\xi)=e(c\xi)\,\frac{b_t}b(m(\xi)),\qquad q_2(\xi)=\Phi(m(\xi)).
+\end{equation}
+They satisfy its assumptions. Indeed, $m$ maps $\C_-$ into $\C_-$, so $q_1,q_2$ are analytic in $\C_-$ by Lemma~\ref{l:Phi}. By \eqref{growth} and Lemma~\ref{l:boole}(b), $\abs{q_1(\xi)}\le Ke^{2\pi c\abs{\im\xi}-2\pi c\abs{\im m(\xi)}}\Lambda(m(\xi))\le K\Lambda(m(\xi))$ and $\abs{q_2(\xi)}\le K\Lambda(m(\xi))$, and Lemma~\ref{l:boole}(c) gives $\Lambda(m(\xi))\le K\Lambda_P(\xi)$. If $x\in\R$ is not an end point of $\Sigma$ and not a pole of $m$, then $m$ is analytic at $x$, $m(x)\in\R\setminus\{\pm\beta\}$, and $q_1,q_2$ extend continuously to $x$. At the poles of $m$ the functions $q_1,q_2$ are bounded, but they have no limit there in general; this does not matter, since these are finitely many points.
+
+\begin{proposition}\label{p:ident}
+Let $\Sigma$ be a finite union of bounded intervals, $\abs\Sigma=2\beta$, let $m$ be its map, and let $D$, $\theta$, $\lambda$ be the objects of Sections~\textup{\ref{s:prol}} and~\textup{\ref{s:b}} for $c$ and $\beta$. Let $x_1\le x_2$, $f_1\in L^2([x_1-c,x_1])$ and $f_2\in L^2([x_2,x_2+c])$. Then
+\begin{equation}\label{ident}
+\lambda\bigl(\norm{f_1}_2^2+\norm{f_2}_2^2\bigr)-\int_\Sigma\abs{\hat f_1+\hat f_2}^2\,d\xi
+=\int_\R D(m(\xi))\,\bigl|\hat f_1(\xi)-\theta(m(\xi))\hat f_2(\xi)\bigr|^2\,d\xi .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By \eqref{D} and the bounds just proved, $\abs{D(m)}+\abs{\Phi(m)}\le K\Lambda_P$ on $\R$, up to finitely many points. As $\hat f_1,\hat f_2\in L^2(\R)\cap L^\infty(\R)$, all integrals below converge absolutely.
+
+The following functions are integrals $\int_0^cg(t)e(-t\xi)\,dt$ with $g\in L^2(0,c)$; so they are entire, they are bounded in $\C_-$, and they belong to $H^2(\C_-)$:
+\begin{equation}\label{four}
+e((x_1-c)\xi)\hat f_1,\qquad e(-x_1\xi)\hat f_1^{\,\sharp},\qquad e(x_2\xi)\hat f_2,\qquad e(-(x_2+c)\xi)\hat f_2^{\,\sharp}.
+\end{equation}
+The densities $g(t)$ are $f_1(x_1-c+t)$, $\overline{f_1(x_1-t)}$, $f_2(x_2+t)$ and $\overline{f_2(x_2+c-t)}$.
+
+\emph{The diagonal terms.} For $i=1,2$ let $H_i(\xi)=e(-c\xi)\hat f_i(\xi)\hat f_i^{\,\sharp}(\xi)$. This is the product of two of the functions in \eqref{four}, so $H_i\in H^1(\C_-)$, and $H_i$ is bounded in $\C_-$. On $\R$ we have $H_i=e(-c\xi)\abs{\hat f_i}^2$. By Lemma~\ref{l:H1}
+\[
+\int_\R\frac{b_t}b(m)\,\abs{\hat f_i}^2\,d\xi=\int_\R q_1H_i\,d\xi=0 .
+\]
+Since $\one_I(m(\xi))=\one_\Sigma(\xi)$ by Lemma~\ref{l:boole}(a), the definition \eqref{D} gives
+\begin{equation}\label{diag}
+\int_\R D(m)\abs{\hat f_i}^2\,d\xi=\int_\R(\lambda-\one_\Sigma)\abs{\hat f_i}^2\,d\xi=\lambda\norm{f_i}_2^2-\int_\Sigma\abs{\hat f_i}^2\,d\xi .
+\end{equation}
+
+\emph{The cross term.} Let $H_3=\hat f_2\hat f_1^{\,\sharp}$. The product of the second and the third function in \eqref{four} is $e((x_2-x_1)\xi)H_3(\xi)$. As $x_2\ge x_1$, we have $\abs{e(-(x_2-x_1)\xi)}\le1$ in $\C_-$. So $H_3$ is a bounded function in $H^1(\C_-)$. On $\R$ it is equal to $\hat f_2\overline{\hat f_1}$. By Lemma~\ref{l:H1} $\int_\R\Phi(m)\hat f_2\overline{\hat f_1}\,d\xi=\int_\R q_2H_3\,d\xi=0$, and since $D\theta=\one_I-\Phi$ by Lemma~\ref{l:Phi},
+\begin{equation}\label{cross}
+\int_\R D(m)\,\theta(m)\,\hat f_2\overline{\hat f_1}\,d\xi=\int_\Sigma\hat f_2\overline{\hat f_1}\,d\xi .
+\end{equation}
+
+\emph{Conclusion.} We have $\abs{\hat f_1-\theta(m)\hat f_2}^2=\abs{\hat f_1}^2+\abs{\hat f_2}^2-2\re\bigl(\theta(m)\hat f_2\overline{\hat f_1}\bigr)$, and $D$ is real. By \eqref{diag} and \eqref{cross} the right side of \eqref{ident} is
+\[
+\lambda\norm{f_1}_2^2+\lambda\norm{f_2}_2^2-\int_\Sigma\abs{\hat f_1}^2-\int_\Sigma\abs{\hat f_2}^2-2\re\int_\Sigma\hat f_2\overline{\hat f_1},
+\]
+which is the left side.
+\end{proof}
+
+\section{Proof of Theorem~\ref{t:main} and Corollary~\ref{c:abn}}\label{s:end}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:main}}]
+Let $\abs\Sigma=2\beta$, and let $\lambda$ be the number in Lemma~\ref{l:prol} for $c$ and $\beta$. Let $f\in L^2(E)$ and $f_i=f\one_{E_i}$. The set $E_1\cap E_2$ has measure zero, so $f=f_1+f_2$ and $\norm f_2^2=\norm{f_1}_2^2+\norm{f_2}_2^2$.
+
+If $\Sigma$ is a finite union of bounded intervals, then Proposition~\ref{p:ident} and Proposition~\ref{p:pos} give $\int_\Sigma\abs{\hat f}^2\le\lambda\norm f_2^2$, that is, $\norm{P_\Sigma P_E}^2\le\lambda$. For $x_1=x_2=0$, $E=J=[-c,c]$ and $\Sigma=I=[-\beta,\beta]$ this says $\lambda_0(4c\beta)\le\lambda$. On the other hand, $\int_I\Psi^2=\lambda\int_J\psi^2$ was shown in the proof of Lemma~\ref{l:prol}, and $\Psi$ is the Fourier transform of $\psi\one_J$. So $\lambda_0(4c\beta)\ge\lambda$. Hence
+\begin{equation}\label{lamlam}
+\lambda=\lambda_0(4c\beta)=\lambda_0(2c\abs\Sigma),
+\end{equation}
+and the first statement holds for finite unions $\Sigma$.
+
+Let now $\Sigma$ be any measurable set with $0<\abs\Sigma<\infty$; it may be unbounded, or have infinitely many components. There are finite unions $U_n$ of bounded intervals with $\abs{U_n\triangle\Sigma}\to0$. If $\abs{U_n}>\abs\Sigma$, we remove from $U_n$ a finite union of intervals of measure $\abs{U_n}-\abs\Sigma$; if $\abs{U_n}<\abs\Sigma$, we add an interval of length $\abs\Sigma-\abs{U_n}$ that is disjoint from $U_n$. This gives finite unions $\Sigma_n$ with $\abs{\Sigma_n}=\abs\Sigma$ and $\abs{\Sigma_n\triangle\Sigma}\to0$. After a Fourier transform $(P_\Sigma-P_{\Sigma_n})P_E$ is an integral operator, and the modulus of its kernel is $\one_{\Sigma\triangle\Sigma_n}(\xi)\one_E(x)$. So its norm is at most the Hilbert--Schmidt norm $(\abs{\Sigma\triangle\Sigma_n}\abs E)^{1/2}$, which tends to $0$. Hence $\norm{P_\Sigma P_E}^2=\lim\norm{P_{\Sigma_n}P_E}^2\le\lambda_0(2c\abs\Sigma)$.
+
+If $E$ is a union of two intervals of length $c$ without common inner points, then $E=[x_1-c,x_1]\cup[x_2,x_2+c]$ with $x_1\le x_2$, up to end points, and $\abs E=2c$. This gives the second statement. For the third one, $\norm{P_\Sigma P_E}=\norm{P_EP_\Sigma}$, and the Fourier transform turns the last operator into the product of the multiplication by $\one_\Sigma$ and the Fourier multiplier with $\one_{-E}$. So $\norm{P_\Sigma P_E}$ does not change if $(E,\Sigma)$ is replaced by $(\Sigma,-E)$, and we can apply the second statement.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{c:abn}}]
+Let $\rho=\norm{P_\Sigma P_E}<1$. For two orthogonal projections $P,Q$ with $\norm{PQ}=\rho$ one has $\norm{P+Q}=1+\rho$. The inequality \eqref{abn} says that $\norm f_2^2\le C\langle(2-P_E-P_\Sigma)f,f\rangle$. So $C(E,\Sigma)=1/(1-\rho)$ \cite[\S2.2]{N93}, which increases with $\rho$. The first inequality and its strictness follow from Theorems~\ref{t:main} and~\ref{t:eq}. By Fuchs \cite{Fuc} (see also Slepian \cite{Sle}) $1-\lambda_0(T)\sim2\sqrt2\,\pi\,T^{1/2}e^{-\pi T}$ as $T\to\infty$. Therefore
+\[
+\frac1{1-\sqrt{\lambda_0(T)}}=\frac{1+\sqrt{\lambda_0(T)}}{1-\lambda_0(T)}\sim\frac{e^{\pi T}}{\pi\sqrt{2T}}\qquad(T\to\infty).
+\]
+The function $\lambda_0$ is continuous on $(0,\infty)$, $\lambda_0<1$, and $\lambda_0(T)\le T$ by the Hilbert--Schmidt norm. So the left side is bounded on bounded sets of $T$, and the second inequality follows.
+\end{proof}
+
+\section{Equality}\label{s:eq}
+
+\begin{lemma}\label{l:mono}
+Let $J''$ be a bounded interval, $\Sigma$ a bounded measurable set of positive measure, $f\in L^2(J'')$, $\norm f_2=1$ and $\int_\Sigma\abs{\hat f}^2=\norm{P_\Sigma P_{J''}}^2$. Then $f\ne0$ almost everywhere on $J''$. The function $\lambda_0$ is strictly increasing.
+\end{lemma}
+
+\begin{proof}
+Let $\lambda=\norm{P_\Sigma P_{J''}}^2>0$. The function $f$ is an eigenfunction of $P_{J''}P_\Sigma P_{J''}$ with the eigenvalue $\lambda$. So on $J''$ it is equal to $\lambda^{-1}\int_\Sigma\hat f(\xi)e(x\xi)\,d\xi$, which is an entire function of $x$, since $\Sigma$ is bounded. It is not identically zero, so its zeros in $J''$ are a null set. Let now $J'\subset J$ be intervals with $\abs{J'}<\abs J$, and let $I$ be an interval. If $\norm{P_IP_{J'}}=\norm{P_IP_J}$, then a function in $L^2(J')$ for which the first norm is attained is one for $J$, too, and it vanishes on $J\setminus J'$. This contradicts the first part. So $\lambda_0(\abs{J'}\abs I)<\lambda_0(\abs J\abs I)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:eq}}]
+If $\Sigma$ is an interval and $E$ is an interval of length $2c$, equality holds by the definition of $\lambda_0$. Conversely, let $\norm{P_\Sigma P_E}^2=\lambda:=\lambda_0(2c\abs\Sigma)$ and $\abs\Sigma=2\beta$. The operator $P_\Sigma P_E$ is compact, so there is $f\in L^2(E)$ with $\norm f_2=1$ and $\int_\Sigma\abs{\hat f}^2=\lambda$.
+
+\emph{Step 1: $\Sigma$ is a finite union of bounded intervals, up to a null set.} The set $E$ is bounded, so $\hat f$ is the restriction of an entire function, and $\hat f(\xi)\to0$ as $\xi\to\pm\infty$ on $\R$. By Theorem~\ref{t:main}, $\int_{\Sigma'}\abs{\hat f}^2\le\lambda=\int_\Sigma\abs{\hat f}^2$ for every measurable $\Sigma'$ with $\abs{\Sigma'}=\abs\Sigma$. Hence there is a number $\tau\ge0$ with $\abs{\hat f}^2\ge\tau$ almost everywhere on $\Sigma$ and $\abs{\hat f}^2\le\tau$ almost everywhere on $\R\setminus\Sigma$. Here $\tau>0$, since $\hat f$ has only countably many zeros and $\abs{\R\setminus\Sigma}>0$. The function $\abs{\hat f}^2$ is real-analytic on $\R$, it is not constant, and it tends to $0$ at $\pm\infty$. So $\{\abs{\hat f}^2=\tau\}$ is a finite set, and up to null sets $\Sigma=\{\abs{\hat f}^2>\tau\}$ is a finite union of bounded intervals. We may assume that $\Sigma$ has the form in Lemma~\ref{l:boole}.
+
+\emph{Step 2: $\Sigma$ is an interval.} Let $f_i=f\one_{E_i}$. By \eqref{lamlam} the left side of \eqref{ident} is $0$, and $D(m)>0$ outside a finite set by Proposition~\ref{p:pos}. So
+\begin{equation}\label{eqcase}
+\hat f_1=\theta(m)\hat f_2\quad\text{almost everywhere on }\R .
+\end{equation}
+Since $\abs\theta=1$ and $f\ne0$, neither of the entire functions $\hat f_1,\hat f_2$ vanishes identically. The quotient $Q=\hat f_1/\hat f_2$ is meromorphic in $\C$, and $\abs Q=1$ almost everywhere on $\R$. So $Q$ has no poles on $\R$ and is continuous there. Suppose that $N\ge2$, and let $\mu$ be a pole of $m$. If $\xi$ increases to $\mu$, then $m(\xi)$ increases continuously to $+\infty$ and $\theta(m(\xi))=Q(\xi)\to Q(\mu)$. So $\theta(y)$ has a limit as $y\to+\infty$. On the other hand, let $w(y)=2\pi iy\,b(y)$. By \eqref{parts} and the Riemann--Lebesgue lemma $w(y)=\psi(0)-\psi(c)e(-cy)+o(1)$, and $\theta=\bar b/b=-\bar w/w$. For $cy\in\mathbb Z$, $y\to\infty$, we get $\theta(y)\to-1$. For $cy\in\frac14+\mathbb Z$ we get
+\[
+\theta(y)\to-\frac{\psi(0)-i\psi(c)}{\psi(0)+i\psi(c)}\ne-1,
+\]
+since $\psi(0),\psi(c)>0$. This is a contradiction. So $N=1$, $\Sigma$ is an interval, and $m(\xi)=\xi+d$.
+
+\emph{Step 3: $E$ is an interval of length $2c$.} By \eqref{eqcase} $\hat f_1(\xi)\,b(\xi+d)=\hat f_2(\xi)\,b^\sharp(\xi+d)$ on $\R$. The functions $b(\xi+d)$ and $b^\sharp(\xi+d)$ are the Fourier transforms of $g_+(t)=\psi(t)e(-dt)\one_{[0,c]}(t)$ and $g_-(t)=\psi(t)e(-dt)\one_{[-c,0]}(t)$. Hence $f_1*g_+=f_2*g_-$. Let $[u_i,v_i]$ be the convex hull of the support of $f_i$. By Titchmarsh's convolution theorem \cite{Tit} the convex hulls of the supports of the two convolutions are $[u_1,v_1+c]$ and $[u_2-c,v_2]$. So
+\[
+u_2=u_1+c,\qquad v_2=v_1+c .
+\]
+Let $c'=v_1-u_1=v_2-u_2>0$. Since $v_1\le x_1$ and $u_2\ge x_2$, we have $v_1\le u_2$ and $c'=v_1-u_2+c\le c-(x_2-x_1)$. The function $f$ vanishes almost everywhere outside $[v_1-c',v_1]\cup[u_2,u_2+c']$. So Theorem~\ref{t:main} with $c'$ in place of $c$ gives $\lambda=\int_\Sigma\abs{\hat f}^2\le\lambda_0(2c'\abs\Sigma)$. As $\lambda_0$ is strictly increasing, $c'\ge c$. Hence $c'=c$ and $x_1=x_2$. So $E\subset J''=[x_1-c,x_1+c]$ and $\int_\Sigma\abs{\hat f}^2=\lambda_0(2c\abs\Sigma)=\norm{P_\Sigma P_{J''}}^2$. By Lemma~\ref{l:mono} $f\ne0$ almost everywhere on $J''$. As $f=0$ outside $E$, the set $J''\setminus E$ is a null set.
+
+The last sentence of the theorem follows, since a union of two intervals at a positive distance is not an interval up to null sets.
+\end{proof}
+
+\enlargethispage{3\baselineskip}
+\section*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{AS} L.~D.~Abreu, M.~Speckbacher, \emph{Optimal concentration in the Paley--Wiener space}, preprint, arXiv:2607.19192 (2026).
+\bibitem{AB} W.~O.~Amrein, A.~M.~Berthier, \emph{On support properties of $L^p$-functions and their Fourier transforms}, J.\ Funct.\ Anal.\ \textbf{24} (1977), no.~3, 258--267, doi:10.1016/0022-1236(77)90056-8.
+\bibitem{BG} O.~Baeza-Guasch, \emph{Phase symmetrization and a no-aliasing concentration principle in Paley--Wiener spaces}, preprint, arXiv:2307.04558 (2023).
+\bibitem{Boo} G.~Boole, \emph{On the comparison of transcendents, with certain applications to the theory of definite integrals}, Philos.\ Trans.\ Roy.\ Soc.\ London \textbf{147} (1857), 745--803, doi:10.1098/rstl.1857.0037.
+\bibitem{DS1} D.~L.~Donoho, P.~B.~Stark, \emph{Uncertainty principles and signal recovery}, SIAM J.\ Appl.\ Math.\ \textbf{49} (1989), no.~3, 906--931, doi:10.1137/0149053.
+\bibitem{DS2} D.~L.~Donoho, P.~B.~Stark, \emph{A note on rearrangements, spectral concentration, and the zero-order prolate spheroidal wavefunction}, IEEE Trans.\ Inform.\ Theory \textbf{39} (1993), no.~1, 257--260, doi:10.1109/18.179370.
+\bibitem{Fuc} W.~H.~J.~Fuchs, \emph{On the eigenvalues of an integral equation arising in the theory of band-limited signals}, J.\ Math.\ Anal.\ Appl.\ \textbf{9} (1964), no.~3, 317--330, doi:10.1016/0022-247X(64)90017-4.
+\bibitem{Gar} J.~B.~Garnett, \emph{Bounded analytic functions}, revised first edition, Graduate Texts in Mathematics \textbf{236}, Springer, New York, 2007, doi:10.1007/0-387-49763-3.
+\bibitem{Iv} Curated by Paata Ivanisvili, \emph{On the exponent in the Amrein--Berthier--Nazarov uncertainty inequality}, preprint, 2026.
+\bibitem{Let} G.~Letac, \emph{Which functions preserve Cauchy laws?}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{67} (1977), no.~2, 277--286, doi:10.1090/S0002-9939-1977-0584393-8.
+\bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
+\bibitem{Sle} D.~Slepian, \emph{Some asymptotic expansions for prolate spheroidal wave functions}, J.\ Math.\ and Phys.\ \textbf{44} (1965), 99--140, doi:10.1002/sapm196544199.
+\bibitem{SP} D.~Slepian, H.~O.~Pollak, \emph{Prolate spheroidal wave functions, Fourier analysis and uncertainty --- I}, Bell System Tech.\ J.\ \textbf{40} (1961), no.~1, 43--63, doi:10.1002/j.1538-7305.1961.tb03976.x.
+\bibitem{Tit} E.~C.~Titchmarsh, \emph{The zeros of certain integral functions}, Proc.\ London Math.\ Soc.\ (2) \textbf{25} (1926), 283--302, doi:10.1112/plms/s2-25.1.283.
+\bibitem{Zel} D.~Zelent, \emph{Stability of concentration in the Paley--Wiener space}, preprint, arXiv:2610.01299 (2026).
+\end{thebibliography}
+
+\end{document}

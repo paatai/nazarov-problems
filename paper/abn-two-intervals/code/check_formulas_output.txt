@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+T=0.3 lambda=0.29276296 M/c^2=0.3301 R'(0)/S'(0)*lambda/(1-lambda)=3.5704 > 1; errors: 3.1a 2e-15, 3.1c 4e-16, lam=beta nu^2/c 1e-16, 4.2 9e-15, 4.1 6e-14, 4.2(iii) 9e-16, 4.3 2e-15, 5.1 2e-15, 5.2 1e-15, ode b 1e-16, ode b_t (differences) 2e-09, 5.6 (relative, differences) 4e-09, L(0) 7e-16
+T=1.0 lambda=0.78336879 M/c^2=0.2998 R'(0)/S'(0)*lambda/(1-lambda)=1.8002 > 1; errors: 3.1a 4e-15, 3.1c 5e-16, lam=beta nu^2/c 7e-16, 4.2 8e-15, 4.1 4e-14, 4.2(iii) 5e-16, 4.3 8e-15, 5.1 3e-16, 5.2 8e-16, ode b 6e-16, ode b_t (differences) 7e-10, 5.6 (relative, differences) 1e-09, L(0) 1e-16
+T=2.5 lambda=0.99530176 M/c^2=0.2008 R'(0)/S'(0)*lambda/(1-lambda)=1.4974 > 1; errors: 3.1a 2e-14, 3.1c 1e-15, lam=beta nu^2/c 2e-15, 4.2 7e-15, 4.1 9e-15, 4.2(iii) 6e-16, 4.3 5e-14, 5.1 2e-16, 5.2 8e-16, ode b 4e-15, ode b_t (differences) 8e-10, 5.6 (relative, differences) 3e-08, L(0) 2e-16

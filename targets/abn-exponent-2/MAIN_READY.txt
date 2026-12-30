@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+N131, abn-exponent-2, Constructor A. Ready for audit: Tuesday 29 December 2026, 9:13 PM PT.
+Status: PARTIAL (the exponent for two general sets is not determined; pi <= kappa* <= 8 log 2 is unchanged).
+Claims: for every set Sigma of finite measure the exponent in the Amrein-Berthier-Nazarov inequality is pi if the other set S is (1) a union of two intervals of equal length at any distance, with the exact comparison C(S,Sigma) <= C(J,I), |J| = |S|, |I| = |Sigma|; (2) contained in two intervals of arbitrary lengths l_1, l_2 (T = (l_1+l_2)|Sigma|) at distance d >= (l_1+l_2)/4, or at smaller distance in an explicit range: C(S,Sigma) <= C(1+T)^C e^(pi T); (3) contained in M intervals of length <= s with mutual distances >= h: C(S,Sigma) <= C(M,h/s,eta) exp([(s+h) gamma(s/(s+h)) + eta s]|Sigma|), gamma(q) = 2 artanh sin(pi q/2); so the exponent is pi for the union of these intervals if (s+h) gamma(s/(s+h)) <= pi |S|. The roles of S and Sigma can be exchanged.
+md5 constructor_A.md        25a8f21d7b93b1a6f4b6c0d78ccf38b8
+md5 blind_statements_A.md   6101ad324c45c95cda6a68284a0663d7
