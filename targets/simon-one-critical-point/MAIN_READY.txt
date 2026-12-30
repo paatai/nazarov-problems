@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+
+N149: Theorem A (one critical point of any order, regular polygons), Theorem B (zeros of any multiplicity at 2 and -2), Corollary, Theorem C, Proposition (coercivity).
+Ready for the checks: 29 December 2026, 11:22 AM PT.
+constructor_A.md md5 b3f1553dd0c0452291a3b92a82da1425
+blind_statements_A.md md5 e3fc23562ad32ca65996c0f5c00e2f91

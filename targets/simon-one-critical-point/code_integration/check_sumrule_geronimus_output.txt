@@ -1,0 +1,13 @@
+(4-y^2)^2      coefficient side 12.6341229743  spectral side 12.6341229743  eigenvalues outside [-2.2512 -2.0753  2.0798  2.3558]
+(4-y^2)^2      coefficient side 10.8368806315  spectral side 10.8368806315  eigenvalues outside [-2.7292  2.031 ]
+y^2(4-y^2)^2   coefficient side 5.3453491076  spectral side 5.3453491076  eigenvalues outside [-2.2201  2.2795]
+y^2(4-y^2)^2   coefficient side 7.0778155775  spectral side 7.0778155775  eigenvalues outside [-2.271  -2.1624  2.377 ]
+(2-y)^2        coefficient side 18.8333932446  spectral side 18.8333932446  eigenvalues outside [-2.7125  2.5136]
+(2-y)^2        coefficient side 9.6870519007  spectral side 9.6870519007  eigenvalues outside [-2.3109  2.6388]
+1              coefficient side 1.6192115256  spectral side 1.6192115256  eigenvalues outside [-2.4424  2.2715]
+1              coefficient side 1.0768825763  spectral side 1.0768824177  eigenvalues outside [-2.5214 -2.0001]
+Geronimus: phi 0.3 a_alpha (1.217996712189-0.196640603259j) a_x (1.217996712189-0.196640603259j)
+Geronimus: phi 1.1 a_alpha (2.531218532203-1.585786725579j) a_x (2.531218532203-1.585786725579j)
+Geronimus: phi 2.5 a_alpha (0.885231500581+0.654943163778j) a_x (0.885231500581+0.654943163778j)
+H_A(Gamma(alpha)) = 23.567577338017234 eigenvalues outside: []
+half of H_{W_A}(alpha) = 23.567577338017248

@@ -1,0 +1,14 @@
+(1) sum rule
+  k=1 local 4.101453014  scattering side 4.101453014 (integral part 4.101441, eigenvalues [2.0209])
+  k=1 local 7.260813717  scattering side 7.260813717 (integral part 7.258933, eigenvalues [-2.019   2.0873])
+  k=1 local 4.659777465  scattering side 4.659777465 (integral part 4.639656, eigenvalues [-2.1512  2.126 ])
+  k=2 local 98.532903281  scattering side 98.532903281 (integral part 98.525774, eigenvalues [2.0454 2.1733])
+  k=2 local 59.254194082  scattering side 59.254194082 (integral part 59.254193, eigenvalues [-2.0384  2.0074])
+  k=2 local 33.157616546  scattering side 33.157616546 (integral part 33.157275, eigenvalues [-2.101  -2.0033  2.0189])
+(2) t^{-(4k+3)} H_A(x^t)
+  k=1 ['2848', '4974.37', '6395.36', '7097.64']
+  k=2 ['6.07169e+06', '3.05218e+07', '8.66092e+07']
+(3) homogeneous parts s=2,... divided by t^{4k+3}
+  t=0.200 ['2485.5055', '-266.3866', '630.3681', '-3.2374']
+  t=0.100 ['4411.0820', '-286.0883', '849.8048', '-0.5372']
+  t=0.050 ['5738.9402', '-259.2442', '915.7709', '-0.1173']

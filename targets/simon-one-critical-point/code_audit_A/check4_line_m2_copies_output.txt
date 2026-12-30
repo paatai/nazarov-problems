@@ -1,0 +1,27 @@
+Curated by Paata Ivanisvili
+line m=2 N=1 length=160 delta=0.3 ; linear value of H/N: 0.5
+  gradient test, worst relative error 8.4e-21
+  seed 0 type 0: start 0.0125  end 0.011658  |x|_oo=0.092
+  seed 1 type 1: start 0.4586  end 0.011698  |x|_oo=0.093
+  seed 2 type 2: start 0.4910  end 0.042631  |x|_oo=0.299
+  seed 3 type 3: start 0.2552  end 0.011672  |x|_oo=0.092
+  seed 4 type 4: start 0.4937  end 0.070999  |x|_oo=0.300
+  seed 5 type 5: start 0.1603  end 0.011671  |x|_oo=0.093
+  smallest values over 6 seeds: 0.011658(seed 0) 0.011671(seed 5) 0.011672(seed 3) 0.011698(seed 1) 0.042631(seed 2) 0.070999(seed 4)
+  profile of the best x (every 6-th site): -0.001 -0.008 -0.015 0.010 0.061 0.005 -0.030 -0.020 0.043 0.040 -0.019 -0.030 -0.027 -0.023 -0.023 -0.025 -0.009 0.065 0.025 -0.031 -0.030 0.019 0.059 -0.004 -0.019 -0.010 -0.002
+line m=2 N=1 length=240 delta=0.3 ; linear value of H/N: 0.5
+  gradient test, worst relative error 1.7e-20
+  seed 0 type 0: start 0.0125  end 0.011336  |x|_oo=0.089
+  seed 1 type 1: start 0.4795  end 0.015092  |x|_oo=0.156
+  seed 2 type 2: start 0.0796  end 0.011373  |x|_oo=0.090
+  seed 3 type 3: start 0.4635  end 0.011553  |x|_oo=0.090
+  smallest values over 4 seeds: 0.011336(seed 0) 0.011373(seed 2) 0.011553(seed 3) 0.015092(seed 1)
+  profile of the best x (every 10-th site): -0.001 -0.013 0.031 0.005 -0.026 0.058 -0.018 -0.027 -0.022 -0.024 0.038 -0.001 -0.029 0.060 -0.019 -0.027 -0.022 -0.024 0.039 -0.001 -0.028 0.059 -0.013 -0.010
+line m=2 N=1 length=160 delta=0.3 ; linear value of H/N: 0.5
+  gradient test, worst relative error 8.4e-21
+  seed 0 type 0: start 0.4985  end 0.248682  |x|_oo=0.300
+  seed 1 type 1: start 0.4986  end 0.034545  |x|_oo=0.300
+  seed 2 type 2: start 0.4989  end 0.148945  |x|_oo=0.300
+  smallest values over 3 seeds: 0.034545(seed 1) 0.148945(seed 2) 0.248682(seed 0)
+  profile of the best x (every 6-th site): -0.013 -0.110 0.047 0.188 -0.096 0.210 0.189 0.080 -0.023 0.170 0.078 -0.031 0.273 -0.059 0.156 0.077 0.116 -0.058 0.300 0.154 0.058 0.229 -0.144 0.286 0.155 -0.065 0.120
+finished

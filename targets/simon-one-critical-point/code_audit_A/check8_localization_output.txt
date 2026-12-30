@@ -1,0 +1,44 @@
+Curated by Paata Ivanisvili
+circle m=2 length=60000 seed=1 |x|_oo=0.319 H/N=0.5570
+   K= 32: 128 intervals, relative error in (5) = 0.1020, times K = 3.26 ; max N/H on the pieces 4.00, K^{2k/(2km-1)} = 10.1
+   K= 64:  64 intervals, relative error in (5) = 0.0443, times K = 2.84 ; max N/H on the pieces 2.16, K^{2k/(2km-1)} = 16.0
+   K=128:  33 intervals, relative error in (5) = 0.0171, times K = 2.18 ; max N/H on the pieces 1.95, K^{2k/(2km-1)} = 25.4
+   K=256:  17 intervals, relative error in (5) = 0.0083, times K = 2.13 ; max N/H on the pieces 1.85, K^{2k/(2km-1)} = 40.3
+   K=512:   9 intervals, relative error in (5) = 0.0027, times K = 1.37 ; max N/H on the pieces 1.96, K^{2k/(2km-1)} = 64.0
+circle m=2 length=60000 seed=2 |x|_oo=0.354 H/N=0.7121
+   K= 32: 175 intervals, relative error in (5) = 0.2341, times K = 7.49 ; max N/H on the pieces 2.27, K^{2k/(2km-1)} = 10.1
+   K= 64:  88 intervals, relative error in (5) = 0.0783, times K = 5.01 ; max N/H on the pieces 1.86, K^{2k/(2km-1)} = 16.0
+   K=128:  44 intervals, relative error in (5) = 0.0457, times K = 5.85 ; max N/H on the pieces 1.75, K^{2k/(2km-1)} = 25.4
+   K=256:  23 intervals, relative error in (5) = 0.0225, times K = 5.76 ; max N/H on the pieces 1.59, K^{2k/(2km-1)} = 40.3
+   K=512:  12 intervals, relative error in (5) = 0.0074, times K = 3.80 ; max N/H on the pieces 1.60, K^{2k/(2km-1)} = 64.0
+circle m=3 length=60000 seed=1 |x|_oo=0.319 H/N=0.6551
+   K= 32: 128 intervals, relative error in (5) = 1.5074, times K = 48.24 ; max N/H on the pieces 8.00, K^{2k/(2km-1)} = 4.0
+   K= 64:  64 intervals, relative error in (5) = 0.5625, times K = 36.00 ; max N/H on the pieces 6.71, K^{2k/(2km-1)} = 5.3
+   K=128:  33 intervals, relative error in (5) = 0.2329, times K = 29.81 ; max N/H on the pieces 6.33, K^{2k/(2km-1)} = 7.0
+   K=256:  17 intervals, relative error in (5) = 0.1067, times K = 27.32 ; max N/H on the pieces 3.12, K^{2k/(2km-1)} = 9.2
+   K=512:   9 intervals, relative error in (5) = 0.0383, times K = 19.61 ; max N/H on the pieces 6.87, K^{2k/(2km-1)} = 12.1
+circle m=3 length=60000 seed=3 |x|_oo=0.568 H/N=1.3837
+   K= 32: 206 intervals, relative error in (5) = 3.7575, times K = 120.24 ; max N/H on the pieces 7.21, K^{2k/(2km-1)} = 4.0
+   K= 64: 104 intervals, relative error in (5) = 1.4061, times K = 89.99 ; max N/H on the pieces 7.39, K^{2k/(2km-1)} = 5.3
+   K=128:  53 intervals, relative error in (5) = 0.6799, times K = 87.03 ; max N/H on the pieces 7.57, K^{2k/(2km-1)} = 7.0
+   K=256:  27 intervals, relative error in (5) = 0.3005, times K = 76.93 ; max N/H on the pieces 7.68, K^{2k/(2km-1)} = 9.2
+   K=512:  15 intervals, relative error in (5) = 0.1564, times K = 80.08 ; max N/H on the pieces 6.28, K^{2k/(2km-1)} = 12.1
+line m=2 length=60000 seed=1 |x|_oo=0.054 H/N=0.8504
+   K= 32: 127 intervals, relative error in (5) = 4.4316, times K = 141.81 ; max N/H on the pieces 2.07, K^{2k/(2km-1)} = 7.2
+   K= 64:  64 intervals, relative error in (5) = 1.8700, times K = 119.68 ; max N/H on the pieces 2.02, K^{2k/(2km-1)} = 10.8
+   K=128:  33 intervals, relative error in (5) = 0.6584, times K = 84.28 ; max N/H on the pieces 2.00, K^{2k/(2km-1)} = 16.0
+   K=256:  18 intervals, relative error in (5) = 0.2625, times K = 67.20 ; max N/H on the pieces 2.00, K^{2k/(2km-1)} = 23.8
+   K=512:  10 intervals, relative error in (5) = 0.0895, times K = 45.82 ; max N/H on the pieces 2.00, K^{2k/(2km-1)} = 35.3
+line m=2 length=60000 seed=2 |x|_oo=0.053 H/N=1.1841
+   K= 32: 135 intervals, relative error in (5) = 69.3569, times K = 2219.42 ; max N/H on the pieces 2.13, K^{2k/(2km-1)} = 7.2
+   K= 64:  68 intervals, relative error in (5) = 17.6803, times K = 1131.54 ; max N/H on the pieces 2.11, K^{2k/(2km-1)} = 10.8
+   K=128:  35 intervals, relative error in (5) = 5.2720, times K = 674.82 ; max N/H on the pieces 2.00, K^{2k/(2km-1)} = 16.0
+   K=256:  18 intervals, relative error in (5) = 1.2431, times K = 318.23 ; max N/H on the pieces 1.99, K^{2k/(2km-1)} = 23.8
+   K=512:  11 intervals, relative error in (5) = 0.7010, times K = 358.89 ; max N/H on the pieces 1.99, K^{2k/(2km-1)} = 35.3
+line m=2 length=60000 seed=4 |x|_oo=0.035 H/N=0.5698
+   K= 32: 107 intervals, relative error in (5) = 2.2212, times K = 71.08 ; max N/H on the pieces 2.05, K^{2k/(2km-1)} = 7.2
+   K= 64:  55 intervals, relative error in (5) = 0.9342, times K = 59.79 ; max N/H on the pieces 2.06, K^{2k/(2km-1)} = 10.8
+   K=128:  29 intervals, relative error in (5) = 0.4401, times K = 56.33 ; max N/H on the pieces 2.03, K^{2k/(2km-1)} = 16.0
+   K=256:  16 intervals, relative error in (5) = 0.1712, times K = 43.82 ; max N/H on the pieces 2.03, K^{2k/(2km-1)} = 23.8
+   K=512:   9 intervals, relative error in (5) = 0.0196, times K = 10.03 ; max N/H on the pieces 1.98, K^{2k/(2km-1)} = 35.3
+finished

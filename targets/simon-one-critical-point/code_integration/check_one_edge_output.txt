@@ -1,0 +1,9 @@
+P= 16 eta=0.2: edge shift d=1.9841e-04  d/(eta^2 mu^2/32)=1.0293  delta/(eta^2 mu^2/32)=0.9746
+P= 16 eta=0.05: edge shift d=1.2367e-05  d/(eta^2 mu^2/32)=1.0265  delta/(eta^2 mu^2/32)=0.9746
+P= 32 eta=0.2: edge shift d=4.8643e-05  d/(eta^2 mu^2/32)=1.0094  delta/(eta^2 mu^2/32)=0.9936
+P= 32 eta=0.05: edge shift d=3.0320e-06  d/(eta^2 mu^2/32)=1.0066  delta/(eta^2 mu^2/32)=0.9936
+P= 64 eta=0.2: edge shift d=1.2102e-05  d/(eta^2 mu^2/32)=1.0045  delta/(eta^2 mu^2/32)=0.9984
+P= 64 eta=0.05: edge shift d=7.5434e-07  d/(eta^2 mu^2/32)=1.0018  delta/(eta^2 mu^2/32)=0.9984
+Lambda=4000: eigenvalues below -2-delta/3: 10, divided by Lambda*eta*mu: 0.0424
+Lambda=8000: eigenvalues below -2-delta/3: 21, divided by Lambda*eta*mu: 0.0446
+Lambda=16000: eigenvalues below -2-delta/3: 43, divided by Lambda*eta*mu: 0.0456

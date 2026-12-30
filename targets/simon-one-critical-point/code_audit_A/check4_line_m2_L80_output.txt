@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+line m=2 N=1 length=80 delta=0.3 ; linear value of H/N: 0.5
+  gradient test, worst relative error 9.4e-21
+  seed 0 type 0: start 0.5280  end 0.101032  |x|_oo=0.300
+  seed 1 type 1: start 0.4965  end 0.031964  |x|_oo=0.299
+  seed 2 type 2: start 0.5149  end 0.133596  |x|_oo=0.300
+  seed 3 type 3: start 0.4737  end 0.036918  |x|_oo=0.300
+  seed 4 type 4: start 0.5279  end 0.017298  |x|_oo=0.177
+  seed 5 type 5: start 0.7233  end 0.221771  |x|_oo=0.300
+  seed 6 type 0: start 0.4570  end 0.125474  |x|_oo=0.300
+  seed 7 type 1: start 0.5060  end 0.101061  |x|_oo=0.300
+  seed 8 type 2: start 0.4987  end 0.115947  |x|_oo=0.300
+  seed 9 type 3: start 0.6878  end 0.224328  |x|_oo=0.300
+  seed 10 type 4: start 0.5159  end 0.015992  |x|_oo=0.171
+  seed 11 type 5: start 0.4401  end 0.012679  |x|_oo=0.089
+  smallest values over 60 seeds: 0.012655(seed 55) 0.012679(seed 11) 0.013196(seed 30) 0.013821(seed 12) 0.014230(seed 37) 0.014316(seed 53)
+  profile of the best x (every 3-th site): -0.001 -0.002 -0.008 -0.009 -0.014 -0.004 0.013 0.055 0.072 0.059 0.010 -0.005 -0.029 -0.013 -0.019 0.033 0.056 0.094 0.035 0.016 -0.022 -0.013 -0.022 -0.012 -0.009 -0.003 -0.001

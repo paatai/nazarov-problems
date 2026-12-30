@@ -1,0 +1,12 @@
+(1-cos)^2 L = 2
+  size 0.30: min e = 1.033e-02, e/|a_L-Psi|^2 in [0.406, 1.052], e on the minimizer 2.8e-17, solver residuals 3e-15
+  size 0.05: min e = 1.141e-07, e/|a_L-Psi|^2 in [0.308, 0.384], e on the minimizer 5.5e-18, solver residuals 6e-17
+(1-cos)^2(1+cos) L = 3
+  size 0.30: min e = 5.309e-03, e/|a_L-Psi|^2 in [0.193, 0.353], e on the minimizer 1.1e-16, solver residuals 5e-16
+  size 0.05: min e = 6.136e-06, e/|a_L-Psi|^2 in [0.143, 0.185], e on the minimizer -5.2e-18, solver residuals 1e-17
+(1-cos)^3 L = 3
+  size 0.30: min e = 9.392e-03, e/|a_L-Psi|^2 in [0.436, 1.009], e on the minimizer -2.2e-16, solver residuals 5e-15
+  size 0.05: min e = 1.891e-05, e/|a_L-Psi|^2 in [0.216, 0.399], e on the minimizer -8.7e-19, solver residuals 2e-16
+generic angles 2,1 L = 3
+  size 0.30: min e = 7.837e-03, e/|a_L-Psi|^2 in [0.279, 0.522], e on the minimizer -4.0e-15, solver residuals 7e-15
+  size 0.05: min e = 2.075e-04, e/|a_L-Psi|^2 in [0.151, 0.185], e on the minimizer -2.0e-18, solver residuals 2e-17

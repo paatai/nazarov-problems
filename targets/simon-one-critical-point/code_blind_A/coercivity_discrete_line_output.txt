@@ -1,0 +1,12 @@
+m=1 n=12 delta=0.4  min H/N_m 0.1122   max 12.793
+m=1 n=12 delta=0.2  min H/N_m 0.1122   max 11.348
+m=1 n=20 delta=0.4  min H/N_m 0.1372   max 12.791
+m=1 n=20 delta=0.2  min H/N_m 0.1177   max 11.347
+m=1 n=28 delta=0.4  min H/N_m 0.1663   max 12.794
+m=1 n=28 delta=0.2  min H/N_m 0.1511   max 11.348
+m=2 n=14 delta=0.4  min H/N_m 0.0230   max 597.668
+m=2 n=14 delta=0.2  min H/N_m 0.0273   max 244.548
+m=2 n=22 delta=0.4  min H/N_m 0.0439   max 411.323
+m=2 n=22 delta=0.2  min H/N_m 0.0396   max 244.554
+m=2 n=30 delta=0.4  min H/N_m 0.0850   max 597.739
+m=2 n=30 delta=0.2  min H/N_m 0.0924   max 452.311

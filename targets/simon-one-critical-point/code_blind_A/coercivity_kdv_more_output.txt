@@ -1,0 +1,11 @@
+k=1 K=4 best 0.21652
+k=1 K=6 continued best 0.18706, mean V -0.580 max|V| 1.332
+k=1 K=8 continued best 0.18118, mean V -0.577 max|V| 1.544
+k=1 K=11 continued best 0.18029, mean V -0.573 max|V| 1.628
+k=1 K=14 continued best 0.18020, mean V -0.573 max|V| 1.639
+k=2 K=4 best 0.06592
+k=2 K=6 continued best 0.02658, mean V -0.588 max|V| 0.830
+k=2 K=8 continued best 0.01618, mean V -0.619 max|V| 1.315
+k=2 K=11 continued best 0.01292, mean V -0.605 max|V| 1.845
+k=2 K=14 continued best 0.01222, mean V -0.587 max|V| 2.096
+k=2 K=18 continued best 0.01220, mean V -0.584 max|V| 2.125

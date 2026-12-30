@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+line m=2 N=1 length=200 delta=0.3 ; linear value of H/N: 0.5
+  gradient test, worst relative error 5.0e-20
+  seed 0 type 0: start 0.0098  end 0.008614  |x|_oo=0.024
+  seed 1 type 1: start 0.4963  end 0.049744  |x|_oo=0.300
+  seed 2 type 2: start 0.4910  end 0.008659  |x|_oo=0.024
+  smallest values over 3 seeds: 0.008614(seed 0) 0.008659(seed 2) 0.049744(seed 1)
+  profile of the best x (every 8-th site): 0.000 0.000 0.000 -0.001 -0.002 -0.003 -0.003 0.003 0.015 0.016 0.003 -0.006 -0.008 -0.005 0.007 0.018 0.009 -0.003 -0.006 -0.006 -0.003 -0.001 -0.000 0.000 0.000
+finished
+line m=2 N=1 length=400 delta=0.3 ; linear value of H/N: 0.5
+  gradient test, worst relative error 3.6e-20
+  seed 0 type 0: start 0.0090  end 0.009047  |x|_oo=0.006
+  smallest values over 1 seeds: 0.009047(seed 0)
+  profile of the best x (every 16-th site): 0.000 0.000 0.000 -0.000 -0.001 -0.001 -0.001 0.001 0.004 0.004 0.001 -0.001 -0.002 -0.001 0.002 0.005 0.002 -0.001 -0.002 -0.001 -0.001 -0.000 -0.000 0.000 0.000
+finished second doubling

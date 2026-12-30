@@ -1,0 +1,1347 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Simon's higher-order Szego conjecture for one critical point of any order, and its Jacobi counterpart at the ends of the spectrum},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\fra}{\mathfrak{a}}
+\newcommand{\frb}{\mathfrak{b}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\ddj}{dj}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vk}{\varkappa}
+\newcommand{\ang}[1]{\langle#1\rangle}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spec}{spec}
+
+\begin{document}
+
+\title[Simon's conjecture for one critical point]{Simon's higher-order Szeg\H{o} conjecture for one critical point\\ of any order, and its Jacobi counterpart\\ at the ends of the spectrum}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42C05, 47B36; Secondary 35Q55, 39A70}
+\keywords{Verblunsky coefficients, higher-order Szeg\H{o} theorem, Simon's conjecture, critical point, Jacobi matrix, sum rule, Killip--Simon functional}
+
+\begin{abstract}
+Let $w$ be the density of the absolutely continuous part of a probability measure on the unit circle with the Verblunsky coefficients $\alpha$, and let $S$ be the shift. We prove that $\int(1-\cos(\theta-\theta_0))^m\log w\,d\theta>-\infty$ if and only if $(S-e^{-i\theta_0})^m\alpha\in\ell^2$ and $\alpha\in\ell^{2m+2}$. This is Simon's conjecture for one critical point of arbitrary order $m$. The corresponding statement holds if the critical points are the vertices of a regular polygon and have equal multiplicities, and for multiplicities at least $3$ it is false for all other sets of critical points of equal multiplicity. For Jacobi matrices we consider the Killip--Simon functional with an additional polynomial weight $A\ge0$, which was introduced by Nazarov, Peherstorfer, Volberg and Yuditskii. If the zeros of $A$ in $[-2,2]$ are the end points $2$ and $-2$, both of multiplicity $2k$, then this functional is finite if and only if the coefficients of the matrix, minus those of the free matrix, are in $\ell^{2k+2}$ and have $2k$-th differences in $\ell^2$. For the weights $(4-x^2)^{2k+1/2}$ this answers a question of Kupin. If $A$ has a third zero of the same multiplicity $2k\ge4$ at $0$, the analogous condition is not sufficient. The proofs use two-sided estimates for finitely supported perturbations. The scaling limits of the functionals are conserved energies of the defocusing cubic Schr\"odinger equation and of the Korteweg--de Vries equation. We show that these energies are bounded from below by Sobolev and Lebesgue norms without lower-order terms. This follows from an abstract theorem on nonnegative homogeneous functionals and from the rigidity of potentials whose transmission coefficient has modulus one.
+\end{abstract}
+
+\maketitle
+
+%%SEC1
+\section{Introduction}\label{s:intro}
+
+\subsection{Critical points on the circle}
+Let $w$ be the density with respect to $d\theta/2\pi$ of the absolutely continuous part of a probability measure on the unit circle with infinite support, and let $\alpha=(\alpha_n)_{n\ge0}$ be the Verblunsky coefficients of this measure. These are complex numbers with $|\alpha_n|<1$, and every such sequence occurs. Szeg\H{o}'s theorem, in the form of Verblunsky, says that $\int\log w\,d\theta>-\infty$ if and only if $\alpha\in\ell^2$. Higher-order Szeg\H{o} theorems describe the measures for which $\log w$ is integrable except near finitely many points. Simon's conjecture \cite[Section~2.8]{Si1} says that for distinct $\theta_1,\dots,\theta_K$ and integers $m_k\ge1$
+\begin{equation}\label{eq:simon}
+\int\prod_{k=1}^K\bigl(1-\cos(\theta-\theta_k)\bigr)^{m_k}\log w(\theta)\,d\theta>-\infty\iff\prod_{k=1}^K(S-e^{-i\theta_k})^{m_k}\alpha\in\ell^2\ \text{ and }\ \alpha\in\ell^{2\max m_k+2},
+\end{equation}
+where $(S\alpha)_n=\alpha_{n+1}$. The $\theta_k$ are called \emph{critical points}, and $m_k$ is the order or multiplicity of $\theta_k$. The conjecture is true if $\sum m_k\le2$ \cite{Si1,SZ}. Lukic \cite{Lu13} showed that it is false for the critical points $0,\pi$ with the multiplicities $2,1$. All known counterexamples have at least two critical points. For one critical point the conjecture says
+\begin{equation}\label{eq:one}
+\int\bigl(1-\cos(\theta-\theta_0)\bigr)^m\log w(\theta)\,d\theta>-\infty\iff(S-e^{-i\theta_0})^m\alpha\in\ell^2\ \text{ and }\ \alpha\in\ell^{2m+2}.
+\end{equation}
+This was known for $m=1$ \cite[Section~2.8]{Si1} and for $m=2$ \cite[Theorem~1.4]{SZ}, and Yan \cite[Theorem~4]{Yan18} proved the implication ``$\Leftarrow$'' for all $m$. We prove \eqref{eq:one} for all $m$. More generally, the critical points may be the vertices of a regular polygon with equal multiplicities.
+
+\begin{theorem}\label{thm:circle}
+Let $N,m\ge1$ be integers and $\theta_0\in\R$, and let $w$, $\alpha$ be as above. Then
+\begin{equation}\label{eq:thmA}
+\int_0^{2\pi}\bigl(1-\cos N(\theta-\theta_0)\bigr)^m\log w(\theta)\,\frac{d\theta}{2\pi}>-\infty
+\end{equation}
+if and only if $(S^N-e^{-iN\theta_0})^m\alpha\in\ell^2$ and $\alpha\in\ell^{2m+2}$.
+\end{theorem}
+
+For $N=1$ this is \eqref{eq:one}. For $N\ge2$ the critical points are $\theta_k=\theta_0+2\pi k/N$, $0\le k<N$, all of multiplicity $m$, since $1-\cos N(\theta-\theta_0)=2^{N-1}\prod_k(1-\cos(\theta-\theta_k))$. As $\prod_k(z-e^{-i\theta_k})=z^N-e^{-iN\theta_0}$, the theorem says that \eqref{eq:simon} holds for these critical points. (For equal multiplicities \eqref{eq:simon} is equivalent to the modified conjecture in \cite{Lu13}, by \cite[Theorem~2.1]{Lu13}.) For $m\ge3$ the regular polygons are the only sets of critical points of equal multiplicity $m$ for which \eqref{eq:simon} is true (Proposition~\ref{prop:polygon}).
+
+\subsection{Jacobi matrices}\label{ss:jacobi}
+A half-line Jacobi matrix acts on $\ell^2(\{0,1,2,\dots\})$ by
+\[
+Je_0=q_0e_0+p_1e_1,\qquad Je_n=p_ne_{n-1}+q_ne_n+p_{n+1}e_{n+1}\quad(n\ge1)
+\]
+with bounded real coefficients and $p_n>0$. Let $\sigma$ be the spectral measure of $e_0$, and let $J_0$ be the free matrix, $p_n=1$, $q_n=0$. Let $\cJ$ be the class of all $J$ with spectrum $[-2,2]\cup X$, where $X\subset\R\setminus[-2,2]$ is discrete and accumulates at most at $\pm2$. For a polynomial $A\not\equiv0$ with $A\ge0$ on $\R$, Nazarov, Peherstorfer, Volberg and Yuditskii \cite{NPVY} study the functional
+\begin{equation}\label{eq:Lambda}
+\Lambda_A(J)=\sum_{y\in X}F_A(y)+\frac1{2\pi}\int_{-2}^2\log\Bigl(\frac{\sqrt{4-y^2}}{2\pi\sigma_{ac}'(y)}\Bigr)A(y)\sqrt{4-y^2}\,dy\in(-\infty,\infty],
+\end{equation}
+where $F_A(y)=\bigl|\int_{\pm2}^yA(t)\sqrt{t^2-4}\,dt\bigr|$ for $\pm y>2$; we put $F_A(\pm2)=0$. They prove that $\Lambda_A(J)<\infty$ if and only if a certain series of local terms in the coefficients of $J$ converges \cite[Theorem~1.4]{NPVY}. For $A=1$ this contains the theorem of Killip and Simon \cite{KS}: $\Lambda_1(J)<\infty$ if and only if $J-J_0$ is a Hilbert--Schmidt operator. In general the convergence of the series is not an explicit condition. Let
+\[
+\ddj_{2n}=2(p_n-1)\ (n\ge1),\qquad\ddj_{2n+1}=q_n\ (n\ge0),\qquad\ddj_j=0\ (j\le0).
+\]
+The Taylor expansion of the series at $J_0$ begins with $\frac12\ang{A(J_0)\ddj,\ddj}$, and the authors believe that the condition $\ang{A(J_0)\ddj,\ddj}<\infty$ should play an important role in a counterpart of Simon's conjecture \cite[Section~6.3]{NPVY}. We write $A(2\cos\varphi)=|b(e^{i\varphi})|^2$ with a real polynomial $b$ and understand this condition as $b(S)\,\ddj\in\ell^2$. The zeros of $A$ in $[-2,2]$ play the role of the critical points.
+
+The companion papers \cite{I,II} contain explicit conditions for $\Lambda_A(J)<\infty$, for all $J\in\cJ$, if all zeros of $A$ in $[-2,2]$ are double, and if $A(\pm2)\ne0$ and all zeros in $(-2,2)$ have multiplicity at most $4$. Here we treat zeros at the ends $\pm2$ of the spectrum. They are of a different kind, because eigenvalues of $J$ can accumulate there.
+
+\begin{theorem}\label{thm:line}
+Let $k\ge1$, and let $A\ge0$ be a polynomial that has in $[-2,2]$ exactly the zeros $2$ and $-2$, both of multiplicity $2k$; for example $A=(4-y^2)^{2k}$. Then for every $J\in\cJ$
+\begin{equation}\label{eq:thmB}
+\Lambda_A(J)<\infty\iff b(S)\,\ddj\in\ell^2\ \text{ and }\ \ddj\in\ell^{2k+2}.
+\end{equation}
+The right side says that $p_n-1$ and $q_n$ are in $\ell^{2k+2}$ and that the $2k$-th differences of $(p_n)$ and of $(q_n)$ are in $\ell^2$.
+\end{theorem}
+
+For $k=1$ and compact $J-J_0$ this is a theorem of Kupin \cite[Theorem~0.1]{Ku04}. In \cite{Ku05} he considered, for compact $J-J_0$ and integers $j\ge1$, the pair of conditions
+\begin{equation}\label{eq:kupin}
+\int_{-2}^2\log\sigma_{ac}'(y)\,(4-y^2)^{j-1/2}\,dy>-\infty,\qquad\sum_{y\in X}(y^2-4)^{j+1/2}<\infty .
+\end{equation}
+He proved that they hold if $\ddj\in\ell^{j+1}$ and the first differences of $(p_n)$ and $(q_n)$ are in $\ell^2$ \cite[Theorem~3, Corollary~4]{Ku05}. (It is also assumed there that some further series converge; this follows from the other two conditions by summation by parts.) This is a discrete counterpart of a result of Molchanov, Novitskii and Vainberg for Schr\"odinger operators on the half-line \cite{MNV}. He asked for the necessary and sufficient conditions and wrote that the answer ``presently appears to be out of reach'' \cite[Section~6.2]{Ku05}. For odd $j=2k+1$ the pair \eqref{eq:kupin} is equivalent to $\Lambda_A(J)<\infty$ with $A=(4-y^2)^{2k}$, and Theorem~\ref{thm:line} gives the answer. For even $j$ the polynomial $(4-y^2)^{j-1}$ is negative outside $[-2,2]$, and there is no weight $A\ge0$ that corresponds to \eqref{eq:kupin}. For matrices with spectrum in $[-2,2]$ the next result, with $N=1$, is an answer for all $j$ in terms of Verblunsky coefficients.
+
+Let $\alpha=(\alpha_n)_{n\ge0}$ be real, $|\alpha_n|<1$, and put $\alpha_{-1}=-1$. Let $J(\alpha)$ be the half-line matrix with the coefficients
+\begin{equation}\label{eq:gerhalf}
+p_n^2=(1-\alpha_{2n-3})(1-\alpha_{2n-2}^2)(1+\alpha_{2n-1})\ (n\ge1),\qquad q_n=(1-\alpha_{2n-1})\alpha_{2n}-(1+\alpha_{2n-1})\alpha_{2n-2}\ (n\ge0);
+\end{equation}
+the last term of $q_0$ is $0$. By the Geronimus relations \cite[Theorem~13.1.7]{Si2} it is the Jacobi matrix of the image under $e^{i\theta}\mapsto2\cos\theta$ of the measure on the circle with the Verblunsky coefficients $\alpha$. So its spectrum is contained in $[-2,2]$, and we define $\Lambda_A(J(\alpha))$ by the integral in \eqref{eq:Lambda} alone, without the sum over $X$. Then $A$ is needed only on $[-2,2]$. Let $U_N$ be the polynomial with $U_N(2\cos\theta)=\sin N\theta/\sin\theta$.
+
+\begin{corollary}\label{cor:chebyshev}
+Let $m,N\ge1$ and $A(y)=(4-y^2)^{m-1}\,U_N(y)^{2m}A_*(y)$ with a polynomial $A_*$ that is positive on $[-2,2]$. Then $\Lambda_A(J(\alpha))<\infty$ if and only if $(S^{2N}-1)^m\alpha\in\ell^2$ and $\alpha\in\ell^{2m+2}$.
+\end{corollary}
+
+Here the $N-1$ zeros $2\cos(\pi l/N)$ of $A$ in $(-2,2)$ have multiplicity $2m$, which may be large, and the zeros $\pm2$ have multiplicity $m-1$. For even $m$ this $A$ is negative just outside $[-2,2]$, so it is not one of the weights of \cite{NPVY}; this is why $\Lambda_A(J(\alpha))$ was defined by the integral only.
+
+If $A$ vanishes at $\pm2$ and also in $(-2,2)$, then the condition in Theorem~\ref{thm:line} is in general not sufficient, even if all multiplicities are equal.
+
+\begin{theorem}\label{thm:counter}
+Let $k\ge2$ and $A=(y(4-y^2))^{2k}$. There is a matrix $J\in\cJ$ with $p_n=1$ for all $n$, $b(S)\,\ddj\in\ell^2$ and $\ddj\in\ell^{2k+2}$, but $\Lambda_A(J)=\infty$.
+\end{theorem}
+
+For $k=1$ the condition ``$b(S)\,\ddj\in\ell^2$ and $\ddj\in\ell^4$'' is exact for this weight, by \cite[Theorem~1(b)]{I}. If $A$ vanishes at only one of the points $\pm2$, with multiplicity at least $6$, then the condition in Theorem~\ref{thm:line} is not sufficient either (Proposition~\ref{prop:oneedge}).
+
+\subsection{Two-sided estimates}
+Theorems~\ref{thm:circle} and \ref{thm:line} follow from estimates for finitely supported sequences. For such a complex sequence $\alpha$ on $\Z$ with $|\alpha_n|<1$ and for a weight $W$ let $H_W(\alpha)=\int W\log|\fra|^2\frac{d\theta}{2\pi}\ge0$, where $\fra$ is the inverse transmission coefficient of $\alpha$ (Section~\ref{ss:circle}). For a finitely supported real sequence $x$ let $H_A(x)$ be the value of the sum rule of \cite{NPVY} for the two-sided Jacobi matrix with $p_n=1+\frac12x_{2n}$ and $q_n=x_{2n+1}$ (Section~\ref{ss:line}).
+
+\begin{theorem}\label{thm:two}
+Let $m\ge1$.
+\begin{enumerate}
+\item[(a)] Let $N\ge1$, $\theta_0\in\R$ and $W=(1-\cos N(\theta-\theta_0))^m$. There are $\delta,c,C>0$ such that for all finitely supported complex $\alpha$ with $\norm\alpha_\infty\le\delta$
+\[
+c\bigl(\norm{(S^N-e^{-iN\theta_0})^m\alpha}_2^2+\norm\alpha_{2m+2}^{2m+2}\bigr)\le H_W(\alpha)\le C\bigl(\norm{(S^N-e^{-iN\theta_0})^m\alpha}_2^2+\norm\alpha_{2m+2}^{2m+2}\bigr).
+\]
+\item[(b)] Let $A=(4-y^2)^{2m}$. There are $\delta,c,C>0$ such that for all finitely supported real $x$ with $\norm x_\infty\le\delta$
+\[
+c\bigl(\norm{(S^2-1)^{2m}x}_2^2+\norm x_{2m+2}^{2m+2}\bigr)\le H_A(x)\le C\bigl(\norm{(S^2-1)^{2m}x}_2^2+\norm x_{2m+2}^{2m+2}\bigr).
+\]
+\end{enumerate}
+\end{theorem}
+
+The lower bounds are the main point. The functionals $H_W$ and $H_A$ are nonnegative, but their Taylor expansions contain terms of intermediate degrees that have no sign and that are, for slowly varying sequences, of the same size as the two terms in the theorem.
+
+\subsection{Comparison with the literature}\label{ss:literature}
+\emph{One critical point.} The case $m=1$ of \eqref{eq:one} is due to Simon \cite[Section~2.8]{Si1}, the case $m=2$ to Simon and Zlato\v{s} \cite[Theorem~1.4]{SZ}. For all $m$, \eqref{eq:one} was known under the additional assumptions $\alpha\in\ell^4$ (Golinskii and Zlato\v{s} \cite[Theorem~1.4]{GZ}, also for several critical points) and $(S-e^{-i\theta_0})\alpha\in\ell^2$ (Lukic \cite[Theorem~1.1]{Lu16}), and the implication ``$\Leftarrow$'' was known without additional assumptions (Yan \cite[Theorem~4]{Yan18}).
+
+The implication ``$\Rightarrow$'' for all $m$ is the main theorem of the unrefereed preprint \cite[Theorem~1.1]{Pi}. By Theorem~\ref{thm:circle} this statement is correct. However, the proof in version~1 of \cite{Pi} is not complete, because Proposition~8.4 there does not hold as stated; Theorems~8.5, 8.6 and 9.1 of \cite{Pi} depend on it. The proposition concerns products $M_n$ of $k$ factors of the form $(\Delta^a\alpha)_{n+l}$ and $k$ factors of the form $\overline{(\Delta^b\alpha)_{n+l}}$, where $\Delta=S-1$, $2\le k\le m$, the shifts $l$ are bounded, and the total number of differences is $m+1-k$. Apart from certain terms with $k=2$ it says that for every $\eps>0$
+\begin{equation}\label{eq:prop84}
+\Bigl|\sum_{n=0}^RM_n\Bigr|\le\eps\sum_{n=0}^{R+L}|(\Delta^m\alpha)_n|^2+\eps\sum_{n=0}^{R+L}|\alpha_n|^{2m+2}+C_{\eps,m}\qquad\text{for all }R\ge0,
+\end{equation}
+with constants $L$ and $C_{\eps,m}$ that do not depend on $R$. Let $\alpha_n=a\,e^{ian}$ with $0<a<1$ and $M_n=(\Delta^{m+1-k}\alpha)_n\,\bar\alpha_n|\alpha_n|^{2k-2}$. Then $M_n$ does not depend on $n$ and has the modulus $|e^{ia}-1|^{m+1-k}a^{2k}\ge c\,a^{m+1+k}$, while $|(\Delta^m\alpha)_n|^2+|\alpha_n|^{2m+2}\le2a^{2m+2}$. Since $m+1+k<2m+2$, \eqref{eq:prop84} fails for small $a$ as $R\to\infty$. (It also fails for sequences that tend to $0$ and satisfy the right side of \eqref{eq:one}, for example for $\alpha_n=n^{-s}\exp(in^{1-s}/(1-s))$, $n\ge2$, with $\frac1{2m+2}<s\le\frac1{m+1+k}$.) In the proof, H\"older's inequality is used on $\{0,\dots,R+L\}$ with exponents whose reciprocals have the sum $\frac{m+1+k}{2m+2}<1$; the additional factor is a positive power of $R$ and not a constant. In fact the symbols vanish to the higher order $2(m+1-k)$, by \cite[Lemma~5]{Yan18}; see also Lemma~\ref{lem:orders}. With this order the reciprocals add up to $1$. But then the terms are, for slowly varying waves, of the same size as the right side of \eqref{eq:prop84} with $\eps=1$, so they cannot be absorbed, and one has to use the positivity of the whole functional. The case $m=3$ is also the subject of the earlier preprint arXiv:2604.23032 by the same author; there the estimate of the terms of degree $4$ and $6$ (Proposition~5.6) is stated without a detailed proof. So we do not know a complete proof of ``$\Rightarrow$'' in the literature for any $m\ge3$.
+
+\emph{Several critical points.} For regular polygons and all $m$ the equivalence was known if $\alpha\in\ell^4$ \cite[Theorem~1.4]{GZ} (for $m=1$ see also \cite[Theorem~7.1]{BSZ}), and by \cite[Theorem~5]{II} if $\alpha\in\ell^6$. Without such assumptions it was known for $N=2$, $m=1$ \cite[Theorem~1.3]{SZ}, and by \cite[Theorem~1]{II} for $m\le2$ and all $N$ (for $N=m=2$ and under additional assumptions also \cite[Theorem~4.52]{Du}). If multiplicity $3$ is allowed, then the modification of \eqref{eq:simon} that was proposed in \cite{Lu13} is false in general \cite{Yan26}, \cite[Theorem~6]{I}. Our Proposition~\ref{prop:polygon} has the same mechanism as the example of Yan \cite{Yan26}: two waves produce a third one.
+
+\emph{Jacobi matrices.} Before \cite{I}, conditions without a priori assumptions on the coefficients were known for $A=1$ \cite{KS}, for $A=U_l^2$ \cite[Theorem~6.4]{NPVY} (for $l=2$, that is, $A=y^2$, see also \cite[Theorem~1.2]{LNS}), and for $A=(4-y^2)^2$ and compact $J-J_0$ \cite[Theorem~0.1]{Ku04}. The papers \cite{I,II} were described above. If the first differences of $(p_n)$ and $(q_n)$ are in $\ell^2$, then for $A=(4-y^2)^{2k}$ the condition is $\ddj\in\ell^{2k+2}$ \cite[Proposition~7.2]{I}; here the sufficiency is due to Kupin, as explained above.
+
+\emph{Criteria for all weights.} For every $A\ge0$ there is a continuous function $g_A\ge0$ of finitely many neighbouring coefficients such that, if $p_n\to1$ and $q_n\to0$, $\Lambda_A(J)<\infty$ is equivalent to the convergence of the series of its translates \cite[Corollaries~3.3 and 3.4]{NPVY}. Denisov and Kupin \cite[Theorem~2.3]{DK} transferred this criterion to the circle. The functions $g_A$ are obtained by a duality argument and are not explicit. The value functions in Section~\ref{s:abstract} are related to them.
+
+\emph{Energies of integrable equations.} The scaling limits of $H_W$ and $H_A$ in Theorem~\ref{thm:two} are conserved energies of the defocusing cubic Schr\"odinger equation and of the Korteweg--de Vries equation. Such energies are often used to control Sobolev norms, with lower-order terms; see for example \cite{KT}. We need lower bounds that are invariant under scaling (Propositions~\ref{prop:coerciveC} and \ref{prop:coerciveR}). We have not found them in the literature.
+
+As far as we know, the following is new: Theorem~\ref{thm:circle} for $m\ge3$, apart from the implication ``$\Leftarrow$'' for $N=1$ and from the cases just listed; Theorem~\ref{thm:line} for $k\ge2$; Corollary~\ref{cor:chebyshev} for $m\ge3$; Theorem~\ref{thm:counter}; Theorem~\ref{thm:two} for $m\ge2$, apart from the upper bound for $N=1$ and from the case $m=2$ of (a), which are contained in \cite{Yan18} and \cite{II}; Proposition~\ref{prop:polygon}, apart from the example in \cite{Yan26}, and Proposition~\ref{prop:oneedge}.
+
+\subsection{Idea of the proofs}\label{ss:idea}
+\emph{1. Scaling limit.} A sequence with small sup norm is, up to a part that is controlled by the quadratic terms, a sum of waves at the critical points with slowly varying amplitudes. For waves $\alpha_n=t\,\zeta(tn)$ (we take $N=1$ and $\theta_0=0$) we show $H_W(\alpha)=t^{2m+1}(E(\zeta)+O(t))$. Here $E$ is an integral over $\R$ of a polynomial in $\zeta$ and its derivatives, and it is homogeneous under $\zeta\mapsto\lambda\zeta(\lambda\,\cdot)$. That no smaller power of $t$ occurs means that the symbols of the homogeneous parts of $H_W$ vanish to a high order at the critical points. We deduce this from $H_W\le\int W|\frb|^2dm$, where $\frb/\fra$ is the reflection coefficient, and from an exact cancellation in the Laurent coefficients of $\frb$. On the line the amplitudes at the two end points are of the size $t^2$. There the vanishing of the symbols follows from the result on the circle, by the Geronimus relations; in the limit these become the Miura transformation.
+
+\emph{2. An abstract theorem.} The limit $E$ is nonnegative. Theorem~\ref{thm:abstract} says that a homogeneous nonnegative functional of this kind is bounded from below by $c\int(|\zeta^{(m)}|^2+|\zeta|^{2m+2})\,dx$ if it is \emph{rigid}: if $E(v_j)\to0$, then the $v_j$ can only have the local limit $0$. For the proof we minimize $E$ over all continuations of a function to the right, or to the left, of a point. These two value functions turn the density of $E$ into two nonnegative densities. We divide the line into cells of size $1$ in the natural scale. If the claim is false, there is a cell with almost no energy. On its trajectory the sum of the two value functions is almost stationary, and since it is homogeneous, it is almost $0$. So the function in the cell can be continued to a function on the line with almost no energy, and rigidity gives a contradiction.
+
+\emph{3. Rigidity.} The energy $E(v)$ is an integral of $\log|a|\ge0$ with the weight $\xi^{2m}$, where $1/a$ is the transmission coefficient of the Zakharov--Shabat system with the potential $v$. If $|a|=1$ almost everywhere, then at every point of the line the reflection coefficients of the two half-lines are determined by each other, and this forces them to be constant in the spectral parameter. Hence the potential vanishes. The argument is local: it uses the behaviour of the potentials $v_j$ only in the cell. On the line we use in the same way the Weyl functions of a Schr\"odinger operator, and the eigenvalues have to be taken into account.
+
+\emph{4. Back to sequences.} The difference between $H_W$ and the limit energy is small compared with the right side of the estimate in Theorem~\ref{thm:two}, because every additional derivative gains a small factor.
+
+For Theorem~\ref{thm:counter} we show that near the interior zero $0$ of $A$ a slowly varying part of the diagonal acts as a gauge potential. So it is not the $k$-th derivative of the amplitude at $0$ that counts, but the $k$-th covariant derivative.
+
+\subsection{What is open}\label{ss:open}
+(1) \emph{Interior zeros.} If $A(\pm2)\ne0$ and $A$ has a zero of multiplicity at least $6$ in $(-2,2)$, the condition for $\Lambda_A(J)<\infty$ is known if $\ddj\in\ell^6$ \cite[Theorem~6]{II}, but not in general.
+
+(2) \emph{Zeros at the ends of the spectrum.} Let $A(2)A(-2)=0$, and let some zero of $A$ in $[-2,2]$ have multiplicity at least $4$. Then the condition for all $J\in\cJ$ is known only in the case of Theorem~\ref{thm:line}. If the only zeros are $\pm2$ with different multiplicities, then no condition ``$b(S)\,\ddj\in\ell^2$ and $\ddj\in\ell^r$'' is exact \cite[Proposition~7.3]{I}. If there is a zero of multiplicity $2k\ge6$ at one end point only, or if $A=(y(4-y^2))^{2k}$ with $k\ge2$, then the condition in Theorem~\ref{thm:line} is not sufficient by Proposition~\ref{prop:oneedge} and Theorem~\ref{thm:counter}. In all these cases we do not know the right condition. The simplest open case is $A=(2-y)^4$.
+
+(3) \emph{Kupin's conditions.} For even $j\ge2$ and general $J$ we do not know the conditions on the coefficients that are equivalent to \eqref{eq:kupin}.
+
+(4) \emph{The circle.} For critical points that are not as in Theorem~\ref{thm:circle} and not all of multiplicity at most $2$, the condition is known for $\alpha\in\ell^6$ \cite[Theorem~5]{II}, but not in general. By Proposition~\ref{prop:polygon} and by the examples in \cite{Yan26,I} it is in general neither of the form \eqref{eq:simon} nor of the modified form proposed in \cite{Lu13}.
+
+%%SEC2
+\section{The functionals and their local terms}\label{s:local}
+
+\subsection{Conventions and forms}\label{ss:forms}
+$C$ and $c$ are positive constants that may change from line to line. They depend only on the weight, unless something else is said. Sequences are indexed by $\Z$; sequences on $\{0,1,2,\dots\}$ are extended by $0$. We write $\norm\cdot_p$ for the norms of $\ell^p=\ell^p(\Z)$ and of $L^p(\R)$, and $(Sx)_n=x_{n+1}$. Let $\T=\R/2\pi\Z$ and $dm=d\varphi/2\pi$. For $x\in\ell^2$ let $\hat x(\varphi)=\sum_nx_ne^{i\varphi n}$. So $x_n=\int\hat x(\varphi)e^{-i\varphi n}\,dm$, and $S$ acts on $\hat x$ as the multiplication by $e^{-i\varphi}$. We say that the wave $e^{-i\theta n}$ has the \emph{frequency} $\theta$. For functions on $\R$ let $\hat u(\xi)=\int u(x)e^{i\xi x}\,dx$.
+
+Let $s\ge2$. We use two types of \emph{forms} of degree $s$.
+
+Type (C), for complex sequences: $s=2j$ is even, $F\subset\Z^s$ is finite, and
+\[
+T(x)=\sum_{n\in\Z}\sum_{l\in F}c_l\prod_{i\le j}\bar x_{n+l_i}\prod_{i>j}x_{n+l_i}.
+\]
+We put $\eps_i=-1$ for $i\le j$ and $\eps_i=1$ for $i>j$.
+
+Type (R), for real sequences:
+\[
+T(x)=\sum_{n\in\Z}\sum_{l\in F}\bigl(c_l+(-1)^nc'_l\bigr)\prod_{i=1}^sx_{n+l_i},
+\]
+and $\eps_i=1$ for all $i$.
+
+We write $y^\sharp=\bar y$ in the places with $\eps_i=-1$ and $y^\sharp=y$ in the other places. Then
+\begin{equation}\label{eq:symbol}
+T(x)=\int\sigma(\varphi_1,\dots,\varphi_s)\prod_{i=1}^s\hat x^\sharp(\varphi_i),\qquad\sigma=\sum_{l\in F}c_l\,e^{-i\sum_i\eps_i\varphi_il_i},
+\end{equation}
+where we integrate over the \emph{resonance set} $\{\sum_i\eps_i\varphi_i\equiv0\ (\mathrm{mod}\ 2\pi)\}$ with its normalized Haar measure. For type (R) there is a second integral of this kind, over the resonance set $\{\sum_i\varphi_i\equiv\pi\}$ and with $c'_l$ in place of $c_l$. The function $\sigma$ is the \emph{symbol} of $T$. We always choose it symmetric under permutations of the first $j$ and of the last $j$ variables in the case (C), and under all permutations in the case (R). If different sequences $y_1,\dots,y_s$ are inserted, then H\"older's inequality and $\ell^p\subset\ell^q$ for $p<q$ give
+\begin{equation}\label{eq:holder}
+|T(y_1,\dots,y_s)|\le C_\sigma\prod_{i=1}^s\norm{y_i}_{r_i}\qquad\text{if }\ \sum_i\frac1{r_i}\ge1 .
+\end{equation}
+This holds also if $\sigma$ is any smooth function on the resonance set. For this set is a coset of a torus, and so the coefficients $c_l$ of a smooth $\sigma$ are summable.
+
+\subsection{The circle}\label{ss:circle}
+Let $W\not\equiv0$ be a trigonometric polynomial with $W\ge0$, $W(\theta)=\sum_{|j|\le L}W_je^{ij\theta}$. Let $|\alpha_n|<1$, and let $f_n$ be the Schur function with the Schur parameters $\alpha_n,\alpha_{n+1},\dots$. So $|f_n|\le1$ in the unit disc, and
+\begin{equation}\label{eq:schur}
+f_n=\frac{\alpha_n+zf_{n+1}}{1+\bar\alpha_nzf_{n+1}},\qquad1-|f_n|^2=\frac{(1-|\alpha_n|^2)(1-|f_{n+1}|^2)}{|1+\bar\alpha_nzf_{n+1}|^2}\quad\text{a.e.\ on }|z|=1 .
+\end{equation}
+Since $|\bar\alpha_nzf_{n+1}|\le|\alpha_n|<1$, the function $\log(1+\bar\alpha_nzf_{n+1})=\sum_{j\ge1}c_{n,j}z^j$ is analytic and bounded in the disc. The number $c_{n,j}$ is a polynomial in $\alpha_n,\dots,\alpha_{n+j}$ and their conjugates, and it is $0$ if $\alpha_n=0$. Put
+\[
+F_n=-\int W\log(1-|f_n|^2)\,dm\in[0,\infty],\qquad h(\alpha_n,\dots,\alpha_{n+L})=-W_0\log(1-|\alpha_n|^2)+2\re\sum_{j=1}^LW_{-j}c_{n,j}.
+\]
+By \eqref{eq:schur}
+\begin{equation}\label{eq:step}
+F_n=F_{n+1}+h(\alpha_n,\dots,\alpha_{n+L}).
+\end{equation}
+
+For $|z|=1$ let
+\begin{equation}\label{eq:Mn}
+M_n(z)=(1-|\alpha_n|^2)^{-1/2}\begin{pmatrix}z&\alpha_n\\\bar\alpha_nz&1\end{pmatrix}.
+\end{equation}
+If $\alpha$ is a finitely supported sequence on $\Z$ with $|\alpha_n|<1$, let $\binom{\frb}{\fra}=\prod_nM_n(z)\binom01$, where the product is taken in the order of increasing $n$ over an interval that contains the support of $\alpha$. If this interval is enlarged, $\fra$ does not change and $\frb$ is multiplied by a power of $z$.
+
+\begin{lemma}\label{lem:localcircle}
+Let $\alpha$ be finitely supported on $\Z$, $|\alpha_n|<1$. Then $|\fra|^2-|\frb|^2=1$ on $|z|=1$, and the number
+\begin{equation}\label{eq:HW}
+H_W(\alpha):=\int W\log|\fra|^2\,dm=\int W\log(1+|\frb|^2)\,dm\ge0
+\end{equation}
+is equal to $\sum_{n\in\Z}h(\alpha_n,\dots,\alpha_{n+L})$. There are forms $H_{2j}$ of type \textup{(C)} and of degree $2j$, $j\ge1$, with $H_2(\alpha)=\int W|\hat\alpha|^2\,dm$, such that for every $J\ge1$
+\begin{equation}\label{eq:taylorC}
+\Bigl|H_W(\alpha)-\sum_{j=1}^JH_{2j}(\alpha)\Bigr|\le C_J\norm\alpha_{2J+2}^{2J+2}\qquad\text{if }\norm\alpha_\infty\le\tfrac12 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $|z|=1$ the matrix $M_n(z)$ leaves the form $|y_2|^2-|y_1|^2$ of $\binom{y_1}{y_2}$ invariant; this gives the first claim. By \eqref{eq:schur} $f_n$ is the image of $f_{n+1}$ under the M\"obius map of $M_n(z)$. Let $\alpha=0$ outside $[n_1,n_2)$. Then $f_{n_2}=0$, so $f_{n_1}=\frb/\fra$ and $1-|f_{n_1}|^2=|\fra|^{-2}$. Hence $H_W(\alpha)=F_{n_1}$, and \eqref{eq:step} gives $F_{n_1}=\sum_{n_1\le n<n_2}h(\alpha_n,\dots,\alpha_{n+L})$. The other terms $h(\alpha_n,\dots,\alpha_{n+L})$ are $0$, because $h=0$ if $\alpha_n=0$.
+
+The function $h$ is real-analytic for $|\alpha_i|<1$. If $\alpha$ is replaced by $e^{i\gamma}\alpha$, then $f_n$ is replaced by $e^{i\gamma}f_n$, and $h$ does not change. So the Taylor series of $h$ at $0$ contains only monomials with as many factors $\alpha_i$ as factors $\bar\alpha_i$. Summing over $n$ we get the forms $H_{2j}$ and \eqref{eq:taylorC}, because by Taylor's formula the remainder in $h$ is at most $C_J\sum_{i\le L}|\alpha_{n+i}|^{2J+2}$. Since $c_{n,j}=\bar\alpha_n\alpha_{n+j}+\cdots$, the quadratic part of $h$ is $W_0|\alpha_n|^2+2\re\sum_{j\ge1}W_{-j}\bar\alpha_n\alpha_{n+j}$, and its sum over $n$ is $\int W|\hat\alpha|^2dm$.
+\end{proof}
+
+\begin{lemma}\label{lem:trunc}
+Let $w$ be as in Theorem~\ref{thm:circle}, let $\alpha$ be the Verblunsky coefficients, and let $\alpha_n\to0$. Let $n_0\ge0$ and $\alpha^{(R)}=\alpha\,\one_{[n_0,R)}$ for $R>n_0$. Then $\int W\log w\,dm>-\infty$ if and only if $\sup_RH_W(\alpha^{(R)})<\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $f_n$ be the Schur function with the parameters $\alpha_n,\alpha_{n+1},\dots$. By Geronimus' theorem $f_0$ is the Schur function of the measure, and $w=(1-|f_0|^2)/|1-zf_0|^2$ almost everywhere on the circle \cite[Chapters~1 and 3]{Si1}. The real part of $1-zf_0$ is positive in the disc, so $\log|1-zf_0|$ is integrable. Hence the integral is finite if and only if $F_0<\infty$, and by \eqref{eq:step} if and only if $F_{n_0}<\infty$. By \eqref{eq:step}
+\[
+F_{n_0}=F_R+\sum_{n_0\le n<R}h(\alpha_n,\dots,\alpha_{n+L}),\qquad F_R\ge0,
+\]
+and $H_W(\alpha^{(R)})$ differs from this sum by at most $2L$ terms, which are bounded uniformly in $R$. So $\sup_RH_W(\alpha^{(R)})<\infty$ if $F_{n_0}<\infty$. Conversely, let $H_W(\alpha^{(R)})\le C$ for all $R$. The Schur functions $f^{(R)}$ with the parameters $\alpha_{n_0},\dots,\alpha_{R-1},0,0,\dots$ have the same Taylor coefficients as $f_{n_0}$ up to the order $R-n_0-1$, and $|f^{(R)}|\le1$. So $f^{(R)}\to f_{n_0}$ weakly in $L^{2q}(dm)$ for every integer $q\ge1$. The functional $f\mapsto\int W\sum_{i=1}^q\frac1i|f|^{2i}\,dm$ is convex and continuous on $L^{2q}(dm)$, hence weakly lower semicontinuous. At $f^{(R)}$ it is at most $-\int W\log(1-|f^{(R)}|^2)\,dm=H_W(\alpha^{(R)})\le C$, so its value at $f_{n_0}$ is at most $C$. Let $q\to\infty$.
+\end{proof}
+
+\subsection{The line}\label{ss:line}
+Let $A\not\equiv0$ be a polynomial with $A\ge0$ on $\R$. Let $\Phi$ be the polynomial with $\Phi(0)=0$ and
+\begin{equation}\label{eq:Phi}
+\Phi'(z)=zA(z)-\frac1\pi\int_{-2}^2\frac{A(t)-A(z)}{t-z}\sqrt{4-t^2}\,dt,\qquad c_A=\frac1\pi\int_{-2}^2A(t)\sqrt{4-t^2}\,dt,\qquad L=\deg\Phi .
+\end{equation}
+For a half-line or a two-sided Jacobi matrix $J$ let $t_k(J)=\ang{(\Phi(J)-\Phi(J_0))e_k,e_k}-c_A\log p_{k+1}$, where $J_0$ is the free matrix of the same kind. For half-line matrices let $J(n)$ be the matrix with the coefficients $p_k,q_k$ of $J$ for $k<n$ and $1,0$ for $k\ge n$. The following is proved in \cite[Theorem~1.4, formula (10) and Corollary~2.3]{NPVY}. For $J\in\cJ$
+\begin{equation}\label{eq:NPVY}
+\Lambda_A(J)<\infty\iff\sum_kt_k(J)\text{ converges};\qquad\Lambda_A(J(n))=\sum_kt_k(J(n));\qquad\Lambda_A(J)\le\liminf_{n\to\infty}\Lambda_A(J(n)).
+\end{equation}
+
+For a real sequence $x$ on $\Z$ with $x_{2n}>-2$ let $J_x$ be the two-sided matrix
+\begin{equation}\label{eq:Jx}
+(J_xu)_n=p_nu_{n-1}+q_nu_n+p_{n+1}u_{n+1},\qquad p_n=1+\tfrac12x_{2n},\quad q_n=x_{2n+1}\qquad(n\in\Z),
+\end{equation}
+and for finitely supported $x$ let $H_A(x)=\sum_{k\in\Z}t_k(J_x)$. The term $t_k$ is an analytic function of the coefficients at distance at most $L$ from $k$. It is the same function for all $k$ in the two-sided case and for all $k\ge L$ in the half-line case, and it vanishes if these coefficients are $1$ and $0$.
+
+Let $x$ be finitely supported, $z\in\C\setminus\{0\}$ and $E=z+1/z$. Let $u=u(z)$ be the solution of $J_xu=Eu$ with $u_n=z^n$ for large $n$. If $z^2\ne1$, then there are numbers $\fra(z),\frb(z)$ with
+\begin{equation}\label{eq:ab}
+u_n=\fra(z)z^n+\frb(z)z^{-n}\qquad\text{for all $n$ to the left of the perturbation.}
+\end{equation}
+We write $\fra_x$, $\frb_x$ if the dependence on $x$ matters. Put
+\begin{equation}\label{eq:WA}
+W_A(\theta)=4\sin^2\!\theta\,A(2\cos\theta).
+\end{equation}
+
+The next lemma is a two-sided version of the sum rules of Case, of Killip and Simon \cite{KS} and of \cite{NPVY}. It shows that the numbers $H_A(x)$ are, for fixed $x$ and variable $A$, the integrals of $A$ with respect to one positive measure.
+
+\begin{lemma}\label{lem:sumrule}
+Let $x$ be finitely supported and real, $x_{2n}>-2$. Then $(1-z^2)\fra(z)$ is a polynomial in $z$ with real coefficients, $|\fra|^2-|\frb|^2=1$ for $|z|=1$, $z\ne\pm1$, and
+\begin{equation}\label{eq:sumrule}
+H_A(x)=\frac12\int_\T W_A(\varphi)\log|\fra(e^{i\varphi})|^2\,dm+\sum_iF_A(E_i)\ \ge\ 0,
+\end{equation}
+where $E_i=z_i+1/z_i$ and $z_i$ are the zeros of $\fra$ in $\{0<|z|<1\}$, counted with multiplicity. The numbers $E_i$ are real, and they are the eigenvalues of $J_x$ outside $[-2,2]$. \textup{(}In fact the zeros are simple; we do not need this.\textup{)}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} Put $u_n=z^nv_n$. Then $v_n=1$ for large $n$ and $p_nv_{n-1}=(1+z^2-q_nz)v_n-p_{n+1}z^2v_{n+1}$. So $v_n$ is a polynomial in $z$ with real coefficients and $v_n(0)=\prod_{l>n}p_l^{-1}$. To the left of the perturbation $v_n=\fra+\frb z^{-2n}$, hence $(1-z^2)\fra=v_{n-1}-z^2v_n$. So with $\Pi=\prod_lp_l$ and $g=\Pi\,\fra$ the function $(1-z^2)g$ is a polynomial, and $g(0)=1$. For $|z|=1$ the expression $p_{n+1}(u_{n+1}\bar u_n-u_n\bar u_{n+1})$ does not depend on $n$. It is $z-\bar z$ on the right and $(|\fra|^2-|\frb|^2)(z-\bar z)$ on the left. If $0<|z|<1$ and $\fra(z)=0$, then $u(z)$ decays at both ends, so $E$ is an eigenvalue of $J_x$, and $E$ and $z$ are real. Conversely, let $E\notin[-2,2]$ be an eigenvalue, $E=z+1/z$, $|z|<1$. The eigenvectors are multiples of $u(z)$, and so $\fra(z)=0$.
+
+\emph{Step 2. For small $z\ne0$}
+\begin{equation}\label{eq:logg}
+\log g(z)=-\sum_{k\ge1}\frac{s_k}{kE^k},\qquad s_k=\tr(J_x^k-J_0^k).
+\end{equation}
+Let $J^R_x$, $J^R_0$ be the restrictions of $J_x$, $J_0$ to $\ell^2(\{-R,\dots,R\})$. Let $y$ be the solution of $J_xy=Ey$ with $y_{R+1}=0$, $y_R=1$. Expanding determinants one finds $\det(E-J^R_x)=\Pi\,y_{-R-1}$, if $R$ is large. On the right $y_n$ is a multiple of $z^n-z^{2R+2}z^{-n}$, so $y=\kappa_R(z)\,\bigl(u(z)-z^{2R+2}u(1/z)\bigr)$ with a factor $\kappa_R(z)$ that is the same for $J_x$ and for $J_0$. With \eqref{eq:ab} this gives
+\[
+y_{-R-1}=\kappa_R(z)z^{-R-1}\bigl(\fra(z)+O(|z|^{2R+2})\bigr)\qquad(R\to\infty)
+\]
+for fixed small $z\neq 0$, and $\fra=1$ for $J_0$. Hence $\det(E-J^R_x)/\det(E-J_0^R)\to g(z)$. On the other hand, for large $|E|$ the logarithm of this quotient is $-\sum_{k\ge1}\frac1{kE^k}\tr\bigl((J_x^R)^k-(J_0^R)^k\bigr)$. For fixed $k$ the trace is $s_k$ if $R$ is large. Since the rank of $J_x^R-J_0^R$ is bounded, it is at most $Ck\rho^k$ with $C$ and $\rho$ independent of $R$. This proves \eqref{eq:logg}.
+
+\emph{Step 3: the coefficient side.} Let $W(z)=\sum_jW_jz^j:=-(z-1/z)^2A(z+1/z)$. Then $W(e^{i\varphi})=W_A(\varphi)$, $W_{-j}=W_j$ and $W_0=c_A$. Let $\log g(z)=\sum_{j\ge1}c_jz^j$ near $0$. The number $\sum_{j\ge1}W_jc_j$ is $\frac1{2\pi i}\oint W(z)\log g(z)\frac{dz}z$ over a small circle. We substitute $E=z+1/z$. Then $\sqrt{E^2-4}=1/z-z$ (the branch with $\sqrt{E^2-4}\sim E$ at $\infty$) and $W(z)\frac{dz}z=A(E)\sqrt{E^2-4}\,dE$, and a small circle around $0$ in the $z$-plane becomes a large closed curve with the opposite orientation in the $E$-plane. So by \eqref{eq:logg}
+\[
+\sum_{j\ge1}W_jc_j=\sum_{k\ge1}\frac{s_k}k\,\bigl[E^{k-1}\bigr]\bigl(A(E)\sqrt{E^2-4}\bigr),
+\]
+where $[E^{k-1}]$ denotes the coefficient of $E^{k-1}$ in the Laurent expansion at $\infty$. Since $\frac1\pi\int_{-2}^2\frac{\sqrt{4-t^2}}{t-E}\,dt=\sqrt{E^2-4}-E$, we have $A(E)\sqrt{E^2-4}=\Phi'(E)+\frac1\pi\int_{-2}^2\frac{A(t)}{t-E}\sqrt{4-t^2}\,dt=\Phi'(E)+O(1/E)$. So the sum is $\tr(\Phi(J_x)-\Phi(J_0))$, and
+\begin{equation}\label{eq:coefside}
+H_A(x)=\sum_{j\ge1}W_jc_j-W_0\log\Pi .
+\end{equation}
+
+\emph{Step 4: the spectral side.} The zeros $z_i$ of $g$ in the disc are real, finite in number and not $0$. Let $B(z)=\prod_i\frac{z_i}{|z_i|}\,\frac{z_i-z}{1-z_iz}$. The function $g/B$ has no zeros in $|z|<1$, it is positive at $0$, and by Step~1 it has on $|z|=1$ no other zeros or poles than possibly at $\pm1$. Hence $\log(g/B)=\sum_{j\ge0}\gamma_jz^j$ is analytic in the disc with at most logarithmic singularities on the boundary, the $\gamma_j$ are real, and
+\[
+\int_\T W_A\log\Bigl|\frac gB\Bigr|\,dm=W_0\gamma_0+\sum_{j\ge1}W_j\gamma_j,\qquad\gamma_0=-\sum_i\log|z_i|,\quad\gamma_j=c_j+\sum_i\frac{z_i^{-j}-z_i^j}j .
+\]
+On $|z|=1$ we have $|B|=1$ and $|g|=\Pi|\fra|$. With \eqref{eq:coefside} we get
+\[
+H_A(x)=\int_\T W_A\log|\fra|\,dm+\sum_iK(z_i),\qquad K(\zeta)=W_0\log|\zeta|-\sum_{j\ge1}W_j\,\frac{\zeta^{-j}-\zeta^j}j .
+\]
+For $0<|\zeta|\le1$, $\zeta$ real, we have $K(\pm1)=0$ and $K'(\zeta)=\frac1\zeta\sum_{j\in\Z}W_j\zeta^j=W(\zeta)/\zeta$. With $t=\zeta+1/\zeta$ this says $dK=(1/\zeta-\zeta)A(t)\,dt$, and $1/\zeta-\zeta=\pm\sqrt{t^2-4}$ for $\pm\zeta>0$. So $K(\zeta)=F_A(t)$. This proves \eqref{eq:sumrule}; both terms on the right are nonnegative.
+\end{proof}
+
+\begin{remark}\label{rem:onemeasure}
+By \eqref{eq:sumrule} there is for each $x$ one measure $\varpi_x\ge0$ on $\R$ with $H_A(x)=\int A\,d\varpi_x$ for all $A$: its density is $\frac1{2\pi}\sqrt{4-y^2}\,\log|\fra|^2$ on $(-2,2)$ and $\sqrt{y^2-4}$ times the number of the $E_i$ beyond $y$ for $|y|>2$. In the same way $H_W(\alpha)=\int W\,d\varpi_\alpha$ with $\varpi_\alpha=\log|\fra|^2dm$ on the circle. This is used in Remark~\ref{rem:second}.
+\end{remark}
+
+\begin{lemma}\label{lem:HA}
+\begin{enumerate}
+\item[(a)] Let $J$ be a half-line matrix with $p_n\to1$, $q_n\to0$, and let $|\ddj_j|\le1$ for $j\ge2n_0$, where $n_0\ge1$. For $n>n_0$ let $x^{(n)}=\ddj\,\one_{[2n_0,2n)}$. Then $\Lambda_A(J)<\infty$ if and only if $\sup_nH_A(x^{(n)})<\infty$.
+\item[(b)] If $J\in\cJ$, $\Lambda_A(J)<\infty$ and $0\le\tilde A\le CA$ in a neighbourhood of $[-2,2]$ for a polynomial $\tilde A$ with $\tilde A\ge0$ on $\R$, then $\Lambda_{\tilde A}(J)<\infty$.
+\item[(c)] If $J\in\cJ$ and $\Lambda_A(J)<\infty$, then $p_n\to1$ and $q_n\to0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $J-J_0$ is compact, so $J\in\cJ$. For $k\ge n_0+L$ we have $t_k(J_{x^{(n)}})=t_k(J(n))$. The other non-zero terms of the sums $H_A(x^{(n)})$ and $\sum_kt_k(J(n))$ are bounded in number and in size, uniformly in $n$. So these two sums differ by a bounded amount. If $\Lambda_A(J)<\infty$, then the partial sums of $\sum t_k(J)$ are bounded by \eqref{eq:NPVY}, and $\sum_kt_k(J(n))$ differs from the $n$-th partial sum by at most $2L+2$ bounded terms. So it is bounded as well. Conversely, if $\sup_nH_A(x^{(n)})<\infty$, then $\Lambda_A(J(n))=\sum_kt_k(J(n))$ is bounded, and $\Lambda_A(J)<\infty$ by the last part of \eqref{eq:NPVY}.
+
+(b) Since $\log^+s\le s$, the negative part of the integrand in \eqref{eq:Lambda} has an integral of modulus at most $\int_{-2}^2\sigma_{ac}'A\,dy\le\max_{[-2,2]}A$. So $\Lambda_A(J)<\infty$ if and only if $\sum_XF_A$ and the integral of the positive part are finite. Both properties pass from $A$ to $\tilde A$, because all but finitely many points of $X$ are close to $\pm2$, and there $F_{\tilde A}\le CF_A$.
+
+(c) As in (b), $\Lambda_A(J)<\infty$ implies $\sigma_{ac}'>0$ almost everywhere on $[-2,2]$. The essential spectrum of $J$ is $[-2,2]$. So the claim is Denisov's theorem \cite{De}.
+\end{proof}
+
+Since $H_A\ge0=H_A(0)$, the Taylor expansion of $H_A$ at $0$ has no linear part. As in Lemma~\ref{lem:localcircle} there are forms $H_s$ of type (R) and of degree $s\ge2$ with
+\begin{equation}\label{eq:taylorR}
+\Bigl|H_A(x)-\sum_{s=2}^JH_s(x)\Bigr|\le C_J\norm x_{J+1}^{J+1}\qquad\text{if }\norm x_\infty\le1,\qquad H_2(x)=\frac12\int A(2\cos\varphi)|\hat x|^2\,dm .
+\end{equation}
+(The functional $H_A$ is invariant under $S^2$, but in general not under $S$, because the site $n$ of $J_x$ carries the two entries $x_{2n}$ and $x_{2n+1}$. This is the reason for the factor $(-1)^n$ in the type (R).) The formula for $H_2$ is \cite[Lemma~6.8]{NPVY}.
+
+\subsection{The Geronimus relations}\label{ss:geronimus}
+For a real sequence $\alpha$ on $\Z$ with $|\alpha_n|<1$ let $x=\Gamma(\alpha)$ be the sequence for which $p_n=1+\frac12x_{2n}$ and $q_n=x_{2n+1}$ are given by
+\begin{equation}\label{eq:ger}
+p_n^2=(1-\alpha_{2n-3})(1-\alpha_{2n-2}^2)(1+\alpha_{2n-1}),\qquad q_n=(1-\alpha_{2n-1})\alpha_{2n}-(1+\alpha_{2n-1})\alpha_{2n-2}.
+\end{equation}
+So $\Gamma(\alpha)_j$ is an analytic function of $\alpha_{j-1},\alpha_{j-2},\alpha_{j-3}$, and its Taylor series begins with
+\begin{equation}\label{eq:G12}
+\Gamma(\alpha)_j=\alpha_{j-1}-\alpha_{j-3}-\begin{cases}\alpha_{j-2}^2+\frac14(\alpha_{j-1}+\alpha_{j-3})^2&(j\text{ even})\\\alpha_{j-2}(\alpha_{j-1}+\alpha_{j-3})&(j\text{ odd})\end{cases}\ +\ \cdots .
+\end{equation}
+For even $j$ this follows from $2(p-1)=(p^2-1)-\frac14(p^2-1)^2+\cdots$. The relations \eqref{eq:ger} are due to Geronimus for half-line matrices \cite[Theorem~13.1.7]{Si2}. We need a two-sided version. It is a discrete Miura transformation.
+
+\begin{lemma}\label{lem:ger}
+Let $\alpha$ be real and finitely supported, $|\alpha_n|<1$, and let $x=\Gamma(\alpha)$. Then the spectrum of $J_x$ is $[-2,2]$, and $\fra_x=\fra$ on $|z|=1$, $z\ne\pm1$, where $\fra$ belongs to $\alpha$ as in Section~\ref{ss:circle}. Consequently $H_A(\Gamma(\alpha))=\frac12H_{W_A}(\alpha)$.
+\end{lemma}
+
+\begin{proof}
+Let $(Kw)_n=a_nw_{n-1}+a_{n+1}w_{n+1}$ with $a_n=\sqrt{(1-\alpha_{n-1})(1+\alpha_n)}$. Then
+\[
+(K^2w)_n=a_{n-1}a_nw_{n-2}+(a_n^2+a_{n+1}^2)w_n+a_{n+1}a_{n+2}w_{n+2},
+\]
+and by \eqref{eq:ger} $a_{2l-2}a_{2l-1}=p_l$ and $a_{2l-1}^2+a_{2l}^2-2=q_l$. So $K^2-2$ leaves the space of the sequences supported on the odd integers invariant, and with $u_l=w_{2l-1}$ it acts there as $J_x$. In particular, if $K^2w=(E+2)w$, then $J_xu=Eu$.
+
+Let $z\ne0$, and let $\binom{B_n}{A_n}$ be the sequence with $\binom{B_n}{A_n}=M_n(z)\binom{B_{n+1}}{A_{n+1}}$ that is equal to $\binom01$ for large $n$. Put $\tau_n=\sqrt{(1+\alpha_n)/(1-\alpha_n)}$, $P_n=A_n+B_n$ and $R_n=A_n-B_n$. By \eqref{eq:Mn}
+\begin{equation}\label{eq:PR}
+P_n=\tau_n(A_{n+1}+zB_{n+1}),\qquad R_n=\tau_n^{-1}(A_{n+1}-zB_{n+1}).
+\end{equation}
+Hence $2zP_{n+1}=(1+z)\tau_n^{-1}P_n-(1-z)\tau_nR_n$ and $2P_{n-1}=\tau_{n-1}\bigl((1+z)P_n+(1-z)R_n\bigr)$. We eliminate $R_n$ and use $1+\tau_n^{-2}=2/(1+\alpha_n)$:
+\[
+\tau_{n-1}^{-1}P_{n-1}+z\,\tau_n^{-1}P_{n+1}=\frac{1+z}{1+\alpha_n}\,P_n .
+\]
+Let $\zeta^2=z$ and $w_n=\zeta^{n+1}(1+\alpha_n)^{-1/2}P_n$. Then the last equation says $Kw=(\zeta+\zeta^{-1})w$. So $K^2w=(z+z^{-1}+2)w$, and $u_l=w_{2l-1}$ solves $J_xu=(z+z^{-1})u$. For large $l$ we have $u_l=z^l$. For $n\to-\infty$ we have $\alpha_n=0$, $A_n=\fra$ and $B_n=\beta z^{-n}$ with a constant $\beta$, so $u_l=z^l(\fra+\beta z^{1-2l})$. By \eqref{eq:ab} $\fra_x=\fra$.
+
+For $z=\zeta=1$ we have $P_n=\tau_nP_{n+1}$ by \eqref{eq:PR}, so $w_n>0$ and $Kw=2w$. Hence for finitely supported $v$
+\[
+2\norm v_2^2-\ang{Kv,v}=\sum_na_{n+1}w_nw_{n+1}\Bigl|\frac{v_n}{w_n}-\frac{v_{n+1}}{w_{n+1}}\Bigr|^2\ge0 .
+\]
+So $K\le2$. Replacing $v_n$ by $(-1)^nv_n$ we get $K\ge-2$. Hence $0\le K^2\le4$ and $-2\le J_x\le2$. Since $J_x-J_0$ has finite rank, the spectrum of $J_x$ is $[-2,2]$. Now Lemma~\ref{lem:sumrule} gives $H_A(x)=\frac12\int_\T W_A\log|\fra|^2dm=\frac12H_{W_A}(\alpha)$.
+\end{proof}
+
+%%SEC3
+\section{An abstract coercivity theorem}\label{s:abstract}
+
+\subsection{Setting}
+Let $V$ be a finite-dimensional real Euclidean space, let $M\ge1$ and $\nu\ge1$ be integers, and put
+\[
+D=2\nu+2M,\qquad\kappa=D-1,\qquad p=D/\nu>2 .
+\]
+For an interval $I$ let $H^M(I)=H^M(I;V)$, and let $H^M_c$ be the set of the $u\in H^M(\R;V)$ with compact support. For $u\in H^M(I)$ the \emph{jet} $z_u=(u,u',\dots,u^{(M-1)})$ is a continuous function on $I$ with values in $V^M$. Let
+\begin{equation}\label{eq:density}
+\cL(u)=Q(u^{(M)})+L_1(z_u),
+\end{equation}
+where $Q$ is a positive definite quadratic form on $V$ and $L_1$ is a real polynomial on $V^M$. We assume that all monomials of $L_1$ have the weight $D$, if the components of the $i$-th entry $z_i$ of $z=(z_0,\dots,z_{M-1})$ have the weight $\nu+i$. For an interval $I$ let
+\[
+E(u;I)=\int_I\cL(u)\,dx,\qquad N(u;I)=\int_I\bigl(|u^{(M)}|^2+|u|^p\bigr)dx,\qquad E(u)=E(u;\R),\quad N(u)=N(u;\R).
+\]
+A monomial of degree at most $2$ in the $z_i$, $i\le M-1$, has a weight of at most $2(\nu+M-1)<D$. So $L_1$ contains only monomials of degree at least $3$. For $u\in H^M(\R)$ the functions $u^{(i)}$, $i\le M-1$, are in $L^2\cap L^\infty$. Hence $E$ and $N$ are finite and continuous on $H^M(\R)$.
+
+For $\lambda>0$ let $u_\lambda(x)=\lambda^\nu u(\lambda x)$ and $\Lambda_\lambda(z_0,\dots,z_{M-1})=(\lambda^\nu z_0,\lambda^{\nu+1}z_1,\dots,\lambda^{\nu+M-1}z_{M-1})$. Then $z_{u_\lambda}(x)=\Lambda_\lambda z_u(\lambda x)$, and for every interval $I$
+\begin{equation}\label{eq:scaling}
+E(u_\lambda;\lambda^{-1}I)=\lambda^\kappa E(u;I),\qquad N(u_\lambda;\lambda^{-1}I)=\lambda^\kappa N(u;I).
+\end{equation}
+
+\begin{theorem}\label{thm:abstract}
+Assume
+\begin{enumerate}
+\item[(P)] $E(u)\ge0$ for all $u\in H^M_c$;
+\item[(R)] if $v_j\in H^M_c$, $E(v_j)\to0$, and the restrictions $v_j|_{[0,1]}$ converge weakly in $H^M(0,1)$ to a function $u$, then $u=0$.
+\end{enumerate}
+Then there is $c>0$ with $E(u)\ge c\,N(u)$ for all $u\in H^M(\R;V)$.
+\end{theorem}
+
+In (R) nothing is assumed about the $v_j$ outside $[0,1]$. For $M=\nu=1$, $V=\C$ and $\cL(u)=|u'|^2+|u|^4$ the theorem is trivial. The point is that $L_1$ may be negative.
+
+\subsection{Value functions}\label{ss:value}
+Fix $\eta_0,\dots,\eta_{M-1}\in C_c^\infty(-\frac14,\frac14)$ with $\eta_i^{(l)}(0)=\delta_{il}$. For $z\in V^M$ the function $w_z=\sum_iz_i\eta_i$ has the jet $z$ at $0$. Put
+\[
+V_+(z)=\inf\{E(u;[0,\infty)):u\in H^M_c,\ z_u(0)=z\},\qquad V_-(z)=\inf\{E(u;(-\infty,0]):u\in H^M_c,\ z_u(0)=z\}.
+\]
+These functions have the following properties.
+
+(V1) \emph{$V_\pm$ are finite and bounded on bounded sets.} We have $V_+(z)\le E(w_z;[0,\infty))$. If $u$ is as in the definition of $V_+(z)$, let $\tilde u=w_z$ on $(-\infty,0]$ and $\tilde u=u$ on $[0,\infty)$. The jets agree at $0$, so $\tilde u\in H^M_c$, and (P) gives $E(u;[0,\infty))\ge-E(w_z;(-\infty,0])$. The same argument works for $V_-$.
+
+(V2) \emph{$P_0:=V_++V_-\ge0$, and $V_\pm(0)=0$.} For the first claim glue nearly optimal functions for $V_+(z)$ and $V_-(z)$ at $0$ and use (P). For the second one, $V_+(0)\le0$ by $u=0$, and if $z_u(0)=0$, then $u\one_{[0,\infty)}\in H^M_c$, so $E(u;[0,\infty))\ge0$ by (P).
+
+(V3) \emph{$V_\pm(\Lambda_\lambda z)=\lambda^\kappa V_\pm(z)$,} by \eqref{eq:scaling}. With (V1) this gives $|V_\pm(z)|\le C\max_i|z_i|^{\kappa/(\nu+i)}$. In particular $V_\pm(z)\to0$ as $z\to0$.
+
+For a compact interval $[a,b]$ and $u\in H^M(a,b)$ let
+\begin{align*}
+e^+(u;[a,b])&=E(u;[a,b])+V_+(z_u(b))-V_+(z_u(a)),\\
+e^-(u;[a,b])&=E(u;[a,b])+V_-(z_u(a))-V_-(z_u(b)).
+\end{align*}
+
+(V4) \emph{$e^\pm\ge0$.} Continue $u$ to the right of $b$ by a nearly optimal function for $V_+(z_u(b))$, and to the left of $a$ in any way that gives a function in $H^M_c$. This is a continuation of the jet $z_u(a)$ to the right of $a$, so $V_+(z_u(a))\le E(u;[a,b])+V_+(z_u(b))$. For $e^-$ continue to the left.
+
+(V5) \emph{Additivity.} If $a<b<d$, then $e^\pm(u;[a,d])=e^\pm(u;[a,b])+e^\pm(u;[b,d])$. With (V4) we get $e^\pm(u;I')\le e^\pm(u;I)$ for $I'\subset I$.
+
+(V6) \emph{Scaling.} $e^\pm(u_\lambda;\lambda^{-1}I)=\lambda^\kappa e^\pm(u;I)$, by \eqref{eq:scaling} and (V3).
+
+So the densities of $e^+$ and $e^-$ differ from $\cL(u)$ only by a total derivative, but their integrals over all intervals are nonnegative. That a sum rule has a nonnegative local density of this kind was shown in \cite[Section~3]{NPVY} for the discrete functional $H_A$, by a duality argument. Here we use the homogeneity of $E$ and both functions $V_+$ and $V_-$.
+
+\subsection{Proof of Theorem~\ref{thm:abstract}}
+$H^M_c$ is dense in $H^M(\R;V)$ and $E$, $N$ are continuous, so it is enough to consider $u\in H^M_c$. Suppose that there is no such $c$. Then for every $j\in\N$ there is $U_j\in H^M_c$ with $E(U_j)<\frac1jN(U_j)$. We derive a contradiction in four steps.
+
+\emph{Step 1: cells.} Let $U=U_j$ and $a_0=\inf\supp U$. If $a_{i-1}$ is defined and $U$ does not vanish almost everywhere on $[a_{i-1},\infty)$, let $a_i>a_{i-1}$ be the smallest number with
+\[
+(a_i-a_{i-1})^\kappa\,N(U;[a_{i-1},a_i])=1 .
+\]
+It exists, because $s\mapsto(s-a_{i-1})^\kappa N(U;[a_{i-1},s])$ is continuous, vanishes at $s=a_{i-1}$ and tends to $\infty$. The construction stops: otherwise $\sum_i(a_i-a_{i-1})^{-\kappa}=\sum_iN(U;[a_{i-1},a_i])\le N(U)<\infty$, so the lengths $a_i-a_{i-1}$ tend to $\infty$, and some $a_i$ lies to the right of $\supp U$. Let $a_n$ be the last point. Then $U$ vanishes to the left of $a_0$ and to the right of $a_n$, and its jets at $a_0$ and $a_n$ are $0$. Let $I_i=[a_{i-1},a_i]$. By (V5) and $V_\pm(0)=0$ we have $\sum_ie^\pm(U;I_i)=E(U)$, while $\sum_iN(U;I_i)=N(U)$. So
+\[
+\sum_i(e^++e^-)(U;I_i)=2E(U)\le\frac2j\sum_iN(U;I_i),
+\]
+and there is a cell $I=[a,a+\ell]$ with $(e^++e^-)(U;I)\le\frac2jN(U;I)=\frac2j\ell^{-\kappa}$. Put $u_j(x)=\ell^\nu U(a+\ell x)$ for $0\le x\le1$ and $\delta_j=2/j$. By \eqref{eq:scaling} and (V6)
+\begin{equation}\label{eq:cell}
+N(u_j;[0,1])=1,\qquad0\le e^\pm(u_j;[0,1])\le\delta_j .
+\end{equation}
+So $\norm{u_j^{(M)}}_{L^2(0,1)}\le1$ and $\norm{u_j}_{L^2(0,1)}\le\norm{u_j}_{L^p(0,1)}\le1$. Hence the $u_j$ are bounded in $H^M(0,1)$, and their jets are bounded on $[0,1]$, uniformly in $j$.
+
+\emph{Step 2: $V_++V_-$ is almost $0$ at the midpoint.} Let $z_j=z_{u_j}(\frac12)$, $z_j^0=z_{u_j}(0)$ and $z_j^1=z_{u_j}(1)$. We claim that
+\begin{equation}\label{eq:mid}
+0\le P_0(z_j)\le C\delta_j^{1/2}.
+\end{equation}
+By (V5) and \eqref{eq:cell}, $e^+(u_j;[\frac12,1])\le\delta_j$ and $e^-(u_j;[0,\frac12])\le\delta_j$. The sum of these two inequalities is
+\begin{equation}\label{eq:sum}
+E(u_j;[0,1])+V_+(z_j^1)+V_-(z_j^0)\le P_0(z_j)+2\delta_j .
+\end{equation}
+Let $y\in V^M$, $|y|\le1$, and $\phi=\sum_iy_i\eta_i(\cdot-\frac12)\in C_c^\infty(0,1)$; so $\phi$ has the jet $y$ at $\frac12$. The jets of $u_j$ and the norms $\norm{u_j^{(M)}}_{L^2(0,1)}$ are bounded, so Taylor's formula for the polynomial $\cL$ gives
+\begin{equation}\label{eq:taylorE}
+\bigl|E(u_j\pm\phi;[0,1])-E(u_j;[0,1])\mp\lambda_j(\phi)\bigr|\le C|y|^2,
+\end{equation}
+where $\lambda_j$ is the derivative of $E(\,\cdot\,;[0,1])$ at $u_j$ and $C$ does not depend on $j$. The function $u_j-\phi$ has the same jets at $0$ and $1$ as $u_j$. So by (V4) for $u_j-\phi$ and by \eqref{eq:cell}
+\[
+E(u_j-\phi;[0,1])\ge V_+(z_j^0)-V_+(z_j^1)=E(u_j;[0,1])-e^+(u_j;[0,1])\ge E(u_j;[0,1])-\delta_j .
+\]
+With \eqref{eq:taylorE} this gives $\lambda_j(\phi)\le\delta_j+C|y|^2$, and then
+\begin{equation}\label{eq:plus}
+E(u_j+\phi;[0,1])\le E(u_j;[0,1])+\delta_j+2C|y|^2 .
+\end{equation}
+The function $u_j+\phi$ on $[\frac12,1]$, followed by a continuation of the jet $z_j^1$ to the right, is a continuation of the jet $z_j+y$. So $V_+(z_j+y)\le E(u_j+\phi;[\frac12,1])+V_+(z_j^1)$, and in the same way $V_-(z_j+y)\le E(u_j+\phi;[0,\frac12])+V_-(z_j^0)$. We add these inequalities and use \eqref{eq:plus} and \eqref{eq:sum}:
+\begin{equation}\label{eq:perturb}
+P_0(z_j+y)\le P_0(z_j)+3\delta_j+2C|y|^2\qquad(|y|\le1).
+\end{equation}
+Now choose $y=\Lambda_\lambda z_j-z_j$ with $\lambda=1+\delta_j^{1/2}$. Since $z_j$ is bounded, $|y|\le C\delta_j^{1/2}$, and $|y|\le1$ for large $j$. By (V3) and \eqref{eq:perturb} $\lambda^\kappa P_0(z_j)\le P_0(z_j)+C\delta_j$. Since $P_0(z_j)\ge0$ and $\lambda^\kappa-1\ge\kappa\delta_j^{1/2}$, this proves \eqref{eq:mid}.
+
+\emph{Step 3: a function with almost no energy.} Let $v_j=u_j$ on $[0,1]$. To the right of $1$ let $v_j$ be a continuation of the jet $z_j^1$ with an energy of at most $V_+(z_j^1)+\delta_j$, and to the left of $0$ a continuation of the jet $z_j^0$ with an energy of at most $V_-(z_j^0)+\delta_j$. Then $v_j\in H^M_c$, and by \eqref{eq:sum} and \eqref{eq:mid}
+\[
+0\le E(v_j)\le E(u_j;[0,1])+V_+(z_j^1)+V_-(z_j^0)+2\delta_j\le P_0(z_j)+4\delta_j\to0 .
+\]
+A subsequence of $v_j|_{[0,1]}=u_j$ converges weakly in $H^M(0,1)$. By (R) the limit is $0$.
+
+\emph{Step 4: contradiction.} The embedding of $H^M(0,1)$ into $C^{M-1}([0,1])$ is compact. So along this subsequence the jets of $u_j$ tend to $0$ uniformly on $[0,1]$. Hence $\int_0^1L_1(z_{u_j})\,dx\to0$ and $\int_0^1|u_j|^p\,dx\to0$, and $V_+(z_j^0),V_+(z_j^1)\to0$ by (V3). By \eqref{eq:cell} $E(u_j;[0,1])\le V_+(z_j^0)-V_+(z_j^1)+\delta_j$. So $\limsup\int_0^1Q(u_j^{(M)})\,dx\le0$, and since $Q$ is positive definite, $\int_0^1|u_j^{(M)}|^2\,dx\to0$. Together $N(u_j;[0,1])\to0$, in contradiction to \eqref{eq:cell}.\qed
+
+\begin{remark}
+The proof uses only that $E$ is local, homogeneous and nonnegative, and (R). It gives no value for $c$.
+\end{remark}
+
+%%SEC4
+\section{The circle: the limit energy}\label{s:circlelimit}
+
+In this and the next section $N,m\ge1$ and $\theta_0\in\R$ are fixed, and
+\[
+W(\theta)=\bigl(1-\cos N(\theta-\theta_0)\bigr)^m,\qquad\omega=e^{iN\theta_0},\qquad\theta_k=\theta_0+\tfrac{2\pi k}N\ (k\in\Z_N),\qquad\Theta=\{\theta_k\},\qquad w_0=\bigl(\tfrac{N^2}2\bigr)^m .
+\]
+With $z=e^{i\theta}$ we have $W=2^{-m}|z^N-\omega|^{2m}$. The zeros of $W$ are the points of $\Theta$, and $W(\theta_k+x)=w_0x^{2m}+O(x^{2m+2})$. For $\zeta=(\zeta_k)_{k\in\Z_N}\in C_c^\infty(\R;\C^N)$ and $t>0$ let
+\begin{equation}\label{eq:packet}
+\alpha^t_n=t\sum_{k\in\Z_N}\zeta_k(tn)\,e^{-i\theta_kn}.
+\end{equation}
+Let $\fra_t$, $\frb_t$ belong to $\alpha^t$ as in Section~\ref{ss:circle}. We consider $0<t\le t_0$, where $t_0\le1$ is so small that $\norm{\alpha^t}_\infty\le\frac12$.
+
+\subsection{Slowly varying waves}
+\begin{lemma}\label{lem:packet}
+For every integer $r\ge0$ there is $C$ with
+\[
+\int_\T|z^N-\omega|^{2r}|\frb_t|^2\,dm\le C\,t^{2r+1}\qquad(0<t\le t_0).
+\]
+The same $C$ can be used for $s\zeta$, $0\le s\le1$, in place of $\zeta$. In particular $0\le H_W(\alpha^t)\le C\,t^{2m+1}$.
+\end{lemma}
+
+\begin{proof}
+Let $D_n=\diag(z^n,1)$ and $\rho=\prod_n(1-|\alpha^t_n|^2)^{-1/2}$. For $|z|=1$
+\[
+D_nM_nD_{n+1}^{-1}=(1-|\alpha_n|^2)^{-1/2}\begin{pmatrix}1&\alpha_nz^n\\\bar\alpha_nz^{-n}&1\end{pmatrix}.
+\]
+We multiply out the product of these matrices. The entry $(1,2)$ arises from an odd number of off-diagonal entries that alternate, beginning and ending with an $\alpha$. So up to a power of $z$
+\[
+\frb_t=\rho\sum_{j\ \mathrm{odd}}\ \sum_{n_1<n_2<\dots<n_j}\alpha^t_{n_1}\bar\alpha^t_{n_2}\alpha^t_{n_3}\cdots\alpha^t_{n_j}\,z^{n_1-n_2+n_3-\dots+n_j}.
+\]
+There are at most $C/t$ non-zero terms $\alpha^t_n$, all of size at most $Ct$, so $\rho\le C$. Let $\mathcal T_j(l)$ be the set of the $n=(n_1<\dots<n_j)$ with $n_1-n_2+\dots+n_j=l$. We insert \eqref{eq:packet}. The coefficient of $z^l$ in $\frb_t$ is $\rho\sum_{j}c^{(j)}_l$ with
+\[
+c^{(j)}_l=t^j\sum_{k_1,\dots,k_j}\ \sum_{n\in\mathcal T_j(l)}e^{-i(\theta_{k_1}n_1-\theta_{k_2}n_2+\dots+\theta_{k_j}n_j)}g_k(tn),\qquad g_k(y)=\zeta_{k_1}(y_1)\overline{\zeta_{k_2}(y_2)}\cdots\zeta_{k_j}(y_j).
+\]
+Since $j$ is odd, $n\mapsto n+N(1,\dots,1)$ maps $\mathcal T_j(l)$ onto $\mathcal T_j(l+N)$. Under this map the exponential is multiplied by $e^{-iN(\theta_{k_1}-\theta_{k_2}+\dots+\theta_{k_j})}=e^{-iN\theta_0}=\bar\omega$, because $N\theta_k\equiv N\theta_0$ and the alternating sum has an odd number of terms. Hence
+\[
+c^{(j)}_{l-N}-\omega c^{(j)}_l=-t^j\sum_k\sum_{n\in\mathcal T_j(l-N)}e^{-i(\theta_{k_1}n_1-\dots+\theta_{k_j}n_j)}(\Delta g_k)(tn),\qquad\Delta g(y)=g(y+tN(1,\dots,1))-g(y).
+\]
+The left side is the contribution of degree $j$ to the coefficient of $z^l$ in $(z^N-\omega)\frb_t$, up to the factor $\rho$. We repeat this $r$ times. So the coefficient of $z^l$ in $(z^N-\omega)^r\frb_t$ is
+\begin{equation}\label{eq:coefr}
+(-1)^r\rho\sum_jt^j\sum_k\sum_{n\in\mathcal T_j(l-rN)}e^{-i(\theta_{k_1}n_1-\dots+\theta_{k_j}n_j)}(\Delta^rg_k)(tn).
+\end{equation}
+Let $\supp\zeta_k\subset[-X,X]$ and $B=\max(1,\max_{k,i\le r}\norm{\zeta_k^{(i)}}_\infty)$. By the mean value theorem $|\Delta^rg_k|\le(tN)^rj^rB^j$. Only the $n$ with all $tn_i\in[-X-rN,X]$ count. Such an $n\in\mathcal T_j(l-rN)$ is determined by $n_2<\dots<n_j$, so their number is at most $(C/t)^{j-1}/(j-1)!$. Therefore \eqref{eq:coefr} is at most
+\[
+C\sum_jt^jN^j(tN)^rj^rB^j\frac{(C/t)^{j-1}}{(j-1)!}\le C'\,t^{r+1}.
+\]
+The number \eqref{eq:coefr} is $0$ if $|l|>C/t$, because $n_1\le n_1-n_2+\dots+n_j\le n_j$. By Parseval's identity the integral is at most $Ct^{2r+2}\cdot t^{-1}$. The constants increase with $B$, so they can be used for $s\zeta$, $0\le s\le1$. Finally $H_W(\alpha^t)=\int W\log(1+|\frb_t|^2)\,dm\le2^{-m}\int|z^N-\omega|^{2m}|\frb_t|^2\,dm$.
+\end{proof}
+
+\subsection{Symbols near critical tuples}\label{ss:tuples}
+In this subsection we also treat forms of type (R). For these let $\Theta=\{0,\pi\}$, let $\zeta=(\zeta_0,\zeta_\pi)\in C_c^\infty(\R;\R^2)$, and replace \eqref{eq:packet} by the real sequence $t\zeta_0(tn)+(-1)^nt\zeta_\pi(tn)$. Let $T$ be a form of degree $s$ with the symbol $\sigma$. A \emph{critical tuple} is a point $\theta_\bk=(\theta_{k_1},\dots,\theta_{k_s})$ of a resonance set all of whose coordinates are in $\Theta$. (For type (R) every point of $\{0,\pi\}^s$ is in exactly one of the two resonance sets.) Near $\theta_\bk$ we use the coordinates
+\[
+\xi\in\Pi=\Bigl\{\xi\in\R^s:\sum_i\eps_i\xi_i=0\Bigr\},\qquad\varphi=\theta_\bk+\xi .
+\]
+Let $\sigma_{\bk,d}(\xi)$ be the homogeneous part of degree $d$ of the Taylor series of $\sigma(\theta_\bk+\xi)$, $\xi\in\Pi$, and
+\begin{equation}\label{eq:Bkd}
+\cB_{\bk,d}(\zeta)=(2\pi)^{1-s}\int_\Pi\sigma_{\bk,d}(\xi)\prod_{i=1}^s\hat\zeta^\sharp_{k_i}(\xi_i)\,d\xi_1\cdots d\xi_{s-1}.
+\end{equation}
+If $\sigma_{\bk,d}(\xi)=\sum_{|\gamma|=d}\kappa_\gamma\prod_i(-i\eps_i\xi_i)^{\gamma_i}$ on $\Pi$, then, since $\zeta^\sharp(x)=\frac1{2\pi}\int\hat\zeta^\sharp(\xi)e^{-i\eps_i\xi x}d\xi$ in the $i$-th place,
+\begin{equation}\label{eq:Bint}
+\cB_{\bk,d}(\zeta)=\int_\R\sum_{|\gamma|=d}\kappa_\gamma\prod_{i=1}^s\partial^{\gamma_i}\zeta^\sharp_{k_i}(x)\,dx .
+\end{equation}
+
+\begin{lemma}\label{lem:forms}
+\begin{enumerate}
+\item[(a)] For every $d_0\ge0$ we have, as $t\to0$,
+\begin{equation}\label{eq:expansion}
+T(\alpha^t)=\sum_{d=0}^{d_0}t^{s-1+d}\sum_\bk\cB_{\bk,d}(\zeta)+O(t^{s+d_0}),
+\end{equation}
+where the inner sum is over all critical tuples. The same holds, with $\zeta$ replaced by $\zeta^t$ on the right side, if $\zeta=\zeta^t$ depends smoothly on $t\in[0,t_0]$ and all supports are in one compact set.
+\item[(b)] Fix $d$. If $\sum_\bk\cB_{\bk,d}(\zeta)=0$ for all $\zeta$, then $\sigma_{\bk,d}=0$ for every critical tuple.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $T$ be of type (C). Then $T(\alpha^t)$ is the sum over all $\bk\in(\Z_N)^s$ of $t^s\sum_ne^{-i\eta_\bk n}G^t_\bk(tn)$ with
+\[
+\eta_\bk=\sum_i\eps_i\theta_{k_i},\qquad G^t_\bk(x)=\sum_{l\in F}c_l\,e^{-i\sum_i\eps_i\theta_{k_i}l_i}\prod_i\zeta^\sharp_{k_i}(x+tl_i).
+\]
+The functions $G^t_\bk(x)$ are smooth in $(t,x)$ and have their supports in one compact set. By Poisson's formula $\sum_ne^{-i\eta n}G^t(tn)$ is $O(t^K)$ for every $K$ if $\eta\notin2\pi\Z$, and it is $t^{-1}\int G^t\,dx+O(t^K)$ if $\eta\in2\pi\Z$. In the second case we expand $G_\bk^t$ in powers of $t$. The coefficient of $t^d$ is $\sum_{|\gamma|=d}\sum_lc_le^{-i\sum_i\eps_i\theta_{k_i}l_i}\prod_i\frac{l_i^{\gamma_i}}{\gamma_i!}\partial^{\gamma_i}\zeta^\sharp_{k_i}(x)$. On the other hand $\sigma(\theta_\bk+\xi)=\sum_lc_le^{-i\sum_i\eps_i(\theta_{k_i}+\xi_i)l_i}$ has the part $\sum_{|\gamma|=d}\sum_lc_le^{-i\sum_i\eps_i\theta_{k_i}l_i}\prod_i\frac{(-i\eps_i\xi_il_i)^{\gamma_i}}{\gamma_i!}$ of degree $d$. Compare with \eqref{eq:Bint}. For type (R) the terms with $c'_l$ are treated in the same way, with the additional factor $(-1)^n=e^{-i\pi n}$. If $\zeta$ depends on $t$, all estimates are uniform.
+
+(b) Let $\mathfrak T(\zeta^1,\dots,\zeta^s)$ be the form that one gets from $\sum_\bk\cB_{\bk,d}$ if one uses $\zeta^i$ in the $i$-th factor of \eqref{eq:Bkd}. For type (C), $s=2j$, it is antilinear in the first $j$ and linear in the other arguments, and since $\sigma$ is symmetric, $\mathfrak T$ is symmetric in the first $j$ and in the last $j$ arguments. Insert $\zeta=\sum_ia_i\zeta^i$ with $a_i\in\C$. The polynomial $\mathfrak T(\zeta,\dots,\zeta)$ in the $a_i$ and $\bar a_i$ vanishes identically, and its coefficient at $\bar a_1\cdots\bar a_ja_{j+1}\cdots a_{2j}$ is $(j!)^2\mathfrak T(\zeta^1,\dots,\zeta^s)$. So $\mathfrak T=0$. For type (R) we use real $a_i$ and the factor $s!$, and we get $\mathfrak T=0$ first for real and then, by linearity, for complex functions.
+
+Now fix a critical tuple $\bk$ and $\xi^0\in\Pi$. Let $0\le\chi\in C_c^\infty(\R)$, $\chi\not\equiv0$, and let $\zeta^i$ have only the component with the index $k_i$, equal to $\chi(\delta x)e^{-i\xi_i^0x}$, $\delta>0$. Then only the tuple $\bk$ contributes to $\mathfrak T$, and by \eqref{eq:Bint}
+\[
+0=\int_\R\sum_{|\gamma|=d}\kappa_\gamma\prod_i\partial^{\gamma_i}\bigl(\chi(\delta x)e^{-i\xi_i^0x}\bigr)^\sharp dx=\sigma_{\bk,d}(\xi^0)\int_\R\chi(\delta x)^s\,dx+O(1)\qquad(\delta\to0),
+\]
+because $\sum_i\eps_i\xi_i^0=0$, and every derivative that falls on $\chi(\delta x)$ gives a factor $\delta$, while the support has a length of order $1/\delta$. The integral on the right is a positive multiple of $1/\delta$. So $\sigma_{\bk,d}(\xi^0)=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:reduce}
+Let $s\ge2$, $d\ge1$. On $\Pi$ every monomial $\xi^\gamma$ with $|\gamma|=d$ is a linear combination of monomials $\xi^{\gamma'}$ with $|\gamma'|=d$ and $\gamma'_i\le\lceil d/2\rceil$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma_1=\max\gamma_i>\lceil d/2\rceil$. Replace one factor $\xi_1$ by $-\eps_1\sum_{i\ge2}\eps_i\xi_i$. In the new monomials the first exponent is $\gamma_1-1$, and the others are at most $d-\gamma_1+1\le d-\lceil d/2\rceil\le\lceil d/2\rceil$. Repeat this until the first exponent is $\lceil d/2\rceil$.
+\end{proof}
+
+\subsection{Orders of vanishing and the limit energy}
+\begin{lemma}\label{lem:orders}
+Let $1\le j\le m$. The symbol of $H_{2j}$ vanishes at every critical tuple at least to the order $2m+2-2j$. For $\zeta\in C_c^\infty(\R;\C^N)$ the limit
+\begin{equation}\label{eq:Elimit}
+E(\zeta):=\lim_{t\to0}t^{-(2m+1)}H_W(\alpha^t)=\sum_{j=1}^{m+1}\sum_\bk\cB^{(2j)}_{\bk,\,2m+2-2j}(\zeta)\ \ge\ 0
+\end{equation}
+exists, where $\cB^{(2j)}_{\bk,d}$ belongs to $H_{2j}$. The part with $j=1$ is $w_0\sum_k\norm{\zeta_k^{(m)}}_{L^2(\R)}^2$.
+\end{lemma}
+
+\begin{proof}
+We have $\norm{\alpha^t}_q^q\le Ct^{q-1}$ for $q\ge1$. By Lemma~\ref{lem:packet} and \eqref{eq:taylorC}, uniformly for $0\le s\le1$,
+\[
+\sum_{j=1}^ms^{2j}H_{2j}(\alpha^t)=H_W(s\alpha^t)+O\bigl(\norm{\alpha^t}_{2m+2}^{2m+2}\bigr)=O(t^{2m+1}).
+\]
+A polynomial in $s^2$ of degree $m$ that is at most $Ct^{2m+1}$ on $[0,1]$ has coefficients of size $O(t^{2m+1})$. So $H_{2j}(\alpha^t)=O(t^{2m+1})$ for $j\le m$ and all $\zeta$. In \eqref{eq:expansion} for $T=H_{2j}$ the coefficients of $t^{2j-1+d}$ with $2j-1+d<2m+1$ must vanish, that is, $\sum_\bk\cB_{\bk,d}^{(2j)}(\zeta)=0$ for all $d<2m+2-2j$ and all $\zeta$. By Lemma~\ref{lem:forms}(b) this is the first claim. Now \eqref{eq:expansion} gives $H_{2j}(\alpha^t)=t^{2m+1}\sum_\bk\cB^{(2j)}_{\bk,2m+2-2j}(\zeta)+O(t^{2m+2})$ for $1\le j\le m+1$, and the terms of degree at least $2m+4$ are $O(t^{2m+3})$. This proves \eqref{eq:Elimit}, and $E\ge0$ because $H_W\ge0$. The symbol of $H_2$ is $W(\varphi_1)$ on $\{\varphi_1\equiv\varphi_2\}$, and its part of degree $2m$ at $\theta_k$ is $w_0\xi^{2m}$.
+\end{proof}
+
+For $N=1$ the first claim is, in another language, due to Yan \cite[Lemma~5]{Yan18}, who derived it from an explicit formula for the symbols. The proof by test sequences needs no formula. The idea to use test sequences in a sum rule is due to Lukic \cite{Lu16}.
+
+\begin{corollary}\label{cor:structure}
+The functional $E$ in \eqref{eq:Elimit} has the form of Section~\ref{s:abstract} with $V=\C^N$, $\nu=1$, $M=m$, $D=2m+2$, $p=2m+2$ and $Q(y)=w_0|y|^2$, and it satisfies \textup{(P)}.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:Bint} the part of $E$ with $j\ge2$ is an integral of a polynomial in the derivatives of the $\zeta_k$ and of their conjugates. Its monomials have $2j$ factors and $2m+2-2j$ derivatives, so their weight is $2m+2$. By Lemma~\ref{lem:reduce} we may assume that no factor has more than $m+1-j\le m-1$ derivatives, because $\cB_{\bk,d}$ depends only on the values of $\sigma_{\bk,d}$ on $\Pi$. As $E$ is real, we may take the real part of this polynomial. So $E$, first defined on $C_c^\infty$, extends to $H^m_c$ by the formula of Section~\ref{s:abstract}. For $v\in H^m_c$ let $v^\eps\in C_c^\infty$ be mollified functions. Their supports are in a fixed compact set and $v^\eps\to v$ in $H^m$, so $E(v)=\lim E(v^\eps)\ge0$.
+\end{proof}
+
+\subsection{A lower bound by scattering data}
+For $q\in L^1(\R;\C)$ with compact support and $\xi\in\R$ let $(b_x,a_x)$ be the solution of
+\begin{equation}\label{eq:ZS}
+b_x'=-q(x)e^{i\xi x}a_x,\qquad a_x'=-\bar q(x)e^{-i\xi x}b_x,\qquad(b_x,a_x)=(0,1)\ \text{ for large }x,
+\end{equation}
+where $'=d/dx$. Then $|a_x|^2-|b_x|^2=1$. Let $a(\xi;q)$ be the value of $a_x$ near $-\infty$. So $|a(\xi;q)|\ge1$. If $q_j\to q$ in $L^1$ and all supports are in one compact set, then $a(\xi;q_j)\to a(\xi;q)$ uniformly in $\xi$. This is the Zakharov--Shabat system of the defocusing cubic Schr\"odinger equation.
+
+\begin{lemma}\label{lem:scatter}
+For $\zeta\in C_c^\infty(\R;\C^N)$
+\begin{equation}\label{eq:scatter}
+E(\zeta)=\frac{w_0}{2\pi}\sum_{k\in\Z_N}\int_\R\xi^{2m}\log|a(\xi;\zeta_k)|^2\,d\xi,
+\end{equation}
+and for $\zeta\in H^m_c(\R;\C^N)$ the left side is at least the right side.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. As $t\to0$, $|\fra_t(e^{i(\theta_k+t\xi)})|\to|a(\xi;\zeta_k)|$ uniformly for $|\xi|\le X$.} With $D_n$ as in the proof of Lemma~\ref{lem:packet} and $z=e^{i(\theta_k+t\xi)}$ we have $D_nM_nD_{n+1}^{-1}=(1+O(t^2))(I+tA_n)$, where $A_n$ has the off-diagonal entries $e_n$ and $\bar e_n$, $e_n=\sum_l\zeta_l(tn)e^{i\xi tn}e^{i(\theta_k-\theta_l)n}$. Let $\bar A_n$ be the matrix with $\zeta_k(tn)e^{i\xi tn}$ in place of $e_n$, and let $B_n$ be the matrix with the off-diagonal entries $f_n$, $\bar f_n$,
+\[
+f_n=\sum_{l\ne k}\zeta_l(tn)e^{i\xi tn}\,\frac{e^{i(\theta_k-\theta_l)n}}{1-e^{i(\theta_k-\theta_l)}} .
+\]
+Then $B_n-B_{n+1}=A_n-\bar A_n+O(t)$. So with $G_n=I+tB_n$
+\[
+G_n^{-1}(I+tA_n)G_{n+1}=I+tA_n-tB_n+tB_{n+1}+O(t^2)=I+t\bar A_n+O(t^2).
+\]
+Outside the support of $\alpha^t$ we have $G_n=I$. So the product of the matrices $D_nM_nD_{n+1}^{-1}$ is equal to the product of the matrices $I+t\bar A_n+O(t^2)$. There are $O(1/t)$ factors different from $I$, and as $t\to0$ the product converges to the value near $-\infty$ of the matrix solution of $Y'=-\begin{pmatrix}0&\zeta_ke^{i\xi x}\\\bar\zeta_ke^{-i\xi x}&0\end{pmatrix}Y$ with $Y=I$ for large $x$ (this is Euler's method), uniformly for $|\xi|\le X$. The entry $(2,2)$ gives the claim.
+
+\emph{Step 2.} Let $R_X=\{\theta:\dist(\theta,\Theta)\le tX\}$. For $\theta=\theta_k+t\xi\in R_X$ we have $W(\theta)=t^{2m}(w_0\xi^{2m}+O(t^2))$ and $dm=t\,d\xi/2\pi$. So Step~1 gives
+\[
+t^{-(2m+1)}\int_{R_X}W\log|\fra_t|^2\,dm\to\frac{w_0}{2\pi}\sum_k\int_{|\xi|\le X}\xi^{2m}\log|a(\xi;\zeta_k)|^2\,d\xi .
+\]
+Outside $R_X$ we have $|z^N-\omega|=2|\sin\frac N2(\theta-\theta_0)|\ge c\,tX$. So by Lemma~\ref{lem:packet} with $r=m+1$
+\[
+\int_{\T\setminus R_X}W\log(1+|\frb_t|^2)\,dm\le\int_{\T\setminus R_X}|z^N-\omega|^{2m}|\frb_t|^2\,dm\le\frac C{(tX)^2}\int_\T|z^N-\omega|^{2m+2}|\frb_t|^2\,dm\le\frac{C\,t^{2m+1}}{X^2}.
+\]
+Let $t\to0$ and then $X\to\infty$. This proves \eqref{eq:scatter}.
+
+\emph{Step 3.} For $\zeta\in H^m_c$ let $\zeta^\eps$ be mollified functions. Then $E(\zeta^\eps)\to E(\zeta)$ and $a(\xi;\zeta^\eps_k)\to a(\xi;\zeta_k)$ for all $\xi$. Fatou's lemma gives the inequality.
+\end{proof}
+
+%%SEC5
+\section{The circle: rigidity and coercivity of the limit energy}\label{s:circlerigid}
+
+\subsection{Half-line Schur functions}
+Let $q\in C_c(\R;\C)$, let $(b_x,a_x)$ be as in \eqref{eq:ZS}, and let $(c_x,d_x)$ be the solution of
+\[
+c_x'=\bar q(x)e^{-i\xi x}d_x,\qquad d_x'=q(x)e^{i\xi x}c_x,\qquad(c_x,d_x)=(0,1)\ \text{ for $x$ near $-\infty$.}
+\]
+By the two systems $(c_xb_x+d_xa_x)'=0$. Near $-\infty$ this sum is $a(\xi;q)$. So for all $x$
+\begin{equation}\label{eq:cbda}
+a(\xi;q)=c_xb_x+d_xa_x .
+\end{equation}
+Put $B=e^{-i\xi x}b_x$ and $C=e^{i\xi x}c_x$. Then
+\begin{equation}\label{eq:BC}
+B'=-i\xi B-qa_x,\quad a_x'=-\bar qB;\qquad C'=i\xi C+\bar qd_x,\quad d_x'=qC .
+\end{equation}
+The solutions of these systems with the given data are entire functions of $\xi$. Let
+\[
+f(x,\xi)=B/a_x,\qquad g(x,\xi)=C/d_x .
+\]
+
+(S1) \emph{For $\im\xi\ge0$ we have $a_x\ne0$, $d_x\ne0$, $|f|<1$, $|g|<1$, and
+\begin{equation}\label{eq:riccati}
+f'=-i\xi f-q+\bar qf^2,\qquad g'=i\xi g+\bar q-qg^2 .
+\end{equation}
+So $f(x,\cdot)$ and $g(x,\cdot)$ are analytic in $\im\xi>0$ and continuous in $\im\xi\ge0$.} As long as $a_x\ne0$, \eqref{eq:riccati} follows from \eqref{eq:BC}. It gives $(|f|^2)'=2(\im\xi)|f|^2-2\re(q\bar f)(1-|f|^2)$. For large $x$ we have $f=0$. We go to the left as long as $a_x\ne0$ and $|f|<1$. There $(1-|f|^2)'\le2|q|(1-|f|^2)$, so $1-|f(x)|^2\ge\exp(-2\int|q|)$, and $a_x'=-\bar qfa_x$ gives $|a_x|\ge\exp(-\int|q|)$. So this never stops. For $g$ we go from $-\infty$ to the right and use $(|g|^2)'=-2(\im\xi)|g|^2+2\re(\bar q\bar g)(1-|g|^2)$ and $d_x'=qgd_x$.
+
+(S2) \emph{For real $\xi$ and all $x$}
+\[
+|a(\xi;q)|^2-1=\frac{|f+\bar g|^2}{(1-|f|^2)(1-|g|^2)}\ge|f(x,\xi)+\bar g(x,\xi)|^2 .
+\]
+Indeed, for real $\xi$ we have $|a_x|^2-|b_x|^2=1$ and $|d_x|^2-|c_x|^2=1$, that is, $|a_x|^2(1-|f|^2)=1=|d_x|^2(1-|g|^2)$. By \eqref{eq:cbda} $a(\xi;q)=a_xd_x(1+fg)$, and $|1+fg|^2-(1-|f|^2)(1-|g|^2)=|f|^2+|g|^2+2\re(fg)=|f+\bar g|^2$.
+
+\begin{lemma}\label{lem:rigidC}
+Let $q_j\in C_c(\R;\C)$, let $q_j\to q$ uniformly on $[0,1]$, and let $\int_\R\xi^{2m}\log|a(\xi;q_j)|^2\,d\xi\to0$. Then $q=0$ on $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+Let $f_j,g_j$ belong to $q_j$. The functions $\log|a(\cdot;q_j)|^2\ge0$ tend to $0$ in $L^1_{\mathrm{loc}}(\R\setminus\{0\})$. After passing to a subsequence $|a(\xi;q_j)|\to1$ for almost all $\xi$, and by (S2)
+\begin{equation}\label{eq:fgzero}
+f_j(x,\xi)+\bar g_j(x,\xi)\to0\qquad\text{for almost all }\xi\in\R\text{ and all }x .
+\end{equation}
+
+\emph{Step 1.} Fix $x\in[0,1]$. By Montel's theorem a subsequence of $f_j(x,\cdot)$, $g_j(x,\cdot)$ converges locally uniformly in $\im\xi>0$ to functions $f,g$ with $|f|,|g|\le1$. Along a further subsequence the boundary functions $f_j(x,\cdot)|_\R$ and $g_j(x,\cdot)|_\R$ converge weakly-$*$ in $L^\infty(\R)$. By Poisson's formula the limits are the boundary functions of $f$ and $g$. So \eqref{eq:fgzero} gives $f=-\bar g$ almost everywhere on $\R$. Hence $f$ and $-\bar g$ have the same Poisson integrals, that is, $f=-\bar g$ in $\im\xi>0$. So $f$ is analytic and antianalytic, and it is a constant.
+
+\emph{Step 2.} Choose a subsequence as in Step~1 for $x=0$. Then $f_j(0,\xi)\to c_0$ for $\im\xi>0$ with a constant $c_0$. For fixed $\xi$ with $\im\xi>0$ the functions $f_j(\cdot,\xi)$ solve \eqref{eq:riccati} on $[0,1]$ with $q_j$ in place of $q$, they are bounded by $1$, and $q_j\to q$ uniformly on $[0,1]$. By Gronwall's inequality $f_j(x,\xi)$ converges, uniformly for $x\in[0,1]$, to a solution $f(x,\xi)$ of $f'=-i\xi f-q+\bar qf^2$ with $f(0,\xi)=c_0$. For every $x\in[0,1]$ Step~1, applied to a subsequence of this subsequence, shows that $f(x,\xi)=c(x)$ does not depend on $\xi$. So
+\[
+c'=-i\xi c-q+\bar qc^2\quad\text{on }[0,1]\text{ for all $\xi$ with }\im\xi>0 .
+\]
+Two different values of $\xi$ give $c=0$ on $[0,1]$, and then $q=0$ on $[0,1]$.
+\end{proof}
+
+\begin{proposition}\label{prop:coerciveC}
+There is $c_1>0$ with
+\begin{equation}\label{eq:coerciveC}
+E(\zeta)\ge c_1\int_\R\bigl(|\zeta^{(m)}|^2+|\zeta|^{2m+2}\bigr)dx\qquad\text{for all }\zeta\in H^m(\R;\C^N),
+\end{equation}
+where $E$ is the limit energy \eqref{eq:Elimit}.
+\end{proposition}
+
+\begin{proof}
+We check the assumptions of Theorem~\ref{thm:abstract}. The structure of $E$ and (P) are Corollary~\ref{cor:structure}. For (R) let $v_j\in H^m_c(\R;\C^N)$, $E(v_j)\to0$ and $v_j|_{[0,1]}\to u$ weakly in $H^m(0,1)$. Since $m\ge1$, $v_j\to u$ uniformly on $[0,1]$. By Lemma~\ref{lem:scatter} $\int_\R\xi^{2m}\log|a(\xi;v_{j,k})|^2\,d\xi\to0$ for every component $v_{j,k}$. By Lemma~\ref{lem:rigidC} $u=0$.
+\end{proof}
+
+By \eqref{eq:scatter}, for $N=1$ this is a statement about the conserved energies of the defocusing cubic Schr\"odinger equation on the line: for every $m\ge1$ and all $q\in C_c^\infty(\R;\C)$ the integral $\int_\R\xi^{2m}\log|a(\xi;q)|^2d\xi$ is bounded from below by a multiple of $\norm{q^{(m)}}_2^2+\norm q_{2m+2}^{2m+2}$, without lower-order terms. For $m=1,2$ this is clear, because the densities $|q'|^2+|q|^4$ and $|q''|^2+6|q|^2|q'|^2+((|q|^2)')^2+2|q|^6$ are sums of nonnegative terms.
+
+%%SEC6
+\section{From the limit energy to sequences}\label{s:sequences}
+
+This section treats the circle and the line together. The parameters are as follows.
+\begin{center}
+\begin{tabular}{l|l|l|l|c|c|c|c}
+&sequences, forms&$\Theta$&$V$&$\nu$&$M$&$D=2\nu+2M$&$p=D/\nu$\\\hline
+circle&complex, type (C)&$\{\theta_k:k\in\Z_N\}$&$\C^N$&$1$&$m$&$2m+2$&$2m+2$\\
+line&real, type (R)&$\{0,\pi\}$&$\R^2$&$2$&$2m$&$4m+4$&$2m+2$
+\end{tabular}
+\end{center}
+
+\subsection{Assumptions and result}\label{ss:assume}
+Let $H$ be a functional on the finitely supported sequences $x$ (complex, respectively real) with $\norm x_\infty\le\frac12$. We assume:
+\begin{enumerate}
+\item[(H1)] $H(x)=\sum_{s=2}^pH_s(x)+\mathcal R(x)$ with forms $H_s$ of degree $s$ (for the circle $H_s=0$ for odd $s$), and $|\mathcal R(x)|\le C\norm x_{p+1}^{p+1}$.
+\item[(H2)] $H_2(x)=\int_\T\mathfrak w\,|\hat x|^2\,dm$, where $\mathfrak w\ge0$ is a smooth function on $\T$ whose zeros are the points of $\Theta$, and $\mathfrak w(\theta+\xi)=w_\theta\xi^{2M}+O(|\xi|^{2M+1})$ with $w_\theta>0$ for $\theta\in\Theta$.
+\item[(H3)] For $3\le s\le p$ the symbol of $H_s$ vanishes at every critical tuple at least to the order $D-\nu s$.
+\item[(H4)] There is $c_1>0$ with $E(\zeta)\ge c_1\int_\R(|\zeta^{(M)}|^2+|\zeta|^p)\,dx$ for all $\zeta=(\zeta_\theta)_{\theta\in\Theta}\in H^M(\R;V)$, where
+\[
+E(\zeta)=\sum_{\theta\in\Theta}w_\theta\norm{\zeta_\theta^{(M)}}_2^2+\sum_{s=3}^pE_s(\zeta),\qquad E_s(\zeta)=\sum_\bk\cB^{(s)}_{\bk,\,D-\nu s}(\zeta).
+\]
+\end{enumerate}
+By \eqref{eq:Bint} and Lemma~\ref{lem:reduce} each $E_s$, $3\le s\le p$, is an integral of a polynomial in the derivatives of the components of $\zeta$. Its monomials have $s$ factors and $D-\nu s$ derivatives in total, and at most $\lceil(D-\nu s)/2\rceil\le M-1$ derivatives at each factor. (For the circle $s\ge4$ and $D-s\le2m-2$; for the line $s\ge3$ and $D-2s\le4m-2$.) So $E$ is defined on $H^M(\R;V)$.
+
+\begin{proposition}\label{prop:sequences}
+Assume \textup{(H1)--(H4)}, and let $b$ be a polynomial that has zeros of order exactly $M$ at the points $e^{-i\theta}$, $\theta\in\Theta$, and no other zeros on $|z|=1$. Then there are $\delta,c,C>0$ with
+\begin{equation}\label{eq:sequences}
+c\bigl(\norm{b(S)x}_2^2+\norm x_p^p\bigr)\le H(x)\le C\bigl(\norm{b(S)x}_2^2+\norm x_p^p\bigr)
+\end{equation}
+for all finitely supported $x$ with $\norm x_\infty\le\delta$.
+\end{proposition}
+
+An important property is that $\Theta$ is \emph{closed under resonances}: if $s-1$ of the coordinates of a point of a resonance set are in $\Theta$, then so is the last one. For the circle $\Theta=\theta_0+\frac{2\pi}N\Z$, and there are as many signs $+$ as signs $-$, so the last coordinate is $\theta_0+\frac{2\pi}N\cdot$(integer) modulo $2\pi$. For the line $\{0,\pi\}$ is a subgroup of $\T$, and the sum of all coordinates is in $\{0,\pi\}$.
+
+\subsection{Splitting}\label{ss:splitting}
+Let $\chi\in C_c^\infty(\R)$ be even, $0\le\chi\le1$, $\chi=1$ on $[-1,1]$ and $\chi=0$ outside $[-2,2]$. For small $\delta_0>0$ let $\beta_\theta$, $\theta\in\Theta$, and $v$ be the sequences with
+\[
+\hat\beta_\theta(\varphi)=\chi\bigl((\varphi-\theta)/\delta_0\bigr)\hat x(\varphi),\qquad v=x-\sum_{\theta\in\Theta}\beta_\theta .
+\]
+So $\hat\beta_\theta$ is supported in $|\varphi-\theta|\le2\delta_0$, these arcs are disjoint, and $\hat v=0$ if $\dist(\varphi,\Theta)\le\delta_0$. The kernels of these multipliers have $\ell^1$ norms that are bounded uniformly in $\delta_0$, so $\norm{\beta_\theta}_r,\norm v_r\le C\norm x_r$ for $1\le r\le\infty$. Let $\zeta_\theta\in L^2(\R)$ be the band-limited function with $\hat\zeta_\theta(\xi)=\hat\beta_\theta(\theta+\xi)$ for $|\xi|\le2\delta_0$ and $\hat\zeta_\theta(\xi)=0$ for all other $\xi$. Then $\beta_\theta(n)=e^{-i\theta n}\zeta_\theta(n)$. If $x$ is real and $\Theta=\{0,\pi\}$, then $\beta_\theta$, $v$ and $\zeta_\theta$ are real. Let $\partial^i\beta_\theta$ be the sequence with the Fourier transform $(\varphi-\theta)^i\hat\beta_\theta(\varphi)$, so $|\partial^i\beta_\theta(n)|=|\zeta_\theta^{(i)}(n)|$. Put
+\[
+\cN=\sum_{\theta\in\Theta}\int_\R\bigl(|\zeta_\theta^{(M)}|^2+|\zeta_\theta|^p\bigr)dx,\qquad\cD=\cN+\norm v_2^2 .
+\]
+In the rest of this section the constants $C$, $c$ do not depend on $\delta_0\in(0,\delta_*]$, where $\delta_*$ is a fixed small number, nor on $\delta$; constants that may depend on $\delta_0$ are denoted by $C(\delta_0)$, $c(\delta_0)$. Put $1/p_i=(\nu+i)/D$ for $0\le i\le M$. So $p_0=p$, $p_M=2$, and $p_i>2$ for $i<M$.
+
+\subsection{Three inequalities}
+\begin{equation}\label{eq:sampling}
+\text{For $1\le r\le\infty$ and $i\ge0$ the norms $\norm{\zeta_\theta^{(i)}}_{L^r(\R)}$ and $\norm{\partial^i\beta_\theta}_{\ell^r}$ are comparable.}
+\end{equation}
+To see this, let $K$ be a Schwartz function with $\hat K=1$ on $[-2\delta_*,2\delta_*]$ and $\supp\hat K\subset(-\pi,\pi)$. Let $u\in L^2(\R)$ with $\supp\hat u\subset[-2\delta_*,2\delta_*]$. Then $u=u*K$, and $u(x)=\sum_nu(n)K(x-n)$, because the Fourier transform of the right side is $\hat K(\xi)\sum_nu(n)e^{i\xi n}=\hat K(\xi)\sum_l\hat u(\xi+2\pi l)=\hat u(\xi)$. Since $\sup_x\sum_n|K(x-n)|<\infty$ and $\int|K|<\infty$, Schur's test gives both inequalities.
+
+\begin{equation}\label{eq:GN}
+\norm{\zeta^{(i)}}_{p_i}\le C\norm\zeta_p^{1-i/M}\norm{\zeta^{(M)}}_2^{i/M}\ \ (\zeta\in H^M(\R),\ 0\le i\le M),\qquad\text{so }\ \norm{\zeta_\theta^{(i)}}_{p_i}\le C\cN^{1/p_i}.
+\end{equation}
+This is an inequality of Gagliardo and Nirenberg; we include the proof. Let $N_i=\norm{\zeta^{(i)}}_{p_i}$; these numbers are finite. For $1\le i\le M-1$ let $u=\zeta^{(i-1)}$ and $r=p_i>2$. Integration by parts and H\"older's inequality give
+\[
+\int|u'|^r=-\int u\,\bigl(|u'|^{r-2}\bar u'\bigr)'dx\le(r-1)\int|u||u'|^{r-2}|u''|\,dx\le(r-1)\norm u_{p_{i-1}}\norm{u'}_r^{r-2}\norm{u''}_{p_{i+1}},
+\]
+because $1/p_{i-1}+1/p_{i+1}=2/r$. So $N_i^2\le C_1N_{i-1}N_{i+1}$ with $C_1\ge1$. If $\zeta\ne0$, all $N_i$ are positive, $\log N_i-\frac12i(M-i)\log C_1$ is a convex function of $i\in\{0,\dots,M\}$, and the first inequality follows. For the second one note that $(1-\frac iM)\frac1p+\frac iM\cdot\frac12=\frac1{p_i}$.
+
+\begin{equation}\label{eq:gain}
+\norm{\partial^{i+1}\beta_\theta}_r\le C\delta_0\norm{\partial^i\beta_\theta}_r\qquad(i\ge0,\ 1\le r\le\infty).
+\end{equation}
+On the support of $\hat\beta_\theta$ the factor $\varphi-\theta$ is equal to $(\varphi-\theta)\chi((\varphi-\theta)/(2\delta_0))$, and the kernel of this multiplier has an $\ell^1$ norm of at most $C\delta_0$.
+
+\subsection{Comparison of the norms}
+At every $\varphi$ the numbers $\hat\beta_\theta(\varphi)$ and $\hat v(\varphi)$ are nonnegative multiples of $\hat x(\varphi)$ with the sum $\hat x(\varphi)$, and at most two of them are not $0$. So
+\begin{equation}\label{eq:orth}
+\sum_\theta|\hat\beta_\theta|^2+|\hat v|^2\le|\hat x|^2\le2\Bigl(\sum_\theta|\hat\beta_\theta|^2+|\hat v|^2\Bigr).
+\end{equation}
+Let $\norm x_\infty\le1$. The function $|b(e^{-i\varphi})|^2$ is comparable to $|\varphi-\theta|^{2M}$ on the support of $\hat\beta_\theta$ and has a positive lower bound on the support of $\hat v$. Hence $\norm{b(S)x}_2^2=\int|b(e^{-i\varphi})|^2|\hat x|^2dm$ is comparable to $\sum_\theta\norm{\zeta_\theta^{(M)}}_2^2+\norm v_2^2$. By \eqref{eq:sampling} $\norm{\zeta_\theta}_p\le C\norm x_p$ and $\norm{\beta_\theta}_p\le C\norm{\zeta_\theta}_p$, and $\norm v_p^p\le\norm v_\infty^{p-2}\norm v_2^2\le C\norm v_2^2$. So for each fixed $\delta_0$
+\begin{equation}\label{eq:Dcomp}
+\cD\quad\text{and}\quad\norm{b(S)x}_2^2+\norm x_p^p\quad\text{are comparable,}\qquad\text{and}\qquad\norm x_p^p\le C\cD .
+\end{equation}
+Therefore it is enough to prove \eqref{eq:sequences} with $\cD$, for one suitable $\delta_0$, in place of $\norm{b(S)x}_2^2+\norm x_p^p$.
+
+\subsection{Proof of Proposition~\ref{prop:sequences}}
+Let $\norm x_\infty\le\delta\le\frac12$. Then the sup norms of $\beta_\theta$ and $v$ are at most $C\delta$.
+
+\emph{Degree $2$ and the remainder.} By \eqref{eq:orth}, (H2) and Plancherel's theorem
+\begin{equation}\label{eq:deg2}
+H_2(x)\ge\sum_\theta\int\mathfrak w|\hat\beta_\theta|^2dm+\int\mathfrak w|\hat v|^2dm\ge(1-C\delta_0)\sum_\theta w_\theta\norm{\zeta_\theta^{(M)}}_2^2+c(\delta_0)\norm v_2^2,\qquad H_2(x)\le C\cD .
+\end{equation}
+By (H1) and \eqref{eq:Dcomp} $|\mathcal R(x)|\le C\norm x_{p+1}^{p+1}\le C\delta\norm x_p^p\le C\delta\cD$.
+
+\emph{Degree $3\le s\le p$.} We claim that
+\begin{equation}\label{eq:claimS}
+|H_s(x)-E_s(\zeta)|\le C\delta_0\cN+C(\delta_0)\delta\cD .
+\end{equation}
+We insert $x=\sum_\theta\beta_\theta+v$ in $H_s$ and expand.
+
+(a) \emph{Terms with at least two factors $v$.} We estimate two of them in $\ell^2$ and all other factors in $\ell^\infty$. By \eqref{eq:holder} the term is at most $C\norm v_2^2\delta^{s-2}\le C\delta\cD$.
+
+(b) \emph{Terms with exactly one factor $v$.} Let $\beta_{\theta_1},\dots,\beta_{\theta_{s-1}}$ be the other factors. Write $\beta_{\theta_i}=\beta_i^{\mathrm{lo}}+\beta_i^{\mathrm{hi}}$, where $\hat\beta_i^{\mathrm{lo}}(\varphi)=\chi(4s(\varphi-\theta_i)/\delta_0)\hat\beta_{\theta_i}(\varphi)$. So $\beta_i^{\mathrm{lo}}$ has only frequencies with $|\varphi-\theta_i|\le\delta_0/(2s)$, and $\beta_i^{\mathrm{hi}}$ has only frequencies with $|\varphi-\theta_i|\ge\delta_0/(4s)$. If all $s-1$ factors are of the type lo, then on the resonance set the frequency of $v$ differs by less than $\delta_0$ from the last coordinate of the point of the resonance set whose other coordinates are $\theta_1,\dots,\theta_{s-1}$. This coordinate is in $\Theta$, because $\Theta$ is closed under resonances, and $\hat v=0$ near it. So the term is $0$. The other terms have a factor $\beta_i^{\mathrm{hi}}$ with $\norm{\beta_i^{\mathrm{hi}}}_2\le C(\delta_0)\norm{\partial^M\beta_{\theta_i}}_2$. So they are at most $C(\delta_0)\norm v_2\norm{\partial^M\beta_{\theta_i}}_2\delta^{s-2}\le C(\delta_0)\delta\cD$.
+
+(c) \emph{Terms with factors $\beta_{\theta_1},\dots,\beta_{\theta_s}$ only.} If $(\theta_1,\dots,\theta_s)$ is not in the resonance set, the term is $0$ for small $\delta_0$, because all frequencies are within $2\delta_0$ of the $\theta_i$. Now let it be a critical tuple $\theta_\bk$. Only the values of the symbol $\sigma$ near $\theta_\bk$ matter. Let $d=D-\nu s\ge0$. By (H3) and Taylor's formula
+\[
+\sigma(\theta_\bk+\xi)=\sigma_{\bk,d}(\xi)+\sum_{|\gamma|=d+1}\xi^\gamma\sigma_\gamma(\xi)\qquad(\xi\in\Pi\text{ near }0)
+\]
+with smooth functions $\sigma_\gamma$. We multiply them by a fixed cut-off function that is $1$ near $0$. By Lemma~\ref{lem:reduce} we may assume $\gamma_i\le\lceil(d+1)/2\rceil\le M$. (For the circle $s\ge4$ and $d+1\le2m-1$; for the line $s\ge3$ and $d+1\le4m-1$.)
+
+The term with $\sigma_{\bk,d}$ is $(2\pi)^{1-s}\int_\Pi\sigma_{\bk,d}(\xi)\prod_i\hat\zeta^\sharp_{\theta_i}(\xi_i)\,d\xi=\cB_{\bk,d}(\zeta)$, because for frequencies so close to $\theta_\bk$ the resonance condition is $\sum_i\eps_i\xi_i=0$. (For band-limited $\zeta\in L^2$ the formulas \eqref{eq:Bkd} and \eqref{eq:Bint} agree; approximate $\hat\zeta$ by smooth functions with supports in a fixed compact set.) The sum over all critical tuples is $E_s(\zeta)$.
+
+A term with $\xi^\gamma\sigma_\gamma$ is a form with a smooth symbol, applied to $\partial^{\gamma_1}\beta_{\theta_1},\dots,\partial^{\gamma_s}\beta_{\theta_s}$. Choose $i_0$ with $\gamma_{i_0}\ge1$, and let $r_{i_0}=p_{\gamma_{i_0}-1}$ and $r_i=p_{\gamma_i}$ for $i\ne i_0$. Then $\sum_i1/r_i=(\nu s+(d+1)-1)/D=1$. So by \eqref{eq:holder}, \eqref{eq:gain}, \eqref{eq:sampling} and \eqref{eq:GN} the term is at most
+\[
+C\prod_i\norm{\partial^{\gamma_i}\beta_{\theta_i}}_{r_i}\le C\delta_0\norm{\partial^{\gamma_{i_0}-1}\beta_{\theta_{i_0}}}_{r_{i_0}}\prod_{i\ne i_0}\norm{\partial^{\gamma_i}\beta_{\theta_i}}_{r_i}\le C\delta_0\prod_i\cN^{1/r_i}=C\delta_0\cN .
+\]
+This proves \eqref{eq:claimS}.
+
+\emph{Conclusion.} The functions $|\zeta|^p$ and $\sum_\theta|\zeta_\theta|^p$ are comparable. Adding up \eqref{eq:deg2}, \eqref{eq:claimS} and the bound for the remainder, and using (H4), we get
+\[
+H(x)\ge E(\zeta)+c(\delta_0)\norm v_2^2-C\delta_0\cN-C(\delta_0)\delta\cD\ge(c'-C\delta_0)\cN+c(\delta_0)\norm v_2^2-C(\delta_0)\delta\cD,\qquad c'>0 .
+\]
+First fix $\delta_0$ with $C\delta_0\le c'/2$, and then $\delta$ so small that $C(\delta_0)\delta\le\frac12\min(c'/2,c(\delta_0))$. This gives $H(x)\ge c\,\cD$. For the upper bound we need in addition $|E_s(\zeta)|\le C\cN$. The functional $E_s$ is an integral of products of $s$ factors $\zeta_{\theta_i}^{(\gamma_i)}$ (or their conjugates) with $\gamma_i\le M-1$ and $\sum_i(\nu+\gamma_i)=D$. So this follows from H\"older's inequality with the exponents $p_{\gamma_i}$ and from \eqref{eq:GN}.\qed
+
+%%SEC7
+\section{Proof of Theorem~\ref{thm:circle}}\label{s:proofcircle}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}\textup{(a)}]
+We check (H1)--(H4) for $H=H_W$ with the parameters in the first line of the table in Section~\ref{s:sequences}. (H1) is \eqref{eq:taylorC} with $J=m+1$. For (H2) recall $H_2(\alpha)=\int W|\hat\alpha|^2dm$ and $w_\theta=w_0$. (H3) is Lemma~\ref{lem:orders}; for $s=2m+2$ nothing is claimed. The functional $E$ in (H4) is the limit energy \eqref{eq:Elimit}, so (H4) is Proposition~\ref{prop:coerciveC}. Now apply Proposition~\ref{prop:sequences} with $b(z)=(z^N-e^{-iN\theta_0})^m$. The zeros of $b$ are the points $e^{-i\theta_k}$, and they have the order $m=M$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:circle}]
+Let $W$ be the weight and $b(z)=(z^N-e^{-iN\theta_0})^m$. Since $\log^+w\le w$, the integral is well defined in $[-\infty,\infty)$. Let $\delta$ be as in Theorem~\ref{thm:two}(a) and
+\[
+N_m(\alpha)=\norm{b(S)\alpha}_2^2+\norm\alpha_{2m+2}^{2m+2} .
+\]
+
+``$\Rightarrow$'': $W>0$ almost everywhere, so $w>0$ almost everywhere, and $\alpha_n\to0$ by Rakhmanov's theorem \cite[Chapter~9]{Si2}. Choose $n_0$ with $|\alpha_n|\le\delta$ for $n\ge n_0$, and let $\alpha^{(R)}=\alpha\,\one_{[n_0,R)}$. By Lemma~\ref{lem:trunc} the numbers $H_W(\alpha^{(R)})$ are bounded, and by Theorem~\ref{thm:two}(a) the numbers $N_m(\alpha^{(R)})$ are bounded. So $\sum_{n_0\le n<R}|\alpha_n|^{2m+2}$ is bounded in $R$. The entry of $b(S)\alpha$ with the index $n$ depends only on $\alpha_n,\dots,\alpha_{n+Nm}$. So $\sum|(b(S)\alpha)_n|^2$, summed over $n_0\le n<R-Nm$, is bounded in $R$ as well. Let $R\to\infty$.
+
+``$\Leftarrow$'': $\alpha\in\ell^{2m+2}$ implies $\alpha_n\to0$; choose $n_0$ as before. The entry of $b(S)\alpha^{(R)}$ with the index $n$ is that of $b(S)\alpha$ if $[n,n+Nm]\subset[n_0,R)$, and it is $0$ if these two intervals are disjoint. In the remaining cases, which are at most $2Nm$, it is at most $2^m\delta$. So $N_m(\alpha^{(R)})$ is bounded in $R$. By Theorem~\ref{thm:two}(a) $H_W(\alpha^{(R)})$ is bounded, and Lemma~\ref{lem:trunc} gives the claim.
+\end{proof}
+
+%%SEC8
+\section{The line: limit energy and rigidity}\label{s:line}
+
+In this section $m\ge1$ and
+\[
+A=(4-y^2)^{2m},\qquad\nu=2,\quad M=2m,\quad D=4m+4,\quad p=2m+2,\quad\Theta=\{0,\pi\}.
+\]
+Let $H_s$ be the forms in the Taylor expansion \eqref{eq:taylorR} of $H_A$. For $u=(u_+,u_-)\in C_c^\infty(\R;\R^2)$ and small $t>0$ let
+\begin{equation}\label{eq:packetR}
+x^t_j=t^2\bigl(u_+(tj)+(-1)^ju_-(tj)\bigr).
+\end{equation}
+This is the sequence of Section~\ref{ss:tuples} for $\zeta=tu$. The components $u_+$ and $u_-$ belong to the points $0$ and $\pi$ of $\Theta$ and to the end points $2$ and $-2$ of the spectrum.
+
+\subsection{Orders of vanishing}
+\begin{lemma}\label{lem:ordersR}
+For $2\le s\le2m+2$ the symbol of $H_s$ vanishes at every critical tuple $\theta_\bk\in\{0,\pi\}^s$ at least to the order $D-2s$.
+\end{lemma}
+
+\begin{proof}
+Let $o_s$ be the smallest order of the symbol of $H_s$ at the $2^s$ critical tuples ($\infty$ if all these Taylor series are $0$), and let $w=\min_{2\le s\le p}(2s+o_s)$. Suppose that $w<D$. For $u$ as above let
+\[
+E_0(u)=\sum_{s:\ 2s+o_s=w}\ \sum_\bk\cB^{(s)}_{\bk,o_s}(u).
+\]
+
+\emph{Step 1. Let $u^t\in C_c^\infty(\R;\R^2)$ depend smoothly on $t\in[0,t_0]$, with supports in one compact set, and let $x^t$ be \eqref{eq:packetR} with $u^t$ in place of $u$. Then $H_A(x^t)=t^{w-1}(E_0(u^0)+O(t))$.} Lemma~\ref{lem:forms}(a) with $\zeta^t=tu^t$ and large $d_0$ gives $H_s(x^t)=t^{2s-1+o_s}\bigl(\sum_\bk\cB^{(s)}_{\bk,o_s}(u^0)+O(t)\bigr)$, because $\cB_{\bk,d}(tu)=t^s\cB_{\bk,d}(u)$ and all terms with $d<o_s$ vanish. The terms of degree $s>p$ contribute $O(\norm{x^t}_{p+1}^{p+1})=O(t^{2(p+1)-1})=O(t^{4m+5})$, and $w-1<4m+3$.
+
+\emph{Step 2: the Miura transformation.} Let $g,h\in C_c^\infty(\R;\R)$ and $\alpha^t_n=t\bigl(g(tn)+(-1)^nh(tn)\bigr)$. We have $W_A=4\sin^2\!\theta\,(4\sin^2\!\theta)^{2m}=2^{2m+1}(1-\cos2\theta)^{2m+1}$. So Lemma~\ref{lem:packet} with $N=2$, $\theta_0=0$ and with $2m+1$ in place of $m$, together with Lemma~\ref{lem:ger}, gives
+\begin{equation}\label{eq:miurasmall}
+0\le H_A(\Gamma(\alpha^t))=\tfrac12H_{W_A}(\alpha^t)\le C\,t^{4m+3}.
+\end{equation}
+For even $j$ we have $\alpha^t_{j-2}=t(g+h)(t(j-2))$ and $\alpha^t_{j-i}=t(g-h)(t(j-i))$ for $i=1,3$; for odd $j$ the signs of $h$ are reversed. Hence $\Gamma(\alpha^t)_j=G_{\mathrm e}(t,tj)$ for even $j$ and $\Gamma(\alpha^t)_j=G_{\mathrm o}(t,tj)$ for odd $j$, with functions $G_{\mathrm e}$, $G_{\mathrm o}$ that are smooth in $(t,x)$ and have their supports in one compact set of $x$. By \eqref{eq:G12}
+\begin{align*}
+G_{\mathrm e}&=t^2\bigl[2(g'-h')-(g+h)^2-(g-h)^2\bigr]+O(t^3)=2t^2\bigl[g'-h'-g^2-h^2\bigr]+O(t^3),\\
+G_{\mathrm o}&=t^2\bigl[2(g'+h')-2(g-h)(g+h)\bigr]+O(t^3)=2t^2\bigl[g'+h'-g^2+h^2\bigr]+O(t^3).
+\end{align*}
+So $\Gamma(\alpha^t)$ has the form \eqref{eq:packetR} with $u^t_\pm=(G_{\mathrm e}\pm G_{\mathrm o})/(2t^2)$. These functions are smooth up to $t=0$, and
+\begin{equation}\label{eq:miura}
+u^0=\cM(g,h):=\bigl(2(g'-g^2),\,-2(h'+h^2)\bigr).
+\end{equation}
+By Step~1 and \eqref{eq:miurasmall} $t^{w-1}(E_0(\cM(g,h))+O(t))=O(t^{4m+3})$. Since $w-1<4m+3$, we get $E_0(\cM(g,h))=0$ for all $g,h\in C_c^\infty(\R;\R)$.
+
+\emph{Step 3: $E_0=0$.} By \eqref{eq:Bint} $E_0(u)$ is the integral of a polynomial in $u,u',u'',\dots$ all of whose monomials have degree at least $2$. Let $G=(G_+,G_-)$ be its Euler--Lagrange expression, a pair of polynomials in the derivatives of $u$ without constant terms. So $\frac d{d\eps}E_0(u+\eps v)|_{\eps=0}=\int(G_+(u)v_++G_-(u)v_-)\,dx$ for $v\in C_c^\infty(\R;\R^2)$. Fix $g,h$ and put $G_\pm=G_\pm(\cM(g,h))\in C_c^\infty(\R)$. We differentiate the identities $E_0(\cM(g+\eps\eta,h))=0$ and $E_0(\cM(g,h+\eps\eta))=0$ at $\eps=0$. For all $\eta\in C_c^\infty(\R;\R)$ we get
+\[
+\int G_+\cdot2(\eta'-2g\eta)\,dx=0,\qquad\int G_-\cdot2(\eta'+2h\eta)\,dx=0,
+\]
+that is, $G_+'+2gG_+=0$ and $G_-'-2hG_-=0$. Solutions of these linear equations with compact support are $0$. So $G_\pm(\cM(g,h))=0$ for all $g,h$. The derivatives of $\cM(g,h)$ at $x=0$ up to any given order can be prescribed arbitrarily: put $g(0)=h(0)=0$, determine the higher derivatives of $g$ and $h$ at $0$ successively from \eqref{eq:miura}, and take functions in $C_c^\infty$ with these derivatives. Hence $G_\pm=0$ as polynomials, and $E_0(u)=\int_0^1\frac d{d\tau}E_0(\tau u)\,d\tau=0$ for all $u$.
+
+\emph{Step 4.} For the different $s$ with $2s+o_s=w$ the sums $\sum_\bk\cB^{(s)}_{\bk,o_s}(u)$ are homogeneous in $u$ of the different degrees $s$. So each of them vanishes for all $u$, and by Lemma~\ref{lem:forms}(b) $\sigma^{(s)}_{\bk,o_s}=0$ for all $\bk$. This contradicts the definition of $o_s$. So $w\ge D$.
+\end{proof}
+
+\subsection{The limit energy}
+By Lemma~\ref{lem:ordersR}, Lemma~\ref{lem:forms}(a) with $\zeta=tu$ and the estimate of the terms of degree $>p$ in Step~1 above, the limit
+\begin{equation}\label{eq:ElimitR}
+E(u):=\lim_{t\to0}t^{-(4m+3)}H_A(x^t)=\sum_{s=2}^{2m+2}\sum_\bk\cB^{(s)}_{\bk,\,D-2s}(u)\ \ge\ 0
+\end{equation}
+exists for $u\in C_c^\infty(\R;\R^2)$, where $x^t$ is \eqref{eq:packetR}; it is nonnegative by \eqref{eq:sumrule}. For $s=2$ the symbol is $\frac12A(2\cos\varphi)=\frac12(4\sin^2\!\varphi)^{2m}$. Its leading part at $0$ and at $\pi$ is $\frac124^{2m}\xi^{4m}$, so this part of $E$ is $\frac124^{2m}\int(|u_+^{(2m)}|^2+|u_-^{(2m)}|^2)\,dx$. For $s\ge3$ we use \eqref{eq:Bint} and Lemma~\ref{lem:reduce}: the monomials have $s$ factors and $D-2s$ derivatives, so their weight is $D$, and we may assume that no factor has more than $2m+2-s\le2m-1$ derivatives. As in Corollary~\ref{cor:structure} it follows that $E$ has the form of Section~\ref{s:abstract} with $V=\R^2$, $\nu=2$, $M=2m$, that it extends to $H^{2m}_c(\R;\R^2)$, and that (P) holds.
+
+For $V\in C_c(\R;\R)$ and $k>0$ let $\psi$ be the solution of $-\psi''+V\psi=k^2\psi$ with $\psi=e^{-ikx}$ for large $x$, and let $\psi=a(k;V)e^{-ikx}+b(k;V)e^{ikx}$ for $x$ near $-\infty$. The Wronskian of $\psi$ and $\bar\psi$ gives $|a|^2-|b|^2=1$. Let $\vk(V)\ge0$ be defined by $-\vk(V)^2=\min\bigl(0,\inf\spec(-\frac{d^2}{dx^2}+V)\bigr)$.
+
+\begin{lemma}\label{lem:scatterR}
+There is $c>0$ such that for all $u\in H^{2m}_c(\R;\R^2)$, with $V_\pm=-\frac12u_\pm$,
+\[
+E(u)\ge c\sum_\pm\Bigl(\int_0^\infty k^{4m+2}\log|a(k;V_\pm)|^2\,dk+\vk(V_\pm)^{4m+3}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: reduction.} Let $u\in C_c^\infty(\R;\R^2)$. By Lemma~\ref{lem:sumrule} $H_A(x^t)$ is at least the sum of the contributions
+\[
+\frac1{2\pi}\int_0^{\pi/2}W_A(\varphi)\log|\fra(e^{-i\varphi})|^2\,d\varphi+F_A(E_+),\qquad E_+=\max(2,\sup\spec J_{x^t}),
+\]
+from the neighbourhood of the end point $2$ and of the corresponding contribution from the end point $-2$. (We used $|\fra(\bar z)|=|\fra(z)|$.) The map $x_j\mapsto(-1)^jx_j$ replaces $q_n$ by $-q_n$, so $J_{x'}=-UJ_xU^{-1}$ for $x'_j=(-1)^jx_j$ and $U=\diag((-1)^n)$. Since $A$ is even, this map exchanges the two contributions, and it exchanges $u_+$ and $u_-$ in \eqref{eq:packetR}. So it is enough to show that the $\liminf$ of the first contribution, divided by $t^{4m+3}$, is at least $c\bigl(\int_0^\infty k^{4m+2}\log|a(k;V_+)|^2dk+\vk(V_+)^{4m+3}\bigr)$.
+
+\emph{Step 2: the integral.} Let $0<k_1<k_2$, $\varphi=2tk$ and $k\in[k_1,k_2]$. Let $\hat u$ be the solution of $J_{x^t}\hat u=2\cos\varphi\,\hat u$ with $\hat u_n=e^{-in\varphi}$ for large $n$. Put $X_n=2tn$ and $\vartheta_n=(\hat u_{n+1}-\hat u_n)/(2t)$. By \eqref{eq:Jx}
+\[
+\hat u_{n+1}-2\hat u_n+\hat u_{n-1}=(2\cos\varphi-2)\hat u_n-q_n\hat u_n-\tfrac12x^t_{2n+2}\hat u_{n+1}-\tfrac12x^t_{2n}\hat u_{n-1}.
+\]
+Here $2\cos\varphi-2=-4t^2k^2+O(t^4)$, $x^t_{2n}$ and $x^t_{2n+2}$ are $t^2(u_++u_-)(X_n)+O(t^3)$, and $q_n=t^2(u_+-u_-)(X_n)+O(t^3)$. Hence
+\[
+\vartheta_n-\vartheta_{n-1}=2t\bigl(V_+(X_n)-k^2\bigr)\hat u_n+O(t^2)\bigl(|\hat u_n|+|\vartheta_n|+|\vartheta_{n-1}|\bigr),\qquad\hat u_{n+1}-\hat u_n=2t\,\vartheta_n .
+\]
+This is Euler's method with the step $2t$ for $\psi'=\vartheta$, $\vartheta'=(V_+-k^2)\psi$. For large $n$ we have $\hat u_n=e^{-ikX_n}$ and $\vartheta_n=-ike^{-ikX_n}+O(t)$. So $\hat u_n$ and $\vartheta_n$ converge to $\psi(X_n)$ and $\psi'(X_n)$, uniformly for $X_n$ in compact sets and $k\in[k_1,k_2]$. To the left of the perturbation $\hat u_n=\fra e^{-in\varphi}+\frb e^{in\varphi}$ with $\fra=\fra(e^{-i\varphi})$. Together with the corresponding formula for $\vartheta_n$ this is a linear system for $\fra$, $\frb$ whose determinant tends to $2ik\ne0$. Hence $|\fra(e^{-2itk})|\to|a(k;V_+)|$ uniformly on $[k_1,k_2]$. Since $W_A(\varphi)\,d\varphi=(4\sin^2\!\varphi)^{2m+1}d\varphi=(1+o(1))(16t^2k^2)^{2m+1}\,2t\,dk$, we get
+\[
+\liminf_{t\to0}t^{-(4m+3)}\frac1{2\pi}\int_0^{\pi/2}W_A\log|\fra|^2\,d\varphi\ge c\int_{k_1}^{k_2}k^{4m+2}\log|a(k;V_+)|^2\,dk .
+\]
+Let $k_1\to0$ and $k_2\to\infty$.
+
+\emph{Step 3: the eigenvalue.} Let $\vk=\vk(V_+)>0$ and $0<\eta<\vk^2/2$. There is a real $f\in C_c^\infty(\R)$ with $\int f^2=1$ and $\int(f'^2+V_+f^2)\,dx\le-\vk^2+\eta$. Let $\psi_n=f(2tn)$. Then $\norm\psi_2^2=(2t)^{-1}(1+o(1))$ and
+\begin{align*}
+\ang{J_{x^t}\psi,\psi}-2\norm\psi_2^2&=-\sum_n(\psi_{n+1}-\psi_n)^2+\sum_nq_n\psi_n^2+\sum_nx^t_{2n+2}\psi_n\psi_{n+1}\\
+&=\frac1{2t}\Bigl(-4t^2\int f'^2dx+2t^2\int u_+f^2dx+o(t^2)\Bigr)=\frac{4t^2}{2t}\Bigl(-\int(f'^2+V_+f^2)\,dx+o(1)\Bigr).
+\end{align*}
+So $E_+-2\ge4t^2(\vk^2-2\eta)$ for small $t$. For $r>0$ we have $F_A(2+r)=\int_2^{2+r}(y^2-4)^{2m+1/2}dy\ge\int_0^r(4y)^{2m+1/2}dy=c\,r^{2m+3/2}$. Hence $\liminf t^{-(4m+3)}F_A(E_+)\ge c\,\vk^{4m+3}$. This proves the lemma for $u\in C_c^\infty$.
+
+\emph{Step 4.} For $u\in H^{2m}_c$ let $u^\eps$ be mollified functions and $V^\eps_\pm=-\frac12u^\eps_\pm$. Then $E(u^\eps)\to E(u)$, and $V^\eps_\pm\to V_\pm$ uniformly, with supports in a fixed compact set. So $a(k;V_\pm^\eps)\to a(k;V_\pm)$ for every $k>0$ and $\vk(V_\pm^\eps)\to\vk(V_\pm)$. Use Fatou's lemma.
+\end{proof}
+
+\subsection{Rigidity for Schr\"odinger operators}
+Let $V\in C_c(\R;\R)$, $\vk=\vk(V)$, and let $z\in\C\setminus[-\vk^2,\infty)$. Let $\psi_\pm(\cdot,z)$ be the solutions of $-\psi''+V\psi=z\psi$ that are in $L^2$ near $\pm\infty$, and
+\[
+m_+=\frac{\psi_+'}{\psi_+},\qquad m_-=-\frac{\psi_-'}{\psi_-},\qquad g(x,z)=-\frac1{m_+(x,z)+m_-(x,z)} .
+\]
+The number $g(x,z)$ is the value of the Green function of $-\frac{d^2}{dx^2}+V$ at $(x,x)$. So $g(x,z)=\int\frac{d\mu_x(E)}{E-z}$ with a positive measure $\mu_x$ on $[-\vk^2,\infty)$. Hence $g(x,\cdot)$ is analytic outside $[-\vk^2,\infty)$, $\im g>0$ for $\im z>0$, and $g(x,z)>0$ for real $z<-\vk^2$. We need three facts.
+
+(W1) \emph{For $k>0$ the boundary value $g=g(x,k^2+i0)$ exists, is continuous in $k$, and satisfies $|\re g|\le\sqrt{|a(k;V)|^2-1}\;\im g$.} In the limit $\psi_+=e^{ikx}$ for large $x$ and $\psi_-=e^{-ikx}$ near $-\infty$. So $\psi_+$ is the conjugate of the function $\psi$ in the definition of $a(k;V)$, and near $-\infty$ $\psi_+=\bar ae^{ikx}+\bar be^{-ikx}$. Hence the Wronskian $\psi_-\psi_+'-\psi_-'\psi_+$ is $2ik\bar a$. It is also $\psi_-\psi_+S$ with $S=m_++m_-$. The Wronskians of $\psi_\pm$ and their conjugates give $\im m_\pm=k/|\psi_\pm|^2>0$; in particular $\psi_\pm\ne0$. Therefore
+\[
+|a|^2=\frac{|\psi_-\psi_+|^2|S|^2}{4k^2}=\frac{|S|^2}{4\im m_+\im m_-}\ge\frac{|S|^2}{(\im S)^2},
+\]
+that is, $(\re S)^2\le(|a|^2-1)(\im S)^2$. Since $g=-\bar S/|S|^2$, the claim follows.
+
+(W2) \emph{Let $|V|\le C_V$ on $[0,1]$, and let $I_0\subset(0,1)$ be a compact interval with the distance $d_0$ from $\{0,1\}$. Choose smooth functions $\chi_1,\chi_2$ with $\chi_1^2+\chi_2^2=1$, $\supp\chi_1\subset(0,1)$ and $\chi_1=1$ in a neighbourhood of $I_0$, and let $C_\chi=\max(\chi_1'^2+\chi_2'^2)$. If $K^2\ge C_V+C_\chi+\vk^2+1$, then
+\[
+1\le-m_\pm(x,-K^2)\le\frac1{d_0}+(C_V+K^2)d_0\qquad(x\in I_0).
+\]}
+We consider $m_+$; the reflection $x\mapsto-x$ gives the claim for $m_-$. For $\phi\in H^1(x,\infty)$ let $Q_x(\phi)=\int_x^\infty(|\phi'|^2+(V+K^2)|\phi|^2)\,dy$. If $\phi(x)=0$, then $\phi$, continued by $0$, is in $H^1(\R)$, and $Q_x(\phi)\ge(K^2-\vk^2)\norm\phi_2^2$. So $\psi_+(x)\ne0$, since otherwise $\phi=\psi_+$ would give $Q_x(\phi)=0$. Let $\phi_0=\psi_+/\psi_+(x)$. For $\phi=\phi_0+h$ with $h(x)=0$ integration by parts gives $Q_x(\phi)=Q_x(\phi_0)+Q_x(h)\ge Q_x(\phi_0)=-\phi_0'(x)=-m_+$. So $-m_+$ is the minimum of $Q_x(\phi)$ over all $\phi$ with $\phi(x)=1$. The function $\phi(y)=\max(0,1-(y-x)/d_0)$ has its support in $[0,1]$ and gives the upper bound. For the lower bound let $\phi(x)=1$. Since $|\phi'|^2=|(\chi_1\phi)'|^2+|(\chi_2\phi)'|^2-(\chi_1'^2+\chi_2'^2)|\phi|^2$, and since $\chi_2\phi$ vanishes near $x$ and belongs to $H^1(\R)$ after continuation by $0$,
+\begin{align*}
+Q_x(\phi)&\ge\int_x^\infty\bigl(|(\chi_1\phi)'|^2+(K^2-C_V-C_\chi)|\chi_1\phi|^2\bigr)dy+(K^2-\vk^2-C_\chi)\norm{\chi_2\phi}_2^2\\
+&\ge\int_x^\infty\bigl(|(\chi_1\phi)'|^2+|\chi_1\phi|^2\bigr)dy\ge|(\chi_1\phi)(x)|^2=1 .
+\end{align*}
+In the last step we used $|h(x)|^2=-2\re\int_x^\infty\bar hh'\,dy\le\int_x^\infty(|h|^2+|h'|^2)\,dy$.
+
+(W3) \emph{$m_+'=V-z-m_+^2$ and $m_-'=-(V-z)+m_-^2$,} where $'=d/dx$. This is clear from the definition.
+
+\begin{lemma}\label{lem:rigidR}
+Let $V_j\in C_c(\R;\R)$, let $V_j\to V$ uniformly on $[0,1]$, and let $\int_0^\infty k^{4m+2}\log|a(k;V_j)|^2\,dk\to0$ and $\vk(V_j)\to0$. Then $V=0$ on $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+Let $I_0\subset(0,1)$ be a compact interval. We write $g_j$, $m^{(j)}_\pm$, $\vk_j$ for the objects that belong to $V_j$. After passing to a subsequence $|a(k;V_j)|\to1$ for almost all $k>0$.
+
+\emph{Step 1. For $x\in I_0$ and $K_1,K_2>\sup_j\vk_j$}
+\begin{equation}\label{eq:ratio}
+\frac{g_j(x,-K_1^2)}{g_j(x,-K_2^2)}\to\frac{K_2}{K_1}\qquad(j\to\infty).
+\end{equation}
+The function $\log g_j(x,\cdot)$ is analytic in $\im z>0$, with imaginary part in $(0,\pi)$. So by the theorem of Herglotz
+\[
+\log g_j(x,z)=c_j(x)+\int_\R\Bigl(\frac1{E-z}-\frac E{1+E^2}\Bigr)\Xi_j(x,E)\,dE,\qquad\Xi_j(x,E)=\frac1\pi\arg g_j(x,E+i0)\in[0,1],
+\]
+with $c_j(x)\in\R$. For $E<-\vk_j^2$ we have $g_j(x,E)>0$, so $\Xi_j(x,E)=0$, and the formula holds also for real $z<-\vk_j^2$. For $E=k^2>0$ (W1) gives $|\Xi_j(x,E)-\frac12|\le\frac1\pi\arctan\sqrt{|a(k;V_j)|^2-1}\to0$ for almost all $E>0$. Since $\vk_j\to0$, dominated convergence gives
+\[
+\log\frac{g_j(x,-K_1^2)}{g_j(x,-K_2^2)}=\int_{-\vk_j^2}^\infty\Bigl(\frac1{E+K_1^2}-\frac1{E+K_2^2}\Bigr)\Xi_j(x,E)\,dE\to\frac12\int_0^\infty\Bigl(\frac1{E+K_1^2}-\frac1{E+K_2^2}\Bigr)dE=\log\frac{K_2}{K_1}.
+\]
+
+\emph{Step 2.} Fix $K_1\ne K_2$ so large that (W2) applies with $K=K_1$ and $K=K_2$ to all $V_j$. By (W2) and (W3) the functions $m^{(j)}_\pm(\cdot,-K_i^2)$ and their first derivatives are bounded on $I_0$, uniformly in $j$. So along a subsequence they converge uniformly on $I_0$ to functions $m_{\pm,i}$, and these satisfy (W3) with $V$ and $z=-K_i^2$. Let $s_i=-(m_{+,i}+m_{-,i})$ and $r_i=m_{+,i}-m_{-,i}$. By (W2) $s_i\ge2$. Since $s_i$ is the limit of $1/g_j(\cdot,-K_i^2)$, \eqref{eq:ratio} gives $s_1/s_2=K_1/K_2$. So $s_i=K_ic$ with one positive function $c$ on $I_0$. By (W3)
+\[
+s_i'=m_{+,i}^2-m_{-,i}^2=-r_is_i,\qquad r_i'=2(V+K_i^2)-m_{+,i}^2-m_{-,i}^2=2V+2K_i^2-\tfrac12(s_i^2+r_i^2).
+\]
+So $r_i=-c'/c=:r$ does not depend on $i$, and $r'=2V+2K_i^2-\frac12K_i^2c^2-\frac12r^2$ for $i=1,2$. We subtract these two equations and get $c^2=4$. So $c$ is constant, $r=0$, and then $V=0$ on $I_0$. As $I_0$ was arbitrary and $V$ is continuous, $V=0$ on $[0,1]$.
+\end{proof}
+
+\begin{proposition}\label{prop:coerciveR}
+There is $c_1>0$ with $E(u)\ge c_1\int_\R\bigl(|u^{(2m)}|^2+|u|^{2m+2}\bigr)dx$ for all $u\in H^{2m}(\R;\R^2)$, where $E$ is the limit energy \eqref{eq:ElimitR}.
+\end{proposition}
+
+\begin{proof}
+We check the assumptions of Theorem~\ref{thm:abstract} for $V=\R^2$, $\nu=2$ and $M=2m$. The structure of $E$ and (P) were shown after \eqref{eq:ElimitR}. For (R) let $v_j\in H^{2m}_c(\R;\R^2)$, $E(v_j)\to0$ and $v_j|_{[0,1]}\to u$ weakly in $H^{2m}(0,1)$, hence uniformly on $[0,1]$. Let $V_{j,\pm}=-\frac12v_{j,\pm}$. By Lemma~\ref{lem:scatterR} $\int_0^\infty k^{4m+2}\log|a(k;V_{j,\pm})|^2dk\to0$ and $\vk(V_{j,\pm})\to0$. By Lemma~\ref{lem:rigidR} $u=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}\textup{(b)}]
+We check (H1)--(H4) of Section~\ref{s:sequences} for $H=H_A$, $A=(4-y^2)^{2m}$, with the second line of the table. (H1) is \eqref{eq:taylorR} with $J=2m+2$. In (H2) $\mathfrak w(\varphi)=\frac12(4\sin^2\!\varphi)^{2m}$ and $w_\theta=\frac124^{2m}$ for $\theta\in\{0,\pi\}$. (H3) is Lemma~\ref{lem:ordersR}. The functional $E$ in (H4) is \eqref{eq:ElimitR}, and (H4) is Proposition~\ref{prop:coerciveR}. Now apply Proposition~\ref{prop:sequences} with $b(z)=(z^2-1)^{2m}$. Its zeros $\pm1$ have the order $2m=M$.
+\end{proof}
+
+Proposition~\ref{prop:coerciveR} is a statement about conserved energies of the Korteweg--de Vries equation. Indeed, by the trace formulas of Zakharov and Faddeev (see for example \cite[(2.7)]{La}) the right side of Lemma~\ref{lem:scatterR} is such an energy, if all eigenvalues of $-\frac{d^2}{dx^2}+V_\pm$ are included and the constants are chosen suitably; we do not use this. For $m=1$ the energy $E(u)$ is a multiple of $\sum_\pm\int(V_\pm''^2+10V_\pm V_\pm'^2+5V_\pm^4)\,dx$. Here the second term has no sign; for this case Proposition~\ref{prop:coerciveR} was proved by another method in \cite[Lemma~4.3]{I}.
+
+%%SEC9
+\section{Proof of Theorem~\ref{thm:line} and of Corollary~\ref{cor:chebyshev}}\label{s:proofline}
+
+\begin{proof}[Proof of Theorem~\ref{thm:line}]
+Put $A_k=(4-y^2)^{2k}$. \emph{Step 0: we may assume $A=A_k$.} We have $A=A_kA_*$ with a polynomial $A_*$ that has no zeros in $[-2,2]$ and is $\ge0$ on $(-2,2)$. So $A_*>0$ on $[-2,2]$, and $A$ and $A_k$ are comparable in a neighbourhood of $[-2,2]$. By Lemma~\ref{lem:HA}(b), used twice, $\Lambda_A(J)<\infty$ if and only if $\Lambda_{A_k}(J)<\infty$. For the other condition note that $A_k(2\cos\varphi)=|(e^{2i\varphi}-1)^{2k}|^2$. Hence $b(z)=(z^2-1)^{2k}b_*(z)$ with a real polynomial $b_*$ that has no zeros on $|z|=1$. By Wiener's lemma $1/b_*$ has an absolutely convergent Fourier series on $|z|=1$. So $b_*(S)$ has on $\ell^\infty$ and on $\ell^2$ a bounded inverse, which is given by one and the same summable kernel. The sequence $y=(S^2-1)^{2k}\ddj$ is bounded. So $b(S)\ddj=b_*(S)y\in\ell^2$ if and only if $y\in\ell^2$. Since $\ddj_{2n}=2(p_n-1)$ and $\ddj_{2n+1}=q_n$, this says that the $2k$-th differences of $(p_n)$ and of $(q_n)$ are in $\ell^2$; the extension by $0$ to $j\le0$ adds finitely many entries.
+
+Let $\delta\le\frac12$ be as in Theorem~\ref{thm:two}(b) for $m=k$, and $N_k(x)=\norm{(S^2-1)^{2k}x}_2^2+\norm x_{2k+2}^{2k+2}$.
+
+``$\Rightarrow$'': By Lemma~\ref{lem:HA}(c) $p_n\to1$ and $q_n\to0$. Choose $n_0\ge1$ with $|\ddj_j|\le\delta$ for $j\ge2n_0$, and let $x^{(n)}=\ddj\,\one_{[2n_0,2n)}$. By Lemma~\ref{lem:HA}(a) the numbers $H_{A_k}(x^{(n)})$ are bounded, so by Theorem~\ref{thm:two}(b) the numbers $N_k(x^{(n)})$ are bounded. Hence $\sum_{2n_0\le j<2n}|\ddj_j|^{2k+2}$ is bounded in $n$. The entries of $(S^2-1)^{2k}\ddj$ and of $(S^2-1)^{2k}x^{(n)}$ with the indices $2n_0\le j<2n-4k$ are the same, so the sum of their squares is bounded in $n$ as well. Let $n\to\infty$.
+
+``$\Leftarrow$'': $\ddj\in\ell^{2k+2}$ implies $p_n\to1$ and $q_n\to0$. Choose $n_0$ as before. Apart from at most $8k$ entries, which are at most $2^{2k}\delta$, the entries of $(S^2-1)^{2k}x^{(n)}$ are $0$ or those of $(S^2-1)^{2k}\ddj$. So $N_k(x^{(n)})$ is bounded in $n$, $H_{A_k}(x^{(n)})$ is bounded by Theorem~\ref{thm:two}(b), and $\Lambda_{A_k}(J)<\infty$ by Lemma~\ref{lem:HA}(a).
+\end{proof}
+
+No assumption on the eigenvalues of $J$ outside $[-2,2]$ is needed. There may be infinitely many of them; their contribution to $\Lambda_A$ is contained in $H_A$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:chebyshev}]
+Let $\mu$ be the measure on the circle with the Verblunsky coefficients $\alpha$, and $w$ its density. Since $\alpha$ is real, $\mu$ is invariant under complex conjugation, and the spectral measure $\sigma$ of $J(\alpha)$ is the image of $\mu$ under $e^{i\theta}\mapsto2\cos\theta$. So $\sigma'_{ac}(2\cos\theta)=w(\theta)/(2\pi\sin\theta)$ for $0<\theta<\pi$, and with $y=2\cos\theta$
+\begin{equation}\label{eq:Lw}
+\frac1{2\pi}\int_{-2}^2\log\Bigl(\frac{\sqrt{4-y^2}}{2\pi\sigma_{ac}'(y)}\Bigr)A(y)\sqrt{4-y^2}\,dy=\frac1{2\pi}\int_0^\pi\log\Bigl(\frac{2\sin^2\!\theta}{w(\theta)}\Bigr)W_A(\theta)\,d\theta .
+\end{equation}
+Here $A$ is needed only on $[-2,2]$, where $A\ge0$. So $\Lambda_A(J(\alpha))<\infty$ if and only if $\int_0^{2\pi}W_A\log w\,d\theta>-\infty$. Since $U_N(2\cos\theta)=\sin N\theta/\sin\theta$,
+\[
+W_A(\theta)=4\sin^2\!\theta\,(4\sin^2\!\theta)^{m-1}\Bigl(\frac{\sin N\theta}{\sin\theta}\Bigr)^{2m}A_*(2\cos\theta)=2^m(1-\cos2N\theta)^mA_*(2\cos\theta).
+\]
+The last factor lies between two positive constants, and $\log^+w$ is integrable. So the claim is Theorem~\ref{thm:circle} with $2N$ in place of $N$ and with $\theta_0=0$.
+\end{proof}
+
+%%SEC10
+\section{Proof of Theorem~\ref{thm:counter}}\label{s:counter}
+
+Let $k\ge2$ and $A=(y(4-y^2))^{2k}$. Then $A(2\cos\varphi)=|b(e^{i\varphi})|^2$ with $b(z)=\bigl((z^2+1)(z^2-1)^2\bigr)^k$. Put
+\[
+N_b(x)=\norm{b(S)x}_2^2+\norm x_{2k+2}^{2k+2}.
+\]
+The mechanism is as follows. Near the energy $0$ a solution $\psi_n=i^nA_n+(-i)^nB_n$ of the equation with $p=1$ has slowly varying amplitudes $A_n$, $B_n$, which satisfy a Zakharov--Shabat system. The potential in this system is the part $(-1)^ng$ of $q$ that alternates in sign. A slowly varying part $f$ of $q$ is an additional gauge potential. It can be removed by a phase: the effective potential is $g\,e^{-iF}$ with $F'=f$, and its $k$-th derivative contains the term $gf^{(k-1)}$. For $k\ge2$ this term is not controlled by $f^{(2k)}$ and $\norm f_{2k+2}$, which are the quantities in $N_b$.
+
+For $f,g\in C_c^\infty(\R;\R)$ and small $t>0$ let $x^t$ be the sequence with
+\begin{equation}\label{eq:xt}
+x^t_{2n}=0,\qquad x^t_{2n+1}=t\bigl(f(tn)+(-1)^ng(tn)\bigr),
+\end{equation}
+that is, $p_n=1$ and $q_n=t(f(tn)+(-1)^ng(tn))$. Let $F(X)=\int_{-\infty}^Xf$ and $q_*=\frac i2\,g\,e^{-iF}\in C_c^\infty(\R;\C)$.
+
+\begin{lemma}\label{lem:gauge}
+There are $C,c>0$, depending only on $k$, with
+\begin{align}
+\limsup_{t\to0}t^{-(2k+1)}N_b(x^t)&\le C\bigl(\norm{g^{(k)}}_2^2+\norm f_{2k+2}^{2k+2}+\norm g_{2k+2}^{2k+2}\bigr),\label{eq:Nb}\\
+\liminf_{t\to0}t^{-(2k+1)}H_A(x^t)&\ge c\,\bigl\|(g\,e^{-iF})^{(k)}\bigr\|_2^2 .\label{eq:HAlow}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+\emph{The bound \eqref{eq:Nb}.} Let $T$ be the shift in $n$. The entries of $b(S)x^t$ are $0$ for even indices, and the entry with the index $2n+1$ is $((T+1)^k(T-1)^{2k}q)_n$. For $q^{(1)}_n=tf(tn)$ this is at most $2^kt\cdot t^{2k}\norm{f^{(2k)}}_\infty$, and it is different from $0$ only at $O(1/t)$ places. So the square of the $\ell^2$ norm is $O(t^{4k+1})=o(t^{2k+1})$. For $q^{(2)}_n=(-1)^ntg(tn)$ we use $(T+1)^k[(-1)^nh_n]=(-1)^n((1-T)^kh)_n$. So the $\ell^2$ norm is at most $4^k\norm{t(T-1)^kg(t\,\cdot)}_2$, and $t^2\sum_n|((T-1)^kg(t\,\cdot))_n|^2=t^{2k+1}(\norm{g^{(k)}}_2^2+o(1))$. Finally $\norm{x^t}_{2k+2}^{2k+2}=t^{2k+2}\sum_n|f(tn)+(-1)^ng(tn)|^{2k+2}\le Ct^{2k+1}\bigl(\norm f_{2k+2}^{2k+2}+\norm g_{2k+2}^{2k+2}+o(1)\bigr)$.
+
+\emph{The bound \eqref{eq:HAlow}.} We use Lemma~\ref{lem:sumrule} and keep only the energies $y=2\cos\varphi=t\eps$ with $|\eps|\le X$, where $X>0$ is fixed. Let $\psi$ solve $\psi_{n+1}+q_n\psi_n+\psi_{n-1}=y\psi_n$. Define $A_n,B_n$ by
+\[
+i^nA_n=\tfrac12(\psi_n-i\psi_{n+1}),\qquad(-i)^nB_n=\tfrac12(\psi_n+i\psi_{n+1}).
+\]
+Then $\psi_n=i^nA_n+(-i)^nB_n=i^nA_{n-1}+(-i)^nB_{n-1}$, and with $\psi_{n+1}=(y-q_n)\psi_n-\psi_{n-1}$ one finds
+\begin{align*}
+A_n&=A_{n-1}-\tfrac i2(y-q_n)\bigl(A_{n-1}+(-1)^nB_{n-1}\bigr),\\
+B_n&=B_{n-1}+\tfrac i2(y-q_n)\bigl((-1)^nA_{n-1}+B_{n-1}\bigr).
+\end{align*}
+Here $y-q_n=t(\eps-f(tn)-(-1)^ng(tn))$. So $Y_n=\binom{A_n}{B_n}$ satisfies $Y_n=(I+tE_n+t(-1)^nE'_n)Y_{n-1}$, where $E_n$, $E'_n$ are the values at $tn$ of smooth matrix functions and
+\[
+E=\frac i2\begin{pmatrix}-(\eps-f)&g\\-g&\eps-f\end{pmatrix}.
+\]
+With $G_n=I+\frac12t(-1)^nE'_n$ we have $G_n^{-1}(I+tE_n+t(-1)^nE_n')G_{n-1}=I+tE_n+O(t^2)$, because $\frac12(-1)^nE'_n-\frac12(-1)^{n-1}E'_{n-1}=(-1)^nE'_n+O(t)$. Since $G_n=I+O(t)$, the oscillating term has no influence on the limit. So as $t\to0$, $A_n$ and $B_n$ converge to the solution of
+\[
+\mathsf A'=-\tfrac i2(\eps-f)\mathsf A+\tfrac i2g\,\mathsf B,\qquad\mathsf B'=\tfrac i2(\eps-f)\mathsf B-\tfrac i2g\,\mathsf A
+\]
+with the corresponding data at the right end, uniformly for $tn$ in compact sets and $|\eps|\le X$. Put $\mathsf A=e^{-i(\eps X_1-F)/2}\mathsf a$ and $\mathsf B=e^{i(\eps X_1-F)/2}\mathsf b$, where $X_1$ is the variable. Then
+\begin{equation}\label{eq:gaugeZS}
+\mathsf a'=q_*e^{i\eps X_1}\mathsf b,\qquad\mathsf b'=\bar q_*e^{-i\eps X_1}\mathsf a .
+\end{equation}
+
+Let $\psi=\hat u$ be the solution with $\hat u_n=e^{-in\varphi}$ for large $n$. Since $\varphi=\frac\pi2+O(t)$, we have for these $n$ $(-i)^nB_n=\frac12e^{-in\varphi}(1+ie^{-i\varphi})=e^{-in\varphi}(1+O(t))$ and $A_n=O(t)$. So the data of the limit are $\mathsf a=0$ and $|\mathsf b|=1$ for large $X_1$. To the left of the perturbation $\hat u_n=\fra e^{-in\varphi}+\frb e^{in\varphi}$ with $\fra=\fra(e^{-i\varphi})$, so $|B_n|=|\fra|(1+O(t))+O(t)|\frb|$ and $|\frb|\le|\fra|$. The system \eqref{eq:gaugeZS} is \eqref{eq:ZS} with $q=-q_*$ and $\xi=\eps$, and $|a(\eps;-q_*)|=|a(\eps;q_*)|$, because the substitution $b_x\mapsto-b_x$ changes the sign of $q$. Hence $|\fra(e^{-i\varphi})|\to|a(\eps;q_*)|$ uniformly for $|\eps|\le X$. For $y=t\eps$ we have $A(y)=(4t\eps)^{2k}(1+O(t^2))$ and $\sqrt{4-y^2}=2+O(t^2)$. So Lemma~\ref{lem:sumrule}, in the form with $\frac1{2\pi}\int_{-2}^2A(y)\sqrt{4-y^2}\log|\fra|^2dy$, gives
+\[
+\liminf_{t\to0}t^{-(2k+1)}H_A(x^t)\ge\frac{4^{2k}}\pi\int_{-X}^X\eps^{2k}\log|a(\eps;q_*)|^2\,d\eps .
+\]
+Let $X\to\infty$. By Lemma~\ref{lem:scatter} for $N=1$ and $m=k$ the integral over $\R$ is a multiple of the limit energy of $q_*$, and by Proposition~\ref{prop:coerciveC} this is at least $c\norm{q_*^{(k)}}_2^2=\frac c4\norm{(g\,e^{-iF})^{(k)}}_2^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:counter}]
+\emph{Step 1: finite sequences with a large quotient.} Fix a real $g\in C_c^\infty(\R)$, $g\not\equiv0$, and $\chi_0\in C_c^\infty(\R)$ with $0\le\chi_0\le1$ and $\chi_0=1$ in a neighbourhood of $\supp g$. For $\mu\ge1$ let $f_\mu(X)=\chi_0(X)\cos\mu X$ and $F_\mu(X)=\int_{-\infty}^Xf_\mu$. Then $\norm{f_\mu}_{2k+2}\le C$ uniformly in $\mu$. We claim that
+\begin{equation}\label{eq:mularge}
+\bigl\|(g\,e^{-iF_\mu})^{(k)}\bigr\|_2\to\infty\qquad(\mu\to\infty).
+\end{equation}
+On $\supp g$ we have $F_\mu'=\cos\mu X$, so $|F_\mu^{(i)}|\le\mu^{i-1}$ for $i\ge1$, and $F_\mu^{(k)}=\pm\mu^{k-1}\tau(\mu X)$ with $\tau=\cos$ or $\tau=\sin$. The derivative $(e^{-iF_\mu})^{(l)}$ is $e^{-iF_\mu}$ times the sum of $-iF_\mu^{(l)}$ and of multiples of products $F_\mu^{(i_1)}\cdots F_\mu^{(i_r)}$ with $r\ge2$ and $i_1+\dots+i_r=l$. These products are at most $\mu^{l-r}\le\mu^{l-2}$. So $|(e^{-iF_\mu})^{(l)}|\le C\mu^{l-1}$ on $\supp g$ for $1\le l\le k$, and since $k\ge2$, Leibniz' formula gives on $\supp g$
+\[
+\bigl|(g\,e^{-iF_\mu})^{(k)}\bigr|\ge\mu^{k-1}|g(X)\tau(\mu X)|-C\mu^{k-2}.
+\]
+Since $\norm{g\,\tau(\mu\,\cdot)}_2^2\to\frac12\norm g_2^2>0$, \eqref{eq:mularge} follows.
+
+By Lemma~\ref{lem:gauge} and \eqref{eq:mularge} there are for every $K\ge1$ a number $\mu$ and then a $t_0>0$ such that for $0<t<t_0$ the sequence $x^t$ formed with $f_\mu$ and $g$ satisfies $H_A(x^t)\ge K\,N_b(x^t)$. Moreover $N_b(x^t)>0$, and $N_b(x^t)\to0$ and $\norm{x^t}_\infty\to0$ as $t\to0$. So for $i=1,2,\dots$ there are finitely supported real sequences $x^{[i]}$ with $x^{[i]}_{2n}=0$ for all $n$ and
+\[
+\norm{x^{[i]}}_\infty\le2^{-i},\qquad0<N_b(x^{[i]})\le2^{-i},\qquad H_A(x^{[i]})\ge2^iN_b(x^{[i]}).
+\]
+
+\emph{Step 2: the matrix $J$.} Let $r_i$ be the smallest integer with $r_i\ge2^{-i}/N_b(x^{[i]})$. Then $2^{-i}\le r_iN_b(x^{[i]})\le2^{1-i}$. Let $L_0$ be larger than the degree of $b$ and than the range of the terms $t_k$ of $H_A$, measured in the index $j$. Let $\ddj$ be a sequence that is $0$ for $j<L_0$ and consists of $r_1$ translates of $x^{[1]}$, then $r_2$ translates of $x^{[2]}$, and so on, by even numbers, such that consecutive translates are separated by more than $L_0$ zeros. Let $J$ be the half-line matrix with $2(p_n-1)=\ddj_{2n}=0$ and $q_n=\ddj_{2n+1}$. Then $\ddj_j\to0$, so $J-J_0$ is compact and $J\in\cJ$. Since the translates are separated,
+\[
+\norm{b(S)\ddj}_2^2+\norm\ddj_{2k+2}^{2k+2}=\sum_ir_iN_b(x^{[i]})\le\sum_i2^{1-i}<\infty .
+\]
+On the other hand let $x^{(n)}$ be as in Lemma~\ref{lem:HA}(a) with $n_0=1$. If $2n$ lies in the gap behind the last translate of $x^{[i]}$, then, since $H_A$ is local and invariant under translations by even numbers,
+\[
+H_A(x^{(n)})=\sum_{i'\le i}r_{i'}H_A(x^{[i']})\ge\sum_{i'\le i}2^{i'}r_{i'}N_b(x^{[i']})\ge i .
+\]
+So $\sup_nH_A(x^{(n)})=\infty$, and $\Lambda_A(J)=\infty$ by Lemma~\ref{lem:HA}(a).
+\end{proof}
+
+For $k=1$ all zeros of $A$ are double, and then the condition is exact \cite[Theorem~1(b)]{I}. This agrees with Lemma~\ref{lem:gauge}: for $k=1$ the right side of \eqref{eq:HAlow} is at most $C(\norm{g'}_2^2+\norm f_4^2\norm g_4^2)$.
+
+%%SEC11
+\section{Complements}\label{s:complements}
+
+The first two results of this section show that the assumptions on the zeros in Theorems~\ref{thm:circle} and \ref{thm:line} cannot be omitted. The third part describes a second proof of Theorem~\ref{thm:two}.
+
+\subsection{Equal multiplicities: only regular polygons}\label{ss:polygon}
+We regard one point and two opposite points as regular polygons. For $m\ge3$ let $\Omega\subset\R/2\pi\Z$ be finite and
+\[
+W_\Omega(\theta)=\prod_{\omega\in\Omega}(1-\cos(\theta-\omega))^m,\qquad b_\Omega(z)=\prod_{\omega\in\Omega}(z-e^{-i\omega})^m .
+\]
+By Theorem~\ref{thm:circle} the conditions $b_\Omega(S)\alpha\in\ell^2$ and $\alpha\in\ell^{2m+2}$ are equivalent to $\int W_\Omega\log w\,d\theta>-\infty$ if $e^{i\Omega}$ is the set of the vertices of a regular polygon.
+
+\begin{proposition}\label{prop:polygon}
+If $m\ge3$ and $e^{i\Omega}$ is not the set of the vertices of a regular polygon, then there is a probability measure on the circle with infinite support whose Verblunsky coefficients satisfy $b_\Omega(S)\alpha\in\ell^2$ and $\alpha\in\ell^{2m+2}$, but $\int W_\Omega\log w\,d\theta=-\infty$.
+\end{proposition}
+
+For $\Omega=\{0,\frac\pi2\}$ and $m=3$ such an example is due to Yan \cite{Yan26} (unrefereed preprint).
+
+\begin{proof}
+\emph{Step 1. There are $\omega_1,\omega_2\in\Omega$ with $\omega_*:=2\omega_1-\omega_2\notin\Omega$.} Suppose not. Then $\Omega$ is invariant under $\omega\mapsto2\omega_1-(2\omega_2-\omega)=\omega+2(\omega_1-\omega_2)$ for all $\omega_1,\omega_2\in\Omega$. Let $\mathcal G$ be the group generated by the differences $\omega_1-\omega_2$. So $\Omega$ is invariant under $2\mathcal G$. Hence $2\mathcal G$ is finite, and $\mathcal G$ is finite, because at most two elements $g$ of $\R/2\pi\Z$ have the same $2g$. So $\mathcal G$ is cyclic, and the index of $2\mathcal G$ in $\mathcal G$ is $1$ or $2$. The set $\Omega\subset\omega_1+\mathcal G$ is a union of cosets of $2\mathcal G$. If it were only one of two cosets, the differences would generate $2\mathcal G\ne\mathcal G$. So $\Omega=\omega_1+\mathcal G$, and $e^{i\Omega}$ is the set of the vertices of a regular polygon.
+
+Let $\Delta=\omega_1-\omega_2$. Then $\Delta\not\equiv0$ and $2\Delta\not\equiv0$, since otherwise $\omega_*=\omega_1$ or $\omega_*=\omega_2$.
+
+\emph{Step 2. Two waves produce a third one.} Let $0\le\phi_1,\phi_2\in C_c^\infty(\R)$, $\phi_1\phi_2\not\equiv0$, and for small $\eps>0$ let
+\begin{equation}\label{eq:twowaves}
+\alpha^\eps_n=\eps\bigl(\phi_1(\eps n)e^{-i\omega_1n}+\phi_2(\eps n)e^{-i\omega_2n}\bigr).
+\end{equation}
+We claim that $|\frb(e^{i(\omega_*+\eps\lambda)})|\ge c\,\eps^2$ for $|\lambda|\le\lambda_0$ and small $\eps$, with constants $c,\lambda_0>0$. As in the proof of Lemma~\ref{lem:packet}, $\frb$ is up to a factor of modulus $1+O(\eps)$ the entry $(1,2)$ of the product of the matrices $I+U_n$, where $U_n$ has the off-diagonal entries $u_n$ and $\bar u_n$ and
+\[
+u_n=\alpha_n^\eps e^{i(\omega_*+\eps\lambda)n}=\eps\bigl(\phi_1(\eps n)e^{i\Delta n}+\phi_2(\eps n)e^{2i\Delta n}\bigr)e^{i\eps\lambda n}.
+\]
+We remove oscillating terms. Consider a matrix sequence $\eps^se^{i\nu n}\Psi(\eps n)$ with $e^{i\nu}\ne1$ and a smooth $\Psi$ with compact support. With $K_n=\eps^se^{i\nu n}\Psi(\eps n)/(1-e^{i\nu})$ we have $K_n-K_{n+1}=\eps^se^{i\nu n}\Psi(\eps n)+{}$a term of the same form with $s+1$ in place of $s$. So if we replace a product of matrices $I+Z_n$ by the product of $(I+K_n)^{-1}(I+Z_n)(I+K_{n+1})$, the term $\eps^se^{i\nu n}\Psi(\eps n)$ of $Z_n$ is replaced by terms of higher order of the same kind (expand $\Psi(\eps n+\eps)$ in powers of $\eps$), and the product does not change, because $K_n=0$ for large $|n|$. We apply this successively to all oscillating terms of the orders $\eps$, $\eps^2$ and $\eps^3$; these are finitely many. The result is
+\[
+\prod_n(I+U_n)=\prod_n\bigl(I+\eps^2P(\eps n)+\eps^3R(\eps n)+O(\eps^4)\bigr)
+\]
+with smooth functions $P$, $R$ with compact support, bounded together with their derivatives, uniformly for $|\lambda|\le1$. Terms of even degree in $(\phi_1,\phi_2)$ are diagonal and terms of odd degree are off-diagonal, because $U_n$ is off-diagonal and linear in $(\phi_1,\phi_2)$. The terms of degree $1$ have the frequencies $\pm\Delta,\pm2\Delta$ and have been removed. So $P$ is diagonal, and $R_{12}(x)=\beta(x)e^{i\lambda x}$ with a cubic form $\beta$ in $\phi_1,\phi_2$. The product has $O(1/\eps)$ factors different from $I$. Hence its entry $(1,2)$ is
+\begin{equation}\label{eq:thirdwave}
+\eps^3\sum_n\beta(\eps n)e^{i\eps\lambda n}+O(\eps^3)=\eps^2\int_\R\beta(x)e^{i\lambda x}dx+O(\eps^3).
+\end{equation}
+To find $\beta$ we compute the part of degree $3$ of this entry, which is $\sum_{n_1<n_2<n_3}u_{n_1}\bar u_{n_2}u_{n_3}$. Summation by parts gives, with $\phi_j=\phi_j(\eps n_2)$,
+\[
+\sum_{n_1<n_2}u_{n_1}=\eps\sum_{j=1}^2\frac{\phi_je^{ij\Delta n_2}e^{i\eps\lambda n_2}}{e^{ij\Delta}-1}+O(\eps^2),\qquad\sum_{n_3>n_2}u_{n_3}=\eps\sum_{j=1}^2\frac{\phi_je^{ij\Delta n_2}e^{i\eps\lambda n_2}}{e^{-ij\Delta}-1}+O(\eps^2).
+\]
+In the sum over $n_2$ only the terms count whose frequency is a multiple of $2\pi$. These are $\phi_1\cdot\bar\phi_2\cdot\phi_1$ and, if $3\Delta\equiv0$, also $\phi_2\cdot\bar\phi_1\cdot\phi_2$. So
+\[
+\beta=\frac{\phi_1^2\phi_2}{|1-e^{i\Delta}|^2}\qquad\text{or}\qquad\beta=\frac{\phi_1^2\phi_2+\phi_1\phi_2^2}{|1-e^{i\Delta}|^2},
+\]
+the second case for $3\Delta\equiv0$, where $|1-e^{2i\Delta}|=|1-e^{i\Delta}|$. In both cases $\beta\ge0$ and $\beta\not\equiv0$. So the integral in \eqref{eq:thirdwave} is positive for $\lambda=0$, and the claim follows by continuity.
+
+\emph{Step 3.} Since $W_\Omega(\omega_*)>0$, Step~2 gives $H_{W_\Omega}(\alpha^\eps)\ge\int_{|\theta-\omega_*|\le\lambda_0\eps}W_\Omega\log(1+|\frb|^2)\,dm\ge c\,\eps^5$. On the other hand $b_\Omega(S)$ contains the factors $(S-e^{-i\omega_1})^m$ and $(S-e^{-i\omega_2})^m$, so $\norm{b_\Omega(S)\alpha^\eps}_2^2+\norm{\alpha^\eps}_{2m+2}^{2m+2}\le C\eps^{2m+1}\le C\eps^7$. Let $\eps_i=2^{-i}\eps_0$ with a small $\eps_0$, and let $\alpha=(\alpha_n)_{n\ge0}$ consist of $\lceil\eps_i^{-5}\rceil$ translates of $\alpha^{\eps_i}$, $i=1,2,\dots$, at sufficiently large distances from each other. Then $|\alpha_n|<1$ and $\alpha_n\to0$, and $\norm{b_\Omega(S)\alpha}_2^2+\norm\alpha_{2m+2}^{2m+2}\le C\sum_i\eps_i^7(\eps_i^{-5}+1)<\infty$. Since $H_{W_\Omega}$ is a sum of local terms and invariant under translations, the numbers $H_{W_\Omega}(\alpha^{(R)})$ of Lemma~\ref{lem:trunc} are unbounded. So $\int W_\Omega\log w\,d\theta=-\infty$.
+\end{proof}
+
+So for equal multiplicities $m\ge3$ the condition in \eqref{eq:simon} is exact if and only if the critical points are the vertices of a regular polygon. For $m\le2$ it is exact for all positions of the critical points \cite[Theorem~1]{II}.
+
+\subsection{A zero at one end point only}\label{ss:oneedge}
+Let $A\ge0$ have at $2$ a zero of multiplicity $2k$, and let $A(-2)\ne0$. If $k=1$ and if all other zeros of $A$ in $[-2,2]$ are double as well, then $\Lambda_A(J)<\infty$ if and only if $b(S)\,\ddj\in\ell^2$ and $\ddj\in\ell^4$ \cite[Theorem~1(b)]{I}. For large $k$ the analogue of Theorem~\ref{thm:line} is false.
+
+\begin{proposition}\label{prop:oneedge}
+Let $k\ge3$, and let $A\ge0$ be a polynomial with $A(-2)\ne0$ that has at $2$ a zero of multiplicity $2k$. Then there is $J\in\cJ$ with $b(S)\,\ddj\in\ell^2$ and $\ddj\in\ell^{2k+2}$, but $\Lambda_A(J)=\infty$.
+\end{proposition}
+
+The reason is that a slowly varying $\ddj$ of size $\eta$ and frequency $\mu$ acts at the end point $-2$ as a potential of size $\eta\mu^2$ with mean $0$, and in second order this produces eigenvalues of $J$ below $-2$ at the distance $\eta^2\mu^2$.
+
+\begin{proof}
+Let $\mu,\eta>0$ be small, let $\Lambda$ be a large integer, and let $x_j=\eta\cos\mu j$ for $0\le j<2\Lambda$ and $x_j=0$ for all other $j$.
+
+\emph{Step 1: eigenvalues of $J_x$ below $-2$.} Let $\vartheta=1-\cos\mu$ and
+\[
+U_n=p_n+p_{n+1}-q_n-2=\tfrac12(x_{2n}-2x_{2n+1}+x_{2n+2})=-\eta\vartheta\cos\mu(2n+1).
+\]
+For $u_n=(-1)^nv_n$ with a real sequence $v$ that is supported in $[1,\Lambda-2]$ we have
+\[
+-\ang{J_xu,u}-2\norm u_2^2=\sum_nU_nv_n^2-\sum_np_n(v_n-v_{n-1})^2 .
+\]
+Let $\tau=1/(4\mu^2)$ and $v=g(1+\tau U)$, where $g$ is a tent function of height $1$ on an interval of $\ell=\lceil C_1/(\eta\mu)\rceil$ sites. We have $|\tau U_n|\le\eta$ and $|\tau(U_n-U_{n-1})|\le\eta\mu$. Let $\nabla g_n=g_n-g_{n-1}$. Inserting $v$ and using $p_n=1+O(\eta)$ we get
+\begin{multline*}
+-\ang{J_xu,u}-2\norm u_2^2\ge\sum_ng_n^2\bigl[U_n+2\tau U_n^2-\tau^2(U_n-U_{n-1})^2\bigr]\\
+-C\eta^3\mu^2\sum_ng_n^2-C\eta\mu\sum_n(g_n+g_{n-1})|\nabla g_n|-C\sum_n|\nabla g_n|^2 .
+\end{multline*}
+Since $U_n-U_{n-1}=2\eta\vartheta\sin\mu\sin2\mu n$, the bracket is $\eta^2\vartheta^2\tau(1-2\tau\sin^2\!\mu)$ plus $U_n$ plus terms of size $O(\eta^2\mu^2)$ with the frequencies $4\mu$. The constant is at least $\delta:=\eta^2\vartheta^2/(8\mu^2)\ge c\,\eta^2\mu^2$. The partial sums of the oscillating terms, $U_n$ included, are at most $C\eta\mu$. So by summation by parts these terms contribute at least $-C\eta\mu\sum_n(g_n+g_{n-1})|\nabla g_n|$. For the tent function $\sum g_n^2\ge c\,\ell$, $\sum_n(g_n+g_{n-1})|\nabla g_n|\le C$ and $\sum_n|\nabla g_n|^2\le C/\ell$. Hence
+\[
+-\ang{J_xu,u}-2\norm u_2^2\ge\Bigl(\delta-C\eta^2\mu^2\bigl(C_1^{-1}+C_1^{-2}+\eta\bigr)\Bigr)\sum_ng_n^2\ge\frac\delta3\,\norm u_2^2,
+\]
+if $C_1$ is large and $\eta$ is small. There are at least $c\,\Lambda\eta\mu$ such sequences $u$ whose supports are disjoint and not adjacent. By the min--max principle $J_x$ has at least $c\,\Lambda\eta\mu$ eigenvalues below $-2-\delta/3$. Since $A(-2)>0$, we have $F_A(-2-r)\ge c\,r^{3/2}$ for $0\le r\le1$, and Lemma~\ref{lem:sumrule} gives
+\begin{equation}\label{eq:oneedgelow}
+H_A(x)\ge c\,\Lambda\eta\mu\,(\eta^2\mu^2)^{3/2}=c\,\Lambda\eta^4\mu^4 .
+\end{equation}
+
+\emph{Step 2.} The polynomial $b$ is divisible by $(z-1)^{2k}$. So
+\[
+N_b(x):=\norm{b(S)x}_2^2+\norm x_{2k+2}^{2k+2}\le C\bigl(\Lambda\eta^2\mu^{4k}+\Lambda\eta^{2k+2}+\eta^2\bigr).
+\]
+Let $\eta=\mu^2$ and let $\Lambda$ be the smallest integer with $\Lambda\ge\mu^{-11}$. Then $H_A(x)\ge c\,\mu$, and $N_b(x)\le C(\mu^{4k-7}+\mu^4)\le C\mu^4$ because $k\ge3$. So $N_b(x)\to0$ and $H_A(x)/N_b(x)\to\infty$ as $\mu\to0$. The matrix $J$ is constructed from such sequences $x$ as in Step~2 of the proof of Theorem~\ref{thm:counter}.
+\end{proof}
+
+For $k=2$ the two quantities $\Lambda\eta^4\mu^4$ and $\Lambda(\eta^2\mu^8+\eta^6)$ are of the same order for $\eta\approx\mu^2$, and there is no contradiction. We do not know the condition for $A=(2-y)^4$.
+
+\subsection{A second proof of Theorem~\ref{thm:two}}\label{ss:second}
+\begin{remark}\label{rem:second}
+Theorem~\ref{thm:two} can also be proved by induction on $m$, without limit energies. We only describe the idea. Let $H_m$ and $N_m$ be the quantities in Theorem~\ref{thm:two}(a) or (b), and let $H_0(x)$ be the number that belongs to the weight $1$. By Remark~\ref{rem:onemeasure} the numbers $H_m(x)$ for fixed $x$ are the moments of one positive measure. Since $(1-\cos N(\theta-\theta_0))^{m-1}$ and $(4-y^2)^{2(m-1)}$ are the powers with the exponent $\frac{m-1}m$ of the weights for $m$, H\"older's inequality gives
+\[
+H_{m-1}\le H_m^{(m-1)/m}H_0^{1/m},\qquad H_0(x)\le C\norm x_2^2 .
+\]
+If $H_{m-1}\ge c\,N_{m-1}$ is known, one obtains with interpolation inequalities that $N_m(x)\le C(1+\Theta)\,H_m(x)$ for all small $x$ with support in an interval of $L$ sites, where $\Theta$ is a small power of $L\norm x_2^2$ in the case (a) and of $L^3\norm x_2^2$ in the case (b). These quantities are invariant under the scaling of the problem. Finally one cuts a long sequence into pieces for which they are of the order of a large constant, at places where the cut costs little. The induction starts with $m=1$, which is a special case of \cite[Proposition~4.1]{II} and of \cite[Theorem~1(b)]{I}. This argument gives constants that can in principle be computed. The proof above has the advantage that it needs no starting point, and that it separates the scaling limit from the rigidity.
+\end{remark}
+
+%%ACK
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{BSZ}
+J.~Breuer, B.~Simon and O.~Zeitouni, \emph{Large deviations and the Lukic conjecture}, Duke Math. J. \textbf{167} (2018), no.~15, 2857--2902; arXiv:1703.00653.
+
+\bibitem{De}
+S.~A.~Denisov, \emph{On Rakhmanov's theorem for Jacobi matrices}, Proc. Amer. Math. Soc. \textbf{132} (2004), no.~3, 847--852.
+
+\bibitem{DK}
+S.~A.~Denisov and S.~Kupin, \emph{Asymptotics of the orthogonal polynomials for the Szeg\H{o} class with a polynomial weight}, J. Approx. Theory \textbf{139} (2006), no.~1--2, 8--28; arXiv:math/0404506 (numbering as on arXiv).
+
+\bibitem{Du}
+Z.~Du, \emph{Sum rules and Simon spectral gem problem on higher order Szeg\H{o} theorems}, unrefereed preprint, 2023, arXiv:2312.01323.
+
+\bibitem{GZ}
+L.~Golinskii and A.~Zlato\v{s}, \emph{Coefficients of orthogonal polynomials on the unit circle and higher-order Szeg\H{o} theorems}, Constr. Approx. \textbf{26} (2007), no.~3, 361--382; arXiv:math/0509192.
+
+\bibitem{I}
+Curated by Paata Ivanisvili, \emph{A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture}, companion paper, 2026 (\path{paper/jacobi-higher-order-szego/main.pdf} in the same repository).
+
+\bibitem{II}
+Curated by Paata Ivanisvili, \emph{A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture, II: zeros of higher multiplicity}, companion paper, 2026 (\path{paper/jacobi-higher-order-szego-2/main.pdf} in the same repository).
+
+\bibitem{KS}
+R.~Killip and B.~Simon, \emph{Sum rules for Jacobi matrices and their applications to spectral theory}, Ann. of Math. (2) \textbf{158} (2003), no.~1, 253--321.
+
+\bibitem{KT}
+H.~Koch and D.~Tataru, \emph{Conserved energies for the cubic nonlinear Schr\"odinger equation in one dimension}, Duke Math. J. \textbf{167} (2018), no.~17, 3207--3313; arXiv:1607.02534.
+
+\bibitem{Ku04}
+S.~Kupin, \emph{On a spectral property of Jacobi matrices}, Proc. Amer. Math. Soc. \textbf{132} (2004), no.~5, 1377--1383.
+
+\bibitem{Ku05}
+S.~Kupin, \emph{Spectral properties of Jacobi matrices and sum rules of special form}, J. Funct. Anal. \textbf{227} (2005), no.~1, 1--29.
+
+\bibitem{LNS}
+A.~Laptev, S.~Naboko and O.~Safronov, \emph{On new relations between spectral properties of Jacobi matrices and their coefficients}, Comm. Math. Phys. \textbf{241} (2003), no.~1, 91--110.
+
+\bibitem{La}
+T.~Laurens, \emph{Multisolitons are the unique constrained minimizers of the KdV conserved quantities}, Calc. Var. Partial Differential Equations \textbf{62} (2023), no.~7, 192; arXiv:2206.09050.
+
+\bibitem{Lu13}
+M.~Lukic, \emph{On a conjecture for higher-order Szeg\H{o} theorems}, Constr. Approx. \textbf{38} (2013), no.~1, 161--169; arXiv:1210.6953.
+
+\bibitem{Lu16}
+M.~Lukic, \emph{On higher-order Szeg\H{o} theorems with a single critical point of arbitrary order}, Constr. Approx. \textbf{44} (2016), no.~2, 283--296; arXiv:1310.6712.
+
+\bibitem{MNV}
+S.~Molchanov, M.~Novitskii and B.~Vainberg, \emph{First KdV integrals and absolutely continuous spectrum for $1$-D Schr\"odinger operator}, Comm. Math. Phys. \textbf{216} (2001), no.~1, 195--213.
+
+\bibitem{NPVY}
+F.~Nazarov, F.~Peherstorfer, A.~Volberg and P.~Yuditskii, \emph{On generalized sum rules for Jacobi matrices}, Int. Math. Res. Not. \textbf{2005}, no.~3, 155--186; arXiv:math/0311469 (numbering as in version~3 on arXiv).
+
+\bibitem{Pi}
+D.~Piao, \emph{Necessary conditions for single-critical-point higher-order Szeg\H{o} sum rules in OPUC}, unrefereed preprint, 2026, arXiv:2605.06722 (numbering as in version~1).
+
+\bibitem{Si1}
+B.~Simon, \emph{Orthogonal Polynomials on the Unit Circle, Part~1: Classical Theory}, Amer. Math. Soc. Colloq. Publ. \textbf{54}, Part~1, Amer. Math. Soc., Providence, RI, 2005.
+
+\bibitem{Si2}
+B.~Simon, \emph{Orthogonal Polynomials on the Unit Circle, Part~2: Spectral Theory}, Amer. Math. Soc. Colloq. Publ. \textbf{54}, Part~2, Amer. Math. Soc., Providence, RI, 2005.
+
+\bibitem{SZ}
+B.~Simon and A.~Zlato\v{s}, \emph{Higher-order Szeg\H{o} theorems with two singular points}, J. Approx. Theory \textbf{134} (2005), no.~1, 114--129; arXiv:math-ph/0409065.
+
+\bibitem{Yan18}
+J.~Yan, \emph{An algebra model for the higher-order sum rules}, Constr. Approx. \textbf{48} (2018), no.~3, 453--471; arXiv:1706.07925 (numbering as on arXiv).
+
+\bibitem{Yan26}
+J.~Yan, \emph{A mixed-resonance counterexample to the Lukic conjecture}, unrefereed preprint, 2026, arXiv:2607.26419.
+
+\end{thebibliography}
+
+\end{document}

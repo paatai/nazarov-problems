@@ -1,0 +1,48 @@
+circle N=1 m=2  (w-1 = 5)
+   r=2  H/eps^5:      1.4588848       1.5012627       1.5120946   local exponents: 4.95869 4.98963
+   r=4  H/eps^5:      1.5840917       1.6350666       1.6481545   local exponents: 4.95431 4.9885
+circle N=1 m=3  (w-1 = 7)
+   r=2  H/eps^7:      4.0348651       4.2795989       4.3435054   local exponents: 6.91504 6.97862
+   r=4  H/eps^7:      5.9745139       6.3979346        6.509367   local exponents: 6.90122 6.97509
+   r=6  H/eps^7:      2.9872585       3.1975993       3.2533922   local exponents: 6.90183 6.97504
+circle N=2 m=2  (w-1 = 5)
+   r=2  H/eps^5:      15.702885       18.312015       19.048408   local exponents: 4.77824 4.94312
+   r=4  H/eps^5:      12.152283       14.510205       15.199941   local exponents: 4.74416 4.933
+circle N=2 m=3  (w-1 = 7)
+   r=2  H/eps^7:      100.29876       137.52914       149.31224   local exponents: 6.54457 6.8814
+   r=4  H/eps^7:      99.624556         144.642       159.65852   local exponents: 6.46209 6.8575
+   r=6  H/eps^7:      36.236711       52.771936       58.669732   local exponents: 6.45768 6.84715
+circle N=3 m=2  (w-1 = 5)
+   r=2  H/eps^5:      21.688828       29.545791       32.063662   local exponents: 4.554 4.88201
+   r=4  H/eps^5:      16.153483       25.256547       28.648318   local exponents: 4.35519 4.81821
+circle N=3 m=3  (w-1 = 7)
+   r=2  H/eps^7:      116.70486       218.28665       259.10495   local exponents: 6.09664 6.75269
+   r=4  H/eps^7:       104.4837       236.46875       299.38288   local exponents: 5.82163 6.65966
+   r=6  H/eps^7:      35.174181       95.283831       128.57009   local exponents: 5.56229 6.56775
+circle N=1 m=4  (w-1 = 9)
+   r=2  H/eps^9:      15.144395       16.724545       17.148682   local exponents: 8.85682 8.96387
+   r=4  H/eps^9:      27.651497        31.04448       31.966626   local exponents: 8.83302 8.95777
+   r=6  H/eps^9:      19.710057       22.446294       23.201799   local exponents: 8.81245 8.95224
+   r=8  H/eps^9:      5.5721544       6.2605405       6.4514304   local exponents: 8.83195 8.95667
+circle Omega=['0.0', '1.571'] m=3 (NOT a regular polygon)  (w-1 = 7)
+   r=2  H/eps^7:      15.677368       13.619299       15.080721   local exponents: 7.20303 6.85295
+   r=4  H/eps^7:      29.668503        19.12691       17.673136   local exponents: 7.63333 7.11405
+   r=6  H/eps^7:       75.18566       232.87828       910.43124   local exponents: 5.36895 5.03303
+circle Omega=['0.0', '1.571'] m=2 (NOT a regular polygon)  (w-1 = 5)
+   r=2  H/eps^5:      3.8715478       4.0242823          4.3357   local exponents: 4.94418 4.89247
+   r=4  H/eps^5:      4.7204213       3.7598525       3.6494197   local exponents: 5.32824 5.04301
+line A=(4-y^2)^2, m=1, frequencies 0 and pi  (w-1 = 7)
+   r=2  H/eps^7:       70.62362       79.654488       82.133869   local exponents: 6.8264 6.95578
+   r=3  H/eps^7:     -48.157977      -56.379586      -58.730274   local exponents: 6.7726 6.94107
+line A=(4-y^2)^4, m=2, frequencies 0 and pi  (w-1 = 11)
+   r=2  H/eps^11:      40087.036       60439.981       67266.088   local exponents: 10.4076 10.8456
+   r=3  H/eps^11:     -31362.275      -52385.565      -60023.571   local exponents: 10.2599 10.8036
+   r=4  H/eps^11:      11217.801       20218.467       23773.934   local exponents: 10.1501 10.7663
+   r=5  H/eps^11:     -2176.4752      -4044.3464      -4822.1675   local exponents: 10.1061 10.7462
+line A=(4-y^2)^6, m=3, frequencies 0 and pi  (w-1 = 15)
+   r=2  H/eps^15:     50020954.0    1.1769203e+8    1.4786522e+8   local exponents: 13.7656 14.6707
+   r=3  H/eps^15:    -44343868.0   -1.2568969e+8   -1.6699932e+8   local exponents: 13.4969 14.59
+   r=4  H/eps^15:     18453487.0      62948955.0      89366511.0   local exponents: 13.2297 14.4944
+   r=5  H/eps^15:     -4284513.8     -16017337.0     -23688130.0   local exponents: 13.0976 14.4355
+   r=6  H/eps^15:      636086.89       2448701.4       3703957.7   local exponents: 13.0553 14.4029
+   r=7  H/eps^15:     -57074.111      -233515.53      -360221.02   local exponents: 12.9674 14.3746

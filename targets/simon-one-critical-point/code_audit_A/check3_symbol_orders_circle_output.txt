@@ -1,0 +1,29 @@
+CIRCLE N=1 m=2
+  r=2 required order 4, 1 resonant tuples, smallest measured order 4.0 -> OK 
+  r=4 required order 2, 1 resonant tuples, smallest measured order 2.0 -> OK 
+CIRCLE N=1 m=3
+  r=2 required order 6, 1 resonant tuples, smallest measured order 6.0 -> OK 
+  r=4 required order 4, 1 resonant tuples, smallest measured order 4.0 -> OK 
+  r=6 required order 2, 1 resonant tuples, smallest measured order 2.0 -> OK 
+CIRCLE N=2 m=2
+  r=2 required order 4, 2 resonant tuples, smallest measured order 4.0 -> OK 
+  r=4 required order 2, 4 resonant tuples, smallest measured order 2.0 -> OK 
+CIRCLE N=2 m=3
+  r=2 required order 6, 2 resonant tuples, smallest measured order 6.0 -> OK 
+  r=4 required order 4, 4 resonant tuples, smallest measured order 4.0 -> OK 
+  r=6 required order 2, 6 resonant tuples, smallest measured order 2.0 -> OK 
+CIRCLE N=3 m=2
+  r=2 required order 4, 3 resonant tuples, smallest measured order 4.0 -> OK 
+  r=4 required order 2, 9 resonant tuples, smallest measured order 2.0 -> OK 
+CIRCLE N=3 m=3
+  r=2 required order 6, 3 resonant tuples, smallest measured order 6.0 -> OK 
+  r=4 required order 4, 9 resonant tuples, smallest measured order 4.0 -> OK 
+  r=6 required order 2, 22 resonant tuples, smallest measured order 2.0 -> OK 
+CIRCLE Omega={0,pi/2} (not a polygon) m=3
+  r=2 required order 6, 2 resonant tuples, smallest measured order 6.0 -> OK 
+  r=4 required order 4, 3 resonant tuples, smallest measured order 4.0 -> OK 
+  r=6 required order 2, 4 resonant tuples, smallest measured order 8.4122e-8 -> FAILS at [((0, 0, 1), (0, 0, 1)), ((0, 1, 1), (0, 1, 1))]
+CIRCLE Omega={0,2pi/3} (not a polygon) m=3
+  r=2 required order 6, 2 resonant tuples, smallest measured order 6.0 -> OK 
+  r=4 required order 4, 3 resonant tuples, smallest measured order 4.0 -> OK 
+  r=6 required order 2, 5 resonant tuples, smallest measured order -6.1848e-8 -> FAILS at [((0, 0, 0), (1, 1, 1)), ((0, 0, 1), (0, 0, 1)), ((0, 1, 1), (0, 1, 1))]

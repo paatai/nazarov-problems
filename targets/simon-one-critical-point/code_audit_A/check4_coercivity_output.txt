@@ -1,0 +1,162 @@
+Curated by Paata Ivanisvili
+line m=1 N=1 length=80 delta=0.3 ; linear value of H/N: 0.5
+  gradient test, worst relative error 2.8e-20
+  seed 0 type 0: start 0.9327  end 0.197288  |x|_oo=0.300
+  seed 1 type 1: start 0.4992  end 0.114843  |x|_oo=0.199
+  seed 2 type 2: start 0.5074  end 0.232898  |x|_oo=0.300
+  seed 3 type 3: start 0.5301  end 0.116583  |x|_oo=0.114
+  seed 4 type 4: start 0.5038  end 0.119834  |x|_oo=0.084
+  seed 5 type 5: start 1.7244  end 0.232096  |x|_oo=0.300
+  seed 6 type 0: start 0.6900  end 0.154283  |x|_oo=0.300
+  seed 7 type 1: start 0.5020  end 0.195855  |x|_oo=0.300
+  seed 8 type 2: start 0.4905  end 0.196456  |x|_oo=0.300
+  seed 9 type 3: start 1.2064  end 0.139863  |x|_oo=0.295
+  seed 10 type 4: start 0.5226  end 0.106288  |x|_oo=0.140
+  seed 11 type 5: start 0.6255  end 0.185225  |x|_oo=0.300
+  smallest values over 18 seeds: 0.106288(seed 10) 0.108891(seed 13) 0.108912(seed 17) 0.109712(seed 12) 0.114706(seed 16) 0.114843(seed 1)
+  profile of the best x (every 3-th site): -0.002 0.000 -0.014 0.000 -0.025 0.000 -0.020 0.000 0.067 -0.001 0.123 0.000 -0.004 0.000 -0.033 0.000 -0.010 0.001 0.104 0.000 0.082 -0.001 -0.012 -0.000 -0.018 -0.000 -0.003
+line m=2 N=1 length=80 delta=0.3 ; linear value of H/N: 0.5
+  gradient test, worst relative error 9.4e-21
+  seed 0 type 0: start 0.5280  end 0.101032  |x|_oo=0.300
+  seed 1 type 1: start 0.4965  end 0.044445  |x|_oo=0.298
+  seed 2 type 2: start 0.5149  end 0.133596  |x|_oo=0.300
+  seed 3 type 3: start 0.4737  end 0.038560  |x|_oo=0.299
+  seed 4 type 4: start 0.5279  end 0.018933  |x|_oo=0.192
+  seed 5 type 5: start 0.7233  end 0.261316  |x|_oo=0.300
+  seed 6 type 0: start 0.4570  end 0.125474  |x|_oo=0.300
+  seed 7 type 1: start 0.5060  end 0.101061  |x|_oo=0.300
+  seed 8 type 2: start 0.4987  end 0.115947  |x|_oo=0.300
+  seed 9 type 3: start 0.6878  end 0.224328  |x|_oo=0.300
+  seed 10 type 4: start 0.5159  end 0.019946  |x|_oo=0.246
+  seed 11 type 5: start 0.4401  end 0.013223  |x|_oo=0.106
+  smallest values over 24 seeds: 0.013223(seed 11) 0.015631(seed 12) 0.016175(seed 17) 0.018933(seed 4) 0.019946(seed 10) 0.021750(seed 16)
+  profile of the best x (every 3-th site): 0.001 -0.005 0.021 -0.036 0.054 -0.039 0.020 0.004 -0.015 0.021 -0.026 0.005 0.012 -0.084 0.080 -0.060 -0.007 0.013 -0.029 0.025 -0.019 0.023 -0.009 0.013 -0.003 0.003 -0.000
+line m=2 N=1 length=160 delta=0.3 ; linear value of H/N: 0.5
+  gradient test, worst relative error 8.4e-21
+  seed 0 type 0: start 0.9563  end 0.251017  |x|_oo=0.300
+  seed 1 type 1: start 0.5130  end 0.062994  |x|_oo=0.300
+  seed 2 type 2: start 0.4996  end 0.095597  |x|_oo=0.300
+  seed 3 type 3: start 0.4999  end 0.129851  |x|_oo=0.300
+  seed 4 type 4: start 0.6857  end 0.257498  |x|_oo=0.300
+  seed 5 type 5: start 0.5834  end 0.031916  |x|_oo=0.298
+  seed 6 type 0: start 0.6292  end 0.158086  |x|_oo=0.300
+  seed 7 type 1: start 0.4997  end 0.017398  |x|_oo=0.236
+  seed 8 type 2: start 0.4997  end 0.095571  |x|_oo=0.300
+  seed 9 type 3: start 0.5582  end 0.096666  |x|_oo=0.300
+  seed 10 type 4: start 0.5097  end 0.166614  |x|_oo=0.300
+  seed 11 type 5: start 0.4096  end 0.014169  |x|_oo=0.143
+  smallest values over 12 seeds: 0.014169(seed 11) 0.017398(seed 7) 0.031916(seed 5) 0.062994(seed 1) 0.095571(seed 8) 0.095597(seed 2)
+  profile of the best x (every 6-th site): -0.000 -0.001 0.002 0.002 -0.006 -0.009 -0.002 0.013 0.027 0.029 0.023 0.026 -0.023 -0.028 0.094 -0.004 -0.058 0.011 0.083 -0.028 -0.028 0.035 0.057 -0.000 0.006 0.012 0.003
+line m=3 N=1 length=100 delta=0.3 ; linear value of H/N: 0.5
+  gradient test, worst relative error 8.3e-21
+  seed 0 type 0: start 0.4836  end 0.039026  |x|_oo=0.299
+  seed 1 type 1: start 0.4878  end 0.015784  |x|_oo=0.300
+  seed 2 type 2: start 0.5898  end 0.131231  |x|_oo=0.300
+  seed 3 type 3: start 0.5638  end 0.309912  |x|_oo=0.300
+  seed 4 type 4: start 0.5260  end 0.232086  |x|_oo=0.300
+  seed 5 type 5: start 1.0250  end 0.179335  |x|_oo=0.300
+  seed 6 type 0: start 0.5224  end 0.069353  |x|_oo=0.300
+  seed 7 type 1: start 0.4893  end 0.047493  |x|_oo=0.300
+  seed 8 type 2: start 0.4730  end 0.002883  |x|_oo=0.272
+  seed 9 type 3: start 0.4839  end 0.083932  |x|_oo=0.300
+  seed 10 type 4: start 0.5104  end 0.075925  |x|_oo=0.300
+  seed 11 type 5: start 0.4519  end 0.085053  |x|_oo=0.300
+  smallest values over 18 seeds: 0.002269(seed 12) 0.002883(seed 8) 0.014533(seed 15) 0.015784(seed 1) 0.016242(seed 13) 0.022983(seed 16)
+  profile of the best x (every 4-th site): 0.001 0.017 0.071 0.082 -0.004 -0.025 0.139 0.147 -0.059 -0.075 0.127 0.147 -0.084 -0.074 0.146 0.144 -0.047 -0.008 0.123 0.061 0.010 0.071 0.106 0.047 0.009
+circle m=2 N=1 length=60 delta=0.4 ; linear value of H/N: 0.25
+  gradient test, worst relative error 5.3e-21
+  seed 0 type 0: start 0.3900  end 0.250000  |x|_oo=0.000
+  seed 1 type 1: start 0.2519  end 0.250000  |x|_oo=0.000
+  seed 2 type 2: start 0.3267  end 0.250000  |x|_oo=0.000
+  seed 3 type 3: start 0.2751  end 0.250000  |x|_oo=0.000
+  seed 4 type 4: start 0.2561  end 0.250000  |x|_oo=0.000
+  seed 5 type 5: start 0.2626  end 0.250000  |x|_oo=0.000
+  seed 6 type 0: start 0.2719  end 0.250000  |x|_oo=0.000
+  seed 7 type 1: start 0.2501  end 0.250000  |x|_oo=0.000
+  seed 8 type 2: start 0.2504  end 0.250000  |x|_oo=0.000
+  seed 9 type 3: start 0.2568  end 0.250000  |x|_oo=0.000
+  seed 10 type 4: start 0.2501  end 0.250000  |x|_oo=0.000
+  seed 11 type 5: start 0.2884  end 0.250000  |x|_oo=0.000
+  smallest values over 18 seeds: 0.250000(seed 8) 0.250000(seed 0) 0.250000(seed 6) 0.250000(seed 15) 0.250000(seed 12) 0.250000(seed 1)
+  profile of the best x (every 2-th site): 0.000+0.000i -0.000-0.000i 0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i -0.000-0.000i 0.000+0.000i 0.000+0.000i 0.000+0.000i -0.000+0.000i 0.000-0.000i
+circle m=3 N=1 length=60 delta=0.4 ; linear value of H/N: 0.125
+  gradient test, worst relative error 2.3e-20
+  seed 0 type 0: start 0.1850  end 0.121025  |x|_oo=0.400
+  seed 1 type 1: start 0.1262  end 0.121172  |x|_oo=0.371
+  seed 2 type 2: start 0.1438  end 0.121406  |x|_oo=0.379
+  seed 3 type 3: start 0.1350  end 0.121286  |x|_oo=0.399
+  seed 4 type 4: start 0.1268  end 0.121391  |x|_oo=0.388
+  seed 5 type 5: start 0.1322  end 0.121329  |x|_oo=0.381
+  seed 6 type 0: start 0.1302  end 0.121051  |x|_oo=0.368
+  seed 7 type 1: start 0.1251  end 0.121295  |x|_oo=0.310
+  seed 8 type 2: start 0.1252  end 0.121143  |x|_oo=0.393
+  seed 9 type 3: start 0.1277  end 0.121172  |x|_oo=0.355
+  seed 10 type 4: start 0.1250  end 0.121494  |x|_oo=0.400
+  seed 11 type 5: start 0.1490  end 0.121268  |x|_oo=0.352
+  smallest values over 24 seeds: 0.121025(seed 0) 0.121051(seed 6) 0.121096(seed 23) 0.121098(seed 14) 0.121120(seed 17) 0.121121(seed 19)
+  profile of the best x (every 2-th site): 0.223-0.059i 0.383-0.117i 0.385-0.110i 0.377-0.135i 0.387-0.102i 0.392-0.080i 0.398-0.036i 0.396-0.053i 0.400-0.014i 0.400-0.015i 0.399-0.024i 0.400+0.002i 0.393+0.075i 0.358+0.177i 0.238+0.321i 0.083+0.391i -0.030+0.399i -0.075+0.393i -0.093+0.389i -0.092+0.389i -0.055+0.396i -0.015+0.400i 0.017+0.400i 0.056+0.396i 0.113+0.384i 0.242+0.318i 0.323+0.236i 0.363+0.167i 0.395+0.064i 0.399+0.025i
+circle m=4 N=1 length=60 delta=0.4 ; linear value of H/N: 0.0625
+  gradient test, worst relative error 1.8e-20
+  seed 0 type 0: start 0.0686  end 0.058425  |x|_oo=0.400
+  seed 1 type 1: start 0.0631  end 0.058610  |x|_oo=0.400
+  seed 2 type 2: start 0.0666  end 0.058798  |x|_oo=0.333
+  seed 3 type 3: start 0.0667  end 0.059053  |x|_oo=0.398
+  seed 4 type 4: start 0.0632  end 0.058767  |x|_oo=0.395
+  seed 5 type 5: start 0.0661  end 0.058300  |x|_oo=0.310
+  seed 6 type 0: start 0.0646  end 0.058600  |x|_oo=0.400
+  seed 7 type 1: start 0.0626  end 0.058857  |x|_oo=0.379
+  seed 8 type 2: start 0.0626  end 0.058753  |x|_oo=0.389
+  seed 9 type 3: start 0.0638  end 0.058460  |x|_oo=0.371
+  seed 10 type 4: start 0.0625  end 0.058870  |x|_oo=0.392
+  seed 11 type 5: start 0.0759  end 0.058876  |x|_oo=0.353
+  smallest values over 18 seeds: 0.058300(seed 5) 0.058425(seed 0) 0.058460(seed 9) 0.058600(seed 6) 0.058610(seed 1) 0.058670(seed 17)
+  profile of the best x (every 2-th site): -0.252-0.310i -0.252-0.310i -0.252-0.310i -0.252-0.310i -0.252-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.310i -0.253-0.309i -0.253-0.309i -0.253-0.309i -0.253-0.309i
+circle m=2 N=2 length=60 delta=0.4 ; linear value of H/N: 0.25
+  gradient test, worst relative error 1.1e-20
+  seed 0 type 0: start 0.4179  end 0.203159  |x|_oo=0.326
+  seed 1 type 1: start 0.2488  end 0.203092  |x|_oo=0.398
+  seed 2 type 2: start 0.3688  end 0.202601  |x|_oo=0.400
+  seed 3 type 3: start 0.3017  end 0.203011  |x|_oo=0.363
+  seed 4 type 4: start 0.2622  end 0.203150  |x|_oo=0.400
+  seed 5 type 5: start 0.2613  end 0.203103  |x|_oo=0.400
+  seed 6 type 0: start 0.2949  end 0.203194  |x|_oo=0.332
+  seed 7 type 1: start 0.2500  end 0.203215  |x|_oo=0.380
+  seed 8 type 2: start 0.2501  end 0.203096  |x|_oo=0.289
+  seed 9 type 3: start 0.2648  end 0.202514  |x|_oo=0.393
+  seed 10 type 4: start 0.2502  end 0.206147  |x|_oo=0.400
+  seed 11 type 5: start 0.2821  end 0.203184  |x|_oo=0.387
+  smallest values over 18 seeds: 0.202514(seed 9) 0.202521(seed 15) 0.202601(seed 2) 0.202681(seed 13) 0.202937(seed 14) 0.203011(seed 3)
+  profile of the best x (every 2-th site): 0.129+0.032i 0.264+0.066i -0.387-0.100i 0.389+0.092i -0.386-0.105i 0.389+0.095i -0.389-0.095i 0.389+0.094i -0.392-0.079i 0.392+0.081i -0.392-0.081i 0.392+0.081i -0.392-0.078i 0.392+0.080i -0.391-0.083i 0.392+0.080i -0.390-0.087i 0.392+0.080i -0.390-0.087i 0.391+0.085i -0.390-0.088i 0.390+0.088i -0.390-0.087i 0.390+0.087i -0.390-0.090i 0.390+0.087i -0.390-0.088i 0.390+0.090i -0.389-0.091i -0.034-0.010i
+circle m=3 N=2 length=60 delta=0.4 ; linear value of H/N: 0.125
+  gradient test, worst relative error 2.7e-21
+  seed 0 type 0: start 0.2533  end 0.094587  |x|_oo=0.400
+  seed 1 type 1: start 0.1242  end 0.092197  |x|_oo=0.399
+  seed 2 type 2: start 0.1924  end 0.091233  |x|_oo=0.394
+  seed 3 type 3: start 0.1450  end 0.093145  |x|_oo=0.365
+  seed 4 type 4: start 0.1304  end 0.092349  |x|_oo=0.400
+  seed 5 type 5: start 0.1315  end 0.093132  |x|_oo=0.400
+  seed 6 type 0: start 0.1335  end 0.092045  |x|_oo=0.288
+  seed 7 type 1: start 0.1250  end 0.092315  |x|_oo=0.381
+  seed 8 type 2: start 0.1250  end 0.091565  |x|_oo=0.294
+  seed 9 type 3: start 0.1303  end 0.091574  |x|_oo=0.391
+  seed 10 type 4: start 0.1251  end 0.094068  |x|_oo=0.399
+  seed 11 type 5: start 0.1438  end 0.094104  |x|_oo=0.398
+  smallest values over 18 seeds: 0.091233(seed 2) 0.091558(seed 13) 0.091565(seed 8) 0.091574(seed 9) 0.091781(seed 15) 0.092045(seed 6)
+  profile of the best x (every 2-th site): 0.025-0.136i 0.071-0.392i -0.071+0.394i 0.071-0.394i -0.070+0.394i 0.070-0.394i -0.069+0.394i 0.073-0.393i -0.072+0.393i 0.074-0.393i -0.075+0.393i 0.076-0.393i -0.077+0.392i 0.077-0.392i -0.077+0.392i 0.077-0.393i -0.076+0.393i 0.076-0.393i -0.076+0.392i 0.075-0.392i -0.073+0.375i -0.055+0.287i -0.050+0.280i -0.042+0.262i -0.037+0.238i -0.033+0.209i -0.031+0.179i -0.027+0.141i -0.019+0.091i -0.008+0.035i
+circle m=3 N=3 length=72 delta=0.4 ; linear value of H/N: 0.125
+  gradient test, worst relative error 8.1e-21
+  seed 0 type 0: start 0.2280  end 0.067323  |x|_oo=0.394
+  seed 1 type 1: start 0.1331  end 0.067049  |x|_oo=0.393
+  seed 2 type 2: start 0.1242  end 0.067135  |x|_oo=0.393
+  seed 3 type 3: start 0.1297  end 0.068215  |x|_oo=0.400
+  seed 4 type 4: start 0.1266  end 0.069523  |x|_oo=0.345
+  seed 5 type 5: start 0.1428  end 0.069964  |x|_oo=0.399
+  seed 6 type 0: start 0.1414  end 0.069685  |x|_oo=0.400
+  seed 7 type 1: start 0.1253  end 0.070737  |x|_oo=0.399
+  seed 8 type 2: start 0.1248  end 0.067099  |x|_oo=0.400
+  seed 9 type 3: start 0.1376  end 0.067381  |x|_oo=0.395
+  seed 10 type 4: start 0.1264  end 0.067423  |x|_oo=0.397
+  seed 11 type 5: start 0.1287  end 0.069928  |x|_oo=0.400
+  smallest values over 12 seeds: 0.067049(seed 1) 0.067099(seed 8) 0.067135(seed 2) 0.067323(seed 0) 0.067381(seed 9) 0.067423(seed 10)
+  profile of the best x (every 3-th site): -0.116-0.122i -0.274-0.290i 0.282+0.284i -0.281-0.285i 0.282+0.283i -0.277-0.289i 0.282+0.284i -0.280-0.286i 0.277+0.289i -0.273-0.292i 0.275+0.290i -0.277-0.289i 0.282+0.283i -0.275-0.291i 0.285+0.281i -0.289-0.277i 0.295+0.270i -0.298-0.267i 0.300+0.265i -0.303-0.261i 0.137+0.123i 0.076+0.068i 0.051+0.045i 0.023+0.020i
+finished
