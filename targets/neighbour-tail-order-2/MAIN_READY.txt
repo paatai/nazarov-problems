@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+
+Target neighbour-tail-order-2 (N066, long separatrices of one saddle), constructor A. PARTIAL RESULT.
+Third version, ready for the checks: Wednesday 30 December 2026, 02:29 PT. Sections 4 and 6 were read line by line by one reader, Section 7 by two readers of the constructor; no fatal error, small gaps repaired. No hostile audit and no blind reconstruction yet.
+
+Theorem 3 (new in this version, no hypothesis): the probability that some saddle in the unit disc has a descending separatrix that after T units of time still has to travel a distance >= 1 is at most C exp(-T^c), with absolute constants c, C.
+Theorem 1: exponential rate (probability <= Cv for a life > K log(1/v)) if the first variation of the initial piece is not extremely small and the initial piece does not come extremely close to a critical point.
+Theorem 2: first close approach at distance e^{-t} to a saddle that is not nearly degenerate: probability <= C exp(-t^c) (contained in Theorem 3, model case of the method).
+Corollaries: exponential rate without hypothesis for separatrices in a half-plane or with monotone argument; the exponential tail (L1) is equivalent to a small-ball estimate (SB) for the initial piece; (SB) implies exp(-cR^{8/5}) for the farthest neighbour.
+NOT claimed: (SB), (L1) with an exponential rate, the exponent 8/5 for D_z, the exponent 7/5 for N_z, any new bound for N_z or D_z.
+
+md5 constructor_A.md 257a6de7a7a50af42cd113b8e9d35d25
+md5 blind_statements_A.md 77c85824a8dea4d090aea3b3da6c81a5

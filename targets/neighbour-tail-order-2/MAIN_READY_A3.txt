@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+
+Target neighbour-tail-order-2 (N066), constructor A, third text: separatrices above a moderate level, exponential rate. PARTIAL RESULT.
+Ready for the external checks: Wednesday 30 December 2026, 06:02 PT. One reader of the constructor checked it line by line, then checked the repaired version; no fatal error, all remarks worked in. No hostile audit and no blind reconstruction yet.
+
+Theorem 6 (no hypothesis): for M >= C and M^C <= T <= e^M the probability that some saddle in the unit disc has a descending separatrix that is still above the level -M of U, and has diameter >= 1/2 left, after the time T (clock at (C_1 M^2)^{-5}) is at most C exp(-T/2). (Theorem 4 of the second text has exp(-T/M^C) here.)
+Corollary 9 (no hypothesis): there is an absolute c > 0 such that for T >= 1 the probability that some saddle in the unit disc has a descending separatrix that is, T units of time after it has left the disc of radius e^{-T/4} about the saddle, above the level -T^c and has diameter >= 1/2 left, is at most C exp(-T/3).
+  This is the exponential rate that the lemma (L1), long life of a separatrix of one saddle, asks for, for all separatrices that are not deeper than T^c.
+NOT claimed: (L1) for deeper separatrices, (SB), a better exponent for D_z, any new bound for N_z, optimal rates.
+constructor_A3.md uses the frozen texts constructor_A.md and constructor_A2.md.
+
+md5 constructor_A3.md 132b944529dad09bf9b1074ac65a61f7
+md5 blind_statements_A3.md 4662f3a13b7cbffa94509822dafa22da
+md5 constructor_A2.md 8959d8d6d06d62ece202031ef97cd8bc
+md5 constructor_A.md 257a6de7a7a50af42cd113b8e9d35d25

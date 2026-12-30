@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+
+Target neighbour-tail-order-2 (N066), constructor A, second text: the farthest neighbour D_z. PARTIAL RESULT.
+Ready for the external checks: Wednesday 30 December 2026, 04:15 PT. Three readers of the constructor checked it line by line (Sections 1-6, Sections 7-10, Section 11) and then checked the repairs; no fatal error, all remarks worked in. No hostile audit and no blind reconstruction yet.
+
+Theorem 4 (no hypothesis): for M >= C and M^C <= T <= e^M the probability that some saddle in the unit disc has a descending separatrix that is still above the level -M of U, and has diameter >= 1/2 left, after the time T is at most C exp(-T/M^C).
+  Special case M = log T: a separatrix that is at the time T still above the level -log T, and has diameter >= 1/2 left, has probability at most C exp(-T/(log T)^C). So at moderate depth the rate is almost exponential.
+Corollary 7 (no hypothesis): P{D_z >= R} <= C exp(-R^{1+c}) with an absolute constant c > 0. Known before: C exp(-cR(log R)^{3/2}).
+Theorem 5 (no hypothesis): P{D_z >= R} >= exp(-C R^{8/5}). Known before: exp(-C R^{14/5}).
+Corollary 8 (conditional): the small-ball hypothesis (SB) of constructor_A.md gives P{D_z >= R} = exp(-Theta(R^{8/5})).
+NOT claimed: (SB), the exponent 8/5 in the upper bound without (SB), a value of c, any new bound for N_z.
+constructor_A2.md uses constructor_A.md (first text, frozen). It replaces the remark in Section 9.4 there that exp(-C R^{14/5}) is the only known lower bound for D_z.
+
+md5 constructor_A2.md 8959d8d6d06d62ece202031ef97cd8bc
+md5 blind_statements_A2.md e4138edaa09e4f672ba151803f401b31
+md5 constructor_A.md 257a6de7a7a50af42cd113b8e9d35d25

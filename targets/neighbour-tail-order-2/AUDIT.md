@@ -1,0 +1,76 @@
+Curated by Paata Ivanisvili
+
+# N066, target neighbour-tail-order-2: long separatrices of one saddle and the farthest neighbour. Audit record
+
+State of 30 December 2026. Label of N066: unchanged, PARTIAL. Nothing in this target changes the bounds e^{-CN^{7/5}} <= P{N_z >= N} <= Ce^{-cN}.
+All checks were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+## 1. Statements
+Notation: U = log|f| - |z|^2/2, gamma a descending separatrix of a saddle s of U, r the time of the flow of -grad U; clock at eta: r = 0 at the first time with |gamma-s| = eta; tau(gamma) = time at which gamma reaches a zero; D_z = largest distance |b-a_z| of a zero b whose basin is a neighbour of B(a_z)
+(on the sheet: varrho_z). C, c, C_i, c_i > 0 are absolute constants; L = log(1/v).
+
+First text, `constructor_A_v2.md`:
+* **Theorem 1** (sheet: Theorem F). For every q >= 1 there is A, for all p, q >= 1 there are K, C: for 0 < v < 1/2 the probability that some saddle in D(0,1) has a descending separatrix, clock at v^8, with |grad U| >= v^p for 0 <= r <= AL, with first variation nu_{AL} >= v^q, and with tau > KL, is <= Cv. Corollaries 2, 3: two forms in which the condition on nu is explicit or can be dropped.
+* **Theorem 2**: the first close approach (distance e^{-t}) to another saddle that is not nearly degenerate has probability <= C exp(-t^{c_1}). It follows from Theorem 3.
+* **Theorem 3** (sheet: Theorem E(a)). For T >= 1 the probability that some saddle in D(0,1) has a descending separatrix, clock at exp(-T^{c_3}), with diam gamma([T,tau)) >= 1 is <= C exp(-T^{c_3}).
+* **Corollary 4**: (SB) is equivalent to (L1) (sheet: (S), (L)); neither is proved. **Corollary 5**: (SB) implies P{D_z >= R} <= C exp(-cR^{8/5}). **Corollary 6**: a version of Theorem 1 for macroscopic separatrices.
+
+Second text, `constructor_A2_v2.md`:
+* **Theorem 4**. For M >= C, M^{C_4} <= T <= e^M the probability that some saddle in D(0,1) has a descending separatrix, clock at K^{-5}, K = C_1M^2, with U(gamma(T)) >= -M and diam gamma([T,tau)) >= 1/2 is <= C exp(-T/M^{C_4}).
+* **Corollary 7, Theorem 5** (sheet: Theorem D). exp(-CR^{8/5}) <= P{D_z >= R} <= C exp(-R^{1+c}) for all z and R >= 1. **Corollary 8**: under (SB) P{D_z >= R} = exp(-Theta(R^{8/5})).
+
+Third text, `constructor_A3_v2.md`:
+* **Theorem 6**. As Theorem 4, for M^{C_6} <= T <= e^M, with the bound Ce^{-T/2}.
+* **Corollary 9** (sheet: Theorem E(b)). For T >= 1 the probability that some saddle in D(0,1) has a descending separatrix, clock at e^{-T/4}, with U(gamma(T)) >= -T^{c_6} and diam gamma([T,tau)) >= 1/2 is <= Ce^{-T/3}.
+
+## 2. Checks, claim by claim
+Audited texts (md5): `constructor_A.md` 257a6de7a7a50af42cd113b8e9d35d25, `constructor_A2.md` 8959d8d6d06d62ece202031ef97cd8bc, `constructor_A3.md` 132b944529dad09bf9b1074ac65a61f7. Level 1 = blind proof from the statements alone; level 2 = the reader also had a list of lemmas without proofs.
+
+| claim | hostile audit | blind reconstruction | level | given to the blind reader, not proved by him |
+|---|---|---|---|---|
+| Theorem 1, Corollaries 2, 3 | VALID | PROVED | 1 | - |
+| Theorem 2 | VALID | PROVED | 2 | - |
+| Theorem 3 | VALID WITH FIXES (measurability; wording "diameter") | PROVED | 2 | - |
+| Corollary 4 (equivalence), Corollary 5 | VALID | PROVED | 1 | - |
+| Corollary 6 | VALID | PROVED | 2 | - |
+| Theorem 5 (lower bound for D_z) | VALID, independent of the first text | PROVED | 1 | - |
+| Theorem 4 | VALID | PROVED given two inputs | 2 | the first text (read by him; the parts that change were derived again line by line); **Proposition 25** |
+| Corollary 7 (upper bound for D_z) | VALID | PROVED from Theorem 4 | 2 | as for Theorem 4 |
+| Corollary 8 (conditional) | VALID | PROVED | 2 | the first text (proof of Corollary 5 checked); Proposition 25 is not used |
+| Theorem 6 | VALID WITH FIXES (measurability) | PROVED given facts (2.1)-(2.7) | 2 | (2.1)-(2.5), (2.7): lemmas of Sections 7.0-7.5 of the first text and Section 3 of the second one; (2.6) = **Proposition 25** |
+| Corollary 9 | VALID | PROVED from Theorem 6 (with the exponent 3T/7) | 1 | Theorem 6 |
+
+**One open line: Proposition 25 of the second text.** <!--P25BEGIN-->It says: for a separatrix that stays above the level -M up to the time T and has a long slow passage there is a direction g of norm 1 that does not disturb the earlier slow passages and for which the second variation of the flux offset is at least exp(-K^C) in absolute value,
+no matter how far the curve travels. Theorem 4, Corollary 7, Theorem 6 and Corollary 9 rest on it; Theorems 1, 2, 3, 5 and Corollaries 2-6, 8 do not. State: proof checked line by line in the hostile audit of the second text (own derivation of the main identity) and once more by the integrator (Sections 4-9: Lemmas 26-30, the identities (8.2), (8.3),
+the sizes in 6.2, the cases (I), (II); Lemmas 8, 14, 16, 19, 22, 24 and Section 7.9 of the first text were taken as proved there); no gap was found. *No reader has proved it from the statement.* The blind reader of the second text tried and did not succeed. For curves in a disc of radius M the corresponding statement (Proposition 20 of the first text) has
+a blind proof at level 2.<!--P25END-->
+
+## 3. Who read what
+* First text: hostile audit `audit_hostile_A.md` (4:42-5:29 AM PT); blind reader `blind_reconstruction_A.md` (4:42-7:22 AM PT; level 2 file opened at 6:06 AM). The blind reader had been an auditor and the merger of the paper near-saddle-connections, so he knew that paper; he did not open the texts of this target.
+* Second text: hostile audit `audit_hostile_A2.md` (4:42-5:03 AM PT); blind reader `blind_reconstruction_A2.md` (4:42-6:26 AM PT). For level 2 he got the first text and the statement of Proposition 25.
+* Third text: hostile audit `audit_hostile_A3.md` (6:06-6:33 AM PT), by the auditor of the first text; blind reader `blind_reconstruction_A3.md` (6:06-8:16 AM PT; level 2 file, written by the auditor, opened at 8:09 AM).
+* No auditor and no blind reader took part in the construction. The integrator (this record) took no part in the construction or in the earlier checks.
+
+## 4. What this means for the question, and what is not proved
+Question 12.4 of Nazarov, Sodin and Volberg asks for the order of decay of P{N_z > N}. *Known now, as before:* e^{-CN^{7/5}} <= P{N_z >= N} <= Ce^{-cN}. New is only the model case with one saddle.
+* *Farthest neighbour.* Before: exp(-CR^{14/5}) <= P{D_z >= R} <= C exp(-cR(log R)^{3/2}). Now: exp(-CR^{8/5}) <= P{D_z >= R} <= C exp(-R^{1+c}). Expected: 8/5. The constant c is extremely small (c = 1/(C_4+3), where C_4 is larger than 10^9 with the constants of the text).
+* *Travel time of a separatrix.* Exponential bound for one saddle above the level -T^{c}; stretched exponential bound without a condition on the level.
+Not proved:
+1. (SB) and (L1), that is, the exponential bound for all separatrices of one saddle. Open are separatrices below the level -T^{c} at the time T, and separatrices that are slow close to their end. In the situation of the statement (U) of `targets/neighbour-tail-order-3` the level is -M with M at least of the order T^{1/2}, so the first class matters.
+2. The exponent 8/5 in the upper bound for D_z without a hypothesis. It would follow from Theorem 6 with the threshold T >= M^4/100 in place of T >= M^{C_6}.
+3. Any joint estimate for N saddles, in particular the estimate \eqref{missing} of the sheet; any superlinear exponent for N_z.
+Since the constants are extreme (c_3 about 10^{-10}, c_6 <= 3*10^{-10}), Theorem 3 and Corollary 9 are qualitative statements.
+
+## 5. Novelty and credit
+Searches of 29 and 30 December 2026 (web, arXiv; Section 11 of the first text, Section 13 of the second one) found nothing on the travel time along separatrices, on the farthest neighbour or on the tail of N_z. Verdict: new as far as we can tell. The auditors did not repeat the search.
+From the literature: the law e^{-2t} of the travel time, Liouville's theorem, the bounds for long and deep gradient curves, "length^2 <= time x drop", the balance of slope and depth of a crest with the exponent 8/5 (F. Nazarov, M. Sodin, A. Volberg, Geom. Funct. Anal. 17 (2007), Theorems 1.3-1.5, 4.3, Lemma 4.1, Sections 8, 9.2, 12.2);
+the Gaussian correlation inequality (T. Royen 2014); inequalities of Sidak, Anderson, Brascamp-Lieb and Bernstein-Walsh. From this project: the first variation of a separatrix (`paper/gef-basins`), the fork (`paper/allocation-tails`, Section 5).
+New in the method: the rotation of (f,g) for an independent copy g together with the area of the set of slow points; the lower bound for the second variation when the first one is degenerate; the restriction to a box of directions whose small probability cancels; the product of the factors of all slow passages.
+
+## 6. Corrections
+See FIXES.md: 22 corrections (3 were required: measurability in two texts, one wording). Both the audited and the corrected versions are kept.
+
+## 7. Files
+`constructor_A.md`, `constructor_A2.md`, `constructor_A3.md` (audited versions); `constructor_A_v2.md`, `constructor_A2_v2.md`, `constructor_A3_v2.md` (corrected versions, to be cited); `apply_fixes.py`, `FIXES.md`; `audit_hostile_A.md`, `audit_hostile_A2.md`, `audit_hostile_A3.md`;
+`blind_statements_A.md`, `blind_statements_A2.md`, `blind_statements_A3.md` (what the blind readers got at level 1); `blind_level2_A.md`, `blind_level2_A3.md` (lists of lemmas for level 2; the reader of the second text got the first text and Proposition 25 instead); `blind_reconstruction_A.md`, `blind_reconstruction_A2.md`, `blind_reconstruction_A3.md`;
+`code_audit_A`, `code_audit_A2`, `code_audit_A3`, `code_blind_A` (small programs of the readers; evidence only, no proof depends on them); `MAIN_READY.txt`, `MAIN_READY_A2.txt`, `MAIN_READY_A3.txt` (notes of the constructor). In the reports the texts are called T3 or [A], D2 or [A2], A3.

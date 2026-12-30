@@ -1,0 +1,56 @@
+Curated by Paata Ivanisvili
+
+A. small rounding, factor (z-z0)^m, d=5
+mu= 0.02 m=   30 psi= 0.4: eigenvalues in [+0.4354,+1.2911] panels 2522
+mu= 0.02 m=   30 psi= 1.2: eigenvalues in [+1.0978,+1.3171] panels 2542
+mu= 0.02 m=  300 psi= 0.4: eigenvalues in [+1.0020,+1.5613] panels 7388
+mu= 0.02 m=  300 psi= 1.2: eigenvalues in [+1.0054,+1.1084] panels 1183
+mu= 0.02 m= 3000 psi= 0.4: eigenvalues in [+0.9823,+1.0186] panels 2182
+mu= 0.02 m= 3000 psi= 1.2: eigenvalues in [+0.9900,+1.0234] panels 1526
+mu=  0.2 m=   30 psi= 0.4: eigenvalues in [+0.7843,+1.7204] panels 919
+mu=  0.2 m=   30 psi= 1.2: eigenvalues in [+0.9170,+1.2577] panels 416
+mu=  0.2 m=  300 psi= 0.4: eigenvalues in [+0.9471,+1.0627] panels 567
+mu=  0.2 m=  300 psi= 1.2: eigenvalues in [+0.9569,+1.0629] panels 494
+mu=  0.2 m= 3000 psi= 0.4: eigenvalues in [+0.9823,+1.0186] panels 2316
+mu=  0.2 m= 3000 psi= 1.2: eigenvalues in [+0.9843,+1.0177] panels 1583
+mu=  1.0 m=   30 psi= 0.4: eigenvalues in [+0.8563,+1.2527] panels 439
+mu=  1.0 m=   30 psi= 1.2: eigenvalues in [+0.8745,+1.2282] panels 419
+mu=  1.0 m=  300 psi= 0.4: eigenvalues in [+0.9469,+1.0625] panels 612
+mu=  1.0 m=  300 psi= 1.2: eigenvalues in [+0.9518,+1.0579] panels 524
+mu=  1.0 m= 3000 psi= 0.4: eigenvalues in [+0.9823,+1.0186] panels 2670
+mu=  1.0 m= 3000 psi= 1.2: eigenvalues in [+0.9838,+1.0172] panels 1887
+mu=  6.0 m=   30 psi= 0.4: eigenvalues in [+0.8538,+1.2469] panels 474
+mu=  6.0 m=   30 psi= 1.2: eigenvalues in [+0.8642,+1.2201] panels 447
+mu=  6.0 m=  300 psi= 0.4: eigenvalues in [+0.9466,+1.0622] panels 929
+mu=  6.0 m=  300 psi= 1.2: eigenvalues in [+0.9507,+1.0569] panels 748
+mu=  6.0 m= 3000 psi= 0.4: eigenvalues in [+0.9823,+1.0186] panels 5141
+mu=  6.0 m= 3000 psi= 1.2: eigenvalues in [+0.9837,+1.0171] panels 3856
+B. large rounding xc, m=0, constraint inside, d=5
+mu= 0.02 xc=    30 psi= 0.4: eigenvalues in [+0.7951,+1.4918] panels 155
+mu= 0.02 xc=    30 psi= 1.2: eigenvalues in [+0.7614,+1.5929] panels 213
+mu= 0.02 xc=   300 psi= 0.4: eigenvalues in [+0.9207,+1.0956] panels 242
+mu= 0.02 xc=   300 psi= 1.2: eigenvalues in [+0.8888,+1.1466] panels 166
+mu= 0.02 xc=  3000 psi= 0.4: eigenvalues in [+0.9734,+1.0282] panels 837
+mu= 0.02 xc=  3000 psi= 1.2: eigenvalues in [+0.9611,+1.0425] panels 505
+mu= 0.02 xc= 30000 psi= 0.4: eigenvalues in [+0.9914,+1.0087] panels 3877
+mu= 0.02 xc= 30000 psi= 1.2: eigenvalues in [+0.9873,+1.0131] panels 2007
+mu=  1.0 xc=    30 psi= 0.4: eigenvalues in [+0.7181,+1.8907] panels 110
+mu=  1.0 xc=    30 psi= 1.2: eigenvalues in [+0.6989,+1.8857] panels 105
+mu=  1.0 xc=   300 psi= 0.4: eigenvalues in [+0.8809,+1.1541] panels 184
+mu=  1.0 xc=   300 psi= 1.2: eigenvalues in [+0.8624,+1.1865] panels 151
+mu=  1.0 xc=  3000 psi= 0.4: eigenvalues in [+0.9592,+1.0443] panels 600
+mu=  1.0 xc=  3000 psi= 1.2: eigenvalues in [+0.9515,+1.0534] panels 451
+mu=  1.0 xc= 30000 psi= 0.4: eigenvalues in [+0.9867,+1.0136] panels 2904
+mu=  1.0 xc= 30000 psi= 1.2: eigenvalues in [+0.9842,+1.0163] panels 2042
+mu=  6.0 xc=    30 psi= 0.4: eigenvalues in [+0.5689,+1.9370] panels 125
+mu=  6.0 xc=    30 psi= 1.2: eigenvalues in [+0.5744,+1.9122] panels 120
+mu=  6.0 xc=   300 psi= 0.4: eigenvalues in [+0.7869,+1.3822] panels 166
+mu=  6.0 xc=   300 psi= 1.2: eigenvalues in [+0.7847,+1.3714] panels 151
+mu=  6.0 xc=  3000 psi= 0.4: eigenvalues in [+0.9201,+1.0925] panels 442
+mu=  6.0 xc=  3000 psi= 1.2: eigenvalues in [+0.9188,+1.0944] panels 379
+mu=  6.0 xc= 30000 psi= 0.4: eigenvalues in [+0.9735,+1.0278] panels 2261
+mu=  6.0 xc= 30000 psi= 1.2: eigenvalues in [+0.9730,+1.0283] panels 1873
+C. no factor at a small rounding (m=0): not covered by the lemma
+mu=  0.2: eigenvalues in [-0.0779,+1.5840] panels 729
+mu=  1.0: eigenvalues in [-0.4439,+1.6818] panels 236
+mu=  6.0: eigenvalues in [-0.0074,+1.5863] panels 125
