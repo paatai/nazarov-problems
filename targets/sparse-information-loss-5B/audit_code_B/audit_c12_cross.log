@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+(a) R_n >= 0.0004 (9/10)^n proved on [0,200], n<=25; smallest value seen at a centre: 0.000826
+(b) largest deviation of W, W_y, W_q (12 random points): 2.33e-08
+min of W(y,0) on a grid: 0.025409 at y = 0.4200

@@ -10,10 +10,10 @@ Text: `constructor_A.md`. Norms L^{mp}(w)×…×L^{mp}(w) → L^p(w), w ∈ A_{m
 
 1. **(M1), all p, n ≥ 2.** The best exponent of [w] is γ_1 = 1/(mp+min(1,p−1)), attained; the best power of the norm is 1+1/m (upper bound up to a logarithm). For p = 2: 1/(2m+1).
 2. **(M2), p ≥ 2, n ≥ 1.** The best exponent of [w] is 1/(mp+2), attained; the best power of the norm is 1+1/(m+1), attained. For p = 2: 1/(2m+2).
-3. **(M2), p < 2.** Bounds from both sides: max(1/(mp+p′), 1/(2mp+p−2)) ≤ γ ≤ max(1/(mp+p′), 1/(2mp−2)); they agree if mp ≥ 2+p′.
+3. **(M2), p < 2.** Bounds from both sides: max(1/(mp+p′), 1/(2mp+p−2)) ≤ γ ≤ max(1/(mp+p′), 1/(2mp−2)); they agree if mp ≥ 2+p′. *(On the line the lower bound is the true value: part A2 at the end of this file.)*
 4. **General kernels.** The lower bounds hold for every finite family of homogeneous kernels with common zeros (s_1u, …, s_mu), or with the symmetry K(−e,…,−e) = −K(e,…,e).
 
-*Does this answer the question completely?* No. Different weights (M3), the setting of Theorem 17.1 of the source, are open, and so is (M2) for p < 2 and mp < 2+p′. N028 stays **partial** until readers decide otherwise.
+*Does this answer the question completely?* No. Different weights (M3), the setting of Theorem 17.1 of the source, are open, and so is (M2) for p < 2 and mp < 2+p′. N028 stays **partial** until readers decide otherwise. *(They did: since the evening of 29 December 2026 the label is solved, by a panel of three readers, 3:0; votes in `targets/sparse-information-loss-5B/AUDIT.md`.)*
 
 ## Files
 
@@ -27,7 +27,7 @@ Text: `constructor_A.md`. Norms L^{mp}(w)×…×L^{mp}(w) → L^p(w), w ∈ A_{m
 | `code_integrator/zero_weights.cpp` | ba8af5f3137e451b9052c257b1bdc6b9 | numerical check of the weights in Section 7 of the paper with the true kernels; evidence only |
 | `code_integrator/majorant.py` | 88b84a363a297c02a74f19180375e59f | the same for the positive majorant in Section 7.3, for k up to 512; evidence only |
 
-Not used here: `constructor_A2.md`, `constructor_B.md` (remaining cases; work in progress, unchecked).
+Not used in this part: `constructor_A2.md` (see "Part A2" at the end of this file), `constructor_B.md` (see `targets/sparse-information-loss-5B/AUDIT.md`).
 
 ## Verdicts, claim by claim
 
@@ -109,3 +109,61 @@ Further searches (17:10 and 18:00 PT) for lower bounds of norms of multilinear R
 `problems/N028-*/problem.tex`: item (5) of the header, one paragraph in Section 2, new Theorem 11 with an outline of the proof, credits, two items in "What remains open", audit records, three references. No earlier result was removed. Theorem 10(c) (the earlier bounds) stays.
 
 Recorded 29 December 2026, 18:28 PT, by the integrator.
+
+---
+
+# Part A2: one weight, all components, p < 2 (29 December 2026, 21:32 PT)
+
+## Verdict: VERIFIED (hostile audit and blind reconstruction passed) — closes item 3 above on the line
+
+Text: `constructor_A2.md`. Paper: `paper/multilinear-llogl/main.tex` (8 pages, draft). Let n = 1, m ≥ 2, f ≥ 0, and let R^{(1)} be the first component of the m-linear Riesz transform.
+
+1. **m-linear L log L theorem.** ∫_I f log(e+f/⟨f⟩_I) ≤ C(m)(∫_I|R^{(1)}(f,…,f)|^{1/m}+∫_I f) for f supported in I.
+2. **Exact exponents for p < 2, n = 1.** The best exponent of [w] is max(1/(mp+p′), 1/(2mp+p−2)), the best power of N_2 is 1+max(1/(m−1+p′), 1/(2m)). Both upper bounds have no logarithm. With the first part all p > 1 are decided on the line.
+3. **n ≥ 2:** the same for sparse families whose cubes have gaps ("porous"); the extremal examples are of this kind. Families without gaps are open if mp < 2+p′.
+
+| File | md5 | Remark |
+|---|---|---|
+| `constructor_A2.md` | af538a486fa1a83abbbf6b4660fe3648 | audited text |
+| `audit_hostile_A2.md` (= `EX/n028_A2_audit_hostile.md`) | 441548aa4b42f0d594a6b3874b86f4b6 | final 19:38 PT |
+| `blind_statements_A2.md` | 697de82753f751ffa9f9eb0e620075ba | |
+| `blind_reconstruction_A2.md` (= `EX/n028_A2_blind_reconstruction.md`) | ddfa40f2710b4dd64f379d40c74f1f8a | level 1, final 20:39 PT |
+
+| Claim (`blind_statements_A2.md`) | paper | hostile audit | blind reconstruction | integrator |
+|---|---|---|---|---|
+| 1: L log L estimate, n = 1 | Theorem 1 | VALID (double interval on the right side) | PROVED, with the same interval on both sides | correct, in the stronger form |
+| 2: packing, n = 1 | Proposition 5.1 | VALID | PROVED | correct |
+| 3: packing, n ≥ 1, porous | Proposition 5.1 | VALID, thinness not needed | PROVED, thinness not needed | correct |
+| 4: upper bounds γ, β for p < 2 | Theorem 4(a), (b) | VALID | PROVED | correct |
+| 5: sharpness | Theorem 4(c) | VALID | PROVED, with own examples | correct (examples of the first part) |
+
+## Part A2: which proof was taken
+
+| Step | Taken from | Why |
+|---|---|---|
+| Theorem 1, Corollary 2, Theorem 3(a), Sections 2 and 3 | blind reconstruction, 1.3, 1.4, Theorem L, 3.1, 3.2 | One page instead of three area integrals. The same interval on both sides. It isolates the reason: f+\|R^{(1)}(f,…,f)\|^{1/m} ≥ c⟨f⟩_J on 99 percent of every interval J |
+| Theorem 3(b), Lemma 4.1 | blind reconstruction, Lemma 4.1, 4.2 | holds for every cube E ⊂ J of comparable size, not only for gaps of f; so the choice of generations in the constructor's proof of his Theorem 3 is not needed |
+| Proposition 5.1 | blind reconstruction, 3.3, 3.4, 4.2 | follows at once from Theorem 3; the constructor's Steps 2 and 3 for intervals at an end point are not needed |
+| Theorem 4(a), (b) | constructor, Section 4, on the basis of the final one-weight paper ((5.6), Proposition 5.3); the sum over the levels for the power of the norm as in the blind reconstruction, 5.8 | short |
+| Theorem 4(c) | first part, Theorem 2(c); the porosity is written out by the integrator | |
+| Remark 5.2 | hostile auditor, Section 6 of his report | proof shortened with Theorem 3(b) |
+
+**Consequence for the checks.** The hostile audit covers the constructor's proofs. The printed proofs of Theorems 1 and 3 are those of the blind reader. They have been read line by line by the integrator only. The statements are confirmed by two different proofs. A numerical control of Proposition 3.1 for m = 2 (random search, also with large masses far away) found no small values: `code_integrator/a2_proposition31.py`, evidence only.
+
+## Part A2: remarks of the hostile audit and where they are carried out
+
+| Remark | Where |
+|---|---|
+| C1: f = 0 | "not identically zero" in Theorem 1 |
+| C2: credits for m = 1 (Stein; Jodeit–Kenig–Shaw) | Section 1.3; sheet, credits. Corrected by the integrator after reading Stein's note: he says that the case n = 1 was known before |
+| C3: thinness is not needed for the packing | Proposition 5.1 |
+| C4: "on the line", p > 1 | abstract, Theorem 1, Theorem 4; sheet |
+| C5: what the first part had already | after Theorem 4 |
+
+## Part A2: known and new
+
+Known: the case m = 1 (Stein 1969, and for n = 1 before him; Jodeit–Kenig–Shaw 1983). Of a similar type, with another method: Müller, J. Reine Angew. Math. 412 (1990), for nonnegative Jacobians. New as far as we can tell: Theorems 1 and 3 and the exponents. The inequality (9.2), which the one-weight paper leaves open, is proved for n = 1.
+
+**Not claimed:** Theorem 1 or Theorem 3(a) for n ≥ 2; anything for different functions f_1, …, f_m; that the logarithms in the examples are necessary.
+
+Recorded 29 December 2026, 21:32 PT, by the integrator (who did not take part in the checks of part A2).

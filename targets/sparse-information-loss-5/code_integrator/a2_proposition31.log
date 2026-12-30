@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+python3 a2_proposition31.py 1 uniform
+uniform delta 0.25 smallest delta-quantile of (f^2+|Rf|)/<f>^2: 0.11748
+uniform delta 0.05 smallest delta-quantile of (f^2+|Rf|)/<f>^2: 0.0319
+python3 a2_proposition31.py 2 graded
+graded delta 0.25 smallest delta-quantile of (f^2+|Rf|)/<f>^2: 0.12596
+graded delta 0.05 smallest delta-quantile of (f^2+|Rf|)/<f>^2: 0.04118

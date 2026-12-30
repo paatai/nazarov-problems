@@ -1,0 +1,435 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An m-linear L log L theorem and sparse operators on a weighted space},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\bA}{\mathbb{A}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vro}{\varrho}
+\newcommand{\vs}{\varsigma}
+\newcommand{\vt}{\vartheta}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\av}[2]{\langle #1\rangle_{#2}}
+\newcommand{\avs}[3]{\langle #1\rangle_{#2}^{#3}}
+\newcommand{\AS}{\cA_{\cS,m}}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\cen}[1]{#1^{\circ}}
+\newcommand{\ccen}[1]{#1^{\circ\circ}}
+\newcommand{\Ri}{\mathcal R}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\re}{Re}
+
+\begin{document}
+
+\title[An $m$-linear $L\log L$ theorem]{An $m$-linear $L\log L$ theorem and sparse operators\\ on a weighted space}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 42B25, 42B35, 31A05}
+\keywords{Multilinear Riesz transforms, $L\log L$, maximal function, sparse operators, Muckenhoupt weights, sharp exponents}
+
+\begin{abstract}
+Let $m\ge2$, and let $\Ri f=R^{(1)}(f,\dots,f)$, where $R^{(1)}$ is the first component of the $m$-linear Riesz transform on the line. For $f\ge0$ we prove that $\int_If\log(e+f/\av fI)\,dx\le C(m)\bigl(\int_I|\Ri f|^{1/m}dx+\int_If\,dx\bigr)$ if $f$ vanishes outside the interval $I$. For $m=1$ this is a classical theorem on the Hilbert transform. The proof rests on a local lower bound: $f+|\Ri f|^{1/m}\ge c\,\av fJ$ on $99$ percent of every interval $J$. As an application we find, on the line and for $1<p<2$, the exact power of the characteristic $[w]_{A_{mp}}$ by which the norm of an $m$-linear sparse operator from $L^{mp}(w)\times\dots\times L^{mp}(w)$ to $L^p(w)$ can exceed the norms of all components of the $m$-linear Riesz transform. For $p\ge2$ this power was known. In dimension $n\ge2$ we prove the same for sparse families whose cubes have gaps.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The main inequality}\label{ss:main}
+Let $n\ge1$ and $m\ge2$. For $1\le i\le m$ and $1\le j\le n$ let
+\begin{equation}\label{e:Rij}
+R_j^{(i)}(f_1,\dots,f_m)(x)=\mathrm{p.v.}\int_{(\R^n)^m}\frac{(x-y_i)_j}{|(x-y_1,\dots,x-y_m)|^{mn+1}}\,f_1(y_1)\cdots f_m(y_m)\,dy_1\cdots dy_m .
+\end{equation}
+These are the \emph{components} of the $m$-linear Riesz transforms; $(\,\cdot\,)_j$ is the $j$-th coordinate, and $|\cdot|$ is the Euclidean norm in $\R^{mn}$. If all functions are equal to $f$, the value does not depend on $i$. We write
+\[
+\Ri f=\bigl(R_1^{(1)}(f,\dots,f),\dots,R_n^{(1)}(f,\dots,f)\bigr).
+\]
+For $n=1$ this is a function on $\R$. We have $\Ri(\lambda f)=\lambda^m\,\Ri f$ for $\lambda>0$; so $|\Ri f|^{1/m}$ scales like $f$. Let $\av fQ=|Q|^{-1}\int_Qf$, and let $Mf$ be the Hardy--Littlewood maximal function.
+
+\begin{theorem}\label{t:llogl}
+Let $n=1$ and $m\ge2$. There is a constant $C=C(m)$ such that for every bounded interval $I$ and every bounded function $f\ge0$ that vanishes outside $I$ and is not identically zero
+\begin{equation}\label{e:llogl}
+\int_If\log\Bigl(e+\frac f{\av fI}\Bigr)dx\le C\Bigl(\int_I|\Ri f|^{1/m}\,dx+\int_If\,dx\Bigr).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{c:max}
+Under the same assumptions $\displaystyle\int_IMf\,dx\le C\Bigl(\int_I|\Ri f|^{1/m}\,dx+\int_If\,dx\Bigr)$.
+\end{corollary}
+
+For $m=1$ the function $\Ri f$ is a multiple of the Hilbert transform of $f$, and results of this kind are classical; see Stein \cite{Ste} and Section~\ref{ss:known}. For $m\ge2$ the exponent $\frac1m$ is smaller than $1$, and $\Ri f$ is not linear in $f$. So duality with $BMO$ is not available. We use the following stronger fact.
+
+\begin{theorem}[local lower bound]\label{t:local}
+Let $m\ge2$, $0<\vt\le1$, and let $f\ge0$ be a bounded function with bounded support in $\R^n$.
+\begin{enumerate}
+\item[(a)] Let $n=1$. For every bounded interval $J$ and every measurable set $E\subset J$ with $|E|\ge\vt|J|$
+\begin{equation}\label{e:local}
+\int_Jf\,dx\le C\int_E\bigl(f+|\Ri f|^{1/m}\bigr)dx,\qquad C=C(m,\vt).
+\end{equation}
+\item[(b)] Let $n\ge1$. For every cube $J$ and every cube $E\subset J$ with $\ell(E)\ge\vt\,\ell(J)$ the inequality \eqref{e:local} holds with $C=C(n,m,\vt)$.
+\end{enumerate}
+\end{theorem}
+
+The support of $f$ need not lie in $J$, and it can be much larger than $J$. So $\Ri f$ can contain a large part that comes from far away; the theorem says that this part cannot cancel the local part at too many points. Theorem~\ref{t:llogl} follows from (a) by a stopping time argument. For $n\ge2$ we do not know whether (a) is true, and this is what is missing for a version of Theorem~\ref{t:llogl} in higher dimensions; see Section~\ref{s:open}.
+
+\subsection{Sparse operators on a weighted space}\label{ss:sparse}
+Let $\cD$ be a dyadic lattice of cubes in $\R^n$. A family $\cS\subset\cD$ is \emph{$\Lambda$-Carleson} if $\sum_{R\in\cS,R\subset Q}|R|\le\Lambda|Q|$ for all $Q\in\cD$. For such a family let
+\[
+\AS(f_1,\dots,f_m)=\sum_{Q\in\cS}\Bigl(\prod_{i=1}^m\av{|f_i|}Q\Bigr)\one_Q .
+\]
+Every $m$-linear Calder\'on--Zygmund operator is dominated pointwise by operators of this kind \cite[Theorem~13.2]{LN}, \cite{CAR}. Lerner and Nazarov \cite[Section~14]{LN} ask how much information is lost if one replaces the singular integrals by the operators $\AS$. We consider one weight. Let $1<p<\infty$, $w\in A_{mp}$ and
+\[
+r=mp,\qquad p'=\frac p{p-1},\qquad\sigma=w^{-1/(r-1)},\qquad[w]=[w]_{A_{mp}}=\sup_Q\av wQ\av\sigma Q^{r-1}.
+\]
+Let $\|T\|_w$ be the norm of an $m$-linear operator $T$ from $L^{mp}(w)\times\dots\times L^{mp}(w)$ to $L^p(w)$, and let
+\[
+N_2(w)=\max_{1\le i\le m,\,1\le j\le n}\|R_j^{(i)}\|_w .
+\]
+For $p\ge2$ it is known that $\|\AS\|_w\le C[w]^{1/(mp+2)}N_2(w)$ and $\|\AS\|_w\le CN_2(w)^{1+1/(m+1)}$, and that both exponents are the best ones \cite[Theorem~2]{MSR}. For $p<2$ the best exponents were known only in a part of the cases. Let
+\begin{equation}\label{e:gb}
+\gamma=\max\Bigl(\frac1{mp+p'},\frac1{2mp+p-2}\Bigr),\qquad\beta=1+\max\Bigl(\frac1{m-1+p'},\frac1{2m}\Bigr).
+\end{equation}
+
+A family $\cS\subset\cD$ is called \emph{$\vt$-porous}, $0<\vt\le\frac12$, if every $R\in\cS$ contains a cube $S_R$ with $\ell(S_R)\ge\vt\,\ell(R)$ that is disjoint from all cubes $R'\in\cS$ with $R'\subsetneq R$.
+
+\begin{theorem}\label{t:weights}
+Let $m\ge2$, $1<p<2$ and $w\in A_{mp}$.
+\begin{enumerate}
+\item[(a)] Let $n=1$. For every $\Lambda$-Carleson family $\cS$
+\begin{equation}\label{e:weights}
+\|\AS\|_w\le C\,[w]^\gamma\,N_2(w)\qquad\text{and}\qquad\|\AS\|_w\le C\,N_2(w)^\beta,
+\end{equation}
+where $C$ depends only on $m$, $p$ and $\Lambda$.
+\item[(b)] Let $n\ge1$. The inequalities \eqref{e:weights} hold for every $\vt$-porous $\Lambda$-Carleson family $\cS$, with a constant that depends only on $n$, $m$, $p$, $\Lambda$ and $\vt$.
+\item[(c)] For every $n\ge1$ and $\Lambda>1$ there is $\vt>0$ such that neither $\gamma$ nor $\beta$ can be replaced by a smaller number in \textup{(b)}.
+\end{enumerate}
+\end{theorem}
+
+The lower bounds in (c) are contained in \cite[Theorem~2(c)]{MSR}; new are the upper bounds. Before, the exponent of $[w]$ was known for $mp\ge2+p'$ and the power of the norm for $m\ge p'$; in these cases the first terms in \eqref{e:gb} are the larger ones, and nothing has to be assumed about $\cS$ \cite[Corollary~4]{MSR}. So for $n\ge2$ only families without gaps are open, if $mp<2+p'$ or $m<p'$. On the line the question is now answered for all $m\ge2$ and $1<p<\infty$.
+
+\begin{corollary}\label{c:exp}
+Let $n=1$, $m\ge2$, $1<p<\infty$ and $\Lambda>1$. The smallest exponents $\gamma$ and $\beta$ for which \eqref{e:weights} holds with a constant $C$, for all $w\in A_{mp}$ and all $\Lambda$-Carleson families $\cS$, are the following.
+\[
+\begin{tabular}{lcc}
+\hline
+$n=1$ & exponent of $[w]_{A_{mp}}$ & power of $N_2(w)$\rule[-1.2ex]{0pt}{3.6ex}\\
+\hline
+$p\ge2$ & $\frac1{mp+2}$ & $1+\frac1{m+1}$\rule{0pt}{2.8ex}\\
+$p<2$ & $\max\bigl(\frac1{mp+p'},\frac1{2mp+p-2}\bigr)$ & $1+\max\bigl(\frac1{m-1+p'},\frac1{2m}\bigr)$\rule[-1.4ex]{0pt}{4.2ex}\\
+\hline
+\end{tabular}
+\]
+\end{corollary}
+
+We have $\frac1{mp+p'}\ge\frac1{2mp+p-2}$ if and only if $mp+p-2\ge p'$, and $\frac1{m-1+p'}\ge\frac1{2m}$ if and only if $p'\le m+1$. For $p\to1$ the exponent of $[w]$ tends to $\frac1{2m-1}$. For $m=1$ the formula for $p<2$ would give $\frac1{3p-2}$, which is the best exponent for the Hilbert transform \cite[Corollary~3]{OW}.
+
+\subsection{Comparison with the literature}\label{ss:known}
+\emph{The case $m=1$.} If a periodic function $f\ge0$ and its Hilbert transform are integrable, then $f\in L\log L$. Stein \cite{Ste} notes that this was known before, and he proves the corresponding statement for all Riesz transforms in $\R^n$. He also shows that $Mf$ is integrable over a ball that contains the support of $f$ if and only if $f\in L\log L$. Local versions, also with the same ball on both sides for functions $f\ge0$, are due to Stein and to Jodeit, Kenig and Shaw \cite{JKS}. One proof uses the theorem of Fefferman and Stein \cite{FS} that the Riesz transforms characterize $H^1$. The arguments that we know use that the operator is linear, or that a power $|F|^q$ of a gradient $F$ of a harmonic function is subharmonic for some $q\le1$. By Stein and Weiss \cite{SW} the latter holds for $q\ge\frac{n-1}n$. In our problem $q=\frac1m$ would be needed, and for $m\ge2$ the function that corresponds to $F$ is not a gradient of a harmonic function.
+
+\emph{The case $m\ge2$.} We do not know a source for Theorems~\ref{t:llogl} and~\ref{t:local}. A theorem of a similar type is due to M\"uller \cite{Mul}: if the Jacobian of a map in $W^{1,n}$ is nonnegative, then it belongs locally to $L\log L$. There, too, a nonlinear expression is more regular because a function has a sign, but the expression and the method are different. In \cite[Section~9]{MSR} it was asked whether the inequality of Corollary~\ref{c:max} holds, in $\R^n$ and with $2I$ in place of $I$ on the right side. For $n=1$ the answer is yes.
+
+\emph{Sparse operators.} The history of the question of Lerner and Nazarov, and the known bounds for $m$-linear operators in terms of the weight, are described in \cite{MSR}; for $m=1$ see \cite{SIL,OW}. The case of different weights $w_1,\dots,w_m$ is studied in \cite{DW}. One step there, for $n=1$ and $m=2$, uses the same logarithmic inequality as the proof of Theorem~\ref{t:local}(a), for other operators.
+
+\subsection{Ideas of the proofs}\label{ss:ideas}
+Consider the potential $-\frac1{mn-1}\int\prod_if(y_i)\bigl(|(x-y_1,\dots,x-y_m)|^2+t^2\bigr)^{-(mn-1)/2}dy$ in the variables $x\in\R^n$ and $t>0$. It is harmonic in $mn+1$ variables, but we restrict it to the diagonal. The restriction $\varphi(x,t)$ is \emph{superharmonic} (Lemma~\ref{l:super}). This is an identity: the Laplacian is an integral of terms $-|\,\cdot\,|^2$. For $t\to0$ the derivative $\partial_t\varphi$ tends to a multiple of $f^m$, and $\nabla_x\varphi$ tends to $m\,\Ri f$.
+
+Let $n=1$. The function $\zeta=\partial_t\varphi+i\,\partial_x\varphi$ has values in the right half-plane. It is not analytic, but the defect in the Cauchy--Riemann equations has a sign. It follows that $\int\log|\zeta|$ over an interval at the boundary is at least as large as inside, up to a fixed error. So $\zeta$ cannot be small at many points of the interval. This gives Theorem~\ref{t:local}(a). The logarithm is the reason why the exponent $\frac1m$ plays no role.
+
+For $n\ge2$ there is no such logarithm. But if $f$ has little mass in a cube, then in this cube $\Delta_x\varphi\le-\partial_t^2\varphi<0$ for $t=0$, with a quantitative bound. So $\nabla_x\varphi$ is large in a fixed part of the cube, and this gives Theorem~\ref{t:local}(b).
+
+In Section~\ref{s:weights} we use Theorem~\ref{t:local} for $f=\sigma\one_Q$ and get $\sum_{R\in\cS,R\subset Q}\sigma(R)\le C N_2(w)^{1/m}\sigma(Q)$. In \cite{MSR} it was shown that such a bound is what is missing for $p<2$.
+
+\section{A superharmonic potential}\label{s:pot}
+
+Let $n\ge1$, $m\ge2$ and $d=mn\ge2$. In this section $f\ge0$ is a bounded function on $\R^n$ with bounded support, and $f$ is not identically zero. For $y=(y_1,\dots,y_m)\in(\R^n)^m$ we write $F(y)=\prod_{i=1}^mf(y_i)$ and $x-y=(x-y_1,\dots,x-y_m)$. For $x\in\R^n$ and $t>0$ let
+\begin{equation}\label{e:phi}
+\varphi(x,t)=-\frac1{d-1}\int F(y)\bigl(|x-y|^2+t^2\bigr)^{-(d-1)/2}dy .
+\end{equation}
+This is a smooth function. Let $u=\partial_t\varphi$ and $v=(v_1,\dots,v_n)=\nabla_x\varphi$, that is,
+\begin{equation}\label{e:uv}
+u(x,t)=t\int\frac{F(y)\,dy}{(|x-y|^2+t^2)^{(d+1)/2}}>0,\qquad v_j(x,t)=\int\frac{F(y)\sum_{i=1}^m(x-y_i)_j}{(|x-y|^2+t^2)^{(d+1)/2}}\,dy .
+\end{equation}
+Put $c_d=\int_{\R^d}(1+|z|^2)^{-(d+1)/2}dz$ and $V=m\,\Ri f$. By symmetry $V_j=\sum_iR_j^{(i)}(f,\dots,f)$.
+
+The operators $R_j^{(i)}$ are $m$-linear Calder\'on--Zygmund operators in the sense of Grafakos and Torres. So they map $L^1\times\dots\times L^1$ to $L^{1/m,\infty}$ \cite{GT}, and their maximal truncations map $L^{2m}\times\dots\times L^{2m}$ to $L^2$ \cite{GT2}. In particular the principal values in \eqref{e:Rij} exist almost everywhere for bounded functions with bounded support.
+
+\begin{lemma}[boundary values]\label{l:bdry}
+For almost every $x$ we have $u(x,t)\to c_df(x)^m$ and $v(x,t)\to V(x)$ as $t\to0$. Moreover $u\le c_d\|f\|_\infty^m$ and $\sup_{t>0}\|v(\cdot,t)\|_{L^2}<\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $x$ be a Lebesgue point of $f$. Since $|F(y)-f(x)^m|\le\|f\|_\infty^{m-1}\sum_i|f(y_i)-f(x)|$, the point $(x,\dots,x)$ is a Lebesgue point of $F$. This gives the statements on $u$. The kernel of $v_j(\cdot,t)$ and the kernel of $\sum_iR_j^{(i)}$, truncated to $|x-y|>t$, differ by a function of $z=x-y$ that is odd and at most $Ct^{-d}(1+|z|/t)^{-d-1}$ in absolute value. So the difference of the two integrals tends to $0$ at every Lebesgue point. It also follows that $|v(\cdot,t)|\le C\,T_*+C\|f\|_\infty^{m-1}Mf$, where $T_*\in L^2$ is the sum of the maximal truncations of all $R_j^{(i)}(f,\dots,f)$.
+\end{proof}
+
+\begin{lemma}[superharmonicity]\label{l:super}
+We have $\Delta_x\varphi+\partial_t^2\varphi\le0$ for $t>0$.
+\end{lemma}
+
+\begin{proof}
+Let $\vro^2=|x-y|^2+t^2$. Then $\partial_t(t\vro^{-d-1})=\vro^{-d-1}-(d+1)t^2\vro^{-d-3}$ and
+\[
+\sum_{j=1}^n\partial_{x_j}\Bigl(\vro^{-d-1}\sum_{i=1}^m(x-y_i)_j\Bigr)=d\,\vro^{-d-1}-(d+1)\Bigl|\sum_{i=1}^m(x-y_i)\Bigr|^2\vro^{-d-3}.
+\]
+Since $\vro^2-t^2=\sum_i|x-y_i|^2$, the sum of both is $-(d+1)\vro^{-d-3}\sum_{i\ne k}(x-y_i)\cdot(x-y_k)$. We insert $\vro^{-d-3}=c\int_0^\infty s^{(d+1)/2}e^{-s\vro^2}ds$ and integrate against $F$:
+\[
+\Delta_x\varphi+\partial_t^2\varphi=-c'\int_0^\infty s^{(d+1)/2}e^{-st^2}\,m(m-1)\,|k_s(x)|^2\,h_s(x)^{m-2}\,ds\le0,
+\]
+where $h_s(x)=\int f(y)e^{-s|x-y|^2}dy\ge0$ and $k_s(x)=\int(x-y)f(y)e^{-s|x-y|^2}dy$, with integrals over $\R^n$.
+\end{proof}
+
+\section{The line: proof of Theorems \ref{t:local}(a) and \ref{t:llogl}}\label{s:line}
+
+In this section $n=1$, so $d=m$. Constants $C,c>0$ depend only on $m$, unless other parameters are indicated.
+
+\begin{proposition}\label{p:most}
+For every $\delta\in(0,1)$ there is $c(m,\delta)>0$ such that for every bounded $f\ge0$ with bounded support and every bounded interval $J$
+\[
+\bigl|\bigl\{x\in J:\ f(x)^m+|\Ri f(x)|<c(m,\delta)\,\av fJ^m\bigr\}\bigr|\le\delta|J| .
+\]
+\end{proposition}
+
+\begin{proof}
+We may assume that $\av fJ>0$. The statement does not change under translations and dilations. So let $J=(-1,1)$. Let $\varphi,u,v$ be as in Section~\ref{s:pot}, and
+\[
+\zeta=u+iv\quad(t>0),\qquad\zeta(x,0)=c_mf(x)^m+iV(x),\qquad Z=|\zeta(0,1)| .
+\]
+So $\re\zeta>0$ for $t>0$. The kernel of $v$ is $k(x,t;y)=\sum_i(x-y_i)(|x-y|^2+t^2)^{-(m+1)/2}$, and its gradient in $(x,t)$ is at most $C(|x-y|^2+t^2)^{-(m+1)/2}$ in absolute value.
+
+\emph{Step 1: inside.} We claim that $|\zeta(x,t)|\ge c\,t^{m+2}Z$ for $|x|\le1$ and $0<t\le1$. We have $|x-y|^2+t^2\le C(|y|^2+1)$ and $|y|^2+1\le Ct^{-2}(|x-y|^2+t^2)$. The first inequality gives $u(x,t)\ge c\,t\,u(0,1)$. The second one also holds with $(x,s)$, $t\le s\le1$, in place of $(x,t)$ on the right side. So, if we go from $(x,t)$ to $(x,1)$ and then to $(0,1)$, we get $|v(x,t)-v(0,1)|\le C_1t^{-m-1}u(0,1)$. If $|v(0,1)|\ge2C_1t^{-m-1}u(0,1)$, then $|v(x,t)|\ge\frac12|v(0,1)|\ge cZ$. Otherwise $Z\le(2C_1t^{-m-1}+1)u(0,1)$, and so $|\zeta(x,t)|\ge u(x,t)\ge c\,t\,u(0,1)\ge c\,t^{m+2}Z$.
+
+\emph{Step 2: the boundary values are not large.} We claim that
+\begin{equation}\label{e:logplus}
+\int_J\log^+\frac{|\zeta(x,0)|}Z\,dx\le C .
+\end{equation}
+Let $f_1=f\one_{(-3,3)}$. By \eqref{e:uv} $(\int f_1)^m\le Cu(0,1)\le CZ$. If $|x|\le1$ and $\max_i|y_i|\ge3$, then $|k(x,0;y)-k(0,1;y)|\le C(|y|^2+1)^{-(m+1)/2}$. So
+\[
+|V(x)-m\,\Ri f_1(x)|=\Bigl|\int_{\max|y_i|\ge3}k(x,0;y)F(y)\,dy\Bigr|\le\Bigl|\int_{\max|y_i|\ge3}k(0,1;y)F(y)\,dy\Bigr|+Cu(0,1)\le CZ,
+\]
+because the integral of $k(0,1;y)F(y)$ over all $y$ is $v(0,1)$, and the part with $\max|y_i|<3$ is at most $C(\int f_1)^m$. By the weak type inequality for $R^{(1)}$, and by Chebyshev's inequality for $f$, both sets $\{|\Ri f_1|>sZ\}$ and $\{x\in J:f(x)^m>sZ\}$ have a measure of at most $C(sZ)^{-1/m}\int f_1\le Cs^{-1/m}$. Hence $|\{x\in J:|\zeta(x,0)|>sZ\}|\le Cs^{-1/m}$ for $s\ge C$. We integrate with respect to $ds/s$ and get \eqref{e:logplus}.
+
+\emph{Step 3: the logarithm.} Let $0<\eps<\frac12$ and $w=\zeta+\eps Z$. In $\{t>0\}$ consider the vector field $X=(X_x,X_t)=(\arg w,\log(|w|/Z))$ with $|\arg w|<\frac\pi2$. Since $\partial_xu=\partial_tv$, we have
+\begin{equation}\label{e:div}
+\operatorname{div}X=\operatorname{Im}\frac{\partial_x\zeta}w+\re\frac{\partial_t\zeta}w=\frac{\re w}{|w|^2}\,(\partial_tu+\partial_xv)\le0
+\end{equation}
+by Lemma~\ref{l:super}. We integrate over the triangle $\{(x,t):|x|<1-s,\ s<t<1-|x|\}$, $0<s<1$. On the graph $t=1-|x|$ the outward normal vector times the element of arc length is $(\operatorname{sgn}x,1)\,dx$. So the divergence theorem gives
+\[
+\int_{|x|<1-s}\log\frac{|w(x,s)|}Zdx\ \ge\int_{|x|<1-s}\log\frac{|w(x,1-|x|)|}Zdx-\pi .
+\]
+Since $\re\zeta>0$, we have $|w|\ge|\zeta|$. By Step~1 the right side is at least $\int_{-1}^1\min(0,\log(c(1-|x|)^{m+2}))\,dx-\pi\ge-C_2$. Now let $s\to0$. The integrand on the left side is at least $\log\eps$ and at most $\log(1+|\zeta(x,s)|/Z)$. By Lemma~\ref{l:bdry} it converges almost everywhere, and it is bounded in $L^2(J)$. Hence
+\begin{equation}\label{e:logeps}
+\int_J\log\frac{|\zeta(x,0)+\eps Z|}Z\,dx\ge-C_2 .
+\end{equation}
+
+\emph{Step 4: conclusion.} Let $G=\{x\in J:|\zeta(x,0)|\le\eps Z\}$. On $G$ the integrand in \eqref{e:logeps} is at most $\log(2\eps)$, and on $J\setminus G$ it is at most $\log2+\log^+(|\zeta(x,0)|/Z)$. With \eqref{e:logplus} we get $-C_2\le|G|\log(2\eps)+C$, that is, $|G|\le C_3/\log\frac1{2\eps}$. We choose $\eps=\eps(m,\delta)$ such that this is at most $2\delta=\delta|J|$. Finally $Z\ge u(0,1)\ge c(\int_Jf)^m=2^mc\,\av fJ^m$ and $|\zeta(x,0)|\le c_mf(x)^m+m|\Ri f(x)|$. So the set in the proposition is contained in $G$, if $c(m,\delta)$ is small enough.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:local}$($a$)$]
+Let $E\subset J$ and $|E|\ge\vt|J|$. By Proposition~\ref{p:most} with $\delta=\vt/2$ we have $f^m+|\Ri f|\ge c(m,\vt)\av fJ^m$ on a subset of $E$ of measure at least $\frac\vt2|J|$. There $f+|\Ri f|^{1/m}\ge c'\av fJ$. Integrate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:llogl}]
+Let $A=\av fI$. We use the dyadic subintervals of $I$. Let $\cT_0=\{I\}$. For $J\in\cT_k$ let $\ch(J)$ be the set of the maximal dyadic intervals $J'\subsetneq J$ with $\av f{J'}>4\av fJ$, and let $\cT_{k+1}$ be the union of the sets $\ch(J)$, $J\in\cT_k$. For $J\in\cT_k$ we have $\av fJ>4^kA$ if $k\ge1$; so $\cT_k$ is empty for large $k$. And $\av fJ\le8^kA$, because the dyadic parent of $J'\in\ch(J)$ has an average of at most $4\av fJ$. Let $\cT$ be the union of all $\cT_k$, and let $E_J=J\setminus\bigcup\ch(J)$. The intervals of $\ch(J)$ cover at most $\frac14|J|$, so $|E_J|\ge\frac34|J|$. The sets $E_J$, $J\in\cT$, are disjoint and cover $I$. Almost everywhere on $E_J$, $J\in\cT_k$, we have $f\le4\av fJ\le4\cdot8^kA$; so $\log(e+f/A)\le C(k+1)$, and $k+1$ is the number of the intervals $J'\in\cT$ that contain $J$. Hence
+\[
+\int_If\log\Bigl(e+\frac fA\Bigr)dx\le C\sum_{J\in\cT}\ \sum_{J'\in\cT,\,J'\supset J}\int_{E_J}f=C\sum_{J'\in\cT}\int_{J'}f\le C\sum_{J'\in\cT}\int_{E_{J'}}\bigl(f+|\Ri f|^{1/m}\bigr)dx .
+\]
+In the last step we used Theorem~\ref{t:local}(a) with $J'$ and $E_{J'}$. The sets $E_{J'}$ are disjoint subsets of $I$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:max}]
+We have $|\{Mf>2s\}|\le\frac Cs\int_{\{f>s\}}f$ for $s>0$. With $A=\av fI$ this gives
+\[
+\int_IMf\,dx\le2A|I|+2\int_A^\infty|\{Mf>2s\}|\,ds\le2\int_If+C\int_If\log^+\frac fA\,dx ,
+\]
+and Theorem~\ref{t:llogl} applies.
+\end{proof}
+
+\section{All dimensions: proof of Theorem \ref{t:local}(b)}\label{s:gap}
+
+Let $n\ge1$ and $d=mn$, and let $f,u,V$ be as in Section~\ref{s:pot}. Constants $C,c>0$ depend only on $n$ and $m$.
+
+\begin{lemma}\label{l:gap}
+There are $\tau,c>0$, depending only on $n$ and $m$, with the following property. Let $E$ be a cube with centre $x_E$, and let $P=u(x_E,\ell(E))$. If $\av fE^m\le\tau P$, then $|\{x\in E:|V(x)|\ge cP\}|\ge c|E|$.
+\end{lemma}
+
+\begin{proof}
+By dilation and translation let $E=[-\frac12,\frac12]^n$; so $P=\int F(y)(1+|y|^2)^{-(d+1)/2}dy>0$. Let $b=f\one_E$, $g=f\one_{\R^n\setminus E}$, $\beta=\int b=\av fE$ and $G(y)=\prod_ig(y_i)$. Put
+\[
+U=\int G(y)(1+|y|^2)^{-(d+1)/2}dy\le P,\qquad a_j=2^{-j(d+1)},\qquad g_j=\int_{|z|<2^j}g(z)\,dz\qquad(j\ge0).
+\]
+Then $U$ is comparable to $\sum_ja_jg_j^m$, because $(1+|y|^2)^{-(d+1)/2}$ is comparable to the sum of the $a_j$ with $2^j>\max(1,|y_1|,\dots,|y_m|)$.
+
+(i) \emph{$P\le CU$ if $\tau$ is small.} We expand $F(y)=\prod_i(b+g)(y_i)$. A term with $k$ factors $b$ contributes to $P$ at most $C\beta^k\sum_ja_jg_j^{m-k}\le C\beta^kU^{(m-k)/m}$, by H\"older's inequality and $\sum a_j<\infty$. So $P\le C(\beta+U^{1/m})^m\le C'(\beta^m+U)\le C'\tau P+C'U$. Let $C'\tau\le\frac12$; then $P\le2C'U$.
+
+(ii) \emph{The function $g$ alone.} Let $E'=\frac12E$, and let $\varphi_g$, $V_g$ be the functions $\varphi$, $V$ for $g$ in place of $f$. If $x\in E'$ and all $y_i\notin E$, then $|x-y|$ is comparable to $1+|y|$. So $\varphi_g$ is smooth up to $t=0$ over $E'$, there $V_g=\nabla_x\varphi_g$, and
+\[
+\partial_t^2\varphi_g(x,0)=\int\frac{G(y)\,dy}{|x-y|^{d+1}}\ge c_1U,\qquad|D_x^2\varphi_g(x,0)|\le C\int\frac{G(y)\,dy}{|x-y|^{d+1}}\le C_3U .
+\]
+By Lemma~\ref{l:super} $\Delta_x\varphi_g(x,0)\le-c_1U$ for $x\in E'$. The divergence theorem on the cube $[-s,s]^n$ shows that the integral of $|V_g|$ over its boundary is at least $c_1U(2s)^n$, $0<s\le\frac14$. We integrate in $s$ and get $\int_{E'}|V_g|\,dx\ge c_2U$. Hence $|V_g(x_*)|\ge c_2U$ for some $x_*\in E'$. By the bound for $D_x^2\varphi_g$ we have $|V_g|\ge\frac12c_2U$ on the set of all $x\in E'$ with $|x-x_*|\le c_2/(2C_3)$. This set has a measure $\ge c_4>0$.
+
+(iii) \emph{Mixed terms.} Let $x\in E'$, and consider $R_j^{(1)}$ with $b$ in $k$ places and $g$ in the other $m-k$ places, $1\le k\le m-1$. At least one $y_i$ is not in $E$, so the kernel is at most $C(1+|y|)^{-d}$. Let $q=(m-k)/m$. The term is at most
+\[
+C\beta^k\sum_{j\ge0}2^{-jd}g_j^{m-k}=C\beta^k\sum_{j\ge0}\bigl(a_jg_j^m\bigr)^q\,2^{-je},\qquad e=d-(d+1)q=nk-1+\frac km>0 .
+\]
+By H\"older's inequality it is at most $C\beta^kU^q=C(\beta^m/U)^{k/m}U\le C\tau^{1/m}U$, since $\beta^m\le\tau P\le2C'\tau U$ and $\tau\le1$.
+
+(iv) \emph{The function $b$ alone.} By the weak type inequality $|\{|\Ri b|>\eta U\}|\le C\beta(\eta U)^{-1/m}\le C(\tau/\eta)^{1/m}$.
+
+The function $V$ is the sum of $V_g$, of $m\,\Ri b$ and of boundedly many mixed terms. First choose $\eta=\eta(n,m)$ with $m\eta\le\frac18c_2$. Then choose $\tau$ so small that (i) holds, that the mixed terms add up to at most $\frac18c_2U$, and that the exceptional set in (iv) has a measure of at most $\frac12c_4$. Then $|V|\ge\frac14c_2U\ge cP$ on a subset of $E'$ of measure at least $\frac12c_4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:local}$($b$)$]
+We may assume that $f$ is not identically zero. Let $P=u(x_E,\ell(E))$. For $y_1,\dots,y_m\in J$ we have $|x_E-y|^2+\ell(E)^2\le C\ell(J)^2$. So $P\ge c\,\ell(E)\,\ell(J)^{-d-1}(\int_Jf)^m\ge c\vt\av fJ^m$. If $\av fE^m\le\tau P$, then Lemma~\ref{l:gap} gives
+\[
+\int_E|V|^{1/m}dx\ge c\,P^{1/m}|E|\ge c(\vt)\int_Jf\,dx,\qquad|V|=m|\Ri f| .
+\]
+Otherwise $\av fE\ge(\tau P)^{1/m}\ge c(\vt)\av fJ$, and $\int_Ef\ge c(\vt)\int_Jf$.
+\end{proof}
+
+\section{Sparse operators: proof of Theorem \ref{t:weights}}\label{s:weights}
+
+Let $m\ge2$, $1<p<\infty$, $r=mp$, $r'=\frac r{r-1}$, $w\in A_{mp}$ and $N=N_2(w)$. Then $N<\infty$, and $N\ge c$ by \cite[Lemma~2.3]{MSR}. We use that $\sigma^rw=\sigma$.
+
+\begin{proposition}[packing]\label{p:pack}
+Let $\cS$ be a finite set of dyadic cubes, and for every $R\in\cS$ let $S_R\subset R$ be a measurable set, such that the sets $S_R$ are pairwise disjoint. Let $0<\vt\le1$, and suppose that $n=1$ and $|S_R|\ge\vt|R|$ for all $R\in\cS$, or that $n\ge1$ and every $S_R$ is a cube with $\ell(S_R)\ge\vt\ell(R)$. Then for every cube $Q$
+\begin{equation}\label{e:pack}
+\sum_{R\in\cS,\,R\subset Q}\sigma(R)\le C\,N^{1/m}\,\sigma(Q),\qquad C=C(n,m,p,\vt).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $L>0$ and $f=\min(\sigma,L)\one_Q$. This is a bounded function with bounded support, and $\|f\|_{L^r(w)}^r\le\int_Q\sigma^rw=\sigma(Q)$. By Theorem~\ref{t:local}, and since the sets $S_R\subset Q$ are disjoint,
+\[
+\sum_{R\in\cS,\,R\subset Q}\int_Rf\,dx\le C\sum_{R\in\cS,\,R\subset Q}\int_{S_R}\bigl(f+|\Ri f|^{1/m}\bigr)dx\le C\sigma(Q)+C\int_Q|\Ri f|^{1/m}dx .
+\]
+Since $1=w^{1/r}\sigma^{1/r'}$ and $\frac rm=p$, H\"older's inequality gives
+\[
+\int_Q|\Ri f|^{1/m}dx\le\Bigl(\int|\Ri f|^p\,w\Bigr)^{1/r}\sigma(Q)^{1/r'}\le C\bigl(N\|f\|_{L^r(w)}^m\bigr)^{p/r}\sigma(Q)^{1/r'}\le CN^{1/m}\sigma(Q).
+\]
+Let $L\to\infty$, and use that $N\ge c$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:weights}$($a$)$, $($b$)$]
+A $\Lambda$-Carleson family is a union of increasing finite families, so we may assume that $\cS$ is finite. Every finite $\Lambda$-Carleson family is a union of at most $C(n,\Lambda)$ sets that are thin in the sense of \cite[Section~2.1]{MSR}; in particular, for a thin set the sets $E_R=R\setminus\bigcup\{R'\in\cS:R'\subsetneq R\}$ satisfy $|E_R|\ge\frac12|R|$. Subfamilies of $\vt$-porous families are $\vt$-porous. So let $\cS$ be thin, and in (b) also $\vt$-porous. For integers $a\ge0$ let $\cS_a$ be the set of all $R\in\cS$ with $2^a\le\av wR\av\sigma R^{r-1}<2^{a+1}$. This set is empty if $2^a>[w]$. Let $\kappa_a$ be the smallest number with
+\[
+\sum_{R\in\cS_a,\,R\subset Q}\sigma(R)\le\kappa_a\,\sigma(Q)\qquad\text{for all }Q\in\cS_a .
+\]
+The following facts are proved in \cite{MSR} for $p<2$; the first one is contained in (5.6) and in the proof of Theorem~2(b) there, the second one is Proposition~5.3 with (5.2):
+\begin{align}
+\|\AS\|_w&\le C\sum_a(2^a\kappa_a)^{1/p}+C\min\bigl(N\,[w]^{1/(mp+p')},\,N^{1+1/(m-1+p')}\bigr),\label{e:red}\\
+(2^a\kappa_a)^{1/p}&\le CN\kappa_a^{1/2}\qquad\text{and}\qquad\kappa_a\le C\bigl(N^p2^{-a}\bigr)^{2/(2-p)} ;\label{e:dir}
+\end{align}
+in \eqref{e:red} the sum is taken over the $a$ with $\cS_a\ne\emptyset$. Now Proposition~\ref{p:pack} gives in addition
+\begin{equation}\label{e:kap}
+\kappa_a\le C\,N^{1/m}.
+\end{equation}
+In (a) we use it with $S_R=E_R$. In (b) $S_R$ is the cube in the definition of a porous family; if $R'\subsetneq R$, then $S_{R'}\subset R'$ is disjoint from $S_R$, so these cubes are pairwise disjoint.
+
+\emph{The exponent of $[w]$.} Let $\omega=\frac2{2mp+p-2}$. If $\kappa_a\le2^{a\omega}$, then $(2^a\kappa_a)^{1/p}\le CN2^{a\omega/2}$ by \eqref{e:dir}. If $\kappa_a>2^{a\omega}$, we use \eqref{e:kap} in the form $1\le CN\kappa_a^{-m}$. Since $\frac1p-m<0$,
+\[
+(2^a\kappa_a)^{1/p}\le CN\,2^{a/p}\,\kappa_a^{1/p-m}\le CN\,2^{a/p-a\omega(m-1/p)}=CN\,2^{a\omega/2},
+\]
+because $\omega(m-\frac1p+\frac12)=\frac1p$. So $(2^a\kappa_a)^{1/p}\le CN2^{a/(2mp+p-2)}$ in both cases. The sum over all $a$ with $2^a\le[w]$ is at most $CN[w]^{1/(2mp+p-2)}$. With \eqref{e:red} this is the first inequality in \eqref{e:weights}.
+
+\emph{The power of the norm.} By \eqref{e:kap} and \eqref{e:dir}
+\[
+(2^a\kappa_a)^{1/p}\le C\min\Bigl(2^{a/p}N^{1/(mp)},\ N\bigl(N^p2^{-a}\bigr)^{1/(2-p)}\Bigr).
+\]
+The first number increases and the second one decreases geometrically in $a$. Both are equal to $N^{1+1/(2m)}$ if $2^a=N^{p-(2-p)/(2m)}$. So the sum over all $a$ is at most $CN^{1+1/(2m)}$. With \eqref{e:red} and $N\ge c$ this is the second inequality in \eqref{e:weights}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:weights}$($c$)$]
+By \cite[Theorem~2(c)]{MSR}, for every $n\ge1$ and $p<2$ there are weights $w_J\in A_{mp}$ with $[w_J]\to\infty$ and $2$-Carleson families $\cS_J$ such that, with $N_J=N_2(w_J)$,
+\[
+\|\cA_{\cS_J,m}\|_{w_J}\ge c\,[w_J]^{\gamma'}\bigl(\log(e+[w_J])\bigr)^{-C}N_J\qquad\text{and}\qquad\|\cA_{\cS_J,m}\|_{w_J}\ge c\,N_J^{\beta'}\bigl(\log(e+N_J)\bigr)^{-C}
+\]
+with $\gamma'=\frac1{mp+p'}$, $\beta'=1+\frac1{m-1+p'}$, and there are others with $\gamma'=\frac1{2mp+p-2}$, $\beta'=1+\frac1{2m}$. We have $N_J\to\infty$, because $[w]\le CN_2(w)^p$ \cite[Lemma~5.1]{MSR}.
+
+These families are porous. They consist of cubes $Q_I$ of comparable size with the balls $D_I$ of a tree \cite[Sections~8.1, 8.3, 8.4]{MSR}. The cubes of the family that are strictly contained in $Q_I$ lie in two balls whose radius is at most $C(n)\lambda\,\ell(Q_I)$, where $\lambda\to0$ as $J\to\infty$. For large $J$ each of these balls meets at most $2^n$ of the $8^n$ dyadic subcubes of $Q_I$ of side $\frac18\ell(Q_I)$. So one of these subcubes is disjoint from both balls, and the families are $\frac18$-porous.
+
+This proves (c) for $\Lambda\ge2$. For $1<\Lambda<2$ a $2$-Carleson family is a union of at most $C(\Lambda)$ families that are $\Lambda$-Carleson \cite[Lemma~6.6]{LN}. Subfamilies of porous families are porous, and for one of them the norm of the sparse operator is at least $c(\Lambda)\|\cA_{\cS_J,m}\|_{w_J}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:exp}]
+For $p\ge2$ this is \cite[Corollary~4(b)]{MSR}. For $p<2$ the upper bounds are Theorem~\ref{t:weights}(a), and the lower bounds are contained in the last proof.
+\end{proof}
+
+\begin{remark}[a weaker gap condition]\label{r:gap}
+In Theorem~\ref{t:weights}(b) it is enough that there is a gap of comparable size near every maximal smaller cube. The precise condition is this. \emph{For every $R\in\cS$ and every maximal $R'\in\cS$ with $R'\subsetneq R$ there is a dyadic cube $S\subset R$, disjoint from all cubes of $\cS$ that are strictly contained in $R$, with $\ell(R')+\dist(S,R')\le\vt^{-1}\ell(S)$.} Indeed, let $S_1,S_2,\dots$ be the maximal ones among these cubes $S$ for a given $R$. They are disjoint. The cubes $R'$ whose cube $S$ is contained in $S_i$ lie, together with $S_i$, in a cube $J_i$ with $\ell(J_i)\le C(n,\vt)\ell(S_i)$. By Theorem~\ref{t:local}(b) for $S_i\subset J_i$ the integral of $f$ over the union of these $R'$ is at most $C\int_{S_i}(f+|\Ri f|^{1/m})dx$. We add over $i$ and get \eqref{e:local} for $J=R$ and $E=E_R$. The sets $E_R$ are pairwise disjoint, and the rest of the proof does not change. The condition is inherited by a subfamily $\cS'$: for $R'$ use the cube $S$ of the pair $(R_1,R')$, where $R_1$ is the smallest cube of $\cS$ that strictly contains $R'$.
+\end{remark}
+
+\section{What is not treated here}\label{s:open}
+\begin{enumerate}
+\item[1.] \emph{Dimension $n\ge2$.} Is Theorem~\ref{t:local}(a) true for $n\ge2$, that is, does \eqref{e:local} hold for every cube $J$ and every measurable set $E\subset J$ with $|E|\ge\frac12|J|$? By the proofs in Sections~\ref{s:line} and~\ref{s:weights} this would give Theorem~\ref{t:llogl} for cubes in $\R^n$, and Theorem~\ref{t:weights}(a) for all $n$. Theorem~\ref{t:local}(b) is the case in which $E$ is a cube. We do not know a counterexample. The proof for $n=1$ uses a one-sided inequality for integrals of $\log|\zeta|$. For harmonic functions $h$ in $\R^{n+1}$ and $n\ge2$ the function $|\nabla h|^q$ is subharmonic for $q\ge\frac{n-1}n$ \cite{SW}, but in general not for smaller $q$, and $\log|\nabla h|$ is in general not subharmonic.
+\item[2.] \emph{Different functions.} We assumed that $f\ge0$ and that all $m$ functions are equal. A local lower bound for different functions $f_1,\dots,f_m\ge0$ is not treated here. For $n=1$ and $m=2$ a result of this kind, with several of the operators, is contained in \cite[Section~6]{DW}.
+\item[3.] \emph{Logarithms.} The upper bounds in \eqref{e:weights} contain no logarithm. The examples in \cite{MSR} attain them up to powers of logarithms. We do not know whether these logarithms can be removed.
+\item[4.] \emph{Target exponents $p\le1$} are not treated.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{CAR} J.~M. Conde-Alonso and G.~Rey, \emph{A pointwise estimate for positive dyadic shifts and some applications}, Math.\ Ann.\ \textbf{365} (2016), no.~3--4, 1111--1135; numbering of arXiv:1409.4351.
+
+\bibitem{SIL} Curated by Paata Ivanisvili, \emph{On the information lost when Calder\'on--Zygmund operators are replaced by sparse operators}, companion preprint, 2026.
+
+\bibitem{OW} Curated by Paata Ivanisvili, \emph{Sparse operators and one family of singular integrals on a weighted space}, companion preprint, 2026.
+
+\bibitem{MSR} Curated by Paata Ivanisvili, \emph{Multilinear sparse operators and multilinear Riesz transforms on a weighted space}, companion preprint, 2026.
+
+\bibitem{DW} Curated by Paata Ivanisvili, \emph{Multilinear sparse operators and multilinear Riesz transforms with different weights}, companion preprint, 2026.
+
+\bibitem{FS} C.~Fefferman and E.~M. Stein, \emph{$H^p$ spaces of several variables}, Acta Math.\ \textbf{129} (1972), 137--193.
+
+\bibitem{GT} L.~Grafakos and R.~H. Torres, \emph{Multilinear Calder\'on--Zygmund theory}, Adv.\ Math.\ \textbf{165} (2002), no.~1, 124--164.
+
+\bibitem{GT2} L.~Grafakos and R.~H. Torres, \emph{Maximal operator and weighted norm inequalities for multilinear singular integrals}, Indiana Univ.\ Math.\ J.\ \textbf{51} (2002), no.~5, 1261--1276.
+
+\bibitem{JKS} M.~Jodeit, Jr., C.~E. Kenig and R.~K. Shaw, \emph{``Integration'' of singular integrals of integrable functions and extensions of Stein's $L\log L$ results}, Indiana Univ.\ Math.\ J.\ \textbf{32} (1983), no.~6, 859--877.
+
+\bibitem{LN} A.~K. Lerner and F.~Nazarov, \emph{Intuitive dyadic calculus: the basics}, Expo.\ Math.\ \textbf{37} (2019), no.~3, 225--265; numbering of arXiv:1508.05639.
+
+\bibitem{Mul} S.~M\"uller, \emph{Higher integrability of determinants and weak convergence in $L^1$}, J.\ Reine Angew.\ Math.\ \textbf{412} (1990), 20--34.
+
+\bibitem{Ste} E.~M. Stein, \emph{Note on the class $L\log L$}, Studia Math.\ \textbf{32} (1969), no.~3, 305--310.
+
+\bibitem{SW} E.~M. Stein and G.~Weiss, \emph{On the theory of harmonic functions of several variables. I. The theory of $H^p$-spaces}, Acta Math.\ \textbf{103} (1960), 25--62.
+
+\end{thebibliography}
+
+\end{document}

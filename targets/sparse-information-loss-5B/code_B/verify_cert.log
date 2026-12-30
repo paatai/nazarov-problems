@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+output of: python3 verify_cert.py cert_i1.json 0.008 (29 December 2026)
+(C3) max n|b_{n-1}-b_n|/r^n, 26<=n<=200: 0.47813 (must be <= 0.5)
+(C1) lower bound of R_n/r^n for 1<=n<=25: 0.000481
+   level 500 q 0.013784 lower bound so far 0.01541
+   level 1000 q 0.038995 lower bound so far 0.01541
+   level 1500 q 0.085692 lower bound so far 0.01541
+   level 2000 q 0.172818 lower bound so far 0.01541
+   level 2500 q 0.334006 lower bound so far 0.01541
+   level 3000 q 0.614576 lower bound so far 0.01541
+(C2) lower bound of W: 0.015406 (cell centre (np.float64(0.42039215686274534), np.float64(1.0173085993751747e-05), np.float64(0.026937178208424686))), cells 6004744, truncation n>100: 4.3e-09, time 445 s
+certificate VERIFIED

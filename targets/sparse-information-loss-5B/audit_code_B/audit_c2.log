@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+n>240: second derivative sums [6.2202 +/- 3.22e-5] < 10; W_y, W_q sums [0.00051835 +/- 2.68e-9] < 1e-3; W sum [4.3196e-7 +/- 5.64e-13] < 1e-6
+tails (W,Wy,Wq): 5.8592e-06 0.00191893 0.00405583
+j=0  S_yy 5133.58 S_yq5 649.748 S_yq7 9688.37 S_qq 18293.2
+j=1  S_yy 5174.12 S_yq5 637.39 S_yq7 20165.5 S_qq 78678.8
+j=2  S_yy 352.719 S_yq5 73.3953 S_yq7 3511.66 S_qq 34957.4
+j=3  S_yy 216.331 S_yq5 46.5211 S_yq7 5679.65 S_qq 149078
+j=4  S_yy 47.4706 S_yq5 10.5837 S_yq7 3562.5 S_qq 267266
+evaluations 1468056, accepted cells 736076, failures 0
+target 0.0050000000000000002; smallest certified lower bound on a cell 0.0050001
+smallest lower bound of W at a centre 0.02769051 at (y,q)=(0.4194336,1.525879e-05)
+(C2) PROVED
+
+real	0m5.825s
+user	0m33.161s
+sys	0m0.009s

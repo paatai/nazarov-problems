@@ -253,3 +253,15 @@ homogeneous kernels.\par}
 \bibitem{KN26} S.~Kakaroumpas and Z.~Nieraeth, \emph{Multilinear matrix weights}, Adv.\ Math.\ \textbf{486} (2026), 110744; DOI 10.1016/j.aim.2025.110744; arXiv:2412.15026 (numbering of the arXiv version).
 \bibitem{Cao26} M.~Cao, \emph{Multilinear extrapolation on Banach function spaces}, preprint (2026), arXiv:\allowbreak 2610.35364.
 ```
+
+---
+
+# Part A2 (one weight, all components, p < 2): integration
+
+29 December 2026, 21:32 PT, by the integrator of the parts A2 and 5B.
+
+N028 has one entry in `problems.yaml`. The complete new fields (`our_status`, `short_title`, `status_refs`, `papers`, `target`), the dated line for `catalog/openness/A2_weights.md`, the list of files with md5 and the list of what was not done are in `targets/sparse-information-loss-5B/INTEGRATION.md`. They contain the results of part A2, too. **They replace the fields proposed above in this file, also the label:** N028 is now `progress: full`, `result: solved` (panel of three readers, 3:0).
+
+New for part A2: `paper/multilinear-llogl/` (main.tex, main.pdf, STATUS.md), the section "Part A2" in `AUDIT.md`, `code_integrator/a2_proposition31.py` and `.log`. On the sheet: Theorem 11(d), Theorem 12, the last line of the table on the first page, outline, credits, open list.
+
+The panel has judged both parts together. Every statement of part A2 on the sheet has passed the hostile audit and the blind reconstruction. The paper is a draft, its audit is pending.

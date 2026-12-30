@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Lemma 14, 60 random configurations:
+  min (w_xx+w_tt)/(scale) = 0.186894 (must be >= 0)
+  min -w_t/(c_1 * right side of (E1)), c_1 = 1/(400 sqrt(pi)) = 9.14311 (must be >= 1)
+  max relative error of -w_x(x,0) against T nu = 5.06e-14
+Lemma 13, m=2: min Laplace(w)/w = 0.0014946, max rel. error of the formula for V = 2.1e-15
+Lemma 13, m=3: min Laplace(w)/w = 0.0037508, max rel. error of the formula for V = 8.57e-15

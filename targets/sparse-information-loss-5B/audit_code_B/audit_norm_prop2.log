@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+q = (4.0, 2.0)  columns: J, cells, number of peaks, norm(|D|, separated)/J^2, norm(sparse)/J^3, quotient/J
+    8   154   4   1.0336   0.10308   0.09973
+   12   256   7   0.6890   0.08164   0.11849
+   16   398  11   0.5246   0.07131   0.13593
+   24   662  18   0.3626   0.05408   0.14917
+   32   986  26   0.2835   0.04531   0.15983
+q = (4.0, 4.0)  columns: J, cells, number of peaks, norm(|D|, separated)/J^2, norm(sparse)/J^3, quotient/J
+    8   154   4   1.3075   0.16822   0.12866
+   12   256   7   0.8833   0.13049   0.14773
+   16   398  11   0.6743   0.11074   0.16423
+   24   662  18   0.4704   0.08440   0.17943
+   32   986  26   0.3743   0.07177   0.19175
+
+real	1m25.441s
+user	3m34.389s
+sys	0m8.426s

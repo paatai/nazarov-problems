@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+400 random cases: min of [left - right] for |Phi(.,h)|: 0.03759; for s(.,h): 0.08347 (both must be >= 0)
+min of 2 int int D s/|Phi|^2 computed from the balance: 0 (must be >= 0 up to quadrature error); min s: 2.38e-09 > 0
+
+real	3m53.634s
+user	3m45.338s
+sys	0m8.248s
