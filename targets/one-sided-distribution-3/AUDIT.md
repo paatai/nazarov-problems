@@ -13,7 +13,7 @@ Written on 30 December 2026 by the integrator of `one-sided-distribution-5`, bec
 
 A second blind reader started and stopped without a result (nothing to report). Everything rests on Corollary B of N134 (`../semi-one-sided-7`, both checks passed).
 
-**Where it is used.** Theorem B (first text) and Theorem I (second text) of `../one-sided-distribution-5`: there J <= 4 + 2 kappa log M. So the first line of the table applies, in the range in which both checks are complete.
+**Where it is used.** Theorem B (first text) and Theorem I (second text) of `../one-sided-distribution-5`: there J <= 4 + 2 kappa log M. So the first line of the table applies, in the range in which both checks are complete. *(Later note, 30 December 2026, 15:50 PT: Theorem 1 is used for Theorems K, N, Q, T and Corollary M, too, always in a range in which its blind proof is complete. Theorem W of the seventh text there uses it for about M^{1/2} dyadic intervals. This is outside of the range of the blind proof. The exact statement is in Section 10.3 of `../one-sided-distribution-5/AUDIT.md`.)*
 
 **Not on the sheet.** Theorem 2 and Corollary 3 are not items of the sheet N130; this decision of 29 December is not changed. What is missing is a blind proof of Theorem 1 for J(1+log J)^3 > log^2(2+M).
 

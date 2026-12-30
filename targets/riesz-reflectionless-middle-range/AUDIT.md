@@ -112,7 +112,7 @@ N052 and N047: `partial`, unchanged. Part II of this record (all s with 1 < s �
 
 **What is settled for d = 3 now:** 1 < s < 7/5 + ε₀ and 2 − η(3) < s < 2. **What is open for d = 3:** 7/5 + ε₀ ≤ s ≤ 2 − η(3). Nothing new for d ≥ 4.
 
-**The computer-assisted part.** The matrix M(p;s) depends on two real variables and on s. It is an explicit function; the exponents and coefficients of the 309 terms are affine functions of s. It is verified with interval arithmetic that M(p;s) is positive definite and that H(p;s) > 0 for all p and for *all* s in [1.333, 1.4]; s is an interval variable, no sample values are used. Everything else is proved by hand and unchanged against Part I: the kernel, Theorem R and Theorem 2 are applied for each s separately.
+**The computer-assisted part.** The matrix M(p;s) depends on two real variables and on s. It is an explicit function; the exponents and coefficients of the 309 terms are affine functions of s. It is verified with interval arithmetic that M(p;s) is positive definite and that H(p;s) > 0 for all p and for *all* s in [1.333, 1.4]; s is an interval variable, no sample values are used. Everything else is proved by hand and unchanged against Part I: the kernel, Theorem R and Theorem 2 are applied for each s separately. *(More exactly: some conditions on the exponents of the 309 terms are checked by computer, too, in exact arithmetic; paper, Section 6.1.)*
 
 ## Claims and verdicts
 
@@ -141,17 +141,17 @@ In all programs s is an interval variable. The integrator ran the first program 
 | audit 2 (addition) | the second rigorous program is to be mentioned, and how far the same functions can be used beyond 7/5: see the by-product below | here, and in the paper, Section 6.4 |
 | blind reader | no correction | |
 
-**By-product of the hostile audit (Step 9 of the report; not used in the statements).** The functions are defined also for s > 7/5. The auditor's program verifies the matrix inequality also for all s in [1.4, 1.401], and the conditions on the exponents hold there. So ε₀ = 0.001 is possible in Theorem 3. The integrator ran the program for this interval as well (0 failures) and checked the conditions exactly. The other two programs were not applied to this interval. At s = 1.402 the matrix is not positive definite near infinity (smallest eigenvalue about −5·10⁻⁴; auditor and integrator, numerically).
+**By-product of the hostile audit (Step 9 of the report; not used in the statements).** The functions are defined also for s > 7/5. The auditor's program verifies the matrix inequality also for all s in [1.4, 1.401], and the conditions on the exponents hold there. So ε₀ = 0.001 is possible in Theorem 3. The integrator ran the program for this interval as well (0 failures) and checked the conditions exactly. The other two programs were not applied to this interval. At s = 1.402 the matrix is not positive definite near infinity (smallest eigenvalue about −5·10⁻⁴; auditor and integrator, numerically). *(Corrected by paper audit 2: at s = 1.402 it fails only for |p| between about 2.1 and 8.4; for |p| ≥ 9 and in the limit it is positive definite, numerically.)*
 
 The corrections of Part I are repeated in Section 5 of `constructor_R_NR2.md`; they do not change anything here.
 
 ## The paper
 
-New draft `paper/reflectionless-middle-range` (13 pages; two paper audits pending). It contains complete proofs of Theorem 3 and of the Corollary, except for facts quoted from the final papers `reflectionless-cubic-identity` (the range s ≤ 4/3, small scales, the square function bound, limits) and `riesz-max-principle` (Theorem E). Which proof was taken:
+New draft `paper/reflectionless-middle-range` (13 pages; two paper audits pending). *(Final since 15:50 PT on 30 December 2026: version 1.1, 14 pages, two independent paper audits.)* It contains complete proofs of Theorem 3 and of the Corollary, except for facts quoted from the final papers `reflectionless-cubic-identity` (the range s ≤ 4/3, small scales, the square function bound, limits) and `riesz-max-principle` (Theorem E). Which proof was taken:
 
 - *Constancy of the Riesz transform on μ:* the direct proof of the hostile auditor of Part I (Section 4 of his report), because it is shorter.
 - *Bounds of the kernel, exact square, identity:* in the form of the blind reconstruction of Part I (one vector field, one step), because it is shorter and needs no separate treatment of the terms.
-- *Changed by the integrator, and read by nobody else so far:* the conditions (4.5) for the kernel and the flux conditions (5.5). They are weaker and shorter than (H2) and (4.1) of `constructor_R_NR1.md`, which imply them. The identity was tested numerically for the functions of the certificate (`check_identity.py`, relative error 10⁻⁴⁰).
+- *Changed by the integrator, and read by nobody else so far:* the conditions (4.5) for the kernel and the flux conditions (5.5). *(Both paper auditors have checked them since then.)* They are weaker and shorter than (H2) and (4.1) of `constructor_R_NR1.md`, which imply them. The identity was tested numerically for the functions of the certificate (`check_identity.py`, relative error 10⁻⁴⁰).
 
 ## Files of Part II
 
@@ -185,3 +185,5 @@ N052 and N047: `partial`, unchanged. For d = 3 the open range is now 7/5 + ε₀
 ## Recorded (Part II)
 
 14:34 PT, 30 December 2026. Part II was published in commit 9d5132c28 (14:32 PT), with the draft paper `reflectionless-middle-range`. Entered: `problems.yaml` (N052, N047), `catalog/openness/B_riesz.md` (P092-Q2, P118-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in `STATUS.md` of `reflectionless-below-codimension-one`, `reflectionless-near-integers`, `riesz-max-principle` and `riesz-max-principle-integers`. N052 and N047 stay **partial**; no count changed.
+
+Added at 15:55 PT: the paper `reflectionless-middle-range` is final, published at 15:50 PT in commit 11726b6c9 (version 1.1, 14 pages; two independent paper audits, ACCEPT WITH FIXES, all fixes applied; no theorem, lemma or constant changed). Four notes in brackets are added above. Entered: `problems.yaml` (N052, one clause on what the computer checks), `catalog/openness/B_riesz.md` (P092-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and one word in `STATUS.md` of five papers. N052 and N047 stay **partial**; no count changed.

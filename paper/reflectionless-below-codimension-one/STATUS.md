@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-**30 December 2026, 14:32 PT: note on a later paper; this paper stays FINAL, `main.tex` and `main.pdf` are unchanged.** For d = 3 Question 1.2(a) of Jaye and Nazarov is now answered with yes for all 1 < s < 7/5 + ε₀, with some ε₀ > 0 that is not explicit (computer-assisted; `paper/reflectionless-middle-range`, draft of 30 December 2026; `targets/riesz-reflectionless-middle-range/AUDIT.md`, Part II; sheet N052, Theorem VI). So for d = 3 the open part of the range is now 7/5 + ε₀ ≤ s ≤ 2 − η(3), where η(3) is the number in Theorem 1 of this paper.
+**30 December 2026, 14:32 PT: note on a later paper; this paper stays FINAL, `main.tex` and `main.pdf` are unchanged.** For d = 3 Question 1.2(a) of Jaye and Nazarov is now answered with yes for all 1 < s < 7/5 + ε₀, with some ε₀ > 0 that is not explicit (computer-assisted; `paper/reflectionless-middle-range`, draft at that time, final since 15:50 PT; `targets/riesz-reflectionless-middle-range/AUDIT.md`, Part II; sheet N052, Theorem VI). So for d = 3 the open part of the range is now 7/5 + ε₀ ≤ s ≤ 2 − η(3), where η(3) is the number in Theorem 1 of this paper.
 
 **30 December 2026, 07:07 PT: note on a later paper.** Dated note in Section 1.1: for n = d − 1 the question of Tolsa has a positive answer without a lower mass bound; Theorem 3 is a step of the proof there (`paper/reflectionless-codimension-one-growth`, version 1.0, draft of 30 December 2026). One reference added; no theorem and no proof changed. `main.tex` md5 8afdd3d8dd97cb975d194266fb279572 (before: 5c0006421223ce76757730aef855971f), `main.pdf` 11 pages.
 

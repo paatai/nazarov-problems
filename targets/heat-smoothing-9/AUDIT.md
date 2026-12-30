@@ -104,4 +104,4 @@ No proof uses a program. All checks were made by automated readers, not by human
 ## Recorded
 Text D1: 30 December 2026, 14:47 PT. This folder (text D1) was published in commit 6de8abee7 (14:38 PT). Entered: `problems.yaml` (N213), `catalog/openness/G_prob_comb.md` (P125-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N213 stays **partial**; no count changed.
 
-Texts SC and STAR: (to be filled in by the coordinator: time, commit, files)
+Texts SC and STAR: 30 December 2026, 15:55 PT. Published at 15:50 PT in commit 0ba36fc9c. Entered: `problems.yaml` (N213), `catalog/openness/G_prob_comb.md` (P125-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N213 stays **partial**; no count changed.

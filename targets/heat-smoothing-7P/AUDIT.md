@@ -113,4 +113,4 @@ Audited text: `constructor_P2.md`, md5 c442b7f11aa2d5d975b7b93aef23d64f. It cont
 
 Added at 14:07 PT: the paper `heat-smoothing-duality-functional` is final since commit 10ea50e94 (13:19 PT; version 1.0, two independent paper audits). Entered: `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N213 stays **partial**; no count changed.
 
-Part P2: (to be filled in by the coordinator: time, commit, files)
+Part P2: 30 December 2026, 15:55 PT. Published at 15:50 PT in commit 0ba36fc9c. Entered: `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`; the text is not on the sheet and not in `problems.yaml`. N213 stays **partial**; no count changed.

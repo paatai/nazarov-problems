@@ -177,3 +177,5 @@ Added at 11:41 PT: the second paper is final since commit c515c254e (11:37 PT). 
 Added at 12:20 PT: the texts B4, B5 and CS2 were published in commit e2b602d21 (12:12 PT), with the draft papers `two-weight-polynomial-tests` and `two-weight-no-finite-certificate`. Entered: `problems.yaml` (N017), `catalog/openness/A1_bellman.md` (P043-Q1, P077-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N017 stays **partial**; no count changed.
 
 Added at 12:49 PT: the papers `two-weight-polynomial-tests` and `two-weight-no-finite-certificate` are final since commit 902a7a6a9 (12:46 PT). Entered: `problems.yaml` (N017, one hypothesis in item (g)), `catalog/openness/A1_bellman.md` (P043-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N017 stays **partial**; no count changed.
+
+Added at 15:55 PT: the texts B6, B7, B8 and B11 (local tests, Theorem 10 of the sheet) were published at 15:50 PT in commit d0b920d7c. Entered: `problems.yaml` (N017), `catalog/openness/A1_bellman.md` (P043-Q1, P077-Q1), `catalog/recheck/LOG.md` and `PROGRESS.md` (two entries each), `STATE.md`. N017 stays **partial**, literature status PARTIALLY SOLVED; no count changed.
