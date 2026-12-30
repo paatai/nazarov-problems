@@ -212,3 +212,43 @@ New: `Second verification, with another arithmetic (interval arithmetic in doubl
 
 Old: `coefficients (6.5)`
 New: `coefficients (6.4)`
+
+## Dated notes, 30 December 2026, 03:14 PT
+
+Old:
+```latex
+For $F\ne\{0\}$ Theorem~\ref{t:large} is new, except for bodies with a mirror hyperplane or a centre of symmetry.
+```
+New:
+```latex
+For $F\ne\{0\}$ Theorem~\ref{t:large} is new, except for bodies with a mirror hyperplane or a centre of symmetry. (Note added on 30 December 2026: since then the exceptional case has been settled for every $F$: $K$ is a ball there, too \cite{N110}. So for $\dim E\ge3$ no counterexample in $\R^d$ is invariant under a closed group $\Gamma\subset O(E)$ with an orbit of codimension at most one in $S(E)$.)
+```
+
+Old:
+```latex
+is not positive for all pairs of angles (we checked this only numerically), and the argument does not apply.
+```
+New:
+```latex
+is not positive for all pairs of angles (we checked this only numerically), and the argument does not apply. In \cite{N110} terms of order $4$ for $Sp(3)$ and of order $8$ for $F_4$ are used.
+```
+
+Old:
+```latex
+There derivatives of higher order of the sections near the orbit $Gq$ are used.
+```
+New:
+```latex
+There derivatives of higher order of the sections near the orbit $Gq$ are used. (Note added on 30 December 2026: for $P_K$ and $M_K$ constant on $S(E)$ this is true for every $F$ \cite{N110}. It is open whether it is sufficient, for $F\ne\{0\}$, that $P_K-M_K$ is constant near one orbit.)
+```
+
+Old:
+```latex
+\texttt{targets/constant-maximal-sections-2} (second proof for $SO(3)$)
+```
+New:
+```latex
+\texttt{targets/constant-maximal-sections-2} (second proof for $SO(3)$; dimensions $14$ and $26$ for $F\ne\{0\}$, file \texttt{constructor\_A9.md})
+```
+
+**The new sentences were not read by the paper auditors.** No theorem, proof or number of a statement changed.

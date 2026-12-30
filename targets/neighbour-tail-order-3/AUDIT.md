@@ -17,7 +17,7 @@ Text: `constructor_A.md`, md5 9a558745ec701703ac7cf18a360610b1; with the fixes: 
 | Theorem C: a proportion θ of N thin saddles with short near-connections costs Ce^{−AN} for every A, without regularity | VALID WITH FIX I1 | PROVED (with (V)) |
 | Corollaries 1, 2 | VALID; Corollary 1 uses (U) | not in the statements |
 
-**(U)** (N neighbours force ¾N thin saddles, `neighbour-tail-upper`, Theorem 1) and **(V)** (the chain of the N saddles meets fewer than N large squares, read off from the proof of Theorem 3.1 of `paper/allocation-tails`) were allowed as known in the blind reconstruction. (U) has no audit of its own; it was checked line by line in the hostile audit of the present text (issue I2) and once more by the integrator, who also compared the quoted Lemmas 4.1, 4.2 and Theorems 1.4, 4.3 with the arXiv text of the source. (V) was checked by the hostile auditor and by the integrator. Neither of them had a blind reconstruction.
+**(U)** (N neighbours force ¾N thin saddles, `neighbour-tail-upper`, Theorem 1) and **(V)** (the chain of the N saddles meets fewer than N large squares, read off from the proof of Theorem 3.1 of `paper/allocation-tails`) were allowed as known in the blind reconstruction. (U) has no audit of its own; it was checked line by line in the hostile audit of the present text (issue I2) and once more by the integrator, who also compared the quoted Lemmas 4.1, 4.2 and Theorems 1.4, 4.3 with the arXiv text of the source. (V) was checked by the hostile auditor and by the integrator. Neither of them had a blind reconstruction. (Added 30 December 2026: both auditors of the paper checked (U) and (V) line by line, too, and found no gap.)
 
 ## Files
 
@@ -31,7 +31,7 @@ Text: `constructor_A.md`, md5 9a558745ec701703ac7cf18a360610b1; with the fixes: 
 | `blind_reconstruction_A.md` | 6fd5f5b8b79cb2cc719b05039ff68f5c | blind reconstruction, level 1 (01:25–01:45 PT) |
 | `log_A.md`, `MAIN_READY.txt` | | log and summary of the constructor; the heuristic Steps 11–15 of the log are not audited and not used |
 
-## Which proof is printed (paper `paper/near-saddle-connections`, version 1.0)
+## Which proof is printed (paper `paper/near-saddle-connections`, version 1.1, FINAL, passed two independent paper audits; the numbers are those of version 1.0)
 
 | Paper | Proof | Source |
 |---|---|---|
@@ -60,7 +60,7 @@ I took no part in the checks of N066. I derived again: the blind proof of Theore
 
 ## Known and new
 
-Known: the estimates of Nazarov, Sodin and Volberg for the size of U and for long and deep gradient curves; the theorem of Khavinson and Neumann (conj(z) = r(z) has at most 5d−5 solutions, Proc. AMS 134 (2006)); Lavrentiev's theorem; the Melnikov integral for the separation of two separatrices and its non-vanishing along an exact connection (`paper/gef-basins`, Lemmas 3.3, 3.4). New as far as we can tell: (U), Theorems A, B, C, the two lemmas on cells. The hostile auditor made a short web search on 30 December 2026.
+Known: the estimates of Nazarov, Sodin and Volberg for the size of U and for long and deep gradient curves; the theorem of Khavinson and Neumann (conj(z) = r(z) has at most 5d−5 solutions, Proc. AMS 134 (2006)); Walsh's theorem on polynomial approximation on arcs (a case of Mergelyan's theorem); the Melnikov integral for the separation of two separatrices, and a polynomial perturbation for which it does not vanish along an exact connection (`paper/gef-basins`, Lemmas 3.3, 3.4; the polynomial in the printed proof of Theorem A is found in the same way); the description of neighbours by saddles (Nazarov, Sodin and Volberg, Section 12.3). New as far as we can tell: (U), Theorems A, B, C, the two lemmas on cells. The hostile auditor made a short web search on 30 December 2026.
 
 ## What is not proved
 

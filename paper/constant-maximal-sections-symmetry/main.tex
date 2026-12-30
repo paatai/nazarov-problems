@@ -106,7 +106,7 @@ Let $\R^d=E\oplus F$ with $\dim E\ge3$, and let $\Gamma\subset O(E)$ be a closed
 \end{enumerate}
 \end{theorem}
 
-For $F=\{0\}$ the exceptional case in (b) has been settled in \cite{N110}: $K$ is a ball there, too. (This is not proved in the present paper; for $\dim E=26$ the proof uses exact computer algebra. For bodies near a ball see \cite[Theorem~3]{CPMS}.) So \emph{no counterexample in $\R^d$, $d\ge3$, has a symmetry group with an orbit of codimension at most one in $\Sd$.} For $d=5$ this is new; for $d\ne5$ it was known. For $F\ne\{0\}$ Theorem~\ref{t:large} is new, except for bodies with a mirror hyperplane or a centre of symmetry.
+For $F=\{0\}$ the exceptional case in (b) has been settled in \cite{N110}: $K$ is a ball there, too. (This is not proved in the present paper; for $\dim E=26$ the proof uses exact computer algebra. For bodies near a ball see \cite[Theorem~3]{CPMS}.) So \emph{no counterexample in $\R^d$, $d\ge3$, has a symmetry group with an orbit of codimension at most one in $\Sd$.} For $d=5$ this is new; for $d\ne5$ it was known. For $F\ne\{0\}$ Theorem~\ref{t:large} is new, except for bodies with a mirror hyperplane or a centre of symmetry. (Note added on 30 December 2026: since then the exceptional case has been settled for every $F$: $K$ is a ball there, too \cite{N110}. So for $\dim E\ge3$ no counterexample in $\R^d$ is invariant under a closed group $\Gamma\subset O(E)$ with an orbit of codimension at most one in $S(E)$.)
 
 Some comments may be useful.
 
@@ -116,7 +116,7 @@ Some comments may be useful.
 
 (3) In Theorem~\ref{t:polar} and Theorem~\ref{t:matrices} one cannot conclude that $K$ is a ball, because every $O(E)$-invariant body satisfies the hypotheses.
 
-(4) The two groups in the exceptional case of Theorem~\ref{t:large}(b) belong to the same family as those in Theorem~\ref{t:matrices}. Our proof of Theorem~\ref{t:matrices} compares terms of second order. For these two groups the quadratic form of Proposition~\ref{p:form} is not positive for all pairs of angles (we checked this only numerically), and the argument does not apply.
+(4) The two groups in the exceptional case of Theorem~\ref{t:large}(b) belong to the same family as those in Theorem~\ref{t:matrices}. Our proof of Theorem~\ref{t:matrices} compares terms of second order. For these two groups the quadratic form of Proposition~\ref{p:form} is not positive for all pairs of angles (we checked this only numerically), and the argument does not apply. In \cite{N110} terms of order $4$ for $Sp(3)$ and of order $8$ for $F_4$ are used.
 
 \subsection{What was known}\label{ss:known}
 Each of the two conditions alone has solutions that are not balls. For constant $P_K$ this goes back to Blaschke, see \cite{Gar06}; for constant $M_K$ it was proved by Nazarov, Ryabogin and Zvavitch \cite{NRZ13,NRZ14}. According to the update of Gardner's book from September 2026, parts (ii) and (iii) of its Problem~8.9 ``appear to be open'' \cite[p.~37]{Gar26}; part~(ii) is Bonnesen's question \cite[Section~4]{GRYZ12}. Near the ball the question has been answered for some classes of bodies: for bodies whose support functions are spherical polynomials of bounded degree if $d=3$ \cite[Theorem~D]{CS}, and for bodies whose support functions are close to $1$ on a certain large complex neighbourhood of the sphere \cite[Theorem~1.4]{RAP}.
@@ -877,7 +877,7 @@ If $\Gamma_0$ is transitive on $S(E)$, then $-x\in\Gamma_0x$ for all $x\in E$, a
 
 (1) Bonnesen's question is open in every dimension $d\ge3$, also for bodies near the ball. For $d=3$ the symmetry group of a counterexample is finite and contains no reflection and no point reflection; see \cite[Theorem~A]{CS}.
 
-(2) Is Theorem~\ref{t:matrices} true for $Sp(3)$ and $F_4$ if $F\ne\{0\}$? For $F=\{0\}$ see \cite{N110}. There derivatives of higher order of the sections near the orbit $Gq$ are used.
+(2) Is Theorem~\ref{t:matrices} true for $Sp(3)$ and $F_4$ if $F\ne\{0\}$? For $F=\{0\}$ see \cite{N110}. There derivatives of higher order of the sections near the orbit $Gq$ are used. (Note added on 30 December 2026: for $P_K$ and $M_K$ constant on $S(E)$ this is true for every $F$ \cite{N110}. It is open whether it is sufficient, for $F\ne\{0\}$, that $P_K-M_K$ is constant near one orbit.)
 
 (3) Theorem~\ref{t:polar} does not apply to polar actions for which $-x\notin Gx$ for some $x$. For the irreducible actions of this kind the Weyl group is of type $A_n$ with $n\ge2$, $D_n$ with odd $n\ge5$, or $E_6$. The simplest cases are the groups of Theorem~\ref{t:large}(b) and the actions of $SO(n)$ and $SU(n)$ by conjugation on the Hermitian $n\times n$ matrices with trace zero, $n\ge4$. We do not know whether these bodies can be counterexamples.
 
@@ -938,7 +938,7 @@ H.~F. M\"unzner, \emph{Isoparametrische Hyperfl\"achen in Sph\"aren}, Math. Ann.
 H.~F. M\"unzner, \emph{Isoparametrische Hyperfl\"achen in Sph\"aren. II. \"Uber die Zerlegung der Sph\"are in Ballb\"undel}, Math. Ann. \textbf{256} (1981), no.~2, 215--232.
 
 \bibitem[N110]{N110}
-Curated by Paata Ivanisvili, \emph{Constant maximal sections together with constant projections}, problem sheet N110 of a collection of open problems found in the papers of F.~Nazarov, December 2026. The proofs that are mentioned here are in the folders \texttt{targets/maximal-sections-cartan} (dimensions $14$ and $26$) and \texttt{targets/constant-maximal-sections-2} (second proof for $SO(3)$) of the collection.
+Curated by Paata Ivanisvili, \emph{Constant maximal sections together with constant projections}, problem sheet N110 of a collection of open problems found in the papers of F.~Nazarov, December 2026. The proofs that are mentioned here are in the folders \texttt{targets/maximal-sections-cartan} (dimensions $14$ and $26$) and \texttt{targets/constant-maximal-sections-2} (second proof for $SO(3)$; dimensions $14$ and $26$ for $F\ne\{0\}$, file \texttt{constructor\_A9.md}) of the collection.
 
 \bibitem[NRZ13]{NRZ13}
 F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{Non-uniqueness of convex bodies with prescribed volumes of sections and projections}, Mathematika \textbf{59} (2013), no.~1, 213--221; arXiv:1112.3976. Page numbers refer to the arXiv version.

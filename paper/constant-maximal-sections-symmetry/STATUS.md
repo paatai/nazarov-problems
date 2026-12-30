@@ -4,6 +4,9 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**Dated notes of 30 December 2026, 03:14 PT; the paper stays FINAL.** The exceptional case of Theorem 1.4(b), Sp(3) and F₄ on a proper subspace, is settled in `targets/constant-maximal-sections-2` (text A9; hostile audit and blind reconstruction passed; sheet N110, item (ix)(3)). The paper says so now after Theorem 1.4, in comment (4), in question (2) of Section 11 and in the reference [N110]. **The new sentences were not read by the paper auditors.** No theorem, proof or number of a statement changed. Exact text: `REVISIONS.md`.
+`main.tex` md5 `349777365766bc02aaeb801583004af4` (version 1.0 without the notes: `4326a9e4928b6c55e316ecddc0fea2c3`), `main.pdf` md5 `ab4b37ac4620f544ac47c52288082e0c`, 19 pages; no errors, no undefined references, no overfull boxes.
+
 - **Title:** Convex bodies with partial symmetries, constant maximal sections and constant projections. **Version:** 1.0, 30 December 2026, 02:24 PT (draft 1: 01:27 PT). **Pages:** 19, 25 references, `amsart`.
 - **Problem:** N110 (Bonnesen's question). **The question stays open**; the abstract, Sections 1.1, 1.2 (1) and 11 say so.
 - **Target:** `targets/constant-maximal-sections-2/` (text A5).
