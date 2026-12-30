@@ -1,0 +1,1177 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The exponent in Nazarov's quantitative Zygmund theorem},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\dl}{\mathfrak{d}}
+\newcommand{\ka}{\varkappa}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\cl}{cl}
+
+\begin{document}
+
+\title[The exponent in Nazarov's Zygmund theorem]{The exponent in Nazarov's quantitative Zygmund theorem}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 29 December 2026}
+
+\subjclass[2020]{Primary 42A55; Secondary 42A05, 26D05, 42A61}
+\keywords{Zygmund theorem, lacunary Fourier series, uncertainty principle, Tur\'an lemma, Remez-type inequality, exponential sums, logarithmic integrability}
+
+\begin{abstract}
+Let $\Lambda$ be a set of integers such that every nonzero integer has at most $R$ representations as a difference of two elements of $\Lambda$, $R\ge1$. By theorems of Zygmund and Nazarov, $\|f\|_2^2\le C(E,\Lambda)\int_E|f|^2$ for all $f\in L^2(\T)$ with spectrum in $\Lambda$ and all sets $E\subset\T$ of positive measure, and $C(E,\Lambda)$ can be bounded in terms of $R$ and $|E|$. We prove that
+\[
+\log C(E,\Lambda)\le C\,\frac R{|E|}\,\log^{17}\frac{2eR}{|E|}
+\]
+with an absolute constant $C$. So the best exponent of $1/|E|$, which was known to lie between $1$ and $2$, is $1$. As a consequence, the integral of $\log^s(1+1/|f|)$ is bounded in terms of $s$ and $R$ for every $s<1$ if $\|f\|_2=1$; for $s=1$ it can be infinite. The main tool is a local inequality of Remez type. Let $p$ be a sum of $n$ exponentials with arbitrary real frequencies, let $W$ be an interval and $5W$ the concentric interval of five times the length. If $|p|\le1$ on $5W$ outside a set of relative measure at most $\varrho\le\frac1{100}$, then $|p|\le\exp\{C(n\varrho+1)\log^{14}(en)\}$ on $W$. Tur\'an's lemma gives only $e^{Cn}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}
+Let $\T=\R/\Z$, let $|\cdot|$ denote Lebesgue measure on $\T$ or on $\R$, and let $\|\cdot\|$ be the norm of $L^2(\T)$. For $\Lambda\subset\Z$ put
+\[
+R(\Lambda)=\sup_{r\ne0}\#\{(\lambda,\lambda')\in\Lambda^2:\lambda-\lambda'=r\},
+\]
+and let $L^2_\Lambda$ be the space of all $f\in L^2(\T)$ with spectrum in $\Lambda$, that is, with $\hat f(k)=0$ for $k\notin\Lambda$. For a measurable set $E\subset\T$ of positive measure let $C(E,\Lambda)$ be the least constant in the inequality
+\begin{equation}\label{eq:zyg}
+\|f\|^2\le C(E,\Lambda)\int_E|f|^2\,dx\qquad(f\in L^2_\Lambda).
+\end{equation}
+Zygmund \cite{Zy} proved that $C(E,\Lambda)<\infty$ if $R(\Lambda)<\infty$. Nazarov \cite[Theorem~3.6]{N93} proved that $C(E,\Lambda)$ is then bounded in terms of $R(\Lambda)$ and $|E|$ alone: for every $\eps>0$
+\begin{equation}\label{eq:naz}
+C(E,\Lambda)\le\exp\Bigl\{\frac{B(\eps,R(\Lambda))}{|E|^{2+\eps}}\Bigr\}.
+\end{equation}
+As a consequence he obtained the ``logarithm summability'' theorem \cite[Corollary~3.7]{N93}: if $R(\Lambda)<\infty$ and $0\not\equiv f\in L^2_\Lambda$, then $\int_\T\log^{\frac12-\eps}(1+\frac1{|f|})\,dx<\infty$ for every $\eps>0$. About the sharpness of \eqref{eq:naz} he wrote \cite[\S3.4]{N93}:
+\begin{quote}
+As to the sharpness of Theorem 3.6, it is not so bad as one could think: from a result due to Mandelbrojt it follows that for each $\eps>0$ there exists a spectrum $\Lambda$ satisfying (3.1) for which the constant $C(E,\Lambda)$ cannot be taken less than $\exp\{B/\mu(E)^{1-\eps}\}$ even if we restrict ourselves to arcs $E\subset\T$.
+\end{quote}
+Here (3.1) is the condition $R(\Lambda)<\infty$, and $\mu$ is the measure denoted by $|\cdot|$ above. Let $\beta^*$ be the infimum of all $\beta>0$ with the following property: for every $R\ge1$ there is $B$ such that $C(E,\Lambda)\le\exp\{B|E|^{-\beta}\}$ for all $\Lambda$ with $R(\Lambda)\le R$ and all measurable $E$ with $|E|>0$. So $1\le\beta^*\le2$ by \cite{N93}. We determine $\beta^*$.
+
+\subsection{Results}\label{ss:results}
+
+\begin{theorem}\label{t:main}
+There is an absolute constant $C$ such that
+\begin{equation}\label{eq:main}
+\log C(E,\Lambda)\le C\,\frac R{|E|}\,\log^{17}\frac{2eR}{|E|}
+\end{equation}
+for all $R\ge1$, all $\Lambda\subset\Z$ with $R(\Lambda)\le R$ and all measurable $E\subset\T$ with $|E|>0$. Hence $\beta^*=1$.
+\end{theorem}
+
+The order $1/|E|$ is attained by a single spectrum, at all scales. The following proposition is elementary and does not use Mandelbrojt's theorem.
+
+\begin{proposition}\label{p:sharp}
+There are an absolute constant $c>0$ and a set $\Lambda\subset\Z$ with $R(\Lambda)=1$ such that for every $m\in(0,\frac12]$ there is a finite union of arcs $E\subset\T$ with $|E|=m$ and $\log C(E,\Lambda)\ge\frac cm$.
+\end{proposition}
+
+Similar statements are known for arcs $E$: with a set $\Lambda$ that depends on $m$ \cite[Proposition~6.2]{Iv1}, and with one set $\Lambda$ for a sequence $m_i\to0$ \cite[Proposition~6.3]{Iv1}. The proof of Proposition~\ref{p:sharp} uses the same functions.
+
+We do not know whether the logarithm in \eqref{eq:main} is needed.
+
+Theorem~\ref{t:main} gives a bound for the measure of the set where $f$ is small, and with it the answer to the question which powers of the logarithm are summable.
+
+\begin{theorem}\label{t:log}
+Let $R\ge1$, $R(\Lambda)\le R$, $f\in L^2_\Lambda$ and $\|f\|=1$.
+\begin{enumerate}
+\item[(i)] With an absolute constant $C$,
+\begin{equation}\label{eq:small}
+|\{x\in\T:|f(x)|\le e^{-t}\}|\le\frac{CR}t\,\log^{17}(2eRt^2)\qquad(t\ge1).
+\end{equation}
+\item[(ii)] For every $s\in(0,1)$ the integral $\int_\T\log^s\bigl(1+\frac1{|f|}\bigr)dx$ is bounded by a number that depends only on $s$ and $R$.
+\end{enumerate}
+For $s=1$ this is false: there are a set $\Lambda$ with $R(\Lambda)=1$ and a function $f\in C^\infty(\T)$, $f\not\equiv0$, with spectrum in $\Lambda$ such that $\int_\T\log\bigl(1+\frac1{|f|}\bigr)dx=\infty$.
+\end{theorem}
+
+The counterexample for $s=1$ is not new; it is the case $s=2$ of \cite[Theorem~1]{Iv2}. It answers a question of Havin, which Nazarov published in \cite[pp.~117--118]{N92}: is there a function $\varphi$ with $\varphi(x)\to\infty$ as $x\to\infty$ such that $\int_\T\varphi(1/|f|)\,dx<\infty$ for all nonzero $f\in L^2_\Lambda$ and all $\Lambda$ with $R(\Lambda)<\infty$, and can one take $\varphi(x)=\log(1+x)$? Nazarov gave a positive answer to the first part. By Theorem~\ref{t:log}, $\varphi(x)=\log^s(1+x)$ is possible if and only if $s<1$. More precisely, a nondecreasing function $\varphi$ with $\varphi(x)=\log x/(\log\log x)^a$ for large $x$ is possible for every $a>18$ (Section~\ref{s:log}), and by \cite[Theorem~1]{Iv2} it is not possible if $\varphi(x)=\log x/\log\log\log x$ for large $x$.
+
+The main step in the proof of Theorem~\ref{t:main} is a local estimate for exponential sums. We write $e(x)=e^{2\pi ix}$. For a bounded interval $W$ let $5W$ be the interval with the same centre and five times the length.
+
+\begin{theorem}\label{t:local}
+There is an absolute constant $C$ with the following property. Let $n\ge1$, let $p(x)=\sum_{j=1}^nc_je(\lambda_jx)$ with $c_j\in\C$, $\lambda_j\in\R$, let $W$ be a bounded interval, $0\le\varrho\le\frac1{100}$, and let $H\subset5W$ be a measurable set with $|H|\le\varrho\,|5W|$. Then
+\begin{equation}\label{eq:local}
+\sup_W|p|\le\exp\bigl\{C\,(n\varrho+1)\log^{14}(en)\bigr\}\,\sup_{5W\setminus H}|p| .
+\end{equation}
+\end{theorem}
+
+The frequencies $\lambda_j$ are arbitrary: they may form clusters at many different scales, and nothing is assumed about $p$ outside of $5W$. The well-known inequality of Tur\'an and Nazarov (see \eqref{eq:TN} below) bounds the loss by $e^{Cn}$, whatever $\varrho$ is. For Theorem~\ref{t:main} we need \eqref{eq:local} for small $\varrho$, down to $\varrho\approx\frac1n$. The term $n\varrho$ in \eqref{eq:local} is necessary, and so is a logarithm in the additive term (Section~\ref{s:sharp}). The proof gives the slightly better exponent $C(n\varrho\log^{14}(en)+\log^4(en))$. The powers $14$ and $17$ are not optimized.
+
+Finally, there is a better exponent if the differences of $\Lambda$ form a $\Lambda(q)$-set.
+
+\begin{theorem}\label{t:lp}
+Let $q>2$, $K\ge1$, $R\ge1$, and let $\Lambda\subset\Z$ satisfy $R(\Lambda)\le R$ and
+\begin{equation}\label{eq:lq}
+\|g\|_{L^q(\T)}\le K\|g\|\quad\text{for all }g\in L^2(\T)\text{ with spectrum in }\{\lambda-\lambda':\lambda,\lambda'\in\Lambda,\ \lambda\ne\lambda'\}.
+\end{equation}
+Then, with a constant $C(q)$ that depends only on $q$,
+\[
+\log C(E,\Lambda)\le C(q)\,n\log^{17}(2en),\qquad n=RK^2|E|^{-2/q},
+\]
+for all measurable $E\subset\T$ with $|E|>0$.
+\end{theorem}
+
+Under the same hypothesis Nazarov \cite{N95} proved a bound with the exponent $\frac4q+\eps$ in place of $\frac2q+\eps$; see also Sartori \cite[Theorem~4.3]{Sa}.
+
+\subsection{Idea of the proof}\label{ss:idea}
+\emph{Reduction to Theorem~\textup{\ref{t:local}}.} Nazarov enlarges $E$ step by step and controls $\int|f|^2$ on the larger set. We do the same with the sets $\{|f|\le e^t\}$: when $t$ grows by $g$, the measure of this set should grow by a factor $1+c$, and the total cost is governed by the quotients $g/c$. Let $E=\{|f|\le1\}$, $H=\T\setminus E$ and $n=R/|E|$. Nazarov's observation is that $\int_E|g|^2\ge\frac12|E|\,\|g\|^2$ for all $g\in L^2_\Lambda$ that are orthogonal to an exceptional subspace of dimension at most $4n$. Three facts lead from here to exponential sums.
+\begin{itemize}
+\item Near the points at which $H$ has density at most $c/n$ at all scales up to a certain $\sigma$, the function $f$ is bounded in mean square by a \emph{power} of $n$. For this we use about $512\,n$ random shifts of $f$ (Lemma~\ref{l:fill}).
+\item On intervals much shorter than $\sigma$, $f$ is then, up to an error that is a power of $n$, a sum of at most $16n$ exponentials. Their frequencies are chosen by averaging Gram determinants (Lemma~\ref{l:sel}).
+\item Around the other points there are intervals $W$ on which $H$ has a density $\varrho$ between $c/n$ and $\frac1{1000}$, and a comparable density on $5W$. Theorem~\ref{t:local} shows that $\log|f|\le C(n\varrho+1)\log^{14}(en)$ on most of $W$. So $E$ gains the part $\varrho$ of $W$ at a cost proportional to $\varrho n$, up to logarithms.
+\end{itemize}
+Thus the cost per relative gain is about $n$, and not $n^2$.
+
+\emph{The local theorem.} Let $|p|\le1$ on $5W\setminus H$. We fix a typical point $x\in W$: the set $H$ has density at most $C\varrho$ in every interval $[x\pm r]$, $|p(x)|\le1$, and the parts of $p$ that belong to certain groups of frequencies are not much smaller at $x$ than elsewhere. Let $u(r)=\log\sup_{[x\pm r]}|p|$. We have to bound $u(1)$, and we follow $u(r)$ as $r$ decreases to $0$. On an interval of length $r$, frequencies at a distance much smaller than $1/r$ cannot be distinguished, and groups of frequencies at a distance much larger than $1/r$ can be separated by a convolution. So at every scale $r$ the frequencies are divided into \emph{clusters}. A cluster is \emph{relevant} if its part of $p$ is almost as large as $p$ near $x$. Let $K$ be the number of the relevant clusters. There are two cases.
+\begin{itemize}
+\item \emph{$K$ is smaller than $c/\varrho$, up to logarithms.} On very short intervals the part of $p$ that belongs to one cluster is close to one exponential times a polynomial of moderate degree. So the uncertainty principle can be used with few \emph{different} frequencies (Lemma~\ref{l:few}). It shows that $p$ is small on all short intervals on which $H$ has a small density. The other short intervals have a density of at most $C\varrho K$ near $x$, up to logarithms. Now a linear version of the Remez inequality (Proposition~\ref{p:remez}) shows that a relevant cluster can be large there only if it has many frequencies, at least about $D/(\varrho K)$, where $D$ is the loss that we want to bound. We add this over the $K$ clusters and see that $D$ is at most $\varrho$ times the number of all frequencies. In fact only those frequencies count whose cluster at least doubles in a certain range of scales around $r$; the other ones form a polynomial times one exponential. So every frequency is counted at most $C\log^2(en)$ times at all scales together.
+\item \emph{$K$ is larger than $c/\varrho$, up to logarithms.} By the choice of $x$, every relevant cluster with few elements is large at $x$ itself. So $u(r)$ stays large at all smaller scales until all relevant clusters of a certain size have become parts of larger clusters. This requires about $1/\varrho$ mergers, and there are at most $n\log_2n$ mergers at all scales together.
+\end{itemize}
+
+\subsection{Related work and credit}\label{ss:credit}
+\emph{Zygmund's theorem.} With a logarithm in place of $\eps$ the bound \eqref{eq:naz} was stated by Kovrizhkin \cite[Lemma~1]{Ko}; the bound $\log C(E,\Lambda)\le CR^2/|E|^2$, without logarithm, is in \cite{N133}. The exponent $1$, up to logarithms, was known for special classes: for arcs $E$ it follows from a theorem of Mandelbrojt, which is quoted in \cite[\S4.3]{N93}; for unions of a bounded number of arcs, for spectra in intervals of bounded length, and for some sets with holes at many scales see \cite{Iv1}, \cite{Iv3}, \cite{N133}. For these classes the bounds of \cite{Iv1}, \cite{Iv3}, \cite{N133} have fewer logarithms than \eqref{eq:main}. For subclasses of spectra there are better exponents: $\frac4q+\eps$ if the differences of $\Lambda$ form a $\Lambda(q)$-set (Nazarov \cite{N95}; Sartori \cite[Theorem~4.3]{Sa} for integers $q$), and powers of $\log\frac2{|E|}$ if $\Lambda$ has Hadamard gaps \cite{N95}, \cite{Iv4}.
+
+\emph{Inequalities of Remez type.} The inequality \eqref{eq:TN} is due to Tur\'an for intervals and to Nazarov \cite[Theorem~1.5]{N93} for measurable sets; Friedland \cite{Fr} gives a recent proof with a different structure. For small removed sets two results without logarithms are known. Nazarov \cite{N00} proved that
+\[
+\|p\|_{L^q(\T)}\le e^{A(n-1)|\T\setminus E|}\,\|p\|_{L^q(E)}\qquad(0\le q\le2,\ |E|\ge\tfrac13)
+\]
+for trigonometric polynomials $p$ with $n$ terms on the circle, with an absolute constant $A$. There the frequencies are integers and $E$ is a subset of the whole period. In Theorem~\ref{t:local} the frequencies are arbitrary, and the inequality is local. Borwein and Erd\'elyi \cite{BE} considered sums $p(x)=a_0+\sum_{j\le n}a_je^{\lambda_jx}$ with real $a_j$ and $\lambda_j$. If $|p|\le1$ on $[-1,1]$ outside a set of measure $s$, $0<s\le\frac12$, then $|p(0)|\le e^{Cns}$; see also \cite[Theorem~14.5]{Er} for a sharper form if $ns$ is small. This is the analogue of Theorem~\ref{t:local} for the other half of the exponential systems. For algebraic polynomials the estimate goes back to Remez. Inequalities of Nikolskii type for sums with real frequencies, such as Lemma~\ref{l:point}(a), are also in \cite[Section~2]{Er}.
+
+\emph{What is taken from the literature.} The exceptional subspace, the use of shifts and the growth of $E$ in small steps are Nazarov's \cite{N93}, and so are the two theorems about exponential sums that we quote: \eqref{eq:TN} and the uncertainty principle \eqref{eq:UP}. Gram determinants of shifts were used in \cite{N133} for the bound $CR^2/|E|^2$. The choice of columns of a matrix with a probability proportional to their Gram determinant, which is behind Lemma~\ref{l:sel}, is known as volume sampling \cite{DRVW}. Theorems~\ref{t:main} and~\ref{t:local} are new as far as we can tell.
+
+\emph{Other proofs.} Three other proofs of a local estimate that gives $\beta^*=1$ are contained in the records of this project. One of them gives \eqref{eq:local} with $\log^{17}(en)$; the other two give $C_\eps n^\eps(n\varrho+1)$ in the exponent, for every $\eps>0$, and use only \eqref{eq:TN}, not the uncertainty principle. We describe them in Section~\ref{ss:other}.
+
+\subsection{Organization and conventions}
+Section~\ref{s:tools} contains the quoted theorems. In Section~\ref{s:red} Theorem~\ref{t:main} is deduced from Theorem~\ref{t:local}. Sections~\ref{s:remez} to~\ref{s:steps} contain the proof of Theorem~\ref{t:local}. Section~\ref{s:sharp} is about sharpness, Section~\ref{s:log} about small values, and Section~\ref{s:lp} about $\Lambda(q)$-sets. Section~\ref{s:rem} contains remarks and open questions.
+
+The letters $C,C_1,C_2,\dots$ and $c,c_1,c_2,\dots$ denote positive absolute constants; $C$ and $c$ may change from line to line. We write $\log^+a=\max(\log a,0)$, $\log^+0=0$, and $[z\pm r]=[z-r,z+r]$. For $n\ge1$ let $\cE_n$ be the set of all functions $p(x)=\sum_{j=1}^nc_je(\lambda_jx)$ with $c_j\in\C$, $\lambda_j\in\R$. Coefficients may be $0$, so $\cE_n\subset\cE_{n+1}$. The Fourier transform on $\R$ is $\hat g(\xi)=\int g(x)e(-\xi x)\,dx$. The \emph{spectrum} of a function is the support of its Fourier transform.
+
+\section{Tools}\label{s:tools}
+
+\subsection{Two theorems of Nazarov}\label{ss:quote}
+The first one is Tur\'an's lemma for measurable sets \cite[Theorem~1.5]{N93}: if $p\in\cE_n$, $I$ is a bounded interval and $G\subset I$ is a measurable set with $|G|>0$, then
+\begin{equation}\label{eq:TN}
+\sup_I|p|\le\Bigl(\frac{316\,|I|}{|G|}\Bigr)^{n-1}\sup_G|p| .
+\end{equation}
+The second one is the uncertainty principle on the line \cite[Theorem~2.2]{N93}: there is an absolute constant $A_0$ such that for all $g\in L^2(\R)$ and all measurable $S,\Sigma\subset\R$ of finite measure
+\begin{equation}\label{eq:UP}
+\int_\R|g|^2\le A_0e^{A_0|S||\Sigma|}\Bigl(\int_{\R\setminus S}|g|^2+\int_{\R\setminus\Sigma}|\hat g|^2\Bigr).
+\end{equation}
+
+\subsection{Exponential polynomials}\label{ss:exppol}
+Let $\Omega$ be a finite multiset of real numbers. We write $\#\Omega$ for the number of its elements, counted with multiplicity. Let $\cE(\Omega)$ be the space spanned by the functions $x^ke(\omega x)$, where $\omega\in\Omega$ and $0\le k<\operatorname{mult}_\Omega(\omega)$. It is invariant under translations. For $q\ge1$ let $\cE^*_q$ be the union of the spaces $\cE(\Omega)$ with $\#\Omega\le q$. So $\cE_q\subset\cE^*_q$, and $e(\omega x)$ times a polynomial of degree less than $q$ belongs to $\cE_q^*$. Every element of $\cE^*_q$ is a locally uniform limit of elements of $\cE_q$, because $x^ke(\omega x)$ is the limit of $\bigl(\frac{e(\eta x)-1}{2\pi i\eta}\bigr)^ke(\omega x)$ as $\eta\to0$. So \eqref{eq:TN} holds for all $p\in\cE^*_n$.
+
+\section{From the circle to the line}\label{s:red}
+
+In this section Theorem~\ref{t:main} is deduced from Theorem~\ref{t:local}. The argument works with any local estimate, and we formulate it in this way.
+
+\begin{definition}\label{d:adm}
+A function $F(n,\varrho)\ge0$ of the integer $n\ge1$ and of $\varrho\in(0,\frac1{100}]$, nondecreasing in each variable, is called \emph{admissible} if for all $n$ and $\varrho$, all $p\in\cE_n$, all bounded intervals $W$ and all measurable $H\subset5W$ with $|H|\le\varrho|5W|$ the following holds: if $|p|\le1$ on $5W\setminus H$, then $\frac1{|W|}\int_W|p|^2\le e^{2F(n,\varrho)}$.
+\end{definition}
+
+By Theorem~\ref{t:local} the function $F(n,\varrho)=C(n\varrho+1)\log^{14}(en)$ is admissible. For real $n\ge1$ put
+\begin{equation}\label{eq:Phi}
+\Phi_F(n)=\sup\Bigl\{\frac{F(\lfloor16n\rfloor,3\varrho)+\log(en)}\varrho:\ \frac1{2^{15}n}\le\varrho\le\frac1{500}\Bigr\}.
+\end{equation}
+This is a nondecreasing function of $n$, and $\Phi_F(n)\ge2^{15}n$.
+
+\begin{theorem}\label{t:red}
+There is an absolute constant $C$ such that for every admissible $F$, all $R\ge1$, all $\Lambda\subset\Z$ with $R(\Lambda)\le R$ and all measurable $E\subset\T$ with $|E|>0$
+\[
+\log C(E,\Lambda)\le C\log^3(2en)\,\Phi_F(2n),\qquad n=\frac R{|E|}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:main}} from Theorems~\textup{\ref{t:local}} and~\textup{\ref{t:red}}]
+Let $F(n,\varrho)=C(n\varrho+1)\log^{14}(en)$ and $n=R/|E|\ge1$. If $2^{-16}/n\le\varrho\le\frac1{500}$, then
+\[
+\frac{F(\lfloor32n\rfloor,3\varrho)+\log(2en)}\varrho\le C\log^{14}(32en)\Bigl(96n+\frac1\varrho\Bigr)+\frac{\log(2en)}\varrho\le Cn\log^{14}(2en).
+\]
+So $\Phi_F(2n)\le Cn\log^{14}(2en)$, and Theorem~\ref{t:red} gives \eqref{eq:main}. Let $\beta>1$ and $R\ge1$. The numbers $m^{\beta-1}\log^{17}\frac{2eR}m$, $0<m\le1$, are bounded; so \eqref{eq:main} gives $C(E,\Lambda)\le\exp\{B|E|^{-\beta}\}$ with $B=B(\beta,R)$. Hence $\beta^*\le1$. The inequality $\beta^*\ge1$ is contained in \cite{N93}, and also in Proposition~\ref{p:sharp}.
+\end{proof}
+
+The rest of this section is the proof of Theorem~\ref{t:red}. We fix $F$, $R$ and $\Lambda$.
+
+\subsection{Preliminaries}\label{ss:prel}
+Trigonometric polynomials with spectrum in $\Lambda$ are dense in $L^2_\Lambda$, so it is enough to prove \eqref{eq:zyg} for them. Let $f=\sum_{\lambda\in\Lambda_f}c_\lambda e(\lambda x)$ be such a polynomial, $f\not\equiv0$, where $\Lambda_f\subset\Lambda$ is finite and $c_\lambda\ne0$. If $|f|$ is constant, then $\|f\|^2=|E|^{-1}\int_E|f|^2$, and $\log\frac1{|E|}\le n\le\Phi_F(2n)$. So we may assume that $|f|$ is not constant. Then $|f|^2$ is a non-constant real trigonometric polynomial, its level sets are finite, and
+\[
+\nu_f(t)=|\{x\in\T:|f(x)|\le e^t\}|\qquad(t\in\R)
+\]
+is a continuous nondecreasing function with $\nu_f(t)=1$ for large $t$. For $s\in\R$ let $f_s=f(\cdot+s)$; this is an element of $L^2_{\Lambda_f}$.
+
+\begin{lemma}[Nazarov]\label{l:exc}
+\textup{(i)} For every measurable $E'\subset\T$ with $|E'|>0$ there is a subspace $V\subset L^2_{\Lambda_f}$ with $\dim V\le4R/|E'|$ such that $\int_{E'}|g|^2\ge\frac12|E'|\,\|g\|^2$ for all $g\in L^2_{\Lambda_f}$ orthogonal to $V$.
+
+\textup{(ii)} $\int_H|g|^2\le\bigl(|H|+(R|H|)^{1/2}\bigr)\|g\|^2$ for all $g\in L^2_{\Lambda_f}$ and all measurable $H\subset\T$.
+\end{lemma}
+
+\begin{proof}
+In the basis of the exponentials the quadratic form $\int_{E'}|g|^2$ has the matrix $|E'|\,\mathrm{Id}+T_0$, where $T_0$ is Hermitian and has the entries $\hat\one_{E'}(\lambda'-\lambda)$ for $\lambda\ne\lambda'$ and $0$ on the diagonal. Every $r\ne0$ is a difference $\lambda'-\lambda$ at most $R$ times. So the Hilbert--Schmidt norm satisfies
+\[
+\|T_0\|_{HS}^2\le R\sum_{r\ne0}|\hat\one_{E'}(r)|^2\le R\,|E'| .
+\]
+Hence $T_0$ has at most $4R/|E'|$ eigenvalues below $-\frac12|E'|$. For (i) let $V$ be the span of the corresponding eigenvectors. For (ii) use the same matrix for $H$ and $\|T_0\|\le\|T_0\|_{HS}\le(R|H|)^{1/2}$.
+\end{proof}
+
+\begin{proposition}[one step]\label{p:step}
+There is an absolute constant $C_0\ge1$ with the following property. Let $t\in\R$, $\nu=\nu_f(t)\in(0,1)$ and $n=R/\nu$. Then $\|f\|^2\le2e^{2t}$, or there are $g\ge0$ and $c\in(0,1]$ with
+\[
+\nu_f(t+g)\ge(1+c)\nu,\qquad g\le C_0\log^2(en)\,\Phi_F(n)\,c,\qquad c\ge\frac1{C_0n\log^2(en)} .
+\]
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:red}} from Proposition~\textup{\ref{p:step}}]
+Let $I=\int_E|f|^2$. As $f$ has only finitely many zeros, $I>0$. Define $t_0$ by $e^{2t_0}=2I/|E|$. By Chebyshev's inequality $\nu_f(t_0)\ge\frac12|E|$. We apply the proposition repeatedly, $t_{j+1}=t_j+g_j$, as long as $\nu_f(t_j)<1$ and $\|f\|^2>2e^{2t_j}$. Let $n=R/|E|$. In all steps $n_j=R/\nu_f(t_j)\le2n$, so
+\[
+g_j\le C_0\log^2(2en)\,\Phi_F(2n)\,c_j,\qquad\prod_j(1+c_j)\le\frac1{\nu_f(t_0)}\le\frac2{|E|}\le2n .
+\]
+Since $0<c_j\le1$, we have $\sum_jc_j\le2\sum_j\log(1+c_j)\le2\log(2n)$. The numbers $c_j$ have a positive lower bound, so the procedure stops, say at $t_J$, and then $\|f\|^2\le2e^{2t_J}$; if $\nu_f(t_J)=1$, this is clear. Hence
+\[
+\|f\|^2\le2e^{2t_0}e^{2(t_J-t_0)}\le\frac{4I}{|E|}\exp\bigl\{4C_0\log^3(2en)\,\Phi_F(2n)\bigr\} .
+\]
+Since $\frac4{|E|}\le4n$, this proves the theorem.
+\end{proof}
+
+In the rest of this section we prove Proposition~\ref{p:step}. We may replace $f$ by $e^{-t}f$ and assume $t=0$. We write
+\[
+E=\{|f|\le1\},\quad H=\T\setminus E,\quad\nu=|E|\in(0,1),\quad n=\frac R\nu\ge1,\quad\ell=\log(en),\quad\delta=\frac1{2^{15}n} .
+\]
+(The set $E$ in Theorem~\ref{t:red} does not occur any more.) $E$ is a finite union of closed arcs and points; let $E^\circ$ be its interior.
+
+\emph{The terminal case.} Let $1-\nu\le\delta$. Then $|H|\le\delta\le2^{-15}/R$, and by Lemma~\ref{l:exc}(ii) $\int_H|f|^2\le(2^{-15}+2^{-7.5})\|f\|^2\le\frac12\|f\|^2$. So $\|f\|^2\le2\int_E|f|^2\le2$, and the proposition holds. From now on we assume
+\begin{equation}\label{eq:nonterm}
+1-\nu>\delta .
+\end{equation}
+
+\subsection{The clean radius}
+For $z\in\T$ and $0<r\le\frac12$ let $D_r(z)=\frac1{2r}|H\cap[z\pm r]|$. If $z\in E^\circ$, then $r\mapsto D_r(z)$ is continuous on $(0,\frac12]$, it is $0$ for small $r$, and $D_{1/2}(z)=1-\nu>\delta$. Let $r(z)\in(0,\frac12)$ be the largest number such that $D_{r'}(z)\le\delta$ for all $r'\in(0,r(z)]$; so $D_{r(z)}(z)=\delta$. Let $\sigma\in(0,\frac12)$ be a median of $r$ on $E^\circ$, so that the sets
+\[
+E^1=\{z\in E^\circ:r(z)\ge\sigma\},\qquad E^2=\{z\in E^\circ:r(z)\le\sigma\}
+\]
+satisfy $|E^1|\ge\frac\nu2$ and $|E^2|\ge\frac\nu2$. Near the points of $E^1$ we bound $f$ in mean square. The windows on which $E$ grows are near the points of $E^2$.
+
+\subsection{Near the clean points}
+The following elementary observation provides linear relations with small coefficients.
+
+\begin{lemma}\label{l:select}
+Let $A\subset\C^{N}$ be a linear subspace of codimension at most $d$, let $\Pi$ be the orthogonal projection of $\C^N$ onto $A$, and let $u_1,\dots,u_N$ be the unit vectors. For all but at most $2d$ of the indices $i$ the vector $a=\Pi u_i\in A$ satisfies $a_i=|a|^2\ge\frac12$. For such an index the numbers $b_k=-a_k/a_i$ satisfy $\sum_{k\ne i}|b_k|^2\le1$.
+\end{lemma}
+
+\begin{proof}
+We have $a_i=\langle\Pi u_i,u_i\rangle=|\Pi u_i|^2\le1$ and $\sum_i\langle\Pi u_i,u_i\rangle=\dim A\ge N-d$. So at most $2d$ of these numbers are smaller than $\frac12$. If $a_i=|a|^2\ge\frac12$, then $\sum_{k\ne i}|b_k|^2=(a_i-a_i^2)/a_i^2=\frac1{a_i}-1\le1$.
+\end{proof}
+
+Let $N=\bigcup_{z\in E^1}(z-\frac\sigma4,z+\frac\sigma4)$.
+
+\begin{lemma}\label{l:fill}
+$\int_N|f|^2\,dx\le20M$, where $M=512\lceil n\rceil$.
+\end{lemma}
+
+\begin{proof}
+Let $t_1,\dots,t_M$ be independent and uniformly distributed in $[0,\frac\sigma4]$. If $z\in E^1$, then $\PP(z+t_k\in H)\le2D_{\sigma/4}(z)\le2\delta$. Let $E'$ be the set of the $z\in E^1$ with $z+t_k\in E$ for all $k$. The mean of $|E^1\setminus E'|$ is at most $2M\delta|E^1|\le\frac1{16}|E^1|$. So the event $\cG=\{|E'|\ge\frac\nu4\}$ has probability at least $\frac78$.
+
+Let $\cG$ hold, and let $V$ be the space of Lemma~\ref{l:exc}(i) for $E'$; so $\dim V\le16n$. Let $A$ be the space of the $a\in\C^M$ for which $g_a=\sum_ka_kf_{t_k}$ is orthogonal to $V$. Its codimension is at most $16n$. On $E'$ all the functions $|f_{t_k}|$ are at most $1$, so
+\[
+\|g_a\|^2\le\frac2{|E'|}\int_{E'}|g_a|^2\le2\Bigl(\sum_k|a_k|\Bigr)^2\le2M|a|^2\qquad(a\in A).
+\]
+By Lemma~\ref{l:select}, for all but at most $32n\le\frac M{16}$ indices $i$ there is $a\in A$ with $a_i=|a|^2\ge\frac12$. Call these $i$ \emph{selected}. We divide $g_a$ by $a_i$ and get for selected $i$
+\begin{equation}\label{eq:rel}
+f(x+t_i)=\sum_{k\ne i}b_kf(x+t_k)+h_i(x)\quad(x\in\T),\qquad\sum_{k\ne i}|b_k|^2\le1,\quad\|h_i\|^2\le\frac{2M}{a_i}\le4M .
+\end{equation}
+The set $E'$ and the space $V$, which is a spectral subspace, are symmetric functions of $(t_1,\dots,t_M)$, and everything depends measurably on these variables. The law of $(t_1,\dots,t_M)$ is symmetric. So the probability that $\cG$ holds and $1$ is not selected is at most $\frac1{16}$.
+
+Let $y\in N$, $|y-z|<\frac\sigma4$, $z\in E^1$. For given $t_1$ and $k\ge2$ the point $y-t_1+t_k$ is uniformly distributed in an interval of length $\frac\sigma4$ that is contained in $[z\pm\frac\sigma2]$, and $|H\cap[z\pm\frac\sigma2]|\le\sigma\delta$. So it lies in $H$ with probability at most $4\delta$. Since $4M\delta\le\frac18$, with probability at least $\frac78-\frac1{16}-\frac18\ge\frac12$ the event $\cG$ holds, $1$ is selected, and $y-t_1+t_k\in E$ for all $k\ge2$. Then \eqref{eq:rel} with $i=1$ and $x=y-t_1$ gives $|f(y)|^2\le2M+2|h_1(y-t_1)|^2$. We take the expectation over this event and get
+\[
+|f(y)|^2\le4M+4\,\EE\bigl[|h_1(y-t_1)|^2;\ \cG\text{ holds},\ 1\text{ is selected}\bigr].
+\]
+Integration over $y\in N$ gives $\int_N|f|^2\le4M+16M$.
+\end{proof}
+
+The set $N$ is open and contains $E^1$. So $|N|\ge\frac\nu2$, and $N=\T$ or every component of $N$ is an arc of length at least $\frac\sigma2$.
+
+\subsection{Selection of the frequencies}
+Let $\sigma_1=\frac\sigma{32}$ and $m=\lfloor16n\rfloor$. For $\lambda\in\Lambda_f$ let $\mathbf e_\lambda(x)=e(\lambda x)$. In this subsection we use the scalar product $\langle u,v\rangle=\frac1{\sigma_1}\int_0^{\sigma_1}u\bar v\,dx$ of $L^2([0,\sigma_1])$, and $\dist$ is the distance in this space.
+
+\begin{lemma}\label{l:sel}
+There is a space $T^*\subset L^2([0,\sigma_1])$, spanned by at most $m$ of the functions $\mathbf e_\lambda$, $\lambda\in\Lambda_f$, such that
+\begin{equation}\label{eq:dist}
+\sum_{\lambda\in\Lambda_f}|c_\lambda|^2\dist(\mathbf e_\lambda,T^*)^2\le Cn^5 .
+\end{equation}
+Let $\Pi^*$ be the orthogonal projection onto $T^*$, and $p_{x_0}(x)=\sum_\lambda c_\lambda e(\lambda x_0)(\Pi^*\mathbf e_\lambda)(x)$ for $x_0\in\T$. Then $p_{x_0}\in\cE_m$ for every $x_0$, and
+\begin{equation}\label{eq:window}
+\int_\T\frac1{\sigma_1}\int_0^{\sigma_1}|f(x_0+x)-p_{x_0}(x)|^2\,dx\,dx_0\le Cn^5 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $\#\Lambda_f\le m$, then we take all $\mathbf e_\lambda$. Let $\#\Lambda_f>m$.
+
+\emph{Relations between small shifts.} Let $E''=\{z\in\T:z+s\in N\text{ for all }s\in[0,\sigma_1]\}$. If $(a,b)$ is a component of $N$, then $(a,b-\sigma_1)\subset E''$, and $b-a\ge16\sigma_1$. So $|E''|\ge\frac{15}{16}|N|\ge\frac\nu4$. Let $V$ be the space of Lemma~\ref{l:exc}(i) for $E''$. Then $\dim V\le16n$, hence $\dim V\le m$. So for all $s_0,\dots,s_m\in[0,\sigma_1]$ there is a unit vector $a\in\C^{m+1}$ such that $\sum_ka_kf_{s_k}$ is orthogonal to $V$, and by Lemma~\ref{l:fill}
+\[
+\Bigl\|\sum_ka_kf_{s_k}\Bigr\|^2\le\frac2{|E''|}\sum_k\int_{E''}|f(z+s_k)|^2dz\le\frac8\nu(m+1)\cdot20M=:\kappa_1^2\le Cn^3 .
+\]
+We used $\frac1\nu\le n$.
+
+\emph{Gram determinants.} Let $D_l(s_1,\dots,s_l)$ be the Gram determinant of $f_{s_1},\dots,f_{s_l}$ in $L^2(\T)$. In the situation above some $|a_i|$ is at least $(m+1)^{-1/2}$. So the distance of $f_{s_i}$ from the span of the other $f_{s_k}$ is at most $(m+1)^{1/2}\kappa_1$, and
+\[
+D_{m+1}(s_0,\dots,s_m)\le(m+1)\kappa_1^2\sum_{i=0}^mD_m(s_0,\dots,s_{i-1},s_{i+1},\dots,s_m)\quad\text{for all }s_0,\dots,s_m\in[0,\sigma_1].
+\]
+Let $\operatorname{av}$ denote the mean value over the cube $[0,\sigma_1]^l$. Then
+\begin{equation}\label{eq:av}
+\operatorname{av}D_{m+1}\le(m+1)^2\kappa_1^2\,\operatorname{av}D_m .
+\end{equation}
+By the Cauchy--Binet formula
+\[
+D_l(s_1,\dots,s_l)=\frac1{l!}\sum_{\lambda_1,\dots,\lambda_l\in\Lambda_f}\prod_i|c_{\lambda_i}|^2\,\bigl|\det\bigl(e(\lambda_is_k)\bigr)_{i,k}\bigr|^2,
+\]
+and by Andr\'eief's identity the mean value of $|\det(e(\lambda_is_k))|^2$ is $l!\,G(\lambda_1,\dots,\lambda_l)$, where $G(\lambda_1,\dots,\lambda_l)=\det\langle\mathbf e_{\lambda_i},\mathbf e_{\lambda_j}\rangle$. So \eqref{eq:av} says
+\[
+\sum_{\lambda_0,\dots,\lambda_m}\prod_{i=0}^m|c_{\lambda_i}|^2\,G(\lambda_0,\dots,\lambda_m)\le(m+1)^2\kappa_1^2\sum_{\lambda_1,\dots,\lambda_m}\prod_{i=1}^m|c_{\lambda_i}|^2\,G(\lambda_1,\dots,\lambda_m).
+\]
+The right-hand side is positive, because $\#\Lambda_f\ge m$ and exponentials with different frequencies are linearly independent. If $G(\lambda_1,\dots,\lambda_m)=0$, then $G(\lambda_0,\dots,\lambda_m)=0$ for all $\lambda_0$. Hence there are $\lambda_1^*,\dots,\lambda_m^*$ with $G^*=G(\lambda_1^*,\dots,\lambda_m^*)>0$ and
+\[
+\sum_{\lambda_0}|c_{\lambda_0}|^2\,\frac{G(\lambda_0,\lambda_1^*,\dots,\lambda_m^*)}{G^*}\le(m+1)^2\kappa_1^2\le Cn^5 .
+\]
+The quotient is $\dist(\mathbf e_{\lambda_0},T^*)^2$ for the span $T^*$ of the $\mathbf e_{\lambda_i^*}$. This proves \eqref{eq:dist}. For fixed $x\in[0,\sigma_1]$ the function $x_0\mapsto f(x_0+x)-p_{x_0}(x)$ on $\T$ has the Fourier coefficients $c_\lambda(\mathbf e_\lambda-\Pi^*\mathbf e_\lambda)(x)$. By Parseval's formula and an integration over $x$ the left-hand side of \eqref{eq:window} is equal to the left-hand side of \eqref{eq:dist}.
+\end{proof}
+
+\subsection{Windows with a controlled density}
+In this subsection we also write $H$ for the periodic subset of $\R$ that corresponds to $H\subset\T$. Let $\vartheta=\frac1{1000}$, $M_0=\lceil\log_2\frac1\delta\rceil$ and $Q=320M_0$. So $M_0\le C\ell$.
+
+\begin{lemma}\label{l:win}
+For every $z\in E^2$ there is an interval $W$ with $|W|=r(z)/Q$, $5W\subset[z\pm2r(z)]$ and $\varrho_W:=|H\cap W|/|W|\ge\delta$ such that
+\begin{enumerate}
+\item[$(\alpha)$] $\varrho_W\le\vartheta$ and $|H\cap5W|\le2\varrho_W|5W|$, or
+\item[$(\beta)$] $\varrho_W=\vartheta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $r=r(z)$, $w=r/Q$, $W(t)=[t\pm\frac w2]$, and $D(t)=\frac1w|H\cap W(t)|$; this is a continuous function of $t$. The interval $[z\pm r]$ is the union of $2Q$ of the intervals $W(t)$ without common interior points, and $|H\cap[z\pm r]|=2r\delta$. So the mean of the corresponding numbers $D(t)$ is $\delta<\vartheta$. We choose one of these intervals, $W(t_1)$, with $D(t_1)\ge\delta$. If $D(t_1)>\vartheta$, then $D(t)=\vartheta$ for some $t$ between $t_1$ and the centre of another one with $D\le\delta$, and we have $(\beta)$. Let $D(t_1)\le\vartheta$. If $|H\cap5W(t_1)|\le2D(t_1)\cdot5w$, then we have $(\alpha)$. Otherwise one of the five intervals $W(t_1+iw)$, $|i|\le2$, satisfies $D(t_1+iw)>2D(t_1)$. If this number is larger than $\vartheta$, then $D(t)=\vartheta$ for some $t$ between $t_1$ and $t_1+iw$, and we have $(\beta)$. If not, then we put $t_2=t_1+iw$ and continue with $t_2$ in place of $t_1$. After $j$ such steps $\vartheta\ge D(t_{j+1})>2^j\delta$, so the procedure stops after at most $M_0$ steps. All points $t$ that occur satisfy $|t-z|\le r+2M_0w$, and $r+2M_0w+3w\le2r$.
+\end{proof}
+
+By Vitali's covering lemma for the arcs in $\T$ with centres $z\in E^2$ and radii $2r(z)$ (this is the whole circle if $2r(z)\ge\frac12$) there are finitely many points $z_i\in E^2$ such that these arcs are disjoint for $z=z_i$ and $\sum_i20r(z_i)\ge\frac\nu4$. Let $W_i$ be the interval of Lemma~\ref{l:win} for $z_i$. Then the $5W_i$ are disjoint arcs, $|5W_i|\le5\sigma/Q\le\frac{\sigma_1}2$, and
+\begin{equation}\label{eq:S}
+S:=\sum_i|W_i|\ge\frac\nu{80Q}\ge\frac\nu{C\ell} .
+\end{equation}
+
+\subsection{End of the proof of Proposition~\ref{p:step}}
+\emph{Exponential sums on the windows.} Let $c_i$ be the left end point of $5W_i$. If $x_0\in\T$ and $c_i\in x_0+[0,\frac{\sigma_1}2]$, then $5W_i\subset x_0+[0,\sigma_1]$. The $5W_i$ are disjoint, so for every $x_0$
+\[
+\sum_{i:\,c_i\in x_0+[0,\sigma_1/2]}\ \int_{5W_i}|f(y)-p_{x_0}(y-x_0)|^2dy\le\int_0^{\sigma_1}|f(x_0+x)-p_{x_0}(x)|^2dx .
+\]
+We integrate over $x_0\in\T$, use \eqref{eq:window} and divide by $\frac{\sigma_1}2$. For each $i$ we get the mean value of an integral over the $x_0$ with $c_i\in x_0+[0,\frac{\sigma_1}2]$, and the sum of these mean values is at most $Cn^5$. So there are $p_i\in\cE_m$ with
+\[
+\sum_i\int_{5W_i}|f-p_i|^2\le2\kappa_2^2,\qquad\kappa_2^2\le Cn^5 .
+\]
+Let $\kappa_3^2=4\kappa_2^2/(5S)$; so $\kappa_3^2\le Cn^7$ by \eqref{eq:S}. We call $i$ \emph{good} if $\int_{5W_i}|f-p_i|^2\le\kappa_3^2|5W_i|$. For the other $i$ the sum of the $|W_i|$ is at most $\frac S2$. So the sum of $|W_i|$ over the good $i$ is at least $\frac S2$.
+
+Let $i$ be good, $W=W_i$, $p=p_i$, $\varrho=\varrho_W$, $a_0=(20/\delta)^{1/2}$ and $X=\{y\in5W:|f-p|>a_0\kappa_3\}$. Then $|X|\le\frac\delta{20}|5W|=\frac\delta4|W|$, and on $5W\setminus(H\cup X)$ we have $|p|\le B:=1+a_0\kappa_3\le Cn^4$.
+
+\emph{Case $(\alpha)$.} Here $|H\cup X|\le(2\varrho+\frac\delta{20})|5W|\le3\varrho|5W|$, and $3\varrho\le3\vartheta<\frac1{100}$. As $F$ is admissible, the mean value of $|p|^2$ over $W$ is at most $B^2e^{2F(m,3\varrho)}$. So $|p|\le(4/\delta)^{1/2}Be^{F(m,3\varrho)}$ on $W$ outside a set of measure at most $\frac\delta4|W|$. Hence outside a set of measure at most $\frac\delta2|W|$
+\[
+|f|\le e^{g(\varrho)}\ \text{ on }W,\qquad g(\varrho):=F(m,3\varrho)+C_{10}\ell .
+\]
+As $|H\cap W|=\varrho|W|\ge\delta|W|$ and $|f|>1$ on $H$, we get
+\begin{equation}\label{eq:gaina}
+|\{y\in W:1<|f(y)|\le e^{g(\varrho)}\}|\ge\tfrac12\varrho|W| .
+\end{equation}
+
+\emph{Case $(\beta)$.} Here $|p|\le B$ on a subset of $W$ of measure at least $(1-\vartheta-\frac\delta4)|W|\ge\frac12|W|$. By \eqref{eq:TN}, $|p|\le632^{m-1}B$ on $W$, and $|f|\le e^{C_{11}n}$ on $W\setminus X$. So
+\begin{equation}\label{eq:gainb}
+|\{y\in W:1<|f(y)|\le e^{C_{11}n}\}|\ge(\vartheta-\tfrac\delta4)|W|\ge\tfrac12\vartheta|W| .
+\end{equation}
+
+\emph{Conclusion.} We divide the good $i$ into the class $(\beta)$ and the classes $(\alpha)$ with $\varrho_{W_i}\in[2^k\delta,2^{k+1}\delta)$, $0\le k<M_0$. For one of these at most $M_0+1$ classes the sum of the $|W_i|$ is at least $\frac S{2(M_0+1)}\ge\frac\nu{C\ell^2}$. The $W_i$ are disjoint, and the sets in \eqref{eq:gaina} and \eqref{eq:gainb} are disjoint from $E$.
+
+If it is the class $(\beta)$, then $\nu_f(C_{11}n)\ge\nu(1+c)$ with $c=\frac1{C\ell^2}$, and $C_{11}n\le C\ell^2\Phi_F(n)c$, because $\Phi_F(n)\ge2^{15}n$.
+
+If it is a class $(\alpha)$, then let $\varrho_0=\min(2^{k+1}\delta,\vartheta)$. So $\delta\le\varrho_0\le\frac1{500}$, $\frac12\varrho_0\le\varrho_{W_i}\le\varrho_0$ and $g(\varrho_{W_i})\le g:=F(m,3\varrho_0)+C_{10}\ell$ for all $i$ of the class. Hence $\nu_f(g)\ge\nu(1+c)$ with $c=\frac{\varrho_0}{C\ell^2}\ge\frac1{C_0n\ell^2}$, and by \eqref{eq:Phi} $g\le C_{10}\varrho_0\Phi_F(n)\le C\ell^2\Phi_F(n)c$. This proves Proposition~\ref{p:step}, and with it Theorem~\ref{t:red}. \qed
+
+\section{A linear Remez inequality}\label{s:remez}
+
+The inequality \eqref{eq:TN} loses a factor $e^{Cn}$ also if the exceptional set $I\setminus G$ is small. In this section we prove a bound that is linear in the product of the number of frequencies and the density of the exceptional set, if this set consists of intervals that are not too short.
+
+\subsection{A duality lemma}
+Let $P\in\cE_q^*$. The values of $P$ on an arithmetic progression satisfy linear relations with $q+1$ terms. The next lemma provides a relation that expresses $P(y)$ by values $P(y+j\tau)$ and avoids a given finite set $\mathcal B$ of indices $j$. Its price depends on the number of the forbidden indices, and not on $q$.
+
+\begin{lemma}\label{l:dual}
+Let $\#\Omega=q\ge1$, $N=4q$ and $\tau>0$. Let $\mathcal B\subset\Z$ be finite, $0\in\mathcal B$ and $b=\#\mathcal B$. There are numbers $a_j$, $j\in\Z$, such that $a_0=1$, $a_j=0$ for all $j\in\mathcal B\setminus\{0\}$ and for all $j$ with $\dist(j,\mathcal B)\ge N$, and
+\[
+\sum_ja_jP(y+j\tau)=0\quad\text{for all }P\in\cE(\Omega),\ y\in\R,\qquad\sum_j|a_j|^2\le e^{20b}.
+\]
+If $\mathcal B=\{0\}$, then one can achieve that $\sum_{j\ne0}|a_j|^2\le\frac49$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal V$ be the space of all polynomials $r(z)=\sum_{0\le i<N}r_iz^i$ that vanish at the points $e(\omega\tau)$, $\omega\in\Omega$, at least to the order $\operatorname{mult}_\Omega(\omega)$. If several $\omega$ give the same point, then we require the sum of the orders. So $\dim\mathcal V\ge N-q=\frac34N$. Let $(v_i)$ be an orthonormal basis of $\mathcal V$ in $L^2(\T)$ and
+\[
+F(x)=\frac1N\sum_i|v_i(e(x))|^2 .
+\]
+This is a trigonometric polynomial with $\hat F(k)=0$ for $|k|\ge N$. We have $0\le F\le1$, because $\sum_i|v_i(z)|^2$ is at most the corresponding sum for all polynomials of degree less than $N$, which is $N$ if $|z|=1$. Moreover $\int_\T F=\frac1N\dim\mathcal V\ge\frac34$. So $G=\{F\ge\frac12\}$ satisfies $|\T\setminus G|\le2\int_\T(1-F)\le\frac12$.
+
+\emph{The matrix $(\hat F(j-i))_{i,j\in\mathcal B}$.} Let $h(x)=\sum_{i\in\mathcal B}h_ie(ix)$ and $G'=\{x\in G:|h(x)|^2\le4\int_G|h|^2\}$. Then $|G'|\ge|G|-\frac14\ge\frac14$ by Chebyshev's inequality. We apply \eqref{eq:TN} to $h$, which has $b$ frequencies, on $[0,1]$ and get
+\[
+\sum_{i\in\mathcal B}|h_i|^2=\int_\T|h|^2\le1264^{2(b-1)}\cdot4\int_G|h|^2\le\frac1\delta\int_\T F|h|^2,\qquad\frac1\delta:=8\cdot1264^{2(b-1)} .
+\]
+The last integral is the quadratic form $\sum_{i,j\in\mathcal B}h_i\overline{h_j}\hat F(j-i)$. So this matrix is at least $\delta\,\mathrm{Id}$. Hence there are numbers $h_i$, $i\in\mathcal B$, with $\sum_i|h_i|^2\le\delta^{-2}$ and
+\begin{equation}\label{eq:bio}
+\sum_{i\in\mathcal B}h_i\hat F(j-i)=\begin{cases}1&(j=0),\\0&(j\in\mathcal B\setminus\{0\}).\end{cases}
+\end{equation}
+
+\emph{The numbers $a_j$.} Let $a_j$ be the Fourier coefficients of $Fh$, that is, $a_j=\sum_{i\in\mathcal B}h_i\hat F(j-i)$. By \eqref{eq:bio} we have $a_0=1$ and $a_j=0$ for $j\in\mathcal B\setminus\{0\}$, and $a_j=0$ if $|j-i|\ge N$ for all $i\in\mathcal B$. Since $0\le F\le1$,
+\[
+\sum_j|a_j|^2=\int_\T F^2|h|^2\le\int_\T F|h|^2=\sum_{j\in\mathcal B}\overline{h_j}\,a_j=\overline{h_0}\le\frac1\delta\le e^{20b}.
+\]
+As $Fh$ is $\sum_ja_jz^j$ at $z=e(x)$, and as $F=\frac1N\sum_iv_i\overline{v_i}$ vanishes at the points $z=e(\omega\tau)$ at least to the order $\operatorname{mult}_\Omega(\omega)$, we get $\sum_ja_jj^ke(j\omega\tau)=0$ for $0\le k<\operatorname{mult}_\Omega(\omega)$. We expand $(y+j\tau)^ke(\omega(y+j\tau))$ in powers of $j$ and obtain $\sum_ja_jP(y+j\tau)=0$ for all $P\in\cE(\Omega)$.
+
+\emph{The case $\mathcal B=\{0\}$.} Here $a_j=\hat F(j)/\hat F(0)$, $\hat F(0)\ge\frac34$, and $\sum_{j\ne0}|\hat F(j)|^2=\int_\T F^2-\bigl(\int_\T F\bigr)^2\le\int_\T(1-F)^2\le\int_\T(1-F)\le\frac14$.
+\end{proof}
+
+\begin{lemma}\label{l:point}
+Let $P\in\cE^*_q$ and $x\in\R$.
+
+\textup{(a)} $|P(x)|^2\le\frac{11q}d\int_{x-d}^{x+d}|P|^2$ for all $d>0$.
+
+\textup{(b)} Let $W=[w_1,w_2]$ be an interval with $x\in W$, let $s>0$, $W_s=[w_1-s,w_2+s]$, and let $B\subset\R$ be measurable. Then
+\[
+|P(x)|^2\le\frac{48q}s\,\exp\Bigl\{20+\frac{960\,q\,|B\cap W|}s\Bigr\}\int_{W_s\setminus(B\cap W)}|P|^2 .
+\]
+\end{lemma}
+
+So on $W$ only the values outside of $B$ are needed, and the price depends on $q|B\cap W|/s$, where $s$ is the length of two intervals next to $W$ on which $P$ is known everywhere.
+
+\begin{proof}
+For measurable $\psi\ge0$ and $\tau_0>0$
+\begin{equation}\label{eq:prog}
+\frac1{\tau_0}\int_{\tau_0}^{2\tau_0}\sum_{j\ne0}\psi(x+j\tau)\,d\tau\le\frac3{\tau_0}\int_\R\psi .
+\end{equation}
+Indeed, in the terms with $j\ge1$ we put $y=x+j\tau$. The point $y>x$ occurs for the $j$ with $\frac Y2\le j\le Y$, $Y=\frac{y-x}{\tau_0}$, and it gets the weight $\sum\frac1{j\tau_0}$ over these $j$. The sum is empty if $Y<1$, and otherwise it is at most $\frac1{\tau_0}(\frac Y2+1)\frac2Y\le\frac3{\tau_0}$. The terms with $j\le-1$ are treated in the same way.
+
+(a) Let $\tau_0=\frac d{8q}$ and $\mathcal B=\{0\}$. By Lemma~\ref{l:dual} and the Cauchy--Schwarz inequality $|P(x)|^2\le\frac49\sum_{0<|j|<4q}|P(x+j\tau)|^2$ for all $\tau\in[\tau_0,2\tau_0]$, and $|j\tau|<d$ for these $j$. We take the mean value over $\tau$, use \eqref{eq:prog} for $\psi=|P|^2\one_{[x-d,x+d]}$ and get the factor $\frac49\cdot\frac{24q}d<\frac{11q}d$.
+
+(b) Let $\tau_0=\frac s{8q}$. By \eqref{eq:prog} for $\psi=\one_{B\cap W}$ the mean number of the $j\ne0$ with $x+j\tau\in B\cap W$ is at most $24q|B\cap W|/s$. So there is a set $\mathcal T\subset[\tau_0,2\tau_0]$ with $|\mathcal T|\ge\frac{\tau_0}2$ such that for $\tau\in\mathcal T$ the set
+\[
+\mathcal B=\{0\}\cup\{j\in\Z:x+j\tau\in B\cap W\}
+\]
+has at most $1+48q|B\cap W|/s$ elements. We use Lemma~\ref{l:dual} for this set. If $a_j\ne0$ and $j\notin\mathcal B$, then $\dist(j,\mathcal B)<4q$. So $x+j\tau$ has a distance less than $4q\cdot2\tau_0=s$ from a point of $W$, and it is not in $B\cap W$. Hence
+\[
+|P(x)|^2\le e^{20\,\#\mathcal B}\sum_{j\ne0}\psi(x+j\tau),\qquad\psi=|P|^2\one_{W_s\setminus(B\cap W)} .
+\]
+We take the mean value over $\tau\in\mathcal T$. By \eqref{eq:prog} it is at most $e^{20+960q|B\cap W|/s}\cdot2\cdot\frac3{\tau_0}\int\psi$, and $\frac6{\tau_0}=\frac{48q}s$.
+\end{proof}
+
+\subsection{Exceptional sets that consist of intervals}
+\begin{proposition}\label{p:remez}
+Let $P\in\cE_q^*$, let $J$ be a bounded closed interval, $0<\ka\le\frac14$, $0<\beta\le\frac{\ka|J|}{16}$, and let $B\subset J$ be the union of finitely many intervals of length $\beta$ whose interiors are disjoint. Suppose that $|B|\le v|J|$, $v\le\frac12$, and $|P|\le1$ on $J\setminus B$. Put $T=\lceil\log_2\frac{|J|}\beta\rceil$. Then
+\[
+\log|P(x_0)|\le C_1\Bigl(\log(eq)+T+\frac{q\,v\,T^2}\ka\Bigr)\qquad\text{for all }x_0\in J\text{ with }\dist(x_0,\partial J)\ge\ka|J| .
+\]
+\end{proposition}
+
+\emph{Idea.} Suppose that $|P(x_0)|$ is very large. By Lemma~\ref{l:point}(b), $|P|$ is then large in the mean on all intervals of a certain length on at least one side of $x_0$. We cut the region on this side into short cells. The same argument for a cell in place of $x_0$ shows that $|P|$ is large in the mean on all \emph{shorter} intervals on at least one side of the cell. After at most $T$ steps the intervals are shorter than $\beta$. So most points of a set of measure about $\ka|J|$ have a distance of at most $\beta$ from $B$. This is impossible if $v$ is small.
+
+\begin{proof}
+If $v\ge\frac\ka{24}$, then \eqref{eq:TN} with $G=J\setminus B$ gives $\log|P|\le q\log632\le7q\le168\,\frac{qv}\ka$. Let $v<\frac\ka{24}$. We put $A=\log|P(x_0)|$ (we may assume $P(x_0)\ne0$) and
+\[
+K=64\,T,\qquad\Theta=4\sqrt K,\qquad s_i=2^{-i}\,\frac{\ka|J|}{4K},\qquad R_i=Ks_i\qquad(i\ge0).
+\]
+So $R_0=\frac{\ka|J|}4$. Let $i_1$ be the least $i\ge0$ with $s_i\le\beta$; so $i_1\le T$. Let $|P|_\Theta=\max(|P|,\Theta)$, and for an interval $I$ let $\langle I\rangle$ be the mean value of $|P|_\Theta^2$ over $I$; so $\langle I\rangle\ge\Theta^2=16K$. An interval $S$ is called \emph{$(i,\omega)$-large} if $\langle I'\rangle\ge e^{2(A-\omega)}$ for every closed interval $I'\subset S$ of length $s_i$.
+
+\emph{The first step.} Let $0\le y_1,y_2\le\frac{\ka|J|}2-s_0$ and $W=[x_0-y_1,x_0+y_2]$. Let $E_1$ and $E_2$ be the intervals of length $s_0$ next to $W$ on the left and on the right. On $W\setminus B$ we have $|P|\le1$, and $|W|\le\ka|J|=4Ks_0\le\frac14s_0\langle E_1\rangle$. So Lemma~\ref{l:point}(b) with $x=x_0$ and $s=s_0$ gives
+\[
+e^{2A}\le48q\,e^{20+960qv|J|/s_0}\bigl(\tfrac54\langle E_1\rangle+\langle E_2\rangle\bigr)\le e^{2\omega_0}\max(\langle E_1\rangle,\langle E_2\rangle),\qquad2\omega_0:=\log(108q)+20+\frac{3840\,qvK}\ka .
+\]
+This holds for all pairs $(y_1,y_2)$. The interval $E_1$ depends only on $y_1$, and $E_2$ only on $y_2$. So $\langle E_1\rangle\ge e^{2(A-\omega_0)}$ for all $y_1$, or $\langle E_2\rangle\ge e^{2(A-\omega_0)}$ for all $y_2$. In other words, one of the intervals $[x_0-\frac{\ka|J|}2,x_0]$ and $[x_0,x_0+\frac{\ka|J|}2]$ is $(0,\omega_0)$-large. Let $S^0$ be this interval, $\mathcal S_0=\{(S^0,\omega_0)\}$; its length is $2R_0$.
+
+\emph{From $i$ to $i+1$.} Let $0\le i<i_1$, and suppose that $\mathcal S_i$ is a finite set of pairs $(S,\omega)$ such that $S$ is an $(i,\omega)$-large interval of length at least $2R_i$. Let $(S,\omega)\in\mathcal S_i$. We cut $S$ from its left end point into cells $I_c=[\alpha_c,\alpha_c+s_i]$, $1\le c\le N_S=\lfloor|S|/s_i\rfloor$; a remainder of length less than $s_i$ may be left at the right end. Let
+\[
+S_c^L=[\alpha_c-R_i,\alpha_c],\qquad S_c^R=[\alpha_c+s_i,\alpha_c+s_i+R_i],\qquad\widehat I_c=S_c^L\cup I_c\cup S_c^R,\qquad b_c=|B\cap\widehat I_c| .
+\]
+\emph{Claim: one of the intervals $S_c^L$, $S_c^R$ is $(i+1,\omega_c)$-large with}
+\begin{equation}\label{eq:omc}
+2\omega_c=2\omega+21+1016\,\frac{q\,b_c}{s_{i+1}} .
+\end{equation}
+To prove this, let $0\le y_1,y_2\le R_i-s_{i+1}$, $W=[\alpha_c-y_1,\alpha_c+s_i+y_2]$, and let $E_1$, $E_2$ be the intervals of length $s_{i+1}$ next to $W$ on the left and on the right. Then $|W|\le2R_i+s_i=(4K+2)s_{i+1}\le\frac13s_{i+1}\langle E_1\rangle$. Put $\zeta=qb_c/s_{i+1}$. Lemma~\ref{l:point}(b) with $s=s_{i+1}$ gives for all $y\in I_c\cap B$
+\[
+|P(y)|^2\le48q\,e^{20+960\zeta}\bigl(\tfrac43\langle E_1\rangle+\langle E_2\rangle\bigr)\le112q\,e^{20+960\zeta}\,m_c,\qquad m_c:=\max(\langle E_1\rangle,\langle E_2\rangle) .
+\]
+On $J$ we have $|P|_\Theta^2\le\Theta^2+|P|^2\one_B$. As $|I_c\cap B|\le b_c$, $\Theta^2\le m_c$ and $s_i=2s_{i+1}$,
+\[
+\langle I_c\rangle\le\Theta^2+\frac{b_c}{s_i}\,112q\,e^{20+960\zeta}\,m_c\le\bigl(1+56\,\zeta\,e^{20+960\zeta}\bigr)m_c\le e^{21+1016\zeta}\,m_c .
+\]
+Since $\langle I_c\rangle\ge e^{2(A-\omega)}$, we get $\max(\langle E_1\rangle,\langle E_2\rangle)\ge e^{2(A-\omega_c)}$ for all pairs $(y_1,y_2)$. As in the first step this proves the claim.
+
+We say that the cell $I_c$ has the type $L$ if $S_c^L$ is $(i+1,\omega_c)$-large, and the type $R$ otherwise. Let $S_c$ be $S_c^L$ or $S_c^R$ accordingly; its length is $R_i=2R_{i+1}$. Let $\mathcal S_{i+1}$ be the set of all pairs $(S_c,\omega_c)$ for all cells of all $(S,\omega)\in\mathcal S_i$. Let $\mathcal U_i$ be the union of all $S$ with $(S,\omega)\in\mathcal S_i$. All intervals $S$ and $\widehat I_c$ that occur are contained in $[x_0\pm\ka|J|]\subset J$, because $\frac{\ka|J|}2+\sum_iR_i\le\frac{\ka|J|}2+2R_0=\ka|J|$.
+
+\emph{Almost nothing is lost.} Let $(S,\omega)\in\mathcal S_i$ and $z\in I_c\setminus\mathcal U_{i+1}$. If $1\le k\le K$, then the cell $I_{c-k}$ (if it exists) has the type $L$, because for the type $R$ the interval $S_{c-k}=S_{c-k}^R$ would contain $I_c$. In the same way $I_{c+k}$ has the type $R$. Let two different cells $I_c$ and $I_{c'}$ of $S$, $c<c'$, contain points that are not in $\mathcal U_{i+1}$. Then $c'-c=1$ or $c'-c>K$; for $2\le c'-c\le K$ the cell $I_{c+1}$ would have both types. So at most $2\frac{N_S}K+2$ cells of $S$ contain such points, and
+\[
+|S\setminus\mathcal U_{i+1}|\le\frac{2|S|}K+3s_i\le\frac{7|S|}{2K},
+\]
+because $|S|\ge2R_i=2Ks_i$.
+ A suitable subfamily of the intervals $S$ with $(S,\omega)\in\mathcal S_i$ has the union $\mathcal U_i$ and covers no point more than twice. Hence $|\mathcal U_i\setminus\mathcal U_{i+1}|\le\frac7K|\mathcal U_i|\le\frac{14\,\ka|J|}{64\,T}$, and after $i_1\le T$ steps
+\[
+|\mathcal U_{i_1}|\ge\frac{\ka|J|}2-\frac{14}{64}\,\ka|J|\ge\frac{\ka|J|}4 .
+\]
+
+\emph{The total loss.} For $z\in\mathcal U_{i_1}$ let $\omega(z)$ be the least $\omega$ with $z\in S$ for some $(S,\omega)\in\mathcal S_{i_1}$. We follow the cells that lead from $S^0$ to this $S$, one for every $i<i_1$. The distance of $z$ from the cell $I_c$ used at the step from $i$ to $i+1$ is at most $\sum_{k\ge i}R_k+\sum_{k>i}s_k\le2R_i+s_i$. So $\widehat I_c\subset[z\pm4R_i]$, and \eqref{eq:omc} gives
+\[
+2\omega(z)\le2\omega_0+21\,T+1016\,q\sum_{i<i_1}\frac{|B\cap[z\pm4R_i]|}{s_{i+1}} .
+\]
+We have $\int_\R|B\cap[z\pm4R_i]|\,dz=8R_i|B|\le16Ks_{i+1}v|J|$. So the mean value of the last sum over $z\in\mathcal U_{i_1}$ is at most $\frac{16Kv|J|T}{\ka|J|/4}=\frac{64KvT}\ka$. By Chebyshev's inequality there is a set $\mathcal U'\subset\mathcal U_{i_1}$ with $|\mathcal U'|\ge\frac{\ka|J|}8$ and
+\[
+2\omega(z)\le2\omega_1:=2\omega_0+21\,T+\frac{130048\,q\,vKT}\ka\qquad(z\in\mathcal U').
+\]
+
+\emph{End of the proof.} Suppose that $A>\omega_1+\log\Theta$. Let $z\in\mathcal U'$, and let $S\ni z$ be $(i_1,\omega(z))$-large. There is an interval $I'\subset S$ of length $s_{i_1}\le\beta$ with $z\in I'$, and $\langle I'\rangle\ge e^{2(A-\omega_1)}>\Theta^2$. So $|P|>\Theta\ge1$ at some point of $I'$. This point is in $B$, and $z\in B+[-\beta,\beta]$. Hence $\frac{\ka|J|}8\le|B+[-\beta,\beta]|\le3|B|\le3v|J|$, a contradiction to $v<\frac\ka{24}$. So $A\le\omega_1+\log\Theta$. Since $K=64T$, this is the assertion.
+\end{proof}
+
+\section{Few different frequencies and a set of small density}\label{s:few}
+
+In this section we combine the uncertainty principle \eqref{eq:UP} with a window function. The result is Lemma~\ref{l:few}. Let $n\ge3$ and
+\[
+\ell=\log(en),\qquad\alpha=1-\frac1\ell,\qquad\text{so}\quad\frac1\alpha=1+\frac1{\log n}\quad\text{and}\quad x^{1/\alpha}\le e^mx\ \text{ for }1\le x\le n^m .
+\]
+
+\begin{lemma}[window]\label{l:window}
+Let $J$ be an interval of length $\Delta$ and $0<\eta\le\frac14$. There is $\phi\in C_c^\infty(\R)$ with support in $J$ and $0\le\phi\le1$ such that $\phi(y)=1$ if $y\in J$ and $\dist(y,\partial J)\ge\eta\Delta$, and
+\[
+|\phi^{(k)}|\le\Bigl(\frac{4\ell\,k^{1/\alpha}}{\eta\Delta}\Bigr)^k\qquad(k\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $a_i=\frac{\eta\Delta}{2\ell}(i+1)^{-1/\alpha}$ for $i\ge0$. As $\sum_{k\ge1}k^{-1-t}\le1+\frac1t$ for $t>0$, we have $\sum_ia_i\le\frac{\eta\Delta}{2\ell}(1+\log n)=\frac{\eta\Delta}2$. Let $\chi_a=\frac1a\one_{[-a/2,a/2]}$, let $J_1$ be the set of the $y\in J$ with $\dist(y,\partial J)\ge\frac{\eta\Delta}2$, and let $\phi$ be the infinite convolution $\one_{J_1}*\chi_{a_0}*\chi_{a_1}*\cdots$; see \cite[Theorem~1.3.5]{Ho}. All convolutions together move a point by at most $\frac12\sum a_i\le\frac{\eta\Delta}4$. This gives the support and the set where $\phi=1$. For the $k$-th derivative we differentiate each of the factors $\chi_{a_0},\dots,\chi_{a_{k-1}}$ once. The derivative of $\chi_a$ is a measure of total mass $\frac2a$. So $|\phi^{(k)}|\le\prod_{i<k}\frac2{a_i}=\bigl(\frac{4\ell}{\eta\Delta}\bigr)^k(k!)^{1/\alpha}$.
+\end{proof}
+
+The next lemma says that the Fourier transform of $Q\phi$ is small at every point $\xi$ that is far from the spectrum $\Omega$ of $Q$, if $\Omega$ is not too dense around $\xi$. For $\xi\in\R$, $t>0$ let
+\[
+N(\xi,t)=\#\{\omega\in\Omega:|\omega-\xi|\le t\}
+\]
+(with multiplicities), and let $\dist(\xi,\Omega)$ be the distance of $\xi$ from the nearest element of $\Omega$.
+
+\begin{lemma}[damping]\label{l:damp}
+There is an absolute constant $c_*\in(0,\frac14]$ such that the following holds with $\gamma=\frac{c_*}\ell$. Let $Q\in\cE(\Omega)$, let $J$, $\Delta$, $\eta$, $\phi$ be as in Lemma~\ref{l:window}, $\xi\in\R$ and $t_*=\dist(\xi,\Omega)$. If
+\begin{equation}\label{eq:dampass}
+\gamma (\eta\Delta t_*)^\alpha\ge1\qquad\text{and}\qquad N(\xi,t)\le\frac\gamma{20}(\eta\Delta t)^\alpha\quad\text{for all }t\ge t_*,
+\end{equation}
+then
+\[
+\Bigl|\int_JQ(y)\phi(y)e(-\xi y)\,dy\Bigr|\le4\Delta\,\exp\bigl\{-\gamma (\eta\Delta t_*)^\alpha\bigr\}\,\sup_J|Q| .
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume $\xi=0$; otherwise we replace $Q$ by $Q(y)e(-\xi y)$. We construct a polynomial $\mathcal P$ with $\mathcal P(0)=1$ and $\mathcal P(D)Q=0$, $D=\frac1{2\pi i}\frac d{dy}$, and integrate by parts.
+
+\emph{The polynomial $\mathcal P$.} Put $b=\eta\Delta t_*$ and, for $i\ge0$,
+\[
+t_i=2^it_*,\qquad\Omega_i=\{\omega\in\Omega:t_i\le|\omega|<2t_i\},\qquad n_i=\#\Omega_i,\qquad m_i=\lceil \gamma (2^ib)^\alpha\rceil .
+\]
+By \eqref{eq:dampass}
+\begin{equation}\label{eq:mi}
+\gamma (2^ib)^\alpha\le m_i\le2\gamma (2^ib)^\alpha,\qquad n_i\le\frac\gamma{20}(2^{i+1}b)^\alpha\le\frac{m_i}{10} .
+\end{equation}
+If $n_i\ge1$, let $r_i$ be the polynomial of degree less than $n_i$ that interpolates $z^{-m_i}$ at the points of $\Omega_i$, with multiplicities (Hermite interpolation), and $f_i(z)=z^{m_i}r_i(z)$. If $n_i=0$, let $f_i=0$. So $1-f_i$ vanishes at every $\omega\in\Omega_i$ to the order of its multiplicity. Let
+\[
+\mathcal P=\prod_i(1-f_i),\qquad1-\mathcal P(z)=\sum_{k\ge1}d_kz^k ;
+\]
+there is no constant term, because all $m_i\ge1$. Then $\mathcal P(D)Q=0$, that is, $Q=\sum_kd_kD^kQ$. We multiply by $\phi$ and integrate by parts. As $|D^k\phi|\le|\phi^{(k)}|$, Lemma~\ref{l:window} gives
+\begin{equation}\label{eq:parts}
+\Bigl|\int_JQ\phi\Bigr|\le\Delta\,\sup_J|Q|\,\sum_{k\ge1}|d_k|\Bigl(\frac{4\ell\,k^{1/\alpha}}{\eta\Delta}\Bigr)^k .
+\end{equation}
+
+\emph{The size of $f_i$.} For a polynomial $f=\sum f_kz^k$ and $Z\ge0$ let $|f|(Z)=\sum|f_k|Z^k$. We claim that
+\begin{equation}\label{eq:fi}
+|f_i|(Z)\le6^{n_i}\Bigl(\frac{2Z}{t_i}\Bigr)^{m_i}\qquad(0\le Z\le t_i).
+\end{equation}
+Let $\omega_1,\dots,\omega_{n_i}$ be the elements of $\Omega_i$ and $m=m_i$. In Newton's form $r_i(z)=\sum_{l<n_i}\delta_l\prod_{j\le l}(z-\omega_j)$ the coefficient $\delta_l$ is the divided difference of $z^{-m}$ at $\omega_1,\dots,\omega_{l+1}$. It is equal to $(-1)^l\sum\omega_1^{-a_1}\cdots\omega_{l+1}^{-a_{l+1}}$, where the sum is over all integers $a_1,\dots,a_{l+1}\ge1$ with $a_1+\dots+a_{l+1}=m+l$. So $|\delta_l|\le2^{m+l}t_i^{-m-l}$. For $Z\le t_i$ the product contributes at most $(3t_i)^l$. Hence $|f_i|(Z)\le Z^m\sum_{l<n_i}2^{m+l}t_i^{-m-l}(3t_i)^l=(\frac{2Z}{t_i})^m\sum_{l<n_i}6^l$, which gives \eqref{eq:fi}.
+
+\emph{The sum in \eqref{eq:parts}.} We expand $1-\mathcal P=-\sum_{\mathcal I\ne\emptyset}(-1)^{\#\mathcal I}\prod_{i\in\mathcal I}f_i$, where $\mathcal I$ runs through the finite sets of indices. The powers of $z$ in $f_i$ lie between $m_i$ and $m_i+n_i-1\le2m_i$. Consider a product of monomials $z^{k_i}$, $i\in\mathcal I$, with $m_i\le k_i\le2m_i$. Let $k=\sum_{i\in\mathcal I}k_i$ and let $i'$ be the largest element of $\mathcal I$. As $\frac12\le\alpha\le1$, \eqref{eq:mi} gives for $i\le i'$
+\[
+m_i\le2\cdot2^{-(i'-i)/2}m_{i'},\qquad k\le2\sum_{i\le i'}m_i\le14\,m_{i'},\qquad\frac k{k_i}\le\frac{14\,m_{i'}}{m_i}\le28\cdot2^{i'-i} .
+\]
+So $\sum_{i\in\mathcal I}k_i\log\frac k{k_i}\le\sum_{i\le i'}4\cdot2^{-(i'-i)/2}m_{i'}\log(28\cdot2^{i'-i})\le Cm_{i'}\le Ck$. In other words, $k^k\le e^{Ck}\prod_{i\in\mathcal I}k_i^{k_i}$, and there is an absolute constant $C_3$ with
+\[
+k^{k/\alpha}\le C_3^k\prod_{i\in\mathcal I}k_i^{k_i/\alpha}\le\prod_{i\in\mathcal I}\bigl(C_3(2m_i)^{1/\alpha}\bigr)^{k_i} .
+\]
+Hence the sum in \eqref{eq:parts} is at most $\sum_{\mathcal I\ne\emptyset}\prod_{i\in\mathcal I}|f_i|(Z_i)$ with
+\[
+Z_i=\frac{4\ell\,C_3(2m_i)^{1/\alpha}}{\eta\Delta}\le\frac{4\ell\,C_3\cdot4\gamma \,2^ib}{\eta\Delta}=16\,C_3c_*\,t_i .
+\]
+Here we used $2m_i\le4\gamma (2^ib)^\alpha$ and $(4\gamma )^{1/\alpha}\le4\gamma $, which holds because $4\gamma \le1$. The constant $C_3$ does not depend on $c_*$. So we can choose $c_*$ so small that $32C_3c_*\le e^{-4}$. Then $Z_i\le t_i$, and by \eqref{eq:fi} and \eqref{eq:mi} $|f_i|(Z_i)\le6^{m_i/10}e^{-4m_i}\le e^{-3m_i}$. So the sum in \eqref{eq:parts} is at most
+\[
+\prod_i\bigl(1+e^{-3m_i}\bigr)-1\le\exp\Bigl(\sum_ie^{-3m_i}\Bigr)-1 .
+\]
+We have $m_i\ge m_0$ and $m_i\ge\max(1,\frac12\,2^{i/2}m_0)\ge\max(1,\frac12\,2^{i/2})$. So $\sum_ie^{-3m_i}\le e^{-m_0}\sum_ie^{-2m_i}\le e^{-m_0}$, and the sum in \eqref{eq:parts} is at most $e^{e^{-m_0}}-1\le4e^{-m_0}\le4\exp\{-\gamma b^\alpha\}$. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{l:few}
+There is an absolute constant $C_2$ with the following property. Let $Q\in\cE(\Omega)$, $q=\#\Omega\le n^4$, and let $N_0$ be the number of \emph{different} elements of $\Omega$. Let $J$ be an interval of length $\Delta$, $0<\eta\le\frac18$, let $H\subset J$ be measurable, $a\in\R$ and $1\le g\le n^3$. Suppose that $|Q|\le e^a$ on $J\setminus H$ and $|Q|\le e^{a+g}$ on $J$. Then
+\[
+\log|Q(y)|\le a+\log\frac{C_2\,q\,\ell}\eta+\frac{C_2\,\ell\,|H|}{\eta\Delta}\,\bigl(N_0\,g+q\bigr)
+\]
+for all $y\in J$ with $\dist(y,\partial J)\ge2\eta\Delta$.
+\end{lemma}
+
+The factor $\frac{|H|}{\eta\Delta}$ is small if $H$ has a small density in $J$. It is multiplied by $N_0g+q$: the a priori bound $g$ counts only for the \emph{different} frequencies, and the number $q$ of all frequencies enters without a factor $g$. In the application $Q$ is a sum of a few exponentials times polynomials.
+
+\begin{proof}
+Let $\phi$ be the function of Lemma~\ref{l:window} and $f=Q\phi$. Let $\gamma=\frac{c_*}\ell$ be as in Lemma~\ref{l:damp}.
+
+\emph{The set $\Sigma$.} Let $t_0=C_4\ell g^{1/\alpha}/(\eta\Delta)$. As $(\ell C_4)^\alpha\frac{c_*}\ell=c_*C_4^\alpha\ell^{-1/\ell}\ge c_*C_4^{1/2}e^{-1}$, we can fix the absolute constant $C_4$ so large that
+\begin{equation}\label{eq:t0}
+\gamma (\eta\Delta t_0)^\alpha\ge2g .
+\end{equation}
+Let $\Sigma=\Sigma_1\cup\Sigma_2$, where $\Sigma_1$ is the set of all $\xi$ with $\dist(\xi,\Omega)\le t_0$, and $\Sigma_2$ is the set of all $\xi$ with $N(\xi,t)>\frac\gamma{20}(\eta\Delta t)^\alpha$ for some $t>0$. Then $|\Sigma_1|\le2N_0t_0$. For $\xi\in\Sigma_2$ we choose such a number $t=t_\xi$; so $t_\xi<\frac1{\eta\Delta}(20\,N(\xi,t_\xi)/\gamma)^{1/\alpha}$. By Vitali's covering lemma there are finitely many $\xi_i\in\Sigma_2$ such that the intervals $[\xi_i\pm t_{\xi_i}]$ are disjoint and $|\Sigma_2|\le7\sum_it_{\xi_i}$. As these intervals are disjoint, $\sum_iN(\xi_i,t_{\xi_i})\le q$. Since $\frac1\alpha\ge1$,
+\[
+|\Sigma_2|\le\frac7{\eta\Delta}\sum_i\Bigl(\frac{20\,N(\xi_i,t_{\xi_i})}\gamma\Bigr)^{1/\alpha}\le\frac7{\eta\Delta}\Bigl(\frac{20\,q}\gamma\Bigr)^{1/\alpha} .
+\]
+We have $\gamma^{-1/\alpha}\le C\ell$, $g^{1/\alpha}\le e^3g$ and $q^{1/\alpha}\le e^4q$. Hence
+\begin{equation}\label{eq:Sigma}
+|\Sigma|\le\frac{C\ell}{\eta\Delta}\,(N_0g+q) .
+\end{equation}
+
+\emph{The energy outside of $\Sigma$.} Let $\xi\notin\Sigma$ and $t_*=\dist(\xi,\Omega)$. Then $t_*>t_0$, and \eqref{eq:dampass} holds by \eqref{eq:t0} and the definition of $\Sigma_2$. Lemma~\ref{l:damp} gives $|\hat f(\xi)|\le4\Delta e^{a+g}\exp\{-\gamma (\eta\Delta t_*)^\alpha\}$. There are $N_0$ different elements of $\Omega$. So
+\[
+\int_{\R\setminus\Sigma}|\hat f|^2\le16\Delta^2e^{2a+2g}\cdot2N_0\int_{t_0}^\infty e^{-2\gamma (\eta\Delta t)^\alpha}dt\le\frac{32\Delta N_0}\eta\,e^{2a+2g-\gamma (\eta\Delta t_0)^\alpha}\int_0^\infty e^{-\gamma s^\alpha}ds\le\frac{C\ell\Delta N_0}\eta\,e^{2a},
+\]
+because the last integral is $\gamma ^{-1/\alpha}\Gamma(1+\frac1\alpha)\le C\ell$.
+
+\emph{Conclusion.} We have $\int_{\R\setminus H}|f|^2\le\Delta e^{2a}$. So \eqref{eq:UP} with $S=H$ gives $\int_\R|f|^2\le\frac{C\ell\Delta N_0}\eta\,e^{2a+A_0|H||\Sigma|}$. If $\dist(y,\partial J)\ge2\eta\Delta$, then $\phi=1$ on $[y\pm\eta\Delta]$, and Lemma~\ref{l:point}(a) with $d=\eta\Delta$ gives
+\[
+|Q(y)|^2\le\frac{11q}{\eta\Delta}\int_\R|f|^2\le\frac{Cq^2\ell}{\eta^2}\,e^{2a+A_0|H||\Sigma|} .
+\]
+With \eqref{eq:Sigma} this is the assertion.
+\end{proof}
+
+\section{Clusters of frequencies and the typical point}\label{s:clusters}
+
+\subsection{Extraction and Taylor approximation}
+Let $f\in\cE_n$, and let $S$ be a set of frequencies of $f$. We write $f_S$ for the part of $f$ with frequencies in $S$. The first lemma cuts out $f_S$ locally, if $S$ is separated from the other frequencies. The second one says that $f$ is locally close to a polynomial of moderate degree times one exponential, if all frequencies are close together.
+
+\begin{lemma}[extraction]\label{l:extr}
+For every $A\ge1$ there is $n_1(A)$ such that the following holds for $n\ge n_1(A)$. Let $f\in\cE_n$ and $|f(y)|\le(A(1+|y|))^n$ on $\R$. Let $S$ be a set of frequencies of $f$ with convex hull $[b_1,b_2]$, and let $\sigma>0$ be such that $b_2-b_1\le n\sigma$ and all other frequencies of $f$ have a distance of at least $\sigma$ from $[b_1,b_2]$. If $0<a\le1$, $a\sigma\ge n^4$ and $|y|\le3$, then
+\[
+|f_S(y)|\le C_5\,\ell\sup_{[y\pm a]}|f|+e^{-n^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $N=2n^3$ and let $\Psi$ be the convolution of $\one_{[b_1-\sigma/2,\,b_2+\sigma/2]}$ with $N$ factors $\frac N\sigma\one_{[-\sigma/(2N),\sigma/(2N)]}$. Then $\Psi=1$ on $[b_1,b_2]$, and $\Psi(\lambda)=0$ if the distance of $\lambda$ from $[b_1,b_2]$ is at least $\sigma$. Let $k(t)=\int\Psi(\lambda)e(\lambda t)\,d\lambda$. Then $f_S(y)=\int f(y-t)k(t)\,dt$ and
+\begin{equation}\label{eq:kernel}
+|k(t)|\le\min\Bigl\{(n+1)\sigma,\frac1{\pi|t|}\Bigr\}\cdot\min\Bigl\{1,\Bigl(\frac N{\pi\sigma|t|}\Bigr)^N\Bigr\} .
+\end{equation}
+We split the integral of $|k|$ at $|t|=\frac1{(n+1)\sigma}$ and at $|t|=\frac N\sigma$ and get $\|k\|_{L^1}\le C+\log(N(n+1))\le C_5\ell$. So the part of the integral with $|t|\le a$ gives the first term. If $|t|\ge a$, then $\frac N{\pi\sigma|t|}\le\frac{2n^3a}{\pi n^4|t|}\le\frac a{n|t|}$, and the other part is at most
+\[
+2\int_a^\infty(A(4+t))^n\,\frac1{\pi t}\Bigl(\frac a{nt}\Bigr)^Ndt\le(5A)^nn^{-N}\le e^{-n^2}\qquad(n\ge n_1(A)). \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Taylor approximation]\label{l:taylor}
+Let $n\ge n_1(A)$, $f\in\cE_n$ and $|f(y)|\le(A(1+|y|))^n$ on $\R$. Let all frequencies of $f$ lie in $[\lambda_0-\omega,\lambda_0+\omega]$. Let $0<a\le1$, $a\omega\ge n^4$, $|z|\le3$, $X\ge1$, $|f|\le X$ on $[z\pm a]$, $0<h\le\frac1{2\omega}$, and let $m\ge1$ be an integer. Then there is a polynomial $t(y)$ of degree less than $m$ with
+\[
+|f(y)-e(\lambda_0y)\,t(y)|\le C_6\,\ell\,X\,(h\omega)^m\qquad(|y-z|\le h).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $g(y)=f(y)e(-\lambda_0y)$, $N=2n^3$, and let $k$ be the kernel of the preceding proof for $[b_1,b_2]=[-\omega,\omega]$ and $\sigma=\omega$, that is,
+\[
+k(t)=\frac{\sin3\pi\omega t}{\pi t}\Bigl(\frac{\sin(\pi\omega t/N)}{\pi\omega t/N}\Bigr)^N .
+\]
+Then $g=g*k$, and $g(z+\zeta)=\int g(z-t)k(t+\zeta)\,dt$ for all complex $\zeta$. Let $|\zeta|\le\frac1\omega$. We use $|\sin v|\le\cosh(\operatorname{Im}v)$, $|\frac{\sin v}v|\le\cosh(\operatorname{Im}v)$ and $(\cosh\frac\pi N)^N\le C$. They give
+\[
+|k(t+\zeta)|\le C\min\Bigl\{\omega,\frac1{|t+\zeta|}\Bigr\}\min\Bigl\{1,\Bigl(\frac N{\pi\omega|t+\zeta|}\Bigr)^N\Bigr\},
+\]
+and $|t+\zeta|\ge\frac{|t|}2$ if $|t|\ge\frac2\omega$. As before, $\int|k(t+\zeta)|\,dt\le C\ell$, and the part of the integral for $g(z+\zeta)$ with $|t|>a$ is at most $e^{-n^2}$. Hence $|g(z+\zeta)|\le C\ell X$ for $|\zeta|\le\frac1\omega$. By Cauchy's estimates $|g^{(l)}(z)|/l!\le C\ell X\omega^l$. For the Taylor polynomial $t(y)=\sum_{l<m}\frac{g^{(l)}(z)}{l!}(y-z)^l$ the error on $|y-z|\le h$ is at most $\sum_{l\ge m}C\ell X(h\omega)^l\le2C\ell X(h\omega)^m$.
+\end{proof}
+
+\subsection{Setting}\label{ss:norm}
+In the rest of this section and in Section~\ref{s:steps} we prove Theorem~\ref{t:local}. We may assume
+\[
+W=[-\tfrac12,\tfrac12],\qquad I:=5W=[-\tfrac52,\tfrac52],\qquad0<|H|\le5\varrho,\qquad|p|\le1\ \text{ on }I\setminus H .
+\]
+(If $|H|=0$, then $|p|\le1$ on $I$ by continuity.) We may also assume that $p$ has exactly $n$ different frequencies with coefficients $\ne0$, because the right-hand side of \eqref{eq:local} increases with $n$. By \eqref{eq:TN} and $|I\setminus H|\ge4.95$ there is an absolute constant $A_1$ with
+\begin{equation}\label{eq:apriori}
+|p(y)|\le(A_1(1+|y|))^n\quad(y\in\R),\qquad|p|\le e^{7n}\quad\text{on }I .
+\end{equation}
+In particular, the theorem is clear if $n$ is bounded. So we assume $n\ge n_0$, where $n_0$ is a large absolute constant. We shall use without comment that $n_0$ is large when we compare powers of $\ell=\log(en)$, powers of $n$ and $e^{-n^2}$.
+
+\emph{Clusters.} For $\sigma>0$ let $\cP(\sigma)$ be the partition of the set of the frequencies of $p$ into the maximal groups in which neighbouring frequencies have a distance of at most $\sigma$. The elements of $\cP(\sigma)$ are called \emph{clusters}. For a frequency $\lambda$ let $\cl(\sigma,\lambda)$ be the cluster of $\cP(\sigma)$ that contains $\lambda$. If $\sigma\le\sigma'$, then every cluster of $\cP(\sigma')$ is a union of clusters of $\cP(\sigma)$. The convex hull of $S\in\cP(\sigma)$ has a length of at most $n\sigma$, and all frequencies outside of $S$ have a distance of more than $\sigma$ from it. So $S$ satisfies the hypotheses of Lemma~\ref{l:extr}. All clusters of all $\cP(\sigma)$ form a laminar family of at most $2n$ different sets.
+
+\emph{A priori bounds for parts of $p$.} Let $\sigma\ge n^4$ and let $S$ be a union of clusters of $\cP(\sigma)$. Then
+\begin{equation}\label{eq:apriori2}
+|p_S(y)|\le(4A_1(1+|y|))^n\qquad(y\in\R).
+\end{equation}
+Indeed, for one cluster we have $p_S=p*k$ with the kernel $k$ of Lemma~\ref{l:extr}, and $1+|y-t|\le(1+|y|)(1+|t|)$. By \eqref{eq:kernel} $\int(1+|t|)^n|k(t)|\,dt\le2^nC\ell+1\le\frac{4^n}n$. There are at most $n$ clusters. So Lemmas~\ref{l:extr} and~\ref{l:taylor} can be applied to $p$ and to all these sums $p_S$, with $A=4A_1$.
+
+\subsection{The typical point}
+\begin{lemma}\label{l:typ}
+There is a point $x\in W\setminus H$ with the following properties.
+\begin{enumerate}
+\item[(T1)] $|H\cap[x\pm r]|\le120\,\varrho\,r$ for $0<r\le2$.
+\item[(T2)] $|p_S(x)|\ge e^{-10\,\ell\,\#S}\sup_I|p_S|$ for all $\sigma>0$ and all $S\in\cP(\sigma)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If (T1) fails at $x\in W$, then $|H\cap[x\pm r]|>120\varrho r$ for some $r$. By Vitali's covering lemma the set of these $x$ has measure at most $6\sum_ir_i$ for certain disjoint intervals $[x_i\pm r_i]$ of this kind, up to an arbitrarily small error, and $6\sum r_i\le\frac{6\cdot5\varrho}{120\varrho}=\frac14$.
+
+In (T2) there are at most $2n$ different sets $S$. If $\#S=1$, then $|p_S|$ is constant. Let $\#S\ge2$ and let $Z$ be the set of the $y\in I$ with $|p_S(y)|<e^{-10\ell\#S}\sup_I|p_S|$. If $|Z|>0$, then \eqref{eq:TN} gives $1\le(\frac{1580}{|Z|})^{\#S-1}e^{-10\ell\#S}$, so $|Z|\le1580\,e^{-10\ell}$. The sum of these measures is at most $3160\,n(en)^{-10}\le\frac14$. Finally $|H|\le\frac1{20}$, and $\frac14+\frac14+\frac1{20}<|W|$.
+\end{proof}
+
+\emph{From now on we fix such a point $x$.} For $0<r\le2$ let
+\[
+B(r)=[x\pm r]\subset I,\qquad u(r)=\log\sup_{B(r)}|p|,\qquad u_+(r)=\max(u(r),0).
+\]
+The function $u$ is nondecreasing and continuous, $u\le7n$, and $u_+(r)\to0$ as $r\to0$, because $|p(x)|\le1$. Since $W\subset B(1)$, we have to bound $u(1)$.
+
+\section{Proof of the local theorem}\label{s:steps}
+
+\subsection{Plan and notation}\label{ss:plan}
+We follow $u(a)$ along a decreasing sequence of radii $a_1>a_2>\dots$, which we call \emph{scales}. At a scale $a$ we ask for the numbers $D\le u(a)$ with the following property: only few clusters $S$ have a part $p_S$ with $\sup|p_S|\ge e^{u(a)-D/2}$ near $x$. Lemma~\ref{l:onescale} says that such a number $D$ is paid by the density $\varrho$ times the number of the frequencies that are \emph{charged} at this scale, up to powers of $\ell$. If there are many such clusters, then by (T2) each of them is large at the point $x$ itself, unless it has many elements. So $u$ cannot decrease until many of them have merged into larger clusters, and then we jump to a much smaller scale (Lemma~\ref{l:jump}). Every frequency is charged at most $C\ell^2$ times, and there are at most $Cn\ell$ mergers. This bounds the sum of all losses.
+
+\emph{The first scale.} Let $\theta=\frac1{20\,\ell}$. We may assume $u(1)\ge1$. There is $a_1\in[1,\frac32)$ with
+\begin{equation}\label{eq:a1}
+a_1(1+\theta)\le\tfrac32\qquad\text{and}\qquad u(a_1(1+\theta))\le2u(a_1).
+\end{equation}
+Otherwise $u$ would more than double from $(1+\theta)^k$ to $(1+\theta)^{k+1}$ whenever $(1+\theta)^{k+1}\le\frac32$. Since $(1+\theta)^{8\ell}\le e^{0.4}<\frac32$, this would give $7n\ge u(\tfrac32)\ge2^{8\ell-1}$, which is false.
+
+\emph{The other scales.} All other scales satisfy $0<a\le2n^{-15}$; we call them \emph{interior}. The growth of $u$ above the scale is
+\[
+\Gamma(a_1)=u(a_1(1+\theta))-u(a_1)\le u(a_1),\qquad\Gamma(a)=u(n^8a)-u(a)\quad\text{if $a$ is interior.}
+\]
+
+\emph{Levels.} Let $M=\lceil\ell\rceil$. For a scale $a$ put
+\[
+\sigma_{-1}(a)=\frac{n^{-3}}a,\qquad\sigma_j(a)=\frac{n^{10(j+1)}}a\quad(0\le j\le M+1).
+\]
+On intervals of length about $a$, the clusters of $\cP(\sigma_j(a))$, $j\ge0$, can be separated from each other, and a cluster of $\cP(\sigma_{-1}(a))$ looks like one exponential times a polynomial. At the first scale only the levels $j\ge0$ are used. So all levels that occur are at least $n^4$.
+
+\emph{Charged frequencies.} Let $\mathrm{Ch}(a_1)=n$, and for interior $a$ let
+\[
+\mathrm{Ch}(a)=\#\bigl\{\lambda:\#\cl(\sigma_{M+1}(a),\lambda)\ge2\,\#\cl(\sigma_{-1}(a),\lambda)\bigr\}.
+\]
+
+\emph{Relevant clusters.} Let $u(a)\ge\ell^4$. We use the radii and the thresholds
+\[
+R_i=a\Bigl(1+\frac{\theta(i+1)}{4(M+4)}\Bigr),\qquad\tau_i=\frac D4\Bigl(1+\frac i{M+2}\Bigr)\in\Bigl[\frac D4,\frac D2\Bigr]\qquad(0\le i\le M+2),
+\]
+where $D\in[\ell^4,u(a)]$. So $a<R_0<\dots<R_{M+2}<a(1+\frac\theta4)$. For $0\le i\le M+2$ and $0\le j\le M+1$ let
+\[
+\mathrm{Rel}_i(D)=\bigl\{S\in\cP(\sigma_0(a)):\sup_{B(R_i)}|p_S|\ge e^{u(a)-\tau_i}\bigr\},
+\]
+and let $K_{i,j}(D)$ be the number of the clusters of $\cP(\sigma_j(a))$ that contain an element of $\mathrm{Rel}_i(D)$. This number does not decrease if $i$ or $D$ increases, and it does not increase if $j$ increases. Finally let
+\begin{equation}\label{eq:Nstar}
+N_*=\frac{c_7}{\ell^8\varrho},\qquad\mathcal D(a)=\bigl\{D\in[\ell^4,u(a)]:K_{i,j}(D)<N_*\text{ for }0\le i\le M+2,\ 1\le j\le M+1\bigr\},
+\end{equation}
+where $c_7>0$ is a small absolute constant. The absolute constants are chosen in the following order: first $C_1,\dots,C_6$ from Sections~\ref{s:remez} to~\ref{s:clusters}, then $c_8$ and $c_7$ in the proof of Lemma~\ref{l:onescale}, then $C_8$, and finally $n_0$.
+
+\subsection{One scale}
+
+\begin{lemma}\label{l:onescale}
+Let $a$ be the first scale or an interior scale, $u(a)\ge\ell^4$ and $D\in\mathcal D(a)$. Then
+\[
+D\le C_8\,\ell^9\varrho\,\mathrm{Ch}(a)\qquad\text{or}\qquad\Gamma(a)>16D .
+\]
+\end{lemma}
+
+\begin{proof}
+We write $\sigma_j=\sigma_j(a)$ and $\Gamma=\Gamma(a)$, and assume $\Gamma\le16D$. Note that $|p|\le e^{u(a)+\Gamma}$ on $B(a(1+\theta))$.
+
+\emph{Step 1: two thresholds with almost the same number of clusters.} The numbers $K_{l,M+1-l}(D)$, $0\le l\le M+1$, do not decrease in $l$, and the last one is at most $n$. The first one is at least $1$, because $p$ is the sum of at most $n$ functions $p_S$, $S\in\cP(\sigma_0)$, and so $\sup_{B(a)}|p_S|\ge\frac1ne^{u(a)}$ for one of them. As $e^{M+1}>n$, there is $l\le M$ with $K_{l+1,M-l}(D)\le e\,K_{l,M+1-l}(D)$. We fix this $l$ and put $j=M-l\in\{0,\dots,M\}$ and
+\[
+K_-=K_{l,j+1}(D),\qquad K_+=K_{l+1,j}(D),\qquad\Delta=\tau_{l+1}-\tau_l=\frac D{4(M+2)}\ge\frac D{10\,\ell} .
+\]
+So
+\begin{equation}\label{eq:KK}
+1\le K_-<N_*,\qquad K_+\le e\,K_-\le e\,N_* .
+\end{equation}
+Let $w=R_{l+1}-R_l=\frac{a\theta}{4(M+4)}\ge\frac{ca}{\ell^2}$ and let $r_1=R_l$, $r_2=R_l+\frac w3$, $r_3=R_l+\frac{2w}3$ and $r_4=R_{l+1}$ be the radii that are used below.
+
+\emph{Step 2: the function $Q$.} Let $\mathcal L$ be the set of the $K_+$ clusters of $\cP(\sigma_j)$ that contain an element of $\mathrm{Rel}_{l+1}(D)$, and $Q=\sum_{S\in\mathcal L}p_S$. Define $E_1$ by $e^{E_1}=2n\,e^{u(a)-\tau_{l+1}}$. The function $p-Q$ is a sum of at most $n$ functions $p_{S'}$ with $S'\in\cP(\sigma_0)\setminus\mathrm{Rel}_{l+1}(D)$. So
+\begin{equation}\label{eq:Q}
+|p-Q|\le\tfrac12e^{E_1}\text{ on }B(r_4),\qquad|Q|\le e^{E_1}\text{ on }B(r_4)\setminus H,\qquad|Q|\le e^{u(a)+\Gamma}+e^{E_1}\text{ on }B(r_4).
+\end{equation}
+Note that $E_1=u(a)-\tau_l-\Delta+\log(2n)$.
+
+\emph{Step 3: $Q$ is small on most cells.} Let $h=n^{-3}/\sigma_j$. This is much smaller than $w$. For $z\in B(r_3+2h)$ let $J_z=[z\pm h]\subset B(r_4)$. Let $m=\lceil\frac{D+\Gamma}{\log n}\rceil$. Lemma~\ref{l:extr} for $p$ and $S\in\mathcal L$ with $\frac{\theta a}4$ in place of $a$ gives $|p_S|\le2C_5\ell\,e^{u(a)+\Gamma}$ on $B(a(1+\frac\theta2))$. We apply Lemma~\ref{l:taylor} to $p_S$ with $\omega=n\sigma_j$ and with $\frac{n^3}{\sigma_j}$ in place of $a$. (This number is at most $n^{-7}a$.) We fix a frequency $\lambda_S\in S$. Since $h\omega=n^{-2}$, we get a polynomial $t_S$ of degree less than $m$ with
+\[
+|p_S(y)-e(\lambda_Sy)\,t_S(y)|\le C\ell^2e^{u(a)+\Gamma}n^{-2m}\le C\ell^2e^{u(a)-2D}\qquad(y\in J_z).
+\]
+Let $Q_z=\sum_{S\in\mathcal L}e(\lambda_S\,\cdot)\,t_S$. As $\tau_{l+1}\le\frac D2$ and $D\ge\ell^4$, we get $|Q-Q_z|\le e^{E_1}$ on $J_z$. The function $Q_z$ belongs to $\cE(\Omega)$ for a multiset $\Omega$ with at most $K_+$ different elements and $\#\Omega\le K_+m\le n^3$. By \eqref{eq:Q} $|Q_z|\le2e^{E_1}$ on $J_z\setminus H$ and $|Q_z|\le2e^{E_1+g}$ on $J_z$ with $g=D+\Gamma\le17D$. Lemma~\ref{l:few} on $J_z$, whose length is $2h$, with $\eta=\frac18$ gives
+\[
+\log|Q_z(y)|\le E_1+6\,\ell+C\ell\,\frac{|H\cap J_z|}h\,K_+D\qquad(|y-z|\le\tfrac h2),
+\]
+because $m\le CD$. We call $z$ \emph{typical} if $|H\cap J_z|\le\frac{c_8}{\ell^2K_+}h$. If $c_8$ is small, then for typical $z$ the last term is at most $\frac\Delta{10}$, because $\Delta\ge\frac D{10\ell}$. Also $6\ell\le\frac\Delta{10}$, because $\Delta\ge\frac{\ell^3}{10}$. Hence
+\begin{equation}\label{eq:typcell}
+|Q|\le e^{E_1+\Delta/4}\quad\text{on }[z\pm\tfrac h2]\qquad\text{for all typical }z .
+\end{equation}
+
+\emph{Step 4: the exceptional set.} Let $z_i=x+ih$ and $Z_i=[z_i\pm\frac h2]$ for the integers $i$ with $z_i\in B(r_3+2h)$. We call these intervals \emph{cells}. By (T1)
+\[
+\sum_i|H\cap J_{z_i}|\le3\,|H\cap B(r_4)|\le3\cdot120\,\varrho\,r_4\le720\,\varrho\,a .
+\]
+So at most $720\frac{\varrho a}h\cdot\frac{\ell^2K_+}{c_8}$ of the points $z_i$ are not typical. Let $V$ be the union of the cells of these points and of the two cells next to each of them. From now on the constants $C$ and $c$ may depend on $c_8$, but not on $c_7$. Then
+\begin{equation}\label{eq:V}
+|V|\le C\ell^2\varrho K_+\,a .
+\end{equation}
+
+\emph{Step 5: the groups.} Let $\mathcal G$ be the set of the $K_-$ clusters $G\in\cP(\sigma_{j+1})$ that contain an element of $\mathrm{Rel}_l(D)$. We call them \emph{groups}, and for $G\in\mathcal G$ we fix $S_G\in\mathrm{Rel}_l(D)$ with $S_G\subset G$. Let
+\[
+P_G=\sum_{S\in\mathcal L,\,S\subset G}p_S .
+\]
+Since $\mathrm{Rel}_l(D)\subset\mathrm{Rel}_{l+1}(D)$, the cluster $S_G$ is contained in one of these $S$. The frequencies of $P_G$ are separated by gaps longer than $\sigma_{j+1}$ from the other frequencies of $Q$, and $\sigma_{j+1}\cdot\frac h2=\frac12n^7\ge n^4$. Let $y\in B(r_3)\setminus V$. Then $[y\pm\frac h2]$ is covered by cells of typical points. So \eqref{eq:typcell} and Lemma~\ref{l:extr} for $f=Q$ give
+\begin{equation}\label{eq:PG}
+|P_G(y)|\le C_5\ell\,e^{E_1+\Delta/4}+e^{-n^2}\le e^{E_1+\Delta/3}\qquad(y\in B(r_3)\setminus V,\ G\in\mathcal G).
+\end{equation}
+Thus $P_G$ is small outside of $V$. But it is not small everywhere, because it contains $p_{S_G}$. We shall see that this requires many frequencies.
+
+\emph{Step 6: the effective number of frequencies.} We claim that there are $\widetilde P_G\in\cE^*_{q_G}$ with
+\begin{equation}\label{eq:qG}
+|P_G-\widetilde P_G|\le e^{E_1}\ \text{ on }B(r_3),\qquad\sum_{G\in\mathcal G}q_G\le\mathrm{Ch}(a)+K_+m .
+\end{equation}
+For $a=a_1$ we take $\widetilde P_G=P_G$, and $\sum q_G\le n=\mathrm{Ch}(a_1)$. Let $a$ be interior and $S\in\mathcal L$. There is at most one cluster $\beta\in\cP(\sigma_{-1})$ with $\beta\subset S$ and $\#\beta>\frac12\#S$. All $\lambda\in S\setminus\beta$ (all $\lambda\in S$ if there is no such $\beta$) satisfy $\#\cl(\sigma_{-1},\lambda)\le\frac12\#S\le\frac12\#\cl(\sigma_{M+1},\lambda)$. So they are charged. If $\beta$ exists, then we replace $p_\beta$ on $B(2a)$ by a polynomial times one exponential. Lemma~\ref{l:extr} for $f=p$ and $S=\beta$ with $n^7a$ in place of $a$ (note $\sigma_{-1}n^7a=n^4$) gives $|p_\beta|\le2C_5\ell\,e^{u(n^8a)}=2C_5\ell\,e^{u(a)+\Gamma}$ on $B(n^6a)$. Lemma~\ref{l:taylor} with $z=x$, $\omega=n\sigma_{-1}=\frac{n^{-2}}a$, with $n^6a$ in place of $a$ and with $2a$ in place of $h$ gives $\lambda_\beta$ and a polynomial $t_\beta$ of degree less than $m$ with
+\[
+|p_\beta(y)-e(\lambda_\beta y)\,t_\beta(y)|\le C\ell^2e^{u(a)+\Gamma}(2n^{-2})^m\le C\ell^2e^{u(a)-\frac32D}\qquad(y\in B(2a)).
+\]
+The sum of these at most $n$ errors is at most $e^{E_1}$. We make this replacement in every $S\in\mathcal L$ and obtain functions $\widetilde P_G$ with $q_G=\sum_{S\in\mathcal L,\,S\subset G}\bigl(\#\{\lambda\in S:\lambda\text{ charged}\}+m\bigr)$. The groups are disjoint, so \eqref{eq:qG} follows.
+
+\emph{Step 7: the linear Remez inequality for $\widetilde P_G$.} Let $J$ be the union of the cells $Z_i\subset B(r_3)$. Then $a\le|J|\le4a$, and $V\cap J$ is a union of cells; their length is $h$. By \eqref{eq:V} and \eqref{eq:KK}
+\[
+v:=\frac{|V\cap J|}{|J|}\le C\ell^2\varrho K_+\le C\ell^2\varrho\,eN_*=\frac{Cec_7}{\ell^6}\le\frac12 ,
+\]
+if $c_7$ is small. The points of $B(r_2)$ have a distance of at least $\frac w4=:\ka|J|$ from $\partial J$, and $\ka\ge\frac c{\ell^2}$. Moreover $T=\lceil\log_2\frac{|J|}h\rceil\le C\ell^2$, because $\frac{|J|}h\le4n^{10(M+1)+3}$. By \eqref{eq:PG} and \eqref{eq:qG} $|\widetilde P_G|\le e^{E_1+\Delta/3+1}$ on $J\setminus V$. So Proposition~\ref{p:remez}, with $V\cap J$ in place of $B$ and with $\beta=h$, gives
+\begin{equation}\label{eq:upper}
+\log|\widetilde P_G|\le E_1+\frac\Delta3+C\ell^2+C\ell^8\varrho\,K_+\,q_G\quad\text{on }B(r_2).
+\end{equation}
+
+\emph{Step 8: every group has many effective frequencies.} We apply Lemma~\ref{l:extr} to $f=P_G$ and to the cluster $S_G\in\cP(\sigma_0)$, with $\frac w3$ in place of $a$; note that $\frac w3\sigma_0\ge\frac{cn^{10}}{\ell^2}\ge n^4$. By the definition of $\mathrm{Rel}_l(D)$ we get
+\[
+e^{u(a)-\tau_l}\le\sup_{B(r_1)}|p_{S_G}|\le C_5\ell\sup_{B(r_2)}|P_G|+e^{-n^2}.
+\]
+Since $e^{E_1}=2ne^{-\Delta}e^{u(a)-\tau_l}$ is much smaller than the left-hand side, $\sup_{B(r_2)}|\widetilde P_G|\ge\frac{1}{4C_5\ell}e^{u(a)-\tau_l}$. We compare this with \eqref{eq:upper} and use $E_1=u(a)-\tau_l-\Delta+\log(2n)$:
+\[
+\tfrac23\Delta\le C\ell^2+C\ell^8\varrho\,K_+\,q_G .
+\]
+As $\Delta\ge\frac{\ell^3}{10}$, the term $C\ell^2$ is at most $\frac16\Delta$. With $\Delta\ge\frac D{10\ell}$ we obtain
+\begin{equation}\label{eq:qlower}
+q_G\ge\frac{c\,D}{\ell^9\varrho\,K_+}\qquad\text{for every }G\in\mathcal G .
+\end{equation}
+
+\emph{Step 9: conclusion.} There are $K_-$ groups, and $K_+\le eK_-$. So \eqref{eq:qG} and \eqref{eq:qlower} give
+\[
+\mathrm{Ch}(a)+K_+m\ge\sum_{G\in\mathcal G}q_G\ge\frac{c\,K_-D}{\ell^9\varrho K_+}\ge\frac{c\,D}{e\,\ell^9\varrho},\qquad\text{that is,}\qquad D\le C\ell^9\varrho\,\bigl(\mathrm{Ch}(a)+K_+m\bigr).
+\]
+Here $m\le\frac{CD}\ell$ and $K_+\le eN_*=\frac{ec_7}{\ell^8\varrho}$. So $C\ell^9\varrho K_+m\le Cc_7D\le\frac D2$, if $c_7$ is small enough. This proves the lemma.
+\end{proof}
+
+The number $K_+$ enters twice: the exceptional set $V$ has a density proportional to $\varrho K_+$, and this factor is cancelled by the number $K_-$ of the groups, each of which needs many frequencies. This is why we need two thresholds with $K_+\le eK_-$.
+
+\subsection{The jump}
+
+\begin{lemma}\label{l:jump}
+Let $a$ be the first scale or an interior scale, $u(a)\ge\ell^4$, $D\in[\ell^4,u(a)]$, and suppose that $K_{i,j}(D)\ge N_*$ for some $0\le i\le M+2$ and $1\le j\le M+1$. For $r>0$ put
+\[
+\mathcal N(r)=\sum_\lambda\bigl\lfloor\log_2\#\cl(n^5/r,\lambda)\bigr\rfloor .
+\]
+Then there is an integer $\nu\ge0$ with $2^\nu N_*\le2n\ell$ such that one of the following holds.
+\begin{enumerate}
+\item[(A)] There is $a'\in(0,n^{-15}a]$ with $u(a)-u_+(a')\le\frac D2+24\cdot2^\nu\ell$ and $\mathcal N(a')-\mathcal N(a)\ge\frac{2^\nu N_*}{2\ell}$.
+\item[(B)] $u(a)\le\frac D2+24\cdot2^\nu\ell$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $r_*=n^5/\sigma_j(a)=n^{5-10(j+1)}a\le n^{-15}a$. For each of the $K_{i,j}(D)$ clusters $G$ of $\cP(\sigma_j(a))$ that contain an element of $\mathrm{Rel}_i(D)$ we fix such an element $S_G$. For $0<r\le r_*$ let $G_r$ be the cluster of $\cP(n^5/r)$ that contains $G$.
+
+\emph{Clusters with few elements keep $u$ large.} We claim that
+\begin{equation}\label{eq:keep}
+u_+(r)\ge u(a)-\frac D2-10\,\ell\,\#G_r-4\,\ell\qquad(0<r\le r_*).
+\end{equation}
+Lemma~\ref{l:extr} for $f=p$ and $S=G_r$ at the point $x$, with $r$ in place of $a$ and $\sigma=n^5/r$, gives $|p_{G_r}(x)|\le C_5\ell\,e^{u(r)}+e^{-n^2}$. The same lemma for $f=p_{G_r}$ and $S=S_G\in\cP(\sigma_0(a))$, with $\frac{\theta a}4$ in place of $a$, gives
+\[
+e^{u(a)-D/2}\le\sup_{B(R_i)}|p_{S_G}|\le C_5\ell\sup_I|p_{G_r}|+e^{-n^2},\qquad\text{so}\qquad\sup_I|p_{G_r}|\ge\frac{e^{u(a)-D/2}}{2C_5\ell} .
+\]
+By (T2) $C_5\ell\,e^{u(r)}+e^{-n^2}\ge\frac1{2C_5\ell}\exp\{u(a)-\frac D2-10\ell\,\#G_r\}$. The right-hand side is at least $\frac{e^{-10n\ell}}{2C_5\ell}\ge2e^{-n^2}$, because $u(a)\ge D$. So the term $e^{-n^2}$ on the left can be absorbed, and \eqref{eq:keep} follows.
+
+\emph{Clusters of similar size.} The numbers $\lfloor\log_2\#G\rfloor$ take at most $1+\log_2n\le2\ell$ values. So there is $\nu\ge0$ such that the set $\mathcal G_\nu$ of the $G$ with $2^\nu\le\#G<2^{\nu+1}$ has at least $\frac{N_*}{2\ell}$ elements and is not empty. The sets $G$ are disjoint, hence
+\begin{equation}\label{eq:nu}
+n\ge\sum_{G\in\mathcal G_\nu}\#G\ge\frac{2^\nu N_*}{2\ell} .
+\end{equation}
+
+\emph{The jump.} Let $\mathcal R$ be the set of all $r\in(0,r_*]$ with $\#G_r\ge2^{\nu+1}$ for all $G\in\mathcal G_\nu$. If $r\in\mathcal R$, then $(0,r]\subset\mathcal R$, because $G_r$ does not get smaller if $r$ decreases. We have $r_*\notin\mathcal R$, because $G_{r_*}=G$. If $r\in(0,r_*]\setminus\mathcal R$, then $\#G_r<2^{\nu+1}$ for some $G\in\mathcal G_\nu$, and \eqref{eq:keep} gives
+\begin{equation}\label{eq:keep2}
+u_+(r)\ge u(a)-\frac D2-24\cdot2^\nu\ell .
+\end{equation}
+
+If $\mathcal R=\emptyset$, then we let $r\to0$ in \eqref{eq:keep2} and get (B). Let $\mathcal R\ne\emptyset$ and $a'=\sup\mathcal R$. A gap of length $\delta$ between neighbouring frequencies does not separate clusters of $\cP(n^5/r)$ if and only if $r\le n^5/\delta$. So every $G_r$ is constant for $r$ in some interval $(a'-\eps,a']$. Hence $a'\in\mathcal R$ and $a'<r_*\le n^{-15}a$. By \eqref{eq:keep2} for $r\in(a',r_*]$ and the continuity of $u_+$, \eqref{eq:keep2} holds also for $r=a'$. This is the first statement in (A).
+
+If $\lambda\in G\in\mathcal G_\nu$, then $\#\cl(n^5/a',\lambda)\ge2^{\nu+1}$. On the other hand, $n^5/a\le\sigma_j(a)$, so $\cl(n^5/a,\lambda)\subset G$ has fewer than $2^{\nu+1}$ elements. So the term of $\lambda$ in $\mathcal N$ increases by at least $1$ from $a$ to $a'$. No term of $\mathcal N(r)$ decreases if $r$ decreases. Hence $\mathcal N(a')-\mathcal N(a)\ge\sum_{G\in\mathcal G_\nu}\#G$, and \eqref{eq:nu} completes the proof of (A).
+\end{proof}
+
+\subsection{End of the proof of Theorem~\ref{t:local}}\label{ss:end}
+We construct scales $a_1>a_2>\cdots$; the first one is given by \eqref{eq:a1}. Let $a_k$ be given.
+\begin{itemize}
+\item[(i)] If $u(a_k)<\ell^4$, we stop.
+\item[(ii)] If $u(a_k)\in\mathcal D(a_k)$, we stop. By Lemma~\ref{l:onescale} with $D=u(a_k)$, $u(a_k)\le C_8\ell^9\varrho\,\mathrm{Ch}(a_k)+\frac1{16}\Gamma(a_k)$.
+\item[(iii)] In all other cases let $D_k=\sup\mathcal D(a_k)$, and $D_k=\ell^4$ if $\mathcal D(a_k)$ is empty. By Lemma~\ref{l:onescale}
+\begin{equation}\label{eq:Dk}
+D_k\le\ell^4+C_8\ell^9\varrho\,\mathrm{Ch}(a_k)+\tfrac1{16}\Gamma(a_k).
+\end{equation}
+Since $K_{i,j}(D)$ does not decrease in $D$, the set $\mathcal D(a_k)$ is empty or an interval that begins at $\ell^4$. So $D=\min(2D_k,u(a_k))$, or $D=\ell^4$ if $\mathcal D(a_k)$ is empty, is a number in $[\ell^4,u(a_k)]$ that is not in $\mathcal D(a_k)$, and $\frac D2\le D_k$. We apply Lemma~\ref{l:jump} with this $D$ and get a number $\nu_k$. In case (B) we stop, and $u(a_k)\le D_k+24\cdot2^{\nu_k}\ell$. In case (A) we put $a_{k+1}=a'$. This is an interior scale, and $u(a_k)-u_+(a_{k+1})\le D_k+24\cdot2^{\nu_k}\ell$.
+\end{itemize}
+The function $\mathcal N$ has integer values between $0$ and $n\log_2n$ and increases whenever we pass from $a_k$ to $a_{k+1}$. So the construction stops, say at $a_{k_0}$. We have $u_+(a_k)=u(a_k)$ for $k<k_0$, and $u_+(a_{k_0})\le\ell^4$ if we stopped in (i). We add the inequalities for $u_+(a_k)-u_+(a_{k+1})$, $k<k_0$, and for $u_+(a_{k_0})$, and obtain
+\begin{equation}\label{eq:total}
+u(a_1)\le\sum_{k\le k_0}\Bigl(\ell^4+C_8\ell^9\varrho\,\mathrm{Ch}(a_k)+\tfrac1{16}\Gamma(a_k)+24\cdot2^{\nu_k}\ell\Bigr),
+\end{equation}
+where the terms with $\mathrm{Ch}$ and $\Gamma$ occur only if $u(a_k)\ge\ell^4$, and the term with $\nu_k$ occurs only in case (iii).
+
+\emph{The numbers $\nu_k$.} In each step (A) the function $\mathcal N$ increases by at least $\frac{2^{\nu_k}N_*}{2\ell}$, and $\mathcal N\le n\log_2n\le2n\ell$. For the last scale we use $2^{\nu_{k_0}}N_*\le2n\ell$. So
+\[
+\sum_k2^{\nu_k}\le\frac{4n\ell^2+2n\ell}{N_*}\le\frac{6n\ell^2}{N_*}=\frac6{c_7}\,n\varrho\,\ell^{10}.
+\]
+In particular, $k_0\le1+\frac6{c_7}n\varrho\,\ell^{10}$.
+
+\emph{The charged frequencies.} Let $a_k$ and $a_{k'}$ be interior scales with $k'\ge k+M+3$. Then $a_{k'}\le n^{-15(M+3)}a_k$, and
+\[
+\sigma_{-1}(a_{k'})\ge\frac{n^{15(M+3)-3}}{a_k}\ge\frac{n^{10(M+2)}}{a_k}=\sigma_{M+1}(a_k) .
+\]
+Let $k$ run through a residue class modulo $M+3$, and fix a frequency $\lambda$. Whenever $\lambda$ is charged at $a_k$, the number $\#\cl(\sigma,\lambda)$ at least doubles when $\sigma$ grows from $\sigma_{-1}(a_k)$ to $\sigma_{M+1}(a_k)$. As these intervals do not overlap, this happens at most $\log_2n$ times. Hence
+\[
+\sum_k\mathrm{Ch}(a_k)\le n+(M+3)\,n\log_2n\le Cn\ell^2 .
+\]
+
+\emph{The growth terms.} For $k\ge2$ we have $n^8a_k\le a_{k-1}$. So $\Gamma(a_k)\le u(a_{k-1})-u(a_k)$, and $\Gamma(a_1)\le u(a_1)$. Only scales with $u(a_k)>0$ occur, so $\sum_k\Gamma(a_k)\le2u(a_1)$.
+
+We insert these three estimates into \eqref{eq:total} and get
+\[
+u(a_1)\le\ell^4\bigl(1+Cn\varrho\,\ell^{10}\bigr)+Cn\varrho\,\ell^{11}+\tfrac18u(a_1)+Cn\varrho\,\ell^{11}.
+\]
+Therefore
+\begin{equation}\label{eq:final}
+\log\sup_W|p|\le u(a_1)\le C\bigl(n\varrho\,\log^{14}(en)+\log^4(en)\bigr),
+\end{equation}
+which is slightly stronger than \eqref{eq:local}. \qed
+
+\section{Sharpness}\label{s:sharp}
+
+\subsection{Proof of Proposition~\ref{p:sharp}}\label{ss:sharp1}
+\emph{Step 1: the sets of Erd\H{o}s and Tur\'an.} This step is taken from \cite[Section~6]{Iv1}. Let $p\ge3$ be a prime and
+\[
+S_p=\{2pk+(k^2\bmod p):0\le k<p\}\subset[0,2p^2),
+\]
+where $k^2\bmod p\in\{0,\dots,p-1\}$. Then $R(S_p)=1$ \cite{ET}. Indeed, if two sums $l_1+l_4$ and $l_2+l_3$ of elements of $S_p$ are equal, then the corresponding sums of the numbers $k$ are equal, and the sums of the squares $k^2$ are equal modulo $p$. So the unordered pairs are equal. Hence $l_1-l_2=l_3-l_4\ne0$ implies $l_1=l_3$ and $l_2=l_4$.
+
+There are numbers $c_l$, $l\in S_p$, with $\sum|c_l|^2=1$ and $\sum_lc_ll^j=0$ for $0\le j\le p-2$, because these are $p-1$ linear equations with $p$ unknowns. Let $f_p(x)=\sum_lc_le(lx)$. All derivatives of $f_p$ of order at most $p-2$ vanish at $0$. By Taylor's formula and $(p-1)!\ge(\frac{p-1}e)^{p-1}$
+\[
+|f_p(x)|\le\sum_l|c_l|\frac{(2\pi l|x|)^{p-1}}{(p-1)!}\le p^{1/2}\Bigl(\frac{4\pi ep^2|x|}{p-1}\Bigr)^{p-1}\le p^{1/2}e^{-(p-1)}\quad\text{on }J_p=\Bigl[\pm\frac{p-1}{4\pi e^2p^2}\Bigr],
+\]
+where $[\pm a]=[-a,a]$. We have $\frac1{3\pi e^2p}\le|J_p|\le\frac1{2\pi e^2p}$. So for every $E\subset J_p$ with $|E|>0$
+\begin{equation}\label{eq:Sp}
+C(E,S_p)\ge\frac1{\int_E|f_p|^2}\ge\frac{e^{2(p-1)}}{p\,|J_p|}\ge e^{2p}.
+\end{equation}
+
+\emph{Step 2: one spectrum.} Let $p_1<p_2<\dots$ be the odd primes. We put $b_1=1$ and, for $i\ge1$,
+\[
+D_i=2p_i^2b_i,\qquad B_i=2D_i+b_iS_{p_i}\subset[2D_i,3D_i),\qquad b_{i+1}=3D_i+1,\qquad\Lambda=\bigcup_{i\ge1}B_i .
+\]
+We claim that $R(\Lambda)=1$. Let $r=\lambda-\lambda'>0$ with $\lambda\in B_i$, $\lambda'\in B_{i'}$; so $i'\le i$. If $i'=i$, then $b_i\le r<D_i$. If $i'<i$, then $0<\lambda'<3D_{i-1}<b_i\le D_i$, and $D_i<r<3D_i$. The intervals $[b_i,3D_i)$ are disjoint. So $r$ determines $i$ and tells whether $i'=i$. If $i'=i$, then $r/b_i$ is a difference of two elements of $S_{p_i}$, and they are determined by $r$. If $i'<i$, then $r-2D_i+\lambda'$ is a multiple of $b_i$ and $0<\lambda'<b_i$; this determines $\lambda'$, and then $\lambda$.
+
+The function $x\mapsto e(2D_ix)f_{p_i}(b_ix)$ has norm $1$ and spectrum in $B_i$. The set $E_i=\{x\in\T:b_ix\in J_{p_i}\}$ is a union of $b_i$ arcs and $|E_i|=|J_{p_i}|$. So \eqref{eq:Sp} holds with $\Lambda$ in place of $S_{p_i}$ for every $E\subset E_i$ with $|E|>0$.
+
+\emph{Step 3: all measures.} Let $0<m\le|J_3|$. The numbers $|J_p|$ decrease to $0$. Let $p$ be the largest odd prime with $|J_p|\ge m$, and let $p'$ be the next prime. By Bertrand's postulate $p'<2p$. So $m>|J_{p'}|\ge\frac1{3\pi e^2p'}>\frac1{6\pi e^2p}$, and $2p\ge\frac1{3\pi e^2m}$. We take a finite union of arcs $E\subset E_i$ with $p_i=p$ and $|E|=m$, and get $\log C(E,\Lambda)\ge\frac1{3\pi e^2m}$. If $|J_3|<m\le\frac12$, we use $C(E,\Lambda)\ge\frac1{|E|}$, which holds for all $E$ and all $\Lambda\ne\emptyset$. \qed
+
+
+\subsection{The two terms in Theorem~\ref{t:local}}
+
+\begin{proposition}\label{p:nec}
+\textup{(i)} Let $n\ge3$, $0<\varrho\le\frac1{100}$ and $W=[-\frac12,\frac12]$. There are $p\in\cE_n$ and a measurable set $H\subset5W$ with $|H|=\varrho|5W|$ and
+\[
+\sup_W|p|\ge\tfrac14e^{n\varrho/3}\sup_{5W\setminus H}|p| .
+\]
+
+\textup{(ii)} For every $n\ge100$ there are $p\in\cE_n$ and a measurable set $H\subset5W$ with $|H|\le\frac1n|5W|$ and
+\[
+\sup_W|p|\ge\frac12\Bigl(\frac n{\log(5n)}\Bigr)^{1/2}\sup_{5W\setminus H}|p| .
+\]
+\end{proposition}
+
+By (i) the term $n\varrho$ in \eqref{eq:local} is necessary. In (ii) we have $\varrho=\frac1n$, so $n\varrho+1=2$, but the logarithm of the loss is at least $\frac12\log n-\frac12\log\log(5n)-\log2$. So \eqref{eq:local} is false without the logarithm. The example (ii) concerns the supremum over $W$. For the mean value of $|p|^2$ over $W$, which is all that is used in Section~\ref{s:red}, we do not know whether a logarithm is needed.
+
+\begin{proof}
+(i) Let $d=\lfloor\frac{n-1}2\rfloor$, $b=\frac52$, $a=\varrho b$, $H=[-a,a]$, and let $T_d$ be the Chebyshev polynomial. The polynomial
+\[
+P(y)=T_d\Bigl(\frac{2y^2-a^2-b^2}{b^2-a^2}\Bigr)
+\]
+has degree $2d\le n-1$, and $|P|\le1$ for $a\le|y|\le b$. Let $\tau>0$ be defined by $\tanh\tau=\varrho$. Then $\frac{b^2+a^2}{b^2-a^2}=\frac{1+\varrho^2}{1-\varrho^2}=\cosh2\tau$, so $|P(0)|=\cosh(2d\tau)\ge\frac12e^{2d\varrho}\ge\frac12e^{n\varrho/3}$, because $2d\ge n-2\ge\frac n3$. By Section~\ref{ss:exppol}, $P$ is a uniform limit on $5W$ of elements of $\cE_n$.
+
+(ii) Let $p_N(y)=\sum_{k=1}^ne(N^ky)$ with an integer $N\ge2$, and let $Z=\sum_{k=1}^ne(x_k)$ with independent random variables $x_1,\dots,x_n$ that are uniformly distributed in $\T$. Hoeffding's inequality for the real and the imaginary part gives $\PP(|Z|\ge s)\le4e^{-s^2/(4n)}$. For $s=2(n\log(5n))^{1/2}$ this is $\frac4{5n}<\frac1n$. If $(a_1,\dots,a_n)\in\Z^n$ is not $0$, then $\sum_ka_kN^k\ne0$ for all large $N$. So for uniformly distributed $y\in\T$ the distribution of $(Ny,N^2y,\dots,N^ny)$ in $\T^n$ converges weakly to the uniform distribution as $N\to\infty$. The set $\{|Z|\ge s\}$ is closed. So for a large $N$ the set $\{y\in\T:|p_N(y)|\ge s\}$ has measure less than $\frac1n$. As $p_N$ has the period $1$, the set $H=\{y\in5W:|p_N(y)|\ge s\}$ has measure less than $\frac5n=\frac1n|5W|$. Moreover $p_N(0)=n$.
+\end{proof}
+
+\section{Small values and logarithmic integrals}\label{s:log}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:log}}]
+(i) Let $t\ge1$, $E_t=\{|f|\le e^{-t}\}$ and $m_t=|E_t|$. If $m_t<t^{-2}$, then \eqref{eq:small} is clear. Let $m_t\ge t^{-2}$. Then $1=\|f\|^2\le C(E_t,\Lambda)\int_{E_t}|f|^2\le C(E_t,\Lambda)e^{-2t}$, and Theorem~\ref{t:main} gives
+\[
+2t\le C\,\frac R{m_t}\log^{17}\frac{2eR}{m_t}\le C\,\frac R{m_t}\log^{17}(2eRt^2),
+\]
+which is \eqref{eq:small}.
+
+(ii) If $|f|\ge e^{-t}$ and $t\ge1$, then $\log(1+1/|f|)\le t+1$. So
+\[
+\int_\T\log^s\Bigl(1+\frac1{|f|}\Bigr)dx\le2^s+\int_1^\infty s(t+1)^{s-1}m_t\,dt ,
+\]
+and by \eqref{eq:small} the last integral is bounded in terms of $s$ and $R$ if $s<1$.
+
+The statement about $s=1$ is a part of \cite[Theorem~1]{Iv2}.
+\end{proof}
+
+For the \emph{uniform} bound in (ii) there is an elementary argument against all $s>1$: for the function $f_p$ of Section~\ref{ss:sharp1}, Step~1, one has $R(S_p)=1$, $\|f_p\|=1$ and
+\[
+\int_\T\log^s\Bigl(1+\frac1{|f_p|}\Bigr)dx\ge|J_p|\bigl(p-1-\tfrac12\log p\bigr)^s\ge c\,p^{s-1}.
+\]
+
+\emph{Havin's question.} Let $a>18$, and let $\varphi\colon(0,\infty)\to[0,\infty)$ be nondecreasing with $\varphi(x)=\log x/(\log\log x)^a$ for $x\ge e^{t_0}$, $t_0\ge e^a$. Then $\varphi(e^t)=t(\log t)^{-a}$ has a derivative between $0$ and $(\log t)^{-a}$ for $t\ge t_0$. So if $\|f\|=1$ and $\spec f\subset\Lambda$, $R(\Lambda)\le R$, then by \eqref{eq:small}
+\[
+\int_\T\varphi\Bigl(\frac1{|f|}\Bigr)dx\le\varphi(e^{t_0})+\int_{t_0}^\infty\frac{CR\log^{17}(2eRt^2)}{t\,(\log t)^a}\,dt<\infty .
+\]
+For general $f\in L^2_\Lambda$, $f\not\equiv0$, we apply this to $f/\|f\|$ with a slightly smaller $a>18$. This proves the statement after Theorem~\ref{t:log}.
+
+\section{Spectra whose differences form a \texorpdfstring{$\Lambda(q)$}{Lambda(q)}-set}\label{s:lp}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:lp}}]
+We repeat the proof of Theorem~\ref{t:red} with other values of $n$ and check the places at which the relation $n=R/\nu$ was used. In this proof $C_q$ denotes constants that depend only on $q$. For $0<\nu\le1$ put
+\[
+n(\nu)=RK^2\nu^{-2/q}\ge1 .
+\]
+
+\emph{The exceptional subspace.} For measurable $G\subset\T$ we have
+\begin{equation}\label{eq:HSq}
+\sum_{\lambda\ne\lambda'}|\hat\one_G(\lambda'-\lambda)|^2\le RK^2|G|^{2-2/q} .
+\end{equation}
+Indeed, let $g$ be the orthogonal projection of $\one_G$ onto the functions with spectrum in the set of the differences $\lambda-\lambda'\ne0$. The left-hand side is at most $R\|g\|^2$, and $\|g\|^2=\int_Gg\,dx\le|G|^{1-1/q}\|g\|_{L^q}\le K|G|^{1-1/q}\|g\|$. So in Lemma~\ref{l:exc}(i) we get $\dim V\le4RK^2|E'|^{-2/q}$, and in Lemma~\ref{l:exc}(ii) we may replace $(R|H|)^{1/2}$ by $(RK^2|H|^{2-2/q})^{1/2}$. If $|E'|\ge\frac\nu4$, then $\dim V\le4\cdot4^{2/q}n(\nu)\le16\,n(\nu)$.
+
+\emph{The other places.} Let $\nu=\nu_f(t)$ and $n=n(\nu)$ in Proposition~\ref{p:step}, and define $\delta$, $\ell$, $M$, $m$ in terms of this $n$ as before.
+\begin{itemize}
+\item \emph{Terminal case.} If $1-\nu\le\delta$, then $|H|\le\delta\le2^{-15}/(RK^2)$, and
+\[
+|H|+(RK^2|H|^{2-2/q})^{1/2}\le2^{-15}+2^{-15(1-\frac1q)}(RK^2)^{-(\frac12-\frac1q)}\le2^{-15}+2^{-7.5}\le\tfrac12 .
+\]
+\item \emph{Lemmas~\textup{\ref{l:fill}} and~\textup{\ref{l:sel}}} use only the bound $16n$ for the dimensions, the definitions of $\delta$ and $M$, and $\frac1\nu\le n$. The last inequality is replaced by $\frac1\nu\le n^{q/2}$. So $\kappa_1^2\le Cn^{C_q}$, and in \eqref{eq:dist} and \eqref{eq:window} the bound $Cn^5$ becomes $Cn^{C_q}$. The same change in Section~\ref{s:red} gives $B\le Cn^{C_q}$, and only the constant $C_{10}$ in $g(\varrho)=F(m,3\varrho)+C_{10}\ell$ and the constant $C_{11}$ in \eqref{eq:gainb} have to be replaced by constants $C_q$.
+\item \emph{Lemma~\textup{\ref{l:win}} and the windows} depend only on $\delta$ and $\ell$.
+\item \emph{Iteration.} We have $n(\frac{|E|}2)\le2n(|E|)$ and $\sum_jc_j\le2\log\frac2{|E|}\le C_q\log(2en)$ with $n=n(|E|)$.
+\end{itemize}
+So Theorem~\ref{t:red} holds with $n=RK^2|E|^{-2/q}$ and a constant that depends on $q$. The bound for $\Phi_F(2n)$ in the proof of Theorem~\ref{t:main} is a statement about all $n\ge1$. This gives the theorem.
+\end{proof}
+
+\section{Remarks and open questions}\label{s:rem}
+
+\subsection{Other proofs of the local estimate}\label{ss:other}
+The proof in Sections~\ref{s:remez} to~\ref{s:steps} was found after three other ones. Its author knew the statement and the statements of the key lemmas of two of them (A and B below), but not their proofs. The typical point, the clusters, the charged frequencies and the jump come from there. The three earlier proofs are contained in the records of the collection of problems to which \cite{N133} belongs (folder \texttt{targets/zygmund-exponent-7}).
+\begin{itemize}
+\item \emph{Proof A} gives \eqref{eq:local} with $\log^{17}(en)$. The function $u(r)$ is followed in steps $r_{k+1}\approx e^{-h}r_k$ with $h=\log^4n$. A step with a large loss is paid by \emph{one} cluster, the one with the smallest number of effective frequencies among the relevant ones. A step with a small loss is paid by the gaps between the frequencies. The proof uses \eqref{eq:TN} and \eqref{eq:UP}. In place of Proposition~\ref{p:remez} it has an inequality of the same form with a different proof: by a trace estimate there are few exceptional directions, so there is a short linear relation between translates of $P$ whose coefficient vector has norm $1$, and this recurrence is solved from both sides of the exceptional intervals.
+\item \emph{Proof B} gives \eqref{eq:local} with $C_\eps n^\eps(n\varrho+1)$ in the exponent, for every $\eps>0$. It uses only \eqref{eq:TN}. In place of the uncertainty principle it uses the same inequality for $n^{1-\delta}$ frequencies. This gives a recursion in $n$.
+\item \emph{Proof C} gives the same as proof B and also uses only \eqref{eq:TN}. It is an induction on $n$. The frequencies are divided at the first scale at which no cluster contains more than $(1-\kappa)n$ of them, where $\kappa>0$ depends on $\eps$, and the induction hypothesis is applied to each cluster of this scale. One has to show that these clusters are small outside a set that is only slightly larger than $H$; a set of measure $C|H|$ would not be enough. The same text has a second version of the reduction in Section~\ref{s:red}.
+\end{itemize}
+With Theorem~\ref{t:red} each of these proofs gives $\beta^*=1$ and Theorem~\ref{t:log}(ii).
+
+\subsection{Open questions}
+\begin{enumerate}
+\item[(1)] Is the logarithm in Theorem~\ref{t:main} necessary? In other words, is $\log C(E,\Lambda)\le C(R)/|E|$ for all $\Lambda$ with $R(\Lambda)\le R$ and all measurable $E$? For arcs $E$ this is true \cite{N133}. The proof in Section~\ref{s:red} gives at least $\log^4$, also if the local estimate had no loss at all: a factor $\log^3$ comes from the choice of the windows and from the iteration, and one more factor from the term $\log(en)$ in \eqref{eq:Phi}.
+\item[(2)] Which functions $\varphi$ between $\log x/(\log\log x)^a$, $a>18$, and $\log x/\log\log\log x$ are possible in Havin's question?
+\item[(3)] Is $\frac1{|W|}\int_W|p|^2\le e^{C(n\varrho+1)}\sup_{5W\setminus H}|p|^2$ in the situation of Theorem~\ref{t:local}? For the supremum over $W$ this is false by Proposition~\ref{p:nec}(ii).
+\item[(4)] What is the best exponent of $\frac1{|E|}$ if the differences of $\Lambda$ form a $\Lambda(q)$-set? Theorem~\ref{t:lp} gives $\frac2q+\eps$. Nazarov \cite{N95} remarks that $\frac1{2q-1}-\eps$ is not possible.
+\item[(5)] Let $\Lambda$ be the union of two sets $\Lambda_1$, $\Lambda_2$ with $R(\Lambda_i)<\infty$. Nazarov \cite[\S3.4]{N93} asked whether $C(E,\Lambda)$ can still be bounded in terms of $|E|$. Theorem~\ref{t:main} says nothing about this question.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem[BE]{BE}
+P.~Borwein and T.~Erd\'elyi, \emph{Pointwise Remez- and Nikolskii-type inequalities for exponential sums}, Math. Ann. \textbf{316} (2000), no.~1, 39--60, \href{https://doi.org/10.1007/s002080050003}{doi:10.1007/s002080050003}.
+
+\bibitem[DRVW]{DRVW}
+A.~Deshpande, L.~Rademacher, S.~S.~Vempala and G.~Wang, \emph{Matrix approximation and projective clustering via volume sampling}, Theory Comput. \textbf{2} (2006), 225--247, \href{https://doi.org/10.4086/toc.2006.v002a012}{doi:10.4086/toc.2006.v002a012}.
+
+\bibitem[Er]{Er}
+T.~Erd\'elyi, \emph{Inequalities for exponential sums}, preprint, 2016, \href{https://arxiv.org/abs/1602.02315}{arXiv:1602.02315}.
+
+\bibitem[ET]{ET}
+P.~Erd\H{o}s and P.~Tur\'an, \emph{On a problem of Sidon in additive number theory, and on some related problems}, J. London Math. Soc. \textbf{16} (1941), no.~4, 212--215, \href{https://doi.org/10.1112/jlms/s1-16.4.212}{doi:10.1112/jlms/s1-16.4.212}.
+
+\bibitem[Fr]{Fr}
+O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov inequality}, preprint, 2026, \href{https://arxiv.org/abs/2606.24823}{arXiv:2606.24823}.
+
+\bibitem[Ho]{Ho}
+L.~H\"ormander, \emph{The Analysis of Linear Partial Differential Operators. I. Distribution Theory and Fourier Analysis}, 2nd ed., Grundlehren Math. Wiss. \textbf{256}, Springer, Berlin, 1990, \href{https://doi.org/10.1007/978-3-642-61497-2}{doi:10.1007/978-3-642-61497-2}.
+
+\bibitem[Iv1]{Iv1}
+Curated by Paata Ivanisvili, \emph{On the optimal exponent in Nazarov's quantitative Zygmund theorem}, preprint, 2026.
+
+\bibitem[Iv2]{Iv2}
+Curated by Paata Ivanisvili, \emph{Small values of functions with lacunary spectrum: two counterexamples}, preprint, 2026.
+
+\bibitem[Iv3]{Iv3}
+Curated by Paata Ivanisvili, \emph{The quantitative Zygmund theorem for sets with holes at many scales}, preprint, 2026.
+
+\bibitem[Iv4]{Iv4}
+Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps}, preprint, 2026.
+
+\bibitem[Ko]{Ko}
+O.~Kovrizhkin, \emph{A version of the uncertainty principle for functions with lacunary Fourier transforms}, J. Math. Anal. Appl. \textbf{288} (2003), no.~2, 606--633, \href{https://doi.org/10.1016/j.jmaa.2003.09.015}{doi:10.1016/j.jmaa.2003.09.015}.
+
+\bibitem[N133]{N133}
+Curated by Paata Ivanisvili, \emph{Optimal exponent $\beta^*$ in the quantitative Zygmund theorem}, problem sheet N133 (with proofs of the bounds quoted here) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[Na1]{N92}
+F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap. Nauchn. Sem. POMI \textbf{201} (1992), 117--123 (Russian); English transl. in J. Math. Sci. (N.Y.) \textbf{78} (1996), no.~2, 195--198, \href{https://doi.org/10.1007/BF02366034}{doi:10.1007/BF02366034}.
+
+\bibitem[Na2]{N93}
+F.~L.~Nazarov, \emph{Local estimates of exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl. in St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717. Quoted from the English file \texttt{paper.tex}, dated 28 December 1992, posted on the author's web page, Michigan State University; archived copy of 22 March 2023: \url{https://web.archive.org/web/20230322034253/https://users.math.msu.edu/users/fedja/Published/paper.tex}.
+
+\bibitem[Na3]{N95}
+F.~L.~Nazarov, \emph{Summability of large powers of logarithm of classic lacunary series and its simplest consequences}, preprint, 1995, posted on the author's web page, Michigan State University; archived copy of 22 March 2023: \url{https://web.archive.org/web/20230322021940/https://users.math.msu.edu/users/fedja/Preprints/logp.tex}.
+
+\bibitem[Na4]{N00}
+F.~L.~Nazarov, \emph{Complete version of Tur\'an's lemma for trigonometric polynomials on the unit circumference}, in: Complex Analysis, Operators, and Related Topics, Oper. Theory Adv. Appl. \textbf{113}, Birkh\"auser, Basel, 2000, 239--246, \href{https://doi.org/10.1007/978-3-0348-8378-8_20}{doi:10.1007/978-3-0348-8378-8\_20}.
+
+\bibitem[Sa]{Sa}
+A.~Sartori, \emph{Asymptotic nodal length and log-integrability of toral eigenfunctions}, Comm. Math. Phys. \textbf{402} (2023), no.~2, 1513--1549, \href{https://doi.org/10.1007/s00220-023-04752-3}{doi:10.1007/s00220-023-04752-3}; arXiv:2101.06985.
+
+\bibitem[Zy]{Zy}
+A.~Zygmund, \emph{On a theorem of Hadamard}, Ann. Soc. Polon. Math. \textbf{21} (1948), 52--69.
+
+\end{thebibliography}
+
+\end{document}

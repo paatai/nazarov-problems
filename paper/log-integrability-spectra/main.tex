@@ -33,7 +33,7 @@
 
 \title[Small values of functions with lacunary spectrum]{Small values of functions with lacunary spectrum:\\ two counterexamples}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.2, 22 December 2026}
+\date{Version 1.3, 29 December 2026}
 
 \subjclass[2020]{Primary 42A55; Secondary 43A46, 11B83, 47A16, 60E15}
 \keywords{Lacunary spectrum, logarithmic integral, Zygmund's uniqueness theorem, $\Lambda(p)$-set, $B_s$-set, cyclic vector, bilateral shift, small-ball estimate}
@@ -82,11 +82,11 @@ for every nondecreasing function $\varphi\colon(0,\infty)\to[0,\infty)$ for whic
 In particular, $\int_\T\log^{s-1}(1+1/|f|)\,d\mu=\infty$.
 \end{theorem}
 
-For $s=2$ we get a set with $R(\Lambda)=1$ and a smooth function $f\not\equiv0$ with spectrum in $\Lambda$ such that $\log|f|\notin L^1(\T)$. This answers the second part of Havin's question. So the function $\varphi(x)=\log^{1/2-\eps}(1+x)$ is allowed in this question for every $\eps>0$, and $\varphi(x)=\log x/\log\log\log x$ (for large $x$) is not.
+For $s=2$ we get a set with $R(\Lambda)=1$ and a smooth function $f\not\equiv0$ with spectrum in $\Lambda$ such that $\log|f|\notin L^1(\T)$. This answers the second part of Havin's question. So the function $\varphi(x)=\log^{1/2-\eps}(1+x)$ is allowed in this question for every $\eps>0$, and $\varphi(x)=\log x/\log\log\log x$ (for large $x$) is not. (Note added in version~1.3, 29 December 2026: by \cite{ZO} the function $\varphi(x)=\log^s(1+x)$ is allowed for every $s<1$, and also $\varphi(x)=\log x/(\log\log x)^a$, for large $x$, if $a>21$. So the powers of the logarithm that are allowed are exactly those with an exponent $s<1$.)
 
 The set $\Lambda$ in Theorem~\ref{thm:havin} is necessarily unbounded in both directions. If $\Lambda$ is bounded from below or from above and $0\not\equiv f\in L^2(\T)$ has its spectrum in $\Lambda$, then $e^{iNx}f$ or $e^{iNx}\bar f$ belongs to the Hardy space $H^2$ for some integer $N$, and $\log|f|\in L^1(\T)$. This is the case of analytic functions mentioned in the question.
 
-There are positive results under stronger hypotheses. Let $D\Lambda=\{\lambda-\lambda':\lambda,\lambda'\in\Lambda,\ \lambda\neq\lambda'\}$. If $R(\Lambda)<\infty$ and $D\Lambda$ is a $\Lambda(p)$-set for some $p>2$ (the definition is recalled in Section~\ref{ss:kis}), then \eqref{eq:zyg} holds with $C(E,\Lambda)\le\exp\{B\mu(E)^{-4/p-\eps}\}$ for every $\eps>0$, where $B$ depends on $\eps$ and $\Lambda$. Hence $\log^\sigma(1+1/|f|)\in L^1(\T)$ for all $\sigma<p/4$. This is Theorem~2 in an unrefereed preprint of Nazarov \cite{N95}; a published proof (for integers $p$) is contained in \cite[Theorem~4.3]{Sar}. In particular $\log|f|\in L^1(\T)$ if $p>4$, and all powers of $\log(1+1/|f|)$ are integrable if $\Lambda$ has Hadamard gaps. For the set $\Lambda$ that we construct for $s=2$ there is $c>0$ such that $D\Lambda$ contains at least $cN$ elements of $[-N,N]$ for infinitely many $N$. By a theorem of Rudin \cite[Theorem~3.5]{Rud}, such a set $D\Lambda$ is not a $\Lambda(p)$-set for any $p>2$. (Note added in version~1.1, December 2026: the $\eps$ can be dropped in both bounds for $C(E,\Lambda)$, the one in \eqref{eq:naz} and the one with $4/p$ \cite{N133}. So $\log(1+1/|f|)$ belongs to weak $L^{1/2}(\T)$ in the first case and to weak $L^{p/4}(\T)$ in the second. The results of this paper are not affected.)
+There are positive results under stronger hypotheses. Let $D\Lambda=\{\lambda-\lambda':\lambda,\lambda'\in\Lambda,\ \lambda\neq\lambda'\}$. If $R(\Lambda)<\infty$ and $D\Lambda$ is a $\Lambda(p)$-set for some $p>2$ (the definition is recalled in Section~\ref{ss:kis}), then \eqref{eq:zyg} holds with $C(E,\Lambda)\le\exp\{B\mu(E)^{-4/p-\eps}\}$ for every $\eps>0$, where $B$ depends on $\eps$ and $\Lambda$. Hence $\log^\sigma(1+1/|f|)\in L^1(\T)$ for all $\sigma<p/4$. This is Theorem~2 in an unrefereed preprint of Nazarov \cite{N95}; a published proof (for integers $p$) is contained in \cite[Theorem~4.3]{Sar}. In particular $\log|f|\in L^1(\T)$ if $p>4$, and all powers of $\log(1+1/|f|)$ are integrable if $\Lambda$ has Hadamard gaps. For the set $\Lambda$ that we construct for $s=2$ there is $c>0$ such that $D\Lambda$ contains at least $cN$ elements of $[-N,N]$ for infinitely many $N$. By a theorem of Rudin \cite[Theorem~3.5]{Rud}, such a set $D\Lambda$ is not a $\Lambda(p)$-set for any $p>2$. (Note added in version~1.1, December 2026: the $\eps$ can be dropped in both bounds for $C(E,\Lambda)$, the one in \eqref{eq:naz} and the one with $4/p$ \cite{N133}. So $\log(1+1/|f|)$ belongs to weak $L^{1/2}(\T)$ in the first case and to weak $L^{p/4}(\T)$ in the second. Since 29 December 2026 more is known: in \eqref{eq:naz} the power $2+\eps$ can be replaced by $1+\eps$, and $\log^{\frac12-\eps}$ by $\log^{1-\eps}$ \cite{ZO}. The results of this paper are not affected.)
 
 \subsection{Cyclic vectors of the bilateral shift}\label{ss:cyclic}
 A vector $a$ is \emph{cyclic} for a bounded operator $S$ if the linear span of $a,Sa,S^2a,\dots$ is dense.
@@ -837,6 +837,9 @@ V.~Havin and B.~J\"oricke, \emph{The Uncertainty Principle in Harmonic Analysis}
 
 \bibitem{N133}
 Curated by Paata Ivanisvili, \emph{Optimal exponent $\beta^*$ in the quantitative Zygmund theorem}, problem sheet N133 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem{ZO}
+Curated by Paata Ivanisvili, \emph{The exponent in Nazarov's quantitative Zygmund theorem}, preprint, 2026.
 
 \bibitem{Iva2}
 Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps}, preprint, 2026.

@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 **22 December 2026, 15:15 PT: outdated status sentences corrected.** Section 1.3, last paragraph, and Problem 8.4 (multi-scale dust: answered, yes); reference [Iv3]. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 ea405f188cb156561e13471fdb17a214, `main.pdf` md5 abf3432c2ac9c487af6596b7ce2389b6, 18 pages (other md5 sums in this file are older).
 
+**Dated notes added.** 29 December 2026, 23:00 PT, version 1.5: dated notes: the exponent β* is 1 (paper `zygmund-exponent-one`); this answers the main question of the paper. No theorem and no proof changed. Now `main.tex` md5 2352b306c6b7fd70a5e0e5cced78d686, `main.pdf` md5 b559f71588f296eaae32e6e77efe7289 (other values in this file belong to the version before).
+
 ## Version 1.4 (04:36 PT, 22 December 2026): a note on Hadamard gaps; the paper stays FINAL
 
 Section 1.4 and Remark 6.4 quote Nazarov's bound with log^10(2/μ(E)) for spectra with Hadamard gaps as the best one. The power 10 can be replaced by 2 for every measurable E (`paper/rademacher-fourier-exponent-two`, version 2.0, Theorem 3); a dated note in Section 1.4 and a parenthesis in Remark 6.4 say so. Reference [Iv2] added.

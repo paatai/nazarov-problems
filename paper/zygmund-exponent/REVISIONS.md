@@ -170,3 +170,7 @@ Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional ineq
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` b53171a0d4dba47f1c1f6ae4bc58dc6d, `main.pdf` 617c7f69448707bdc352191caf0e98e4. Build: as described in `STATUS.md`. No git command that writes was run.
+
+## Dated notes (29 December 2026, 23:00 PT)
+
+29 December 2026, 23:00 PT, version 1.5: dated notes: the exponent β* is 1 (paper `zygmund-exponent-one`); this answers the main question of the paper. No theorem and no proof changed. `main.tex` md5 2352b306c6b7fd70a5e0e5cced78d686.

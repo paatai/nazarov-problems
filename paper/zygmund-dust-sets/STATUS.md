@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**Dated notes added.** 29 December 2026, 23:00 PT: dated notes: the exponent β* is 1 (paper `zygmund-exponent-one`). No theorem and no proof changed. Now `main.tex` md5 b20d596b40a187427131e834fc220456, `main.pdf` md5 db06379b1c379ce85f5e17682ac01140 (other values in this file belong to the version before).
+
 - **Title:** The quantitative Zygmund theorem for sets with holes at many scales
 - **Pages:** 11 (5 references)
 - **Problem:** N133 (Nazarov 1993, Section 3.4: the optimal power of 1/|E| in the quantitative Zygmund theorem). The paper answers Problem 8.4 of `paper/zygmund-exponent`. The power 2 for general sets is not improved; the paper says so in the abstract and in Sections 1.2 and 1.4.

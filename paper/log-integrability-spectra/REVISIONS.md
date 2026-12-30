@@ -45,3 +45,7 @@ Curated by Paata Ivanisvili, \emph{Optimal exponent $\beta^*$ in the quantitativ
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` 3116765edbfb8f6a2d02bd688948141b, `main.pdf` 0b0ed4ef2fb9572fd884517274c52a18. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Dated notes (29 December 2026, 23:00 PT)
+
+29 December 2026, 23:00 PT, version 1.3: dated notes: in the question of Havin every power s < 1 of the logarithm is allowed (paper `zygmund-exponent-one`). No theorem and no proof changed. `main.tex` md5 33d521e98961cc6292eab6e1d208cf62.

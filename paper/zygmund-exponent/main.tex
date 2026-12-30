@@ -38,13 +38,13 @@
 
 \title[The optimal exponent in Nazarov's Zygmund theorem]{On the optimal exponent in Nazarov's quantitative Zygmund theorem}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.4, 22 December 2026}
+\date{Version 1.5, 29 December 2026}
 
 \subjclass[2020]{Primary 42A55; Secondary 42A05, 26D05}
 \keywords{Zygmund theorem, lacunary Fourier series, uncertainty principle, Tur\'an lemma, Remez-type inequality, $B_2$ sets}
 
 \begin{abstract}
-Let $\Lambda\subset\mathbb Z$ be a set in which every nonzero integer has at most $R$ representations as a difference of two elements of $\Lambda$. Nazarov proved that every $f\in L^2(\mathbb T)$ with spectrum in $\Lambda$ satisfies $\|f\|_2^2\le\exp(B\mu(E)^{-2-\varepsilon})\int_E|f|^2\,d\mu$ for every set $E\subset\mathbb T$ of positive measure, with $B$ depending only on $\varepsilon$ and $R$, and he noted that the power cannot be taken below $1$. The optimal power $\beta^*$ is not known. This paper is a partial answer: it does not determine $\beta^*$. We give a complete proof, with an explicit constant, of a periodic estimate that Nazarov states inside the proof of his Corollary~3.5. Combined with his shift step, it gives a bound in one step whose cost depends on the finest scale of $E$. Consequences are the power $1$, up to a factor $\log K$, for unions of at most $K$ arcs, and the power $1$, up to a factor $\log N$, for every measurable set $E$ when $\Lambda$ lies in an interval of length $N$. We prove the power $1$, up to a logarithmic factor, for a family of periodic multi-scale (``Swiss cheese'') sets with at most $n=[8R/\mu(E)]$ levels of holes of relative size at most $\frac1{n+1}$ (under mild divisibility and size conditions), uniformly in the ratio of consecutive scales; for holes of relative size exactly $\frac1{n+1}$ the one-step bound gives nothing uniform for these sets. We also give an elementary lower bound $\exp(c/\mu(E))$ on arcs for $B_2$ spectra, show that the dimension of the exceptional subspace in Nazarov's argument cannot be lowered, and isolate two lemmas, either of which would improve the bound $\beta^*\le2$. Whether $\beta^*<2$ remains open.
+Let $\Lambda\subset\mathbb Z$ be a set in which every nonzero integer has at most $R$ representations as a difference of two elements of $\Lambda$. Nazarov proved that every $f\in L^2(\mathbb T)$ with spectrum in $\Lambda$ satisfies $\|f\|_2^2\le\exp(B\mu(E)^{-2-\varepsilon})\int_E|f|^2\,d\mu$ for every set $E\subset\mathbb T$ of positive measure, with $B$ depending only on $\varepsilon$ and $R$, and he noted that the power cannot be taken below $1$. The optimal power $\beta^*$ was not known when this paper was written; a later paper shows that $\beta^*=1$ (see the note in Section~1.1). This paper is a partial answer: it does not determine $\beta^*$. We give a complete proof, with an explicit constant, of a periodic estimate that Nazarov states inside the proof of his Corollary~3.5. Combined with his shift step, it gives a bound in one step whose cost depends on the finest scale of $E$. Consequences are the power $1$, up to a factor $\log K$, for unions of at most $K$ arcs, and the power $1$, up to a factor $\log N$, for every measurable set $E$ when $\Lambda$ lies in an interval of length $N$. We prove the power $1$, up to a logarithmic factor, for a family of periodic multi-scale (``Swiss cheese'') sets with at most $n=[8R/\mu(E)]$ levels of holes of relative size at most $\frac1{n+1}$ (under mild divisibility and size conditions), uniformly in the ratio of consecutive scales; for holes of relative size exactly $\frac1{n+1}$ the one-step bound gives nothing uniform for these sets. We also give an elementary lower bound $\exp(c/\mu(E))$ on arcs for $B_2$ spectra, show that the dimension of the exceptional subspace in Nazarov's argument cannot be lowered, and isolate two lemmas, either of which would improve the bound $\beta^*\le2$. Whether $\beta^*<2$ remains open.
 \end{abstract}
 
 \maketitle
@@ -118,7 +118,7 @@ We study the exponent
 \]
 Theorem~3.6 gives $\beta^*\le2$. The sharpness remark gives $\beta^*\ge1$: if $\beta<1$, choose $\eps$ with $1-\eps>\beta$; the spectrum provided for this $\eps$ lies in $\cZ_R$ for some $R$, and for this $R$ no constant $B$ works. Both bounds are repeated in Nazarov's preprint \cite{Na2} (l.~44--52), which improves the power to $\frac4p+\eps$ when the difference set of $\Lambda$ is a $\Lambda(p)$ set. A bound $C(E,\Lambda)\le\exp(B\mu(E)^{-\beta})$ applied to $E=\{|f|<e^{-\lambda}\|f\|_2\}$ gives $\mu(E)\le(B/2\lambda)^{1/\beta}$, hence the integrability of $\log^{s}(1+1/|f|)$ for $s<1/\beta$. So $\beta^*<2$ would improve the power $\frac12$ in Corollary~3.7 for the whole class. (Note added in versions~1.2 and~1.3, December 2026: the loss $\eps$ in Theorem~3.6 can be removed. With a logarithm in its place the bound has been in print since 2003: Kovrizhkin \cite[Lemma~1]{Ko} states $C(E,\Lambda)\le(CR/\mu(E))^{(CR/\mu(E))^2}$, $R=R(\Lambda)$, with an absolute constant $C$, also for real frequencies. By \cite{N133} the logarithm is not needed: $C(E,\Lambda)\le\exp\{C\,R(\Lambda)^2\mu(E)^{-2}\}$ for every measurable $E$ with $\mu(E)>0$; and in the result of \cite{Na2} just mentioned $\frac4p+\eps$ can be replaced by $\frac4p$. This does not change $\beta^*$.)
 
-\emph{Scope.} We do not determine $\beta^*$; this paper is a partial answer. We prove the power $1$ (up to logarithmic factors) for several classes of sets and spectra, give lower bounds and an obstruction, and reduce the improvement of $\beta^*\le2$ to two explicit lemmas. The question whether $\beta^*<2$ for general measurable sets remains open.
+\emph{Scope.} We do not determine $\beta^*$; this paper is a partial answer. We prove the power $1$ (up to logarithmic factors) for several classes of sets and spectra, give lower bounds and an obstruction, and reduce the improvement of $\beta^*\le2$ to two explicit lemmas. The question whether $\beta^*<2$ for general measurable sets was open when this paper was written. (Note added in version~1.5, 29 December 2026: $\beta^*=1$. By \cite{ZO} there is an absolute constant $C$ with $\log C(E,\Lambda)\le C\frac R{\mu(E)}\log^{20}\frac{2eR}{\mu(E)}$ for all $R\ge1$, $\Lambda\in\cZ_R$ and measurable $E$ with $\mu(E)>0$. The proof uses neither of the two lemmas. For the classes of sets and spectra studied here the bounds of this paper have explicit constants and fewer logarithms.)
 
 \subsection{Results}\label{sec:results}
 Throughout, $R\ge1$ is an integer. This is no loss: if $\#\Lambda\ge2$ then $R(\Lambda)\ge1$, and if $\#\Lambda\le1$ then $C(E,\Lambda)=1/\mu(E)$. For a set $E$ with $0<\mu=\mu(E)<1$ we put
@@ -702,7 +702,7 @@ Nazarov's step is (ML2) with $\alpha=1$ and $c=\frac1{32}$, and (b) then gives $
 
 \section{Open problems}\label{sec:open}
 
-The main question remains open.
+The main question was open when this paper was written. (Note added in version~1.5, 29 December 2026: $\beta^*=1$ \cite{ZO}. This answers Problems~\ref{prob:main} and~\ref{prob:beta>1}. The statements (ML1) and (ML2), with the first power of the logarithm, are not decided by this.)
 
 \begin{problem}\label{prob:main}
 Is $\beta^*<2$? Equivalently, is there $\beta<2$ such that for every $R$ some $B$ gives $C(E,\Lambda)\le\exp(B\mu(E)^{-\beta})$ for all $\Lambda\in\cZ_R$ and all measurable $E$?
@@ -730,7 +730,7 @@ Let $E$ be obtained from an arc $I$ by removing, at each of $L\asymp n$ levels $
 Is $\beta^*>1$? By Corollary~\ref{cor:near}, a sequence of examples with $\log C(E,\Lambda)\ge\mu(E)^{-\beta}$, $\beta>1$, must have $\tau_E<\exp(-c\mu^{1-\beta})$ and spectra of span larger than $\exp(c\mu^{1-\beta})$; by Corollary~\ref{cor:Z3} its sets $E$ cannot be periodic Swiss-cheese sets satisfying the hypotheses of that corollary (at most $n$ levels, holes of relative size at most $\frac1{n+1}$, $4\mid\rho Q$, $d_1<\mu/2$, $M\ge8$).
 \end{problem}
 
-\emph{Summary of the scope.} We have not determined $\beta^*$. We have proved the power $1$, up to logarithmic factors, for unions of $K$ arcs (with $\log K$), for spectra of span $N$ (with $\log N$), and for the periodic Swiss-cheese sets of Corollary~\ref{cor:Z3}, with at most $n$ levels of holes of relative size at most $\frac1{n+1}$ and the side conditions $4\mid\rho Q$, $d_1<\mu/2$, $M\ge8$ (uniformly in the ratio of scales); a lower bound $\exp(c/\mu)$ for $B_2$ spectra on arcs; and the sharpness of the dimension of the exceptional subspace. The bound $\beta^*\le2$ of Theorem~3.6 has not been improved for general measurable sets.
+\emph{Summary of the scope.} We have not determined $\beta^*$. We have proved the power $1$, up to logarithmic factors, for unions of $K$ arcs (with $\log K$), for spectra of span $N$ (with $\log N$), and for the periodic Swiss-cheese sets of Corollary~\ref{cor:Z3}, with at most $n$ levels of holes of relative size at most $\frac1{n+1}$ and the side conditions $4\mid\rho Q$, $d_1<\mu/2$, $M\ge8$ (uniformly in the ratio of scales); a lower bound $\exp(c/\mu)$ for $B_2$ spectra on arcs; and the sharpness of the dimension of the exceptional subspace. The bound $\beta^*\le2$ of Theorem~3.6 is not improved here for general measurable sets; see the note at the beginning of this section.
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -751,6 +751,9 @@ Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional ineq
 
 \bibitem[Iv3]{ZD}
 Curated by Paata Ivanisvili, \emph{The quantitative Zygmund theorem for sets with holes at many scales}, companion preprint, 2026.
+
+\bibitem[Iv4]{ZO}
+Curated by Paata Ivanisvili, \emph{The exponent in Nazarov's quantitative Zygmund theorem}, preprint, 2026.
 
 \bibitem[Ko]{Ko}
 O.~Kovrizhkin, \emph{A version of the uncertainty principle for functions with lacunary Fourier transforms}, J. Math. Anal. Appl. \textbf{288} (2003), no.~2, 606--633, \href{https://doi.org/10.1016/j.jmaa.2003.09.015}{doi:10.1016/j.jmaa.2003.09.015}.
