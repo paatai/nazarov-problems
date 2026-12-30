@@ -63,7 +63,7 @@ Let $d\ge8$. For every convex body $K\subset\R^d$
 The constant cannot be replaced by a smaller one.
 \end{theorem}
 
-For $d\ge12$ this is \cite[Theorem~3]{High}. For $d=3$ the inequality is false \cite[Section~6.12]{High}. For $4\le d\le7$ we do not know whether it is true. The constant is the limit of the quotient for thin cones, that is, for the convex hulls of a point and a small ball in a hyperplane orthogonal to the axis.
+For $d\ge12$ this is \cite[Theorem~3]{High}. For $d=3$ the inequality is false \cite[Section~6.12]{High}. For $4\le d\le7$ we do not know whether it is true. (\emph{Note added on 30~December 2026.} For $d=7$ it is true, see Theorem~F(b) on the sheet of problem N121 in the repository of this project.) The constant is the limit of the quotient for thin cones, that is, for the convex hulls of a point and a small ball in a hyperplane orthogonal to the axis.
 
 For $n\ge2$ let $c_n$ be the only solution $\gamma\in(0,\frac n{n+1})$ of
 \begin{equation}\label{e:cn}
@@ -691,10 +691,10 @@ Let $a\le\eta$. If $a\le\gamma$, then $\mathcal J(F)\le0$ is clear. If $a>\gamma
 
 \section{Open questions}\label{s:open}
 \begin{itemize}
-\item Is the inequality of Theorem~\ref{t:mw} true for $4\le d\le7$? For $d=7$ the bounds of Section~\ref{s:mw} are too weak by about $0.02$. What is the sharp constant for $d=3$?
+\item Is the inequality of Theorem~\ref{t:mw} true for $4\le d\le7$? For $d=7$ the bounds of Section~\ref{s:mw} are too weak by about $0.02$. (\emph{Note added on 30~December 2026.} With three further estimates the inequality is proved for $d=7$, too; see Theorem~F(b) on the sheet of problem N121 in the repository of this project.) What is the sharp constant for $d=3$?
 \item What is $\beta_d$ for a fixed $d\ge3$? What is $\alpha_d$ for a fixed $d\ge3$? For $d=3$ a numerical search gives bodies with $|s-o|/R\ge0.406$; this is not a proof. The upper bound is $\frac{3+\sqrt5}8=0.6545\ldots$ \cite[Theorem~6(a)]{High}.
 \item Are thin cones optimal for $s$, $g$ and the diameter if $3\le d\le6$? Are they optimal for $s$, $b$ and the diameter if $3\le d\le7$? The same questions can be asked for the circumradius. What are the sharp constants in high dimensions?
-\item Is $\Delta_d=h_d^*$ for $d\ge4$? By Theorem~\ref{t:go} one has to show that bodies for which $g-o$ is not orthogonal to the contact points are not better. In numerical experiments with regular contact simplices the distance decreased when $g-o$ was tilted by a small angle. Numerically the maximum $h_d^*$ in \eqref{e:h} is attained for $m=1$ if $d\le4$, for $m=2$ if $d=5$, $6$, for $m=3$ if $d=7$, $8$, and for $m=4$ if $d=10$, $11$; for $d=9$ the values for $m=3$ and $m=4$ are nearly equal.
+\item Is $\Delta_d=h_d^*$ for $d\ge4$? (\emph{Note added on 30~December 2026.} For every $d\ge4$ we have $\Delta_d\le1.05\,h_d^*$. If $d=4$, then $|g-o|<\frac12c_4\diam K$ for $(\diam K)^2\le2.8\,R^2$ and for all bodies for which $\diam K$ is close to $2R$; see Theorem~K on the sheet of problem N121 in the repository of this project.) By Theorem~\ref{t:go} one has to show that bodies for which $g-o$ is not orthogonal to the contact points are not better. In numerical experiments with regular contact simplices the distance decreased when $g-o$ was tilted by a small angle. Numerically the maximum $h_d^*$ in \eqref{e:h} is attained for $m=1$ if $d\le4$, for $m=2$ if $d=5$, $6$, for $m=3$ if $d=7$, $8$, and for $m=4$ if $d=10$, $11$; for $d=9$ the values for $m=3$ and $m=4$ are nearly equal.
 \end{itemize}
 
 

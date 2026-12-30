@@ -13,3 +13,23 @@ No proof changes. F1 to F4 concern remarks, K1 to K3 are cosmetic. The complete 
 - *K3 (Lemma 5).* The points p_0, …, p_n are affinely independent with 0 in the relative interior of their hull.
 
 Theorem K of the sheet uses the texts of F1, F2, F4 and K1. Lemma 5 and Sections 6 to 8 are not on the sheet.
+
+# Corrections to Part 2 (from the hostile audit `../centres-all-dimensions/audit_hostile_T10_DO2.md`)
+
+There is no gap and no wrong theorem. The complete texts are in Section 4 of the audit.
+
+- **B-1 (side remarks; no theorem depends on them).** *Part 1, Section 5:* the sentence "(A rigorous bound h_{2,4} < 0.3447 is a by-product of the certificates of Part 2.)" is wrong; the certificates of Part 2 give only h_{2,4} ≤ .3592. *Part 2, Section 7:* read "For d = 4 it says Δ_4 = h*_4, and numerically h*_4 = h_{1,4} = c_4/2 (h_{2,4} = .3433)."
+- *B-2 (table in Section 5).* The bound is the maximum of (M_i+ρ_i)/(2(1+b_{i−1}))^{1/2} and, if e_d < 1, of (d/(d+2))^{1/2}/(2(1+e_d))^{1/2}. For d = 24, 28, 40, 44, 48 the second number is the larger one.
+- *B-3 (Section 5).* The shift τI is not necessary: all 3610 matrices in the two files are exactly positive definite.
+- *B-4 (definition of the cone B_δ).* The monomials m_i contain only u and h, because x is fixed when the sum over j is taken.
+
+# Corrections to Part 3 (from the hostile audit `audit_hostile_part3.md`)
+
+There is no gap in Theorem 13, Corollary 14 and Lemmas 15 to 18. The complete texts are in Section 6 of the audit.
+
+- **C-1 (proposed text for the sheet).** "Isolated maxima" says more than Theorem 13. It is justified by Theorem 13′ of the audit. The sheet does not use this wording.
+- *C-2 (improvement).* The logarithm in (5.7) is not necessary; the audit has a replacement with much better constants, which matters only for an explicit ε_0.
+- **C-3 (Remark 1 of Section 6).** "It gives nothing for d ≥ 5" is wrong; a corrected remark is in the audit. No theorem depends on it.
+- *C-4 (Section 2).* "The proof works for every d ≥ 3" needs an extra word for d = 3 (there ε = .612 is larger than c_3 = .597); read "for every d ≥ 4".
+- *C-5 (Lemma 16 (b)).* The zero is .6981, not .6982; the numbers after it are right.
+- *C-6 (Lemma 18).* Ball's theorem without symmetry: for 1/t = 1/r+1/s one has t(x+y) = (t/r)(rx)+(t/s)(sy), so his one-dimensional lemma applies.

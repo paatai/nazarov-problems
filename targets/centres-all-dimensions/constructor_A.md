@@ -517,7 +517,7 @@ So N={0}, and by Step 2 K contains a cap. In particular K is not contained in a 
 
 **Theorem 9.** Let d≥8. For every convex body K⊂ℝ^d: |c(∂K)−o(K)|<((d−2)/(2dγ_d))w̄(K), and the constant is best possible.
 
-This contains Theorem 6 (d=10, 11) and Theorem B of HIGHER_2.md (d≥12); the proof is new and does not use them. (d=3: false; d=4,…,7: open.) The last step is a computation of three seconds for a problem with four real variables, one for all d≥8.
+This contains Theorem 6 (d=10, 11) and Theorem B of HIGHER_2.md (d≥12); the proof is new and does not use them. (d=7: Theorem 10 in Section 11; d=3: false; d=4, 5, 6: open.) The last step is a computation of three seconds for a problem with four real variables, one for all d≥8.
 
 *Notation as in 6.1:* o=0, R=1, n=d−1, M=w̄/(2γ_d)>1, ρ=(d/(d−2))|b|, contact points p_j with weights λ_j, Q=|K|/|∂K|, μ:=dQ; p̄, z=d b−e_{p̄}, v=z/|z|, ζ=|z|/(d−2), τ_j=p_j·v, −t=min τ_j=p̄·v, q=(z−p̄)/n∈K, |e_{p̄}|≤μ. *Suppose M≤ρ.* Put
  c=q·v=((d−2)ζ+t)/n≤1, ε=1−t. As in 6.1 with ϑ=γ_d/(d−2):
@@ -577,4 +577,83 @@ Now let p₀ be a contact point with p₀·v=−t, e=−p₀, and let K_y={x∈K
 ### 9.5 Remarks
 
 1. For t=0 Proposition 9.2 is sharp: ½(1+√(1+c²)) is the value for conv{p,−p,cv}, p⊥v. So for a contact set in v^⊥ the antipodal pairs are the worst case. The linear method of Lemma 6.1 gives less (1.159 instead of 1.207 for c=1).
-2. For d=7 the same estimates miss the goal by about .02 for small t and by about .01 for t≥.2. For d≤6 the upper bounds for |b| in (9.1) and Lemma 9.1 are too weak.
+2. For d=7 the same estimates miss the goal by about .02 for small t and by about .01 for t≥.2; Section 11 adds a gain of first order in μ for M. For d≤6 the upper bounds for |b| in (9.1) and Lemma 9.1 are too weak.
+
+### 9.6 Bounds for d = 4, 5, 6, 7
+
+**Proposition 9.3.** |c(∂K)−o(K)|<C_d·w̄(K)/(2γ_d) with C_4=.685, C_5=.708, C_6=.7334, C_7=.7643 (for d=7 see now Theorem 10). (Thin cones give the lower bounds (d−2)/d=.5, .6, .6667, .7142 for the best constants.)
+
+*Proof.* Let F=C_dd/(d−2), so F=1.37, 1.18, 1.10, 1.07, and suppose ρ≥FM. Then ρ>1, (9.1) and Lemma 9.1 hold (they need d≥4 only), and Proposition 9.2 holds for every d. From ρ≤ζ+μ/(d−2), ζ≤1+1/(d−2) and μ≤γ_dM≤γ_dρ/F we get μ≤.55, .48, .42, .38 for d=4, 5, 6, 7. So it is enough that F·max(1, max_κJ_κ+max(A,D)) is larger than the right side of (9.5), with the maximum taken over 0≤μ≤.7, for all 0≤t≤1, 1−(1+γ_d−t)/n≤c≤1, 0≤y, h≤1. This is verified for each d by code/thm9_small.cpp (at most 92 000 boxes, 5 seconds). ∎
+
+## 10. The Steiner point and the centroid relative to the diameter in dimension 3: a partial result and a plan
+
+Conjecture (Section 7): |s−g|<¼diam K for every convex body K⊂ℝ³ (thin cones; then also |s−g|<½R). Status: **open**. Proved are only Proposition 10.1 and the tools (T1)–(T3); the rest is numerical evidence and a plan.
+
+*Set-up.* Let u be the direction of s−g, let K lie between the planes y=0 and y=1 (y the coordinate in the direction u, both planes touch K), D=diam K≥1, K_y the section at the height y, v(y)=|K_y|, a=g·u. For a unit vector ω⊥u let R_ω(y)=h_{K_y}(ω), ℓ_ω=R_ω+R_{−ω} (width of K_y). With η(z)=z(1+z²)^{−1/2}
+(10.1) s·u=½+½·avg_ωF_ω, F_ω=∫_0^1η(R_ω'(y))dy. The conjecture is avg_ωF_ω<Λ:=2(a−¼)+½(D−1).
+
+**Proposition 10.1 (proved).** |s−g|<¼diam K if (g−m)·(s−g)≥0, where m is a point in the middle between the two supporting planes orthogonal to s−g.
+*Proof.* The assumption means a≥½. Let p₀∈K_0 be the origin of the horizontal planes. Then R_ω(0)≥0 and R_ω(y)²+y²≤D². Let R_ω be largest at y=T. As η is odd, increasing, and concave on [0,∞), and R_ω is concave, F_ω≤∫_0^Tη(R_ω')dy≤Tη(R_ω(T)/T)≤T√(D²−T²)/D≤D/2. So s·u−a≤½+D/4−a≤D/4. Equality would need for almost all ω that T=D/√2 and R_ω(T)=T; then the section at the height D/√2 has the width √2·D>D in almost all directions, a contradiction. ∎
+
+*Tools (proved).* (T1) For y<b and every ω the mixed area satisfies V(K_y,K_b)≥½v(y)ℓ_ω(b)/ℓ_ω(y). [K_b contains a segment I whose width in the direction ω is ℓ_ω(b); V(K_y,I)=½|I|·(width of K_y orthogonal to I), and v(y)≤(width orthogonal to I)·(longest chord parallel to I); this chord has a width ≤ℓ_ω(y) in the direction ω.] So for z=(1−λ)y+λb: v(z)≥v(y)[(1−λ)²+λ(1−λ)ℓ_ω(b)/ℓ_ω(y)]+λ²v(b).
+(T2) With y=a or z=a this gives lower bounds of v above the height a and upper bounds below it; since ∫(y−a)v dy=0, the ratio ℓ_ω(1)/ℓ_ω(y) is limited by a, for all ω at once.
+(T3) Let L be the projection of K to the plane of u and ω, f the length of the fibres (concave on L), O a point of this plane outside L or on ∂L. If on every line through O the density |x−O|·|x−x₁| on the chord of L (x₁ its end point with the larger height) has a mean height ≥a₀, then a≥a₀. [Polar coordinates about O: the mass on a chord has the density |x−O|f(x), and f(x)/|x−x₁| is monotone on the chord, not decreasing towards x₁, because f is concave and ≥0.]
+
+*Numerical facts (random search and local optimization; not proved).* (N1) For bodies with elliptic sections s·u−a−D/4 has, away from thin cones, the largest value −.073 (a flat body, D=1.17, a=.43). (N2) If one uses only one direction ω, that is F_ω instead of the mean, together with the exact minimum of a over all concave f, the largest value found for F_ω−Λ is about −.003. With the bounds (T2), (T3) instead of the exact minimum the values found are about +.01 to +.02 for .38<a<.45, −.026 for a=.37 and −.09 for a=.33. (N3) For flat bodies near these critical cases the mean over ω is smaller than F_ω for the best ω by about .14.
+*Plan.* a≥½: Proposition 10.1. a≤.36: one direction is enough. .36<a<½: the mean over ω, with (T2) for all directions. What is missing is a rigorous treatment of the variational problems for one concave function.
+
+*Remark to Section 7.* With general concave densities instead of the family used there, the difference |s−g|/diam−(d−1)/(2(d+1)) becomes +.007 for d=7 and stays negative (−.006) for d=6 (numerical). So the thresholds of Theorem 7 do not change.
+
+## 11. The boundary centroid and the circumcentre relative to the mean width: dimension 7
+
+**Theorem 10.** For every convex body K⊂ℝ^7: |c(∂K)−o(K)|<(5/(14γ_7))w̄(K), and the constant is best possible (thin cones). So the statement of Theorem 9 holds for all d≥7.
+
+New are three estimates that hold in every dimension: a sharper form of Lemma 9.1 (11.1), a second upper bound for |b| (Lemma 11.1), and a gain of first order in |K|/|∂K| for the mean width (Lemma 11.2). Notation as in Section 9 (and 6.1): o=0, R=1, M=w̄/(2γ_d), ρ=(d/(d−2))|b|, z=d b−e_{p̄}, v=z/|z|, ζ=|z|/(d−2), τ_j=p_j·v, −t=min τ_j=p̄·v, μ=dQ=d|K|/|∂K|, c=q·v=((d−2)ζ+t)/n≤1. p̄=Σα_ip_i is a convex combination of contact points p_i with p_i·v=−t. E denotes the mean over ∂K, h=x·ν, y_p=(x−p)·ν≥0 for p∈K; E ν=0, E[x_iν_j]=δ_{ij}μ/d, so E h=E y_p=μ; e_p=E[y_pν]. *Suppose M≤ρ.* We use (9.1).
+
+### 11.1 Two upper bounds for |b|
+
+(11.1) |b|²≤1−μ²−(2/(d+1))[1−μ+((d−2)/d)ζt].
+*Proof.* The proof of Lemma 9.1 gives (d+1)E u≥1+((d−2)/d)ζt−E[y(h+s/d)] with s=p̄·ν, y=y_{p̄}=h−s. As 0≤h≤1 and s≤h, y(h+s/d)≤(1−1/d)y+h/d, because the difference of the two sides is (1−h)(h−(1−1/d)s)+s²/d≥0. So the last mean is ≤μ (before: (1+1/d)μ). ∎
+
+**Lemma 11.1.** Let β₀=(d−2)ζ/d, l²=1+β₀²+2β₀t, K₀=(1+1/d)l−(1+β₀t)/l, C_*=√(1+K₀²)+1/(4d). Then
+(11.2) |b|²≤1−((d−2)/d)μ²−(2/(d+1))[1+((d−2)/d)ζt−C_*μ]−l²/d².
+*Proof.* Let w_i=(β₀v−p_i)/l (unit vectors, |β₀v−p_i|=l), ℓ_i(x)=(x−p_i)·w_i, A>0 a constant, u=½(1−|x|²), and X=Σα_i[u+½(A−ℓ_i)²](x−p_i). As X·ν≥0, E div_SX≥0 (first for smooth K). For φ=u+½(A−ℓ_i)²: div_S(φ(x−p_i))=nφ+∇φ·(x−p_i)−(∇φ·ν)y_{p_i}, ∇φ=−x−(A−ℓ_i)w_i, and with |x|²=1−2u
+(n+2)E[u+½Σα_i(A−ℓ_i)²]≥1−b·p̄+AΣα_i(A−E ℓ_i)−E[y_{p̄}h]−Σα_iE[y_{p_i}(A−ℓ_i)w_i·ν].
+ *The errors.* Here Σα_iy_{p_i}=y_{p̄}. The vector x+(A−ℓ_i(x))w_i has the component A+p_i·w_i in the direction w_i, and the rest of it is the projection of x to w_i^⊥; so [h+(A−ℓ_i)w_i·ν]≤√(1+(A+p_i·w_i)²), and p_i·w_i=−(1+β₀t)/l. Moreover −b·p̄=((d−2)/d)ζt−E[y_{p̄}s]/d and y_{p̄}s=(h−s)s≤h²/4≤h/4. So the three error terms together are at least −C_*μ if A=(1+1/d)l.
+ *The squares.* b=β₀v+e_{p̄}/d, so E ℓ_i=l+η_i with η_i=e_{p̄}·w_i/d, |η_i|≤μ/d. Let δ=A−l=l/d. We have E(A−ℓ_i)²=Var ℓ_i+(δ−η_i)², 2E u=1−|b|²−E|x−b|², and with Π=I−Σα_iw_i⊗w_i, 0≤Π≤I, trΠ=d−1: E|x−b|²−Σα_iVar ℓ_i=E(x−b)·Π(x−b)≥(E[(x−b)·Πν])²=((d−1)μ/d)². As n+2=d+1 and 2A/(d+1)=2δ,
+|b|²≤1−((d−1)μ/d)²+Σα_i[(δ−η_i)²−2δ(δ−η_i)]−(2/(d+1))[1+((d−2)/d)ζt−C_*μ], and (δ−η_i)²−2δ(δ−η_i)=−δ²+η_i²≤−l²/d²+μ²/d². ∎
+
+### 11.2 The thickness lemma
+
+**Lemma 11.2.** Let K⊂ℝ^d be a convex body, E a subspace, 0≤dim E<d, m=d−dim E, and θ a uniformly distributed unit vector of E^⊥. For all w∈E, r≥0
+(11.3) 𝔼_θh_K(w+rθ)≥b·w+r(m/d)μ, b=c(∂K), μ=d|K|/|∂K|.
+*Proof.* For x∈E let K_x be the section of K over x (in x+E^⊥), L={x: K_x≠∅}, f(x)=(|K_x|/ω_m)^{1/m} the radius of the ball with the same volume. f is concave on L (Brunn–Minkowski). For x∈L: 𝔼_θh_K(w+rθ)≥x·w+r𝔼_θh_{K_x}(θ)≥x·w+rf(x) (Urysohn). Take x=b_E, the projection of b. By Jensen's inequality f(b_E)≥E[f(x_E)]. By the coarea formula (the projection to E is 1-Lipschitz; tangential Jacobian ≤1) and the isoperimetric inequality |∂K_x|≥mω_mf(x)^{m−1},
+|∂K|·E[f(x_E)]≥∫_Lf(x)|∂K_x|dx≥m∫_L|K_x|dx=m|K|. So f(b_E)≥m|K|/|∂K|=(m/d)μ. ∎
+
+### 11.3 Lower bounds for M
+
+The two halves of (9.2) are treated separately. T'=Σλ_jp_j'⊗p_j' (trace 1−θ), J_κ, D as in 9.2; φ is the normal density. By (9.1) and z∥v: b·v=(|b|²−|e_{p̄}^⊥|²/d²)^{1/2}≥b_v:=((d−2)²ρ²/d²−μ²/d²)^{1/2}. Let E_k be the mean length of a standard Gaussian vector in ℝ^k, ε₁=((d−1)/d)μE_{d−1}, ε₂=((d−2)/d)μE_{d−2}.
+
+(a) *First half ≥A_T:=sup_{τ₀≥0}√(π/2){∫_0^{τ₀}φ(τ)a(τ)dτ+∫_{τ₀}^∞φ(τ)max(cτ,b_vτ+ε₁)dτ}*, a(τ)=𝔼_gmax{√((1−θ)g²−θτ²)₊,cτ}, g standard normal.
+*Proof.* For τ>τ₀ use ½(h_K(G)+h_K(G*))≥cτ and (11.3) with E=ℝv for G and G*. For τ<τ₀ use ½(h_K(G)+h_K(G*))≥max{√(G'·T'G'−θτ²)₊,cτ} (9.2(ii)). The integral over 0<τ<τ₀ of the right side against φ is a concave function of B=G'·T'G': its derivative is ½∫_0^{min(τ₀/√B,x₁)}(1−θx²)^{−1/2}φ(√Bx)dx, x₁=(c²+θ)^{−1/2}, decreasing in B. So, as in 9.2, T'=(1−θ)f⊗f is the worst case. ∎
+
+(b) *Two cases.* Let σ(1−θ) be the largest eigenvalue of T', f a unit eigenvector, and ½≤s≤1.
+ If σ≥s: *first half ≥C₁(s):=½∫_0^{π/2}Λ(m(φ),b_vcosφ,ε₂)dφ*, m(φ)=max{c cosφ,√(s(1−θ)sin²φ−θcos²φ)₊}, Λ(m,a,k)=m+√(2/π)k−(m−a)₊erf(k/(√2(m−a))) for m>a, Λ=a+√(2/π)k for m≤a.
+*Proof.* Fix τ and g=f·G', and take the mean over the rest G'' of G'. We have G'·T'G'≥s(1−θ)g², and by (11.3) with E=span(v,f), for G=τv+gf+G'' and G*=τv−gf−G'', the mean of ½(h_K(G)+h_K(G*)) is ≥b·vτ+((d−2)/d)μE_{d−2}. The mean of the maximum is ≥ the maximum of the means. In polar coordinates of (τ,g) the radial integral is explicit: √(2/π)∫_0^∞max(mR,aR+k)Re^{−R²/2}dR=Λ(m,a,k). ∎
+ If σ≤s: *first half ≥H(c;s), second half ≥H_κ(s)*, where H(c;s)=∫_0^{π/2}sinφ⟨max{c cosφ,√((1−θ)ω²sin²φ−θcos²φ)₊}⟩dφ, ω²=s cos²ψ+(1−s)sin²ψ, ⟨·⟩ the mean over 0≤ψ≤π/2, and
+ H_κ(s)=∫_0^{π/2}sinφ⟨max{t cosφ,κθcosφ+√((Lcos²ψ+(R_κ²−L)sin²ψ)sin²φ−V_κcos²φ)₊}⟩dφ, L=min{R_κ²,(1+κt)s(1−θ)} (and L=R_κ²/2 if this is larger), 0≤κ≤1.
+*Proof.* The matrices C≥0 with trC=1 and C≤sI form a convex set whose extreme points have the eigenvalues s, 1−s, 0,…; so the concavity in the proof of Proposition 9.2 gives the eigenvalues (1−θ)(s,1−s) as the worst case of the first half. For the second half the matrix C of 9.2(i) satisfies trC≥R_κ² and C≤Σλ_j(1−κτ_j)p_j'⊗p_j'≤(1+κt)T'≤(1+κt)s(1−θ)I; decrease C to the trace R_κ². The formulas are polar coordinates in (τ,g₁,g₂). ∎
+ So for ½≤s_1<…<s_N≤1 (s_0: no C₁-term; s_{N+1}: no H-terms)
+(11.4) M≥min_{0≤i≤N}{max(A_T,C₁(s_i),H(c;s_{i+1}))+max(max_κJ_κ,max_κH_κ(s_{i+1}))}, and M≥max_κJ_κ+max(A_T,D).
+
+### 11.4 The case t≤0.99
+
+Put U=min{ζ+μ/(d−2), ζ/(1−ϑ), (d/(d−2))(min of the right sides of (11.1), (11.2))^{1/2}}. Then ρ≤U. The lower bounds (11.4) depend on ρ only through b_v, and their derivative with respect to ρ is ≤½·db_v/dρ<1. So it is enough that the right side of one of the two inequalities (11.4), with ρ=U in b_v, is larger than U; then it is larger than ρ, a contradiction. This is verified for d=7 and all 0≤t≤.99, 1−(1+γ_7−t)/6≤c≤1, 0≤y≤1, 0≤h≤1 (θ=ty, m=ht√(1−y²)), 0≤μ≤γ_7U by code/thm10_check.cpp: branch and bound in the five variables, lower Riemann sums and closed forms, s_i∈{.82,.85,.87,.89,.905,.92,.94,.965}, double precision with the required excess 10^{−7}; 1.02 million boxes, none left open, about two minutes (code/out_thm10.txt).
+
+### 11.5 The case t≥0.99
+
+Let ε=1−t≤.01, p₀ a contact point with p₀·v=−t, e=−p₀, and K_y, b̄(y), p(y), v(y), ϱ(y), ϱ, Φ, 𝒢 as in 6.4 and 9.4; n=6, k=√(π/8)E_6=1.4726….
+(1) By the proof of Lemma 6.2, M−ζ≥.1035s/(1+s)−ε/5, s=sin(φ/2), φ≥arccos t−arcsin(√(1−t²)/(6c)), 6c=5ζ+t≥5.67. So φ≥.823√(2ε), s≥.581√ε, .1035s/(1+s)≥.0568√ε≥.568ε, and μ≥5(ρ−ζ)≥5(M−ζ)≥1.84ε.
+(2) *A sharper form of 6.4(3).* From 5ρ=|z+e_{p̄}|≤|z|+e_{p̄}·v+μ²/(2(|z|−μ)), ρ≥M>1 and |z|≥4.68: 5ζ≥5−e_{p̄}·v−μ²/8.6. With z·e=5ζt and z·e=7b·e−e_{p̄}·e=5−7𝒢'+μ−e_{p̄}·e (𝒢'≥𝒢): 7𝒢≤5ε+μ+e_{p̄}·(tv−e)+μ²/8.6, and |tv−e|=√(1−t²)≤√(2ε). As μ≤γ_7M≤.34 and ε≤.01, 7𝒢≤(5/1.84+1+.1415+.04)μ≤3.9μ. With μ≤(7/6)ϱ: 𝒢≤.65ϱ.
+(3) M≥1−y/2+kb̄(y), ϱ(y)≤b̄(y) and M≤1+(ε+μ)/5: kϱ(y)≤(1+1/1.84)μ/5+y/2≤.3602ϱ+y/2. So ϱ(ϱx)≤ϱσ(x), σ(x)=(.3602+x/2)/k, σ(1.3)≤.686; and at the maximum of ϱ(y) (y≤2): ϱ≤(.105+1)/k≤.751.
+(4) Let s₀=1.3ϱ≤.977. h_K(e)≥q·e≥(5ζt+2t²−1)/6≥.93; A₀≤1.02; for y≤s₀ 2nv/(2−y)≤2pϱσ(1.3)/(2−1.3ϱ)≤1.01p; ∫_0^{1.3}σ^5dx≤(2k/6)σ(1.3)^6≤.0512; |∂K|≥1.93p_max/6. So 1−f^6≤(1.02+1.01)·.0512·(6/1.93)ϱ≤.324ϱ≤.244, the mean of 1, f,…, f^5 is ≥(1−.244)^{5/12}≥.889, and 𝒢≥(ϱ/7)(1.3·6·.889−2·.324)≥.89ϱ. This contradicts (2). ∎

@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 12:02 PT: dated note.** Section 7.2, first question: the second term in the expansion of β_d is known (`paper/centres-circumcentre-high-dimensions`, Theorem 2). No theorem and no proof was changed; version number and status stay. `main.tex` md5 21326f0e4a87c9f60d9b915177cae96c (before: 7c8953d66d9b182a96c5341d95fd9b10), `main.pdf` 16 pages.
+
 Version 1.0, 30 December 2026, 05:22 PT. Problem N121 (stays PARTIAL), dimensions d ≥ 3: the pairs Steiner point, incentre and boundary centroid, circumcentre; sizes: circumradius and diameter.
 
 | | |

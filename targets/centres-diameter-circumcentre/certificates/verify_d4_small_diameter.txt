@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+# output of: python3 verify_all.py ../certificates/cert_d4_small_diameter.jsonl.xz small 2/5
+delta in [1/4,23/80]: |g-o|/diam <= 0.296578, residual 1.1e-09
+delta in [23/80,729/2000]: |g-o|/diam <= 0.343766, residual 9.9e-10
+delta in [729/2000,193/500]: |g-o|/diam <= 0.342477, residual 8.7e-10
+delta in [193/500,813/2000]: |g-o|/diam <= 0.342927, residual 7.3e-09
+d=4, diam^2 <= 14/5 R^2: |g-o| < 0.34482 diam K : VERIFIED

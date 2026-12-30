@@ -1,0 +1,52 @@
+Curated by Paata Ivanisvili
+thm10_check: arguments d, t-range, number of t-intervals, TCASE
+d=7, 0.0000<=t<=0.0200: 117502 boxes examined, 58991 verified (30726 by AT/D, 28235 by the case distinction), 0 open, smallest excess 1.15e-07, 7 s
+d=7, 0.0200<=t<=0.0450: 148000 boxes examined, 74480 verified (18615 by AT/D, 55805 by the case distinction), 0 open, smallest excess 1.09e-07, 34 s
+d=7, 0.0450<=t<=0.0700: 105328 boxes examined, 53144 verified (15434 by AT/D, 37630 by the case distinction), 0 open, smallest excess 1.11e-07, 26 s
+d=7, 0.0700<=t<=0.1500: 122418 boxes examined, 62169 verified (16620 by AT/D, 45389 by the case distinction), 0 open, smallest excess 1.23e-07, 31 s
+d=7, 0.1500<=t<=0.3000: 71802 boxes examined, 37341 verified (30622 by AT/D, 6439 by the case distinction), 0 open, smallest excess 1.87e-07, 7 s
+d=7, 0.3000<=t<=0.9900: 451846 boxes examined, 235523 verified (229824 by AT/D, 0 by the case distinction), 0 open, smallest excess 1.08e-07, 7 s
+
+boxtest:
+d=7, 400 random boxes, smallest differences (all should be >= 0):
+   J_kappa          4.14e-04
+   D                4.07e-04
+   A_T              1.18e-05
+   C_1              2.75e-04
+   H                1.14e-03
+   H_kappa          2.68e-03
+   U(box)-U(point)  1.82e-05
+
+thm10_test.py 2 60 4,5,6,7:
+d=4: 32 bodies. Smallest differences (right side minus left side; all should be >= 0, up to 1e-9):
+   q in K                       0.00156   at rho=0.699 M=1.134 mu=0.013 t=0.092
+   (11.1)                       0.30303   at rho=0.999 M=1.216 mu=0.055 t=0.336
+   (11.2)                       0.21152   at rho=0.999 M=1.216 mu=0.055 t=0.336
+   (11.3), dim E=1              0.18644   at rho=0.558 M=1.623 mu=0.302 t=0.606
+   (11.3), dim E=2              0.11352   at rho=0.721 M=1.174 mu=0.073 t=0.055
+   M-(Jk+max(AT,D)) (+4 std)    0.06871   at rho=0.251 M=1.021 mu=0.023 t=0.587
+   M-(two cases) (+4 std)       0.09157   at rho=0.511 M=1.079 mu=0.032 t=0.259
+d=5: 28 bodies. Smallest differences (right side minus left side; all should be >= 0, up to 1e-9):
+   q in K                       0.00202   at rho=0.037 M=1.045 mu=0.019 t=0.057
+   (11.1)                       0.25144   at rho=0.950 M=1.241 mu=0.080 t=0.595
+   (11.2)                       0.18280   at rho=0.950 M=1.241 mu=0.080 t=0.595
+   (11.3), dim E=1              0.22159   at rho=0.228 M=1.224 mu=0.126 t=0.016
+   (11.3), dim E=2              0.03570   at rho=0.932 M=1.202 mu=0.027 t=0.032
+   M-(Jk+max(AT,D)) (+4 std)    0.06076   at rho=0.037 M=1.045 mu=0.019 t=0.057
+   M-(two cases) (+4 std)       0.07051   at rho=0.037 M=1.045 mu=0.019 t=0.057
+d=6: 28 bodies. Smallest differences (right side minus left side; all should be >= 0, up to 1e-9):
+   q in K                       0.00166   at rho=0.532 M=1.084 mu=0.013 t=0.299
+   (11.1)                       0.27841   at rho=0.882 M=1.189 mu=0.023 t=0.573
+   (11.2)                       0.22440   at rho=0.882 M=1.189 mu=0.023 t=0.573
+   (11.3), dim E=1              0.20902   at rho=0.263 M=1.975 mu=0.284 t=0.801
+   (11.3), dim E=2              0.12324   at rho=0.261 M=1.058 mu=0.036 t=0.366
+   M-(Jk+max(AT,D)) (+4 std)    0.06979   at rho=0.532 M=1.084 mu=0.013 t=0.299
+   M-(two cases) (+4 std)       0.08969   at rho=0.532 M=1.084 mu=0.013 t=0.299
+d=7: 27 bodies. Smallest differences (right side minus left side; all should be >= 0, up to 1e-9):
+   q in K                       0.00148   at rho=0.225 M=1.105 mu=0.007 t=0.203
+   (11.1)                       0.30083   at rho=0.899 M=1.237 mu=0.034 t=0.278
+   (11.2)                       0.26700   at rho=0.899 M=1.237 mu=0.034 t=0.278
+   (11.3), dim E=1              0.07868   at rho=0.899 M=1.237 mu=0.034 t=0.278
+   (11.3), dim E=2              0.08150   at rho=0.659 M=1.130 mu=0.027 t=0.486
+   M-(Jk+max(AT,D)) (+4 std)    0.09049   at rho=0.569 M=1.132 mu=0.037 t=0.000
+   M-(two cases) (+4 std)       0.09049   at rho=0.569 M=1.132 mu=0.037 t=0.000

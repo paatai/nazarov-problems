@@ -1,0 +1,25 @@
+Curated by Paata Ivanisvili
+# output of own_lemma15.py
+h=0.86205 arcsin h=1.0393 eps=0.5518 kappa^-1/2=0.7365
+s=0 tau=1: max Phi/m = -7.27e-07 at chi1=1.0367 chi2=1.5708
+s=-0.55: tau=max: -0.03009 (/s^2 = -0.099) chi1=1.879 chi2=2.660; smaller tau: -0.03061 (at tau/max=0.999)
+s=-0.50: tau=max: -0.02488 (/s^2 = -0.100) chi1=1.797 chi2=2.547; smaller tau: -0.02544 (at tau/max=0.999)
+s=-0.40: tau=max: -0.01595 (/s^2 = -0.100) chi1=1.640 chi2=2.335; smaller tau: -0.01661 (at tau/max=0.999)
+s=-0.30: tau=max: -0.00904 (/s^2 = -0.100) chi1=1.489 chi2=2.135; smaller tau: -0.00977 (at tau/max=0.999)
+s=-0.20: tau=max: -0.00412 (/s^2 = -0.103) chi1=1.338 chi2=1.942; smaller tau: -0.00482 (at tau/max=0.999)
+s=-0.10: tau=max: -0.00107 (/s^2 = -0.107) chi1=1.188 chi2=1.755; smaller tau: -0.00177 (at tau/max=0.999)
+s=-0.05: tau=max: -0.00031 (/s^2 = -0.126) chi1=1.112 chi2=1.663; smaller tau: -0.00102 (at tau/max=0.999)
+s=-0.02: tau=max: -0.00016 (/s^2 = -0.393) chi1=1.068 chi2=1.607; smaller tau: -0.00085 (at tau/max=0.999)
+s=+0.02: tau=max: -0.00005 (/s^2 = -0.124) chi1=1.012 chi2=1.534; smaller tau: -0.00073 (at tau/max=0.999)
+s=+0.05: tau=max: -0.00035 (/s^2 = -0.140) chi1=0.961 chi2=1.478; smaller tau: -0.00102 (at tau/max=0.999)
+s=+0.10: tau=max: -0.00123 (/s^2 = -0.123) chi1=0.886 chi2=1.385; smaller tau: -0.00188 (at tau/max=0.999)
+s=+0.20: tau=max: -0.00477 (/s^2 = -0.119) chi1=0.735 chi2=1.199; smaller tau: -0.00536 (at tau/max=0.999)
+s=+0.30: tau=max: -0.01134 (/s^2 = -0.126) chi1=0.578 chi2=1.006; smaller tau: -0.01165 (at tau/max=0.999)
+s=+0.40: tau=max: -0.02148 (/s^2 = -0.134) chi1=0.415 chi2=0.806; smaller tau: -0.02166 (at tau/max=0.999)
+s=+0.50: tau=max: -0.03613 (/s^2 = -0.145) chi1=0.239 chi2=0.594; smaller tau: -0.03643 (at tau/max=0.999)
+s=+0.57: tau=max: -0.05018 (/s^2 = -0.154) chi1=0.107 chi2=0.434; smaller tau: -0.04734 (at tau/max=0.900)
+s=+0.65: tau=max: -0.03767 (/s^2 = -0.089) chi1=0.031 chi2=0.331; smaller tau: -0.03568 (at tau/max=0.900)
+s=+0.73: tau=max: -0.02422 (/s^2 = -0.045) chi1=0.019 chi2=0.221; smaller tau: -0.02338 (at tau/max=0.900)
+tau<1, s=0: 0.999: -0.00069 0.990: -0.00690 0.950: -0.03448 0.900: -0.06896 0.800: -0.11193
+candidate -min{s^2/12+(sqrt(1-s^2)-tau)/2, 1/200}: smallest (bound minus Phi/m) = 7.27e-07 at s=0.0000 tau=1.0000 (Phi/m=-0.000001, bound -0.000000)
+|s| >= .3: largest Phi/m found = -0.00670 at s=0.7364 tau=0.4482

@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+# output of: python3 own_verifier.py cert_d4_small_diameter.jsonl 4 2
+certificates 4 status {'ok': 4} largest rho 6.886e-09 largest tau 0.000e+00 certificates with a shift 0 largest degree 12
+d= 4 L_d=0.344820 (m=1) certs= 4 e_d=813/2000 bound 0.34377 ratio 0.9969 reserve 1.05e-03 max rho 6.9e-09 end condition True : VERIFIED
+ALL VERIFIED

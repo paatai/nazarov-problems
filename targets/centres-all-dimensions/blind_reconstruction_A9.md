@@ -75,7 +75,7 @@ If M < μ, exchange the roles (a → −a, M ↔ μ, δ = H(M), β = −max(L_1,
  O(τ) = ½ln[(1−ϱτ+R_−)/(1+ϱτ+R_+)]+½τ ln[(ϱ+τ+R_+)/(R_−+τ−ϱ)].
 *Proof.* Let X = ϱ|⟨z,G⟩|, a_j = sgn⟨z,G⟩·⟨p_j,G⟩/X. Then w_{K'}(G) ≥ X(max(1,max a_j)−min a_j) ≥ Σλ_jXf_{τ_j}(a_j) by (5), and Σλ_jτ_j = 0. It remains to compute E Xf_τ(sgn(ζ)Y/X) for standard normal ζ, Y with correlation τ, X = ϱ|ζ|:
 Xf_τ = max(X,|Y|)+|Y|+sgn(ζ)Y ln⁺(X/|Y|)−κ|Y|1_{|Y|>X}−(p/m)τ(|Y|−y_0|ζ|)₊.
-(a) E max(ϱ|ζ|,|Y|) = ½E(|Y+ϱζ|+|Y−ϱζ|) = ½α(R_++R_−), E|Y| = α. (b) (|Y|−y_0|ζ|)₊ = max(|Y|,y_0|ζ|)−y_0|ζ| has the mean αh(τ). (c) g(ϱ) := E(|Y|−ϱ|ζ|)₊ = α(½(R_++R_−)−ϱ), and E[|Y|;|Y| > ϱ|ζ|] = g−ϱg' = αE_2. (d) Let v(ϱ) = E[sgn(ζ)Y ln⁺(ϱ|ζ|/|Y|)]. Y/ζ has, with the weight |ζ|, the density ½α(1−τ²)(1−2τy+y²)^{−3/2}, and (τy−1)(1−2τy+y²)^{−1/2} is a primitive of y(1−τ²)(1−2τy+y²)^{−3/2}. So ϱv'(ϱ) = E[sgn(ζ)Y;|Y| < ϱ|ζ|] = ½α[(1+ϱτ)/R_+−(1−ϱτ)/R_−]. Integration from 0 to ϱ (primitives −ln((1+τr+R_+(r))/r) of 1/(rR_+(r)) and ln(r+τ+R_+(r)) of 1/R_+(r)) and (ϱ−τ+R_−)/(1−τ) = (1+τ)/(R_−+τ−ϱ) give v = αO(τ). ∎
+(a) E max(ϱ|ζ|,|Y|) = ½E(|Y+ϱζ|+|Y−ϱζ|) = ½α(R_++R_−), E|Y| = α. (b) (|Y|−y_0|ζ|)₊ = max(|Y|,y_0|ζ|)−y_0|ζ| has the mean αh(τ). (c) g(ϱ) := E(|Y|−ϱ|ζ|)₊ = α(½(R_++R_−)−ϱ), and E[|Y|;|Y| > ϱ|ζ|] = g−ϱg' = αE_2. (d) Let v(ϱ) = E[sgn(ζ)Y ln⁺(ϱ|ζ|/|Y|)]. Y/ζ has, with the weight |ζ|, the density ½α(1−τ²)(1−2τy+y²)^{−3/2}, and (τy−1)(1−2τy+y²)^{−1/2} is a primitive of y(1−τ²)(1−2τy+y²)^{−3/2}. So ϱv'(ϱ) = E[sgn(ζ)Y;|Y| < ϱ|ζ|] = ½α[(1+ϱτ)/R_+−(1−ϱτ)/R_−]. Integration from 0 to ϱ (primitives −ln((1+τr+R_+(r))/r) of 1/(rR_+(r)) and ln(r+τ+R_+(r)) of 1/R_+(r)) and (ϱ−τ+R_−)/(1−τ) = (1+τ)/(R_−+τ−ϱ) give v = αO(τ). (If ϱ = 1 and τ = ±1, then |Y| = X; there the term with κ is absent, and the formula with its limit value is still a lower bound.) ∎
 
 *Remark.* For an antipodal pair with heights ±m the mean width is α(1+½(R_+(m)+R_−(m))); with p ≈ 1.5m the lemma loses only about κE_2 ≈ 0.7·p²/8.
 
@@ -114,3 +114,14 @@ then |c| < t: for e_0 < d(t−A) the first bound is < t, and for e_0 ≥ d(t−A
  **(N2)** (used for (9)): *for 0.55 ≤ m ≤ 0.988 and ϱ = 1 there are admissible p, κ, η and c with Ψ(τ)+cτ ≥ ρ_γ(m) on [−m,1].* Same program: cells [m_a,m_b], v for m_b is compared with ρ_γ(m_a): 44 cells, no exception, gap > 0.0005. ∎
 
 **Verdict Statement 9: PROVED** for all d ≥ 8 (d ≥ 12 without a computer; for d = 8, …, 11 finite-dimensional inequalities are verified with interval arithmetic). The hint file was not opened.
+
+## 4. Tests, files, end
+
+*Why d = 8 is the limit of this method.* For m = 0, ϱ = 1 (contact points ±u, top point z ⊥ u) the mean width term is exactly 1+√2, and (A2) gives |c| < d/(d+1). One needs d/(d+1) ≤ ((d−2)/(2d))(1+√2); this is true for d ≥ 8 (2.3704 < 2.4142 for d = 8) and false for d = 7 (2.45).
+
+*Independent numerical tests (no part of the proof).* (5): 19240 random linear programs (maximise the left side over λ), no violation. Ψ: agreement with direct quadrature to 6 digits. Lemma 2.2: 400 random contact configurations in R⁴, no violation (smallest difference 10^{−4}, for antipodal pairs). Statement 9: numerical maximisation of the quotient of the two sides over thin bodies above planar polygons with free thickness, d = 7, 8, 9 (180 runs): the maximum is 1, attained only in the limit of segments; ≤ 0.961 if W/(2γ_d) > 1.025R. Statement 8: 300 random examples for the main lemma in R³, no violation.
+
+*Files.* `n121_A9_blind_code/`: `a9_ineq_iv.cpp` ((N1), (N2)), `a9_profile_iv.cpp` ((P) for d = 8, 9; run `./a9_profile_iv 8 1 10 300 153 100` and `./a9_profile_iv 9 1 5 300 153 100`), `iv.h`, outputs `*.out`; run times below one minute.
+*Used from my earlier reports:* [H] 1.0–1.3 (inequality (2)), 2.0–2.3, 4.1, 4.4, 4.5; [T] Section 1 and Section 5. From the statement file only A_2 = 1/π is used.
+
+End time: Wed Dec 30 08:11:08 AM PST 2026

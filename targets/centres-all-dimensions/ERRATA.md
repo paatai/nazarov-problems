@@ -26,3 +26,12 @@ There is no gap and no false statement. The auditor's proposals:
 - *G2, G8, G9* are optional remarks. G2 (|s−o| ≤ 𝓔̂_d R) is already on the sheet (Theorem H(a)).
 
 The paper `centres-circumcentre-high-dimensions` has G4, G5 and G7; G1 and G3 are not needed there, because Theorem 8 is proved as in the blind reconstruction and the divergence inequality is used for all convex bodies.
+
+# Corrections to Section 11 (from the hostile audit `audit_hostile_T10_DO2.md`)
+
+There is no gap and no wrong statement. All points are cosmetic; the complete texts are in Section 4 of the audit.
+
+- *A-1 (Section 11.4).* Rounding: each lower bound is a sum of at most 10⁴ terms of absolute value ≤ 1; so the rounding error is below 10⁻¹⁰, and the required excess is 10⁻⁷. The auditor's own program with directed rounding (`code_audit_T10_DO2/t10_interval/`) verifies the inequality, too.
+- *A-2 (H_κ(s) for R_κ² ≤ 0).* Then both bounds are replaced by t/2.
+- *A-3 (t = 0).* Then θ = m = 0, and one puts y = h = 0.
+- *A-4 (Lemma 11.1, "first for smooth K").* The approximation by smooth bodies is given in Section 1.1 of the audit. The comment in `code/thm10_check.cpp` quotes "(10.7)" for the inequality of Section 11.4.

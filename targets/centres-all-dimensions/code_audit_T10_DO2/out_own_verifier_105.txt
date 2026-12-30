@@ -1,0 +1,81 @@
+Curated by Paata Ivanisvili
+# output of: python3 own_verifier.py cert_105.jsonl 7 1
+certificates 186 status {'ok': 186} largest rho 1.207e-07 largest tau 0.000e+00 certificates with a shift 0 largest degree 10
+d= 4 L_d=0.344820 (m=1) certs=31 e_d=1 bound 0.36195 ratio 1.0497 reserve 1.16e-04 max rho 1.2e-09 end condition True : VERIFIED
+d= 5 L_d=0.387298 (m=2) certs=16 e_d=1 bound 0.40638 ratio 1.0493 reserve 2.83e-04 max rho 1.4e-09 end condition True : VERIFIED
+d= 6 L_d=0.417261 (m=3) certs=18 e_d=1 bound 0.43808 ratio 1.0499 reserve 4.15e-05 max rho 1.6e-09 end condition True : VERIFIED
+d= 7 L_d=0.445078 (m=3) certs=12 e_d=977/1000 bound 0.46700 ratio 1.0493 reserve 3.33e-04 max rho 1.7e-09 end condition True : VERIFIED
+d= 8 L_d=0.468626 (m=3) certs= 8 e_d=1327/2000 bound 0.49161 ratio 1.0490 reserve 4.46e-04 max rho 2.5e-09 end condition True : VERIFIED
+d= 9 L_d=0.488662 (m=4) certs= 7 e_d=1343/2000 bound 0.51255 ratio 1.0489 reserve 5.45e-04 max rho 3.0e-09 end condition True : VERIFIED
+d=10 L_d=0.503001 (m=5) certs= 7 e_d=13/20 bound 0.52775 ratio 1.0492 reserve 3.98e-04 max rho 6.1e-09 end condition True : VERIFIED
+d=11 L_d=0.517373 (m=5) certs= 6 e_d=293/500 bound 0.54278 ratio 1.0491 reserve 4.58e-04 max rho 8.1e-09 end condition True : VERIFIED
+d=12 L_d=0.530112 (m=5) certs= 5 e_d=227/500 bound 0.55589 ratio 1.0486 reserve 7.26e-04 max rho 8.7e-09 end condition True : VERIFIED
+d=13 L_d=0.540913 (m=6) certs= 5 e_d=483/1000 bound 0.56734 ratio 1.0489 reserve 6.21e-04 max rho 9.0e-09 end condition True : VERIFIED
+d=14 L_d=0.549499 (m=6) certs= 4 e_d=321/1000 bound 0.57652 ratio 1.0492 reserve 4.49e-04 max rho 1.0e-08 end condition True : VERIFIED
+d=15 L_d=0.558105 (m=7) certs= 4 e_d=663/2000 bound 0.58560 ratio 1.0493 reserve 4.14e-04 max rho 1.1e-08 end condition True : VERIFIED
+d=16 L_d=0.566077 (m=7) certs= 4 e_d=703/2000 bound 0.59399 ratio 1.0493 reserve 3.93e-04 max rho 9.8e-09 end condition True : VERIFIED
+d=17 L_d=0.572878 (m=8) certs= 3 e_d=97/400 bound 0.60143 ratio 1.0498 reserve 9.46e-05 max rho 1.1e-08 end condition True : VERIFIED
+d=18 L_d=0.578665 (m=8) certs= 3 e_d=6/25 bound 0.60729 ratio 1.0495 reserve 3.13e-04 max rho 1.0e-08 end condition True : VERIFIED
+d=19 L_d=0.584336 (m=9) certs= 3 e_d=59/250 bound 0.61215 ratio 1.0476 reserve 1.40e-03 max rho 9.8e-09 end condition True : VERIFIED
+d=20 L_d=0.589788 (m=9) certs= 3 e_d=471/2000 bound 0.61672 ratio 1.0457 reserve 2.56e-03 max rho 1.2e-08 end condition True : VERIFIED
+d=21 L_d=0.594480 (m=10) certs= 3 e_d=233/1000 bound 0.62075 ratio 1.0442 reserve 3.46e-03 max rho 1.1e-08 end condition True : VERIFIED
+d=22 L_d=0.598637 (m=10) certs= 3 e_d=229/1000 bound 0.62451 ratio 1.0432 reserve 4.06e-03 max rho 1.1e-08 end condition True : VERIFIED
+d=23 L_d=0.602667 (m=11) certs= 3 e_d=57/250 bound 0.62796 ratio 1.0420 reserve 4.84e-03 max rho 1.7e-08 end condition True : VERIFIED
+d=24 L_d=0.606627 (m=11) certs= 2 e_d=279/2000 bound 0.63131 ratio 1.0407 reserve 5.64e-03 max rho 1.3e-08 end condition True : VERIFIED
+d=25 L_d=0.610066 (m=12) certs= 2 e_d=137/1000 bound 0.63413 ratio 1.0394 reserve 6.44e-03 max rho 2.0e-08 end condition True : VERIFIED
+d=26 L_d=0.613194 (m=12) certs= 2 e_d=27/200 bound 0.63683 ratio 1.0385 reserve 7.03e-03 max rho 2.2e-08 end condition True : VERIFIED
+d=27 L_d=0.616231 (m=12) certs= 2 e_d=267/2000 bound 0.63939 ratio 1.0376 reserve 7.65e-03 max rho 2.5e-08 end condition True : VERIFIED
+d=28 L_d=0.619216 (m=13) certs= 2 e_d=53/400 bound 0.64183 ratio 1.0365 reserve 8.35e-03 max rho 3.0e-08 end condition True : VERIFIED
+d=29 L_d=0.621848 (m=14) certs= 2 e_d=131/1000 bound 0.64391 ratio 1.0355 reserve 9.03e-03 max rho 3.2e-08 end condition True : VERIFIED
+d=30 L_d=0.624287 (m=14) certs= 2 e_d=13/100 bound 0.64605 ratio 1.0349 reserve 9.45e-03 max rho 4.5e-08 end condition True : VERIFIED
+d=31 L_d=0.626664 (m=14) certs= 2 e_d=259/2000 bound 0.64796 ratio 1.0340 reserve 1.00e-02 max rho 5.5e-08 end condition True : VERIFIED
+d=32 L_d=0.628990 (m=15) certs= 2 e_d=129/1000 bound 0.64976 ratio 1.0330 reserve 1.07e-02 max rho 6.1e-08 end condition True : VERIFIED
+d=33 L_d=0.631070 (m=16) certs= 2 e_d=257/2000 bound 0.65144 ratio 1.0323 reserve 1.12e-02 max rho 6.7e-08 end condition True : VERIFIED
+d=34 L_d=0.633024 (m=16) certs= 2 e_d=51/400 bound 0.65331 ratio 1.0320 reserve 1.14e-02 max rho 6.2e-08 end condition True : VERIFIED
+d=35 L_d=0.634935 (m=16) certs= 2 e_d=127/1000 bound 0.65508 ratio 1.0317 reserve 1.16e-02 max rho 5.0e-08 end condition True : VERIFIED
+d=36 L_d=0.636799 (m=17) certs= 2 e_d=127/1000 bound 0.65686 ratio 1.0315 reserve 1.18e-02 max rho 8.2e-08 end condition True : VERIFIED
+d=37 L_d=0.638486 (m=18) certs= 1 e_d=23/400 bound 0.65841 ratio 1.0312 reserve 1.20e-02 max rho 6.1e-08 end condition True : VERIFIED
+d=38 L_d=0.640086 (m=18) certs= 1 e_d=57/1000 bound 0.65998 ratio 1.0311 reserve 1.21e-02 max rho 9.7e-08 end condition True : VERIFIED
+d=39 L_d=0.641656 (m=18) certs= 1 e_d=7/125 bound 0.66134 ratio 1.0307 reserve 1.24e-02 max rho 7.5e-08 end condition True : VERIFIED
+d=40 L_d=0.643185 (m=19) certs= 1 e_d=111/2000 bound 0.66272 ratio 1.0304 reserve 1.26e-02 max rho 1.2e-07 end condition True : VERIFIED
+d=41 L_d=0.644581 (m=20) certs= 1 e_d=11/200 bound 0.66403 ratio 1.0302 reserve 1.28e-02 max rho 9.4e-08 end condition True : VERIFIED
+d=42 L_d=0.645915 (m=20) certs= 1 e_d=109/2000 bound 0.66527 ratio 1.0300 reserve 1.29e-02 max rho 8.0e-08 end condition True : VERIFIED
+d=43 L_d=0.647227 (m=20) certs= 1 e_d=107/2000 bound 0.66634 ratio 1.0295 reserve 1.33e-02 max rho 7.7e-08 end condition True : VERIFIED
+d=44 L_d=0.648503 (m=21) certs= 1 e_d=53/1000 bound 0.66745 ratio 1.0292 reserve 1.35e-02 max rho 6.2e-08 end condition True : VERIFIED
+d=45 L_d=0.649678 (m=22) certs= 1 e_d=21/400 bound 0.66850 ratio 1.0290 reserve 1.37e-02 max rho 6.7e-08 end condition True : VERIFIED
+d=46 L_d=0.650808 (m=22) certs= 1 e_d=13/250 bound 0.66949 ratio 1.0287 reserve 1.39e-02 max rho 6.7e-08 end condition True : VERIFIED
+d=47 L_d=0.651921 (m=22) certs= 1 e_d=103/2000 bound 0.67044 ratio 1.0284 reserve 1.41e-02 max rho 7.9e-08 end condition True : VERIFIED
+d=48 L_d=0.653003 (m=23) certs= 1 e_d=51/1000 bound 0.67134 ratio 1.0281 reserve 1.43e-02 max rho 5.5e-08 end condition True : VERIFIED
+d=49: L_d=0.654006 (m=24), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=50: L_d=0.654975 (m=24), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=51: L_d=0.655931 (m=24), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=52: L_d=0.656860 (m=25), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=53: L_d=0.657725 (m=26), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=54: L_d=0.658565 (m=26), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=55: L_d=0.659395 (m=26), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=56: L_d=0.660202 (m=27), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=57: L_d=0.660957 (m=28), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=58: L_d=0.661692 (m=28), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=59: L_d=0.662419 (m=28), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=60: L_d=0.663126 (m=29), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=61: L_d=0.663791 (m=30), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=62: L_d=0.664440 (m=30), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=63: L_d=0.665082 (m=30), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=64: L_d=0.665707 (m=31), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=65: L_d=0.666296 (m=32), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=66: L_d=0.666873 (m=32), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=67: L_d=0.667445 (m=32), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=68: L_d=0.668001 (m=33), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=69: L_d=0.668528 (m=34), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=70: L_d=0.669044 (m=34), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=71: L_d=0.669556 (m=34), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=72: L_d=0.670054 (m=35), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=73: L_d=0.670527 (m=36), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=74: L_d=0.670992 (m=36), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=75: L_d=0.671453 (m=36), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=76: L_d=0.671902 (m=37), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=77: L_d=0.672329 (m=38), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=78: L_d=0.672750 (m=38), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+d=79: L_d=0.673167 (m=38), d/(d+2) <= 2(1+1/d)(1.05 L_d)^2: True
+dimensions with certificates True
+ALL VERIFIED

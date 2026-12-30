@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # INTEGRATION: targets `centres-planar-table`, `centres-table-complete`, `centres-planar-mean-width`, `centres-all-dimensions` (problem N121), 30 December 2026
 
-*Later (30 December 2026, version 4 of the sheet):* Theorems 6 and 7 of `constructor_A.md` are entered in the sheet as Theorem F(b) for d = 10, 11 and Theorem H(d), in Table 2 and in the list of open entries. They are in the paper `centres-circumcentre-high-dimensions` (draft; Theorem 7 there as Theorem 4). Theorems 8 and 9 are entered as Theorem J and Theorem F(b) for all d ≥ 8 (part 2 of version 4), and as Theorems 3 and 1 of the paper.
+*Later (30 December 2026, version 4 of the sheet):* Theorems 6 and 7 of `constructor_A.md` are entered in the sheet as Theorem F(b) for d = 10, 11 and Theorem H(d), in Table 2 and in the list of open entries. They are in the paper `centres-circumcentre-high-dimensions` (final, version 1.0; Theorem 7 there as Theorem 4). Theorems 8 and 9 are entered as Theorem J and Theorem F(b) for all d ≥ 8 (part 2 of version 4), and as Theorems 3 and 1 of the paper.
 
 This file replaces the INTEGRATION.md of version 1. Base of all texts: sheet `problem.tex` md5 507ef6e41a076e465c6183c1d46aa046 in the repository.
 
@@ -39,3 +39,4 @@ This file replaces the INTEGRATION.md of version 1. Base of all texts: sheet `pr
 - All checks are finished; no "% CHECKS" marks are left on the sheet.
 - The paper `centres-higher-dimensions` is a draft; paper audits are needed. Its Theorem 5(b) is proved as in one of the blind reconstructions (shorter than the proof in `constructor_A.md`).
 - All programs of the paper were run again completely for this package, with the same results (`paper/centres-higher-dimensions/STATUS.md`).
+- Version 5 of the sheet: Theorem 10 (text T10) is entered in Theorem F(b), which now holds for d ≥ 7. It is not in a paper yet.

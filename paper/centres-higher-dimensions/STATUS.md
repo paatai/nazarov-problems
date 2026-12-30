@@ -6,6 +6,8 @@ Curated by Paata Ivanisvili
 
 **30 December 2026, 09:07 PT: dated note.** The inequality for the boundary centroid and the circumcentre relative to the mean width, proved in this paper for d ≥ 12, is proved for every d ≥ 8 since. Sections 1.2 and 11 say this now, and Remark 6.12 says that the question was open when the paper was written. The dimensions 4 ≤ d ≤ 7 are open. Source: sheet N121, Theorem F(b); `targets/centres-all-dimensions/AUDIT.md`, Theorem 9 (hostile audit and blind reconstruction, computer-assisted). No theorem and no proof was changed; version number and status stay. `main.tex` md5 778d9971246773bc1e0a5a84b783857a (before: d9158ea9b59f3f40bd5b587c2a426ab9), `main.pdf` 72 pages.
 
+**30 December 2026, 12:02 PT: dated notes.** Sections 1.2 and 11: the inequality for b, o relative to the mean width is proved for every d ≥ 7 (`paper/centres-circumcentre-high-dimensions`, Theorem 1, for d ≥ 8; sheet N121, Theorem F(b), for d = 7), so 4 ≤ d ≤ 6 are open. Section 11, new note: g, o and the diameter up to a factor of 1.05 (sheet, Theorem K); thin cones and the pair s, o (Theorems 3 and 4 of that paper). No theorem and no proof was changed; version number and status stay. `main.tex` md5 7d0e80666545fb3dc9481e93ca68a49e (before: 778d9971246773bc1e0a5a84b783857a), `main.pdf` 72 pages.
+
 "Sharp bounds for the distances between centres of a convex body in higher dimensions". Version 1.0, 30 December 2026, 05:14 PT (version 0.1: 03:39 PT). Problem N121, dimensions d ≥ 3.
 
 | | |

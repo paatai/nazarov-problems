@@ -4,6 +4,8 @@ Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applie
 
 (This holds for version 1 and for the new parts of version 2. The record of version 1 is at the end of this file.)
 
+**30 December 2026, 12:02 PT: dated note.** Section 10, first lines: many of the open questions are answered since; the present state is on the sheet N121 (Tables 2 and 3). No theorem and no proof was changed; version number and status stay. `main.tex` md5 55085c03010a84ab1273f9c1ee53be98 (before: bb94205b02d96a92c62a80a9003d0d22), `main.pdf` 32 pages.
+
 # STATUS: Sharp bounds for the distances between five centres of a convex body (problem N121)
 
 Version 2, final text of 29 December 2026, 17:43 PT. 32 pages, 21 references.

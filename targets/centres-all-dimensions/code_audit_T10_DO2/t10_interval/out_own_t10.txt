@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+# own_t10: arguments T1 T2 number of t-intervals threads
+d=7, 0<=t<=0.020000000000000001: boxes 788, closed 490 (outside the domain 12, by the first inequality 266, by the cases in sigma 212), OPEN 0, smallest excess 9.06e-07  VERIFIED
+   (0 s)
+d=7, 0.020000000000000001<=t<=0.050000000000000003: boxes 1628, closed 910 (outside the domain 12, by the first inequality 367, by the cases in sigma 531), OPEN 0, smallest excess 3.59e-07  VERIFIED
+   (0 s)
+d=7, 0.050000000000000003<=t<=0.10000000000000001: boxes 4636, closed 2510 (outside the domain 32, by the first inequality 927, by the cases in sigma 1551), OPEN 0, smallest excess 4.53e-08  VERIFIED
+   (1 s)
+d=7, 0.10000000000000001<=t<=0.20000000000000002: boxes 5270, closed 2923 (outside the domain 48, by the first inequality 1562, by the cases in sigma 1313), OPEN 0, smallest excess 1.73e-07  VERIFIED
+   (0 s)
+d=7, 0.20000000000000002<=t<=0.40000000000000003: boxes 3970, closed 2369 (outside the domain 84, by the first inequality 1950, by the cases in sigma 335), OPEN 0, smallest excess 6.18e-07  VERIFIED
+   (0 s)
+d=7, 0.40000000000000003<=t<=0.70000000000000007: boxes 7798, closed 4379 (outside the domain 189, by the first inequality 3950, by the cases in sigma 240), OPEN 0, smallest excess 9.89e-07  VERIFIED
+   (0 s)
+d=7, 0.70000000000000007<=t<=0.90000000000000003: boxes 11034, closed 5901 (outside the domain 218, by the first inequality 5642, by the cases in sigma 41), OPEN 0, smallest excess 1.03e-06  VERIFIED
+   (1 s)
+d=7, 0.90000000000000003<=t<=0.99000000000000011: boxes 26318, closed 13447 (outside the domain 362, by the first inequality 13082, by the cases in sigma 3), OPEN 0, smallest excess 3.24e-07  VERIFIED
+   (1 s)
+done
