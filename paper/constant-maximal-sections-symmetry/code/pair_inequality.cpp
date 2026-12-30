@@ -1,8 +1,9 @@
 // Curated by Paata Ivanisvili
-// Second, independent verification (interval arithmetic in double precision, outward rounding) of the inequality
+// Second verification, with another arithmetic (interval arithmetic in double precision, outward rounding), of the inequality
 //   2 F_w I_i N sin(3k) > sin(a)^2 F^2  for one i in {1,2,3},   k in [0.02, pi/6], 0 < a <= pi/3-k,
 // N = A sin(3k+a) - B sin a. A, B, F from complete elliptic integrals by the arithmetic-geometric mean (monotone in the modulus).
 // g++ -O2 -o pair_inequality pair_inequality.cpp ; ./pair_inequality [ratio of the k-intervals]
+// The range starts at dn(0.02), the double below the double 0.02, because the double 0.02 is larger than 0.02 (by 4.2e-19).
 #include <cstdio>
 #include <cstdlib>
 #include <cmath>
@@ -31,7 +32,7 @@ static void KE(I m,I m1,I&K,I&D){ // m1=1-m
 int main(int argc,char**argv){
   double ratio=argc>1?atof(argv[1]):1.0005; I s3=Sq(I(3)),s6=Sq(I(6)),s2=Sq(I(2)),Fw=I(2)/(s3*PI),C0=s2/(I(2)*PI*PI); long nk=0,nb=0,cnt[4]={0,0,0,0};double wmin=1;
   const double top=0.5235987755982990;                                                   // > pi/6
-  for(double k1=0.02;k1<top;){double k2=min(top,k1*ratio);I k(k1,k2),t=Tan(k);nk++;
+  for(double k1=dn(0.02);k1<top;){double k2=min(top,k1*ratio);I k(k1,k2),t=Tan(k);nk++;
     // k'^2=2t/(sqrt3+t) increasing in t, k^2=(sqrt3-t)/(sqrt3+t) decreasing
     I tl(t.l),th(t.h),mp((I(2)*tl/(s3+tl)).l,(I(2)*th/(s3+th)).h),m(((s3-th)/(s3+th)).l,((s3-tl)/(s3+tl)).h);
     I K,D,Kp,Dp;KE(m,mp,K,D);KE(mp,m,Kp,Dp);

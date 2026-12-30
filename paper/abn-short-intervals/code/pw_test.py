@@ -4,7 +4,8 @@
 For f in PW_Sigma let K(x) = sup |f(x)|^2 / int_{R minus E} |f|^2 = <v_x, (1-A)^{-1} v_x> on L^2(Sigma),
 A(xi,eta) = int_E e(x(eta-xi)) dx, v_x(xi) = e(-x xi).  The table shows the largest value of
     excess(x) = log K(x)/(2 pi) - |Sigma| u_E(x),   x in E,
-for random pairs with |E||Sigma| = T.  Question 1.6 asks whether the excess is o(T) for fixed shapes.
+for random pairs with |E| = 2 and |E||Sigma| = T (the excess depends on this normalization), over a grid that contains the end points
+of the components of E.  Question 1.6 asks whether the excess is at most o(T) for fixed shapes.
 u_E is computed from u_E' = -P/sqrt|prod(x-a_j)(x-b_j)| with a monic polynomial P whose integrals over the components of E vanish;
 it is checked against sqrt(a^2-x^2) for one interval and against the bound u_E <= |E|/2.  One thread, double precision (T <= 8)."""
 import numpy as np
@@ -28,7 +29,7 @@ def martin(E, n=400):
     co = np.linalg.solve(mat, rhs); out = []
     for j in range(M):
         g = -sg[j]*(pts[j]**M+sum(co[k]*pts[j]**k for k in range(M)))*W[j]   # du/dtheta
-        F = np.fft.rfft(np.concatenate([g, g[::-1]])); u = np.array([(g[:i].sum()+g[i]/2) for i in range(n)])*pi/n
+        u = np.array([(g[:i].sum()+g[i]/2) for i in range(n)])*pi/n
         out.append((pts[j], u))
     return out
 
@@ -45,7 +46,8 @@ def excess(E, Sig):
     Q = np.eye(len(xi))-q[:, None]*A*q; inv = np.linalg.inv(Q); best = -9
     for (x, u), (a, b) in zip(martin(E), E):
         if b-a < 1e-3: continue
-        s = slice(5, None, 13); V = q[:, None]*np.exp(-2j*pi*np.outer(xi, x[s])); k = np.einsum('ij,ik,kj->j', V.conj(), inv, V).real; best = max(best, (np.log(k)/(2*pi)-ls*u[s]).max())
+        y = np.concatenate([[a], x[5::13], [b]]); uy = np.concatenate([[0.], u[5::13], [0.]])   # grid with both end points, u_E = 0 there
+        V = q[:, None]*np.exp(-2j*pi*np.outer(xi, y)); k = np.einsum('ij,ik,kj->j', V.conj(), inv, V).real; best = max(best, (np.log(k)/(2*pi)-ls*uy).max())
     return best
 
 if __name__ == "__main__":

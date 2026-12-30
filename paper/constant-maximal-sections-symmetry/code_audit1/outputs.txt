@@ -1,0 +1,29 @@
+Curated by Paata Ivanisvili
+Outputs of the programs of paper audit 1, run again at the merge on 30 December 2026 (floating point, not used in a proof).
+
+== python3 own_checks.py
+SU(3) th=0.3 eps=0.10: E|X| MC 0.2903 formula 0.2904 | P(X>0.0) MC 0.4856 formula 0.4847
+SU(3) th=-0.2 eps=0.05: E|X| MC 0.2908 formula 0.2909 | P(X>0.1) MC 0.4041 formula 0.4033
+SO(3) th=0.3: mu MC 0.3728 formula mu(0.3)=0.3729
+min cD/b^2 on the grid: 1.0004 at theta=-0.5235 theta'=0.3577; min c 0.575
+min of max_i LHS/RHS in (9.10): 1.0359 (claim >= 1.035); violations of mu_0 J_i <= J: 0
+
+== python3 margin.py
+grid minimum 1.03593 at kappa=0.0200 a=1.0272; refined 1.03593 at kappa=0.02000 a=1.02720
+kappa=0.020: min 1.03593 at a=1.0272
+kappa=0.025: min 1.04393 at a=1.0222
+kappa=0.030: min 1.05162 at a=1.0172
+kappa=0.050: min 1.07962 at a=0.9972
+
+== python3 wall_limits.py
+(9.10), i=1, 60 values of kappa in [1e-7,0.02]: min of (LHS/RHS-1)/kappa = 1.7964 (must be > 0)
+kappa=1e-02: b^2/(cD): theta'=0: 0.9479 | alpha=+kappa/2: 0.1922 | alpha=-kappa: 0.3958
+kappa=1e-03: b^2/(cD): theta'=0: 0.9939 | alpha=+kappa/2: 0.1432 | alpha=-kappa: 0.3093
+kappa=1e-04: b^2/(cD): theta'=0: 0.9994 | alpha=+kappa/2: 0.1141 | alpha=-kappa: 0.2538
+kappa=1e-06: b^2/(cD): theta'=0: 1.0000 | alpha=+kappa/2: 0.0812 | alpha=-kappa: 0.1868
+
+== python3 mc_su3.py
+th=0.30 eps=0.10 tau=0.00: P MC 0.48456 formula 0.48471 (-1.0 sigma) | E X^2 MC 0.12495 (1/8) | E|X| MC 0.29031 formula 0.29038
+th=-0.20 eps=0.05 tau=0.10: P MC 0.40335 formula 0.40333 (0.1 sigma) | E X^2 MC 0.12495 (1/8) | E|X| MC 0.29085 formula 0.29089
+th=0.10 eps=-0.08 tau=-0.05: P MC 0.55441 formula 0.55423 (1.2 sigma) | E X^2 MC 0.12501 (1/8) | E|X| MC 0.29141 formula 0.29137
+th=0.45 eps=0.00 tau=0.02: P MC 0.47783 formula 0.47781 (0.1 sigma) | E X^2 MC 0.12497 (1/8) | E|X| MC 0.28884 formula 0.28889

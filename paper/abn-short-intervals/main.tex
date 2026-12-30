@@ -37,7 +37,7 @@
 \keywords{uncertainty principle, Amrein--Berthier--Nazarov inequality, unions of intervals, time and band limiting, Boole transformation, Phragm\'en--Lindel\"of principle}
 
 \begin{abstract}
-For sets $E,\Sigma\subset\R$ of finite measure let $C(E,\Sigma)$ be the best constant $C$ in the inequality $\norm f_2^2\le C\bigl(\int_{\R\setminus E}\abs f^2+\int_{\R\setminus\Sigma}\abs{\hat f}^2\bigr)$. We study for which pairs $C(E,\Sigma)\le C_\eps e^{(\pi+\eps)\abs E\abs\Sigma}$ holds for every $\eps>0$; the number $\pi$ is the exponent of two intervals. We prove such a bound for every set $E$ of finite measure if $\Sigma$ consists of one interval, or of two intervals of equal length, and of boundedly many short intervals at arbitrary positions. The main step is a theorem that removes boundedly many short intervals from $\Sigma$ at the cost of a factor $e^{\eps\abs E\abs\Sigma}$ and of a small enlargement of $E$; no constant depends on the positions. We prove that among pairs of sets with boundedly many components the best exponent is attained by a pair of fixed shapes. We also prove an inequality with weights that reduces finite unions of intervals to one interval, and a pointwise bound of Phragm\'en--Lindel\"of type if one of the two sets is an interval. A pointwise bound of the same form for two arbitrary finite unions of intervals is open; it would give the exponent $\pi$ whenever $\Sigma$ has boundedly many components.
+For sets $E,\Sigma\subset\R$ of finite measure let $C(E,\Sigma)$ be the best constant $C$ in the inequality $\norm f_2^2\le C\bigl(\int_{\R\setminus E}\abs f^2+\int_{\R\setminus\Sigma}\abs{\hat f}^2\bigr)$. We study for which classes of pairs there is, for every $\eps>0$, a constant $C_\eps$ with $C(E,\Sigma)\le C_\eps e^{(\pi+\eps)\abs E\abs\Sigma}$ for all pairs of the class; the number $\pi$ is the exponent of two intervals. For every $\eps>0$ we prove this bound for all sets $E$ of finite measure if $\Sigma$ consists of one interval, or of two intervals of equal length, and of boundedly many intervals at arbitrary positions that are short enough, depending on $\eps$ and on their number. The main step is a theorem for sets $E$ with boundedly many components: it removes boundedly many short intervals from $\Sigma$ at the cost of a factor $e^{\eps\abs E\abs\Sigma}$ and of a small enlargement of $E$; no constant depends on the positions. We prove that among pairs of sets with boundedly many components the best exponent is attained by a pair of fixed shapes. We also prove an inequality with weights that reduces finite unions of intervals to one interval, and a pointwise bound of Phragm\'en--Lindel\"of type if one of the two sets is an interval. A pointwise bound of the same form for two arbitrary finite unions of intervals is open; it would give the exponent $\pi$ whenever $\Sigma$ has boundedly many components.
 \end{abstract}
 
 \maketitle
@@ -49,26 +49,26 @@ Let $\hat f(\xi)=\int_\R f(x)e^{-2\pi ix\xi}\,dx$. For measurable sets $E,\Sigma
 \begin{equation}\label{abn}
 \norm f_2^2\le C\Bigl(\int_{\R\setminus E}\abs f^2+\int_{\R\setminus\Sigma}\abs{\hat f}^2\Bigr)\qquad(f\in L^2(\R)).
 \end{equation}
-Nazarov \cite[Theorem~2.2]{N93} proved $C(E,\Sigma)\le130\,e^{66\abs E\abs\Sigma}$, and he asked for the best exponent. Let $\kappa^*$ be the infimum of all $\kappa$ such that $C(E,\Sigma)\le Ce^{\kappa\abs E\abs\Sigma}$ for all $E,\Sigma$, with some $C=C(\kappa)$. It is known that $\pi\le\kappa^*\le8\log2=5.545\ldots$; the lower bound comes from two intervals, the upper bound is in \cite{Iv}. We do not know whether $\kappa^*=\pi$, and we do not decide this here. We enlarge the class of sets for which the exponent is $\pi$, and we reduce the question for sets with boundedly many components to a question on fixed shapes.
+Nazarov \cite[Theorem~2.2]{N93} proved $C(E,\Sigma)\le130\,e^{66\abs E\abs\Sigma}$, and he mentioned the conjectured inequality $C(E,\Sigma)\le C_\eps e^{(\frac\pi2+\eps)\abs E\abs\Sigma}$ for every $\eps>0$ \cite[\S2.2]{N93}; the passage is quoted in full in \cite{Iv}. This is false already for two intervals, whose exponent is $\pi$. So the question is whether two intervals are the worst case. Let $\kappa^*$ be the infimum of all $\kappa$ such that $C(E,\Sigma)\le Ce^{\kappa\abs E\abs\Sigma}$ for all $E,\Sigma$, with some $C=C(\kappa)$. It is known that $\pi\le\kappa^*\le8\log2=5.545\ldots$; the lower bound comes from two intervals, the upper bound is in \cite{Iv}. We do not know whether $\kappa^*=\pi$, and we do not decide this here. We enlarge the class of sets for which the exponent $\pi+\eps$ is known, and we reduce the question for sets with boundedly many components to a question on fixed shapes.
 
 \subsection{Results}\label{s:results}
 An \emph{interval} is a bounded interval of positive length. A finite union of intervals has \emph{at most $M$ components} if it is a union of at most $M$ intervals. For sets $X,Y\subset\R$ we write $X+Y=\{x+y:x\in X,y\in Y\}$ and $tX=\{tx:x\in X\}$.
 
 \begin{theorem}\label{t:short}
-For every integer $q\ge1$ and every $\eps\in(0,1]$ there are $\rho\in(0,1)$ and $C<\infty$, which depend only on $q$ and $\eps$, with the following property. Let $\Sigma_0$ be an interval of length $b$, or the union of two intervals of length $b$ at any distance, and let $R_1,\dots,R_q$ be intervals with $\abs{R_j}\le\rho b$ at arbitrary positions. Let $\Sigma\subset\Sigma_0\cup R_1\cup\dots\cup R_q$. Then, for every measurable set $E$ of finite measure,
+For every integer $q\ge1$ and every $\eps\in(0,1]$ there are $\rho\in(0,1)$ and $C<\infty$, which depend only on $q$ and $\eps$, with the following property. Let $\Sigma_0$ be an interval of length $b$, or the union of two intervals of length $b$ at any distance, and let $R_1,\dots,R_q$ be intervals with $\abs{R_j}\le\rho b$ at arbitrary positions. Let $\Sigma$ be a measurable subset of $\Sigma_0\cup R_1\cup\dots\cup R_q$. Then, for every measurable set $E$ of finite measure,
 \[
 C(E,\Sigma)\le Ce^{(\pi+\eps)b\abs E},\qquad\text{respectively}\qquad C(E,\Sigma)\le Ce^{2(\pi+\eps)b\abs E}.
 \]
 The same holds if $E$ and $\Sigma$ are exchanged.
 \end{theorem}
 
-If $\Sigma$ contains the interval $\Sigma_0$, the exponent $\pi b\abs E$ in the first bound cannot be lowered, as one sees from intervals $E$. In particular, let $\Sigma$ consist of two intervals of lengths $a<b$, at any distance. By Theorem~\ref{t:short} the exponent is $\pi+\eps$ if $a/b\le\rho(1,\eps)$. It is also $\pi+\eps$ if $a/b$ is close to $1$; this follows from the theorem for two intervals of equal length in \cite{TI}. For the other ratios the question is open.
+If $\Sigma$ contains the interval $\Sigma_0$, the exponent $\pi b\abs E$ in the first bound cannot be lowered, as one sees from intervals $E$. In particular, let $\Sigma$ consist of two intervals of lengths $a<b$, at any distance. By Theorem~\ref{t:short} the exponent is $\pi+\eps$ if $a/b\le\rho(1,\eps)$. It is also $\pi+\eps$ if $a/b\ge(\pi-\eps)/(\pi+\eps)$; this follows from the theorem for two intervals of equal length in \cite{TI}. For the other ratios the question is open.
 
 Theorem~\ref{t:short} is a consequence of the next theorem. For measurable sets $E,\Sigma$ of finite measure let $P_Ef=\one_Ef$, let $P_\Sigma$ be the Fourier multiplier with $\one_\Sigma$, let $\PW_\Sigma=\{f\in L^2(\R):\hat f=0\text{ a.e.\ outside }\Sigma\}$, and
 \begin{equation}\label{delta}
 \delta(E,\Sigma)=1-\norm{P_\Sigma P_E}^2=\min\Bigl\{\int_{\R\setminus E}\abs f^2:\ f\in\PW_\Sigma,\ \norm f_2=1\Bigr\}.
 \end{equation}
-By Lemma~\ref{l:delta} below, $1/C(E,\Sigma)\le\delta(E,\Sigma)\le2/C(E,\Sigma)$.
+By Lemma~\ref{l:delta} below, $1/C(E,\Sigma)\le\delta(E,\Sigma)\le2/C(E,\Sigma)$, unless both sets have measure zero.
 
 \begin{theorem}\label{t:remove}
 For every integer $q\ge1$ and all $\eps,\theta\in(0,1]$ there are $\rho\in(0,1)$ and $C<\infty$, which depend only on $q,\eps,\theta$, with the following property. Let $E$ be a measurable set with $0<\abs E<\infty$ such that $E^\sharp=E+[-\theta\abs E,0]$ satisfies $\abs{E^\sharp}\le2\abs E$. Let $\Sigma'$ be a measurable set with $0<\abs{\Sigma'}<\infty$, and let $R_1,\dots,R_q$ be intervals with $\abs{R_j}\le\rho\abs{\Sigma'}$. Then
@@ -78,7 +78,7 @@ For every integer $q\ge1$ and all $\eps,\theta\in(0,1]$ there are $\rho\in(0,1)$
 If $E$ is a union of at most $M$ intervals, then $\abs{E^\sharp}\le(1+M\theta)\abs E$.
 \end{theorem}
 
-The positions of the $R_j$ and the gaps of $E$ and $\Sigma'$ are arbitrary, and the $R_j$ may meet $\Sigma'$ and each other. The proof gives $\rho=\exp(-C'q^2/(\eps\theta))$ with an absolute constant $C'$. For sets with boundedly many components Theorem~\ref{t:remove} makes a compactness argument possible.
+The positions of the $R_j$ and the gaps of $E$ and $\Sigma'$ are arbitrary, and the $R_j$ may meet $\Sigma'$ and each other. The proof shows that one can take $\rho=\exp(-C'q^2/(\eps\theta))$ with an absolute constant $C'$. For sets with boundedly many components Theorem~\ref{t:remove} makes a compactness argument possible.
 
 \begin{theorem}\label{t:shape}
 For finite unions of intervals $E,\Sigma$ let $\kappa(E,\Sigma)=\limsup_{t\to\infty}t^{-1}\log C(E,t\Sigma)$. For integers $M,N\ge1$ let $\kappa_{M,N}$ be the supremum of $\kappa(E,\Sigma)$ over all $E,\Sigma$ with $\abs E=\abs\Sigma=1$ and with at most $M$ and $N$ components, respectively.
@@ -103,7 +103,7 @@ Let $E$ be a finite union of intervals, let $J$ be an interval with $\abs J=\abs
 
 Here $L^2(E)$ is the space of all functions in $L^2(\R)$ that vanish outside $E$. For $\varrho=\one_{\R\setminus I}$ with an interval $I\ni0$ the theorem bounds the value of $\hat f$ at one point of $I$ by the energy of $\hat f$ outside $I$.
 
-For a finite union $E$ of intervals let $E^\circ$ be its interior and $D_E=\C\setminus(\R\setminus E^\circ)$. There is exactly one positive harmonic function $u_E$ in $D_E$ that tends to $0$ at all points of $\R\setminus E^\circ$ and satisfies $u_E(z)=\abs{\im z}+O(1)$ as $\abs z\to\infty$ (see Section~\ref{s:point}). For $E=(-a,a)$ we have $u_E(x)=\sqrt{a^2-x^2}$ on $E$.
+For a finite union $E$ of intervals let $E^\circ$ be the interior of the closure of $E$; so components with a common end point are united, and $E^\circ$ differs from $E$ only by a finite set. Let $D_E=\C\setminus(\R\setminus E^\circ)$. There is exactly one positive harmonic function $u_E$ in $D_E$ that tends to $0$ at all points of $\R\setminus E^\circ$ and satisfies $u_E(z)=\abs{\im z}+O(1)$ as $\abs z\to\infty$ (see Section~\ref{s:point}). For $E=(-a,a)$ we have $u_E(x)=\sqrt{a^2-x^2}$ on $E$.
 
 \begin{theorem}\label{t:point}
 \textup{(a)} For every finite union $E$ of intervals, $u_E\le\frac12\abs E$ on $E$.
@@ -120,31 +120,31 @@ If $\Sigma$ is an interval, then \eqref{pw} is the principle of Phragm\'en and L
 Does \eqref{pw} hold for all finite unions $E,\Sigma$ of intervals and every $\eps>0$, with a constant $C$ that may depend on $E$, $\Sigma$ and $\eps$?
 \end{question}
 
-We tested \eqref{pw} numerically for random pairs of sets with at most three components and with $t\abs E\abs\Sigma\le8$. There was no sign of a violation; this is evidence, not a proof, and nothing in this paper depends on it.
+For a numerical test let $\abs E=2$, and let $m(t)$ be the largest value of $\frac1{2\pi}\log\bigl(\abs{f(x)}^2/\int_{\R\setminus E}\abs f^2\bigr)-t\abs\Sigma u_E(x)$ over $f\in\PW_{t\Sigma}$ and over the points $x$ of a grid that contains the end points of $E$. For four pairs of fixed shapes with two or three components and for $7\le t\abs E\abs\Sigma\le35$ we found that $m(t)$ grows like $\frac1\pi\log t$, as it does if both sets are intervals, where \eqref{pw} is proved. For $200$ random pairs of sets with two or three components and $t\abs E\abs\Sigma=4,6,8$ the maximum of $m(t)$ was $0.83$, $0.89$ and $0.94$; for random sets $E$ and one interval $\Sigma$ it was larger. This is evidence, not a proof, and nothing in this paper depends on it.
 
 \begin{corollary}\label{c:pw}
 If the answer to Question~\textup{\ref{q:pw}} is positive, then $\kappa_{M,N}=\pi$ for all $M,N$. Hence, for every $N$ and every $\eps>0$, there is $C=C(N,\eps)$ with $C(E,\Sigma)\le Ce^{(\pi+\eps)\abs E\abs\Sigma}$ for every measurable set $E$ of finite measure and every $\Sigma$ with at most $N$ components.
 \end{corollary}
 
 \subsection{What is missing for the equality \texorpdfstring{$\kappa^*=\pi$}{kappa* = pi}}\label{s:open}
-Two steps are missing. The first one is a positive answer to Question~\ref{q:pw}, or only the weaker statement $\kappa(E,\Sigma)\le\pi\abs E\abs\Sigma$ for all finite unions of intervals. By Theorem~\ref{t:shape} it would give the exponent $\pi$ for every $E$ and every $\Sigma$ with boundedly many components, with constants $C(N,\eps)$. The second one is a bound for $C(N,\eps)$ that does not depend on the number $N$ of the components of $\Sigma$. Our methods do not give such a bound: the constants in Section~\ref{s:tools} (Tur\'an's lemma) and in Section~\ref{s:shape} (compactness) grow with $N$. The first step is open already if each of the sets $E$ and $\Sigma$ consists of two intervals of different lengths.
+Two steps are missing. The first one is a positive answer to Question~\ref{q:pw}, or only the weaker statement $\kappa(E,\Sigma)\le\pi\abs E\abs\Sigma$ for all finite unions of intervals. By Theorem~\ref{t:shape} it would give the exponent $\pi$ for every $E$ and every $\Sigma$ with boundedly many components, with constants $C(N,\eps)$. The second one is a bound for $C(N,\eps)$ that does not depend on the number $N$ of the components of $\Sigma$. Our methods do not give such a bound: the constants in Section~\ref{s:tools} (Tur\'an's lemma) grow with $N$, and those in Section~\ref{s:shape} come from a compactness argument, which gives no information on their size. The first step is open already if each of the sets $E$ and $\Sigma$ consists of two intervals of different lengths, at distances comparable to the lengths.
 
 \subsection{Known results}\label{s:known}
-\emph{Exponent $\pi$.} If one of the sets is an interval, then two intervals are the worst case; this is a theorem of Abreu and Speckbacher \cite[Theorem~1.1]{AS}, conjectured by Donoho and Stark \cite{DS1}. A bound with $\pi+\eps$ for this case is also in \cite{Iv}. The same extremal property holds if one of the sets is a union of two intervals of equal length, at any distance \cite[Theorem~1.1]{TI}. We use these two results in the proof of Theorem~\ref{t:short} as bounds for $\Sigma_0$; for one interval Section~\ref{s:point} gives another short proof of the bound with $\pi+\eps$.
+\emph{Exponent $\pi$.} If one of the sets is an interval, then two intervals are the worst case, that is, $C(E,\Sigma)\le C(J,I)$ for intervals $J,I$ with $\abs J=\abs E$ and $\abs I=\abs\Sigma$; this is a theorem of Abreu and Speckbacher \cite[Theorem~1.1]{AS} (a preprint), conjectured by Donoho and Stark \cite[Conjecture~1]{DS1}. A bound with $\pi+\eps$ for this case is also in \cite{Iv}. The same extremal property holds if one of the sets is a union of two intervals of equal length, at any distance \cite[Theorem~1.1]{TI}. We use these two results in the proof of Theorem~\ref{t:short} as bounds for $\Sigma_0$; for one interval Section~\ref{s:point} gives another short proof of the bound with $\pi+\eps$.
 
 \emph{Spectra in several intervals.} Let $\Sigma$ be contained in $n$ intervals of length $b$ at arbitrary positions. Kovrijkine's extension of the Logvinenko--Sereda theorem \cite[Theorem~2]{Kov} gives $C(E,\Sigma)\le C_n^{1+b\abs E}$ with a constant $C_n$ that does not depend on the positions, but grows very fast with $n$. We use the same principle, that constants for sums of exponentials do not depend on the frequencies, through Nazarov's version of Tur\'an's lemma. If the intervals of $\Sigma$ are far apart compared with their lengths, the exponent is that of the longest interval (problem sheet N131 of this project, ``Separated pieces''). We found no earlier result that keeps the exponent of $\Sigma'$ when short intervals are added near $\Sigma'$, and no earlier result on the existence of optimal shapes.
 
-\emph{Boole's maps.} The proof of Theorem~\ref{t:weight} uses a rational map $B(x)=x+c-\sum_kc_k/(x-p_k)$, $c_k>0$, that maps $E$ onto $J$. That such maps preserve the Lebesgue measure is due to Boole \cite{Boo}; see also \cite{Let}. In the unit disc the corresponding fact is that the composition with an inner function that fixes the origin is an isometry of $L^2$ of the circle that preserves the Hardy space $H^2$ (Ryff \cite{Ryf}, Nordgren \cite{Nor}). For finite Blaschke products this isometry is a member of a finite family of isometries with orthogonal ranges (Rochberg \cite{Roc}, Courtney, Muhly and Schmidt \cite[Theorem~3.3]{CMS}); see Remark~\ref{r:family}. In \cite{TI} the map $B$ was used on the frequency side in another way.
+\emph{Boole's maps.} The proof of Theorem~\ref{t:weight} uses a rational map $B(x)=x+c-\sum_kc_k/(x-p_k)$, $c_k>0$, that maps $E$ onto $J$. That such maps preserve the Lebesgue measure is due to Boole \cite{Boo}; see also \cite{Let}. In the unit disc the corresponding fact is that the composition with an inner function that fixes the origin is an isometry of $L^2$ of the circle that preserves the Hardy space $H^2$ (Ryff \cite{Ryf}, Nordgren \cite{Nor}). For finite Blaschke products this isometry is a member of a finite family of isometries with orthogonal ranges (implicitly in Rochberg \cite[Theorem~1 and its proof]{Roc}; Courtney, Muhly and Schmidt \cite[Theorem~3.3]{CMS}); see Remark~\ref{r:family}. The adjoint of the composition with a finite Blaschke product, the analogue of the operator $\mathcal L$ in Section~\ref{s:boole}, was studied by McDonald \cite{McD}; on $L^2$ of the circle it is computed in \cite[Theorem~4.4]{CMS}. On the Hardy space of the half-plane, too, it is known that the composition with a map like $B$ is an isometry; see \cite[Section~1]{BeTi} and the references to Letac and to Chalendar and Partington there. In \cite{TI} the map $B$ was used on the frequency side in another way.
 
 \subsection{Ideas of the proofs}\label{s:ideas}
-\emph{Theorem~\ref{t:remove}.} Let $f$ be a function with spectrum in $\Sigma'\cup R_1\cup\dots\cup R_q$ that is nearly concentrated on $E$, and let $c_j$ be the centre of $R_j$. The operator $f(x)\mapsto f(x)-e^{-2\pi ic_jh}f(x+h)$ multiplies $\hat f(\xi)$ by $1-e^{2\pi ih(\xi-c_j)}$. We apply it $n$ times for every $j$, where $n$ is a small multiple of $T=\abs E\abs{\Sigma'}$ and $h$ is of order $1/n$. This makes the part of $f$ with spectrum in the short intervals $R_j$ negligible, it enlarges $E$ only by a set of measure $O(qnh)$, and it changes the norm of $f$ outside $E$ by a factor $e^{O(n)}$. The rest of $f$ may become small, too, if $\hat f$ is concentrated near points $c_j+k/h$, $k\ne0$, or very close to the points $c_j$. The first case is excluded if we choose $h$ at random; a random dilation is also the first step in Nazarov's proof of his theorem. In the second case $f$ is almost a function with spectrum in a set of measure $O(n)$, and Nazarov's theorem gives a much better bound than the one we want.
+\emph{Theorem~\ref{t:remove}.} By dilation let $\abs E=1$. Let $f$ be a function with spectrum in $\Sigma'\cup R_1\cup\dots\cup R_q$ that is nearly concentrated on $E$, and let $c_j$ be the centre of $R_j$. The operator $f(x)\mapsto f(x)-e^{-2\pi ic_jh}f(x+h)$ multiplies $\hat f(\xi)$ by $1-e^{2\pi ih(\xi-c_j)}$. We apply it $n$ times for every $j$, where $n$ is a small multiple of $T=\abs E\abs{\Sigma'}$ and $h$ is of order $1/n$. This makes the part of $f$ with spectrum in the short intervals $R_j$ negligible, it replaces $E$ by the larger set $E+[-qnh,0]$, and outside this set the norm of the new function is at most $2^{qn}$ times the norm of $f$ outside $E$. The rest of $f$ may become small, too, if $\hat f$ is concentrated near points $c_j+k/h$, $k\ne0$, or very close to the points $c_j$. The first case is excluded if we choose $h$ at random; a random dilation is also the first step in Nazarov's proof of his theorem. In the second case $f$ is almost a function with spectrum in a set of measure $O(n)$, and Nazarov's theorem gives a much better bound than the one we want.
 
 \emph{Theorem~\ref{t:weight}.} The transfer operator of the map $B$ sends $L^2(E)$ to $L^2(J)$, preserves the integral, and does not increase the energy on any half-line $[\tau,\infty)$ or $(-\infty,-\tau]$, $\tau\ge0$, of the frequency axis.
 
 \emph{Theorem~\ref{t:shape}.} In a sequence of pairs whose exponents tend to $\kappa_{M,N}$, components can shrink to points or move to infinity. Short components are removed by Theorem~\ref{t:remove}, in both sets. Groups of components that are far from each other can be treated one by one (Lemma~\ref{l:local}). What remains converges, and the exponent is stable under small enlargements of a fixed finite union of intervals (Lemma~\ref{l:cont}).
 
 \subsection{Notation}\label{s:not}
-We write $e(z)=e^{2\pi iz}$ for $z\in\C$, $\C_+=\{\im z>0\}$, $-E=\{-x:x\in E\}$ and $X^{(h)}=X+[-h,h]$ for $h>0$. The norm in $L^2(\R)$ is $\norm\cdot$ or $\norm\cdot_2$. The letter $C$ denotes constants that may change from line to line; we say on which quantities they depend.
+We write $e(z)=e^{2\pi iz}$ for $z\in\C$, $\C_+=\{\im z>0\}$, $-E=\{-x:x\in E\}$ and $X^{(h)}=X+[-h,h]$ for $h>0$. If $a<b$, then $X+[a,b]$ is measurable for every set $X\subset\R$, because it is a union of intervals of positive length. The norm in $L^2(\R)$ is $\norm\cdot$ or $\norm\cdot_2$. The letter $C$ denotes constants that may change from line to line; we say on which quantities they depend.
 
 \section{Tools}\label{s:tools}
 
@@ -154,7 +154,7 @@ If $\abs E,\abs\Sigma<\infty$, then $P_\Sigma P_E$ is a Hilbert--Schmidt operato
 \begin{lemma}\label{l:delta}
 Let $E,\Sigma$ be measurable sets of finite measure.
 \begin{enumerate}
-\item[(a)] $1/C(E,\Sigma)\le\delta(E,\Sigma)\le2/C(E,\Sigma)$.
+\item[(a)] If $\abs E+\abs\Sigma>0$, then $1/C(E,\Sigma)\le\delta(E,\Sigma)\le2/C(E,\Sigma)$.
 \item[(b)] $\delta(E,\Sigma)$ does not change under translations of $E$ or of $\Sigma$, it does not increase if $E$ or $\Sigma$ is replaced by a larger set, and $\delta(aE,a^{-1}\Sigma)=\delta(E,\Sigma)$ for $a>0$.
 \item[(c)] $\delta(E,\Sigma)=\delta(\Sigma,-E)$ and $C(E,\Sigma)=C(\Sigma,-E)$.
 \item[(d)] If $\abs{E_n\triangle E}\to0$ and $\abs{\Sigma_n\triangle\Sigma}\to0$, then $\delta(E_n,\Sigma_n)\to\delta(E,\Sigma)$.
@@ -162,7 +162,7 @@ Let $E,\Sigma$ be measurable sets of finite measure.
 \end{lemma}
 
 \begin{proof}
-(a) Let $r=\norm{P_\Sigma P_E}$. The inequality \eqref{abn} says that $\norm f_2^2\le C\langle(2-P_E-P_\Sigma)f,f\rangle$. For orthogonal projections $P,Q\ne0$ one has $\norm{P+Q}=1+\norm{PQ}$. So $C(E,\Sigma)=1/(1-r)$, cf.\ \cite[\S2.2]{N93}, and $1-r\le1-r^2\le2(1-r)$. (b) is clear from \eqref{delta}. (c) We have $\norm{P_\Sigma P_E}=\norm{P_EP_\Sigma}$, and the Fourier transform turns $P_EP_\Sigma$ into the operator that first multiplies by $\one_\Sigma$ and then applies the Fourier multiplier with $\one_{-E}$. (d) The Hilbert--Schmidt norm of $P_{\Sigma_n}P_{E_n}-P_\Sigma P_E$ tends to $0$.
+(a) Let $r=\norm{P_\Sigma P_E}$. The inequality \eqref{abn} says that $\norm f_2^2\le C\langle(2-P_E-P_\Sigma)f,f\rangle$. For orthogonal projections $P,Q$ that are not both $0$ one has $\norm{P+Q}=1+\norm{PQ}$. So $C(E,\Sigma)=1/(1-r)$, cf.\ \cite[\S2.2]{N93}, and $1-r\le1-r^2\le2(1-r)$. (b) is clear from \eqref{delta}. (c) We have $\norm{P_\Sigma P_E}=\norm{P_EP_\Sigma}$, and the Fourier transform turns $P_EP_\Sigma$ into the operator that first multiplies by $\one_\Sigma$ and then applies the Fourier multiplier with $\one_{-E}$. (d) The Hilbert--Schmidt norm of $P_{\Sigma_n}P_{E_n}-P_\Sigma P_E$ tends to $0$.
 \end{proof}
 
 By (b) we can always assume that one of the sets has measure $1$, and all bounds are bounds in terms of the product $\abs E\abs\Sigma$.
@@ -176,7 +176,7 @@ By \cite[Theorem~1.1, Corollary~1.3]{TI} there is an absolute constant $c_1>0$ w
 \begin{equation}\label{TI}
 \delta(E,\Sigma_0)\ge c_1e^{-\pi\abs E\abs{\Sigma_0}}\qquad\text{if $\Sigma_0$ is an interval or a union of two intervals of equal length,}
 \end{equation}
-for every measurable set $E$ of finite measure. For an interval $\Sigma_0$ this is contained in \cite[Theorem~1.1]{AS}.
+for every measurable set $E$ of finite measure. For an interval $\Sigma_0$ it also follows from \cite[Theorem~1.1]{AS} and the asymptotic formula in \cite{Fuc}.
 
 \subsection{Tur\'an's lemma}
 Let $p(x)=\sum_je(\mu_jx)p_j(x)$, where the $\mu_j$ are real, the $p_j$ are polynomials, and the numbers $\deg p_j+1$ have the sum $n$. Let $I$ be an interval and let $G\subset I$ be a measurable set with $\abs G>0$. Then
@@ -305,7 +305,7 @@ By Lemma~\ref{l:red} there is a set $E_*$, empty or a union of at most $Q$ inter
 (If the two intervals of length $b$ have common points, then $\Sigma_0$ is an interval, and \eqref{TI} can be used, too.) Since $\eps'\le\frac1{10}$, we have $\eps'+\eps'(1+\eps')+\pi(1+\eps')^2\le\pi+10\eps'=\pi+\eps$. So $\delta(E,\Sigma)\ge C^{-1}e^{-(\pi+\eps)B_0\abs E}$, and $C(E,\Sigma)\le2/\delta(E,\Sigma)$ by Lemma~\ref{l:delta}(a). The last statement of the theorem follows from Lemma~\ref{l:delta}(c).
 \end{proof}
 
-The proof shows more. \emph{Let $\mathcal S$ be a class of sets $\Sigma_0$ of finite positive measure, each contained in at most $m$ intervals of length at most $b=b(\Sigma_0)\le\abs{\Sigma_0}$, and suppose that $\delta(E,\Sigma_0)\ge C_\eps^{-1}e^{-(\kappa+\eps)\abs E\abs{\Sigma_0}}$ for all $\Sigma_0\in\mathcal S$, all finite unions $E$ of intervals and all $\eps>0$. Then for every $q$ and $\eps$ there are $\rho\in(0,1)$ and $C$, which depend only on $q,m,\kappa,\eps$ and the numbers $C_{\eps}$, such that $\delta(E,\Sigma_0\cup R_1\cup\dots\cup R_q)\ge C^{-1}e^{-(\kappa+\eps)\abs E\abs{\Sigma_0}}$ for all $\Sigma_0\in\mathcal S$, all intervals $R_j$ with $\abs{R_j}\le\rho\,b(\Sigma_0)$ and all measurable sets $E$ of finite measure.}
+The proof shows more. \emph{Let $\mathcal S$ be a class of sets $\Sigma_0$ of finite positive measure, each contained in a union of at most $m$ intervals of length at most $b=b(\Sigma_0)\le\abs{\Sigma_0}$, and suppose that $\delta(E,\Sigma_0)\ge C_\eps^{-1}e^{-(\kappa+\eps)\abs E\abs{\Sigma_0}}$ for all $\Sigma_0\in\mathcal S$, all finite unions $E$ of intervals and all $\eps>0$. Then for every $q$ and $\eps$ there are $\rho\in(0,1)$ and $C$, which depend only on $q,m,\kappa,\eps$ and the numbers $C_{\eps}$, such that $\delta(E,\Sigma_0\cup R_1\cup\dots\cup R_q)\ge C^{-1}e^{-(\kappa+\eps)\abs E\abs{\Sigma_0}}$ for all $\Sigma_0\in\mathcal S$, all intervals $R_j$ with $\abs{R_j}\le\rho\,b(\Sigma_0)$ and all measurable sets $E$ of finite measure.}
 
 \section{Transplantation to one interval}\label{s:boole}
 
@@ -348,7 +348,7 @@ Let $E,B$ be as in Lemma~\textup{\ref{l:boole}}, $J=[0,l]$, and $f\in L^2(E)$. T
 \begin{proof}
 If $y\notin J$, then no $x_i(y)$ lies in $E$ by Lemma~\ref{l:boole}(a), and $(\mathcal Lf)(y)=0$. Since $f\in L^1(\R)$, the substitution $y=B(x)$ gives $\int\mathcal Lf=\int f$.
 
-Let $\tau\ge0$ and $\mathcal H_\tau=\PW_{[\tau,\infty)}$. We claim that $u\circ B\in\mathcal H_\tau$ if $u\in\mathcal H_\tau$. The functions $u(x)=e(\tau x)/(x-\bar\zeta)$ with $\zeta\in\C_+$ span a dense subspace of $\mathcal H_\tau=e(\tau x)H^2(\C_+)$, and $u\mapsto u\circ B$ is an isometry. So it suffices to consider these functions. For them
+Let $\tau\ge0$, and let $\mathcal H_\tau$ be the space of all $u\in L^2(\R)$ with $\hat u=0$ a.e.\ on $(-\infty,\tau)$. We claim that $u\circ B\in\mathcal H_\tau$ if $u\in\mathcal H_\tau$. The functions $u(x)=e(\tau x)/(x-\bar\zeta)$ with $\zeta\in\C_+$ span a dense subspace of $\mathcal H_\tau=e(\tau x)H^2(\C_+)$, and $u\mapsto u\circ B$ is an isometry. So it suffices to consider these functions. For them
 \[
 u(B(x))=e(\tau x)\cdot e\bigl(\tau(B(x)-x)\bigr)\cdot\frac1{B(x)-\bar\zeta}.
 \]
@@ -364,13 +364,13 @@ Hence $\abs{\hat f(0)}^2=\abs{\hat g(0)}^2\le K\int\abs{\hat g}^2\varrho\le K\in
 \end{proof}
 
 \begin{remark}\label{r:family}
-The operator $\mathcal L$ does not depend on the weight. It is one of $m$ operators of the same kind. Put $e_0=1$, $e_k(x)=c_k^{1/2}/(x-p_k)$ and $V_ku=e_k\cdot(u\circ B)$ for $0\le k\le m-1$. For real $y$, the sum of the residues of $e_ke_j/(B-y)$ at its real poles and at $\infty$ gives $\sum_ie_k(x_i(y))e_j(x_i(y))/B'(x_i(y))=\delta_{kj}$. So the $V_k$ are isometries of $L^2(\R)$ with orthogonal ranges and $\sum_kV_kV_k^*=1$. The proof above, applied to every $V_k$, gives the stronger inequality $\sum_k\int\abs{\widehat{V_k^*f}}^2\varrho\le\int\abs{\hat f}^2\varrho$ for $f\in L^2(E)$. After a Cayley transformation this is a known construction for finite Blaschke products, see \cite{Roc} and \cite[Theorem~3.3]{CMS}. We need only $V_0$.
+The operator $\mathcal L$ does not depend on the weight. It is one of $m$ operators of the same kind. Put $e_0=1$, $e_k(x)=c_k^{1/2}/(x-p_k)$ and $V_ku=e_k\cdot(u\circ B)$ for $0\le k\le m-1$. For real $y$, the sum of the residues of $e_ke_j/(B-y)$ at its real poles and at $\infty$ gives $\sum_ie_k(x_i(y))e_j(x_i(y))/B'(x_i(y))=\delta_{kj}$. So the $V_k$ are isometries of $L^2(\R)$ with orthogonal ranges and $\sum_kV_kV_k^*=1$. The proof above, applied to every $V_k$, gives the stronger inequality $\sum_k\int\abs{\widehat{V_k^*f}}^2\varrho\le\int\abs{\hat f}^2\varrho$ for $f\in L^2(E)$. After a Cayley transformation this is a known construction for finite Blaschke products, see \cite[Theorem~1 and its proof]{Roc} and \cite[Theorem~3.3]{CMS}. We need only $V_0$.
 \end{remark}
 
 \section{Pointwise bounds}\label{s:point}
 
 \subsection{The function \texorpdfstring{$u_E$}{u\_E}}
-Let $E$ be a finite union of intervals. We may assume that two components of $E$ have no common end point, since $E^\circ$ changes only by a finite set if they are united; the closures of the components are then disjoint, and $\R\setminus E^\circ$ is a finite union of closed intervals of positive length, two of them unbounded. So all boundary points of $D_E=\C\setminus(\R\setminus E^\circ)$ are regular for the Dirichlet problem, and $D_E$ has a Green function $g_E$. The function
+Let $E$ be a finite union of intervals. By the definition of $E^\circ$ the closures of its components are disjoint, and $\R\setminus E^\circ$ is a finite union of closed intervals of positive length, two of them unbounded. So all boundary points of $D_E=\C\setminus(\R\setminus E^\circ)$ are regular for the Dirichlet problem, and $D_E$ has a Green function $g_E$. The function
 \begin{equation}\label{uE}
 u_E(z)=\abs{\im z}+\frac1\pi\int_Eg_E(z,s)\,ds
 \end{equation}
@@ -380,16 +380,16 @@ We use the following form of the maximum principle.
 \begin{equation}\label{MP}
 \parbox{.86\textwidth}{\emph{If $v$ is subharmonic and bounded above in $D_E$, and if $\limsup_{z\to p}v(z)\le0$ for all $p\in\R\setminus E^\circ$ with at most finitely many exceptions, then $v\le0$ in $D_E$.}}
 \end{equation}
-This is the extended maximum principle \cite[Theorem~3.6.9]{Ran}; finite sets, also together with the point $\infty$, are polar. It implies that $u_E$ is unique, and that $u_E\le u_{E_1}$ if $E\subset E_1$. For an interval $J$ of length $l$ with the centre $x_0$ we have $u_J(z)=\re\sqrt{l^2/4-(z-x_0)^2}$, with the branch of the root that has positive real part in $D_J$; so $\max u_J=l/2$.
+This is the extended maximum principle \cite[Theorem~3.6.9]{Ran}; finite sets, also together with the point $\infty$, are polar. It implies that $u_E$ is unique, and that $u_E\le u_{E_1}$ if $E\subset E_1$. For an interval $J$ of length $l$ with the centre $x_0$ we have $u_J(z)=\re\sqrt{l^2/4-(z-x_0)^2}$, with the branch of the root that has positive real part in $D_J$; so $\max_Ju_J=l/2$.
 
 \begin{lemma}\label{l:uE}
 \textup{(a)} $u_E\le\frac12\abs E$ on $E$.
 
-\textup{(b)} Let $h_0>0$ be such that all gaps of $E$ are longer than $2h_0$, and let $E_h=E^\circ+(-h,h)$ for $0<h\le h_0$. Then $\sup\{u_{E_h}(x+iy)-u_E(x):x\in E^\circ,\ \abs y\le h\}\to0$ as $h\to0$.
+\textup{(b)} Let $h_0>0$ be such that all gaps of $E^\circ$ are longer than $2h_0$, and let $E_h=E^\circ+(-h,h)$ for $0<h\le h_0$. Then $\sup\{u_{E_h}(x+iy)-u_E(x):x\in E^\circ,\ \abs y\le h\}\to0$ as $h\to0$.
 \end{lemma}
 
 \begin{proof}
-(a) Let $B$ be the function in Lemma~\ref{l:boole} and $J=(0,l)$, $l=\abs E$. By Lemma~\ref{l:boole} and by symmetry, $B$ maps $\C_+$, $\C_-=-\C_+$ and $E^\circ$ into $\C_+$, $\C_-$ and $J$. So $v=u_J\circ B$ is positive and harmonic in $D_E$, and $v(z)=\abs{\im B(z)}+O(1)=\abs{\im z}+O(1)$ as $z\to\infty$. Hence $u_E-v$ is bounded above, and its upper limits at the points of $\R\setminus E^\circ$ are at most $0$, because $u_E$ tends to $0$ there and $v\ge0$. By \eqref{MP}, $u_E\le u_J\circ B$, and on $E^\circ$ the right side is at most $\max u_J=l/2$.
+(a) Let $B$ be the function in Lemma~\ref{l:boole} and $J=(0,l)$, $l=\abs E$. By Lemma~\ref{l:boole} and by symmetry, $B$ maps $\C_+$, $\C_-=-\C_+$ and $E^\circ$ into $\C_+$, $\C_-$ and $J$. So $v=u_J\circ B$ is positive and harmonic in $D_E$, and $v(z)=\abs{\im B(z)}+O(1)=\abs{\im z}+O(1)$ as $z\to\infty$. Hence $u_E-v$ is bounded above, and its upper limits at the points of $\R\setminus E^\circ$ are at most $0$, because $u_E$ tends to $0$ there and $v\ge0$. By \eqref{MP}, $u_E\le u_J\circ B$, and on $E^\circ$ the right side is at most $\max_Ju_J=l/2$, because $B$ maps $E^\circ$ into $J$.
 
 (b) The functions $u_{E_h}$ decrease when $h$ decreases. Let $v$ be their limit as $h\to0$. As a decreasing limit of subharmonic functions $v$ is subharmonic in $\C$, in $D_E$ it is harmonic, and $u_E\le v\le u_{E_{h_0}}$. So $v-u_E$ is bounded in $D_E$. If $p\in\R\setminus E^\circ$ is not an end point of $E$, then $u_{E_h}(p)=0$ for some $h>0$, and $v(z)\le u_{E_h}(z)\to0$ as $z\to p$. By \eqref{MP}, $v\le u_E$ in $D_E$; so $v=u_E$ in $\C$ with the possible exception of the finitely many end points $p$ of $E$. There, by the sub-mean value property, $v(p)$ is at most the mean value of $v$, that is, of $u_E$, over the disc $\abs{z-p}<r$, which tends to $u_E(p)=0$ as $r\to0$. So $u_{E_h}\to u_E$ at all points of the compact set $\overline E$. The convergence is monotone and all functions are continuous, so it is uniform on $\overline E$ by Dini's theorem. Let $0<h_1\le h_0$. For $h\le h_1$ we have $u_{E_h}(x+iy)\le u_{E_{h_1}}(x+iy)$, and $u_{E_{h_1}}$ is uniformly continuous on compact sets. So the upper limit of the supremum in (b) as $h\to0$ is at most $\sup_{E^\circ}(u_{E_{h_1}}-u_E)$, which is as small as we like.
 \end{proof}
@@ -427,7 +427,7 @@ For every $\eps>0$ there is $C=C(\eps)$ with $C(E,\Sigma)\le Ce^{(\pi+\eps)\abs 
 By Lemma~\ref{l:delta}(b),(c) let $E=(0,1)$, and let first $\Sigma$ be a finite union of intervals with $T=\abs\Sigma\ge1$. Theorem~\ref{t:point} for $E$, $T^{-1}\Sigma$ and $t=T$ and the bound $u_E\le\frac12$ give $\abs{f(x)}^2\le C(\eps)e^{(\pi+\eps)T}\int_{\R\setminus E}\abs f^2$ for $f\in\PW_\Sigma$ and $x\in E$. We integrate over $E$ and get $\delta(E,\Sigma)\ge\bigl(1+C(\eps)e^{(\pi+\eps)T}\bigr)^{-1}$. Every measurable $\Sigma$ with $1\le\abs\Sigma<\infty$ is the limit, in the sense of Lemma~\ref{l:delta}(d), of finite unions of intervals of measure at least $1$; so the bound holds for these $\Sigma$, too. For $\abs\Sigma<1$ we use \eqref{N}. The claim follows from Lemma~\ref{l:delta}(a).
 \end{proof}
 
-This is known, with better constants, by \cite{AS} and \cite{TI}, and for two intervals the exponent $\pi$ is optimal. The proof above uses neither \cite{AS} nor \cite{TI}; so the first bound in Theorem~\ref{t:short} does not depend on them.
+This is known, with better constants, by \cite{AS} and \cite{TI}, and for two intervals the exponent $\pi$ is optimal. The proof above uses neither \cite{AS} nor \cite{TI}; so the first bound in Theorem~\ref{t:short} does not depend on them. (In the proof of that theorem one can replace \eqref{TI} by this corollary with $\eps'$ in place of $\eps$; the sum of the exponents is still at most $\pi+10\eps'$.)
 
 \section{Optimal shapes}\label{s:shape}
 
@@ -438,7 +438,7 @@ In this section $\kappa(E,\Sigma)$ and $\kappa_{M,N}$ are as in Theorem~\ref{t:s
 if $E,\Sigma$ have at most $M,N$ components. By \eqref{N}, $\kappa_{M,N}\le C_0$, and $\kappa_{M,N}\ge\kappa_{1,1}=\pi$ by the asymptotic formula of Fuchs \cite{Fuc} for two intervals.
 
 \begin{lemma}[localization]\label{l:local}
-For every $M\ge1$ and $\eps\in(0,1]$ there are $D$ and $C$, which depend only on $M$ and $\eps$, with the following property. Let $E$ be a union of at most $M$ intervals and let $0<\abs\Sigma<\infty$. Then there is a nonempty union $E_1$ of components of $E$ such that neighbouring components of $E_1$ have distances less than $D\abs E$, and
+For every $M\ge1$ and $\eps\in(0,1]$ there are $D$ and $C$, which depend only on $M$ and $\eps$, with the following property. Let $E$ be a union of at most $M$ intervals and let $\Sigma$ be a measurable set with $0<\abs\Sigma<\infty$. (For a set $\Sigma$ of infinite measure let $\delta(E,\Sigma)$ be the infimum in \eqref{delta}.) Then there is a nonempty union $E_1$ of components of $E$ such that neighbouring components of $E_1$ have distances less than $D\abs E$, and
 \[
 \delta(E,\Sigma)\ge C^{-1}e^{-\eps\abs E\abs\Sigma}\,\delta\bigl(E_1,\Sigma+[0,\eps\abs\Sigma]\bigr).
 \]
@@ -516,7 +516,7 @@ s=\min\Bigl(\frac h4,\frac\eps{22},\frac1{6(M+N)}\Bigr),\qquad\sigma=\min\Bigl(\
 \]
 where $\rho_2$ is the smallest of the numbers $\rho$ in Theorem~\ref{t:remove} for $(q,\eps,\theta)$ replaced by $(q,s,s/N)$, $1\le q\le M$.
 
-\emph{Step 3 (small components).} The lengths of the small components of $\Sigma_k$ tend to $0$, and $\abs{\Sigma_k^b}\ge\frac12$. By Theorem~\ref{t:remove} with $(s,\sigma)$ in place of $(\eps,\theta)$, applied to $E_k$, $\Sigma'=t_k\Sigma_k^b$ and to the small components of $t_k\Sigma_k$ as intervals $R_j$,
+\emph{Step 3 (small components).} The lengths of the small components of $\Sigma_k$ tend to $0$, and $\abs{\Sigma_k^b}\ge\frac12$; so for large $k$ they are short enough for Theorem~\ref{t:remove} with the parameters $s$ and $\sigma$, which are fixed now. By Theorem~\ref{t:remove} with $(s,\sigma)$ in place of $(\eps,\theta)$, applied to $E_k$, $\Sigma'=t_k\Sigma_k^b$ and to the small components of $t_k\Sigma_k$ as intervals $R_j$,
 \begin{equation}\label{st1}
 \delta(E_k,t_k\Sigma_k)\ge C^{-1}e^{-st_k}\,\delta\bigl(E_k+[-\sigma,0],\,t_k\Sigma_k^b\bigr);
 \end{equation}
@@ -569,6 +569,7 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{AS} L.~D.~Abreu, M.~Speckbacher, \emph{Optimal concentration in the Paley--Wiener space}, preprint, arXiv:2607.19192 (2026).
 \bibitem{AB} W.~O.~Amrein, A.~M.~Berthier, \emph{On support properties of $L^p$-functions and their Fourier transforms}, J.\ Funct.\ Anal.\ \textbf{24} (1977), no.~3, 258--267, doi:10.1016/0022-1236(77)90056-8.
+\bibitem{BeTi} H.~Bercovici, D.~Timotin, \emph{A note on composition operators in a half-plane}, Arch.\ Math.\ (Basel) \textbf{99} (2012), no.~6, 567--576, doi:10.1007/s00013-012-0450-7, arXiv:1205.1489.
 \bibitem{Boo} G.~Boole, \emph{On the comparison of transcendents, with certain applications to the theory of definite integrals}, Philos.\ Trans.\ Roy.\ Soc.\ London \textbf{147} (1857), 745--803, doi:10.1098/rstl.1857.0037.
 \bibitem{CMS} D.~Courtney, P.~S.~Muhly, S.~W.~Schmidt, \emph{Composition operators and endomorphisms}, Complex Anal.\ Oper.\ Theory \textbf{6} (2012), no.~1, 163--188, doi:10.1007/s11785-010-0075-4, arXiv:1003.2806.
 \bibitem{DS1} D.~L.~Donoho, P.~B.~Stark, \emph{Uncertainty principles and signal recovery}, SIAM J.\ Appl.\ Math.\ \textbf{49} (1989), no.~3, 906--931, doi:10.1137/0149053.
@@ -577,6 +578,7 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem{TI} Curated by Paata Ivanisvili, \emph{Two intervals of equal length against an arbitrary set in the uncertainty principle}, preprint, 2026.
 \bibitem{Kov} O.~Kovrijkine, \emph{Some results related to the Logvinenko--Sereda theorem}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{129} (2001), no.~10, 3037--3047, doi:10.1090/S0002-9939-01-05926-3, arXiv:math/0012186.
 \bibitem{Let} G.~Letac, \emph{Which functions preserve Cauchy laws?}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{67} (1977), no.~2, 277--286, doi:10.1090/S0002-9939-1977-0584393-8.
+\bibitem{McD} J.~N.~McDonald, \emph{Adjoints of a class of composition operators}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{131} (2003), no.~2, 601--606, doi:10.1090/S0002-9939-02-06590-5.
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
 \bibitem{Nor} E.~A.~Nordgren, \emph{Composition operators}, Canad.\ J.\ Math.\ \textbf{20} (1968), 442--449, doi:10.4153/CJM-1968-040-4.
 \bibitem{Ran} T.~Ransford, \emph{Potential theory in the complex plane}, London Mathematical Society Student Texts \textbf{28}, Cambridge University Press, Cambridge, 1995.

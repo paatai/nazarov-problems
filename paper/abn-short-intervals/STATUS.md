@@ -2,17 +2,77 @@ Curated by Paata Ivanisvili
 
 # STATUS: `paper/abn-short-intervals/` (problem N131, third paper)
 
-Status: DRAFT, paper audit pending
+Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-**Version 1.0**, 30 December 2026, 01:37 PT. "Short intervals and optimal shapes in the Amrein–Berthier–Nazarov uncertainty inequality". 13 pages, 15 references, `amsart`. Target: `targets/abn-exponent-3/`.
+**Version 1.1, final**, 30 December 2026, 02:32 PT. "Short intervals and optimal shapes in the Amrein–Berthier–Nazarov uncertainty inequality". 13 pages, 17 references, `amsart`. Target: `targets/abn-exponent-3/`.
 
 | File | md5 |
 |---|---|
-| `main.tex` | 7e258a00d847257efed752cfeba6f0ad |
-| `main.pdf` (contains a time stamp) | b68bde8b40e38c32c0ccabcdbfc98c18 |
-| `code/pw_test.py` (evidence only), output in `pw_test_output.txt` | eb78445c139118807abe9a6d26d58dc5 |
+| `main.tex` | e050b78308ead5c55a2c481b214df28e |
+| `main.pdf` (contains a time stamp, changes with every build) | 7761ad96cd7e39ce5178db112c72beb5 |
+| draft that both auditors read (version 1.0) | 7e258a00d847257efed752cfeba6f0ad |
+| `code/pw_test.py`, `pw_test_output.txt` (evidence only; changed) | 332d531656191212072ebfb6a9306141, 640b8eb0ed455f6136229f8cb4c7874c |
+| `code/pw_shapes.py`, `pw_shapes_output.txt` (evidence only; new, needs python-flint) | f3c153f98f5f20c49c669e58df16ad7a, 5941bf1b59e67a514ceb4128ca7b57d5 |
 
-Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no undefined references, no overfull boxes.
+Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no warnings, no undefined references, no overfull boxes; auxiliary files removed. The numbers of all 59 labels are those of version 1.0; the printed numbers of the references change.
+
+| Audit | Verdict | Issues | md5 | Programs |
+|---|---|---|---|---|
+| `AUDIT_paper_1.md` | ACCEPT WITH FIXES | 6 minor (M1–M6), 5 cosmetic (C1–C5), 8 optional | e0511062fe68a59a1bf0b5384f3adce5 | `code_audit1/` |
+| `AUDIT_paper_2.md` | ACCEPT WITH FIXES | 8 minor, 4 cosmetic (N1–N12), 7 optional | d8e497862ce9d10d60c0075fdf81c57c | none in the shared folder |
+
+All theorems and proofs were derived again by both auditors, also Proposition 6.3, Lemma 5.1(b), Corollary 5.2 and the general remark after the proof of Theorem 1.1, which only the integrator had read before. The merger is the author of audit 1. Every changed place was read again in the PDF.
+
+## 0. The fixes, and where they were made (O = optional)
+
+| Place | Content | Source |
+|---|---|---|
+| Abstract | classes of pairs; how short the intervals must be depends on ε and on their number | M4, N1 (text of N1) |
+| Abstract, "The main step …" | the enlargement of E is small if E has boundedly many components | merger, as in the correction of the sheet (commit 8a3f522b4); same reason as M5, N6 |
+| 1.1 | Nazarov mentioned a conjectured exponent π/2, false for two intervals | M3, N2 (N2, with the reference to the full quotation in [Iv]) |
+| 1.1, last sentence | exponent π+ε | M4, N3 |
+| Theorem 1.1 | Σ is measurable | C2, N7 |
+| after Theorem 1.1 | "a/b ≥ (π−ε)/(π+ε)" instead of "a/b close to 1": 2πb\|E\| ≤ (π+ε)(a+b)\|E\| | A1-O2 |
+| after (1.2); Lemma 2.1(a) and its proof | not for two null sets | M1, N5a–c |
+| after Theorem 1.2; end of 1.3; 1.4, first lines; 1.5, first line; 1.6 | wording of ρ; distances comparable to the lengths; what "worst case" means, [AS] is a preprint, Conjecture 1; \|E\| = 1; X+[a,b] is measurable | A2-O1, A1-O3, A2-O3, A2-O4, A1-O1 = A2-O2 |
+| before Theorem 1.5; 5.1; Lemma 5.1(b) | E° is the interior of the closure of E | M2, N4a–c (text of N4) |
+| after Question 1.6 | what was computed; see Section 1 below | N9, changed |
+| 1.3 | the constants of Section 6 come from a compactness argument | N8 |
+| 1.4, Boole's maps; Remark 4.3; two references | Rochberg, Theorem 1 and its proof; McDonald; Courtney–Muhly–Schmidt, Theorem 4.4; Bercovici–Timotin | M6, N12 |
+| 1.5 | E is replaced by E+[−qnh,0]; factor 2^(qn) | M5, N6 (without the word "slightly") |
+| after (2.2) | [AS] together with the asymptotic formula of Fuchs | C5 |
+| 3, general remark; 5.1 (twice); Lemma 6.1 | "a union of"; max over J; δ for sets of infinite measure | C4; C1, N10; C3, N11 |
+| Lemma 4.2; after Corollary 5.2; 6.3, Step 3 | definition of ℋ_τ; how (2.2) is replaced; k is chosen last | A1-O4, O5, O6 |
+| `code/pw_test.py` | unused line deleted; end points added | A1-O7, A2-O7; Section 1 |
+
+## 1. The numerical statement after Question 1.6 (N9)
+
+Audit 2 asked for a statement of what was computed and proposed "always less than 0.9". The merger checked this and changed it, for two reasons.
+1. The quantity (1/2π)·log(|f(x)|²/∫_{ℝ∖E}|f|²) − t|Σ|u_E(x) depends on the normalization of E: if |E| is halved, it grows by log 2/(2π) = 0.11. The program has |E| = 2; the paper says so now.
+2. The quantity is largest at the end points of E, where u_E = 0. The grid of version 1.0, which audit 1 used too, did not contain them; to judge from its numbers, neither did the grid of audit 2 (for two intervals it has 0.72 at |E||Σ| = 35, with the end points the value is 1.17). With the end points the maxima of the random test are 0.83, 0.89, 0.94 (before: 0.74, 0.78, 0.77), and for fixed shapes the quantity grows like (1/π)·log t (`code/pw_shapes.py`, 96 digits, |E||Σ| from 7 to 35, slopes 0.30 to 0.34, 1/π = 0.318). This is compatible with (1.4), where e^{εt} is allowed.
+
+So two remarks in the audit reports must not be used: "for fixed shapes the quantity seems to be bounded" (audit 2, Section 4 and optional item 6) is wrong if the end points are included; and the search for bad shapes in audit 1, Section 3 (vi), says nothing about Question 1.6: with the end points in the grid the search makes a gap of E very small, and this shows only that C in (1.4) must depend on E. The program of that search is not in the folder. Neither remark concerns a proof.
+
+## 2. Not applied, or applied in another form
+
+- N6: the word "slightly" is left out, because E+[−qnh,0] can be much larger than E if E has many components.
+- N12: the sentence on McDonald is kept; added are Theorem 4.4 of [CMS] (M6) and the exact place in [BeTi].
+- A2-O5 (equality for τ = 0 in Remark 4.3): correct, but not needed for anything.
+- A2-O6 (fixed shapes): replaced by the test in Section 1.
+- A1-O8 (a sentence on Nazarov's conjecture in `abn-two-intervals`): another paper, which is final; see `CHANGES.md`, last section.
+
+## 3. Sources of the credits: what was read
+
+| Source | How |
+|---|---|
+| Rochberg 1973; Courtney–Muhly–Schmidt (arXiv:1003.2806) | both auditors: Theorem 1 with proof; Theorem 3.3. Merger: Theorem 4.4 |
+| Bercovici–Timotin (arXiv:1205.1489) | merger: abstract and Section 1. There: composition with α+z+∫(1+tz)/(t−z)dρ(t) is an isometry of the Hardy space of the half-plane if and only if ρ is singular, by work of Letac and of Chalendar and Partington |
+| McDonald 2003 | **not opened** (the server refuses); known from [CMS, Sections 1 and 4] and from its title |
+| Kovrijkine, Abreu–Speckbacher | both auditors, arXiv versions |
+| Nazarov 1993 | **not opened**; the conjecture is quoted from [Iv] and from the sheet, which have the verbatim text |
+| Ransford, Nordgren, Ryff, Letac, Boole, Fuchs, Amrein–Berthier, Donoho–Stark | not opened; bibliographic data compared with the DOI registry |
+
+# Record of version 1.0 (30 December 2026, 01:37 PT)
 
 ## Sources
 

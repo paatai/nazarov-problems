@@ -1,0 +1,6 @@
+normalization 1.0000000000000002  W(th,th;0,0)=-1.07e-20
+kappa 0.200  min (W-W0)/rho^2 = -0.0195   times kappa^1.5: -0.0017   times kappa: -0.0039
+kappa 0.100  min (W-W0)/rho^2 = -0.0213   times kappa^1.5: -0.0007   times kappa: -0.0021
+kappa 0.050  min (W-W0)/rho^2 = -0.0302   times kappa^1.5: -0.0003   times kappa: -0.0015
+kappa 0.025  min (W-W0)/rho^2 = -0.0503   times kappa^1.5: -0.0002   times kappa: -0.0013
+kappa 0.013  min (W-W0)/rho^2 = -0.0710   times kappa^1.5: -0.0001   times kappa: -0.0009

@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-# Test of the coefficients (6.5) for SU(3): second differences of W computed from the Harish-Chandra formula (6.1); floating point.
+# Test of the coefficients (6.4) for SU(3): second differences of W computed from the Harish-Chandra formula (6.1); floating point.
 import numpy as np
 th=lambda k,e:k*np.pi/3+(-1)**k*e
 def S(psi,t,e): return 4/(np.cos(3*t)*np.cos(3*e))*sum((-1)**k*psi(np.cos(t-th(k,e))) for k in range(6))

@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+(1) constants of Section 3, 20000 random parameters: violations 0
+(2) Lemma 4.1, 300 random unions: violations 0
+(3) Lemma 2.1(b),(c), 40 random pairs: largest |log ratio| 3.1e-12
+(4) |R| = 0.300 |Sigma'|, 54 pairs: smallest log(delta(E,Sigma'+R)/delta(E#,Sigma')) = 0.46
+(4) |R| = 0.100 |Sigma'|, 64 pairs: smallest log(delta(E,Sigma'+R)/delta(E#,Sigma')) = 1.62
+(4) |R| = 0.030 |Sigma'|, 65 pairs: smallest log(delta(E,Sigma'+R)/delta(E#,Sigma')) = 1.81
+(4) |R| = 0.010 |Sigma'|, 64 pairs: smallest log(delta(E,Sigma'+R)/delta(E#,Sigma')) = 1.82
+(4) |R| = 0.003 |Sigma'|, 64 pairs: smallest log(delta(E,Sigma'+R)/delta(E#,Sigma')) = 1.83
+    excluded (not converged): 0 of 311
+(5) Theorem 1.4, 400 random E, I: largest log(K_E/K_J) = -2.57e-04 (claim: <= 0)
+(6) Remark 4.3, 100 random maps: largest defect of orthogonality 2.7e-12

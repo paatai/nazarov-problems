@@ -1,0 +1,9 @@
+minimum of the quotient on the grid: 1.035927 at kappa=0.02000, a=1.02720
+kappa 0.02  min 1.03593 at a=1.0272
+kappa 0.03  min 1.05162 at a=1.0172
+kappa 0.05  min 1.07962 at a=0.9972
+kappa 0.10  min 1.13301 at a=0.9472
+kappa 0.20  min 1.17900 at a=0.8472
+kappa 0.30  min 1.25831 at a=0.5224
+kappa 0.40  min 1.42280 at a=0.1236
+kappa 0.50  min 1.47113 at a=0.5472
