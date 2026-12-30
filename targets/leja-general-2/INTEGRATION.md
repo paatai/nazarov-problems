@@ -98,3 +98,5 @@ Other fields: `papers`: add `leja-planar-sets` as the first entry; `target: leja
 | `targets/leja-general-2/INTEGRATION.md` | new | this file |
 
 To be copied from `EX/targets/leja-general-2/` as well: `constructor_A.md`, `blind_statements_A.md`, `audit_hostile_A.md`, `blind_reconstruction_A.md`, `code_A/`, `audit_code_A/`, `blind_code_A/` (md5 of the reports in `AUDIT.md`).
+
+**29 December 2026, 20:26 PT:** the paper `leja-planar-sets` is final (version 1.0, 23 pages, `main.tex` md5 1f279f2b1aa3ce13a0a3aac8ff35bf45, two independent paper audits, commit 0a8847fd3), and the sheet N162 was corrected in the same commit (`problem.tex` md5 f03953336da0d26beb7b1bf37b708bc2). The words "draft, paper audit pending" and the md5 above describe the state at the integration. N162 stays partial.

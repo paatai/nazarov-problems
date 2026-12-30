@@ -4,7 +4,11 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- **Title:** *Lower bounds for trace reconstruction from few letters of each trace*. **Pages:** 12, 15 references. **Final version:** 22 December 2026, 10:41 PT.
+**Notes of 29 December 2026, 20:26 PT: a better upper bound for T(n); the paper stays FINAL.** Two dated notes: after (1.1), that the upper bound C_q(log n)³ for log T(n) can be replaced by C(log n)^2.55, and in Section 1.3, after Corollary 4, that the range of the least number k of letters is therefore known for every fixed A > 2.55. Both refer to `paper/trace-reconstruction-upper-bound`, Theorems 1.1 and 1.2 (draft, paper audit pending; problem N203, `targets/trace-reconstruction-window-2/AUDIT.md`: hostile audit and blind reconstruction passed). New reference [UB]. The theorems of this paper are lower bounds and are not affected. The new sentences were not read by the paper auditors. Exact text: `REVISIONS.md`.
+`main.tex` md5 `d7a36ba8f5f6e6e5f1b0af57f0323071`, `main.pdf` md5 `bb0a61a741ef4bc7c13a544b9365a8a9`, 12 pages, 16 references. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+The text before: `main.tex` md5 `a0c7b90d86521fa138715213c29a9a99`, `main.pdf` md5 `fcc062eb950576df65bf8206298a25ed`.
+
+- **Title:** *Lower bounds for trace reconstruction from few letters of each trace*. **Pages:** 12, 16 references (15 before the notes). **Final version:** 22 December 2026, 10:41 PT.
 - **Problem:** N203 (Nazarov–Peres 2017, Section 1), partial result for a restricted class of estimators. Target: `targets/trace-reconstruction-order` (part 1). **Nothing new is claimed on T(n) for unrestricted estimators**; the abstract and Sections 1.1 and 1.6 say so. The status of N203 does not change.
 - **Paper audits** (independent of each other; both read draft 1, `main.tex` md5 c94e8f798d99ddfd4b4ed0922a51b010):
   - `AUDIT_paper_1.md` d7386ffdd82c4e4bb8c062129a49e1c4: ACCEPT WITH FIXES, 0 fatal, 1 major (credit: three earlier papers with the same method), 4 minor.
@@ -13,9 +17,9 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 | File | md5 |
 |---|---|
-| `main.tex` | a0c7b90d86521fa138715213c29a9a99 |
-| `main.pdf` | fcc062eb950576df65bf8206298a25ed (changes with every build) |
-| `REVISIONS.md` | 46c5f989aebbc54ef672e316c1d67cc4 |
+| `main.tex` | d7a36ba8f5f6e6e5f1b0af57f0323071 (before the notes of 29 December 2026: a0c7b90d86521fa138715213c29a9a99) |
+| `main.pdf` | bb0a61a741ef4bc7c13a544b9365a8a9 (changes with every build) |
+| `REVISIONS.md` | 01934746a2d78ddf5f3b2fb4a83a3fb6 |
 
 Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. The paper relies on no computation, so there is no `code/`; the programs of the audits are in `code_audit1/` and `code_audit2/` (evidence only).
 

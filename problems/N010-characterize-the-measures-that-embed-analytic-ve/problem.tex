@@ -50,7 +50,9 @@ Give a checkable characterization of those $\mu$ for which
 \]
 i.e.\ an operator analogue of Carleson's embedding theorem for analytic functions. In the scalar case the answer is $\|\mu\|_C<\infty$; for $\dim H=\infty$ this condition is necessary but not sufficient. The word ``checkable'' is ours: the source does not say what kind of characterization is wanted, so the problem is not fully precise.
 \end{problem*}
-\noindent For a general $f\in H^2(H)$ the integral against an operator measure needs a definition. It is enough to consider polynomials $f=\sum_{k\le N}z^kx_k$, for which $\int(d\mu f,f)=\sum_{j,k}\int z^j\bar z^k\,d(\mu x_j,x_k)$; an estimate for them extends the embedding to $H^2(H)$ by density.
+\noindent The word ``only'' in the source can be read in two ways: an embedding is wanted for analytic functions only, as in the problem above, or the measures are wanted that embed the analytic but not the antianalytic functions; by the reflection $z\mapsto\bar z$ a criterion for the first reading gives one for the second.
+
+\smallskip\noindent For a general $f\in H^2(H)$ the integral against an operator measure needs a definition. It is enough to consider polynomials $f=\sum_{k\le N}z^kx_k$, for which $\int(d\mu f,f)=\sum_{j,k}\int z^j\bar z^k\,d(\mu x_j,x_k)$; an estimate for them extends the embedding to $H^2(H)$ by density.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -137,6 +139,7 @@ $\mu=\sum_J|J|\,R_J^*R_J\,\delta_{(1-|J|)\zeta_J}$. The function $n^{-1/2}\sum_j
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 \smallskip\noindent Audit records, with full proofs: \texttt{targets/operator-carleson-curvature/AUDIT.md} (Theorem~1), \texttt{targets/operator-carleson-embedding-2/AUDIT.md} (Theorems~2--5).
+Status panel of 29~December 2026: three new independent readers voted ``partial'' (3 of 3), because the criteria in Theorem~1 ask for an auxiliary function and are not a test for a given $\mu$ (\texttt{catalog/\allowbreak recheck/\allowbreak panel\_N010\_A.md}, \texttt{\_B.md}, \texttt{\_C.md}).
 
 \smallskip\noindent Paper: Curated by Paata Ivanisvili, \emph{Testing conditions for the Carleson embedding of vector-valued Hardy spaces} (\texttt{paper/operator-carleson-embedding/main.pdf}, 18~pp.; paper final, passed two independent paper audits). It contains Theorems~2--5 with complete proofs, and a proof of the known upper bound in \eqref{eq:known} for $H^2$.
 

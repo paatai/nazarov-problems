@@ -13,3 +13,6 @@ md5:
 9cf725e8faa42a6d26a7a58ca86f586c  constructor_A.md
 38ceef0a5abf46eb6c0d7b61cc2fe345  blind_statements_A.md
 17a50f40c357b7281e819b333dbe88f7  code_A/constants.py
+
+Note of 29 December 2026, 20:26 PT: the md5 of constructor_A.md above is out of date. The file was changed once more at 18:52 PT; the audited text, which is
+the one in this folder, has md5 57480c988c995082aa3d41b98272e7e0. See AUDIT.md, section "Which text was checked".

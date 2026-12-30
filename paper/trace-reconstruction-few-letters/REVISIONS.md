@@ -2,6 +2,23 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/trace-reconstruction-few-letters
 
+## Notes of 29 December 2026, 20:26 PT: a better upper bound for T(n); the paper stays FINAL
+
+1. `main.tex`, line 54 (Section 1.1, after (1.1); inserted)
+```
+(Note added on 29 December 2026: the upper bound can be replaced by $C_{q,\delta}(\log n)^{2.55}$ \cite[Theorem~1.1]{UB}.)
+```
+2. `main.tex`, line 115 (Section 1.3, after Corollary 4; inserted)
+```
+(Note added on 29 December 2026: this is true for every fixed $A>2.55$ \cite[Theorem~1.2]{UB}.)
+```
+3. `main.tex`, line 486 (references, new entry [UB])
+```
+\bibitem[UB]{UB} Curated by Paata Ivanisvili, \emph{An improved upper bound for worst-case trace reconstruction}, companion paper, December 2026.
+```
+
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. `main.tex` md5 `d7a36ba8f5f6e6e5f1b0af57f0323071`, `main.pdf` md5 `bb0a61a741ef4bc7c13a544b9365a8a9`, 12 pages, 16 references. The text before: `main.tex` md5 `a0c7b90d86521fa138715213c29a9a99`, `main.pdf` md5 `fcc062eb950576df65bf8206298a25ed`. The changes are `targets/trace-reconstruction-window-2/pointer_trace-reconstruction-few-letters.diff`.
+
 ## Final version (10:41 PT, 22 December 2026), from draft 1 (`main.tex` md5 c94e8f798d99ddfd4b4ed0922a51b010)
 
 Sources: `AUDIT_paper_1.md` (one major finding M1, four minor findings m1–m4) and `AUDIT_paper_2.md` (five minor findings, 1–5). "1.x" is finding x of audit 1, "2.k" is finding k of audit 2. All 10 are applied. No theorem and no step of a proof was changed; the major finding concerns credit.
