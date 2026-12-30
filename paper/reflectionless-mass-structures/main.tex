@@ -18,16 +18,12 @@
 \emergencystretch=1.5em
 
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\Z}{\mathbb{Z}}
-\newcommand{\N}{\mathbb{N}}
-\newcommand{\cH}{\mathcal{H}}
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\la}{\lambda}
 \newcommand{\La}{\Lambda}
 \newcommand{\tQ}{\widetilde Q}
 \newcommand{\tnu}{\widetilde\nu}
-\newcommand{\tN}{\widetilde N}
 \newcommand{\tLa}{\widetilde\Lambda}
 \DeclareMathOperator{\supp}{supp}
 \DeclareMathOperator{\sign}{sign}
@@ -43,7 +39,7 @@
 \keywords{Reflectionless measures, Riesz transform, Riesz gas on the line, equilibrium configurations, monotone rearrangement}
 
 \begin{abstract}
-Let $0<\beta<1$ and $k(t)=\sign(t)|t|^{-\beta}$. A measure $\nu$ on the line is called $k$-reflectionless if its field $\int k(x-t)\,d\nu(t)$, normalized at infinity, is constant $\nu$-almost everywhere; atoms are allowed, and an atom does not act on itself. We show that these measures are described completely by their ordered masses. The data are: which masses are atoms, in which order, and how much non-atomic mass lies between them. If the total mass is infinite, every choice of such data belongs to exactly one $k$-reflectionless measure, up to a translation and a dilation; the atoms may accumulate, and a non-atomic part is allowed. If the total mass is finite, the measure is a single atom. For the Riesz transform of order $s\in(d-1,d)$ in $\R^d$ this gives a complete description of the reflectionless measures that are invariant under all translations parallel to a hyperplane. Jaye, Nazarov, Reguera and Tolsa asked for a description of all reflectionless measures. The proof rests on two inequalities whose constants depend only on $\beta$: at every point of the support the mass between this point and a fixed atom dominates the mass on the other side, and it is comparable to the compression from outside.
+Let $0<\beta<1$ and $k(t)=\sign(t)|t|^{-\beta}$. A measure $\nu$ on the line is called $k$-reflectionless if its field $\int k(x-t)\,d\nu(t)$, normalized at infinity, is constant $\nu$-almost everywhere; atoms are allowed, and an atom does not act on itself. We show that these measures are described completely by their ordered masses. The data are: which masses are atoms, in which order, and how much non-atomic mass lies between them. If the total mass is infinite, every choice of such data belongs to exactly one $k$-reflectionless measure, up to a translation and a dilation; the atoms may accumulate, and a non-atomic part is allowed. If the total mass is finite and not zero, the measure is a single atom. For the Riesz transform of order $s\in(d-1,d)$ in $\R^d$ this gives a complete description of the reflectionless measures that are invariant under all translations parallel to a hyperplane. Jaye, Nazarov, Reguera and Tolsa asked for a description of all reflectionless measures. The proof rests on two inequalities whose constants depend only on $\beta$: at every point of the support the mass between this point and a fixed atom dominates the mass on the other side, and it is comparable to the compression from outside.
 \end{abstract}
 
 \maketitle
@@ -68,7 +64,7 @@ Throughout the paper $0<\beta<1$, and \emph{measure} means a positive Borel meas
 \begin{equation}\label{eq:field}
 W_\nu(x)=\int\bigl[k(x-t)-k(-t)\one_{\{|t|>1\}}\bigr]\,d\nu(t);
 \end{equation}
-this integral converges absolutely, and formally $W_\nu(x)-W_\nu(x')=\int[k(x-t)-k(x'-t)]\,d\nu(t)$.
+this integral converges absolutely, and $W_\nu(x)-W_\nu(x')=\int[k(x-t)-k(x'-t)]\,d\nu(t)$ for any two such points $x$, $x'$.
 
 \begin{definition}\label{def:refl}
 A measure $\nu$ is \emph{$k$-reflectionless} if it has restricted growth, if
@@ -84,18 +80,18 @@ In \cite{RP} the definition is the weak one of \cite{JNRT}, by a pairing with Li
 Let $\nu$ be a measure of infinite mass. Its \emph{mass axis} is $I=(0,\infty)$ if $\nu((-\infty,x])<\infty$ for all $x$, it is $I=(-\infty,0)$ if $\nu([x,\infty))<\infty$ for all $x$, and $I=\R$ otherwise. A \emph{quantile function} of $\nu$ is a nondecreasing left-continuous function $Q\colon I\to\R$ that maps the Lebesgue measure on $I$ to $\nu$. It is unique if $I\ne\R$, and unique up to a translation of the variable if $I=\R$. For an atom $x$ of $\nu$ let $[s,s']$ be the closure of $\{Q=x\}$; so $s'-s=\nu(\{x\})$. The \emph{mass structure} of $\nu$ is the family $S$ of the intervals $(s,s']$, one for each atom. If $I=\R$, it is defined up to a translation.
 \end{definition}
 
-The points of $I$ are called \emph{labels}; the label $s$ sits at the position $Q(s)$. The mass structure tells which masses are atoms, in which order, and how much non-atomic mass lies between them. Every family of pairwise disjoint bounded intervals $(s,s']\subset I$ is the mass structure of some measure with the mass axis $I$. Two measures with the same mass axis have the same mass structure if and only if one of them is the image of the other under a nondecreasing map that merges no masses.
+The points of $I$ are called \emph{labels}; the label $s$ sits at the position $Q(s)$. The mass structure tells which masses are atoms, in which order, and how much non-atomic mass lies between them. Every family of pairwise disjoint bounded intervals $(s,s']$ with $(s,s')\subset I$ is the mass structure of some measure with the mass axis $I$; on the axis $(-\infty,0)$ the interval of a highest atom is $(s,0]$. Two measures with the same mass axis have the same mass structure if and only if one of them is the image of the other under a nondecreasing map that merges no masses.
 
 \begin{theorem}\label{thm:main}
 \textup{(a)} A nonzero $k$-reflectionless measure of finite mass is $c\,\delta_p$ with $c>0$, $p\in\R$.
 
-\textup{(b)} Let $I$ be one of the three mass axes, and let $S$ be any family of pairwise disjoint bounded intervals $(s,s']\subset I$. There is a $k$-reflectionless measure $\nu_S$ with the mass axis $I$ and the mass structure $S$. It is unique up to the maps $x\mapsto p+bx$, $p\in\R$, $b>0$.
+\textup{(b)} Let $I$ be one of the three mass axes, and let $S$ be any family of pairwise disjoint bounded intervals $(s,s']$ with $(s,s')\subset I$. There is a $k$-reflectionless measure $\nu_S$ with the mass axis $I$ and the mass structure $S$. It is unique up to the maps $x\mapsto p+bx$, $p\in\R$, $b>0$.
 \end{theorem}
 
 So the $k$-reflectionless measures are exactly $0$, the measures $c\,\delta_p$, and the images of the measures $\nu_S$ under increasing affine maps. Part (a) is \cite[Theorem~F]{RP}; it is included for completeness. If the mass axis is $(0,\infty)$, the support of $\nu_S$ is bounded below (Corollary~\ref{cor:below}).
 
 \begin{corollary}\label{cor:hyper}
-Let $d\ge2$, $d-1<s<d$ and $\beta=s-d+1$. The nonzero reflectionless measures for the $s$-Riesz transform in $\R^d$ that are invariant under all translations parallel to some hyperplane are, up to rigid motions, exactly the measures $c\,m_{d-1}\otimes\delta_0$ and $m_{d-1}\otimes\nu_S$, with $\nu_S$ and its images under increasing affine maps as in Theorem~\ref{thm:main}.
+Let $d\ge2$, $d-1<s<d$ and $\beta=s-d+1$. The nonzero reflectionless measures for the $s$-Riesz transform in $\R^d$ that are invariant under all translations parallel to some hyperplane are, up to rigid motions, exactly the measures $c\,m_{d-1}\otimes\delta_0$, $c>0$, and $m_{d-1}\otimes\nu$, where $\nu$ is one of the measures $\nu_S$ of Theorem~\ref{thm:main} or its image under an increasing affine map.
 \end{corollary}
 
 \begin{corollary}\label{cor:periodic}
@@ -114,11 +110,11 @@ There are $C\ge1$ and $\kappa\in(0,1+\beta)$, depending only on $\beta$, with th
 The points $x$ and $x'$ may lie on different sides of $0$. So the theorem contains a balance: at distances of the same order the masses on the two sides of an atom are of the same order.
 
 \subsection{Relation to earlier work}
-For the logarithmic kernel, $\beta=1$, reflectionless measures occur in the spectral theory of Jacobi and Schr\"odinger operators. There one prescribes the spectrum, a closed set, and parametrizes the reflectionless operators with this spectrum by a point, and a sign, in each of its gaps; see Craig \cite{Cr} and Poltoratski and Remling \cite{PR}. For $0<\beta<1$ the support cannot be prescribed \cite[Theorem~X]{RP}. Theorem~\ref{thm:main} says that the right data are the ordered masses.
+For the logarithmic kernel, $\beta=1$, reflectionless measures occur in the spectral theory of Jacobi and Schr\"odinger operators. There one prescribes the spectrum, a closed set. Under suitable conditions on this set, the reflectionless operators with this spectrum are parametrized by a point, and a sign, in each of its gaps; see Craig \cite{Cr} and Poltoratski and Remling \cite[Theorem~1.5 and \S2]{PR}. For $0<\beta<1$ the support cannot be prescribed \cite[Theorems~T$^*$(iii) and~X]{RP}. Theorem~\ref{thm:main} says that the right data are the ordered masses.
 
-For equal atoms on the whole line and forces that are summable, Georgakopoulos and Kolountzakis \cite{GK} asked whether all equilibria are arithmetic progressions, and proved it if some gap has the largest or the smallest length. Ferudun \cite{Fe} proves it for the forces $|t|^{-\sigma}$, $1<\sigma\le2$, without this condition. The force $|t|^{-\beta}$ with $0<\beta<1$ is not summable; for it Corollary~\ref{cor:periodic} contains the statement for equal atoms, and Theorem~\ref{thm:main} treats arbitrary masses. For finite systems the convexity of the energy along monotone rearrangements is the displacement convexity of McCann \cite{Mc}.
+For equal atoms on the whole line and forces that are summable, Benjamini asked whether all equilibria are arithmetic progressions; see \cite[Problem~1]{GK}. Georgakopoulos and Kolountzakis \cite{GK} proved it if some gap has the largest or the smallest length. Ferudun \cite{Fe} proves it for the forces $|t|^{-\sigma}$, $1<\sigma\le2$, without this condition. For different masses there are equilibria that are not equally spaced; this was observed by Ulam, see \cite[\S1]{GK}. The force $|t|^{-\beta}$ with $0<\beta<1$ is not summable; for it Corollary~\ref{cor:periodic} contains the statement for equal atoms, and Theorem~\ref{thm:main} treats arbitrary masses. For finite systems the convexity of the energy along monotone rearrangements is the displacement convexity of McCann \cite{Mc}; on the line it is enough that the potential is convex on each half-line, see \cite[Remark~12.2(e)]{RP} for references.
 
-This paper continues \cite{RP}. There it is shown that the atoms of a $k$-reflectionless measure are isolated points of its support, that the rest of the measure has a density, that \eqref{eq:H1} holds automatically, and that a $k$-reflectionless measure minimizes a confined interaction energy in every window. We use these facts, which are listed in Section~\ref{sec:facts}, and give complete proofs of everything else.
+This paper continues \cite{RP}. There it is shown that the atoms of a $k$-reflectionless measure are isolated points of its support, that the rest of the measure has a density, that \eqref{eq:H1} holds automatically, and that a $k$-reflectionless measure minimizes a confined interaction energy in every window whose end points are good points. We use these facts, which are listed in Section~\ref{sec:facts}, and a few other results of \cite{RP}, which are quoted where they are needed, mainly the reduction to the line (Theorem~A there), vague limits (Lemma~23.1), and the measures without atoms (Theorem~I, Proposition~B and Corollary~V$^*$). Everything else is proved here.
 
 \subsection{Outline of the proof}
 (1) Let $\nu$ be $k$-reflectionless, and compare the averages of its constant field over two sets $A<B$. The repulsion between $A$ and $B$ is equal to the compression by the masses outside. If $0$ is an atom and $A$, $B$ lie on the right of it, near $0$ and near a point $y$ of the support, this bounds the compression from outside by the mass in $[0,y]$ alone; the mass on the other side does not enter. A second choice of $A$ and $B$ bounds the mass in $[-y,y]$ by the compression. These two inequalities (Lemma~\ref{lem:two}) have constants that depend only on $\beta$, and they hold also for finite systems in a harmonic trap. They give Theorem~\ref{thm:apriori} and compactness. Existence follows: discretize the masses, put finitely many of them into a trap, where the equilibrium solves a convex problem, and pass to the limit (Section~\ref{sec:compact}).
@@ -151,12 +147,12 @@ Let now $\nu$ be neither $0$ nor a single atom.
 \frac12\sum_{i\ne l}c_ic_lV_\beta(q_i-q_l)+\sum_ic_i\Bigl(cq_i-\int_a^{q_i}W^\Omega(x)\,dx\Bigr)
 \]
 among all $a\le q_1\le\dots\le q_K\le b$. The forces $f_i=\sum_{l\ne i}c_lk(q_i-q_l)+W^\Omega(q_i)$ satisfy $f_i=c$ if $a<q_i<b$, $f_1\le c$ if $q_1=a$, and $f_K\ge c$ if $q_K=b$.
-Consider partitions $P_1,P_2,\dots$ such that the first $n$ atoms of $\nu$ in $\Omega$ (in a fixed enumeration) are intervals of $P_n$ and all other intervals of $P_n$ have length at most $1/n$. Then the step functions that take the value $q_i$ on the $i$-th interval of $P_n$ converge to $Q$ in $L^1(0,m)$, the measures $\sum_ic_i\delta_{q_i}$ converge weakly to $\nu|_\Omega$, and the point $q_i$ that belongs to a given atom converges to this atom.
+Consider partitions $P_1,P_2,\dots$ such that every atom of $\nu$ in $\Omega$ is an interval of $P_n$ for all large $n$, and all intervals of $P_n$ that are not atoms have length at most $1/n$. Then the step functions that take the value $q_i$ on the $i$-th interval of $P_n$ converge to $Q$ in $L^1(0,m)$, the measures $\sum_ic_i\delta_{q_i}$ converge weakly to $\nu|_\Omega$, and the point $q_i$ that belongs to a given atom converges to this atom.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(i) is \cite[Theorem~F]{RP}. (ii) is contained in \cite[Theorems~IP$^*$, T$^*$(iii) and~19.13, Corollary~M$^*$]{RP}, (iii) in \cite[Lemma~19.1]{RP}, and (iv) in \cite[Proposition~19.5]{RP}. In all these statements the atoms may accumulate, and a non-atomic part is allowed.
+(i) is \cite[Theorem~F]{RP}. (ii) is contained in \cite[Theorems~IP$^*$, T$^*$(iii) and~19.13, Corollary~M$^*$]{RP}, (iii) in \cite[Lemma~19.1]{RP}, and (iv) in \cite[Proposition~19.5]{RP}, where the convergence is stated for partitions $P_n$ that contain the first $n$ atoms; the general case follows by passing to subsequences. In all these statements the atoms may accumulate, and a non-atomic part is allowed.
 \end{proof}
 
 We need limits of $k$-reflectionless measures and of finite systems in a harmonic trap.
@@ -404,7 +400,7 @@ Let $0$ be two-sided, after a translation. If $-y\in\supp\nu$, then $N(y)\le\La(
 
 \section{Compactness and existence}\label{sec:compact}
 
-Let $\nu$ be a $\theta$-equilibrium that is not a single atom, and let $Q$ be a nondecreasing left-continuous function on an interval $I'$ that maps the Lebesgue measure on $I'$ to $\nu$. As in Definition~\ref{def:mass}, $\nu$ has a mass structure $S'$, a family of pairwise disjoint intervals $(s,s']\subset I'$. By Proposition~\ref{prop:facts}(ii) all atoms are isolated points of $\supp\nu$. So
+Let $\nu$ be a $\theta$-equilibrium that is not a single atom, and let $Q$ be a nondecreasing left-continuous function on an interval $I'$ that maps the Lebesgue measure on $I'$ to $\nu$. As in Definition~\ref{def:mass}, $\nu$ has a mass structure $S'$, a family of pairwise disjoint intervals $(s,s']$ with $(s,s')\subset I'$. By Proposition~\ref{prop:facts}(ii) all atoms are isolated points of $\supp\nu$. So
 \begin{equation}\label{eq:strict}
 Q(s)<Q(s')\quad\text{if }s<s'\text{ are labels that do not lie in one element of }S'.
 \end{equation}
@@ -458,7 +454,7 @@ Hence $\theta_n\to0$ and $\sup_n\int_{|t|>R}|t|^{-1-\beta}\,d\nu_n\to0$ as $R\to
 
 \emph{Step 3: the limit.} By \eqref{eq:positions} and Helly's theorem a subsequence of $Q_n$ converges on $I$, outside a countable set, to a finite nondecreasing function $Q$, which we make left-continuous. By \eqref{eq:labels} the sets $\{|Q_n|\le A\}$ lie in one bounded set of labels, for every $A$. So $\nu_n$ converges vaguely to the image $\nu$ of the Lebesgue measure on $I$ under $Q$, by dominated convergence, and $\nu$ is finite on bounded sets. Since $Q$ is finite on $I$, the mass axis of $\nu$ is $I$. By Step~2 and Lemma~\ref{lem:vague}, $\nu$ is $k$-reflectionless.
 
-\emph{Step 4: no masses merge.} If $J\in S$, then $Q_n$ is constant on $J$ for large $n$ by (i), and so is $Q$. Conversely, let $Q=x$ on an open interval $(s_a,s_b)$, and suppose that this interval is not contained in an element of $S$. Then it contains a label $s_0$ that is not interior to an element of $S$; otherwise the connected set $(s_a,s_b)$ would be covered by the disjoint open interiors, hence contained in one of them. Let $s_0^n\to s_0$ be as in (ii). Choose $s_a<s_-<s_0<s_+<s_b$ such that $Q_n$ converges at $s_\pm$; so $r_n=Q_n(s_+)-Q_n(s_-)\to0$. Let $Y=1+2|x|$, let $y_1,y_2\in(Y,2Y)$ be given by Lemma~\ref{lem:two}(b) for $\nu_n$ and $y=Y$, and let $A=[-y_2,Q_n(s_0^n)]$, $B=(Q_n(s_0^n),y_1]$. By \eqref{eq:strict} the labels in $(s_-,s_0^n]$ belong to $A$ and those in $(s_0^n,s_+)$ belong to $B$. Hence
+\emph{Step 4: no masses merge.} If $J\in S$, then $Q_n$ is constant on $J$ for large $n$ by (i), and so is $Q$. Conversely, let $Q=x$ on an open interval $(s_a,s_b)$, and suppose that this interval is not contained in an element of $S$. Then it contains a label $s_0$ that is not interior to an element of $S$; otherwise the connected set $(s_a,s_b)$ would be covered by the disjoint open interiors, hence contained in one of them. Let $s_0^n\to s_0$ be as in (ii). Choose $s_a<s_-<s_0<s_+<s_b$ such that $Q_n$ converges at $s_\pm$; so $r_n=Q_n(s_+)-Q_n(s_-)\to0$, and $r_n>0$ for large $n$ by \eqref{eq:strict}, since $s_-<s_0^n<s_+$. Let $Y=1+2|x|$, let $y_1,y_2\in(Y,2Y)$ be given by Lemma~\ref{lem:two}(b) for $\nu_n$ and $y=Y$, and let $A=[-y_2,Q_n(s_0^n)]$, $B=(Q_n(s_0^n),y_1]$. By \eqref{eq:strict} the labels in $(s_-,s_0^n]$ belong to $A$ and those in $(s_0^n,s_+)$ belong to $B$. Hence
 \[
 \tfrac12(s_0-s_-)(s_+-s_0)\,r_n^{-\beta}\le I(A,B)\le C_2\,Y\,a_n(Y)\,N_n(2Y)\le C .
 \]
@@ -466,7 +462,7 @@ The second inequality is Lemma~\ref{lem:two}(b), and the last one holds because 
 \end{proof}
 
 \begin{theorem}[Existence]\label{thm:existence}
-For every mass axis $I$ and every family $S$ of pairwise disjoint bounded intervals $(s,s']\subset I$ there is a $k$-reflectionless measure with the mass axis $I$ and the mass structure $S$.
+For every mass axis $I$ and every family $S$ of pairwise disjoint bounded intervals $(s,s']$ with $(s,s')\subset I$ there is a $k$-reflectionless measure with the mass axis $I$ and the mass structure $S$.
 \end{theorem}
 
 \begin{proof}
@@ -520,7 +516,7 @@ As $G_i\le z_i$ for $i\le l$ and $G_j\ge z_j$ for $j>l$, all terms on the left a
 \end{proof}
 
 \subsection{Good labels, partitions and traps}\label{ss:good}
-Let $\nu$ be any $k$-reflectionless measure of infinite mass with the quantile function $Q\colon I\to\R$ and the mass structure $S$. A label $M$ is \emph{good} for $\nu$ if there is a good point $b$ of $\nu$ with $\{Q\le b\}=\{s\in I\colon s\le M\}$. Good labels are not interior to elements of $S$.
+Let $\nu$ be any $k$-reflectionless measure of infinite mass with the quantile function $Q\colon I\to\R$ and the mass structure $S$. A label $M$ is \emph{good} for $\nu$ if there is a good point $b$ of $\nu$ with $\{Q\le b\}=\{s\in I\colon s\le M\}$. Good labels are not interior to elements of $S$. Here and below we also allow the mass axes $(\alpha,\infty)$ and $(-\infty,\alpha)$ with $\alpha\in\R$; they arise from $(0,\infty)$ and $(-\infty,0)$ by a translation of the labels.
 
 \begin{lemma}\label{lem:goodlabels}
 Finitely many $k$-reflectionless measures $\nu^1,\dots,\nu^r$ whose mass axes are $\R$ or $(\alpha,\infty)$ and which have the same elements of the mass structures beyond some label have common good labels $M\to\infty$. They can be chosen such that either $M$ is the right end point of an element $(s,M]$ of the mass structures with $s\to\infty$ as $M\to\infty$, or the measures have no atoms beyond a fixed label. The analogous statement holds for $M\to-\infty$ and mass axes $\R$ or $(-\infty,\alpha)$.
@@ -549,7 +545,7 @@ Let $\nu$ be a $k$-reflectionless measure with the mass axis $(\alpha,\infty)$, 
 \[
 G^{n_k,M_k}(s)\to Q(s)/Q(s_*)\qquad\text{for almost every label }s>\alpha .
 \]
-They can be chosen common to finitely many such measures with the same $S$, and each $n_k$ may be replaced by any larger number, after passing to a subsequence.
+For $M_k$ one can take a subsequence of any good labels as in Lemma~\ref{lem:goodlabels}. So $M_k$ and $n_k$ can be chosen common to finitely many such measures with the same $S$, and the $M_k$ can also be good for further measures. Each $n_k$ may be replaced by any larger number, after passing to a subsequence.
 \end{proposition}
 
 \begin{proof}
@@ -706,19 +702,17 @@ A locally finite measure that is invariant under all translations parallel to a 
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:periodic}]
-Let $Q$ be a quantile function of $\nu_S$. Since $S$ is invariant under the translation by $\tau$, $s\mapsto Q(s+\tau)$ is the quantile function of a $k$-reflectionless measure with the mass structure $S$; in fact it is another quantile function of $\nu_S$. We apply the uniqueness in the form that was just proved: two quantile functions of $k$-reflectionless measures with the same family $S$ of label intervals differ by an affine map. So $Q(s+\tau)=p+bQ(s)$ with $b>0$. If $b\ne1$, put $x_0=p/(1-b)$. Then $Q(s+j\tau)-x_0=b^j(Q(s)-x_0)$ tends to $0$ for $j\to\infty$ or for $j\to-\infty$, but $|Q(s)|\to\infty$ as $|s|\to\infty$. So $b=1$. As $Q$ is nondecreasing and unbounded, $P:=p>0$, and $\nu_S$ is invariant under the translation by $P$. The labels of one period have the length $\tau$. If all masses are atoms of the mass $w$, then $S$ is invariant under the translation by $w$, and there is one atom in each period.
+Let $Q$ be a quantile function of $\nu_S$. Since $S$ is invariant under the translation by $\tau$, $s\mapsto Q(s+\tau)$ is the quantile function of a $k$-reflectionless measure with the mass structure $S$; in fact it is another quantile function of $\nu_S$. We apply the uniqueness in the form that was just proved: two quantile functions of $k$-reflectionless measures with the same family $S$ of label intervals differ by an affine map. (If $S=\emptyset$, both are affine functions of the label.) So $Q(s+\tau)=p+bQ(s)$ with $b>0$. If $b\ne1$, put $x_0=p/(1-b)$. Then $Q(s+j\tau)-x_0=b^j(Q(s)-x_0)$ tends to $0$ for $j\to\infty$ or for $j\to-\infty$, but $|Q(s)|\to\infty$ as $|s|\to\infty$. So $b=1$. As $Q$ is nondecreasing and unbounded, $P:=p>0$, and $\nu_S$ is invariant under the translation by $P$. The labels of one period have the length $\tau$. If all masses are atoms of the mass $w$, then $S$ is invariant under the translation by $w$, and there is one atom in each period.
 \end{proof}
-
-% RESERVED for a section "Measures with (d-1)-dimensional symmetry": text R4, Theorems E and E'. In its checks; not included.
 
 \section{Remarks}\label{sec:remarks}
 
 \begin{remark}[The description and explicit positions]
-The measures $\nu_S$ are limits of solutions of finite convex problems (Theorem~\ref{thm:existence}, Proposition~\ref{prop:half}), but we have no formula for the positions, except in special cases: for $S=\emptyset$ the measures are $m_1$ and $t_+^{\beta/2}\,dt$; for equal atoms on the mass axis $\R$ the atoms are equally spaced; if the masses of the atoms alternate between two values, the atoms are equally spaced as well \cite[Proposition~B]{RP}.
+The measures $\nu_S$ are limits of solutions of finite convex problems (Theorem~\ref{thm:existence}, Proposition~\ref{prop:half}), but we have no formula for the positions, except in special cases: for $S=\emptyset$ the measures are $m_1$ and $t_+^{\beta/2}\,dt$; for equal atoms on the mass axis $\R$ the atoms are equally spaced; if the masses of the atoms alternate between two values, the atoms are equally spaced as well, by \cite[Proposition~B]{RP} and the uniqueness in Theorem~\ref{thm:main}.
 \end{remark}
 
 \begin{remark}[Earlier cases]
-For locally finite sequences of atoms existence can also be proved by comparing neighbouring gaps. For measures whose support begins with two isolated atoms uniqueness follows from the equation at the first gap: among all solutions one has the largest gaps relative to the first one. In the general case the first gap is not available. The comparison with a trap in Lemma~\ref{lem:compare} takes its place.
+For locally finite sequences of atoms existence can also be proved by comparing neighbouring gaps. For measures whose support begins with two isolated atoms uniqueness follows from the equation at the first gap: among all solutions one has the largest gaps relative to the first one. In the general case the first gap is not available. The comparison with a trap in Lemma~\ref{lem:compare} takes its place. We do not use the first two facts, and we omit their proofs.
 \end{remark}
 
 \begin{remark}[Measures that are not products]
@@ -734,7 +728,7 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem{GK} A.~Georgakopoulos and M.~N.~Kolountzakis, \emph{On particles in equilibrium on the real line}, Proc. Amer. Math. Soc. \textbf{145} (2017), no.~8, 3501--3511; arXiv:1604.01649.
 \bibitem{JNRT} B.~Jaye, F.~Nazarov, M.~C.~Reguera and X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem. Amer. Math. Soc. \textbf{266} (2020), no.~1293; arXiv:1602.02821.
 \bibitem{Mc} R.~J.~McCann, \emph{A convexity principle for interacting gases}, Adv. Math. \textbf{128} (1997), no.~1, 153--179.
-\bibitem{PR} A.~Poltoratski and C.~Remling, \emph{Reflectionless Herglotz functions and Jacobi matrices}, Comm. Math. Phys. \textbf{288} (2009), no.~3, 1007--1021; arXiv:0805.4439.
+\bibitem{PR} A.~Poltoratski and C.~Remling, \emph{Approximation results for reflectionless Jacobi matrices}, Int. Math. Res. Not. IMRN 2011, no.~16, 3575--3617; arXiv:1005.2149.
 \bibitem{RP} Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres}, manuscript, version 18 (2026).
 \bibitem{RAD} Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms in all dimensions: a virial inequality for positive measures, Wolff energy and growth}, manuscript (2026).
 \bibitem{UL} Curated by Paata Ivanisvili, \emph{Reflectionless measures on undulated layers and crossing hyperplanes}, manuscript (2026).

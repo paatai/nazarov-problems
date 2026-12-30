@@ -1,0 +1,33 @@
+Curated by Paata Ivanisvili
+
+== t1.py
+Lemma 3.4: min of log-ratio steps (should be >=0): 0.03719318519094905  residual 2.2609802918793775e-11
+Lemma 3.5: max of log-ratio steps (should be <=0): -0.011101218193850224  min log ratio (>=0): 0.0007493604916159973 cases 40 residual 1.842329711010393e-08
+Lemma 4.2(a): max a y^(1+b)/n /C1 = 0.00654524349080853  (c): max N/(a y^(1+b)) = 2.11225540950882  balance: max N/n = 2.5332893820011377
+
+== t2.py
+half-line, trap, n=  50: positions 2..6 = [ 2.1851  4.2059  7.3645 10.0837 11.4312]
+half-line, trap, n= 200: positions 2..6 = [ 2.1827  4.1931  7.3189  9.9914 11.3098]
+half-line, trap, n= 800: positions 2..6 = [ 2.1822  4.1903  7.309   9.9718 11.2842]
+half-line, trap, n=1600: positions 2..6 = [ 2.1821  4.1898  7.3071  9.968  11.2793]
+masses [1, 5.0] n 122 gaps in the middle / mean: [0.9999 0.9999 1.     1.0002]
+masses [1, 5.0] n 482 gaps in the middle / mean: [1. 1. 1. 1.]
+masses [1, 2.0, 6.0] n 123 gaps in the middle / mean: [0.5496 1.3148 1.135  0.5497 1.3152 1.1358]
+masses [1, 2.0, 6.0] n 483 gaps in the middle / mean: [0.5497 1.3151 1.1352 0.5497 1.3151 1.1352]
+(3.1): largest difference to finite differences 3.1857378957056426e-09
+
+== t3.py
+(A) normalized gaps -3..3 for different windows
+   window [ -100,  100]: [1.5493 1.3158 0.5889 1.     3.5454 3.2835 0.9045]
+   window [ -100,  300]: [1.5512 1.3166 0.5891 1.     3.5422 3.2755 0.9016]
+   window [ -300,  100]: [1.5474 1.3149 0.5887 1.     3.5485 3.2914 0.9074]
+   window [ -400,  400]: [1.5493 1.3158 0.5889 1.     3.5453 3.2832 0.9044]
+   window [ -400, 1200]: [1.5498 1.316  0.5889 1.     3.5446 3.2813 0.9037]
+   window [-1200,  400]: [1.5489 1.3156 0.5889 1.     3.5461 3.2852 0.9051]
+   window [-1200, 1200]: [1.5493 1.3158 0.5889 1.     3.5453 3.2832 0.9044]
+(B),(C) half-line from label -j: ratio of the gaps of the two-sided measure to those of the half-line measure
+   j=   5: smallest step of log(ratio) +1.66e-04 ; ratio at labels -j, -3, 0, 3, 199:  [0.7842 0.9623 1.     1.0741 1.7899]
+   j=  20: smallest step of log(ratio) +1.52e-04 ; ratio at labels -j, -3, 0, 3, 199:  [0.5025 0.9914 1.     1.0209 1.439 ]
+   j=  80: smallest step of log(ratio) +1.13e-04 ; ratio at labels -j, -3, 0, 3, 199:  [0.514  0.9979 1.     1.0053 1.1967]
+   j= 320: smallest step of log(ratio) +4.83e-05 ; ratio at labels -j, -3, 0, 3, 199:  [0.3317 0.9996 1.     1.0011 1.0565]
+   j= 600: smallest step of log(ratio) +2.06e-05 ; ratio at labels -j, -3, 0, 3, 199:  [0.4207 0.9999 1.     1.0004 1.0215]
