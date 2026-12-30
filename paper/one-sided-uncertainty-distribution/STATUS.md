@@ -4,12 +4,12 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 1.0, 30 December 2026, 00:03 PT).
 
-"A one-sided uncertainty principle for decay in distribution". 12 pages (draft: 12), 19 references (draft: 18), `amsart`. Target: `targets/one-sided-distribution-4/` (record of the checks of the proofs: `AUDIT.md` there). Merged by paper auditor 1.
+"A one-sided uncertainty principle for decay in distribution". 12 pages (draft: 12), 20 references (19 before the dated note; draft: 18), `amsart`. Target: `targets/one-sided-distribution-4/` (record of the checks of the proofs: `AUDIT.md` there). Merged by paper auditor 1.
 
 | | |
 |---|---|
-| `main.tex` | md5 0b00d8ca85c58d2d621a73ab05340cc0 (audited draft, version 0.9: cf5b91ef9244fdb29a5f2a1a73fc8198) |
-| `main.pdf` | md5 18612410ecbfd05ae36b5d5680031518 (changes with every build) |
+| `main.tex` | md5 48f2c00a2c2e3169fcf87c6e1b053f98 (with the dated note of 30 December 2026, 01:20 PT; before it: 0b00d8ca85c58d2d621a73ab05340cc0) (audited draft, version 0.9: cf5b91ef9244fdb29a5f2a1a73fc8198) |
+| `main.pdf` | md5 683354a428c35ccfc024a484db7bc120 (changes with every build) |
 | Audit 1 | `AUDIT_paper_1.md`, md5 09c684c70d054327671400b02c3a04ac: ACCEPT WITH FIXES (0 fatal, 0 major, 2 minor, 6 cosmetic, 3 optional); programs with output in `code_audit1/` (they only look for errors) |
 | Audit 2 | `AUDIT_paper_2.md`, md5 e11bded771e42191e4acc7105bfb64d1: ACCEPT WITH FIXES (0 fatal, 0 major, 0 minor, 3 cosmetic, 6 optional); its programs were not stored |
 
@@ -49,3 +49,13 @@ After the fixes every changed place was read again in the compiled PDF (pages 1,
 | Remark 7.2 (wave packets) | not on the sheet | new in the paper, with proof; the example is in the hostile audit, Section 7; checked by both paper audits |
 
 **Checks of the source.** Hostile audit: VALID, no required fix. Blind reconstruction, level 1: all three claims PROVED. See `AUDIT.md` of the target. The integrator read both proofs line by line and recomputed all numerical constants. The six points for the paper auditors (corona theorem with values in L²([1,2]); Steps 3 to 5 of Proposition 3.1; Lemmas 2.2 and 2.3; Section 5 for sets E with infinitely many pieces; Section 6; Remark 7.2) were checked by both, with the result "correct".
+
+## Dated note, 30 December 2026, 01:20 PT
+
+Added in Section 1.3 after "We expect that log M in (…) can be replaced by M, but we cannot prove it.", together with the entry [OSU2] of the bibliography:
+
+```latex
+(\emph{Note added on 30 December 2026.} With $\log^2M$ in place of $\log M$, and with $\sqrt{ab}$ in place of $ab$ in \eqref{eq:U}, the theorems are proved in \cite{OSU2}.)
+```
+
+The companion paper is `paper/one-sided-uncertainty-square-root` (draft, paper audits pending). **The new sentences were not read by the paper auditors.** No theorem, proof or number of a statement changed.

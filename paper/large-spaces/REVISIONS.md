@@ -164,3 +164,13 @@ Curated by Paata Ivanisvili, \emph{Large spaces and the coefficient problem for 
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` 5341fdf615ea214489b2efb49e10a5d2, `main.pdf` c5cfd98a481fad661d50a210f4224116. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Dated note, 30 December 2026, 01:20 PT
+
+Added after the last paragraph of Section 7, together with the entries [DC] and [MM] of the bibliography:
+
+```latex
+\emph{Note added on 30 December 2026.} The equivalence in Theorem~\ref{thm:reduction}(a) holds without Question~\ref{q:finite}: by \cite[Theorem~2]{RED}, Question~\ref{q:duality} has a positive answer if and only if Question~\ref{q:fd} has one, and a positive answer to Question~\ref{q:fd} also gives a positive answer to Question~\ref{q:finite}. In general $L(K)\le C\,d(K)^{-6}\ln(em)$ with an absolute constant $C$ for all $m$ and all compact convex symmetric sets $K\subset B_2^m$ with $d(K)>0$ \cite[Corollary~4]{MART}; the same paper answers Question~\ref{q:duality} positively for further classes of spaces. The three questions are still open.
+```
+
+**The new sentences were not read by the paper auditors.** No theorem, proof or number of a statement changed.

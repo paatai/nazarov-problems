@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `weak-type-supersolution` (N027; 21–22 December 2026, PT)
 
+**Dated note, 30 December 2026, 01:17 PT:** for the exact function B_Q and the constant C(Q), which are called open here, see `targets/a1-weak-type-exact/AUDIT.md`: the exact solution for all dimensions together, and for dyadic intervals a characterization with bounds that converge. The results recorded here stay true.
+
 **Question (N027, P099-Q3 and P109-Q2).** (a) Nazarov–Reznikov–Vasyunin–Volberg, arXiv:1506.04710, end of §4: find a function B(F,f,λ,w,m) with the one-step inequality of the dyadic A_1 weak-type problem that dominates the one-step quantity N_0 and has the sharp size Q log Q · F/λ. (b) The same authors, arXiv:1612.03958, §3.2: find the exact Bellman function 𝐁_Q and C(Q).
 **Outcome.** (a), and with it the weak form of the problem on the sheet, is answered by an explicit function. For (b) the leading term of the constant is found, C(Q) = (4/(8−e)+o(1)) Q log Q (Part 2 below); the exact 𝐁_Q and the exact C(Q) are open. Recorded as **partial**.
 

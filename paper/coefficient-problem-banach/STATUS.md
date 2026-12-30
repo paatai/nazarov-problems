@@ -8,14 +8,16 @@ Version 2.1, 29 December 2026, 18:08 PT. Problems N141 and N142; both stay open,
 
 | | |
 |---|---|
-| Pages | 18, 19 references; abstract 1918 characters |
-| `main.tex` | md5 `28540406e268d4ff6724973d741b92bb` (audited draft of version 2.1: `7f41cdc2e9fc33ce1a128a9c475eb02e`) |
-| `main.pdf` | md5 `2c978fd464546196fa73e93ade7869c9` (changes with every build) |
+| Pages | 18, 21 references (19 before the dated note); abstract 1918 characters |
+| `main.tex` | md5 `3e6e5e26a1d84cc8346894cb712eda07`, with the dated note of 30 December 2026, 01:20 PT (before this note: `28540406e268d4ff6724973d741b92bb`; audited draft of version 2.1: `7f41cdc2e9fc33ce1a128a9c475eb02e`) |
+| `main.pdf` | md5 `1cc010928fa7bc20e935f61bce15f822` (changes with every build) |
 | Audit 1 of version 2.1 | `AUDIT_paper_1_v2_1.md`, md5 `b716052ba67fa08683e94fa7db6cf032`: ACCEPT WITH FIXES (0 fatal, 0 major, 0 minor, 5 cosmetic) |
 | Audit 2 of version 2.1 | `AUDIT_paper_2_v2_1.md`, md5 `98a10e05a7dcec1135ed56bd6b676477`: ACCEPT WITH FIXES (0 fatal, 0 major, 1 minor, 4 cosmetic) |
 | Changes | `REVISIONS.md`, "Version 2.1, final version"; `code_audit1_v2_1/merged_fixes.diff` |
 
 The audits of version 2.1 concern Section 8, the abstract and the new sentences of the introduction. The other parts passed two paper audits in version 2 (`AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2.md`). There are no programs for version 2.1: the proof of Proposition 8.1 was checked by hand by both auditors.
+
+**Dated note (30 December 2026, 01:20 PT).** At the end of Section 1.6 there is a note on the companion papers `coefficient-problem-reduction` and `coefficient-problem-martingales`. The four theorems that it quotes passed a hostile audit and a blind reconstruction; the first paper is final (version 1.1), the second one is a draft. **The new sentences were not read by the paper auditors.** No theorem, proof or number of a statement changed. Exact text: `REVISIONS.md`.
 
 Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, warnings, undefined references, overfull or underfull boxes.
 

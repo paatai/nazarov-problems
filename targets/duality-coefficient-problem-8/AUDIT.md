@@ -76,4 +76,4 @@ On the sheet N141 item (xix) states (E1), and (E2) with this description of the 
 
 ## Status of N141 and N142
 
-Both stay **partial**. Theorem A reduces N141 to the finite-dimensional question FD-Q3, which is open; it does not answer N141 or N142. On the sheets: N141, Reduction Theorem, items (xvii)(b) and (xix); N142, Reduction, items (xiii) and (xiv). Paper: `paper/coefficient-problem-reduction` (draft). All checks were made by automated readers.
+Both stay **partial**. Theorem A reduces N141 to the finite-dimensional question FD-Q3, which is open; it does not answer N141 or N142. On the sheets: N141, Reduction Theorem, items (xvii)(b) and (xix); N142, Reduction, items (xiii) and (xiv). Paper: `paper/coefficient-problem-reduction` (final, version 1.1). All checks were made by automated readers.

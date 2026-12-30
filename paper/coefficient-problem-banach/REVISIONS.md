@@ -108,3 +108,13 @@ Changed passages were read line by line. The Khinchin inequality in Section 3.5 
 
 ## Version 1, draft 1 (22 December 2026, 04:50 PT)
 `main.tex` md5 `d2abd1ff94f6b992b9758dc53a651364`, `main.pdf` md5 `fc9ea172730bfb18fbcbda39d1251852`. Its sources and its deviations from the reports of the target are listed in STATUS.md.
+
+## Dated note, 30 December 2026, 01:20 PT
+
+Added after item (2) of the subsection "What remains open", together with two entries at the end of the bibliography (so no number of a reference changed):
+
+```latex
+\emph{Note added on 30 December 2026.} Two companion papers continue this work. There is an absolute constant $C$ with $L(V)\le C\,d(V)^{-6}\ln(em)$ for all $m$ and all compact absolutely convex sets $V\subset B^m$ with $d(V)>0$ \cite[Corollary~4]{MART}, so that the exponent in Corollary~\ref{cor:fd} can be replaced by $1$. Nothing is lost if, for example, the closed linear span of the $x_j$ in $X^*$ is a UMD space \cite[Theorem~1]{MART}. The conjecture is true if and only if for every $c>0$ the numbers $L(V)$ with $d(V)\ge c$ are bounded, and this would also give a positive answer to the second question \cite[Theorem~2]{RED}. For real scalars and small $\eps$ the condition $d(V)\ge1-\eps$ implies $L(V)\le C(\ln(em))^{C\eps}$ \cite[Theorem~8]{RED}; compare \eqref{eq:closefd}. The two questions of Nazarov are still open.
+```
+
+**The new sentences were not read by the paper auditors.** No theorem, proof or number of a statement changed.

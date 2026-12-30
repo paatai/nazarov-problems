@@ -1,5 +1,10 @@
 Curated by Paata Ivanisvili
 
+## Dated note (30 December 2026, 01:20 PT); the paper stays FINAL
+
+New: a dated note at the end of Section 7 and two entries of the bibliography. The question on finite subsystems can be omitted in the equivalence of Theorem 1.5(a) (`paper/coefficient-problem-reduction`, Theorem 2), and L(K) ≤ C d(K)⁻⁶ ln(em) (`paper/coefficient-problem-martingales`, Corollary 4). Both statements passed a hostile audit and a blind reconstruction; the first paper is final (version 1.1), the second one is a draft. **The new sentences were not read by the paper auditors.** No theorem, proof or number of a statement changed. Exact text: `REVISIONS.md`.
+13 pages. `main.tex` md5 `0a53a1ed89705ba7784e039bd3d14de2`, `main.pdf` md5 `b39cee7e6a3d233676e7875d175da26f`; no errors, no undefined references, no overfull boxes. Before this note: `5341fdf615ea214489b2efb49e10a5d2`, `c5cfd98a481fad661d50a210f4224116`; the record of that version follows.
+
 ## Version 1.1 (04:18 PT, 22 December 2026): U(𝕋) is large; further positive cases; the paper stays FINAL
 
 The last sentence of Section 1.1 said only that the question on U(𝕋) was left open by Nazarov; it now gives the answer. New: a dated note at the end of Section 7 with further positive cases of Questions 1.2 and 1.3; in general the three questions are still open, and the note says so. New: the version line and one entry of the bibliography ([CP]).

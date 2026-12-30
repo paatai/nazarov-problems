@@ -4,13 +4,15 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**Dated notes of 30 December 2026, 01:48 PT; the paper stays FINAL.** Section 10, questions (1) and (3), refers to `paper/constant-maximal-sections-rotations` (Theorems 1.3 and 1.6; both passed a hostile audit and a blind reconstruction; the paper is a draft, paper audits pending), with one new reference. **The new sentences were not read by the paper auditors.** No theorem, proof or number of a statement changed. 19 pages as before (the last page is three lines longer); no errors, no undefined references, no overfull boxes. Exact text at the end of this file.
+
 - **Title:** Real-analytic perturbations of the ball with constant maximal sections and constant projections. **Version:** 1.0, 29 December 2026, 21:06 PT (draft 1: 20:20 PT). **Pages:** 19, 20 references, `amsart`.
 - **Problem:** N110 (Bonnesen's question). **The question stays open**, also near the ball; the abstract, Sections 1.1, 1.2 (1) and 10 say so.
 - **Target:** `targets/constant-maximal-sections-2/`.
 
 | File | md5 |
 |---|---|
-| `main.tex` | 03f35389d248b47e4238adbf4d29f62f (draft 1: 35d3a49bfc82dd3e3813aefd41149b2a) |
+| `main.tex` | 0c5267b02878dd96d2bafd4c3c956143 (version 1.0 without the dated notes: 03f35389d248b47e4238adbf4d29f62f; draft 1: 35d3a49bfc82dd3e3813aefd41149b2a) |
 | `main.pdf` | changes with every build |
 | `AUDIT_paper_1.md` (0 fatal, 0 major, 5 minor, 2 cosmetic) | 53ecb304c0304a1b4c562999e1fec18b |
 | `AUDIT_paper_2.md` (0 fatal, 0 major, 4 minor, 2 cosmetic) | ee936cb0d79758b3919f315ad83fe7b3 |
@@ -60,3 +62,45 @@ The integrator was the hostile auditor of the target. The merger was paper audit
 **References not opened by the two paper auditors:** [Sch14], [Gro96], [Gar06], [Hay74], [Mac38], [MM96], [Bon26]. The integrator had checked [Hay74] and [Mac38] in the source or in the registry.
 
 **Build:** four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no warnings, no undefined references, no overfull or underfull boxes. All 104 labels have the same numbers as in draft 1.
+
+## Dated notes, 30 December 2026, 01:48 PT
+
+Old:
+```latex
+the solutions on a given $Q_\rho$ form a compact set, up to their size.
+```
+New:
+```latex
+the solutions on a given $Q_\rho$ form a compact set, up to their size. (Note added on 30 December 2026: for every $\rho>0$ the answer is yes if $\varphi$ is holomorphic on $Q_\rho$ and has a rotational symmetry of sufficiently high order \cite[Theorem~1.3]{ROT}.)
+```
+
+Old:
+```latex
+\emph{Bodies far from the ball.} The methods of this paper do not apply to them.
+```
+New:
+```latex
+\emph{Bodies far from the ball.} The methods of this paper do not apply to them. (For bodies with a rotational symmetry of high order see \cite[Theorem~1.6]{ROT}.)
+```
+
+Old:
+```latex
+\bibitem[Hay74]{Hay74}
+```
+New:
+```latex
+\enlargethispage{3\baselineskip}
+\bibitem[Hay74]{Hay74}
+```
+
+Old:
+```latex
+\bibitem[RYZ12]{RYZ12}
+```
+New:
+```latex
+\bibitem[ROT]{ROT}
+Curated by Paata Ivanisvili, \emph{Constant maximal sections and constant projections: rotations of high order and almost counterexamples}, companion paper, 2026.
+
+\bibitem[RYZ12]{RYZ12}
+```
