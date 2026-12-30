@@ -203,3 +203,5 @@ localization remark are to be updated in a separate pass.
   - Paper audit 4 confirmed the written version (revisions 3.2 and 3.3).
 - **Scope:** the configurations are never 1-Leja, so τ = 1 stays open. So does the version with constants depending on K
   (Problem 10.1 of the paper).
+
+**Added on 30 December 2026, 10:09 PT.** The general question for uniformly perfect K has the answer no (`targets/leja-general-2/constructor_A2_up.md`, Theorem 12). Record: `targets/leja-general-2/AUDIT_U.md`. For connected K it is open. For the set of Theorem 12 the answer to Problem 10.1 of `paper/leja-complex` is no, too, for every τ ∈ (0,1], because a positive answer would give polynomial growth.

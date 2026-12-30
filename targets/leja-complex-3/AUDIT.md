@@ -98,3 +98,5 @@ Polynomial growth of Λ_n for general uniformly perfect K ⊂ ℂ; Λ_n ≤ exp(
 
 ## Record
 Sheet N162 (letters of the version of 01:42 PT; since 05:30 PT the result of this part is item (e)): new result (d) with proof, a paragraph on Leja polynomials off K, "Still open" completed, head line; the proof of the norm bound in (c) is replaced by the shorter one of the blind reader (averages over windows that end at n; checked by the recorder); the constant in (c) no longer depends on diam K. Progress partial and literature status PARTIALLY SOLVED are unchanged. Openness file `catalog/openness/E2_approx_fourier.md` (P129-Q1), index entry N162. No statement in an earlier paper of the project becomes outdated by this target.
+
+**Added on 30 December 2026, 10:09 PT.** The general question for uniformly perfect K has the answer no (`targets/leja-general-2/constructor_A2_up.md`, Theorem 12). Record: `targets/leja-general-2/AUDIT_U.md`. For connected K it is open.

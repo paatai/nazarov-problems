@@ -93,3 +93,26 @@ and for convex arcs of turning at most $\pi/4$ it is yes, without the additional
 ```
 
 No theorem, proof or number of a statement changed; the new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 1f5c96119bb1bb291c72b1f984697071 (before: 6048907a6c6624f7c2afb3ef5cba4fc6), `main.pdf` 15 pages.
+
+## Dated notes (10:09 PT, 30 December 2026): the general question is answered; the paper stays FINAL
+
+1. `main.tex`, line 43 of the old text (abstract, last sentence)
+   - Old:
+```
+Polynomial growth of $\Lambda_n$ for general uniformly perfect sets in the plane remains open.
+```
+   - New:
+```
+Polynomial growth of $\Lambda_n$ for all uniformly perfect sets in the plane was open when this paper was written; it is false for some of them, see the note in Section~1.5.
+```
+2. `main.tex`, line 159 of the old text (Section 1.5, question (a))
+   - Old:
+```
+Cusps and general uniformly perfect sets stay open.)
+```
+   - New:
+```
+Cusps stay open.) (Note added on 30 December 2026: in general the answer is no. There is a uniformly perfect compact set $K\subset\C$ such that for every Leja sequence of $K$ and every $A>0$ we have $\Lambda_n\ge n^A$ for infinitely many $n$; see the Main Theorem on the sheet of problem N162 in the repository of this project.)
+```
+
+No theorem, proof or number of a statement changed; the new sentences were not read by the paper auditors. `main.tex` md5 c65296729588bff91c93aedaab71d3d0 (before: 1f5c96119bb1bb291c72b1f984697071), `main.pdf` 15 pages.

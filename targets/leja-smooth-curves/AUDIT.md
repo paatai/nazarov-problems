@@ -34,3 +34,5 @@ F1 (proof of Lemma 3), F2 (literature), F3 (the disc is settled for all τ), F4 
 
 ## What stays open
 Polynomial growth of Λ_n for general uniformly perfect K ⊂ ℂ, already for outer boundaries with corners or cusps; τ-Leja sequences with points inside the outer boundary, except for discs.
+
+**Added on 30 December 2026, 10:09 PT.** The general question for uniformly perfect K has the answer no (`targets/leja-general-2/constructor_A2_up.md`, Theorem 12). Record: `targets/leja-general-2/AUDIT_U.md`. For connected K it is open.

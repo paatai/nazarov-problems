@@ -4,13 +4,15 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-*Lebesgue constants of Leja points in the plane: sets with corners and uniformly perfect sets*. Version 1.0, 29 December 2026, 20:13 PT. Problem N162 (after V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), arXiv:2111.04607, Section 2); the problem stays PARTIAL. Target: `targets/leja-general-2`. Sheet N162, results (a) and (b).
+**30 December 2026, 10:09 PT: the general question is answered; the paper stays FINAL.** Note added that polynomial growth is false for some uniformly perfect sets in the plane (N162, Main Theorem of the sheet; paper leja-superpolynomial-uniformly-perfect). No theorem or proof changed. Places: Section 1.3 (lower bounds) and Section 1.5, question (a): the answer is no in general, yes for all finite unions of line segments, open for connected sets. The new sentences were not read by the paper auditors. `main.tex` md5 b179713ddf4cba469234d71fd861f57e (before: 1f279f2b1aa3ce13a0a3aac8ff35bf45), `main.pdf` 23 pages.
+
+*Lebesgue constants of Leja points in the plane: sets with corners and uniformly perfect sets*. Version 1.0, 29 December 2026, 20:13 PT. Problem N162 (after V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), arXiv:2111.04607, Section 2); the problem stayed PARTIAL with this paper (solved since 30 December 2026, see the note above). Target: `targets/leja-general-2`. Sheet N162, results (a) and (b).
 
 | | |
 |---|---|
 | Pages | 23 (audited draft: 23), 16 references (draft: 14), `amsart` |
-| `main.tex` | md5 `1f279f2b1aa3ce13a0a3aac8ff35bf45` (audited draft: `34faaf8dda9f57f854094d9a16e6ccd1`) |
-| `main.pdf` | md5 `6a73e2fd0133b62becaf5e3c477aff9e` (contains a time stamp, changes with every build) |
+| `main.tex` | md5 `b179713ddf4cba469234d71fd861f57e` (before the notes of 30 December 2026: `1f279f2b1aa3ce13a0a3aac8ff35bf45`; audited draft: `34faaf8dda9f57f854094d9a16e6ccd1`) |
+| `main.pdf` | md5 `a8cddd2a85c75b83344b5a0ac25de5c2` (contains a time stamp, changes with every build) |
 | Audit 1 | `AUDIT_paper_1.md`, md5 `92a65b11af3d07a4242c97f5463300e1`: ACCEPT WITH FIXES (0 fatal, 0 major, 2 minor, 5 cosmetic, 6 optional); its programs were not handed over |
 | Audit 2 | `AUDIT_paper_2.md`, md5 `e1d0b0e5544ad273e6fb87b388e90978`: ACCEPT WITH FIXES (0 fatal, 0 major, 4 minor, 4 cosmetic, 4 optional); programs in `code_audit2/` |
 | Changes | `code_audit2/merged_fixes.diff` (audited draft against the final text) |
@@ -99,4 +101,4 @@ The draft listed ten points that an auditor should attack. Report 1 answers them
 ### References
 Opened by the writer or an auditor: Andrievskii–Nazarov, Pouchol (v2), Andrievskii 2017, Białas-Cież–Kosek–Stawiska, Ounaïes, Pritsker 2011 (all from arXiv) and the three papers of this project. Seen only as an abstract or through quotations: Totik 2023 (the writer also saw Theorem 1 and excerpts), Taylor–Totik 2010, Götz 2001, Carleson–Totik 2004 (quoted as in Andrievskii–Nazarov; Section 2.2 contains a proof). Not opened: Garnett–Marshall 2005 (the content of Theorem III.9.2 and Corollary III.9.3 was confirmed from lecture notes; audit 1 derived (2.1) from Beurling's projection theorem), Pommerenke 1979, Białas-Cież–Calvi 2012.
 
-**Note, 30 December 2026.** Of the open question (a), polygons with a re-entrant corner and the letter T are settled, with polynomial growth, in `paper/leja-graphs-cantor` (N162; hostile audit and blind reconstruction, the main claim at level 2); cusps stay open. (`main.tex` is not changed.)
+**Note, 30 December 2026.** Of the open question (a), polygons with a re-entrant corner and the letter T are settled, with polynomial growth, in `paper/leja-graphs-cantor` (N162; hostile audit and blind reconstruction, the main claim at level 2); cusps stay open. (`main.tex` was not changed then; since 10:09 PT the note in Section 1.5 says this, too.)

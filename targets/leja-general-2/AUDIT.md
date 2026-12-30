@@ -86,3 +86,5 @@ Polynomial growth of Λ_n for general uniformly perfect K ⊂ ℂ. Simplest open
 ## Record
 
 Integration of 29 December 2026 (files in `INTEGRATION.md`): new paper `paper/leja-planar-sets` (final, passed two independent paper audits (29 December 2026, 20:13 PT)); sheet N162 rewritten: new results (a) and (b); the older results (b) smooth boundaries, (d) doubling measures and the bound for Λ_n in (e) are contained in them and are now in one short paragraph; (a), (c), (e)+(f), (g), (h) of the version of 22 December are now (c), (d), (e), (f), (g). Texts written before use the old letters. Literature status PARTIALLY SOLVED and progress partial are unchanged by this record.
+
+**Added on 30 December 2026, 10:09 PT.** The general question for uniformly perfect K has the answer no (`targets/leja-general-2/constructor_A2_up.md`, Theorem 12). Record: `targets/leja-general-2/AUDIT_U.md`. For connected K it is open.

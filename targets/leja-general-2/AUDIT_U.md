@@ -30,3 +30,7 @@ Three readers who had taken no part in the work voted on the status (30 December
 2. The largest growth for uniformly perfect plane sets: between "faster than every power for infinitely many n" and exp(C log^4 n). Theorem 12 gives no rate and says nothing about all n.
 3. A geometric condition on K that is equivalent to polynomial growth.
 4. Whether some tau-quasi Leja sequence, tau < 1, of the set of Theorem 12 has polynomial growth.
+
+## Recorded
+
+30 December 2026, 10:09 PT. Published in commit 5e620efb3 (10:05 PT). Entered: `problems.yaml` (N162; its target stays `leja-general-2`), `catalog/openness/E2_approx_fourier.md` (P129-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, notes in five papers (`leja-planar-sets`, `leja-graphs-cantor`, `leja-complex`, `leja-doubling`, `leja-plane`) and one sentence in seven older audit records. N162: **partial → solved** (the answer is no), literature status PARTIALLY SOLVED. Counts: 115 solved here (98 solved, 17 disproved), 40 partial, 82 solved in the literature, 0 open.

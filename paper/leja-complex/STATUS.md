@@ -1,5 +1,9 @@
 Curated by Paata Ivanisvili
 
+## Version 3.8 (10:09 PT, 30 December 2026): the general question is answered; the paper stays FINAL
+
+Note added that polynomial growth is false for some uniformly perfect sets in the plane (N162, Main Theorem of the sheet; paper leja-superpolynomial-uniformly-perfect). No theorem or proof changed. Places: abstract; Section 1.4 (one sentence, and the new item (7) of the note on later results); a note after Problem 10.1; the version line. The answers to Question 1 and to Problem 10.1 are no in general; for connected sets Question 1 is open. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 d62912c6d6b7897eb150cec2c8900c9a (before: dc866cd44c5da5cff18dacdd5613f091), `main.pdf` 22 pages.
+
 ## Version 3.7 (06:16 PT, 30 December 2026): one later result; the paper stays FINAL
 
 New item (6) in the note on later results at the end of Section 1.4, and short notes after Problems 10.2 and 10.3: the Key Lemma holds, with other constants, on all analytic Jordan curves and arcs (Problem 10.3: yes) and on two circles that lie outside each other (Problem 10.2: yes in this case); for two nested circles Problem 10.2 is open. Source: Corollary 6 of `paper/leja-graphs-cantor`, version 1.1 (final, two independent paper audits; problem N162). One reference added; new version line.

@@ -4,12 +4,14 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-*Polynomial Lebesgue constants for Leja points on plane graphs, smooth curves and Cantor sets*. Version 1.1, 30 December 2026, 05:19 PT. Problem N162 (partial).
+**30 December 2026, 10:09 PT: the general question is answered; the paper stays FINAL.** Note added that polynomial growth is false for some uniformly perfect sets in the plane (N162, Main Theorem of the sheet; paper leja-superpolynomial-uniformly-perfect). No theorem or proof changed. Place: Section 1.5, question (a): the answer is no in general, open for connected sets. The new sentences were not read by the paper auditors. `main.tex` md5 22414ac83715450c14cbd07f5181d523 (before: d9ed473a863932a673a72ac4ee3dc5c7), `main.pdf` 30 pages.
+
+*Polynomial Lebesgue constants for Leja points on plane graphs, smooth curves and Cantor sets*. Version 1.1, 30 December 2026, 05:19 PT. Problem N162 (it stayed partial with this paper; solved since 30 December 2026, see the note above).
 
 | | |
 |---|---|
 | Pages | 30, 19 references, `amsart` |
-| `main.tex` | md5 d9ed473a863932a673a72ac4ee3dc5c7 (audited version 1.0: 12496bf448767ff1901c1f524d093f58) |
+| `main.tex` | md5 22414ac83715450c14cbd07f5181d523 (before the note of 30 December 2026, 10:09 PT: d9ed473a863932a673a72ac4ee3dc5c7; audited version 1.0: 12496bf448767ff1901c1f524d093f58) |
 | Build | `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, no overfull boxes |
 | Audit 1 | `AUDIT_paper_1.md`, md5 3ec6539fd97386a8a8a22b344d838a7c: ACCEPT WITH FIXES (0 fatal, 0 major; paper 2 minor, 2 cosmetic; sheet 2 minor); programs and outputs in `code_audit1/` |
 | Audit 2 | `AUDIT_paper_2.md`, md5 2d0f00c5b056d9f328e01211f4517f1a: ACCEPT WITH FIXES (0 fatal, 0 major; paper 1 minor, 1 cosmetic; sheet 1 minor, 2 cosmetic); programs in `code_audit2/` |

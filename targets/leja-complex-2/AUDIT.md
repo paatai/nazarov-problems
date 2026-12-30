@@ -48,3 +48,5 @@ Polynomial growth of Λ_n for general uniformly perfect K ⊂ ℂ. A bound for t
 
 ## Record
 Sheet N162: progress partial (before and after); literature status PARTIALLY SOLVED (unchanged); Section "Previous results" completed (Pritsker, Białas-Cież–Calvi, Taylor–Totik, Steinerberger, Chkifa 2013, publication data). Openness file `catalog/openness/E2_approx_fourier.md` (P129-Q1), index entry N162. The results on the sheet are lettered and refer to each other by labels; a comment in the source says what has to be changed when a further result is added. The theorem for the disc answers Problem 10.4 and the second question of Problem 10.5 of `paper/leja-complex`; the sentences there that are outdated are listed in Section 10 of the audit; the paper was not changed.
+
+**Added on 30 December 2026, 10:09 PT.** The general question for uniformly perfect K has the answer no (`targets/leja-general-2/constructor_A2_up.md`, Theorem 12). Record: `targets/leja-general-2/AUDIT_U.md`. For connected K it is open.

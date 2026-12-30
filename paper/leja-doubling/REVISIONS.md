@@ -33,3 +33,26 @@ Polynomial growth of $\Lambda_n$, which is known for uniformly perfect sets on t
 ```
 
 No theorem, proof or number of a statement changed. `main.tex` md5 `ad83b73da2f0121706ca38fa6e14ccf1`, `main.pdf` md5 `e526f5d46ec0d8bebeb3aa1cb8314634`, 11 pages.
+
+## Dated notes (10:09 PT, 30 December 2026): the general question is answered; the paper stays FINAL
+
+1. `main.tex`, line 60 of the old text (Section 1.1)
+   - Old:
+```
+For general uniformly perfect sets $K\subset\C$ polynomial growth of $\Lambda_n$ is an open question.
+```
+   - New:
+```
+For general uniformly perfect sets $K\subset\C$ polynomial growth of $\Lambda_n$ was an open question when this paper was written; it is false for some of them, see the note in Section~1.5.
+```
+2. `main.tex`, line 113 of the old text (Section 1.5)
+   - Old:
+```
+and $\Lambda_n\le\exp(C\log^4n)$ for all $\tau$-Leja sequences of all uniformly perfect $K\subset\C$.)
+```
+   - New:
+```
+and $\Lambda_n\le\exp(C\log^4n)$ for all $\tau$-Leja sequences of all uniformly perfect $K\subset\C$. Added on 30 December 2026: a polynomial bound is false for some uniformly perfect $K\subset\C$; see the Main Theorem on the sheet of problem N162 in the repository of this project.)
+```
+
+No theorem, proof or number of a statement changed; the new sentences were not read by the paper auditors. `main.tex` md5 605fd11b42ba527d4630677e3b9571d1 (before: ad83b73da2f0121706ca38fa6e14ccf1), `main.pdf` 11 pages.

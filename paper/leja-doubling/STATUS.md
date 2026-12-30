@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**30 December 2026, 10:09 PT: the general question is answered; the paper stays FINAL.** Note added that polynomial growth is false for some uniformly perfect sets in the plane (N162, Main Theorem of the sheet; paper leja-superpolynomial-uniformly-perfect). No theorem or proof changed. Places: Section 1.1 (the sentence that called the question open) and the note in Section 1.5. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 605fd11b42ba527d4630677e3b9571d1 (before: ad83b73da2f0121706ca38fa6e14ccf1), `main.pdf` 11 pages.
+
 **29 December 2026, 19:40 PT: both open questions of Section 1.5 are answered in a later paper**, `paper/leja-planar-sets` (final, passed two independent paper audits; problem N162, `targets/leja-general-2/AUDIT.md`): Λ_n grows at most polynomially for the Leja sequences of the boundary of a square, of convex polygons and of polygonal arcs, and Λ_n ≤ exp(C log⁴n) for all τ-Leja sequences of all uniformly perfect sets. Dated notes in Section 1.5, Remark 7.3 and Section 8.2; the last sentence of the abstract is changed; new reference [8] (later numbers moved by one). No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `ad83b73da2f0121706ca38fa6e14ccf1`, `main.pdf` md5 `e526f5d46ec0d8bebeb3aa1cb8314634`, 11 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes. The text before: `main.tex` md5 `72f31e4f93146fb4a0b10e916bbfe55c`, `main.pdf` md5 `ffa9b0846dc19300421b9c148fae3932`.
 
 - Title: *Lebesgue constants of Leja points on polygons and on sets with doubling equilibrium measure*. Problem N162 (after V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), arXiv:2111.04607, Section 2). 11 pages, 13 references. Final on 22 December 2026, 13:53 PT.
@@ -12,8 +14,8 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 | File | md5 |
 |---|---|
-| `main.tex` | ad83b73da2f0121706ca38fa6e14ccf1 (before the notes of 29 December 2026: 72f31e4f93146fb4a0b10e916bbfe55c) |
-| `main.pdf` (11 pages) | e526f5d46ec0d8bebeb3aa1cb8314634 (changes with every build) |
+| `main.tex` | 605fd11b42ba527d4630677e3b9571d1 (before the notes of 30 December 2026: ad83b73da2f0121706ca38fa6e14ccf1; before the notes of 29 December 2026: 72f31e4f93146fb4a0b10e916bbfe55c) |
+| `main.pdf` (11 pages) | 9c2012ab9a447a741b0a6cac1df52bf5 (changes with every build) |
 | `AUDIT_paper_1.md` | 5fb30aba21a4a1f5c66c3de7b1736616 |
 | `AUDIT_paper_2.md` | a71de493101630dbe686a1e5b6097423 |
 | `code_audit1/fixes.diff` | 0a4a462f111ebb4b66f4e5847364bcf1 |

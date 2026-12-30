@@ -311,3 +311,59 @@ Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points
 ```
 
 No theorem, proof or number of a statement changed; the new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 dc866cd44c5da5cff18dacdd5613f091 (before: 486299a65e501cd080bff4c2eb5bb4e2), `main.pdf` 22 pages.
+
+## Version 3.8 (10:09 PT, 30 December 2026): the general question is answered; the paper stays FINAL
+
+1. `main.tex`, line 40 of the old text (version line)
+   - Old:
+```
+\date{Version 3.7, 30 December 2026}
+```
+   - New:
+```
+\date{Version 3.8, 30 December 2026}
+```
+2. `main.tex`, line 45 of the old text (abstract)
+   - Old:
+```
+so polynomial growth on uniformly perfect subsets of the plane remains open; a proof along the lines
+```
+   - New:
+```
+so this does not decide whether there is polynomial growth on all uniformly perfect subsets of the plane (there is not, by a later result; see the note in Section~1.4); a proof for special sets along the lines
+```
+3. `main.tex`, line 154 of the old text (Section 1.4)
+   - Old:
+```
+So Question~\ref{q:main} remains open for general regular compact sets, and a proof through Lemma~\ref{lem:R1} must use
+```
+   - New:
+```
+So these examples do not decide Question~\ref{q:main} for general regular compact sets (for the answer see item~(7) of the note below), and a proof through Lemma~\ref{lem:R1} must use
+```
+4. `main.tex`, line 168 of the old text (Section 1.4, note on later results: new item (7), and the sentence after the note)
+   - Old:
+```
+\end{enumerate}
+Question~\ref{q:main} and Problem~\ref{prob:ckl} remain open for general $K$, and so does Problem~\ref{prob:2c} for two nested circles.
+```
+   - New:
+```
+\item (Added in version~3.8, 30 December 2026.) The answer to Question~\ref{q:main} is no in general, also for uniformly perfect $K$: there is a uniformly perfect compact set $K\subset\C$ such that for every Leja sequence of $K$ and every $A>0$ we have $\Lambda_n\ge n^A$ for infinitely many $n$; see the Main Theorem on the sheet of problem N162 in the repository of this project. For this $K$ the answer to Problem~\ref{prob:ckl} is no for every $\tau\in(0,1]$, because a positive answer would give polynomial growth.
+\end{enumerate}
+Question~\ref{q:main} remains open for connected $K$, and Problem~\ref{prob:2c} for two nested circles.
+```
+5. `main.tex`, line 797 of the old text (Section 10, after Problem 10.1)
+   - Old:
+```
+and all $D\ge\Delta>0$ for which $y=(x_k,\dots,x_{n-1},x)$ satisfies the hypotheses of Definition~\ref{def:ckl}?
+\end{problem}
+```
+   - New:
+```
+and all $D\ge\Delta>0$ for which $y=(x_k,\dots,x_{n-1},x)$ satisfies the hypotheses of Definition~\ref{def:ckl}?
+\end{problem}
+(Note added in version~3.8: not for every $K$; see item~(7) of the note in Section~\ref{sec:intro-results}.)
+```
+
+No theorem, proof or number of a statement changed; the new sentences were not read by the paper auditors. `main.tex` md5 d62912c6d6b7897eb150cec2c8900c9a (before: dc866cd44c5da5cff18dacdd5613f091), `main.pdf` 22 pages.
