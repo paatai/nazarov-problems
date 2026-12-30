@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+m=2  Pi(0)=0.399964  (2.6)=0.399965  (2.11) right side=0.358345  area=0.0628  holds:True  dT err -4.0e-08 dV err 2.4e-07 |T'|<=tan V': True
+m=3  Pi(0)=1.164392  (2.6)=1.164392  (2.11) right side=1.102143  area=0.1586  holds:True  dT err -5.5e-08 dV err 1.6e-08 |T'|<=tan V': True
+m=4  Pi(0)=0.521450  (2.6)=0.521450  (2.11) right side=0.479220  area=0.0902  holds:True  dT err -6.7e-08 dV err 3.3e-07 |T'|<=tan V': True
+m=1  Pi(0)=2.798603  (2.6)=2.798603  (2.11) right side=2.653549  area=0.4091  holds:True  dT err -2.0e-07 dV err 3.9e-08 |T'|<=tan V': True
+m=2  Pi(0)=0.193243  (2.6)=0.193243  (2.11) right side=0.172172  area=0.0575  holds:True  dT err -1.4e-07 dV err 2.9e-07 |T'|<=tan V': True
+m=3  Pi(0)=0.450493  (2.6)=0.450493  (2.11) right side=0.427841  area=0.0846  holds:True  dT err -1.1e-07 dV err 9.6e-08 |T'|<=tan V': True

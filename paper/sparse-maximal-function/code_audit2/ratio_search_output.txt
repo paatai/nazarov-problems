@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+largest ratio int g|f+iHf| / ||D||_1 = 0.819 (must be <= pi/2 = 1.571);  largest ||sup_y f_y g_y||_1 / ||D||_1 = 0.696

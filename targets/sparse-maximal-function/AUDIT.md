@@ -95,7 +95,7 @@ The programs belong to the constructor's text and are evidence only; no proof us
 
 | Source | Opened by | Result |
 |---|---|---|
-| Grafakos–Torres (Indiana), Theorem 1, Corollary 1; Fefferman–Stein, Theorems 3, 9; Lerner–Nazarov, Lemma 6.3 | hostile auditor | as quoted |
+| Grafakos–Torres (Indiana), Theorem 2.1, Corollary 2.3; Fefferman–Stein, Theorems 3, 9; Lerner–Nazarov, Lemma 6.3 | hostile auditor | as quoted |
 | Lerner–Nazarov, Theorem 13.2 | integration | as quoted |
 | Grafakos–Torres (Adv. Math.), Proposition 6 (authors' preprint) | integration | covers (Q1): smooth off the origin, 1 < p_j < ∞, 1/p = Σ1/p_j |
 | Coifman–Meyer 1978, Théorème 1 | integration | 1/p = Σ1/p_j ≤ 1, so L²×L² → L¹ is included; symbols smooth also at the origin, as the paper says |
@@ -107,4 +107,4 @@ The programs belong to the constructor's text and are evidence only; no proof us
 | Coifman–Meyer–Stein, Theorem 1 | nobody | Duong–Yan name it as the source of their Proposition 4.1 |
 | Books of Conway, Doob, Garnett; Zygmund 1929 | nobody | standard facts, history |
 
-Paper: `paper/sparse-maximal-function/` (draft, two paper audits pending). Integrated 30 December 2026, 00:15 PT; completed after the blind reconstruction, 30 December 2026, 03:21 PT.
+Paper: `paper/sparse-maximal-function/` (final, version 1.1, two paper audits: ACCEPT WITH FIXES, all fixes applied). Integrated 30 December 2026, 00:15 PT; completed after the blind reconstruction, 30 December 2026, 03:21 PT.
