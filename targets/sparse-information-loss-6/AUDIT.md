@@ -87,3 +87,5 @@ No fatal issue, nothing "to be fixed". The six remarks:
 ## Recorded
 
 30 December 2026, 11:08 PT. Published in commit 5076e0d02 (10:49 PT). Entered: `problems.yaml` (N028; its target stays `sparse-information-loss-5B`), `catalog/openness/A2_weights.md` (P103-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N028 stays **solved**; no count changed. The texts A4 and A6 were not entered as results then.
+
+Added at 12:20 PT: the text A6 is a theorem of the sheet now (version 4 of the integration, commit b14a8a216, 12:16 PT). Entered: `problems.yaml` (N028), `catalog/openness/A2_weights.md` (P103-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and a note in `paper/multilinear-llogl/STATUS.md`. The text A4 stays marked as claimed.

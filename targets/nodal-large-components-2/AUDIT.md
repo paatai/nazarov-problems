@@ -127,3 +127,5 @@ Constructor: Parts A to C frozen at 03:50, Parts D to G in the morning, errata b
 ## 9. Recorded
 
 30 December 2026, 11:41 PT. Published in commit cf9640b52 (11:31 PT). Entered: `problems.yaml` (N091, its target is this folder now; N096, N088, N225 with their old targets), `catalog/openness/C2_nodal.md` (P067-Q18, P127-Q1, P040-Q2 / P067-Q16), `catalog/openness/ATT_attributed.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. All four problems stay **partial**; no count changed.
+
+Added at 12:20 PT: the paper `nodal-lines-topology-transport` is final since commit 883b90ae8 (12:13 PT; version 1.1, two independent paper audits). N091 stays **partial**.

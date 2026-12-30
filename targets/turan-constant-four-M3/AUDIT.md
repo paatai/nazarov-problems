@@ -49,3 +49,7 @@ Nothing is settled that was open. For s₁ < 4κ_*, where κ_* is the constant o
 ## Sheet and paper
 
 Sheet N129: Section 3.4, "Conditional results", (2) and (3), and the table in Section 3.5. No paper. N125: no change.
+
+## Recorded
+
+30 December 2026, 12:20 PT. This folder was published in commit bfcfabe86 (12:14 PT). Entered: `problems.yaml` (N129), `catalog/openness/E1_uncertainty.md` (P004-Q5), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N129 stays **partial**, literature status STILL OPEN; no count changed.

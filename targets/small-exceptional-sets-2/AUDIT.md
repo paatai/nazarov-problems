@@ -88,3 +88,7 @@ F. L. Nazarov 1993, Theorem 1.5 (Turán's lemma for measurable sets); problem N1
 ## What is not claimed
 
 The powers 21, 14 and 8 are the result of the bookkeeping; nobody tried to improve them, except for addition 4. The right power of x in B_∞(x) is open; it lies between 1/21 and 1/2.
+
+## Recorded
+
+30 December 2026, 12:20 PT. Published in commit 598a0bada (12:14 PT). Entered: `problems.yaml` (N234: `our_status`, `short_title`, one keyword; its target stays `small-exceptional-sets`, and its date stays the time of the solution), `catalog/openness/W001_unsolved_page.md` (W001-Q6), `catalog/openness/E1_uncertainty.md` (P017), `../small-exceptional-sets/AUDIT.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N234 stays **solved**; no count changed.

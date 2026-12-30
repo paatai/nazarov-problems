@@ -81,3 +81,5 @@ Known: the question, the theorem for measurable sets and the theorem on the circ
 For all n at once, without an error term, the rate C(log log(1/x))²/log(1/x) is optimal up to the factor (log log(1/x))², because B(x) ≥ c/log(1/x) is necessary (found by both paper auditors; in essence the second concluding remark of Nazarov's preprint of 1995). Open: whether this factor is necessary; the best order for fixed x and n → ∞, between 2√x and the function above; a linear rate at the centre of the interval; complex exponents. The best constant A in Nazarov's theorem (N129) is not touched. Paper: final (two paper audits, merged on 29 December 2026).
 
 All checks were made by automated readers.
+
+Note of 30 December 2026, 12:14 PT: the rate has been improved in `targets/small-exceptional-sets-2` (see `AUDIT.md` there). For n → ∞ one can take B(x) = Cx^{1/21}(log(e/x))^{2/3}, and for all n at once B(x) = C/log(1/x), which is the right order. So the first two questions under "What stays open" are answered, except for the best power of x. The theorem and the proof recorded in this file do not change.
