@@ -32,8 +32,9 @@
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- disproved: one cannot take $\varphi(x)=\log(1+x)$, so the second half of Havin's question has a negative answer. There are a set $\Lambda$ with pairwise
 distinct differences and a function $f\in C^\infty(\mathbb T)$, $f\not\equiv0$, $\mathrm{spec}\,f\subset\Lambda$, with
-$\int_{\mathbb T}\log(1+1/|f|)\,d\mu=\infty$. (The first half of the question, whether some $\varphi\to\infty$ works, was answered positively by Nazarov in the source.) Open: the exact range of $\varphi$, in particular the
-powers $\varphi(x)=\log^s(1+x)$ with $\frac12\le s<1$. Paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+$\int_{\mathbb T}\log(1+1/|f|)\,d\mu=\infty$. (The first half of the question, whether some $\varphi\to\infty$ works, was answered positively by Nazarov in the source.) The powers are settled since 29~December 2026: $\varphi(x)=\log^s(1+x)$ is allowed
+if and only if $s<1$; for $s<1$ there is a bound that depends only on $s$ and $R(\Lambda)$ if $\|f\|_2=1$ (this follows from the answer to problem N133). Open: the exact range of $\varphi$ between $\log x/(\log\log x)^a$, $a>21$, and
+$\log x/\log\log\log x$. Paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -66,7 +67,7 @@ Let $R(\Lambda)<\infty$ and let $f\in L^2(\mathbb T)\setminus\{0\}$ with $\mathr
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \textbf{General Zygmund spectra: power $\frac12-\varepsilon$.} \cite[p.~121]{N92} announces $C(E)\le\exp(A_\varepsilon/|E|^{4+\varepsilon})$, hence $\log^{1/4-\varepsilon}$; \cite[Theorem~3.6, Corollary~3.7]{N93} proves $C(E,\Lambda)\le\exp\{B(\varepsilon,R(\Lambda))/\mu(E)^{2+\varepsilon}\}$ and hence $\int_{\mathbb T}\log^{1/2-\varepsilon}(1+1/|f|)\,d\mu<\infty$ for every $\varepsilon>0$. (The $\varepsilon$ in the bound for $C(E,\Lambda)$ can be dropped, also in the bound with $4/p$ below; see problem N133. This gives $\mu\{|f|<e^{-t}\}\le C_ft^{-1/2}$ for $t>0$, but not the integrability of $\log^{1/2}(1+1/|f|)$.)
+\item \textbf{General Zygmund spectra: power $\frac12-\varepsilon$.} \cite[p.~121]{N92} announces $C(E)\le\exp(A_\varepsilon/|E|^{4+\varepsilon})$, hence $\log^{1/4-\varepsilon}$; \cite[Theorem~3.6, Corollary~3.7]{N93} proves $C(E,\Lambda)\le\exp\{B(\varepsilon,R(\Lambda))/\mu(E)^{2+\varepsilon}\}$ and hence $\int_{\mathbb T}\log^{1/2-\varepsilon}(1+1/|f|)\,d\mu<\infty$ for every $\varepsilon>0$. (Note of 29~December 2026: the exponent $2+\varepsilon$ can be replaced by $1+\varepsilon$; more precisely, $\log C(E,\Lambda)\le C\frac{R(\Lambda)}{\mu(E)}\log^{20}\frac{2eR(\Lambda)}{\mu(E)}$ if $R(\Lambda)\ge1$, see problem N133. So $\int_{\mathbb T}\log^s(1+1/|f|)\,d\mu<\infty$ for every $s<1$.)
 \item \textbf{Limits of the uniform-constant method.} By a result of Mandelbrojt, for each $\varepsilon>0$ there is a spectrum with $R(\Lambda)<\infty$ (a random set with $\P(n\in\Lambda)=n^{-1/2-\varepsilon}$) for which $C(E,\Lambda)$ cannot be taken less than $\exp\{B/\mu(E)^{1-\varepsilon}\}$, even for arcs \cite[\S3.4, \S4.3]{N93}. This does not rule out log-integrability, but it shows that log-integrability for all Zygmund spectra cannot be obtained from a bound $C(E,\Lambda)\le\exp(B/\mu(E)^{\beta})$ alone, which would need $\beta<1$.
 \item \textbf{Positive answer for Hadamard gaps.} Nazarov's unpublished 1995 preprint \cite{N95} proves $C(E)\le\exp\{B\log^{10}(2/\mu(E))\}$ for ``classic lacunary series'' (Hadamard gaps, which satisfy $R(\Lambda)<\infty$) and deduces that every power of $\log(1+1/|f|)$ is integrable: ``it was conjectured that any (arbitrarily large) power of $\log|f|$ is integrable \ldots{} The following modification of theorem~1 allows to prove this conjecture''; also ``The power 10 isn't, of course, the best possible one, but it cannot be replaced by any number less than 2 even for arcs $E$''. (Note of 22~December 2026: the power $10$ can be replaced by $2$, for every measurable $E$ and with a constant that depends only on the ratio of the gaps; for the spectrum $\{2^k\}$ the power $2$ is optimal, even for arcs. See problem N080.) An older uniform theorem for Hadamard gaps, also with real frequencies, concerns the large values of $f$: by B.~S.~Tsirelson \cite{Tsi} (1975; abstract read) there are, for every set $A\subset[0,1]$ of positive measure, a number $\alpha>0$ and one function $F\ge0$ with $\int_0^1e^{\alpha F}<\infty$ such that $|f|\le F$ a.e.\ for all $f$ with the given spectrum and $|f|\le1$ a.e.\ on $A$.
 \item \textbf{Positive answer when $D\Lambda$ is a $\Lambda(p)$-set, $p>4$.} If $R(\Lambda)<\infty$ and the difference set $D\Lambda=\{\lambda-\lambda':\lambda\ne\lambda'\in\Lambda\}$ is a $\Lambda(p)$-set, then $C(E)\le\exp\{B/\mu(E)^{4/p+\varepsilon}\}$ and $\log^{p/4-\varepsilon}(1+1/|f|)$ is uniformly integrable (\cite[Theorem~2]{N95}; refereed proof in Sartori \cite{Sar}, Theorem~4.3 and Appendix~A of arXiv v3). For $p>4$ this gives $\log|f|\in L^1$.
@@ -87,7 +88,7 @@ known there. It fails in general, see the section \emph{Our progress} below.
 For the same $f$, $\int_{\mathbb T}\varphi(1/|f|)\,d\mu=\infty$ for every nondecreasing $\varphi:(0,\infty)\to(0,\infty)$ such that
 $\varphi(x)\ge c\,\frac{\log x}{\log\log\log x}$ for some $c>0$ and all large $x$.
 \end{quote}
-So in Havin's question $\varphi(x)=\log^{1/2-\varepsilon}(1+x)$ is allowed \cite[Corollary~3.7]{N93} and $\varphi(x)=\log(1+x)$ is not. Two further results:
+So in Havin's question $\varphi(x)=\log(1+x)$ is not allowed. The powers $\varphi(x)=\log^s(1+x)$ with $s<1$ are allowed: for $s<\frac12$ this is \cite[Corollary~3.7]{N93}, for $\frac12\le s<1$ it follows from the answer to problem N133 (29~December 2026). Two further results:
 \begin{itemize}
 \item[(1)] \emph{Cyclic vectors.} The sequence $(\hat f(n))_{n\in\Z}$ is $O(|n|^{-K})$ for every $K$, vanishes outside $\Lambda$, and is a cyclic vector of the
 bilateral shift on $\ell^2(\Z)$ and of its inverse. If $R(\Lambda)<\infty$ and $D\Lambda$ is a $\Lambda(p)$-set for some $p>4$, no sequence in $\ell^2(\Z)$ that
@@ -188,8 +189,8 @@ at least $1$, which follows from $R(\Lambda)<\infty$, does not give $\log|f|\in 
 points are that a sparse sequence of scales with the critical density suffices, and that the correction at each scale can be small and keep the differences distinct. The blocks of Step~2 are two-sided variants of the sets
 $\{2pk+[k^2]_p\}$ of Erd\H{o}s and Tur\'an \cite{ET}. The description of cyclic vectors used in (1) is classical.
 
-\noindent\emph{What remains:} the exact range of $\varphi$, between $\log^{1/2-\varepsilon}(1+x)$ and $\log x/\log\log\log x$. In particular, we do not know whether $\int_{\mathbb T}\log^s(1+1/|f|)\,d\mu<\infty$ for
-$\frac12\le s<1$ whenever $R(\Lambda)<\infty$, $f\in L^2(\mathbb T)$, $f\not\equiv0$ and $\mathrm{spec}\,f\subset\Lambda$ (see N133).
+\noindent\emph{What remains:} the exact range of $\varphi$. If $\|f\|_2=1$ and $R\ge1$ is a bound for $R(\mathrm{spec}\,f)$, then $\mu\{|f|\le e^{-t}\}\le\frac{CR}t\log^{20}(2eRt^2)$ for $t\ge1$ (problem N133, Theorem~2). So every nondecreasing $\varphi$
+with $\varphi(x)\le\log x/(\log\log x)^a$ for large $x$ and some $a>21$ is allowed; by the theorem above $\varphi(x)=\log x/\log\log\log x$ is not. In particular, $\log^s(1+x)$ is allowed if and only if $s<1$.
 
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
