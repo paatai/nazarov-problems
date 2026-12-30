@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+configurations 200000, smallest value of |f(t)/f(t0)| - |t-chi|/|I| = -1.11e-16

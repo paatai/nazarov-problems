@@ -1,0 +1,120 @@
+% Curated by Paata Ivanisvili
+\section{The exact constants for arithmetic progressions}\label{s:exact}
+
+In this section we prove \eqref{eq:remez} for the sums in Theorem~\ref{thm:progression}, and we find the best constant for all values of the parameters. The proof does not use the other sections. Let $N\ge1$ and $h>0$ be fixed, and let $d=2\pi/h$. Let $\mathcal P$ be the set of all functions $p(t)=e^{iat}P(e^{iht})$, where $a\in\R$ and $P$ is a polynomial of degree at most $N$ with complex coefficients. For $0<\beta\le L<\infty$ let $C_N(L,\beta)$ be the smallest number $C$ such that $\sup_I|p|\le C\sup_E|p|$ for all $p\in\mathcal P$, all intervals $I$ of length $L$ and all measurable sets $E\subset I$ of measure $\beta$.
+
+\begin{theorem}\label{thm:exact}
+Let
+\[
+B(L,\beta)=\begin{cases}
+\sin\frac{\pi(2L-\beta)}{2d}\Big/\sin\frac{\pi\beta}{2d}&\text{if }L\le d\text{ and }\beta\ge2L-d,\\[4pt]
+1\Big/\sin\frac{\pi\beta}{2d}&\text{if }L\le d\text{ and }\beta\le2L-d,\\[4pt]
+1\Big/\sin\frac{\pi x}2&\text{if }L>d,\text{ with }K=\lceil\frac Ld\rceil\text{ and }x=\max\bigl\{\frac\beta{Kd},\,1-\frac{L-\beta}{(K-1)d}\bigr\}.
+\end{cases}
+\]
+Then $C_N(L,\beta)=T_N(B(L,\beta))$, and $B(L,\beta)\le\frac{2L}\beta-1$. In particular, \eqref{eq:remez} is true for all $p\in\mathcal P$, all bounded intervals $I$ and all measurable sets $E\subset I$ with $|E|>0$.
+\end{theorem}
+
+If $L$ and $\beta$ are fixed and $h\to0$, then $B(L,\beta)\to\frac{2L}\beta-1$. So the constant in \eqref{eq:remez} cannot be replaced by a smaller one that depends only on $N$ and $|I|/|E|$. For $L=d$ the theorem is due to Tikhonov and Yuditskii \cite[Theorem~1.2]{TY}. For $L=\frac d2$ we have $B=\cot\frac{\pi\beta}{2d}$; for even $N$, real sums and the values of $p$ at the end points of $I$ this case is the theorem of Ganzburg quoted in Section~\ref{ss:literature}. The following proof is independent of these results. It uses Green functions and polarization, that is, the comparison of a set with its images under reflections; see Brock and Solynin \cite{BS} for this method.
+
+\emph{Green functions.} We work on the circle $\R/d\Z$ and identify $t$ with $e^{iht}$. An \emph{arc set} is a finite nonempty union of closed arcs of positive length which is not the whole circle. For an arc set $E$ let $\Omega_E$ be the complement of $\{e^{iht}:t\in E\}$ in the Riemann sphere, and let $G_E$ be the Green function of $\Omega_E$ with pole at $0$, extended by $0$ to the boundary. So $G_E$ is continuous outside $0$, it is positive and harmonic in $\Omega_E\setminus\{0\}$, and $G_E(z)+\log|z|$ is harmonic near $0$. The function $G_E(1/\bar z)$ is the Green function with pole at $\infty$; both functions coincide on the unit circle. Put $g_E(t)=G_E(e^{iht})$.
+
+\begin{lemma}\label{lem:bw}
+Let $E$ be an arc set, $p\in\mathcal P$ and $|p|\le1$ on $E$. Then $|p(t)|\le T_N(\cosh g_E(t))$ for all $t\in\R$.
+\end{lemma}
+
+\begin{proof}
+Fix $t_0$. For a suitable $\gamma$ with $|\gamma|=1$ the function $q(t)=\operatorname{Re}\bigl(\gamma e^{-iNht/2}P(e^{iht})\bigr)$ satisfies $q(t_0)=|p(t_0)|$, and $|q|\le|p|\le1$ on $E$. With $z=e^{iht}$ we have $q(t)=z^{-N/2}R(z)$, where $R(z)=\frac12\bigl(\gamma P(z)+z^N\overline{\gamma P(1/\bar z)}\bigr)$ is a polynomial of degree at most $N$. For $w\in\C$ let $\Phi(w)=\bigl|\log|w+\sqrt{w^2-1}|\bigr|$. This is the Green function of the complement of $[-1,1]$ with pole at $\infty$, extended by $0$. It is even, continuous and subharmonic in $\C$, and $\Phi(w)\le\log(2|w|+1)$. Since $\Phi$ is even, $F(z)=\Phi(z^{-N/2}R(z))$ is well defined and subharmonic for $z\ne0,\infty$, and $F=0$ on $E$. Let $S(z)=\frac N2\bigl(G_E(z)+G_E(1/\bar z)\bigr)$. Near $0$ and $\infty$ the function $F-\frac N2\bigl|\log|z|\bigr|$ is bounded above, and $S-\frac N2\bigl|\log|z|\bigr|$ is bounded. So $F-S$ is subharmonic in $\Omega_E\setminus\{0,\infty\}$ and bounded above near $0$ and $\infty$, and it is $0$ on $E$. By the maximum principle $F\le S$. On the unit circle $S=NG_E$. Hence $|p(t_0)|=q(t_0)\le\cosh F(e^{iht_0})\le\cosh(Ng_E(t_0))=T_N(\cosh g_E(t_0))$.
+\end{proof}
+
+\begin{lemma}\label{lem:onearc}
+Let $E$ be an arc with midpoint $m$ and length $\beta<d$. Then
+\[
+\cosh g_E(t)=\Bigl|\sin\frac{\pi(t-m)}d\Bigr|\Big/\sin\frac{\pi\beta}{2d}\qquad(t\notin E).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $s(t)=\sin\frac{\pi(t-m)}d\big/\sin\frac{\pi\beta}{2d}$ for complex $t$. If $t$ is replaced by $t+d$, then $s(t)$ changes only its sign. So $\Phi(s(t))$ is a function of $z=e^{iht}$, $z\ne0,\infty$. We have $s(t)\in[-1,1]$ if and only if $t$ is real and belongs to $E$ modulo $d$. So $\Phi(s)$ is positive and harmonic in $\Omega_E\setminus\{0,\infty\}$, it is $0$ on $E$, and $\Phi(s)-\frac12\bigl|\log|z|\bigr|$ is bounded near $0$ and $\infty$. By the maximum principle $\Phi(s)=\frac12\bigl(G_E(z)+G_E(1/\bar z)\bigr)$. For real $t\notin E$ this gives $g_E(t)=\Phi(s(t))$. Finally $\cosh\Phi(s)=|s|$ for real $s$ with $|s|\ge1$.
+\end{proof}
+
+\emph{Polarization.} Let $\sigma(t)=2m-t$ be a reflection of the circle. Its two fixed points $m$ and $m+\frac d2$ divide the circle into two open half circles $H$ and $H'=\sigma(H)$. For an arc set $E$ let
+\[
+E^\sigma=\bigl(E\cap\sigma E\cap\overline H\bigr)\cup\bigl((E\cup\sigma E)\cap\overline{H'}\bigr),
+\]
+where isolated points are removed. In words: if exactly one of the points $t\in H$ and $\sigma t$ belongs to $E$, then $E^\sigma$ contains $\sigma t$ and not $t$; the other pairs $\{t,\sigma t\}$ are not changed. So $E^\sigma$ is an arc set, and $|E^\sigma|=|E|$. For bounded domains and poles in the half-space the next lemma is contained in \cite[Corollary~9.1]{BS}. We give a proof for our case.
+
+\begin{lemma}\label{lem:polar}
+$g_{E^\sigma}(t)\ge g_E(t)$ for all $t\in\overline H$.
+\end{lemma}
+
+\begin{proof}
+Let $\ell$ be the line through $0$ and the two fixed points, and let $\sigma$ denote also the reflection of the plane in $\ell$. Let $V$ be the open half-plane that contains $H$, and $\overline V=V\cup\ell\cup\{\infty\}$. Write $G=G_E$ and $D=G_{E^\sigma}$, and let
+\[
+w_1(z)=D(z)-G(z),\quad w_2(z)=D(z)-G(\sigma z),\quad w_3(z)=\tfrac12\bigl(D(z)+D(\sigma z)-G(z)-G(\sigma z)\bigr).
+\]
+The singularities at $0$ cancel. So these functions are continuous on the sphere, and they are harmonic outside the unit circle, also at $0$ and $\infty$. Let $-\mu$ be the smallest value of the three functions on $\overline V$. We show that $\mu\le0$. Then $w_1\ge0$ on $\overline V$, and this is the assertion. Suppose that $\mu>0$, and let first $z\in H$.
+
+(i) If $z,\sigma z\notin E$, then $z,\sigma z\notin E^\sigma$, and all three functions are harmonic near $z$.
+
+(ii) If $z,\sigma z\in E$, then $G(z)=G(\sigma z)=0$, and so $w_1,w_2,w_3\ge0$ at $z$.
+
+(iii) If $z\notin E$ and $\sigma z\in E$, then $z\notin E^\sigma$, $\sigma z\in E^\sigma$ and $D(\sigma z)=G(\sigma z)=0$. So $w_2(z)=D(z)\ge0$ and $w_3(z)=\frac12w_1(z)\ge-\frac\mu2$, and $w_1$ is harmonic near $z$.
+
+(iv) If $z\in E$ and $\sigma z\notin E$, then $z\notin E^\sigma$, $\sigma z\in E^\sigma$ and $D(\sigma z)=G(z)=0$. So $w_1(z)=D(z)\ge0$ and $w_3(z)=\frac12w_2(z)\ge-\frac\mu2$, and $w_2$ is harmonic near $z$.
+
+Therefore, if some $w_j$ takes the value $-\mu$ at a point of $V$, on the unit circle or not, then $w_j$ is harmonic near this point. By the minimum principle $w_j=-\mu$ near this point, and then in $V\cap\{|z|<1\}$ or in $V\cap\{|z|>1\}$. By continuity $w_j=-\mu$ at $0$ or at $\infty$. So in every case the value $-\mu$ is taken at a point $z_1\in\ell\cup\{\infty\}$. There $\sigma z_1=z_1$ and $w_1=w_2=w_3$. Hence $w_3(z_1)=-\mu$.
+
+Since $w_3(\sigma z)=w_3(z)$, the number $-\mu$ is the smallest value of $w_3$ on the whole sphere. The point $z_1$ does not belong to $E$, because $w_3=D\ge0$ on $E\cap\ell$. If $z_1$ is on the unit circle, then $z_1=\sigma z_1\notin E$, and so $z_1\notin E^\sigma$. Thus in all cases $w_3$ is harmonic near $z_1$, and it is constant there. So $w_3=-\mu$ in $\{|z|<1\}$ or in $\{|z|>1\}$, and by continuity on the unit circle. But $w_3\ge-\frac\mu2$ at the points of $E$ outside $\ell$, by (ii), (iii), (iv) and the symmetry of $w_3$. This is a contradiction.
+\end{proof}
+
+\emph{Moving the arcs.} Let $M\ge1$ be an integer and $\eta=\frac dM$. The arcs $[j\eta,(j+1)\eta]$, $j\in\Z$, are called \emph{cells}. A \emph{grid set} is an arc set that is a union of cells. A reflection $\sigma(t)=2m-t$ with $2m\in\eta\Z$ maps cells to cells. Then $E^\sigma$ is a grid set for every grid set $E$.
+
+\begin{lemma}\label{lem:move}
+Let $E$ be a grid set, $|E|=\beta$ and $0\notin E$.
+\begin{enumerate}
+\item[(a)] We have $\cosh g_E(0)\le1\big/\sin\frac{\pi\beta}{2d}$.
+\item[(b)] Let $0<\lambda<d$ be a multiple of $\eta$, let $E\subset[\lambda,d]$, and let $\omega=d-\lambda-\beta\le\lambda$. Then $g_E(0)\le g_{E_0}(0)$ for $E_0=[\lambda,\lambda+\beta]$, that is, $\cosh g_E(0)\le\sin\frac{\pi(2\lambda+\beta)}{2d}\big/\sin\frac{\pi\beta}{2d}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $E_*$ be the arc with midpoint $\frac d2$ and length $\beta$. If we replace $\eta$ by $\frac\eta2$, then $E$ remains a grid set, and $E_*$ is one. There are finitely many grid sets of measure $\beta$. Among those grid sets $F$ of measure $\beta$ for which $g_F(0)$ is as large as possible we choose one for which $|F\cap E_*|$ is as large as possible. We show that $F=E_*$; then Lemma~\ref{lem:onearc} gives (a). Suppose that $F\ne E_*$. Then there are cells $A\subset F$ and $A'\subset E_*$ whose interiors do not meet $E_*$ and $F$, respectively. Let $\sigma$ be the reflection with $\sigma(A)=A'$, and let $H$ be the half circle with $A\subset\overline H$. Interior points of $A'\subset E_*$ are closer to $\frac d2$ than their images in $A$. So $\frac d2\in H'$, and therefore $0\in H$. By Lemma~\ref{lem:polar} $g_{F^\sigma}(0)\ge g_F(0)$. If $t\in H\cap E_*$, then $\sigma t$ is closer to $\frac d2$ than $t$, and so $\sigma t\in E_*$. So no pair $\{t,\sigma t\}$ loses points in $E_*$ if we pass from $F$ to $F^\sigma$, and the pairs with $t$ in the interior of $A$ win one. Hence $|F^\sigma\cap E_*|\ge|F\cap E_*|+\eta$. This contradicts the choice of $F$.
+
+(b) If $\omega=0$, then $E=[\lambda,d]$ contains $d\equiv0$. So $\omega>0$ and $g_{E_0}(0)>0$. Among those grid sets $F\subset[\lambda,d]$ of measure $\beta$ for which $g_F(0)$ is as large as possible we choose one for which $|F\cap E_0|$ is as large as possible. We show that $F=E_0$; the formula is Lemma~\ref{lem:onearc}. Suppose that $F\ne E_0$. Let $[w-\eta,w]$ be the last cell of $F$ in $[\lambda,d]$. Then $w<d$, because $g_F(0)>0$, and $w-\eta\ge\lambda+\beta$, because $|F|=|E_0|$ and $F\ne E_0$. There is a cell $[x,x+\eta]\subset E_0$ whose interior does not meet $F$. The reflection $\sigma(t)=x+w-t$ interchanges these two cells. Its fixed points are $c=\frac{x+w}2$ and $c-\frac d2$. We have $2c=x+w>2\lambda+\beta\ge\lambda+\omega+\beta=d$, so $\frac d2<c<d$. Let $H=(c,c+\frac d2)$. This half circle contains $d\equiv0$. So $g_{F^\sigma}(0)\ge g_F(0)$ by Lemma~\ref{lem:polar}.
+
+We show that $F^\sigma\subset[\lambda,d]$. Let $0<t<\lambda$. Then $t\notin F$. If $t\in\overline H$, it follows that $t\notin F^\sigma$. Otherwise $c-\frac d2<t<\lambda$, and $\sigma t=x+w-t\in(w,c+\frac d2)$ because $x\ge\lambda$. Neither $(w,d]$ nor $(d,c+\frac d2)\equiv(0,c-\frac d2)\subset(0,\lambda)$ meets $F$. So $\sigma t\notin F$, and again $t\notin F^\sigma$.
+
+The midpoint $\lambda+\frac\beta2$ of $E_0$ belongs to $H'=(c-\frac d2,c)$, because $2c>2\lambda+\beta$ and $2c-d=x+w-d<x<\lambda+\beta<2\lambda+\beta$. So if $t\in H\cap E_0$, then $\sigma t$ is closer to this midpoint than $t$, and $\sigma t\in E_0$. As in (a), no pair $\{t,\sigma t\}$ loses points in $E_0$. The interior points $t$ of the last cell belong to $H$, because $c\le w-\eta$. They are in $F$ and not in $E_0$, and their images are in $E_0$ and not in $F$. So $|F^\sigma\cap E_0|\ge|F\cap E_0|+\eta$. This contradicts the choice of $F$.
+\end{proof}
+
+\emph{Proof of Theorem \textup{\ref{thm:exact}}: the upper bound for $L\le d$.} Let $p\in\mathcal P$, $E\subset I$, $|I|=L$ and $|E|=\beta$. The function $B(L,\cdot)$ is continuous on $(0,L]$, and $E$ contains closed sets whose measure is as close to $\beta$ as we like. So we may assume that $E$ and $I$ are closed. We may also assume that $p\not\equiv0$ and $\sup_E|p|=1$. Let $t_0$ be a maximum point of $|p|$ in $I$. We may assume that $|p(t_0)|>1$ and, after a translation, that $t_0=0$. Now regard $E$ and $I$ as subsets of the circle. Since $|p|$ has the period $d$, the point $0$ does not belong to $E$. Let $M$ be large, $\eta=\frac dM$, and let $E_M$ be the union of all cells that meet $E$. Then $E\subset E_M$, $0\notin E_M$, $\beta_M:=|E_M|\to\beta$ and $1+\eps_M:=\sup_{E_M}|p|\to1$ as $M\to\infty$. By Lemma~\ref{lem:bw}
+\[
+\max_I|p|=|p(0)|\le(1+\eps_M)\,T_N(\cosh g_{E_M}(0)).
+\]
+If $\beta\le2L-d$, then the assertion follows from Lemma~\ref{lem:move}(a) for $M\to\infty$. Let $\beta>2L-d$, that is, $\omega:=L-\beta<\lambda:=d-L$. The complement of $I$ is an open arc $(e,e+\lambda)$ with $0\le e$ and $e+\lambda\le d$. Let $e_M$ be the smallest multiple of $\eta$ in this arc, and let $e_M+\lambda_M$ be the largest one. The cells between these two points do not meet $E$. So $E_M$ does not meet $(e_M,e_M+\lambda_M)$, and $\lambda_M\to\lambda$.
+
+We move this free arc to the point $0$. Let $\sigma(t)=e_M-t$, and let $H$ be the half circle that contains $0$; its end points are $-\frac{d-e_M}2$ and $\frac{e_M}2$. Let $-\lambda_M<t<0$. Then $\sigma t\in(e_M,e_M+\lambda_M)$, and so $\sigma t\notin E_M$. If $t\in\overline H$, it follows that $t\notin E_M^\sigma$. If $t\notin\overline H$, then $-\lambda_M<t<-\frac{d-e_M}2$. Hence $e_M\le d-\lambda_M<t+d<\frac{d+e_M}2<e_M+\lambda_M$, so $t\notin E_M$, and again $t\notin E_M^\sigma$. So the grid set $E'=-E_M^\sigma$ is contained in $[\lambda_M,d]$, and $g_{E'}(0)=g_{E_M^\sigma}(0)\ge g_{E_M}(0)>0$ by Lemma~\ref{lem:polar}. In particular $0\notin E'$. For large $M$ we have $d-\lambda_M-\beta_M\le\lambda_M$, and Lemma~\ref{lem:move}(b) gives
+\[
+\cosh g_{E_M}(0)\le\sin\frac{\pi(2\lambda_M+\beta_M)}{2d}\Big/\sin\frac{\pi\beta_M}{2d}\longrightarrow\sin\frac{\pi(2d-2L+\beta)}{2d}\Big/\sin\frac{\pi\beta}{2d}=B(L,\beta).
+\]
+
+\emph{The upper bound for $L>d$.} Let $X$ be the set $E$ modulo $d$, and let $\xi=|X|$. Let $\ell=L-(K-1)d$; then $0<\ell\le d$. The points of an arc of length $\ell$ have $K$ representatives in $I$, and the other points of the circle have $K-1$, up to end points. So $\beta\le K\xi$ and $\beta\le(K-1)\xi+\ell$. This means that $\xi\ge\max\{\frac\beta K,\frac{\beta-\ell}{K-1}\}=dx$. Since $|p|$ has the period $d$, the case $L=d$ gives
+\[
+\sup_\R|p|\le T_N\Bigl(1\Big/\sin\frac{\pi\xi}{2d}\Bigr)\sup_E|p|\le T_N\Bigl(1\Big/\sin\frac{\pi x}2\Bigr)\sup_E|p|.
+\]
+
+\emph{The lower bound.} For $0<b\le d$ let
+\[
+Y_b(t)=T_N\Bigl(\sin\frac{\pi(t-b/2)}d\Big/\sin\frac{\pi b}{2d}\Bigr).
+\]
+Since $T_N$ contains only powers of the parity of $N$, $Y_b$ is a linear combination of the functions $e^{i(k-N/2)ht}$, $0\le k\le N$. So $Y_b\in\mathcal P$. We have $|Y_b|\le1$ on $[0,b]$.
+
+Let $L\le d$, $I=[0,L]$ and $E=[0,\beta]$. If $\beta\ge2L-d$, then $Y_\beta(L)=T_N(B(L,\beta))$. If $\beta\le2L-d$, then the point $\frac{d+\beta}2$ belongs to $I$, and there $|Y_\beta|=T_N(1/\sin\frac{\pi\beta}{2d})$.
+
+Let $L>d$, $I=[0,L]$ and $b=xd$, and let $E$ be the set of all $t\in I$ that belong to $[0,b]$ modulo $d$. If $b\le\ell$, then $b=\frac\beta K$ and $|E|=Kb=\beta$. If $b>\ell$, then $b=\frac{\beta-\ell}{K-1}$ and $|E|=(K-1)b+\ell=\beta$. In both cases $|Y_b|\le1$ on $E$, and the value of $|Y_b|$ at $\frac{d+b}2\in I$ is $T_N(1/\sin\frac{\pi x}2)$.
+
+\emph{The inequality $B(L,\beta)\le\frac{2L}\beta-1$.} If $L\le d$ and $\beta\ge2L-d$, then it is true, because $\frac{\sin y}y$ decreases on $(0,\frac\pi2]$. If $L\le d$ and $\beta\le2L-d$, then $\sin\frac{\pi\beta}{2d}\ge\frac\beta d$ and $d\le2L-\beta$, and so $B(L,\beta)\le\frac{2L-\beta}\beta$. Let $L>d$. Since $\sin\frac{\pi x}2\ge x$, it is enough to show that $x\ge\frac\beta{2L-\beta}$. This is true if $2L-\beta\ge Kd$, because $x\ge\frac\beta{Kd}$. Otherwise $2L-\beta<Kd\le2(K-1)d$, and
+\[
+x\ge1-\frac{L-\beta}{(K-1)d}\ge1-\frac{2(L-\beta)}{2L-\beta}=\frac\beta{2L-\beta}.\qquad\qed
+\]

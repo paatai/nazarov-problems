@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+check with one arc: 8.682801689197106e-06
+Test 1: 2660 configurations, min of G_{E^s}-G_E on H+ = 0.00e+00
+        points with G_E > 0.01: 19259, smallest difference 0.00e+00, median 0.037
+Test 2: 5385 sets, max of G_E(t)/arccosh(bound) = 1.000036 (0.0510764168074641, np.float64(0.030758180776619074), [[np.float64(0.020318236030845028), np.float64(0.0510764168074641)]])

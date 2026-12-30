@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+N=1: largest quotient 1.00039 at s=0.005, measure 0.010, zeros [0.005]
+N=2: largest quotient 1.03110 at s=0.465, measure 0.915, zeros [0.3174 0.8174]
+N=3: largest quotient 1.05054 at s=0.188, measure 0.904, zeros [0.158  0.6371 0.8648]
+N=4: largest quotient 1.05604 at s=0.095, measure 0.917, zeros [0.0859 0.4997 0.7684 0.8966]
+N=5: largest quotient 1.05646 at s=0.070, measure 0.946, zeros [0.0557 0.4407 0.7197 0.8644 0.9356]

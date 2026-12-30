@@ -32,7 +32,7 @@
 \keywords{Tur\'an's lemma, Remez inequality, exponential sums, trigonometric polynomials, arithmetic progressions, arcsine law, geometric mean}
 
 \begin{abstract}
-Let $p$ be a sum of $n$ exponentials whose real frequencies belong to an arithmetic progression with $n$ terms, let $I$ be an interval of any length, and let $E\subset I$ be a measurable set of positive measure. We prove that $\sup_I|p|\le\frac12(4|I|/|E|)^{n-1}\sup_E|p|$. For every $n$ the number $\frac12\cdot4^{n-1}$ is best possible; it is the same as for algebraic polynomials of degree $n-1$. For products of $N$ factors $a_k+b_ke^{ih_kt}$ with arbitrary real $h_k$ we prove $\sup_I|p|\le(4|I|/|E|)^N\sup_E|p|$, and here $4$ is the best absolute constant. On the right side the supremum can be replaced by the exponential of a mean value of $\log|p|$ over $E$ with respect to a measure that is built from arcsine laws. For the uniform distribution on $E$ the best constant is $2e$ in place of $4$. The proofs are short and elementary. They use the concavity of the sine, Chebyshev's theorem on monic polynomials, and a property of the arcsine law.
+Let $p$ be a sum of $n\ge2$ exponentials whose real frequencies belong to an arithmetic progression with $n$ terms, let $I$ be an interval of any length, and let $E\subset I$ be a measurable set of positive measure. We prove that $\sup_I|p|\le\frac12(4|I|/|E|)^{n-1}\sup_E|p|$. For every $n$ the number $\frac12\cdot4^{n-1}$ is best possible; it is the same as for algebraic polynomials of degree $n-1$. For products of $N$ factors $a_k+b_ke^{ih_kt}$ with arbitrary real $h_k$ we prove $\sup_I|p|\le(4|I|/|E|)^N\sup_E|p|$, and here $4$ is the best absolute constant. On the right side the supremum can be replaced by the exponential of a mean value of $\log|p|$ over $E$ with respect to a measure that is built from arcsine laws. For the uniform distribution on $E$ the best constant is $2e$ in place of $4$. The proofs are short and elementary. They use the concavity of the sine, Chebyshev's theorem on monic polynomials, and a property of the arcsine law.
 \end{abstract}
 
 \maketitle
@@ -46,7 +46,7 @@ Let $p(t)=\sum_{j=1}^nc_je^{i\lambda_jt}$ be a sum of $n\ge2$ exponentials with 
 \end{equation}
 for all bounded intervals $I$ and all measurable sets $E\subset I$ with $|E|>0$, where $A$ is an absolute constant and $|\cdot|$ denotes the Lebesgue measure. Nazarov has $A=316$. The best constant is not known; Nazarov \cite{N1} remarks that it is unknown even if $E$ is an interval. For algebraic polynomials of degree $n-1$ in place of $p$ the inequality is true with $A=4$, and with no smaller absolute constant. This follows from the inequality of Remez \cite{Re}. If $E$ is an interval, then $A=4$ is possible also for exponential sums \cite[Theorem~1.3]{L2}. For measurable sets and $n=2$ the best constant is $2$ \cite[Corollary~1.7]{L2}, but for $n\ge3$ it is not known whether one can take $A=4$.
 
-Polynomials are limits of exponential sums whose frequencies tend to one point. For intervals $E$ they are the extremal case. For measurable sets there is a second phenomenon, resonance. If $E$ is a periodic set with a small period $d$, then sums with frequencies in $(2\pi/d)\Z$ can be much larger on $I$, in comparison with their supremum on $E$, than polynomials of the same order. In this paper we show that the inequality with $A=4$ is true for all sums of this type, and we determine the best constant for every $n$.
+Polynomials are limits of exponential sums whose frequencies tend to one point. For intervals $E$ they are extremal in the $L^2$ form of the inequality \cite[Theorem~1.1]{L2}, and they show that no absolute constant smaller than $4$ is possible. For the supremum and a fixed ratio $|I|/|E|$ they are not always extremal, see Section~\ref{s:open}. For measurable sets there is a second phenomenon, resonance. If $E$ is a periodic set with a small period $d$, then sums with frequencies in $(2\pi/d)\Z$ can be much larger on $I$, in comparison with their supremum on $E$, than polynomials of the same order. In this paper we show that the inequality with $A=4$ is true, for all measurable sets, if the $n$ frequencies belong to an arithmetic progression with $n$ terms, and for these sums we determine the best constant for every $n$. If the frequencies belong to $(2\pi/d)\Z$ but have gaps, then we do not know this. In that case Nazarov \cite[Theorem~1.4]{N2} has $A=\frac{16e}\pi<14$ for intervals $I$ of length $d$.
 
 \subsection{Results}\label{ss:results}
 \begin{theorem}\label{thm:progression}
@@ -61,7 +61,7 @@ There is no condition on the length of $I$ and the period $2\pi/h$ of $|p|$. The
 \[
 A=4\cdot2^{-1/(n-1)},
 \]
-for intervals $E$ as well as for measurable sets $E$. This is the same value as for algebraic polynomials of degree $n-1$ (Section~\ref{s:sharp}).
+for intervals $E$ as well as for measurable sets $E$. This is the same value as for algebraic polynomials of degree $n-1$ (Section~\ref{s:sharp}). In Section~\ref{s:exact} we give the best constant for all values of $N$, $h$, $|I|$ and $|E|$. It is never larger than the constant of Remez for algebraic polynomials of degree $N$.
 
 The other results are about products of factors with two terms, which may have different steps.
 
@@ -115,9 +115,15 @@ For every $N$ the number $2e$ cannot be replaced by a smaller one.
 \end{proposition}
 
 \subsection{Comparison with the literature}\label{ss:literature}
-\emph{Polynomials.} The inequality of Remez \cite{Re} says that $\sup_I|q|\le T_N(\frac{2|I|}{|E|}-1)\sup_E|q|$ for polynomials $q$ of degree at most $N$, where $T_N$ is the Chebyshev polynomial. It is stronger than \eqref{eq:main}, because $T_N(2r-1)\le\frac12(4r)^N$ for $r\ge1$. We do not know whether it is true also for the sums in Theorem~\ref{thm:progression}; see Section~\ref{s:open}.
+\emph{Polynomials.} The inequality of Remez \cite{Re} says that $\sup_I|q|\le T_N(\frac{2|I|}{|E|}-1)\sup_E|q|$ for polynomials $q$ of degree at most $N$, where $T_N$ is the Chebyshev polynomial. It is stronger than \eqref{eq:main}, because $T_N(2r-1)\le\frac12(4r)^N$ for $r\ge1$. It is true also for the sums in Theorem~\ref{thm:progression}, see Section~\ref{s:exact}.
 
-\emph{One period.} Let $|I|=2\pi/h$. Then Theorem~\ref{thm:progression} is a statement about algebraic polynomials on the unit circle, and more is known. Let $|P|\le1$ on a set of arguments of measure $b$, $0<b<2\pi$. Nazarov \cite[Theorem~1.4]{N2} proved that the sum of the moduli of the coefficients of $P$ is at most $(32e/b)^N$. For the maximum of $|P|$ on the circle Andrievskii \cite[(1.8)]{An} has the bound $\cot^N(b/8)$, Ganzburg \cite[Theorem~1]{Ga} has $\frac12(2/\sin\frac b4)^N$ for even $N$, and Tikhonov and Yuditskii \cite[Theorem~1.2]{TY} found the best possible bound, $T_N(1/\sin\frac b4)$; for trigonometric polynomials this had been conjectured by Erd\'elyi, see \cite{TY}. This number is at most $\frac12(2/\sin\frac b4)^N\le\frac12(4\pi/b)^N$. So if $I$ is one period, then $4$ in \eqref{eq:main} can be replaced by $2$, and for $|E|/|I|\to0$ even by $4/\pi$. We did not find in the literature an inequality with an explicit good constant for intervals $I$ that are shorter or longer than the period. For long intervals such an inequality follows from the results on the circle, see Remark~\ref{rem:long}. The case of short intervals seems to be new, and so do the results on products. For products with $N$ factors and general steps, inequality \eqref{eq:nazarov} would give the exponent $2^N-1$ in place of $N$.
+\emph{One period.} Let $|I|=2\pi/h$. Then Theorem~\ref{thm:progression} is a statement about algebraic polynomials on the unit circle, and more is known. Let $|P|\le1$ on a set of arguments of measure $b$, $0<b<2\pi$. Nazarov \cite[Theorem~1.4]{N2} proved that the sum of the moduli of the coefficients of $P$ is at most $(32e/b)^N$; his theorem holds for arbitrary integer frequencies, with the number of terms minus $1$ in place of $N$. For the maximum of $|P|$ on the circle Andrievskii \cite[(1.8)]{An} has the bound $\cot^N(b/8)$, Ganzburg \cite[Theorem~1]{Ga} has $\frac12(2/\sin\frac b4)^N$ for even $N$, and Tikhonov and Yuditskii \cite[Theorem~1.2]{TY} found the best possible bound, $T_N(1/\sin\frac b4)$; for trigonometric polynomials this had been conjectured by Erd\'elyi and, in \cite[Conjecture~3.1]{Ga1}, by Ganzburg, see \cite{TY}. This number is at most $\frac12(2/\sin\frac b4)^N\le\frac12(4\pi/b)^N$. So if $I$ is one period, then $4$ in \eqref{eq:main} can be replaced by $2$, and for $|E|/|I|\to0$ even by $4/\pi$. Gorbachev and Tikhonov \cite{GT} showed recently that arcs are the extremal sets also if both suprema are replaced by $L^q$ means, $0\le q<\infty$; for $q=0$ these are geometric means.
+
+\emph{Other intervals.} For intervals that are shorter than the period we know one sharp result. Let $N$ be even, let $|I|=\pi/h$, and let $t_0$ be an end point of $I$. Then
+\[
+|p(t_0)|\le T_N\Bigl(\cot\frac{h|E|}4\Bigr)\sup_E|p|\le\frac12\Bigl(\frac{8\,|I|}{\pi\,|E|}\Bigr)^N\sup_E|p|
+\]
+for all measurable sets $E\subset I$ with $|E|>0$. This is a theorem of Ganzburg \cite[Theorem~3.4]{Ga1} for real trigonometric polynomials; if the coefficients are complex, one applies it to the real part of $\gamma e^{-i(a+Nh/2)t}p(t)$ with a suitable constant $\gamma$, $|\gamma|=1$. There are also a conference paper of Lukashov and Akt\"urk \cite{LA} and a part of the thesis of Akt\"urk \cite{Ak} on inequalities of Remez type for trigonometric polynomials on intervals that are shorter than the period. We know only the abstracts of these two texts, and they do not state the inequality. For long intervals an inequality with an explicit constant follows from the results on the circle, see Remark~\ref{rem:long}. Apart from this we did not find in the literature an inequality with an explicit good constant for the supremum over intervals $I$ that are shorter or longer than the period, and we did not find the results on products. For products with $N$ factors and general steps, inequality \eqref{eq:nazarov} would give the exponent $2^N-1$ in place of $N$.
 
 
 \emph{General frequencies.} For arbitrary real frequencies Nazarov's constant $316$ is the best one in the literature that we know. Friedland \cite{Fr} gave a new proof of \eqref{eq:nazarov} with an unspecified constant, in which $\sup_E|p|$ is replaced by the geometric mean of $|p|$ over $E$. He writes: ``No sharpness is claimed for the absolute constant in the algebraic base.'' For intervals $E$ the constant $4$ and an exact $L^2$ inequality are proved in \cite{L2}, where also the case of measurable sets and $n=2$ is settled: then $\sup_I|p|\le(\frac{2|I|}{|E|}-1)\sup_E|p|$.
@@ -170,7 +176,7 @@ Let $E\subset\R$ be bounded and measurable, $|E|=\beta>0$, $N\ge1$, $\chi_1,\dot
 \end{lemma}
 
 \begin{proof}
-The first statement is \eqref{eq:lipschitz}. By Lemma~\ref{lem:counting} the left side of \eqref{eq:keysup} is the maximum of the monic polynomial $\prod_k|v-\tau_k|$ over $[0,\beta]$, and the left side of \eqref{eq:keylog} is $\sum_k\int_0^\beta\log|v-\tau_k|\,\omega_\beta(v)\,dv$. Since $\tau_k\in[0,\beta]$, the assertions follow from \eqref{eq:chebyshev} and \eqref{eq:potential}.
+The first statement is \eqref{eq:lipschitz}. By Lemma~\ref{lem:counting} the left side of \eqref{eq:keysup} is the maximum over $[0,\beta]$ of $\prod_k|v-\tau_k|$, the modulus of a monic polynomial, and the left side of \eqref{eq:keylog} is $\sum_k\int_0^\beta\log|v-\tau_k|\,\omega_\beta(v)\,dv$. Since $\tau_k\in[0,\beta]$, the assertions follow from \eqref{eq:chebyshev} and \eqref{eq:potential}.
 \end{proof}
 
 \section{One factor}\label{s:onefactor}
@@ -200,18 +206,18 @@ c(t)=\begin{cases}t-t_0&\text{if }t>t_0,\\t-t_0+L&\text{if }t<t_0.\end{cases}
 Then $0\le c(t)\le L$, and $c(\alpha)=c(\alpha+L)=\alpha+L-t_0$ if $t_0$ is an interior point. The map $c$ is a translation on each of the two parts of $I\setminus\{t_0\}$, and it is injective apart from the end points of $I$. So $|c(E)|=|E|$ for measurable sets $E\subset I\setminus\{t_0\}$. The reflection $t\mapsto-t$ of $I$ and $t_0$ changes $c(t)$ into $L-c(t)$.
 
 \begin{lemma}\label{lem:cut}
-Let $f$, $d$ be as above or let $f$ be a constant, let $L\le d$ (no condition if $f$ is constant), and let $f(t_0)\ne0$. There is $\chi\in[0,L]$ such that
+Let $f$, $d$ be as above or let $|f|$ be constant, let $L\le d$ (no condition if $|f|$ is constant), and let $f(t_0)\ne0$. There is $\chi\in[0,L]$ such that
 \begin{equation}\label{eq:cutbound}
 |f(t)|\ge|f(t_0)|\,\frac{|c(t)-\chi|}L\qquad(t\in I\setminus\{t_0\}).
 \end{equation}
-If $f$ is not constant, then this inequality is strict for all $t$ with $0<|c(t)-\chi|<L$. If $L=d$, then we even have
+If $|f|$ is not constant, then this inequality is strict for all $t$ with $0<|c(t)-\chi|<L$. If $L=d$, then we even have
 \begin{equation}\label{eq:cutperiod}
 |f(t)|\ge|f(t_0)|\min\Bigl\{1,\frac{2|c(t)-\chi|}L\Bigr\}\qquad(t\in I\setminus\{t_0\}).
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-If $f$ is constant or $\rho(t_0)=0$, then $|f(t)|\ge|f(t_0)|$ for all $t$, and every $\chi\in[0,L]$ has the required properties. Let $f$ be not constant and $r_0=\rho(t_0)>0$. We show that there is $\chi\in[0,L]$ with
+If $|f|$ is constant or $\rho(t_0)=0$, then $|f(t)|\ge|f(t_0)|$ for all $t$, and every $\chi\in[0,L]$ has the required properties. Let $|f|$ be not constant and $r_0=\rho(t_0)>0$. We show that there is $\chi\in[0,L]$ with
 \begin{equation}\label{eq:geometry}
 \rho(t)\ge r_0\qquad\text{or}\qquad\frac{\rho(t)}{r_0}\ge\frac{|c(t)-\chi|}L
 \end{equation}
@@ -312,7 +318,7 @@ So there is equality everywhere, and since \eqref{eq:comparison} is the product 
 \begin{equation}\label{eq:equality}
 |f_k(t^*)|=|f_k(t_0)|\,\frac{|\eta-\chi_k|}L\ne0\qquad(k=1,\dots,N).
 \end{equation}
-We claim that $|\eta-\chi_k|=L$ for all $k$. This is clear if $f_k$ is constant or if $t^*=t_0$. Otherwise $\eta=c(t^*)$, and the claim follows from the statement on strict inequality in Lemma~\ref{lem:cut}. Since $\eta$ and $\chi_1$ belong to $[0,L]$, we get $\{\eta,\chi_1\}=\{0,L\}$. So $\eta=L-\chi_1$ is the same number for $v=0$ and for $v=\beta$. This is a contradiction, because $u(\eta)=v$.\qed
+We claim that $|\eta-\chi_k|=L$ for all $k$. This is clear if $|f_k|$ is constant or if $t^*=t_0$. Otherwise $\eta=c(t^*)$, and the claim follows from the statement on strict inequality in Lemma~\ref{lem:cut}. Since $\eta$ and $\chi_1$ belong to $[0,L]$, we get $\{\eta,\chi_1\}=\{0,L\}$. So $\eta=L-\chi_1$ is the same number for $v=0$ and for $v=\beta$. This is a contradiction, because $u(\eta)=v$.\qed
 
 \section{Products with arbitrary steps}\label{s:arbitrary}
 
@@ -336,7 +342,7 @@ Let $\omega(A)=\int_A\omega_1(v)\,dv$ be the arcsine law of $[0,1]$. If $v=\sin^
 \[
 \frac{v-\tau}{\sqrt{v(1-v)}}=g(s),\qquad g(z)=(1-\tau)z-\frac\tau z .
 \]
-The function $g$ is real on $\R$, it maps the upper half-plane into itself, and $g(i)=i$. The Cauchy law is the harmonic measure of the upper half-plane at the point $i$. If $\Phi$ is bounded and harmonic in the half-plane and continuous up to $\R\cup\{\infty\}$, then $\Phi\circ g$ is a bounded harmonic function, and so $\mathbb E\,\Phi(g(S))=\Phi(g(i))=\Phi(i)=\mathbb E\,\Phi(S)$. Hence $g(S)$ is distributed like $S$. Since $g$ is odd, $|g(|S|)|=|g(S)|$ is distributed like $|S|$. This is (a).
+The function $g$ is real on $\R$, it maps the upper half-plane into itself, and $g(i)=i$. The Cauchy law is the harmonic measure of the upper half-plane at the point $i$. If $\Phi$ is bounded and harmonic in the half-plane and continuous up to $\R\cup\{\infty\}$, then $\Phi\circ g$ is a bounded harmonic function, and so $\mathbb E\,\Phi(g(S))=\Phi(g(i))=\Phi(i)=\mathbb E\,\Phi(S)$. Hence $g(S)$ is distributed like $S$. (That such functions $g$ preserve the Cauchy law is well known, see Letac \cite{Le}.) Since $g$ is odd, $|g(|S|)|=|g(S)|$ is distributed like $|S|$. This is (a).
 
 (b) Let $M(v)=\max_jK_j\sqrt{v(1-v)}/|v-v_j|$, let $D$ be the set of all $v$ with $\max_jK_j/|v-v_j|>1$, and let $W=\omega(D)$. We may assume that $W>0$. The integrals below exist, because $M(v)>\sqrt{v(1-v)}$ on $D$. By (a), $\omega\{M>y\}\le\sum_j\frac2\pi\arctan\frac{K_j}y\le\frac Ay$ with $A=\frac{2\kappa}\pi$. So
 \[
@@ -367,7 +373,7 @@ Let $I$, $t_0$, $E_\pm$ and $\mu$ be as in Theorem~\ref{thm:logmean}(a). The poi
 \]
 where only the signs with $q_\pm>0$ occur in the sums. The measure $\mu$ is the same for all factors. So we can add these inequalities, and we get \eqref{eq:logmean}.
 
-If $p\not\equiv0$, then Theorem~\ref{thm:products}(a) for the closure of $I$ follows from \eqref{eq:logmean}, because $\mu$ is a probability measure on $E$. For $p\equiv0$ there is nothing to prove.
+If $p\not\equiv0$, then Theorem~\ref{thm:products}(a) for the closure of $I$ follows from \eqref{eq:logmean}, because $\mu$ is a probability measure on $E$. For $p\equiv0$ there is nothing to prove. If $p\not\equiv0$, then the inequality in Theorem~\ref{thm:products}(a) is strict. Otherwise \eqref{eq:logmean} would give $|p|=\sup_E|p|$ almost everywhere on $E$, because $\mu$ has a positive density on $E$. Then $|p|$ would be constant on $\R$, since $|p|^2$ is real-analytic. But for $|p|$ constant there is no equality, because $4|I|/|E|>1$.
 \end{proof}
 
 \subsection{Proof of Lemma \ref{lem:endpoint}: preparations and the case of one minimum point}\label{ss:preparations}
@@ -519,35 +525,173 @@ Since $|E|\le T$ and $A_N\ge4\cdot2^{-1/N}\ge2$, we have $s\le\frac12$. So $|p|>
 Suppose that $|p(t_1)|=1$ for some $t_1\in(0,T)$, and let $E_1=E\cap[0,t_1]$ and $E_2=E\cap[t_1,T]$. The supremum of $|p|$ over $[0,t_1]$ and over $[t_1,T]$ is $1$. So $|E_1|\le A_Nt_1s$ and $|E_2|\le A_N(T-t_1)s$. The sum of the right sides is $|E|$, and so there is equality in both. Hence $|E_1|=A_Nt_1s>0$, and by the inequality at the beginning of the proof the supremum of $|p|^{1/N}$ over $E_1$ is $s$. So $p$, $[0,t_1]$ and $E_1$ satisfy the assumptions of the proposition with $t_1$ in place of $T$. By the statement on $\log|p|$ for this interval, the derivative of $\log|p|$ at $0$ is $-\frac N{t_1}$, which is different from $-\frac NT$, a contradiction.
 \end{proof}
 
-So, if the best constant is attained, then the extremal sum leaves its maximum point exactly as the polynomial $(1-\frac tT)^N$ does. The assumption that $|p|$ has its maximum at an end point of $I$ is no restriction. If $|p|$ had its maximum at an interior point $x$ of $I$, then as in the last part of the proof there would be equality on both parts of $I$, and the proposition, applied to $[x,T]$ and after a reflection to $[0,x]$, would give the values $-\frac N{T-x}$ and $\frac Nx$ for the derivative of $\log|p|$ at $x$.
+So, if the best constant is attained, then near its maximum point the extremal sum is at most $(1-\frac tT)^N$, and its modulus has the same derivative there. The assumption that $|p|$ has its maximum at an end point of $I$ is no restriction. If $|p|$ had its maximum at an interior point $x$ of $I$, then as in the last part of the proof there would be equality on both parts of $I$, and the proposition, applied to $[x,T]$ and after a reflection to $[0,x]$, would give the values $-\frac N{T-x}$ and $\frac Nx$ for the derivative of $\log|p|$ at $x$.
 
 \emph{The factor $\frac12$.} We do not know whether \eqref{eq:main} is true for products with arbitrary steps, that is, whether the factor $\frac12$ can be added in Theorem~\ref{thm:products}(a). By Theorem~\ref{thm:progression} this is true if all steps are equal.
 
-\emph{The bound of Remez.} Let $r=|I|/|E|$. Is it true that
+\emph{The bound of Remez.} Let $r=|I|/|E|$. The inequality
 \begin{equation}\label{eq:remez}
 \sup_I|p|\le T_N(2r-1)\,\sup_E|p|
 \end{equation}
-for the sums in Theorem~\ref{thm:progression}? This would contain the inequality of Remez and \eqref{eq:main}. For $N=1$ the answer is yes \cite[Corollary~1.7]{L2}. If $|I|$ is a multiple of the period $2\pi/h$, then the answer is also yes. Indeed, in this case the number $b$ in Remark~\ref{rem:long} satisfies $\frac b4\ge\frac\pi{2r}$, and $1/\sin\frac\pi{2r}\le2r-1$, because $\sin\frac{\pi x}2$ is concave and $\frac x{2-x}$ is convex on $[0,1]$ and both functions have the values $0$ and $1$ at the end points. For general real frequencies \eqref{eq:remez} is false for every $N\ge2$, even for intervals $E$ \cite[Proposition~H]{L1}.
+contains the inequality of Remez and \eqref{eq:main}. In Section~\ref{s:exact} we prove it for all sums in Theorem~\ref{thm:progression}. For $N=1$ it is \cite[Corollary~1.7]{L2}. For general real frequencies \eqref{eq:remez} is false for every $N\ge2$, even for intervals $E$ \cite[Proposition~H]{L1}.
+
+\section{The exact constants for arithmetic progressions}\label{s:exact}
+
+In this section we prove \eqref{eq:remez} for the sums in Theorem~\ref{thm:progression}, and we find the best constant for all values of the parameters. The proof does not use the other sections. Let $N\ge1$ and $h>0$ be fixed, and let $d=2\pi/h$. Let $\mathcal P$ be the set of all functions $p(t)=e^{iat}P(e^{iht})$, where $a\in\R$ and $P$ is a polynomial of degree at most $N$ with complex coefficients. For $0<\beta\le L<\infty$ let $C_N(L,\beta)$ be the smallest number $C$ such that $\sup_I|p|\le C\sup_E|p|$ for all $p\in\mathcal P$, all intervals $I$ of length $L$ and all measurable sets $E\subset I$ of measure $\beta$.
+
+\begin{theorem}\label{thm:exact}
+Let
+\[
+B(L,\beta)=\begin{cases}
+\sin\frac{\pi(2L-\beta)}{2d}\Big/\sin\frac{\pi\beta}{2d}&\text{if }L\le d\text{ and }\beta\ge2L-d,\\[4pt]
+1\Big/\sin\frac{\pi\beta}{2d}&\text{if }L\le d\text{ and }\beta\le2L-d,\\[4pt]
+1\Big/\sin\frac{\pi x}2&\text{if }L>d,\text{ with }K=\lceil\frac Ld\rceil\text{ and }x=\max\bigl\{\frac\beta{Kd},\,1-\frac{L-\beta}{(K-1)d}\bigr\}.
+\end{cases}
+\]
+Then $C_N(L,\beta)=T_N(B(L,\beta))$, and $B(L,\beta)\le\frac{2L}\beta-1$. In particular, \eqref{eq:remez} is true for all $p\in\mathcal P$, all bounded intervals $I$ and all measurable sets $E\subset I$ with $|E|>0$.
+\end{theorem}
+
+If $L$ and $\beta$ are fixed and $h\to0$, then $B(L,\beta)\to\frac{2L}\beta-1$. So the constant in \eqref{eq:remez} cannot be replaced by a smaller one that depends only on $N$ and $|I|/|E|$. For $L=d$ the theorem is due to Tikhonov and Yuditskii \cite[Theorem~1.2]{TY}. For $L=\frac d2$ we have $B=\cot\frac{\pi\beta}{2d}$; for even $N$, real sums and the values of $p$ at the end points of $I$ this case is the theorem of Ganzburg quoted in Section~\ref{ss:literature}. The following proof is independent of these results. It uses Green functions and polarization, that is, the comparison of a set with its images under reflections; see Brock and Solynin \cite{BS} for this method.
+
+\emph{Green functions.} We work on the circle $\R/d\Z$ and identify $t$ with $e^{iht}$. An \emph{arc set} is a finite nonempty union of closed arcs of positive length which is not the whole circle. For an arc set $E$ let $\Omega_E$ be the complement of $\{e^{iht}:t\in E\}$ in the Riemann sphere, and let $G_E$ be the Green function of $\Omega_E$ with pole at $0$, extended by $0$ to the boundary. So $G_E$ is continuous outside $0$, it is positive and harmonic in $\Omega_E\setminus\{0\}$, and $G_E(z)+\log|z|$ is harmonic near $0$. The function $G_E(1/\bar z)$ is the Green function with pole at $\infty$; both functions coincide on the unit circle. Put $g_E(t)=G_E(e^{iht})$.
+
+\begin{lemma}\label{lem:bw}
+Let $E$ be an arc set, $p\in\mathcal P$ and $|p|\le1$ on $E$. Then $|p(t)|\le T_N(\cosh g_E(t))$ for all $t\in\R$.
+\end{lemma}
+
+\begin{proof}
+Fix $t_0$. For a suitable $\gamma$ with $|\gamma|=1$ the function $q(t)=\operatorname{Re}\bigl(\gamma e^{-iNht/2}P(e^{iht})\bigr)$ satisfies $q(t_0)=|p(t_0)|$, and $|q|\le|p|\le1$ on $E$. With $z=e^{iht}$ we have $q(t)=z^{-N/2}R(z)$, where $R(z)=\frac12\bigl(\gamma P(z)+z^N\overline{\gamma P(1/\bar z)}\bigr)$ is a polynomial of degree at most $N$. For $w\in\C$ let $\Phi(w)=\bigl|\log|w+\sqrt{w^2-1}|\bigr|$. This is the Green function of the complement of $[-1,1]$ with pole at $\infty$, extended by $0$. It is even, continuous and subharmonic in $\C$, and $\Phi(w)\le\log(2|w|+1)$. Since $\Phi$ is even, $F(z)=\Phi(z^{-N/2}R(z))$ is well defined and subharmonic for $z\ne0,\infty$, and $F=0$ on $E$. Let $S(z)=\frac N2\bigl(G_E(z)+G_E(1/\bar z)\bigr)$. Near $0$ and $\infty$ the function $F-\frac N2\bigl|\log|z|\bigr|$ is bounded above, and $S-\frac N2\bigl|\log|z|\bigr|$ is bounded. So $F-S$ is subharmonic in $\Omega_E\setminus\{0,\infty\}$ and bounded above near $0$ and $\infty$, and it is $0$ on $E$. By the maximum principle $F\le S$. On the unit circle $S=NG_E$. Hence $|p(t_0)|=q(t_0)\le\cosh F(e^{iht_0})\le\cosh(Ng_E(t_0))=T_N(\cosh g_E(t_0))$.
+\end{proof}
+
+\begin{lemma}\label{lem:onearc}
+Let $E$ be an arc with midpoint $m$ and length $\beta<d$. Then
+\[
+\cosh g_E(t)=\Bigl|\sin\frac{\pi(t-m)}d\Bigr|\Big/\sin\frac{\pi\beta}{2d}\qquad(t\notin E).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $s(t)=\sin\frac{\pi(t-m)}d\big/\sin\frac{\pi\beta}{2d}$ for complex $t$. If $t$ is replaced by $t+d$, then $s(t)$ changes only its sign. So $\Phi(s(t))$ is a function of $z=e^{iht}$, $z\ne0,\infty$. We have $s(t)\in[-1,1]$ if and only if $t$ is real and belongs to $E$ modulo $d$. So $\Phi(s)$ is positive and harmonic in $\Omega_E\setminus\{0,\infty\}$, it is $0$ on $E$, and $\Phi(s)-\frac12\bigl|\log|z|\bigr|$ is bounded near $0$ and $\infty$. By the maximum principle $\Phi(s)=\frac12\bigl(G_E(z)+G_E(1/\bar z)\bigr)$. For real $t\notin E$ this gives $g_E(t)=\Phi(s(t))$. Finally $\cosh\Phi(s)=|s|$ for real $s$ with $|s|\ge1$.
+\end{proof}
+
+\emph{Polarization.} Let $\sigma(t)=2m-t$ be a reflection of the circle. Its two fixed points $m$ and $m+\frac d2$ divide the circle into two open half circles $H$ and $H'=\sigma(H)$. For an arc set $E$ let
+\[
+E^\sigma=\bigl(E\cap\sigma E\cap\overline H\bigr)\cup\bigl((E\cup\sigma E)\cap\overline{H'}\bigr),
+\]
+where isolated points are removed. In words: if exactly one of the points $t\in H$ and $\sigma t$ belongs to $E$, then $E^\sigma$ contains $\sigma t$ and not $t$; the other pairs $\{t,\sigma t\}$ are not changed. So $E^\sigma$ is an arc set, and $|E^\sigma|=|E|$. For bounded domains and poles in the half-space the next lemma is contained in \cite[Corollary~9.1]{BS}. We give a proof for our case.
+
+\begin{lemma}\label{lem:polar}
+$g_{E^\sigma}(t)\ge g_E(t)$ for all $t\in\overline H$.
+\end{lemma}
+
+\begin{proof}
+Let $\ell$ be the line through $0$ and the two fixed points, and let $\sigma$ denote also the reflection of the plane in $\ell$. Let $V$ be the open half-plane that contains $H$, and $\overline V=V\cup\ell\cup\{\infty\}$. Write $G=G_E$ and $D=G_{E^\sigma}$, and let
+\[
+w_1(z)=D(z)-G(z),\quad w_2(z)=D(z)-G(\sigma z),\quad w_3(z)=\tfrac12\bigl(D(z)+D(\sigma z)-G(z)-G(\sigma z)\bigr).
+\]
+The singularities at $0$ cancel. So these functions are continuous on the sphere, and they are harmonic outside the unit circle, also at $0$ and $\infty$. Let $-\mu$ be the smallest value of the three functions on $\overline V$. We show that $\mu\le0$. Then $w_1\ge0$ on $\overline V$, and this is the assertion. Suppose that $\mu>0$, and let first $z\in H$.
+
+(i) If $z,\sigma z\notin E$, then $z,\sigma z\notin E^\sigma$, and all three functions are harmonic near $z$.
+
+(ii) If $z,\sigma z\in E$, then $G(z)=G(\sigma z)=0$, and so $w_1,w_2,w_3\ge0$ at $z$.
+
+(iii) If $z\notin E$ and $\sigma z\in E$, then $z\notin E^\sigma$, $\sigma z\in E^\sigma$ and $D(\sigma z)=G(\sigma z)=0$. So $w_2(z)=D(z)\ge0$ and $w_3(z)=\frac12w_1(z)\ge-\frac\mu2$, and $w_1$ is harmonic near $z$.
+
+(iv) If $z\in E$ and $\sigma z\notin E$, then $z\notin E^\sigma$, $\sigma z\in E^\sigma$ and $D(\sigma z)=G(z)=0$. So $w_1(z)=D(z)\ge0$ and $w_3(z)=\frac12w_2(z)\ge-\frac\mu2$, and $w_2$ is harmonic near $z$.
+
+Therefore, if some $w_j$ takes the value $-\mu$ at a point of $V$, on the unit circle or not, then $w_j$ is harmonic near this point. By the minimum principle $w_j=-\mu$ near this point, and then in $V\cap\{|z|<1\}$ or in $V\cap\{|z|>1\}$. By continuity $w_j=-\mu$ at $0$ or at $\infty$. So in every case the value $-\mu$ is taken at a point $z_1\in\ell\cup\{\infty\}$. There $\sigma z_1=z_1$ and $w_1=w_2=w_3$. Hence $w_3(z_1)=-\mu$.
+
+Since $w_3(\sigma z)=w_3(z)$, the number $-\mu$ is the smallest value of $w_3$ on the whole sphere. The point $z_1$ does not belong to $E$, because $w_3=D\ge0$ on $E\cap\ell$. If $z_1$ is on the unit circle, then $z_1=\sigma z_1\notin E$, and so $z_1\notin E^\sigma$. Thus in all cases $w_3$ is harmonic near $z_1$, and it is constant there. So $w_3=-\mu$ in $\{|z|<1\}$ or in $\{|z|>1\}$, and by continuity on the unit circle. But $w_3\ge-\frac\mu2$ at the points of $E$ outside $\ell$, by (ii), (iii), (iv) and the symmetry of $w_3$. This is a contradiction.
+\end{proof}
+
+\emph{Moving the arcs.} Let $M\ge1$ be an integer and $\eta=\frac dM$. The arcs $[j\eta,(j+1)\eta]$, $j\in\Z$, are called \emph{cells}. A \emph{grid set} is an arc set that is a union of cells. A reflection $\sigma(t)=2m-t$ with $2m\in\eta\Z$ maps cells to cells. Then $E^\sigma$ is a grid set for every grid set $E$.
+
+\begin{lemma}\label{lem:move}
+Let $E$ be a grid set, $|E|=\beta$ and $0\notin E$.
+\begin{enumerate}
+\item[(a)] We have $\cosh g_E(0)\le1\big/\sin\frac{\pi\beta}{2d}$.
+\item[(b)] Let $0<\lambda<d$ be a multiple of $\eta$, let $E\subset[\lambda,d]$, and let $\omega=d-\lambda-\beta\le\lambda$. Then $g_E(0)\le g_{E_0}(0)$ for $E_0=[\lambda,\lambda+\beta]$, that is, $\cosh g_E(0)\le\sin\frac{\pi(2\lambda+\beta)}{2d}\big/\sin\frac{\pi\beta}{2d}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $E_*$ be the arc with midpoint $\frac d2$ and length $\beta$. If we replace $\eta$ by $\frac\eta2$, then $E$ remains a grid set, and $E_*$ is one. There are finitely many grid sets of measure $\beta$. Among those grid sets $F$ of measure $\beta$ for which $g_F(0)$ is as large as possible we choose one for which $|F\cap E_*|$ is as large as possible. We show that $F=E_*$; then Lemma~\ref{lem:onearc} gives (a). Suppose that $F\ne E_*$. Then there are cells $A\subset F$ and $A'\subset E_*$ whose interiors do not meet $E_*$ and $F$, respectively. Let $\sigma$ be the reflection with $\sigma(A)=A'$, and let $H$ be the half circle with $A\subset\overline H$. Interior points of $A'\subset E_*$ are closer to $\frac d2$ than their images in $A$. So $\frac d2\in H'$, and therefore $0\in H$. By Lemma~\ref{lem:polar} $g_{F^\sigma}(0)\ge g_F(0)$. If $t\in H\cap E_*$, then $\sigma t$ is closer to $\frac d2$ than $t$, and so $\sigma t\in E_*$. So no pair $\{t,\sigma t\}$ loses points in $E_*$ if we pass from $F$ to $F^\sigma$, and the pairs with $t$ in the interior of $A$ win one. Hence $|F^\sigma\cap E_*|\ge|F\cap E_*|+\eta$. This contradicts the choice of $F$.
+
+(b) If $\omega=0$, then $E=[\lambda,d]$ contains $d\equiv0$. So $\omega>0$ and $g_{E_0}(0)>0$. Among those grid sets $F\subset[\lambda,d]$ of measure $\beta$ for which $g_F(0)$ is as large as possible we choose one for which $|F\cap E_0|$ is as large as possible. We show that $F=E_0$; the formula is Lemma~\ref{lem:onearc}. Suppose that $F\ne E_0$. Let $[w-\eta,w]$ be the last cell of $F$ in $[\lambda,d]$. Then $w<d$, because $g_F(0)>0$, and $w-\eta\ge\lambda+\beta$, because $|F|=|E_0|$ and $F\ne E_0$. There is a cell $[x,x+\eta]\subset E_0$ whose interior does not meet $F$. The reflection $\sigma(t)=x+w-t$ interchanges these two cells. Its fixed points are $c=\frac{x+w}2$ and $c-\frac d2$. We have $2c=x+w>2\lambda+\beta\ge\lambda+\omega+\beta=d$, so $\frac d2<c<d$. Let $H=(c,c+\frac d2)$. This half circle contains $d\equiv0$. So $g_{F^\sigma}(0)\ge g_F(0)$ by Lemma~\ref{lem:polar}.
+
+We show that $F^\sigma\subset[\lambda,d]$. Let $0<t<\lambda$. Then $t\notin F$. If $t\in\overline H$, it follows that $t\notin F^\sigma$. Otherwise $c-\frac d2<t<\lambda$, and $\sigma t=x+w-t\in(w,c+\frac d2)$ because $x\ge\lambda$. Neither $(w,d]$ nor $(d,c+\frac d2)\equiv(0,c-\frac d2)\subset(0,\lambda)$ meets $F$. So $\sigma t\notin F$, and again $t\notin F^\sigma$.
+
+The midpoint $\lambda+\frac\beta2$ of $E_0$ belongs to $H'=(c-\frac d2,c)$, because $2c>2\lambda+\beta$ and $2c-d=x+w-d<x<\lambda+\beta<2\lambda+\beta$. So if $t\in H\cap E_0$, then $\sigma t$ is closer to this midpoint than $t$, and $\sigma t\in E_0$. As in (a), no pair $\{t,\sigma t\}$ loses points in $E_0$. The interior points $t$ of the last cell belong to $H$, because $c\le w-\eta$. They are in $F$ and not in $E_0$, and their images are in $E_0$ and not in $F$. So $|F^\sigma\cap E_0|\ge|F\cap E_0|+\eta$. This contradicts the choice of $F$.
+\end{proof}
+
+\emph{Proof of Theorem \textup{\ref{thm:exact}}: the upper bound for $L\le d$.} Let $p\in\mathcal P$, $E\subset I$, $|I|=L$ and $|E|=\beta$. The function $B(L,\cdot)$ is continuous on $(0,L]$, and $E$ contains closed sets whose measure is as close to $\beta$ as we like. So we may assume that $E$ and $I$ are closed. We may also assume that $p\not\equiv0$ and $\sup_E|p|=1$. Let $t_0$ be a maximum point of $|p|$ in $I$. We may assume that $|p(t_0)|>1$ and, after a translation, that $t_0=0$. Now regard $E$ and $I$ as subsets of the circle. Since $|p|$ has the period $d$, the point $0$ does not belong to $E$. Let $M$ be large, $\eta=\frac dM$, and let $E_M$ be the union of all cells that meet $E$. Then $E\subset E_M$, $0\notin E_M$, $\beta_M:=|E_M|\to\beta$ and $1+\eps_M:=\sup_{E_M}|p|\to1$ as $M\to\infty$. By Lemma~\ref{lem:bw}
+\[
+\max_I|p|=|p(0)|\le(1+\eps_M)\,T_N(\cosh g_{E_M}(0)).
+\]
+If $\beta\le2L-d$, then the assertion follows from Lemma~\ref{lem:move}(a) for $M\to\infty$. Let $\beta>2L-d$, that is, $\omega:=L-\beta<\lambda:=d-L$. The complement of $I$ is an open arc $(e,e+\lambda)$ with $0\le e$ and $e+\lambda\le d$. Let $e_M$ be the smallest multiple of $\eta$ in this arc, and let $e_M+\lambda_M$ be the largest one. The cells between these two points do not meet $E$. So $E_M$ does not meet $(e_M,e_M+\lambda_M)$, and $\lambda_M\to\lambda$.
+
+We move this free arc to the point $0$. Let $\sigma(t)=e_M-t$, and let $H$ be the half circle that contains $0$; its end points are $-\frac{d-e_M}2$ and $\frac{e_M}2$. Let $-\lambda_M<t<0$. Then $\sigma t\in(e_M,e_M+\lambda_M)$, and so $\sigma t\notin E_M$. If $t\in\overline H$, it follows that $t\notin E_M^\sigma$. If $t\notin\overline H$, then $-\lambda_M<t<-\frac{d-e_M}2$. Hence $e_M\le d-\lambda_M<t+d<\frac{d+e_M}2<e_M+\lambda_M$, so $t\notin E_M$, and again $t\notin E_M^\sigma$. So the grid set $E'=-E_M^\sigma$ is contained in $[\lambda_M,d]$, and $g_{E'}(0)=g_{E_M^\sigma}(0)\ge g_{E_M}(0)>0$ by Lemma~\ref{lem:polar}. In particular $0\notin E'$. For large $M$ we have $d-\lambda_M-\beta_M\le\lambda_M$, and Lemma~\ref{lem:move}(b) gives
+\[
+\cosh g_{E_M}(0)\le\sin\frac{\pi(2\lambda_M+\beta_M)}{2d}\Big/\sin\frac{\pi\beta_M}{2d}\longrightarrow\sin\frac{\pi(2d-2L+\beta)}{2d}\Big/\sin\frac{\pi\beta}{2d}=B(L,\beta).
+\]
+
+\emph{The upper bound for $L>d$.} Let $X$ be the set $E$ modulo $d$, and let $\xi=|X|$. Let $\ell=L-(K-1)d$; then $0<\ell\le d$. The points of an arc of length $\ell$ have $K$ representatives in $I$, and the other points of the circle have $K-1$, up to end points. So $\beta\le K\xi$ and $\beta\le(K-1)\xi+\ell$. This means that $\xi\ge\max\{\frac\beta K,\frac{\beta-\ell}{K-1}\}=dx$. Since $|p|$ has the period $d$, the case $L=d$ gives
+\[
+\sup_\R|p|\le T_N\Bigl(1\Big/\sin\frac{\pi\xi}{2d}\Bigr)\sup_E|p|\le T_N\Bigl(1\Big/\sin\frac{\pi x}2\Bigr)\sup_E|p|.
+\]
+
+\emph{The lower bound.} For $0<b\le d$ let
+\[
+Y_b(t)=T_N\Bigl(\sin\frac{\pi(t-b/2)}d\Big/\sin\frac{\pi b}{2d}\Bigr).
+\]
+Since $T_N$ contains only powers of the parity of $N$, $Y_b$ is a linear combination of the functions $e^{i(k-N/2)ht}$, $0\le k\le N$. So $Y_b\in\mathcal P$. We have $|Y_b|\le1$ on $[0,b]$.
+
+Let $L\le d$, $I=[0,L]$ and $E=[0,\beta]$. If $\beta\ge2L-d$, then $Y_\beta(L)=T_N(B(L,\beta))$. If $\beta\le2L-d$, then the point $\frac{d+\beta}2$ belongs to $I$, and there $|Y_\beta|=T_N(1/\sin\frac{\pi\beta}{2d})$.
+
+Let $L>d$, $I=[0,L]$ and $b=xd$, and let $E$ be the set of all $t\in I$ that belong to $[0,b]$ modulo $d$. If $b\le\ell$, then $b=\frac\beta K$ and $|E|=Kb=\beta$. If $b>\ell$, then $b=\frac{\beta-\ell}{K-1}$ and $|E|=(K-1)b+\ell=\beta$. In both cases $|Y_b|\le1$ on $E$, and the value of $|Y_b|$ at $\frac{d+b}2\in I$ is $T_N(1/\sin\frac{\pi x}2)$.
+
+\emph{The inequality $B(L,\beta)\le\frac{2L}\beta-1$.} If $L\le d$ and $\beta\ge2L-d$, then it is true, because $\frac{\sin y}y$ decreases on $(0,\frac\pi2]$. If $L\le d$ and $\beta\le2L-d$, then $\sin\frac{\pi\beta}{2d}\ge\frac\beta d$ and $d\le2L-\beta$, and so $B(L,\beta)\le\frac{2L-\beta}\beta$. Let $L>d$. Since $\sin\frac{\pi x}2\ge x$, it is enough to show that $x\ge\frac\beta{2L-\beta}$. This is true if $2L-\beta\ge Kd$, because $x\ge\frac\beta{Kd}$. Otherwise $2L-\beta<Kd\le2(K-1)d$, and
+\[
+x\ge1-\frac{L-\beta}{(K-1)d}\ge1-\frac{2(L-\beta)}{2L-\beta}=\frac\beta{2L-\beta}.\qquad\qed
+\]
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{TY}
 
+\bibitem[Ak]{Ak}
+M.~A.~Akt\"urk, \emph{Generalization of the classical polynomial inequalities for several intervals case}, Ph.D. thesis, Fatih University, Istanbul, 2014; no.~382767 of the national thesis center of Turkey.
+
 \bibitem[An]{An}
 V.~V.~Andrievskii, \emph{A note on a Remez-type inequality for trigonometric polynomials}, J. Approx. Theory \textbf{116} (2002), no.~2, 416--424.
+
+\bibitem[BS]{BS}
+F.~Brock and A.~Yu.~Solynin, \emph{An approach to symmetrization via polarization}, Trans. Amer. Math. Soc. \textbf{352} (2000), no.~4, 1759--1796.
 
 \bibitem[Fr]{Fr}
 O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov inequality}, preprint, arXiv:2606.24823 (2026).
 
-\bibitem[Ga]{Ga}
+\bibitem[Ga1]{Ga1}
+M.~I.~Ganzburg, \emph{Polynomial inequalities on measurable sets and their applications}, Constr. Approx. \textbf{17} (2001), no.~2, 275--306.
+
+\bibitem[Ga2]{Ga}
 M.~I.~Ganzburg, \emph{On a Remez-type inequality for trigonometric polynomials}, J. Approx. Theory \textbf{164} (2012), no.~9, 1233--1237.
+
+\bibitem[GT]{GT}
+D.~V.~Gorbachev and S.~Yu.~Tikhonov, \emph{Remez inequality in $L^p$}, preprint, hexagon:2612.11544v1 (2026), \url{https://hexagonmath.org/2612.11544v1}.
 
 \bibitem[L1]{L1}
 Curated by Paata Ivanisvili, \emph{On the sharp constant in Tur\'an's lemma for exponential sums}, companion preprint, version~1.1, 2026.
 
 \bibitem[L2]{L2}
 Curated by Paata Ivanisvili, \emph{The exact $L^2$ form of Tur\'an's lemma and the constant $4$}, companion preprint, version~1, 2026.
+
+\bibitem[LA]{LA}
+A.~Lukashov and M.~A.~Akt\"urk, \emph{Remez type inequality for trigonometric polynomials on an interval}, AIP Conf. Proc. \textbf{1470} (2012), 42--44.
+
+\bibitem[Le]{Le}
+G.~Letac, \emph{Which functions preserve Cauchy laws?}, Proc. Amer. Math. Soc. \textbf{67} (1977), no.~2, 277--286.
 
 \bibitem[Na1]{N1}
 F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap. Nauchn. Sem. POMI \textbf{201} (1992), 117--123 (Russian); English transl., J. Math. Sci. (N.Y.) \textbf{78} (1996), no.~2, 195--198.

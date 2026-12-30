@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+Theorem 1.1, factor 1/2          N=1: coarse 0.9975, fine grid 0.9862 at s=5.91e-04, |E|/|I|=0.001
+Theorem 1.1, factor 1/2          N=2: coarse 0.9784, fine grid 0.9736 at s=1.23e-04, |E|/|I|=0.031
+Theorem 1.1, factor 1/2          N=3: coarse 0.8509, fine grid 0.8522 at s=8.66e-04, |E|/|I|=0.258
+Theorem 1.1, factor 1/2          N=4: coarse 0.8333, fine grid 0.8338 at s=1.23e-04, |E|/|I|=0.295
+Theorem 1.1, factor 1/2          N=6: coarse 0.6676, fine grid 0.6680 at s=1.23e-04, |E|/|I|=0.531
+Theorem 1.2(b), factor 1/2       N=1: coarse 1.0142, fine grid 0.9943 at s=5.69e-04, |E|/|I|=0.001
+Theorem 1.2(b), factor 1/2       N=2: coarse 0.9774, fine grid 0.9792 at s=1.57e-04, |E|/|I|=0.035
+Theorem 1.2(b), factor 1/2       N=3: coarse 0.9124, fine grid 0.9130 at s=1.23e-04, |E|/|I|=0.144
+Theorem 1.2(b), factor 1/2       N=4: coarse 0.7827, fine grid 0.7832 at s=1.40e-04, |E|/|I|=0.287
+Theorem 1.2(b), factor 1/2       N=6: coarse 0.6519, fine grid 0.6541 at s=1.21e-04, |E|/|I|=0.518
+Theorem 1.2(a), no factor 1/2    N=1: coarse 0.4988, fine grid 0.4920 at s=5.23e-04, |E|/|I|=0.001  (with the factor 1/2 it would be 0.9840)
+Theorem 1.2(a), no factor 1/2    N=2: coarse 0.6656, fine grid 0.6649 at s=2.70e-04, |E|/|I|=0.044  (with the factor 1/2 it would be 0.9402)
+Theorem 1.2(a), no factor 1/2    N=3: coarse 0.6266, fine grid 0.6267 at s=3.50e-04, |E|/|I|=0.177  (with the factor 1/2 it would be 0.7896)
+Theorem 1.2(a), no factor 1/2    N=4: coarse 0.6220, fine grid 0.6222 at s=1.82e-04, |E|/|I|=0.289  (with the factor 1/2 it would be 0.7399)
+Theorem 1.2(a), no factor 1/2    N=6: coarse 0.5148, fine grid 0.5147 at s=1.92e-03, |E|/|I|=0.726  (with the factor 1/2 it would be 0.5777)

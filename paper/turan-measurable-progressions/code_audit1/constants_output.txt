@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+4G/pi - log pi = 0.0215137302739
+partial sum k<50 of G: 0.9159156092 > 0.9159: True  4*0.9159/3.1416 = 1.1661574  log 3.1416 = 1.1447322
+r(0.01)/delta^2 = 0.093251942
+r(0.3)/delta^2 = 0.093653881
+r(0.7)/delta^2 = 0.095546814
+r(0.999)/delta^2 = 0.0982396
+example, delta=0.05: direct 0.0217468866946, formula 0.0217468866946
+example, delta=0.5: direct 0.0451111787551, formula 0.0451111787551
+example, delta=0.95: direct 0.109692684999, formula 0.109692684999
+max of (6.9) = 1.3229646 at zeta = 0.47  sqrt(16/(pi e)) = 1.3687931  log 4 = 1.3862944
+G(1/2) = 0.027109375  G'(1/2) = -0.38171875  min G on [0,1/2] = 0.027109375
+pi^2/15 = 0.65797363  pi e = 8.5397342  (log 4)^2 = 1.9218121  pi^2/24 = 0.41123352  0.3*pi^2/4 = 0.74022033
+Chebyshev identities and comparisons: True
+potential at 0.0 0.0; potential at 0.2 0.0; potential at 0.5 0.0; potential at 1.0 -inf; 

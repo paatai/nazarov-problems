@@ -2,16 +2,57 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/turan-measurable-progressions (problem N129)
 
-Status: DRAFT, paper audit pending.
+Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied). **Section 10 is new and was not part of the audited text: one proof, to be read by a second reader.**
 
-"Turán's lemma for measurable sets: arithmetic progressions and products". **Version 1.1**, 29 December 2026, 21:37 PT, 12 pages, amsart, 10 references. Problem N129. Target: `targets/turan-measurable-sharp`.
+"Turán's lemma for measurable sets: arithmetic progressions and products". **Version 1.2**, 29 December 2026, 23:03 PT, 16 pages, amsart, 16 references. Problem N129. Target: `targets/turan-measurable-sharp`.
 
 | file | md5 |
 |---|---|
-| main.tex | 43e3da86c8f1ebd6ee07ebca3364da80 |
-| main.pdf | dcd1bb294d8b80db1bac988183389b99 (contains a time stamp) |
+| main.tex | c657d67ca594e38662c32958bc690e24 |
+| main.pdf | 024a8de16803269d5e1b262017f4ec14 (contains a time stamp) |
+| AUDIT_paper_1.md | bae18c445b9f64f2591d977a270385a4 |
+| AUDIT_paper_2.md | 58e6df8082f96652f5caffb2a2714a9f |
 
-Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull boxes.
+Both audits read version 1.1 (md5 43e3da86c8f1ebd6ee07ebca3364da80). Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull boxes. All numbers of statements and equations of version 1.1 are unchanged (69 labels compared).
+
+## Fixes of the two paper audits (A1, A2) in version 1.2
+
+| fix | place in version 1.2 |
+|---|---|
+| A1 Issue 1 = A2 m2 (overclaim "all sums of this type") | Section 1.1, last sentences |
+| A1 Issue 2 = A2 m1 (polynomials are not always extremal for intervals) | Section 1.1, second paragraph |
+| A1 Issue 3, A2 M1 (literature on intervals shorter than the period: Ganzburg 2001, Lukashov–Aktürk 2012, Aktürk 2014) | Section 1.3, new paragraph "Other intervals"; conjecture of Ganzburg in "One period" |
+| A1 Issue 5 (Nazarov's Theorem 1.4 holds for arbitrary integer frequencies) | Section 1.3, "One period" |
+| A1 Issue 6 ("exactly as the polynomial") | Section 9, after Proposition 9.1 |
+| A1 Issue 7 = A2 c1 (\|f\| constant) | Lemma 3.2 with proof, Section 5.2 |
+| A2 c2 (modulus of a monic polynomial) | proof of Lemma 2.2 |
+| A1 Issues 8, 9, A2 M1 (sheet), A2 c3 (STATUS.md) | sheet N129; this file |
+| coordinator: abstract without n ≥ 2 | abstract, first sentence |
+| A1 O4 (preprint of Gorbachev and Tikhonov, 29 December 2026) | Section 1.3, "One period" |
+| A2 optional 1 (Theorem 1.2(a) is strict), checked by the merger | end of Section 6.2 |
+| A2 optional 3 (credit for Lemma 6.1(a): Letac), checked by the merger | proof of Lemma 6.1(a) |
+| A1 O1 (answer to the question (9.1)) | new Section 10; Sections 1.2, 1.3 and 9 changed accordingly |
+
+**Not applied.** A1 Issue 4: it said that Ganzburg 2001 could not be consulted. The paper has now been read by A2 and by the merger. It has no explicit constant for general real frequencies, so the sentence on Nazarov's 316 stays. A2 M1, one sentence on h\|I\| → 0, and A2 optional 2: superseded by Section 10. A2 optional 4 (DOIs), A1 O2 and O3 (shorter proofs), A1 O5: not needed.
+
+## Section 10 (new): what is proved, and who has checked it
+
+| statement | origin | checked by |
+|---|---|---|
+| Theorem 10.1 (exact constants for all N, h, \|I\|, \|E\|; the inequality of Remez for all progressions) | A1 (O1), 29 December 2026 | A1 only: **one proof, to be read by a second reader** |
+| Lemma 10.2 (Bernstein and Walsh), Lemma 10.3 (one arc) | known facts, proofs by A1 | A1 only |
+| Lemma 10.4 (polarization of Green functions) | known (Brock and Solynin, Corollary 9.1, for bounded domains and poles in the half-space); proof by A1 | A1 only |
+| Lemma 10.5 (moving the arcs) | A1 | A1 only |
+
+Statement for the second reader: `blind_inputs/n129_O1_statement.md`. Numerical tests (`code_audit1/`): `green_polarization.py` (Lemma 10.4: 2,660 configurations; bound for g_E: 5,385 sets), `exact_lp.py` (Theorem 10.1: 4,425 sets, N ≤ 5, quotients at most 1.00005, equality in the predicted cases). Agreement with the literature: L = d (Tikhonov–Yuditskii), L = d/2 at an end point (Ganzburg 2001, Theorem 3.4, compared with the text). Not known to us: what Lukashov and Aktürk prove for L < d (abstracts only); so the paper does not say that Theorem 10.1 is new.
+
+Points to attack first: Lemma 10.4, the points of the unit circle and of the line ℓ; Lemma 10.5(b), F^σ ⊂ [λ, d]; the step that moves the free arc to 0; the limit M → ∞.
+
+*After a positive second reading:* one sentence can be added to the abstract: "For these sums we also find the best constant for all values of |I| and |E|; it is at most the constant of Remez for algebraic polynomials of degree n−1." On the sheet the words "is still to be read by a second reader" can then be replaced. *If a gap is found:* delete Section 10 and restore the four places of version 1.1 listed in CHANGES.md under "Section 10".
+
+# Older records (version 1.1, 29 December 2026)
+
+They were written before the paper audits. Since then both paper auditors have read the whole of version 1.1, also the "new wording by the integrator" and the points listed at the end, and found all of it correct. Ganzburg 2001 has been opened (point 8).
 
 ## Changes since version 1 (21:08 PT, md5 05974c7891285e65e0ac2db361e7a119)
 

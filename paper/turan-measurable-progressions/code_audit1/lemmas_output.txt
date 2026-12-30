@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Lemma 3.2: violations 0, smallest difference 1.24e-06, in the strict range 6.27e-05, (3.5) for L = d: -2.81e-14
+Lemma 6.1(a): largest error 2.4e-06 (grid 2.5e-6)
+Lemma 6.1(b): largest quotient left/right = 0.9877
