@@ -1,0 +1,7 @@
+# Curated by Paata Ivanisvili
+A=2.0 quoted constants=10.0: all inequalities hold for Z=10^35 (and for the larger ones tested: True); last failing before that: ['L9.9 local theorem']
+A=2.0 quoted constants=1.0e+4: all inequalities hold for Z=10^38 (and for the larger ones tested: True); last failing before that: ['L9.9 local theorem']
+A=2.0 quoted constants=1.0e+8: all inequalities hold for Z=10^43 (and for the larger ones tested: True); last failing before that: ['L9.9 local theorem']
+A=316.0 quoted constants=10.0: all inequalities hold for Z=10^36 (and for the larger ones tested: True); last failing before that: ['L9.6 final']
+A=316.0 quoted constants=1.0e+4: all inequalities hold for Z=10^39 (and for the larger ones tested: True); last failing before that: ['L9.6 final']
+A=316.0 quoted constants=1.0e+8: all inequalities hold for Z=10^43 (and for the larger ones tested: True); last failing before that: ['L9.6 final', 'L9.9 local theorem']

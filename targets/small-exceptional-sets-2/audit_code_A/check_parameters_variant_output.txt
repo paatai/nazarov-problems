@@ -1,0 +1,5 @@
+C7 = 1.41771, C10 = 100.428, C11 = 13.5914, C12 = 201.855
+C6=100 C8=1000 C9=1000 : all inequalities hold for Q = 10^46 on the whole L-grid (n = Q^4 L^8)
+   last inequalities to fail at Q = 10^45: ['j6 Theorem B']
+C6=1e+06 C8=1e+12 C9=1e+12 : all inequalities hold for Q = 10^56 on the whole L-grid (n = Q^4 L^8)
+   last inequalities to fail at Q = 10^55: ['j6 Theorem B']

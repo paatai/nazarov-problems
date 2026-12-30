@@ -2,7 +2,68 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/small-exceptional-sets
 
-**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
+**Status: version 2, new section: draft (30 December 2026, 12:09 PT).** Version 1 is final (two independent paper audits); its record stands below, unchanged. Version 2 adds Section 9 (the power rate) with Theorem 1.4 and Corollary 1.5. Two paper audits of the new parts are pending. (Until then this file does not contain the word for a finished paper in capital letters, so the scripts list the paper as "in preparation".)
+
+*Turán's lemma with a small exceptional set*. Problem N234 (solved on 29 December 2026; version 2 improves the rate only). Targets: `targets/small-exceptional-sets`, `targets/small-exceptional-sets-2`.
+
+| | |
+|---|---|
+| Pages | 27 (version 1: 18), 17 references, `amsart` |
+| `main.tex` | md5 `612c07025260037f102de440acd9434b`; base: version 1, md5 `e70763daad7cd56437f16b6c62642ae3` |
+| `main.pdf` | md5 `eb1152b28bd1045431003c7528b540f6` (contains a time stamp) |
+| Changes | `REVISIONS.md`, `version1_to_version2.diff` |
+| Program | `code/check_power_rate.py` and its output: all inequalities "for large Z" of Section 9; evidence only |
+
+Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no undefined references, no overfull boxes.
+
+## New statements of version 2
+
+- **Theorem 1.4.** sup_I|P| ≤ Cn·exp{Cx^{1/21}(log(e/x))^{2/3}n}·sup_{I∖E}|P| for all n ≥ 1, all sums P of n exponentials with real frequencies, all 0 < x ≤ 1/2 and all measurable E ⊂ I with |E| ≤ x.
+- **Corollary 1.5.** For all n ≥ 1 and |E| ≤ x ≤ 1/10 the exponent Cn/log(1/x) is possible, for the sup norm and (with C_q) for the L^q norms, 0 < q < ∞. For the sup norm this order is optimal by (1.6).
+- **Theorem 9.1.** sup_I|P| ≤ e^{4βn}·sup_{I∖E}|P| for 0 < β ≤ 1/2, n ≥ Cβ^{−8}, |E| ≤ cβ^{21}(log(e/β))^{−14}.
+
+Quoted for Section 9: Nazarov's Theorem 1.5 of 1993; Theorem 1.4 and Proposition 4.3 of `paper/zygmund-exponent-one` (N133, version 1.2, final); Erdélyi's Nikolskii inequality with the factor πn/2 (only for the small n in Theorem 1.4). There is no circle: the paper on N133 mentions this paper only in its introduction and in a remark on examples; its proofs do not use it.
+
+## Points for the two paper audits
+
+The mathematics of Section 9 was checked twice in another form (`targets/small-exceptional-sets-2`: hostile audit VALID, blind reconstruction PROVED at level 2). The text of Section 9 is a shortened form, written by the integrator; the following points are new in it. They should be attacked first.
+
+1. *Section 9.2.* Are (9.1) and Lemma 7.1 really the only places where Q, K, ϱ and x(β) enter in Sections 3 and 5 and in the proof of Proposition 7.2?
+2. *Order of the constants, (9.3) and (9.4).* Everything "for large Z" must be independent of β, n, P, E, and C_9, C_10, C_11 must not depend on Z.
+3. *Lemma 9.4*, one lemma for all growth estimates: the ranges of i and l, the case l = 1 > j, |τ| > 1, and the constant C_11.
+4. *Lemma 9.5*: the choice of the largest bad index l.
+5. *Lemma 9.6*: few terms (12DM), the thin set S′ (constants 0.95, 0.04, ζ), the final orders; the exponent 14 comes from here.
+6. *Lemma 9.7*: the Fejér partition F_v, the frequencies of F_v for |v| ≥ 2, j = 0; the number m_0.
+7. *Lemma 9.8*: the two cases, the error 2e^{ℓ−2κM}, the covering with multiplicity 2; the size of θ comes from here.
+8. *Section 9.8*: the choice of a and b and the properties (a)–(c); Lemma 9.9 (contradiction argument; M_{j_*} may be as small as 1; the exponent 7 comes from here).
+9. *Proposition 9.10*: μ−ℓ_j ≤ ℓ_*+g_j/8 for all j > j_*; the lower bound for y; the total loss.
+10. *Lemma 9.11*: κ_0 = r/2.
+11. *Theorem 1.4 and Corollary 1.5*: small n, and the claim that the proof of Theorem 1.3 works with ψ(x) = 1/log(1/x).
+12. *Sections 1.1, 1.2, 10.1, 10.2*: exact credit, no exaggeration.
+
+## Origin of the new parts, and who has checked them
+
+Hs = hostile audit, Bs = blind reconstruction of the target `small-exceptional-sets-2`; I = the integrator.
+
+| Paper | Source | Checked by |
+|---|---|---|
+| Theorem 9.1 | constructor, Theorem P (with e^{5βn}) | Hs, Bs, I |
+| Lemma 9.2 | constructor, Lemma A | Hs, Bs, I |
+| Lemma 9.3 | Hs, Lemma B′ (from N133, Proposition 4.3) | I |
+| Lemmas 9.4, 9.5 | constructor, Lemmas 1, 2 and a part of Lemma 6; joined by I | Hs, Bs (original form), I |
+| Lemmas 9.6, 9.7 | constructor, Lemmas 3, 4; partition with the Fejér kernel by I | Hs, Bs (original form), I |
+| Lemma 9.8 | constructor, Lemma 5 | Hs, Bs, I |
+| Section 9.8, Lemma 9.9 | constructor, Lemma 6; proof by contradiction as in Bs; choice of a, b by I | Hs, Bs (original form), I |
+| Proposition 9.10 | constructor, Proposition 7; bookkeeping of version 1 (proposed by Hs, K5) | Hs, Bs (original form), I |
+| Lemma 9.11 | constructor, Lemma 8 | Hs, Bs, I |
+| Theorem 1.4, Corollary 1.5, Remark 9.12 | Hs, Additions 1–3; proof of Corollary 1.5 changed by I | Hs, I |
+| Remark 9.13, Sections 1 and 10 (changes) | I | — |
+
+---
+
+# Record of version 1 (final; the file STATUS.md of version 1 without its title)
+
+**Version 1: final (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
 *Turán's lemma with a small exceptional set*. Version 1, 29 December 2026, 19:14 PT. Problem N234 (Nazarov's page of unsolved problems, problem 6): the answer is yes. Target: `targets/small-exceptional-sets`.
 
