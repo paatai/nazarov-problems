@@ -58,7 +58,7 @@ Let $f_n$ be the random Gaussian spherical harmonic of degree $n$ on the two-dim
 \section{Introduction}\label{s:intro}
 
 \subsection{Large nodal components}\label{ss:question}
-Let $f_n$ be the random spherical harmonic of degree $n$, the centred Gaussian function on the unit sphere of $\R^3$ with covariance $P_n(\cos\angle(\xi,\xi'))$, $P_n$ the Legendre polynomial. Almost surely its zero set consists of finitely many smooth closed curves, the \emph{nodal components}. Let $N_R(f_n)$ be the number of nodal components of diameter at least $R/n$. Nazarov and Sodin \cite[Question~6.2]{NS10} asked for the mean of this number, in particular for $R=n^{1-\alpha}$ with $0<\alpha<1$. The percolation heuristics of Bogomolny and Schmit \cite{BS07} suggests $\E N_R(f_n)=n^2R^{-2+o(1)}$. The local limit of $f_n$ at the scale $1/n$ is the \emph{random plane wave} $F$, the centred stationary Gaussian field on $\R^2$ with covariance $J_0(|x-y|)$. Let $N_R(T;F)$ be the number of components of $\{F=0\}$ of diameter at least $R$ in the disc $\{|x|<T\}$.
+Let $f_n$ be the random spherical harmonic of degree $n$, the centred Gaussian function on the unit sphere of $\R^3$ with covariance $P_n(\cos\angle(\xi,\xi'))$, $P_n$ the Legendre polynomial. Almost surely its zero set consists of finitely many smooth closed curves, the \emph{nodal components}. Let $N_R(f_n)$ be the number of nodal components of diameter at least $R/n$. Nazarov and Sodin \cite[Question~6.2]{NS10} asked: ``Estimate the mean number of large components of the nodal set whose diameter is much bigger than $1/n$. For instance, of those whose diameter is comparable to $n^{-\alpha}$ with $0<\alpha<1$.'' We study $\E N_R(f_n)$, in particular for $R=n^{1-\alpha}$. The percolation heuristics of Bogomolny and Schmit \cite{BS07} suggests $\E N_R(f_n)=n^2R^{-2+o(1)}$. The local limit of $f_n$ at the scale $1/n$ is the \emph{random plane wave} $F$, the centred stationary Gaussian field on $\R^2$ with covariance $J_0(|x-y|)$. Let $N_R(T;F)$ be the number of components of $\{F=0\}$ of diameter at least $R$ in the disc $\{|x|<T\}$.
 
 In the first part of this work \cite{FPP} we proved $c\,n^2R^{-C}\le\E N_R(f_n)\le C\,n^2R^{-1-c}$ for $1\le R\le cn$, with absolute constants that were not specified. Our first result gives a value for the exponent in the lower bound.
 
@@ -96,14 +96,14 @@ c\,(\log n)^{1/2}\le L_n\le C_\eps\,n^{3/2+\eps}.
 Hence $\pi_4^{(n)}(r)\ge\dfrac{2L_n}{(n-1)(n+2)}\ge c\,(\log n)^{1/2}\,n^{-2}$ for all even $n\ge4$ and all $r>0$.
 \end{theorem}
 
-The percolation picture suggests $L_n=n^{3/4+o(1)}$. In simulations of two readers of this project $L_n$ was about $3$, $5.4$, $8.9$, $15$ for $n=4,8,16,32$. The second inequality in the last line of the theorem says that the order $n^{-2}$ is not attained.
+The percolation picture suggests $L_n=n^{3/4+o(1)}$. In simulations, which are not used in the proofs, $L_n$ was about $3$, $5.4$, $8.9$, $15$ for $n=4,8,16,32$. The second inequality in the last line of the theorem says that the order $n^{-2}$ is not attained.
 
 \subsection{The variance of the number of nodal components}\label{ss:variance}
-Let $N(f_n)$ be the number of nodal components of $f_n$, and let $N(R;F)$ be the number of components of $\{F=0\}$ in the disc $\{|x|<R\}$. Bogomolny and Schmit predict $\Var N(f_n)=n^{2+o(1)}$. Known are $cn^{1+\kappa}\le\Var N(f_n)\le Cn^{5/2}$ with a very small $\kappa>0$ \cite{NFA,VU}, and
+Let $N(f_n)$ be the number of nodal components of $f_n$, and let $N(R;F)$ be the number of components of $\{F=0\}$ in the disc $\{|x|<R\}$. Bogomolny and Schmit predict $\Var N(f_n)=n^{2+o(1)}$. Known are $cn^{1+\kappa}\le\Var N(f_n)\le Cn^{5/2}$ for large $n$, with a very small $\kappa>0$ \cite{NFA,VU}, and
 \begin{equation}\label{eq:oldvar}
 \Var N(f_n)\ge\frac{c_\eps\,n^{2-\eps}}{\max\{r\,\pi_4^{(n)}(r):1\le r\le\kappa_0n\}}
 \end{equation}
-with an absolute constant $\kappa_0>0$ \cite[Theorem~1.3]{NFA}. By this bound the lower half of the prediction would follow from $\pi_4^{(n)}(r)\le r^{-1+o(1)}$. We show that one half of this exponent is enough.
+for $n\ge n_0(\eps)$, with an absolute constant $\kappa_0>0$ \cite[Theorem~1.3]{NFA}. By this bound the lower half of the prediction would follow from $\pi_4^{(n)}(r)\le r^{-1+o(1)}$. We show that one half of this exponent is enough.
 
 \begin{theorem}\label{thm:variance}
 For every $\eps>0$ there are $c_\eps>0$, $n_0(\eps)$ and $R_0(\eps)$ with
@@ -136,7 +136,7 @@ A lower bound $\E N_R(f_n)\ge n^2R^{-2-o(1)}$ does not follow from (X): one noda
 \subsection{Earlier work}\label{ss:earlier}
 \emph{Large components and four arms.} The upper bound for $\E N_R(f_n)$ and the lower bound without an explicit exponent are in \cite{FPP}. In \cite{LNC} the expected order was proved under hypotheses on closed curves of one sign, which are known for positively correlated planar fields with the symmetries of the square \cite{KST23}, but not for $f_n$. The scheme that leads from saddles with four arms to large components, with Euler's formula and few changes at the corners of one domain, comes from the work of Nazarov and Sodin \cite{NS20} on the variance. The observation that one of two colours contains an essential loop of the projective plane is due to Freedman \cite{Fre97}. In percolation it is standard to move monotonically from one configuration to another one and to look at the first pivotal point. The use in Lemma~\ref{lem:monotone}, to replace a union bound over many configurations of signs by one parameter, seems to be new.
 
-\emph{Sign changes and noise.} The proof of the lower bound in Theorem~\ref{thm:signs} is the argument of Kahn, Kalai and Linial \cite{KKL88} and Talagrand \cite{Tal94}: if all influences are small, hypercontractivity shows that the function has no low frequencies. In Gauss space Keller, Mossel and Sen \cite[Theorem~1.4]{KMS12} proved that for a set of measure $t$ in $\R^n$ some geometric influence is at least $ct(1-t)(\log n)^{1/2}/n$; our bound has the same order. For Gaussian fields hypercontractivity was used in this way by Rivera \cite{Riv21} and by Muirhead, Rivera and Vanneuville \cite{MRV23} to bound the variance of the level at which a percolation event occurs, see also Chatterjee \cite{Cha14}. Let $\ell^*$ be the level $\ell$ at which $T(f_n-\ell)$ changes its sign. Then $L_n=(2\pi)^{1/2}p(0)$, where $p$ is the density of $\ell^*$. The lower bound for the density at one point does not follow from an upper bound for the variance. Noise sensitivity of the nodal set of the Bargmann--Fock field is proved in \cite{GV20}. The upper bound in Theorem~\ref{thm:signs} and the bound (i) in Theorem~\ref{thm:crossing} are versions of the classical estimate of the total influence of a monotone function by the root of the number of variables. The slow decay of the correlations, like the root of the inverse distance, is the reason for the weaker exponents.
+\emph{Sign changes and noise.} The proof of the lower bound in Theorem~\ref{thm:signs} is the argument of Kahn, Kalai and Linial \cite{KKL88} and Talagrand \cite{Tal94}: if all influences are small, hypercontractivity shows that the function has no low frequencies. In Gauss space Keller, Mossel and Sen \cite[Theorem~1.4]{KMS12} proved that for a set of measure $t$ in $\R^n$ some geometric influence is at least $ct(1-t)(\log n)^{1/2}/n$; our bound has the same order. For Gaussian fields hypercontractivity was used in this way by Rivera \cite{Riv21}, for the level at which a loop that is not contractible appears on a torus, and by Muirhead, Rivera and Vanneuville \cite{MRV23}, for crossing events; they bound the variance of the level at which the event occurs, see also Chatterjee \cite{Cha14}. Let $\ell^*$ be the level $\ell$ at which $T(f_n-\ell)$ changes its sign. Then $L_n=(2\pi)^{1/2}p(0)$, where $p$ is the density of $\ell^*$. The lower bound for the density at one point does not follow from an upper bound for the variance. Noise sensitivity of the nodal set of the Bargmann--Fock field is proved in \cite{GV20}. The upper bound in Theorem~\ref{thm:signs} and the bound (i) in Theorem~\ref{thm:crossing} are versions of the classical estimate of the total influence of a monotone function by the root of the number of variables. The slow decay of the correlations, like the root of the inverse distance, is the reason for the weaker exponents.
 
 \emph{Variance.} The method for Theorem~\ref{thm:variance} is that of \cite[Sections~8--11]{NFA}. Four-arm saddles appear in the study of component counts in \cite{BMM20,BMM22}.
 
@@ -253,11 +253,11 @@ So $\Phi(1,\dots,1)$ is the conditional mean in the lemma. Let $A$ be the real p
 \end{proof}
 
 \subsection{Blocks}\label{ss:blocks}
-For $y\in X$ let $\Pi_{y,k}$ be the orthogonal projection of $\cH$ onto the functions of angular order at most $k$ about $y$. By \cite[Lemma~2.2]{LNC}, in the units of $X$,
+For $y\in X$ let $\Pi_{y,k}$ be the orthogonal projection of $\cH$ onto the functions of angular order at most $k$ about $y$. By \cite[Lemma~2.2(b)]{LNC}, in the units of $X$,
 \begin{equation}\label{eq:blockmass}
 \nm{\Pi_{y,k}h}^2\le\frac8{\pi\rho}\int_{B(y,\rho)}h^2,\qquad\rho=20(k+1)\le N,\quad h\in\cH ,
 \end{equation}
-and for $k\ge60$ the variance of $f-\Pi_{y,k}f$ at the points of $B(y,4)$ is at most $e^{-2k}$. Let $d^*(y,y')\ge2(\rho+\rho')$ with $\rho'=20(k'+1)\le N$. Then
+and for $k\ge60$ the variance of $f-\Pi_{y,k}f$ at the points of $B(y,4)$ is at most $e^{-2k}$, by the proof of \cite[Lemma~2.2(d)]{LNC}. Let $d^*(y,y')\ge2(\rho+\rho')$ with $\rho'=20(k'+1)\le N$. Then
 \begin{equation}\label{eq:blockcov}
 \nm{\Pi_{y,k}\Pi_{y',k'}}^2_{\mathrm{HS}}\le\frac{C(k+1)(k'+1)}{d^*(y,y')} .
 \end{equation}
@@ -523,10 +523,10 @@ In geodesic polar coordinates $(r,\om)$ about $o$ let
 \begin{equation}\label{eq:expansionB}
 f=\sum_{k\in\Z}\xi_kQ_{|k|}(r)t_k(\om),\qquad F=\sum_{k\in\Z}\xi_kJ_{|k|}(r)t_k(\om),
 \end{equation}
-where the $\xi_k$ are independent standard normal variables, $t_0=1$, $t_k=\sqrt2\cos k\om$, $t_{-k}=\sqrt2\sin k\om$ for $k\ge1$, and $Q_k$, $0\le k\le n$, is the multiple of the associated Legendre function $P_n^k(\cos\frac rN)$ in \cite[(2.1)]{FPP}, $Q_k=0$ for $k>n$. These series have the laws of the two fields. In the following lemma the exponent $3$ of $R_1$ is decisive for the exponent in Theorem~\ref{thm:arms}. A direct estimate as in \cite[Lemma~4.1]{FPP} gives only $R_1^4n^{-2}$.
+where the $\xi_k$ are independent standard normal variables, $t_0=1$, $t_k=\sqrt2\cos k\om$, $t_{-k}=\sqrt2\sin k\om$ for $k\ge1$, and $Q_k$, $0\le k\le n$, is the multiple of the associated Legendre function $P_n^k(\cos\frac rN)$ in \cite[(2.1)]{FPP}, $Q_k=0$ for $k>n$. These series have the laws of the two fields. In the following lemma the exponent $3$ of $R_1$ is decisive for the exponent in Theorem~\ref{thm:arms}. A direct estimate as in the proof of \cite[Lemma~4.1]{FPP} gives only $R_1^4n^{-2}$ for each term of the sum.
 
 \begin{lemma}\label{lem:couplingB}
-\textup{(a)} $\E|f(x)-F(x)|^2\le CN^{-4}(r+r^3)^2$ for $r=|x|<\pi N$, with an absolute constant $C$. \textup{(b)} If $n\ge R_1$, then $\nm{f-F}_{C^2(B(o,10R_1))}\le\lambda^CR_1^3n^{-2}$ in normal coordinates about $o$, up to a negligible event, and the covariances of the derivatives of order at most $2$ of $f$ and of $F$ at points of this disc differ by at most $\lambda^CR_1^3n^{-2}$.
+\textup{(a)} $\E|f(x)-F(x)|^2\le CN^{-4}(r+r^3)^2$ for $r=|x|<\pi N$, with an absolute constant $C$. \textup{(b)} If $n\ge10R_1$, then $\nm{f-F}_{C^2(B(o,10R_1))}\le\lambda^CR_1^3n^{-2}$ in normal coordinates about $o$, up to a negligible event, and the covariances of the derivatives of order at most $2$ of $f$ and of $F$ at points of this disc differ by at most $\lambda^CR_1^3n^{-2}$.
 \end{lemma}
 
 \begin{proof}
@@ -546,7 +546,7 @@ We have $0\le1-\beta_k\le(k-\frac12)^2N^{-2}$ for all $k$. As $\sum_kJ_k(s)e^{ik
 \subsection{Non-degeneracy}\label{ss:nondegB}
 
 \begin{lemma}\label{lem:nondegB}
-For every $q$ there are $c_q,C_q>0$ with the following property. Let $z_1,\dots,z_q$ be points with mutual distances at least $r$, where $R^{-1/C_q}\le r\le1$, and, if $\mathbb M=X$, in a disc of radius $100R_1$. Then the covariance matrix of the reduced $2$-jets of $\mathbb F$ at these points is at least $c_qr^{C_q}\,\mathrm{Id}$.
+For every $q$ there are $c_q,C_q>0$ with the following property. Let $z_1,\dots,z_q$ be points with mutual distances at least $r$, where $R^{-1/C_q}\le r\le1$, and, if $\mathbb M=X$, in a disc of radius $10R_1$. Then the covariance matrix of the reduced $2$-jets of $\mathbb F$ at these points is at least $c_qr^{C_q}\,\mathrm{Id}$.
 \end{lemma}
 
 \begin{proof}
@@ -604,9 +604,9 @@ A function $g$ \emph{has the structure $\mathbf z$} if $\mathrm{NC}_{b_+}(g)\cap
 \end{lemma}
 
 \begin{proof}
-(a) Let $s=s_0=R^{-\delta_6}$, and let $e_0=x,e_1,\dots,e_q$ be a maximal subset of $\mathrm{NC}_{b_+}(\mathbb F)\cap B(x,4R_1)$ with mutual distances at least $s_0$ that contains $x$. By Lemma~\ref{lem:clusters}, $q<J$ up to a negligible event, if $\delta_6$ is small. There are less than $J^2+1$ distances $|e_j-e_l|$, so there is a type $i$ for which none of them lies in $[s_{i-1},s_i)$. For this type $|e_j-e_l|<s_{i-1}$ is an equivalence relation, because $2s_{i-1}\le s_i$. Choose one point in each class, the point $x$ in its class, keep only the classes for which the $2s_{i-1}$-neighbourhood of the chosen point meets $D$, and move the chosen points to points $z_j$ of the net at distance at most $\frac1{10}r_0$, $z_0$ belonging to $x$. The points of $\mathrm{NC}_{b_+}(\mathbb F)$ within $s_0$ of a class lie in $B(z_j,2s_{i-1}+\frac1{10}r_0)=B(z_j,\frac12r_0)$, and $|z_j-z_l|\ge s_i-\frac15r_0\ge S$.
+(a) Let $s=s_0=R^{-\delta_6}$, and let $p_0=x,p_1,\dots,p_q$ be a maximal subset of $\mathrm{NC}_{b_+}(\mathbb F)\cap B(x,4R_1)$ with mutual distances at least $s_0$ that contains $x$. By Lemma~\ref{lem:clusters}, $q<J$ up to a negligible event, if $\delta_6$ is small. There are less than $J^2+1$ distances $|p_j-p_l|$, so there is a type $i$ for which none of them lies in $[s_{i-1},s_i)$. For this type $|p_j-p_l|<s_{i-1}$ is an equivalence relation, because $2s_{i-1}\le s_i$. Choose one point in each class, the point $x$ in its class, keep only the classes for which the $2s_{i-1}$-neighbourhood of the chosen point meets $D$, and move the chosen points to points $z_j$ of the net at distance at most $\frac1{10}r_0$, $z_0$ belonging to $x$. The points of $\mathrm{NC}_{b_+}(\mathbb F)$ within $s_0$ of a class lie in $B(z_j,2s_{i-1}+\frac1{10}r_0)=B(z_j,\frac12r_0)$, and $|z_j-z_l|\ge s_i-\frac15r_0\ge S$.
 
-(b) If $\mathbf z$ is counted, then all $z_j$ lie in the $r_0$-neighbourhood of $\mathrm{NC}_{2b_+}(\mathbb F)\cap B(y,10R_1)$. If this set is covered by $q$ discs of radius $s_0\le r_0$, then $\cN_y\le(Cq)^J$, and always $\cN_y\le R^{C}$. By Lemma~\ref{lem:clusters} the probability that $q\ge q'$ is at most $R^{-\delta q'/2}$ for $J\le q'\le Q_0$, where $Q_0$ is as large as we like if $\delta_6$ is small. So $\E\cN_y^2\le C$, and the Cauchy--Schwarz inequality gives the first statement.
+(b) If $\mathbf z$ is counted, then all $z_j$ lie in the $r_0$-neighbourhood of $\mathrm{NC}_{2b_+}(\mathbb F)\cap B(y,10R_1)$. If this set is covered by $q$ discs of radius $s_0\le r_0$, then $\cN_y\le(Cq)^J$, and always $\cN_y\le R^{C}$. By Lemma~\ref{lem:clusters} the probability that $q\ge q'$ is at most $R^{-\delta q'/2}$ for $J\le q'\le Q_0$, where $Q_0$ is as large as we like if $\delta_6$ is small; the exceptional event in Lemma~\ref{lem:clusters} comes from (Q4), so its probability is $O(R^{-A})$ for every $A$. So $\E\cN_y^2\le C$, and the Cauchy--Schwarz inequality gives the first statement.
 \end{proof}
 
 \emph{Regression.} For a structure $\mathbf z$ and $\mathbb F$ let $v_j=\mathbb F(z_j)$, $g_j=\nabla\mathbb F(z_j)$ and
@@ -692,13 +692,13 @@ where $\cU'$ is the $4R_1$-neighbourhood of $\cU$.
 \section{Explicit exponents for four arms}\label{s:armsexplicit}
 
 \begin{lemma}[comparison]\label{lem:comparison}
-Let each of $\mathbb F$ and $\mathbb G$ be the random plane wave or the field $f$ for some $n\ge R^{5/2+5\delta}$. Then $\pi_4^{\mathbb G}(\eta\rho)\ge c\,\pi_4^{\mathbb F}(\rho)-R^{-20}$ for $R^{1/2}\le\rho\le R^{1+\delta}$ and $R\ge R_0$.
+Let each of $\mathbb F$ and $\mathbb G$ be the random plane wave or the field $f$ for some $n\ge R^{5/2+5\delta}$. Then $\pi_4^{\mathbb G}(\eta\rho)\ge c\,\pi_4^{\mathbb F}(\rho+1)-R^{-20}$ for $R^{1/2}\le\rho\le R^{1+\delta}$ and $R\ge R_0$.
 \end{lemma}
 
 \begin{proof}
-Fix a point $q$ in both spaces, and define both fields with the same variables $\xi_k$ in polar coordinates about $q$. Let $a=R^{-2-6\delta}$. By Lemma~\ref{lem:couplingB}(b), since $\lambda^CR_1^3n^{-2}\le\lambda^CR^{3+3\delta-5-10\delta}$, we have $|\mathbb F-\mathbb G|+|\nabla(\mathbb F-\mathbb G)|\le\frac a4$ on $B(q,5R_1)$, up to a negligible event. Divide $B(q,1)$ into Borel sets $Q$ of diameter at most $R^{-\delta_6}$ and area at least $cR^{-2\delta_6}$. By (Q3) for the map $(x,u)\mapsto(\mathbb F-uK_q,\nabla(\mathbb F-uK_q))(x)$ on $Q\times[-\frac a4,\frac a4]$, where $K_q\ge\frac12$ on $B(q,1)$, and by (Q5), the mean number of pairs $(x,u)$ for which $\mathbb F-uK_q$ has the property $A_\rho(x)$ is at least $c\,a|Q|\,\pi_4^{\mathbb F}(\rho)-e^{-R}$. For a given function $\mathbb F$ these pairs belong to different critical points $x$ of $\mathbb F/K_q$, and by Lemma~\ref{lem:fewcrit} there are at most $K_0$ of them in $Q$, up to a negligible event. So with probability at least $c\,a|Q|\,\pi_4^{\mathbb F}(\rho)-O(R^{-28})$ there is such a pair with $x\in Q$. If there is one, then $q$ is $(a,\rho)$-harmful for $\mathbb G$, with $\chi=\mathbb F-uK_q$, and $x\in\mathrm{NC}_{b_+}(\mathbb G)\cap Q$. By Lemma~\ref{lem:clusters} up to a negligible event $\mathrm{NC}_{b_+}(\mathbb G)\cap B(q,1)$ meets at most $C$ of the sets $Q$. We sum over $Q$ and use Proposition~\ref{prop:harmful} for $\mathbb G$:
+Fix a point $q$ in both spaces, and define both fields with the same variables $\xi_k$ in polar coordinates about $q$. Let $a=R^{-2-6\delta}$. By Lemma~\ref{lem:couplingB}(b), since $\lambda^CR_1^3n^{-2}\le\lambda^CR^{3+3\delta-5-10\delta}$, we have $|\mathbb F-\mathbb G|+|\nabla(\mathbb F-\mathbb G)|\le\frac a4$ on $B(q,5R_1)$, up to a negligible event. In these coordinates the distances of the two spaces differ on $B(q,5R_1)$ by at most $CR_1^3n^{-2}<1$. So, for $x\in B(q,1)$, a function with the property $A_{\rho+1}(x)$ in the space of $\mathbb F$ has the property $A_\rho(x)$ in the space of $\mathbb G$. Divide $B(q,1)$ into Borel sets $Q$ of diameter at most $R^{-\delta_6}$ and area at least $cR^{-2\delta_6}$. By (Q3) for the map $(x,u)\mapsto(\mathbb F-uK_q,\nabla(\mathbb F-uK_q))(x)$ on $Q\times[-\frac a4,\frac a4]$, where $K_q\ge\frac12$ on $B(q,1)$, and by (Q5), the mean number of pairs $(x,u)$ for which $\mathbb F-uK_q$ has the property $A_{\rho+1}(x)$ is at least $c\,a|Q|\,\pi_4^{\mathbb F}(\rho+1)-e^{-R}$. For a given function $\mathbb F$ these pairs belong to different critical points $x$ of $\mathbb F/K_q$, and by Lemma~\ref{lem:fewcrit} there are at most $K_0$ of them in $Q$, up to a negligible event. So with probability at least $c\,a|Q|\,\pi_4^{\mathbb F}(\rho+1)-O(R^{-28})$ there is such a pair with $x\in Q$. If there is one, then $q$ is $(a,\rho)$-harmful for $\mathbb G$, with $\chi=\mathbb F-uK_q$, and $x\in\mathrm{NC}_{b_+}(\mathbb G)\cap Q$. By Lemma~\ref{lem:clusters} up to a negligible event $\mathrm{NC}_{b_+}(\mathbb G)\cap B(q,1)$ meets at most $C$ of the sets $Q$. We sum over $Q$ and use Proposition~\ref{prop:harmful} for $\mathbb G$:
 \[
-c\,a\,\pi_4^{\mathbb F}(\rho)-O(R^{-27})\le C\,\P\{q\text{ is }(a,\rho)\text{-harmful for }\mathbb G\}\le C\,a\,\pi_4^{\mathbb G}(\eta\rho)+O(R^{-28}).
+c\,a\,\pi_4^{\mathbb F}(\rho+1)-O(R^{-27})\le C\,\P\{q\text{ is }(a,\rho)\text{-harmful for }\mathbb G\}\le C\,a\,\pi_4^{\mathbb G}(\eta\rho)+O(R^{-28}).
 \]
 Divide by $a$.
 \end{proof}
@@ -708,11 +708,11 @@ Let $R\ge R_0(\delta)$, and let $n'$ be an even number with $R^{5/2+5\delta}\le 
 \[
 \pi_4^F(R)\ge c\,(n')^{-2}-R^{-20}\ge c\,R^{-5-10\delta}\qquad(R\ge R_0).
 \]
-Now let $n\ge R^{5/2+5\delta}$ be even or odd. Lemma~\ref{lem:comparison} for the random plane wave, the field of degree $n$ and $\rho=R/\eta$ gives $\pi_4^{(n)}(R)\ge c\,\pi_4^F(R/\eta)-R^{-20}\ge c\,R^{-5-10\delta}$. Here $\delta\in(0,\frac1{100})$ was arbitrary; replace it by $\frac\delta{10}$. For $1\le R\le R_0$ use that $\pi_4$ is decreasing, that $\pi_4^F(R_0)>0$, and that $\pi_4^{(n)}(R_0)\to\pi_4^F(R_0)$ for $n\to\infty$ \cite[Lemma~2.6]{NFA}.
+Now let $n\ge R^{5/2+5\delta}$ be even or odd. Lemma~\ref{lem:comparison} for the random plane wave, the field of degree $n$ and $\rho=R/\eta$ gives $\pi_4^{(n)}(R)\ge c\,\pi_4^F(R/\eta+1)-R^{-20}\ge c\,R^{-5-10\delta}$. Here $\delta\in(0,\frac1{100})$ was arbitrary; replace it by $\frac\delta{10}$. For $1\le R\le R_0$ use that $\pi_4$ is decreasing, that $\pi_4^F(R_0)>0$, and that $\pi_4^{(n)}(R_0)\to\pi_4^F(R_0)$ for $n\to\infty$ \cite[Lemma~2.6]{NFA}.
 \end{proof}
 
 \begin{remark}\label{rem:five}
-(a) \emph{Why $5$.} With the coupling of Lemma~\ref{lem:couplingB} the difference of $f$ and $F$ in a disc of radius $R$ is of the order $R^3n^{-2}$. It has to be smaller than the level $R^{-2-o(1)}$ below which near-critical points become rare in this disc. This means $n\ge R^{5/2+o(1)}$, and the bound $n^{-2}$ for even $n$ becomes $R^{-5-o(1)}$. (b) In the audit records of this project there is a second proof of Theorem~\ref{thm:arms}. It moves the curvature $\kappa$ of the surface from $N^{-2}$ to $0$ and shows for the four-arm probability $y(\kappa)$ that $|y'|\le CR^{5+\eps}y^{1-\eps}+CR^{-c}$, with Gaussian integration by parts in a small independent part of the field.
+(a) \emph{Why $5$.} With the coupling of Lemma~\ref{lem:couplingB} the difference of $f$ and $F$ in a disc of radius $R$ is of the order $R^3n^{-2}$. It has to be smaller than the level $R^{-2-o(1)}$ below which near-critical points become rare in this disc. This means $n\ge R^{5/2+o(1)}$, and the bound $n^{-2}$ for even $n$ becomes $R^{-5-o(1)}$. (b) There is a second proof of Theorem~\ref{thm:arms}, which is not given here. It moves the curvature $\kappa$ of the surface from $N^{-2}$ to $0$ and shows for the four-arm probability $y(\kappa)$ that $|y'|\le CR^{5+\eps}y^{1-\eps}+CR^{-c}$, with Gaussian integration by parts in a small independent part of the field.
 \end{remark}
 
 \subsection{Order of the constants}\label{ss:order}
@@ -732,7 +732,7 @@ Let $k=\lceil200/\eps\rceil$, and let $e\in(0,\frac\eps8)$ be small, depending o
 \[
 t_c=R^{-2-\eps},\quad\mathcal C=\mathrm{NC}_{t_c}(h),\quad r_0=R^{-e},\quad R_i=4\cdot100^i\,R\ (0\le i\le2k+2),\quad\rho_*=R_{2k+2}.
 \]
-We have $\mathcal C=-\mathcal C$. A point $x\in\mathcal C$ is \emph{good} if $\mathcal C\cap B(x,\rho_*)$ contains at most $k$ points with mutual distances at least $r_0$. Then these points lie in at most $k$ discs of radius $r_0$. Each of these discs meets at most two of the $2k+1$ annuli $\{R_i<d(x,\cdot)\le R_{i+1}\}$, $0\le i\le2k$, and the one that contains $x$ meets none. Let $i(x)$ be the smallest $i\le2k$ for which the annulus does not meet $\mathcal C$. Choose good points $x_1,x_2,\dots$ one after the other, in pairs $\pm x_j$, each time with the largest possible $i(x_j)$, and remove after each step the points of $\mathcal C$ in $B(\pm x_j,R_{i(x_j)})$. The \emph{clusters} are the sets $\mathfrak c=\mathcal C\cap B(x_j,R_{i(x_j)})$. If two of the discs $B(x_j,3R_{i(x_j)})$ and $B(x_l,3R_{i(x_l)})$, $j<l$, had a common point, then $d(x_j,x_l)\le6R_{i(x_j)}<R_{i(x_j)+1}$, and $x_l$ would have been removed. So these discs are disjoint, and every good point lies in exactly one cluster.
+We have $\mathcal C=-\mathcal C$. A point $x\in\mathcal C$ is \emph{good} if $\mathcal C\cap B(x,\rho_*)$ contains at most $k$ points with mutual distances at least $r_0$. Then these points lie in at most $k$ discs of radius $r_0$. Each of these discs meets at most two of the $2k+1$ annuli $\{R_i<d(x,\cdot)\le R_{i+1}\}$, $0\le i\le2k$, and the one that contains $x$ meets none. Let $i(x)$ be the smallest $i\le2k$ for which the annulus does not meet $\mathcal C$. Choose good points $x_1,x_2,\dots$ one after the other, in pairs $\pm x_j$, each time with the largest possible $i(x_j)$, and remove after each step the points of $\mathcal C$ in $B(\pm x_j,R_{i(x_j)})$. The \emph{clusters} are the sets $\mathfrak c=\mathcal C\cap B(x_j,R_{i(x_j)})$. (In this construction the discs $B(\pm x_j,R_{i(x_j)})$ are closed.) If two of the discs $B(x_j,3R_{i(x_j)})$ and $B(x_l,3R_{i(x_l)})$, $j<l$, had a common point, then $d(x_j,x_l)\le6R_{i(x_j)}<R_{i(x_j)+1}$, and $x_l$ would have been removed. So these discs are disjoint, and every good point lies in exactly one cluster.
 
 For a cluster $\mathfrak c=\mathcal C\cap B(x_j,R_i)$ let $B_{\mathfrak c}$ be the closed disc about $x_j$ with a radius of the form $2R_i+l\in[2R_i,3R_i-1]$, $l\in\{0,\dots,79\}$, such that no $x\in\partial B_{\mathfrak c}$ satisfies $|h(x)|,|\partial_sh(x)|\le t_c$, where $\partial_s$ is the derivative along the circle. Let $\cK$ be the set of the clusters for which such a radius exists. Then $\mathcal C\cap B_{\mathfrak c}=\mathfrak c$, and the distance of $\mathfrak c$ from $\partial B_{\mathfrak c}$ is at least $4R$. Let $\chi_{\mathfrak c}$ be a smooth function with $\chi_{\mathfrak c}=1$ on $\{d(\cdot,\mathfrak c)\le r_0\}$, $\chi_{\mathfrak c}=0$ on $\{d(\cdot,\mathfrak c)\ge2r_0\}$, $0\le\chi_{\mathfrak c}\le1$, $|\nabla\chi_{\mathfrak c}|\le C/r_0$. The set $\{d(\cdot,\mathfrak c)\le2r_0\}$ has at most $k$ components. We call them the \emph{spots} of $\mathfrak c$; their diameters are at most $6kr_0$. The choices are made such that everything is invariant under $x\mapsto-x$.
 
@@ -772,7 +772,7 @@ Let $w\in\cW^+$ contain the merging block $Y$ of $\cP_{\mathfrak c}(g^-)$. Let $
 \end{lemma}
 
 \begin{proof}
-At $x_Y$ we have $\partial_sh=0$, so $h(x_Y)>t_c$ by the choice of $\partial B_{\mathfrak c}$. (If $\partial B_{\mathfrak c}$ contained no zero of $h$, there would be only one arc and no merging block.) Suppose that the component of $\{g^->0\}\cap B_{\mathfrak c}$ that contains $Y$ does not meet $\{d(\cdot,\mathfrak c)\le2r_0\}$. Then $g^+=g^-$ in a neighbourhood of its closure, so it is a component of $\{g^+>0\}\cap B_{\mathfrak c}$, and $Y$ is a block of $\cP_{\mathfrak c}(g^+)$, a contradiction. Where $d(\cdot,\mathfrak c)\ge2r_0$ in $B_{\mathfrak c}$, we have $g^-=h$.
+At $x_Y$ we have $\partial_sh=0$, so $h(x_Y)>t_c$ by the choice of $\partial B_{\mathfrak c}$. (If $\partial B_{\mathfrak c}$ contained no zero of $h$, there would be only one arc and no merging block.) Suppose that the component of $\{g^->0\}\cap B_{\mathfrak c}$ that contains $Y$ does not meet the open set $\{d(\cdot,\mathfrak c)<2r_0\}$. Then $g^+=g^-=h$ on its closure, so it is a component of $\{g^+>0\}\cap B_{\mathfrak c}$, and $Y$ is a block of $\cP_{\mathfrak c}(g^+)$, a contradiction. Where $d(\cdot,\mathfrak c)\ge2r_0$ in $B_{\mathfrak c}$, we have $g^-=h$.
 \end{proof}
 
 \begin{lemma}\label{lem:essential}
@@ -792,7 +792,7 @@ We fix a covering of $X$ by at most $Cn^2$ discs $Q$ of radius $1$, invariant un
 \begin{equation}\label{eq:badB}
 \P\{Q\text{ is bad}\}=O(R^{-60}).
 \end{equation}
-Indeed, by the proof of Lemma~\ref{lem:clusters}, with $t_c$ in place of $b$ and $r_0=R^{-e}$ in place of $s$, a disc of radius $CR$ contains $k+1$ points of $\mathcal C$ with mutual distances at least $r_0$ with probability at most $(C\lambda^2R^2t_c)^{k+1}R^{eC_{k+1}}\le R^{-\eps k/2}$, up to a negligible event. If a cluster near $Q$ is not in $\cK$, then all the $80$ circles about its centre have a point with $|h|,|\partial_sh|\le t_c$. These circles have mutual distances of at least $1$, so by Lemma~\ref{lem:nondegB} and a net argument this has probability at most $R^{C}(C\lambda^2Rt_c)^{80}$, where $C$ is an absolute constant that comes from the position of the centre and is at most $5$.
+Indeed, by the proof of Lemma~\ref{lem:clusters}, with $t_c$ in place of $b$ and $r_0=R^{-e}$ in place of $s$, a disc of radius $CR$ contains $k+1$ points of $\mathcal C$ with mutual distances at least $r_0$ with probability at most $(C\lambda^2R^2t_c)^{k+1}R^{eC_{k+1}}\le R^{-\eps k/2}$, up to a negligible event. If a cluster near $Q$ is not in $\cK$, then all the $80$ circles about its centre have a point with $|h|,|\partial_sh|\le t_c$. These circles have mutual distances of at least $1$, so by Lemma~\ref{lem:nondegB} and a net argument this has probability at most $R^{C}(C\lambda^2Rt_c)^{80}$, where the first factor comes from the position of the centre, and $C\le7$ in the exponent.
 
 \begin{lemma}\label{lem:Vbounds}
 For $R^{-2-2\eps}\le\tau\le\frac12\bar\theta$ we have $V(\tau)\ge\E\,\#\{\mathfrak c\in\cK\text{ essential}\}\ge n^2R^{-7-4\eps}$, and $V(t)\le n^2R^3$ for all $t\le\bar\theta$.
@@ -923,7 +923,7 @@ The constants are chosen in this order: $\eps$; $k$; $e$; $A_0=A_0(e)$, $T_0=20k
 \end{proof}
 
 \begin{remark}\label{rem:contacts}
-The audit records of this project contain a second proof of Theorem~\ref{thm:explicit}, which stays closer to \cite{FPP}: one cleans the surroundings of the four-arm saddles by a refinement of Lemma~\ref{lem:monotone}, changes the critical values at the corners of one face by an explicit map, and shows that this map is boundedly many-to-one. The proof above is shorter.
+There is a second proof of Theorem~\ref{thm:explicit}, which is not given here and stays closer to \cite{FPP}: one cleans the surroundings of the four-arm saddles by a refinement of Lemma~\ref{lem:monotone}, changes the critical values at the corners of one face by an explicit map, and shows that this map is boundedly many-to-one. The proof above is shorter.
 \end{remark}
 
 \section{Open problems}\label{s:open}

@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+n=4 vertices=2562 steps=300 samples=600: L_n = 3.04 +- 0.05;  sd(l*) = 0.331;  (2 pi)^.5 p(0) = 3.08, 2.94
+n=8 vertices=10242 steps=400 samples=200: L_n = 4.83 +- 0.14;  sd(l*) = 0.202;  (2 pi)^.5 p(0) = 5.03, 5.09
+n=16 vertices=10242 steps=800 samples=100: L_n = 9.60 +- 0.36;  sd(l*) = 0.113;  (2 pi)^.5 p(0) = 7.97, 8.41
+n=32 vertices=40962 steps=1600 samples=12: L_n = 14.67 +- 1.13;  sd(l*) = 0.054;  (2 pi)^.5 p(0) = 7.80, 15.60
+n=8 vertices=2562 samples=800: 100 steps: 5.13 +- 0.07; 200 steps: 5.24 +- 0.07; 400 steps: 5.33 +- 0.08; 800 steps: 5.38 +- 0.08
+n=16 vertices=10242 samples=100: 100 steps: 7.88 +- 0.28; 200 steps: 8.30 +- 0.29; 400 steps: 8.56 +- 0.30; 800 steps: 8.70 +- 0.31
+n=8, 188 samples, 400 steps, the same functions on 642, 2562, 10242 vertices: 5.34, 5.18, 5.13 (+- 0.15); differences to the finest mesh 0.21 +- 0.11, 0.05 +- 0.05
