@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+
+N138, constructor A. Ready: Tuesday 29 December 2026, 16:57 PT.
+
+Claim (disproof, full answer to the question of N138): the McGehee-Pigno-Smith inequality fails on an interval of length exactly 1 for 1-separated real frequencies.
+For every eps > 0 there are real lambda_1 < ... < lambda_N with lambda_{j+1} - lambda_j >= 1 and complex (also real) a_j, not all 0, with
+int_{-1/2}^{1/2} |sum a_j e(lambda_j t)| dt <= eps * sum |a_j|/j; one can take eps = C (log log N)^{-1/6}. The frequencies can be rational. Consequently C(1) = 0,
+and the best constant c(Delta) in Nazarov's inequality on intervals of length Delta > 1 tends to 0 as Delta decreases to 1 (at least like (log log 1/(Delta-1))^{-1/6}).
+Complete elementary proof: constructor_A.md, Sections 2-5. Independent audit and blind reconstruction: not yet done.
+Not covered: the special case of frequencies in only two cosets Z and 1/2 + Z.
+
+md5 constructor_A.md        93612267b785957e40a9d2c489f321f6
+md5 blind_statements_A.md   023ff3df0b29d59fadb18c42eb5d7f29

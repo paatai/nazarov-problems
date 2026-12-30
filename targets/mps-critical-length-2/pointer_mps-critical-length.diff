@@ -1,0 +1,32 @@
+Curated by Paata Ivanisvili
+
+--- a/paper/mps-critical-length/main.tex
++++ b/paper/mps-critical-length/main.tex
+@@ -39,7 +39,7 @@
+ \keywords{Littlewood problem, McGehee--Pigno--Smith inequality, non-harmonic trigonometric polynomials, Ingham's inequality, biorthogonal functions, Riesz sequences of exponentials}
+ 
+ \begin{abstract}
+-Let $\lambda_1<\dots<\lambda_N$ be real numbers and $f(t)=\sum_ja_je^{2\pi i\lambda_jt}$ with complex coefficients. McGehee, Pigno and Smith proved that $\int_{-1/2}^{1/2}|f|\ge c\sum_j|a_j|/j$ if the $\lambda_j$ are integers. Nazarov proved the same inequality on every interval of length $\Delta>1$ for real frequencies with $\lambda_{j+1}-\lambda_j\ge1$, and he asked whether $\Delta=1$ is allowed. We show first that a lower $L^2$ bound of Ingham's type for the exponentials on one interval implies the $L^1$ inequality on every longer interval with the same centre, with a constant that is explicit up to an absolute factor. This gives a short proof of Nazarov's theorem, and it allows us to replace the condition on the gaps by a condition on the density of the frequencies. At the critical length $\Delta=1$ we prove the inequality for all complex coefficients, with a uniform constant, if for some real $\theta$ the frequencies outside $\theta+\mathbb Z$ form blocks that are short or locally sparser than the integers. The frequencies in $\theta+\mathbb Z$ are arbitrary, and boundedly many long runs in other cosets of $\mathbb Z$ may be added. The same holds if $\lambda_j-\lambda_1\le Qj$ and either the frequencies form a chain of runs in arbitrary cosets of $\mathbb Z$ whose starting ranks grow geometrically, or their residues modulo $1$ lie in a fixed arc shorter than $\frac12$, for example in $\{0,\theta\}$ with $0<\theta<\frac12$. We also prove the inequality for arbitrary real frequencies, on intervals of every length that are centred at $0$, if the arguments of the nonzero coefficients lie in a fixed arc of length less than $\pi$; in particular $\int_{-1/2}^{1/2}|\sum_{j\le N}e^{2\pi i\lambda_jt}|\,dt\ge c\log N$. For general frequencies and coefficients Nazarov's question remains open. We describe what a counterexample would have to contain and the simplest case that we cannot decide.
++Let $\lambda_1<\dots<\lambda_N$ be real numbers and $f(t)=\sum_ja_je^{2\pi i\lambda_jt}$ with complex coefficients. McGehee, Pigno and Smith proved that $\int_{-1/2}^{1/2}|f|\ge c\sum_j|a_j|/j$ if the $\lambda_j$ are integers. Nazarov proved the same inequality on every interval of length $\Delta>1$ for real frequencies with $\lambda_{j+1}-\lambda_j\ge1$, and he asked whether $\Delta=1$ is allowed. We show first that a lower $L^2$ bound of Ingham's type for the exponentials on one interval implies the $L^1$ inequality on every longer interval with the same centre, with a constant that is explicit up to an absolute factor. This gives a short proof of Nazarov's theorem, and it allows us to replace the condition on the gaps by a condition on the density of the frequencies. At the critical length $\Delta=1$ we prove the inequality for all complex coefficients, with a uniform constant, if for some real $\theta$ the frequencies outside $\theta+\mathbb Z$ form blocks that are short or locally sparser than the integers. The frequencies in $\theta+\mathbb Z$ are arbitrary, and boundedly many long runs in other cosets of $\mathbb Z$ may be added. The same holds if $\lambda_j-\lambda_1\le Qj$ and either the frequencies form a chain of runs in arbitrary cosets of $\mathbb Z$ whose starting ranks grow geometrically, or their residues modulo $1$ lie in a fixed arc shorter than $\frac12$, for example in $\{0,\theta\}$ with $0<\theta<\frac12$. We also prove the inequality for arbitrary real frequencies, on intervals of every length that are centred at $0$, if the arguments of the nonzero coefficients lie in a fixed arc of length less than $\pi$; in particular $\int_{-1/2}^{1/2}|\sum_{j\le N}e^{2\pi i\lambda_jt}|\,dt\ge c\log N$. In general the inequality fails for $\Delta=1$, as is shown in a later paper. We describe what a counterexample must contain and the simplest case that we cannot decide.
+ \end{abstract}
+ 
+ \maketitle
+@@ -61,6 +61,8 @@
+ 
+ In the companion paper \cite{Iv} we proved \eqref{eq:mps} for $1$-separated sets that are unions of boundedly many pieces of cosets of $\Z$. Here we prove results of three kinds. We show that $L^2$ bounds imply $L^1$ bounds on slightly longer intervals (Section~\ref{ss:L2L1}). We prove \eqref{eq:mps} for all complex coefficients and larger classes of $1$-separated sets, in which the number of pieces is not bounded (Sections~\ref{ss:critical} and~\ref{ss:chains}). And we prove it for all sets of frequencies if the arguments of the nonzero coefficients lie in a fixed arc of length less than $\pi$ (Section~\ref{ss:halfplane}). In general the question remains open. What our results say about a possible counterexample is collected in Section~\ref{ss:counter}.
+ 
++\emph{Added on 29 December 2026.} The question has a negative answer: by \cite[Theorem~1.1]{Iv3} there is no absolute constant in \eqref{eq:mps} for all $1$-separated sets, not even for real coefficients and for gaps less than $2$. The theorems of this paper are not affected, but the sentences that call the question open are outdated. Question~\ref{q:chains} remains open.
++
+ \subsection{\texorpdfstring{From $L^2$ to $L^1$}{From L2 to L1}}\label{ss:L2L1}
+ 
+ \begin{theorem}\label{thm:main1}
+@@ -966,6 +968,9 @@
+ \bibitem[Iv]{Iv}
+ Curated by Paata Ivanisvili, \emph{On a question of Nazarov about the McGehee--Pigno--Smith inequality at the critical length}, companion paper, 2026.
+ 
++\bibitem[Iv3]{Iv3}
++Curated by Paata Ivanisvili, \emph{The McGehee--Pigno--Smith inequality for real frequencies fails at the critical length}, 2026.
++
+ \bibitem[JKS]{JKS}
+ Ph.~Jaming, K.~Kellay and C.~Saba, \emph{The Littlewood problem and non-harmonic Fourier series}, Math. Ann. \textbf{389} (2024), no.~2, 1939--1961; arXiv:2303.10919.
+ 

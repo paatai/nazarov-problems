@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+
+N138, constructor A: supplements to constructor_A.md. Tuesday 29 December 2026, 18:18 PT. Notation: e(x)=exp(2 pi i x), I=[-1/2,1/2], "1-separated" = real lambda_1<...<lambda_N with all gaps >= 1, a_j complex, f = sum_j a_j e(lambda_j t).
+PROVED = complete written proof, checked by the author only. None of the five files has been audited or reconstructed independently yet.
+
+A3 | constructor_A3.md | PROVED | md5 41fb26db94d32790b53ebcbd90fe3a3e | Theorem 3: there is an absolute c>0 such that for all real theta, all 1-separated lambda_j in theta+(1/2)Z and all a_j, int_I |f| dt >= c sum_{k>=0} 2^{-k/2} (sum_{2^k<=j<2^{k+1}} |a_j|^2)^{1/2} >= c sum_j |a_j|/j (no other condition on the gaps); Theorem 4: for 1<s<2 and the same lambda_j, (sum_j |a_j|^{s'})^{1/s'} <= C_s ||f||_{L^s(I)}, 1/s+1/s'=1.
+A4 | constructor_A4.md | PROVED | md5 22de99d5e1bfaa7a433558a0b7304017 | Theorem 5: if the lambda_j are 1-separated and, for an integer n>=1 and 0<=omega<1/2, the residues mod 1 of n*lambda_1,...,n*lambda_N lie in one arc of length omega, then int_I |f| dt >= c(n,omega) sum_j |a_j|/(1+lambda_j-lambda_1) for all a_j; Corollary 6: the same with c=c(m) for all 1-separated sets in a union of m cosets of Z; Theorem 7: under the hypothesis of Theorem 5, (sum_j |a_j|^{2n})^{1/(2n)} <= C(n,omega) ||f||_{L^{2n/(2n-1)}(I)}.
+A5 | constructor_A5.md | PROVED | md5 aa398059f53f4b1ea614b4dbb5925d24 | Theorem 8: for every 0<kappa<1 there is C_kappa such that for every N>=20 there are 1-separated lambda_1<...<lambda_N and a_j, not all 0, with int_I |f| dt <= C_kappa (log log N)^{-(1-kappa)/2} sum_j |a_j|/j; consequently c(Delta) <= C_kappa (log log(1/(Delta-1)))^{-(1-kappa)/2} for 1<Delta<=1.01 in Nazarov's inequality.
+A6 | constructor_A6.md | PROVED | md5 8e2a58e49f1e482b0df9788d91b0fb62 | Theorem 9: there is an absolute c>0 such that for all real theta, all 1-separated lambda_j in theta+(1/3)Z and all a_j, int_I |f| dt >= c sum_{k>=0} 2^{-k/2} (sum_{2^k<=j<2^{k+1}} |a_j|^2)^{1/2} >= c sum_j |a_j|/j (no other condition on the gaps).
+A7 | constructor_A7.md | PROVED | md5 b4b3bdb5b685a6bc703e417e7b1e04fb | Theorem 10: there is an absolute c>0 such that for all 0<delta<=1, all 1-separated lambda_j and all a_j, int_{-(1+delta)/2}^{(1+delta)/2} |f| dt >= c (log(4/delta))^{-3} sum_j |a_j|/(1+lambda_j-lambda_1).
+
+Notes.
+1. Dependencies: A6 uses A3 and A4; A7 uses Sections 5 and 6 of A4; A5 uses Lemma 2(1) and the last steps of constructor_A.md. An audit should start with A3 and A4.
+2. constructor_A4.md was changed once after its first ready message (old md5 d4dc3b6e7ab591178a6dbe2e2a68b88a): only the line with the time and one row with numerical evidence in the claim ledger. No statement and no proof changed.
+3. Not theorems: constructor_A2.md is a closed work log; NOTE_sharp_order.md is a plan and was not pursued. SHEET_TEXT.tex is a proposal that uses the unaudited files A3-A7.
+4. Statements for blind checks: blind_statements_A3.md, blind_statements_A4.md, blind_statements_A5_A6_A7.md.
+5. Numerics: the direct evaluation of the counterexample up to K=900 does not show a small quotient (it grows from 1.98 to 2.66); see N7 in constructor_A2.md. The theorem rests on its proof only.

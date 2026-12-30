@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+
+N138, constructor A, third theorem. Ready: Tuesday 29 December 2026, 17:49 PT.
+
+Claim: if lambda_1 < ... < lambda_N are 1-separated and, for some integer n >= 1, the residues mod 1 of n*lambda_j lie in one arc of length omega < 1/2, then on the interval of length exactly 1
+int_{-1/2}^{1/2}|sum a_j e(lambda_j t)|dt >= c(n,omega) sum |a_j|/(1+lambda_j-lambda_1) for all complex a_j. Hence the McGehee-Pigno-Smith inequality at the critical length holds with a constant c(m,Q)
+for all 1-separated sets in m cosets of Z with lambda_j-lambda_1 <= Qj, for example for runs with all gaps 5/3 (second undecided example of the sheet). Also: (sum|a_j|^{2n})^{1/2n} <= C ||f||_{L^{2n/(2n-1)}}.
+Complete proof: constructor_A4.md. Independent audit and blind reconstruction: not yet done.
+
+md5 constructor_A4.md        22de99d5e1bfaa7a433558a0b7304017
+md5 blind_statements_A4.md   2101276786a712a556cc69fd32d1c935

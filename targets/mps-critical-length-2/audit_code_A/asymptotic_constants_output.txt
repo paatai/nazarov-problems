@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+int sinc^4 = 0.6667  int sinc^8 = 0.4794  lim W_k n_k = 0.1683
+alpha=0.5: ends/W limit without cancellation (delta=0.02): 1.534;  small-alpha formula 7.9 delta+2.75 alpha = 1.533
+alpha=0.25: ends/W limit without cancellation (delta=0.02): 0.845;  small-alpha formula 7.9 delta+2.75 alpha = 0.846
+alpha=0.2: ends/W limit without cancellation (delta=0.02): 0.708;  small-alpha formula 7.9 delta+2.75 alpha = 0.708
+alpha=0.1: ends/W limit without cancellation (delta=0.02): 0.433;  small-alpha formula 7.9 delta+2.75 alpha = 0.433
+alpha=0.05: ends/W limit without cancellation (delta=0.02): 0.296;  small-alpha formula 7.9 delta+2.75 alpha = 0.295
+alpha=0.01: ends/W limit without cancellation (delta=0.02): 0.186;  small-alpha formula 7.9 delta+2.75 alpha = 0.185
+middle: (I8 M)^(1/2)/(wlim M) = 4.115 / sqrt(M)
+K 1000->10000: dW/dM 0.1685 (limit 0.1683); d(sum int|g_k|/n_k)/dM 0.8950 (limit about 0.6667*mean|E|); ends part 0.2549 (limit 0.2582); d(int|f|)/dM 0.4042
+K 10000->100000: dW/dM 0.1682 (limit 0.1683); d(sum int|g_k|/n_k)/dM 0.9073 (limit about 0.6667*mean|E|); ends part 0.2604 (limit 0.2582); d(int|f|)/dM 0.3746

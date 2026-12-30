@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**Version 2.1 (29 December 2026, 18:21 PT): notes on the later paper only.** Nazarov's question has a negative answer (`paper/mps-critical-length-counterexample`, sheet N138, disproved). Changed: the date line, the last two sentences of the abstract, one new paragraph at the end of Section 1.1, one new reference; old and new text in `REVISIONS.md`. No theorem, proof, constant or number of a statement changed. 23 pages. `main.tex` md5 `9bd96994b12d0364162ddb98fa97dd88`, `main.pdf` md5 `8205deb948d5b717e201bceeaae6e337` (changes with every build). Build: three runs of pdflatex; no errors, no undefined references, one vertical overfull box of 2.2 pt. The record below belongs to version 2; its remark that N138 stays partial is outdated.
+
 - **Version 2**, 22 December 2026, 14:02 PT. **Pages:** 22, `amsart`.
 - **Title:** "Biorthogonal functions and the McGehee–Pigno–Smith inequality for real frequencies" (unchanged).
 - **Problem:** N138, which stays partial: the paper says in the abstract, in Sections 1.1 and 1.5 and in Section 10 that Nazarov's question is open in general. Targets: `targets/mps-critical-length` (version 1), `targets/mps-alternating-cosets` (the two new theorems, Theorems E and F of the sheet).

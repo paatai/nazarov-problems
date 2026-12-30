@@ -2,6 +2,17 @@ Curated by Paata Ivanisvili
 
 # REVISIONS — paper/mps-critical-length
 
+## Version 2.1 (29 December 2026, 18:21 PT): notes on the later paper only
+
+Nazarov's question, which this paper calls open, has a negative answer: `paper/mps-critical-length-counterexample`, Theorem 1.1 (sheet N138). No theorem, proof, constant or number of a statement changed. The new sentences were not read by the paper auditors.
+
+Basis: version 2, final, `main.tex` md5 `7d7b6b0818406d4290131e315d7d9e68`, 22 pages. Result: `main.tex` md5 `9bd96994b12d0364162ddb98fa97dd88`, 23 pages.
+
+1. **Date line.** Old: `\date{Version 2, 22 December 2026}`. New: `\date{Version 2.1, 29 December 2026}`.
+2. **Abstract, last two sentences.** Old: `For general frequencies and coefficients Nazarov's question remains open. We describe what a counterexample would have to contain and the simplest case that we cannot decide.` New: `In general the inequality fails for $\Delta=1$, as is shown in a later paper. We describe what a counterexample must contain and the simplest case that we cannot decide.`
+3. **End of Section 1.1, new paragraph:** `\emph{Added on 29 December 2026.} The question has a negative answer: by \cite[Theorem~1.1]{Iv3} there is no absolute constant in \eqref{eq:mps} for all $1$-separated sets, not even for real coefficients and for gaps less than $2$. The theorems of this paper are not affected, but the sentences that call the question open are outdated. Question~\ref{q:chains} remains open.`
+4. **Bibliography, new entry** [Iv3] before [JKS]: `Curated by Paata Ivanisvili, \emph{The McGehee--Pigno--Smith inequality for real frequencies fails at the critical length}, 2026.`
+
 ## Version 2, final (22 December 2026, 14:02 PT)
 
 **Status: final.** Two readers read the new parts completely (`AUDIT_paper_v2_1.md`, `AUDIT_paper_v2_2.md`; both ACCEPT WITH FIXES, 0 fatal, 0 major). All fixes are applied, see the table below. Reason for version 2: Theorems E and F of the sheet N138 (`targets/mps-alternating-cosets`, both with hostile audit and blind reconstruction, level 1). Theorem E answers the last question of version 1 and Question 9.2 of `paper/mps-inequality`; Theorem F answers Question 9.4(a) there for every θ ∉ ½+ℤ, for sets with λ_j − λ_1 ≤ Qj.

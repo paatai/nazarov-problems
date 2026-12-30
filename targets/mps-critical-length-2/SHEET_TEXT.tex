@@ -1,0 +1,35 @@
+% Curated by Paata Ivanisvili
+% Proposed text for the sheet N138 (after the audits). The letters continue the letters of the sheet.
+% Literature status: SOLVED (negative answer in general; see Theorem G).
+
+\subsection*{The critical length: the answer is no}
+\begin{theoremG}
+For every $\varepsilon>0$ there are real numbers $\lambda_1<\dots<\lambda_N$ with $\lambda_{j+1}-\lambda_j\ge1$ and $a_1,\dots,a_N\in\C$, not all $0$, such that
+\[\int_{-1/2}^{1/2}\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\,dt\le\varepsilon\sum_{j=1}^N\frac{|a_j|}j .\]
+For every $0<\kappa<1$ and $N\ge20$ one can take $\varepsilon=C_\kappa(\log\log N)^{-(1-\kappa)/2}$. The $a_j$ can be real, and the $\lambda_j$ rational. Consequently $C(1)=0$: in Nazarov's inequality one cannot take $\Delta=1$, and $c(\Delta)\to0$ as $\Delta\downarrow1$.
+\end{theoremG}
+% proof: see constructor_A.md, Section 10 (idea) and Sections 2-4 (complete, one page); rate: constructor_A5.md.
+
+\subsection*{Where the inequality holds at the critical length}
+\begin{theoremH}
+Let $n\ge1$ and $0\le\omega<\frac12$. There is $c=c(n,\omega)>0$ such that for all $1$-separated $\lambda_1<\dots<\lambda_N$ for which the residues modulo $1$ of $n\lambda_1,\dots,n\lambda_N$ lie in one arc of length $\omega$, and for all $a_j\in\C$,
+\[\int_{-1/2}^{1/2}\Bigl|\sum_ja_je(\lambda_jt)\Bigr|\,dt\ge c\sum_j\frac{|a_j|}{1+\lambda_j-\lambda_1}.\]
+In particular there is $c(m)>0$ such that this holds with $c=c(m)$ for all $1$-separated subsets of a union of $m$ cosets of $\Z$. If $\lambda_j-\lambda_1\le Qj$, the right-hand side is at least $\frac c{1+Q}\sum_j|a_j|/j$.
+\end{theoremH}
+\noindent This contains Theorem~F ($n=1$) and the sets of runs in which all gaps between consecutive runs are equal to $\frac53$ ($n=3$).
+\begin{theoremI}
+There is an absolute constant $c>0$ such that for $n\in\{2,3\}$, all $\theta\in\R$, all $1$-separated $\lambda_1<\dots<\lambda_N$ in $\theta+\frac1n\Z$ and all $a_j\in\C$
+\[\int_{-1/2}^{1/2}\Bigl|\sum_ja_je(\lambda_jt)\Bigr|\,dt\ge c\sum_j\frac{|a_j|}j .\]
+\end{theoremI}
+\noindent This decides the case of $n$ runs of $L$ consecutive elements, alternately in $\Z$ and in $\frac12+\Z$, with arbitrary gaps, and the case of runs with all gaps equal to $\frac53$: here the inequality is true. The reason why Theorems~B--F did not reach it is the $L^2$ theory, which is critical for jumps by $\frac12$; the proof works with
+$\ell^4$, $\ell^{3/2}$ and the identity $a_\xi a_{\xi+1/2}=0$ for the coefficients of a $1$-separated subset of $\frac12\Z$.
+
+\subsection*{Nazarov's constants as $\Delta\downarrow1$}
+\begin{theoremJ}
+There is an absolute constant $c>0$ such that for $0<\delta\le1$, all $1$-separated $\lambda_1<\dots<\lambda_N$ and all $a_j\in\C$
+\[\int_{-(1+\delta)/2}^{(1+\delta)/2}\Bigl|\sum_ja_je(\lambda_jt)\Bigr|\,dt\ge c\Bigl(\log\frac4\delta\Bigr)^{-3}\sum_j\frac{|a_j|}{1+\lambda_j-\lambda_1}.\]
+\end{theoremJ}
+\noindent For sets with $\lambda_j-\lambda_1\le Qj$ (fixed $Q\ge3$) the best constant is therefore between $c_Q(\log\frac4\delta)^{-3}$ and $C_\kappa(\log\log\frac1\delta)^{-(1-\kappa)/2}$.
+
+\subsection*{What remains open}
+The question of the source is answered. Not known: the order of the best constant for $N$ frequencies, which lies between $c/\log N$ and $C_\kappa(\log\log N)^{-(1-\kappa)/2}$, and of $c(\Delta)$ as $\Delta\downarrow1$; rank weights in Theorems~H (for $n\ge4$) and~J without the condition $\lambda_j-\lambda_1\le Qj$.

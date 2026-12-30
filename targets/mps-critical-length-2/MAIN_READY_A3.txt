@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+
+N138, constructor A, second theorem. Ready: Tuesday 29 December 2026, 17:26 PT.
+
+Claim: for 1-separated frequencies in theta + (1/2)Z (for example n runs of L consecutive elements, alternately in Z and in 1/2+Z) the McGehee-Pigno-Smith inequality
+int_{-1/2}^{1/2}|sum a_j e(lambda_j t)|dt >= c sum |a_j|/j holds on the interval of length exactly 1 with an absolute constant c > 0, for all complex coefficients and
+without any other condition on the gaps. Stronger form with l^2 means over dyadic blocks of ranks. Also: (sum |a_j|^{s'})^{1/s'} <= C_s ||f||_{L^s(I)} for 1 < s < 2.
+This decides the case that the sheet calls the simplest undecided one (positive answer there; the general question has a negative answer, see MAIN_READY.txt).
+Complete proof: constructor_A3.md, Sections 2-6. Independent audit and blind reconstruction: not yet done.
+
+md5 constructor_A3.md        41fb26db94d32790b53ebcbd90fe3a3e
+md5 blind_statements_A3.md   102e28b77fb0947a09a4501a6108c8b6

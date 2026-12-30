@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+alpha=1/2 K=6 N=9894: int_0^1|f| = 0.3924, W = 0.2893, quotient 1.3561, Ingham/H_N bound 1/(2H_N) = 0.0511
+   max|a|/(2 int|f|) = 0.219
+   lattice runs 313; max over runs of sum |a|/rank / (260.1 int|f|) = 0.000267;  W/(260.1 * runs * int|f|) = 0.000009
+   exact: coefficient on (-1/2,1/2) = e(R_k/2) * (-1)^{i(L_k+1)+l} * c_i/n_k for all 9894 frequencies; gaps <= 2: True
+   int over the interval of length Delta (same centre) / W:  Delta=1+1/128: 1.883;  Delta=1+1/100: 1.972;  Delta=1+1/20: 2.502;  Delta=1+1/5: 3.220;  Delta=1+1/2: 3.744;  Delta=1+1: 4.031
+alpha=1/4 K=5 N=16326: int_0^1|f| = 0.0845, W = 0.0607, quotient 1.3916, Ingham/H_N bound 1/(2H_N) = 0.0486
+   max|a|/(2 int|f|) = 0.2469
+   lattice runs 941; max over runs of sum |a|/rank / (260.1 int|f|) = 0.000065;  W/(260.1 * runs * int|f|) = 0.000003
+   exact: coefficient on (-1/2,1/2) = e(R_k/2) * (-1)^{i(L_k+1)+l} * c_i/n_k for all 16326 frequencies; gaps <= 2: True
+   int over the interval of length Delta (same centre) / W:  Delta=1+1/64: 2.389;  Delta=1+1/100: 2.267;  Delta=1+1/20: 2.948;  Delta=1+1/5: 3.953;  Delta=1+1/2: 4.189;  Delta=1+1: 4.795

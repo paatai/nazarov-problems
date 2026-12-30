@@ -220,3 +220,14 @@ The draft (`main.tex` 83ac6764f12f88e8e2d1ee71665c07bd) was read by both readers
 8. **Bibliography, entry [Iv2].** Version 4 l. 975, version 5 l. 975.
    - Old: `for real frequencies}, companion paper, 2026.`
    - New: `for real frequencies}, companion paper, version~2, 2026.`
+
+## Version 5.1 (29 December 2026, 18:21 PT): notes on the later paper only
+
+Nazarov's question, which this paper calls open, has a negative answer: `paper/mps-critical-length-counterexample`, Theorem 1.1 (sheet N138). No theorem, proof, table, constant or number of a statement changed. The new sentences were not read by the paper auditors.
+
+Basis: version 5, final, `main.tex` md5 `b7797638290c2877de835fbae8b2bc02`, 25 pages. Result: `main.tex` md5 `363b00181d7625fabc54b77f09aad57a`, 26 pages.
+
+1. **Abstract.** Old: `For general frequencies and coefficients this question remains open.` New: `For general frequencies and coefficients the answer is negative, as is shown in a later paper.`
+2. **Introduction,** new paragraph after the one that begins "In general the question in parentheses is open": `\emph{Added on 29 December 2026.} The question in parentheses has a negative answer \cite[Theorem~1.1]{Iv3}. The theorems of this paper are not affected, but the sentences that call the question open are outdated.`
+3. **Section 9,** new paragraph after its first one: `\emph{Added on 29 December 2026.} By \cite{Iv3} we have $C(1)=0$, and $C^{(k)}$ tends to $0$ as $k\to\infty$, at least like a negative power of $\log k$. So the answer is no to the first part of Question~\ref{q:runs}, to Question~\ref{q:interleaved}(b) for $G\ge2$, and to Question~9.5. The second part of Question~\ref{q:runs}, Question~\ref{q:interleaved}(a) for $\theta=\frac12$ and Question~\ref{q:interleaved}(b) for $1<G<2$ remain open.`
+4. **Bibliography, new entry** [Iv3] after [Iv2]: `Curated by Paata Ivanisvili, \emph{The McGehee--Pigno--Smith inequality for real frequencies fails at the critical length}, 2026.`

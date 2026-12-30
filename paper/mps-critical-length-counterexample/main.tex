@@ -1,0 +1,387 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The McGehee--Pigno--Smith inequality for real frequencies fails at the critical length},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,dt}
+\newcommand{\rk}{\operatorname{rank}}
+
+\begin{document}
+
+\title[The MPS inequality fails at the critical length]{The McGehee--Pigno--Smith inequality for real frequencies\\ fails at the critical length}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{29 December 2026}
+
+\subjclass[2020]{Primary 42A05; Secondary 42A75, 11L03}
+\keywords{Littlewood problem, McGehee--Pigno--Smith inequality, non-harmonic trigonometric polynomials, exponential sums, $L^1$ norm, critical length}
+
+\begin{abstract}
+McGehee, Pigno and Smith proved that $\int_{-1/2}^{1/2}|\sum_ja_je^{2\pi i\lambda_jt}|\,dt\ge c\sum_j|a_j|/j$ for all integers $\lambda_1<\dots<\lambda_N$ and all complex $a_j$. Nazarov proved the same inequality for all real frequencies with $\lambda_{j+1}-\lambda_j\ge1$ on every interval of length $\Delta>1$, with a constant $c(\Delta)$, and he asked whether one can take $\Delta=1$. We show that one cannot. For every $\varepsilon>0$ there are rational frequencies with $1\le\lambda_{j+1}-\lambda_j<2$ and real coefficients, not all zero, for which the integral over $[-\frac12,\frac12]$ is at most $\varepsilon\sum_j|a_j|/j$. With $N$ frequencies the quotient can be made as small as $C(\log\log N)^{-1/4}$. It follows that $c(\Delta)\to0$ as $\Delta\downarrow1$. There is also a single infinite sequence of frequencies for which the inequality on $[-\frac12,\frac12]$ fails with every constant. The construction is explicit up to the choice of signs, and the proof is elementary. We compare the example with the known sufficient conditions on the frequencies and the coefficients, and we list open questions.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}
+Write $e(x)=e^{2\pi ix}$ and $I=[-\frac12,\frac12]$. McGehee, Pigno and Smith \cite{MPS} proved that there is an absolute constant $c>0$ such that
+\begin{equation}\label{eq:mps}
+\int_I\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\dd\ \ge\ c\sum_{j=1}^N\frac{|a_j|}j
+\end{equation}
+for all integers $\lambda_1<\dots<\lambda_N$ and all $a_1,\dots,a_N\in\C$. For $a_j=1$ this is Littlewood's conjecture, which Konyagin \cite{Ko} proved independently. We call a finite or infinite sequence $\lambda_1<\lambda_2<\cdots$ of real numbers \emph{$1$-separated} if $\lambda_{j+1}-\lambda_j\ge1$ for all $j$. Nazarov \cite{Na} proved that for every $\Delta>1$ there is a constant $c(\Delta)>0$ such that
+\begin{equation}\label{eq:naz}
+\int_{-\Delta/2}^{\Delta/2}\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\dd\ \ge\ c(\Delta)\sum_{j=1}^N\frac{|a_j|}j
+\end{equation}
+for all $1$-separated $\lambda_1<\dots<\lambda_N$ and all $a_j\in\C$. He announces this result with the words that \eqref{eq:mps} remains true for arbitrary real frequencies with $\lambda_{j+1}-\lambda_j\ge1$ if $[-\frac12,\frac12]$ is replaced by $[-\frac\Delta2,\frac\Delta2]$ with any $\Delta>1$, where the constant depends only on $\Delta$, and he adds \cite[p.~107]{Na}, in our translation from the Russian:
+\begin{quote}
+(Unfortunately, we do not know whether one can take $\Delta=1$.)
+\end{quote}
+So the question is: \emph{is there an absolute constant $c>0$ such that \eqref{eq:mps} holds for all $1$-separated $\lambda_1<\dots<\lambda_N$ and all complex $a_j$?} It is stated as an open question in \cite{JKS} and \cite{JKSW}, and it is Question~2 in Section~5 of the survey of Jaming and Saba \cite{JS}: ``Is the condition $T>1$ necessary in Nazarov's Theorem'', where $T$ is our $\Delta$. In its published version the survey mentions a reason for each answer. The corresponding $L^2$ inequality, which is due to Ingham \cite{In1}, fails for intervals of length $1$. But Ingham's estimate of the largest coefficient by the $L^1$ norm,
+\begin{equation}\label{eq:ingham}
+\max_{1\le j\le N}|a_j|\ \le\ 2\int_I\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\dd\qquad\text{for $1$-separated $\lambda_1<\dots<\lambda_N$},
+\end{equation}
+is true for this length \cite{In2}.
+
+\subsection{Results}
+\begin{theorem}\label{thm:main}
+For every $\eps>0$ there are $N\ge1$, rational numbers $\lambda_1<\dots<\lambda_N$ with $1\le\lambda_{j+1}-\lambda_j<2$ for $1\le j<N$, and real numbers $a_1,\dots,a_N$, not all zero, such that
+\[
+\int_I\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\dd\ \le\ \eps\sum_{j=1}^N\frac{|a_j|}j .
+\]
+\end{theorem}
+
+So the answer to Nazarov's question is negative, also for real coefficients and for frequencies with bounded gaps. By a change of variables, the inequality with a constant $c(\gamma,T)>0$ holds for all sequences with $\lambda_{j+1}-\lambda_j\ge\gamma$ on the interval $[-\frac T2,\frac T2]$ if and only if $\gamma T>1$. (For $\gamma T<1$ it fails for simple reasons, see \cite[Section~1.4]{Iv2}.) If $q$ is a common denominator of the numbers $\lambda_j$, then $m_j=q\lambda_j$ are integers with gaps at least $q$, and the left-hand side in Theorem~\ref{thm:main} is $q\int_{|s|\le1/(2q)}|\sum_ja_je(m_js)|\,ds$. So the theorem can also be read as a statement on trigonometric polynomials with gaps $\ge q$ on an arc of length $\frac1q$.
+
+The next theorem gives rates. A \emph{lattice run} of a $1$-separated sequence is a nonempty set of consecutive elements that lie in one coset of $\Z$. For $N\ge1$ let $\kappa_N$ be the largest constant $c$ for which \eqref{eq:mps} holds for all $1$-separated sequences of $N$ elements and all complex $a_j$. For $m\ge1$ let $\kappa^{(m)}$ be the largest constant $c$ for which \eqref{eq:mps} holds for all finite $1$-separated sequences that are unions of at most $m$ lattice runs and all complex $a_j$. From now on $c(\Delta)$ is the largest constant in \eqref{eq:naz}.
+
+\begin{theorem}\label{thm:rates}
+There is an absolute constant $C$ such that
+\begin{enumerate}
+\item[(a)] $\kappa_N\le C(\log\log N)^{-1/4}$ for $N\ge3$;
+\item[(b)] $\kappa^{(m)}\le C(\log m)^{-1/4}$ for $m\ge2$;
+\item[(c)] $c(\Delta)\le C\bigl(\log\log\frac1{\Delta-1}\bigr)^{-1/4}$ for $1<\Delta\le\frac{21}{20}$. In particular $c(\Delta)\to0$ as $\Delta\downarrow1$.
+\end{enumerate}
+\end{theorem}
+
+The known lower bounds are much smaller. We have $\kappa_N\ge\frac12\bigl(\sum_{j\le N}\frac1j\bigr)^{-1}$ by \eqref{eq:ingham}, $\kappa^{(m)}\ge\frac1{260.1\,m}$ by \cite[Corollary~E]{Iv}, and $c(\Delta)\ge c_1(\Delta-1)^3$ for $1<\Delta\le2$ by \cite[Corollary~1.2]{Iv2}. We do not think that the exponent $\frac14$ is optimal, and we do not know the true order of the three quantities (Section~\ref{s:open}).
+
+In Theorem~\ref{thm:main} the frequencies depend on $\eps$. There is also one sequence that works for all $\eps$.
+
+\begin{theorem}\label{thm:one}
+There are rational numbers $\lambda_1<\lambda_2<\cdots$ with $1\le\lambda_{j+1}-\lambda_j<2$ for all $j$, real numbers $a_1,a_2,\dots$ and integers $N_1<N_2<\cdots$ such that $\sum_{j=1}^\infty\frac{|a_j|}j=\infty$ and such that the sums $\sum_{j\le N_\nu}a_je(\lambda_jt)$ converge in $L^1(I)$ as $\nu\to\infty$. For this sequence of frequencies there is no $c>0$ such that \eqref{eq:mps} holds for all $N$ and all complex $a_j$.
+\end{theorem}
+
+So the inequality on $I$ can fail for a single $1$-separated sequence, even if the constant is allowed to depend on the sequence. If the gaps of the sequence tend to infinity, then there is such a constant for every interval centred at $0$, by a theorem of Jaming, Kellay, Saba and Wang \cite[Theorem~1.5]{JKSW}. On $I$ there is one for every separated sequence whose upper density is less than $1$ \cite[Corollary~1.3]{Iv2}.
+
+\subsection{The idea of the construction}\label{ss:idea}
+This subsection is informal. Let $L$ be even, and consider the integers $q$ with $0\le q<n(L+1)$ that are not congruent to $L$ modulo $L+1$. They form $n$ runs of $L$ consecutive integers; the gaps between the runs are equal to $2$. The sum of $(-1)^qe(qt)$ over \emph{all} integers $0\le q<n(L+1)$ is a Dirichlet kernel that has its peaks at the end points $\pm\frac12$ of $I$. The sum over the omitted integers has a modulus with the period $\frac1{L+1}$, and so it is spread evenly over $I$. These two peaks are the reason why the integral is not small. Now we move the runs a little closer to each other, so that they repeat with the period $P=L+1-b$ in place of $L+1$, with a small $b>0$. All gaps are still at least $1$; the gaps between the runs are $2-b$. This moves the two peaks from $\pm\frac12$ to $\pm(\frac12+\frac b{2P})$, that is, out of the interval $I$. If the coefficients depend smoothly on the number of the run and if $nb$ is large, then the peaks are so narrow that they are not visible in $I$. What remains is a function $h$ on $I$ that is spread evenly, with $\int_I|h|\lesssim1$ and $\int_I|h|^2\lesssim n$, although $h$ is a sum of about $nL$ exponentials with coefficients of order $1$.
+
+Thus $n^{-1}h$ behaves like a function that has the size $1$ on a set of measure $\frac1n$ and is small elsewhere. We take one such function $h_k$ for each scale $L_k=2^k$, $k\le K$, and add the functions $n_k^{-1}h_k$ with random signs, with frequencies in disjoint blocks. By orthogonality the $L^1$ norm of the sum is at most of the order $(\sum_k\frac1{n_k})^{1/2}$, while the right-hand side of \eqref{eq:mps} is of the order $\sum_k\frac1{n_k}$. There is a price: near the end points of $I$ the other peaks of the periodic factor are not quite harmless, and they contribute $(b_k+\frac1{n_k})\log L_k$ to $\int_I|h_k|$. So $b_k$ and $\frac1{n_k}$ have to be small compared with $\frac1k$, the products $n_kb_k$ have to be large, and $\sum_k\frac1{n_k}$ has to diverge. This is just possible, with $b_k=\frac\alpha k$ and $n_k\approx\frac k{\alpha^2}$ for a small $\alpha$. The divergence is that of the harmonic series, and $K$ is of the order $\log N$. This is the origin of the iterated logarithm. A second example, with a different mechanism, is sketched in Section~\ref{ss:second}.
+
+\subsection{Earlier results}\label{ss:earlier}
+\emph{Longer intervals.} Hudson and Leckband \cite{HL} proved \eqref{eq:mps} for arbitrary different real frequencies with the mean $\lim_{T\to\infty}\frac1T\int_{-T/2}^{T/2}$ in place of the integral over $I$. For $1$-separated frequencies Jaming, Kellay and Saba \cite[Theorem~1.1]{JKS} obtained \eqref{eq:naz} with the weights $\frac1{j+1}$ and the constant $\frac\Delta{122}$ for $\Delta\ge72$. For $\Delta$ near $1$ Jaming and Saba \cite[Theorem~4.2]{JS} derived a constant of the order $(\Delta-1)^{15/2}$ from Nazarov's proof, and in \cite[Corollary~1.2]{Iv2} the exponent $\frac{15}2$ is replaced by $3$. Jaming and Saba also ask \cite[Section~5, Question~2]{JS} for the right behaviour of the constants in the case that the condition $\Delta>1$ is necessary. By Theorem~\ref{thm:rates}(c) the best constants tend to $0$; their order is not known.
+
+\emph{The $L^2$ inequality.} For $\Delta>1$ Ingham \cite{In1} proved a lower bound for $\int_{-\Delta/2}^{\Delta/2}|\sum_ja_je(\lambda_jt)|^2\dd$ by a multiple of $\sum_j|a_j|^2$ for all $1$-separated frequencies, and he gave an example that shows that this is false for $\Delta=1$ (see \cite[Section~2.2]{JS}). In his example the frequencies form two lattice runs, and the gap between them is close to $\frac32$. This does not give an example for the $L^1$ inequality: by \cite[Theorem~A]{Iv}, \eqref{eq:mps} holds with the constant $\frac1{313.5}$ for all $1$-separated sequences that consist of two parts, one above the other, each of them in one coset of $\Z$. In the example of the present paper the number of lattice runs is not bounded, and by the bound $\kappa^{(m)}\ge\frac1{260.1\,m}$ this cannot be avoided.
+
+\emph{The critical length.} For $\Delta=1$ the inequality \eqref{eq:mps} was known for integers \cite{MPS} and for several classes of real frequencies or of coefficients \cite{Iv,Iv2}. In Section~\ref{s:compat} we recall these results and explain which of their hypotheses fail for our example.
+
+\emph{Concentration outside the interval.} Let $\Delta>1$ be fixed. By Nazarov's theorem, in our example most of the integral of $|\sum_ja_je(\lambda_jt)|$ over $[-\frac\Delta2,\frac\Delta2]$ comes from the points outside $I$ if $\eps$ is small. For nonnegative coefficients a similar effect is known. Bonami and R\'ev\'esz \cite[Theorem~5]{BR} constructed sums $f$ with nonnegative coefficients and $1$-separated frequencies for which $\int_I|f|$ is an arbitrarily small part of the integral of $|f|$ over $[-1,1]$; for the formulation used here see \cite[Section~1.4]{Iv2}. But for nonnegative coefficients \eqref{eq:mps} is true, by (3) in Section~\ref{s:compat}.
+
+\emph{Methods.} The lower bounds quoted above are proved by duality, with test functions of the kind introduced by McGehee, Pigno and Smith. Our proof uses only a kernel of Dirichlet type and random signs, and both tools are standard. As far as we know, Theorems~\ref{thm:main}, \ref{thm:rates} and~\ref{thm:one} are new.
+
+\section{One block}\label{s:block}
+
+For an integer $n\ge1$ let
+\[
+D_n(y)=\frac1{n^3}\Bigl(\sum_{j=0}^{n-1}e(jy)\Bigr)^4=\sum_{i=0}^{4n-4}c_i\,e(iy).
+\]
+The numbers $c_i=c_i(n)$ are positive and $\sum_ic_i=D_n(0)=n$. As $\sum_{j<n}e(jy)$ has the modulus $|\sin\pi ny/\sin\pi y|$, the function $|D_n|$ is even and has the period $1$.
+
+\begin{lemma}\label{lem:kernel}
+For all $n\ge1$ and $0<\eta<\frac12$ we have
+\begin{enumerate}
+\item[(a)] $\displaystyle\int_0^1|D_n(y)|\,dy\le\frac43$ and $\displaystyle\int_0^1|D_n(y)|^2\,dy\le\frac{4n}3$;
+\item[(b)] $\displaystyle\int_0^1|D_n(y)|\,|\sin\pi y|\,dy\le\frac\pi{2n}$;
+\item[(c)] $\displaystyle\int_\eta^{1-\eta}|D_n(y)|\,dy\le\frac1{24\,(n\eta)^3}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $0<y\le\frac12$ we have $|\sin\pi ny|\le\min\{1,n\sin\pi y\}$ and $\sin\pi y\ge2y$. So $|D_n(y)|\le\mu(2y)$ with $\mu(s)=\min\{n,n^{-3}s^{-4}\}$. The function $\mu$ is equal to $n$ for $s\le\frac1n$. Therefore
+\[
+\int_0^\infty\mu(s)\,ds=1+\frac13,\qquad\int_0^\infty s\,\mu(s)\,ds=\frac1{2n}+\frac1{2n},\qquad\int_{2\eta}^\infty\mu(s)\,ds\le\frac1{3n^3(2\eta)^3}.
+\]
+Since $|D_n|$ is even and has the period $1$, the integral of $|D_n|$ over $[0,1]$ is twice the integral over $[0,\frac12]$, and so it is at most $\int_0^1\mu(s)\,ds$. This gives the first bound in (a), and the second one follows because $|D_n|\le n$. In the same way we get (b), as $\sin\pi y\le\pi y$, and (c).
+\end{proof}
+
+Let $L\ge2$ be an even integer, $n\ge1$, $0<b\le\frac12$, and
+\begin{equation}\label{eq:h}
+P=L+1-b,\qquad h(t)=\sum_{i=0}^{4n-4}\sum_{l=0}^{L-1}(-1)^{i+l}c_i\,e\bigl((iP+l)t\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:block}
+\begin{enumerate}
+\item[(a)] The $(4n-3)L$ frequencies $iP+l$ are different, and the gaps between consecutive ones are $1$ or $2-b$. The moduli of the coefficients of $h$ add up to $nL$.
+\item[(b)] There are measurable functions $u$ and $v$ on $I$ such that $h=u+v$ and
+\[
+\int_I|u|^2\dd\le4n,\qquad\int_I|v|\dd\le9\Bigl[\Bigl(b+\frac1n\Bigr)\log L+\frac1{(nb)^3}\Bigr].
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For fixed $i$ the frequencies $iP+l$ form $L$ consecutive elements of $iP+\Z$, and $(i+1)P-(iP+L-1)=2-b>1$. The moduli add up to $L\sum_ic_i=nL$.
+
+(b) \emph{A product formula.} Let $0\le\tau\le1$ and $t=\tau-\frac12$. We put
+\[
+y=P\tau+\frac b2,\qquad E(\tau)=\sum_{l=0}^{L-1}e(l\tau).
+\]
+Since $L$ is even, $\frac12(iP+l)=\frac12\bigl(i(L+1)+l\bigr)-\frac12ib$ gives $e\bigl(-\frac12(iP+l)\bigr)=(-1)^{i+l}e(\frac12ib)$. Therefore
+\begin{equation}\label{eq:product}
+h(t)=\sum_{i,l}c_i\,e(\tfrac12ib)\,e\bigl((iP+l)\tau\bigr)=D_n(y)\,E(\tau).
+\end{equation}
+Let $E'=E$ where $|E|\le\frac\pi2$, let $E'=\frac\pi2E/|E|$ elsewhere, and let $E''=E-E'$. Then $|E'|\le\frac\pi2$ and $|E''|=\max\{|E|-\frac\pi2,0\}$. We put $u(t)=D_n(y)E'(\tau)$ and $v(t)=D_n(y)E''(\tau)$, so that $h=u+v$.
+
+\emph{The function $u$.} As $\tau$ runs through $[0,1]$, $y$ runs through an interval of length $P\le L+1$, and $L+1\le\frac65P$. By Lemma~\ref{lem:kernel}(a)
+\[
+\int_I|u|^2\dd\le\frac{\pi^2}4\int_0^1\bigl|D_n(P\tau+\tfrac b2)\bigr|^2d\tau\le\frac{\pi^2}4\cdot\frac{L+1}P\cdot\frac{4n}3\le\frac{2\pi^2}5\,n<4n .
+\]
+
+\emph{The function $v$.} We have $P(1-\tau)+\frac b2=(L+1)-(P\tau+\frac b2)$. So $|D_n(y)|$ does not change if $\tau$ is replaced by $1-\tau$. The same is true for $|E(\tau)|$, and hence for $|v|$. Thus $\int_I|v|\dd$ is twice the integral of $|D_n(y)E''(\tau)|$ over $0\le\tau\le\frac12$.
+
+Let first $0\le\tau\le\frac1{2P}$. Then $|E''|\le|E|\le L\le P$, and $\frac b2\le y\le\frac b2+\frac12\le1-\frac b2$. By Lemma~\ref{lem:kernel}(c) the contribution of these $\tau$ is at most
+\[
+\int_{b/2}^{1-b/2}|D_n(y)|\,dy\le\frac1{3(nb)^3}.
+\]
+Here it is used that the point $y=0$, at which $|D_n|$ has its maximum $n$, does not occur.
+
+Now let $\frac1{2P}\le\tau\le\frac12$. We have $|E(\tau)|=|\sin\pi L\tau|/\sin\pi\tau$ and $\sin\pi\tau\ge2\tau$, and $L\tau=P\tau-(1-b)\tau=y-\frac b2-(1-b)\tau$. Hence
+\begin{equation}\label{eq:sine}
+|\sin\pi L\tau|\le|\sin\pi y|+\frac{\pi b}2+\pi\tau,\qquad|E''(\tau)|\le\frac{|\sin\pi y|+\pi b/2}{2\tau}.
+\end{equation}
+For $m\ge1$ let $U_m$ be the interval $[\frac{m-1/2}P,\frac{m+1/2}P]$. On $U_m$ we have $\frac1{2\tau}\le\frac P{2m-1}$, and $y$ runs through an interval of length $1$. By \eqref{eq:sine} and Lemma~\ref{lem:kernel} the integral of $|D_n(y)E''(\tau)|$ over $U_m\cap[0,\frac12]$ is at most
+\[
+\frac1{2m-1}\int_0^1|D_n(y)|\Bigl(|\sin\pi y|+\frac{\pi b}2\Bigr)dy\le\frac1{2m-1}\Bigl(\frac\pi{2n}+\frac{2\pi b}3\Bigr)\le\frac{2\pi}3\Bigl(b+\frac1n\Bigr)\frac1{2m-1}.
+\]
+The intervals $U_1,\dots,U_{L/2}$ cover $[\frac1{2P},\frac12]$, because $\frac{L+1}{2P}\ge\frac12$. Moreover $\sum_{m\le L/2}\frac1{2m-1}\le1+\frac12\log L\le2\log L$. So the contribution of these $\tau$ is at most $\frac{4\pi}3(b+\frac1n)\log L$. Adding the two contributions and multiplying by $2$ we get (b), since $\frac{8\pi}3<9$.
+\end{proof}
+
+\section{Proofs of the theorems}\label{s:proofs}
+
+\subsection{The construction}\label{ss:constr}
+Let $0<\alpha\le\frac12$ be rational and let $K\ge2$. For $k=1,\dots,K$ let
+\begin{equation}\label{eq:param}
+L_k=2^k,\qquad b_k=\frac\alpha k,\qquad n_k=\Bigl\lceil\frac k{\alpha^2}\Bigr\rceil,\qquad P_k=L_k+1-b_k,
+\end{equation}
+and let $h_k=u_k+v_k$ be the function \eqref{eq:h} for $L=L_k$, $n=n_k$, $b=b_k$, with its decomposition from Lemma~\ref{lem:block}. Let $R_1=0$ and
+\[
+R_{k+1}=R_k+(4n_k-4)P_k+L_k\qquad(1\le k\le K).
+\]
+For signs $\sigma_k\in\{1,-1\}$ we consider
+\begin{equation}\label{eq:f}
+f(t)=\sum_{k=1}^K\frac{\sigma_k}{n_k}\,e(R_kt)\,h_k(t).
+\end{equation}
+The frequencies of the $k$-th summand, which we call the $k$-th block, are the numbers $R_k+iP_k+l$ with $0\le i\le4n_k-4$ and $0\le l<L_k$. The smallest of them is $R_k$, and the largest is $R_{k+1}-1$. Together with Lemma~\ref{lem:block}(a) this shows that no frequency occurs twice and that every gap between consecutive frequencies is $1$ or one of the numbers $2-b_k$. So all gaps lie in $[1,2)$. The frequencies are rational, and the coefficients of $f$ are real and not zero. We write $\lambda_1<\dots<\lambda_N$ for the frequencies and $a_1,\dots,a_N$ for the coefficients of $f$.
+
+\begin{lemma}\label{lem:sum}
+Let $M=\sum_{k=1}^K\frac1{n_k}$. Then
+\begin{enumerate}
+\item[(a)] $M\ge\frac12\alpha^2\log K$;
+\item[(b)] $\sum_{j=1}^N\frac{|a_j|}j\ge\frac M8$ for every choice of the signs;
+\item[(c)] $\int_I|f|\dd\le2M^{1/2}+16\alpha M$ for a suitable choice of the signs.
+\end{enumerate}
+For the signs of \textup{(c)} it follows that
+\begin{equation}\label{eq:quot}
+\int_I|f|\dd\ \le\ \bigl(16M^{-1/2}+128\,\alpha\bigr)\sum_{j=1}^N\frac{|a_j|}j .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+From $\frac1{\alpha^2}\ge4$ we get $\frac k{\alpha^2}\le n_k\le\frac{2k}{\alpha^2}$, and (a) follows.
+
+(b) The numbers $n_k$ are non-decreasing. So the first $k$ blocks have together at most $\sum_{i\le k}4n_iL_i\le4n_k\sum_{i\le k}2^i\le8n_kL_k$ elements, and the rank $j$ of every frequency of the $k$-th block is at most $8n_kL_k$. By Lemma~\ref{lem:block}(a) the moduli of the coefficients of the $k$-th block of $f$ add up to $n_k^{-1}\cdot n_kL_k=L_k$. So the sum in (b) is at least $\sum_{k\le K}L_k/(8n_kL_k)=\frac M8$.
+
+(c) We have $\log L_k\le k$, $(\frac\alpha k+\frac1{n_k})k\le\alpha+\alpha^2\le\frac32\alpha$, $n_k\frac\alpha k\ge\frac1\alpha$ and $\alpha^3\le\frac14\alpha$. So Lemma~\ref{lem:block}(b) gives
+\[
+\sum_{k=1}^K\frac1{n_k}\int_I|v_k|\dd\le9\Bigl(\frac32\alpha+\frac14\alpha\Bigr)M\le16\alpha M .
+\]
+For every $t$ the mean of $|\sum_k\sigma_kn_k^{-1}e(R_kt)u_k(t)|^2$ over the $2^K$ choices of the signs is $\sum_kn_k^{-2}|u_k(t)|^2$. The integral of this function over $I$ is at most $\sum_kn_k^{-2}\cdot4n_k=4M$. Hence there are signs for which $\int_I|\sum_k\sigma_kn_k^{-1}e(R_kt)u_k|^2\dd\le4M$. For these signs the integral of $|\sum_k\sigma_kn_k^{-1}e(R_kt)u_k|$ over $I$ is at most $2M^{1/2}$, by the Cauchy--Schwarz inequality, and (c) follows.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+Given $\eps>0$, we choose first $\alpha$ with $128\alpha\le\frac\eps2$, and then $K$ so large that $16M^{-1/2}\le\frac\eps2$. This is possible by Lemma~\ref{lem:sum}(a). The theorem follows from \eqref{eq:quot}.\qed
+
+\subsection{Proof of Theorem~\ref{thm:rates}}
+Let $K\ge3$, so that $\log K>1$, and choose a rational $\alpha$ with
+\[
+\tfrac14(\log K)^{-1/4}\le\alpha\le\tfrac12(\log K)^{-1/4}.
+\]
+As $M\ge\frac12\alpha^2\log K$, the bracket in \eqref{eq:quot} is at most
+\begin{equation}\label{eq:rate}
+\frac{16\sqrt2}{\alpha(\log K)^{1/2}}+128\,\alpha\le160\,(\log K)^{-1/4}.
+\end{equation}
+
+(a) By the proof of Lemma~\ref{lem:sum}(b) the number of the frequencies is at most $8n_KL_K\le16K\alpha^{-2}2^K$. So it is at most $2^{C_1K}$ with an absolute constant $C_1$. Let $N\ge2^{3C_1}$, and let $K$ be the largest integer with $2^{C_1K}\le N$. If there are fewer than $N$ frequencies, we add larger ones with the coefficient $0$. So $\kappa_N\le160(\log K)^{-1/4}$, and $\log K\ge c\log\log N$ with an absolute constant $c>0$. For $3\le N<2^{3C_1}$ the bound (a) holds with a suitable $C$, because $\kappa_N\le1$; to see this, take only one coefficient different from $0$, that of $\lambda_1$.
+
+(b) The $k$-th block consists of $4n_k-3$ lattice runs. So the number of all runs is at most $\sum_{k\le K}\frac{8k}{\alpha^2}\le128K^2(\log K)^{1/2}\le K^{C_2}$ with an absolute constant $C_2$. For given $m\ge3^{C_2}$ we take the largest $K$ with $K^{C_2}\le m$, and (b) follows from \eqref{eq:rate}. For smaller $m$ we use $\kappa^{(m)}\le1$.
+
+(c) Let $K$ be the largest integer with $2^{-K-1}\ge\Delta-1$. Then $K\ge3$, since $2^{-4}>\frac1{20}$. For all real $t$ we have $|f(t)|\le\sum_{k\le K}L_k<2^{K+1}$. Hence $\int_{-\Delta/2}^{\Delta/2}|f|\dd\le\int_I|f|\dd+(\Delta-1)2^{K+1}\le\int_I|f|\dd+1$. By Lemma~\ref{lem:sum} the sum on the right-hand side of \eqref{eq:quot} is at least $\frac M8\ge\frac1{16}\alpha^2\log K\ge\frac1{256}(\log K)^{1/2}$. So
+\[
+c(\Delta)\le160\,(\log K)^{-1/4}+256\,(\log K)^{-1/2},
+\]
+and $K+2>\log_2\frac1{\Delta-1}$, so that $\log K\ge c\log\log\frac1{\Delta-1}$ with an absolute constant $c>0$.\qed
+
+\subsection{Proof of Theorem~\ref{thm:one}}
+We choose finite sums $f_1,f_2,\dots$ one after the other. Suppose that $f_1,\dots,f_{\nu-1}$ have been chosen, and let $N_{\nu-1}$ be the number of their frequencies ($N_0=0$). By Theorem~\ref{thm:main} there is a sum $g(t)=\sum_{j=1}^Nb_je(\mu_jt)$ with rational $\mu_j$, with gaps in $[1,2)$ and with real $b_j$, not all zero, such that
+\[
+\int_I|g|\dd\le\frac{2^{-\nu}}{N_{\nu-1}+1}\sum_{j=1}^N\frac{|b_j|}j .
+\]
+A translation of all $\mu_j$ by the same number does not change $|g|$. So we may assume for $\nu\ge2$ that $\mu_1$ is equal to the largest frequency chosen so far plus $1$. In the whole sequence $\mu_j$ gets the rank $N_{\nu-1}+j\le(N_{\nu-1}+1)j$. Therefore
+\[
+\int_I|g|\dd\le2^{-\nu}\sum_{j=1}^N\frac{|b_j|}{N_{\nu-1}+j}.
+\]
+Let $f_\nu$ be the product of $g$ and of the positive number for which the sum on the right-hand side becomes $1$. Then $\int_I|f_\nu|\dd\le2^{-\nu}$.
+
+In this way we get an infinite sequence $\lambda_1<\lambda_2<\cdots$ of rational numbers with all gaps in $[1,2)$ and a sequence of real coefficients $a_j$, for which $\sum_{j\le N_\nu}|a_j|/j=\nu$. The sums $\sum_{j\le N_\nu}a_je(\lambda_jt)=f_1+\dots+f_\nu$ converge in $L^1(I)$. If \eqref{eq:mps} holds for this sequence with a constant $c$, then we apply it to $f_\nu$, that is, with the coefficient $0$ for all frequencies that do not belong to $f_\nu$, and get $c\le2^{-\nu}$ for every $\nu$.\qed
+
+\subsection{A second example}\label{ss:second}
+There is another example, in which the coefficients are simpler. It is not used in this paper, and we only sketch it. Let $A(y)=\int_0^{1/2}y^{-\sigma}\,d\sigma$, so that $A(y)$ is close to $\frac1{\log y}$ for large $y$, and let $\beta\ge1$. Consider first the sum
+\[
+\sum_{n\le2^R}(-1)^nA(n)\,e(\lambda_nt)\qquad\text{with }\lambda_n=n-\frac\beta\pi\log n .
+\]
+For large $n$ the gaps are slightly smaller than $1$, so this is not yet an example. If $t=\frac12-u$ with $0<u\le\frac12$, then the $n$-th term is $A(n)\,n^{-i\beta(1-2u)}e(-nu)$. For small $u$ the sum is close to $\int_1^{2^R}A(y)\,y^{-i\beta}e(-uy)\,dy$. The two factors $y^{-i\beta}$ and $e(-uy)$ rotate in the same direction, and there is no point of stationary phase. Indeed
+\[
+\int_0^\infty y^{-\sigma-i\beta}e(-uy)\,dy=\Gamma(1-\sigma-i\beta)\,(2\pi iu)^{-(1-\sigma-i\beta)}\qquad(0<\sigma<1),
+\]
+and the modulus of the right-hand side is at most $C\beta^{1/2}e^{-\pi\beta}u^{\sigma-1}$ for $0<\sigma\le\frac12$. Integration over $\sigma$ and over $u$ shows that the integral of the modulus of the sum over $I$ is at most $C\beta^{1/2}e^{-\pi\beta}\log R+C(\beta)$. But $\sum_nA(n)/n$ is of the order $\log R$. So the quotient is small if $\beta$ is large. If the frequencies are $n+\frac\beta\pi\log n$ instead, then there is a point of stationary phase in $I$, and the quotient is not small.
+
+To get a $1$-separated sequence we take only the integers $n\ge2^{x_0}$, where $x_0$ depends on $K$, and we divide each block $[2^x,2^{x+1})$ into about $Kx$ runs of equal length, with a large constant $K\ge\beta$. We replace $\log n$ by $\log p$, where $p$ is the smallest element of the run that contains $n$, and we omit the frequencies with $n=p$. Then the gaps are $1$ within the runs and at least $2-\frac\beta{\pi Kx}\ge1$ between them. By the large sieve inequality $\int_J|\sum_jc_je(\omega_ju)|^2du\le C(|J|+\frac1\delta)\sum_j|c_j|^2$, for frequencies $\omega_j$ with mutual distances at least $\delta$ and intervals $J$, the omitted terms change the integral by at most $C(\sum_x Kx\cdot x^{-2})^{1/2}\le C(K\log R)^{1/2}$. By a similar argument on the dyadic ranges of $u$, the replacement of $\log n$ by $\log p$ changes it by at most $C\beta K^{-1/2}\log R$. If we choose first $\beta$, then $K$ and then $R$ sufficiently large, the quotient is as small as we like. The rate that one obtains is almost that of Theorem~\ref{thm:rates}(a), up to a power of $\log\log\log N$. In this example, too, the residues of the frequencies modulo $1$ go around the circle infinitely often as $n\to\infty$, in small steps and always in the same direction.
+
+\section{Comparison with the positive results}\label{s:compat}
+
+In this section $f$ is the function \eqref{eq:f} with the signs of Lemma~\ref{lem:sum}(c), and $\Lambda$ is the set of its frequencies. By \eqref{eq:quot} the quotient of the two sides of \eqref{eq:mps} is as small as we like if $\alpha$ is small and $K$ is large. We go through the conditions that are known to imply \eqref{eq:mps} or \eqref{eq:naz} and show where the example violates them. In (4)--(8) the frequencies are $1$-separated and the interval is $I$.
+
+\smallskip
+(1) \emph{Longer intervals} \cite{Na}. In $I$ the function $|h_k|$ does not show the two peaks at $\pm(\frac12+\frac{b_k}{2P_k})$, where $|h_k|$ is of the order $n_kL_k$. On an interval $[-\frac\Delta2,\frac\Delta2]$ with fixed $\Delta>1$ they are visible for all large $k$, because $b_k/P_k\to0$. There the integral of $|h_k|$ over a neighbourhood of a peak is of the order $1$, and for different $k$ the peaks have different widths and distances from $\pm\frac12$. So, roughly speaking, their contributions to $\int|f|$ add up, and random signs do not help.
+
+(2) \emph{Integer frequencies} \cite{MPS} correspond to $b_k=0$. Then the peaks are at $\pm\frac12$, and one half of each of them lies in $I$. In Lemma~\ref{lem:block}(b) this is reflected by the term $(nb)^{-3}$, which is large if $nb$ is small.
+
+(3) \emph{Coefficients in an angle} \cite[Theorem~1.7]{Iv2}. If the arguments of the nonzero coefficients lie in an arc of length $2\beta<\pi$, then \eqref{eq:mps} holds with the constant $c\cos\beta$, for all real frequencies, separated or not. In particular Littlewood's inequality $\int_I|\sum_{j\le N}e(\lambda_jt)|\dd\ge c\log N$ is true at the critical length. Our coefficients are real, and within each lattice run of a block their signs alternate, by \eqref{eq:h}. So both arguments $0$ and $\pi$ occur. This shows that the condition $2\beta<\pi$ cannot be replaced by $2\beta\le\pi$.
+
+(4) \emph{Few lattice runs} \cite[Theorems~A and~D, Corollary~E]{Iv}. The inequality \eqref{eq:mps} holds with the constant $1/(260.1\,m)$ for unions of $m$ lattice runs. More precisely, the sum of $|a_j|/j$ over any single lattice run is at most $260.1$ times the integral. Our set has $4n_k-3$ runs in the $k$-th block, and each of them contributes little to the right-hand side.
+
+(5) \emph{Slowly varying residues} \cite[Theorem~G, Corollary~I]{Iv}. Let $\|x\|$ be the distance from $x$ to $\Z$. If \eqref{eq:mps} fails with the constant $\rho$, then there are at least $1/(272.68\rho)-1$ indices $j$ with $\|\lambda_{j+1}-\lambda_j\|>10^{-3}\log(1+\frac1j)$. In our set, for fixed $\alpha$, all gaps $2-b_k$ with sufficiently large $k$ have this property, because $\|2-b_k\|=\frac\alpha k$, while their indices $j$ are at least $2^k$.
+
+(6) \emph{One coset and sparse blocks} \cite[Theorem~1.5]{Iv2}. Let $q\ge1$ and $q'\ge0$ be integers and $0<\eta\le1$. If there is a $\theta\in\R$ such that, after the removal of at most $q'$ lattice runs, any $q+1$ consecutive elements outside $\theta+\Z$ span at least $q+\eta$, then \eqref{eq:mps} holds with a constant $c(q,q',\eta)>0$. In our set two consecutive runs of a block lie in different cosets of $\Z$, because the gap $2-b_k$ is not an integer. So for every $\theta$ at least one of them does not meet $\theta+\Z$. If $L_k>q$, it contains $q+1$ consecutive elements that span only $q$. As the number of the runs is large, this remains true after the removal of $q'$ of them. On the other hand, any $q+1$ consecutive elements of $\Lambda$ with $q\ge2^{K+1}$ contain a gap $2-b_k\ge\frac32$ and span at least $q+\frac12$. So \eqref{eq:mps} does hold for $\Lambda$ with the constant $c(q,0,\frac12)$, and Theorem~\ref{thm:main} shows that these constants tend to $0$ as $q\to\infty$.
+
+(7) \emph{Runs with growing ranks} \cite[Theorem~1.9]{Iv2}. Suppose that $\lambda_j-\lambda_1\le Qj$ for all $j$, that the sequence is a union of consecutive lattice runs in arbitrary cosets, and that the ranks $r_i$ of their first elements satisfy $r_{i+1}\ge(1+\gamma)r_i$ for $i\ge2$, with $0<\gamma\le1$. Then \eqref{eq:mps} holds with a constant $c(Q,\gamma)>0$. Our gaps are less than $2$, so the first condition holds with $Q=2$. But a block consists of many runs of equal length, and for the last two runs of the $k$-th block the quotient of the ranks is less than $1+\frac1{4n_k-5}$. Every finite sequence satisfies the growth condition for some $\gamma>0$. So the constants $c(2,\gamma)$ tend to $0$ as $\gamma\to0$.
+
+(8) \emph{Residues in a short arc} \cite[Theorem~1.11]{Iv2}. If $\lambda_j-\lambda_1\le Qj$ for all $j$ and the residues of the frequencies modulo $1$ lie in an arc of $\R/\Z$ of length $\eta<\frac12$, then \eqref{eq:mps} holds with a constant $c(\eta,Q)>0$. The runs of our $k$-th block have the residues $R_k-ib_k$, $0\le i\le4n_k-4$. As $(4n_k-4)b_k\ge\frac4\alpha-\frac{4\alpha}k\ge6$, they go several times around the circle in steps of length $b_k$, and no arc of length less than $1-b_k$ contains all of them.
+
+\smallskip
+So neither the bound for the number of the runs in (4), nor the growth condition in (7), nor the condition on the residues in (8) can be omitted, not even for frequencies with gaps less than $2$. Three questions of \cite{Iv} are answered as well. The infimum of $\kappa^{(m)}$ over all $m$ is $0$; this is the first part of Question~9.1 there. For every $G\ge2$ there is no positive constant in \eqref{eq:mps} for all $1$-separated sequences with $\lambda_{j+1}-\lambda_j\le G$; this is Question~9.4(b) for $G\ge2$. And the best constant for gaps at least $1$ is smaller than the best constant for gaps at least $\Delta_0$, for every $\Delta_0>1$; this is Question~9.5.
+
+The numerical experiments in \cite[Section~8]{Iv}, with $N\le1023$, gave no hint of a counterexample. This is no contradiction, since the factor $(\log\log N)^{1/4}$ grows extremely slowly, and the constants in our proof are large.
+
+\section{Open questions}\label{s:open}
+
+\begin{question}[the order of the loss]\label{q:order}
+What is the order of $\kappa_N$ as $N\to\infty$, of $\kappa^{(m)}$ as $m\to\infty$, and of $c(\Delta)$ as $\Delta\downarrow1$?
+\end{question}
+
+By Theorem~\ref{thm:rates} and the results quoted after it,
+\[
+\frac c{\log N}\le\kappa_N\le\frac C{(\log\log N)^{1/4}},\qquad\frac cm\le\kappa^{(m)}\le\frac C{(\log m)^{1/4}},\qquad c\,(\Delta-1)^3\le c(\Delta)\le\frac C{(\log\log\frac1{\Delta-1})^{1/4}}
+\]
+for large $N$ and $m$ and for $\Delta$ near $1$, with absolute constants $c,C>0$. If one uses higher powers of the Dirichlet kernel in the definition of $D_n$ and takes $n_k\approx k\alpha^{-1-s}$ with a small $s>0$, then the same proof gives every exponent less than $\frac13$ in place of $\frac14$. But examples of this kind cannot give more than a power of $\log\log N$: the proof needs $n_k\ge\log L_k$, and then $M$ is at most of the order $\log\log N$. We do not know whether $\kappa_N$ is smaller than every power of $\frac1{\log\log N}$.
+
+\begin{question}[finitely many cosets]\label{q:cosets}
+Let $F\subset\R$ be finite, and let $Q\ge1$. Is there a constant $c(F,Q)>0$ such that \eqref{eq:mps} holds for all $1$-separated $\lambda_1<\dots<\lambda_N$ in $F+\Z$ with $\lambda_j-\lambda_1\le Qj$ for all $j$, and all complex $a_j$?
+\end{question}
+
+In our example the number of the cosets is not bounded, because the gaps $2-b_k$ have to tend to $2$. If the gaps between the runs are $2-b$ with a fixed $b$, then the bound for $\int_I|v|\dd$ in Lemma~\ref{lem:block} contains the term $9b\log L$, which is not bounded, and the construction does not work. By \cite[Corollary~1.12]{Iv2} the answer is yes for $F=\{0,\theta\}$ if $\theta\notin\frac12+\Z$. The first open cases are $F=\{0,\frac12\}$ and $F=\{0,\frac13,\frac23\}$. In both cases the question is open already for sequences that consist of $n$ runs of $L$ consecutive elements, where $n$ and $L$ tend to infinity and the gaps between consecutive runs are $\frac32$ and $\frac53$, respectively; compare \cite[Section~10]{Iv2}.
+
+\begin{question}[residues and gaps]\label{q:arc}
+\begin{enumerate}
+\item[(a)] Let $\frac12\le\eta<1$ and $Q\ge1$. Is there a constant $c(\eta,Q)>0$ such that \eqref{eq:mps} holds for all $1$-separated sequences with $\lambda_j-\lambda_1\le Qj$ whose residues modulo $1$ lie in an arc of length $\eta$?
+\item[(b)] Let $1<G<2$. Is there a constant $c(G)>0$ such that \eqref{eq:mps} holds for all finite sequences with $1\le\lambda_{j+1}-\lambda_j\le G$?
+\end{enumerate}
+\end{question}
+
+For $\eta<\frac12$ the answer to (a) is yes \cite[Theorem~1.11]{Iv2}. Without a condition on the residues it is no, by Theorem~\ref{thm:main}, and the answer to (b) is no for every $G\ge2$.
+
+\begin{question}[one sequence]\label{q:one}
+For which infinite $1$-separated sequences $\lambda_1<\lambda_2<\cdots$ is there a constant $c>0$, which may depend on the sequence, such that \eqref{eq:mps} holds for all $N$ and all complex $a_j$?
+\end{question}
+
+It is sufficient that the upper density of the sequence is less than $1$ \cite[Corollary~1.3]{Iv2}, and by Theorem~\ref{thm:one} there are sequences without such a constant.
+
+\begin{question}[coefficients of modulus one]\label{q:unimod}
+Is there an absolute constant $c>0$ such that
+\[
+\int_I\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\dd\ge c\log N\qquad\text{for all $1$-separated $\lambda_1<\dots<\lambda_N$ and all $a_j\in\C$ with $|a_j|=1$?}
+\]
+\end{question}
+
+For $a_j=1$ this is true \cite[Theorem~1.7]{Iv2}. In our example the moduli of the coefficients in the $k$-th block vary between $n_k^{-4}$ and $n_k^{-1}$. This is important for the proof, because the peaks that are moved out of the interval are invisible only if the coefficients depend smoothly on the number of the run. In the example of Section~\ref{ss:second} the moduli decrease only like $\frac1{\log n}$, but this decay is needed, too.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{JKSW}
+
+\bibitem[BR]{BR}
+A.~Bonami and Sz.~Gy.~R\'ev\'esz, \emph{Failure of Wiener's property for positive definite periodic functions}, C. R. Math. Acad. Sci. Paris \textbf{346} (2008), no.~1--2, 39--44; arXiv:0711.0676 (numbering as in the arXiv version).
+
+\bibitem[HL]{HL}
+S.~Hudson and M.~Leckband, \emph{Hardy's inequality and fractal measures}, J. Funct. Anal. \textbf{108} (1992), no.~1, 133--160.
+
+\bibitem[In1]{In1}
+A.~E.~Ingham, \emph{Some trigonometrical inequalities with applications to the theory of series}, Math. Z. \textbf{41} (1936), no.~1, 367--379.
+
+\bibitem[In2]{In2}
+A.~E.~Ingham, \emph{A further note on trigonometrical inequalities}, Proc. Cambridge Philos. Soc. \textbf{46} (1950), no.~4, 535--537.
+
+\bibitem[Iv]{Iv}
+Curated by Paata Ivanisvili, \emph{On a question of Nazarov about the McGehee--Pigno--Smith inequality at the critical length}, companion paper, version 5, 2026.
+
+\bibitem[Iv2]{Iv2}
+Curated by Paata Ivanisvili, \emph{Biorthogonal functions and the McGehee--Pigno--Smith inequality for real frequencies}, companion paper, version 2, 2026.
+
+\bibitem[JKS]{JKS}
+Ph.~Jaming, K.~Kellay and C.~Saba, \emph{The Littlewood problem and non-harmonic Fourier series}, Math. Ann. \textbf{389} (2024), no.~2, 1939--1961; arXiv:2303.10919.
+
+\bibitem[JKSW]{JKSW}
+Ph.~Jaming, K.~Kellay, C.~Saba and Y.~Wang, \emph{On $L^1$-norms for non-harmonic trigonometric polynomials with sparse frequencies}, J. Fourier Anal. Appl. \textbf{31} (2025), no.~2, Paper No.~23; arXiv:2409.07093 (numbering as in the arXiv version).
+
+\bibitem[JS]{JS}
+Ph.~Jaming and C.~Saba, \emph{From Ingham to Nazarov's inequality: a survey on some trigonometric inequalities}, Adv. Pure Appl. Math. \textbf{15} (2024), no.~3, 12--76; arXiv:2311.17714 (numbering as in the arXiv version).
+
+\bibitem[Ko]{Ko}
+S.~V.~Konyagin, \emph{On the Littlewood problem}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{45} (1981), no.~2, 243--265 (Russian); English transl., \emph{On a problem of Littlewood}, Math. USSR-Izv. \textbf{18} (1982), no.~2, 205--225.
+
+\bibitem[MPS]{MPS}
+O.~C.~McGehee, L.~Pigno and B.~Smith, \emph{Hardy's inequality and the $L^1$ norm of exponential sums}, Ann. of Math. (2) \textbf{113} (1981), no.~3, 613--618.
+
+\bibitem[Na]{Na}
+F.~L.~Nazarov, \emph{On a proof of the Littlewood conjecture by McGehee, Pigno and Smith}, Algebra i Analiz \textbf{7} (1995), no.~2, 106--120 (Russian); English transl., St. Petersburg Math. J. \textbf{7} (1996), no.~2, 265--275.
+
+\end{thebibliography}
+
+\end{document}

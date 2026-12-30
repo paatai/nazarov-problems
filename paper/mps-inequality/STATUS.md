@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**Version 5.1 (29 December 2026, 18:21 PT): notes on the later paper only.** Nazarov's question has a negative answer (`paper/mps-critical-length-counterexample`, sheet N138, disproved). Changed: one sentence of the abstract, one new paragraph in the introduction and one in Section 9, one new reference; old and new text in `REVISIONS.md`. No theorem, proof, table, constant or number of a statement changed. 26 pages. `main.tex` md5 `363b00181d7625fabc54b77f09aad57a`, `main.pdf` md5 `21feb303079ac5410aa0f51d1050f181` (changes with every build). Build: three runs of pdflatex; no errors, no undefined references, no overfull boxes. The record below belongs to version 5; its remark that N138 stays partial is outdated.
+
 - **Version 5**, 22 December 2026, 14:03 PT. 25 pages. Problem N138, which stays partial.
 - **Title:** "On a question of Nazarov about the McGehee–Pigno–Smith inequality at the critical length".
 - **Version 5 changes only the passages on the open cases and the bibliography entry [Iv2]** (eight places; old and new texts in `REVISIONS.md`, "Version 5"). They had become outdated by Theorems E and F of the sheet, which are Theorems 1.9 and 1.11 of version 2 of `paper/mps-critical-length`. Question 9.2 is answered; Question 9.4(a) is answered for every θ ≠ ½ for sets with λ_j − λ_1 ≤ Qj. No theorem, proof, table, constant or number is changed. The abstract is not changed.
