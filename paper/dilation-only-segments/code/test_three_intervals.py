@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-# random test of inequality (2.5): lambda(J2) <= sqrt(lambda(J1)lambda(J3)) + d/delta'
+# random test of inequality (2.4): lambda(J2) <= sqrt(lambda(J1)lambda(J3)) + d/delta'
 import numpy as np
 rng=np.random.default_rng(7); M=600; h=1.0/M; x=(np.arange(M)+.5)*h
 worst=-9; used=0; mind=9

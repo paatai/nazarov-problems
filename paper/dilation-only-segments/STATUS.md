@@ -1,41 +1,70 @@
 Curated by Paata Ivanisvili
 
-# STATUS: "On deriving the sharp dilation inequality from the dimension-free one: other bodies do not help", version 1.0
+# STATUS: `paper/dilation-only-segments`
 
-Status: DRAFT, paper audit pending
+Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- **Date:** 02:16 PT, 30 December 2026. **Pages:** 11, `amsart`, 9 references. **Problem:** N104 (Bobkov and Nazarov 2007, Section 1, p. 55).
-- **md5:** `main.tex` 78b2502391b93af9e69b40a7f7e67d79 (the md5 of the PDF changes with every build).
-- **Compilation:** `TZ=America/Los_Angeles nice -n 10 pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, no overfull boxes above 5 pt.
-- **Sources:** `targets/dilation-self-improvement-2/constructor_S.md` (md5 9b5556031afbf7728d8e6db292ab3e6d); `blind_reconstruction_S.md` of the same target (md5 195f154be69987a23ab2ddac740da63a); `audit_hostile_S.md` (VALID WITH FIXES). The fixes are listed in `AUDIT.md` of the target.
+- **Title:** On deriving the sharp dilation inequality from the dimension-free one: through affine maps, other bodies do not help unless they look like segments. **Version:** 1.1, 03:06 PT, 30 December 2026 (1.0: 02:16 PT the same day). **Pages:** 12, 9 references, `amsart`.
+- **Problem:** N104 (Bobkov and Nazarov 2007, Section 1, p. 55). The label of N104 stays partial.
+- **Target:** `targets/dilation-self-improvement-2/`.
+- **Compilation:** `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, one overfull vbox of 2.8 pt.
 
-## What is new (compared with paper/dilation-from-dimension-free)
+| File | md5 |
+|---|---|
+| `main.tex` | fe87b0d7c07577cbe541b548f44a5eda (version 1.0: 78b2502391b93af9e69b40a7f7e67d79) |
+| `main.pdf` | changes with every build |
+| `AUDIT_paper_1.md` (0 fatal, 1 major, 3 minor, 3 cosmetic) | da4e509bda36a1b8d423fa8cbdc6d046 |
+| `AUDIT_paper_2.md` (0 fatal, 1 major, 3 minor, 3 cosmetic) | 73a4391732fa5e4ba39a5d426db1ad40 |
 
-Theorem 1.2: applications of the dimension-free inequality to other bodies and log-concave measures, in all dimensions, with cores found from the definition of A_delta, do not give the sharp inequality for a sector, unless some of them look on a ball T like measures on segments. Theorem 1.4: finitely many applications never suffice, also with several affine copies of A. Example in Section 6.2: the method fails for cores that depend on A.
+Programs of the audits: `code_audit1/` (test of the insertion in Remark 6.1, written during the merge), `code_audit2/` (in the report: `n104_AUDIT_paper_segments_2_code/`); evidence only.
 
-## Where the proofs come from
+## Fixes
+
+"1.2" means change 2 of audit 1, "2.S1" its analogue on the sheet in audit 2, "2.o3" the optional item 3 of audit 2, "P1" to "P3" the three remarks of the panel readers of the second vote. No theorem, no definition and no constant was changed; in Lemma 2.2 the words "possibly unbounded" were added (the lemma was used and proved in this sense). No number was changed: all 59 labels were compared with version 1.0; the only new number is Remark 6.1.
+
+The one major issue is the same in both audits. Theorem 1.4 is about finite families that are fixed before A. Version 1.0 said also that an instance may be chosen after A, and that the way of the Brunn–Minkowski inequality does not exist in the class. For applications that are chosen after A only Theorem 1.2(b) says something, and one application to a segment is then enough.
+
+| Issue | Where | What |
+|---|---|---|
+| 1.1a = 2.1a | abstract | the finite family is fixed before A; applications with one copy may be chosen after A |
+| 1.1b = 2.1b | Section 1.1, end | the same |
+| 1.1c, 2.o1 | Section 1.3, after (1.6) | the one application for the Brunn–Minkowski inequality depends on the given sets |
+| 2.1c | Section 1.4, end | why "fixed before A" is necessary; what the one instance for n = 1 gives and what it does not give |
+| 1.1d = 2.1d, 2.1g, 2.o2 | Section 1.5 | meaning of the theorems rewritten (text of audit 2) |
+| 1.1e = 2.1e | Section 6.1 | an instance chosen after A: only in Theorem 1.2(b), with the reason |
+| 1.2 | Section 6.1 | limits: only for instances that are not w-degenerate |
+| 2.1f | Section 6.2, (1) | several copies, chosen after A: not covered |
+| 1.3 = 2.2 | Section 1.1, after (1.2) | credit for Borel sets: [BN, Theorem 1.1], [Fra, Theorem 1] |
+| 2.3 | Section 1.6 | what [DF] contains |
+| 1.o2, 2.4a, 2.4b | Section 1.5; Section 6.2, (5) | in which sense the localization proof is Theorem 1.2(a) |
+| 1.5 | Section 1.4 | T has a positive radius |
+| 2.5 | Section 5.3 | open intervals J_i |
+| 1.6 = 2.6 | Section 6.2, example | open ball W |
+| 1.7 = 2.7 | `code/test_three_intervals.py`, line 2 | number (2.4) |
+| 1.o3, 1.o5, 2.o3, 2.o4 | Lemma 2.2; Section 6.1; (4.7); Section 1.6 | J may be unbounded; open convex sets; two lines; reference for Payne–Weinberger |
+| 1.1f, 1.1g, 1.4, 2.S1 to 2.S5 | sheet N104 | see `CHANGES.md` of the merge; also `problems.yaml` and the notes |
+| P1 | title; Section 1.5 | "through affine maps", "unless they look like segments" |
+| P2 | Section 1.1 | our question is narrower than the words of Bobkov and Nazarov (one sentence) |
+| P3 | Remark 6.1; one sentence each in the abstract, Section 1.5 and Section 6.2, (3) | the insertion of a ball at the apex |
+
+**Remark 6.1 is new and was in neither audit.** The idea is by reader H of the second vote (`catalog/recheck/panel_N104_H.md`): insert a ball at the apex of the sector, as one inserts a long interval for n = 1. The merger is its second reader. He found the argument correct and wrote the proof in the paper: a compact subset of K∖A is covered by small cubes with no face in a plane through 0, so that no direction is exceptional; the core condition for large R follows from the convexity of the norm along a segment; then (1.1), R → ∞, and Jensen's inequality. No third person has read this written proof. It uses core points that are known only after A, and a map that is not affine, so it does not contradict Theorems 1.2 and 1.4. It shows that outside of the class a derivation exists for the pair (C, K).
+
+**Not applied, or in another form.**
+- 1.o1 (title: "applications to other bodies"): the wording of the panel (P1) was taken.
+- 1.o4 (C_p does not depend on k): the text says already on what C_p depends.
+- 2.o5 (last page with one reference): layout only. The paper has 12 pages now, the last one has two references.
+- Where both audits had a text for the same place, the clearer one was taken: for the abstract, Sections 1.1, 1.4, 1.5 and 6.2 that of audit 2, for limits and T that of audit 1.
+
+## Older records (version 1.0, shortened)
+
+What is new compared with `paper/dilation-from-dimension-free`: Theorems 1.2(b) and 1.4 and the example for cores that depend on A (Section 6.2).
 
 | Part | Source |
 |---|---|
-| Theorem 1.2(a), case n = 1 (Section 3) | the same in both texts |
-| Lemma 2.1 (test sets) | constructor, Lemma 4 and (3.1) |
-| Lemma 2.2, first part (cutting the density) | blind reconstruction, Lemma 2 |
-| Lemma 2.4 (needles, planes) | constructor, Lemma 3 |
-| **inequality (2.4) for three intervals, Lemma 2.5, Section 4.1** | **new, integrator**; it replaces the lists of limit needles in both texts |
-| **Section 4.2 (small values of delta')** | **new form, integrator**: the geometry is that of the constructor (Proposition 7, second case), but for points of T and not for needles |
-| Section 5 | constructor, 6.1, 6.3, 6.4; Lemma 2.2 replaces his 6.2 |
-| Remarks 2.3, 4.2(b) | blind reconstruction, Section 9 |
-| Remark 5.2, products and example in Section 6 | hostile audit, Fixes 1 and 2 |
+| Theorem 1.2(a), case n = 1 (Section 3) | the same in the text of the constructor and in the blind reconstruction |
+| Lemmas 2.1, 2.4; Section 5 | constructor, Lemmas 3 and 4, 6.1, 6.3, 6.4 |
+| Lemma 2.2; Remarks 2.3, 4.2(b) | blind reconstruction, Lemma 2 and Section 9 |
+| inequality (2.4), Lemma 2.5, Section 4.1; Section 4.2 in its present form | integrator; checked for the first time in the two paper audits (every step derived again, no gap) |
+| Remark 5.2, products and example in Section 6 | hostile audit, fixes 1 and 2 |
 
-## Points that a paper auditor should attack
-
-1. **Section 4.1, Step 2, and Section 4.2 as a whole**: these arguments were in neither of the two checked texts.
-2. Lemma 2.2: the case in which J leaves I; the use of (1.2) after the cut; Remark 2.3.
-3. Lemma 2.1(b): the equality discussion.
-4. Lemma 2.5: the case in which the line through 0 and x_0 is not contained in V.
-5. Section 4.2, Step 3: parameters of the limit segment; (4.6) if y_k is unbounded; the strict triangle inequality in (ii) and in Step 4.
-6. Lemma 2.4 for dim E = 1, and Section 5.3 (the plane P_j(J_sigma) contains 0).
-7. The wording on what is covered and what is not (Sections 1.5 and 6), compared with Definitions 1.1 and 1.3.
-8. Bibliographic data; the reference to Section 6.2 of [DF].
-
-A random test of (2.4) (piecewise exponential densities, 168,780 triples of intervals, no violation) is evidence only.
+Sources: `constructor_S.md` (md5 9b5556031afbf7728d8e6db292ab3e6d), `blind_reconstruction_S.md` (195f154be69987a23ab2ddac740da63a), `audit_hostile_S.md`. A random test of (2.4) (168,780 triples of intervals, no violation) is evidence only. All checks were made by automated readers.
