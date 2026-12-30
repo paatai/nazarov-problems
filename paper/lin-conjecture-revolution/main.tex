@@ -1,0 +1,363 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Boundary unique continuation in Lipschitz domains of revolution},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Sp}{\mathbb{S}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\bdz}{\overline\partial}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\rot}[1]{\mathcal R(#1)}
+\DeclareMathOperator{\dist}{dist}
+
+\begin{document}
+
+\title[Boundary unique continuation in domains of revolution]{Boundary unique continuation\\ in Lipschitz domains of revolution}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{29 December 2026}
+
+\subjclass[2020]{Primary 31B05, 35B60; Secondary 30G20, 31B25, 35J25}
+\keywords{harmonic function, boundary unique continuation, Lipschitz domain, domain of revolution, spherical harmonics, generalized analytic functions}
+
+\begin{abstract}
+Let $\Omega\subset\R^d$, $d\ge3$, be a Lipschitz domain, with an arbitrary Lipschitz constant, that is invariant under the rotations about a line. Let $U$ be a relatively open subset of its boundary that is also invariant under these rotations and does not meet the line. We prove the following. If a bounded harmonic function $h$ in $\Omega$ vanishes on $U$, and if $\nabla h$ has the nontangential limit $0$ at the points of a subset of $U$ of positive surface measure, then $h=0$. The function $h$ need not be symmetric. This is a case of a conjecture that goes back to F.-H.~Lin. For $d\ge3$ the known cases for functions that change sign concern domains whose boundary is nearly flat at small scales near almost every point of $U$. The main step of the proof shows that the boundary values of $\nabla h$ are real-analytic along almost every orbit of the rotations. This reduces the problem to generalized analytic functions in a planar domain. The same proof works for domains that are invariant under the rotations in two orthogonal subspaces of dimension at least $2$, and for harmonic functions in cylinders $G\times\R^m$ over planar domains $G$ that are periodic in the variables of $\R^m$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The conjecture}
+Let $\Omega\subset\R^d$, $d\ge2$, be a Lipschitz domain, and let $\sigma$ be the surface measure on $\partial\Omega$. Logunov, Malinnikova, Nadirashvili and Nazarov \cite[Section~2.1]{LMNN} recall the following \emph{boundary uniqueness conjecture}.
+\begin{quote}
+Let $h$ be a bounded harmonic function in a Lipschitz domain $\Omega$. Assume that $h$ vanishes on a relatively open set $U\subset\partial\Omega$ and $\nabla h$ vanishes on a subset of $U$ of positive surface measure. Then $h=0$.
+\end{quote}
+It goes back to F.-H.~Lin \cite{Lin}; see also \cite{AEK,AE} and \cite[Section~1]{Tol}. On the boundary $\nabla h$ is understood as a nontangential limit; it exists at $\sigma$-almost every point of $U$. It is essential that $h$ vanishes on an \emph{open} set. Bourgain and Wolff \cite{BW} constructed for every $d\ge3$ a harmonic function $h\ne0$ in a half-space, of class $C^1$ up to the boundary, such that $h$ and $\nabla h$ vanish on a set of positive measure of the boundary. Recently Qin and Zhan \cite{QZ} constructed functions with this property that are smooth up to the boundary.
+
+In the plane the conjecture is true, by complex analysis. For $d\ge3$ it is true if $h\ge0$ \cite{AEK}. For functions that change sign it was proved for $C^{1,1}$ domains by Lin \cite{Lin}, for convex domains by Adolfsson, Escauriaza and Kenig \cite{AEK}, for $C^{1,\alpha}$ domains by Adolfsson and Escauriaza \cite{AE}, for $C^{1}$ domains with a Dini continuous normal by Adolfsson and Escauriaza \cite{AE} and Kukavica and Nystr\"om \cite{KN}, for $C^1$ domains and for Lipschitz domains with a small constant by Tolsa \cite{Tol}, and for quasiconvex Lipschitz domains by Cai \cite{Cai}. In all these cases $\partial\Omega$ is nearly flat at small scales near $\sigma$-almost every point of $U$: in suitable coordinates it is there the graph of a function with a small Lipschitz constant. For Lipschitz domains with a large constant the conjecture is open; see \cite[Section~1]{CJPP} and \cite[Section~1]{JT}.
+
+\subsection{Results}\label{ss:results}
+We prove the conjecture for domains of revolution. Let $\R^d=\R^{d-1}\times\R$, and write $x=(x',z)$. Let $H=(0,\infty)\times\R$ be the half-plane with the coordinates $(\rho,z)$, and let $G\subset H$ be a domain (a connected open set). We say that a relatively open subset $\Gamma$ of $\partial G\cap H$ is a \emph{Lipschitz part} of $\partial G$ if every point of $\Gamma$ has a neighbourhood $B$ such that in suitable orthonormal coordinates $(s,t)$ of the plane $G\cap B=\{t>\varphi(s)\}\cap B$ with a Lipschitz function $\varphi$. The Lipschitz constant may be as large as we like, and nothing is assumed about the rest of $\partial G$.
+
+\begin{theorem}\label{t:main}
+Let $d\ge3$, let $G\subset H$ be a domain and let $\Gamma\subset\partial G\cap H$ be a Lipschitz part of its boundary. Put
+\[
+\Omega=\{(x',z)\in\R^{d-1}\times\R:(|x'|,z)\in G\},\qquad U=\{(x',z):(|x'|,z)\in\Gamma\}.
+\]
+Let $h$ be a bounded harmonic function in $\Omega$ with $h=0$ on $U$, and suppose that $\nabla h$ has the nontangential limit $0$ at every point of a set $E\subset U$ with $\sigma(E)>0$. Then $h=0$ in $\Omega$.
+\end{theorem}
+
+At $\sigma$-almost every point of $U$ the nontangential limit of $\nabla h$ is the product of the normal derivative $\partial_\nu h$ and the normal vector $\nu$; see \cite[Section~1]{Tol}. So the assumption on $E$ is a condition on $\partial_\nu h$. Here $h=0$ on $U$ means that $h$ has the nontangential limit $0$ at $\sigma$-almost every point of $U$; then $h$ is continuous up to $U$ (Lemma~\ref{l:cont}). The function $h$ is \emph{not} assumed to be invariant under rotations, and $E$ is an arbitrary subset of $U$. The domain $\Omega$ does not contain points of the axis $\{x'=0\}$. This is no restriction: if $\widetilde\Omega$ is a domain that is invariant under the rotations about the axis, then $\widetilde\Omega\setminus\{x'=0\}$ is connected, because $d\ge3$, and Theorem~\ref{t:main} can be applied to it.
+
+The boundary need not be flat anywhere. For example, let $A\subset\R$ be a measurable set such that $A$ and its complement have positive measure in every interval. Let $\varphi$ be the Lipschitz function with $\varphi(0)=0$, $\varphi'=1$ almost everywhere on $A$ and $\varphi'=-1$ almost everywhere on the complement, and let $G=\{(\rho,z):1<\rho<2,\ \varphi(\rho)<z<3\}$. Near no point of the graph of $\varphi$ and in no coordinate system is the boundary the graph of a function with a Lipschitz constant less than $1$. So near $U$ the domain $\Omega$ does not belong to any of the classes listed above.
+
+The proof uses only that the orbits of the group of symmetries are connected and have codimension $2$, and that the spherical harmonics separate the variables. We give two variants.
+
+\begin{theorem}\label{t:var}
+The assertion of Theorem~\ref{t:main} holds also in the following two situations.
+\begin{itemize}
+\item[(a)] $\Omega=\{(x',x'')\in\R^{d_1}\times\R^{d_2}:(|x'|,|x''|)\in G\}$ and $U=\{(x',x''):(|x'|,|x''|)\in\Gamma\}$, where $d_1,d_2\ge2$, $G\subset(0,\infty)^2$ is a domain and $\Gamma\subset\partial G\cap(0,\infty)^2$ is a Lipschitz part of its boundary.
+\item[(b)] $\Omega=G\times\R^m$ and $U=\Gamma\times\R^m$, where $m\ge1$, $G\subset\R^2$ is a domain, $\Gamma$ is a Lipschitz part of its boundary, and the function $h$ is periodic in the variables $y\in\R^m$ with respect to a lattice.
+\end{itemize}
+\end{theorem}
+
+If $d_1=1$ in (a), then $\Omega$ consists of two domains of revolution, and Theorem~\ref{t:main} applies to each of them.
+
+\subsection{The idea of the proof}
+The rotations about the axis map $\Omega$ and $U$ to themselves. We expand $h$ in spherical harmonics $Y_{kj}$ of the variable $\omega=x'/|x'|$. The components $h_{kj}(\rho,z)\,Y_{kj}(\omega)$ are harmonic functions that vanish on $U$. A barrier shows that they are exponentially small, as the degree $k$ tends to infinity, up to the boundary (Lemma~\ref{l:decay}). We compare them with a fixed positive harmonic function whose difference quotients at almost every point of $U$ are bounded (Lemma~\ref{l:slope}). It follows that the gradients of the components are exponentially small too, up to almost every point of $U$. Therefore for almost every $P\in\Gamma$ the boundary values of $\nabla h$ on the orbit of $P$ form a real-analytic function on the sphere $\Sp^{d-2}$. If they vanish on a part of the orbit of positive measure, then they vanish on the whole orbit. By Fubini's theorem this happens for all $P$ in a subset of $\Gamma$ of positive length.
+
+So every function $h_{kj}$ solves an elliptic equation in the planar domain $G$, and $h_{kj}$ and $\nabla h_{kj}$ vanish on a subset of $\Gamma$ of positive length. The complex gradient of $\rho^{-k}h_{kj}$ is a generalized analytic function in the sense of Bers and Vekua. Near $\Gamma$ it is the product of a holomorphic function and of the exponential of a bounded function. By the uniqueness theorem of Lusin and Privalov it vanishes, and $h_{kj}=0$.
+
+The proof is short, and all tools are classical. For the last step there is a similar result by Baratchart, Leblond, Rigat and Russ \cite[Remark~4.3.2]{BLRR}. They study Hardy spaces for the conjugate Beltrami equation, which is equivalent to the planar equation $\operatorname{div}(a\nabla u)=0$ with a Lipschitz coefficient $a$, in smooth domains, and show that a function in these spaces vanishes if its boundary values vanish on a set of positive length. We have found no earlier proof of the conjecture for functions that change sign in domains whose boundary is nowhere flat. Our proof uses in an essential way that $U$ is a union of orbits, and it gives nothing for general Lipschitz domains.
+
+\emph{Organization.} Section~\ref{s:prel} contains the notation and the continuity of $h$ up to $U$. The two lemmas on the components are in Sections~\ref{s:decay} and~\ref{s:slope}, the analyticity on the orbits is in Section~\ref{s:orbits}, and the planar problem and the end of the proof are in Section~\ref{s:planar}. Theorem~\ref{t:var} is proved in Section~\ref{s:var}.
+
+\section{Preliminaries}\label{s:prel}
+
+\subsection{Notation}
+For $P=(\rho,z)\in H$ and $\omega\in\Sp^{d-2}$ let $[P,\omega]=(\rho\,\omega,z)\in\R^d$. For a set $M\subset H$ let
+\[
+\rot{M}=\{[P,\omega]:P\in M,\ \omega\in\Sp^{d-2}\}.
+\]
+So $\Omega=\rot{G}$ and $U=\rot{\Gamma}$, and $\Omega$ is a domain, because $G$ and $\Sp^{d-2}$ are connected. For $P=(\rho,z)$, $Q=(\rho_1,z_1)$ in $H$ and $\omega,\omega_1\in\Sp^{d-2}$ we have
+\begin{equation}\label{e:dist}
+|[P,\omega]-[Q,\omega_1]|^2=|P-Q|^2+2\rho\rho_1\,(1-\ip\omega{\omega_1})\ge|P-Q|^2 ,
+\end{equation}
+with equality for $\omega=\omega_1$. Let $\delta(Q)=\dist(Q,\partial G)$ for $Q\in G$. By \eqref{e:dist} $\dist([Q,\omega],\partial\Omega)=\delta(Q)$ if $Q$ is close to $\Gamma$. Let $d\omega$ be the rotation invariant probability measure on $\Sp^{d-2}$ and $ds$ the length on $\Gamma$. On $U$ we have $d\sigma=c_d\,\rho^{d-2}\dd s\dd\omega$ with a constant $c_d>0$. So a set $Z\subset\Gamma$ has length $0$ if and only if $\sigma(\rot{Z})=0$.
+
+A function $F$ on an open set $W$ has the \emph{nontangential limit} $a$ at a point $x\in\partial W$ if $F(y)\to a$ for $y\to x$, $y\in W$, $|y-x|<\kappa\dist(y,\partial W)$, for every $\kappa>1$. The set of all points of $U$ at which $\nabla h$ has the nontangential limit $0$ is a Borel set that contains $E$. So we may assume that $E$ is a Borel set. Let $M=\sup_\Omega|h|$.
+
+\subsection{Continuity up to the boundary}
+\begin{lemma}\label{l:cont}
+Let $h$ be a bounded harmonic function in $\Omega$ that has the nontangential limit $0$ at $\sigma$-almost every point of $U$. Then $h(y)\to0$ as $y\to x$, $y\in\Omega$, for every $x\in U$.
+\end{lemma}
+\begin{proof}
+Let $x_0=[P_1,\omega_0]\in U$, let $(s,t)$ be coordinates near $P_1$ as in the definition of a Lipschitz part, let $(a,b)$ be the unit vector in $H$ in the direction of the positive $t$-axis, and let $e=(a\,\omega_0,b)\in\R^d$. Let $\omega$ be close to $\omega_0$, and let $v=(v',v_d)$ be a unit vector close to $e$. If we move the point $[Q,\omega]$ by $\tau v$, then the corresponding point of $H$ moves by $\tau\,(\ip\omega{v'},v_d)+O(\tau^2)$, and the direction of $(\ip\omega{v'},v_d)$ is close to $(a,b)$. So the interior and exterior cone conditions of $G$ near $P_1$ imply the interior and exterior cone conditions of $\Omega$ near $x_0$, with cones about the directions $e$ and $-e$. Hence near $x_0$ the domain $\Omega$ is the set above the graph of a Lipschitz function in the direction $e$.
+
+Let $W\subset\Omega$ be a small Lipschitz domain that is bounded below by the part of this graph over a ball of $e^\perp$ about $x_0$, above by a translate of the graph, and laterally by a cylinder. For small $\eps>0$ the function $h_\eps(y)=h(y+\eps e)$ is harmonic in $W$ and continuous on $\overline W$. So $h_\eps(y)=\int_{\partial W}h_\eps\dd\omega_W^y$, where $\omega_W^y$ is the harmonic measure of $W$. Let $\eps\to0$. Then $h_\eps\to h$ on $\partial W\cap\Omega$, and $h_\eps\to0$ at $\sigma$-almost every point of $\partial W\cap U$, because $x+\eps e$ tends to $x$ nontangentially. By Dahlberg's theorem \cite{Dah} the measures $\sigma$ and $\omega_W^y$ have the same null sets on $\partial W$; so the convergence holds also $\omega_W^y$-almost everywhere on $\partial W\cap U$. Since $|h_\eps|\le M$, we get
+\[
+|h(y)|\le M\,\omega_W^y(\partial W\setminus U)\qquad(y\in W).
+\]
+The point $x_0$ has a positive distance from $\partial W\setminus U$, and it is a regular boundary point of $W$. So the right side tends to $0$ for $y\to x_0$.
+\end{proof}
+
+\subsection{Localization}\label{ss:loc}
+There is a point $P_0=(\rho_0,z_0)\in\Gamma$ such that $E\cap\rot{\Gamma\cap B(P_0,r)}$ has positive measure for every $r>0$. Otherwise $\Gamma$ would be covered by countably many discs $B$ for which $E\cap\rot{\Gamma\cap B}$ is a null set. We fix $P_0$ and a number $r_0>0$ with $10\,r_0\le\rho_0$ such that in suitable orthonormal coordinates $(s,t)$ with the origin $P_0$
+\begin{equation}\label{e:graph}
+G\cap B(P_0,5r_0)=\{t>\varphi(s)\}\cap B(P_0,5r_0),\qquad\partial G\cap B(P_0,5r_0)\subset\Gamma ,
+\end{equation}
+where $\varphi$ is a Lipschitz function. For $0<r\le4r_0$ let
+\[
+D(r)=G\cap B(P_0,r),\qquad\Gamma(r)=\Gamma\cap B(P_0,r).
+\]
+The closure of $D(r)$ is contained in $G\cup\Gamma$. The open set $D(r)$ need not be connected; this plays no role. For $Q\in D(2r_0)$ we have $\delta(Q)\le|Q-P_0|<2r_0$, and the distance of $Q$ from the axis is larger; so
+\begin{equation}\label{e:delta}
+\dist([Q,\omega],\partial\Omega)=\delta(Q)\qquad(Q\in D(2r_0),\ \omega\in\Sp^{d-2}).
+\end{equation}
+The letters $c$, $C$ denote positive constants that depend only on $d$, $G$, $\Gamma$, $P_0$, $r_0$ and $M$, but not on the numbers $k$, $j$ below. They may change from line to line.
+
+\subsection{Spherical harmonics}\label{ss:sph}
+Let $Y_{kj}$, $k\ge0$, $1\le j\le N_k$, be real spherical harmonics on $\Sp^{d-2}$, $Y_{kj}$ of degree $k$, that form an orthonormal basis of $L^2(\Sp^{d-2},d\omega)$. (For $d=3$ these are the functions $1$, $\sqrt2\cos k\theta$ and $\sqrt2\sin k\theta$ on the circle.) Then $-\Delta_{\Sp}Y_{kj}=\mu_kY_{kj}$ with
+\[
+\mu_k=k(k+d-3)\ge k^2 .
+\]
+Moreover $\sum_jY_{kj}^2=N_k$, so $|Y_{kj}|\le N_k^{1/2}$, and $N_k$ is at most a power of $k+1$ times a constant. For $P\in G$ let
+\begin{equation}\label{e:hkj}
+h_{kj}(P)=\int_{\Sp^{d-2}}h([P,\omega])\,Y_{kj}(\omega)\dd\omega .
+\end{equation}
+In the coordinates $(\rho,z,\omega)$ the Laplace operator is $\partial_\rho^2+\partial_z^2+\frac{d-2}\rho\,\partial_\rho+\frac1{\rho^2}\Delta_\Sp$. As $\Delta_\Sp$ is symmetric,
+\begin{equation}\label{e:Lk}
+L_kh_{kj}=0\ \text{ in }G,\qquad L_k=\partial_\rho^2+\partial_z^2+\frac{d-2}\rho\,\partial_\rho-\frac{\mu_k}{\rho^2} .
+\end{equation}
+So $H_{kj}([P,\omega])=h_{kj}(P)\,Y_{kj}(\omega)$ is a harmonic function in $\Omega$. We have $|h_{kj}|\le M$, and by Lemma~\ref{l:cont} $h_{kj}$ extends continuously by $0$ to $G\cup\Gamma$, and $H_{kj}$ to $\Omega\cup U$.
+
+\section{Exponential decay of the components}\label{s:decay}
+
+\begin{lemma}\label{l:decay}
+There is a number $c_0>0$ such that $|h_{kj}|\le M\,e^{-c_0k}$ in $D(2r_0)$ for all $k$ and $j$.
+\end{lemma}
+\begin{proof}
+For $k=0$ this is clear. Let $k\ge1$, let $c>0$, and put
+\[
+\beta(P)=\exp\bigl(c\,k\,(|P-P_0|^2-16r_0^2)\bigr).
+\]
+In $B(P_0,4r_0)$ we have $|\rho-\rho_0|\le4r_0\le\frac12\rho_0$; so $\frac12\rho_0\le\rho\le\frac32\rho_0$ and $|\rho-\rho_0|\le\rho$. Hence, by $1\le k\le k^2\le\mu_k$,
+\[
+L_k\beta=\beta\Bigl[4ck+4c^2k^2|P-P_0|^2+2ck\,(d-2)\,\frac{\rho-\rho_0}\rho-\frac{\mu_k}{\rho^2}\Bigr]
+\le\beta\,k^2\Bigl[2dc+64\,c^2r_0^2-\frac4{9\rho_0^2}\Bigr].
+\]
+We choose $c$ so small, depending on $d$, $\rho_0$ and $r_0$, that the last bracket is negative. Then $L_k\beta\le0$ in $D(4r_0)$, and $L_k(\pm h_{kj}-M\beta)\ge0$. On the boundary of $D(4r_0)$ we have $\pm h_{kj}-M\beta\le0$, because $h_{kj}=0$ on $\Gamma$ and because $\beta=1$ and $|h_{kj}|\le M$ on the circle $|P-P_0|=4r_0$. The coefficient of the term of order zero in $L_k$ is not positive. So the maximum principle gives $|h_{kj}|\le M\beta$ in $D(4r_0)$. In $D(2r_0)$ we have $\beta\le e^{-12\,c\,k\,r_0^2}$.
+\end{proof}
+
+\section{A comparison function}\label{s:slope}
+
+Let $V=\rot{B(P_0,2r_0)}$. This is an open set, and $\Omega\cap V=\rot{D(2r_0)}$. For $x\in\Omega\cap V$ let $\Theta(x)$ be the harmonic measure, for the open set $\Omega\cap V$ and the point $x$, of the part $\partial(\Omega\cap V)\setminus U$ of the boundary. All boundary points of $\Omega\cap V$ are regular, because the exterior cone condition holds there. So $\Theta$ is a harmonic function with $0\le\Theta\le1$, and $\Theta(y)\to0$ as $y$ tends to a point of $U\cap V$. It is invariant under the rotations about the axis; we write $\Theta([P,\omega])=\theta(P)$.
+
+The function $H_{kj}$ is continuous on the closure of $\Omega\cap V$, it vanishes on $U$, and by Lemma~\ref{l:decay} its modulus is at most $N_k^{1/2}Me^{-c_0k}$. If we write it as the integral of its boundary values with respect to harmonic measure, we get
+\begin{equation}\label{e:HTheta}
+|H_{kj}|\le N_k^{1/2}M\,e^{-c_0k}\,\Theta\qquad\text{in }\Omega\cap V .
+\end{equation}
+
+\begin{lemma}\label{l:slope}
+There is a set $Z\subset\Gamma(2r_0)$ of length $0$ with the following property. If $x\in U\cap V$ and $x\notin\rot{Z}$, then for every $\kappa>1$ the quotient $\Theta(y)/\dist(y,\partial\Omega)$ is bounded for $y\to x$, $y\in\Omega$, $|y-x|<\kappa\dist(y,\partial\Omega)$.
+\end{lemma}
+\begin{proof}
+We extend $\Theta$ to $V$ by $\Theta=0$ on $V\setminus\Omega$. The extended function is continuous, nonnegative and subharmonic in $V$. So $\mu=\Delta\Theta$ is a positive Radon measure on $V$. It is carried by $U\cap V$, because $\Theta$ is harmonic in $\Omega\cap V$ and zero outside of $\Omega$.
+
+Let $x\in U\cap V$, let $y\in\Omega$ with $|y-x|<\kappa r$, $r=\dist(y,\partial\Omega)$, and let $B=B(x,2(\kappa+1)r)$. We consider only $y$ so close to $x$ that $\overline B\subset V$. The Riesz decomposition of $\Theta$ in $B$ is
+\[
+\Theta=g-\int_BG_B(\cdot,\xi)\dd\mu(\xi),
+\]
+where $g$ is the harmonic function in $B$ with the boundary values $\Theta$, and $G_B\ge0$ is the Green function of $B$. So $g\ge0$ and $\Theta\le g$ in $B$. As $d\ge3$, $G_B(\eta,\xi)\le C|\eta-\xi|^{2-d}$. Since $\partial\Omega$ is near $U\cap V$ a Lipschitz graph, there is a point $x^*\in B(x,r)$ with $\dist(x^*,\overline\Omega)\ge cr$. There $\Theta(x^*)=0$, and therefore
+\[
+g(x^*)=\int_BG_B(x^*,\xi)\dd\mu(\xi)\le C\,r^{2-d}\,\mu(B).
+\]
+The points $y$ and $x^*$ belong to the ball with the centre $x$ and half the radius of $B$. So Harnack's inequality for $g$ gives $\Theta(y)\le g(y)\le C\,g(x^*)\le C\,r^{2-d}\,\mu(B)$. As $\sigma(U\cap B)\le C_\kappa\,r^{d-1}$, we get
+\begin{equation}\label{e:slope}
+\frac{\Theta(y)}{\dist(y,\partial\Omega)}\le C_\kappa\,\frac{\mu(B)}{\sigma(U\cap B)},\qquad B=B\bigl(x,2(\kappa+1)\dist(y,\partial\Omega)\bigr),
+\end{equation}
+where $C_\kappa$ depends also on $\kappa$. By the differentiation theorem for Radon measures \cite[Theorem~2.12]{Mat} the quotient $\mu(B(x,R))/\sigma(U\cap B(x,R))$ has a finite limit for $R\to0$, for $\sigma$-almost every $x\in U\cap V$. The set of all other $x$ is invariant under the rotations about the axis, because $\mu$ and $\sigma$ are. So it has the form $\rot{Z}$ with $Z\subset\Gamma(2r_0)$, and $Z$ has length $0$.
+\end{proof}
+
+\section{Analyticity along the orbits}\label{s:orbits}
+
+Let $a_{kj}=\partial_\rho h_{kj}-i\,\partial_zh_{kj}$ in $G$.
+
+\begin{lemma}\label{l:akj}
+For $Q\in D(r_0)$ and all $k$, $j$ we have $\displaystyle|a_{kj}(Q)|\le C\,N_k^{1/2}\,e^{-c_0k}\,\frac{\theta(Q)}{\delta(Q)}$.
+\end{lemma}
+\begin{proof}
+For $\omega\in\Sp^{d-2}$ let $y=[Q,\omega]$. Since $\delta(Q)<r_0$, the ball $B(y,\delta(Q))$ is contained in $\Omega\cap V$, by \eqref{e:delta} and \eqref{e:dist}. The gradient estimate for harmonic functions in $B(y,\frac12\delta(Q))$, \eqref{e:HTheta} and Harnack's inequality for $\Theta$ give
+\[
+|\nabla H_{kj}(y)|\le\frac C{\delta(Q)}\sup_{B(y,\delta(Q)/2)}|H_{kj}|\le C\,N_k^{1/2}\,e^{-c_0k}\,\frac{\theta(Q)}{\delta(Q)} .
+\]
+The derivatives of $H_{kj}$ at $y$ in the directions $(\omega,0)$ and $(0,1)$ are $\partial_\rho h_{kj}(Q)\,Y_{kj}(\omega)$ and $\partial_zh_{kj}(Q)\,Y_{kj}(\omega)$. So $|a_{kj}(Q)|\,|Y_{kj}(\omega)|\le|\nabla H_{kj}(y)|$. As the mean of $Y_{kj}^2$ is $1$, there is an $\omega$ with $|Y_{kj}(\omega)|\ge1$.
+\end{proof}
+
+\begin{proposition}\label{p:orbit}
+Let $P\in\Gamma(r_0)\setminus Z$, and suppose that the set $E_P=\{\omega\in\Sp^{d-2}:[P,\omega]\in E\}$ has positive measure. Then $a_{kj}$ has the nontangential limit $0$ at $P$, for all $k$ and $j$.
+\end{proposition}
+\begin{proof}
+For $Q\in G$ and $\omega\in\Sp^{d-2}$ let $a(Q,\omega)$ be the derivative of $h$ at $[Q,\omega]$ in the direction $(\omega,0)$ minus $i$ times the derivative in the direction $(0,1)$. We differentiate \eqref{e:hkj} and see that $a_{kj}(Q)=\int a(Q,\omega)\,Y_{kj}(\omega)\dd\omega$.
+
+Let $Q_n\in G$ be a sequence with $Q_n\to P$ and $|Q_n-P|<\kappa\,\delta(Q_n)$, where $\kappa>1$. By Lemmas~\ref{l:akj} and~\ref{l:slope} there is a number $C_P$ with
+\begin{equation}\label{e:unif}
+|a_{kj}(Q_n)|\le C_P\,N_k^{1/2}\,e^{-c_0k}\qquad\text{for all }k,\ j\text{ and all large }n .
+\end{equation}
+We pass to a subsequence for which the limits $\alpha_{kj}=\lim_na_{kj}(Q_n)$ exist for all $k$ and $j$. Since $|Y_{kj}|\le N_k^{1/2}$ and $\sum_kN_k^2e^{-c_0k}<\infty$, the series $\sum a_{kj}(Q_n)Y_{kj}$ converge uniformly on $\Sp^{d-2}$, uniformly in $n$. Their sums are the continuous functions $a(Q_n,\cdot)$. It follows that
+\begin{equation}\label{e:alpha}
+a(Q_n,\omega)\to\alpha(\omega):=\sum_{k,j}\alpha_{kj}\,Y_{kj}(\omega)\qquad\text{uniformly in }\omega\in\Sp^{d-2}.
+\end{equation}
+
+\emph{The function $\alpha$ is real-analytic.} The function $|\xi|^kY_{kj}(\xi/|\xi|)$ is a harmonic polynomial of $\xi\in\R^{d-1}$. By \eqref{e:unif} the series
+\[
+u(\xi)=\sum_{k,j}\alpha_{kj}\,|\xi|^k\,Y_{kj}(\xi/|\xi|)
+\]
+converges uniformly for $|\xi|\le e^{c_0/2}$. So $u$ is harmonic in the ball $|\xi|<e^{c_0/2}$, and it is real-analytic there. This ball contains the unit sphere, on which $u=\alpha$.
+
+\emph{The function $\alpha$ vanishes.} Let $\omega\in E_P$. By \eqref{e:dist} and \eqref{e:delta} $[Q_n,\omega]$ tends to $[P,\omega]$ nontangentially in $\Omega$. So $\nabla h([Q_n,\omega])\to0$ and $\alpha(\omega)=0$. Hence $\alpha=0$ on the set $E_P$ of positive measure. The sphere $\Sp^{d-2}$ is connected, because $d\ge3$, and a real-analytic function on a connected real-analytic manifold that vanishes on a set of positive measure is zero. So $\alpha=0$, and $\alpha_{kj}=0$ for all $k$ and $j$.
+
+We have shown that every sequence $(Q_n)$ as above has a subsequence with $a_{kj}(Q_n)\to0$ for all $k$ and $j$. This proves the proposition.
+\end{proof}
+
+Let $\Gamma_E$ be the set of all points $P$ that satisfy the assumptions of Proposition~\ref{p:orbit}. By Fubini's theorem the choice of $P_0$ implies that $\Gamma_E\cap B(P_0,r)$ has positive length for every $r>0$. In particular, $\Gamma_E$ has positive length.
+
+\section{The planar problem, and the end of the proof}\label{s:planar}
+
+We identify $(\rho,z)\in\R^2$ with $\zeta=\rho+iz\in\C$ and write $\bdz=\frac12(\partial_\rho+i\partial_z)$.
+
+\begin{proposition}\label{p:planar}
+Let $D\subset\C$ be a bounded open set and let $w\in C^1(D)$ be a complex function with $|\bdz w|\le C|w|$ in $D$. Suppose that near a point $P_1\in\partial D$ the set $D$ is, in suitable orthonormal coordinates $(s,t)$, the set $\{t>\varphi(s)\}$ with a Lipschitz function $\varphi$, and that $w$ has the nontangential limit $0$ at every point of a set $X_0\subset\partial D$ that has positive length in every neighbourhood of $P_1$. Then there is a domain $D_X\subset D$ with a boundary that meets $X_0$, such that $w=0$ in $D_X$.
+\end{proposition}
+\begin{proof}
+\emph{Similarity principle.} Let $A=\bdz w/w$ where $w\ne0$, and $A=0$ where $w=0$. This is a bounded measurable function, and $\bdz w=Aw$ everywhere in $D$. The function
+\[
+S(\zeta)=\frac1\pi\int_D\frac{A(\xi)}{\zeta-\xi}\dd m(\xi)\qquad(m\text{ is the area})
+\]
+is bounded and continuous on $\C$, and $\bdz S=A$ in $D$ in the sense of distributions; moreover $S$ has locally square integrable first derivatives. So $F=w\,e^{-S}$ satisfies $\bdz F=(\bdz w-wA)\,e^{-S}=0$. By Weyl's lemma $F$ is holomorphic in $D$. Since $S$ is bounded, $F$ has the nontangential limit $0$ at every point of $X_0$. We show that $F=0$ in a domain $D_X$ as in the proposition.
+
+\emph{A sawtooth domain.} Let $L$ be the Lipschitz constant of $\varphi$, let $L_1>L$, and for $P=(s_P,\varphi(s_P))$ let $\cC_P=\{(s,t):t-\varphi(s_P)>L_1|s-s_P|\}$. Near $P$ the cone $\cC_P$ is contained in $D$, and $|Q-P|\le C\dist(Q,\partial D)$ for $Q\in\cC_P$. So $F(Q)\to0$ for $Q\to P$, $Q\in\cC_P$, if $P\in X_0$. By Egorov's theorem there is a compact set $X\subset X_0$ of positive length, in any given neighbourhood of $P_1$, on which this convergence is uniform. Let $P_2=(s_2,\varphi(s_2))$ be a point of $X$ such that $X$ has positive length in every neighbourhood of $P_2$. We take a small $\tau>0$ and replace $X$ by its part in $\{|s-s_2|\le\frac\tau2\}$. Put
+\[
+\varphi_X(s)=\min_{P\in X}\bigl(\varphi(s_P)+L_1|s-s_P|\bigr),\qquad D_X=\{(s,t):|s-s_2|<\tau,\ \varphi_X(s)<t<\varphi(s_2)+2L_1\tau\}.
+\]
+The function $\varphi_X$ has the Lipschitz constant $L_1$. We have $\varphi_X\ge\varphi$, with equality exactly for the $s$ that belong to points of $X$, and $\varphi_X(s)\le\varphi(s_2)+L_1|s-s_2|$. So for small $\tau$ the set $D_X$ is a Jordan domain with a rectifiable boundary, $D_X\subset D$, and $\overline{D_X}\cap\partial D=X$.
+
+\emph{$F$ extends continuously to $\overline{D_X}$ by $F=0$ on $X$.} Let $Q=(s,t)\in\overline{D_X}\setminus X$ be close to a point $P'\in X$, and let $P\in X$ be a point at which the minimum in the definition of $\varphi_X(s)$ is attained. Then $Q$ belongs to the closure of $\cC_P$. From
+\[
+\varphi(s_{P'})-L|s_P-s_{P'}|+L_1\bigl(|s_P-s_{P'}|-|s-s_{P'}|\bigr)\le\varphi(s_P)+L_1|s-s_P|=\varphi_X(s)\le\varphi(s_{P'})+L_1|s-s_{P'}|
+\]
+we get $(L_1-L)\,|s_P-s_{P'}|\le2L_1|s-s_{P'}|$. So $|Q-P|\to0$ as $Q\to P'$, and $F(Q)\to0$ by the uniform convergence.
+
+\emph{Conclusion.} Let $\psi$ be a conformal map of the unit disc $\D$ onto $D_X$. It extends to a homeomorphism of the closures. Since $\partial D_X$ is rectifiable, $\psi$ is absolutely continuous on the unit circle \cite[Theorem~6.8]{Pom}. As $X$ has positive length, $\psi^{-1}(X)$ has positive measure. The function $F\circ\psi$ is holomorphic in $\D$, continuous on $\overline\D$, and it vanishes on the set $\psi^{-1}(X)$ of positive measure. By the uniqueness theorem of F. and M.~Riesz $F\circ\psi=0$. So $F=0$ and $w=0$ in $D_X$.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem \ref{t:main}]
+We fix $k$ and $j$ and put $v=\rho^{-k}h_{kj}$. From \eqref{e:Lk} and $k(k-1)+(d-2)k-\mu_k=0$ we get
+\begin{equation}\label{e:v}
+v_{\rho\rho}+v_{zz}+\frac{2k+d-2}\rho\,v_\rho=0\qquad\text{in }G .
+\end{equation}
+Let $w=v_\rho-iv_z$. Then $\bdz w=\frac12(v_{\rho\rho}+v_{zz})=-\frac{2k+d-2}{2\rho}\,v_\rho$, and $|v_\rho|\le|w|$. In $D(r_0)$ we have $\rho\ge\frac12\rho_0$; so $|\bdz w|\le C'|w|$ there, with a constant $C'$ that depends on $k$. Moreover
+\[
+w=\rho^{-k}\Bigl(a_{kj}-\frac k\rho\,h_{kj}\Bigr).
+\]
+At the points of $\Gamma_E$ the function $a_{kj}$ has the nontangential limit $0$ by Proposition~\ref{p:orbit}, and $h_{kj}\to0$ at $\Gamma$. So Proposition~\ref{p:planar} can be applied with $D=D(r_0)$, $P_1=P_0$ and $X_0=\Gamma_E$. We get $w=0$ in a domain $D_X\subset D(r_0)$ whose boundary contains a point of $\Gamma$. Hence $v$ is constant in $D_X$, and the constant is $0$, because $v\to0$ at $\Gamma$. So $h_{kj}=0$ in $D_X$, and the harmonic function $H_{kj}$ vanishes on the non-empty open set $\rot{D_X}\subset\Omega$. As $\Omega$ is connected, $H_{kj}=0$ in $\Omega$ and $h_{kj}=0$ in $G$.
+
+This holds for all $k$ and $j$. So for every $Q\in G$ all coefficients of the continuous function $h([Q,\cdot])$ in the expansion in spherical harmonics are $0$, and $h=0$.
+\end{proof}
+
+\section{Two variants}\label{s:var}
+
+In this section we prove Theorem~\ref{t:var}. The proof is the same as for Theorem~\ref{t:main}, and we only describe the changes. In both cases the points of $\Omega$ are written as $[P,\omega]$ with $P\in G$ and with $\omega$ in a compact connected real-analytic manifold $\mathcal O$. In (a) we have $\mathcal O=\Sp^{d_1-1}\times\Sp^{d_2-1}$ and $[(r,\rho),(\omega',\omega'')]=(r\,\omega',\rho\,\omega'')$; this manifold is connected because $d_1,d_2\ge2$. In (b) let $\Lambda$ be the lattice of the periods; then $\mathcal O=\R^m/\Lambda$ and $[P,y]=(P,y)$. In both cases $|[P,\omega]-[Q,\omega_1]|\ge|P-Q|$, with equality for $\omega=\omega_1$, and the proof of Lemma~\ref{l:cont} and the choice of $P_0$ and $r_0$ are as before. For $E$ we take again the set of all points of $U$ at which $\nabla h$ has the nontangential limit $0$; in (b) it is periodic. In (a) the number $10\,r_0$ is at most the smaller coordinate of $P_0$.
+
+\subsection{Rotations in two subspaces}
+Let $Y'_{kj}$ and $Y''_{li}$ be the spherical harmonics on the two spheres, and expand $h$ in the products $Y'_{kj}(\omega')\,Y''_{li}(\omega'')$. The coefficients $f$ satisfy
+\[
+f_{rr}+f_{\rho\rho}+\frac{d_1-1}r\,f_r+\frac{d_2-1}\rho\,f_\rho-\Bigl(\frac{\mu'_k}{r^2}+\frac{\mu''_l}{\rho^2}\Bigr)f=0,\qquad\mu'_k\ge k^2,\quad\mu''_l\ge l^2 .
+\]
+Let $q=k+l$. The coefficient of $f$ in the last term is at least $cq^2$ near $P_0$. So Lemma~\ref{l:decay} holds with $q$ in place of $k$, with the same barrier. Section~\ref{s:slope} and Lemma~\ref{l:akj} need no change. In the proof of Proposition~\ref{p:orbit} we use the function
+\[
+u(\xi,\eta)=\sum\alpha\,|\xi|^k\,Y'_{kj}(\xi/|\xi|)\,|\eta|^l\,Y''_{li}(\eta/|\eta|),\qquad(\xi,\eta)\in\R^{d_1}\times\R^{d_2},
+\]
+where the sum is over all $k,j,l,i$ and $\alpha$ depends on these numbers. The terms are products of harmonic polynomials of $\xi$ and of $\eta$, so they are harmonic, and the series converges uniformly for $|\xi|,|\eta|\le e^{c_0/2}$. Hence $u$ is real-analytic near $\Sp^{d_1-1}\times\Sp^{d_2-1}$. In Section~\ref{s:planar} we put $v=r^{-k}\rho^{-l}f$. Then
+\[
+v_{rr}+v_{\rho\rho}+\frac{2k+d_1-1}r\,v_r+\frac{2l+d_2-1}\rho\,v_\rho=0 ,
+\]
+and $w=v_r-iv_\rho$ satisfies $|\bdz w|=\frac12|v_{rr}+v_{\rho\rho}|\le C'|w|$ near $P_0$. Moreover $w$ has the nontangential limit $0$ wherever $f$ and $\nabla f$ have. The rest of the proof is the same.
+
+\subsection{Periodic functions in cylinders}
+We expand $h$ in an orthonormal basis of $L^2(\R^m/\Lambda)$ that consists of the constant $1$ and of the functions $\sqrt2\cos2\pi\ip ny$ and $\sqrt2\sin2\pi\ip ny$, where $n\ne0$ belongs to the dual lattice. Let $f=h_n$ be a coefficient and $\lambda=2\pi|n|$. Then $\Delta f=\lambda^2f$ in $G$. The numbers $\lambda\ne0$ have a positive lower bound; so for a small $c>0$ the barrier $\beta=\exp(c\lambda(|P-P_0|^2-16r_0^2))$ satisfies $\Delta\beta=(4c\lambda+4c^2\lambda^2|P-P_0|^2)\,\beta\le\lambda^2\beta$, and we get $|f|\le Me^{-c_0\lambda}$ in $D(2r_0)$. In Section~\ref{s:slope} let $\theta$ be the harmonic measure of $\partial D(2r_0)\setminus\Gamma$ in the planar open set $D(2r_0)$, and $\Theta(P,y)=\theta(P)$. As $|f|$ is subharmonic, $|f|\le Me^{-c_0\lambda}\theta$ in $D(2r_0)$. Lemma~\ref{l:slope} is proved in $\R^{m+2}$ as before; note that $m+2\ge3$. In the proof of Proposition~\ref{p:orbit} the sum of the limit series is real-analytic in $y$, because its coefficients decay exponentially, and so it extends to a holomorphic function near $\R^m$ in $\C^m$. In Section~\ref{s:planar} we denote the coordinates in the plane of $G$ by $(x_1,x_2)$ and put $v=e^{-\lambda x_1}f$. Then
+\[
+v_{x_1x_1}+v_{x_2x_2}+2\lambda\,v_{x_1}=0 ,
+\]
+and $w=v_{x_1}-iv_{x_2}$ satisfies $|\bdz w|=\lambda|v_{x_1}|\le\lambda|w|$. The rest of the proof is the same.\qed
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AE}
+V. Adolfsson and L. Escauriaza, \emph{$C^{1,\alpha}$ domains and unique continuation at the boundary}, Comm. Pure Appl. Math. \textbf{50} (1997), no.~10, 935--969.
+
+\bibitem{AEK}
+V. Adolfsson, L. Escauriaza and C. Kenig, \emph{Convex domains and unique continuation at the boundary}, Rev. Mat. Iberoamericana \textbf{11} (1995), no.~3, 513--525, DOI 10.4171/RMI/182.
+
+\bibitem{BLRR}
+L. Baratchart, J. Leblond, S. Rigat and E. Russ, \emph{Hardy spaces of the conjugate Beltrami equation}, J. Funct. Anal. \textbf{259} (2010), no.~2, 384--427, DOI 10.1016/j.jfa.2010.04.004; arXiv:0907.0744.
+
+\bibitem{BW}
+J. Bourgain and T. Wolff, \emph{A remark on gradients of harmonic functions in dimension $\ge3$}, Colloq. Math. \textbf{60/61} (1990), no.~1, 253--260, DOI 10.4064/cm-60-61-1-253-260.
+
+\bibitem{Cai}
+Y. Cai, \emph{Unique continuation at the boundary for divergence form elliptic equations on quasiconvex domains}, J. Math. Phys. \textbf{66} (2025), no.~2, 021502, DOI 10.1063/5.0227056; arXiv:2405.05044.
+
+\bibitem{CJPP}
+Y. Cai, C. Jeznach, A. Pacati and C. Puliatti, \emph{Sharp quantitative propagation of smallness from the boundary in $C^1$ domains}, preprint, arXiv:2612.37415 (2026).
+
+\bibitem{Dah}
+B.~E.~J. Dahlberg, \emph{Estimates of harmonic measure}, Arch. Rational Mech. Anal. \textbf{65} (1977), no.~3, 275--288, DOI 10.1007/BF00280445.
+
+\bibitem{JT}
+C. Jeznach and X. Tolsa, \emph{Boundary singular set for harmonic functions in $C^1$ domains}, preprint, arXiv:2612.42592 (2026).
+
+\bibitem{KN}
+I. Kukavica and K. Nystr\"om, \emph{Unique continuation on the boundary for Dini domains}, Proc. Amer. Math. Soc. \textbf{126} (1998), no.~2, 441--446, DOI 10.1090/S0002-9939-98-04065-9.
+
+\bibitem{Lin}
+F.-H. Lin, \emph{Nodal sets of solutions of elliptic and parabolic equations}, Comm. Pure Appl. Math. \textbf{44} (1991), no.~3, 287--308, DOI 10.1002/cpa.3160440303.
+
+\bibitem{LMNN}
+A. Logunov, E. Malinnikova, N. Nadirashvili and F. Nazarov, \emph{The sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions}, Geom. Funct. Anal. \textbf{31} (2021), no.~5, 1219--1244, DOI 10.1007/s00039-021-00581-5; arXiv:2104.09012.
+
+\bibitem{Mat}
+P. Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Studies in Advanced Mathematics \textbf{44}, Cambridge University Press, Cambridge, 1995.
+
+\bibitem{Pom}
+Ch. Pommerenke, \emph{Boundary Behaviour of Conformal Maps}, Grundlehren der mathematischen Wissenschaften \textbf{299}, Springer-Verlag, Berlin, 1992.
+
+\bibitem{QZ}
+G. Qin and W. Zhan, \emph{Smooth failure of boundary unique continuation for harmonic functions}, preprint, arXiv:2608.01683 (2026).
+
+\bibitem{Tol}
+X. Tolsa, \emph{Unique continuation at the boundary for harmonic functions in $C^1$ domains and Lipschitz domains with small constant}, Comm. Pure Appl. Math. \textbf{76} (2023), no.~2, 305--336, DOI 10.1002/cpa.22025; arXiv:2004.10721.
+
+\end{thebibliography}
+\end{document}

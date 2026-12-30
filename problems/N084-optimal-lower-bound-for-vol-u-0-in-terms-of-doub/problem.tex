@@ -40,7 +40,7 @@ functions, is solved by Z.~Wang \cite[Thm.~1.6, Prop.~6.6]{Wang} (version~2 of 2
 $\Phi_n(\beta)$ has the exact order $(\log\beta)^{1-n}$ for every $n\ge3$. Part~(b), on eigenfunctions, is not treated there; see Section~\ref{sec:prev}.\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); part~(b) solved for real-analytic metrics --- on every metric ball $D$ such that
 $\{f_\lambda>0\}$ meets $\frac12D$, the ratio is at least $a(M,g)(\log\lambda)^{1-n}$, and this order is optimal for the class of real-analytic manifolds --- and
-open for all other smooth metrics. Part~(a) was solved first by Wang \cite{Wang}; we have later proofs (21~December 2026) that use no statement of
+open for all other smooth metrics; there the ratio is at least $a(M,g)(\log\lambda)^{-n}\lambda^{-(n-2)/4}$ (Theorem~3; the best earlier power was $\lambda^{-(n-1)/2}$). Part~(a) was solved first by Wang \cite{Wang}; we have later proofs (21~December 2026) that use no statement of
 \cite{Wang} --- see the section \emph{Our progress} below.
 
 \section{Statement}
@@ -118,7 +118,7 @@ short reduction.
 
 \section{Our progress}\label{sec:our}
 verified (passed hostile audit and blind reconstruction) --- part~(b) solved for real-analytic metrics, open for all other
-smooth metrics; part~(a) is solved in \cite{Wang}, and a later proof of our own follows here.
+smooth metrics, with a better power of $\lambda$ than before (Theorem~3); part~(a) is solved in \cite{Wang}, and a later proof of our own follows here.
 
 \begin{quote}
 \textbf{Part (b), real-analytic metrics.} \emph{Theorem 1.} Let $n\ge3$ and let $(M^n,g)$ be a compact connected real-analytic Riemannian
@@ -194,8 +194,37 @@ single component of $\{f_\lambda\ne0\}\cap D$ and a real-analytic metric, Mangou
 balls of radius less than $\lambda^{-1/2}$, up to a logarithmic factor. For every smooth metric, each nodal domain contains a ball of radius
 $c_g\lambda^{-1/2}(\log\lambda)^{-(n-2)/2}$ \cite{CM24}. The last two results concern single nodal domains and do not give Theorem~1.
 
-\noindent\emph{Still open:} part~(b) for smooth metrics that are not real-analytic. The best bound we know there is $c_g\lambda^{-(n-1)/2}$
-\cite{Man08}. The proof above uses the holomorphic extension of $w$ in step~(iii). Also not settled here: whether the power of the logarithm is
+% ===== BEGIN: smooth metrics, Theorem 3 (29 December 2026; this block can be replaced as a whole by a stronger result) =====
+\textbf{Part (b), smooth metrics: a better power of $\lambda$.} \emph{Theorem 3.} Let $n\ge3$ and let $(M^n,g)$ be a closed smooth Riemannian manifold. There is
+$a=a(M,g)>0$ such that for every $\lambda\ge3$, every real $f_\lambda\not\equiv0$ with $\Delta_gf_\lambda+\lambda f_\lambda=0$ and every metric ball $D$ with
+$\{f_\lambda>0\}\cap\frac12D\ne\varnothing$,
+\[
+\operatorname{Vol}(\{f_\lambda>0\}\cap D)\ \ge\ \frac a{(\log\lambda)^n}\,\lambda^{-(n-2)/4}\,\operatorname{Vol}(D).
+\]
+The best earlier power was $\lambda^{-(n-1)/2}$ \cite{Man08}. We do not expect that the exponent is optimal.
+
+\emph{Outline of the proof.} (1)~\emph{Reduction.} It is enough to consider balls of radius $\eta\lambda^{-1/2}$ about points $y$ with $f_\lambda(y)\ge0$. In rescaled coordinates the metric
+differs from the Euclidean one by $O(\lambda^{-1})$, with all derivatives, and the frequency is at most $C_g\sqrt\lambda$. After passing to a smaller concentric ball, at a harmless cost, the
+frequency about all centres near $y$ is comparable to one number $N\le C_g\sqrt\lambda$.
+
+(2)~\emph{One sphere.} The derivative of the frequency with respect to the radius is, up to lower order terms, twice the variance of the Dirichlet-to-Neumann operator in the state
+$\varphi=f_\lambda|_S$, and this operator differs from $(-\Delta_S)^{1/2}$ by a bounded one. So on most spheres $S$ the function $\varphi$ is concentrated in a band of frequencies of width $CN^{1/2}$.
+Sogge's bounds for spectral clusters \cite{Sog88} with $p=\frac{2n}{n-2}$, summed over the band, and H\"older's inequality give $\|\varphi\|_2\le CN^{(3n-4)/8}\|\varphi\|_1$. If $f_\lambda\ge0$ at a point
+near the centre, the mean value property gives $\|\varphi^+\|_1\ge c\|\varphi\|_1$, and by the Cauchy--Schwarz inequality $\{f_\lambda>0\}$ fills at least the fraction $\beta=cN^{-(3n-4)/4}$ of $S$.
+This alone gives the exponent $\frac{3n-4}8$ in place of $\frac{n-2}4$.
+
+(3)~\emph{Many spheres.} Take all spheres of one radius $r$ with centres $z$ near $y$. Suppose that a point $x$ belongs to the good part of $\{f_\lambda>0\}$ on the spheres for a set of centres with
+directions $\Theta\subset\mathbb S^{n-1}$ as seen from $x$. As $f_\lambda$ grows from each of these centres at the rate $N$, it is exponentially small compared with $f_\lambda(x)$ on suitable spheres
+through $x$, except on the set of the points $x+Y$ with $\langle Y,\kappa-\theta\rangle\le C\frac{\log N}N$ for all $\theta\in\Theta$; here $\kappa$ is a point of the convex hull of $\Theta$. By the Blaschke--Santal\'o
+inequality this set has at most the measure $C(\frac{\log N}N)^{n-1}/|\Theta|$. Double counting of the pairs $(x,z)$ gives
+$|\{f_\lambda>0\}|\ge c\,\beta^2N^{n-1}(\log N)^{-n}=c'N^{-(n-2)/2}(\log N)^{-n}$.
+
+\emph{Credit.} Sogge and Zelditch \cite[Proposition~2]{SZ11} used the same $L^p$ bounds and H\"older's inequality for a lower bound of $\|f_\lambda\|_1/\|f_\lambda\|_2$; for $D=M$ this gives
+$\operatorname{Vol}\{f_\lambda>0\}\ge c\,\lambda^{-(n-1)/4}$. Theorem~3 is new as far as we can tell. A complete proof is in the folder named below, not yet in a paper.
+% ===== END: smooth metrics, Theorem 3 =====
+
+\noindent\emph{Still open:} part~(b) for smooth metrics that are not real-analytic. The best bound we know there is Theorem~3, and we do not know whether
+$(\log\lambda)^{1-n}$ is the optimal order as in the real-analytic case. The proof of Theorem~1 uses the holomorphic extension of $w$ in step~(iii). Also not settled here: whether the power of the logarithm is
 necessary on each manifold, and on balls of radius comparable to $\lambda^{-1/2}$ (for surfaces see problem N083).
 \end{quote}
 
@@ -203,7 +232,9 @@ necessary on each manifold, and on balls of radius comparable to $\lambda^{-1/2}
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-\noindent Audit record: \texttt{targets/positivity-volume-analytic/AUDIT.md}.
+\noindent Audit records:\\
+\texttt{targets/positivity-volume-analytic/AUDIT.md} (Theorems~1 and~2),\\
+\texttt{targets/centres-revolution-positivity/AUDIT.md}, Part~C (Theorem~3).
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},
@@ -221,6 +252,10 @@ no.~1, 161--183.
 arXiv:0806.3327.
 \bibitem{CM24} P.~Charron, D.~Mangoubi, \emph{The inner radius of nodal domains in high dimensions}, Adv.\ Math.\ \textbf{452} (2024), 109787;
 arXiv:2306.00159.
+\bibitem{Sog88} C.~D.~Sogge, \emph{Concerning the $L^p$ norm of spectral clusters for second-order elliptic operators on compact manifolds}, J.\ Funct.\ Anal.\
+\textbf{77} (1988), no.~1, 123--138.
+\bibitem{SZ11} C.~D.~Sogge, S.~Zelditch, \emph{Lower bounds on the Hausdorff measure of nodal sets}, Math.\ Res.\ Lett.\ \textbf{18} (2011), no.~1, 25--37;
+arXiv:1009.3573.
 \bibitem{MW} S.~Muirhead, I.~Wigman, \emph{Sign-balance of random Laplace eigenfunctions}, preprint, 2026, arXiv:2604.22567v2.
 \end{thebibliography}
 \end{document}

@@ -1,0 +1,8 @@
+# Curated by Paata Ivanisvili
+self-test: 2400000 point tests, 0 violations; largest excess of the bound on small boxes 0.0247
+g(1.2) >= 1.006009274962  > 1 proved
+g(3)   in [0.3557685712, 0.3557685712]
+(A0) 2 phi(0) < (pi/3)(D-1) on [1.2,3]: proved, 7 boxes
+(C): proved, 53 boxes
+(A): proved, 2803 boxes
+(B): proved, 5967 boxes

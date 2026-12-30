@@ -1,3 +1,7 @@
+Curated by Paata Ivanisvili
+
+**29 December 2026, 15:35 PT: outdated status sentence corrected.** Section "Open problems", item 3 (sharp constants for |s(K)−c(K)| relative to the mean width, the diameter and the circumradius): one sentence says that the question is answered for the mean width in every dimension and for the diameter and the circumradius if d = 2 (Theorem 6 of `paper/centres-of-convex-bodies`, version 2, paper audit pending). No theorem, proof or number of a statement changed; not read by the paper auditors. The paper stays FINAL. `main.tex` md5 a82eefe7efd94de308c0e1b259ccd4bf, `main.pdf` md5 6c59da11a6b20ee25f751aaa4f33de8a, 19 pages. Old and new text: `REVISIONS.md`.
+
 **22 December 2026, 22:48 PT: outdated status sentences corrected.** Bibliography item [N121]: the sheet has only the ideas of the proofs of (1) and (2); the complete proofs are in `targets/centroid-circumcentre-2`, as the next sentence of the item says. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 0b02b39e02923c4d57594c425f0795bf, `main.pdf` md5 ac5cbb91c3b2b6edc7ed6bd139dab556, 19 pages. Old and new text: `REVISIONS.md`.
 
 **22 December 2026, 15:15 PT: outdated status sentences corrected.** Section "Open problems", item 4 (answered in part); one reference. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 993c16e728221694e1e6c924ecca4d75, `main.pdf` md5 88dbead7c4c8732dbfd448d8ed8828fc, 19 pages (other md5 sums in this file are older).

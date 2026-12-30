@@ -1,6 +1,46 @@
 Curated by Paata Ivanisvili
 
+Status: DRAFT, paper audit pending
+
+(Version 2; only the new parts have to be audited. Version 1 was final: both paper audits ACCEPT WITH FIXES, all fixes applied.)
+
 # STATUS: Sharp bounds for the distances between five centres of a convex body (problem N121)
+
+Version 2, 29 December 2026, 15:33 PT. 32 pages, 21 references.
+`main.tex` md5 4f5184e4a55226280d63d6ad270c8d49; `main.pdf` md5 b088dbe3ae2467eb4911b0b6b95ae7de (changes with every build).
+Compiled three times without errors, warnings, undefined references, overfull or underfull boxes.
+
+## New in version 2 (all changes: `REVISIONS.md`)
+
+* **Theorem 6(a):** |s−g| < ((d−1)/(2(d+1)γ_d))·w̄(K) for every d ≥ 2; best possible.
+* **Theorem 6(b):** d = 2: |s−g| < diam K/6 and < R/3; best possible. The last step uses a rigorous computation (Section 9.5; two independent programs).
+* **Theorem 7:** d = 2: |s−o| ≤ ϰ·w̄(K), ϰ = 0.194512…, with all bodies of equality.
+* Lemma 9.1, Remarks 9.2 and 9.4, four entries of Table 1, the credit to McMullen, the item on the Steiner point in Section 10.
+
+**Sources (md5).** `targets/centres-revolution-positivity/`: `constructor_A.md` 882c62336eaed83d30e9d772f83049b4 (Part A), `audit_hostile_A.md` 3378248c3d31871b71c82857998549cb, `blind_reconstruction_A.md` 26692b0cc9def2f04ecd77b3defe7fd9; `catalog/recheck/sweep_2026_12_29_older/notes_F.md`, Result 1c (hand computations of Section 9.5).
+
+| Part of the paper | Origin |
+|---|---|
+| Lemma 9.1, Section 9.2 | blind reconstruction, A1 |
+| Section 9.3 | constructor, Theorem 2, with fix A2-1 of the hostile audit |
+| Section 9.4 | constructor, Theorem 3; the case D ≥ 3 in a shorter form than fix A3-2 |
+| Section 9.5 | notes_F, Result 1c, with fix A3-1; programs of the constructor and of the auditor |
+| Remark 9.4 | constructor's remark; the proof follows the auditor's check |
+
+**Not in the audited texts (please check):** Remark 9.2(a), (b) (both are immediate from Lemma 9.1); in Section 9.3 the estimates ϰ < 0.2072, a < π/2, c > 0 without numerical values of α₀; in Section 9.4 the bound g₂ ≥ T/2 for D ≥ 3; the proof of N(f) ≥ 0 with the equality case; the formula 1+ζ−ζ²−ζ³+ζ⁴ in Section 10 (the auditor had checked its maximum).
+
+**What a paper auditor should attack first.** 1. Lemma 9.1: the function φ and the use of Chebyshev's inequality. 2. Section 9.3, Step 3: the arc 𝒜, the second derivative when a bisector leaves N, the second move. 3. Section 9.3, equality. 4. Lemma 9.3: convexity in ξ, the set X, the function G. 5. Section 9.5: the reduction from (9.11) to (9.12), the corner, the ranges of the two programs against the text. 6. Remark 9.4: the count of the means, the exponent o(n).
+
+| command (folder `code`) | output | time |
+|---|---|---|
+| `python3 cert_N121_diam.py` (python-flint) | `cert_N121_diam.txt` | about 2 s of computing time |
+| `g++ -O2 -frounding-math check_A3_laststep.cpp -o check_A3 && ./check_A3` | `check_A3_laststep.txt` | about 10 s of computing time |
+
+Numerical tests made for version 2 (evidence only, not in the folder): Lemma 9.1 for d = 2, 3, 4, 6, 10 and random polytopes, Theorem 6 for 40000 random polygons, the formulas of Section 9.3, Steps 2 and 3. No violation.
+
+---
+
+# Record of version 1
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 

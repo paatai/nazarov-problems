@@ -97,3 +97,11 @@ md5: `main.tex` 3fcf66e0acf59e961b29fe901839564f, `main.pdf` d4d4e24175d14926f37
 No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors.
 
 md5: `main.tex` 0b02b39e02923c4d57594c425f0795bf (before: 993c16e728221694e1e6c924ecca4d75), `main.pdf` ac5cbb91c3b2b6edc7ed6bd139dab556 (before: 88dbead7c4c8732dbfd448d8ed8828fc), 19 pages. Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. The texts of the old and the new PDF were compared word by word.
+
+## 29 December 2026, 15:35 PT: outdated status sentence corrected; the paper stays FINAL
+
+1. Section on open problems, item 3, after the last sentence. New: "(Note added on 29 December 2026: for $|s(K)-c(K)|$ the sharp constant relative to the mean width is $\frac{d-1}{2(d+1)\gamma_d}$ for every $d\ge2$, and for $d=2$ the sharp constants relative to the diameter and the circumradius are $\frac16$ and $\frac13$ \cite[Theorem~6]{FC}.)"
+
+No theorem, proof or number of a statement changed. The new sentence was not read by the paper auditors. Source: `targets/centres-revolution-positivity/AUDIT.md`, Part A.
+
+md5: `main.tex` a82eefe7efd94de308c0e1b259ccd4bf (before: 0b02b39e02923c4d57594c425f0795bf), `main.pdf` 6c59da11a6b20ee25f751aaa4f33de8a (before: ac5cbb91c3b2b6edc7ed6bd139dab556), 19 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings.

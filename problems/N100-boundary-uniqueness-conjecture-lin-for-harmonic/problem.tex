@@ -35,7 +35,9 @@ arXiv:2104.09012, DOI~10.1007/s00039-021-00581-5; \S2.1 ``Smoothness of the boun
 The conjecture is recalled there, not posed; it goes back to F.-H.~Lin \cite{Lin91} (attribution confirmed by
 Tolsa \cite[\S1]{Tol23}, see Section~\ref{sec:prev}).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result, modest: the conjecture
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); two partial results. (1)~The conjecture holds
+for Lipschitz domains of revolution in every dimension $d\ge3$, with an arbitrary Lipschitz constant, if $U$ is a union of orbits of the
+rotations and does not meet the axis; the function $h$ need not be symmetric. (2)~Modest: the conjecture
 holds whenever the boundary points of $U$ near which $\partial\Omega$ is not a graph of slope at most $\tau_0(d)$ form a
 $\sigma$-null set (a localization of Tolsa's theorem). This covers non-convex polyhedral and piecewise $C^1$ domains,
 exteriors of convex bodies, differences of convex graphs, and minima of $C^1$ graphs, for every Lipschitz constant ---
@@ -91,7 +93,8 @@ $\gamma r^{d-1}$. Then $|h|\le C\varepsilon^\alpha$ in $\Omega\cap B(x,r/2)$, wh
 conjecture is still open for $d\ge3$ in general Lipschitz domains.'' Tolsa's curriculum vitae (version of 23 Dec 2025)
 \cite{TolCV}: ``(the original question, still open, is for general Lipschitz domains)''. Kenig--Zhao's survey
 (La Matematica, Apr.~2026) \cite{KZ26} recalls that Lin ``raised the question of extending this to Lipschitz domains'',
-and that Tolsa covers ``$C^1$ (or Lipschitz with small constant)''. Cai--Jeznach--Pacati--Puliatti \cite{CJPP26} (22~December 2026): ``The same conclusion for Lipschitz domains with (large) constant remains open.''
+and that Tolsa covers ``$C^1$ (or Lipschitz with small constant)''. Cai--Jeznach--Pacati--Puliatti \cite{CJPP26} (22~December 2026): ``The same conclusion for Lipschitz domains with (large) constant remains open.'' Jeznach--Tolsa \cite[\S1]{JT26} (26~December 2026):
+``The corresponding result for large-constant Lipschitz graphs remains open''.
 \item \emph{Attribution}: Tolsa \cite[\S1]{Tol23}: ``The preceding conjecture is an open problem which is already
 mentioned in Fang-Hua Lin's work \cite{Lin91}. It was later stated explicitly as a conjecture in the works by
 Adolfsson, Escauriaza, and Kenig \cite{AEK95}, \cite{AE97}''; this agrees with the Kenig--Zhao survey quoted above. The same conjecture is
@@ -100,11 +103,41 @@ an open part of the boundary, and it was disproved by the example of Bourgain an
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result (modest: an observation derived from
-Tolsa's local theorem).
+verified (passed hostile audit and blind reconstruction) --- two partial results; the conjecture remains open.
 
+\subsection*{First result: domains of revolution}
 \begin{quote}
-\textbf{Partial result; the conjecture remains open.}
+\emph{Theorem.} Let $d\ge3$, let $G\subset(0,\infty)\times\R$ be a planar domain, and let $\Gamma\subset\partial G\cap((0,\infty)\times\R)$ be
+relatively open. Suppose that near every point of $\Gamma$ the domain $G$ is, in suitable coordinates, the set above the graph of a Lipschitz function; the
+Lipschitz constant is arbitrary. Put
+\[
+\Omega=\{(x',z)\in\R^{d-1}\times\R:(|x'|,z)\in G\},\qquad U=\{(x',z):(|x'|,z)\in\Gamma\}.
+\]
+Then the conjecture holds for $\Omega$ and $U$: if $h$ is bounded and harmonic in $\Omega$ with $h=0$ on $U$, and if $\nabla h$ has the
+non-tangential limit $0$ on a set $E\subset U$ with $\sigma(E)>0$, then $h\equiv0$. The function $h$ need not be invariant under rotations.
+
+The same is true for $\Omega=\{(x',x'')\in\R^{d_1}\times\R^{d_2}:(|x'|,|x''|)\in G\}$ with $d_1,d_2\ge2$, and for $\Omega=G\times\R^m$ if $h$ is periodic in the variables
+of $\R^m$.
+
+\emph{Proof in brief.} Write $h=\sum h_{kj}(\rho,z)Y_{kj}(\omega)$ with $\rho=|x'|$, $\omega=x'/|x'|$ and spherical harmonics $Y_{kj}$ of degree $k$. The functions $h_{kj}Y_{kj}$ are
+harmonic and vanish on $U$. A barrier shows that near a given point of $U$ they are at most $Ce^{-ck}$, up to the boundary. Let $\Theta$ be the harmonic measure of the
+rest of the boundary of a small neighbourhood of this point in $\Omega$, and extend $\Theta$ by $0$ across $U$. The differentiation theorem for the measure $\Delta\Theta$ shows that
+$\Theta(y)/\operatorname{dist}(y,\partial\Omega)$ stays bounded as $y$ tends non-tangentially to $\sigma$-almost every point of $U$. So there the gradients of the $h_{kj}Y_{kj}$ are at most
+$C'e^{-ck/2}$, too. Hence for almost every $P\in\Gamma$ the boundary values of $\nabla h$ on the orbit of $P$ are real-analytic functions of $\omega\in\mathbb S^{d-2}$. If they vanish on a part of
+the orbit of positive measure, then they vanish on the whole orbit, because $\mathbb S^{d-2}$ is connected. By Fubini's theorem this happens for a set of points $P$ of positive length, and
+there $h_{kj}=0$ and $\nabla h_{kj}=0$ for all $k,j$. The function $v=\rho^{-k}h_{kj}$ satisfies $v_{\rho\rho}+v_{zz}+\frac{2k+d-2}\rho v_\rho=0$. So $w=v_\rho-iv_z$ satisfies
+$|\overline\partial w|\le C|w|$, and by the similarity principle of Bers and Vekua $w=e^SF$ with $S$ bounded and $F$ holomorphic. $F$ has the non-tangential limit $0$ on a set of positive
+length. By the uniqueness theorem of Lusin and Privalov $F=0$, so $v$ is constant and $h_{kj}=0$.
+
+\emph{Credit.} All tools are classical, and for the last step there is a similar result for planar equations $\operatorname{div}(a\nabla u)=0$ with a Lipschitz coefficient in smooth domains
+\cite[Remark~4.3.2]{BLRR10}. New as far as we can tell: a class of domains for which the boundary need not be smooth, convex or nearly flat anywhere. (For instance, let $G$ be the set above the
+graph of a function whose derivative is $\pm1$ almost everywhere and takes both values on sets of positive measure in every interval.) The proof uses that $U$ is a union of whole orbits; it gives
+nothing for general domains.
+\end{quote}
+
+\subsection*{Second result: a localization of Tolsa's theorem}
+This result is modest: it is an observation derived from Tolsa's local theorem.
+\begin{quote}
 
 Tolsa's theorem \cite[Theorem~1.1]{Tol23} is local. It needs only that, for a ball $B$ centred on $\partial\Omega$, the
 set $B\cap\partial\Omega$ is a Lipschitz graph of slope at most $\tau_0=\tau_0(d)$ in some orthonormal frame. The rest of
@@ -162,13 +195,16 @@ graphs.
 $\sigma(U\cap K_{\tau_0})>0$. So the boundary must fail to be $\tau_0$-flat at every point of a set of positive surface
 measure. In every neighbourhood of such a point, the gradient of a local graph then has essential oscillation at least
 $c(\tau_0,L)>0$, where $L$ is the Lipschitz constant; otherwise a tilted frame would make the point $\tau_0$-flat. This
-case is left open, and the conjecture remains open for general Lipschitz domains in $d\ge3$.
+case is settled for domains of revolution by the first result, and it is left open in general. So the conjecture remains open for general Lipschitz domains in $d\ge3$.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-\noindent Audit record: \texttt{targets/lin-boundary-uniqueness/AUDIT.md} (hostile audit and blind reconstruction,
-December 2026).
+\noindent Audit records: \texttt{targets/centres-revolution-positivity/AUDIT.md}, Part~B (first result), and
+\texttt{targets/lin-boundary-uniqueness/AUDIT.md} (second result); hostile audit and blind reconstruction, December 2026.
+
+\noindent Paper on the first result: Curated by Paata Ivanisvili, \emph{Boundary unique continuation in Lipschitz domains of revolution}
+(\texttt{paper/lin-conjecture-revolution/main.pdf}, 8~pp.; complete proofs; paper audit pending).
 
 {\small
 \begin{thebibliography}{99}
@@ -192,6 +228,9 @@ collected by D.~Jerison), 225--226; DOI 10.4310/cdm.1997.v1997.n1.a14.
 \bibitem{Cai25} Y.~Cai, \emph{Unique continuation at the boundary for divergence form elliptic equations on quasiconvex
 domains}, J.\ Math.\ Phys.\ (2025), DOI 10.1063/5.0227056; arXiv:2405.05044.
 \bibitem{CJPP26} Y.~Cai, C.~Jeznach, A.~Pacati, C.~Puliatti, \emph{Sharp quantitative propagation of smallness from the boundary in $C^1$ domains}, arXiv:2612.37415v1 (22~December 2026), preprint.
+\bibitem{JT26} C.~Jeznach, X.~Tolsa, \emph{Boundary singular set for harmonic functions in $C^1$ domains}, arXiv:2612.42592v1 (26~December 2026), preprint.
+\bibitem{BLRR10} L.~Baratchart, J.~Leblond, S.~Rigat, E.~Russ, \emph{Hardy spaces of the conjugate Beltrami equation}, J.\ Funct.\ Anal.\ \textbf{259} (2010), no.~2, 384--427;
+arXiv:0907.0744.
 \bibitem{Vit26} S.~Vita, \emph{Boundary unique continuation in planar domains by conformal mapping}, Bull.\ Lond.\ Math.\
 Soc.\ \textbf{58} (2026), DOI 10.1112/blms.70356; arXiv:2405.04388.
 \bibitem{Gal23} J.~M.~Gallegos, \emph{Size of the zero set of solutions of elliptic PDEs near the boundary of Lipschitz

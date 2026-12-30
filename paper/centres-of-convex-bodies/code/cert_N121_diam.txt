@@ -1,0 +1,5 @@
+# Curated by Paata Ivanisvili
+(a1) proved, 24669 boxes
+(a2) proved, 7 boxes
+(b) proved, 10994 boxes
+(c) proved, 313 boxes
