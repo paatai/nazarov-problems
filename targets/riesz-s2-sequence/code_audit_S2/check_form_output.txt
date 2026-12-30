@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+(7) l=0 d=4 sigma=1.6: direct 0.417721380706, sum of squares 0.417721380706, quotient-1 = 2.85e-19
+(7) l=0 d=4 sigma=1.95: direct 0.390408803967, sum of squares 0.390408803967, quotient-1 = -8.47e-22
+(7) l=0 d=4 sigma=2.0: direct 0.389346406873, sum of squares 0.389346406873, quotient-1 = -8.47e-22
+(7) l=1 d=4 sigma=1.95: direct 0.472706320927, sum of squares 0.472706320618, quotient-1 = 6.54e-10
+(7) l=1 d=5 sigma=2.0: direct 0.676891723049, sum of squares 0.67689172263, quotient-1 = 6.19e-10
+(7) l=2 d=4 sigma=1.95: direct 0.161807944673, sum of squares 0.161807944673, quotient-1 = -1.69e-21
+(7) l=3 d=6 sigma=2.0: direct 0.452487976206, sum of squares 0.452487976206, quotient-1 = -1.69e-21
+(7) l=0 d=4 sigma=3.0: direct 0.56111483696, sum of squares 0.56111483696, quotient-1 = -1.69e-21
+(7) l=1 d=7 sigma=2.9: direct 1.24246019105, sum of squares 1.24246019033, quotient-1 = 5.74e-10
+(8): min Theta = 1.2571e-5, max Theta - pi = -6.8986e-5
+(9): lower bounds of beta_0/min(xi^2,xi^-d): {3: '0.5655', 4: '0.6283', 5: '0.639', 8: '0.4579', 20: '0.002703', 60: '3.137e-19'}

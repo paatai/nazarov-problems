@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+h=0.4: partial sums over l [(0, '2.0352166'), (1, '4.8542238'), (2, '5.5570727'), (5, '6.0914606'), (10, '6.274925'), (20, '6.3562416'), (40, '6.3897007')]; exact value 4 pi/(1+h)^2 = 6.4114136
+h=0.1: partial sums over l [(0, '2.7809562'), (1, '6.8871696'), (2, '8.3654843'), (5, '9.4589333'), (10, '9.9134178'), (20, '10.153967'), (40, '10.274178')]; exact value 4 pi/(1+h)^2 = 10.38543
+Step 4: largest quotient |Sigma|/(kappa^2 (1+log)^2 (M/m)^|kappa| M^(-sigma-1) m^(1-sigma)) in 60000 triangles: 0.738

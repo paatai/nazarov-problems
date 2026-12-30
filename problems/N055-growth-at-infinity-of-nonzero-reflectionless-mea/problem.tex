@@ -35,7 +35,7 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583, DOI~10.4171/JEMS/844; arXiv:1507.08329; \S10 ``Behaviour at Infinity'', Question~10.4, p.~28 (context p.~25) \cite{JN19}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer to Question~10.4 is yes for $1<s<\frac{1+\sqrt{97}}6\approx1.808$, for $2<s<\frac{1+\sqrt{17}}2\approx2.561$, and, if $d\le11$, for $3<s<\frac{5+\sqrt{217}}6\approx3.288$.} (For $1<s<\frac43+\eta_d$ there is no nonzero measure of this kind, see problem N052.) Along a sequence of radii $R\to\infty$ the bound $\mu(B(0,R))\ge R^{s/2+\varepsilon}$ holds for every $s\in(1,d-1)$, integer or not, except possibly for $s=2$ (when $d\ge4$). For all large $R$ and all other $s\in(1,d-1)$, integer or not, we have only smaller exponents: $\mu(B(0,R))\ge cR^b$ with an explicit $b=b(s)>0$. Open: the exponent $\frac s2+\varepsilon$ for all large $R$ and the other $s$, in particular for integer $s$; the strong form $\varepsilon=\frac s2$ --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer to Question~10.4 is yes for $1<s<\frac{1+\sqrt{97}}6\approx1.808$, for $2<s<\frac{1+\sqrt{17}}2\approx2.561$, and, if $d\le11$, for $3<s<\frac{5+\sqrt{217}}6\approx3.288$.} (For $1<s<\frac43+\eta_d$ there is no nonzero measure of this kind, see problem N052.) Along a sequence of radii $R\to\infty$ the bound $\mu(B(0,R))\ge R^{s/2+\varepsilon}$ holds for every $s\in(1,d-1)$, integer or not, with some $\varepsilon=\varepsilon(s)>0$; for $s=2$ this is true for every $\varepsilon\le\frac13$. For all large $R$ and all other $s\in(1,d-1)$, integer or not, we have only smaller exponents: $\mu(B(0,R))\ge cR^b$ with an explicit $b=b(s)>0$. Open: the exponent $\frac s2+\varepsilon$ for all large $R$ and the other $s$, in particular for integer $s$; the strong form $\varepsilon=\frac s2$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -124,7 +124,7 @@ $\displaystyle\limsup_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$
 \item[\textup{(iii)}] for every $g<\frac{s+1}2$, if $s\ge3$ and $s\ge d-7$.
 \end{itemize}
 \end{theorem*}
-\noindent If $2<s\le8$, or if $s>2$ and $s\ge d-7$, or if $s>2$ and $d\le19$, then one of these exponents is larger than $\frac s2$. So there are $\varepsilon>0$ and radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{s/2+\varepsilon}$. This includes the integers $3\le s\le8$. For $s=2$ the exponents are those below $1=\frac s2$, and nothing follows. For non-integer $s\le\frac{11}3$ and for $4<s\le\frac{13}3$ the exponent $\frac{2k}3$ of the first Theorem is at least as good, where that theorem applies.
+\noindent If $2<s\le8$, or if $s>2$ and $s\ge d-7$, or if $s>2$ and $d\le19$, then one of these exponents is larger than $\frac s2$. So there are $\varepsilon>0$ and radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{s/2+\varepsilon}$. This includes the integers $3\le s\le8$. For $s=2$ the exponents are those below $1=\frac s2$, and nothing follows (for $s=2$ see the theorem on $1<s\le3$ below). For non-integer $s\le\frac{11}3$ and for $4<s\le\frac{13}3$ the exponent $\frac{2k}3$ of the first Theorem is at least as good, where that theorem applies.
 
 \medskip\noindent\emph{Outline of the proof.} Let $K(x)=x|x|^{-s-1}$, $0<\kappa<s-1$, $X_p(x)=|x-p|^{-\kappa}(x-p)$ and
 \[
@@ -154,7 +154,7 @@ $\displaystyle\limsup_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ for every $g<g_s$, w
 g_s=s-1\ \text{ if }2<s\le5,\qquad g_s=\tfrac{s+3}2\ \text{ if }5<s<7,\qquad g_s=\tfrac{3s-1}4\ \text{ if }s\ge7 .
 \]
 \end{theorem*}
-\noindent Since $g_s>\frac s2$, there are for every $s>2$, integer or not, a number $\varepsilon>0$ that depends only on $s$ and radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{s/2+\varepsilon}$. (Checks: for all $g<\min\{4,s-1\}$ if $2<s<7$ and all $g<\frac{s+1}2$ if $s\ge7$, which is enough for the last sentence, the Theorem has passed a hostile audit and a blind reconstruction. The larger exponents for $s>5$ have so far passed the hostile audit only.) If $s\ge d-3$ or $d\le19$, then part~(i) of the second Theorem is at least as good.
+\noindent Since $g_s>\frac s2$, there are for every $s>2$, integer or not, a number $\varepsilon>0$ that depends only on $s$ and radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{s/2+\varepsilon}$. (Checks: for all $g<\min\{4,s-1\}$ if $2<s<7$ and all $g<\frac{s+1}2$ if $s\ge7$, which is enough for the last sentence, the Theorem has passed a hostile audit and a blind reconstruction. The larger exponents for $s>5$ have passed the hostile audit and were derived again in both audits of the paper.) If $s\le5$, or $s\ge d-3$, or $d\le19$, then for $s<d-1$ part~(i) of the second Theorem is at least as good.
 
 \begin{theorem*}
 Let $1<s<d$, and let $\mu\ne0$ be a reflectionless measure for the $s$-Riesz transform in $\R^d$. Then
@@ -178,6 +178,43 @@ For signed measures this is false if $s$ and $d$ are large.
 \end{itemize}
 
 \noindent\emph{Novelty and credit.} The inequality for positive measures, the second Theorem of this subsection for $1<s\le d-1$ and the first one for the part of $8<s<d-7$ that was open are new as far as we can tell. That a form with the Riesz transform and a radial weight can be positive for functions of constant sign and indefinite for general functions was observed by Balodis and C\'ordoba \cite{BC07} for another kernel. For $d-1<s<d$ there is no nonzero nice reflectionless measure \cite[Proposition~3.3]{JN19}. That $r^{1-s}E(r)$ is almost non-decreasing is a monotonicity formula of the kind that is known for stationary harmonic maps.
+
+\subsection*{The orders $1<s\le3$, in particular $s=2$: growth along a sequence of radii}
+The following theorem was added on 29~December 2026 (night). It again concerns a sequence of radii, not Question~10.4 itself. It settles the case $s=2$, $d\ge4$, which the theorems above leave open.
+
+\begin{theorem*}
+Let $1<s\le3$ and $d>s$, and let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$. Then
+\[
+\limsup_{R\to\infty}R^{-2s/3}\,\mu(B(0,R))=\infty .
+\]
+\end{theorem*}
+\noindent In other words, there is no nonzero measure of this kind with $\mu(B(0,R))\le CR^{2s/3}$ for all large $R$. For $s=2$ there are radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{4/3}$, in every dimension $d\ge3$. The exponent does not depend on $\mu$, $\Lambda$ or $d$. Together with the theorems above it follows that for every $s\in(1,d-1)$, integer or not, there are
+$\varepsilon>0$, depending only on $s$, and radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{s/2+\varepsilon}$. For non-integer $s<3$ the exponent $\frac{2\lceil s\rceil}3$ of the first Theorem is larger. For $s=3$ all exponents $g<2$ were known from the theorems above, and only the end point $g=2$ is new. So the main case is $s=2$.
+
+\medskip\noindent\emph{Why $s=2$ is different.} The first Theorem compares the Riesz transforms of the orders $s$ and $s+\kappa$, $0<\kappa<2(k-s)$, after a mollification of $\mu$. The gain comes from the distance of $s$ to the next integer $k$. For integer $s$ there is no such $\kappa$. Moreover $\mu$ can have a positive $s$-dimensional density, as on a plane, and then the error of the mollification does not tend to $0$.
+
+\medskip\noindent\emph{Outline of the proof.} Let $M(R)=\mu(B(0,R))$ and $g=\frac{2s}3$, and suppose that $M(R)\le C_1R^g$ for all $R\ge1$.
+\begin{itemize}
+\item[1.] \emph{The equation.} Since $g<s$, we have $\int(1+|y|)^{-s}d\mu(y)<\infty$, and the Riesz transform of $\mu$ needs no renormalization at infinity: $\iint K(x-y)\cdot(f(x)-f(y))\,d\mu(x)\,d\mu(y)=0$ for \emph{all} Lipschitz maps $f:\R^d\to\R^d$ with compact support \cite[Lemma~10.1]{JN19}. Let $\nu=\chi_R\mu$ with a smooth cut-off $\chi_R$. Then the Riesz transform of $\nu$ is on $\nu$, in the weak sense, the bounded function
+\[
+V(x)=\int K(x-y)\bigl(\chi_R(y)-\chi_R(x)\bigr)\,d\mu(y) .
+\]
+\item[2.] \emph{An inequality without an error term.} Let $\Phi\ge0$ be a smooth function with compact support in $(0,\infty)$, $\Phi=1$ on $[1,2]$, let $D_r(x)=r^{-s}\int\Phi\bigl(\frac{|y-x|}r\bigr)d\nu(y)$ be the density at the scale $r$, and $U_r=-r\,\partial_rD_r$. Then, with $C=C(d,s)$,
+\[
+\iint_0^\infty|U_r(x)|^2\,\frac{dr}r\,d\nu(x)\le C\int|V|^2\,d\nu .
+\]
+To prove this, one tests the equation with the field $K_\kappa*\nu$, $K_\kappa(x)=x|x|^{-s-\kappa-1}$, for a small \emph{negative} $\kappa$. Then all integrals converge absolutely, and no mollification is needed. The identity of step~(i) on the sheet of problem N052 has a version for these $\kappa$: up to the factor $1+\frac\kappa2$, the integral $\int V\cdot(K_\kappa*\nu)\,d\nu$ is the mean over $x$, with respect to $\nu$, of quadratic forms $Q_x$ that are diagonal in spherical harmonics and in the Fourier transform with respect to $\log|y-x|$. (One proves this for smooth densities; for fixed $\kappa<0$ the passage to $\nu$ is harmless.) For $s\le3$ all multipliers are non-negative, in every dimension $d$, if $|\kappa|$ is small enough (depending on $s$ and $d$), and the multiplier of the radial part is at least $c\min\{\xi^2,|\xi|^{-d}\}$. The radial part alone controls the square function. Finally let $\kappa\to0$. The functions $K_\kappa*\nu$ are bounded on $\nu$, uniformly in $\kappa$ (compare \cite[Lemma~7.1 of the arXiv version]{JN18}), and they converge to $V$ weakly in $L^2(\nu)$. Hence $\int V\cdot(K_\kappa*\nu)\,d\nu\to\int|V|^2d\nu$.
+\item[3.] \emph{Absorption.} The densities $D_r(x)$ need not tend to $0$ as $r\to0$. But $V$ contains them only with the factor $\frac rR$, and by the Cauchy--Schwarz inequality $D_r(x)\le D_R(x)+(\log\frac Rr)^{1/2}G_\nu(x)$, where $G_\nu(x)^2=\int_0^\infty|U_t(x)|^2\frac{dt}t$. With $\nu_R=\chi_R\mu$ and $F(R)=\int G_{\nu_R}^2d\nu_R$ one gets from step~2
+\[
+F(R)\le C_\eta R^{3g-2s}+C\eta^2\Bigl(1+\log\frac1\eta\Bigr)F(4R)\qquad(R\ge1,\ 0<\eta\le1).
+\]
+Since $F(R)\le CR^g$, iteration with a small fixed $\eta$ shows that $F(R)$ is bounded; for $g<\frac{2s}3$ it even tends to $0$.
+\item[4.] \emph{The end.} So $\iint_0^\infty|U_r|^2\frac{dr}r\,d\mu<\infty$. If $\limsup R^{-g}M(R)$ were positive, then, as in the proof of the first Theorem for $g=\frac{2k}3$, the density would drop between two scales at many points far from $0$, and the integral would be infinite. Hence $M(R)=o(R^g)$, and step~3 gives $F(R)\to0$. So $U_r(x)=0$ for $\mu$-almost every $x$ and all $r$. This means that $D_r(x)$ does not depend on $r$. It tends to $0$ as $r\to\infty$, so it is $0$, and $\mu=0$, a contradiction.
+\end{itemize}
+
+\noindent\emph{Novelty and credit.} The theorem is new for $s=2$, and for $s=3$ at the end point, as far as we can tell. The method is that of the first Theorem: quadratic forms for two Riesz transforms, square functions, and iteration in $R$; the two facts on reflectionless measures in steps~1 and~2 are due to Jaye and Nazarov. For $\kappa=0$ the positivity in step~2 for $s\le3$ in every dimension is known from the work on problem N041. New is that the equation is tested with a field of slightly smaller order; this removes the error of the mollification, and the limit $\kappa\to0$ needs only weak convergence. A second proof, found independently, compares fields of the orders $s-a$ and $s-b$ with $a,b\to0^+$.
+
+% PLACE FOR ADDITION B (all large radii, every g < 2s/(s+3); s = 2: g < 4/5). Not on the sheet: second reading not finished, see targets/riesz-s2-sequence/AUDIT.md.
 
 \subsection*{Earlier results, for all $1<s<d-1$}
 \begin{quote}
@@ -296,7 +333,7 @@ chains of dense balls along a ray (radial filaments) make the cut bounds of (10)
 \noindent\emph{What remains open.}
 \begin{itemize}
 \item An exponent above $\frac s2$ for all large $R$, for the $s\in(1,d-1)$ that are not covered by part (i) of the Corollary.
-\item The same along a sequence of radii, for $s=2$ (when $d\ge4$).
+\item The best exponent along a sequence of radii. For $s=2$ it is at least $\frac43$ and, because of the planes, at most $2$.
 \item The strong form $\mu(B(0,R))\ge cR^s$ for all large $R$, for every $s\in(1,d-1)$ for which nonzero $\Lambda$-nice reflectionless measures exist. For non-integer $s\ge\frac43+\eta_d$ it is not known whether there are any (problem N052).
 \end{itemize}
 
@@ -304,14 +341,14 @@ chains of dense balls along a ray (radial filaments) make the cut bounds of (10)
 {\raggedright
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.\\
-Audit records: \texttt{targets/reflectionless-square-function/AUDIT.md} (first Theorem and Corollary), \texttt{targets/riesz-reflectionless-additions/AUDIT.md} (second Theorem, Part~B there: one audit and one independent reconstruction, 29~December 2026), \texttt{targets/riesz-all-dimensions-3/AUDIT.md} (the two theorems on all dimensions; 29~December 2026), \texttt{targets/riesz-all-dimensions/AUDIT.md} (light balls), \texttt{targets/reflectionless-growth/AUDIT.md} (earlier results).\\
+Audit records: \texttt{targets/reflectionless-square-function/AUDIT.md} (first Theorem and Corollary), \texttt{targets/riesz-reflectionless-additions/AUDIT.md} (second Theorem, Part~B there: one audit and one independent reconstruction, 29~December 2026), \texttt{targets/riesz-all-dimensions-3/AUDIT.md} (the two theorems on all dimensions; 29~December 2026), \texttt{targets/riesz-all-dimensions/AUDIT.md} (light balls), \texttt{targets/riesz-s2-sequence/AUDIT.md} (theorem for $1<s\le3$; 29~December 2026; with two complete proofs), \texttt{targets/reflectionless-growth/AUDIT.md} (earlier results).\\
 Paper with the complete proofs of the first Theorem and the Corollary (Theorem~3 and Corollary~4 there): Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for $1<s\le\frac43$, and growth}
 (\texttt{paper/\allowbreak reflectionless-cubic-identity/\allowbreak main.pdf}, 25~pp.; paper final, passed two independent paper audits).\\
 Paper on the second Theorem and on the earlier results: Curated by Paata Ivanisvili, \emph{Power growth of reflectionless measures for Riesz transforms} (\texttt{paper/reflectionless-growth/main.pdf};
 version~3, 32~pp.; paper final, passed two independent paper audits; the second Theorem is Theorem~3 there, with the complete proof in the new Section~14). Version~2 (25~pp., both passes of the earlier results) superseded version~1, \emph{Isolated clusters and gaps in
 reflectionless measures for Riesz transforms} (13~pp., first pass).\\
 Paper on the two theorems on all dimensions: Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms in all dimensions: a virial inequality for positive measures, Wolff energy and growth}
-(\texttt{paper/\allowbreak reflectionless-all-dimensions/\allowbreak main.pdf}; draft with complete proofs, paper audit pending).\par}
+(\texttt{paper/\allowbreak reflectionless-all-dimensions/\allowbreak main.pdf}; paper final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
