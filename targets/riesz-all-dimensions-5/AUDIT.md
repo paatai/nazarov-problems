@@ -8,7 +8,7 @@ Curated by Paata Ivanisvili
 
 ## Verdict
 
-**VERIFIED: hostile audit VALID, blind reconstruction PROVED at level 1, for all statements.** A paper is in preparation (`paper/riesz-comparable-balls`); the column "Where" below refers to it.
+**VERIFIED: hostile audit VALID, blind reconstruction PROVED at level 1, for all statements.** The paper `paper/riesz-comparable-balls` (draft) contains complete proofs of all three parts; the column "Where" below refers to its version 1.0, and a table for all statements is at the end of this file.
 
 | Statement | Hostile audit | Blind reconstruction (level 1) |
 |---|---|---|
@@ -37,21 +37,21 @@ The integrator took no part in the checks. He read the constructor's text, the a
 
 | Item | What | Where |
 |---|---|---|
-| C1 | Z is measurable for the completed measure | paper, beginning of Section 6 |
+| C1 | Z is measurable for the completed measure | paper, beginning of Section 7 |
 | C2, C4, C9 | additions to the constructor's proof | not needed: the paper follows the other proof |
 | C3, C5 | additions to the constructor's Section 5 | not needed, for the same reason |
 | C6 | a finite measure with comparable balls has compact support | not used |
-| C7 | "non-atomic" missing in Remark 8.1 | paper, Theorem 1.1 and Corollary 1.3 |
-| C8 | Theorem 4 without growth; any constant in (Z2) | any constant: paper, Theorem 1.6. Growth is kept as a hypothesis there: the blind reader's proof uses it (qualitatively) in formula (6.1) |
+| C7 | "non-atomic" missing in Remark 8.1 | paper, Theorem 1.2 and Corollary 1.4 |
+| C8 | Theorem 4 without growth; any constant in (Z2) | any constant: paper, Theorem 1.6. Growth is kept as a hypothesis there: the blind reader's proof uses it (qualitatively) in formula (7.1) |
 | C10 | credits: Ambrosio–Soner; Caffarelli–Roquejoffre–Savin; Kirchheim–Preiss | the first and the third in the paper; the second concerns a lemma that the paper does not use |
-| C11 | Mateu–Tolsa 2004 treats all 0 < s < d | paper, Section 1.3; the sheet N041 says this already |
-| 5.2 | optional stronger form of Theorem 2 | paper, Theorems 1.1 and 1.2 |
+| C11 | Mateu–Tolsa 2004 treats all 0 < s < d | paper, Section 1.5; the sheet N041 says this already |
+| 5.2 | optional stronger form of Theorem 2 | paper, Theorems 1.2 and 1.3 |
 
 ## Known and new
 
 - *Known for all measures:* sufficiency of the Wolff condition, all 0 < s < d (Mateu, Prat, Verdera); necessity for s < 1 (the same), d−1 < s < d (Jaye, Nazarov, Reguera, Tolsa), and, in this project, d ≤ 58 or min(s, d−s) ≤ 14 (paper `square-function-riesz-all-odd-kernels`). For these pairs Theorem 2 with the term Λ²μ(ℝ^d) is contained in the known theorem.
 - *Known for special measures, all s:* Vihtilä (unboundedness if the lower density is positive on a set of positive measure); Mateu–Tolsa, Tolsa, Eiderman–Volberg (natural measures of symmetric Cantor sets, two-sided estimates; these measures have comparable balls); in this project balanced measures on Cantor-type sets with large branching (`targets/riesz-wolff-separated`).
-- *New as far as we can tell:* (1) for d ≥ 59, s > 14, d−s > 14: N041(b) and N045 for all measures with comparable balls, and the local form for all measures; (2) for all pairs: the estimate without the term Λ²μ(ℝ^d) for this class (for the known pairs the rest of Theorem 1.1 of the paper follows from the known theorem in a few lines); (3) Theorem 1 for all non-integer s ∈ (1, d−1), also for d ≤ 58, except where N052(a) was known (s ≤ 4/3 and a little above, s slightly above some integers, s slightly below d−1).
+- *New as far as we can tell:* (1) for d ≥ 59, s > 14, d−s > 14: N041(b) and N045 for all measures with comparable balls, and the local form for all measures; (2) for all pairs: the estimate without the term Λ²μ(ℝ^d) for this class (for the known pairs the rest of Theorem 1.2 of the paper follows from the known theorem in a few lines); (3) Theorem 1 for all non-integer s ∈ (1, d−1), also for d ≤ 58, except where N052(a) was known (s ≤ 4/3 and a little above, s slightly above some integers, s slightly below d−1).
 - *Credit that neither the text nor the reports contain:* compact supports of measures with comparable balls are the h-sets of M. Bricchi (Georgian Math. J. 9 (2002); Function Spaces, Differential Operators and Nonlinear Analysis, Birkhäuser 2003). He described all functions h that occur. Found by the integrator in a search on 30 December 2026; the first source opened, the statement of the second one read in arXiv:1501.02796, Section 1.2, which quotes it.
 - *Searches of the integrator, 30 December 2026* (Riesz transforms and gauge-regular measures, h-sets, comparable ball masses): no earlier result of this kind for 1 < s < d−1.
 
@@ -84,7 +84,7 @@ Both proofs of Theorem 5 use two published theorems: Edelen, Naber and Valtorta 
 | `blind_reconstruction_D2.md` | 52ee4d617792d1a35826d4999d36f739 | blind reconstruction, 30 December, 03:55–04:21 PT |
 | `code_audit_D2/` | | two programs of the auditor with outputs (evidence only) |
 
-**Points of the audit (C1–C10).** C1 (one incomplete sentence in Lemma 2.1(b)), C2 to C6 (cosmetic) concern the constructor's text; the complete replacements are in the report. C7: boundedness of R_μ is used only for the growth bound and for R_μ1 ∈ L². C8, C9 (credits): on the sheet N050, and in the planned paper. C10: n = 1 is not treated.
+**Points of the audit (C1–C10).** C1 (one incomplete sentence in Lemma 2.1(b)), C2 to C6 (cosmetic) concern the constructor's text; the complete replacements are in the report. C7: boundedness of R_μ is used only for the growth bound and for R_μ1 ∈ L². C8, C9 (credits): on the sheet N050, and in Section 1.5 of the paper. C10: n = 1 is not treated.
 
 **What it does not give.** See Part 3: the condition (L) is not needed.
 
@@ -120,10 +120,26 @@ Both proofs of Theorem 5 use two published theorems: Edelen, Naber and Valtorta 
 
 **What is left of N050.** Sets E for which light and heavy balls of the same radius occur in every unrectifiable part: Theorem 5* can be applied to every measurable subset E′ of E with ℋ^n(E′) > 0, because boundedness passes to subsets. So if E is a counterexample, then no subset of positive measure of its purely unrectifiable part has comparable balls up to some radius. The same remark holds for N045. For general sets N050 stays open if d ≥ 60 and min(n, d−n) ≥ 15 (some of these pairs are settled). The auditor's example E4 shows where the method needs comparable balls: a light sheet that splits off is not seen.
 
+
+# The paper `paper/riesz-comparable-balls` (draft, version 1.0)
+
+*The Riesz transform of a measure whose balls have comparable masses*, 33 pages. It contains complete proofs of Parts 1–3 and combines the texts: one proof for all s in Sections 2–6, the best of the constructor's and the blind reader's arguments in the other sections. **It has not been audited yet**; its STATUS.md lists what differs from the sources and the points to attack.
+
+| Paper | This target |
+|---|---|
+| Theorem 1.1 (summary for all 0 < s < d) | Parts 1 and 3; for s ≤ 1 Mateu–Prat–Verdera and Léger (Remark 12.1) |
+| Theorem 1.2, Corollaries 1.4, 1.5 | Part 1: statement (i) on the sheet N041, Corollary; 1.4(ii) and 1.5 are written by the integrator |
+| Theorem 1.3 | Part 1, Theorem 2 without the term Λ²μ(ℝ^d) |
+| Theorem 1.6 | Part 1, Theorem 4 |
+| Theorem 1.7 | Part 3, Theorem 5* |
+| Theorem 1.8 | Part 1, Theorem 1 (s not an integer); Part 3, Theorem 6* (integers) |
+| Theorem 1.9 | Part 1, Proposition 3; Part 3, Theorem 7 |
+| Proposition 3.1 | Part 1 (blind report, Section 1); for integers Part 3, Proposition 7.2: Section 11 of the paper |
+| Proposition 4.1 | Part 1 (blind report, 1.3); for integers Part 2, Lemma 1.1, here without (L) with a proof of the integrator |
+| Sections 9, 10 | Part 2 (blind report, Sections 3–5) with the changes of Part 3 |
+
 **Labels: N041, N045 and N050 stay partial.** All checks were made by automated readers.
 
 ## Recorded
 
 30 December 2026, 04:46 PT. Published in commit 3f5d1a7df (04:36 PT). Entered: `problems.yaml` (N041, N045, N050; one sentence for N052), `catalog/openness/B_riesz.md` (P053-Q1, P075-Q1, P086-Q1, P092-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. The sentence for the sheet N052 (`INTEGRATION.md`, part (d)) is left for version 3 of that sheet. N041, N045, N050 and N052 stay **partial**; no count changed.
-
-30 December 2026, 05:10 PT. Part 3 was published in commit 45fe10a68 (05:06 PT). Entered in the same files: the final form for N041, N045 and N050 (without the condition (L)), and two sentences for N052 in `problems.yaml`. Version 3 of the sheet N052 (commit 6c9f31e88) does not have the text of part (d) of `INTEGRATION.md` yet. N041, N045, N050 and N052 stay **partial**; no count changed.
