@@ -1,8 +1,8 @@
 Curated by Paata Ivanisvili
 
-# AUDIT: target `riesz-all-dimensions-5` (problems N041, N045, N050, N052(a); 30 December 2026, PT; Part 3 added at 05:05 PT, Part 4 at 06:30 PT)
+# AUDIT: target `riesz-all-dimensions-5` (problems N041, N045, N050, N052(a); 30 December 2026, PT; Part 3 added at 05:05 PT, Part 4 at 06:30 PT, Parts 5 and 6 at 06:47 PT)
 
-**Subject.** Let 1 < s < d, s not an integer. Mateu, Prat and Verdera conjectured that a measure without atoms whose s-Riesz transform is bounded on L²(μ) satisfies the Wolff energy bound (N041). For all measures this is known if d ≤ 58 or min(s, d−s) ≤ 14. This target treats one class of measures for every d and s: measures with *comparable balls*, that is, μ(B(x,r)) ≤ C₀ μ(B(y,r)) for all x, y in the support and all r > 0. Nothing else is assumed; the density may be very small on long ranges of scales. Part 1: s not an integer (N041, N045, N052(a)). Part 2: s = n an integer, with an additional condition (L) (N050). Part 3: s = n an integer without (L); this is the final form for N050. Part 4: two results for measures without comparable balls (tools; no new pair). For s < 1 the results are known for all measures (Mateu, Prat, Verdera). So for this class the question whether a bounded Riesz transform implies finite Wolff energy (s not an integer) or rectifiability (s an integer) is answered for all 0 < s < d.
+**Subject.** Let 1 < s < d, s not an integer. Mateu, Prat and Verdera conjectured that a measure without atoms whose s-Riesz transform is bounded on L²(μ) satisfies the Wolff energy bound (N041). For all measures this is known if d ≤ 58 or min(s, d−s) ≤ 14. This target treats one class of measures for every d and s: measures with *comparable balls*, that is, μ(B(x,r)) ≤ C₀ μ(B(y,r)) for all x, y in the support and all r > 0. Nothing else is assumed; the density may be very small on long ranges of scales. Part 1: s not an integer (N041, N045, N052(a)). Part 2: s = n an integer, with an additional condition (L) (N050). Part 3: s = n an integer without (L); this is the final form for N050. Parts 4 to 6: results for measures without comparable balls (no new pair): Part 4 energy at small distances and other kernels; Part 5 density peaks, light points, half-spaces; Part 6 tangent measures and flat balls. For s < 1 the results are known for all measures (Mateu, Prat, Verdera). So for this class the question whether a bounded Riesz transform implies finite Wolff energy (s not an integer) or rectifiability (s an integer) is answered for all 0 < s < d.
 
 # Part 1: s not an integer (text D)
 
@@ -154,7 +154,65 @@ Both proofs of Theorem 5 use two published theorems: Edelen, Naber and Valtorta 
 
 **Labels: N041, N045 and N050 stay partial.** All checks were made by automated readers.
 
-<!-- RESERVED: Part 5 -->
+# Part 5: density peaks, light points, half-spaces (text D4; 30 December 2026)
+
+**Subject.** Measures without comparable balls. The main statement is **Theorem 14\*** (final text: `theorem_14star.md`; s not an integer, all d): the Wolff energy of a finite measure μ with growth is at most C·(liminf ∫|R_εμ|²dμ + Λ²μ(ℝ^d) + the Wolff energy of the local density peaks that are not almost homogeneous). A local peak is a radius r at which the density at x is much larger than at some radius in [r/L, r) and at some radius in (r, Lr]; it is almost homogeneous if the points near x that are much lighter than a neighbour have small total mass. So dips, long monotone ranges and light dust are harmless. **No new pair (s,d) is settled.**
+
+| Statement | Hostile audit | Blind reconstruction (level 1) |
+|---|---|---|
+| Lemma 1.1: the force of the outer masses at a point y is ≤ CΛ^{1−a}θ(y,2σ)^a | VALID (a = 1/(2s+1)) | PROVED with a = 1/(2s) |
+| Theorem 9: a reflectionless measure with growth, support in a closed half-space and a contact point lies in the boundary hyperplane (all real 1 < s < d) | VALID under a hypothesis on dimension n−1 | **PROVED without this hypothesis** |
+| Corollary 10 (contact points of holes have density 0) | VALID under the hypothesis; unconditional for n ≤ ⌈s⌉+1 | not among the statements |
+| Theorem 11(b) (masses comparable up to a small power) | VALID | PROVED |
+| Theorems 11(a), 12 (inequality; absolutely continuous measures) | VALID | not among the statements |
+| Theorems 13, 14 (peaks in the printed sense) | VALID as printed; **F1: the words around them claim too much** (for a finite measure one smaller radius with small density is enough for a "peak") | PROVED, for every C₁ ≥ 1 and without Λ²μ(ℝ^d) |
+| **Theorem 14\*** (repair of F1, stronger) | text of the auditor | not among the statements |
+
+**Theorem 14\* has two proofs.** Proof 1 is by the auditor; the constructor derived it again, and so did the integrator. Proof 2: the integrator checked that the blind reader's proof of Theorem 14 gives Theorem 14\*, too. One lemma has to be changed (Lemma 4.1\*, written out in `theorem_14star.md`); then (1) holds for every C₁ ≥ 1 and without the term Λ²μ(ℝ^d). This stronger form has been read by the integrator only; the sheets use the form of Proof 1.
+
+**Fixes and where they are.** F1 (peaks in a finite window): Theorem 14\* replaces Theorems 13 and 14; the false sentences of `constructor_D4.md` (Section 4 "In words", Section 5 "Meaning", 6.1) are listed in `constructor_D4_fixes.md`, F2, and are superseded. R1 (cases in which the hypothesis of Theorem 9 is known): not needed for Theorem 9, because of the blind proof; still needed for Corollary 10. R2 (a reference that could not be followed): Theorem X is in `targets/reflectionless-codimension-one-growth`. R3, C1–C4: small; accepted by the constructor.
+
+**Credit.** Lemma 1.1 is a quantitative form of B. Jaye, F. Nazarov, Reflectionless measures I (J. Anal. Math. 135 (2018); arXiv:1409.8556), Lemma 6.4; it is not presented as new. The invariant laws: `targets/riesz-all-dimensions-3`. The contact argument: Vihtilä. New as far as we can tell: Theorem 14\*, Theorem 9 without a lower density bound, Theorem 12.
+
+**What it gives.** N041: the inequality of `theorem_14star.md` for all finite measures with growth; what is not controlled is the energy of inhomogeneous local peaks. N045: a consequence, and Theorem 12. N052: Theorem 9 for all reflectionless measures with growth. N050 (integers): only Theorem 9.
+
+| File | md5 | Content |
+|---|---|---|
+| `theorem_14star.md` | 7ba055dac65948bd4d7b75e794e2fa67 | Theorem 14\*: statement, two proofs |
+| `constructor_D4.md`, `constructor_D4_fixes.md` | 641e873559c6c8fd0a58def0786ed642, c74a7e15c4cf6fcc2d6c237886483539 | audited text; corrections |
+| `blind_statements_D4.md` | ea583893ae74e812b66a09945e40649e | statements given to the blind reader |
+| `audit_hostile_D4.md` | be56076fd7633f8dc875212b2a705bc3 | hostile audit, 06:06–06:21 PT |
+| `blind_reconstruction_D4.md` | 58822a961bf56e5e27dba024ffeb89fa | blind reconstruction, 06:06–06:24 PT |
+
+# Part 6: tangent measures and flat balls (text D5; 30 December 2026)
+
+**Subject.** In Parts 1–3 balls had to be comparable at all small scales. Now one sequence of scales at almost every point is enough. For x let Tan_s(μ,x) be the set of the weak limits of r_j^{−s}μ(x+r_j·), r_j → 0. Let μ be a finite measure without atoms with R_μ bounded on L²(μ).
+
+| Statement | Hostile audit | Blind reconstruction (level 1) |
+|---|---|---|
+| **Theorem 15** (s > 1 not an integer): at μ-almost every x no nonzero measure in Tan_s(μ,x) has comparable balls. So if at μ-almost every x with positive upper density there is one, then μ(E) = 0 for all E with ℋ^s(E) < ∞ | VALID (short consequence of Part 1) | PROVED |
+| **Theorem 16** (s = n, 2 ≤ n < d; flat balls): if μ is close to a multiple of ℋ^n on an n-plane in a large neighbourhood of a ball B and a weak limit g of R_εμ is almost constant there in L², then a subset of B of mass ≥ (1−ϑ)μ(B) is n-rectifiable and has density ≥ ε₀ at all smaller scales. No lower bound for the density, no comparability, all codimensions; boundedness of R_μ is not needed | VALID, small fixes | PROVED |
+| **Theorem 17** (s = n): at μ-almost every point of the purely unrectifiable part of {limsup r^{−n}μ(B(x,r)) > 0} no nonzero measure in Tan_n(μ,x) has comparable balls. So if at almost every x ∈ E there is one, and R is bounded for μ = ℋ^n\|_E, then E is n-rectifiable | VALID | PROVED |
+| Lemma 5.1, Corollary 5.2 (a condition on μ itself, with exceptional sets of small mass) | VALID | not among the statements |
+| Theorem 16′ (Section 9-5 of the audit): in Theorem 16 the closeness to a plane measure may be replaced by μ(B) ≥ c₁r₀ⁿ and small β at the scales from r₀ to r₀/ε; for d = n+1 by μ(B) ≥ c₁r₀ⁿ alone | statement and proof by the auditor | not among the statements. One proof; the integrator checked every step (compactness, then Theorem X, which needs only the growth bound, then Theorem 16). Not on the sheets |
+| Theorem 18 | withdrawn by its author; superseded by Theorem 14\* | left out |
+
+The first sentences on Theorems 15 and 17 are the sharper form of Fix 5 of the audit; the same proofs give them. **No new pair (s,d) or (n,d) is settled.** Theorems 15 and 17 depend on Parts 1 and 3; Theorem 16 depends on Theorem X (`targets/reflectionless-codimension-one-growth`) and on the two published theorems used in Part 2.
+
+**Fixes (Section 6 of the audit; the complete texts are there).** Fix 1: the test functions in Section 1 have compact support in the open ball (measurable choice). Fix 2: Theorem 16, Step 5, density of μ|_A. Fix 3: two half-sentences in Lemma 2.1. Fix 4: "n-rectifiable" includes μ ≪ ℋ^n. Fix 5: the sharper form above. Fix 6: Theorem 18, void. `constructor_D5.md` has to be read together with these fixes.
+
+**Credit.** Codimension one: D. Girela-Sarrión, X. Tolsa, Calc. Var. PDE 57 (2018), arXiv:1601.08079, Theorem 1.1, is a theorem of the same kind as Theorem 16, with weaker hypotheses on the ball (R_μ bounded on it; only β₁ small) and a uniformly rectifiable set in the conclusion. The decay of flatness by the energy of the normal heights is the mechanism of the preprint DOI 10.83295/x64v-efgw (AD-regular measures). Codimension one without flat balls: D. Dąbrowski, X. Tolsa, arXiv:2106.00303 (with an energy condition), X. Tolsa, arXiv:2106.00680 and arXiv:2512.14534 (Theorem 1.5: a density condition instead of flatness). **What is new, as far as we can tell** (Section 9-4 of the audit): in codimension > 1 all of Theorem 16, and Theorem 17 for the open pairs. In codimension one the rectifiability in Theorems 16 and 17 is known; new there are only the proportion 1−ϑ, the lower bound ε₀, and that no operator norm enters. For the pairs that are already settled on N050, the rectifiability in Theorem 17 is known, too.
+
+**What it gives.** N045: a counterexample is inhomogeneous at almost every point and at every sequence of small scales on which its density does not tend to 0. This contains the case of Theorem 12 of Part 5 in which the balls of the measures σ_i are comparable: at a density point the tangent measures of μ are multiples of those of σ_i. N050: the same for the purely unrectifiable part, and in addition no tangent measure there is flat. Both problems stay open for general sets.
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_D5.md`, `constructor_D5_fixes.md` | c55ab3ad49fed3441c811f9da82dd078, df68fc5862fe762c109c07dec7e1bd7d | audited text; corrections |
+| `blind_statements_D5.md` | 60599a1e21e90f7d7099beab220dd838 | statements given to the blind reader |
+| `audit_hostile_D5.md` | 088e99755ea8036d408fafc84d982559 | hostile audit: first round 06:23–06:33 PT, second round (new attempts to refute, comparison, Theorem 16′) final 06:41 PT |
+| `blind_reconstruction_D5.md` | 696197d533e439fd127b7c832b30b018 | blind reconstruction, 06:23–06:39 PT |
+
+**Labels: N041, N045 and N050 stay partial.** All checks were made by automated readers.
 
 
 # The paper `paper/riesz-comparable-balls` (draft, version 1.0)
