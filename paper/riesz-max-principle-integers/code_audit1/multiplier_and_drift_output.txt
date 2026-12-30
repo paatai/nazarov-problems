@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+(1) Lemma 3.3
+ d=5 s=2.00 a=0.30: quotient quadrature/C_k(beta) for k=0..3, two beta each: 0.691668, relative spread 4.6e-10
+   printed C_k(tau) = C_k(beta) at beta=1-a+i tau: max rel. difference 5.6e-15; min Im C_k = 2.75e-04 > 0
+ d=6 s=3.00 a=0.15: quotient quadrature/C_k(beta) for k=0..3, two beta each: 1.193969, relative spread 8.6e-14
+   printed C_k(tau) = C_k(beta) at beta=1-a+i tau: max rel. difference 8.9e-15; min Im C_k = 2.06e-04 > 0
+ d=7 s=4.03 a=-0.02: quotient quadrature/C_k(beta) for k=0..3, two beta each: 2.004591, relative spread 3.5e-15
+   printed C_k(tau) = C_k(beta) at beta=1-a+i tau: max rel. difference 1.3e-14; min Im C_k = 1.45e-04 > 0
+ d=4 s=2.00 a=0.60: quotient quadrature/C_k(beta) for k=0..3, two beta each: 0.882218, relative spread 2.2e-08
+   printed C_k(tau) = C_k(beta) at beta=1-a+i tau: max rel. difference 9.1e-15; min Im C_k = 1.16e-03 > 0
+ radial test of Q_a, d=5, s=2, a=0.3: kernel 15.488733, multiplier 15.488723
+(2) Lemma 6.4
+ d=2 n=1 r=0.25: J' = 234.477071, 2int U^3(n-trC) = 234.476832, lower bound -530.119127, holds: True
+ d=2 n=1 r=0.60: J' = 233.527876, 2int U^3(n-trC) = 233.528016, lower bound -64.602438, holds: True
+ d=3 n=1 r=0.25: J' = 489.426343, 2int U^3(n-trC) = 489.426359, lower bound -492.396072, holds: True
+ d=3 n=1 r=0.60: J' = 670.246843, 2int U^3(n-trC) = 670.247339, lower bound -291.641031, holds: True
+ d=3 n=2 r=0.25: J' = 6329.130443, 2int U^3(n-trC) = 6329.116446, lower bound -1677.532430, holds: True
+ d=3 n=2 r=0.60: J' = 1340.093539, 2int U^3(n-trC) = 1340.092501, lower bound -77.788131, holds: True

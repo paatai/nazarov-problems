@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+a = 0.90 (d=4, n=s=2), prediction for the growth per halving of h: 2^{2a-1} = 1.741
+  h=1/12   Q_a(lambda) = 2083.9623 (pairs -151.7941, self-energy 2235.7564)   averaged, kappa=0.12: 1619.7585 +- 333.4233
+  h=1/24   Q_a(lambda) = 3495.2058 (pairs -457.7781, self-energy 3952.9839)   averaged, kappa=0.12: 304.7572 +- 63.6690
+  h=1/48   Q_a(lambda) = 5851.5600 (pairs -1011.8905, self-energy 6863.4505)   averaged, kappa=0.12: 293.2122 +- 27.6031
+a = 0.75 (d=4, n=s=2), prediction for the growth per halving of h: 2^{2a-1} = 1.414
+  h=1/12   Q_a(lambda) =  764.0307 (pairs  -41.6695, self-energy  805.7002)   averaged, kappa=0.12: 156.0508 +- 99.6124
+  h=1/24   Q_a(lambda) = 1035.0400 (pairs -122.7703, self-energy 1157.8103)   averaged, kappa=0.12: 152.7609 +- 9.0148
+  h=1/48   Q_a(lambda) = 1390.9343 (pairs -242.1214, self-energy 1633.0557)   averaged, kappa=0.12: 187.4615 +- 13.4145
+a = 0.30 (d=4, n=s=2), prediction for the growth per halving of h: 2^{2a-1} = 0.758
+  h=1/12   Q_a(lambda) =   59.7123 (pairs   14.1873, self-energy   45.5250)   averaged, kappa=0.12: 45.1047 +- 1.7654
+  h=1/24   Q_a(lambda) =   54.9448 (pairs   19.4967, self-energy   35.4481)   averaged, kappa=0.12: 37.2806 +- 0.6547
+  h=1/48   Q_a(lambda) =   50.8238 (pairs   23.9238, self-energy   26.9001)   averaged, kappa=0.12: 37.4917 +- 0.2145
+

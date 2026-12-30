@@ -1,0 +1,24 @@
+Curated by Paata Ivanisvili
+4<=d<=30, 2<=n<=d-2, k<=12, six values of a, 230 values of T:
+0<Theta_k<pi holds exactly for the pairs in (1.2); Theta_k>0 for all pairs;
+lim (pi-Theta_0)/T = Psi(3/2)+Psi((d+1)/2)-Psi(n/2)-Psi((d-n)/2), positive exactly for the pairs in (1.2)
+number of pairs outside (1.2): 256  first ones: [(6, 12), (5, 13), (6, 13), (7, 13), (8, 13), (5, 14), (6, 14), (7, 14)]
+(n,d-n)=(3,40): slope 0.09762, max(Theta_k-pi) = -9.76e-06
+(n,d-n)=(3,400): slope 0.00998, max(Theta_k-pi) = -9.98e-07
+(n,d-n)=(4,11): slope 0.01825, max(Theta_k-pi) = -1.83e-06
+(n,d-n)=(5,7): slope 0.02309, max(Theta_k-pi) = -2.31e-06
+(n,d-n)=(4,12): slope -0.01232, max(Theta_k-pi) = 2.04e-03
+(n,d-n)=(5,8): slope -0.05000, max(Theta_k-pi) = 1.48e-02
+(n,d-n)=(6,6): slope -0.01617, max(Theta_k-pi) = 2.64e-03
+(5,7), k=0: 0.6897546897546898 > 2/3
+(4,11), k=0, x=1.5: covered 0.684600, needed 0.666667
+(4,11), k=0, x=2.5: covered 0.400000, needed 0.400000
+(4,11), k=0, x=3.5: covered 0.285800, needed 0.285714
+(4,11), k=0, x=4.5: covered 0.222357, needed 0.222222
+(4,11), k>=1: deficit*(z+15/2) at z=0: 1.4518398268398267 (decreasing), supply > 2
+(n,d)=(2,4), l_0=0.004: 1.966e-06 < Theta < pi-1.877e-04, slope >= 1.8772
+(n,d)=(3,6), l_0=0.004: 4.374e-06 < Theta < pi-1.049e-04, slope >= 1.0495
+(n,d)=(5,11), l_0=0.004: 1.188e-05 < Theta < pi-9.916e-06, slope >= 0.0992
+(n,d)=(5,12), l_0=0.004: 1.349e-05 < Theta < pi-5.549e-07, slope >= 0.0055
+(n,d)=(4,15), l_0=0.004: 1.623e-05 < Theta < pi-6.487e-08, slope >= 0.0006
+(n,d)=(3,30), l_0=0.004: 2.081e-05 < Theta < pi-1.253e-05, slope >= 0.1253

@@ -46,7 +46,7 @@
 \keywords{Riesz transform, maximum principle, reflectionless measure, quadratic form, entropy}
 
 \begin{abstract}
-For $0<s<d$ let $R^s\mu(x)=\int\frac{x-y}{|x-y|^{s+1}}\,d\mu(y)$ be the $s$-Riesz transform of a measure on $\R^d$. Eiderman and Nazarov conjectured that $\sup_{\R^d}|R^s\mu|\le C(d,s)\sup_{\supp\mu}|R^s\mu|$ for all nonnegative measures with a continuous density of compact support. We prove this for integers $s=n$, $2\le n\le d-2$, if $d\le11$ or $\min(n,d-n)\le3$, and for a few more pairs $(n,d)$. The proof includes all $s$ slightly larger than $n$, for which the result was known. With known results this settles the conjecture for all integers $s$ if $d\le11$. For integers $s$ the usual argument, by the non-existence of reflectionless measures, is not possible, because $n$-planes carry such measures. We show that a reflectionless measure is zero if its square functions are finite with every weight $r^{-\kappa}$, $\kappa<2$; this holds for all real $1<s\le d-2$. We prove the finiteness for the limit measures that occur here with a positive quadratic form, and we exclude limits close to $n$-planes with an exact formula for the change of the density in the scale.
+For $0<s<d$ let $R^s\mu(x)=\int\frac{x-y}{|x-y|^{s+1}}\,d\mu(y)$ be the $s$-Riesz transform of a measure on $\R^d$. A well-known conjecture, stated by Eiderman and Nazarov, says that $\sup_{\R^d}|R^s\mu|\le C(d,s)\sup_{\supp\mu}|R^s\mu|$ for all nonnegative measures with a continuous density of compact support. We prove this for integers $s=n$, $2\le n\le d-2$, if $d\le11$ or $\min(n,d-n)\le3$, and for a few more pairs $(n,d)$. The proof includes all $s$ slightly larger than $n$, for which the result was known. With known results this settles the conjecture for all integers $s$ if $d\le11$. For integers $s$ the usual argument, by the non-existence of reflectionless measures, is not possible, because $n$-planes carry such measures. We show that a reflectionless measure of $s$-dimensional growth is zero if its square functions are finite with every weight $r^{-\kappa}$, $\kappa<2$; this holds for all real $1<s\le d-2$. We prove the finiteness for the limit measures that occur here with a positive quadratic form, and we exclude limits close to $n$-planes with an exact formula for the change of the density in the scale.
 \end{abstract}
 
 \maketitle
@@ -58,7 +58,7 @@ Let $d\ge2$ and $0<s<d$. A \emph{measure} is a nonnegative Borel measure on $\R^
 \[
 K_s(v)=\frac v{|v|^{s+1}},\qquad R^s\mu(x)=\int K_s(x-y)\,d\mu(y),\qquad\theta(x,r)=r^{-s}\mu(B(x,r)),
 \]
-where $B(x,r)$ is the closed ball. If $\mu=\rho\,dx$ with a continuous function $\rho\ge0$ of compact support, then the integral converges absolutely, and $R^s\mu$ is continuous. Eiderman and Nazarov \cite[Conjecture~1.1]{EN18} conjectured that for these measures
+where $B(x,r)$ is the closed ball. If $\mu=\rho\,dx$ with a continuous function $\rho\ge0$ of compact support, then the integral converges absolutely, and $R^s\mu$ is continuous. The following well-known conjecture is stated in \cite[Conjecture~1.1]{EN18}: for these measures
 \begin{equation}\label{eq:mp}
 \sup_{\R^d}|R^s\mu|\le C(d,s)\sup_{\supp\mu}|R^s\mu| .
 \end{equation}
@@ -96,9 +96,9 @@ then $\mu=0$.
 \end{theorem}
 
 \subsection{What was known}
-The inequality \eqref{eq:mp} was known for $0<s<1$ \cite[Theorem~2.3]{EN18}, for $s=d-1$ (each component is harmonic off the support) and for $d-1<s<d$ \cite{ENV14}; for $1\le s<\frac43+\eta_d$ (\cite[Theorem~2]{CI} for $s>1$, \cite[Theorem~F]{MP} for $s=1$); for $n<s<n+\eta$ with $n$ as in Theorem~\ref{thm:mp} \cite[Theorem~2]{Z}; and for $d-1-\eta_d'<s<d-1$ \cite[Theorem~2]{Y}. Here $\eta,\eta_d,\eta_d'>0$ are not explicit. So for $d\le11$ the conjecture is now true for all integers $1\le s\le d-1$, and for $s=2$ and $s=3$ it is true in every dimension $d>s$. It is open for the other non-integer $s$, and for the integers that do not satisfy \eqref{eq:good}; the first case is $s=6$, $d=12$. The best constant tends to infinity if $s$ increases to an integer $m\le d-1$ \cite[Theorem~B]{MP}. So there is no constant that works for all $s$ in a neighbourhood of $n$.
+The inequality \eqref{eq:mp} was known for $0<s<1$ \cite[Theorem~2.3]{EN18}, for $s=d-1$ (each component is harmonic off the support) and for $d-1<s<d$ (\cite{ENV14} for smooth densities, \cite[Proposition~3.7]{MP} for continuous ones); for $1\le s<\frac43+\eta_d$ (\cite[Theorem~2]{CI} for $s>1$, \cite[Theorem~F]{MP} for $s=1$); for $n<s<n+\eta$ with $n$ as in Theorem~\ref{thm:mp} \cite[Theorem~2]{Z}; and for $d-1-\eta_d'<s<d-1$ \cite[Theorem~2]{Y}. Here $\eta,\eta_d,\eta_d'>0$ are not explicit. So for $d\le11$ the conjecture is now true for all integers $1\le s\le d-1$, and for $s=2$ and $s=3$ it is true in every dimension $d>s$. It is open for the other non-integer $s$, and for the integers that do not satisfy \eqref{eq:good}; the first case is $s=6$, $d=12$. The best constant tends to infinity if $s$ increases to an integer $m\le d-1$ \cite[Theorem~B]{MP}. So there is no constant that works for all $s$ in a neighbourhood of $n$.
 
-For non-integer $s$ the inequality follows from the non-existence of nonzero reflectionless measures, by an argument of Eiderman and Nazarov. For integers $s=n$ the measures $c\,\cH^n$ on $n$-planes are reflectionless, and this argument is not possible. Theorem~\ref{thm:T} was known for the integers $2\le s\le d-2$ with \eqref{eq:good}, $n=s$ \cite[Proposition~8.1]{Z}. The condition \eqref{eq:sq} holds in particular if $\mu(B(x,r))\le C_\eps r^{s+1-\eps}$ for every $\eps>0$ and $r<1$.
+For non-integer $s$ the inequality follows from the non-existence of nonzero reflectionless measures, by an argument of Eiderman and Nazarov. For integers $s=n$ the measures $c\,\cH^n$ on $n$-planes are reflectionless, and this argument is not possible. Theorem~\ref{thm:T} was known for the integers $2\le s\le d-2$ with \eqref{eq:good}, $n=s$ \cite[Proposition~8.1]{Z}. For $1<s<\frac43+\eta_d$ and for $n<s<n+\eta$ with $n$ as in Theorem~\ref{thm:mp} the measure is zero without the assumption \eqref{eq:sq} \cite[Theorem~1]{CI}, \cite[Theorem~1]{Z}. The condition \eqref{eq:sq} holds in particular if $\mu(B(x,r))\le C_\eps r^{s+1-\eps}$ for every $\eps>0$ and $r<1$.
 
 \subsection{Ideas of the proofs}
 \emph{Theorem~\ref{thm:T}} (Section~\ref{s:T}). By \eqref{eq:sq} the field $V=R^s\mu$, suitably renormalized, vanishes almost everywhere. If $\int_0^1\theta(x,r)r^{-1}\frac{dr}r$ were finite on a set of positive measure, $V$ would be differentiable along the support there, and the support would have tangent planes of dimension at most $s+1$; this contradicts the smallness of the density. So the integral diverges, but by \eqref{eq:sq} slower than every power. Hence at most scales the derivative of the field of the distant masses is much larger than the density at this scale. As $V=0$, the support is then close to a plane whose dimension $m$ is at most $s+1$. An identity for the entropy of $\mu$ convolved with Gaussians shows that the dimension is on average at least $s+1$. So $s$ is an integer, $m=s+1$, and the blow-ups are uniform measures on $(s+1)$-planes. There the field has a positive divergence along the plane, so it cannot vanish.
@@ -138,7 +138,7 @@ A_R(x)=\int_{|y-x|>R}DK_s(x-y)\,d\mu(y)=E_R(x)I-(s+1)M_R(x),
 \]
 $E_R(x)=\int_{|v|>R}|v|^{-s-1}d\mu(y)$, $M_R(x)=\int_{|v|>R}\hat v\otimes\hat v\,|v|^{-s-1}d\mu(y)$. So $M_R\ge0$ and $\tr M_R=E_R$. Let $m=[s+1]$ be the integer part, and define $\eta_0>0$ by $2\eta_0=1-\frac{s+1}{m+1}$.
 \begin{enumerate}
-\item[(i)] \emph{At most $m$ eigenvalues $\lambda$ of $A_R(x)$ satisfy $|\lambda|\le\eta_0E_R(x)$.} Each of them gives an eigenvalue of $M_R$ that is at least $\frac{(1-\eta_0)E_R}{s+1}$. As $\tr M_R=E_R$, there are at most $\frac{s+1}{1-\eta_0}<m+1$ of them.
+\item[(i)] \emph{If $E_R(x)>0$, then at most $m$ eigenvalues $\lambda$ of $A_R(x)$ satisfy $|\lambda|\le\eta_0E_R(x)$.} Each of them gives an eigenvalue of $M_R$ that is at least $\frac{(1-\eta_0)E_R}{s+1}$. As $\tr M_R=E_R$, there are at most $\frac{s+1}{1-\eta_0}<m+1$ of them.
 \item[(ii)] \emph{If $s$ is an integer and $L$ is a linear subspace of dimension $m=s+1$, then $\tr_LDK_s(v)=|v|^{-s-1}(m-(s+1)|P_L\hat v|^2)\ge0$ for all $v\ne0$.} Here $P_L$ is the orthogonal projection and $\tr_LA=\tr(P_LA)$.
 \item[(iii)] If $x,z$ are good points and $|z-x|\le\frac R2$, then by Taylor's formula for $|y-x|>R$
 \begin{equation}\label{eq:taylor}
@@ -204,7 +204,7 @@ Choose a compact set $Y\subset\supp\mu$ of good points with $\mu(Y)>0$ such that
 \[
 X_r=X+rZ,\quad p_t\text{ the density of }X_r,\quad m_t=\EE[Z|X_r],\quad D(t)=\EE|Z-m_t|^2=d-\EE|m_t|^2,
 \]
-and $h(t)=-\int p_t\log p_t\,dx$. Since $\nabla\log p_t(X_r)=-m_t/r$, de~Bruijn's identity \cite[Theorem~17.7.2]{CoverThomas} gives
+and $h(t)=-\int p_t\log p_t\,dx$. Since $\nabla\log p_t(X_r)=-m_t/r$, de~Bruijn's identity (\cite[Theorem~17.7.2]{CoverThomas} for $d=1$; the proof for $\R^d$ is the same) gives
 \begin{equation}\label{eq:bruijn}
 h'(t)=-\EE|m_t|^2=D(t)-d .
 \end{equation}
@@ -575,16 +575,22 @@ By \eqref{eq:w}, $\frac{r_1}{r_2}(\wh(r_1)+\wh(r_2))\le2(\frac{r_1}{r_2})^{1-\ma
 \end{proof}
 
 \subsection{Windows}
-Let $L\ge2$, and let $\psi_i$, $i\in\Z$, be smooth with $\sum_i\psi_i^2=1$, $\supp\psi_i\subset[(i-1)L,(i+1)L]$ and $|\psi_i'|\le\frac CL$. For $i\ge2$ and $x\in\supp\mu$ let $\lambda_i=\lambda_i^x$ be the signed measure
+Let $L\ge L_0$ with a large constant $L_0$, and let $\psi_i$, $i\in\Z$, be smooth with $\sum_i\psi_i^2=1$, $\supp\psi_i\subset[(i-1)L,(i+1)L]$ and $|\psi_i'|\le\frac CL$. For $i\ge2$ and $x\in\supp\mu$ let $\lambda_i=\lambda_i^x$ be the signed measure
 \[
 \lambda_i=\psi_i\bigl(\log\tfrac1{|v|}\bigr)\mu_x+\nu_i,\qquad d\nu_i=-\frac d{|S^{d-1}|}\,|v|^{s-d}\,\psi_i'\bigl(\log\tfrac1{|v|}\bigr)P(x,|v|)\cdot\hat v\,dv .
 \]
-It has a bounded density and compact support in $\R^d\setminus\{0\}$, and a computation gives $P_{\lambda_i}(r)=\psi_i(\log\frac1r)P(x,r)$. Let $r_i=e^{-iL}$, $a_i=a(iL)$, $w_i(r)=w(r_i)(\frac r{r_i})^{-2a_i}$ and $\mathcal Q_i(\lambda)=w(r_i)r_i^{2a_i}\mathcal Q_{a_i}(\lambda)$. This is the form $\mathcal Q_w$ for the pure power $w_i$ in place of $w$. By Lemma~\ref{lem:form}, $\mathcal Q_i(\lambda_i)\ge0$.
+It has a bounded density and compact support in $\R^d\setminus\{0\}$, and a computation gives $P_{\lambda_i}(r)=\psi_i(\log\frac1r)P(x,r)$. Let $r_i=e^{-iL}$, $a_i=a(iL)$, $w_i(r)=w(r_i)(\frac r{r_i})^{-2a_i}$ and $\mathcal Q_i(\lambda)=w(r_i)r_i^{2a_i}\mathcal Q_{a_i}(\lambda)$. This is the form $\mathcal Q_w$ for the pure power $w_i$ in place of $w$.
+
+If $|v-u|$ is much smaller than $r_i$, then $w_i(|v-u|)$ can be much larger than $w(|v-u|)$. Therefore we smooth $\lambda_i$ before we use the positivity. Let $\kappa=e^{-L}$, let $(\vartheta,X)$ be a random element of the unit ball of $\R\times\mathfrak{so}(d)$ with a smooth density, and let $gv=e^{\kappa\vartheta}e^{\kappa X}v$; so $g$ is a random dilation and rotation. For a signed measure $\lambda$ let $\lambda^\kappa$ be the mean of the images of $\lambda$ under $g$. For $v\ne0$ we have $|gv-v|\le C\kappa|v|$, and $gv$ has a density that is at most $C(\kappa|v|)^{-d}$. Since $K(gv)=e^{-s\kappa\vartheta}e^{\kappa X}K(v)$,
+\[
+P_{\lambda^\kappa}(r)=\EE\bigl[e^{-s\kappa\vartheta}e^{\kappa X}P_\lambda(e^{-\kappa\vartheta}r)\bigr].
+\]
+So $\lambda_i^\kappa$ has a bounded density and compact support in $\R^d\setminus\{0\}$, $P_{\lambda_i^\kappa}(r)=0$ for large $r$, and $\mathcal Q_i(\lambda_i^\kappa)\ge0$ by Lemma~\ref{lem:form}.
 
 \begin{lemma}\label{lem:windows}
 If $\delta L^2\le1$, then
 \[
-\sum_{i\ge2}\int\chi(x)\mathcal Q_i(\lambda_i^x)\,d\mu(x)\le C\Bigl(\frac1L+\delta L^2\Bigr)(E+1+\eps^2W)+C_L(1+\eps W^{1/2})(1+E^{1/2}).
+\sum_{i\ge2}\int\chi(x)\mathcal Q_i\bigl((\lambda_i^x)^\kappa\bigr)\,d\mu(x)\le C\Bigl(\frac1L+\delta L^2\Bigr)(E+1+\eps^2W)+C_L(1+\eps W^{1/2})(1+E^{1/2}).
 \]
 \end{lemma}
 
@@ -593,11 +599,17 @@ We compare the left side with \eqref{eq:Qw}. Write $t_v=\log\frac1{|v|}$.
 
 (1) \emph{Cutting into windows.} We have $1-\sum_i\psi_i(t)\psi_i(t')=\frac12\sum_i(\psi_i(t)-\psi_i(t'))^2\le\frac C{L^2}|t-t'|^2$ and $|t_v-t_u|\le C(1+\log\frac{l_2}{l_1})$. So by Lemma~\ref{lem:kernel} we may replace $\iint\Tsym$ by $\sum_{i\in\Z}\iint\Tsym\psi_i(t_v)\psi_i(t_u)$ at the cost of $\frac C{L^2}(E+1)$. The terms with $i\le1$ contain only pairs with $|v|,|u|\ge e^{-2L}$. Then $l_2\ge\frac12e^{-2L}$, and by \eqref{eq:k1} these terms are at most $C_L\int_{B(0,9)}\int_0^4(\wh+1)\,r\theta\,\frac{dr}rd\mu\le C_L(1+E^{1/2})$. The part $r\ge e^{-2L}$ of $\int_0^{1/2}a^2w|P|^2\frac{dr}r$ contributes at most $C_L$ by \eqref{eq:P}.
 
-(2) \emph{Freezing $a$.} For $e^{-(i+2)L}\le r\le e^{-(i-1)L}$ we have $|\log\frac w{w_i}|\le C\delta L^2$, and $r|(w-w_i)'|$, $|h-(1-a_i)w_i|$ and $r|(h-(1-a_i)w_i)'|$ are at most $C\delta L^2w$. The function $G$ enters only through differences, that is, through the values of $h$ between $l_1$ and $l_3$. So the difference of the kernels $\Tsym$ for $w$ and for $w_i$ satisfies \eqref{eq:k1} on the window with the additional factor $C(\delta L^2+\one_{\{l_1<e^{-L}l_2\}})$. For $l_1<e^{-L}l_2$ we have $1\le L^{-2}(1+\log\frac{l_2}{l_1})^2$. By \eqref{eq:k2} the total error is at most $C(\delta L^2+L^{-2})(E+1)$.
+(2) \emph{Freezing $a$.} Let $\Tsym_i$ be the kernel $\Tsym$ for the weight $w_i$, and let $\widetilde T_i(v,u)$ be the mean of $\Tsym_i(gv,g'u)$, where $g'$ is an independent copy of $g$. Then the first term of $\mathcal Q_i(\lambda_i^\kappa)$ is $-\iint\widetilde T_i\,d\lambda_i\,d\lambda_i$. Let $v,u$ be in the window, that is, $\psi_i(t_v)\psi_i(t_u)\ne0$. For $e^{-(i+2)L}\le r\le3e^{-(i-1)L}$ we have $|\log\frac w{w_i}|\le C\delta L^2$, and $r|(w-w_i)'|$, $|h-(1-a_i)w_i|$ and $r|(h-(1-a_i)w_i)'|$ are at most $C\delta L^2w$. The function $G$ enters only through differences, that is, through the values of $h$ between $l_1$ and $l_3$. The weight $w_i$ satisfies \eqref{eq:w}, so \eqref{eq:k1} holds for $\Tsym_i$ with $w_i$ in place of $\wh$; and the proof of \eqref{eq:k1} shows that $|v||\nabla_v\Tsym_i|+|u||\nabla_u\Tsym_i|$ is at most $\frac{Cl_3}{|v-u|}$ times this bound.
 
-(3) \emph{The terms with $\nu_i$.} We have $|\nu_i|\le\frac CL|v|^{s-d}|P(x,|v|)|\,dv$ on the window. Since $2a_1<d-s$, the integral of $|u-v|^{1-s}\wh(|u-v|)$ over the part $\{|u-v|<\frac12|v|\}$ of a sphere $\{|u|=q\}$ is at most $C|v|^{d-s}\wh(|v|)$, by \eqref{eq:w}. With \eqref{eq:k1} and Schur's test the terms of $\iint\Tsym d\lambda_id\lambda_i$ that contain $\nu_i$ are at most $\frac CL\int(\wh\,\theta^2+\wh\,|P|^2)\frac{dr}r$ over the window, extended with exponentially decreasing weights. Use \eqref{eq:P}.
+If $|v-u|\ge\kappa^{1/2}|v|$, then $l_1\ge e^{-(i+2)L}$. So $|\Tsym-\widetilde T_i|$ is at most $C(\delta L^2+\kappa^{1/2})$ times the right side of \eqref{eq:k1}.
 
-(4) \emph{The terms with $|P|^2$.} We have $|a^2w-a_i^2w_i|\le C\delta L^2w$ on the window, $P_{\lambda_i}=\psi_iP$ and $\sum_i\psi_i^2=1$.
+Let $|v-u|<\kappa^{1/2}|v|$ and $l=\max\{|v-u|,\kappa|v|\}$. The point $gv-g'u$ has a density that is at most $C(\kappa|v|)^{-d}$, and its distance from $v-u$ is at most $C\kappa|v|$. Since $2a_1<d-s$, the mean of $|gv-g'u|^{1-s}\bigl(w_i(|gv-g'u|)+w_i(|v|)\bigr)$ is at most $Cl^{1-s}(w_i(l)+w_i(|v|))$. Here $w_i(l)\le C\wh(l)$, because $l\ge e^{-(i+2)L}$, and $l^{1-s}\wh(l)\le|v-u|^{1-s}\wh(|v-u|)$ by \eqref{eq:w}, because $2l_0<s-1$. So $\widetilde T_i$ satisfies \eqref{eq:k1} for these pairs. Moreover $1\le\frac C{L^2}(1+\log\frac{l_2}{l_1})^2$, so by \eqref{eq:k2} they contribute at most $\frac C{L^2}(E+1)$ to the integrals of $|\Tsym|$ and of $|\widetilde T_i|$.
+
+Together the error is at most $C(\delta L^2+L^{-2})(E+1)$.
+
+(3) \emph{The terms with $\nu_i$.} We have $|\nu_i|\le\frac CL|v|^{s-d}|P(x,|v|)|\,dv$ on the window. Since $2a_1<d-s$, the integral of $|u-v|^{1-s}\wh(|u-v|)$ over the part $\{|u-v|<\frac12|v|\}$ of a sphere $\{|u|=q\}$ is at most $C|v|^{d-s}\wh(|v|)$, by \eqref{eq:w}. By (2) the kernel $\widetilde T_i$ satisfies \eqref{eq:k1} on the window. With Schur's test the terms of $\iint\widetilde T_i\,d\lambda_id\lambda_i$ that contain $\nu_i$ are at most $\frac CL\int(\wh\,\theta^2+\wh\,|P|^2)\frac{dr}r$ over the window, extended with exponentially decreasing weights. Use \eqref{eq:P}.
+
+(4) \emph{The terms with $|P|^2$.} We have $|a^2w-a_i^2w_i|\le C\delta L^2w$ on the window, $P_{\lambda_i}=\psi_iP$ and $\sum_i\psi_i^2=1$. Let $A_r=\{e^{-\kappa}r\le|v|\le e^\kappa r\}$. By the formula for $P_{\lambda^\kappa}$ we have $|P_{\lambda_i^\kappa}(r)-\psi_i(\log\frac1r)P(x,r)|\le C\kappa|P(x,r)|+Cr^{-s}\mu_x(A_r)$. Here $(r^{-s}\mu_x(A_r))^2\le C\theta(x,3r)\,r^{-s}\mu_x(A_r)$, and $\int\one_{A_r}(v)\frac{dr}r=2\kappa$ for every $v\ne0$. So the replacement of $P_{\lambda_i^\kappa}$ by $\psi_iP$ costs at most $C\kappa^{1/2}\int\wh(r)\bigl(|P(x,r)|^2+\theta(x,8r)^2\bigr)\frac{dr}r$ over the window, extended by a constant factor. Use \eqref{eq:P}.
 \end{proof}
 
 For $\zeta\in C_c^\infty(\R)$ and a spherical harmonic $Y_{k\iota}$ let
@@ -616,13 +628,13 @@ Let $\delta L^2\le1$ and $L\ge L(\zeta)$. With $C'=C'(\zeta,k)$
 \begin{proof}
 Let $\zeta^i(t)=\zeta(t)e^{a_it}$. The constant $c$ in Lemma~\ref{lem:lower} can be chosen uniformly for the functions $\zeta(t)e^{\beta t}$, $|\beta|\le1$. So
 \[
-\mathcal Q_i(\lambda_i)\ge c\,w(r_i)r_i^{2a_i}\int\bigl|(\zeta^i*M_{k\iota}[\lambda_i])'(t)\bigr|^2dt,
+\mathcal Q_i(\lambda_i^\kappa)\ge c\,w(r_i)r_i^{2a_i}\int\bigl|(\zeta^i*M_{k\iota}[\lambda_i^\kappa])'(t)\bigr|^2dt,
 \]
 and by the definition of $M_{k\iota}$ (with $a=a_i$)
 \[
-\zeta^i*M_{k\iota}[\lambda_i](t)=e^{a_it}\int\zeta\bigl(t-\log\tfrac1{|v|}\bigr)|v|^{-s}Y_{k\iota}(\hat v)\,d\lambda_i(v).
+\zeta^i*M_{k\iota}[\lambda_i^\kappa](t)=e^{a_it}\int\zeta\bigl(t-\log\tfrac1{|v|}\bigr)|v|^{-s}Y_{k\iota}(\hat v)\,d\lambda_i^\kappa(v).
 \]
-We replace $\lambda_i$ by $\psi_i(t)\mu_x$. The terms with $\nu_i$ and the commutator with $\psi_i$ are $O(\frac1L)$ times expressions that are bounded in $L^2(\omega\,dt)$ by $\theta$ and $|P|$. We also replace $a_i$ by $a(t)$ and $w(r_i)e^{2a_i(t-iL)}$ by $\omega(t)$, with errors $O(\delta L^2)$. Now sum over $i\ge2$ and use Lemma~\ref{lem:windows} and \eqref{eq:P}.
+We replace $\lambda_i^\kappa$ by $\lambda_i$; as $|gv-v|\le C\kappa|v|$, this costs $O(\kappa)$ times expressions of the kind mentioned below. Then we replace $\lambda_i$ by $\psi_i(t)\mu_x$. The terms with $\nu_i$ and the commutator with $\psi_i$ are $O(\frac1L)$ times expressions that are bounded in $L^2(\omega\,dt)$ by $\theta$ and $|P|$. We also replace $a_i$ by $a(t)$ and $w(r_i)e^{2a_i(t-iL)}$ by $\omega(t)$, with errors $O(\delta L^2)$. Now sum over $i\ge2$ and use Lemma~\ref{lem:windows} and \eqref{eq:P}.
 \end{proof}
 
 \section{Typical points and blow-ups}\label{s:typ}
@@ -643,7 +655,7 @@ Let $0<a_1<1$. There is $C_*$ such that for every $T\ge1$ there is $j_0$, and fo
 \begin{proof}[Proof of Theorem~\textup{\ref{thm:density}}]
 By a diagonal argument there are measures $\mu_j$ as in \eqref{eq:norm} with $\eps=\eps_j\to0$ such that for every $i$ the bound of Proposition~\ref{pr:energy} holds with $a_1=1-\frac1i$ and $T=T_j\to\infty$ for all $j\ge j(i)$. A subsequence converges vaguely to a measure $\mu$ with $\mu(B(x,r))\le r^n$ and $\mu(B(0,1))\ge1$. By lower semicontinuity and Fatou's lemma $\mu$ satisfies \eqref{eq:sq} for $s=n$.
 
-\emph{$\mu$ is reflectionless for $R^n$.} Let $f,g$ be as in \eqref{eq:pair}. Let $f_j=f-c_jf_0$ with a fixed Lipschitz function $f_0\ge0$ of compact support, $\int f_0\,d\mu>0$, and $c_j\to0$ such that $\int f_j\,d\mu_j=0$. Then $\langle f_j\rangle_{\mu_j}=-\int f_j\,(K_{s_j}*\mu_j)\,d\mu_j=O(\eps_j)$. In the first integral of $\langle f_j\rangle_{\mu_j}$ the integrand is $O(|x-y|^{1-s_j})$, and the part with $|x-y|<q$ is $O(q)$, because $\theta_j\le1$. In the second one the inner integral is $O(|x|^{-s_j-1})$ for large $|x|$, and $|x-y|\ge c>0$ where $1-g(x)$ and $f(y)$ do not vanish. So $\langle f_j\rangle_{\mu_j}\to\langle f\rangle_\mu$, and $\langle f\rangle_\mu=0$.
+\emph{$\mu$ is reflectionless for $R^n$.} Let $f$ be as in \eqref{eq:pair}, and let $f_0\ge0$ be a fixed Lipschitz function of compact support with $\int f_0\,d\mu>0$. We choose $g$ with $g=1$ near $\supp f\cup\supp f_0$. Let $f_j=f-c_jf_0$ with $c_j\to0$ such that $\int f_j\,d\mu_j=0$. Then $\langle f_j\rangle_{\mu_j}=-\int f_j\,(K_{s_j}*\mu_j)\,d\mu_j=O(\eps_j)$. In the first integral of $\langle f_j\rangle_{\mu_j}$ the integrand is $O(|x-y|^{1-s_j})$, and the part with $|x-y|<q$ is $O(q)$, because $\theta_j\le1$. In the second one the inner integral is $O(|x|^{-s_j-1})$ for large $|x|$, and $|x-y|\ge c>0$ where $1-g(x)$ and $f_j(y)$ do not vanish. So $\langle f_j\rangle_{\mu_j}\to\langle f\rangle_\mu$, and $\langle f\rangle_\mu=0$.
 
 By Theorem~\ref{thm:T} with $s=n$ we get $\mu=0$. This contradicts $\mu(B(0,1))\ge1$.
 \end{proof}
@@ -840,7 +852,7 @@ By a diagonal choice there are integers $\Lambda_i\to\infty$, which grow as slow
 \begin{equation}\label{eq:defect}
 \int_{B(0,1)}\int_{\Lambda_i/2}^\infty\mathfrak d^J\,dt\,d\nu_i\to0\qquad\text{for every }J .
 \end{equation}
-We fix such a sequence that grows so slowly that $\nu_i$, seen at the scales $e^{-t}$, $0\le t\le\Lambda_i$, around the points of $L\cap B(0,1)$, converges uniformly to $c\,\cH^n|_L$, and that $\nu_i\{y\in B(0,1):\dist(y,L)>e^{-2\Lambda_i}\}\to0$.
+We fix such a sequence that grows so slowly that $\nu_i$, seen at the scales $e^{-t}$, $0\le t\le\Lambda_i$, around the points of $B(0,1)$, converges uniformly to $c\,\cH^n|_L$, and that $\nu_i\{y\in B(0,1):\dist(y,L)>e^{-2\Lambda_i}\}\to0$.
 
 \subsection{The defect controls the flatness}
 Let $b_2=\frac{1+b_1}2\in(\frac12,1)$. For $x\in B(0,1)$ and $t\ge0$, $r=e^{-t}$, let
@@ -899,7 +911,7 @@ satisfy $\sigma_m(B(0,R))\le CR^{n+b_2}$ for $R\ge1$ by \eqref{eq:M}. Let $\sigm
 \end{equation}
 So for $\sigma$-almost every $y$ all functions $U_\sigma(y,\cdot)$ and $\mathcal N_{j,\sigma}(y,\cdot)$ are constant, and by \eqref{eq:u} $U_\sigma(0,\cdot)=\lim u(0)\ge\frac14$. As in the proof of Lemma~\ref{lem:flat}, $\sigma$ is homogeneous of degree $n$ about $\sigma$-almost every point; it has no atoms, because $U_\sigma(y,\cdot)$ is bounded. So $\sigma=c'\cH^n|_{L'}$ with an $n$-plane $L'$, and $0\in L'$, because $U_\sigma(0,\tau)$ does not tend to $0$ for $\tau\to\infty$. In particular $e_m\to0$; the tails of the integral are small, since $b_2<1$.
 
-\emph{Step 4: linearization.} Let $L_m^h$ be planes for the scale $t'-h$ at $x_m$, in the coordinates of $\sigma_m$, with a value at most twice the infimum, and $L_m=L_m^0$. By (i) and $\mathcal M(x_m,t'-h)\ge\frac18\mathcal M'$, for fixed $h$ and large $m$ $e(x_m,t'-h)^2\le Ce^{3h/2}e_m^2$. On $B(0,e^h)$ the measure $\sigma_m$ is close to $c'\cH^n|_{L'}$. Comparing the planes for consecutive scales we see that $L_m^h$ and $L_m$ differ in $B(0,e^h)$ by at most $Ce^{7h/4}e_m$. After rigid motions that tend to the identity $L_m=L'$. Let $H_m(y)=e_m^{-1}P_{L'^\perp}y$ be the normalized heights. Then
+\emph{Step 4: linearization.} Let $L_m^h$ be planes for the scale $t'-h$ at $x_m$, in the coordinates of $\sigma_m$, with a value at most twice the infimum, and $L_m=L_m^0$. By (i) and $\mathcal M(x_m,t'-h)\ge\frac18\mathcal M'$, for fixed $h$ and large $m$ $\mathcal M(x_m,t'-h)\,e(x_m,t'-h)^2\le8e^{3h/2}\mathcal M'e_m^2$, that is, $\int\dist(y,L_m^h)^2\varpi(e^{-h}y)\,d\sigma_m\le Ce^{(n+2)h+3h/2}e_m^2$. On $B(0,e^h)$ the measure $\sigma_m$ is close to $c'\cH^n|_{L'}$. Comparing the planes for consecutive scales we see that $L_m^h$ and $L_m$ differ in $B(0,e^h)$ by at most $Ce^{7h/4}e_m$. After rigid motions that tend to the identity $L_m=L'$. Let $H_m(y)=e_m^{-1}P_{L'^\perp}y$ be the normalized heights. Then
 \begin{equation}\label{eq:H}
 \int|H_m|^2\varpi\,d\sigma_m\le2,\qquad\int_{B(0,e^h)}|H_m|^2d\sigma_m\le Ce^{(n+7/2)h}\quad(h\text{ fixed, }m\text{ large}).
 \end{equation}

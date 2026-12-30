@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+(A) d<=80, k<=100: pairs n<=d/2: 1521, positive: 163, mismatches with (1.2): [], min Theta 8.83e-08
+(A) d<=300, k<=3: pairs n<=d/2: 22201, positive: 603, mismatches with (1.2): [], min Theta 7.27e-05
+   (n,d-n) = (4, 11)  slope of pi-Theta_0 at T=0: 0.01825
+   (n,d-n) = (5, 7)  slope of pi-Theta_0 at T=0: 0.02309
+   (n,d-n) = (4, 12)  slope of pi-Theta_0 at T=0: -0.01232
+   (n,d-n) = (5, 8)  slope of pi-Theta_0 at T=0: -0.05
+   (n,d-n) = (6, 6)  slope of pi-Theta_0 at T=0: -0.01617
+(B) (5,7),k=0: True 0.6897546897546898
+    (4,11),k=0: True True True True True True True True
+    (4,11),k>=1: deficit*15/2 at z=0: 1.451839826839827 True
+(C) k=0 beta=-0.5 d=5 s=2.0 a=0.3: quadrature 45.03589663, formula 45.03589663, relative difference 2.4e-11
+(C) k=1 beta=0.7 d=5 s=2.0 a=0.3: quadrature 17.87104039, formula 17.87104039, relative difference 8.4e-11
+(C) k=2 beta=0.7 d=5 s=2.0 a=0.3: quadrature 2.11386308, formula 2.11386308, relative difference 2.2e-11
+(C) k=2 beta=-0.4 d=6 s=3.0 a=0.2: quadrature 1.28167480, formula 1.28167480, relative difference 2.6e-12
+(C) k=1 beta=0.5 d=6 s=2.1 a=0.5: quadrature 10.29806993, formula 10.29806993, relative difference 1.1e-11
+(C) k=2 beta=1.05 d=7 s=3.0 a=-0.05: quadrature 1.84478584, formula 1.84478584, relative difference 4.8e-11
+(D) 60000 random points: min scaled Theta 5.885e-02, min scaled pi-Theta 3.635e-02
